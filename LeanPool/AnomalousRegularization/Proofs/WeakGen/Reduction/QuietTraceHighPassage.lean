@@ -1028,23 +1028,25 @@ theorem weakPassage_core_row_recursion (S : WeakRawSetting R)
     (hsmooth : ∀ v u (γ : (S.stage L).fam.Γ v u) d, 2 ≤ d → ∀ k ≤ weakEntryKmax R, ∀ t,
       ContDiff ℝ (k : ℕ) ((S.stage L).physCoeff v u γ d t))
     {Ac : ∀ v u, (d : admissibleOrders
-        (fun v : CompIn (S.stage L).comps => weakReductionReserve R m v.1) (1 + A.Jw * A.Nw) v u) →
-        ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.1.root) →L[ℝ]
-          PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)}
+        (fun v : CompIn (S.stage L).comps => weakReductionReserve R m v.val)
+          (1 + A.Jw * A.Nw) v u) →
+        ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.val.root) →L[ℝ]
+          PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)}
     (hA : ∀ v u d, Ac v u d = fun t y => ∑ γ : (S.stage L).fam.Γ v u,
       (S.stage L).physCoeff v u γ d.val t y)
     (Rd : TorusCoefficientData (rad * S.D.eps L)
-      (fun v : CompIn (S.stage L).comps => weakReductionReserve R m v.1) (1 + A.Jw * A.Nw) a b Ac)
+      (fun v : CompIn (S.stage L).comps => weakReductionReserve R m v.val) (1 + A.Jw * A.Nw) a b Ac)
     (hd : TorusDriftData (S.D.κ S.M) (rad * S.D.eps L) a b (streamVel (S.D.Φ L))
       (weakEntryKmax R))
     (hA_meas : ∀ v u d, Measurable fun p : Set.Icc a b × Vec 2 => Ac v u d p.1 p.2)
-    {f : ∀ v : CompIn (S.stage L).comps, TorusHk (weakReductionReserve R m v.1) (ScalarH v.1.root)}
+    {f : ∀ v : CompIn (S.stage L).comps, TorusHk (weakReductionReserve R m v.val)
+      (ScalarH v.val.root)}
     {u : ∀ v : CompIn (S.stage L).comps, ℝ →
-      TorusHk (weakReductionReserve R m v.1) (ScalarH v.1.root)}
+      TorusHk (weakReductionReserve R m v.val) (ScalarH v.val.root)}
     {w : ∀ v : CompIn (S.stage L).comps, ℝ →
-      TorusHk (weakReductionReserve R m v.1 + 1) (ScalarH v.1.root)}
+      TorusHk (weakReductionReserve R m v.val + 1) (ScalarH v.val.root)}
     (hs : IsCoupledWeakSolutionTorus (S.D.κ S.M) a b (streamVel (S.D.Φ L)) (1 + A.Jw * A.Nw)
-      (fun v : CompIn (S.stage L).comps => weakReductionReserve R m v.1) Ac f
+      (fun v : CompIn (S.stage L).comps => weakReductionReserve R m v.val) Ac f
       (fun _ _ => 0) (fun _ _ => 0) u w)
     (v : CompIn (S.stage L).comps) :
     rowDataBound (S.D.κ S.M) (rad * S.D.eps L) a b f (rowForcingFlux Rd (fun _ _ => 0) w)
@@ -1055,15 +1057,15 @@ theorem weakPassage_core_row_recursion (S : WeakRawSetting R)
           (weakMass S.D A.Nw A.Jw A.η₀ v.1 / weakMass S.D A.Nw A.Jw A.η₀ j.1) *
           rowDataBound (S.D.κ S.M) (rad * S.D.eps L) a b f (rowForcingFlux Rd (fun _ _ => 0) w)
             (fun _ _ => 0) j := by
-  have hK : ∀ v : CompIn (S.stage L).comps, weakReductionReserve R m v.1 ≤ weakEntryKmax R :=
+  have hK : ∀ v : CompIn (S.stage L).comps, weakReductionReserve R m v.val ≤ weakEntryKmax R :=
     fun v => weakReductionReserve_le_kmax R hm v.1
   have hJN : 1 ≤ A.Jw * A.Nw := Nat.one_le_iff_ne_zero.mpr
     (Nat.mul_ne_zero (by have := A.Jw_pos; omega) (by have := A.Nw_pos; omega))
   have hF : ∀ v : CompIn (S.stage L).comps, MemLp (fun _ : ℝ => (0 : TorusHk
-      (weakReductionReserve R m v.1) (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))) 2
+      (weakReductionReserve R m v.val) (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))) 2
       (volume.restrict (Set.Icc a b)) := fun v => memLp_const _
   have hg : ∀ v : CompIn (S.stage L).comps, Integrable (fun _ : ℝ => (0 : TorusHk
-      (weakReductionReserve R m v.1) (ScalarH v.1.root))) (volume.restrict (Set.Icc a b)) :=
+      (weakReductionReserve R m v.val) (ScalarH v.val.root))) (volume.restrict (Set.Icc a b)) :=
     fun v => integrable_const _
   have hrec := coupledRowData_recursion (F := fun _ _ => 0) (g := fun _ _ => 0) Rd hd
     S.kappa_pos (by omega : 2 ≤ 1 + A.Jw * A.Nw) hK hab hA_meas hF hg hs
@@ -1084,36 +1086,38 @@ theorem weakPassage_core_row_recursion (S : WeakRawSetting R)
 theorem weakPassage_core_row_energy (S : WeakRawSetting R) (L : ℕ) (a b rad : ℝ) (m : ℕ)
     (hm : m ≤ weakEntryMmax R)
     {Ac : ∀ v u, (d : admissibleOrders
-        (fun v : CompIn (S.stage L).comps => weakReductionReserve R m v.1) (1 + A.Jw * A.Nw) v u) →
-        ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.1.root) →L[ℝ]
-          PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)}
+        (fun v : CompIn (S.stage L).comps => weakReductionReserve R m v.val)
+          (1 + A.Jw * A.Nw) v u) →
+        ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.val.root) →L[ℝ]
+          PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)}
     (Rd : TorusCoefficientData (rad * S.D.eps L)
-      (fun v : CompIn (S.stage L).comps => weakReductionReserve R m v.1) (1 + A.Jw * A.Nw) a b Ac)
+      (fun v : CompIn (S.stage L).comps => weakReductionReserve R m v.val) (1 + A.Jw * A.Nw) a b Ac)
     (hd : TorusDriftData (S.D.κ S.M) (rad * S.D.eps L) a b (streamVel (S.D.Φ L))
       (weakEntryKmax R))
     (hA_meas : ∀ v u d, Measurable fun p : Set.Icc a b × Vec 2 => Ac v u d p.1 p.2)
-    {f : ∀ v : CompIn (S.stage L).comps, TorusHk (weakReductionReserve R m v.1) (ScalarH v.1.root)}
+    {f : ∀ v : CompIn (S.stage L).comps, TorusHk (weakReductionReserve R m v.val)
+      (ScalarH v.val.root)}
     {u : ∀ v : CompIn (S.stage L).comps, ℝ →
-      TorusHk (weakReductionReserve R m v.1) (ScalarH v.1.root)}
+      TorusHk (weakReductionReserve R m v.val) (ScalarH v.val.root)}
     {w : ∀ v : CompIn (S.stage L).comps, ℝ →
-      TorusHk (weakReductionReserve R m v.1 + 1) (ScalarH v.1.root)}
+      TorusHk (weakReductionReserve R m v.val + 1) (ScalarH v.val.root)}
     (hs : IsCoupledWeakSolutionTorus (S.D.κ S.M) a b (streamVel (S.D.Φ L)) (1 + A.Jw * A.Nw)
-      (fun v : CompIn (S.stage L).comps => weakReductionReserve R m v.1) Ac f
+      (fun v : CompIn (S.stage L).comps => weakReductionReserve R m v.val) Ac f
       (fun _ _ => 0) (fun _ _ => 0) u w)
     (v : CompIn (S.stage L).comps) (t : ℝ) (ht : t ∈ Set.Icc a b) :
     factorialNormSq (rad * S.D.eps L) (u v t).val +
         S.D.κ S.M / 2 * ∫ s in Set.Icc a b, gradFactorialNormSq (rad * S.D.eps L) (w v s).val ≤
       rowDataBound (S.D.κ S.M) (rad * S.D.eps L) a b f (rowForcingFlux Rd (fun _ _ => 0) w)
         (fun _ _ => 0) v := by
-  have hK : ∀ v : CompIn (S.stage L).comps, weakReductionReserve R m v.1 ≤ weakEntryKmax R :=
+  have hK : ∀ v : CompIn (S.stage L).comps, weakReductionReserve R m v.val ≤ weakEntryKmax R :=
     fun v => weakReductionReserve_le_kmax R hm v.1
   have hJN : 1 ≤ A.Jw * A.Nw := Nat.one_le_iff_ne_zero.mpr
     (Nat.mul_ne_zero (by have := A.Jw_pos; omega) (by have := A.Nw_pos; omega))
   have hF : ∀ v : CompIn (S.stage L).comps, MemLp (fun _ : ℝ => (0 : TorusHk
-      (weakReductionReserve R m v.1) (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))) 2
+      (weakReductionReserve R m v.val) (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))) 2
       (volume.restrict (Set.Icc a b)) := fun v => memLp_const _
   have hg : ∀ v : CompIn (S.stage L).comps, Integrable (fun _ : ℝ => (0 : TorusHk
-      (weakReductionReserve R m v.1) (ScalarH v.1.root))) (volume.restrict (Set.Icc a b)) :=
+      (weakReductionReserve R m v.val) (ScalarH v.val.root))) (volume.restrict (Set.Icc a b)) :=
     fun v => integrable_const _
   exact coupledRowData_energy (F := fun _ _ => 0) (g := fun _ _ => 0) Rd hd S.kappa_pos
     (by omega : 2 ≤ 1 + A.Jw * A.Nw) hK hA_meas hF hg hs v t ht
@@ -1148,7 +1152,7 @@ theorem weak_passage_quiet_trace_high (pp : WeakPassagePlan)
     (c : WeakPassageInstance (weakQuietCoefficientPlan pp) R) (r : WeakPassageRun c)
     (i : ℕ) (hi : c.M < i) (hit : i ≤ c.M + A.Jw)
     (K : Comp → ℕ) (hK : ∀ v, K v ≤ R.Kw)
-    (U : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (K v.1) (ScalarH v.1.root))
+    (U : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (K v.val) (ScalarH v.val.root))
     (hzero : ∀ t ∈ Set.Icc (r.tq (i + 1)) (r.tq i), ∀ v,
       truncateTorusHk (Nat.zero_le _) (U v t) =
         truncateTorusHk (Nat.zero_le R.Kw) (r.Ur i v t))
@@ -1157,7 +1161,7 @@ theorem weak_passage_quiet_trace_high (pp : WeakPassagePlan)
     ENNReal.ofReal (massNormSq (radius * c.D.eps (i - 1))
       (fun v : CompIn (c.stage (i - 1)).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
       (fun v => (if hv : v.1 ∈ (c.stage i).comps then U ⟨v.1, hv⟩ (r.tq i) else
-        (0 : TorusHk (K v.1) (ScalarH v.1.root))).val)) ≤
+        (0 : TorusHk (K v.val) (ScalarH v.val.root))).val)) ≤
     ENNReal.ofReal ((max 1 ((weakQuietCoefficientPlan pp).traceC R)) ^ 2) *
       ⨆ t ∈ Set.Icc (r.tq (i + 1)) (r.tq i),
         ENNReal.ofReal (massNormSq 1
@@ -1186,7 +1190,7 @@ theorem weak_passage_quiet_trace_high (pp : WeakPassagePlan)
     simp only [weightedNorm, one_pow, div_one]
     apply congrArg Real.sqrt
     exact Finset.sum_congr rfl (fun v _ => congrArg
-      (fun z : TorusHk 0 (ScalarH v.1.root) =>
+      (fun z : TorusHk 0 (ScalarH v.val.root) =>
         (weakMass c.D A.Nw A.Jw A.η₀ v.1)⁻¹ * factorialNormSq 1 z.val)
       (hzero t ht v).symm)
   have hrestriction := weak_entry_high_trace_restriction ScalarH

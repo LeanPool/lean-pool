@@ -347,7 +347,8 @@ abbrev reconW (kc : ℕ) (hW : kc + 1 + (A.NT + A.Dt) ≤ A.Khat Kout - 2 * A.pT
   fun v t => truncateTorusHk hW (c.PZ v t)
 
 /-- The lift data of the observed pulse `k` in the form of the window. -/
-abbrev rLiftData (k : ℤ) : LiftOperatorData (CompIn c.Gw.comps) (fun v => ScalarH v.1.root) A.Dt :=
+abbrev rLiftData (k : ℤ) : LiftOperatorData (CompIn c.Gw.comps)
+  (fun v => ScalarH v.val.root) A.Dt :=
   pulseLiftData c.D.α c.D.q c.D.Λ M c.D.ζ (c.D.Φ (M - 1)) (c.D.hΦ (M - 1)) (c.D.κ M)
     (c.D.κ (M - 1)) (rRho c) (rRho c / ocEpsilon c.D.q c.D.Λ (M - 1)) k
     (c.Gw.actualFamily.fiber (oddSlotOf k) ())
@@ -471,16 +472,16 @@ def ReconFluxRealizations (x : TermResAux c) (kc : ℕ)
     (F1 F2 F3 : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH
       v.1.root))) :
     Prop :=
-  IsFluxRealization (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.1.root) kc
+  IsFluxRealization (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.val.root) kc
       (Set.Icc c.tp (c.a + A.T₀))
       (fun v t y => toFluxL (menuCovTruncFlux (A.Mt M sXT sZT c.tp cr) c.Gw M A.NT A.pT A.dW c.CcT
         x.aZ v t y)) F1 ∧
-    IsFluxRealization (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.1.root) kc
+    IsFluxRealization (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.val.root) kc
       (Set.Icc c.tp (c.a + A.T₀))
       (fun v t y => toFluxL (menuFrontierFlux (A.Mt M sXT sZT c.tp cr) (A.Pt c.D Cw cr M)
         (A.Kw_ c.D M nW) (A.Kn_ c.D M cr) A.φ₀ c.Gw c.Gt' (c.Gt'.retained M 1 A.RT) M A.pT 1 A.RT
         (c.D.eps (M - 1)) A.η₀ x.aY v t y)) F2 ∧
-    IsFluxRealization (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.1.root) kc
+    IsFluxRealization (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.val.root) kc
       (Set.Icc c.tp (c.a + A.T₀))
       (fun v t y => toFluxL (menuFilterFlux (A.Mt M sXT sZT c.tp cr) (A.Pt c.D Cw cr M)
         (A.Kw_ c.D M nW) (A.Kn_ c.D M cr) A.φ₀ c.Gw c.Gt' M A.pT (c.D.eps (M - 1)) A.η₀ x.aZ
@@ -664,7 +665,7 @@ def ReconFluxSumBody (kc : ℕ) (Cfl : ℝ) (_hle : c.tp ≤ c.tp + rTobs c)
     (volume.restrict (Set.Icc c.tp (c.tp + rTobs c)))) ∧
   ENNReal.ofReal (Real.sqrt (c.D.κ (M - 1)))⁻¹ * (∫⁻ s in Set.Icc c.tp (c.tp + rTobs c),
       ENNReal.ofReal (massNormSq (E := fun v : CompIn c.Gw.comps =>
-        PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)) (K := fun _ => kc) (rRho c)
+        PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)) (K := fun _ => kc) (rRho c)
         (c.Gw.mass c.lawW) (fun v => (reconFc c F1 F2 F3 v s).val))) ^ (1 / 2 : ℝ) ≤
     ENNReal.ofReal (Cfl * c.normF * rTT c)
 
@@ -677,13 +678,13 @@ def ReconFluxSumAt (_x : TermResAux c) (kc : ℕ) (Cfl : ℝ)
     (F1 F2 F3 : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH
       v.1.root))) :
     Prop :=
-  FluxMassLe (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.1.root) (K := fun _ => kc)
+  FluxMassLe (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.val.root) (K := fun _ => kc)
       (c.D.κ (M - 1)) (c.D.termRho cr M) (c.Gw.mass c.lawW) (Set.Icc c.tp (c.a + A.T₀)) F1
       (Cfl * c.covPrice * c.normF) →
-  FluxMassLe (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.1.root) (K := fun _ => kc)
+  FluxMassLe (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.val.root) (K := fun _ => kc)
       (c.D.κ (M - 1)) (c.D.termRho cr M) (c.Gw.mass c.lawW) (Set.Icc c.tp (c.a + A.T₀)) F2
       (Cfl * c.frontPrice * c.normF) →
-  FluxMassLe (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.1.root) (K := fun _ => kc)
+  FluxMassLe (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.val.root) (K := fun _ => kc)
       (c.D.κ (M - 1)) (c.D.termRho cr M) (c.Gw.mass c.lawW) (Set.Icc c.tp (c.a + A.T₀)) F3
       (Cfl * c.filterPrice * c.normF) →
     ReconFluxSumBody c kc Cfl hle F1 F2 F3
@@ -698,11 +699,11 @@ truncated to the common order `k₀ + ℓ` and moved from `r_s` to `r_* = c_K x`
 def ReconConvAt (_x : TermResAux c) (ℓ : ℕ) : Prop :=
   c.Gw.actualFamily.IsDescending (rK c ℓ) →
   ∀ (Xb : ℝ), 0 ≤ Xb →
-  ∀ (û : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (rK c ℓ v) (ScalarH v.1.root))
-    (wHat : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (rK c ℓ v + 1) (ScalarH v.1.root))
+  ∀ (û : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (rK c ℓ v) (ScalarH v.val.root))
+    (wHat : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (rK c ℓ v + 1) (ScalarH v.val.root))
     (Rres : ∀ v : CompIn c.Gw.comps, ℝ →
-      TorusHk (rK c ℓ v) (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
-    (qres : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (rK c ℓ v) (ScalarH v.1.root)),
+      TorusHk (rK c ℓ v) (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
+    (qres : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (rK c ℓ v) (ScalarH v.val.root)),
     (∀ t ∈ Set.Icc c.tp (c.tp + rTobs c), ∀ v,
       (û v t).toFunction.jet (valueIndex2 (rK c ℓ v)) =ᵐ[volume.restrict AVenhance.unitCube]
         fun y => gluedLift (ocObsPulses c.D.α c.D.q c.D.Λ M c.tp (c.tp + rTobs c))
@@ -720,10 +721,10 @@ def ReconConvAt (_x : TermResAux c) (ℓ : ℕ) : Prop :=
     (∀ v, MemLp (Rres v) 2 (volume.restrict (Set.Icc c.tp (c.tp + rTobs c)))) →
     (∀ v, Integrable (qres v) (volume.restrict (Set.Icc c.tp (c.tp + rTobs c)))) →
     (c.D.κ M)⁻¹ * ∫ s in Set.Icc c.tp (c.tp + rTobs c),
-        massNormSq (E := fun v : CompIn c.Gw.comps => PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root))
+        massNormSq (E := fun v : CompIn c.Gw.comps => PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root))
           (K := rK c ℓ) (rRs c) (c.Gw.mass c.lawW) (fun v => (Rres v s).val) ≤ Xb ^ 2 →
     ∫ s in Set.Icc c.tp (c.tp + rTobs c),
-        Real.sqrt (massNormSq (E := fun v : CompIn c.Gw.comps => ScalarH v.1.root) (K := rK c ℓ)
+        Real.sqrt (massNormSq (E := fun v : CompIn c.Gw.comps => ScalarH v.val.root) (K := rK c ℓ)
           (rRs c) (c.Gw.mass c.lawW) (fun v => (qres v s).val)) ≤ Xb →
     ReconBound (A.Mt M sXT sZT c.tp cr) c.Gw M A.NT A.dW (A.k₀ + ℓ) c.CcT c.aRep
       (c.Gw.mass c.lawW) c.tp (c.a + A.T₀) (c.D.termRStar cK M) (max 1 cK ^ rKmax A ℓ * Xb)

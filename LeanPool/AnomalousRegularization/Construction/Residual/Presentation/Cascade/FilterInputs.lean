@@ -47,18 +47,18 @@ theorem filterForm_at_ctx [∀ r, Nontrivial (hr r)] (hη : 0 < succEta0 α q s)
     (hs : Function.support φ₀ ⊆ closedEuclideanUnitBall)
     (c : BillCtx α s q ζ Λ φ₀ hφ₀ bw Ce τe kS r₀ D₀ H J N p nk Naux Nout npad sX sZ σ₀ kI CI Cw
       j₀ CQ Cpr Q T₀ hr) (hm1 : 1 ≤ c.m)
-    (aZ : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.1.root)
+    (aZ : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.val.root)
     (hZ : ∀ v, ∀ t ∈ Set.Icc c.tp c.tf, IsClassicalRep
       (succReadout c.m (c.D.eps (c.m - 1)) (succEta0 α q s) Naux (fun v' => c.Y v' t) v)
       (fun x => aZ t x v) Naux)
     {kc Lc : ℕ} (hNaux : kc + 2 * p + succSchedD D₀ N p (H + 1) ≤ Naux) {Γ' : ℝ} (hΓ' : 0 ≤ Γ')
     (hreg : CoeffReg c.G' c.tp c.tf (rhoEnh c.D kI.cr c.m) (kc + 2 * p))
-    (hS : SchurBound (1 / 8) (kernelSchurMatrix (G := fun _ j _ => hr j.1.root)
+    (hS : SchurBound (1 / 8) (kernelSchurMatrix (G := fun _ j _ => hr j.val.root)
       (c.D.κ (c.m - 1)) (rhoEnh c.D kI.cr c.m) (c.G'.mass c.law) (kc + 2 * p)
       (succSchedD D₀ N p (H + 1)) c.tp c.tf (fun _ => 1)
       (fun v u γ => (c.G'.kernelOf (succProvParams c.D Cw kI.cr σ₀ (succEta0 α q s) N p)
         c.seedK c.freshK v u γ).width)
-      (fun _ j _ => ContinuousLinearMap.id ℝ (hr j.1.root))
+      (fun _ j _ => ContinuousLinearMap.id ℝ (hr j.val.root))
       (filtCoeff c.G' (fun _ u _ => u.1 ∈ c.G.comps))))
     (hsm : ∀ (v u : CompIn c.G'.comps) (γ : c.G'.fam.Γ v u) (d : ℕ) (t : ℝ),
       ContDiff ℝ ((kc + 2 * p : ℕ) : ℕ) (c.G'.physCoeff v u γ d t) ∧
@@ -72,16 +72,16 @@ theorem filterForm_at_ctx [∀ r, Nontrivial (hr r)] (hη : 0 < succEta0 α q s)
         v u γ).width ≤ FilterBase c.D c.G c.m kI.cr σ₀ * rhoEnh c.D kI.cr c.m)
     (hbase : FilterBase c.D c.G c.m kI.cr σ₀ ≤ 1) {En : ℝ}
     (hEn : ∃ V : ∀ j : CompIn c.G'.comps,
-        ℝ → TorusHk (kc + 2 * p + (succSchedD D₀ N p (H + 1) - 2) + Lc + 1) (hr j.1.root),
+        ℝ → TorusHk (kc + 2 * p + (succSchedD D₀ N p (H + 1) - 2) + Lc + 1) (hr j.val.root),
       (∀ j, ∀ t ∈ Set.Icc c.tp c.tf, IsClassicalRep (V j t) (extAZ c.G c.G' aZ j t)
         (kc + 2 * p + (succSchedD D₀ N p (H + 1) - 2) + Lc + 1)) ∧
       (∀ j, AEStronglyMeasurable (V j) (volume.restrict (Set.Icc c.tp c.tf))) ∧
-      Integrable (fun t => massGradNormSq (E := fun j : CompIn c.G'.comps => hr j.1.root)
+      Integrable (fun t => massGradNormSq (E := fun j : CompIn c.G'.comps => hr j.val.root)
         (K := fun _ => kc + 2 * p + (succSchedD D₀ N p (H + 1) - 2) + Lc)
         (rhoEnh c.D kI.cr c.m) (c.G'.mass c.law) (fun j => (V j t).val))
         (volume.restrict (Set.Icc c.tp c.tf)) ∧
       Real.sqrt (c.D.κ (c.m - 1) * ∫ s in Set.Icc c.tp c.tf,
-        massGradNormSq (E := fun j : CompIn c.G'.comps => hr j.1.root)
+        massGradNormSq (E := fun j : CompIn c.G'.comps => hr j.val.root)
           (K := fun _ => kc + 2 * p + (succSchedD D₀ N p (H + 1) - 2) + Lc)
           (rhoEnh c.D kI.cr c.m) (c.G'.mass c.law) (fun j => (V j s).val)) ≤ En) :
     FilterDefectForm (succProvParams c.D Cw kI.cr σ₀ (succEta0 α q s) N p) c.seedK c.freshK φ₀

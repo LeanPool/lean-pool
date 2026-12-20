@@ -104,8 +104,8 @@ theorem pathMean_ledger_entry (hζ : IsFastProfile D.ζ) (hΛ : 1 ≤ D.Λ) (hb 
     (hflux : ∀ (p : OddSlot) (ctx : StageCtx D b j₀ G'.level p) (d : ℕ)
       (I : DerivativeWord2 (d - 1)) (t : ℝ) (Y z : Vec 2), 2 ≤ d →
       G'.fam.flux p ctx v' u' γ' d I t Y z =
-        if IsAdmissibleChain D b j₀ G'.level p.1 (ctx.val.recenter D (D.eps (G'.level - 1) • Y))
-        then transferAt D G.level p.1 lam Dγ fop t
+        if IsAdmissibleChain D b j₀ G'.level p.val (ctx.val.recenter D (D.eps (G'.level - 1) • Y))
+        then transferAt D G.level p.val lam Dγ fop t
           (ctx.val.recenter D (D.eps (G'.level - 1) • Y)) z d I
         else 0)
     (hDγ : Dγ ≤ Dm) (κc : MajConsts) {a Δ μ₀ K W Cold Wr : ℝ}
@@ -125,12 +125,12 @@ theorem pathMean_ledger_entry (hζ : IsFastProfile D.ζ) (hΛ : 1 ≤ D.Λ) (hb 
     (hW : wsum a 0 κc.child ≤ ENNReal.ofReal W) (hCold : κc.Cold ≤ ENNReal.ofReal Cold)
     (hWr : wsum (3 * Real.pi * b) Ln (expProfile 1 a) ≤ ENNReal.ofReal Wr) :
     ∀ (d : ℕ) (α : DerivativeWord2 (d - 1)) (c : Fin 2),
-      ∃ (e : (p : OddSlot) → Gen .ctx G'.level p.1) (Δ' : ℝ)
+      ∃ (e : (p : OddSlot) → Gen .ctx G'.level p.val) (Δ' : ℝ)
         (leaf : ∀ {s : GenSort} {i : ℕ} {p : ℤ}, Gen s i p → Option (ℝ → ℤ → ℝ≥0∞)),
         G'.IsExprFor v' u' γ' d α c e ∧ 0 < Δ' ∧ LeavesCertified D b j₀ leaf ∧
         (∀ p, Gen.SolvedFree leaf (e p)) ∧
         ∑' h : ℤ, ENNReal.ofReal (Real.exp (3 * Real.pi * b * |(h : ℝ)|) * (1 + |(h : ℝ)|) ^ Ln) *
-          ⨆ p : OddSlot, ⨆ t ∈ ocPulseWindow D.α D.q D.Λ G'.level p.1,
+          ⨆ p : OddSlot, ⨆ t ∈ ocPulseWindow D.α D.q D.Λ G'.level p.val,
             genMode D κc Δ' leaf (e p) μn h t
           ≤ ENNReal.ofReal (Wr * if 2 ≤ d then
               pmBound D G'.level G.level ρ n Dγ K W (tConst K Cold Δ) lam FP d else 0) := by
@@ -188,8 +188,8 @@ theorem pathMean_ledger_case (hζ : IsFastProfile D.ζ) (hΛ : 1 ≤ D.Λ) (hb :
     (hflux : ∀ (p : OddSlot) (ctx : StageCtx D b j₀ G'.level p) (d : ℕ)
       (I : DerivativeWord2 (d - 1)) (t : ℝ) (Y z : Vec 2), 2 ≤ d →
       G'.fam.flux p ctx v' u' γ' d I t Y z =
-        if IsAdmissibleChain D b j₀ G'.level p.1 (ctx.val.recenter D (D.eps (G'.level - 1) • Y))
-        then transferAt D G.level p.1 lam Dγ fop t
+        if IsAdmissibleChain D b j₀ G'.level p.val (ctx.val.recenter D (D.eps (G'.level - 1) • Y))
+        then transferAt D G.level p.val lam Dγ fop t
           (ctx.val.recenter D (D.eps (G'.level - 1) • Y)) z d I
         else 0)
     (hDγ : Dγ ≤ Dm) (hn : 2 ≤ n) (κc : MajConsts) {a Δ μ₀ K W Cold Wr Q : ℝ}
@@ -224,13 +224,13 @@ theorem pathMean_ledger_case (hζ : IsFastProfile D.ζ) (hΛ : 1 ≤ D.Λ) (hb :
         (D.eps G'.level / (G'.fam.identity v' u' γ').record.length) ^ (d - 2) *
             ∑ α, ∑ c, θ d α c ≤ (G'.fam.identity v' u' γ').record.size) ∧
       ∀ (d : ℕ) (α : DerivativeWord2 (d - 1)) (c : Fin 2),
-        ∃ (e : (p : OddSlot) → Gen .ctx G'.level p.1) (Δ : ℝ)
+        ∃ (e : (p : OddSlot) → Gen .ctx G'.level p.val) (Δ : ℝ)
           (leaf : ∀ {s : GenSort} {i : ℕ} {p : ℤ}, Gen s i p → Option (ℝ → ℤ → ℝ≥0∞)),
           G'.IsExprFor v' u' γ' d α c e ∧ 0 < Δ ∧ LeavesCertified D b j₀ leaf ∧
           (∀ p, Gen.SolvedFree leaf (e p)) ∧
           ∑' h : ℤ, ENNReal.ofReal (Real.exp (3 * Real.pi * b * |(h : ℝ)|) *
               (1 + |(h : ℝ)|) ^ kI.Lstar) *
-            ⨆ p : OddSlot, ⨆ t ∈ ocPulseWindow D.α D.q D.Λ G'.level p.1,
+            ⨆ p : OddSlot, ⨆ t ∈ ocPulseWindow D.α D.q D.Λ G'.level p.val,
               genMode D κc Δ leaf (e p) (compReserve kI v'.val) h t
             ≤ ENNReal.ofReal (θ d α c) := by
   have hcs := EntryWeakProofs.weakData_cellScaleSq_pos D hΛ hζ hκb G.level
@@ -238,11 +238,11 @@ theorem pathMean_ledger_case (hζ : IsFastProfile D.ζ) (hΛ : 1 ≤ D.Λ) (hb :
   have hc0 : 0 ≤ tConst K Cold Δ := by linarith
   refine ⟨fun d _ _ => Wr * pmBound D G'.level G.level ρ n Dγ K W (tConst K Cold Δ) lam FP d,
     fun d α c => mul_nonneg hWr0
-      (pmBound_nonneg D _ _ ρ n Dγ lam hK0 hW0 hc0 hε0.le FP.2 d), fun d hd hdD => ?_,
+      (pmBound_nonneg D _ _ ρ n Dγ lam hK0 hW0 hc0 hε0.le FP.val_nonneg d), fun d hd hdD => ?_,
     fun d α c => ?_⟩
   · -- the record bound
     exact (pmBound_record_le D G'.level G.level ρ (n := n) (Dγ := Dγ) hDγ hK0 hW0 hc1 hWr0
-      (lam := lam) (FP := (FP : ℝ)) FP.2 hρ hκ hcs hDst hDst0 hε0
+      (lam := lam) (FP := (FP : ℝ)) FP.val_nonneg hρ hκ hcs hDst hDst0 hε0
       (G'.fam.identity v' u' γ').record.length_pos hn d hd
       (hdD.trans (G'.fam.identity v' u' γ').le_D) hQ0 (hQ d hd hdD)).trans hCw
   · -- the expressions
@@ -253,7 +253,7 @@ theorem pathMean_ledger_case (hζ : IsFastProfile D.ζ) (hΛ : 1 ≤ D.Λ) (hb :
       (mul_le_mul_of_nonneg_left ?_ hWr0))⟩
     split_ifs
     · exact le_rfl
-    · exact pmBound_nonneg D _ _ ρ n Dγ lam hK0 hW0 hc0 hε0.le FP.2 d
+    · exact pmBound_nonneg D _ _ ρ n Dγ lam hK0 hW0 hc0 hε0.le FP.val_nonneg d
 end
 
 /-! **Ledger: the ledger of a mean letter.** For a new identity `γ'` of `G'` whose source is the
@@ -373,8 +373,8 @@ theorem letterMean_ledger_case (hζ : IsFastProfile D.ζ) (hΛ : 1 ≤ D.Λ) (hb
     (hflux : ∀ (p : OddSlot) (ctx : StageCtx D b j₀ G'.level p) (d : ℕ)
       (I : DerivativeWord2 (d - 1)) (t : ℝ) (Y z : Vec 2), 2 ≤ d →
       G'.fam.flux p ctx v' u' γ' d I t Y z =
-        if IsAdmissibleChain D b j₀ G'.level p.1 (ctx.val.recenter D (D.eps (G'.level - 1) • Y))
-        then transferAt D G.level p.1 lam Dγ ((SuccSource.letterMean t₀ n h π).fluxOp ρ s₀ Cc) t
+        if IsAdmissibleChain D b j₀ G'.level p.val (ctx.val.recenter D (D.eps (G'.level - 1) • Y))
+        then transferAt D G.level p.val lam Dγ ((SuccSource.letterMean t₀ n h π).fluxOp ρ s₀ Cc) t
           (ctx.val.recenter D (D.eps (G'.level - 1) • Y)) z d I
         else 0)
     {Cw : ℝ}
@@ -383,7 +383,7 @@ theorem letterMean_ledger_case (hζ : IsFastProfile D.ζ) (hΛ : 1 ≤ D.Λ) (hb
     (hℓ : ∀ j : Fin h, 3 ≤ (G.fam.identity (π.step j).1 (π.step j).2.1 (π.step j).2.2).maxOrder →
       (G.fam.identity (π.step j).1 (π.step j).2.1 (π.step j).2.2).record.length ≤
         D.eps G.level)
-    {μ₀ : ℝ} (hμ₀ : ∀ j : Fin h, μ₀ ≤ compReserve kI (π.step j).1.1)
+    {μ₀ : ℝ} (hμ₀ : ∀ j : Fin h, μ₀ ≤ compReserve kI (π.step j).1.val)
     (hεn : ∀ k, 0 ≤ D.eps k) (hε0 : 0 < D.eps G'.level) (hε1 : D.eps G'.level ≤ 1)
     (hτ : 0 < ocTau D.α D.q D.Λ (G'.level + 1)) (hκ : 0 < D.kap G'.level)
     (hκ0 : 0 ≤ D.kap G.level) (hκle : D.kap G.level ≤ D.kap G'.level)
@@ -415,13 +415,13 @@ theorem letterMean_ledger_case (hζ : IsFastProfile D.ζ) (hΛ : 1 ≤ D.Λ) (hb
         (D.eps G'.level / (G'.fam.identity v' u' γ').record.length) ^ (d - 2) *
             ∑ α, ∑ c, θ d α c ≤ (G'.fam.identity v' u' γ').record.size) ∧
       ∀ (d : ℕ) (α : DerivativeWord2 (d - 1)) (c : Fin 2),
-        ∃ (e : (p : OddSlot) → Gen .ctx G'.level p.1) (Δ : ℝ)
+        ∃ (e : (p : OddSlot) → Gen .ctx G'.level p.val) (Δ : ℝ)
           (leaf : ∀ {s : GenSort} {i : ℕ} {p : ℤ}, Gen s i p → Option (ℝ → ℤ → ℝ≥0∞)),
           G'.IsExprFor v' u' γ' d α c e ∧ 0 < Δ ∧ LeavesCertified D b j₀ leaf ∧
           (∀ p, Gen.SolvedFree leaf (e p)) ∧
           ∑' h : ℤ, ENNReal.ofReal (Real.exp (3 * Real.pi * b * |(h : ℝ)|) *
               (1 + |(h : ℝ)|) ^ kI.Lstar) *
-            ⨆ p : OddSlot, ⨆ t ∈ ocPulseWindow D.α D.q D.Λ G'.level p.1,
+            ⨆ p : OddSlot, ⨆ t ∈ ocPulseWindow D.α D.q D.Λ G'.level p.val,
               genMode D κc Δ leaf (e p) (compReserve kI v'.val) h t
             ≤ ENNReal.ofReal (θ d α c) := by
   have hcs := EntryWeakProofs.weakData_cellScaleSq_pos D hΛ hζ hκb G.level
@@ -545,8 +545,8 @@ theorem copyQuad_ledger_case (hζ : IsFastProfile D.ζ) (hΛ : 1 ≤ D.Λ) (hb :
     (hflux : ∀ (p : OddSlot) (ctx : StageCtx D b j₀ G'.level p) (d : ℕ)
       (I : DerivativeWord2 (d - 1)) (t : ℝ) (Y z : Vec 2), 2 ≤ d →
       G'.fam.flux p ctx v' u' γ' d I t Y z =
-        if IsAdmissibleChain D b j₀ G'.level p.1 (ctx.val.recenter D (D.eps (G'.level - 1) • Y))
-        then transferAt D G.level p.1 1 2 ((SuccSource.copyQuad t₀ h π).fluxOp ρ s₀ Cc) t
+        if IsAdmissibleChain D b j₀ G'.level p.val (ctx.val.recenter D (D.eps (G'.level - 1) • Y))
+        then transferAt D G.level p.val 1 2 ((SuccSource.copyQuad t₀ h π).fluxOp ρ s₀ Cc) t
           (ctx.val.recenter D (D.eps (G'.level - 1) • Y)) z d I
         else 0)
     (hmax' : (G'.fam.identity v' u' γ').maxOrder = 2) {Cw : ℝ}
@@ -555,7 +555,7 @@ theorem copyQuad_ledger_case (hζ : IsFastProfile D.ζ) (hΛ : 1 ≤ D.Λ) (hb :
     (hℓ : ∀ j : Fin h, 3 ≤ (G.fam.identity (π.step j).1 (π.step j).2.1 (π.step j).2.2).maxOrder →
       (G.fam.identity (π.step j).1 (π.step j).2.1 (π.step j).2.2).record.length ≤
         D.eps G.level)
-    (hres : ∀ j : Fin h, compReserve kI v'.val ≤ compReserve kI (π.step j).1.1)
+    (hres : ∀ j : Fin h, compReserve kI v'.val ≤ compReserve kI (π.step j).1.val)
     (hεn : ∀ k, 0 ≤ D.eps k) (hε0 : 0 < D.eps G'.level) (hε1 : D.eps G'.level ≤ 1)
     (hτ : 0 < ocTau D.α D.q D.Λ (G'.level + 1)) (hκ : 0 < D.kap G'.level)
     (hη0 : 0 ≤ D.kap G.level / D.kap (G.level - 1))
@@ -582,13 +582,13 @@ theorem copyQuad_ledger_case (hζ : IsFastProfile D.ζ) (hΛ : 1 ≤ D.Λ) (hb :
         (D.eps G'.level / (G'.fam.identity v' u' γ').record.length) ^ (d - 2) *
             ∑ α, ∑ c, θ d α c ≤ (G'.fam.identity v' u' γ').record.size) ∧
       ∀ (d : ℕ) (α : DerivativeWord2 (d - 1)) (c : Fin 2),
-        ∃ (e : (p : OddSlot) → Gen .ctx G'.level p.1) (Δ : ℝ)
+        ∃ (e : (p : OddSlot) → Gen .ctx G'.level p.val) (Δ : ℝ)
           (leaf : ∀ {s : GenSort} {i : ℕ} {p : ℤ}, Gen s i p → Option (ℝ → ℤ → ℝ≥0∞)),
           G'.IsExprFor v' u' γ' d α c e ∧ 0 < Δ ∧ LeavesCertified D b j₀ leaf ∧
           (∀ p, Gen.SolvedFree leaf (e p)) ∧
           ∑' h : ℤ, ENNReal.ofReal (Real.exp (3 * Real.pi * b * |(h : ℝ)|) *
               (1 + |(h : ℝ)|) ^ kI.Lstar) *
-            ⨆ p : OddSlot, ⨆ t ∈ ocPulseWindow D.α D.q D.Λ G'.level p.1,
+            ⨆ p : OddSlot, ⨆ t ∈ ocPulseWindow D.α D.q D.Λ G'.level p.val,
               genMode D κc Δ leaf (e p) (compReserve kI v'.val) h t
             ≤ ENNReal.ofReal (θ d α c) := by
   have hDm2 : 2 ≤ Dm := hmax' ▸ (G'.fam.identity v' u' γ').le_D
@@ -681,7 +681,7 @@ theorem slotFamRepP_covLetter_of_path {G : GenStage D hr Dm b j₀} (hΛ : 1 ≤
     (Cc : RealChain → ℕ → ℕ → LiftCoeff (Fin (h + 1)) (fun _ => ℝ)) {sX sZ N R : ℕ}
     (hset : CutoffLiftSetup D b j₀ G.exports G.level k ρ (pathEdgesAt G π ⟨k, hk⟩) Cc sX sZ N R)
     (κ : MajConsts) {Δ μ₀ : ℝ} {S Kg Kd : ℝ≥0} (hXok : (oldCtx hcert κ Δ μ₀ S Kg Kd).Ok)
-    (hμ : ∀ j : Fin h, μ₀ ≤ compReserve kI (π.step j).1.1)
+    (hμ : ∀ j : Fin h, μ₀ ≤ compReserve kI (π.step j).1.val)
     (hSl : ENNReal.ofReal |ρ| * (κ.Cslow / ENNReal.ofReal (D.eps (G.level - 1) * Δ)) ≤ S)
     (hη0 : 0 ≤ D.kap G.level / D.kap (G.level - 1))
     (hη1 : D.kap G.level / D.kap (G.level - 1) ≤ 1) (hL₀ : UEnv.liftWt Dm h N ≤ kI.Lstar)
@@ -734,8 +734,8 @@ theorem letterCov_ledger_case (hζ : IsFastProfile D.ζ) (hΛ : 1 ≤ D.Λ) (hb 
     (hflux : ∀ (p : OddSlot) (ctx : StageCtx D b j₀ G'.level p) (d : ℕ)
       (I : DerivativeWord2 (d - 1)) (t : ℝ) (Y z : Vec 2), 2 ≤ d →
       G'.fam.flux p ctx v' u' γ' d I t Y z =
-        if IsAdmissibleChain D b j₀ G'.level p.1 (ctx.val.recenter D (D.eps (G'.level - 1) • Y))
-        then transferAt D G.level p.1 lam Dγ
+        if IsAdmissibleChain D b j₀ G'.level p.val (ctx.val.recenter D (D.eps (G'.level - 1) • Y))
+        then transferAt D G.level p.val lam Dγ
           ((SuccSource.letterCov t₀ n h a a' π).fluxOp ρ 0 Cc) t
           (ctx.val.recenter D (D.eps (G'.level - 1) • Y)) z d I
         else 0)
@@ -745,7 +745,7 @@ theorem letterCov_ledger_case (hζ : IsFastProfile D.ζ) (hΛ : 1 ≤ D.Λ) (hb 
     (hℓ : ∀ j : Fin h, 3 ≤ (G.fam.identity (π.step j).1 (π.step j).2.1 (π.step j).2.2).maxOrder →
       (G.fam.identity (π.step j).1 (π.step j).2.1 (π.step j).2.2).record.length ≤
         D.eps G.level)
-    {μ₀ : ℝ} (hμ₀ : ∀ j : Fin h, μ₀ ≤ compReserve kI (π.step j).1.1)
+    {μ₀ : ℝ} (hμ₀ : ∀ j : Fin h, μ₀ ≤ compReserve kI (π.step j).1.val)
     (hεn : ∀ k, 0 ≤ D.eps k) (hε0 : 0 < D.eps G'.level) (hε1 : D.eps G'.level ≤ 1)
     (hτ : 0 < ocTau D.α D.q D.Λ (G'.level + 1)) (hκ : 0 < D.kap G'.level)
     (hκκ : D.kap G.level = D.κ G.level) (hκκ' : D.kap (G.level - 1) = D.κ (G.level - 1))
@@ -780,13 +780,13 @@ theorem letterCov_ledger_case (hζ : IsFastProfile D.ζ) (hΛ : 1 ≤ D.Λ) (hb 
         (D.eps G'.level / (G'.fam.identity v' u' γ').record.length) ^ (d - 2) *
             ∑ α, ∑ c, θ d α c ≤ (G'.fam.identity v' u' γ').record.size) ∧
       ∀ (d : ℕ) (α : DerivativeWord2 (d - 1)) (c : Fin 2),
-        ∃ (e : (p : OddSlot) → Gen .ctx G'.level p.1) (Δ : ℝ)
+        ∃ (e : (p : OddSlot) → Gen .ctx G'.level p.val) (Δ : ℝ)
           (leaf : ∀ {s : GenSort} {i : ℕ} {p : ℤ}, Gen s i p → Option (ℝ → ℤ → ℝ≥0∞)),
           G'.IsExprFor v' u' γ' d α c e ∧ 0 < Δ ∧ LeavesCertified D b j₀ leaf ∧
           (∀ p, Gen.SolvedFree leaf (e p)) ∧
           ∑' h : ℤ, ENNReal.ofReal (Real.exp (3 * Real.pi * b * |(h : ℝ)|) *
               (1 + |(h : ℝ)|) ^ kI.Lstar) *
-            ⨆ p : OddSlot, ⨆ t ∈ ocPulseWindow D.α D.q D.Λ G'.level p.1,
+            ⨆ p : OddSlot, ⨆ t ∈ ocPulseWindow D.α D.q D.Λ G'.level p.val,
               genMode D κc Δ leaf (e p) (compReserve kI v'.val) h t
             ≤ ENNReal.ofReal (θ d α c) := by
   have hcs := EntryWeakProofs.weakData_cellScaleSq_pos D hΛ hζ hκb G.level
@@ -857,13 +857,13 @@ def LedgerConcl (kI : InvConsts) (κc : MajConsts) (G' : GenStage D hr Dm b j₀
       (D.eps G'.level / (G'.fam.identity v' u' γ').record.length) ^ (d - 2) *
           ∑ α, ∑ c, θ d α c ≤ (G'.fam.identity v' u' γ').record.size) ∧
     ∀ (d : ℕ) (α : DerivativeWord2 (d - 1)) (c : Fin 2),
-      ∃ (e : (p : OddSlot) → Gen .ctx G'.level p.1) (Δ : ℝ)
+      ∃ (e : (p : OddSlot) → Gen .ctx G'.level p.val) (Δ : ℝ)
         (leaf : ∀ {s : GenSort} {i : ℕ} {p : ℤ}, Gen s i p → Option (ℝ → ℤ → ℝ≥0∞)),
         G'.IsExprFor v' u' γ' d α c e ∧ 0 < Δ ∧ LeavesCertified D b j₀ leaf ∧
         (∀ p, Gen.SolvedFree leaf (e p)) ∧
         ∑' h : ℤ, ENNReal.ofReal (Real.exp (3 * Real.pi * b * |(h : ℝ)|) *
             (1 + |(h : ℝ)|) ^ kI.Lstar) *
-          ⨆ p : OddSlot, ⨆ t ∈ ocPulseWindow D.α D.q D.Λ G'.level p.1,
+          ⨆ p : OddSlot, ⨆ t ∈ ocPulseWindow D.α D.q D.Λ G'.level p.val,
             genMode D κc Δ leaf (e p) (compReserve kI v'.val) h t
           ≤ ENNReal.ofReal (θ d α c)
 
@@ -1016,7 +1016,7 @@ theorem hℓ (hF : StepFacts kI G G' P Cu) (v u : CompIn G.comps) (γ : G.fam.Γ
 
 /-- The targets of the steps of a path have at least the reserve of its target. -/
 theorem hres_path (hF : StepFacts kI G G' P Cu) {h : ℕ} (π : StagePath G h) (j : Fin h) :
-    compReserve kI π.tgt ≤ compReserve kI (π.step j).1.1 :=
+    compReserve kI π.tgt ≤ compReserve kI (π.step j).1.val :=
   compReserve_anti kI (stagePath_grade_step_le_tgt hF.hgrade π j)
 
 end StepFacts

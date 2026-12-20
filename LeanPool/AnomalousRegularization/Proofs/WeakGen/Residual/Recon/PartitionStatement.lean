@@ -453,7 +453,7 @@ def weakReconPartitionFactor (O : WeakReconPartitionOrders A)
 
 /-- The literal partition sum in the free-length reconstruction window. -/
 def weakReconPartitionField (c : WeakPassageInstance plan R) (r : WeakPassageRun c) (i : ℕ)
-    (Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn (c.stage i).comps) (fun v => ScalarH v.1.root))
+    (Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn (c.stage i).comps) (fun v => ScalarH v.val.root))
     (f : WeakField (c.stage i)) : WeakField (c.stage i) :=
   fun t x => ∑ k ∈ ocObsPulses c.D.α c.D.q c.D.Λ i (r.tq i) (r.a + A.T₀),
     deriv (ocCutoff c.D.α c.D.q c.D.Λ i k) t •
@@ -474,7 +474,7 @@ def WeakReconPartitionStatement (plan : WeakPassagePlan)
   ∀ {B : WeakCoefficientBase} {A : WeakCoefficientPhysical B} {R : WeakPassageRequest A}
     (c : WeakPassageInstance plan R) (r : WeakPassageRun c) (i : ℕ),
     c.M < i → i ≤ c.M + A.Jw → ∀ sX sZ : ℕ,
-  ∀ Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn (c.stage i).comps) (fun v => ScalarH v.1.root),
+  ∀ Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn (c.stage i).comps) (fun v => ScalarH v.val.root),
     IsWeakReadoutLifts i A.Nw (A.Jw * A.Rw) sX sZ (c.stage i) Cc →
   ∀ rs : ℝ, 0 < rs → rs ≤ c.D.eps i → ∀ f : WeakField (c.stage i),
     (∀ t ∈ Set.Icc (r.tq i) (r.a + A.T₀),

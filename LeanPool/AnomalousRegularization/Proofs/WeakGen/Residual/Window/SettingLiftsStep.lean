@@ -612,7 +612,7 @@ theorem weakCap_ellipticity (hell : WeakPassageEllOK plan) (c : WeakPassageInsta
       B.α B.s B.q B.hα₀ B.hα₁ B.hs₀ B.hs₁ B.hq A.Λ hΛ128 B.ζ B.hζ) ≤ c.M := by
     simpa [weakEllLevel, hΛ128] using hM
   intro t ht X ξ
-  exact hspec (CompIn (c.stage i).comps) (fun v => ScalarH v.1.root) c.Dm c.D c.alpha c.q_eq
+  exact hspec (CompIn (c.stage i).comps) (fun v => ScalarH v.val.root) c.Dm c.D c.alpha c.q_eq
     c.base_eq c.profile_eq c.streams
     (by rw [c.alpha, c.q_eq, c.base_eq, c.profile_eq, c.terminal]; exact c.band) i (by omega) k hk
     (c.D.eps (i - 1))

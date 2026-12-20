@@ -100,8 +100,8 @@ def nativeContextKernelOperator
     (hshift : G.IsShiftInvariant) (hΛ : 1 ≤ D.Λ) (hi : 1 ≤ G.level) (hj : j₀ ≤ G.level) (hb : 0 <
       bw)
     (hε : 0 < D.eps (G.level - 1))
-    (hm : ∀ v : CompIn G.comps, 0 ≤ compReserve kI v.1)
-    (hm2 : ∀ v : CompIn G.comps, compReserve kI v.1 ≤ 2)
+    (hm : ∀ v : CompIn G.comps, 0 ≤ compReserve kI v.val)
+    (hm2 : ∀ v : CompIn G.comps, compReserve kI v.val ≤ 2)
     (a b ρ ν : ℝ) (n : ℕ) (hab : a ≤ b) (hρ : 0 < ρ)
     (hρε : ρ ≤ D.eps (G.level - 1)) (hν : 0 < ν) (hD : 2 ≤ Dm)
     (π : CompIn G.comps → ℝ) (hπ : ∀ v, 0 < π v)
@@ -112,25 +112,25 @@ def nativeContextKernelOperator
     (θ : ℝ) (hθ : θ ≤ 1 / 8)
     (hschur : SchurBound θ (kernelSchurMatrix ν ρ π n Dm a b c
       (fun v u γ => (G.kernelOf P seedK freshK v u γ).width)
-      (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.1.root))
-      (fun v u γ d => G.physCoeff v u γ d.1))) :
-    KernelEnergy.TorusKernelOperator (h := fun v : CompIn G.comps => hr v.1.root)
-      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.1.root) a b ρ ν n Dm where
+      (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.val.root))
+      (fun v u γ d => G.physCoeff v u γ d.val))) :
+    KernelEnergy.TorusKernelOperator (h := fun v : CompIn G.comps => hr v.val.root)
+      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.val.root) a b ρ ν n Dm where
   htime := hab
   radius_pos := hρ
   diffusivity_pos := hν
   order_ge_two := hD
   π := π
   hπ := hπ
-  B := fun v u γ d => G.physCoeff v u γ d.1
+  B := fun v u γ d => G.physCoeff v u γ d.val
   hB_meas := fun v u γ d => native_physCoeff_joint_measurable_of_context hG hpar hnat
-    hΛ hi hj hb hε a b hm hm2 v u γ d.1
+    hΛ hi hj hb hε a b hm hm2 v u γ d.val
   hB_smooth := fun v u γ d t ht => native_physCoeff_all_order_smooth hG hpar hnat
-    hi hj hb hε a b v u γ (hm v) (hm2 v) n d.1 t ht
-  hB_per := fun v u γ d t _ => native_physCoeff_periodic hnat hshift v u γ d.1 t
+    hi hj hb hε a b v u γ (hm v) (hm2 v) n d.val t ht
+  hB_per := fun v u γ d t _ => native_physCoeff_periodic hnat hshift v u γ d.val t
   hB_fin := fun v u γ d => native_physCoeff_all_order_seminorm_finite hG hpar hnat
-    hi hj hb hε a b v u γ (hm v) (hm2 v) ρ hρ hρε n d.1
-  C := fun _ u _ => ContinuousLinearMap.id ℝ (hr u.1.root)
+    hi hj hb hε a b v u γ (hm v) (hm2 v) ρ hρ hρε n d.val
+  C := fun _ u _ => ContinuousLinearMap.id ℝ (hr u.val.root)
   S := G.sysS P seedK freshK φ₀ hφ₀
   c := c
   r := fun v u γ => (G.kernelOf P seedK freshK v u γ).width

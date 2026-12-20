@@ -143,7 +143,7 @@ theorem isCleanupChain_time_measurable_clm {sX sZ A : ℕ} (hsX : 1 ≤ sX) (hsZ
     ∀ j, j < A → ∀ X z k, Measurable (fun τ => L (V j (Set.projIcc a b hab τ) X z k)) := by
   intro j hj X z k
   have hmem : ∀ τ : ℝ, (Set.projIcc a b hab τ : ℝ) ∈ Set.Icc a b := fun τ =>
-    (Set.projIcc a b hab τ).2
+    (Set.projIcc a b hab τ).property
   have hd := fun τ : ℝ => clm_data_facts (hf _ (hmem τ)) (hfp _ (hmem τ)) (hfm _ (hmem τ))
     (hF _ (hmem τ)) (hFp _ (hmem τ)) (hFm _ (hmem τ)) L
   have e : (fun τ => L (V j (Set.projIcc a b hab τ) X z k)) = fun τ =>
@@ -182,7 +182,7 @@ theorem cleanupSource_time_measurable_clm {sX sZ A : ℕ} (hsX : 1 ≤ sX) (hsZ 
       (fun τ => L (cleanupSource (fun j => V j (Set.projIcc a b hab τ)) A X z)) := by
   intro X z
   have hmem : ∀ τ : ℝ, (Set.projIcc a b hab τ : ℝ) ∈ Set.Icc a b := fun τ =>
-    (Set.projIcc a b hab τ).2
+    (Set.projIcc a b hab τ).property
   have hd := fun τ : ℝ => clm_data_facts (hf _ (hmem τ)) (hfp _ (hmem τ)) (hfm _ (hmem τ))
     (hF _ (hmem τ)) (hFp _ (hmem τ)) (hFm _ (hmem τ)) L
   have e : (fun τ => L (cleanupSource (fun j => V j (Set.projIcc a b hab τ)) A X z)) =

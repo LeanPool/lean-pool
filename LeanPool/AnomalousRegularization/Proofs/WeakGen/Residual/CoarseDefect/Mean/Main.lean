@@ -61,7 +61,7 @@ theorem Case.nativeData_agree (hcommon : WeakPassageCommonOK plan) (x : Case pla
 /-- The literal pulse mean flux may be read on the unmasked incoming native data. -/
 theorem Case.pulseMean_native (hcommon : WeakPassageCommonOK plan) (x : Case plan R)
     (k : ℤ) (hk : k ∈ x.pulses) (hj : x.c.j₀ ≤ (x.c.stage x.i).level)
-    (a : ℝ → Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.1.root)
+    (a : ℝ → Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.val.root)
     (n : ℕ) (t : ℝ) (ht : t ∈ x.interval) (hne : x.weight k t ≠ 0)
     (y : Vec 2) (v : CompIn (x.c.stage x.i).comps) :
     pulseMeanFluxEuler x.clock x.length x.contrast n x.grade
@@ -72,11 +72,11 @@ theorem Case.pulseMean_native (hcommon : WeakPassageCommonOK plan) (x : Case pla
   have hwin := (weakCoarsePulseGeometry hcommon x).support k hk t ht hne
   have hag := x.nativeData_agree hcommon k (CycleComparison.LiftSetting.obsPulse_odd hk) hj _ hwin
   let Q : LiftOperatorData (CompIn (x.c.stage x.i).comps)
-      (fun v => ScalarH v.1.root) x.cap :=
+      (fun v => ScalarH v.val.root) x.cap :=
     x.nativeData k (CycleComparison.LiftSetting.obsPulse_odd hk) hj
   let Q' : LiftOperatorData (CompIn (x.c.stage x.i).comps)
-      (fun v => ScalarH v.1.root) x.cap := x.data k
-  let b : ℝ → Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.1.root :=
+      (fun v => ScalarH v.val.root) x.cap := x.data k
+  let b : ℝ → Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.val.root :=
     fun s X => a (x.clock * s) (x.chart k (x.clock * s) (x.length • X))
   have he := liftFluxX_congr_data Q Q' hag.1 (x.input.CcR x.i k) b x.grade n hag.2
   change pulseMeanFluxEuler x.clock x.length x.contrast n x.grade Q' (x.input.CcR x.i k)

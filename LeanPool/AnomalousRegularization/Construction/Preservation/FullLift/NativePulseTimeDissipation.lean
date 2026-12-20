@@ -170,8 +170,8 @@ theorem nativeSlotLift_positive_chart_transport_dissipation_bound
     (Ψ : Vec 2 → Vec 2) (hΨ : ContDiff ℝ (r : ℕ∞) Ψ)
     (hJΨ : ChartTransport.JetBound Ψ r C (liftLength D G.level))
     (β : DerivativeWord2 r) (x : Vec 2) (hinv : Φ (Ψ x) = x) (t : ℝ)
-    (ht : t ∈ Set.Icc (D.slotStart G.level slot.1 / D.cellScaleSq G.level)
-      ((((slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
+    (ht : t ∈ Set.Icc (D.slotStart G.level slot.val / D.cellScaleSq G.level)
+      ((((slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
     (v : CompIn G.comps) :
     Real.sqrt ν * εc ^ n * (rs ^ (r - 1) * ‖orderedDerivative β (fun Y => liftApply n
       (slotLift.coeff hh n)
@@ -463,8 +463,8 @@ theorem nativeSlotLift_pulse_contDiff
     (Φ : Vec 2 → Vec 2) (hΦ : ContDiff ℝ ((P₀ + N : ℕ) : ℕ∞) Φ)
     (Ψ : Vec 2 → Vec 2) (hΨ : ContDiff ℝ (r : ℕ∞) Ψ)
     (c e εc τ : ℝ)
-    (ht : c⁻¹ * τ ∈ Set.Icc (D.slotStart G.level slot.1 / D.cellScaleSq G.level)
-      ((((slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
+    (ht : c⁻¹ * τ ∈ Set.Icc (D.slotStart G.level slot.val / D.cellScaleSq G.level)
+      ((((slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
     (v : CompIn G.comps) :
     ContDiff ℝ (r : ℕ∞) (fun Y => pulsePhysicalLift c (liftLength D G.level) e εc N H
       slotLift.coeff (fun _ => Φ) (fun _ => Ψ) (fun _ => f) τ Y v) := by
@@ -490,8 +490,8 @@ theorem nativeSlotLift_time_pulse_contDiff
     (ha : ContDiff ℝ ((P₀ + N : ℕ) : ℕ∞) (a (c * (c⁻¹ * τ))))
     (hchart : ContDiff ℝ ((P₀ + N : ℕ) : ℕ∞) (chart (c * (c⁻¹ * τ))))
     (hlabel : ContDiff ℝ (r : ℕ∞) (label τ))
-    (ht : c⁻¹ * τ ∈ Set.Icc (D.slotStart G.level slot.1 / D.cellScaleSq G.level)
-      ((((slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
+    (ht : c⁻¹ * τ ∈ Set.Icc (D.slotStart G.level slot.val / D.cellScaleSq G.level)
+      ((((slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
     (v : CompIn G.comps) :
     ContDiff ℝ (r : ℕ∞) (fun Y => pulsePhysicalLift c (liftLength D G.level) e εc N H
       slotLift.coeff chart label a τ Y v) := by
@@ -671,8 +671,8 @@ theorem nativeSlotLift_pulse_dissipation_word_bound
       : εc ≤ 1)
     {ν B : ℝ} (hν : 0 < ν) (hB : 0 < B)
     (hc : εc = (e / Real.sqrt ν * Real.sqrt B) / liftLength D G.level)
-    (ht : c⁻¹ * τ ∈ Set.Icc (D.slotStart G.level slot.1 / D.cellScaleSq G.level)
-      ((((slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
+    (ht : c⁻¹ * τ ∈ Set.Icc (D.slotStart G.level slot.val / D.cellScaleSq G.level)
+      ((((slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
     (v : CompIn G.comps) :
     Real.sqrt ν * (rs ^ (r - 1) * ‖orderedDerivative β (fun Y =>
       pulsePhysicalLift c (liftLength D G.level) e εc N H slotLift.coeff
@@ -771,8 +771,8 @@ theorem nativeSlotLift_pulse_fixed_matrix_dissipation_word_bound
       : εc ≤ 1)
     {ν B : ℝ} (hν : 0 < ν) (hB : 0 < B)
     (hc : εc = (e / Real.sqrt ν * Real.sqrt B) / liftLength D G.level)
-    (ht : c⁻¹ * τ ∈ Set.Icc (D.slotStart G.level slot.1 / D.cellScaleSq G.level)
-      ((((slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
+    (ht : c⁻¹ * τ ∈ Set.Icc (D.slotStart G.level slot.val / D.cellScaleSq G.level)
+      ((((slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
     (v : CompIn G.comps) :
     Real.sqrt ν * (rs ^ (r - 1) * ‖orderedDerivative β (fun Y =>
       pulsePhysicalLift c (liftLength D G.level) e εc N H slotLift.coeff
@@ -839,10 +839,10 @@ theorem successor_shift_invariant_of_cellScaleSq_nonneg
     · by_cases hdg : ∃ m, G'.prov v u γ = Prov.letter m .diag []
       · obtain ⟨-, -, -, -, -, -, e, _, Cc0, -, hDL, hmain⟩ := hsucc
         obtain ⟨hp, -, -, hfl⟩ := hmain v u γ
-        have hdg' : (e v u γ).1.IsDiag := by
+        have hdg' : (e v u γ).val.IsDiag := by
           obtain ⟨m, hm⟩ := hdg
-          have hps : (e v u γ).1.prov G.level = Prov.letter m .diag [] := hp ▸ hm
-          generalize (e v u γ).1 = s at hps ⊢
+          have hps : (e v u γ).val.prov G.level = Prov.letter m .diag [] := hp ▸ hm
+          generalize (e v u γ).val = s at hps ⊢
           cases s with
           | letterDiag => trivial
           | _ => simp [SuccSource.prov] at hps
@@ -860,7 +860,7 @@ theorem successor_shift_invariant_of_cellScaleSq_nonneg
           fun m hm => hdg ⟨m, hm⟩
         obtain ⟨-, -, -, -, -, -, e, Cc, _, hLF, -, hmain⟩ := hsucc
         obtain ⟨hp, -, hfl, -⟩ := hmain v u γ
-        have hnd' : ¬ (e v u γ).1.IsDiag := by
+        have hnd' : ¬ (e v u γ).val.IsDiag := by
           have hdiag : ∀ s : SuccSource G, s.prov G.level = G'.prov v u γ → ¬ s.IsDiag := by
             intro s hps hdg
             cases s <;> simp only [SuccSource.IsDiag] at hdg
@@ -914,8 +914,8 @@ theorem nativeSlotLift_pulse_physical_dissipation_word_bound
       : εc ≤ 1)
     {ν B : ℝ} (hν : 0 < ν) (hB : 0 < B) (hνB : ν ≤ B)
     (hc : εc = (e / Real.sqrt ν * Real.sqrt B) / liftLength D G.level)
-    (ht : c⁻¹ * τ ∈ Set.Icc (D.slotStart G.level slot.1 / D.cellScaleSq G.level)
-      ((((slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
+    (ht : c⁻¹ * τ ∈ Set.Icc (D.slotStart G.level slot.val / D.cellScaleSq G.level)
+      ((((slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
     (v : CompIn G.comps) :
     Real.sqrt ν * (rs ^ (r - 1) * ‖orderedDerivative β (fun Y =>
       pulsePhysicalLift c (liftLength D G.level) e εc N H slotLift.coeff
@@ -1025,8 +1025,8 @@ theorem nativeSlotLift_time_pulse_dissipation_word_bound
       : εc ≤ 1)
     {ν B : ℝ} (hν : 0 < ν) (hB : 0 < B) (hνB : ν ≤ B)
     (hprice : εc = (e / Real.sqrt ν * Real.sqrt B) / liftLength D G.level)
-    (ht : c⁻¹ * τ ∈ Set.Icc (D.slotStart G.level slot.1 / D.cellScaleSq G.level)
-      ((((slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
+    (ht : c⁻¹ * τ ∈ Set.Icc (D.slotStart G.level slot.val / D.cellScaleSq G.level)
+      ((((slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
     (v : CompIn G.comps) :
     Real.sqrt ν * (rs ^ (r - 1) * ‖orderedDerivative β (fun Y =>
       pulsePhysicalLift c (liftLength D G.level) e εc N H slotLift.coeff

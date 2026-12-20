@@ -291,8 +291,8 @@ theorem WeakStageCorr.coeffIs (hcorr : WeakStageCorr G Gw K) :
   obtain ⟨γ, rfl⟩ := (e v u).surjective γ'
   obtain ⟨hsize, hlen, hord, hflux⟩ := hall v u γ
   refine ⟨v, u, γ, hlen, hord, hsize, fun d I c f hf p ctx t ht X z => ?_⟩
-  have hadm : IsAdmissibleChain D b j₀ G.level p.1 ctx.1 := hlev ▸ ctx.2
-  rw [hflux p ctx ⟨ctx.1, hadm⟩ rfl d I t X z, hf p ⟨ctx.1, hadm⟩ t (hlev ▸ ht) X z]
+  have hadm : IsAdmissibleChain D b j₀ G.level p.val ctx.val := hlev ▸ ctx.property
+  rw [hflux p ctx ⟨ctx.val, hadm⟩ rfl d I t X z, hf p ⟨ctx.val, hadm⟩ t (hlev ▸ ht) X z]
   simp only [hlev]
 
 end Transfer
@@ -312,7 +312,7 @@ theorem ctxSize_mono_reserve (hb : 0 ≤ b) (hε : ∀ k, 0 ≤ D.eps k) {i : �
     (hm : mres ≤ mres') (L : ℕ) :
     ctxSize D b j₀ i F mres L ≤ ctxSize D b j₀ i F mres' L :=
   tsum_le_tsum fun h => mul_le_mul' le_rfl
-    (iSup_mono fun p => CascadeInvariants.ctxModeSup_mono D hb hε j₀ i p.1 (F p) hm h)
+    (iSup_mono fun p => CascadeInvariants.ctxModeSup_mono D hb hε j₀ i p.val (F p) hm h)
 
 /-- The algebra of the witness inequality: with `0 < ρ ≤ 1` and `2 ≤ d ≤ n ≤ N`,
 `ρ^{-(d-2)} 2^d C s ρ^{n-2} ≤ 2^N C s`. -/
@@ -443,9 +443,9 @@ theorem weakStageCertificate_of_ingredients (encode : WeakCoefficientEncodingCho
     · rw [hlevw]; exact isGeneratedCtxFrom_of_noExports (hf p).1
     · rw [hlevw]; exact (hf p).2
     · rw [hlevw]
-      have hμ : compReserve (plan.constants c.inst.request).kW v'.1 ≤ 1 := by
+      have hμ : compReserve (plan.constants c.inst.request).kW v'.val ≤ 1 := by
         unfold compReserve
-        have : (0 : ℝ) ≤ (((plan.constants c.inst.request).kW.G0 + compGrade v'.1 : ℕ) : ℝ) /
+        have : (0 : ℝ) ≤ (((plan.constants c.inst.request).kW.G0 + compGrade v'.val : ℕ) : ℝ) /
             (((plan.constants c.inst.request).kW.Hprod : ℝ) + 1) := by positivity
         linarith
       exact (ctxSize_mono_reserve hb hε hμ _).trans hsz
@@ -510,7 +510,7 @@ letters only at levels `≥ i`. The weighted sum of their majorants, with the pr
 def WeakLedgerEntry (x : WeakPassageAt plan) (C mres : ℝ) (L : ℕ)
     (v u : CompIn (x.stage (x.i - 1)).comps) (γ : (x.stage (x.i - 1)).fam.Γ v u) : Prop :=
   ∀ (d : ℕ) (I : DerivativeWord2 (d - 1)) (k : Fin 2),
-    ∃ (e : (p : OddSlot) → Gen .ctx (x.stage (x.i - 1)).level p.1) (Δ : ℝ)
+    ∃ (e : (p : OddSlot) → Gen .ctx (x.stage (x.i - 1)).level p.val) (Δ : ℝ)
       (leaf : ∀ {s : GenSort} {i : ℕ} {p : ℤ}, Gen s i p → Option (ℝ → ℤ → ℝ≥0∞)),
       (∀ p : OddSlot, Gen.IsScheduled x.inst.D (e p) ∧ Gen.FromSeed noExports (e p)) ∧
       (∃ f : OddSlot → GenSort.Sem .ctx,
@@ -522,7 +522,7 @@ def WeakLedgerEntry (x : WeakPassageAt plan) (C mres : ℝ) (L : ℕ)
       ∑' h : ℤ, ENNReal.ofReal (Real.exp (3 * Real.pi * x.inst.physical.bw * |(h : ℝ)|) *
           (1 + |(h : ℝ)|) ^ L) *
         ⨆ p : OddSlot, ⨆ t ∈ ocPulseWindow x.inst.D.α x.inst.D.q x.inst.D.Λ (x.stage (x.i -
-          1)).level p.1,
+          1)).level p.val,
           genMode x.inst.D (weakKappa x.inst x.i) Δ leaf (e p) mres h t
         ≤ ENNReal.ofReal (C * ((x.stage (x.i - 1)).fam.identity v u γ).record.size *
           (((x.stage (x.i - 1)).fam.identity v u γ).record.length / x.inst.D.eps (x.stage (x.i -
@@ -614,7 +614,7 @@ structure WeakPassageWitness (P : ProvParams) (Mn : WeakMenu) (rW : ℝ) (Din : 
     (G G' : GenStage D ScalarH Dm b j₀) where
   /-- Match each target constituent to the valid weak source with its endpoints. -/
   e : ∀ v' u', G'.fam.Γ v' u' ≃ {s : WeakSource G //
-    s.Valid Mn.N Mn.R Din ∧ s.srcComp G.level = u'.1 ∧ s.tgtComp G.level = v'.1}
+    s.Valid Mn.N Mn.R Din ∧ s.srcComp G.level = u'.val ∧ s.tgtComp G.level = v'.val}
   /-- Constituent ordering index used by the weak passage. -/
   idx : ∀ v' u', G'.fam.Γ v' u' → ℕ
   /-- Lift coefficients for each weak source and admissible slot and chain. -/
@@ -631,16 +631,16 @@ structure WeakPassageWitness (P : ProvParams) (Mn : WeakMenu) (rW : ℝ) (Din : 
   idx_inj : ∀ v' u' (γ' : G'.fam.Γ v' u') v'' u'' (γ'' : G'.fam.Γ v'' u''),
     idx v' u' γ' = idx v'' u'' γ'' → v' = v'' ∧ u' = u'' ∧ HEq γ' γ''
   prov : ∀ v' u' (γ' : G'.fam.Γ v' u'),
-    G'.prov v' u' γ' = .seed (idx v' u' γ') ((e v' u' γ').1.weakTag P G.level rW Mn.η0)
+    G'.prov v' u' γ' = .seed (idx v' u' γ') ((e v' u' γ').val.weakTag P G.level rW Mn.η0)
   map : ∀ v' u' (γ' : G'.fam.Γ v' u'),
-    (G'.fam.identity v' u' γ').map = rootPathMap ScalarH u'.1.root [] v'.1.root
+    (G'.fam.identity v' u' γ').map = rootPathMap ScalarH u'.val.root [] v'.val.root
   flux : ∀ v' u' (γ' : G'.fam.Γ v' u') (p : OddSlot) (c : StageCtx D b j₀ G'.level p) (d : ℕ)
     (I : DerivativeWord2 (d - 1)) (t : ℝ) (X z : Vec 2), 2 ≤ d →
     G'.fam.flux p c v' u' γ' d I t X z =
       if IsAdmissibleChain D b j₀ G'.level p.val (c.val.recenter D (D.eps (G'.level - 1) • X))
-      then transferAt D G.level p.val ((e v' u' γ').1.lam G.level Mn.η0)
-        (e v' u' γ').1.degree
-        ((e v' u' γ').1.fluxOp (D.eps (G.level - 1)) (Cc (e v' u' γ').1) Cc0) t
+      then transferAt D G.level p.val ((e v' u' γ').val.lam G.level Mn.η0)
+        (e v' u' γ').val.degree
+        ((e v' u' γ').val.fluxOp (D.eps (G.level - 1)) (Cc (e v' u' γ').val) Cc0) t
         (c.val.recenter D (D.eps (G'.level - 1) • X)) z d I
       else 0
 
@@ -707,7 +707,7 @@ def WeakInheritedLedgerStatement (plan : WeakCoefficientPlan) (Kinh : WeakConstF
     WeakCertified C (weakReserve x.inst x.i) (weakWeight x.inst x.i) (x.stage x.i) →
       0 ≤ Kinh x.inst.request C ∧
       ∀ (w : CaseWitness x) v' u' (γ' : (x.stage (x.i - 1)).fam.Γ v' u'),
-        (w.e v' u' γ').1.IsInherited →
+        (w.e v' u' γ').val.IsInherited →
         WeakLedgerEntry x (Kinh x.inst.request C) (weakReserve x.inst (x.i - 1))
           (weakWeight x.inst (x.i - 1)) v' u' γ'
 
@@ -717,7 +717,7 @@ def WeakEddyLedgerStatement (plan : WeakCoefficientPlan) (Keddy : WeakConstFn) :
     WeakCertified C (weakReserve x.inst x.i) (weakWeight x.inst x.i) (x.stage x.i) →
       0 ≤ Keddy x.inst.request C ∧
       ∀ (w : CaseWitness x) v' u' (γ' : (x.stage (x.i - 1)).fam.Γ v' u'),
-        ¬ (w.e v' u' γ').1.IsInherited →
+        ¬ (w.e v' u' γ').val.IsInherited →
         WeakLedgerEntry x (Keddy x.inst.request C) (weakReserve x.inst (x.i - 1))
           (weakWeight x.inst (x.i - 1)) v' u' γ'
 
@@ -745,7 +745,7 @@ theorem weakPassageLedger_of_ingredients (Kinh Keddy : WeakConstFn)
   obtain ⟨hK1, hE1⟩ := hinh x C hC hW
   obtain ⟨hK2, hE2⟩ := heddy x C hC hW
   refine ⟨le_max_of_le_left hK1, fun v' u' γ' => ?_⟩
-  by_cases hk : (w.e v' u' γ').1.IsInherited
+  by_cases hk : (w.e v' u' γ').val.IsInherited
   · exact (hE1 w v' u' γ' hk).mono (le_max_left _ _)
   · exact (hE2 w v' u' γ' hk).mono (le_max_right _ _)
 

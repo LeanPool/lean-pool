@@ -55,18 +55,18 @@ theorem cascade_amplitude_product (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 
         Mnat kS seed n tS tf Ce τe r₀ D₀ →
       m₀ < n → n < M →
     ∀ (stage ext : ℕ → GenStage D ScalarH (succSchedD D₀ N p (H + 1)) bw j₀) (hist st tp : ℕ → ℝ)
-      (Preg : (j : ℕ) → (∀ v : CompIn (stage j).comps, TorusHk 0 (ScalarH v.1.root)) →ₗ[ℝ]
-        (∀ v : CompIn (stage j).comps, TorusHk Nout (ScalarH v.1.root))),
+      (Preg : (j : ℕ) → (∀ v : CompIn (stage j).comps, TorusHk 0 (ScalarH v.val.root)) →ₗ[ℝ]
+        (∀ v : CompIn (stage j).comps, TorusHk Nout (ScalarH v.val.root))),
       CascadeFrame law (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
         (succMenu Mnat r₀ D₀ H J N p npad sX sZ (succEta0 α q s)) seedK freshK φ₀ hφ₀ Mnat kI CI τe
         (succEta0 α q s) Kres (wordsUpTo (succAlphabetOf r₀ D₀ H J N p npad) (J + 1)).card p Nout
         Naux Q CQ Cp seed n m₀ tS t₀ tf stage ext hist st tp Preg →
-    ∀ (f : ∀ v : CompIn (stage n).comps, TorusHk 0 (ScalarH v.1.root))
-      (U : (j : ℕ) → ∀ v : CompIn (stage j).comps, ℝ → TorusHk 0 (ScalarH v.1.root))
-      (Uw : (j : ℕ) → ∀ v : CompIn (stage j).comps, ℝ → TorusHk 1 (ScalarH v.1.root))
+    ∀ (f : ∀ v : CompIn (stage n).comps, TorusHk 0 (ScalarH v.val.root))
+      (U : (j : ℕ) → ∀ v : CompIn (stage j).comps, ℝ → TorusHk 0 (ScalarH v.val.root))
+      (Uw : (j : ℕ) → ∀ v : CompIn (stage j).comps, ℝ → TorusHk 1 (ScalarH v.val.root))
       (Uk : (j : ℕ) → ∀ v u (_ : (stage j).fam.Γ v u), ℝ →
-        TorusHk (0 + (succSchedD D₀ N p (H + 1)) - 1) (ScalarH u.1.root))
-      (Y0 : (j : ℕ) → ∀ v : CompIn (stage j).comps, TorusHk 0 (ScalarH v.1.root)),
+        TorusHk (0 + (succSchedD D₀ N p (H + 1)) - 1) (ScalarH u.val.root))
+      (Y0 : (j : ℕ) → ∀ v : CompIn (stage j).comps, TorusHk 0 (ScalarH v.val.root)),
       Y0 n = f →
       (∀ j, m₀ ≤ j → j ≤ n →
         (stage j).IsRegSolution (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p) seedK freshK

@@ -76,7 +76,7 @@ theorem readout_isFluxRealization {S S' : Finset Comp} {K : ℕ} (m : ℕ) (E η
     (I : Set ℝ) (F : ∀ c : CompIn S', ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr c.1.root))
     (Fk : ∀ c : CompIn S', ℝ → TorusHk K (PiLp 2 (fun _ : Fin 2 => hr c.1.root)))
     (hF : IsFluxRealization (ι := CompIn S') (h := fun c => hr c.1.root) K I F Fk) :
-    IsFluxRealization (ι := CompIn S) (h := fun v => hr v.1.root) K I
+    IsFluxRealization (ι := CompIn S) (h := fun v => hr v.val.root) K I
       (readoutFlux (hr := hr) m E η (fun _ => True) F)
       (fun v t => succReadout (hr := fun r => PiLp 2 (fun _ : Fin 2 => hr r)) m E η K
         (fun c => Fk c t) v) := by
@@ -101,7 +101,7 @@ omit [∀ (r : ℕ), FiniteDimensional ℝ (hr r)] [∀ (r : ℕ), BorelSpace (h
 /-- **The filter-defect form from the rows of the successor.** -/
 theorem filterDefectForm_of_rows (P : ProvParams) (seedK freshK : ℕ → KernelSpec)
     (φ₀ : Vec 2 → ℝ) (G G' : GenStage D hr Dm b j₀) (m p kc : ℕ) (E η₀ : ℝ)
-    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (π : CompIn G.comps → ℝ)
+    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (π : CompIn G.comps → ℝ)
     (σ : CompIn G'.comps → ℝ) (tp tf ρ Y Cf : ℝ) (hν : 0 < D.κ (m - 1)) (hE : 0 ≤ E)
     (hCf : 0 ≤ Cf) (hπ : ∀ v, 0 < π v) (hσ : ∀ c, 0 < σ c)
     (hparent : ∀ c : CompIn G'.comps, compParent m c.1 ∈ G.comps)
@@ -114,7 +114,7 @@ theorem filterDefectForm_of_rows (P : ProvParams) (seedK freshK : ℕ → Kernel
       ContDiff ℝ ((kc + 2 * p : ℕ) : ℕ∞)
           (fun y => rootFluxDefect P seedK freshK φ₀ G G' aZ v' t y) ∧
         IsZ2Periodic (fun y => rootFluxDefect P seedK freshK φ₀ G G' aZ v' t y))
-    (hrows : HasFluxBound (ι := CompIn G'.comps) (h := fun v => hr v.1.root) (kc + 2 * p)
+    (hrows : HasFluxBound (ι := CompIn G'.comps) (h := fun v => hr v.val.root) (kc + 2 * p)
       (Set.Icc tp tf) (D.κ (m - 1)) ρ σ
       (fun v' t y => rootFluxDefect P seedK freshK φ₀ G G' aZ v' t y) Y) :
     FilterDefectForm P seedK freshK φ₀ G G' m p kc E η₀ aZ π tp tf ρ (Real.sqrt Cf * Y) := by
@@ -376,14 +376,14 @@ def ReconDegCtxAt (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : ℕ) (φ₀ : Vec 2 �
     [∀ r, CompleteSpace (hr r)] [∀ r, Nontrivial (hr r)]
     (c : BillCtx α s q ζ Λ φ₀ hφ₀ bw Ce τe kS r₀ D₀ H J N p nk Naux Nout npad sX sZ σ₀ kI CI Cw
       j₀ CQ Cpr Q T₀ hr), mStar ≤ c.m → c.tf = c.tp →
-    ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn c.G.comps) (fun v => hr v.1.root))
-      (PZ : ∀ v : CompIn c.G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root))
-      (aRep : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.1.root)
-      (û : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.1.root))
+    ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn c.G.comps) (fun v => hr v.val.root))
+      (PZ : ∀ v : CompIn c.G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root))
+      (aRep : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.val.root)
+      (û : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.val.root))
       (hlift : IsLiftedField c.G (c.G'.retained c.m H J) c.m p Naux N (succSchedR r₀ J H) sX sZ
         (succEta0 α q s) c.tp c.tf c.Y CcT PZ aRep û)
-      (aZ : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.1.root)
-      (aY : ℝ → Vec 2 → ∀ v : CompIn (c.G'.retained c.m H J).comps, hr v.1.root)
+      (aZ : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.val.root)
+      (aY : ℝ → Vec 2 → ∀ v : CompIn (c.G'.retained c.m H J).comps, hr v.val.root)
       (hZ : ∀ v, ∀ t ∈ Set.Icc c.tp c.tf, IsClassicalRep
         (succReadout c.m (c.D.eps (c.m - 1)) (succEta0 α q s) Naux (fun v' => c.Y v' t) v)
         (fun x => aZ t x v) Naux)
@@ -473,7 +473,7 @@ For `f = 0` the bound is `0`; an empty family is allowed. -/
 theorem weightedNorm_sub_comm {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)]
     [∀ r, InnerProductSpace ℝ (hr r)]
     [∀ r, CompleteSpace (hr r)] {S : Finset Comp} {k : ℕ} (ρ : ℝ) (π : CompIn S → ℝ)
-    (hπ : ∀ v, 0 < π v) (X Y : ∀ v : CompIn S, TorusHk k (hr v.1.root)) :
+    (hπ : ∀ v, 0 < π v) (X Y : ∀ v : CompIn S, TorusHk k (hr v.val.root)) :
     weightedNorm ρ π (fun _ => 1) (fun v => Y v - X v) =
       weightedNorm ρ π (fun _ => 1) (fun v => X v - Y v) := by
   have h : (fun v => Y v - X v) = -(fun v => X v - Y v) := by
@@ -568,19 +568,19 @@ variable {α s q : ℝ} {ζ : ℝ → ℝ} {Λ : ℕ} {φ₀ : Vec 2 → ℝ} {h
 
 /-- **The error solves the system with the forcing `(-R, -q)` from `t_p`.** -/
 theorem diff_solution
-    {U : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.1.root)}
-    {Uw : ∀ v : CompIn c.G.comps, ℝ → TorusHk 1 (hr v.1.root)}
+    {U : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.val.root)}
+    {Uw : ∀ v : CompIn c.G.comps, ℝ → TorusHk 1 (hr v.val.root)}
     {Uk : ∀ v u (_ : c.G.fam.Γ v u), ℝ →
-      TorusHk (0 + succSchedD D₀ N p (H + 1) - 1) (hr u.1.root)}
+      TorusHk (0 + succSchedD D₀ N p (H + 1) - 1) (hr u.val.root)}
     (hU : c.G.IsRegSolution (succProvParams c.D Cw kI.cr σ₀ (succEta0 α q s) N p) c.seedK c.freshK
       φ₀ hφ₀ (c.D.κ c.m) (streamVel (c.D.Φ c.m)) 0 c.s₀ c.tf c.f (fun _ _ => 0) (fun _ _ => 0)
       U Uw Uk)
-    {û : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.1.root)}
-    {wHat : ∀ v : CompIn c.G.comps, ℝ → TorusHk 1 (hr v.1.root)}
+    {û : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.val.root)}
+    {wHat : ∀ v : CompIn c.G.comps, ℝ → TorusHk 1 (hr v.val.root)}
     {yHat : ∀ v u (_ : c.G.fam.Γ v u), ℝ →
-      TorusHk (0 + succSchedD D₀ N p (H + 1) - 1) (hr u.1.root)}
-    {Rres : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (PiLp 2 (fun _ : Fin 2 => hr v.1.root))}
-    {qres : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.1.root)}
+      TorusHk (0 + succSchedD D₀ N p (H + 1) - 1) (hr u.val.root)}
+    {Rres : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (PiLp 2 (fun _ : Fin 2 => hr v.val.root))}
+    {qres : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.val.root)}
     (hû : c.G.IsRegSolution (succProvParams c.D Cw kI.cr σ₀ (succEta0 α q s) N p) c.seedK c.freshK
       φ₀ hφ₀ (c.D.κ c.m) (streamVel (c.D.Φ c.m)) 0 c.tp c.tf (fun v => û v c.tp) Rres qres û wHat
         yHat)
@@ -616,12 +616,12 @@ theorem tA_le_s0 (hΛ1 : 1 ≤ Λ) : c.tA ≤ c.s₀ := by
 /-- **The forced energy of the stage at order `0`** for a solution of the system on
 `[t_p, t_f]` with forcing `(F, g)`. -/
 theorem stage_bound (hsc : StageScale c) (htA : c.tA ≤ c.tp) (htp : c.tp ≤ c.tf)
-    (f0 : ∀ v : CompIn c.G.comps, TorusHk 0 (hr v.1.root))
-    (F : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
-    (g Δ : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.1.root))
-    (Δw : ∀ v : CompIn c.G.comps, ℝ → TorusHk 1 (hr v.1.root))
+    (f0 : ∀ v : CompIn c.G.comps, TorusHk 0 (hr v.val.root))
+    (F : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))
+    (g Δ : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.val.root))
+    (Δw : ∀ v : CompIn c.G.comps, ℝ → TorusHk 1 (hr v.val.root))
     (Δy : ∀ v u (_ : c.G.fam.Γ v u), ℝ →
-      TorusHk (0 + succSchedD D₀ N p (H + 1) - 1) (hr u.1.root))
+      TorusHk (0 + succSchedD D₀ N p (H + 1) - 1) (hr u.val.root))
     (hΔ : c.G.IsRegSolution (succProvParams c.D Cw kI.cr σ₀ (succEta0 α q s) N p) c.seedK
       c.freshK φ₀ hφ₀ (c.D.kap c.G.level) (streamVel (c.D.Φ c.m)) 0 c.tp c.tf f0 F g Δ Δw Δy)
     (hFm : ∀ v, AEStronglyMeasurable (F v) (volume.restrict (Set.Icc c.tp c.tf)))
@@ -654,8 +654,8 @@ theorem stage_bound (hsc : StageScale c) (htA : c.tA ≤ c.tp) (htp : c.tp ≤ c
 
 /-- The forcing words of `(-R, -q)` at the stage radius, from the residual norm. -/
 theorem forcing_words (hsc : StageScale c)
-    (Rres : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
-    (qres : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.1.root)) (resBound : ℝ)
+    (Rres : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))
+    (qres : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.val.root)) (resBound : ℝ)
     (hres : residualNorm (c.D.κ c.m) (c.G.mass c.law) (Set.Icc c.tp c.tf)
         (fun t x k v => ((Rres v t).toFunction.jet (valueIndex2 0) x) k)
         (fun t x v => (qres v t).toFunction.jet (valueIndex2 0) x) ≤ ENNReal.ofReal resBound) :
@@ -687,9 +687,9 @@ theorem forcing_words (hsc : StageScale c)
 
 /-- The last step: the strong energy bound gives the error norm bound. -/
 theorem error_final (hsc : StageScale c)
-    (Δ : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.1.root)) (f1 : ∀ v : CompIn c.G.comps,
-      TorusHk 0 (hr v.1.root))
-    (Δw : ∀ v : CompIn c.G.comps, ℝ → TorusHk 1 (hr v.1.root))
+    (Δ : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.val.root)) (f1 : ∀ v : CompIn c.G.comps,
+      TorusHk 0 (hr v.val.root))
+    (Δw : ∀ v : CompIn c.G.comps, ℝ → TorusHk 1 (hr v.val.root))
     (hΔw : ∀ v, MemLp (Δw v) 2 (volume.restrict (Set.Icc c.tp c.tf)))
     (X E₀ : ℝ)
     (hmain : strongEnergy (min (rhoStar c.D kI.c₀ c.G.level) (1 / 2048)) (c.D.κ c.m)
@@ -711,7 +711,7 @@ theorem error_final (hsc : StageScale c)
     AVRegularity.EntryTerminal.Route.grad_aemeasurable _ (hΔw i)
   have hobs := obsErrorNorm_le (c.D.κ c.m) (min (rhoStar c.D kI.c₀ c.G.level) (1 / 2048))
     hν.le (c.G.mass c.law) hπ c.tp c.tf Δ Δw hwm
-  have hwn : Real.sqrt (massNormSq (E := fun v : CompIn c.G.comps => hr v.1.root)
+  have hwn : Real.sqrt (massNormSq (E := fun v : CompIn c.G.comps => hr v.val.root)
       (K := fun _ => 0) (min (rhoStar c.D kI.c₀ c.G.level) (1 / 2048)) (c.G.mass c.law)
       (fun v => (f1 v).val)) = weightedNorm 1 (c.G.mass c.law) (fun _ => 1) f1 := by
     unfold weightedNorm massNormSq
@@ -737,16 +737,16 @@ theorem error_final (hsc : StageScale c)
 
 /-- The strong energy of the error from the difference solution. -/
 theorem error_stage (hsc : StageScale c) (htA : c.tA ≤ c.tp) (htp : c.tp ≤ c.tf)
-    (U : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.1.root))
-    (Uw : ∀ v : CompIn c.G.comps, ℝ → TorusHk 1 (hr v.1.root))
+    (U : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.val.root))
+    (Uw : ∀ v : CompIn c.G.comps, ℝ → TorusHk 1 (hr v.val.root))
     (Uk : ∀ v u (_ : c.G.fam.Γ v u), ℝ →
-      TorusHk (0 + succSchedD D₀ N p (H + 1) - 1) (hr u.1.root))
-    (û : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.1.root))
-    (wHat : ∀ v : CompIn c.G.comps, ℝ → TorusHk 1 (hr v.1.root))
+      TorusHk (0 + succSchedD D₀ N p (H + 1) - 1) (hr u.val.root))
+    (û : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.val.root))
+    (wHat : ∀ v : CompIn c.G.comps, ℝ → TorusHk 1 (hr v.val.root))
     (yHat : ∀ v u (_ : c.G.fam.Γ v u), ℝ →
-      TorusHk (0 + succSchedD D₀ N p (H + 1) - 1) (hr u.1.root))
-    (Rres : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
-    (qres : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.1.root))
+      TorusHk (0 + succSchedD D₀ N p (H + 1) - 1) (hr u.val.root))
+    (Rres : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))
+    (qres : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.val.root))
     (hΔ : c.G.IsRegSolution (succProvParams c.D Cw kI.cr σ₀ (succEta0 α q s) N p) c.seedK
       c.freshK φ₀ hφ₀ (c.D.κ c.m) (streamVel (c.D.Φ c.m)) 0 c.tp c.tf
       (fun v => U v c.tp - û v c.tp) (fun v t => (-1 : ℝ) • Rres v t)

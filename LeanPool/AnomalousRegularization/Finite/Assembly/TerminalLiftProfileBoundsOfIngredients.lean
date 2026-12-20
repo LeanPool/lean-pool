@@ -66,7 +66,7 @@ def EntryTerminalStatement : Prop :=
     ∃ (stage : ℕ → GenStage D ScalarH (termD0bar NT pT (1 + Jw * Nw) (Jw * Rw)) bw j₀) (Gw :
       GenStage D ScalarH (termD0bar NT pT (1 + Jw * Nw) (Jw * Rw)) bw j₀) (lawW : BirthLaw)
       (ιw : CompIn (stage M).comps ≃ CompIn Gw.comps) (aM : ℝ)
-      (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.1.root))
+      (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.val.root))
       (W : (i : ℕ) → ℝ → (CompIn (stage i).comps → Vec 2 → ℝ) → Vec 2 → ℝ),
       IsWeakConstruction D PW (⟨Nw, Rw, sXT, sZT, η₀, M + Jw⟩ : WeakMenu) M Jw (D.termRW σw M) 0
         stage ∧
@@ -75,9 +75,9 @@ def EntryTerminalStatement : Prop :=
       IsWeakReadoutChain M Jw Nw 0 η₀ (fun _ => (Jw * Rw)) stage CcR W ∧
       IsWeakStage lawW PW φ₀ hφ₀ M (M + Jw) Jw (Jw * Rw) (1 + Jw * Nw) nW kW a T₀ σw CL Cχ (weakChi
         α q η₀) Gw aM ∧
-    ∃ (tp : ℝ) (Pterm : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root)) →ₗ[ℝ]
+    ∃ (tp : ℝ) (Pterm : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root)) →ₗ[ℝ]
         (∀ v : CompIn Gw.comps, TorusHk (max Kout (max (2 * k₀ + 2) (NT + 2 * pT + k₀ + 2)))
-          (ScalarH v.1.root)))
+          (ScalarH v.val.root)))
       (lawT : BirthLaw) (Gt' : GenStage D ScalarH (termD0bar NT pT (1 + Jw * Nw) (Jw * Rw)) bw j₀)
       (seed : GenStage D ScalarH (succSchedD (termD0bar NT pT (1 + Jw * Nw) (Jw * Rw)) N p (H + 1))
         bw j₀)
@@ -100,15 +100,15 @@ def EntryTerminalStatement : Prop :=
       ∀ (f : Vec 2 → ℝ) (θ : ℝ → Vec 2 → ℝ),
         IsWeakSolutionOn (streamVel (D.Φ (M + Jw))) (D.κ M) a (a + T₀) f θ →
       ∃ (tq : ℕ → ℝ)
-        (Ur : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk Kw (ScalarH v.1.root))
-        (Urw : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk (Kw + 1) (ScalarH v.1.root))
+        (Ur : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk Kw (ScalarH v.val.root))
+        (Urw : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk (Kw + 1) (ScalarH v.val.root))
         (Urk : (i : ℕ) → ∀ v u (_ : (stage i).fam.Γ v u), ℝ →
-          TorusHk (Kw + (termD0bar NT pT (1 + Jw * Nw) (Jw * Rw)) - 1) (ScalarH u.1.root))
-        (U₀ : ∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root))
-        (U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.1.root))
-        (Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kw + 1) (ScalarH v.1.root))
+          TorusHk (Kw + (termD0bar NT pT (1 + Jw * Nw) (Jw * Rw)) - 1) (ScalarH u.val.root))
+        (U₀ : ∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root))
+        (U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.val.root))
+        (Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kw + 1) (ScalarH v.val.root))
         (Uk Vk : ∀ v u (_ : Gw.fam.Γ v u), ℝ → TorusHk (Kw + (termD0bar NT pT (1 + Jw * Nw) (Jw *
-          Rw)) - 1) (ScalarH u.1.root)),
+          Rw)) - 1) (ScalarH u.val.root)),
         IsWeakReduction PW φ₀ hφ₀ nW M Jw Kw 0 a (a + T₀) θ stage tq Ur Urw Urk ∧
         tq (M + 1) = aM ∧ (U₀ = fun v => rerootFamily ιw (Ur M) v aM) ∧ U = rerootFamily ιw (Ur M) ∧
         IsWeakPaired PW φ₀ hφ₀ lawW M Kw Lt nW a T₀ σw (weakChi α q η₀) cK CK f Gw aM U₀ U V Uw Vw
@@ -119,7 +119,7 @@ def EntryTerminalStatement : Prop :=
           (le_trans (by omega : k₀ ≤ 2 * k₀ + 2) (le_trans (le_max_left _ _) (le_max_right Kout
           _))) cr cK C QT f Gw aM tp Pterm V ∧
         ∃ Z : ∀ v : CompIn (Gt'.retained M 1 RT).comps, ℝ → TorusHk (max Kout (max (2 * k₀ + 2) (NT
-          + 2 * pT + k₀ + 2))) (ScalarH v.1.root),
+          + 2 * pT + k₀ + 2))) (ScalarH v.val.root),
           TerminalFamilyClauses (termProvParams D Cw cr tT η₀ NT pT M)
             (fun _ => isoPairedKernel (D.termRW σw M) nW)
             (fun _ => isoPairedKernel (D.termRNew cr tT M) nT) φ₀ hφ₀ lawW lawT rootM M (max Kout
@@ -175,8 +175,8 @@ def TerminalLiftRepStatement : Prop :=
       (aM : ℝ),
       IsWeakStage lawW PW φ₀ hφ₀ M (M + Jw) Jw (Jw * Rw) (1 + Jw * Nw) nW kW a T₀ σw CL Cχ
         (weakChi α q η₀) Gw aM →
-    ∀ (tp : ℝ) (Pterm : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root)) →ₗ[ℝ]
-        (∀ v : CompIn Gw.comps, TorusHk Kp (ScalarH v.1.root))),
+    ∀ (tp : ℝ) (Pterm : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root)) →ₗ[ℝ]
+        (∀ v : CompIn Gw.comps, TorusHk Kp (ScalarH v.val.root))),
       IsTerminalPrepMap M Kw Kp c C Gw aM tp Pterm →
     ∀ (lawT : BirthLaw) (Gt' : GenStage D ScalarH (termD0bar NT pT (1 + Jw * Nw) (Jw * Rw)) bw j₀),
       IsTerminalLaw lawW lawT cH η₀ (wordsUpTo (termAlphabet NT pT (1 + Jw * Nw) (Jw * Rw))
@@ -184,11 +184,11 @@ def TerminalLiftRepStatement : Prop :=
       IsActualSuccessor D (termProvParams D Cw cr tT η₀ NT pT M)
         (termMenu (M + Jw) (termAlphabet NT pT (1 + Jw * Nw) (Jw * Rw)) RT NT pT sXT sZT η₀ tp cr)
         Gw Gt' →
-    ∀ (Kz : ℕ) (Z : ∀ v : CompIn (Gt'.retained M 1 RT).comps, ℝ → TorusHk Kz (ScalarH v.1.root))
-      (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.1.root))
-      (PZ : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kz - 2 * pT) (ScalarH v.1.root))
-      (aRep : ℝ → Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.1.root)
-      (û : ∀ v : CompIn Gw.comps, ℝ → TorusHk 0 (ScalarH v.1.root)),
+    ∀ (Kz : ℕ) (Z : ∀ v : CompIn (Gt'.retained M 1 RT).comps, ℝ → TorusHk Kz (ScalarH v.val.root))
+      (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.val.root))
+      (PZ : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kz - 2 * pT) (ScalarH v.val.root))
+      (aRep : ℝ → Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.val.root)
+      (û : ∀ v : CompIn Gw.comps, ℝ → TorusHk 0 (ScalarH v.val.root)),
       IsTerminalLiftedField Gw (Gt'.retained M 1 RT) M pT Kz NT (Jw * Rw) sXT sZT η₀ tp (a + T₀) cr
         Z CcT PZ aRep û →
     ∀ t ∈ Set.Icc tp (a + T₀),
@@ -227,19 +227,19 @@ def WeakLiftRepStatement : Prop :=
     ∀ (PW : ProvParams) (Dm : ℕ) (stage : ℕ → GenStage D ScalarH Dm bw j₀)
       (Gw : GenStage D ScalarH Dm bw j₀) (lawW : BirthLaw) (ιw : CompIn (stage M).comps ≃ CompIn
         Gw.comps)
-      (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.1.root))
+      (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.val.root))
       (W : (i : ℕ) → ℝ → (CompIn (stage i).comps → Vec 2 → ℝ) → Vec 2 → ℝ),
       IsWeakConstruction D PW (⟨Nw, Rw, sX, sZ, η₀, M + Jw⟩ : WeakMenu) M Jw (D.termRW σw M) 0
         stage →
       IsWeakEncoding Nw Jw η₀ lawW.rootMass lawW.rootReadout (stage M) Gw ιw →
       (∀ i, M < i → i ≤ M + Jw → IsWeakReadoutLifts i Nw (Jw * Rw) sX sZ (stage i) (CcR i)) →
       IsWeakReadoutChain M Jw Nw 0 η₀ (fun _ => Jw * Rw) stage CcR W →
-    ∀ (t : ℝ) (g : Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.1.root)
+    ∀ (t : ℝ) (g : Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.val.root)
       (rT : Representation (CompSpace Gw.comps)),
       IsRepresentationAt (D.eps M) (Lr + 3) rT → rT.value = compField (Gw.mass lawW) g →
     ∃ rW : Representation (CompSpace (stage (M + Jw)).comps),
       IsRepresentationAt (D.eps (M + Jw)) 3 rW ∧
-      (∀ y, compReadoutCLM (fun v => weakMass D Nw Jw η₀ v.1) (fun _ => 1) (rW.value y) =
+      (∀ y, compReadoutCLM (fun v => weakMass D Nw Jw η₀ v.val) (fun _ => 1) (rW.value y) =
         W M t (fun v y' => g y' (ιw v)) y) ∧
       representedSize s 3 (D.eps (M + Jw)) rW ≤
         ENNReal.ofReal Cw * representedSize s (Lr + 3) (D.eps M) rT
@@ -256,7 +256,7 @@ def TerminalSeedTransportStatement : Prop :=
     (Z₀ : ∀ v : CompIn Gt.comps, TorusHk Kout (ScalarH v.val.root))
     (Z : ∀ v : CompIn Gt.comps, ℝ → TorusHk Kout (ScalarH v.val.root))
     (Zw : ∀ v : CompIn Gt.comps, ℝ → TorusHk (Kout + 1) (ScalarH v.val.root))
-    (Zk : ∀ v u (_ : Gt.fam.Γ v u), ℝ → TorusHk (Kout + Dt - 1) (ScalarH u.1.root))
+    (Zk : ∀ v u (_ : Gt.fam.Γ v u), ℝ → TorusHk (Kout + Dt - 1) (ScalarH u.val.root))
     (hZ : Gt.IsRegSolution Pt seedKt freshKt φ₀ hφ₀ (D.termB M) (streamVel (D.Φ (M - 1))) Kout tp
       tf Z₀ (fun _ _ => 0) (fun _ _ => 0) Z Zw Zk) ,
     ∀ (P : ProvParams) (freshK : ℕ → KernelSpec)
@@ -271,20 +271,20 @@ def TerminalSeedTransportStatement : Prop :=
         0 < (seed.kernelOf P seedKc freshK w u γ).width ∧
         IsSpatialRegularizerTorus ρ 0 Ds sn tf cker (seed.kernelOf P seedKc freshK w u γ).width
           (seed.sysS P seedKc freshK φ₀ hφ₀ w u γ)) →
-      SchurBound θ (kernelSchurMatrix (ι := CompIn seed.comps) (h := fun w => ScalarH w.1.root)
-        (Γ := seed.fam.Γ) (G := fun _ u _ => ScalarH u.1.root) (D.κ (M - 1)) ρ π 0 Ds sn tf cker
+      SchurBound θ (kernelSchurMatrix (ι := CompIn seed.comps) (h := fun w => ScalarH w.val.root)
+        (Γ := seed.fam.Γ) (G := fun _ u _ => ScalarH u.val.root) (D.κ (M - 1)) ρ π 0 Ds sn tf cker
         (fun w u γ => (seed.kernelOf P seedKc freshK w u γ).width)
-        (fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.1.root))
+        (fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.val.root))
         (fun w u γ d => seed.physCoeff w u γ d.val)) →
-      (∃ (Uw : ∀ w : CompIn seed.comps, ℝ → TorusHk 1 (ScalarH w.1.root))
-          (Uk : ∀ w u (_ : seed.fam.Γ w u), ℝ → TorusHk (0 + Ds - 1) (ScalarH u.1.root)),
+      (∃ (Uw : ∀ w : CompIn seed.comps, ℝ → TorusHk 1 (ScalarH w.val.root))
+          (Uk : ∀ w u (_ : seed.fam.Γ w u), ℝ → TorusHk (0 + Ds - 1) (ScalarH u.val.root)),
         seed.IsRegSolution P seedKc freshK φ₀ hφ₀ (D.κ (M - 1)) (streamVel (D.Φ (M - 1))) 0 sn tf
           (fun w => truncateTorusHk (Nat.zero_le Kout) (Z (ι.symm w) sn))
           (fun _ _ => 0) (fun _ _ => 0)
           (fun w t => truncateTorusHk (Nat.zero_le Kout) (Z (ι.symm w) t)) Uw Uk) ∧
-      ∀ (U : ∀ w : CompIn seed.comps, ℝ → TorusHk 0 (ScalarH w.1.root))
-        (Uw : ∀ w : CompIn seed.comps, ℝ → TorusHk 1 (ScalarH w.1.root))
-        (Uk : ∀ w u (_ : seed.fam.Γ w u), ℝ → TorusHk (0 + Ds - 1) (ScalarH u.1.root)),
+      ∀ (U : ∀ w : CompIn seed.comps, ℝ → TorusHk 0 (ScalarH w.val.root))
+        (Uw : ∀ w : CompIn seed.comps, ℝ → TorusHk 1 (ScalarH w.val.root))
+        (Uk : ∀ w u (_ : seed.fam.Γ w u), ℝ → TorusHk (0 + Ds - 1) (ScalarH u.val.root)),
         seed.IsRegSolution P seedKc freshK φ₀ hφ₀ (D.κ (M - 1)) (streamVel (D.Φ (M - 1))) 0 sn tf
           (fun w => truncateTorusHk (Nat.zero_le Kout) (Z (ι.symm w) sn))
           (fun _ _ => 0) (fun _ _ => 0) U Uw Uk →
@@ -358,7 +358,7 @@ theorem weak_root_readout_norm (D : OCData) (N J : ℕ) (η₀ : ℝ)
 /-- Mass-preserving reindexing of an identified Sobolev family costs no represented size. -/
 theorem reindex_identified_rep {S T : Finset Comp} (ι : CompIn S ≃ CompIn T)
     (π : CompIn S → ℝ) (π' : CompIn T → ℝ) (hmass : ∀ v, π' (ι v) = π v)
-    (k : ℕ) (Z : ∀ v : CompIn S, TorusHk k (ScalarH v.1.root))
+    (k : ℕ) (Z : ∀ v : CompIn S, TorusHk k (ScalarH v.val.root))
     (U : ∀ w : CompIn T, TorusHk 0 (ScalarH w.val.root))
     (hU : ∀ v, U (ι v) = truncateTorusHk (Nat.zero_le k) (Z v))
     (s : ℝ) (hs : 0 < s) (hs1 : s < 1) (K : ℕ) (hK : 1 ≤ K) (E : ℝ)
@@ -610,7 +610,7 @@ def EntryLevelStatement (cfg : FiniteParameters) (M : ℕ) : Prop :=
       cfg.Rw)) cfg.bw cfg.j₀) (Gw : GenStage D ScalarH (termD0bar cfg.NT cfg.pT (1 + cfg.Jw *
       cfg.Nw) (cfg.Jw * cfg.Rw)) cfg.bw cfg.j₀) (lawW : BirthLaw)
       (ιw : CompIn (stage M).comps ≃ CompIn Gw.comps) (aM : ℝ)
-      (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.1.root))
+      (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.val.root))
       (W : (i : ℕ) → ℝ → (CompIn (stage i).comps → Vec 2 → ℝ) → Vec 2 → ℝ),
       IsWeakConstruction D PW (⟨cfg.Nw, cfg.Rw, cfg.sXT, cfg.sZT, cfg.η₀, M + cfg.Jw⟩ : WeakMenu) M
         cfg.Jw (D.termRW cfg.σw M) 0 stage ∧
@@ -620,9 +620,9 @@ def EntryLevelStatement (cfg : FiniteParameters) (M : ℕ) : Prop :=
       IsWeakReadoutChain M cfg.Jw cfg.Nw 0 cfg.η₀ (fun _ => (cfg.Jw * cfg.Rw)) stage CcR W ∧
       IsWeakStage lawW PW cfg.φ₀ cfg.hφ₀ M (M + cfg.Jw) cfg.Jw (cfg.Jw * cfg.Rw) (1 + cfg.Jw *
         cfg.Nw) cfg.nW cfg.kW a cfg.T₀ cfg.σw cfg.CL cfg.Cχ (weakChi cfg.α cfg.q cfg.η₀) Gw aM ∧
-    ∃ (tp : ℝ) (Pterm : (∀ v : CompIn Gw.comps, TorusHk cfg.Kw (ScalarH v.1.root)) →ₗ[ℝ]
+    ∃ (tp : ℝ) (Pterm : (∀ v : CompIn Gw.comps, TorusHk cfg.Kw (ScalarH v.val.root)) →ₗ[ℝ]
         (∀ v : CompIn Gw.comps, TorusHk ((max cfg.Kout (max (2 * cfg.k₀ + 2) (cfg.NT + 2 * cfg.pT +
-          cfg.k₀ + 2)))) (ScalarH v.1.root)))
+          cfg.k₀ + 2)))) (ScalarH v.val.root)))
       (lawT : BirthLaw) (Gt' : GenStage D ScalarH (termD0bar cfg.NT cfg.pT (1 + cfg.Jw * cfg.Nw)
         (cfg.Jw * cfg.Rw)) cfg.bw cfg.j₀)
       (seed : GenStage D ScalarH (succSchedD (termD0bar cfg.NT cfg.pT (1 + cfg.Jw * cfg.Nw) (cfg.Jw
@@ -649,16 +649,17 @@ def EntryLevelStatement (cfg : FiniteParameters) (M : ℕ) : Prop :=
       ∀ (f : Vec 2 → ℝ) (θ : ℝ → Vec 2 → ℝ),
         IsWeakSolutionOn (streamVel (D.Φ (M + cfg.Jw))) (D.κ M) a (a + cfg.T₀) f θ →
       ∃ (tq : ℕ → ℝ)
-        (Ur : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk cfg.Kw (ScalarH v.1.root))
-        (Urw : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk (cfg.Kw + 1) (ScalarH v.1.root))
+        (Ur : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk cfg.Kw (ScalarH v.val.root))
+        (Urw : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk (cfg.Kw + 1)
+          (ScalarH v.val.root))
         (Urk : (i : ℕ) → ∀ v u (_ : (stage i).fam.Γ v u), ℝ →
           TorusHk (cfg.Kw + (termD0bar cfg.NT cfg.pT (1 + cfg.Jw * cfg.Nw) (cfg.Jw * cfg.Rw)) - 1)
-            (ScalarH u.1.root))
-        (U₀ : ∀ v : CompIn Gw.comps, TorusHk cfg.Kw (ScalarH v.1.root))
-        (U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk cfg.Kw (ScalarH v.1.root))
-        (Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (cfg.Kw + 1) (ScalarH v.1.root))
+            (ScalarH u.val.root))
+        (U₀ : ∀ v : CompIn Gw.comps, TorusHk cfg.Kw (ScalarH v.val.root))
+        (U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk cfg.Kw (ScalarH v.val.root))
+        (Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (cfg.Kw + 1) (ScalarH v.val.root))
         (Uk Vk : ∀ v u (_ : Gw.fam.Γ v u), ℝ → TorusHk (cfg.Kw + (termD0bar cfg.NT cfg.pT (1 +
-          cfg.Jw * cfg.Nw) (cfg.Jw * cfg.Rw)) - 1) (ScalarH u.1.root)),
+          cfg.Jw * cfg.Nw) (cfg.Jw * cfg.Rw)) - 1) (ScalarH u.val.root)),
         IsWeakReduction PW cfg.φ₀ cfg.hφ₀ cfg.nW M cfg.Jw cfg.Kw 0 a (a + cfg.T₀) θ stage tq Ur Urw
           Urk ∧
         tq (M + 1) = aM ∧ (U₀ = fun v => rerootFamily ιw (Ur M) v aM) ∧ U = rerootFamily ιw (Ur M) ∧
@@ -672,7 +673,7 @@ def EntryLevelStatement (cfg : FiniteParameters) (M : ℕ) : Prop :=
           (le_trans (le_max_left _ _) (le_max_right cfg.Kout _))) cfg.cr cfg.cK cfg.C cfg.QT f Gw
           aM tp Pterm V ∧
         ∃ Z : ∀ v : CompIn (Gt'.retained M 1 cfg.RT).comps, ℝ → TorusHk ((max cfg.Kout (max (2 *
-          cfg.k₀ + 2) (cfg.NT + 2 * cfg.pT + cfg.k₀ + 2)))) (ScalarH v.1.root),
+          cfg.k₀ + 2) (cfg.NT + 2 * cfg.pT + cfg.k₀ + 2)))) (ScalarH v.val.root),
           TerminalFamilyClauses (termProvParams D cfg.Cw cfg.cr cfg.tT cfg.η₀ cfg.NT cfg.pT M)
             (fun _ => isoPairedKernel (D.termRW cfg.σw M) cfg.nW)
             (fun _ => isoPairedKernel (D.termRNew cfg.cr cfg.tT M) cfg.nT) cfg.φ₀ cfg.hφ₀ lawW lawT
@@ -697,9 +698,9 @@ def TerminalLiftLevelStatement (cfg : FiniteParameters) (CT : ℝ) (M : ℕ) : P
       IsWeakStage lawW PW cfg.φ₀ cfg.hφ₀ M (M + cfg.Jw) cfg.Jw (cfg.Jw * cfg.Rw) (1 + cfg.Jw *
         cfg.Nw) cfg.nW cfg.kW a cfg.T₀ cfg.σw cfg.CL cfg.Cχ
         (weakChi cfg.α cfg.q cfg.η₀) Gw aM →
-    ∀ (tp : ℝ) (Pterm : (∀ v : CompIn Gw.comps, TorusHk cfg.Kw (ScalarH v.1.root)) →ₗ[ℝ]
+    ∀ (tp : ℝ) (Pterm : (∀ v : CompIn Gw.comps, TorusHk cfg.Kw (ScalarH v.val.root)) →ₗ[ℝ]
         (∀ v : CompIn Gw.comps, TorusHk (max cfg.Kout (max (2 * cfg.k₀ + 2) (cfg.NT + 2 * cfg.pT +
-          cfg.k₀ + 2))) (ScalarH v.1.root))),
+          cfg.k₀ + 2))) (ScalarH v.val.root))),
       IsTerminalPrepMap M cfg.Kw (max cfg.Kout (max (2 * cfg.k₀ + 2) (cfg.NT + 2 * cfg.pT + cfg.k₀
         + 2))) cfg.c cfg.C Gw aM tp Pterm →
     ∀ (lawT : BirthLaw) (Gt' : GenStage D ScalarH (termD0bar cfg.NT cfg.pT (1 + cfg.Jw * cfg.Nw)
@@ -710,11 +711,12 @@ def TerminalLiftLevelStatement (cfg : FiniteParameters) (CT : ℝ) (M : ℕ) : P
         (termMenu (M + cfg.Jw) (termAlphabet cfg.NT cfg.pT (1 + cfg.Jw * cfg.Nw) (cfg.Jw * cfg.Rw))
           cfg.RT cfg.NT cfg.pT cfg.sXT cfg.sZT cfg.η₀ tp cfg.cr)
         Gw Gt' →
-    ∀ (Kz : ℕ) (Z : ∀ v : CompIn (Gt'.retained M 1 cfg.RT).comps, ℝ → TorusHk Kz (ScalarH v.1.root))
-      (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.1.root))
-      (PZ : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kz - 2 * cfg.pT) (ScalarH v.1.root))
-      (aRep : ℝ → Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.1.root)
-      (û : ∀ v : CompIn Gw.comps, ℝ → TorusHk 0 (ScalarH v.1.root)),
+    ∀ (Kz : ℕ) (Z : ∀ v : CompIn (Gt'.retained M 1 cfg.RT).comps, ℝ → TorusHk Kz
+      (ScalarH v.val.root))
+      (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.val.root))
+      (PZ : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kz - 2 * cfg.pT) (ScalarH v.val.root))
+      (aRep : ℝ → Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.val.root)
+      (û : ∀ v : CompIn Gw.comps, ℝ → TorusHk 0 (ScalarH v.val.root)),
       IsTerminalLiftedField Gw (Gt'.retained M 1 cfg.RT) M cfg.pT Kz cfg.NT (cfg.Jw * cfg.Rw)
         cfg.sXT cfg.sZT cfg.η₀ tp (a + cfg.T₀) cfg.cr
         Z CcT PZ aRep û →
@@ -745,7 +747,7 @@ def WeakLiftLevelStatement (cfg : FiniteParameters) (CwLift : ℝ) (M : ℕ) : P
     ∀ (PW : ProvParams) (Dm : ℕ) (stage : ℕ → GenStage D ScalarH Dm cfg.bw cfg.j₀)
       (Gw : GenStage D ScalarH Dm cfg.bw cfg.j₀) (lawW : BirthLaw) (ιw : CompIn (stage M).comps ≃
         CompIn Gw.comps)
-      (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.1.root))
+      (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.val.root))
       (W : (i : ℕ) → ℝ → (CompIn (stage i).comps → Vec 2 → ℝ) → Vec 2 → ℝ),
       IsWeakConstruction D PW (⟨cfg.Nw, cfg.Rw, cfg.sXT, cfg.sZT, cfg.η₀, M + cfg.Jw⟩ : WeakMenu) M
         cfg.Jw (D.termRW cfg.σw M) 0
@@ -754,14 +756,14 @@ def WeakLiftLevelStatement (cfg : FiniteParameters) (CwLift : ℝ) (M : ℕ) : P
       (∀ i, M < i → i ≤ M + cfg.Jw → IsWeakReadoutLifts i cfg.Nw (cfg.Jw * cfg.Rw) cfg.sXT cfg.sZT
         (stage i) (CcR i)) →
       IsWeakReadoutChain M cfg.Jw cfg.Nw 0 cfg.η₀ (fun _ => cfg.Jw * cfg.Rw) stage CcR W →
-    ∀ (t : ℝ) (g : Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.1.root)
+    ∀ (t : ℝ) (g : Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.val.root)
       (rT : Representation (CompSpace Gw.comps)),
       IsRepresentationAt (D.eps M) (cfg.Jw * cfg.Nw + 3) rT → rT.value = compField (Gw.mass lawW) g
         →
     ∃ rW : Representation (CompSpace (stage (M + cfg.Jw)).comps),
       IsRepresentationAt (D.eps (M + cfg.Jw)) 3 rW ∧
-      (∀ y, compReadoutCLM (fun v => weakMass D cfg.Nw cfg.Jw cfg.η₀ v.1) (fun _ => 1) (rW.value y)
-        =
+      (∀ y, compReadoutCLM (fun v => weakMass D cfg.Nw cfg.Jw cfg.η₀ v.val) (fun _ => 1)
+        (rW.value y) =
         W M t (fun v y' => g y' (ιw v)) y) ∧
       representedSize cfg.s 3 (D.eps (M + cfg.Jw)) rW ≤
         ENNReal.ofReal CwLift * representedSize cfg.s (cfg.Jw * cfg.Nw + 3) (D.eps M) rT
@@ -865,16 +867,16 @@ The finite iteration leaf spends N derivatives per passage and multiplies the co
 def WeakStackPassageStatement {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (s : ℝ) (M J N Lr : ℕ) (η Cstep : ℝ)
     (stage : ℕ → GenStage D ScalarH Dm b j₀)
-    (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.1.root))
+    (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.val.root))
     (depth : ℕ) : Prop :=
   ∀ i : ℕ, M < i → i ≤ M + J → ∀ K : ℕ, K ≤ Lr + 3 →
   ∀ (t : ℝ) (g : CompIn (stage (i - 1)).comps → Vec 2 → ℝ)
     (r : Representation (CompSpace (stage (i - 1)).comps)),
     IsRepresentationAt (D.eps (i - 1)) (K + N) r →
-    r.value = compField (fun v => weakMass D N J η v.1) (fun x v => g v x) →
+    r.value = compField (fun v => weakMass D N J η v.val) (fun x v => g v x) →
   ∃ r' : Representation (CompSpace (stage i).comps),
     IsRepresentationAt (D.eps i) K r' ∧
-    r'.value = compField (fun v => weakMass D N J η v.1)
+    r'.value = compField (fun v => weakMass D N J η v.val)
       (fun x v => weakGluedLift i N depth (stage i) (CcR i) t
         (weakReadoutStep i η (stage i) (stage (i - 1)) g) v x) ∧
     representedSize s K (D.eps i) r' ≤
@@ -899,7 +901,8 @@ def WeakLiftPassageBoundsStatement : Prop :=
       IsOCBandChain α q Λ ζ M D.κ → D.term = M →
     ∀ (PW : ProvParams) (Dm : ℕ)
       (stage : ℕ → GenStage D ScalarH Dm bw j₀)
-      (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.1.root)),
+      (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps)
+        (fun v => ScalarH v.val.root)),
       IsWeakConstruction D PW (⟨Nw, Rw, sX, sZ, η₀, M + Jw⟩ : WeakMenu) M Jw (D.termRW σw M) 0
         stage →
       (∀ i, M < i → i ≤ M + Jw → IsWeakReadoutLifts i Nw (Jw * Rw) sX sZ (stage i) (CcR i)) →
@@ -911,7 +914,7 @@ def WeakLiftIterationStatement : Prop :=
     (s : ℝ) (M J N Lr depth : ℕ) (η Cstep : ℝ), J * N ≤ Lr → 0 ≤ Cstep →
     (∀ i, 0 < D.eps i) →
   ∀ (stage : ℕ → GenStage D ScalarH Dm b j₀)
-    (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.1.root))
+    (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.val.root))
     (W : (i : ℕ) → ℝ → (CompIn (stage i).comps → Vec 2 → ℝ) → Vec 2 → ℝ),
     IsWeakRoot (M + J) 0 (stage (M + J)) →
     IsWeakReadoutChain M J N 0 η (fun _ => depth) stage CcR W →
@@ -919,10 +922,10 @@ def WeakLiftIterationStatement : Prop :=
   ∀ (t : ℝ) (g : CompIn (stage M).comps → Vec 2 → ℝ)
     (r : Representation (CompSpace (stage M).comps)),
     IsRepresentationAt (D.eps M) (Lr + 3) r →
-    r.value = compField (fun v => weakMass D N J η v.1) (fun x v => g v x) →
+    r.value = compField (fun v => weakMass D N J η v.val) (fun x v => g v x) →
   ∃ r' : Representation (CompSpace (stage (M + J)).comps),
     IsRepresentationAt (D.eps (M + J)) 3 r' ∧
-    (∀ y, compReadoutCLM (fun v => weakMass D N J η v.1) (fun _ => 1) (r'.value y) = W M t g y) ∧
+    (∀ y, compReadoutCLM (fun v => weakMass D N J η v.val) (fun _ => 1) (r'.value y) = W M t g y) ∧
     representedSize s 3 (D.eps (M + J)) r' ≤
       ENNReal.ofReal (Cstep ^ J) * representedSize s (Lr + 3) (D.eps M) r
 
@@ -933,7 +936,7 @@ def WeakLiftIterationFromStatement : Prop :=
     (s : ℝ) (M J N Lr depth : ℕ) (η Cstep : ℝ), J * N ≤ Lr → 0 ≤ Cstep →
     (∀ i, 0 < D.eps i) →
   ∀ (stage : ℕ → GenStage D ScalarH Dm b j₀)
-    (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.1.root))
+    (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.val.root))
     (W : (i : ℕ) → ℝ → (CompIn (stage i).comps → Vec 2 → ℝ) → Vec 2 → ℝ),
     IsWeakRoot (M + J) 0 (stage (M + J)) →
     IsWeakReadoutChain M J N 0 η (fun _ => depth) stage CcR W →
@@ -943,10 +946,10 @@ def WeakLiftIterationFromStatement : Prop :=
   ∀ (t : ℝ) (g : CompIn (stage m).comps → Vec 2 → ℝ)
     (r : Representation (CompSpace (stage m).comps)),
     IsRepresentationAt (D.eps m) (K₀ + 3) r →
-    r.value = compField (fun v => weakMass D N J η v.1) (fun x v => g v x) →
+    r.value = compField (fun v => weakMass D N J η v.val) (fun x v => g v x) →
   ∃ r' : Representation (CompSpace (stage (M + J)).comps),
     IsRepresentationAt (D.eps (M + J)) 3 r' ∧
-    (∀ y, compReadoutCLM (fun v => weakMass D N J η v.1) (fun _ => 1) (r'.value y) = W m t g y) ∧
+    (∀ y, compReadoutCLM (fun v => weakMass D N J η v.val) (fun _ => 1) (r'.value y) = W m t g y) ∧
     representedSize s 3 (D.eps (M + J)) r' ≤
       ENNReal.ofReal (Cstep ^ (M + J - m)) * representedSize s (K₀ + 3) (D.eps m) r
 
@@ -1037,8 +1040,8 @@ def TerminalLiftProfileBoundsStatement : Prop :=
       (aM : ℝ),
       IsWeakStage lawW PW φ₀ hφ₀ M (M + Jw) Jw (Jw * Rw) (1 + Jw * Nw) nW kW a T₀ σw CL Cχ
         (weakChi α q η₀) Gw aM →
-    ∀ (tp : ℝ) (Pterm : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root)) →ₗ[ℝ]
-        (∀ v : CompIn Gw.comps, TorusHk Kp (ScalarH v.1.root))),
+    ∀ (tp : ℝ) (Pterm : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root)) →ₗ[ℝ]
+        (∀ v : CompIn Gw.comps, TorusHk Kp (ScalarH v.val.root))),
       IsTerminalPrepMap M Kw Kp c C Gw aM tp Pterm →
     ∀ (lawT : BirthLaw) (Gt' : GenStage D ScalarH (termD0bar NT pT (1 + Jw * Nw) (Jw * Rw)) bw j₀),
       IsTerminalLaw lawW lawT cH η₀ (wordsUpTo (termAlphabet NT pT (1 + Jw * Nw) (Jw * Rw))
@@ -1046,11 +1049,11 @@ def TerminalLiftProfileBoundsStatement : Prop :=
       IsActualSuccessor D (termProvParams D Cw cr tT η₀ NT pT M)
         (termMenu (M + Jw) (termAlphabet NT pT (1 + Jw * Nw) (Jw * Rw)) RT NT pT sXT sZT η₀ tp cr)
         Gw Gt' →
-    ∀ (Kz : ℕ) (Z : ∀ v : CompIn (Gt'.retained M 1 RT).comps, ℝ → TorusHk Kz (ScalarH v.1.root))
-      (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.1.root))
-      (PZ : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kz - 2 * pT) (ScalarH v.1.root))
-      (aRep : ℝ → Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.1.root)
-      (û : ∀ v : CompIn Gw.comps, ℝ → TorusHk 0 (ScalarH v.1.root)),
+    ∀ (Kz : ℕ) (Z : ∀ v : CompIn (Gt'.retained M 1 RT).comps, ℝ → TorusHk Kz (ScalarH v.val.root))
+      (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.val.root))
+      (PZ : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kz - 2 * pT) (ScalarH v.val.root))
+      (aRep : ℝ → Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.val.root)
+      (û : ∀ v : CompIn Gw.comps, ℝ → TorusHk 0 (ScalarH v.val.root)),
       IsTerminalLiftedField Gw (Gt'.retained M 1 RT) M pT Kz NT (Jw * Rw) sXT sZT η₀ tp (a + T₀) cr
         Z CcT PZ aRep û →
     ∀ t ∈ Set.Icc tp (a + T₀),
@@ -1164,8 +1167,8 @@ def TerminalReadoutBoundsStatement : Prop :=
     (S S' : Finset Comp), lawT.rootMass = lawW.rootMass → 0 ≤ lawT.etaB → 0 ≤ η →
     (∀ v ∈ S, v.births = []) → S' ⊆ succExtComps m A RT S →
     ‖readoutCLM m (ocEpsilon q Λ (m - 1)) η
-      (fun v : CompIn S => compMass q Λ lawW v.1)
-      (fun v : CompIn S' => compMass q Λ lawT v.1)‖ ≤
+      (fun v : CompIn S => compMass q Λ lawW v.val)
+      (fun v : CompIn S' => compMass q Λ lawT v.val)‖ ≤
       terminalReadoutConstant A RT lawT.cH
 
 /-- A predicate on the finite terminal profile, its input and output fibres, and the associated
@@ -1180,10 +1183,10 @@ abbrev TerminalProfileProperty := ∀ {H H' : Type}
 This is exactly the first two clauses of `IsTerminalLiftedField`, without a realization. -/
 def IsTerminalLiftData {D : OCData} {Dm j₀ : ℕ} {b : ℝ}
     (Gw Gt : GenStage D ScalarH Dm b j₀) (M p Kout N depth sX sZ : ℕ)
-    (η₀ tp tf cr : ℝ) (Z : ∀ v : CompIn Gt.comps, ℝ → TorusHk Kout (ScalarH v.1.root))
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.1.root))
-    (PZ : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kout - 2 * p) (ScalarH v.1.root))
-    (aRep : ℝ → Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.1.root) : Prop :=
+    (η₀ tp tf cr : ℝ) (Z : ∀ v : CompIn Gt.comps, ℝ → TorusHk Kout (ScalarH v.val.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.val.root))
+    (PZ : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kout - 2 * p) (ScalarH v.val.root))
+    (aRep : ℝ → Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.val.root) : Prop :=
   (∀ (k : ℤ) (hk : Odd k),
     IsLiftSequence (familyLiftData D M k (nativeChain M k) (cr * liftLength D M)
         (Gw.fam.fiber ⟨k, hk⟩ (Gw.actual ⟨k, hk⟩)))
@@ -1197,11 +1200,11 @@ def IsTerminalLiftData {D : OCData} {Dm j₀ : ℕ} {b : ℝ}
 /-- A realized lifted field supplies its two realization-independent input clauses. -/
 theorem terminal_lift_data_of_lifted_field {D : OCData} {Dm j₀ : ℕ} {b : ℝ}
     {Gw Gt : GenStage D ScalarH Dm b j₀} {M p Kout N depth sX sZ K : ℕ}
-    {η₀ tp tf cr : ℝ} {Z : ∀ v : CompIn Gt.comps, ℝ → TorusHk Kout (ScalarH v.1.root)}
-    {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.1.root)}
-    {PZ : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kout - 2 * p) (ScalarH v.1.root)}
-    {aRep : ℝ → Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.1.root}
-    {û : ∀ v : CompIn Gw.comps, ℝ → TorusHk K (ScalarH v.1.root)}
+    {η₀ tp tf cr : ℝ} {Z : ∀ v : CompIn Gt.comps, ℝ → TorusHk Kout (ScalarH v.val.root)}
+    {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.val.root)}
+    {PZ : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kout - 2 * p) (ScalarH v.val.root)}
+    {aRep : ℝ → Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.val.root}
+    {û : ∀ v : CompIn Gw.comps, ℝ → TorusHk K (ScalarH v.val.root)}
     (h : IsTerminalLiftedField Gw Gt M p Kout N depth sX sZ η₀ tp tf cr Z CcT PZ aRep û) :
     IsTerminalLiftData Gw Gt M p Kout N depth sX sZ η₀ tp tf cr Z CcT PZ aRep :=
   ⟨h.1, h.2.1⟩
@@ -1235,18 +1238,18 @@ def TerminalUniformProfileStatement (Q : TerminalProfileProperty) : Prop :=
       (aM : ℝ),
       IsWeakStage lawW PW φ₀ hφ₀ M (M + Jw) Jw dW DW nW kW a T₀ σw CL Cχ
         χw Gw aM →
-    ∀ (tp : ℝ) (Pterm : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root)) →ₗ[ℝ]
-        (∀ v : CompIn Gw.comps, TorusHk Kp (ScalarH v.1.root))),
+    ∀ (tp : ℝ) (Pterm : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root)) →ₗ[ℝ]
+        (∀ v : CompIn Gw.comps, TorusHk Kp (ScalarH v.val.root))),
       IsTerminalPrepMap M Kw Kp c C Gw aM tp Pterm →
     ∀ (lawT : BirthLaw) (Gt' : GenStage D ScalarH (termD0bar NT pT DW dW) bw j₀),
       IsTerminalLaw lawW lawT cH η₀ (wordsUpTo (termAlphabet NT pT DW dW) RT).card →
       IsActualSuccessor D (termProvParams D Cw cr tT η₀ NT pT M)
         (termMenu (M + Jw) (termAlphabet NT pT DW dW) RT NT pT sXT sZT η₀ tp cr)
         Gw Gt' →
-    ∀ (Kz : ℕ) (Z : ∀ v : CompIn (Gt'.retained M 1 RT).comps, ℝ → TorusHk Kz (ScalarH v.1.root))
-      (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.1.root))
-      (PZ : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kz - 2 * pT) (ScalarH v.1.root))
-      (aRep : ℝ → Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.1.root),
+    ∀ (Kz : ℕ) (Z : ∀ v : CompIn (Gt'.retained M 1 RT).comps, ℝ → TorusHk Kz (ScalarH v.val.root))
+      (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.val.root))
+      (PZ : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kz - 2 * pT) (ScalarH v.val.root))
+      (aRep : ℝ → Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.val.root),
       IsTerminalLiftData Gw (Gt'.retained M 1 RT) M pT Kz NT dW sXT sZT η₀ tp (a + T₀) cr
         Z CcT PZ aRep →
     ∀ t ∈ Set.Icc tp (a + T₀),

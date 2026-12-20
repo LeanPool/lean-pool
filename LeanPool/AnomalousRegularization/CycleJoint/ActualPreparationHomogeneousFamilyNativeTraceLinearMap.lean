@@ -207,9 +207,9 @@ local instance actualTaylorWindowEndpointFluxCarrierModule (i : ι) (k : ℕ)
     Module ℝ (PlaneTimeAllMomentCarrier (E := PiLp 2 (fun _ : Fin 2 => h i))
       k ϖ ρ 0 μ) := inferInstance
 
-theorem planeRetained_actualTaylor_window_initial_data_endpoint_bound
-    (Ks Kmax : ℕ) (Cjet : ℕ → ℝ) (hCjet : ∀ r, 0 ≤ Cjet r) :
-    ∃ CT CR Cterminal : ℝ, 0 ≤ CT ∧ 0 ≤ CR ∧ 0 ≤ Cterminal ∧
+/-- The windowed retained endpoint estimate for fixed Taylor residual constants. -/
+abbrev ActualTaylorWindowEndpointEstimate
+    (Ks Kmax : ℕ) (Cjet : ℕ → ℝ) (CT CR Cterminal : ℝ) : Prop :=
     ∀ {ι : Type u} [Fintype ι] {h : ι → Type v}
   [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
   [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)]
@@ -240,7 +240,7 @@ theorem planeRetained_actualTaylor_window_initial_data_endpoint_bound
         (_W : ChartWeights G v ta (tb - ta) ϖ (0 : Vec 2) N Cw)
         (_hD : 2 ≤ D)
         (A : ∀ i u, (d : admissibleOrders Kslot D i u) → ℝ → Vec 2 →
-          PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u) →L[ℝ]
+          PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u) →L[ℝ]
             PiLp 2 (fun _ : Fin 2 => h i))
         (_hA : ∀ i u d, coefficientSeminorm rstar (Kslot i) ta tb (A i u d) ≠ ⊤)
         (_hc : ∀ i u d t, t ∈ Set.Icc ta tb → ContDiff ℝ (Kslot i : ℕ) (A i u d t))
@@ -398,7 +398,12 @@ theorem planeRetained_actualTaylor_window_initial_data_endpoint_bound
           ENNReal.ofReal ((planeSourceRankScale.{u, v} n Kmax Cjet Cw D (Cprep * θsrc)) ^ (2 * H)) *
             (256 * ENNReal.ofReal (planeScalarSquaredConstant.{u, v} n Kmax Cjet Cw) *
               (coupledRetainedResidualPrice (C * (1 + θcap ^ 2)) cm cs ct J H *
-              (ζ ^ (2 * (Ks + 1)) + η ^ (2 * (J + 1))) * G0)) := by
+              (ζ ^ (2 * (Ks + 1)) + η ^ (2 * (J + 1))) * G0))
+
+theorem planeRetained_actualTaylor_window_initial_data_endpoint_bound
+    (Ks Kmax : ℕ) (Cjet : ℕ → ℝ) (hCjet : ∀ r, 0 ≤ Cjet r) :
+    ∃ CT CR Cterminal : ℝ, 0 ≤ CT ∧ 0 ≤ CR ∧ 0 ≤ Cterminal ∧
+    ActualTaylorWindowEndpointEstimate.{u, v, w, x} Ks Kmax Cjet CT CR Cterminal := by
   obtain ⟨CT, CR, Cterminal, hCT, hCR, hCterminal, hendpoint⟩ :=
     planeRetained_actualTaylor_initial_data_endpoint_price.{u, v, w, x} Ks Kmax Cjet hCjet
   refine ⟨CT, CR, Cterminal, hCT, hCR, hCterminal, ?_⟩
@@ -421,7 +426,7 @@ theorem planeRetained_actualTaylor_window_initial_data_endpoint_bound
   have hGcm : Measurable (fun p : Set.Icc ta tb × Vec 2 => Gc p.1 p.2) := by
     convert hG_meas using 1
     funext p
-    exact congrFun (hGeq p.val p.val.2) p.property
+    exact congrFun (hGeq p.1 p.1.property) p.2
   have hGcsym t (ht : t ∈ Set.Icc ta tb) z : (Gc t z).IsSymm := by
     rw [hGeq t ht]
     exact hG_symm t ht z
@@ -598,7 +603,7 @@ theorem preparation_reference_cell_coupled_solution
     IsCoupledWeakSolutionPlane 1 ((e⁻¹) ^ 2 * (ν * a)) ((e⁻¹) ^ 2 * (ν * b))
       (fun t z => e • normalizedMaterialVelocity hφ ((l₀ : ℝ) * ocTauPP α q Λ m) ν v
         (e ^ 2 * t) (yc + e • z)) D K
-      (fun i i' d t z => (e * (e ^ (d.1 - 1))⁻¹) •
+      (fun i i' d t z => (e * (e ^ (d.val - 1))⁻¹) •
         preparationReferenceNormalizedCoefficient F hφ ((l₀ : ℝ) * ocTauPP α q Λ m) ν e E actual K
           i i' d (e ^ 2 * t) (yc + e • z))
       (fun j => planeCarrierAffine e hcell yc (preparationReferenceHkWindowPull hprep hcover hTau
@@ -673,7 +678,7 @@ theorem preparation_window_reference_cell_coupled_solution_subwindow
     IsCoupledWeakSolutionPlane 1 ((e⁻¹) ^ 2 * (ν * c)) ((e⁻¹) ^ 2 * (ν * d))
       (fun t z => e • normalizedMaterialVelocity hφ σ ν v
         (e ^ 2 * t) (yc + e • z)) D K
-      (fun i i' d t z => (e * (e ^ (d.1 - 1))⁻¹) •
+      (fun i i' d t z => (e * (e ^ (d.val - 1))⁻¹) •
         preparationReferenceNormalizedCoefficient F hφ σ ν e E actual K
           i i' d (e ^ 2 * t) (yc + e • z))
       (fun j => planeCarrierAffine e hcell yc (preparationWindowReferenceHkWindowPull hprep hcover
@@ -987,7 +992,7 @@ theorem preparation_reference_cell_metric_source_coupled_solution
   have hh := preparation_reference_cell_coupled_solution F hab ρ hρ K hdesc hD
     hprep hcover hTau ha hK ν e E hν n hsmooth actual hT he hA hc v hv hp hvc hvm M hvb hAm
     hcell yc f u w hs
-  have hcoeff : (fun i i' d t z => (e * (e ^ (d.1 - 1))⁻¹) •
+  have hcoeff : (fun i i' d t z => (e * (e ^ (d.val - 1))⁻¹) •
         preparationReferenceNormalizedCoefficient F hφ ((l₀ : ℝ) * ocTauPP α q Λ m) ν e E actual K
           i i' d (e ^ 2 * t) (yc + e • z)) = (planeMetricSourceCoefficient K D
         (fun t z => CycleReference.chartMetric hφ ((l₀ : ℝ) * ocTauPP α q Λ m)

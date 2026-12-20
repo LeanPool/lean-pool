@@ -621,7 +621,7 @@ theorem setting_labelSrc_slice_aemeasurable {D H N K kl L qs qf : ℕ}
   have hf : ∀ t, ContDiff ℝ (J : ℕ∞) (labelSrc N hh ℓ ρ e εc Cc A (θ t)) := fun t =>
     labelSrc_contDiff hseq hhh hJX hJZ ℓ ρ e εc A hA (by
       rw [hθc t]
-      exact (Set.projIcc (M₁ / ℓ ^ 2) (M₂ / ℓ ^ 2) P.window _).2)
+      exact (Set.projIcc (M₁ / ℓ ^ 2) (M₂ / ℓ ^ 2) P.window _).property)
   -- the slice norm at the clamped time is measurable
   have hM : Measurable fun t => scalInt π' (fun y => rs ^ i • orderedDerivative β
       (labelSrc N hh ℓ ρ e εc Cc A (θ t)) y) :=

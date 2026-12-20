@@ -404,7 +404,7 @@ theorem pulse_isQuietOn {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ} (hΛ : 1 �
     have hγ' : γ ∈ liftEdges (ocEll q Λ m ν ^ 2) lam (F.fiber p ctx) v u d := hγ
     obtain ⟨γ₀, -, -, hc⟩ := LiftSetting.mem_liftEdges_fiber hγ'
     rw [hc]
-    exact hquiet p ctx v u γ₀ d.1 w (ocEll q Λ m ν ^ 2 * s) (hS s hs) (lam • X) z z'
+    exact hquiet p ctx v u γ₀ d.val w (ocEll q Λ m ν ^ 2 * s) (hS s hs) (lam • X) z z'
 
 /-- A time of the window of a lift partition by family weights is an output time of a piece
 (some weight is nonzero there, and a piece has weight only at its output times). -/

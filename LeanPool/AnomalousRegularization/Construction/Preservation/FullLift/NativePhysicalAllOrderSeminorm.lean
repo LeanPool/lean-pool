@@ -354,8 +354,8 @@ theorem actual_readoutEnergy_le {P : ProvParams} {Mn : SuccMenu}
     (wout : CompIn G.comps → ℝ) (wr : CompIn (G'.retained m Mn.H Mn.J).comps → ℝ)
     (hweights : (wout = fun _ => 1) ∧ (wr = fun _ => 1) ∨
       wout = G.marker law ∧ wr = (G'.retained m Mn.H Mn.J).marker law)
-    (u : ∀ c : CompIn (G'.retained m Mn.H Mn.J).comps, ℝ → TorusHk Naux (hr c.1.root))
-    (uw : ∀ c : CompIn (G'.retained m Mn.H Mn.J).comps, ℝ → TorusHk (Naux + 1) (hr c.1.root))
+    (u : ∀ c : CompIn (G'.retained m Mn.H Mn.J).comps, ℝ → TorusHk Naux (hr c.val.root))
+    (uw : ∀ c : CompIn (G'.retained m Mn.H Mn.J).comps, ℝ → TorusHk (Naux + 1) (hr c.val.root))
     (hw : ∀ c, MemLp (uw c) 2 (volume.restrict (Set.Icc a t))) :
     readoutEnergy law G (G'.retained m Mn.H Mn.J) m law.eta0 ρ hKN wout a t u uw ≤
       ENNReal.ofReal (Real.sqrt ((wordsUpTo Mn.A (Mn.J + 1)).card + 1)) *
@@ -510,23 +510,23 @@ theorem liftedField_covariance_energy_input_exists
     (G Gr : GenStage D hr Dm bw j₀) (m p Naux N H sX sZ k : ℕ)
     (hk : k + N + 2 * p ≤ Naux) (η tp tf : ℝ)
     (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ) (hν : 0 < D.κ m)
-    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.1.root))
-    (Yw : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 1) (hr v.1.root))
+    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.val.root))
+    (Yw : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 1) (hr v.val.root))
     (hYw : ∀ v, MemLp (Yw v) 2 (volume.restrict (Set.Icc tp tf)))
     (hcompat : ∀ v, ∀ᵐ t ∂volume.restrict (Set.Icc tp tf),
       truncateTorusHk (Nat.le_succ Naux) (Yw v t) = Y v t)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    (u : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root))
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+    (u : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.val.root))
     (hfield : IsLiftedField G Gr m p Naux N H sX sZ η tp tf Y CcT PZ a u)
     (ha : ∀ t ∈ Set.Icc tp tf, ContDiff ℝ ((k + N + 1 : ℕ) : ℕ∞) (a t)) :
     let z := fun v t => truncateTorusHk hk
       (succReadout m (D.eps (m - 1)) η Naux (fun c => Y c t) v)
     let zw := fun v t => truncateTorusHk (Nat.succ_le_succ hk)
       (succReadout m (D.eps (m - 1)) η (Naux + 1) (fun c => Yw c t) v)
-    ∃ (Z : ∀ v : CompIn G.comps, ℝ → TorusHk (k + N) (hr v.1.root))
-      (Zw : ∀ v : CompIn G.comps, ℝ → TorusHk (k + N + 1) (hr v.1.root)),
+    ∃ (Z : ∀ v : CompIn G.comps, ℝ → TorusHk (k + N) (hr v.val.root))
+      (Zw : ∀ v : CompIn G.comps, ℝ → TorusHk (k + N + 1) (hr v.val.root)),
       (∀ v, ∀ t ∈ Set.Icc tp tf, IsClassicalRep (Z v t) (fun x => a t x v) (k + N)) ∧
       (∀ v, ∀ᵐ t ∂volume.restrict (Set.Icc tp tf),
         IsClassicalRep (Zw v t) (fun x => a t x v) (k + N + 1)) ∧
@@ -551,7 +551,7 @@ theorem liftedField_covariance_energy_input_exists
     (fun t => covPrimitive D m t)
     (fun i j => (native_covPrimitive_entry_continuous D m hΛ hζ hν i j).continuousOn)
     (z v) (zw v) (Z v) (fun t x => a t x v) (hZ v)
-    (fun t ht => (ContinuousLinearMap.proj (R := ℝ) (φ := fun v : CompIn G.comps => hr v.1.root)
+    (fun t ht => (ContinuousLinearMap.proj (R := ℝ) (φ := fun v : CompIn G.comps => hr v.val.root)
       v).contDiff.comp (ha t ht)) (hzw v).aestronglyMeasurable
     (readout_gradient_compatible_ae hk m (D.eps (m - 1)) η _ Y Yw hcompat v) (hcov v)
   choose Zw hZw using hex
@@ -1074,13 +1074,13 @@ theorem native_physCoeff_seminorm_le_of_piece_jets
         (PiLp 2 (fun _ : Fin 2 => hr v.val.root))))
     (hg : ∀ t p y, g t p y = nativeArrayAssembly (d - 1) (G.fam.identity v u γ).map
       (fun a A => transportedCoeff
-        (naturalPreparationJacobian (D.hΦ (G.level - 1)) (D.slotAnchor G.level p.1) t)
+        (naturalPreparationJacobian (D.hΦ (G.level - 1)) (D.slotAnchor G.level p.val) t)
         (G.fam.identity v u γ).maxOrder
         (fun d' I => G.fam.dimFlux (D.kap G.level) (D.eps G.level) (D.eps (G.level - 1))
           p (G.actual p) v u γ d' I t
-          (streamFlow (D.Φ (G.level - 1)) (D.hΦ (G.level - 1)) (D.slotAnchor G.level p.1) y t)
+          (streamFlow (D.Φ (G.level - 1)) (D.hΦ (G.level - 1)) (D.slotAnchor G.level p.val) y t)
           ((D.eps G.level)⁻¹ • streamFlow (D.Φ (G.level - 1)) (D.hΦ (G.level - 1))
-            (D.slotAnchor G.level p.1) y t)) (d - 1) A y a))
+            (D.slotAnchor G.level p.val) y t)) (d - 1) A y a))
     (hgs : ∀ t ∈ Set.Icc a b, ∀ p, t ∈ (G.fam.piece p).output →
       ContDiff ℝ (n : ℕ) (g t p))
     (hjet : ∀ t ∈ Set.Icc a b, ∀ p, t ∈ (G.fam.piece p).output →

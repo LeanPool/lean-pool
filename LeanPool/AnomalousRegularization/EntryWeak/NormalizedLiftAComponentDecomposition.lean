@@ -403,8 +403,8 @@ theorem weakPassage_production_data (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ
       else 0 := by
   classical
   obtain ⟨_, hlevel, _, _, _, e, idx, Cc, Cc0, hlift, hzero, _, he⟩ := hp
-  let s := (e v u γ).1
-  have hs := (e v u γ).2
+  let s := (e v u γ).val
+  have hs := (e v u γ).property
   have htags := ht v u γ
   rw [(he v u γ).1] at htags
   refine ⟨s, Cc s, Cc0, hs.1, hs.2.1, hs.2.2,

@@ -419,12 +419,12 @@ theorem weakPassage_record_lengths (P : ProvParams) (Mn : WeakMenu) (rW : ℝ)
   have hl := htag.2.2.2.1
   have hw := htag.2.2.2.2.1
   change (G'.fam.identity v u γ).record.length =
-    ((e v u γ).1.weakTag P G.level rW Mn.η0).length at hl
+    ((e v u γ).val.weakTag P G.level rW Mn.η0).length at hl
   change (G'.fam.identity v u γ).record.width =
-    ((e v u γ).1.weakTag P G.level rW Mn.η0).width at hw
-  have hs : ((e v u γ).1.weakTag P G.level rW Mn.η0).length = D.eps G.level ∧
-      ((e v u γ).1.weakTag P G.level rW Mn.η0).width = rW := by
-    cases (e v u γ).1 <;> exact ⟨rfl, rfl⟩
+    ((e v u γ).val.weakTag P G.level rW Mn.η0).width at hw
+  have hs : ((e v u γ).val.weakTag P G.level rW Mn.η0).length = D.eps G.level ∧
+      ((e v u γ).val.weakTag P G.level rW Mn.η0).width = rW := by
+    cases (e v u γ).val <;> exact ⟨rfl, rfl⟩
   exact ⟨hl.trans hs.1, hw.trans hs.2⟩
 
 end AVRegularity.WeakEntryProofs
@@ -457,11 +457,11 @@ theorem weakValidSources_finite (G : GenStage D hr Dm b j₀) (N R Din H : ℕ)
     (hpath : ∀ h, StagePath G h → h ≤ H) :
     Set.Finite {s : WeakSource G | s.Valid N R Din} := by
   let W := {w : List WordLetter // w = [] ∨ w ∈ wordsUpTo (weakAlphabet N) R}
-  let C := (W × (Σ h : Fin (H + 1), StagePath G h.1) × Fin (N + Din + 1)) ⊕
+  let C := (W × (Σ h : Fin (H + 1), StagePath G h.val) × Fin (N + Din + 1)) ⊕
     (CompIn G.comps × W × Fin (N + 2))
   let decode : C → WeakSource G := fun c => match c with
-    | .inl (w, π, n) => .inherited w.1 π.1.1 π.2 n.1
-    | .inr (v, w, n) => .eddy v w.1 n.1
+    | .inl (w, π, n) => .inherited w.val π.1.val π.2 n.val
+    | .inr (v, w, n) => .eddy v w.val n.val
   have hf : Set.Finite (Set.range decode) := Set.finite_range decode
   apply hf.subset
   intro s hs
@@ -641,11 +641,11 @@ def weakSourceEdge (G : GenStage D hr Dm b j₀) (S : Finset Comp) (m N R Din : 
     (hpath : ∀ h, StagePath G h → h ≤ H) (v u : CompIn S) :
     Fintype (weakSourceEdge G S m N R Din v u) := by
   let embed : weakSourceEdge G S m N R Din v u → {s : WeakSource G // s.Valid N R Din} :=
-    fun s => ⟨s.1, s.2.1⟩
+    fun s => ⟨s.val, s.property.1⟩
   have he : Function.Injective embed := by
     intro s s' h
     apply Subtype.ext
-    exact congrArg (fun q : {s : WeakSource G // s.Valid N R Din} => q.1) h
+    exact congrArg (fun q : {s : WeakSource G // s.Valid N R Din} => q.val) h
   haveI sourceFinite : Finite {s : WeakSource G // s.Valid N R Din} :=
     (weakValidSources_finite G N R Din H hpath).to_subtype
   haveI edgeFinite : Finite (weakSourceEdge G S m N R Din v u) := Finite.of_injective embed he
@@ -655,7 +655,7 @@ def weakSourceEdge (G : GenStage D hr Dm b j₀) (S : Finset Comp) (m N R Din : 
 def weakSourceEdgeIndex (G : GenStage D hr Dm b j₀) (S : Finset Comp) (m N R Din H : ℕ)
     (hpath : ∀ h, StagePath G h → h ≤ H) (v u : CompIn S)
     (γ : weakSourceEdge G S m N R Din v u) : ℕ :=
-  weakSourceLabel G N R Din H hpath ⟨γ.1, γ.2.1⟩
+  weakSourceLabel G N R Din H hpath ⟨γ.val, γ.property.1⟩
 
 theorem weakSourceEdgeIndex_injective (G : GenStage D hr Dm b j₀) (S : Finset Comp)
     (m N R Din H : ℕ) (hpath : ∀ h, StagePath G h → h ≤ H)
@@ -664,11 +664,11 @@ theorem weakSourceEdgeIndex_injective (G : GenStage D hr Dm b j₀) (S : Finset 
     (hi : weakSourceEdgeIndex G S m N R Din H hpath v u γ =
       weakSourceEdgeIndex G S m N R Din H hpath v' u' γ') :
     v = v' ∧ u = u' ∧ HEq γ γ' := by
-  have hs : γ.1 = γ'.1 := congrArg Subtype.val (weakSourceLabel_injective G N R Din H hpath hi)
+  have hs : γ.val = γ'.val := congrArg Subtype.val (weakSourceLabel_injective G N R Din H hpath hi)
   have hu : u = u' := Subtype.ext
-    (γ.2.2.1.symm.trans ((congrArg (WeakSource.srcComp m) hs).trans γ'.2.2.1))
+    (γ.property.2.1.symm.trans ((congrArg (WeakSource.srcComp m) hs).trans γ'.property.2.1))
   have hv : v = v' := Subtype.ext
-    (γ.2.2.2.symm.trans ((congrArg (WeakSource.tgtComp m) hs).trans γ'.2.2.2))
+    (γ.property.2.2.symm.trans ((congrArg (WeakSource.tgtComp m) hs).trans γ'.property.2.2))
   subst u'
   subst v'
   exact ⟨rfl, rfl, heq_of_eq (Subtype.ext hs)⟩
@@ -751,22 +751,22 @@ def weakRootBirthLaw (D : OCData) (S : Finset Comp) (N J : ℕ) (η : ℝ)
   etaB := η / 2
   eta0 := η
   iota := 0
-  rootMass := weakRootWeight S (fun v => weakMass D N J η v.1)
-  rootMass_pos := weakRootWeight_pos S _ (fun v => weakMass_pos D N J η hN hJ heps v.1)
-  rootReadout := weakRootWeight S (fun v => weakReadoutWeight D η v.1)
-  rootReadout_pos := weakRootWeight_pos S _ (fun v => weakReadoutWeight_pos D η heps v.1)
+  rootMass := weakRootWeight S (fun v => weakMass D N J η v.val)
+  rootMass_pos := weakRootWeight_pos S _ (fun v => weakMass_pos D N J η hN hJ heps v.val)
+  rootReadout := weakRootWeight S (fun v => weakReadoutWeight D η v.val)
+  rootReadout_pos := weakRootWeight_pos S _ (fun v => weakReadoutWeight_pos D η heps v.val)
 
 @[simp] theorem weakRootBirthLaw_mass (D : OCData) (S : Finset Comp) (N J : ℕ) (η : ℝ)
     (hN : 1 ≤ N) (hJ : 1 ≤ J) (heps : ∀ i, 0 < D.eps i) (v : CompIn S) :
     (weakRootBirthLaw D S N J η hN hJ heps).rootMass (weakRootLabel S v) =
-      weakMass D N J η v.1 := by
-  exact weakRootWeight_label S (fun v => weakMass D N J η v.1) v
+      weakMass D N J η v.val := by
+  exact weakRootWeight_label S (fun v => weakMass D N J η v.val) v
 
 @[simp] theorem weakRootBirthLaw_readout (D : OCData) (S : Finset Comp) (N J : ℕ) (η : ℝ)
     (hN : 1 ≤ N) (hJ : 1 ≤ J) (heps : ∀ i, 0 < D.eps i) (v : CompIn S) :
     (weakRootBirthLaw D S N J η hN hJ heps).rootReadout (weakRootLabel S v) =
-      weakReadoutWeight D η v.1 := by
-  exact weakRootWeight_label S (fun v => weakReadoutWeight D η v.1) v
+      weakReadoutWeight D η v.val := by
+  exact weakRootWeight_label S (fun v => weakReadoutWeight D η v.val) v
 
 end AVRegularity.WeakEntryProofs
 end

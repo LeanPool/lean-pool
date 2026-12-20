@@ -147,8 +147,8 @@ theorem stageExp_select (θ : Vec 2) (N : ℕ) (τ : ℕ × ℕ) (hτ : τ ∈ m
     (hint : ∀ (β' : ℕ × ℕ) (b : E), Integrable (fun y => momentWeight β' y * inner ℝ b (g y)))
     {t : Vec 2 → ℂ} (ht : t ∈ stageTests) :
     ∑ β' : {β' // β' ∈ momentIndices N}, ∑ b : Fin (Module.finrank ℝ E),
-      (if β'.1 = τ then c * (inner ℝ e' (stdOrthonormalBasis ℝ E b) : ℂ) *
-        stagePair θ (fun y => momentWeight β'.1 y * inner ℝ (stdOrthonormalBasis ℝ E b) (g y)) t
+      (if β'.val = τ then c * (inner ℝ e' (stdOrthonormalBasis ℝ E b) : ℂ) *
+        stagePair θ (fun y => momentWeight β'.val y * inner ℝ (stdOrthonormalBasis ℝ E b) (g y)) t
         else 0) =
       c * stagePair θ (fun y => momentWeight τ y * inner ℝ e' (g y)) t := by
   rw [Finset.sum_eq_single (⟨τ, hτ⟩ : {β' // β' ∈ momentIndices N})]
@@ -157,7 +157,7 @@ theorem stageExp_select (θ : Vec 2) (N : ℕ) (τ : ℕ × ℕ) (hτ : τ ∈ m
     exact Finset.sum_congr rfl fun b _ => by ring
   · intro β' _ hne
     refine Finset.sum_eq_zero fun b _ => ?_
-    have : β'.1 ≠ τ := fun h => hne (Subtype.ext h)
+    have : β'.val ≠ τ := fun h => hne (Subtype.ext h)
     simp [this]
   · intro h
     exact absurd (Finset.mem_univ _) h
@@ -192,10 +192,10 @@ theorem stageExp_atom (θ : Vec 2) (N : ℕ) (β : ℕ × ℕ) (hβ : β.1 + β.
     (hfp : ∀ b : ℕ × ℕ, b.1 + b.2 ≤ n →
       fibreCovPow (-θ) b (fun z' => (c z' : ℂ) * ψ z') ∈ stageTests) (δ : ℂ) :
     ∑ β' : {β' // β' ∈ momentIndices N}, ∑ b : Fin (Module.finrank ℝ E),
-      stagePair θ (fun y => momentWeight β'.1 y * inner ℝ (stdOrthonormalBasis ℝ E b) (g y))
+      stagePair θ (fun y => momentWeight β'.val y * inner ℝ (stdOrthonormalBasis ℝ E b) (g y))
         (fun z => δ * ((-1 : ℂ) ^ n * ∑ a ∈ Finset.range ((wordCount α).1 + 1) ×ˢ
             Finset.range ((wordCount α).2 + 1),
-          if β'.1 = (β.1 - a.1, β.2 - a.2) then
+          if β'.val = (β.1 - a.1, β.2 - a.2) then
             (((wordCount α).1.choose a.1 * (wordCount α).2.choose a.2 *
                 β.1.descFactorial a.1 * β.2.descFactorial a.2 : ℕ) : ℂ) *
               (inner ℝ e' (stdOrthonormalBasis ℝ E b) : ℂ) *
@@ -204,10 +204,10 @@ theorem stageExp_atom (θ : Vec 2) (N : ℕ) (β : ℕ × ℕ) (hβ : β.1 + β.
           else 0)) =
       δ * b1wJetPair θ β e' g c α ψ := by
   have hlin : ∀ (β' : {β' // β' ∈ momentIndices N}) (b : Fin (Module.finrank ℝ E)),
-      stagePair θ (fun y => momentWeight β'.1 y * inner ℝ (stdOrthonormalBasis ℝ E b) (g y))
+      stagePair θ (fun y => momentWeight β'.val y * inner ℝ (stdOrthonormalBasis ℝ E b) (g y))
         (fun z => δ * ((-1 : ℂ) ^ n * ∑ a ∈ Finset.range ((wordCount α).1 + 1) ×ˢ
             Finset.range ((wordCount α).2 + 1),
-          if β'.1 = (β.1 - a.1, β.2 - a.2) then
+          if β'.val = (β.1 - a.1, β.2 - a.2) then
             (((wordCount α).1.choose a.1 * (wordCount α).2.choose a.2 *
                 β.1.descFactorial a.1 * β.2.descFactorial a.2 : ℕ) : ℂ) *
               (inner ℝ e' (stdOrthonormalBasis ℝ E b) : ℂ) *
@@ -216,17 +216,17 @@ theorem stageExp_atom (θ : Vec 2) (N : ℕ) (β : ℕ × ℕ) (hβ : β.1 + β.
           else 0)) =
         δ * ((-1 : ℂ) ^ n * ∑ a ∈ Finset.range ((wordCount α).1 + 1) ×ˢ
             Finset.range ((wordCount α).2 + 1),
-          if β'.1 = (β.1 - a.1, β.2 - a.2) then
+          if β'.val = (β.1 - a.1, β.2 - a.2) then
             (((wordCount α).1.choose a.1 * (wordCount α).2.choose a.2 *
                 β.1.descFactorial a.1 * β.2.descFactorial a.2 : ℕ) : ℂ) *
               (inner ℝ e' (stdOrthonormalBasis ℝ E b) : ℂ) *
               stagePair θ
-                (fun y => momentWeight β'.1 y * inner ℝ (stdOrthonormalBasis ℝ E b) (g y))
+                (fun y => momentWeight β'.val y * inner ℝ (stdOrthonormalBasis ℝ E b) (g y))
                 (fibreCovPow (-θ) ((wordCount α).1 - a.1, (wordCount α).2 - a.2)
                   (fun z' => (c z' : ℂ) * ψ z'))
           else 0) := fun β' b =>
     stageExp_pair_lin θ (hint _ _) (Finset.range ((wordCount α).1 + 1) ×ˢ
-      Finset.range ((wordCount α).2 + 1)) (fun a => β'.1 = (β.1 - a.1, β.2 - a.2)) δ n
+      Finset.range ((wordCount α).2 + 1)) (fun a => β'.val = (β.1 - a.1, β.2 - a.2)) δ n
       (fun a => (((wordCount α).1.choose a.1 * (wordCount α).2.choose a.2 *
                 β.1.descFactorial a.1 * β.2.descFactorial a.2 : ℕ) : ℂ) *
               (inner ℝ e' (stdOrthonormalBasis ℝ E b) : ℂ))
@@ -357,15 +357,15 @@ theorem letterBig_congr {M : Type*} [AddCommMonoid M] (Φ Ψ : LetterArgs (h := 
 
 /-- Evaluation at a point, on the continuous periodic tests. -/
 def stageEvalHom (z : Vec 2) : stageTests →+ ℂ where
-  toFun t := t.1 z
+  toFun t := t.val z
   map_zero' := rfl
   map_add' _ _ := rfl
 
 /-- The cell pairing against a fixed integrable function, on the tests. -/
 def stagePairHom (θ : Vec 2) {G : Vec 2 → ℝ} (hG : Integrable G) : stageTests →+ ℂ where
-  toFun t := stagePair θ G t.1
+  toFun t := stagePair θ G t.val
   map_zero' := stagePair_zero θ G
-  map_add' a b := stagePair_add_test θ hG a.2 b.2
+  map_add' a b := stagePair_add_test θ hG a.property b.property
 
 omit [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)] [(i : ι) →
   MeasurableSpace (h i)] in
@@ -387,22 +387,22 @@ theorem letterBig_pair (θ : Vec 2) {G : Vec 2 → ℝ} (hG : Integrable G)
         (l.succ, x) (l.castSucc, x'), ∀ hd : d ∈ Finset.Icc 2 D,
       ∀ γ ∈ (F.letters l).edge x x' ⟨d, hd⟩, ∀ α : DerivativeWord2 (d - 1),
       ∀ s ∈ Finset.Icc (if (F.letters l).positive then 1 else 0) (F.letters l).slow,
-      ∀ ω : DerivativeWord2 s, (Φ' d hd γ α s ω).1 = Φ d hd γ α s ω := by
+      ∀ ω : DerivativeWord2 s, (Φ' d hd γ α s ω).val = Φ d hd γ α s ω := by
     intro d hdm hd γ hγ α s hs ω
     simp [Φ', hΦ d hdm hd γ hγ α s hs ω]
   set B := letterBig F l x x' Φ' with hB
-  have hfun : (fun z => letterBig F l x x' (fun d hd γ α s ω => Φ d hd γ α s ω z)) = B.1 := by
+  have hfun : (fun z => letterBig F l x x' (fun d hd γ α s ω => Φ d hd γ α s ω z)) = B.val := by
     funext z
     have := letterBig_map F l x x' (stageEvalHom z) Φ'
     refine Eq.trans ?_ this.symm
     exact letterBig_congr F l x x' _ _ fun d hdm hd γ hγ α s hs ω =>
       (congrFun (hΦ' d hdm hd γ hγ α s hs ω) z).symm
-  refine ⟨hfun ▸ B.2, ?_⟩
+  refine ⟨hfun ▸ B.property, ?_⟩
   rw [hfun]
   have := letterBig_map F l x x' (stagePairHom θ hG) Φ'
   refine Eq.trans this ?_
   exact letterBig_congr F l x x' _ _ fun d hdm hd γ hγ α s hs ω => by
-    change stagePair θ G (Φ' d hd γ α s ω).1 = _
+    change stagePair θ G (Φ' d hd γ α s ω).val = _
     rw [hΦ' d hdm hd γ hγ α s hs ω]
 
 end Big

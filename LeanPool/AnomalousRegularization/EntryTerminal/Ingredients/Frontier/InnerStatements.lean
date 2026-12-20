@@ -261,7 +261,7 @@ def FrontierInnerAt (x : TermResAux c) (kc : ℕ) (C : ℝ) : Prop :=
       IsZ2Periodic
         (fun y => frontierReadout (A.Pt c.D Cw cr M) (A.Kw_ c.D M nW) (A.Kn_ c.D M cr) A.φ₀
           c.Gw c.Gt' (c.Gt'.retained M 1 A.RT) M 1 A.RT (c.D.eps (M - 1)) A.η₀ x.aY v t y)) ∧
-  HasFluxBound (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.1.root) (kc + 2 * A.pT)
+  HasFluxBound (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.val.root) (kc + 2 * A.pT)
     (Set.Icc c.tp (c.a + A.T₀)) (c.D.κ (M - 1)) (c.D.termRho cr M) (c.Gw.mass c.lawW)
     (fun v t y => toFluxL
       (frontierReadout (A.Pt c.D Cw cr M) (A.Kw_ c.D M nW) (A.Kn_ c.D M cr) A.φ₀
@@ -303,7 +303,7 @@ theorem termFrontier_of_steps (hP : FilterPOpStatement) (hS : CovTruncSizeStatem
   have hε0 : 0 < c.D.eps (M - 1) := (Scales.epsilon_basic hq1 hΛD).1
   have hω : 0 ≤ C₁ * c.D.eps (M - 1) ^ ocDelta c.D.α c.D.q :=
     mul_nonneg hC₁ (Real.rpow_pos_of_pos hε0 _).le
-  have hop := hP' (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.1.root)
+  have hop := hP' (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.val.root)
     (Set.Icc c.tp (c.a + A.T₀)) measurableSet_Icc (c.D.κ (M - 1)) (c.D.termRho cr M)
     (c.Gw.mass c.lawW) hν hρ hπ
     (fun t => menuCovPrimitive c.D (A.Mt M sXT sZT c.tp cr) M t)
@@ -816,7 +816,7 @@ def termYw (kc : ℕ) (v : CompIn (c.Gt'.retained M 1 A.RT).comps) (t : ℝ) :
 /-- The terminal `Frame` at the context with the lifted edge inputs `yom`. -/
 def termFrame (kc : ℕ)
     (yom : ∀ v u (_ : c.Gt'.fam.Γ v u), ℝ →
-      TorusHk (kc + 2 * A.pT + A.Dt - 1) (ScalarH u.1.root)) :
+      TorusHk (kc + 2 * A.pT + A.Dt - 1) (ScalarH u.val.root)) :
     Frame c.D ScalarH A.Dt A.bw j₀ :=
   { G := c.Gw, G' := c.Gt', law := c.lawT, m := M, H := 1, J := A.RT, k := kc + 2 * A.pT,
     cr := cr, η := A.η₀, θ₁ := ocDelta c.D.α c.D.q / 2, θ₂ := ocDelta c.D.α c.D.q / 2,
@@ -826,7 +826,7 @@ def termFrame (kc : ℕ)
 operators applied to `Y_w` (the pattern of the cascade's statement). -/
 def TermYomSpec (kc : ℕ)
     (yom : ∀ v u (_ : c.Gt'.fam.Γ v u), ℝ →
-      TorusHk (kc + 2 * A.pT + A.Dt - 1) (ScalarH u.1.root)) : Prop :=
+      TorusHk (kc + 2 * A.pT + A.Dt - 1) (ScalarH u.val.root)) : Prop :=
   ∀ v u (γ : c.Gt'.fam.Γ v u) (hu : IsRetained M 1 A.RT u.1),
     ∀ᵐ s ∂(volume.restrict (Set.Icc c.tp (c.a + A.T₀))),
       (yom v u γ s).val (valueIndex2 (kc + 2 * A.pT + A.Dt - 1)) =
@@ -1037,7 +1037,7 @@ theorem termInner_realizes (x : TermResAux c) (kc : ℕ) (yom)
             c.Gt' (c.Gt'.retained M 1 A.RT) x.aY v t y)
     (RF : (termFrame c kc yom).ReadoutFlux)
     (hRF : (termFrame c kc yom).RealizesReadout false RF) :
-    IsFluxRealization (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.1.root) (kc + 2 * A.pT)
+    IsFluxRealization (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.val.root) (kc + 2 * A.pT)
       (Set.Icc c.tp (c.a + A.T₀))
       (fun v t y => toFluxL
         (frontierReadout (A.Pt c.D Cw cr M) (A.Kw_ c.D M nW) (A.Kn_ c.D M cr) A.φ₀
@@ -1066,7 +1066,7 @@ theorem termInner_massLe (kc : ℕ) (yom)
     (RF : (termFrame c kc yom).ReadoutFlux) (Y : ℝ)
     (hRFlp : ∀ v, MemLp (RF v) 2 (volume.restrict (Set.Icc c.tp (c.a + A.T₀))))
     (hY : Real.sqrt ((termFrame c kc yom).readoutEnergy RF) ≤ Y) :
-    FluxMassLe (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.1.root)
+    FluxMassLe (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.val.root)
       (K := fun _ => kc + 2 * A.pT) (c.D.κ (M - 1)) (c.D.termRho cr M) (c.Gw.mass c.lawW)
       (Set.Icc c.tp (c.a + A.T₀)) RF Y := by
   refine ⟨hRFlp, ?_⟩

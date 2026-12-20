@@ -438,11 +438,11 @@ theorem native_liftedField_value_eq_constructed
     (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ)
     (hband : IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ)
     (p Naux sX sZ : ℕ) (η tp tf : ℝ)
-    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.1.root))
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root))
-    (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    {r : ℕ} (û : ∀ v : CompIn G.comps, ℝ → TorusHk r (hr v.1.root))
+    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.val.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root))
+    (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+    {r : ℕ} (û : ∀ v : CompIn G.comps, ℝ → TorusHk r (hr v.val.root))
     (hfield : IsLiftedField G Gr G.level p Naux N H sX sZ η tp tf Y CcT PZ aRep û) :
     ∀ v, ∀ t ∈ Set.Icc tp tf,
       (û v t).toFunction.jet (valueIndex2 r) =ᵐ[volume.restrict AVenhance.unitCube]

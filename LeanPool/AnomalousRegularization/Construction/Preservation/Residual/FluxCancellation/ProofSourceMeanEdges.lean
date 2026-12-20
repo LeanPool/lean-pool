@@ -133,7 +133,7 @@ section Generic
 variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerProductSpace ℝ (hr r)]
   {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
   {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D hr Dm b j₀} {depth : ℕ}
-  {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)}
+  {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)}
 
 /-- The recentred actual context of a piece is the native context at the label `Φ_p(t,·)⁻¹ x`. -/
 theorem fsAlg_ctx_native {minimumDegree : ℕ}
@@ -290,7 +290,7 @@ def FSPiolaOperator : Prop :=
     [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)]
     [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (P : ProvParams) (Mn : SuccMenu) (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)),
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)),
     SplitInput P Mn G G' depth CcT →
     ∀ (W : SplitWitness P Mn G G') (p : OddSlot) (t : ℝ), G'.fam.weight p t ≠ 0 →
     ∀ (x : Vec 2) (K : ℕ), Mn.N + Dm + 4 * Mn.p ≤ K →
@@ -305,7 +305,7 @@ def FSPiolaConstant : Prop :=
     [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)]
     [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (P : ProvParams) (Mn : SuccMenu) (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)),
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)),
     SplitInput P Mn G G' depth CcT →
     ∀ (W : SplitWitness P Mn G G') (p : OddSlot) (t : ℝ), G'.fam.weight p t ≠ 0 →
     ∀ (x : Vec 2) (I : DerivativeWord2 (1 - 1)),
@@ -319,7 +319,7 @@ omit [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)] [∀ r, Complete
   ℕ), FiniteDimensional ℝ (hr r)] in
 /-- The order of the first-source identity is at most `Dm`. -/
 theorem fsPiola_deg_le {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D hr Dm b j₀}
-    {depth : ℕ} {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)}
+    {depth : ℕ} {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)}
     (hin : SplitInput P Mn G G' depth CcT) : Mn.N + 1 + 4 * Mn.p ≤ Dm := by
   have hdiagA : WordLetter.diag ∈ Mn.A := by
     obtain ⟨Dord, nMax, hMax, npad, hA, -⟩ := hin.range
@@ -647,11 +647,11 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 /-- The terms of the expansion are `C^{2p}`. -/
 theorem right_term_contDiff (h2 : RightPathRegStatement) (P : ProvParams) (Mn : SuccMenu)
     (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
     (hin : SplitInput P Mn G G' depth CcT) (W : SplitWitness P Mn G G')
-    (g : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (g : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (hg : ∀ v, ContDiff ℝ (⊤ : ℕ∞) (fun y => g y v))
-    (v : CompIn G.comps) (t : ℝ) (ℓ : hr v.1.root →L[ℝ] ℝ) (j : Fin 2) :
+    (v : CompIn G.comps) (t : ℝ) (ℓ : hr v.val.root →L[ℝ] ℝ) (j : Fin 2) :
     ∀ k ∈ rightPulses D G.level t, ∀ r ∈ Finset.Icc 1 depth,
       ∀ n ∈ Finset.Icc 2 (Mn.N + Dm), ∀ (π : StagePath G r) (a' : ℕ),
       ContDiff ℝ ((2 * Mn.p : ℕ) : WithTop ℕ∞) (fun y => rightTerm Mn W g v ℓ t j k r n π a' y) :=
@@ -679,7 +679,7 @@ theorem sourceMeanRight_of_steps (h1 : RightPulseReadStatement) (h2 : RightPathR
   have hA : ℓ ((covMeanAt Mn G G.level Mn.N Mn.p depth CcT (fun _ => g) v t x) j) =
       covPolyQ (menuCovPrimitive D Mn G.level t) Mn.p (rightU Mn W depth g v ℓ t j) x := by
     have := covProj_covPolyQ (menuCovPrimitive D Mn G.level t)
-      (ℓ.comp (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 2 => hr v.1.root) j)) Mn.p
+      (ℓ.comp (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 2 => hr v.val.root) j)) Mn.p
       (by exact_mod_cast hME) x
     refine this.trans ?_
     congr 1
@@ -773,7 +773,7 @@ omit [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)] [∀ r, Complete
   ℕ), FiniteDimensional ℝ (hr r)] in
 /-- **Sub-step Strain, given `0 < α` and `1 < q`.** -/
 theorem fs_strain_of_pos {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D hr Dm b j₀}
-    {depth : ℕ} {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)}
+    {depth : ℕ} {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)}
     (hin : SplitInput P Mn G G' depth CcT) (hα : 0 < D.α) (hq : 1 < D.q)
     (p : OddSlot) (t : ℝ) (hp : G'.fam.weight p t ≠ 0) (Y : Vec 2) :
     contextStrain D (G.level - 1) p.val t ((G'.actual p).1.recenter D Y)
@@ -845,9 +845,9 @@ theorem pathField_eq (G : GenStage D hr Dm b j₀) (g : Vec 2 → ∀ v : CompIn
   rw [dite_eq_left hπ]
 
 theorem pathField_contDiff (G : GenStage D hr Dm b j₀)
-    {g : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root}
+    {g : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root}
     (hg : ∀ v, ContDiff ℝ (⊤ : ℕ∞) (fun y => g y v)) (v : CompIn G.comps)
-    (ℓ : hr v.1.root →L[ℝ] ℝ) {h : ℕ} (π : StagePath G h) :
+    (ℓ : hr v.val.root →L[ℝ] ℝ) {h : ℕ} (π : StagePath G h) :
     ContDiff ℝ (⊤ : ℕ∞) (pathField G g v ℓ π) := by
   by_cases hπ : π.src ∈ G.comps
   · rw [← pathField_eq G g v ℓ π hπ]

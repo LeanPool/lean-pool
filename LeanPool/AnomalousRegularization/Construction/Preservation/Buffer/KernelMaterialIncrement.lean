@@ -1011,8 +1011,8 @@ theorem weighted_kernel_rough_solution_buffer
     (PP : (j : Fin (K + 1)) →
       TorusKernelOperator (h := fun i : CompIn comps => hr i.val.root) (Γ := Γ) (G := G) a b ρ ν
         j.val D)
-    (P : TorusKernelOperator (h := fun i : CompIn comps => hr i.val.root) (Γ := Γ) (G := G) a b ρ ν 0
-      D)
+    (P : TorusKernelOperator (h := fun i : CompIn comps => hr i.val.root) (Γ := Γ) (G := G)
+      a b ρ ν 0 D)
     (hP : PP ⟨0, Nat.zero_lt_succ K⟩ = P)
     (π wgt : (CompIn comps) → ℝ) (hπ : ∀ j, (PP j).π = fun i => π i / wgt i ^ 2)
     (hBdata : ∀ j, (PP j).B = (PP (Fin.last K)).B)

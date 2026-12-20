@@ -396,7 +396,7 @@ theorem CtxInv.dOld (env : ChainEnv D b CH Υ j₀) {Δ : ℝ} (hΔ : 0 < Δ) {C
     by_cases hg : GoodData D j₀ i p dd n
     · obtain ⟨hρ, hΦ, hΦ0⟩ := recOld_facts (i := i) env hg
       have h1 := measurable_dAlong (G := fun t : ocPulseWindow D.α D.q D.Λ i p => F dd n t)
-        (ComplexFlow.isOpen_carrierC D b dd n 2) hΦ hρ hΦ0 (fun t => hF.hol dd n t t.2)
+        (ComplexFlow.isOpen_carrierC D b dd n 2) hΦ hρ hΦ0 (fun t => hF.hol dd n t t.property)
         (fun y hy => hF.meas dd n y hy) hx (cbasis j)
       convert h1 using 1
       funext t
@@ -831,15 +831,15 @@ theorem childLeafExt_meas (env : ChainEnv D b CH Υ j₀) (hsch : IsScheduledIn 
     have hSm : MeasurableSet S :=
       (isOpen_ne_fun (hcutc.comp continuous_subtypeVal) continuous_const).measurableSet
     refine measurable_of_restrict_of_restrict_compl hSm ?_ ?_
-    · have hι : Continuous fun t : S => (⟨(t : ℝ), t.2⟩ : S') :=
+    · have hι : Continuous fun t : S => (⟨(t : ℝ), t.property⟩ : S') :=
         (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
       convert (hΦ.meas.comp hM).comp hι.measurable using 1
       funext t
-      exact childLeafExt_of hg hx t.2
+      exact childLeafExt_of hg hx t.property
     · convert measurable_const (a := (0 : ℂ)) using 1
       funext t
       exact childLeafExt_of_not fun h =>
-        (show ¬(ocCutoff D.α D.q D.Λ (i + 1) p' (t : ℝ) ≠ 0) from t.2) h.2.2
+        (show ¬(ocCutoff D.α D.q D.Λ (i + 1) p' (t : ℝ) ≠ 0) from t.property) h.2.2
   · convert measurable_const (a := (0 : ℂ)) using 1
     funext t
     exact childLeafExt_of_not fun h => hg h.1

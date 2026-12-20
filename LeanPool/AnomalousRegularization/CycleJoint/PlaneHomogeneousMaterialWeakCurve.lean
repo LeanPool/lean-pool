@@ -705,7 +705,7 @@ theorem planeHomogeneous_rank_discounted_endpoint_energy_on.{u, v} (n Kmax : ℕ
   have hGcm : Measurable (fun p : Set.Icc ta tb × Vec 2 => Gc p.1 p.2) := by
     convert hG_meas using 1
     funext p
-    exact congrFun (hGeq p.val p.val.2) p.property
+    exact congrFun (hGeq p.1 p.1.property) p.2
   have hsym t (htt : t ∈ Set.Icc ta tb) z : (Gc t z).IsSymm := by
     rw [hGeq t htt]
     exact hG_symm t htt z

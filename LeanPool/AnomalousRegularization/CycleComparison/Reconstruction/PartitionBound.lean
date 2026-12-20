@@ -720,10 +720,10 @@ private theorem partition_pointwise_bound {ι : Type u} [Fintype ι] {h : ι →
       (show (0 : ℝ) ≤ 1 / 2 by norm_num)]
   exact mul_le_mul_right (rpow_half_nested_le _ r H _) _
 
-/-- **The partition term for general lifts, charts and time partitions.** -/
-theorem partition_bound_core (Acl N D H kl Ll r : ℕ) (CG Cw : ℕ → ℝ) (Cj : ℕ → ℕ → ℝ)
-    (Dχ Cpart : ℝ) (hAcl : 1 ≤ Acl) (hDχ : 1 ≤ Dχ) :
-    ∃ C c : ℝ, 0 ≤ C ∧ 0 < c ∧
+/-- The general lift partition estimate for fixed comparison constants. -/
+abbrev PartitionCoreEstimate
+    (Acl N D H kl Ll r : ℕ) (CG Cw : ℕ → ℝ) (Cj : ℕ → ℕ → ℝ)
+    (Dχ Cpart C c : ℝ) : Prop :=
       ∀ {ι : Type u} [Fintype ι] {h : ι → Type v} [∀ i, NormedAddCommGroup (h i)]
         [∀ i, InnerProductSpace ℝ (h i)] [∀ i, FiniteDimensional ℝ (h i)]
         [∀ i, CompleteSpace (h i)]
@@ -773,7 +773,13 @@ theorem partition_bound_core (Acl N D H kl Ll r : ℕ) (CG Cw : ℕ → ℝ) (Cj
           ENNReal.ofReal (C * (kset.card : ℝ) *
             (∑ hh ∈ Finset.range (H + 1), ∑ b ∈ Finset.range (hh + 1), Θ ^ (hh - b) * I b) *
             ℓ * Real.sqrt (1 / τ) * Real.exp (-(c * τ / ℓ ^ 2))) *
-          classicalStrongEnergy ρ B π (Set.Icc tA tZ) (4 * (N + D) + 2 * Acl + 16 + r) a := by
+          classicalStrongEnergy ρ B π (Set.Icc tA tZ) (4 * (N + D) + 2 * Acl + 16 + r) a
+
+/-- **The partition term for general lifts, charts and time partitions.** -/
+theorem partition_bound_core (Acl N D H kl Ll r : ℕ) (CG Cw : ℕ → ℝ) (Cj : ℕ → ℕ → ℝ)
+    (Dχ Cpart : ℝ) (hAcl : 1 ≤ Acl) (hDχ : 1 ≤ Dχ) :
+    ∃ C c : ℝ, 0 ≤ C ∧ 0 < c ∧
+      PartitionCoreEstimate.{u, v} Acl N D H kl Ll r CG Cw Cj Dχ Cpart C c := by
   obtain ⟨C₁, c₁, hC₁, hc₁, hL1⟩ :=
     transition_label_bound.{u, v} Acl N D H kl Ll r CG Cw Cj Dχ hAcl
   refine ⟨sliceConst H r Dχ ^ (1 / 2 : ℝ) *

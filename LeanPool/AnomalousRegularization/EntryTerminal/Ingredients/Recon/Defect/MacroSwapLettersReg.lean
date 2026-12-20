@@ -904,7 +904,7 @@ theorem reconMacroSwapAt_of_classical_steps (kc : ℕ)
         PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
       (CE : ℕ → ∀ (v u : CompIn c.Gw.comps) (d : Finset.Icc 2 (A.NT + A.Dt)), ℝ → Vec 2 →
         (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.val.root)) →L[ℝ]
-          (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
+          (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
       (Aedge : Matrix (CompIn c.Gw.comps) (CompIn c.Gw.comps) ℝ) (Cstar Θc : ℝ),
       ReconLettersBody c kc aC B₀C lamC AD CE Aedge Cstar Θc → ReconLettersFluxRegCl c AD CE)
     (hDiv : ReconMacroDivEqCl c kc hW hf) :
@@ -1043,7 +1043,7 @@ theorem reconLettersFluxRegCl (kc : ℕ)
     (AD : ∀ d : Finset.Icc 2 (A.NT + A.Dt), ℝ → Vec 2 →
       PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : CompIn c.Gw.comps) (d : Finset.Icc 2 (A.NT + A.Dt)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.1.root)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.val.root)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
     (Aedge : Matrix (CompIn c.Gw.comps) (CompIn c.Gw.comps) ℝ) (Cstar Θc : ℝ)
     (hlet : ReconLettersBody c kc aC B₀C lamC AD CE Aedge Cstar Θc) :

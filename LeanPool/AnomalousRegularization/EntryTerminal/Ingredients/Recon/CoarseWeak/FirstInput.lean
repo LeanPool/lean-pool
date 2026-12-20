@@ -445,10 +445,10 @@ def FirstSourceIdentityStatement' : Prop :=
     [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (P : ProvParams) (Mn : SuccMenu)
     (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)),
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)),
     FirstSourceInput P Mn G G' depth CcT →
     ∀ (K : ℕ), Mn.N + Dm + 4 * Mn.p ≤ K →
-    ∀ (ta tb : ℝ) (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root),
+    ∀ (ta tb : ℝ) (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root),
       (∀ v, ∀ t ∈ Set.Icc ta tb,
         ContDiff ℝ (K : ℕ) (fun x => g t x v) ∧ IsZ2Periodic (fun x => g t x v)) →
     ∀ v : CompIn G.comps, ∀ t ∈ Set.Icc ta tb, ∀ x : Vec 2,

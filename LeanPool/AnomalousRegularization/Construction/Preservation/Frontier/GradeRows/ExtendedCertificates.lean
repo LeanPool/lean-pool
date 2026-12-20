@@ -91,7 +91,7 @@ open scoped Classical in
 /-- Selecting output rows can only decrease the mass square. -/
 theorem frontier_selected_mass_le (F : Frame D hr Dm bw j₀)
     (hπ : ∀ v : CompIn F.G'.comps, 0 < F.G'.mass F.law v / F.G'.marker F.law v ^ 2)
-    (V : ∀ v : CompIn F.G'.comps, TorusHk F.k (PiLp 2 (fun _ : Fin 2 => hr v.1.root))) :
+    (V : ∀ v : CompIn F.G'.comps, TorusHk F.k (PiLp 2 (fun _ : Fin 2 => hr v.val.root))) :
     massNormSq (rhoEnh D F.cr F.m)
       (fun v => F.G'.mass F.law v / F.G'.marker F.law v ^ 2)
       (fun v => (if F.select true v.1 then V v else 0).val) ≤
@@ -110,7 +110,7 @@ open scoped Classical in
 /-- Arbitrary supplied lifts give the literal omitted flux at every time. -/
 theorem frontier_extended_flux_raw (F : Frame D hr Dm bw j₀)
     (P : TorusKernelOperator (h := fun v : CompIn F.G'.comps => hr v.val.root)
-      (Γ := F.G'.fam.Γ) (G := fun _ u _ => hr u.1.root)
+      (Γ := F.G'.fam.Γ) (G := fun _ u _ => hr u.val.root)
       F.tp F.tf (rhoEnh D F.cr F.m) (D.κ (F.m - 1)) F.k Dm)
     (hB : P.B = fun v u γ (d : ↥(Finset.Icc 2 Dm)) => F.G'.physCoeff v u γ d.val)
     (v : CompIn F.G'.comps) (t : ℝ) (ht : t ∈ Set.Icc F.tp F.tf) :
@@ -120,11 +120,11 @@ theorem frontier_extended_flux_raw (F : Frame D hr Dm bw j₀)
   classical
   have hz : ∀ᵐ x ∂volume.restrict AVenhance.unitCube,
       ∀ u : CompIn F.G'.comps, ∀ word : JetIndex2 (F.k + Dm - 1),
-        (0 : TorusHk (F.k + Dm - 1) (hr u.1.root)).toFunction.jet word x = 0 :=
+        (0 : TorusHk (F.k + Dm - 1) (hr u.val.root)).toFunction.jet word x = 0 :=
     ae_all_iff.mpr fun u => ae_all_iff.mpr fun word => by
       filter_upwards [torusHk_toFunction_jet_ae
-          (0 : TorusHk (F.k + Dm - 1) (hr u.1.root)) word,
-        (Lp.coeFn_zero (E := hr u.1.root) (p := 2)
+          (0 : TorusHk (F.k + Dm - 1) (hr u.val.root)) word,
+        (Lp.coeFn_zero (E := hr u.val.root) (p := 2)
           (μ := volume.restrict unitCube))] with x hx hz
       exact hx.trans hz
   filter_upwards [grade_row_supplied_flux_raw P F.extendedHigher v t ht, hz] with x hx hzx
@@ -141,7 +141,7 @@ theorem frontier_extended_flux_raw (F : Frame D hr Dm bw j₀)
     apply Finset.sum_eq_zero
     intro d _
     have he : (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
-        (0 : TorusHk (F.k + Dm - 1) (hr u.1.root)).toFunction.jet
+        (0 : TorusHk (F.k + Dm - 1) (hr u.val.root)).toFunction.jet
           ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, word⟩ x) = 0 :=
       PiLp.ext fun word => hzx u _
     rw [he, map_zero]
@@ -161,7 +161,7 @@ open scoped Classical in
 /-- Kernel values for the zero-extended supplied lifts. -/
 theorem grade_rows_kernel_values (F : Frame D hr Dm bw j₀)
     (P : TorusKernelOperator (h := fun v : CompIn F.G'.comps => hr v.val.root)
-      (Γ := F.G'.fam.Γ) (G := fun _ u _ => hr u.1.root)
+      (Γ := F.G'.fam.Γ) (G := fun _ u _ => hr u.val.root)
       F.tp F.tf (rhoEnh D F.cr F.m) (D.κ (F.m - 1)) F.k Dm)
     (hC : P.C = fun (v u : CompIn F.G'.comps) (_ : F.G'.fam.Γ v u) => ContinuousLinearMap.id ℝ (hr
       u.val.root))
@@ -194,8 +194,8 @@ theorem grade_rows_kernel_values (F : Frame D hr Dm bw j₀)
 open scoped Classical in
 /-- The pointwise grade-row mass bound on the good time set. -/
 theorem grade_rows_selected_flux_bound (F : Frame D hr Dm bw j₀)
-    (P : TorusKernelOperator (h := fun v : CompIn F.G'.comps => hr v.1.root)
-      (Γ := F.G'.fam.Γ) (G := fun _ u _ => hr u.1.root)
+    (P : TorusKernelOperator (h := fun v : CompIn F.G'.comps => hr v.val.root)
+      (Γ := F.G'.fam.Γ) (G := fun _ u _ => hr u.val.root)
       F.tp F.tf (rhoEnh D F.cr F.m) (D.κ (F.m - 1)) F.k Dm)
     (hπ : P.π = fun v => F.G'.mass F.law v / F.G'.marker F.law v ^ 2)
     (hθ : 0 ≤ P.θ) (hθle : P.θ ≤ 1)
@@ -226,7 +226,7 @@ theorem grade_rows_selected_flux_bound (F : Frame D hr Dm bw j₀)
     rw [mul_pow]
     exact mul_le_of_le_one_right (sq_nonneg _) (pow_le_one₀ hθ hθle)
   have hgrad0 := massGradNormSq_nonneg
-    (E := fun v : CompIn F.Gr.comps => hr v.1.root) (K := fun _ => F.k)
+    (E := fun v : CompIn F.Gr.comps => hr v.val.root) (K := fun _ => F.k)
     (rhoEnh D F.cr F.m) (fun v => F.Gr.mass F.law v / F.Gr.marker F.law v ^ 2)
     (fun v => hmass ⟨v.1, (Finset.mem_filter.1 v.2).1⟩)
     (fun v => (F.Yw v t).val)
@@ -238,8 +238,8 @@ open scoped Classical in
 Empty or singleton families, zero data and edgeless seeds are covered.
 Exceptional times of supplied higher lifts are retained in the literal realization. -/
 theorem grade_rows_of_kernel_operator (F : Frame D hr Dm bw j₀)
-    (P : TorusKernelOperator (h := fun v : CompIn F.G'.comps => hr v.1.root)
-      (Γ := F.G'.fam.Γ) (G := fun _ u _ => hr u.1.root)
+    (P : TorusKernelOperator (h := fun v : CompIn F.G'.comps => hr v.val.root)
+      (Γ := F.G'.fam.Γ) (G := fun _ u _ => hr u.val.root)
       F.tp F.tf (rhoEnh D F.cr F.m) (D.κ (F.m - 1)) F.k Dm)
     (hB : P.B = fun v u γ (d : ↥(Finset.Icc 2 Dm)) => F.G'.physCoeff v u γ d.val)
     (hC : P.C = fun (v u : CompIn F.G'.comps) (_ : F.G'.fam.Γ v u) => ContinuousLinearMap.id ℝ (hr
@@ -271,8 +271,8 @@ theorem grade_rows_of_kernel_operator (F : Frame D hr Dm bw j₀)
       exact frontier_extended_flux_raw F P hB v t ht
     · simp only [OF, ite_eq_right hv]
       filter_upwards [torusHk_toFunction_jet_ae
-          (0 : TorusHk F.k (PiLp 2 (fun _ : Fin 2 => hr v.1.root))) (valueIndex2 F.k),
-        (Lp.coeFn_zero (E := PiLp 2 (fun _ : Fin 2 => hr v.1.root)) (p := 2)
+          (0 : TorusHk F.k (PiLp 2 (fun _ : Fin 2 => hr v.val.root))) (valueIndex2 F.k),
+        (Lp.coeFn_zero (E := PiLp 2 (fun _ : Fin 2 => hr v.val.root)) (p := 2)
           (μ := volume.restrict unitCube))] with x hx hz
       exact hx.trans hz
   · have hbound := grade_rows_selected_flux_bound F P hπ hθ hθle hvalues

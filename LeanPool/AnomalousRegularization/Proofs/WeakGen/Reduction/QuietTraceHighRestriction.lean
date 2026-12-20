@@ -109,8 +109,8 @@ theorem regSolution_identified (P : ProvParams) (seedK freshK : ℕ → KernelSp
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (G : GenStage D hr Dm bw j₀) {ν t₀ t₁ ρ : ℝ}
     {bv : ℝ → Vec 2 → Vec 2} {D' k Kmax : ℕ} {K : CompIn G.comps → ℕ}
     {A : ∀ v u, (d : admissibleOrders K D' v u) → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => hr u.1.root) →L[ℝ]
-        PiLp 2 (fun _ : Fin 2 => hr v.1.root)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => hr u.val.root) →L[ℝ]
+        PiLp 2 (fun _ : Fin 2 => hr v.val.root)}
     (hd : TorusDriftData ν ρ t₀ t₁ bv Kmax) (hab : t₀ ≤ t₁) (hρ : 0 < ρ) (hν : 0 < ν)
     (hD : D' ≤ Dm) (hD' : 2 ≤ D')
     (hA : ∀ v u d s y, A v u d s y = ∑ γ : G.fam.Γ v u, G.physCoeff v u γ d.val s y)
@@ -118,15 +118,15 @@ theorem regSolution_identified (P : ProvParams) (seedK freshK : ℕ → KernelSp
       ∀ s y, G.physCoeff v u γ n s y = 0)
     (r : CompIn G.comps → ℕ) (htri : ∀ v u, Nonempty (G.fam.Γ v u) → r u < r v)
     (hS : ∀ v u γ s, G.sysS P seedK freshK φ₀ hφ₀ v u γ s = ContinuousLinearMap.id ℝ _)
-    {f : ∀ v : CompIn G.comps, TorusHk k (hr v.1.root)}
-    {U : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.1.root)}
-    {W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.1.root)}
-    {Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root)}
+    {f : ∀ v : CompIn G.comps, TorusHk k (hr v.val.root)}
+    {U : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.val.root)}
+    {W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.val.root)}
+    {Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root)}
     (hreg : G.IsRegSolution P seedK freshK φ₀ hφ₀ ν bv k t₀ t₁ f (fun _ _ => 0) (fun _ _ => 0)
       U W Y)
-    {f' : ∀ v : CompIn G.comps, TorusHk (K v) (hr v.1.root)}
-    {u' : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (hr v.1.root)}
-    {w' : ∀ v : CompIn G.comps, ℝ → TorusHk (K v + 1) (hr v.1.root)}
+    {f' : ∀ v : CompIn G.comps, TorusHk (K v) (hr v.val.root)}
+    {u' : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (hr v.val.root)}
+    {w' : ∀ v : CompIn G.comps, ℝ → TorusHk (K v + 1) (hr v.val.root)}
     (hc : IsCoupledWeakSolutionTorus ν t₀ t₁ bv D' K A f' (fun _ _ => 0) (fun _ _ => 0) u' w')
     (hf : ∀ v, truncateTorusHk (Nat.zero_le _) (f' v) = truncateTorusHk (Nat.zero_le k) (f v)) :
     ∀ v, ∀ t ∈ Set.Icc t₀ t₁,
@@ -164,8 +164,8 @@ theorem weakStage_level_drift (S : WeakRawSetting R) (hM2 : 2 ≤ S.M) (i : ℕ)
 the same order-zero value. -/
 theorem weakStageTrace_truncate_zero (S : WeakRawSetting R) (m i : ℕ)
     (Ui : WeakStageFamily S m i) (t : ℝ)
-    {U : ∀ v : CompIn (S.stage i).comps, TorusHk R.Kw (ScalarH v.1.root)}
-    {Ub₀ : ∀ v : CompIn (S.stage (i - 1)).comps, TorusHk R.Kw (ScalarH v.1.root)}
+    {U : ∀ v : CompIn (S.stage i).comps, TorusHk R.Kw (ScalarH v.val.root)}
+    {Ub₀ : ∀ v : CompIn (S.stage (i - 1)).comps, TorusHk R.Kw (ScalarH v.val.root)}
     (htr : IsTerminalTrace (S.stage i) (S.stage (i - 1)) U Ub₀)
     (htrace : ∀ v, truncateTorusHk (Nat.zero_le _) (Ui v t) =
       truncateTorusHk (Nat.zero_le _) (U v))
@@ -176,7 +176,7 @@ theorem weakStageTrace_truncate_zero (S : WeakRawSetting R) (m i : ℕ)
   · exact (congrArg (truncateTorusHk (Nat.zero_le _))
       (weakStageTrace_old S m i Ui t v hv)).trans
       ((htrace ⟨v.1, hv⟩).trans (congrArg (truncateTorusHk (Nat.zero_le R.Kw)) (htr.1 v hv)).symm)
-  · have h1 : truncateTorusHk (Nat.zero_le (weakReductionReserve R m v.1))
+  · have h1 : truncateTorusHk (Nat.zero_le (weakReductionReserve R m v.val))
         (weakStageTrace S m i Ui t v) = 0 :=
       (congrArg (truncateTorusHk (Nat.zero_le _)) (weakStageTrace_new S m i Ui t v hv)).trans
         (ContinuousLinearMap.map_zero _)
@@ -199,11 +199,11 @@ theorem weakStage_passage_identified (S : WeakRawSetting R) (hM2 : 2 ≤ S.M)
     (K : WeakRawClock S) (m : ℕ) {Uhi : ∀ i, WeakStageFamily S m i}
     {Whi : ∀ i, WeakStageLift S m i} (i : ℕ) (hMi : S.M < i) (hi : i ≤ S.M + A.Jw)
     (hp : WeakStagePassage S K m Uhi Whi i)
-    {U : ∀ v : CompIn (S.stage i).comps, ℝ → TorusHk R.Kw (ScalarH v.1.root)}
-    {Ub : ∀ v : CompIn (S.stage (i - 1)).comps, ℝ → TorusHk R.Kw (ScalarH v.1.root)}
-    {Ubw : ∀ v : CompIn (S.stage (i - 1)).comps, ℝ → TorusHk (R.Kw + 1) (ScalarH v.1.root)}
+    {U : ∀ v : CompIn (S.stage i).comps, ℝ → TorusHk R.Kw (ScalarH v.val.root)}
+    {Ub : ∀ v : CompIn (S.stage (i - 1)).comps, ℝ → TorusHk R.Kw (ScalarH v.val.root)}
+    {Ubw : ∀ v : CompIn (S.stage (i - 1)).comps, ℝ → TorusHk (R.Kw + 1) (ScalarH v.val.root)}
     {Ubk : ∀ v u (_ : (S.stage (i - 1)).fam.Γ v u), ℝ →
-      TorusHk (R.Kw + S.Dm - 1) (ScalarH u.1.root)}
+      TorusHk (R.Kw + S.Dm - 1) (ScalarH u.val.root)}
     (hpass : IsWeakPassageSolution S.P A.φ₀ A.hφ₀ R.nW R.Kw (S.stage i) (S.stage (i - 1))
       (K.tq i) (K.a + A.T₀) U Ub Ubw Ubk)
     (htrace : ∀ v, truncateTorusHk (Nat.zero_le _) (Uhi i v (K.tq i)) =
@@ -223,11 +223,12 @@ theorem weakStage_passage_identified (S : WeakRawSetting R) (hM2 : 2 ≤ S.M)
   have hf := weakStageTrace_truncate_zero S m i (Uhi i) (K.tq i) htr htrace
   -- The implicit arguments are named: inferring them from `hreg` and `hp` unifies the `ScalarH`
   -- fibres and exceeds the default budget.
-  exact regSolution_identified (K := fun v => weakReductionReserve R m v.1)
+  exact regSolution_identified (K := fun v => weakReductionReserve R m v.val)
     (A := weakStageCoeff S m (i - 1)) (f := Ub₀) (U := Ub) (W := Ubw) (Y := Ubk)
     (f' := weakStageTrace S m i (Uhi i) (K.tq i)) (u' := Uhi (i - 1)) (w' := Whi (i - 1))
     S.P (fun _ => isoPairedKernel 0 R.nW) (fun _ => isoPairedKernel 0 R.nW) A.φ₀ A.hφ₀
-    (S.stage (i - 1)) hd hab hρ hν hD hD' (fun _ _ _ _ _ => rfl) hP (fun v => weakComponentRank v.1)
+    (S.stage (i - 1)) hd hab hρ hν hD hD' (fun _ _ _ _ _ => rfl) hP
+      (fun v => weakComponentRank v.val)
     htri hS hreg hp hf
 
 /-- The coupled family and a reduction agree at order zero at the level `j`, on the window
@@ -246,7 +247,7 @@ variable (S : WeakRawSetting R) (K : WeakRawClock S) (m : ℕ) {θ : ℝ → Vec
   {Ur : (i : ℕ) → ∀ v : CompIn (S.stage i).comps, ℝ → TorusHk R.Kw (ScalarH v.val.root)}
   {Urw : (i : ℕ) → ∀ v : CompIn (S.stage i).comps, ℝ → TorusHk (R.Kw + 1) (ScalarH v.val.root)}
   {Urk : (i : ℕ) → ∀ v u (_ : (S.stage i).fam.Γ v u), ℝ →
-    TorusHk (R.Kw + S.Dm - 1) (ScalarH u.1.root)}
+    TorusHk (R.Kw + S.Dm - 1) (ScalarH u.val.root)}
 
 /-- **One step of the downward induction** over the passages. -/
 theorem weakStage_agreeZero_step (hM2 : 2 ≤ S.M)
@@ -360,7 +361,7 @@ theorem weakStage_higher (S : WeakRawSetting R) (hM2 : 2 ≤ S.M) (hreg : S.Coef
     {Ur : (i : ℕ) → ∀ v : CompIn (S.stage i).comps, ℝ → TorusHk R.Kw (ScalarH v.val.root)}
     {Urw : (i : ℕ) → ∀ v : CompIn (S.stage i).comps, ℝ → TorusHk (R.Kw + 1) (ScalarH v.val.root)}
     {Urk : (i : ℕ) → ∀ v u (_ : (S.stage i).fam.Γ v u), ℝ →
-      TorusHk (R.Kw + S.Dm - 1) (ScalarH u.1.root)}
+      TorusHk (R.Kw + S.Dm - 1) (ScalarH u.val.root)}
     (hred : IsWeakReduction S.P A.φ₀ A.hφ₀ R.nW S.M A.Jw R.Kw 0 K.a (K.a + A.T₀) θ S.stage K.tq
       Ur Urw Urk) (m : ℕ) :
     ∃ (Uhi : ∀ i, WeakStageFamily S m i) (Whi : ∀ i, WeakStageLift S m i),
@@ -434,7 +435,7 @@ theorem weakReduction_higher_reduction (hcommon : WeakEntryCommonOK plan)
       (Urw : (i : ℕ) → ∀ v : CompIn (g.stage i).comps, ℝ →
         TorusHk (R.Kw + m + 1) (ScalarH v.val.root))
       (Urk : (i : ℕ) → ∀ v u (_ : (g.stage i).fam.Γ v u), ℝ →
-        TorusHk (R.Kw + m + x.Dm - 1) (ScalarH u.1.root)),
+        TorusHk (R.Kw + m + x.Dm - 1) (ScalarH u.val.root)),
       IsWeakReduction x.P A.φ₀ A.hφ₀ R.nW x.M A.Jw (R.Kw + m) 0 x.a (x.a + A.T₀) θ g.stage
         s.tq Ur Urw Urk ∧
       (∀ j, x.M ≤ j → j ≤ x.M + A.Jw → ∀ v : CompIn (g.stage j).comps,
@@ -551,12 +552,12 @@ def WeakEntryHighTraceRestrictionStatement (hr : ℕ → Type)
     [∀ r, CompleteSpace (hr r)] : Prop :=
   ∀ (S S' : Finset Comp) (K : Comp → ℕ) (P : ℕ), (∀ v, K v ≤ P) →
     ∀ (ρ ρ' : ℝ), 0 ≤ ρ → ρ ≤ ρ' → ∀ (π : Comp → ℝ), (∀ v, 0 ≤ π v) →
-    ∀ (U : ∀ v : CompIn S, TorusHk (K v.1) (hr v.1.root))
-      (V : ∀ v : CompIn S, TorusHk P (hr v.1.root)),
+    ∀ (U : ∀ v : CompIn S, TorusHk (K v.val) (hr v.val.root))
+      (V : ∀ v : CompIn S, TorusHk P (hr v.val.root)),
       (∀ v, truncateTorusHk (Nat.zero_le _) (U v) = truncateTorusHk (Nat.zero_le P) (V v)) →
       massNormSq ρ (fun v : CompIn S' => π v.1)
         (fun v => (if hv : v.1 ∈ S then U ⟨v.1, hv⟩ else
-          (0 : TorusHk (K v.1) (hr v.1.root))).val) ≤
+          (0 : TorusHk (K v.val) (hr v.val.root))).val) ≤
       massNormSq ρ' (fun v : CompIn S => π v.1) (fun v => (V v).val)
 
 /-- Restriction to old components, truncation and radius lowering cost no
@@ -574,7 +575,7 @@ theorem weak_entry_high_trace_restriction (hr : ℕ → Type)
     exact mul_nonneg (inv_nonneg.mpr (hπ v)) (factorialNormSq_nonneg _ _)
   have hterm (v : CompIn S') :
       (π v.1)⁻¹ * factorialNormSq ρ (if hv : v.1 ∈ S then U ⟨v.1, hv⟩ else
-        (0 : TorusHk (K v.1) (hr v.1.root))).val ≤
+        (0 : TorusHk (K v.val) (hr v.val.root))).val ≤
         if v.1 ∈ S then F v.1 else 0 := by
     by_cases hv : v.1 ∈ S
     · simp only [hv, ↓reduceDIte, ↓reduceIte, F]

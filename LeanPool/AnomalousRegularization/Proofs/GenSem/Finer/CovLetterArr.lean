@@ -389,7 +389,7 @@ and a time. -/
 def directEnv (G : GenStage D hr Dm b j₀) (p : OddSlot) : UEnv (StageCtx D b j₀ G.level p × ℝ) where
   E := ⟨D, b, j₀, G.level, p.val, ⟨0, [], 0, []⟩, 1, 0, G.exports, ∅⟩
   time l := l.2
-  base l := l.1.1
+  base l := l.1.val
   U _ := Set.univ
   W := {l | l.2 ∈ ocPulseWindow D.α D.q D.Λ G.level p.val}
 
@@ -411,11 +411,11 @@ theorem directFlux_famRep (hζ : IsFastProfile D.ζ) (G : GenStage D hr Dm b j�
     (hG : G.IsGenerated) (p : OddSlot) {v u : CompIn G.comps} (γ : G.fam.Γ v u) (ords : Finset ℕ)
     (hords : ∀ d' ∈ ords, 1 ≤ d') {d : ℕ} (hd : 1 ≤ d) (I : DerivativeWord2 (d - 1)) (κ : Fin 2)
     (hint : d ∈ ords → ∀ (c : StageCtx D b j₀ G.level p),
-      ∀ t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1, ∀ σ : Equiv.Perm (Fin (d - 1)),
+      ∀ t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val, ∀ σ : Equiv.Perm (Fin (d - 1)),
         IntegrableOn (fun z => G.fam.flux p c v u γ d (I ∘ σ) t 0 z) AVenhance.unitCube) :
-    ∃ c : Gen .fam G.level p.1, Gen.IsScheduled D c ∧ Gen.FromSeed G.exports c ∧
+    ∃ c : Gen .fam G.level p.val, Gen.IsScheduled D c ∧ Gen.FromSeed G.exports c ∧
       ∃ fc : GenSort.Sem .fam, Gen.Denotes D b j₀ c fc ∧
-        ∀ (cc : StageCtx D b j₀ G.level p), ∀ t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1,
+        ∀ (cc : StageCtx D b j₀ G.level p), ∀ t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val,
           fluxCoeff (directFlux G p cc γ ords t) d I 0 κ = fc t cc.val := by
   classical
   set V := directEnv G p with hV
@@ -426,9 +426,9 @@ theorem directFlux_famRep (hζ : IsFastProfile D.ζ) (G : GenStage D hr Dm b j�
     intro σ
     obtain ⟨f, ⟨e, hs, hf, hden⟩, hfl⟩ := hG p v u γ d (I ∘ σ) κ
     refine ⟨Gen.mean (Gen.restrict e), UEnv.famURep_meanRestrict hs hf hden fun l hl => ?_⟩
-    have hz : ∀ z, G.fam.flux p l.1 v u γ d (I ∘ σ) l.2 0 z κ = f l.2 l.1.1 z := fun z => by
+    have hz : ∀ z, G.fam.flux p l.1 v u γ d (I ∘ σ) l.2 0 z κ = f l.2 l.1.val z := fun z => by
       rw [hfl l.1 l.2 hl 0 z]
-      simp only [smul_zero, recenter_zero D hζ, l.1.2, ↓reduceIte]
+      simp only [smul_zero, recenter_zero D hζ, l.1.property, ↓reduceIte]
     simp only [hz]
     rfl
   by_cases hdo : d ∈ ords

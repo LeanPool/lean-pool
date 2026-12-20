@@ -515,7 +515,7 @@ theorem inheritedFine (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ)
         Cc' k A hh n' m α τ X z v u = Cc k A hh n' m α τ X z v u)
     (hNl : Nl ≤ N) (hNR : Nl + N + 2 ≤ R) (hn1 : 1 ≤ n) (hnN : n ≤ N) (hnR : n + N + 2 ≤ R)
     (κ : MajConsts) {Δ μ₀ : ℝ} {S Kg Kd : ℝ≥0} (hXok : (oldCtx hcert κ Δ μ₀ S Kg Kd).Ok)
-    (hμ : ∀ j : Fin h, μ₀ ≤ μo (π.step j).1.1)
+    (hμ : ∀ j : Fin h, μ₀ ≤ μo (π.step j).1.val)
     (hSl : ENNReal.ofReal |D.eps (G.level - 1)| *
       (κ.Cslow / ENNReal.ofReal (D.eps (G.level - 1) * Δ)) ≤ S)
     (hη0 : 0 ≤ D.kap G.level / D.kap (G.level - 1))
@@ -711,7 +711,7 @@ theorem weakInherited_entry (hplan : WeakComplexContextPlanOK plan) (hLw : WeakI
     (hW : WeakCertified C (weakReserve x.inst x.i) (weakWeight x.inst x.i) (x.stage x.i))
     (w : CaseWitness x) (v' u' : CompIn (x.stage (x.i - 1)).comps)
     (γ' : (x.stage (x.i - 1)).fam.Γ v' u') {wd : List WordLetter} {h : ℕ}
-    {π : StagePath (x.stage x.i) h} {n : ℕ} (hs : (w.e v' u' γ').1 = .inherited wd h π n) :
+    {π : StagePath (x.stage x.i) h} {n : ℕ} (hs : (w.e v' u' γ').val = .inherited wd h π n) :
     WeakLedgerEntry x (Kinh plan x.inst.request C) (weakReserve x.inst (x.i - 1))
       (weakWeight x.inst (x.i - 1)) v' u' γ' := by
   intro d I kk
@@ -743,7 +743,7 @@ theorem weakInherited_entry (hplan : WeakComplexContextPlanOK plan) (hLw : WeakI
     hkap _ (by omega)
   have hkap' : x.inst.D.kap (x.stage (x.i - 1)).level = x.inst.D.κ x.inst.M := hkap _ (by omega)
   -- the source
-  have hV := (w.e v' u' γ').2.1
+  have hV := (w.e v' u' γ').property.1
   rw [hs] at hV
   obtain ⟨-, hh1, hn2, -⟩ := hV
   have hrec := x.inherited_record w v' u' γ' hs
@@ -897,7 +897,7 @@ theorem weakInheritedLedger (hplan : WeakComplexContextPlanOK plan) (hLw : WeakI
     (hHR : WeakHighReserveLiftsStatement plan) : WeakInheritedLedgerStatement plan (Kinh plan) := by
   intro x C hC hW
   refine ⟨Kinh_nonneg plan x.inst.request C, fun w v' u' γ' hinh => ?_⟩
-  generalize hs : (w.e v' u' γ').1 = s at hinh
+  generalize hs : (w.e v' u' γ').val = s at hinh
   cases s with
   | inherited wd h π n => exact weakInherited_entry hplan hLw hHR x hC hW w v' u' γ' hs
   | eddy => exact False.elim hinh
@@ -1012,8 +1012,8 @@ theorem transferEntryGen {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)]
     (hflux : ∀ (p : OddSlot) (ctx : StageCtx D b j₀ G'.level p) (d : ℕ)
       (I : DerivativeWord2 (d - 1)) (t : ℝ) (Y z : Vec 2), 2 ≤ d →
       G'.fam.flux p ctx v' u' γ' d I t Y z =
-        if IsAdmissibleChain D b j₀ G'.level p.1 (ctx.val.recenter D (D.eps (G'.level - 1) • Y))
-        then transferAt D m p.1 lam Dγ fop t
+        if IsAdmissibleChain D b j₀ G'.level p.val (ctx.val.recenter D (D.eps (G'.level - 1) • Y))
+        then transferAt D m p.val lam Dγ fop t
           (ctx.val.recenter D (D.eps (G'.level - 1) • Y)) z d I
         else 0)
     (hDγ : Dγ ≤ Dm) {X : GCtx} (hXT : ∀ t, t ∈ X.T)
@@ -1033,10 +1033,10 @@ theorem transferEntryGen {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)]
     (hW : wsum a 0 X.κ.child ≤ ENNReal.ofReal W) (hCold : X.κ.Cold ≤ ENNReal.ofReal Cold)
     (hWr : wsum (3 * Real.pi * b) Ln (expProfile 1 a) ≤ ENNReal.ofReal Wr) :
     ∀ (d : ℕ) (α : DerivativeWord2 (d - 1)) (c : Fin 2),
-      ∃ e : (p : OddSlot) → Gen .ctx G'.level p.1,
+      ∃ e : (p : OddSlot) → Gen .ctx G'.level p.val,
         G'.IsExprFor v' u' γ' d α c e ∧ (∀ p, Gen.SolvedFree X.leaf (e p)) ∧
         ∑' h : ℤ, ENNReal.ofReal (Real.exp (3 * Real.pi * b * |(h : ℝ)|) * (1 + |(h : ℝ)|) ^ Ln) *
-          ⨆ p : OddSlot, ⨆ t ∈ ocPulseWindow D.α D.q D.Λ G'.level p.1,
+          ⨆ p : OddSlot, ⨆ t ∈ ocPulseWindow D.α D.q D.Λ G'.level p.val,
             genMode D X.κ X.Δ X.leaf (e p) μn h t
           ≤ ENNReal.ofReal (Wr * if 2 ≤ d then
               pmBound D G'.level m ρ n Dγ K W (tConst K Cold X.Δ) lam FP d else 0) := by

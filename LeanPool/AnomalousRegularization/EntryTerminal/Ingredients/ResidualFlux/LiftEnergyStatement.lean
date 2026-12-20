@@ -68,7 +68,7 @@ theorem commAdj2_adj_ofOrder {T0 : (Vec 2 → F) → (Vec 2 → E)} (h : m = m')
 omit [MeasurableSpace E] [BorelSpace E] [MeasurableSpace F] [BorelSpace F] in
 theorem commAdj2_adj_sumMem {ι : Type*} (s0 : Finset ι) {T0 : ι → (Vec 2 → F) → (Vec 2 → E)}
     {C0 : ι → ℝ} (A : ∀ i ∈ s0, TorusAdj (T0 i) m R Kc (C0 i)) (K : ℕ) (hK : K + m ≤ Kc) :
-    (TorusAdj.sumMem s0 A).adj K hK = ∑ i : s0, (A i.1 i.2).adj K hK := by
+    (TorusAdj.sumMem s0 A).adj K hK = ∑ i : s0, (A i.val i.property).adj K hK := by
   unfold TorusAdj.sumMem
   rw [commAdj2_adj_ofOp]
   rfl
@@ -129,8 +129,8 @@ theorem AdjCont2.sumMem {ι : Type*} (s0 : Finset ι) {T : S → ι → (Vec 2 �
     AdjCont2 (fun s => TorusAdj.sumMem s0 (A s)) := by
   intro K hK
   simp only [commAdj2_adj_sumMem]
-  exact covOp_continuous_clmSum _ (fun (i : s0) x => (A x i.1 i.2).adj K hK) fun i =>
-    hA i.1 i.2 K hK
+  exact covOp_continuous_clmSum _ (fun (i : s0) x => (A x i.val i.property).adj K hK) fun i =>
+    hA i.val i.property K hK
 
 end Ops
 
@@ -185,7 +185,7 @@ def fineOrder : ℕ := A.k₀ + A.LfT + A.Dt
 window: square integrable in time, and at every time of the window its value jet is the classical
 lifted field almost everywhere on the cell. -/
 def FineLiftRealization (Û : ∀ v : CompIn c.Gw.comps, ℝ →
-    TorusHk (fineOrder (A := A) + 1) (ScalarH v.1.root)) : Prop :=
+    TorusHk (fineOrder (A := A) + 1) (ScalarH v.val.root)) : Prop :=
   (∀ v, MemLp (Û v) 2 (volume.restrict (Set.Icc c.tp (c.a + A.T₀)))) ∧
   (∀ v, ∀ t ∈ Set.Icc c.tp (c.a + A.T₀),
     (Û v t).toFunction.jet (valueIndex2 (fineOrder (A := A) + 1)) =ᵐ[volume.restrict unitCube]
@@ -200,12 +200,12 @@ def FineLiftRealization (Û : ∀ v : CompIn c.Gw.comps, ℝ →
 (a Bochner integral of a non-integrable function is `0`) and `(ν ∫_I |∇Û|²_{r_*,K_f;π})^{1/2} ≤ E`.
 -/
 def FineLiftEnergyLe (Û : ∀ v : CompIn c.Gw.comps, ℝ →
-    TorusHk (fineOrder (A := A) + 1) (ScalarH v.1.root)) (E : ℝ) : Prop :=
-  Integrable (fun s => massGradNormSq (E := fun v : CompIn c.Gw.comps => ScalarH v.1.root)
+    TorusHk (fineOrder (A := A) + 1) (ScalarH v.val.root)) (E : ℝ) : Prop :=
+  Integrable (fun s => massGradNormSq (E := fun v : CompIn c.Gw.comps => ScalarH v.val.root)
       (K := fun _ => fineOrder (A := A)) (c.D.termRStar cK M) (c.Gw.mass c.lawW)
       (fun v => (Û v s).val)) (volume.restrict (Set.Icc c.tp (c.a + A.T₀))) ∧
   Real.sqrt (c.D.termNu M * ∫ s in Set.Icc c.tp (c.a + A.T₀),
-    massGradNormSq (E := fun v : CompIn c.Gw.comps => ScalarH v.1.root)
+    massGradNormSq (E := fun v : CompIn c.Gw.comps => ScalarH v.val.root)
       (K := fun _ => fineOrder (A := A)) (c.D.termRStar cK M) (c.Gw.mass c.lawW)
       (fun v => (Û v s).val)) ≤ E
 
@@ -393,8 +393,8 @@ variable {X : TermConstruction} {A : TermArgs X} {Kout sXT sZT Kw Lt : ℕ} {nW 
 `successor_full_lift_bound`). -/
 def TermLiftEnergyAt (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL Cχ Cread Cid kW cP
     CP cHP Cw Ce cker j₀ M) (_x : TermResAux c) (C : ℝ) : Prop :=
-  ∃ (Û : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (fineOrder (A := A) + 1) (ScalarH v.1.root))
-    (WHat : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (fineOrder (A := A) + 1 + 1) (ScalarH v.1.root)),
+  ∃ (Û : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (fineOrder (A := A) + 1) (ScalarH v.val.root))
+    (WHat : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (fineOrder (A := A) + 1 + 1) (ScalarH v.val.root)),
     (∀ v, ∀ t ∈ Set.Icc c.tp (c.a + A.T₀),
       IsClassicalRep (Û v t)
         (fun x => menuLiftedRep (A.Mt M sXT sZT c.tp cr) c.Gw M A.NT A.dW c.CcT c.aRep t x v)

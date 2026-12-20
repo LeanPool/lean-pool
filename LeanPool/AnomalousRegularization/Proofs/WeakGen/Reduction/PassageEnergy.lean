@@ -45,23 +45,25 @@ theorem weakPassage_core_energy (S : WeakRawSetting R)
     (hsmooth : ∀ v u (γ : (S.stage L).fam.Γ v u) d, 2 ≤ d → ∀ k ≤ weakEntryKmax R, ∀ t,
       ContDiff ℝ (k : ℕ) ((S.stage L).physCoeff v u γ d t))
     {Ac : ∀ v u, (d : admissibleOrders
-        (fun v : CompIn (S.stage L).comps => weakReductionReserve R m v.1) (1 + A.Jw * A.Nw) v u) →
-        ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.1.root) →L[ℝ]
-          PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)}
+        (fun v : CompIn (S.stage L).comps => weakReductionReserve R m v.val)
+          (1 + A.Jw * A.Nw) v u) →
+        ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.val.root) →L[ℝ]
+          PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)}
     (hA : ∀ v u d, Ac v u d = fun t y => ∑ γ : (S.stage L).fam.Γ v u,
       (S.stage L).physCoeff v u γ d.val t y)
     (Rd : TorusCoefficientData (rad * S.D.eps L)
-      (fun v : CompIn (S.stage L).comps => weakReductionReserve R m v.1) (1 + A.Jw * A.Nw) a b Ac)
+      (fun v : CompIn (S.stage L).comps => weakReductionReserve R m v.val) (1 + A.Jw * A.Nw) a b Ac)
     (hd : TorusDriftData (S.D.κ S.M) (rad * S.D.eps L) a b (streamVel (S.D.Φ L))
       (weakEntryKmax R))
     (hA_meas : ∀ v u d, Measurable fun p : Set.Icc a b × Vec 2 => Ac v u d p.1 p.2)
-    {f : ∀ v : CompIn (S.stage L).comps, TorusHk (weakReductionReserve R m v.1) (ScalarH v.1.root)}
+    {f : ∀ v : CompIn (S.stage L).comps, TorusHk (weakReductionReserve R m v.val)
+      (ScalarH v.val.root)}
     {u : ∀ v : CompIn (S.stage L).comps, ℝ →
-      TorusHk (weakReductionReserve R m v.1) (ScalarH v.1.root)}
+      TorusHk (weakReductionReserve R m v.val) (ScalarH v.val.root)}
     {w : ∀ v : CompIn (S.stage L).comps, ℝ →
-      TorusHk (weakReductionReserve R m v.1 + 1) (ScalarH v.1.root)}
+      TorusHk (weakReductionReserve R m v.val + 1) (ScalarH v.val.root)}
     (hs : IsCoupledWeakSolutionTorus (S.D.κ S.M) a b (streamVel (S.D.Φ L)) (1 + A.Jw * A.Nw)
-      (fun v : CompIn (S.stage L).comps => weakReductionReserve R m v.1) Ac f
+      (fun v : CompIn (S.stage L).comps => weakReductionReserve R m v.val) Ac f
       (fun _ _ => 0) (fun _ _ => 0) u w)
     (t : ℝ) (ht : t ∈ Set.Icc a b) :
     ∑ v, (weakMass S.D A.Nw A.Jw A.η₀ v.1)⁻¹ * factorialNormSq (rad * S.D.eps L) (u v t).val +
@@ -246,7 +248,7 @@ private theorem weakEntry_high_reduction_at {plan : WeakEntryGluePlan}
     ∃ (Ur : (i : ℕ) → ∀ v : CompIn (g.stage i).comps, ℝ → TorusHk K (ScalarH v.val.root))
       (Urw : (i : ℕ) → ∀ v : CompIn (g.stage i).comps, ℝ → TorusHk (K + 1) (ScalarH v.val.root))
       (Urk : (i : ℕ) → ∀ v u (_ : (g.stage i).fam.Γ v u), ℝ →
-        TorusHk (K + x.Dm - 1) (ScalarH u.1.root)),
+        TorusHk (K + x.Dm - 1) (ScalarH u.val.root)),
       IsWeakReduction x.P A.φ₀ A.hφ₀ R.nW x.M A.Jw K 0 x.a (x.a + A.T₀)
         θ g.stage s.tq Ur Urw Urk ∧
       ∀ j, x.M ≤ j → j ≤ x.M + A.Jw → ∀ v : CompIn (g.stage j).comps,
@@ -451,7 +453,7 @@ theorem weakEntryPassageEnergy (hcommon : WeakEntryCommonOK plan)
     (i - 1) hL hLJ (s.tq i)
     (x.a + A.T₀) _ hρpos hρe v u d
   have Rd : TorusCoefficientData (plan.radius R * x.D.eps (i - 1))
-      (fun v : CompIn (g.stage (i - 1)).comps => weakReductionReserve R m v.1)
+      (fun v : CompIn (g.stage (i - 1)).comps => weakReductionReserve R m v.val)
       (1 + A.Jw * A.Nw) (s.tq i) (x.a + A.T₀) (weakReductionCoeff g m (i - 1)) :=
     { radius_pos := hρpos
       finite := fun v u d => (hgate v u d).2.2.2
@@ -461,7 +463,7 @@ theorem weakEntryPassageEnergy (hcommon : WeakEntryCommonOK plan)
     (weakEntryKmax R)
   have hs : IsCoupledWeakSolutionTorus (S.D.κ S.M) (s.tq i) (x.a + A.T₀)
       (streamVel (S.D.Φ (i - 1))) (1 + A.Jw * A.Nw)
-      (fun v : CompIn (S.stage (i - 1)).comps => weakReductionReserve R m v.1)
+      (fun v : CompIn (S.stage (i - 1)).comps => weakReductionReserve R m v.val)
       (weakReductionCoeff g m (i - 1)) (weakReductionTrace g m i (Uhi i) (s.tq i))
       (fun _ _ => 0) (fun _ _ => 0) (Uhi (i - 1)) (Whi (i - 1)) := by
     have h := hpass

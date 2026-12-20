@@ -52,7 +52,7 @@ omit [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)] [∀ (r : ℕ), 
 /-- **`menuMacroFlux` is `C^1` in the position** for a field `C^{1 + D_m + N}`. -/
 theorem macroFlux_contDiff (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N depth : ℕ)
     (hm : G.level = m) (hN : N = Mn.N)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
     (hbase : 1 ≤ D.Λ) (hprof : IsFastProfile D.ζ)
     (hband : IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ) (hord : 1 ≤ Dm)
     (hlift : ∀ (k : ℤ) (hk : Odd k),
@@ -64,7 +64,7 @@ theorem macroFlux_contDiff (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N de
         (CcT k))
     (hdepth : 1 ≤ depth → ActualFluxJointSmooth G)
     (hsX : 1 + Dm ≤ Mn.sX) (hsZ : 1 + Dm ≤ Mn.sZ)
-    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ)
+    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (t : ℝ)
     (hg : ∀ v, ContDiff ℝ ((1 + Dm + Mn.N : ℕ) : ℕ∞) (fun x => g t x v)) (v : CompIn G.comps) :
     ContDiff ℝ (1 : ℕ∞) (fun y => menuMacroFlux Mn G m N depth CcT g v t y) := by
   subst hN
@@ -101,8 +101,8 @@ omit [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)] [∀ r, FiniteDi
 mean flux of periodic fields. -/
 theorem macroFlux_periodic (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N depth : ℕ)
     (hm : G.level = m)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ) (v : CompIn G.comps)
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (t : ℝ) (v : CompIn G.comps)
     (hglue : CovTruncGluedPeriodicBounded Mn G m depth CcT t v)
     (hg : ContDiff ℝ (2 : ℕ∞) (fun x => g t x v))
     (hper : ∀ w, IsZ2Periodic (fun x => g t x w)) :
@@ -319,8 +319,8 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ 
 /-- The glued mean flux is the sum over the grades. -/
 theorem gluedMeanFlux_sum_rs (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m : ℕ)
     (rs ns : Finset ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ) (x : Vec 2)
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (t : ℝ) (x : Vec 2)
     (v : CompIn G.comps) :
     menuGluedMeanFlux Mn G m rs ns CcT a t x v =
       ∑ r ∈ rs, menuGluedMeanFlux Mn G m {r} ns CcT a t x v := by
@@ -332,8 +332,8 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ 
   [∀ r, CompleteSpace (hr r)] in
 /-- **The macro flux by grades.** -/
 theorem macroFlux_decomp (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (v : CompIn G.comps) (t : ℝ)
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (v : CompIn G.comps) (t : ℝ)
     (y : Vec 2) :
     menuMacroFlux Mn G m N depth CcT g v t y =
       (fun j => -(D.κ (m - 1)) • gradE (fun y' => g t y' v) y j) +
@@ -511,7 +511,7 @@ omit [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)] [∀ (r : ℕ), 
 /-- **Jet locality of the macro flux.** -/
 theorem macroFlux_triple (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N depth : ℕ)
     (hm : G.level = m) (hN : N = Mn.N)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
     (hbase : 1 ≤ D.Λ) (hprof : IsFastProfile D.ζ)
     (hband : IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ) (hord : 1 ≤ Dm)
     (hlift : ∀ (k : ℤ) (hk : Odd k),
@@ -522,14 +522,14 @@ theorem macroFlux_triple (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N dept
         ((((k : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ m) / D.cellScaleSq m) Mn.N depth
         (CcT k))
     (hE : ActualFluxJointSmooth G) (hX : 1 + Dm ≤ Mn.sX) (hZ : 1 + Dm ≤ Mn.sZ)
-    (a₁ a₂ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ) (x : Vec 2)
+    (a₁ a₂ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (t : ℝ) (x : Vec 2)
     (h₁ : ContDiff ℝ ((1 + Dm + Mn.N : ℕ) : ℕ∞) (a₁ t))
     (h₂ : ContDiff ℝ ((1 + Dm + Mn.N : ℕ) : ℕ∞) (a₂ t))
     (hj : SameJetAt (1 + Dm + Mn.N) x (a₁ t) (a₂ t)) (v : CompIn G.comps) :
     Triple 1 x (fun y => menuMacroFlux Mn G m N depth CcT a₁ v t y)
       (fun y => menuMacroFlux Mn G m N depth CcT a₂ v t y) := by
   subst hm hN
-  have e : ∀ g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root,
+  have e : ∀ g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root,
       (fun y => menuMacroFlux Mn G G.level Mn.N depth CcT g v t y) =
         fun y => (fun j => -(D.κ (G.level - 1)) • gradE (fun y' => g t y' v) y j) +
           ∑ r ∈ Finset.range (depth + 1), menuGluedMeanFlux Mn G G.level {r}
@@ -543,7 +543,7 @@ theorem macroFlux_triple (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N dept
   have hjv : SameJetAt 2 x (fun y => a₁ t y v) (fun y => a₂ t y v) :=
     sameJet_mono (by omega : 2 ≤ 1 + Dm + Mn.N)
       (sameJet_clm (ContinuousLinearMap.proj v :
-        (∀ w : CompIn G.comps, hr w.val.root) →L[ℝ] hr v.1.root) h₁ h₂ hj)
+        (∀ w : CompIn G.comps, hr w.val.root) →L[ℝ] hr v.val.root) h₁ h₂ hj)
   refine triple_add ?_ (triple_sum _ fun r hr => ?_)
   · have T : ∀ l, Triple 1 x (fun y => -(D.κ (G.level - 1)) • gradE (fun y' => a₁ t y' v) y l)
         (fun y => -(D.κ (G.level - 1)) • gradE (fun y' => a₂ t y' v) y l) := fun l =>
@@ -622,7 +622,7 @@ theorem reconMacroDivEqCl (x : TermResAux c) (hΛ : 1 ≤ A.Λ) (hV : A.Valid) (
     have T := macroFlux_triple (A.Mt M sXT sZT c.tp cr) c.Gw M A.NT A.dW hlev rfl c.CcT
       hbase hprof hband' hord c.lift.1 hE hX hZ c.aRep a' s x0 hP1 hP2 hJ' v
     exact sameJet_clm (ContinuousLinearMap.proj j :
-      (Fin 2 → ScalarH v.1.root) →L[ℝ] ScalarH v.1.root) T.1 T.2.1 T.2.2
+      (Fin 2 → ScalarH v.val.root) →L[ℝ] ScalarH v.val.root) T.1 T.2.1 T.2.2
   -- the divergence of the classical letters' flux depends on the jets only
   have hADs : ∀ d, ContDiff ℝ 1 (AD d s) := fun d =>
     (hset.AD_smooth d s hs).of_le (by exact_mod_cast hN)
@@ -644,12 +644,12 @@ theorem reconMacroDivEqCl (x : TermResAux c) (hΛ : 1 ≤ A.Λ) (hV : A.Valid) (
   -- the smooth case, grade by grade
   let nsr : ℕ → Finset ℕ := fun r => if r = 0 then Finset.Icc 2 (A.NT + 1) else
     Finset.Icc 2 (A.NT + A.Dt)
-  let Gr : ℕ → Vec 2 → Fin 2 → ScalarH v.1.root := fun r y =>
+  let Gr : ℕ → Vec 2 → Fin 2 → ScalarH v.val.root := fun r y =>
     menuGluedMeanFlux (A.Mt M sXT sZT c.tp cr) c.Gw M {r} (nsr r) c.CcT a' s y v
-  let CG : ℕ → Vec 2 → Fin 2 → ScalarH v.1.root := fun r y k =>
+  let CG : ℕ → Vec 2 → Fin 2 → ScalarH v.val.root := fun r y k =>
     classicalGradeFlux (A.NT + A.Dt) r AD CE (ocRefFlux c.D.α c.D.q c.D.Λ c.D.ζ M (c.D.κ M))
       a' v s y k
-  let Q : Vec 2 → Fin 2 → ScalarH v.1.root := fun y j =>
+  let Q : Vec 2 → Fin 2 → ScalarH v.val.root := fun y j =>
     -(c.D.κ (M - 1)) • gradE (fun y' => a' s y' v) y j
   have e1 : (fun y k => menuMacroFlux (A.Mt M sXT sZT c.tp cr) c.Gw M A.NT A.dW c.CcT a' v s y k)
       = fun y k => Q y k + ∑ r ∈ Finset.range (A.dW + 1), Gr r y k := by

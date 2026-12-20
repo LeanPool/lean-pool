@@ -207,8 +207,8 @@ theorem weakRowForcing_integrable (hplan : WeakComparisonReservePlanOK plan)
   obtain ⟨hF, hg⟩ := weakComparison_forcing_lp h v hf
   have horder := (weak_comparison_reserve_le R v.1).trans ((Nat.le_succ _).trans (hplan R))
   exact ⟨hF.continuousLinearMap_comp
-    (truncateTorusHk (E := PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)) horder),
-    (truncateTorusHk (E := ScalarH v.1.root) horder).integrable_comp hg⟩
+    (truncateTorusHk (E := PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)) horder),
+    (truncateTorusHk (E := ScalarH v.val.root) horder).integrable_comp hg⟩
 
 /-- The forcing bound of a row. -/
 def weakRowΦ (hplan : WeakComparisonReservePlanOK plan) {c : WeakPassageInstance plan R}
@@ -252,7 +252,7 @@ theorem weakComparison_stage_recursion (hplan : WeakComparisonReservePlanOK plan
     (h : WeakComparisonEnergyInput r i) (hf : ∀ v, weakComparisonRowForcing h v ≠ ⊤)
     (hd : WeakComparisonDescendingSolution hplan h) (hab : r.tq i ≤ r.a + A.T₀)
     (Rd : TorusCoefficientData (plan.radius R * c.D.eps i)
-      (fun v : CompIn (c.stage i).comps => weakComparisonReserve R v.1) (1 + A.Jw * A.Nw)
+      (fun v : CompIn (c.stage i).comps => weakComparisonReserve R v.val) (1 + A.Jw * A.Nw)
       (r.tq i) (r.a + A.T₀) (weakComparisonDescendingCoeff c i))
     (u : CompIn (c.stage i).comps) :
     rowEnergyBound (c.D.κ c.M) (plan.radius R * c.D.eps i) (r.tq i) (r.a + A.T₀)
@@ -386,7 +386,7 @@ theorem weakComparison_stage_energy (hplan : WeakComparisonReservePlanOK plan)
     (h : WeakComparisonEnergyInput r i) (hf : ∀ v, weakComparisonRowForcing h v ≠ ⊤)
     (hd : WeakComparisonDescendingSolution hplan h)
     (Rd : TorusCoefficientData (plan.radius R * c.D.eps i)
-      (fun v : CompIn (c.stage i).comps => weakComparisonReserve R v.1) (1 + A.Jw * A.Nw)
+      (fun v : CompIn (c.stage i).comps => weakComparisonReserve R v.val) (1 + A.Jw * A.Nw)
       (r.tq i) (r.a + A.T₀) (weakComparisonDescendingCoeff c i))
     (v : CompIn (c.stage i).comps) (t : ℝ) (ht : t ∈ Set.Icc (r.tq i) (r.a + A.T₀)) :
     factorialNormSq (plan.radius R * c.D.eps i) (hd.e v t).val + c.D.κ c.M / 2 *
@@ -422,7 +422,7 @@ theorem weakComparison_rowEnergy_le (hplan : WeakComparisonReservePlanOK plan)
     (h : WeakComparisonEnergyInput r i) (hf : ∀ v, weakComparisonRowForcing h v ≠ ⊤)
     (hd : WeakComparisonDescendingSolution hplan h) (hab : r.tq i ≤ r.a + A.T₀)
     (Rd : TorusCoefficientData (plan.radius R * c.D.eps i)
-      (fun v : CompIn (c.stage i).comps => weakComparisonReserve R v.1) (1 + A.Jw * A.Nw)
+      (fun v : CompIn (c.stage i).comps => weakComparisonReserve R v.val) (1 + A.Jw * A.Nw)
       (r.tq i) (r.a + A.T₀) (weakComparisonDescendingCoeff c i))
     (v : CompIn (c.stage i).comps) :
     weakComparisonRowEnergy h v ≤ ENNReal.ofReal (3 *
@@ -638,7 +638,7 @@ theorem weakComparison_rowBound_unrolled (hplan : WeakComparisonReservePlanOK pl
     (h : WeakComparisonEnergyInput r i) (hf : ∀ v, weakComparisonRowForcing h v ≠ ⊤)
     (hd : WeakComparisonDescendingSolution hplan h) (hab : r.tq i ≤ r.a + A.T₀)
     (Rd : TorusCoefficientData (plan.radius R * c.D.eps i)
-      (fun v : CompIn (c.stage i).comps => weakComparisonReserve R v.1) (1 + A.Jw * A.Nw)
+      (fun v : CompIn (c.stage i).comps => weakComparisonReserve R v.val) (1 + A.Jw * A.Nw)
       (r.tq i) (r.a + A.T₀) (weakComparisonDescendingCoeff c i))
     (v : CompIn (c.stage i).comps) :
     3 * (rowEnergyBound (c.D.κ c.M) (plan.radius R * c.D.eps i) (r.tq i) (r.a + A.T₀)
@@ -835,11 +835,11 @@ theorem weakComparison_descending_main (hplan : WeakComparisonReservePlanOK plan
     (min_le_right _ _)
   have hlp := fun v => weakRowForcing_integrable hplan h v (hf v)
   obtain ⟨u', w', hc⟩ := triangular_coupled_exists hd hab hρ hκ (by omega : 2 ≤ 1 + A.Jw * A.Nw)
-    (fun v : CompIn (c.stage i).comps => weakComparisonReserve R v.1)
+    (fun v : CompIn (c.stage i).comps => weakComparisonReserve R v.val)
     (fun v => weak_comparison_reserve_le R v.1) (weakComparisonDescendingCoeff c i)
     (fun v u d => (hgate v u d).1) (fun v u d => (hgate v u d).2.1)
     (fun v u d => (hgate v u d).2.2.1) (fun v u d => (hgate v u d).2.2.2)
-    (fun v => weakComponentRank v.1) (weakComparisonDescendingCoeff_triangular c i hi hit)
+    (fun v => weakComponentRank v.val) (weakComparisonDescendingCoeff_triangular c i hi hit)
     (weakRowF hplan h) (fun v => (hlp v).1)
     (weakRowG hplan h) (fun v => (hlp v).2)
   have hsol := h.solution
@@ -848,7 +848,7 @@ theorem weakComparison_descending_main (hplan : WeakComparisonReservePlanOK plan
     hd hab hρ hκ le_rfl (by omega) (fun _ _ _ _ _ => rfl)
     (fun v u γ n hn hna s x => weakComparison_physCoeff_nonadmissible c i hi hit v u γ n
       (Finset.mem_Icc.2 ⟨(Finset.mem_Icc.1 hn).1, (Finset.mem_Icc.1 hn).2.trans c.order_ge⟩)
-      hna s x) (fun v => weakComponentRank v.1)
+      hna s x) (fun v => weakComponentRank v.val)
     (weakComparison_edge_rank c i hi hit)
     (fun v u γ s => sysS_isoPairedKernel_zero c.P R.nW A.hφ₀ A.mass (c.stage i) v u γ s)
     hsol hc (fun _ => map_zero _) (fun _ _ => rfl) (fun _ _ => rfl)
@@ -1154,7 +1154,7 @@ def WeakPassageComparisonHighStatement (plan : WeakPassagePlan) : Prop :=
   ∀ (c : WeakPassageInstance plan R) (r : WeakPassageRun c) (i : ℕ),
     c.M < i → i ≤ c.M + A.Jw → ∀ h : WeakComparisonInput r i,
     ∃ ehi : ∀ v : CompIn (c.stage i).comps, ℝ →
-        TorusHk (weakComparisonReserve R v.1) (ScalarH v.1.root),
+        TorusHk (weakComparisonReserve R v.val) (ScalarH v.val.root),
       (∀ v t, t ∈ Set.Icc (r.tq i) (r.a + A.T₀) →
         truncateTorusHk (Nat.zero_le _) (ehi v t) = h.e v t) ∧
       ∀ t ∈ Set.Icc (r.tq i) (r.a + A.T₀),

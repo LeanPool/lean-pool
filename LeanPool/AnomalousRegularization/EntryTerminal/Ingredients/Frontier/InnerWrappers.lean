@@ -252,7 +252,7 @@ variable {X : TermConstruction} {A : TermArgs X} {Kout sXT sZT Kw Lt : ℕ} {nW 
 /-- The kernel-lifted edge inputs of the terminal context: the paired smoothing of the truncations
 of `Z` to the order `k_c + 2p_T + D_t - 1`. -/
 def terminalEdgeInputs (kc : ℕ) : ∀ v u (_ : c.Gt'.fam.Γ v u), ℝ →
-    TorusHk (kc + 2 * A.pT + A.Dt - 1) (ScalarH u.1.root) :=
+    TorusHk (kc + 2 * A.pT + A.Dt - 1) (ScalarH u.val.root) :=
   kernelLiftYom (A.Pt c.D Cw cr M) (A.Kw_ c.D M nW) (A.Kn_ c.D M cr) A.hφ₀ c.Gt'
     (c.Gt'.retained M 1 A.RT) (kc + 2 * A.pT)
     (fun u t => truncTo (kc + 2 * A.pT + A.Dt - 1) (c.Z u t))
@@ -417,7 +417,7 @@ theorem fresh_prefix_price_of_actual_gen (F : Frame D hr Dm bw j₀)
     (hB : P.B = fun (v u : CompIn F.G'.comps) (γ : F.G'.fam.Γ v u)
       (d : ↥(Finset.Icc 2 Dm)) => F.G'.physCoeff v u γ d.1)
     (hC : P.C = fun (v u : CompIn F.G'.comps) (_ : F.G'.fam.Γ v u) =>
-      ContinuousLinearMap.id ℝ (hr u.1.root))
+      ContinuousLinearMap.id ℝ (hr u.val.root))
     (hπ : P.π = fun v => F.G'.mass F.law v / F.G'.marker F.law v ^ 2)
     (hc : ∀ d, d + 2 ≤ Dm → 0 ≤ P.c d) (hθ : 0 ≤ P.θ)
     (hprice : ∀ v u (γ : F.G'.fam.Γ v u),

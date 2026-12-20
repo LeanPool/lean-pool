@@ -112,8 +112,8 @@ end Forms
 omit [∀ (r : ℕ), FiniteDimensional ℝ (hr r)] [∀ (r : ℕ), BorelSpace (hr r)] [(r : ℕ) →
   MeasurableSpace (hr r)] in
 theorem covGForm_mono {Mn : SuccMenu} {G : GenStage D hr Dm b j₀} {m N p depth kc : ℕ}
-    {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)}
-    {aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root} {π : CompIn G.comps → ℝ}
+    {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)}
+    {aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root} {π : CompIn G.comps → ℝ}
     {tp tf ρ Y Y' : ℝ} (h : CovGForm Mn G m N p depth kc CcT aZ π tp tf ρ Y) (hY : Y ≤ Y') :
     CovGForm Mn G m N p depth kc CcT aZ π tp tf ρ Y' :=
   smoothFlux_mono h hY
@@ -185,8 +185,8 @@ omit [∀ (r : ℕ), FiniteDimensional ℝ (hr r)] [∀ (r : ℕ), BorelSpace (h
   MeasurableSpace (hr r)] in
 /-- A reconstruction bound is monotone in its bound. -/
 theorem reconBound_mono' {Mn : SuccMenu} {G : GenStage D hr Dm b j₀} {m N depth k : ℕ}
-    {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)}
-    {aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root} {π : CompIn G.comps → ℝ}
+    {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)}
+    {aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root} {π : CompIn G.comps → ℝ}
     {tp tf rs X X' : ℝ} (h : ReconBound Mn G m N depth k CcT aRep π tp tf rs X) (hX : X ≤ X') :
     ReconBound Mn G m N depth k CcT aRep π tp tf rs X' := by
   obtain ⟨K, hK, uK, wK, RK, qK, hr'⟩ := h
@@ -318,12 +318,12 @@ def stageDefectData (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ 
     (hnn : ∀ z, 0 ≤ φ₀ z) (hm : ∫ z, φ₀ z = 1) (hs : Function.support φ₀ ⊆ closedEuclideanUnitBall)
     (tp tf rs ν : ℝ) (k : ℕ) (hD : 2 ≤ Dm) (Lf : ℕ) (Γk : ℝ) (hΓk : 0 ≤ Γk) (q : ℝ)
     (hq0 : 0 ≤ q) (hq1 : q ≤ 1) (hrs : 0 < rs)
-    (R2 : TorusKernelOperator tp tf rs ν k Dm (h := fun v : CompIn G.comps => hr v.1.root)
-      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.1.root))
+    (R2 : TorusKernelOperator tp tf rs ν k Dm (h := fun v : CompIn G.comps => hr v.val.root)
+      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.val.root))
     (hadm : ∀ v u (γ : G.fam.Γ v u), (G.kernelOf P seedK freshK v u γ).IsAdmissible Γk Lf)
     (hwpos : ∀ v u (γ : G.fam.Γ v u), 0 < (G.kernelOf P seedK freshK v u γ).width)
     (hwq : ∀ v u (γ : G.fam.Γ v u), (G.kernelOf P seedK freshK v u γ).width ≤ q * rs) :
-    FDData (CompIn G.comps) (fun v => hr v.1.root) G.fam.Γ where
+    FDData (CompIn G.comps) (fun v => hr v.val.root) G.fam.Γ where
   φ₀ := φ₀
   hφ := hφ
   hd := hd
@@ -442,14 +442,14 @@ theorem stageFineDefect [∀ r, Nontrivial (hr r)]
       hwq with hFD
     set θ' := max θK 0 with hθ'
     have hθ'0 : 0 ≤ θ' := le_max_right _ _
-    have hschur' : SchurBound θ' (kernelSchurMatrix (G := fun _ j _ => hr j.1.root)
+    have hschur' : SchurBound θ' (kernelSchurMatrix (G := fun _ j _ => hr j.val.root)
         (D.kap G.level) FD.ρ (G.mass law) FD.k FD.D FD.t₀ FD.t₁ kS.cker
         (fun i j α => (FD.Kern i j α).width)
-        (fun _ j _ => ContinuousLinearMap.id ℝ (hr j.1.root)) FD.B) := by
-      have h0 : SchurBound θK (kernelSchurMatrix (G := fun _ j _ => hr j.1.root)
+        (fun _ j _ => ContinuousLinearMap.id ℝ (hr j.val.root)) FD.B) := by
+      have h0 : SchurBound θK (kernelSchurMatrix (G := fun _ j _ => hr j.val.root)
           (D.kap G.level) FD.ρ R2.π FD.k FD.D FD.t₀ FD.t₁ kS.cker
           (fun i j α => (FD.Kern i j α).width)
-          (fun _ j _ => ContinuousLinearMap.id ℝ (hr j.1.root)) FD.B) := R2.hschur
+          (fun _ j _ => ContinuousLinearMap.id ℝ (hr j.val.root)) FD.B) := R2.hschur
       rw [hπ] at h0
       exact ⟨fun i => (h0.1 i).trans (le_max_left _ _), fun j => (h0.2 j).trans (le_max_left _ _)⟩
     have hOK : FD.OrderOK K := by
@@ -467,7 +467,7 @@ theorem stageFineDefect [∀ r, Nontrivial (hr r)]
       have hX : FD.Mconst kS.cker * θ' ≤ C := hC
       have hqL : 0 ≤ FD.q ^ FD.L := pow_nonneg hbase0 _
       have hs0 : Real.sqrt (D.kap G.level * ∫ s in Set.Icc tp tf,
-          massGradNormSq (E := fun v : CompIn G.comps => hr v.1.root) (K := fun _ => K)
+          massGradNormSq (E := fun v : CompIn G.comps => hr v.val.root) (K := fun _ => K)
             (rhoStar D kS.c₀ G.level) (G.mass law) (fun v => (Û v s).val)) ≤ E := hen.2
       calc FD.q ^ FD.L * FD.Mconst kS.cker * θ' * _
           = FD.q ^ FD.L * (FD.Mconst kS.cker * θ') * _ := by rw [mul_assoc (FD.q ^ FD.L)]; rfl
@@ -722,8 +722,8 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ (r : ℕ), BorelSpace (hr r)] [(
   (hr r)] in
 /-- The classical representative of the zero extension. -/
 theorem zeroExt_rep (G G' : GenStage D hr Dm bw j₀) {K L : ℕ} (hKL : K ≤ L)
-    (X : ∀ v : CompIn G.comps, ℝ → TorusHk L (hr v.1.root))
-    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ)
+    (X : ∀ v : CompIn G.comps, ℝ → TorusHk L (hr v.val.root))
+    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (t : ℝ)
     (hrep : ∀ v, IsClassicalRep (X v t) (fun x => aZ t x v) L) (j : CompIn G'.comps) :
     IsClassicalRep (ZeroExt G G' hKL X j t) (extAZ G G' aZ j t) K := by
   unfold ZeroExt extAZ
@@ -740,22 +740,22 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ (r : ℕ), BorelSpace (hr r)] [(
 theorem zeroExt_energy (G G' : GenStage D hr Dm bw j₀) (hsub : G.comps ⊆ G'.comps)
     (law : BirthLaw) {a b ρ ν E : ℝ} (hν : 0 < ν) (hE : 0 ≤ E) (hπ : ∀ v, 0 < G.mass law v)
     {K L : ℕ} (hKL : K + 1 ≤ L)
-    (u : ∀ v : CompIn G.comps, ℝ → TorusHk K (hr v.1.root))
-    (w : ∀ v : CompIn G.comps, ℝ → TorusHk (K + 1) (hr v.1.root))
+    (u : ∀ v : CompIn G.comps, ℝ → TorusHk K (hr v.val.root))
+    (w : ∀ v : CompIn G.comps, ℝ → TorusHk (K + 1) (hr v.val.root))
     (hw : ∀ v, MemLp (w v) 2 (volume.restrict (Set.Icc a b)))
     (hen : strongEnergy ρ ν (G.mass law) a b u w ≤ ENNReal.ofReal E)
-    (X : ∀ v : CompIn G.comps, ℝ → TorusHk L (hr v.1.root))
+    (X : ∀ v : CompIn G.comps, ℝ → TorusHk L (hr v.val.root))
     (hXw : ∀ v, ∀ᵐ t ∂(volume.restrict (Set.Icc a b)), truncateTorusHk hKL (X v t) = w v t)
-    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (hrep : ∀ v, ∀ t ∈ Set.Icc a b, IsClassicalRep (X v t) (fun x => aZ t x v) L) :
-    ∃ V : ∀ j : CompIn G'.comps, ℝ → TorusHk (K + 1) (hr j.1.root),
+    ∃ V : ∀ j : CompIn G'.comps, ℝ → TorusHk (K + 1) (hr j.val.root),
       (∀ j, ∀ t ∈ Set.Icc a b, IsClassicalRep (V j t) (extAZ G G' aZ j t) (K + 1)) ∧
       (∀ j, AEStronglyMeasurable (V j) (volume.restrict (Set.Icc a b))) ∧
-      Integrable (fun t => massGradNormSq (E := fun j : CompIn G'.comps => hr j.1.root)
+      Integrable (fun t => massGradNormSq (E := fun j : CompIn G'.comps => hr j.val.root)
         (K := fun _ => K) ρ (G'.mass law) (fun j => (V j t).val))
         (volume.restrict (Set.Icc a b)) ∧
       Real.sqrt (ν * ∫ s in Set.Icc a b,
-        massGradNormSq (E := fun j : CompIn G'.comps => hr j.1.root) (K := fun _ => K) ρ
+        massGradNormSq (E := fun j : CompIn G'.comps => hr j.val.root) (K := fun _ => K) ρ
           (G'.mass law) (fun j => (V j s).val)) ≤ E := by
   classical
   let V := ZeroExt G G' hKL X
@@ -770,7 +770,7 @@ theorem zeroExt_energy (G G' : GenStage D hr Dm bw j₀) (hsub : G.comps ⊆ G'.
       (G'.mass law j)⁻¹ * gradFactorialNormSq ρ (V j s).val = 0 := by
     intro j s hj
     simp [V, ZeroExt, hj, gradFactorialNormSq]
-  have hpt : ∀ s, massGradNormSq (E := fun j : CompIn G'.comps => hr j.1.root)
+  have hpt : ∀ s, massGradNormSq (E := fun j : CompIn G'.comps => hr j.val.root)
       (K := fun _ => K) ρ (G'.mass law) (fun j => (V j s).val) =
       ∑ v : CompIn G.comps, (G.mass law v)⁻¹ *
         gradFactorialNormSq ρ (V ⟨v.1, hsub v.2⟩ s).val := by
@@ -787,7 +787,7 @@ theorem zeroExt_energy (G G' : GenStage D hr Dm bw j₀) (hsub : G.comps ⊆ G'.
   have hall : ∀ᵐ s ∂(volume.restrict (Set.Icc a b)),
       ∀ v : CompIn G.comps, V ⟨v.1, hsub v.2⟩ s = w v s :=
     Filter.eventually_all.2 hVae
-  have hM : (fun s => massGradNormSq (E := fun j : CompIn G'.comps => hr j.1.root)
+  have hM : (fun s => massGradNormSq (E := fun j : CompIn G'.comps => hr j.val.root)
       (K := fun _ => K) ρ (G'.mass law) (fun j => (V j s).val)) =ᵐ[volume.restrict
       (Set.Icc a b)] fun s => ∑ v : CompIn G.comps, (G.mass law v)⁻¹ *
         gradFactorialNormSq ρ (w v s).val := by
@@ -876,20 +876,20 @@ theorem filterEnergy_at_ctx
     {k : ℕ} (hk : k + N + 2 * p ≤ Naux) {Ck : ℝ}
     (hfl : FullLiftClauses c.law c.G (c.G'.retained c.m H J) c.m p Naux N (succSchedR r₀ J H) sX
       sZ k hk (succEta0 α q s) kI.c₀ kI.cr c.tp c.tf Ck c.Ain c.Y c.Yw)
-    (aZ : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.1.root)
+    (aZ : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.val.root)
     (hZ : ∀ v, ∀ t ∈ Set.Icc c.tp c.tf, IsClassicalRep
       (succReadout c.m (c.D.eps (c.m - 1)) (succEta0 α q s) Naux (fun v' => c.Y v' t) v)
       (fun x => aZ t x v) Naux)
     (hν : 0 < c.D.κ (c.m - 1)) (hπ : ∀ v, 0 < c.G.mass c.law v) (hE : 0 ≤ Ck * c.Ain)
     {K : ℕ} (hKk : K ≤ k + N + 2 * p) (hKN : K + 1 ≤ Naux) :
-    ∃ V : ∀ j : CompIn c.G'.comps, ℝ → TorusHk (K + 1) (hr j.1.root),
+    ∃ V : ∀ j : CompIn c.G'.comps, ℝ → TorusHk (K + 1) (hr j.val.root),
       (∀ j, ∀ t ∈ Set.Icc c.tp c.tf, IsClassicalRep (V j t) (extAZ c.G c.G' aZ j t) (K + 1)) ∧
       (∀ j, AEStronglyMeasurable (V j) (volume.restrict (Set.Icc c.tp c.tf))) ∧
-      Integrable (fun t => massGradNormSq (E := fun j : CompIn c.G'.comps => hr j.1.root)
+      Integrable (fun t => massGradNormSq (E := fun j : CompIn c.G'.comps => hr j.val.root)
         (K := fun _ => K) (rhoEnh c.D kI.cr c.m) (c.G'.mass c.law) (fun j => (V j t).val))
         (volume.restrict (Set.Icc c.tp c.tf)) ∧
       Real.sqrt (c.D.κ (c.m - 1) * ∫ s in Set.Icc c.tp c.tf,
-        massGradNormSq (E := fun j : CompIn c.G'.comps => hr j.1.root) (K := fun _ => K)
+        massGradNormSq (E := fun j : CompIn c.G'.comps => hr j.val.root) (K := fun _ => K)
           (rhoEnh c.D kI.cr c.m) (c.G'.mass c.law) (fun j => (V j s).val)) ≤ Ck * c.Ain := by
   classical
   obtain ⟨CcT, PZ, aRep, û, wHat, hW⟩ := hfl.1

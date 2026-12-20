@@ -399,7 +399,7 @@ theorem glued_tail_joint_measurable
         (fun hh j τ => Vc k hh j (Set.projIcc (lo k) (hi k) (P k hk).window τ))
         (fun hh hhh j hj => (hchain k hk hh hhh).1 j hj) a₀) fun p hp => ?_
     exact (tailFluxPhys_clamp_eq _ H N Acl ε c ρs es (P k hk).window (Vc k)
-      (hwin k hk _ (Set.projIcc tA tZ htAZ p.1).2 hp) p.2 a₀).symm
+      (hwin k hk _ (Set.projIcc tA tZ htAZ p.1).property hp) p.2 a₀).symm
   · change Measurable fun p : ℝ × Vec 2 => ∑ k ∈ kset, wk k (Set.projIcc tA tZ htAZ p.1) •
       tailForcePhys (ψs k (Set.projIcc tA tZ htAZ p.1)) H N Acl ε c ρs es (Vc k)
         (Set.projIcc tA tZ htAZ p.1) p.2
@@ -408,7 +408,7 @@ theorem glued_tail_joint_measurable
         (fun hh j τ => Vc k hh j (Set.projIcc (lo k) (hi k) (P k hk).window τ))
         (fun hh hhh => (hchain k hk hh hhh).2 hA1)) fun p hp => ?_
     exact (tailForcePhys_clamp_eq _ H N Acl ε c ρs es (P k hk).window (Vc k)
-      (hwin k hk _ (Set.projIcc tA tZ htAZ p.1).2 hp) p.2).symm
+      (hwin k hk _ (Set.projIcc tA tZ htAZ p.1).property hp) p.2).symm
 
 /-- **The glued physical lifted coarse flux and force of the cleanup chains of the pulses are
 jointly measurable** in the clamped physical time and the position. -/
@@ -485,7 +485,7 @@ theorem glued_lift_joint_measurable
         (fun hh n' j τ => Vn k hh n' j (Set.projIcc (lo k) (hi k) (P k hk).window τ))
         (fun hh hhh n' hn' j hj => (hchain k hk hh hhh n' hn').1 j hj) a₀) fun p hp => ?_
     exact (liftFluxPhys_clamp_eq _ H N Acl ε c ρs es (P k hk).window (Vn k)
-      (hwin k hk _ (Set.projIcc tA tZ htAZ p.1).2 hp) p.2 a₀).symm
+      (hwin k hk _ (Set.projIcc tA tZ htAZ p.1).property hp) p.2 a₀).symm
   · change Measurable fun p : ℝ × Vec 2 => ∑ k ∈ kset, wk k (Set.projIcc tA tZ htAZ p.1) •
       liftForcePhys (ψs k (Set.projIcc tA tZ htAZ p.1)) H N Acl ε c ρs es (Vn k)
         (Set.projIcc tA tZ htAZ p.1) p.2
@@ -494,7 +494,7 @@ theorem glued_lift_joint_measurable
         (fun hh n' j τ => Vn k hh n' j (Set.projIcc (lo k) (hi k) (P k hk).window τ))
         (fun hh hhh n' hn' => (hchain k hk hh hhh n' hn').2 hA1)) fun p hp => ?_
     exact (liftForcePhys_clamp_eq _ H N Acl ε c ρs es (P k hk).window (Vn k)
-      (hwin k hk _ (Set.projIcc tA tZ htAZ p.1).2 hp) p.2).symm
+      (hwin k hk _ (Set.projIcc tA tZ htAZ p.1).property hp) p.2).symm
 
 /-- **The glued physical lift of a jointly measurable coarse field, with weights vanishing off
 the lift windows, is jointly measurable** in the clamped physical time and the position. -/
@@ -541,7 +541,7 @@ theorem glued_pulseLift_joint_measurable
         (fun X => chartFrame_clamped_measurable (c := c) (ρ := ρ) (P k hk).window (hphys k hk)
           ha (hχ k).continuous X) v)) fun p hp => ?_
   rw [pulsePhysicalLift_eq_sum,
-    projIcc_val_of_mem (P k hk).window (hwin k hk _ (Set.projIcc tA tZ htAZ p.1).2 hp)]
+    projIcc_val_of_mem (P k hk).window (hwin k hk _ (Set.projIcc tA tZ htAZ p.1).property hp)]
 
 /-! ### The residual of the glued lift of a Galerkin approximant -/
 

@@ -112,7 +112,7 @@ theorem weakTop_coarse (hplan : WeakTopPlanOK plan)
     ∃ (aC B₀C lamC : ℝ)
       (Aedge : Matrix (CompIn (c.stage i).comps) (CompIn (c.stage i).comps) ℝ) (Cstar Θc : ℝ)
       (Fc₀ : ∀ v : CompIn (c.stage i).comps, ℝ →
-        TorusHk (weakTopKc A) (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root))),
+        TorusHk (weakTopKc A) (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root))),
       IsCoarseSetting (r.tq i) (r.a + A.T₀) (wRhoC c i) (c.D.κ c.M) aC B₀C lamC
         (streamVel (c.D.Φ (i - 1))) (A.Nw + weakDw A) (weakH A) 1 0 (weakTopKc A) ((A.Nw + weakDw
           A) + 8 * 1 + 4) (weakTopKc A + (0 + weakH A + 3) * ((A.Nw + weakDw A) + 8 * 1 + 4)) (wJm
@@ -125,7 +125,7 @@ theorem weakTop_coarse (hplan : WeakTopPlanOK plan)
           (fun w => hN₀.trans (weakReductionReserve_kw R (weakEntryMmax R) w)) i Uhi) (fun v t =>
           cdW c (weakEntryMmax R) (weakTopKc A + 1 + (A.Nw + weakDw A)) (fun w => hk.trans
           (weakReductionReserve_kw R (weakEntryMmax R) w)) i Uhi v t) Fc₀ ∧
-      FluxMassLe (ι := CompIn (c.stage i).comps) (h := fun v => ScalarH v.1.root)
+      FluxMassLe (ι := CompIn (c.stage i).comps) (h := fun v => ScalarH v.val.root)
         (K := fun _ => (weakTopKc A)) (c.D.κ c.M) (ocEpsilon c.D.q c.D.Λ (i - 1))
         (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1) (Set.Icc (r.tq i) (r.a + A.T₀)) Fc₀
         (max 1 (plan.radius R)⁻¹ ^ (weakTopKc A) * (weakFrontierFluxConst (plan.radius R) R *
@@ -302,12 +302,12 @@ theorem weakLifted_top_window (hplan : WeakTopPlanOK plan)
     (c : WeakPassageInstance plan R) (r : WeakPassageRun c) (i : ℕ) (hi : c.M < i)
     (hit : i ≤ c.M + A.Jw) (h : WeakComparisonInput r i) (hlt : r.tq i < r.a + A.T₀) :
     ∃ (F : ∀ v : CompIn (c.stage i).comps, ℝ →
-        TorusHk (plan.forcingOrder R) (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
-      (g : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (plan.forcingOrder R) (ScalarH v.1.root))
-      (uΛ : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (ScalarH v.1.root))
-      (wΛ : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (0 + 1) (ScalarH v.1.root))
+        TorusHk (plan.forcingOrder R) (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
+      (g : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (plan.forcingOrder R) (ScalarH v.val.root))
+      (uΛ : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (ScalarH v.val.root))
+      (wΛ : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (0 + 1) (ScalarH v.val.root))
       (YΛ : ∀ v u (_ : (c.stage i).fam.Γ v u), ℝ →
-        TorusHk (0 + (1 + A.Jw * A.Nw) - 1) (ScalarH u.1.root)),
+        TorusHk (0 + (1 + A.Jw * A.Nw) - 1) (ScalarH u.val.root)),
       (∀ v, AEStronglyMeasurable (F v) (volume.restrict (Set.Icc (r.tq i) (r.a + A.T₀)))) ∧
       (∀ v, AEStronglyMeasurable (g v) (volume.restrict (Set.Icc (r.tq i) (r.a + A.T₀)))) ∧
       (∀ v, ∀ t ∈ Set.Icc (r.tq i) (r.a + A.T₀),

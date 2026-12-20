@@ -597,7 +597,7 @@ theorem ledger_all (hN : 2 ≤ N)
     LedgerConcl kI κc G' v' u' γ' := by
   obtain ⟨-, -, -, -, -, -, e, Cc, Cc0, hLF, hDLs, hfl⟩ := hSucc
   obtain ⟨hprov, -, hndf, hdf⟩ := hfl v' u' γ'
-  by_cases hd : (e v' u' γ').1.IsDiag
+  by_cases hd : (e v' u' γ').val.IsDiag
   · have hprov' : G'.prov v' u' γ' = .letter G.level .diag [] :=
       hprov.trans (prov_of_isDiag _ hd G.level)
     refine diag_ledger_case hF env hij γ' hprov' (by omega) hsXd hsZd Cc0
@@ -610,8 +610,8 @@ theorem ledger_all (hN : 2 ≤ N)
       rw [lam_of_isDiag _ hd] at h
       simp only [succMenu, one_mul] at h
       exact h
-  · exact ledger_of_source hN hsX hsZ hF hdepth hC hΔD hΔR hLst hcr0 hcr1 hthr (e v' u' γ').1 hd
-      (e v' u' γ').2.1 (Cc _) (hLF _) γ' hprov (e v' u' γ').2.2.2 (hndf hd)
+  · exact ledger_of_source hN hsX hsZ hF hdepth hC hΔD hΔR hLst hcr0 hcr1 hthr (e v' u' γ').val hd
+      (e v' u' γ').property.1 (Cc _) (hLF _) γ' hprov (e v' u' γ').property.2.2 (hndf hd)
 end
 
 end AVRegularity.Providers.CascadeInvariants

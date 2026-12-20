@@ -27,7 +27,7 @@ def originalTaylorPrice (F : ChartedFamily ι h D P Ctx) (K : ι → ℕ) (Ks Km
     (dom : F.Domain) (ν e E ρ CT : ℝ) (v u : ι) (α : OriginalSourceIndex F v u) : ℝ :=
   Real.sqrt (multiplicationDensityBudget (K v)) * CT *
     (∑ r ∈ Finset.range (Ks + 1),
-      molecularTaylorPrefixPrice F K Kmax dom ν e E ρ v u α.1 α.2.1.1 α.2.2.1 r) *
+      molecularTaylorPrefixPrice F K Kmax dom ν e E ρ v u α.1 α.2.1.val α.2.2.1 r) *
         ‖(F.identity v u α.1).map‖
 
 theorem originalTaylorPrice_nonneg (F : ChartedFamily ι h D P Ctx) (K : ι → ℕ)
@@ -67,7 +67,7 @@ theorem originalTaylorPrice_sum_envelope_le (F : ChartedFamily ι h D P Ctx)
     have hp (α : OriginalSourceIndex F v u) :
         originalTaylorPrice F K Ks Kmax dom ν e E ρ CT v u α =
           (Real.sqrt (multiplicationDensityBudget (K v)) * CT * (Kmax.factorial : ℝ) ^ 2) *
-            (∑ r ∈ Finset.range (Ks + 1), q α.1 α.2.1.1 α.2.2.1 r) * ‖(F.identity v u α.1).map‖ :=
+            (∑ r ∈ Finset.range (Ks + 1), q α.1 α.2.1.val α.2.2.1 r) * ‖(F.identity v u α.1).map‖ :=
               by
       unfold originalTaylorPrice molecularTaylorPrefixPrice
       dsimp only [q]
@@ -378,9 +378,9 @@ def geometryErrorSourceFlux (F : ChartedFamily ι h D P Ctx) (J Ks : ℕ) (K : �
     (Z : ∀ (_ : Fin (J + 1)) u, PlaneHk Set.univ (K u + 1) (h u))
     (v : ι) (t : ℝ) (z : Vec 2) : PiLp 2 (fun _ : Fin 2 => h v) :=
   (∑ u, ∑ α : OriginalSourceIndex F v u,
-    F.flux p c v u α.1 α.2.1.1 α.2.2.1 (s * t) (X0 + δ • z) (z + phase) α.2.2.2 •
+    F.flux p c v u α.1 α.2.1.val α.2.2.1 (s * t) (X0 + δ • z) (z + phase) α.2.2.2 •
       Weighted.fluxCoordinateInjection α.2.2.2 (F.identity v u α.1).map
-        (planeJetOrder (Uerr u) (α.2.1.1 - 1) α.2.2.1 z)) +
+        (planeJetOrder (Uerr u) (α.2.1.val - 1) α.2.2.1 z)) +
     geometryErrorRemainderFlux F J Ks K p c G s δ X0 phase Z v t z
 
 end AVRegularity.CycleWords
@@ -746,7 +746,7 @@ def letterScalarTaylor (L : CycleLetter ι h D) (v u : ι)
     (α : OriginalSourceIndex (ChartedFamily.ofFiber L.edge) v u)
     (ϖ ζ : ℝ) (t : ℝ) (φ X : Vec 2) (k : Fin 2) (z : Vec 2) : ℝ :=
   taylorSlow (if L.positive then 1 else 0) L.slow
-    (fun Y => (ChartedFamily.ofFiber L.edge).flux () () v u α.1 α.2.1.1 α.2.2.1 t Y (z + φ) k)
+    (fun Y => (ChartedFamily.ofFiber L.edge).flux () () v u α.1 α.2.1.val α.2.2.1 t Y (z + φ) k)
     X ((ζ * ϖ) • z)
 
 theorem letterScalarTaylor_fast_ae_matrix_price (π : ι → ℝ) (hπ : ∀ i, 0 < π i)
@@ -772,7 +772,7 @@ theorem letterScalarTaylor_fast_ae_matrix_price (π : ι → ℝ) (hπ : ∀ i, 
   have he (α : OriginalSourceIndex (ChartedFamily.ofFiber L.edge) v u) :
       letterScalarTaylor L v u α ϖ ζ t φ X (k α) =
         (fun y => taylorSlow (if L.positive then 1 else 0) L.slow
-          (fun Y => (ChartedFamily.ofFiber L.edge).flux () () v u α.1 α.2.1.1 α.2.2.1 t Y (y + φ)
+          (fun Y => (ChartedFamily.ofFiber L.edge).flux () () v u α.1 α.2.1.val α.2.2.1 t Y (y + φ)
             (k α))
           X ((ζ * ϖ) • y)) := rfl
   simp_rw [he]
@@ -817,9 +817,10 @@ theorem originalTaylorPair_native_flux_exists (Ks Kmax : ℕ) :
         (∫⁻ t in Set.Icc a b, weightedFactorialNormSq n ϖ 0 (ρ / e) (K v) (V t)) ≠ ⊤ ∧
         (∀ᵐ t ∂volume.restrict (Set.Icc a b), planeValue (V t) =ᵐ[volume]
           (fun z => ∑ α : OriginalSourceIndex F v u,
-            taylorSlow 0 Ks (fun X => F.flux p c v u α.1 α.2.1.1 α.2.2.1 (s * t) X (z + φ) α.2.2.2)
+            taylorSlow 0 Ks
+              (fun X => F.flux p c v u α.1 α.2.1.val α.2.2.1 (s * t) X (z + φ) α.2.2.2)
               X0 ((e / E) • z) • Weighted.fluxCoordinateInjection α.2.2.2 (F.identity v u α.1).map
-                (planeJetOrder (U t) (α.2.1.1 - 1) α.2.2.1 z))) ∧
+                (planeJetOrder (U t) (α.2.1.val - 1) α.2.2.1 z))) ∧
         (∀ᵐ t ∂volume.restrict (Set.Icc a b), ∀ᵐ z ∂volume,
           planeFactorialDensity (ρ / e) (V t) z ≤
             (∑ α : OriginalSourceIndex F v u, originalTaylorPrice F K Ks Kmax dom ν e E ρ CT v u α)
@@ -832,7 +833,7 @@ theorem originalTaylorPair_native_flux_exists (Ks Kmax : ℕ) :
   intro F π hπ K hK hdesc dom ν e E ρ hν he hE hρ C J b₀ hKs henv hmeas
     v u p c s a b ϖ ζ hs hϖ hscale hζ hζ1 hδ X0 φ hwindow n U hU henergy
   have hex (α : OriginalSourceIndex F v u) := hflux F π hπ K hK hdesc dom ν e E ρ hν he hE hρ
-    C J b₀ hKs henv hmeas v u α.1 α.2.1.1 α.2.1.2 α.2.2.1 p c s a b ϖ ζ hs hϖ hscale
+    C J b₀ hKs henv hmeas v u α.1 α.2.1.val α.2.1.property α.2.2.1 p c s a b ϖ ζ hs hϖ hscale
     hζ hζ1 hδ X0 φ α.2.2.2 hwindow n U hU henergy
   choose V hV hVe hvalue hdensity using hex
   have hp (α : OriginalSourceIndex F v u) : 0 ≤ originalTaylorPrice F K Ks Kmax dom ν e E ρ CT v u
@@ -1067,9 +1068,10 @@ theorem originalTaylorPair_native_flux_exists_supported (Ks Kmax : ℕ) :
         (∫⁻ t in Set.Icc a b, weightedFactorialNormSq n ϖ 0 (ρ / e) (K v) (V t)) ≠ ⊤ ∧
         (∀ᵐ t ∂volume.restrict (Set.Icc a b), planeValue (V t) =ᵐ[volume]
           (fun z => ∑ α : OriginalSourceIndex F v u,
-            taylorSlow 0 Ks (fun X => F.flux p c v u α.1 α.2.1.1 α.2.2.1 (s * t) X (z + φ) α.2.2.2)
+            taylorSlow 0 Ks
+              (fun X => F.flux p c v u α.1 α.2.1.val α.2.2.1 (s * t) X (z + φ) α.2.2.2)
               X0 ((e / E) • z) • Weighted.fluxCoordinateInjection α.2.2.2 (F.identity v u α.1).map
-                (planeJetOrder (U t) (α.2.1.1 - 1) α.2.2.1 z))) ∧
+                (planeJetOrder (U t) (α.2.1.val - 1) α.2.2.1 z))) ∧
         (∀ᵐ t ∂volume.restrict (Set.Icc a b), ∀ᵐ z ∂volume,
           planeFactorialDensity (ρ / e) (V t) z ≤
             (∑ α : OriginalSourceIndex F v u, originalTaylorPrice F K Ks Kmax dom ν e E ρ CT v u α)

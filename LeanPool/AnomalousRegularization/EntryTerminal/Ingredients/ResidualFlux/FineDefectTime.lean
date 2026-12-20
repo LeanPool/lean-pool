@@ -221,7 +221,7 @@ theorem covGrad_ctx_energy (X : TermConstruction) :
         M₀ ≤ M →
         ∀ (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL Cχ Cread Cid kW cP CP cHP' Cw
           Ce cker j₀ M) (x : TermResAux c) (kc : ℕ), kc + 2 * A.pT + 3 ≤ A.Khat Kout →
-        HasFluxBound (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.1.root) (kc + 2 * A.pT)
+        HasFluxBound (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.val.root) (kc + 2 * A.pT)
           (Set.Icc c.tp (c.a + A.T₀)) (c.D.κ (M - 1)) (c.D.termRho cr M) (c.Gw.mass c.lawW)
           (fun v t y => toFluxL (gradE (fun z => x.aZ t z v) y))
           (Real.sqrt (((wordsUpTo A.alph (A.RT + 1)).card : ℝ) + 1) *
@@ -303,7 +303,7 @@ theorem covGrad_ctx_energy (X : TermConstruction) :
     have : 0 ≤ c.normF := Real.sqrt_nonneg _
     positivity
   have hflux := covGrad_hasFluxBound_of_strongEnergy (ι := CompIn c.Gw.comps)
-    (h := fun v => ScalarH v.1.root) (L := A.Khat Kout) (K' := kc + 2 * A.pT) (by omega)
+    (h := fun v => ScalarH v.val.root) (L := A.Khat Kout) (K' := kc + 2 * A.pT) (by omega)
     (c.Gw.mass c.lawW) hν hE0 hπW (eZr c) (eZrw c) x.aZ hRw hae'
     (fun v t ht => isClassicalRep_mono (x.repZ v t ht) (by omega)) hen
   have hρe : rRho c = c.D.termRho cr M := by
@@ -379,7 +379,7 @@ theorem covTruncGradStep : CovTruncGradStatement := by
     exact ⟨h1.2.1.of_le (by exact_mod_cast (by omega : kc + 2 * A.pT + 1 ≤ A.Khat Kout - 2)),
       h1.2.2.1⟩
   have hflux := EntryTerminal.CovGrad.covGrad_flux (ι := CompIn c.Gw.comps)
-    (h := fun v => ScalarH v.1.root) kc A.pT (I := Set.Icc c.tp (c.a + A.T₀)) measurableSet_Icc
+    (h := fun v => ScalarH v.val.root) kc A.pT (I := Set.Icc c.tp (c.a + A.T₀)) measurableSet_Icc
     (c.D.κ (M - 1)) (c.D.termRho cr M) (c.Gw.mass c.lawW) hν hρ hπ
     (fun t => menuCovPrimitive c.D (A.Mt M sXT sZT c.tp cr) M t) (covGradN c.D M)
     (Ccov * c.D.eps (M - 1) ^ ocDelta c.D.α c.D.q) (Cn * c.D.κ (M - 1)) hcovc.continuousOn

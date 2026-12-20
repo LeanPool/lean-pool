@@ -200,9 +200,9 @@ theorem orderBound_step' (P : ProvParams) (Mn : SuccMenu) (D₀ hMax npad : ℕ)
   obtain ⟨-, -, -, -, htags, -, e, Cc, Cc0, hCc, -, hmain⟩ := hsucc
   intro pp c v' u' γ' d I hd2 hdD
   have hm := hmain v' u' γ'
-  have hes := (e v' u' γ').2
+  have hes := (e v' u' γ').property
   have hrec : (G'.fam.identity v' u' γ').maxOrder =
-      (((e v' u' γ').1.prov G.level).tags P).order := by
+      (((e v' u' γ').val.prov G.level).tags P).order := by
     rw [← hm.1]
     exact (htags v' u' γ').2
   generalize e v' u' γ' = es at hm hes hrec
@@ -210,7 +210,7 @@ theorem orderBound_step' (P : ProvParams) (Mn : SuccMenu) (D₀ hMax npad : ℕ)
   obtain ⟨-, -, hnd, -⟩ := hm
   obtain ⟨hval, -, hgrade⟩ := hes
   change (G'.fam.identity v' u' γ').maxOrder = ((s.prov G.level).tags P).order at hrec
-  have hg' : compGrade v'.1 = compGrade (succComp G.level s.oldTgt s.newWord) := by
+  have hg' : compGrade v'.val = compGrade (succComp G.level s.oldTgt s.newWord) := by
     rw [← hgrade]; rfl
   -- above the recorded order of the source: `flux_zero`
   have hz : ((s.prov G.level).tags P).order < d →
@@ -232,7 +232,7 @@ theorem orderBound_step' (P : ProvParams) (Mn : SuccMenu) (D₀ hMax npad : ℕ)
   have hadd := succSchedD_succ' D₀ Mn.N Mn.p
   cases s with
   | copyDir t v u γ0 =>
-    have hgr : compGrade v.val ≤ compGrade v'.1 := by
+    have hgr : compGrade v.val ≤ compGrade v'.val := by
       rw [hg']; exact compGrade_le_succComp _ _ _
     have hmo := succSchedD_mono' D₀ Mn.N Mn.p hgr
     refine key (by simp [SuccSource.IsDiag]) (max 2 (succSchedD D₀ Mn.N Mn.p (compGrade v.val)))
@@ -250,7 +250,7 @@ theorem orderBound_step' (P : ProvParams) (Mn : SuccMenu) (D₀ hMax npad : ℕ)
     rw [h2]
     exact hd2
   | letterDiag t u =>
-    have hgr : compGrade v'.1 = compGrade u.val + 1 := by
+    have hgr : compGrade v'.val = compGrade u.val + 1 := by
       rw [hg']; exact Providers.CascadeInvariants.compGrade_succComp_ne _ _ (by simp
         [SuccSource.newWord,
         SuccSource.letter?])
@@ -268,7 +268,7 @@ theorem orderBound_step' (P : ProvParams) (Mn : SuccMenu) (D₀ hMax npad : ℕ)
         simp only [SuccSource.prov, Prov.tags, letterOrder]
       rw [h2]
       exact hdn
-    · have hgr : compGrade v'.1 = compGrade π.tgt + 1 := by
+    · have hgr : compGrade v'.val = compGrade π.tgt + 1 := by
         rw [hg']; exact Providers.CascadeInvariants.compGrade_succComp_ne _ _ (by simp
           [SuccSource.newWord,
           SuccSource.letter?])
@@ -289,7 +289,7 @@ theorem orderBound_step' (P : ProvParams) (Mn : SuccMenu) (D₀ hMax npad : ℕ)
         simp only [SuccSource.prov, Prov.tags, letterOrder]
       rw [h2]
       exact hdn
-    · have hgr : compGrade v'.1 = compGrade π.tgt + 1 := by
+    · have hgr : compGrade v'.val = compGrade π.tgt + 1 := by
         rw [hg']; exact Providers.CascadeInvariants.compGrade_succComp_ne _ _ (by simp
           [SuccSource.newWord,
           SuccSource.letter?])

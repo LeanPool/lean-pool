@@ -125,7 +125,7 @@ theorem weak_positive_sequence_to_slot_lift {N H U : ℕ} {P : WeakPositiveParam
     {D : OCData} {Dm j₀ : ℕ} {bw : ℝ} {i : ℕ} {G : GenStage D ScalarH Dm bw j₀}
     {π : CompIn G.comps → ℝ} {slot : OddSlot} {ρ : ℝ}
     (A : WeakPositiveSlot P i G π slot ρ)
-    (sX sZ : ℕ) (Cc : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root))
+    (sX sZ : ℕ) (Cc : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root))
     (hc : IsLiftSequence (weakPositiveNativeData i G slot ρ) sX sZ
       (weakSlotLeft D i slot.val) (weakSlotRight D i slot.val) N H Cc) :
     IsLiftSequence A.Q sX sZ (weakSlotLeft D i slot.val) (weakSlotRight D i slot.val) N H Cc := by
@@ -219,23 +219,23 @@ theorem weak_parent_eddy_identity_exists {D : OCData} {Dm j₀ : ℕ} {bw : ℝ}
     exact ⟨hletter, by simp only [wordsOfLength, Finset.mem_singleton]⟩
   have hsrc : s.srcComp G.level ∈ G'.comps := by
     rw [hcomps]
-    change succComp G.level v.1 [] ∈ weakExtComps G.level Mn.N Mn.R G.comps
+    change succComp G.level v.val [] ∈ weakExtComps G.level Mn.N Mn.R G.comps
     simp only [succComp]
-    exact Finset.mem_union_left _ v.2
+    exact Finset.mem_union_left _ v.property
   have htgt : s.tgtComp G.level ∈ G'.comps := by
     rw [hcomps]
     apply Finset.mem_union_right
     exact Finset.mem_image.mpr
-      ⟨(v.1, [WordLetter.eddy (Mn.N + 1)]), Finset.mem_product.mpr ⟨v.2, hword⟩, rfl⟩
+      ⟨(v.val, [WordLetter.eddy (Mn.N + 1)]), Finset.mem_product.mpr ⟨v.property, hword⟩, rfl⟩
   let u' : CompIn G'.comps := ⟨s.srcComp G.level, hsrc⟩
   let v' : CompIn G'.comps := ⟨s.tgtComp G.level, htgt⟩
   let γ : G'.fam.Γ v' u' := (e v' u').symm ⟨s, hvalid, rfl, rfl⟩
-  have hs : (e v' u' γ).1 = s :=
+  have hs : (e v' u' γ).val = s :=
     congrArg Subtype.val ((e v' u').apply_symm_apply ⟨s, hvalid, rfl, rfl⟩)
   have ho := (ht v' u' γ).2
   rw [(he v' u' γ).1] at ho
   change (G'.fam.identity v' u' γ).maxOrder =
-    ((e v' u' γ).1.weakTag P G.level rW Mn.η0).maxOrder at ho
+    ((e v' u' γ).val.weakTag P G.level rW Mn.η0).maxOrder at ho
   rw [hs] at ho
   exact ⟨v', u', γ, ho⟩
 
@@ -268,23 +268,23 @@ theorem weak_parent_inherited_order_le_ambient {D : OCData} {Dm j₀ : ℕ} {bw 
     simpa only [succComp, weakExtComps, StagePath.src, Nat.zero_lt_succ, dite_true, π] using
       (Finset.mem_union_left
         ((G.comps ×ˢ wordsUpTo (weakAlphabet Mn.N) Mn.R).image
-          (fun x => succComp G.level x.1 x.2)) u.2)
+          (fun x => succComp G.level x.1 x.2)) u.property)
   have htgt : s.tgtComp G.level ∈ G'.comps := by
     rw [hcomps]
     change succComp G.level π.tgt [] ∈ weakExtComps G.level Mn.N Mn.R G.comps
     simpa only [succComp, weakExtComps, StagePath.tgt, Nat.zero_lt_succ, dite_true, π] using
       (Finset.mem_union_left
         ((G.comps ×ˢ wordsUpTo (weakAlphabet Mn.N) Mn.R).image
-          (fun x => succComp G.level x.1 x.2)) v.2)
+          (fun x => succComp G.level x.1 x.2)) v.property)
   let u' : CompIn G'.comps := ⟨s.srcComp G.level, hsrc⟩
   let v' : CompIn G'.comps := ⟨s.tgtComp G.level, htgt⟩
   let γ : G'.fam.Γ v' u' := (e v' u').symm ⟨s, hvalid, rfl, rfl⟩
-  have hs : (e v' u' γ).1 = s :=
+  have hs : (e v' u' γ).val = s :=
     congrArg Subtype.val ((e v' u').apply_symm_apply ⟨s, hvalid, rfl, rfl⟩)
   have ho := (ht v' u' γ).2
   rw [(he v' u' γ).1] at ho
   change (G'.fam.identity v' u' γ).maxOrder =
-    ((e v' u' γ).1.weakTag P G.level rW Mn.η0).maxOrder at ho
+    ((e v' u' γ).val.weakTag P G.level rW Mn.η0).maxOrder at ho
   rw [hs] at ho
   change (G'.fam.identity v' u' γ).maxOrder = Mn.N + Din at ho
   rw [← ho]
@@ -365,7 +365,7 @@ theorem weak_parent_case_empty_zero {B : WeakParentBase} {R : WeakParentMenu B} 
     (C.D.termRW R.σ C.M) C.stage C.construction C.i C.hi.le C.hiJ
   intro v u
   refine ⟨fun γ => ?_⟩
-  have hv := hb v.1 v.2
+  have hv := hb v.val v.property
   have hs := he v u γ
   simp only [hR, mul_zero] at hv
   omega

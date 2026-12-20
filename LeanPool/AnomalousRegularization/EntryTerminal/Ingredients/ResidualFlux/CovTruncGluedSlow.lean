@@ -327,7 +327,7 @@ omit [∀ (r : ℕ), FiniteDimensional ℝ (hr r)] in
 /-- **The lifted field of the menu is `C^J` in space.** -/
 theorem menuLiftedRep_contDiff (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N depth : ℕ)
     (hm : G.level = m)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
     (hbase : 1 ≤ D.Λ) (hprof : IsFastProfile D.ζ)
     (hband : IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ) (sX sZ : ℕ)
     (hlift : ∀ (k : ℤ) (hk : Odd k),
@@ -338,7 +338,7 @@ theorem menuLiftedRep_contDiff (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m 
         ((((k : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ m) / D.cellScaleSq m) N depth
         (CcT k))
     (J : ℕ) (hJX : J ≤ sX) (hJZ : J ≤ sZ)
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ)
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (t : ℝ)
     (ha : ContDiff ℝ ((N + J : ℕ) : ℕ∞) (a t)) :
     ContDiff ℝ (J : ℕ∞) (fun x => menuLiftedRep Mn G m N depth CcT a t x) := by
   subst hm
@@ -509,9 +509,9 @@ theorem ObsTimes_subset_pulse (D : OCData) (m : ℕ) (tp tf : ℝ) (k : ℤ) :
 
 /-- One pulse term of the lifted field: the cutoff times the physical lift of the pulse. -/
 def PulseTerm (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (N depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (v : CompIn G.comps) (k : ℤ) (t : ℝ)
-    (y : Vec 2) : hr v.1.root :=
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (v : CompIn G.comps) (k : ℤ) (t : ℝ)
+    (y : Vec 2) : hr v.val.root :=
   ocCutoff D.α D.q D.Λ G.level k t •
     pulsePhysicalLift (D.cellScaleSq G.level) (Mn.lenFactor * liftLength D G.level)
       (D.eps G.level)
@@ -525,8 +525,8 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)]
 /-- **The lifted field is the sum of its pulse terms over any finite set containing the observed
 pulses.** -/
 theorem menuLiftedRep_eq_sum (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (N depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (v : CompIn G.comps)
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (v : CompIn G.comps)
     (K₀ : Finset ℤ) (t : ℝ) (y : Vec 2)
     (hsub : ocObsPulses D.α D.q D.Λ G.level t t ⊆ K₀) :
     menuLiftedRep Mn G G.level N depth CcT a t y v =
@@ -540,7 +540,7 @@ theorem menuLiftedRep_eq_sum (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (N de
 
 /-- **One pulse term of the lifted field on a set of times at which it is observed.** -/
 theorem menuPulse_measurable (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (N depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
     (hbase : 1 ≤ D.Λ) (hcc : 0 < D.cellScaleSq G.level) (sX sZ : ℕ) (k : ℤ) (hk : Odd k)
     (hlift : IsLiftSequence (familyLiftData D G.level k (nativeChain G.level k)
           (Mn.lenFactor * liftLength D G.level)
@@ -548,7 +548,7 @@ theorem menuPulse_measurable (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (N de
         sX sZ (D.slotStart G.level k / D.cellScaleSq G.level)
         ((((k : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level) N depth
         (CcT k))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (tp tf : ℝ)
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (tp tf : ℝ)
     (ha : ∀ t ∈ Set.Icc tp tf, ContDiff ℝ ((N : ℕ) : ℕ∞) (a t))
     (ham : Measurable (fun p : Set.Icc tp tf × Vec 2 => a p.1.1 p.2))
     (E : Set ℝ) (hE1 : E ⊆ Set.Icc tp tf) (hE2 : E ⊆ ocPulseWindow D.α D.q D.Λ G.level k)
@@ -608,7 +608,7 @@ theorem menuPulse_measurable (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (N de
 /-- **One pulse term, cut off outside the times at which the pulse is observed, is jointly
 measurable.** -/
 theorem pulseIndicator_measurable (Mn : SuccMenu) (G : GenStage D hr Dm b j₀)
-    (N depth : ℕ) (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
+    (N depth : ℕ) (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
     (hbase : 1 ≤ D.Λ) (hcc : 0 < D.cellScaleSq G.level) (sX sZ : ℕ)
     (hlift : ∀ (k : ℤ) (hk : Odd k),
       IsLiftSequence (familyLiftData D G.level k (nativeChain G.level k)
@@ -617,7 +617,7 @@ theorem pulseIndicator_measurable (Mn : SuccMenu) (G : GenStage D hr Dm b j₀)
         sX sZ (D.slotStart G.level k / D.cellScaleSq G.level)
         ((((k : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level) N depth
         (CcT k))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (tp tf : ℝ)
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (tp tf : ℝ)
     (ha : ∀ t ∈ Set.Icc tp tf, ContDiff ℝ ((N : ℕ) : ℕ∞) (a t))
     (ham : Measurable (fun p : Set.Icc tp tf × Vec 2 => a p.1.1 p.2))
     (v : CompIn G.comps) (k : ℤ) :
@@ -648,7 +648,7 @@ theorem pulseIndicator_measurable (Mn : SuccMenu) (G : GenStage D hr Dm b j₀)
 /-- **The lifted field of the menu is jointly measurable** on the window. -/
 theorem menuLiftedRep_measurable (Mn : SuccMenu) (G : GenStage D hr Dm b j₀)
     (m N depth : ℕ) (hm : G.level = m)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
     (hbase : 1 ≤ D.Λ) (hprof : IsFastProfile D.ζ)
     (hband : IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ) (sX sZ : ℕ)
     (hlift : ∀ (k : ℤ) (hk : Odd k),
@@ -658,7 +658,7 @@ theorem menuLiftedRep_measurable (Mn : SuccMenu) (G : GenStage D hr Dm b j₀)
         sX sZ (D.slotStart m k / D.cellScaleSq m)
         ((((k : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ m) / D.cellScaleSq m) N depth
         (CcT k))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (tp tf : ℝ)
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (tp tf : ℝ)
     (ha : ∀ t ∈ Set.Icc tp tf, ContDiff ℝ ((N : ℕ) : ℕ∞) (a t))
     (ham : Measurable (fun p : Set.Icc tp tf × Vec 2 => a p.1.1 p.2))
     (v : CompIn G.comps) :
@@ -750,7 +750,7 @@ omit [∀ (r : ℕ), FiniteDimensional ℝ (hr r)] in
 /-- **The lifted field of the menu is periodic.** -/
 theorem menuLiftedRep_periodic (Mn : SuccMenu) (G : GenStage D hr Dm b j₀)
     (m N depth : ℕ) (hm : G.level = m)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
     (hρ : Mn.lenFactor * liftLength D m ≠ 0) (hc : D.cellScaleSq m ≠ 0) (sX sZ : ℕ)
     (hlift : ∀ (k : ℤ) (hk : Odd k),
       IsLiftSequence (familyLiftData D m k (nativeChain m k)
@@ -759,7 +759,7 @@ theorem menuLiftedRep_periodic (Mn : SuccMenu) (G : GenStage D hr Dm b j₀)
         sX sZ (D.slotStart m k / D.cellScaleSq m)
         ((((k : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ m) / D.cellScaleSq m) N depth
         (CcT k))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ)
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (t : ℝ)
     (hbase : 1 ≤ D.Λ) (hcc : 0 < D.cellScaleSq m)
     (hslow : ∀ k ∈ ocObsPulses D.α D.q D.Λ m t t, ocCutoff D.α D.q D.Λ m k t ≠ 0 →
       ∀ (p : Fin 2 → ℤ) hh, hh ≤ depth → ∀ n m' (α : DerivativeWord2 m') X z v u,
@@ -877,8 +877,8 @@ theorem coarse
     (hW : kc + 1 + (A.NT + A.Dt) ≤ A.Khat Kout - 2 * A.pT) {Cs : ℝ}
     (hR : ReconEnergyAt c x kc ℓ hW Cs) {n : ℕ} (hn : n + 1 ≤ kc + 1 + (A.NT + A.Dt))
     (hnm : n ≤ rpord A ℓ) :
-    ∃ (Z : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk n (ScalarH v.1.root))
-      (Zw : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (n + 1) (ScalarH v.1.root)),
+    ∃ (Z : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk n (ScalarH v.val.root))
+      (Zw : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (n + 1) (ScalarH v.val.root)),
       (∀ v, ∀ t ∈ Set.Icc c.tp (c.a + A.T₀), IsClassicalRep (Z v t) (fun y => c.aRep t y v) n) ∧
       (∀ v, ∀ t ∈ Set.Icc c.tp (c.a + A.T₀),
         IsClassicalRep (Zw v t) (fun y => c.aRep t y v) (n + 1)) ∧
@@ -974,7 +974,7 @@ theorem seq_restricted {ι : Type*} [Fintype ι] {h : ι → Type*}
 theorem native_slot_lifts {Dt : ℕ} {bw : ℝ} {j₀ : ℕ} (D : OCData) (m : ℕ)
     (Gw : GenStage D ScalarH Dt bw j₀) (hlev : Gw.level = m) (law : BirthLaw) (Θmax : ℝ)
     (N H K kk L sX sZ : ℕ) (CG Cw : ℕ → ℝ) (Cj : ℕ → ℕ → ℝ) (hDt : 2 ≤ Dt)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.val.root))
     (hseq : LiftSeqClause Gw m N H sX sZ CcT) (hsX : K + Dt + 2 ≤ sX)
     (hsZ : max (kk + 1) (L + 2) ≤ sZ) (hNK : N ≤ Dt)
     (hset : ∀ (k : ℤ) (hk : Odd k), NativeSlotSetting D m Gw law 1 Θmax N H K kk L CG Cw Cj k hk) :

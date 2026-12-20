@@ -439,13 +439,13 @@ window.** -/
 theorem regSolution_congr_u {G : GenStage D hr Dm b j₀} {P : ProvParams}
     {seedK freshK : ℕ → KernelSpec} {φ₀ : Vec 2 → ℝ} {hφ₀ : Integrable φ₀} {ν : ℝ}
     {bv : ℝ → Vec 2 → Vec 2} {k : ℕ} {t₀ t₁ : ℝ}
-    {f : ∀ v : CompIn G.comps, TorusHk k (hr v.1.root)}
-    {F : ∀ v : CompIn G.comps, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => hr v.1.root))}
-    {g U : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.1.root)}
-    {W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.1.root)}
-    {Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root)}
+    {f : ∀ v : CompIn G.comps, TorusHk k (hr v.val.root)}
+    {F : ∀ v : CompIn G.comps, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => hr v.val.root))}
+    {g U : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.val.root)}
+    {W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.val.root)}
+    {Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root)}
     (hsol : G.IsRegSolution P seedK freshK φ₀ hφ₀ ν bv k t₀ t₁ f F g U W Y) (ht : t₀ ≤ t₁)
-    (U' : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.1.root))
+    (U' : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.val.root))
     (hU : ∀ v, ∀ t ∈ Set.Icc t₀ t₁, U' v t = U v t) :
     G.IsRegSolution P seedK freshK φ₀ hφ₀ ν bv k t₀ t₁ f F g U' W Y := by
   unfold GenStage.IsRegSolution at hsol ⊢
@@ -457,15 +457,15 @@ omit [∀ (r : ℕ), FiniteDimensional ℝ (hr r)] [∀ (r : ℕ), BorelSpace (h
 theorem regSolution_congr_init {G : GenStage D hr Dm b j₀} {P : ProvParams}
     {seedK freshK : ℕ → KernelSpec} {φ₀ : Vec 2 → ℝ} {hφ₀ : Integrable φ₀} {ν : ℝ}
     {bv : ℝ → Vec 2 → Vec 2} {k : ℕ} {t₀ t₁ : ℝ}
-    {f : ∀ v : CompIn G.comps, TorusHk k (hr v.1.root)}
-    {F : ∀ v : CompIn G.comps, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => hr v.1.root))}
-    {g U : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.1.root)}
-    {W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.1.root)}
-    {Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root)}
+    {f : ∀ v : CompIn G.comps, TorusHk k (hr v.val.root)}
+    {F : ∀ v : CompIn G.comps, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => hr v.val.root))}
+    {g U : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.val.root)}
+    {W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.val.root)}
+    {Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root)}
     (hsol : G.IsRegSolution P seedK freshK φ₀ hφ₀ ν bv k t₀ t₁ f F g U W Y) (ht : t₀ ≤ t₁)
-    (U' : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.1.root))
+    (U' : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.val.root))
     (hU : ∀ v, ∀ t ∈ Set.Icc t₀ t₁, U' v t = U v t)
-    (f' : ∀ v : CompIn G.comps, TorusHk k (hr v.1.root)) (hf : f' = f) :
+    (f' : ∀ v : CompIn G.comps, TorusHk k (hr v.val.root)) (hf : f' = f) :
     G.IsRegSolution P seedK freshK φ₀ hφ₀ ν bv k t₀ t₁ f' F g U' W Y := by
   subst hf
   exact regSolution_congr_u hsol ht U' hU
@@ -670,7 +670,7 @@ structure BillCtx (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : ℕ) (φ₀ : Vec 2 �
   Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (Naux + 1) (hr v.val.root)
   /-- Edgewise Sobolev fields used to evaluate the retained couplings. -/
   Yk : ∀ v u (_ : (G'.retained m H J).fam.Γ v u), ℝ →
-    TorusHk (Naux + succSchedD D₀ N p (H + 1) - 1) (hr u.1.root)
+    TorusHk (Naux + succSchedD D₀ N p (H + 1) - 1) (hr u.val.root)
   htrace : IsRetainedTrace G (G'.retained m H J) m p tp (Preg f) Y0
   hsol : (G'.retained m H J).IsRegSolution (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
     seedK freshK φ₀ hφ₀ (D.κ (m - 1)) (streamVel (D.Φ (m - 1))) Naux tp tf Y0
@@ -693,14 +693,14 @@ abbrev Gr : GenStage c.D hr (succSchedD D₀ N p (H + 1)) bw j₀ := c.G'.retain
 /-- **The frame of a lifted field of the context**, with classical representatives of the readout
 and of the retained solution (the instance of `Frame` at the cascade menu,
 `CovarianceTransportDataStatement`). -/
-def frame (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn c.G.comps) (fun v => hr v.1.root))
-    (PZ : ∀ v : CompIn c.G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root))
-    (aRep : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.1.root)
-    (û : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.1.root))
+def frame (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn c.G.comps) (fun v => hr v.val.root))
+    (PZ : ∀ v : CompIn c.G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root))
+    (aRep : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.val.root)
+    (û : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.val.root))
     (hlift : IsLiftedField c.G (c.G'.retained c.m H J) c.m p Naux N (succSchedR r₀ J H) sX sZ
       (succEta0 α q s) c.tp c.tf c.Y CcT PZ aRep û)
-    (aZ : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.1.root)
-    (aY : ℝ → Vec 2 → ∀ v : CompIn (c.G'.retained c.m H J).comps, hr v.1.root)
+    (aZ : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.val.root)
+    (aY : ℝ → Vec 2 → ∀ v : CompIn (c.G'.retained c.m H J).comps, hr v.val.root)
     (hZ : ∀ v, ∀ t ∈ Set.Icc c.tp c.tf, IsClassicalRep
       (succReadout c.m (c.D.eps (c.m - 1)) (succEta0 α q s) Naux (fun v' => c.Y v' t) v)
       (fun x => aZ t x v) Naux)

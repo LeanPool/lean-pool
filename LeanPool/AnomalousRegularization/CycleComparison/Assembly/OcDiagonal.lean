@@ -585,9 +585,9 @@ theorem oc_means (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 / 3)
           (ChartedFamily.Domain.onWindow F (Set.Icc tp (tp + Tobs))) (ocEpsilon q Λ (m - 1))
           Ca Ks Ls (fun v u => Real.sqrt (π u / π v) * A v u))
         (_htrans : F.IsTransverseOnPulses
-          (fun k : {k : ℤ // Odd k} => Set.Icc (((k.1 : ℝ) - 3 / 4) * ocTau α q Λ m)
-            (((k.1 : ℝ) + 3 / 4) * ocTau α q Λ m) ∩ Set.Icc tp (tp + Tobs))
-          (fun k : {k : ℤ // Odd k} => if k.1 % 4 = 3 then (0 : Fin 2) else 1))
+          (fun k : {k : ℤ // Odd k} => Set.Icc (((k.val : ℝ) - 3 / 4) * ocTau α q Λ m)
+            (((k.val : ℝ) + 3 / 4) * ocTau α q Λ m) ∩ Set.Icc tp (tp + Tobs))
+          (fun k : {k : ℤ // Odd k} => if k.val % 4 = 3 then (0 : Fin 2) else 1))
         (_hquiet : F.IsFastIndependentOn
           (ocTrimmedQuietTimes α q Λ ζ m ∩ Set.Icc tp (tp + Tobs)))
         (pp : ℤ → P')
@@ -818,13 +818,10 @@ theorem ell_sq_mul_obsStart {α q : ℝ} {Λ m : ℕ} {ν : ℝ} (hℓ : 0 < ocE
   unfold obsStart
   rw [mul_div_cancel₀ _ (pow_pos hℓ 2).ne']
 
-/-- **Clause 4 of `cycle_comparison` for the observed pulses.** -/
-theorem oc_diagonal (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 / 3)
-    (hs₀ : 0 < s) (hs₁ : s < (1 - α) / 2) (q : ℝ) (hq : IsAdmissibleQ α s q)
-    (ζ : ℝ → ℝ) (hζ : IsFastProfile ζ) :
-    ∃ Λ₀ : ℕ, 128 ≤ Λ₀ ∧ ∀ Λ : ℕ, Λ₀ ≤ Λ →
-      ∀ (CGl Cw : ℕ → ℝ) (Ca C₂ : ℝ) (H D Nc Klift Llift : ℕ), 2 ≤ D → 0 ≤ C₂ →
-      ∃ C4 : ℝ, 0 ≤ C4 ∧
+/-- The observed-pulse diagonal estimate with fixed lift and comparison constants. -/
+abbrev OcDiagonalEstimate
+    (α q : ℝ) (ζ : ℝ → ℝ) (Λ : ℕ) (CGl Cw : ℕ → ℝ)
+    (Ca C₂ : ℝ) (H D Nc Klift Llift : ℕ) (C4 : ℝ) : Prop :=
       ∀ {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
         [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
         [∀ i, FiniteDimensional ℝ (h i)] [∀ i, CompleteSpace (h i)]
@@ -877,7 +874,16 @@ theorem oc_diagonal (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 / 3)
                 (obsStart α q Λ m ν tp) (obsEnd α q Λ m ν (tp + Tobs)) Lsc
                 (ocRefFlux α q Λ ζ m ν) d) *
             (ENNReal.ofReal (B * Real.sqrt (B * ocTauPP α q Λ m) ^ (d.val - 2)))⁻¹ ≤
-          ENNReal.ofReal (C4 * ocEpsilon q Λ (m - 1) ^ (2 * ocDelta α q)) := by
+          ENNReal.ofReal (C4 * ocEpsilon q Λ (m - 1) ^ (2 * ocDelta α q))
+
+/-- **Clause 4 of `cycle_comparison` for the observed pulses.** -/
+theorem oc_diagonal (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 / 3)
+    (hs₀ : 0 < s) (hs₁ : s < (1 - α) / 2) (q : ℝ) (hq : IsAdmissibleQ α s q)
+    (ζ : ℝ → ℝ) (hζ : IsFastProfile ζ) :
+    ∃ Λ₀ : ℕ, 128 ≤ Λ₀ ∧ ∀ Λ : ℕ, Λ₀ ≤ Λ →
+      ∀ (CGl Cw : ℕ → ℝ) (Ca C₂ : ℝ) (H D Nc Klift Llift : ℕ), 2 ≤ D → 0 ≤ C₂ →
+      ∃ C4 : ℝ, 0 ≤ C4 ∧
+      OcDiagonalEstimate α q ζ Λ CGl Cw Ca C₂ H D Nc Klift Llift C4 := by
   obtain ⟨Cs, hCs1, Λs, hΛs, hlaws⟩ := scale_laws α s hα₀ hα₁ hs₀ hs₁ q hq ζ hζ
   obtain ⟨Kζ, hKζ, hsw⟩ := switching_le hζ
   refine ⟨Λs, hΛs, ?_⟩

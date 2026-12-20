@@ -102,9 +102,10 @@ theorem rowPathSum_cons_le (β : LedgerEdge G → ℝ) (hβ : ∀ e, 0 ≤ β e)
     · symm
       exact Finset.sum_eq_zero fun e _ => by simp only [g, *, false_and, ↓reduceIte]
   have hsplit := Fintype.sum_subtype_add_sum_subtype P g
-  have hzero : ∑ x : {p // ¬ P p}, g x.1 = 0 :=
-    Finset.sum_eq_zero fun x _ => by simp only [g, x.2, and_false, ↓reduceIte]
-  have hj : Function.Injective (fun x : {p // P p} => stagePathCons x.1.1 x.1.2 x.2) := by
+  have hzero : ∑ x : {p // ¬ P p}, g x.val = 0 :=
+    Finset.sum_eq_zero fun x _ => by simp only [g, x.property, and_false, ↓reduceIte]
+  have hj : Function.Injective (fun x : {p // P p} => stagePathCons x.val.1 x.val.2
+    x.property) := by
     rintro ⟨⟨e, π⟩, he⟩ ⟨⟨e', π'⟩, he'⟩ h
     have hs := congrArg StagePath.step h
     have h0 : e = e' := congrFun hs 0
@@ -115,7 +116,7 @@ theorem rowPathSum_cons_le (β : LedgerEdge G → ℝ) (hβ : ∀ e, 0 ≤ β e)
     subst h0
     subst hπ
     rfl
-  have hfj : ∀ x : {p // P p}, g x.1 = f (stagePathCons x.1.1 x.1.2 x.2) := by
+  have hfj : ∀ x : {p // P p}, g x.val = f (stagePathCons x.val.1 x.val.2 x.property) := by
     rintro ⟨⟨e, π⟩, he⟩
     have he' : e.1 = (π.step 0).2.1 := he
     simp only [g, f, P, stagePathCons_end, stagePathCons_start, stagePathCons_weight]
@@ -124,8 +125,9 @@ theorem rowPathSum_cons_le (β : LedgerEdge G → ℝ) (hβ : ∀ e, 0 ≤ β e)
       ring
     · simp only [hv, false_and, ↓reduceIte]
   calc _ = ∑ p, g p := hl
-    _ = ∑ x : {p // P p}, g x.1 := by rw [← hsplit, hzero, add_zero]
-    _ = ∑ x : {p // P p}, f (stagePathCons x.1.1 x.1.2 x.2) := Finset.sum_congr rfl fun x _ => hfj x
+    _ = ∑ x : {p // P p}, g x.val := by rw [← hsplit, hzero, add_zero]
+    _ = ∑ x : {p // P p}, f (stagePathCons x.val.1 x.val.2 x.property) := Finset.sum_congr
+      rfl fun x _ => hfj x
     _ ≤ ∑ π, f π := sum_comp_le _ hj f hf
     _ = rowPathSum β X (n + 1) v := rfl
 
@@ -686,7 +688,7 @@ the value of the regular solution. -/
 theorem kernel_input_value_ae
     (hS : ∀ i j α s, S i j α s = ContinuousLinearMap.id ℝ _)
     (hk : IsKernelWeakSolutionTorus (Γ := Γ) (G := fun _ j _ => h j) ν a b v 0 D
-      (fun i j α d => P i j α d.1) (fun _ j _ => ContinuousLinearMap.id ℝ (h j)) S f₀ F₀ g₀ u w y)
+      (fun i j α d => P i j α d.val) (fun _ j _ => ContinuousLinearMap.id ℝ (h j)) S f₀ F₀ g₀ u w y)
     (hc : IsCoupledWeakSolutionTorus ν a b v D' K A f' F' g' u' w')
     (i j : ι) (α : Γ i j)
     (hprev : ∀ t ∈ Set.Icc a b, truncateTorusHk (Nat.zero_le _) (u' j t) = u j t) :
@@ -813,12 +815,12 @@ omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 /-- **The difference identity**: the given row minus the truncated regular row solves the weak
 identity with zero data. -/
 theorem kernel_row_difference_identity {ρ : ℝ} {Kmax : ℕ} (hd : TorusDriftData ν ρ a b v Kmax)
-    (hD : D' ≤ D) (hA : ∀ i j d s x, A i j d s x = ∑ α : Γ i j, P i j α d.1 s x)
+    (hD : D' ≤ D) (hA : ∀ i j d s x, A i j d s x = ∑ α : Γ i j, P i j α d.val s x)
     (hP : ∀ i j α n, n ∈ Finset.Icc 2 D → n ∉ admissibleOrders K D' i j →
       ∀ s x, P i j α n s x = 0)
     (hS : ∀ i j α s, S i j α s = ContinuousLinearMap.id ℝ _)
     (hk : IsKernelWeakSolutionTorus (Γ := Γ) (G := fun _ j _ => h j) ν a b v 0 D
-      (fun i j α d => P i j α d.1) (fun _ j _ => ContinuousLinearMap.id ℝ (h j)) S f₀ F₀ g₀ u w y)
+      (fun i j α d => P i j α d.val) (fun _ j _ => ContinuousLinearMap.id ℝ (h j)) S f₀ F₀ g₀ u w y)
     (hc : IsCoupledWeakSolutionTorus ν a b v D' K A f' F' g' u' w')
     (hf : ∀ i, truncateTorusHk (Nat.zero_le _) (f' i) = f₀ i)
     (hF : ∀ i s, truncateTorusHk (Nat.zero_le _) (F' i s) = F₀ i s)
@@ -884,12 +886,12 @@ omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 /-- The difference of the given row and the truncated regular row is a forced row with zero
 data. -/
 theorem kernel_row_difference_row {ρ : ℝ} {Kmax : ℕ} (hd : TorusDriftData ν ρ a b v Kmax)
-    (hD : D' ≤ D) (hA : ∀ i j d s x, A i j d s x = ∑ α : Γ i j, P i j α d.1 s x)
+    (hD : D' ≤ D) (hA : ∀ i j d s x, A i j d s x = ∑ α : Γ i j, P i j α d.val s x)
     (hP : ∀ i j α n, n ∈ Finset.Icc 2 D → n ∉ admissibleOrders K D' i j →
       ∀ s x, P i j α n s x = 0)
     (hS : ∀ i j α s, S i j α s = ContinuousLinearMap.id ℝ _)
     (hk : IsKernelWeakSolutionTorus (Γ := Γ) (G := fun _ j _ => h j) ν a b v 0 D
-      (fun i j α d => P i j α d.1) (fun _ j _ => ContinuousLinearMap.id ℝ (h j)) S f₀ F₀ g₀ u w y)
+      (fun i j α d => P i j α d.val) (fun _ j _ => ContinuousLinearMap.id ℝ (h j)) S f₀ F₀ g₀ u w y)
     (hc : IsCoupledWeakSolutionTorus ν a b v D' K A f' F' g' u' w')
     (hf : ∀ i, truncateTorusHk (Nat.zero_le _) (f' i) = f₀ i)
     (hF : ∀ i s, truncateTorusHk (Nat.zero_le _) (F' i s) = F₀ i s)
@@ -909,12 +911,12 @@ theorem kernel_row_difference_row {ρ : ℝ} {Kmax : ℕ} (hd : TorusDriftData �
 /-- **One row is identified** once the rows it reads are. -/
 theorem kernel_row_identified {ρ : ℝ} {Kmax : ℕ} (hd : TorusDriftData ν ρ a b v Kmax)
     (hab : a ≤ b) (hρ : 0 < ρ) (hν : 0 < ν) (hD : D' ≤ D) (hD' : 2 ≤ D')
-    (hA : ∀ i j d s x, A i j d s x = ∑ α : Γ i j, P i j α d.1 s x)
+    (hA : ∀ i j d s x, A i j d s x = ∑ α : Γ i j, P i j α d.val s x)
     (hP : ∀ i j α n, n ∈ Finset.Icc 2 D → n ∉ admissibleOrders K D' i j →
       ∀ s x, P i j α n s x = 0)
     (hS : ∀ i j α s, S i j α s = ContinuousLinearMap.id ℝ _)
     (hk : IsKernelWeakSolutionTorus (Γ := Γ) (G := fun _ j _ => h j) ν a b v 0 D
-      (fun i j α d => P i j α d.1) (fun _ j _ => ContinuousLinearMap.id ℝ (h j)) S f₀ F₀ g₀ u w y)
+      (fun i j α d => P i j α d.val) (fun _ j _ => ContinuousLinearMap.id ℝ (h j)) S f₀ F₀ g₀ u w y)
     (hc : IsCoupledWeakSolutionTorus ν a b v D' K A f' F' g' u' w')
     (hf : ∀ i, truncateTorusHk (Nat.zero_le _) (f' i) = f₀ i)
     (hF : ∀ i s, truncateTorusHk (Nat.zero_le _) (F' i s) = F₀ i s)
@@ -934,13 +936,13 @@ kernels and scalar maps, the order-zero solution is the truncation of the couple
 reserves `K` with the same data, at every time. -/
 theorem kernel_solution_identified {ρ : ℝ} {Kmax : ℕ} (hd : TorusDriftData ν ρ a b v Kmax)
     (hab : a ≤ b) (hρ : 0 < ρ) (hν : 0 < ν) (hD : D' ≤ D) (hD' : 2 ≤ D')
-    (hA : ∀ i j d s x, A i j d s x = ∑ α : Γ i j, P i j α d.1 s x)
+    (hA : ∀ i j d s x, A i j d s x = ∑ α : Γ i j, P i j α d.val s x)
     (hP : ∀ i j α n, n ∈ Finset.Icc 2 D → n ∉ admissibleOrders K D' i j →
       ∀ s x, P i j α n s x = 0)
     (r : ι → ℕ) (htri : ∀ i j, Nonempty (Γ i j) → r j < r i)
     (hS : ∀ i j α s, S i j α s = ContinuousLinearMap.id ℝ _)
     (hk : IsKernelWeakSolutionTorus (Γ := Γ) (G := fun _ j _ => h j) ν a b v 0 D
-      (fun i j α d => P i j α d.1) (fun _ j _ => ContinuousLinearMap.id ℝ (h j)) S f₀ F₀ g₀ u w y)
+      (fun i j α d => P i j α d.val) (fun _ j _ => ContinuousLinearMap.id ℝ (h j)) S f₀ F₀ g₀ u w y)
     (hc : IsCoupledWeakSolutionTorus ν a b v D' K A f' F' g' u' w')
     (hf : ∀ i, truncateTorusHk (Nat.zero_le _) (f' i) = f₀ i)
     (hF : ∀ i s, truncateTorusHk (Nat.zero_le _) (F' i s) = F₀ i s)

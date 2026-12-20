@@ -338,8 +338,8 @@ theorem measurable_caratheodory_comp_c {α : Type*} [TopologicalSpace α] [Measu
     Measurable fun a => G (τ a) (φ a) := by
   set u : U → T → ℂ := fun y t => G t y with hu
   have hc : ∀ t : T, Continuous fun y : U => u y t := fun t =>
-    (continuousOn_iff_continuous_domRestrict.mp (hG t t.2))
-  have hmeas : ∀ y : U, Measurable (u y) := fun y => hm y y.2
+    (continuousOn_iff_continuous_domRestrict.mp (hG t t.property))
+  have hmeas : ∀ y : U, Measurable (u y) := fun y => hm y y.property
   have hU := measurable_uncurry_of_continuous_of_measurable hc hmeas
   exact hU.comp (hφ.prodMk hτ).measurable
 
@@ -472,10 +472,12 @@ theorem childStrainExt_meas (env : ChainEnv D b CH Υ j₀) (a c : Fin 2) (dd : 
             exact Finset.measurable_sum _ fun b' _ =>
               ((measurable_deriv _).comp measurable_subtypeVal).mul
                 ((measurable_inv_apply b' c).comp hMat)
-          have hτ : Continuous fun t : S => (⟨(t : ℝ), t.2⟩ : T) :=
+          have hτ : Continuous fun t : S => (⟨(t : ℝ), t.property⟩ : T) :=
             (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
           have hφ : Continuous fun t : S => (⟨lamT D dd n k t, lamT_mem env.hζ hΛ1
-              (by rw [show appLevel dd n = i from hg.2.2]; exact mem_slotWin_of_cutoff D hΛ1 t.2)⟩ :
+              (by
+                rw [show appLevel dd n = i from hg.2.2]
+                exact mem_slotWin_of_cutoff D hΛ1 t.property)⟩ :
                 U) :=
             ((continuous_lamT env.hζ dd n k).comp
               (continuous_subtypeVal.comp continuous_subtypeVal)).subtype_mk _
@@ -488,20 +490,20 @@ theorem childStrainExt_meas (env : ChainEnv D b CH Υ j₀) (a c : Fin 2) (dd : 
           dsimp only
           split_ifs with h
           · rfl
-          · exact absurd t.2 h
+          · exact absurd t.property h
         · convert measurable_const (a := (0 : ℂ)) using 1
           funext t
           change g k t = 0
           rw [hgdef]
           dsimp only
           split_ifs with h
-          · exact absurd h t.2
+          · exact absurd h t.property
           · rfl
       · have : g k = fun _ => 0 := by
           funext t
           have h0 : ocCutoff D.α D.q D.Λ (i + 1) k (t : ℝ) = 0 := by
             by_contra hne
-            exact hk ⟨t, hne, t.2⟩
+            exact hk ⟨t, hne, t.property⟩
           rw [hgdef]
           dsimp only
           split_ifs with h

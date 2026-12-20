@@ -371,7 +371,7 @@ theorem preparation_window_reference_cell_metric_source_coupled_solution_subwind
   have hh := preparation_window_reference_cell_coupled_solution_subwindow F hcd hsub ρ hρ K hdesc hD
     hprep hcover σ hσ ha hK ν e E hν n hsmooth actual hT he hA hc v hv hp hvc hvm M hvb hAm
     hcell yc f u w hs
-  have hcoeff : (fun i i' d t z => (e * (e ^ (d.1 - 1))⁻¹) •
+  have hcoeff : (fun i i' d t z => (e * (e ^ (d.val - 1))⁻¹) •
         preparationReferenceNormalizedCoefficient F hφ σ ν e E actual K
           i i' d (e ^ 2 * t) (yc + e • z)) = (planeMetricSourceCoefficient K D
         (fun t z => CycleReference.chartMetric hφ σ

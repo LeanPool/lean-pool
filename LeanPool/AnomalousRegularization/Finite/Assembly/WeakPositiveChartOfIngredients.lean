@@ -83,7 +83,7 @@ structure WeakPositiveChartCase {N H U : ℕ} (P : WeakPositiveParameters N H U)
   /-- Lift operator and coefficients available at each odd slot. -/
   slotLift : ∀ slot : OddSlot, WeakPositiveSlot P i G π slot
   /-- Lift coefficients indexed by the slot and the two hierarchy orders. -/
-  coeff : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root)
+  coeff : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root)
   graded : ∀ slot : OddSlot, WeakPositiveGraded (slotLift slot)
   identified : ∀ slot : OddSlot, WeakPositiveIdentified (slotLift slot) (coeff slot.val)
   /-- Uniform Schur bound for the mass-conjugated path matrices. -/

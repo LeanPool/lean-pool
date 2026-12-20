@@ -219,10 +219,10 @@ theorem reconConv_at
       rw [h1, h2, h3]
     rw [hcoef]
     exact hplain
-  · exact convMass_flux (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.1.root)
+  · exact convMass_flux (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.val.root)
       (c.D.κ M) (c.D.termRStar cK M) (rRs c) (max 1 cK) hκM hr0 hL1 hrL (rK c ℓ) (A.k₀ + ℓ)
       (rKmax A ℓ) hkK hKmax (c.Gw.mass c.lawW) hπ c.tp (c.a + A.T₀) Rres Xb hXb hRm hRb
-  · exact convMass_scalar (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.1.root)
+  · exact convMass_scalar (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.val.root)
       (c.D.termRStar cK M) (rRs c) (max 1 cK) hr0 hL1 hrL (rK c ℓ) (A.k₀ + ℓ)
       (rKmax A ℓ) hkK hKmax (c.Gw.mass c.lawW) hπ c.tp (c.a + A.T₀) qres Xb hqi hqb
 

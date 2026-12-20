@@ -742,20 +742,20 @@ def reserveKernelOperator
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (M : ℕ) (k : InvConsts)
     (a b S θ : ℝ) (G : GenStage D hr Dm bw j₀)
     (hI : IsStageInvariant law P seedK freshK φ₀ hφ₀ M k a b S θ G)
-    (hres : ∀ v : CompIn G.comps, 0 ≤ compReserve k v.1)
+    (hres : ∀ v : CompIn G.comps, 0 ≤ compReserve k v.val)
     (hq : 1 < D.q) (hΛ : 128 ≤ D.Λ) (hi : 1 ≤ G.level) (hj : j₀ ≤ G.level)
     (hb : 0 < bw) (hε : 0 < D.eps (G.level - 1))
     (hab : a ≤ b) (hν : 0 < D.kap G.level)
     (ρ : ℝ) (hρ : 0 < ρ) (hρε : ρ ≤ D.eps (G.level - 1)) (hD : 2 ≤ Dm)
     (hθ : θ ≤ 1 / 8) (n : ℕ) (hn : n ≤ k.Ks)
-    (hsch : SchurBound θ (kernelSchurMatrix (ι := CompIn G.comps) (h := fun v => hr v.1.root)
-      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.1.root) (D.kap G.level) ρ
+    (hsch : SchurBound θ (kernelSchurMatrix (ι := CompIn G.comps) (h := fun v => hr v.val.root)
+      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.val.root) (D.kap G.level) ρ
       (fun v => G.mass law v / (fun _ => (1 : ℝ)) v ^ 2) n Dm a b k.cker
       (fun v u γ => (G.kernelOf P seedK freshK v u γ).width)
-      (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.1.root))
-      (fun v u γ d => G.physCoeff v u γ d.1))) :
-    TorusKernelOperator (h := fun v : CompIn G.comps => hr v.1.root)
-      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.1.root)
+      (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.val.root))
+      (fun v u γ d => G.physCoeff v u γ d.val))) :
+    TorusKernelOperator (h := fun v : CompIn G.comps => hr v.val.root)
+      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.val.root)
       a b ρ (D.kap G.level) n Dm := by
   rcases hI with ⟨hnat, _htags, _hgen, hshift, hpar, hcert, henv, _hledger,
     hkernel, _hschur, _hquiet⟩
@@ -766,13 +766,13 @@ def reserveKernelOperator
     diffusivity_pos := hν
     order_ge_two := hD
     π := fun v => G.mass law v / (fun _ => (1 : ℝ)) v ^ 2
-    hπ := fun v => div_pos (birth_compMass_pos hq hΛ law v.1) (pow_pos zero_lt_one 2)
-    B := fun v u γ d => G.physCoeff v u γ d.1
+    hπ := fun v => div_pos (birth_compMass_pos hq hΛ law v.val) (pow_pos zero_lt_one 2)
+    B := fun v u γ d => G.physCoeff v u γ d.val
     hB_meas := ?_
     hB_smooth := ?_
     hB_per := ?_
     hB_fin := ?_
-    C := fun _ u _ => ContinuousLinearMap.id ℝ (hr u.1.root)
+    C := fun _ u _ => ContinuousLinearMap.id ℝ (hr u.val.root)
     S := G.sysS P seedK freshK φ₀ hφ₀
     c := k.cker
     r := fun v u γ => (G.kernelOf P seedK freshK v u γ).width
@@ -783,18 +783,18 @@ def reserveKernelOperator
     hschur := hsch }
   · intro v u γ d
     exact native_physCoeff_joint_measurable hnat hcert (by omega) hi hj a b k.mEnv
-      (fun _ => n + k.Jm) hs v u γ d.1
+      (fun _ => n + k.Jm) hs v u γ d.val
   · intro v u γ d t ht
     exact (native_physCoeff_spatial_smooth hnat hi hj a b k.mEnv hε.ne'
-      (fun _ => n + k.Jm) hs v u γ d.1 t ht).of_le (by exact_mod_cast Nat.le_add_right n k.Jm)
+      (fun _ => n + k.Jm) hs v u γ d.val t ht).of_le (by exact_mod_cast Nat.le_add_right n k.Jm)
   · intro v u γ d t _
-    exact native_physCoeff_periodic hnat hshift v u γ d.1 t
+    exact native_physCoeff_periodic hnat hshift v u γ d.val t
   · intro v u γ d
     exact native_physCoeff_coefficientSeminorm_finite hcert hpar hnat hi hj hb hε
       a b k.mEnv (fun _ => n + k.Jm) hs v u γ
       (hres v)
-      ((compReserve_le_one k v.1).trans (by norm_num))
-      _ hρ hρε n d.1 (Nat.le_add_right n k.Jm)
+      ((compReserve_le_one k v.val).trans (by norm_num))
+      _ hρ hρε n d.val (Nat.le_add_right n k.Jm)
   · intro v u γ
     rw [(hkernel v u γ).2.1]
     exact (G.fam.identity v u γ).record.width_pos
@@ -845,7 +845,7 @@ theorem native_reg_solution_forced_weak (P : ProvParams) (seedK freshK : ℕ →
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (G : GenStage D hr Dm bw j₀)
     {a b ρ ν : ℝ} {k : ℕ}
     (R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G.comps => hr v.val.root)
-      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.1.root) a b ρ ν k Dm)
+      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.val.root) a b ρ ν k Dm)
     (hB : R.B = (fun (v u : CompIn G.comps) (γ : G.fam.Γ v u)
       (d : ↥(Finset.Icc 2 Dm)) => G.physCoeff v u γ d.val))
     (hC : R.C = (fun (v u : CompIn G.comps) (_ : G.fam.Γ v u) =>
@@ -872,8 +872,8 @@ theorem native_reg_solution_forced_weak (P : ProvParams) (seedK freshK : ℕ →
 theorem native_reg_solution_forced_strongEnergy (P : ProvParams) (seedK freshK : ℕ → KernelSpec)
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (G : GenStage D hr Dm bw j₀)
     {a b ρ ν : ℝ} {k : ℕ}
-    (R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G.comps => hr v.1.root)
-      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.1.root) a b ρ ν k Dm)
+    (R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G.comps => hr v.val.root)
+      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.val.root) a b ρ ν k Dm)
     (hB : R.B = (fun (v u : CompIn G.comps) (γ : G.fam.Γ v u)
       (d : ↥(Finset.Icc 2 Dm)) => G.physCoeff v u γ d.val))
     (hC : R.C = (fun (v u : CompIn G.comps) (_ : G.fam.Γ v u) =>
@@ -885,11 +885,11 @@ theorem native_reg_solution_forced_strongEnergy (P : ProvParams) (seedK freshK :
     (hjets : ∀ t ∈ Set.Icc a b, ∀ l, 1 ≤ l → l ≤ k → ∀ x,
       ‖coefficientDerivativeArray (driftCoefficient (streamVel φ t)) l x‖ ≤
         α * B ^ l * (l.factorial : ℝ) * lam ^ ((1 : ℤ) - l))
-    (f : ∀ v : CompIn G.comps, TorusHk k (hr v.1.root))
-    (F : ∀ v : CompIn G.comps, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
-    (g : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.1.root))
-    (U : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.1.root))
-    (W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.1.root))
+    (f : ∀ v : CompIn G.comps, TorusHk k (hr v.val.root))
+    (F : ∀ v : CompIn G.comps, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))
+    (g : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.val.root))
+    (U : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.val.root))
+    (W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.val.root))
     (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root))
     (hsol : G.IsRegSolution P seedK freshK φ₀ hφ₀ ν (streamVel φ) k a b f F g U W Y)
     (hFm : ∀ v, MemLp (F v) 2 (volume.restrict (Set.Icc a b)))
@@ -1037,7 +1037,7 @@ theorem stage_forced_energy (law : BirthLaw) (P : ProvParams) (seedK freshK : �
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (M : ℕ) (k : InvConsts)
     (tA tB S θ : ℝ) (G : GenStage D hr Dm bw j₀)
     (hI : IsStageInvariant law P seedK freshK φ₀ hφ₀ M k tA tB S θ G)
-    (hres : ∀ v : CompIn G.comps, 0 ≤ compReserve k v.1)
+    (hres : ∀ v : CompIn G.comps, 0 ≤ compReserve k v.val)
     (hq : 1 < D.q) (hΛ : 128 ≤ D.Λ) (hi : 1 ≤ G.level) (hj : j₀ ≤ G.level) (hb : 0 < bw)
     (hε : 0 < D.eps (G.level - 1)) (hab : tA ≤ tB) (hν : 0 < D.kap G.level)
     (R : ℝ) (hR : 0 < R) (hRε : R ≤ D.eps (G.level - 1)) (hRrho : R = rhoStar D k.c₀ G.level)
@@ -1048,12 +1048,12 @@ theorem stage_forced_energy (law : BirthLaw) (P : ProvParams) (seedK freshK : �
     (hjets : ∀ t ∈ Set.Icc t0 tB, ∀ l, 1 ≤ l → l ≤ n → ∀ x,
       ‖coefficientDerivativeArray (driftCoefficient (streamVel φ t)) l x‖ ≤
         αd * 1024 ^ l * (l.factorial : ℝ) * lam ^ ((1 : ℤ) - l))
-    (f : ∀ v : CompIn G.comps, TorusHk n (hr v.1.root))
-    (F : ∀ v : CompIn G.comps, ℝ → TorusHk n (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
-    (g : ∀ v : CompIn G.comps, ℝ → TorusHk n (hr v.1.root))
-    (U : ∀ v : CompIn G.comps, ℝ → TorusHk n (hr v.1.root))
-    (W : ∀ v : CompIn G.comps, ℝ → TorusHk (n + 1) (hr v.1.root))
-    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (n + Dm - 1) (hr u.1.root))
+    (f : ∀ v : CompIn G.comps, TorusHk n (hr v.val.root))
+    (F : ∀ v : CompIn G.comps, ℝ → TorusHk n (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))
+    (g : ∀ v : CompIn G.comps, ℝ → TorusHk n (hr v.val.root))
+    (U : ∀ v : CompIn G.comps, ℝ → TorusHk n (hr v.val.root))
+    (W : ∀ v : CompIn G.comps, ℝ → TorusHk (n + 1) (hr v.val.root))
+    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (n + Dm - 1) (hr u.val.root))
     (hsol : G.IsRegSolution P seedK freshK φ₀ hφ₀ (D.kap G.level) (streamVel φ) n t0 tB f F g U W Y)
     (hFm : ∀ v, AEStronglyMeasurable (F v) (volume.restrict (Set.Icc t0 tB)))
     (hgm : ∀ v, AEStronglyMeasurable (g v) (volume.restrict (Set.Icc t0 tB)))
@@ -1068,7 +1068,7 @@ theorem stage_forced_energy (law : BirthLaw) (P : ProvParams) (seedK freshK : �
     AVRegularity.strongEnergy ρ (D.kap G.level) (G.mass law) t0 tB U W ≤
       ENNReal.ofReal ((3 + 8 * wordCount n) *
         (Real.sqrt (massNormSq ρ (G.mass law) (fun v => (f v).val)) + X)) := by
-  have hmass : ∀ v : CompIn G.comps, 0 < G.mass law v := fun v => birth_compMass_pos hq hΛ law v.1
+  have hmass : ∀ v : CompIn G.comps, 0 < G.mass law v := fun v => birth_compMass_pos hq hΛ law v.val
   have hI' := hI
   rcases hI' with ⟨_, _, _, _, _, _, _, _, hkernel, hschur, _⟩
   have hschR := hschur n hn (fun _ => 1) (Or.inl rfl)
@@ -1087,17 +1087,17 @@ theorem stage_forced_energy (law : BirthLaw) (P : ProvParams) (seedK freshK : �
     intro v u γ
     rw [((hkernel v u γ).2.1)]
     exact (G.fam.identity v u γ).record.width_pos
-  have hschρ : SchurBound θ (kernelSchurMatrix (ι := CompIn G.comps) (h := fun v => hr v.1.root)
-      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.1.root) (D.kap G.level) ρ
+  have hschρ : SchurBound θ (kernelSchurMatrix (ι := CompIn G.comps) (h := fun v => hr v.val.root)
+      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.val.root) (D.kap G.level) ρ
       (fun v => G.mass law v / (fun _ => (1 : ℝ)) v ^ 2) n Dm tA tB k.cker
       (fun v u γ => (G.kernelOf P seedK freshK v u γ).width)
-      (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.1.root))
+      (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.val.root))
       (fun v u γ d => G.physCoeff v u γ d.val)) := by
-    have hmono := kernelSchurMatrix_radius_mono (ι := CompIn G.comps) (h := fun v => hr v.1.root)
-      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.1.root) (D.kap G.level) ρ R hν hρ.le hρR
+    have hmono := kernelSchurMatrix_radius_mono (ι := CompIn G.comps) (h := fun v => hr v.val.root)
+      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.val.root) (D.kap G.level) ρ R hν hρ.le hρR
       (fun v => G.mass law v / (fun _ => (1 : ℝ)) v ^ 2) n Dm tA tB k.cker
       (fun v u γ => (G.kernelOf P seedK freshK v u γ).width)
-      (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.1.root))
+      (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.val.root))
       (fun v u γ d => G.physCoeff v u γ d.val) (fun i j α d => hc i j α d) hrpos hfin
     exact ⟨fun i => (Finset.sum_le_sum fun j _ => hmono i j).trans (hschR.1 i),
       fun j => (Finset.sum_le_sum fun i _ => hmono i j).trans (hschR.2 j)⟩

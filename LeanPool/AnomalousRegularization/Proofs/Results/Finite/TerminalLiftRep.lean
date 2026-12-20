@@ -66,14 +66,14 @@ theorem weak_lift_rep (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 / 3)
     ∀ (PW : ProvParams) (Dm : ℕ) (stage : ℕ → GenStage D ScalarH Dm bw j₀)
       (Gw : GenStage D ScalarH Dm bw j₀) (lawW : BirthLaw) (ιw : CompIn (stage M).comps ≃ CompIn
         Gw.comps)
-      (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.1.root))
+      (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.val.root))
       (W : (i : ℕ) → ℝ → (CompIn (stage i).comps → Vec 2 → ℝ) → Vec 2 → ℝ),
       IsWeakConstruction D PW (⟨Nw, Rw, sX, sZ, η₀, M + Jw⟩ : WeakMenu) M Jw (D.termRW σw M) 0
         stage →
       IsWeakEncoding Nw Jw η₀ lawW.rootMass lawW.rootReadout (stage M) Gw ιw →
       (∀ i, M < i → i ≤ M + Jw → IsWeakReadoutLifts i Nw (Jw * Rw) sX sZ (stage i) (CcR i)) →
       IsWeakReadoutChain M Jw Nw 0 η₀ (fun _ => Jw * Rw) stage CcR W →
-    ∀ (t : ℝ) (g : Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.1.root)
+    ∀ (t : ℝ) (g : Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.val.root)
       (rT : Representation (CompSpace Gw.comps)),
       IsRepresentationAt (D.eps M) (Lr + 3) rT → rT.value = compField (Gw.mass lawW) g →
     ∃ rW : Representation (CompSpace (stage (M + Jw)).comps),
@@ -151,8 +151,8 @@ theorem terminal_lift_rep (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 / 3)
       (aM : ℝ),
       IsWeakStage lawW PW φ₀ hφ₀ M (M + Jw) Jw (Jw * Rw) (1 + Jw * Nw) nW kW a T₀ σw CL Cχ
         (weakChi α q η₀) Gw aM →
-    ∀ (tp : ℝ) (Pterm : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root)) →ₗ[ℝ]
-        (∀ v : CompIn Gw.comps, TorusHk Kp (ScalarH v.1.root))),
+    ∀ (tp : ℝ) (Pterm : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root)) →ₗ[ℝ]
+        (∀ v : CompIn Gw.comps, TorusHk Kp (ScalarH v.val.root))),
       IsTerminalPrepMap M Kw Kp c C Gw aM tp Pterm →
     ∀ (lawT : BirthLaw) (Gt' : GenStage D ScalarH (termD0bar NT pT (1 + Jw * Nw) (Jw * Rw)) bw j₀),
       IsTerminalLaw lawW lawT cH η₀ (wordsUpTo (termAlphabet NT pT (1 + Jw * Nw) (Jw * Rw))
@@ -160,11 +160,11 @@ theorem terminal_lift_rep (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 / 3)
       IsActualSuccessor D (termProvParams D Cw cr tT η₀ NT pT M)
         (termMenu (M + Jw) (termAlphabet NT pT (1 + Jw * Nw) (Jw * Rw)) RT NT pT sXT sZT η₀ tp cr)
         Gw Gt' →
-    ∀ (Kz : ℕ) (Z : ∀ v : CompIn (Gt'.retained M 1 RT).comps, ℝ → TorusHk Kz (ScalarH v.1.root))
-      (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.1.root))
-      (PZ : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kz - 2 * pT) (ScalarH v.1.root))
-      (aRep : ℝ → Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.1.root)
-      (û : ∀ v : CompIn Gw.comps, ℝ → TorusHk 0 (ScalarH v.1.root)),
+    ∀ (Kz : ℕ) (Z : ∀ v : CompIn (Gt'.retained M 1 RT).comps, ℝ → TorusHk Kz (ScalarH v.val.root))
+      (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.val.root))
+      (PZ : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kz - 2 * pT) (ScalarH v.val.root))
+      (aRep : ℝ → Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.val.root)
+      (û : ∀ v : CompIn Gw.comps, ℝ → TorusHk 0 (ScalarH v.val.root)),
       IsTerminalLiftedField Gw (Gt'.retained M 1 RT) M pT Kz NT (Jw * Rw) sXT sZT η₀ tp (a + T₀) cr
         Z CcT PZ aRep û →
     ∀ t ∈ Set.Icc tp (a + T₀),

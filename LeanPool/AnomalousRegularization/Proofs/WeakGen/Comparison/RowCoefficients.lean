@@ -414,8 +414,8 @@ theorem weakProduction_weighted_source_array_measurable
   refine hw.smul ?_
   by_cases ha : a ∈ Finset.Icc 2 (G'.fam.identity v u γ).maxOrder
   · let c := WeakStageProductionContext.actual G' Mtop hG minBase cap hbase p
-    have hc : c.chain.1.children = [] := by
-      change (G'.actual p).1.children = []
+    have hc : c.chain.val.children = [] := by
+      change (G'.actual p).val.children = []
       rw [hG.2.2.1 p]
       rfl
     obtain ⟨Q, _⟩ := S.native_joint_reserve hq hΛ hζ hband hbw hB P Mn rW Din hp ht c hc v u γ a

@@ -278,18 +278,13 @@ private theorem residual_joint_majorant {I : Set ℝ} (hI : volume I < ⊤)
   · exact add_le_add le_rfl (mul_le_mul_of_nonneg_left
       (le_add_of_nonneg_left (massNormSq_nonneg rs π hπ _)) hCn0)
 
-/-- **The physical reconstruction on a window.** The clamped glued lift `û` of the classical
-representative solves the actual coupled equation with a residual presentation `(R, q)`, starts at
-the joint model `X₀`, and its residual is at most `C 𝔅 M` (`C = reconBillConst`) in the residual
-norm, in `ν⁻¹ ∫ ‖R‖²_{r_s}` (squared) and in `∫ ‖q‖_{r_s}`, provided: the strong energy of `W` at
-order `m'` is at most `X ≤ C_s M`, the coarse flux `B^{-1/2}‖F_c‖_{L²}` at most `Y ≤ C_y M 𝔱`, the
-partition terms of the approximants are bounded by `X_p` times their strong energy at order
-`ord`, with `X_p E_b ≤ C_p 𝔅 M`, and the bill `𝔅` dominates `ε_c^{N_c}`, `√(B/ν) 𝔱`, `ε_c² 𝔱`,
-`ε_c^{N_c} Z` and `ε_c² Z 𝔱`. -/
-theorem ReconWindowAt.physical_lift
+/-- The telescope of the physical reconstruction estimate on a window. -/
+abbrev ReconWindowAt.PhysicalLiftWindowStatement
     (w : ReconWindowAt α s q Λ ζ Φ m hφ ν B tp Tobs ρs ρ ρc Jm F actual K T pp π Cpart H Nc Klift
       Llift
-      qs qf Cc par V CGl Cw Ca bM Sb aC B₀C lamC pc Jc kc AD CE Aedge Cstar Θc f0 W Fc aRep r₀)
+      qs qf Cc par V CGl Cw Ca bM Sb aC B₀C lamC pc Jc kc AD CE Aedge Cstar Θc f0 W Fc aRep r₀) :
+    Prop :=
+  ∀
     {Kmax Acl m' kres Nχ : ℕ}
     (o : ReconOrders D Nc H Klift Llift kc Jc pc r₀ Kmax Acl m' kres Nχ)
     (hKmax : ∀ v, K v ≤ Kmax) (hSb : 0 ≤ Sb) {Cg : ℝ} (hCg : 0 ≤ Cg)
@@ -350,7 +345,7 @@ theorem ReconWindowAt.physical_lift
         (ocEpsilon q Λ m / ρ) ^ Acl) * tt ≤ bill)
     (Mv : ι → ℕ) (X0 : ∀ v, TorusHk (Mv v) (h v))
     (hNM : ∀ v, kc + (Jc + H + 3) * ((Nc + D) + 8 * pc + 4) ≤ Mv v) (hKM : ∀ v, K v ≤ Mv v)
-    (hXst : ∀ v, truncateTorusHk (hNM v) (X0 v) = f0 v) :
+    (hXst : ∀ v, truncateTorusHk (hNM v) (X0 v) = f0 v),
     ∃ (û : ∀ v, ℝ → TorusHk (K v) (h v)) (wHat : ∀ v, ℝ → TorusHk (K v + 1) (h v))
       (Rres : ∀ v, ℝ → TorusHk (K v) (PiLp 2 (fun _ : Fin 2 => h v)))
       (qres : ∀ v, ℝ → TorusHk (K v) (h v)),
@@ -381,7 +376,24 @@ theorem ReconWindowAt.physical_lift
       ∫ s in Set.Icc tp (tp + Tobs),
           Real.sqrt (massNormSq (E := h) (K := K) rs π (fun v => (qres v s).val)) ≤
         reconBillConst H Nc D Acl Kmax m' kres Nχ Klift Llift CGl Cw Ca Sb Cg Cs Cy
-          (Cpx * Cs) * bill * M := by
+          (Cpx * Cs) * bill * M
+
+/-- **The physical reconstruction on a window.** The clamped glued lift `û` of the classical
+representative solves the actual coupled equation with a residual presentation `(R, q)`, starts at
+the joint model `X₀`, and its residual is at most `C 𝔅 M` (`C = reconBillConst`) in the residual
+norm, in `ν⁻¹ ∫ ‖R‖²_{r_s}` (squared) and in `∫ ‖q‖_{r_s}`, provided: the strong energy of `W` at
+order `m'` is at most `X ≤ C_s M`, the coarse flux `B^{-1/2}‖F_c‖_{L²}` at most `Y ≤ C_y M 𝔱`, the
+partition terms of the approximants are bounded by `X_p` times their strong energy at order
+`ord`, with `X_p E_b ≤ C_p 𝔅 M`, and the bill `𝔅` dominates `ε_c^{N_c}`, `√(B/ν) 𝔱`, `ε_c² 𝔱`,
+`ε_c^{N_c} Z` and `ε_c² Z 𝔱`. -/
+theorem ReconWindowAt.physical_lift
+    (w : ReconWindowAt α s q Λ ζ Φ m hφ ν B tp Tobs ρs ρ ρc Jm F actual K T pp π Cpart H Nc Klift
+      Llift
+      qs qf Cc par V CGl Cw Ca bM Sb aC B₀C lamC pc Jc kc AD CE Aedge Cstar Θc f0 W Fc aRep r₀) :
+    w.PhysicalLiftWindowStatement := by
+  intro Kmax Acl m' kres Nχ o hKmax hSb Cg hCg hgr rs hrs hrse hrsρ hWc hFm hFcm Vb hbm hVb
+    CA hCA hAb hAm X Y M tt bill Cs Cy Cpx hX0 hY0 hM htt hCs hCy hCpx ord hordE Xp hXp hPB hEn
+    hX hY hXM hYM hPM hb1 hb2 hb3 hb4 hb5 Mv X0 hNM hKM hXst
   have htAZ : tp ≤ tp + Tobs := by linarith [w.hTobs]
   have hI : MeasurableSet (Set.Icc tp (tp + Tobs)) := measurableSet_Icc
   have hIfin : volume (Set.Icc tp (tp + Tobs)) < ⊤ := measure_Icc_lt_top

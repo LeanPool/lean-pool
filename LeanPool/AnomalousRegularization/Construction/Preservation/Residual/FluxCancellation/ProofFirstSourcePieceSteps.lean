@@ -158,8 +158,9 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ 
   CompleteSpace (hr r)] in
 /-- The covariance iterates of the field of a path are smooth. -/
 theorem right_field_iter_smooth (Mn : SuccMenu) {G : GenStage D hr Dm b j₀}
-    (g : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (hg : ∀ v, ContDiff ℝ (⊤ : ℕ∞) (fun y => g y v))
-    (v : CompIn G.comps) (ℓ : hr v.1.root →L[ℝ] ℝ) (t : ℝ) {r : ℕ} (π : StagePath G r)
+    (g : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (hg : ∀ v, ContDiff ℝ (⊤ : ℕ∞)
+      (fun y => g y v))
+    (v : CompIn G.comps) (ℓ : hr v.val.root →L[ℝ] ℝ) (t : ℝ) {r : ℕ} (π : StagePath G r)
     (hπ : π.src ∈ G.comps) (a' : ℕ) :
     ContDiff ℝ (⊤ : ℕ∞) ((SuccSource.covAt D G.level Mn.anchor t)^[a'] (rightField g v ℓ π hπ)) :=
       by
@@ -242,9 +243,9 @@ omit [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)] [∀ r, Complete
   ℕ), FiniteDimensional ℝ (hr r)] in
 /-- The component of the single-identity term as the sum over the pieces. -/
 theorem fs_inner_apply {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D hr Dm b j₀}
-    {depth : ℕ} {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)}
+    {depth : ℕ} {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)}
     (hin : SplitInput P Mn G G' depth CcT) (W : SplitWitness P Mn G G')
-    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (v1 u1 : CompIn G'.comps) (γ0 : G'.fam.Γ v1 u1) (hu : u1.val ∈ G.comps)
     (hprov0 : G'.prov v1 u1 γ0 = Prov.letter G.level WordLetter.diag [])
     (hdiag : (W.e v1 u1 γ0).1.IsDiag)
@@ -597,12 +598,12 @@ def FSStepPiola : Prop :=
     [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)]
     [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (P : ProvParams) (Mn : SuccMenu) (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)),
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)),
     SplitInput P Mn G G' depth CcT →
     ∀ (W : SplitWitness P Mn G G') (K : ℕ) (ta tb : ℝ)
-      (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root), FSField Mn G K ta tb g →
+      (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root), FSField Mn G K ta tb g →
     ∀ v : CompIn G.comps, ∀ t ∈ Set.Icc ta tb, ∀ x : Vec 2, ∀ p : OddSlot,
-      G'.fam.weight p t ≠ 0 → ∀ (ℓ : hr v.1.root →L[ℝ] ℝ) (κ : Fin 2),
+      G'.fam.weight p t ≠ 0 → ∀ (ℓ : hr v.val.root →L[ℝ] ℝ) (κ : Fin 2),
       ℓ (fsPiecePhys Mn G G' W.Cc0 g v p t x κ) =
         fsEulerRead Mn G G' W.Cc0 p t x (fun y => ℓ (g t y v)) κ
 
@@ -613,7 +614,7 @@ def FSStepStrain : Prop :=
     [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)]
     [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (P : ProvParams) (Mn : SuccMenu) (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)),
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)),
     SplitInput P Mn G G' depth CcT →
     ∀ (p : OddSlot) (t : ℝ), G'.fam.weight p t ≠ 0 → ∀ Y : Vec 2,
       contextStrain D (G.level - 1) p.val t ((G'.actual p).1.recenter D Y)

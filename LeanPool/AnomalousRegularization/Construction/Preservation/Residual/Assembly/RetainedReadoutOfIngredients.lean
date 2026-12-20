@@ -48,36 +48,36 @@ def RetainedReadoutBridgeDataStatement (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : �
         (CI * D.eps (m - 1) ^ (q * min (ocDelta α q / 4) τe)) G →
       IsActualSuccessor D (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
         (succMenu Mnat r₀ D₀ H J N p npad sX sZ (succEta0 α q s)) G G' →
-    ∀ (tp : ℝ) (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) →ₗ[ℝ]
-        (∀ v : CompIn G.comps, TorusHk Nout (hr v.1.root))),
+    ∀ (tp : ℝ) (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) →ₗ[ℝ]
+        (∀ v : CompIn G.comps, TorusHk Nout (hr v.val.root))),
       IsCommonPreparation law (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p) seedK freshK φ₀
         hφ₀
         G kI.cr Q CQ Cpr p Nout Naux s₀ tf tp Preg →
-    ∀ (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) (Ain : ℝ),
+    ∀ (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) (Ain : ℝ),
       weightedNorm 1 (G.mass law) (G.marker law) f ≤ Ain →
-    ∀ (Y0 : ∀ v' : CompIn (G'.retained m H J).comps, TorusHk Naux (hr v'.1.root))
-      (Y : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk Naux (hr v.1.root))
-      (Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (Naux + 1) (hr v.1.root))
+    ∀ (Y0 : ∀ v' : CompIn (G'.retained m H J).comps, TorusHk Naux (hr v'.val.root))
+      (Y : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk Naux (hr v.val.root))
+      (Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (Naux + 1) (hr v.val.root))
       (Yk : ∀ v u (_ : (G'.retained m H J).fam.Γ v u), ℝ → TorusHk (Naux + succSchedD D₀ N p (H +
-        1) - 1) (hr u.1.root)),
+        1) - 1) (hr u.val.root)),
       IsRetainedTrace G (G'.retained m H J) m p tp (Preg f) Y0 →
       (G'.retained m H J).IsRegSolution (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
         seedK freshK φ₀ hφ₀ (D.κ (m - 1)) (streamVel (D.Φ (m - 1))) Naux tp tf Y0
         (fun _ _ => 0) (fun _ _ => 0) Y Yw Yk →
-    ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-      (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root))
-      (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-      (û : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (hr v.1.root)),
+    ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+      (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root))
+      (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+      (û : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (hr v.val.root)),
       IsLiftedField G (G'.retained m H J) m p Naux N (succSchedR r₀ J H) sX sZ (succEta0 α q s) tp
         tf Y CcT PZ aRep û →
-    ∀ (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-      (aY : ℝ → Vec 2 → ∀ v : CompIn (G'.retained m H J).comps, hr v.1.root),
+    ∀ (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+      (aY : ℝ → Vec 2 → ∀ v : CompIn (G'.retained m H J).comps, hr v.val.root),
       (∀ v, ∀ t ∈ Set.Icc tp tf, IsClassicalRep
         (succReadout m (D.eps (m - 1)) (succEta0 α q s) Naux (fun v' => Y v' t) v) (fun x => aZ t x
           v) Naux) →
       (∀ v', ∀ t ∈ Set.Icc tp tf, IsClassicalRep (Y v' t) (fun x => aY t x v') Naux) →
     join
-      (    ∀ v : CompIn G.comps, ∀ t ∈ Set.Icc tp tf, ∀ φ : Vec 2 → hr v.1.root,
+      (    ∀ v : CompIn G.comps, ∀ t ∈ Set.Icc tp tf, ∀ φ : Vec 2 → hr v.val.root,
       ContDiff ℝ (⊤ : ℕ∞) φ → IsZ2Periodic φ →
       CoupledWeakIdentity (volume.restrict AVenhance.unitCube) (D.κ (m - 1)) tp t
           (streamVel (D.Φ (m - 1))) (fun x => aZ t x v) (fun x => aZ tp x v) φ
@@ -88,7 +88,7 @@ def RetainedReadoutBridgeDataStatement (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : �
               freshK φ₀
               (G'.retained m H J) .kernel aY v' s' x) v)
           (fun _ _ => 0))
-      (∀ v : CompIn G.comps, ∀ t ∈ Set.Icc tp tf, ∀ φ : Vec 2 → hr v.1.root,
+      (∀ v : CompIn G.comps, ∀ t ∈ Set.Icc tp tf, ∀ φ : Vec 2 → hr v.val.root,
         ContDiff ℝ (⊤ : ℕ∞) φ → IsZ2Periodic φ →
         TestedFluxAgreement (volume.restrict AVenhance.unitCube) (Set.Ioc tp t)
           (readoutFlux m (D.eps (m - 1)) (succEta0 α q s) (fun _ => True)
@@ -101,7 +101,7 @@ def RetainedReadoutBridgeDataStatement (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : �
               (G'.retained m H J)
               m H J (D.eps (m - 1)) (succEta0 α q s) aZ aY v s' x))
           (fun j x => gradE φ x j))
-      (    ∀ v : CompIn G.comps, ∀ t ∈ Set.Icc tp tf, ∀ φ : Vec 2 → hr v.1.root,
+      (    ∀ v : CompIn G.comps, ∀ t ∈ Set.Icc tp tf, ∀ φ : Vec 2 → hr v.val.root,
       ContDiff ℝ (⊤ : ℕ∞) φ → IsZ2Periodic φ →
       CoupledWeakIdentity (volume.restrict AVenhance.unitCube) (D.κ (m - 1)) tp t
           (streamVel (D.Φ (m - 1))) (fun x => aZ t x v) (fun x => aZ tp x v) φ

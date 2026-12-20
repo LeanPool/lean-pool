@@ -274,7 +274,7 @@ theorem cdAedge_le_one (c : WeakPassageInstance plan R) (i : ℕ) (v u) : cdAedg
 
 theorem cdAedge_acyclic (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M < i)
     (hit : i ≤ c.M + A.Jw) : cdAedge c i ^ (A.Jw * A.Rw + 1) = 0 := by
-  refine csPow_eq_zero_of_rank _ (fun v => weakComponentRank v.1) (A.Jw * A.Rw) ?_ ?_
+  refine csPow_eq_zero_of_rank _ (fun v => weakComponentRank v.val) (A.Jw * A.Rw) ?_ ?_
   · intro v
     have h := ((weakConstruction_rank_bounds c.P _ c.M A.Jw 0 _ c.stage c.construction i hi.le
       hit).1 v.1 v.2)

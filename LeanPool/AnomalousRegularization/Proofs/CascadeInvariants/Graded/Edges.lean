@@ -135,7 +135,7 @@ theorem edgeURepP_of_certified (hb : 0 ≤ b) (hεn : ∀ k, 0 ≤ D.eps k)
     (hU : ∀ A ∈ 𝒜, ∀ Y ∈ U A, IsAdmissibleChain D b j₀ m k (A.recenter D (ρ • Y)))
     (ht : ∀ τ ∈ Set.Icc t₀ t₁, D.cellScaleSq m * τ ∈ ocPulseWindow D.α D.q D.Λ m k)
     (κ : MajConsts) {Δ μ₀ : ℝ} {S Kg Kd : ℝ≥0} (hXok : (oldCtx hcert κ Δ μ₀ S Kg Kd).Ok)
-    (hμ : ∀ j : Fin h, μ₀ ≤ μo (π.step j).1.1)
+    (hμ : ∀ j : Fin h, μ₀ ≤ μo (π.step j).1.val)
     (v u : Fin (h + 1)) (d : Finset.Icc 2 Dm) (α : DerivativeWord2 (d.val - 1)) (κ' : Fin 2) :
     (liftEnv D b j₀ 𝒮o m k ρ 𝒜 U t₀ t₁).IsURepP (oldCtx hcert κ Δ μ₀ S Kg Kd)
       (fun l Y z => (((familyLiftData D m k l.1 ρ (pathEdgesAt G π p l.1)).edge v u d).map
@@ -170,7 +170,7 @@ theorem edgeURepP_of_certified (hb : 0 ≤ b) (hεn : ∀ k, 0 ≤ D.eps k)
   · intro l hl Y hY z
     rw [hagg l hl Y z, oldFun_flux hcert x ⟨l.1, hA𝒜 l.1 hl.1⟩ _ (ht l.2 hl.2) _ z,
       smul_smul, mul_div_cancel₀ _ hε]
-    have hadm : IsAdmissibleChain D b j₀ G.level x.p.1 (l.1.recenter D (ρ • Y)) :=
+    have hadm : IsAdmissibleChain D b j₀ G.level x.p.val (l.1.recenter D (ρ • Y)) :=
       hU l.1 hl.1 Y hY
     simp only [hadm, ↓reduceIte]
     exact (hval _ _ _).symm
@@ -182,7 +182,7 @@ theorem edgeURepP_of_certified (hb : 0 ≤ b) (hεn : ∀ k, 0 ≤ D.eps k)
       (3 * Real.pi * b) mres L t ≤ _
     rw [genNorm_restrict_eq _ _ _ _ _ (oldLeaf_eq_none_of_ne_ctx hcert _ GCtx.cell_ne_ctx),
       genNorm_oldWrap_eq]
-    have hmr : mres ≤ μo x.v.1 := by
+    have hmr : mres ≤ μo x.v.val := by
       have h1 : mres + ((0 : ℕ) : ℝ) * Δ ≤ μ₀ := hmres
       have h2 := hμ ⟨u, hvu.2⟩
       simp only [Nat.cast_zero, zero_mul, add_zero] at h1

@@ -73,14 +73,14 @@ def ReconCtxAt (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : ℕ) (φ₀ : Vec 2 → �
     (c : BillCtx α s q ζ Λ φ₀ hφ₀ bw Ce τe kS r₀ D₀ H J N p nk Naux Nout npad sX sZ σ₀ kI CI Cw
       j₀ CQ Cpr Q T₀ hr), mStar ≤ c.m → c.tp < c.tf →
     Set.Icc (c.tp - ocTauP α q Λ c.m) (c.tp + ocTauP α q Λ c.m) ⊆ ocQuietTimes α q Λ ζ c.m →
-    ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn c.G.comps) (fun v => hr v.1.root))
-      (PZ : ∀ v : CompIn c.G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root))
-      (aRep : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.1.root)
-      (û : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.1.root))
+    ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn c.G.comps) (fun v => hr v.val.root))
+      (PZ : ∀ v : CompIn c.G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root))
+      (aRep : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.val.root)
+      (û : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.val.root))
       (hlift : IsLiftedField c.G (c.G'.retained c.m H J) c.m p Naux N (succSchedR r₀ J H) sX sZ
         (succEta0 α q s) c.tp c.tf c.Y CcT PZ aRep û)
-      (aZ : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.1.root)
-      (aY : ℝ → Vec 2 → ∀ v : CompIn (c.G'.retained c.m H J).comps, hr v.1.root)
+      (aZ : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.val.root)
+      (aY : ℝ → Vec 2 → ∀ v : CompIn (c.G'.retained c.m H J).comps, hr v.val.root)
       (hZ : ∀ v, ∀ t ∈ Set.Icc c.tp c.tf, IsClassicalRep
         (succReadout c.m (c.D.eps (c.m - 1)) (succEta0 α q s) Naux (fun v' => c.Y v' t) v)
         (fun x => aZ t x v) Naux)
@@ -230,15 +230,15 @@ theorem kernelSchur_filt_le (G' : GenStage D hr Dm bw j₀)
     (k : ℕ) (a b : ℝ) (c c' : ℕ → ℝ) (r : ∀ v u : CompIn G'.comps, G'.fam.Γ v u → ℝ)
     (hν : 0 < ν) (hrpos : ∀ v u γ, 0 < r v u γ) (hc : ∀ j, j + 2 ≤ Dm → 0 ≤ c j ∧ c j ≤ c' j)
     (θ : ℝ)
-    (h : SchurBound θ (kernelSchurMatrix (G := fun _ j _ => hr j.1.root) ν ρ π k Dm a b c' r
-      (fun _ j _ => ContinuousLinearMap.id ℝ (hr j.1.root))
+    (h : SchurBound θ (kernelSchurMatrix (G := fun _ j _ => hr j.val.root) ν ρ π k Dm a b c' r
+      (fun _ j _ => ContinuousLinearMap.id ℝ (hr j.val.root))
       (fun v u γ (d : ↥(Finset.Icc 2 Dm)) => G'.physCoeff v u γ d.val))) :
-    SchurBound θ (kernelSchurMatrix (G := fun _ j _ => hr j.1.root) ν ρ π k Dm a b c r
-      (fun _ j _ => ContinuousLinearMap.id ℝ (hr j.1.root)) (filtCoeff G' pm)) := by
-  have he : ∀ i j, kernelSchurMatrix (G := fun _ j _ => hr j.1.root) ν ρ π k Dm a b c r
-      (fun _ j _ => ContinuousLinearMap.id ℝ (hr j.1.root)) (filtCoeff G' pm) i j ≤
-      kernelSchurMatrix (G := fun _ j _ => hr j.1.root) ν ρ π k Dm a b c' r
-        (fun _ j _ => ContinuousLinearMap.id ℝ (hr j.1.root))
+    SchurBound θ (kernelSchurMatrix (G := fun _ j _ => hr j.val.root) ν ρ π k Dm a b c r
+      (fun _ j _ => ContinuousLinearMap.id ℝ (hr j.val.root)) (filtCoeff G' pm)) := by
+  have he : ∀ i j, kernelSchurMatrix (G := fun _ j _ => hr j.val.root) ν ρ π k Dm a b c r
+      (fun _ j _ => ContinuousLinearMap.id ℝ (hr j.val.root)) (filtCoeff G' pm) i j ≤
+      kernelSchurMatrix (G := fun _ j _ => hr j.val.root) ν ρ π k Dm a b c' r
+        (fun _ j _ => ContinuousLinearMap.id ℝ (hr j.val.root))
         (fun v u γ (d : ↥(Finset.Icc 2 Dm)) => G'.physCoeff v u γ d.val) i j := by
     intro i j
     unfold kernelSchurMatrix
@@ -264,7 +264,7 @@ theorem kernelSchur_filt_le (G' : GenStage D hr Dm bw j₀)
 /-- **A kernel operator on the physical coefficients of a stage gives their regularity.** -/
 theorem coeffReg_of_operator (G' : GenStage D hr Dm bw j₀) {a b ρ ν : ℝ} {n : ℕ}
     (R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G'.comps => hr v.val.root)
-      (Γ := G'.fam.Γ) (G := fun _ u _ => hr u.1.root) a b ρ ν n Dm)
+      (Γ := G'.fam.Γ) (G := fun _ u _ => hr u.val.root) a b ρ ν n Dm)
     (hB : R.B = fun v u γ (d : ↥(Finset.Icc 2 Dm)) => G'.physCoeff v u γ d.val) :
     CoeffReg G' a b ρ n := by
   intro i j α d
@@ -307,12 +307,12 @@ theorem filterSchur_at_ctx (hq : IsAdmissibleQ α s q) (hζ : IsFastProfile ζ)
     (habs : ∀ m, ma ≤ m → A * (CI * ocEpsilon q Λ (m - 1) ^ min (ocDelta α q / 4) τe) < 1 / 8)
     (hm : max mc (max mr (max (mo + 3) (max ma (j₀ + 3)))) ≤ c.m) :
     CoeffReg c.G' c.tp c.tf (rhoEnh c.D kI.cr c.m) n ∧
-    SchurBound (1 / 8) (kernelSchurMatrix (G := fun _ j _ => hr j.1.root) (c.D.κ (c.m - 1))
+    SchurBound (1 / 8) (kernelSchurMatrix (G := fun _ j _ => hr j.val.root) (c.D.κ (c.m - 1))
       (rhoEnh c.D kI.cr c.m) (c.G'.mass c.law) n (succSchedD D₀ N p (H + 1)) c.tp c.tf
       (fun _ => 1)
       (fun v u γ => (c.G'.kernelOf (succProvParams c.D Cw kI.cr σ₀ (succEta0 α q s) N p)
         c.seedK c.freshK v u γ).width)
-      (fun _ j _ => ContinuousLinearMap.id ℝ (hr j.1.root))
+      (fun _ j _ => ContinuousLinearMap.id ℝ (hr j.val.root))
       (filtCoeff c.G' (fun _ u _ => u.1 ∈ c.G.comps))) := by
   classical
   have hmc : mc ≤ c.m := by omega
@@ -875,14 +875,14 @@ def FineTailCtxAt (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : ℕ) (φ₀ : Vec 2 �
     [∀ r, CompleteSpace (hr r)] [∀ r, Nontrivial (hr r)]
     (c : BillCtx α s q ζ Λ φ₀ hφ₀ bw Ce τe kS r₀ D₀ H J N p nk Naux Nout npad sX sZ σ₀ kI CI Cw
       j₀ CQ Cpr Q T₀ hr), mStar ≤ c.m →
-    ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn c.G.comps) (fun v => hr v.1.root))
-      (PZ : ∀ v : CompIn c.G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root))
-      (aRep : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.1.root)
-      (û : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.1.root))
+    ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn c.G.comps) (fun v => hr v.val.root))
+      (PZ : ∀ v : CompIn c.G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root))
+      (aRep : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.val.root)
+      (û : ∀ v : CompIn c.G.comps, ℝ → TorusHk 0 (hr v.val.root))
       (hlift : IsLiftedField c.G (c.G'.retained c.m H J) c.m p Naux N (succSchedR r₀ J H) sX sZ
         (succEta0 α q s) c.tp c.tf c.Y CcT PZ aRep û)
-      (aZ : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.1.root)
-      (aY : ℝ → Vec 2 → ∀ v : CompIn (c.G'.retained c.m H J).comps, hr v.1.root)
+      (aZ : ℝ → Vec 2 → ∀ v : CompIn c.G.comps, hr v.val.root)
+      (aY : ℝ → Vec 2 → ∀ v : CompIn (c.G'.retained c.m H J).comps, hr v.val.root)
       (hZ : ∀ v, ∀ t ∈ Set.Icc c.tp c.tf, IsClassicalRep
         (succReadout c.m (c.D.eps (c.m - 1)) (succEta0 α q s) Naux (fun v' => c.Y v' t) v)
         (fun x => aZ t x v) Naux)

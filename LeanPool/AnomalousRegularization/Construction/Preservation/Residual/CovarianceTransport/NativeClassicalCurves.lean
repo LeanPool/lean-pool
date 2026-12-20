@@ -546,8 +546,8 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)]
 The derivative is evaluated once in the native space, before selecting any test. -/
 theorem native_classical_time_curve_of_sobolev (F : Frame D hr Dm bw j₀) (K : ℕ)
     (hab : F.tp ≤ F.tf)
-    (U : ∀ v : CompIn F.G.comps, ℝ → TorusHk (K + 4) (hr v.1.root))
-    (dU : ∀ v : CompIn F.G.comps, ℝ → TorusHk (K + 2) (hr v.1.root)) (f : F.Field)
+    (U : ∀ v : CompIn F.G.comps, ℝ → TorusHk (K + 4) (hr v.val.root))
+    (dU : ∀ v : CompIn F.G.comps, ℝ → TorusHk (K + 2) (hr v.val.root)) (f : F.Field)
     (hf : ∀ v t, t ∈ Icc F.tp F.tf → IsClassicalRep (U v t) (fun x => f t x v) (K + 2))
     (hU : ∀ v, ContinuousOn (U v) (Icc F.tp F.tf))
     (hdm : ∀ v, StronglyMeasurable (fun t : Icc F.tp F.tf => dU v t))
@@ -557,7 +557,7 @@ theorem native_classical_time_curve_of_sobolev (F : Frame D hr Dm bw j₀) (K : 
     ClassicalTimeCurve F (K + 4) f
       (fun t x v => nativeClassicalEvaluationCLM (K + 2) (by omega) x (dU v t)) := by
   let df : F.Field := fun t x v => nativeClassicalEvaluationCLM (K + 2) (by omega) x (dU v t)
-  let V := fun v t => truncateTorusHk (E := hr v.1.root)
+  let V := fun v t => truncateTorusHk (E := hr v.val.root)
     (show K + 2 ≤ K + 4 by omega) (U v t)
   have hfr (v : CompIn F.G.comps) (t : ℝ) (ht : t ∈ Icc F.tp F.tf) :
       IsClassicalRep (V v t) (fun x => f t x v) (K + 2) :=
@@ -573,7 +573,7 @@ theorem native_classical_time_curve_of_sobolev (F : Frame D hr Dm bw j₀) (K : 
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro v
     let nativeCurveTimeSecondCountable : SecondCountableTopologyEither
-        (Icc F.tp F.tf) (TorusHk (K + 4) (hr v.1.root)) :=
+        (Icc F.tp F.tf) (TorusHk (K + 4) (hr v.val.root)) :=
       secondCountableTopologyEither_of_left _ _
     have hM : StronglyMeasurable (fun t : Icc F.tp F.tf => U v t) :=
       (continuousOn_iff_continuous_domRestrict.mp (hU v)).stronglyMeasurable
@@ -595,7 +595,7 @@ theorem native_classical_time_curve_of_sobolev (F : Frame D hr Dm bw j₀) (K : 
         (fun t _ => hdfr v t) (hdm v) hi
   · intro n hn w v t ht x
     have hnK : n ≤ K := by omega
-    let L := truncateTorusHk (E := hr v.1.root) (show 2 + n ≤ K + 2 by omega)
+    let L := truncateTorusHk (E := hr v.val.root) (show 2 + n ≤ K + 2 by omega)
     have hfn (s : ℝ) (hs : s ∈ Icc F.tp F.tf) :
         IsClassicalRep (L (V v s)) (fun y => f s y v) (n + 0) :=
       classicalRep_truncate (by omega) (by omega) _ _
@@ -616,8 +616,8 @@ theorem native_classical_time_curve_of_sobolev (F : Frame D hr Dm bw j₀) (K : 
 an arbitrary full reserve. This also fixes a strongly measurable derivative version. -/
 theorem native_classical_time_curve_exists (F : Frame D hr Dm bw j₀) (L : ℕ)
     (hL : 4 ≤ L) (hab : F.tp ≤ F.tf)
-    (U : ∀ v : CompIn F.G.comps, ℝ → TorusHk L (hr v.1.root))
-    (dU : ∀ v : CompIn F.G.comps, ℝ → TorusHk (L - 2) (hr v.1.root)) (f : F.Field)
+    (U : ∀ v : CompIn F.G.comps, ℝ → TorusHk L (hr v.val.root))
+    (dU : ∀ v : CompIn F.G.comps, ℝ → TorusHk (L - 2) (hr v.val.root)) (f : F.Field)
     (hf : ∀ v t, t ∈ Icc F.tp F.tf → IsClassicalRep (U v t) (fun x => f t x v) (L - 2))
     (hU : ∀ v, ContinuousOn (U v) (Icc F.tp F.tf))
     (hdLp : ∀ v, MemLp (dU v) 2 (volume.restrict (Icc F.tp F.tf)))
@@ -674,9 +674,9 @@ theorem native_classical_curve_spatial_jet_primitive (F : Frame D hr Dm bw j₀)
       ∫ s in Ioc F.tp t, iteratedFDeriv ℝ n (fun y => df s y v) x := by
   classical
   let nativeSpatialJetMeasurable : MeasurableSpace
-      (ContinuousMultilinearMap ℝ (fun _ : Fin n => Vec 2) (hr v.1.root)) := borel _
+      (ContinuousMultilinearMap ℝ (fun _ : Fin n => Vec 2) (hr v.val.root)) := borel _
   let nativeSpatialJetBorel : BorelSpace
-      (ContinuousMultilinearMap ℝ (fun _ : Fin n => Vec 2) (hr v.1.root)) := ⟨rfl⟩
+      (ContinuousMultilinearMap ℝ (fun _ : Fin n => Vec 2) (hr v.val.root)) := ⟨rfl⟩
   have hdw := (Q.derivativeBound v).spatial_jet (n := n) (L := 0) (by omega)
   have hi := (hdw.integrable_section x).mono_set
     (show Ioc F.tp t ⊆ Icc F.tp F.tf from fun s hs => ⟨hs.1.le, hs.2.trans ht.2⟩)
@@ -691,7 +691,7 @@ theorem native_classical_curve_spatial_jet_primitive (F : Frame D hr Dm bw j₀)
     (congrFun (orderedDerivative_eq_iteratedFDeriv w
       (((Q.derivativeBound v).smooth s hs).of_le (Nat.cast_le.mpr (show n ≤ K - 4 by omega))))
         x).symm
-  obtain ⟨R, hR⟩ := native_multilinear_word_retraction (V := hr v.1.root) n
+  obtain ⟨R, hR⟩ := native_multilinear_word_retraction (V := hr v.val.root) n
   rw [← hR (iteratedFDeriv ℝ n (fun y => f t y v) x -
     iteratedFDeriv ℝ n (fun y => f F.tp y v) x), ← hR (∫ s in Ioc F.tp t,
       iteratedFDeriv ℝ n (fun y => df s y v) x)]
@@ -804,7 +804,7 @@ theorem native_classical_curve_spatial_jet_uniform (F : Frame D hr Dm bw j₀)
   choose B hb using Q.uniform v n hn
   let C := ∑ w : DerivativeWord2 n, |B w|
   have hC : 0 ≤ C := Finset.sum_nonneg (fun _ _ => abs_nonneg _)
-  obtain ⟨R, hR⟩ := native_multilinear_word_retraction (V := hr v.1.root) n
+  obtain ⟨R, hR⟩ := native_multilinear_word_retraction (V := hr v.val.root) n
   refine ⟨‖R‖ * C, mul_nonneg (norm_nonneg R) hC, fun t ht x => ?_⟩
   have hfn : ContDiff ℝ (n : ℕ∞) (fun y => f t y v) :=
     ((Q.field v).smooth t ht).of_le (Nat.cast_le.mpr (show n ≤ K - 2 by omega))
@@ -890,9 +890,9 @@ theorem native_classical_curve_spatial_jet_moving_ac (F : Frame D hr Dm bw j₀)
     AbsolutelyContinuousOnInterval
       (fun t => iteratedFDeriv ℝ n (fun y => f t y v) (γ t)) F.tp F.tf := by
   let nativeSpatialJetMeasurable : MeasurableSpace
-      (ContinuousMultilinearMap ℝ (fun _ : Fin n => Vec 2) (hr v.1.root)) := borel _
+      (ContinuousMultilinearMap ℝ (fun _ : Fin n => Vec 2) (hr v.val.root)) := borel _
   let nativeSpatialJetBorel : BorelSpace
-      (ContinuousMultilinearMap ℝ (fun _ : Fin n => Vec 2) (hr v.1.root)) := ⟨rfl⟩
+      (ContinuousMultilinearMap ℝ (fun _ : Fin n => Vec 2) (hr v.val.root)) := ⟨rfl⟩
   have hfw := (Q.field v).spatial_jet (n := n) (L := 1) (by omega)
   have hdw := (Q.derivativeBound v).spatial_jet (n := n) (L := 0) (by omega)
   obtain ⟨L, hL, hl⟩ := native_classical_curve_spatial_jet_uniform F (n := n + 1) Q (by omega) v
@@ -970,7 +970,7 @@ literal physical time. The time clock and Pi derivatives are both explicit. -/
 theorem native_classical_pulse_expansion (F : Frame D hr Dm bw j₀)
     {K : ℕ} {f df : F.Field} (Q : ClassicalTimeCurve F K f df)
     (c ρ e ε : ℝ) (hc : c ≠ 0) (N H : ℕ) (hN : N + 2 ≤ K)
-    (Cc : ℕ → ℕ → LiftCoeff (CompIn F.G.comps) (fun v => hr v.1.root))
+    (Cc : ℕ → ℕ → LiftCoeff (CompIn F.G.comps) (fun v => hr v.val.root))
     (chart label : ℝ → Vec 2 → Vec 2) (t : ℝ) (ht : t ∈ Icc F.tp F.tf)
     (hchart : ContDiff ℝ (N : ℕ∞) (chart t)) (x : Vec 2) (v : CompIn F.G.comps) :
     pulsePhysicalLift c ρ e ε N H Cc chart label f t x v =

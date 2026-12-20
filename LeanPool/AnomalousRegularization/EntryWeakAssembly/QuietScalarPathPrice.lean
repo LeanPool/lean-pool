@@ -40,10 +40,10 @@ variable {plan : WeakEntryGluePlan} {B : WeakCoefficientBase} {A : WeakCoefficie
 theorem pd_forced_strongEnergy (hcommon : WeakEntryCommonOK plan)
     (hok : WeakEntryPairedPlanOK plan) {x : WeakEntryData plan C} (g : WeakEntryStages x)
     (s : WeakEntrySchedule g) (law : BirthLaw) (hm : law.rootMass = g.rootM)
-    (F : ∀ v : CompIn g.Gw.comps, ℝ → TorusHk R.Kw (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
+    (F : ∀ v : CompIn g.Gw.comps, ℝ → TorusHk R.Kw (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
     (hF : ∀ v, MemLp (F v) 2 (volume.restrict (Set.Icc (s.tq (x.M + 1)) (x.a + A.T₀))))
-    (U : ∀ v : CompIn g.Gw.comps, ℝ → TorusHk R.Kw (ScalarH v.1.root))
-    (W : ∀ v : CompIn g.Gw.comps, ℝ → TorusHk (R.Kw + 1) (ScalarH v.1.root))
+    (U : ∀ v : CompIn g.Gw.comps, ℝ → TorusHk R.Kw (ScalarH v.val.root))
+    (W : ∀ v : CompIn g.Gw.comps, ℝ → TorusHk (R.Kw + 1) (ScalarH v.val.root))
     (hsol : IsCoupledWeakSolutionTorus (x.D.κ x.M) (s.tq (x.M + 1)) (x.a + A.T₀)
       (streamVel (x.D.Φ x.M)) 0 (fun _ => R.Kw) TorusKernelOperator.noLocalCoefficient
       (fun _ => 0)
@@ -67,11 +67,12 @@ theorem pd_forced_strongEnergy (hcommon : WeakEntryCommonOK plan)
   have hbV : ∀ t ∈ Set.Icc (s.tq (x.M + 1)) (x.a + A.T₀), ∀ y, ‖streamVel (x.D.Φ x.M) t y‖ ≤
       max V 0 := fun t ht y => (hV t ht y).trans (le_max_left _ _)
   have hjets := weakPaired_jets hcommon x (s.tq (x.M + 1)) (x.a + A.T₀)
-  have hg : ∀ v : CompIn g.Gw.comps, Integrable (fun _ : ℝ => (0 : TorusHk R.Kw (ScalarH v.1.root)))
+  have hg : ∀ v : CompIn g.Gw.comps, Integrable (fun _ : ℝ => (0 : TorusHk R.Kw
+    (ScalarH v.val.root)))
       (volume.restrict (Set.Icc (s.tq (x.M + 1)) (x.a + A.T₀))) := fun v => by
-    change Integrable (0 : ℝ → TorusHk R.Kw (ScalarH v.1.root))
+    change Integrable (0 : ℝ → TorusHk R.Kw (ScalarH v.val.root))
       (volume.restrict (Set.Icc (s.tq (x.M + 1)) (x.a + A.T₀)))
-    exact integrable_zero ℝ (TorusHk R.Kw (ScalarH v.1.root)) _
+    exact integrable_zero ℝ (TorusHk R.Kw (ScalarH v.val.root)) _
   have hmain := P.kernelForcedWeakSolution_forced_strongEnergy (streamVel (x.D.Φ x.M)) hv hp F
     (fun _ _ => 0) _ 1024 _ hα (by norm_num) (weakPaired_eps_pos x) hsmall hstrain hd hjets
     hmeas (max V 0) hV0 hbV (fun _ => driftCarrierBudget R.Kw (max V 0) _ 1024 _)
@@ -79,10 +80,10 @@ theorem pd_forced_strongEnergy (hcommon : WeakEntryCommonOK plan)
       (hbV t ht) (hjets t ht)) W U (fun _ => 0) hF hg hsol
   refine hmain.trans (ENNReal.ofReal_le_ofReal (Real.sqrt_le_sqrt ?_))
   have h0 : ∀ v : CompIn g.Gw.comps, factorialNormSq (x.D.termRStar (plan.radius R) x.M)
-      ((0 : TorusHk R.Kw (ScalarH v.1.root)).val) = 0 :=
+      ((0 : TorusHk R.Kw (ScalarH v.val.root)).val) = 0 :=
     fun v => CycleComparison.Coarse.factorialNormSq_zero_jet _
   have hz : massNormSq (x.D.termRStar (plan.radius R) x.M) P.π
-      (fun v : CompIn g.Gw.comps => ((0 : TorusHk R.Kw (ScalarH v.1.root)).val)) = 0 :=
+      (fun v : CompIn g.Gw.comps => ((0 : TorusHk R.Kw (ScalarH v.val.root)).val)) = 0 :=
     Finset.sum_eq_zero fun v _ => by rw [h0 v, mul_zero]
   simp only [hz, Real.sqrt_zero, integral_zero]
   simp only [mul_zero, zero_add, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, add_zero]
@@ -341,7 +342,7 @@ private theorem weakQuiet_root_no_edge (x : WeakQuietExpansionCase plan prices)
   rintro v u ⟨γ⟩
   have hv := hcomp v.1 v.2
   have he := hΓ v u γ
-  change EntryWeakProofs.weakComponentRank v.1 ≤
+  change EntryWeakProofs.weakComponentRank v.val ≤
     (x.c.M + x.A.Jw - x.i) * x.A.Rw at hv
   have hz : x.c.M + x.A.Jw - x.i = 0 := Nat.sub_eq_zero_of_le htop.ge
   rw [hz, Nat.zero_mul] at hv
@@ -455,7 +456,7 @@ theorem weak_quiet_path_partial_of_moving_rows
     (S : WeakQuietInsertionData x) (H : WeakQuietBackwardEvolution x)
     (hI : WeakQuietWalkIntegrable x S H) (hrow : WeakQuietMovingRows x S H)
     (n : ℕ) (hn : n ≤ prices.depth x.R) (v : x.Vertex)
-    (hv : EntryWeakProofs.weakComponentRank v.1 < n)
+    (hv : EntryWeakProofs.weakComponentRank v.val < n)
     (b : ℝ) (hb : b ∈ Set.Icc x.left x.right) (φ : TorusHk (n * x.order) ℝ) :
     inner ℝ (truncateTorusHk (Nat.zero_le x.R.Kw) (x.value v b))
       (truncateTorusHk (Nat.zero_le _) φ) =
@@ -511,11 +512,11 @@ theorem weak_quiet_ordered_paths_of_moving_rows
   obtain ⟨hcomp, _⟩ := EntryWeakProofs.weakConstruction_rank_bounds
     _ _ _ _ _ _ _ x.c.construction x.i x.level_lt.le x.level_le
   have hrank := hcomp v.1 v.2
-  change EntryWeakProofs.weakComponentRank v.1 ≤
+  change EntryWeakProofs.weakComponentRank v.val ≤
     (x.c.M + x.A.Jw - x.i) * x.A.Rw at hrank
   have hmenu : (x.c.M + x.A.Jw - x.i) * x.A.Rw ≤ x.A.Jw * x.A.Rw :=
     Nat.mul_le_mul_right x.A.Rw (by have hi := x.level_lt; omega)
-  have hv : EntryWeakProofs.weakComponentRank v.1 < prices.depth x.R := by
+  have hv : EntryWeakProofs.weakComponentRank v.val < prices.depth x.R := by
     have hh := (hdepth x.R).1
     omega
   have he := weak_quiet_path_partial_of_moving_rows x hd S H hI hrow

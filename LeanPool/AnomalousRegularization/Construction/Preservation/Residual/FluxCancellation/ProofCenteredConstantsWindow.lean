@@ -829,7 +829,7 @@ theorem ccov_pathEdges_shift (hΛ : 1 ≤ D.Λ) {G : GenStage D hr Dm b j₀}
       congr 2
       field_simp
     rw [e]
-    exact hcov p A hA y hAy _ hτ _ _ _ d.1 α _ z
+    exact hcov p A hA y hAy _ hτ _ _ _ d.val α _ z
   · exact List.Forall₂.nil
   · exact List.Forall₂.nil
 

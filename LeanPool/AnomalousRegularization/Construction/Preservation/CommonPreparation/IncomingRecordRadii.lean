@@ -623,12 +623,13 @@ theorem neutral_chain_model_of_readout (F : Request hr D Dm bw j₀) (H : ℕ)
     (hgate : ∀ w : CompIn F.G.comps → ℝ, (w = fun _ => 1) ∨ w = F.G.marker F.law →
       WeightGate F H I P w M.tp)
     (hρ : 0 < rhoEnh D F.cr F.G.level)
-    (hJ : JointConstClause (h := fun i : CompIn F.G.comps => hr i.1.root) I.K F.Nout I.Pd I.Pg)
-    (hBconst : ∀ (cv : ∀ v : CompIn F.G.comps, hr v.1.root) (f : F.Data 0),
+    (hJ : JointConstClause (h := fun i : CompIn F.G.comps => hr i.val.root) I.K F.Nout I.Pd I.Pg)
+    (hBconst : ∀ (cv : ∀ v : CompIn F.G.comps, hr v.val.root) (f : F.Data 0),
       (∀ v, (f v).toFunction.jet (valueIndex2 0) =ᵐ[volume.restrict unitCube] fun _ => cv v) →
       ∀ i, (truncateTorusHk (Nat.zero_le _) (I.B f i)).toFunction.jet (valueIndex2 0)
         =ᵐ[volume.restrict unitCube] fun _ => cv i)
-    (hmap : ∀ f : F.Data 0, ∀ i, M.map f i = readout (h := fun i : CompIn F.G.comps => hr i.1.root)
+    (hmap : ∀ f : F.Data 0, ∀ i, M.map f i = readout
+      (h := fun i : CompIn F.G.comps => hr i.val.root)
       I.K F.Nout I.Pd I.Pg (datum I.K (I.B f)) i)
     (hsolve : ∀ f : F.Data 0, ∃ (u : ∀ v : CompIn F.G.comps × Fin (H + 1), ℝ →
         TorusHk (I.K v) (hr v.1.val.root))
@@ -636,7 +637,7 @@ theorem neutral_chain_model_of_readout (F : Request hr D Dm bw j₀) (H : ℕ)
       IsCoupledWeakSolutionTorus (h := fun v : CompIn F.G.comps × Fin (H + 1) => hr v.1.val.root)
         P.ν P.tS M.tp P.b P.Dord I.K P.Ac (preparationNeutralInitial H I.K (I.B f))
         (fun _ _ => 0) (fun _ _ => 0) u w ∧
-      R.plainTrace M.tp f = plainReadout (h := fun i : CompIn F.G.comps => hr i.1.root)
+      R.plainTrace M.tp f = plainReadout (h := fun i : CompIn F.G.comps => hr i.val.root)
         I.K u M.tp)
     (hCjoint : ((H : ℝ) + 1) * (P.CP * P.Cbuf) ≤ Cjoint)
     (hCjet : ((H : ℝ) + 1) * (CycleComparison.Reconstruction.jointModelConst P.C P.S H F.Nout
@@ -645,14 +646,14 @@ theorem neutral_chain_model_of_readout (F : Request hr D Dm bw j₀) (H : ℕ)
   classical
   refine ⟨?_, ?_⟩
   · intro cv f hf v
-    have key := readout_const_of_initial (h := fun i : CompIn F.G.comps => hr i.1.root)
+    have key := readout_const_of_initial (h := fun i : CompIn F.G.comps => hr i.val.root)
       I.K F.Nout I.Pd I.Pg hJ (I.B f) cv (hBconst cv f hf) v
     rw [hmap f v]
     exact key
   · intro w hw f
     obtain ⟨u, w', hsol, hpl⟩ := hsolve f
     have hG := hgate w hw
-    have hb := copy_readout_bounds (h := fun i : CompIn F.G.comps => hr i.1.root)
+    have hb := copy_readout_bounds (h := fun i : CompIn F.G.comps => hr i.val.root)
       (fun v => F.G.mass F.law v / w v ^ 2) hG.mass_pos I.K F.Nout P.ν P.tS M.tp P.ρs P.ρold
       P.E F.Q P.CP (rhoEnh D F.cr F.G.level) P.ρm P.C P.S P.Cbuf (F.inputNorm w f) P.Θ P.b
       P.Fch P.A' P.nonneg P.Ac I.Pd I.Pg hG.model hG.error hG.row hG.col P.S_nonneg hρ
@@ -665,12 +666,12 @@ theorem neutral_chain_model_of_readout (F : Request hr D Dm bw j₀) (H : ℕ)
     refine ⟨?_, ?_⟩
     · have hfun : ((fun v => truncateTorusHk (Nat.zero_le F.Nout) (M.map f v)) -
           R.plainTrace M.tp f) = fun i => truncateTorusHk (Nat.zero_le F.Nout)
-              (readout (h := fun i : CompIn F.G.comps => hr i.1.root) I.K F.Nout I.Pd I.Pg
+              (readout (h := fun i : CompIn F.G.comps => hr i.val.root) I.K F.Nout I.Pd I.Pg
                 (datum I.K (I.B f)) i) -
-              plainReadout (h := fun i : CompIn F.G.comps => hr i.1.root) I.K u M.tp i := by
+              plainReadout (h := fun i : CompIn F.G.comps => hr i.val.root) I.K u M.tp i := by
         funext i
         have e2 : R.plainTrace M.tp f i =
-            plainReadout (h := fun i : CompIn F.G.comps => hr i.1.root) I.K u M.tp i :=
+            plainReadout (h := fun i : CompIn F.G.comps => hr i.val.root) I.K u M.tp i :=
           congrFun hpl i
         change truncateTorusHk (Nat.zero_le F.Nout) (M.map f i) - R.plainTrace M.tp f i = _
         exact congrArg₂ (fun a b => truncateTorusHk (Nat.zero_le F.Nout) a - b) (hmap f i) e2
@@ -679,9 +680,10 @@ theorem neutral_chain_model_of_readout (F : Request hr D Dm bw j₀) (H : ℕ)
             i.1.root)
             (K := fun _ => 0) 1 (fun v => F.G.mass F.law v / w v ^ 2) (fun i =>
             (truncateTorusHk (Nat.zero_le F.Nout)
-              (readout (h := fun i : CompIn F.G.comps => hr i.1.root) I.K F.Nout I.Pd I.Pg
+              (readout (h := fun i : CompIn F.G.comps => hr i.val.root) I.K F.Nout I.Pd I.Pg
                 (datum I.K (I.B f)) i) -
-              plainReadout (h := fun i : CompIn F.G.comps => hr i.1.root) I.K u M.tp i).val)) := by
+              plainReadout (h := fun i : CompIn F.G.comps => hr i.val.root) I.K u M.tp
+                i).val)) := by
         exact (congrArg (F.inputNorm w) hfun).trans rfl
       rw [h1]
       refine hb1.trans ?_
@@ -690,13 +692,13 @@ theorem neutral_chain_model_of_readout (F : Request hr D Dm bw j₀) (H : ℕ)
             ring
         _ ≤ Cjoint * D.eps (F.G.level - 1) ^ F.Q * F.inputNorm w f :=
           mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hCjoint hEQ) hN
-    · have hmapfun : M.map f = fun i => readout (h := fun i : CompIn F.G.comps => hr i.1.root)
+    · have hmapfun : M.map f = fun i => readout (h := fun i : CompIn F.G.comps => hr i.val.root)
           I.K F.Nout I.Pd I.Pg (datum I.K (I.B f)) i := funext (hmap f)
       have h2 : weightedNorm (rhoEnh D F.cr F.G.level) (F.G.mass F.law) w (M.map f) =
-          Real.sqrt (massNormSq (E := fun i : CompIn F.G.comps => hr i.1.root)
+          Real.sqrt (massNormSq (E := fun i : CompIn F.G.comps => hr i.val.root)
             (K := fun _ => F.Nout) (rhoEnh D F.cr F.G.level)
             (fun v => F.G.mass F.law v / w v ^ 2) (fun i =>
-            (readout (h := fun i : CompIn F.G.comps => hr i.1.root) I.K F.Nout I.Pd I.Pg
+            (readout (h := fun i : CompIn F.G.comps => hr i.val.root) I.K F.Nout I.Pd I.Pg
               (datum I.K (I.B f)) i).val)) := by
         exact (congrArg (weightedNorm (rhoEnh D F.cr F.G.level) (F.G.mass F.law) w)
           hmapfun).trans rfl
@@ -820,8 +822,8 @@ endpoint clauses, with precisely the supplied tp/Pd/Pg and buffer. -/
 def CopiedPreparationWitnessJoinStatement (F : Request hr D Dm bw j₀) (H : ℕ)
     (I : ReadoutInput F H) (P : GateParams F H I) {X : Type*} [AddCommGroup X] [Module ℝ X]
     (R : F.InsertionRoute X) (tp Cjoint Cjet : ℝ)
-    (B : (∀ i : CompIn F.G.comps, TorusHk 0 (hr i.1.root)) →ₗ[ℝ]
-      (∀ i : CompIn F.G.comps, TorusHk (I.K (i, 0)) (hr i.1.root)))
+    (B : (∀ i : CompIn F.G.comps, TorusHk 0 (hr i.val.root)) →ₗ[ℝ]
+      (∀ i : CompIn F.G.comps, TorusHk (I.K (i, 0)) (hr i.val.root)))
     (_hB : I.B = B.toFun)
     (_hdelay : F.s ≤ F.bufferEnd ∧
       F.bufferEnd ≤ F.s + 2 * ocTauPP D.α D.q D.Λ F.G.level)
@@ -834,8 +836,8 @@ def CopiedPreparationWitnessJoinStatement (F : Request hr D Dm bw j₀) (H : ℕ
     (_hgate : ∀ w : CompIn F.G.comps → ℝ, (w = fun _ => 1) ∨ w = F.G.marker F.law →
       WeightGate F H I P w tp)
     (_hρ : 0 < rhoEnh D F.cr F.G.level)
-    (_hJ : JointConstClause (h := fun i : CompIn F.G.comps => hr i.1.root) I.K F.Nout I.Pd I.Pg)
-    (_hBconst : ∀ (cv : ∀ v : CompIn F.G.comps, hr v.1.root) (f : F.Data 0),
+    (_hJ : JointConstClause (h := fun i : CompIn F.G.comps => hr i.val.root) I.K F.Nout I.Pd I.Pg)
+    (_hBconst : ∀ (cv : ∀ v : CompIn F.G.comps, hr v.val.root) (f : F.Data 0),
       (∀ v, (f v).toFunction.jet (valueIndex2 0) =ᵐ[volume.restrict unitCube] fun _ => cv v) →
       ∀ i, (truncateTorusHk (Nat.zero_le _) (I.B f i)).toFunction.jet (valueIndex2 0)
         =ᵐ[volume.restrict unitCube] fun _ => cv i)
@@ -845,7 +847,7 @@ def CopiedPreparationWitnessJoinStatement (F : Request hr D Dm bw j₀) (H : ℕ
       IsCoupledWeakSolutionTorus (h := fun v : CompIn F.G.comps × Fin (H + 1) => hr v.1.val.root)
         P.ν P.tS tp P.b P.Dord I.K P.Ac (preparationNeutralInitial H I.K (I.B f))
         (fun _ _ => 0) (fun _ _ => 0) u w ∧
-      R.plainTrace tp f = plainReadout (h := fun i : CompIn F.G.comps => hr i.1.root)
+      R.plainTrace tp f = plainReadout (h := fun i : CompIn F.G.comps => hr i.val.root)
         I.K u tp)
     (_hCjoint : ((H : ℝ) + 1) * (P.CP * P.Cbuf) ≤ Cjoint)
     (_hCjet : ((H : ℝ) + 1) * (CycleComparison.Reconstruction.jointModelConst P.C P.S H F.Nout
@@ -880,8 +882,8 @@ its supplied buffered endpoint of the joint preparation, with the supplied quiet
 theorem copiedPreparationWitnessJoin (F : Request hr D Dm bw j₀) (H : ℕ)
     (I : ReadoutInput F H) (P : GateParams F H I) {X : Type*} [AddCommGroup X] [Module ℝ X]
     (R : F.InsertionRoute X) (tp Cjoint Cjet : ℝ)
-    (B : (∀ i : CompIn F.G.comps, TorusHk 0 (hr i.1.root)) →ₗ[ℝ]
-      (∀ i : CompIn F.G.comps, TorusHk (I.K (i, 0)) (hr i.1.root)))
+    (B : (∀ i : CompIn F.G.comps, TorusHk 0 (hr i.val.root)) →ₗ[ℝ]
+      (∀ i : CompIn F.G.comps, TorusHk (I.K (i, 0)) (hr i.val.root)))
     (hB : I.B = B.toFun)
     (hdelay : F.s ≤ F.bufferEnd ∧
       F.bufferEnd ≤ F.s + 2 * ocTauPP D.α D.q D.Λ F.G.level)
@@ -894,8 +896,8 @@ theorem copiedPreparationWitnessJoin (F : Request hr D Dm bw j₀) (H : ℕ)
     (hgate : ∀ w : CompIn F.G.comps → ℝ, (w = fun _ => 1) ∨ w = F.G.marker F.law →
       WeightGate F H I P w tp)
     (hρ : 0 < rhoEnh D F.cr F.G.level)
-    (hJ : JointConstClause (h := fun i : CompIn F.G.comps => hr i.1.root) I.K F.Nout I.Pd I.Pg)
-    (hBconst : ∀ (cv : ∀ v : CompIn F.G.comps, hr v.1.root) (f : F.Data 0),
+    (hJ : JointConstClause (h := fun i : CompIn F.G.comps => hr i.val.root) I.K F.Nout I.Pd I.Pg)
+    (hBconst : ∀ (cv : ∀ v : CompIn F.G.comps, hr v.val.root) (f : F.Data 0),
       (∀ v, (f v).toFunction.jet (valueIndex2 0) =ᵐ[volume.restrict unitCube] fun _ => cv v) →
       ∀ i, (truncateTorusHk (Nat.zero_le _) (I.B f i)).toFunction.jet (valueIndex2 0)
         =ᵐ[volume.restrict unitCube] fun _ => cv i)
@@ -905,7 +907,7 @@ theorem copiedPreparationWitnessJoin (F : Request hr D Dm bw j₀) (H : ℕ)
       IsCoupledWeakSolutionTorus (h := fun v : CompIn F.G.comps × Fin (H + 1) => hr v.1.val.root)
         P.ν P.tS tp P.b P.Dord I.K P.Ac (preparationNeutralInitial H I.K (I.B f))
         (fun _ _ => 0) (fun _ _ => 0) u w ∧
-      R.plainTrace tp f = plainReadout (h := fun i : CompIn F.G.comps => hr i.1.root)
+      R.plainTrace tp f = plainReadout (h := fun i : CompIn F.G.comps => hr i.val.root)
         I.K u tp)
     (hCjoint : ((H : ℝ) + 1) * (P.CP * P.Cbuf) ≤ Cjoint)
     (hCjet : ((H : ℝ) + 1) * (CycleComparison.Reconstruction.jointModelConst P.C P.S H F.Nout
@@ -914,14 +916,14 @@ theorem copiedPreparationWitnessJoin (F : Request hr D Dm bw j₀) (H : ℕ)
       hquiet hquietMargin hgate hρ hJ hBconst hsolve hCjoint hCjet := by
   let M : F.Model :=
     { tp := tp
-      map := preparationCopiedModelMap (h := fun i : CompIn F.G.comps => hr i.1.root)
+      map := preparationCopiedModelMap (h := fun i : CompIn F.G.comps => hr i.val.root)
         I.K F.Nout I.Pd I.Pg B }
   refine ⟨M, rfl, rfl, ?_, hdelay.1, hdelay.2, htp, hquiet, hquietMargin⟩
   apply neutral_chain_model_of_readout F H I P R M Cjoint Cjet hgate hρ hJ hBconst
     ?_ hsolve hCjoint hCjet
   intro f i
   rw [hB]
-  exact preparation_copied_model_apply (h := fun i : CompIn F.G.comps => hr i.1.root)
+  exact preparation_copied_model_apply (h := fun i : CompIn F.G.comps => hr i.val.root)
     I.K F.Nout I.Pd I.Pg B f i
 
 end AVRegularity.Construction.Preservation.CommonPreparation

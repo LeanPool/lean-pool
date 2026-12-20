@@ -541,7 +541,7 @@ theorem covTruncComm_of_stmts (hStream : StreamArrayContStatement) (hCont : Comm
     exact ⟨h1.2.1.of_le (by exact_mod_cast
       (by omega : kc + 4 * A.pT + 2 * A.pT + 1 ≤ A.Khat Kout - 2)), h1.2.2.1⟩
   have hflux := covComm_flux hCont hPrice hDual (ι := CompIn c.Gw.comps)
-    (h := fun v => ScalarH v.1.root) (kc + 4 * A.pT) A.pT
+    (h := fun v => ScalarH v.val.root) (kc + 4 * A.pT) A.pT
     (I := Set.Icc c.tp (c.a + A.T₀)) measurableSet_Icc (c.D.κ (M - 1)) (c.D.termRho cr M)
     (c.Gw.mass c.lawW) hν hρ hπ (streamVel (c.D.Φ (M - 1)))
     (fun t => menuCovPrimitive c.D (A.Mt M sXT sZT c.tp cr) M t)
@@ -789,7 +789,7 @@ open scoped Classical in
 /-- The defect flux of the edges in `p` with the kernel `κ` on the representative `a`. -/
 def filtFlux (G' : GenStage D hr Dm b j₀) (φ₀ : Vec 2 → ℝ) (κ : KernelSpec)
     (p : ∀ v u : CompIn G'.comps, G'.fam.Γ v u → Prop)
-    (a : ∀ j : CompIn G'.comps, ℝ → Vec 2 → hr j.1.root) (i : CompIn G'.comps) (t : ℝ)
+    (a : ∀ j : CompIn G'.comps, ℝ → Vec 2 → hr j.val.root) (i : CompIn G'.comps) (t : ℝ)
     (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => hr i.val.root) :=
   ∑ j, ∑ α, if p i j α then ∑ d : ↥(Finset.Icc 2 Dm),
     G'.physCoeff i j α d.val t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
@@ -875,7 +875,7 @@ def fdConst (G' : GenStage D hr Dm b j₀) (φ₀ : Vec 2 → ℝ) (hφ : Integr
     (hs : Function.support φ₀ ⊆ closedEuclideanUnitBall) (t₀ t₁ ρ : ℝ) (hρ : 0 < ρ) (k : ℕ)
     (hD : 2 ≤ Dm) (L : ℕ) (κ : KernelSpec) (hadm : κ.IsAdmissible 2 L) (hwpos : 0 < κ.width)
     (hwle : κ.width ≤ ρ) (hreg : CoeffReg G' t₀ t₁ ρ k) :
-    FDData (CompIn G'.comps) (fun v => hr v.1.root) G'.fam.Γ where
+    FDData (CompIn G'.comps) (fun v => hr v.val.root) G'.fam.Γ where
   φ₀ := φ₀
   hφ := hφ
   hd := hd
@@ -944,20 +944,20 @@ theorem rootFlux_hasFluxBound [∀ r, Nontrivial (hr r)] (P : ProvParams) (φ₀
     (t₀ t₁ ρ ν : ℝ) (hρ : 0 < ρ) (hwlew : κw.width ≤ ρ) (hwlef : κf.width ≤ ρ) (hν : 0 < ν)
     (ht01 : t₀ ≤ t₁) (k : ℕ) (hD : 2 ≤ Dm) (π : CompIn G'.comps → ℝ) (hπ : ∀ i, 0 < π i)
     (hreg : CoeffReg G' t₀ t₁ ρ k) (θw θf : ℝ) (hθw : 0 ≤ θw) (hθf : 0 ≤ θf)
-    (hSw : SchurBound θw (kernelSchurMatrix (G := fun _ j _ => hr j.1.root) ν ρ π k Dm t₀ t₁
-      (fun _ => 1) (fun _ _ _ => κw.width) (fun _ j _ => ContinuousLinearMap.id ℝ (hr j.1.root))
+    (hSw : SchurBound θw (kernelSchurMatrix (G := fun _ j _ => hr j.val.root) ν ρ π k Dm t₀ t₁
+      (fun _ => 1) (fun _ _ _ => κw.width) (fun _ j _ => ContinuousLinearMap.id ℝ (hr j.val.root))
       (filtCoeff G' (fun v u γ => u.1 ∈ G.comps ∧ IsSeedKernel P G' v u γ))))
-    (hSf : SchurBound θf (kernelSchurMatrix (G := fun _ j _ => hr j.1.root) ν ρ π k Dm t₀ t₁
-      (fun _ => 1) (fun _ _ _ => κf.width) (fun _ j _ => ContinuousLinearMap.id ℝ (hr j.1.root))
+    (hSf : SchurBound θf (kernelSchurMatrix (G := fun _ j _ => hr j.val.root) ν ρ π k Dm t₀ t₁
+      (fun _ => 1) (fun _ _ _ => κf.width) (fun _ j _ => ContinuousLinearMap.id ℝ (hr j.val.root))
       (filtCoeff G' (fun v u γ => u.1 ∈ G.comps ∧ ¬ IsSeedKernel P G' v u γ))))
     {K : ℕ} (hKw : k + (Dm - 2) + Lw ≤ K) (hKf : k + (Dm - 2) + Lf ≤ K)
-    (V : ∀ j : CompIn G'.comps, ℝ → TorusHk (K + 1) (hr j.1.root))
+    (V : ∀ j : CompIn G'.comps, ℝ → TorusHk (K + 1) (hr j.val.root))
     (hcl : ∀ j, ∀ t ∈ Set.Icc t₀ t₁, IsClassicalRep (V j t) (extAZ G G' aZ j t) (K + 1))
     (hmeas : ∀ j, AEStronglyMeasurable (V j) (volume.restrict (Set.Icc t₀ t₁)))
-    (hint : Integrable (fun t => massGradNormSq (E := fun j : CompIn G'.comps => hr j.1.root)
+    (hint : Integrable (fun t => massGradNormSq (E := fun j : CompIn G'.comps => hr j.val.root)
       (K := fun _ => K) ρ π (fun j => (V j t).val)) (volume.restrict (Set.Icc t₀ t₁)))
     {E : ℝ} (hE : Real.sqrt (ν * ∫ s in Set.Icc t₀ t₁,
-      massGradNormSq (E := fun j : CompIn G'.comps => hr j.1.root) (K := fun _ => K) ρ π
+      massGradNormSq (E := fun j : CompIn G'.comps => hr j.val.root) (K := fun _ => K) ρ π
         (fun j => (V j s).val)) ≤ E) :
     HasFluxBound k (Set.Icc t₀ t₁) ν ρ π
       (fun v t x => rootFluxDefect P (fun _ => κw) (fun _ => κf) φ₀ G G' aZ v t x)

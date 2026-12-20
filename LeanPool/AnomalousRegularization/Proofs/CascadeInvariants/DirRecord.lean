@@ -94,15 +94,15 @@ def oldExt (hcert : G.OldCert 𝒮o μo Lo Co) (x : OldIdx G) :
     ((Classical.choose_spec (hcert x.v x.u x.γ)).2.2 x.d x.α x.c)) x.p
 
 theorem oldFunExt_spec (hcert : G.OldCert 𝒮o μo Lo Co) (x : OldIdx G) :
-    IsGeneratedCtxFrom D b j₀ 𝒮o G.level x.p.1 (oldFun hcert x) ∧
-      IsHolExtension D b j₀ G.level x.p.1 (oldFun hcert x) (oldExt hcert x) :=
+    IsGeneratedCtxFrom D b j₀ 𝒮o G.level x.p.val (oldFun hcert x) ∧
+      IsHolExtension D b j₀ G.level x.p.val (oldFun hcert x) (oldExt hcert x) :=
   ⟨((Classical.choose_spec (Classical.choose_spec
       ((Classical.choose_spec (hcert x.v x.u x.γ)).2.2 x.d x.α x.c))).1 x.p).1,
     ((Classical.choose_spec (Classical.choose_spec
       ((Classical.choose_spec (hcert x.v x.u x.γ)).2.2 x.d x.α x.c))).1 x.p).2.1⟩
 
 /-- The generated expression of an old coefficient. -/
-def oldExpr (hcert : G.OldCert 𝒮o μo Lo Co) (x : OldIdx G) : Gen .ctx G.level x.p.1 :=
+def oldExpr (hcert : G.OldCert 𝒮o μo Lo Co) (x : OldIdx G) : Gen .ctx G.level x.p.val :=
   Classical.choose (oldFunExt_spec hcert x).1
 
 theorem oldExpr_spec (hcert : G.OldCert 𝒮o μo Lo Co) (x : OldIdx G) :
@@ -111,11 +111,11 @@ theorem oldExpr_spec (hcert : G.OldCert 𝒮o μo Lo Co) (x : OldIdx G) :
   Classical.choose_spec (oldFunExt_spec hcert x).1
 
 theorem oldExt_spec (hcert : G.OldCert 𝒮o μo Lo Co) (x : OldIdx G) :
-    IsHolExtension D b j₀ G.level x.p.1 (oldFun hcert x) (oldExt hcert x) :=
+    IsHolExtension D b j₀ G.level x.p.val (oldFun hcert x) (oldExt hcert x) :=
   (oldFunExt_spec hcert x).2
 
 /-- The wrapped expression of an old coefficient. -/
-def oldWrap (hcert : G.OldCert 𝒮o μo Lo Co) (x : OldIdx G) : Gen .ctx G.level x.p.1 :=
+def oldWrap (hcert : G.OldCert 𝒮o μo Lo Co) (x : OldIdx G) : Gen .ctx G.level x.p.val :=
   wrapE (oldCode G x) (oldExpr hcert x)
 
 open scoped Classical in
@@ -123,9 +123,9 @@ open scoped Classical in
 def oldLeaf (hcert : G.OldCert 𝒮o μo Lo Co) :
     ∀ {s : GenSort} {i : ℕ} {p : ℤ}, Gen s i p → Option (ℝ → ℤ → ℝ≥0∞) :=
   fun {s i p} e =>
-    if h : ∃ x : OldIdx G, (⟨.ctx, G.level, x.p.1, oldWrap hcert x⟩ :
+    if h : ∃ x : OldIdx G, (⟨.ctx, G.level, x.p.val, oldWrap hcert x⟩ :
         Σ (s : GenSort) (i : ℕ) (p : ℤ), Gen s i p) = ⟨s, i, p, e⟩ then
-      some fun mres h' => ctxModeSup D b j₀ G.level (Classical.choose h).p.1
+      some fun mres h' => ctxModeSup D b j₀ G.level (Classical.choose h).p.val
         (oldExt hcert (Classical.choose h)) mres h'
     else none
 
@@ -138,8 +138,8 @@ theorem codeOf_wrapE (n : ℕ) {i : ℕ} {p : ℤ} (e : Gen .ctx i p) : codeOf (
 
 /-- Distinct old coefficients have distinct wrapped expressions. -/
 theorem oldWrap_inj (hcert : G.OldCert 𝒮o μo Lo Co) {x y : OldIdx G}
-    (h : (⟨.ctx, G.level, x.p.1, oldWrap hcert x⟩ : Σ (s : GenSort) (i : ℕ) (p : ℤ), Gen s i p) =
-      ⟨.ctx, G.level, y.p.1, oldWrap hcert y⟩) : x = y := by
+    (h : (⟨.ctx, G.level, x.p.val, oldWrap hcert x⟩ : Σ (s : GenSort) (i : ℕ) (p : ℤ), Gen s i p) =
+      ⟨.ctx, G.level, y.p.val, oldWrap hcert y⟩) : x = y := by
   apply oldCode_injective G
   have hc := congrArg (fun σ : Σ (s : GenSort) (i : ℕ) (p : ℤ), Gen s i p => codeOf σ.2.2.2) h
   simp only [oldWrap, codeOf_wrapE] at hc
@@ -148,10 +148,10 @@ theorem oldWrap_inj (hcert : G.OldCert 𝒮o μo Lo Co) {x y : OldIdx G}
 /-- **The leaf of an old coefficient carries its own certified profile.** -/
 theorem oldLeaf_oldWrap (hcert : G.OldCert 𝒮o μo Lo Co) (x : OldIdx G) :
     oldLeaf hcert (oldWrap hcert x) =
-      some fun mres h' => ctxModeSup D b j₀ G.level x.p.1 (oldExt hcert x) mres h' := by
+      some fun mres h' => ctxModeSup D b j₀ G.level x.p.val (oldExt hcert x) mres h' := by
   classical
-  have h : ∃ y : OldIdx G, (⟨.ctx, G.level, y.p.1, oldWrap hcert y⟩ :
-      Σ (s : GenSort) (i : ℕ) (p : ℤ), Gen s i p) = ⟨.ctx, G.level, x.p.1, oldWrap hcert x⟩ :=
+  have h : ∃ y : OldIdx G, (⟨.ctx, G.level, y.p.val, oldWrap hcert y⟩ :
+      Σ (s : GenSort) (i : ℕ) (p : ℤ), Gen s i p) = ⟨.ctx, G.level, x.p.val, oldWrap hcert x⟩ :=
     ⟨x, rfl⟩
   have hy : Classical.choose h = x := oldWrap_inj hcert (Classical.choose_spec h)
   simp only [oldLeaf, h, ↓reduceDIte]
@@ -246,18 +246,19 @@ theorem genMode_le_exp_mul_genNorm (ha₀ : 0 ≤ a₀) {s : GenSort} {i : ℕ} 
 
 /-- **The ledger sum of a slot-indexed family of expressions** (time suprema over the output
 windows inside each mode). -/
-theorem ledgerSum_le (ha₀ : 0 ≤ a₀) {i : ℕ} (e : (p : OddSlot) → Gen .ctx i p.1) {a : ℝ}
+theorem ledgerSum_le (ha₀ : 0 ≤ a₀) {i : ℕ} (e : (p : OddSlot) → Gen .ctx i p.val) {a : ℝ}
     (ha : 0 ≤ a) (c : ℝ) (L : ℕ) (mres : ℝ) (M : ℝ≥0∞)
-    (hM : ∀ p, ∀ t ∈ ocPulseWindow D.α D.q D.Λ i p.1, genNorm D κc Δ a₀ leaf (e p) a mres 0 t ≤ M) :
+    (hM : ∀ p, ∀ t ∈ ocPulseWindow D.α D.q D.Λ i p.val,
+      genNorm D κc Δ a₀ leaf (e p) a mres 0 t ≤ M) :
     ∑' h : ℤ, ENNReal.ofReal (Real.exp (c * |(h : ℝ)|) * (1 + |(h : ℝ)|) ^ L) *
-        ⨆ p : OddSlot, ⨆ t ∈ ocPulseWindow D.α D.q D.Λ i p.1, genMode D κc Δ leaf (e p) mres h t ≤
+        ⨆ p : OddSlot, ⨆ t ∈ ocPulseWindow D.α D.q D.Λ i p.val, genMode D κc Δ leaf (e p) mres h t ≤
       wsum c L (expProfile 1 a) * M := by
   unfold wsum
   rw [← ENNReal.tsum_mul_right]
   refine tsum_le_tsum fun h => ?_
   rw [mul_assoc]
   refine mul_le_mul_right ?_ _
-  have hp : ∀ p, ∀ t ∈ ocPulseWindow D.α D.q D.Λ i p.1, genMode D κc Δ leaf (e p) mres h t ≤
+  have hp : ∀ p, ∀ t ∈ ocPulseWindow D.α D.q D.Λ i p.val, genMode D κc Δ leaf (e p) mres h t ≤
       ENNReal.ofReal (Real.exp (-(a * |(h : ℝ)|))) * M := fun p t ht =>
     (genMode_le_exp_mul_genNorm D κc Δ a₀ leaf ha₀ (e p) ha mres h t).trans
       (mul_le_mul_right (hM p t ht) _)
@@ -1004,9 +1005,9 @@ theorem famURep_directExpr (hζ : IsFastProfile D.ζ) (G : GenStage D hr Dm b j�
     intro σ
     obtain ⟨hs, hf, f, hden, hfl⟩ := hold (I ∘ σ) κ
     refine UEnv.famURep_meanRestrict hs hf hden fun l hl => ?_
-    have hz : ∀ z, G.fam.flux p l.1 v u γ d (I ∘ σ) l.2 0 z κ = f l.2 l.1.1 z := fun z => by
+    have hz : ∀ z, G.fam.flux p l.1 v u γ d (I ∘ σ) l.2 0 z κ = f l.2 l.1.val z := fun z => by
       rw [hfl l.1 l.2 hl 0 z]
-      simp only [smul_zero, recenter_zero D hζ, l.1.2, ↓reduceIte]
+      simp only [smul_zero, recenter_zero D hζ, l.1.property, ↓reduceIte]
     simp only [hz]
     rfl
   have hsum := FamURep.genSumFinset (V := V) (Finset.univ : Finset (Equiv.Perm (Fin (d - 1))))

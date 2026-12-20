@@ -694,7 +694,7 @@ theorem blockEdge_aligned_taylor (Ks : ℕ) (F : ChartedFamily ι h D P Ctx)
   · simp only [ite_eq_left hord, blockLetterCoefficient, ite_eq_left hl, hfast, hslow]
   · have hf : F.flux p c v u γ (r + 1) I = 0 := F.flux_zero p c v u γ (r + 1) I (by omega)
     simp only [ite_eq_right hord, Pi.zero_apply, blockLetterCoefficient, ite_eq_left hl, hf]
-    simp only [taylorSlow, Pi.zero_apply, iteratedFDeriv_fun_zero, zero_apply, mul_zero,
+    simp only [taylorSlow, iteratedFDeriv_fun_zero, zero_apply, mul_zero,
       Finset.sum_const_zero]
 
 /-- The natural Taylor and remainder arrays sum to the complete pulled-back array. -/

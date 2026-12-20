@@ -1062,7 +1062,7 @@ theorem paramsC_mem_inner_carrier {D : OCData} (hΛ : 1 ≤ D.Λ) {b : ℝ} (hb 
   refine ⟨?_, (fun k => ⟨?_, ?_⟩), ?_⟩
   · simp only [RealChain.paramsC, Complex.ofReal_im, abs_zero, Finset.sum_const_zero]
     exact mul_pos (by positivity) hε
-  · simpa [RealChain.paramsC, RealChain.data] using h.2.2.2.2.2.2 k.1 k.2
+  · simpa [RealChain.paramsC, RealChain.data] using h.2.2.2.2.2.2 k.val k.isLt
   · simp only [RealChain.paramsC, Complex.ofReal_im, abs_zero]
     positivity
   · simp only [RealChain.paramsC, Complex.ofReal_im, abs_zero]

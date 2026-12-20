@@ -74,11 +74,11 @@ theorem weakStoredTotal_passage_linear (P : ProvParams) (Mn : WeakMenu) (J Din H
       (Fintype.card (CompIn G.comps) : ℝ) * Fintype.card (WeakStoredWords Mn.N Mn.R) *
         (Mn.N + 2) * weakStoredEddyWeight D Mn.N J Mn.η0 G.level := by
   have hnonneg := weakStoredTotal_nonneg G Mn.N J Mn.η0
-  have hpow (h : Fin H) : weakStoredTotal G Mn.N J Mn.η0 ^ (h.1 + 1) ≤
+  have hpow (h : Fin H) : weakStoredTotal G Mn.N J Mn.η0 ^ (h.val + 1) ≤
       weakStoredTotal G Mn.N J Mn.η0 := by
     rw [pow_succ]
     exact mul_le_of_le_one_left hnonneg (pow_le_one₀ hnonneg hsmall)
-  have hh : (∑ h : Fin H, weakStoredTotal G Mn.N J Mn.η0 ^ (h.1 + 1)) ≤
+  have hh : (∑ h : Fin H, weakStoredTotal G Mn.N J Mn.η0 ^ (h.val + 1)) ≤
       ∑ _h : Fin H, weakStoredTotal G Mn.N J Mn.η0 := Finset.sum_le_sum (fun h _ => hpow h)
   simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at hh
   refine (weakStoredTotal_passage_le P Mn J Din H rW G G' hp ht ht' hN hJ heps hpath).trans ?_

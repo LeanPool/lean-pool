@@ -70,7 +70,8 @@ def edgeFluxOf {D : ℕ} (K : ι → ℕ)
     (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
       orderedDerivative word (fun y => U y i') x)
 
-omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
+omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)]
+  [∀ (i : ι), FiniteDimensional ℝ (h i)] in
 private theorem periodicHk_edgeFlux_ae {D : ℕ} (K : ι → ℕ)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
       (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h i)))
@@ -367,7 +368,7 @@ theorem measurable_cellInner_tval_of_jointlyMeas {E : Type*} [NormedAddCommGroup
     Measurable fun s : Set.Icc t₀ t₁ => cellInner (tval (X s)) (A s) := by
   have : Fact ((2 : ℝ≥0∞) ≠ ⊤) := ⟨by simp⟩
   have hL : ∀ s : Set.Icc t₀ t₁, MemLp (A s) 2 (volume.restrict AVenhance.unitCube) :=
-    fun s => memLp_two_cell_of_continuous (hc s s.2)
+    fun s => memLp_two_cell_of_continuous (hc s s.property)
   -- the value classes are continuous in time
   have hu : StronglyMeasurable fun s : Set.Icc t₀ t₁ => tvalL2 (X s) :=
     (continuous_tvalL2.comp hX.domRestrict).stronglyMeasurable
@@ -440,7 +441,7 @@ theorem measurable_cellInner_familyValueSum {ι : Type*}
   refine measurable_of_pointwise_eq (measurable_cellInner_tval_of_jointlyMeas
     (X := fun t => respSum k J H L U S v t) (respSum_continuousOn hU hS v) hA.1
     fun s hs => hA.continuous hs) fun s => ?_
-  exact (cellInner_respSum U S hS v s (hA.continuous s.2)).symm
+  exact (cellInner_respSum U S hS v s (hA.continuous s.property)).symm
 
 /-! ### Joint measurability of the test fields of the retained flux -/
 
@@ -667,7 +668,7 @@ theorem coarseFc_pairing_measurable {ι : Type*} [Fintype ι] [DecidableEq ι] {
   -- the witness identity on the window
   have hsub : Measurable fun s : Set.Icc t₀ t₁ => ∑ v, cellInner
       (fun x => (Fc v s).toFunction.jet (valueIndex2 k) x) (ψ v) := by
-    refine measurable_of_pointwise_eq ?_ fun s => hWit.2 s s.2 ψ hψ hp
+    refine measurable_of_pointwise_eq ?_ fun s => hWit.2 s s.property ψ hψ hp
     exact (((Finset.measurable_sum Finset.univ fun v _ => T1 v).sub
       (Finset.measurable_sum Finset.univ fun u _ => T2 u)).add
       ((Finset.measurable_sum Finset.univ fun v _ => T3 v).sub

@@ -112,12 +112,12 @@ open scoped BigOperators
 
 theorem oddCutoff_finsum_between (k : ℤ) (hk : Odd k) (x : ℝ)
     (hl : (k : ℝ) ≤ x) (hr : x ≤ (k : ℝ) + 2) :
-    ∑ᶠ j : OddSlot, Real.smoothTransition (5 / 2 - 2 * |x - j.1|) = 1 := by
+    ∑ᶠ j : OddSlot, Real.smoothTransition (5 / 2 - 2 * |x - j.val|) = 1 := by
   classical
   have hk' : Odd (k + 2) := by obtain ⟨n, hn⟩ := hk; exact ⟨n + 1, by omega⟩
   let p : OddSlot := ⟨k, hk⟩
   let q : OddSlot := ⟨k + 2, hk'⟩
-  let f : OddSlot → ℝ := fun j => Real.smoothTransition (5 / 2 - 2 * |x - j.1|)
+  let f : OddSlot → ℝ := fun j => Real.smoothTransition (5 / 2 - 2 * |x - j.val|)
   have hpq : p ≠ q := by intro h; have := congrArg Subtype.val h; dsimp [p, q] at this; omega
   have hs : Function.support f ⊆ (↑({p, q} : Finset OddSlot) : Set OddSlot) := by
     intro j hj
@@ -127,7 +127,7 @@ theorem oddCutoff_finsum_between (k : ℤ) (hk : Odd k) (x : ℝ)
     · simp only [hjq, Finset.mem_coe, Finset.mem_insert, Finset.mem_singleton, or_true]
     exfalso
     apply hj
-    exact oddCutoff_off_pair k j.1 hk j.2 (fun h => hjp (Subtype.ext h))
+    exact oddCutoff_off_pair k j.val hk j.property (fun h => hjp (Subtype.ext h))
       (fun h => hjq (Subtype.ext h)) x hl hr
   rw [finsum_eq_sum_of_support_subset f hs, Finset.sum_pair hpq]
   exact oddCutoff_pair_sum k x hl hr

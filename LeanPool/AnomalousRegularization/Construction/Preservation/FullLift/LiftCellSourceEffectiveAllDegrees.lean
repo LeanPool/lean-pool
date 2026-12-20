@@ -459,7 +459,7 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*} [∀ i, NormedAddCommGroup
 
 omit [∀ (i : ι), FiniteDimensional ℝ (h i)] in
 theorem sourceCoeff_above_effective_degree_general (K : ℕ) (hK : 1 ≤ K) (hKD : K ≤ D)
-    (edge : ConstituentEdges D h) (hz : ∀ v u d, K < d.1 → edge v u d = [])
+    (edge : ConstituentEdges D h) (hz : ∀ v u d, K < d.val → edge v u d = [])
     (η t : ℝ) (Φ : Vec 2 → Vec 2 → ∀ i, h i) (hΦ : GoodField K Φ)
     (hΓ : ∀ v u d, ∀ γ ∈ edge v u d, ∀ I,
       GoodField 1 (fun X z => γ.coeff I t X z)) (j : ℕ) (hj : K < j) :
@@ -468,13 +468,14 @@ theorem sourceCoeff_above_effective_degree_general (K : ℕ) (hK : 1 ≤ K) (hKD
   rw [sourceCoeff_eq_sourceCoefficientArray
     (EntryWeakProofs.restrictConstituentEdges K hKD edge) hK η t Φ hΦ
     (fun v u d γ hγ I => hΓ v u
-      ⟨d.1, Finset.mem_Icc.mpr ⟨(Finset.mem_Icc.mp d.2).1, (Finset.mem_Icc.mp d.2).2.trans hKD⟩⟩ γ
+      ⟨d.val, Finset.mem_Icc.mpr
+        ⟨(Finset.mem_Icc.mp d.property).1, (Finset.mem_Icc.mp d.property).2.trans hKD⟩⟩ γ
         hγ I) j]
   exact sourceCoefficientArray_above_degree _ hK η t Φ j hj
 
 omit [∀ (i : ι), FiniteDimensional ℝ (h i)] in
 theorem sum_sourceCoeff_restrict_all_degrees (K : ℕ) (hK : 1 ≤ K) (hKD : K ≤ D)
-    (edge : ConstituentEdges D h) (hz : ∀ v u d, K < d.1 → edge v u d = [])
+    (edge : ConstituentEdges D h) (hz : ∀ v u d, K < d.val → edge v u d = [])
     (η t : ℝ) (n : ℕ) (Φ : ℕ → Vec 2 → Vec 2 → ∀ i, h i)
     (hΦ : ∀ j ∈ Finset.range (min D n + 1), GoodField K (Φ j))
     (hΓ : ∀ v u d, ∀ γ ∈ edge v u d, ∀ I,
@@ -509,7 +510,7 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)]
 
 omit [∀ (r : ℕ), BorelSpace (hr r)] [(r : ℕ) → MeasurableSpace (hr r)] in
 theorem initial_energy_from_weighted_norm {S : Finset Comp} {K : ℕ}
-    (ρ : ℝ) (π w : CompIn S → ℝ) (f : ∀ v : CompIn S, TorusHk K (hr v.1.root))
+    (ρ : ℝ) (π w : CompIn S → ℝ) (f : ∀ v : CompIn S, TorusHk K (hr v.val.root))
     (A : ℝ) (hbound : weightedNorm ρ π w f ≤ A) :
     ENNReal.ofReal (Real.sqrt (2 * massNormSq ρ (fun v => π v / w v ^ 2) (fun v => (f v).val))) ≤
       ENNReal.ofReal (Real.sqrt 2 * A) := by
@@ -534,7 +535,7 @@ omit [∀ (r : ℕ), BorelSpace (hr r)] [(r : ℕ) → MeasurableSpace (hr r)] i
 theorem weightedNorm_mono {S : Finset Comp} {K : ℕ}
     (ρ : ℝ) (π w z : CompIn S → ℝ) (hπ : ∀ v, 0 < π v)
     (hw : ∀ v, 0 ≤ w v) (hmono : ∀ v, w v ≤ z v)
-    (f : ∀ v : CompIn S, TorusHk K (hr v.1.root)) :
+    (f : ∀ v : CompIn S, TorusHk K (hr v.val.root)) :
     weightedNorm ρ π w f ≤ weightedNorm ρ π z f := by
   unfold weightedNorm massNormSq
   apply Real.sqrt_le_sqrt
@@ -667,7 +668,7 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*} [∀ i, NormedAddCommGroup
 
 omit [∀ (i : ι), FiniteDimensional ℝ (h i)] in
 theorem liftA_restrict_all_degrees (K : ℕ) (hK : 1 ≤ K) (hKD : K ≤ D)
-    (Q : LiftOperatorData ι h D) (hz : ∀ v u d, K < d.1 → Q.edge v u d = [])
+    (Q : LiftOperatorData ι h D) (hz : ∀ v u d, K < d.val → Q.edge v u d = [])
     (Cc : ℕ → ℕ → LiftCoeff ι h) (a : ℝ → Vec 2 → ∀ i, h i) (hh n : ℕ) (t : ℝ)
     (hΦ : ∀ j ∈ Finset.range (min D n + 1),
       GoodField K (liftApply (n - j) (Cc (hh - 1) (n - j)) a t))
@@ -693,7 +694,7 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*} [∀ i, NormedAddCommGroup
 
 omit [∀ (i : ι), FiniteDimensional ℝ (h i)] in
 theorem liftCellSource_restrict_all_degrees (K : ℕ) (hK : 1 ≤ K) (hKD : K ≤ D)
-    (Q : LiftOperatorData ι h D) (hz : ∀ v u d, K < d.1 → Q.edge v u d = [])
+    (Q : LiftOperatorData ι h D) (hz : ∀ v u d, K < d.val → Q.edge v u d = [])
     (Cc : ℕ → ℕ → LiftCoeff ι h) (a : ℝ → Vec 2 → ∀ i, h i) (hh n : ℕ) (t : ℝ)
     (hΦ : ∀ p ≤ hh, ∀ m ≤ n, ∀ j ∈ Finset.range (min D m + 1),
       GoodField K (liftApply (m - j) (Cc (p - 1) (m - j)) a t))

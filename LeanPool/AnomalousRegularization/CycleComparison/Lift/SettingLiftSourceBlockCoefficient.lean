@@ -332,7 +332,7 @@ theorem sourceBlockCoefficient_dual_measurable_of_presentation
     funext t
     rw [calibratedLiftSourceEntry_eq_of_block_action Q Cc hh n m hm α lam hlam
       u v ξ (Set.projIcc a b hab t) X z
-      (hblock ξ _ (Set.projIcc a b hab t).2 X z)]
+      (hblock ξ _ (Set.projIcc a b hab t).property X z)]
   rw [he]
   exact calibratedLiftSourceEntry_dual_measurable data m α u v ξ μ X z
 

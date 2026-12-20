@@ -134,9 +134,9 @@ def EvolutionTraceStatement {X : Type*} [AddCommGroup X] [Module ℝ X]
   ∀ w : CompIn F.G.comps → ℝ, (w = fun _ => 1) ∨ w = F.G.marker F.law →
     ∀ f : F.Data 0,
       F.inputNorm w (R.trace M.tp (R.full f)) ≤ F.inputNorm w f ∧
-      ∀ (U : ∀ v : CompIn F.G.comps, ℝ → TorusHk 0 (hr v.1.root))
-        (W : ∀ v : CompIn F.G.comps, ℝ → TorusHk 1 (hr v.1.root))
-        (Y : ∀ v u (_ : F.G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (hr u.1.root)),
+      ∀ (U : ∀ v : CompIn F.G.comps, ℝ → TorusHk 0 (hr v.val.root))
+        (W : ∀ v : CompIn F.G.comps, ℝ → TorusHk 1 (hr v.val.root))
+        (Y : ∀ v u (_ : F.G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (hr u.val.root)),
         F.G.IsRegSolution F.P F.seedK F.freshK F.φ₀ F.hφ₀ (D.κ F.G.level)
           (streamVel (D.Φ F.G.level)) 0 F.s F.tf f (fun _ _ => 0) (fun _ _ => 0) U W Y →
         R.trace M.tp (R.full f) = fun v => U v M.tp
@@ -195,7 +195,7 @@ def PlainSourceDefectStatement {X : Type*} [AddCommGroup X] [Module ℝ X]
 Its one map fixes constants, approximates the plain chain, and has enhanced jets. -/
 def NeutralChainModelStatement {X : Type*} [AddCommGroup X] [Module ℝ X]
     (R : F.InsertionRoute X) (M : F.Model) (Cjoint Cjet : ℝ) : Prop :=
-  (∀ (cv : ∀ v : CompIn F.G.comps, hr v.1.root) (f : F.Data 0),
+  (∀ (cv : ∀ v : CompIn F.G.comps, hr v.val.root) (f : F.Data 0),
     (∀ v, (f v).toFunction.jet (valueIndex2 0) =ᵐ[volume.restrict unitCube] fun _ => cv v) →
     ∀ v, (M.map f v).toFunction.jet (valueIndex2 F.Nout)
       =ᵐ[volume.restrict unitCube] fun _ => cv v) ∧
@@ -394,7 +394,7 @@ theorem nativePreparationGeometry : NativePreparationGeometryStatement := by
   have hcover (t : ℝ) : ∃ p, t ∈ (G.fam.piece p).output := by
     by_contra hnone
     push Not at hnone
-    have hzero (p : OddSlot) : ocCutoff D.α D.q D.Λ G.level p.1 t = 0 := by
+    have hzero (p : OddSlot) : ocCutoff D.α D.q D.Λ G.level p.val t = 0 := by
       rw [← hnat.2.1 p t]
       exact G.fam.weight_zero p t (hnone p)
     obtain ⟨p, hp, _, hpair⟩ := Providers.CascadeInvariants.ocCutoff_active_pair
@@ -408,10 +408,10 @@ theorem nativePreparationGeometry : NativePreparationGeometryStatement := by
     (fun t _ => Set.mem_iUnion.2 (hcover t)), ?_, ?_, G.actualAtlas T, ?_, ?_,
     G.actualAtlas_isQuiet hquiet⟩
   · intro p
-    have hw : G.actualFamily.weight p = ocCutoff D.α D.q D.Λ G.level p.1 :=
+    have hw : G.actualFamily.weight p = ocCutoff D.α D.q D.Λ G.level p.val :=
       funext (hnat.2.1 p)
     rw [hw]
-    exact (CycleReference.ocCutoff_contDiff hΛ p.1).continuous.measurable
+    exact (CycleReference.ocCutoff_contDiff hΛ p.val).continuous.measurable
   · apply G.isTransverseOnPulses_actualFamily
     intro p pc ctx v u γ d I t ht
     exact htrans p pc ctx v u γ d I t ⟨⟨ht.1.1, hsub ht.1.2⟩, ht.2⟩

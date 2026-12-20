@@ -95,7 +95,8 @@ theorem smooth_classical_gradient_window_exists {K : ℕ} (a b : ℝ)
   classical
   have hex : ∀ t : Set.Icc a b, ∃ Ww : TorusHk (K + 1) E,
       IsClassicalRep Ww (f t) (K + 1) ∧ truncateTorusHk (Nat.le_succ K) Ww = W t :=
-    fun t => smooth_classical_gradient_carrier_exists (W t) (f t) (hW t t.2) (hf t t.2)
+    fun t => smooth_classical_gradient_carrier_exists (W t) (f t)
+      (hW t t.property) (hf t t.property)
   choose V hV using hex
   refine ⟨fun t => if ht : t ∈ Set.Icc a b then V ⟨t, ht⟩ else 0, ?_⟩
   intro t ht
@@ -146,7 +147,7 @@ theorem native_reg_solution_forced_at_order (P : ProvParams) (seedK freshK : ℕ
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (G : GenStage D hr Dm bw j₀)
     {a b ρ ν : ℝ} {k : ℕ}
     (R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G.comps => hr v.val.root)
-      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.1.root) a b ρ ν k Dm)
+      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.val.root) a b ρ ν k Dm)
     (hB : R.B = (fun (v u : CompIn G.comps) (γ : G.fam.Γ v u)
       (d : ↥(Finset.Icc 2 Dm)) => G.physCoeff v u γ d.val))
     (hC : R.C = (fun (v u : CompIn G.comps) (_ : G.fam.Γ v u) =>
@@ -188,8 +189,8 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 theorem native_reg_solution_unique (P : ProvParams) (seedK freshK : ℕ → KernelSpec)
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (G : GenStage D hr Dm bw j₀)
     {a b ρ ν : ℝ} {k : ℕ}
-    (R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G.comps => hr v.1.root)
-      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.1.root) a b ρ ν k Dm)
+    (R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G.comps => hr v.val.root)
+      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.val.root) a b ρ ν k Dm)
     (hB : R.B = (fun (v u : CompIn G.comps) (γ : G.fam.Γ v u)
       (d : ↥(Finset.Icc 2 Dm)) => G.physCoeff v u γ d.val))
     (hC : R.C = (fun (v u : CompIn G.comps) (_ : G.fam.Γ v u) =>
@@ -201,9 +202,9 @@ theorem native_reg_solution_unique (P : ProvParams) (seedK freshK : ℕ → Kern
     (hjets : ∀ t ∈ Set.Icc a b, ∀ l, 1 ≤ l → l ≤ k → ∀ x,
       ‖coefficientDerivativeArray (driftCoefficient (streamVel φ t)) l x‖ ≤
         α * B ^ l * (l.factorial : ℝ) * lam ^ ((1 : ℤ) - l))
-    (f : ∀ v : CompIn G.comps, TorusHk k (hr v.1.root))
-    (U U' : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.1.root))
-    (W W' : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.1.root))
+    (f : ∀ v : CompIn G.comps, TorusHk k (hr v.val.root))
+    (U U' : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.val.root))
+    (W W' : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.val.root))
     (Y Y' : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root))
     (hsol : G.IsRegSolution P seedK freshK φ₀ hφ₀ ν (streamVel φ) k a b f
       (fun _ _ => 0) (fun _ _ => 0) U W Y)
@@ -245,8 +246,8 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 theorem native_reg_solution_unique_from_zero (P : ProvParams) (seedK freshK : ℕ → KernelSpec)
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (G : GenStage D hr Dm bw j₀)
     {a b ρ ν : ℝ} {k : ℕ}
-    (R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G.comps => hr v.1.root)
-      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.1.root) a b ρ ν 0 Dm)
+    (R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G.comps => hr v.val.root)
+      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.val.root) a b ρ ν 0 Dm)
     (hB : R.B = (fun (v u : CompIn G.comps) (γ : G.fam.Γ v u)
       (d : ↥(Finset.Icc 2 Dm)) => G.physCoeff v u γ d.val))
     (hC : R.C = (fun (v u : CompIn G.comps) (_ : G.fam.Γ v u) =>
@@ -255,9 +256,9 @@ theorem native_reg_solution_unique_from_zero (P : ProvParams) (seedK freshK : �
     {φ : ℝ → Vec 2 → ℝ} (hφ : IsAdmissibleStream φ)
     (α B lam : ℝ) (hα : 0 ≤ α) (hBdrift : 1 ≤ B) (hlam : 0 < lam)
     (hsmall : B * ρ / lam ≤ 1 / 2) (hstrain : α * B * ρ ^ 2 ≤ ν / 8)
-    (f : ∀ v : CompIn G.comps, TorusHk k (hr v.1.root))
-    (U U' : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.1.root))
-    (W W' : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.1.root))
+    (f : ∀ v : CompIn G.comps, TorusHk k (hr v.val.root))
+    (U U' : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.val.root))
+    (W W' : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.val.root))
     (Y Y' : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root))
     (hsol : G.IsRegSolution P seedK freshK φ₀ hφ₀ ν (streamVel φ) k a b f
       (fun _ _ => 0) (fun _ _ => 0) U W Y)
@@ -281,7 +282,7 @@ theorem native_reg_solution_unique_from_zero (P : ProvParams) (seedK freshK : �
     ht ht'
   intro v t htime
   apply TorusHk.ext_value
-  exact congrArg (fun z : TorusHk 0 (hr v.1.root) => z.val (valueIndex2 0)) (heq v t htime)
+  exact congrArg (fun z : TorusHk 0 (hr v.val.root) => z.val (valueIndex2 0)) (heq v t htime)
 
 end AVRegularity.Construction.Preservation.FullLift
 end
@@ -302,8 +303,8 @@ theorem native_reg_solution_eq_higher_truncate_from_zero (P : ProvParams) (seedK
   KernelSpec)
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (G : GenStage D hr Dm bw j₀)
     {a b ρ ν : ℝ} {k : ℕ}
-    (R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G.comps => hr v.1.root)
-      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.1.root) a b ρ ν 0 Dm)
+    (R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G.comps => hr v.val.root)
+      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.val.root) a b ρ ν 0 Dm)
     (hB : R.B = (fun (v u : CompIn G.comps) (γ : G.fam.Γ v u)
       (d : ↥(Finset.Icc 2 Dm)) => G.physCoeff v u γ d.val))
     (hC : R.C = (fun (v u : CompIn G.comps) (_ : G.fam.Γ v u) =>
@@ -312,16 +313,16 @@ theorem native_reg_solution_eq_higher_truncate_from_zero (P : ProvParams) (seedK
     {φ : ℝ → Vec 2 → ℝ} (hφ : IsAdmissibleStream φ)
     (α B lam : ℝ) (hα : 0 ≤ α) (hBdrift : 1 ≤ B) (hlam : 0 < lam)
     (hsmall : B * ρ / lam ≤ 1 / 2) (hstrain : α * B * ρ ^ 2 ≤ ν / 8)
-    (f : ∀ v : CompIn G.comps, TorusHk k (hr v.1.root))
-    (U : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.1.root))
-    (W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.1.root))
+    (f : ∀ v : CompIn G.comps, TorusHk k (hr v.val.root))
+    (U : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.val.root))
+    (W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.val.root))
     (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root))
     (hsol : G.IsRegSolution P seedK freshK φ₀ hφ₀ ν (streamVel φ) k a b f
       (fun _ _ => 0) (fun _ _ => 0) U W Y)
     {l : ℕ} (hkl : k ≤ l)
-    (fhi : ∀ v : CompIn G.comps, TorusHk l (hr v.1.root))
-    (Uhi : ∀ v : CompIn G.comps, ℝ → TorusHk l (hr v.1.root))
-    (Whi : ∀ v : CompIn G.comps, ℝ → TorusHk (l + 1) (hr v.1.root))
+    (fhi : ∀ v : CompIn G.comps, TorusHk l (hr v.val.root))
+    (Uhi : ∀ v : CompIn G.comps, ℝ → TorusHk l (hr v.val.root))
+    (Whi : ∀ v : CompIn G.comps, ℝ → TorusHk (l + 1) (hr v.val.root))
     (Yhi : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (l + Dm - 1) (hr u.val.root))
     (hsolHi : G.IsRegSolution P seedK freshK φ₀ hφ₀ ν (streamVel φ) l a b fhi
       (fun _ _ => 0) (fun _ _ => 0) Uhi Whi Yhi)
@@ -361,8 +362,8 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 theorem native_reg_solution_strongEnergy (P : ProvParams) (seedK freshK : ℕ → KernelSpec)
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (G : GenStage D hr Dm bw j₀)
     {a b ρ ν : ℝ} {k : ℕ}
-    (R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G.comps => hr v.1.root)
-      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.1.root) a b ρ ν k Dm)
+    (R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G.comps => hr v.val.root)
+      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.val.root) a b ρ ν k Dm)
     (hB : R.B = (fun (v u : CompIn G.comps) (γ : G.fam.Γ v u)
       (d : ↥(Finset.Icc 2 Dm)) => G.physCoeff v u γ d.val))
     (hC : R.C = (fun (v u : CompIn G.comps) (_ : G.fam.Γ v u) =>
@@ -374,9 +375,9 @@ theorem native_reg_solution_strongEnergy (P : ProvParams) (seedK freshK : ℕ �
     (hjets : ∀ t ∈ Set.Icc a b, ∀ l, 1 ≤ l → l ≤ k → ∀ x,
       ‖coefficientDerivativeArray (driftCoefficient (streamVel φ t)) l x‖ ≤
         α * B ^ l * (l.factorial : ℝ) * lam ^ ((1 : ℤ) - l))
-    (f : ∀ v : CompIn G.comps, TorusHk k (hr v.1.root))
-    (U : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.1.root))
-    (W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.1.root))
+    (f : ∀ v : CompIn G.comps, TorusHk k (hr v.val.root))
+    (U : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.val.root))
+    (W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.val.root))
     (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root))
     (hsol : G.IsRegSolution P seedK freshK φ₀ hφ₀ ν (streamVel φ) k a b f
       (fun _ _ => 0) (fun _ _ => 0) U W Y) :
@@ -386,7 +387,7 @@ theorem native_reg_solution_strongEnergy (P : ProvParams) (seedK freshK : ℕ �
     f U W Y hsol
   have hforced' : IsCoupledWeakSolutionTorus ν a b (streamVel φ) 0 (fun _ => k)
       AVRegularity.KernelEnergy.TorusKernelOperator.noLocalCoefficient f
-      (fun v t => (0 : TorusHk k (PiLp 2 (fun _ : Fin 2 => hr v.1.root))) + R.carrierFlux W v t)
+      (fun v t => (0 : TorusHk k (PiLp 2 (fun _ : Fin 2 => hr v.val.root))) + R.carrierFlux W v t)
       (fun _ _ => 0) U W := by
     simpa only [zero_add] using hforced
   obtain ⟨hv, hp, hd, ⟨V, hV⟩, hm⟩ := Buffer.stream_kernel_drift_data hφ a b
@@ -499,8 +500,8 @@ theorem native_reg_solution_strongEnergy_of_initial_norm (P : ProvParams) (seedK
   KernelSpec)
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (G : GenStage D hr Dm bw j₀) (law : BirthLaw)
     {a b ρ ν : ℝ} {k : ℕ}
-    (R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G.comps => hr v.1.root)
-      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.1.root) a b ρ ν k Dm)
+    (R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G.comps => hr v.val.root)
+      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.val.root) a b ρ ν k Dm)
     (hB : R.B = (fun (v u : CompIn G.comps) (γ : G.fam.Γ v u)
       (d : ↥(Finset.Icc 2 Dm)) => G.physCoeff v u γ d.val))
     (hC : R.C = (fun (v u : CompIn G.comps) (_ : G.fam.Γ v u) =>
@@ -512,9 +513,9 @@ theorem native_reg_solution_strongEnergy_of_initial_norm (P : ProvParams) (seedK
     (hjets : ∀ t ∈ Set.Icc a b, ∀ l, 1 ≤ l → l ≤ k → ∀ x,
       ‖coefficientDerivativeArray (driftCoefficient (streamVel φ t)) l x‖ ≤
         α * B ^ l * (l.factorial : ℝ) * lam ^ ((1 : ℤ) - l))
-    (f : ∀ v : CompIn G.comps, TorusHk k (hr v.1.root))
-    (U : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.1.root))
-    (W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.1.root))
+    (f : ∀ v : CompIn G.comps, TorusHk k (hr v.val.root))
+    (U : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.val.root))
+    (W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.val.root))
     (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root))
     (hsol : G.IsRegSolution P seedK freshK φ₀ hφ₀ ν (streamVel φ) k a b f
       (fun _ _ => 0) (fun _ _ => 0) U W Y)

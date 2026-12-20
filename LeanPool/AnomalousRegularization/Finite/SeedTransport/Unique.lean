@@ -23,10 +23,10 @@ namespace AVRegularity.Finite.SeedTransport
 theorem native_reg_solution_restart {D : OCData} {Dm : ℕ} {bw : ℝ} {j₀ : ℕ}
     (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀)
     (G : GenStage D ScalarH Dm bw j₀) (ν a b : ℝ) (v : ℝ → Vec 2 → Vec 2) (k : ℕ)
-    (f : ∀ i : CompIn G.comps, TorusHk k (ScalarH i.1.root))
-    (u : ∀ i : CompIn G.comps, ℝ → TorusHk k (ScalarH i.1.root))
-    (w : ∀ i : CompIn G.comps, ℝ → TorusHk (k + 1) (ScalarH i.1.root))
-    (y : ∀ i j (_ : G.fam.Γ i j), ℝ → TorusHk (k + Dm - 1) (ScalarH j.1.root))
+    (f : ∀ i : CompIn G.comps, TorusHk k (ScalarH i.val.root))
+    (u : ∀ i : CompIn G.comps, ℝ → TorusHk k (ScalarH i.val.root))
+    (w : ∀ i : CompIn G.comps, ℝ → TorusHk (k + 1) (ScalarH i.val.root))
+    (y : ∀ i j (_ : G.fam.Γ i j), ℝ → TorusHk (k + Dm - 1) (ScalarH j.val.root))
     (hsol : G.IsRegSolution P seedK freshK φ₀ hφ₀ ν v k a b f
       (fun _ _ => 0) (fun _ _ => 0) u w y) (s : ℝ) (hs : s ∈ Set.Icc a b) :
     G.IsRegSolution P seedK freshK φ₀ hφ₀ ν v k s b (fun i => u i s)
@@ -48,9 +48,9 @@ theorem native_reg_solution_restart {D : OCData} {Dm : ℕ} {bw : ℝ} {j₀ : �
       G.physCoeff i j γ d.val r x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
         (y i j γ r).toFunction.jet ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩,
           word⟩ x))
-    (fun r => (0 : TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH i.1.root))).toFunction.jet
+    (fun r => (0 : TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH i.val.root))).toFunction.jet
       (valueIndex2 k))
-    (fun r => (0 : TorusHk k (ScalarH i.1.root)).toFunction.jet (valueIndex2 k))
+    (fun r => (0 : TorusHk k (ScalarH i.val.root)).toFunction.jet (valueIndex2 k))
     (hsol.2.2.2.2.2.2 i t (hsub ht) φ) (hsol.2.2.2.2.2.2 i s hs φ)
 
 end AVRegularity.Finite.SeedTransport
@@ -178,9 +178,9 @@ theorem seed_flux_reencoding {D : OCData} {Dt Ds : ℕ} {bw : ℝ} {j₀ : ℕ}
       ∀ d, seed.physCoeff (ι v) (ι u) (e v u γ) d = Gt.physCoeff v u γ d)
     {a b ρ ν : ℝ}
     (R : KernelEnergy.TorusKernelOperator (h := fun w : CompIn seed.comps => ScalarH w.val.root)
-      (Γ := seed.fam.Γ) (G := fun _ u _ => ScalarH u.1.root) a b ρ ν 0 Ds)
+      (Γ := seed.fam.Γ) (G := fun _ u _ => ScalarH u.val.root) a b ρ ν 0 Ds)
     (hB : R.B = fun w u γ (d : ↥(Finset.Icc 2 Ds)) => seed.physCoeff w u γ d.val)
-    (hC : R.C = fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.1.root))
+    (hC : R.C = fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.val.root))
     (hS : R.S = seed.sysS P seedKc freshK φ₀ hφ₀)
     (w : CompIn Gt.comps → ℝ → TorusHk 1 ℝ)
     (y : ∀ v u (_ : Gt.fam.Γ v u), ℝ → TorusHk (0 + Dt - 1) ℝ)
@@ -341,9 +341,9 @@ theorem reencoded_reg_solution {D : OCData} {Dt Ds : ℕ} {bw : ℝ} {j₀ : ℕ
     (henc : IsSeedEncoding Pt lawT rootM rootR seedKt freshKt seedKc Gt seed ι)
     {sn tf ρ ν : ℝ} {φ : ℝ → Vec 2 → ℝ}
     (R : KernelEnergy.TorusKernelOperator (h := fun w : CompIn seed.comps => ScalarH w.val.root)
-      (Γ := seed.fam.Γ) (G := fun _ u _ => ScalarH u.1.root) sn tf ρ ν 0 Ds)
+      (Γ := seed.fam.Γ) (G := fun _ u _ => ScalarH u.val.root) sn tf ρ ν 0 Ds)
     (hB : R.B = fun w u γ (d : ↥(Finset.Icc 2 Ds)) => seed.physCoeff w u γ d.val)
-    (hC : R.C = fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.1.root))
+    (hC : R.C = fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.val.root))
     (hS : R.S = seed.sysS P seedKc freshK φ₀ hφ₀) (hφ : IsAdmissibleStream φ)
     (f : CompIn Gt.comps → TorusHk 0 ℝ)
     (Ut : CompIn Gt.comps → ℝ → TorusHk 0 ℝ)
@@ -400,13 +400,13 @@ def seedKernelOperator {D : OCData} {Ds : ℕ} {bw : ℝ} {j₀ : ℕ}
         IsSpatialRegularizerTorus ρ 0 Ds sn tf cker (seed.kernelOf P seedKc freshK w u γ).width
           (seed.sysS P seedKc freshK φ₀ hφ₀ w u γ))
     (hschur : SchurBound θ (kernelSchurMatrix (ι := CompIn seed.comps) (h := fun w => ScalarH
-      w.1.root)
-        (Γ := seed.fam.Γ) (G := fun _ u _ => ScalarH u.1.root) (D.κ (M - 1)) ρ π 0 Ds sn tf cker
+      w.val.root)
+        (Γ := seed.fam.Γ) (G := fun _ u _ => ScalarH u.val.root) (D.κ (M - 1)) ρ π 0 Ds sn tf cker
         (fun w u γ => (seed.kernelOf P seedKc freshK w u γ).width)
-        (fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.1.root))
+        (fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.val.root))
         (fun w u γ d => seed.physCoeff w u γ d.val)))
-    : KernelEnergy.TorusKernelOperator (h := fun w : CompIn seed.comps => ScalarH w.1.root)
-      (Γ := seed.fam.Γ) (G := fun _ u _ => ScalarH u.1.root) sn tf ρ (D.κ (M - 1)) 0 Ds :=
+    : KernelEnergy.TorusKernelOperator (h := fun w : CompIn seed.comps => ScalarH w.val.root)
+      (Γ := seed.fam.Γ) (G := fun _ u _ => ScalarH u.val.root) sn tf ρ (D.κ (M - 1)) 0 Ds :=
 {
     htime := hsn
     radius_pos := hρ
@@ -419,7 +419,7 @@ def seedKernelOperator {D : OCData} {Ds : ℕ} {bw : ℝ} {j₀ : ℕ}
     hB_smooth := fun w u γ d => (hcoeff w u γ d).2.1
     hB_per := fun w u γ d => (hcoeff w u γ d).2.2.1
     hB_fin := fun w u γ d => (hcoeff w u γ d).2.2.2
-    C := fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.1.root)
+    C := fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.val.root)
     S := seed.sysS P seedKc freshK φ₀ hφ₀
     c := cker
     r := fun w u γ => (seed.kernelOf P seedKc freshK w u γ).width
@@ -433,15 +433,15 @@ def seedKernelOperator {D : OCData} {Ds : ℕ} {bw : ℝ} {j₀ : ℕ}
 theorem seed_order_zero_unique {D : OCData} {Ds : ℕ} {bw : ℝ} {j₀ : ℕ}
     (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀)
     (seed : GenStage D ScalarH Ds bw j₀) (M : ℕ) {sn tf ρ : ℝ}
-    (R : KernelEnergy.TorusKernelOperator (h := fun w : CompIn seed.comps => ScalarH w.1.root)
-      (Γ := seed.fam.Γ) (G := fun _ u _ => ScalarH u.1.root) sn tf ρ (D.κ (M - 1)) 0 Ds)
+    (R : KernelEnergy.TorusKernelOperator (h := fun w : CompIn seed.comps => ScalarH w.val.root)
+      (Γ := seed.fam.Γ) (G := fun _ u _ => ScalarH u.val.root) sn tf ρ (D.κ (M - 1)) 0 Ds)
     (hB : R.B = fun w u γ (d : ↥(Finset.Icc 2 Ds)) => seed.physCoeff w u γ d.val)
-    (hC : R.C = fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.1.root))
+    (hC : R.C = fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.val.root))
     (hS : R.S = seed.sysS P seedK freshK φ₀ hφ₀)
-    (f : ∀ w : CompIn seed.comps, TorusHk 0 (ScalarH w.1.root))
-    (U V : ∀ w : CompIn seed.comps, ℝ → TorusHk 0 (ScalarH w.1.root))
-    (Uw Vw : ∀ w : CompIn seed.comps, ℝ → TorusHk 1 (ScalarH w.1.root))
-    (Uk Vk : ∀ w u (_ : seed.fam.Γ w u), ℝ → TorusHk (0 + Ds - 1) (ScalarH u.1.root))
+    (f : ∀ w : CompIn seed.comps, TorusHk 0 (ScalarH w.val.root))
+    (U V : ∀ w : CompIn seed.comps, ℝ → TorusHk 0 (ScalarH w.val.root))
+    (Uw Vw : ∀ w : CompIn seed.comps, ℝ → TorusHk 1 (ScalarH w.val.root))
+    (Uk Vk : ∀ w u (_ : seed.fam.Γ w u), ℝ → TorusHk (0 + Ds - 1) (ScalarH u.val.root))
     (hU : seed.IsRegSolution P seedK freshK φ₀ hφ₀ (D.κ (M - 1)) (streamVel (D.Φ (M - 1)))
       0 sn tf f (fun _ _ => 0) (fun _ _ => 0) U Uw Uk)
     (hV : seed.IsRegSolution P seedK freshK φ₀ hφ₀ (D.κ (M - 1)) (streamVel (D.Φ (M - 1)))
@@ -473,15 +473,15 @@ theorem seed_order_zero_unique_of_budget {D : OCData} {Ds : ℕ} {bw : ℝ} {j�
         IsSpatialRegularizerTorus ρ 0 Ds sn tf cker (seed.kernelOf P seedKc freshK w u γ).width
           (seed.sysS P seedKc freshK φ₀ hφ₀ w u γ))
     (hschur : SchurBound θ (kernelSchurMatrix (ι := CompIn seed.comps) (h := fun w => ScalarH
-      w.1.root)
-        (Γ := seed.fam.Γ) (G := fun _ u _ => ScalarH u.1.root) (D.κ (M - 1)) ρ π 0 Ds sn tf cker
+      w.val.root)
+        (Γ := seed.fam.Γ) (G := fun _ u _ => ScalarH u.val.root) (D.κ (M - 1)) ρ π 0 Ds sn tf cker
         (fun w u γ => (seed.kernelOf P seedKc freshK w u γ).width)
-        (fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.1.root))
+        (fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.val.root))
         (fun w u γ d => seed.physCoeff w u γ d.val)))
-    (f : ∀ w : CompIn seed.comps, TorusHk 0 (ScalarH w.1.root))
-    (U V : ∀ w : CompIn seed.comps, ℝ → TorusHk 0 (ScalarH w.1.root))
-    (Uw Vw : ∀ w : CompIn seed.comps, ℝ → TorusHk 1 (ScalarH w.1.root))
-    (Uk Vk : ∀ w u (_ : seed.fam.Γ w u), ℝ → TorusHk (0 + Ds - 1) (ScalarH u.1.root))
+    (f : ∀ w : CompIn seed.comps, TorusHk 0 (ScalarH w.val.root))
+    (U V : ∀ w : CompIn seed.comps, ℝ → TorusHk 0 (ScalarH w.val.root))
+    (Uw Vw : ∀ w : CompIn seed.comps, ℝ → TorusHk 1 (ScalarH w.val.root))
+    (Uk Vk : ∀ w u (_ : seed.fam.Γ w u), ℝ → TorusHk (0 + Ds - 1) (ScalarH u.val.root))
     (hU : seed.IsRegSolution P seedKc freshK φ₀ hφ₀ (D.κ (M - 1)) (streamVel (D.Φ (M - 1)))
       0 sn tf f (fun _ _ => 0) (fun _ _ => 0) U Uw Uk)
     (hV : seed.IsRegSolution P seedKc freshK φ₀ hφ₀ (D.κ (M - 1)) (streamVel (D.Φ (M - 1)))

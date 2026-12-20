@@ -193,9 +193,9 @@ def ReconstructionStatement : Prop :=
           (ocEpsilon q Λ m) (ocEpsilon q Λ (m - 1)) (ocRhoMol α q Λ m cMol ν) Cfw
           (fun v u => Real.sqrt (π u / π v) * A v u))
         (_htrans : F.IsTransverseOnPulses
-          (fun k : {k : ℤ // Odd k} => Set.Icc (((k.1 : ℝ) - 3 / 4) * ocTau α q Λ m)
-            (((k.1 : ℝ) + 3 / 4) * ocTau α q Λ m) ∩ Set.Icc tp (tp + Tobs))
-          (fun k : {k : ℤ // Odd k} => if k.1 % 4 = 3 then (0 : Fin 2) else 1))
+          (fun k : {k : ℤ // Odd k} => Set.Icc (((k.val : ℝ) - 3 / 4) * ocTau α q Λ m)
+            (((k.val : ℝ) + 3 / 4) * ocTau α q Λ m) ∩ Set.Icc tp (tp + Tobs))
+          (fun k : {k : ℤ // Odd k} => if k.val % 4 = 3 then (0 : Fin 2) else 1))
         (_hquiet : F.IsFastIndependentOn
           (ocTrimmedQuietTimes α q Λ ζ m ∩ Set.Icc tp (tp + Tobs)))
         (T : F.Atlas)
@@ -433,9 +433,9 @@ def ComparisonStatementOn (Qs : ℝ → ℝ → ℕ → (ℝ → ℝ) → ℕ �
           (ocEpsilon q Λ m) (ocEpsilon q Λ (m - 1)) (ocRhoMol α q Λ m cMol ν) Cfw
           (fun v u => Real.sqrt (π u / π v) * A v u))
         (_htrans : F.IsTransverseOnPulses
-          (fun k : {k : ℤ // Odd k} => Set.Icc (((k.1 : ℝ) - 3 / 4) * ocTau α q Λ m)
-            (((k.1 : ℝ) + 3 / 4) * ocTau α q Λ m) ∩ Set.Icc tp (tp + Tobs))
-          (fun k : {k : ℤ // Odd k} => if k.1 % 4 = 3 then (0 : Fin 2) else 1))
+          (fun k : {k : ℤ // Odd k} => Set.Icc (((k.val : ℝ) - 3 / 4) * ocTau α q Λ m)
+            (((k.val : ℝ) + 3 / 4) * ocTau α q Λ m) ∩ Set.Icc tp (tp + Tobs))
+          (fun k : {k : ℤ // Odd k} => if k.val % 4 = 3 then (0 : Fin 2) else 1))
         (_hquiet : F.IsFastIndependentOn (Qs α q Λ ζ m ∩ Set.Icc tp (tp + Tobs)))
         (T : F.Atlas)
         (_hTcons : T.IsConsecutiveClosed (Set.Icc tp (tp + Tobs)))
@@ -1030,9 +1030,9 @@ def PhysicalLiftStatement : Prop :=
           (ocEpsilon q Λ m) (ocEpsilon q Λ (m - 1)) (ocRhoMol α q Λ m cMol ν) Cfw
           (fun v u => Real.sqrt (π u / π v) * A v u))
         (_htrans : F.IsTransverseOnPulses
-          (fun k : {k : ℤ // Odd k} => Set.Icc (((k.1 : ℝ) - 3 / 4) * ocTau α q Λ m)
-            (((k.1 : ℝ) + 3 / 4) * ocTau α q Λ m) ∩ Set.Icc tp (tp + Tobs))
-          (fun k : {k : ℤ // Odd k} => if k.1 % 4 = 3 then (0 : Fin 2) else 1))
+          (fun k : {k : ℤ // Odd k} => Set.Icc (((k.val : ℝ) - 3 / 4) * ocTau α q Λ m)
+            (((k.val : ℝ) + 3 / 4) * ocTau α q Λ m) ∩ Set.Icc tp (tp + Tobs))
+          (fun k : {k : ℤ // Odd k} => if k.val % 4 = 3 then (0 : Fin 2) else 1))
         (_hquiet : F.IsFastIndependentOn
           (ocTrimmedQuietTimes α q Λ ζ m ∩ Set.Icc tp (tp + Tobs)))
         (T : F.Atlas)

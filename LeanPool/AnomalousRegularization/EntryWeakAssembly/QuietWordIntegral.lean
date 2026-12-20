@@ -541,7 +541,7 @@ def weakPairedOperator (hcommon : WeakEntryCommonOK plan) (hok : WeakEntryPaired
       g.Gw.physCoeff (g.relabel v) (g.relabel u) (e v u γ) d = (g.stage x.M).physCoeff v u γ d)
     {a b : ℝ} (hab : a ≤ b) :
     KernelEnergy.TorusKernelOperator (h := fun v : CompIn g.Gw.comps => ScalarH v.val.root)
-      (Γ := g.Gw.fam.Γ) (G := fun _ u _ => ScalarH u.1.root) a b
+      (Γ := g.Gw.fam.Γ) (G := fun _ u _ => ScalarH u.val.root) a b
       (x.D.termRStar (plan.radius R) x.M) (x.D.κ x.M) R.Kw x.Dm where
   htime := hab
   radius_pos := weakPaired_radius_pos x
@@ -554,7 +554,7 @@ def weakPairedOperator (hcommon : WeakEntryCommonOK plan) (hok : WeakEntryPaired
   hB_smooth := fun v u γ d t _ => (weakPaired_coeffReg hcommon g hB a b v u γ d.1).2.1 t
   hB_per := fun v u γ d t _ => (weakPaired_coeffReg hcommon g hB a b v u γ d.1).2.2.1 t
   hB_fin := fun v u γ d => (weakPaired_coeffReg hcommon g hB a b v u γ d.1).2.2.2
-  C := fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.1.root)
+  C := fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.val.root)
   S := g.Gw.sysS x.P (fun _ => isoPairedKernel (x.D.termRW A.σw x.M) R.nW)
     (fun _ => isoPairedKernel (x.D.termRW A.σw x.M) R.nW) A.φ₀ A.hφ₀
   c := weakPairedRegConstants R
@@ -607,7 +607,7 @@ theorem weak_entry_paired_solve (plan : WeakEntryGluePlan) (hcommon : WeakEntryC
   obtain ⟨hsmall, hstrain⟩ := weakPaired_drift hok x
   let Rop := weakPairedOperator hcommon hok g law hm e hB haT
   have hRB : Rop.B = fun v u γ (d : ↥(Finset.Icc 2 x.Dm)) => g.Gw.physCoeff v u γ d.val := rfl
-  have hRC : Rop.C = fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.1.root) := rfl
+  have hRC : Rop.C = fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.val.root) := rfl
   have hRS : Rop.S = g.Gw.sysS x.P (fun _ => isoPairedKernel (x.D.termRW A.σw x.M) R.nW)
       (fun _ => isoPairedKernel (x.D.termRW A.σw x.M) R.nW) A.φ₀ A.hφ₀ := rfl
   have hRπ : Rop.π = g.Gw.mass law := rfl

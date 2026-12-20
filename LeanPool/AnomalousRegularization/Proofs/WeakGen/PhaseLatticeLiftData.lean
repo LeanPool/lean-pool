@@ -117,11 +117,11 @@ theorem UniformLocalBound.on_compact {T : Set ℝ} {U : Set E} {f : ℝ → E �
   classical
   choose V hV M hM using fun x (hx : x ∈ K) => hf x (hKU hx)
   obtain ⟨s, hs⟩ := hK.elim_nhds_subcover' V hV
-  refine ⟨∑ x ∈ s, |M x.1 x.2|, Finset.sum_nonneg (fun _ _ => abs_nonneg _), ?_⟩
+  refine ⟨∑ x ∈ s, |M x.val x.property|, Finset.sum_nonneg (fun _ _ => abs_nonneg _), ?_⟩
   intro t ht x hx
   obtain ⟨y, hy, hxy⟩ := mem_iUnion₂.mp (hs hx)
-  exact (hM y.1 y.2 t ht x hxy).trans ((le_abs_self _).trans
-    (Finset.single_le_sum (f := fun x : K => |M x.1 x.2|) (fun _ _ => abs_nonneg _) hy))
+  exact (hM y.val y.property t ht x hxy).trans ((le_abs_self _).trans
+    (Finset.single_le_sum (f := fun x : K => |M x.val x.property|) (fun _ _ => abs_nonneg _) hy))
 
 /-- Real derivatives of a smooth holomorphic family have finite bounds on compact sets. -/
 theorem UniformLocalBound.realJets_on_compact {T : Set ℝ} {U : Set E} {f : ℝ → E → F}
@@ -246,7 +246,7 @@ theorem holomorphic_recenter_data {D : OCData} (hΛ : 1 ≤ D.Λ) {b : ℝ} (hb 
   refine ⟨fun t ht => (hs t ht).congr (fun X hX => (hkey X hX).2 t ht), ?_, ?_⟩
   · intro Y hY
     let τ : T × Vec 2 → ocPulseWindow D.α D.q D.Λ i p :=
-      fun Z => ⟨clock Z.1, hclock Z.1.2⟩
+      fun Z => ⟨clock Z.1, hclock Z.1.property⟩
     let ψ : T × Vec 2 → U := fun Z => ⟨Φ (Z.2, Y), (hkey (Z.2, Y) hY).1⟩
     have hτ : Continuous τ := (hc.comp (continuous_subtypeVal.comp continuous_fst)).subtype_mk _
     have hψ : Continuous ψ := (hΦ.continuous.comp
@@ -256,7 +256,7 @@ theorem holomorphic_recenter_data {D : OCData} (hΛ : 1 ≤ D.Λ) {b : ℝ} (hb 
       (fun y _ => hF.2.1.1 A.data A.children.length y) τ hτ ψ hψ
     have heq : (fun Z : T × Vec 2 => f (clock Z.1) (A.recenter D (ρ • Y)) Z.2) =
         (fun Z => (F A.data A.children.length (τ Z) (ψ Z)).re) :=
-      funext (fun Z => (hkey (Z.2, Y) hY).2 Z.1 Z.1.2)
+      funext (fun Z => (hkey (Z.2, Y) hY).2 Z.1 Z.1.property)
     rw [heq]
     exact Complex.continuous_re.measurable.comp hm
   · intro K hK hKO n
@@ -1030,7 +1030,7 @@ theorem weakHolGen_lifted_edges_phase_lattice {D : OCData} {Dm : ℕ} {b : ℝ} 
   · refine List.Forall₂.cons ⟨rfl, ?_⟩ .nil
     intro I X _ z
     exact weakHolGen_flux_phase_lattice hΛ hb G hgen ⟨k, hk⟩ ⟨A, hA⟩ ⟨B, hB⟩
-      hphase _ _ (π.step ⟨u, hvu.2⟩).2.2 d.1 I _ ht' _ z
+      hphase _ _ (π.step ⟨u, hvu.2⟩).2.2 d.val I _ ht' _ z
   · exact .nil
   · exact .nil
 

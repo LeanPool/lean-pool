@@ -291,7 +291,7 @@ theorem solvedFree_transferExprAt
     Gen.SolvedFree leaf (transferExprAt D i lam Dγ d I c cfin p) := by
   unfold transferExprAt
   split_ifs
-  · exact solvedFree_transferExpr leaf i p.1 _ _ Dγ d I c (cfin p) (hc p)
+  · exact solvedFree_transferExpr leaf i p.val _ _ Dγ d I c (cfin p) (hc p)
   · trivial
 
 open scoped Classical in
@@ -311,8 +311,8 @@ theorem copyDir_ledger_case (hζ : IsFastProfile D.ζ) (hΛ : 1 ≤ D.Λ) (hb : 
     (hflux : ∀ (p : OddSlot) (ctx : StageCtx D b j₀ G'.level p) (d : ℕ)
       (I : DerivativeWord2 (d - 1)) (t : ℝ) (X z : Vec 2), 2 ≤ d →
       G'.fam.flux p ctx v' u' γ' d I t X z =
-        if IsAdmissibleChain D b j₀ G'.level p.1 (ctx.val.recenter D (D.eps (G'.level - 1) • X))
-        then transferAt D G.level p.1 1 Dγ ((SuccSource.copyDir t₀ v₀ u₀ γ₀).fluxOp ρ s₀ Cc) t
+        if IsAdmissibleChain D b j₀ G'.level p.val (ctx.val.recenter D (D.eps (G'.level - 1) • X))
+        then transferAt D G.level p.val 1 Dγ ((SuccSource.copyDir t₀ v₀ u₀ γ₀).fluxOp ρ s₀ Cc) t
           (ctx.val.recenter D (D.eps (G'.level - 1) • X)) z d I
         else 0)
     (hDγ : Dγ = (G.fam.identity v₀ u₀ γ₀).maxOrder)
@@ -337,13 +337,13 @@ theorem copyDir_ledger_case (hζ : IsFastProfile D.ζ) (hΛ : 1 ≤ D.Λ) (hb : 
         (D.eps G'.level / (G'.fam.identity v' u' γ').record.length) ^ (d - 2) *
             ∑ α, ∑ c, θ d α c ≤ (G'.fam.identity v' u' γ').record.size) ∧
       ∀ (d : ℕ) (α : DerivativeWord2 (d - 1)) (c : Fin 2),
-        ∃ (e : (p : OddSlot) → Gen .ctx G'.level p.1) (Δ : ℝ)
+        ∃ (e : (p : OddSlot) → Gen .ctx G'.level p.val) (Δ : ℝ)
           (leaf : ∀ {s : GenSort} {i : ℕ} {p : ℤ}, Gen s i p → Option (ℝ → ℤ → ℝ≥0∞)),
           G'.IsExprFor v' u' γ' d α c e ∧ 0 < Δ ∧ LeavesCertified D b j₀ leaf ∧
           (∀ p, Gen.SolvedFree leaf (e p)) ∧
           ∑' h : ℤ, ENNReal.ofReal (Real.exp (3 * Real.pi * b * |(h : ℝ)|) *
               (1 + |(h : ℝ)|) ^ kI.Lstar) *
-            ⨆ p : OddSlot, ⨆ t ∈ ocPulseWindow D.α D.q D.Λ G'.level p.1,
+            ⨆ p : OddSlot, ⨆ t ∈ ocPulseWindow D.α D.q D.Λ G'.level p.val,
               genMode D κc Δ leaf (e p) (compReserve kI v'.val) h t
             ≤ ENNReal.ofReal (θ d α c) := by
   have hDm : Dγ ≤ Dm := hDγ ▸ (G.fam.identity v₀ u₀ γ₀).le_D
@@ -473,14 +473,14 @@ theorem pathW_pathTheta (hcert : G.OldCert 𝒮o μo Lo Co) {h : ℕ} (π : Stag
     intro v u
     unfold pathTheta
     by_cases hvu : (v : ℕ) = (u : ℕ) + 1
-    · have hu : (u : ℕ) < h := by have := v.2; omega
+    · have hu : (u : ℕ) < h := by have := v.isLt; omega
       simp only [hvu, hu, and_self, ↓reduceDIte, ↓reduceIte]
       exact (hg u hu).symm
     · simp only [hvu, false_and, ↓reduceDIte, ↓reduceIte]
   rw [pathW_subdiag _ g hΘ h le_rfl (Fin.last h)]
   simp only [Fin.val_last, ↓reduceIte]
   rw [Finset.prod_range]
-  exact Finset.prod_congr rfl fun j _ => hg j j.2
+  exact Finset.prod_congr rfl fun j _ => hg j j.isLt
 
 /-- **A step size is at most `D_m` times the record size of its identity** (times the record
 factor `Co` of the certificate). -/
@@ -552,8 +552,8 @@ theorem exists_transferExpr_of_finer (hζ : IsFastProfile D.ζ) (hΛ : 1 ≤ D.�
     (c : Fin 2) (lam : ℝ) (Dγ : ℕ) (fop : FamFluxOp)
     (hflux : 2 ≤ d → ∀ (p : OddSlot) (ctx : StageCtx D b j₀ G'.level p) (t : ℝ) (Y z : Vec 2),
       G'.fam.flux p ctx v' u' γ' d I t Y z =
-        if IsAdmissibleChain D b j₀ G'.level p.1 (ctx.val.recenter D (D.eps (G'.level - 1) • Y))
-        then transferAt D (G'.level + 1) p.1 lam Dγ fop t
+        if IsAdmissibleChain D b j₀ G'.level p.val (ctx.val.recenter D (D.eps (G'.level - 1) • Y))
+        then transferAt D (G'.level + 1) p.val lam Dγ fop t
           (ctx.val.recenter D (D.eps (G'.level - 1) • Y)) z d I
         else 0)
     {X : GCtx} (hXT : ∀ t, t ∈ X.T)
@@ -564,7 +564,7 @@ theorem exists_transferExpr_of_finer (hζ : IsFastProfile D.ζ) (hΛ : 1 ≤ D.�
         SlotFamRepP D b j₀ 𝒮 (G'.level + 1) k X
           (fun t A => fluxCoeff (fop k t A) d₁ I₁ 0 i₀) (r d₁) (C d₁))
     {mres : ℝ} (hmres : 2 ≤ d → ∀ d₁ ∈ Finset.Icc (d - 1 + 1) Dγ, mres + r d₁ * X.Δ ≤ X.μ₀) :
-    ∃ e : (p : OddSlot) → Gen .ctx G'.level p.1,
+    ∃ e : (p : OddSlot) → Gen .ctx G'.level p.val,
       G'.IsExprFor v' u' γ' d I c e ∧ (∀ p, Gen.SolvedFree X.leaf (e p)) ∧
       ∀ (p : OddSlot) (a : ℝ) (L : ℕ) (t : ℝ),
         genNorm D X.κ X.Δ X.a₀ X.leaf (e p) a mres L t ≤
@@ -606,11 +606,11 @@ theorem exists_transferExpr_of_finer (hζ : IsFastProfile D.ζ) (hΛ : 1 ≤ D.�
     unfold transferExprAt
     split_ifs with hd
     · refine genNorm_transferExpr_le D X.κ X.Δ X.a₀ X.leaf hlev hτ _ _
-        (finerSlots_odd D G'.level p.1) Dγ d I c _ a mres L t _ fun k hk => ?_
+        (finerSlots_odd D G'.level p.val) Dγ d I c _ a mres L t _ fun k hk => ?_
       refine Finset.sum_le_sum fun d₁ hd₁ => Finset.sum_le_sum fun I₁ _ =>
         Finset.sum_le_sum fun i₀ _ => ?_
       exact mul_le_mul_left (mul_le_mul_right
-        ((hcf k d₁ I₁ i₀ (finerSlots_odd D G'.level p.1 k hk) hd₁).2.2.2.2 t (hXT t) mres
+        ((hcf k d₁ I₁ i₀ (finerSlots_odd D G'.level p.val k hk) hd₁).2.2.2.2 t (hXT t) mres
           (hmres hd d₁ hd₁)) _) _
     · exact (genNorm_const_le (D := D) X.κ X.Δ X.a₀ X.leaf 0 (hlev _ _ _) a mres L t).trans
         (by simp)
@@ -677,7 +677,7 @@ theorem pm_genNorm_le (D : OCData) (κc : MajConsts) {Δ a : ℝ} {i : ℕ} (hε
               ℝ≥0∞) * tBound D κc Δ a i (d₁ - 1) (d - 1) mres 0 ≤
       ENNReal.ofReal (pmBound D i m ρ n Dγ K W (tConst K Cold Δ) lam FP d) := by
   have hc0 := tConst_nonneg hK0 hC0 hΔ
-  have hF0 : (0 : ℝ) ≤ FP := FP.2
+  have hF0 : (0 : ℝ) ≤ FP := FP.val_nonneg
   unfold pmBound
   refine mul_le_ofReal_mul (abs_nonneg _) le_rfl ?_
   refine sum_le_ofReal_sum (fun d₁ _ => Finset.sum_nonneg fun I₁ _ => Finset.sum_nonneg
@@ -890,7 +890,7 @@ theorem slotFamRepP_pathMean_of_path (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.�
     (Cc : RealChain → ℕ → ℕ → LiftCoeff (Fin (h + 1)) (fun _ => ℝ)) {sX sZ N R : ℕ}
     (hset : CutoffLiftSetup D b j₀ 𝒮o G.level k ρ (pathEdgesAt G π ⟨k, hk⟩) Cc sX sZ N R)
     (κ : MajConsts) {Δ μ₀ : ℝ} {S Kg Kd : ℝ≥0} (hXok : (oldCtx hcert κ Δ μ₀ S Kg Kd).Ok)
-    (hμ : ∀ j : Fin h, μ₀ ≤ μo (π.step j).1.1)
+    (hμ : ∀ j : Fin h, μ₀ ≤ μo (π.step j).1.val)
     (hSl : ENNReal.ofReal |ρ| * (κ.Cslow / ENNReal.ofReal (D.eps (G.level - 1) * Δ)) ≤ S)
     (hη0 : 0 ≤ D.kap G.level / D.kap (G.level - 1))
     (hη1 : D.kap G.level / D.kap (G.level - 1) ≤ 1) (hL₀ : UEnv.liftWt Dm h N ≤ Lo)
@@ -921,7 +921,7 @@ theorem slotFamRepP_directFlux (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ) (hb
     (hεn : ∀ k, 0 ≤ D.eps k) (hcert : G.OldCert G.exports μo Lo Co) {v u : CompIn G.comps}
     (γ : G.fam.Γ v u) (ords : Finset ℕ) (hords : ∀ d' ∈ ords, 1 ≤ d') {k : ℤ} (hk : Odd k)
     {d : ℕ} (hd : 1 ≤ d) (I : DerivativeWord2 (d - 1)) (i₀ : Fin 2) (κ : MajConsts)
-    {Δ μ₀ : ℝ} (S Kg Kd : ℝ≥0) (hμ : μ₀ ≤ μo v.1) :
+    {Δ μ₀ : ℝ} (S Kg Kd : ℝ≥0) (hμ : μ₀ ≤ μo v.val) :
     SlotFamRepP D b j₀ G.exports G.level k (oldCtx hcert κ Δ μ₀ S Kg Kd) (fun t A =>
       if hA : IsAdmissibleChain D b j₀ G.level k A then
         fluxCoeff (directFlux G ⟨k, hk⟩ ⟨A, hA⟩ γ ords t) d I 0 i₀ else 0) 0
@@ -949,7 +949,7 @@ theorem slotFamRepP_directFlux (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ) (hb
     refine (genNorm_directExpr_le (D := D) κ Δ (3 * Real.pi * b) (oldLeaf hcert)
       (fun s i p e hs => oldLeaf_eq_none_of_ne_ctx hcert e hs) G.level k _ I i₀ _
       (3 * Real.pi * b) mres 0 t).trans ?_
-    have hmr : mres ≤ μo v.1 := by
+    have hmr : mres ≤ μo v.val := by
       have h1 : mres + ((0 : ℕ) : ℝ) * Δ ≤ μ₀ := hmres
       simp only [Nat.cast_zero, zero_mul, add_zero] at h1
       exact h1.trans hμ

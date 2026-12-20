@@ -92,7 +92,7 @@ private def RetainedProductionAt (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : ℕ) (�
       (Y : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk Naux (hr v.val.root))
       (Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (Naux + 1) (hr v.val.root))
       (Yk : ∀ v u (_ : (G'.retained m H J).fam.Γ v u), ℝ → TorusHk (Naux + succSchedD D₀ N p (H +
-        1) - 1) (hr u.1.root)),
+        1) - 1) (hr u.val.root)),
       IsRetainedTrace G (G'.retained m H J) m p tp (Preg f) Y0 →
       (G'.retained m H J).IsRegSolution (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
         seedK freshK φ₀ hφ₀ (D.κ (m - 1)) (streamVel (D.Φ (m - 1))) Naux tp tf Y0
@@ -130,19 +130,19 @@ private def RetainedAnalyticTailStatement : Prop :=
     IsActualSuccessor
   D (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p) (succMenu Mnat r₀ D₀ H J N p npad sX sZ
     (succEta0 α q
-  s)) G G' → ∀ (tp : ℝ) (Preg : ((v : CompIn G.comps) → TorusHk 0 (hr v.1.root)) →ₗ[ℝ] (v : CompIn
+  s)) G G' → ∀ (tp : ℝ) (Preg : ((v : CompIn G.comps) → TorusHk 0 (hr v.val.root)) →ₗ[ℝ] (v : CompIn
     G.comps) →
-  TorusHk Nout (hr v.1.root)), IsCommonPreparation law (succProvParams D Cw kI.cr σ₀ (succEta0 α q
+  TorusHk Nout (hr v.val.root)), IsCommonPreparation law (succProvParams D Cw kI.cr σ₀ (succEta0 α q
     s) N p)
   seedK freshK φ₀ hφ₀ G kI.cr Q CQ Cpr p Nout Naux s₀ tf tp Preg → ∀ (f : (v : CompIn G.comps) →
     TorusHk 0 (hr
-  v.1.root)) (Ain : ℝ), weightedNorm 1 (GenStage.mass law G) (GenStage.marker law G) f ≤ Ain → ∀
+  v.val.root)) (Ain : ℝ), weightedNorm 1 (GenStage.mass law G) (GenStage.marker law G) f ≤ Ain → ∀
     (Y0 : (v' :
   CompIn (G'.retained m H J).comps) → TorusHk Naux (hr v'.val.root)) (Y : (v : CompIn
     (G'.retained m H
-  J).comps) → ℝ → TorusHk Naux (hr v.1.root)) (Yw : (v : CompIn (G'.retained m H J).comps) → ℝ →
+  J).comps) → ℝ → TorusHk Naux (hr v.val.root)) (Yw : (v : CompIn (G'.retained m H J).comps) → ℝ →
     TorusHk
-  (Naux + 1) (hr v.1.root)) (Yk : (v u : CompIn (G'.retained m H J).comps) → (G'.retained m H
+  (Naux + 1) (hr v.val.root)) (Yk : (v u : CompIn (G'.retained m H J).comps) → (G'.retained m H
     J).fam.Γ v u →
   ℝ → TorusHk (Naux + succSchedD D₀ N p (H + 1) - 1) (hr u.val.root)),
     IsRetainedTrace G (G'.retained
@@ -156,7 +156,8 @@ private def RetainedAnalyticTailStatement : Prop :=
     (G'.retained m
   H J) → (G'.retained m H J).IsSlotTransverse → GenStage.IsContextCertified kI (G'.retained m H J)
     → (∀ (v :
-  CompIn Gr.comps), 0 ≤ compReserve kI v.1) → (∀ (v : CompIn Gr.comps), compReserve kI v.1 ≤ 2) →
+  CompIn Gr.comps), 0 ≤ compReserve kI v.val) → (∀ (v : CompIn Gr.comps), compReserve kI v.val
+    ≤ 2) →
     (∀ (l : ℕ), 0
   < D.eps l) → rhoEnh D kI.cr m ≤ D.eps (Gr.level - 1) → (∀ (v u : CompIn Gr.comps) (γ : Gr.fam.Γ v
     u),
@@ -166,7 +167,7 @@ private def RetainedAnalyticTailStatement : Prop :=
     - 1) ^ min
   (ocDelta α q / 4) τe) < 1 / 8 → (∀ (w : CompIn Gr.comps → ℝ), (w = fun _ => 1) ∨ w =
     GenStage.marker law Gr
-  → ∃ R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn Gr.comps => hr v.1.root) (Γ :=
+  → ∃ R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn Gr.comps => hr v.val.root) (Γ :=
     Gr.fam.Γ) (G :=
   fun _ u _ => hr u.val.root) tp tf (rhoEnh D kI.cr m) (D.κ (m - 1)) Naux (succSchedD D₀ N p (H +
     1)), (R.B =
@@ -230,15 +231,15 @@ private theorem retained_analytic_tail : RetainedAnalyticTailStatement := by
       exact (InitialValue.cascade_invariant hseed.2.1 hcascade v hv).1 e he'
     have hf1 := ordinary_input_from_marked G hqD hΛD law hiota 1 f hf
     have hread (wgt : Comp → ℝ) (hwgt : wgt = (fun _ => 1) ∨ wgt = compMarker D.q D.Λ law)
-        (hfgt : weightedNorm 1 (G.mass law) (fun v => wgt v.1) f ≤ Ain) :
+        (hfgt : weightedNorm 1 (G.mass law) (fun v => wgt v.val) f ≤ Ain) :
         readoutEnergy law G Gr m law.eta0 (rhoEnh D kI.cr m) hk
-          (fun v => wgt v.1) tp tf Y Yw ≤ ENNReal.ofReal (Cread * Ain) := by
-      have hwgt' : (fun v : CompIn Gr.comps => wgt v.1) = (fun _ => 1) ∨
-          (fun v : CompIn Gr.comps => wgt v.1) = Gr.marker law := by
+          (fun v => wgt v.val) tp tf Y Yw ≤ ENNReal.ofReal (Cread * Ain) := by
+      have hwgt' : (fun v : CompIn Gr.comps => wgt v.val) = (fun _ => 1) ∨
+          (fun v : CompIn Gr.comps => wgt v.val) = Gr.marker law := by
         rcases hwgt with rfl | rfl
         · exact Or.inl rfl
         · exact Or.inr rfl
-      obtain ⟨Rw, hBw, hCw, hSw, hπw, _hrw, _hcw, _hθw⟩ := hop' (fun v => wgt v.1) hwgt'
+      obtain ⟨Rw, hBw, hCw, hSw, hπw, _hrw, _hcw, _hθw⟩ := hop' (fun v => wgt v.val) hwgt'
       have hh := common_preparation_readout_budget_fixed_constant law P seedK freshK φ₀ hφ₀
         G Gr G' Mn hactual rfl (by omega) hold hqD hΛD hcH hηB hη0 hiota hk hlevel hST
         Preg hprep wgt hwgt f Ain hfgt Y0 htrace Rw hBw hCw hSw hπw hφ
@@ -309,14 +310,14 @@ private theorem retained_production_at_data {α s q : ℝ}
   have hcGr : IsCascadeStage D P Mn seed Gr := by
     simpa only [hlevel, succMenu, Mn, Gr, P] using IsCascadeStage.step hcascade hactual
   have hprod' : kI.Hprod = kI.G0 + Mn.H + 1 := hprod
-  have hmG v : 0 ≤ compReserve kI (v : CompIn G.comps).1 :=
+  have hmG v : 0 ≤ compReserve kI (v : CompIn G.comps).val :=
     (Buffer.cascade_component_reserve_pos hseed.2.1 hcascade kI hprod' v).le
-  have hmGr v : 0 ≤ compReserve kI (v : CompIn Gr.comps).1 :=
+  have hmGr v : 0 ≤ compReserve kI (v : CompIn Gr.comps).val :=
     (Buffer.cascade_component_reserve_pos hseed.2.1 hcGr kI hprod' v).le
-  have hm2G v : compReserve kI (v : CompIn G.comps).1 ≤ 2 :=
-    (Buffer.compReserve_le_one kI v.1).trans (by norm_num)
-  have hm2Gr v : compReserve kI (v : CompIn Gr.comps).1 ≤ 2 :=
-    (Buffer.compReserve_le_one kI v.1).trans (by norm_num)
+  have hm2G v : compReserve kI (v : CompIn G.comps).val ≤ 2 :=
+    (Buffer.compReserve_le_one kI v.val).trans (by norm_num)
+  have hm2Gr v : compReserve kI (v : CompIn Gr.comps).val ≤ 2 :=
+    (Buffer.compReserve_le_one kI v.val).trans (by norm_num)
   have hseedI := hseed.2.2.2.2.2.2.2.1
   have hlens : ∀ v u (γ : seed.fam.Γ v u), 1 ≤ (seed.fam.identity v u γ).record.birthExcess →
       (seed.fam.identity v u γ).record.length ≤ D.eps seed.level := by
@@ -381,8 +382,8 @@ private theorem retained_production_at_data {α s q : ℝ}
     hslot hmGr hm2Gr P seedK freshK (fun v u γ => (hker v u γ).1) φ₀ hφ₀ tp tf
     (rhoEnh D kI.cr m) (CI * D.eps (m - 1) ^ min (ocDelta α q / 4) τe)
     (Gr.mass law) (Gr.marker law) htptf hρpos hρE hρe hlengthop
-    (fun v => Buffer.birth_compMass_pos hqD hΛD law v.1)
-    (fun v => Buffer.birth_compMarker_pos hqD hΛD law v.1) hled hsmall.le hSzero
+    (fun v => Buffer.birth_compMass_pos hqD hΛD law v.val)
+    (fun v => Buffer.birth_compMarker_pos hqD hΛD law v.val) hled hsmall.le hSzero
   rw [hkap] at hop'
   have hφ : IsAdmissibleStream (D.Φ (m - 1)) := (hseq.2 m hm1).choose
   let αv := Buffer.actualDriftJetConstant * ocA α q Λ (m - 1)

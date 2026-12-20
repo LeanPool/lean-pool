@@ -140,7 +140,7 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ (r : ℕ), BorelSpace (hr r)] [(
   (hr r)] in
 /-- Truncation does not increase the weighted norm (any weights with `π ≥ 0`). -/
 theorem weightedNorm_truncate_le' {S : Finset Comp} {K L : ℕ} (hKL : K ≤ L) (ρ : ℝ)
-    (π w : CompIn S → ℝ) (hπ : ∀ v, 0 ≤ π v) (f : ∀ v : CompIn S, TorusHk L (hr v.1.root)) :
+    (π w : CompIn S → ℝ) (hπ : ∀ v, 0 ≤ π v) (f : ∀ v : CompIn S, TorusHk L (hr v.val.root)) :
     weightedNorm ρ π w (fun v => truncateTorusHk hKL (f v)) ≤ weightedNorm ρ π w f := by
   unfold weightedNorm massNormSq
   refine Real.sqrt_le_sqrt (Finset.sum_le_sum fun v _ => mul_le_mul_of_nonneg_left
@@ -152,10 +152,10 @@ omit [∀ (r : ℕ), BorelSpace (hr r)] [(r : ℕ) → MeasurableSpace (hr r)] i
 theorem regSolution_truncate {R : GenStage D hr Dm b j₀} {P : ProvParams}
     {seedK freshK : ℕ → KernelSpec} {φ₀ : Vec 2 → ℝ} {hφ₀ : Integrable φ₀} {ν : ℝ}
     {bv : ℝ → Vec 2 → Vec 2} {tp tf : ℝ} {Naux k : ℕ} (hkN : k ≤ Naux)
-    {Y0b : ∀ v : CompIn R.comps, TorusHk Naux (hr v.1.root)}
-    {Yb : ∀ v : CompIn R.comps, ℝ → TorusHk Naux (hr v.1.root)}
-    {Ywb : ∀ v : CompIn R.comps, ℝ → TorusHk (Naux + 1) (hr v.1.root)}
-    {Ykb : ∀ v u (_ : R.fam.Γ v u), ℝ → TorusHk (Naux + Dm - 1) (hr u.1.root)}
+    {Y0b : ∀ v : CompIn R.comps, TorusHk Naux (hr v.val.root)}
+    {Yb : ∀ v : CompIn R.comps, ℝ → TorusHk Naux (hr v.val.root)}
+    {Ywb : ∀ v : CompIn R.comps, ℝ → TorusHk (Naux + 1) (hr v.val.root)}
+    {Ykb : ∀ v u (_ : R.fam.Γ v u), ℝ → TorusHk (Naux + Dm - 1) (hr u.val.root)}
     (hsol : R.IsRegSolution P seedK freshK φ₀ hφ₀ ν bv Naux tp tf Y0b (fun _ _ => 0)
       (fun _ _ => 0) Yb Ywb Ykb) :
     R.IsRegSolution P seedK freshK φ₀ hφ₀ ν bv k tp tf (fun v => truncateTorusHk hkN (Y0b v))
@@ -176,7 +176,7 @@ theorem regSolution_congr_w {R : GenStage D hr Dm b j₀} {P : ProvParams}
     {Y0 : ∀ v : CompIn R.comps, TorusHk k (hr v.val.root)}
     {Y : ∀ v : CompIn R.comps, ℝ → TorusHk k (hr v.val.root)}
     {Yw : ∀ v : CompIn R.comps, ℝ → TorusHk (k + 1) (hr v.val.root)}
-    {Yk : ∀ v u (_ : R.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root)}
+    {Yk : ∀ v u (_ : R.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root)}
     (hsol : R.IsRegSolution P seedK freshK φ₀ hφ₀ ν bv k tp tf Y0 (fun _ _ => 0)
       (fun _ _ => 0) Y Yw Yk)
     (Yw' : ∀ v : CompIn R.comps, ℝ → TorusHk (k + 1) (hr v.val.root))
@@ -203,26 +203,26 @@ omit [∀ (r : ℕ), BorelSpace (hr r)] [(r : ℕ) → MeasurableSpace (hr r)] i
 theorem retainedData {G G' R : GenStage D hr Dm b j₀} (law : BirthLaw)
     (hπ : ∀ v, 0 < R.mass law v) (P : ProvParams) (seedK freshK : ℕ → KernelSpec)
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (ν : ℝ) (bv : ℝ → Vec 2 → Vec 2) (m p : ℕ)
-    (tp tf : ℝ) {Nh : ℕ} (h : ∀ v : CompIn G.comps, TorusHk Nh (hr v.1.root)) (Naux k : ℕ)
+    (tp tf : ℝ) {Nh : ℕ} (h : ∀ v : CompIn G.comps, TorusHk Nh (hr v.val.root)) (Naux k : ℕ)
     (hk : k + 1 ≤ Naux)
-    (Y0b : ∀ v : CompIn R.comps, TorusHk Naux (hr v.1.root))
-    (Yb : ∀ v : CompIn R.comps, ℝ → TorusHk Naux (hr v.1.root))
-    (Ywb : ∀ v : CompIn R.comps, ℝ → TorusHk (Naux + 1) (hr v.1.root))
-    (Ykb : ∀ v u (_ : R.fam.Γ v u), ℝ → TorusHk (Naux + Dm - 1) (hr u.1.root))
+    (Y0b : ∀ v : CompIn R.comps, TorusHk Naux (hr v.val.root))
+    (Yb : ∀ v : CompIn R.comps, ℝ → TorusHk Naux (hr v.val.root))
+    (Ywb : ∀ v : CompIn R.comps, ℝ → TorusHk (Naux + 1) (hr v.val.root))
+    (Ykb : ∀ v u (_ : R.fam.Γ v u), ℝ → TorusHk (Naux + Dm - 1) (hr u.val.root))
     (hsol : R.IsRegSolution P seedK freshK φ₀ hφ₀ ν bv Naux tp tf Y0b (fun _ _ => 0)
       (fun _ _ => 0) Yb Ywb Ykb)
     (htr : IsRetainedTrace G R m p tp h Y0b)
-    (aY : ℝ → Vec 2 → ∀ v : CompIn R.comps, hr v.1.root)
+    (aY : ℝ → Vec 2 → ∀ v : CompIn R.comps, hr v.val.root)
     (hret : ∀ v, ∀ t ∈ Set.Icc tp tf, IsClassicalRep (Yb v t) (fun x => aY t x v) Naux)
     (hvc : ∀ s ∈ Set.Icc tp tf, Continuous (bv s))
     (hvb : ∀ s ∈ Set.Icc tp tf, ∃ M, ∀ x, ‖bv s x‖ ≤ M)
     (hD : 2 ≤ Dm) (c : ℕ → ℝ) (hS : RegClause G' R P seedK freshK φ₀ hφ₀ k tp tf c)
     (ρ B : ℝ) (hY0b : weightedNorm ρ (R.mass law) (R.marker law) Y0b ≤ B) :
-    ∃ (Y0k : ∀ v : CompIn R.comps, TorusHk k (hr v.1.root))
-      (Yk : ∀ v : CompIn R.comps, ℝ → TorusHk k (hr v.1.root))
-      (Ywk : ∀ v : CompIn R.comps, ℝ → TorusHk (k + 1) (hr v.1.root))
-      (Ykk : ∀ v u (_ : R.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root))
-      (yom : ∀ v u (_ : G'.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root)),
+    ∃ (Y0k : ∀ v : CompIn R.comps, TorusHk k (hr v.val.root))
+      (Yk : ∀ v : CompIn R.comps, ℝ → TorusHk k (hr v.val.root))
+      (Ywk : ∀ v : CompIn R.comps, ℝ → TorusHk (k + 1) (hr v.val.root))
+      (Ykk : ∀ v u (_ : R.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root))
+      (yom : ∀ v u (_ : G'.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root)),
       R.IsRegSolution P seedK freshK φ₀ hφ₀ ν bv k tp tf Y0k (fun _ _ => 0) (fun _ _ => 0)
         Yk Ywk Ykk ∧
       IsRetainedTrace G R m p tp h Y0k ∧
@@ -236,13 +236,13 @@ theorem retainedData {G G' R : GenStage D hr Dm b j₀} (law : BirthLaw)
   have hkN : k ≤ Naux := by omega
   have hk1 : k + 1 ≤ Naux := hk
   have hDk : k + Dm - 1 ≤ Naux + Dm - 1 := by omega
-  let Y0k : ∀ v : CompIn R.comps, TorusHk k (hr v.1.root) :=
+  let Y0k : ∀ v : CompIn R.comps, TorusHk k (hr v.val.root) :=
     fun v => truncateTorusHk hkN (Y0b v)
-  let Yk : ∀ v : CompIn R.comps, ℝ → TorusHk k (hr v.1.root) :=
+  let Yk : ∀ v : CompIn R.comps, ℝ → TorusHk k (hr v.val.root) :=
     fun v t => truncateTorusHk hkN (Yb v t)
-  let Ywk : ∀ v : CompIn R.comps, ℝ → TorusHk (k + 1) (hr v.1.root) :=
+  let Ywk : ∀ v : CompIn R.comps, ℝ → TorusHk (k + 1) (hr v.val.root) :=
     fun v t => truncateTorusHk hk1 (Yb v t)
-  let Ykk : ∀ v u (_ : R.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root) :=
+  let Ykk : ∀ v u (_ : R.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root) :=
     fun v u γ t => truncateTorusHk hDk (Ykb v u γ t)
   have hsol' : R.IsRegSolution P seedK freshK φ₀ hφ₀ ν bv k tp tf Y0k (fun _ _ => 0)
       (fun _ _ => 0) Yk Ywk Ykk := by

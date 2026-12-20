@@ -327,12 +327,12 @@ def FSStepDiagShift : Prop :=
     [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)]
     [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (P : ProvParams) (Mn : SuccMenu) (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)),
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)),
     SplitInput P Mn G G' depth CcT →
     ∀ (W : SplitWitness P Mn G G') (p : OddSlot) (t : ℝ), G'.fam.weight p t ≠ 0 →
-    ∀ (x : Vec 2) (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root),
+    ∀ (x : Vec 2) (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root),
       (∀ v, ContDiff ℝ ((Mn.N + Dm : ℕ) : ℕ∞) (fun y => a t y v)) →
-    ∀ (v : CompIn G.comps) (ℓ : hr v.1.root →L[ℝ] ℝ) (x' : Vec 2) (j : Fin 2),
+    ∀ (v : CompIn G.comps) (ℓ : hr v.val.root →L[ℝ] ℝ) (x' : Vec 2) (j : Fin 2),
       diagFluxCtx D b j₀ Dm G.level (Mn.lenFactor * liftLength D G.level) Mn.N W.Cc0 t
           (fsCtx G' p t x) ((D.eps G'.level)⁻¹ • ((G'.fam.piece p).material t).symm x)
           (fun y => ℓ (a t (x + y) v)) x' j =
@@ -345,12 +345,12 @@ def FSStepAlgebraConcl : Prop :=
     [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)]
     [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (P : ProvParams) (Mn : SuccMenu) (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)),
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)),
     SplitInput P Mn G G' depth CcT →
     ∀ (W : SplitWitness P Mn G G') (K : ℕ) (ta tb : ℝ)
-      (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root), FSField Mn G K ta tb g →
+      (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root), FSField Mn G K ta tb g →
     ∀ v : CompIn G.comps, ∀ t ∈ Set.Icc ta tb, ∀ x : Vec 2, ∀ p : OddSlot,
-      G'.fam.weight p t ≠ 0 → ∀ (ℓ : hr v.1.root →L[ℝ] ℝ) (κ : Fin 2),
+      G'.fam.weight p t ≠ 0 → ∀ (ℓ : hr v.val.root →L[ℝ] ℝ) (κ : Fin 2),
       fsEulerRead Mn G G' W.Cc0 p t x (fun y => ℓ (g t y v)) κ =
         -ℓ (covTemporalAt Mn G G.level Mn.N Mn.p CcT g v t x κ)
 
@@ -376,7 +376,7 @@ theorem fs_algebra_of_steps (SS : FSStepStrain) (SD : FSStepDiagShift) : FSStepA
   have hAp : ContDiff ℝ ((2 * Mn.p : ℕ) : ℕ∞) (fun y => g t y v) :=
     (hgt v).of_le (by exact_mod_cast (by omega : 2 * Mn.p ≤ K))
   -- the functional
-  set Λ : (Fin 2 → hr v.1.root) →L[ℝ] ℝ := -(ℓ.comp (ContinuousLinearMap.proj κ)) with hΛ
+  set Λ : (Fin 2 → hr v.val.root) →L[ℝ] ℝ := -(ℓ.comp (ContinuousLinearMap.proj κ)) with hΛ
   have hΛ' : ∀ κ' : Fin 2, ∀ y, -ℓ (menuTemporalFlux Mn G G.level Mn.N Mn.p CcT g t v y κ') =
       (-(ℓ.comp (ContinuousLinearMap.proj κ'))) (menuTemporalFlux Mn G G.level Mn.N Mn.p CcT g t v
         y) :=
@@ -508,11 +508,11 @@ open scoped Classical in
 theorem sml_termStep (hbk : RootSourceBookkeepingStatement)
     (h4 : TransferredIdentityEulerianOnStatement) (P : ProvParams) (Mn : SuccMenu)
     (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
     (hin : SplitInput P Mn G G' depth CcT) (W : SplitWitness P Mn G G')
-    (g : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (g : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (hg : ∀ v, ContDiff ℝ (⊤ : ℕ∞) (fun y => g y v)) (v : CompIn G.comps)
-    (ℓ : hr v.1.root →L[ℝ] ℝ) (j : Fin 2) (t : ℝ) (x : Vec 2) :
+    (ℓ : hr v.val.root →L[ℝ] ℝ) (j : Fin 2) (t : ℝ) (x : Vec 2) :
     SmlTermStep P Mn G G' W g v ℓ j t x := by
   intro v' u' γ'
   obtain ⟨-, hii, -⟩ := hbk P Mn G G' hin.stage hin.successor W
@@ -651,8 +651,8 @@ theorem gluedFluxOp_zero (D : OCData) (m : ℕ) (t : ℝ) (f : Vec 2 → ℝ) (x
 open scoped Classical in
 /-- **The direct transports are the direct parts of the one-edge paths.** -/
 theorem sum_dirTerm_eq (G : GenStage D hr Dm b j₀) (depth : ℕ)
-    (g : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (v : CompIn G.comps)
-    (ℓ : hr v.1.root →L[ℝ] ℝ) (t : ℝ) (x : Vec 2) {Dord nMax : ℕ}
+    (g : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (v : CompIn G.comps)
+    (ℓ : hr v.val.root →L[ℝ] ℝ) (t : ℝ) (x : Vec 2) {Dord nMax : ℕ}
     (hvan : ∀ (p : OddSlot) (c : StageCtx D b j₀ G.level p) (v' u : CompIn G.comps)
       (γ : G.fam.Γ v' u) (d : ℕ) (I : DerivativeWord2 (d - 1)), Dord < d →
         G.fam.flux p c v' u γ d I = fun _ _ _ => 0)
@@ -1080,7 +1080,7 @@ theorem sourceMeanLetterSum_of_steps (hT : SmoothJetRealizationStatement)
     SourceMeanLetterSumStatement := by
   intro h1 h4 h5 hr _ _ _ _ _ _ D Dm b j₀ P seedK freshK φ₀ Mn G G' depth CcT hin K hK ta tb g hg
     v t ht x
-  have hex : ∀ u : CompIn G.comps, ∃ T : Vec 2 → hr u.1.root, ContDiff ℝ (⊤ : ℕ∞) T ∧
+  have hex : ∀ u : CompIn G.comps, ∃ T : Vec 2 → hr u.val.root, ContDiff ℝ (⊤ : ℕ∞) T ∧
       ∀ (r : ℕ) (I : DerivativeWord2 r), r ≤ K →
         orderedDerivative I T x = orderedDerivative I (fun y => g t y u) x :=
     fun u => hT K _ (hg u t ht).1 x

@@ -113,7 +113,7 @@ order `n`. -/
 theorem WeakPassageAt.eddy_record (x : WeakPassageAt plan) (w : CaseWitness x)
     (v' u' : CompIn (x.stage (x.i - 1)).comps) (γ' : (x.stage (x.i - 1)).fam.Γ v' u')
     {v₀ : CompIn (x.stage x.i).comps} {wd : List WordLetter} {n : ℕ}
-    (hs : (w.e v' u' γ').1 = .eddy v₀ wd n) :
+    (hs : (w.e v' u' γ').val = .eddy v₀ wd n) :
     ((x.stage (x.i - 1)).fam.identity v' u' γ').record.size =
         x.inst.D.eps ((x.stage x.i).level - 1) ^ (-x.inst.physical.η₀) *
           x.inst.D.weakPe (x.stage x.i).level ^ 2 ∧
@@ -358,7 +358,7 @@ theorem weakEddy_entry (hplan : WeakComplexContextPlanOK plan) (hLw : WeakInhPla
     (hW : WeakCertified C (weakReserve x.inst x.i) (weakWeight x.inst x.i) (x.stage x.i))
     (w : CaseWitness x) (v' u' : CompIn (x.stage (x.i - 1)).comps)
     (γ' : (x.stage (x.i - 1)).fam.Γ v' u') {v₀ : CompIn (x.stage x.i).comps}
-    {wd : List WordLetter} {n : ℕ} (hs : (w.e v' u' γ').1 = .eddy v₀ wd n) :
+    {wd : List WordLetter} {n : ℕ} (hs : (w.e v' u' γ').val = .eddy v₀ wd n) :
     WeakLedgerEntry x (Keddy plan x.inst.request C) (weakReserve x.inst (x.i - 1))
       (weakWeight x.inst (x.i - 1)) v' u' γ' := by
   intro d I kk
@@ -390,7 +390,7 @@ theorem weakEddy_entry (hplan : WeakComplexContextPlanOK plan) (hLw : WeakInhPla
     hkap _ (by omega)
   have hkap' : x.inst.D.kap (x.stage (x.i - 1)).level = x.inst.D.κ x.inst.M := hkap _ (by omega)
   -- the source
-  have hV := (w.e v' u' γ').2.1
+  have hV := (w.e v' u' γ').property.1
   rw [hs] at hV
   obtain ⟨-, -, hn2, -⟩ := hV
   have hrec := x.eddy_record w v' u' γ' hs
@@ -547,7 +547,7 @@ theorem weakEddyLedger (hplan : WeakComplexContextPlanOK plan) (hLw : WeakInhPla
     (hHR : WeakHighReserveLiftsStatement plan) : WeakEddyLedgerStatement plan (Keddy plan) := by
   intro x C _ hW
   refine ⟨Keddy_nonneg plan x.inst.request C, fun w v' u' γ' hne => ?_⟩
-  generalize hs : (w.e v' u' γ').1 = s at hne
+  generalize hs : (w.e v' u' γ').val = s at hne
   cases s with
   | inherited => exact False.elim (hne trivial)
   | eddy v₀ wd n => exact weakEddy_entry hplan hLw hHR x hW w v' u' γ' hs
@@ -601,11 +601,11 @@ theorem fluxRecenterCovariant_of_presentation (hζ : IsFastProfile D.ζ)
   intro p c v u γ d I t Y z hadm
   by_cases hd : 2 ≤ d
   · rw [P.represents p c v u γ d I t Y z hd, P.represents p ⟨_, hadm⟩ v u γ d I t 0 z hd]
-    have h0 : (c.1.recenter D (D.eps (G.level - 1) • Y)).recenter D (D.eps (G.level - 1) • 0) =
-        c.1.recenter D (D.eps (G.level - 1) • Y) := by
+    have h0 : (c.val.recenter D (D.eps (G.level - 1) • Y)).recenter D (D.eps (G.level - 1) • 0) =
+        c.val.recenter D (D.eps (G.level - 1) • Y) := by
       rw [smul_zero, GenSem.recenter_zero D hζ]
-    have hadm' : IsAdmissibleChain D b j₀ G.level p.1
-        ((c.1.recenter D (D.eps (G.level - 1) • Y)).recenter D (D.eps (G.level - 1) • 0)) := by
+    have hadm' : IsAdmissibleChain D b j₀ G.level p.val
+        ((c.val.recenter D (D.eps (G.level - 1) • Y)).recenter D (D.eps (G.level - 1) • 0)) := by
       rw [h0]; exact hadm
     rw [ite_eq_left_of_eq_true _ _ (eq_true hadm), ite_eq_left_of_eq_true _ _ (eq_true hadm'), h0]
   · rw [G.fam.flux_zero p c v u γ d I (fun h => hd h.1),
@@ -657,8 +657,8 @@ theorem familyLiftData_G_eq_of_histEq (hζ : IsFastProfile D.ζ) {A A' : RealCha
 def weakPassagePresentation {P : ProvParams} {Mn : WeakMenu} {rW : ℝ} {Din : ℕ}
     {G G' : GenStage D ScalarH Dm b j₀} (w : WeakPassageWitness P Mn rW Din G G')
     (hlev : G.level = G'.level + 1) : QuietPresentation G' where
-  source v' u' γ' := .transfer ((w.e v' u' γ').1.lam G.level Mn.η0) (w.e v' u' γ').1.degree
-    ((w.e v' u' γ').1.fluxOp (D.eps (G.level - 1)) (w.Cc (w.e v' u' γ').1) w.Cc0)
+  source v' u' γ' := .transfer ((w.e v' u' γ').val.lam G.level Mn.η0) (w.e v' u' γ').val.degree
+    ((w.e v' u' γ').val.fluxOp (D.eps (G.level - 1)) (w.Cc (w.e v' u' γ').val) w.Cc0)
   represents p c v' u' γ' d I t Y z hd := by
     rw [w.flux v' u' γ' p c d I t Y z hd]
     simp only [QuietSource.array]
@@ -726,7 +726,7 @@ theorem pathEdges_slowOpenEdgeEq (hζ : IsFastProfile D.ζ) {G : GenStage D Scal
     have hY' : IsAdmissibleChain D b j₀ G.level k.val
         (A'.recenter D (D.eps (G.level - 1) • ((ρ / D.eps (G.level - 1)) • X))) := by
       rw [hsc]; exact hXA'
-    exact (flux_eq_of_histEq hζ hcov hinv k hA hA' hh hs _ _ _ d.1 α hY hY' z).symm
+    exact (flux_eq_of_histEq hζ hcov hinv k hA hA' hh hs _ _ _ d.val α hY hY' z).symm
   · exact List.Forall₂.nil
   · exact List.Forall₂.nil
 
@@ -886,31 +886,31 @@ theorem weakPassage_finerHistory (hζ : IsFastProfile D.ζ) (hΛ : 1 ≤ D.Λ) {
     (hinv : StageHistoryInvariant G Mtop) :
     FinerHistoryInvariant G' (weakPassagePresentation w hlev) Mtop := by
   intro v' u' γ' n _ k ch ch' hsame t ht f
-  obtain ⟨hV, -, -⟩ := (w.e v' u' γ').2
+  obtain ⟨hV, -, -⟩ := (w.e v' u' γ').property
   simp only [weakPassagePresentation, QuietSource.finer]
-  have hA : IsAdmissibleChain D b j₀ G.level k.1 ch.1 := by rw [hlev]; exact ch.2
-  have hA' : IsAdmissibleChain D b j₀ G.level k.1 ch'.1 := by rw [hlev]; exact ch'.2
-  have ht' : t ∈ ocPulseWindow D.α D.q D.Λ G.level k.1 := by rw [hlev]; exact ht
-  have hanc : (ch.1.geom D).2.2 = (ch'.1.geom D).2.2 := by
-    rw [geom_anchor D ch.1 ch.2.2.2.1, geom_anchor D ch'.1 ch'.2.2.2.1, ch.2.1, ch.2.2.2.2.1,
-      ch'.2.1, ch'.2.2.2.2.1]
-  have hh : HistEq (ch.1.geom D) (ch'.1.geom D) (availInterval D Mtop G.level k.1) := by
+  have hA : IsAdmissibleChain D b j₀ G.level k.val ch.val := by rw [hlev]; exact ch.property
+  have hA' : IsAdmissibleChain D b j₀ G.level k.val ch'.val := by rw [hlev]; exact ch'.property
+  have ht' : t ∈ ocPulseWindow D.α D.q D.Λ G.level k.val := by rw [hlev]; exact ht
+  have hanc : (ch.val.geom D).2.2 = (ch'.val.geom D).2.2 := by
+    rw [geom_anchor D ch.val ch.property.2.2.1, geom_anchor D ch'.val ch'.property.2.2.1,
+      ch.property.1, ch.property.2.2.2.1, ch'.property.1, ch'.property.2.2.2.1]
+  have hh : HistEq (ch.val.geom D) (ch'.val.geom D) (availInterval D Mtop G.level k.val) := by
     rw [hlev]
     exact (histEq_iff_sameHistory D _ _ hanc).mpr hsame
-  generalize (w.e v' u' γ').1 = s at hV ⊢
+  generalize (w.e v' u' γ').val = s at hV ⊢
   cases s with
   | inherited wd h π n' =>
     obtain ⟨-, -, hn2, -⟩ := hV
     unfold WeakSource.fluxOp
-    rw [dite_eq_left ⟨hA, k.2⟩, dite_eq_left ⟨hA', k.2⟩]
+    rw [dite_eq_left ⟨hA, k.property⟩, dite_eq_left ⟨hA', k.property⟩]
     exact pathMeanFlux_germ_of_histEq hζ hΛ hc2 hcov hinv k hA hA' hh π Mn.sX Mn.sZ Mn.sX Mn.sZ
-      Mn.N _ _ ((w.lifts (.inherited wd h π n')) k.1 ch.1 ⟨hA, k.2⟩)
-      ((w.lifts (.inherited wd h π n')) k.1 ch'.1 ⟨hA', k.2⟩) n' hn2 ht' f
+      Mn.N _ _ ((w.lifts (.inherited wd h π n')) k.val ch.val ⟨hA, k.property⟩)
+      ((w.lifts (.inherited wd h π n')) k.val ch'.val ⟨hA', k.property⟩) n' hn2 ht' f
   | eddy v₀ wd n' =>
     unfold WeakSource.fluxOp
-    rw [dite_eq_left ⟨hA, k.2⟩, dite_eq_left ⟨hA', k.2⟩]
-    exact weakEddyFlux_germ_of_histEq hζ hc2 k.2 hA hA' hh Mn.sX Mn.sZ Mn.sX Mn.sZ Mn.N _ _
-      (w.lifts0 k.1 ch.1 k.2 hA) (w.lifts0 k.1 ch'.1 k.2 hA') n' ht' f
+    rw [dite_eq_left ⟨hA, k.property⟩, dite_eq_left ⟨hA', k.property⟩]
+    exact weakEddyFlux_germ_of_histEq hζ hc2 k.property hA hA' hh Mn.sX Mn.sZ Mn.sX Mn.sZ Mn.N _ _
+      (w.lifts0 k.val ch.val k.property hA) (w.lifts0 k.val ch'.val k.property hA') n' ht' f
 
 end AVRegularity.Providers.WeakGen
 end
@@ -1144,14 +1144,14 @@ theorem stageHistoryInvariant_of_weakEncoding {N J : ℕ} {η₀ : ℝ} {rootM r
     (h : StageHistoryInvariant G Mtop) : StageHistoryInvariant Gw Mtop := by
   obtain ⟨hlev, -, -, -, -, -, Cθ, e, idx, -, -, hid⟩ := henc
   let hctx : ∀ {p : OddSlot}, StageCtx D b j₀ Gw.level p → StageCtx D b j₀ G.level p :=
-    fun {p} c => ⟨c.1, by rw [← hlev]; exact c.2⟩
+    fun {p} c => ⟨c.val, by rw [← hlev]; exact c.property⟩
   intro p ch ch' hs t ht v' u' γ' d I z
   obtain ⟨v, rfl⟩ := ι.surjective v'
   obtain ⟨u, rfl⟩ := ι.surjective u'
   obtain ⟨γ, rfl⟩ := (e v u).surjective γ'
   have hflux := fun (c : StageCtx D b j₀ Gw.level p) =>
     (hid v u γ).2.2.2.2.2.2.2.2.2 p c (hctx c) rfl d I t
-  have hs' : SameHistoryGeometry D Mtop G.level p.val ch.1 ch'.1 := by
+  have hs' : SameHistoryGeometry D Mtop G.level p.val ch.val ch'.val := by
     rw [← hlev]; exact hs
   have ht' : t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val := by rw [← hlev]; exact ht
   have hG := h p (hctx ch) (hctx ch') hs' t ht' v u γ d I z

@@ -360,7 +360,7 @@ omit [∀ (r : ℕ), FiniteDimensional ℝ (hr r)] in
 /-- The Hilbert lift of the piece, read at the native context and restricted to `g + 1` grades. -/
 theorem hl_hilbert_native {P : ProvParams} {Mn : SuccMenu} {G : GenStage D hr Dm b j₀}
     (hin : StageSuccessor.Input P Mn G) (ρ : ℝ) {depth : ℕ}
-    {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)} {k : ℤ} (hk : Odd k)
+    {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)} {k : ℤ} (hk : Odd k)
     (hadm : IsAdmissibleChain D b j₀ G.level k (nativeChain G.level k))
     (hlift : HLHilbertLift Mn G ρ depth k hk CcT) {g : ℕ} (hd : g ≤ depth) :
     IsLiftSequence (familyLiftData D G.level k (nativeChain G.level k) ρ
@@ -375,7 +375,7 @@ theorem hl_hilbert_native {P : ProvParams} {Mn : SuccMenu} {G : GenStage D hr Dm
 theorem hl_decomposed_of_two_le {P : ProvParams} {Mn : SuccMenu} {G : GenStage D hr Dm b j₀}
     (hin : StageSuccessor.Input P Mn G) (hE : ActualFluxJointSmooth G)
     (hsX : Mn.N + Dm + 2 ≤ Mn.sX) (hsZ : Mn.N + Dm + 2 ≤ Mn.sZ) (ρ : ℝ) {depth : ℕ}
-    {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)} {k : ℤ} (hk : Odd k)
+    {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)} {k : ℤ} (hk : Odd k)
     (hadm : IsAdmissibleChain D b j₀ G.level k (nativeChain G.level k))
     (hlift : HLHilbertLift Mn G ρ depth k hk CcT)
     (hne : (HLWindow D G k).Nonempty) {g : ℕ} (hd : g + 1 ≤ depth)

@@ -71,11 +71,11 @@ def RightPulseReadStatement : Prop :=
     [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (P : ProvParams) (Mn : SuccMenu)
     (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)),
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)),
     SplitInput P Mn G G' depth CcT → ∀ (W : SplitWitness P Mn G G')
-      (g : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root),
+      (g : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root),
       (∀ v, ContDiff ℝ (⊤ : ℕ∞) (fun y => g y v)) →
-    ∀ (v : CompIn G.comps) (t : ℝ) (ℓ : hr v.1.root →L[ℝ] ℝ) (j : Fin 2)
+    ∀ (v : CompIn G.comps) (t : ℝ) (ℓ : hr v.val.root →L[ℝ] ℝ) (j : Fin 2)
       (k : ℤ) (hk : Odd k), ocCutoff D.α D.q D.Λ G.level k t ≠ 0 →
     ∀ r ∈ Finset.Icc 1 depth, ∀ n ∈ Finset.Icc 2 (Mn.N + Dm), ∀ y : Vec 2,
       ℓ (pulseMeanFluxEuler (D.cellScaleSq G.level) (Mn.lenFactor * liftLength D G.level)
@@ -99,7 +99,7 @@ def RightPathRegStatement : Prop :=
     [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (P : ProvParams) (Mn : SuccMenu)
     (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)),
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)),
     SplitInput P Mn G G' depth CcT → ∀ (W : SplitWitness P Mn G G') (t : ℝ)
       (k : ℤ), Odd k → ocCutoff D.α D.q D.Λ G.level k t ≠ 0 →
     ∀ r ∈ Finset.Icc 1 depth, ∀ n ∈ Finset.Icc 2 (Mn.N + Dm), ∀ π : StagePath G r,
@@ -116,7 +116,7 @@ def RightPathLinearStatement : Prop :=
     [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (P : ProvParams) (Mn : SuccMenu)
     (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)),
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)),
     SplitInput P Mn G G' depth CcT → ∀ (W : SplitWitness P Mn G G') (t : ℝ)
       (k : ℤ), Odd k → ocCutoff D.α D.q D.Λ G.level k t ≠ 0 →
     ∀ r ∈ Finset.Icc 1 depth, ∀ n ∈ Finset.Icc 2 (Mn.N + Dm), ∀ π : StagePath G r,
@@ -464,12 +464,12 @@ omit [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)] [∀ (r : ℕ), 
 /-- **The glued mean flux is `C^s` in space.** -/
 theorem menuGluedMeanFlux_contDiff {minimumDegree : ℕ} (P : ProvParams) (Mn : SuccMenu)
     (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
     (hin : SourceInput minimumDegree P Mn G G' depth CcT) (s : ℕ)
     (hsX : s + Dm ≤ Mn.sX) (hsZ : s + Dm ≤ Mn.sZ)
     (rs ns : Finset ℕ) (hrs : ∀ r ∈ rs, r ≤ depth)
     (hE : (∃ r ∈ rs, r ≠ 0) → ActualFluxJointSmooth G)
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ)
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (t : ℝ)
     (ha : ContDiff ℝ ((s + Dm + Mn.N : ℕ) : ℕ∞) (a t)) (v : CompIn G.comps) :
     ContDiff ℝ (s : ℕ∞) (fun x => menuGluedMeanFlux Mn G G.level rs ns CcT a t x v) := by
   have hcc := EntryWeakProofs.weakData_cellScaleSq_pos D hin.stage.base hin.stage.profile
@@ -593,7 +593,7 @@ omit [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)] [∀ r, Complete
 /-- The floors of `SourceInput.range` give the orders needed at `s = 2p`. -/
 theorem floors' {minimumDegree : ℕ} (P : ProvParams) (Mn : SuccMenu)
     (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
     (hin : SourceInput minimumDegree P Mn G G' depth CcT) :
     2 * Mn.p + Dm ≤ Mn.sX ∧ 2 * Mn.p + Dm ≤ Mn.sZ := by
   obtain ⟨Dord, nMax, hMax, npad, _, _, _, _, _, h1, h2⟩ := hin.range
@@ -604,10 +604,10 @@ omit [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)] [∀ (r : ℕ), 
   r)] in
 /-- **Clause 2: the mean flux of `P_p g` is `C^{2p}`.** -/
 theorem menuMeanFluxE_contDiff (P : ProvParams) (Mn : SuccMenu) (G G' : GenStage D hr Dm b j₀)
-    (depth : ℕ) (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
+    (depth : ℕ) (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
     (hin : SplitInput P Mn G G' depth CcT)
     (hE : (∃ r ∈ Finset.Icc 1 depth, r ≠ 0) → ActualFluxJointSmooth G) (K : ℕ)
-    (hK : Mn.N + Dm + 4 * Mn.p ≤ K) (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ)
+    (hK : Mn.N + Dm + 4 * Mn.p ≤ K) (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (t : ℝ)
     (hg : ∀ v, ContDiff ℝ (K : ℕ∞) (fun x => g t x v)) (v : CompIn G.comps) :
     ContDiff ℝ ((2 * Mn.p : ℕ) : ℕ∞) (fun y => menuMeanFluxE Mn G G.level Mn.N depth CcT
       (menuCovPRep Mn D G.level Mn.p g) t y v) := by
@@ -624,9 +624,9 @@ omit [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)] [∀ (r : ℕ), 
 /-- **Clause 1: the temporal flux is `C^{2p}`.** -/
 theorem menuTemporalFlux_contDiff {minimumDegree : ℕ} (P : ProvParams) (Mn : SuccMenu)
     (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
     (hin : SourceInput minimumDegree P Mn G G' depth CcT) (K : ℕ) (hK : Mn.N + Dm + 4 * Mn.p ≤ K)
-    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ)
+    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (t : ℝ)
     (hg : ∀ v, ContDiff ℝ (K : ℕ∞) (fun x => g t x v)) (v : CompIn G.comps) :
     ContDiff ℝ ((2 * Mn.p : ℕ) : ℕ∞) (fun y => menuTemporalFlux Mn G G.level Mn.N Mn.p CcT g t v y)
       := by
@@ -962,7 +962,7 @@ omit [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)] [∀ r, Complete
 /-- The joint smoothness of the flux coefficients of the actual contexts of `G`. -/
 theorem actualFluxJointSmooth (P : ProvParams) (Mn : SuccMenu)
     (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
     (hin : SplitInput P Mn G G' depth CcT) :
     ActualFluxJointSmooth G := by
   obtain ⟨k, hG, hpar, hres⟩ := hin.edge
@@ -1050,10 +1050,10 @@ def MenuMeanFluxJetStatement : Prop :=
     [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)]
     [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (P : ProvParams) (Mn : SuccMenu) (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)),
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)),
     SplitInput P Mn G G' depth CcT →
     ∀ (s : ℕ), Mn.N + Dm + 2 * Mn.p ≤ s →
-    ∀ (t : ℝ) (x : Vec 2) (a₁ a₂ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root),
+    ∀ (t : ℝ) (x : Vec 2) (a₁ a₂ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root),
       (∀ v, ContDiff ℝ (↑s : ℕ∞) (fun y => a₁ t y v)) →
       (∀ v, ContDiff ℝ (↑s : ℕ∞) (fun y => a₂ t y v)) →
       (∀ v, SameJetAt s x (fun y => a₁ t y v) (fun y => a₂ t y v)) →

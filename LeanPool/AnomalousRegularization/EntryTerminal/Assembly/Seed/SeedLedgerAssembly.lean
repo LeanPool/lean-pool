@@ -288,12 +288,12 @@ def SeedSchurAtM {X : TermConstruction} (A : TermArgs X) (sXT sZT : ℕ) (nW : �
     ∀ (P : ProvParams) (freshK : ℕ → KernelSpec), ∀ kk ≤ kS.Ks, ∀ w : CompIn seed.comps → ℝ,
       (w = fun _ => 1) ∨ w = seed.marker law →
       SchurBound (Ce * D.eps (M - 1 - 1) ^ (D.q * A.τe))
-        (kernelSchurMatrix (ι := CompIn seed.comps) (h := fun v => ScalarH v.1.root)
-          (Γ := seed.fam.Γ) (G := fun _ u _ => ScalarH u.1.root) (D.kap seed.level)
+        (kernelSchurMatrix (ι := CompIn seed.comps) (h := fun v => ScalarH v.val.root)
+          (Γ := seed.fam.Γ) (G := fun _ u _ => ScalarH u.val.root) (D.kap seed.level)
           (rhoStar D kS.c₀ seed.level) (fun v => seed.mass law v / w v ^ 2) kk A.Ds
           (tp + D.termH M) (a + A.T₀) kS.cker
           (fun v u γ => (seed.kernelOf P seedKc freshK v u γ).width)
-          (fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.1.root))
+          (fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.val.root))
           (fun v u γ d => seed.physCoeff v u γ d.1))
 
 /-- **The envelope input at one level**: an envelope estimate whose input holds at the seed (with

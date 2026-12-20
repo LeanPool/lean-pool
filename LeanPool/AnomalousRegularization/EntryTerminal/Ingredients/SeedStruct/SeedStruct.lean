@@ -84,9 +84,9 @@ theorem succ_records_le {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D hr D
   intro v u γ
   obtain ⟨hT, hO⟩ := htags v u γ
   obtain ⟨hprov, _⟩ := hall v u γ
-  have hval := (e v u γ).2.1
+  have hval := (e v u γ).property.1
   rw [hO, hT.2.2.2.2.1, hT.2.2.1, hT.2.2.2.1, hprov]
-  generalize (e v u γ).1 = s at hval ⊢
+  generalize (e v u γ).val = s at hval ⊢
   cases s with
   | copyDir t v₀ u₀ γ₀ =>
     obtain ⟨hT₀, hO₀⟩ := hG v₀ u₀ γ₀
@@ -339,7 +339,7 @@ theorem seedEncoding_struct {Dt Ds : ℕ} {Pt : ProvParams} {lawT : BirthLaw}
     {Gt : GenStage D ScalarH Dt b j₀} {seed : GenStage D ScalarH Ds b j₀}
     {ι : CompIn Gt.comps ≃ CompIn seed.comps}
     (he : IsSeedEncoding Pt lawT rootM rootR seedKt freshKt seedKc Gt seed ι) :
-    seed.level = Gt.level ∧ (∀ v : CompIn seed.comps, v.1.births = []) ∧
+    seed.level = Gt.level ∧ (∀ v : CompIn seed.comps, v.val.births = []) ∧
       (∀ v u (γ : seed.fam.Γ v u), ∃ k tag, seed.prov v u γ = .seed k tag) ∧
       (∀ H : ℕ, Gt.fam.HasDepthAtMost H → seed.fam.HasDepthAtMost H) ∧
       (∀ (K : ℕ) (ρ : ℝ), (∀ v u (γ : Gt.fam.Γ v u), (Gt.fam.identity v u γ).maxOrder ≤ K ∧
@@ -529,8 +529,8 @@ theorem stage_hasDepthAtMost_mono {hr : ℕ → Type} [∀ r, NormedAddCommGroup
     {G : GenStage D hr Dm b j₀} {H H' : ℕ} (hH : H ≤ H') (hG : G.fam.HasDepthAtMost H) :
     G.fam.HasDepthAtMost H' := by
   intro p
-  obtain ⟨k, hk⟩ := hG (fun j => p ⟨j.1, by have := j.2; omega⟩)
-  exact ⟨⟨k.1, by have := k.2; omega⟩, hk⟩
+  obtain ⟨k, hk⟩ := hG (fun j => p ⟨j.val, by have := j.isLt; omega⟩)
+  exact ⟨⟨k.val, by have := k.isLt; omega⟩, hk⟩
 
 /-- The zero floors (the structure part constrains no seed constant). -/
 def seedStructFloors : SeedFloors where
@@ -584,7 +584,8 @@ theorem seedStruct : SeedStructPart := by
     exact le_max_right _ _
   · -- orders, widths and higher lengths
     exact hsrec A.Dt (D.eps (M - 1)) fun v u γ =>
-      hGt ⟨v.1, Finset.filter_subset _ _ v.2⟩ ⟨u.1, Finset.filter_subset _ _ u.2⟩ γ
+      hGt ⟨v.val, Finset.filter_subset _ _ v.property⟩
+        ⟨u.val, Finset.filter_subset _ _ u.property⟩ γ
   · -- the two mass sums
     obtain ⟨h1, h2⟩ := hsmass law hm hr
     rw [h1, h2]

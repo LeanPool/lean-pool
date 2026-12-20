@@ -987,7 +987,7 @@ theorem weakEncoding_majorant_total (N J : ℕ) (η : ℝ) (rootM rootR : ℕ �
     change _ ≤ Cθ * (Real.sqrt _ * _)
     have hh := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right (hmap v u γ)
       (mul_nonneg (zero_lt_one.trans_le hCθ).le (G.fam.identity v u γ).record.size_nonneg))
-      (Real.sqrt_nonneg (weakMass D N J η u.1 / weakMass D N J η v.1))
+      (Real.sqrt_nonneg (weakMass D N J η u.val / weakMass D N J η v.val))
     simpa only [one_mul, mul_assoc, mul_left_comm] using hh
   calc
     _ ≤ ∑ v, ∑ u, Cθ * ∑ γ : G.fam.Γ v u, weakStoredEdgeWeight G N J η ⟨v, u, γ⟩ :=
@@ -1093,7 +1093,7 @@ theorem readoutLinear_step_contDiff (i : ℕ) (η₀ : ℝ) (G G' : GenStage D S
     (g : CompIn G'.comps → Vec 2 → ℝ) {k : ℕ∞} (hg : ∀ v, ContDiff ℝ k (g v)) (v : CompIn G.comps) :
     ContDiff ℝ k (weakReadoutStep i η₀ G G' g v) := by
   have : weakReadoutStep i η₀ G G' g v = fun x => ∑ v' : CompIn G'.comps,
-      if compParent i v'.val = v.1 then (D.eps (i - 1) ^ η₀) ^ (compWord i v'.val).length * g v' x
+      if compParent i v'.val = v.val then (D.eps (i - 1) ^ η₀) ^ (compWord i v'.val).length * g v' x
         else 0 := rfl
   rw [this]
   refine ContDiff.sum fun v' _ => ?_
@@ -1102,7 +1102,7 @@ theorem readoutLinear_step_contDiff (i : ℕ) (η₀ : ℝ) (G G' : GenStage D S
   · exact contDiff_const
 
 variable (G : GenStage D ScalarH Dm b j₀) (i N depth : ℕ)
-  (CcR : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root)) (t : ℝ)
+  (CcR : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root)) (t : ℝ)
 
 /-- The glued weak lift is additive and homogeneous on `C^N` inputs. -/
 theorem readoutLinear_lift_add_smul (hc : D.cellScaleSq i ≠ 0)

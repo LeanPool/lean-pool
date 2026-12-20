@@ -100,12 +100,12 @@ theorem weak_source_fixed_cap_envelope (F : ChartedFamily ι h D P Ctx)
     let T (d : Finset.Icc 2 D) : ℝ≥0∞ :=
       (((liftEdges clock lam (F.fiber p ctx)) v u d).map fun γ =>
         ENNReal.ofReal ‖γ.map‖ * ∑ I, jetSup S r q (γ.coeff I)).sum
-    let degrees := Finset.univ.filter (fun d : Finset.Icc 2 D => d.1 ≤ cap)
-    have hempty (d : Finset.Icc 2 D) (hd : ¬d.1 ≤ cap) : T d = 0 := by
+    let degrees := Finset.univ.filter (fun d : Finset.Icc 2 D => d.val ≤ cap)
+    have hempty (d : Finset.Icc 2 D) (hd : ¬d.val ≤ cap) : T d = 0 := by
       have he : F.fiber p ctx v u d = [] := by
         apply List.filterMap_eq_nil_iff.mpr
         intro δ _
-        have hn : ¬d.1 ≤ (F.identity v u δ).maxOrder := fun hh => hd (hh.trans (hcap v u δ))
+        have hn : ¬d.val ≤ (F.identity v u δ).maxOrder := fun hh => hd (hh.trans (hcap v u δ))
         simp only [hn, dite_false]
       simp only [T, liftEdges, he, List.map_nil, List.sum_nil]
     have hsum : ∑ d, T d = ∑ d ∈ degrees, T d := by
@@ -115,9 +115,9 @@ theorem weak_source_fixed_cap_envelope (F : ChartedFamily ι h D P Ctx)
       · rfl
       · exact hempty d hd
     have hcard : degrees.card ≤ cap + 1 := by
-      have hinj : Function.Injective (fun d : Finset.Icc 2 D => d.1) := Subtype.val_injective
+      have hinj : Function.Injective (fun d : Finset.Icc 2 D => d.val) := Subtype.val_injective
       rw [← Finset.card_image_of_injective degrees hinj]
-      apply le_trans (Finset.card_le_card (show degrees.image (fun d => d.1) ⊆
+      apply le_trans (Finset.card_le_card (show degrees.image (fun d => d.val) ⊆
           Finset.range (cap + 1) from ?_)) (by rw [Finset.card_range])
       intro k hk
       obtain ⟨d, hd, rfl⟩ := Finset.mem_image.mp hk
@@ -132,7 +132,7 @@ theorem weak_source_fixed_cap_envelope (F : ChartedFamily ι h D P Ctx)
         _ ≤ ∑ _d ∈ degrees, ENNReal.ofReal (2 ^ cap * A r q *
             ∑ δ, ‖(F.identity v u δ).map‖ * (F.identity v u δ).record.size) :=
           Finset.sum_le_sum fun d _ => weak_liftedFiber_fixed_cap_price F cap hcap p ctx v u d
-            S clock lam (A r q) (hA r q) r q (fun δ hd I => hjet v u δ d.1 hd I r hr q hq)
+            S clock lam (A r q) (hA r q) r q (fun δ hd I => hjet v u δ d.val hd I r hr q hq)
         _ = ENNReal.ofReal ((degrees.card : ℝ) * (2 ^ cap * A r q *
             ∑ δ, ‖(F.identity v u δ).map‖ * (F.identity v u δ).record.size)) := by
           rw [← ENNReal.ofReal_sum_of_nonneg (fun _ _ =>
@@ -234,7 +234,7 @@ structure WeakPositiveSlot {D : OCData} {Dm : ℕ} {bw : ℝ} {j₀ : ℕ}
   cap_ge : 2 ≤ cap
   cap_le : cap ≤ P.capMax
   /-- Lift operator data for the slot's component fibres. -/
-  Q : LiftOperatorData (CompIn G.comps) (fun v => ScalarH v.1.root) cap
+  Q : LiftOperatorData (CompIn G.comps) (fun v => ScalarH v.val.root) cap
   /-- Matrix of nonnegative bounds for coupling the component fibres. -/
   price : CompIn G.comps → CompIn G.comps → ℝ
   metric_eq : Q.G = (weakPositiveNativeData i G slot ρ).G
@@ -250,8 +250,8 @@ structure WeakPositiveSlot {D : OCData} {Dm : ℕ} {bw : ℝ} {j₀ : ℕ}
         EntryWeakProofs.SlowOpenEdgeEq Set.univ t
           (EntryWeakProofs.restrictConstituentEdges cap hcap
             (weakPositiveNativeData i G slot ρ).edge) Q.edge
-  source_eq : ∀ (Cc : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root))
-    (a₀ : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.1.root) (hh n : ℕ) (_hn : n ≤ N)
+  source_eq : ∀ (Cc : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root))
+    (a₀ : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.val.root) (hh n : ℕ) (_hn : n ≤ N)
     (t : ℝ), t ∈ Set.Icc (weakSlotLeft D i slot.val) (weakSlotRight D i slot.val) → ∀ X z,
       liftCellSource Q Cc a₀ hh n t X z =
         liftCellSource (weakPositiveNativeData i G slot ρ) Cc a₀ hh n t X z
@@ -266,7 +266,7 @@ structure WeakPositiveSlot {D : OCData} {Dm : ℕ} {bw : ℝ} {j₀ : ℕ}
     (max P.fastOrder (P.fastOrder + 2) + H * cap + 2 * N + 2 * cap)
     P.CG P.Cw P.Cj price P.S
   /-- Lift coefficients indexed by hierarchy level and derivative order. -/
-  coeff : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root)
+  coeff : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root)
   sequence : IsLiftSequence Q (P.slowOrder + cap + 2)
     (max (P.fastOrder + 1) (P.fastOrder + 2))
     (weakSlotLeft D i slot.val) (weakSlotRight D i slot.val) N H coeff
@@ -344,7 +344,7 @@ def WeakPositiveIdentified {D : OCData} {Dm : ℕ} {bw : ℝ} {j₀ : ℕ} {N H 
     {P : WeakPositiveParameters N H U} {i : ℕ} {G : GenStage D ScalarH Dm bw j₀}
     {π : CompIn G.comps → ℝ} {slot : OddSlot} {ρ : ℝ}
     (A : WeakPositiveSlot P i G π slot ρ)
-    (Cc : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root)) : Prop :=
+    (Cc : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root)) : Prop :=
   (∀ hh, hh ≤ H → ∀ n m (a : DerivativeWord2 m) t,
     t ∈ Set.Icc (weakSlotLeft D i slot.val) (weakSlotRight D i slot.val) → ∀ X z v u,
       Cc hh n m a t X z v u = A.coeff hh n m a t X z v u) ∧

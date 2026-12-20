@@ -140,7 +140,7 @@ theorem extended_successor_record_lengths (P : ProvParams) (Mn : SuccMenu)
   obtain ⟨hprov, _⟩ := hall v u γ
   rw [hT.2.2.1, hprov] at hbe
   rw [hT.2.2.2.1, hprov]
-  generalize (e v u γ).1 = src at hbe ⊢
+  generalize (e v u γ).val = src at hbe ⊢
   cases src with
   | copyDir t v₀ u₀ γ₀ =>
     simp only [SuccSource.prov] at hbe ⊢
@@ -187,7 +187,7 @@ theorem extended_successor_kernel_regularizers (P : ProvParams) (Mn : SuccMenu)
     kernel_regularizer_of_scalar (F := hr r) φ₀ hφ₀ (freshK (G.level - 1)) hfresh
   have hkeys := actual_successor_kernel_key_property P Mn G G' hs Q hOld hFresh
   intro v u γ
-  exact hkeys v u γ u.1.root
+  exact hkeys v u γ u.val.root
 end
 
 /-! The actual flux of arbitrary supplied higher Sobolev inputs exists at every time.
@@ -259,9 +259,9 @@ theorem grade_row_supplied_flux_raw
     (i : ι) (t : ℝ) (ht : t ∈ Set.Icc a b) :
     (gradeRowSuppliedFlux P Z i t).toFunction.jet (valueIndex2 k)
       =ᵐ[volume.restrict AVenhance.unitCube] fun x =>
-        ∑ j, ∑ γ, ∑ d, P.B i j γ d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+        ∑ j, ∑ γ, ∑ d, P.B i j γ d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
           (Z i j γ t).toFunction.jet
-            ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, word⟩ x) := by
+            ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, word⟩ x) := by
   classical
   unfold gradeRowSuppliedFlux
   simp only [Set.projIcc_of_mem P.htime ht]

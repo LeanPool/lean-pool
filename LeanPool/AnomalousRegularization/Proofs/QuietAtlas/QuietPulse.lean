@@ -601,8 +601,8 @@ structure QuietPresentation (G : GenStage D hr Dm b j₀) where
   represents : ∀ p (c : StageCtx D b j₀ G.level p) v u (γ : G.fam.Γ v u)
       d (I : DerivativeWord2 (d - 1)) t Y z, 2 ≤ d →
     G.fam.flux p c v u γ d I t Y z =
-      if IsAdmissibleChain D b j₀ G.level p.1 (c.val.recenter D (D.eps (G.level - 1) • Y)) then
-        (source v u γ).array D Dm b j₀ G.level p.1 t
+      if IsAdmissibleChain D b j₀ G.level p.val (c.val.recenter D (D.eps (G.level - 1) • Y)) then
+        (source v u γ).array D Dm b j₀ G.level p.val t
           (c.val.recenter D (D.eps (G.level - 1) • Y)) z d I
       else 0
 
@@ -611,7 +611,7 @@ open scoped Classical in
 The contexts, including all their earlier parameters, are fixed. -/
 def QuietPhaseBlind (G : GenStage D hr Dm b j₀) (P : QuietPresentation G) (U : Set ℝ) : Prop :=
   ∀ v u (γ : G.fam.Γ v u) p (ch : StageCtx D b j₀ G.level p) t,
-    t ∈ U → t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1 →
+    t ∈ U → t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val →
     ∀ k : ℤ, Odd k → ocCutoff D.α D.q D.Λ (G.level + 1) k t ≠ 0 →
     ∀ n ∈ (P.source v u γ).degrees, ∀ z z' : Vec 2, ∀ f : Vec 2 → ℝ,
       (P.source v u γ).finer D Dm G.level n k t (ch.val.appendChild D k t z) f =ᶠ[𝓝 0]
@@ -640,10 +640,10 @@ def QuietSourcePhaseStatement : Prop :=
   ∀ (G : GenStage D hr Dm b j₀) (P : QuietPresentation G) (Mtop : ℕ) (U : Set ℝ),
     1 ≤ D.Λ → IsFastProfile D.ζ → IsHistoryQuiet D Mtop G.level U → QuietPhaseBlind G P U →
     ∀ p (ch : StageCtx D b j₀ G.level p) t, t ∈ U →
-      t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1 →
+      t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val →
       ∀ v u (γ : G.fam.Γ v u) d (I : DerivativeWord2 (d - 1)), 2 ≤ d → ∀ z z' : Vec 2,
-        (P.source v u γ).array D Dm b j₀ G.level p.1 t ch.val z d I =
-          (P.source v u γ).array D Dm b j₀ G.level p.1 t ch.val z' d I
+        (P.source v u γ).array D Dm b j₀ G.level p.val t ch.val z d I =
+          (P.source v u γ).array D Dm b j₀ G.level p.val t ch.val z' d I
 
 open scoped Classical in
 /-- The phase-transfer layer: QC1 of the finer outputs gives phase blindness of the produced
@@ -652,7 +652,7 @@ def QuietPhaseTransferStatement : Prop :=
   ∀ (G : GenStage D hr Dm b j₀) (P : QuietPresentation G) (Mtop : ℕ) (U : Set ℝ),
     1 ≤ D.Λ → IsFastProfile D.ζ → IsHistoryQuiet D Mtop G.level U → QuietPhaseBlind G P U →
     ∀ p (ch : StageCtx D b j₀ G.level p) t, t ∈ U →
-      t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1 →
+      t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val →
       ∀ v u (γ : G.fam.Γ v u) d (I : DerivativeWord2 (d - 1)) (Y z z' : Vec 2),
         G.fam.flux p ch v u γ d I t Y z = G.fam.flux p ch v u γ d I t Y z'
 

@@ -48,7 +48,7 @@ def IdentityLiftTail {B : WeakCoefficientBase} (A : WeakCoefficientPhysical B) (
   ∀ (D : OCData), D.α = B.α → D.q = B.q → D.Λ = Λ → D.ζ = B.ζ →
     IsOCStreamSeq B.α B.q Λ B.ζ D.Φ → IsOCBandChain B.α B.q Λ B.ζ M D.κ → D.term = M →
   ∀ (PW : ProvParams) (Dm : ℕ) (stage : ℕ → GenStage D ScalarH Dm A.bw j₀)
-    (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.1.root))
+    (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.val.root))
     (W : (i : ℕ) → ℝ → (CompIn (stage i).comps → Vec 2 → ℝ) → Vec 2 → ℝ),
     IsWeakConstruction D PW (⟨A.Nw, A.Rw, sX, sZ, A.η₀, M + A.Jw⟩ : WeakMenu) M A.Jw
       (D.termRW A.σw M) 0 stage →
@@ -196,7 +196,7 @@ radius `c > 0`. -/
 theorem identityB2_level_bound (hok : IdentityLiftPlanOK plan) (s : WeakEntrySchedule g)
     {c : ℝ} (hc : 0 < c) {i : ℕ} (hMi : x.M ≤ i) (hi : i ≤ x.M + A.Jw) (t : ℝ)
     (z : ∀ v : CompIn (g.stage i).comps,
-      TorusHk ((x.M + A.Jw - i) * A.Nw + 5) (ScalarH v.1.root))
+      TorusHk ((x.M + A.Jw - i) * A.Nw + 5) (ScalarH v.val.root))
     (az : CompIn (g.stage i).comps → Vec 2 → ℝ)
     (haz : ∀ v, IsClassicalRep (z v) (az v) ((x.M + A.Jw - i) * A.Nw + 3)) :
     CsNormLe B.s (s.W i t az)
@@ -216,7 +216,7 @@ theorem identityB2_level_bound (hok : IdentityLiftPlanOK plan) (s : WeakEntrySch
     have hΛ1 : 1 ≤ x.D.Λ := by rw [x.base_eq]; exact (by norm_num : 1 ≤ 128).trans x.base128
     have he : 0 < x.D.eps i := Construction.Stream.ocEpsilon_pos hΛ1
     have := EntryTerminal.Route.sqrt_massNormSq_mono_radius
-      (S := fun v : CompIn (g.stage i).comps => ScalarH v.1.root)
+      (S := fun v : CompIn (g.stage i).comps => ScalarH v.val.root)
       (k := (x.M + A.Jw - i) * A.Nw + 5) (min c 1 * x.D.eps i) (c * x.D.eps i)
       (mul_nonneg hc'.le he.le) (mul_le_mul_of_nonneg_right (min_le_left _ _) he.le)
       (fun v : CompIn (g.stage i).comps => weakMass x.D A.Nw A.Jw A.η₀ v.1)

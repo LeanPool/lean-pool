@@ -89,7 +89,7 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDim
   [MeasurableSpace F] [BorelSpace F]
 
 theorem aesm_of_value {K : ℕ} (a b : ℝ) (W : ℝ → TorusHk K F) (f : ℝ → Vec 2 → F)
-    (hf : Measurable (fun z : {z : ℝ × Vec 2 // z.1 ∈ Set.Icc a b} => f z.1.1 z.1.2))
+    (hf : Measurable (fun z : {z : ℝ × Vec 2 // z.1 ∈ Set.Icc a b} => f z.val.1 z.val.2))
     (hval : ∀ t ∈ Set.Icc a b, (W t).toFunction.jet (valueIndex2 K) =ᵐ[volume.restrict
       AVenhance.unitCube] f t) :
     AEStronglyMeasurable W (volume.restrict (Set.Icc a b)) := by
@@ -98,7 +98,7 @@ theorem aesm_of_value {K : ℕ} (a b : ℝ) (W : ℝ → TorusHk K F) (f : ℝ �
   intro ψ hψ _
   let f0 : ℝ × Vec 2 → F := fun p => if p.1 ∈ Set.Icc a b then f p.1 p.2 else 0
   have hf0 : Measurable f0 :=
-    Measurable.dite (s := {p : ℝ × Vec 2 | p.1 ∈ Set.Icc a b}) (f := fun z => f z.1.1 z.1.2)
+    Measurable.dite (s := {p : ℝ × Vec 2 | p.1 ∈ Set.Icc a b}) (f := fun z => f z.val.1 z.val.2)
       (g := fun _ => (0 : F)) hf measurable_const (measurableSet_Icc.preimage measurable_fst)
   have hψm : Measurable ψ := hψ.continuous.measurable
   have hg : StronglyMeasurable (fun p : ℝ × Vec 2 => inner ℝ (f0 p) (ψ p.2)) :=

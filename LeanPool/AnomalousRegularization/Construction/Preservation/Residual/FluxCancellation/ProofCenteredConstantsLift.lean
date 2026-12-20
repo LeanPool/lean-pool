@@ -303,8 +303,8 @@ theorem pcc_sourceFlux_zero (hΩ : IsOpen Ω) (edge : ConstituentEdges Dm h) (η
   funext v
   unfold sourceFlux
   refine Finset.sum_eq_zero fun u _ => Finset.sum_eq_zero fun d _ => ?_
-  have hd : 1 ≤ d.1 - 1 := by have := (Finset.mem_Icc.mp d.2).1; omega
-  have hw : ∀ α : DerivativeWord2 (d.1 - 1), dEpsWord η ε α Φ X z = 0 := fun α =>
+  have hd : 1 ≤ d.val - 1 := by have := (Finset.mem_Icc.mp d.property).1; omega
+  have hw : ∀ α : DerivativeWord2 (d.val - 1), dEpsWord η ε α Φ X z = 0 := fun α =>
     pcc_dEpsWord_zero hΩ hc η ε hd α X hX z
   simp [hw]
 

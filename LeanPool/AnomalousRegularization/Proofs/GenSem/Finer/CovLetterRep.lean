@@ -115,7 +115,7 @@ admissible, `ε_{m-1} ≠ 0`, and the lift times `τ ∈ [t₀, t₁]` map into 
 (`ℓ_m² τ ∈ ocPulseWindow`). -/
 theorem edgeURep_of_generated (G : GenStage D hr Dm b j₀) (hG : G.IsGenerated)
     (hT : G.IsSlotTransverse) {h : ℕ} (π : StagePath G h) (p : OddSlot) {m : ℕ} {k : ℤ}
-    (hm : G.level = m) (hk : p.1 = k) {ρ : ℝ} (hε : D.eps (m - 1) ≠ 0) (𝒜 : Set RealChain)
+    (hm : G.level = m) (hk : p.val = k) {ρ : ℝ} (hε : D.eps (m - 1) ≠ 0) (𝒜 : Set RealChain)
     (U : RealChain → Set (Vec 2)) (t₀ t₁ : ℝ)
     (hA𝒜 : ∀ A ∈ 𝒜, IsAdmissibleChain D b j₀ m k A)
     (hU : ∀ A ∈ 𝒜, ∀ X ∈ U A, IsAdmissibleChain D b j₀ m k (A.recenter D (ρ • X)))
@@ -128,19 +128,19 @@ theorem edgeURep_of_generated (G : GenStage D hr Dm b j₀) (hG : G.IsGenerated)
   by_cases hvu : (v : ℕ) = u + 1 ∧ (u : ℕ) < h
   swap
   · refine UEnv.isURep_const _ 0 |>.congr fun l hl X _ z => ?_
-    by_cases hA : IsAdmissibleChain D b j₀ G.level p.1 l.1 <;>
+    by_cases hA : IsAdmissibleChain D b j₀ G.level p.val l.1 <;>
       simp [familyLiftData, liftEdges, pathEdgesAt, pathEdges, hvu, hA]
-  by_cases hd : d.1 ≤ (G.fam.identity _ _ (π.step ⟨u, hvu.2⟩).2.2).maxOrder
+  by_cases hd : d.val ≤ (G.fam.identity _ _ (π.step ⟨u, hvu.2⟩).2.2).maxOrder
   swap
   · refine UEnv.isURep_const _ 0 |>.congr fun l hl X _ z => ?_
-    by_cases hA : IsAdmissibleChain D b j₀ G.level p.1 l.1 <;>
+    by_cases hA : IsAdmissibleChain D b j₀ G.level p.val l.1 <;>
       simp [familyLiftData, liftEdges, pathEdgesAt, pathEdges, hvu, hd, hA]
-  obtain ⟨f, ⟨e, hs, hf, hden⟩, hfl⟩ := hG p _ _ (π.step ⟨u, hvu.2⟩).2.2 d.1 α κ'
+  obtain ⟨f, ⟨e, hs, hf, hden⟩, hfl⟩ := hG p _ _ (π.step ⟨u, hvu.2⟩).2.2 d.val α κ'
   have hagg : ∀ (l : RealChain × ℝ)
-      (hl : l ∈ (liftEnv D b j₀ G.exports G.level p.1 ρ 𝒜 U t₀ t₁).W), ∀ X z,
-      ((((familyLiftData D G.level p.1 l.1 ρ (pathEdgesAt G π p l.1)).edge v u d).map
+      (hl : l ∈ (liftEnv D b j₀ G.exports G.level p.val ρ 𝒜 U t₀ t₁).W), ∀ X z,
+      ((((familyLiftData D G.level p.val l.1 ρ (pathEdgesAt G π p l.1)).edge v u d).map
         fun γ => γ.map 1 * γ.coeff α l.2 X z κ').sum) =
-      G.fam.flux p ⟨l.1, hA𝒜 l.1 hl.1⟩ _ _ (π.step ⟨u, hvu.2⟩).2.2 d.1 α
+      G.fam.flux p ⟨l.1, hA𝒜 l.1 hl.1⟩ _ _ (π.step ⟨u, hvu.2⟩).2.2 d.val α
         (D.cellScaleSq G.level * l.2) ((ρ / D.eps (G.level - 1)) • X) z κ' := by
     intro l hl X z
     simp [familyLiftData, liftEdges, pathEdgesAt, pathEdges, hvu, hd, hA𝒜 l.1 hl.1]
@@ -152,7 +152,7 @@ theorem edgeURep_of_generated (G : GenStage D hr Dm b j₀) (hG : G.IsGenerated)
     rfl
   · intro l hl X hX z s
     rw [hagg l hl X _, hagg l hl X z]
-    exact congrFun (hT p ⟨l.1, hA𝒜 l.1 hl.1⟩ _ _ (π.step ⟨u, hvu.2⟩).2.2 d.1 α _
+    exact congrFun (hT p ⟨l.1, hA𝒜 l.1 hl.1⟩ _ _ (π.step ⟨u, hvu.2⟩).2.2 d.val α _
       (ht l.2 hl.2) _ z s) κ'
 
 end AVRegularity.Providers.GenSem
@@ -328,7 +328,7 @@ variable {D : OCData} {bw : ℝ} {j₀ : ℕ} {𝒮 : SeedExports} {m : ℕ} {k 
 /-- The covariance matrix entries at the anchor `0` are the time letters `covPrimitive`. -/
 theorem famAlg_covMat_zero {W : Set (ℝ × RealChain)} (hκ : D.kap m = D.κ m)
     (hκ' : D.kap (m - 1) = D.κ (m - 1)) (i j : Fin 2) :
-    famAlg D bw j₀ 𝒮 m k W (fun q : W => covMat D m 0 q.1.1 i j) :=
+    famAlg D bw j₀ 𝒮 m k W (fun q : W => covMat D m 0 q.val.1 i j) :=
   ⟨fun t _ => covMat D m 0 t i j, fun _ => rfl, Gen.time (.covPrimitive m 0 i j),
     .timeCov m i j, .time _, _, .time _, fun q _ => by
       simp only [covMat, GenSort.ofTime, TimeLetter.eval, hκ, hκ']⟩
@@ -338,12 +338,12 @@ theorem famAlg_covMat_zero {W : Set (ℝ × RealChain)} (hκ : D.kap m = D.κ m)
 theorem famAlg_covMat {W : Set (ℝ × RealChain)} {s₀ : ℝ} (hΛ : 1 ≤ D.Λ)
     (hζ : IsFastProfile D.ζ) (hν : 0 < D.κ m) (hκ : D.kap m = D.κ m)
     (hκ' : D.kap (m - 1) = D.κ (m - 1)) (i j : Fin 2) :
-    famAlg D bw j₀ 𝒮 m k W (fun q : W => covMat D m s₀ q.1.1 i j) := by
+    famAlg D bw j₀ 𝒮 m k W (fun q : W => covMat D m s₀ q.val.1 i j) := by
   have hR := repAlg_famAlg D bw j₀ 𝒮 m k W
   have h := hR.add (famAlg_covMat_zero (W := W) hκ hκ' i j) (hR.const (-covMat D m 0 s₀ i j))
-  have heq : (fun q : W => covMat D m s₀ q.1.1 i j) =
-      fun q : W => covMat D m 0 q.1.1 i j + -covMat D m 0 s₀ i j :=
-    funext fun q => (ocCovariance_anchor D hΛ hζ m hν _ s₀ q.1.1 i j).trans (sub_eq_add_neg _ _)
+  have heq : (fun q : W => covMat D m s₀ q.val.1 i j) =
+      fun q : W => covMat D m 0 q.val.1 i j + -covMat D m 0 s₀ i j :=
+    funext fun q => (ocCovariance_anchor D hΛ hζ m hν _ s₀ q.val.1 i j).trans (sub_eq_add_neg _ _)
   rw [heq]
   exact h
 
@@ -368,9 +368,10 @@ theorem arrJetG_pmArr (hS : LiftGenSetup D bw j₀ 𝒮 m k 𝒜 ρ edge U sX sZ
     (r : ℕ) (hregR : ∀ A ∈ 𝒜, ∀ τ ∈ Icc t₀ t₁,
       LiftRegular (familyLiftData D m k A ρ (edge A)) (Cc A) 0 τ h n (r + Dm + 2)) (κ : Fin 2) :
     ArrJetG (famAlg D bw j₀ 𝒮 m k (liftFamW D m 𝒜 t₀ t₁)) r (fun q =>
-      pmArr D m ρ (familyLiftData D m k q.1.2 ρ (edge q.1.2)) (Cc q.1.2) n q.1.1 κ) := fun j α =>
+      pmArr D m ρ (familyLiftData D m k q.val.2 ρ (edge q.val.2)) (Cc q.val.2) n q.val.1 κ) :=
+  fun j α =>
   ⟨jetRep_toG (hS.jetRep_pmArr' h0 hhH hn1 hregn κ j α r), fun q =>
-    contDiff_pmArr D m ρ _ _ n q.1.1 κ (hregR q.1.2 q.2.1 _ q.2.2) j α⟩
+    contDiff_pmArr D m ρ _ _ n q.val.1 κ (hregR q.val.2 q.property.1 _ q.property.2) j α⟩
 
 /-- **The coefficients of the covariance letter are family-represented** over the lift window. -/
 theorem covLetter_famRep (hS : LiftGenSetup D bw j₀ 𝒮 m k 𝒜 ρ edge U sX sZ t₀ t₁ N H Cc)
@@ -391,30 +392,33 @@ theorem covLetter_famRep (hS : LiftGenSetup D bw j₀ 𝒮 m k 𝒜 ρ edge U sX
   set K := 2 * a + (n + 2 * a') with hK
   set K' := max K (d - 1) with hK'
   have hP : ∀ κ, ArrJetG (famAlg D bw j₀ 𝒮 m k W) (2 * a) (fun q =>
-      pmArr D m ρ (familyLiftData D m k q.1.2 ρ (edge q.1.2)) (Cc q.1.2) n q.1.1 κ) :=
+      pmArr D m ρ (familyLiftData D m k q.val.2 ρ (edge q.val.2)) (Cc q.val.2) n q.val.1 κ) :=
     hS.arrJetG_pmArr h0 hhH hn1 hregn (2 * a) hreg2
-  have hH : ∀ i j, famAlg D bw j₀ 𝒮 m k W (fun q : W => covMat D m s₀ q.1.1 i j) :=
+  have hH : ∀ i j, famAlg D bw j₀ 𝒮 m k W (fun q : W => covMat D m s₀ q.val.1 i j) :=
     famAlg_covMat hΛ hS.hζ (hκ ▸ kap_pos_of_cellScaleSq_pos D hS.hc) hκ hκ'
   have hB1 : ∀ c', ArrJetG (famAlg D bw j₀ 𝒮 m k W) (2 * a) (fun q : W =>
-      covB1 D m ρ (familyLiftData D m k q.1.2 ρ (edge q.1.2)) (Cc q.1.2) n q.1.1 q.1.2 c') :=
+      covB1 D m ρ (familyLiftData D m k q.val.2 ρ (edge q.val.2)) (Cc q.val.2)
+        n q.val.1 q.val.2 c') :=
     fun c' => arrJetG_push_famMap hS.hζ hWS hP c'
   have hB2 : ∀ c', ArrJetG (famAlg D bw j₀ 𝒮 m k W) (0 + 2 * a) (fun q : W =>
-      covB2 D m ρ s₀ (familyLiftData D m k q.1.2 ρ (edge q.1.2)) (Cc q.1.2) n a' q.1.1 q.1.2 c') :=
+      covB2 D m ρ s₀ (familyLiftData D m k q.val.2 ρ (edge q.val.2)) (Cc q.val.2)
+        n a' q.val.1 q.val.2 c') :=
     fun c' => by
       rw [zero_add]
       exact arrJetG_compArr hR n (hB1 c')
-        (arrJetG_covArrPow hR (H := fun q : W => covMat D m s₀ q.1.1) hH a' (2 * a + n))
+        (arrJetG_covArrPow hR (H := fun q : W => covMat D m s₀ q.val.1) hH a' (2 * a + n))
   have hB4 : ∀ c', ArrJetG (famAlg D bw j₀ 𝒮 m k W) 0 (fun q : W =>
-      covB4 D m ρ s₀ (familyLiftData D m k q.1.2 ρ (edge q.1.2)) (Cc q.1.2) n a a' q.1.1 q.1.2 c')
+      covB4 D m ρ s₀ (familyLiftData D m k q.val.2 ρ (edge q.val.2)) (Cc q.val.2)
+        n a a' q.val.1 q.val.2 c')
         :=
     fun c' => arrJetG_smul hR _ (arrJetG_compArr hR (2 * a)
-      (arrJetG_covArrPow hR (H := fun q : W => covMat D m s₀ q.1.1) hH a 0) (hB2 c'))
+      (arrJetG_covArrPow hR (H := fun q : W => covMat D m s₀ q.val.1) hH a 0) (hB2 c'))
   have hF : ∀ c', ArrJetG (famAlg D bw j₀ 𝒮 m k W) 0 (fun q : W => covFin D m ρ s₀
-      (familyLiftData D m k q.1.2 ρ (edge q.1.2)) (Cc q.1.2) n a a' q.1.1 q.1.2 c') :=
+      (familyLiftData D m k q.val.2 ρ (edge q.val.2)) (Cc q.val.2) n a a' q.val.1 q.val.2 c') :=
     fun c' => arrJetG_pull_famMap hS.hζ hWS hB4 c'
   -- the value at the label `0`
   have hval := rep_fluxCoeff_applyArr hR (K := K') (A := fun q : W => covFin D m ρ s₀
-      (familyLiftData D m k q.1.2 ρ (edge q.1.2)) (Cc q.1.2) n a a' q.1.1 q.1.2) d I
+      (familyLiftData D m k q.val.2 ρ (edge q.val.2)) (Cc q.val.2) n a a' q.val.1 q.val.2) d I
     (le_max_right _ _) c (fun m' α => (hF c m' α).1.value)
   obtain ⟨G, hG, hGr⟩ := hval
   obtain ⟨e, he⟩ := hS.famURep_of_famRepOn hGr

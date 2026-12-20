@@ -71,9 +71,9 @@ theorem entry_terminal_error_energy (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α 
       (Gw : GenStage D ScalarH (termD0bar NT pT DW dW) bw j₀) (aM : ℝ)
       (Ww : ℝ → (CompIn Gw.comps → Vec 2 → ℝ) → Vec 2 → ℝ),
       IsWeakStage lawW PW φ₀ hφ₀ M (M + Jw) Jw dW DW nW kW a T₀ σw CL Cχ χw Gw aM →
-    ∀ (tp : ℝ) (Pterm : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root)) →ₗ[ℝ]
+    ∀ (tp : ℝ) (Pterm : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root)) →ₗ[ℝ]
         (∀ v : CompIn Gw.comps, TorusHk (max Kout (max (2 * k₀ + 2) (NT + 2 * pT + k₀ + 2)))
-          (ScalarH v.1.root)))
+          (ScalarH v.val.root)))
       (lawT : BirthLaw) (Gt' : GenStage D ScalarH (termD0bar NT pT DW dW) bw j₀),
       IsTerminalPrepMap M Kw (max Kout (max (2 * k₀ + 2) (NT + 2 * pT + k₀ + 2))) cP CP Gw aM tp
         Pterm →
@@ -88,9 +88,9 @@ theorem entry_terminal_error_energy (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α 
         (succSchedD (termD0bar NT pT DW dW) N p (H + 1)) cr tp (tp + D.termH M) (a + T₀)
         (Gt'.retained M 1 RT) →
       ∀ (f : Vec 2 → ℝ) (θ : ℝ → Vec 2 → ℝ)
-        (U₀ : ∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root))
-        (U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.1.root))
-        (Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kw + 1) (ScalarH v.1.root))
+        (U₀ : ∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root))
+        (U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.val.root))
+        (Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kw + 1) (ScalarH v.val.root))
         (Uk Vk : ∀ v u (_ : Gw.fam.Γ v u), ℝ → TorusHk (Kw + (termD0bar NT pT DW dW) - 1) (ScalarH
           u.1.root)),
         IsWeakPaired PW φ₀ hφ₀ lawW M Kw Lt nW a T₀ σw χw cK CK f Gw aM U₀ U V Uw Vw Uk Vk →
@@ -99,13 +99,13 @@ theorem entry_terminal_error_energy (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α 
           (le_trans (by omega : k₀ ≤ 2 * k₀ + 2) (le_trans (le_max_left _ _) (le_max_right Kout
           _))) cr cK CP QT f Gw aM tp Pterm V →
       ∀ (Z₀ : ∀ v : CompIn (Gt'.retained M 1 RT).comps, TorusHk (max Kout (max (2 * k₀ + 2) (NT + 2
-        * pT + k₀ + 2))) (ScalarH v.1.root))
+        * pT + k₀ + 2))) (ScalarH v.val.root))
         (Z : ∀ v : CompIn (Gt'.retained M 1 RT).comps, ℝ → TorusHk (max Kout (max (2 * k₀ + 2) (NT
-          + 2 * pT + k₀ + 2))) (ScalarH v.1.root))
+          + 2 * pT + k₀ + 2))) (ScalarH v.val.root))
         (Zw : ∀ v : CompIn (Gt'.retained M 1 RT).comps, ℝ → TorusHk ((max Kout (max (2 * k₀ + 2)
-          (NT + 2 * pT + k₀ + 2))) + 1) (ScalarH v.1.root))
+          (NT + 2 * pT + k₀ + 2))) + 1) (ScalarH v.val.root))
         (Zk : ∀ v u (_ : (Gt'.retained M 1 RT).fam.Γ v u), ℝ → TorusHk ((max Kout (max (2 * k₀ + 2)
-          (NT + 2 * pT + k₀ + 2))) + (termD0bar NT pT DW dW) - 1) (ScalarH u.1.root)),
+          (NT + 2 * pT + k₀ + 2))) + (termD0bar NT pT DW dW) - 1) (ScalarH u.val.root)),
         IsTerminalTrace Gw (Gt'.retained M 1 RT) (Pterm fun v => V v aM) Z₀ →
         (Gt'.retained M 1 RT).IsRegSolution (termProvParams D Cw cr tT η₀ NT pT M)
           (fun _ => isoPairedKernel (D.termRW σw M) nW) (fun _ => isoPairedKernel (D.termRNew cr tT
@@ -113,12 +113,12 @@ theorem entry_terminal_error_energy (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α 
           (D.termB M) (streamVel (D.Φ (M - 1))) (max Kout (max (2 * k₀ + 2) (NT + 2 * pT + k₀ +
             2))) tp (a + T₀) Z₀ (fun _ _ => 0) (fun _ _ => 0)
           Z Zw Zk →
-      ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.1.root))
+      ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.val.root))
         (PZ : ∀ v : CompIn Gw.comps, ℝ → TorusHk ((max Kout (max (2 * k₀ + 2) (NT + 2 * pT + k₀ +
-          2))) - 2 * pT) (ScalarH v.1.root))
-        (aRep : ℝ → Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.1.root)
-        (û : ∀ v : CompIn Gw.comps, ℝ → TorusHk k₀ (ScalarH v.1.root))
-        (wHat : ∀ v : CompIn Gw.comps, ℝ → TorusHk (k₀ + 1) (ScalarH v.1.root)),
+          2))) - 2 * pT) (ScalarH v.val.root))
+        (aRep : ℝ → Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.val.root)
+        (û : ∀ v : CompIn Gw.comps, ℝ → TorusHk k₀ (ScalarH v.val.root))
+        (wHat : ∀ v : CompIn Gw.comps, ℝ → TorusHk (k₀ + 1) (ScalarH v.val.root)),
         IsTerminalLiftedField Gw (Gt'.retained M 1 RT) M pT (max Kout (max (2 * k₀ + 2) (NT + 2 *
           pT + k₀ + 2))) NT dW sXT sZT η₀ tp (a + T₀) cr Z CcT PZ aRep û →
         (∀ v, ∀ᵐ t ∂(volume.restrict (Set.Icc tp (a + T₀))),
@@ -182,9 +182,9 @@ theorem entry_terminal_residual (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 
       (Gw : GenStage D ScalarH (termD0bar NT pT DW dW) bw j₀) (aM : ℝ)
       (Ww : ℝ → (CompIn Gw.comps → Vec 2 → ℝ) → Vec 2 → ℝ),
       IsWeakStage lawW PW φ₀ hφ₀ M (M + Jw) Jw dW DW nW kW a T₀ σw CL Cχ χw Gw aM →
-    ∀ (tp : ℝ) (Pterm : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root)) →ₗ[ℝ]
+    ∀ (tp : ℝ) (Pterm : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root)) →ₗ[ℝ]
         (∀ v : CompIn Gw.comps, TorusHk (max Kout (max (2 * k₀ + 2) (NT + 2 * pT + k₀ + 2)))
-          (ScalarH v.1.root)))
+          (ScalarH v.val.root)))
       (lawT : BirthLaw) (Gt' : GenStage D ScalarH (termD0bar NT pT DW dW) bw j₀),
       IsTerminalPrepMap M Kw (max Kout (max (2 * k₀ + 2) (NT + 2 * pT + k₀ + 2))) cP CP Gw aM tp
         Pterm →
@@ -199,9 +199,9 @@ theorem entry_terminal_residual (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 
         (succSchedD (termD0bar NT pT DW dW) N p (H + 1)) cr tp (tp + D.termH M) (a + T₀)
         (Gt'.retained M 1 RT) →
       ∀ (f : Vec 2 → ℝ) (θ : ℝ → Vec 2 → ℝ)
-        (U₀ : ∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root))
-        (U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.1.root))
-        (Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kw + 1) (ScalarH v.1.root))
+        (U₀ : ∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root))
+        (U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.val.root))
+        (Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kw + 1) (ScalarH v.val.root))
         (Uk Vk : ∀ v u (_ : Gw.fam.Γ v u), ℝ → TorusHk (Kw + (termD0bar NT pT DW dW) - 1) (ScalarH
           u.1.root)),
         IsWeakPaired PW φ₀ hφ₀ lawW M Kw Lt nW a T₀ σw χw cK CK f Gw aM U₀ U V Uw Vw Uk Vk →
@@ -210,13 +210,13 @@ theorem entry_terminal_residual (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 
           (le_trans (by omega : k₀ ≤ 2 * k₀ + 2) (le_trans (le_max_left _ _) (le_max_right Kout
           _))) cr cK CP QT f Gw aM tp Pterm V →
       ∀ (Z₀ : ∀ v : CompIn (Gt'.retained M 1 RT).comps, TorusHk (max Kout (max (2 * k₀ + 2) (NT + 2
-        * pT + k₀ + 2))) (ScalarH v.1.root))
+        * pT + k₀ + 2))) (ScalarH v.val.root))
         (Z : ∀ v : CompIn (Gt'.retained M 1 RT).comps, ℝ → TorusHk (max Kout (max (2 * k₀ + 2) (NT
-          + 2 * pT + k₀ + 2))) (ScalarH v.1.root))
+          + 2 * pT + k₀ + 2))) (ScalarH v.val.root))
         (Zw : ∀ v : CompIn (Gt'.retained M 1 RT).comps, ℝ → TorusHk ((max Kout (max (2 * k₀ + 2)
-          (NT + 2 * pT + k₀ + 2))) + 1) (ScalarH v.1.root))
+          (NT + 2 * pT + k₀ + 2))) + 1) (ScalarH v.val.root))
         (Zk : ∀ v u (_ : (Gt'.retained M 1 RT).fam.Γ v u), ℝ → TorusHk ((max Kout (max (2 * k₀ + 2)
-          (NT + 2 * pT + k₀ + 2))) + (termD0bar NT pT DW dW) - 1) (ScalarH u.1.root)),
+          (NT + 2 * pT + k₀ + 2))) + (termD0bar NT pT DW dW) - 1) (ScalarH u.val.root)),
         IsTerminalTrace Gw (Gt'.retained M 1 RT) (Pterm fun v => V v aM) Z₀ →
         (Gt'.retained M 1 RT).IsRegSolution (termProvParams D Cw cr tT η₀ NT pT M)
           (fun _ => isoPairedKernel (D.termRW σw M) nW) (fun _ => isoPairedKernel (D.termRNew cr tT
@@ -224,12 +224,12 @@ theorem entry_terminal_residual (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 
           (D.termB M) (streamVel (D.Φ (M - 1))) (max Kout (max (2 * k₀ + 2) (NT + 2 * pT + k₀ +
             2))) tp (a + T₀) Z₀ (fun _ _ => 0) (fun _ _ => 0)
           Z Zw Zk →
-      ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.1.root))
+      ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.val.root))
         (PZ : ∀ v : CompIn Gw.comps, ℝ → TorusHk ((max Kout (max (2 * k₀ + 2) (NT + 2 * pT + k₀ +
-          2))) - 2 * pT) (ScalarH v.1.root))
-        (aRep : ℝ → Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.1.root)
-        (û : ∀ v : CompIn Gw.comps, ℝ → TorusHk k₀ (ScalarH v.1.root))
-        (wHat : ∀ v : CompIn Gw.comps, ℝ → TorusHk (k₀ + 1) (ScalarH v.1.root)),
+          2))) - 2 * pT) (ScalarH v.val.root))
+        (aRep : ℝ → Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.val.root)
+        (û : ∀ v : CompIn Gw.comps, ℝ → TorusHk k₀ (ScalarH v.val.root))
+        (wHat : ∀ v : CompIn Gw.comps, ℝ → TorusHk (k₀ + 1) (ScalarH v.val.root)),
         IsTerminalLiftedField Gw (Gt'.retained M 1 RT) M pT (max Kout (max (2 * k₀ + 2) (NT + 2 *
           pT + k₀ + 2))) NT dW sXT sZT η₀ tp (a + T₀) cr Z CcT PZ aRep û →
         (∀ v, ∀ᵐ t ∂(volume.restrict (Set.Icc tp (a + T₀))),
@@ -348,9 +348,9 @@ theorem entry_terminal_of_weak (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 /
       (Gw : GenStage D ScalarH (termD0bar NT pT DW dW) bw j₀) (aM : ℝ)
       (Ww : ℝ → (CompIn Gw.comps → Vec 2 → ℝ) → Vec 2 → ℝ),
       IsWeakStage lawW PW φ₀ hφ₀ M (M + Jw) Jw dW DW nW kW a T₀ σw CL Cχ χw Gw aM →
-    ∃ (tp : ℝ) (Pterm : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root)) →ₗ[ℝ]
+    ∃ (tp : ℝ) (Pterm : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root)) →ₗ[ℝ]
         (∀ v : CompIn Gw.comps, TorusHk (max Kout (max (2 * k₀ + 2) (NT + 2 * pT + k₀ + 2)))
-          (ScalarH v.1.root)))
+          (ScalarH v.val.root)))
       (lawT : BirthLaw) (Gt' : GenStage D ScalarH (termD0bar NT pT DW dW) bw j₀) (seed : GenStage D
         ScalarH (succSchedD (termD0bar NT pT DW dW) N p (H + 1)) bw j₀)
       (rootM rootR : ℕ → ℝ) (seedKc : ℕ → KernelSpec)
@@ -369,9 +369,9 @@ theorem entry_terminal_of_weak (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 /
         (tp + D.termH M) (a + T₀) ∧
       tp + D.termH M + 3 * ocTau α q Λ (M - 1) + 4 * ocTauPP α q Λ (M - 1) ≤ a + T₀ ∧
       ∀ (f : Vec 2 → ℝ) (θ : ℝ → Vec 2 → ℝ)
-        (U₀ : ∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root))
-        (U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.1.root))
-        (Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kw + 1) (ScalarH v.1.root))
+        (U₀ : ∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root))
+        (U V : ∀ v : CompIn Gw.comps, ℝ → TorusHk Kw (ScalarH v.val.root))
+        (Uw Vw : ∀ v : CompIn Gw.comps, ℝ → TorusHk (Kw + 1) (ScalarH v.val.root))
         (Uk Vk : ∀ v u (_ : Gw.fam.Γ v u), ℝ → TorusHk (Kw + (termD0bar NT pT DW dW) - 1) (ScalarH
           u.1.root)),
         IsWeakPaired PW φ₀ hφ₀ lawW M Kw Lt nW a T₀ σw χw cK CK f Gw aM U₀ U V Uw Vw Uk Vk →
@@ -380,7 +380,7 @@ theorem entry_terminal_of_weak (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 /
           (le_trans (by omega : k₀ ≤ 2 * k₀ + 2) (le_trans (le_max_left _ _) (le_max_right Kout
           _))) cr cK C QT f Gw aM tp Pterm V ∧
         ∃ Z : ∀ v : CompIn (Gt'.retained M 1 RT).comps, ℝ → TorusHk (max Kout (max (2 * k₀ + 2) (NT
-          + 2 * pT + k₀ + 2))) (ScalarH v.1.root),
+          + 2 * pT + k₀ + 2))) (ScalarH v.val.root),
           TerminalFamilyClauses (termProvParams D Cw cr tT η₀ NT pT M)
             (fun _ => isoPairedKernel (D.termRW σw M) nW)
             (fun _ => isoPairedKernel (D.termRNew cr tT M) nT) φ₀ hφ₀ lawW lawT rootM M (max Kout

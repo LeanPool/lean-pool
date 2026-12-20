@@ -241,7 +241,7 @@ def WeakReadoutLiftTail {B : WeakCoefficientBase} (A : WeakCoefficientPhysical B
   ∀ (PW : ProvParams) (Dm : ℕ) (stage : ℕ → GenStage D ScalarH Dm A.bw j₀)
     (Gw : GenStage D ScalarH Dm A.bw j₀) (lawW : BirthLaw)
     (ιw : CompIn (stage M).comps ≃ CompIn Gw.comps)
-    (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.1.root))
+    (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.val.root))
     (W : (i : ℕ) → ℝ → (CompIn (stage i).comps → Vec 2 → ℝ) → Vec 2 → ℝ),
     IsWeakConstruction D PW (⟨A.Nw, A.Rw, sX, sZ, A.η₀, M + A.Jw⟩ : WeakMenu) M A.Jw
       (D.termRW A.σw M) 0 stage →
@@ -249,7 +249,7 @@ def WeakReadoutLiftTail {B : WeakCoefficientBase} (A : WeakCoefficientPhysical B
     (∀ i, M < i → i ≤ M + A.Jw →
       IsWeakReadoutLifts i A.Nw (A.Jw * A.Rw) sX sZ (stage i) (CcR i)) →
     IsWeakReadoutChain M A.Jw A.Nw 0 A.η₀ (fun _ => A.Jw * A.Rw) stage CcR W →
-  ∀ (t : ℝ) (g : Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.1.root)
+  ∀ (t : ℝ) (g : Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.val.root)
     (rT : Representation (CompSpace Gw.comps)),
     IsRepresentationAt (D.eps M) (A.Jw * A.Nw + 3) rT → rT.value = compField (Gw.mass lawW) g →
   ∃ rW : Representation (CompSpace (stage (M + A.Jw)).comps),

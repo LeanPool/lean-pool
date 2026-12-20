@@ -107,8 +107,8 @@ variable {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
 At a time of the window, for a family whose weights are the cutoffs and a menu of slow length
 factor `1`. -/
 theorem stage_gluedLift_eq_menuLiftedRep (G : GenStage D hr Dm b j₀) (Mn : SuccMenu)
-    (m N depth : ℕ) (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) {tp tf t : ℝ} (x : Vec 2)
+    (m N depth : ℕ) (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) {tp tf t : ℝ} (x : Vec 2)
     (hΛ : 1 ≤ D.Λ) (hm : m ≤ D.term) (hκ : 0 ≤ D.κ m) (hlen : Mn.lenFactor = 1)
     (hw : ∀ (p : OddSlot) (s : ℝ), G.fam.weight p s = ocCutoff D.α D.q D.Λ m p.val s)
     (ht : t ∈ Set.Icc tp tf) :
@@ -199,9 +199,9 @@ theorem omittedFlux_ae_eq_classical (P : ProvParams) (seedK freshK : ℕ → Ker
     {φ₀ : Vec 2 → ℝ} (hφ₀ : Integrable φ₀) (hφs : ContDiff ℝ (⊤ : ℕ∞) φ₀)
     (hφc : HasCompactSupport φ₀) (G' Gr : GenStage D hr Dm b j₀) (isRet : Comp → Prop)
     (hret : ∀ u : CompIn G'.comps, isRet u.1 ↔ u.1 ∈ Gr.comps) {k kY : ℕ} (hkY : Dm - 1 ≤ kY)
-    (Yw : ∀ u : CompIn Gr.comps, ℝ → TorusHk kY (hr u.1.root))
+    (Yw : ∀ u : CompIn Gr.comps, ℝ → TorusHk kY (hr u.val.root))
     (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, hr v.val.root)
-    (yom : ∀ v u (_ : G'.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root)) (t : ℝ)
+    (yom : ∀ v u (_ : G'.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root)) (t : ℝ)
     (hY : ∀ u, IsClassicalRep (Yw u t) (fun x => aY t x u) kY)
     (hv : ∀ v u (γ : G'.fam.Γ v u) (hu : u.1 ∈ Gr.comps),
       (yom v u γ t).val (valueIndex2 (k + Dm - 1)) =
@@ -330,13 +330,13 @@ theorem kerInput_memLp (G : GenStage D hr Dm b j₀) (P : ProvParams)
     (hD : 2 ≤ Dm) (tp tf : ℝ) (htf : tp ≤ tf) (c : ℕ → ℝ)
     (hS : ∀ v u (γ : G.fam.Γ v u), IsSpatialRegularizerTorus 1 k Dm tp tf c
       (G.kernelOf P seedK freshK v u γ).width (G.sysS P seedK freshK φ₀ hφ₀ v u γ))
-    (W : ∀ u : CompIn G.comps, ℝ → TorusHk (k + 1) (hr u.1.root))
+    (W : ∀ u : CompIn G.comps, ℝ → TorusHk (k + 1) (hr u.val.root))
     (hW : ∀ u, MemLp (W u) 2 (volume.restrict (Set.Icc tp tf))) (v u : CompIn G.comps)
     (γ : G.fam.Γ v u) :
     MemLp (kerInput G P seedK freshK φ₀ hφ₀ k hD tp tf htf c hS W v u γ) 2
       (volume.restrict (Set.Icc tp tf)) :=
   clampedRegularizedInput_memLp 1 k Dm hD tp tf c (G.kernelOf P seedK freshK v u γ).width
-    (ContinuousLinearMap.id ℝ (hr u.1.root)) (G.sysS P seedK freshK φ₀ hφ₀ v u γ) (hS v u γ)
+    (ContinuousLinearMap.id ℝ (hr u.val.root)) (G.sysS P seedK freshK φ₀ hφ₀ v u γ) (hS v u γ)
     one_pos htf (W u) (hW u)
 
 omit [∀ (r : ℕ), BorelSpace (hr r)] [(r : ℕ) → MeasurableSpace (hr r)] in

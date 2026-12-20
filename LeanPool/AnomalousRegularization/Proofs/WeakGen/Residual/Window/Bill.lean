@@ -379,14 +379,14 @@ def weakWindowStage (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M < i)
 /-- **The family of the window**: the actual family of the re-capped stage. -/
 def weakWindowFamily (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M < i)
     (hit : i ≤ c.M + A.Jw) :
-    ChartedFamily (CompIn (c.stage i).comps) (fun v => ScalarH v.1.root) (1 + A.Jw * A.Nw)
+    ChartedFamily (CompIn (c.stage i).comps) (fun v => ScalarH v.val.root) (1 + A.Jw * A.Nw)
       OddSlot (fun _ => Unit) :=
   (weakWindowStage c i hi hit).actualFamily
 
 /-- **The slots of the window**: the descending reserves of the comparison, shifted by `k₀`. -/
 def weakWindowSlots (c : WeakPassageInstance plan R) (i k₀ : ℕ) :
     CompIn (c.stage i).comps → ℕ :=
-  fun v => k₀ + weakComparisonReserve R v.1
+  fun v => k₀ + weakComparisonReserve R v.val
 
 theorem weakWindowSlots_ge (c : WeakPassageInstance plan R) (i k₀ : ℕ)
     (v : CompIn (c.stage i).comps) : k₀ ≤ weakWindowSlots c i k₀ v :=
@@ -405,10 +405,10 @@ theorem weakWindowFamily_isDescending (c : WeakPassageInstance plan R) (i : ℕ)
   have hmax := weakStage_maxOrder_le c i hi hit v u γ
   have h := weak_comparison_edge_admissible c i hi hit v u γ
     ((c.stage i).fam.identity v u γ).maxOrder ((c.stage i).fam.identity v u γ).two_le hmax
-  have h2 : weakComparisonReserve R v.1 + ((c.stage i).fam.identity v u γ).maxOrder ≤
-      weakComparisonReserve R u.1 + 2 := (Finset.mem_filter.1 h).2
-  change k₀ + weakComparisonReserve R v.1 + ((c.stage i).fam.identity v u γ).maxOrder ≤
-    k₀ + weakComparisonReserve R u.1 + 2
+  have h2 : weakComparisonReserve R v.val + ((c.stage i).fam.identity v u γ).maxOrder ≤
+      weakComparisonReserve R u.val + 2 := (Finset.mem_filter.1 h).2
+  change k₀ + weakComparisonReserve R v.val + ((c.stage i).fam.identity v u γ).maxOrder ≤
+    k₀ + weakComparisonReserve R u.val + 2
   omega
 
 /-- **The stage's coefficients vanish at the orders not admissible for the slots.** -/
@@ -648,7 +648,7 @@ theorem weakWindow_dStar (c : WeakPassageInstance plan R) (i : ℕ) (hκ : 0 < c
 /-- **The glued lift of the weak window is the glued weak lift**, at a time of the window. -/
 theorem weakWindow_gluedLift_eq (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M < i)
     (hit : i ≤ c.M + A.Jw)
-    (Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn (c.stage i).comps) (fun v => ScalarH v.1.root))
+    (Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn (c.stage i).comps) (fun v => ScalarH v.val.root))
     (g : ℝ → CompIn (c.stage i).comps → Vec 2 → ℝ) {tp tf t : ℝ} (x : Vec 2)
     (hΛ : 1 ≤ c.D.Λ) (hκ : 0 < c.D.κ c.M)
     (hw : ∀ (p : OddSlot) (s : ℝ),
@@ -788,7 +788,7 @@ abbrev wJm : ℝ → Matrix (Fin 2) (Fin 2) ℝ := fun _ => c.D.κ c.M • 1
 
 /-- The lift data of the observed pulse `k`. -/
 abbrev wLiftData (k : ℤ) :
-    LiftOperatorData (CompIn (c.stage i).comps) (fun v => ScalarH v.1.root) (weakDw A) :=
+    LiftOperatorData (CompIn (c.stage i).comps) (fun v => ScalarH v.val.root) (weakDw A) :=
   pulseLiftData c.D.α c.D.q c.D.Λ i c.D.ζ (c.D.Φ (i - 1)) (c.D.hΦ (i - 1)) (c.D.κ c.M)
     (c.D.κ c.M) (ocEpsilon c.D.q c.D.Λ (i - 1)) (ocEpsilon c.D.q c.D.Λ (i - 1) /
       ocEpsilon c.D.q c.D.Λ (i - 1)) k
@@ -804,15 +804,15 @@ abbrev WeakWindow (h : WeakComparisonInput r i) (k₀ : ℕ)
       PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : CompIn (c.stage i).comps) (d : Finset.Icc 2 (A.Nw + weakDw A)), ℝ → Vec 2 →
       (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.val.root)) →L[ℝ]
-        (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
+        (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
     (Aedge : Matrix (CompIn (c.stage i).comps) (CompIn (c.stage i).comps) ℝ) (Cstar Θc : ℝ)
     (f0 : ∀ v : CompIn (c.stage i).comps,
-      TorusHk (kc + (Jc + weakH A + 3) * ((A.Nw + weakDw A) + 8 * pc + 4)) (ScalarH v.1.root))
+      TorusHk (kc + (Jc + weakH A + 3) * ((A.Nw + weakDw A) + 8 * pc + 4)) (ScalarH v.val.root))
     (W : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (kc + 1 + (A.Nw + weakDw A)) (ScalarH
       v.1.root))
     (Fc : ∀ v : CompIn (c.stage i).comps, ℝ →
-      TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
-    (aRep : ℝ → Vec 2 → ∀ v : CompIn (c.stage i).comps, ScalarH v.1.root) (r₀ : ℕ) : Prop :=
+      TorusHk kc (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
+    (aRep : ℝ → Vec 2 → ∀ v : CompIn (c.stage i).comps, ScalarH v.val.root) (r₀ : ℕ) : Prop :=
   ReconWindowAt c.D.α B.s c.D.q c.D.Λ c.D.ζ c.D.Φ i (c.D.hΦ (i - 1)) (c.D.κ c.M) (c.D.κ c.M)
     (r.tq i) (wTobs c r i) (ocEpsilon c.D.q c.D.Λ i) (ocEpsilon c.D.q c.D.Λ (i - 1))
     (wRhoC c i) (wJm c) (weakWindowFamily c i hi hit) (fun _ => ()) (weakWindowSlots c i k₀) T

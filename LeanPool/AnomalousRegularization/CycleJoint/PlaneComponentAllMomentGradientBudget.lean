@@ -711,7 +711,8 @@ theorem pointwiseOriginalIdentityRemainderPrice_sum_eq (F : ChartedFamily ι h D
         (fun x => F.dimFlux ν e E x.1 x.2 v u γ d I))
   let A := Real.sqrt (multiplicationDensityBudget (K v)) * CR * (Kmax.factorial : ℝ) ^ 2 * ζ ^ (Ks
     + 1)
-  change _ = ∑ α : OriginalSourceIndex F v u, A * q α.1 α.2.1.val α.2.2.1 * ‖(F.identity v u α.1).map‖
+  change _ = ∑ α : OriginalSourceIndex F v u,
+    A * q α.1 α.2.1.val α.2.2.1 * ‖(F.identity v u α.1).map‖
   rw [originalConstituent_price_sum_eq F v u q A, Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro γ _

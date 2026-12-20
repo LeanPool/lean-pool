@@ -385,9 +385,9 @@ theorem weak_path_edge_local_data {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (G : GenStage D ScalarH Dm b j₀) (hgen : WeakHolGen G)
     {h : ℕ} (π : StagePath G h) (k : ℤ) (hk : Odd k) (ρ : ℝ)
     (A : RealChain) (hA : IsAdmissibleChain D b j₀ G.level k A)
-    (v u : Fin (h + 1)) (d : Finset.Icc 2 Dm) (γ : Constituent d.1 ℝ ℝ)
+    (v u : Fin (h + 1)) (d : Finset.Icc 2 Dm) (γ : Constituent d.val ℝ ℝ)
     (hγ : γ ∈ (familyLiftData D G.level k A ρ (pathEdges G π ⟨k, hk⟩ ⟨A, hA⟩)).edge v u d)
-    (β : DerivativeWord2 (d.1 - 1)) (c : Fin 2) :
+    (β : DerivativeWord2 (d.val - 1)) (c : Fin 2) :
     let Ω := ladderOmega D b j₀ G.level k A ρ
     let T := Icc (D.slotStart G.level k / D.cellScaleSq G.level)
       ((((k : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level)
@@ -405,7 +405,7 @@ theorem weak_path_edge_local_data {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
   split_ifs at hγ₀ with hvu hd
   · simp only [List.mem_singleton] at hγ₀
     subst hγ₀
-    obtain ⟨f, F, hF, hval⟩ := hgen _ _ (π.step ⟨u, hvu.2⟩).2.2 d.1 β c
+    obtain ⟨f, F, hF, hval⟩ := hgen _ _ (π.step ⟨u, hvu.2⟩).2.2 d.val β c
     let T := Icc (D.slotStart G.level k / D.cellScaleSq G.level)
       ((((k : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level)
     let Ω := ladderOmega D b j₀ G.level k A ρ
@@ -415,7 +415,7 @@ theorem weak_path_edge_local_data {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     obtain ⟨hr, hm, hj⟩ := holomorphic_recenter_data hΛ hb (hF ⟨k, hk⟩).2 A ρ T
       (fun t => D.cellScaleSq G.level * t) (continuous_const.mul continuous_id) hclock
     have he t (ht : t ∈ T) (X : Vec 2 × Vec 2) (hX : X.2 ∈ Ω) :
-        G.fam.flux ⟨k, hk⟩ ⟨A, hA⟩ _ _ (π.step ⟨u, hvu.2⟩).2.2 d.1 β
+        G.fam.flux ⟨k, hk⟩ ⟨A, hA⟩ _ _ (π.step ⟨u, hvu.2⟩).2.2 d.val β
             (D.cellScaleSq G.level * t) ((ρ / D.eps (G.level - 1)) • X.2) X.1 c =
           f ⟨k, hk⟩ (D.cellScaleSq G.level * t) (A.recenter D (ρ • X.2)) X.1 := by
       rw [hval ⟨k, hk⟩ ⟨A, hA⟩ _ (hclock ht), smul_smul, mul_div_cancel₀ _ hε]
@@ -425,12 +425,12 @@ theorem weak_path_edge_local_data {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     · intro Y hY
       convert hm Y hY using 1
       funext Z
-      exact he Z.1 Z.1.2 (Z.2, Y) hY
+      exact he Z.1 Z.1.property (Z.2, Y) hY
     · intro K hK hKO n
       obtain ⟨B, hB, hbound⟩ := hj K hK hKO n
       refine ⟨B, hB, fun t ht X hX => ?_⟩
       have heq : (fun Z : Vec 2 × Vec 2 =>
-          G.fam.flux ⟨k, hk⟩ ⟨A, hA⟩ _ _ (π.step ⟨u, hvu.2⟩).2.2 d.1 β
+          G.fam.flux ⟨k, hk⟩ ⟨A, hA⟩ _ _ (π.step ⟨u, hvu.2⟩).2.2 d.val β
             (D.cellScaleSq G.level * t) ((ρ / D.eps (G.level - 1)) • Z.2) Z.1 c) =ᶠ[𝓝 X]
           (fun Z => f ⟨k, hk⟩ (D.cellScaleSq G.level * t) (A.recenter D (ρ • Z.2)) Z.1) := by
         filter_upwards [((isOpen_ladderOmega D b j₀ G.level k A ρ).preimage
@@ -610,7 +610,7 @@ theorem weakLevelComplexContext (hplan : WeakComplexContextPlanOK plan) :
     fun i' hi' _ => weakCd_spec_ge x.inst hi hi'
   have hF := fun p : OddSlot =>
     ComplexContext.genInv_of_denotes hB hP hL (x.i ≤ ·) hCd (hden p) (hE p).1 (hSF p) (hDr p) hj
-      hi1 p.2
+      hi1 p.property
   choose F hF using hF
   have hbw0 := x.inst.physical.bw_pos
   have hΛ1 : 1 ≤ x.inst.D.Λ := by rw [x.inst.hΛ]; have := case_Lambda_ge x.inst; omega
@@ -620,7 +620,7 @@ theorem weakLevelComplexContext (hplan : WeakComplexContextPlanOK plan) :
   unfold ctxSize
   refine tsum_le_tsum fun h => ?_
   gcongr with p
-  exact (GenStage.ctxModeSup_le_iSup_ctxModeSupAt _ _ _ _ p.1 _ _ h).trans
+  exact (GenStage.ctxModeSup_le_iSup_ctxModeSupAt _ _ _ _ p.val _ _ h).trans
     (iSup₂_mono fun t ht => (hF p).ctxModeSupAt_trim_le hbw0 hm0 hm2 h ht)
 
 end AVRegularity.Providers.WeakGen
@@ -661,7 +661,7 @@ theorem WeakHolGen.isSlotTransverse {G : GenStage D ScalarH Dm b j₀} (hG : Wea
   intro p ctx v u γ d I t ht X z s
   funext c
   obtain ⟨f, F, hf, hc⟩ := hG v u γ d I c
-  rw [hc p ctx t ht X (z + s • basisVec (slotParallel p.1)), hc p ctx t ht X z]
+  rw [hc p ctx t ht X (z + s • basisVec (slotParallel p.val)), hc p ctx t ht X z]
   split_ifs with hA
   · exact GenSem.slotTransverse_of_generated hΛ hζ hb hstart (fun _ he _ _ => False.elim he)
       (hf p).1 t ht _ hA z s
@@ -685,7 +685,7 @@ theorem IsWeakPassage.length_eq {P : ProvParams} {Mn : WeakMenu} {rW : ℝ} {Din
   have h1 := (ht v u γ).1.2.2.2.1
   rw [w.prov v u γ] at h1
   rw [h1]
-  generalize (w.e v u γ).1 = s
+  generalize (w.e v u γ).val = s
   cases s <;> rfl
 
 variable {plan : WeakCoefficientPlan}
@@ -701,7 +701,7 @@ theorem IsPartialWeakConstruction.rank {x : WeakCoefficientInstance plan} {i : �
       (∀ c ∈ (stage (x.M + x.physical.Jw - n)).comps,
         weakComponentRank c ≤ n * x.physical.Rw) ∧
       ∀ v u, (stage (x.M + x.physical.Jw - n)).fam.Γ v u →
-        weakComponentRank u.1 < weakComponentRank v.1 := by
+        weakComponentRank u.val < weakComponentRank v.val := by
   intro n
   induction n with
   | zero =>
@@ -756,9 +756,9 @@ theorem incoming_maxOrder_le (v u : CompIn (x.stage x.i).comps)
 /-- The maximal order of an outgoing identity is the degree of its source. -/
 theorem outgoing_maxOrder (w : CaseWitness x) (v' u' : CompIn (x.stage (x.i - 1)).comps)
     (γ' : (x.stage (x.i - 1)).fam.Γ v' u') :
-    ((x.stage (x.i - 1)).fam.identity v' u' γ').maxOrder = (w.e v' u' γ').1.degree := by
+    ((x.stage (x.i - 1)).fam.identity v' u' γ').maxOrder = (w.e v' u' γ').val.degree := by
   rw [(x.passage.2 v' u' γ').2, w.prov v' u' γ']
-  generalize (w.e v' u' γ').1 = s
+  generalize (w.e v' u' γ').val = s
   cases s <;> rfl
 
 /-- The orders of the outgoing identities are at most `N₀`. -/
@@ -766,7 +766,7 @@ theorem outgoing_maxOrder_le (w : CaseWitness x) (v' u' : CompIn (x.stage (x.i -
     (γ' : (x.stage (x.i - 1)).fam.Γ v' u') :
     ((x.stage (x.i - 1)).fam.identity v' u' γ').maxOrder ≤ weakCap x.inst := by
   rw [x.outgoing_maxOrder w]
-  have hV := (w.e v' u' γ').2.1
+  have hV := (w.e v' u' γ').property.1
   have hi := x.hi
   have hiJ := x.hiJ
   have hJ := x.inst.physical.Jw_pos
@@ -775,7 +775,7 @@ theorem outgoing_maxOrder_le (w : CaseWitness x) (v' u' : CompIn (x.stage (x.i -
     rw [← Nat.succ_mul]
     exact Nat.mul_le_mul_right _ (by omega)
   have hN := x.inst.physical.Nw_pos
-  generalize (w.e v' u' γ').1 = s at hV
+  generalize (w.e v' u' γ').val = s at hV
   cases s with
   | inherited wd h π n =>
     simp only [WeakSource.Valid] at hV
@@ -821,7 +821,7 @@ theorem incoming_length_le (v u : CompIn (x.stage x.i).comps) (γ : (x.stage x.i
 path, the incoming wavelength, and its degree. -/
 theorem inherited_record (w : CaseWitness x) (v' u' : CompIn (x.stage (x.i - 1)).comps)
     (γ' : (x.stage (x.i - 1)).fam.Γ v' u') {wd : List WordLetter} {h : ℕ}
-    {π : StagePath (x.stage x.i) h} {n : ℕ} (hs : (w.e v' u' γ').1 = .inherited wd h π n) :
+    {π : StagePath (x.stage x.i) h} {n : ℕ} (hs : (w.e v' u' γ').val = .inherited wd h π n) :
     ((x.stage (x.i - 1)).fam.identity v' u' γ').record.size =
         ∏ j : Fin h, ((x.stage x.i).fam.identity _ _ (π.step j).2.2).record.size ∧
       ((x.stage (x.i - 1)).fam.identity v' u' γ').record.length =

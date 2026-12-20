@@ -652,7 +652,7 @@ theorem measurable_clamped_of_continuous {E : Type*} [TopologicalSpace E]
     Measurable fun q : ℝ × Vec 2 × Vec 2 => f (Set.projIcc a b hab q.1) q.2.1 q.2.2 :=
   (measurable_uncurry_of_continuous_of_measurable
     (u := fun (y : Vec 2 × Vec 2) (τ : ℝ) => f (Set.projIcc a b hab τ) y.1 y.2)
-    (fun τ => hc _ (Set.projIcc a b hab τ).2) (fun y => hm y.1 y.2)).comp measurable_swap
+    (fun τ => hc _ (Set.projIcc a b hab τ).property) (fun y => hm y.1 y.2)).comp measurable_swap
 
 /-- **Carathéodory on `ℝ × ℝ`**: a function continuous in the second variable and measurable in
 the first is jointly measurable. -/
@@ -714,7 +714,7 @@ theorem liftApply_clamped_measurable_of_coeff {ι : Type*} [Fintype ι] {h : ι 
   intro u _
   have hword := orderedDerivative_parameter_measurable
     (fun t => g (Set.projIcc a b hab t)) R hgm
-    (fun t => hg _ (Set.projIcc a b hab t).2) m hmR α X
+    (fun t => hg _ (Set.projIcc a b hab t).property) m hmR α X
   have heval : Continuous (fun pair : (h u →L[ℝ] h v) × h u => pair.1 pair.2) :=
     continuous_fst.clm_apply continuous_snd
   exact heval.measurable.comp ((hc m hmR α v u X z).prodMk ((measurable_pi_apply u).comp hword))
@@ -809,7 +809,7 @@ theorem setting_tailLeftCoefficient_dual_measurable
     rw [smul_comm (s : ℝ) lam (coordinateSymbolDirection (j : ℝ))]
     exact setting_tail_coefficient_normalized_test_eq P sX sZ hsX hsZ Cc hseq hh hhh n hn
       (lam • ((s : ℝ) • coordinateSymbolDirection (j : ℝ))) u v ξ (Set.projIcc a b P.window t)
-      (Set.projIcc a b P.window t).2 X z
+      (Set.projIcc a b P.window t).property X z
   have hm2 : Measurable fun t =>
       (Real.exp (((s : ℝ) • (lam • coordinateSymbolDirection (j : ℝ))) X))⁻¹ •
         liftApply n (tailLeftCoefficient Q Cc N hh n)
@@ -842,7 +842,7 @@ theorem setting_tailLeftCoefficient_joint
       intro t
       have hbox := (setting_tail_coefficient_box_and_bound P sX sZ hsX hsZ Cc hseq 0 0
         (Nat.zero_le _) (Nat.zero_le _) hh hhh n hn m hmn α u v _
-        (Set.projIcc a b P.window t).2).1
+        (Set.projIcc a b P.window t).property).1
       exact (hbox.1 X).continuous.comp (continuous_id.smul continuous_const)
     have hm : ∀ r : ℝ, Measurable fun t =>
         tailLeftCoefficient Q Cc N hh n m α (Set.projIcc a b P.window t) X (r • w) v u :=

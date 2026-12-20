@@ -56,7 +56,7 @@ theorem retained_structural_certificates_of_ingredients
   refine ⟨hnatural hr D Dm bw j₀ Mn.M G' hs.2.2.2.1 _ (Finset.filter_subset _ _), ?_⟩
   intro v u γ
   exact hwidth hr D Dm bw j₀ P Mn seedK freshK G G' ht hw hf hs
-    ⟨v.1, Finset.mem_of_mem_filter _ v.2⟩ ⟨u.1, Finset.mem_of_mem_filter _ u.2⟩ γ
+    ⟨v.val, Finset.mem_of_mem_filter _ v.property⟩ ⟨u.val, Finset.mem_of_mem_filter _ u.property⟩ γ
 
 end AVRegularity.Construction.Preservation.Assembly
 end
@@ -143,8 +143,8 @@ def IncomingLiftGeometryStatement (G : GenStage D hr Dm bw j₀) (kI : InvConsts
 
 /-- The higher-order Sobolev realizations of the retained solution on its observation window. -/
 def RetainedHigherValuesStatement (Gr : GenStage D hr Dm bw j₀) (Naux : ℕ)
-    (tp tf : ℝ) (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.1.root)) : Prop :=
-  ∃ Yhi : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 3) (hr v.1.root),
+    (tp tf : ℝ) (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.val.root)) : Prop :=
+  ∃ Yhi : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 3) (hr v.val.root),
     ∀ v, ∀ t ∈ Set.Icc tp tf,
       Y v t = truncateTorusHk (by omega : Naux ≤ Naux + 3) (Yhi v t)
 
@@ -399,7 +399,7 @@ def SuccessorBillDataStatement (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : ℕ)
       (Y : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk Naux (hr v.val.root))
       (Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (Naux + 1) (hr v.val.root))
       (Yk : ∀ v u (_ : (G'.retained m H J).fam.Γ v u), ℝ → TorusHk (Naux + succSchedD D₀ N p (H +
-        1) - 1) (hr u.1.root)),
+        1) - 1) (hr u.val.root)),
       IsRetainedTrace G (G'.retained m H J) m p tp (Preg f) Y0 →
       (G'.retained m H J).IsRegSolution (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
         seedK freshK φ₀ hφ₀ (D.κ (m - 1)) (streamVel (D.Φ (m - 1))) Naux tp tf Y0
@@ -636,7 +636,7 @@ def PreservationSuccessorDataStatement (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : �
           (Y : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk Naux (hr v.val.root))
           (Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (Naux + 1) (hr v.val.root))
           (Yk : ∀ v u (_ : (G'.retained m H J).fam.Γ v u), ℝ →
-            TorusHk (Naux + succSchedD D₀ N p (H + 1) - 1) (hr u.1.root)),
+            TorusHk (Naux + succSchedD D₀ N p (H + 1) - 1) (hr u.val.root)),
           IsRetainedTrace G (G'.retained m H J) m p tp (Preg f) Y0 →
           (G'.retained m H J).IsRegSolution (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
             seedK freshK φ₀ hφ₀ (D.κ (m - 1)) (streamVel (D.Φ (m - 1))) Naux tp tf Y0
@@ -731,7 +731,7 @@ def SuccessorBillResidualDataStatement (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : �
       (Y : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk Naux (hr v.val.root))
       (Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (Naux + 1) (hr v.val.root))
       (Yk : ∀ v u (_ : (G'.retained m H J).fam.Γ v u), ℝ → TorusHk (Naux + succSchedD D₀ N p (H +
-        1) - 1) (hr u.1.root)),
+        1) - 1) (hr u.val.root)),
       IsRetainedTrace G (G'.retained m H J) m p tp (Preg f) Y0 →
       (G'.retained m H J).IsRegSolution (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
         seedK freshK φ₀ hφ₀ (D.κ (m - 1)) (streamVel (D.Φ (m - 1))) Naux tp tf Y0
@@ -784,7 +784,7 @@ def SuccessorBillScaleDataStatement (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : ℕ)
       (Y : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk Naux (hr v.val.root))
       (Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (Naux + 1) (hr v.val.root))
       (Yk : ∀ v u (_ : (G'.retained m H J).fam.Γ v u), ℝ → TorusHk (Naux + succSchedD D₀ N p (H +
-        1) - 1) (hr u.1.root)),
+        1) - 1) (hr u.val.root)),
       IsRetainedTrace G (G'.retained m H J) m p tp (Preg f) Y0 →
       (G'.retained m H J).IsRegSolution (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
         seedK freshK φ₀ hφ₀ (D.κ (m - 1)) (streamVel (D.Φ (m - 1))) Naux tp tf Y0

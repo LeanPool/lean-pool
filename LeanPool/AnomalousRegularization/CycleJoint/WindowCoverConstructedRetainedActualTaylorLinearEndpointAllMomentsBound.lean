@@ -637,10 +637,9 @@ local instance coverRetainedAllMomentsEndpointFluxCarrierModule (i : ι) (k : �
     Module ℝ (PlaneTimeAllMomentCarrier (E := PiLp 2 (fun _ : Fin 2 => h i))
       k ϖ ρ 0 μ) := inferInstance
 
-theorem windowCover_retained_actualTaylor_linear_endpoint_all_moments_bound
-    (Ks Kmax : ℕ) (CG : ℕ → ℝ) :
-    let Cjet : ℕ → ℝ := fun r => max (CG r) 0
-    ∃ CT CR Cterminal : ℝ, 0 ≤ CT ∧ 0 ≤ CR ∧ 0 ≤ Cterminal ∧
+/-- The all-moment linear endpoint estimate on a window cover for fixed residual constants. -/
+abbrev WindowCoverRetainedLinearEndpointEstimate
+    (Ks Kmax : ℕ) (CG Cjet : ℕ → ℝ) (CT CR Cterminal : ℝ) : Prop :=
     ∀ {ι : Type u} [Fintype ι] {h : ι → Type v}
   [∀ i, NormedAddCommGroup (h i)] [∀ i, InnerProductSpace ℝ (h i)]
   [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)]
@@ -818,7 +817,13 @@ theorem windowCover_retained_actualTaylor_linear_endpoint_all_moments_bound
           ENNReal.ofReal ((planeSourceRankScale.{u, v} n Kmax Cjet Cw D (Cprep * θsrc)) ^ (2 * H)) *
             (256 * ENNReal.ofReal (planeScalarSquaredConstant.{u, v} n Kmax Cjet Cw) *
               (coupledRetainedResidualPrice (C * (1 + θcap ^ 2)) cm cs ct J H *
-              (ζ ^ (2 * (Ks + 1)) + η ^ (2 * (J + 1))) * G0 ξ)) := by
+              (ζ ^ (2 * (Ks + 1)) + η ^ (2 * (J + 1))) * G0 ξ))
+
+theorem windowCover_retained_actualTaylor_linear_endpoint_all_moments_bound
+    (Ks Kmax : ℕ) (CG : ℕ → ℝ) :
+    let Cjet : ℕ → ℝ := fun r => max (CG r) 0
+    ∃ CT CR Cterminal : ℝ, 0 ≤ CT ∧ 0 ≤ CR ∧ 0 ≤ Cterminal ∧
+    WindowCoverRetainedLinearEndpointEstimate.{u, v, w, x, y} Ks Kmax CG Cjet CT CR Cterminal := by
   dsimp only
   obtain ⟨CT, CR, Cterminal, hCT, hCR, hCterminal, hendpoint⟩ :=
     windowCover_retained_actualTaylor_initial_data_endpoint_bound.{u, v, w, x} Ks Kmax CG

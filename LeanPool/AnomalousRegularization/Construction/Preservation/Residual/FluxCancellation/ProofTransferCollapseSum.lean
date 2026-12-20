@@ -144,7 +144,7 @@ theorem menuMeanFluxJet_of_pulse (hPulse : PulseStatement) :
   have hτ : 0 < ocTau D.α D.q D.Λ G.level := Construction.Stream.ocTau_pos hin.stage.base
   have hDm : 1 ≤ Dm := hin.stage.order
   have hsa : 2 * Mn.p + Dm + Mn.N ≤ s := by omega
-  have ha : ∀ (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root),
+  have ha : ∀ (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root),
       (∀ v, ContDiff ℝ (↑s : ℕ∞) (fun y => a t y v)) →
       ContDiff ℝ ((2 * Mn.p + Dm + Mn.N : ℕ) : ℕ∞) (a t) := fun a h =>
     (contDiff_pi.2 h).of_le (by exact_mod_cast hsa)

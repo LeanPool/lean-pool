@@ -570,7 +570,8 @@ open WeakEntryProofs WeakEntryProofs.Assembly
 /-- The order-zero truncation of the incoming family at the start time. -/
 def weakIncomingInit {plan : WeakPassagePlan} {B : WeakCoefficientBase}
     {A : WeakCoefficientPhysical B} {R : WeakPassageRequest A} {c : WeakPassageInstance plan R}
-    (r : WeakPassageRun c) (i : ℕ) : ∀ v : CompIn (c.stage i).comps, TorusHk 0 (ScalarH v.1.root) :=
+    (r : WeakPassageRun c) (i : ℕ) : ∀ v : CompIn (c.stage i).comps, TorusHk 0
+      (ScalarH v.val.root) :=
   fun v => truncateTorusHk (Nat.zero_le _) (r.Ur i v (r.tq i))
 
 /-- The order-zero truncation of the incoming family. -/
@@ -631,11 +632,11 @@ def RegSolutionCombineStatement : Prop :=
   ∀ {plan : WeakPassagePlan} {B : WeakCoefficientBase} {A : WeakCoefficientPhysical B}
     {R : WeakPassageRequest A} (c : WeakPassageInstance plan R) (r : WeakPassageRun c) (i : ℕ),
     r.tq i ≤ r.a + A.T₀ →
-  ∀ (f₁ f₂ f : ∀ v : CompIn (c.stage i).comps, TorusHk 0 (ScalarH v.1.root))
+  ∀ (f₁ f₂ f : ∀ v : CompIn (c.stage i).comps, TorusHk 0 (ScalarH v.val.root))
     (F₁ F₂ F : ∀ v : CompIn (c.stage i).comps, ℝ →
-      TorusHk 0 (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
-    (g₁ g₂ g u₁ u₂ u : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (ScalarH v.1.root))
-    (w₁ w₂ w : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (0 + 1) (ScalarH v.1.root))
+      TorusHk 0 (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
+    (g₁ g₂ g u₁ u₂ u : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (ScalarH v.val.root))
+    (w₁ w₂ w : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (0 + 1) (ScalarH v.val.root))
     (Y₁ Y₂ Y : ∀ v u (_ : (c.stage i).fam.Γ v u), ℝ → TorusHk (0 + (1 + A.Jw * A.Nw) - 1) (ScalarH
       u.1.root)),
     WeakErrSol c r i f₁ F₁ g₁ u₁ w₁ Y₁ → WeakErrSol c r i f₂ F₂ g₂ u₂ w₂ Y₂ →
@@ -749,17 +750,17 @@ theorem WeakErrSol.truncate_ae {plan : WeakPassagePlan} {B : WeakCoefficientBase
 theorem ew_eq_of_sol {plan : WeakPassagePlan} {B : WeakCoefficientBase}
     {A : WeakCoefficientPhysical B} {R : WeakPassageRequest A} {c : WeakPassageInstance plan R}
     {r : WeakPassageRun c} {i : ℕ}
-    {f : ∀ v : CompIn (c.stage i).comps, TorusHk 0 (ScalarH v.1.root)}
+    {f : ∀ v : CompIn (c.stage i).comps, TorusHk 0 (ScalarH v.val.root)}
     {F : ∀ v : CompIn (c.stage i).comps, ℝ →
-      TorusHk 0 (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root))}
-    {g uU : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (ScalarH v.1.root)}
-    {wU : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (0 + 1) (ScalarH v.1.root)}
+      TorusHk 0 (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root))}
+    {g uU : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (ScalarH v.val.root)}
+    {wU : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (0 + 1) (ScalarH v.val.root)}
     {Y : ∀ v u (_ : (c.stage i).fam.Γ v u), ℝ → TorusHk (0 + (1 + A.Jw * A.Nw) - 1) (ScalarH
       u.1.root)}
     (hU : WeakErrSol c r i f F g uU wU Y)
-    (e uL : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (ScalarH v.1.root))
-    (ew : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (0 + 1) (ScalarH v.1.root))
-    (wL : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (0 + 1) (ScalarH v.1.root))
+    (e uL : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (ScalarH v.val.root))
+    (ew : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (0 + 1) (ScalarH v.val.root))
+    (wL : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (0 + 1) (ScalarH v.val.root))
     (hu : ∀ v, ∀ t ∈ Set.Icc (r.tq i) (r.a + A.T₀), e v t = uU v t - uL v t)
     (hwtr : ∀ v, ∀ᵐ t ∂(volume.restrict (Set.Icc (r.tq i) (r.a + A.T₀))),
       truncateTorusHk (Nat.le_succ 0) (wL v t) = uL v t)
@@ -804,11 +805,11 @@ theorem weakErrSol_error {plan : WeakPassagePlan} {B : WeakCoefficientBase}
     (r : WeakPassageRun c) (i : ℕ) (hcomb : RegSolutionCombineStatement)
     (hwin : r.tq i ≤ r.a + A.T₀) {k : ℕ}
     (F : ∀ v : CompIn (c.stage i).comps, ℝ →
-      TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
-    (g : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk k (ScalarH v.1.root))
-    (fU : ∀ v : CompIn (c.stage i).comps, TorusHk 0 (ScalarH v.1.root))
-    (uU uL e : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (ScalarH v.1.root))
-    (wU wL ew : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (0 + 1) (ScalarH v.1.root))
+      TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
+    (g : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk k (ScalarH v.val.root))
+    (fU : ∀ v : CompIn (c.stage i).comps, TorusHk 0 (ScalarH v.val.root))
+    (uU uL e : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (ScalarH v.val.root))
+    (wU wL ew : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (0 + 1) (ScalarH v.val.root))
     (YU YL : ∀ v u (_ : (c.stage i).fam.Γ v u), ℝ → TorusHk (0 + (1 + A.Jw * A.Nw) - 1) (ScalarH
       u.1.root))
     (hU : WeakErrSol c r i fU (fun _ _ => 0) (fun _ _ => 0) uU wU YU)
@@ -833,14 +834,14 @@ theorem weakErrSol_of_parts {plan : WeakPassagePlan} {B : WeakCoefficientBase}
     (r : WeakPassageRun c) (i : ℕ) (hcomb : RegSolutionCombineStatement)
     (hwin : r.tq i ≤ r.a + A.T₀) {k : ℕ}
     (F : ∀ v : CompIn (c.stage i).comps, ℝ →
-      TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
-    (g : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk k (ScalarH v.1.root))
-    (fU : ∀ v : CompIn (c.stage i).comps, TorusHk 0 (ScalarH v.1.root))
-    (uU uL e : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (ScalarH v.1.root))
-    (wU wL ew : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (0 + 1) (ScalarH v.1.root))
+      TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
+    (g : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk k (ScalarH v.val.root))
+    (fU : ∀ v : CompIn (c.stage i).comps, TorusHk 0 (ScalarH v.val.root))
+    (uU uL e : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (ScalarH v.val.root))
+    (wU wL ew : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (0 + 1) (ScalarH v.val.root))
     (YU YL : ∀ v u (_ : (c.stage i).fam.Γ v u), ℝ → TorusHk (0 + (1 + A.Jw * A.Nw) - 1) (ScalarH
       u.1.root))
-    (Lam : ∀ v : CompIn (c.stage i).comps, ℝ → Vec 2 → ScalarH v.1.root)
+    (Lam : ∀ v : CompIn (c.stage i).comps, ℝ → Vec 2 → ScalarH v.val.root)
     (hU : WeakErrSol c r i fU (fun _ _ => 0) (fun _ _ => 0) uU wU YU)
     (hL : WeakErrSol c r i fU (weakNegTruncF c i F) (weakNegTruncG c i g) uL wL YL)
     (hid : ∀ v, ∀ t ∈ Set.Icc (r.tq i) (r.a + A.T₀),

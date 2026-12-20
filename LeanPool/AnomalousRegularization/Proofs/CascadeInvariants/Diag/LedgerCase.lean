@@ -117,7 +117,7 @@ theorem diag_sigma {bw : ℝ} {Lstar : ℕ} {κc : MajConsts} {N p : ℕ} {Δ a 
     push_cast
     rw [Real.coe_toNNReal _ hε.le, Real.coe_toNNReal _ hρ.le]
     calc (s : ℝ) * ε⁻¹ * ρ = (s : ℝ) * (ρ / ε) := by ring
-      _ ≤ (s : ℝ) * 1 := mul_le_mul_of_nonneg_left ((div_le_one hε).mpr hρε) s.2
+      _ ≤ (s : ℝ) * 1 := mul_le_mul_of_nonneg_left ((div_le_one hε).mpr hρε) s.val_nonneg
       _ = s := mul_one _
   · rw [abs_of_pos hρ]
     calc ENNReal.ofReal ρ * (κc.Cslow / ENNReal.ofReal (ε * Δ))
@@ -407,7 +407,7 @@ theorem diag_ledger_case {Cw cr σ₀ η₀ Cu : ℝ} {N p : ℕ} {G G' : GenSta
     (hflux : ∀ (q : OddSlot) (ctx : StageCtx D b j₀ G'.level q) (d : ℕ)
       (I : DerivativeWord2 (d - 1)) (t : ℝ) (X z : Vec 2), 2 ≤ d →
       G'.fam.flux q ctx v' u' γ' d I t X z =
-        if IsAdmissibleChain D b j₀ G'.level q.1 (ctx.val.recenter D (D.eps (G'.level - 1) • X))
+        if IsAdmissibleChain D b j₀ G'.level q.val (ctx.val.recenter D (D.eps (G'.level - 1) • X))
         then (D.eps (G.level - 1) ^ (-η₀) * (D.κ G'.level * D.eps G'.level ^ (d - 2))⁻¹) •
           fluxCoeff (firstSourceFlux D b j₀ Dm G.level (liftLength D G.level) N p 0 Cc0 t
             (ctx.val.recenter D (D.eps (G'.level - 1) • X)) z) d I 0
@@ -485,11 +485,12 @@ theorem diag_ledger_case {Cw cr σ₀ η₀ Cu : ℝ} {N p : ℕ} {G G' : GenSta
   have hNR : N + Dm + 2 ≤ min sX sZ := by omega
   have hLC : LeavesCertified D b j₀ X.leaf := by
     have hB := fun pc : OddSlot => bridgeCtx_of hΛ hF.hζ hF.hκb hF.hb hstart G.exports hρ.ne' hN
-      (min_le_left sX sZ) (min_le_right sX sZ) hNR hsc.hDst Cc0 hDL pc.1
+      (min_le_left sX sZ) (min_le_right sX sZ) hNR hsc.hDst Cc0 hDL pc.val
     exact leavesCertified_bleaf env hij hF.hexpU hm hCd hc hκm hκle hC.hΔ le_rfl hσl
       (by omega) (by omega) _ _ _ hB fun x => exists_leafRep hΛ hF.hζ hF.hκb hF.hb hstart
-        G.exports hρ.ne' hN (min_le_left sX sZ) (min_le_right sX sZ) hNR hsc.hDst Cc0 hDL hκm x.1.1
-        x.2.1 x.2.2.1 (by have := Nat.lt_succ_iff.mp x.2.2.2.1.2; omega) (by omega) x.2.2.2.2
+        G.exports hρ.ne' hN (min_le_left sX sZ) (min_le_right sX sZ) hNR hsc.hDst
+          Cc0 hDL hκm x.1.val
+        x.2.1 x.2.2.1 (by have := Nat.lt_succ_iff.mp x.2.2.2.1.isLt; omega) (by omega) x.2.2.2.2
   have ha0 : 0 ≤ a := by have := mul_pos Real.pi_pos hF.hb; linarith [hC.ha3]
   refine ⟨fun d _ _ => Wr * (|lamd d| * ((F * Real.toNNReal ρ ^ (d - 1) : ℝ≥0) : ℝ)),
     fun d _ _ => mul_nonneg hC.hWr0 (mul_nonneg (abs_nonneg _) (NNReal.coe_nonneg _)),
@@ -534,7 +535,7 @@ theorem diag_ledger_case {Cw cr σ₀ η₀ Cu : ℝ} {N p : ℕ} {G G' : GenSta
           .mul (.time _) hd', fun ctx t ht X z => ?_⟩
         rw [hflux q ctx d I t X z hd]
         split_ifs with hadm
-        · have hPz : slotCtx D b j₀ i q.1 t (ctx.val.recenter D (D.eps (i - 1) • X)) z :=
+        · have hPz : slotCtx D b j₀ i q.val t (ctx.val.recenter D (D.eps (i - 1) • X)) z :=
             And.intro hadm ht
           have h1 := hv t _ z hPz
           have h2 := hφ q ⟨(t, ctx.val.recenter D (D.eps (i - 1) • X), z), hPz⟩

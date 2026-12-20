@@ -845,7 +845,8 @@ theorem fibreGraphCoefficient_memLp
   have hn : ENNReal.ofReal ‖fibreMonomial ξ p‖ ≠ 0 := by
     exact (ENNReal.ofReal_pos.mpr (norm_pos_iff.mpr hm)).ne'
   have he := ENNReal.lt_top_of_mul_ne_top_right hp.ne hn
-  exact (cellValue_cellL2Norm_le_energy (r p) s).trans_lt he
+  exact (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2
+    ((cellValue_cellL2Norm_le_energy (r p) s).trans_lt he)
 
 /-- The bounded time coefficient of the fibre graph in its Fourier representation. -/
 def fibreGraphCoefficientClass

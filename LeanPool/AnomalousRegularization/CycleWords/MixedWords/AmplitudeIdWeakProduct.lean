@@ -633,7 +633,8 @@ theorem amplitudeId_radial_cell_curve (μ : Measure ℝ) (f : ℝ → Vec 2 → 
     intro a
     rw [zeroJetIndex_eq a]
     simp only [sub_zero]
-    exact lt_of_le_of_lt ht.2 ENNReal.ofReal_lt_top
+    exact (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2
+      (lt_of_le_of_lt ht.2 ENNReal.ofReal_lt_top)
   have hb : ∀ᵐ t ∂μ, ∀ a : JetIndex2 0, eLpNorm
       (fun y => (1 + ‖y - (0 : Vec 2)‖) ^ 4 • (P.value t).toFunction.jet a y) 2 volume ≤
         ENNReal.ofReal ‖M t‖ := by

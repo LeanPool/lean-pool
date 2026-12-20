@@ -627,21 +627,21 @@ theorem Case.nativeZeroMean (hcommon : WeakPassageCommonOK plan) (x : Case plan 
     (k : ℤ) (hk : Odd k) (hj : x.c.j₀ ≤ (x.c.stage x.i).level)
     (hX : A.Nw + 1 + x.cap ≤ R.sX) (hZ : A.Nw + 1 + x.cap ≤ R.sZ)
     (τ : ℝ) (hτ : τ ∈ Icc (x.left k) (x.right k))
-    (a : ℝ → Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.1.root)
+    (a : ℝ → Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.val.root)
     (ha : ContDiff ℝ (⊤ : ℕ∞) (a τ)) (n : ℕ) (X : Vec 2) (j : Fin 2)
-    (v : CompIn (x.c.stage x.i).comps) (ℓ : ScalarH v.1.root →L[ℝ] ℝ) :
+    (v : CompIn (x.c.stage x.i).comps) (ℓ : ScalarH v.val.root →L[ℝ] ℝ) :
     ℓ (fieldCellMean (fun z => liftFluxX (x.nativeData k hk hj)
         (x.input.CcR x.i k) a 0 n τ X z j) v) =
       fieldCellMean (fun z => liftFluxX (x.scalarData k)
         (x.witness.Cc0 k (nativeChain (x.c.stage x.i).level k))
-        (hlScal (hs := fun v : CompIn (x.c.stage x.i).comps => ScalarH v.1.root) ℓ a) 0 n τ X z j)
+        (hlScal (hs := fun v : CompIn (x.c.stage x.i).comps => ScalarH v.val.root) ℓ a) 0 n τ X z j)
           0 := by
   classical
   let Q : LiftOperatorData (CompIn (x.c.stage x.i).comps)
-      (fun v => ScalarH v.1.root) x.cap := x.nativeData k hk hj
+      (fun v => ScalarH v.val.root) x.cap := x.nativeData k hk hj
   let Q0 := x.scalarData k
   let C0 := x.witness.Cc0 k (nativeChain (x.c.stage x.i).level k)
-  let hs := fun v : CompIn (x.c.stage x.i).comps => ScalarH v.1.root
+  let hs := fun v : CompIn (x.c.stage x.i).comps => ScalarH v.val.root
   have H := x.pathSetting hcommon k hk hj hX hZ
   have hseq := x.nativeSequence k hk hj
   have hseq0 := x.scalarSequence k hk hj

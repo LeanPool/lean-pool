@@ -127,14 +127,14 @@ theorem nativeGluedPulseJet_of_parts (hexp : NativeMeanPullbackExpansionStatemen
     simp only [nativeGluedPulse, hk, dite_false, Finset.sum_const_zero,
       zero_apply, toFluxL, WithLp.toLp_zero]
   let p : OddSlot := ⟨k, hk⟩
-  let Jet := NativePhysicalJet (F.N + Dm) (CompIn F.G.comps) (fun u => hr u.1.root)
+  let Jet := NativePhysicalJet (F.N + Dm) (CompIn F.G.comps) (fun u => hr u.val.root)
   let ρ := F.Mn.lenFactor * liftLength D F.m
   let εc := ocDStar D.q D.Λ F.m (D.κ F.m) (D.κ (F.m - 1)) / ρ
   let chart := fun s y => D.flowOf (F.m - 1) s y (D.slotAnchor F.m k)
   let label := fun s y => D.flowOf (F.m - 1) (D.slotAnchor F.m k) y s
   have hterm (r n : ℕ) (kk j : Fin 2) (m : ℕ) (α : DerivativeWord2 m)
       (c : OrderedFinpartition m) (u : CompIn F.G.comps) :
-      ∃ T : ℝ → Vec 2 → Jet →L[ℝ] hr v.1.root,
+      ∃ T : ℝ → Vec 2 → Jet →L[ℝ] hr v.val.root,
         r ≤ F.depth → 2 ≤ n → n ≤ F.N + Dm → m ≤ n - 1 →
         (∀ K, NativeUniformCoeff F.tp F.tf K T) ∧
         ∀ (f : Vec 2 → ∀ w : CompIn F.G.comps, hr w.1.root),
@@ -169,26 +169,26 @@ theorem nativeGluedPulseJet_of_parts (hexp : NativeMeanPullbackExpansionStatemen
     have h2 := Finset.mem_Icc.mp (hns hn)
     exact (hT r n kk j m α c u (Finset.mem_Icc.mp (hrs hr')).2 h2.1 h2.2
       (by have := Finset.mem_range.mp hm; omega)).1 K
-  let ι := fun j : Fin 2 => ContinuousLinearMap.single ℝ (fun _ : Fin 2 => hr v.1.root) j
+  let ι := fun j : Fin 2 => ContinuousLinearMap.single ℝ (fun _ : Fin 2 => hr v.val.root) j
   let B := fun t x => ∑ j : Fin 2, (ι j).comp (S j t x)
   have hB (K : ℕ) : NativeUniformCoeff F.tp F.tf K B :=
     NativeUniformCoeff.sum_finset Finset.univ _ (fun j _ => (hS j K).map
-      (ContinuousLinearMap.compL ℝ Jet (hr v.1.root) (Fin 2 → hr v.1.root) (ι j)))
+      (ContinuousLinearMap.compL ℝ Jet (hr v.val.root) (Fin 2 → hr v.val.root) (ι j)))
   let P :=
-    (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 2 => hr v.1.root)).symm.toContinuousLinearMap
+    (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 2 => hr v.val.root)).symm.toContinuousLinearMap
   let A := fun t x => P.comp (B t x)
   have hA (K : ℕ) : NativeUniformCoeff F.tp F.tf K A :=
-    (hB K).map (ContinuousLinearMap.compL ℝ Jet (Fin 2 → hr v.1.root) _ P)
+    (hB K).map (ContinuousLinearMap.compL ℝ Jet (Fin 2 → hr v.val.root) _ P)
   let E := fun (q : Fin (F.N + Dm + 1)) (w : DerivativeWord2 q.val) (u : CompIn F.G.comps) =>
     (ContinuousLinearMap.single ℝ (fun q : Fin (F.N + Dm + 1) =>
-      DerivativeWord2 q.val → ∀ u : CompIn F.G.comps, hr u.1.root) q).comp
+      DerivativeWord2 q.val → ∀ u : CompIn F.G.comps, hr u.val.root) q).comp
       ((ContinuousLinearMap.single ℝ
-        (fun _ : DerivativeWord2 q.val => ∀ u : CompIn F.G.comps, hr u.1.root) w).comp
-        (ContinuousLinearMap.single ℝ (fun u : CompIn F.G.comps => hr u.1.root) u))
+        (fun _ : DerivativeWord2 q.val => ∀ u : CompIn F.G.comps, hr u.val.root) w).comp
+        (ContinuousLinearMap.single ℝ (fun u : CompIn F.G.comps => hr u.val.root) u))
   let C := fun q w u t x => (A t x).comp (E q w u)
   refine ⟨C, fun K q w u => (hA K).map
-    ((ContinuousLinearMap.compL ℝ (hr u.1.root) Jet
-      (PiLp 2 (fun _ : Fin 2 => hr v.1.root))).flip (E q w u)), ?_⟩
+    ((ContinuousLinearMap.compL ℝ (hr u.val.root) Jet
+      (PiLp 2 (fun _ : Fin 2 => hr v.val.root))).flip (E q w u)), ?_⟩
   intro a t ht ha x
   have heA : A t x (fun _q w u => orderedDerivative w (fun y => a t y u) x) =
       ∑ q : Fin (F.N + Dm + 1), ∑ w : DerivativeWord2 q.val, ∑ u : CompIn F.G.comps,
@@ -197,14 +197,14 @@ theorem nativeGluedPulseJet_of_parts (hexp : NativeMeanPullbackExpansionStatemen
     refine Finset.sum_congr rfl fun q _ => ?_
     change ((A t x).comp (ContinuousLinearMap.single ℝ
       (fun q : Fin (F.N + Dm + 1) => DerivativeWord2 q.val → ∀ u : CompIn F.G.comps,
-        hr u.1.root) q))
+        hr u.val.root) q))
         (fun w u => orderedDerivative w (fun y => a t y u) x) = _
     rw [clm_pi_sum]
     refine Finset.sum_congr rfl fun w _ => ?_
     change ((A t x).comp ((ContinuousLinearMap.single ℝ (fun q : Fin (F.N + Dm + 1) =>
-      DerivativeWord2 q.val → ∀ u : CompIn F.G.comps, hr u.1.root) q).comp
+      DerivativeWord2 q.val → ∀ u : CompIn F.G.comps, hr u.val.root) q).comp
       (ContinuousLinearMap.single ℝ
-        (fun _ : DerivativeWord2 q.val => ∀ u : CompIn F.G.comps, hr u.1.root) w)))
+        (fun _ : DerivativeWord2 q.val => ∀ u : CompIn F.G.comps, hr u.val.root) w)))
         (fun u => orderedDerivative w (fun y => a t y u) x) = _
     rw [clm_pi_sum]
     rfl
@@ -347,7 +347,7 @@ theorem native_input_pulse_physical_jet_operator (hi : NativeInput F) (p : OddSl
     (hlper : ∀ t l y, label t (y + AVenhance.latticeShift l) = label t y + AVenhance.latticeShift
       l) :
     let ρ := F.Mn.lenFactor * liftLength D F.m
-    ∃ T : ℝ → Vec 2 → NativePhysicalJet F.N (CompIn F.G.comps) (fun u => hr u.1.root) →L[ℝ] hr
+    ∃ T : ℝ → Vec 2 → NativePhysicalJet F.N (CompIn F.G.comps) (fun u => hr u.val.root) →L[ℝ] hr
       v.1.root,
       NativeUniformCoeff F.tp F.tf 0 T ∧
       ∀ (a : F.Field), ∀ t ∈ Icc F.tp F.tf,
@@ -360,15 +360,15 @@ theorem native_input_pulse_physical_jet_operator (hi : NativeInput F) (p : OddSl
               (fun i => iteratedFDeriv ℝ (c.partSize i) (fun Y => chart t (ρ • Y))
                 (ρ⁻¹ • label t x))) (fun i => basisVec (α (Fin.rev i)))) := by
   classical
-  let Jet := NativePhysicalJet F.N (CompIn F.G.comps) (fun u => hr u.1.root)
+  let Jet := NativePhysicalJet F.N (CompIn F.G.comps) (fun u => hr u.val.root)
   obtain ⟨L, hL, heL⟩ := native_input_pulse_word_operator_coeff hi p g n m hg hn hm α c v u
     chart label hchart hlabel hcper hlper
   obtain ⟨R, hR⟩ := native_physical_jet_word_projection (h := fun u : CompIn F.G.comps => hr
     u.1.root) F.N c.length
     (by have := c.length_le; omega) u
   let B := (ContinuousLinearMap.compL ℝ Jet
-    (ContinuousMultilinearMap ℝ (fun _ : Fin c.length => Vec 2) (hr u.1.root))
-    (hr v.1.root)).flip R
+    (ContinuousMultilinearMap ℝ (fun _ : Fin c.length => Vec 2) (hr u.val.root))
+    (hr v.val.root)).flip R
   refine ⟨fun t x => B (L t x), (hL 0).map B, ?_⟩
   intro a t ht ha x
   change L t x (R (fun _q w u => orderedDerivative w (fun y => a t y u) x)) = _
@@ -380,7 +380,7 @@ with periodic, uniformly bounded coefficients on the closed observation window. 
 theorem native_input_glued_lift_jet (F : Frame D hr Dm bw j₀) : NativeGluedLiftJet F := by
   classical
   intro hi v
-  let Jet := NativePhysicalJet F.N (CompIn F.G.comps) (fun u => hr u.1.root)
+  let Jet := NativePhysicalJet F.N (CompIn F.G.comps) (fun u => hr u.val.root)
   let ρ := F.Mn.lenFactor * liftLength D F.m
   let ε := ocDStar D.q D.Λ F.m (D.κ F.m) (D.κ (F.m - 1)) / ρ
   let ps := ocObsPulses D.α D.q D.Λ F.m F.tp F.tf
@@ -389,7 +389,7 @@ theorem native_input_glued_lift_jet (F : Frame D hr Dm bw j₀) : NativeGluedLif
   have hterm (j : ps) (g : Fin (F.depth + 1)) (n : Fin (F.N + 1))
       (m : Fin (n.val + 1)) (α : DerivativeWord2 m.val) (c : OrderedFinpartition m.val)
       (u : CompIn F.G.comps) :
-      ∃ T : ℝ → Vec 2 → Jet →L[ℝ] hr v.1.root,
+      ∃ T : ℝ → Vec 2 → Jet →L[ℝ] hr v.val.root,
         NativeUniformCoeff F.tp F.tf 0 T ∧
         ∀ (a : F.Field), ∀ t ∈ Icc F.tp F.tf,
           (∀ w, ContDiff ℝ (F.N : ℕ∞) (fun y => a t y w)) → ∀ x,
@@ -424,16 +424,17 @@ theorem native_input_glued_lift_jet (F : Frame D hr Dm bw j₀) : NativeGluedLif
       refine NativeUniformCoeff.sum_finset Finset.univ _ (fun α _ => ?_)
       refine NativeUniformCoeff.sum_finset Finset.univ _ (fun c _ => ?_)
       exact NativeUniformCoeff.sum_finset Finset.univ _ (fun u _ => hT j g n m α c u)
-    exact hm.map ((ε ^ n.val) • ContinuousLinearMap.id ℝ (Jet →L[ℝ] hr v.1.root))
+    exact hm.map ((ε ^ n.val) • ContinuousLinearMap.id ℝ (Jet →L[ℝ] hr v.val.root))
   let E := fun (q : Fin (F.N + 1)) (w : DerivativeWord2 q.val) (u : CompIn F.G.comps) =>
     (ContinuousLinearMap.single ℝ
-      (fun q : Fin (F.N + 1) => DerivativeWord2 q.val → ∀ u : CompIn F.G.comps, hr u.1.root) q).comp
+      (fun q : Fin (F.N + 1) => DerivativeWord2 q.val →
+        ∀ u : CompIn F.G.comps, hr u.val.root) q).comp
       ((ContinuousLinearMap.single ℝ (fun _ : DerivativeWord2 q.val => ∀ u : CompIn F.G.comps, hr
         u.1.root) w).comp
-        (ContinuousLinearMap.single ℝ (fun u : CompIn F.G.comps => hr u.1.root) u))
+        (ContinuousLinearMap.single ℝ (fun u : CompIn F.G.comps => hr u.val.root) u))
   let C := fun q w u t x => (A t x).comp (E q w u)
   refine ⟨C, fun q w u => hA.map
-    ((ContinuousLinearMap.compL ℝ (hr u.1.root) Jet (hr v.1.root)).flip (E q w u)), ?_⟩
+    ((ContinuousLinearMap.compL ℝ (hr u.val.root) Jet (hr v.val.root)).flip (E q w u)), ?_⟩
   intro a t ht ha x
   have heA : A t x (fun _q w u => orderedDerivative w (fun y => a t y u) x) =
       ∑ q : Fin (F.N + 1), ∑ w : DerivativeWord2 q.val, ∑ u : CompIn F.G.comps,
@@ -441,12 +442,13 @@ theorem native_input_glued_lift_jet (F : Frame D hr Dm bw j₀) : NativeGluedLif
     rw [clm_pi_sum (A t x)]
     refine Finset.sum_congr rfl fun q _ => ?_
     change ((A t x).comp (ContinuousLinearMap.single ℝ
-      (fun q : Fin (F.N + 1) => DerivativeWord2 q.val → ∀ u : CompIn F.G.comps, hr u.1.root) q))
+      (fun q : Fin (F.N + 1) => DerivativeWord2 q.val → ∀ u : CompIn F.G.comps, hr u.val.root) q))
         (fun w u => orderedDerivative w (fun y => a t y u) x) = _
     rw [clm_pi_sum]
     refine Finset.sum_congr rfl fun w _ => ?_
     change ((A t x).comp ((ContinuousLinearMap.single ℝ
-      (fun q : Fin (F.N + 1) => DerivativeWord2 q.val → ∀ u : CompIn F.G.comps, hr u.1.root) q).comp
+      (fun q : Fin (F.N + 1) => DerivativeWord2 q.val →
+        ∀ u : CompIn F.G.comps, hr u.val.root) q).comp
       (ContinuousLinearMap.single ℝ (fun _ : DerivativeWord2 q.val => ∀ u : CompIn F.G.comps, hr
         u.1.root) w)))
         (fun u => orderedDerivative w (fun y => a t y u) x) = _
@@ -482,7 +484,7 @@ theorem native_input_glued_lift_jet (F : Frame D hr Dm bw j₀) : NativeGluedLif
     rw [Finset.smul_sum]
     refine Finset.sum_congr rfl fun n _ => ?_
     rw [smul_comm (ocCutoff D.α D.q D.Λ F.m j.1 t) (ε ^ n.val)]
-    apply congrArg (fun z : hr v.1.root => ε ^ n.val • z)
+    apply congrArg (fun z : hr v.val.root => ε ^ n.val • z)
     simp only [Finset.smul_sum]
     refine Finset.sum_congr rfl fun m _ => ?_
     refine Finset.sum_congr rfl fun α _ => ?_
@@ -514,7 +516,7 @@ theorem native_input_glued_lift_jet (F : Frame D hr Dm bw j₀) : NativeGluedLif
           (F.CcT j.1) (chart j) (label j) a t x v := by
     unfold menuLiftedRep gluedLift
     simp only [Finset.sum_apply, Pi.smul_apply]
-    let P : ℤ → hr v.1.root := fun j => ocCutoff D.α D.q D.Λ F.m j t •
+    let P : ℤ → hr v.val.root := fun j => ocCutoff D.α D.q D.Λ F.m j t •
       pulsePhysicalLift (D.cellScaleSq F.m) ρ (D.eps F.m) ε F.N F.depth (F.CcT j)
         (fun s y => D.flowOf (F.m - 1) s y (D.slotAnchor F.m j))
         (fun s y => D.flowOf (F.m - 1) (D.slotAnchor F.m j) y s) a t x v
@@ -552,13 +554,13 @@ theorem nativeMeanPhysicalWordOperator : NativeMeanPhysicalWordOperatorStatement
     g n m hg hn hnN hm k α c v u chart label hchart hlabel
     (fun t l y => native_flow_latticeShift D _ _ _ l y)
     (fun t l y => native_flow_latticeShift D _ _ _ l y)
-  let Jet := NativePhysicalJet (F.N + Dm) (CompIn F.G.comps) (fun u => hr u.1.root)
+  let Jet := NativePhysicalJet (F.N + Dm) (CompIn F.G.comps) (fun u => hr u.val.root)
   obtain ⟨R, hR⟩ := native_physical_jet_word_projection (h := fun u : CompIn F.G.comps => hr
     u.1.root) (F.N + Dm) c.length
     (by have := c.length_le; omega) u
   let B := (ContinuousLinearMap.compL ℝ Jet
-    (ContinuousMultilinearMap ℝ (fun _ : Fin c.length => Vec 2) (hr u.1.root))
-    (hr v.1.root)).flip R
+    (ContinuousMultilinearMap ℝ (fun _ : Fin c.length => Vec 2) (hr u.val.root))
+    (hr v.val.root)).flip R
   let U := fun t x => B (L t x)
   have hU : ∀ K, NativeUniformCoeff F.tp F.tf K U := fun K => (hL K).map B
   let scale := -((D.cellScaleSq F.m)⁻¹ * εc ^ n * ρ)
@@ -577,7 +579,7 @@ theorem nativeMeanPhysicalWordOperator : NativeMeanPhysicalWordOperatorStatement
     exact congrArg (fun M : Matrix (Fin 2) (Fin 2) ℝ => M j k * scale)
       (CycleReference.streamFlow_jacMatrix_spatial_periodic (D.hΦ (F.m - 1))
         t (D.slotAnchor F.m p.1) (label t x) l)
-  let O := Jet →L[ℝ] hr v.1.root
+  let O := Jet →L[ℝ] hr v.val.root
   let nativeMeanPhysicalOperatorNormedSpace : NormedSpace ℝ O := inferInstance
   let nativeMeanPhysicalOperatorBoundedSMul : IsBoundedSMul ℝ O :=
     IsBoundedSMul.of_norm_smul_le (α := ℝ) (β := O) (fun r x => NormedSpace.norm_smul_le r x)

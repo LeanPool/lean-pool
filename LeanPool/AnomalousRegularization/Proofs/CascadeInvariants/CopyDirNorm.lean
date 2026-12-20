@@ -55,13 +55,13 @@ theorem isExprFor_transferExprAt (hζ : IsFastProfile D.ζ) (hΛ : 1 ≤ D.Λ) (
     (c : Fin 2) (lam : ℝ) (Dγ : ℕ) (fop : FamFluxOp)
     (hflux : 2 ≤ d → ∀ (p : OddSlot) (ctx : StageCtx D b j₀ G'.level p) (t : ℝ) (X z : Vec 2),
       G'.fam.flux p ctx v' u' γ' d I t X z =
-        if IsAdmissibleChain D b j₀ G'.level p.1 (ctx.val.recenter D (D.eps (G'.level - 1) • X))
-        then transferAt D (G'.level + 1) p.1 lam Dγ fop t
+        if IsAdmissibleChain D b j₀ G'.level p.val (ctx.val.recenter D (D.eps (G'.level - 1) • X))
+        then transferAt D (G'.level + 1) p.val lam Dγ fop t
           (ctx.val.recenter D (D.eps (G'.level - 1) • X)) z d I
         else 0)
     (cfin : (p : OddSlot) → (k : ℤ) → (d₁ : ℕ) → DerivativeWord2 (d₁ - 1) → Fin 2 →
       Gen .fam (G'.level + 1) k)
-    (hcfin : ∀ (p : OddSlot) (k : ℤ), Odd k → IsScheduledIn D G'.level k p.1 →
+    (hcfin : ∀ (p : OddSlot) (k : ℤ), Odd k → IsScheduledIn D G'.level k p.val →
       ∀ d₁ ∈ Finset.Icc (d - 1 + 1) Dγ, ∀ (I₁ : DerivativeWord2 (d₁ - 1)) (i₀ : Fin 2),
         Gen.IsScheduled D (cfin p k d₁ I₁ i₀) ∧ Gen.FromSeed 𝒮 (cfin p k d₁ I₁ i₀) ∧
         ∃ fc : GenSort.Sem .fam, Gen.Denotes D b j₀ (cfin p k d₁ I₁ i₀) fc ∧
@@ -80,16 +80,17 @@ theorem isExprFor_transferExprAt (hζ : IsFastProfile D.ζ) (hΛ : 1 ≤ D.Λ) (
     split_ifs <;> simp [GenSort.ofTime, TimeLetter.eval]
   have hτ : ∀ k, 0 < ocTau D.α D.q D.Λ k := fun _ => Construction.Stream.ocTau_pos hΛ
   intro p
-  have hfin := scheduledSlots_finite D G'.level p.1 (hτ _)
-  have hS : finerSlots D G'.level p.1 = hfin.toFinset := by
+  have hfin := scheduledSlots_finite D G'.level p.val (hτ _)
+  have hS : finerSlots D G'.level p.val = hfin.toFinset := by
     simp only [finerSlots, hfin, ↓reduceDIte]
-  have hrep := ctxRep_transferExpr (D := D) (bw := b) (j₀ := j₀) (𝒮 := 𝒮) hζ G'.level p.1
-    (fun t ch _ => IsAdmissibleChain D b j₀ G'.level p.1 ch ∧
-      t ∈ ocPulseWindow D.α D.q D.Λ G'.level p.1) lam Dγ fop d I c hfin (cfin p)
+  have hrep := ctxRep_transferExpr (D := D) (bw := b) (j₀ := j₀) (𝒮 := 𝒮) hζ G'.level p.val
+    (fun t ch _ => IsAdmissibleChain D b j₀ G'.level p.val ch ∧
+      t ∈ ocPulseWindow D.α D.q D.Λ G'.level p.val) lam Dγ fop d I c hfin (cfin p)
     (fun k hk hsch d₁ hd₁ I₁ i₀ => by
       obtain ⟨hs, hf, fc, hden, hv⟩ := hcfin p k hk hsch d₁ hd₁ I₁ i₀
       refine ⟨hs, hf, fc, hden, fun t ch z hP hcut => ?_⟩
-      exact hv _ (appendChild_admissible D hΛ hζ hb hstart G'.level p.1 ch hP.1 k hk hsch t hcut z)
+      exact hv _
+        (appendChild_admissible D hΛ hζ hb hstart G'.level p.val ch hP.1 k hk hsch t hcut z)
         t (mem_ocPulseWindow_of_ocCutoff_ne_zero (hτ _) hcut))
   obtain ⟨hs, hf, f, hden, hv⟩ := hrep
   simp only [transferExprAt, hd, ↓reduceIte, hS]
@@ -165,18 +166,18 @@ theorem oldExt_ctxSize (hcert : G.OldCert 𝒮o μo Lo Co) (v u : CompIn G.comps
 
 /-- **The size of an old leaf.** -/
 theorem wsum_oldProfile_le (hcert : G.OldCert 𝒮o μo Lo Co) (hb : 0 ≤ b)
-    (hε : ∀ k, 0 ≤ D.eps k) (x : OldIdx G) {μ' : ℝ} (hμ : μ' ≤ μo x.v.1) {a₀ : ℝ}
+    (hε : ∀ k, 0 ≤ D.eps k) (x : OldIdx G) {μ' : ℝ} (hμ : μ' ≤ μo x.v.val) {a₀ : ℝ}
     (ha₀ : a₀ ≤ 3 * Real.pi * b) {L : ℕ} (hL : L ≤ Lo) :
-    wsum a₀ L (fun h => ctxModeSup D b j₀ G.level x.p.1 (oldExt hcert x) μ' h) ≤
+    wsum a₀ L (fun h => ctxModeSup D b j₀ G.level x.p.val (oldExt hcert x) μ' h) ≤
       ENNReal.ofReal (oldTheta hcert x.v x.u x.γ x.d x.α x.c) := by
   refine le_trans ?_ (oldExt_ctxSize hcert x.v x.u x.γ x.d x.α x.c)
   unfold wsum ctxSize
   refine tsum_le_tsum fun h => ?_
   refine mul_le_mul' (modeWeight_mono ha₀ hL h) ?_
-  refine (ctxModeSup_mono D hb hε j₀ G.level x.p.1 _ hμ h).trans ?_
+  refine (ctxModeSup_mono D hb hε j₀ G.level x.p.val _ hμ h).trans ?_
   exact le_iSup (f := fun p : {k : ℤ // Odd k} =>
     ctxModeSup D b j₀ G.level p.val (oldExt hcert ⟨x.v, x.u, x.γ, x.d, x.α, x.c, p⟩)
-      (μo x.v.1) h) x.p
+      (μo x.v.val) h) x.p
 
 end AVRegularity.Providers.CascadeInvariants
 end
@@ -715,10 +716,10 @@ open scoped Classical in
 /-- The flux of an old coefficient is its certified function on the admissible recentered
 contexts and zero off them. -/
 theorem oldFun_flux (hcert : G.OldCert 𝒮o μo Lo Co) (x : OldIdx G)
-    (ctx : StageCtx D b j₀ G.level x.p) (t : ℝ) (ht : t ∈ ocPulseWindow D.α D.q D.Λ G.level x.p.1)
+    (ctx : StageCtx D b j₀ G.level x.p) (t : ℝ) (ht : t ∈ ocPulseWindow D.α D.q D.Λ G.level x.p.val)
     (X z : Vec 2) :
     G.fam.flux x.p ctx x.v x.u x.γ x.d x.α t X z x.c =
-      if IsAdmissibleChain D b j₀ G.level x.p.1 (ctx.val.recenter D (D.eps (G.level - 1) • X))
+      if IsAdmissibleChain D b j₀ G.level x.p.val (ctx.val.recenter D (D.eps (G.level - 1) • X))
       then oldFun hcert x t (ctx.val.recenter D (D.eps (G.level - 1) • X)) z else 0 := by
   have := ((Classical.choose_spec (Classical.choose_spec
     ((Classical.choose_spec (hcert x.v x.u x.γ)).2.2 x.d x.α x.c))).1 x.p).2.2 ctx t ht X z
@@ -842,7 +843,7 @@ profile. -/
 theorem genNorm_oldWrap_eq (hcert : G.OldCert 𝒮o μo Lo Co) (x : OldIdx G) (a mres : ℝ)
     (L : ℕ) (t : ℝ) :
     genNorm D κc Δ a₀ (oldLeaf hcert) (oldWrap hcert x) a mres L t =
-      wsum a L (fun h => ctxModeSup D b j₀ G.level x.p.1 (oldExt hcert x) mres h) := by
+      wsum a L (fun h => ctxModeSup D b j₀ G.level x.p.val (oldExt hcert x) mres h) := by
   have hl := oldLeaf_oldWrap hcert x
   unfold oldWrap wrapE at hl ⊢
   simp only [genNorm, hl, Option.elim]
@@ -889,7 +890,7 @@ theorem genNorm_transferExprAt_copyDir_le (hcert : G.OldCert 𝒮o μo Lo Co) (h
   unfold transferExprAt
   split_ifs with hd
   · refine genNorm_transferExpr_le D κc Δ a₀ (oldLeaf hcert) hleaf hτ _ _
-      (finerSlots_odd D i p.1) Dγ d I c _ a mres L t _ fun k _ => ?_
+      (finerSlots_odd D i p.val) Dγ d I c _ a mres L t _ fun k _ => ?_
     refine Finset.sum_le_sum fun d₁ _ => Finset.sum_le_sum fun I₁ _ =>
       Finset.sum_le_sum fun i₀ _ => ?_
     exact mul_le_mul_left (mul_le_mul_right

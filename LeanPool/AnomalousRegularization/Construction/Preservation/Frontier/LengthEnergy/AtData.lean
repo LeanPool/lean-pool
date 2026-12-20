@@ -267,7 +267,7 @@ open scoped Classical in
 /-- Marked gradient dissipation in one word-length layer. -/
 def prefixDissipation (F : Frame D hr Dm bw j₀) (l : ℕ) : ℝ :=
   D.κ (F.m - 1) * ∫ t in Set.Icc F.tp F.tf,
-    massGradNormSq (E := fun v : CompIn F.Gr.comps => hr v.1.root) (K := fun _ => F.k)
+    massGradNormSq (E := fun v : CompIn F.Gr.comps => hr v.val.root) (K := fun _ => F.k)
       (rhoEnh D F.cr F.m) (fun v => F.Gr.mass F.law v / F.Gr.marker F.law v ^ 2)
       (fun v => if (compWord F.m v.1).length = l then (F.Yw v t).val else 0)
 
@@ -397,7 +397,7 @@ theorem empty_word_dissipation_of_contraction (F : Frame D hr Dm bw j₀)
     (hπ : ∀ v : CompIn F.Gr.comps, 0 < F.Gr.mass F.law v / F.Gr.marker F.law v ^ 2)
     (hw : ∀ v, MemLp (F.Yw v) 2 (volume.restrict (Set.Icc F.tp F.tf)))
     (hfull : SourceLayerEnergyStatement F true 1) : EmptyWordDissipationStatement F := by
-  let W (v : CompIn F.Gr.comps) (t : ℝ) : TorusHk (F.k + 1) (hr v.1.root) :=
+  let W (v : CompIn F.Gr.comps) (t : ℝ) : TorusHk (F.k + 1) (hr v.val.root) :=
     if (compWord F.m v.1).length = 0 then F.Yw v t else 0
   have hW : ∀ v, MemLp (W v) 2 (volume.restrict (Set.Icc F.tp F.tf)) := by
     intro v
@@ -533,8 +533,8 @@ theorem retained_crossing_eq_prefix (F : Frame D hr Dm bw j₀)
     {P : ProvParams} {Mn : SuccMenu} (hs : IsActualSuccessor D P Mn F.G F.G')
     (hold : ∀ v ∈ F.G.comps, ∀ e ∈ v.births, F.G.level ≤ e.scale)
     (hm : F.G.level = F.m) (l : ℕ) (hl : 1 ≤ l) (hlJ : l ≤ F.J)
-    (R : TorusKernelOperator (h := fun v : CompIn F.Gr.comps => hr v.1.root)
-      (Γ := F.Gr.fam.Γ) (G := fun _ u _ => hr u.1.root)
+    (R : TorusKernelOperator (h := fun v : CompIn F.Gr.comps => hr v.val.root)
+      (Γ := F.Gr.fam.Γ) (G := fun _ u _ => hr u.val.root)
       F.tp F.tf (rhoEnh D F.cr F.m) (D.κ (F.m - 1)) F.k Dm)
     (hB : R.B = fun (v u : CompIn F.Gr.comps) (γ : F.Gr.fam.Γ v u)
       (d : ↥(Finset.Icc 2 Dm)) => F.Gr.physCoeff v u γ d.val)
@@ -662,8 +662,8 @@ theorem retained_block_forcing_eq_row (F : Frame D hr Dm bw j₀)
     {P : ProvParams} {Mn : SuccMenu} (hs : IsActualSuccessor D P Mn F.G F.G')
     (hold : ∀ v ∈ F.G.comps, ∀ e ∈ v.births, F.G.level ≤ e.scale)
     (hm : F.G.level = F.m) (l : ℕ) (hl : 1 ≤ l) (hlJ : l ≤ F.J)
-    (R : TorusKernelOperator (h := fun v : CompIn F.Gr.comps => hr v.1.root)
-      (Γ := F.Gr.fam.Γ) (G := fun _ u _ => hr u.1.root)
+    (R : TorusKernelOperator (h := fun v : CompIn F.Gr.comps => hr v.val.root)
+      (Γ := F.Gr.fam.Γ) (G := fun _ u _ => hr u.val.root)
       F.tp F.tf (rhoEnh D F.cr F.m) (D.κ (F.m - 1)) F.k Dm)
     (hB : R.B = fun (v u : CompIn F.Gr.comps) (γ : F.Gr.fam.Γ v u)
       (d : ↥(Finset.Icc 2 Dm)) => F.Gr.physCoeff v u γ d.val)
@@ -766,7 +766,7 @@ private theorem word_block_forcing_integral_le (F : Frame D hr Dm bw j₀) (l : 
       (rhoEnh D F.cr F.m) π (K := fun _ => F.k) (t₀ := F.tp) (t₁ := F.tf) RF hRF
   have hRow : Integrable rowMass μ :=
     CycleComparison.Error.integrable_massNormSq
-      (E := fun v : CompIn F.G'.comps => PiLp 2 (fun _ : Fin 2 => hr v.1.root))
+      (E := fun v : CompIn F.G'.comps => PiLp 2 (fun _ : Fin 2 => hr v.val.root))
       (rhoEnh D F.cr F.m) (fun v => F.G'.mass F.law v / F.G'.marker F.law v ^ 2)
       (K := fun _ => F.k) (t₀ := F.tp) (t₁ := F.tf) OF hOF
   exact integral_mono_ae hRetained hRow hle
@@ -783,8 +783,8 @@ theorem copied_word_block_energy_of_operator (F : Frame D hr Dm bw j₀)
     {P : ProvParams} {Mn : SuccMenu} (hactual : IsActualSuccessor D P Mn F.G F.G')
     (hold : ∀ v ∈ F.G.comps, ∀ e ∈ v.births, F.G.level ≤ e.scale)
     (hlevel : F.G.level = F.m)
-    (R : TorusKernelOperator (h := fun v : CompIn F.Gr.comps => hr v.1.root)
-      (Γ := F.Gr.fam.Γ) (G := fun _ u _ => hr u.1.root)
+    (R : TorusKernelOperator (h := fun v : CompIn F.Gr.comps => hr v.val.root)
+      (Γ := F.Gr.fam.Γ) (G := fun _ u _ => hr u.val.root)
       F.tp F.tf (rhoEnh D F.cr F.m) (D.κ (F.m - 1)) F.k Dm)
     (hB : R.B = fun (v u : CompIn F.Gr.comps) (γ : F.Gr.fam.Γ v u)
       (d : ↥(Finset.Icc 2 Dm)) => F.Gr.physCoeff v u γ d.val)
@@ -801,7 +801,7 @@ theorem copied_word_block_energy_of_operator (F : Frame D hr Dm bw j₀)
     (hjets : ∀ t ∈ Set.Icc F.tp F.tf, ∀ l, 1 ≤ l → l ≤ F.k → ∀ x,
       ‖coefficientDerivativeArray (driftCoefficient (drift t)) l x‖ ≤
         α * B ^ l * (l.factorial : ℝ) * lam ^ ((1 : ℤ) - l))
-    (U : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk F.k (hr v.1.root))
+    (U : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk F.k (hr v.val.root))
     (hsol : IsCoupledWeakSolutionTorus (D.κ (F.m - 1)) F.tp F.tf drift 0 (fun _ => F.k)
       TorusKernelOperator.noLocalCoefficient F.Y0 (R.carrierFlux F.Yw) (fun _ _ => 0) U F.Yw)
     (hzero : ∀ v : CompIn F.Gr.comps, v.1 ∉ F.G.comps → F.Y0 v = 0)
@@ -862,13 +862,13 @@ theorem length_source_energy_of_extended_operator
     (hactual : IsActualSuccessor D P Mn F.G F.G')
     (hold : ∀ v ∈ F.G.comps, ∀ e ∈ v.births, F.G.level ≤ e.scale)
     (hlevel : F.G.level = F.m)
-    (Rk : TorusKernelOperator (h := fun v : CompIn F.G'.comps => hr v.1.root)
-      (Γ := F.G'.fam.Γ) (G := fun _ u _ => hr u.1.root)
+    (Rk : TorusKernelOperator (h := fun v : CompIn F.G'.comps => hr v.val.root)
+      (Γ := F.G'.fam.Γ) (G := fun _ u _ => hr u.val.root)
       F.tp F.tf (rhoEnh D F.cr F.m) (D.κ (F.m - 1)) F.k Dm)
     (hB : Rk.B = fun (v u : CompIn F.G'.comps) (γ : F.G'.fam.Γ v u)
       (d : ↥(Finset.Icc 2 Dm)) => F.G'.physCoeff v u γ d.val)
     (hC : Rk.C = fun (v u : CompIn F.G'.comps) (_ : F.G'.fam.Γ v u) =>
-      ContinuousLinearMap.id ℝ (hr u.1.root))
+      ContinuousLinearMap.id ℝ (hr u.val.root))
     (hS : Rk.S = F.G'.sysS P seedK freshK φ₀ hφ₀)
     (hπ : Rk.π = fun v => F.G'.mass F.law v / F.G'.marker F.law v ^ 2)
     {φ : ℝ → Vec 2 → ℝ} (hφ : IsAdmissibleStream φ)
@@ -878,8 +878,8 @@ theorem length_source_energy_of_extended_operator
     (hjets : ∀ t ∈ Set.Icc F.tp F.tf, ∀ j, 1 ≤ j → j ≤ F.k → ∀ x,
       ‖coefficientDerivativeArray (driftCoefficient (streamVel φ t)) j x‖ ≤
         αv * B ^ j * (j.factorial : ℝ) * lam ^ ((1 : ℤ) - j))
-    (Y : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk F.k (hr v.1.root))
-    (Yk : ∀ v u (_ : F.Gr.fam.Γ v u), ℝ → TorusHk (F.k + Dm - 1) (hr u.1.root))
+    (Y : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk F.k (hr v.val.root))
+    (Yk : ∀ v u (_ : F.Gr.fam.Γ v u), ℝ → TorusHk (F.k + Dm - 1) (hr u.val.root))
     (hsol : F.Gr.IsRegSolution P seedK freshK φ₀ hφ₀ (D.κ (F.m - 1)) (streamVel φ)
       F.k F.tp F.tf F.Y0 (fun _ _ => 0) (fun _ _ => 0) Y F.Yw Yk)
     (hzero : ∀ v : CompIn F.Gr.comps, v.1 ∉ F.G.comps → F.Y0 v = 0)
@@ -893,8 +893,8 @@ theorem length_source_energy_of_extended_operator
   classical
   let emb : CompIn F.Gr.comps ↪ CompIn F.G'.comps :=
     ⟨extendedComp F, fun _ _ hh => Subtype.ext (congrArg (fun z : CompIn F.G'.comps => z.val) hh)⟩
-  let Rret : TorusKernelOperator (h := fun v : CompIn F.Gr.comps => hr v.1.root)
-      (Γ := F.Gr.fam.Γ) (G := fun _ u _ => hr u.1.root)
+  let Rret : TorusKernelOperator (h := fun v : CompIn F.Gr.comps => hr v.val.root)
+      (Γ := F.Gr.fam.Γ) (G := fun _ u _ => hr u.val.root)
       F.tp F.tf (rhoEnh D F.cr F.m) (D.κ (F.m - 1)) F.k Dm :=
     reindexKernelComponents Rk emb
   have hBret : Rret.B = fun (v u : CompIn F.Gr.comps) (γ : F.Gr.fam.Γ v u)
@@ -903,7 +903,7 @@ theorem length_source_energy_of_extended_operator
     rw [hB]
     rfl
   have hCret : Rret.C = fun (v u : CompIn F.Gr.comps) (_ : F.Gr.fam.Γ v u) =>
-      ContinuousLinearMap.id ℝ (hr u.1.root) := by
+      ContinuousLinearMap.id ℝ (hr u.val.root) := by
     change (fun v u => Rk.C (extendedComp F v) (extendedComp F u)) = _
     rw [hC]
     rfl

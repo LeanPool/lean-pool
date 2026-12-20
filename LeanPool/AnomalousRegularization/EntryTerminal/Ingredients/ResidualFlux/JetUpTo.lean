@@ -568,7 +568,7 @@ def FilterRowSmoothAt (x : TermResAux c) (kc : ℕ) : Prop :=
 /-- The rows of the root flux defects of `Gt'` have a realization of order `k_c + 2p_T` with
 mass at most `C · filterPrice · ‖f‖₂`. -/
 def FilterRowMassAt (x : TermResAux c) (kc : ℕ) (C : ℝ) : Prop :=
-  HasFluxBound (ι := CompIn c.Gt'.comps) (h := fun v => ScalarH v.1.root) (kc + 2 * A.pT)
+  HasFluxBound (ι := CompIn c.Gt'.comps) (h := fun v => ScalarH v.val.root) (kc + 2 * A.pT)
     (Set.Icc c.tp (c.a + A.T₀)) (c.D.κ (M - 1)) (c.D.termRho cr M) (c.Gt'.mass c.lawT)
     (fun v' t y => rootFluxDefect (A.Pt c.D Cw cr M) (A.Kw_ c.D M nW) (A.Kn_ c.D M cr) A.φ₀
       c.Gw c.Gt' x.aZ v' t y)
@@ -576,7 +576,7 @@ def FilterRowMassAt (x : TermResAux c) (kc : ℕ) (C : ℝ) : Prop :=
 
 /-- The mass clause of `FilterDefectAt`. -/
 def FilterReadoutMassAt (x : TermResAux c) (kc : ℕ) (C : ℝ) : Prop :=
-  HasFluxBound (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.1.root) (kc + 2 * A.pT)
+  HasFluxBound (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.val.root) (kc + 2 * A.pT)
     (Set.Icc c.tp (c.a + A.T₀)) (c.D.κ (M - 1)) (c.D.termRho cr M) (c.Gw.mass c.lawW)
     (fun v t y => toFluxL
       (filterReadoutDefect (A.Pt c.D Cw cr M) (A.Kw_ c.D M nW) (A.Kn_ c.D M cr) A.φ₀
@@ -733,7 +733,7 @@ theorem readout_massNormSq_le {S S' : Finset Comp} {K : ℕ} (m : ℕ) (E η ρ 
     (hfiber : ∀ v : CompIn S,
       ((Finset.univ : Finset (CompIn S')).filter fun c => compParent m c.1 = v.1).card ≤ C)
     (X : ∀ c : CompIn S', TorusHk K (hr c.1.root)) :
-    massNormSq (E := fun v : CompIn S => hr v.1.root) (K := fun _ => K) ρ π
+    massNormSq (E := fun v : CompIn S => hr v.val.root) (K := fun _ => K) ρ π
         (fun v => (succReadout m E η K X v).val) ≤
       C * massNormSq (E := fun c : CompIn S' => hr c.1.root) (K := fun _ => K) ρ σ
         (fun c => (X c).val) := by
@@ -777,10 +777,10 @@ theorem readout_fluxMassLe {S S' : Finset Comp} {K : ℕ} (m : ℕ) (E η ν ρ 
       ((Finset.univ : Finset (CompIn S')).filter fun c => compParent m c.1 = v.1).card ≤ C)
     (Fk : ∀ c : CompIn S', ℝ → TorusHk K (PiLp 2 (fun _ : Fin 2 => hr c.1.root)))
     (h : FluxMassLe (ι := CompIn S') (h := fun c => hr c.1.root) (K := fun _ => K) ν ρ σ I Fk Y) :
-    FluxMassLe (ι := CompIn S) (h := fun v => hr v.1.root) (K := fun _ => K) ν ρ π I
+    FluxMassLe (ι := CompIn S) (h := fun v => hr v.val.root) (K := fun _ => K) ν ρ π I
       (fun v t => succReadout (hr := fun r => PiLp 2 (fun _ : Fin 2 => hr r)) m E η K
         (fun c => Fk c t) v) (Real.sqrt C * Y) := by
-  exact fluxMassLe_of_pointwise (h := fun v : CompIn S => hr v.1.root)
+  exact fluxMassLe_of_pointwise (h := fun v : CompIn S => hr v.val.root)
     (h' := fun c : CompIn S' => hr c.1.root) ν ρ C Y I hν hC π σ _ Fk
     (fun v => memLp_succReadout (hr := fun r => PiLp 2 (fun _ : Fin 2 => hr r)) m E η Fk h.1 v)
     (fun s => readout_massNormSq_le (hr := fun r => PiLp 2 (fun _ : Fin 2 => hr r)) m E η ρ C hE
@@ -852,7 +852,7 @@ theorem readout_isFluxRealization_scalar {S S' : Finset Comp} {K : ℕ} (m : ℕ
     (I : Set ℝ) (F : ∀ c : CompIn S', ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => ScalarH c.1.root))
     (Fk : ∀ c : CompIn S', ℝ → TorusHk K (PiLp 2 (fun _ : Fin 2 => ScalarH c.1.root)))
     (hF : IsFluxRealization (ι := CompIn S') (h := fun c => ScalarH c.1.root) K I F Fk) :
-    IsFluxRealization (ι := CompIn S) (h := fun v => ScalarH v.1.root) K I
+    IsFluxRealization (ι := CompIn S) (h := fun v => ScalarH v.val.root) K I
       (readoutFlux (hr := ScalarH) m E η (fun _ => True) F)
       (fun v t => succReadout (hr := fun r => PiLp 2 (fun _ : Fin 2 => ScalarH r)) m E η K
         (fun c => Fk c t) v) := by

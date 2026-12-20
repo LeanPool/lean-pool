@@ -192,7 +192,7 @@ variable {X : TermConstruction} {A : TermArgs X} {Kout sXT sZT Kw Lt : ℕ} {nW 
 
 /-- The stage's lift data of the odd slot `k` (the data of `c.lift.1 k`). -/
 abbrev seqQ (k : ℤ) (hk : Odd k) :
-    LiftOperatorData (CompIn c.Gw.comps) (fun v => ScalarH v.1.root) A.Dt :=
+    LiftOperatorData (CompIn c.Gw.comps) (fun v => ScalarH v.val.root) A.Dt :=
   familyLiftData c.D M k (nativeChain M k) (cr * liftLength c.D M)
     (c.Gw.fam.fiber ⟨k, hk⟩ (c.Gw.actual ⟨k, hk⟩))
 
@@ -505,7 +505,7 @@ theorem seqEll_of_uniform
     (hM : M₁ + 1 ≤ M) : SeqEll c := by
   obtain ⟨hα, hq, hΛD, hζ, hseq, hchain, hterm⟩ := c.data
   intro k hk t ht X' ξ
-  exact hell (CompIn c.Gw.comps) (fun v => ScalarH v.1.root) A.Dt c.D hα hq hΛD hζ
+  exact hell (CompIn c.Gw.comps) (fun v => ScalarH v.val.root) A.Dt c.D hα hq hΛD hζ
     hseq
     (by rw [hterm, hα, hq, hΛD, hζ]; exact hchain) M hM k hk _ _ t ht X' ξ
 

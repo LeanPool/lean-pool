@@ -93,7 +93,7 @@ theorem ReconWindowAt.gluedRep_smooth
           (by linarith [w.hTobs]) (fun k => F.weight (pp k)) Nc H Cc aRep t x v)) := by
   have htAZ : tp ≤ tp + Tobs := by linarith [w.hTobs]
   have hs : (Set.projIcc tp (tp + Tobs) htAZ t : ℝ) ∈ Set.Icc tp (tp + Tobs) :=
-    (Set.projIcc tp (tp + Tobs) htAZ t).2
+    (Set.projIcc tp (tp + Tobs) htAZ t).property
   have hu : ContDiff ℝ ((Nc + (Kmax + 2) : ℕ) : ℕ∞)
       (aRep (Set.projIcc tp (tp + Tobs) htAZ t)) :=
     contDiff_pi.2 fun v => isClassicalRep_contDiff_of_le (w.hrep _ hs v) hJr
@@ -583,12 +583,13 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
   {Fc : ∀ v, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => h v))}
   {aRep : ℝ → Vec 2 → ∀ i, h i} {r₀ : ℕ}
 
-/-- **The physical lift solves the coupled equation with the limit residual.** -/
-theorem ReconWindowAt.physical_weak_solution
+/-- The physical weak solution statement with approximation and residual hypotheses. -/
+abbrev ReconWindowAt.PhysicalWeakSolutionStatement
     (w : ReconWindowAt α s q Λ ζ Φ m hφ ν B tp Tobs ρs ρ ρc Jm F actual K T pp π Cpart H Nc Klift
       Llift
-      qs qf Cc par V CGl Cw Ca bM Sb aC B₀C lamC pc Jc kc AD CE Aedge Cstar Θc f0 W Fc aRep r₀)
-    {Kmax : ℕ} (hKmax : ∀ v, K v ≤ Kmax) (hJK : Kmax + 2 ≤ Klift) (hJL : Kmax + 2 ≤ Llift)
+      qs qf Cc par V CGl Cw Ca bM Sb aC B₀C lamC pc Jc kc AD CE Aedge Cstar Θc f0 W Fc aRep r₀) :
+    Prop :=
+    ∀ {Kmax : ℕ} (hKmax : ∀ v, K v ≤ Kmax) (hJK : Kmax + 2 ≤ Klift) (hJL : Kmax + 2 ≤ Llift)
     (hJr : Nc + (Kmax + 2) ≤ r₀) (hr₀K : r₀ + 2 ≤ kc + 1 + (Nc + D)) (hDL : D ≤ Llift + 2)
     {sXc sZc Acl sXl sZl : ℕ} (hAcl : 1 ≤ Acl) (hXc : 1 ≤ sXc) (hZc : 1 ≤ sZc)
     (hX : sXc ≤ Klift + D + 2) (hZ : sZc ≤ Llift + 2) (hXl : 1 ≤ sXl) (hZl : 1 ≤ sZl)
@@ -637,7 +638,7 @@ theorem ReconWindowAt.physical_weak_solution
           (fun k => F.weight (pp k)) H Nc Acl Cc (Vc n) (Vn n) n (streamVel (Φ (m - 1)))
           (Nc + D) AD CE Jm W aRep v s x) - Q v s‖ ≤ cq n s)
     (CRq : ℝ → ℝ) (hCRq : IntegrableOn CRq (Set.Icc tp (tp + Tobs)))
-    (hRq : ∀ s ∈ Set.Icc tp (tp + Tobs), ∀ v, ‖R v s‖ ≤ CRq s ∧ ‖Q v s‖ ≤ CRq s) :
+    (hRq : ∀ s ∈ Set.Icc tp (tp + Tobs), ∀ v, ‖R v s‖ ≤ CRq s ∧ ‖Q v s‖ ≤ CRq s),
     IsCoupledWeakSolutionTorus ν tp (tp + Tobs) (streamVel (Φ m)) D K (edgeCoefficient F ν
         (ocEpsilon q Λ m) (ocEpsilon q Λ (m - 1)) actual K)
       (fun v => periodicHk (K v) (fun x => obsGluedClamped α q Λ m (Φ (m - 1)) hφ ν B ρ tp (tp +
@@ -657,7 +658,42 @@ theorem ReconWindowAt.physical_weak_solution
           (by linarith [w.hTobs]) (fun k => F.weight (pp k)) Nc H Cc aRep t x v)
         (((w.gluedRep_smooth hKmax hJK hJL hJr t).1 v).of_le (by exact_mod_cast Nat.le_succ (K v +
             1)))
-        ((w.gluedRep_smooth hKmax hJK hJL hJr t).2 v)) := by
+        ((w.gluedRep_smooth hKmax hJK hJL hJr t).2 v))
+
+private theorem recon_rate_integral_tendsto_zero (a b CD E₀ CA : ℝ) (δ : ℕ → ℝ)
+    (cR cq : ℕ → ℝ → ℝ) (hδ : Tendsto δ atTop (𝓝 0))
+    (hcR : ∀ n, IntegrableOn (cR n) (Set.Icc a b))
+    (hcq : ∀ n, IntegrableOn (cq n) (Set.Icc a b))
+    (hcR0 : Tendsto (fun n => ∫ s in Set.Icc a b, cR n s) atTop (𝓝 0))
+    (hcq0 : Tendsto (fun n => ∫ s in Set.Icc a b, cq n s) atTop (𝓝 0)) :
+    Tendsto (fun n => ∫ s in Set.Ioc a b,
+      CD * δ n + E₀ * CA * (CD * δ n) + cR n s + cq n s) atTop (𝓝 0) := by
+  have hIoc : Set.Ioc a b ⊆ Set.Icc a b := Set.Ioc_subset_Icc_self
+  have hI : ∀ n, ∫ s in Set.Ioc a (b), (CD * δ n + E₀ * CA * (CD * δ n) + cR n s + cq n
+      s) =
+      volume.real (Set.Ioc a (b)) * (CD * δ n + E₀ * CA * (CD * δ n)) +
+        (∫ s in Set.Icc a (b), cR n s) + ∫ s in Set.Icc a (b), cq n s := fun n
+            => by
+    rw [integral_add (f := fun s => CD * δ n + E₀ * CA * (CD * δ n) + cR n s) (g := cq n)
+        (((integrableOn_const (C := CD * δ n + E₀ * CA * (CD * δ n))
+        (by simp)).add (hcR n)).mono_set hIoc) ((hcq n).mono_set hIoc),
+      integral_add (f := fun _ => CD * δ n + E₀ * CA * (CD * δ n)) (g := cR n)
+        (integrableOn_const (by simp)) ((hcR n).mono_set hIoc), setIntegral_const,
+      smul_eq_mul, integral_Icc_eq_integral_Ioc, integral_Icc_eq_integral_Ioc]
+  simp only [hI]
+  have h1 := ((((hδ.const_mul CD).add ((hδ.const_mul CD).const_mul (E₀ * CA))).const_mul
+    (volume.real (Set.Ioc a (b)))).add hcR0).add hcq0
+  simpa using h1
+
+/-- **The physical lift solves the coupled equation with the limit residual.** -/
+theorem ReconWindowAt.physical_weak_solution
+    (w : ReconWindowAt α s q Λ ζ Φ m hφ ν B tp Tobs ρs ρ ρc Jm F actual K T pp π Cpart H Nc Klift
+      Llift
+      qs qf Cc par V CGl Cw Ca bM Sb aC B₀C lamC pc Jc kc AD CE Aedge Cstar Θc f0 W Fc aRep r₀) :
+    w.PhysicalWeakSolutionStatement := by
+  intro Kmax hKmax hJK hJL hJr hr₀K hDL sXc sZc Acl sXl sZl hAcl hXc hZc hX hZ hXl hZl
+    Vc Vn hch Vb hbm hVb CA hCA hAb hAm CW hCW hWB δ hδ0 hδ hWδ R Q cR cq
+    hcR hcR0 hcRp hcq hcq0 hcqp hFs hQs hRc hqc CRq hCRq hRq
   have htAZ : tp ≤ tp + Tobs := by linarith [w.hTobs]
   have hIoc : Set.Ioc tp (tp + Tobs) ⊆ Set.Icc tp (tp + Tobs) := Set.Ioc_subset_Icc_self
   obtain ⟨CU₀, hCU₀, hUb⟩ := w.gluedRep_jet_le hKmax hJK hJL hJr hr₀K
@@ -741,7 +777,7 @@ theorem ReconWindowAt.physical_weak_solution
         (ocEpsilon q Λ (m - 1)) actual K) s (fun x => clampedLift s x)
       (fun i' => ((hsm s).1 i').of_le (by exact_mod_cast Nat.le_succ (K i' + 1))) v
       (hAm s hs' v) hCA hCU (fun i' d x => hAb s hs' v i' d x)
-      (fun i' d word x => hCUdef ▸ hUb CW hCW s hs' (hWB s hs') i' (d.1 - 1)
+      (fun i' d word x => hCUdef ▸ hUb CW hCW s hs' (hWB s hs') i' (d.val - 1)
         (by have := admissibleOrders_sub_one_le d; omega) word x) k
     refine ⟨hm, hl.trans ?_⟩
     rw [← hE₀]
@@ -758,22 +794,7 @@ theorem ReconWindowAt.physical_weak_solution
     exact (hD0 n t ht v).1
   · exact squeeze_zero (fun n => ENNReal.toReal_nonneg) (fun n => (hD0 n t ht v).2)
       (by simpa using hδ.const_mul CD)
-  · -- the integrals of the rates tend to zero
-    have hI : ∀ n, ∫ s in Set.Ioc tp (tp + Tobs), (CD * δ n + E₀ * CA * (CD * δ n) + cR n s + cq n
-        s) =
-        volume.real (Set.Ioc tp (tp + Tobs)) * (CD * δ n + E₀ * CA * (CD * δ n)) +
-          (∫ s in Set.Icc tp (tp + Tobs), cR n s) + ∫ s in Set.Icc tp (tp + Tobs), cq n s := fun n
-              => by
-      rw [integral_add (f := fun s => CD * δ n + E₀ * CA * (CD * δ n) + cR n s) (g := cq n)
-          (((integrableOn_const (C := CD * δ n + E₀ * CA * (CD * δ n))
-          (by simp)).add (hcR n)).mono_set hIoc) ((hcq n).mono_set hIoc),
-        integral_add (f := fun _ => CD * δ n + E₀ * CA * (CD * δ n)) (g := cR n)
-          (integrableOn_const (by simp)) ((hcR n).mono_set hIoc), setIntegral_const,
-        smul_eq_mul, integral_Icc_eq_integral_Ioc, integral_Icc_eq_integral_Ioc]
-    simp only [hI]
-    have h1 := ((((hδ.const_mul CD).add ((hδ.const_mul CD).const_mul (E₀ * CA))).const_mul
-      (volume.real (Set.Ioc tp (tp + Tobs)))).add hcR0).add hcq0
-    simpa using h1
+  · exact recon_rate_integral_tendsto_zero tp (tp + Tobs) CD E₀ CA δ cR cq hδ hcR hcq hcR0 hcq0
   · -- the derivatives of the differences
     have hs' := hIoc hs
     have eU : (fun y => clampedLift s y v) = fun y => physicalLift s y v :=
@@ -834,11 +855,11 @@ theorem ReconWindowAt.physical_weak_solution
       (hcomp _ hsub) v (hAm s hs' v) hCA (hcn n) (fun i' d x => hAb s hs' v i' d x)
       (fun i' d word x => by
         have hd := admissibleOrders_sub_one_le d
-        have hdK : d.1 - 1 ≤ Kmax + 2 := by have := hKmax i'; omega
+        have hdK : d.val - 1 ≤ Kmax + 2 := by have := hKmax i'; omega
         refine (AVRegularity.ChartTransport.norm_orderedDerivative_le
           ((contDiff_pi.1 hsub i').of_le (by exact_mod_cast hdK)) word x).trans ?_
         exact (norm_iteratedFDeriv_component_le (hsub.of_le (by exact_mod_cast hdK)) i'
-          x).trans (hdiff n s hs' (d.1 - 1) hdK x)) k
+          x).trans (hdiff n s hs' (d.val - 1) hdK x)) k
     refine ⟨hm, hl.trans ?_⟩
     rw [← hE₀]
     exact le_add_of_le_of_nonneg (le_add_of_le_of_nonneg (le_add_of_nonneg_left (hcn n))

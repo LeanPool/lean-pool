@@ -52,7 +52,7 @@ theorem cdIsCoarseDefect_of_parts (c : WeakPassageInstance plan R) (r : WeakPass
     (hp : WeakStagePassage (weakPassageRawSetting c) (weakPassageRawClock r) m Uhi Whi i)
     (v₀ : CompIn (c.stage i).comps)
     (Fc : ∀ v : CompIn (c.stage i).comps, ℝ →
-      TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
+      TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
     (hOc : ∀ v, CdFluxIdentity c r Dc m k (fun w => hk.trans (weakReductionReserve_kw R m w)) i
       hi hit v₀ Uhi Whi Fc v)
     (hI : ∀ v, CdIntegrable c r Dc m k (fun w => hk.trans (weakReductionReserve_kw R m w)) i
@@ -68,18 +68,18 @@ theorem cdIsCoarseDefect_of_parts (c : WeakPassageInstance plan R) (r : WeakPass
   have hK := fun w => hk.trans (weakReductionReserve_kw R m w)
   have hK1 : 1 ≤ k + 1 + Dc := by omega
   refine coupledWeakIdentity_weighted_rows Finset.univ (cdLam c i v) _ _ _ _ _
-    (fun j => (Uhi (i - 1) j t).toFunction.jet (valueIndex2 (weakReductionReserve R m j.1)))
+    (fun j => (Uhi (i - 1) j t).toFunction.jet (valueIndex2 (weakReductionReserve R m j.val)))
     (fun j => (weakStageTrace (weakPassageRawSetting c) m i (Uhi i) (r.tq i) j).toFunction.jet
-      (valueIndex2 (weakReductionReserve R m j.1)))
+      (valueIndex2 (weakReductionReserve R m j.val)))
     _ _
     (fun j s k' => (Whi (i - 1) j s).toFunction.jet
       ⟨⟨1, Nat.succ_lt_succ (Nat.succ_pos _)⟩, fun _ => k'⟩)
     (fun j s x => cdRowFlux c m Whi i j s x)
-    (fun j s => (0 : TorusHk (weakReductionReserve R m j.1)
-      (PiLp 2 (fun _ : Fin 2 => ScalarH j.1.root))).toFunction.jet
-        (valueIndex2 (weakReductionReserve R m j.1)))
-    (fun j s => (0 : TorusHk (weakReductionReserve R m j.1) (ScalarH j.1.root)).toFunction.jet
-        (valueIndex2 (weakReductionReserve R m j.1)))
+    (fun j s => (0 : TorusHk (weakReductionReserve R m j.val)
+      (PiLp 2 (fun _ : Fin 2 => ScalarH j.val.root))).toFunction.jet
+        (valueIndex2 (weakReductionReserve R m j.val)))
+    (fun j s => (0 : TorusHk (weakReductionReserve R m j.val) (ScalarH j.val.root)).toFunction.jet
+        (valueIndex2 (weakReductionReserve R m j.val)))
     (fun j _ => hrow j t ht φ) _ _ _ _ _
     ((cdW_value_ae c m _ hK i Uhi v t)) ((cdF_value_ae c r m N _ i Uhi v))
     (fun s => cd_weighted_zero_ae _ _ _ _ _ fun j => torusHk_zero_jet_ae _ _)
@@ -122,7 +122,7 @@ def CdFluxIdentityAll (plan : WeakPassagePlan) : Prop :=
       WeakStagePassage (weakPassageRawSetting c) (weakPassageRawClock r) m Uhi Whi j) →
     ∀ (i : ℕ) (hi : c.M < i) (hit : i ≤ c.M + A.Jw) (v₀ : CompIn (c.stage i).comps)
       (Fc : ∀ v : CompIn (c.stage i).comps, ℝ →
-        TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root))),
+        TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root))),
     CdFcRealizes c r Dc m k (fun w => hk.trans (weakReductionReserve_kw R m w)) i Uhi
       (cdAD c Dc i v₀) Fc →
     ∀ v, CdFluxIdentity c r Dc m k (fun w => hk.trans (weakReductionReserve_kw R m w)) i hi hit
@@ -139,7 +139,7 @@ def CdIntegrableAll (plan : WeakPassagePlan) : Prop :=
       WeakStagePassage (weakPassageRawSetting c) (weakPassageRawClock r) m Uhi Whi j) →
     ∀ (i : ℕ) (hi : c.M < i) (hit : i ≤ c.M + A.Jw) (v₀ : CompIn (c.stage i).comps)
       (Fc : ∀ v : CompIn (c.stage i).comps, ℝ →
-        TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root))),
+        TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root))),
     CdFcRealizes c r Dc m k (fun w => hk.trans (weakReductionReserve_kw R m w)) i Uhi
       (cdAD c Dc i v₀) Fc →
     ∀ v, CdIntegrable c r Dc m k (fun w => hk.trans (weakReductionReserve_kw R m w)) i hi hit
@@ -913,7 +913,7 @@ theorem cdIntegrable_of_common (hcommon : WeakPassageCommonOK plan)
     (hit : i ≤ c.M + A.Jw) (v₀ : CompIn (c.stage i).comps)
     (Uhi : ∀ j, WeakStageFamily (weakPassageRawSetting c) m j)
     (Fc : ∀ v : CompIn (c.stage i).comps, ℝ →
-      TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
+      TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
     (v : CompIn (c.stage i).comps) :
     CdIntegrable c r Dc m k hK i hi hit v₀ Uhi Fc v := by
   classical
@@ -923,7 +923,7 @@ theorem cdIntegrable_of_common (hcommon : WeakPassageCommonOK plan)
   obtain ⟨CC, hCC⟩ := cdCE_bdd hcommon c Dc i hi hit (A.Jw * A.Rw) v s
   obtain ⟨hbc, Cb, hCb⟩ := cd_streamVel_cont_bdd c i s
   have hflux := coarseDefectFlux_memLp_bound
-    (h := fun u : CompIn (c.stage i).comps => ScalarH u.1.root)
+    (h := fun u : CompIn (c.stage i).comps => ScalarH u.val.root)
     (fun u t => cdW c m (k + 1 + Dc) hK i Uhi u t) (D := Dc) (H := A.Jw * A.Rw) (by omega) hK1
     (c.D.κ c.M) (cdAD c Dc i v₀) (cdCE c Dc i hi hit)
     (fun _ => (c.D.κ c.M) • (1 : Matrix (Fin 2) (Fin 2) ℝ)) v s (CA := CA) (CC := CC) (CJ := 0)
@@ -940,9 +940,9 @@ theorem cdIntegrable_of_common (hcommon : WeakPassageCommonOK plan)
         (Fc v s).toFunction.jet (valueIndex2 k) x) 2 (volume.restrict AVenhance.unitCube) :=
       MemLp.add hflux.1 (memLp_jet (Fc v s) (valueIndex2 k))
     exact MemLp.of_le h1 ((PiLp.proj (𝕜 := ℝ) (p := 2)
-      (β := fun _ : Fin 2 => ScalarH v.1.root) k0).continuous.comp_aestronglyMeasurable
+      (β := fun _ : Fin 2 => ScalarH v.val.root) k0).continuous.comp_aestronglyMeasurable
         h1.aestronglyMeasurable) (Filter.Eventually.of_forall fun x => PiLp.norm_apply_le _ k0)
-  have hint := weakIntegrand_integrable_and_bound (E := ScalarH v.1.root)
+  have hint := weakIntegrand_integrable_and_bound (E := ScalarH v.val.root)
     (μ := volume.restrict AVenhance.unitCube)
     (bk := fun k0 x => streamVel (c.D.Φ (i - 1)) s x k0) (Cb := Cb)
     (fun k0 => ((continuous_apply k0).comp hbc).aestronglyMeasurable)

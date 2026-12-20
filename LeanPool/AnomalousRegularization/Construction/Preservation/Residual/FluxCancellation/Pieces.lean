@@ -760,17 +760,17 @@ def diagReadout (G G' : GenStage D hr Dm b j₀) (m : ℕ) (E η : ℝ)
 
 /-- `Q_p 𝒟 g` as a `PiLp` field. -/
 def covTemporalAt (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N p : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (v : CompIn G.comps) (t : ℝ)
-    (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => hr v.1.root) :=
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (v : CompIn G.comps) (t : ℝ)
+    (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => hr v.val.root) :=
   toFluxL (covPolyQ (menuCovPrimitive D Mn m t) p
     (fun y => menuTemporalFlux Mn G m N p CcT a t v y) x)
 
 /-- `Q_p 𝐄^flux P_p g` as a `PiLp` field. -/
 def covMeanAt (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N p depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (v : CompIn G.comps) (t : ℝ)
-    (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => hr v.1.root) :=
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (v : CompIn G.comps) (t : ℝ)
+    (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => hr v.val.root) :=
   toFluxL (covPolyQ (menuCovPrimitive D Mn m t) p
     (fun y => menuMeanFluxE Mn G m N depth CcT (menuCovPRep Mn D m p a) t y v) x)
 
@@ -828,7 +828,7 @@ omit [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)] [∀ r, Complete
   ℕ), FiniteDimensional ℝ (hr r)] in
 /-- The split input supplies the facts used by the transfer to the coarser chart. -/
 theorem SplitInput.transferInput {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D hr Dm b j₀}
-    {depth : ℕ} {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)}
+    {depth : ℕ} {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)}
     (hin : SplitInput P Mn G G' depth CcT) : TransferInput Mn G := by
   obtain ⟨Dord, nMax, hMax, npad, hA, -, -, -, -, hsX, hsZ⟩ := hin.range
   have h2 := le_max_right (Mn.N + Dord) (2 * Mn.p)
@@ -1026,7 +1026,7 @@ def HilbertLiftPathSumStatement : Prop :=
     StageSuccessor.Input P Mn G → CovFluxReg.ActualFluxJointSmooth G →
     Mn.N + Dm + 2 ≤ Mn.sX → Mn.N + Dm + 2 ≤ Mn.sZ →
     ∀ (ρ : ℝ), ρ = Mn.lenFactor * liftLength D G.level →
-    ∀ (depth : ℕ) (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
+    ∀ (depth : ℕ) (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
       (k : ℤ) (hk : Odd k) (hadm : IsAdmissibleChain D b j₀ G.level k (nativeChain G.level k)),
     IsLiftSequence (familyLiftData D G.level k (nativeChain G.level k) ρ
         (G.fam.fiber ⟨k, hk⟩ (G.actual ⟨k, hk⟩)))
@@ -1035,9 +1035,9 @@ def HilbertLiftPathSumStatement : Prop :=
       (CcT k) →
     ∀ τ ∈ Set.Icc (D.slotStart G.level k / D.cellScaleSq G.level)
       ((((k : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level),
-    ∀ (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root), (∀ s, ContDiff ℝ (⊤ : ℕ∞) (a s)) →
+    ∀ (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root), (∀ s, ContDiff ℝ (⊤ : ℕ∞) (a s)) →
     ∀ (n : ℕ) (X : Vec 2), X ∈ ladderOmega D b j₀ G.level k (nativeChain G.level k) ρ →
-    ∀ (j : Fin 2) (v : CompIn G.comps) (ℓ : hr v.1.root →L[ℝ] ℝ),
+    ∀ (j : Fin 2) (v : CompIn G.comps) (ℓ : hr v.val.root →L[ℝ] ℝ),
     (∀ (h : ℕ), 1 ≤ h → h ≤ depth →
       ∀ (Cπ : ∀ h' : ℕ, StagePath G h' → ℕ → ℕ → LiftCoeff (Fin (h' + 1)) (fun _ => ℝ)),
       (∀ h' : ℕ, 1 ≤ h' → h' ≤ h → ∀ π : StagePath G h',
@@ -1076,10 +1076,10 @@ def SourceMeanIdentityStatement : Prop :=
     [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ) (Mn : SuccMenu)
     (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)),
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)),
     SplitInput P Mn G G' depth CcT →
     ∀ (K : ℕ), Mn.N + Dm + 4 * Mn.p ≤ K →
-    ∀ (ta tb : ℝ) (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root),
+    ∀ (ta tb : ℝ) (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root),
       (∀ v, ∀ t ∈ Set.Icc ta tb,
         ContDiff ℝ (K : ℕ) (fun x => g t x v) ∧ IsZ2Periodic (fun x => g t x v)) →
     ∀ v : CompIn G.comps, ∀ t ∈ Set.Icc ta tb, ∀ x : Vec 2,
@@ -1122,10 +1122,10 @@ def FirstSourceIdentityStatement : Prop :=
     [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (P : ProvParams) (Mn : SuccMenu)
     (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)),
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)),
     SplitInput P Mn G G' depth CcT →
     ∀ (K : ℕ), Mn.N + Dm + 4 * Mn.p ≤ K →
-    ∀ (ta tb : ℝ) (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root),
+    ∀ (ta tb : ℝ) (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root),
       (∀ v, ∀ t ∈ Set.Icc ta tb,
         ContDiff ℝ (K : ℕ) (fun x => g t x v) ∧ IsZ2Periodic (fun x => g t x v)) →
     ∀ v : CompIn G.comps, ∀ t ∈ Set.Icc ta tb, ∀ x : Vec 2,
@@ -1170,10 +1170,10 @@ def CovarianceFluxRegularityStatement : Prop :=
     [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (P : ProvParams) (_seedK _freshK : ℕ → KernelSpec) (_φ₀ : Vec 2 → ℝ) (Mn : SuccMenu)
     (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)),
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)),
     SplitInput P Mn G G' depth CcT →
     ∀ (K : ℕ), Mn.N + Dm + 4 * Mn.p ≤ K →
-    ∀ (ta tb : ℝ) (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root),
+    ∀ (ta tb : ℝ) (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root),
       (∀ v, ∀ t ∈ Set.Icc ta tb,
         ContDiff ℝ (K : ℕ) (fun x => g t x v) ∧ IsZ2Periodic (fun x => g t x v)) →
     ∀ v : CompIn G.comps, ∀ t ∈ Set.Icc ta tb,

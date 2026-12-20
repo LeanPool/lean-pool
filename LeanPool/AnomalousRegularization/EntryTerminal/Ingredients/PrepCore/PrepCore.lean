@@ -48,8 +48,8 @@ omit [∀ (r : ℕ), BorelSpace (hr r)] [(r : ℕ) → MeasurableSpace (hr r)] i
 /-- **The flux match** at a time where the kernel images are the identity images. -/
 theorem flux_match (G : GenStage D hr Dm b j₀) (k : ℕ) (K : CompIn G.comps → ℕ)
     (hK : ∀ v, K v ≤ k) (hdesc : G.fam.IsDescending K)
-    (W : ∀ v : CompIn G.comps, TorusHk (k + 1) (hr v.1.root))
-    (Y : ∀ v u (_ : G.fam.Γ v u), TorusHk (k + Dm - 1) (hr u.1.root))
+    (W : ∀ v : CompIn G.comps, TorusHk (k + 1) (hr v.val.root))
+    (Y : ∀ v u (_ : G.fam.Γ v u), TorusHk (k + Dm - 1) (hr u.val.root))
     (hY : ∀ v u γ, (Y v u γ).val (valueIndex2 (k + Dm - 1)) = (W u).val (valueIndex2 (k + 1)))
     (s : ℝ) (v : CompIn G.comps) (x : Vec 2) :
     (∑ i' : CompIn G.comps, ∑ d : admissibleOrders K Dm v i',
@@ -133,7 +133,7 @@ def plainFlux (G : GenStage D hr Dm b j₀) (K : CompIn G.comps → ℕ)
 
 /-- The kernel flux at the order `k` of the kernel images `Y`. -/
 def kernelFlux (G : GenStage D hr Dm b j₀) (k : ℕ)
-    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root))
+    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root))
     (v : CompIn G.comps) : ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v.val.root) := fun s x =>
   ∑ j : CompIn G.comps, ∑ α : G.fam.Γ v j, ∑ d : ↥(Finset.Icc 2 Dm),
     G.physCoeff v j α d.val s x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
@@ -148,32 +148,32 @@ to the truncated kernel carrier at good times and to `0` elsewhere. -/
 theorem coupled_identity_of_kernel (G : GenStage D hr Dm b j₀) (k : ℕ)
     (K : CompIn G.comps → ℕ) (hK : ∀ v, K v ≤ k) (hdesc : G.fam.IsDescending K) (ν : ℝ)
     (bv : ℝ → Vec 2 → Vec 2) (t₀ t : ℝ) (v : CompIn G.comps)
-    (W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.1.root))
-    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root))
-    (w : ∀ v : CompIn G.comps, ℝ → TorusHk (K v + 1) (hr v.1.root)) (good : Set ℝ)
+    (W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.val.root))
+    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root))
+    (w : ∀ v : CompIn G.comps, ℝ → TorusHk (K v + 1) (hr v.val.root)) (good : Set ℝ)
     (hgood : ∀ᵐ s ∂(volume.restrict (Set.Ioc t₀ t)), s ∈ good)
     (hYg : ∀ s ∈ good, ∀ v u (γ : G.fam.Γ v u),
       (Y v u γ s).val (valueIndex2 (k + Dm - 1)) = (W u s).val (valueIndex2 (k + 1)))
     (hwg : ∀ s ∈ good, ∀ v, w v s = truncateTorusHk (Nat.succ_le_succ (hK v)) (W v s))
-    (hwb : ∀ s ∉ good, ∀ v, w v s = 0) (u₀ f fg : Vec 2 → hr v.1.root) (hfg : fg = f)
-    (φ : TorusHk 1 (hr v.1.root))
+    (hwb : ∀ s ∉ good, ∀ v, w v s = 0) (u₀ f fg : Vec 2 → hr v.val.root) (hfg : fg = f)
+    (φ : TorusHk 1 (hr v.val.root))
     (hk : CoupledWeakIdentity (volume.restrict AVenhance.unitCube) ν t₀ t bv u₀ f
       (φ.toFunction.jet (valueIndex2 1))
       (fun m => φ.toFunction.jet ⟨⟨1, Nat.one_lt_two⟩, fun _ => m⟩)
       (fun s m => (W v s).toFunction.jet ⟨⟨1, Nat.succ_lt_succ (Nat.succ_pos k)⟩, fun _ => m⟩)
       (kernelFlux G k Y v)
-      (fun _ => (0 : TorusHk k (PiLp 2 (fun _ : Fin 2 => hr v.1.root))).toFunction.jet
+      (fun _ => (0 : TorusHk k (PiLp 2 (fun _ : Fin 2 => hr v.val.root))).toFunction.jet
         (valueIndex2 k))
-      (fun _ => (0 : TorusHk k (hr v.1.root)).toFunction.jet (valueIndex2 k))) :
+      (fun _ => (0 : TorusHk k (hr v.val.root)).toFunction.jet (valueIndex2 k))) :
     CoupledWeakIdentity (volume.restrict AVenhance.unitCube) ν t₀ t bv u₀ fg
       (φ.toFunction.jet (valueIndex2 1))
       (fun m => φ.toFunction.jet ⟨⟨1, Nat.one_lt_two⟩, fun _ => m⟩)
       (fun s m => (w v s).toFunction.jet ⟨⟨1, Nat.succ_lt_succ (Nat.succ_pos (K v))⟩,
         fun _ => m⟩)
       (plainFlux G K w v)
-      (fun _ => (0 : TorusHk (K v) (PiLp 2 (fun _ : Fin 2 => hr v.1.root))).toFunction.jet
+      (fun _ => (0 : TorusHk (K v) (PiLp 2 (fun _ : Fin 2 => hr v.val.root))).toFunction.jet
         (valueIndex2 (K v)))
-      (fun _ => (0 : TorusHk (K v) (hr v.1.root)).toFunction.jet (valueIndex2 (K v))) := by
+      (fun _ => (0 : TorusHk (K v) (hr v.val.root)).toFunction.jet (valueIndex2 (K v))) := by
   subst hfg
   have hflux : ∀ s ∈ good, ∀ x, plainFlux G K w v s x = kernelFlux G k Y v s x := by
     intro s hs x
@@ -195,7 +195,7 @@ theorem coupled_identity_of_kernel (G : GenStage D hr Dm b j₀) (k : ℕ)
         (cwiRhs_congr_at s (hdu s hs) (hflux s hs) (fun x => rfl) (fun x => rfl)).symm)
     · have hz : ∀ᵐ x ∂(volume.restrict AVenhance.unitCube), ∀ (i' : CompIn G.comps)
           (a : JetIndex2 (K i' + 1)),
-          (0 : TorusHk (K i' + 1) (hr i'.1.root)).toFunction.jet a x = 0 :=
+          (0 : TorusHk (K i' + 1) (hr i'.val.root)).toFunction.jet a x = 0 :=
         ae_all_iff.2 fun i' => ae_all_iff.2 fun a => torusHk_zero_jet_ae a
       refine cwiRhs_integrable_of_ae_zero s (fun m => ?_) ?_ (torusHk_zero_jet_ae _)
         (torusHk_zero_jet_ae _)
@@ -205,7 +205,7 @@ theorem coupled_identity_of_kernel (G : GenStage D hr Dm b j₀) (k : ℕ)
         unfold plainFlux
         simp only [hwb s hs, hx, Pi.zero_apply]
         refine Finset.sum_eq_zero fun i' _ => Finset.sum_eq_zero fun d _ => ?_
-        have h0 : (WithLp.toLp 2 fun _ : DerivativeWord2 (d.1 - 1) => (0 : hr i'.1.root)) = 0 :=
+        have h0 : (WithLp.toLp 2 fun _ : DerivativeWord2 (d.val - 1) => (0 : hr i'.val.root)) = 0 :=
           rfl
         rw [h0, map_zero]
 
@@ -215,12 +215,12 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ (r : ℕ), BorelSpace (hr r)] [(
 time. -/
 theorem zeroWidth_good (G : GenStage D hr Dm b j₀) (P : ProvParams) (n : ℕ+) {φ₀ : Vec 2 → ℝ}
     (hφ₀ : Integrable φ₀) (hmass : ∫ z, φ₀ z = 1) (k : ℕ) {t₀ t₁ : ℝ}
-    (W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.1.root))
-    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root))
+    (W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.val.root))
+    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root))
     (hY : ∀ v u (γ : G.fam.Γ v u), ∀ᵐ s ∂(volume.restrict (Set.Icc t₀ t₁)),
       (Y v u γ s).val (valueIndex2 (k + Dm - 1)) =
         G.sysS P (fun _ => isoPairedKernel 0 n) (fun _ => isoPairedKernel 0 n) φ₀ hφ₀ v u γ s
-          ((ContinuousLinearMap.id ℝ (hr u.1.root)).compLp ((W u s).val (valueIndex2 (k + 1))))) :
+          ((ContinuousLinearMap.id ℝ (hr u.val.root)).compLp ((W u s).val (valueIndex2 (k + 1))))) :
     ∀ᵐ s ∂(volume.restrict (Set.Icc t₀ t₁)), ∀ v u (γ : G.fam.Γ v u),
       (Y v u γ s).val (valueIndex2 (k + Dm - 1)) = (W u s).val (valueIndex2 (k + 1)) := by
   have hS : ∀ v u (γ : G.fam.Γ v u) s,
@@ -237,9 +237,9 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ (r : ℕ), BorelSpace (hr r)] [(
   (hr r)] in
 /-- A carrier equal to the truncated carrier on a set of times and to `0` off it. -/
 theorem exists_goodCarrier (G : GenStage D hr Dm b j₀) (k : ℕ) (K : CompIn G.comps → ℕ)
-    (hK : ∀ v, K v ≤ k) (W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.1.root))
+    (hK : ∀ v, K v ≤ k) (W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.val.root))
     (good : Set ℝ) :
-    ∃ w : ∀ v : CompIn G.comps, ℝ → TorusHk (K v + 1) (hr v.1.root),
+    ∃ w : ∀ v : CompIn G.comps, ℝ → TorusHk (K v + 1) (hr v.val.root),
       (∀ s ∈ good, ∀ v, w v s = truncateTorusHk (Nat.succ_le_succ (hK v)) (W v s)) ∧
         ∀ s ∉ good, ∀ v, w v s = 0 := by
   classical
@@ -285,32 +285,32 @@ omit [∀ (r : ℕ), BorelSpace (hr r)] [(r : ℕ) → MeasurableSpace (hr r)] i
 /-- **The plain coupled solution from the components of the zero-width kernel solution.** -/
 theorem coupled_of_parts (G : GenStage D hr Dm b j₀) (ν : ℝ) (bv : ℝ → Vec 2 → Vec 2) (k : ℕ)
     {t₀ t₁ : ℝ} (t₁' : ℝ) (ht : t₁' ≤ t₁)
-    (f : ∀ v : CompIn G.comps, TorusHk k (hr v.1.root))
-    (U : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.1.root))
-    (W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.1.root))
-    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root))
+    (f : ∀ v : CompIn G.comps, TorusHk k (hr v.val.root))
+    (U : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.val.root))
+    (W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.val.root))
+    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root))
     (hcont : ∀ v, ContinuousOn (U v) (Set.Icc t₀ t₁))
     (hmem : ∀ v, MemLp (W v) 2 (volume.restrict (Set.Icc t₀ t₁)))
     (htr : ∀ v, ∀ᵐ s ∂(volume.restrict (Set.Icc t₀ t₁)),
       truncateTorusHk (Nat.le_succ k) (W v s) = U v s)
     (hinit : ∀ v, U v t₀ = f v)
-    (hid : ∀ v, ∀ t ∈ Set.Icc t₀ t₁, ∀ φ : TorusHk 1 (hr v.1.root),
+    (hid : ∀ v, ∀ t ∈ Set.Icc t₀ t₁, ∀ φ : TorusHk 1 (hr v.val.root),
       CoupledWeakIdentity (volume.restrict AVenhance.unitCube) ν t₀ t bv
         ((U v t).toFunction.jet (valueIndex2 k)) ((f v).toFunction.jet (valueIndex2 k))
         (φ.toFunction.jet (valueIndex2 1))
         (fun m => φ.toFunction.jet ⟨⟨1, Nat.one_lt_two⟩, fun _ => m⟩)
         (fun s m => (W v s).toFunction.jet ⟨⟨1, Nat.succ_lt_succ (Nat.succ_pos k)⟩, fun _ => m⟩)
         (kernelFlux G k Y v)
-        (fun _ => (0 : TorusHk k (PiLp 2 (fun _ : Fin 2 => hr v.1.root))).toFunction.jet
+        (fun _ => (0 : TorusHk k (PiLp 2 (fun _ : Fin 2 => hr v.val.root))).toFunction.jet
           (valueIndex2 k))
-        (fun _ => (0 : TorusHk k (hr v.1.root)).toFunction.jet (valueIndex2 k)))
+        (fun _ => (0 : TorusHk k (hr v.val.root)).toFunction.jet (valueIndex2 k)))
     (K : CompIn G.comps → ℕ) (hK : ∀ v, K v ≤ k)
-    (f' : ∀ v : CompIn G.comps, TorusHk (K v) (hr v.1.root))
+    (f' : ∀ v : CompIn G.comps, TorusHk (K v) (hr v.val.root))
     (hf' : ∀ v, f' v = truncateTorusHk (hK v) (f v)) (hdesc : G.fam.IsDescending K)
     (good : Set ℝ) (hgood : ∀ᵐ s ∂(volume.restrict (Set.Icc t₀ t₁)), s ∈ good)
     (hYg : ∀ s ∈ good, ∀ v u (γ : G.fam.Γ v u),
       (Y v u γ s).val (valueIndex2 (k + Dm - 1)) = (W u s).val (valueIndex2 (k + 1)))
-    (w : ∀ v : CompIn G.comps, ℝ → TorusHk (K v + 1) (hr v.1.root))
+    (w : ∀ v : CompIn G.comps, ℝ → TorusHk (K v + 1) (hr v.val.root))
     (hwg : ∀ s ∈ good, ∀ v, w v s = truncateTorusHk (Nat.succ_le_succ (hK v)) (W v s))
     (hwb : ∀ s ∉ good, ∀ v, w v s = 0) :
     IsCoupledWeakSolutionTorus ν t₀ t₁' bv Dm K
@@ -340,16 +340,16 @@ system** on every sub-window. -/
 theorem zeroWidth_coupled (G : GenStage D hr Dm b j₀) (P : ProvParams) (n : ℕ+)
     {φ₀ : Vec 2 → ℝ} (hφ₀ : Integrable φ₀) (hmass : ∫ z, φ₀ z = 1) (ν : ℝ)
     (bv : ℝ → Vec 2 → Vec 2) (k : ℕ) {t₀ t₁ : ℝ} (t₁' : ℝ) (ht : t₁' ≤ t₁)
-    (f : ∀ v : CompIn G.comps, TorusHk k (hr v.1.root))
-    (U : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.1.root))
-    (W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.1.root))
-    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root))
+    (f : ∀ v : CompIn G.comps, TorusHk k (hr v.val.root))
+    (U : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.val.root))
+    (W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.val.root))
+    (Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root))
     (hsol : G.IsRegSolution P (fun _ => isoPairedKernel 0 n) (fun _ => isoPairedKernel 0 n) φ₀ hφ₀
       ν bv k t₀ t₁ f (fun _ _ => 0) (fun _ _ => 0) U W Y)
     (K : CompIn G.comps → ℕ) (hK : ∀ v, K v ≤ k)
-    (f' : ∀ v : CompIn G.comps, TorusHk (K v) (hr v.1.root))
+    (f' : ∀ v : CompIn G.comps, TorusHk (K v) (hr v.val.root))
     (hf' : ∀ v, f' v = truncateTorusHk (hK v) (f v)) (hdesc : G.fam.IsDescending K) :
-    ∃ w : ∀ v : CompIn G.comps, ℝ → TorusHk (K v + 1) (hr v.1.root),
+    ∃ w : ∀ v : CompIn G.comps, ℝ → TorusHk (K v + 1) (hr v.val.root),
       IsCoupledWeakSolutionTorus ν t₀ t₁' bv Dm K
         (edgeCoefficient G.fam (D.kap G.level) (D.eps G.level) (D.eps (G.level - 1)) G.actual K)
         f' (fun _ _ => 0) (fun _ _ => 0) (fun v t => truncateTorusHk (hK v) (U v t)) w := by
@@ -406,16 +406,16 @@ omit [∀ (r : ℕ), BorelSpace (hr r)] [(r : ℕ) → MeasurableSpace (hr r)] i
 /-- The plain coupled solution from the datum `V(t₀) = U₀` of the paired solutions. -/
 theorem core_coupled (G : GenStage D hr Dm b j₀) (P : ProvParams) (n : ℕ+) {φ₀ : Vec 2 → ℝ}
     (hφ₀ : Integrable φ₀) (hmass : ∫ z, φ₀ z = 1) (ν : ℝ) (bv : ℝ → Vec 2 → Vec 2) (k : ℕ)
-    {t₀ t₁ : ℝ} (t₁' : ℝ) (ht : t₁' ≤ t₁) (U₀ : ∀ v : CompIn G.comps, TorusHk k (hr v.1.root))
-    (U V : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.1.root))
-    (Uw : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.1.root))
-    (Uk : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root))
+    {t₀ t₁ : ℝ} (t₁' : ℝ) (ht : t₁' ≤ t₁) (U₀ : ∀ v : CompIn G.comps, TorusHk k (hr v.val.root))
+    (U V : ∀ v : CompIn G.comps, ℝ → TorusHk k (hr v.val.root))
+    (Uw : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (hr v.val.root))
+    (Uk : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root))
     (hU : G.IsRegSolution P (fun _ => isoPairedKernel 0 n) (fun _ => isoPairedKernel 0 n) φ₀ hφ₀
       ν bv k t₀ t₁ U₀ (fun _ _ => 0) (fun _ _ => 0) U Uw Uk)
     (hV0 : ∀ v, V v t₀ = U₀ v) (K : CompIn G.comps → ℕ) (hK : ∀ v, K v ≤ k)
     (hdesc : G.fam.IsDescending K) (ν' e E : ℝ) (hν' : D.kap G.level = ν')
     (he : D.eps G.level = e) (hE : D.eps (G.level - 1) = E) :
-    ∃ w : ∀ v : CompIn G.comps, ℝ → TorusHk (K v + 1) (hr v.1.root),
+    ∃ w : ∀ v : CompIn G.comps, ℝ → TorusHk (K v + 1) (hr v.val.root),
       IsCoupledWeakSolutionTorus ν t₀ t₁' bv Dm K (edgeCoefficient G.fam ν' e E G.actual K)
         (fun v => truncateTorusHk (hK v) (V v t₀)) (fun _ _ => 0) (fun _ _ => 0)
         (fun v t => truncateTorusHk (hK v) (U v t)) w := by
@@ -494,7 +494,7 @@ theorem prepCore : PrepCorePart := by
   have hq1 : 1 < D.q := hDq ▸ X.hq.1
   have hΛD : 128 ≤ D.Λ := hDΛ ▸ hΛ
   have hπ : ∀ v, 0 < Gw.mass lawW v := fun v =>
-    Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛD lawW v.1
+    Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛD lawW v.val
   have hF : 0 ≤ Real.sqrt (l2NormSq f) := Real.sqrt_nonneg _
   have hE0 : 0 ≤ D.eps M ^ (PA.χw + PA.σw * Lt) :=
     Real.rpow_nonneg (Scales.epsilon_basic (m := M) hq1 hΛD).1.le _

@@ -43,12 +43,12 @@ theorem originalRemainderPair_native_flux_exists_uniform (Ks Kmax : ℕ) :
         (∫⁻ t in Set.Icc a b, weightedFactorialNormSq n ϖ 0 (ρ / e) (K v) (V t)) ≠ ⊤ ∧
         (∀ᵐ t ∂volume.restrict (Set.Icc a b), planeValue (V t) =ᵐ[volume]
           (fun z => ∑ α : OriginalSourceIndex F v u,
-            (F.flux p c v u α.1 α.2.1.1 α.2.2.1 (s * t) (X0 + (e / E) • z) (z + φ) α.2.2.2 -
-              taylorSlow 0 Ks (fun X => F.flux p c v u α.1 α.2.1.1 α.2.2.1 (s * t) X (z + φ)
+            (F.flux p c v u α.1 α.2.1.val α.2.2.1 (s * t) (X0 + (e / E) • z) (z + φ) α.2.2.2 -
+              taylorSlow 0 Ks (fun X => F.flux p c v u α.1 α.2.1.val α.2.2.1 (s * t) X (z + φ)
                 α.2.2.2)
                 X0 ((e / E) • z)) • Weighted.fluxCoordinateInjection α.2.2.2 (F.identity v u
                   α.1).map
-                (planeJetOrder (U t) (α.2.1.1 - 1) α.2.2.1 z))) ∧
+                (planeJetOrder (U t) (α.2.1.val - 1) α.2.2.1 z))) ∧
         (∀ᵐ t ∂volume.restrict (Set.Icc a b), ∀ᵐ z ∂volume,
           planeFactorialDensity (ρ / e) (V t) z ≤
             (∑ α : OriginalSourceIndex F v u, originalRemainderPrice F K (Ks + 1) Kmax dom ν e E ρ
@@ -61,7 +61,7 @@ theorem originalRemainderPair_native_flux_exists_uniform (Ks Kmax : ℕ) :
   intro ι _ h _ _ _ _ _ _ D P Ctx F π hπ K hK hdesc dom ν e E ρ hν he hE hρ C J b₀ hKs henv hmeas
     v u p c s a b ϖ ζ hs hϖ hscale hζ hδ X0 φ hwindow n U hU henergy
   have hex (α : OriginalSourceIndex F v u) := hflux F π hπ K hK hdesc dom ν e E ρ hν he hE hρ
-    C J b₀ hKs henv hmeas v u α.1 α.2.1.1 α.2.1.2 α.2.2.1 p c s a b ϖ ζ hs hϖ hscale
+    C J b₀ hKs henv hmeas v u α.1 α.2.1.val α.2.1.property α.2.2.1 p c s a b ϖ ζ hs hϖ hscale
     hζ hδ X0 φ α.2.2.2 hwindow n U hU henergy
   choose V hV hVe hvalue hdensity using hex
   have hp (α : OriginalSourceIndex F v u) : 0 ≤ originalRemainderPrice F K (Ks + 1) Kmax dom ν e E
@@ -560,12 +560,12 @@ theorem originalRemainderFamily_native_flux_exists_uniform (Ks Kmax : ℕ) :
         (∀ v, MemLp (V v) 2 (volume.restrict (Set.Icc a b))) ∧
         (∀ v, ∀ᵐ t ∂volume.restrict (Set.Icc a b), planeValue (V v t) =ᵐ[volume]
           (fun z => ∑ u, ∑ α : OriginalSourceIndex F v u,
-            (F.flux p c v u α.1 α.2.1.1 α.2.2.1 (s * t) (X0 + (e / E) • z) (z + φ) α.2.2.2 -
-              taylorSlow 0 Ks (fun X => F.flux p c v u α.1 α.2.1.1 α.2.2.1 (s * t) X (z + φ)
+            (F.flux p c v u α.1 α.2.1.val α.2.2.1 (s * t) (X0 + (e / E) • z) (z + φ) α.2.2.2 -
+              taylorSlow 0 Ks (fun X => F.flux p c v u α.1 α.2.1.val α.2.2.1 (s * t) X (z + φ)
                 α.2.2.2)
                 X0 ((e / E) • z)) • Weighted.fluxCoordinateInjection α.2.2.2 (F.identity v u
                   α.1).map
-                (planeJetOrder (U u t) (α.2.1.1 - 1) α.2.2.1 z))) ∧
+                (planeJetOrder (U u t) (α.2.1.val - 1) α.2.2.1 z))) ∧
         (∀ m, (∫⁻ t in Set.Icc a b,
           ∑ v, ENNReal.ofReal ((π v)⁻¹) * weightedFactorialNormSq m ϖ 0 (ρ / e) (K v) (V v t)) ≤
           ENNReal.ofReal ((originalRemainderGraphConstant (Ks + 1) Kmax CR C * ζ ^ (Ks + 1)) ^ 2) *

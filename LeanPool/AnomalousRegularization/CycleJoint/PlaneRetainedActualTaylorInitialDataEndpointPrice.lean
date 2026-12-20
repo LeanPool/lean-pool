@@ -509,6 +509,85 @@ local instance actualTaylorPriceEndpointFluxNativeModule (i : ι) (k : ℕ) :
     Module ℝ (PlaneHk Set.univ k (PiLp 2 (fun _ : Fin 2 => h i))) :=
   allMomentTimeNativeModule k
 
+/-- All-moment Sobolev paths on a closed time window, centered at the spatial origin. -/
+abbrev PlaneWindowMomentCarrier (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [CompleteSpace E]
+    (K : ℕ) (ϖ rstar ta tb : ℝ) :=
+  PlaneTimeAllMomentCarrier (E := E) K ϖ rstar 0 (volume.restrict (Set.Icc ta tb))
+
+/-- The two-coordinate flux space for all-moment paths on a closed time window. -/
+abbrev PlaneWindowMomentFluxCarrier (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [CompleteSpace E]
+    (K : ℕ) (ϖ rstar ta tb : ℝ) :=
+  PlaneWindowMomentCarrier (PiLp 2 (fun _ : Fin 2 => E)) K ϖ rstar ta tb
+
+/-- The common constructed-error endpoint conclusion with a given initial gradient energy bound. -/
+abbrev ActualTaylorRetainedEndpointEstimate
+    (n D H N Ks Kmax J : ℕ) (Cjet Cw : ℕ → ℝ)
+    (Cprep Cgraph θsrc CR Cterminal g L ζslow : ℝ)
+    (π : ι → ℝ) (Kslot : ι → ℕ) (ta tb : ℝ) (_ht : ta ≤ tb)
+    (rstar ϖ : ℝ) (_hrstar : 0 < rstar) (v : ℝ → Vec 2 → Vec 2)
+    (G : ℝ → Vec 2 → Matrix (Fin 2) (Fin 2) ℝ)
+    (A : ∀ i u, (d : admissibleOrders Kslot D i u) → ℝ → Vec 2 →
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u) →L[ℝ]
+        PiLp 2 (fun _ : Fin 2 => h i))
+    (M : ℝ → Matrix (Fin 2) (Fin 2) ℝ)
+    (R : ∀ i, PlaneWindowMomentFluxCarrier (h i) (Kslot i) ϖ rstar ta tb →ₗ[ℝ]
+      PlaneWindowMomentCarrier (h i) (Kslot i + 1) ϖ rstar ta tb)
+    (Lmetric : ∀ i, PlaneWindowMomentCarrier (h i) (Kslot i + 1) ϖ rstar ta tb →ₗ[ℝ]
+      PlaneWindowMomentFluxCarrier (h i) (Kslot i) ϖ rstar ta tb)
+    (Ledge : ∀ i j, PlaneWindowMomentCarrier (h j) (Kslot j + 1) ϖ rstar ta tb →ₗ[ℝ]
+      PlaneWindowMomentFluxCarrier (h i) (Kslot i) ϖ rstar ta tb)
+    (Z : ∀ i, PlaneWindowMomentCarrier (h i) (Kslot i + 1) ϖ rstar ta tb)
+    (uH : ∀ i, ℝ → PlaneHk Set.univ (Kslot i) (h i))
+    (wH : ∀ i, ℝ → PlaneHk Set.univ (Kslot i + 1) (h i))
+    (_hdiagA : ∀ i j d, coefficientSeminorm rstar (Kslot i) ta tb
+      (planeDiagonalGradientCoefficient (h := h) Kslot D (fun _ t _ => M t - 1) i j d) ≠ ⊤)
+    (_hfullA : ∀ i j d, coefficientSeminorm rstar (Kslot i) ta tb
+      (planeMetricSourceCoefficient Kslot D G A i j d) ≠ ⊤)
+    (_hdiagC : ∀ i j d t, t ∈ Set.Icc ta tb → ContDiff ℝ (Kslot i : ℕ)
+      (planeDiagonalGradientCoefficient (h := h) Kslot D (fun _ t _ => M t - 1) i j d t))
+    (_hfullC : ∀ i j d t, t ∈ Set.Icc ta tb → ContDiff ℝ (Kslot i : ℕ)
+      (planeMetricSourceCoefficient Kslot D G A i j d t))
+    (G0 : ℝ≥0∞) : Prop :=
+  let C := scalarResponseTwoInsertionCommonPrice Kmax L Cw N
+    (ENNReal.ofReal (metricTaylorUniformDensityPrice Kmax))
+    (ENNReal.ofReal (actualTaylorSourceInsertionPrice D Cprep Cgraph))
+  let cm := ENNReal.ofReal (metricTaylorUniformDensityPrice Kmax * (CR * g) ^ 2)
+  let cs := ENNReal.ofReal ((Cgraph * θsrc) ^ 2)
+  let ct := ENNReal.ofReal (metricTaylorUniformDensityPrice Kmax)
+  let θcap := ENNReal.ofReal θsrc
+  let ζ := ENNReal.ofReal ζslow
+  let η := ENNReal.ofReal (Cterminal * g * ζslow)
+  let U := finiteResponse 1 (nativeDiagonalResponseOperator R Lmetric)
+    (nativeComponentResponseOperator R (nativeFamilyEdgeForcingMap Ledge)) Z
+  let Wret := ∑ j ∈ Finset.range (J + 1), ∑ k ∈ Finset.range (H + 1), U j k
+  let Tret := ∑ k ∈ Finset.range (H + 1), U J k
+  let Q := fun i => Lmetric i (Wret i) + nativeFamilyEdgeForcingMap Ledge i Wret - Lmetric i
+    (Tret i)
+  ∃ (F : ∀ i, ℝ → PlaneHk Set.univ (Kslot i) (PiLp 2 (fun _ : Fin 2 => h i)))
+    (u : ∀ i, ℝ → PlaneHk Set.univ (Kslot i) (h i))
+    (w : ∀ i, ℝ → PlaneHk Set.univ (Kslot i + 1) (h i)),
+    IsCoupledWeakSolutionPlane 1 ta tb v D Kslot
+      (planeMetricSourceCoefficient Kslot D G A) (fun _ => 0)
+      (fun i t => -(F i t - planeCouplingFluxRow _ht rstar _hrstar Kslot D
+        (planeMetricSourceCoefficient Kslot D G A) _hfullA _hfullC w i t +
+        planeCouplingFluxRow _ht rstar _hrstar Kslot D
+          (planeDiagonalGradientCoefficient Kslot D (fun _ t _ => M t - 1)) _hdiagA _hdiagC w
+            i t))
+      (fun _ _ => 0) (fun i t => uH i t - u i t) (fun i t => wH i t - w i t) ∧
+    (∀ i, PlaneTimeAllMomentRepresents (Kslot i) ϖ rstar 0
+      (volume.restrict (Set.Icc ta tb)) (Q i) (F i)) ∧
+    (∀ i, PlaneTimeAllMomentRepresents (Kslot i + 1) ϖ rstar 0
+      (volume.restrict (Set.Icc ta tb)) (Wret i) (w i)) ∧
+    ∀ tp, tp ∈ Set.Icc ta tb →
+    (∑ i, ENNReal.ofReal ((π i)⁻¹) *
+      weightedFactorialNormSq n ϖ 0 rstar (Kslot i) (uH i tp - u i tp)) ≤
+    ENNReal.ofReal ((planeSourceRankScale.{u, v} n Kmax Cjet Cw D (Cprep * θsrc)) ^ (2 * H)) *
+      (256 * ENNReal.ofReal (planeScalarSquaredConstant.{u, v} n Kmax Cjet Cw) *
+        (coupledRetainedResidualPrice (C * (1 + θcap ^ 2)) cm cs ct J H *
+        (ζ ^ (2 * (Ks + 1)) + η ^ (2 * (J + 1))) * G0))
+
 theorem planeRetained_actualTaylor_constructed_error_endpoint_price
     (Ks Kmax : ℕ) (Cjet : ℕ → ℝ) (hCjet : ∀ r, 0 ≤ Cjet r) :
     ∃ CT CR Cterminal : ℝ, 0 ≤ CT ∧ 0 ≤ CR ∧ 0 ≤ Cterminal ∧
@@ -542,8 +621,7 @@ theorem planeRetained_actualTaylor_constructed_error_endpoint_price
         (_W : ChartWeights G v tw S ϖ (0 : Vec 2) N Cw)
         (_hD : 2 ≤ D)
         (A : ∀ i u, (d : admissibleOrders Kslot D i u) → ℝ → Vec 2 →
-          PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u) →L[ℝ]
-            PiLp 2 (fun _ : Fin 2 => h i))
+          PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
         (_hA : ∀ i u d, coefficientSeminorm rstar (Kslot i) ta tb (A i u d) ≠ ⊤)
         (_hc : ∀ i u d t, t ∈ Set.Icc ta tb → ContDiff ℝ (Kslot i : ℕ) (A i u d t))
         (_hAm : ∀ i u d, Measurable (fun p : Set.Icc ta tb × Vec 2 => A i u d p.1 p.2))
@@ -559,21 +637,15 @@ theorem planeRetained_actualTaylor_constructed_error_endpoint_price
         (_hH : IsCoupledWeakSolutionPlane 1 ta tb v D Kslot
           (planeMetricSourceCoefficient Kslot D G A) V₀ (fun _ _ => 0) (fun _ _ => 0) uH wH)
         (M : ℝ → Matrix (Fin 2) (Fin 2) ℝ)
-  (R : ∀ i, PlaneTimeAllMomentCarrier (E := PiLp 2 (fun _ : Fin 2 => h i)) (Kslot i) ϖ rstar 0
-    (volume.restrict (Set.Icc ta tb)) →ₗ[ℝ]
-    PlaneTimeAllMomentCarrier (E := h i) (Kslot i + 1) ϖ rstar 0 (volume.restrict (Set.Icc ta tb)))
-  (Lmetric : ∀ i, PlaneTimeAllMomentCarrier (E := h i) (Kslot i + 1) ϖ rstar 0
-    (volume.restrict (Set.Icc ta tb)) →ₗ[ℝ]
-    PlaneTimeAllMomentCarrier (E := PiLp 2 (fun _ : Fin 2 => h i)) (Kslot i) ϖ rstar 0
-      (volume.restrict (Set.Icc ta tb)))
-  (Ledge : ∀ i j, PlaneTimeAllMomentCarrier (E := h j) (Kslot j + 1) ϖ rstar 0
-    (volume.restrict (Set.Icc ta tb)) →ₗ[ℝ]
-    PlaneTimeAllMomentCarrier (E := PiLp 2 (fun _ : Fin 2 => h i)) (Kslot i) ϖ rstar 0
-      (volume.restrict (Set.Icc ta tb)))
+  (R : ∀ i, PlaneWindowMomentFluxCarrier (h i) (Kslot i) ϖ rstar ta tb →ₗ[ℝ]
+    PlaneWindowMomentCarrier (h i) (Kslot i + 1) ϖ rstar ta tb)
+  (Lmetric : ∀ i, PlaneWindowMomentCarrier (h i) (Kslot i + 1) ϖ rstar ta tb →ₗ[ℝ]
+    PlaneWindowMomentFluxCarrier (h i) (Kslot i) ϖ rstar ta tb)
+  (Ledge : ∀ i j, PlaneWindowMomentCarrier (h j) (Kslot j + 1) ϖ rstar ta tb →ₗ[ℝ]
+    PlaneWindowMomentFluxCarrier (h i) (Kslot i) ϖ rstar ta tb)
         (u0 : ∀ i, ℝ → PlaneHk Set.univ (Kslot i) (h i))
         (w0 : ∀ i, ℝ → PlaneHk Set.univ (Kslot i + 1) (h i))
-        (Z : ∀ i, PlaneTimeAllMomentCarrier (E := h i) (Kslot i + 1) ϖ rstar 0
-          (volume.restrict (Set.Icc ta tb)))
+        (Z : ∀ i, PlaneWindowMomentCarrier (h i) (Kslot i + 1) ϖ rstar ta tb)
     (_hdiagA : ∀ i j d, coefficientSeminorm rstar (Kslot i) ta tb
       (planeDiagonalGradientCoefficient (h := h) Kslot D (fun _ t _ => M t - 1) i j d) ≠ ⊤)
     (_hfullA : ∀ i j d, coefficientSeminorm rstar (Kslot i) ta tb (planeMetricSourceCoefficient
@@ -586,8 +658,8 @@ theorem planeRetained_actualTaylor_constructed_error_endpoint_price
     (family : ChartedFamily ι h D P Ctx)
     (J : ℕ) (_hdepth : family.HasDepthAtMost H)
     (Hraw : ∀ v u, family.Γ v u →
-      PlaneTimeAllMomentCarrier (E := h u) (Kslot u + 1) ϖ rstar 0
-        (volume.restrict (Set.Icc ta tb)) → ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => h v))
+      PlaneWindowMomentCarrier (h u) (Kslot u + 1) ϖ rstar ta tb →
+        ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => h v))
     (_hHzero : ∀ v u γ, ∀ᵐ t ∂volume.restrict (Set.Icc ta tb), Hraw v u γ 0 t =ᵐ[volume] (fun _ =>
       0))
     (_hTaylorRaw : ∀ v, IsPlaneTimeAllMomentRawLinearMap (Kslot v) ϖ rstar 0
@@ -596,13 +668,10 @@ theorem planeRetained_actualTaylor_constructed_error_endpoint_price
     (_hR : ∀ i, IsPlaneComponentAllMomentResponse (E := h i) M v (Kslot i) ta tb ϖ rstar (R i))
     (_hbase : IsPlaneChainFrom (geometryScalarData 2 (fun t _ => M t)) (fun _ i => Kslot i) ta tb v
       (fun _ i => V₀ i) (fun _ _ _ => 0) (fun _ i => u0 i) (fun _ i => w0 i))
-    (_hZ : ∀ i, PlaneTimeAllMomentRepresents (Kslot i + 1) ϖ rstar 0 (volume.restrict (Set.Icc ta
-      tb))
-      (Z i) (w0 i))
-    (Lfull Ldiag : ∀ i, (∀ j, PlaneTimeAllMomentCarrier (E := h j) (Kslot j + 1) ϖ rstar 0
-      (volume.restrict (Set.Icc ta tb))) →ₗ[ℝ]
-      PlaneTimeAllMomentCarrier (E := PiLp 2 (fun _ : Fin 2 => h i)) (Kslot i) ϖ rstar 0
-        (volume.restrict (Set.Icc ta tb)))
+    (_hZ : ∀ i, PlaneTimeAllMomentRepresents (Kslot i + 1) ϖ rstar 0
+      (volume.restrict (Set.Icc ta tb)) (Z i) (w0 i))
+    (Lfull Ldiag : ∀ i, (∀ j, PlaneWindowMomentCarrier (h j) (Kslot j + 1) ϖ rstar ta tb) →ₗ[ℝ]
+      PlaneWindowMomentFluxCarrier (h i) (Kslot i) ϖ rstar ta tb)
     (_hfull : ∀ i, IsPlaneTimeAllMomentRawLinearMap (Kslot i) ϖ rstar 0
       (volume.restrict (Set.Icc ta tb))
       (fun X t => planeRawCouplingFlux Kslot D t (planeMetricSourceCoefficient Kslot D G A)
@@ -614,14 +683,10 @@ theorem planeRetained_actualTaylor_constructed_error_endpoint_price
         (planeDiagonalGradientCoefficient (h := h) Kslot D (fun _ t _ => M t - 1))
         (fun j => planeTimeAllMomentCarrierToLp (E := h j) (Kslot j + 1) ϖ rstar 0
           (volume.restrict (Set.Icc ta tb)) (X j) t) i) (Ldiag i))
-        (Rs : ∀ i, (∀ j, PlaneTimeAllMomentCarrier (E := h j) (Kslot j + 1) ϖ rstar 0
-          (volume.restrict (Set.Icc ta tb))) →ₗ[ℝ]
-          PlaneTimeAllMomentCarrier (E := PiLp 2 (fun _ : Fin 2 => h i)) (Kslot i) ϖ rstar 0
-            (volume.restrict (Set.Icc ta tb)))
-        (diag Rmetric : ∀ i, PlaneTimeAllMomentCarrier (E := h i) (Kslot i + 1) ϖ rstar 0
-          (volume.restrict (Set.Icc ta tb)) →ₗ[ℝ]
-          PlaneTimeAllMomentCarrier (E := PiLp 2 (fun _ : Fin 2 => h i)) (Kslot i) ϖ rstar 0
-            (volume.restrict (Set.Icc ta tb)))
+        (Rs : ∀ i, (∀ j, PlaneWindowMomentCarrier (h j) (Kslot j + 1) ϖ rstar ta tb) →ₗ[ℝ]
+          PlaneWindowMomentFluxCarrier (h i) (Kslot i) ϖ rstar ta tb)
+        (diag Rmetric : ∀ i, PlaneWindowMomentCarrier (h i) (Kslot i + 1) ϖ rstar ta tb →ₗ[ℝ]
+          PlaneWindowMomentFluxCarrier (h i) (Kslot i) ϖ rstar ta tb)
         (_hMcenter : M = fun t => G t 0)
         (_hSourceRaw : ∀ i, IsPlaneTimeAllMomentRawLinearMap (Kslot i) ϖ rstar 0
           (volume.restrict (Set.Icc ta tb))
@@ -652,8 +717,7 @@ theorem planeRetained_actualTaylor_constructed_error_endpoint_price
         (_hreserve : ∀ k ≤ N, Real.exp (18 * Cw k) / L ^ 2 ≤ 1 / 16)
         (_hMm : Measurable M)
         (_hGm : ∀ X k l, Measurable (fun t => G t X k l))
-        (_hGhigh : ∀ t ∈ Set.Icc ta tb, ∀ k l,
-          ContDiff ℝ (Ks + 1 + Kmax : ℕ) (fun z => G t z k l))
+        (_hGhigh : ∀ t ∈ Set.Icc ta tb, ∀ k l, ContDiff ℝ (Ks + 1 + Kmax : ℕ) (fun z => G t z k l))
         (_hGlowjet : ∀ᵐ t ∂volume.restrict (Set.Icc ta tb), ∀ r, 1 ≤ r → r ≤ Ks → ∀ k l,
           ‖iteratedFDeriv ℝ r (fun z => G t z k l) 0‖ ≤ Cjet r * g * δ ^ r)
         (_hGhighjet : ∀ᵐ t ∂volume.restrict (Set.Icc ta tb), ∀ r, Ks + 1 ≤ r →
@@ -666,45 +730,11 @@ theorem planeRetained_actualTaylor_constructed_error_endpoint_price
             (volume.restrict (Set.Icc ta tb)) π X)
         (_hgain : ENNReal.ofReal (CT * g * ζslow) ≤ 1)
         (_hN : n + (Ks + 1) + (J + H) * (Ks + 1) ≤ N),
-        let C := scalarResponseTwoInsertionCommonPrice Kmax L Cw N
-          (ENNReal.ofReal (metricTaylorUniformDensityPrice Kmax))
-          (ENNReal.ofReal (actualTaylorSourceInsertionPrice D Cprep Cgraph))
-        let cm := ENNReal.ofReal (metricTaylorUniformDensityPrice Kmax * (CR * g) ^ 2)
-        let cs := ENNReal.ofReal ((Cgraph * θsrc) ^ 2)
-        let ct := ENNReal.ofReal (metricTaylorUniformDensityPrice Kmax)
-        let θcap := ENNReal.ofReal θsrc
-        let ζ := ENNReal.ofReal ζslow
-        let η := ENNReal.ofReal (Cterminal * g * ζslow)
-        let G0 := planeAllMomentFamilyGradientEnergy Kslot N ϖ rstar
-          (volume.restrict (Set.Icc ta tb)) π Z
-        let U := finiteResponse 1 (nativeDiagonalResponseOperator R Lmetric)
-          (nativeComponentResponseOperator R (nativeFamilyEdgeForcingMap Ledge)) Z
-        let Wret := ∑ j ∈ Finset.range (J + 1), ∑ k ∈ Finset.range (H + 1), U j k
-        let Tret := ∑ k ∈ Finset.range (H + 1), U J k
-        let Q := fun i => Lmetric i (Wret i) + nativeFamilyEdgeForcingMap Ledge i Wret - Lmetric i
-          (Tret i)
-        ∃ (F : ∀ i, ℝ → PlaneHk Set.univ (Kslot i) (PiLp 2 (fun _ : Fin 2 => h i)))
-          (u : ∀ i, ℝ → PlaneHk Set.univ (Kslot i) (h i))
-          (w : ∀ i, ℝ → PlaneHk Set.univ (Kslot i + 1) (h i)),
-          IsCoupledWeakSolutionPlane 1 ta tb v D Kslot
-            (planeMetricSourceCoefficient Kslot D G A) (fun _ => 0)
-            (fun i t => -(F i t - planeCouplingFluxRow _ht rstar _hrstar Kslot D
-              (planeMetricSourceCoefficient Kslot D G A) _hfullA _hfullC w i t +
-              planeCouplingFluxRow _ht rstar _hrstar Kslot D
-                (planeDiagonalGradientCoefficient Kslot D (fun _ t _ => M t - 1)) _hdiagA _hdiagC w
-                  i t))
-            (fun _ _ => 0) (fun i t => uH i t - u i t) (fun i t => wH i t - w i t) ∧
-          (∀ i, PlaneTimeAllMomentRepresents (Kslot i) ϖ rstar 0
-            (volume.restrict (Set.Icc ta tb)) (Q i) (F i)) ∧
-          (∀ i, PlaneTimeAllMomentRepresents (Kslot i + 1) ϖ rstar 0
-            (volume.restrict (Set.Icc ta tb)) (Wret i) (w i)) ∧
-          ∀ tp, tp ∈ Set.Icc ta tb →
-          (∑ i, ENNReal.ofReal ((π i)⁻¹) *
-            weightedFactorialNormSq n ϖ 0 rstar (Kslot i) (uH i tp - u i tp)) ≤
-          ENNReal.ofReal ((planeSourceRankScale.{u, v} n Kmax Cjet Cw D (Cprep * θsrc)) ^ (2 * H)) *
-            (256 * ENNReal.ofReal (planeScalarSquaredConstant.{u, v} n Kmax Cjet Cw) *
-              (coupledRetainedResidualPrice (C * (1 + θcap ^ 2)) cm cs ct J H *
-              (ζ ^ (2 * (Ks + 1)) + η ^ (2 * (J + 1))) * G0)) := by
+        ActualTaylorRetainedEndpointEstimate n D H N Ks Kmax J Cjet Cw Cprep Cgraph θsrc CR
+          Cterminal g L ζslow π Kslot ta tb _ht rstar ϖ _hrstar v G A M R Lmetric Ledge Z uH wH
+          _hdiagA _hfullA _hdiagC _hfullC
+          (planeAllMomentFamilyGradientEnergy Kslot N ϖ rstar
+            (volume.restrict (Set.Icc ta tb)) π Z) := by
   obtain ⟨CT, CR, Cterminal, hCT, hCR, hCterminal, hbudgets⟩ :=
     planeComponentAllMomentResponse_actualTaylor_originalEdge_three_residual_budgets_uniform
       Ks Kmax Cjet hCjet
@@ -746,8 +776,7 @@ theorem planeRetained_actualTaylor_constructed_error_endpoint_price
       hfullA hdiagC hfullC family J hdepth Hraw hHzero hTaylorRaw hR hbase hZ Lfull Ldiag hfull
       hdiag Rs diag Rmetric hMcenter hSourceRaw hDiagComponent hPositive hMetricRemainder
   dsimp only at hout ⊢
-  exact hout
-    (scalarResponseTwoInsertionCommonPrice Kmax L Cw N
+  exact hout (scalarResponseTwoInsertionCommonPrice Kmax L Cw N
       (ENNReal.ofReal (metricTaylorUniformDensityPrice Kmax))
       (ENNReal.ofReal (actualTaylorSourceInsertionPrice D Cprep Cgraph)))
     (ENNReal.ofReal (metricTaylorUniformDensityPrice Kmax * (CR * g) ^ 2))
@@ -921,8 +950,7 @@ theorem planeRetained_actualTaylor_initial_data_endpoint_price
         (_W : ChartWeights G v ta (tb - ta) ϖ (0 : Vec 2) N Cw)
         (_hD : 2 ≤ D)
         (A : ∀ i u, (d : admissibleOrders Kslot D i u) → ℝ → Vec 2 →
-          PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u) →L[ℝ]
-            PiLp 2 (fun _ : Fin 2 => h i))
+          PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
         (_hA : ∀ i u d, coefficientSeminorm rstar (Kslot i) ta tb (A i u d) ≠ ⊤)
         (_hc : ∀ i u d t, t ∈ Set.Icc ta tb → ContDiff ℝ (Kslot i : ℕ) (A i u d t))
         (_hAm : ∀ i u d, Measurable (fun p : Set.Icc ta tb × Vec 2 => A i u d p.1 p.2))
@@ -938,21 +966,15 @@ theorem planeRetained_actualTaylor_initial_data_endpoint_price
         (_hH : IsCoupledWeakSolutionPlane 1 ta tb v D Kslot
           (planeMetricSourceCoefficient Kslot D G A) V₀ (fun _ _ => 0) (fun _ _ => 0) uH wH)
         (M : ℝ → Matrix (Fin 2) (Fin 2) ℝ)
-  (R : ∀ i, PlaneTimeAllMomentCarrier (E := PiLp 2 (fun _ : Fin 2 => h i)) (Kslot i) ϖ rstar 0
-    (volume.restrict (Set.Icc ta tb)) →ₗ[ℝ]
-    PlaneTimeAllMomentCarrier (E := h i) (Kslot i + 1) ϖ rstar 0 (volume.restrict (Set.Icc ta tb)))
-  (Lmetric : ∀ i, PlaneTimeAllMomentCarrier (E := h i) (Kslot i + 1) ϖ rstar 0
-    (volume.restrict (Set.Icc ta tb)) →ₗ[ℝ]
-    PlaneTimeAllMomentCarrier (E := PiLp 2 (fun _ : Fin 2 => h i)) (Kslot i) ϖ rstar 0
-      (volume.restrict (Set.Icc ta tb)))
-  (Ledge : ∀ i j, PlaneTimeAllMomentCarrier (E := h j) (Kslot j + 1) ϖ rstar 0
-    (volume.restrict (Set.Icc ta tb)) →ₗ[ℝ]
-    PlaneTimeAllMomentCarrier (E := PiLp 2 (fun _ : Fin 2 => h i)) (Kslot i) ϖ rstar 0
-      (volume.restrict (Set.Icc ta tb)))
+  (R : ∀ i, PlaneWindowMomentFluxCarrier (h i) (Kslot i) ϖ rstar ta tb →ₗ[ℝ]
+    PlaneWindowMomentCarrier (h i) (Kslot i + 1) ϖ rstar ta tb)
+  (Lmetric : ∀ i, PlaneWindowMomentCarrier (h i) (Kslot i + 1) ϖ rstar ta tb →ₗ[ℝ]
+    PlaneWindowMomentFluxCarrier (h i) (Kslot i) ϖ rstar ta tb)
+  (Ledge : ∀ i j, PlaneWindowMomentCarrier (h j) (Kslot j + 1) ϖ rstar ta tb →ₗ[ℝ]
+    PlaneWindowMomentFluxCarrier (h i) (Kslot i) ϖ rstar ta tb)
         (u0 : ∀ i, ℝ → PlaneHk Set.univ (Kslot i) (h i))
         (w0 : ∀ i, ℝ → PlaneHk Set.univ (Kslot i + 1) (h i))
-        (Z : ∀ i, PlaneTimeAllMomentCarrier (E := h i) (Kslot i + 1) ϖ rstar 0
-          (volume.restrict (Set.Icc ta tb)))
+        (Z : ∀ i, PlaneWindowMomentCarrier (h i) (Kslot i + 1) ϖ rstar ta tb)
     (_hdiagA : ∀ i j d, coefficientSeminorm rstar (Kslot i) ta tb
       (planeDiagonalGradientCoefficient (h := h) Kslot D (fun _ t _ => M t - 1) i j d) ≠ ⊤)
     (_hfullA : ∀ i j d, coefficientSeminorm rstar (Kslot i) ta tb (planeMetricSourceCoefficient
@@ -965,8 +987,8 @@ theorem planeRetained_actualTaylor_initial_data_endpoint_price
     (family : ChartedFamily ι h D P Ctx)
     (J : ℕ) (_hdepth : family.HasDepthAtMost H)
     (Hraw : ∀ v u, family.Γ v u →
-      PlaneTimeAllMomentCarrier (E := h u) (Kslot u + 1) ϖ rstar 0
-        (volume.restrict (Set.Icc ta tb)) → ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => h v))
+      PlaneWindowMomentCarrier (h u) (Kslot u + 1) ϖ rstar ta tb →
+        ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => h v))
     (_hHzero : ∀ v u γ, ∀ᵐ t ∂volume.restrict (Set.Icc ta tb), Hraw v u γ 0 t =ᵐ[volume] (fun _ =>
       0))
     (_hTaylorRaw : ∀ v, IsPlaneTimeAllMomentRawLinearMap (Kslot v) ϖ rstar 0
@@ -975,13 +997,10 @@ theorem planeRetained_actualTaylor_initial_data_endpoint_price
     (_hR : ∀ i, IsPlaneComponentAllMomentResponse (E := h i) M v (Kslot i) ta tb ϖ rstar (R i))
     (_hbase : IsPlaneChainFrom (geometryScalarData 2 (fun t _ => M t)) (fun _ i => Kslot i) ta tb v
       (fun _ i => V₀ i) (fun _ _ _ => 0) (fun _ i => u0 i) (fun _ i => w0 i))
-    (_hZ : ∀ i, PlaneTimeAllMomentRepresents (Kslot i + 1) ϖ rstar 0 (volume.restrict (Set.Icc ta
-      tb))
-      (Z i) (w0 i))
-    (Lfull Ldiag : ∀ i, (∀ j, PlaneTimeAllMomentCarrier (E := h j) (Kslot j + 1) ϖ rstar 0
-      (volume.restrict (Set.Icc ta tb))) →ₗ[ℝ]
-      PlaneTimeAllMomentCarrier (E := PiLp 2 (fun _ : Fin 2 => h i)) (Kslot i) ϖ rstar 0
-        (volume.restrict (Set.Icc ta tb)))
+    (_hZ : ∀ i, PlaneTimeAllMomentRepresents (Kslot i + 1) ϖ rstar 0
+      (volume.restrict (Set.Icc ta tb)) (Z i) (w0 i))
+    (Lfull Ldiag : ∀ i, (∀ j, PlaneWindowMomentCarrier (h j) (Kslot j + 1) ϖ rstar ta tb) →ₗ[ℝ]
+      PlaneWindowMomentFluxCarrier (h i) (Kslot i) ϖ rstar ta tb)
     (_hfull : ∀ i, IsPlaneTimeAllMomentRawLinearMap (Kslot i) ϖ rstar 0
       (volume.restrict (Set.Icc ta tb))
       (fun X t => planeRawCouplingFlux Kslot D t (planeMetricSourceCoefficient Kslot D G A)
@@ -993,14 +1012,10 @@ theorem planeRetained_actualTaylor_initial_data_endpoint_price
         (planeDiagonalGradientCoefficient (h := h) Kslot D (fun _ t _ => M t - 1))
         (fun j => planeTimeAllMomentCarrierToLp (E := h j) (Kslot j + 1) ϖ rstar 0
           (volume.restrict (Set.Icc ta tb)) (X j) t) i) (Ldiag i))
-        (Rs : ∀ i, (∀ j, PlaneTimeAllMomentCarrier (E := h j) (Kslot j + 1) ϖ rstar 0
-          (volume.restrict (Set.Icc ta tb))) →ₗ[ℝ]
-          PlaneTimeAllMomentCarrier (E := PiLp 2 (fun _ : Fin 2 => h i)) (Kslot i) ϖ rstar 0
-            (volume.restrict (Set.Icc ta tb)))
-        (diag Rmetric : ∀ i, PlaneTimeAllMomentCarrier (E := h i) (Kslot i + 1) ϖ rstar 0
-          (volume.restrict (Set.Icc ta tb)) →ₗ[ℝ]
-          PlaneTimeAllMomentCarrier (E := PiLp 2 (fun _ : Fin 2 => h i)) (Kslot i) ϖ rstar 0
-            (volume.restrict (Set.Icc ta tb)))
+        (Rs : ∀ i, (∀ j, PlaneWindowMomentCarrier (h j) (Kslot j + 1) ϖ rstar ta tb) →ₗ[ℝ]
+          PlaneWindowMomentFluxCarrier (h i) (Kslot i) ϖ rstar ta tb)
+        (diag Rmetric : ∀ i, PlaneWindowMomentCarrier (h i) (Kslot i + 1) ϖ rstar ta tb →ₗ[ℝ]
+          PlaneWindowMomentFluxCarrier (h i) (Kslot i) ϖ rstar ta tb)
         (_hMcenter : M = fun t => G t 0)
         (_hSourceRaw : ∀ i, IsPlaneTimeAllMomentRawLinearMap (Kslot i) ϖ rstar 0
           (volume.restrict (Set.Icc ta tb))
@@ -1031,8 +1046,7 @@ theorem planeRetained_actualTaylor_initial_data_endpoint_price
         (_hreserve : ∀ k ≤ N, Real.exp (18 * Cw k) / L ^ 2 ≤ 1 / 16)
         (_hMm : Measurable M)
         (_hGm : ∀ X k l, Measurable (fun t => G t X k l))
-        (_hGhigh : ∀ t ∈ Set.Icc ta tb, ∀ k l,
-          ContDiff ℝ (Ks + 1 + Kmax : ℕ) (fun z => G t z k l))
+        (_hGhigh : ∀ t ∈ Set.Icc ta tb, ∀ k l, ContDiff ℝ (Ks + 1 + Kmax : ℕ) (fun z => G t z k l))
         (_hGlowjet : ∀ᵐ t ∂volume.restrict (Set.Icc ta tb), ∀ r, 1 ≤ r → r ≤ Ks → ∀ k l,
           ‖iteratedFDeriv ℝ r (fun z => G t z k l) 0‖ ≤ Cjet r * g * δ ^ r)
         (_hGhighjet : ∀ᵐ t ∂volume.restrict (Set.Icc ta tb), ∀ r, Ks + 1 ≤ r →
@@ -1045,45 +1059,12 @@ theorem planeRetained_actualTaylor_initial_data_endpoint_price
             (volume.restrict (Set.Icc ta tb)) π X)
         (_hgain : ENNReal.ofReal (CT * g * ζslow) ≤ 1)
         (_hN : n + (Ks + 1) + (J + H) * (Ks + 1) ≤ N),
-        let C := scalarResponseTwoInsertionCommonPrice Kmax L Cw N
-          (ENNReal.ofReal (metricTaylorUniformDensityPrice Kmax))
-          (ENNReal.ofReal (actualTaylorSourceInsertionPrice D Cprep Cgraph))
-        let cm := ENNReal.ofReal (metricTaylorUniformDensityPrice Kmax * (CR * g) ^ 2)
-        let cs := ENNReal.ofReal ((Cgraph * θsrc) ^ 2)
-        let ct := ENNReal.ofReal (metricTaylorUniformDensityPrice Kmax)
-        let θcap := ENNReal.ofReal θsrc
-        let ζ := ENNReal.ofReal ζslow
-        let η := ENNReal.ofReal (Cterminal * g * ζslow)
-        let G0 := ENNReal.ofReal (frozenWindowHomogeneousGradientConstant.{u, v} N Kmax Cw) *
-          ∑ i, ENNReal.ofReal ((π i)⁻¹) * weightedFactorialNormSq N ϖ 0 rstar (Kslot i) (V₀ i)
-        let U := finiteResponse 1 (nativeDiagonalResponseOperator R Lmetric)
-          (nativeComponentResponseOperator R (nativeFamilyEdgeForcingMap Ledge)) Z
-        let Wret := ∑ j ∈ Finset.range (J + 1), ∑ k ∈ Finset.range (H + 1), U j k
-        let Tret := ∑ k ∈ Finset.range (H + 1), U J k
-        let Q := fun i => Lmetric i (Wret i) + nativeFamilyEdgeForcingMap Ledge i Wret - Lmetric i
-          (Tret i)
-        ∃ (F : ∀ i, ℝ → PlaneHk Set.univ (Kslot i) (PiLp 2 (fun _ : Fin 2 => h i)))
-          (u : ∀ i, ℝ → PlaneHk Set.univ (Kslot i) (h i))
-          (w : ∀ i, ℝ → PlaneHk Set.univ (Kslot i + 1) (h i)),
-          IsCoupledWeakSolutionPlane 1 ta tb v D Kslot
-            (planeMetricSourceCoefficient Kslot D G A) (fun _ => 0)
-            (fun i t => -(F i t - planeCouplingFluxRow _ht rstar _hrstar Kslot D
-              (planeMetricSourceCoefficient Kslot D G A) _hfullA _hfullC w i t +
-              planeCouplingFluxRow _ht rstar _hrstar Kslot D
-                (planeDiagonalGradientCoefficient Kslot D (fun _ t _ => M t - 1)) _hdiagA _hdiagC w
-                  i t))
-            (fun _ _ => 0) (fun i t => uH i t - u i t) (fun i t => wH i t - w i t) ∧
-          (∀ i, PlaneTimeAllMomentRepresents (Kslot i) ϖ rstar 0
-            (volume.restrict (Set.Icc ta tb)) (Q i) (F i)) ∧
-          (∀ i, PlaneTimeAllMomentRepresents (Kslot i + 1) ϖ rstar 0
-            (volume.restrict (Set.Icc ta tb)) (Wret i) (w i)) ∧
-          ∀ tp, tp ∈ Set.Icc ta tb →
-          (∑ i, ENNReal.ofReal ((π i)⁻¹) *
-            weightedFactorialNormSq n ϖ 0 rstar (Kslot i) (uH i tp - u i tp)) ≤
-          ENNReal.ofReal ((planeSourceRankScale.{u, v} n Kmax Cjet Cw D (Cprep * θsrc)) ^ (2 * H)) *
-            (256 * ENNReal.ofReal (planeScalarSquaredConstant.{u, v} n Kmax Cjet Cw) *
-              (coupledRetainedResidualPrice (C * (1 + θcap ^ 2)) cm cs ct J H *
-              (ζ ^ (2 * (Ks + 1)) + η ^ (2 * (J + 1))) * G0)) := by
+        ActualTaylorRetainedEndpointEstimate n D H N Ks Kmax J Cjet Cw Cprep Cgraph θsrc CR
+          Cterminal g L ζslow π Kslot ta tb _ht rstar ϖ _hrstar v G A M R Lmetric Ledge Z uH wH
+          _hdiagA _hfullA _hdiagC _hfullC
+          (ENNReal.ofReal (frozenWindowHomogeneousGradientConstant.{u, v} N Kmax Cw) *
+            ∑ i, ENNReal.ofReal ((π i)⁻¹) *
+              weightedFactorialNormSq N ϖ 0 rstar (Kslot i) (V₀ i)) := by
   obtain ⟨CT, CR, Cterminal, hCT, hCR, hCterminal, hendpoint⟩ :=
     planeRetained_actualTaylor_constructed_error_endpoint_price Ks Kmax Cjet hCjet
   refine ⟨CT, CR, Cterminal, hCT, hCR, hCterminal, ?_⟩
@@ -1118,7 +1099,6 @@ theorem planeRetained_actualTaylor_initial_data_endpoint_price
     Rs diag Rmetric hMcenter hSourceRaw hDiagComponent hPositive hMetricRemainder WM L ζslow hL
       hζslow hζslow1 hϖ hscale hδslow hreserve
     hMm hGm hGhigh hGlowjet hGhighjet hrem hgain hN
-  dsimp only at hbound ⊢
   refine ⟨Fout, uout, wout, hsol, hF, hW, ?_⟩
   intro tp htp
   exact (hbound tp htp).trans (mul_le_mul_of_nonneg_left

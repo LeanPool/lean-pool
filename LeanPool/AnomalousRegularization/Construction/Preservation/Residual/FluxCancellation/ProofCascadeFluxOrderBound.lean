@@ -58,7 +58,7 @@ def HLZeroLiftStatement : Prop :=
     {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (P : ProvParams) (Mn : SuccMenu) (G : GenStage D hr Dm b j₀),
     StageSuccessor.Input P Mn G → Mn.N + Dm + 2 ≤ Mn.sX → Mn.N + Dm + 2 ≤ Mn.sZ →
-    ∀ (ρ : ℝ) (depth : ℕ) (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
+    ∀ (ρ : ℝ) (depth : ℕ) (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
       (k : ℤ) (hk : Odd k),
     HLHilbertLift Mn G ρ depth k hk CcT → (HLWindow D G k).Nonempty →
     ∀ (v₀ : CompIn G.comps) (ℓ₀ : hr v₀.val.root →L[ℝ] ℝ) (e₀ : hr v₀.val.root), ℓ₀ e₀ = 1 →
@@ -73,7 +73,7 @@ def HLLowOrderStatement : Prop :=
     (P : ProvParams) (Mn : SuccMenu) (G : GenStage D hr Dm b j₀),
     StageSuccessor.Input P Mn G → ActualFluxJointSmooth G →
     Mn.N + Dm + 2 ≤ Mn.sX → Mn.N + Dm + 2 ≤ Mn.sZ →
-    ∀ (ρ : ℝ) (depth : ℕ) (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
+    ∀ (ρ : ℝ) (depth : ℕ) (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
       (k : ℤ) (hk : Odd k) (hadm : IsAdmissibleChain D b j₀ G.level k (nativeChain G.level k)),
     HLHilbertLift Mn G ρ depth k hk CcT → (HLWindow D G k).Nonempty →
     ∀ (g : ℕ), g + 1 ≤ depth →
@@ -119,7 +119,7 @@ theorem hl_decomposed_or_trivial [∀ r, CompleteSpace (hr r)] (hZ : HLZeroLiftS
     (hL : HLLowOrderStatement) {P : ProvParams} {Mn : SuccMenu} {G : GenStage D hr Dm b j₀}
     (hin : StageSuccessor.Input P Mn G) (hE : ActualFluxJointSmooth G)
     (hsX : Mn.N + Dm + 2 ≤ Mn.sX) (hsZ : Mn.N + Dm + 2 ≤ Mn.sZ) (ρ : ℝ) {depth : ℕ}
-    {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)} {k : ℤ} (hk : Odd k)
+    {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)} {k : ℤ} (hk : Odd k)
     (hadm : IsAdmissibleChain D b j₀ G.level k (nativeChain G.level k))
     (hlift : HLHilbertLift Mn G ρ depth k hk CcT)
     (hne : (HLWindow D G k).Nonempty) {g : ℕ} (hd : g + 1 ≤ depth)
@@ -134,7 +134,7 @@ theorem hl_decomposed_or_trivial [∀ r, CompleteSpace (hr r)] (hZ : HLZeroLiftS
         (D.slotStart G.level k / D.cellScaleSq G.level)
         ((((k : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level)
         (g + 1) (CcT k) (hlLifts C0 Cπ)) ∨
-      ∀ (v : CompIn G.comps) (x : hr v.1.root), x = 0 := by
+      ∀ (v : CompIn G.comps) (x : hr v.val.root), x = 0 := by
   by_cases h : ∃ (v₀ : CompIn G.comps) (x : hr v₀.1.root), x ≠ 0
   · left
     obtain ⟨v₀, x, hx⟩ := h
@@ -158,13 +158,13 @@ theorem hl_pointwise_core [∀ r, CompleteSpace (hr r)] (hZ : HLZeroLiftStatemen
     (hL : HLLowOrderStatement) {P : ProvParams} {Mn : SuccMenu} {G : GenStage D hr Dm b j₀}
     (hin : StageSuccessor.Input P Mn G) (hE : ActualFluxJointSmooth G)
     (hsX : Mn.N + Dm + 2 ≤ Mn.sX) (hsZ : Mn.N + Dm + 2 ≤ Mn.sZ) (ρ : ℝ) {depth : ℕ}
-    {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)} {k : ℤ} (hk : Odd k)
+    {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)} {k : ℤ} (hk : Odd k)
     (hadm : IsAdmissibleChain D b j₀ G.level k (nativeChain G.level k))
     (hlift : HLHilbertLift Mn G ρ depth k hk CcT) {g : ℕ} (hd : g + 1 ≤ depth)
     (Cπ : ∀ h' : ℕ, StagePath G h' → ℕ → ℕ → LiftCoeff (Fin (h' + 1)) (fun _ => ℝ))
     (hπ : HLPathLifts Mn G ρ k hk hadm g Cπ) {τ : ℝ} (hτ : τ ∈ HLWindow D G k)
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (ha : ∀ s, ContDiff ℝ (⊤ : ℕ∞) (a s))
-    (n : ℕ) (X : Vec 2) (j : Fin 2) (v : CompIn G.comps) (ℓ : hr v.1.root →L[ℝ] ℝ) (z : Vec 2) :
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (ha : ∀ s, ContDiff ℝ (⊤ : ℕ∞) (a s))
+    (n : ℕ) (X : Vec 2) (j : Fin 2) (v : CompIn G.comps) (ℓ : hr v.val.root →L[ℝ] ℝ) (z : Vec 2) :
     ℓ (liftFluxX (familyLiftData D G.level k (nativeChain G.level k) ρ
         (G.fam.fiber ⟨k, hk⟩ (G.actual ⟨k, hk⟩))) (CcT k) a (g + 1) n τ X z j v) =
       ∑ᶠ π : StagePath G (g + 1), if π.tgt = v.1 ∧ π.src ∈ G.comps then
@@ -190,12 +190,12 @@ theorem hl_pathContinuous_core [∀ r, CompleteSpace (hr r)] (hZ : HLZeroLiftSta
     (hL : HLLowOrderStatement) {P : ProvParams} {Mn : SuccMenu} {G : GenStage D hr Dm b j₀}
     (hin : StageSuccessor.Input P Mn G) (hE : ActualFluxJointSmooth G)
     (hsX : Mn.N + Dm + 2 ≤ Mn.sX) (hsZ : Mn.N + Dm + 2 ≤ Mn.sZ) (ρ : ℝ) {depth : ℕ}
-    {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)} {k : ℤ} (hk : Odd k)
+    {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)} {k : ℤ} (hk : Odd k)
     (hadm : IsAdmissibleChain D b j₀ G.level k (nativeChain G.level k))
     (hlift : HLHilbertLift Mn G ρ depth k hk CcT) {g : ℕ} (hd : g + 1 ≤ depth)
     (Cπ : ∀ h' : ℕ, StagePath G h' → ℕ → ℕ → LiftCoeff (Fin (h' + 1)) (fun _ => ℝ))
     (hπ : HLPathLifts Mn G ρ k hk hadm g Cπ) {τ : ℝ} (hτ : τ ∈ HLWindow D G k)
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (ha : ∀ s, ContDiff ℝ (⊤ : ℕ∞) (a s))
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (ha : ∀ s, ContDiff ℝ (⊤ : ℕ∞) (a s))
     (n : ℕ) (X : Vec 2) (j : Fin 2) (r : ℕ) (ℓ : hr r →L[ℝ] ℝ) (π : StagePath G (g + 1)) :
     Continuous fun z => liftFluxX (familyLiftData D G.level k (nativeChain G.level k) ρ
       (pathEdges G π ⟨k, hk⟩ ⟨nativeChain G.level k, hadm⟩)) (Cπ (g + 1) π) (hlIn G π ℓ a)
@@ -215,11 +215,11 @@ open scoped Classical in
 as its only hypotheses. -/
 theorem hl_cellMean_core
     [∀ r, CompleteSpace (hr r)] {G : GenStage D hr Dm b j₀} (ρ : ℝ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)) (k : ℤ) (hk : Odd k)
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)) (k : ℤ) (hk : Odd k)
     (hadm : IsAdmissibleChain D b j₀ G.level k (nativeChain G.level k)) (g : ℕ)
     (Cπ : ∀ h' : ℕ, StagePath G h' → ℕ → ℕ → LiftCoeff (Fin (h' + 1)) (fun _ => ℝ)) (τ : ℝ)
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (n : ℕ) (X : Vec 2) (j : Fin 2)
-    (v : CompIn G.comps) (ℓ : hr v.1.root →L[ℝ] ℝ)
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (n : ℕ) (X : Vec 2) (j : Fin 2)
+    (v : CompIn G.comps) (ℓ : hr v.val.root →L[ℝ] ℝ)
     (hpt : ∀ (v' : CompIn G.comps) (ℓ' : hr v'.val.root →L[ℝ] ℝ) (z : Vec 2),
       ℓ' (liftFluxX (familyLiftData D G.level k (nativeChain G.level k) ρ
           (G.fam.fiber ⟨k, hk⟩ (G.actual ⟨k, hk⟩))) (CcT k) a (g + 1) n τ X z j v') =

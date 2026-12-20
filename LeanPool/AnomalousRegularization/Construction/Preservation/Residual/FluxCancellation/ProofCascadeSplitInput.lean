@@ -178,7 +178,7 @@ def HLHilbertLift {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)]
     [∀ r, InnerProductSpace ℝ (hr r)] {D : OCData} {Dm : ℕ} {b :
       ℝ} {j₀ : ℕ}
     (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (ρ : ℝ) (depth : ℕ) (k : ℤ) (hk : Odd k)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)) : Prop :=
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)) : Prop :=
   IsLiftSequence (familyLiftData D G.level k (nativeChain G.level k) ρ
       (G.fam.fiber ⟨k, hk⟩ (G.actual ⟨k, hk⟩)))
     Mn.sX Mn.sZ (D.slotStart G.level k / D.cellScaleSq G.level)
@@ -407,7 +407,7 @@ def fsPiecePhys (Mn : SuccMenu) (G G' : GenStage D hr Dm b j₀)
 periodic, on the
 window. -/
 def FSField (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (K : ℕ) (ta tb : ℝ)
-    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) : Prop :=
+    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) : Prop :=
   Mn.N + Dm + 4 * Mn.p ≤ K ∧ ∀ v, ∀ t ∈ Set.Icc ta tb,
     ContDiff ℝ (K : ℕ) (fun x => g t x v) ∧ IsZ2Periodic (fun x => g t x v)
 
@@ -423,9 +423,9 @@ def FirstSourceReadoutStatement : Prop :=
     [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)]
     [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (P : ProvParams) (Mn : SuccMenu) (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)),
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)),
     SplitInput P Mn G G' depth CcT →
-    ∀ (W : SplitWitness P Mn G G') (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    ∀ (W : SplitWitness P Mn G G') (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
       (v : CompIn G.comps) (t : ℝ) (x : Vec 2),
     diagReadout G G' G.level (D.eps (G.level - 1)) Mn.η0 g v t x =
       ∑ᶠ p : OddSlot, G'.fam.weight p t • fsPiecePhys Mn G G' W.Cc0 g v p t x
@@ -447,10 +447,10 @@ def FirstSourcePieceStatement : Prop :=
     [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)]
     [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (P : ProvParams) (Mn : SuccMenu) (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)),
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)),
     SplitInput P Mn G G' depth CcT →
     ∀ (W : SplitWitness P Mn G G') (K : ℕ) (ta tb : ℝ)
-      (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root), FSField Mn G K ta tb g →
+      (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root), FSField Mn G K ta tb g →
     ∀ v : CompIn G.comps, ∀ t ∈ Set.Icc ta tb, ∀ x : Vec 2, ∀ p : OddSlot,
       G'.fam.weight p t ≠ 0 →
       fsPiecePhys Mn G G' W.Cc0 g v p t x =
@@ -516,7 +516,7 @@ theorem fs_isDiag_cases {G : GenStage D hr Dm b j₀} (m : ℕ) (s : SuccSource 
 
 /-- The first-source identity out of `v`: existence, weight, and uniqueness. -/
 theorem fs_diag_data {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D hr Dm b j₀} {depth : ℕ}
-    {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)}
+    {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)}
     (hin : SplitInput P Mn G G' depth CcT) (W : SplitWitness P Mn G G') (v : CompIn G.comps) :
     ∃ (v1 u1 : CompIn G'.comps) (γ0 : G'.fam.Γ v1 u1), u1.1 = v.1 ∧
       compParent G.level v1.1 = v.1 ∧
@@ -807,7 +807,7 @@ section Formulas
 
 variable {G : GenStage D hr Dm b j₀} {m : ℕ} {k : ℤ} {A : RealChain} {ρ : ℝ} {p : OddSlot}
   {c : StageCtx D b j₀ G.level p} {t₀ t₁ : ℝ} {h N sX sZ : ℕ}
-  {CcT : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)}
+  {CcT : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)}
   {Ccπ : ∀ h' : ℕ, StagePath G h' → ℕ → ℕ → LiftCoeff (Fin (h' + 1)) (fun _ => ℝ)}
 
 /-- The context of the explicit formulas of the stage for the coordinate `s` of the coarse field
@@ -1027,8 +1027,9 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ 
   CompleteSpace (hr r)] in
 /-- The field of a path in the menu is `P_p` of the field of the path. -/
 theorem right_field_covPolyP (Mn : SuccMenu) {G : GenStage D hr Dm b j₀}
-    (g : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (hg : ∀ v, ContDiff ℝ (⊤ : ℕ∞) (fun y => g y v))
-    (v : CompIn G.comps) (ℓ : hr v.1.root →L[ℝ] ℝ) (t : ℝ) {r : ℕ} (π : StagePath G r)
+    (g : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (hg : ∀ v, ContDiff ℝ (⊤ : ℕ∞)
+      (fun y => g y v))
+    (v : CompIn G.comps) (ℓ : hr v.val.root →L[ℝ] ℝ) (t : ℝ) {r : ℕ} (π : StagePath G r)
     (hπ : π.src ∈ G.comps) :
     (fun z => ℓ (rootPathMap hr π.src.root π.mapList v.1.root
       (menuCovPRep Mn D G.level Mn.p (fun _ => g) t z ⟨π.src, hπ⟩))) =
@@ -1045,11 +1046,11 @@ open scoped Classical in
 theorem rightU_eq (h1 : RightPulseReadStatement) (h3 : RightPathLinearStatement)
     (H5 : HilbertLiftPathSumStatement) (P : ProvParams) (Mn : SuccMenu)
     (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
     (hin : SplitInput P Mn G G' depth CcT) (W : SplitWitness P Mn G G')
-    (g : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (g : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (hg : ∀ v, ContDiff ℝ (⊤ : ℕ∞) (fun y => g y v))
-    (v : CompIn G.comps) (t : ℝ) (ℓ : hr v.1.root →L[ℝ] ℝ) (j : Fin 2) (y : Vec 2) :
+    (v : CompIn G.comps) (t : ℝ) (ℓ : hr v.val.root →L[ℝ] ℝ) (j : Fin 2) (y : Vec 2) :
     ℓ (menuMeanFluxE Mn G G.level Mn.N depth CcT (menuCovPRep Mn D G.level Mn.p (fun _ => g))
       t y v j) = rightU Mn W depth g v ℓ t j y := by
   unfold menuMeanFluxE menuGluedMeanFlux rightU rightPulses

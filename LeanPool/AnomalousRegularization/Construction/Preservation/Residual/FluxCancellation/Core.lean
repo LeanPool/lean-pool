@@ -766,9 +766,9 @@ def fluxPl : F.Flux :=
 /-- `N = Q_p G`, `G = menuGFlux`, as a `PiLp` field, at the menu `Mn` (anchor and slow length of
 the menu; the cascade has anchor `0` and factor `1`, the terminal passage `t_p` and `c_r`). -/
 def menuCovFlux (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N p depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (v : CompIn G.comps) (t : ℝ)
-    (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => hr v.1.root) :=
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (v : CompIn G.comps) (t : ℝ)
+    (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => hr v.val.root) :=
   toFluxL (covPolyQ (menuCovPrimitive D Mn m t) p
     (fun y => menuGFlux Mn G m N p depth CcT a v t y) x)
 
@@ -1053,7 +1053,7 @@ of the stream (hypotheses of `context_strain_physical`, used by the first source
 constrains the sign of `α`. -/
 structure SourceInput (minimumDegree : ℕ) (P : ProvParams) (Mn : SuccMenu)
     (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)) : Prop where
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)) : Prop where
   stage : StageSuccessor.Input P Mn G
   successor : IsActualSuccessor D P Mn G G'
   lift : ∀ (k : ℤ) (hk : Odd k),
@@ -1072,7 +1072,7 @@ structure SourceInput (minimumDegree : ℕ) (P : ProvParams) (Mn : SuccMenu)
     max (Mn.N + Dord) (2 * Mn.p) + Dm + 2 ≤ Mn.sX ∧
     max (Mn.N + Dord) (2 * Mn.p) + Dm + 2 ≤ Mn.sZ
   edge : ∃ k : InvConsts, G.IsContextCertified k ∧ G.IsSlotTransverse ∧
-    ∀ v : CompIn G.comps, 0 ≤ compReserve k v.1 ∧ compReserve k v.1 ≤ 2
+    ∀ v : CompIn G.comps, 0 ≤ compReserve k v.val ∧ compReserve k v.val ≤ 2
   stream : IsOCStreamSeq D.α D.q D.Λ D.ζ D.Φ
   history : ∃ Mtop : ℕ, StageHistoryInvariant G Mtop
   start : IsCarrierStart D.α D.q D.Λ b 1 1 j₀
@@ -1081,12 +1081,12 @@ structure SourceInput (minimumDegree : ℕ) (P : ProvParams) (Mn : SuccMenu)
 
 /-- The first-source identity uses the shared input at every incoming degree. -/
 abbrev FirstSourceInput (P : ProvParams) (Mn : SuccMenu) (G G' : GenStage D hr Dm b j₀)
-    (depth : ℕ) (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)) : Prop :=
+    (depth : ℕ) (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)) : Prop :=
   SourceInput 0 P Mn G G' depth CcT
 
 /-- The full cancellation split requires degree at least two in the shared range certificate. -/
 abbrev SplitInput (P : ProvParams) (Mn : SuccMenu) (G G' : GenStage D hr Dm b j₀)
-    (depth : ℕ) (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)) : Prop :=
+    (depth : ℕ) (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)) : Prop :=
   SourceInput 2 P Mn G G' depth CcT
 
 /-- **The split on a classical field** (generic over the stage and the menu). For a field `g` on
@@ -1106,13 +1106,13 @@ def SuccessorSplitCoreStatement : Prop :=
     [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ) (Mn : SuccMenu)
     (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)),
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)),
     SplitInput P Mn G G' depth CcT →
     ∀ (K : ℕ), Mn.N + Dm + 4 * Mn.p ≤ K →
-    ∀ (ta tb : ℝ) (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root),
+    ∀ (ta tb : ℝ) (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root),
       (∀ v, ∀ t ∈ Set.Icc ta tb,
         ContDiff ℝ (K : ℕ) (fun x => g t x v) ∧ IsZ2Periodic (fun x => g t x v)) →
-    ∀ v : CompIn G.comps, ∀ t ∈ Set.Icc ta tb, ∀ φ : Vec 2 → hr v.1.root,
+    ∀ v : CompIn G.comps, ∀ t ∈ Set.Icc ta tb, ∀ φ : Vec 2 → hr v.val.root,
       ContDiff ℝ (⊤ : ℕ∞) φ → IsZ2Periodic φ →
       TestedFluxAgreement (volume.restrict AVenhance.unitCube) (Set.Ioc ta t)
         (rootReadout P seedK freshK φ₀ G G' .plain G.level (D.eps (G.level - 1)) Mn.η0 g v)

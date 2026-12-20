@@ -39,10 +39,10 @@ theorem seedEncoding_of_ingredients (hstruct : SeedStructuralRelabelStatement) :
   refine ⟨seed, weakRootWeight Gt.comps (Gt.mass law),
     weakRootWeight Gt.comps (Gt.readoutWeight law), seedKc, ι, hseed, ?_, ?_, hexports⟩
   · exact weakRootWeight_pos _ _ (fun v =>
-      Construction.Preservation.Buffer.birth_compMass_pos hq hΛ law v.1)
+      Construction.Preservation.Buffer.birth_compMass_pos hq hΛ law v.val)
   · apply weakRootWeight_pos
     intro v
-    apply mul_pos (law.rootReadout_pos v.1.root)
+    apply mul_pos (law.rootReadout_pos v.val.root)
     apply List.prod_pos
     intro x hx
     obtain ⟨e, _, rfl⟩ := List.mem_map.mp hx

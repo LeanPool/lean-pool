@@ -870,16 +870,16 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ 
 slotwise transverse. -/
 theorem isSlotTransverse_of_exprFor (G : GenStage D hr Dm b j₀)
     (h : ∀ v u (γ : G.fam.Γ v u) (d : ℕ) (I : DerivativeWord2 (d - 1)) (c : Fin 2),
-      ∃ e : (p : OddSlot) → Gen .ctx G.level p.1, G.IsExprFor v u γ d I c e)
-    (hT : ∀ (p : OddSlot) (e : Gen .ctx G.level p.1) (f : GenSort.Sem .ctx),
+      ∃ e : (p : OddSlot) → Gen .ctx G.level p.val, G.IsExprFor v u γ d I c e)
+    (hT : ∀ (p : OddSlot) (e : Gen .ctx G.level p.val) (f : GenSort.Sem .ctx),
       Gen.IsScheduled D e → Gen.FromSeed G.exports e → Gen.Denotes D b j₀ e f →
-        IsSlotTransverseCtx D b j₀ G.level p.1 f) :
+        IsSlotTransverseCtx D b j₀ G.level p.val f) :
     G.IsSlotTransverse := by
   intro p ctx v u γ d I t ht X z s
   funext c
   obtain ⟨e, he⟩ := h v u γ d I c
   obtain ⟨hs, hf, f, hd, hv⟩ := he p
-  rw [hv ctx t ht X (z + s • basisVec (slotParallel p.1)), hv ctx t ht X z]
+  rw [hv ctx t ht X (z + s • basisVec (slotParallel p.val)), hv ctx t ht X z]
   split_ifs with hA
   · exact hT p (e p) f hs hf hd t ht _ hA z s
   · rfl
@@ -898,7 +898,7 @@ theorem successor_slotTransverse_of_exports (hΛ : 1 ≤ D.Λ) (hζ : IsFastProf
       ∀ f : GenSort.Sem .ctx, Gen.Denotes D b j₀ e f → IsSlotParInvCtx D b j₀ i p f)
     (hSucc : IsActualSuccessor D P Mn G G')
     (h : ∀ v u (γ : G'.fam.Γ v u) (d : ℕ) (I : DerivativeWord2 (d - 1)) (c : Fin 2),
-      ∃ e : (p : OddSlot) → Gen .ctx G'.level p.1, G'.IsExprFor v u γ d I c e) :
+      ∃ e : (p : OddSlot) → Gen .ctx G'.level p.val, G'.IsExprFor v u γ d I c e) :
     G'.IsSlotTransverse := by
   obtain ⟨-, -, -, -, -, hexpIff, -⟩ := hSucc
   have hexp : ∀ {i p} (e : Gen .ctx i p), G'.exports e → ∀ f, Gen.Denotes D b j₀ e f →
@@ -919,7 +919,7 @@ theorem successorGeneration_slotTransverse (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfi
       ∀ f : GenSort.Sem .ctx, Gen.Denotes D b j₀ e f → IsSlotParInvCtx D b j₀ i p f)
     (hcas : IsCascadeStage D P Mn seed G) (hSucc : IsActualSuccessor D P Mn G G')
     (h : ∀ v u (γ : G'.fam.Γ v u) (d : ℕ) (I : DerivativeWord2 (d - 1)) (c : Fin 2),
-      ∃ e : (p : OddSlot) → Gen .ctx G'.level p.1, G'.IsExprFor v u γ d I c e) :
+      ∃ e : (p : OddSlot) → Gen .ctx G'.level p.val, G'.IsExprFor v u γ d I c e) :
     G'.IsSlotTransverse :=
   successor_slotTransverse_of_exports hΛ hζ hb hstart
     (fun i p e he f hd => hseed i p e ((exports_iff_of_cascade hcas i p e).mp he) f hd) hSucc h
@@ -985,36 +985,36 @@ theorem isExprFor_of_transfer (hζ : IsFastProfile D.ζ) (hΛ : 1 ≤ D.Λ) (hb 
     (c : Fin 2) (lam : ℝ) (Dγ : ℕ) (fop : FamFluxOp)
     (hflux : 2 ≤ d → ∀ (p : OddSlot) (ctx : StageCtx D b j₀ G'.level p) (t : ℝ) (X z : Vec 2),
       G'.fam.flux p ctx v' u' γ' d I t X z =
-        if IsAdmissibleChain D b j₀ G'.level p.1 (ctx.val.recenter D (D.eps (G'.level - 1) • X))
-        then transferAt D (G'.level + 1) p.1 lam Dγ fop t
+        if IsAdmissibleChain D b j₀ G'.level p.val (ctx.val.recenter D (D.eps (G'.level - 1) • X))
+        then transferAt D (G'.level + 1) p.val lam Dγ fop t
           (ctx.val.recenter D (D.eps (G'.level - 1) • X)) z d I
         else 0)
     (hfine : ∀ k : ℤ, Odd k → ∀ d₁ : ℕ, 1 ≤ d₁ → ∀ (I₁ : DerivativeWord2 (d₁ - 1)) (i₀ : Fin 2),
       SlotFamRep D b j₀ 𝒮 (G'.level + 1) k (fun t A => fluxCoeff (fop k t A) d₁ I₁ 0 i₀)) :
-    ∃ e : (p : OddSlot) → Gen .ctx G'.level p.1, G'.IsExprFor v' u' γ' d I c e := by
+    ∃ e : (p : OddSlot) → Gen .ctx G'.level p.val, G'.IsExprFor v' u' γ' d I c e := by
   classical
   by_cases hd : 2 ≤ d
   swap
   · -- the zero coefficient
-    refine ⟨fun p => Gen.time (s := .ctx) (i := G'.level) (p := p.1) (.const 0), fun p =>
+    refine ⟨fun p => Gen.time (s := .ctx) (i := G'.level) (p := p.val) (.const 0), fun p =>
       ⟨.timeConst 0, .time _, GenSort.ofTime .ctx (TimeLetter.eval D (.const 0)), .time _,
         fun ctx t _ X z => ?_⟩⟩
     have hz := G'.fam.flux_zero p ctx v' u' γ' d I (fun h => hd h.1)
     rw [hz]
     split_ifs <;> simp [GenSort.ofTime, TimeLetter.eval]
   have hτ : ∀ k, 0 < ocTau D.α D.q D.Λ k := fun _ => Construction.Stream.ocTau_pos hΛ
-  have key : ∀ p : OddSlot, ∃ e : Gen .ctx G'.level p.1, CtxRep D b j₀ 𝒮
-      (fun t ch _ => IsAdmissibleChain D b j₀ G'.level p.1 ch ∧
-        t ∈ ocPulseWindow D.α D.q D.Λ G'.level p.1)
-      (fun t ch z => transferAt D (G'.level + 1) p.1 lam Dγ fop t ch z d I c) e := by
+  have key : ∀ p : OddSlot, ∃ e : Gen .ctx G'.level p.val, CtxRep D b j₀ 𝒮
+      (fun t ch _ => IsAdmissibleChain D b j₀ G'.level p.val ch ∧
+        t ∈ ocPulseWindow D.α D.q D.Λ G'.level p.val)
+      (fun t ch z => transferAt D (G'.level + 1) p.val lam Dγ fop t ch z d I c) e := by
     intro p
-    refine transferAt_ctxRep hζ G'.level p.1 _ lam Dγ fop d I c
-      (scheduledSlots_finite D G'.level p.1 (hτ _)) ?_
+    refine transferAt_ctxRep hζ G'.level p.val _ lam Dγ fop d I c
+      (scheduledSlots_finite D G'.level p.val (hτ _)) ?_
     intro k hk hsch d₁ hd₁ I₁ i₀
     obtain ⟨c₁, hs, hf, fc, hden, hv⟩ := hfine k hk d₁
       (by simp only [Finset.mem_Icc] at hd₁; omega) I₁ i₀
     refine ⟨c₁, hs, hf, fc, hden, fun t ch z hP hcut => ?_⟩
-    exact hv _ (appendChild_admissible D hΛ hζ hb hstart G'.level p.1 ch hP.1 k hk hsch t hcut z)
+    exact hv _ (appendChild_admissible D hΛ hζ hb hstart G'.level p.val ch hP.1 k hk hsch t hcut z)
       t (mem_ocPulseWindow_of_ocCutoff_ne_zero (hτ _) hcut)
   choose e he using key
   refine ⟨e, fun p => ?_⟩
@@ -1049,9 +1049,9 @@ theorem contDiffOn_liftedPathEdge (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ)
     (hA : IsAdmissibleChain D b j₀ G.level k A) {τ : ℝ}
     (hτ : τ ∈ Icc (D.slotStart G.level k / D.cellScaleSq G.level)
       ((((k : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level))
-    (v u : Fin (h + 1)) (d : Finset.Icc 2 Dm) (γ : Constituent d.1 ℝ ℝ)
+    (v u : Fin (h + 1)) (d : Finset.Icc 2 Dm) (γ : Constituent d.val ℝ ℝ)
     (hγ : γ ∈ (familyLiftData D G.level k A ρ (pathEdges G π ⟨k, hk⟩ ⟨A, hA⟩)).edge v u d)
-    (α : DerivativeWord2 (d.1 - 1)) (c : Fin 2) (R : ℕ) :
+    (α : DerivativeWord2 (d.val - 1)) (c : Fin 2) (R : ℕ) :
     ContDiffOn ℝ (R : WithTop ℕ∞) (fun p : Vec 2 × Vec 2 => γ.coeff α τ p.1 p.2 c)
       (ladderOmega D b j₀ G.level k A ρ ×ˢ univ) := by
   have hc := EntryWeakProofs.weakData_cellScaleSq_pos D hΛ hζ hκ G.level
@@ -1064,11 +1064,12 @@ theorem contDiffOn_liftedPathEdge (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ)
   · simp only [List.mem_singleton] at hγ₀
     subst hγ₀
     obtain ⟨θ, -, -, hcert'⟩ := hcert _ _ (π.step ⟨u, hvu.2⟩).2.2
-    obtain ⟨f, F, hfF, -⟩ := hcert' d.1 α c
+    obtain ⟨f, F, hfF, -⟩ := hcert' d.val α c
     obtain ⟨-, hhol, hval⟩ := hfF ⟨k, hk⟩
     have htop : ((R : ℕ) : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞) := by exact_mod_cast le_top
     refine ((contDiffOn_holExtension_recenter hΛ hb hhol A ρ ht).of_le htop).congr fun p hp => ?_
-    change G.fam.flux ⟨k, hk⟩ ⟨A, hA⟩ _ _ (π.step ⟨u, hvu.2⟩).2.2 d.1 α (D.cellScaleSq G.level * τ)
+    change G.fam.flux ⟨k, hk⟩ ⟨A, hA⟩ _ _ (π.step ⟨u, hvu.2⟩).2.2 d.val α
+      (D.cellScaleSq G.level * τ)
       ((ρ / D.eps (G.level - 1)) • p.1) p.2 c = f ⟨k, hk⟩ _ (A.recenter D (ρ • p.1)) p.2
     have hadm : IsAdmissibleChain D b j₀ G.level k (A.recenter D (ρ • p.1)) := hp.1
     rw [hval ⟨A, hA⟩ _ ht, smul_smul, mul_div_cancel₀ _ hε]

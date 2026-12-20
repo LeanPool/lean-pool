@@ -835,11 +835,11 @@ theorem setting_ambient_first_cross_test_measurable
   have hm := cellB1_parameter_measurable Q.η (fun t : ℝ => (Set.projIcc a b P.window t : ℝ)) Q.G Q.v
     (fun t => liftApply n c (fun _ Y => Real.exp ((lam • A) Y) • Pi.single u ξ)
       (Set.projIcc a b P.window t)) (data.raw_test_measurable A u ξ)
-    (fun t => (data.raw_test_box A u ξ _ ((Set.projIcc a b P.window t).2)).mono hp hq)
+    (fun t => (data.raw_test_box A u ξ _ ((Set.projIcc a b P.window t).property)).mono hp hq)
     (fun Y i j => (P.G_meas Y i j).comp hproj)
     (by
       intro t i j
-      exact (P.G_smooth _ (Set.projIcc a b P.window t).2 i j).of_le
+      exact (P.G_smooth _ (Set.projIcc a b P.window t).property i j).of_le
         (by exact_mod_cast hqs))
     (fun y k => ((continuous_apply k).measurable.comp (P.v_meas y)).comp
       hproj) X z
@@ -861,11 +861,12 @@ theorem setting_ambient_second_cross_test_measurable
   have hm := cellB2_parameter_measurable Q.η (fun t : ℝ => (Set.projIcc a b P.window t : ℝ)) Q.G
     (fun t => liftApply n c (fun _ Y => Real.exp ((lam • A) Y) • Pi.single u ξ)
       (Set.projIcc a b P.window t)) (data.raw_test_measurable A u ξ)
-    (fun t => (data.raw_test_box A u ξ _ ((Set.projIcc a b P.window t).2)).mono hp (Nat.zero_le q))
+    (fun t => (data.raw_test_box A u ξ _ ((Set.projIcc a b P.window t).property)).mono hp
+      (Nat.zero_le q))
     (fun Y i j => (P.G_meas Y i j).comp hproj)
     (by
       intro t i j
-      exact (P.G_smooth _ (Set.projIcc a b P.window t).2 i j).of_le
+      exact (P.G_smooth _ (Set.projIcc a b P.window t).property i j).of_le
         (by exact_mod_cast hqs)) X z
   exact l.continuous.measurable.comp
     (((continuous_apply v).measurable.comp hm).const_smul _)

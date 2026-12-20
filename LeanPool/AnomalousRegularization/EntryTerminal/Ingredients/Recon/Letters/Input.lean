@@ -101,8 +101,8 @@ structure ReconMeanLetters
     PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)
   /-- The Eulerian edge mean coefficients indexed by depth, components and derivative order. -/
   CE : ℕ → ∀ (v u : CompIn c.Gw.comps) (d : Finset.Icc 2 (A.NT + A.Dt)), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.1.root)) →L[ℝ]
-      (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root))
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.val.root)) →L[ℝ]
+      (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root))
   /-- The matrix of edge contribution bounds in the mean system. -/
   Aedge : Matrix (CompIn c.Gw.comps) (CompIn c.Gw.comps) ℝ
   /-- The common normalized constant of the mean coefficients. -/
@@ -315,10 +315,10 @@ structure ReconMeanBudget
     PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)
   /-- The Eulerian edge mean coefficients indexed by depth, components and derivative order. -/
   CE : ℕ → ∀ (v u : CompIn c.Gw.comps) (d : Finset.Icc 2 (A.NT + A.Dt)), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.1.root)) →L[ℝ]
-      (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root))
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ScalarH u.val.root)) →L[ℝ]
+      (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root))
   /-- The cell mean lift coefficients indexed by pulse, depth and degree. -/
-  Lb : ℤ → ℕ → ℕ → MeanCoeff (CompIn c.Gw.comps) (fun v => ScalarH v.1.root)
+  Lb : ℤ → ℕ → ℕ → MeanCoeff (CompIn c.Gw.comps) (fun v => ScalarH v.val.root)
   /-- The price for the chart transfer of the mean lift. -/
   transferCost : ℝ
   /-- The physical masked edge majorant of the mean coefficients. -/
@@ -515,7 +515,7 @@ abbrev reconAD (Lsc : ℤ → (n d : ℕ) → DerivativeWord2 (d - 1) → Fin 2 
     (rSeqStart c) (rSeqEnd c) Lsc (ocRefFlux c.D.α c.D.q c.D.Λ c.D.ζ M (c.D.κ M))
 
 /-- The explicit positive-grade letter of the reconstruction window. -/
-abbrev reconCE (Lb : ℤ → ℕ → ℕ → MeanCoeff (CompIn c.Gw.comps) (fun v => ScalarH v.1.root)) :=
+abbrev reconCE (Lb : ℤ → ℕ → ℕ → MeanCoeff (CompIn c.Gw.comps) (fun v => ScalarH v.val.root)) :=
   ceLetter (ocObsPulses c.D.α c.D.q c.D.Λ M c.tp (c.tp + rTobs c))
     (fun k => c.Gw.actualFamily.weight (oddSlotOf k))
     (ocEll c.D.q c.D.Λ M (c.D.κ M) ^ 2) (rRho c)
@@ -534,7 +534,7 @@ structure ReconPulseModel (kc : ℕ) (p : ReconPulseInput c kc) where
   /-- The transfer constant in the actual mean representation. -/
   C₁ : ℝ
   /-- The pulse mean coefficients indexed by depth and degree. -/
-  Lb : ℤ → ℕ → ℕ → MeanCoeff (CompIn c.Gw.comps) (fun v => ScalarH v.1.root)
+  Lb : ℤ → ℕ → ℕ → MeanCoeff (CompIn c.Gw.comps) (fun v => ScalarH v.val.root)
   /-- The scalar reading of the diagonal cell means indexed by derivative words. -/
   Lsc : ℤ → (n d : ℕ) → DerivativeWord2 (d - 1) → Fin 2 → ℝ → Vec 2 → ℝ
   pulse : ∀ k ∈ ocObsPulses c.D.α c.D.q c.D.Λ M c.tp (c.tp + rTobs c),
@@ -598,7 +598,7 @@ theorem reconPulseModel_of_input
     omega
   obtain ⟨C₂, hC₂, hletters⟩ := exists_pulseLetters A.NT p.K p.L p.L A.Dt A.dW p.CG p.Cw p.Cj
   choose! Lb hLb using fun k (hk : k ∈ ocObsPulses c.D.α c.D.q c.D.Λ M c.tp (c.tp + rTobs c)) =>
-    hletters (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.1.root)
+    hletters (ι := CompIn c.Gw.comps) (h := fun v => ScalarH v.val.root)
       (rLiftData c k) (c.Gw.mass c.lawW) (rSeqStart c k) (rSeqEnd c k)
       (ocEpsilon c.D.q c.D.Λ M) (c.D.κ M) (c.D.κ (M - 1)) (rRho c)
       (ocEpsilon c.D.q c.D.Λ (M - 1)) (ocEll c.D.q c.D.Λ M (c.D.κ M))
@@ -618,7 +618,7 @@ theorem reconPulseModel_of_input
   have hreg : (((rNc A kc : ℕ) : ℕ∞) : WithTop ℕ∞) ≤ (((p.K + 1 : ℕ) : ℕ∞) : WithTop ℕ∞) := by
     exact_mod_cast p.order
   obtain ⟨Lsc, -, hscC, hread, hAM⟩ := hmeans (ι := CompIn c.Gw.comps)
-    (h := fun v => ScalarH v.1.root)
+    (h := fun v => ScalarH v.val.root)
     (ocObsPulses c.D.α c.D.q c.D.Λ M c.tp (c.tp + rTobs c))
     (fun k => c.Gw.actualFamily.weight (oddSlotOf k)) c.tp (c.tp + rTobs c)
     (ocEll c.D.q c.D.Λ M (c.D.κ M) ^ 2) (rRho c)
@@ -878,7 +878,7 @@ theorem recon_diagonal_mean_budget (kc : ℕ) (p : ReconPulseInput c kc)
         (hi.trans p.order) s hs Y
       simp only [pow_zero, Matrix.one_apply_eq, mul_one, Nat.sub_self, zero_add] at hb
       have hraw := CycleComparison.Diagonal.norm_iteratedFDeriv_smul_add_const_le i
-        (fun Y' => m.Lb k 0 2 2 α s Y' l v v) (ContinuousLinearMap.id ℝ (ScalarH v.1.root)) B 0
+        (fun Y' => m.Lb k 0 2 2 α s Y' l v v) (ContinuousLinearMap.id ℝ (ScalarH v.val.root)) B 0
         (ocRefFlux c.D.α c.D.q c.D.Λ c.D.ζ M (c.D.κ M)
           (ocEll c.D.q c.D.Λ M (c.D.κ M) ^ 2 * s) l (α 0)) g.B_pos.le
         (((m.pulse k hk).smooth 0 (Nat.zero_le _) 2 le_rfl g.D_ge 2 α l v v s hs).of_le (hreg i

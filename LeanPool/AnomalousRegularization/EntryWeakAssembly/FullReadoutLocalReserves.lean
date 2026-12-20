@@ -170,12 +170,12 @@ theorem isRegSolution_reindex {G Gw : GenStage D ScalarH Dm b j₀}
     (hS : ∀ v u (γ : G.fam.Γ v u), Gw.sysS P' seedK' freshK' φ₀ hφ₀ (ι v) (ι u) (e v u γ) =
       G.sysS P seedK freshK φ₀ hφ₀ v u γ)
     {ν : ℝ} {bv : ℝ → Vec 2 → Vec 2} {k : ℕ} {t₀ t₁ : ℝ}
-    {f : ∀ v : CompIn G.comps, TorusHk k (ScalarH v.1.root)}
-    {U : ∀ v : CompIn G.comps, ℝ → TorusHk k (ScalarH v.1.root)}
-    {W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (ScalarH v.1.root)}
-    {Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (ScalarH u.1.root)}
+    {f : ∀ v : CompIn G.comps, TorusHk k (ScalarH v.val.root)}
+    {U : ∀ v : CompIn G.comps, ℝ → TorusHk k (ScalarH v.val.root)}
+    {W : ∀ v : CompIn G.comps, ℝ → TorusHk (k + 1) (ScalarH v.val.root)}
+    {Y : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (ScalarH u.val.root)}
     (h : G.IsRegSolution P seedK freshK φ₀ hφ₀ ν bv k t₀ t₁ f (fun _ _ => 0) (fun _ _ => 0) U W Y) :
-    ∃ Y' : ∀ v u (_ : Gw.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (ScalarH u.1.root),
+    ∃ Y' : ∀ v u (_ : Gw.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (ScalarH u.val.root),
       Gw.IsRegSolution P' seedK' freshK' φ₀ hφ₀ ν bv k t₀ t₁ (fun v => f (ι.symm v))
         (fun _ _ => 0) (fun _ _ => 0) (rerootFamily ι U) (rerootFamily ι W) Y' :=
   (isKernelWeakSolutionTorus_reindex (Γ₁ := G.fam.Γ) (Γ₂ := Gw.fam.Γ) ι e

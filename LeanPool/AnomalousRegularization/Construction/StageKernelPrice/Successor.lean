@@ -353,7 +353,7 @@ theorem successor_kernel_prices (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 
   have hkernel := kernel_schur_of_identity_prices (D.kap Gr.level) (rhoStar D kI.c₀ Gr.level)
     (fun v => Gr.mass law v / w v ^ 2) kk Dm (tA + 3 * ocTau α q Λ m) tf kI.cker
     (fun v u γ => (Gr.kernelOf P seedK freshK v u γ).width)
-    (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.1.root))
+    (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.val.root))
     (fun v u γ d => Gr.physCoeff v u γ d.val)
     (fun v u γ => ‖(Gr.fam.identity v u γ).map‖ * (Gr.fam.identity v u γ).record.size *
       constituentPrice (Gr.fam.identity v u γ).record) C S hν

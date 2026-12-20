@@ -93,7 +93,7 @@ theorem successor_bill (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 / 3)
       (Y : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk Naux (hr v.val.root))
       (Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (Naux + 1) (hr v.val.root))
       (Yk : ∀ v u (_ : (G'.retained m H J).fam.Γ v u), ℝ →
-        TorusHk (Naux + succSchedD D₀ N p (H + 1) - 1) (hr u.1.root)),
+        TorusHk (Naux + succSchedD D₀ N p (H + 1) - 1) (hr u.val.root)),
       IsRetainedTrace G (G'.retained m H J) m p tp (Preg f) Y0 →
       (G'.retained m H J).IsRegSolution (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
         seedK freshK φ₀ hφ₀ (D.κ (m - 1)) (streamVel (D.Φ (m - 1))) Naux tp tf Y0
@@ -195,7 +195,7 @@ theorem preservation_successor_of_route
           (Y : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk Naux (hr v.val.root))
           (Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (Naux + 1) (hr v.val.root))
           (Yk : ∀ v u (_ : (G'.retained m H J).fam.Γ v u), ℝ →
-            TorusHk (Naux + succSchedD D₀ N p (H + 1) - 1) (hr u.1.root)),
+            TorusHk (Naux + succSchedD D₀ N p (H + 1) - 1) (hr u.val.root)),
           IsRetainedTrace G (G'.retained m H J) m p tp (Preg f) Y0 →
           (G'.retained m H J).IsRegSolution (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
             seedK freshK φ₀ hφ₀ (D.κ (m - 1)) (streamVel (D.Φ (m - 1))) Naux tp tf Y0
@@ -286,7 +286,7 @@ theorem preservation_successor (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 /
           (Y : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk Naux (hr v.val.root))
           (Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (Naux + 1) (hr v.val.root))
           (Yk : ∀ v u (_ : (G'.retained m H J).fam.Γ v u), ℝ →
-            TorusHk (Naux + succSchedD D₀ N p (H + 1) - 1) (hr u.1.root)),
+            TorusHk (Naux + succSchedD D₀ N p (H + 1) - 1) (hr u.val.root)),
           IsRetainedTrace G (G'.retained m H J) m p tp (Preg f) Y0 →
           (G'.retained m H J).IsRegSolution (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
             seedK freshK φ₀ hφ₀ (D.κ (m - 1)) (streamVel (D.Φ (m - 1))) Naux tp tf Y0

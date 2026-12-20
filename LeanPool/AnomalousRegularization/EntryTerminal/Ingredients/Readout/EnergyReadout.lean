@@ -26,8 +26,8 @@ clamped in the extended nonnegative energy, and zero masses contribute zero. -/
 def TerminalReadoutEnergyStatement : Prop :=
   ∀ (S : Finset Comp) (K L : ℕ) (hLK : L ≤ K) (ρ B t₀ t₁ : ℝ)
     (π : CompIn S → ℝ)
-    (u : ∀ v : CompIn S, ℝ → TorusHk K (ScalarH v.1.root))
-    (w : ∀ v : CompIn S, ℝ → TorusHk (K + 1) (ScalarH v.1.root))
+    (u : ∀ v : CompIn S, ℝ → TorusHk K (ScalarH v.val.root))
+    (w : ∀ v : CompIn S, ℝ → TorusHk (K + 1) (ScalarH v.val.root))
     (t : ℝ), t ∈ Set.Icc t₀ t₁ →
     ENNReal.ofReal (weightedNorm ρ π (fun _ => 1)
       (fun v => truncateTorusHk hLK (u v t))) ≤ strongEnergy ρ B π t₀ t₁ u w

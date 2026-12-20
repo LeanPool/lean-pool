@@ -389,7 +389,7 @@ theorem nativeBudget_coeffTerm {F : Frame D hr Dm bw j₀} (hi : NativeInput F)
 
 /-- The finite sum over incoming edges and coefficient orders. -/
 theorem nativeBudget_sumTerms {F : Frame D hr Dm bw j₀} (hi : NativeInput F)
-    (v : CompIn F.G.comps) (g : ∀ u : CompIn F.G.comps, F.G.fam.Γ v u → ℝ → Vec 2 → hr u.1.root)
+    (v : CompIn F.G.comps) (g : ∀ u : CompIn F.G.comps, F.G.fam.Γ v u → ℝ → Vec 2 → hr u.val.root)
     (hg : ∀ u γ, ClassicalWindowBound F.tp F.tf Dm (g u γ)) :
     ClassicalWindowBound F.tp F.tf 1 (fun t x =>
       ∑ u : CompIn F.G.comps, ∑ γ : F.G.fam.Γ v u, ∑ d : Finset.Icc 2 Dm,

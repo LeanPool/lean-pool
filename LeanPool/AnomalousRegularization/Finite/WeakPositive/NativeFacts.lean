@@ -384,7 +384,7 @@ theorem weak_parent_setting_selector_at : WeakParentSettingAssemblyAtStatement :
   let ρ := C.D.eps (C.i - 1)
   refine ⟨fun slot => ?_⟩
   by_cases hzero : R.R = 0
-  · let emptyEdge : ConstituentEdges 2 (fun v : CompIn C.G.comps => ScalarH v.1.root) :=
+  · let emptyEdge : ConstituentEdges 2 (fun v : CompIn C.G.comps => ScalarH v.val.root) :=
       fun _ _ _ => []
     let Q := familyLiftData C.D C.i slot.1 (nativeChain C.i slot.1) ρ emptyEdge
     have hz (v u : CompIn C.G.comps) (d : Finset.Icc 2 2) : Q.edge v u d = [] := by
@@ -393,7 +393,7 @@ theorem weak_parent_setting_selector_at : WeakParentSettingAssemblyAtStatement :
         (weakPositiveNativeData C.i C.G slot).edge v u d = [] := by
       let weakParentZeroDepthIsEmpty : IsEmpty (C.G.fam.Γ v u) := hn.empty_zero hzero v u
       simp [weakPositiveNativeData, familyLiftData, liftEdges, ChartedFamily.fiber]
-    have hg := hmetric (CompIn C.G.comps) (fun v => ScalarH v.1.root) 2 C.D
+    have hg := hmetric (CompIn C.G.comps) (fun v => ScalarH v.val.root) 2 C.D
       C.hα C.hq C.hΛ C.hζ C.stream hgeom.band C.i (by have := C.hi; omega)
       slot.1 slot.2 ρ hρ.le emptyEdge
     let a := weakSlotLeft C.D C.i slot.1
@@ -480,7 +480,7 @@ theorem weak_parent_setting_selector_at : WeakParentSettingAssemblyAtStatement :
     have hzClip (v u : CompIn C.G.comps) (d : Finset.Icc 2 C.Dm)
         (hd : weakParentCap R < d.val) : windowEdges a b raw.edge v u d = [] := by
       simp only [windowEdges, hz v u d hd, List.map_nil]
-    have hg := hmetric (CompIn C.G.comps) (fun v => ScalarH v.1.root) C.Dm C.D
+    have hg := hmetric (CompIn C.G.comps) (fun v => ScalarH v.val.root) C.Dm C.D
       C.hα C.hq C.hΛ C.hζ C.stream hgeom.band C.i (by have := C.hi; omega)
       slot.1 slot.2 ρ hρ.le (C.G.fam.fiber slot (C.G.actual slot))
     have hw := native_lift_balanced_drift_sup_of_bound C.D C.i slot.1

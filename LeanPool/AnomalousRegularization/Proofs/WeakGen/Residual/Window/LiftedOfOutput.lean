@@ -47,7 +47,7 @@ variable {plan : WeakPassagePlan} {B : WeakCoefficientBase} {A : WeakCoefficient
 
 /-- The ambient lift data of the odd slot `k` of the stage `i`, restricted to the cap `D_w`. -/
 abbrev weakCapData (c : WeakPassageInstance plan R) (i : ℕ) (k : ℤ) (hk : Odd k) :
-    LiftOperatorData (CompIn (c.stage i).comps) (fun v => ScalarH v.1.root) (weakDw A) :=
+    LiftOperatorData (CompIn (c.stage i).comps) (fun v => ScalarH v.val.root) (weakDw A) :=
   Providers.WeakGen.restrictData (by exact c.order_ge)
     (familyLiftData c.D i k (nativeChain i k) (c.D.eps (i - 1))
       ((c.stage i).fam.fiber ⟨k, hk⟩ ((c.stage i).actual ⟨k, hk⟩)))
@@ -538,7 +538,7 @@ theorem weakLifted_value (c : WeakPassageInstance plan R) (r : WeakPassageRun c)
     (hw : ∀ (p : OddSlot) (s : ℝ),
       (c.stage i).fam.weight p s = ocCutoff c.D.α c.D.q c.D.Λ i p.val s)
     (û : ∀ v : CompIn (c.stage i).comps, ℝ →
-      TorusHk (weakWindowSlots c i k₀ v) (ScalarH v.1.root))
+      TorusHk (weakWindowSlots c i k₀ v) (ScalarH v.val.root))
     (hval : ∀ t ∈ Set.Icc (r.tq i) (r.a + A.T₀), ∀ v,
       (û v t).toFunction.jet (valueIndex2 (weakWindowSlots c i k₀ v))
         =ᵐ[volume.restrict AVenhance.unitCube]
@@ -574,18 +574,18 @@ theorem weakLifted_cost (c : WeakPassageInstance plan R) (r : WeakPassageRun c) 
     {rs L Xb : ℝ} (hL : 1 ≤ L) (hrad : plan.radius R * c.D.eps i ≤ L * rs) (hXb : 0 ≤ Xb)
     {Kmax : ℕ} (hKmax : ∀ v, weakWindowSlots c i k₀ v ≤ Kmax)
     (Rres : ∀ v : CompIn (c.stage i).comps, ℝ →
-      TorusHk (weakWindowSlots c i k₀ v) (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
+      TorusHk (weakWindowSlots c i k₀ v) (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
     (qres : ∀ v : CompIn (c.stage i).comps, ℝ →
-      TorusHk (weakWindowSlots c i k₀ v) (ScalarH v.1.root))
+      TorusHk (weakWindowSlots c i k₀ v) (ScalarH v.val.root))
     (hRm : ∀ v, MemLp (Rres v) 2 (volume.restrict (Set.Icc (r.tq i) (r.a + A.T₀))))
     (hqi : ∀ v, Integrable (qres v) (volume.restrict (Set.Icc (r.tq i) (r.a + A.T₀))))
     (hRb : (c.D.κ c.M)⁻¹ * ∫ s in Set.Icc (r.tq i) (r.a + A.T₀),
         massNormSq (E := fun v : CompIn (c.stage i).comps =>
-            PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root))
+            PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root))
           (K := weakWindowSlots c i k₀) rs (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1)
           (fun v => (Rres v s).val) ≤ Xb ^ 2)
     (hqb : ∫ s in Set.Icc (r.tq i) (r.a + A.T₀),
-        Real.sqrt (massNormSq (E := fun v : CompIn (c.stage i).comps => ScalarH v.1.root)
+        Real.sqrt (massNormSq (E := fun v : CompIn (c.stage i).comps => ScalarH v.val.root)
           (K := weakWindowSlots c i k₀) rs (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1)
           (fun v => (qres v s).val)) ≤ Xb) :
     (∀ v, AEStronglyMeasurable (weakLiftedF c i k₀ hk₀f Rres v)
@@ -597,12 +597,12 @@ theorem weakLifted_cost (c : WeakPassageInstance plan R) (r : WeakPassageRun c) 
   have hε : 0 ≤ plan.radius R * c.D.eps i :=
     mul_nonneg (plan.radius_pos R).le (Construction.Stream.ocEpsilon_pos hΛ).le
   have hF := fluxMassLe_neg (EntryTerminal.Ingredients.Recon.convMass_flux
-    (ι := CompIn (c.stage i).comps) (h := fun v => ScalarH v.1.root) (c.D.κ c.M)
+    (ι := CompIn (c.stage i).comps) (h := fun v => ScalarH v.val.root) (c.D.κ c.M)
     (plan.radius R * c.D.eps i) rs L hκ hε hL hrad (weakWindowSlots c i k₀)
     (plan.forcingOrder R) Kmax (weakWindow_forcing_le c i k₀ hk₀f) hKmax
     (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1) hπ (r.tq i) (r.a + A.T₀) Rres Xb hXb hRm hRb)
   have hg := scalarMassLe_neg (EntryTerminal.Ingredients.Recon.convMass_scalar
-    (ι := CompIn (c.stage i).comps) (h := fun v => ScalarH v.1.root)
+    (ι := CompIn (c.stage i).comps) (h := fun v => ScalarH v.val.root)
     (plan.radius R * c.D.eps i) rs L hε hL hrad (weakWindowSlots c i k₀)
     (plan.forcingOrder R) Kmax (weakWindow_forcing_le c i k₀ hk₀f) hKmax
     (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1) hπ (r.tq i) (r.a + A.T₀) qres Xb hqi hqb)
@@ -618,13 +618,13 @@ theorem weakLifted_errSol (c : WeakPassageInstance plan R) (r : WeakPassageRun c
     (i : ℕ) (hi : c.M < i) (hit : i ≤ c.M + A.Jw) (k₀ : ℕ)
     (hk₀J : A.Jw * A.Nw ≤ k₀ + 1) (hk₀f : plan.forcingOrder R ≤ k₀)
     {û : ∀ v : CompIn (c.stage i).comps, ℝ →
-      TorusHk (weakWindowSlots c i k₀ v) (ScalarH v.1.root)}
+      TorusHk (weakWindowSlots c i k₀ v) (ScalarH v.val.root)}
     {wHat : ∀ v : CompIn (c.stage i).comps, ℝ →
-      TorusHk (weakWindowSlots c i k₀ v + 1) (ScalarH v.1.root)}
+      TorusHk (weakWindowSlots c i k₀ v + 1) (ScalarH v.val.root)}
     {Rres : ∀ v : CompIn (c.stage i).comps, ℝ →
-      TorusHk (weakWindowSlots c i k₀ v) (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root))}
+      TorusHk (weakWindowSlots c i k₀ v) (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root))}
     {qres : ∀ v : CompIn (c.stage i).comps, ℝ →
-      TorusHk (weakWindowSlots c i k₀ v) (ScalarH v.1.root)}
+      TorusHk (weakWindowSlots c i k₀ v) (ScalarH v.val.root)}
     (hsol : IsCoupledWeakSolutionTorus (c.D.κ c.M) (r.tq i) (r.a + A.T₀)
       (streamVel (c.D.Φ i)) (1 + A.Jw * A.Nw) (weakWindowSlots c i k₀)
       (edgeCoefficient (weakWindowFamily c i hi hit) (c.D.κ c.M) (ocEpsilon c.D.q c.D.Λ i)

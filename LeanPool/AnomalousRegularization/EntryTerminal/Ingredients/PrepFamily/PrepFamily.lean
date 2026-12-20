@@ -397,7 +397,7 @@ theorem prepFamilyPart : PrepFamilyPart := by
   have hpw : IsSeedPointwiseMolecular lawW kW Gw aM (a + PA.T₀) := hW.2.2.2.2.2.1.2.2
   obtain ⟨hnat, -, -, -, -, hcert, henvI, -, -, -, ⟨T, hTc, hTv, hTq, -, -⟩, htr, hfi, -⟩ :=
     hW.2.2.2.2.2.2.2.2.2
-  have hact : ∀ p, (Gw.actual p).1 = nativeChain Gw.level p.1 := hnat.2.2.1
+  have hact : ∀ p, (Gw.actual p).val = nativeChain Gw.level p.val := hnat.2.2.1
   have hi : 1 ≤ Gw.level := by omega
   have hjl : j₀ ≤ Gw.level := by omega
   -- the window and the radius
@@ -460,13 +460,13 @@ theorem prepFamilyPart : PrepFamilyPart := by
       ‖(Gw.fam.identity v u γ).map‖ * (Gw.fam.identity v u γ).record.size,
     x ^ PA.χw, Gw.actualAtlas T, ?_⟩
   exact
-    { hπ := fun v => Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛ128 lawW v.1
+    { hπ := fun v => Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛ128 lawW v.val
       hK := fun v => descSlots_le _ _ _ v
       hwmeas := fun p => by
-        have hw : Gw.actualFamily.weight p = ocCutoff D.α D.q D.Λ Gw.level p.1 :=
+        have hw : Gw.actualFamily.weight p = ocCutoff D.α D.q D.Λ Gw.level p.val :=
           funext (hnat.2.1 p)
         rw [hw]
-        exact (CycleReference.ocCutoff_contDiff hΛ1 p.1).continuous.measurable
+        exact (CycleReference.ocCutoff_contDiff hΛ1 p.val).continuous.measurable
       hdepth := Gw.hasDepthAtMost_actualFamily hdepthW
       hdesc := Gw.isDescending_actualFamily (isDescending_descSlots Gw.fam hdepthW hmax)
       htorus := Gw.isTorusCompatible_actualFamily (IsWeakStage.isTorusCompatible hW)

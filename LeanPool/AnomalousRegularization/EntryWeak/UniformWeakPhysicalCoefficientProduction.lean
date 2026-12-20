@@ -26,36 +26,36 @@ variable {D : OCData} {Dm : ℕ} {bw : ℝ} {j₀ minBase cap Hstage H K N h sZ 
 theorem weakStageInheritedMean_cross_reference_geometry
     (S : IndependentWeakStageFluxProduction G minBase cap Hstage B)
     (c c' : WeakStageProductionContext D bw j₀ G.level minBase cap) (π : StagePath G h)
-    (hslot : c.slot = c'.slot) (hdepth : c.chain.1.children.length = c'.chain.1.children.length)
+    (hslot : c.slot = c'.slot) (hdepth : c.chain.val.children.length = c'.chain.val.children.length)
     (hKD : K ≤ Dm)
-    (χ : Vec (2 + 4 * c.chain.1.children.length) → ℝ)
-    (ψ : Vec (2 + 4 * c'.chain.1.children.length) → ℝ)
-    (hχ : ∀ Y, ‖independentFreshCarrierCoordinates c.chain.1.children.length Y‖ < 1 / 4 →
+    (χ : Vec (2 + 4 * c.chain.val.children.length) → ℝ)
+    (ψ : Vec (2 + 4 * c'.chain.val.children.length) → ℝ)
+    (hχ : ∀ Y, ‖independentFreshCarrierCoordinates c.chain.val.children.length Y‖ < 1 / 4 →
       χ =ᶠ[𝓝 Y] fun _ => 1)
-    (hψ : ∀ Y, ‖independentFreshCarrierCoordinates c'.chain.1.children.length Y‖ < 1 / 4 →
+    (hψ : ∀ Y, ‖independentFreshCarrierCoordinates c'.chain.val.children.length Y‖ < 1 / 4 →
       ψ =ᶠ[𝓝 Y] fun _ => 1)
     (Cc : ℤ → RealChain → ℕ → ℕ → LiftCoeff (Fin (h + 1)) (fun _ => ℝ))
     (word : DerivativeWord2 m)
     (E : ∀ r : Fin (cap + 1), IndependentInheritedMeanNaturalOutput (Fin (h + 1)) (4 * r.val)
       H K N h 1 sZ h n m word BG BV B C)
-    (x : IndependentInheritedMeanInput (Fin (h + 1)) (4 * c.chain.1.children.length)
+    (x : IndependentInheritedMeanInput (Fin (h + 1)) (4 * c.chain.val.children.length)
       H K N h 1 sZ BG BV B)
-    (y : IndependentInheritedMeanInput (Fin (h + 1)) (4 * c'.chain.1.children.length)
+    (y : IndependentInheritedMeanInput (Fin (h + 1)) (4 * c'.chain.val.children.length)
       H K N h 1 sZ BG BV B)
     (hx : WeakStageInheritedPrimitiveRealization S c π hKD χ Cc x)
     (hy : WeakStageInheritedPrimitiveRealization S c' π hKD ψ Cc y)
-    (P : Vec (4 * c.chain.1.children.length)) (Q : Vec (4 * c'.chain.1.children.length))
+    (P : Vec (4 * c.chain.val.children.length)) (Q : Vec (4 * c'.chain.val.children.length))
     (hP : ∀ j, ‖independentFreshChildProjection j false P‖ ≤ 3 / 16)
     (hQ : ∀ j, ‖independentFreshChildProjection j false Q‖ ≤ 3 / 16)
-    (hgeom : (actualIndependentCoarseParameterChain D c.chain.1 P).geom D =
-      (actualIndependentCoarseParameterChain D c'.chain.1 Q).geom D)
+    (hgeom : (actualIndependentCoarseParameterChain D c.chain.val P).geom D =
+      (actualIndependentCoarseParameterChain D c'.chain.val Q).geom D)
     (X : Vec 2) (hX : ‖X‖ < 1 / 8) (out inp : Fin (h + 1)) (t : ℝ) (z : Vec 2) :
-    (E ⟨c.chain.1.children.length, Nat.lt_succ_of_le c.depth_bound⟩).field x out inp t z
-        (independentIntrinsicParameterPacking (4 * c.chain.1.children.length) X P) =
-      (E ⟨c'.chain.1.children.length, Nat.lt_succ_of_le c'.depth_bound⟩).field y out inp t z
-        (independentIntrinsicParameterPacking (4 * c'.chain.1.children.length) X Q) := by
-  let Y := independentIntrinsicParameterPacking (4 * c.chain.1.children.length) X P
-  let Z := independentIntrinsicParameterPacking (4 * c'.chain.1.children.length) X Q
+    (E ⟨c.chain.val.children.length, Nat.lt_succ_of_le c.depth_bound⟩).field x out inp t z
+        (independentIntrinsicParameterPacking (4 * c.chain.val.children.length) X P) =
+      (E ⟨c'.chain.val.children.length, Nat.lt_succ_of_le c'.depth_bound⟩).field y out inp t z
+        (independentIntrinsicParameterPacking (4 * c'.chain.val.children.length) X Q) := by
+  let Y := independentIntrinsicParameterPacking (4 * c.chain.val.children.length) X P
+  let Z := independentIntrinsicParameterPacking (4 * c'.chain.val.children.length) X Q
   let V : Set (Vec 2) := {W | ‖W + X‖ < 1 / 8}
   have hV : IsOpen V := isOpen_lt (continuous_id.add continuous_const).norm continuous_const
   have hzeroV : (0 : Vec 2) ∈ V := by simpa only [V, Set.mem_ofPred_eq, zero_add] using hX
@@ -79,32 +79,33 @@ theorem weakStageInheritedMean_cross_reference_geometry
       ← weakStageCommonPathEdges_of_nonempty G π c.slot ⟨c.chain⟩,
       ← weakStageCommonPathEdges_of_nonempty G π c'.slot ⟨c'.chain⟩, hslot]
   have hg := hgeom
-  rw [actualIndependentCoarseParameterChain_eq_fresh D c.chain.1 c.chain.2.2.2.1,
-    actualIndependentCoarseParameterChain_eq_fresh D c'.chain.1 c'.chain.2.2.2.1] at hg
+  rw [actualIndependentCoarseParameterChain_eq_fresh D c.chain.val c.chain.property.2.2.1,
+    actualIndependentCoarseParameterChain_eq_fresh D c'.chain.val c'.chain.property.2.2.1] at hg
   obtain ⟨W, hW, hzeroW, hmetric⟩ := independentFreshExtendedMetric_equalDepth_geometry_germ
-    c.chain.1.children.length c'.chain.1.children.length hdepth D G.level
-    (independentFreshBaseChain c.chain.1) (independentFreshBaseChain c'.chain.1)
+    c.chain.val.children.length c'.chain.val.children.length hdepth D G.level
+    (independentFreshBaseChain c.chain.val) (independentFreshBaseChain c'.chain.val)
     (independentFreshBaseChain_wellSlotted _) (independentFreshBaseChain_wellSlotted _)
-    (fun j => realChainSlotSeq c.chain.1 (j + 1)) (fun j => realChainSlotSeq c'.chain.1 (j + 1))
-    (independentFreshCoarseBirthLength D c.chain.1) (independentFreshCoarseBirthLength D c'.chain.1)
+    (fun j => realChainSlotSeq c.chain.val (j + 1)) (fun j => realChainSlotSeq c'.chain.val (j + 1))
+    (independentFreshCoarseBirthLength D c.chain.val)
+      (independentFreshCoarseBirthLength D c'.chain.val)
     (D.eps (G.level - 1)) x.primitive.a x.primitive.b Y Z
     (by simpa only [Y, Z, independentIntrinsicParameterPacking_stored] using hg)
     (by simp only [Y, Z, independentIntrinsicParameterPacking_slow]) χ ψ
     (hχ Y (hcarrier _ P hP)) (hψ Z (hcarrier _ Q hQ))
   have hGx := hx.metric
   change x.primitive.G = clampedParameterMetric
-    (cutoffParameterMetric χ (independentFreshNativeMetric D c.chain.1.ctxLevel
-      (independentFreshBaseChain c.chain.1) (fun j => realChainSlotSeq c.chain.1 (j + 1))
-      (independentFreshCoarseBirthLength D c.chain.1) (D.eps (G.level - 1))))
+    (cutoffParameterMetric χ (independentFreshNativeMetric D c.chain.val.ctxLevel
+      (independentFreshBaseChain c.chain.val) (fun j => realChainSlotSeq c.chain.val (j + 1))
+      (independentFreshCoarseBirthLength D c.chain.val) (D.eps (G.level - 1))))
     x.primitive.a x.primitive.b at hGx
-  rw [c.chain.2.1] at hGx
+  rw [c.chain.property.1] at hGx
   have hGy := hy.metric
   change y.primitive.G = clampedParameterMetric
-    (cutoffParameterMetric ψ (independentFreshNativeMetric D c'.chain.1.ctxLevel
-      (independentFreshBaseChain c'.chain.1) (fun j => realChainSlotSeq c'.chain.1 (j + 1))
-      (independentFreshCoarseBirthLength D c'.chain.1) (D.eps (G.level - 1))))
+    (cutoffParameterMetric ψ (independentFreshNativeMetric D c'.chain.val.ctxLevel
+      (independentFreshBaseChain c'.chain.val) (fun j => realChainSlotSeq c'.chain.val (j + 1))
+      (independentFreshCoarseBirthLength D c'.chain.val) (D.eps (G.level - 1))))
     y.primitive.a y.primitive.b at hGy
-  rw [c'.chain.2.1, ← ha, ← hb] at hGy
+  rw [c'.chain.property.1, ← ha, ← hb] at hGy
   have he : IndependentLiftHeterogeneousSliceEq x.primitive y.primitive (W ∩ V) Y Z := by
     refine ⟨ha, hb, hv, hM, hedge, ?_, ?_⟩
     · intro i j tt A hA _zz
@@ -116,7 +117,7 @@ theorem weakStageInheritedMean_cross_reference_geometry
       change independentPathTemplateField (S.pathIncomingField π c) v u
         ⟨e.val, Finset.mem_Icc.mpr ⟨(Finset.mem_Icc.mp e.property).1,
           (Finset.mem_Icc.mp e.property).2.trans hKD⟩⟩ γ α tt zz
-          (independentIntrinsicSlowEmbedding (4 * c.chain.1.children.length) A + Y) = _
+          (independentIntrinsicSlowEmbedding (4 * c.chain.val.children.length) A + Y) = _
       rw [independentIntrinsicParameterPacking_add_slow,
         independentIntrinsicParameterPacking_add_slow]
       exact S.pathTemplateField_geometry π c c' hslot hdepth v u
@@ -124,8 +125,8 @@ theorem weakStageInheritedMean_cross_reference_geometry
           (Finset.mem_Icc.mp e.property).2.trans hKD⟩⟩ γ
         (weakStageCommonPathAnchor G c.slot ⟨c.chain⟩) hγ α P Q hP hQ hgeom (A + X) hA.2 tt zz
   have hmean := independentInheritedMean_equalDepth_cross E
-    ⟨c.chain.1.children.length, Nat.lt_succ_of_le c.depth_bound⟩
-    ⟨c'.chain.1.children.length, Nat.lt_succ_of_le c'.depth_bound⟩ hdepth x y
+    ⟨c.chain.val.children.length, Nat.lt_succ_of_le c.depth_bound⟩
+    ⟨c'.chain.val.children.length, Nat.lt_succ_of_le c'.depth_bound⟩ hdepth x y
     (W ∩ V) Y Z (hW.inter hV) ⟨hzeroW, hzeroV⟩ he out inp
   simpa only [map_zero, zero_add] using hmean t 0 ⟨hzeroW, hzeroV⟩ z
 
@@ -161,37 +162,37 @@ theorem uniform_weak_stage_inherited_flux_production (α s q : ℝ)
       ∀ c : WeakStageProductionContext D bw j₀ G.level minBase J,
       ∀ h (π : StagePath G h) (hh : h ∈ Finset.Icc 1 R) sX,
       ∀ Cc : ℤ → RealChain → ℕ → ℕ → LiftCoeff (Fin (h + 1)) (fun _ => ℝ),
-      (∀ A : RealChain, ∀ hA : IsAdmissibleChain D bw j₀ G.level c.slot.1 A,
-        IsLiftSequenceOn (ladderOmega D bw j₀ G.level c.slot.1 A (D.eps (G.level - 1)))
-          (familyLiftData D G.level c.slot.1 A (D.eps (G.level - 1))
+      (∀ A : RealChain, ∀ hA : IsAdmissibleChain D bw j₀ G.level c.slot.val A,
+        IsLiftSequenceOn (ladderOmega D bw j₀ G.level c.slot.val A (D.eps (G.level - 1)))
+          (familyLiftData D G.level c.slot.val A (D.eps (G.level - 1))
             (pathEdges G π c.slot ⟨A, hA⟩)) sX sZ
-          (D.slotStart G.level c.slot.1 / D.cellScaleSq G.level)
-          ((((c.slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level)
-          N h (Cc c.slot.1 A)) →
-      ∃ x : IndependentLiftNaturalPrimitiveDatum (Fin (h + 1)) (4 * c.chain.1.children.length)
+          (D.slotStart G.level c.slot.val / D.cellScaleSq G.level)
+          ((((c.slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level)
+          N h (Cc c.slot.val A)) →
+      ∃ x : IndependentLiftNaturalPrimitiveDatum (Fin (h + 1)) (4 * c.chain.val.children.length)
           (weakInheritedPrimitiveMenuOrder H K N R) K N h 1 sZ BG BV B,
-        WeakStageInheritedPrimitiveRealization S c π hKD (χ c.chain.1.children.length) Cc x ∧
+        WeakStageInheritedPrimitiveRealization S c π hKD (χ c.chain.val.children.length) Cc x ∧
         ∀ (n : ℕ) (hn : n ∈ Finset.Icc 2 K) (d : ℕ) (hd : d ∈ Finset.Icc 2 n)
           (word : DerivativeWord2 (d - 1)),
-        let j := IndependentWeakInheritedMeanIndex.ofOrders c.chain.1.children.length h n d
+        let j := IndependentWeakInheritedMeanIndex.ofOrders c.chain.val.children.length h n d
           c.depth_bound hh hn hd word
         ∃ Q : IndependentParameterSourceReserve H (E.physicalField j x D G.level),
           (∀ r ≤ H, Q.budget r ≤
             finiteMatrixPower (weightedPathMatrix h (stagePathStoredWeight G π)) h (Fin.last h) 0 *
               (D.κ D.term * D.eps G.level ^ (n - 2) *
                 D.eps (G.level - 1) ^ ((d : ℝ) - (n : ℝ)) * E.budget)) ∧
-          (∀ δ ∈ independentFreshPhaseTranslations c.chain.1.children.length,
+          (∀ δ ∈ independentFreshPhaseTranslations c.chain.val.children.length,
             IndependentSourceTranslationInvariant δ (E.physicalField j x D G.level)) ∧
-          ∀ Y : Vec (2 + 4 * c.chain.1.children.length),
-          ∀ hY : Y ∈ actualIndependentCoarseProductionCarrier D c.chain.1 bw
-            (D.eps (G.level - 1)) j₀ G.level c.slot.1,
+          ∀ Y : Vec (2 + 4 * c.chain.val.children.length),
+          ∀ hY : Y ∈ actualIndependentCoarseProductionCarrier D c.chain.val bw
+            (D.eps (G.level - 1)) j₀ G.level c.slot.val,
           ∀ t : ℝ, (D.cellScaleSq G.level)⁻¹ * t ∈ Icc x.primitive.a x.primitive.b → ∀ z : Vec 2,
           fluxCoeff (pathMeanFlux D G.level (D.eps (G.level - 1))
-            (familyLiftData D G.level c.slot.1 (c.atParameter Y hY).1 (D.eps (G.level - 1))
+            (familyLiftData D G.level c.slot.val (c.atParameter Y hY).val (D.eps (G.level - 1))
               (pathEdges G π c.slot (c.atParameter Y hY)))
-            (Cc c.slot.1 (c.atParameter Y hY).1) n t) d word
+            (Cc c.slot.val (c.atParameter Y hY).val) n t) d word
             (D.eps (G.level - 1) • independentIntrinsicSlowProjection (4 *
-              c.chain.1.children.length) Y) =
+              c.chain.val.children.length) Y) =
           E.physicalField j x D G.level t z Y := by
   obtain ⟨χ, BG, BV, hχ, hBG, hBV, E, M₀, hM₀, hprod⟩ :=
     uniform_weak_stage_inherited_mean_production
@@ -202,17 +203,18 @@ theorem uniform_weak_stage_inherited_flux_production (α s q : ℝ)
   obtain ⟨x, ha, hb, hU, hG, hv, he, hf, hM, hc, hphase, hmean⟩ :=
     hprod D hterm hDα hDq hDΛ hDζ hstream hband Dm hKD bw j₀ G hweak hK
       minBase Hstage hbase hH S c h π hh sX Cc hCc
-  have hx : WeakStageInheritedPrimitiveRealization S c π hKD (χ c.chain.1.children.length) Cc x :=
+  have hx : WeakStageInheritedPrimitiveRealization S c π hKD (χ c.chain.val.children.length) Cc x :=
     ⟨ha, hb, hU, hG, hv, he, hf, hM, hc, hphase⟩
   refine ⟨x, hx, ?_⟩
   intro n hn d hd word
   obtain ⟨Q, hQ, hperiod⟩ := hmean n hn d hd word
   refine ⟨Q, hQ, hperiod, ?_⟩
   intro Y hY t ht z
-  let j := IndependentWeakInheritedMeanIndex.ofOrders c.chain.1.children.length h n d
+  let j := IndependentWeakInheritedMeanIndex.ofOrders c.chain.val.children.length h n d
     c.depth_bound hh hn hd word
   let x' := weakInheritedPrimitiveMenuInput x (Finset.mem_Icc.mp hh).2
-  have hx' : WeakStageInheritedPrimitiveRealization S c π hKD (χ c.chain.1.children.length) Cc x' :=
+  have hx' : WeakStageInheritedPrimitiveRealization S c π hKD
+    (χ c.chain.val.children.length) Cc x' :=
     hx.restrictRegularity _ (weakInheritedPrimitiveMenuOrder_entry H K N R h (Finset.mem_Icc.mp
       hh).2)
   have hΛ' : 128 ≤ D.Λ := by rw [hDΛ]; exact hΛ
@@ -220,7 +222,7 @@ theorem uniform_weak_stage_inherited_flux_production (α s q : ℝ)
   have hq' : 1 < D.q := by rw [hDq]; exact hq.1
   have hYx : Y ∈ x'.primitive.U := by rw [hx'.carrier]; exact hY
   have hcopy := weakStageInheritedMean_full_native_copy S c π hKD hK
-    (χ c.chain.1.children.length) (hχ c.chain.1.children.length).2.2.1 Cc word
+    (χ c.chain.val.children.length) (hχ c.chain.val.children.length).2.2.1 Cc word
     (E.output j) x' hx' hq' hΛ' hζ' hband hweak hNK (zero_le_one.trans hBG) hBV hB
     hK₁ (Finset.mem_Icc.mp hn).1 (Finset.mem_Icc.mp hn).2
     (Nat.ne_of_gt (Finset.mem_Icc.mp hh).1) (Finset.mem_Icc.mp hd).2
@@ -249,9 +251,10 @@ structure WeakInheritedStageMeanFamily
     (Cc : ℤ → RealChain → ℕ → ℕ → LiftCoeff (Fin (h + 1)) (fun _ => ℝ)) where
   /-- The primitive lift data assigned to each inherited weak context. -/
   datum : ∀ c : WeakStageProductionContext D bw j₀ G.level minBase cap,
-    IndependentLiftNaturalPrimitiveDatum (Fin (h + 1)) (4 * c.chain.1.children.length)
+    IndependentLiftNaturalPrimitiveDatum (Fin (h + 1)) (4 * c.chain.val.children.length)
       (weakInheritedPrimitiveMenuOrder H K N R) K N h 1 sZ BG BV B
-  realization : ∀ c, WeakStageInheritedPrimitiveRealization S c π hKD (χ c.chain.1.children.length)
+  realization : ∀ c, WeakStageInheritedPrimitiveRealization S c π hKD
+    (χ c.chain.val.children.length)
     Cc (datum c)
 
 namespace WeakInheritedStageMeanFamily
@@ -265,7 +268,7 @@ variable {S : IndependentWeakStageFluxProduction G minBase cap Hstage B} {π : S
 def array (F : WeakInheritedStageMeanFamily S π hKD hh E χ Cc)
     (c : WeakStageProductionContext D bw j₀ G.level minBase cap)
     (n : Finset.Icc 2 K) (d : ℕ) (word : DerivativeWord2 (d - 1)) :=
-  weakInheritedPhysicalArray E ⟨c.chain.1.children.length, Nat.lt_succ_of_le c.depth_bound⟩
+  weakInheritedPhysicalArray E ⟨c.chain.val.children.length, Nat.lt_succ_of_le c.depth_bound⟩
     ⟨h, hh⟩ n (F.datum c) D G.level d word
 
 theorem production (F : WeakInheritedStageMeanFamily S π hKD hh E χ Cc)
@@ -276,10 +279,11 @@ theorem production (F : WeakInheritedStageMeanFamily S π hKD hh E χ Cc)
       (∀ k ≤ H, Q.budget k ≤ (π.provList.map (fun y => (y.2.2.tags P).witness)).prod *
         (D.κ D.term * D.eps G.level ^ (n.val - 2) *
           D.eps (G.level - 1) ^ ((d : ℝ) - (n.val : ℝ)) * E.budget)) ∧
-      (∀ δ ∈ independentFreshPhaseTranslations c.chain.1.children.length,
+      (∀ δ ∈ independentFreshPhaseTranslations c.chain.val.children.length,
         IndependentSourceTranslationInvariant δ (F.array c n d word)) := by
   obtain ⟨Q, hQ, hphase⟩ := weakInheritedPhysicalArray_production E
-    ⟨c.chain.1.children.length, Nat.lt_succ_of_le c.depth_bound⟩ ⟨h, hh⟩ n (F.datum c) D G.level hκ
+    ⟨c.chain.val.children.length, Nat.lt_succ_of_le c.depth_bound⟩ ⟨h, hh⟩ n
+      (F.datum c) D G.level hκ
       hε d word
   refine ⟨Q, ?_, ?_⟩
   · intro k hk
@@ -297,38 +301,40 @@ theorem geometry (F : WeakInheritedStageMeanFamily S π hKD hh E χ Cc)
     (hχ : ∀ r Y, ‖independentFreshCarrierCoordinates r Y‖ < 1 / 4 →
       χ r =ᶠ[𝓝 Y] fun _ => 1)
     (c c' : WeakStageProductionContext D bw j₀ G.level minBase cap)
-    (hslot : c.slot = c'.slot) (hdepth : c.chain.1.children.length = c'.chain.1.children.length)
+    (hslot : c.slot = c'.slot) (hdepth : c.chain.val.children.length = c'.chain.val.children.length)
     (n : Finset.Icc 2 K) (d : ℕ) (word : DerivativeWord2 (d - 1))
-    (P : Vec (4 * c.chain.1.children.length)) (Q : Vec (4 * c'.chain.1.children.length))
+    (P : Vec (4 * c.chain.val.children.length)) (Q : Vec (4 * c'.chain.val.children.length))
     (hP : ∀ j, ‖independentFreshChildProjection j false P‖ ≤ 3 / 16)
     (hQ : ∀ j, ‖independentFreshChildProjection j false Q‖ ≤ 3 / 16)
-    (hgeom : (actualIndependentCoarseParameterChain D c.chain.1 P).geom D =
-      (actualIndependentCoarseParameterChain D c'.chain.1 Q).geom D)
+    (hgeom : (actualIndependentCoarseParameterChain D c.chain.val P).geom D =
+      (actualIndependentCoarseParameterChain D c'.chain.val Q).geom D)
     (X : Vec 2) (hX : ‖X‖ < 1 / 8) (t : ℝ) (z : Vec 2) :
-    F.array c n d word t z (independentIntrinsicParameterPacking (4 * c.chain.1.children.length) X
+    F.array c n d word t z (independentIntrinsicParameterPacking (4 * c.chain.val.children.length) X
       P) =
       F.array c' n d word t z (independentIntrinsicParameterPacking (4 *
-        c'.chain.1.children.length) X Q) := by
+        c'.chain.val.children.length) X Q) := by
   by_cases hd : d ∈ Finset.Icc 2 n.val
   · have he (cc : WeakStageProductionContext D bw j₀ G.level minBase cap) :
         F.array cc n d word = E.physicalField
-          (IndependentWeakInheritedMeanIndex.ofOrders cc.chain.1.children.length h n.val d
+          (IndependentWeakInheritedMeanIndex.ofOrders cc.chain.val.children.length h n.val d
             cc.depth_bound hh n.property hd word) (F.datum cc) D G.level := by
       unfold array weakInheritedPhysicalArray
       exact dite_eq_left hd
     rw [he c, he c']
     let x := weakInheritedPrimitiveMenuInput (F.datum c) (Finset.mem_Icc.mp hh).2
     let y := weakInheritedPrimitiveMenuInput (F.datum c') (Finset.mem_Icc.mp hh).2
-    have hx : WeakStageInheritedPrimitiveRealization S c π hKD (χ c.chain.1.children.length) Cc x :=
+    have hx : WeakStageInheritedPrimitiveRealization S c π hKD
+      (χ c.chain.val.children.length) Cc x :=
       (F.realization c).restrictRegularity _
         (weakInheritedPrimitiveMenuOrder_entry H K N R h (Finset.mem_Icc.mp hh).2)
-    have hy : WeakStageInheritedPrimitiveRealization S c' π hKD (χ c'.chain.1.children.length) Cc y
+    have hy : WeakStageInheritedPrimitiveRealization S c' π hKD
+      (χ c'.chain.val.children.length) Cc y
       :=
       (F.realization c').restrictRegularity _
         (weakInheritedPrimitiveMenuOrder_entry H K N R h (Finset.mem_Icc.mp hh).2)
     have hmean := weakStageInheritedMean_cross_reference_geometry (H := H) (N := N) (sZ := sZ)
       (n := n.val) (BG := BG) (BV := BV) (C := E.budget) S c c' π hslot hdepth hKD
-      (χ c.chain.1.children.length) (χ c'.chain.1.children.length) (hχ _) (hχ _) Cc word
+      (χ c.chain.val.children.length) (χ c'.chain.val.children.length) (hχ _) (hχ _) Cc word
       (fun r => E.output ⟨r, ⟨h, hh⟩, n, ⟨d, hd⟩, word⟩) x y hx hy P Q hP hQ hgeom X hX
       (Fin.last h) 0 ((D.cellScaleSq G.level)⁻¹ * t) 0
     exact congrArg (fun w : Vec 2 =>
@@ -380,32 +386,33 @@ theorem native_copy (F : WeakInheritedStageMeanFamily S π hKD hh E χ Cc)
     (c : WeakStageProductionContext D bw j₀ G.level minBase cap)
     (n : Finset.Icc 2 K) (d : ℕ) (hd : d ∈ Finset.Icc 2 n.val)
     (word : DerivativeWord2 (d - 1))
-    (Y : Vec (2 + 4 * c.chain.1.children.length))
-    (hY : Y ∈ actualIndependentCoarseProductionCarrier D c.chain.1 bw
-      (D.eps (G.level - 1)) j₀ G.level c.slot.1)
+    (Y : Vec (2 + 4 * c.chain.val.children.length))
+    (hY : Y ∈ actualIndependentCoarseProductionCarrier D c.chain.val bw
+      (D.eps (G.level - 1)) j₀ G.level c.slot.val)
     (t : ℝ) (ht : (D.cellScaleSq G.level)⁻¹ * t ∈
       Icc (F.datum c).primitive.a (F.datum c).primitive.b) (z : Vec 2) :
     fluxCoeff (pathMeanFlux D G.level (D.eps (G.level - 1))
-      (familyLiftData D G.level c.slot.1 (c.atParameter Y hY).1 (D.eps (G.level - 1))
+      (familyLiftData D G.level c.slot.val (c.atParameter Y hY).val (D.eps (G.level - 1))
         (pathEdges G π c.slot (c.atParameter Y hY)))
-      (Cc c.slot.1 (c.atParameter Y hY).1) n.val t) d word
-      (D.eps (G.level - 1) • independentIntrinsicSlowProjection (4 * c.chain.1.children.length) Y) =
+      (Cc c.slot.val (c.atParameter Y hY).val) n.val t) d word
+      (D.eps (G.level - 1) • independentIntrinsicSlowProjection
+        (4 * c.chain.val.children.length) Y) =
       F.array c n d word t z Y := by
   let x := weakInheritedPrimitiveMenuInput (F.datum c) (Finset.mem_Icc.mp hh).2
-  have hx : WeakStageInheritedPrimitiveRealization S c π hKD (χ c.chain.1.children.length) Cc x :=
+  have hx : WeakStageInheritedPrimitiveRealization S c π hKD (χ c.chain.val.children.length) Cc x :=
     (F.realization c).restrictRegularity _
       (weakInheritedPrimitiveMenuOrder_entry H K N R h (Finset.mem_Icc.mp hh).2)
   have hYx : Y ∈ x.primitive.U := by rw [hx.carrier]; exact hY
   have hcopy := weakStageInheritedMean_full_native_copy S c π hKD hK
-    (χ c.chain.1.children.length) (hχ _) Cc word
-    (E.output (IndependentWeakInheritedMeanIndex.ofOrders c.chain.1.children.length h n.val d
+    (χ c.chain.val.children.length) (hχ _) Cc word
+    (E.output (IndependentWeakInheritedMeanIndex.ofOrders c.chain.val.children.length h n.val d
       c.depth_bound hh n.property hd word)) x hx hq hΛ hζ hband hweak hNK hBG hBV hB hK₁
     (Finset.mem_Icc.mp n.property).1 (Finset.mem_Icc.mp n.property).2
     (Nat.ne_of_gt (Finset.mem_Icc.mp hh).1) (Finset.mem_Icc.mp hd).2
     (le_trans (by norm_num : 1 ≤ 2) (Finset.mem_Icc.mp hd).1)
     sX (hCc c.slot) Y hYx hY t ht
   have he : F.array c n d word = E.physicalField
-      (IndependentWeakInheritedMeanIndex.ofOrders c.chain.1.children.length h n.val d
+      (IndependentWeakInheritedMeanIndex.ofOrders c.chain.val.children.length h n.val d
         c.depth_bound hh n.property hd word) (F.datum c) D G.level := by
     unfold array weakInheritedPhysicalArray
     exact dite_eq_left hd
@@ -451,23 +458,24 @@ theorem native_anchor_copy (F : WeakInheritedStageMeanFamily S π hKD hh E χ Cc
     (t : ℝ) (ht : (D.cellScaleSq G.level)⁻¹ * t ∈
       Icc (F.datum c).primitive.a (F.datum c).primitive.b) (z : Vec 2) :
     fluxCoeff (pathMeanFlux D G.level (D.eps (G.level - 1))
-      (familyLiftData D G.level c.slot.1 c.chain.1 (D.eps (G.level - 1))
+      (familyLiftData D G.level c.slot.val c.chain.val (D.eps (G.level - 1))
         (pathEdges G π c.slot c.chain))
-      (Cc c.slot.1 c.chain.1) n.val t) d word
+      (Cc c.slot.val c.chain.val) n.val t) d word
       0 =
       F.array c n d word t z
-        (independentIntrinsicParameterPacking (4 * c.chain.1.children.length) 0
-          (independentFreshCoarseChainPacking D c.chain.1)) := by
-  let Y := independentIntrinsicParameterPacking (4 * c.chain.1.children.length) 0
-    (independentFreshCoarseChainPacking D c.chain.1)
-  have hY := actualIndependentCoarseProductionCarrier_native_anchor D hq hΛ hζ c.chain.1 bw
-    (D.eps (G.level - 1)) hbw j₀ G.level c.slot.1 c.chain.2
+        (independentIntrinsicParameterPacking (4 * c.chain.val.children.length) 0
+          (independentFreshCoarseChainPacking D c.chain.val)) := by
+  let Y := independentIntrinsicParameterPacking (4 * c.chain.val.children.length) 0
+    (independentFreshCoarseChainPacking D c.chain.val)
+  have hY := actualIndependentCoarseProductionCarrier_native_anchor D hq hΛ hζ c.chain.val bw
+    (D.eps (G.level - 1)) hbw j₀ G.level c.slot.val c.chain.property
   have hctx : c.atParameter Y hY = c.chain := by
     apply Subtype.ext
-    change actualIndependentCoarseParameterChain D c.chain.1
-      (independentStoredParameterProjection (4 * c.chain.1.children.length) Y) = c.chain.1
+    change actualIndependentCoarseParameterChain D c.chain.val
+      (independentStoredParameterProjection (4 * c.chain.val.children.length) Y) = c.chain.val
     rw [independentIntrinsicParameterPacking_stored]
-    exact actualIndependentCoarseParameterChain_native D (by omega) c.chain.1 c.chain.2.2.2.1
+    exact actualIndependentCoarseParameterChain_native D
+      (by omega) c.chain.val c.chain.property.2.2.1
   have hc := F.native_copy hK hχ hq hΛ hζ hband hweak hNK hBG hBV hB hK₁ sX hCc
     c n d hd word Y hY t ht z
   rw [hctx] at hc
@@ -562,8 +570,8 @@ theorem toMeanArrayProduction (F : WeakInheritedStageMeanFamily S π hKD hh E χ
     Nonempty (IndependentWeakMeanArrayProduction D bw j₀ G.level minBase cap H n.val
       ((π.provList.map (fun y => (y.2.2.tags P).witness)).prod) E.budget
       (fun p A d word t => fluxCoeff (pathMeanFlux D G.level (D.eps (G.level - 1))
-        (familyLiftData D G.level p.val A.1 (D.eps (G.level - 1)) (pathEdges G π p A))
-        (Cc p.val A.1) n.val t) d word 0)) := by
+        (familyLiftData D G.level p.val A.val (D.eps (G.level - 1)) (pathEdges G π p A))
+        (Cc p.val A.val) n.val t) d word 0)) := by
   have hΛ₁ : 1 ≤ D.Λ := by omega
   have hκ : 0 ≤ D.κ D.term := by
     rw [← weakData_kap_terminal D D.term le_rfl]

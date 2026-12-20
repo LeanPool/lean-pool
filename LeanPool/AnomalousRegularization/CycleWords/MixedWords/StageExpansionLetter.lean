@@ -866,7 +866,7 @@ theorem stageExp_letter_key {m : ℕ} {Ks : Fin Nw → ℕ}
     b1wLetterExpansion F θ l x e β₀ k r ψ =
       ∑ x' : ι, ∑ β' : {β' // β' ∈ momentIndices (b1wLevelMoments m Ks l.castSucc)},
         ∑ b' : Fin (Module.finrank ℝ (h x')),
-          stagePair θ (fun y => momentWeight β'.1 y *
+          stagePair θ (fun y => momentWeight β'.val y *
             inner ℝ (stdOrthonormalBasis ℝ (h x') b') (planeValue (F.u l.castSucc x' r) y))
             (b1wLetterPart F θ l x e β₀ k r ψ (⟨l.castSucc, x', β', b'⟩ : B1WIndex ι h Nw m Ks)) :=
               by
@@ -882,7 +882,7 @@ theorem stageExp_letter_key {m : ℕ} {Ks : Fin Nw → ℕ}
       ∀ γ ∈ (F.letters l).edge x x' ⟨d, hd⟩, ∀ α : DerivativeWord2 (d - 1),
       ∀ s ∈ Finset.Icc (if (F.letters l).positive then 1 else 0) (F.letters l).slow,
       ∀ ω : DerivativeWord2 s,
-        (fun z => stageLetterR F θ l x e β₀ k r ψ x' β'.1 b' d hd γ α s ω z) ∈ stageTests := by
+        (fun z => stageLetterR F θ l x e β₀ k r ψ x' β'.val b' d hd γ α s ω z) ∈ stageTests := by
     intro β' b' d _ hd γ hγ α s hs ω
     refine stageTests_const_mul_mem _ (stageTests_const_mul_mem _ (stageTests_sum_mem _ _
       fun a ha => stageTests_ite_mem _ ?_))
@@ -893,21 +893,21 @@ theorem stageExp_letter_key {m : ℕ} {Ks : Fin Nw → ℕ}
     omega
   have step1 : ∀ (β' : {β' // β' ∈ momentIndices (b1wLevelMoments m Ks l.castSucc)})
       (b' : Fin (Module.finrank ℝ (h x'))),
-      stagePair θ (fun y => momentWeight β'.1 y *
+      stagePair θ (fun y => momentWeight β'.val y *
             inner ℝ (stdOrthonormalBasis ℝ (h x') b') (planeValue (F.u l.castSucc x' r) y))
           (b1wLetterPart F θ l x e β₀ k r ψ (⟨l.castSucc, x', β', b'⟩ : B1WIndex ι h Nw m Ks)) =
-        letterBig F l x x' (fun d hd γ α s ω => stagePair θ (fun y => momentWeight β'.1 y *
+        letterBig F l x x' (fun d hd γ α s ω => stagePair θ (fun y => momentWeight β'.val y *
             inner ℝ (stdOrthonormalBasis ℝ (h x') b') (planeValue (F.u l.castSucc x' r) y))
-          (stageLetterR F θ l x e β₀ k r ψ x' β'.1 b' d hd γ α s ω)) := fun β' b' =>
-    (letterBig_pair F l x x' θ (hG _ _) (stageLetterR F θ l x e β₀ k r ψ x' β'.1 b')
+          (stageLetterR F θ l x e β₀ k r ψ x' β'.val b' d hd γ α s ω)) := fun β' b' =>
+    (letterBig_pair F l x x' θ (hG _ _) (stageLetterR F θ l x e β₀ k r ψ x' β'.val b')
       (hR β' b')).2
   rw [Finset.sum_congr rfl fun β' _ => Finset.sum_congr rfl fun b' _ => step1 β' b']
   have key : letterBig F l x x' (stageLetterL F θ l x e β₀ k r ψ x') =
       letterBig F l x x' (fun d hd γ α s ω =>
         ∑ β' : {β' // β' ∈ momentIndices (b1wLevelMoments m Ks l.castSucc)},
-          ∑ b' : Fin (Module.finrank ℝ (h x')), stagePair θ (fun y => momentWeight β'.1 y *
+          ∑ b' : Fin (Module.finrank ℝ (h x')), stagePair θ (fun y => momentWeight β'.val y *
             inner ℝ (stdOrthonormalBasis ℝ (h x') b') (planeValue (F.u l.castSucc x' r) y))
-          (stageLetterR F θ l x e β₀ k r ψ x' β'.1 b' d hd γ α s ω)) := by
+          (stageLetterR F θ l x e β₀ k r ψ x' β'.val b' d hd γ α s ω)) := by
     refine letterBig_congr F l x x' _ _ fun d hdm hd γ hγ α s hs ω => ?_
     have hs' := (Finset.mem_Icc.1 hs).2
     have hw := wordCount_sum ω
@@ -934,7 +934,7 @@ theorem stageExp_letterPart_mem {m : ℕ} {Ks : Fin Nw → ℕ}
     (hψp : AVenhance.IsZ2Periodic ψ) (i' : B1WIndex ι h Nw m Ks) :
     b1wLetterPart F θ l x e β₀ k r ψ i' ∈ stageTests := by
   have := (letterBig_pair F l x i'.2.1 θ (G := fun _ => (0 : ℝ)) (integrable_zero _ _ _)
-    (stageLetterR F θ l x e β₀ k r ψ i'.2.1 i'.2.2.1.1 i'.2.2.2) (by
+    (stageLetterR F θ l x e β₀ k r ψ i'.2.1 i'.2.2.1.val i'.2.2.2) (by
       intro d _ hd γ hγ α s hs ω
       refine stageTests_const_mul_mem _ (stageTests_const_mul_mem _ (stageTests_sum_mem _ _
         fun a ha => stageTests_ite_mem _ ?_))

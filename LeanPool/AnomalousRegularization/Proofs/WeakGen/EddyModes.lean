@@ -157,7 +157,7 @@ theorem sum_capOrder {M : Type*} [AddCommMonoid M] {D N : ℕ} (hN : N ≤ D)
   have hN' : ∑ d : Finset.Icc 2 N, f (capOrder hN d) = ∑ x ∈ Finset.Icc 2 N, g x := by
     rw [← Finset.sum_attach (Finset.Icc 2 N) g, Finset.univ_eq_attach]
     refine Finset.sum_congr rfl fun d _ => ?_
-    have hd : d.val ∈ Finset.Icc 2 D := (capOrder hN d).2
+    have hd : d.val ∈ Finset.Icc 2 D := (capOrder hN d).property
     simp only [hg, hd, ↓reduceDIte]
     rfl
   rw [hD, hN']

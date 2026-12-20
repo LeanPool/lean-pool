@@ -286,8 +286,8 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ 
   [∀ r, CompleteSpace (hr r)] in
 /-- **Clauses three and five of `CovarianceFluxRegularityStatement` from the first two.** -/
 theorem menuCovFlux_split_of_contDiff (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N p depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (v : CompIn G.comps) (t : ℝ)
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (v : CompIn G.comps) (t : ℝ)
     (hT : ContDiff ℝ (2 * p : ℕ) (fun y => menuTemporalFlux Mn G m N p CcT g t v y))
     (hM : ContDiff ℝ (2 * p : ℕ) (fun y => menuMeanFluxE Mn G m N depth CcT
       (menuCovPRep Mn D m p g) t y v)) :
@@ -347,7 +347,7 @@ edges, at the cell times of the window of the pulse `k` and the slow offsets of 
 def HLArrayIdentities {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)]
     [∀ r, InnerProductSpace ℝ (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (G : GenStage D hr Dm b j₀) (ρ : ℝ) (k : ℤ)
-    (CcT : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)) (g : ℕ)
+    (CcT : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)) (g : ℕ)
     (Cπ : ∀ h' : ℕ, StagePath G h' → ℕ → ℕ → LiftCoeff (Fin (h' + 1)) (fun _ => ℝ)) : Prop :=
   (∀ (n m : ℕ) (α : DerivativeWord2 m) (τ : ℝ),
     τ ∈ Set.Icc (D.slotStart G.level k / D.cellScaleSq G.level)
@@ -387,7 +387,7 @@ def HilbertLiftGradeZeroStatement : Prop :=
     (P : ProvParams) (Mn : SuccMenu) (G : GenStage D hr Dm b j₀),
     StageSuccessor.Input P Mn G → Mn.N + Dm + 2 ≤ Mn.sX → Mn.N + Dm + 2 ≤ Mn.sZ →
     ∀ (ρ : ℝ), ρ = Mn.lenFactor * liftLength D G.level →
-    ∀ (depth : ℕ) (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
+    ∀ (depth : ℕ) (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
       (k : ℤ) (hk : Odd k) (_hadm : IsAdmissibleChain D b j₀ G.level k (nativeChain G.level k)),
     IsLiftSequence (familyLiftData D G.level k (nativeChain G.level k) ρ
         (G.fam.fiber ⟨k, hk⟩ (G.actual ⟨k, hk⟩)))
@@ -396,9 +396,9 @@ def HilbertLiftGradeZeroStatement : Prop :=
       (CcT k) →
     ∀ τ ∈ Set.Icc (D.slotStart G.level k / D.cellScaleSq G.level)
       ((((k : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level),
-    ∀ (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root), (∀ s, ContDiff ℝ (⊤ : ℕ∞) (a s)) →
+    ∀ (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root), (∀ s, ContDiff ℝ (⊤ : ℕ∞) (a s)) →
     ∀ (n : ℕ) (X : Vec 2), X ∈ ladderOmega D b j₀ G.level k (nativeChain G.level k) ρ →
-    ∀ (j : Fin 2) (v : CompIn G.comps) (ℓ : hr v.1.root →L[ℝ] ℝ),
+    ∀ (j : Fin 2) (v : CompIn G.comps) (ℓ : hr v.val.root →L[ℝ] ℝ),
     (∀ (C0 : ℕ → ℕ → LiftCoeff (Fin 1) (fun _ => ℝ)),
       IsLiftSequence (familyLiftData (Dm := Dm) (hv := fun _ : Fin 1 => ℝ) D G.level k
           (nativeChain G.level k) ρ (fun _ _ _ => []))
@@ -464,10 +464,10 @@ def CovMeanJetStatement : Prop :=
     [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)]
     [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (P : ProvParams) (Mn : SuccMenu) (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)),
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)),
     SplitInput P Mn G G' depth CcT →
     ∀ (K : ℕ), Mn.N + Dm + 4 * Mn.p ≤ K →
-    ∀ (t : ℝ) (x : Vec 2) (g₁ g₂ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root),
+    ∀ (t : ℝ) (x : Vec 2) (g₁ g₂ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root),
       (∀ v, ContDiff ℝ (K : ℕ) (fun y => g₁ t y v)) →
       (∀ v, ContDiff ℝ (K : ℕ) (fun y => g₂ t y v)) →
       (∀ v (r : ℕ) (I : DerivativeWord2 r), r ≤ K →
@@ -487,9 +487,9 @@ def SourceMeanSmoothStatement : Prop :=
     [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ) (Mn : SuccMenu)
     (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)),
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)),
     SplitInput P Mn G G' depth CcT →
-    ∀ (g : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root),
+    ∀ (g : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root),
       (∀ v, ContDiff ℝ (⊤ : ℕ∞) (fun y => g y v)) →
     ∀ (v : CompIn G.comps) (t : ℝ) (x : Vec 2),
       rootReadout P seedK freshK φ₀ G G' .plain G.level (D.eps (G.level - 1)) Mn.η0
@@ -608,11 +608,11 @@ def SourceMeanLeftStatement : Prop :=
     [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ) (Mn : SuccMenu)
     (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)),
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)),
     SplitInput P Mn G G' depth CcT → ∀ (W : SplitWitness P Mn G G')
-      (g : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root),
+      (g : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root),
       (∀ v, ContDiff ℝ (⊤ : ℕ∞) (fun y => g y v)) →
-    ∀ (v : CompIn G.comps) (t : ℝ) (x : Vec 2) (ℓ : hr v.1.root →L[ℝ] ℝ) (j : Fin 2),
+    ∀ (v : CompIn G.comps) (t : ℝ) (x : Vec 2) (ℓ : hr v.val.root →L[ℝ] ℝ) (j : Fin 2),
       ℓ ((rootReadout P seedK freshK φ₀ G G' .plain G.level (D.eps (G.level - 1)) Mn.η0
             (fun _ => g) v t x -
           diagReadout G G' G.level (D.eps (G.level - 1)) Mn.η0 (fun _ => g) v t x) j) =
@@ -626,11 +626,11 @@ def SourceMeanRightStatement : Prop :=
     [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (P : ProvParams) (Mn : SuccMenu)
     (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)),
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)),
     SplitInput P Mn G G' depth CcT → ∀ (W : SplitWitness P Mn G G')
-      (g : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root),
+      (g : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root),
       (∀ v, ContDiff ℝ (⊤ : ℕ∞) (fun y => g y v)) →
-    ∀ (v : CompIn G.comps) (t : ℝ) (x : Vec 2) (ℓ : hr v.1.root →L[ℝ] ℝ) (j : Fin 2),
+    ∀ (v : CompIn G.comps) (t : ℝ) (x : Vec 2) (ℓ : hr v.val.root →L[ℝ] ℝ) (j : Fin 2),
       ℓ ((covMeanAt Mn G G.level Mn.N Mn.p depth CcT (fun _ => g) v t x) j) =
         pathSide W depth g v ℓ t x j
 
@@ -641,11 +641,11 @@ def SourceMeanMatchStatement : Prop :=
     [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (P : ProvParams) (Mn : SuccMenu)
     (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)),
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)),
     SplitInput P Mn G G' depth CcT → ∀ (W : SplitWitness P Mn G G')
-      (g : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root),
+      (g : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root),
       (∀ v, ContDiff ℝ (⊤ : ℕ∞) (fun y => g y v)) →
-    ∀ (v : CompIn G.comps) (t : ℝ) (x : Vec 2) (ℓ : hr v.1.root →L[ℝ] ℝ),
+    ∀ (v : CompIn G.comps) (t : ℝ) (x : Vec 2) (ℓ : hr v.val.root →L[ℝ] ℝ),
       sourceSide W g v ℓ t x = pathSide W depth g v ℓ t x
 
 /-- **The identity for smooth fields from its three steps.** -/

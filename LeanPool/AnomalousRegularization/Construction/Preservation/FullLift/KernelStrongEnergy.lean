@@ -784,7 +784,7 @@ theorem diagSqrt_apply_basis (J : Matrix (Fin 2) (Fin 2) ℝ) (i : Fin 2) :
     Matrix.toLin' (diagSqrt J) (basisVec i) = Real.sqrt (J i i) • basisVec i := by
   ext a
   fin_cases i <;> fin_cases a <;>
-    simp [diagSqrt, Matrix.mulVecLin_apply, Matrix.mulVec, basisVec, Matrix.diagonal_apply]
+    simp [diagSqrt, Matrix.mulVec, basisVec, Matrix.diagonal_apply]
 
 theorem sampledEllipse_apply_basis (D : OCData) (b : ℕ) (s ti : ℝ) (li : ℤ) (i : Fin 2) :
     Matrix.toLin' (sampledEllipse D b s ti li) (basisVec i) =

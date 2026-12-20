@@ -669,7 +669,7 @@ theorem b1w_crude_H3s {K : ScalarConstants} {g₁ : ℝ}
     (Dθ : B1WIndex ι h Nw m Ks → ℝ → RawJet2 1 ℂ) (src : B1WIndex ι h Nw m Ks → ℝ → Vec 2 → ℂ)
     (Fl : B1WIndex ι h Nw m Ks → ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => ℂ))
     (hval : ∀ i, ∀ t ∈ Icc F.a F.b, cellValue (Dθ i) t =ᵐ[volume.restrict AVenhance.unitCube]
-      planeBlochC θ (fun y => momentWeight i.2.2.1.1 y *
+      planeBlochC θ (fun y => momentWeight i.2.2.1.val y *
         inner ℝ (stdOrthonormalBasis ℝ (h i.2.1) i.2.2.2) (planeValue (F.u i.1 i.2.1 t) y)))
     (hmem : ∀ i, ∀ t ∈ Icc F.a F.b,
       MemLp (cellValue (Dθ i) t) 2 (volume.restrict AVenhance.unitCube))
@@ -817,7 +817,7 @@ theorem b1w_good_stage_ae {K : ScalarConstants} {g₁ : ℝ}
     (Dθ : B1WIndex ι h Nw m Ks → ℝ → RawJet2 1 ℂ) (src : B1WIndex ι h Nw m Ks → ℝ → Vec 2 → ℂ)
     (Fl : B1WIndex ι h Nw m Ks → ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => ℂ)) (r : ℝ)
     (hval : ∀ i, cellValue (Dθ i) r =ᵐ[volume.restrict AVenhance.unitCube]
-      planeBlochC θ (fun y => momentWeight i.2.2.1.1 y *
+      planeBlochC θ (fun y => momentWeight i.2.2.1.val y *
         inner ℝ (stdOrthonormalBasis ℝ (h i.2.1) i.2.2.2) (planeValue (F.u i.1 i.2.1 r) y)))
     (hmem : ∀ i, MemLp (cellValue (Dθ i) r) 2 (volume.restrict AVenhance.unitCube))
     (hsrc : ∀ i, MemLp (src i r) 2 (volume.restrict AVenhance.unitCube) ∧
@@ -948,7 +948,7 @@ theorem b1w_crude_H4 {K : ScalarConstants} {g₁ : ℝ}
     (Dθ : B1WIndex ι h Nw m Ks → ℝ → RawJet2 1 ℂ) (src : B1WIndex ι h Nw m Ks → ℝ → Vec 2 → ℂ)
     (Fl : B1WIndex ι h Nw m Ks → ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => ℂ))
     (hval : ∀ i, ∀ t ∈ Icc F.a F.b, cellValue (Dθ i) t =ᵐ[volume.restrict AVenhance.unitCube]
-      planeBlochC θ (fun y => momentWeight i.2.2.1.1 y *
+      planeBlochC θ (fun y => momentWeight i.2.2.1.val y *
         inner ℝ (stdOrthonormalBasis ℝ (h i.2.1) i.2.2.2) (planeValue (F.u i.1 i.2.1 t) y)))
     (hmem : ∀ i, ∀ t ∈ Icc F.a F.b,
       MemLp (cellValue (Dθ i) t) 2 (volume.restrict AVenhance.unitCube))

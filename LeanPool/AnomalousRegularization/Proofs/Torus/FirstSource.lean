@@ -297,7 +297,7 @@ theorem pathEdges_shiftBase (hsh : G.IsShiftInvariant) {h : ℕ} (π : StagePath
   unfold pathEdges
   split_ifs with h1 h2
   · exact congrArg (fun γ => [γ]) (constituent_ext rfl
-      (funext fun I => hsh.1 p c c' n hc _ _ _ d.1 I) rfl)
+      (funext fun I => hsh.1 p c c' n hc _ _ _ d.val I) rfl)
   · rfl
   · rfl
 
@@ -572,21 +572,22 @@ theorem nonDiagonalTransferBaseShift :
     exact div_nonneg (sq_nonneg _) (hκ _).le
   obtain ⟨-, -, -, -, -, -, e, Cc, _, hLF, -, hmain⟩ := hsucc
   obtain ⟨hp, -, hfl, -⟩ := hmain v u γ
-  have hnd' : ¬ (e v u γ).1.IsDiag := by
+  have hnd' : ¬ (e v u γ).val.IsDiag := by
     have hdiag : ∀ s : SuccSource G, s.prov G.level = G'.prov v u γ → ¬ s.IsDiag := by
       intro s hps hdg
       cases s <;> simp only [SuccSource.IsDiag] at hdg
       exact hnd G.level (by rw [← hps]; rfl)
     exact hdiag _ hp.symm
   rw [hfl hnd' p c' d I t X z hd, hfl hnd' p c d I t X z hd, hc, recenter_shiftBase]
-  by_cases hadm : IsAdmissibleChain D b j₀ G'.level p.1 (c.1.recenter D (D.eps (G'.level - 1) • X))
-  · have hadm' : IsAdmissibleChain D b j₀ G'.level p.1
-        ((c.1.recenter D (D.eps (G'.level - 1) • X)).shiftBase n) := hadm
+  by_cases hadm : IsAdmissibleChain D b j₀ G'.level p.val (c.val.recenter D (D.eps
+    (G'.level - 1) • X))
+  · have hadm' : IsAdmissibleChain D b j₀ G'.level p.val
+        ((c.val.recenter D (D.eps (G'.level - 1) • X)).shiftBase n) := hadm
     rw [ite_eq_left hadm', ite_eq_left hadm]
     exact transferAt_shiftBase D _ _ _ _ _ t _ z n d I fun k hk d' I' =>
       fluxCoeff_fluxOp_shiftBase hζ hsh hτ hcs _ _ (hLF _) n hk _ d' I'
-  · have hadm' : ¬ IsAdmissibleChain D b j₀ G'.level p.1
-        ((c.1.recenter D (D.eps (G'.level - 1) • X)).shiftBase n) := hadm
+  · have hadm' : ¬ IsAdmissibleChain D b j₀ G'.level p.val
+        ((c.val.recenter D (D.eps (G'.level - 1) • X)).shiftBase n) := hadm
     rw [ite_eq_right hadm', ite_eq_right hadm]
 
 end AVRegularity.Providers.Torus
@@ -685,20 +686,21 @@ theorem diagonalSourceBaseShift :
     exact div_nonneg (sq_nonneg _) (hκ _).le
   obtain ⟨-, -, -, -, -, -, e, _, Cc0, -, hDL, hmain⟩ := hsucc
   obtain ⟨hp, -, -, hfl⟩ := hmain v u γ
-  have hdg' : (e v u γ).1.IsDiag := by
+  have hdg' : (e v u γ).val.IsDiag := by
     obtain ⟨m, hm⟩ := hdg
-    have hps : (e v u γ).1.prov G.level = Prov.letter m .diag [] := hp ▸ hm
-    generalize (e v u γ).1 = s at hps ⊢
+    have hps : (e v u γ).val.prov G.level = Prov.letter m .diag [] := hp ▸ hm
+    generalize (e v u γ).val = s at hps ⊢
     cases s with
     | letterDiag => trivial
     | _ => simp [SuccSource.prov] at hps
   rw [hfl hdg' p c' d I t X z hd, hfl hdg' p c d I t X z hd, hc, recenter_shiftBase]
-  by_cases hadm : IsAdmissibleChain D b j₀ G'.level p.1 (c.1.recenter D (D.eps (G'.level - 1) • X))
-  · have hadm' : IsAdmissibleChain D b j₀ G'.level p.1
-        ((c.1.recenter D (D.eps (G'.level - 1) • X)).shiftBase n) := hadm
+  by_cases hadm : IsAdmissibleChain D b j₀ G'.level p.val (c.val.recenter D (D.eps
+    (G'.level - 1) • X))
+  · have hadm' : IsAdmissibleChain D b j₀ G'.level p.val
+        ((c.val.recenter D (D.eps (G'.level - 1) • X)).shiftBase n) := hadm
     rw [ite_eq_left hadm', ite_eq_left hadm, firstSourceFlux_shiftBase hζ hτ hcs hDL]
-  · have hadm' : ¬ IsAdmissibleChain D b j₀ G'.level p.1
-        ((c.1.recenter D (D.eps (G'.level - 1) • X)).shiftBase n) := hadm
+  · have hadm' : ¬ IsAdmissibleChain D b j₀ G'.level p.val
+        ((c.val.recenter D (D.eps (G'.level - 1) • X)).shiftBase n) := hadm
     rw [ite_eq_right hadm', ite_eq_right hadm]
 
 end AVRegularity.Providers.Torus

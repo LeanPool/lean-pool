@@ -55,7 +55,7 @@ abbrev CovGLabel (k : ℤ) :=
 abbrev CovGLb (k : ℤ) := meanLetter (fLiftData F k) (F.CcT k)
 
 /-- The glued mean letter on the frame's observation window. -/
-abbrev CovGCE (Lb : ℤ → ℕ → ℕ → MeanCoeff (CompIn F.G.comps) (fun v => hr v.1.root)) :=
+abbrev CovGCE (Lb : ℤ → ℕ → ℕ → MeanCoeff (CompIn F.G.comps) (fun v => hr v.val.root)) :=
   ceLetter (ocObsPulses D.α D.q D.Λ F.m F.tp (F.tp + fTobs F))
     (fun k => F.G.actualFamily.weight (oddSlotOf k))
     (ocEll D.q D.Λ F.m (D.κ F.m) ^ 2) (fRho F)
@@ -235,7 +235,7 @@ theorem CovGNativeCE_budget {Acl ell : ℕ} {CG CW : ℕ → ℝ} {Ca Sb : ℝ}
       (((wKlift Dm F.depth F.N Acl ell + 1 : ℕ) : ℕ∞) : WithTop ℕ∞) := by exact_mod_cast hK
   have hbound := (Classical.choose_spec (ceLetter_means_bound.{0, 0} F.N Dm K
     (CycleComparison.Charts.chartJetConst (2 ^ 25) (2 ^ (-25 : ℤ))))).2
-      (ι := CompIn F.G.comps) (h := fun v => hr v.1.root)
+      (ι := CompIn F.G.comps) (h := fun v => hr v.val.root)
   have hb := hbound
     (ocObsPulses D.α D.q D.Λ F.m F.tp (F.tp + fTobs F))
     (fun k => F.G.actualFamily.weight (oddSlotOf k))
@@ -696,11 +696,11 @@ theorem CovGNativeGrade_data {Acl ell : ℕ} {CG CW : ℕ → ℝ} {Ca Sb : ℝ}
      (hN : 1 ≤ F.N)
     (hfamily : CovGFamily F) (hSb : 0 ≤ Sb)
     (rs : Finset ℕ) (hrs : ∀ hh ∈ rs, hh ≤ F.depth)
-    (f : ℝ → Vec 2 → ∀ v : CompIn F.G.comps, hr v.1.root)
+    (f : ℝ → Vec 2 → ∀ v : CompIn F.G.comps, hr v.val.root)
     (hf : ∀ v, ∀ t ∈ Set.Icc F.tp (F.tp + fTobs F),
       ContDiff ℝ ((K + (F.N + Dm) + 1 : ℕ) : ℕ∞) (fun y => f t y v))
     (hp : ∀ v, ∀ t ∈ Set.Icc F.tp (F.tp + fTobs F), IsZ2Periodic (fun y => f t y v)) :
-    Nonempty (CovTruncCoefficientData (h := fun v : CompIn F.G.comps => hr v.1.root)
+    Nonempty (CovTruncCoefficientData (h := fun v : CompIn F.G.comps => hr v.val.root)
       K (F.N + Dm) F.tp (F.tp + fTobs F) (fRho F)
       (covTruncGradientCoefficientConst K (F.N + Dm) *
         (D.κ (F.m - 1) * CovGNativeCEConst F.N Dm K
@@ -713,7 +713,7 @@ theorem CovGNativeGrade_data {Acl ell : ℕ} {CG CW : ℕ → ℝ} {Ca Sb : ℝ}
   have hb := fun v u => CovGNativeGrade_budget F law p K hK g hfamily rs hrs v u
   have hSchur := CovGNativeGrade_schur F law p K g hfamily hSb rs
   apply covTruncCoefficientData_of_scalar_letters
-    (h := fun v : CompIn F.G.comps => hr v.1.root)
+    (h := fun v : CompIn F.G.comps => hr v.val.root)
     (CovGNativeGradeCoefficient F rs) g.rho_pos (F.G.mass law) _
     (CovGNativeGradePrice F law p K rs)
   · intro v u

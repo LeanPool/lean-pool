@@ -849,7 +849,7 @@ theorem energyChain : EnergyChainStatement := by
     exact gfbCovPoly_mono (fbCovConst_nonneg hρ _ _) (h1.trans h2) A.pT
   have hCf : 0 ≤ covPolyConst (4 * ((A.Khat Kout : ℕ) : ℝ) ^ 2) A.pT :=
     Finset.sum_nonneg fun l _ => div_nonneg (pow_nonneg (by positivity) l) (Nat.cast_nonneg _)
-  have hstep := energyCovStep (h := fun v : CompIn c.Gw.comps => ScalarH v.1.root)
+  have hstep := energyCovStep (h := fun v : CompIn c.Gw.comps => ScalarH v.val.root)
     (K := kc + 1 + (A.NT + A.Dt)) (K' := kc + (A.NT + A.Dt)) (p := A.pT) (L := A.Khat Kout)
     (m := rpord A ℓ) (by omega) hkc (by omega) hρ (fun t => termCovPrimitive c.D M c.tp t)
     (c.D.κ (M - 1)) c.tp (c.a + A.T₀) _ hCf (c.Gw.mass c.lawW) hπW (reconW c kc hW) (eZr c)

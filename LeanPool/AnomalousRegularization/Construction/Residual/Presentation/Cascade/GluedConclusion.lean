@@ -447,11 +447,11 @@ theorem rhoEnh_eq (cr : ℝ) : rhoEnh D cr F.m = cr * fRho F := rfl
 theorem flux_sub {kc : ℕ} {cr σ₀ : ℝ} {Lc : ℕ} {θ₁ θ₂ Ain Cfl : ℝ}
     (hκ : 0 < D.κ (F.m - 1)) (hπ : ∀ v, 0 < F.G.mass law v)
     {F1 F2 F3 : ∀ v : CompIn F.G.comps, ℝ →
-      TorusHk kc (PiLp 2 (fun _ : Fin 2 => hr v.1.root))}
+      TorusHk kc (PiLp 2 (fun _ : Fin 2 => hr v.val.root))}
     (h1 : FrameCovTruncReal F law kc cr Ain Cfl F1)
     (h2 : FrameFrontierReal F law kc cr θ₁ θ₂ Ain Cfl F2)
     (h3 : FrameFilterReal F law kc cr σ₀ Lc Ain Cfl F3) :
-    FluxMassLe (ι := CompIn F.G.comps) (h := fun v => hr v.1.root) (K := fun _ => kc)
+    FluxMassLe (ι := CompIn F.G.comps) (h := fun v => hr v.val.root) (K := fun _ => kc)
       (D.κ (F.m - 1)) (rhoEnh D cr F.m) (F.G.mass law) (Set.Icc F.tp F.tf)
       (frameReconFc F F1 F2 F3)
       (Cfl * fTT F cr σ₀ Lc θ₁ θ₂ * Ain) := by
@@ -502,11 +502,11 @@ theorem flux_slow' {kc : ℕ} {cr σ₀ : ℝ} {Lc : ℕ} {θ₁ θ₂ Ain Cfl C
     (hcr : 0 < cr) (hκ : 0 < D.κ (F.m - 1)) (hπ : ∀ v, 0 < F.G.mass law v)
     (hAt : 0 ≤ Ain * fTT F cr σ₀ Lc θ₁ θ₂) (hCfs : radiusChangeFactor cr⁻¹ kc * Cfl ≤ Cfs)
     {F1 F2 F3 : ∀ v : CompIn F.G.comps, ℝ →
-      TorusHk kc (PiLp 2 (fun _ : Fin 2 => hr v.1.root))}
+      TorusHk kc (PiLp 2 (fun _ : Fin 2 => hr v.val.root))}
     (h1 : FrameCovTruncReal F law kc cr Ain Cfl F1)
     (h2 : FrameFrontierReal F law kc cr θ₁ θ₂ Ain Cfl F2)
     (h3 : FrameFilterReal F law kc cr σ₀ Lc Ain Cfl F3) :
-    FluxMassLe (ι := CompIn F.G.comps) (h := fun v => hr v.1.root) (K := fun _ => kc)
+    FluxMassLe (ι := CompIn F.G.comps) (h := fun v => hr v.val.root) (K := fun _ => kc)
       (D.κ (F.m - 1)) (fRho F) (F.G.mass law) (Set.Icc F.tp F.tf)
       (frameReconFc F F1 F2 F3) (Cfs * Ain * fTT F cr σ₀ Lc θ₁ θ₂) := by
   have hsub := flux_sub F law hκ hπ h1 h2 h3
@@ -743,7 +743,7 @@ theorem gluedMeanCore (h : GluedIncomingFacts F) (Acl ℓ : ℕ)
     (hseq : FrameReconSeqAt F Acl ℓ)
     (hset : ∃ qs qf par V bM, FrameReconSettingBody F law Acl ℓ CGl Cw' Ca Sb Cg qs qf par V bM)
     (r : ℕ) (hrH : r ≤ F.depth) :
-    ∀ a : ℝ → Vec 2 → ∀ v : CompIn F.G.comps, hr v.1.root,
+    ∀ a : ℝ → Vec 2 → ∀ v : CompIn F.G.comps, hr v.val.root,
       (∀ t, ContDiff ℝ (⊤ : ℕ∞) (a t)) → (∀ t, IsZ2Periodic (a t)) →
       ∀ t ∈ Set.Icc F.tp (F.tp + fTobs F), ∀ (y : Vec 2) (v : CompIn F.G.comps),
         gluedMean (ocObsPulses D.α D.q D.Λ F.m F.tp (F.tp + fTobs F))

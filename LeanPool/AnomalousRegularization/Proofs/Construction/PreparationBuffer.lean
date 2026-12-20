@@ -67,19 +67,20 @@ theorem preparation_buffer (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 / 3)
         (CI * D.eps (m - 1) ^ (q * min (ocDelta α q / 4) τe)) G →
       IsActualSuccessor D (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
         (succMenu Mnat r₀ D₀ H J N p npad sX sZ (succEta0 α q s)) G G' →
-    ∀ (tp : ℝ) (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) →ₗ[ℝ]
-        (∀ v : CompIn G.comps, TorusHk Nout (hr v.1.root))),
+    ∀ (tp : ℝ) (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) →ₗ[ℝ]
+        (∀ v : CompIn G.comps, TorusHk Nout (hr v.val.root))),
       IsCommonPreparation law (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p) seedK freshK φ₀
         hφ₀
         G kI.cr Q CQ Cpr p Nout Naux s₀ tf tp Preg →
-    ∀ f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root),
+    ∀ f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root),
     ∀ (w : CompIn G.comps → ℝ), (w = fun _ => 1) ∨ w = G.marker law →
-    ∀ (U : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (hr v.1.root))
-      (Uw : ∀ v : CompIn G.comps, ℝ → TorusHk 1 (hr v.1.root))
-      (Uk : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (0 + succSchedD D₀ N p (H + 1) - 1) (hr u.1.root)),
+    ∀ (U : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (hr v.val.root))
+      (Uw : ∀ v : CompIn G.comps, ℝ → TorusHk 1 (hr v.val.root))
+      (Uk : ∀ v u (_ : G.fam.Γ v u),
+        ℝ → TorusHk (0 + succSchedD D₀ N p (H + 1) - 1) (hr u.val.root)),
       G.IsRegSolution (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p) seedK freshK φ₀ hφ₀
         (D.κ m) (streamVel (D.Φ m)) 0 s₀ tf f (fun _ _ => 0) (fun _ _ => 0) U Uw Uk →
-    ∀ t ∈ Set.Icc tp tf, ∃ Un : ∀ v : CompIn G.comps, TorusHk (2 * Jr) (hr v.1.root),
+    ∀ t ∈ Set.Icc tp tf, ∃ Un : ∀ v : CompIn G.comps, TorusHk (2 * Jr) (hr v.val.root),
       (∀ v, truncateTorusHk (Nat.zero_le _) (Un v) = U v t) ∧
       weightedNorm (rhoStar D kI.c₀ m) (G.mass law) w Un ≤ Cb * weightedNorm 1 (G.mass law) w f  :=
         by
@@ -144,7 +145,7 @@ theorem preparation_buffer (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 / 3)
   let P := succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p
   let Mn := succMenu Mnat r₀ D₀ H J N p npad sX sZ (succEta0 α q s)
   have hprod : kI.Hprod = kI.G0 + Mn.H + 1 := hkparams.2.2
-  have hseedbirths : ∀ v : CompIn seed.comps, v.1.births = [] := hseed.2.1
+  have hseedbirths : ∀ v : CompIn seed.comps, v.val.births = [] := hseed.2.1
   have hsolkap : G.IsRegSolution P seedK freshK φ₀ hφ₀ (D.kap G.level)
       (streamVel (D.Φ G.level)) 0 s₀ tf f (fun _ _ => 0) (fun _ _ => 0) U Uw Uk := by
     simpa only [OCData.kap, Nat.min_eq_left hlevelterm] using hsol

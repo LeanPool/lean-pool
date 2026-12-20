@@ -299,7 +299,7 @@ structure WeakEntrySchedule {plan : WeakEntryGluePlan} {B : WeakCoefficientBase}
     tq i ≤ tq (i + 1) + 2 * ocTauPP x.D.α x.D.q x.D.Λ i ∧
     tq i ∈ ocQuietTimes x.D.α x.D.q x.D.Λ x.D.ζ i
   /-- Pulse-indexed lift coefficients for the levelwise readouts. -/
-  CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (g.stage i).comps) (fun v => ScalarH v.1.root)
+  CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (g.stage i).comps) (fun v => ScalarH v.val.root)
   lifts : ∀ i, x.M < i → i ≤ x.M + A.Jw →
     IsWeakReadoutLifts i A.Nw (A.Jw * A.Rw) R.sX R.sZ (g.stage i) (CcR i)
   /-- Scalar readout map at each level and time. -/
@@ -317,7 +317,7 @@ structure WeakEntryReduced {plan : WeakEntryGluePlan} {B : WeakCoefficientBase}
   Urw : (i : ℕ) → ∀ v : CompIn (g.stage i).comps, ℝ → TorusHk (R.Kw + 1) (ScalarH v.val.root)
   /-- Edgewise Sobolev representatives for the reduced system. -/
   Urk : (i : ℕ) → ∀ v u (_ : (g.stage i).fam.Γ v u), ℝ → TorusHk (R.Kw + x.Dm - 1) (ScalarH
-    u.1.root)
+    u.val.root)
   reduction : IsWeakReduction x.P A.φ₀ A.hφ₀ R.nW x.M A.Jw R.Kw 0 x.a (x.a + A.T₀)
     θ g.stage s.tq Ur Urw Urk
 
@@ -334,8 +334,8 @@ structure WeakEntryPair {plan : WeakEntryGluePlan} {B : WeakCoefficientBase}
   /-- One-higher-order representative of the comparison trajectory. -/
   Vw : ∀ v : CompIn g.Gw.comps, ℝ → TorusHk (R.Kw + 1) (ScalarH v.val.root)
   /-- Edgewise Sobolev representatives of the transported reduction. -/
-  Uk : ∀ v u (_ : g.Gw.fam.Γ v u), ℝ → TorusHk (R.Kw + x.Dm - 1) (ScalarH u.1.root)
+  Uk : ∀ v u (_ : g.Gw.fam.Γ v u), ℝ → TorusHk (R.Kw + x.Dm - 1) (ScalarH u.val.root)
   /-- Edgewise Sobolev representatives of the comparison trajectory. -/
-  Vk : ∀ v u (_ : g.Gw.fam.Γ v u), ℝ → TorusHk (R.Kw + x.Dm - 1) (ScalarH u.1.root)
+  Vk : ∀ v u (_ : g.Gw.fam.Γ v u), ℝ → TorusHk (R.Kw + x.Dm - 1) (ScalarH u.val.root)
 
 end AVRegularity.WeakEntryProofs.Assembly

@@ -38,7 +38,7 @@ theorem native_reg_solution_exists (P : ProvParams) (seedK freshK : ℕ → Kern
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (G : GenStage D hr Dm bw j₀)
     {a b ρ ν : ℝ} {k : ℕ}
     (R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G.comps => hr v.val.root)
-      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.1.root) a b ρ ν k Dm)
+      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.val.root) a b ρ ν k Dm)
     (hB : R.B = (fun (v u : CompIn G.comps) (γ : G.fam.Γ v u)
       (d : ↥(Finset.Icc 2 Dm)) => G.physCoeff v u γ d.val))
     (hC : R.C = (fun (v u : CompIn G.comps) (_ : G.fam.Γ v u) =>
@@ -140,16 +140,16 @@ theorem uniform_native_diagonal_exists_jet_bounds (bw : ℝ) (hb : 0 < bw) (n : 
       ∀ (L : ℕ) (θ : ℝ), 0 ≤ θ →
       ∀ (f : GenSort.Sem .ctx)
         (F : OddSlot → ChainData → (n : ℕ) → ℝ → ChainParamsC n → ℂ),
-        IsHolExtension D bw j₀ G.level p.1 f (F p) →
+        IsHolExtension D bw j₀ G.level p.val f (F p) →
         ctxSize D bw j₀ G.level F mres L ≤ ENNReal.ofReal θ →
         (∀ (ctx : StageCtx D bw j₀ G.level p) (t : ℝ),
-          t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1 → ∀ X z : Vec 2,
+          t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val → ∀ X z : Vec 2,
           G.fam.flux p ctx v u γ d I t X z c =
-            if IsAdmissibleChain D bw j₀ G.level p.1
+            if IsAdmissibleChain D bw j₀ G.level p.val
               (ctx.val.recenter D (D.eps (G.level - 1) • X))
             then f t (ctx.val.recenter D (D.eps (G.level - 1) • X)) z else 0) →
       ∀ e : ℝ, 0 < e → ∀ ρ : ℝ, 0 ≤ ρ →
-      ∀ t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1,
+      ∀ t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val,
         ContDiff ℝ (n : ℕ∞) (fun X : Vec 2 =>
           G.fam.flux p (nativeStageContext G hi hj p X) v u γ d I t 0 (e⁻¹ • X) c) ∧
         ∀ j, j ≤ n → ∀ Y : Vec 2,
@@ -203,17 +203,17 @@ theorem uniform_native_dimensional_diagonal_exists_jet_bounds (bw : ℝ) (hb : 0
       ∀ (L : ℕ) (θ : ℝ), 0 ≤ θ →
       ∀ (f : GenSort.Sem .ctx)
         (F : OddSlot → ChainData → (n : ℕ) → ℝ → ChainParamsC n → ℂ),
-        IsHolExtension D bw j₀ G.level p.1 f (F p) →
+        IsHolExtension D bw j₀ G.level p.val f (F p) →
         ctxSize D bw j₀ G.level F mres L ≤ ENNReal.ofReal θ →
         (∀ (ctx : StageCtx D bw j₀ G.level p) (t : ℝ),
-          t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1 → ∀ X z : Vec 2,
+          t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val → ∀ X z : Vec 2,
           G.fam.flux p ctx v u γ d I t X z c =
-            if IsAdmissibleChain D bw j₀ G.level p.1
+            if IsAdmissibleChain D bw j₀ G.level p.val
               (ctx.val.recenter D (D.eps (G.level - 1) • X))
             then f t (ctx.val.recenter D (D.eps (G.level - 1) • X)) z else 0) →
-      (G.actual p).1 = nativeChain G.level p.1 →
+      (G.actual p).val = nativeChain G.level p.val →
       ∀ (ν e : ℝ), 0 < e → ∀ ρ : ℝ, 0 ≤ ρ →
-      ∀ t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1,
+      ∀ t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val,
         ContDiff ℝ (n : ℕ∞) (fun X : Vec 2 =>
           G.fam.dimFlux ν e (D.eps (G.level - 1)) p (G.actual p) v u γ d I t X (e⁻¹ • X) c) ∧
         ∀ j, j ≤ n → ∀ Y : Vec 2,
@@ -263,17 +263,17 @@ theorem uniform_native_actual_scaled_mixed_exists_jet_bounds (bw : ℝ) (hb : 0 
       ∀ (L : ℕ) (θ : Fin 2 → ℝ), (∀ c, 0 ≤ θ c) →
       ∀ (f : Fin 2 → GenSort.Sem .ctx)
         (F : Fin 2 → OddSlot → ChainData → (n : ℕ) → ℝ → ChainParamsC n → ℂ),
-        (∀ c, IsHolExtension D bw j₀ G.level p.1 (f c) (F c p)) →
+        (∀ c, IsHolExtension D bw j₀ G.level p.val (f c) (F c p)) →
         (∀ c, ctxSize D bw j₀ G.level (F c) mres L ≤ ENNReal.ofReal (θ c)) →
         (∀ c (ctx : StageCtx D bw j₀ G.level p) (t : ℝ),
-          t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1 → ∀ X z : Vec 2,
+          t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val → ∀ X z : Vec 2,
           G.fam.flux p ctx v u γ d I t X z c =
-            if IsAdmissibleChain D bw j₀ G.level p.1
+            if IsAdmissibleChain D bw j₀ G.level p.val
               (ctx.val.recenter D (D.eps (G.level - 1) • X))
             then f c t (ctx.val.recenter D (D.eps (G.level - 1) • X)) z else 0) →
-      (G.actual p).1 = nativeChain G.level p.1 →
+      (G.actual p).val = nativeChain G.level p.val →
       ∀ (lam : ℝ), 0 ≤ lam →
-      ∀ t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1,
+      ∀ t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val,
       ∀ r q : ℕ, r + q ≤ n → ∀ X z : Vec 2,
         ‖iteratedFDeriv ℝ r (fun Y => iteratedFDeriv ℝ q
           (fun w => G.fam.flux p (G.actual p) v u γ d I t (lam • Y) w) z) X‖ ≤
@@ -323,7 +323,7 @@ theorem native_reg_solution_exists_higher (P : ProvParams) (seedK freshK : ℕ �
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (G : GenStage D hr Dm bw j₀)
     {a b ρ ν : ℝ} {k : ℕ}
     (R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn G.comps => hr v.val.root)
-      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.1.root) a b ρ ν 0 Dm)
+      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.val.root) a b ρ ν 0 Dm)
     (hB : R.B = (fun (v u : CompIn G.comps) (γ : G.fam.Γ v u)
       (d : ↥(Finset.Icc 2 Dm)) => G.physCoeff v u γ d.val))
     (hC : R.C = (fun (v u : CompIn G.comps) (_ : G.fam.Γ v u) =>
@@ -437,29 +437,29 @@ theorem uniform_native_sampled_flux_exists_jet_bounds (bw : ℝ) (hb : 0 < bw) (
       ∀ (L : ℕ) (θ : ℝ), 0 ≤ θ →
       ∀ (f : GenSort.Sem .ctx)
         (F : OddSlot → ChainData → (n : ℕ) → ℝ → ChainParamsC n → ℂ),
-        IsHolExtension D bw j₀ G.level p.1 f (F p) →
+        IsHolExtension D bw j₀ G.level p.val f (F p) →
         ctxSize D bw j₀ G.level F mres L ≤ ENNReal.ofReal θ →
         (∀ (ctx : StageCtx D bw j₀ G.level p) (t : ℝ),
-          t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1 → ∀ X z : Vec 2,
+          t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val → ∀ X z : Vec 2,
           G.fam.flux p ctx v u γ d I t X z c =
-            if IsAdmissibleChain D bw j₀ G.level p.1
+            if IsAdmissibleChain D bw j₀ G.level p.val
               (ctx.val.recenter D (D.eps (G.level - 1) • X))
             then f t (ctx.val.recenter D (D.eps (G.level - 1) • X)) z else 0) →
-      (G.actual p).1 = nativeChain G.level p.1 →
+      (G.actual p).val = nativeChain G.level p.val →
       ∀ (ν e : ℝ), 0 < e → ∀ ρ : ℝ, 0 < ρ →
-      ∀ t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1,
+      ∀ t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val,
       ∀ (Cchart R : ℝ), 1 ≤ Cchart → ρ ≤ R →
-      ChartTransport.JetBound (fun y => D.flowOf (G.level - 1) (D.slotAnchor G.level p.1) y t)
+      ChartTransport.JetBound (fun y => D.flowOf (G.level - 1) (D.slotAnchor G.level p.val) y t)
         n Cchart R →
       ContDiff ℝ (n : ℕ∞) (fun X : Vec 2 =>
         G.fam.dimFlux ν e (D.eps (G.level - 1)) p (G.actual p) v u γ d I t
-          (D.flowOf (G.level - 1) (D.slotAnchor G.level p.1) X t)
-          (e⁻¹ • D.flowOf (G.level - 1) (D.slotAnchor G.level p.1) X t) c) ∧
+          (D.flowOf (G.level - 1) (D.slotAnchor G.level p.val) X t)
+          (e⁻¹ • D.flowOf (G.level - 1) (D.slotAnchor G.level p.val) X t) c) ∧
       ∀ j, j ≤ n → ∀ Y : Vec 2,
         ρ ^ j * ‖iteratedFDeriv ℝ j (fun X : Vec 2 =>
           G.fam.dimFlux ν e (D.eps (G.level - 1)) p (G.actual p) v u γ d I t
-            (D.flowOf (G.level - 1) (D.slotAnchor G.level p.1) X t)
-            (e⁻¹ • D.flowOf (G.level - 1) (D.slotAnchor G.level p.1) X t) c) Y‖ ≤
+            (D.flowOf (G.level - 1) (D.slotAnchor G.level p.val) X t)
+            (e⁻¹ • D.flowOf (G.level - 1) (D.slotAnchor G.level p.val) X t) c) Y‖ ≤
           (((j.factorial : ℝ) * Cchart ^ j *
             ∑ l ∈ Finset.range (j + 1), B l * (ρ * max (D.eps (G.level - 1))⁻¹ e⁻¹) ^ l) *
               ‖ν * e ^ (d - 2)‖) * θ := by
@@ -471,10 +471,10 @@ theorem uniform_native_sampled_flux_exists_jet_bounds (bw : ℝ) (hb : 0 < bw) (
     L θ hθ f F hHol hsize he ha ν e hepos ρ hρ.le t ht
   let raw : Vec 2 → ℝ := fun X => G.fam.dimFlux ν e (D.eps (G.level - 1))
     p (G.actual p) v u γ d I t X (e⁻¹ • X) c
-  let Ψ : Vec 2 → Vec 2 := fun X => D.flowOf (G.level - 1) (D.slotAnchor G.level p.1) X t
+  let Ψ : Vec 2 → Vec 2 := fun X => D.flowOf (G.level - 1) (D.slotAnchor G.level p.val) X t
   have hΨ : ContDiff ℝ (n : ℕ∞) Ψ :=
     (CycleReference.streamFlow_spatial_smooth (D.hΦ (G.level - 1))
-      (D.slotAnchor G.level p.1) t).of_le (by simp)
+      (D.slotAnchor G.level p.val) t).of_le (by simp)
   refine ⟨hreg.comp hΨ, ?_⟩
   intro j hjn Y
   have hh := positive_chart_composition_jet_bound raw Ψ j
@@ -505,29 +505,29 @@ theorem uniform_native_sampled_flux_exists_price (bw : ℝ) (hb : 0 < bw) (n : �
       ∀ (L : ℕ) (θ : ℝ), 0 ≤ θ →
       ∀ (f : GenSort.Sem .ctx)
         (F : OddSlot → ChainData → (n : ℕ) → ℝ → ChainParamsC n → ℂ),
-        IsHolExtension D bw j₀ G.level p.1 f (F p) →
+        IsHolExtension D bw j₀ G.level p.val f (F p) →
         ctxSize D bw j₀ G.level F mres L ≤ ENNReal.ofReal θ →
         (∀ (ctx : StageCtx D bw j₀ G.level p) (t : ℝ),
-          t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1 → ∀ X z : Vec 2,
+          t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val → ∀ X z : Vec 2,
           G.fam.flux p ctx v u γ d I t X z c =
-            if IsAdmissibleChain D bw j₀ G.level p.1
+            if IsAdmissibleChain D bw j₀ G.level p.val
               (ctx.val.recenter D (D.eps (G.level - 1) • X))
             then f t (ctx.val.recenter D (D.eps (G.level - 1) • X)) z else 0) →
-      (G.actual p).1 = nativeChain G.level p.1 →
+      (G.actual p).val = nativeChain G.level p.val →
       ∀ (ν e : ℝ), 0 < e → ∀ ρ : ℝ, 0 < ρ → ρ ≤ D.eps (G.level - 1) → ρ ≤ e →
-      ∀ t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1,
+      ∀ t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val,
       ∀ R : ℝ, ρ ≤ R →
-      ChartTransport.JetBound (fun y => D.flowOf (G.level - 1) (D.slotAnchor G.level p.1) y t)
+      ChartTransport.JetBound (fun y => D.flowOf (G.level - 1) (D.slotAnchor G.level p.val) y t)
         n Cchart R →
       ContDiff ℝ (n : ℕ∞) (fun X : Vec 2 =>
         G.fam.dimFlux ν e (D.eps (G.level - 1)) p (G.actual p) v u γ d I t
-          (D.flowOf (G.level - 1) (D.slotAnchor G.level p.1) X t)
-          (e⁻¹ • D.flowOf (G.level - 1) (D.slotAnchor G.level p.1) X t) c) ∧
+          (D.flowOf (G.level - 1) (D.slotAnchor G.level p.val) X t)
+          (e⁻¹ • D.flowOf (G.level - 1) (D.slotAnchor G.level p.val) X t) c) ∧
       ∀ j, j ≤ n → ∀ Y : Vec 2,
         ρ ^ j * ‖iteratedFDeriv ℝ j (fun X : Vec 2 =>
           G.fam.dimFlux ν e (D.eps (G.level - 1)) p (G.actual p) v u γ d I t
-            (D.flowOf (G.level - 1) (D.slotAnchor G.level p.1) X t)
-            (e⁻¹ • D.flowOf (G.level - 1) (D.slotAnchor G.level p.1) X t) c) Y‖ ≤
+            (D.flowOf (G.level - 1) (D.slotAnchor G.level p.val) X t)
+            (e⁻¹ • D.flowOf (G.level - 1) (D.slotAnchor G.level p.val) X t) c) Y‖ ≤
           (Csample * ‖ν * e ^ (d - 2)‖) * θ := by
   obtain ⟨B, hB, hC⟩ := uniform_native_sampled_flux_exists_jet_bounds bw hb n
   refine ⟨sampledJetConstant n Cchart B,
@@ -606,14 +606,14 @@ theorem uniform_context_certified_sampled_flux_price (bw : ℝ) (hb : 0 < bw) (n
       G.IsContextCertified k → ∀ (_hi : 1 ≤ G.level) (_hj : j₀ ≤ G.level),
       0 < D.eps (G.level - 1) → G.IsSlotTransverse →
       ∀ (v u : CompIn G.comps) (γ : G.fam.Γ v u),
-      0 ≤ compReserve k v.1 → compReserve k v.1 ≤ 2 →
+      0 ≤ compReserve k v.val → compReserve k v.val ≤ 2 →
       ∃ θ : (d : ℕ) → DerivativeWord2 (d - 1) → Fin 2 → ℝ,
         (∀ d I c, 0 ≤ θ d I c) ∧
         (∀ d, 2 ≤ d → d ≤ (G.fam.identity v u γ).maxOrder →
           (D.eps G.level / (G.fam.identity v u γ).record.length) ^ (d - 2) *
             ∑ I, ∑ c, θ d I c ≤ (G.fam.identity v u γ).record.size) ∧
       ∀ (p : OddSlot) (d : ℕ) (I : DerivativeWord2 (d - 1)) (c : Fin 2),
-      (G.actual p).1 = nativeChain G.level p.val →
+      (G.actual p).val = nativeChain G.level p.val →
       ∀ (ν e : ℝ), 0 < e → ∀ ρ : ℝ, 0 < ρ →
       ρ ≤ D.eps (G.level - 1) → ρ ≤ e →
       ∀ t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val,
@@ -638,7 +638,7 @@ theorem uniform_context_certified_sampled_flux_price (bw : ℝ) (hb : 0 < bw) (n
   intro p d I c ha ν e hepos ρ hρ hρE hρe t ht R hρR hjet
   obtain ⟨f, F, hF, hsize⟩ := hwitness d I c
   exact hbound hr D Dm j₀ G hi hj hε hpar p v u γ d I c
-    (compReserve k v.1) hm hm2 k.Lstar (θ d I c) (hθ d I c)
+    (compReserve k v.val) hm hm2 k.Lstar (θ d I c) (hθ d I c)
     (f p) F (hF p).2.1 hsize (hF p).2.2 ha ν e hepos ρ hρ hρE hρe
     t ht R hρR hjet
 
@@ -703,21 +703,21 @@ theorem native_lift_fiber_boxSmooth
     (hi : 1 ≤ G.level) (hj : j₀ ≤ G.level) (hb : 0 < bw)
     (hε : 0 < D.eps (G.level - 1)) (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ)
     (hband : IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ)
-    (hm : ∀ v : CompIn G.comps, 0 ≤ compReserve k v.1)
-    (hm2 : ∀ v : CompIn G.comps, compReserve k v.1 ≤ 2)
+    (hm : ∀ v : CompIn G.comps, 0 ≤ compReserve k v.val)
+    (hm2 : ∀ v : CompIn G.comps, compReserve k v.val ≤ 2)
     (p : OddSlot) (ρ : ℝ) (sX sZ : ℕ) :
-    ∀ v u d, ∀ γ ∈ (familyLiftData D G.level p.1 (nativeChain G.level p.1) ρ
+    ∀ v u d, ∀ γ ∈ (familyLiftData D G.level p.val (nativeChain G.level p.val) ρ
       (G.fam.fiber p (G.actual p))).edge v u d, ∀ α,
-      ∀ t ∈ Set.Icc (D.slotStart G.level p.1 / D.cellScaleSq G.level)
-        ((((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level),
+      ∀ t ∈ Set.Icc (D.slotStart G.level p.val / D.cellScaleSq G.level)
+        ((((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level),
         IsBoxSmooth sX sZ (γ.coeff α t) := by
   apply liftEdges_boxSmooth_of_joint
   · intro t ht
-    exact EntryWeakProofs.weak_lift_clock_in_pulse_window D hΛ hζ hband G.level p.1 t ht
+    exact EntryWeakProofs.weak_lift_clock_in_pulse_window D hΛ hζ hband G.level p.val t ht
   · intro v u d γ hγ α t ht
     obtain ⟨δ, _hd, he⟩ := fiber_coefficient_identity G.fam p (G.actual p) v u d γ hγ
     rw [he]
-    exact native_actual_flux_joint_contDiff hG hpar hnat hi hj hb hε p v u δ d.1 α
+    exact native_actual_flux_joint_contDiff hG hpar hnat hi hj hb hε p v u δ d.val α
       (hm v) (hm2 v) (sX + sZ) t ht
 
 end AVRegularity.Construction.Preservation.FullLift
@@ -739,7 +739,7 @@ theorem uniform_contextCertified_lift_identity_exists_jet_bounds (bw : ℝ) (hb 
       1 ≤ G.level → j₀ ≤ G.level → 0 < D.eps (G.level - 1) →
       1 ≤ D.Λ → IsFastProfile D.ζ → IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ →
       ∀ (v u : CompIn G.comps) (γ : G.fam.Γ v u),
-      0 ≤ compReserve k v.1 → compReserve k v.1 ≤ 2 →
+      0 ≤ compReserve k v.val → compReserve k v.val ≤ 2 →
       ∃ θ : (d : ℕ) → DerivativeWord2 (d - 1) → Fin 2 → ℝ,
         (∀ d I c, 0 ≤ θ d I c) ∧
         (∀ d, 2 ≤ d → d ≤ (G.fam.identity v u γ).maxOrder →
@@ -764,7 +764,7 @@ theorem uniform_contextCertified_lift_identity_exists_jet_bounds (bw : ℝ) (hb 
   · intro t ht
     exact EntryWeakProofs.weak_lift_clock_in_pulse_window D hΛ hζ hband G.level p.val t ht
   · intro t ht X z
-    exact hC hr D Dm j₀ G hi hj hε hpar p v u γ d I (compReserve k v.1) hm hm2
+    exact hC hr D Dm j₀ G hi hj hε hpar p v u γ d I (compReserve k v.val) hm hm2
       k.Lstar (θ d I) (hθ d I) (fun c => f c p) F
       (fun c => (hslots c p).2.1) hsize (fun c => (hslots c p).2.2)
       (hnat.2.2.1 p) lam hlam t ht r q hrq X z
@@ -789,24 +789,24 @@ theorem common_preparation_retained_strongEnergy
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (G Gr : GenStage D hr Dm bw j₀)
     {cr Q CQ Cpr : ℝ} {p Nout Naux m : ℕ} {s tf tp : ℝ}
     (hlevel : G.level = m) (hST : G.comps ⊆ Gr.comps)
-    (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) →ₗ[ℝ]
-      (∀ v : CompIn G.comps, TorusHk Nout (hr v.1.root)))
+    (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) →ₗ[ℝ]
+      (∀ v : CompIn G.comps, TorusHk Nout (hr v.val.root)))
     (hprep : IsCommonPreparation law P seedK freshK φ₀ hφ₀ G cr Q CQ Cpr p Nout Naux s tf tp Preg)
-    (wgt : Comp → ℝ) (hwgt : ((fun v : CompIn G.comps => wgt v.1) = fun _ => 1) ∨
-      (fun v : CompIn G.comps => wgt v.1) = G.marker law)
-    (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) (Ain : ℝ)
-    (hf : weightedNorm 1 (G.mass law) (fun v => wgt v.1) f ≤ Ain)
+    (wgt : Comp → ℝ) (hwgt : ((fun v : CompIn G.comps => wgt v.val) = fun _ => 1) ∨
+      (fun v : CompIn G.comps => wgt v.val) = G.marker law)
+    (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) (Ain : ℝ)
+    (hf : weightedNorm 1 (G.mass law) (fun v => wgt v.val) f ≤ Ain)
     (Y0 : ∀ c : CompIn Gr.comps, TorusHk Naux (hr c.val.root))
     (htrace : IsRetainedTrace G Gr m p tp (Preg f) Y0)
-    (R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn Gr.comps => hr v.1.root)
-      (Γ := Gr.fam.Γ) (G := fun _ u _ => hr u.1.root)
+    (R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn Gr.comps => hr v.val.root)
+      (Γ := Gr.fam.Γ) (G := fun _ u _ => hr u.val.root)
       tp tf (rhoEnh D cr G.level) (D.κ (m - 1)) Naux Dm)
     (hB : R.B = (fun (v u : CompIn Gr.comps) (γ : Gr.fam.Γ v u)
       (d : ↥(Finset.Icc 2 Dm)) => Gr.physCoeff v u γ d.val))
     (hC : R.C = (fun (v u : CompIn Gr.comps) (_ : Gr.fam.Γ v u) =>
       ContinuousLinearMap.id ℝ (hr u.val.root)))
     (hS : R.S = Gr.sysS P seedK freshK φ₀ hφ₀)
-    (hπ : R.π = fun v => Gr.mass law v / wgt v.1 ^ 2)
+    (hπ : R.π = fun v => Gr.mass law v / wgt v.val ^ 2)
     {φ : ℝ → Vec 2 → ℝ} (hφ : IsAdmissibleStream φ)
     (α B lam : ℝ) (hα : 0 ≤ α) (hBdrift : 1 ≤ B) (hlam : 0 < lam)
     (hsmall : B * rhoEnh D cr G.level / lam ≤ 1 / 2)
@@ -814,19 +814,19 @@ theorem common_preparation_retained_strongEnergy
     (hjets : ∀ t ∈ Set.Icc tp tf, ∀ l, 1 ≤ l → l ≤ Naux → ∀ x,
       ‖coefficientDerivativeArray (driftCoefficient (streamVel φ t)) l x‖ ≤
         α * B ^ l * (l.factorial : ℝ) * lam ^ ((1 : ℤ) - l))
-    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.1.root))
-    (Yw : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 1) (hr v.1.root))
+    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.val.root))
+    (Yw : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 1) (hr v.val.root))
     (Yk : ∀ v u (_ : Gr.fam.Γ v u), ℝ → TorusHk (Naux + Dm - 1) (hr u.val.root))
     (hsol : Gr.IsRegSolution P seedK freshK φ₀ hφ₀ (D.κ (m - 1)) (streamVel φ) Naux tp tf Y0
       (fun _ _ => 0) (fun _ _ => 0) Y Yw Yk) :
     strongEnergy (rhoEnh D cr G.level) (D.κ (m - 1))
-      (fun v => Gr.mass law v / wgt v.1 ^ 2) tp tf Y Yw ≤
+      (fun v => Gr.mass law v / wgt v.val ^ 2) tp tf Y Yw ≤
         ENNReal.ofReal (Real.sqrt 2 * (Cpr * Ain)) := by
   have hinit := common_preparation_retained_trace_norm law P seedK freshK φ₀ hφ₀ G Gr
     hlevel hST Preg hprep wgt hwgt f Ain hf Y0 htrace
   exact native_reg_solution_strongEnergy_of_initial_norm P seedK freshK φ₀ hφ₀ Gr law R
     hB hC hS hφ α B lam hα hBdrift hlam hsmall hstrain hjets Y0 Y Yw Yk hsol
-    (fun v => wgt v.1) hπ (Cpr * Ain) hinit
+    (fun v => wgt v.val) hπ (Cpr * Ain) hinit
 
 end AVRegularity.Construction.Preservation.FullLift
 end
@@ -844,8 +844,8 @@ theorem uniform_native_lift_record_source_exists_envelope (bw : ℝ) (hb : 0 < b
       G.IsContextCertified k → G.IsNatural M → G.IsSlotTransverse →
       1 ≤ G.level → j₀ ≤ G.level → 0 < D.eps (G.level - 1) →
       1 ≤ D.Λ → IsFastProfile D.ζ → IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ →
-      (∀ v : CompIn G.comps, 0 ≤ compReserve k v.1) →
-      (∀ v : CompIn G.comps, compReserve k v.1 ≤ 2) →
+      (∀ v : CompIn G.comps, 0 ≤ compReserve k v.val) →
+      (∀ v : CompIn G.comps, compReserve k v.val ≤ 2) →
       (∀ v u γ, 1 ≤ (G.fam.identity v u γ).record.birthExcess →
         (G.fam.identity v u γ).record.length ≤ D.eps G.level) →
       ∀ (p : OddSlot) (lam : ℝ), 0 ≤ lam → ∀ (π : CompIn G.comps → ℝ) (Θ : ℝ),
@@ -895,24 +895,24 @@ theorem common_preparation_readout_budget
     (hcH : law.cH ≤ 1) (hηB : 0 ≤ law.etaB) (hη0 : 0 ≤ law.eta0) (hiota : 0 ≤ law.iota)
     {K : ℕ} (hKN : K ≤ Naux)
     (hlevel : G.level = m) (hST : G.comps ⊆ Gr.comps)
-    (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) →ₗ[ℝ]
-      (∀ v : CompIn G.comps, TorusHk Nout (hr v.1.root)))
+    (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) →ₗ[ℝ]
+      (∀ v : CompIn G.comps, TorusHk Nout (hr v.val.root)))
     (hprep : IsCommonPreparation law P seedK freshK φ₀ hφ₀ G cr Q CQ Cpr p Nout Naux s tf tp Preg)
     (wgt : Comp → ℝ)
     (hweight : wgt = (fun _ => 1) ∨ wgt = compMarker D.q D.Λ law)
-    (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) (Ain : ℝ)
-    (hf : weightedNorm 1 (G.mass law) (fun v => wgt v.1) f ≤ Ain)
-    (Y0 : ∀ c : CompIn Gr.comps, TorusHk Naux (hr c.1.root))
+    (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) (Ain : ℝ)
+    (hf : weightedNorm 1 (G.mass law) (fun v => wgt v.val) f ≤ Ain)
+    (Y0 : ∀ c : CompIn Gr.comps, TorusHk Naux (hr c.val.root))
     (htrace : IsRetainedTrace G Gr m p tp (Preg f) Y0)
-    (R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn Gr.comps => hr v.1.root)
-      (Γ := Gr.fam.Γ) (G := fun _ u _ => hr u.1.root)
+    (R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn Gr.comps => hr v.val.root)
+      (Γ := Gr.fam.Γ) (G := fun _ u _ => hr u.val.root)
       tp tf (rhoEnh D cr G.level) (D.κ (m - 1)) Naux Dm)
     (hB : R.B = (fun (v u : CompIn Gr.comps) (γ : Gr.fam.Γ v u)
       (d : ↥(Finset.Icc 2 Dm)) => Gr.physCoeff v u γ d.val))
     (hC : R.C = (fun (v u : CompIn Gr.comps) (_ : Gr.fam.Γ v u) =>
       ContinuousLinearMap.id ℝ (hr u.val.root)))
     (hS : R.S = Gr.sysS P seedK freshK φ₀ hφ₀)
-    (hπ : R.π = fun v => Gr.mass law v / wgt v.1 ^ 2)
+    (hπ : R.π = fun v => Gr.mass law v / wgt v.val ^ 2)
     {φ : ℝ → Vec 2 → ℝ} (hφ : IsAdmissibleStream φ)
     (α B lam : ℝ) (hα : 0 ≤ α) (hBdrift : 1 ≤ B) (hlam : 0 < lam)
     (hsmall : B * rhoEnh D cr G.level / lam ≤ 1 / 2)
@@ -920,18 +920,18 @@ theorem common_preparation_readout_budget
     (hjets : ∀ t ∈ Set.Icc tp tf, ∀ l, 1 ≤ l → l ≤ Naux → ∀ x,
       ‖coefficientDerivativeArray (driftCoefficient (streamVel φ t)) l x‖ ≤
         α * B ^ l * (l.factorial : ℝ) * lam ^ ((1 : ℤ) - l))
-    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.1.root))
-    (Yw : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 1) (hr v.1.root))
+    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.val.root))
+    (Yw : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 1) (hr v.val.root))
     (Yk : ∀ v u (_ : Gr.fam.Γ v u), ℝ → TorusHk (Naux + Dm - 1) (hr u.val.root))
     (hsol : Gr.IsRegSolution P seedK freshK φ₀ hφ₀ (D.κ (m - 1)) (streamVel φ) Naux tp tf Y0
       (fun _ _ => 0) (fun _ _ => 0) Y Yw Yk)
     (hw : ∀ c, MemLp (Yw c) 2 (volume.restrict (Set.Icc tp tf))) :
     readoutEnergy law G Gr m law.eta0 (rhoEnh D cr G.level) hKN
-      (fun v => wgt v.1) tp tf Y Yw ≤
+      (fun v => wgt v.val) tp tf Y Yw ≤
         ENNReal.ofReal (Real.sqrt ((wordsUpTo Mn.A (Mn.J + 1)).card + 1) *
           (Real.sqrt 2 * (Cpr * Ain))) := by
-  have hwgt : ((fun v : CompIn G.comps => wgt v.1) = fun _ => 1) ∨
-      (fun v : CompIn G.comps => wgt v.1) = G.marker law := by
+  have hwgt : ((fun v : CompIn G.comps => wgt v.val) = fun _ => 1) ∨
+      (fun v : CompIn G.comps => wgt v.val) = G.marker law := by
     rcases hweight with rfl | rfl
     · exact Or.inl rfl
     · exact Or.inr rfl
@@ -940,16 +940,16 @@ theorem common_preparation_readout_budget
     hα hBdrift hlam hsmall hstrain hjets Y Yw Yk hsol
   subst Gr
   have hweights :
-      ((fun v : CompIn G.comps => wgt v.1) = fun _ => 1) ∧
-        ((fun v : CompIn (G'.retained m Mn.H Mn.J).comps => wgt v.1) = fun _ => 1) ∨
-      ((fun v : CompIn G.comps => wgt v.1) = G.marker law) ∧
-        ((fun v : CompIn (G'.retained m Mn.H Mn.J).comps => wgt v.1) =
+      ((fun v : CompIn G.comps => wgt v.val) = fun _ => 1) ∧
+        ((fun v : CompIn (G'.retained m Mn.H Mn.J).comps => wgt v.val) = fun _ => 1) ∨
+      ((fun v : CompIn G.comps => wgt v.val) = G.marker law) ∧
+        ((fun v : CompIn (G'.retained m Mn.H Mn.J).comps => wgt v.val) =
           (G'.retained m Mn.H Mn.J).marker law) := by
     rcases hweight with rfl | rfl
     · exact Or.inl ⟨rfl, rfl⟩
     · exact Or.inr ⟨rfl, rfl⟩
   have hread := actual_readoutEnergy_le hactual hlevel hm hold hq hΛ law hcH hηB hη0 hiota
-    hKN (rhoEnh D cr G.level) tp tf (fun v => wgt v.1) (fun v => wgt v.1)
+    hKN (rhoEnh D cr G.level) tp tf (fun v => wgt v.val) (fun v => wgt v.val)
     hweights Y Yw hw
   apply hread.trans
   apply (mul_le_mul' le_rfl he).trans_eq
@@ -974,24 +974,24 @@ theorem common_preparation_readout_budget_fixed_constant
     (hcH : law.cH ≤ 1) (hηB : 0 ≤ law.etaB) (hη0 : 0 ≤ law.eta0) (hiota : 0 ≤ law.iota)
     {K : ℕ} (hKN : K ≤ Naux)
     (hlevel : G.level = m) (hST : G.comps ⊆ Gr.comps)
-    (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) →ₗ[ℝ]
-      (∀ v : CompIn G.comps, TorusHk Nout (hr v.1.root)))
+    (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) →ₗ[ℝ]
+      (∀ v : CompIn G.comps, TorusHk Nout (hr v.val.root)))
     (hprep : IsCommonPreparation law P seedK freshK φ₀ hφ₀ G cr Q CQ Cpr p Nout Naux s tf tp Preg)
     (wgt : Comp → ℝ)
     (hweight : wgt = (fun _ => 1) ∨ wgt = compMarker D.q D.Λ law)
-    (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) (Ain : ℝ)
-    (hf : weightedNorm 1 (G.mass law) (fun v => wgt v.1) f ≤ Ain)
-    (Y0 : ∀ c : CompIn Gr.comps, TorusHk Naux (hr c.1.root))
+    (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) (Ain : ℝ)
+    (hf : weightedNorm 1 (G.mass law) (fun v => wgt v.val) f ≤ Ain)
+    (Y0 : ∀ c : CompIn Gr.comps, TorusHk Naux (hr c.val.root))
     (htrace : IsRetainedTrace G Gr m p tp (Preg f) Y0)
-    (R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn Gr.comps => hr v.1.root)
-      (Γ := Gr.fam.Γ) (G := fun _ u _ => hr u.1.root)
+    (R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn Gr.comps => hr v.val.root)
+      (Γ := Gr.fam.Γ) (G := fun _ u _ => hr u.val.root)
       tp tf (rhoEnh D cr G.level) (D.κ (m - 1)) Naux Dm)
     (hB : R.B = (fun (v u : CompIn Gr.comps) (γ : Gr.fam.Γ v u)
       (d : ↥(Finset.Icc 2 Dm)) => Gr.physCoeff v u γ d.val))
     (hC : R.C = (fun (v u : CompIn Gr.comps) (_ : Gr.fam.Γ v u) =>
       ContinuousLinearMap.id ℝ (hr u.val.root)))
     (hS : R.S = Gr.sysS P seedK freshK φ₀ hφ₀)
-    (hπ : R.π = fun v => Gr.mass law v / wgt v.1 ^ 2)
+    (hπ : R.π = fun v => Gr.mass law v / wgt v.val ^ 2)
     {φ : ℝ → Vec 2 → ℝ} (hφ : IsAdmissibleStream φ)
     (α B lam : ℝ) (hα : 0 ≤ α) (hBdrift : 1 ≤ B) (hlam : 0 < lam)
     (hsmall : B * rhoEnh D cr G.level / lam ≤ 1 / 2)
@@ -999,8 +999,8 @@ theorem common_preparation_readout_budget_fixed_constant
     (hjets : ∀ t ∈ Set.Icc tp tf, ∀ l, 1 ≤ l → l ≤ Naux → ∀ x,
       ‖coefficientDerivativeArray (driftCoefficient (streamVel φ t)) l x‖ ≤
         α * B ^ l * (l.factorial : ℝ) * lam ^ ((1 : ℤ) - l))
-    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.1.root))
-    (Yw : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 1) (hr v.1.root))
+    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.val.root))
+    (Yw : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 1) (hr v.val.root))
     (Yk : ∀ v u (_ : Gr.fam.Γ v u), ℝ → TorusHk (Naux + Dm - 1) (hr u.val.root))
     (hsol : Gr.IsRegSolution P seedK freshK φ₀ hφ₀ (D.κ (m - 1)) (streamVel φ) Naux tp tf Y0
       (fun _ _ => 0) (fun _ _ => 0) Y Yw Yk)
@@ -1008,7 +1008,7 @@ theorem common_preparation_readout_budget_fixed_constant
     (Ck : ℝ) (hCk : Real.sqrt ((wordsUpTo Mn.A (Mn.J + 1)).card + 1) *
       Real.sqrt 2 * Cpr ≤ Ck) :
     readoutEnergy law G Gr m law.eta0 (rhoEnh D cr G.level) hKN
-      (fun v => wgt v.1) tp tf Y Yw ≤
+      (fun v => wgt v.val) tp tf Y Yw ≤
         ENNReal.ofReal (Ck * Ain) := by
   have hAin : 0 ≤ Ain := (Real.sqrt_nonneg _).trans hf
   have hb := common_preparation_readout_budget law P seedK freshK φ₀ hφ₀ G Gr G' Mn
@@ -1041,8 +1041,8 @@ theorem stage_native_lift_source_exists_envelope (bw : ℝ) (hb : 0 < bw) (qs qf
       1 ≤ G.level → j₀ ≤ G.level → 0 < D.eps (G.level - 1) →
       1 < D.q → 128 ≤ D.Λ → IsFastProfile D.ζ →
       IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ →
-      (∀ v : CompIn G.comps, 0 ≤ compReserve k v.1) →
-      (∀ v : CompIn G.comps, compReserve k v.1 ≤ 2) →
+      (∀ v : CompIn G.comps, 0 ≤ compReserve k v.val) →
+      (∀ v : CompIn G.comps, compReserve k v.val ≤ 2) →
       (∀ v u γ, 1 ≤ (G.fam.identity v u γ).record.birthExcess →
         (G.fam.identity v u γ).record.length ≤ D.eps G.level) →
       ∀ (p : OddSlot) (lam : ℝ), 0 ≤ lam → ∀ w : CompIn G.comps → ℝ,
@@ -1058,9 +1058,9 @@ theorem stage_native_lift_source_exists_envelope (bw : ℝ) (hb : 0 < bw) (qs qf
   intro hr _ _ _ _ _ _ D Dm j₀ G law P seedK freshK φ₀ hφ₀ M k tA tB S θK
     hG hi hj hε hq hΛ hζ hband hm hm2 hlength p lam hlam w hw
   have hmass (v : CompIn G.comps) : 0 < G.mass law v :=
-    Buffer.birth_compMass_pos hq hΛ law v.1
+    Buffer.birth_compMass_pos hq hΛ law v.val
   have hmarker (v : CompIn G.comps) : 0 < G.marker law v :=
-    Buffer.birth_compMarker_pos hq hΛ law v.1
+    Buffer.birth_compMarker_pos hq hΛ law v.val
   have hwpos (v : CompIn G.comps) : 0 < w v := by
     rcases hw with rfl | rfl
     · exact zero_lt_one

@@ -180,34 +180,35 @@ theorem successor_initial_value (α s : ℝ) (_hα₀ : 0 < α) (_hα₁ : α < 
         (CI * D.eps (m - 1) ^ (q * min (ocDelta α q / 4) τe)) G →
       IsActualSuccessor D (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
         (succMenu Mnat r₀ D₀ H J N p npad sX sZ (succEta0 α q s)) G G' →
-    ∀ (tp : ℝ) (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) →ₗ[ℝ]
-        (∀ v : CompIn G.comps, TorusHk Nout (hr v.1.root))),
+    ∀ (tp : ℝ) (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) →ₗ[ℝ]
+        (∀ v : CompIn G.comps, TorusHk Nout (hr v.val.root))),
       IsCommonPreparation law (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p) seedK freshK φ₀
         hφ₀
         G kI.cr Q CQ Cpr p Nout Naux s₀ tf tp Preg →
-    ∀ (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) (Ain : ℝ),
+    ∀ (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) (Ain : ℝ),
       weightedNorm 1 (G.mass law) (G.marker law) f ≤ Ain →
-    ∀ (Y0 : ∀ v' : CompIn (G'.retained m H J).comps, TorusHk Naux (hr v'.1.root))
-      (Y : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk Naux (hr v.1.root))
-      (Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (Naux + 1) (hr v.1.root))
+    ∀ (Y0 : ∀ v' : CompIn (G'.retained m H J).comps, TorusHk Naux (hr v'.val.root))
+      (Y : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk Naux (hr v.val.root))
+      (Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (Naux + 1) (hr v.val.root))
       (Yk : ∀ v u (_ : (G'.retained m H J).fam.Γ v u), ℝ → TorusHk (Naux + succSchedD D₀ N p (H +
-        1) - 1) (hr u.1.root)),
+        1) - 1) (hr u.val.root)),
       IsRetainedTrace G (G'.retained m H J) m p tp (Preg f) Y0 →
       (G'.retained m H J).IsRegSolution (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
         seedK freshK φ₀ hφ₀ (D.κ (m - 1)) (streamVel (D.Φ (m - 1))) Naux tp tf Y0
         (fun _ _ => 0) (fun _ _ => 0) Y Yw Yk →
-    ∀ (U : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (hr v.1.root))
-      (Uw : ∀ v : CompIn G.comps, ℝ → TorusHk 1 (hr v.1.root))
-      (Uk : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (0 + succSchedD D₀ N p (H + 1) - 1) (hr u.1.root)),
+    ∀ (U : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (hr v.val.root))
+      (Uw : ∀ v : CompIn G.comps, ℝ → TorusHk 1 (hr v.val.root))
+      (Uk : ∀ v u (_ : G.fam.Γ v u),
+        ℝ → TorusHk (0 + succSchedD D₀ N p (H + 1) - 1) (hr u.val.root)),
       G.IsRegSolution (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p) seedK freshK φ₀ hφ₀
         (D.κ m) (streamVel (D.Φ m)) 0 s₀ tf f (fun _ _ => 0) (fun _ _ => 0) U Uw Uk →
-    ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-      (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root))
-      (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-      (û : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (hr v.1.root)),
+    ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+      (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root))
+      (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+      (û : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (hr v.val.root)),
       IsLiftedField G (G'.retained m H J) m p Naux N (succSchedR r₀ J H) sX sZ (succEta0 α q s) tp
         tf Y CcT PZ aRep û →
-    ∃ Qh : ∀ v : CompIn G.comps, TorusHk Naux (hr v.1.root),
+    ∃ Qh : ∀ v : CompIn G.comps, TorusHk Naux (hr v.val.root),
       (∀ v, IsCovImage (covPolyQ (covPrimitive D m tp) p) (Preg f v) (Qh v)) ∧
       (∀ v, IsCovImage (covPolyP (covPrimitive D m tp) p) (Qh v) (PZ v tp)) ∧
       ∀ v, U v tp - û v tp =
@@ -243,7 +244,7 @@ theorem successor_initial_value (α s : ℝ) (_hα₀ : 0 < α) (_hα₁ : α < 
   subst hY0
   refine ⟨fun v => succReadout m (D.eps (m - 1)) (succEta0 α q s) Naux (fun v' => Y v' tp) v,
     fun v => ?_, fun v => (hlift.2.1 v tp htp).1, fun v => InitialValue.sub_eq_telescope _ _ _ _⟩
-  have h1 := htrace.1 ⟨v.1, hmem v.1 v.2⟩ v.2
+  have h1 := htrace.1 ⟨v.val, hmem v.val v.property⟩ v.property
   have h2 := InitialValue.readout_self G (G'.retained m H J) m (D.eps (m - 1)) (succEta0 α q s)
     Naux (fun v' => Y v' tp) hpar hmem htrace.2 v
   exact (congrArg (IsCovImage _ (Preg f v)) h2).mpr h1
@@ -424,7 +425,7 @@ open scoped Classical in
 /-- **Path decomposition of the full lift**. -/
 theorem lift_path_decomposition {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (G : GenStage D hr Dm b j₀) (m : ℕ) (hm : G.level = m) (k : ℤ) (hk : Odd k)
-    (hnat : (G.actual ⟨k, hk⟩).1 = nativeChain m k) (sX sZ N : ℕ)
+    (hnat : (G.actual ⟨k, hk⟩).val = nativeChain m k) (sX sZ N : ℕ)
     (h : ℕ)
     (π : CompIn G.comps → ℝ) (e ν B ρ E ℓ dstar εc lam : ℝ) (par : Fin 2) (V : ℝ → ℝ → ℝ)
     (K kk L qs qf : ℕ) (CG Cw : ℕ → ℝ) (Cj : ℕ → ℕ → ℝ) (bb : CompIn G.comps → CompIn G.comps → ℝ)
@@ -434,7 +435,7 @@ theorem lift_path_decomposition {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
         ((((k : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ m) / D.cellScaleSq m)
         e ν B ρ E ℓ dstar εc lam par V h N K kk L qs qf CG Cw Cj bb Θ)
     (hsX : sX ≤ qs) (hsZ : sZ ≤ qf) (hsX₂ : Dm + 2 ≤ sX) (hsZ₂ : Dm + 2 ≤ sZ)
-    (CcT : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
+    (CcT : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
     (hT : IsLiftSequence (familyLiftData D m k (nativeChain m k) (liftLength D m)
         (G.fam.fiber ⟨k, hk⟩ (G.actual ⟨k, hk⟩)))
       sX sZ (D.slotStart m k / D.cellScaleSq m)
@@ -456,13 +457,13 @@ theorem lift_path_decomposition {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
         (fun _ Y => Pi.single u (f (liftLength D m • Y) • ev)) h' n t X z j v) =
       ∑ st : Fin h' → (Σ (v' u' : CompIn G.comps), G.fam.Γ v' u'),
         if hj : ∀ (i : ℕ) (hi : i + 1 < h'), (st ⟨i + 1, hi⟩).2.1 = (st ⟨i, by omega⟩).1 then
-          if (StagePath.src ⟨st, hj⟩ = u.val ∧ StagePath.tgt ⟨st, hj⟩ = v.1) then
+          if (StagePath.src ⟨st, hj⟩ = u.val ∧ StagePath.tgt ⟨st, hj⟩ = v.val) then
             fieldCellMean (fun z => liftFluxX (familyLiftData D m k (nativeChain m k)
                 (liftLength D m) (pathEdges G ⟨st, hj⟩ ⟨k, hk⟩ (G.actual ⟨k, hk⟩)))
                 (Ccπ h' ⟨st, hj⟩)
                 (fun _ Y => Pi.single (0 : Fin (h' + 1)) (f (liftLength D m • Y))) h' n t X z j
                 (Fin.last h')) •
-              rootPathMap hr u.val.root (StagePath.mapList ⟨st, hj⟩) v.1.root ev
+              rootPathMap hr u.val.root (StagePath.mapList ⟨st, hj⟩) v.val.root ev
           else 0
         else 0 := by
   exact lift_path_decomposition_of_smooth G m hm k hk hnat sX sZ N h π e ν B ρ E ℓ dstar εc lam

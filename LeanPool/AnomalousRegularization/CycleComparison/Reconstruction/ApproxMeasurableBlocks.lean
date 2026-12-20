@@ -824,7 +824,7 @@ theorem chartFrame_clamped_measurable {F : Type*} [MeasurableSpace F] {tA tZ a b
   have hθc : Continuous fun τ => c * (Set.projIcc a b hab τ : ℝ) :=
     continuous_const.mul (continuous_subtypeVal.comp (continuous_projIcc (h := hab)))
   have hθ : Continuous fun τ => (⟨c * (Set.projIcc a b hab τ : ℝ),
-      hwin _ (Set.projIcc a b hab τ).2⟩ : Set.Icc tA tZ) := hθc.subtype_mk _
+      hwin _ (Set.projIcc a b hab τ).property⟩ : Set.Icc tA tZ) := hθc.subtype_mk _
   have hy : Continuous fun τ => χ (c * Set.projIcc a b hab τ) (ρ • X) :=
     hχ.comp (hθc.prodMk continuous_const)
   exact Measurable.comp hf (hθ.measurable.prodMk hy.measurable)

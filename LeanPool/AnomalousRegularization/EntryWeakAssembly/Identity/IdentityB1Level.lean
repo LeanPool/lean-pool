@@ -195,7 +195,7 @@ namespace AVRegularity.WeakEntryProofs.Identity
   the entry plan);
 * `identityRun`: the run of `s`, `θ` and the reduction `red`;
 * `identity_reserve_ge`: for `M < i ≤ M + J_w` and a component `v` of the stage `i`,
-  `weakComparisonReserve R v.1 ≥ (M + J_w − i)·N_w + 5`.
+  `weakComparisonReserve R v.val ≥ (M + J_w − i)·N_w + 5`.
 
 The degenerate cases are included: `J_w = 1`, `i = M + 1`: reserve `R_w(N_w − 1) ≥ 5`; the root
 component has rank `0`. -/
@@ -419,7 +419,7 @@ theorem identityA4_mass_bound (hcommon : WeakEntryCommonOK plan)
     rfl
   unfold weightedNorm identityMassConst
   refine Real.sqrt_le_sqrt ?_
-  have e1 : massNormSq (E := fun v : CompIn (g.stage i).comps => ScalarH v.1.root)
+  have e1 : massNormSq (E := fun v : CompIn (g.stage i).comps => ScalarH v.val.root)
       (K := fun _ => 0) 1 (fun v => weakMass x.D A.Nw A.Jw A.η₀ v.1 / 1 ^ 2)
       (fun v => (truncateTorusHk (Nat.zero_le R.Kw) (red.Ur i v t)).val) =
       weakOrderZeroNormSq i (Uhi i) t := by
@@ -640,7 +640,7 @@ theorem identityA7_errors (pp : WeakPassagePlan)
         (fun _ => 1) (fun v => truncateTorusHk (Nat.zero_le R.Kw) (red.Ur i v t)) ≤
         identityMassConst plan R C f) :
     ∃ ehi : ∀ v : CompIn (g.stage i).comps, ℝ →
-        TorusHk ((x.M + A.Jw - i) * A.Nw + 5) (ScalarH v.1.root),
+        TorusHk ((x.M + A.Jw - i) * A.Nw + 5) (ScalarH v.val.root),
       (∀ t ∈ Set.Icc (s.tq i) (x.a + A.T₀), ∀ v,
         IsClassicalRep (ehi v t)
           (fun y => identityAU red i t v y - identityLift red i t v y)
@@ -654,7 +654,7 @@ theorem identityA7_errors (pp : WeakPassagePlan)
   obtain ⟨e', hrel, hbound⟩ := hI1 x.menu_N x.menu_R (identityInstance pp hb hm hl x g)
     (identityRun pp hb hm hl s hθ red) i hMi hi h
   have hres : ∀ v : CompIn (g.stage i).comps,
-      (x.M + A.Jw - i) * A.Nw + 5 ≤ weakComparisonReserve R v.1 :=
+      (x.M + A.Jw - i) * A.Nw + 5 ≤ weakComparisonReserve R v.val :=
     fun v => identity_reserve_ge g i hMi hi v
   refine ⟨fun v t => truncateTorusHk (hres v) (e' v t), fun t ht v => ?_, fun t ht => ?_⟩
   · have hK : (x.M + A.Jw - i) * A.Nw + 3 + 2 ≤ (x.M + A.Jw - i) * A.Nw + 5 := le_rfl
@@ -674,9 +674,9 @@ theorem identityA7_errors (pp : WeakPassagePlan)
     have e0 := classicalRep_value_ae _ _ (identityE_rep hLw hok ht v)
     have e1 : (truncateTorusHk (hres v) (e' v t)).toFunction.jet
         (valueIndex2 ((x.M + A.Jw - i) * A.Nw + 5)) =
-        (e' v t).toFunction.jet (valueIndex2 (weakComparisonReserve R v.1)) := rfl
+        (e' v t).toFunction.jet (valueIndex2 (weakComparisonReserve R v.val)) := rfl
     have e2 : (truncateTorusHk (Nat.zero_le _) (e' v t)).toFunction.jet (valueIndex2 0) =
-        (e' v t).toFunction.jet (valueIndex2 (weakComparisonReserve R v.1)) := rfl
+        (e' v t).toFunction.jet (valueIndex2 (weakComparisonReserve R v.val)) := rfl
     rw [e1, ← e2, hrel v t ht]
     exact e0
   · refine le_trans (Finset.sum_le_sum fun v _ => ?_) (hbound t ht)
@@ -871,9 +871,9 @@ theorem identityC3_last (hok : WeakReadoutBoundPlanOK weak_readout_base_size pla
         (|plan.CK R C| * x.D.eps x.M ^ (weakChi B.α B.q A.η₀ + A.σw * R.L) *
           Real.sqrt (l2NormSq f))) := by
   have hLK : A.Lw + 5 ≤ R.Kw := R.field_order
-  let U : ∀ v : CompIn g.Gw.comps, ℝ → TorusHk R.Kw (ScalarH v.1.root) :=
+  let U : ∀ v : CompIn g.Gw.comps, ℝ → TorusHk R.Kw (ScalarH v.val.root) :=
     rerootFamily g.relabel (red.Ur x.M)
-  let z : ∀ v : CompIn g.Gw.comps, TorusHk (A.Lw + 5) (ScalarH v.1.root) := fun v =>
+  let z : ∀ v : CompIn g.Gw.comps, TorusHk (A.Lw + 5) (ScalarH v.val.root) := fun v =>
     truncateTorusHk hLK (U v t - p.V v t)
   let az : CompIn g.Gw.comps → Vec 2 → ℝ := fun v' y' =>
     identityAU red x.M t (g.relabel.symm v') y' - aV v' y'
@@ -970,7 +970,7 @@ def IdentityLevelProfile (x : WeakEntryData plan C) (g : WeakEntryStages x) (i :
     Prop :=
   ∀ (e : ℝ), 0 < e → e ≤ 1 →
     ∀ (z : ∀ v : CompIn (g.stage i).comps,
-        TorusHk ((x.M + A.Jw - i) * A.Nw + 5) (ScalarH v.1.root))
+        TorusHk ((x.M + A.Jw - i) * A.Nw + 5) (ScalarH v.val.root))
       (az : CompIn (g.stage i).comps → Vec 2 → ℝ),
       (∀ v, IsClassicalRep (z v) (az v) ((x.M + A.Jw - i) * A.Nw + 3)) →
       profileNorm e ((x.M + A.Jw - i) * A.Nw + 3) B.s (compField
@@ -985,7 +985,7 @@ theorem identityB1_level_bound (s : WeakEntrySchedule g) {Cst CB c : ℝ} (hCst 
     (hCB : 0 ≤ CB) (hlift : IdentityLevelLift s Cst) {i : ℕ} (hMi : x.M ≤ i)
     (hi : i ≤ x.M + A.Jw) (hbase : IdentityLevelProfile x g i c CB) (t : ℝ)
     (z : ∀ v : CompIn (g.stage i).comps,
-      TorusHk ((x.M + A.Jw - i) * A.Nw + 5) (ScalarH v.1.root))
+      TorusHk ((x.M + A.Jw - i) * A.Nw + 5) (ScalarH v.val.root))
     (az : CompIn (g.stage i).comps → Vec 2 → ℝ)
     (haz : ∀ v, IsClassicalRep (z v) (az v) ((x.M + A.Jw - i) * A.Nw + 3)) :
     CsNormLe B.s (s.W i t az)

@@ -193,7 +193,7 @@ def terminalOriginalSlotLift {D : OCData} {Dm j₀ : ℕ} {bw : ℝ}
     (G : GenStage D ScalarH Dm bw j₀) (π : CompIn G.comps → ℝ) (slot : OddSlot) (ρ : ℝ)
     (hDm : 2 ≤ Dm) (hcap : Dm ≤ P.capMax)
     (price : CompIn G.comps → CompIn G.comps → ℝ)
-    (Cc : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root)) :
+    (Cc : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root)) :
     let raw := weakPositiveNativeData i G slot ρ
     let a := weakSlotLeft D i slot.val
     let b := weakSlotRight D i slot.val
@@ -223,7 +223,7 @@ def terminalOriginalSlotLift {D : OCData} {Dm j₀ : ℕ} {bw : ℝ}
     eta_eq := rfl
     edge_agree := Or.inr ⟨le_refl Dm, by
       intro v u d hd
-      have hb := (Finset.mem_Icc.mp d.2).2
+      have hb := (Finset.mem_Icc.mp d.property).2
       omega, by
       intro t ht
       exact windowEdges_agree a b raw.edge t ht⟩
@@ -253,8 +253,8 @@ theorem terminal_positive_case_source {B : WeakParentBase} {R : TerminalPositive
       1 ≤ G.level → j₀ ≤ G.level → 0 < D.eps (G.level - 1) →
       1 < D.q → 128 ≤ D.Λ → IsFastProfile D.ζ →
       IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ →
-      (∀ v : CompIn G.comps, 0 ≤ compReserve k v.1) →
-      (∀ v : CompIn G.comps, compReserve k v.1 ≤ 2) →
+      (∀ v : CompIn G.comps, 0 ≤ compReserve k v.val) →
+      (∀ v : CompIn G.comps, compReserve k v.val ≤ 2) →
       (∀ v u γ, 1 ≤ (G.fam.identity v u γ).record.birthExcess →
         (G.fam.identity v u γ).record.length ≤ D.eps G.level) →
       ∀ slot : OddSlot, ∀ lam : ℝ, 0 ≤ lam →
@@ -397,7 +397,7 @@ theorem terminal_positive_slot_lift : TerminalPositiveSlotLiftStatement := by
       slot A.radius hρ (by simpa only [hlevel] using hcell)
       (by simpa only [hlevel] using hρE) (A.G.mass A.law)
       (fun v => Construction.Preservation.Buffer.birth_compMass_pos (A.hq.symm ▸ B.hq.1) (A.hΛ.symm
-        ▸ R.hΛ) A.law v.1)
+        ▸ R.hΛ) A.law v.val)
       le_rfl Cj (recordMajorant (A.G.mass A.law) A.G.fam) |C.Cχ|
       (by intro v u d hd; have := (Finset.mem_Icc.mp d.prop).2; omega)
       (by simpa only [hlevel, weakPositiveNativeData, weakSlotLeft, weakSlotRight] using henv)
@@ -440,13 +440,13 @@ structure TerminalPositiveChartCase {B : WeakParentBase} {R : TerminalPositiveRe
   /-- Available derivative order in the fast spatial variable. -/
   sZ : ℕ
   /-- Lift coefficient array indexed by slot and hierarchy orders. -/
-  coeff : ℤ → ℕ → ℕ → LiftCoeff (CompIn A.G.comps) (fun v => ScalarH v.1.root)
+  coeff : ℤ → ℕ → ℕ → LiftCoeff (CompIn A.G.comps) (fun v => ScalarH v.val.root)
   sequence : ∀ slot : OddSlot, IsLiftSequence (weakPositiveNativeData A.M A.G slot A.radius)
     sX sZ (weakSlotLeft A.D A.M slot.val) (weakSlotRight A.D A.M slot.val) R.N R.H (coeff slot.val)
   /-- Physical time of the input lift. -/
   t : ℝ
   /-- Periodic Sobolev input field on the terminal component fibres. -/
-  f : Vec 2 → ∀ v : CompIn A.G.comps, ScalarH v.1.root
+  f : Vec 2 → ∀ v : CompIn A.G.comps, ScalarH v.val.root
   regular : ContDiff ℝ (R.order + R.N : ℕ) f
   periodic : IsZ2Periodic f
 
@@ -659,13 +659,13 @@ open scoped Classical in
 schedule permits negative exponents. No positive-order slot lift is needed. -/
 theorem terminal_zero_order_lift_eq {D : OCData} {Dm j₀ : ℕ} {bw : ℝ}
     (G : GenStage D ScalarH Dm bw j₀) (M H sX sZ : ℕ) (cr : ℝ)
-    (Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root))
+    (Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root))
     (hseq : ∀ slot : OddSlot, IsLiftSequence (weakPositiveNativeData M G slot (cr * liftLength D M))
       sX sZ (weakSlotLeft D M slot.val) (weakSlotRight D M slot.val) 0 H (Cc slot.val))
     (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ)
     (hband : IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ)
     (hρ : 0 < cr * liftLength D M)
-    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.1.root) (t : ℝ) :
+    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.val.root) (t : ℝ) :
     termLiftedRep G M 0 H cr Cc g t = g t := by
   have hc := weakData_cellScaleSq_pos D hΛ hζ hband M
   have hτ := Construction.Stream.ocTau_pos (α := D.α) (q := D.q) (m := M) hΛ
@@ -707,15 +707,15 @@ open scoped Classical in
 Keeping this clean-context calculation separate avoids expanding the full stage in `congr`. -/
 theorem terminal_lift_freeze_input {D : OCData} {Dm j₀ : ℕ} {bw : ℝ}
     (G : GenStage D ScalarH Dm bw j₀) (M N H : ℕ) (cr : ℝ)
-    (Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root))
-    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.1.root) (t : ℝ)
+    (Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root))
+    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.val.root) (t : ℝ)
     (hc : 0 < D.cellScaleSq M) :
     termLiftedRep G M N H cr Cc g t = termLiftedRep G M N H cr Cc (fun _ => g t) t := by
   funext x
   unfold termLiftedRep gluedLift
   apply Finset.sum_congr rfl
   intro k _
-  apply congrArg (fun y : ∀ v : CompIn G.comps, ScalarH v.1.root =>
+  apply congrArg (fun y : ∀ v : CompIn G.comps, ScalarH v.val.root =>
     ocCutoff D.α D.q D.Λ M k t • y)
   conv_lhs => rw [pulsePhysicalLift_freeze_time]
   conv_rhs => rw [pulsePhysicalLift_freeze_time]
@@ -740,9 +740,9 @@ theorem terminal_covariance_classical_model {S S' : Finset Comp} {K L n kin : �
     (m : ℕ) (E η : ℝ) (π : CompIn S → ℝ) (π' : CompIn S' → ℝ) (hπ : ∀ v, 0 < π v)
     (A : Matrix (Fin 2) (Fin 2) ℝ) (hA : ∀ i j, A i j = A j i) (p : ℕ)
     (r : Representation (CompSpace S')) (hr : IsRepresentationAt E kin r) (hp : 2 * p ≤ kin)
-    (Z : ∀ c : CompIn S', TorusHk K (ScalarH c.1.root))
-    (W : ∀ v : CompIn S, TorusHk L (ScalarH v.1.root))
-    (a : Vec 2 → ∀ v : CompIn S, ScalarH v.1.root)
+    (Z : ∀ c : CompIn S', TorusHk K (ScalarH c.val.root))
+    (W : ∀ v : CompIn S, TorusHk L (ScalarH v.val.root))
+    (a : Vec 2 → ∀ v : CompIn S, ScalarH v.val.root)
     (hZ : IsRepOf π' (fun c => truncateTorusHk (Nat.zero_le K) (Z c)) r.value)
     (hW : ∀ v, IsCovImage (covPolyP A p) (succReadout (hr := ScalarH) m E η K Z v) (W v))
     (ha : ∀ v, IsClassicalRep (W v) (fun x => a x v) n) :
@@ -816,7 +816,7 @@ theorem terminal_covariance_model : TerminalCovarianceModelStatement := by
     exact terminal_covariance_classical_model M (D.eps (M - 1)) η₀
       (Gw.mass lawW) ((Gt'.retained M 1 RT).mass lawT)
       (fun v => Construction.Preservation.Buffer.birth_compMass_pos
-        (hDq.symm ▸ hq.1) (hDΛ.symm ▸ hΛ₀.trans hΛ) lawW v.1)
+        (hDq.symm ▸ hq.1) (hDΛ.symm ▸ hΛ₀.trans hΛ) lawW v.val)
       (termCovPrimitive D M tp t)
       (EntryTerminal.Ingredients.termCovPrimitive_entry_symm D (by omega)
         (hDζ.symm ▸ hζ) M tp t) pT r hr (by omega)
@@ -1103,7 +1103,7 @@ theorem terminal_covariance_input_partial_sum_bound
 
 /-- Recover a classical component array from its normalized finite-dimensional field. -/
 theorem terminal_normalized_input_regular (S : Finset Comp) (π : CompIn S → ℝ)
-    (hπ : ∀ v, 0 < π v) (n : ℕ) (f : Vec 2 → ∀ v : CompIn S, ScalarH v.1.root)
+    (hπ : ∀ v, 0 < π v) (n : ℕ) (f : Vec 2 → ∀ v : CompIn S, ScalarH v.val.root)
     (hc : ContDiff ℝ (n : ℕ) (compField π f)) (hp : IsZ2Periodic (compField π f)) :
     ContDiff ℝ (n : ℕ) f ∧ IsZ2Periodic f := by
   let T := PiLp.continuousLinearEquiv 2 ℝ (fun _ : CompIn S => ℝ)

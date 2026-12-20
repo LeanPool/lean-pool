@@ -153,9 +153,9 @@ theorem originalFamily_native_flux_normalized_rows_exists (F : ChartedFamily ι 
       (∀ v, MemLp (V v) 2 (volume.restrict (Set.Icc a b))) ∧
       (∀ v, ∀ᵐ t ∂volume.restrict (Set.Icc a b), planeValue (V v t) =ᵐ[volume]
         (fun z => ∑ u, ∑ α : OriginalSourceIndex F v u,
-          F.flux p c v u α.1 α.2.1.1 α.2.2.1 (s * t) (X0 + (e / E) • z) (z + φ) α.2.2.2 •
+          F.flux p c v u α.1 α.2.1.val α.2.2.1 (s * t) (X0 + (e / E) • z) (z + φ) α.2.2.2 •
             Weighted.fluxCoordinateInjection α.2.2.2 (F.identity v u α.1).map
-              (planeJetOrder (U u t) (α.2.1.1 - 1) α.2.2.1 z))) ∧
+              (planeJetOrder (U u t) (α.2.1.val - 1) α.2.2.1 z))) ∧
       (∀ v, ∀ᵐ t ∂volume.restrict (Set.Icc a b), ∀ᵐ z ∂volume,
         (π v)⁻¹ * planeFactorialDensity (ρ / e) (V v t) z ≤
           originalSourceGraphConstant Kmax (C 0) *
@@ -378,9 +378,9 @@ theorem geometryActualFamilyFlux_split (F : ChartedFamily ι h D P Ctx) (K : ι 
         (fun q => U q.2) (0, v) t z =
       geometryScalarFlux D G (fun _ u => K u) (fun q => U q.2) (0, v) t z +
         ∑ u, ∑ α : OriginalSourceIndex F v u,
-          F.flux p c v u α.1 α.2.1.1 α.2.2.1 (s * t) (X0 + δ • z) (z + φ) α.2.2.2 •
+          F.flux p c v u α.1 α.2.1.val α.2.2.1 (s * t) (X0 + δ • z) (z + φ) α.2.2.2 •
             Weighted.fluxCoordinateInjection α.2.2.2 (F.identity v u α.1).map
-              (planeJetOrder (U u) (α.2.1.1 - 1) α.2.2.1 z) := by
+              (planeJetOrder (U u) (α.2.1.val - 1) α.2.2.1 z) := by
   classical
   rw [geometryActualFlux_split]
   congr 1
@@ -549,9 +549,9 @@ theorem geometryResponseOrderedFlux_split (F : ChartedFamily ι h D P Ctx)
     geometryResponseOrderedFlux J Ks K G (F.cellFiber s φ p c) X0 δ U j v t z =
       geometryScalarFlux D (fun t _ => G t 0) (fun _ v => K v) (fun q => U j q.2) (0, v) t z +
       (∑ u, ∑ α : OriginalSourceIndex F v u,
-        taylorSlow 0 Ks (fun X => F.flux p c v u α.1 α.2.1.1 α.2.2.1 (s * t) X (z + φ) α.2.2.2)
+        taylorSlow 0 Ks (fun X => F.flux p c v u α.1 α.2.1.val α.2.2.1 (s * t) X (z + φ) α.2.2.2)
           X0 (δ • z) • Weighted.fluxCoordinateInjection α.2.2.2 (F.identity v u α.1).map
-            (planeJetOrder (U j u) (α.2.1.1 - 1) α.2.2.1 z)) +
+            (planeJetOrder (U j u) (α.2.1.val - 1) α.2.2.1 z)) +
       ∑ j' : Fin (J + 1), if j.val = j'.val + 1 then
         WithLp.toLp 2 (fun k : Fin 2 => ∑ l : Fin 2, metricTaylor 1 Ks G t 0 z k l •
           (U j' v).toFunction.jet ⟨⟨1, by omega⟩, fun _ : Fin 1 => l⟩ z) else 0 := by
@@ -654,9 +654,9 @@ def originalTaylorNativeSourceFlux (F : ChartedFamily ι h D P Ctx) (Ks : ℕ) (
     (U : ∀ u, PlaneHk Set.univ (K u + 1) (h u)) (v : ι) (t : ℝ) (z : Vec 2) :
     PiLp 2 (fun _ : Fin 2 => h v) :=
   ∑ u, ∑ α : OriginalSourceIndex F v u,
-    taylorSlow 0 Ks (fun X => F.flux p c v u α.1 α.2.1.1 α.2.2.1 (s * t) X (z + phase) α.2.2.2)
+    taylorSlow 0 Ks (fun X => F.flux p c v u α.1 α.2.1.val α.2.2.1 (s * t) X (z + phase) α.2.2.2)
       X0 (δ • z) • Weighted.fluxCoordinateInjection α.2.2.2 (F.identity v u α.1).map
-        (planeJetOrder (U u) (α.2.1.1 - 1) α.2.2.1 z)
+        (planeJetOrder (U u) (α.2.1.val - 1) α.2.2.1 z)
 
 /-- The native source flux containing the original Taylor remainder. -/
 def originalRemainderNativeSourceFlux (F : ChartedFamily ι h D P Ctx) (Ks : ℕ) (K : ι → ℕ)
@@ -664,19 +664,20 @@ def originalRemainderNativeSourceFlux (F : ChartedFamily ι h D P Ctx) (Ks : ℕ
     (U : ∀ u, PlaneHk Set.univ (K u + 1) (h u)) (v : ι) (t : ℝ) (z : Vec 2) :
     PiLp 2 (fun _ : Fin 2 => h v) :=
   ∑ u, ∑ α : OriginalSourceIndex F v u,
-    (F.flux p c v u α.1 α.2.1.1 α.2.2.1 (s * t) (X0 + δ • z) (z + phase) α.2.2.2 -
-      taylorSlow 0 Ks (fun X => F.flux p c v u α.1 α.2.1.1 α.2.2.1 (s * t) X (z + phase) α.2.2.2)
+    (F.flux p c v u α.1 α.2.1.val α.2.2.1 (s * t) (X0 + δ • z) (z + phase) α.2.2.2 -
+      taylorSlow 0 Ks
+        (fun X => F.flux p c v u α.1 α.2.1.val α.2.2.1 (s * t) X (z + phase) α.2.2.2)
         X0 (δ • z)) • Weighted.fluxCoordinateInjection α.2.2.2 (F.identity v u α.1).map
-          (planeJetOrder (U u) (α.2.1.1 - 1) α.2.2.1 z)
+          (planeJetOrder (U u) (α.2.1.val - 1) α.2.2.1 z)
 
 omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem originalSource_taylor_remainder_split (F : ChartedFamily ι h D P Ctx) (Ks : ℕ) (K : ι → ℕ)
     (p : P) (c : Ctx p) (s δ : ℝ) (X0 phase : Vec 2)
     (U : ∀ u, PlaneHk Set.univ (K u + 1) (h u)) (v : ι) (t : ℝ) (z : Vec 2) :
     (∑ u, ∑ α : OriginalSourceIndex F v u,
-      F.flux p c v u α.1 α.2.1.1 α.2.2.1 (s * t) (X0 + δ • z) (z + phase) α.2.2.2 •
+      F.flux p c v u α.1 α.2.1.val α.2.2.1 (s * t) (X0 + δ • z) (z + phase) α.2.2.2 •
         Weighted.fluxCoordinateInjection α.2.2.2 (F.identity v u α.1).map
-          (planeJetOrder (U u) (α.2.1.1 - 1) α.2.2.1 z)) =
+          (planeJetOrder (U u) (α.2.1.val - 1) α.2.2.1 z)) =
     originalTaylorNativeSourceFlux F Ks K p c s δ X0 phase U v t z +
       originalRemainderNativeSourceFlux F Ks K p c s δ X0 phase U v t z := by
   classical
@@ -879,9 +880,9 @@ theorem geometryResponseRawFlux_eq_ordered (J Ks : ℕ) (K : ι → ℕ)
   intro d _
   congr 2
   funext word
-  have hd := (Finset.mem_filter.mp d.2).2
-  change K v + d.1 ≤ K u + 2 at hd
-  exact (congrFun (planeJetOrder_eq_stored (show d.1 - 1 ≤ K u + 1 by omega)
+  have hd := (Finset.mem_filter.mp d.property).2
+  change K v + d.val ≤ K u + 2 at hd
+  exact (congrFun (planeJetOrder_eq_stored (show d.val - 1 ≤ K u + 1 by omega)
     (U j' u) word) z).symm
 
 end AVRegularity.CycleWords
@@ -921,9 +922,9 @@ theorem originalSource_with_native_remainder_exists (F : ChartedFamily ι h D P 
       (∀ v, MemLp (V v) 2 (volume.restrict (Set.Icc a b))) ∧
       (∀ v, ∀ᵐ t ∂volume.restrict (Set.Icc a b), planeValue (V v t) =ᵐ[volume]
         (fun z => (∑ u, ∑ α : OriginalSourceIndex F v u,
-          F.flux p c v u α.1 α.2.1.1 α.2.2.1 (s * t) (X0 + (e / E) • z) (z + φ) α.2.2.2 •
+          F.flux p c v u α.1 α.2.1.val α.2.2.1 (s * t) (X0 + (e / E) • z) (z + φ) α.2.2.2 •
             Weighted.fluxCoordinateInjection α.2.2.2 (F.identity v u α.1).map
-              (planeJetOrder (U u t) (α.2.1.1 - 1) α.2.2.1 z)) + Rval v t z)) ∧
+              (planeJetOrder (U u t) (α.2.1.val - 1) α.2.2.1 z)) + Rval v t z)) ∧
       (∀ n v, ENNReal.ofReal ((π v)⁻¹) *
         (∫⁻ t in Set.Icc a b, weightedFactorialNormSq n ϖ 0 (ρ / e) (K v) (V v t)) ≤
         2 * (ENNReal.ofReal (originalSourceGraphConstant Kmax (C 0)) *

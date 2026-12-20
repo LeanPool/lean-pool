@@ -174,7 +174,7 @@ theorem menuLiftedRep_eq (F : Frame D hr Dm b j₀) (hlen : F.Mn.lenFactor = 1)
   rw [hlen, one_mul, ← hlev]
 
 theorem fineLiftAt (F : Frame D hr Dm b j₀) (law : BirthLaw) (c₀ cr Ck Ain : ℝ)
-    (Yw : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk (F.Naux + 1) (hr v.1.root)) (K : ℕ) :
+    (Yw : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk (F.Naux + 1) (hr v.val.root)) (K : ℕ) :
     FineLiftAt' F law c₀ cr Ck Ain Yw K := by
   classical
   intro hk hlen hanc hlev hAin hmass hρ hκ hmeas hhigh hsrc hFL
@@ -221,7 +221,7 @@ theorem fineLiftAt (F : Frame D hr Dm b j₀) (law : BirthLaw) (c₀ cr Ck Ain :
   have hπ : (fun v : CompIn F.G.comps => F.G.mass law v / 1 ^ 2) = F.G.mass law := by
     funext v; simp
   rw [hπ] at hCle
-  obtain ⟨hM, hI, hS⟩ := energy_forms (E := fun v : CompIn F.G.comps => hr v.1.root)
+  obtain ⟨hM, hI, hS⟩ := energy_forms (E := fun v : CompIn F.G.comps => hr v.val.root)
     (rhoStar D c₀ F.m) (D.κ F.m) (F.G.mass law) hmass hρ hκ F.tp F.tf u w hfield.2 hmeas'
     (Ck * Ck * Ain) (mul_nonneg (mul_self_nonneg Ck) hAin) hCle
   refine ⟨u, ⟨hM, hval, fun v t ht => ?_⟩, hI, hS⟩
@@ -315,12 +315,12 @@ theorem hasFluxBound_sel (FF : Preservation.Frontier.Frame D hr Dm b j₀) (grad
     (hrows : OutsideRowCauchyStatement FF grade C) (hmark : MarkerReadoutStatement FF grade C)
     (hsrc : SourceLayerEnergyStatement FF grade C) (P : ProvParams)
     (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ)
-    (aY : ℝ → Vec 2 → ∀ v : CompIn (FF.G'.retained FF.m FF.H FF.J).comps, hr v.1.root)
+    (aY : ℝ → Vec 2 → ∀ v : CompIn (FF.G'.retained FF.m FF.H FF.J).comps, hr v.val.root)
     (hid : ∀ v : CompIn FF.G'.comps, ∀ t ∈ Set.Icc FF.tp FF.tf,
       ∀ᵐ y ∂(volume.restrict AVenhance.unitCube),
         omittedFlux FF.G' FF.k (IsRetained FF.m FF.H FF.J) FF.yom v t y =
           omittedFluxClassical P seedK freshK φ₀ FF.G' (FF.G'.retained FF.m FF.H FF.J) aY v t y) :
-    HasFluxBound (ι := CompIn FF.G.comps) (h := fun v => hr v.1.root) FF.k
+    HasFluxBound (ι := CompIn FF.G.comps) (h := fun v => hr v.val.root) FF.k
       (Set.Icc FF.tp FF.tf) (D.κ (FF.m - 1)) (rhoEnh D FF.cr FF.m) (FF.G.mass FF.law)
       (fun v t y => toFluxL (WithLp.ofLp
         (readoutFlux (S := FF.G.comps) FF.m (D.eps (FF.m - 1)) FF.η (FF.select grade)
@@ -390,7 +390,7 @@ def FrontierFrame (F : Frame D hr Dm b j₀) (law : BirthLaw) (kc : ℕ) (cr θ�
     (Y0 : ∀ v : CompIn (F.G'.retained F.m F.H F.J).comps, TorusHk (kc + 2 * F.p) (hr v.val.root))
     (Yw : ∀ v : CompIn (F.G'.retained F.m F.H F.J).comps, ℝ →
       TorusHk (kc + 2 * F.p + 1) (hr v.val.root))
-    (yom : ∀ v u (_ : F.G'.fam.Γ v u), ℝ → TorusHk (kc + 2 * F.p + Dm - 1) (hr u.1.root)) :
+    (yom : ∀ v u (_ : F.G'.fam.Γ v u), ℝ → TorusHk (kc + 2 * F.p + Dm - 1) (hr u.val.root)) :
     Preservation.Frontier.Frame D hr Dm b j₀ :=
   { G := F.G, G' := F.G', law := law, m := F.m, H := F.H, J := F.J, k := kc + 2 * F.p,
     cr := cr, η := F.η₀, θ₁ := θ₁, θ₂ := θ₂, tp := F.tp, tf := F.tf, Y0 := Y0, Yw := Yw,
@@ -431,10 +431,10 @@ theorem frontierInner_bound (F : Frame D hr Dm b j₀) (law : BirthLaw)
     (hν : 0 < D.κ (F.m - 1)) (hE : 0 < D.eps (F.m - 1)) (hπ : ∀ v, 0 < F.G.mass law v)
     (hrows : ∀ c ∈ F.G'.comps, compGrade c ≤ F.H + 1 ∧
       (compGrade c ≤ F.H → (compWord F.m c).length ≤ F.J + 1))
-    (Y0 : ∀ v : CompIn (F.G'.retained F.m F.H F.J).comps, TorusHk (kc + 2 * F.p) (hr v.1.root))
+    (Y0 : ∀ v : CompIn (F.G'.retained F.m F.H F.J).comps, TorusHk (kc + 2 * F.p) (hr v.val.root))
     (Yw : ∀ v : CompIn (F.G'.retained F.m F.H F.J).comps, ℝ →
-      TorusHk (kc + 2 * F.p + 1) (hr v.1.root))
-    (yom : ∀ v u (_ : F.G'.fam.Γ v u), ℝ → TorusHk (kc + 2 * F.p + Dm - 1) (hr u.1.root))
+      TorusHk (kc + 2 * F.p + 1) (hr v.val.root))
+    (yom : ∀ v u (_ : F.G'.fam.Γ v u), ℝ → TorusHk (kc + 2 * F.p + Dm - 1) (hr u.val.root))
     (hgrade : FrontierAt (FrontierFrame F law kc cr θ₁ θ₂ Y0 Yw yom) true C)
     (hlength : FrontierAt (FrontierFrame F law kc cr θ₁ θ₂ Y0 Yw yom) false C)
     (hY0 : (FrontierFrame F law kc cr θ₁ θ₂ Y0 Yw yom).initialNorm ≤ Cpr * Ain)
@@ -447,7 +447,7 @@ theorem frontierInner_bound (F : Frame D hr Dm b j₀) (law : BirthLaw)
       (yom v u γ t).val (valueIndex2 (kc + 2 * F.p + Dm - 1)) =
         (F.G'.kernelOf F.P F.seedK F.freshK v u γ).op F.φ₀ hφ t
           ((Yw ⟨u.1, hu⟩ t).val (valueIndex2 (kc + 2 * F.p + 1)))) :
-    HasFluxBound (ι := CompIn F.G.comps) (h := fun v => hr v.1.root) (kc + 2 * F.p)
+    HasFluxBound (ι := CompIn F.G.comps) (h := fun v => hr v.val.root) (kc + 2 * F.p)
       (Set.Icc F.tp F.tf) (D.κ (F.m - 1)) (rhoEnh D cr F.m) (F.G.mass law)
       (fun v t y => toFluxL
         (frontierReadout F.P F.seedK F.freshK F.φ₀ F.G F.G' F.Gr F.m F.H F.J
@@ -474,7 +474,7 @@ theorem frontierInner_bound (F : Frame D hr Dm b j₀) (law : BirthLaw)
     F.seedK F.freshK F.φ₀ aY' hid
   have hL := hasFluxBound_sel FF false C hC hν hE hlength.1 hlength.2.1 hlength.2.2 F.P
     F.seedK F.freshK F.φ₀ aY' hid
-  have hsum := hasFluxBound_add' (ι := CompIn F.G.comps) (h := fun v => hr v.1.root)
+  have hsum := hasFluxBound_add' (ι := CompIn F.G.comps) (h := fun v => hr v.val.root)
     (kc + 2 * F.p) (Set.Icc F.tp F.tf) (D.κ (F.m - 1)) (rhoEnh D cr F.m) (F.G.mass law) hν hπ _ _
     _ _ hT hL
   have hfun : (fun v t y => toFluxL

@@ -194,11 +194,11 @@ def StageKernelPriceClause : StageInvariantClause := by
   intro hr _ _ _ _ _ _ _ D Dm bw j₀
   exact fun law P seedK freshK _φ₀ _hφ₀ _M k tA tB _S θK G =>
   (∀ kk ≤ k.Ks, ∀ w : CompIn G.comps → ℝ, (w = fun _ => 1) ∨ w = G.marker law →
-    SchurBound θK (kernelSchurMatrix (ι := CompIn G.comps) (h := fun v => hr v.1.root)
-      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.1.root) (D.kap G.level) (rhoStar D k.c₀ G.level)
+    SchurBound θK (kernelSchurMatrix (ι := CompIn G.comps) (h := fun v => hr v.val.root)
+      (Γ := G.fam.Γ) (G := fun _ u _ => hr u.val.root) (D.kap G.level) (rhoStar D k.c₀ G.level)
       (fun v => G.mass law v / w v ^ 2) kk Dm tA tB k.cker
       (fun v u γ => (G.kernelOf P seedK freshK v u γ).width)
-      (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.1.root))
+      (fun _ u _ => ContinuousLinearMap.id ℝ (hr u.val.root))
       (fun v u γ d => G.physCoeff v u γ d.1)))
 
 /-- The StageQuietMatchingClause conjunct of the propagated invariant. -/

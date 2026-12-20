@@ -201,7 +201,7 @@ theorem constituent_taylor_eq (L : CycleLetter ι h D) (v u : ι) (o : Finset.Ic
     (ζ ϖ s : ℝ) (X₀ : Vec 2) :
     (fun y => taylorSlow (if L.positive then 1 else 0) L.slow
       (fun Y => (ChartedFamily.ofFiber L.edge).flux () () v u
-        (constituentSourceIndex L v u o q α k).1 (constituentSourceIndex L v u o q α k).2.1.1
+        (constituentSourceIndex L v u o q α k).1 (constituentSourceIndex L v u o q α k).2.1.val
         (constituentSourceIndex L v u o q α k).2.2.1 s Y (y + 0) k) X₀ ((ζ * ϖ) • y)) =
       letterCoeff L (if L.positive then 1 else 0) X₀ (ζ * ϖ) s v u o q α k := by
   funext y
@@ -267,7 +267,7 @@ theorem letterTermRegular_ae (π : ι → ℝ) (hπ : ∀ x, 0 < π x) (L : Cycl
       (∀ Y : Vec 2, (t, Y) ∈ Set.Icc a b ×ˢ (Set.univ : Set (Vec 2))) → ∀ φ k X j, j ≤ J → ∀ z,
         ‖((ChartedFamily.ofFiber L.edge).identity v u α'.1).map‖ *
           ‖iteratedFDeriv ℝ j (fun y => taylorSlow (if L.positive then 1 else 0) L.slow
-            (fun Y => (ChartedFamily.ofFiber L.edge).flux () () v u α'.1 α'.2.1.1 α'.2.2.1 t Y
+            (fun Y => (ChartedFamily.ofFiber L.edge).flux () () v u α'.1 α'.2.1.val α'.2.2.1 t Y
               (y + φ) k) X ((ζ * ϖ) • y)) z‖ ≤
         originalFlaggedTaylorFastJetPriceConstant L.positive L.slow J *
           analyticOriginalSourcePrice (ChartedFamily.ofFiber L.edge)
@@ -278,12 +278,12 @@ theorem letterTermRegular_ae (π : ι → ℝ) (hπ : ∀ x, 0 < π x) (L : Cycl
         hL.analytic v u α' () () ϖ ζ hϖ hϖ1 hζ hζ1
   filter_upwards [ae_restrict_of_ae hall, ae_restrict_mem measurableSet_Icc] with s hs hmem
   intro Ψ hΨ v u o hod q α k
-  have ho2 := (Finset.mem_Icc.mp o.2).1
-  have hoJ : n + (o.1 - 1) ≤ J := by omega
+  have ho2 := (Finset.mem_Icc.mp o.property).1
+  have hoJ : n + (o.val - 1) ≤ J := by omega
   have hc := letterCoeff_contDiff π L a b J H hL (if L.positive then 1 else 0) X₀ (ζ * ϖ) s hmem
-    v u o q α k (n + (o.1 - 1)) hoJ
+    v u o q α k (n + (o.val - 1)) hoJ
   have hC := letterCoeffOp_contDiff π L a b J H hL (if L.positive then 1 else 0) X₀ (ζ * ϖ) s hmem
-    v u o q α k (n + (o.1 - 1)) hoJ
+    v u o q α k (n + (o.val - 1)) hoJ
   set P := originalFlaggedTaylorFastJetPriceConstant L.positive L.slow J *
     analyticOriginalSourcePrice (ChartedFamily.ofFiber L.edge)
       (fun _ _ => Set.Icc a b ×ˢ Set.univ) L.slow J v u (constituentSourceIndex L v u o q α k) *
@@ -296,12 +296,12 @@ theorem letterTermRegular_ae (π : ι → ℝ) (hπ : ∀ x, 0 < π x) (L : Cycl
     · exact zero_le_one
   refine ⟨hC, fun x => polynomialMomentRoot ϖ x ^ L.slow,
     fun l => (Fintype.card (DerivativeWord2 l.val) : ℝ) * P, fun idx => ?_, fun l x => ?_⟩
-  · have hKL : n + (o.1 - 1) + 1 ≤ n + d := by omega
+  · have hKL : n + (o.val - 1) + 1 ≤ n + d := by omega
     refine (hΨ v (truncateJetIndex hKL (prefixIndex2 k idx))).ae_eq ?_
     filter_upwards [planeHkPartial_jet_ae k (truncatePlaneHk hKL (Ψ v)) idx] with x hx
     rw [hx]
     rfl
-  · have hl : l.val ≤ n + (o.1 - 1) := Nat.le_of_lt_succ l.isLt
+  · have hl : l.val ≤ n + (o.val - 1) := Nat.le_of_lt_succ l.isLt
     have hp := hs v u (constituentSourceIndex L v u o q α k)
       (fun Y => ⟨hmem, Set.mem_univ Y⟩) 0 k X₀ l.val (by omega) x
     rw [constituent_taylor_eq] at hp
@@ -470,14 +470,14 @@ omit [∀ i, CompleteSpace (h i)] [∀ i, FiniteDimensional ℝ (h i)] [∀ i, M
 /-- The admissible constituents of a letter embed in its original source indices. -/
 def constituentEmbedding {σ : Type*} (L : CycleLetter ι h D) (κ : σ → ℕ) (a b : σ) (v u : ι) :
     (Σ o : admissibleOrders κ D a b, Fin (L.edge v u (admissibleLetterOrder κ D a b o)).length ×
-      DerivativeWord2 (o.1 - 1) × Fin 2) ↪ OriginalSourceIndex (ChartedFamily.ofFiber L.edge) v u
+      DerivativeWord2 (o.val - 1) × Fin 2) ↪ OriginalSourceIndex (ChartedFamily.ofFiber L.edge) v u
         where
   toFun x := constituentSourceIndex L v u (admissibleLetterOrder κ D a b x.1) x.2.1 x.2.2.1 x.2.2.2
   inj' := by
     rintro ⟨o, q, α, k⟩ ⟨o', q', α', k'⟩ hEq
     obtain ⟨h1, h2⟩ := Sigma.mk.inj_iff.mp hEq
     obtain ⟨h1a, h1b⟩ := Sigma.mk.inj_iff.mp h1
-    have hv : (admissibleLetterOrder κ D a b o).1 = (admissibleLetterOrder κ D a b o').1 :=
+    have hv : (admissibleLetterOrder κ D a b o).val = (admissibleLetterOrder κ D a b o').val :=
       congrArg Subtype.val h1a
     have hoo : o = o' := Subtype.ext hv
     subst hoo

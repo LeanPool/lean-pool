@@ -296,10 +296,10 @@ theorem weakPassage_output_order_bound (P : ProvParams) (Mn : WeakMenu)
   have ho := (ht v u γ).2
   rw [(he v u γ).1] at ho
   change (G'.fam.identity v u γ).maxOrder =
-    ((e v u γ).1.weakTag P G.level rW Mn.η0).maxOrder at ho
+    ((e v u γ).val.weakTag P G.level rW Mn.η0).maxOrder at ho
   rw [weakSource_tag_order] at ho
   rw [ho]
-  exact weakSource_degree_le (e v u γ).1 Mn.N Mn.R Din hDin (e v u γ).2.1
+  exact weakSource_degree_le (e v u γ).val Mn.N Mn.R Din hDin (e v u γ).property.1
 
 end AVRegularity.EntryWeakProofs
 end
@@ -429,8 +429,8 @@ theorem stagePath_rank_span (G : GenStage D hr Dm b j₀)
     weakComponentRank π.src + h ≤ weakComponentRank π.tgt := by
   have hp : 0 < h := by omega
   have main : ∀ j (hj : j < h),
-      weakComponentRank (π.step ⟨0, hp⟩).2.1.1 + j + 1 ≤
-        weakComponentRank (π.step ⟨j, hj⟩).1.1 := by
+      weakComponentRank (π.step ⟨0, hp⟩).2.1.val + j + 1 ≤
+        weakComponentRank (π.step ⟨j, hj⟩).1.val := by
     intro j
     induction j with
     | zero =>
@@ -456,7 +456,7 @@ theorem stagePath_length_le_rank_bound (G : GenStage D hr Dm b j₀)
     exact Nat.zero_le _
   · have hp : 0 < h := Nat.pos_of_ne_zero hh
     have ht : π.tgt ∈ G.comps := by
-      simpa only [StagePath.tgt, dite_eq_left hp] using (π.step ⟨h - 1, by omega⟩).1.2
+      simpa only [StagePath.tgt, dite_eq_left hp] using (π.step ⟨h - 1, by omega⟩).1.property
     have hs := stagePath_rank_span G he h (by omega) π
     have hb := hB π.tgt ht
     omega
@@ -484,8 +484,8 @@ theorem weakPassage_strict_rank (P : ProvParams) (Mn : WeakMenu) (rW : ℝ) (Din
       := by
   obtain ⟨_, _, _, _, _, e, _, _, _, _, _, _, _⟩ := hp
   intro v u γ
-  have hs := (e v u γ).2
-  have hh := weakSource_strict_rank G he Mn.N Mn.R Din (e v u γ).1 hs.1
+  have hs := (e v u γ).property
+  have hh := weakSource_strict_rank G he Mn.N Mn.R Din (e v u γ).val hs.1
   rw [hs.2.1, hs.2.2] at hh
   exact hh
 

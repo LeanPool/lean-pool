@@ -124,7 +124,7 @@ def contextFrontierFrame (k : ℕ) (Y0 : ∀ v : CompIn (c.G'.retained c.m H J).
   v.val.root))
     (Yw : ∀ v : CompIn (c.G'.retained c.m H J).comps, ℝ → TorusHk (k + 1) (hr v.val.root))
     (yom : ∀ v u (_ : c.G'.fam.Γ v u), ℝ →
-      TorusHk (k + succSchedD D₀ N p (H + 1) - 1) (hr u.1.root)) :
+      TorusHk (k + succSchedD D₀ N p (H + 1) - 1) (hr u.val.root)) :
     Preservation.Frontier.Frame c.D hr (succSchedD D₀ N p (H + 1)) bw j₀ :=
   { G := c.G, G' := c.G', law := c.law, m := c.m, H := H, J := J, k := k,
     cr := kI.cr, η := succEta0 α q s,
@@ -143,14 +143,14 @@ theorem frontierAt {C : ℝ} {mStar : ℕ} {grade : Bool}
     (Y : ∀ v : CompIn (c.G'.retained c.m H J).comps, ℝ → TorusHk k (hr v.val.root))
     (Yw : ∀ v : CompIn (c.G'.retained c.m H J).comps, ℝ → TorusHk (k + 1) (hr v.val.root))
     (Yk : ∀ v u (_ : (c.G'.retained c.m H J).fam.Γ v u), ℝ →
-      TorusHk (k + succSchedD D₀ N p (H + 1) - 1) (hr u.1.root))
+      TorusHk (k + succSchedD D₀ N p (H + 1) - 1) (hr u.val.root))
     (htrace : IsRetainedTrace c.G (c.G'.retained c.m H J) c.m p c.tp (c.Preg c.f) Y0)
     (hsol : (c.G'.retained c.m H J).IsRegSolution
       (succProvParams c.D Cw kI.cr σ₀ (succEta0 α q s) N p) c.seedK c.freshK φ₀ hφ₀
       (c.D.κ (c.m - 1)) (streamVel (c.D.Φ (c.m - 1))) k c.tp c.tf Y0
       (fun _ _ => 0) (fun _ _ => 0) Y Yw Yk)
     (yom : ∀ v u (_ : c.G'.fam.Γ v u), ℝ →
-      TorusHk (k + succSchedD D₀ N p (H + 1) - 1) (hr u.1.root))
+      TorusHk (k + succSchedD D₀ N p (H + 1) - 1) (hr u.val.root))
     (hyom : ∀ v u (γ : c.G'.fam.Γ v u) (hu : IsRetained c.m H J u.1),
       ∀ᵐ t ∂(volume.restrict (Set.Icc c.tp c.tf)),
         (yom v u γ t).val (valueIndex2 (k + succSchedD D₀ N p (H + 1) - 1)) =
@@ -400,7 +400,7 @@ abbrev fTobs : ℝ := F.tf - F.tp
 abbrev fRho : ℝ := Real.sqrt (D.κ (F.m - 1) * ocTauPP D.α D.q D.Λ F.m)
 
 /-- The lift data of the observed pulse `k` in the form of the window. -/
-abbrev fLiftData (k : ℤ) : LiftOperatorData (CompIn F.G.comps) (fun v => hr v.1.root) Dm :=
+abbrev fLiftData (k : ℤ) : LiftOperatorData (CompIn F.G.comps) (fun v => hr v.val.root) Dm :=
   pulseLiftData D.α D.q D.Λ F.m D.ζ (D.Φ (F.m - 1)) (D.hΦ (F.m - 1)) (D.κ F.m)
     (D.κ (F.m - 1)) (fRho F) (fRho F / ocEpsilon D.q D.Λ (F.m - 1)) k
     (F.G.actualFamily.fiber (oddSlotOf k) ())
@@ -522,17 +522,17 @@ def frameReconFc {kc : ℕ}
 /-- The three flux realizations of order `k_c` on the window (from `FrameCovTruncAt`,
 `FrameFrontierAt`, `FrameFilterAt`). -/
 def FrameReconFluxRealizations (kc : ℕ)
-    (F1 F2 F3 : ∀ v : CompIn F.G.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => hr v.1.root))) :
+    (F1 F2 F3 : ∀ v : CompIn F.G.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => hr v.val.root))) :
     Prop :=
-  IsFluxRealization (ι := CompIn F.G.comps) (h := fun v => hr v.1.root) kc
+  IsFluxRealization (ι := CompIn F.G.comps) (h := fun v => hr v.val.root) kc
       (Set.Icc F.tp F.tf)
       (fun v t y => toFluxL (menuCovTruncFlux F.Mn F.G F.m F.N F.p F.depth F.CcT F.aZ v t y))
       F1 ∧
-    IsFluxRealization (ι := CompIn F.G.comps) (h := fun v => hr v.1.root) kc
+    IsFluxRealization (ι := CompIn F.G.comps) (h := fun v => hr v.val.root) kc
       (Set.Icc F.tp F.tf)
       (fun v t y => toFluxL (menuFrontierFlux F.Mn F.P F.seedK F.freshK F.φ₀ F.G F.G' F.Gr F.m
         F.p F.H F.J (D.eps (F.m - 1)) F.η₀ F.aY v t y)) F2 ∧
-    IsFluxRealization (ι := CompIn F.G.comps) (h := fun v => hr v.1.root) kc
+    IsFluxRealization (ι := CompIn F.G.comps) (h := fun v => hr v.val.root) kc
       (Set.Icc F.tp F.tf)
       (fun v t y => toFluxL (menuFilterFlux F.Mn F.P F.seedK F.freshK F.φ₀ F.G F.G' F.m F.p
         (D.eps (F.m - 1)) F.η₀ F.aZ v t y)) F3
@@ -609,7 +609,7 @@ variable {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
 /-- **The window at a frame from the bodies of the steps.** -/
 theorem mkFrameReconWindow (F : Frame D hr Dm b j₀) (law : BirthLaw) {s : ℝ}
     (Acl kc ℓ : ℕ) (hW : kc + 1 + (F.N + Dm) ≤ F.Naux - 2 * F.p)
-    (F1 F2 F3 : ∀ v : CompIn F.G.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
+    (F1 F2 F3 : ∀ v : CompIn F.G.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))
     (T : F.G.actualFamily.Atlas) (Cpart : ℝ) (qs qf : ℕ) (par : ℤ → Fin 2)
     (V : ℤ → ℝ → ℝ → ℝ) (bM : CompIn F.G.comps → CompIn F.G.comps → ℝ)
     (CGl Cwl : ℕ → ℝ) (Ca Sb Cgr : ℝ) (aC B₀C lamC : ℝ) (pc Jc : ℕ)
@@ -617,10 +617,10 @@ theorem mkFrameReconWindow (F : Frame D hr Dm b j₀) (law : BirthLaw) {s : ℝ}
       PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : CompIn F.G.comps) (d : Finset.Icc 2 (F.N + Dm)), ℝ → Vec 2 →
       (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => hr u.val.root)) →L[ℝ]
-        (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
+        (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))
     (Aedge : Matrix (CompIn F.G.comps) (CompIn F.G.comps) ℝ) (Cstar Θc : ℝ)
     (f0 : ∀ v : CompIn F.G.comps,
-      TorusHk (kc + (Jc + F.depth + 3) * ((F.N + Dm) + 8 * pc + 4)) (hr v.1.root))
+      TorusHk (kc + (Jc + F.depth + 3) * ((F.N + Dm) + 8 * pc + 4)) (hr v.val.root))
     (ρs : ℝ)
     (hfam : FrameReconFamilyBody F ℓ T Cpart)
     (hset : FrameReconSettingBody F law Acl ℓ CGl Cwl Ca Sb Cgr qs qf par V bM)
@@ -632,7 +632,7 @@ theorem mkFrameReconWindow (F : Frame D hr Dm b j₀) (law : BirthLaw) {s : ℝ}
     (hB : 0 < D.κ (F.m - 1)) (hρs : 0 < ρs) (hρs_e : ρs ≤ ocEpsilon D.q D.Λ F.m)
     (hρs_R : ρs ≤ fRho F) (hRE : fRho F ≤ ocEpsilon D.q D.Λ (F.m - 1))
     (hTobs : 0 < fTobs F) (hkc : 1 ≤ kc)
-    (Fc : ∀ v : CompIn F.G.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
+    (Fc : ∀ v : CompIn F.G.comps, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))
     (hFc : ∀ v, Fc v =ᵐ[volume.restrict (Set.Icc F.tp (F.tp + fTobs F))]
       frameReconFc F F1 F2 F3 v) :
     ReconWindow D.α s D.q D.Λ D.ζ D.Φ F.m (D.hΦ (F.m - 1)) (D.κ F.m) (D.κ (F.m - 1)) F.tp
@@ -703,7 +703,7 @@ variable (F : Frame D hr Dm b j₀)
 /-- The lift data of the odd slot `k` of the incoming stage of the frame (the data of the first
 clause of `F.lift`). -/
 abbrev fSeqQ (k : ℤ) (hk : Odd k) :
-    LiftOperatorData (CompIn F.G.comps) (fun v => hr v.1.root) Dm :=
+    LiftOperatorData (CompIn F.G.comps) (fun v => hr v.val.root) Dm :=
   familyLiftData D F.m k (nativeChain F.m k) (F.Mn.lenFactor * liftLength D F.m)
     (F.G.fam.fiber ⟨k, hk⟩ (F.G.actual ⟨k, hk⟩))
 

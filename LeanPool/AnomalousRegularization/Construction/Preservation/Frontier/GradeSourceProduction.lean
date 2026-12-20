@@ -63,7 +63,7 @@ structure Frame (D : OCData) (hr : ℕ → Type) [∀ r, NormedAddCommGroup (hr 
   /-- The order-one higher Sobolev field of each retained component. -/
   Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (k + 1) (hr v.val.root)
   /-- The kernel fields on the extended stage used to evaluate the omitted flux. -/
-  yom : ∀ v u (_ : G'.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.1.root)
+  yom : ∀ v u (_ : G'.fam.Γ v u), ℝ → TorusHk (k + Dm - 1) (hr u.val.root)
 
 /-- The retained substage of the extension at the selected grade and length caps. -/
 abbrev Frame.Gr (F : Frame D hr Dm bw j₀) := F.G'.retained F.m F.H F.J
@@ -101,21 +101,21 @@ def Frame.initialNorm (F : Frame D hr Dm bw j₀) : ℝ :=
 /-- The time-integrated gradient energy of the retained components feeding the selected frontier. -/
 def Frame.sourceDissipation (F : Frame D hr Dm bw j₀) (grade : Bool) : ℝ :=
   D.κ (F.m - 1) * ∫ t in Set.Icc F.tp F.tf,
-    massGradNormSq (E := fun v : CompIn F.Gr.comps => hr v.1.root) (K := fun _ => F.k)
+    massGradNormSq (E := fun v : CompIn F.Gr.comps => hr v.val.root) (K := fun _ => F.k)
       (rhoEnh D F.cr F.m) (fun v => F.Gr.mass F.law v / F.Gr.marker F.law v ^ 2)
       (fun v => if grade || (compWord F.m v.1).length = F.J then (F.Yw v t).val else 0)
 
 /-- The time-integrated flux energy in the extended components with their marker weights. -/
 def Frame.rowEnergy (F : Frame D hr Dm bw j₀) (OF : F.RowFlux) : ℝ :=
   (D.κ (F.m - 1))⁻¹ * ∫ t in Set.Icc F.tp F.tf,
-    massNormSq (E := fun v : CompIn F.G'.comps => PiLp 2 (fun _ : Fin 2 => hr v.1.root))
+    massNormSq (E := fun v : CompIn F.G'.comps => PiLp 2 (fun _ : Fin 2 => hr v.val.root))
       (K := fun _ => F.k) (rhoEnh D F.cr F.m)
       (fun v => F.G'.mass F.law v / F.G'.marker F.law v ^ 2) (fun v => (OF v t).val)
 
 /-- The time-integrated mass energy of flux after readout to the incoming components. -/
 def Frame.readoutEnergy (F : Frame D hr Dm bw j₀) (RF : F.ReadoutFlux) : ℝ :=
   (D.κ (F.m - 1))⁻¹ * ∫ t in Set.Icc F.tp F.tf,
-    massNormSq (E := fun v : CompIn F.G.comps => PiLp 2 (fun _ : Fin 2 => hr v.1.root))
+    massNormSq (E := fun v : CompIn F.G.comps => PiLp 2 (fun _ : Fin 2 => hr v.val.root))
       (K := fun _ => F.k) (rhoEnh D F.cr F.m) (F.G.mass F.law) (fun v => (RF v t).val)
 
 open scoped Classical in
@@ -162,7 +162,7 @@ def WordLengthRowStatement (F : Frame D hr Dm bw j₀) (l : ℕ) (C : ℝ) : Pro
     F.rowEnergy OF ≤
       (C * D.eps (F.m - 1) ^ (if l = 1 then F.θ₁ else F.θ₂)) ^ 2 *
         (D.κ (F.m - 1) * ∫ t in Set.Icc F.tp F.tf,
-          massGradNormSq (E := fun v : CompIn F.Gr.comps => hr v.1.root) (K := fun _ => F.k)
+          massGradNormSq (E := fun v : CompIn F.Gr.comps => hr v.val.root) (K := fun _ => F.k)
             (rhoEnh D F.cr F.m) (fun v => F.Gr.mass F.law v / F.Gr.marker F.law v ^ 2)
             (fun v => if (compWord F.m v.1).length = l - 1 then (F.Yw v t).val else 0))
 
@@ -217,8 +217,8 @@ The degenerate cases are included: empty families are vacuous, and new component
 trace. -/
 theorem frontier_retained_trace_unique (G Gr : GenStage D hr Dm bw j₀)
     {m p k n : ℕ} {tp : ℝ}
-    (f : ∀ v : CompIn G.comps, TorusHk n (hr v.1.root))
-    (Y0 Y1 : ∀ v : CompIn Gr.comps, TorusHk k (hr v.1.root))
+    (f : ∀ v : CompIn G.comps, TorusHk n (hr v.val.root))
+    (Y0 Y1 : ∀ v : CompIn Gr.comps, TorusHk k (hr v.val.root))
     (h0 : IsRetainedTrace G Gr m p tp f Y0) (h1 : IsRetainedTrace G Gr m p tp f Y1) : Y0 = Y1 := by
   classical
   funext v
@@ -234,14 +234,14 @@ theorem grade_source_energy_of_retained_solution (F : Frame D hr Dm bw j₀)
     (C Q Ain : ℝ)
     (hc : RetainedSolutionClauses F.law P seedK freshK φ₀ hφ₀ F.Gr F.m F.k F.cr C Q Ain F.tp F.tf
       F.Y0)
-    (Y : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk F.k (hr v.1.root))
-    (Yk : ∀ v u (_ : F.Gr.fam.Γ v u), ℝ → TorusHk (F.k + Dm - 1) (hr u.1.root))
+    (Y : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk F.k (hr v.val.root))
+    (Yk : ∀ v u (_ : F.Gr.fam.Γ v u), ℝ → TorusHk (F.k + Dm - 1) (hr u.val.root))
     (hsol : F.Gr.IsRegSolution P seedK freshK φ₀ hφ₀ (D.κ (F.m - 1))
       (streamVel (D.Φ (F.m - 1))) F.k F.tp F.tf F.Y0 (fun _ _ => 0) (fun _ _ => 0) Y F.Yw Yk) :
     SourceLayerEnergyStatement F true 1 := by
   classical
   let I := ∫ t in Set.Icc F.tp F.tf,
-    massGradNormSq (E := fun v : CompIn F.Gr.comps => hr v.1.root) (K := fun _ => F.k)
+    massGradNormSq (E := fun v : CompIn F.Gr.comps => hr v.val.root) (K := fun _ => F.k)
       (rhoEnh D F.cr F.m) (fun v => F.Gr.mass F.law v / F.Gr.marker F.law v ^ 2)
       (fun v => (F.Yw v t).val)
   have hI : 0 ≤ I := integral_nonneg fun t => massGradNormSq_nonneg _ _
@@ -400,12 +400,13 @@ def FrontierAnalyticProductionDataStatement (α s q : ℝ) (ζ : ℝ → ℝ) (�
       (Y : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk k (hr v.val.root))
       (Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (k + 1) (hr v.val.root))
       (Yk : ∀ v u (_ : (G'.retained m H J).fam.Γ v u), ℝ → TorusHk (k + succSchedD D₀ N p (H + 1) -
-        1) (hr u.1.root)),
+        1) (hr u.val.root)),
       IsRetainedTrace G (G'.retained m H J) m p tp (Preg f) Y0 →
       (G'.retained m H J).IsRegSolution (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
         seedK freshK φ₀ hφ₀ (D.κ (m - 1)) (streamVel (D.Φ (m - 1))) k tp tf Y0
         (fun _ _ => 0) (fun _ _ => 0) Y Yw Yk →
-    ∀ yom : ∀ v u (_ : G'.fam.Γ v u), ℝ → TorusHk (k + succSchedD D₀ N p (H + 1) - 1) (hr u.1.root),
+    ∀ yom : ∀ v u (_ : G'.fam.Γ v u), ℝ → TorusHk (k + succSchedD D₀ N p (H + 1) - 1)
+      (hr u.val.root),
       (∀ v u (γ : G'.fam.Γ v u) (hu : IsRetained m H J u.1),
         ∀ᵐ t ∂(volume.restrict (Set.Icc tp tf)),
           (yom v u γ t).val (valueIndex2 (k + succSchedD D₀ N p (H + 1) - 1)) =

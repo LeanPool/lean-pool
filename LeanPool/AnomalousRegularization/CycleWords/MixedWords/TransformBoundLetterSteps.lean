@@ -788,7 +788,7 @@ def letterCompWeight {ι : Type u} {h : ι → Type v} [∀ i, NormedAddCommGrou
 /-- The `(component, moment)` key of a stage. -/
 def b1wKey {ι : Type u} {h : ι → Type v} [∀ i, NormedAddCommGroup (h i)]
     [∀ i, InnerProductSpace ℝ (h i)] {Nw m : ℕ} {Ks : Fin Nw → ℕ}
-    (i : B1WIndex ι h Nw m Ks) : ι × (ℕ × ℕ) := (i.2.1, i.2.2.1.1)
+    (i : B1WIndex ι h Nw m Ks) : ι × (ℕ × ℕ) := (i.2.1, i.2.2.1.val)
 
 theorem card_box_le (S D : ℕ) (a b : ℕ) :
     ((Finset.Icc (a - D) (a + S)) ×ˢ (Finset.Icc (b - D) (b + S))).card ≤ (S + D + 1) ^ 2 := by

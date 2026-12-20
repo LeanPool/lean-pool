@@ -872,7 +872,7 @@ theorem stage_restriction_naturality : Assembly.StageRestrictionNaturalityStatem
   intro hr _ _ D Dm bw j₀ M G hG S hS
   refine ⟨hG.1, hG.2.1, hG.2.2.1, ?_⟩
   intro v u
-  exact hG.2.2.2 ⟨v.1, hS v.2⟩ ⟨u.1, hS u.2⟩
+  exact hG.2.2.2 ⟨v.val, hS v.property⟩ ⟨u.val, hS u.property⟩
 
 private def lookupKernel (seedK freshK : ℕ → KernelSpec) : KernelKey → KernelSpec
   | .seed i => seedK i
@@ -928,7 +928,7 @@ theorem actual_successor_kernel_width_matching : Assembly.ActualSuccessorKernelW
   have htag : (lookupKernel seedK freshK ((G'.prov v u γ).tags P).kernel).width =
       ((G'.prov v u γ).tags P).width := by
     rw [(hall v u γ).1]
-    exact succSource_kernel_width_matching G P seedK freshK hold hf (e v u γ).1
+    exact succSource_kernel_width_matching G P seedK freshK hold hf (e v u γ).val
   exact htag.trans (ht' v u γ).1.2.2.2.2.1.symm
 
 section Cascade
@@ -959,7 +959,8 @@ theorem cascade_kernel_width_matching (P : ProvParams) (Mn : SuccMenu)
     have hnext := actual_successor_kernel_width_matching hr D Dm bw j₀ P Mn seedK freshK G G'
       (Providers.CascadeInvariants.hasTags_of_cascade ht hc) hold hfresh hs
     intro v u γ
-    exact hnext ⟨v.1, Finset.mem_of_mem_filter _ v.2⟩ ⟨u.1, Finset.mem_of_mem_filter _ u.2⟩ γ
+    exact hnext ⟨v.val, Finset.mem_of_mem_filter _ v.property⟩
+      ⟨u.val, Finset.mem_of_mem_filter _ u.property⟩ γ
 
 /-- Closed assembly of the two requested retained structural certificates. -/
 theorem retained_structural_certificates

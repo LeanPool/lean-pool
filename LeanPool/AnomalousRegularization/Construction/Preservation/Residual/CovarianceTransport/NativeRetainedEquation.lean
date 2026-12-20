@@ -164,7 +164,7 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 /-- The native path mean coefficient: scalar path means multiplied by the fixed
 ordered root maps of their walks. This is an actual finite coefficient array. -/
 def nativeStagePathMeanCoefficient (hi : StageSuccessor.Input P Mn G) (p : OddSlot)
-    (g n : ℕ) (k : Fin 2) : LiftCoeff (CompIn G.comps) (fun v => hr v.1.root) := by
+    (g n : ℕ) (k : Fin 2) : LiftCoeff (CompIn G.comps) (fun v => hr v.val.root) := by
   classical
   let ρ := Mn.lenFactor * liftLength D G.level
   let F := Providers.PathDecomp.stageFam G (D.cellScaleSq G.level)
@@ -566,7 +566,7 @@ theorem native_input_mean_word_operator_data (hi : NativeInput F) (p : OddSlot)
     (hchart : ContDiff ℝ (⊤ : ℕ∞) (Function.uncurry chart))
     (hlabel : ContDiff ℝ (⊤ : ℕ∞) (Function.uncurry label)) :
     let ρ := F.Mn.lenFactor * liftLength D F.m
-    ∃ L : ℝ → Vec 2 → ContinuousMultilinearMap ℝ (fun _ : Fin c.length => Vec 2) (hr u.1.root)
+    ∃ L : ℝ → Vec 2 → ContinuousMultilinearMap ℝ (fun _ : Fin c.length => Vec 2) (hr u.val.root)
       →L[ℝ] hr v.val.root,
       (∀ R X, IsCompact X → NativeCompactSpatialBudget F.tp F.tf R X L) ∧
       Measurable (fun p : {p : ℝ × Vec 2 // p.1 ∈ Icc F.tp F.tf} => L p.1.1 p.1.2) ∧
@@ -610,13 +610,13 @@ theorem native_input_mean_word_operator_data (hi : NativeInput F) (p : OddSlot)
   have hΦ : ContDiff ℝ (⊤ : ℕ∞) (Function.uncurry Φ) :=
     hchart.comp (contDiff_fst.prodMk ((contDiff_const (c := ρ)).smul contDiff_snd))
   have hΨ : ContDiff ℝ (⊤ : ℕ∞) (Function.uncurry Ψ) := (contDiff_const (c := ρ⁻¹)).smul hlabel
-  obtain ⟨J, hJ, heJ⟩ := native_pullback_word_smooth_operator (V := hr u.1.root) α c Φ Ψ hΦ hΨ
+  obtain ⟨J, hJ, heJ⟩ := native_pullback_word_smooth_operator (V := hr u.val.root) α c Φ Ψ hΦ hΨ
   have hJt := native_smooth_uniform_time_data J hJ (a := F.tp) (b := F.tf)
-  let O := ContinuousMultilinearMap ℝ (fun _ : Fin c.length => Vec 2) (hr u.1.root) →L[ℝ] hr
+  let O := ContinuousMultilinearMap ℝ (fun _ : Fin c.length => Vec 2) (hr u.val.root) →L[ℝ] hr
     v.val.root
   let B := ContinuousLinearMap.compL ℝ
-    (ContinuousMultilinearMap ℝ (fun _ : Fin c.length => Vec 2) (hr u.1.root))
-    (hr u.1.root) (hr v.val.root)
+    (ContinuousMultilinearMap ℝ (fun _ : Fin c.length => Vec 2) (hr u.val.root))
+    (hr u.val.root) (hr v.val.root)
   let T := fun t x => B (C t x) (J t x)
   have hT : ∀ R X, IsCompact X → NativeCompactSpatialBudget F.tp F.tf R X T :=
     fun R X hX => by
@@ -671,8 +671,8 @@ theorem native_input_mean_word_operator_coeff_of_path_action
     (hlper : ∀ t l y, label t (y + AVenhance.latticeShift l) = label t y + AVenhance.latticeShift
       l) :
     let ρ := F.Mn.lenFactor * liftLength D F.m
-    ∃ L : ℝ → Vec 2 → ContinuousMultilinearMap ℝ (fun _ : Fin c.length => Vec 2) (hr u.1.root)
-      →L[ℝ] hr v.1.root,
+    ∃ L : ℝ → Vec 2 → ContinuousMultilinearMap ℝ (fun _ : Fin c.length => Vec 2) (hr u.val.root)
+      →L[ℝ] hr v.val.root,
       (∀ K, NativeUniformCoeff F.tp F.tf K L) ∧
       ∀ t ∈ Icc F.tp F.tf, ∀ x A,
         L t x A = ocCutoff D.α D.q D.Λ F.m p.1 t •
@@ -757,7 +757,7 @@ def NativeMeanPhysicalWordOperatorStatement : Prop :=
     let chart := fun s y => D.flowOf (F.m - 1) s y (D.slotAnchor F.m p.val)
     let label := fun s y => D.flowOf (F.m - 1) (D.slotAnchor F.m p.val) y s
     ∃ T : ℝ → Vec 2 → NativePhysicalJet (F.N + Dm) (CompIn F.G.comps)
-        (fun u => hr u.1.root) →L[ℝ] hr v.val.root,
+        (fun u => hr u.val.root) →L[ℝ] hr v.val.root,
       (∀ K, NativeUniformCoeff F.tp F.tf K T) ∧
       ∀ (f : Vec 2 → ∀ w : CompIn F.G.comps, hr w.val.root),
         ContDiff ℝ ((F.N + Dm : ℕ) : ℕ∞) (fun y => f y u) →
@@ -785,7 +785,7 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)]
 one order above the desired time derivative. This includes empty edge sets. -/
 theorem native_input_retained_kernel_flux (hi : NativeInput F) :
     ∃ Q : ∀ v : CompIn F.Gr.comps,
-        ℝ → TorusHk (F.Naux - 1) (PiLp 2 (fun _ : Fin 2 => hr v.1.root)),
+        ℝ → TorusHk (F.Naux - 1) (PiLp 2 (fun _ : Fin 2 => hr v.val.root)),
       (∀ v, MemLp (Q v) 2 (volume.restrict (Icc F.tp F.tf))) ∧
       ∀ t ∈ Icc F.tp F.tf, ∀ v,
         (Q v t).toFunction.jet (valueIndex2 (F.Naux - 1)) =ᵐ[
@@ -806,7 +806,7 @@ theorem native_input_retained_kernel_flux (hi : NativeInput F) :
       (show 1 ≤ F.Gr.level by omega) (show j₀ ≤ F.Gr.level by omega)
       hc hn hs hr0 F.tp F.tf (F.Naux - 1) d.val v u γ
   let Qe (v u : CompIn F.Gr.comps) (γ : F.Gr.fam.Γ v u) (d : ↥(Finset.Icc 2 Dm)) :
-      ℝ → TorusHk (F.Naux - 1) (PiLp 2 (fun _ : Fin 2 => hr v.1.root)) :=
+      ℝ → TorusHk (F.Naux - 1) (PiLp 2 (fun _ : Fin 2 => hr v.val.root)) :=
     nativeKernelFluxPath (K := F.Naux - 1) (r := d.val - 1) hε
       (F.Gr.physCoeff v u γ d.val) (hcoeff v u γ d).2.2
       (fun t ht => ((hcoeff v u γ d).1 t ht).1)
@@ -820,8 +820,8 @@ theorem native_input_retained_kernel_flux (hi : NativeInput F) :
       MemLp (Qe v u γ d) 2 (volume.restrict (Icc F.tp F.tf)) := by
     have hlo : F.Naux - 1 + (d.val - 1) ≤ F.Naux + Dm - 1 := by
       have := Finset.mem_Icc.1 d.property; omega
-    have hy := (truncateTorusHk (E := hr u.1.root) hlo).comp_memLp' (hYk v u γ)
-    exact native_kernel_flux_memLp (G := hr u.1.root) (H := hr v.1.root)
+    have hy := (truncateTorusHk (E := hr u.val.root) hlo).comp_memLp' (hYk v u γ)
+    exact native_kernel_flux_memLp (G := hr u.val.root) (H := hr v.val.root)
       (K := F.Naux - 1) (r := d.val - 1) hε (F.Gr.physCoeff v u γ d.val)
       (hcoeff v u γ d).2.2 (fun t ht => ((hcoeff v u γ d).1 t ht).1)
       (fun t ht => ((hcoeff v u γ d).1 t ht).2) hi.window (hcoeff v u γ d).2.1
@@ -829,9 +829,9 @@ theorem native_input_retained_kernel_flux (hi : NativeInput F) :
   refine ⟨fun v t => ∑ u, ∑ γ, ∑ d, Qe v u γ d t, ?_, ?_⟩
   · intro v
     let nativeRetainedFluxNormed : NormedAddCommGroup
-        (TorusHk (F.Naux - 1) (PiLp 2 (fun _ : Fin 2 => hr v.1.root))) := inferInstance
+        (TorusHk (F.Naux - 1) (PiLp 2 (fun _ : Fin 2 => hr v.val.root))) := inferInstance
     let nativeRetainedFluxESeminormed : ESeminormedAddMonoid
-        (TorusHk (F.Naux - 1) (PiLp 2 (fun _ : Fin 2 => hr v.1.root))) := inferInstance
+        (TorusHk (F.Naux - 1) (PiLp 2 (fun _ : Fin 2 => hr v.val.root))) := inferInstance
     refine memLp_finsetSum Finset.univ
       (f := fun u t => ∑ γ, ∑ d, Qe v u γ d t) (fun u _ => ?_)
     refine memLp_finsetSum Finset.univ
@@ -871,7 +871,7 @@ theorem native_input_retained_kernel_flux (hi : NativeInput F) :
 /-- The actual retained drift also has a time-L² native source representative.
 Admissibility is already carried by OCData.hΦ; no stream premise is added. -/
 theorem native_input_retained_transport (hi : NativeInput F) :
-    ∃ T : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk (F.Naux - 2) (hr v.1.root),
+    ∃ T : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk (F.Naux - 2) (hr v.val.root),
       (∀ v, MemLp (T v) 2 (volume.restrict (Icc F.tp F.tf))) ∧
       ∀ t ∈ Icc F.tp F.tf, ∀ v,
         (T v t).val (valueIndex2 (F.Naux - 2)) =ᵐ[volume.restrict AVenhance.unitCube]
@@ -900,10 +900,10 @@ theorem native_input_retained_transport (hi : NativeInput F) :
     intro t _ x
     simpa only [norm_iteratedFDeriv_zero, Function.uncurry, bv] using hVb (t, x)
   have hlo : K + 1 ≤ F.Naux + 1 := by omega
-  let w : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk (K + 1) (hr v.1.root) :=
+  let w : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk (K + 1) (hr v.val.root) :=
     fun v t => truncateTorusHk hlo (hi.Yw v t)
   have hw (v : CompIn F.Gr.comps) : MemLp (w v) 2 (volume.restrict (Icc F.tp F.tf)) :=
-    (truncateTorusHk (E := hr v.1.root) hlo).comp_memLp' (hi.solution.2.1 v)
+    (truncateTorusHk (E := hr v.val.root) hlo).comp_memLp' (hi.solution.2.1 v)
   let T := plainTransportCarrierPath (fun _ : CompIn F.Gr.comps => K) F.tp F.tf bv hc hp B hB w
   refine ⟨T, fun v => plainTransportCarrierPath_memLp
     (fun _ : CompIn F.Gr.comps => K) F.tp F.tf bv hc hp B hB hi.window 1 zero_lt_one
@@ -927,7 +927,7 @@ theorem native_input_retained_transport (hi : NativeInput F) :
 with one derivative order reserved for the divergence. -/
 theorem native_input_retained_total_flux (hi : NativeInput F) :
     ∃ B : ∀ v : CompIn F.Gr.comps,
-        ℝ → TorusHk (F.Naux - 2 + 1) (PiLp 2 (fun _ : Fin 2 => hr v.1.root)),
+        ℝ → TorusHk (F.Naux - 2 + 1) (PiLp 2 (fun _ : Fin 2 => hr v.val.root)),
       (∀ v, MemLp (B v) 2 (volume.restrict (Icc F.tp F.tf))) ∧
       ∀ t ∈ Icc F.tp F.tf, ∀ v,
         torusHkValueCLM (B v t) =ᵐ[volume.restrict AVenhance.unitCube] fun x =>
@@ -943,25 +943,25 @@ theorem native_input_retained_total_flux (hi : NativeInput F) :
   have hK : (F.Naux - 2) + 1 ≤ F.Naux - 1 := by omega
   have hW : (F.Naux - 2) + 2 ≤ F.Naux + 1 := by omega
   let R (v : CompIn F.Gr.comps) (t : ℝ) :
-      TorusHk ((F.Naux - 2) + 1) (PiLp 2 (fun _ : Fin 2 => hr v.1.root)) :=
-    CoupledEnergy.Variational.torusGradientTensorCLM (E := hr v.1.root) ((F.Naux - 2) + 1)
-      (truncateTorusHk (E := hr v.1.root) hW (hi.Yw v t))
+      TorusHk ((F.Naux - 2) + 1) (PiLp 2 (fun _ : Fin 2 => hr v.val.root)) :=
+    CoupledEnergy.Variational.torusGradientTensorCLM (E := hr v.val.root) ((F.Naux - 2) + 1)
+      (truncateTorusHk (E := hr v.val.root) hW (hi.Yw v t))
   let B (v : CompIn F.Gr.comps) (t : ℝ) :
-      TorusHk ((F.Naux - 2) + 1) (PiLp 2 (fun _ : Fin 2 => hr v.1.root)) :=
+      TorusHk ((F.Naux - 2) + 1) (PiLp 2 (fun _ : Fin 2 => hr v.val.root)) :=
     D.κ (F.m - 1) • R v t + truncateTorusHk hK (Q v t)
   have hRLp (v : CompIn F.Gr.comps) :
       MemLp (R v) 2 (volume.restrict (Icc F.tp F.tf)) := by
-    have hw : MemLp (fun t => truncateTorusHk (E := hr v.1.root) hW (hi.Yw v t))
+    have hw : MemLp (fun t => truncateTorusHk (E := hr v.val.root) hW (hi.Yw v t))
         2 (volume.restrict (Icc F.tp F.tf)) :=
-      (truncateTorusHk (E := hr v.1.root) hW).comp_memLp' (hi.solution.2.1 v)
+      (truncateTorusHk (E := hr v.val.root) hW).comp_memLp' (hi.solution.2.1 v)
     have hg := CoupledEnergy.Variational.torusGradientTensor_carrier_memLp
-      (E := hr v.1.root) ((F.Naux - 2) + 1) F.tp F.tf
-      (fun t => truncateTorusHk (E := hr v.1.root) hW (hi.Yw v t)) hw
+      (E := hr v.val.root) ((F.Naux - 2) + 1) F.tp F.tf
+      (fun t => truncateTorusHk (E := hr v.val.root) hW (hi.Yw v t)) hw
     simpa only [R, CoupledEnergy.Variational.torusGradientTensorCLM_apply] using hg
   have hBLp (v : CompIn F.Gr.comps) :
       MemLp (B v) 2 (volume.restrict (Icc F.tp F.tf)) := by
     have hq : MemLp (fun t => truncateTorusHk
-        (E := PiLp 2 (fun _ : Fin 2 => hr v.1.root)) hK (Q v t))
+        (E := PiLp 2 (fun _ : Fin 2 => hr v.val.root)) hK (Q v t))
         2 (volume.restrict (Icc F.tp F.tf)) :=
       (hQLp v).continuousLinearMap_comp (truncateTorusHk hK)
     exact ((hRLp v).const_smul (D.κ (F.m - 1))).add hq
@@ -979,24 +979,24 @@ theorem native_input_retained_total_flux (hi : NativeInput F) :
 
 /-- The retained PDE selects its Sobolev time derivative once for all H¹ tests. -/
 theorem native_input_retained_strong_time (hi : NativeInput F) :
-    ∃ dY : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk (F.Naux - 2) (hr v.1.root),
+    ∃ dY : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk (F.Naux - 2) (hr v.val.root),
       (∀ v, MemLp (dY v) 2 (volume.restrict (Icc F.tp F.tf))) ∧
       ∀ v, CycleEvolution.StrongTimeRegularity F.tp F.tf
-        (fun t => truncateTorusHk (E := hr v.1.root) (Nat.sub_le F.Naux 2) (F.Y v t)) (dY v) := by
+        (fun t => truncateTorusHk (E := hr v.val.root) (Nat.sub_le F.Naux 2) (F.Y v t)) (dY v) := by
   classical
   obtain ⟨B, hBLp, hBraw⟩ := native_input_retained_total_flux hi
   obtain ⟨T, hTLp, hTraw⟩ := native_input_retained_transport hi
-  let S (v : CompIn F.Gr.comps) (t : ℝ) : TorusHk (F.Naux - 2) (hr v.1.root) := -(T v t)
+  let S (v : CompIn F.Gr.comps) (t : ℝ) : TorusHk (F.Naux - 2) (hr v.val.root) := -(T v t)
   have hSLp (v : CompIn F.Gr.comps) :
       MemLp (S v) 2 (volume.restrict (Icc F.tp F.tf)) := (hTLp v).neg
-  let dY (v : CompIn F.Gr.comps) (t : ℝ) : TorusHk (F.Naux - 2) (hr v.1.root) :=
-    S v t + nativeTorusDivergenceCLM (E := hr v.1.root) (F.Naux - 2) (B v t)
+  let dY (v : CompIn F.Gr.comps) (t : ℝ) : TorusHk (F.Naux - 2) (hr v.val.root) :=
+    S v t + nativeTorusDivergenceCLM (E := hr v.val.root) (F.Naux - 2) (B v t)
   refine ⟨dY, ?_, ?_⟩
   · intro v
-    have hdiv : MemLp (fun t => nativeTorusDivergenceCLM (E := hr v.1.root) (F.Naux - 2) (B v t))
+    have hdiv : MemLp (fun t => nativeTorusDivergenceCLM (E := hr v.val.root) (F.Naux - 2) (B v t))
         2 (volume.restrict (Icc F.tp F.tf)) :=
-      (hBLp v).continuousLinearMap_comp (nativeTorusDivergenceCLM (E := hr v.1.root) (F.Naux - 2))
-    change MemLp (fun t => S v t + nativeTorusDivergenceCLM (E := hr v.1.root)
+      (hBLp v).continuousLinearMap_comp (nativeTorusDivergenceCLM (E := hr v.val.root) (F.Naux - 2))
+    change MemLp (fun t => S v t + nativeTorusDivergenceCLM (E := hr v.val.root)
       (F.Naux - 2) (B v t)) 2 (volume.restrict (Icc F.tp F.tf))
     exact (hSLp v).add hdiv
   intro v
@@ -1044,10 +1044,10 @@ theorem native_input_retained_strong_time (hi : NativeInput F) :
         (φ.toFunction.jet (valueIndex2 1) x)) hx)
     · intro r _
       have hF0 := (CoupledEnergy.Variational.torusRawValue_ae
-        (0 : TorusHk F.Naux (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))).trans
+        (0 : TorusHk F.Naux (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))).trans
           (Lp.coeFn_zero _ 2 (volume.restrict AVenhance.unitCube))
       have hg0 := (CoupledEnergy.Variational.torusRawValue_ae
-        (0 : TorusHk F.Naux (hr v.1.root))).trans
+        (0 : TorusHk F.Naux (hr v.val.root))).trans
           (Lp.coeFn_zero _ 2 (volume.restrict AVenhance.unitCube))
       filter_upwards [hF0, hg0] with x hfx hgx
       simp only [Weighted.weakIdentityRhs, hfx, hgx, Pi.zero_apply,
@@ -1059,16 +1059,16 @@ and strong time equation before selecting any classical representatives. -/
 theorem native_input_readout_sobolev_time (hi : NativeInput F) :
     let Z := fun (v : CompIn F.G.comps) (t : ℝ) =>
       succReadout F.m (D.eps (F.m - 1)) F.η₀ F.Naux (fun c => F.Y c t) v
-    ∃ dZ : ∀ v : CompIn F.G.comps, ℝ → TorusHk (F.Naux - 2) (hr v.1.root),
+    ∃ dZ : ∀ v : CompIn F.G.comps, ℝ → TorusHk (F.Naux - 2) (hr v.val.root),
       (∀ v, ContinuousOn (Z v) (Icc F.tp F.tf)) ∧
       (∀ v, MemLp (dZ v) 2 (volume.restrict (Icc F.tp F.tf))) ∧
       ∀ v, CycleEvolution.StrongTimeRegularity F.tp F.tf
         (fun t => truncateTorusHk (Nat.sub_le F.Naux 2) (Z v t)) (dZ v) := by
   classical
   obtain ⟨dY, hYLp, hYtime⟩ := native_input_retained_strong_time hi
-  let Z (v : CompIn F.G.comps) (t : ℝ) : TorusHk F.Naux (hr v.1.root) :=
+  let Z (v : CompIn F.G.comps) (t : ℝ) : TorusHk F.Naux (hr v.val.root) :=
     succReadout F.m (D.eps (F.m - 1)) F.η₀ F.Naux (fun c => F.Y c t) v
-  let dZ (v : CompIn F.G.comps) (t : ℝ) : TorusHk (F.Naux - 2) (hr v.1.root) :=
+  let dZ (v : CompIn F.G.comps) (t : ℝ) : TorusHk (F.Naux - 2) (hr v.val.root) :=
     succReadout F.m (D.eps (F.m - 1)) F.η₀ (F.Naux - 2) (fun c => dY c t) v
   have hZtime (v : CompIn F.G.comps) : CycleEvolution.StrongTimeRegularity F.tp F.tf
       (fun t => truncateTorusHk (Nat.sub_le F.Naux 2) (Z v t)) (dZ v) := by

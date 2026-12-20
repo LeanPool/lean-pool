@@ -44,14 +44,14 @@ def WeakLiftRepStatementAt : Prop :=
     ∀ (PW : ProvParams) (Dm : ℕ) (stage : ℕ → GenStage D ScalarH Dm bw j₀)
       (Gw : GenStage D ScalarH Dm bw j₀) (lawW : BirthLaw) (ιw : CompIn (stage M).comps ≃ CompIn
         Gw.comps)
-      (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.1.root))
+      (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.val.root))
       (W : (i : ℕ) → ℝ → (CompIn (stage i).comps → Vec 2 → ℝ) → Vec 2 → ℝ),
       IsWeakConstruction D PW (⟨Nw, Rw, sX, sZ, η₀, M + Jw⟩ : WeakMenu) M Jw (D.termRW σw M) 0
         stage →
       IsWeakEncoding Nw Jw η₀ lawW.rootMass lawW.rootReadout (stage M) Gw ιw →
       (∀ i, M < i → i ≤ M + Jw → IsWeakReadoutLifts i Nw (Jw * Rw) sX sZ (stage i) (CcR i)) →
       IsWeakReadoutChain M Jw Nw 0 η₀ (fun _ => Jw * Rw) stage CcR W →
-    ∀ (t : ℝ) (g : Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.1.root)
+    ∀ (t : ℝ) (g : Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.val.root)
       (rT : Representation (CompSpace Gw.comps)),
       IsRepresentationAt (D.eps M) (Lr + 3) rT → rT.value = compField (Gw.mass lawW) g →
     ∃ rW : Representation (CompSpace (stage (M + Jw)).comps),
@@ -80,7 +80,7 @@ def WeakLiftRepFromStatementAt : Prop :=
     ∀ (D : OCData), D.α = α → D.q = q → D.Λ = Λ → D.ζ = ζ → IsOCStreamSeq α q Λ ζ D.Φ →
       IsOCBandChain α q Λ ζ M D.κ → D.term = M →
     ∀ (PW : ProvParams) (Dm : ℕ) (stage : ℕ → GenStage D ScalarH Dm bw j₀)
-      (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.1.root))
+      (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.val.root))
       (W : (i : ℕ) → ℝ → (CompIn (stage i).comps → Vec 2 → ℝ) → Vec 2 → ℝ),
       IsWeakConstruction D PW (⟨Nw, Rw, sX, sZ, η₀, M + Jw⟩ : WeakMenu) M Jw (D.termRW σw M) 0
         stage →
@@ -112,7 +112,7 @@ private theorem weak_fixed_readout_stack {D : OCData} {Dm j₀ : ℕ} {bw : ℝ}
     (stage : ℕ → GenStage D ScalarH Dm bw j₀)
     (hc : IsWeakConstruction D PW (⟨N, R, sX, sZ, η, M + J⟩ : WeakMenu)
       M J (D.termRW σ M) 0 stage)
-    (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.1.root)) :
+    (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.val.root)) :
     WeakReadoutStackStatement s M J N Lr η (weakStoredWordBudget N R ^ J : ℕ) stage CcR (J * R) :=
       by
   intro i hi hit
@@ -128,7 +128,7 @@ private theorem weak_fixed_correction_stack {D : OCData} {Dm j₀ : ℕ} {bw : �
     (hN : 1 ≤ N) (hJ : 1 ≤ J) (hs : s < 1) (hCt : 0 ≤ Ct) (_hCr : 0 ≤ Cr)
     (P : WeakPositiveParameters N (J * R) (Lr + 3))
     (stage : ℕ → GenStage D ScalarH Dm bw j₀)
-    (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.1.root))
+    (CcR : (i : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (stage i).comps) (fun v => ScalarH v.val.root))
     (hl : ∀ i, M < i → i ≤ M + J → IsWeakReadoutLifts i N (J * R) sX sZ (stage i) (CcR i))
     (hf : ∀ i, M < i → i ≤ M + J → WeakPositiveGeometry P i (stage i) ∧
       Nonempty (∀ slot : OddSlot, WeakPositiveSlot P i (stage i)
@@ -137,7 +137,7 @@ private theorem weak_fixed_correction_stack {D : OCData} {Dm j₀ : ℕ} {bw : �
     (hchart : ∀ (D : OCData) (Dm j₀ : ℕ) (bw : ℝ) (i : ℕ) (G : GenStage D ScalarH Dm bw j₀)
       (π : CompIn G.comps → ℝ), (∀ v, 0 < π v) → WeakPositiveGeometry P i G →
       ∀ (A : ∀ slot : OddSlot, WeakPositiveSlot P i G π slot)
-        (Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root)),
+        (Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root)),
         (∀ slot, WeakPositiveGraded (A slot)) →
         (∀ slot, WeakPositiveIdentified (A slot) (Cc slot.1)) →
       ∀ Cpath : ℝ, 0 ≤ Cpath →

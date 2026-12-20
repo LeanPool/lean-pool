@@ -479,16 +479,16 @@ theorem energyAt (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL C
     FilterEnergyAt c x kc := by
   have hle0 : filterK A kc ≤ A.Khat Kout := by omega
   have hle1 : filterK A kc + 1 ≤ A.Khat Kout := by omega
-  let Wt : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (filterK A kc + 1) (ScalarH v.1.root) :=
+  let Wt : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (filterK A kc + 1) (ScalarH v.val.root) :=
     fun v s => truncateTorusHk (Nat.succ_le_succ hle0) (eZrw c v s)
   have hWt : ∀ v, MemLp (Wt v) 2 (volume.restrict (Set.Icc c.tp (c.a + A.T₀))) := fun v =>
-    (truncateTorusHk (E := ScalarH v.1.root) (Nat.succ_le_succ hle0)).comp_memLp' (hRw v)
+    (truncateTorusHk (E := ScalarH v.val.root) (Nat.succ_le_succ hle0)).comp_memLp' (hRw v)
   have hzero : ∀ (j : CompIn c.Gt'.comps) (s : ℝ), j.1 ∉ c.Gw.comps →
       (c.Gt'.mass c.lawT j)⁻¹ * gradFactorialNormSq (c.D.termRho cr M)
         (filtV c hle1 j s).val = 0 := by
     intro j s hj
     simp [filtV, hj, gradFactorialNormSq]
-  have hpt : ∀ s, massGradNormSq (E := fun j : CompIn c.Gt'.comps => ScalarH j.1.root)
+  have hpt : ∀ s, massGradNormSq (E := fun j : CompIn c.Gt'.comps => ScalarH j.val.root)
       (K := fun _ => filterK A kc) (c.D.termRho cr M) (c.Gt'.mass c.lawT)
       (fun j => (filtV c hle1 j s).val) =
       ∑ v : CompIn c.Gw.comps, (c.Gw.mass c.lawW v)⁻¹ * gradFactorialNormSq (c.D.termRho cr M)
@@ -502,7 +502,7 @@ theorem energyAt (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL C
       ∀ v : CompIn c.Gw.comps, filtV c hle1 ⟨v.1, weak_components_subset_terminal c v.2⟩ s = Wt v s
         :=
     Filter.eventually_all.2 fun v => filtV_ae c hle1 hae v
-  have hM : (fun s => massGradNormSq (E := fun j : CompIn c.Gt'.comps => ScalarH j.1.root)
+  have hM : (fun s => massGradNormSq (E := fun j : CompIn c.Gt'.comps => ScalarH j.val.root)
       (K := fun _ => filterK A kc) (c.D.termRho cr M) (c.Gt'.mass c.lawT)
       (fun j => (filtV c hle1 j s).val)) =ᵐ[volume.restrict (Set.Icc c.tp (c.a + A.T₀))]
       fun s => ∑ v : CompIn c.Gw.comps, (c.Gw.mass c.lawW v)⁻¹ *
@@ -528,7 +528,7 @@ theorem energyAt (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL C
   · intro j
     by_cases hj : j.1 ∈ c.Gw.comps
     · have h1 := (hRw ⟨j.1, hj⟩).aestronglyMeasurable
-      have h2 := (truncateTorusHk (E := ScalarH j.1.root)
+      have h2 := (truncateTorusHk (E := ScalarH j.val.root)
         (Nat.succ_le_succ hle0)).continuous.comp_aestronglyMeasurable h1
       refine h2.congr ?_
       filter_upwards [filtV_ae c hle1 hae ⟨j.1, hj⟩] with t ht
@@ -621,8 +621,9 @@ theorem ctx_energy
       ChartTransport.JetBound
         (fun y => c.D.flowOf (c.Gw.level - 1) (c.D.slotAnchor c.Gw.level j) y t)
         (fineOrder (A := A) + 1 + 1 + A.NT) C (liftLength c.D c.Gw.level)) :
-    ∀ (Û : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (fineOrder (A := A) + 1) (ScalarH v.1.root))
-      (WHat : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (fineOrder (A := A) + 1 + 1) (ScalarH v.1.root)),
+    ∀ (Û : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (fineOrder (A := A) + 1) (ScalarH v.val.root))
+      (WHat : ∀ v : CompIn c.Gw.comps, ℝ → TorusHk (fineOrder (A := A) + 1 + 1)
+        (ScalarH v.val.root)),
       (∀ v, ∀ t ∈ Set.Icc c.tp (c.a + A.T₀),
         IsClassicalRep (Û v t)
           (fun y => menuLiftedRep (A.Mt M sXT sZT c.tp cr) c.Gw M A.NT A.dW c.CcT c.aRep t y v)

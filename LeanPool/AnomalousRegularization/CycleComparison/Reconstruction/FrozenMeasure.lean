@@ -352,7 +352,7 @@ theorem measurable_clamp_uncurry {E : Type*} [TopologicalSpace E]
     Measurable (fun p : ℝ × (Vec 2 × Vec 2) => G (projIcc a b hab p.1) p.2.1 p.2.2) := by
   have h := measurable_uncurry_of_continuous_of_measurable
     (u := fun (q : Vec 2 × Vec 2) (s : ℝ) => G (projIcc a b hab s) q.1 q.2)
-    (fun s => hc _ (projIcc a b hab s).2) (fun q => hm q.1 q.2)
+    (fun s => hc _ (projIcc a b hab s).property) (fun q => hm q.1 q.2)
   exact h.comp measurable_swap
 
 variable {ι : Type*} [Fintype ι] {h : ι → Type*}
@@ -660,7 +660,7 @@ theorem integrable_inner_decomp {E : Type*} [NormedAddCommGroup E] [InnerProduct
       ((volume.restrict (Ioc A B)).prod (volume.restrict AVenhance.unitCube)) := by
   have := isFiniteMeasure_restrict_unitCube
   set μ := (volume.restrict (Ioc A B)).prod (volume.restrict AVenhance.unitCube) with hμ
-  have hcl : ∀ t, (projIcc A B hAB t : ℝ) ∈ Icc A B := fun t => (projIcc A B hAB t).2
+  have hcl : ∀ t, (projIcc A B hAB t : ℝ) ∈ Icc A B := fun t => (projIcc A B hAB t).property
   obtain ⟨M0, hM0⟩ := hb0
   obtain ⟨MΦ, hMΦ⟩ := hΦb
   have hMΦ0 : 0 ≤ MΦ := (norm_nonneg _).trans (hMΦ 0 0)
@@ -995,7 +995,7 @@ theorem continuous_chartField_jet {κ : Type*} [Fintype κ] (cf : κ → ℝ →
   refine continuous_finsetSum _ fun k _ => ?_
   have hcfc : Continuous (fun p : ℝ × Vec 2 => cf k (c * (projIcc a b hab (c⁻¹ * p.1) : ℝ))) := by
     refine (hcf k).comp_continuous ((continuous_const (y := c)).mul hpr) fun p => ?_
-    have hs := (projIcc a b hab (c⁻¹ * p.1)).2
+    have hs := (projIcc a b hab (c⁻¹ * p.1)).property
     exact ⟨hA.trans (mul_le_mul_of_nonneg_left hs.1 hc.le),
       (mul_le_mul_of_nonneg_left hs.2 hc.le).trans hB⟩
   have hjet := continuous_jet_joint (fun p : ℝ × Vec 2 => chartMode φ χ c ρs k p.1 p.2)
@@ -1025,7 +1025,7 @@ theorem setting_coeffDot_comp_measurable (sX sZ : ℕ) (hsX : 2 ≤ sX) (hsZ : 2
           (projIcc a b P.window (c⁻¹ * p.1)) (ρs⁻¹ • p.2) (es⁻¹ • p.2) := by
     funext p
     exact linear_expand _ (setting_coeffDot_linear P sX sZ hsX hsZ Cc hseq hh n hhh hn hnN m hm
-      α u v _ (projIcc a b P.window (c⁻¹ * p.1)).2 _ _) _
+      α u v _ (projIcc a b P.window (c⁻¹ * p.1)).property _ _) _
   rw [hlin]
   refine Finset.measurable_sum _ fun i _ => ?_
   have h1 := (setting_coeffDot_measurable P sX sZ hsZ Cc hseq 0 hr hh hhh n hn hnN m hm α u v

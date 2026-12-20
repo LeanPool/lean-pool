@@ -210,8 +210,8 @@ theorem recC_real (env : ChainEnv D b CH Υ j₀) {ch : RealChain}
     · funext k
       have hdl : ch.children.dropLast.length = m := by rw [List.length_dropLast, hn]; rfl
       change Function.update (ch.paramsN (m + 1) hn ζ).2.1 (Fin.last m) _ k =
-        (fun a => (((ch.recenter D h).children[(k : ℕ)]'(by rw [hl]; exact k.2)).center a : ℂ),
-          fun a => (((ch.recenter D h).children[(k : ℕ)]'(by rw [hl]; exact k.2)).phase a : ℂ))
+        (fun a => (((ch.recenter D h).children[(k : ℕ)]'(by rw [hl]; exact k.isLt)).center a : ℂ),
+          fun a => (((ch.recenter D h).children[(k : ℕ)]'(by rw [hl]; exact k.isLt)).phase a : ℂ))
       rw [List.getElem_of_eq hchild]
       by_cases hk : k = Fin.last m
       · subst hk
@@ -229,7 +229,7 @@ theorem recC_real (env : ChainEnv D b CH Υ j₀) {ch : RealChain}
             RealChain.lastLevel, RealChain.data, hn, Nat.add_assoc, List.get_eq_getElem,
             Fin.val_cast, Fin.val_last]
       · have hkm : (k : ℕ) < m := by
-          have := k.2
+          have := k.isLt
           have : (k : ℕ) ≠ m := fun h' => hk (Fin.ext (by simp [h']))
           omega
         rw [Function.update_of_ne hk, List.getElem_append_left (by rw [hdl]; exact hkm),
@@ -336,8 +336,8 @@ theorem measurable_caratheodory_comp {α : Type*} [TopologicalSpace α] [Measura
     (hφ : Continuous φ) : Measurable fun a => G (τ a) (φ a) := by
   set u : U → T → ℂ := fun y t => G t y with hu
   have hc : ∀ t : T, Continuous fun y : U => u y t := fun t =>
-    (continuousOn_iff_continuous_domRestrict.mp (hG t t.2))
-  have hmeas : ∀ y : U, Measurable (u y) := fun y => hm y y.2
+    (continuousOn_iff_continuous_domRestrict.mp (hG t t.property))
+  have hmeas : ∀ y : U, Measurable (u y) := fun y => hm y y.property
   have hU := measurable_uncurry_of_continuous_of_measurable hc hmeas
   exact hU.comp (hφ.prodMk hτ).measurable
 
@@ -506,11 +506,11 @@ private theorem evalF_measurable (hζ : IsFastProfile D.ζ) (hΛ : 1 ≤ D.Λ)
     have hSm : MeasurableSet S :=
       (isOpen_ne_fun (hcutc.comp continuous_subtypeVal) continuous_const).measurableSet
     refine measurable_of_restrict_of_restrict_compl hSm ?_ ?_
-    · have hτ : Continuous fun t : S => (⟨(t : ℝ), mem_window_of_cutoff hΛ t.2⟩ :
+    · have hτ : Continuous fun t : S => (⟨(t : ℝ), mem_window_of_cutoff hΛ t.property⟩ :
           ocPulseWindow D.α D.q D.Λ (i + 1) p') :=
         (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
       have hφ : Continuous fun t : S => (⟨appendC D dd n p' (t : ℝ) x,
-          appendC_mem_of_good₂ hζ hΛ hb0 hb1 hah hg t.2 hx⟩ :
+          appendC_mem_of_good₂ hζ hΛ hb0 hb1 hah hg t.property hx⟩ :
             carrierC D b (appData dd p') (n + 1) 2) := by
         refine Continuous.subtype_mk ?_ _
         exact (continuous_appendC hζ dd n p').comp
@@ -527,7 +527,9 @@ private theorem evalF_measurable (hζ : IsFastProfile D.ζ) (hΛ : 1 ≤ D.Λ)
     · convert measurable_const (a := (0 : ℂ)) using 1
       funext t
       have h0 : ocCutoff D.α D.q D.Λ (i + 1) p' (t : ℝ) = 0 := by
-        have := t.2; simp only [hS, mem_compl_iff, mem_ofPred_eq, not_not] at this; exact this
+        have := t.property
+        simp only [hS, mem_compl_iff, mem_ofPred_eq, not_not] at this
+        exact this
       simp [evalF, hg, h0]
   · convert measurable_const (a := (0 : ℂ)) using 1
     funext t

@@ -158,7 +158,7 @@ theorem IsActualSuccessor.slowOffset {P : ProvParams} {Mn : SuccMenu} {G G' : Ge
   by_cases hd : 2 ≤ d
   · obtain ⟨-, -, -, -, -, -, e, Cc, Cc0, -, -, hmain⟩ := hs
     obtain ⟨-, -, hnd, hdg⟩ := hmain v u γ
-    by_cases hD : (e v u γ).1.IsDiag
+    by_cases hD : (e v u γ).val.IsDiag
     · rw [hdg hD p c d I t _ z hd, hdg hD p c' d I t X z hd, hrec]
     · rw [hnd hD p c d I t _ z hd, hnd hD p c' d I t X z hd, hrec]
   · have h1 := G'.fam.flux_zero p c v u γ d I (fun h => hd h.1)
@@ -220,14 +220,15 @@ def OldCert (G : GenStage D hr Dm b j₀) (𝒮 : SeedExports) (μ : Comp → �
     ∀ (d : ℕ) (α : DerivativeWord2 (d - 1)) (c : Fin 2),
       ∃ (f : OddSlot → GenSort.Sem .ctx)
         (F : OddSlot → ChainData → (n : ℕ) → ℝ → ChainParamsC n → ℂ),
-        (∀ p, IsGeneratedCtxFrom D b j₀ 𝒮 G.level p.1 (f p) ∧
-          IsHolExtension D b j₀ G.level p.1 (f p) (F p) ∧
-          ∀ (ctx : StageCtx D b j₀ G.level p) (t : ℝ), t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1 →
+        (∀ p, IsGeneratedCtxFrom D b j₀ 𝒮 G.level p.val (f p) ∧
+          IsHolExtension D b j₀ G.level p.val (f p) (F p) ∧
+          ∀ (ctx : StageCtx D b j₀ G.level p) (t : ℝ), t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val →
             ∀ (X z : Vec 2),
             G.fam.flux p ctx v u γ d α t X z c =
-              if IsAdmissibleChain D b j₀ G.level p.1 (ctx.val.recenter D (D.eps (G.level - 1) • X))
+              if IsAdmissibleChain D b j₀ G.level p.val
+                (ctx.val.recenter D (D.eps (G.level - 1) • X))
               then f p t (ctx.val.recenter D (D.eps (G.level - 1) • X)) z else 0) ∧
-        ctxSize D b j₀ G.level F (μ v.1) L ≤ ENNReal.ofReal (θ d α c)
+        ctxSize D b j₀ G.level F (μ v.val) L ≤ ENNReal.ofReal (θ d α c)
 
 /-- The context certificate of the cascade is a coefficient certificate. -/
 theorem IsContextCertified.oldCert {k : InvConsts} {G : GenStage D hr Dm b j₀}

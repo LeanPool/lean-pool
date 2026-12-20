@@ -68,12 +68,12 @@ theorem prepared_retained_trace_budget
       Cp * D.eps (m - 1) ^ ocDelta D.α D.q)
     (hsmall : Cp * D.eps (m - 1) ^ ocDelta D.α D.q ≤ 1)
     (horder : k + 2 * p ≤ Nout)
-    (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) →ₗ[ℝ]
-      (∀ v : CompIn G.comps, TorusHk Nout (hr v.1.root)))
+    (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) →ₗ[ℝ]
+      (∀ v : CompIn G.comps, TorusHk Nout (hr v.val.root)))
     (hprep : IsCommonPreparation law P seedK freshK φ₀ hφ₀ G cr Q CQ Cpr p Nout Naux s tf tp Preg)
-    (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) (Ain : ℝ)
+    (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) (Ain : ℝ)
     (hf : weightedNorm 1 (G.mass law) (G.marker law) f ≤ Ain) :
-    ∃ Y0 : ∀ v : CompIn Gr.comps, TorusHk k (hr v.1.root),
+    ∃ Y0 : ∀ v : CompIn Gr.comps, TorusHk k (hr v.val.root),
       IsRetainedTrace G Gr m p tp (Preg f) Y0 ∧
       (∀ w : CompIn Gr.comps → ℝ, (w = fun _ => 1) ∨ w = Gr.marker law →
         weightedNorm (rhoEnh D cr m) (Gr.mass law) w Y0 ≤ ((p : ℝ) + 1) * |CQ| * Ain) ∧
@@ -169,13 +169,13 @@ theorem prepared_retained_energy_at_stage
     (hSzero : ∀ v u γ, IsSpatialRegularizerTorus (rhoEnh D kI.cr m) 0 Dm a b kI.cker
       (Gr.kernelOf P seedK freshK v u γ).width (Gr.sysS P seedK freshK φ₀ hφ₀ v u γ))
     (hop : ∀ w : CompIn Gr.comps → ℝ, (w = fun _ => 1) ∨ w = Gr.marker law →
-      ∃ R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn Gr.comps => hr v.1.root)
-          (Γ := Gr.fam.Γ) (G := fun _ u _ => hr u.1.root) a b (rhoEnh D kI.cr m)
+      ∃ R : KernelEnergy.TorusKernelOperator (h := fun v : CompIn Gr.comps => hr v.val.root)
+          (Γ := Gr.fam.Γ) (G := fun _ u _ => hr u.val.root) a b (rhoEnh D kI.cr m)
           (D.κ (m - 1)) Kres Dm,
         R.B = (fun (v u : CompIn Gr.comps) (γ : Gr.fam.Γ v u)
           (d : ↥(Finset.Icc 2 Dm)) => Gr.physCoeff v u γ d.val) ∧
         R.C = (fun (v u : CompIn Gr.comps) (_ : Gr.fam.Γ v u) =>
-          ContinuousLinearMap.id ℝ (hr u.1.root)) ∧
+          ContinuousLinearMap.id ℝ (hr u.val.root)) ∧
         R.S = Gr.sysS P seedK freshK φ₀ hφ₀ ∧
         R.π = (fun v => Gr.mass law v / w v ^ 2) ∧
         R.r = (fun v u γ => (Gr.kernelOf P seedK freshK v u γ).width) ∧
@@ -187,16 +187,16 @@ theorem prepared_retained_energy_at_stage
     (hjets : ∀ t ∈ Set.Icc a b, ∀ l, 1 ≤ l → l ≤ Kres → ∀ x,
       ‖coefficientDerivativeArray (driftCoefficient (streamVel (D.Φ (m - 1)) t)) l x‖ ≤
         αv * B ^ l * (l.factorial : ℝ) * lam ^ ((1 : ℤ) - l))
-    (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) →ₗ[ℝ]
-      (∀ v : CompIn G.comps, TorusHk Nout (hr v.1.root)))
+    (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) →ₗ[ℝ]
+      (∀ v : CompIn G.comps, TorusHk Nout (hr v.val.root)))
     (hprep : IsCommonPreparation law P seedK freshK φ₀ hφ₀ G kI.cr Q CQ Cpr Mn.p Nout Naux s b a
       Preg) :
     let C := ((Mn.p : ℝ) + 1) * |CQ| + (|CQ| + Mn.p * Cp * |CQ|)
     NextFamilyClauses law P seedK freshK kI seed G Gr m law.eta0 Kres
       (wordsUpTo Mn.A (Mn.J + 1)).card a b ∧
-    ∀ (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) (Ain : ℝ),
+    ∀ (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) (Ain : ℝ),
       weightedNorm 1 (G.mass law) (G.marker law) f ≤ Ain →
-      ∀ k ≤ Kres, ∃ Y0 : ∀ v : CompIn Gr.comps, TorusHk k (hr v.1.root),
+      ∀ k ≤ Kres, ∃ Y0 : ∀ v : CompIn Gr.comps, TorusHk k (hr v.val.root),
         IsRetainedTrace G Gr m Mn.p a (Preg f) Y0 ∧
         RetainedSolutionClauses law P seedK freshK φ₀ hφ₀ Gr m k kI.cr C Q Ain a b Y0 := by
   classical

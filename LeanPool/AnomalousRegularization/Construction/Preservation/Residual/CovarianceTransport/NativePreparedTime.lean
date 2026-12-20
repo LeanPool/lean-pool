@@ -160,7 +160,7 @@ theorem native_input_weighted_prepared_term_ac (hi : NativeInput F) (p : OddSlot
   have hword := native_classical_curve_pullback_word_smooth_label_ac F Q hi.window
     (show m + 4 ≤ F.Naux - 2 * F.p by have := hi.auxiliary; omega) u Φ hΦ
     (fun t => ρ⁻¹ • label t x) ((contDiff_const (c := ρ⁻¹)).smul hl) α
-  have hproduct := native_bilinear_time_ac ((ContinuousLinearMap.apply ℝ (hr v.1.root)).flip)
+  have hproduct := native_bilinear_time_ac ((ContinuousLinearMap.apply ℝ (hr v.val.root)).flip)
     hcoef hword
   have hcut : AbsolutelyContinuousOnInterval (ocCutoff D.α D.q D.Λ F.m p.1) F.tp F.tf :=
     ((CycleReference.ocCutoff_contDiff hi.stage.base p.1).of_le
@@ -241,7 +241,7 @@ theorem native_input_weighted_prepared_term_jet_bound (hi : NativeInput F) (p : 
     native_classical_curve_pullback_word_compact_jet_bound F Q u α k (by omega)
       Φ Ψ hΦ hΨ X hX
   obtain ⟨B, hB, hb⟩ := native_uniform_bilinear_jet_bound
-    ((ContinuousLinearMap.apply ℝ (hr v.1.root)).flip) R X C W hC hW hCb hWb
+    ((ContinuousLinearMap.apply ℝ (hr v.val.root)).flip) R X C W hC hW hCb hWb
   obtain ⟨Bc, hbc⟩ := isCompact_Icc.exists_bound_of_continuousOn
     (CycleReference.ocCutoff_contDiff hi.stage.base p.1).continuous.continuousOn
   have he (t : ℝ) (ht : t ∈ Icc F.tp F.tf) : (fun y => ocCutoff D.α D.q D.Λ F.m p.1 t •
@@ -651,7 +651,7 @@ theorem native_input_glued_time_rep (hi : NativeInput F) (dT : ℤ → F.Field)
         rw [show c p.val s = 0 from WeakEntryProofs.ocCutoff_zero_off_output
           D.α D.q D.Λ F.m hτ p.val s hs, zero_smul]
       simpa only [R, hz.1, hz.2, zero_smul, add_zero] using
-        (hasDerivAt_const t (0 : hr v.1.root)).congr_of_eventuallyEq hgerm
+        (hasDerivAt_const t (0 : hr v.val.root)).congr_of_eventuallyEq hgerm
   have hpulses := ae_all_iff.mpr hpulse
   have hinside : ∀ᵐ t ∂volume.restrict (Icc F.tp F.tf), t ∈ Ioo F.tp F.tf := by
     rw [← Measure.restrict_congr_set (Ioo_ae_eq_Icc (μ := volume))]

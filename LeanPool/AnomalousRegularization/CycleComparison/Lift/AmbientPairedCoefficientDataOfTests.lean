@@ -144,7 +144,7 @@ theorem liftMean_clamped_normalized_measurable_of_liftA
     exact (hm u X z).const_smul _
   have hFc (t : ℝ) : Continuous (F t) :=
     liftA_fast_continuous_of_normalized_box Q Cc f hh n p q _ A lam
-      (hbox _ (Set.projIcc a b hab t).2) X
+      (hbox _ (Set.projIcc a b hab t).property) X
   have hmean := fieldCellMean_parameter_measurable F hF hFc
   exact ((measurable_pi_apply v).comp hmean).const_smul _
 

@@ -51,7 +51,7 @@ def WeakReadoutBaseSizeStatement : Prop :=
   ∀ (s : ℝ) (n : ℕ) (c : ℝ), 0 < c → c ≤ 1 →
   ∃ C : ℝ, 0 ≤ C ∧
   ∀ {S : Finset Comp} (π : CompIn S → ℝ), (∀ v, 0 < π v) → ∀ (e : ℝ), 0 < e → e ≤ 1 →
-  ∀ (z : ∀ v : CompIn S, TorusHk (n + 2) (ScalarH v.1.root)) (az : CompIn S → Vec 2 → ℝ),
+  ∀ (z : ∀ v : CompIn S, TorusHk (n + 2) (ScalarH v.val.root)) (az : CompIn S → Vec 2 → ℝ),
     (∀ v, IsClassicalRep (z v) (az v) n) →
     profileNorm e n s (compField π (fun x v => az v x)) ≤
       ENNReal.ofReal (C * e ^ (-(1 + s)) * weightedNorm (c * e) π (fun _ => 1) z)

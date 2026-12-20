@@ -1092,7 +1092,7 @@ theorem native_input_coefficient_physical_time_data (hi : NativeInput F) (p : Od
     (α : DerivativeWord2 m) (v u : CompIn F.G.comps) :
     let a := D.slotStart F.m p.1
     let b := (((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ F.m)
-    ∃ df : ℝ → Vec 2 → Vec 2 → (hr u.1.root →L[ℝ] hr v.1.root),
+    ∃ df : ℝ → Vec 2 → Vec 2 → (hr u.val.root →L[ℝ] hr v.val.root),
       NativeLocalTimeData a b univ
         (fun t z Y => F.CcT p.1 g n m α ((D.cellScaleSq F.m)⁻¹ * t) Y z v u) df := by
   obtain ⟨df, hdf⟩ := native_input_coefficient_time_data hi p g n m hg hn hm α v u
@@ -1110,7 +1110,7 @@ theorem native_input_coefficient_mixed_time (hi : NativeInput F) (p : OddSlot)
     let a := D.slotStart F.m p.1
     let b := (((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ F.m)
     let c := fun t z Y => F.CcT p.1 g n m α ((D.cellScaleSq F.m)⁻¹ * t) Y z v u
-    ∃ df : ℝ → Vec 2 → Vec 2 → (hr u.1.root →L[ℝ] hr v.1.root),
+    ∃ df : ℝ → Vec 2 → Vec 2 → (hr u.val.root →L[ℝ] hr v.val.root),
       NativeLocalTimeData a b univ c df ∧
       (∀ q (β : DerivativeWord2 q) r (σ : DerivativeWord2 r),
         Continuous (fun p : Icc a b × (Vec 2 × Vec 2) => orderedDerivative σ
@@ -1157,7 +1157,8 @@ theorem native_input_pulse_word_operator_time (hi : NativeInput F) (p : OddSlot)
     (hlabel : ContDiff ℝ (⊤ : ℕ∞) (Function.uncurry label)) :
     let ρ := F.Mn.lenFactor * liftLength D F.m
     ∃ L dL : ℝ → Vec 2 →
-        ContinuousMultilinearMap ℝ (fun _ : Fin c.length => Vec 2) (hr u.1.root) →L[ℝ] hr v.1.root,
+        ContinuousMultilinearMap ℝ (fun _ : Fin c.length => Vec 2) (hr u.val.root)
+          →L[ℝ] hr v.val.root,
       NativeUniformTimeData F.tp F.tf L dL ∧
       ∀ t ∈ Icc F.tp F.tf, ∀ x A,
         L t x A = ocCutoff D.α D.q D.Λ F.m p.1 t •
@@ -1190,32 +1191,34 @@ theorem native_input_pulse_word_operator_time (hi : NativeInput F) (p : OddSlot)
   have hΦ : ContDiff ℝ (⊤ : ℕ∞) (Function.uncurry Φ) :=
     hchart.comp (contDiff_fst.prodMk ((contDiff_const (c := ρ)).smul contDiff_snd))
   have hΨ : ContDiff ℝ (⊤ : ℕ∞) (Function.uncurry Ψ) := (contDiff_const (c := ρ⁻¹)).smul hlabel
-  obtain ⟨J, hJ, heJ⟩ := native_pullback_word_smooth_operator (V := hr u.1.root) α c Φ Ψ hΦ hΨ
+  obtain ⟨J, hJ, heJ⟩ := native_pullback_word_smooth_operator (V := hr u.val.root) α c Φ Ψ hΦ hΨ
   have hJt := native_smooth_uniform_time_data J hJ (a := F.tp) (b := F.tf)
   have hComp := hC'.bilinear hJt
-    (Z := ContinuousMultilinearMap ℝ (fun _ : Fin c.length => Vec 2) (hr u.1.root) →L[ℝ] hr
+    (Z := ContinuousMultilinearMap ℝ (fun _ : Fin c.length => Vec 2) (hr u.val.root) →L[ℝ] hr
       v.1.root)
     (ContinuousLinearMap.compL ℝ
-    (ContinuousMultilinearMap ℝ (fun _ : Fin c.length => Vec 2) (hr u.1.root))
-    (hr u.1.root) (hr v.1.root))
+    (ContinuousMultilinearMap ℝ (fun _ : Fin c.length => Vec 2) (hr u.val.root))
+    (hr u.val.root) (hr v.val.root))
   let cut := fun t (_x : Vec 2) => ocCutoff D.α D.q D.Λ F.m p.1 t
   have hcut : ContDiff ℝ (⊤ : ℕ∞) (Function.uncurry cut) :=
     (CycleReference.ocCutoff_contDiff hi.stage.base p.1).comp contDiff_fst
   let nativePulseOperatorNormedSpace : NormedSpace ℝ
-      (ContinuousMultilinearMap ℝ (fun _ : Fin c.length => Vec 2) (hr u.1.root) →L[ℝ] hr v.1.root)
+      (ContinuousMultilinearMap ℝ (fun _ : Fin c.length => Vec 2) (hr u.val.root)
+        →L[ℝ] hr v.val.root)
         := inferInstance
   let nativePulseOperatorBoundedSMul : IsBoundedSMul ℝ
-      (ContinuousMultilinearMap ℝ (fun _ : Fin c.length => Vec 2) (hr u.1.root) →L[ℝ] hr v.1.root)
+      (ContinuousMultilinearMap ℝ (fun _ : Fin c.length => Vec 2) (hr u.val.root)
+        →L[ℝ] hr v.val.root)
         :=
     IsBoundedSMul.of_norm_smul_le (α := ℝ)
-      (β := ContinuousMultilinearMap ℝ (fun _ : Fin c.length => Vec 2) (hr u.1.root) →L[ℝ] hr
+      (β := ContinuousMultilinearMap ℝ (fun _ : Fin c.length => Vec 2) (hr u.val.root) →L[ℝ] hr
         v.1.root)
       (fun r x => NormedSpace.norm_smul_le r x)
   have hw := (native_smooth_uniform_time_data cut hcut (a := F.tp) (b := F.tf)).bilinear hComp
-    (Z := ContinuousMultilinearMap ℝ (fun _ : Fin c.length => Vec 2) (hr u.1.root) →L[ℝ] hr
+    (Z := ContinuousMultilinearMap ℝ (fun _ : Fin c.length => Vec 2) (hr u.val.root) →L[ℝ] hr
       v.1.root)
     (ContinuousLinearMap.lsmul (E := ContinuousMultilinearMap ℝ
-      (fun _ : Fin c.length => Vec 2) (hr u.1.root) →L[ℝ] hr v.1.root) ℝ ℝ)
+      (fun _ : Fin c.length => Vec 2) (hr u.val.root) →L[ℝ] hr v.val.root) ℝ ℝ)
   refine ⟨_, _, hw, ?_⟩
   intro t ht x A
   simp only [ContinuousLinearMap.lsmul_apply, ContinuousLinearMap.compL_apply,
@@ -1241,7 +1244,8 @@ theorem native_input_pulse_word_operator_coeff (hi : NativeInput F) (p : OddSlot
       l) :
     let ρ := F.Mn.lenFactor * liftLength D F.m
     ∃ L : ℝ → Vec 2 →
-        ContinuousMultilinearMap ℝ (fun _ : Fin c.length => Vec 2) (hr u.1.root) →L[ℝ] hr v.1.root,
+        ContinuousMultilinearMap ℝ (fun _ : Fin c.length => Vec 2) (hr u.val.root)
+          →L[ℝ] hr v.val.root,
       (∀ K, NativeUniformCoeff F.tp F.tf K L) ∧
       ∀ t ∈ Icc F.tp F.tf, ∀ x A,
         L t x A = ocCutoff D.α D.q D.Λ F.m p.1 t •

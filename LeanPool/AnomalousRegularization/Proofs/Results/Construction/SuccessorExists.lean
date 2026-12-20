@@ -98,14 +98,14 @@ theorem successor_ledger (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 / 3)
           (D.eps G'.level / (G'.fam.identity v' u' γ').record.length) ^ (d - 2) *
               ∑ α, ∑ c, θ d α c ≤ (G'.fam.identity v' u' γ').record.size) ∧
         ∀ (d : ℕ) (α : DerivativeWord2 (d - 1)) (c : Fin 2),
-          ∃ (e : (p : OddSlot) → Gen .ctx G'.level p.1) (Δ : ℝ)
+          ∃ (e : (p : OddSlot) → Gen .ctx G'.level p.val) (Δ : ℝ)
             (leaf : ∀ {s : GenSort} {i : ℕ} {p : ℤ}, Gen s i p → Option (ℝ → ℤ → ℝ≥0∞)),
             G'.IsExprFor v' u' γ' d α c e ∧ 0 < Δ ∧ LeavesCertified D bw j₀ leaf ∧
             (∀ p, Gen.SolvedFree leaf (e p)) ∧
             ∑' h : ℤ, ENNReal.ofReal (Real.exp (3 * Real.pi * bw * |(h : ℝ)|) *
                 (1 + |(h : ℝ)|) ^ kI.Lstar) *
-              ⨆ p : OddSlot, ⨆ t ∈ ocPulseWindow D.α D.q D.Λ G'.level p.1,
-                genMode D κ Δ leaf (e p) (compReserve kI v'.1) h t
+              ⨆ p : OddSlot, ⨆ t ∈ ocPulseWindow D.α D.q D.Λ G'.level p.val,
+                genMode D κ Δ leaf (e p) (compReserve kI v'.val) h t
               ≤ ENNReal.ofReal (θ d α c) :=
   by
   obtain ⟨Cu, hCu, Λ₁, hΛ₁, hscales⟩ := exists_passScales hα₀ hα₁ hs₀ hs₁ hq hζ
@@ -351,7 +351,7 @@ theorem successor_context_certified (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α 
   have hlev' : G'.level = G.level - 1 := hSucc.2.1
   have hj0 : j₀ ≤ G'.level := by omega
   have h1 : 1 ≤ G'.level := by omega
-  have hres : ∀ v : CompIn G'.comps, 0 ≤ compReserve kI v.1 := fun v =>
+  have hres : ∀ v : CompIn G'.comps, 0 ≤ compReserve kI v.val := fun v =>
     CascadeInvariants.compReserve_nonneg_of_succ kI (H := H) hHprod
       (CascadeInvariants.grade_le_of_succ (CascadeInvariants.grade_le_of_cascade hseed.2.1 hcas)
         hSucc v)

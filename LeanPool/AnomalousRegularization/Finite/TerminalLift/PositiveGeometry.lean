@@ -87,31 +87,31 @@ theorem terminal_readout_bounds : TerminalReadoutBoundsStatement := by
     intro v hv e he
     rw [hroots v hv] at he
     exact False.elim (List.not_mem_nil he)
-  have hparent (c : CompIn S') : compParent m c.1 ∈ S :=
-    readout_parent_mem hm hold (hsub c.2)
+  have hparent (c : CompIn S') : compParent m c.val ∈ S :=
+    readout_parent_mem hm hold (hsub c.property)
   have hβ (c : CompIn S') :
-      0 ≤ (Real.sqrt (compMass q Λ lawW (compParent m c.1)))⁻¹ *
-        ocEpsilon q Λ (m - 1) ^ (η * (compWord m c.1).length) *
-        Real.sqrt (compMass q Λ lawT c.1) ∧
-      (Real.sqrt (compMass q Λ lawW (compParent m c.1)))⁻¹ *
-        ocEpsilon q Λ (m - 1) ^ (η * (compWord m c.1).length) *
-        Real.sqrt (compMass q Λ lawT c.1) ≤ B := by
-    have hc0 : 0 ≤ ocEpsilon q Λ (m - 1) ^ (η * (compWord m c.1).length) :=
+      0 ≤ (Real.sqrt (compMass q Λ lawW (compParent m c.val)))⁻¹ *
+        ocEpsilon q Λ (m - 1) ^ (η * (compWord m c.val).length) *
+        Real.sqrt (compMass q Λ lawT c.val) ∧
+      (Real.sqrt (compMass q Λ lawW (compParent m c.val)))⁻¹ *
+        ocEpsilon q Λ (m - 1) ^ (η * (compWord m c.val).length) *
+        Real.sqrt (compMass q Λ lawT c.val) ≤ B := by
+    have hc0 : 0 ≤ ocEpsilon q Λ (m - 1) ^ (η * (compWord m c.val).length) :=
       Real.rpow_nonneg (Scales.epsilon_basic (m := m - 1) hq hΛ).1.le _
     refine ⟨mul_nonneg (mul_nonneg (inv_nonneg.mpr (Real.sqrt_nonneg _)) hc0)
       (Real.sqrt_nonneg _), ?_⟩
     calc
-      _ = ((Real.sqrt (compMass q Λ lawW (compParent m c.1)))⁻¹ *
-          Real.sqrt (compMass q Λ lawT c.1)) *
-          ocEpsilon q Λ (m - 1) ^ (η * (compWord m c.1).length) := by ring
+      _ = ((Real.sqrt (compMass q Λ lawW (compParent m c.val)))⁻¹ *
+          Real.sqrt (compMass q Λ lawT c.val)) *
+          ocEpsilon q Λ (m - 1) ^ (η * (compWord m c.val).length) := by ring
       _ ≤ B * 1 := mul_le_mul
-        (terminal_mass_sqrt_ratio_le q Λ m hq hΛ lawW lawT hroot hηB c.1
-          (hroots _ (hparent c))) (readout_coefficient_le_one hq hΛ hη m c.1) hc0 hB
+        (terminal_mass_sqrt_ratio_le q Λ m hq hΛ lawW lawT hroot hηB c.val
+          (hroots _ (hparent c))) (readout_coefficient_le_one hq hΛ hη m c.val) hc0 hB
       _ = B := mul_one B
   have hentry (v : CompIn S) (c : CompIn S') :
       0 ≤ readoutMatrix m (ocEpsilon q Λ (m - 1)) η
-        (fun v : CompIn S => compMass q Λ lawW v.1)
-        (fun c : CompIn S' => compMass q Λ lawT c.1) v c := by
+        (fun v : CompIn S => compMass q Λ lawW v.val)
+        (fun c : CompIn S' => compMass q Λ lawT c.val) v c := by
     dsimp only [readoutMatrix]
     split_ifs with hp
     · rw [← hp]
@@ -121,34 +121,35 @@ theorem terminal_readout_bounds : TerminalReadoutBoundsStatement := by
     (mul_nonneg (zero_le_one.trans hW) hB) hentry
   · intro v
     calc
-      _ = ∑ c ∈ (Finset.univ.filter fun c : CompIn S' => compParent m c.1 = v.1),
-          (Real.sqrt (compMass q Λ lawW v.1))⁻¹ *
-            ocEpsilon q Λ (m - 1) ^ (η * (compWord m c.1).length) *
-              Real.sqrt (compMass q Λ lawT c.1) := by
+      _ = ∑ c ∈ (Finset.univ.filter fun c : CompIn S' => compParent m c.val = v.val),
+          (Real.sqrt (compMass q Λ lawW v.val))⁻¹ *
+            ocEpsilon q Λ (m - 1) ^ (η * (compWord m c.val).length) *
+              Real.sqrt (compMass q Λ lawT c.val) := by
         simp only [readoutMatrix, Finset.sum_filter]
-      _ ≤ ∑ _c ∈ (Finset.univ.filter fun c : CompIn S' => compParent m c.1 = v.1), B := by
+      _ ≤ ∑ _c ∈ (Finset.univ.filter fun c : CompIn S' => compParent m c.val = v.val), B := by
         apply Finset.sum_le_sum
         intro c hc
         rw [← (Finset.mem_filter.mp hc).2]
         exact (hβ c).2
-      _ = (((Finset.univ.filter fun c : CompIn S' => compParent m c.1 = v.1).card : ℕ) : ℝ) * B :=
+      _ = (((Finset.univ.filter fun c : CompIn S' => compParent m c.val
+        = v.val).card : ℕ) : ℝ) * B :=
         by
         rw [Finset.sum_const, nsmul_eq_mul]
       _ ≤ W * B := mul_le_mul_of_nonneg_right (by
         dsimp [W]
-        exact_mod_cast (readout_indexed_fiber_card_le hm hold hsub v.1).trans_eq
+        exact_mod_cast (readout_indexed_fiber_card_le hm hold hsub v.val).trans_eq
           (Nat.add_comm _ _)) hB
   · intro c
-    let v : CompIn S := ⟨compParent m c.1, hparent c⟩
+    let v : CompIn S := ⟨compParent m c.val, hparent c⟩
     have he : (∑ u : CompIn S, readoutMatrix m (ocEpsilon q Λ (m - 1)) η
-        (fun u => compMass q Λ lawW u.1) (fun c => compMass q Λ lawT c.1) u c) =
-        (Real.sqrt (compMass q Λ lawW (compParent m c.1)))⁻¹ *
-          ocEpsilon q Λ (m - 1) ^ (η * (compWord m c.1).length) *
-            Real.sqrt (compMass q Λ lawT c.1) := by
+        (fun u => compMass q Λ lawW u.val) (fun c => compMass q Λ lawT c.val) u c) =
+        (Real.sqrt (compMass q Λ lawW (compParent m c.val)))⁻¹ *
+          ocEpsilon q Λ (m - 1) ^ (η * (compWord m c.val).length) *
+            Real.sqrt (compMass q Λ lawT c.val) := by
       rw [Finset.sum_eq_single v]
       · simp only [readoutMatrix, v, ↓reduceIte]
       · intro u _ huv
-        have hp : compParent m c.1 ≠ u.1 := fun h => huv (Subtype.ext h.symm)
+        have hp : compParent m c.val ≠ u.val := fun h => huv (Subtype.ext h.symm)
         simp only [readoutMatrix, hp, ↓reduceIte]
       · intro hv
         exact False.elim (hv (Finset.mem_univ v))
@@ -316,10 +317,10 @@ theorem terminal_positive_physical_geometry {α s q : ℝ}
   · simpa only [hDα, hDq, hDΛ, hDζ] using hstream
   · simpa only [hlevel] using htorus
   · intro t slot hcut
-    exact (hflow D hDα hDq hDΛ hDζ hstream M hM slot.1 slot.2 ρ hρ hρE t
+    exact (hflow D hDα hDq hDΛ hDζ hstream M hM slot.val slot.property ρ hρ hρE t
       (Providers.GenSem.mem_ocPulseWindow_of_ocCutoff_ne_zero hτ hcut)).1
   · intro t slot hcut
-    exact (hflow D hDα hDq hDΛ hDζ hstream M hM slot.1 slot.2 ρ hρ hρE t
+    exact (hflow D hDα hDq hDΛ hDζ hstream M hM slot.val slot.property ρ hρ hρE t
       (Providers.GenSem.mem_ocPulseWindow_of_ocCutoff_ne_zero hτ hcut)).2
 
 /-- The weak original lengths fit the terminal wavelength after a numeric floor.

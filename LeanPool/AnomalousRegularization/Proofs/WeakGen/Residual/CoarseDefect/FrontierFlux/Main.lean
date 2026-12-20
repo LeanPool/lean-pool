@@ -162,7 +162,7 @@ theorem weakFrontierFlux_of_steps (hcommon : WeakPassageCommonOK plan)
   have hmass : ∀ t, (0 : ℝ) ≤ x.fluxMass t := by
     intro t
     change 0 ≤ massNormSq (E := fun v : CompIn (c.stage i).comps =>
-      PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)) (K := fun _ => k) _ _ _
+      PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)) (K := fun _ => k) _ _ _
     exact massNormSq_nonneg' _ _
       (fun v : CompIn (c.stage i).comps => (weakPassageRawSetting c).mass_pos v.1) _
   rw [← ofReal_integral_eq_lintegral_ofReal hint (Filter.Eventually.of_forall hmass)] at hI

@@ -111,7 +111,7 @@ theorem pathEdges_slowOpenEdgeEq_of_histEq (hζ : IsFastProfile D.ζ) {G : GenSt
     have hY' : IsAdmissibleChain D b j₀ G.level k.val
         (A'.recenter D (D.eps (G.level - 1) • ((ρ / D.eps (G.level - 1)) • X))) := by
       rw [hsc]; exact hXA'
-    exact (flux_eq_of_histEq_onPulses hζ hcov hinv k hA hA' hh hs _ _ _ d.1 α hY hY' z).symm
+    exact (flux_eq_of_histEq_onPulses hζ hcov hinv k hA hA' hh hs _ _ _ d.val α hY hY' z).symm
   · exact List.Forall₂.nil
   · exact List.Forall₂.nil
 
@@ -236,7 +236,7 @@ theorem successorQuietPresentation :
   refine ⟨⟨successorQuietSource w, fun p c v u γ d I t Y z hd => ?_⟩, rfl⟩
   obtain ⟨-, -, hnd, hdg⟩ := w.clauses v u γ
   unfold successorQuietSource
-  by_cases hdiag : (w.e v u γ).1.IsDiag
+  by_cases hdiag : (w.e v u γ).val.IsDiag
   · rw [ite_eq_left_of_eq_true _ _ (eq_true hdiag), hdg hdiag p c d I t Y z hd]
     simp only [QuietSource.array]
     rw [hL]
@@ -292,45 +292,46 @@ theorem diagLabelHistoryInvariant_of_diagLifts (hζ : IsFastProfile D.ζ) {Mn : 
     (hDL : IsDiagLifts D Dm b j₀ Mn m Cc0) (Mtop : ℕ) :
     DiagLabelHistoryInvariant D Dm b j₀ m (Mn.lenFactor * liftLength D m) Mn.N Cc0 Mtop := by
   intro n _ k ch ch' hsame t ht f
-  have hl : ch.1.WellSlotted := ch.2.2.2.1
-  have hl' : ch'.1.WellSlotted := ch'.2.2.2.1
-  have hanc : (ch.1.geom D).2.2 = (ch'.1.geom D).2.2 := by
-    rw [geom_anchor D ch.1 hl, geom_anchor D ch'.1 hl', ch.2.1, ch.2.2.2.2.1, ch'.2.1,
-      ch'.2.2.2.2.1]
+  have hl : ch.val.WellSlotted := ch.property.2.2.1
+  have hl' : ch'.val.WellSlotted := ch'.property.2.2.1
+  have hanc : (ch.val.geom D).2.2 = (ch'.val.geom D).2.2 := by
+    rw [geom_anchor D ch.val hl, geom_anchor D ch'.val hl', ch.property.1, ch.property.2.2.2.1,
+      ch'.property.1,
+      ch'.property.2.2.2.1]
   have hh := (histEq_iff_sameHistory D _ _ hanc).mpr hsame
-  have hav := ocPulseWindow_subset_availInterval D Mtop m k.1
-  have hts : (D.cellScaleSq m)⁻¹ * t ∈ Set.Icc (D.slotStart m k.1 / D.cellScaleSq m)
-      ((((k.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ m) / D.cellScaleSq m) :=
+  have hav := ocPulseWindow_subset_availInterval D Mtop m k.val
+  have hts : (D.cellScaleSq m)⁻¹ * t ∈ Set.Icc (D.slotStart m k.val / D.cellScaleSq m)
+      ((((k.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ m) / D.cellScaleSq m) :=
     WeakGen.inv_mul_mem_liftWindowOf hc2 ht
-  have hG : ∀ s ∈ Set.Icc (D.slotStart m k.1 / D.cellScaleSq m)
-      ((((k.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ m) / D.cellScaleSq m), ∀ X : Vec 2,
-      (familyLiftData (Dm := Dm) (hv := fun _ : Fin 1 => ℝ) D m k.1 ch'.1
+  have hG : ∀ s ∈ Set.Icc (D.slotStart m k.val / D.cellScaleSq m)
+      ((((k.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ m) / D.cellScaleSq m), ∀ X : Vec 2,
+      (familyLiftData (Dm := Dm) (hv := fun _ : Fin 1 => ℝ) D m k.val ch'.val
           (Mn.lenFactor * liftLength D m) (fun _ _ _ => [])).G s X =
-        (familyLiftData (Dm := Dm) (hv := fun _ : Fin 1 => ℝ) D m k.1 ch.1
+        (familyLiftData (Dm := Dm) (hv := fun _ : Fin 1 => ℝ) D m k.val ch.val
           (Mn.lenFactor * liftLength D m) (fun _ _ _ => [])).G s X :=
-    fun s hs X => WeakGen.familyLiftData_G_eq_of_histEq hζ hl hl' hh m k.1 _ _ _
+    fun s hs X => WeakGen.familyLiftData_G_eq_of_histEq hζ hl hl' hh m k.val _ _ _
       (hav (WeakGen.mul_mem_ocPulseWindow hc2 hs)) X
-  have hcoef := WeakGen.familyLift_cross_unique D hζ m k.1 k.2 ch.1 ch'.1
+  have hcoef := WeakGen.familyLift_cross_unique D hζ m k.val k.property ch.val ch'.val
     (Mn.lenFactor * liftLength D m) (fun _ _ _ => []) (fun _ _ _ => []) isOpen_univ
     (Set.subset_univ _) (Set.subset_univ _) _ _ (hts.1.trans hts.2) Mn.N 0 Mn.sX Mn.sZ Mn.sX Mn.sZ
-    (Cc0 k.1 ch.1) (Cc0 k.1 ch'.1)
+    (Cc0 k.val ch.val) (Cc0 k.val ch'.val)
     (WeakEntryProofs.liftSequenceOn_of_global Set.univ _ Mn.sX Mn.sZ _ _ Mn.N 0 _
-      (hDL k.1 ch.1 k.2 ch.2))
+      (hDL k.val ch.val k.property ch.property))
     (WeakEntryProofs.liftSequenceOn_of_global Set.univ _ Mn.sX Mn.sZ _ _ Mn.N 0 _
-      (hDL k.1 ch'.1 k.2 ch'.2))
+      (hDL k.val ch'.val k.property ch'.property))
     (fun s hs X _ => hG s hs X) (fun s _ v u d => by simp [familyLiftData, liftEdges])
   have hP : ∀ hh' ≤ 0, ∀ n' m' (α : DerivativeWord2 m'), ∀ X ∈ (Set.univ : Set (Vec 2)),
-      Cc0 k.1 ch.1 hh' n' m' α ((D.cellScaleSq m)⁻¹ * t) X =
-        Cc0 k.1 ch'.1 hh' n' m' α ((D.cellScaleSq m)⁻¹ * t) X :=
+      Cc0 k.val ch.val hh' n' m' α ((D.cellScaleSq m)⁻¹ * t) X =
+        Cc0 k.val ch'.val hh' n' m' α ((D.cellScaleSq m)⁻¹ * t) X :=
     fun hh' hh'h n' m' α X hX => funext fun z => funext fun v => funext fun u =>
       hcoef hh' hh'h n' m' α _ hts X hX z v u
   refine Filter.Eventually.of_forall fun y => ?_
   unfold diagLabelFlux
   rw [Uniqueness.pathMeanFlux_eq_of_agreeOn D m _ _ _ _ n t isOpen_univ hP f y (Set.mem_univ _)]
   exact pathMeanFlux_data_point_congr m _
-    (familyLiftData (Dm := Dm) (hv := fun _ : Fin 1 => ℝ) D m k.1 ch.1
+    (familyLiftData (Dm := Dm) (hv := fun _ : Fin 1 => ℝ) D m k.val ch.val
       (Mn.lenFactor * liftLength D m) (fun _ _ _ => []))
-    (familyLiftData (Dm := Dm) (hv := fun _ : Fin 1 => ℝ) D m k.1 ch'.1
+    (familyLiftData (Dm := Dm) (hv := fun _ : Fin 1 => ℝ) D m k.val ch'.val
       (Mn.lenFactor * liftLength D m) (fun _ _ _ => []))
     rfl rfl rfl _ n t f y (hG _ hts ((Mn.lenFactor * liftLength D m)⁻¹ • y)).symm
 
@@ -546,7 +547,7 @@ theorem successorFinerHistory_of_covariant {P : ProvParams} {Mn : SuccMenu}
   intro v' u' γ' n hn k ch ch' hsame t ht f
   rw [hP'] at hn ⊢
   unfold successorQuietSource at hn ⊢
-  by_cases hd : (w.e v' u' γ').1.IsDiag
+  by_cases hd : (w.e v' u' γ').val.IsDiag
   · rw [ite_eq_left_of_eq_true _ _ (eq_true hd)] at hn ⊢
     simp only [QuietSource.finer, QuietSource.degrees] at hn ⊢
     generalize Mn.lenFactor * liftLength D G.level = ρ at hdiag ⊢
@@ -554,13 +555,14 @@ theorem successorFinerHistory_of_covariant {P : ProvParams} {Mn : SuccMenu}
     exact hdiag n hn k ch ch' hsame t ht f
   · rw [ite_eq_right_of_eq_false _ _ (eq_false hd)]
     simp only [QuietSource.finer]
-    have hA : IsAdmissibleChain D b j₀ G.level k.1 ch.1 := by rw [← hL]; exact ch.2
-    have hA' : IsAdmissibleChain D b j₀ G.level k.1 ch'.1 := by rw [← hL]; exact ch'.2
-    have ht' : t ∈ ocPulseWindow D.α D.q D.Λ G.level k.1 := by rw [← hL]; exact ht
-    have hanc : (ch.1.geom D).2.2 = (ch'.1.geom D).2.2 := by
-      rw [geom_anchor D ch.1 ch.2.2.2.1, geom_anchor D ch'.1 ch'.2.2.2.1, ch.2.1, ch.2.2.2.2.1,
-        ch'.2.1, ch'.2.2.2.2.1]
-    have hh : HistEq (ch.1.geom D) (ch'.1.geom D) (availInterval D Mtop G.level k.1) := by
+    have hA : IsAdmissibleChain D b j₀ G.level k.val ch.val := by rw [← hL]; exact ch.property
+    have hA' : IsAdmissibleChain D b j₀ G.level k.val ch'.val := by rw [← hL]; exact ch'.property
+    have ht' : t ∈ ocPulseWindow D.α D.q D.Λ G.level k.val := by rw [← hL]; exact ht
+    have hanc : (ch.val.geom D).2.2 = (ch'.val.geom D).2.2 := by
+      rw [geom_anchor D ch.val ch.property.2.2.1, geom_anchor D ch'.val ch'.property.2.2.1,
+        ch.property.1, ch.property.2.2.2.1,
+        ch'.property.1, ch'.property.2.2.2.1]
+    have hh : HistEq (ch.val.geom D) (ch'.val.geom D) (availInterval D Mtop G.level k.val) := by
       rw [← hL]
       exact (histEq_iff_sameHistory D _ _ hanc).mpr hsame
     exact fluxOp_germ_of_histEq hζ hΛ hc2 hcov hinv Mn Mn.anchor _ _ (w.lifts _) k hA hA' hh ht' f
@@ -648,14 +650,14 @@ theorem successorFirstSourceArrayForm :
   have hL : G'.level + 1 = G.level := by omega
   rw [hP'] at hsrc
   unfold successorQuietSource at hsrc
-  by_cases hdiag : (w.e v u γ).1.IsDiag
+  by_cases hdiag : (w.e v u γ).val.IsDiag
   · rw [ite_eq_left_of_eq_true _ _ (eq_true hdiag)] at hsrc
     cases hsrc
     have hDL := w.diag
     rw [← hL] at hDL hc hρ
     rw [← hL]
     exact firstSourceFlux_native_applyArr hζ hΛ hc hρ hN hRX hRZ Mn.anchor w.Cc0
-      (fun k A hk hA => hDL k A hk hA) p.1 t X z
+      (fun k A hk hA => hDL k A hk hA) p.val t X z
   · rw [ite_eq_right_of_eq_false _ _ (eq_false hdiag)] at hsrc
     cases hsrc
 

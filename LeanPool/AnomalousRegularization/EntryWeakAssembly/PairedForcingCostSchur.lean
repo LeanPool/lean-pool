@@ -238,11 +238,11 @@ theorem weakPaired_schur {plan : WeakEntryGluePlan} (hok : WeakEntryPairedPlanOK
     (a b : ℝ) :
     SchurBound (weakPairedPriceConst R * (weakStoredLedgerData A).C *
         x.D.eps x.M ^ weakChi B.α B.q A.η₀)
-      (kernelSchurMatrix (ι := CompIn g.Gw.comps) (h := fun v => ScalarH v.1.root)
-        (Γ := g.Gw.fam.Γ) (G := fun _ u _ => ScalarH u.1.root) (x.D.κ x.M)
+      (kernelSchurMatrix (ι := CompIn g.Gw.comps) (h := fun v => ScalarH v.val.root)
+        (Γ := g.Gw.fam.Γ) (G := fun _ u _ => ScalarH u.val.root) (x.D.κ x.M)
         (x.D.termRStar (plan.radius R) x.M) (g.Gw.mass law) R.Kw x.Dm a b
         (weakPairedRegConstants R) (fun _ _ _ => x.D.termRW A.σw x.M)
-        (fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.1.root))
+        (fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.val.root))
         (fun v u γ d => g.Gw.physCoeff v u γ d.val)) := by
   obtain ⟨hVs, hSs, -, -⟩ := weakPairedLevelFloor_spec hok x
   have h128 := x.base128
@@ -298,16 +298,16 @@ theorem weakPaired_schur {plan : WeakEntryGluePlan} (hok : WeakEntryPairedPlanOK
     · intro d hd hdn
       exact hprod v u γ d R.Kw hd hdn le_rfl a b
   have hschur := weakRelabel_schur_of_stored A.Nw A.Jw A.η₀ G g.Gw g.relabel Cp hC
-    (kernelSchurMatrix (ι := CompIn g.Gw.comps) (h := fun v => ScalarH v.1.root)
-      (Γ := g.Gw.fam.Γ) (G := fun _ u _ => ScalarH u.1.root) (x.D.κ x.M) ρ (g.Gw.mass law) R.Kw
+    (kernelSchurMatrix (ι := CompIn g.Gw.comps) (h := fun v => ScalarH v.val.root)
+      (Γ := g.Gw.fam.Γ) (G := fun _ u _ => ScalarH u.val.root) (x.D.κ x.M) ρ (g.Gw.mass law) R.Kw
       x.Dm a b (weakPairedRegConstants R) (fun _ _ _ => r)
-      (fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.1.root))
+      (fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.val.root))
       (fun v u γ d => g.Gw.physCoeff v u γ d.val))
   have hpoint (v u : CompIn G.comps) :
-      kernelSchurMatrix (ι := CompIn g.Gw.comps) (h := fun v => ScalarH v.1.root)
-        (Γ := g.Gw.fam.Γ) (G := fun _ u _ => ScalarH u.1.root) (x.D.κ x.M) ρ (g.Gw.mass law)
+      kernelSchurMatrix (ι := CompIn g.Gw.comps) (h := fun v => ScalarH v.val.root)
+        (Γ := g.Gw.fam.Γ) (G := fun _ u _ => ScalarH u.val.root) (x.D.κ x.M) ρ (g.Gw.mass law)
         R.Kw x.Dm a b (weakPairedRegConstants R) (fun _ _ _ => r)
-        (fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.1.root))
+        (fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.val.root))
         (fun v u γ d => g.Gw.physCoeff v u γ d.val) (g.relabel v) (g.relabel u) ≤
         Cp * Real.sqrt (weakMass x.D A.Nw A.Jw A.η₀ u.1 / weakMass x.D A.Nw A.Jw A.η₀ v.1) *
           ∑ γ : G.fam.Γ v u, (G.fam.identity v u γ).record.size := by
@@ -533,11 +533,11 @@ theorem pfc_schur {plan : WeakEntryGluePlan} (hok : WeakEntryPairedPlanOK plan)
     (a b : ℝ) (cc : ℕ → ℝ) :
     SchurBound (pfcPriceConst R cc * (weakStoredLedgerData A).C *
         x.D.eps x.M ^ weakChi B.α B.q A.η₀)
-      (kernelSchurMatrix (ι := CompIn g.Gw.comps) (h := fun v => ScalarH v.1.root)
-        (Γ := g.Gw.fam.Γ) (G := fun _ u _ => ScalarH u.1.root) (x.D.κ x.M)
+      (kernelSchurMatrix (ι := CompIn g.Gw.comps) (h := fun v => ScalarH v.val.root)
+        (Γ := g.Gw.fam.Γ) (G := fun _ u _ => ScalarH u.val.root) (x.D.κ x.M)
         (x.D.termRStar (plan.radius R) x.M) (g.Gw.mass law) R.Kw x.Dm a b
         (cc) (fun _ _ _ => x.D.termRW A.σw x.M)
-        (fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.1.root))
+        (fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.val.root))
         (fun v u γ d => g.Gw.physCoeff v u γ d.val)) := by
   obtain ⟨hVs, hSs, -, -⟩ := weakPairedLevelFloor_spec hok x
   have h128 := x.base128
@@ -593,16 +593,16 @@ theorem pfc_schur {plan : WeakEntryGluePlan} (hok : WeakEntryPairedPlanOK plan)
     · intro d hd hdn
       exact hprod v u γ d R.Kw hd hdn le_rfl a b
   have hschur := weakRelabel_schur_of_stored A.Nw A.Jw A.η₀ G g.Gw g.relabel Cp hC
-    (kernelSchurMatrix (ι := CompIn g.Gw.comps) (h := fun v => ScalarH v.1.root)
-      (Γ := g.Gw.fam.Γ) (G := fun _ u _ => ScalarH u.1.root) (x.D.κ x.M) ρ (g.Gw.mass law) R.Kw
+    (kernelSchurMatrix (ι := CompIn g.Gw.comps) (h := fun v => ScalarH v.val.root)
+      (Γ := g.Gw.fam.Γ) (G := fun _ u _ => ScalarH u.val.root) (x.D.κ x.M) ρ (g.Gw.mass law) R.Kw
       x.Dm a b (cc) (fun _ _ _ => r)
-      (fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.1.root))
+      (fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.val.root))
       (fun v u γ d => g.Gw.physCoeff v u γ d.val))
   have hpoint (v u : CompIn G.comps) :
-      kernelSchurMatrix (ι := CompIn g.Gw.comps) (h := fun v => ScalarH v.1.root)
-        (Γ := g.Gw.fam.Γ) (G := fun _ u _ => ScalarH u.1.root) (x.D.κ x.M) ρ (g.Gw.mass law)
+      kernelSchurMatrix (ι := CompIn g.Gw.comps) (h := fun v => ScalarH v.val.root)
+        (Γ := g.Gw.fam.Γ) (G := fun _ u _ => ScalarH u.val.root) (x.D.κ x.M) ρ (g.Gw.mass law)
         R.Kw x.Dm a b (cc) (fun _ _ _ => r)
-        (fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.1.root))
+        (fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.val.root))
         (fun v u γ d => g.Gw.physCoeff v u γ d.val) (g.relabel v) (g.relabel u) ≤
         Cp * Real.sqrt (weakMass x.D A.Nw A.Jw A.η₀ u.1 / weakMass x.D A.Nw A.Jw A.η₀ v.1) *
           ∑ γ : G.fam.Γ v u, (G.fam.identity v u γ).record.size := by

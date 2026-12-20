@@ -677,7 +677,7 @@ omit [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)] [∀ (r : ℕ), 
 /-- **Jet locality of the glued mean flux** (the stage facts as hypotheses). -/
 theorem gluedMeanFlux_triple (Mn : SuccMenu)
     (G : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
     (hbase : 1 ≤ D.Λ) (hprof : IsFastProfile D.ζ)
     (hband : IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ) (hord : 1 ≤ Dm)
     (hlift : ∀ (k : ℤ) (hk : Odd k),
@@ -690,7 +690,7 @@ theorem gluedMeanFlux_triple (Mn : SuccMenu)
     (s : ℕ) (hsX : s + Dm ≤ Mn.sX) (hsZ : s + Dm ≤ Mn.sZ)
     (rs ns : Finset ℕ) (hrs : ∀ r ∈ rs, r ≤ depth)
     (hE : (∃ r ∈ rs, r ≠ 0) → ActualFluxJointSmooth G)
-    (a₁ a₂ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ) (x : Vec 2)
+    (a₁ a₂ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (t : ℝ) (x : Vec 2)
     (h₁ : ContDiff ℝ ((s + Dm + Mn.N : ℕ) : ℕ∞) (a₁ t))
     (h₂ : ContDiff ℝ ((s + Dm + Mn.N : ℕ) : ℕ∞) (a₂ t))
     (hj : SameJetAt (s + Dm + Mn.N) x (a₁ t) (a₂ t)) (v : CompIn G.comps) :
@@ -734,7 +734,7 @@ omit [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)] [∀ (r : ℕ), 
 /-- **Jet locality of the glued mean flux at the level `m = G.level`.** -/
 theorem gluedMeanFlux_triple_m (Mn : SuccMenu)
     (G : GenStage D hr Dm b j₀) (m depth : ℕ) (hm : G.level = m)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
     (hbase : 1 ≤ D.Λ) (hprof : IsFastProfile D.ζ)
     (hband : IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ) (hord : 1 ≤ Dm)
     (hlift : ∀ (k : ℤ) (hk : Odd k),
@@ -747,7 +747,7 @@ theorem gluedMeanFlux_triple_m (Mn : SuccMenu)
     (s : ℕ) (hsX : s + Dm ≤ Mn.sX) (hsZ : s + Dm ≤ Mn.sZ)
     (rs ns : Finset ℕ) (hrs : ∀ r ∈ rs, r ≤ depth)
     (hE : (∃ r ∈ rs, r ≠ 0) → ActualFluxJointSmooth G)
-    (a₁ a₂ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ) (x : Vec 2)
+    (a₁ a₂ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (t : ℝ) (x : Vec 2)
     (h₁ : ContDiff ℝ ((s + Dm + Mn.N : ℕ) : ℕ∞) (a₁ t))
     (h₂ : ContDiff ℝ ((s + Dm + Mn.N : ℕ) : ℕ∞) (a₂ t))
     (hj : SameJetAt (s + Dm + Mn.N) x (a₁ t) (a₂ t)) (v : CompIn G.comps) :

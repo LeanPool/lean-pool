@@ -123,9 +123,9 @@ theorem discardedLift_at_stage
       ChartTransport.JetBound (fun y => D.flowOf (G.level - 1) (D.slotAnchor G.level j) y t)
         (K + N) Cχ (liftLength D G.level))
     (sX sZ : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root))
     (hCcT : IsPassageLift G G.level N H sX sZ CcT)
-    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.1.root)
+    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.val.root)
     (hg : ContDiff ℝ ((K + N : ℕ) : ℕ∞) (g t)) (hgp : IsZ2Periodic (g t))
     {s B : ℝ} (hB : 0 ≤ B)
     (hY : ∀ x, ∑ γ ∈ multiIndicesBetween 1 (K + N),
@@ -192,8 +192,8 @@ namespace AVRegularity.IterationPassage.Passage
 
 /-- Weighted norm of a family of realizations from the componentwise bounds. -/
 theorem discMoment_sum {S' : Finset Comp} {k M : ℕ} (π' : CompIn S' → ℝ) (ρ c : ℝ)
-    (W : ∀ v : CompIn S', TorusHk k (ScalarH v.1.root))
-    (Y : ∀ v : CompIn S', TorusHk M (ScalarH v.1.root)) (hπ : ∀ v, 0 < π' v) (hc : 0 ≤ c)
+    (W : ∀ v : CompIn S', TorusHk k (ScalarH v.val.root))
+    (Y : ∀ v : CompIn S', TorusHk M (ScalarH v.val.root)) (hπ : ∀ v, 0 < π' v) (hc : 0 ≤ c)
     (h : ∀ v, factorialNormSq ρ (W v).val ≤ c ^ 2 * factorialNormSq ρ (Y v).val) :
     weightedNorm ρ π' (fun _ => 1) W ≤ c * weightedNorm ρ π' (fun _ => 1) Y := by
   unfold weightedNorm massNormSq
@@ -339,7 +339,7 @@ theorem passageProfilesRegular (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 /
     tA tf _ _ hG hm₀' hlt hj₀ hdepth hmG hm2G hlenG (fun _ => 1) (Or.inl rfl)
   have slotLifts := fun slot => Classical.choice (hpk' slot)
   have htorus : IsTorusCompatible G.fam G.actual (D.eps (G.level - 1)) := hG.isTorusCompatible
-  have hT' : ∀ a : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.1.root,
+  have hT' : ∀ a : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.val.root,
       ContDiff ℝ ((K + 2 + N : ℕ) : ℕ∞) (a t) → IsZ2Periodic (a t) →
       ContDiff ℝ (K : ℕ∞) (passageLift D G.level N (succSchedR r₀ J H) CcT a t) ∧
         IsZ2Periodic (passageLift D G.level N (succSchedR r₀ J H) CcT a t) := by

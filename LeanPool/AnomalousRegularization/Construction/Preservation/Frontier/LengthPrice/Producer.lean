@@ -354,7 +354,7 @@ theorem fresh_prefix_price_of_schur (F : Frame D hr Dm bw j₀) (l : ℕ) (C : �
     (hB : P.B = fun (v u : CompIn F.G'.comps) (γ : F.G'.fam.Γ v u)
       (d : ↥(Finset.Icc 2 Dm)) => F.G'.physCoeff v u γ d.val)
     (hC : P.C = fun (v u : CompIn F.G'.comps) (_ : F.G'.fam.Γ v u) =>
-      ContinuousLinearMap.id ℝ (hr u.1.root))
+      ContinuousLinearMap.id ℝ (hr u.val.root))
     (hπ : P.π = fun v => F.G'.mass F.law v / F.G'.marker F.law v ^ 2)
     (hc : ∀ d, d + 2 ≤ Dm → 0 ≤ P.c d) (hθ : 0 ≤ P.θ)
     (hg : 0 ≤ C * D.eps (F.m - 1) ^ F.lengthExponent l)
@@ -410,16 +410,16 @@ theorem fresh_prefix_price_of_schur (F : Frame D hr Dm bw j₀) (l : ℕ) (C : �
       · simpa only [Frame.freshCoeff, he, ite_true, hB] using P.hB_meas v u γ d
       · simpa only [Frame.freshCoeff, he, ite_false, Pi.zero_apply] using
           (measurable_const : Measurable (fun _ : Set.Icc F.tp F.tf × Vec 2 =>
-            (0 : (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => hr u.1.root)) →L[ℝ]
-              (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))))
+            (0 : (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => hr u.val.root)) →L[ℝ]
+              (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))))
     hB_smooth := by
       intro v u γ d t ht
       by_cases he : F.IsFreshEdge l v u
       · simpa only [Frame.freshCoeff, he, ite_true, hB] using P.hB_smooth v u γ d t ht
       · simpa only [Frame.freshCoeff, he, ite_false, Pi.zero_apply, Pi.zero_def] using
           (contDiff_const : ContDiff ℝ (F.k : ℕ) (fun _ : Vec 2 =>
-            (0 : (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => hr u.1.root)) →L[ℝ]
-              (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))))
+            (0 : (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => hr u.val.root)) →L[ℝ]
+              (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))))
     hB_per := by
       intro v u γ d t ht
       by_cases he : F.IsFreshEdge l v u
@@ -565,7 +565,7 @@ theorem fresh_prefix_price_of_actual (F : Frame D hr Dm bw j₀)
     (hB : P.B = fun (v u : CompIn F.G'.comps) (γ : F.G'.fam.Γ v u)
       (d : ↥(Finset.Icc 2 Dm)) => F.G'.physCoeff v u γ d.val)
     (hC : P.C = fun (v u : CompIn F.G'.comps) (_ : F.G'.fam.Γ v u) =>
-      ContinuousLinearMap.id ℝ (hr u.1.root))
+      ContinuousLinearMap.id ℝ (hr u.val.root))
     (hπ : P.π = fun v => F.G'.mass F.law v / F.G'.marker F.law v ^ 2)
     (hc : ∀ d, d + 2 ≤ Dm → 0 ≤ P.c d) (hθ : 0 ≤ P.θ)
     (hprice : ∀ v u (γ : F.G'.fam.Γ v u),

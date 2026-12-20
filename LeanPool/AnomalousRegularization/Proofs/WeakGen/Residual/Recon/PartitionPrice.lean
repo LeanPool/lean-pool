@@ -31,7 +31,7 @@ variable {plan : WeakPassagePlan} {B : WeakCoefficientBase} {A : WeakCoefficient
 
 private theorem weakReconPulse_eq_slot (c : WeakPassageInstance plan R) (i : ℕ)
     (hi : c.M < i)
-    (Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn (c.stage i).comps) (fun v => ScalarH v.1.root))
+    (Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn (c.stage i).comps) (fun v => ScalarH v.val.root))
     (f : WeakField (c.stage i)) (k : ℤ) :
     pulsePhysicalLift (ocEll c.D.q c.D.Λ i (c.D.κ c.M) ^ 2) (c.D.eps (i - 1))
         (c.D.eps i) (ocDStar c.D.q c.D.Λ i (c.D.κ c.M) (c.D.κ c.M) / c.D.eps (i - 1))
@@ -70,7 +70,7 @@ private theorem weakReconPulse_eq_slot (c : WeakPassageInstance plan R) (i : ℕ
 pointwise on the open window; its closed endpoints are irrelevant for the integral. -/
 theorem weakReconPartitionField_eq_neg_time (c : WeakPassageInstance plan R)
     (r : WeakPassageRun c) (i : ℕ) (hi : c.M < i)
-    (Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn (c.stage i).comps) (fun v => ScalarH v.1.root))
+    (Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn (c.stage i).comps) (fun v => ScalarH v.val.root))
     (f : WeakField (c.stage i)) {t : ℝ}
     (ht : t ∈ Set.Ioo (r.tq i) (r.a + A.T₀)) :
     weakReconPartitionField c r i Cc f t =

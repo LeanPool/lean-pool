@@ -38,7 +38,7 @@ def stageDat (G : GenStage D hr Dm b j₀) (c₀ lam : ℝ) (p : OddSlot)
 
 /-- The stage as a branching family. -/
 def stageFam (G : GenStage D hr Dm b j₀) (c₀ lam : ℝ) (p : OddSlot)
-    (c : StageCtx D b j₀ G.level p) : FamData (CompIn G.comps) (fun v => hr v.1.root) where
+    (c : StageCtx D b j₀ G.level p) : FamData (CompIn G.comps) (fun v => hr v.val.root) where
   Γ := G.fam.Γ
   fΓ _ _ := inferInstance
   map v u γ := (G.fam.identity v u γ).map
@@ -68,8 +68,8 @@ theorem hasFamFlux_fiber (G : GenStage D hr Dm b j₀) (m : ℕ)
   refine Finset.sum_congr rfl fun u _ => Finset.sum_congr rfl fun d _ => ?_
   rw [list_sum_map_filterMap, Finset.sum_map_toList]
   refine Finset.sum_congr rfl fun γ _ => ?_
-  have hdD : d.1 ≤ Dm := (Finset.mem_Icc.mp d.2).2
-  by_cases hd : d.1 ≤ (G.fam.identity v u γ).maxOrder
+  have hdD : d.val ≤ Dm := (Finset.mem_Icc.mp d.property).2
+  by_cases hd : d.val ≤ (G.fam.identity v u γ).maxOrder
   · simp [hd, hdD, stageFam, stageDat]
   · simp [hd, stageFam, stageDat]
 
@@ -83,18 +83,20 @@ theorem hasFamFlux_pathEdges (G : GenStage D hr Dm b j₀)
   intro η ε t Φ κ X z v
   simp only [sourceFlux, familyLiftData, liftEdges, pathEdges]
   refine Finset.sum_congr rfl fun u _ => Finset.sum_congr rfl fun d _ => ?_
-  have hdD : d.1 ≤ Dm := (Finset.mem_Icc.mp d.2).2
+  have hdD : d.val ≤ Dm := (Finset.mem_Icc.mp d.property).2
   by_cases hvu : (v : ℕ) = u + 1 ∧ (u : ℕ) < h
   · have e : ∑ γ : (chainFam (pathDat G (D.cellScaleSq m) (ρ / D.eps (m - 1)) p c σ)).Γ v u,
-        (if d.1 ≤ ((chainFam (pathDat G (D.cellScaleSq m) (ρ / D.eps (m - 1)) p c σ)).dat v u γ).1
-          then ∑ α : DerivativeWord2 (d.1 - 1),
-            (((chainFam (pathDat G (D.cellScaleSq m) (ρ / D.eps (m - 1)) p c σ)).dat v u γ).2 d.1
+        (if d.val ≤
+          ((chainFam (pathDat G (D.cellScaleSq m) (ρ / D.eps (m - 1)) p c σ)).dat v u γ).1
+          then ∑ α : DerivativeWord2 (d.val - 1),
+            (((chainFam (pathDat G (D.cellScaleSq m) (ρ / D.eps (m - 1)) p c σ)).dat v u γ).2
+              d.val
               α t X z κ) • (chainFam (pathDat G (D.cellScaleSq m) (ρ / D.eps (m - 1)) p c σ)).map
                 v u γ (dEpsWord η ε α Φ X z u)
           else 0) =
-        if d.1 ≤ (G.fam.identity _ _ (σ.step ⟨u, hvu.2⟩).2.2).maxOrder then
-          ∑ α : DerivativeWord2 (d.1 - 1),
-            G.fam.flux p c _ _ (σ.step ⟨u, hvu.2⟩).2.2 d.1 α (D.cellScaleSq m * t)
+        if d.val ≤ (G.fam.identity _ _ (σ.step ⟨u, hvu.2⟩).2.2).maxOrder then
+          ∑ α : DerivativeWord2 (d.val - 1),
+            G.fam.flux p c _ _ (σ.step ⟨u, hvu.2⟩).2.2 d.val α (D.cellScaleSq m * t)
               ((ρ / D.eps (m - 1)) • X) z κ • dEpsWord η ε α Φ X z u
         else 0 := by
       have : Unique ((chainFam (pathDat G (D.cellScaleSq m) (ρ / D.eps (m - 1)) p c σ)).Γ v u) :=
@@ -102,7 +104,7 @@ theorem hasFamFlux_pathEdges (G : GenStage D hr Dm b j₀)
       rw [Fintype.sum_unique]
       simp [chainFam, pathDat, stageDat, hdD]
     rw [e]
-    by_cases hd : d.1 ≤ (G.fam.identity _ _ (σ.step ⟨u, hvu.2⟩).2.2).maxOrder
+    by_cases hd : d.val ≤ (G.fam.identity _ _ (σ.step ⟨u, hvu.2⟩).2.2).maxOrder
     · simp [hvu, hd]
     · simp [hvu, hd]
   · have : IsEmpty ((chainFam (pathDat G (D.cellScaleSq m) (ρ / D.eps (m - 1)) p c σ)).Γ v u) := by
@@ -270,7 +272,7 @@ theorem exists_walk_of_joined : ∀ (g : ℕ) (st : Fin g → Σ (v' u' : CompIn
 
 /-- The map of a step, with the roots of its spaces. -/
 def stepMap (x : Σ (v' u' : CompIn G.comps), G.fam.Γ v' u') : Σ (a c : ℕ), hr a →L[ℝ] hr c :=
-  ⟨x.2.1.1.root, x.1.1.root, (G.fam.identity _ _ x.2.2).map⟩
+  ⟨x.2.1.val.root, x.1.val.root, (G.fam.identity _ _ x.2.2).map⟩
 
 theorem rootPathMap_concat (r₀ : ℕ) (l : List (Σ (a c : ℕ), hr a →L[ℝ] hr c)) (a c' : ℕ)
     (f : hr a →L[ℝ] hr c') (r : ℕ) :
@@ -307,7 +309,7 @@ theorem stageSteps_compMap : ∀ {g : ℕ} {w v : CompIn G.comps}
             w v),
             stageSteps_joined _⟩ : StagePath G (g + 1)) =
           StagePath.mapList ⟨stageSteps G c₀ lam p c q, stageSteps_joined q⟩ ++
-            [⟨u.1.root, v.val.root, (G.fam.identity v u γ).map⟩] := by
+            [⟨u.val.root, v.val.root, (G.fam.identity v u γ).map⟩] := by
         unfold StagePath.mapList
         rw [List.ofFn_succ']
         simp only [List.concat_eq_append]
@@ -332,15 +334,15 @@ theorem stage_path_segment {L : ℕ} (σ : StagePath G L) (i g : ℕ) (h : i + g
   ⟨⟨fun j => σ.step ⟨i + j.val, by omega⟩, fun j hj => σ.joined (i + j) (by omega)⟩, rfl⟩
 
 open scoped Classical in
-theorem sum_stageWalk_eq {g : ℕ} (hg : 1 ≤ g) (u v : CompIn G.comps) (ev : hr u.1.root)
+theorem sum_stageWalk_eq {g : ℕ} (hg : 1 ≤ g) (u v : CompIn G.comps) (ev : hr u.val.root)
     (Φ : (Fin g → StepDat) → ℝ) :
     ∑ q : (stageFam G c₀ lam p c).Walk g u v,
         Φ ((stageFam G c₀ lam p c).walkDat q) • (stageFam G c₀ lam p c).compMap q ev =
       ∑ st : Fin g → (Σ (v' u' : CompIn G.comps), G.fam.Γ v' u'),
         if hj : ∀ (i : ℕ) (hi : i + 1 < g), (st ⟨i + 1, hi⟩).2.1 = (st ⟨i, by omega⟩).1 then
-          if (StagePath.src ⟨st, hj⟩ = u.1 ∧ StagePath.tgt ⟨st, hj⟩ = v.1) then
+          if (StagePath.src ⟨st, hj⟩ = u.val ∧ StagePath.tgt ⟨st, hj⟩ = v.val) then
             Φ (pathDat G c₀ lam p c ⟨st, hj⟩) •
-              rootPathMap hr u.1.root (StagePath.mapList ⟨st, hj⟩) v.1.root ev
+              rootPathMap hr u.val.root (StagePath.mapList ⟨st, hj⟩) v.val.root ev
           else 0
         else 0 := by
   refine Fintype.sum_of_injective (stageSteps G c₀ lam p c) stageSteps_injective _ _ ?_ ?_
@@ -364,10 +366,10 @@ theorem sum_stageWalk_eq {g : ℕ} (hg : 1 ≤ g) (u v : CompIn G.comps) (ev : h
     · rfl
   · intro q
     have hj := stageSteps_joined q
-    have hs : StagePath.src (⟨stageSteps G c₀ lam p c q, hj⟩ : StagePath G g) = u.1 := by
+    have hs : StagePath.src (⟨stageSteps G c₀ lam p c q, hj⟩ : StagePath G g) = u.val := by
       simp only [StagePath.src, show 0 < g by omega, dite_true]
       exact congrArg Subtype.val (stageSteps_src q (by omega))
-    have ht : StagePath.tgt (⟨stageSteps G c₀ lam p c q, hj⟩ : StagePath G g) = v.1 := by
+    have ht : StagePath.tgt (⟨stageSteps G c₀ lam p c q, hj⟩ : StagePath G g) = v.val := by
       simp only [StagePath.tgt, show 0 < g by omega, dite_true]
       exact congrArg Subtype.val (stageSteps_tgt q (by omega))
     rw [stageSteps_compMap q]

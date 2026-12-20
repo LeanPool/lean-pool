@@ -323,9 +323,9 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 /-- The copy facts of a route and a buffered datum at the slots `K`. -/
 def CopyFacts (F : Request hr D Dm bw j₀) {X : Type} [AddCommGroup X] [Module ℝ X]
     (R : F.InsertionRoute X) (K : CompIn F.G.comps × Fin (F.Hpr + 1) → ℕ)
-    (B : (∀ i : CompIn F.G.comps, TorusHk 0 (hr i.1.root)) →ₗ[ℝ]
-      (∀ i : CompIn F.G.comps, TorusHk (K (i, 0)) (hr i.1.root))) (ρold Cbuf : ℝ) : Prop :=
-  (∀ (cv : ∀ v : CompIn F.G.comps, hr v.1.root) (f : F.Data 0),
+    (B : (∀ i : CompIn F.G.comps, TorusHk 0 (hr i.val.root)) →ₗ[ℝ]
+      (∀ i : CompIn F.G.comps, TorusHk (K (i, 0)) (hr i.val.root))) (ρold Cbuf : ℝ) : Prop :=
+  (∀ (cv : ∀ v : CompIn F.G.comps, hr v.val.root) (f : F.Data 0),
     (∀ v, (f v).toFunction.jet (valueIndex2 0) =ᵐ[volume.restrict unitCube] fun _ => cv v) →
     ∀ i, (truncateTorusHk (Nat.zero_le _) (B f i)).toFunction.jet (valueIndex2 0)
       =ᵐ[volume.restrict unitCube] fun _ => cv i) ∧
@@ -342,7 +342,7 @@ def CopyFacts (F : Request hr D Dm bw j₀) {X : Type} [AddCommGroup X] [Module 
           (D.eps F.G.level) (D.eps (F.G.level - 1)) (fun _ => ()) K)
         (preparationNeutralInitial F.Hpr K (B f)) (fun _ _ => 0) (fun _ _ => 0) u w ∧
       ∀ t ∈ Set.Icc F.bufferEnd F.tf,
-        R.plainTrace t f = plainReadout (h := fun i : CompIn F.G.comps => hr i.1.root) K u t
+        R.plainTrace t f = plainReadout (h := fun i : CompIn F.G.comps => hr i.val.root) K u t
 
 /-- **The route package of a request.** -/
 structure RoutePkg (F : Request hr D Dm bw j₀) (K : CompIn F.G.comps × Fin (F.Hpr + 1) → ℕ)
@@ -597,9 +597,9 @@ theorem route_defectStmt {Cdef L : ℝ}
 /-- The copy facts of the route. -/
 theorem route_copyFacts {K : CompIn F.G.comps × Fin (F.Hpr + 1) → ℕ} {ρold Cbuf : ℝ}
     (hfix : M.IsFixedPoint hac hcb) (hjoin : BufferedPlainLayerJoinStatement hac hcb M E)
-    (B : (∀ i : CompIn F.G.comps, TorusHk 0 (hr i.1.root)) →ₗ[ℝ]
-      (∀ i : CompIn F.G.comps, TorusHk (K (i, 0)) (hr i.1.root)))
-    (hconst : ∀ (cv : ∀ v : CompIn F.G.comps, hr v.1.root) (f : F.Data 0),
+    (B : (∀ i : CompIn F.G.comps, TorusHk 0 (hr i.val.root)) →ₗ[ℝ]
+      (∀ i : CompIn F.G.comps, TorusHk (K (i, 0)) (hr i.val.root)))
+    (hconst : ∀ (cv : ∀ v : CompIn F.G.comps, hr v.val.root) (f : F.Data 0),
       (∀ v, (f v).toFunction.jet (valueIndex2 0) =ᵐ[volume.restrict unitCube] fun _ => cv v) →
       ∀ i, (truncateTorusHk (Nat.zero_le _) (B f i)).toFunction.jet (valueIndex2 0)
         =ᵐ[volume.restrict unitCube] fun _ => cv i)
@@ -617,7 +617,7 @@ theorem route_copyFacts {K : CompIn F.G.comps × Fin (F.Hpr + 1) → ℕ} {ρold
           (preparationNeutralInitial F.Hpr K (B f)) (fun _ _ => 0) (fun _ _ => 0) u w ∧
         ∀ (t : ℝ) (ht : t ∈ Set.Icc F.bufferEnd F.tf),
           e.symm (∑ l : Fin (F.Hpr + 1), (E l (e f)).1 ⟨t, ht⟩) =
-            plainReadout (h := fun i : CompIn F.G.comps => hr i.1.root) K u t) :
+            plainReadout (h := fun i : CompIn F.G.comps => hr i.val.root) K u t) :
     CopyFacts F (preparationBufferedInsertionRoute F e hac hcb M E) K B ρold Cbuf := by
   have hRS := buffered_insertion_route F e hac hcb M E hfix hjoin
   exact ⟨hconst, hbuf, fun f => (hsolve f).elim fun u hu => hu.elim fun w hw =>
@@ -635,8 +635,8 @@ theorem routePkg_all (F : Request hr D Dm bw j₀)
     (M : PreparationBufferedMaps H V F.s F.tf F.bufferEnd)
     (E : PreparationPostPlainMaps H V F.Hpr F.bufferEnd F.tf) (e : F.Data 0 ≃ₗ[ℝ] H)
     (hNative : ∀ f : F.Data 0,
-      ∃ (W : ∀ v : CompIn F.G.comps, ℝ → TorusHk 1 (hr v.1.root))
-        (Y : ∀ v u (_γ : F.G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (hr u.1.root)),
+      ∃ (W : ∀ v : CompIn F.G.comps, ℝ → TorusHk 1 (hr v.val.root))
+        (Y : ∀ v u (_γ : F.G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (hr u.val.root)),
         let P := T.operators (fun _ => 1) (Or.inl rfl) ⟨0, Nat.succ_pos _⟩
         IsKernelWeakSolutionTorus (D.κ F.G.level) F.s F.tf (streamVel (D.Φ F.G.level))
           0 Dm P.B P.C P.S f (fun _ _ => 0) (fun _ _ => 0)
@@ -656,9 +656,9 @@ theorem routePkg_all (F : Request hr D Dm bw j₀)
           preparationBufferedKernelMap hcb M.source
             (preparationBufferedPlainLayer hac hcb M E l (e f))) ≤
           Cdef * D.eps (F.G.level - 1) ^ L * F.inputNorm w f)
-    (B : (∀ i : CompIn F.G.comps, TorusHk 0 (hr i.1.root)) →ₗ[ℝ]
-      (∀ i : CompIn F.G.comps, TorusHk (K (i, 0)) (hr i.1.root)))
-    (hconst : ∀ (cv : ∀ v : CompIn F.G.comps, hr v.1.root) (f : F.Data 0),
+    (B : (∀ i : CompIn F.G.comps, TorusHk 0 (hr i.val.root)) →ₗ[ℝ]
+      (∀ i : CompIn F.G.comps, TorusHk (K (i, 0)) (hr i.val.root)))
+    (hconst : ∀ (cv : ∀ v : CompIn F.G.comps, hr v.val.root) (f : F.Data 0),
       (∀ v, (f v).toFunction.jet (valueIndex2 0) =ᵐ[volume.restrict unitCube] fun _ => cv v) →
       ∀ i, (truncateTorusHk (Nat.zero_le _) (B f i)).toFunction.jet (valueIndex2 0)
         =ᵐ[volume.restrict unitCube] fun _ => cv i)
@@ -676,7 +676,7 @@ theorem routePkg_all (F : Request hr D Dm bw j₀)
           (preparationNeutralInitial F.Hpr K (B f)) (fun _ _ => 0) (fun _ _ => 0) u w ∧
         ∀ (t : ℝ) (ht : t ∈ Set.Icc F.bufferEnd F.tf),
           e.symm (∑ l : Fin (F.Hpr + 1), (E l (e f)).1 ⟨t, ht⟩) =
-            plainReadout (h := fun i : CompIn F.G.comps => hr i.1.root) K u t) :
+            plainReadout (h := fun i : CompIn F.G.comps => hr i.val.root) K u t) :
     Nonempty (RoutePkg F K β Cfull Cdef L ρold Cbuf) :=
   routePkg_mk F (preparationBufferedInsertionRoute F e hac hcb M E) p B
     (preparation_physical_route_realized F T hac hcb e M E hNative hfix hjoin).2
@@ -727,7 +727,7 @@ def NativeRow {Kbuf : ℕ} {CK : ℕ → ℝ} {Θ : ℝ} (T : PreparationNativeT
     (M : PreparationBufferedMaps H V F.s F.tf F.bufferEnd) (e : F.Data 0 ≃ₗ[ℝ] H) : Prop :=
   ∀ f : F.Data 0,
     ∃ (W : ∀ v : CompIn F.G.comps, ℝ → TorusHk 1 (hr v.val.root))
-      (Y : ∀ v u (_γ : F.G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (hr u.1.root)),
+      (Y : ∀ v u (_γ : F.G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (hr u.val.root)),
       let P := T.operators (fun _ => 1) (Or.inl rfl) ⟨0, Nat.succ_pos _⟩
       IsKernelWeakSolutionTorus (D.κ F.G.level) F.s F.tf (streamVel (D.Φ F.G.level))
         0 Dm P.B P.C P.S f (fun _ _ => 0) (fun _ _ => 0)
@@ -771,9 +771,9 @@ def DefectRow (hac : F.s ≤ F.bufferEnd) (hcb : F.bufferEnd ≤ F.tf)
 
 /-- The constant-trace row of a buffered datum. -/
 def ConstRow {K : CompIn F.G.comps × Fin (F.Hpr + 1) → ℕ}
-    (B : (∀ i : CompIn F.G.comps, TorusHk 0 (hr i.1.root)) →ₗ[ℝ]
-      (∀ i : CompIn F.G.comps, TorusHk (K (i, 0)) (hr i.1.root))) : Prop :=
-  ∀ (cv : ∀ v : CompIn F.G.comps, hr v.1.root) (f : F.Data 0),
+    (B : (∀ i : CompIn F.G.comps, TorusHk 0 (hr i.val.root)) →ₗ[ℝ]
+      (∀ i : CompIn F.G.comps, TorusHk (K (i, 0)) (hr i.val.root))) : Prop :=
+  ∀ (cv : ∀ v : CompIn F.G.comps, hr v.val.root) (f : F.Data 0),
     (∀ v, (f v).toFunction.jet (valueIndex2 0) =ᵐ[volume.restrict unitCube] fun _ => cv v) →
     ∀ i, (truncateTorusHk (Nat.zero_le _) (B f i)).toFunction.jet (valueIndex2 0)
       =ᵐ[volume.restrict unitCube] fun _ => cv i
@@ -917,8 +917,8 @@ theorem model_at_of_gate (F : Request hr D Dm bw j₀)
     (K : CompIn F.G.comps × Fin (F.Hpr + 1) → ℕ) (ρold Cbuf Cjoint Cjet : ℝ)
     (Z : CtxModelGate F K ρold Cbuf Cjoint Cjet)
     {X : Type} [AddCommGroup X] [Module ℝ X] (R : F.InsertionRoute X)
-    (B : (∀ i : CompIn F.G.comps, TorusHk 0 (hr i.1.root)) →ₗ[ℝ]
-      (∀ i : CompIn F.G.comps, TorusHk (K (i, 0)) (hr i.1.root)))
+    (B : (∀ i : CompIn F.G.comps, TorusHk 0 (hr i.val.root)) →ₗ[ℝ]
+      (∀ i : CompIn F.G.comps, TorusHk (K (i, 0)) (hr i.val.root)))
     (hcopy : CopyFacts F R K B ρold Cbuf) : ModelAt F R Cjoint Cjet := by
   let I : ReadoutInput F F.Hpr := ⟨K, Z.Pd, Z.Pg, B.toFun⟩
   let P : GateParams F F.Hpr I :=
@@ -937,14 +937,14 @@ theorem model_at_of_gate (F : Request hr D Dm bw j₀)
     intro w hw
     obtain ⟨hpos, hmodel, herror, hr, hc⟩ := Z.weights w hw
     exact ⟨hpos, hmodel, herror, hr, hc, hcopy.2.1 w hw⟩
-  have hconst : JointConstClause (h := fun i : CompIn F.G.comps => hr i.1.root)
+  have hconst : JointConstClause (h := fun i : CompIn F.G.comps => hr i.val.root)
       K F.Nout Z.Pd Z.Pg := (Z.weights (fun _ => 1) (Or.inl rfl)).2.1.2.2.2.2.2
   have hsolve : ∀ f : F.Data 0, ∃ u w,
       IsCoupledWeakSolutionTorus (h := fun v : CompIn F.G.comps × Fin (F.Hpr + 1)
         => hr v.1.val.root)
         P.ν P.tS Z.tp P.b P.Dord I.K P.Ac (preparationNeutralInitial F.Hpr I.K (I.B f))
         (fun _ _ => 0) (fun _ _ => 0) u w ∧
-      R.plainTrace Z.tp f = plainReadout (h := fun i : CompIn F.G.comps => hr i.1.root)
+      R.plainTrace Z.tp f = plainReadout (h := fun i : CompIn F.G.comps => hr i.val.root)
         I.K u Z.tp := by
     intro f
     obtain ⟨u, w, hs, hre⟩ := hcopy.2.2 f

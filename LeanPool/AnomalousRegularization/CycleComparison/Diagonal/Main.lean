@@ -631,15 +631,15 @@ theorem ocRefFlux_window_entry {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ} (hΛ
           (basisVec (EntryWeakProofs.pulseParallel kp) i *
             basisVec (EntryWeakProofs.pulseParallel kp) j) := by
   have hsum : (∑' k : {k : ℤ // Odd k},
-      (ocPulse α q Λ ζ m k.1 T * ocPulseMemory α q Λ ζ m ν k.1 T) • ocPi k) =
+      (ocPulse α q Λ ζ m k.val T * ocPulseMemory α q Λ ζ m ν k.val T) • ocPi k) =
       (ocPulse α q Λ ζ m kp T * ocPulseMemory α q Λ ζ m ν kp T) • ocPi ⟨kp, hk⟩ := by
     by_cases hp : ocPulse α q Λ ζ m kp T = 0
-    · have hall : ∀ k : {k : ℤ // Odd k}, ocPulse α q Λ ζ m k.1 T = 0 := by
+    · have hall : ∀ k : {k : ℤ // Odd k}, ocPulse α q Λ ζ m k.val T = 0 := by
         intro k
-        by_cases hkk : k.1 = kp
+        by_cases hkk : k.val = kp
         · rw [hkk]
           exact hp
-        · exact ocPulse_eq_zero_of_mem_window hΛ hζ hk k.2 hkk hT
+        · exact ocPulse_eq_zero_of_mem_window hΛ hζ hk k.property hkk hT
       rw [CycleReference.pulseMatrixSum_eq_zero_of_quiet ν T hall, hp, zero_mul, zero_smul]
     · exact CycleReference.pulseMatrixSum_eq_at_active hΛ hζ ν T ⟨kp, hk⟩ hp
   have hmat : ocRefFlux α q Λ ζ m ν T = ν • (1 : Matrix (Fin 2) (Fin 2) ℝ) +

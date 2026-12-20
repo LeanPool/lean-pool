@@ -99,9 +99,10 @@ structure WeakComparisonDescendingSolution {plan : WeakPassagePlan} {B}
     {c : WeakPassageInstance plan R} {r : WeakPassageRun c} {i : ℕ}
     (hplan : WeakComparisonReservePlanOK plan) (h : WeakComparisonEnergyInput r i) where
   /-- The weak comparison solution in the componentwise descending Sobolev orders. -/
-  e : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (weakComparisonReserve R v.1) (ScalarH v.1.root)
+  e : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (weakComparisonReserve R v.val)
+    (ScalarH v.val.root)
   /-- The higher state furnishing the spatial derivative of the descending solution. -/
-  ew : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (weakComparisonReserve R v.1 + 1) (ScalarH
+  ew : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (weakComparisonReserve R v.val + 1) (ScalarH
     v.1.root)
   values : ∀ v t, t ∈ Set.Icc (r.tq i) (r.a + A.T₀) →
     truncateTorusHk (Nat.zero_le _) (e v t) = h.e v t
@@ -109,7 +110,7 @@ structure WeakComparisonDescendingSolution {plan : WeakPassagePlan} {B}
     truncateTorusHk (Nat.succ_le_succ (Nat.zero_le _)) (ew v t) = h.ew v t
   solution : IsCoupledWeakSolutionTorus (c.D.κ c.M) (r.tq i) (r.a + A.T₀)
     (streamVel (c.D.Φ i)) (1 + A.Jw * A.Nw)
-    (fun v : CompIn (c.stage i).comps => weakComparisonReserve R v.1)
+    (fun v : CompIn (c.stage i).comps => weakComparisonReserve R v.val)
     (weakComparisonDescendingCoeff c i) (fun _ => 0)
     (fun v t => truncateTorusHk ((weak_comparison_reserve_le R v.1).trans
       ((Nat.le_succ _).trans (hplan R))) (h.F v t))

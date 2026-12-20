@@ -230,10 +230,10 @@ theorem partB_ordinary_energy (hCS : WeakReadoutCSStatement) (hMass : WeakReadou
   have hI : (Set.Icc (r.tq i) (r.a + A.T₀)).Nonempty :=
     ⟨r.tq i, le_rfl, (weak_quiet_window c r i hi hit).2.1⟩
   have htr : ∀ v, ∀ᵐ τ ∂(volume.restrict (Set.Icc (r.tq i) (r.a + A.T₀))),
-      truncateTorusHk (Nat.le_succ (weakReductionReserve R m v.1))
+      truncateTorusHk (Nat.le_succ (weakReductionReserve R m v.val))
         (Whi (i - 1) v τ) = Uhi (i - 1) v τ := hpass.2.2.1
   have hQ := partB_hQ (K := fun v : CompIn (c.stage (i - 1)).comps =>
-      weakReductionReserve R m v.1) (plan.radius R * c.D.eps (i - 1)) (c.D.κ c.M) k
+      weakReductionReserve R m v.val) (plan.radius R * c.D.eps (i - 1)) (c.D.κ c.M) k
     (Set.Icc (r.tq i) (r.a + A.T₀)) hIm
     (fun v => (weakMass c.D A.Nw A.Jw A.η₀ v.1)⁻¹)
     (fun v => inv_nonneg.2 (partB_mass_pos c v.1).le) (fun _ => True)
@@ -291,10 +291,10 @@ theorem partB_frontier_energy (hCS : WeakReadoutCSStatement)
   have hI : (Set.Icc (r.tq i) (r.a + A.T₀)).Nonempty :=
     ⟨r.tq i, le_rfl, (weak_quiet_window c r i hi hit).2.1⟩
   have htr : ∀ v, ∀ᵐ τ ∂(volume.restrict (Set.Icc (r.tq i) (r.a + A.T₀))),
-      truncateTorusHk (Nat.le_succ (weakReductionReserve R m v.1))
+      truncateTorusHk (Nat.le_succ (weakReductionReserve R m v.val))
         (Whi (i - 1) v τ) = Uhi (i - 1) v τ := hpass.2.2.1
   have hQ := partB_hQ (K := fun v : CompIn (c.stage (i - 1)).comps =>
-      weakReductionReserve R m v.1) (plan.radius R * c.D.eps (i - 1)) (c.D.κ c.M) k
+      weakReductionReserve R m v.val) (plan.radius R * c.D.eps (i - 1)) (c.D.κ c.M) k
     (Set.Icc (r.tq i) (r.a + A.T₀)) hIm
     (fun v => (weakMass c.D A.Nw A.Jw A.η₀ (compParent i v.1))⁻¹ *
       ((c.D.eps (i - 1) ^ A.η₀) ^ A.Rw) ^ 2)
@@ -578,7 +578,7 @@ theorem weakCoarseFamilyRep (plan : WeakPassagePlan)
   intro B A R m _ hk c r Uhi i _ _ h hval v t ht
   have ha := h.representative v t ht
   rw [← hval v t ht] at ha
-  have hK : R.Kw + m ≤ weakReductionReserve R m v.1 := Nat.le_add_right _ _
+  have hK : R.Kw + m ≤ weakReductionReserve R m v.val := Nat.le_add_right _ _
   exact partB_rep_lift (weakReductionReserve_kw_le R m v.1) (by omega) (Uhi (i - 1) v t)
     (h.aU t v) ha
 end

@@ -206,18 +206,19 @@ structure WeakStageProductionContext (D : OCData) (bw : ℝ) (j₀ level minBase
   slot : OddSlot
   /-- The generated chain at the selected slot within the admissible base and depth bounds. -/
   chain : StageCtx D bw j₀ level slot
-  base_bound : minBase ≤ chain.1.baseLevel
-  depth_bound : chain.1.children.length ≤ cap
+  base_bound : minBase ≤ chain.val.baseLevel
+  depth_bound : chain.val.children.length ≤ cap
 
 /-- Use the stage context with the independently chosen stored coordinates. -/
 def WeakStageProductionContext.atParameter {D : OCData} {bw : ℝ} {j₀ level minBase cap : ℕ}
     (c : WeakStageProductionContext D bw j₀ level minBase cap)
-    (Y : Vec (2 + 4 * c.chain.1.children.length))
-    (hY : Y ∈ actualIndependentCoarseProductionCarrier D c.chain.1 bw (D.eps (level - 1))
-      j₀ level c.slot.1) : StageCtx D bw j₀ level c.slot :=
-  ⟨actualIndependentCoarseParameterChain D c.chain.1
-    (independentStoredParameterProjection (4 * c.chain.1.children.length) Y),
-    actualIndependentCoarseNativeCarrier_admissible D c.chain.1 bw j₀ level c.slot.1 c.chain.2 Y
+    (Y : Vec (2 + 4 * c.chain.val.children.length))
+    (hY : Y ∈ actualIndependentCoarseProductionCarrier D c.chain.val bw (D.eps (level - 1))
+      j₀ level c.slot.val) : StageCtx D bw j₀ level c.slot :=
+  ⟨actualIndependentCoarseParameterChain D c.chain.val
+    (independentStoredParameterProjection (4 * c.chain.val.children.length) Y),
+    actualIndependentCoarseNativeCarrier_admissible D c.chain.val bw j₀ level c.slot.val
+      c.chain.property Y
       hY.1.1⟩
 
 variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, NormedSpace ℝ (hr r)]
@@ -229,7 +230,7 @@ structure IndependentWeakStageFluxProduction (G : GenStage D hr Dm bw j₀)
   /-- The flux coefficient field for each stage context, edge, degree, and derivative word. -/
   field : ∀ c : WeakStageProductionContext D bw j₀ G.level minBase cap,
     ∀ v u, G.fam.Γ v u → ∀ d, DerivativeWord2 (d - 1) →
-      ℝ → Vec 2 → Vec (2 + 4 * c.chain.1.children.length) → Vec 2
+      ℝ → Vec 2 → Vec (2 + 4 * c.chain.val.children.length) → Vec 2
   /-- The finite independent-parameter derivative reserve of each admitted flux coefficient. -/
   reserve : ∀ c v u γ d word, 2 ≤ d → d ≤ (G.fam.identity v u γ).maxOrder →
     IndependentParameterSourceReserve H (field c v u γ d word)
@@ -239,32 +240,32 @@ structure IndependentWeakStageFluxProduction (G : GenStage D hr Dm bw j₀)
         (D.κ D.term * D.eps (G.level + 1) ^ ((G.fam.identity v u γ).maxOrder - 2) *
           D.eps G.level ^ ((d : ℝ) - ((G.fam.identity v u γ).maxOrder : ℝ)) * B)
   phase : ∀ (c : WeakStageProductionContext D bw j₀ G.level minBase cap) v u γ d word
-    (δ : Vec (2 + 4 * c.chain.1.children.length)), δ ∈ independentFreshPhaseTranslations
-      c.chain.1.children.length →
+    (δ : Vec (2 + 4 * c.chain.val.children.length)), δ ∈ independentFreshPhaseTranslations
+      c.chain.val.children.length →
     IndependentSourceTranslationInvariant δ (field c v u γ d word)
   native_copy : ∀ (c : WeakStageProductionContext D bw j₀ G.level minBase cap) v u γ d word,
     2 ≤ d → d ≤ (G.fam.identity v u γ).maxOrder →
-    ∀ Y : Vec (2 + 4 * c.chain.1.children.length),
-    ∀ hY : Y ∈ actualIndependentCoarseProductionCarrier D c.chain.1 bw (D.eps (G.level - 1))
-      j₀ G.level c.slot.1, ∀ t z,
+    ∀ Y : Vec (2 + 4 * c.chain.val.children.length),
+    ∀ hY : Y ∈ actualIndependentCoarseProductionCarrier D c.chain.val bw (D.eps (G.level - 1))
+      j₀ G.level c.slot.val, ∀ t z,
     field c v u γ d word t z Y =
       G.fam.dimFlux (D.kap G.level) (D.eps G.level) (D.eps (G.level - 1)) c.slot
         (c.atParameter Y hY) v u γ d word t
-        (D.eps (G.level - 1) • independentIntrinsicSlowProjection (4 * c.chain.1.children.length)
+        (D.eps (G.level - 1) • independentIntrinsicSlowProjection (4 * c.chain.val.children.length)
           Y) z
   geometry : ∀ c c' : WeakStageProductionContext D bw j₀ G.level minBase cap,
-    c.slot = c'.slot → c.chain.1.children.length = c'.chain.1.children.length →
+    c.slot = c'.slot → c.chain.val.children.length = c'.chain.val.children.length →
     ∀ v u γ d word, 2 ≤ d → d ≤ (G.fam.identity v u γ).maxOrder →
-    ∀ (P : Vec (4 * c.chain.1.children.length)) (Q : Vec (4 * c'.chain.1.children.length)),
+    ∀ (P : Vec (4 * c.chain.val.children.length)) (Q : Vec (4 * c'.chain.val.children.length)),
     (∀ j, ‖independentFreshChildProjection j false P‖ ≤ 3 / 16) →
     (∀ j, ‖independentFreshChildProjection j false Q‖ ≤ 3 / 16) →
-    (actualIndependentCoarseParameterChain D c.chain.1 P).geom D =
-      (actualIndependentCoarseParameterChain D c'.chain.1 Q).geom D →
+    (actualIndependentCoarseParameterChain D c.chain.val P).geom D =
+      (actualIndependentCoarseParameterChain D c'.chain.val Q).geom D →
     ∀ X : Vec 2, ‖X‖ < 1 / 8 → ∀ t z,
-    field c v u γ d word t z (independentIntrinsicParameterPacking (4 * c.chain.1.children.length)
+    field c v u γ d word t z (independentIntrinsicParameterPacking (4 * c.chain.val.children.length)
       X P) =
       field c' v u γ d word t z (independentIntrinsicParameterPacking (4 *
-        c'.chain.1.children.length) X Q)
+        c'.chain.val.children.length) X Q)
 
 theorem independentWeakStageFluxProduction_root (G : GenStage D hr Dm bw j₀)
     (top r : ℕ) (hroot : IsWeakRoot top r G) (minBase cap H : ℕ) (B : ℝ) :
@@ -370,26 +371,26 @@ variable {D : OCData} {bw : ℝ} {j₀ level minBase cap : ℕ}
 /-- Recenter a production context whose chain has no children. -/
 def WeakStageProductionContext.recenterEmpty
     (c : WeakStageProductionContext D bw j₀ level minBase cap)
-    (hc : c.chain.1.children = []) (h : Vec 2) :
+    (hc : c.chain.val.children = []) (h : Vec 2) :
     WeakStageProductionContext D bw j₀ level minBase cap where
   slot := c.slot
-  chain := ⟨c.chain.1.recenter D h,
-    weak_admissible_recenter_empty D bw j₀ level c.slot.1 c.chain.1 hc c.chain.2 h⟩
+  chain := ⟨c.chain.val.recenter D h,
+    weak_admissible_recenter_empty D bw j₀ level c.slot.val c.chain.val hc c.chain.property h⟩
   base_bound := by
-    change minBase ≤ (c.chain.1.recenter D h).baseLevel
-    rw [Providers.GenSem.recenter_nil D c.chain.1 hc]
+    change minBase ≤ (c.chain.val.recenter D h).baseLevel
+    rw [Providers.GenSem.recenter_nil D c.chain.val hc]
     exact c.base_bound
   depth_bound := by
-    change (c.chain.1.recenter D h).children.length ≤ cap
-    rw [Providers.GenSem.recenter_nil D c.chain.1 hc]
+    change (c.chain.val.recenter D h).children.length ≤ cap
+    rw [Providers.GenSem.recenter_nil D c.chain.val hc]
     exact c.depth_bound
 
 theorem WeakStageProductionContext.recenterEmpty_children
     (c : WeakStageProductionContext D bw j₀ level minBase cap)
-    (hc : c.chain.1.children = []) (h : Vec 2) :
-    (c.recenterEmpty hc h).chain.1.children = [] := by
-  change (c.chain.1.recenter D h).children = []
-  rw [Providers.GenSem.recenter_nil D c.chain.1 hc]
+    (hc : c.chain.val.children = []) (h : Vec 2) :
+    (c.recenterEmpty hc h).chain.val.children = [] := by
+  change (c.chain.val.recenter D h).children = []
+  rw [Providers.GenSem.recenter_nil D c.chain.val hc]
   exact hc
 
 theorem actualIndependentCoarseProductionCarrier_empty_native
@@ -569,16 +570,17 @@ namespace AVRegularity.EntryWeakProofs
 def WeakStageProductionContext.zeroChild {D : OCData} (hΛ : 1 ≤ D.Λ)
     {bw : ℝ} (hbw : 0 < bw) {j₀ level minBase cap : ℕ}
     (c : WeakStageProductionContext D bw j₀ level minBase cap)
-    (slot : OddSlot) (hs : IsScheduledIn D level slot.val c.slot.1) :
+    (slot : OddSlot) (hs : IsScheduledIn D level slot.val c.slot.val) :
     WeakStageProductionContext D bw j₀ (level + 1) minBase (cap + 1) where
   slot := slot
-  chain := ⟨weakZeroChildAnchor c.chain.1 slot.val,
-    weakZeroChildAnchor_admissible D hΛ bw hbw j₀ level c.slot.1 slot.val c.chain.1 c.chain.2
+  chain := ⟨weakZeroChildAnchor c.chain.val slot.val,
+    weakZeroChildAnchor_admissible D hΛ bw hbw j₀ level c.slot.val slot.val c.chain.val
+      c.chain.property
       slot.property
       hs⟩
   base_bound := c.base_bound
   depth_bound := by
-    change (c.chain.1.children ++ [(⟨0, 0⟩ : ChainChild)]).length ≤ cap + 1
+    change (c.chain.val.children ++ [(⟨0, 0⟩ : ChainChild)]).length ≤ cap + 1
     rw [List.length_append, List.length_singleton]
     exact Nat.add_le_add_right c.depth_bound 1
 
@@ -778,7 +780,7 @@ def WeakStageProductionContext.relevel {D : OCData} {bw : ℝ}
     (c : WeakStageProductionContext D bw j₀ level minBase cap) (he : level = next) :
     WeakStageProductionContext D bw j₀ next minBase cap where
   slot := c.slot
-  chain := ⟨c.chain.1, he ▸ c.chain.2⟩
+  chain := ⟨c.chain.val, he ▸ c.chain.property⟩
   base_bound := c.base_bound
   depth_bound := c.depth_bound
 
@@ -806,29 +808,31 @@ structure IndependentWeakMeanArrayProduction
       DerivativeWord2 (d - 1) → ℝ → Vec 2) where
   /-- The mean coefficient field selected by the stage context, degree, and derivative word. -/
   field : ∀ c : WeakStageProductionContext D bw j₀ level minBase cap,
-    ∀ d, DerivativeWord2 (d - 1) → ℝ → Vec 2 → Vec (2 + 4 * c.chain.1.children.length) → Vec 2
+    ∀ d, DerivativeWord2 (d - 1) → ℝ → Vec 2 → Vec (2 + 4 * c.chain.val.children.length) → Vec 2
   /-- The joint cell and independent-parameter derivative reserve of each mean coefficient. -/
   reserve : ∀ c d word, IndependentParameterSourceReserve H (field c d word)
   budget : ∀ c d word k, k ≤ H → (reserve c d word).budget k ≤
     θ * (D.κ D.term * D.eps level ^ (n - 2) * D.eps (level - 1) ^ ((d : ℝ) - (n : ℝ)) * B)
   phase : ∀ (c : WeakStageProductionContext D bw j₀ level minBase cap) d word
-    (δ : Vec (2 + 4 * c.chain.1.children.length)), δ ∈ independentFreshPhaseTranslations
-      c.chain.1.children.length →
+    (δ : Vec (2 + 4 * c.chain.val.children.length)), δ ∈ independentFreshPhaseTranslations
+      c.chain.val.children.length →
     IndependentSourceTranslationInvariant δ (field c d word)
-  geometry : ∀ c c', c.slot = c'.slot → c.chain.1.children.length = c'.chain.1.children.length →
-    ∀ d word (P : Vec (4 * c.chain.1.children.length)) (Q : Vec (4 * c'.chain.1.children.length)),
+  geometry : ∀ c c', c.slot = c'.slot → c.chain.val.children.length = c'.chain.val.children.length →
+    ∀ d word (P : Vec (4 * c.chain.val.children.length))
+      (Q : Vec (4 * c'.chain.val.children.length)),
     (∀ j, ‖independentFreshChildProjection j false P‖ ≤ 3 / 16) →
     (∀ j, ‖independentFreshChildProjection j false Q‖ ≤ 3 / 16) →
-    (actualIndependentCoarseParameterChain D c.chain.1 P).geom D =
-      (actualIndependentCoarseParameterChain D c'.chain.1 Q).geom D →
+    (actualIndependentCoarseParameterChain D c.chain.val P).geom D =
+      (actualIndependentCoarseParameterChain D c'.chain.val Q).geom D →
     ∀ X : Vec 2, ‖X‖ < 1 / 8 → ∀ t z,
-    field c d word t z (independentIntrinsicParameterPacking (4 * c.chain.1.children.length) X P) =
-      field c' d word t z (independentIntrinsicParameterPacking (4 * c'.chain.1.children.length) X
+    field c d word t z
+      (independentIntrinsicParameterPacking (4 * c.chain.val.children.length) X P) =
+      field c' d word t z (independentIntrinsicParameterPacking (4 * c'.chain.val.children.length) X
         Q)
   native_copy : ∀ c d word, 2 ≤ d → d ≤ n → ∀ t,
-    (D.cellScaleSq level)⁻¹ * t ∈ weakStageMeanClockWindow D level c.slot.1 → ∀ z,
-    field c d word t z (independentIntrinsicParameterPacking (4 * c.chain.1.children.length) 0
-      (independentFreshCoarseChainPacking D c.chain.1)) = native c.slot c.chain d word t
+    (D.cellScaleSq level)⁻¹ * t ∈ weakStageMeanClockWindow D level c.slot.val → ∀ z,
+    field c d word t z (independentIntrinsicParameterPacking (4 * c.chain.val.children.length) 0
+      (independentFreshCoarseChainPacking D c.chain.val)) = native c.slot c.chain d word t
 
 end AVRegularity.EntryWeakProofs
 end

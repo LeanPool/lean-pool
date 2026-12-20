@@ -238,7 +238,7 @@ def WeakFrontierFluxStatement (plan : WeakPassagePlan)
     ∀ (i : ℕ) (_hi : c.M < i) (_hit : i ≤ c.M + A.Jw) (h : WeakComparisonInput r i)
       (v₀ : CompIn (c.stage i).comps)
       (Fc : ∀ v : CompIn (c.stage i).comps, ℝ →
-        TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root))),
+        TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root))),
     -- the truncation clause exported by `WeakCoarseHighEnergyAt`
     (∀ v : CompIn (c.stage (i - 1)).comps, ∀ t ∈ Set.Icc (r.tq i) (r.a + A.T₀),
       truncateTorusHk (weakReductionReserve_kw_le R m v.1) (Uhi (i - 1) v t) =
@@ -246,7 +246,7 @@ def WeakFrontierFluxStatement (plan : WeakPassagePlan)
     CdFcRealizes c r Dc m k (fun w => hk.trans (weakReductionReserve_kw R m w)) i Uhi
       (cdAD c Dc i v₀) Fc →
     AVRegularity.Construction.Residual.Presentation.FluxMassLe (ι := CompIn (c.stage i).comps) (h
-      := fun v => ScalarH v.1.root)
+      := fun v => ScalarH v.val.root)
       (K := fun _ => k) (c.D.κ c.M) (plan.radius R * c.D.eps (i - 1))
       (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
       (Set.Icc (r.tq i) (r.a + A.T₀)) Fc
@@ -274,7 +274,7 @@ def WeakFrontierFluxFinalStatement (plan : WeakPassagePlan)
     ∀ (i : ℕ) (_hi : c.M < i) (_hit : i ≤ c.M + A.Jw) (h : WeakComparisonInput r i)
       (v₀ : CompIn (c.stage i).comps)
       (Fc : ∀ v : CompIn (c.stage i).comps, ℝ →
-        TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root))),
+        TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root))),
     -- the truncation clause exported by `WeakCoarseHighEnergyAt`
     (∀ v : CompIn (c.stage (i - 1)).comps, ∀ t ∈ Set.Icc (r.tq i) (r.a + A.T₀),
       truncateTorusHk (weakReductionReserve_kw_le R m v.1) (Uhi (i - 1) v t) =
@@ -282,7 +282,7 @@ def WeakFrontierFluxFinalStatement (plan : WeakPassagePlan)
     CdFcRealizes c r Dc m k (fun w => hk.trans (weakReductionReserve_kw R m w)) i Uhi
       (cdAD c Dc i v₀) Fc →
     AVRegularity.Construction.Residual.Presentation.FluxMassLe (ι := CompIn (c.stage i).comps) (h
-      := fun v => ScalarH v.1.root)
+      := fun v => ScalarH v.val.root)
       (K := fun _ => k) (c.D.κ c.M) (c.D.eps (i - 1))
       (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
       (Set.Icc (r.tq i) (r.a + A.T₀)) Fc
@@ -386,7 +386,7 @@ def FrontierFluxEnergyStep (plan : WeakPassagePlan)
     (Uhi : ∀ j, WeakStageFamily (weakPassageRawSetting c) m j)
     (i : ℕ) (h : WeakComparisonInput r i) (v₀ : CompIn (c.stage i).comps)
     (Fc : ∀ v : CompIn (c.stage i).comps, ℝ →
-      TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root))),
+      TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root))),
     FrontierLetterReg c r Dc k i v₀ (plan.radius R * c.D.eps (i - 1)) →
     (∀ v : CompIn (c.stage i).comps, ∀ t ∈ Set.Icc (r.tq i) (r.a + A.T₀),
       ∀ j ≤ Dc, ∀ w : DerivativeWord2 j,
@@ -398,7 +398,7 @@ def FrontierFluxEnergyStep (plan : WeakPassagePlan)
       (cdAD c Dc i v₀) Fc →
     (∀ v, MemLp (Fc v) 2 (volume.restrict (Set.Icc (r.tq i) (r.a + A.T₀)))) ∧
     IntegrableOn (fun s => massNormSq (E := fun v : CompIn (c.stage i).comps => PiLp 2 (fun _ : Fin
-      2 => ScalarH v.1.root))
+      2 => ScalarH v.val.root))
           (K := fun _ => k) (plan.radius R * c.D.eps (i - 1))
           (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
           (fun v => (Fc v s).val)) (Set.Icc (r.tq i) (r.a + A.T₀)) ∧
@@ -530,24 +530,24 @@ open AVRegularity.Construction.Residual.Presentation in
 theorem frontierFlux_radius_change {B : WeakCoefficientBase} {A : WeakCoefficientPhysical B}
     {R : WeakPassageRequest A} (c : WeakPassageInstance plan R) (r : WeakPassageRun c) (i k : ℕ)
     (Fc : ∀ v : CompIn (c.stage i).comps, ℝ →
-      TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root))) (Y : ℝ)
+      TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root))) (Y : ℝ)
     (hint : IntegrableOn (fun s => massNormSq
-      (E := fun v : CompIn (c.stage i).comps => PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root))
+      (E := fun v : CompIn (c.stage i).comps => PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root))
       (K := fun _ => k) (plan.radius R * c.D.eps (i - 1))
       (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
       (fun v => (Fc v s).val)) (Set.Icc (r.tq i) (r.a + A.T₀)))
-    (hbase : FluxMassLe (ι := CompIn (c.stage i).comps) (h := fun v => ScalarH v.1.root)
+    (hbase : FluxMassLe (ι := CompIn (c.stage i).comps) (h := fun v => ScalarH v.val.root)
       (K := fun _ => k) (c.D.κ c.M) (plan.radius R * c.D.eps (i - 1))
       (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
       (Set.Icc (r.tq i) (r.a + A.T₀)) Fc Y) :
-    FluxMassLe (ι := CompIn (c.stage i).comps) (h := fun v => ScalarH v.1.root)
+    FluxMassLe (ι := CompIn (c.stage i).comps) (h := fun v => ScalarH v.val.root)
       (K := fun _ => k) (c.D.κ c.M) (c.D.eps (i - 1))
       (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
       (Set.Icc (r.tq i) (r.a + A.T₀)) Fc (radiusChangeFactor (plan.radius R)⁻¹ k * Y) := by
   have hκ : 0 < c.D.κ c.M := (weakPassageRawSetting c).kappa_pos
   have hs : 0 < (plan.radius R)⁻¹ := inv_pos.2 (plan.radius_pos R)
   have hmain := fluxMassLe_scale (ι := CompIn (c.stage i).comps)
-    (h := fun v => ScalarH v.1.root) (K := fun _ => k) (plan.radius R)⁻¹ hκ hs.le
+    (h := fun v => ScalarH v.val.root) (K := fun _ => k) (plan.radius R)⁻¹ hκ hs.le
     (fun v => (weakPassageRawSetting c).mass_pos v.1) k (fun _ => le_rfl) hint hbase
   have hrad : (plan.radius R)⁻¹ * (plan.radius R * c.D.eps (i - 1)) = c.D.eps (i - 1) := by
     have := (plan.radius_pos R).ne'

@@ -365,9 +365,9 @@ theorem context_path_edge_local_data {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : �
     (G : GenStage D hr Dm b j₀) {kI : InvConsts} (hgen : G.IsContextCertified kI)
     {h : ℕ} (π : StagePath G h) (k : ℤ) (hk : Odd k) (ρ : ℝ)
     (A : RealChain) (hA : IsAdmissibleChain D b j₀ G.level k A)
-    (v u : Fin (h + 1)) (d : Finset.Icc 2 Dm) (γ : Constituent d.1 ℝ ℝ)
+    (v u : Fin (h + 1)) (d : Finset.Icc 2 Dm) (γ : Constituent d.val ℝ ℝ)
     (hγ : γ ∈ (familyLiftData D G.level k A ρ (pathEdges G π ⟨k, hk⟩ ⟨A, hA⟩)).edge v u d)
-    (β : DerivativeWord2 (d.1 - 1)) (c : Fin 2) :
+    (β : DerivativeWord2 (d.val - 1)) (c : Fin 2) :
     let Ω := ladderOmega D b j₀ G.level k A ρ
     let T := Icc (D.slotStart G.level k / D.cellScaleSq G.level)
       ((((k : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level)
@@ -386,7 +386,7 @@ theorem context_path_edge_local_data {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : �
   · simp only [List.mem_singleton] at hγ₀
     subst hγ₀
     obtain ⟨θ, _, _, hθ⟩ := hgen _ _ (π.step ⟨u, hvu.2⟩).2.2
-    obtain ⟨f, F, hF, _⟩ := hθ d.1 β c
+    obtain ⟨f, F, hF, _⟩ := hθ d.val β c
     have hval := fun p => (hF p).2.2
     let T := Icc (D.slotStart G.level k / D.cellScaleSq G.level)
       ((((k : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level)
@@ -397,7 +397,7 @@ theorem context_path_edge_local_data {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : �
     obtain ⟨hr, hm, hj⟩ := holomorphic_recenter_data hΛ hb (hF ⟨k, hk⟩).2.1 A ρ T
       (fun t => D.cellScaleSq G.level * t) (continuous_const.mul continuous_id) hclock
     have he t (ht : t ∈ T) (X : Vec 2 × Vec 2) (hX : X.2 ∈ Ω) :
-        G.fam.flux ⟨k, hk⟩ ⟨A, hA⟩ _ _ (π.step ⟨u, hvu.2⟩).2.2 d.1 β
+        G.fam.flux ⟨k, hk⟩ ⟨A, hA⟩ _ _ (π.step ⟨u, hvu.2⟩).2.2 d.val β
             (D.cellScaleSq G.level * t) ((ρ / D.eps (G.level - 1)) • X.2) X.1 c =
           f ⟨k, hk⟩ (D.cellScaleSq G.level * t) (A.recenter D (ρ • X.2)) X.1 := by
       rw [hval ⟨k, hk⟩ ⟨A, hA⟩ _ (hclock ht), smul_smul, mul_div_cancel₀ _ hε]
@@ -407,12 +407,12 @@ theorem context_path_edge_local_data {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : �
     · intro Y hY
       convert hm Y hY using 1
       funext Z
-      exact he Z.1 Z.1.2 (Z.2, Y) hY
+      exact he Z.1 Z.1.property (Z.2, Y) hY
     · intro K hK hKO n
       obtain ⟨B, hB, hbound⟩ := hj K hK hKO n
       refine ⟨B, hB, fun t ht X hX => ?_⟩
       have heq : (fun Z : Vec 2 × Vec 2 =>
-          G.fam.flux ⟨k, hk⟩ ⟨A, hA⟩ _ _ (π.step ⟨u, hvu.2⟩).2.2 d.1 β
+          G.fam.flux ⟨k, hk⟩ ⟨A, hA⟩ _ _ (π.step ⟨u, hvu.2⟩).2.2 d.val β
             (D.cellScaleSq G.level * t) ((ρ / D.eps (G.level - 1)) • Z.2) Z.1 c) =ᶠ[𝓝 X]
           (fun Z => f ⟨k, hk⟩ (D.cellScaleSq G.level * t) (A.recenter D (ρ • Z.2)) Z.1) := by
         filter_upwards [((isOpen_ladderOmega D b j₀ G.level k A ρ).preimage
@@ -613,7 +613,7 @@ theorem context_flux_phase_lattice {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ
     (p : OddSlot) (A B : StageCtx D b j₀ G.level p)
     (hphase : WeakChainPhaseLatticeEquivalent A.val B.val)
     (v u : CompIn G.comps) (γ : G.fam.Γ v u) (d : ℕ) (I : DerivativeWord2 (d - 1))
-    (t : ℝ) (ht : t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1) (X z : Vec 2) :
+    (t : ℝ) (ht : t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val) (X z : Vec 2) :
     G.fam.flux p A v u γ d I t X z = G.fam.flux p B v u γ d I t X z := by
   funext c
   obtain ⟨θ, _, _, hθ⟩ := hgen v u γ
@@ -621,14 +621,14 @@ theorem context_flux_phase_lattice {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ
   have hval := fun p => (hF p).2.2
   rw [hval p A t ht, hval p B t ht]
   have hr := hphase.recenter D hΛ B.property.2.2.2.2.1 (D.eps (G.level - 1) • X)
-  by_cases hA : IsAdmissibleChain D b j₀ G.level p.1
+  by_cases hA : IsAdmissibleChain D b j₀ G.level p.val
       (A.val.recenter D (D.eps (G.level - 1) • X))
-  · have hB := hr.admissible D b j₀ G.level p.1 hA
+  · have hB := hr.admissible D b j₀ G.level p.val hA
     rw [ite_eq_left hA, ite_eq_left hB]
     exact holExtension_phase_lattice hΛ hb (hF p).2.1 _ _ hA hr t ht z
-  · have hB : ¬ IsAdmissibleChain D b j₀ G.level p.1
+  · have hB : ¬ IsAdmissibleChain D b j₀ G.level p.val
         (B.val.recenter D (D.eps (G.level - 1) • X)) :=
-      fun hB => hA (hr.symm.admissible D b j₀ G.level p.1 hB)
+      fun hB => hA (hr.symm.admissible D b j₀ G.level p.val hB)
     rw [ite_eq_right hA, ite_eq_right hB]
 
 /-- The lifted path edges agree on every slow offset throughout their original window. -/
@@ -653,7 +653,7 @@ theorem context_lifted_edges_phase_lattice {D : OCData} {Dm : ℕ} {b : ℝ} {j�
   · refine List.Forall₂.cons ⟨rfl, ?_⟩ .nil
     intro I X _ z
     exact context_flux_phase_lattice hΛ hb G hgen ⟨k, hk⟩ ⟨A, hA⟩ ⟨B, hB⟩
-      hphase _ _ (π.step ⟨u, hvu.2⟩).2.2 d.1 I _ ht' _ z
+      hphase _ _ (π.step ⟨u, hvu.2⟩).2.2 d.val I _ ht' _ z
   · exact .nil
   · exact .nil
 
@@ -1006,7 +1006,7 @@ open scoped Classical in
     | letterDiag => exact Nat.zero_le _
     | copyQuad w h π | letterMean w n h π | letterCov w n h a a' π => exact hH h π
   let enc : sourceEdge G Mn v u → SourceCode G Mn.A Mn.J H :=
-    fun s => encodeSource Mn.A Mn.J H s.1 s.2.1 (hb s.1)
+    fun s => encodeSource Mn.A Mn.J H s.val s.property.1 (hb s.val)
   have hen : Function.Injective enc := by
     intro s t he
     apply Subtype.ext
@@ -1021,12 +1021,12 @@ open scoped Classical in
 def sourceIdentity (hi : Input P Mn G)
     (v u : CompIn (succExtComps G.level Mn.A Mn.J G.comps)) (s : sourceEdge G Mn v u) :
     CoefficientIdentity Dm (hr u.val.root) (hr v.val.root) where
-  map := rootPathMap hr u.val.root s.1.maps v.val.root
-  record := sourceRecord hi s.1
-  maxOrder := ((s.1.prov G.level).tags P).order
-  two_le := (source_order_bounds hi s.1 s.2.1).1
-  le_D := (source_order_bounds hi s.1 s.2.1).2.1
-  le_birth := (source_order_bounds hi s.1 s.2.1).2.2
+  map := rootPathMap hr u.val.root s.val.maps v.val.root
+  record := sourceRecord hi s.val
+  maxOrder := ((s.val.prov G.level).tags P).order
+  two_le := (source_order_bounds hi s.val s.property.1).1
+  le_D := (source_order_bounds hi s.val s.property.1).2.1
+  le_birth := (source_order_bounds hi s.val s.property.1).2.2
 
 open scoped Classical in
 /-- Assemble the natural next family after the coefficient realization has been supplied. -/
@@ -1041,13 +1041,13 @@ def stageOfFields (hi : Input P Mn G)
     { Γ := sourceEdge G Mn
       fintypeΓ := sourceEdgeFintype hi
       identity := sourceIdentity hi
-      piece := fun p => weakNaturalPiece D Mn.M (G.level - 1) p.1
+      piece := fun p => weakNaturalPiece D Mn.M (G.level - 1) p.val
       flux := fun p c v u s d I t X z => if 2 ≤ d then
-        sourceTransferredFlux G P Mn Cc Cc0 p c s.1 d I t X z else 0
+        sourceTransferredFlux G P Mn Cc Cc0 p c s.val d I t X z else 0
       flux_periodic := by
         intro p c v u s d I t X
         by_cases hd : 2 ≤ d
-        · simpa only [ite_eq_left hd] using hc.2.2.1 p c s.1 s.2.1 d I t X
+        · simpa only [ite_eq_left hd] using hc.2.2.1 p c s.val s.property.1 d I t X
         · intro n z
           simp only [ite_eq_right hd]
       flux_zero := by
@@ -1055,22 +1055,22 @@ def stageOfFields (hi : Input P Mn G)
         funext t X z
         by_cases htwo : 2 ≤ d
         · rw [ite_eq_left htwo]
-          apply hc.2.2.2 p c s.1 s.2.1 d I t X z
-          change ¬ (2 ≤ d ∧ d ≤ ((s.1.prov G.level).tags P).order) at hd
+          apply hc.2.2.2 p c s.val s.property.1 d I t X z
+          change ¬ (2 ≤ d ∧ d ≤ ((s.val.prov G.level).tags P).order) at hd
           omega
         · rw [ite_eq_right htwo]
-      weight := fun p => ocCutoff D.α D.q D.Λ (G.level - 1) p.1
+      weight := fun p => ocCutoff D.α D.q D.Λ (G.level - 1) p.val
       weight_nonneg := fun _ _ => Real.smoothTransition.nonneg _
       weight_zero := fun p t ht => ocCutoff_zero_off_output D.α D.q D.Λ _
-        (Construction.Stream.ocTau_pos hi.base) p.1 t ht
+        (Construction.Stream.ocTau_pos hi.base) p.val t ht
       locally_finite := weak_output_locally_finite D.α D.q D.Λ _ (Construction.Stream.ocTau_pos
         hi.base)
       weight_sum := fun t _ => ocCutoff_finsum_one D.α D.q D.Λ _ (Construction.Stream.ocTau_pos
         hi.base) t }
-  prov := fun _ _ s => s.1.prov G.level
-  actual := fun p => ⟨nativeChain (G.level - 1) p.1,
-    nativeChain_isCarrier D b j₀ _ p.1 2 (by have := hi.level; omega)
-      (by have := hi.level; omega) p.2 0⟩
+  prov := fun _ _ s => s.val.prov G.level
+  actual := fun p => ⟨nativeChain (G.level - 1) p.val,
+    nativeChain_isCarrier D b j₀ _ p.val 2 (by have := hi.level; omega)
+      (by have := hi.level; omega) p.property 0⟩
   exports := G.exports
 
 open scoped Classical in
@@ -1084,26 +1084,27 @@ theorem stageOfFields_isActualSuccessor (hi : Input P Mn G)
   have hm : 1 ≤ G.level := by have := hi.level; omega
   refine ⟨hm, rfl, rfl, ?_, ?_, (fun _ _ _ => Iff.rfl), (fun _ _ => Equiv.refl _),
     Cc, Cc0, hc.1, hc.2.1, ?_⟩
-  · refine ⟨fun p => weakNaturalPiece_isNatural D Mn.M _ p.1, (fun _ _ => rfl),
+  · refine ⟨fun p => weakNaturalPiece_isNatural D Mn.M _ p.val, (fun _ _ => rfl),
       (fun _ => rfl), ?_⟩
     intro v u s s' hprov
     apply Subtype.ext
-    exact Uniqueness.succSource_eq_of_prov hm hi.natural.2.2.2 hi.old_births s.1 s'.1
-      s.2.1 s'.2.1 hprov (s.2.2.1.trans s'.2.2.1.symm) (s.2.2.2.trans s'.2.2.2.symm)
+    exact Uniqueness.succSource_eq_of_prov hm hi.natural.2.2.2 hi.old_births s.val s'.val
+      s.property.1 s'.property.1 hprov (s.property.2.1.trans s'.property.2.1.symm)
+      (s.property.2.2.trans s'.property.2.2.symm)
   · intro v u s
     exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl⟩, rfl⟩
   · intro v u s
     refine ⟨rfl, rfl, ?_, ?_⟩
     · intro hnd p c d I t X z hd
-      change (if 2 ≤ d then sourceTransferredFlux G P Mn Cc Cc0 p c s.1 d I t X z else 0) = _
+      change (if 2 ≤ d then sourceTransferredFlux G P Mn Cc Cc0 p c s.val d I t X z else 0) = _
       rw [ite_eq_left hd]
-      have hnd' : ¬ s.1.IsDiag := hnd
+      have hnd' : ¬ s.val.IsDiag := hnd
       simp only [sourceTransferredFlux, ite_eq_right hnd']
       rfl
     · intro hdg p c d I t X z hd
-      change (if 2 ≤ d then sourceTransferredFlux G P Mn Cc Cc0 p c s.1 d I t X z else 0) = _
+      change (if 2 ≤ d then sourceTransferredFlux G P Mn Cc Cc0 p c s.val d I t X z else 0) = _
       rw [ite_eq_left hd]
-      have hdg' : s.1.IsDiag := hdg
+      have hdg' : s.val.IsDiag := hdg
       simp only [sourceTransferredFlux, ite_eq_left hdg']
       rfl
 

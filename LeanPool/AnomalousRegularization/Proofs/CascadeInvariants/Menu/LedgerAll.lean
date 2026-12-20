@@ -500,8 +500,8 @@ theorem diag_ledger_case_menu (hM : MenuFacts kI G G' P Mn Cu cr nMax hMax npad)
   have hown := B.own
   have hCd := B.drift
   have hthr := B.threshold
-  have hresΔ : compReserve kI v'.1 + ((fsR Mn.N Mn.p (2 * Mn.N + 1) : ℕ) : ℝ) * B.Δ ≤ 2 :=
-    (add_le_add (compReserve_le_one kI v'.1) B.reserve_step).trans (by norm_num)
+  have hresΔ : compReserve kI v'.val + ((fsR Mn.N Mn.p (2 * Mn.N + 1) : ℕ) : ℝ) * B.Δ ≤ 2 :=
+    (add_le_add (compReserve_le_one kI v'.val) B.reserve_step).trans (by norm_num)
   have hN : 1 ≤ Mn.N := by have := hM.degree; omega
   have hsX : max (Mn.N + 1) (2 * Mn.p) + Dm + 2 ≤ Mn.sX :=
     hM.diagonal_reserveX
@@ -575,12 +575,12 @@ theorem diag_ledger_case_menu (hM : MenuFacts kI G G' P Mn Cu cr nMax hMax npad)
   have hNR : Mn.N + Dm + 2 ≤ min Mn.sX Mn.sZ := by omega
   have hLC : LeavesCertified D b j₀ X.leaf := by
     have hB := fun pc : OddSlot => bridgeCtx_of hΛ hF.hζ hF.hκb hF.hb hstart G.exports hρ.ne' hN
-      (min_le_left Mn.sX Mn.sZ) (min_le_right Mn.sX Mn.sZ) hNR hsc.hDst Cc0 hDL pc.1
+      (min_le_left Mn.sX Mn.sZ) (min_le_right Mn.sX Mn.sZ) hNR hsc.hDst Cc0 hDL pc.val
     exact leavesCertified_bleaf env hij hF.hexpU hm hCd hc hκm hκle hC.hΔ le_rfl hσl
       (by omega) (by omega) _ _ _ hB fun x => exists_leafRep hΛ hF.hζ hF.hκb hF.hb hstart
         G.exports hρ.ne' hN (min_le_left Mn.sX Mn.sZ) (min_le_right Mn.sX Mn.sZ) hNR hsc.hDst Cc0
-          hDL hκm x.1.1
-        x.2.1 x.2.2.1 (by have := Nat.lt_succ_iff.mp x.2.2.2.1.2; omega) (by omega) x.2.2.2.2
+          hDL hκm x.1.val
+        x.2.1 x.2.2.1 (by have := Nat.lt_succ_iff.mp x.2.2.2.1.isLt; omega) (by omega) x.2.2.2.2
   have ha0 : 0 ≤ B.a := by have := mul_pos Real.pi_pos hF.hb; linarith [hC.ha3]
   refine ⟨fun d _ _ => B.Wr * (|lamd d| * ((F * Real.toNNReal ρ ^ (d - 1) : ℝ≥0) : ℝ)),
     fun d _ _ => mul_nonneg hC.hWr0 (mul_nonneg (abs_nonneg _) (NNReal.coe_nonneg _)),
@@ -628,10 +628,10 @@ theorem diag_ledger_case_menu (hM : MenuFacts kI G G' P Mn Cu cr nMax hMax npad)
           .mul (.time _) hd', fun ctx t ht X z => ?_⟩
         rw [hflux q ctx d I t X z hd]
         split_ifs with hadm
-        · have hPz : slotCtx D b j₀ i q.1 t (ctx.1.recenter D (D.eps (i - 1) • X)) z :=
+        · have hPz : slotCtx D b j₀ i q.val t (ctx.val.recenter D (D.eps (i - 1) • X)) z :=
             And.intro hadm ht
           have h1 := hv t _ z hPz
-          have h2 := hφ q ⟨(t, ctx.1.recenter D (D.eps (i - 1) • X), z), hPz⟩
+          have h2 := hφ q ⟨(t, ctx.val.recenter D (D.eps (i - 1) • X), z), hPz⟩
           simp only [Pi.smul_apply, smul_eq_mul, GenSort.mul, GenSort.ofTime, TimeLetter.eval]
           rw [h1, ← h2]
           simp only [hlamd, Nat.add_sub_cancel]
@@ -639,11 +639,11 @@ theorem diag_ledger_case_menu (hM : MenuFacts kI G G' P Mn Cu cr nMax hMax npad)
         · rfl
       · refine (ledgerSum_le D κc B.Δ B.a₀ X.leaf hC.ha₀
           (fun pc => Gen.mul (Gen.time (.const (lamd d))) (E pc)) ha0 (3 * Real.pi * b) kI.Lstar
-          (compReserve kI v'.1) (ENNReal.ofReal |lamd d| *
+          (compReserve kI v'.val) (ENNReal.ofReal |lamd d| *
             ((F * Real.toNNReal ρ ^ (d - 1) : ℝ≥0) : ℝ≥0∞)) fun pc t ht => ?_).trans ?_
         · rw [genNorm_mul_eq _ _ _ _ _ (hX.hshape _ (not_isMarkShape_mul _ _)),
             genNorm_const_eq _ _ _ _ _ _ (hX.hshape _ (not_isMarkShape_time _))]
-          exact mul_le_mul' le_rfl (hbound pc t ht (compReserve kI v'.1) 0 hres0 hresΔ
+          exact mul_le_mul' le_rfl (hbound pc t ht (compReserve kI v'.val) 0 hres0 hresΔ
             (by rw [zero_add]; exact hC.hLf))
         · calc wsum (3 * Real.pi * b) kI.Lstar (expProfile 1 B.a) * (ENNReal.ofReal |lamd d| *
                 ((F * Real.toNNReal ρ ^ (d - 1) : ℝ≥0) : ℝ≥0∞))
@@ -659,7 +659,7 @@ theorem diag_ledger_case_menu (hM : MenuFacts kI G G' P Mn Cu cr nMax hMax npad)
       · rw [G'.fam.flux_zero q ctx v' u' γ' d I (fun h => hd h.1)]
         split_ifs <;> simp [GenSort.ofTime, TimeLetter.eval]
       · refine (ledgerSum_le D κc B.Δ B.a₀ X.leaf hC.ha₀ (fun pc => Gen.time (.const 0)) ha0
-          (3 * Real.pi * b) kI.Lstar (compReserve kI v'.1) 0 fun pc t _ => ?_).trans ?_
+          (3 * Real.pi * b) kI.Lstar (compReserve kI v'.val) 0 fun pc t _ => ?_).trans ?_
         · rw [genNorm_const_eq _ _ _ _ _ _ (hX.hshape _ (not_isMarkShape_time _))]
           simp
         · rw [mul_zero]

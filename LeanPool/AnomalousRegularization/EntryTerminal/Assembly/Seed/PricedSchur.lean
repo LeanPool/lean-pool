@@ -103,13 +103,13 @@ def RetainedSchurAtM {X : TermConstruction} (A : TermArgs X) (Kout sXT sZT : ℕ
     (cr : ℝ) (kS : InvConsts) (CL Cχ : ℝ) (kW : InvConsts) (cP CP cH Cw : ℝ) (j₀ M : ℕ) : Prop :=
   SeedRetAt A sXT sZT nW cr CL Cχ kW cP CP cH Cw j₀ M fun D a lawT tp Gt' =>
     ∀ kk ≤ A.Khat Kout, SchurBound (1 / 8) (kernelSchurMatrix
-      (ι := CompIn (Gt'.retained M 1 A.RT).comps) (h := fun v => ScalarH v.1.root)
-      (Γ := (Gt'.retained M 1 A.RT).fam.Γ) (G := fun _ u _ => ScalarH u.1.root)
+      (ι := CompIn (Gt'.retained M 1 A.RT).comps) (h := fun v => ScalarH v.val.root)
+      (Γ := (Gt'.retained M 1 A.RT).fam.Γ) (G := fun _ u _ => ScalarH u.val.root)
       (D.κ (M - 1)) (D.termRho cr M) (fun v => (Gt'.retained M 1 A.RT).mass lawT v) kk A.Dt tp
       (a + A.T₀) kS.cker
       (fun v u γ => ((Gt'.retained M 1 A.RT).kernelOf (A.Pt D Cw cr M) (A.Kw_ D M nW)
         (A.Kn_ D M cr) v u γ).width)
-      (fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.1.root))
+      (fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.val.root))
       (fun v u γ d => (Gt'.retained M 1 A.RT).physCoeff v u γ d.1))
 
 /-- **`SeedRetainedAtM` from the certificate and the three statements.** -/
@@ -475,13 +475,13 @@ theorem retainedSchurAtM_of_price {X : TermConstruction} {A : TermArgs X} {Kout 
   have hC0 : 0 < C := lt_of_lt_of_le zero_lt_one hC
   intro kk hkk
   have h := AVRegularity.Construction.StageKernelPrice.kernel_schur_of_identity_prices
-    (ι := CompIn (Gt'.retained M 1 A.RT).comps) (h := fun v => ScalarH v.1.root)
-    (Γ := (Gt'.retained M 1 A.RT).fam.Γ) (G := fun _ u _ => ScalarH u.1.root)
+    (ι := CompIn (Gt'.retained M 1 A.RT).comps) (h := fun v => ScalarH v.val.root)
+    (Γ := (Gt'.retained M 1 A.RT).fam.Γ) (G := fun _ u _ => ScalarH u.val.root)
     (D.κ (M - 1)) (D.termRho cr M) (fun v => (Gt'.retained M 1 A.RT).mass lawT v) kk A.Dt tp
     (a + A.T₀) kS.cker
     (fun v u γ => ((Gt'.retained M 1 A.RT).kernelOf (A.Pt D Cw cr M) (A.Kw_ D M nW)
       (A.Kn_ D M cr) v u γ).width)
-    (fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.1.root))
+    (fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.val.root))
     (fun v u γ d => (Gt'.retained M 1 A.RT).physCoeff v u γ d.1)
     (fun v u γ => ‖((Gt'.retained M 1 A.RT).fam.identity v u γ).map‖ *
       ((Gt'.retained M 1 A.RT).fam.identity v u γ).record.size *

@@ -910,7 +910,7 @@ theorem request_native (F : Request hr D Dm bw j₀) (hD : 2 ≤ Dm) {Kbase : �
 
 /-- The route seminorm of a request. -/
 def ReqP (F : Request hr D Dm bw j₀) (w : CompIn F.G.comps → ℝ) :=
-  RouteP2 (h := fun i : CompIn F.G.comps => hr i.1.root) (rhoStar D F.c₀ F.G.level)
+  RouteP2 (h := fun i : CompIn F.G.comps => hr i.val.root) (rhoStar D F.c₀ F.G.level)
     (fun i => F.G.mass F.law i / w i ^ 2) (D.κ F.G.level) F.s F.tf F.bufferEnd
 
 /-- The weighted operators of a native tower. -/

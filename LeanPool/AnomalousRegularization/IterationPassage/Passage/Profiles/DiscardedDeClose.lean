@@ -45,9 +45,9 @@ namespace AVRegularity.IterationPassage.Passage
 theorem disc_profile_two {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ} (law : BirthLaw)
     (G Gr : GenStage D ScalarH Dm b j₀) (m p N depth : ℕ) (η₀ : ℝ) (φ₀ : Vec 2 → ℝ)
     (Sr : KernelSpec)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root))
-    (aU : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.1.root)
-    (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, ScalarH v.1.root) (t : ℝ) :
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root))
+    (aU : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.val.root)
+    (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, ScalarH v.val.root) (t : ℝ) :
     ((passageProfiles D law G Gr m p N depth η₀ φ₀ Sr CcT aU aY).map fun q => q.1 t).getD 2 0 =
       compField (G.mass law) (fieldReadout (S := G.comps) m (D.eps (m - 1)) η₀
         (fieldCov D m p (aY - fieldKernel φ₀ Sr aY) - (aY - fieldKernel φ₀ Sr aY)) t) := rfl
@@ -217,7 +217,7 @@ theorem passageDiscardedProfiles_of (α s q : ℝ) (hα₀ : 0 < α) (hα₁ : �
   have hS0 : 0 ≤ ∑ j ∈ Finset.range (K + 1), D.eps (m - 1) ^ ((j : ℝ) - s) *
       rhoEnh D kI.cr m ^ (-(j : ℝ) - 1) :=
     Finset.sum_nonneg fun j _ => by positivity
-  have hwn : ∀ {k : ℕ} (X : ∀ v : CompIn (G'.retained m H J).comps, TorusHk k (ScalarH v.1.root)),
+  have hwn : ∀ {k : ℕ} (X : ∀ v : CompIn (G'.retained m H J).comps, TorusHk k (ScalarH v.val.root)),
       0 ≤ weightedNorm (rhoEnh D kI.cr m) ((G'.retained m H J).mass law) (fun _ => 1) X :=
     fun X => by unfold weightedNorm; exact Real.sqrt_nonneg _
   have hLmax := hL.2.1
@@ -414,8 +414,8 @@ end Abstract
 Sobolev realization of order `K' + 2`. -/
 theorem discDe_seminorm_le (K' : ℕ) : ∃ Cs : ℝ, 0 ≤ Cs ∧
     ∀ {S : Finset Comp} (π : CompIn S → ℝ), (∀ v, 0 < π v) → ∀ ρ : ℝ, 0 < ρ → ρ ≤ 1 →
-    ∀ (M : ℕ), K' + 2 = M → ∀ (w : ∀ v : CompIn S, TorusHk M (ScalarH v.1.root))
-      (g : Vec 2 → ∀ v : CompIn S, ScalarH v.1.root),
+    ∀ (M : ℕ), K' + 2 = M → ∀ (w : ∀ v : CompIn S, TorusHk M (ScalarH v.val.root))
+      (g : Vec 2 → ∀ v : CompIn S, ScalarH v.val.root),
       (∀ v, IsClassicalRep (w v) (fun x => g x v) M) →
       profileSeminorm ρ K' 0 (compField π g) ≤
         ENNReal.ofReal (Cs * ρ⁻¹ * weightedNorm ρ π (fun _ => 1) w) := by
@@ -488,9 +488,9 @@ namespace AVRegularity.IterationPassage.Passage
 theorem passageProfiles_getD_one {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ} (law : BirthLaw)
     (G Gr : GenStage D ScalarH Dm b j₀) (m p N depth : ℕ) (η₀ : ℝ) (φ₀ : Vec 2 → ℝ)
     (Sr : KernelSpec)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root))
-    (aU : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.1.root)
-    (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, ScalarH v.1.root) (t : ℝ) :
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root))
+    (aU : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.val.root)
+    (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, ScalarH v.val.root) (t : ℝ) :
     ((passageProfiles D law G Gr m p N depth η₀ φ₀ Sr CcT aU aY).map fun q => q.1 t).getD 1 0 =
       compField (G.mass law) (fun y => passageLift D m N depth CcT
         (fieldCov D m p (fieldReadout m (D.eps (m - 1)) η₀ (fieldKernel φ₀ Sr aY))) t y -
@@ -670,9 +670,9 @@ family. -/
 theorem passageProfiles_getD_three {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ} (law : BirthLaw)
     (G Gr : GenStage D ScalarH Dm b j₀) (m p N depth : ℕ) (η₀ : ℝ) (φ₀ : Vec 2 → ℝ)
     (Sr : KernelSpec)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root))
-    (aU : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.1.root)
-    (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, ScalarH v.1.root) (t : ℝ) :
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root))
+    (aU : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.val.root)
+    (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, ScalarH v.val.root) (t : ℝ) :
     ((passageProfiles D law G Gr m p N depth η₀ φ₀ Sr CcT aU aY).map fun q => q.1 t).getD 3 0 =
       compField (G.mass law) (fun y => passageLift D m N depth CcT
         (fieldCov D m p (fieldReadout m (D.eps (m - 1)) η₀ (aY - fieldKernel φ₀ Sr aY))) t y -

@@ -62,7 +62,7 @@ theorem measurable_fderiv_moving {g : ℝ → CVec → CVec} {T : Set ℝ} {c : 
   refine measurable_of_tendsto_metrizable' atTop hf ?_
   rw [tendsto_pi_nhds]
   intro t
-  have hl := (hd t (hS t.2)).hasFDerivAt.lim w (c := cn) (l := atTop) (by
+  have hl := (hd t (hS t.property)).hasFDerivAt.lim w (c := cn) (l := atTop) (by
     simp_rw [hnc]
     exact tendsto_natCast_atTop_atTop.comp
       (tendsto_atTop_atTop.2 fun b => ⟨b, fun a ha => by omega⟩))
@@ -621,7 +621,7 @@ theorem FamInv.dSlow (env : ChainEnv D b CH Υ j₀) {Δ : ℝ} (hΔ : 0 < Δ) {
     by_cases hg : GoodData D j₀ i p dd n
     · obtain ⟨hρ, hΦ, hΦ0⟩ := recC_facts env hg
       have h1 := measurable_dAlong (G := fun t : ocPulseWindow D.α D.q D.Λ i p => G dd n t)
-        (ComplexFlow.isOpen_carrierC D b dd n 2) hΦ hρ hΦ0 (fun t => hF.hol dd n t t.2)
+        (ComplexFlow.isOpen_carrierC D b dd n 2) hΦ hρ hΦ0 (fun t => hF.hol dd n t t.property)
         (fun y hy => hF.meas dd n y hy) hx (cbasis j)
       convert h1 using 1
       funext t
@@ -748,22 +748,23 @@ theorem decay_exists_bound {n : ℕ} {W : ℤ → ℝ → ChainParamsC n → ℂ
     have := hs hy
     rw [hse] at this
     simp at this
-  · set w₀ := s.inf' hne fun x => w x.1 x.2 with hw₀
+  · set w₀ := s.inf' hne fun x => w x.val x.property with hw₀
     have hw₀pos : 0 < w₀ := by
       rw [hw₀, Finset.lt_inf'_iff]
-      exact fun x _ => hw x.1 x.2
-    refine ⟨∑ x ∈ s, |M x.1 x.2|, w₀, hw₀pos, fun k t ht y hy => ?_⟩
+      exact fun x _ => hw x.val x.property
+    refine ⟨∑ x ∈ s, |M x.val x.property|, w₀, hw₀pos, fun k t ht y hy => ?_⟩
     obtain ⟨x, hxs, hyx⟩ := mem_iUnion₂.mp (hs hy)
-    have h1 := hM x.1 x.2 k t ht y hyx
-    have h2 : w₀ ≤ w x.1 x.2 := Finset.inf'_le _ hxs
+    have h1 := hM x.val x.property k t ht y hyx
+    have h2 : w₀ ≤ w x.val x.property := Finset.inf'_le _ hxs
     have h3 := exp_rate_le h2 k
-    have h4 : |M x.1 x.2| ≤ ∑ x ∈ s, |M x.1 x.2| :=
-      Finset.single_le_sum (f := fun x => |M x.1 x.2|) (fun _ _ => abs_nonneg _) hxs
-    have he : 0 ≤ Real.exp (-(2 * Real.pi * w x.1 x.2 * |(k : ℝ)|)) := (Real.exp_pos _).le
-    calc ‖W k t y‖ ≤ M x.1 x.2 * Real.exp (-(2 * Real.pi * w x.1 x.2 * |(k : ℝ)|)) := h1
-      _ ≤ |M x.1 x.2| * Real.exp (-(2 * Real.pi * w x.1 x.2 * |(k : ℝ)|)) :=
+    have h4 : |M x.val x.property| ≤ ∑ x ∈ s, |M x.val x.property| :=
+      Finset.single_le_sum (f := fun x => |M x.val x.property|) (fun _ _ => abs_nonneg _) hxs
+    have he : 0 ≤ Real.exp (-(2 * Real.pi * w x.val x.property * |(k : ℝ)|)) := (Real.exp_pos _).le
+    calc ‖W k t y‖ ≤ M x.val x.property *
+        Real.exp (-(2 * Real.pi * w x.val x.property * |(k : ℝ)|)) := h1
+      _ ≤ |M x.val x.property| * Real.exp (-(2 * Real.pi * w x.val x.property * |(k : ℝ)|)) :=
           mul_le_mul_of_nonneg_right (le_abs_self _) he
-      _ ≤ (∑ x ∈ s, |M x.1 x.2|) * Real.exp (-(2 * Real.pi * w₀ * |(k : ℝ)|)) :=
+      _ ≤ (∑ x ∈ s, |M x.val x.property|) * Real.exp (-(2 * Real.pi * w₀ * |(k : ℝ)|)) :=
           mul_le_mul h4 h3 he ((Finset.sum_nonneg fun _ _ => abs_nonneg _))
 
 /-- **A compact neighborhood for Cauchy's estimates along the parameter maps.** -/
@@ -852,7 +853,7 @@ theorem CellInv.dSlow (env : ChainEnv D b CH Υ j₀) {Δ : ℝ} (hΔ : 0 < Δ) 
     by_cases hg : GoodData D j₀ i p dd n
     · obtain ⟨hρ, hΦ, hΦ0⟩ := recC_facts env hg
       have h1 := measurable_dAlong (G := fun t : ocPulseWindow D.α D.q D.Λ i p => W k dd n t)
-        (ComplexFlow.isOpen_carrierC D b dd n 2) hΦ hρ hΦ0 (fun t => hF.hol k dd n t t.2)
+        (ComplexFlow.isOpen_carrierC D b dd n 2) hΦ hρ hΦ0 (fun t => hF.hol k dd n t t.property)
         (fun y hy => hF.meas k dd n y hy) hx (cbasis j)
       convert h1 using 1
       funext t

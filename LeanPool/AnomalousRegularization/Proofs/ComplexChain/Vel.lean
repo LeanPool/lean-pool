@@ -582,7 +582,7 @@ theorem measurable_fderiv_of_continuousOn {g : ℝ → CVec → CVec} {W : Set �
   refine measurable_of_tendsto_metrizable' atTop hf ?_
   rw [tendsto_pi_nhds]
   intro t
-  have hl := (hd t (hS t.2)).hasFDerivAt.lim w (c := c) (l := atTop) (by
+  have hl := (hd t (hS t.property)).hasFDerivAt.lim w (c := c) (l := atTop) (by
     simp_rw [hnc]
     exact tendsto_natCast_atTop_atTop.comp
       (tendsto_atTop_atTop.2 fun b => ⟨b, fun a ha => by omega⟩))

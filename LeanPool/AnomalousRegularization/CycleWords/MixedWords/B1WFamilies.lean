@@ -185,7 +185,7 @@ omit [Fintype ι] [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (
   i)]
   [∀ i, CompleteSpace (h i)] in
 theorem stage_mom_le (i : B1WIndex ι h Nw m Ks) : (b1wMom i).1 + (b1wMom i).2 ≤ m + ∑ l, Ks l := by
-  have h1 := (Finset.mem_filter.1 i.2.2.1.2).2
+  have h1 := (Finset.mem_filter.1 i.2.2.1.property).2
   have h2 : b1wLevelMoments m Ks i.1 ≤ m + ∑ l, Ks l := by
     unfold b1wLevelMoments
     refine Nat.add_le_add_left (Finset.sum_le_sum fun l _ => ?_) m

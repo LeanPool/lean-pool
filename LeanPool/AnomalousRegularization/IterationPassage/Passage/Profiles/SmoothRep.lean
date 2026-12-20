@@ -56,9 +56,9 @@ theorem regularLift_contDiff_periodic
     (P₀ : ℕ) (hreserve : ∀ slot : OddSlot, P₀ + (N + (slotLifts slot).cap) ≤
       K + 4 * (H + 1) * (N + (slotLifts slot).cap) ^ 2)
     (r : ℕ) (hrP : r ≤ P₀) (hrQ : r ≤ max k (L + 2)) (sX sZ : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root))
     (hCcT : IsPassageLift G G.level N H sX sZ CcT)
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.1.root) (t : ℝ)
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.val.root) (t : ℝ)
     (ha : ContDiff ℝ ((P₀ + N : ℕ) : ℕ∞) (a t)) (hp : IsZ2Periodic (a t)) :
     ContDiff ℝ (r : ℕ∞) (passageLift D G.level N H CcT a t) ∧
       IsZ2Periodic (passageLift D G.level N H CcT a t) := by
@@ -268,16 +268,16 @@ variable {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
 
 /-- The lift at the time `t` only sees the field at the time `t`. -/
 theorem regularLift_congr_time (m N depth : ℕ) {S : Finset Comp}
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn S) (fun v => ScalarH v.1.root))
-    (hc : D.cellScaleSq m ≠ 0) {a a' : ℝ → Vec 2 → ∀ v : CompIn S, ScalarH v.1.root} {t : ℝ}
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn S) (fun v => ScalarH v.val.root))
+    (hc : D.cellScaleSq m ≠ 0) {a a' : ℝ → Vec 2 → ∀ v : CompIn S, ScalarH v.val.root} {t : ℝ}
     (h : a t = a' t) : passageLift D m N depth CcT a t = passageLift D m N depth CcT a' t := by
   funext x
   exact CycleComparison.Reconstruction.gluedLift_congr_time _ _ hc _ _ _ _ _ _ _ _ h x
 
 /-- The lift is additive on fields of class `C^N` at the time `t`. -/
 theorem regularLift_add (m N depth : ℕ) {S : Finset Comp}
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn S) (fun v => ScalarH v.1.root))
-    (hc : D.cellScaleSq m ≠ 0) {a a' : ℝ → Vec 2 → ∀ v : CompIn S, ScalarH v.1.root} {t : ℝ}
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn S) (fun v => ScalarH v.val.root))
+    (hc : D.cellScaleSq m ≠ 0) {a a' : ℝ → Vec 2 → ∀ v : CompIn S, ScalarH v.val.root} {t : ℝ}
     (ha : ContDiff ℝ (N : ℕ∞) (a t)) (ha' : ContDiff ℝ (N : ℕ∞) (a' t)) (x : Vec 2) :
     passageLift D m N depth CcT (fun s y => a s y + a' s y) t x =
       passageLift D m N depth CcT a t x + passageLift D m N depth CcT a' t x :=
@@ -311,9 +311,9 @@ namespace AVRegularity.IterationPassage.Passage
 open AVRegularity.Construction.Preservation.FullLift
 
 theorem discCoarse_weightedNorm_sq {S : Finset Comp} (π : CompIn S → ℝ) (hπ : ∀ v, 0 < π v)
-    (ρ : ℝ) {k : ℕ} (X : ∀ v : CompIn S, TorusHk k (ScalarH v.1.root)) :
+    (ρ : ℝ) {k : ℕ} (X : ∀ v : CompIn S, TorusHk k (ScalarH v.val.root)) :
     weightedNorm ρ π (fun _ => 1) X ^ 2 = ∑ v, (π v)⁻¹ * factorialNormSq ρ (X v).val := by
-  have hmass : 0 ≤ massNormSq (E := fun v : CompIn S => ScalarH v.1.root)
+  have hmass : 0 ≤ massNormSq (E := fun v : CompIn S => ScalarH v.val.root)
       (K := fun _ => k) ρ (fun v => π v / (fun _ : CompIn S => (1 : ℝ)) v ^ 2)
       (fun v => (X v).val) :=
     Finset.sum_nonneg fun v _ => mul_nonneg (inv_nonneg.mpr (by simp [(hπ v).le]))
@@ -324,8 +324,8 @@ theorem discCoarse_weightedNorm_sq {S : Finset Comp} (π : CompIn S → ℝ) (h�
 /-- The weighted norm squared of a family of classical representatives is the classical factorial
 density of the normalized field. -/
 theorem discCoarse_weightedNorm_energy {S : Finset Comp} (π : CompIn S → ℝ) (hπ : ∀ v, 0 < π v)
-    (ρ : ℝ) {k : ℕ} (X : ∀ v : CompIn S, TorusHk k (ScalarH v.1.root))
-    (u : Vec 2 → ∀ v : CompIn S, ScalarH v.1.root)
+    (ρ : ℝ) {k : ℕ} (X : ∀ v : CompIn S, TorusHk k (ScalarH v.val.root))
+    (u : Vec 2 → ∀ v : CompIn S, ScalarH v.val.root)
     (hu : ∀ v, IsClassicalRep (X v) (fun x => u x v) k) :
     ENNReal.ofReal (weightedNorm ρ π (fun _ => 1) X ^ 2) =
       classicalFactorialSq ρ k (compField π u) := by
@@ -338,7 +338,7 @@ theorem discCoarse_weightedNorm_energy {S : Finset Comp} (π : CompIn S → ℝ)
 
 /-- The classical representative of the readout carrier. -/
 theorem discCoarse_succReadout_rep {S S' : Finset Comp} (m : ℕ) (E η₀ : ℝ) {k : ℕ}
-    (w : ∀ v : CompIn S', TorusHk k (ScalarH v.1.root)) (f : Vec 2 → ∀ v : CompIn S', ScalarH
+    (w : ∀ v : CompIn S', TorusHk k (ScalarH v.val.root)) (f : Vec 2 → ∀ v : CompIn S', ScalarH
       v.1.root)
     (hrep : ∀ v, IsClassicalRep (w v) (fun x => f x v) k) (v : CompIn S) :
     IsClassicalRep (succReadout m E η₀ k w v)
@@ -351,8 +351,8 @@ theorem discCoarse_succReadout_rep {S S' : Finset Comp} (m : ℕ) (E η₀ : ℝ
 
 theorem discCoarse_readout_weightedNorm_le {S S' : Finset Comp} (m : ℕ) (E η₀ : ℝ)
     (π : CompIn S → ℝ) (π' : CompIn S' → ℝ) (hπ : ∀ v, 0 < π v) (hπ' : ∀ v, 0 < π' v)
-    (ρ : ℝ) {k : ℕ} (w : ∀ v : CompIn S', TorusHk k (ScalarH v.1.root))
-    (f : Vec 2 → ∀ v : CompIn S', ScalarH v.1.root)
+    (ρ : ℝ) {k : ℕ} (w : ∀ v : CompIn S', TorusHk k (ScalarH v.val.root))
+    (f : Vec 2 → ∀ v : CompIn S', ScalarH v.val.root)
     (hrep : ∀ v, IsClassicalRep (w v) (fun x => f x v) k) :
     weightedNorm ρ π (fun _ => 1) (succReadout m E η₀ k w) ≤
       ‖readoutCLM m E η₀ π π'‖ * weightedNorm ρ π' (fun _ => 1) w := by
@@ -414,9 +414,9 @@ variable {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
 /-- The fifth profile is the error `F(aU - TP_pRaY)`; its regularity from `ProfilesRegular`. -/
 theorem profilesRegular_fifth (law : BirthLaw) (G Gr : GenStage D ScalarH Dm b j₀)
     (m p N depth K : ℕ) (η₀ : ℝ) (φ₀ : Vec 2 → ℝ) (Sr : KernelSpec)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root))
-    (aU : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.1.root)
-    (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, ScalarH v.1.root) (t : ℝ)
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root))
+    (aU : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.val.root)
+    (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, ScalarH v.val.root) (t : ℝ)
     (h : ProfilesRegular D law G Gr m p N depth K η₀ φ₀ Sr CcT aU aY t) :
     ContDiff ℝ (K : ℕ) (compField (G.mass law) (fun x v => aU t x v - passageLift D m N depth CcT
         (fieldCov D m p (fieldReadout m (D.eps (m - 1)) η₀ aY)) t x v)) ∧
@@ -430,8 +430,8 @@ theorem profilesRegular_fifth (law : BirthLaw) (G Gr : GenStage D ScalarH Dm b j
 theorem passageClauses_at_data (law : BirthLaw) (G Gr : GenStage D ScalarH Dm b j₀)
     (m p N depth sX sZ K Naux : ℕ) (s η₀ mu wexp P Q qZ c₀ cr Cn Cr Cj C₁ C A s₀ tp tf : ℝ)
     (φ₀ : Vec 2 → ℝ) (Sr : KernelSpec)
-    (U : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (ScalarH v.1.root))
-    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk 0 (ScalarH v.1.root))
+    (U : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (ScalarH v.val.root))
+    (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk 0 (ScalarH v.val.root))
     (hs₀ : 0 < s) (hs₁ : s < 1) (he : 0 < D.eps m) (heE : D.eps m ≤ D.eps (m - 1))
     (hE1 : D.eps (m - 1) ≤ 1) (hA : 0 ≤ A) (hNaux : K + N + 2 * p + 4 ≤ Naux) (hstp : s₀ ≤ tp)
     (hQ : P + qZ ≤ Q / 2) (hC₁ : 0 ≤ C₁) (hCr : 0 ≤ Cr) (hCj : 0 ≤ Cj) (hCn : Cn ≤ C)
@@ -440,31 +440,31 @@ theorem passageClauses_at_data (law : BirthLaw) (G Gr : GenStage D ScalarH Dm b 
     (hRn : ‖readoutCLM m (D.eps (m - 1)) η₀ (G.mass law) (Gr.mass law)‖ ≤
       1 + Cn * D.eps (m - 1) ^ (5 * η₀ / 4))
     (hUn : ∀ t ∈ Set.Icc tp tf, ∃ Un : ∀ v : CompIn G.comps,
-      TorusHk (K + N + 2 * p + 4) (ScalarH v.1.root),
+      TorusHk (K + N + 2 * p + 4) (ScalarH v.val.root),
       ∀ v, truncateTorusHk (Nat.zero_le _) (Un v) = U v t)
-    (hYn : ∀ t ∈ Set.Icc tp tf, ∃ Yn : ∀ v : CompIn Gr.comps, TorusHk Naux (ScalarH v.1.root),
+    (hYn : ∀ t ∈ Set.Icc tp tf, ∃ Yn : ∀ v : CompIn Gr.comps, TorusHk Naux (ScalarH v.val.root),
       (∀ v, truncateTorusHk (Nat.zero_le _) (Yn v) = Y v t) ∧
       weightedNorm (rhoEnh D cr m) (Gr.mass law) (Gr.marker law) Yn ≤ Cr * A)
-    (hjet : ∀ (aU : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.1.root)
-        (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, ScalarH v.1.root),
+    (hjet : ∀ (aU : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.val.root)
+        (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, ScalarH v.val.root),
       (∀ t ∈ Set.Icc tp tf, IsSmoothRep (fun v => U v t) (aU t) (K + N + 2 * p + 2)) →
       (∀ t ∈ Set.Icc tp tf, IsSmoothRep (fun v => Y v t) (aY t) (K + N + 2 * p + 2)) →
-      ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root)),
+      ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root)),
         IsPassageLift G m N depth sX sZ CcT →
         PassageJetClauses law G Gr m p N depth K η₀ Q Cj c₀ A tp tf CcT aU aY)
-    (hreg : ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root)),
+    (hreg : ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root)),
       IsPassageLift G m N depth sX sZ CcT →
-      ∀ (aU : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.1.root)
-        (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, ScalarH v.1.root) (t : ℝ),
+      ∀ (aU : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.val.root)
+        (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, ScalarH v.val.root) (t : ℝ),
         s₀ ≤ t → t ≤ tf →
         ContDiff ℝ (K + N + 2 * p + 2 : ℕ) (aU t) → IsZ2Periodic (aU t) →
         ContDiff ℝ (K + N + 2 * p + 2 : ℕ) (aY t) → IsZ2Periodic (aY t) →
         ProfilesRegular D law G Gr m p N depth K η₀ φ₀ Sr CcT aU aY t ∧
         ProfilesSplit D law G Gr m p N depth η₀ φ₀ Sr CcT aU aY t)
-    (hcov : ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root)),
+    (hcov : ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root)),
       IsPassageLift G m N depth sX sZ CcT →
-      ∀ (aU : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.1.root)
-        (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, ScalarH v.1.root) (t : ℝ),
+      ∀ (aU : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.val.root)
+        (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, ScalarH v.val.root) (t : ℝ),
         s₀ ≤ t → t ≤ tf →
         ContDiff ℝ (K + N + 2 * p + 2 : ℕ) (aY t) → IsZ2Periodic (aY t) →
         profileNorm (D.eps (m - 1)) K s
@@ -472,10 +472,10 @@ theorem passageClauses_at_data (law : BirthLaw) (G Gr : GenStage D ScalarH Dm b 
               fun q => q.1 t).getD 0 0) ≤
           ENNReal.ofReal (C₁ * D.eps (m - 1) ^ wexp) *
             profileSeminorm (D.eps (m - 1)) K s (compField (Gr.mass law) (aY t)))
-    (hlift : ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root)),
+    (hlift : ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root)),
       IsPassageLift G m N depth sX sZ CcT →
-      ∀ (aU : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.1.root)
-        (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, ScalarH v.1.root) (t : ℝ),
+      ∀ (aU : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.val.root)
+        (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, ScalarH v.val.root) (t : ℝ),
         s₀ ≤ t → t ≤ tf →
         ContDiff ℝ (K + N + 2 * p + 2 : ℕ) (aY t) → IsZ2Periodic (aY t) →
         profileNorm (D.eps m) K s
@@ -483,13 +483,13 @@ theorem passageClauses_at_data (law : BirthLaw) (G Gr : GenStage D ScalarH Dm b 
               fun q => q.1 t).getD 1 0) ≤
           ENNReal.ofReal (C₁ * D.eps (m - 1) ^ mu) *
             profileSeminorm (D.eps (m - 1)) K s (compField (Gr.mass law) (aY t)))
-    (hdisc : ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root)),
+    (hdisc : ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root)),
       IsPassageLift G m N depth sX sZ CcT →
-      ∀ (aU : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.1.root)
-        (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, ScalarH v.1.root) (t : ℝ),
+      ∀ (aU : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.val.root)
+        (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, ScalarH v.val.root) (t : ℝ),
         s₀ ≤ t → t ≤ tf →
         ContDiff ℝ (K + N + 2 * p + 2 : ℕ) (aY t) → IsZ2Periodic (aY t) →
-      ∀ (Yn : ∀ v : CompIn Gr.comps, TorusHk Naux (ScalarH v.1.root)) (B : ℝ),
+      ∀ (Yn : ∀ v : CompIn Gr.comps, TorusHk Naux (ScalarH v.val.root)) (B : ℝ),
         (∀ v, (Yn v).toFunction.jet (valueIndex2 Naux) =ᵐ[volume.restrict AVenhance.unitCube]
           fun x => aY t x v) →
         weightedNorm (rhoEnh D cr m) (Gr.mass law) (Gr.marker law) Yn ≤ B →
@@ -500,9 +500,9 @@ theorem passageClauses_at_data (law : BirthLaw) (G Gr : GenStage D ScalarH Dm b 
             (((passageProfiles D law G Gr m p N depth η₀ φ₀ Sr CcT aU aY).map
               fun q => q.1 t).getD 3 0) ≤
           ENNReal.ofReal (C₁ * D.eps (m - 1) ^ P * B))
-    (herr : ∀ (g : Vec 2 → ∀ v : CompIn G.comps, ScalarH v.1.root) (t : ℝ), s₀ ≤ t → t ≤ tf →
+    (herr : ∀ (g : Vec 2 → ∀ v : CompIn G.comps, ScalarH v.val.root) (t : ℝ), s₀ ≤ t → t ≤ tf →
       ContDiff ℝ (K : ℕ) (compField (G.mass law) g) → IsZ2Periodic (compField (G.mass law) g) →
-      ∀ (En : ∀ v : CompIn G.comps, TorusHk (K + 2) (ScalarH v.1.root)) (B : ℝ),
+      ∀ (En : ∀ v : CompIn G.comps, TorusHk (K + 2) (ScalarH v.val.root)) (B : ℝ),
         (∀ v, (En v).toFunction.jet (valueIndex2 (K + 2)) =ᵐ[volume.restrict AVenhance.unitCube]
           fun x => g x v) →
         weightedNorm (rhoStar D c₀ m) (G.mass law) (fun _ => 1) En ≤ B →
@@ -512,11 +512,11 @@ theorem passageClauses_at_data (law : BirthLaw) (G Gr : GenStage D ScalarH Dm b 
   classical
   have hE0 : 0 < D.eps (m - 1) := he.trans_le heE
   have hC0 : 0 ≤ C := hC₁.trans hC₁C
-  have hsmooth : ∃ (aU : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.1.root)
-      (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, ScalarH v.1.root),
+  have hsmooth : ∃ (aU : ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.val.root)
+      (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, ScalarH v.val.root),
       (∀ t ∈ Set.Icc tp tf, IsSmoothRep (fun v => U v t) (aU t) (K + N + 2 * p + 2)) ∧
       (∀ t ∈ Set.Icc tp tf, IsSmoothRep (fun v => Y v t) (aY t) (K + N + 2 * p + 2)) := by
-    have hU : ∀ t, ∃ a : Vec 2 → ∀ v : CompIn G.comps, ScalarH v.1.root,
+    have hU : ∀ t, ∃ a : Vec 2 → ∀ v : CompIn G.comps, ScalarH v.val.root,
         t ∈ Set.Icc tp tf → IsSmoothRep (fun v => U v t) a (K + N + 2 * p + 2) := by
       intro t
       by_cases ht : t ∈ Set.Icc tp tf
@@ -525,7 +525,7 @@ theorem passageClauses_at_data (law : BirthLaw) (G Gr : GenStage D ScalarH Dm b 
           hUn'
         exact ⟨a, fun _ => ha⟩
       · exact ⟨0, fun h => absurd h ht⟩
-    have hY : ∀ t, ∃ a : Vec 2 → ∀ v : CompIn Gr.comps, ScalarH v.1.root,
+    have hY : ∀ t, ∃ a : Vec 2 → ∀ v : CompIn Gr.comps, ScalarH v.val.root,
         t ∈ Set.Icc tp tf → IsSmoothRep (fun v => Y v t) a (K + N + 2 * p + 2) := by
       intro t
       by_cases ht : t ∈ Set.Icc tp tf
@@ -609,7 +609,7 @@ open scoped ENNReal
 
 /-- The `v`-th coordinate of `∂^α (compField π g)` is `π_v^{-1/2} ∂^α g_v`. -/
 theorem sobolevProfile_coord {S : Finset Comp} (π : CompIn S → ℝ) (hπ : ∀ v, 0 < π v)
-    (g : Vec 2 → ∀ v : CompIn S, ScalarH v.1.root) {K : ℕ}
+    (g : Vec 2 → ∀ v : CompIn S, ScalarH v.val.root) {K : ℕ}
     (hC : ContDiff ℝ (K : ℕ) (compField π g)) (α : Fin 2 → ℕ) (hα : α 0 + α 1 ≤ K)
     (x : Vec 2) (v : CompIn S) :
     (partialDerivative α (compField π g) x).ofLp v =
@@ -664,7 +664,7 @@ theorem sobolevProfile : SobolevProfileStatement := by
   set T : ℝ := ∑ j ∈ Finset.range (K + 1), lam ^ ((j : ℝ) - s) * ρ ^ (-(j : ℝ) - 1) with hT
   have hCs : 0 ≤ sobolevScaledConst (K + 2) := by unfold sobolevScaledConst; positivity
   have hsq0 : 0 ≤ sq := Real.sqrt_nonneg _
-  have hmass : 0 ≤ massNormSq (E := fun v : CompIn S => ScalarH v.1.root)
+  have hmass : 0 ≤ massNormSq (E := fun v : CompIn S => ScalarH v.val.root)
       (K := fun _ => K + 2) ρ (fun v => π v / (fun _ : CompIn S => (1 : ℝ)) v ^ 2)
       (fun v => (X v).val) :=
     Finset.sum_nonneg fun v _ => mul_nonneg (inv_nonneg.mpr (by simp [(hπ v).le]))

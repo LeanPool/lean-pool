@@ -52,7 +52,7 @@ structure ActualSuccessorWitness (D : OCData) (P : ProvParams) (Mn : SuccMenu)
     (G G' : GenStage D hr Dm b j₀) where
   /-- Identify each new constituent with a valid source of the parent stage. -/
   e : ∀ v' u', G'.fam.Γ v' u' ≃ {s : SuccSource G //
-    s.Valid Mn.A Mn.J ∧ s.srcComp G.level = u'.1 ∧ s.tgtComp G.level = v'.1}
+    s.Valid Mn.A Mn.J ∧ s.srcComp G.level = u'.val ∧ s.tgtComp G.level = v'.val}
   /-- Lift coefficients for each successor source along its path. -/
   Cc : ∀ s : SuccSource G, ℤ → RealChain → ℕ → ℕ → LiftCoeff (Fin (s.pathLen + 1)) (fun _ => ℝ)
   /-- The scalar diagonal lift coefficients on the singleton fibre. -/
@@ -60,25 +60,25 @@ structure ActualSuccessorWitness (D : OCData) (P : ProvParams) (Mn : SuccMenu)
   lifts : ∀ s : SuccSource G, s.IsLiftFamily Mn (Cc s)
   diag : IsDiagLifts D Dm b j₀ Mn G.level Cc0
   clauses : ∀ v' u' (γ' : G'.fam.Γ v' u'),
-    G'.prov v' u' γ' = (e v' u' γ').1.prov G.level ∧
-    (G'.fam.identity v' u' γ').map = rootPathMap hr u'.1.root (e v' u' γ').1.maps v'.1.root ∧
-    ((¬ (e v' u' γ').1.IsDiag →
+    G'.prov v' u' γ' = (e v' u' γ').val.prov G.level ∧
+    (G'.fam.identity v' u' γ').map = rootPathMap hr u'.val.root (e v' u' γ').val.maps v'.val.root ∧
+    ((¬ (e v' u' γ').val.IsDiag →
       ∀ (p : OddSlot) (c : StageCtx D b j₀ G'.level p) (d : ℕ) (I : DerivativeWord2 (d - 1))
         (t : ℝ) (X z : Vec 2), 2 ≤ d →
         G'.fam.flux p c v' u' γ' d I t X z =
           if IsAdmissibleChain D b j₀ G'.level p.val (c.val.recenter D (D.eps (G'.level - 1) • X))
-          then transferAt D G.level p.val ((e v' u' γ').1.lam G.level Mn.η0)
-            (((e v' u' γ').1.prov G.level).tags P).order
-            ((e v' u' γ').1.fluxOp (Mn.lenFactor * liftLength D G.level) Mn.anchor
-              (Cc (e v' u' γ').1)) t
+          then transferAt D G.level p.val ((e v' u' γ').val.lam G.level Mn.η0)
+            (((e v' u' γ').val.prov G.level).tags P).order
+            ((e v' u' γ').val.fluxOp (Mn.lenFactor * liftLength D G.level) Mn.anchor
+              (Cc (e v' u' γ').val)) t
             (c.val.recenter D (D.eps (G'.level - 1) • X)) z d I
           else 0) ∧
-     ((e v' u' γ').1.IsDiag →
+     ((e v' u' γ').val.IsDiag →
       ∀ (p : OddSlot) (c : StageCtx D b j₀ G'.level p) (d : ℕ) (I : DerivativeWord2 (d - 1))
         (t : ℝ) (X z : Vec 2), 2 ≤ d →
         G'.fam.flux p c v' u' γ' d I t X z =
           if IsAdmissibleChain D b j₀ G'.level p.val (c.val.recenter D (D.eps (G'.level - 1) • X))
-          then ((e v' u' γ').1.lam G.level Mn.η0 *
+          then ((e v' u' γ').val.lam G.level Mn.η0 *
               (D.κ G'.level * D.eps G'.level ^ (d - 2))⁻¹) •
             fluxCoeff (firstSourceFlux D b j₀ Dm G.level (Mn.lenFactor * liftLength D G.level)
               Mn.N Mn.p Mn.anchor Cc0 t
@@ -107,14 +107,14 @@ the transfer of the parent's sources otherwise. -/
 def successorQuietSource {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D hr Dm b j₀}
     (w : ActualSuccessorWitness D P Mn G G') (v' u' : CompIn G'.comps) (γ' : G'.fam.Γ v' u') :
     QuietSource :=
-  if (w.e v' u' γ').1.IsDiag then
-    .first ((w.e v' u' γ').1.lam G.level Mn.η0) (Mn.lenFactor * liftLength D G.level) Mn.anchor
+  if (w.e v' u' γ').val.IsDiag then
+    .first ((w.e v' u' γ').val.lam G.level Mn.η0) (Mn.lenFactor * liftLength D G.level) Mn.anchor
       Mn.N Mn.p w.Cc0
   else
-    .transfer ((w.e v' u' γ').1.lam G.level Mn.η0)
-      (((w.e v' u' γ').1.prov G.level).tags P).order
-      ((w.e v' u' γ').1.fluxOp (Mn.lenFactor * liftLength D G.level) Mn.anchor
-        (w.Cc (w.e v' u' γ').1))
+    .transfer ((w.e v' u' γ').val.lam G.level Mn.η0)
+      (((w.e v' u' γ').val.prov G.level).tags P).order
+      ((w.e v' u' γ').val.fluxOp (Mn.lenFactor * liftLength D G.level) Mn.anchor
+        (w.Cc (w.e v' u' γ').val))
 
 open scoped Classical in
 /-- **(a) The quiet presentation of an actual successor**: its flux clauses are the source arrays
@@ -198,17 +198,19 @@ theorem quietHistoryPreservation_of_firstSourceHistory (hfirst : FirstSourceHist
   by_cases hd : 2 ≤ d ∧ d ≤ (G.fam.identity v u γ).maxOrder
   swap
   · rw [G.fam.flux_zero p ch v u γ d I hd, G.fam.flux_zero p ch' v u γ d I hd]
-  have hl : ch.1.WellSlotted := ch.2.2.2.1
-  have hl' : ch'.1.WellSlotted := ch'.2.2.2.1
-  have hanc : (ch.1.geom D).2.2 = (ch'.1.geom D).2.2 := by
-    rw [geom_anchor D ch.1 hl, geom_anchor D ch'.1 hl', ch.2.1, ch.2.2.2.2.1, ch'.2.1,
-      ch'.2.2.2.2.1]
-  have hh := (histEq_iff_sameHistory D ch.1 ch'.1 hanc).mpr hsame
+  have hl : ch.val.WellSlotted := ch.property.2.2.1
+  have hl' : ch'.val.WellSlotted := ch'.property.2.2.1
+  have hanc : (ch.val.geom D).2.2 = (ch'.val.geom D).2.2 := by
+    rw [geom_anchor D ch.val hl, geom_anchor D ch'.val hl', ch.property.1,
+      ch.property.2.2.2.1, ch'.property.1,
+      ch'.property.2.2.2.1]
+  have hh := (histEq_iff_sameHistory D ch.val ch'.val hanc).mpr hsame
   have htend : Tendsto (fun Y : Vec 2 => D.eps (G.level - 1) • Y) (𝓝 0) (𝓝 0) := by
     have := (continuous_const_smul (D.eps (G.level - 1))).tendsto (0 : Vec 2)
     rwa [smul_zero] at this
-  have hev := (htend.eventually (GenSem.recenter_eventually D hζ b j₀ G.level p.1 ch.2)).and
-    (htend.eventually (GenSem.recenter_eventually D hζ b j₀ G.level p.1 ch'.2))
+  have hev := (htend.eventually (GenSem.recenter_eventually D hζ b j₀ G.level p.val
+    ch.property)).and
+    (htend.eventually (GenSem.recenter_eventually D hζ b j₀ G.level p.val ch'.property))
   have hFv := hF v u γ
   filter_upwards [hev] with Y hY
   rw [P.represents p ch v u γ d I t Y z hd.1, P.represents p ch' v u γ d I t Y z hd.1]

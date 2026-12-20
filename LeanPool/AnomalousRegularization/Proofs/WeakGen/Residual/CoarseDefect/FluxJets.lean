@@ -197,7 +197,7 @@ def CdFcRealizes (c : WeakPassageInstance plan R) (r : WeakPassageRun c) (Dc m k
     (AD : ∀ d : Finset.Icc 2 Dc, ℝ → Vec 2 →
       PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (Fc : ∀ v : CompIn (c.stage i).comps, ℝ →
-      TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root))) : Prop :=
+      TorusHk k (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root))) : Prop :=
   ∀ v, ∀ t ∈ Set.Icc (r.tq i) (r.a + A.T₀),
     (Fc v t).toFunction.jet (valueIndex2 k) =ᵐ[volume.restrict AVenhance.unitCube]
       fun x => -(WithLp.toLp 2 fun j : Fin 2 =>
@@ -732,7 +732,7 @@ theorem cdW_value_ae (c : WeakPassageInstance plan R) (m K' : ℕ)
     (Uhi : ∀ j, WeakStageFamily (weakPassageRawSetting c) m j)
     (v : CompIn (c.stage i).comps) (t : ℝ) :
     (∑ j : CompIn (c.stage (i - 1)).comps, cdLam c i v j •
-        (Uhi (i - 1) j t).toFunction.jet (valueIndex2 (weakReductionReserve R m j.1)))
+        (Uhi (i - 1) j t).toFunction.jet (valueIndex2 (weakReductionReserve R m j.val)))
       =ᵐ[volume.restrict AVenhance.unitCube]
       (cdW c m K' hK i Uhi v t).toFunction.jet (valueIndex2 K') := by
   have h := cdReadout_value_ae c m K' hK i (fun _ => True) (fun v' => Uhi (i - 1) v' t) v
@@ -748,7 +748,7 @@ theorem cdF_value_ae (c : WeakPassageInstance plan R) (r : WeakPassageRun c) (m 
     (v : CompIn (c.stage i).comps) :
     (∑ j : CompIn (c.stage (i - 1)).comps, cdLam c i v j •
         (weakStageTrace (weakPassageRawSetting c) m i (Uhi i) (r.tq i) j).toFunction.jet
-          (valueIndex2 (weakReductionReserve R m j.1)))
+          (valueIndex2 (weakReductionReserve R m j.val)))
       =ᵐ[volume.restrict AVenhance.unitCube]
       (cdF c r m N hN i Uhi v).toFunction.jet (valueIndex2 N) := by
   have h := cdReadout_value_ae c m N hN i (fun _ => True)

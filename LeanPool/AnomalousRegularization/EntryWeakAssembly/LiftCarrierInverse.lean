@@ -266,14 +266,14 @@ def weakSourceCoefficientIdentity (G : GenStage D ScalarH Dm b j₀) (P : ProvPa
     (v u : CompIn S) (γ : weakSourceEdge G S m N R Din v u) :
     CoefficientIdentity Dm (ScalarH u.val.root) (ScalarH v.val.root) where
   map := rootPathMap ScalarH u.val.root [] v.val.root
-  record := weakSourceRecord G P ht m rW η heps hrW γ.1
-  maxOrder := γ.1.degree
-  two_le := (weakSource_degree_bounds G N R Din hDin γ.1 γ.2.1).1
-  le_D := (weakSource_degree_bounds G N R Din hDin γ.1 γ.2.1).2.trans hDm
+  record := weakSourceRecord G P ht m rW η heps hrW γ.val
+  maxOrder := γ.val.degree
+  two_le := (weakSource_degree_bounds G N R Din hDin γ.val γ.property.1).1
+  le_D := (weakSource_degree_bounds G N R Din hDin γ.val γ.property.1).2.trans hDm
   le_birth := by
-    have hn := (weakSource_degree_bounds G N R Din hDin γ.1 γ.2.1).1
-    have he : (weakSourceRecord G P ht m rW η heps hrW γ.1).birthExcess = γ.1.degree - 2 := by
-      cases γ.1 <;> rfl
+    have hn := (weakSource_degree_bounds G N R Din hDin γ.val γ.property.1).1
+    have he : (weakSourceRecord G P ht m rW η heps hrW γ.val).birthExcess = γ.val.degree - 2 := by
+      cases γ.val <;> rfl
     rw [he, Nat.sub_add_cancel hn]
 end
 
@@ -288,8 +288,8 @@ theorem weakRootEncoding (N J : ℕ) (η : ℝ) (G : GenStage D ScalarH Dm b j�
       idx v u γ = idx v' u' γ' → v = v' ∧ u = u' ∧ HEq γ γ')
     (hseed : ∀ v u (γ : G.fam.Γ v u), ∃ tag, G.prov v u γ = .seed (idx v u γ) tag) :
     IsWeakEncoding N J η
-      (weakRootWeight G.comps (fun v => weakMass D N J η v.1))
-      (weakRootWeight G.comps (fun v => weakReadoutWeight D η v.1))
+      (weakRootWeight G.comps (fun v => weakMass D N J η v.val))
+      (weakRootWeight G.comps (fun v => weakReadoutWeight D η v.val))
       G (relabelWeakStage G (weakRootComps G.comps) (weakRootEquiv G.comps))
       (weakRootEquiv G.comps) := by
   refine ⟨rfl, weakRootEquiv_births _, ?_, (fun _ => rfl), (fun _ => rfl),
@@ -480,8 +480,8 @@ theorem weakConstruction_hasRootEncoding (P : ProvParams) (Mn : WeakMenu) (M J :
     (rW : ℝ) (r : ℕ) (stage : ℕ → GenStage D ScalarH Dm b j₀)
     (h : IsWeakConstruction D P Mn M J rW r stage) (hJ : 1 ≤ J) :
     IsWeakEncoding Mn.N J Mn.η0
-      (weakRootWeight (stage M).comps (fun v => weakMass D Mn.N J Mn.η0 v.1))
-      (weakRootWeight (stage M).comps (fun v => weakReadoutWeight D Mn.η0 v.1))
+      (weakRootWeight (stage M).comps (fun v => weakMass D Mn.N J Mn.η0 v.val))
+      (weakRootWeight (stage M).comps (fun v => weakReadoutWeight D Mn.η0 v.val))
       (stage M) (relabelWeakStage (stage M) (weakRootComps (stage M).comps)
         (weakRootEquiv (stage M).comps)) (weakRootEquiv (stage M).comps) := by
   obtain ⟨idx, hi, hs⟩ := weakConstruction_seedLabels P Mn M J rW r stage h hJ
@@ -656,8 +656,8 @@ theorem weakConstruction_scaledRootEncoding (P : ProvParams) (Mn : WeakMenu)
     (hc : IsWeakConstruction D P Mn M J rW r stage) (hJ : 1 ≤ J)
     (C : ℝ) (hC : 1 ≤ C) :
     IsWeakEncoding Mn.N J Mn.η0
-      (weakRootWeight (stage M).comps (fun v => weakMass D Mn.N J Mn.η0 v.1))
-      (weakRootWeight (stage M).comps (fun v => weakReadoutWeight D Mn.η0 v.1))
+      (weakRootWeight (stage M).comps (fun v => weakMass D Mn.N J Mn.η0 v.val))
+      (weakRootWeight (stage M).comps (fun v => weakReadoutWeight D Mn.η0 v.val))
       (stage M) (weakScaledRootStage (stage M) C hC) (weakRootEquiv (stage M).comps) :=
   weakEncoding_scaleSeedStage _ _ _ _ _ _ _ _
     (weakConstruction_hasRootEncoding P Mn M J rW r stage hc hJ) C hC
@@ -820,7 +820,7 @@ variable {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ} {P : ProvParams}
   {U : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk K (ScalarH v.val.root)}
   {Uw : (i : ℕ) → ∀ v : CompIn (stage i).comps, ℝ → TorusHk (K + 1) (ScalarH v.val.root)}
   {Uk : (i : ℕ) → ∀ v u (_ : (stage i).fam.Γ v u),
-    ℝ → TorusHk (K + Dm - 1) (ScalarH u.1.root)}
+    ℝ → TorusHk (K + Dm - 1) (ScalarH u.val.root)}
 
 theorem weakReduction_quietTimes_mem_window (hΛ : 1 ≤ D.Λ)
     (h : IsWeakReduction P φ₀ hφ₀ n M J K r a T θ stage tq U Uw Uk)
@@ -851,24 +851,24 @@ def weakRootStage (D : OCData) (Dm : ℕ) (b : ℝ) (j₀ Mtop r : ℕ)
     { Γ := fun _ _ => Empty
       fintypeΓ := fun _ _ => inferInstance
       identity := fun _ _ γ => Empty.elim γ
-      piece := fun p => weakNaturalPiece D Mtop Mtop p.1
+      piece := fun p => weakNaturalPiece D Mtop Mtop p.val
       flux := fun _ _ _ _ γ => Empty.elim γ
       flux_periodic := fun _ _ _ _ γ => Empty.elim γ
       flux_zero := fun _ _ _ _ γ => Empty.elim γ
-      weight := fun p => ocCutoff D.α D.q D.Λ Mtop p.1
+      weight := fun p => ocCutoff D.α D.q D.Λ Mtop p.val
       weight_nonneg := fun _ _ => Real.smoothTransition.nonneg _
-      weight_zero := fun p t ht => ocCutoff_zero_off_output D.α D.q D.Λ Mtop hτ p.1 t ht
+      weight_zero := fun p t ht => ocCutoff_zero_off_output D.α D.q D.Λ Mtop hτ p.val t ht
       locally_finite := weak_output_locally_finite D.α D.q D.Λ Mtop hτ
       weight_sum := fun t _ => ocCutoff_finsum_one D.α D.q D.Λ Mtop hτ t }
   prov := fun _ _ γ => Empty.elim γ
-  actual := fun p => ⟨nativeChain Mtop p.1,
-    nativeChain_isCarrier D b j₀ Mtop p.1 2 hi hj p.2 0⟩
+  actual := fun p => ⟨nativeChain Mtop p.val,
+    nativeChain_isCarrier D b j₀ Mtop p.val 2 hi hj p.property 0⟩
   exports := fun {_ _} _ => False
 
 theorem weakRootStage_isNatural (D : OCData) (Dm : ℕ) (b : ℝ) (j₀ Mtop r : ℕ)
     (hi : 1 ≤ Mtop) (hj : j₀ ≤ Mtop) (hτ : 0 < ocTau D.α D.q D.Λ Mtop) :
     (weakRootStage D Dm b j₀ Mtop r hi hj hτ).IsNatural Mtop := by
-  refine ⟨fun p => weakNaturalPiece_isNatural D Mtop Mtop p.1, fun _ _ => rfl,
+  refine ⟨fun p => weakNaturalPiece_isNatural D Mtop Mtop p.val, fun _ _ => rfl,
     fun _ => rfl, ?_⟩
   intro v u γ
   exact Empty.elim γ

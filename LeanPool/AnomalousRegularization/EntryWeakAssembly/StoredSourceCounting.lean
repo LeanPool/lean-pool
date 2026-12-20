@@ -36,10 +36,10 @@ theorem weakConstruction_depth (P : ProvParams) (Mn : WeakMenu)
     (i : ℕ) (hi : M ≤ i) (hit : i ≤ M + J) :
     (stage i).fam.HasDepthAtMost (J * Mn.R) := by
   obtain ⟨hb, he⟩ := weakConstruction_rank_bounds P Mn M J r rW stage hc i hi hit
-  apply family_hasDepthAtMost_of_rank (stage i).fam (fun v => weakComponentRank v.1)
+  apply family_hasDepthAtMost_of_rank (stage i).fam (fun v => weakComponentRank v.val)
     (J * Mn.R) _ he
   intro v
-  exact (hb v.1 v.2).trans (Nat.mul_le_mul_right Mn.R (by omega))
+  exact (hb v.val v.property).trans (Nat.mul_le_mul_right Mn.R (by omega))
 
 end AVRegularity.WeakEntryProofs
 end
@@ -754,7 +754,7 @@ variable {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
 /-- Stored size after conjugation by the square root of the prescribed weak masses. -/
 def weakStoredEdgeWeight (G : GenStage D (fun _ => ℝ) Dm b j₀) (N J : ℕ) (η : ℝ)
     (e : LedgerEdge G) : ℝ :=
-  Real.sqrt (weakMass D N J η e.2.1.1 / weakMass D N J η e.1.1) *
+  Real.sqrt (weakMass D N J η e.2.1.val / weakMass D N J η e.1.val) *
     (G.fam.identity e.1 e.2.1 e.2.2).record.size
 
 /-- The sum of the prices of all stored constituent edges in the stage. -/
@@ -786,11 +786,11 @@ theorem weakPath_stored_weight (G : GenStage D (fun _ => ℝ) Dm b j₀) (N J : 
     rw [inv_div_inv]
   have hp := path_normalization_product a ha π
   simp only [pathWeight, hr] at hp
-  have hsrc : π.src = (π.step 0).2.1.1 := by simp [StagePath.src]
-  have htgt : π.tgt = (π.step (Fin.last n)).1.1 := by simp [StagePath.tgt, Fin.last]
+  have hsrc : π.src = (π.step 0).2.1.val := by simp [StagePath.src]
+  have htgt : π.tgt = (π.step (Fin.last n)).1.val := by simp [StagePath.tgt, Fin.last]
   change (∏ i, Real.sqrt (μ (π.step i).2.1 / μ (π.step i).1)) =
-    Real.sqrt (weakMass D N J η (π.step 0).2.1.1 /
-      weakMass D N J η (π.step (Fin.last n)).1.1) at hp
+    Real.sqrt (weakMass D N J η (π.step 0).2.1.val /
+      weakMass D N J η (π.step (Fin.last n)).1.val) at hp
   rw [← hsrc, ← htgt] at hp
   rw [EntryWeakProofs.stagePath_stored_witness_product G P ht π, ← hp,
     ← Finset.prod_mul_distrib]
@@ -1021,8 +1021,8 @@ abbrev WeakStoredSourceCode (G : GenStage D (fun _ => ℝ) Dm b j₀) (N R Din H
 /-- Recover the inherited or eddy weak source represented by the stored code. -/
 def weakStoredCodeDecode (G : GenStage D (fun _ => ℝ) Dm b j₀) (N R Din H : ℕ) :
     WeakStoredSourceCode G N R Din H → WeakSource G
-  | .inl (w, π, n) => .inherited w.1 (π.1.1 + 1) π.2 n.1
-  | .inr (v, w, n) => .eddy v w.1 n.1
+  | .inl (w, π, n) => .inherited w.val (π.1.val + 1) π.2 n.val
+  | .inr (v, w, n) => .eddy v w.val n.val
 
 theorem weakStoredCode_covers (G : GenStage D (fun _ => ℝ) Dm b j₀) (N R Din H : ℕ)
     (hpath : ∀ h, StagePath G h → h ≤ H) (s : WeakSource G) (hs : s.Valid N R Din) :
@@ -1050,14 +1050,14 @@ theorem weakStoredTotal_le_code (P : ProvParams) (Mn : WeakMenu) (J Din H : ℕ)
       ∑ c : WeakStoredSourceCode G Mn.N Mn.R Din H,
         weakStoredSourceWeight G Mn.N J Mn.η0 P rW (weakStoredCodeDecode G Mn.N Mn.R Din H c) := by
   obtain ⟨_, _, _, _, _, e, idx, Cc, Cc0, _, _, _, hd⟩ := hp
-  let src (a : LedgerEdge G') : WeakSource G := (e a.1 a.2.1 a.2.2).1
-  have hv (a : LedgerEdge G') : (src a).Valid Mn.N Mn.R Din := (e a.1 a.2.1 a.2.2).2.1
+  let src (a : LedgerEdge G') : WeakSource G := (e a.1 a.2.1 a.2.2).val
+  have hv (a : LedgerEdge G') : (src a).Valid Mn.N Mn.R Din := (e a.1 a.2.1 a.2.2).property.1
   have hinj : Function.Injective src := by
     rintro ⟨v, u, γ⟩ ⟨v', u', γ'⟩ hh
-    have htarget : v = v' := Subtype.ext ((e v u γ).2.2.2.symm.trans
-      ((congrArg (WeakSource.tgtComp G.level) hh).trans (e v' u' γ').2.2.2))
-    have hsource : u = u' := Subtype.ext ((e v u γ).2.2.1.symm.trans
-      ((congrArg (WeakSource.srcComp G.level) hh).trans (e v' u' γ').2.2.1))
+    have htarget : v = v' := Subtype.ext ((e v u γ).property.2.2.symm.trans
+      ((congrArg (WeakSource.tgtComp G.level) hh).trans (e v' u' γ').property.2.2))
+    have hsource : u = u' := Subtype.ext ((e v u γ).property.2.1.symm.trans
+      ((congrArg (WeakSource.srcComp G.level) hh).trans (e v' u' γ').property.2.1))
     subst v'
     subst u'
     have hγ : γ = γ' := (e v u).injective (Subtype.ext hh)
@@ -1076,7 +1076,7 @@ theorem weakStoredTotal_le_code (P : ProvParams) (Mn : WeakMenu) (J Din H : ℕ)
     have hh := ht' a.1 a.2.1 a.2.2
     rw [(hd a.1 a.2.1 a.2.2).1] at hh
     change Real.sqrt (_ / _) * _ = Real.sqrt (_ / _) * _
-    rw [hh.1.1, (e a.1 a.2.1 a.2.2).2.2.1, (e a.1 a.2.1 a.2.2).2.2.2]
+    rw [hh.1.1, (e a.1 a.2.1 a.2.2).property.2.1, (e a.1 a.2.1 a.2.2).property.2.2]
     rfl
   have hn (c : WeakStoredSourceCode G Mn.N Mn.R Din H) :
       0 ≤ weakStoredSourceWeight G Mn.N J Mn.η0 P rW (weakStoredCodeDecode G Mn.N Mn.R Din H c) :=
@@ -1100,7 +1100,7 @@ theorem weakStoredTotal_passage_le (P : ProvParams) (Mn : WeakMenu) (J Din H : �
     (hpath : ∀ h, StagePath G h → h ≤ H) :
     weakStoredTotal G' Mn.N J Mn.η0 ≤
       (Fintype.card (WeakStoredWords Mn.N Mn.R) : ℝ) * (Mn.N + Din + 1) *
-        ∑ h : Fin H, weakStoredTotal G Mn.N J Mn.η0 ^ (h.1 + 1) +
+        ∑ h : Fin H, weakStoredTotal G Mn.N J Mn.η0 ^ (h.val + 1) +
       (Fintype.card (CompIn G.comps) : ℝ) * Fintype.card (WeakStoredWords Mn.N Mn.R) *
         (Mn.N + 2) * weakStoredEddyWeight D Mn.N J Mn.η0 G.level := by
   refine (weakStoredTotal_le_code P Mn J Din H rW G G' hp ht ht' hN hJ heps hpath).trans ?_
@@ -1109,10 +1109,10 @@ theorem weakStoredTotal_passage_le (P : ProvParams) (Mn : WeakMenu) (J Din H : �
     weakStoredSourceWeight_eddy G Mn.N J Mn.η0 hN hJ heps P rW,
     Finset.sum_const, nsmul_eq_mul, Finset.card_univ, Fintype.card_prod, Fintype.card_fin,
     Nat.cast_mul, Nat.cast_add, Nat.cast_one, Nat.cast_ofNat, ← Finset.mul_sum]
-  have hpows : (∑ h : Fin H, ∑ π : StagePath G (h.1 + 1),
+  have hpows : (∑ h : Fin H, ∑ π : StagePath G (h.val + 1),
       pathWeight (weakStoredEdgeWeight G Mn.N J Mn.η0) π) ≤
-      ∑ h : Fin H, weakStoredTotal G Mn.N J Mn.η0 ^ (h.1 + 1) :=
-    Finset.sum_le_sum (fun h _ => weakStoredPath_sum_le G Mn.N J Mn.η0 (h.1 + 1))
+      ∑ h : Fin H, weakStoredTotal G Mn.N J Mn.η0 ^ (h.val + 1) :=
+    Finset.sum_le_sum (fun h _ => weakStoredPath_sum_le G Mn.N J Mn.η0 (h.val + 1))
   have hh := mul_le_mul_of_nonneg_left hpows
     (by positivity : 0 ≤ (Fintype.card (WeakStoredWords Mn.N Mn.R) : ℝ) * (Mn.N + Din + 1))
   nlinarith only [hh]

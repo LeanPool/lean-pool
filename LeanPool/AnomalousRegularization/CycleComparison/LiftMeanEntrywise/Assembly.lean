@@ -116,9 +116,9 @@ theorem setting_weightedDrift_clamped_measurable (sX sZ : ℕ) (hsZ : 1 ≤ sZ)
     exact (measurable_const.mul (((measurable_pi_apply k₀).comp (P.v_meas y)).comp hproj)).smul
       (measurable_of_all_real_duals _ (fun l => state.coefficient.measurable m hm α v u l X y))
   · intro s
-    exact (setting_normalized_drift_contDiff_one P _ (Set.projIcc a b P.window s).2
+    exact (setting_normalized_drift_contDiff_one P _ (Set.projIcc a b P.window s).property
       k₀).continuous.smul
-      ((hseq.2.2.2.2.2.1 hh hhh q m α v u _ (Set.projIcc a b P.window s).2).1.1 X).continuous
+      ((hseq.2.2.2.2.2.1 hh hhh q m α v u _ (Set.projIcc a b P.window s).property).1.1 X).continuous
 
 include P in
 theorem setting_diagonalMeanFlux_clamped_measurable (sX sZ : ℕ) (hsZ : 1 ≤ sZ)
@@ -177,7 +177,8 @@ theorem setting_sourceFluxMeanLetterCoeff_test_measurable (sX sZ : ℕ) (hsZ : 1
     funext s
     rw [liftApply_sourceFluxMeanLetterCoeff]
     exact sourceFluxMeanCoefficient_apply Q.edge Q.η _ (n - 1) (Cc (hh - 1)) k₀
-      (hcbox _ (Set.projIcc a b P.window s).2) (hΓbox _ (Set.projIcc a b P.window s).2) _ hf
+      (hcbox _ (Set.projIcc a b P.window s).property)
+      (hΓbox _ (Set.projIcc a b P.window s).property) _ hf
       X z v
   rw [he]
   apply fieldCellMean_parameter_measurable
@@ -196,7 +197,7 @@ theorem setting_sourceFluxMeanLetterCoeff_test_measurable (sX sZ : ℕ) (hsZ : 1
       (fun X' z' w => (measurable_pi_apply w).comp
         (state.coefficient.raw_test_measurable A u ξ X' z'))
       (fun s w => ((state.coefficient.raw_test_box A u ξ _
-        (Set.projIcc a b P.window s).2).clm_comp (ContinuousLinearMap.proj w)).mono
+        (Set.projIcc a b P.window s).property).clm_comp (ContinuousLinearMap.proj w)).mono
           (by omega) (by omega))
       (fun v' u' d γ hγ α X' z' => (P.coeff_meas v' u' d γ hγ α X' z').comp hproj) k₀ v X y
   · intro s
@@ -213,9 +214,9 @@ theorem setting_sourceFluxMeanLetterCoeff_test_measurable (sX sZ : ℕ) (hsZ : 1
         (fun _ Y => Real.exp ((lam • A) Y) • Pi.single u ξ) (Set.projIcc a b P.window s))
       k₀ 0 0 j
       (fun v' u' d γ hγ α => (P.coeff_smooth v' u' d γ hγ α _
-        (Set.projIcc a b P.window s).2).mono (Nat.zero_le _) (Nat.zero_le _))
+        (Set.projIcc a b P.window s).property).mono (Nat.zero_le _) (Nat.zero_le _))
       (fun w => ((state.coefficient.raw_test_box A u ξ _
-        (Set.projIcc a b P.window s).2).clm_comp (ContinuousLinearMap.proj w)).mono
+        (Set.projIcc a b P.window s).property).clm_comp (ContinuousLinearMap.proj w)).mono
           (by omega) (by omega)) v
     exact (hb.1 X).continuous
 

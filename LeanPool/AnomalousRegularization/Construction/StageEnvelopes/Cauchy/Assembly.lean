@@ -48,15 +48,15 @@ structure CarrierContext (b Δ : ℝ) where
   inner_nonneg : 0 ≤ mres
   reserve_gap : mres + Δ ≤ mcert
   cert_le_two : mcert ≤ 2
-  chain : IsCarrierChain D b j₀ i p.1 mres ch
+  chain : IsCarrierChain D b j₀ i p.val mres ch
   /-- The real scalar context field whose extension is being certified. -/
   f : GenSort.Sem .ctx
   /-- The holomorphic extension of the slot field in the complex chain parameters. -/
   F : OddSlot → ChainData → (n : ℕ) → ℝ → ChainParamsC n → ℂ
-  hol : IsHolExtension D b j₀ i p.1 f (F p)
+  hol : IsHolExtension D b j₀ i p.val f (F p)
   /-- The evaluation time in the pulse window. -/
   t : ℝ
-  time_mem : t ∈ ocPulseWindow D.α D.q D.Λ i p.1
+  time_mem : t ∈ ocPulseWindow D.α D.q D.Λ i p.val
   /-- The order in the Fourier-weighted size estimate. -/
   L : ℕ
   /-- The bound for the holomorphic coefficient size at the certified reserve. -/
@@ -81,8 +81,8 @@ theorem context_exists_normalized_real_mixed_jet_bounds (b Δ : ℝ)
   refine ⟨B, hB, ?_⟩
   intro c q z
   have hm2 : c.mres ≤ 2 := by have := c.reserve_gap.trans c.cert_le_two; linarith only [this, hΔ]
-  have hadm : IsAdmissibleChain c.D b c.j₀ c.i c.p.1 c.ch := carrierChain_mono hb.le hm2 c.chain
-  have hdd : AdmData c.D b c.j₀ c.i c.p.1 c.ch.data c.ch.children.length := ⟨c.ch, hadm, rfl, rfl⟩
+  have hadm : IsAdmissibleChain c.D b c.j₀ c.i c.p.val c.ch := carrierChain_mono hb.le hm2 c.chain
+  have hdd : AdmData c.D b c.j₀ c.i c.p.val c.ch.data c.ch.children.length := ⟨c.ch, hadm, rfl, rfl⟩
   have hx := paramsC_mem_inner_carrier c.env.hΛ1 hb c.inner_nonneg c.chain 0
   let g : Vec 2 → Vec 2 → ℂ := fun X z => normalizedRecenteredCarrierFunction
     (D := c.D) (dd := c.ch.data) (c.F c.p c.ch.data c.ch.children.length c.t)
@@ -293,11 +293,11 @@ structure StageScalarCertificate (G : GenStage D hr Dm b j₀) (k : InvConsts)
   f : OddSlot → GenSort.Sem .ctx
   /-- The holomorphic extension of the slot field in the complex chain parameters. -/
   F : OddSlot → ChainData → (n : ℕ) → ℝ → ChainParamsC n → ℂ
-  hol : ∀ p, IsHolExtension D b j₀ G.level p.1 (f p) (F p)
+  hol : ∀ p, IsHolExtension D b j₀ G.level p.val (f p) (F p)
   realize : ∀ p (ctx : StageCtx D b j₀ G.level p) t,
-    t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1 → ∀ X z,
+    t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val → ∀ X z,
     G.fam.flux p ctx v u γ d I t X z c =
-      if IsAdmissibleChain D b j₀ G.level p.1 (ctx.val.recenter D (D.eps (G.level - 1) • X))
+      if IsAdmissibleChain D b j₀ G.level p.val (ctx.val.recenter D (D.eps (G.level - 1) • X))
       then f p t (ctx.val.recenter D (D.eps (G.level - 1) • X)) z else 0
   nonneg : 0 ≤ θ
   modes : ctxSize D b j₀ G.level F (compReserve k v.val) k.Lstar ≤ ENNReal.ofReal θ
@@ -499,7 +499,7 @@ theorem context_carrier_scaled_jets : ContextCarrierScaledJetStatement := by
   have hm2 : mres ≤ 2 := hinput.inner_le.trans (p.gap.le.trans p.cert_le_two)
   have hE : 0 < D.eps (G.level - 1) := Construction.Stream.ocEpsilon_pos env.hΛ1
   have he : 0 < D.eps G.level := Construction.Stream.ocEpsilon_pos env.hΛ1
-  have hgap (v : CompIn G.comps) : mres + Δ ≤ compReserve k v.1 := by
+  have hgap (v : CompIn G.comps) : mres + Δ ≤ compReserve k v.val := by
     have hh := hinput.inner_le
     have hc := hinput.reserve_le v
     dsimp only [Δ]
@@ -508,7 +508,7 @@ theorem context_carrier_scaled_jets : ContextCarrierScaledJetStatement := by
     max_le_max hinput.slow_order (Nat.add_le_add hinput.slot_order hinput.molecular_order)
   have hQ : max k.Lan k.Ks ≤ Q := max_le_max hinput.fast_order hinput.slot_order
   have htime (p : OddSlot) {t : ℝ} (ht : t ∈ (G.fam.piece p).output) :
-      t ∈ ocPulseWindow D.α D.q D.Λ G.level p.1 := by
+      t ∈ ocPulseWindow D.α D.q D.Λ G.level p.val := by
     obtain ⟨M, hM⟩ := hinput.natural
     rwa [← (hM.1 p).2.1]
   have hcert (v u : CompIn G.comps) (γ : G.fam.Γ v u) d (I : DerivativeWord2 (d - 1)) :

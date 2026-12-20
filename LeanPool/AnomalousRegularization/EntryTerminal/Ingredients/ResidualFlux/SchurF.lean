@@ -893,10 +893,10 @@ theorem schurW_at
     (hS : max (Cχ * c.D.eps M ^ A.χw) 0 ≤ 1 / 2) :
     SchurBound (Ak * (((insert [] (wordsUpTo A.alph (A.RT + 1))).card : ℝ) *
         (4 * Cw * max (Cχ * c.D.eps M ^ A.χw) 0)))
-      (kernelSchurMatrix (G := fun _ j _ => ScalarH j.1.root) (c.D.κ (M - 1))
+      (kernelSchurMatrix (G := fun _ j _ => ScalarH j.val.root) (c.D.κ (M - 1))
         (c.D.termRho cr M) (c.Gt'.mass c.lawT) (kc + 2 * A.pT) A.Dt c.tp (c.a + A.T₀)
         (fun _ => 1) (fun _ _ _ => c.D.termRW A.σw M)
-        (fun _ j _ => ContinuousLinearMap.id ℝ (ScalarH j.1.root))
+        (fun _ j _ => ContinuousLinearMap.id ℝ (ScalarH j.val.root))
         (filtCoeff c.Gt' (filterEdgeW c))) := by
   classical
   have hprice := price_all c x hV hΛ hCH hΥ hcar hX hZ hj hM2 hρε hCL (kc + 2 * A.pT)
@@ -983,7 +983,7 @@ theorem schurW_at
     unfold OCData.termRW
     positivity
   have hk := AVRegularity.Construction.StageKernelPrice.kernel_schur_of_identity_prices
-    (ι := CompIn c.Gt'.comps) (h := fun v => ScalarH v.1.root)
+    (ι := CompIn c.Gt'.comps) (h := fun v => ScalarH v.val.root)
     (Γ := c.Gt'.fam.Γ) (G := fun _ j _ => ScalarH j.val.root)
     (c.D.κ (M - 1)) (c.D.termRho cr M) (fun v => c.Gt'.mass c.lawT v) (kc + 2 * A.pT) A.Dt
     c.tp (c.a + A.T₀) (fun _ => 1) (fun _ _ _ => c.D.termRW A.σw M)
@@ -1051,10 +1051,10 @@ theorem schurF_at
           ((1 + Real.sqrt ((c.lawT.wordCount : ℝ) / c.lawT.cH)) *
             c.D.eps (M - 1) ^ (ocDelta c.D.α c.D.q - A.η₀ - A.η₀ / 4 -
               A.tT * (termExcess A.NT A.pT A.alph : ℝ))))))
-      (kernelSchurMatrix (G := fun _ j _ => ScalarH j.1.root) (c.D.κ (M - 1))
+      (kernelSchurMatrix (G := fun _ j _ => ScalarH j.val.root) (c.D.κ (M - 1))
         (c.D.termRho cr M) (c.Gt'.mass c.lawT) (kc + 2 * A.pT) A.Dt c.tp (c.a + A.T₀)
         (fun _ => 1) (fun _ _ _ => c.D.termRNew cr A.tT M)
-        (fun _ j _ => ContinuousLinearMap.id ℝ (ScalarH j.1.root))
+        (fun _ j _ => ContinuousLinearMap.id ℝ (ScalarH j.val.root))
         (filtCoeff c.Gt' (filterEdgeF c))) := by
   classical
   have hprice := price_all c x hV hΛ hCH hΥ hcar hX hZ hj hM2 hρε hCL (kc + 2 * A.pT)
@@ -1163,7 +1163,7 @@ theorem schurF_at
     unfold OCData.termRNew
     positivity
   have hk := AVRegularity.Construction.StageKernelPrice.kernel_schur_of_identity_prices
-    (ι := CompIn c.Gt'.comps) (h := fun v => ScalarH v.1.root)
+    (ι := CompIn c.Gt'.comps) (h := fun v => ScalarH v.val.root)
     (Γ := c.Gt'.fam.Γ) (G := fun _ j _ => ScalarH j.val.root)
     (c.D.κ (M - 1)) (c.D.termRho cr M) (fun v => c.Gt'.mass c.lawT v) (kc + 2 * A.pT) A.Dt
     c.tp (c.a + A.T₀) (fun _ => 1) (fun _ _ _ => c.D.termRNew cr A.tT M)

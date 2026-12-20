@@ -380,7 +380,7 @@ omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem letterTranspose_duality {σ : Type*} (π : ι → ℝ) (hπ : ∀ x, 0 < π x)
     (L : CycleLetter ι h D) (κ : σ → ℕ) (a b : ι → σ) (lo : ℕ) (X₀ : Vec 2) (δ s : ℝ)
     (n d : ℕ) (hd : 1 ≤ d)
-    (hempty : ∀ v u (o : Finset.Icc 2 D), d < o.1 → L.edge v u o = [])
+    (hempty : ∀ v u (o : Finset.Icc 2 D), d < o.val → L.edge v u o = [])
     (W : ∀ u, PlaneHk Set.univ (κ (b u) + 1) (h u)) (Ψ : ∀ v, PlaneHk Set.univ (n + d) (h v))
     (hreg : LetterTermRegular L lo X₀ δ s n d Ψ) :
     ∑ v, (π v)⁻¹ * ∫ z, ∑ k : Fin 2,
@@ -391,13 +391,13 @@ theorem letterTranspose_duality {σ : Type*} (π : ι → ℝ) (hπ : ∀ x, 0 <
           (valueIndex2 n) z) := by
   classical
   -- the leaves
-  have hsrc : ∀ v u (o : admissibleOrders κ D (a v) (b u)), o.1 - 1 ≤ κ (b u) + 1 := by
+  have hsrc : ∀ v u (o : admissibleOrders κ D (a v) (b u)), o.val - 1 ≤ κ (b u) + 1 := by
     intro v u o
     have := admissible_letter_source_reserve κ D (a v) (b u) o
     omega
   let Fl := fun (v u : ι) (o : admissibleOrders κ D (a v) (b u))
       (q : Fin (L.edge v u (admissibleLetterOrder κ D (a v) (b u) o)).length) (α : DerivativeWord2
-        (o.1 - 1)) (k : Fin 2)
+        (o.val - 1)) (k : Fin 2)
       (z : Vec 2) =>
     letterCoeff L lo X₀ δ s v u (admissibleLetterOrder κ D (a v) (b u) o) q α k z *
       inner ℝ (((L.edge v u (admissibleLetterOrder κ D (a v) (b u) o)).get q).map
@@ -405,7 +405,7 @@ theorem letterTranspose_duality {σ : Type*} (π : ι → ℝ) (hπ : ∀ x, 0 <
         ((Ψ v).toFunction.jet ⟨⟨1, by omega⟩, fun _ => k⟩ z)
   -- a nonempty edge list has order at most `d`
   have hle : ∀ v u (o : admissibleOrders κ D (a v) (b u))
-      (q : Fin (L.edge v u (admissibleLetterOrder κ D (a v) (b u) o)).length), o.1 ≤ d := by
+      (q : Fin (L.edge v u (admissibleLetterOrder κ D (a v) (b u) o)).length), o.val ≤ d := by
     intro v u o q
     by_contra hcon
     have he := hempty v u (admissibleLetterOrder κ D (a v) (b u) o)
@@ -421,7 +421,7 @@ theorem letterTranspose_duality {σ : Type*} (π : ι → ℝ) (hπ : ∀ x, 0 <
       n d hod (hsrc v u o) (W u)
       (Ψ v) hC ρ hρ hA
   have hFl_dual : ∀ v u o q α k, ∫ z, Fl v u o q α k z =
-      (-1) ^ (o.1 - 1) * ∫ z, inner ℝ ((W u).toFunction.jet (valueIndex2 (κ (b u) + 1)) z)
+      (-1) ^ (o.val - 1) * ∫ z, inner ℝ ((W u).toFunction.jet (valueIndex2 (κ (b u) + 1)) z)
         (letterTransposeTermJet L lo X₀ δ s v u (admissibleLetterOrder κ D (a v) (b u) o) q α k n d
           (hle v u o q)
           (Ψ v).toFunction.jet (valueIndex2 n) z) := by
@@ -431,9 +431,9 @@ theorem letterTranspose_duality {σ : Type*} (π : ι → ℝ) (hπ : ∀ x, 0 <
     exact letterTransposeTerm_duality L lo X₀ δ s v u (admissibleLetterOrder κ D (a v) (b u) o) q α
       k n d hod (hsrc v u o) (W u)
       (Ψ v) hC ρ hρ hA
-  have hT_int : ∀ v u (o : admissibleOrders κ D (a v) (b u)) (hod : o.1 ≤ d)
+  have hT_int : ∀ v u (o : admissibleOrders κ D (a v) (b u)) (hod : o.val ≤ d)
       (q : Fin (L.edge v u (admissibleLetterOrder κ D (a v) (b u) o)).length)
-      (α : DerivativeWord2 (o.1 - 1)) (k : Fin 2), Integrable (fun z =>
+      (α : DerivativeWord2 (o.val - 1)) (k : Fin 2), Integrable (fun z =>
       inner ℝ ((W u).toFunction.jet (valueIndex2 (κ (b u) + 1)) z)
         (letterTransposeTermJet L lo X₀ δ s v u (admissibleLetterOrder κ D (a v) (b u) o) q α k n d
           hod
@@ -449,7 +449,7 @@ theorem letterTranspose_duality {σ : Type*} (π : ι → ℝ) (hπ : ∀ x, 0 <
         ((Ψ v).toFunction.jet ⟨⟨1, by omega⟩, fun _ => k⟩ z) =
       ∑ u, ∑ o : admissibleOrders κ D (a v) (b u),
         ∑ q : Fin (L.edge v u (admissibleLetterOrder κ D (a v) (b u) o)).length, ∑ α :
-          DerivativeWord2 (o.1 - 1), ∑ k : Fin 2,
+          DerivativeWord2 (o.val - 1), ∑ k : Fin 2,
           ∫ z, Fl v u o q α k z := by
     intro v
     rw [show (fun z => ∑ k : Fin 2,
@@ -457,7 +457,7 @@ theorem letterTranspose_duality {σ : Type*} (π : ι → ℝ) (hπ : ∀ x, 0 <
           ((Ψ v).toFunction.jet ⟨⟨1, by omega⟩, fun _ => k⟩ z)) =
         fun z => ∑ u, ∑ o : admissibleOrders κ D (a v) (b u),
           ∑ q : Fin (L.edge v u (admissibleLetterOrder κ D (a v) (b u) o)).length, ∑ α :
-            DerivativeWord2 (o.1 - 1),
+            DerivativeWord2 (o.val - 1),
             ∑ k : Fin 2, Fl v u o q α k z from
       funext fun z => letterAdmissibleFlux_inner_expand L κ (a v) b v lo X₀ δ W s z _]
     rw [integral_finsetSum _ fun u _ => integrable_finsetSum _ fun o _ =>
@@ -478,9 +478,9 @@ theorem letterTranspose_duality {σ : Type*} (π : ι → ℝ) (hπ : ∀ x, 0 <
       (letterTransposeJet π L κ a b lo X₀ δ s n d (fun v => (Ψ v).toFunction.jet) u
         (valueIndex2 n) z) =
       ∑ v, ∑ o : admissibleOrders κ D (a v) (b u),
-        if hod : o.1 ≤ d then ((-1 : ℝ) ^ (o.1 - 1) * (π u / π v)) *
+        if hod : o.val ≤ d then ((-1 : ℝ) ^ (o.val - 1) * (π u / π v)) *
           ∑ q : Fin (L.edge v u (admissibleLetterOrder κ D (a v) (b u) o)).length, ∑ α :
-            DerivativeWord2 (o.1 - 1),
+            DerivativeWord2 (o.val - 1),
             ∑ k : Fin 2, ∫ z, inner ℝ ((W u).toFunction.jet (valueIndex2 (κ (b u) + 1)) z)
               (letterTransposeTermJet L lo X₀ δ s v u (admissibleLetterOrder κ D (a v) (b u) o) q α
                 k n d hod
@@ -489,15 +489,15 @@ theorem letterTranspose_duality {σ : Type*} (π : ι → ℝ) (hπ : ∀ x, 0 <
     intro u
     have hint : ∀ v (o : admissibleOrders κ D (a v) (b u)), Integrable (fun z =>
         inner ℝ ((W u).toFunction.jet (valueIndex2 (κ (b u) + 1)) z)
-          (if hod : o.1 ≤ d then ((-1 : ℝ) ^ (o.1 - 1) * (π u / π v)) •
+          (if hod : o.val ≤ d then ((-1 : ℝ) ^ (o.val - 1) * (π u / π v)) •
             ∑ q : Fin (L.edge v u (admissibleLetterOrder κ D (a v) (b u) o)).length, ∑ α :
-              DerivativeWord2 (o.1 - 1),
+              DerivativeWord2 (o.val - 1),
               ∑ k : Fin 2, letterTransposeTermJet L lo X₀ δ s v u (admissibleLetterOrder κ D (a v)
                 (b u) o) q α k n d hod
                 (Ψ v).toFunction.jet (valueIndex2 n) z
           else 0)) volume := by
       intro v o
-      by_cases hod : o.1 ≤ d
+      by_cases hod : o.val ≤ d
       · simp only [hod, dite_true, inner_smul_right, inner_sum]
         exact (integrable_finsetSum _ fun q _ => integrable_finsetSum _ fun α _ =>
           integrable_finsetSum _ fun k _ => hT_int v u o hod q α k).const_mul _
@@ -508,7 +508,7 @@ theorem letterTranspose_duality {σ : Type*} (π : ι → ℝ) (hπ : ∀ x, 0 <
     refine Finset.sum_congr rfl fun v _ => ?_
     rw [integral_finsetSum _ fun o _ => hint v o]
     refine Finset.sum_congr rfl fun o _ => ?_
-    by_cases hod : o.1 ≤ d
+    by_cases hod : o.val ≤ d
     · simp only [hod, dite_true, inner_smul_right, inner_sum]
       rw [integral_const_mul]
       congr 1
@@ -526,7 +526,7 @@ theorem letterTranspose_duality {σ : Type*} (π : ι → ℝ) (hπ : ∀ x, 0 <
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun u _ => Finset.sum_congr rfl fun v _ =>
     Finset.sum_congr rfl fun o _ => ?_
-  by_cases hod : o.1 ≤ d
+  by_cases hod : o.val ≤ d
   · simp only [hod, dite_true, Finset.mul_sum]
     have hu := (hπ u).ne'
     have hv := (hπ v).ne'
@@ -676,10 +676,10 @@ theorem letterTransposeHk_jet_ae {σ : Type*} (π : ι → ℝ) (L : CycleLetter
     (letterTransposeHk π L κ a b lo X₀ δ s n d Ψ hreg u).toFunction.jet idx =ᵐ[volume]
       letterTransposeJet π L κ a b lo X₀ δ s n d (fun v => (Ψ v).toFunction.jet) u idx := by
   have hterm : ∀ v (o : admissibleOrders κ D (a v) (b u)),
-      (if hod : o.1 ≤ d then
-        ((-1 : ℝ) ^ (o.1 - 1) * (π u / π v)) •
+      (if hod : o.val ≤ d then
+        ((-1 : ℝ) ^ (o.val - 1) * (π u / π v)) •
           ∑ q : Fin (L.edge v u (admissibleLetterOrder κ D (a v) (b u) o)).length,
-            ∑ α : DerivativeWord2 (o.1 - 1), ∑ k : Fin 2,
+            ∑ α : DerivativeWord2 (o.val - 1), ∑ k : Fin 2,
               letterTransposeTermHk L lo X₀ δ s v u (admissibleLetterOrder κ D (a v) (b u) o) q α
                 k n d hod (Ψ v)
                 (hreg v u (admissibleLetterOrder κ D (a v) (b u) o) hod q α k).1
@@ -689,17 +689,17 @@ theorem letterTransposeHk_jet_ae {σ : Type*} (π : ι → ℝ) (L : CycleLetter
                 (hreg v u (admissibleLetterOrder κ D (a v) (b u) o) hod q α
                   k).2.choose_spec.choose_spec.2
       else (0 : PlaneHk Set.univ n (h u))).toFunction.jet idx =ᵐ[volume]
-      fun x => if hod : o.1 ≤ d then ((-1 : ℝ) ^ (o.1 - 1) * (π u / π v)) •
+      fun x => if hod : o.val ≤ d then ((-1 : ℝ) ^ (o.val - 1) * (π u / π v)) •
         ∑ q : Fin (L.edge v u (admissibleLetterOrder κ D (a v) (b u) o)).length,
-          ∑ α : DerivativeWord2 (o.1 - 1), ∑ k : Fin 2,
+          ∑ α : DerivativeWord2 (o.val - 1), ∑ k : Fin 2,
             letterTransposeTermJet L lo X₀ δ s v u (admissibleLetterOrder κ D (a v) (b u) o) q α k
               n d hod (Ψ v).toFunction.jet idx x
       else 0 := by
     intro v o
-    by_cases hod : o.1 ≤ d
+    by_cases hod : o.val ≤ d
     · simp only [hod, dite_true]
       refine (planeHk_jet_smul_ae _ _ idx).trans ?_
-      refine Filter.EventuallyEq.fun_comp ?_ (fun y => ((-1 : ℝ) ^ (o.1 - 1) * (π u / π v)) • y)
+      refine Filter.EventuallyEq.fun_comp ?_ (fun y => ((-1 : ℝ) ^ (o.val - 1) * (π u / π v)) • y)
       refine (planeHk_jet_sum_ae _ idx).trans ?_
       refine ae_finsetSum_congr fun q => (planeHk_jet_sum_ae _ idx).trans ?_
       refine ae_finsetSum_congr fun α => (planeHk_jet_sum_ae _ idx).trans ?_

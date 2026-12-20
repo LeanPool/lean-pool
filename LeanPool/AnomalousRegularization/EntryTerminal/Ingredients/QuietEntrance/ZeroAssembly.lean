@@ -198,11 +198,11 @@ restated for the slot `k`), together with the lift recursion of `CcT k` from its
 on the window of the slot. -/
 def QESlotSetting {Dt : ℕ} {bw : ℝ} {j₀ : ℕ} (D : OCData) (M : ℕ)
     (Gw : GenStage D ScalarH Dt bw j₀) (law : BirthLaw) (cr Θmax : ℝ) (N H : ℕ) (O : QEOrders)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.val.root))
     (k : ℤ) (hk : Odd k) : Prop :=
   ∃ (price : CompIn Gw.comps → CompIn Gw.comps → ℝ) (Θ : ℝ)
     (hKD : O.Ksrc ≤ Dt) (_ : Θ ≤ Θmax) (Cc' : ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH
-      v.1.root)),
+      v.val.root)),
     IsLiftSetting
       (restrictLiftData O.Ksrc hKD
         {familyLiftData D M k (nativeChain M k) (cr * liftLength D M)
@@ -253,7 +253,7 @@ def QELiftSettingStatement : Prop :=
   ∀ (a : ℝ) (lawW : BirthLaw) (PW : ProvParams) (Gw : GenStage D ScalarH A.Dt A.bw j₀) (aM : ℝ),
     IsWeakStage lawW PW A.φ₀ A.hφ₀ M (M + A.Jw) A.Jw A.dW A.DW nW kW a A.T₀ A.σw CL Cχ A.χw
       Gw aM →
-  ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.1.root)),
+  ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.val.root)),
     (∀ (k : ℤ) (hk : Odd k),
       IsLiftSequence (familyLiftData D M k (nativeChain M k) (cr * liftLength D M)
           (Gw.fam.fiber ⟨k, hk⟩ (Gw.actual ⟨k, hk⟩)))
@@ -281,8 +281,8 @@ def QEOperatorSmallStatement : Prop :=
   ∀ tp : ℝ, aM + ocTauP D.α D.q D.Λ M ≤ tp → tp ≤ a + A.T₀ →
     Set.Icc (tp - ocTauP D.α D.q D.Λ M) (tp + ocTauP D.α D.q D.Λ M) ⊆
       ocQuietTimes D.α D.q D.Λ D.ζ M →
-  ∀ (g : ∀ v : CompIn Gw.comps, TorusHk (A.Khat Kout) (ScalarH v.1.root))
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.1.root)),
+  ∀ (g : ∀ v : CompIn Gw.comps, TorusHk (A.Khat Kout) (ScalarH v.val.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.val.root)),
     (∀ (k : ℤ) (hk : Odd k),
       IsLiftSequence (familyLiftData D M k (nativeChain M k) (cr * liftLength D M)
           (Gw.fam.fiber ⟨k, hk⟩ (Gw.actual ⟨k, hk⟩)))
@@ -290,10 +290,10 @@ def QEOperatorSmallStatement : Prop :=
         ((((k : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ M) / D.cellScaleSq M) A.NT A.dW (CcT k)) →
     (∀ (k : ℤ) (hk : Odd k), QESlotSetting D M Gw lawW cr (Cχ * D.eps M ^ A.χw) A.NT A.dW O CcT k
       hk) →
-  ∀ (aRep : ℝ → Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.1.root),
+  ∀ (aRep : ℝ → Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.val.root),
     (∀ v, IsClassicalRep (truncateTorusHk (Nat.sub_le (A.Khat Kout) (2 * A.pT)) (g v))
       (fun x => aRep tp x v) (A.Khat Kout - 2 * A.pT)) →
-  ∀ Δ : ∀ v : CompIn Gw.comps, TorusHk A.k₀ (ScalarH v.1.root),
+  ∀ Δ : ∀ v : CompIn Gw.comps, TorusHk A.k₀ (ScalarH v.val.root),
     (∀ v, (Δ v).toFunction.jet (valueIndex2 A.k₀) =ᵐ[volume.restrict AVenhance.unitCube]
       fun x => aRep tp x v - termLiftedRep Gw M A.NT A.dW cr CcT aRep tp x v) →
     weightedNorm (D.termRStar cK M) (Gw.mass lawW) (fun _ => 1) Δ ≤
@@ -391,10 +391,10 @@ theorem qe_liftSetting : QELiftSettingStatement := by
   rw [← hlev] at key
   obtain ⟨hρ, hcell, hlam⟩ := key
   -- reserves
-  have hres : ∀ v : CompIn Gw.comps, 0 ≤ compReserve kW v.1 :=
-    fun v => (qe_compReserve_bounds kW hG0 v.1 (hroot v)).1
-  have hres2 : ∀ v : CompIn Gw.comps, compReserve kW v.1 ≤ 2 :=
-    fun v => (qe_compReserve_bounds kW hG0 v.1 (hroot v)).2
+  have hres : ∀ v : CompIn Gw.comps, 0 ≤ compReserve kW v.val :=
+    fun v => (qe_compReserve_bounds kW hG0 v.val (hroot v)).1
+  have hres2 : ∀ v : CompIn Gw.comps, compReserve kW v.val ≤ 2 :=
+    fun v => (qe_compReserve_bounds kW hG0 v.val (hroot v)).2
   -- record lengths
   have hlen : ∀ v u γ, 1 ≤ (Gw.fam.identity v u γ).record.birthExcess →
       (Gw.fam.identity v u γ).record.length ≤ D.eps Gw.level := by
@@ -412,7 +412,7 @@ theorem qe_liftSetting : QELiftSettingStatement := by
   have hinv0 := hinv
   obtain ⟨hnat, -, -, -, hpar, hcert, -, -⟩ := hinv
   have hπ : ∀ v : CompIn Gw.comps, 0 < Gw.mass lawW v :=
-    fun v => Construction.Preservation.Buffer.birth_compMass_pos hqD hΛD lawW v.1
+    fun v => Construction.Preservation.Buffer.birth_compMass_pos hqD hΛD lawW v.val
   have hεpos : 0 ≤ D.eps (Gw.level - 1) :=
     le_of_lt (Construction.Stream.ocEpsilon_pos (q := D.q) (Λ := D.Λ) (by omega))
   have hsrc' := hsrc ScalarH D A.Dt j₀ Gw lawW PW _ _ A.φ₀ A.hφ₀ (M + A.Jw) kW aM (a + A.T₀) _ _
@@ -482,7 +482,7 @@ theorem terminalQuietEntrance_of (h1 : QELiftSettingStatement) (h2 : QEOperatorS
       (fun v t => truncateTorusHk (Nat.zero_le A.k₀) (û v t)) := by
     refine ⟨hlift.1, hlift.2.1, fun v t ht => ?_⟩
     exact (qe_value_trunc (Nat.zero_le A.k₀) (û v t)).trans (hlift.2.2 v t ht)
-  have hroot : ∀ v : CompIn Gw.comps, v.1.births = [] := hW.2.2.2.2.1
+  have hroot : ∀ v : CompIn Gw.comps, v.val.births = [] := hW.2.2.2.2.1
   obtain ⟨-, hrep, -, -⟩ := Providers.entry_terminal_initial_value Gw Gt M A.pT (A.Khat Kout) A.NT
     A.dW sXT sZT A.η₀ tp (a + A.T₀) cr htp hroot hsub g Z₀ Z htr hZ CcT PZ aRep _ hlift0
   have hk0 : A.k₀ ≤ A.Khat Kout :=
@@ -605,7 +605,7 @@ theorem qz_slot_isQuietOn {ι : Type*} {h : ι → Type*} [∀ i, NormedAddCommG
       rw [min_eq_right hsab.2, max_eq_right hsab.1]
     change γ₁.coeff w (max a (min b s)) X z = γ₁.coeff w (max a (min b s)) X z'
     rw [hmax, hc]
-    exact hquiet p ctx v u γ₀ d.1 w (Dd.cellScaleSq m * s) (hS s hs).2
+    exact hquiet p ctx v u γ₀ d.val w (Dd.cellScaleSq m * s) (hS s hs).2
       ((ρ / Dd.eps (m - 1)) • X) z z'
 
 end AVRegularity.EntryTerminal.QuietEntrance
@@ -676,7 +676,7 @@ theorem qz_cc_vanish {X : TermConstruction} (A : TermArgs X) (hΛ128 : 128 ≤ A
       Gw aM) {tp : ℝ} (haM : aM + ocTauP D.α D.q D.Λ M ≤ tp) (htp : tp ≤ a + A.T₀)
     (hcol : Set.Icc (tp - ocTauP D.α D.q D.Λ M) (tp + ocTauP D.α D.q D.Λ M) ⊆
       ocQuietTimes D.α D.q D.Λ D.ζ M)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.1.root))
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.val.root))
     (hset : ∀ (k : ℤ) (hk : Odd k),
       QESlotSetting D M Gw lawW cr (Cχ * D.eps M ^ A.χw) A.NT A.dW O CcT k hk)
     {k : ℤ} (hkobs : k ∈ ocObsPulses D.α D.q D.Λ M tp tp)
@@ -692,7 +692,7 @@ theorem qz_cc_vanish {X : TermConstruction} (A : TermArgs X) (hΛ128 : 128 ≤ A
   obtain ⟨hnat, -, -, -, -, -, -, -, -, -, -, -, hfast, -⟩ := hinv
   have hfastM : Gw.fam.IsFastIndependentOn
       (ocTrimmedQuietTimes D.α D.q D.Λ D.ζ M ∩ Set.Icc aM (a + A.T₀)) := hlev ▸ hfast
-  have hout : ∀ p, (Gw.fam.piece p).output = ocPulseWindow D.α D.q D.Λ M p.1 := fun p =>
+  have hout : ∀ p, (Gw.fam.piece p).output = ocPulseWindow D.α D.q D.Λ M p.val := fun p =>
     hlev ▸ (hnat.1 p).2.1
   have hτ : 0 < ocTau D.α D.q D.Λ M := Construction.Stream.ocTau_pos hΛ1
   have hLge : (5 : ℝ) ≤ (ocL D.α D.q D.Λ M : ℝ) := by
@@ -876,8 +876,8 @@ theorem qz_mem_obs {α q : ℝ} {Λ m : ℕ} (hτ : 0 < ocTau α q Λ m) {k : �
 lifts of the observed slots with nonvanishing cutoff vanish at the cell time of `t_p`. -/
 theorem qz_lifted_rep_eq {Dt : ℕ} {bw : ℝ} {j₀ : ℕ} (D : OCData) (M : ℕ)
     (Gw : GenStage D ScalarH Dt bw j₀) (N H sXT sZT : ℕ) (cr tp : ℝ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.1.root))
-    (aRep : ℝ → Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.1.root) (x : Vec 2)
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.val.root))
+    (aRep : ℝ → Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.val.root) (x : Vec 2)
     (hτ : 0 < ocTau D.α D.q D.Λ M) (hcs : D.cellScaleSq M ≠ 0) (hρ : cr * liftLength D M ≠ 0)
     (hseq : ∀ (k : ℤ) (hk : Odd k),
       IsLiftSequence (familyLiftData D M k (nativeChain M k) (cr * liftLength D M)
@@ -956,9 +956,9 @@ end Zero
 
 /-- The weighted norm of the zero family is zero. -/
 theorem qz_weightedNorm_zero {S : Finset Comp} (K : ℕ) (ρ : ℝ) (π w : CompIn S → ℝ) :
-    weightedNorm ρ π w (fun v => (0 : TorusHk K (ScalarH v.1.root))) = 0 := by
+    weightedNorm ρ π w (fun v => (0 : TorusHk K (ScalarH v.val.root))) = 0 := by
   unfold weightedNorm
-  rw [show (fun v : CompIn S => (0 : TorusHk K (ScalarH v.1.root)).val) = 0 from rfl,
+  rw [show (fun v : CompIn S => (0 : TorusHk K (ScalarH v.val.root)).val) = 0 from rfl,
     CycleJointProofs.massNormSq_zero, Real.sqrt_zero]
 
 /-- **Part 2 of the quiet entrance, as an exact zero**: the operator `T - I` vanishes at the quiet
@@ -979,7 +979,7 @@ theorem qz_operatorSmall : QEOperatorSmallStatement := by
     (k := k) hk hcut
   have heq : ∀ x, termLiftedRep Gw M A.NT A.dW cr CcT aRep tp x = aRep tp x := fun x =>
     qz_lifted_rep_eq D M Gw A.NT A.dW sXT sZT cr tp CcT aRep x hτ hcs.ne' hρ.ne' hCcT hvan
-  have hΔ0 : Δ = fun v => (0 : TorusHk A.k₀ (ScalarH v.1.root)) := by
+  have hΔ0 : Δ = fun v => (0 : TorusHk A.k₀ (ScalarH v.val.root)) := by
     funext v
     refine qz_torusHk_zero_of_value _ ?_
     filter_upwards [hΔ v] with x hx

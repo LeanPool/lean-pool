@@ -159,7 +159,7 @@ theorem memLp_orderedDerivative_of_weightedJetNorm_ne_top (π : ι → ℝ) (hπ
       ENNReal.ofReal (r ^ a' / (a'.factorial : ℝ)) * (∑ v, ENNReal.ofReal ((π v)⁻¹) *
         eLpNorm (fun z => (1 + s ^ 2 * (z 0 ^ 2 + z 1 ^ 2)) ^ (p / 2) *
           Real.sqrt (∑ w : DerivativeWord2 a', ‖orderedDerivative w (g v) z‖ ^ 2)) 2 volume ^ 2) ^
-          (1 / 2 : ℝ)) (fun _ _ => zero_le) (Finset.mem_range.2 a.1.2)))
+          (1 / 2 : ℝ)) (fun _ _ => zero_le) (Finset.mem_range.2 a.1.isLt)))
     rw [hv, ENNReal.top_rpow_of_pos (by norm_num), ENNReal.mul_top hc]
   refine lt_of_le_of_lt (eLpNorm_mono_real hcont.aestronglyMeasurable fun z => ?_) hEfin.lt_top
   have hb : 1 ≤ 1 + s ^ 2 * (z 0 ^ 2 + z 1 ^ 2) := by

@@ -138,7 +138,7 @@ theorem weakIncoming_root {plan : WeakPassagePlan} {B : WeakCoefficientBase}
     (r : WeakPassageRun c) :
     ∃ (w : ∀ v : CompIn (c.stage (c.M + A.Jw)).comps, ℝ → TorusHk (0 + 1) (ScalarH v.val.root))
       (Y : ∀ v u (_ : (c.stage (c.M + A.Jw)).fam.Γ v u), ℝ →
-        TorusHk (0 + (1 + A.Jw * A.Nw) - 1) (ScalarH u.1.root)),
+        TorusHk (0 + (1 + A.Jw * A.Nw) - 1) (ScalarH u.val.root)),
       WeakErrSol c r (c.M + A.Jw) (weakIncomingInit r (c.M + A.Jw)) (fun _ _ => 0)
         (fun _ _ => 0) (weakIncomingVal r (c.M + A.Jw)) w Y := by
   obtain ⟨u', w', hsol, hval⟩ := weakIncoming_root_scalar c r

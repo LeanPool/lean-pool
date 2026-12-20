@@ -33,27 +33,27 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 omit [∀ r, FiniteDimensional ℝ (hr r)] in
 /-- A diagonal lift has no positive-grade flux when the source orders are empty. -/
 theorem small_diagonal_flux_zero (hD : Dm < 2)
-    (Q : LiftOperatorData (CompIn G.comps) (fun v => hr v.1.root) Dm)
+    (Q : LiftOperatorData (CompIn G.comps) (fun v => hr v.val.root) Dm)
     (c : ℕ → ℕ → LiftCoeff (Fin 1) (fun _ : Fin 1 => ℝ))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (g n : ℕ) (t : ℝ) :
-    liftFluxX Q (HLZero.hlDiagCoeff (fun v : CompIn G.comps => hr v.1.root) c)
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (g n : ℕ) (t : ℝ) :
+    liftFluxX Q (HLZero.hlDiagCoeff (fun v : CompIn G.comps => hr v.val.root) c)
       a (g + 1) n t = 0 := by
   have : IsEmpty (Finset.Icc 2 Dm) := ⟨fun d => by
     have hd := Finset.mem_Icc.mp d.2
     omega⟩
-  have hsource (ε : ℝ) (Φ : Vec 2 → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) :
+  have hsource (ε : ℝ) (Φ : Vec 2 → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) :
       sourceFlux Q.edge Q.η ε t Φ = 0 := by
     funext k X z v
     simp only [sourceFlux, Finset.univ_eq_empty, Finset.sum_empty, Finset.sum_const_zero,
       Pi.zero_apply]
   have ha (n' : ℕ) : liftApply n'
-      (HLZero.hlDiagCoeff (fun v : CompIn G.comps => hr v.1.root) c (g + 1) n') a = 0 :=
+      (HLZero.hlDiagCoeff (fun v : CompIn G.comps => hr v.val.root) c (g + 1) n') a = 0 :=
     liftApply_of_coeff_zero n' _ (fun _ _ _ _ _ _ _ => by
       simp only [HLZero.hlDiagCoeff, Nat.succ_ne_zero, ite_false]) a
   have hfast (j : Fin 2) : fastPartial j
-      (0 : Vec 2 → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) = 0 := fastPartial_zero j
+      (0 : Vec 2 → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) = 0 := fastPartial_zero j
   have hslow (j : Fin 2) : slowPartial j
-      (0 : Vec 2 → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) = 0 := slowPartial_zero j
+      (0 : Vec 2 → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) = 0 := slowPartial_zero j
   funext X z k
   simp only [liftFluxX, ha, hsource, hfast, hslow, Pi.zero_apply,
     smul_zero, Finset.sum_const_zero, sub_zero, add_zero, neg_zero, ite_self,
@@ -819,7 +819,7 @@ def NativeGluedPulseJet (F : Frame D hr Dm bw j₀) : Prop :=
   NativeInput F → ∀ (rs ns : Finset ℕ), rs ⊆ Finset.Icc 0 F.depth →
     ns ⊆ Finset.Icc 2 (F.N + Dm) → ∀ (k : ℤ) (v : CompIn F.G.comps),
     ∃ C : ∀ m : Fin (F.N + Dm + 1), DerivativeWord2 m.val → ∀ u : CompIn F.G.comps,
-        ℝ → Vec 2 → (hr u.1.root →L[ℝ] PiLp 2 (fun _ : Fin 2 => hr v.val.root)),
+        ℝ → Vec 2 → (hr u.val.root →L[ℝ] PiLp 2 (fun _ : Fin 2 => hr v.val.root)),
       (∀ K m α u, NativeUniformCoeff F.tp F.tf K (C m α u)) ∧
       ∀ (a : F.Field), ∀ t ∈ Icc F.tp F.tf,
         (∀ w, ContDiff ℝ ((F.N + Dm : ℕ) : ℕ∞) (fun x => a t x w)) → ∀ x,
@@ -924,7 +924,7 @@ theorem glued_pi {F : Frame D hr Dm bw j₀} (hg : NativeGluedMeanBudgetTight F)
     ClassicalWindowBound F.tp F.tf K (fun t x =>
       menuGluedMeanFlux F.Mn F.G F.m rs ns F.CcT a t x v) :=
   (hg hi rs ns hrs hns a K ha v).map
-    (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 2 => hr v.1.root)).toContinuousLinearMap
+    (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 2 => hr v.val.root)).toContinuousLinearMap
 
 /-- The readout flux at the order `K ≤ N + 3 + 4p`, in the sup-norm product, from the tight
 glued budget. -/
@@ -1055,7 +1055,7 @@ zero. (Same proof as `NativeGluedPulseJet`, with the lift of one pulse in place 
 def NativeGluedLiftJet (F : Frame D hr Dm bw j₀) : Prop :=
   NativeInput F → ∀ v : CompIn F.G.comps,
     ∃ C : ∀ m : Fin (F.N + 1), DerivativeWord2 m.val → ∀ u : CompIn F.G.comps,
-        ℝ → Vec 2 → (hr u.1.root →L[ℝ] hr v.val.root),
+        ℝ → Vec 2 → (hr u.val.root →L[ℝ] hr v.val.root),
       (∀ m α u, NativeUniformCoeff F.tp F.tf 0 (C m α u)) ∧
       ∀ (g : F.Field), ∀ t ∈ Icc F.tp F.tf,
         (∀ w, ContDiff ℝ ((F.N : ℕ) : ℕ∞) (fun x => g t x w)) → ∀ x,

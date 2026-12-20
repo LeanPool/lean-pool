@@ -715,7 +715,7 @@ theorem native_stage_path_decomposition_of_two_le
       (ρ / D.eps (G.level - 1)) p (G.actual p) H Cp
     let Arise := Providers.PathDecomp.stArise G (D.cellScaleSq G.level)
       (ρ / D.eps (G.level - 1)) p (G.actual p) H
-    ∀ Cc : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root),
+    ∀ Cc : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root),
       IsLiftSequence (familyLiftData D G.level p.1 A ρ (G.fam.fiber p (G.actual p)))
         sX sZ a b Mn.N H Cc →
       ∀ g ≤ H, ∀ n, Uniqueness.CoeffEq Cc
@@ -744,7 +744,7 @@ theorem native_stage_path_decomposition_order_one
       (ρ / D.eps (G.level - 1)) p (G.actual p) H Cp
     let Arise := Providers.PathDecomp.stArise G (D.cellScaleSq G.level)
       (ρ / D.eps (G.level - 1)) p (G.actual p) H
-    ∀ Cc : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root),
+    ∀ Cc : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root),
       IsLiftSequence (familyLiftData D G.level p.1 A ρ (G.fam.fiber p (G.actual p)))
         sX sZ a b Mn.N H Cc →
       ∀ g ≤ H, ∀ n, Uniqueness.CoeffEq Cc
@@ -757,7 +757,7 @@ theorem native_stage_path_decomposition_order_one
   let b := (((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level
   let lam := ρ / D.eps (G.level - 1)
   let F := Providers.PathDecomp.stageFam G (D.cellScaleSq G.level) lam p (G.actual p)
-  let Q : LiftOperatorData (CompIn G.comps) (fun v => hr v.1.root) 2 :=
+  let Q : LiftOperatorData (CompIn G.comps) (fun v => hr v.val.root) 2 :=
     familyLiftData D G.level p.1 A ρ (fun _ _ _ => [])
   let Cp := fun h (π : StagePath G h) => StageSuccessor.pathLiftFamily
     hi.base hi.profile hi.band ρ Mn.N π p.1 A
@@ -911,7 +911,7 @@ theorem native_stage_path_decomposition_order_one
 /-- The actual-menu path sum built from the canonical scalar path arrays. -/
 def nativeStagePathCandidate {P : ProvParams} {Mn : SuccMenu}
     {G : GenStage D hr Dm bw j₀} (hi : StageSuccessor.Input P Mn G)
-    (H : ℕ) (p : OddSlot) : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root) := by
+    (H : ℕ) (p : OddSlot) : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root) := by
   classical
   let ρ := Mn.lenFactor * liftLength D G.level
   let A := (G.actual p).1
@@ -942,7 +942,7 @@ theorem native_stage_path_decomposition
       (ρ / D.eps (G.level - 1)) p (G.actual p) H Cp
     let Arise := Providers.PathDecomp.stArise G (D.cellScaleSq G.level)
       (ρ / D.eps (G.level - 1)) p (G.actual p) H
-    ∀ Cc : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root),
+    ∀ Cc : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root),
       IsLiftSequence (familyLiftData D G.level p.val A ρ (G.fam.fiber p (G.actual p)))
         sX sZ a b Mn.N H Cc →
       ∀ g ≤ H, ∀ n, Uniqueness.CoeffEq Cc

@@ -215,7 +215,7 @@ theorem CtxInv.dPhase (hΛ : 1 ≤ D.Λ) (hb : 0 < b) {fa : GenSort.Sem .ctx} {F
     GenSem.differentiableOn_fderiv_apply (isOpen_carrierC D b dd n 2) (hF.hol dd n t ht) _
   meas dd n x hx :=
     measurable_fderiv_apply_param (F := fun t : ocPulseWindow D.α D.q D.Λ i p => F dd n t)
-      (isOpen_carrierC D b dd n 2) (fun t => hF.hol dd n t t.2)
+      (isOpen_carrierC D b dd n 2) (fun t => hF.hol dd n t t.property)
       (fun y hy => hF.meas dd n y hy) hx _
   agree ch t ht ζ hch := by
     have hx := GenSem.paramsC_mem_carrierC hΛ hb hch ζ
@@ -701,7 +701,7 @@ theorem recShift_shiftChild (hΛ : 1 ≤ D.Λ) {dd : ChainData} {m : ℕ}
         simp [projLast, ChainParamsC.shiftChild, Function.update_of_ne hj]
       rw [e]
       exact ⟨rfl, rfl⟩
-    · set j : Fin m := ⟨k, by have := k.2; omega⟩ with hjdef
+    · set j : Fin m := ⟨k, by have := k.isLt; omega⟩ with hjdef
       have hjk : j.castSucc = k := Fin.ext rfl
       have e : projLast (x.shiftChild k v) = (projLast x).shiftChild j v := by
         refine Prod.ext rfl (Prod.ext ?_ rfl)
@@ -718,7 +718,7 @@ theorem recShift_shiftChild (hΛ : 1 ≤ D.Λ) {dd : ChainData} {m : ℕ}
       obtain ⟨n0, hn0⟩ := hv
       refine ⟨n0, ?_⟩
       change v (transverseIndex (dd.slots.dropLast.getD j 0)) = n0
-      rw [getD_dropLast (by have := hdd.len; have := k.2; simp [hjdef]; omega)]
+      rw [getD_dropLast (by have := hdd.len; have := k.isLt; simp [hjdef]; omega)]
       exact hn0
   have hc : ((x.shiftChild k v).2.1 (Fin.last m)).1 = (x.2.1 (Fin.last m)).1 := by
     by_cases hk : k = Fin.last m

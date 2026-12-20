@@ -538,7 +538,7 @@ theorem classicalRep_joint_continuous {K r : ℕ} (hr : r + 2 ≤ K) {a b : ℝ}
   have hWv : Continuous (fun s : Set.Icc a b => W v s) := (hWc v).domRestrict
   rw [Metric.continuous_iff]
   rintro ⟨s₀, x₀⟩ ε hε
-  have hx : Continuous (fun x => aRep s₀ x v) := (hrep s₀ s₀.2 v).2.1.continuous
+  have hx : Continuous (fun x => aRep s₀ x v) := (hrep s₀ s₀.property v).2.1.continuous
   obtain ⟨δ₁, hδ₁, hx'⟩ := Metric.continuous_iff.1 hx x₀ (ε / 2) (by positivity)
   obtain ⟨δ₂, hδ₂, hs'⟩ := Metric.continuous_iff.1 hWv s₀ (ε / (2 * (C + 1)))
     (by have := hC; positivity)
@@ -547,7 +547,8 @@ theorem classicalRep_joint_continuous {K r : ℕ} (hr : r + 2 ≤ K) {a b : ℝ}
   have hq1 : dist s s₀ < δ₂ := (le_max_left _ _).trans_lt (hq.trans_le (min_le_right _ _))
   have hq2 : dist x x₀ < δ₁ := (le_max_right _ _).trans_lt (hq.trans_le (min_le_left _ _))
   have h1 : ‖aRep s x v - aRep s₀ x v‖ ≤ C * ‖W v s - W v s₀‖ := by
-    have := hb (W v s) (W v s₀) _ _ (hrep s s.2 v) (hrep s₀ s₀.2 v) 0 (Nat.zero_le _) x
+    have := hb (W v s) (W v s₀) _ _ (hrep s s.property v) (hrep s₀ s₀.property v) 0
+      (Nat.zero_le _) x
     rwa [norm_iteratedFDeriv_zero] at this
   have h2 : C * ‖W v s - W v s₀‖ < ε / 2 := by
     have hd : ‖W v s - W v s₀‖ < ε / (2 * (C + 1)) := by
@@ -612,7 +613,7 @@ theorem ReconWindowAt.coarseCoeff_measurable
   have htAZ : tp ≤ tp + Tobs := by linarith [w.hTobs]
   have hc := (coarseCoeff_prim w.hcd htAZ n r).continuousOn htAZ
   exact (hc.comp_continuous (continuous_subtypeVal.comp continuous_projIcc)
-    fun s => (Set.projIcc tp (tp + Tobs) htAZ s).2).measurable
+    fun s => (Set.projIcc tp (tp + Tobs) htAZ s).property).measurable
 
 end Window
 

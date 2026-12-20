@@ -102,7 +102,7 @@ abbrev right (k : ℤ) : ℝ := weakSlotRight x.c.D x.i k
 
 /-- The actual diagonal/positive mean-flux coefficient, at fast position zero. -/
 def coeff (k : ℤ) (r n : ℕ) : MeanCoeff (CompIn (x.c.stage x.i).comps)
-    (fun v => ScalarH v.1.root) :=
+    (fun v => ScalarH v.val.root) :=
   fun d α t X l =>
     (if r = 0 then diagonalMeanFluxCoefficient (x.data k) (x.input.CcR x.i k) n l
      else positiveMeanFluxCoefficient (x.data k) (x.input.CcR x.i k) r n l)
@@ -398,7 +398,7 @@ theorem Case.coefficients_of_slotLift (x : Case plan R) {k : ℤ} (hk : Odd k)
     (S : WeakPositiveSlot Pw x.i (x.c.stage x.i)
       (fun v => weakMass x.c.D A.Nw A.Jw A.η₀ v.1) ⟨k, hk⟩) :
     (∀ n, 2 ≤ n → n ≤ A.Nw + x.cap →
-      ∀ a₀ : Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.1.root,
+      ∀ a₀ : Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.val.root,
         ContDiff ℝ (⊤ : ℕ∞) a₀ → ∀ s ∈ Set.Icc (x.left k) (x.right k), ∀ X,
           liftMean (x.data k) (x.input.CcR x.i k) (fun _ => a₀) x.grade n s X =
             meanApply n (x.coeff k x.grade n) (fun _ => a₀) s X) ∧
@@ -483,7 +483,7 @@ theorem Case.pulseFlux_eq_of_slotLift (x : Case plan R) {k : ℤ} (hk : k ∈ x.
     (S : WeakPositiveSlot Pw x.i (x.c.stage x.i)
       (fun v => weakMass x.c.D A.Nw A.Jw A.η₀ v.1)
       ⟨k, CycleComparison.LiftSetting.obsPulse_odd hk⟩)
-    (a : ℝ → Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.1.root)
+    (a : ℝ → Vec 2 → ∀ v : CompIn (x.c.stage x.i).comps, ScalarH v.val.root)
     (ha : ∀ t, ContDiff ℝ (⊤ : ℕ∞) (a t)) (t : ℝ) (ht : t ∈ x.interval)
     (hne : x.weight k t ≠ 0) (y : Vec 2) (v : CompIn (x.c.stage x.i).comps) (l : Fin 2) :
     x.pulseFlux a k t y v l =

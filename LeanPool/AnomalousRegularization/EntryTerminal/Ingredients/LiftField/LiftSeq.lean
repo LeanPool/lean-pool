@@ -110,7 +110,7 @@ theorem terminalLiftSeq : TerminalLiftSeqStatement := by
   have hεpos : 0 ≤ D.eps (Gw.level - 1) :=
     le_of_lt (Construction.Stream.ocEpsilon_pos (q := D.q) (Λ := D.Λ) (by omega))
   have hex : ∀ (k : ℤ) (hk : Odd k), ∃ Cc : ℕ → ℕ → LiftCoeff (CompIn Gw.comps)
-      (fun v => ScalarH v.1.root),
+      (fun v => ScalarH v.val.root),
       IsLiftSequence (familyLiftData D M k (nativeChain M k) (cr * liftLength D M)
           (Gw.fam.fiber ⟨k, hk⟩ (Gw.actual ⟨k, hk⟩)))
         sXT sZT (D.slotStart M k / D.cellScaleSq M)
@@ -139,7 +139,7 @@ theorem terminalLiftSeq : TerminalLiftSeqStatement := by
     rw [e1, e2] at hamb
     rw [← hlev]
     exact ⟨Cc, hamb⟩
-  have hdef : ∃ C0 : ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.1.root), True := by
+  have hdef : ∃ C0 : ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.val.root), True := by
     obtain ⟨C, -⟩ := hex 1 odd_one
     exact ⟨C, trivial⟩
   classical

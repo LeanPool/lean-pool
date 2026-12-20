@@ -126,7 +126,7 @@ def RealizedEvolutionStatement (F : Request hr D Dm bw j₀)
     {X : Type*} [AddCommGroup X] [Module ℝ X] (R : F.InsertionRoute X) : Prop :=
   ∀ f : F.Data 0,
     ∃ (W : ∀ v : CompIn F.G.comps, ℝ → TorusHk 1 (hr v.val.root))
-      (Y : ∀ v u (_ : F.G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (hr u.1.root)),
+      (Y : ∀ v u (_ : F.G.fam.Γ v u), ℝ → TorusHk (0 + Dm - 1) (hr u.val.root)),
       F.G.IsRegSolution F.P F.seedK F.freshK F.φ₀ F.hφ₀ (D.κ F.G.level)
         (streamVel (D.Φ F.G.level)) 0 F.s F.tf f (fun _ _ => 0) (fun _ _ => 0)
         (fun v t => R.trace t (R.full f) v) W Y
@@ -442,7 +442,7 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 /-- The periodic kernel operator at the requested order for the actual incoming stage. -/
 abbrev PreparationKernelOperator (F : Request hr D Dm bw j₀) (n : ℕ) :=
   KernelEnergy.TorusKernelOperator (h := fun v : CompIn F.G.comps => hr v.val.root)
-    (Γ := F.G.fam.Γ) (G := fun _ u _ => hr u.1.root)
+    (Γ := F.G.fam.Γ) (G := fun _ u _ => hr u.val.root)
     F.s F.tf (rhoStar D F.c₀ F.G.level) (D.κ F.G.level) n Dm
 
 /-- Literal highest-order data, for both masses, with one actual regularizer. -/

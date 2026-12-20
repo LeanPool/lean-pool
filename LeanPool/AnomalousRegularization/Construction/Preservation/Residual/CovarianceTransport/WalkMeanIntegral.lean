@@ -746,7 +746,7 @@ theorem nativeBudget_glued_pi {F : Frame D hr Dm bw j₀} (hg : NativeGluedMeanB
     ClassicalWindowBound F.tp F.tf K (fun t x =>
       menuGluedMeanFlux F.Mn F.G F.m rs ns F.CcT a t x v) :=
   (hg hi rs ns hrs hns a K ha v).map
-    (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 2 => hr v.1.root)).toContinuousLinearMap
+    (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 2 => hr v.val.root)).toContinuousLinearMap
 
 /-- The readout flux budget of order `4p+2` in the sup-norm product, from the glued budget and
 the readout curve. -/
