@@ -239,7 +239,6 @@ theorem corner_gamma_stein_of_deps
       G M (x.val 0) 0 * verticalPartial f (C M x k s t ℓ a) +
         (β.val⁻¹ - G M (x.val 0) 0 / β.val ^ 2) *
           f.val (C M x k s t ℓ a) ∂P) = 0 := by
-
   intro β n P hP hB hind x p q m k hk s t _hst ℓ _hℓ hℓ0 a ha ha0 f
   -- Work on the common pinned polynomial event and retain the original law.
   obtain ⟨ν, hn, hmap, hBν, hindν⟩ := polynomial_law P hB hind

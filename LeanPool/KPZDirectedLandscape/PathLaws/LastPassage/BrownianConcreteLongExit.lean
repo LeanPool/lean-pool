@@ -405,22 +405,6 @@ private theorem prefix_law (n : ℕ+) (a : ℝ) (p : ℝ≥0)
     (measurable_prefix n a p).aemeasurable hl.aemeasurable]
   convert! hp.map_eq using 1
 
-private theorem rate_integral (T N : ℝ) {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
-    IntervalIntegrable (fun u : ℝ => T * u + N / u) volume a b ∧
-    (∫ u in a..b, T * u + N / u) =
-      T / 2 * (b ^ 2 - a ^ 2) + N * Real.log (b / a) := by
-  refine ⟨LastPassage.brownian_rate_intervalIntegrable T N ha hb, ?_⟩
-  have hi : IntervalIntegrable (fun u : ℝ => u) volume a b :=
-    continuous_id.intervalIntegrable a b
-  have hj : IntervalIntegrable (fun u : ℝ => u⁻¹) volume a b :=
-    (continuousOn_id.inv₀ (fun u hu => ne_of_gt
-      (lt_of_lt_of_le (lt_min ha hb) hu.1))).intervalIntegrable
-  change (∫ u in a..b, T * u + N * u⁻¹) = _
-  rw [intervalIntegral.integral_add (hi.const_mul T) (hj.const_mul N),
-    intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul,
-    integral_id, integral_inv_of_pos ha hb]
-  ring
-
 private theorem coupled_moment (n : ℕ+) (T : ℝ≥0) (a b : ℝ) (ha : 0 < a) (hb : 0 < b)
     (P : Measure (StationaryOCY.LastPassageModel n.val)) [IsProbabilityMeasure P]
     (hB : ∀ i, IsTwoSidedBrownianReal (fun M => M.val i) P)
@@ -434,13 +418,13 @@ private theorem coupled_moment (n : ℕ+) (T : ℝ≥0) (a b : ℝ) (ha : 0 < a)
   have hmap := rectangle_input_map_verticalRescaling n b hb P hB hind
   have hf : Measurable (fun eg => Real.exp ((b - a) * rateRectangleValue n a T eg)) :=
     ((measurable_rateRectangleValue n a T).const_mul (b - a)).exp
-  refine ⟨(rate_integral (T : ℝ) (n.val : ℝ) ha hb).1, ?_, ?_⟩
+  refine ⟨(brownian_rate_integral (T : ℝ) (n.val : ℝ) ha hb).1, ?_, ?_⟩
   · apply (integrable_map_measure hf.aestronglyMeasurable
       (measurable_rectangleVerticalRescaling n b hb).aemeasurable).mp
     rw [hmap]; exact hm.1
   · unfold coupledRectangleValue
     rw [← integral_map (measurable_rectangleVerticalRescaling n b hb).aemeasurable
-      hf.aestronglyMeasurable, hmap, hm.2.1, (rate_integral _ _ ha hb).2]
+      hf.aestronglyMeasurable, hmap, hm.2.1, (brownian_rate_integral _ _ ha hb).2]
 
 /-- The long horizontal winner event, with every maximizing tie included, has
 probability at most `exp (-m^(3/2)/512)` on the actual common rectangle input

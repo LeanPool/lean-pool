@@ -272,7 +272,8 @@ theorem rectangle_input_ae_nonneg (n : ℕ+)
       hs
   exact measurePreserving_fst.quasiMeasurePreserving.ae hp
 
-private theorem rate_integral (T m : ℝ) {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
+/-- The integrated Brownian tail rate between positive endpoints. -/
+theorem brownian_rate_integral (T m : ℝ) {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
     IntervalIntegrable (fun u : ℝ => T * u + m / u) volume a b ∧
     (∫ u in a..b, T * u + m / u) =
       T / 2 * (b ^ 2 - a ^ 2) + m * Real.log (b / a) := by
@@ -280,9 +281,9 @@ private theorem rate_integral (T m : ℝ) {a b : ℝ} (ha : 0 < a) (hb : 0 < b) 
   -- Integrate u and 1/u only on positive endpoints.
   have hi : IntervalIntegrable (fun u : ℝ => u) volume a b :=
     continuous_id.intervalIntegrable a b
-  have hj : IntervalIntegrable (fun u : ℝ => u⁻¹) volume a b :=
-    (continuousOn_id.inv₀ (fun u hu => ne_of_gt
-      (lt_of_lt_of_le (lt_min ha hb) hu.1))).intervalIntegrable
+  have hc : ContinuousOn (fun u : ℝ => u⁻¹) (Set.uIcc a b) :=
+    continuousOn_id.inv₀ (fun u hu => ne_of_gt (lt_of_lt_of_le (lt_min ha hb) hu.1))
+  have hj := hc.intervalIntegrable (μ := (volume : Measure ℝ))
   change (∫ u in a..b, T * u + m * u⁻¹) = _
   rw [intervalIntegral.integral_add (hi.const_mul T) (hj.const_mul m),
     intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul,
@@ -309,10 +310,10 @@ private theorem coupled_moment (n : ℕ+) (T : ℝ≥0) (a b : ℝ) (ha : 0 < a)
       (measurable_rectangleVerticalRescaling n b hb).aemeasurable).mp
     rw [hmap]
     exact hm.1
-  refine ⟨(rate_integral (T : ℝ) (n.val : ℝ) ha hb).1, hint, ?_⟩
+  refine ⟨(brownian_rate_integral (T : ℝ) (n.val : ℝ) ha hb).1, hint, ?_⟩
   unfold coupledRectangleValue
   rw [← integral_map (measurable_rectangleVerticalRescaling n b hb).aemeasurable
-    hf.aestronglyMeasurable, hmap, hm.2.1, (rate_integral _ _ ha hb).2]
+    hf.aestronglyMeasurable, hmap, hm.2.1, (brownian_rate_integral _ _ ha hb).2]
 
 /-- On a horizontal win, increasing the drift and weakening the vertical
 boundary preserves the same horizontal maximum, with ties included

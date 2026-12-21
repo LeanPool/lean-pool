@@ -58,7 +58,7 @@ theorem one_jump_lpp (M : StationaryOCY.LastPassageModel 1) (t : ℝ) :
     refine ⟨⟨fun _ => u - t, ?_⟩, by simp⟩
     intro i j hij
     fin_cases i <;> fin_cases j <;> norm_num [StationaryOCY.jump] at *
-    all_goals linarith
+    linarith
   -- The model domain bounds energies, and therefore bounds X below.
   have hb : BddAbove (range (StationaryOCY.lastPassageEnergy M.val t 0)) := M.property t 0
   obtain ⟨b, hb⟩ := hb

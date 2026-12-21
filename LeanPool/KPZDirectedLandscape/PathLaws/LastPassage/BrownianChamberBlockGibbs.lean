@@ -63,12 +63,19 @@ theorem chamberBlockRestrictedBridge_apply {N : ℕ} (I : Finset (Fin (N + 1)))
   let κ₀ := blockBridgeKernel (J := {i : Fin (N + 1) // i ∈ I})
     (show (a : ℝ) < b from hab) W
   let κ := κ₀.comap (interiorBlockEndpoints hab hbt) (measurable_endpoints hab hbt)
+  have hweight : chamberBlockOrderIndicator hbt o =
+      {z | chamberBlockInteriorOrder hbt o z}.indicator 1 := by
+    funext z
+    by_cases hz : chamberBlockInteriorOrder hbt o z <;>
+      simp only [chamberBlockOrderIndicator, Set.indicator_apply, Set.mem_ofPred_eq, hz,
+        ite_true, ite_false, Pi.one_apply]
   change κ.withDensity (chamberBlockOrderIndicator hbt) o = _
   calc
     _ = (κ o).withDensity (chamberBlockOrderIndicator hbt o) :=
       Kernel.withDensity_apply κ hd o
-    _ = (κ o).restrict {z | chamberBlockInteriorOrder hbt o z} :=
-      withDensity_indicator_one hsection
+    _ = (κ o).restrict {z | chamberBlockInteriorOrder hbt o z} := by
+      rw [hweight]
+      exact withDensity_indicator_one hsection
     _ = _ := congrArg (fun μ => μ.restrict {z | chamberBlockInteriorOrder hbt o z})
       (blockBridgeKernel_apply (show (a : ℝ) < b from hab) W (interiorBlockEndpoints hab hbt o))
 

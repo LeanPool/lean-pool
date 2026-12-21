@@ -29,7 +29,7 @@ theorem component_rigidity_window_union_bound {Ω : Type*} [MeasurableSpace Ω]
     (centered : Ω → (r : Fin (ℓ + 1)) → AiryIntervalSource (clock r))
     (hread : ∀ ω (q : Fin k) r, (x ω).1 q r = physical ω q.val (clock r))
     (hcenter : ∀ ω r (j : ℕ),
-      (centered ω r).1 j (clock r) = physical ω j (clock r) + (clock r)^2)
+      (centered ω r).1 j (clock r) = physical ω j (clock r) + (clock r) ^ 2)
     (hm : 6 ≤ m) (hb : 0 ≤ b) :
     let κ : ℝ := (3 * Real.pi / 2) ^ ((2 : ℝ) / 3)
     let A (i : ℕ) := κ * (i : ℝ) ^ ((2 : ℝ) / 3) +
@@ -38,7 +38,7 @@ theorem component_rigidity_window_union_bound {Ω : Type*} [MeasurableSpace Ω]
       2 * b * (j : ℝ) ^ (-(1 : ℝ) / 3) * Real.log (k + 1)
     μ.real {ω | ∃ v : Vertex k ℓ, m ≤ (componentRows (a ω) v).card} ≤
       μ.real {ω | ∀ (q : Fin k) (r : Fin (ℓ + 1)),
-        |(x ω).1 q r + (clock r)^2 +
+        |(x ω).1 q r + (clock r) ^ 2 +
           κ * ((q.val + 1 : ℕ) : ℝ) ^ ((2 : ℝ) / 3)| <
           b * ((q.val + 1 : ℕ) : ℝ) ^ (-(1 : ℝ) / 3) * Real.log (k + 1)}ᶜ +
       ∑ q : {q : Fin k // m ≤ q.val + 1}, ∑ r : Fin (ℓ + 1),
@@ -70,8 +70,7 @@ theorem component_rigidity_window_union_bound {Ω : Type*} [MeasurableSpace Ω]
       refine (measureReal_union_le _ _).trans ?_
       apply add_le_add
       · rfl
-      ·
-        refine (measureReal_iUnion_fintype_le _).trans ?_
+      · refine (measureReal_iUnion_fintype_le _).trans ?_
         apply Finset.sum_le_sum
         intro q hq
         exact measureReal_iUnion_fintype_le _

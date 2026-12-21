@@ -26,22 +26,6 @@ open scoped NNReal
 
 namespace PathLaws.DL
 
-private theorem rate_integral (T m : ℝ) {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
-    IntervalIntegrable (fun u : ℝ => T * u + m / u) volume a b ∧
-    (∫ u in a..b, T * u + m / u) =
-      T / 2 * (b ^ 2 - a ^ 2) + m * Real.log (b / a) := by
-  refine ⟨PathLaws.LastPassage.brownian_rate_intervalIntegrable T m ha hb, ?_⟩
-  have hi : IntervalIntegrable (fun u : ℝ => u) volume a b :=
-    continuous_id.intervalIntegrable a b
-  have hj : IntervalIntegrable (fun u : ℝ => u⁻¹) volume a b :=
-    (continuousOn_id.inv₀ (fun u hu => ne_of_gt
-      (lt_of_lt_of_le (lt_min ha hb) hu.1))).intervalIntegrable
-  change (∫ u in a..b, T * u + m * u⁻¹) = _
-  rw [intervalIntegral.integral_add (hi.const_mul T) (hj.const_mul m),
-    intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul,
-    integral_id, integral_inv_of_pos ha hb]
-  ring
-
 private theorem coupled_moment (n : ℕ+) (T : ℝ≥0) (a b : ℝ) (ha : 0 < a) (hb : 0 < b)
     (P : Measure (StationaryOCY.LastPassageModel n.val)) [IsProbabilityMeasure P]
     (hB : ∀ i, PathLaws.IsTwoSidedBrownianReal (fun M => M.val i) P)
@@ -66,7 +50,7 @@ private theorem coupled_moment (n : ℕ+) (T : ℝ≥0) (a b : ℝ) (ha : 0 < a)
     hint, ?_⟩
   unfold coupledRectangleValue
   rw [← integral_map (measurable_rectangleVerticalRescaling n b hb).aemeasurable
-    hf.aestronglyMeasurable, hmap, hm.2.1, ← (rate_integral (T : ℝ) (n.val : ℝ) ha hb).2,
+    hf.aestronglyMeasurable, hmap, hm.2.1, ← (brownian_rate_integral (T : ℝ) (n.val : ℝ) ha hb).2,
     intervalIntegral.integral_symm]
 
 /-- The concrete mixed rectangle satisfies the threshold estimate in Brownian tail route, Step 4. -/
