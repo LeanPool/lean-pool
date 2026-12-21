@@ -330,7 +330,6 @@ theorem polynomial_brownian_envelope_dyadic_tail
     rw [mul_pow, hp, pow_succ]
     field_simp
     ring
-
   -- Reflection and Brownian scaling bound each dyadic maximum.
   have ht (i : Fin (n + 1)) (k : ℕ) : P (E i k) ≤
       ENNReal.ofReal (8 * Real.exp (-(v ^ 2) * r ^ k / 4)) := by
@@ -441,9 +440,9 @@ theorem polynomial_brownian_envelope_tail_provider
         change polynomialBrownianEnvelope θ (fun i => B i ω) = ∞ at hω
         change ENNReal.ofReal ((k : ℝ) + 1) < _
         rw [hω]; exact ENNReal.ofReal_lt_top
-      exact (measure_mono hset).trans (ht.trans (ENNReal.ofReal_le_ofReal
-        (mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (by nlinarith only [Nat.cast_nonneg (α := ℝ)
-          k])) hC.le)))
+      have hk : 0 ≤ (k : ℝ) := Nat.cast_nonneg k
+      refine (measure_mono hset).trans (ht.trans (ENNReal.ofReal_le_ofReal ?_))
+      exact mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (by nlinarith only [hk])) hC.le
     have ht : Filter.Tendsto (fun k : ℕ => ((k : ℝ) + 1) / 32) Filter.atTop Filter.atTop :=
       ((tendsto_natCast_atTop_atTop : Filter.Tendsto (fun k : ℕ => (k : ℝ)) Filter.atTop
         Filter.atTop).atTop_add

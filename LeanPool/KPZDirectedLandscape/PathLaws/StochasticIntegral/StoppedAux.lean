@@ -60,7 +60,7 @@ theorem indicator_mem_closedSubmodule_of_piSystem
     let A (n : ℕ) := ⋃ i ∈ Finset.range n, f i
     have hA (n : ℕ) : MeasurableSet (A n) := by
       dsimp [A]
-      exact MeasurableSet.biUnion (Finset.countable_toSet _) (fun i _ => hf i)
+      exact MeasurableSet.biUnion (Set.to_countable _) (fun i _ => hf i)
     have hmem (n : ℕ) : indicatorConstLp 2 (hA n) (measure_ne_top μ (A n)) (1 : ℝ) ∈ D := by
       induction n with
       | zero => simp [A]
@@ -234,7 +234,7 @@ private theorem indicator_Ioi_prod_mem_domain
         left_le_right := fun _ => ht
         coeff := fun _ => A.indicator (fun _ => (1 : ℝ))
         measurable_coeff := fun _ => measurable_const.indicator hA
-        memLp_coeff := fun _ => (memLp_const (1 : ℝ)).indicator (ℱ.le t _ hA) }
+        memLp_coeff := fun _ => (memLp_const (1 : ℝ)).indicator (ℱ.le t _ hA).nullMeasurableSet }
     apply Submodule.le_topologicalClosure _
     apply Submodule.subset_span
     refine ⟨K, ?_⟩
@@ -446,11 +446,15 @@ theorem aestronglyMeasurable_predictable_of_continuous_adapted
           intro hjc
           have hnj : (k n : ℕ) ≠ j := by intro he; exact hj (Fin.ext he).symm
           obtain hjk | hkj := lt_or_gt_of_ne hnj
-          · have hle : q n (k n + 1) ≤ q n j := by dsimp [q]; gcongr; exact_mod_cast
-            Nat.succ_le_of_lt hjk
+          · have hle : q n (k n + 1) ≤ q n j := by
+              dsimp [q]
+              gcongr
+              exact_mod_cast Nat.succ_le_of_lt hjk
             exact (not_lt_of_ge ((hk n).2.trans hle)) hjc.1
-          · have hle : q n (j + 1) ≤ q n (k n) := by dsimp [q]; gcongr; exact_mod_cast
-            Nat.succ_le_of_lt hkj
+          · have hle : q n (j + 1) ≤ q n (k n) := by
+              dsimp [q]
+              gcongr
+              exact_mod_cast Nat.succ_le_of_lt hkj
             exact (not_lt_of_ge (hjc.2.trans hle)) (hk n).1
         simp only [ite_eq_right hdis]
       · simp

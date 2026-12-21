@@ -118,7 +118,9 @@ theorem tendsto_nqrFredholmSeries_mqrCdf {m : ℕ} (h : FiniteWedge)
       have hc : Tendsto (fun ε => Fredholm.conjugate d (K ε) p q)
           KPZFixedPoint.positiveAtZero (𝓝 (K₀.val p q)) :=
         ((hlim p hp q hq).const_mul (d p : ℝ)).mul_const _
-      exact hc.congr' (hKf.mono fun ε hε => by show _ = (Kf ε).val p q; rw [hε]))
+      exact hc.congr' (hKf.mono fun ε hε => by
+        change _ = (Kf ε).val p q
+        rw [hε]))
   have hlimit : Fredholm.detOneSub K₀ = mqrCdf h t x hx a := by
     rw [nqrFredholmSeries_eq_detOneSub_conjugate, ← nqrFpCdf, nqrFpCdf_eq_mqrCdf h hh t x hx]
   rw [hlimit] at hdet

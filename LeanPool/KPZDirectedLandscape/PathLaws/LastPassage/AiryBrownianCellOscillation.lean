@@ -44,7 +44,6 @@ theorem brownian_varianceTwo_regularCell_oscillation_tail
     dsimp [b]
     field_simp [hsqrt.ne']
     ring
-
   let u : Fin n → ℝ := fun j => (j.val : ℝ) / N
   -- Reanchor each row at the left endpoint and use its Brownian half-path law.
   let W : Fin k → Fin n → Ω → C(ℝ≥0, ℝ) := fun i j ω =>
@@ -52,10 +51,8 @@ theorem brownian_varianceTwo_regularCell_oscillation_tail
   have hW (i : Fin k) (j : Fin n) :
       IsBrownianReal (fun t ω => W i j ω t) μ :=
     (isBrownianReal_increment_half_families hB (u j)).1 i
-
   let E : Fin k → Fin n → Set Ω := fun i j =>
     {ω | b < pathAbsMax δ (W i j ω)}
-
   -- Convert the maximal-tail exponent to the variance-two oscillation scale.
   have hb_sq : b ^ 2 = a ^ 2 / 8 := by
     have hs : (2 * Real.sqrt 2) ^ 2 = 8 := by
@@ -65,7 +62,6 @@ theorem brownian_varianceTwo_regularCell_oscillation_tail
       nlinarith
     dsimp [b]
     rw [div_pow, hs]
-
   have hexponent :
       -b ^ 2 / (2 * δ) = -(a ^ 2) * (n : ℝ) / 16 := by
     rw [hb_sq]
@@ -74,7 +70,6 @@ theorem brownian_varianceTwo_regularCell_oscillation_tail
     have hn0 : (n : ℝ) ≠ 0 := by
       exact_mod_cast (Nat.ne_of_gt hn)
     field_simp [hn0]; ring
-
   have htail (i : Fin k) (j : Fin n) :
       μ (E i j) ≤
         ENNReal.ofReal (4 * Real.exp (-(a ^ 2) * (n : ℝ) / 16)) := by
@@ -82,7 +77,6 @@ theorem brownian_varianceTwo_regularCell_oscillation_tail
       fun _ h => le_of_lt (show b < pathAbsMax δ (W i j _) from h))).trans (by
         simpa only [hexponent] using
           (brownian_abs_max_tail_le_provider μ (W i j) (hW i j) δ hδ b hb))
-
   -- If both endpoint increments are small, the triangle inequality bounds every pair.
   have hsubset :
       {ω | ∃ (i : Fin k) (j : Fin n)
@@ -155,7 +149,6 @@ theorem brownian_varianceTwo_regularCell_oscillation_tail
         mul_le_mul_of_nonneg_left htri hsqrt.le
       _ = a := hba
     exact (lt_irrefl a haa)
-
   -- Sum the individual cell bounds without requiring independence of the rows.
   let C : ℝ≥0∞ :=
     ENNReal.ofReal (4 * Real.exp (-(a ^ 2) * (n : ℝ) / 16))
@@ -176,7 +169,6 @@ theorem brownian_varianceTwo_regularCell_oscillation_tail
         apply Finset.sum_le_sum
         intro j _
         exact htail i j
-
   calc
     μ {ω | ∃ (i : Fin k) (j : Fin n)
         (s t : ℝ) (_ : s ∈ Icc ((j.val : ℝ) / n) ((j.val + 1 : ℝ) / n))

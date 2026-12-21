@@ -217,7 +217,7 @@ theorem krasikov_rational_factor_at_lower_endpoint {m : ℝ} (hm : 3 / 2 < m) :
     rw [he]
     field_simp
     ring_nf
-    nlinarith [sq_nonneg (u ^ 2), sq_nonneg (u ^ 3), sq_nonneg (u ^ 4),
+    nlinarith only [hu, sq_nonneg (u ^ 2), sq_nonneg (u ^ 3), sq_nonneg (u ^ 4),
       show 0 ≤ u ^ 3 by positivity, show 0 ≤ u ^ 5 by positivity,
       show 0 ≤ u ^ 7 by positivity, show 0 ≤ u ^ 9 by positivity]
   -- Compare squares and take the positive square root.
@@ -228,14 +228,14 @@ theorem krasikov_rational_factor_at_lower_endpoint {m : ℝ} (hm : 3 / 2 < m) :
       (2 * Real.sqrt (y * (4 * y ^ 4 - 12 * y ^ 3 + 9 * y ^ 2 + 10 * k * y - 12 * k))) ^ 2 := by
     simp only [mul_pow, hs2]
     dsimp [t] at hcalc
-    nlinarith [hcalc]
+    nlinarith only [hcalc]
   have hroot : 3 * m * (2 * y ^ 2 - 4 * y + 3) <
-      2 * Real.sqrt (y * (4 * y ^ 4 - 12 * y ^ 3 + 9 * y ^ 2 + 10 * k * y - 12 * k)) := by
-    nlinarith
+      2 * Real.sqrt (y * (4 * y ^ 4 - 12 * y ^ 3 + 9 * y ^ 2 + 10 * k * y - 12 * k)) :=
+    (sq_lt_sq₀ (by positivity) (by positivity)).mp hmain
   have hfinal : (2 * y ^ 2 - 4 * y + 3) / Real.sqrt (y * (4 * y ^ 4 - 12 * y ^ 3 + 9 * y ^ 2 + 10 *
     k * y - 12 * k)) < 2 / (3 * m) := by
     rw [div_lt_div_iff₀ hs (by positivity : 0 < 3 * m)]
-    nlinarith
+    simpa only [mul_comm (2 * y ^ 2 - 4 * y + 3) (3 * m)] using hroot
   simpa only [y, k, t, ← pow_mul] using hfinal
 
 /-- The sign of the cleared logarithmic derivative in Krasikov, Lemma 3.
