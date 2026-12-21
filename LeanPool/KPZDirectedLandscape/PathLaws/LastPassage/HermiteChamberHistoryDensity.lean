@@ -65,7 +65,7 @@ theorem brownianChamberEntranceHistoryLaw_one_normalized (n : ℕ) (t : ℕ → 
     exact mul_div_cancel_left₀ (x.1 i) (ne_of_gt ha)
   rw [hc, brownianChamberEntranceMeasure_map_hermiteKernel]
 
- /-- Brownian transition normalization under division by the later square-root
+/-- Brownian transition normalization under division by the later square-root
 time, by `gaussianReal_map_div_const` (Adler–van Moerbeke §7, (7.2)). -/
 theorem gaussianReal_brownian_time_normalization {a b : ℝ≥0}
     (ha : 0 < a) (hab : a < b) (x : ℝ) :

@@ -50,10 +50,12 @@ theorem measurable_jump {m : ℕ} (j : Fin (m + 1)) : Measurable (fun γ : JumpT
 /-- The first-meeting events are measurable; R, `sw_Bk`. -/
 theorem measurableSet_firstMeetingEvent (m : ℕ) (y x : ℝ) (k : Fin m) :
     MeasurableSet (firstMeetingEvent m y x k) := by
+  change MeasurableSet
+    ({z : JumpTimes m × JumpTimes m |
+      ∀ j : Fin m, j < k → y + jump z.1 j.succ < x + jump z.2 j.castSucc} ∩
+      {z | x + jump z.2 k.castSucc < y + jump z.1 k.succ})
   apply MeasurableSet.inter
-  · change MeasurableSet {z : JumpTimes m × JumpTimes m |
-      ∀ j : Fin m, j < k → y + jump z.1 j.succ < x + jump z.2 j.castSucc}
-    simp only [ofPred_forall]
+  · simp only [ofPred_forall]
     exact MeasurableSet.iInter fun j => MeasurableSet.iInter fun _ =>
       measurableSet_lt (measurable_const.add ((measurable_jump j.succ).comp measurable_fst))
         (measurable_const.add ((measurable_jump j.castSucc).comp measurable_snd))
@@ -173,7 +175,6 @@ theorem ae_mem_firstMeetingPiece_iUnion {β : PositiveReal} {n : ℕ} (M : Model
     (y x : ℝ) (k : Fin (n + 1)) :
     (⋃ j, firstMeetingPiece (n - k.val) y x j) =ᵐ[(Q M y k).prod (Q M x k)] univ := by
   filter_upwards [ae_Q_pair_no_meeting_boundary M y x k] with z hz
-  apply propext
   simp only [mem_univ, iff_true, mem_iUnion]
   rcases firstMeetingEvent_or_noMeeting y x z hz with ⟨j, hj⟩ | hn
   · exact ⟨some j, hj⟩
@@ -433,18 +434,18 @@ theorem pair_first_jump_signed_disintegration {β : PositiveReal} {n : ℕ}
           ∂(Q (upperModel M A hA hb) (y + t) 0).prod (Q (upperModel M A hA hb) (x + s) 0)
           ∂firstJumpLaw M A hA hb x ∂firstJumpLaw M A hA hb y := by
   let U := upperModel M A hA hb
-  let qy : Measure (JumpTimes (n+1)) := Q M y 0
-  let qx : Measure (JumpTimes (n+1)) := Q M x 0
+  let qy : Measure (JumpTimes (n + 1)) := Q M y 0
+  let qx : Measure (JumpTimes (n + 1)) := Q M x 0
   have : IsProbabilityMeasure qy := (Q_probability M y 0).2
   have : IsProbabilityMeasure qx := (Q_probability M x 0).2
   let μ := firstJumpLaw M A hA hb y
   let ν := firstJumpLaw M A hA hb x
-  let κ : Kernel ℝ (JumpTimes n) := (quenchedKernel U 0).comap (fun t => y+t) (by fun_prop)
+  let κ : Kernel ℝ (JumpTimes n) := (quenchedKernel U 0).comap (fun t => y + t) (by fun_prop)
   let η : Kernel ℝ (JumpTimes n) := (quenchedKernel U 0).comap (fun t => x+t) (by fun_prop)
   have : IsProbabilityMeasure μ := firstJumpLaw_probability M A hA hb y
   have : IsProbabilityMeasure ν := firstJumpLaw_probability M A hA hb x
-  have : IsMarkovKernel κ := ⟨fun t => (Q_probability U (y+t) 0).2⟩
-  have : IsMarkovKernel η := ⟨fun t => (Q_probability U (x+t) 0).2⟩
+  have : IsMarkovKernel κ := ⟨fun t => (Q_probability U (y + t) 0).2⟩
+  have : IsMarkovKernel η := ⟨fun t => (Q_probability U (x + t) 0).2⟩
   let e := (firstJumpEquiv n).prodCongr (firstJumpEquiv n)
   let g := fun z : (ℝ × JumpTimes n) × (ℝ × JumpTimes n) => f (e z)
   have hg : Measurable g := hf.comp e.measurable
@@ -469,8 +470,8 @@ theorem pair_first_jump_signed_disintegration {β : PositiveReal} {n : ℕ}
     _ = _ := ht.2.2.2.2
 
 /-- Reconstructing a jump adds the first increment to the rebased tail; R, `sw_prime`. -/
-theorem jump_firstJumpEquiv {n : ℕ} (t : ℝ) (γ : JumpTimes n) (j : Fin (n+1)) :
-    jump (firstJumpEquiv n (t,γ)) j.succ = t + jump γ j := by
+theorem jump_firstJumpEquiv {n : ℕ} (t : ℝ) (γ : JumpTimes n) (j : Fin (n + 1)) :
+    jump (firstJumpEquiv n (t, γ)) j.succ = t + jump γ j := by
   rw [jump_succ]
   refine Fin.cases ?_ (fun i => ?_) j
   · simp only [firstJumpEquiv, MeasurableEquiv.coe_mk, Equiv.coe_fn_mk, Fin.cons_zero, jump_zero,
@@ -481,15 +482,14 @@ theorem jump_firstJumpEquiv {n : ℕ} (t : ℝ) (γ : JumpTimes n) (j : Fin (n+1
 /-- A positive-length pre-meeting prefix peels to the preceding upper meeting event; R, `sw_Bk`,
 `sw_prime`. -/
 theorem firstMeetingEvent_peel {n : ℕ} (y x t s : ℝ) (η γ : JumpTimes n) (k : Fin n) :
-    (firstJumpEquiv n (t,η),firstJumpEquiv n (s,γ)) ∈ firstMeetingEvent (n+1) y x k.succ ↔
-      y+t < x ∧ (η,γ) ∈ firstMeetingEvent n (y+t) (x+s) k := by
+    (firstJumpEquiv n (t,η),firstJumpEquiv n (s,γ)) ∈ firstMeetingEvent (n + 1) y x k.succ ↔
+      y + t < x ∧ (η,γ) ∈ firstMeetingEvent n (y + t) (x + s) k := by
   constructor
   · intro h
-    have hzero := h.1 ⟨0, by omega⟩ (show (⟨0, by omega⟩ : Fin (n+1)) < k.succ by exact Fin.succ_pos
-      k)
+    have hzero := h.1 0 (Fin.succ_pos k)
     refine ⟨?_, ⟨fun j hj => ?_, ?_⟩⟩
-    · simpa only [show (⟨0, by omega⟩ : Fin (n+1)).castSucc = 0 from rfl,
-        jump_zero, jump_firstJumpEquiv, show (⟨0, by omega⟩ : Fin (n+1)) = 0 from rfl,
+    · simpa only [show (⟨0, by omega⟩ : Fin (n + 1)).castSucc = 0 from rfl,
+        jump_zero, jump_firstJumpEquiv, show (⟨0, by omega⟩ : Fin (n + 1)) = 0 from rfl,
         Fin.castSucc_zero, jump_zero, add_zero] using hzero
     · have hh := h.1 j.succ (Fin.succ_lt_succ_iff.mpr hj)
       simpa only [← Fin.succ_castSucc, jump_firstJumpEquiv, add_assoc] using hh
@@ -506,22 +506,22 @@ theorem firstMeetingEvent_peel {n : ℕ} (y x t s : ℝ) (η γ : JumpTimes n) (
     · simpa only [← Fin.succ_castSucc, jump_firstJumpEquiv, add_assoc] using h.2
 
 /-- Absolute future jump positions after r prefix jumps; R, `sw_prime`, `sw_postp`. -/
-def tailPositions (n r : ℕ) (x : ℝ) (γ : JumpTimes (n+r+1)) : JumpTimes (n+1) :=
-  fun i => x + γ ⟨r+i.val, by omega⟩
+def tailPositions (n r : ℕ) (x : ℝ) (γ : JumpTimes (n + r+1)) : JumpTimes (n + 1) :=
+  fun i => x + γ ⟨r + i.val, by omega⟩
 
 /-- Peeling the first jump preserves absolute future positions; R, `sw_prime`. -/
-theorem tailPositions_peel (n r : ℕ) (x t : ℝ) (γ : JumpTimes (n+r+1)) :
-    tailPositions n (r+1) x (firstJumpEquiv (n+r+1) (t,γ)) = tailPositions n r (x+t) γ := by
+theorem tailPositions_peel (n r : ℕ) (x t : ℝ) (γ : JumpTimes (n + r+1)) :
+    tailPositions n (r + 1) x (firstJumpEquiv (n + r + 1) (t, γ)) = tailPositions n r (x + t) γ := by
   funext i
-  have he : (⟨r+1+i.val, by omega⟩ : Fin (n+(r+1)+1)) =
-      (⟨r+i.val, by omega⟩ : Fin (n+r+1)).succ := Fin.ext (by change r+1+i.val = r+i.val+1; omega)
-  change x + (firstJumpEquiv (n+r+1) (t,γ)) ⟨r+1+i.val, by omega⟩ = _
+  have he : (⟨r + 1 + i.val, by omega⟩ : Fin (n + (r + 1) + 1)) =
+      (⟨r + i.val, by omega⟩ : Fin (n + r + 1)).succ := Fin.ext (by change r + 1 + i.val = r + i.val + 1; omega)
+  change x + (firstJumpEquiv (n + r + 1) (t, γ)) ⟨r + 1 + i.val, by omega⟩ = _
   rw [he]
-  change x + (γ ⟨r+i.val, by omega⟩ + t) = (x+t) + γ ⟨r+i.val, by omega⟩
+  change x + (γ ⟨r + i.val, by omega⟩ + t) = (x + t) + γ ⟨r + i.val, by omega⟩
   ring
 
 /-- Every first increment under the entrance law is positive; R, `sw_prime`. -/
-theorem ae_firstJumpLaw_pos {β : PositiveReal} {n : ℕ} (M : Model β (n+1))
+theorem ae_firstJumpLaw_pos {β : PositiveReal} {n : ℕ} (M : Model β (n + 1))
     (A : ℝ) (hA : 0 ≤ A)
     (hb : ∀ i t, |M.val i t| ≤ A * (1 + |t| ^ (3 / 4 : ℝ))) (x : ℝ) :
     ∀ᵐ t ∂firstJumpLaw M A hA hb x, 0 < t := by
@@ -538,31 +538,31 @@ theorem measurable_tailPositions (n r : ℕ) (x : ℝ) : Measurable (tailPositio
 
 /-- A future coordinate is the corresponding absolute jump position;
 R, `sw_prime`, `sw_postp`. -/
-theorem tailPositions_jump (n r : ℕ) (x : ℝ) (γ : JumpTimes (n+r+1))
-    (i : Fin (n+r+1)) (hi : r ≤ i.val) :
-    tailPositions n r x γ ⟨i.val-r,by omega⟩ = x + jump γ i.succ := by
+theorem tailPositions_jump (n r : ℕ) (x : ℝ) (γ : JumpTimes (n + r + 1))
+    (i : Fin (n + r+1)) (hi : r ≤ i.val) :
+    tailPositions n r x γ ⟨i.val - r, by omega⟩ = x + jump γ i.succ := by
   rw [jump_succ]
-  change x + γ ⟨r+(i.val-r),by omega⟩ = x+γ i
+  change x + γ ⟨r + (i.val - r), by omega⟩ = x + γ i
   congr 1
-  exact congrArg γ (Fin.ext (by change r+(i.val-r) = i.val; omega))
+  exact congrArg γ (Fin.ext (by change r + (i.val - r) = i.val; omega))
 
 /-- The last future coordinate is the terminal absolute position;
 R, `quen_t`, `sw_post0`. -/
-theorem tailPositions_last (n r : ℕ) (x : ℝ) (γ : JumpTimes (n+r+1)) :
-    tailPositions n r x γ (Fin.last n) = x + jump γ (Fin.last (n+r+1)) := by
-  have hh := tailPositions_jump n r x γ (Fin.last (n+r)) (by simp only [Fin.val_last]; omega)
+theorem tailPositions_last (n r : ℕ) (x : ℝ) (γ : JumpTimes (n + r+1)) :
+    tailPositions n r x γ (Fin.last n) = x + jump γ (Fin.last (n + r + 1)) := by
+  have hh := tailPositions_jump n r x γ (Fin.last (n + r)) (by simp only [Fin.val_last]; omega)
   calc
-    _ = tailPositions n r x γ ⟨(Fin.last (n+r)).val-r,by omega⟩ := by
+    _ = tailPositions n r x γ ⟨(Fin.last (n + r)).val-r, by omega⟩ := by
       apply congrArg (fun i => tailPositions n r x γ i)
       apply Fin.ext
       simp only [Fin.val_last]
       omega
-    _ = x + jump γ (Fin.last (n+r)).succ := hh
+    _ = x + jump γ (Fin.last (n + r)).succ := hh
     _ = _ := rfl
 
 /-- The event of a meeting before the terminal level, oriented by the
 starting points; R, `quen_b`, `sw_Bk`. Reversing starts exchanges replicas. -/
-def meetingEvent (m : ℕ) (y x : ℝ) : Set (JumpTimes m × JumpTimes m) :=
+noncomputable def meetingEvent (m : ℕ) (y x : ℝ) : Set (JumpTimes m × JumpTimes m) :=
   if y < x then ⋃ j, firstMeetingEvent m y x j
   else Prod.swap ⁻¹' ⋃ j, firstMeetingEvent m x y j
 

@@ -430,7 +430,7 @@ theorem annealed_mollifier_log_moments {β : PositiveReal} {n : ℕ}
     (hB : ∀ i, IsTwoSidedBrownianReal (fun M => M.val i) P)
     (φ : ℝ → ℝ) (hφ : StationaryOneLevel.is_mollifier φ)
     (ε : ℕ → ℝ≥0) (hε : Tendsto ε atTop (𝓝 0)) (hsmall : ∀ r, ε r ≤ 1)
-    (x : ℝ) (k : Fin (n+1)) (p : ℝ) (hp : 0 < p) :
+    (x : ℝ) (k : Fin (n + 1)) (p : ℝ) (hp : 0 < p) :
     (∀ r, ∀ᵐ M ∂P, integral_domain β (mollifiedEnvironment M.val φ hφ (ε r))) ∧
     (∀ r, Integrable (fun M => |Real.log (normalization β (n-k.val) *
       ∫ γ, weight β (mollifiedEnvironment M.val φ hφ (ε r)) x k γ ∂reference β (n-k.val)) -
@@ -576,8 +576,8 @@ theorem annealed_mollifier_log_lp_convergence {β : PositiveReal} {n : ℕ}
       ENNReal.ofReal ((∫ M, |f r M|^p ∂P)^p⁻¹) := by
     simpa only [Real.norm_eq_abs,ENNReal.toReal_ofReal hp.le] using
       MemLp.eLpNorm_eq_integral_rpow_norm hp0 ENNReal.ofReal_ne_top (hi r)
-  change Tendsto (fun r => ENNReal.ofReal ((∫ M, |f r M|^p ∂P)^p⁻¹)) atTop (𝓝 (ENNReal.ofReal 0)) at
-    hroot
+  change Tendsto (fun r => ENNReal.ofReal ((∫ M, |f r M| ^ p ∂P) ^ p⁻¹))
+    atTop (𝓝 (ENNReal.ofReal 0)) at hroot
   simpa only [←he,ENNReal.ofReal_zero] using hroot
 
 
@@ -588,7 +588,7 @@ theorem annealed_mollifier_log_lp_limit {β : PositiveReal} {n : ℕ}
     (P : Measure (Model β n)) [IsProbabilityMeasure P]
     (hB : ∀ i, IsTwoSidedBrownianReal (fun M => M.val i) P)
     (φ : ℝ → ℝ) (hφ : StationaryOneLevel.is_mollifier φ)
-    (x : ℝ) (k : Fin (n+1)) (p : ℝ) (hp : 0 < p) :
+    (x : ℝ) (k : Fin (n + 1)) (p : ℝ) (hp : 0 < p) :
     (∀ ε : ℝ≥0, ε ≤ 1 →
       (∀ᵐ M ∂P, integral_domain β (mollifiedEnvironment M.val φ hφ ε)) ∧
       MemLp (fun M => Real.log (normalization β (n-k.val) *

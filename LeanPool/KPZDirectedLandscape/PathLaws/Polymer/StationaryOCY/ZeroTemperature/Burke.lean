@@ -247,7 +247,9 @@ theorem blpp_burke_of_deps
       rw [heq, hνmap]
     exact (huniq _ ⟨inferInstance, hmap⟩).trans (huniq P ⟨inferInstance, rfl⟩).symm
   have hcP : ∀ᵐ M ∂P, ∀ k, Continuous (horizontalAlong (fun k u => L M u k) x k) :=
-    ae_transfer_subtype _ _ P ν (R.zero_temperature_domain_ae_provider n.val 1 μ hμB)
+    ae_transfer_subtype {B : Environment n.val | R.zero_temperature_domain 1 B}
+      {B : Environment n.val | last_passage_domain B} P ν
+      (R.zero_temperature_domain_ae_provider n.val 1 μ hμB)
       hνmap R.atZero (fun M => terminalEnvironment_one M.val) _ hc
   refine ⟨?_, ?_, ?_, hcP⟩
   · have h := (independent_map_iff ν measurable_atZero _ (measurable_lppOutput x)).1 hi

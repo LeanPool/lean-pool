@@ -207,9 +207,9 @@ theorem brownianCoalescedBridgePathLaw_interior_fdd_tendsto {n m : ℕ}
       simp only [ProbabilityMeasure.toMeasure_map]
       rw [Measure.map_map hp.measurable hhist, he]
     convert hproj using 1
-    funext ε
-    exact (hmap _).symm
-    rw [hmap]
+    · funext ε
+      exact (hmap _).symm
+    · rw [hmap]
 
 end PathLaws.DL
 

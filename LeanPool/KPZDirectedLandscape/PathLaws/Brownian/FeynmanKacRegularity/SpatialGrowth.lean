@@ -306,10 +306,11 @@ theorem brownian_weighted_spatial_ito {ι : Type*} [Fintype ι] [DecidableEq ι]
       rw [norm_mul]
       exact mul_le_mul (hV _) hNf (norm_nonneg _) hb
     calc
-      _ ≤ Real.exp (A u w) * (K * N (x + B u w)) :=
-        mul_le_mul_of_nonneg_left ((norm_add_le _ _).trans ((add_le_add hg hp).trans_eq (by dsimp
-          only [K]; ring)))
+      _ ≤ Real.exp (A u w) * (K * N (x + B u w)) := by
+        refine mul_le_mul_of_nonneg_left ((norm_add_le _ _).trans ((add_le_add hg hp).trans_eq ?_))
           (Real.exp_nonneg _)
+        dsimp only [K]
+        ring
       _ = K * (Real.exp (A u w) * N (x + B u w)) := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_left (hL u w) hK
   -- The same integrable envelope controls each Brownian section and the product integral.

@@ -35,7 +35,7 @@ noncomputable local instance continuitySecondDerivativeNormedSpace {E F : Type*}
 
 open FeynmanKacRegularityInternal
 
-private theorem feynmanKacWeight_jet_continuity {ι : Type*} [Fintype ι] [DecidableEq ι]
+private theorem feynmanKacWeight_jet_continuity {ι : Type*} [Fintype ι]
     (D : SmoothFeynmanKacData ι) :
     Continuous (fun p : ℝ≥0 × (EuclideanSpace ℝ ι × (ι → C(ℝ≥0, ℝ))) =>
       feynmanKacWeight D p.1 p.2.1 p.2.2) ∧
@@ -48,6 +48,7 @@ private theorem feynmanKacWeight_jet_continuity {ι : Type*} [Fintype ι] [Decid
       ‖fderiv ℝ (fun y => feynmanKacWeight D q y w) x‖ ≤ feynmanKacWeight D q x w * c ∧
       ‖fderiv ℝ (fderiv ℝ (fun y => feynmanKacWeight D q y w)) x‖ ≤
         feynmanKacWeight D q x w * (c + c * c) := by
+  classical
   let W := fun q x w => feynmanKacWeight D q x w
   let A := fun q x w => (∫ u : Iic q, D.potential (x + brownianVectorEval u.1 w)
     ∂occupationTimeMeasure q) + D.terminalLog (x + brownianVectorEval q w)
