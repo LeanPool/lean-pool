@@ -144,13 +144,15 @@ lemma kernel_bound_z {a b τ : ℝ} (ha : 0 < a) (hτa : a ≤ τ) (hτb : τ �
   have hinv1 : 1 / (2 * τ) ≤ 1 / (2 * a) :=
     one_div_le_one_div_of_le (by positivity) (by linarith)
   have hinv2 : 1 / (4 * τ ^ 2) ≤ 1 / (4 * a ^ 2) :=
-    one_div_le_one_div_of_le (by positivity) (by nlinarith)
+    one_div_le_one_div_of_le (by positivity)
+      (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ ha.le hτa 2) (by norm_num))
   have hcK : cK a * (1 + z ^ 2) * E = (A a * E) * ((1 + 1 / (2 * a) + 1 / (4 * a ^ 2)) *
       (1 + z ^ 2)) := by rw [cK]; ring
   refine ⟨?_, ?_, ?_⟩
   · rw [abs_of_pos hK0, hcK]
     calc K τ z ≤ A a * E * 1 := by rw [mul_one]; exact hKle
-      _ ≤ _ := mul_le_mul_of_nonneg_left (by nlinarith) (by positivity)
+      _ ≤ _ := mul_le_mul_of_nonneg_left
+        (by linarith only [h1, h2, hz2, mul_nonneg hz2 h1, mul_nonneg hz2 h2]) (by positivity)
   · rw [Kz, abs_mul, abs_neg, abs_of_pos hK0, abs_div, abs_of_pos (by positivity : (0 : ℝ) < 2 * τ),
       hcK]
     have hzz := abs_le_one_add_sq z
@@ -159,19 +161,18 @@ lemma kernel_bound_z {a b τ : ℝ} (ha : 0 < a) (hτa : a ≤ τ) (hτb : τ �
         refine mul_le_mul (mul_le_mul hzz hinv1 (by positivity) (by positivity)) hKle hK0.le
           (by positivity)
       _ ≤ _ := by
-        rw [mul_comm _ (A a * E)]
-        refine mul_le_mul_of_nonneg_left ?_ (by positivity)
-        nlinarith
+        rw [mul_comm _ (A a * E), mul_comm (1 + z ^ 2) (1 / (2 * a))]
+        have hweight : 1 / (2 * a) ≤ 1 + 1 / (2 * a) + 1 / (4 * a ^ 2) := by
+          linarith only [h2]
+        exact mul_le_mul_of_nonneg_left
+          (mul_le_mul_of_nonneg_right hweight (add_nonneg zero_le_one hz2)) (by positivity)
   · rw [Kzz, abs_mul, abs_of_pos hK0, hcK]
     have hc : |z ^ 2 / (4 * τ ^ 2) - 1 / (2 * τ)| ≤ z ^ 2 / (4 * a ^ 2) + 1 / (2 * a) := by
-      have e1 : z ^ 2 / (4 * τ ^ 2) = z ^ 2 * (1 / (4 * τ ^ 2)) := by ring
-      have e2 : z ^ 2 / (4 * a ^ 2) = z ^ 2 * (1 / (4 * a ^ 2)) := by ring
-      have hp1 : 0 ≤ z ^ 2 * (1 / (4 * τ ^ 2)) := by positivity
-      have hp2 : 0 ≤ 1 / (2 * τ) := by positivity
-      rw [e1, e2, abs_le]
-      constructor
-      · nlinarith [mul_le_mul_of_nonneg_left hinv2 hz2]
-      · nlinarith [mul_le_mul_of_nonneg_left hinv2 hz2]
+      refine (abs_sub _ _).trans ?_
+      rw [abs_of_nonneg (by positivity : 0 ≤ z ^ 2 / (4 * τ ^ 2)),
+        abs_of_nonneg (by positivity : 0 ≤ 1 / (2 * τ))]
+      have hscaled := mul_le_mul_of_nonneg_left hinv2 hz2
+      exact add_le_add (by simpa only [mul_one_div] using hscaled) hinv1
     calc |z ^ 2 / (4 * τ ^ 2) - 1 / (2 * τ)| * K τ z
         ≤ (z ^ 2 / (4 * a ^ 2) + 1 / (2 * a)) * (A a * E) :=
           mul_le_mul hc hKle hK0.le (by positivity)
@@ -180,7 +181,7 @@ lemma kernel_bound_z {a b τ : ℝ} (ha : 0 < a) (hτa : a ≤ τ) (hτb : τ �
         refine mul_le_mul_of_nonneg_left ?_ (by positivity)
         have e2 : z ^ 2 / (4 * a ^ 2) = z ^ 2 * (1 / (4 * a ^ 2)) := by ring
         rw [e2]
-        nlinarith [mul_nonneg hz2 h1, mul_nonneg hz2 h2]
+        linarith only [hz2, h2, mul_nonneg hz2 h1]
 
 /-- Shifting a Gaussian weight by a bounded amount. -/
 lemma shift_bound {b R x : ℝ} (hb : 0 < b) (hx : |x| ≤ R) (y : ℝ) :
@@ -739,10 +740,9 @@ theorem abs_heatDir_le_gauss {g : ℝ → ℝ} {a B θ : ℝ} (ha : 0 < a) (hθ0
     refine exp_le_exp.mpr ?_
     have hs : 0 ≤ (x - y) ^ 2 / (4 * τ) := by positivity
     have h1 := mul_le_mul_of_nonneg_left hcomb hθ0
-    have h2 : θ * ((x - y) ^ 2 / (4 * τ)) ≤ (x - y) ^ 2 / (4 * τ) := by nlinarith
-    have e1 : -(x - y) ^ 2 / (4 * τ) = -((x - y) ^ 2 / (4 * τ)) := by ring
-    rw [e1]
-    nlinarith
+    have h2 := mul_le_mul_of_nonneg_right hθ.le hs
+    rw [neg_div]
+    linarith only [h1, h2]
   rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg hD0]
   calc D τ x y * |g y|
       ≤ (A τ * exp (-(x - y) ^ 2 / (4 * τ)) * (x * y / τ)) * (B * exp (-(a * y ^ 2))) :=
