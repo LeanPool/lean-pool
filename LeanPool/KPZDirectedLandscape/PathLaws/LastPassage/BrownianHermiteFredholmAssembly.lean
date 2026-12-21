@@ -177,7 +177,7 @@ theorem symmetricGaussianTransitionClock_symm (d : ℝ) (hd : 0 < d) (x y : ℝ)
 /-- A common square-integrable envelope for the modes and positive-gap
 Gaussians, from `hermiteExtendedFiniteKernel_family_envelope` at rank zero
 and `hermiteMode_orthonormal`. -/
-theorem hermite_mode_gaussian_envelope {I : Type*} [Fintype I]
+theorem hermite_mode_gaussian_envelope {I : Type*} [Finite I]
     (N : ℕ) (d : I → ℝ) :
     ∃ (W : ℝ → ℝ) (C : ℝ), Measurable W ∧ (∀ x, 0 < W x) ∧
       Integrable (fun x => W x ^ 2) ∧ 0 ≤ C ∧
@@ -242,9 +242,10 @@ theorem compact_mode_convolution_limit
     zero_le_one hPbound q hq (fun x => by rw [abs_of_nonneg (hq₀ x)]; exact hq₁ x)
     F f G Gn hF hf hFb hFl hGn hG
 
-private theorem exists_uniform_compact_bound {X I : Type*} [TopologicalSpace X] [Fintype I]
+private theorem exists_uniform_compact_bound {X I : Type*} [TopologicalSpace X] [Finite I]
     {S : Set X} (hS : IsCompact S) (f : I → X → ℝ) (hf : ∀ i, Continuous (f i)) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ i x, x ∈ S → |f i x| ≤ C := by
+  let _ := Fintype.ofFinite I
   -- Sum the nonnegative bounds over the finite index.
   choose C hC using fun i => hS.exists_bound_of_continuousOn (hf i).continuousOn
   refine ⟨∑ i, max 0 (C i), Finset.sum_nonneg fun _ _ => le_max_left _ _, ?_⟩

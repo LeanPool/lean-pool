@@ -178,7 +178,7 @@ This auxiliary estimate is to be instantiated by the uniform mode envelope. -/
 theorem hermite_occupied_mesh_bound_of_mode_bound
     (N : ℕ) (hN : 0 < N) (j : ℕ) (hj : j < N)
     (d u v M C A c D : ℝ) (hC : 0 ≤ C)
-    (hD : |d| ≤ D) (hdecay : D < 2*A)
+    (hD : |d| ≤ D) (hdecay : D < 2 * A)
     (hu : -M ≤ u) (hv : -M ≤ v)
     (hmode : ∀ (m : ℕ), m < N → ∀ x : ℝ, -M ≤ x →
       (N : ℝ)^((1 : ℝ)/12) * |hermiteMode m
@@ -229,7 +229,7 @@ theorem hermite_occupied_mesh_bound_of_mode_bound
 actual conjugated occupied kernel, as in Adler–van Moerbeke (2005),
 Proposition 7.1. The per-mode estimate is supplied separately. -/
 theorem hermiteOccupied_edge_bound_of_mode_bound (M C A c D : ℝ)
-    (hC : 0 ≤ C) (hc : 0 < c) (hdecay : D < 2*A)
+    (hC : 0 ≤ C) (hc : 0 < c) (hdecay : D < 2 * A)
     (hmode : ∀ᶠ n : ℕ in atTop, ∀ m < n, ∀ x : ℝ, -M ≤ x →
       (n : ℝ)^((1 : ℝ)/12) * |hermiteMode m
         (2 * Real.sqrt n + Real.sqrt ((n : ℝ)^(-(1 : ℝ)/3)) * x)| ≤
@@ -306,7 +306,7 @@ theorem tendsto_hermiteOccupied_edge_of_mode_bound
     (u v d M C A c : ℝ) (us vs ds : ℕ → ℝ)
     (hu : Tendsto us atTop (𝓝 u)) (hv : Tendsto vs atTop (𝓝 v))
     (hd : Tendsto ds atTop (𝓝 d)) (huM : -M < u) (hvM : -M < v)
-    (hC : 0 ≤ C) (hc : 0 < c) (hdecay : |d| + 1 < 2*A)
+    (hC : 0 ≤ C) (hc : 0 < c) (hdecay : |d| + 1 < 2 * A)
     (hmode : ∀ᶠ n : ℕ in atTop, ∀ m < n, ∀ x : ℝ, -M ≤ x →
       (n : ℝ)^((1 : ℝ)/12) * |hermiteMode m
         (2 * Real.sqrt n + Real.sqrt ((n : ℝ)^(-(1 : ℝ)/3)) * x)| ≤
@@ -464,7 +464,7 @@ theorem hermiteOccupied_edge_uniform_bound (M D : ℝ) (hM : 0 ≤ M) :
   -- Pick a rate large enough to absorb every clock in the interval.
   let A := |D| + 1
   have hA : 0 < A := by dsimp [A]; positivity
-  have hdec : D < 2*A := by dsimp [A]; have := le_abs_self D; linarith
+  have hdec : D < 2 * A := by dsimp [A]; have := le_abs_self D; linarith
   obtain ⟨C, hC, hm⟩ := hermiteMode_occupied_mesh_bound A M hA hM
   obtain ⟨hc, hi, hs, hb⟩ := hermiteOccupied_edge_bound_of_mode_bound M C A (1/8) D
     hC.le (by norm_num) hdec hm

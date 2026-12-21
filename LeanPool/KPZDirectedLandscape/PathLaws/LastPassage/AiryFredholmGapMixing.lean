@@ -25,7 +25,7 @@ noncomputable def physicalAiryGapKernel {k : ℕ} (t h : Fin k → ℝ)
   if h x.1 < x.2 ∧ h y.1 < y.2 then
     physicalAirySpectralKernel (t y.1 - t x.1) x.2 y.2 else 0
 
- /-- The thinned kernel is jointly measurable, by the contour-integral
+/-- The thinned kernel is jointly measurable, by the contour-integral
 measurability argument in `tendsto_physicalAiry_fredholm_time_separation`. -/
 theorem measurable_physicalAiryGapKernel {k : ℕ} (t h : Fin k → ℝ) :
     Measurable (fun p : (Fin k × ℝ) × (Fin k × ℝ) =>

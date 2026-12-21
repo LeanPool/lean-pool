@@ -71,25 +71,20 @@ theorem exists_lt_airy_shifted_compact_trace (y M : ℝ) :
     have h₂ : ∀ᶠ a : ℝ in atBot, a ≤ y ^ 2 :=
       eventually_le_atBot (y ^ 2)
     exact (h₁.and h₂).exists
-
   have hInta : IntegrableOn K (Ici a) := by
     exact hint a
-
   have hIntInterval : IntegrableOn K (Ioc a (y ^ 2)) := by
     apply hInta.mono_set
     intro x hx
     exact le_of_lt hx.1
-
   have hIntTail : IntegrableOn K (Ioi (y ^ 2)) := by
     apply hInta.mono_set
     intro x hx
     exact ha.trans (le_of_lt hx)
-
   have hdisj : Disjoint (Ioc a (y ^ 2)) (Ioi (y ^ 2)) := by
     rw [disjoint_left]
     intro x hx hxi
     exact (not_lt_of_ge hx.2) hxi
-
   have hset : Ioi a = Ioc a (y ^ 2) ∪ Ioi (y ^ 2) := by
     ext x
     simp only [mem_Ioi, mem_union, mem_Ioc]
@@ -102,7 +97,6 @@ theorem exists_lt_airy_shifted_compact_trace (y M : ℝ) :
       rcases hx with hx | hx
       · exact hx.1
       · exact lt_of_le_of_lt ha hx
-
   -- Split off the upper tail, keeping the upper endpoint in the compact interval.
   have hsplit :
       (∫ x in Ici a, K x) =
@@ -115,23 +109,19 @@ theorem exists_lt_airy_shifted_compact_trace (y M : ℝ) :
           setIntegral_union hdisj measurableSet_Ioi hIntInterval hIntTail]
       _ = (∫ x in Ioc a (y ^ 2), K x) + ∫ x in Ici (y ^ 2), K x := by
         rw [integral_Ici_eq_integral_Ioi]
-
   have hlarge : M < ∫ x in Ioc a (y ^ 2), K x := by
     have h := ha_large
     rw [hsplit] at h
     linarith
-
   -- Translate the interval by y squared and retain its integrability certificate.
   have hIntervalIntegrable : IntervalIntegrable K volume a (y ^ 2) := by
     refine ⟨hIntInterval, ?_⟩
     rw [Ioc_eq_empty (not_lt_of_ge ha)]
     simp
-
   have hShiftInt :
       IntegrableOn (fun u : ℝ => K (u + y ^ 2)) (Ioc (a - y ^ 2) 0) := by
     have h := (hIntervalIntegrable.comp_add_right (y ^ 2)).1
     simpa using h
-
   have hShiftIntegral :
       (∫ u in Ioc (a - y ^ 2) 0, K (u + y ^ 2)) =
         ∫ x in Ioc a (y ^ 2), K x := by
@@ -139,7 +129,6 @@ theorem exists_lt_airy_shifted_compact_trace (y M : ℝ) :
     rw [← intervalIntegral.integral_of_le hleft,
       intervalIntegral.integral_comp_add_right, sub_add_cancel, zero_add,
       intervalIntegral.integral_of_le ha]
-
   refine ⟨y ^ 2 - a, sub_nonneg.mpr ha, ?_, ?_⟩
   · simpa only [K, neg_sub] using hShiftInt
   · calc

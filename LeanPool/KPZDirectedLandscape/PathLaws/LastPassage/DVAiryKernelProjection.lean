@@ -463,8 +463,9 @@ private theorem integral_damping_tendsto {F : ℝ → ℝ} (hF : Integrable F)
         Real.exp_le_exp.mpr (by nlinarith)
       calc
         _ ≤ Real.exp z * |F z| := mul_le_mul_of_nonneg_right he (abs_nonneg _)
-        _ ≤ _ := by rw [abs_mul, abs_of_pos (Real.exp_pos _)]; exact le_add_of_nonneg_left
-          (abs_nonneg _)
+        _ ≤ _ := by
+          rw [abs_mul, abs_of_pos (Real.exp_pos _)]
+          exact le_add_of_nonneg_left (abs_nonneg _)
   · exact hF.abs.add h1.abs
   · apply ae_of_all _
     intro z

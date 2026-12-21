@@ -230,7 +230,8 @@ private theorem oscillatory_remainder_le (k x y : ℝ) (hk : 0 < k) (hx : 0 ≤ 
     linarith only [mul_nonneg hk.le (show 0 ≤ 10 * y - 12 by linarith)]
   calc
     _ ≤ 3 * x * (10 * k * y) / (y * oscillatoryG k y) :=
-      div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hs (by positivity)) (by positivity)
+      div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hs (mul_nonneg (by norm_num) hx))
+        (mul_nonneg hy₀.le hg.le)
     _ = 30 * k * x / oscillatoryG k y := by field_simp; ring
     _ ≤ _ := div_le_div_of_nonneg_left (by positivity) (by positivity) hg₁
 
@@ -322,6 +323,14 @@ private theorem oscillatory_initial_value (n : ℕ) (hn : 6 ≤ n) :
         field_simp [hk₀.ne']
         ring
       _ = _ := by rw [← hmul]; ring
+
+private theorem square_le_of_quadratic_form (u Q g V : ℝ) (hg : 0 < g) (hQ : 0 < Q)
+    (h : 2 * g / Q * u ^ 2 ≤ V) : u ^ 2 ≤ Q / (2 * g) * V := by
+  have hp : 0 < 2 * g / Q := by positivity
+  apply (mul_le_mul_iff_right₀ hp).mp
+  calc
+    2 * g / Q * u ^ 2 ≤ V := h
+    _ = 2 * g / Q * (Q / (2 * g) * V) := by field_simp [hg.ne', hQ.ne']
 
 /-- The upper bound in Foster–Krasikov Theorem 1 with its parity-specific
 constant, for the degrees used by Krasikov Lemma 5 through Theorem 2. -/
@@ -526,12 +535,7 @@ theorem foster_krasikov_oscillatory_envelope (n : ℕ) (hn : 6 ≤ n) (x : ℝ)
   have hsq : 2 * g x / Q x * u x ^ 2 ≤ V x := by
     rw [hVform x (hY x hxx)]
     exact le_add_of_nonneg_left (by positivity)
-  have hH : u x ^ 2 ≤ Q x / (2 * g x) * V x := by
-    have hp : 0 < 2 * g x / Q x := by positivity
-    apply (mul_le_mul_iff_right₀ hp).mp
-    calc
-      2 * g x / Q x * u x ^ 2 ≤ V x := hsq
-      _ = 2 * g x / Q x * (Q x / (2 * g x) * V x) := by field_simp [hgPos.ne', hqPos.ne']
+  have hH := square_le_of_quadratic_form (u x) (Q x) (g x) (V x) hgPos hqPos hsq
   change u x ^ 2 * Real.exp (-x ^ 2) ≤ C *
     (Q x / Real.sqrt (y * g x)) * Real.exp (15 * (2 * k - y) / (2 * y * (2 * y - 3) ^ 2))
   rw [show 2 * k - y = x ^ 2 by dsimp [y]; ring]

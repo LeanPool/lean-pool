@@ -29,6 +29,15 @@ open scoped ContDiff Topology NNReal ENNReal
 
 namespace PathLaws.Polymer.OCY
 
+private theorem measurable_toda_endpoint (N : ℕ) (t : ℝ≥0) :
+    Measurable (fun p : TodaState N × C(Iic t, EuclideanSpace ℝ (Fin (N + 1))) =>
+      fun i => p.1 i + p.2 ⟨t, le_rfl⟩ i) := by
+  apply Measurable.of_eval
+  intro i
+  exact ((measurable_pi_apply i).comp measurable_fst).add
+    (((PiLp.continuous_apply 2 (fun _ : Fin (N + 1) => ℝ) i).comp
+      ((continuous_eval_const (⟨t, le_rfl⟩ : Iic t)).comp continuous_snd)).measurable)
+
 /-- Corwin–Hammond, `genthsec`: the literal normalized killed Brownian path
 density defines a conservative transition semigroup. The smooth Whittaker
 witness is shared by all scalar Brownian input laws. -/
@@ -102,12 +111,8 @@ theorem exists_smooth_whittaker_doob_semigroup (N : ℕ) :
     rw [hJR]
     rfl
   -- The suffix integral and endpoint are jointly measurable in state and path.
-  have hY (t : ℝ≥0) : Measurable (fun p : TodaState N × C(Iic t, E) => Y t p.1 p.2) := by
-    apply Measurable.of_eval
-    intro i
-    exact ((measurable_pi_apply i).comp measurable_fst).add
-      (((PiLp.continuous_apply 2 (fun _ : Fin (N + 1) => ℝ) i).comp
-        ((continuous_eval_const (⟨t, le_rfl⟩ : Iic t)).comp continuous_snd)).measurable)
+  have hY (t : ℝ≥0) : Measurable (fun p : TodaState N × C(Iic t, E) => Y t p.1 p.2) :=
+    measurable_toda_endpoint N t
   have hJ (t : ℝ≥0) : Measurable (fun p : TodaState N × C(Iic t, E) => J t p.1 p.2) := by
     have he (i : Fin (N + 1)) : Continuous (fun p :
         (TodaState N × C(Iic t, E)) × Iic t => p.1.1 i + p.1.2 p.2 i) :=

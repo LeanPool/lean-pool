@@ -211,7 +211,6 @@ theorem hermite_complementary_tail_bound
       congr 1
       push_cast
       ring
-
     rw [abs_mul, abs_mul, abs_mul, abs_of_nonneg hS,
       abs_of_pos (Real.exp_pos _), he]
     have hh := mul_le_mul (hb j x) (hb j y) (abs_nonneg _) hB

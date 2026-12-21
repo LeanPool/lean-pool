@@ -12,6 +12,8 @@ public import LeanPool.KPZDirectedLandscape.PathLaws.Polymer.StationaryOCY.Burke
 public import LeanPool.KPZDirectedLandscape.PathLaws.Polymer.StationaryOCY.FirstMeetingAux
 public import LeanPool.KPZDirectedLandscape.PathLaws.Polymer.StationaryOCY.BurkeFull.CornerVertices
 
+import Mathlib.Analysis.Calculus.Deriv.Prod
+
 /-! # First jump derivative -/
 
 @[expose] public section
@@ -47,11 +49,11 @@ theorem vertex_direction {p q m : ℕ} (f : FullCornerTest p q m) (b : ℝ)
   let g := fun t : ℝ =>
     ((Q.1.1, Q.1.2 + t • (c • Pi.single j 1)), Real.exp (b * (v.2 + t * d)))
   have hg : HasDerivAt g ((0, c • Pi.single j 1), b * Q.2 * d) 0 := by
-    have hh := (hasDerivAt_const (0 : ℝ) Q.1.1).prodMk
+    have hh := HasDerivAt.prodMk (hasDerivAt_const (0 : ℝ) Q.1.1)
       (((hasDerivAt_id (0 : ℝ)).smul_const (c • Pi.single j 1)).const_add Q.1.2)
     have hv := ((((hasDerivAt_id (0 : ℝ)).mul_const d).const_add v.2).const_mul b).exp
     simpa only [g, Q, expCorner, id_eq, one_smul, mul_zero, add_zero,
-      zero_mul, one_mul, mul_assoc, mul_comm b] using hh.prodMk hv
+      zero_mul, one_mul, mul_assoc, mul_comm b] using HasDerivAt.prodMk hh hv
   have hline : HasDerivAt (fun t : ℝ => z + t • w) w 0 := by
     simpa only [one_smul, id_eq] using! ((hasDerivAt_id (0 : ℝ)).smul_const w).const_add z
   have hd := ((vertexTest f b).property.1.differentiable one_ne_zero z).hasFDerivAt
@@ -456,8 +458,8 @@ theorem liftEmpty_vertical {p q : ℕ} (f : FullCornerTest p q 0)
     (z : CornerSpace p q 1) :
     verticalPartial (liftEmpty f χ hχ hsχ) z =
       verticalPartial f ((z.1.1, 0), z.2) * χ (z.1.2 0) := by
-  have hline := (hasDerivAt_const (0 : ℝ) z.1).prodMk ((hasDerivAt_id 0).const_add z.2)
-  have hline₀ := (hasDerivAt_const (0 : ℝ) (z.1.1, (0 : Fin 0 → ℝ))).prodMk
+  have hline := HasDerivAt.prodMk (hasDerivAt_const (0 : ℝ) z.1) ((hasDerivAt_id 0).const_add z.2)
+  have hline₀ := HasDerivAt.prodMk (hasDerivAt_const (0 : ℝ) (z.1.1, (0 : Fin 0 → ℝ)))
     ((hasDerivAt_id 0).const_add z.2)
   have h₁ := ((liftEmpty f χ hχ hsχ).property.1.differentiable one_ne_zero z).hasFDerivAt
     |>.comp_hasDerivAt_of_eq 0 hline (by simp only [id_eq, add_zero, Prod.mk.eta])

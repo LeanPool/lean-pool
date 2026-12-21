@@ -165,9 +165,9 @@ theorem physicistsHermite_maximum_location (k : ℕ) (hk : 6 ≤ k) :
   have hs : s ^ 2 = 9 * m ^ 4 - 3 := Real.sq_sqrt (by linarith)
   have hrad : s = 3 * Real.sqrt (m ^ 4 - 1 / 3) := by
     dsimp [s]
-    rw [show 9 * m ^ 4 - 3 = 9 * (m ^ 4 - 1 / 3) by ring,
-      Real.sqrt_mul (by norm_num), show Real.sqrt (9 : ℝ) = 3 by convert Real.sqrt_sq (show (0 : ℝ)
-        ≤ 3 by norm_num) using 1; norm_num]
+    have h9 : Real.sqrt (9 : ℝ) = 3 := by
+      rw [show (9 : ℝ) = 3 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+    rw [show 9 * m ^ 4 - 3 = 9 * (m ^ 4 - 1 / 3) by ring, Real.sqrt_mul (by norm_num), h9]
   have hpower : (m ^ 4 - 1 / 3) ^ (3 / 2 : ℝ) =
       (m ^ 4 - 1 / 3) * Real.sqrt (m ^ 4 - 1 / 3) := by
     rw [show (3 / 2 : ℝ) = 1 + 1 / 2 by norm_num, Real.rpow_add hm4,

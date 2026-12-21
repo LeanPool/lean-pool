@@ -394,7 +394,8 @@ theorem cutoff_density_sobolev {β : PositiveReal} {n : ℕ}
   have he : MemLp (fun M => Real.exp
       (β.val * (H (smoothedModel M φ ε).val u.val k γ - F_L M φ ε A χ hχ L u k))) 2 P :=
     hG.mono' (Real.continuous_exp.comp_aestronglyMeasurable hY.1.aestronglyMeasurable)
-      (Eventually.of_forall fun M => by rw [Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)];
+      (Eventually.of_forall fun M => by
+        rw [Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
         exact hb M γ hγ ht)
   have hs := normalized_density_sobolev P W hW β.val
     (a * StationaryOneLevel.scaledCutoff χ L (u.val + jump γ (Fin.last (n - k.val))))
@@ -492,8 +493,10 @@ theorem cutoff_velocity_integrable {β : PositiveReal} {n : ℕ}
       apply (Finset.abs_sum_le_sum_abs _ _).trans
       calc
         _ ≤ ∑ _j : Fin n, (2 * C₀) := Finset.sum_le_sum fun j _ =>
-          (abs_sub _ _).trans (by linarith only [hn ⟨j.val, by omega⟩ j.succ, hn ⟨j.val,
-            by omega⟩ j.castSucc])
+          (abs_sub _ _).trans (by
+            have hleft := hn ⟨j.val, by omega⟩ j.succ
+            have hright := hn ⟨j.val, by omega⟩ j.castSucc
+            linarith only [hleft, hright])
         _ = _ := by simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
     exact (add_le_add (hn _ _) hs).trans_eq (by dsimp only [C]; ring)
   let w : JumpTimes n → ℝ := cutoffWeight (smoothedModel M φ ε) A χ L x (0 : Fin (n + 1))
