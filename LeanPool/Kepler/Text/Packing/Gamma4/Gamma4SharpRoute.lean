@@ -140,7 +140,7 @@ theorem lmfun_sqrt8_div_two : lmfun (Real.sqrt 8 / 2) = 0 := by
   have hgt : h0 < Real.sqrt 2 := by
     have hsq : h0 ^ 2 < 2 := by norm_num [h0]
     exact Real.lt_sqrt_of_sq_lt hsq
-  show (if Real.sqrt 2 ≤ h0 then (h0 - Real.sqrt 2) / (h0 - 1) else 0) = 0
+  change (if Real.sqrt 2 ≤ h0 then (h0 - Real.sqrt 2) / (h0 - 1) else 0) = 0
   rw [ite_eq_right (by linarith)]
 
 /-! ## Corner 1: the all-2s configuration -/

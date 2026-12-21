@@ -38,7 +38,7 @@ Port of Flyspeck `local/dih2k.hl` (module `Dih2k_hypermap`, Local Fan chapter):
 section
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical
+open Kepler.Geom Set
 open Kepler.Text.Fan
 open scoped Matrix
 
@@ -68,12 +68,14 @@ def finProdEquiv (m n : ℕ) : Fin m × Fin n ≃ Fin (m * n) where
   left_inv p := by
     have hn : 0 < n := Nat.pos_of_ne_zero fun h => by have := p.2.isLt; omega
     refine Prod.ext (Fin.val_injective ?_) (Fin.val_injective ?_)
-    · show (p.1 * n + p.2) / n = p.1
+    · change (p.1 * n + p.2) / n = p.1
       rw [Nat.mul_comm, Nat.mul_add_div hn, Nat.div_eq_of_lt p.2.isLt, Nat.add_zero]
-    · show (p.1 * n + p.2) % n = p.2
+    · change (p.1 * n + p.2) % n = p.2
       rw [Nat.mul_comm, Nat.mul_add_mod, Nat.mod_eq_of_lt p.2.isLt]
   right_inv i := Fin.val_injective (by
-    show (i / n) * n + i % n = (i : ℕ); rw [Nat.mul_comm]; exact Nat.div_add_mod i n)
+    change (i / n) * n + i % n = (i : ℕ)
+    rw [Nat.mul_comm]
+    exact Nat.div_add_mod i n)
 
 /-! ## matvec / vecmat / vecmats (dih2k.hl:107-121) -/
 
@@ -92,6 +94,7 @@ def hasOrders_p4 {α : Type*} (f : α → α) (k : ℕ) : Prop :=
 
 noncomputable def hyp_p4 (x : V3) (V : Set V3) (E : Set (Set V3)) :
     Hypermap (V3 × V3) := by
+  classical
   by_cases h : FAN x V E
   · exact hypermapOfFan x V E h
   · exact
@@ -138,7 +141,7 @@ orbit/iterate transports, `azimInFan`/`wedgeInFanGe` bridges, HYP hypermap const
 
 namespace Kepler.Text
 
-open Kepler.Geom Kepler.Text.Fan Set Classical
+open Kepler.Geom Kepler.Text.Fan Set
 
 /-- Identity transport on `Hypermap (V3 × V3)`. -/
 noncomputable def hypermap_toDart (H : Hypermap (V3 × V3)) : Hypermap (V3 × V3) := H
@@ -168,15 +171,25 @@ private theorem finite_dartsOfHyp_of_fan {x : V3} {V : Set V3} {E : Set (Set V3)
   (finite_dart1_fan hfan).union
     ((hfan.2.2.1.1.image fun v : V3 => (v, v)).subset fun p hp => ⟨p.1, hp.2.1, Prod.ext rfl hp.1⟩)
 
-theorem hasOrders_iff_hasOrders_p4 {α : Type*} [DecidableEq α]
+theorem hasOrders_iff_hasOrders_p4 {α : Type*}
     (f : Equiv.Perm α) (k : ℕ) : HasOrders f k ↔ hasOrders_p4 (f : α → α) k := by
   constructor <;> rintro ⟨h1, h2⟩
-  · exact ⟨fun i hi1 hi2 hc => h1 i hi1 hi2 (Equiv.Perm.ext fun a => by rw [Equiv.Perm.coe_pow, hc];
-    rfl),
-      by simpa [Equiv.Perm.coe_pow] using congrArg (fun g : Equiv.Perm α => (g : α → α)) h2⟩
-  · exact ⟨fun i hi1 hi2 hc => h1 i hi1 hi2 (by simpa [Equiv.Perm.coe_pow] using congrArg (fun g :
-    Equiv.Perm α => (g : α → α)) hc),
-      Equiv.Perm.ext fun a => by rw [Equiv.Perm.coe_pow, h2]; rfl⟩
+  · constructor
+    · intro i hi1 hi2 hc
+      apply h1 i hi1 hi2
+      ext a
+      change ((f ^ i : Equiv.Perm α) : α → α) a = a
+      rw [Equiv.Perm.coe_pow, hc]
+      rfl
+    · simpa [Equiv.Perm.coe_pow] using congrArg (fun g : Equiv.Perm α => (g : α → α)) h2
+  · constructor
+    · intro i hi1 hi2 hc
+      apply h1 i hi1 hi2
+      simpa [Equiv.Perm.coe_pow] using congrArg (fun g : Equiv.Perm α => (g : α → α)) hc
+    · ext a
+      change ((f ^ k : Equiv.Perm α) : α → α) a = a
+      rw [Equiv.Perm.coe_pow, h2]
+      rfl
 
 theorem dartsLA1 (x : V3) (V : Set V3) (E : Set (Set V3)) (hfan : FAN x V E) :
     ((@Hypermap.darts (V3 × V3) (fun a b => instDecidableEqProd a b)
@@ -192,27 +205,30 @@ theorem mem_darts_hypermapOfFan {x : V3} {V : Set V3} {E : Set (Set V3)}
     d ∈ (fanHyp hfan).darts ↔ d ∈ dart1OfFan V E := by
   rw [← Finset.mem_coe, coe_darts_hypermapOfFan hfan]
 
+open Classical in
 private theorem apply_nodeMap_hypermapOfFan {x : V3} {V : Set V3} {E : Set (Set V3)}
     (hfan : FAN x V E) (d : V3 × V3) :
     (fanHyp hfan).nodeMap d = if d ∈ dart1OfFan V E then nFanPair x V E d else d := by
-  show (@Hypermap.nodeMap (V3 × V3) (fun a b => instDecidableEqProd a b) (hypermapOfFan x V E hfan))
-    d = _
+  change (@Hypermap.nodeMap (V3 × V3) (fun a b => instDecidableEqProd a b)
+    (hypermapOfFan x V E hfan)) d = _
   simp only [hypermapOfFan, extendPerm, Equiv.ofBijective_apply, Kepler.Text.Fan.res,
     (finite_dart1_fan hfan).coe_toFinset]
 
+open Classical in
 private theorem apply_faceMap_hypermapOfFan {x : V3} {V : Set V3} {E : Set (Set V3)}
     (hfan : FAN x V E) (d : V3 × V3) :
     (fanHyp hfan).faceMap d = if d ∈ dart1OfFan V E then fFanPair x V E d else d := by
-  show (@Hypermap.faceMap (V3 × V3) (fun a b => instDecidableEqProd a b) (hypermapOfFan x V E hfan))
-    d = _
+  change (@Hypermap.faceMap (V3 × V3) (fun a b => instDecidableEqProd a b)
+    (hypermapOfFan x V E hfan)) d = _
   simp only [hypermapOfFan, extendPerm, Equiv.ofBijective_apply, Kepler.Text.Fan.res,
     (finite_dart1_fan hfan).coe_toFinset]
 
+open Classical in
 private theorem apply_edgeMap_hypermapOfFan {x : V3} {V : Set V3} {E : Set (Set V3)}
     (hfan : FAN x V E) (d : V3 × V3) :
     (fanHyp hfan).edgeMap d = if d ∈ dart1OfFan V E then eFanPair V E d else d := by
-  show (@Hypermap.edgeMap (V3 × V3) (fun a b => instDecidableEqProd a b) (hypermapOfFan x V E hfan))
-    d = _
+  change (@Hypermap.edgeMap (V3 × V3) (fun a b => instDecidableEqProd a b)
+    (hypermapOfFan x V E hfan)) d = _
   simp only [hypermapOfFan, extendPerm, Equiv.ofBijective_apply, Kepler.Text.Fan.res,
     (finite_dart1_fan hfan).coe_toFinset]
 

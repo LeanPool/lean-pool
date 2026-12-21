@@ -27,7 +27,7 @@ Port of Flyspeck `local/localization.hl`, `local/LDURDPN.hl`, and `local/LFJCIXP
 section
 namespace Kepler.Text
 
-open Kepler.Geom Kepler.Text.Fan Classical
+open Kepler.Geom Kepler.Text.Fan
 
 variable {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)}
 
@@ -38,6 +38,7 @@ noncomputable instance (priority := 0) dartDecEq2 : DecidableEq (V3 × V3) :=
 
 def orbitF_p2 {α : Type*} (f : α → α) (x : α) : Set α := {y | ∃ n : ℕ, f^[n] x = y}
 
+open Classical in
 noncomputable def azimCycle_p2 (W : Set V3) (v w p : V3) : V3 :=
   if W ⊆ {p} then p
   else
@@ -72,10 +73,12 @@ def selfPairs_p2 {α : Type*} (E : Set (Set α)) (V : Set α) : Set (α × α) :
 def dartsOfHyp_p2 {α : Type*} (E : Set (Set α)) (V : Set α) : Set (α × α) :=
   ordPairs_p2 E ∪ selfPairs_p2 E V
 
+open Classical in
 noncomputable def eeOfHyp_p2 (_x : V3) (V : Set V3) (E : Set (Set V3)) (d : V3 × V3) :
     V3 × V3 :=
   if d ∈ dartsOfHyp_p2 E V then (d.2, d.1) else d
 
+open Classical in
 noncomputable def nnOfHyp_p2 (x : V3) (V : Set V3) (E : Set (Set V3)) (d : V3 × V3) :
     V3 × V3 :=
   if d ∈ dartsOfHyp_p2 E V then (d.1, azimCycle_p2 (EE_p2 d.1 E) x d.1 d.2) else d
@@ -83,6 +86,7 @@ noncomputable def nnOfHyp_p2 (x : V3) (V : Set V3) (E : Set (Set V3)) (d : V3 ×
 noncomputable def ivsAzimCycle_p2 (W : Set V3) (v0 v w : V3) : V3 :=
   if W = ∅ then w else Classical.epsilon fun x => x ∈ W ∧ azimCycle_p2 W v0 v x = w
 
+open Classical in
 noncomputable def ffOfHyp_p2 (x : V3) (V : Set V3) (E : Set (Set V3)) (d : V3 × V3) :
     V3 × V3 :=
   if d ∈ dartsOfHyp_p2 E V then (d.2, ivsAzimCycle_p2 (EE_p2 d.2 E) x d.2 d.1) else d
@@ -161,7 +165,7 @@ noncomputable def solLocal_p2 (E : Set (Set V3)) (f : Set (V3 × V3)) : ℝ :=
 noncomputable def rhoFun_p2 (y : ℝ) : ℝ :=
   1 + (1 / (2 * h0 - 2)) * (1 / Real.pi) * sol0 * (y - 2)
 
-noncomputable def tauFun_p2 (V : Set V3) (E : Set (Set V3)) (f : Set (V3 × V3)) : ℝ :=
+noncomputable def tauFun_p2 (_V : Set V3) (E : Set (Set V3)) (f : Set (V3 × V3)) : ℝ :=
   setSum f (fun e => rhoFun_p2 ‖e.1‖ * azimInFan_p2 e E) -
     (Real.pi + sol0) * ((f.ncard - 2 : ℕ) : ℝ)
 
@@ -176,9 +180,11 @@ def localization_p2 (V : Set V3) (E : Set (Set V3)) (FF : Set (V3 × V3)) :
 
 noncomputable def cstab_p2 : ℝ := 3.01
 
+open Classical in
 noncomputable def aEar0_p2 (J : Set (Set ℕ)) (i j : ℕ) : ℝ :=
   if i % 3 = j % 3 then 0 else if ({i % 3, j % 3} : Set ℕ) ∈ J then Real.sqrt 8 else 2
 
+open Classical in
 noncomputable def bEar0_p2 (J : Set (Set ℕ)) (i j : ℕ) : ℝ :=
   if i % 3 = j % 3 then 0 else if ({i % 3, j % 3} : Set ℕ) ∈ J then cstab_p2 else 2 * h0
 
@@ -190,7 +196,7 @@ noncomputable def polarFan_p2 (V : Set V3) (FF : Set (V3 × V3)) :
   (prime '' V, (fun v => {prime v, prime (r v)}) '' V,
     (fun v => (prime v, prime (r v))) '' V)
 
-def slicev_p2 (E : Set (Set V3)) (FF : Set (V3 × V3)) (v w : V3) : Set V3 :=
+def slicev_p2 (_E : Set (Set V3)) (FF : Set (V3 × V3)) (v w : V3) : Set V3 :=
   {u | ∃ n : ℕ, n ≤ order_p2 (rhoNode1_p2 FF) v w ∧ u = (rhoNode1_p2 FF)^[n] v}
 
 def slicee_p2 (E : Set (Set V3)) (FF : Set (V3 × V3)) (v w : V3) : Set (Set V3) :=
@@ -249,15 +255,21 @@ theorem darts_of_hyp_elim (hfan : FAN 0 V E) : dartsOfHyp_p2 E V = dartOfFan V E
 
 theorem ee_of_hyp_elim (hfan : FAN 0 V E) :
     eeOfHyp_p2 0 V E = eFanPairExt V E := by
+  classical
   funext ⟨a, b⟩
-  simp only [eeOfHyp_p2, eFanPairExt, darts_of_hyp_elim hfan, dartOfFan, Set.mem_union]
-  split_ifs with h1 h2 h3
-  · rfl
-  · rcases h1 with ⟨hab, -⟩ | h
-    · exact Prod.ext hab.symm hab
-    · exact absurd h h2
-  · exact absurd (Or.inr h3) h1
-  · rfl
+  unfold eeOfHyp_p2 eFanPairExt eFanPair
+  rw [darts_of_hyp_elim hfan]
+  by_cases hd : (a, b) ∈ dart1OfFan V E
+  · have hd' : (a, b) ∈ dartOfFan V E := Or.inr hd
+    rw [ite_eq_left hd', ite_eq_left hd]
+  · rw [ite_eq_right hd]
+    by_cases hd' : (a, b) ∈ dartOfFan V E
+    · rw [ite_eq_left hd']
+      rcases hd' with ⟨hab, _, _⟩ | he
+      · exact Prod.ext hab.symm hab
+      · exact (hd he).elim
+    · rw [ite_eq_right hd']
+
 
 theorem V_PRIME_SUBSET_V (V : Set V3) (f : Set (V3 × V3)) : vPrime_p2 V f ⊆ V :=
   fun _ hv => hv.1
@@ -306,6 +318,7 @@ theorem AZIM_CYCLE_PROPERTIES_p2 {W : Set V3} {p : V3} (hsub : ¬(W ⊆ {p}))
           azim v w p (azimCycle_p2 W v w p) = azim v w p q ∧
             ‖projection (azimCycle_p2 W v w p - v) (w - v)‖ ≤
               ‖projection (q - v) (w - v)‖ := by
+  classical
   have hne : {u : V3 | u ∈ W ∧ u ≠ p}.Nonempty := by
     by_contra hc; exact hsub fun x hx => by by_contra hxp; exact hc ⟨x, hx, hxp⟩
   obtain ⟨q, hqin, hqmin⟩ := Set.exists_min_image {u : V3 | u ∈ W ∧ u ≠ p}
@@ -367,7 +380,9 @@ theorem IDENTIFY_AZIM_CYCLE_p2 {W : Set V3} {v w p u : V3}
   have hmemAFF : ∀ q ∈ W, q ∉ affineSpan ℝ ({v, w} : Set V3) :=
     fun q hq hq2 => Set.eq_empty_iff_forall_notMem.mp hinter q ⟨hq, hq2⟩
   have hcoll2 : ¬ Collinear ℝ ({v, w, p} : Set V3) := fun hc =>
-    hcoll (hc.subset (by intro x hx; simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx ⊢;
+    hcoll (hc.subset (by
+      intro x hx
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx ⊢
       tauto))
   have hnotCol : ∀ q ∈ W, ¬ Collinear ℝ ({v, w, q} : Set V3) := fun q hq hc =>
     (p2_collinear_triple_mem hc).elim (hmemAFF q hq) hvw
@@ -446,6 +461,7 @@ theorem AZIM_CYCLE_EQ_SIGMA_FAN_ALT (hfan : FAN 0 V E) {u v : V3}
 private theorem p2_iter_nnOfHyp {x : V3} {V : Set V3} {E : Set (Set V3)}
     (hfan : FAN x V E) {u v : V3} (huv : (u, v) ∈ dartsOfHyp_p2 E V) (n : ℕ) :
     (nnOfHyp_p2 x V E)^[n] (u, v) = (u, (azimCycle_p2 (EE_p2 u E) x u)^[n] v) := by
+  classical
   have hstep : ∀ {z : V3}, (u, z) ∈ dartsOfHyp_p2 E V →
       (u, azimCycle_p2 (EE_p2 u E) x u z) ∈ dartsOfHyp_p2 E V := by
     intro z hz
@@ -488,8 +504,9 @@ private theorem p2_same_fst_node {x : V3} {V : Set V3} {E : Set (Set V3)}
     obtain ⟨m, hm⟩ := h2in
     exact ⟨m, by rw [p2_iter_nnOfHyp hfan (Or.inl ho1) m, hiter m]; exact Prod.ext h12 hm⟩
   · exact absurd (show d1.2 ∈ EE_p2 d1.1 E from ho1) (by rw [h12, hs2E]; exact Set.notMem_empty _)
-  · exact absurd (show d2.2 ∈ EE_p2 d1.1 E from h12.symm ▸ ho2) (by rw [hs1E]; exact
-    Set.notMem_empty _)
+  · exact absurd (show d2.2 ∈ EE_p2 d1.1 E from h12.symm ▸ ho2) (by
+      rw [hs1E]
+      exact Set.notMem_empty _)
   · exact ⟨0, Prod.ext h12 (hs11.symm.trans (h12.trans hs21))⟩
 
 private theorem p2_faceEqOrbit {α : Type*} [DecidableEq α] (H : Hypermap α) (d : α) :
@@ -666,11 +683,13 @@ theorem AFF_CONV0_IN_AFF_LT {u v w : V3} (hcol : ¬ Collinear ℝ ({0, u, v} : S
     have h1 : ffin.toFinset = {v} := by ext x; simp
     rw [h1, Finset.sum_singleton] at hfz hfsum
     have hvin : v ∈ affineSpan ℝ ({0, u} : Set V3) :=
-      mem_affineSpan_pair_iff_exists_lineMap_eq.mpr ⟨r, by simpa [AffineMap.lineMap_apply, hfsum]
-        using hr'.trans hfz⟩
+      mem_affineSpan_pair_iff_exists_lineMap_eq.mpr ⟨r, by
+        simpa [AffineMap.lineMap_apply, hfsum] using hr'.trans hfz⟩
     have hc := collinear_insert_of_mem_affineSpan_pair (p₁ := v) (p₂ := 0) (p₃ := u) hvin
-    exact hcol (hc.subset (by intro x hx; simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at
-      hx ⊢; tauto))
+    exact hcol (hc.subset (by
+      intro x hx
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx ⊢
+      tauto))
   · have hapos : 0 < ff v := hfpos v (by simp)
     have hbpos : 0 < ff w := hfpos w (by simp)
     have h1 : ffin.toFinset = {v, w} := by ext x; simp
@@ -813,7 +832,7 @@ cyclic-set orientation lemmas from Flyspeck `local/local_lemmas.hl`.
 
 namespace Kepler.Text
 
-open Kepler.Geom Kepler.Text.Fan Classical
+open Kepler.Geom Kepler.Text.Fan
 
 variable {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)}
 
@@ -1045,7 +1064,7 @@ theorem la5_coplanar_diff_span {x y z t : V3}
     rw [direction_affineSpan, ← la5_range3]; exact finrank_vectorSpan_range_le ℝ ![u, v, w] (by
       norm_num)
   have : FiniteDimensional ℝ (affineSpan ℝ ({u, v, w} : Set V3)).direction :=
-    finite_direction_affineSpan_of_finite ℝ (Set.toFinite _)
+    inferInstance
   have hle : Submodule.span ℝ (Set.range ![y - x, z - x] : Set V3) ≤
       (affineSpan ℝ ({u, v, w} : Set V3)).direction := by
     rw [Submodule.span_le, hset]; rintro s (rfl | rfl) <;>
@@ -1078,8 +1097,8 @@ theorem COPLANAR_IFF_CROSS_DOT {x y z t : V3} :
   · intro h0
     by_cases hcol : Collinear ℝ ({x, y, z} : Set V3)
     · rcases eq_or_ne x y with rfl | hxy
-      · exact ⟨x, z, t, fun s hs => by rcases hs with rfl | rfl | rfl | rfl <;> exact mem_affineSpan
-        _ (by simp)⟩
+      · refine ⟨x, z, t, fun s hs => ?_⟩
+        rcases hs with rfl | rfl | rfl | rfl <;> exact mem_affineSpan _ (by simp)
       · have hzmem := (collinear_triple_iff.mp hcol).resolve_right hxy
         refine ⟨x, y, t, fun s hs => ?_⟩
         rcases hs with rfl | rfl | rfl | rfl
@@ -1151,9 +1170,9 @@ theorem SUBSET_NOT_COLLINEAR_AFFINE_HULL_EQ {a b c x y z : V3}
   have hAK : affineSpan ℝ ({a, b, c} : Set V3) ≤ affineSpan ℝ ({x, y, z} : Set V3) :=
     affineSpan_le.mpr hsub
   have : FiniteDimensional ℝ (affineSpan ℝ ({a, b, c} : Set V3)).direction :=
-    finite_direction_affineSpan_of_finite ℝ (Set.toFinite _)
+    inferInstance
   have : FiniteDimensional ℝ (affineSpan ℝ ({x, y, z} : Set V3)).direction :=
-    finite_direction_affineSpan_of_finite ℝ (Set.toFinite _)
+    inferInstance
   have hfdA2 : Module.finrank ℝ (affineSpan ℝ ({a, b, c} : Set V3)).direction = 2 := by
     rw [direction_affineSpan, ← la5_range3]
     exact (affineIndependent_iff_not_collinear_set.mpr hcol).finrank_vectorSpan (by norm_num)
@@ -1218,7 +1237,9 @@ theorem FAN_V_TWO_ELMS_IN_E_DARTS2 {v1 v2 : V3} (hfan : FAN 0 V E)
     (hV : V = {v1, v2}) (he : ({v1, v2} : Set V3) ∈ E) :
     dartsOfHyp_p2 E V = ({(v1, v2), (v2, v1)} : Set (V3 × V3)) := by
   have hv2EE : v2 ∈ EE_p2 v1 E := he
-  have hv1EE : v1 ∈ EE_p2 v2 E := by show ({v2, v1} : Set V3) ∈ E; rwa [Set.pair_comm]
+  have hv1EE : v1 ∈ EE_p2 v2 E := by
+    change ({v2, v1} : Set V3) ∈ E
+    rwa [Set.pair_comm]
   have hselfE : selfPairs_p2 E V = ∅ := Set.eq_empty_iff_forall_notMem.mpr fun p hp => by
     have hpE := hp.2.2
     rcases (by simpa [hV] using hp.2.1 : p.1 = v1 ∨ p.1 = v2) with h1 | h1
@@ -1235,7 +1256,9 @@ theorem FAN_V_TWO_ELMS_IN_E_DARTS2 {v1 v2 : V3} (hfan : FAN 0 V E)
     · rintro (h | h)
       · rw [Prod.mk.injEq] at h; rw [h.1, h.2]; exact he
       · simp only [Set.mem_singleton_iff, Prod.mk.injEq] at h
-        rw [h.1, h.2]; show ({v2, v1} : Set V3) ∈ E; rwa [Set.pair_comm]
+        rw [h.1, h.2]
+        change ({v2, v1} : Set V3) ∈ E
+        rwa [Set.pair_comm]
   change ordPairs_p2 E ∪ selfPairs_p2 E V = _
   rw [hselfE, Set.union_empty, hord]
 
@@ -1301,7 +1324,7 @@ theorem FAN_IMP_V_DIFF {x : V3} (hfan : FAN x V E) : ∀ v ∈ V, v ≠ x :=
 theorem LOCAL_FAN_IMP_CYCLIC_SET (h : localFan_p2 V E FF) {v : V3} (hv : v ∈ V)
     {l : ℕ} {U : Set V3}
     (hU : {(rhoNode1_p2 FF)^[n] v | n ≤ l} = U) {P : Set V3} (hP : plane_p2 P)
-    (h0 : (0:V3) ∈ P) (hsub : U ⊆ P) {e : V3}
+    (h0 : (0 : V3) ∈ P) (hsub : U ⊆ P) {e : V3}
     (he : (WithLp.toLp 2 (crossProduct ((v : V3) : Fin 3 → ℝ)
       ((rhoNode1_p2 FF v : V3) : Fin 3 → ℝ)) : V3) = e) :
     cyclicSet_p3 U 0 e := by
@@ -1390,7 +1413,7 @@ private theorem affGe_origin_empty_eq_zero {z : V3} (hz : z ∈ affGe ({(0:V3)} 
 
 theorem RHO_NODE_SET_IN_A_PLANE_IMP_POS_DIRECT (h : localFan_p2 V E FF) {v : V3} (hv : v ∈ V)
     {l : ℕ} {U : Set V3} (hU : {(rhoNode1_p2 FF)^[n] v | n ≤ l} = U)
-    {P : Set V3} (hP : plane_p2 P) (h0 : (0:V3) ∈ P) (hsub : U ⊆ P) {e : V3}
+    {P : Set V3} (hP : plane_p2 P) (h0 : (0 : V3) ∈ P) (hsub : U ⊆ P) {e : V3}
     (he : (WithLp.toLp 2 (crossProduct ((v : V3) : Fin 3 → ℝ)
       ((rhoNode1_p2 FF v : V3) : Fin 3 → ℝ)) : V3) = e) :
     ∀ i : ℕ, i < l →
@@ -1408,7 +1431,7 @@ theorem RHO_NODE_SET_IN_A_PLANE_IMP_POS_DIRECT (h : localFan_p2 V E FF) {v : V3}
   induction i with
   | zero =>
     intro _
-    show 0 < ((WithLp.toLp 2 (crossProduct ((v : V3) : Fin 3 → ℝ)
+    change 0 < ((WithLp.toLp 2 (crossProduct ((v : V3) : Fin 3 → ℝ)
       ((rhoNode1_p2 FF v : V3) : Fin 3 → ℝ)) : V3) ⬝ᵥ (e : V3))
     rw [he]; exact hdotpos
   | succ k ih =>

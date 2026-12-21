@@ -22,7 +22,7 @@ Proves `MCELL2_VOL_SPLIT_EXPLICIT`, `MCELL2_SOL`, `MCELL2_VOL`, `GAMMAX_GAMMA2_X
 section
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 open scoped Matrix
 
 section WedgeClosedForms
@@ -65,7 +65,10 @@ private theorem p21m_wedge_setup (V X : Set V3) (ul : List V3) (h : ℝ)
     hncp (p21_collinear3_coplanar4_last _ _ _ _ hc)
   obtain ⟨w1, w2, hpair, hdihv⟩ := MCELL2_DIHV_AZIM V X ul hp hs hb hX hn
   have hncW : ∀ w ∈ ({w1, w2} : Set V3), ¬ Collinear3 (elV ul 0) (elV ul 1) w := fun w hw hcc => by
-    rw [hpair] at hw; rcases hw with rfl | rfl; exact hw1 hcc; exact hw2 hcc
+    rw [hpair] at hw
+    rcases hw with rfl | rfl
+    · exact hw1 hcc
+    · exact hw2 hcc
   have hw1' := hncW w1 (Set.mem_insert _ _)
   have hw2' := hncW w2 (Set.mem_insert_of_mem _ rfl)
   have hθ0 : 0 < azim (elV ul 0) (elV ul 1) w1 w2 := by
@@ -92,7 +95,9 @@ private theorem p21m_wedge_setup (V X : Set V3) (ul : List V3) (h : ℝ)
       = {y : V3 | (y - elV ul 0) ⬝ᵥ (elV ul 1 - elV ul 0) ≤ h * ‖elV ul 1 - elV ul 0‖} := by
     rw [show ‖elV ul 1 - elV ul 0‖ = 2 * h by
       rw [← dist_eq_norm, dist_comm]; exact hdist0]
-    ext y; simp only [Set.mem_ofPred_eq]; ring
+    ext y
+    simp only [Set.mem_ofPred_eq]
+    ring_nf
   have hwedge : wedgeGe (elV ul 0) (elV ul 1) w1 w2 =
       affGe {elV ul 0, elV ul 1} {mxi V ul, omegaListN V ul 3} := by
     rw [p21w_wedgeGe_eq_affGe hd4 hθ0 hθπ, hpair]
@@ -181,7 +186,10 @@ theorem MCELL2_SOL (V X : Set V3) (ul : List V3) (h : ℝ) (hs : saturated V)
     volumeConicCapWedge (elV ul 0) (elV ul 1) w1 w2 h (h / Real.sqrt 2) hapos hw1' hw2',
     (volumeConicCap (elV ul 0) (elV ul 1) h (h / Real.sqrt 2) hapos).2]
   have hcond : ¬ (elV ul 1 = elV ul 0 ∨ 1 ≤ h / Real.sqrt 2 ∨ h < 0) := by
-    rintro (h | h | h); exact huv h.symm; linarith; linarith
+    rintro (h | h | h)
+    · exact huv h.symm
+    · linarith
+    · linarith
   simp only [hcond, ↓reduceIte, hdihv]; field_simp
 
 theorem MCELL2_VOL (V X : Set V3) (ul : List V3) (h : ℝ) (hs : saturated V)
@@ -300,7 +308,9 @@ private theorem p21g_mem_affSpan3 {a u v p : V3}
   rw [direction_affineSpan, vectorSpan_eq_span_vsub_set_right ℝ (by simp : a ∈ ({a, u, v} : Set
     V3))]
   refine Submodule.span_mono ?_ hp
-  rintro _ (rfl | rfl); exact ⟨u, by simp, rfl⟩; exact ⟨v, by simp, rfl⟩
+  rintro _ (rfl | rfl)
+  · exact ⟨u, by simp, rfl⟩
+  · exact ⟨v, by simp, rfl⟩
 
 private theorem p21g_affdep4_coplanar {a b c d : V3}
     (h : affineDependent ({a, b, c, d} : Set V3)) : Coplanar ({a, b, c, d} : Set V3) := by
@@ -452,14 +462,17 @@ private theorem p21g_radv_sq_rad2X (v0 v1 v2 v3 : V3)
   have nfin : ‖q - v0‖ ^ 2 = (ga * n1 + gb * n2 + gc * n3) / (4 * dda) := by
     rw [← real_inner_self_eq_norm_sq, congrArg (inner ℝ (q - v0)) hx0]
     simp only [inner_add_right, real_inner_smul_right, M1, M2, M3, t1, t2, t3]
-    ring
-  rw [hR, dist_eq_norm, nfin]; simp only [rad2X, dA, dB, dC, d23, d13, d12, hdelt, hrho]; ring
+    ring_nf
+  rw [hR, dist_eq_norm, nfin]
+  simp only [rad2X, dA, dB, dC, d23, d13, d12, hdelt, hrho]
+  ring_nf
 
 private theorem p21g_plane_null (v0 p q : V3) :
     volume ((fun z : V3 => v0 + z) '' (Submodule.span ℝ ({p, q} : Set V3))) = 0 := by
   have hpre : (fun z : V3 => v0 + z) '' (Submodule.span ℝ ({p, q} : Set V3)) =
       (fun z : V3 => -v0 + z) ⁻¹' (Submodule.span ℝ ({p, q} : Set V3)) := by
-    ext z; exact ⟨fun ⟨_, hw, h⟩ => by simpa [← h] using hw, fun h => ⟨-v0 + z, h, by abel⟩⟩
+    ext z
+    exact ⟨fun ⟨_, hw, h⟩ => by simpa [← h] using hw, fun h => ⟨-v0 + z, h, by abel_nf⟩⟩
   rw [hpre, measure_preimage_add]
   refine Measure.addHaar_submodule volume _ fun htop => ?_
   have hle : Module.finrank ℝ (Submodule.span ℝ ({p, q} : Set V3)) ≤ 2 := by
@@ -496,14 +509,16 @@ theorem p21g_ne_empty {X : Set V3} (hn : ¬ nullSet X) : X ≠ ∅ :=
 
 private theorem p21g_mcell_ge4 {i : ℕ} {V : Set V3} {ul : List V3} (hi : 4 ≤ i) :
     mcell i V ul = mcell 4 V ul := by
-  show (if i = 0 then mcell0 V ul else if i = 1 then mcell1 V ul
+  change (if i = 0 then mcell0 V ul else if i = 1 then mcell1 V ul
     else if i = 2 then mcell2 V ul else if i = 3 then mcell3 V ul else mcell4 V ul) = mcell4 V ul
   split_ifs <;> first | omega | rfl
 
 private theorem p21g_mcell4_hlt {V : Set V3} {ul : List V3} (hne : mcell 4 V ul ≠ ∅) :
     hl ul < Real.sqrt 2 := by
   change (if hl ul < Real.sqrt 2 then convexHull ℝ (ul.toFinset : Set V3) else ∅) ≠ ∅ at hne
-  split_ifs at hne with h; exact h; exact absurd rfl hne
+  split_ifs at hne with h
+  · exact h
+  · exact absurd rfl hne
 
 private theorem p21g_mcell4_hull {V : Set V3} {ul : List V3} (hne : mcell 4 V ul ≠ ∅) :
     mcell 4 V ul = convexHull ℝ (ul.toFinset : Set V3) := by
@@ -678,7 +693,7 @@ end
 section
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 open scoped Matrix
 
 /-! ## `TSKAJXY034W2`: 3-cell branch (`p21h_cell3_branch`) -/
@@ -725,10 +740,16 @@ private theorem p21h_radv_sqrt (u0 u1 u2 : V3)
   have hDne : gde ≠ 0 := hDpos.ne'
   set al := gbb * (gaa - gab) / (2 * gde)
   set be := gaa * (gbb - gab) / (2 * gde)
-  have k1 : 2 * (gaa * al + gab * be) = gaa := by simp only [al, be]; field_simp [hDne]; simp only
-    [gde]; ring
-  have k2 : 2 * (gab * al + gbb * be) = gbb := by simp only [al, be]; field_simp [hDne]; simp only
-    [gde]; ring
+  have k1 : 2 * (gaa * al + gab * be) = gaa := by
+    simp only [al, be]
+    field_simp [hDne]
+    simp only [gde]
+    ring
+  have k2 : 2 * (gab * al + gbb * be) = gbb := by
+    simp only [al, be]
+    field_simp [hDne]
+    simp only [gde]
+    ring
   set q : V3 := (al • (u1 - u0) + be • (u2 - u0)) +ᵥ u0
   have hdir : al • (u1 - u0) + be • (u2 - u0) ∈ (affineSpan ℝ ({u0, u1, u2} : Set V3)).direction :=
     by
@@ -755,10 +776,16 @@ private theorem p21h_radv_sqrt (u0 u1 u2 : V3)
       · exact (sq_eq_sq₀ dist_nonneg dist_nonneg).mp (by simp only [dist_eq_norm, n2])⟩
   have hR := OAPVION2_concl ({u0, u1, u2} : Set V3) haff u0 (by simp)
   rw [← OAPVION3_concl _ haff q hqmem hcd, dist_eq_norm, ← Real.sqrt_sq (norm_nonneg _)] at hR
-  rw [hR]; congr 1
-  rw [← dA, ← dB, hCc, show upsX gaa gbb (gaa + gbb - 2 * gab) = 4 * gde by simp only [upsX, gde];
-    ring,
-    n0]; simp only [al, be]; field_simp [hDne]; simp only [gde]; ring
+  have hups : upsX gaa gbb (gaa + gbb - 2 * gab) = 4 * gde := by
+    simp only [upsX, gde]
+    ring
+  rw [hR]
+  congr 1
+  rw [← dA, ← dB, hCc, hups, n0]
+  simp only [al, be]
+  field_simp [hDne]
+  simp only [gde]
+  ring
 
 private theorem list4_eq {ul : List V3} (h : ul.length = 4) : ∃ a b c d, ul = [a, b, c, d] := by
   rcases ul with _ | ⟨a, _ | ⟨b, _ | ⟨c, _ | ⟨d, _ | _⟩⟩⟩⟩ <;> simp_all

@@ -30,7 +30,7 @@ Kepler.Text.Local.PentHexDirect.PentGeom
 
 @[expose] public section
 
-open Kepler.Geom Kepler.Text Kepler.Text.Fan Set Classical Complex
+open Kepler.Geom Kepler.Text Kepler.Text.Fan Set Complex
 
 
 namespace Kepler.Text.Local.PentHexDirect
@@ -270,12 +270,12 @@ lemma dihTri_lt_pi_of_adj_diag {a b c : V3}
     linarith
   have hsq8 : Real.sqrt 8 ^ 2 = 8 := Real.sq_sqrt (by norm_num)
   have hdab_nn : 0 ≤ dot3 a b := by
-    have hsq : dist a b ^ 2 ≤ 8 := by nlinarith only [hab2, dist_nonneg (x := a) (y := b),
-      Real.sqrt_nonneg 8, hsq8]
+    have hsq : dist a b ^ 2 ≤ 8 := by
+      nlinarith only [hab2, dist_nonneg (x := a) (y := b), Real.sqrt_nonneg 8, hsq8]
     nlinarith only [h2ab, hsq, ha1, hb1]
   have hdbc_nn : 0 ≤ dot3 b c := by
-    have hsq : dist b c ^ 2 ≤ 8 := by nlinarith only [hbc2, dist_nonneg (x := b) (y := c),
-      Real.sqrt_nonneg 8, hsq8]
+    have hsq : dist b c ^ 2 ≤ 8 := by
+      nlinarith only [hbc2, dist_nonneg (x := b) (y := c), Real.sqrt_nonneg 8, hsq8]
     nlinarith only [h2bc, hsq, hb1, hc1]
   have hcross_sq : ∀ x y : V3, ‖cross3 x y‖ ^ 2 = ‖x‖ ^ 2 * ‖y‖ ^ 2 - dot3 x y ^ 2 := fun x y => by
     rw [← dot3_self (cross3 x y), dot3_cross3_cross3, dot3_self, dot3_self, dot3_comm y x]; ring
@@ -339,9 +339,14 @@ private lemma sigmaFan_of_two5 {V : Set V3} {E : Set (Set V3)} (_hfan : FAN 0 V 
   simp only [hnot, ↓reduceIte]
   have hspec := Classical.epsilon_spec (p := fun z => z ∈ ({u, w} : Set V3) ∧ z ≠ u ∧
       ∀ z1 ∈ ({u, w} : Set V3), z1 ≠ u → azim 0 v u z ≤ azim 0 v u z1)
-    ⟨w, by simp, hne.symm, fun z1 hz1 hz1ne => by rcases hz1 with rfl | rfl; exact (hz1ne rfl).elim;
-      rfl⟩
-  rcases hspec.1 with hzu | hzw; exact (hspec.2.1 hzu).elim; exact hzw
+    ⟨w, by simp, hne.symm, fun z1 hz1 hz1ne => by
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hz1
+      rcases hz1 with rfl | rfl
+      · exact (hz1ne rfl).elim
+      · rfl⟩
+  rcases Set.mem_insert_iff.mp hspec.1 with hzu | hzw
+  · exact (hspec.2.1 hzu).elim
+  · exact Set.mem_singleton_iff.mp hzw
 
 private lemma dart1_ncard_eq_two_mul_V5 {V : Set V3} {E : Set (Set V3)}
     (hfan : FAN 0 V E) (hdeg : ∀ u ∈ V, (ee u E).ncard = 2) : (dart1OfFan V E).ncard = 2 * V.ncard
@@ -374,6 +379,16 @@ private lemma fin5_add_of (i a b c : Fin 5) (h : a + b = c := by decide) : i + a
 private lemma fin5_add0_of (i a b : Fin 5) (h : a + b = 0 := by decide) : i + a + b = i := by
   rw [add_assoc, h, add_zero]
 
+private theorem pentagonVerticesInjective (v : Fin 5 → V3) {V : Set V3}
+    (hV : V = Set.range v) (hcard : V.ncard = 5) : Function.Injective v := by
+  have hset : (Finset.univ.image v : Set V3) = V := by
+    rw [hV]
+    ext x
+    simp
+  intro i j hij
+  exact Finset.card_image_iff.mp (by rw [← Set.ncard_coe_finset, hset, hcard]; simp)
+    (Finset.mem_univ i) (Finset.mem_univ j) hij
+
 /-- **MAIN EXTRACTION THEOREM**:
 Any 5-vertex `ConvexLocalFan V E FF` with `V ⊆ ballAnnulus`, perimeter edges in `[2, 2*h0]`,
 and non-edges `≥ d_min` (`2.52 ≤ d_min`) yields a cyclic `v : Fin 5 → V3` with
@@ -400,14 +415,21 @@ theorem convexLocalFan_card5_to_Poly5G {e0_hi d_min : ℝ}
     rw [hFFeq] at hy; obtain ⟨n, rfl⟩ := hy
     induction n with
     | zero => simpa using hx0D
-    | succ k ih => rw [pow_succ', Equiv.Perm.mul_apply]; by_contra hnot; exact hnot (by rw
-      [f.injective (H.faceMap_permutes _ hnot)]; exact ih)
-  have hd_in_dart1 : ∀ n : ℕ, (f ^ n) x0 ∈ dart1OfFan V E := fun n => hD_coe ▸ hFF_sub_D (by rw
-    [hFFeq]; exact ⟨n, rfl⟩)
+    | succ k ih =>
+      rw [pow_succ', Equiv.Perm.mul_apply]
+      by_contra hnot
+      exact hnot (by rwa [f.injective (H.faceMap_permutes _ hnot)])
+  have hd_in_dart1 : ∀ n : ℕ, (f ^ n) x0 ∈ dart1OfFan V E := fun n => by
+    rw [← hD_coe]
+    apply hFF_sub_D
+    rw [hFFeq]
+    exact ⟨n, rfl⟩
   have hf_fst : ∀ n : ℕ, ((f ^ (n + 1)) x0).1 = ((f ^ n) x0).2 := fun n => by
-    rw [pow_succ', Equiv.Perm.mul_apply, show f ((f ^ n) x0) = fFanPair 0 V E ((f ^ n) x0) from by
-      dsimp [f, H, hypermapOfFan]; exact apply_extendPerm_of_mem (by rw [Set.Finite.coe_toFinset];
-        exact hd_in_dart1 n)]; rfl
+    have hf_eq : f ((f ^ n) x0) = fFanPair 0 V E ((f ^ n) x0) := by
+      dsimp [f, H, hypermapOfFan]
+      exact apply_extendPerm_of_mem (by rw [Set.Finite.coe_toFinset]; exact hd_in_dart1 n)
+    rw [pow_succ', Equiv.Perm.mul_apply, hf_eq]
+    rfl
   have hf_mod : ∀ n : ℕ, (f ^ n) x0 = (f ^ (n % 5)) x0 := fun n => by
     conv_lhs => rw [← Nat.div_add_mod n 5, pow_add, Equiv.Perm.mul_apply, pow_mul, hord.2, one_pow,
       Equiv.Perm.one_apply]
@@ -427,22 +449,23 @@ theorem convexLocalFan_card5_to_Poly5G {e0_hi d_min : ℝ}
       V3)) := hD_coe ▸ hw
     rw [← hcov] at huwD; rcases huwD with hmem | ⟨y, hy, hyEq⟩
     · rw [hFF_range] at hmem; obtain ⟨i, hi⟩ := hmem; exact ⟨i, congrArg Prod.fst hi⟩
-    · have hn : H.nodeMap y = nFanPair 0 V E y := by dsimp [H, hypermapOfFan]; exact
-      apply_extendPerm_of_mem (by rw [Set.Finite.coe_toFinset]; exact hD_coe ▸ hFF_sub_D hy)
+    · have hn : H.nodeMap y = nFanPair 0 V E y := by
+        dsimp [H, hypermapOfFan]
+        apply apply_extendPerm_of_mem
+        rw [Set.Finite.coe_toFinset]
+        exact hD_coe ▸ hFF_sub_D hy
       rw [hn] at hyEq; rw [hFF_range] at hy; obtain ⟨i, rfl⟩ := hy; exact ⟨i, (Prod.mk.inj hyEq).1⟩
   have hrange_sub : Set.range v ⊆ V := by rintro _ ⟨i, rfl⟩; exact (mem_dart1_endpoints5 hfan
     (hd_mem_d1 i)).1
-  have hv_inj : Function.Injective v := fun i j hij => by
-    have hset : (Finset.univ.image v : Set V3) = V := by rw [Set.Subset.antisymm hV_sub hrange_sub];
-      ext x; simp
-    exact Finset.card_image_iff.mp (by rw [← Set.ncard_coe_finset, hset, hcard]; simp)
-      (Finset.mem_univ i) (Finset.mem_univ j) hij
+  have hv_inj := pentagonVerticesInjective v (Set.Subset.antisymm hV_sub hrange_sub) hcard
   have hee_eq : ∀ i : Fin 5, ee (v i) E = {v (i + 1), v (i + 4)} := fun i => by
     have hsub2 : ({v (i + 1), v (i + 4)} : Set V3) ⊆ ee (v i) E := fun z hz => by
-      rcases hz with rfl | rfl; exact he_mem i; have h := he_mem (i + 4); rwa [fin5_add0_of i 4 1,
-        Set.pair_comm] at h
-    have hfin := hfan.2.2.1.1.subset (fun w (hw : w ∈ ee (v i) E) => hfan.1 (Set.mem_sUnion.mpr ⟨{v
-      i, w}, hw, by simp⟩))
+      rcases hz with rfl | rfl
+      · exact he_mem i
+      · have h := he_mem (i + 4)
+        rwa [fin5_add0_of i 4 1, Set.pair_comm] at h
+    have hfin : (ee (v i) E).Finite := hfan.2.2.1.1.subset fun w hw =>
+      hfan.1 (Set.mem_sUnion.mpr ⟨{v i, w}, hw, by simp⟩)
     have hc1 := Set.ncard_pair (fun h => absurd (hv_inj h) (by fin_cases i <;> decide) : v (i + 1) ≠
       v (i + 4))
     have hc2 := hdeg (v i) (hrange_sub ⟨i, rfl⟩); exact (Set.eq_of_subset_of_ncard_le hsub2 (by
@@ -456,7 +479,8 @@ theorem convexLocalFan_card5_to_Poly5G {e0_hi d_min : ℝ}
     rcases hw0_ee with hw1 | hw4
     · exact ⟨k0, by rw [hk0, hw1]⟩
     · exact ⟨k0 + 4, by rw [fin5_add0_of k0 4 1, hk0, hw4, Set.pair_comm]⟩
-  have hsq8_le_301 : Real.sqrt 8 ≤ 3.01 := by rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 3.01)];
+  have hsq8_le_301 : Real.sqrt 8 ≤ 3.01 := by
+    rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 3.01)]
     exact Real.sqrt_le_sqrt (by norm_num)
   let vs : Fin 5 → V3 := fun i => v (s + i); let ds : Fin 5 → V3 × V3 := fun i => d (s + i)
   have hvs_inj : Function.Injective vs := fun _ _ h => add_left_cancel (hv_inj h)
@@ -501,7 +525,9 @@ theorem convexLocalFan_card5_to_Poly5G {e0_hi d_min : ℝ}
         only [vs, add_assoc] using h)
     have hdeq' : ds i = (vs i, vs (i + 1)) := by have h := hd_eq (s + i); simpa only [ds, vs,
       add_assoc] using h
-    rw [hdeq']; have hgt : 1 < (ee (vs i) E).ncard := by rw [hdeg (vs i) (hrange_sub ⟨s + i, rfl⟩)];
+    rw [hdeq']
+    have hgt : 1 < (ee (vs i) E).ncard := by
+      rw [hdeg (vs i) (hrange_sub ⟨s + i, rfl⟩)]
       omega
     exact ⟨by unfold azimInFan; simp [hgt, hsig], by unfold wedgeInFanGe; simp [hgt, hsig]⟩
   have hconv_i : ∀ i : Fin 5, azim 0 (vs i) (vs (i + 1)) (vs (i + 4)) ≤ Real.pi ∧
@@ -521,8 +547,11 @@ theorem convexLocalFan_card5_to_Poly5G {e0_hi d_min : ℝ}
     · rw [det3_cyclic]; exact hdet_adj b a
     · rw [det3_cyclic, det3_cyclic]; exact hdet_adj c b
   have hedge_sq8 : ∀ i : Fin 5, dist (vs i) (vs (i + 1)) ≤ Real.sqrt 8 := fun i => by
-    have h := (hedge i).2; unfold edgeHi5 at h; split_ifs at h; exact le_trans h he_hi; exact
-      le_trans h (le_trans he_lo he_hi)
+    have h := (hedge i).2
+    unfold edgeHi5 at h
+    split_ifs at h
+    · exact le_trans h he_hi
+    · exact le_trans h (le_trans he_lo he_hi)
   have hang_eq : ∀ i : Fin 5, poly5Angle vs i = azim 0 (vs i) (vs (i + 1)) (vs (i + 4)) := fun i =>
     by
     have hc1 := hcr (fin5_ne_add i (by decide : (1 : Fin 5) ≠ 0)); have hc2 := hcr (fin5_ne_add i
@@ -544,11 +573,11 @@ theorem convexLocalFan_card5_to_Poly5G {e0_hi d_min : ℝ}
     have hadd2 := azim_add_of_le_p (hv_ne0 i) (not_collinear3_of_cross3_pos (hv_ne0 i) hc1)
       (not_collinear3_of_cross3_pos (hv_ne0 i) hc2) (not_collinear3_of_cross3_pos (hv_ne0 i) hc3)
       hle_23
-    have h23_eq := (det3_nonneg_and_dihTri_of_azim_le_pi (hv_ne0 i) hc2 hc3 (by linarith
-      [azim_nonneg 0 (vs i) (vs (i + 1)) (vs (i + 2)), hadd2, (hconv_i i).2 (i + 3), (hconv_i
-      i).1])).2
-    have h34_eq := (det3_nonneg_and_dihTri_of_azim_le_pi (hv_ne0 i) hc3 hc4 (by linarith
-      [azim_nonneg 0 (vs i) (vs (i + 1)) (vs (i + 3)), hadd1, (hconv_i i).1])).2
+    have h23_eq := (det3_nonneg_and_dihTri_of_azim_le_pi (hv_ne0 i) hc2 hc3 (by
+      linarith [azim_nonneg 0 (vs i) (vs (i + 1)) (vs (i + 2)), hadd2,
+        (hconv_i i).2 (i + 3), (hconv_i i).1])).2
+    have h34_eq := (det3_nonneg_and_dihTri_of_azim_le_pi (hv_ne0 i) hc3 hc4 (by
+      linarith [azim_nonneg 0 (vs i) (vs (i + 1)) (vs (i + 3)), hadd1, (hconv_i i).1])).2
     unfold poly5Angle; linarith
   refine ⟨vs, ⟨hnorm, hedge, hdiag, hdet, fun i => by rw [hang_eq i]; exact (hconv_i i).1⟩,
     hs_edge', ?_⟩
@@ -558,13 +587,17 @@ theorem convexLocalFan_card5_to_Poly5G {e0_hi d_min : ℝ}
   have hfinFF : FF.Finite := by rw [hFF_range_s]; exact Set.finite_range ds
   simp only [hfinFF, ↓reduceDIte, show hfinFF.toFinset = Finset.univ.image ds by ext y; simp
     [hFF_range_s]]
-  rw [Finset.sum_image (fun a _ b _ h => add_left_cancel (hv_inj (by have h1 := hd_eq (s + a); have
-    h2 := hd_eq (s + b); change d (s + a) = d (s + b) at h; rw [h1, h2] at h; exact (Prod.mk.inj
-    h).1)))]
+  have hds_inj : Function.Injective ds := by
+    intro a b h
+    change d (s + a) = d (s + b) at h
+    rw [hd_eq (s + a), hd_eq (s + b)] at h
+    exact add_left_cancel (hv_inj (Prod.mk.inj h).1)
+  rw [Finset.sum_image (fun _ _ _ _ h => hds_inj h)]
   have hsum_eq : (∑ i : Fin 5, rhoFun ‖(ds i).1‖ * azimInFan (ds i) E) = ∑ i : Fin 5, rhoV ‖vs i‖ *
     poly5Angle vs i :=
-    Finset.sum_congr rfl fun i _ => by change rhoFun ‖vs i‖ * azimInFan (ds i) E = _; rw [(hA i).1,
-      hang_eq i, rho_rho_fun, ← rhoV_eq_rho]
+    Finset.sum_congr rfl fun i _ => by
+      change rhoFun ‖vs i‖ * azimInFan (ds i) E = _
+      rw [(hA i).1, hang_eq i, rho_rho_fun, ← rhoV_eq_rho]
   rw [hsum_eq, sol0V_eq_sol0]; norm_num; ring
 
 /-- Standard 5-gon extraction (`std5` and `pent_diag`), corollary of
@@ -582,7 +615,8 @@ theorem convexLocalFan_card5_to_Poly5 {d_min : ℝ} (hd_min : 2.52 ≤ d_min)
     exact (hD ▸ (hx0D : x0 ∈ ((hypermapOfFan 0 V E hfan).darts : Set (V3 × V3))) : x0 ∈ dart1OfFan V
       E)
   have h52 : (2 : ℝ) * h0 = 2.52 := by unfold h0; norm_num
-  have h252_sq8 : (2.52 : ℝ) ≤ Real.sqrt 8 := by rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 2.52)];
+  have h252_sq8 : (2.52 : ℝ) ≤ Real.sqrt 8 := by
+    rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 2.52)]
     exact Real.sqrt_le_sqrt (by norm_num)
   have hbd0 := hedge_in x0.1 x0.2 hx0_e
   obtain ⟨v, hv, -, htau⟩ := convexLocalFan_card5_to_Poly5G (le_refl 2.52) h252_sq8 hd_min
@@ -601,24 +635,34 @@ theorem convexLocalFan_card5_pro_to_Poly5Pro
       2 ≤ dist u w ∧ dist u w ≤ 2 * h0) :
     ∃ v : Fin 5 → V3, v ∈ Poly5Pro ∧ 2.52 ≤ dist (v 0) (v 1) ∧ tauFun V E FF = tau5 v := by
   have h52 : (2 : ℝ) * h0 = 2.52 := by unfold h0; norm_num
-  have h252_sq8 : (2.52 : ℝ) ≤ Real.sqrt 8 := by rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 2.52)];
+  have h252_sq8 : (2.52 : ℝ) ≤ Real.sqrt 8 := by
+    rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 2.52)]
     exact Real.sqrt_le_sqrt (by norm_num)
-  have hsq8_301 : Real.sqrt 8 ≤ 3.01 := by rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 3.01)]; exact
-    Real.sqrt_le_sqrt (by norm_num)
+  have hsq8_301 : Real.sqrt 8 ≤ 3.01 := by
+    rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 3.01)]
+    exact Real.sqrt_le_sqrt (by norm_num)
   obtain ⟨v, hv, hedge0, htau⟩ := convexLocalFan_card5_to_Poly5G h252_sq8 (le_refl _) (le_refl 2.52)
     hclf hball hcard (fun a b hab ha hb hne => by linarith [hdiag_in a b hab ha hb hne])
     v0 w0 hpro_mem ⟨by linarith, hpro_hi⟩ hother
-  refine ⟨v, ⟨hv.1, fun i => ⟨(hv.2.1 i).1, le_trans (hv.2.1 i).2 (by unfold edgeHi5; split_ifs;
-    exact hsq8_301; exact le_refl 2.52)⟩,
-    hv.2.2.1, hv.2.2.2.1, hv.2.2.2.2⟩, ?_, htau⟩
-  have hne : v 0 ≠ v 1 := fun h => by have := (hv.2.1 0).1; simp only [zero_add] at this; rw [h,
-    dist_self] at this; linarith
-  rcases (by rw [← hedge0]; simp : v 0 ∈ ({v0, w0} : Set V3)) with h0 | h0 <;>
-    rcases (by rw [← hedge0]; simp : v 1 ∈ ({v0, w0} : Set V3)) with h1 | h1
-  · exact absurd (h0.trans h1.symm) hne
-  · rw [h0, h1]; linarith
-  · rw [h0, h1, dist_comm]; linarith
-  · exact absurd (h0.trans h1.symm) hne
+  refine ⟨v, ⟨hv.1, ?_, hv.2.2.1, hv.2.2.2.1, hv.2.2.2.2⟩, ?_, htau⟩
+  · intro i
+    refine ⟨(hv.2.1 i).1, le_trans (hv.2.1 i).2 ?_⟩
+    unfold edgeHi5
+    split_ifs
+    · exact hsq8_301
+    · exact le_refl 2.52
+  · have hne : v 0 ≠ v 1 := by
+      intro h
+      have hlower := (hv.2.1 0).1
+      simp only [zero_add] at hlower
+      rw [h, dist_self] at hlower
+      linarith
+    rcases (by rw [← hedge0]; simp : v 0 ∈ ({v0, w0} : Set V3)) with h0 | h0 <;>
+      rcases (by rw [← hedge0]; simp : v 1 ∈ ({v0, w0} : Set V3)) with h1 | h1
+    · exact absurd (h0.trans h1.symm) hne
+    · rw [h0, h1]; linarith
+    · rw [h0, h1, dist_comm]; linarith
+    · exact absurd (h0.trans h1.symm) hne
 
 /-! ## 4. Exact 5-gon Triangulation Identities on `Poly5` -/
 
@@ -639,8 +683,10 @@ private lemma poly5G_split_123 {e0_hi d_min : ℝ} (he_hi : e0_hi ≤ 3.01) (hd_
     (poly5G_cross3_pos he_hi hd_lo hv (fin5_ne_add k (by decide : (3 : Fin 5) ≠ 0)))
     (hv.2.2.2.1 _ _ _ (isCyclic5_shift k 1 2 (by decide))) (hv.2.2.2.1 _ _ _ (isCyclic5_shift k 2 3
       (by decide)))
-    (by have h := hv.2.2.2.2 k; unfold poly5Angle at h; linarith [poly5G_dih_nn he_hi hd_lo hv k 3 4
-      (by decide) (by decide)])
+    (by
+      have h := hv.2.2.2.2 k
+      unfold poly5Angle at h
+      linarith [poly5G_dih_nn he_hi hd_lo hv k 3 4 (by decide) (by decide)])
 
 private lemma poly5G_split_234 {e0_hi d_min : ℝ} (he_hi : e0_hi ≤ 3.01) (hd_lo : 2 ≤ d_min)
     {v : Fin 5 → V3} (hv : v ∈ Poly5G e0_hi d_min) (k : Fin 5) :
@@ -652,8 +698,10 @@ private lemma poly5G_split_234 {e0_hi d_min : ℝ} (he_hi : e0_hi ≤ 3.01) (hd_
     (poly5G_cross3_pos he_hi hd_lo hv (fin5_ne_add k (by decide : (4 : Fin 5) ≠ 0)))
     (hv.2.2.2.1 _ _ _ (isCyclic5_shift k 2 3 (by decide))) (hv.2.2.2.1 _ _ _ (isCyclic5_shift k 3 4
       (by decide)))
-    (by have h := hv.2.2.2.2 k; unfold poly5Angle at h; linarith [poly5G_dih_nn he_hi hd_lo hv k 1 2
-      (by decide) (by decide)])
+    (by
+      have h := hv.2.2.2.2 k
+      unfold poly5Angle at h
+      linarith [poly5G_dih_nn he_hi hd_lo hv k 1 2 (by decide) (by decide)])
 
 /-- Exact 3-triangle fan split at any vertex `j : Fin 5` on `Poly5 d_min`. -/
 theorem poly5G_fan_split {e0_hi d_min : ℝ} (he_hi : e0_hi ≤ 3.01) (hd_lo : 2 ≤ d_min) {v : Fin 5 →
@@ -704,10 +752,12 @@ theorem poly5G_ear_quad_lagrange {e0_hi d_min : ℝ} (he_hi : e0_hi ≤ 3.01) (h
     tau5 v = tauTri (v (i + 1)) (v i) (v (i + 2)) + Q (v (i + 3)) (v (i + 4)) (v (i + 2)) +
       Q (v i) (v (i + 2)) (v (i + 4)) + Q (v (i + 4)) (v i) (v (i + 3)) + Q (v (i + 2)) (v (i + 3))
         (v i) := by
-  have hperm : ∀ a b c : V3, tauTri a b c = tauTri b c a := fun a b c => by rw [tauTri_eq_rho_sum,
-    tauTri_eq_rho_sum]; ring
-  have hswap : ∀ a b c : V3, tauTri a b c = tauTri a c b := fun a b c => by rw [tauTri_eq_rho_sum,
-    tauTri_eq_rho_sum, dihTri_sym a b c, dihTri_sym b c a, dihTri_sym c a b]; ring
+  have hperm : ∀ a b c : V3, tauTri a b c = tauTri b c a := fun a b c => by
+    rw [tauTri_eq_rho_sum, tauTri_eq_rho_sum]
+    ring
+  have hswap : ∀ a b c : V3, tauTri a b c = tauTri a c b := fun a b c => by
+    rw [tauTri_eq_rho_sum, tauTri_eq_rho_sum, dihTri_sym a b c, dihTri_sym b c a, dihTri_sym c a b]
+    ring
   have hfan1 := poly5G_fan_split he_hi hd_lo hv i
   have hfan2 : tau5 v = tauTri (v (i + 1)) (v i) (v (i + 2)) + tauTri (v (i + 3)) (v (i + 4)) (v (i
     + 2)) + tauTri (v i) (v (i + 2)) (v (i + 4)) := by
