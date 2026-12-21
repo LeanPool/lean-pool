@@ -656,17 +656,17 @@ private lemma md_minor_entry_zero_left_vs_rest (n : ℕ) (a j : Fin (n + 1))
 
 private lemma md_minor_left_block_det (n : ℕ) (a j : Fin (n + 1))
     (haj : a.val ≤ j.val) :
-    (((stripMatrix (n + 1)).submatrix j.succAbove a.succAbove).toSquareBlockProp
-      (fun x => x.val < a.val)).det =
+    (((stripMatrix (n + 1)).submatrix j.succAbove a.succAbove).toBlock
+      (fun x => x.val < a.val) (fun x => x.val < a.val)).det =
     (stripMatrix a.val).det := by
   let e : {x : Fin n // x.val < a.val} ≃ Fin a.val :=
     ⟨fun ⟨x, hx⟩ => ⟨x.val, hx⟩, fun k => ⟨⟨k.val, by omega⟩, k.prop⟩,
      fun ⟨x, hx⟩ => by simp, fun k => by simp⟩
-  rw [show (((stripMatrix (n + 1)).submatrix j.succAbove a.succAbove).toSquareBlockProp
-      (fun x => x.val < a.val)) =
+  rw [show ((stripMatrix (n + 1)).submatrix j.succAbove a.succAbove).toBlock
+      (fun x => x.val < a.val) (fun x => x.val < a.val) =
     (stripMatrix a.val).submatrix e e from by
       funext u v
-      simp only [Matrix.submatrix_apply, Matrix.toSquareBlockProp_def, Matrix.of_apply]
+      simp only [Matrix.submatrix_apply]
       apply stripMatrix_val_eq
       · have : (↑u : Fin n).castSucc < j := by
           simp [Fin.lt_def, Fin.val_castSucc]
@@ -699,8 +699,8 @@ private lemma md_middle_block_upper_entry_zero (n : ℕ) (a j : Fin (n + 1))
 
 private lemma md_middle_block_B_lower_triangular (n : ℕ) (a j : Fin (n + 1)) :
     let M := (stripMatrix (n + 1)).submatrix j.succAbove a.succAbove
-    let B := (M.toSquareBlockProp (fun x => ¬(x.val < a.val))).toSquareBlockProp
-      (fun x => x.val.val < j.val)
+    let B := (M.toBlock (fun x => ¬ (x.val < a.val)) (fun x => ¬ (x.val < a.val))).toBlock
+      (fun x => x.val.val < j.val) (fun x => x.val.val < j.val)
     B.BlockTriangular (⇑OrderDual.toDual) := by
   intro M _ p q hlt
   change stripMatrix (n + 1) (j.succAbove p.val.val) (a.succAbove q.val.val) = 0
@@ -737,12 +737,12 @@ private lemma md_nested_subtype_card (n : ℕ) (a j : Fin (n + 1)) :
 
 private lemma md_minor_middle_block_det (n : ℕ) (a j : Fin (n + 1)) :
     let M := (stripMatrix (n + 1)).submatrix j.succAbove a.succAbove
-    ((M.toSquareBlockProp (fun x => ¬(x.val < a.val))).toSquareBlockProp
-      (fun x => x.val.val < j.val)).det =
+    ((M.toBlock (fun x => ¬ (x.val < a.val)) (fun x => ¬ (x.val < a.val))).toBlock
+      (fun x => x.val.val < j.val) (fun x => x.val.val < j.val)).det =
     (-1 : PowerSeries ℚ) ^ (j.val - a.val) := by
   intro M
-  set B := (M.toSquareBlockProp (fun x => ¬(x.val < a.val))).toSquareBlockProp
-    (fun x => x.val.val < j.val)
+  set B := (M.toBlock (fun x => ¬ (x.val < a.val)) (fun x => ¬ (x.val < a.val))).toBlock
+    (fun x => x.val.val < j.val) (fun x => x.val.val < j.val)
   rw [Matrix.det_of_isLowerTriangular B (md_middle_block_B_lower_triangular n a j)]
   simp_rw [show ∀ i, B i i = -1 from fun w =>
     md_middle_block_diag_entry n a j (md_middleBlockEquivFlat n a j w)]
@@ -788,13 +788,11 @@ private lemma md_stripMatrix_val_shift (m₁ m₂ : ℕ) (r₁ : Fin m₁) (c₁
 private lemma md_right_block_entry_eq (n : ℕ) (a j : Fin (n + 1)) (haj : a.val ≤ j.val)
     (i k : Fin (n - j.val)) :
     let M := (stripMatrix (n + 1)).submatrix j.succAbove a.succAbove
-    let rightBlock := (M.toSquareBlockProp (fun x => ¬(x.val < a.val))).toSquareBlockProp
-      (fun x => ¬(x.val.val < j.val))
+    let rightBlock := (M.toBlock (fun x => ¬ (x.val < a.val)) (fun x => ¬ (x.val < a.val))).toBlock
+      (fun x => ¬ (x.val.val < j.val)) (fun x => ¬ (x.val.val < j.val))
     rightBlock ((md_rightBlockEquiv n a j haj).symm i) ((md_rightBlockEquiv n a j haj).symm k) =
     stripMatrix (n - j.val) i k := by
-  simp only
-  rw [Matrix.toSquareBlockProp_def, Matrix.toSquareBlockProp_def]
-  simp only [Matrix.of_apply, Matrix.submatrix_apply]
+  simp only [Matrix.submatrix_apply]
   apply md_stripMatrix_val_shift (n + 1) (n - j.val) _ _ i k (j.val + 1)
   all_goals
     rw [Fin.succAbove_of_le_castSucc _ _ (by
@@ -807,8 +805,8 @@ private lemma md_right_block_entry_eq (n : ℕ) (a j : Fin (n + 1)) (haj : a.val
 private lemma md_minor_right_block_det (n : ℕ) (a j : Fin (n + 1))
     (haj : a.val ≤ j.val) :
     let M := (stripMatrix (n + 1)).submatrix j.succAbove a.succAbove
-    ((M.toSquareBlockProp (fun x => ¬(x.val < a.val))).toSquareBlockProp
-      (fun x => ¬(x.val.val < j.val))).det =
+    ((M.toBlock (fun x => ¬ (x.val < a.val)) (fun x => ¬ (x.val < a.val))).toBlock
+      (fun x => ¬ (x.val.val < j.val)) (fun x => ¬ (x.val.val < j.val))).det =
     (stripMatrix (n - j.val)).det := by
   intro M
   rw [(Matrix.det_submatrix_equiv_self (md_rightBlockEquiv n a j haj).symm _).symm]
@@ -822,7 +820,7 @@ private lemma md_rest_block_zero_middle_vs_right (n : ℕ) (a j : Fin (n + 1))
     (j' : {x : Fin n // ¬(x.val < a.val)})
     (hi : i.val.val < j.val) (hj' : ¬(j'.val.val < j.val)) :
     let M := (stripMatrix (n + 1)).submatrix j.succAbove a.succAbove
-    (M.toSquareBlockProp (fun x => ¬(x.val < a.val))) i j' = 0 := by
+    M.toBlock (fun x => ¬ (x.val < a.val)) (fun x => ¬ (x.val < a.val)) i j' = 0 := by
   change (stripMatrix (n + 1)) (j.succAbove i.val) (a.succAbove j'.val) = 0
   apply md_stripMatrix_zero_of_col_ge_row_plus_two
   have h₁ : (j.succAbove i.val).val = i.val.val := by
@@ -845,7 +843,7 @@ private lemma stripMatrix_minor_det (n : ℕ) (a j : Fin (n + 1))
     simp only [hM_def, Matrix.submatrix_apply]
     exact md_minor_entry_zero_left_vs_rest n a j haj i j' hi (by omega))
   rw [hsplit1]
-  set Rest := M.toSquareBlockProp (fun x => ¬(x.val < a.val)) with _
+  set Rest := M.toBlock (fun x => ¬ (x.val < a.val)) (fun x => ¬ (x.val < a.val)) with _
   have hsplit2 := Matrix.twoBlockTriangular_det' Rest (fun x => x.val.val < j.val) (by
     intro i hi j' hj'
     exact md_rest_block_zero_middle_vs_right n a j i j' hi hj')
