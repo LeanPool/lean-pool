@@ -32,13 +32,21 @@ mesh scales and bounds used to place legal time and duration edges under the
 approved compact edge bounds. Coordinates are `(x,y,t,d)`, with duration `d`;
 the rounded enlarged rectangle is a formal construction, not paper notation. -/
 structure CompactModulusDyadicBox where
+  /-- The rounded dyadic spatial and time radius. -/
   H : ℝ
+  /-- The rounded dyadic lower duration bound. -/
   d₀ : ℝ
+  /-- The dyadic scale used to subdivide duration edges. -/
   h : ℝ
+  /-- The base-two exponent of the enlarged radius. -/
   eH : ℤ
+  /-- The base-two exponent of the lower duration bound. -/
   ed : ℤ
+  /-- The base-two exponent of the duration mesh scale. -/
   eh : ℤ
+  /-- The radius of the original compact box. -/
   b : ℝ
+  /-- The lower duration bound of the original compact box. -/
   ε : ℝ
   hb : 2 ≤ b
   hε₀ : 0 < ε
