@@ -20,7 +20,7 @@ namespace PathLaws
 
 /-- A common positive square-integrable envelope bounds all modes and positive
 clock propagators in a finite family, by `hermite_mode_gaussian_envelope`. -/
-theorem hermite_clock_common_envelope {I : Type*} [Fintype I]
+theorem hermite_clock_common_envelope {I : Type*} [Finite I]
     (N : ℕ) (d : I → ℝ) :
     ∃ (W : ℝ → ℝ) (C : ℝ), Measurable W ∧ (∀ x, 0 < W x) ∧
       Integrable (fun x => W x ^ 2) ∧ 0 ≤ C ∧

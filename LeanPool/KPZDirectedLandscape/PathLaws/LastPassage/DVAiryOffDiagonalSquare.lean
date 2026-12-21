@@ -144,9 +144,11 @@ private theorem cross_section (a x : ℝ) :
 private theorem integral_split_Ioc {f : ℝ → ℝ} {l m r : ℝ}
     (hl : l ≤ m) (hr : m ≤ r) (hf : IntegrableOn f (Ioc l r)) :
     (∫ x in Ioc l r, f x) = (∫ x in Ioc l m, f x) + ∫ x in Ioc m r, f x := by
+  have hd : Disjoint (Ioc l m) (Ioc m r) := Set.disjoint_left.mpr fun _ hx hy =>
+    hy.1.not_ge hx.2
   rw [← Ioc_union_Ioc_eq_Ioc hl hr,
-    setIntegral_union (Set.disjoint_left.mpr fun _ hx hy => hy.1.not_ge hx.2) measurableSet_Ioc
-      (hf.mono_set (Ioc_subset_Ioc_right hr)) (hf.mono_set (Ioc_subset_Ioc_left hl))]
+    setIntegral_union hd measurableSet_Ioc (hf.mono_set (Ioc_subset_Ioc_right hr))
+      (hf.mono_set (Ioc_subset_Ioc_left hl))]
 private theorem integral_split_ray {f : ℝ → ℝ} {l m : ℝ} (hl : l ≤ m)
     (hf : IntegrableOn f (Ioi l)) :
     (∫ x in Ioi l, f x) = (∫ x in Ioc l m, f x) + ∫ x in Ioi m, f x := by
@@ -424,7 +426,8 @@ private theorem corner_integral_bound {a B D : ℝ} (ha : 2 ≤ a) (hD : 0 ≤ D
   have hInv : IntervalIntegrable (fun x : ℝ => (x + a)⁻¹) volume (-a + t) (-a / 2) := by
     apply ContinuousOn.intervalIntegrable
     rw [uIcc_of_le hcut]
-    exact (continuous_id.add continuous_const).continuousOn.inv₀ (fun x hx => by change x + a ≠ 0;
+    exact (continuous_id.add continuous_const).continuousOn.inv₀ (fun x hx => by
+      change x + a ≠ 0
       linarith [hx.1])
   have hf := setIntegral_mono_of_nonneg
     (f := fun x => ∫ y in Ico (-2 * a) (-a), physicalAirySpectralKernel 0 x y ^ 2)

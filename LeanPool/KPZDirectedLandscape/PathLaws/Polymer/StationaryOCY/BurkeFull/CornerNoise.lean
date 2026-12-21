@@ -293,7 +293,7 @@ private theorem kappa_upper {β : PositiveReal} {n : ℕ+} (M : Model β n.val)
         filter_upwards [ae_first_jump_pos M x, ae_Q_closedSimplex M x 0] with γ hγ hc
         have hpos : 0 < jump γ k := hγ.trans_le
           (hc (show (⟨1, by have := n.pos; omega⟩ : Fin (n.val + 1)) ≤ k from hk))
-        exact propext (iff_of_true ((sub_nonpos.mpr hy).trans_lt hpos) (mem_univ _))
+        exact iff_of_true ((sub_nonpos.mpr hy).trans_lt hpos) (mem_univ _)
       _ = 1 := measure_univ
   have hk0 : k ≠ 0 := by intro he; have := hk; simp only [he, Fin.val_zero] at this; omega
   simp only [κ, hp, ENNReal.toReal_one, hk0, and_false, ↓reduceIte, sub_zero]

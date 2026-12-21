@@ -25,7 +25,7 @@ namespace PathLaws.Polymer.OCY
 
 /-- The coordinatewise affine bridge sampler is measurable, by
 `continuous_brownianBridgePath_joint_provider`. -/
-theorem measurable_block_bridge_sample {J : Type*} [Fintype J]
+theorem measurable_block_bridge_sample {J : Type*}
     {a b : ℝ} (hab : a < b) :
     Measurable (fun q : ((J → ℝ × ℝ) × (J → C(ℝ≥0, ℝ))) =>
       fun i => brownianBridgePath hab (q.1 i).1 (q.1 i).2 (q.2 i)) := by
@@ -187,7 +187,6 @@ private theorem free_vector_interior_bridge_joint_finite (J : Type*) [Fintype J]
     rfl
   have hreg := congrArg (fun m => m.map (fun p => (eE p.1, eT p.2))) hf
   rw [ht, Measure.map_map hret (by fun_prop)] at hreg
-
   have hmap : Measurable (fun p : J → E × T =>
       (fun i => (p i).1, fun i => (p i).2)) :=
     (Measurable.of_eval fun i => measurable_fst.comp (measurable_pi_apply i)).prodMk

@@ -176,7 +176,7 @@ theorem tendsto_complementary_step_integral (R : ℝ) (hR : 0 ≤ R)
         hz.1 hx hy hc).2.2.neg
 -- Each floor cell has exactly one mesh width of Lebesgue measure.
 private theorem complementary_floor_step_integral {h : ℝ} (hh : 0 < h) (g : ℕ → ℝ)
-    (hg : Summable (fun j => |h*g j|)) :
+    (hg : Summable (fun j => |h * g j|)) :
     IntegrableOn (fun z : ℝ => g ⌊z/h⌋₊) (Set.Ici 0) ∧
     IntegrableOn (fun z : ℝ => |g ⌊z/h⌋₊|) (Set.Ici 0) ∧
     (∫ z in Set.Ici (0 : ℝ), g ⌊z/h⌋₊) = ∑' j, h*g j ∧
