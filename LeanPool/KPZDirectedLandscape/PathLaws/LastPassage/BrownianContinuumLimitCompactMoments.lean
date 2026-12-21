@@ -83,8 +83,8 @@ private theorem readout_scale_eq {Ω : Type*} (W : ℤ → Ω → C(ℝ, ℝ))
     (n₁ n₂ x y t s : ℝ) (h : n₁ = n₂)
     (hn₁ : 1 ≤ n₁) (hn₂ : 1 ≤ n₂) (hts : t < s)
     (hr₁ : -⌊s * n₁⌋ ≤ -⌊t * n₁⌋) (hr₂ : -⌊s * n₂⌋ ≤ -⌊t * n₂⌋)
-    (ho₁ : t + 2*x*n₁ ^ (-(1 : ℝ)/3) ≤ s + 2*y*n₁ ^ (-(1 : ℝ)/3))
-    (ho₂ : t + 2*x*n₂ ^ (-(1 : ℝ)/3) ≤ s + 2*y*n₂ ^ (-(1 : ℝ)/3)) (ω : Ω) :
+    (ho₁ : t + 2 * x * n₁ ^ (-(1 : ℝ) / 3) ≤ s + 2 * y * n₁ ^ (-(1 : ℝ) / 3))
+    (ho₂ : t + 2 * x * n₂ ^ (-(1 : ℝ) / 3) ≤ s + 2 * y * n₂ ^ (-(1 : ℝ) / 3)) (ω : Ω) :
     brownianPublicContinuumReadout W n₁ x y t s hn₁ hts hr₁ ho₁ ω =
       brownianPublicContinuumReadout W n₂ x y t s hn₂ hts hr₂ ho₂ ω := by
   -- Equal scales give the same readout independently of guard proofs.
@@ -103,8 +103,8 @@ private theorem direct_readout_eq {Ω : Type*} (W : ℤ → Ω → C(ℝ, ℝ))
   have hn := (brownianSequence_guards R a b c d hR hab hbc hcd k).1
   have hn' : (1 : ℝ) ≤ n := heq ▸ hn
   have hr' : -⌊(z j).1 3 * (n : ℝ)⌋ ≤ -⌊(z j).1 2 * (n : ℝ)⌋ := heq ▸ hg.2.2.2.1
-  have ho' : (z j).1 2 + 2*(z j).1 0*(n : ℝ) ^ (-(1 : ℝ)/3) ≤
-      (z j).1 3 + 2*(z j).1 1*(n : ℝ) ^ (-(1 : ℝ)/3) := heq ▸ hg.2.2.2.2
+  have ho' : (z j).1 2 + 2*(z j).1 0*(n : ℝ) ^ (-(1 : ℝ) / 3) ≤
+      (z j).1 3 + 2*(z j).1 1*(n : ℝ) ^ (-(1 : ℝ) / 3) := heq ▸ hg.2.2.2.2
   -- Remove canonical padding, then identify the guarded readouts.
   have hread := brownianFiniteContinuumEvaluation_eq_readout W
     (fun j => brownianRectanglePoint R a b c d hbc (z j)) n j hstart hn' hr' ho' ω

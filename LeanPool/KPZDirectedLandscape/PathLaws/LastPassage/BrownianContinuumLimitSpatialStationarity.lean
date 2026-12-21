@@ -175,7 +175,7 @@ local instance : LocallyCompactSpace X :=
 `measurable_lastPassage_profiles` (DOV §11). -/
 theorem measurable_continuumReadout_rows (n x y t s : ℝ)
     (hn : 1 ≤ n) (hts : t < s) (hr : -⌊s * n⌋ ≤ -⌊t * n⌋)
-    (ho : t + 2*x*n ^ (-(1 : ℝ)/3) ≤ s + 2*y*n ^ (-(1 : ℝ)/3)) :
+    (ho : t + 2 * x * n ^ (-(1 : ℝ) / 3) ≤ s + 2 * y * n ^ (-(1 : ℝ) / 3)) :
     Measurable (fun v : ℤ → C(ℝ, ℝ) =>
       brownianPublicContinuumReadout (fun j (_ : Unit) => v j) n x y t s hn hts hr ho ()) := by
   -- Project the literal descending row block, then apply finite last passage.
@@ -183,7 +183,7 @@ theorem measurable_continuumReadout_rows (n x y t s : ℝ)
       fun i : Fin (((-⌊t*n⌋ : ℤ) - (-⌊s*n⌋)).toNat + 1) => v (-⌊t*n⌋ - i.val)) :=
     Measurable.of_eval fun i => measurable_pi_apply _
   have hl := (measurable_lastPassage_profiles
-    ⟨(t + 2*x*n ^ (-(1 : ℝ)/3), s + 2*y*n ^ (-(1 : ℝ)/3)), ho⟩).comp hs
+    ⟨(t + 2*x * n ^ (-(1 : ℝ) / 3), s + 2*y * n ^ (-(1 : ℝ) / 3)), ho⟩).comp hs
   exact measurable_const.mul (hl.sub measurable_const)
 
 /-- The padded finite readout is a measurable map of the full row array, by
@@ -275,8 +275,8 @@ theorem finiteContinuumEvaluation_eventually_guards {m : ℕ} (z : Fin m → X) 
         (c₀ (finiteEvaluationRectangle (z j))) (d₀ (finiteEvaluationRectangle (z j)))
         (hR₀ _) (hab₀ _) (hbc₀ _) (hcd₀ _) ≤ n ∧
       -⌊(z j).1 3 * (n : ℝ)⌋ ≤ -⌊(z j).1 2 * (n : ℝ)⌋ ∧
-      (z j).1 2 + 2 * (z j).1 0 * (n : ℝ) ^ (-(1 : ℝ)/3) ≤
-        (z j).1 3 + 2 * (z j).1 1 * (n : ℝ) ^ (-(1 : ℝ)/3) := by
+      (z j).1 2 + 2 * (z j).1 0 * (n : ℝ) ^ (-(1 : ℝ) / 3) ≤
+        (z j).1 3 + 2 * (z j).1 1 * (n : ℝ) ^ (-(1 : ℝ) / 3) := by
   -- A finite collection of rectangle thresholds has a common upper bound.
   let start := fun j =>
     let r := finiteEvaluationRectangle (z j)

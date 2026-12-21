@@ -42,7 +42,7 @@ open Classical in
     ((fun labels => (List.ofFn labels).foldl attempt y) ⁻¹' A)
 
 open Classical in
-theorem attemptCountMass_nonneg {N : ℕ} [Nonempty (Fin N)] (y : Config N)
+theorem attemptCountMass_nonneg {N : ℕ} (y : Config N)
     (A : Set (Config N)) (k : ℕ) : 0 ≤ attemptCountMass y A k :=
   measureReal_nonneg
 

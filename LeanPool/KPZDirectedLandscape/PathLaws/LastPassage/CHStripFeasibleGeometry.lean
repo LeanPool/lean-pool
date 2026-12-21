@@ -104,7 +104,7 @@ theorem ch_strip_feasible_displacement
 /-- With a continuous floor in Corwin–Hammond Lemma 5.10, compactness makes the
 joint graph on residual-row values and trial midpoint heights open. -/
 theorem ch_strip_graph_open
-    {U : Type*} [TopologicalSpace U] [CompactSpace U] [T2Space U] {n : ℕ}
+    {U : Type*} [TopologicalSpace U] [CompactSpace U] {n : ℕ}
     (w h a b : C(U, ℝ)) (x y : Fin (n + 1) → ℝ) :
     IsOpen {q : (Fin (n+1) → C(U, ℝ)) × (Fin (n+1) → ℝ) |
       ∀ t, StrictAnti (fun i => q.1 i t + a t * x i + b t * y i + h t * q.2 i) ∧

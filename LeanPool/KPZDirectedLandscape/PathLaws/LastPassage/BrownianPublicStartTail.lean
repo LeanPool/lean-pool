@@ -22,7 +22,7 @@ namespace PathLaws.DL
 /-- Signed reindexing and reversed increments preserve independent Brownian rows,
 by `IsTwoSidedBrownianReal.reversed_increments` and `iIndepFun.precomp`. -/
 theorem brownian_signed_reversed_rows {Ω : Type*} [MeasurableSpace Ω]
-    (μ : Measure Ω) [IsProbabilityMeasure μ] (B : ℤ → Ω → C(ℝ, ℝ))
+    (μ : Measure Ω) (B : ℤ → Ω → C(ℝ, ℝ))
     (hB : ∀ i, IsTwoSidedBrownianReal (B i) μ) (hind : iIndepFun B μ) :
     (∀ i, IsTwoSidedBrownianReal
       (fun ω => reversedIncrementPath 0 (B (-i) ω)) μ) ∧

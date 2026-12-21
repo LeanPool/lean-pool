@@ -244,7 +244,7 @@ theorem measurableSet_nonnegative_touch_paths {α : Type*}
 tent from above, by `measure_nonnegative_touch_coefficients_zero` and
 `measurableSet_nonnegative_touch_paths` (Corwin–Hammond, Corollary 2.9). -/
 theorem measure_independent_nonnegative_touch_zero {α Ω : Type*}
-    [TopologicalSpace α] [CompactSpace α] [T2Space α] [MeasurableSpace Ω]
+    [TopologicalSpace α] [CompactSpace α] [MeasurableSpace Ω]
     (μ : Measure Ω) [IsFiniteMeasure μ] (R : Ω → C(α, ℝ)) (Z : Ω → ℝ)
     (hR : Measurable R) (hZ : Measurable Z) (hI : IndepFun R Z μ)
     [NullSingletonClass (μ.map Z)] (g : C(α, ℝ)) :
@@ -324,7 +324,7 @@ theorem centered_bridge_drift_no_touch (T : ℝ≥0) (hT : (0 : ℝ) < T)
 /-- The positive-tent contact event for a single continuous path is measurable,
 by `measurableSet_nonnegative_touch_paths` (Corwin–Hammond, Corollary 2.9). -/
 theorem measurableSet_nonnegative_touch_path {α : Type*}
-    [TopologicalSpace α] [CompactSpace α] [T2Space α] (g : C(α, ℝ)) :
+    [TopologicalSpace α] [CompactSpace α] (g : C(α, ℝ)) :
     MeasurableSet {p : C(α, ℝ) | (∀ t, 0 ≤ p t) ∧
       ∃ t, 0 < g t ∧ p t = 0} := by
   -- Fix the scalar coefficient at zero in the measurable joint event.

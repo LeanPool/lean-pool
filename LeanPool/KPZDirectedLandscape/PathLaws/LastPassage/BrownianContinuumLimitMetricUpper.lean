@@ -63,9 +63,10 @@ theorem brownian_continuum_localized_cut_readout {Ω : Type*}
   have hprofiles := brownian_continuum_common_row_profiles W ω a (d + 1)
     (-⌊t * n⌋) (-⌊u * n⌋) hj
   dsimp only at hprofiles hcut
-  change lastPassage (prefixRows (a := a) (b := d + 1) (fun i => W (-⌊t * n⌋ - i.val) ω)) _ +
-    lastPassage (commonRowSuffix (a := a) (b := d + 1) (fun i => W (-⌊t * n⌋ - i.val) ω)) _ = _ at
-      hcut
+  change
+    lastPassage (prefixRows (a := a) (b := d + 1) (fun i => W (-⌊t * n⌋ - i.val) ω)) _ +
+      lastPassage (commonRowSuffix (a := a) (b := d + 1)
+        (fun i => W (-⌊t * n⌋ - i.val) ω)) _ = _ at hcut
   rw [hprofiles.1, hprofiles.2] at hcut
   have hcut' :
       lastPassage (fun i : Fin (a + 1) => W (-⌊t * n⌋ - i.val) ω)
@@ -165,7 +166,7 @@ theorem brownian_sequence_continuum_modulus {Ω : Type*}
     (p q : brownianPhysicalRectangle R a b c d) :
     |brownianSequenceContinuumEvaluation R a b c d hR hab hbc hcd W k p ω -
       brownianSequenceContinuumEvaluation R a b c d hR hab hbc hcd W k q ω| ≤
-      2 * ((brownianSequenceIndex R a b c d hR hab hbc hcd k) ^ (-(1 : ℝ)/3) +
+      2 * ((brownianSequenceIndex R a b c d hR hab hbc hcd k) ^ (-(1 : ℝ) / 3) +
         L * (max (1 / brownianSequenceIndex R a b c d hR hab hbc hcd k)
           ((brownianSequenceIndex R a b c d hR hab hbc hcd k) ^ (-(2 : ℝ)/3) / 2)) ^
             ((1 : ℝ)/60)) +
@@ -210,8 +211,8 @@ theorem brownian_sequence_evaluation_at_original_scale {Ω : Type*}
     (p : brownianPhysicalRectangle R a b c d)
     (hn : 1 ≤ (n : ℝ)) (hts : p.val 2 < p.val 3)
     (hrow : -⌊p.val 3 * (n : ℝ)⌋ ≤ -⌊p.val 2 * (n : ℝ)⌋)
-    (horder : p.val 2 + 2 * p.val 0 * (n : ℝ) ^ (-(1 : ℝ)/3) ≤
-      p.val 3 + 2 * p.val 1 * (n : ℝ) ^ (-(1 : ℝ)/3)) (ω : Ω) :
+    (horder : p.val 2 + 2 * p.val 0 * (n : ℝ) ^ (-(1 : ℝ) / 3) ≤
+      p.val 3 + 2 * p.val 1 * (n : ℝ) ^ (-(1 : ℝ) / 3)) (ω : Ω) :
     brownianSequenceContinuumEvaluation R a b c d hR hab hbc hcd W
       (n - brownianSequenceStart R a b c d hR hab hbc hcd) p ω =
     brownianPublicContinuumReadout W n (p.val 0) (p.val 1) (p.val 2) (p.val 3)
@@ -481,8 +482,8 @@ theorem brownian_finite_net_upper_mass {Ω : Type*} [MeasurableSpace Ω]
     obtain ⟨_, _, hv0⟩ := hvcoords 0
     obtain ⟨hjl, hjlo, hvl⟩ := hvcoords (Fin.castAdd m j).succ
     obtain ⟨hjr, hjro, hvr⟩ := hvcoords (Fin.natAdd m j).succ
-    simp only [q, Fin.cons_zero, Fin.cons_succ, Fin.append_left, Fin.append_right] at hv0 hvl hvr
-      hjl hjlo hjr hjro
+    simp only [q, Fin.cons_zero, Fin.cons_succ,
+      Fin.append_left, Fin.append_right] at hv0 hvl hvr hjl hjlo hjr hjro
     have hd₁ := brownian_sequence_child_curve_distance R t t u u hR le_rfl htu le_rfl
       (n-start₁) (p₁ z hzR) (p₁ (w j) (hw j)) (Or.inl ⟨rfl,rfl,rfl⟩)
     have hd₂ := brownian_sequence_child_curve_distance R u u s s hR le_rfl hus le_rfl

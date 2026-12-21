@@ -88,7 +88,7 @@ private theorem passage_eq_on_nonnegative {n : ℕ} (T : ℝ≥0) (f g : RowProf
 almost surely, by `IsTwoSidedBrownianReal.aemeasurable_and_zero_provider` and the unit-scale
 specialization of `lastPassage_dilate_of_profiles`. -/
 theorem brownian_rows_passage_ae_eq_forward {Ω : Type*} [MeasurableSpace Ω]
-    (μ : Measure Ω) [IsProbabilityMeasure μ] (n : ℕ)
+    (μ : Measure Ω) (n : ℕ)
     (W : Fin (n + 1) → Ω → C(ℝ, ℝ))
     (hW : ∀ i, IsTwoSidedBrownianReal (W i) μ) (T : ℝ≥0) :
     (fun ω => lastPassage (fun i => W i ω) (horizontalInterval T T.2)) =ᵐ[μ]

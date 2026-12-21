@@ -26,7 +26,7 @@ zero mass gives the zero-measure identity. The physical bridge law is a
 separate application. -/
 theorem ch_central_acceptance_completed_tilt
     {Ω X : Type*} [MeasurableSpace Ω] [MeasurableSpace X]
-    (μ : Measure Ω) (ν : Measure X) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
+    (μ : Measure Ω) (ν : Measure X) [IsProbabilityMeasure ν]
     {G : Set (Ω × X)} (hG : NullMeasurableSet G (μ.prod ν)) :
     let a : Ω → ℝ≥0∞ := fun ω => ν (Prod.mk ω ⁻¹' G)
     let Z : ℝ≥0∞ := (μ.prod ν) G

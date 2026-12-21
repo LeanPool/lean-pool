@@ -54,7 +54,7 @@ theorem rescaledMelon_normalized_uniform_rank_lower_tail
           t.val ∈ Icc (-A) A ∧ X ⟨rank, hi⟩ t < -M} ≤ ε := by
   classical
   induction rank using Nat.strong_induction_on generalizing ε with
-  | h rank ih =>
+  | ind rank ih =>
     let η := min ε 1
     have hη : 0 < η := lt_min hε (by norm_num)
     have hη1 : η ≤ 1 := min_le_right _ _
@@ -96,8 +96,9 @@ theorem rescaledMelon_normalized_uniform_rank_lower_tail
     obtain ⟨u, hu, hub⟩ := bridge_budget A η hA hη hη1
     -- Fix one endpoint threshold and the explicit bridge budget before choosing m.
     let b := max (x + Real.sqrt A) (max d e)
-    have hbx : Real.sqrt A ≤ b - x := by dsimp [b]; have := le_max_left (x + Real.sqrt A) (max d e);
-      linarith
+    have hbx : Real.sqrt A ≤ b - x := by
+      dsimp [b]
+      linarith only [le_max_left (x + Real.sqrt A) (max d e)]
     have hbd : d ≤ b := (le_max_left d e).trans (le_max_right _ _)
     have hbe : e ≤ b := (le_max_right d e).trans (le_max_right _ _)
     have hb : 0 ≤ b := hd.trans hbd

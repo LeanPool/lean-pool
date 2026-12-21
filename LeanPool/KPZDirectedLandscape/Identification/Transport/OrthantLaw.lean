@@ -76,7 +76,7 @@ theorem measure_eq_of_forall_real_Iic_pi {ι : Type*} [Finite ι] (μ ν : Measu
 
 /-- **T2.** A law of a continuous real field is determined by the joint distribution functions
 of its evaluations at finitely many points of a dense set. -/
-theorem fieldLaw_eq_of_cdf_eq_on_dense {X : Type*} [TopologicalSpace X] [T2Space X]
+theorem fieldLaw_eq_of_cdf_eq_on_dense {X : Type*} [TopologicalSpace X]
     [LocallyCompactSpace X] [SecondCountableTopology X] {D : Set X} (hD : Dense D)
     {μ ν : ProbabilityMeasure C(X, ℝ)}
     (h : ∀ (m : ℕ) (a : Fin m → D) (b : Fin m → ℝ),

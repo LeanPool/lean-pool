@@ -26,7 +26,7 @@ namespace PathLaws.LastPassage
 /-- Brownian tail route, Step 4: the long horizontal exit probability is bounded
 by the Gaussian prefix and the two comparison moments. -/
 theorem brownian_long_exit_probability {Ω : Type*} [MeasurableSpace Ω]
-    (μ : Measure Ω) [IsProbabilityMeasure μ] {E : Set Ω} (hE : MeasurableSet E)
+    (μ : Measure Ω) {E : Set Ω} (hE : MeasurableSet E)
     (X Y F : Ω → ℝ) {m n : ℝ} (hm : 0 < m) (hn : 0 < n)
     (hpn : Real.sqrt m * n ^ ((2 : ℝ) / 3) ≤ n / 4)
     (hX : HasLaw X (gaussianReal ((1 + 2 * ((1 / 32 : ℝ) *

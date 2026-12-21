@@ -147,7 +147,7 @@ theorem slice_independence {Ω : Type*} [MeasurableSpace Ω]
 curves, by `IsTwoSidedBrownianReal.aemeasurable_and_zero_provider` and
 `slice_independence_ae`; see `runs/DL-PUBLIC-SLICE-447/spec.md`. -/
 theorem brownian_slice_independence {Ω : Type*} [MeasurableSpace Ω]
-    (μ : Measure Ω) [IsProbabilityMeasure μ] (B : ℤ → Ω → C(ℝ, ℝ))
+    (μ : Measure Ω) (B : ℤ → Ω → C(ℝ, ℝ))
     (hB : ∀ i, IsTwoSidedBrownianReal (B i) μ) (hind : iIndepFun B μ)
     (p q : ℕ+) (ℓ j : ℤ) (A C : ℝ)
     (hsep : j + (q.val : ℤ) ≤ ℓ - (p.val : ℤ) + 1) :

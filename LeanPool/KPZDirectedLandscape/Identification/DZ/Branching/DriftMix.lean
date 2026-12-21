@@ -87,7 +87,7 @@ theorem branchMix_prod_apply {β : Type*} [MeasurableSpace β] (ρ : Measure ℝ
   rw [h2, Measure.map_apply ((measurable_addDrift σ).prodMap measurable_id) hS]
   rfl
 
-theorem branchMix_apply (ρ : Measure ℝ) [IsProbabilityMeasure ρ] {S : Set C(ℝ, ℝ)}
+theorem branchMix_apply (ρ : Measure ℝ) {S : Set C(ℝ, ℝ)}
     (hS : MeasurableSet S) :
     branchMix ρ S = ∫⁻ σ, (brownianLaw 2 σ : Measure C(ℝ, ℝ)) S ∂ρ := by
   have h := branchMix_prod_apply ρ (Measure.dirac ()) (measurable_fst (β := Unit) hS)

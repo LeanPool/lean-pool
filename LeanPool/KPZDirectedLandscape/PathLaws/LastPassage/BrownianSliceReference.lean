@@ -265,7 +265,7 @@ private theorem reference_upper (k : ℕ+) (T : ℝ≥0) (hT : 0 < T)
   exact hh hc
 
 private theorem reference_good {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
-    [IsProbabilityMeasure μ] (k : ℕ+) (T : ℝ≥0) (hT : 0 < T)
+ (k : ℕ+) (T : ℝ≥0) (hT : 0 < T)
     (V : ℝ≥0 → Ω → ℝ) (m b K c : ℝ)
     (hupper : NullMeasurableSet {ω | ∃ u : ℝ,
       m + b * (Real.log (1 + (k.val : ℝ) ^ ((1 : ℝ) / 3) * |u|)) ^ ((2 : ℝ) / 3) <

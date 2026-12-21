@@ -217,7 +217,7 @@ noncomputable def elementaryDomainInclusion :
 
 /-- Elementary classes are dense in the closed domain, by P11's sequential
 approximation theorem; this is the density step in [BI-3.4a]. -/
-theorem denseRange_elementaryDomainInclusion [IsProbabilityMeasure P] :
+theorem denseRange_elementaryDomainInclusion :
     DenseRange (elementaryDomainInclusion (ℱ := ℱ) (T := T) (P := P)) := by
   intro f
   obtain ⟨H, g, hg, hlim⟩ := (mem_elementaryIntegralDomain_iff_provider f.1).mp f.2

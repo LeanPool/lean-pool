@@ -35,7 +35,7 @@ namespace KPZIdentification.RBM.TasepToRbm
 variable {N : ℕ} [Nonempty (Fin N)]
 
 /-- The law of i.i.d. words of attempts over consecutive time steps of length `h`. -/
-noncomputable def attemptBlockLaw (N : ℕ) [Nonempty (Fin N)] (h : ℝ≥0) :
+noncomputable def attemptBlockLaw (N : ℕ) (h : ℝ≥0) :
     Measure (ℕ → List (Fin N)) :=
   Measure.infinitePi fun _ => attemptWordLaw N h
 

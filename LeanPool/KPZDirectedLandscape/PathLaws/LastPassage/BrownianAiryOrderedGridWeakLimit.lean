@@ -32,7 +32,7 @@ The proposition instead extracts ordered particles from a limiting
 determinantal point process. DOV `T:airy-line` supplies the scaling convention
 and underlying path-space target. -/
 theorem ordered_grid_coordinate_tight {k r N : ℕ} (y : Fin k → ℝ) (rank : Fin k → Fin r → ℕ)
-    (hN : ∀ i j, rank i j < N + 1) (a : Fin (k*r)) :
+    (hN : ∀ i j, rank i j < N + 1) (a : Fin (k * r)) :
     IsTightMeasureSet (range fun m => ((orderedRectangleLaw y rank hN m).map
       (fun v => v a)).toMeasure) := by
   classical
@@ -90,8 +90,11 @@ theorem ordered_grid_coordinate_tight {k r N : ℕ} (y : Fin k → ℝ) (rank : 
       μ.toMeasure {w | w ⟨rank i j, hr₁⟩ (y i) < -L ∨ (U : ℝ) < w ⟨rank i j, hr₁⟩ (y i)} ≤
           μ.toMeasure {w | w ⟨rank i j, hr₁⟩ (y i) ≤ -L} +
           μ.toMeasure {w | (U : ℝ) < w ⟨rank i j, hr₁⟩ (y i)} := by
-        exact (measure_mono (by intro w hw; rcases hw with h | h; exact Or.inl h.le; exact Or.inr
-          h)).trans (measure_union_le _ _)
+        refine (measure_mono ?_).trans (measure_union_le _ _)
+        intro w hw
+        rcases hw with h | h
+        · exact Or.inl h.le
+        · exact Or.inr h
       _ ≤ ENNReal.ofReal (δ / 2) + ENNReal.ofReal (δ / 2) := by
         apply add_le_add
         · rw [← ofReal_measureReal]; exact ENNReal.ofReal_le_ofReal hl.le

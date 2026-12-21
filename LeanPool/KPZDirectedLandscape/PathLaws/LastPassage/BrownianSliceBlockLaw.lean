@@ -25,10 +25,10 @@ namespace PathLaws.DL
 rectangle Brownian input law. See `runs/DL-PUBLIC-SLICE-447/spec.md` and
 `rectangle_input_law`, `IsTwoSidedBrownianReal.identDistrib_provider`. -/
 theorem brownian_slice_block_laws {Ω : Type*} [MeasurableSpace Ω]
-    (μ : Measure Ω) [IsProbabilityMeasure μ] (B : ℤ → Ω → C(ℝ, ℝ))
+    (μ : Measure Ω) (B : ℤ → Ω → C(ℝ, ℝ))
     (hB : ∀ i, IsTwoSidedBrownianReal (B i) μ) (hind : iIndepFun B μ)
     (k : ℕ+) (ι : Fin (k.val + 1) → ℤ) (hi : Function.Injective ι) (c : ℝ)
-    (P : Measure (StationaryOCY.LastPassageModel k.val)) [IsProbabilityMeasure P]
+    (P : Measure (StationaryOCY.LastPassageModel k.val))
     (hP : ∀ i, IsTwoSidedBrownianReal (fun M => M.val i) P)
     (_hPi : iIndepFun (fun i => fun M : StationaryOCY.LastPassageModel k.val => M.val i) P) :
     AEMeasurable (fun ω i => forwardIncrementHalfPath c (B (ι i) ω)) μ ∧

@@ -76,7 +76,7 @@ theorem continuumFinite_sum_pairs {n : ℕ} (f : Fin (n * 2) → ℝ) :
   intro i _
   rw [Fin.sum_univ_two]
   congr 1 <;> congr 1 <;> apply Fin.ext <;> simp [finProdFinEquiv]
-  all_goals omega
+  omega
 
 /-- Pairing the adjacent fine edges in the finite path sum of DOV
 `L:landscape-S`. -/

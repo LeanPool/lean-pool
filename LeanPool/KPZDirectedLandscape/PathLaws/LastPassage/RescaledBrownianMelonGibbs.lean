@@ -108,7 +108,7 @@ noncomputable def rescaledMelonPathEquiv (S T : Type*) [TopologicalSpace S] [Top
 
 /-- Apply the common path bijection to every selected row, as required by
 `brownianMelon_block_gibbs`. -/
-noncomputable def rescaledMelonSelectedEquiv {ι : Type*} [Fintype ι]
+noncomputable def rescaledMelonSelectedEquiv {ι : Type*}
     (S T : Type*) [TopologicalSpace S] [TopologicalSpace T] [SecondCountableTopology S]
       [SecondCountableTopology T] [LocallyCompactSpace S] [LocallyCompactSpace T]
     (e : S ≃ₜ T) (k : ℝ) (hk : k ≠ 0) (g : C(S, ℝ)) :

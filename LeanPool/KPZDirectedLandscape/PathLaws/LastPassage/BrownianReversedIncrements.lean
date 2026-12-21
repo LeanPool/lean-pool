@@ -83,7 +83,7 @@ theorem reversedIncrementHalfPath_apply (a : ℝ) (w : C(ℝ, ℝ)) (t : ℝ≥0
 /-- The forward and reversed half-paths are independent standard Brownian paths. Brownian tail
 route, Steps 1 and 4. -/
 theorem IsTwoSidedBrownianReal.independent_increment_half_paths
-    {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+    {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {B : Ω → C(ℝ, ℝ)} (hB : IsTwoSidedBrownianReal B P) (a : ℝ) :
     IsBrownianReal (fun t ω => forwardIncrementHalfPath a (B ω) t) P ∧
     IsBrownianReal (fun t ω => reversedIncrementHalfPath a (B ω) t) P ∧

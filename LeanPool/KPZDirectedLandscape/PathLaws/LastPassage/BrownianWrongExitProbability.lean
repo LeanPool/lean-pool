@@ -21,7 +21,7 @@ open MeasureTheory
 namespace PathLaws.LastPassage
 
 private theorem probability_of_moments {Ω : Type*} [MeasurableSpace Ω]
-    (μ : Measure Ω) [IsProbabilityMeasure μ] {E : Set Ω} (hE : MeasurableSet E)
+    (μ : Measure Ω) {E : Set Ω} (hE : MeasurableSet E)
     (A B : Ω → ℝ) (t x y c : ℝ) (hAB : A =ᵐ[μ.restrict E] B)
     (hA : Integrable (fun z => Real.exp (t * A z)) μ)
     (hB : Integrable (fun z => Real.exp (-t * B z)) μ)

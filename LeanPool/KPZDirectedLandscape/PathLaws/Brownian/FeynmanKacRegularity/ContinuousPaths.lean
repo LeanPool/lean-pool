@@ -260,7 +260,6 @@ theorem measurable_continuousPathWeight {E : Type*} [NormedAddCommGroup E]
 /-- The running integral is measurable in the continuous path, so its
 prefix is measurable in the Brownian past in [BI-4.5]. -/
 theorem measurable_continuousPathIntegral {E : Type*} [NormedAddCommGroup E]
-    [MeasurableSpace E]
     (V : C(E, ℝ)) (q : ℝ≥0) (x : E) :
     Measurable (fun z : C(Iic q, E) =>
       ∫ u : Iic q, V (x + z u) ∂occupationTimeMeasure q) := by

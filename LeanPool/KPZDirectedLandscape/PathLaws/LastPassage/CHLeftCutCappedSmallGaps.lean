@@ -27,16 +27,16 @@ open CHResidual PathLaws.BrownianBridgeGibbs
 -- The raw observation may fail the cut-compatibility conditions. In that case
 -- the graph section is empty; otherwise it is the accepted height section.
 private theorem raw_leftCutGraph_sections {n : ℕ} {T : ℝ} (h : 1 < T)
-    (x y : Fin (n+1) → ℝ) (f : Interval T → ℝ)
-    (r : Fin (n+1) → C(LeftInterval, ℝ) × C(RightInterval T, ℝ)) :
-    let raw := fun q : (Fin (n+1) → Pieces T h.le) × (Fin (n+1) → ℝ) =>
+    (x y : Fin (n + 1) → ℝ) (f : Interval T → ℝ)
+    (r : Fin (n + 1) → C(LeftInterval, ℝ) × C(RightInterval T, ℝ)) :
+    let raw := fun q : (Fin (n + 1) → Pieces T h.le) × (Fin (n + 1) → ℝ) =>
       (fun i => (q.1 i).1, q.2)
     let Q := {z | (r, z) ∈ raw '' leftCutGraph h x y f}
     (∀ z ∈ Q, StrictAnti z) ∧
       (∀ z ∈ Q, ∀ d, StrictAnti d → (∀ i, 0 < d i) → z + d ∈ Q) := by
   intro raw Q
   classical
-  by_cases hr : ∃ p : Fin (n+1) → Pieces T h.le, (fun i => (p i).1) = r
+  by_cases hr : ∃ p : Fin (n + 1) → Pieces T h.le, (fun i => (p i).1) = r
   · obtain ⟨p, hp⟩ := hr
     have hQ : Q = {z | (p, z) ∈ leftCutGraph h x y f} := by
       ext z
@@ -65,7 +65,7 @@ private theorem raw_leftCutGraph_sections {n : ℕ} {T : ℝ} (h : 1 < T)
 -- At elapsed time one the Gaussian mean is the convex combination of the
 -- two endpoints, and its variance is bounded below uniformly for T > 2.
 private theorem leftCut_gaussian_parameters {n : ℕ} {T : ℝ≥0} (hT : 2 < (T : ℝ))
-    (M : ℝ) (x y : Fin (n+1) → ℝ)
+    (M : ℝ) (x y : Fin (n + 1) → ℝ)
     (hx : ∀ i, |x i| ≤ M) (hy : ∀ i, |y i| ≤ M) :
     (∀ i, |x i + (y i - x i) / T| ≤ M) ∧
       (1 / 2 : ℝ) ≤ (Real.toNNReal (((T : ℝ) - 1) / T) : ℝ) := by
@@ -101,20 +101,20 @@ event `z₀ ≤ M′ + M ≤ 2M′`. Thus monotonicity permits the actual-height
 same centered cutoff `M′`. -/
 theorem ch_raw_leftCut_section_pair_bound (n : ℕ)
     (M ε : ℝ) (hM : 0 ≤ M) (hε : 0 < ε) :
-    ∃ δ : ℝ, 0 < δ ∧ ∀ {T : ℝ} (h : 1 < T) (x y : Fin (n+1) → ℝ) (f : Interval T → ℝ)
-      (a : Fin (n+1) → ℝ) (v : ℝ≥0), (1 / 2 : ℝ) ≤ v →
+    ∃ δ : ℝ, 0 < δ ∧ ∀ {T : ℝ} (h : 1 < T) (x y : Fin (n + 1) → ℝ) (f : Interval T → ℝ)
+      (a : Fin (n + 1) → ℝ) (v : ℝ≥0), (1 / 2 : ℝ) ≤ v →
       (∀ i, |a i| ≤ M) →
-      let raw := fun q : (Fin (n+1) → Pieces T h.le) × (Fin (n+1) → ℝ) =>
+      let raw := fun q : (Fin (n + 1) → Pieces T h.le) × (Fin (n + 1) → ℝ) =>
         (fun i => (q.1 i).1, q.2)
       let G := raw '' leftCutGraph h x y f
-      ∀ (r : Fin (n+1) → C(LeftInterval, ℝ) × C(RightInterval T, ℝ)),
-      MeasurableSet G → ∀ i j : Fin (n+1), i < j →
+      ∀ (r : Fin (n + 1) → C(LeftInterval, ℝ) × C(RightInterval T, ℝ)),
+      MeasurableSet G → ∀ i j : Fin (n + 1), i < j →
       cond (Measure.pi fun i => gaussianReal (a i) v) {z | (r, z) ∈ G}
         {z | z i - z j ≤ δ ∧ z 0 ≤ M} ≤ ENNReal.ofReal ε := by
   obtain ⟨η, hη, hsmall⟩ := ch_conditional_gaussian_small_gap n M (1 / 2) ε hM (by norm_num) hε
   refine ⟨η / 2, by linarith, ?_⟩
   intro T h x y f a v hv ha raw G r hG i j hij
-  let Q : Set (Fin (n+1) → ℝ) := {z | (r, z) ∈ G}
+  let Q : Set (Fin (n + 1) → ℝ) := {z | (r, z) ∈ G}
   have hQ : MeasurableSet Q := measurable_prodMk_left hG
   obtain ⟨ho, hd⟩ := raw_leftCutGraph_sections h x y f r
   have hb := hsmall a v hv ha Q hQ ho hd i j hij
@@ -126,21 +126,21 @@ theorem ch_raw_leftCut_section_pair_bound (n : ℕ)
 -- uniform in the residual realization.
 private theorem raw_leftCut_pair_bound (n : ℕ)
     (M ε : ℝ) (hM : 0 ≤ M) (hε : 0 < ε) :
-    ∃ δ : ℝ, 0 < δ ∧ ∀ {T : ℝ} (h : 1 < T) (x y : Fin (n+1) → ℝ) (f : Interval T → ℝ)
-      (a : Fin (n+1) → ℝ) (v : ℝ≥0), (1 / 2 : ℝ) ≤ v →
+    ∃ δ : ℝ, 0 < δ ∧ ∀ {T : ℝ} (h : 1 < T) (x y : Fin (n + 1) → ℝ) (f : Interval T → ℝ)
+      (a : Fin (n + 1) → ℝ) (v : ℝ≥0), (1 / 2 : ℝ) ≤ v →
       (∀ i, |a i| ≤ M) →
-      ∀ (μ : Measure (Fin (n+1) → C(LeftInterval, ℝ) × C(RightInterval T, ℝ)))
+      ∀ (μ : Measure (Fin (n + 1) → C(LeftInterval, ℝ) × C(RightInterval T, ℝ)))
         [IsProbabilityMeasure μ],
-      let raw := fun q : (Fin (n+1) → Pieces T h.le) × (Fin (n+1) → ℝ) =>
+      let raw := fun q : (Fin (n + 1) → Pieces T h.le) × (Fin (n + 1) → ℝ) =>
         (fun i => (q.1 i).1, q.2)
       let G := raw '' leftCutGraph h x y f
-      MeasurableSet G → ∀ i j : Fin (n+1), i < j →
+      MeasurableSet G → ∀ i j : Fin (n + 1), i < j →
       cond (μ.prod (Measure.pi fun i => gaussianReal (a i) v)) G
         (Prod.snd ⁻¹' {z | z i - z j ≤ δ ∧ z 0 ≤ M}) ≤ ENNReal.ofReal ε := by
   obtain ⟨δ, hδ, hsection⟩ := ch_raw_leftCut_section_pair_bound n M ε hM hε
   refine ⟨δ, hδ, ?_⟩
   intro T h x y f a v hv ha μ _ raw G hG i j hij
-  let E : Set (Fin (n+1) → ℝ) := {z | z i - z j ≤ δ ∧ z 0 ≤ M}
+  let E : Set (Fin (n + 1) → ℝ) := {z | z i - z j ≤ δ ∧ z 0 ≤ M}
   have hE : MeasurableSet E :=
     (measurableSet_le ((measurable_pi_apply i).sub (measurable_pi_apply j)) measurable_const).inter
       (measurableSet_le (measurable_pi_apply 0) measurable_const)
@@ -155,10 +155,10 @@ private theorem raw_leftCut_pair_bound (n : ℕ)
 -- The split observation is measurable by the measurable chord maps used in
 -- `left_cut_measurable_floor`, with the product indices reversed.
 private theorem leftCut_observation_measurable {n : ℕ} {T : ℝ≥0}
-    (h : (1 : ℝ≥0) < T) (x y : Fin (n+1) → ℝ) :
-    Measurable (fun (p : Fin (n+1) → C(Interval T, ℝ)) =>
-      (fun i : Fin (n+1) => (leftCutPieces h (x i) (y i) (p i.rev)).1,
-       fun i : Fin (n+1) => p i.rev (leftCut (show (1 : ℝ) < T from h).le))) := by
+    (h : (1 : ℝ≥0) < T) (x y : Fin (n + 1) → ℝ) :
+    Measurable (fun (p : Fin (n + 1) → C(Interval T, ℝ)) =>
+      (fun i : Fin (n + 1) => (leftCutPieces h (x i) (y i) (p i.rev)).1,
+       fun i : Fin (n + 1) => p i.rev (leftCut (show (1 : ℝ) < T from h).le))) := by
   have h₁ : (1 : ℝ) < T := h
   refine (Measurable.of_eval fun i => ?_).prodMk
     (Measurable.of_eval fun i => (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i.rev))
@@ -180,16 +180,16 @@ Corwin–Hammond Lemma 5.10, equations (43)–(44). The strip conditioning retai
 the literal wall and the top-height cap uses actual heights. -/
 theorem ch_left_cut_capped_small_gaps (n : ℕ) (M ε : ℝ) (hM : 0 ≤ M) (hε : 0 < ε) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ {T : ℝ≥0} (hT : 2 < (T : ℝ))
-      (x y : Fin (n+1) → ℝ) (_hx : StrictAnti x) (_hy : StrictAnti y)
+      (x y : Fin (n + 1) → ℝ) (_hx : StrictAnti x) (_hy : StrictAnti y)
       (_hxm : ∀ i, |x i| ≤ M) (_hym : ∀ i, |y i| ≤ M)
       (f : Interval T → ℝ) (g : C(Interval T, ℝ)) (_hfg : ∀ t, f t ≤ g t)
       (_hxg : g ⟨0, le_rfl, T.coe_nonneg⟩ < x (Fin.last n))
       (_hyg : g ⟨T, T.coe_nonneg, le_rfl⟩ < y (Fin.last n)),
       let h : (1 : ℝ≥0) < T := (show (1 : ℝ) < 2 by norm_num).trans hT
       let h₀ : (0 : ℝ) < T := zero_lt_one.trans h
-      let μ := Measure.pi fun i : Fin (n+1) => (brownianBridgeLaw h₀ (x i.rev) (y i.rev)
+      let μ := Measure.pi fun i : Fin (n + 1) => (brownianBridgeLaw h₀ (x i.rev) (y i.rev)
         standardWienerPathLaw : Measure C(Interval T, ℝ))
-      let A := {p : Fin (n+1) → C(Interval T, ℝ) |
+      let A := {p : Fin (n + 1) → C(Interval T, ℝ) |
         (∀ t ∈ stripTimes T, StrictMono (fun i => p i t)) ∧ ∀ t ∈ stripTimes T, f t < p 0 t}
       cond μ A {p | p (Fin.last n) (leftCut (show (1 : ℝ) < T from h).le) ≤ M ∧
         ∃ j : Fin n, p j.castSucc.rev (leftCut (show (1 : ℝ) < T from h).le) -
@@ -204,11 +204,11 @@ theorem ch_left_cut_capped_small_gaps (n : ℕ) (M ε : ℝ) (hM : 0 ≤ M) (hε
   -- The accepted split law transfers the literal conditioning to its Borel graph.
   obtain ⟨_, _, _, _, hG, _, hlaw, _⟩ := left_cut_measurable_floor hT x y hx hy f g hfg hxg hyg
   have hparams := leftCut_gaussian_parameters hT M x y hxm hym
-  let F := fun (p : Fin (n+1) → C(Interval T, ℝ)) =>
-    (fun i : Fin (n+1) => (leftCutPieces h (x i) (y i) (p i.rev)).1,
-      fun i : Fin (n+1) => p i.rev (leftCut (show (1 : ℝ) < T from h).le))
+  let F := fun (p : Fin (n + 1) → C(Interval T, ℝ)) =>
+    (fun i : Fin (n + 1) => (leftCutPieces h (x i) (y i) (p i.rev)).1,
+      fun i : Fin (n + 1) => p i.rev (leftCut (show (1 : ℝ) < T from h).le))
   have hF : Measurable F := leftCut_observation_measurable h x y
-  let E : Fin n → Set (Fin (n+1) → ℝ) := fun j =>
+  let E : Fin n → Set (Fin (n + 1) → ℝ) := fun j =>
     {z | z j.castSucc - z j.succ ≤ δ ∧ z 0 ≤ M}
   have hEm (j : Fin n) : MeasurableSet (E j) :=
     (measurableSet_le ((measurable_pi_apply j.castSucc).sub (measurable_pi_apply j.succ))
@@ -220,7 +220,7 @@ theorem ch_left_cut_capped_small_gaps (n : ℕ) (M ε : ℝ) (hM : 0 ≤ M) (hε
     exact hpair (show (1 : ℝ) < T from h) x y f _ _ hparams.2 hparams.1 _ hG
       j.castSucc j.succ (by simp [Fin.lt_def])
   -- Reverse the bottom-up path indices and take the finite gap union.
-  have hsubset : {p : Fin (n+1) → C(Interval T, ℝ) |
+  have hsubset : {p : Fin (n + 1) → C(Interval T, ℝ) |
       p (Fin.last n) (leftCut (show (1 : ℝ) < T from h).le) ≤ M ∧
         ∃ j : Fin n, p j.castSucc.rev (leftCut (show (1 : ℝ) < T from h).le) -
           p j.succ.rev (leftCut (show (1 : ℝ) < T from h).le) ≤ δ} ⊆
@@ -256,13 +256,13 @@ theorem ch_left_cut_uniform_top_tail (n : ℕ) (K : ℝ≥0) (M U b : ℝ)
         (∀ v : ℝ → ℝ, ConcaveOn ℝ (Icc (0 : ℝ) (T : ℝ)) v →
           (∀ t ∈ Icc (0 : ℝ) (T : ℝ), f t ≤ v t) → ∀ t ∈ Icc (0 : ℝ) (T : ℝ), g t ≤ v t) ∧
         LipschitzWith K (fun t : Icc (0 : ℝ) T => g t))
-      (x y : Fin (n+1) → ℝ) (_hx : StrictMono x) (_hy : StrictMono y)
+      (x y : Fin (n + 1) → ℝ) (_hx : StrictMono x) (_hy : StrictMono y)
       (_hxm : ∀ i, |x i| ≤ M) (_hym : ∀ i, |y i| ≤ M)
       (_hfx : f 0 < x 0) (_hfy : f T < y 0),
       let h₀ : (0 : ℝ) < T := by linarith
-      let μ := Measure.pi fun i : Fin (n+1) => (brownianBridgeLaw h₀ (x i) (y i)
+      let μ := Measure.pi fun i : Fin (n + 1) => (brownianBridgeLaw h₀ (x i) (y i)
         standardWienerPathLaw : Measure C(Interval T, ℝ))
-      let A := {p : Fin (n+1) → C(Interval T, ℝ) |
+      let A := {p : Fin (n + 1) → C(Interval T, ℝ) |
         (∀ s ∈ stripTimes T, StrictMono (fun i => p i s)) ∧ ∀ s ∈ stripTimes T, f s < p 0 s}
       cond μ A {p | H < p (Fin.last n) (leftCut (show (1 : ℝ) ≤ T by linarith))} <
         ENNReal.ofReal (b * b) := by
@@ -291,7 +291,7 @@ theorem ch_left_cut_uniform_top_tail (n : ℕ) (K : ℝ≥0) (M U b : ℝ)
   have ht := htail T hT K M R hR f hCM x y hx hy hfx hfy
     ((abs_le.mp (hxm _)).2) ((abs_le.mp (hym _)).2) t (Or.inl rfl)
   -- The larger threshold gives a subevent of the accepted physical tail.
-  have hsub : {p : Fin (n+1) → C(Interval T, ℝ) | H < p (Fin.last n) t} ⊆
+  have hsub : {p : Fin (n + 1) → C(Interval T, ℝ) | H < p (Fin.last n) t} ⊆
       {p | M + (K : ℝ) * T + (((n+1 : ℕ) : ℝ) + R) * Real.sqrt T < p (Fin.last n) t} :=
     fun _ hp => hthreshold.trans_lt hp
   exact (measure_mono hsub).trans_lt (by
@@ -299,35 +299,35 @@ theorem ch_left_cut_uniform_top_tail (n : ℕ) (K : ℝ≥0) (M U b : ℝ)
 
 -- Transport an actual-height tail from the physical law to the same graph law.
 private theorem leftCut_product_tail_bound {n : ℕ} {T : ℝ≥0}
-    (hT : 2 < (T : ℝ)) (x y : Fin (n+1) → ℝ) (hx : StrictAnti x) (hy : StrictAnti y)
+    (hT : 2 < (T : ℝ)) (x y : Fin (n + 1) → ℝ) (hx : StrictAnti x) (hy : StrictAnti y)
     (f : Interval T → ℝ) (g : C(Interval T, ℝ)) (hfg : ∀ t, f t ≤ g t)
     (hxg : g ⟨0, le_rfl, T.coe_nonneg⟩ < x (Fin.last n))
     (hyg : g ⟨T, T.coe_nonneg, le_rfl⟩ < y (Fin.last n))
     (H M' : ℝ) (q : ℝ≥0∞) (hH : H < M' + (x 0 + (y 0 - x 0) / T)) :
     let h : (1 : ℝ≥0) < T := (show (1 : ℝ) < 2 by norm_num).trans hT
     let h₀ : (0 : ℝ) < T := zero_lt_one.trans h
-    let μ := Measure.pi fun i : Fin (n+1) => (brownianBridgeLaw h₀ (x i.rev) (y i.rev)
+    let μ := Measure.pi fun i : Fin (n + 1) => (brownianBridgeLaw h₀ (x i.rev) (y i.rev)
       standardWienerPathLaw : Measure C(Interval T, ℝ))
-    let A := {p : Fin (n+1) → C(Interval T, ℝ) |
+    let A := {p : Fin (n + 1) → C(Interval T, ℝ) |
       (∀ s ∈ stripTimes T, StrictMono (fun i => p i s)) ∧ ∀ s ∈ stripTimes T, f s < p 0 s}
     let μ₁ := (brownianBridgeLaw zero_lt_one 0 0 standardWienerPathLaw : Measure C(LeftInterval, ℝ))
     let μ₂ := (brownianBridgeLaw (s := (1 : ℝ)) (t := (T : ℝ)) h 0 0
       standardWienerPathLaw : Measure C(RightInterval T, ℝ))
-    let ν := (Measure.pi fun _ : Fin (n+1) => μ₁.prod μ₂).prod
+    let ν := (Measure.pi fun _ : Fin (n + 1) => μ₁.prod μ₂).prod
       (Measure.pi fun i => gaussianReal (x i + (y i - x i) / T)
         (Real.toNNReal (((T : ℝ) - 1) / T)))
-    let raw := fun p : (Fin (n+1) → Pieces T (show (1 : ℝ) < T from h).le) ×
-        (Fin (n+1) → ℝ) => (fun i => (p.1 i).1, p.2)
+    let raw := fun p : (Fin (n + 1) → Pieces T (show (1 : ℝ) < T from h).le) ×
+        (Fin (n + 1) → ℝ) => (fun i => (p.1 i).1, p.2)
     let G := raw '' leftCutGraph (show (1 : ℝ) < T from h) x y f
     cond μ A {p | H < p (Fin.last n) (leftCut (show (1 : ℝ) < T from h).le)} ≤ q →
     cond ν G (Prod.snd ⁻¹' {z | M' + (x 0 + (y 0 - x 0) / T) < z 0}) ≤ q := by
   intro h h₀ μ A μ₁ μ₂ ν raw G htail
   obtain ⟨_, _, _, _, _, _, hlaw, _⟩ := left_cut_measurable_floor hT x y hx hy f g hfg hxg hyg
-  let F := fun (p : Fin (n+1) → C(Interval T, ℝ)) =>
-    (fun i : Fin (n+1) => (leftCutPieces h (x i) (y i) (p i.rev)).1,
-      fun i : Fin (n+1) => p i.rev (leftCut (show (1 : ℝ) < T from h).le))
+  let F := fun (p : Fin (n + 1) → C(Interval T, ℝ)) =>
+    (fun i : Fin (n + 1) => (leftCutPieces h (x i) (y i) (p i.rev)).1,
+      fun i : Fin (n + 1) => p i.rev (leftCut (show (1 : ℝ) < T from h).le))
   have hF : Measurable F := leftCut_observation_measurable h x y
-  have hE : MeasurableSet {z : Fin (n+1) → ℝ | M' + (x 0 + (y 0 - x 0) / T) < z 0} :=
+  have hE : MeasurableSet {z : Fin (n + 1) → ℝ | M' + (x 0 + (y 0 - x 0) / T) < z 0} :=
     measurableSet_lt measurable_const (measurable_pi_apply 0)
   rw [← hlaw, Measure.map_apply hF (measurable_snd hE)]
   apply (measure_mono ?_).trans htail
@@ -340,14 +340,14 @@ private theorem leftCut_product_tail_bound {n : ℕ} {T : ℝ≥0}
 
 -- The complement of a height tail fits the actual-height section cap.
 private theorem leftCut_low_section_bound (n : ℕ) (C b : ℝ) (hC : 0 ≤ C) (hb : 0 < b) :
-    ∃ δ : ℝ, 0 < δ ∧ ∀ {T : ℝ} (h : 1 < T) (x y : Fin (n+1) → ℝ)
-      (f : Interval T → ℝ) (a : Fin (n+1) → ℝ) (v : ℝ≥0), (1 / 2 : ℝ) ≤ v →
+    ∃ δ : ℝ, 0 < δ ∧ ∀ {T : ℝ} (h : 1 < T) (x y : Fin (n + 1) → ℝ)
+      (f : Interval T → ℝ) (a : Fin (n + 1) → ℝ) (v : ℝ≥0), (1 / 2 : ℝ) ≤ v →
       (∀ i, |a i| ≤ C) →
-      let raw := fun q : (Fin (n+1) → Pieces T h.le) × (Fin (n+1) → ℝ) =>
+      let raw := fun q : (Fin (n + 1) → Pieces T h.le) × (Fin (n + 1) → ℝ) =>
         (fun i => (q.1 i).1, q.2)
       let G := raw '' leftCutGraph h x y f
-      ∀ (r : Fin (n+1) → C(LeftInterval, ℝ) × C(RightInterval T, ℝ)),
-      MeasurableSet G → ∀ i j : Fin (n+1), i < j → ∀ L : ℝ, L ≤ C →
+      ∀ (r : Fin (n + 1) → C(LeftInterval, ℝ) × C(RightInterval T, ℝ)),
+      MeasurableSet G → ∀ i j : Fin (n + 1), i < j → ∀ L : ℝ, L ≤ C →
       cond (Measure.pi fun i => gaussianReal (a i) v) {z | (r, z) ∈ G}
         ({z | z i - z j ≤ δ} \ {z | L < z 0}) ≤ ENNReal.ofReal b := by
   obtain ⟨δ, hδ, hsection⟩ := ch_raw_leftCut_section_pair_bound n C b hC hb
@@ -417,14 +417,14 @@ theorem ch_strip_left_cut_small_gaps_theta (n : ℕ) (K : ℝ≥0) (M U ε : ℝ
         (∀ v : ℝ → ℝ, ConcaveOn ℝ (Icc (0 : ℝ) (T : ℝ)) v →
           (∀ t ∈ Icc (0 : ℝ) (T : ℝ), f t ≤ v t) → ∀ t ∈ Icc (0 : ℝ) (T : ℝ), g t ≤ v t) ∧
         LipschitzWith K (fun t : Icc (0 : ℝ) T => g t))
-      (x y : Fin (n+1) → ℝ) (_hx : StrictMono x) (_hy : StrictMono y)
+      (x y : Fin (n + 1) → ℝ) (_hx : StrictMono x) (_hy : StrictMono y)
       (_hxm : ∀ i, |x i| ≤ M) (_hym : ∀ i, |y i| ≤ M)
       (_hfx : f 0 < x 0) (_hfy : f T < y 0)
       (t : Icc (0 : ℝ) T), (_ht : t.val = 1) →
       let h₀ : (0 : ℝ) < T := by linarith
-      let μ := Measure.pi fun i : Fin (n+1) => (brownianBridgeLaw h₀ (x i) (y i)
+      let μ := Measure.pi fun i : Fin (n + 1) => (brownianBridgeLaw h₀ (x i) (y i)
         standardWienerPathLaw : Measure C(Interval T, ℝ))
-      let A := {p : Fin (n+1) → C(Interval T, ℝ) |
+      let A := {p : Fin (n + 1) → C(Interval T, ℝ) |
         (∀ s ∈ stripTimes T, StrictMono (fun i => p i s)) ∧ ∀ s ∈ stripTimes T, f s < p 0 s}
       ENNReal.ofReal (1 - ε) < cond μ A {p | ∀ j : Fin n,
         δ < p j.castSucc.rev t - p j.succ.rev t} := by
@@ -452,8 +452,8 @@ theorem ch_strip_left_cut_small_gaps_theta (n : ℕ) (K : ℝ≥0) (M U ε : ℝ
   have hT2 : (2 : ℝ) < T := by linarith
   let h : (1 : ℝ≥0) < T := (show (1 : ℝ) < 2 by norm_num).trans hT2
   have htcut : t = leftCut (show (1 : ℝ) < T from h).le := Subtype.ext ht
-  let xt := fun i : Fin (n+1) => x i.rev
-  let yt := fun i : Fin (n+1) => y i.rev
+  let xt := fun i : Fin (n + 1) => x i.rev
+  let yt := fun i : Fin (n + 1) => y i.rev
   have hxt : StrictAnti xt := by
     apply Fin.strictAnti_iff_succ_lt.mpr
     apply (adjacent_order_iff_reversed_strictMono n xt).mpr
@@ -474,21 +474,21 @@ theorem ch_strip_left_cut_small_gaps_theta (n : ℕ) (K : ℝ≥0) (M U ε : ℝ
   obtain ⟨_, hpos, _, _, hG, _, hlaw, _⟩ :=
     left_cut_measurable_floor hT2 xt yt hxt hyt (fun s => f s) Gwall hfg' hxg hyg
   have hparams := leftCut_gaussian_parameters hT2 M xt yt (fun i => hxm i.rev) (fun i => hym i.rev)
-  let a := fun i : Fin (n+1) => xt i + (yt i - xt i) / T
+  let a := fun i : Fin (n + 1) => xt i + (yt i - xt i) / T
   let v := Real.toNNReal (((T : ℝ) - 1) / T)
   let μ₁ := (brownianBridgeLaw zero_lt_one 0 0 standardWienerPathLaw : Measure C(LeftInterval, ℝ))
   let μ₂ := (brownianBridgeLaw (s := (1 : ℝ)) (t := (T : ℝ)) h 0 0
     standardWienerPathLaw : Measure C(RightInterval T, ℝ))
-  let μr := Measure.pi fun _ : Fin (n+1) => μ₁.prod μ₂
-  let ν := Measure.pi fun i : Fin (n+1) => gaussianReal (a i) v
-  let raw := fun q : (Fin (n+1) → Pieces T (show (1 : ℝ) < T from h).le) × (Fin (n+1) → ℝ) =>
+  let μr := Measure.pi fun _ : Fin (n + 1) => μ₁.prod μ₂
+  let ν := Measure.pi fun i : Fin (n + 1) => gaussianReal (a i) v
+  let raw := fun q : (Fin (n + 1) → Pieces T (show (1 : ℝ) < T from h).le) × (Fin (n + 1) → ℝ) =>
     (fun i => (q.1 i).1, q.2)
   let G := raw '' leftCutGraph (show (1 : ℝ) < T from h) xt yt (fun s => f s)
-  let F := fun (p : Fin (n+1) → C(Interval T, ℝ)) =>
-    (fun i : Fin (n+1) => (leftCutPieces h (xt i) (yt i) (p i.rev)).1,
-      fun i : Fin (n+1) => p i.rev (leftCut (show (1 : ℝ) < T from h).le))
+  let F := fun (p : Fin (n + 1) → C(Interval T, ℝ)) =>
+    (fun i : Fin (n + 1) => (leftCutPieces h (xt i) (yt i) (p i.rev)).1,
+      fun i : Fin (n + 1) => p i.rev (leftCut (show (1 : ℝ) < T from h).le))
   have hF : Measurable F := leftCut_observation_measurable h xt yt
-  let Q : Set (Fin (n+1) → ℝ) := {z | M' + a 0 < z 0}
+  let Q : Set (Fin (n + 1) → ℝ) := {z | M' + a 0 < z 0}
   have hQ : MeasurableSet Q := measurableSet_lt measurable_const (measurable_pi_apply 0)
   have hH : H < M' + a 0 := by
     have ha := (abs_le.mp (hparams.1 0)).1
@@ -501,7 +501,7 @@ theorem ch_strip_left_cut_small_gaps_theta (n : ℕ) (K : ℝ≥0) (M U ε : ℝ
     apply leftCut_product_tail_bound hT2 xt yt hxt hyt (fun s => f s) Gwall hfg' hxg hyg H M'
       (ENNReal.ofReal (b * b)) hH
     simpa [xt, yt, μ, A] using hphysical.le
-  let E : Fin n → Set (Fin (n+1) → ℝ) := fun j => {z | z j.castSucc - z j.succ ≤ δ}
+  let E : Fin n → Set (Fin (n + 1) → ℝ) := fun j => {z | z j.castSucc - z j.succ ≤ δ}
   have hE (j : Fin n) : MeasurableSet (E j) :=
     measurableSet_le ((measurable_pi_apply j.castSucc).sub (measurable_pi_apply j.succ))
       measurable_const
@@ -516,10 +516,10 @@ theorem ch_strip_left_cut_small_gaps_theta (n : ℕ) (K : ℝ≥0) (M U ε : ℝ
   -- A2 is bounded once, while A1 is the finite union over the same Θ.
   have hunion := theta_pair_union_bound μr ν hG hQ n E hE
     (ne_of_gt (ENNReal.ofReal_pos.mpr hb)) ENNReal.ofReal_ne_top hprod hsections
-  let B : Set (Fin (n+1) → C(Interval T, ℝ)) := {p | ∃ j : Fin n,
+  let B : Set (Fin (n + 1) → C(Interval T, ℝ)) := {p | ∃ j : Fin n,
     p j.castSucc.rev t - p j.succ.rev t ≤ δ}
   have hBm : MeasurableSet B := by
-    have : B = ⋃ j : Fin n, {p : Fin (n+1) → C(Interval T, ℝ) |
+    have : B = ⋃ j : Fin n, {p : Fin (n + 1) → C(Interval T, ℝ) |
         p j.castSucc.rev t - p j.succ.rev t ≤ δ} := by ext p; simp [B]
     rw [this]
     exact MeasurableSet.iUnion fun j => measurableSet_le
@@ -544,7 +544,7 @@ theorem ch_strip_left_cut_small_gaps_theta (n : ℕ) (K : ℝ≥0) (M U ε : ℝ
   let : IsProbabilityMeasure (cond μ A) := cond_isProbabilityMeasure (ne_of_gt (by simpa [μ, A, xt,
     yt] using hpos))
   -- Positivity makes the conditioned law a probability, so complement the bad event.
-  have hgood : {p : Fin (n+1) → C(Interval T, ℝ) | ∀ j : Fin n,
+  have hgood : {p : Fin (n + 1) → C(Interval T, ℝ) | ∀ j : Fin n,
       δ < p j.castSucc.rev t - p j.succ.rev t} = Bᶜ := by
     ext p; simp only [mem_ofPred_eq, mem_compl_iff, B, not_exists, not_le]
   apply lt_of_le_of_lt (ENNReal.ofReal_le_ofReal (show 1 - ε ≤ 1 - e by linarith))

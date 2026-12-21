@@ -23,7 +23,7 @@ namespace PathLaws.DL
 /-- The difference of two anchored classes inherits the pairwise grid bound
 from `brownian_public_grid_increment_memLp`. -/
 theorem temporalGrid_anchored_norm_le {Ω : Type*} [MeasurableSpace Ω]
-    {μ : Measure Ω} {p : ENNReal} [Fact (1 ≤ p)]
+    {μ : Measure Ω} {p : ENNReal}
     (A B : Lp ℝ p μ) (f g z : Ω → ℝ)
     (ha : A =ᵐ[μ] fun ω => f ω - z ω)
     (hb : B =ᵐ[μ] fun ω => g ω - z ω)

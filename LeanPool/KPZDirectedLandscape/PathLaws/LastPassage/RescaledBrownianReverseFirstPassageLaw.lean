@@ -179,7 +179,7 @@ theorem brownian_reverse_melon_backwardFirstPassage_law
 almost surely for the actual forward and reflected input melons, by
 `ordered_melon_reverse_firstPassage` (DOV L:k-line-prior). -/
 theorem brownian_melon_reverse_firstPassage_ae
-    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
+    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
     {n k : ℕ} (hk : k ≤ n) (B : Fin (n + 1) → Ω → C(ℝ, ℝ))
     (hB : ∀ i, IsTwoSidedBrownianReal (B i) μ)
     (x : ℝ) (z : ℝ≥0) (hx : 0 ≤ x) (hxz : x < (z : ℝ)) :

@@ -36,7 +36,7 @@ namespace GaussianAnalysis.GaussianSobolev
 /-- Smooth bounded-gradient composition in the cylindrical graph closure;
 Z, pinned ZH-E6 §7.5, the smooth stage of the chain rule before (17). -/
 theorem smooth_chain {H Ω : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
-    [CompleteSpace H] [MeasurableSpace Ω] (P : Measure Ω) (W : H → Ω → ℝ)
+ [MeasurableSpace Ω] (P : Measure Ω) (W : H → Ω → ℝ)
     (hW : IsIsonormalProcess P W) {m : ℕ} (f : Fin m → Ω → ℝ) (D : Fin m → Ω → H)
     (hf : ∀ j, hasMalliavinDerivative P W (f j) (D j))
     (g : (Fin m → ℝ) → ℝ) (hg : ContDiff ℝ ∞ g) (B : ℝ≥0)

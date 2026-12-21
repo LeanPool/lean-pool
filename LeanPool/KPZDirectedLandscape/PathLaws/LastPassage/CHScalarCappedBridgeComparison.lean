@@ -99,7 +99,7 @@ private theorem ceiling_interpolant_iff (T : ℝ) (hT : 0 < T) (m : ℕ)
     simpa only [barrierInterpolant_mesh_value, d] using
       h (walkMeshTime T hT (m + 1) (Nat.succ_pos m) k.val hk)
 
-private theorem map_uniformOn_image {A B : Type*} [Countable A] [Countable B]
+private theorem map_uniformOn_image {A B : Type*} [Countable A]
     [MeasurableSpace A] [MeasurableSpace B] [MeasurableSingletonClass A]
     [MeasurableSingletonClass B] (S : Set A) (hS : S.Finite) (u : A → B)
     (hu : InjOn u S) : (uniformOn S).map u = uniformOn (u '' S) := by
@@ -114,7 +114,7 @@ private theorem map_uniformOn_image {A B : Type*} [Countable A] [Countable B]
 
 /-- The pathwise order of Corwin–Hammond Lemma 5.2 is closed under uniform
 convergence, by continuity of both evaluation maps at each time. -/
-theorem order_closed {J : Type*} [TopologicalSpace J] [CompactSpace J] :
+theorem order_closed {J : Type*} [TopologicalSpace J] :
     IsClosed {z : C(J, ℝ) × C(J, ℝ) | ∀ t, z.1 t ≤ z.2 t} := by
   simp only [ofPred_forall]
   exact isClosed_iInter fun t => isClosed_le ((continuous_eval_const t).comp continuous_fst)

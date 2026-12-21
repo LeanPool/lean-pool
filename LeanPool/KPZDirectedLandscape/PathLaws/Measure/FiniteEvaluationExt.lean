@@ -80,7 +80,7 @@ theorem identDistrib_continuous_of_fin_eval
     {Ω Ω' I S : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
     [TopologicalSpace I] [LocallyCompactSpace I] [SecondCountableTopology I]
     [MetricSpace S] [TopologicalSpace.SeparableSpace S] [MeasurableSpace S] [BorelSpace S]
-    {P : Measure Ω} {Q : Measure Ω'} [IsFiniteMeasure P] [IsFiniteMeasure Q]
+    {P : Measure Ω} {Q : Measure Ω'} [IsFiniteMeasure P]
     {U : Ω → C(I, S)} {V : Ω' → C(I, S)}
     (hU : AEMeasurable U P) (hV : AEMeasurable V Q)
     (hfin : ∀ (n : ℕ) (x : Fin n → I),

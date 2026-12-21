@@ -33,7 +33,7 @@ namespace KPZIdentification.DZ.Coupling
 
 /-- Continuous real functions on a second-countable locally compact space are standard Borel. -/
 theorem standardBorelSpace_continuousMap_real (X : Type*) [TopologicalSpace X]
-    [T2Space X] [LocallyCompactSpace X] [SecondCountableTopology X] :
+ [LocallyCompactSpace X] [SecondCountableTopology X] :
     StandardBorelSpace C(X, ℝ) := by
   have : PolishSpace C(X, ℝ) :=
     KPZDirectedLandscape.FieldProbability.polishSpace_continuousMap_real X

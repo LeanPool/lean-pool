@@ -126,7 +126,7 @@ theorem exists_seq_error_tendsto {Ω : Type*} [MeasurableSpace Ω]
 /-- Uniform limits on a compact window give continuity of the actual
 limiting profiles on one event; Z, `cor:BLPP-Burke`. -/
 theorem ae_continuousOn_of_integral_error {Ω T : Type*} [MeasurableSpace Ω]
-    [TopologicalSpace T] (P : Measure Ω) [IsFiniteMeasure P]
+    [TopologicalSpace T] (P : Measure Ω)
     (K : Set T) (f : ℕ → Ω → T → ℝ) (g : Ω → T → ℝ)
     (e : ℕ → Ω → ℝ≥0∞) (he : ∀ a, AEMeasurable (e a) P)
     (hfinite : ∀ a, (∫⁻ ω, e a ω ∂P) < ∞)

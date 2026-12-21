@@ -128,7 +128,7 @@ private abbrev siteFailure (a b : ℝ) (j : ℤ) : Set SeamPaths :=
 private abbrev cellFailure (a b : ℝ) (l : ℤ) (m : ℝ) : Set SeamPaths :=
   {w | ∃ z ∈ Set.Icc (l : ℝ) ((l : ℝ) + 1),
     m * a < |seamSum a b w z - seamSum a b w (nearEndpoint l)|}
-private abbrev remoteCellFailure (a b : ℝ) (l : ℤ) : Set SeamPaths :=
+private noncomputable abbrev remoteCellFailure (a b : ℝ) (l : ℤ) : Set SeamPaths :=
   siteFailure a b (nearEndpoint l) ∪ cellFailure a b l ((nearEndpoint l : ℝ) ^ 2 / 4)
 
 private theorem remoteCellFailure_bound (μ : Measure C(ℝ, ℝ)) {a b A d : ℝ}
@@ -193,7 +193,7 @@ private theorem nearEndpoint_negCell (j : ℕ) : nearEndpoint (-(j : ℤ) - 1) =
   have hl : -(j : ℤ) - 1 < 0 := by omega
   simp [nearEndpoint, hl]
 
-private abbrev remoteFailure (a b : ℝ) (N : ℕ) : Set SeamPaths :=
+private noncomputable abbrev remoteFailure (a b : ℝ) (N : ℕ) : Set SeamPaths :=
   ⋃ k : ℕ, remoteCellFailure a b ((N + k : ℕ) : ℤ) ∪
     remoteCellFailure a b (-((N + k : ℕ) : ℤ) - 1)
 private theorem remote_crossing_subset {a b : ℝ} (ha : 0 < a) (hb : 0 < b)
@@ -257,6 +257,7 @@ private theorem remoteFailure_bound (μ : Measure C(ℝ, ℝ)) {a b A d : ℝ}
       apply tsum_le_tsum
       intro k
       refine (measure_union_le _ _).trans ((add_le_add (hpair k).1.2 (hpair k).2.2).trans ?_)
+      dsimp only
       rw [← ENNReal.ofReal_add (by positivity) (by positivity), ← ENNReal.ofReal_mul (by
         positivity)]
       apply ENNReal.ofReal_le_ofReal

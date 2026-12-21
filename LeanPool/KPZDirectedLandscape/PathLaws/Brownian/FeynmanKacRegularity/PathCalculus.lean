@@ -70,7 +70,7 @@ preserves its two spatial derivatives, with their literal integral formulas.
 This is the pathwise running-potential calculation in [BI-4.5]. -/
 theorem contDiff_two_time_integral_translate {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
     (φ : E → F) (hφ : ContDiff ℝ 2 φ) (b : ℝ)
     (hb : ∀ y, ‖fderiv ℝ φ y‖ ≤ b)
     (hb' : ∀ y, ‖fderiv ℝ (fderiv ℝ φ) y‖ ≤ b)
@@ -351,7 +351,7 @@ theorem time_integral_real_formula {E Z : Type*}
 varies; [BI-4.5]. -/
 theorem continuous_time_integral {A E Z : Type*} [TopologicalSpace A]
  [NormedAddCommGroup E]
-    [NormedAddCommGroup Z] [NormedSpace ℝ Z] [CompleteSpace Z]
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z]
     (φ : E → Z) (hφ : Continuous φ) (X : A → C(ℝ≥0, E))
     (hX : Continuous (fun p : A × ℝ≥0 => X p.1 p.2)) :
     Continuous (fun p : ℝ≥0 × A => ∫ u : Iic p.1, φ (X p.2 u.1) ∂occupationTimeMeasure p.1) := by

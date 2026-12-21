@@ -28,7 +28,11 @@ noncomputable def continuumLandscapeSlab (t s : ℝ) (hts : t < s)
     apply Continuous.subtype_mk
     apply continuous_pi
     intro j
-    fin_cases j <;> simp <;> fun_prop⟩
+    fin_cases j
+    · exact continuous_fst
+    · exact continuous_snd
+    · exact continuous_const
+    · exact continuous_const⟩
 
 /-- The duration scaling of a unit sheet in DOV `D:directed-landscape`. -/
 noncomputable def continuumLandscapeScaleSheet (d : ℝ) (_hd : 0 < d)

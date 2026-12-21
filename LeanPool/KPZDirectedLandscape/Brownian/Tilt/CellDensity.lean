@@ -202,7 +202,7 @@ private theorem ofReal_exp_sum_cells {ι : Type*} [Fintype ι] (g : ι → ℝ) 
   rw [Real.exp_sum, ENNReal.ofReal_prod_of_nonneg]
   exact fun _ _ => (Real.exp_pos _).le
 
-private theorem eq_of_tilt_lintegrals {X : Type*} [TopologicalSpace X] [T2Space X]
+private theorem eq_of_tilt_lintegrals {X : Type*} [TopologicalSpace X]
     [LocallyCompactSpace X] [SecondCountableTopology X] {μ ν : Measure C(X, ℝ)}
     [IsProbabilityMeasure μ]
     (h : ∀ (k : ℕ) (a : Fin k → X) (g : (Fin k → ℝ) → ℝ≥0∞), Measurable g →

@@ -96,7 +96,7 @@ theorem compensatedBrownianExponential_norm_provider {Ω ι : Type*} [Fintype ι
 /-- Continuous adapted drift paths give an adapted corrected process in the original filtration, as
 required in [BI-4.5]. -/
 theorem driftCorrectedProcess_measurable {Ω E : Type*} {mΩ : MeasurableSpace Ω} [NormedAddCommGroup
-  E] [NormedSpace ℝ E] [CompleteSpace E]
+  E] [NormedSpace ℝ E]
     [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] {ℱ : Filtration ℝ≥0 mΩ} {T : ℝ≥0}
       (B : Iic T → Ω → E) (hB : ∀ u, Measurable[ℱ u.1]
     (B u)) (U : Ω → C(Iic T, E)) (hU : ∀ u, Measurable[ℱ u.1] (fun ω => U ω u)) (u : Iic T) :
@@ -106,7 +106,7 @@ theorem driftCorrectedProcess_measurable {Ω E : Type*} {mΩ : MeasurableSpace �
 /-- The ordinary integrated drift has continuous paths, so subtracting it preserves almost sure
 continuity; [BI-4.5]. -/
 theorem driftCorrectedProcess_continuous {Ω E : Type*} {mΩ : MeasurableSpace Ω} [NormedAddCommGroup
-  E] [NormedSpace ℝ E] [CompleteSpace E] {T : ℝ≥0}
+  E] [NormedSpace ℝ E] {T : ℝ≥0}
     {P : Measure Ω} (B : Iic T → Ω → E) (hB : ∀ᵐ ω ∂P, Continuous (fun u => B u ω)) (U : Ω → C(Iic
       T, E)) : ∀ᵐ ω ∂P, Continuous (fun u =>
     driftCorrectedProcess B U u ω) := by

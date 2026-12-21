@@ -166,7 +166,6 @@ theorem conditioned_component_prefix_law {k ℓ : ℕ} (t : ℝ) (ht : 0 < t)
     rw [DVBridgeSpliceKernel.cond_pi_rectangle μ A hfactor, ← hpre,
       map_cond_preimage (Measure.pi μ) (reindex ∘ flatten) (hr.comp hf) E
         (measurableSet_prefixEvent t δ hk r grid), hmap]
-
   -- Split physical acceptance into prefix and suffix events.
   have hprefix : 0 < ν E := by
     let e' := MeasurableEquiv.piEquivPiSubtypeProd

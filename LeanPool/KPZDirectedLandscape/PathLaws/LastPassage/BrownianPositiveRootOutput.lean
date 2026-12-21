@@ -108,7 +108,7 @@ theorem exists_rate_one_reference :
 path, by `one_jump_future_output_law` and Brownian law uniqueness
 (Biane–Bougerol–O’Connell §5.4). -/
 theorem rate_one_future_output_law
-    {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+    {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     (X : Ω → C(ℝ, ℝ)) (hX : isTwoSidedBrownianWithDrift X P 2 1) :
     IdentDistrib (fun ω => extendedFuturePitman (X ω)) X P P := by
   -- The lifted product reference has the same variance-two drift-one law.

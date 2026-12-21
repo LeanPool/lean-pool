@@ -8,7 +8,9 @@ module
 
 /- Modified by Lean Pool contributors when importing this project. -/
 
+import Mathlib.MeasureTheory.Order.Group.Lattice
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.BrownianAiryOrderedGap
+import Mathlib.MeasureTheory.Order.Group.Lattice
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.BrownianAiryUpperRankTail
 
 /-! # Brownian airy ordered fixed clock gap -/

@@ -85,7 +85,7 @@ theorem brownianAffineRows_independent {Ω : Type*} [MeasurableSpace Ω]
 `IsTwoSidedBrownianReal.identDistrib_provider` and independent product
 factorization (D:directed-landscape and E:last-pass). -/
 theorem brownianAffineRows_joint_law {Ω : Type*} [MeasurableSpace Ω]
-    (μ : Measure Ω) [IsProbabilityMeasure μ] (B : ℤ → Ω → C(ℝ, ℝ))
+    (μ : Measure Ω) (B : ℤ → Ω → C(ℝ, ℝ))
     (hB : ∀ j, IsTwoSidedBrownianReal (B j) μ) (hind : iIndepFun B μ)
     (a c : ℝ) (hc : 0 < c) (ell : ℤ) :
     μ.map (fun ω j => brownianAffinePath a c hc (B (j + ell) ω)) =

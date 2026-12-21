@@ -25,7 +25,7 @@ namespace PathLaws.DL
 same joint law, by `IsTwoSidedBrownianReal.identDistrib_provider` and finite
 product factorization (DOV E:brown-path). -/
 theorem finite_brownian_rows_joint_law {Ω : Type*} [MeasurableSpace Ω]
-    (μ : Measure Ω) [IsProbabilityMeasure μ] {k : ℕ}
+    (μ : Measure Ω) {k : ℕ}
     (B C : Fin (k + 1) → Ω → C(ℝ, ℝ))
     (hB : ∀ i, IsTwoSidedBrownianReal (B i) μ)
     (hC : ∀ i, IsTwoSidedBrownianReal (C i) μ)

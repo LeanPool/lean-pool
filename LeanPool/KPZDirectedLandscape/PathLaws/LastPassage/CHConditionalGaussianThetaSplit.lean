@@ -83,7 +83,7 @@ equation (44), including its page 38 bounds. `htail` is the abstract global
 tail input; the paper supplies it by Lemma 5.9. -/
 theorem ch_theta_compl_bound
     {Ω X : Type*} [MeasurableSpace Ω] [MeasurableSpace X]
-    (μ : Measure Ω) (ν : Measure X) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
+    (μ : Measure Ω) (ν : Measure X) [IsProbabilityMeasure ν]
     {G : Set (Ω × X)} (hG : MeasurableSet G)
     {T : Set X} (hT : MeasurableSet T) {ε : ℝ≥0∞} (hε0 : ε ≠ 0) (hεtop : ε ≠ ∞)
     (htail : cond (μ.prod ν) G (Prod.snd ⁻¹' T) ≤ ε * ε) :
