@@ -26,9 +26,13 @@ angular readout are all defined from the same local chi field.
 namespace LightDeflection
 noncomputable section
 
+/-- Prescribed local clock scale as a function of the dimensionless dent. -/
 def chiClockScale (d : ℝ) : ℝ := 1 - d
+/-- Square of the prescribed clock scale. -/
 def chiTimeSq (d : ℝ) : ℝ := chiClockScale d ^ 2
+/-- Reciprocal square of the prescribed clock scale. -/
 def chiDistanceSq (d : ℝ) : ℝ := 1 / chiClockScale d ^ 2
+/-- Squared optical index in the specified observer calibration. -/
 def chiIndexSq (d : ℝ) : ℝ := chiDistanceSq d / chiTimeSq d
 
 theorem chiClockScale_zero : chiClockScale 0 = 1 := by simp [chiClockScale]
@@ -66,7 +70,9 @@ theorem chiIndexSq_response : HasDerivAt chiIndexSq 4 0 := by
   rw [heq]
   exact hratio
 
+/-- Prescribed squared signal speed used by the calibration model. -/
 def chiSignalSpeedSq (d : ℝ) : ℝ := chiClockScale d ^ 4
+/-- Continuous radar ruler squared, computed from clock time and signal speed. -/
 def radarRulerSq (d : ℝ) : ℝ := chiTimeSq d / chiSignalSpeedSq d
 
 theorem chiSignalSpeedSq_base : chiSignalSpeedSq 0 = 1 := by
@@ -95,9 +101,11 @@ theorem radarRuler_response : HasDerivAt radarRulerSq 2 0 := by
   convert h using 1
   · norm_num [chiSignalSpeedSq_base, chiTimeSq_base]
 
+/-- The existing local tensor metric specialized to squared cone speed `x ^ 2`. -/
 def chiObserverMetric (x : ℝ) : LeanMetric.LocalTensor.Tensor :=
   LeanMetric.LocalTensor.metric x (x ^ 2)
 
+/-- The quadratic form of the existing local tensor model. -/
 def metricForm (g : LeanMetric.LocalTensor.Tensor) (t u v w : ℝ) : ℝ :=
   LeanMetric.LocalTensor.form g t u v w
 
@@ -126,13 +134,16 @@ theorem chiNullSpeed {x : ℝ} (hx : 0 < x) :
   apply (chiObserverMetric_null_iff hx 1 x 0 0).2
   ring
 
+/-- Local derivative of the specified observer index at the unperturbed point. -/
 def inferredBendingCoefficient : ℝ := deriv chiIndexSq 0
 
 theorem inferredBendingCoefficient_eq_four : inferredBendingCoefficient = 4 := by
   simpa [inferredBendingCoefficient] using chiIndexSq_response.deriv
 
+/-- Candidate signed scalar deflection value; no ray angle is identified here. -/
 def signedWeakDeflection (mass impact : ℝ) : ℝ :=
   -inferredBendingCoefficient * mass / impact
+/-- Positive oriented magnitude assigned by the scalar calibration model. -/
 def inwardWeakDeflectionMagnitude (mass impact : ℝ) : ℝ :=
   inferredBendingCoefficient * mass / impact
 
@@ -151,6 +162,7 @@ theorem inwardWeakDeflection_positive {mass impact : ℝ}
   positivity
 
 /-! Red-team no-go: the unchanged outer cone has response 2*eta. -/
+/-- Affine first order index model with response parameter `2 * eta`. -/
 def unchangedActionIndex (eta d : ℝ) : ℝ := 1 + 2 * eta * d
 
 theorem unchangedActionIndex_response (eta : ℝ) :
