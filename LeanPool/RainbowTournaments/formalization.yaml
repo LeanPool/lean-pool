@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Rainbow-connected tournaments without Hamilton transversals
+  description: Disproves the conjecture in Section 5 of Chakraborti, Kim, Lee, and Seo. For each n ≥ 7
+    there is a color-indexed family of n tournaments on the same n vertices, with repetitions allowed,
+    which has rainbow directed paths between every distinct ordered pair but admits no transversal Hamilton
+    cycle. The proof removes loops from rainbow walks and analyzes the two possible color matchings across
+    the cuts of an explicit family of tournament orientations.
+  authors:
+  - Linh V. H. Le
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C20
+  - 05C38
+  - 05C70
+sources:
+- title: Strongly rainbow-connected tournament systems without a transversal Hamilton cycle
+  relationship: formalizes
+  id: https://github.com/linh-math-proofs/chakraborti-kim-lee-seo-strongly-rainbow-connected/blob/448013ba31fce57abc47eee8cce50e60c49015f5/NOTE.pdf
+- title: Hamilton transversals in tournaments
+  relationship: background
+  id: https://arxiv.org/abs/2307.00912v2
+  location: Section 5, the strongly rainbow-connected conjecture
+related_formalizations:
+- name: linh-math-proofs/chakraborti-kim-lee-seo-strongly-rainbow-connected
+  id: https://github.com/linh-math-proofs/chakraborti-kim-lee-seo-strongly-rainbow-connected/tree/448013ba31fce57abc47eee8cce50e60c49015f5
+  relationship: adapts
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: RainbowTournaments.counterexample
+  - declaration: RainbowTournaments.not_conjecture
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude
+    - Gemini
+review:
+  status: 'Lean Pool: verified'
+  notes: Upstream comparator endpoint registered at https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000320&version=1.
