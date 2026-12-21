@@ -126,10 +126,10 @@ theorem prefix_block_rows_injective (n : ℕ) (ℓ extra : ℤ)
 See `runs/DL-PUBLIC-SLICE-447/spec.md`, `brownian_slice_block_laws`,
 and `suffix_block_rows_injective`. -/
 theorem brownian_suffix_block_laws {Ω : Type*} [MeasurableSpace Ω]
-    (μ : Measure Ω) [IsProbabilityMeasure μ] (B : ℤ → Ω → C(ℝ, ℝ))
+    (μ : Measure Ω) (B : ℤ → Ω → C(ℝ, ℝ))
     (hB : ∀ i, IsTwoSidedBrownianReal (B i) μ) (hind : iIndepFun B μ)
     (k : ℕ+) (j extra : ℤ) (hout : ∀ i : Fin k.val, extra ≠ j + (i.val : ℤ)) (c : ℝ)
-    (P : Measure (StationaryOCY.LastPassageModel k.val)) [IsProbabilityMeasure P]
+    (P : Measure (StationaryOCY.LastPassageModel k.val))
     (hP : ∀ i, IsTwoSidedBrownianReal (fun M => M.val i) P)
     (hPi : iIndepFun (fun i => fun M : StationaryOCY.LastPassageModel k.val => M.val i) P) :
     let ι := Fin.cons extra (fun i : Fin k.val => j + (i.val : ℤ))
@@ -145,10 +145,10 @@ theorem brownian_suffix_block_laws {Ω : Type*} [MeasurableSpace Ω]
 See `runs/DL-PUBLIC-SLICE-447/spec.md`, `brownian_slice_block_laws`,
 and `prefix_block_rows_injective`. -/
 theorem brownian_prefix_block_laws {Ω : Type*} [MeasurableSpace Ω]
-    (μ : Measure Ω) [IsProbabilityMeasure μ] (B : ℤ → Ω → C(ℝ, ℝ))
+    (μ : Measure Ω) (B : ℤ → Ω → C(ℝ, ℝ))
     (hB : ∀ i, IsTwoSidedBrownianReal (B i) μ) (hind : iIndepFun B μ)
     (k : ℕ+) (j extra : ℤ) (hout : ∀ i : Fin k.val, extra ≠ j - (i.val : ℤ)) (c : ℝ)
-    (P : Measure (StationaryOCY.LastPassageModel k.val)) [IsProbabilityMeasure P]
+    (P : Measure (StationaryOCY.LastPassageModel k.val))
     (hP : ∀ i, IsTwoSidedBrownianReal (fun M => M.val i) P)
     (hPi : iIndepFun (fun i => fun M : StationaryOCY.LastPassageModel k.val => M.val i) P) :
     let ι := Fin.cons extra (fun i : Fin k.val => j - (i.val : ℤ))

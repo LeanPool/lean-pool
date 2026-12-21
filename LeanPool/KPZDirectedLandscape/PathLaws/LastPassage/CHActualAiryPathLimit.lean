@@ -153,9 +153,9 @@ theorem rescaledMelon_physical_compact_modulus (n : ℕ) (T ρ ε : ℝ)
     (fun X => chGuardedSupport_shifted_windows hT hk hU.le hV.le M X)
     (ENNReal.ofReal (2 * (ε / 3))) hbad
   have he : ENNReal.ofReal (ε / 3) + ENNReal.ofReal (2 * (ε / 3)) = ENNReal.ofReal ε := by
-    rw [← ENNReal.ofReal_add (by positivity : 0 ≤ ε / 3)]
-    congr 1; ring_nf
-    all_goals positivity
+    rw [← ENNReal.ofReal_add (by positivity : 0 ≤ ε / 3) (by positivity : 0 ≤ 2 * (ε / 3))]
+    congr 1
+    ring
   exact h.trans_eq he
 
 
@@ -179,8 +179,8 @@ private theorem padded_increment_open (i : ℕ) (T ρ d : ℝ) :
 private theorem padded_modulus_positive
     (Q : ℕ → ProbabilityMeasure (ℕ → C(ℝ, ℝ)))
     (hQ : ∀ n, (Q n : Measure (ℕ → C(ℝ, ℝ))) =
-      (rescaledBrownianMelonLaw (⟨n+1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.map
-        (fun f i => if h : i < n+1 then f ⟨i,h⟩ else 0))
+      (rescaledBrownianMelonLaw (⟨n + 1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.map
+        (fun f i => if h : i < n + 1 then f ⟨i, h⟩ else 0))
     (i : ℕ) (T ρ ε : ℝ) (hT : 0 < T) (hρ : 0 < ρ) (hε : 0 < ε) :
     ∃ d : ℝ, 0 < d ∧ ∀ᶠ n : ℕ in atTop,
       (Q n : Measure (ℕ → C(ℝ, ℝ)))
@@ -215,8 +215,8 @@ modulus `rescaledMelon_physical_compact_modulus` and the conditional criterion
 theorem rescaledMelon_actual_padded_path_tightness
     (Q : ℕ → ProbabilityMeasure (ℕ → C(ℝ, ℝ)))
     (hQ : ∀ n, (Q n : Measure (ℕ → C(ℝ, ℝ))) =
-      (rescaledBrownianMelonLaw (⟨n+1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.map
-        (fun f i => if h : i < n+1 then f ⟨i,h⟩ else 0)) :
+      (rescaledBrownianMelonLaw (⟨n + 1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.map
+        (fun f i => if h : i < n + 1 then f ⟨i, h⟩ else 0)) :
     IsTightMeasureSet (range fun n => (Q n : Measure (ℕ → C(ℝ, ℝ)))) := by
   apply rescaledMelon_padded_path_tightness Q hQ
   intro i m ρ ε hρ hε
@@ -228,11 +228,9 @@ theorem rescaledMelon_actual_padded_path_tightness
     filter_upwards [ht] with n hn
     apply (measure_mono ?_).trans hn
     rintro f ⟨s, t, hst, hbad⟩
-    have hs : s.1 ∈ Icc (-(1 : ℝ)) 1 := by have hh := s.2; simp only [Nat.cast_zero, neg_zero,
-      mem_Icc] at hh; constructor <;> linarith
-    have ht : t.1 ∈ Icc (-(1 : ℝ)) 1 := by have hh := t.2; simp only [Nat.cast_zero, neg_zero,
-      mem_Icc] at hh; constructor <;> linarith
-    exact ⟨⟨s.1, hs⟩, ⟨t.1, ht⟩, hst, hbad⟩
+    have h01 : Icc (-((0 : ℕ) : ℝ)) ((0 : ℕ) : ℝ) ⊆ Icc (-1) 1 :=
+      Icc_subset_Icc (by norm_num) (by norm_num)
+    exact ⟨⟨s.1, h01 s.2⟩, ⟨t.1, h01 t.2⟩, hst, hbad⟩
   · exact padded_modulus_positive Q hQ i m ρ ε (by exact_mod_cast Nat.pos_of_ne_zero hm) hρ hε
 
 /-- The actual padded laws converge with their rectangular projections, by
@@ -241,8 +239,8 @@ theorem rescaledMelon_actual_padded_path_tightness
 theorem rescaledMelon_actual_padded_path_limit
     (Q : ℕ → ProbabilityMeasure (ℕ → C(ℝ, ℝ)))
     (hQ : ∀ n, (Q n : Measure (ℕ → C(ℝ, ℝ))) =
-      (rescaledBrownianMelonLaw (⟨n+1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.map
-        (fun f i => if h : i < n+1 then f ⟨i,h⟩ else 0)) :
+      (rescaledBrownianMelonLaw (⟨n + 1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.map
+        (fun f i => if h : i < n + 1 then f ⟨i, h⟩ else 0)) :
     ∃ P : ProbabilityMeasure (ℕ → C(ℝ, ℝ)),
       Tendsto Q atTop (𝓝 P) ∧
       ∀ (k r N : ℕ) (y : Fin k → ℝ) (_hy : StrictMono y)
@@ -269,8 +267,8 @@ private theorem padded_gap_open (k m : ℕ) (δ : ℝ) :
 private theorem padded_compact_gap
     (Q : ℕ → ProbabilityMeasure (ℕ → C(ℝ, ℝ)))
     (hQ : ∀ n, (Q n : Measure (ℕ → C(ℝ, ℝ))) =
-      (rescaledBrownianMelonLaw (⟨n+1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.map
-        (fun f i => if h : i < n+1 then f ⟨i,h⟩ else 0))
+      (rescaledBrownianMelonLaw (⟨n + 1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.map
+        (fun f i => if h : i < n + 1 then f ⟨i, h⟩ else 0))
     (k m : ℕ) (ε : ℝ) (hε : 0 < ε) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ᶠ n : ℕ in atTop,
       (Q n : Measure (ℕ → C(ℝ, ℝ)))
@@ -358,8 +356,8 @@ compact gap estimate of Corwin–Hammond Proposition 3.5 (6). -/
 theorem rescaledMelon_actual_ordered_padded_path_limit
     (Q : ℕ → ProbabilityMeasure (ℕ → C(ℝ, ℝ)))
     (hQ : ∀ n, (Q n : Measure (ℕ → C(ℝ, ℝ))) =
-      (rescaledBrownianMelonLaw (⟨n+1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.map
-        (fun f i => if h : i < n+1 then f ⟨i,h⟩ else 0)) :
+      (rescaledBrownianMelonLaw (⟨n + 1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.map
+        (fun f i => if h : i < n + 1 then f ⟨i, h⟩ else 0)) :
     ∃ P : ProbabilityMeasure (ℕ → C(ℝ, ℝ)),
       Tendsto Q atTop (𝓝 P) ∧
       (∀ᵐ f ∂(P : Measure (ℕ → C(ℝ, ℝ))), ∀ t : ℝ,

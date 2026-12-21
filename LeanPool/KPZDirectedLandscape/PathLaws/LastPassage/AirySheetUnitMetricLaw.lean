@@ -8,6 +8,7 @@ module
 
 /- Modified by Lean Pool contributors when importing this project. -/
 
+public import Mathlib.MeasureTheory.Measure.FiniteMeasureProd
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.AirySheetCompactLimitAttainment
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.AirySheetMeasurableComposition
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.AirySheetCornerGapTransfer

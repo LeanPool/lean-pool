@@ -184,7 +184,7 @@ theorem brownianGridPhysicalInclusion_isometry (K : Set (Fin 4 → ℝ)) (b t s 
 
 /-- Restriction along a continuous inclusion pushes a point tail forward,
 using `Measure.map_apply` and continuous precomposition (DOV §11). -/
-theorem continuousMap_precomp_point_tail {X Y : Type*} [MetricSpace X] [CompactSpace X]
+theorem continuousMap_precomp_point_tail {X Y : Type*} [MetricSpace X]
     [MetricSpace Y] (ι : C(X, Y)) (μ : Measure C(Y, ℝ)) (x : X) (R : ℝ) :
     (μ.map (fun f : C(Y, ℝ) => f.comp ι)) {f | R < |f x|} =
       μ {f | R < |f (ι x)|} := by
@@ -195,7 +195,7 @@ theorem continuousMap_precomp_point_tail {X Y : Type*} [MetricSpace X] [CompactS
 
 /-- Restriction along a continuous inclusion pushes increment moments forward,
 using `lintegral_map` and continuous precomposition (DOV §11). -/
-theorem continuousMap_precomp_increment_moment {X Y : Type*} [MetricSpace X] [CompactSpace X]
+theorem continuousMap_precomp_increment_moment {X Y : Type*} [MetricSpace X]
     [MetricSpace Y] (ι : C(X, Y)) (μ : Measure C(Y, ℝ)) (x y : X) (p : ℝ)
     (hp : 0 ≤ p) :
     ∫⁻ f, ENNReal.ofReal (dist (f x) (f y) ^ p) ∂(μ.map (fun f : C(Y, ℝ) => f.comp ι)) =
@@ -232,7 +232,7 @@ noncomputable def brownianTemporalGridRestrictedMap (ω : Ω) : C(K, ℝ) :=
 
 /-- Restricting the actual grid field is a.e. measurable by
 `aemeasurable_brownianTemporalGridContinuousMap` and continuous precomposition. -/
-theorem aemeasurable_brownianTemporalGridRestrictedMap [MeasurableSpace Ω] [CompactSpace K]
+theorem aemeasurable_brownianTemporalGridRestrictedMap [MeasurableSpace Ω]
     (μ : Measure Ω) (hB : ∀ i, IsTwoSidedBrownianReal (B i) μ) :
     AEMeasurable (brownianTemporalGridRestrictedMap B K b n t s ℓ k N M hb hn hscale hgap hupper hℓ
       hk hx hy ht hs) μ := by
@@ -244,7 +244,7 @@ theorem aemeasurable_brownianTemporalGridRestrictedMap [MeasurableSpace Ω] [Com
 
 /-- The completed restricted-field law is the pushforward of the completed
 field law by continuous precomposition, using `Measure.map_map` (DOV §11). -/
-theorem brownianTemporalGridRestrictedMap_law [MeasurableSpace Ω] [CompactSpace K]
+theorem brownianTemporalGridRestrictedMap_law [MeasurableSpace Ω]
     (μ : Measure Ω) (hB : ∀ i, IsTwoSidedBrownianReal (B i) μ) :
     μ.completion.map (fun ω : NullMeasurableSpace Ω μ =>
       brownianTemporalGridRestrictedMap B K b n t s ℓ k N M hb hn hscale hgap hupper hℓ hk hx hy ht
@@ -323,12 +323,19 @@ theorem brownianTemporalGridRestrictedMap_point_tail [MeasurableSpace Ω] [Compa
 All vertices retain the scale, gap, time and row-label certificates used by
 `brownian_temporal_grid_field_law_mixed_moment`. -/
 structure BrownianPhysicalMesh (K : Set (Fin 4 → ℝ)) (b : ℝ) where
+  /-- The reciprocal physical spacing between successive time vertices. -/
   n : ℝ
+  /-- The first start-time vertex. -/
   t : ℝ
+  /-- The first end-time vertex. -/
   s : ℝ
+  /-- The Brownian row label at the first start-time vertex. -/
   ℓ : ℤ
+  /-- The Brownian row label at the first end-time vertex. -/
   k : ℤ
+  /-- One less than the number of start-time interpolation cells. -/
   N : ℕ
+  /-- One less than the number of end-time interpolation cells. -/
   M : ℕ
   hn : 1 ≤ n
   hscale : 2*n^(-(1:ℝ)/3)*(2*b+1) ≤ 1/(2*b)

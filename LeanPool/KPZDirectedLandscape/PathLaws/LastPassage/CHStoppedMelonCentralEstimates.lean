@@ -558,7 +558,8 @@ theorem rescaledMelon_stopped_central_estimates (n : ℕ) (T ε : ℝ)
     have hsub := (ch_stoppedBoundaryGood_geometry hT _ _ _ hX).2.2
     exact ⟨⟨i, ⟨u, hsub u.2⟩, hu⟩, hX⟩
   exact ⟨⟨hlow ▸ hLtest.preimage hsample, ch_add_bad_exterior_budget P low E ε hlowGood hbad⟩,
-    ⟨hcentral ▸ hGtest.preimage hsample, ch_add_bad_exterior_budget P central E ε hcentralGood hbad⟩,
+    ⟨hcentral ▸ hGtest.preimage hsample,
+      ch_add_bad_exterior_budget P central E ε hcentralGood hbad⟩,
     hcore, ch_add_bad_exterior_budget P core E ε
       ((measureReal_mono hcoreSub).trans_lt hcentralGood) hbad⟩
 

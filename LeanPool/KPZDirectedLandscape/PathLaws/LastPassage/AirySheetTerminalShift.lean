@@ -160,7 +160,7 @@ theorem continuous_terminalShiftFiniteField (A q c : ℝ) :
 comparison from DOV L:airy-facts, by `brownianAffineRows_joint_law` and
 `preliminaryAirySheet_terminal_dilation`. -/
 theorem preliminaryAirySheet_terminal_dilation_law {Ω : Type*} [MeasurableSpace Ω]
-    (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]
+    (μ : MeasureTheory.Measure Ω)
     (B : ℤ → Ω → C(ℝ, ℝ)) (hB : ∀ j, IsTwoSidedBrownianReal (B j) μ)
     (hind : ProbabilityTheory.iIndepFun B μ) (n : ℕ) (c : ℝ)
     (hA : 0 < 1 + 2 * ((⟨n + 1, Nat.succ_pos n⟩ : ℕ+) : ℝ) ^

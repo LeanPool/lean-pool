@@ -52,7 +52,7 @@ private theorem map_neg_brownianLaw (σ : ℝ) :
 
 /-- The domination hypothesis passes to `-m` on `[0, 1]`, with the reflected drift law. -/
 private theorem neg_window_dom {β : Type} [MeasurableSpace β] {μ : Measure β} {m : β → C(ℝ, ℝ)}
-    {ρ : Measure ℝ} [IsProbabilityMeasure ρ] {K : ℝ}
+    {ρ : Measure ℝ} {K : ℝ}
     (hdom : ∀ S : Set C(Icc (-1 : ℝ) 1, ℝ), MeasurableSet S →
       μ ((fun k => (m k).restrict (Icc (-1 : ℝ) 1)) ⁻¹' S) ≤
         ENNReal.ofReal K * branchMix ρ (ContinuousMap.restrict (Icc (-1 : ℝ) 1) ⁻¹' S))

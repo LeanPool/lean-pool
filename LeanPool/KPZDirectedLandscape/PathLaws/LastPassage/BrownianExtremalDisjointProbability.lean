@@ -44,7 +44,7 @@ theorem finite_brownian_rows_joint_law {Ω : Type*} [MeasurableSpace Ω]
 finite Brownian product law, by `IsTwoSidedBrownianReal.reversed_increments`
 and `finite_brownian_rows_joint_law` (DOV E:brown-path). -/
 theorem finite_brownian_reversed_rows_law {Ω : Type*} [MeasurableSpace Ω]
-    (μ : Measure Ω) [IsProbabilityMeasure μ] {k : ℕ}
+    (μ : Measure Ω) {k : ℕ}
     (B : Fin (k + 1) → Ω → C(ℝ, ℝ))
     (hB : ∀ i, IsTwoSidedBrownianReal (B i) μ) (hind : iIndepFun B μ) (z : ℝ) :
     μ.map (fun ω i => reversedIncrementPath z (B i.rev ω)) =
@@ -61,7 +61,7 @@ theorem finite_brownian_reversed_rows_law {Ω : Type*} [MeasurableSpace Ω]
 product law, by `brownianAffinePath_isTwoSidedBrownianReal` and
 `finite_brownian_rows_joint_law` (DOV E:Lnbd). -/
 theorem finite_brownian_affine_rows_law {Ω : Type*} [MeasurableSpace Ω]
-    (μ : Measure Ω) [IsProbabilityMeasure μ] {k : ℕ}
+    (μ : Measure Ω) {k : ℕ}
     (B : Fin (k + 1) → Ω → C(ℝ, ℝ))
     (hB : ∀ i, IsTwoSidedBrownianReal (B i) μ) (hind : iIndepFun B μ)
     (a c : ℝ) (hc : 0 < c) :

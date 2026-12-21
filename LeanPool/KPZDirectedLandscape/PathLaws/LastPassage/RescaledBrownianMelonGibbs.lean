@@ -117,7 +117,7 @@ noncomputable def rescaledMelonSelectedEquiv {ι : Type*}
 
 /-- Transport selected exterior paths and complementary full paths together,
 using the observation product in `brownianMelon_block_gibbs`. -/
-noncomputable def rescaledMelonObservationEquiv {ι κ : Type*} [Fintype ι] [Fintype κ]
+noncomputable def rescaledMelonObservationEquiv {ι κ : Type*}
     (S T U V : Type*) [TopologicalSpace S] [TopologicalSpace T] [TopologicalSpace U]
       [TopologicalSpace V]
     [SecondCountableTopology S] [SecondCountableTopology T] [SecondCountableTopology U]

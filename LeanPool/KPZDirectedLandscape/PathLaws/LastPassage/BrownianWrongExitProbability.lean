@@ -44,7 +44,7 @@ private theorem probability_of_moments {Ω : Type*} [MeasurableSpace Ω]
 
 /-- The below-characteristic probability estimate from Brownian tail route, step 3. -/
 theorem brownian_wrong_exit_probability_below {Ω : Type*} [MeasurableSpace Ω]
-    (μ : Measure Ω) [IsProbabilityMeasure μ] {E : Set Ω} (hE : MeasurableSet E)
+    (μ : Measure Ω) {E : Set Ω} (hE : MeasurableSet E)
     (A B : Ω → ℝ) {T α δ : ℝ}
     (hT : 0 < T) (hα : 0 < α) (hδ : 0 < δ) (hδα : δ ≤ α / 2)
     (hAB : A =ᵐ[μ.restrict E] B)
@@ -70,7 +70,7 @@ theorem brownian_wrong_exit_probability_below {Ω : Type*} [MeasurableSpace Ω]
 
 /-- The above-characteristic probability estimate from Brownian tail route, step 3. -/
 theorem brownian_wrong_exit_probability_above {Ω : Type*} [MeasurableSpace Ω]
-    (μ : Measure Ω) [IsProbabilityMeasure μ] {E : Set Ω} (hE : MeasurableSet E)
+    (μ : Measure Ω) {E : Set Ω} (hE : MeasurableSet E)
     (A B : Ω → ℝ) {T α δ : ℝ}
     (hT : 0 < T) (hα : 0 < α) (hδ : 0 < δ) (hδα : δ ≤ α / 2)
     (hAB : A =ᵐ[μ.restrict E] B)

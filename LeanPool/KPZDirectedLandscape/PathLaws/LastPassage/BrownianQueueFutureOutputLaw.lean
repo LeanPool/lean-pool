@@ -417,7 +417,7 @@ theorem one_jump_future_output_finite_law (P : Measure Model) [IsProbabilityMeas
 
 private theorem joint_half_path_of_finite
     {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
-    {P : Measure Ω} {P' : Measure Ω'} [IsFiniteMeasure P] [IsFiniteMeasure P']
+    {P : Measure Ω} {P' : Measure Ω'} [IsFiniteMeasure P]
     {U : Ω → C(ℝ≥0, ℝ)} {W : Ω' → C(ℝ≥0, ℝ)} {Q : Ω → ℝ} {Q' : Ω' → ℝ}
     (hU : AEMeasurable U P) (hW : AEMeasurable W P')
     (hQ : AEMeasurable Q P) (hQ' : AEMeasurable Q' P')

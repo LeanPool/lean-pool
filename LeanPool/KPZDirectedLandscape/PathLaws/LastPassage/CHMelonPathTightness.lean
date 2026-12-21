@@ -23,8 +23,8 @@ namespace PathLaws.DL
 private theorem padded_point_limit
     (Q : ℕ → ProbabilityMeasure (ℕ → C(ℝ, ℝ)))
     (hQ : ∀ n, (Q n : Measure (ℕ → C(ℝ, ℝ))) =
-      (rescaledBrownianMelonLaw (⟨n+1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.map
-        (fun f i => if h : i < n+1 then f ⟨i,h⟩ else 0))
+      (rescaledBrownianMelonLaw (⟨n + 1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.map
+        (fun f i => if h : i < n + 1 then f ⟨i, h⟩ else 0))
     (i : ℕ) (t : ℝ) :
     ∃ P : ProbabilityMeasure ℝ,
       Tendsto (fun n => (Q n).map (fun f => f i t)) atTop (𝓝 P) := by
@@ -172,8 +172,8 @@ padded readout `orderedRectangleLaw_eq_padded_map`. -/
 theorem rescaledMelon_padded_path_tightness
     (Q : ℕ → ProbabilityMeasure (ℕ → C(ℝ, ℝ)))
     (hQ : ∀ n, (Q n : Measure (ℕ → C(ℝ, ℝ))) =
-      (rescaledBrownianMelonLaw (⟨n+1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.map
-        (fun f i => if h : i < n+1 then f ⟨i,h⟩ else 0))
+      (rescaledBrownianMelonLaw (⟨n + 1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.map
+        (fun f i => if h : i < n + 1 then f ⟨i, h⟩ else 0))
     (hmod : ∀ (i m : ℕ) (ρ ε : ℝ), 0 < ρ → 0 < ε →
       ∃ d : ℝ, 0 < d ∧ ∀ᶠ n : ℕ in atTop,
         (Q n : Measure (ℕ → C(ℝ, ℝ)))

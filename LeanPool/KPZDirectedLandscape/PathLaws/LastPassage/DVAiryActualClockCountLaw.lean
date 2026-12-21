@@ -9,6 +9,8 @@ module
 /- Modified by Lean Pool contributors when importing this project. -/
 
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.DVAiryActualClockLaw
+public import Mathlib.Data.Pi.Interval
+import Mathlib.Order.Interval.Set.Nat
 public import Mathlib.MeasureTheory.MeasurableSpace.NCard
 
 /-! # DV airy actual clock count law -/
@@ -280,8 +282,8 @@ theorem detrended_clock_subseq_tendsto_atBot (s : ℝ)
     have hμ : (P : Measure (ℕ → ℝ)) (⋃ n, A n) = 1 := by
       apply le_antisymm (by simpa using measure_mono (μ := (P : Measure _)) (subset_univ (⋃ n,
         A n)))
-      exact (ENNReal.toReal_le_toReal (by simp) (measure_ne_top _ _)).mp (by rw
-        [ENNReal.toReal_one]; exact hfull)
+      exact (ENNReal.toReal_le_toReal (by simp) (measure_ne_top _ _)).mp (by
+        simpa only [ENNReal.toReal_one, measureReal_def] using hfull)
     have hm : MeasurableSet (⋃ n, A n) :=
       MeasurableSet.iUnion fun n => measurableSet_le (measurable_pi_apply n) measurable_const
     have hae : ∀ᵐ v ∂(P : Measure (ℕ → ℝ)), v ∈ ⋃ n, A n :=

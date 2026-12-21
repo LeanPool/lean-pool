@@ -8,6 +8,7 @@ module
 
 /- Modified by Lean Pool contributors when importing this project. -/
 
+import Mathlib.MeasureTheory.Order.Group.Lattice
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.ContinuumDyadicLandscapeLawInterface
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.AirySheetMeasurableComposition
 
@@ -244,7 +245,7 @@ private theorem abs_increment_tail_le (P : ProbabilityMeasure DyadicLandscape)
   let B : Set DyadicLandscape := {f | u / 2 < E f}
   have hcover : {f | u < |X f|} ≤ᵐ[P.toMeasure] A ∪ B := by
     filter_upwards [hbounds] with f hf hbad
-    by_contra! hgood
+    by_contra hgood
     change ¬ (u / 2 < |H f| ∨ u / 2 < E f) at hgood
     have hh := not_or.mp hgood
     exact (not_lt_of_ge (abs_increment_le_of_half_bounds hf.1 hf.2
@@ -404,7 +405,11 @@ theorem dyadicLandscape_zero_endpoint_time_tail
     have hs : s₁ = s₂ := Subtype.ext (sub_eq_zero.mp
       (abs_eq_zero.mp (le_antisymm (hδ ▸ hsδ) (abs_nonneg _))))
     have hIJ : I = J := Subtype.ext (Prod.ext ht hs)
-    simp [hδ, hIJ]
+    have hempty : {f : DyadicLandscape |
+        m * δ ^ ((1 : ℝ) / 3) < |f I (0, 0) - f J (0, 0)|} = ∅ := by
+      ext f
+      simp [hδ, hIJ]
+    rw [hempty, measureReal_empty]
     positivity
   -- At zero threshold parameter the bound follows from total mass one.
   obtain rfl | hm := hm.eq_or_lt

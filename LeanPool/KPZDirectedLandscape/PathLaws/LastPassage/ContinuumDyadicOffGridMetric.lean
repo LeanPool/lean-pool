@@ -66,16 +66,16 @@ strict triples, by continuity (DOV `L:metric-strong`). -/
 theorem dyadic_metric_upper_to_real
     (g : C(X, ℝ))
     (hgrid : ∀ (x y t r s : ℝ) (htr : t < r) (hrs : r < s),
-      (∃ k : ℕ, (∃ a : ℤ, (2 : ℝ)^k * t = a) ∧
-        (∃ b : ℤ, (2 : ℝ)^k * r = b) ∧
-        (∃ c : ℤ, (2 : ℝ)^k * s = c)) →
+      (∃ k : ℕ, (∃ a : ℤ, (2 : ℝ) ^ k * t = a) ∧
+        (∃ b : ℤ, (2 : ℝ) ^ k * r = b) ∧
+        (∃ c : ℤ, (2 : ℝ) ^ k * s = c)) →
       ∀ z : ℝ, g ⟨![x, z, t, r], htr⟩ + g ⟨![z, y, r, s], hrs⟩ ≤
         g ⟨![x, y, t, s], htr.trans hrs⟩)
     (x y t r s : ℝ) (htr : t < r) (hrs : r < s) (z : ℝ) :
     g ⟨![x, z, t, r], htr⟩ + g ⟨![z, y, r, s], hrs⟩ ≤
       g ⟨![x, y, t, s], htr.trans hrs⟩ := by
   -- Use the same floor resolution for all three time endpoints.
-  let f : ℕ → ℝ → ℝ := fun k a => (⌊(2 : ℝ)^k * a⌋ : ℝ) / (2 : ℝ)^k
+  let f : ℕ → ℝ → ℝ := fun k a => (⌊(2 : ℝ) ^ k * a⌋ : ℝ) / (2 : ℝ) ^ k
   have ht : Tendsto (fun k => f k t) atTop (𝓝 t) := tendsto_floor t
   have hr : Tendsto (fun k => f k r) atTop (𝓝 r) := tendsto_floor r
   have hs : Tendsto (fun k => f k s) atTop (𝓝 s) := tendsto_floor s
@@ -84,9 +84,9 @@ theorem dyadic_metric_upper_to_real
     simpa only [Nat.add_comm] using tendsto_add_atTop_nat N
   have htr' (n : ℕ) : f (N+n) t < f (N+n) r := (hN (N+n) (Nat.le_add_right N n)).1
   have hrs' (n : ℕ) : f (N+n) r < f (N+n) s := (hN (N+n) (Nat.le_add_right N n)).2
-  have hgrid' (n : ℕ) : ∃ k : ℕ, (∃ a : ℤ, (2 : ℝ)^k * f (N+n) t = a) ∧
-      (∃ b : ℤ, (2 : ℝ)^k * f (N+n) r = b) ∧
-      (∃ c : ℤ, (2 : ℝ)^k * f (N+n) s = c) := by
+  have hgrid' (n : ℕ) : ∃ k : ℕ, (∃ a : ℤ, (2 : ℝ) ^ k * f (N+n) t = a) ∧
+      (∃ b : ℤ, (2 : ℝ) ^ k * f (N+n) r = b) ∧
+      (∃ c : ℤ, (2 : ℝ) ^ k * f (N+n) s = c) := by
     refine ⟨N+n, ⟨⌊(2 : ℝ)^(N+n) * t⌋, ?_⟩,
       ⟨⌊(2 : ℝ)^(N+n) * r⌋, ?_⟩, ⟨⌊(2 : ℝ)^(N+n) * s⌋, ?_⟩⟩ <;>
       dsimp [f] <;> field_simp
@@ -109,9 +109,9 @@ the deterministic consequence of DOV `C:infty-blowup` used in
 theorem dyadic_metric_attainment_to_real
     (g : C(X, ℝ))
     (hupper : ∀ (x y t r s : ℝ) (htr : t < r) (hrs : r < s),
-      (∃ k : ℕ, (∃ a : ℤ, (2 : ℝ)^k * t = a) ∧
-        (∃ b : ℤ, (2 : ℝ)^k * r = b) ∧
-        (∃ c : ℤ, (2 : ℝ)^k * s = c)) →
+      (∃ k : ℕ, (∃ a : ℤ, (2 : ℝ) ^ k * t = a) ∧
+        (∃ b : ℤ, (2 : ℝ) ^ k * r = b) ∧
+        (∃ c : ℤ, (2 : ℝ) ^ k * s = c)) →
       ∃ z : ℝ, g ⟨![x, y, t, s], htr.trans hrs⟩ ≤
         g ⟨![x, z, t, r], htr⟩ + g ⟨![z, y, r, s], hrs⟩)
     (hlower : ∀ (x y t r s : ℝ) (htr : t < r) (hrs : r < s),
@@ -123,7 +123,7 @@ theorem dyadic_metric_attainment_to_real
     (x y t r s : ℝ) (htr : t < r) (hrs : r < s) :
     ∃ z : ℝ, g ⟨![x, y, t, s], htr.trans hrs⟩ =
       g ⟨![x, z, t, r], htr⟩ + g ⟨![z, y, r, s], hrs⟩ := by
-  let f : ℕ → ℝ → ℝ := fun k a => (⌊(2 : ℝ)^k * a⌋ : ℝ) / (2 : ℝ)^k
+  let f : ℕ → ℝ → ℝ := fun k a => (⌊(2 : ℝ) ^ k * a⌋ : ℝ) / (2 : ℝ) ^ k
   have ht : Tendsto (fun k => f k t) atTop (𝓝 t) := tendsto_floor t
   have hr : Tendsto (fun k => f k r) atTop (𝓝 r) := tendsto_floor r
   have hs : Tendsto (fun k => f k s) atTop (𝓝 s) := tendsto_floor s
@@ -132,9 +132,9 @@ theorem dyadic_metric_attainment_to_real
     simpa only [Nat.add_comm] using tendsto_add_atTop_nat N
   have htr' (n : ℕ) : f (N+n) t < f (N+n) r := (hN (N+n) (Nat.le_add_right N n)).1
   have hrs' (n : ℕ) : f (N+n) r < f (N+n) s := (hN (N+n) (Nat.le_add_right N n)).2
-  have hgrid' (n : ℕ) : ∃ k : ℕ, (∃ a : ℤ, (2 : ℝ)^k * f (N+n) t = a) ∧
-      (∃ b : ℤ, (2 : ℝ)^k * f (N+n) r = b) ∧
-      (∃ c : ℤ, (2 : ℝ)^k * f (N+n) s = c) := by
+  have hgrid' (n : ℕ) : ∃ k : ℕ, (∃ a : ℤ, (2 : ℝ) ^ k * f (N+n) t = a) ∧
+      (∃ b : ℤ, (2 : ℝ) ^ k * f (N+n) r = b) ∧
+      (∃ c : ℤ, (2 : ℝ) ^ k * f (N+n) s = c) := by
     refine ⟨N+n, ⟨⌊(2 : ℝ)^(N+n) * t⌋, ?_⟩,
       ⟨⌊(2 : ℝ)^(N+n) * r⌋, ?_⟩, ⟨⌊(2 : ℝ)^(N+n) * s⌋, ?_⟩⟩ <;>
       dsimp [f] <;> field_simp
@@ -226,9 +226,9 @@ decay, the deterministic input from `C:infty-blowup`. -/
 theorem dyadic_metric_composition_to_real
     (g : C(X, ℝ))
     (hgrid : ∀ (x y t r s : ℝ) (htr : t < r) (hrs : r < s),
-      (∃ k : ℕ, (∃ a : ℤ, (2 : ℝ)^k * t = a) ∧
-        (∃ b : ℤ, (2 : ℝ)^k * r = b) ∧
-        (∃ c : ℤ, (2 : ℝ)^k * s = c)) →
+      (∃ k : ℕ, (∃ a : ℤ, (2 : ℝ) ^ k * t = a) ∧
+        (∃ b : ℤ, (2 : ℝ) ^ k * r = b) ∧
+        (∃ c : ℤ, (2 : ℝ) ^ k * s = c)) →
       (∀ z : ℝ, g ⟨![x, z, t, r], htr⟩ + g ⟨![z, y, r, s], hrs⟩ ≤
         g ⟨![x, y, t, s], htr.trans hrs⟩) ∧
       (∃ z : ℝ, g ⟨![x, y, t, s], htr.trans hrs⟩ ≤

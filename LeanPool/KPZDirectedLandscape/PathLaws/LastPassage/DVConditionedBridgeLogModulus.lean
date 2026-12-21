@@ -128,7 +128,7 @@ theorem dvBridgeUnitSample_increment_tail {n : ℕ} (T : ℝ≥0) (hT : (0 : ℝ
   congr 1
   rw [mul_assoc, ← Real.exp_add]
   congr 1
-  ring
+  ring_nf
 
 -- The chaining tail constants absorb the prefactor at every rank.
 private theorem modulus_tail_arithmetic (C d k m : ℝ) (hC : 0 < C) (hd : 0 < d)

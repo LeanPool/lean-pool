@@ -147,7 +147,7 @@ theorem brownianPublicContinuumReadout_spatialTranslate {Ω : Type*}
 their joint law, by `IsTwoSidedBrownianReal.reanchor_provider` and independent
 product factorization (DOV §11). -/
 theorem brownianRows_reanchor_joint_law {Ω : Type*} [MeasurableSpace Ω]
-    (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]
+    (μ : MeasureTheory.Measure Ω)
     (B : ℤ → Ω → C(ℝ, ℝ))
     (hB : ∀ j, IsTwoSidedBrownianReal (B j) μ)
     (hind : ProbabilityTheory.iIndepFun B μ) (h : ℝ) :

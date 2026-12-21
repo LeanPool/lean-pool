@@ -51,7 +51,7 @@ theorem iIndepFun_reversedIncrementHalfPath (hB : iIndepFun B μ) (a : ℝ) :
 
 /-- Both half-path evaluation processes in every coordinate are standard Brownian motions.
 Brownian tail route, Step 1. -/
-theorem isBrownianReal_increment_half_families [IsProbabilityMeasure μ]
+theorem isBrownianReal_increment_half_families
     (hB : ∀ i, IsTwoSidedBrownianReal (B i) μ) (a : ℝ) :
     (∀ i, IsBrownianReal (fun t ω => forwardIncrementHalfPath a (B i ω) t) μ) ∧
     (∀ i, IsBrownianReal (fun t ω => reversedIncrementHalfPath a (B i ω) t) μ) := by

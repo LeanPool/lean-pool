@@ -39,7 +39,7 @@ theorem nqrRowEnv_apply {Ω : Type*} (W : ℤ → Ω → C(ℝ, ℝ)) (N l : ℕ
     nqrRowEnv W N l j ω u = Real.sqrt N * W (-(j - 1 + l)) ω ((N : ℝ)⁻¹ * u) := rfl
 
 theorem isTwoSidedBrownianReal_nqrRowEnv {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
-    [IsProbabilityMeasure μ] (W : ℤ → Ω → C(ℝ, ℝ)) (hW : ∀ j, IsTwoSidedBrownianReal (W j) μ)
+ (W : ℤ → Ω → C(ℝ, ℝ)) (hW : ∀ j, IsTwoSidedBrownianReal (W j) μ)
     {N : ℕ} (hN : 1 ≤ N) (l : ℕ) (j : ℤ) : IsTwoSidedBrownianReal (nqrRowEnv W N l j) μ := by
   have hN0 : (0 : ℝ) < N := by exact_mod_cast hN
   have h := is_two_sided_brownian_with_drift_rescale_provider μ _ 1 0

@@ -180,8 +180,7 @@ theorem airySheet_metric_all_durations (σ : MeasureTheory.ProbabilityMeasure Sh
       ← MeasureTheory.Measure.map_map (measurable_scaleField_all D)
         measurable_airySheetMeasurableComposition,
       hlaw]
-  ·
-    rw [hprod]
+  · rw [hprod]
     apply hemb.ae_map_iff.2
     filter_upwards [hevent] with q hq
     obtain ⟨hw, left, right, hl, hr, he⟩ := hq

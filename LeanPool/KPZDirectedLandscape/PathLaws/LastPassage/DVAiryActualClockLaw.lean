@@ -20,15 +20,15 @@ namespace PathLaws.DL
 The scaling is that of `orderedRectangleLaw` in DOV `T:airy-line`. -/
 noncomputable def detrendedPaddedClockLaw (s : ℝ) (n : ℕ) :
     ProbabilityMeasure (ℕ → ℝ) :=
-  (rescaledBrownianMelonLaw (⟨n+1, Nat.succ_pos n⟩ : ℕ+)).map
-    (fun f i => if h : i < n+1 then f ⟨i,h⟩ s + s^2 else s^2)
+  (rescaledBrownianMelonLaw (⟨n + 1, Nat.succ_pos n⟩ : ℕ+)).map
+    (fun f i => if h : i < n + 1 then f ⟨i,h⟩ s + s^2 else s^2)
 private noncomputable def paddedPathLaw (n : ℕ) : ProbabilityMeasure (ℕ → C(ℝ, ℝ)) :=
-  (rescaledBrownianMelonLaw (⟨n+1, Nat.succ_pos n⟩ : ℕ+)).map
-    (fun f i => if h : i < n+1 then f ⟨i,h⟩ else 0)
+  (rescaledBrownianMelonLaw (⟨n + 1, Nat.succ_pos n⟩ : ℕ+)).map
+    (fun f i => if h : i < n + 1 then f ⟨i,h⟩ else 0)
 private theorem paddedPathLaw_eq (n : ℕ) :
     (paddedPathLaw n : Measure (ℕ → C(ℝ, ℝ))) =
-      (rescaledBrownianMelonLaw (⟨n+1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.map
-        (fun f i => if h : i < n+1 then f ⟨i,h⟩ else 0) := by
+      (rescaledBrownianMelonLaw (⟨n + 1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.map
+        (fun f i => if h : i < n + 1 then f ⟨i,h⟩ else 0) := by
   exact ProbabilityMeasure.toMeasure_map _
 private theorem clock_eq_map (s : ℝ) (n : ℕ) :
     detrendedPaddedClockLaw s n = (paddedPathLaw n).map (fun f i => f i s + s^2) := by
@@ -45,9 +45,9 @@ private theorem clock_eq_map (s : ℝ) (n : ℕ) :
 /-- The actual detrended padded clock has exactly the rectangular readout of
 `orderedRectangleLaw` after the finite-size shift. -/
 theorem orderedRectangleLaw_eq_detrended_clock_map (s : ℝ) {r N : ℕ}
-    (rank : Fin 1 → Fin r → ℕ) (hN : ∀ i j, rank i j < N+1) (m : ℕ) :
+    (rank : Fin 1 → Fin r → ℕ) (hN : ∀ i j, rank i j < N + 1) (m : ℕ) :
     orderedRectangleLaw (fun _ : Fin 1 => s) rank hN m =
-      (detrendedPaddedClockLaw s (m+N)).map (fun z (a : Fin (1*r)) =>
+      (detrendedPaddedClockLaw s (m + N)).map (fun z (a : Fin (1 * r)) =>
         z (rank (finProdFinEquiv.symm a).1 (finProdFinEquiv.symm a).2) - s^2) := by
   rw [orderedRectangleLaw_eq_padded_map paddedPathLaw paddedPathLaw_eq, clock_eq_map]
   apply ProbabilityMeasure.toMeasure_injective
@@ -64,7 +64,7 @@ private theorem clock_coordinate_limit (s : ℝ) (i : ℕ) :
       Tendsto (fun n => (detrendedPaddedClockLaw s n).map (fun z => z i)) atTop (𝓝 P) := by
   let y : Fin 1 → ℝ := fun _ => s
   let rank : Fin 1 → Fin 1 → ℕ := fun _ _ => i
-  have hN : ∀ a b, rank a b < i+1 := by intro a b; simp [rank]
+  have hN : ∀ a b, rank a b < i + 1 := by intro a b; simp [rank]
   have hy : StrictMono y := by
     intro a b h
     exact False.elim ((lt_irrefl a) (Subsingleton.elim b a ▸ h))
@@ -106,16 +106,16 @@ grid limit, by `ordered_grid_weak_limit` and `orderedRectangleLaw_eq_detrended_c
 theorem detrended_clock_subseq_readout (s : ℝ)
     (P : ProbabilityMeasure (ℕ → ℝ)) (φ : ℕ → ℕ) (hφ : StrictMono φ)
     (hP : Tendsto (fun n => detrendedPaddedClockLaw s (φ n)) atTop (𝓝 P))
-    {r N : ℕ} (rank : Fin 1 → Fin r → ℕ) (hN : ∀ i j, rank i j < N+1) :
+    {r N : ℕ} (rank : Fin 1 → Fin r → ℕ) (hN : ∀ i j, rank i j < N + 1) :
     Tendsto (orderedRectangleLaw (fun _ : Fin 1 => s) rank hN) atTop
-      (𝓝 (P.map (fun z (a : Fin (1*r)) =>
+      (𝓝 (P.map (fun z (a : Fin (1 * r)) =>
         z (rank (finProdFinEquiv.symm a).1 (finProdFinEquiv.symm a).2) - s^2))) := by
   let y : Fin 1 → ℝ := fun _ => s
   have hy : StrictMono y := by
     intro a b h
     exact False.elim ((lt_irrefl a) (Subsingleton.elim b a ▸ h))
   obtain ⟨G, hG, _⟩ := ordered_grid_weak_limit y hy rank hN
-  let e : (ℕ → ℝ) → Fin (1*r) → ℝ := fun z a =>
+  let e : (ℕ → ℝ) → Fin (1 * r) → ℝ := fun z a =>
     z (rank (finProdFinEquiv.symm a).1 (finProdFinEquiv.symm a).2) - s^2
   have he : Continuous e := continuous_pi fun a => (continuous_apply _).sub continuous_const
   have hshift : Tendsto (fun n => (detrendedPaddedClockLaw s n).map e) atTop (𝓝 G) := by
@@ -132,13 +132,13 @@ theorem detrended_clock_subseq_readout (s : ℝ)
 projective uniqueness of measures and `orderedRectangleLaw`. -/
 theorem detrended_clock_readout_unique (s : ℝ)
     (P Q : ProbabilityMeasure (ℕ → ℝ))
-    (hP : ∀ (r N : ℕ) (rank : Fin 1 → Fin r → ℕ) (hN : ∀ i j, rank i j < N+1),
+    (hP : ∀ (r N : ℕ) (rank : Fin 1 → Fin r → ℕ) (hN : ∀ i j, rank i j < N + 1),
       Tendsto (orderedRectangleLaw (fun _ : Fin 1 => s) rank hN) atTop
-        (𝓝 (P.map (fun z (a : Fin (1*r)) =>
+        (𝓝 (P.map (fun z (a : Fin (1 * r)) =>
           z (rank (finProdFinEquiv.symm a).1 (finProdFinEquiv.symm a).2) - s^2))))
-    (hQ : ∀ (r N : ℕ) (rank : Fin 1 → Fin r → ℕ) (hN : ∀ i j, rank i j < N+1),
+    (hQ : ∀ (r N : ℕ) (rank : Fin 1 → Fin r → ℕ) (hN : ∀ i j, rank i j < N + 1),
       Tendsto (orderedRectangleLaw (fun _ : Fin 1 => s) rank hN) atTop
-        (𝓝 (Q.map (fun z (a : Fin (1*r)) =>
+        (𝓝 (Q.map (fun z (a : Fin (1 * r)) =>
           z (rank (finProdFinEquiv.symm a).1 (finProdFinEquiv.symm a).2) - s^2)))) : P = Q := by
   classical
   apply ProbabilityMeasure.toMeasure_injective
@@ -149,7 +149,7 @@ theorem detrended_clock_readout_unique (s : ℝ)
     let e := Fintype.equivFin F
     let rank : Fin 1 → Fin (Fintype.card F) → ℕ := fun _ j => (e.symm j).1
     let N := F.sup id
-    have hN : ∀ i j, rank i j < N+1 := by
+    have hN : ∀ i j, rank i j < N + 1 := by
       intro i j
       have h := Finset.le_sup (f := id) (e.symm j).2
       dsimp only [id] at h
@@ -198,13 +198,13 @@ private theorem open_limit_bound (s : ℝ) (P : ProbabilityMeasure (ℕ → ℝ)
   exact h.trans (by simpa only [Filter.liminf_const] using Filter.liminf_le_liminf hbound)
 
 -- The prelimit adjacent ranks are ordered whenever the rescaled clock is positive.
-private theorem padded_adjacent_order (s : ℝ) (n i : ℕ) (hi : i+1 < n+1)
-    (ht : 0 < rescaledMelonTime ⟨n+1, Nat.succ_pos n⟩ s) :
-    ∀ᵐ z ∂(detrendedPaddedClockLaw s n : Measure (ℕ → ℝ)), z (i+1) ≤ z i := by
-  let N : ℕ+ := ⟨n+1, Nat.succ_pos n⟩
+private theorem padded_adjacent_order (s : ℝ) (n i : ℕ) (hi : i + 1 < n + 1)
+    (ht : 0 < rescaledMelonTime ⟨n + 1, Nat.succ_pos n⟩ s) :
+    ∀ᵐ z ∂(detrendedPaddedClockLaw s n : Measure (ℕ → ℝ)), z (i + 1) ≤ z i := by
+  let N : ℕ+ := ⟨n + 1, Nat.succ_pos n⟩
   let f := fun w : Fin N → NonnegativePath => fun j => rescaledBrownianMelonRow N (w j)
   let g : (Fin N → C(ℝ, ℝ)) → ℕ → ℝ := fun v j =>
-    if h : j < n+1 then v ⟨j,h⟩ s + s^2 else s^2
+    if h : j < n + 1 then v ⟨j, h⟩ s + s^2 else s^2
   have hf : Measurable f := .of_eval fun j =>
     (continuous_rescaledBrownianMelonRow N).measurable.comp (measurable_pi_apply j)
   have hg : Measurable g := .of_eval fun j => by
@@ -215,39 +215,39 @@ private theorem padded_adjacent_order (s : ℝ) (n i : ℕ) (hi : i+1 < n+1)
         N))).add_const _
     · exact measurable_const
   have hraw : ∀ᵐ w ∂(brownianMelonLaw N : Measure (Fin N → NonnegativePath)),
-      g (f w) (i+1) ≤ g (f w) i := by
+      g (f w) (i + 1) ≤ g (f w) i := by
     have hi0 : i < N := by dsimp [N]; omega
     filter_upwards [brownianMelonLaw_reversed_ordered N] with w hw
     have hclock : 0 < Real.toNNReal (rescaledMelonTime N s) := Real.toNNReal_pos.mpr ht
     have hrows := (hw ⟨_, hclock⟩).monotone (Fin.rev_le_rev.mpr
-      (show (⟨i, hi0⟩ : Fin N) ≤ ⟨i+1, hi⟩ by exact Nat.le_succ i))
+      (show (⟨i, hi0⟩ : Fin N) ≤ ⟨i + 1, hi⟩ by exact Nat.le_succ i))
     simp only [Fin.rev_rev] at hrows
-    have hscaled : rescaledBrownianMelonRow N (w ⟨i+1,hi⟩) s ≤
+    have hscaled : rescaledBrownianMelonRow N (w ⟨i + 1,hi⟩) s ≤
         rescaledBrownianMelonRow N (w ⟨i, hi0⟩) s := by
       change rescaledMelonScale N * (w _ _ - _ - _) ≤
         rescaledMelonScale N * (w _ _ - _ - _)
       exact mul_le_mul_of_nonneg_left (by linarith) (by dsimp [rescaledMelonScale]; positivity)
-    simpa only [g, f, dite_eq_left hi, dite_eq_left (show i < n+1 by omega), add_comm] using
+    simpa only [g, f, dite_eq_left hi, dite_eq_left (show i < n + 1 by omega), add_comm] using
       add_le_add_right hscaled (s^2)
   change ∀ᵐ z ∂(((brownianMelonLaw N : Measure (Fin N → NonnegativePath)).map f).map g), _
   rw [ae_map_iff hg.aemeasurable, ae_map_iff hf.aemeasurable]
   · exact hraw
-  · exact measurableSet_le ((measurable_pi_apply (i+1)).comp hg)
+  · exact measurableSet_le ((measurable_pi_apply (i + 1)).comp hg)
       ((measurable_pi_apply i).comp hg)
-  · exact measurableSet_le (measurable_pi_apply (i+1)) (measurable_pi_apply i)
+  · exact measurableSet_le (measurable_pi_apply (i + 1)) (measurable_pi_apply i)
 
 -- The accepted small-gap estimate bounds the padded adjacent collision event.
 private theorem padded_adjacent_gap (s : ℝ) (i : ℕ) (ε : ℝ) (hε : 0 < ε) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ᶠ n in atTop,
       (detrendedPaddedClockLaw s n : Measure (ℕ → ℝ))
-        {z | |z i - z (i+1)| < δ} ≤ ENNReal.ofReal ε := by
+        {z | |z i - z (i + 1)| < δ} ≤ ENNReal.ofReal ε := by
   obtain ⟨δ, hδ, hgap⟩ := rescaledBrownianMelonLaw_eventually_top_rows_gap s (i+2) ε hε
   refine ⟨δ, hδ, ?_⟩
   filter_upwards [hgap] with n hn
   obtain ⟨_, hr, hb⟩ := hn
-  let N : ℕ+ := ⟨n+1, Nat.succ_pos n⟩
+  let N : ℕ+ := ⟨n + 1, Nat.succ_pos n⟩
   let g : (Fin N → C(ℝ, ℝ)) → ℕ → ℝ := fun f j =>
-    if h : j < n+1 then f ⟨j,h⟩ s + s^2 else s^2
+    if h : j < n + 1 then f ⟨j, h⟩ s + s^2 else s^2
   have hg : Measurable g := .of_eval fun j => by
     dsimp only [g]
     split
@@ -255,23 +255,23 @@ private theorem padded_adjacent_gap (s : ℝ) (i : ℕ) (ε : ℝ) (hε : 0 < ε
       exact ((ContinuousMap.measurable_eval s).comp (measurable_pi_apply (⟨j,hj⟩ : Fin
         N))).add_const _
     · exact measurable_const
-  have hG : MeasurableSet {z : ℕ → ℝ | |z i - z (i+1)| < δ} :=
-    (isOpen_lt (((continuous_apply i).sub (continuous_apply (i+1))).abs)
+  have hG : MeasurableSet {z : ℕ → ℝ | |z i - z (i + 1)| < δ} :=
+    (isOpen_lt (((continuous_apply i).sub (continuous_apply (i + 1))).abs)
       continuous_const).measurableSet
   change ((rescaledBrownianMelonLaw N).map g : Measure (ℕ → ℝ)) _ ≤ _
   rw [ProbabilityMeasure.toMeasure_map, Measure.map_apply hg hG]
-  have hsubset : g ⁻¹' {z : ℕ → ℝ | |z i - z (i+1)| < δ} ⊆
+  have hsubset : g ⁻¹' {z : ℕ → ℝ | |z i - z (i + 1)| < δ} ⊆
       {f : Fin N → C(ℝ, ℝ) | ∃ a b : Fin N, a.val < i+2 ∧ b.val < i+2 ∧
         a ≠ b ∧ |f a s - f b s| ≤ δ} := by
     intro f hf
-    have hi : i < n+1 := by omega
-    have hj : i+1 < n+1 := by omega
-    refine ⟨⟨i,hi⟩, ⟨i+1,hj⟩, by simp, by simp, ?_, ?_⟩
+    have hi : i < n + 1 := by omega
+    have hj : i + 1 < n + 1 := by omega
+    refine ⟨⟨i,hi⟩, ⟨i + 1,hj⟩, by simp, by simp, ?_, ?_⟩
     · intro h
       have := congrArg Fin.val h
       simp only at this
       omega
-    · have hh : |(f ⟨i,hi⟩ s + s^2) - (f ⟨i+1,hj⟩ s + s^2)| < δ := by
+    · have hh : |(f ⟨i,hi⟩ s + s^2) - (f ⟨i + 1,hj⟩ s + s^2)| < δ := by
         simpa only [mem_preimage, mem_ofPred_eq, g, dite_eq_left hi, dite_eq_left hj] using hf
       convert hh.le using 1
       ring_nf
@@ -288,10 +288,10 @@ theorem detrended_clock_subseq_strictAnti (s : ℝ)
     (P : ProbabilityMeasure (ℕ → ℝ)) (φ : ℕ → ℕ) (hφ : StrictMono φ)
     (hP : Tendsto (fun n => detrendedPaddedClockLaw s (φ n)) atTop (𝓝 P)) :
     ∀ᵐ z ∂(P : Measure (ℕ → ℝ)), StrictAnti z := by
-  have horder (i : ℕ) : ∀ᵐ z ∂(P : Measure (ℕ → ℝ)), z (i+1) ≤ z i := by
-    let G : Set (ℕ → ℝ) := {z | z i < z (i+1)}
-    have hG : IsOpen G := isOpen_lt (continuous_apply i) (continuous_apply (i+1))
-    have hguard := brownian_edge_finite_clocks_and_ranks (fun _ : Fin 1 => s) (fun _ => i+1)
+  have horder (i : ℕ) : ∀ᵐ z ∂(P : Measure (ℕ → ℝ)), z (i + 1) ≤ z i := by
+    let G : Set (ℕ → ℝ) := {z | z i < z (i + 1)}
+    have hG : IsOpen G := isOpen_lt (continuous_apply i) (continuous_apply (i + 1))
+    have hguard := brownian_edge_finite_clocks_and_ranks (fun _ : Fin 1 => s) (fun _ => i + 1)
     have hb : ∀ᶠ n in atTop,
         (detrendedPaddedClockLaw s (φ n) : Measure (ℕ → ℝ)) G ≤ 0 := by
       filter_upwards [hφ.tendsto_atTop.eventually hguard] with n hn
@@ -302,12 +302,12 @@ theorem detrended_clock_subseq_strictAnti (s : ℝ)
     have hz : (P : Measure (ℕ → ℝ)) G = 0 := le_antisymm (open_limit_bound s P φ hP G hG 0 hb)
       bot_le
     exact (measure_eq_zero_iff_ae_notMem.mp hz).mono (fun z hz => le_of_not_gt hz)
-  have hne (i : ℕ) : ∀ᵐ z ∂(P : Measure (ℕ → ℝ)), z i ≠ z (i+1) := by
-    let E : Set (ℕ → ℝ) := {z | z i = z (i+1)}
+  have hne (i : ℕ) : ∀ᵐ z ∂(P : Measure (ℕ → ℝ)), z i ≠ z (i + 1) := by
+    let E : Set (ℕ → ℝ) := {z | z i = z (i + 1)}
     have hsmall (ε : ℝ) (hε : 0 < ε) : (P : Measure (ℕ → ℝ)) E ≤ ENNReal.ofReal ε := by
       obtain ⟨δ, hδ, hgap⟩ := padded_adjacent_gap s i ε hε
-      let G : Set (ℕ → ℝ) := {z | |z i - z (i+1)| < δ}
-      have hG : IsOpen G := isOpen_lt (((continuous_apply i).sub (continuous_apply (i+1))).abs)
+      let G : Set (ℕ → ℝ) := {z | |z i - z (i + 1)| < δ}
+      have hG : IsOpen G := isOpen_lt (((continuous_apply i).sub (continuous_apply (i + 1))).abs)
         continuous_const
       have hb := hφ.tendsto_atTop.eventually hgap
       have hlim := open_limit_bound s P φ hP G hG (ENNReal.ofReal ε) hb
@@ -327,8 +327,8 @@ theorem detrended_clock_subseq_strictAnti (s : ℝ)
         simpa only [zero_add] using h.trans h'
       · exact bot_le
     exact measure_eq_zero_iff_ae_notMem.mp hz
-  have hallorder : ∀ᵐ z ∂(P : Measure (ℕ → ℝ)), ∀ i, z (i+1) ≤ z i := ae_all_iff.mpr horder
-  have hallne : ∀ᵐ z ∂(P : Measure (ℕ → ℝ)), ∀ i, z i ≠ z (i+1) := ae_all_iff.mpr hne
+  have hallorder : ∀ᵐ z ∂(P : Measure (ℕ → ℝ)), ∀ i, z (i + 1) ≤ z i := ae_all_iff.mpr horder
+  have hallne : ∀ᵐ z ∂(P : Measure (ℕ → ℝ)), ∀ i, z i ≠ z (i + 1) := ae_all_iff.mpr hne
   filter_upwards [hallorder, hallne] with z ho hn
   exact strictAnti_nat_of_succ_lt fun i => lt_of_le_of_ne (ho i) (Ne.symm (hn i))
 
@@ -429,13 +429,13 @@ private theorem padded_interval_bound (s M : ℝ) (hM : 0 ≤ M) (i : ℕ) :
   classical
   obtain ⟨A, hA, hb⟩ := raw_interval_hit_bound s M hM
   refine ⟨A, hA, ?_⟩
-  have hshift : Tendsto (fun n : ℕ => n+1) atTop atTop := tendsto_add_atTop_nat 1
+  have hshift : Tendsto (fun n : ℕ => n + 1) atTop atTop := tendsto_add_atTop_nat 1
   filter_upwards [hshift.eventually hb, eventually_ge_atTop i] with n hn hi
   intro a b ha hab
-  let N : ℕ+ := ⟨n+1, Nat.succ_pos n⟩
+  let N : ℕ+ := ⟨n + 1, Nat.succ_pos n⟩
   let f := fun w : Fin N → NonnegativePath => fun j => rescaledBrownianMelonRow N (w j)
   let g : (Fin N → C(ℝ, ℝ)) → ℕ → ℝ := fun v j =>
-    if hj : j < n+1 then v ⟨j,hj⟩ s + s^2 else s^2
+    if hj : j < n + 1 then v ⟨j,hj⟩ s + s^2 else s^2
   have hf : Measurable f := .of_eval fun j =>
     (continuous_rescaledBrownianMelonRow N).measurable.comp (measurable_pi_apply j)
   have hg : Measurable g := .of_eval fun j => by
@@ -456,7 +456,7 @@ private theorem padded_interval_bound (s M : ℝ) (hM : 0 ≤ M) (i : ℕ) :
     dsimp only [rescaledMelonScale]
     rw [← brownian_edge_reciprocal_sqrt_scale N N.pos]
     ring
-  have hvalid : i < n+1 := by omega
+  have hvalid : i < n + 1 := by omega
   have hsub : (g ∘ f) ⁻¹' G ⊆
       {w : Fin N → NonnegativePath | 1 ≤ (Finset.univ.filter fun j : Fin N =>
         (w j (Real.toNNReal (rescaledMelonTime N s)) -

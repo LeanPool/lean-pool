@@ -21,11 +21,17 @@ namespace PathLaws
 
 /-- The finite rectangle data supplied by `IsCompact.exists_finite_strictTime_rectangles`. -/
 structure StrictTimeFiniteCover (m : ℕ) where
+  /-- Points indexing rectangles in the chosen finite cover. -/
   indices : Finset (strictTimeCompact m)
+  /-- The shared radius for both spatial coordinates. -/
   R : strictTimeCompact m → ℝ
+  /-- Lower endpoint of the start-time interval. -/
   a : strictTimeCompact m → ℝ
+  /-- Upper endpoint of the start-time interval. -/
   b : strictTimeCompact m → ℝ
+  /-- Lower endpoint of the end-time interval. -/
   c : strictTimeCompact m → ℝ
+  /-- Upper endpoint of the end-time interval. -/
   d : strictTimeCompact m → ℝ
   bounds : ∀ j ∈ indices, 0 ≤ R j ∧ a j ≤ b j ∧ b j < c j ∧ c j ≤ d j
   cover : ∀ z ∈ strictTimeCompact m, ∃ j ∈ indices,

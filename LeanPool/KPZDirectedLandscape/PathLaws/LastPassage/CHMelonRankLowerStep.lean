@@ -111,7 +111,7 @@ private theorem reflected_unit_crossing (T : ℝ≥0) (hT : (0 : ℝ) < T)
 /-- Lean derivation using `map_cond_preimage` and `measurePreserving_piUnique`.
 Singleton evaluation transports a conditioned product law to its scalar law. -/
 theorem singleton_cond_map {X : Type*} [MeasurableSpace X]
-    (μ : Measure X) [IsProbabilityMeasure μ] (E : Set X) (hE : MeasurableSet E) :
+    (μ : Measure X) (E : Set X) (hE : MeasurableSet E) :
     (cond (Measure.pi (fun _ : Fin 1 => μ))
       {z : Fin 1 → X | z 0 ∈ E}).map (fun z => z 0) = cond μ E := by
   let e : (Fin 1 → X) → X := fun z => z 0

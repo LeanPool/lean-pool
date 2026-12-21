@@ -355,7 +355,7 @@ private theorem whole_grid_step (σ : ProbabilityMeasure C(ℝ × ℝ, ℝ))
 `continuumDyadicOneStepProjectivity_jointLaw` and `dyadicIntervalGrid_succ`. -/
 theorem dyadicIntervalReadoutLaw_succ (σ : ProbabilityMeasure C(ℝ × ℝ, ℝ))
     (hc : IsDyadicSheetCompositionLaw σ) (F : Finset DyadicInterval) (k : ℕ)
-    (h : IsDyadicIntervalLevel F k) (h' : IsDyadicIntervalLevel F (k+1)) :
+    (h : IsDyadicIntervalLevel F k) (h' : IsDyadicIntervalLevel F (k + 1)) :
     dyadicIntervalReadoutLaw σ F k h = dyadicIntervalReadoutLaw σ F (k+1) h' := by
   let R : (ContinuumGridInterval → C(ℝ × ℝ, ℝ)) → F → C(ℝ × ℝ, ℝ) :=
     fun f I => f (dyadicIntervalGrid h I)

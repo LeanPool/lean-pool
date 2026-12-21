@@ -163,9 +163,10 @@ theorem brownian_metric_upper_of_rational
     have h := hx.abs.eventually_lt_const (show |x| < R by dsimp [R]; linarith [le_max_left |x| |y|])
     exact h.mono fun _ hn => hn.le
   have hboxy : ∀ᶠ n in atTop, |(Yq (N+n) : ℝ)| ≤ R := by
-    have h := hy.abs.eventually_lt_const (show |y| < R by dsimp [R]; linarith [le_max_right |x|
-      |y|])
-    exact h.mono fun _ hn => hn.le
+    have hyR : |y| < R := by
+      dsimp [R]
+      linarith only [le_max_right |x| |y|]
+    exact (hy.abs.eventually_lt_const hyR).mono fun _ hn => hn.le
   have htime₁ : ∀ᶠ n in atTop, t-1 ≤ (Tq (N+n) : ℝ) :=
     (ht.eventually_const_lt (by linarith : t-1 < t)).mono fun _ h => h.le
   have htime₂ : ∀ᶠ n in atTop, (Sq (N+n) : ℝ) ≤ s+1 :=

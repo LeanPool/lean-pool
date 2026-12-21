@@ -34,8 +34,8 @@ path limit. -/
 theorem airy_actualTopRow_coordinate_atomless
     (Q : ℕ → ProbabilityMeasure LineEnsemble)
     (hpad : ∀ n, (Q n : Measure LineEnsemble) =
-      (rescaledBrownianMelonLaw (⟨n+1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.map
-        (fun f i => if h : i < n+1 then f ⟨i,h⟩ else 0))
+      (rescaledBrownianMelonLaw (⟨n + 1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.map
+        (fun f i => if h : i < n + 1 then f ⟨i, h⟩ else 0))
     (P : ProbabilityMeasure LineEnsemble) (hQ : Tendsto Q atTop (𝓝 P))
     (s u : ℝ) : (P : Measure LineEnsemble) {L | L 0 s + s^2 = u} = 0 := by
   let e : LineEnsemble → ℕ → ℝ := fun L i => L i s + s^2
@@ -67,8 +67,8 @@ converge along the padded melon laws. -/
 theorem airy_actualTopRow_rectangle_tendsto
     (Q : ℕ → ProbabilityMeasure LineEnsemble)
     (hpad : ∀ n, (Q n : Measure LineEnsemble) =
-      (rescaledBrownianMelonLaw (⟨n+1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.map
-        (fun f i => if h : i < n+1 then f ⟨i,h⟩ else 0))
+      (rescaledBrownianMelonLaw (⟨n + 1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.map
+        (fun f i => if h : i < n + 1 then f ⟨i, h⟩ else 0))
     (P : ProbabilityMeasure LineEnsemble) (hQ : Tendsto Q atTop (𝓝 P))
     {k : ℕ} (t b : Fin k → ℝ) :
     Tendsto (fun n => (Q n : Measure LineEnsemble).real
@@ -111,8 +111,8 @@ Fredholm PGF supplied by `tendsto_rescaledBrownianMelonLaw_finite_cdf`. -/
 theorem airy_actualTopRow_zero_count
     (Q : ℕ → ProbabilityMeasure LineEnsemble)
     (hpad : ∀ n, (Q n : Measure LineEnsemble) =
-      (rescaledBrownianMelonLaw (⟨n+1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.map
-        (fun f i => if h : i < n+1 then f ⟨i,h⟩ else 0))
+      (rescaledBrownianMelonLaw (⟨n + 1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.map
+        (fun f i => if h : i < n + 1 then f ⟨i, h⟩ else 0))
     (P : ProbabilityMeasure LineEnsemble) (hQ : Tendsto Q atTop (𝓝 P))
     {k : ℕ} (t b : Fin k → ℝ) (ht : StrictMono t) :
     let e : Fin k × Fin 1 ≃ Fin (k * 1) := finProdFinEquiv
@@ -150,11 +150,11 @@ theorem airy_actualTopRow_zero_count
   -- Pull the rectangle back through the literal padding and reindex its clocks.
   have hevent (n : ℕ) :
       (Q n : Measure LineEnsemble).real {L | ∀ i, L 0 (t i) + (t i)^2 ≤ b i} =
-      (rescaledBrownianMelonLaw (⟨n+1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.real
+      (rescaledBrownianMelonLaw (⟨n + 1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.real
         {f | ∀ a : Fin (k*1), f ⟨0, Nat.succ_pos n⟩ (t (e.symm a).1) ≤
           b (e.symm a).1 - (t (e.symm a).1)^2} := by
-    have hm : Measurable (fun (f : Fin (n+1) → C(ℝ, ℝ)) i =>
-        if h : i < n+1 then f ⟨i,h⟩ else 0) := by
+    have hm : Measurable (fun (f : Fin (n + 1) → C(ℝ, ℝ)) i =>
+        if h : i < n + 1 then f ⟨i, h⟩ else 0) := by
       apply Measurable.of_eval
       intro i
       split <;> fun_prop
@@ -165,11 +165,11 @@ theorem airy_actualTopRow_zero_count
           continuous_const).measurable) measurable_const
     apply congrArg ENNReal.toReal
     calc
-      _ = ((rescaledBrownianMelonLaw (⟨n+1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.map
-          (fun f i => if h : i < n+1 then f ⟨i,h⟩ else 0)) _ := congrArg (fun μ : Measure
+      _ = ((rescaledBrownianMelonLaw (⟨n + 1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.map
+          (fun f i => if h : i < n + 1 then f ⟨i, h⟩ else 0)) _ := congrArg (fun μ : Measure
             LineEnsemble => μ _) (hpad n)
       _ = _ := by
-            refine (Measure.map_apply (μ := (rescaledBrownianMelonLaw (⟨n+1, Nat.succ_pos n⟩ :
+            refine (Measure.map_apply (μ := (rescaledBrownianMelonLaw (⟨n + 1, Nat.succ_pos n⟩ :
               ℕ+)).toMeasure) hm hS).trans ?_
             congr 1
             ext f
@@ -195,8 +195,8 @@ open Classical in
 expresses the count generating function in terms of the total count. -/
 theorem airy_actualTopRow_scalar_pgf (Q : ℕ → ProbabilityMeasure LineEnsemble)
     (hpad : ∀ n, (Q n : Measure LineEnsemble) =
-      (rescaledBrownianMelonLaw (⟨n+1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.map
-        (fun f i => if h : i < n+1 then f ⟨i,h⟩ else 0))
+      (rescaledBrownianMelonLaw (⟨n + 1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.map
+        (fun f i => if h : i < n + 1 then f ⟨i, h⟩ else 0))
     (P : ProbabilityMeasure LineEnsemble) (hQ : Tendsto Q atTop (𝓝 P))
     {k : ℕ} (t b : Fin k → ℝ) (ht : StrictMono t) :
     let X := Fin k × ℝ
@@ -243,8 +243,8 @@ and `fredholm_zero_count_of_pgf`. -/
 theorem airy_actualTopRow_upper_cdf
     (Q : ℕ → ProbabilityMeasure LineEnsemble)
     (hpad : ∀ n, (Q n : Measure LineEnsemble) =
-      (rescaledBrownianMelonLaw (⟨n+1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.map
-        (fun f i => if h : i < n+1 then f ⟨i,h⟩ else 0))
+      (rescaledBrownianMelonLaw (⟨n + 1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.map
+        (fun f i => if h : i < n + 1 then f ⟨i, h⟩ else 0))
     (P : ProbabilityMeasure LineEnsemble) (hQ : Tendsto Q atTop (𝓝 P))
     {k : ℕ} (t b : Fin k → ℝ) (ht : StrictMono t) (a : ℝ) (ha : ∀ i, a ≤ b i) :
     (P.map airySheetActualTopRow : Measure C(ℝ, ℝ)).real {f | ∀ i, f (t i) ≤ b i} =
@@ -377,8 +377,8 @@ finite-dimensional step uses `stationary_ergodic_of_upper_cdf`. -/
 theorem airy_actualTopRow_stationary_ergodic
     (Q : ℕ → ProbabilityMeasure LineEnsemble)
     (hpad : ∀ n, (Q n : Measure LineEnsemble) =
-      (rescaledBrownianMelonLaw (⟨n+1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.map
-        (fun f i => if h : i < n+1 then f ⟨i,h⟩ else 0))
+      (rescaledBrownianMelonLaw (⟨n + 1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.map
+        (fun f i => if h : i < n + 1 then f ⟨i, h⟩ else 0))
     (P : ProbabilityMeasure LineEnsemble) (hQ : Tendsto Q atTop (𝓝 P)) :
     let μ : Measure C(ℝ, ℝ) := (P.map airySheetActualTopRow).toMeasure
     (∀ s : ℝ, MeasurePreserving (ErgodicTheory.curveTimeShift s) μ μ) ∧

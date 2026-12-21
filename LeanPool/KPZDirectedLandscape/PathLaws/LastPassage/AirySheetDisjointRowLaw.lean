@@ -56,7 +56,7 @@ private theorem disjoint_block_independence {Ω : Type*} [MeasurableSpace Ω]
   exact (iIndepFun.indepFun_finset₀ S T hdis hind hB).comp hF hG
 
 private theorem affine_restriction_law {Ω : Type*} [MeasurableSpace Ω]
-    (μ : Measure Ω) [IsProbabilityMeasure μ] (B : ℤ → Ω → C(ℝ, ℝ))
+    (μ : Measure Ω) (B : ℤ → Ω → C(ℝ, ℝ))
     (hB : ∀ j, IsTwoSidedBrownianReal (B j) μ) (hind : iIndepFun B μ)
     (n : ℕ) (s c : ℝ) (hc : 0 < c) (ell : ℤ) :
     μ.map (fun ω (i : Fin (n + 1)) =>

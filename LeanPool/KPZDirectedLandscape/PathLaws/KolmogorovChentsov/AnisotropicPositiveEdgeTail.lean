@@ -87,7 +87,7 @@ theorem positiveEdge_level_sum (G a x : ℝ) (hG : 0 ≤ G) (hx : 1 ≤ x)
 DV Lemma 3.3, equations (29)–(30), applied through `L:levy-est` in DOV
 Proposition 10.5. Lean supplies the finite-list count comparison explicitly. -/
 theorem positiveEdge_level_union {Ω E : Type*} [MeasurableSpace Ω] [Fintype E]
-    (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]
+    (μ : MeasureTheory.Measure Ω)
     (events : E → Set Ω) (N b : ℝ) (hb : 0 ≤ b)
     (hcard : (Fintype.card E : ℝ) ≤ N)
     (htail : ∀ e, μ.real (events e) ≤ b) :

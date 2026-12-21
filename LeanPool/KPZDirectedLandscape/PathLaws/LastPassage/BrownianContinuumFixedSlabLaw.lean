@@ -24,7 +24,7 @@ namespace PathLaws.DL
 `brownian_fixed_slab_readout_identity` and `brownianAffineRows_joint_law`
 (DOV `D:directed-landscape`). -/
 theorem brownian_fixed_slab_finite_law {Ω : Type*} [MeasurableSpace Ω]
-    (μ : Measure Ω) [IsProbabilityMeasure μ] (B : ℤ → Ω → C(ℝ, ℝ))
+    (μ : Measure Ω) (B : ℤ → Ω → C(ℝ, ℝ))
     (hB : ∀ j, IsTwoSidedBrownianReal (B j) μ) (hind : iIndepFun B μ)
     {m : ℕ} (x y : Fin m → ℝ) (n t s : ℝ) (hn : 1 ≤ n) (hts : t < s)
     (hd : 1 ≤ ⌊s * n⌋ - ⌊t * n⌋)
@@ -77,7 +77,7 @@ theorem brownian_fixed_slab_finite_law {Ω : Type*} [MeasurableSpace Ω]
     simp only [brownianAffinePath, ContinuousMap.smul_apply, smul_eq_mul,
       ContinuousMap.comp_apply, reanchorPath, ContinuousMap.coe_mk]
     rw [add_comm (L * u) t, sub_eq_add_neg, div_eq_mul_inv]
-    ring
+    ring_nf
   have he : (fun ω i => brownianPublicContinuumReadout B n (x i) (y i) t s hn hts
       (by omega) (ho i) ω) = F ∘ R := by
     funext ω i

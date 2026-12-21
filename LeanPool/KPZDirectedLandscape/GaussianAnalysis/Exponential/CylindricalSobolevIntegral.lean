@@ -234,7 +234,7 @@ theorem has_derivative_congr {H Ω : Type*} [NormedAddCommGroup H]
 /-- Finite linear combinations obey the derivative rule; pinned ZH-E6 §7.5, graph-norm integration
 in (15). -/
 theorem has_derivative_linear {H Ω : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
-    [CompleteSpace H] [MeasurableSpace Ω] (P : Measure Ω) (W : H → Ω → ℝ)
+ [MeasurableSpace Ω] (P : Measure Ω) (W : H → Ω → ℝ)
     (hW : IsIsonormalProcess P W) {m : ℕ} (f : Fin m → Ω → ℝ) (D : Fin m → Ω → H)
     (hf : ∀ j, hasMalliavinDerivative P W (f j) (D j))
     (L : (Fin m → ℝ) →L[ℝ] ℝ) :

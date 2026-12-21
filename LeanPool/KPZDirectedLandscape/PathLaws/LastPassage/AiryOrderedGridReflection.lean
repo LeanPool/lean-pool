@@ -50,7 +50,7 @@ private theorem reflected_weighted_fredholm {d : ℕ} (y : Fin d → ℝ)
 -- The literal count mask follows the same reversal as its clock and PGF
 -- variable, while the parabolic cutoff is unchanged by negating the clock.
 private theorem count_fredholm_reflection {d r : ℕ} (y : Fin d → ℝ)
-    (u : Fin d → Fin r → ℝ) (s : Fin (d*r) → ℝ) :
+    (u : Fin d → Fin r → ℝ) (s : Fin (d * r) → ℝ) :
     (∑' m : ℕ, (-1 : ℝ)^m / m.factorial *
       ∫ v : Fin m → Fin d × ℝ,
         (Matrix.of fun i j =>
@@ -68,8 +68,8 @@ private theorem count_fredholm_reflection {d r : ℕ} (y : Fin d → ℝ)
             s (finProdFinEquiv ((v j).1, a)) else 1)).det
         ∂(Measure.pi fun _ => (Measure.count : Measure (Fin d)).prod volume) := by
   classical
-  let e : Fin d × Fin r ≃ Fin (d*r) := finProdFinEquiv
-  let s' : Fin (d*r) → ℝ := fun a => s (e ((e.symm a).1.rev, (e.symm a).2))
+  let e : Fin d × Fin r ≃ Fin (d * r) := finProdFinEquiv
+  let s' : Fin (d * r) → ℝ := fun a => s (e ((e.symm a).1.rev, (e.symm a).2))
   let w : Fin d × ℝ → ℝ := fun p =>
     1 - ∏ a : Fin r, if u p.1 a + (y p.1)^2 < p.2 then s (e (p.1, a)) else 1
   calc
@@ -101,8 +101,8 @@ private theorem count_fredholm_reflection {d r : ℕ} (y : Fin d → ℝ)
 
 
 -- Reverse only the clock part of a flattened grid coordinate.
-private def reflectedGridIndex (d r : ℕ) : Equiv.Perm (Fin (d*r)) := by
-  let f : Fin (d*r) → Fin (d*r) := fun a => finProdFinEquiv
+private def reflectedGridIndex (d r : ℕ) : Equiv.Perm (Fin (d * r)) := by
+  let f : Fin (d * r) → Fin (d * r) := fun a => finProdFinEquiv
     (((finProdFinEquiv.symm a).1).rev, (finProdFinEquiv.symm a).2)
   have hf : Function.Involutive f := by
     intro a
@@ -119,8 +119,8 @@ private theorem reflectedGridIndex_involutive (d r : ℕ) :
   simp only [Equiv.symm_apply_apply, Fin.rev_rev, Prod.mk.eta, Equiv.apply_symm_apply]
 
 -- The same involution transports a whole count vector.
-private def reflectedCountVector (d r : ℕ) : Equiv.Perm (Fin (d*r) → ℕ) := by
-  let f : (Fin (d*r) → ℕ) → (Fin (d*r) → ℕ) := fun c a => c (reflectedGridIndex d r a)
+private def reflectedCountVector (d r : ℕ) : Equiv.Perm (Fin (d * r) → ℕ) := by
+  let f : (Fin (d * r) → ℕ) → (Fin (d * r) → ℕ) := fun c a => c (reflectedGridIndex d r a)
   have hf : Function.Involutive f := by
     intro c
     funext a
@@ -136,7 +136,7 @@ private theorem reflectedCountVector_involutive (d r : ℕ) :
 -- Reindex both the outer sum over counts and the finite product of PGF
 -- variables. No summability is needed for this equivalence of tsums.
 private theorem reflected_count_pgf_reindex {d r : ℕ}
-    (q : (Fin (d*r) → ℕ) → ℝ) (s : Fin (d*r) → ℝ) :
+    (q : (Fin (d * r) → ℕ) → ℝ) (s : Fin (d * r) → ℝ) :
     (∑' c, q (reflectedCountVector d r c) * ∏ a, s a ^ c a) =
       ∑' c, q c * ∏ a, s (reflectedGridIndex d r a) ^ c a := by
   classical
@@ -152,26 +152,26 @@ private theorem reflected_count_pgf_reindex {d r : ℕ}
       rw [hE]
       congr 1
       change (∏ a, s a ^ c (P a)) = ∏ a, s (P a) ^ c a
-      have hh (a : Fin (d*r)) : P (P a) = a := reflectedGridIndex_involutive d r a
+      have hh (a : Fin (d * r)) : P (P a) = a := reflectedGridIndex_involutive d r a
       simpa only [hh] using (Equiv.prod_comp P (fun a => s (P a) ^ c a))
 
 
 -- Reindex the finite rank-bounded orthant together with its mass argument.
 private theorem reflected_count_orthant_reindex {d r : ℕ}
-    (q : (Fin (d*r) → ℕ) → ℝ) (b : Fin (d*r) → ℕ) :
+    (q : (Fin (d * r) → ℕ) → ℝ) (b : Fin (d * r) → ℕ) :
     (∑ c ∈ Finset.univ.pi (fun a => Finset.Iic (b (reflectedGridIndex d r a))),
       q (fun a => c (reflectedGridIndex d r a) (Finset.mem_univ _))) =
     ∑ c ∈ Finset.univ.pi (fun a => Finset.Iic (b a)),
       q (fun a => c a (Finset.mem_univ a)) := by
   classical
   let P := reflectedGridIndex d r
-  let F := fun (c : ∀ a : Fin (d*r), a ∈ (Finset.univ : Finset _) → ℕ)
-    (a : Fin (d*r)) (_ : a ∈ (Finset.univ : Finset _)) => c (P a) (Finset.mem_univ _)
-  have hP (a : Fin (d*r)) : P (P a) = a := reflectedGridIndex_involutive d r a
-  have hFF (c : ∀ a : Fin (d*r), a ∈ (Finset.univ : Finset _) → ℕ) : F (F c) = c := by
+  let F := fun (c : ∀ a : Fin (d * r), a ∈ (Finset.univ : Finset _) → ℕ)
+    (a : Fin (d * r)) (_ : a ∈ (Finset.univ : Finset _)) => c (P a) (Finset.mem_univ _)
+  have hP (a : Fin (d * r)) : P (P a) = a := reflectedGridIndex_involutive d r a
+  have hFF (c : ∀ a : Fin (d * r), a ∈ (Finset.univ : Finset _) → ℕ) : F (F c) = c := by
     funext a ha
     simp only [F, hP]
-  have hmem (c : ∀ a : Fin (d*r), a ∈ (Finset.univ : Finset _) → ℕ) :
+  have hmem (c : ∀ a : Fin (d * r), a ∈ (Finset.univ : Finset _) → ℕ) :
       c ∈ Finset.univ.pi (fun a => Finset.Iic (b (P a))) ↔
       F c ∈ Finset.univ.pi (fun a => Finset.Iic (b a)) := by
     simp only [Finset.mem_pi, Finset.mem_Iic, F]
@@ -197,18 +197,18 @@ private theorem reflected_count_orthant_reindex {d r : ℕ}
 -- Uniqueness identifies the reflected count law once its reindexed PGF
 -- agrees with the original count law on the positive unit cube.
 private theorem reflected_count_mass_eq {d r : ℕ}
-    (p q : (Fin (d*r) → ℕ) → ℝ)
+    (p q : (Fin (d * r) → ℕ) → ℝ)
     (hp : ∀ c, 0 ≤ p c) (hq : ∀ c, 0 ≤ q c)
     (hps : Summable p) (hqs : Summable q)
     (hpm : ∑' c, p c = 1) (hqm : ∑' c, q c = 1)
-    (hpgf : ∀ s : Fin (d*r) → ℝ, (∀ a, 0 < s a) → (∀ a, s a ≤ 1) →
+    (hpgf : ∀ s : Fin (d * r) → ℝ, (∀ a, 0 < s a) → (∀ a, s a ≤ 1) →
       (∑' c, p c * ∏ a, s (reflectedGridIndex d r a) ^ c a) =
         ∑' c, q c * ∏ a, s a ^ c a) :
     (fun c => p (reflectedCountVector d r c)) = q := by
   let E := reflectedCountVector d r
   have hs : Summable (fun c => p (E c)) := E.summable_iff.mpr hps
   have hm : (∑' c, p (E c)) ≤ 1 := (E.tsum_eq p).trans_le hpm.le
-  apply multicount_eq_of_pgf (d*r) _ q (fun c => hp (E c)) hq hs hqs hm hqm.le
+  apply multicount_eq_of_pgf (d * r) _ q (fun c => hp (E c)) hq hs hqs hm hqm.le
   intro s hs₀ hs₁
   exact (reflected_count_pgf_reindex p s).trans (hpgf s hs₀ hs₁)
 
@@ -218,12 +218,12 @@ private theorem reflected_count_mass_eq {d r : ℕ}
 private theorem reflected_finite_cdf_common_limit {d r : ℕ}
     (y : Fin d → ℝ) (hy : StrictMono y) (rank : Fin d → Fin r → ℕ)
     (u : Fin d → Fin r → ℝ) :
-    let e : Fin d × Fin r ≃ Fin (d*r) := finProdFinEquiv
+    let e : Fin d × Fin r ≃ Fin (d * r) := finProdFinEquiv
     let cdf (t : Fin d → ℝ) (R : Fin d → Fin r → ℕ)
         (v : Fin d → Fin r → ℝ) (m : ℕ) :=
-      if h : ∀ a : Fin (d*r), R (e.symm a).1 (e.symm a).2 < m + 1 then
+      if h : ∀ a : Fin (d * r), R (e.symm a).1 (e.symm a).2 < m + 1 then
         (rescaledBrownianMelonLaw (⟨m+1, Nat.zero_lt_succ m⟩ : ℕ+)).toMeasure.real
-          {f | ∀ a : Fin (d*r), f ⟨R (e.symm a).1 (e.symm a).2, h a⟩
+          {f | ∀ a : Fin (d * r), f ⟨R (e.symm a).1 (e.symm a).2, h a⟩
             (t (e.symm a).1) ≤ v (e.symm a).1 (e.symm a).2}
       else 0
     ∃ p : ℝ, Tendsto (cdf y rank u) atTop (𝓝 p) ∧
@@ -248,7 +248,7 @@ private theorem reflected_finite_cdf_common_limit {d r : ℕ}
   have heq : (fun c => p (reflectedCountVector d r c)) = q := by
     apply reflected_count_mass_eq p q hp hq hps hqs hpm hqm
     intro s hs hs1
-    let s' : Fin (d*r) → ℝ := fun a => s (reflectedGridIndex d r a)
+    let s' : Fin (d * r) → ℝ := fun a => s (reflectedGridIndex d r a)
     have hs' : ∀ a, 0 < s' a := fun a => hs _
     have hs1' : ∀ a, s' a ≤ 1 := fun a => hs1 _
     have h := (hpgfp s' hs' hs1').2
@@ -261,11 +261,11 @@ private theorem reflected_finite_cdf_common_limit {d r : ℕ}
     simp only [s', hindex]
     exact count_fredholm_reflection y u s
   -- Reindex the bounded rank orthant with the same involution.
-  let b : Fin (d*r) → ℕ := fun a => rank (e.symm a).1 (e.symm a).2
+  let b : Fin (d * r) → ℕ := fun a => rank (e.symm a).1 (e.symm a).2
   let P := reflectedGridIndex d r
   let E := reflectedCountVector d r
-  have hP (a : Fin (d*r)) : P (P a) = a := reflectedGridIndex_involutive d r a
-  have hdecode (a : Fin (d*r)) :
+  have hP (a : Fin (d * r)) : P (P a) = a := reflectedGridIndex_involutive d r a
+  have hdecode (a : Fin (d * r)) :
       b (P a) = rank (e.symm a).1.rev (e.symm a).2 := by
     change rank (finProdFinEquiv.symm (finProdFinEquiv
       ((finProdFinEquiv.symm a).1.rev, (finProdFinEquiv.symm a).2))).1
@@ -293,7 +293,7 @@ private theorem reflected_finite_cdf_common_limit {d r : ℕ}
 -- rectangles, after reversing the reflected rectangle corner.
 private theorem reflected_rectangles_common_limit {d r N : ℕ}
     (y : Fin d → ℝ) (hy : StrictMono y) (rank : Fin d → Fin r → ℕ)
-    (hN : ∀ i j, rank i j < N + 1) (a : Fin (d*r) → ℝ) :
+    (hN : ∀ i j, rank i j < N + 1) (a : Fin (d * r) → ℝ) :
     ∃ p : ℝ≥0∞,
       Tendsto (fun m => (orderedRectangleLaw y rank hN m).toMeasure
         (Set.pi Set.univ (fun i => Set.Iic (a i)))) atTop (𝓝 p) ∧
@@ -302,16 +302,16 @@ private theorem reflected_rectangles_common_limit {d r N : ℕ}
           (fun i j => rank i.rev j) (fun i j => hN i.rev j) m).toMeasure
         (Set.pi Set.univ (fun i => Set.Iic (a (reflectedGridIndex d r i))))) atTop (𝓝 p) := by
   classical
-  let e : Fin d × Fin r ≃ Fin (d*r) := finProdFinEquiv
+  let e : Fin d × Fin r ≃ Fin (d * r) := finProdFinEquiv
   let u : Fin d → Fin r → ℝ := fun i j => a (e (i,j))
-  let b : Fin (d*r) → ℝ := fun i => a (reflectedGridIndex d r i)
+  let b : Fin (d * r) → ℝ := fun i => a (reflectedGridIndex d r i)
   obtain ⟨p, hp, hp'⟩ := reflected_finite_cdf_common_limit y hy rank u
   have hreal : Tendsto (fun m => (orderedRectangleLaw y rank hN m).toMeasure.real
       (Set.pi Set.univ (fun i => Set.Iic (a i)))) atTop (𝓝 p) := by
     have h := hp.comp (tendsto_add_atTop_nat N)
     apply h.congr'
     filter_upwards with m
-    have hr : ∀ i : Fin (d*r), rank (e.symm i).1 (e.symm i).2 < (m+N)+1 := by
+    have hr : ∀ i : Fin (d * r), rank (e.symm i).1 (e.symm i).2 < (m + N)+1 := by
       intro i
       have h := hN (e.symm i).1 (e.symm i).2
       omega
@@ -327,7 +327,7 @@ private theorem reflected_rectangles_common_limit {d r N : ℕ}
     have h := hp'.comp (tendsto_add_atTop_nat N)
     apply h.congr'
     filter_upwards with m
-    have hr : ∀ i : Fin (d*r), rank (e.symm i).1.rev (e.symm i).2 < (m+N)+1 := by
+    have hr : ∀ i : Fin (d * r), rank (e.symm i).1.rev (e.symm i).2 < (m + N)+1 := by
       intro i
       have h := hN (e.symm i).1.rev (e.symm i).2
       omega
@@ -364,8 +364,8 @@ theorem orderedRectangleLaw_tendsto_time_reflection {d r N : ℕ}
   classical
   intro e
   let P := reflectedGridIndex d r
-  let T : (Fin (d*r) → ℝ) → (Fin (d*r) → ℝ) := fun v a => v (P a)
-  have hP (a : Fin (d*r)) : P (P a) = a := reflectedGridIndex_involutive d r a
+  let T : (Fin (d * r) → ℝ) → (Fin (d * r) → ℝ) := fun v a => v (P a)
+  have hP (a : Fin (d * r)) : P (P a) = a := reflectedGridIndex_involutive d r a
   have hT : Continuous T := continuous_pi fun a => continuous_apply (P a)
   have hy' : StrictMono (fun i : Fin d => -y i.rev) := by
     intro i j hij
@@ -377,7 +377,7 @@ theorem orderedRectangleLaw_tendsto_time_reflection {d r N : ℕ}
         (fun i j => rank i.rev j) (fun i j => hN i.rev j) m).map T)
       atTop (𝓝 (Q.map T)) :=
     ProbabilityMeasure.tendsto_map_of_tendsto_of_continuous _ _ hQ hT
-  have hpre (μ : ProbabilityMeasure (Fin (d*r) → ℝ)) (a : Fin (d*r) → ℝ) :
+  have hpre (μ : ProbabilityMeasure (Fin (d * r) → ℝ)) (a : Fin (d * r) → ℝ) :
       (μ.map T).toMeasure (Set.pi Set.univ (fun i => Set.Iic (a i))) =
       μ.toMeasure (Set.pi Set.univ (fun i => Set.Iic (a (P i)))) := by
     have hs : MeasurableSet (Set.pi Set.univ (fun i => Set.Iic (a i))) :=

@@ -190,7 +190,7 @@ theorem bounded_gradient_smoothing {E : Type*} [NormedAddCommGroup E] [NormedSpa
 /-- Bounded-gradient C¹ composition, including tests with linear growth; pinned ZH-E6 §7.5,
 derivative of T_L before (17). -/
 theorem chain_provider {H Ω : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
-    [CompleteSpace H] [MeasurableSpace Ω] (P : Measure Ω) (W : H → Ω → ℝ)
+ [MeasurableSpace Ω] (P : Measure Ω) (W : H → Ω → ℝ)
     (hW : IsIsonormalProcess P W) {m : ℕ} (f : Fin m → Ω → ℝ) (D : Fin m → Ω → H)
     (hf : ∀ j, hasMalliavinDerivative P W (f j) (D j)) (test : BoundedGradientTest m) :
     hasMalliavinDerivative P W (fun sample => test.val (fun j => f j sample))
