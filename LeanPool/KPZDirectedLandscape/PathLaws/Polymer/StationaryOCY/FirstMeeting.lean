@@ -266,26 +266,26 @@ theorem integral_first_meeting_zero_antisymmetric {β : PositiveReal} {n : ℕ}
 piece, after any finite prefix. Both replica disintegrations are iterated
 with their actual new spatial starts; R, `sw_cond`, `sw_prime`, `sw_postp`. -/
 theorem integral_first_meeting_suffix_antisymmetric {β : PositiveReal} (n r : ℕ)
-    (M : Model β (n+r+1)) (A : ℝ) (hA : 0 ≤ A)
+    (M : Model β (n + r + 1)) (A : ℝ) (hA : 0 ≤ A)
     (hb : ∀ i t, |M.val i t| ≤ A * (1 + |t| ^ (3 / 4 : ℝ)))
     (y x : ℝ) (hyx : y < x)
-    (f : JumpTimes (n+1) × JumpTimes (n+1) → ℝ) (hf : Measurable f)
+    (f : JumpTimes (n + 1) × JumpTimes (n + 1) → ℝ) (hf : Measurable f)
     (C : ℝ) (hC : ∀ z, |f z| ≤ C) (hanti : ∀ z, f z.swap = -f z) :
     IntegrableOn (fun z => f (tailPositions n r y z.1, tailPositions n r x z.2))
-      (firstMeetingEvent (n+r+1) y x ⟨r,by omega⟩) ((Q M y 0).prod (Q M x 0)) ∧
-    (∫ z in firstMeetingEvent (n+r+1) y x ⟨r,by omega⟩,
+      (firstMeetingEvent (n + r + 1) y x ⟨r,by omega⟩) ((Q M y 0).prod (Q M x 0)) ∧
+    (∫ z in firstMeetingEvent (n + r + 1) y x ⟨r,by omega⟩,
       f (tailPositions n r y z.1,tailPositions n r x z.2) ∂(Q M y 0).prod (Q M x 0)) = 0 := by
   have hCn : 0 ≤ C := (abs_nonneg (f (fun _ => 0,fun _ => 0))).trans (hC _)
   induction r generalizing y x with
   | zero =>
       -- At the meeting entrance the memoryless switch gives exchange symmetry.
-      let g := fun z : JumpTimes (n+1) × JumpTimes (n+1) =>
+      let g := fun z : JumpTimes (n + 1) × JumpTimes (n + 1) =>
         f ((fun i => x+z.1 i),(fun i => x+z.2 i))
       have hg : Measurable g := hf.comp (by fun_prop)
       have hga z : g z.swap = -g z := hanti ((fun i => x+z.1 i),(fun i => x+z.2 i))
       have ht := integral_first_meeting_zero_antisymmetric M y x hyx 0
         (by change 0 < n + 1; omega) g hg C (fun z => hC _) hga
-      have he (z : JumpTimes (n+1) × JumpTimes (n+1)) :
+      have he (z : JumpTimes (n + 1) × JumpTimes (n + 1)) :
           g ((fun i => z.1 i-(x-y)),z.2) = f (tailPositions n 0 y z.1,tailPositions n 0 x z.2) := by
         apply congrArg f
         apply Prod.ext <;> funext i <;> dsimp only [g,tailPositions]
@@ -322,20 +322,21 @@ theorem integral_first_meeting_suffix_antisymmetric {β : PositiveReal} (n r : �
       exact Eventually.of_forall fun t => by
         apply integral_eq_zero_of_ae
         filter_upwards [ae_firstJumpLaw_pos M A hA hb x] with s hs
-        let τ : Measure (JumpTimes (n+r+1) × JumpTimes (n+r+1)) :=
+        let τ : Measure (JumpTimes (n + r + 1) × JumpTimes (n + r + 1)) :=
           (Q (upperModel M A hA hb) (y+t) 0).prod (Q (upperModel M A hA hb) (x+s) 0)
-        change (∫ z, g (firstJumpEquiv (n+r+1) (t,z.1),firstJumpEquiv (n+r+1) (s,z.2)) ∂τ) = 0
+        change (∫ z, g (firstJumpEquiv (n + r + 1) (t, z.1),
+          firstJumpEquiv (n + r + 1) (s, z.2)) ∂τ) = 0
         by_cases hpre : y+t < x
         · have horder : y+t < x+s := hpre.trans (lt_add_of_pos_right x hs)
-          have he (z : JumpTimes (n+r+1) × JumpTimes (n+r+1)) :
-              g (firstJumpEquiv (n+r+1) (t,z.1),firstJumpEquiv (n+r+1) (s,z.2)) =
-              (firstMeetingEvent (n+r+1) (y+t) (x+s) ⟨r,by omega⟩).indicator
+          have he (z : JumpTimes (n + r + 1) × JumpTimes (n + r + 1)) :
+              g (firstJumpEquiv (n + r + 1) (t,z.1),firstJumpEquiv (n + r + 1) (s,z.2)) =
+              (firstMeetingEvent (n + r + 1) (y+t) (x+s) ⟨r,by omega⟩).indicator
                 (fun z => f (tailPositions n r (y+t) z.1,tailPositions n r (x+s) z.2)) z := by
-            have hev : (firstJumpEquiv (n+r+1) (t,z.1),firstJumpEquiv (n+r+1) (s,z.2)) ∈ E ↔
-                z ∈ firstMeetingEvent (n+r+1) (y+t) (x+s) ⟨r,by omega⟩ := by
+            have hev : (firstJumpEquiv (n + r + 1) (t,z.1),firstJumpEquiv (n + r + 1) (s,z.2)) ∈ E ↔
+                z ∈ firstMeetingEvent (n + r + 1) (y+t) (x+s) ⟨r,by omega⟩ := by
               exact (firstMeetingEvent_peel y x t s z.1 z.2 ⟨r,by omega⟩).trans (and_iff_right hpre)
             dsimp only [g]
-            by_cases hz : z ∈ firstMeetingEvent (n+r+1) (y+t) (x+s) ⟨r,by omega⟩
+            by_cases hz : z ∈ firstMeetingEvent (n + r + 1) (y+t) (x+s) ⟨r,by omega⟩
             · rw [indicator_of_mem (hev.mpr hz),indicator_of_mem
               hz,tailPositions_peel,tailPositions_peel]
             · rw [indicator_of_notMem (fun hh => hz (hev.mp hh)),indicator_of_notMem hz]
@@ -344,14 +345,14 @@ theorem integral_first_meeting_suffix_antisymmetric {β : PositiveReal} (n r : �
           exact (ih (upperModel M A hA hb) (fun i u => hb i.succ u) (y+t) (x+s) horder).2
         · apply integral_eq_zero_of_ae
           exact Eventually.of_forall fun z => by
-            change g (firstJumpEquiv (n+r+1) (t,z.1),firstJumpEquiv (n+r+1) (s,z.2)) = 0
+            change g (firstJumpEquiv (n + r + 1) (t,z.1),firstJumpEquiv (n + r + 1) (s,z.2)) = 0
             apply indicator_of_notMem
             exact fun hh => hpre ((firstMeetingEvent_peel y x t s z.1 z.2 ⟨r,by omega⟩).mp hh).1
 
 
 /-- Every same-level future sign cancels on a first-meeting piece; R, `sw_kmem`, `sw_post0`. -/
 theorem integral_first_meeting_sign {β : PositiveReal} {m : ℕ} (M : Model β m)
-    (A : ℝ) (hA : 0 ≤ A) (hb : ∀ i t, |M.val i t| ≤ A * (1+|t|^(3/4:ℝ)))
+    (A : ℝ) (hA : 0 ≤ A) (hb : ∀ i t, |M.val i t| ≤ A * (1 + |t| ^ (3 / 4 : ℝ)))
     (y x : ℝ) (hyx : y < x) (j i : Fin m) (hji : j ≤ i) :
     IntegrableOn (fun z => Real.sign (y+jump z.1 i.succ-(x+jump z.2 i.succ)))
       (firstMeetingEvent m y x j) ((Q M y 0).prod (Q M x 0)) ∧
@@ -361,13 +362,13 @@ theorem integral_first_meeting_sign {β : PositiveReal} {m : ℕ} (M : Model β 
   obtain ⟨n,hm⟩ : ∃ n, m=n+r+1 := ⟨m-r-1,by omega⟩
   subst m
   have hri : r ≤ i.val := hji
-  let p : Fin (n+1) := ⟨i.val-r,by omega⟩
-  let f := fun z : JumpTimes (n+1) × JumpTimes (n+1) => Real.sign (z.1 p-z.2 p)
+  let p : Fin (n + 1) := ⟨i.val-r,by omega⟩
+  let f := fun z : JumpTimes (n + 1) × JumpTimes (n + 1) => Real.sign (z.1 p-z.2 p)
   have hf : Measurable f := measurable_real_sign.comp (by fun_prop)
   have ha z : f z.swap = -f z := by dsimp only [f,Prod.swap]; rw [← neg_sub,Real.sign_neg]
   have ht := integral_first_meeting_suffix_antisymmetric n r M A hA hb y x hyx f hf 1
     (fun z => abs_real_sign_le_one _) ha
-  have he (z : JumpTimes (n+r+1) × JumpTimes (n+r+1)) :
+  have he (z : JumpTimes (n + r + 1) × JumpTimes (n + r + 1)) :
       f (tailPositions n r y z.1,tailPositions n r x z.2) =
       Real.sign (y+jump z.1 i.succ-(x+jump z.2 i.succ)) := by
     change Real.sign (tailPositions n r y z.1 p-tailPositions n r x z.2 p) = _
@@ -377,7 +378,7 @@ theorem integral_first_meeting_sign {β : PositiveReal} {m : ℕ} (M : Model β 
 
 /-- Every bulk four-sign term strictly after first meeting cancels; R, `sw_postp`, `sw_post0`. -/
 theorem integral_fourSign_after_first_meeting {β : PositiveReal} {m : ℕ} (M : Model β m)
-    (A : ℝ) (hA : 0 ≤ A) (hb : ∀ i t, |M.val i t| ≤ A * (1+|t|^(3/4:ℝ)))
+    (A : ℝ) (hA : 0 ≤ A) (hb : ∀ i t, |M.val i t| ≤ A * (1 + |t| ^ (3 / 4 : ℝ)))
     (y x : ℝ) (hyx : y < x) (j i : Fin m) (hji : j < i) :
     IntegrableOn (fun z => fourSign (y+jump z.1 i.castSucc) (y+jump z.1 i.succ)
       (x+jump z.2 i.castSucc) (x+jump z.2 i.succ)) (firstMeetingEvent m y x j)
@@ -389,12 +390,12 @@ theorem integral_fourSign_after_first_meeting {β : PositiveReal} {m : ℕ} (M :
   obtain ⟨n,hm⟩ : ∃ n, m=n+r+1 := ⟨m-r-1,by omega⟩
   subst m
   have hri : r < i.val := hji
-  let a : Fin (n+r+1) := ⟨i.val-1,by omega⟩
+  let a : Fin (n + r + 1) := ⟨i.val-1,by omega⟩
   have hai : a.succ=i.castSucc := Fin.ext (by change i.val-1+1=i.val; omega)
   have hra : r ≤ a.val := by change r ≤ i.val-1; omega
-  let p : Fin (n+1) := ⟨a.val-r,by dsimp only [a]; omega⟩
-  let q : Fin (n+1) := ⟨i.val-r,by omega⟩
-  let f := fun z : JumpTimes (n+1) × JumpTimes (n+1) => fourSign (z.1 p) (z.1 q) (z.2 p) (z.2 q)
+  let p : Fin (n + 1) := ⟨a.val-r,by dsimp only [a]; omega⟩
+  let q : Fin (n + 1) := ⟨i.val-r,by omega⟩
+  let f := fun z : JumpTimes (n + 1) × JumpTimes (n + 1) => fourSign (z.1 p) (z.1 q) (z.2 p) (z.2 q)
   have hf : Measurable f := by
     unfold f fourSign
     exact (((measurable_real_sign.comp (by fun_prop)).sub (measurable_real_sign.comp (by
@@ -402,7 +403,7 @@ theorem integral_fourSign_after_first_meeting {β : PositiveReal} {m : ℕ} (M :
       (measurable_real_sign.comp (by fun_prop))).add (measurable_real_sign.comp (by fun_prop))
   have ht := integral_first_meeting_suffix_antisymmetric n r M A hA hb y x hyx f hf 4
     (fun z => abs_fourSign_le_four _ _ _ _) (fun z => fourSign_antisymm _ _ _ _)
-  have he (z : JumpTimes (n+r+1) × JumpTimes (n+r+1)) :
+  have he (z : JumpTimes (n + r + 1) × JumpTimes (n + r + 1)) :
       f (tailPositions n r y z.1,tailPositions n r x z.2) =
       fourSign (y+jump z.1 i.castSucc) (y+jump z.1 i.succ)
         (x+jump z.2 i.castSucc) (x+jump z.2 i.succ) := by
@@ -417,7 +418,7 @@ theorem integral_fourSign_after_first_meeting {β : PositiveReal} {m : ℕ} (M :
 /-- Summing the first-meeting cancellations gives the bulk and terminal
 identities for left-to-right starts; R, `quen_b`, `quen_t`. -/
 theorem quenched_signs_of_lt {β : PositiveReal} {m : ℕ} (M : Model β m)
-    (A : ℝ) (hA : 0 ≤ A) (hb : ∀ i t, |M.val i t| ≤ A * (1+|t|^(3/4:ℝ)))
+    (A : ℝ) (hA : 0 ≤ A) (hb : ∀ i t, |M.val i t| ≤ A * (1 + |t| ^ (3 / 4 : ℝ)))
     (y x : ℝ) (hyx : y < x) :
     let μ : Measure (JumpTimes m × JumpTimes m) := (Q M y 0).prod (Q M x 0)
     Integrable (bulkSign m y x) μ ∧ Integrable (terminalSign m y x) μ ∧
@@ -503,7 +504,7 @@ theorem quenched_signs_of_lt {β : PositiveReal} {m : ℕ} (M : Model β m)
 /-- Both quenched identities for either order of distinct starts, using
 replica exchange for the reversed order; R, `quen_b`, `quen_t`. -/
 theorem quenched_signs {β : PositiveReal} {m : ℕ} (M : Model β m)
-    (A : ℝ) (hA : 0 ≤ A) (hb : ∀ i t, |M.val i t| ≤ A * (1+|t|^(3/4:ℝ)))
+    (A : ℝ) (hA : 0 ≤ A) (hb : ∀ i t, |M.val i t| ≤ A * (1 + |t| ^ (3 / 4 : ℝ)))
     (y x : ℝ) (hne : y ≠ x) :
     let μ : Measure (JumpTimes m × JumpTimes m) := (Q M y 0).prod (Q M x 0)
     Integrable (bulkSign m y x) μ ∧ Integrable (terminalSign m y x) μ ∧
@@ -557,7 +558,7 @@ theorem quenched_signs {β : PositiveReal} {m : ℕ} (M : Model β m)
 
 /-- The quenched bulk first-meeting identity; R, `quen_b`. -/
 theorem quen_b {β : PositiveReal} {m : ℕ} (M : Model β m) (A : ℝ) (hA : 0 ≤ A)
-    (hb : ∀ i t, |M.val i t| ≤ A * (1+|t|^(3/4:ℝ))) (y x : ℝ) (hne : y ≠ x) :
+    (hb : ∀ i t, |M.val i t| ≤ A * (1 + |t| ^ (3 / 4 : ℝ))) (y x : ℝ) (hne : y ≠ x) :
     let μ : Measure (JumpTimes m × JumpTimes m) := (Q M y 0).prod (Q M x 0)
     Integrable (bulkSign m y x) μ ∧
       (∫ z, bulkSign m y x z ∂μ) = Real.sign (y-x)*(μ (meetingEvent m y x)).toReal := by
@@ -565,7 +566,7 @@ theorem quen_b {β : PositiveReal} {m : ℕ} (M : Model β m) (A : ℝ) (hA : 0 
 
 /-- The quenched terminal no-meeting identity; R, `quen_t`. -/
 theorem quen_t {β : PositiveReal} {m : ℕ} (M : Model β m) (A : ℝ) (hA : 0 ≤ A)
-    (hb : ∀ i t, |M.val i t| ≤ A * (1+|t|^(3/4:ℝ))) (y x : ℝ) (hne : y ≠ x) :
+    (hb : ∀ i t, |M.val i t| ≤ A * (1 + |t| ^ (3 / 4 : ℝ))) (y x : ℝ) (hne : y ≠ x) :
     let μ : Measure (JumpTimes m × JumpTimes m) := (Q M y 0).prod (Q M x 0)
     Integrable (terminalSign m y x) μ ∧
       (∫ z, terminalSign m y x z ∂μ) = Real.sign (y-x)*(μ (meetingEvent m y x)ᶜ).toReal := by
@@ -573,7 +574,7 @@ theorem quen_t {β : PositiveReal} {m : ℕ} (M : Model β m) (A : ℝ) (hA : 0 
 
 /-- Adding bulk and terminal contributions gives the quenched constant identity; R, `quen_c`. -/
 theorem quen_c {β : PositiveReal} {m : ℕ} (M : Model β m) (A : ℝ) (hA : 0 ≤ A)
-    (hb : ∀ i t, |M.val i t| ≤ A * (1+|t|^(3/4:ℝ))) (y x : ℝ) (hne : y ≠ x) :
+    (hb : ∀ i t, |M.val i t| ≤ A * (1 + |t| ^ (3 / 4 : ℝ))) (y x : ℝ) (hne : y ≠ x) :
     let μ : Measure (JumpTimes m × JumpTimes m) := (Q M y 0).prod (Q M x 0)
     Integrable (fun z => bulkSign m y x z + terminalSign m y x z) μ ∧
       (∫ z, bulkSign m y x z + terminalSign m y x z ∂μ) = Real.sign (y-x) := by
