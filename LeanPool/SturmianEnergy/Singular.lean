@@ -11,6 +11,7 @@ module
 public import LeanPool.SturmianEnergy.Words
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Nat.Find
+import Mathlib.Algebra.Group.Fin.Basic
 
 /-!
 # Sturmian energy — Autonomous classification of binary singular words
@@ -184,9 +185,25 @@ lemma slice_add (x : Word) (i L1 L2 : ℕ) :
     slice x i (L1 + L2) = slice x i L1 ++ slice x (i + L1) L2 := by
   simp only [slice, List.take_add, List.drop_drop]
 
+private theorem slice_take (x : Word) (i : ℕ) {k length : ℕ} (hk : k ≤ length) :
+    (slice x i length).take k = slice x i k := by
+  simp only [slice, List.take_take, Nat.min_eq_left hk]
+
+private theorem slice_split_ends (x : Word) (i middle : ℕ) :
+    slice x i (middle + 2) =
+      (slice x i 1 ++ slice x (i + 1) middle) ++ slice x (i + 1 + middle) 1 := by
+  rw [show middle + 2 = (1 + middle) + 1 by omega, slice_add x i (1 + middle) 1,
+    slice_add x i 1 middle, show i + (1 + middle) = i + 1 + middle by omega]
+
 lemma countA_slice_add (x : Word) (i L1 L2 : ℕ) :
     countA (slice x i (L1 + L2)) = countA (slice x i L1) + countA (slice x (i + L1) L2) := by
   rw [slice_add, countA_append]
+
+private theorem countA_slice_split_ends (x : Word) (i middle : ℕ) :
+    countA (slice x i (middle + 2)) =
+      countA (slice x i 1) + countA (slice x (i + 1) middle) +
+        countA (slice x (i + 1 + middle) 1) := by
+  rw [slice_split_ends, countA_append, countA_append]
 
 private theorem countA_slice_split_first (x : Word) (i : ℕ) {length : ℕ} (h : 1 ≤ length) :
     countA (slice x i length) =
@@ -207,6 +224,17 @@ lemma slice_one {x : Word} {i : ℕ} (hi : i < x.length) :
     subst hk
     rw [slice_getElem (by omega) (by omega)]
     simp
+
+private theorem slice_split_letters {x : Word} {i length : ℕ}
+    (hl : 2 ≤ length) (hbound : i + length ≤ x.length) :
+    slice x i length =
+      [x[i]'(by omega)] ++ slice x (i + 1) (length - 2) ++
+        [x[i + (length - 1)]'(by omega)] := by
+  have h := slice_split_ends x i (length - 2)
+  rw [show length - 2 + 2 = length by omega,
+    show i + 1 + (length - 2) = i + (length - 1) by omega, slice_one (by omega),
+    slice_one (by omega)] at h
+  simpa only [List.append_assoc] using h
 
 lemma countA_slice_one {x : Word} {i : ℕ} (hi : i < x.length) :
     countA (slice x i 1) = if x[i] = Letter.a then 1 else 0 := by
@@ -279,7 +307,7 @@ def IsBalanced (x : Word) : Prop :=
 
 lemma exists_first_diff {p1 p2 : Word} (hlen : p1.length = p2.length) (hne : p1 ≠ p2) :
     ∃ k, ∃ h1 : k < p1.length, ∃ h2 : k < p2.length,
-      (∀ t (ht1 : t < k), p1[t]'(by omega) = p2[t]'(by omega)) ∧ p1[k]'h1 ≠ p2[k]'h2 := by
+      p1.take k = p2.take k ∧ p1[k]'h1 ≠ p2[k]'h2 := by
   classical
   have hex : ∃ k, ∃ h1 : k < p1.length, p1[k]'h1 ≠ p2[k]'(by omega) := by
     by_contra hall
@@ -290,10 +318,13 @@ lemma exists_first_diff {p1 p2 : Word} (hlen : p1.length = p2.length) (hne : p1 
   have hk := Nat.find_spec hex
   rcases hk with ⟨h1, hne_k⟩
   refine ⟨k, h1, by omega, ?_, hne_k⟩
-  intro t ht
-  by_contra hnt
-  have hge := Nat.find_min' hex ⟨by omega, hnt⟩
-  omega
+  apply List.ext_getElem
+  · simp only [List.length_take, hlen]
+  · intro t ht _
+    simp only [List.getElem_take]
+    by_contra hnt
+    have hlt := lt_of_lt_of_le ht (List.length_take_le k p1)
+    exact (not_lt_of_ge (Nat.find_min' hex ⟨by omega, hnt⟩)) hlt
 
 /-! ### 3. Lemma 1: Singularity implies Balancedness -/
 
@@ -431,68 +462,22 @@ theorem isSingular_implies_isBalanced {x : Word} (hx : IsSingular x) : IsBalance
     rcases exists_first_diff (by omega : p1.length = p2.length) hne with ⟨k, hk1, hk2, hpre, hneq⟩
     have hk : k < L - 2 := by omega
     have hpre_eq : slice x (i + 1) k = slice x (j + 1) k := by
-      apply List.ext_getElem
-      · rw [slice_length (by omega), slice_length (by omega)]
-      · intro t ht1 ht2
-        have ht : t < k := by rw [slice_length (by omega)] at ht1; exact ht1
-        have hpt := hpre t ht
-        simp only [p1, p2] at hpt
-        rw [slice_getElem (by omega) (by omega), slice_getElem (by omega) (by omega)] at hpt
-        rw [slice_getElem ht (by omega), slice_getElem ht (by omega)]
-        exact hpt
+      simpa only [p1, p2, slice_take x (i + 1) hk.le, slice_take x (j + 1) hk.le] using hpre
     have hxi_k : p1[k]'hk1 = x[i + 1 + k]'(by omega) := slice_getElem hk (by omega)
     have hxj_k : p2[k]'hk2 = x[j + 1 + k]'(by omega) := slice_getElem hk (by omega)
     rw [hxi_k, hxj_k] at hneq
+    have hci := countA_slice_split_ends x i k
+    have hcj := countA_slice_split_ends x j k
+    rw [countA_slice_one (by omega), countA_slice_one (by omega), hi_head, hpre_eq] at hci
+    rw [countA_slice_one (by omega), countA_slice_one (by omega), hj_head] at hcj
     cases hck1 : x[i + 1 + k]'(by omega) <;> cases hck2 : x[j + 1 + k]'(by omega)
     · exact hneq (by rw [hck1, hck2])
-    · have hci : countA (slice x i (k + 2)) =
-          countA (slice x i 1) + countA (slice x (i + 1) k) + countA (slice x (i + 1 + k) 1) := by
-        have h1 : countA (slice x i (1 + k)) = countA (slice x i 1) + countA (slice x (i + 1) k) :=
-          countA_slice_add x i 1 k
-        have h2 : countA (slice x i ((1 + k) + 1)) =
-            countA (slice x i (1 + k)) + countA (slice x (i + (1 + k)) 1) :=
-          countA_slice_add x i (1 + k) 1
-        have heq1 : (1 + k) + 1 = k + 2 := by omega
-        have heq2 : i + (1 + k) = i + 1 + k := by omega
-        rw [heq1, heq2] at h2
-        omega
-      have hcj : countA (slice x j (k + 2)) =
-          countA (slice x j 1) + countA (slice x (j + 1) k) + countA (slice x (j + 1 + k) 1) := by
-        have h1 : countA (slice x j (1 + k)) = countA (slice x j 1) + countA (slice x (j + 1) k) :=
-          countA_slice_add x j 1 k
-        have h2 : countA (slice x j ((1 + k) + 1)) =
-            countA (slice x j (1 + k)) + countA (slice x (j + (1 + k)) 1) :=
-          countA_slice_add x j (1 + k) 1
-        have heq1 : (1 + k) + 1 = k + 2 := by omega
-        have heq2 : j + (1 + k) = j + 1 + k := by omega
-        rw [heq1, heq2] at h2
-        omega
-      rw [countA_slice_one (by omega), countA_slice_one (by omega), hi_head, hck1] at hci
-      rw [countA_slice_one (by omega), countA_slice_one (by omega), hj_head, hck2] at hcj
-      rw [hpre_eq] at hci
+    · simp [hck1] at hci
+      simp [hck2] at hcj
       have hmin := hL_min (k + 2) (by omega) i j (by omega) (by omega)
-      simp at hci hcj
       omega
-    · have hci : countA (slice x i (k + 2)) =
-          countA (slice x i 1) + countA (slice x (i + 1) k) + countA (slice x (i + 1 + k) 1) := by
-        have h1 := countA_slice_add x i 1 k
-        have h2 := countA_slice_add x i (1 + k) 1
-        have heq1 : (1 + k) + 1 = k + 2 := by omega
-        have heq2 : i + (1 + k) = i + 1 + k := by omega
-        rw [heq1, heq2] at h2
-        omega
-      have hcj : countA (slice x j (k + 2)) =
-          countA (slice x j 1) + countA (slice x (j + 1) k) + countA (slice x (j + 1 + k) 1) := by
-        have h1 := countA_slice_add x j 1 k
-        have h2 := countA_slice_add x j (1 + k) 1
-        have heq1 : (1 + k) + 1 = k + 2 := by omega
-        have heq2 : j + (1 + k) = j + 1 + k := by omega
-        rw [heq1, heq2] at h2
-        omega
-      rw [countA_slice_one (by omega), countA_slice_one (by omega), hi_head, hck1] at hci
-      rw [countA_slice_one (by omega), countA_slice_one (by omega), hj_head, hck2] at hcj
-      rw [hpre_eq] at hci
-      simp at hci hcj
+    · simp [hck1] at hci
+      simp [hck2] at hcj
       have htot_i : countA (slice x i L) =
           countA (slice x i (k + 2)) + countA (slice x (i + (k + 2)) (L - (k + 2))) := by
         have heq : (k + 2) + (L - (k + 2)) = L := by omega
@@ -548,21 +533,10 @@ theorem isSingular_implies_isBalanced {x : Word} (hx : IsSingular x) : IsBalance
       have hmin := hL_min (i - j) (by omega) (j + L) j (by omega) (by omega)
       omega
   have hsi : slice x i L = [Letter.a] ++ p1 ++ [Letter.a] := by
-    have h1 := slice_add x i 1 (L - 2)
-    have h2 := slice_add x i (1 + (L - 2)) 1
-    have heq1 : (1 + (L - 2)) + 1 = L := by omega
-    have heq2 : i + (1 + (L - 2)) = i + (L - 1) := by omega
-    rw [heq1, heq2, h1, slice_one (by omega), slice_one (by omega), hi_head, hi_last] at h2
-    exact h2
+    simpa only [p1, hi_head, hi_last] using slice_split_letters hL2 hi
   have hsj : slice x j L = [Letter.b] ++ p1 ++ [Letter.b] := by
-    have h1 := slice_add x j 1 (L - 2)
-    have h2 := slice_add x j (1 + (L - 2)) 1
-    have heq1 : (1 + (L - 2)) + 1 = L := by omega
-    have heq2 : j + (1 + (L - 2)) = j + (L - 1) := by omega
-    rw [heq1, heq2, h1, slice_one (by omega), slice_one (by omega), hj_head, hj_last] at h2
-    change slice x j L = [Letter.b] ++ p2 ++ [Letter.b] at h2
-    rw [← hp_eq] at h2
-    exact h2
+    rw [hp_eq]
+    simpa only [p2, hj_head, hj_last] using slice_split_letters hL2 hj
   rcases hdisj with hij | hji
   · have hdec := word_decomp_two_disjoint hij hj
     rw [hsi, hsj] at hdec
@@ -662,17 +636,9 @@ theorem isSingular_prefix_max_in_init {x : Word} (hx : IsSingular x)
     have h1 : countA (slice x i 1) ≤ 1 := countA_slice_one_le x i
     omega
   have hmin_pred := hL_min (L - 1) (by omega) (by omega) i (by omega)
-  have hsp0 : countA (slice x 0 L) = countA (slice x 0 (L - 1)) + countA (slice x (L - 1) 1) := by
-    have h := countA_slice_add x 0 (L - 1) 1
-    have heq : (L - 1) + 1 = L := by omega
-    rw [heq, Nat.zero_add] at h
-    exact h
-  have hspi : countA (slice x i L) =
-    countA (slice x i (L - 1)) + countA (slice x (i + (L - 1)) 1) := by
-    have h := countA_slice_add x i (L - 1) 1
-    have heq : (L - 1) + 1 = L := by omega
-    rw [heq] at h
-    exact h
+  have hsp0 := countA_slice_split_last x 0 (show 1 ≤ L by omega)
+  simp only [Nat.zero_add] at hsp0
+  have hspi := countA_slice_split_last x i (show 1 ≤ L by omega)
   have hlast0 : x[L - 1]'(by omega) = Letter.b := by
     by_contra hne
     have ha : x[L - 1]'(by omega) = Letter.a := by
@@ -691,15 +657,9 @@ theorem isSingular_prefix_max_in_init {x : Word} (hx : IsSingular x)
     by_contra hne
     have h0 : countA (slice x i 1) = 0 := by rw [countA_slice_one (by omega)]; simp [hne]
     have h1 : countA (slice x 0 1) = 1 := by rw [countA_slice_one (by omega)]; simp [hx0]
-    have hsp0' : countA (slice x 0 L) = countA (slice x 0 1) + countA (slice x 1 (L - 1)) := by
-      have h := countA_slice_add x 0 1 (L - 1)
-      have heq : 1 + (L - 1) = L := by omega
-      rw [heq, Nat.zero_add] at h; exact h
-    have hspi' : countA (slice x i L) =
-      countA (slice x i 1) + countA (slice x (i + 1) (L - 1)) := by
-      have h := countA_slice_add x i 1 (L - 1)
-      have heq : 1 + (L - 1) = L := by omega
-      rw [heq] at h; exact h
+    have hsp0' := countA_slice_split_first x 0 (show 1 ≤ L by omega)
+    have hspi' := countA_slice_split_first x i (show 1 ≤ L by omega)
+    simp only [Nat.zero_add] at hsp0'
     have hb := hbal (i + 1) 1 (L - 1) (by omega) (by omega)
     omega
   set p1 := slice x 1 (L - 2)
@@ -711,34 +671,13 @@ theorem isSingular_prefix_max_in_init {x : Word} (hx : IsSingular x)
     rcases exists_first_diff (by omega : p1.length = p2.length) hne with ⟨k, hk1, hk2, hpre, hneq⟩
     have hk : k < L - 2 := by omega
     have hpre_eq : slice x 1 k = slice x (i + 1) k := by
-      apply List.ext_getElem
-      · rw [slice_length (by omega), slice_length (by omega)]
-      · intro t ht1 ht2
-        have ht : t < k := by rw [slice_length (by omega)] at ht1; exact ht1
-        have hpt := hpre t ht
-        simp only [p1, p2] at hpt
-        rw [slice_getElem (by omega) (by omega), slice_getElem (by omega) (by omega)] at hpt
-        rw [slice_getElem ht (by omega), slice_getElem ht (by omega)]
-        exact hpt
+      simpa only [p1, p2, slice_take x 1 hk.le, slice_take x (i + 1) hk.le] using hpre
     have h1k : p1[k]'hk1 = x[1 + k]'(by omega) := slice_getElem hk (by omega)
     have h2k : p2[k]'hk2 = x[i + 1 + k]'(by omega) := slice_getElem hk (by omega)
     rw [h1k, h2k] at hneq
-    have hc0 : countA (slice x 0 (k + 2)) =
-        countA (slice x 0 1) + countA (slice x 1 k) + countA (slice x (1 + k) 1) := by
-      have ha := countA_slice_add x 0 1 k
-      have hb := countA_slice_add x 0 (1 + k) 1
-      have heq1 : (1 + k) + 1 = k + 2 := by omega
-      rw [Nat.zero_add] at ha
-      rw [heq1, Nat.zero_add] at hb
-      omega
-    have hci : countA (slice x i (k + 2)) =
-        countA (slice x i 1) + countA (slice x (i + 1) k) + countA (slice x (i + 1 + k) 1) := by
-      have ha := countA_slice_add x i 1 k
-      have hb := countA_slice_add x i (1 + k) 1
-      have heq1 : (1 + k) + 1 = k + 2 := by omega
-      have heq2 : i + (1 + k) = i + 1 + k := by omega
-      rw [heq1, heq2] at hb
-      omega
+    have hc0 := countA_slice_split_ends x 0 k
+    have hci := countA_slice_split_ends x i k
+    simp only [Nat.zero_add] at hc0
     rw [countA_slice_one (by omega), countA_slice_one (by omega), hx0] at hc0
     rw [countA_slice_one (by omega), countA_slice_one (by omega), hheadi] at hci
     rw [hpre_eq] at hc0
@@ -780,21 +719,11 @@ theorem isSingular_prefix_max_in_init {x : Word} (hx : IsSingular x)
     have hmin := hL_min i (by omega) hlt_i L (by omega)
     omega
   have hs0 : slice x 0 L = [Letter.a] ++ p1 ++ [Letter.b] := by
-    have h1 := slice_add x 0 1 (L - 2)
-    have h2 := slice_add x 0 (1 + (L - 2)) 1
-    have heq1 : (1 + (L - 2)) + 1 = L := by omega
-    have heq2 : 0 + (1 + (L - 2)) = L - 1 := by omega
-    rw [heq1, heq2, h1, Nat.zero_add, slice_one (by omega), slice_one (by omega), hx0, hlast0] at h2
-    exact h2
+    simpa only [p1, Nat.zero_add, hx0, hlast0] using
+      slice_split_letters (i := 0) hL2 (x := x) (by omega)
   have hsi : slice x i L = [Letter.a] ++ p1 ++ [Letter.a] := by
-    have h1 := slice_add x i 1 (L - 2)
-    have h2 := slice_add x i (1 + (L - 2)) 1
-    have heq1 : (1 + (L - 2)) + 1 = L := by omega
-    have heq2 : i + (1 + (L - 2)) = i + (L - 1) := by omega
-    rw [heq1, heq2, h1, slice_one (by omega), slice_one (by omega), hheadi, hlasti] at h2
-    change slice x i L = [Letter.a] ++ p2 ++ [Letter.a] at h2
-    rw [← hp_eq] at h2
-    exact h2
+    rw [hp_eq]
+    simpa only [p2, hheadi, hlasti] using slice_split_letters (x := x) (i := i) hL2 (by omega)
   have hdec := word_decomp_two_disjoint (x := x) (i := 0) (j := i) (L := L) (by omega) (by omega)
   rw [List.take_zero, List.nil_append, hs0, hsi] at hdec
   have hr_ne : x.drop (i + L) ≠ [] := by
@@ -853,15 +782,10 @@ theorem isBalanced_prefix_le_suffix {x : Word} (hbal : IsBalanced x)
     intro K hK
     rw [hS_rev K hK, countA_reverse]
   have hmin_pred := hL_min (L - 1) (by omega) (by omega)
-  have hsp0 : countA (slice x 0 L) = countA (slice x 0 (L - 1)) + countA (slice x (L - 1) 1) := by
-    have h := countA_slice_add x 0 (L - 1) 1
-    have heq : (L - 1) + 1 = L := by omega
-    rw [heq, Nat.zero_add] at h; exact h
-  have hspR : countA (slice x.reverse 0 L) =
-      countA (slice x.reverse 0 (L - 1)) + countA (slice x.reverse (L - 1) 1) := by
-    have h := countA_slice_add x.reverse 0 (L - 1) 1
-    have heq : (L - 1) + 1 = L := by omega
-    rw [heq, Nat.zero_add] at h; exact h
+  have hsp0 := countA_slice_split_last x 0 (show 1 ≤ L by omega)
+  simp only [Nat.zero_add] at hsp0
+  have hspR := countA_slice_split_last x.reverse 0 (show 1 ≤ L by omega)
+  simp only [Nat.zero_add] at hspR
   rw [hcount_rev L (by omega), hcount_rev (L - 1) (by omega)] at hspR
   have hlast0 : x[L - 1]'(by omega) = Letter.a := by
     by_contra hne
@@ -889,35 +813,13 @@ theorem isBalanced_prefix_le_suffix {x : Word} (hbal : IsBalanced x)
     rcases exists_first_diff (by omega : p1.length = p2.length) hne with ⟨k, hk1, hk2, hpre, hneq⟩
     have hk : k < L - 2 := by omega
     have hpre_eq : slice x 1 k = slice x.reverse 1 k := by
-      apply List.ext_getElem
-      · rw [slice_length (by omega), slice_length (by simp; omega)]
-      · intro t ht1 ht2
-        have ht : t < k := by rw [slice_length (by omega)] at ht1; exact ht1
-        have hpt := hpre t ht
-        simp only [p1, p2] at hpt
-        rw [slice_getElem (by omega) (by omega), slice_getElem (by omega) (by simp; omega)] at hpt
-        rw [slice_getElem ht (by omega), slice_getElem ht (by simp; omega)]
-        exact hpt
+      simpa only [p1, p2, slice_take x 1 hk.le, slice_take x.reverse 1 hk.le] using hpre
     have h1k : p1[k]'hk1 = x[1 + k]'(by omega) := slice_getElem hk (by omega)
     have h2k : p2[k]'hk2 = x.reverse[1 + k]'(by simp; omega) := slice_getElem hk (by simp; omega)
     rw [h1k, h2k] at hneq
-    have hc0 : countA (slice x 0 (k + 2)) =
-        countA (slice x 0 1) + countA (slice x 1 k) + countA (slice x (1 + k) 1) := by
-      have ha := countA_slice_add x 0 1 k
-      have hb := countA_slice_add x 0 (1 + k) 1
-      have heq1 : (1 + k) + 1 = k + 2 := by omega
-      rw [Nat.zero_add] at ha
-      rw [heq1, Nat.zero_add] at hb
-      omega
-    have hcR : countA (slice x.reverse 0 (k + 2)) =
-        countA (slice x.reverse 0 1) + countA (slice x.reverse 1 k) +
-        countA (slice x.reverse (1 + k) 1) := by
-      have ha := countA_slice_add x.reverse 0 1 k
-      have hb := countA_slice_add x.reverse 0 (1 + k) 1
-      have heq1 : (1 + k) + 1 = k + 2 := by omega
-      rw [Nat.zero_add] at ha
-      rw [heq1, Nat.zero_add] at hb
-      omega
+    have hc0 := countA_slice_split_ends x 0 k
+    have hcR := countA_slice_split_ends x.reverse 0 k
+    simp only [Nat.zero_add] at hc0 hcR
     rw [countA_slice_one (by omega), countA_slice_one (by omega), hx0] at hc0
     rw [countA_slice_one (by simp; omega), countA_slice_one (by simp; omega), hxR0] at hcR
     rw [hpre_eq] at hc0
@@ -952,22 +854,12 @@ theorem isBalanced_prefix_le_suffix {x : Word} (hbal : IsBalanced x)
       omega
     · exact hneq (by rw [hck1, hck2])
   have hs0 : slice x 0 L = [Letter.a] ++ p1 ++ [Letter.a] := by
-    have h1 := slice_add x 0 1 (L - 2)
-    have h2 := slice_add x 0 (1 + (L - 2)) 1
-    have heq1 : (1 + (L - 2)) + 1 = L := by omega
-    have heq2 : 0 + (1 + (L - 2)) = L - 1 := by omega
-    rw [heq1, heq2, h1, Nat.zero_add, slice_one (by omega), slice_one (by omega), hx0, hlast0] at h2
-    exact h2
+    simpa only [p1, Nat.zero_add, hx0, hlast0] using
+      slice_split_letters (i := 0) hL2 (x := x) (by omega)
   have hsR : slice x.reverse 0 L = [Letter.a] ++ p1 ++ [Letter.b] := by
-    have h1 := slice_add x.reverse 0 1 (L - 2)
-    have h2 := slice_add x.reverse 0 (1 + (L - 2)) 1
-    have heq1 : (1 + (L - 2)) + 1 = L := by omega
-    have heq2 : 0 + (1 + (L - 2)) = L - 1 := by omega
-    rw [heq1, heq2, h1, Nat.zero_add, slice_one (by simp; omega), slice_one (by simp; omega),
-      hxR0, hlastR] at h2
-    change slice x.reverse 0 L = [Letter.a] ++ p2 ++ [Letter.b] at h2
-    rw [← hp_eq] at h2
-    exact h2
+    rw [hp_eq]
+    simpa only [p2, Nat.zero_add, hxR0, hlastR] using
+      slice_split_letters (i := 0) hL2 (x := x.reverse) (by simp; omega)
   have hx_lt_rev : wordLt x x.reverse := by
     have hx_split : x = slice x 0 L ++ x.drop L := by
       rw [slice_zero, List.take_append_drop]
@@ -1017,40 +909,22 @@ lemma sum_indW_range {x : Word} (hx_len : 1 ≤ x.length)
   simp only [hxlast, ↓reduceIte] at htot
   omega
 
+/-- Adding a fixed residue permutes the elements of a positive finite range. -/
+lemma sum_range_cyclic_shift {α : Type*} [AddCommMonoid α] {s : ℕ} (hs : 0 < s)
+    (k : ℕ) (f : ℕ → α) :
+    ∑ i ∈ Finset.range s, f ((i + k) % s) = ∑ i ∈ Finset.range s, f i := by
+  have : NeZero s := ⟨hs.ne'⟩
+  let shift : Fin s := ⟨k % s, Nat.mod_lt _ hs⟩
+  rw [← Fin.sum_univ_eq_sum_range (f := fun i => f ((i + k) % s)),
+    ← Fin.sum_univ_eq_sum_range (f := f)]
+  simpa only [Equiv.coe_addRight, Fin.val_add, shift, Nat.add_mod_mod] using
+    Equiv.sum_comp (Equiv.addRight shift) (fun i : Fin s => f i.val)
+
 /-- Cyclic shift sum of `indW` over `Finset.range s` equals `∑ j ∈ range s, indW x j`. -/
 lemma sum_indW_cyclic_shift {x : Word} (k : ℕ) (hs : 0 < x.length) :
     ∑ i ∈ Finset.range x.length, indW x ((i + k) % x.length) =
-      ∑ j ∈ Finset.range x.length, indW x j := by
-  set s := x.length
-  refine Finset.sum_bij (fun i _ => (i + k) % s) ?_ ?_ ?_ ?_
-  · intro i _; exact Finset.mem_range.mpr (Nat.mod_lt _ hs)
-  · intro i1 hi1 i2 hi2 heq
-    have h1 : i1 < s := Finset.mem_range.mp hi1
-    have h2 : i2 < s := Finset.mem_range.mp hi2
-    have hmod : (i1 + k) % s = (i2 + k) % s := heq
-    have hinv : ∀ i < s, ((i + k) % s + (s - k % s)) % s = i := by
-      intro i hi
-      rw [Nat.mod_add_mod]
-      have h1 : i + k + (s - k % s) = i + (k / s + 1) * s := by
-        have hdm := Nat.div_add_mod k s
-        have hmlt : k % s < s := Nat.mod_lt k hs
-        zify [show k % s ≤ s by omega] at hdm ⊢
-        nlinarith
-      rw [h1, Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt hi]
-    rw [← hinv i1 h1, ← hinv i2 h2, hmod]
-  · intro j hj
-    have hjs : j < s := Finset.mem_range.mp hj
-    let i := (j + (s - k % s)) % s
-    refine ⟨i, Finset.mem_range.mpr (Nat.mod_lt _ hs), ?_⟩
-    change ((j + (s - k % s)) % s + k) % s = j
-    rw [Nat.mod_add_mod]
-    have h1 : j + (s - k % s) + k = j + (k / s + 1) * s := by
-      have hdm := Nat.div_add_mod k s
-      have hmlt : k % s < s := Nat.mod_lt k hs
-      zify [show k % s ≤ s by omega] at hdm ⊢
-      nlinarith
-    rw [h1, Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt hjs]
-  · intro _ _; rfl
+      ∑ j ∈ Finset.range x.length, indW x j :=
+  sum_range_cyclic_shift hs k (indW x)
 
 /-- Exact prefix `a`-count formula for a singular word with `x^R ≤ x`. -/
 theorem singular_prefix_countA {x : Word} (hx : IsSingular x)

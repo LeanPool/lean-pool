@@ -11,6 +11,7 @@ module
 public import LeanPool.SturmianEnergy.Variance
 public import Mathlib.Algebra.Order.Floor.Ring
 public import Mathlib.Analysis.SpecificLimits.Normed
+import Mathlib.Algebra.Order.Round
 
 /-!
 # Sturmian energy — Van der Corput discrepancy identity (Béjian–Faure)
@@ -41,67 +42,21 @@ lemma distToInt_nonneg (x : ℝ) : 0 ≤ distToInt x := by
   exact le_min (Int.fract_nonneg x) (by linarith [Int.fract_lt_one x])
 
 lemma distToInt_le_abs_sub_int (x : ℝ) (k : ℤ) : distToInt x ≤ |x - (k : ℝ)| := by
-  unfold distToInt
-  have hf_eq : Int.fract x = x - (⌊x⌋ : ℝ) := rfl
-  have hf0 : 0 ≤ Int.fract x := Int.fract_nonneg x
-  have hf1 : Int.fract x < 1 := Int.fract_lt_one x
-  rcases le_or_gt k ⌊x⌋ with hle | hgt
-  · have hle' : (k : ℝ) ≤ (⌊x⌋ : ℝ) := Int.cast_le.mpr hle
-    have hdiff : Int.fract x ≤ x - (k : ℝ) := by linarith
-    exact (min_le_left _ _).trans (hdiff.trans (le_abs_self _))
-  · have hge : (⌊x⌋ : ℝ) + 1 ≤ (k : ℝ) := by
-      exact_mod_cast (Int.add_one_le_iff.mpr hgt)
-    have hdiff : 1 - Int.fract x ≤ (k : ℝ) - x := by linarith
-    have habs : (k : ℝ) - x ≤ |x - (k : ℝ)| := by
-      rw [abs_sub_comm]; exact le_abs_self _
-    exact (min_le_right _ _).trans (hdiff.trans habs)
+  rw [distToInt, ← abs_sub_round_eq_min]
+  exact round_le x k
 
-lemma exists_int_abs_sub_eq_distToInt (x : ℝ) : ∃ k : ℤ, |x - (k : ℝ)| = distToInt x := by
-  unfold distToInt
-  have hf_eq : Int.fract x = x - (⌊x⌋ : ℝ) := rfl
-  have hf0 : 0 ≤ Int.fract x := Int.fract_nonneg x
-  have hf1 : Int.fract x < 1 := Int.fract_lt_one x
-  by_cases h : Int.fract x ≤ 1 - Int.fract x
-  · refine ⟨⌊x⌋, ?_⟩
-    rw [min_eq_left h, ← hf_eq, abs_of_nonneg hf0]
-  · push Not at h
-    refine ⟨⌊x⌋ + 1, ?_⟩
-    rw [min_eq_right (le_of_lt h)]
-    have hsub : x - ((⌊x⌋ + 1 : ℤ) : ℝ) = -(1 - Int.fract x) := by
-      push_cast; linarith
-    rw [hsub, abs_neg, abs_of_pos (by linarith)]
+lemma exists_int_abs_sub_eq_distToInt (x : ℝ) : ∃ k : ℤ, |x - (k : ℝ)| = distToInt x :=
+  ⟨round x, abs_sub_round_eq_min x⟩
 
 /-- For `t : ℕ` and bit position `j`, the remainder `t % 2^j` equals the sum of `2^i`
 over `i ∈ binarySupport t` with `i < j`. -/
 lemma mod_two_pow_eq_sum_binarySupport (t j : ℕ) :
     t % 2 ^ j = ∑ i ∈ (binarySupport t).filter (· < j), 2 ^ i := by
-  have hgeom : ∑ i ∈ Finset.range j, 2 ^ i + 1 = 2 ^ j := by
-    induction j with
-    | zero => simp
-    | succ n ih =>
-      rw [Finset.sum_range_succ, pow_succ]; omega
-  have hsplit : t = (∑ i ∈ (binarySupport t).filter (· < j), 2 ^ i) +
-      (∑ i ∈ (binarySupport t).filter (fun i => ¬ i < j), 2 ^ i) := by
-    conv_lhs => rw [← sum_two_pow_binarySupport t]
-    exact (Finset.sum_filter_add_sum_filter_not (binarySupport t) (· < j) (fun i => 2 ^ i)).symm
-  have hdvd : 2 ^ j ∣ ∑ i ∈ (binarySupport t).filter (fun i => ¬ i < j), 2 ^ i := by
-    apply Finset.dvd_sum
-    intro i hi
-    have hge : j ≤ i := by
-      have := (Finset.mem_filter.mp hi).2; omega
-    exact pow_dvd_pow 2 hge
-  have hlt : ∑ i ∈ (binarySupport t).filter (· < j), 2 ^ i < 2 ^ j := by
-    have hsub : (binarySupport t).filter (· < j) ⊆ Finset.range j := by
-      intro i hi
-      exact Finset.mem_range.mpr (Finset.mem_filter.mp hi).2
-    have hle : ∑ i ∈ (binarySupport t).filter (· < j), 2 ^ i ≤ ∑ i ∈ Finset.range j, 2 ^ i :=
-      Finset.sum_le_sum_of_subset hsub
-    omega
-  rcases hdvd with ⟨q, hq⟩
-  conv_lhs =>
-    rw [hsplit, hq, show (∑ i ∈ (binarySupport t).filter (· < j), 2 ^ i) + 2 ^ j * q =
-      (∑ i ∈ (binarySupport t).filter (· < j), 2 ^ i) + q * 2 ^ j by ring]
-  rw [Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt hlt]
+  conv_lhs => rw [← sum_two_pow_binarySupport (t % 2 ^ j)]
+  congr 1
+  ext i
+  simp only [Finset.mem_filter, mem_binarySupport_iff, Nat.testBit_mod_two_pow, Bool.and_eq_true,
+    decide_eq_true_eq, and_comm]
 
 /-- Normalized carry term `c_j(t) = (t % 2^j) / 2^j = ∑_{i ∈ A, i < j} 1 / 2^(j - i)`. -/
 noncomputable def carryFrac (t j : ℕ) : ℝ :=

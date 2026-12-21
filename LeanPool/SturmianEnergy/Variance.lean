@@ -10,7 +10,9 @@ module
 
 public import LeanPool.SturmianEnergy.Classification
 public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Combinatorics.Colex
 public import Mathlib.Data.Nat.Bitwise
+import Mathlib.Analysis.SpecificLimits.Normed
 
 /-!
 # Sturmian energy — Theorem T4: Binary digit-sum variance limit
@@ -88,19 +90,12 @@ lemma s2_le_of_lt_two_pow {N n : ℕ} (hn : n < 2 ^ N) : s2 n ≤ N := by
     omega
 
 /-- The binary support of `t`: all `i` such that bit `i` of `t` is 1. -/
-def binarySupport (t : ℕ) : Finset ℕ :=
-  (Finset.range (t.log2 + 1)).filter (fun i => Nat.testBit t i)
+def binarySupport (t : ℕ) : Finset ℕ := Finset.equivBitIndices t
 
 lemma mem_binarySupport_iff {t i : ℕ} :
     i ∈ binarySupport t ↔ Nat.testBit t i = true := by
-  simp only [binarySupport, Finset.mem_filter, Finset.mem_range, and_iff_right_iff_imp]
-  intro hbit
-  by_contra hge
-  push Not at hge
-  have hlt : t < 2 ^ i := lt_of_lt_of_le Nat.lt_log2_self (Nat.pow_le_pow_right (by omega) hge)
-  have hfalse : Nat.testBit t i = false := Nat.testBit_lt_two_pow hlt
-  rw [hfalse] at hbit
-  exact Bool.false_ne_true hbit
+  simpa only [binarySupport, Finset.equivBitIndices_apply, List.mem_toFinset] using
+    (Nat.mem_bitIndices (i := i) (n := t))
 
 lemma binarySupport_zero : binarySupport 0 = ∅ := by
   ext i
@@ -149,32 +144,8 @@ lemma binarySupport_add_two_pow {N t : ℕ} (ht : t < 2 ^ N) :
         omega
       rw [Nat.div_eq_of_lt h1, Nat.div_eq_of_lt h2]
 
-lemma sum_two_pow_binarySupport (t : ℕ) :
-    ∑ i ∈ binarySupport t, 2 ^ i = t := by
-  have hgen : ∀ N t, t < 2 ^ N → ∑ i ∈ binarySupport t, 2 ^ i = t := by
-    intro N
-    induction N with
-    | zero =>
-      intro t ht
-      have : t = 0 := by simp at ht; omega
-      subst this
-      simp [binarySupport_zero]
-    | succ N ih =>
-      intro t ht
-      by_cases hlt : t < 2 ^ N
-      · exact ih t hlt
-      · push Not at hlt
-        set t' := t - 2 ^ N
-        have ht'_lt : t' < 2 ^ N := by rw [pow_succ] at ht; omega
-        have ht_eq : t = t' + 2 ^ N := by omega
-        rw [ht_eq, binarySupport_add_two_pow ht'_lt]
-        have hN_not : N ∉ binarySupport t' := by
-          intro hmem
-          have := Finset.mem_range.mp (binarySupport_subset_range_of_lt ht'_lt hmem)
-          omega
-        rw [Finset.sum_insert hN_not, ih t' ht'_lt]
-        omega
-  exact hgen t t Nat.lt_two_pow_self
+lemma sum_two_pow_binarySupport (t : ℕ) : ∑ i ∈ binarySupport t, 2 ^ i = t :=
+  Finset.equivBitIndices.symm_apply_apply t
 
 lemma s2_eq_card_binarySupport (t : ℕ) : s2 t = (binarySupport t).card := by
   have hgen : ∀ N t, t < 2 ^ N → s2 t = (binarySupport t).card := by
@@ -202,32 +173,32 @@ lemma s2_eq_card_binarySupport (t : ℕ) : s2 t = (binarySupport t).card := by
         simpa using this
   exact hgen t t Nat.lt_two_pow_self
 
-lemma binarySupport_sum_two_pow (A : Finset ℕ) :
-    binarySupport (∑ i ∈ A, 2 ^ i) = A := by
-  induction A using Finset.induction_on_max with
-  | empty => simp [binarySupport_zero]
-  | insert m A hm ih =>
-    have hm_not : m ∉ A := fun h => lt_irrefl m (hm m h)
-    rw [Finset.sum_insert hm_not]
-    have hlt : ∑ i ∈ A, 2 ^ i < 2 ^ m := by
-      have hsub : A ⊆ Finset.range m := fun i hi => Finset.mem_range.mpr (hm i hi)
-      have hle : ∑ i ∈ A, 2 ^ i ≤ ∑ i ∈ Finset.range m, 2 ^ i :=
-        Finset.sum_le_sum_of_subset hsub
-      have hgeom : ∑ i ∈ Finset.range m, 2 ^ i + 1 = 2 ^ m := by
-        clear hle hsub hm ih hm_not A
-        induction m with
-        | zero => simp
-        | succ m ihm =>
-          rw [Finset.sum_range_succ, pow_succ]
-          omega
-      omega
-    rw [add_comm, binarySupport_add_two_pow hlt, ih]
+lemma binarySupport_sum_two_pow (A : Finset ℕ) : binarySupport (∑ i ∈ A, 2 ^ i) = A :=
+  Finset.equivBitIndices.apply_symm_apply A
 
 lemma binarySupport_two_pow (k : ℕ) : binarySupport (2 ^ k) = {k} := by
   have h := binarySupport_sum_two_pow ({k} : Finset ℕ)
   simpa using h
 
 /-! ### 2. Exact modular second moment identity by induction on `N` -/
+
+private theorem sum_range_carries {M t : ℕ} (ht : t < M) :
+    ∑ n ∈ Finset.range M, (n + t) / M = t := by
+  have hM : 0 < M := by omega
+  have hquot : ∀ n ∈ Finset.range M, (n + t) / M = if M - t ≤ n then 1 else 0 := by
+    intro n hn
+    have hn_lt := Finset.mem_range.mp hn
+    split_ifs with hcarry
+    · apply Nat.div_eq_of_lt_le <;> omega
+    · exact Nat.div_eq_of_lt (by omega)
+  rw [Finset.sum_congr rfl hquot, Finset.sum_ite, Finset.sum_const_zero, add_zero,
+    Finset.sum_const, smul_eq_mul, mul_one]
+  have hinterval : (Finset.range M).filter (fun n => M - t ≤ n) = Finset.Ico (M - t) M := by
+    ext x
+    simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_Ico]
+    exact and_comm
+  rw [hinterval, Nat.card_Ico]
+  omega
 
 /-- Splitting `H p (insert m A)` when `m` is strictly larger than all elements of `A`. -/
 lemma H_insert_max {p : ℝ} {A : Finset ℕ} {m : ℕ} (hm : ∀ i ∈ A, i < m) :
@@ -340,29 +311,22 @@ theorem exact_modular_second_moment :
         calc (x + M) + t = (x + t) + M := by ring
           _ = (r + (b + c) * M) + M := by rw [h0_eq]
           _ = r + (1 + b + c) * M := by ring
-      have hmod2 : ∀ k : ℕ, (r + k * M) % (2 * M) = r + (k % 2) * M := by
-        intro k
-        have hk := Nat.div_add_mod k 2
+      have hmod_div (k : ℕ) :
+          (r + k * M) % (2 * M) = r + (k % 2) * M ∧ (r + k * M) / (2 * M) = k / 2 := by
         have heq : r + k * M = (r + (k % 2) * M) + (k / 2) * (2 * M) := by
-          have : k = 2 * (k / 2) + k % 2 := hk.symm
-          calc r + k * M = r + (2 * (k / 2) + k % 2) * M := by rw [← this]
+          calc
+            r + k * M = r + (2 * (k / 2) + k % 2) * M := by
+              rw [Nat.div_add_mod]
             _ = (r + (k % 2) * M) + (k / 2) * (2 * M) := by ring
         have hlt2 : r + (k % 2) * M < 2 * M := by
           have : k % 2 ≤ 1 := by omega
           nlinarith
-        rw [heq, Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt hlt2]
-      have hdiv2 : ∀ k : ℕ, (r + k * M) / (2 * M) = k / 2 := by
-        intro k
-        have hk := Nat.div_add_mod k 2
-        have heq : r + k * M = (r + (k % 2) * M) + (k / 2) * (2 * M) := by
-          have : k = 2 * (k / 2) + k % 2 := hk.symm
-          calc r + k * M = r + (2 * (k / 2) + k % 2) * M := by rw [← this]
-            _ = (r + (k % 2) * M) + (k / 2) * (2 * M) := by ring
-        have hlt2 : r + (k % 2) * M < 2 * M := by
-          have : k % 2 ≤ 1 := by omega
-          nlinarith
-        rw [heq, Nat.add_mul_div_right _ _ (by omega : 0 < 2 * M), Nat.div_eq_of_lt hlt2, zero_add]
-      rw [h0_eq, h1_eq, hmod2 (b + c), hdiv2 (b + c), hmod2 (1 + b + c), hdiv2 (1 + b + c)]
+        constructor
+        · rw [heq, Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt hlt2]
+        · rw [heq, Nat.add_mul_div_right _ _ (by omega : 0 < 2 * M),
+            Nat.div_eq_of_lt hlt2, zero_add]
+      rw [h0_eq, h1_eq, (hmod_div (b + c)).1, (hmod_div (b + c)).2,
+        (hmod_div (1 + b + c)).1, (hmod_div (1 + b + c)).2]
       rw [s2_add_mul_two_pow hr_lt (Nat.mod_lt _ (by omega)),
         s2_add_mul_two_pow hr_lt (Nat.mod_lt _ (by omega)), hs2_xM]
       have hnat01 : ∀ n : ℕ, n < 2 → n = 0 ∨ n = 1 := fun n hn => by omega
@@ -374,28 +338,7 @@ theorem exact_modular_second_moment :
     rw [Finset.sum_congr rfl hpt, Finset.sum_add_distrib, ← Finset.mul_sum]
     rw [ih t' ht'_lt]
     have hsum_carry : (∑ x ∈ Finset.range M, (((x + t') / M : ℕ) : ℝ)) = (t' : ℝ) := by
-      have hnat : ∑ x ∈ Finset.range M, (x + t') / M = t' := by
-        have hval : ∀ x ∈ Finset.range M, (x + t') / M = if M - t' ≤ x then 1 else 0 := by
-          intro x hx
-          have hx_lt : x < M := Finset.mem_range.mp hx
-          by_cases hge : M - t' ≤ x
-          · simp only [hge, ↓reduceIte]
-            have h1 : 1 * M ≤ x + t' := by omega
-            have h2 : x + t' < 2 * M := by omega
-            have hlo : 1 ≤ (x + t') / M := (Nat.le_div_iff_mul_le hM_pos).mpr h1
-            have hhi : (x + t') / M < 2 := (Nat.div_lt_iff_lt_mul hM_pos).mpr h2
-            omega
-          · simp only [hge, ↓reduceIte]
-            exact Nat.div_eq_of_lt (by omega)
-        rw [Finset.sum_congr rfl hval, Finset.sum_ite, Finset.sum_const_zero, add_zero,
-          Finset.sum_const, smul_eq_mul, mul_one]
-        have hfilt : (Finset.range M).filter (fun x => M - t' ≤ x) = Finset.Ico (M - t') M := by
-          ext x
-          simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_Ico]
-          tauto
-        rw [hfilt, Nat.card_Ico]
-        omega
-      exact_mod_cast hnat
+      exact_mod_cast sum_range_carries ht'_lt
     have hsum_extra :
         (∑ x ∈ Finset.range M, 4 * (b : ℝ) * (1 - (((x + t') / M : ℕ) : ℝ))) =
         4 * (b : ℝ) * ((M : ℝ) - (t' : ℝ)) := by
@@ -438,6 +381,23 @@ theorem exact_modular_second_moment :
 noncomputable def deltaS2 (t n : ℕ) : ℝ :=
   (s2 (n + t) : ℝ) - (s2 n : ℝ)
 
+private theorem carry_lt_two {M n t : ℕ} (hn : n < M) (ht : t < M) :
+    (n + t) / M < 2 :=
+  (Nat.div_lt_iff_lt_mul (by omega)).mpr (by omega)
+
+private theorem deltaS2_eq_carry {N n t : ℕ} (hn : n < 2 ^ N) (ht : t < 2 ^ N) :
+    deltaS2 t n =
+      ((s2 ((n + t) % (2 ^ N)) : ℝ) - (s2 n : ℝ)) + (((n + t) / (2 ^ N) : ℕ) : ℝ) := by
+  set M := 2 ^ N
+  have hmod : (n + t) % M < M := Nat.mod_lt _ (by positivity)
+  have hsum : s2 (n + t) = s2 ((n + t) % M) + (n + t) / M := by
+    have hsum := (Nat.div_add_mod' (n + t) M).symm
+    conv_lhs => rw [hsum, Nat.add_comm ((n + t) / M * M)]
+    exact s2_add_mul_two_pow hmod (carry_lt_two hn ht)
+  rw [deltaS2, hsum]
+  push_cast
+  ring
+
 /-- Mean of `deltaS2 t` under the uniform distribution on `Fin (2 ^ N)`. -/
 noncomputable def meanN (t N : ℕ) : ℝ :=
   (∑ n : Fin (2 ^ N), deltaS2 t n.1) / (2 : ℝ) ^ N
@@ -453,64 +413,14 @@ lemma meanN_eq_of_lt {t N : ℕ} (ht : t < 2 ^ N) :
   congr 1
   rw [Fin.sum_univ_eq_sum_range (fun n => deltaS2 t n)]
   set M := 2 ^ N with hM_def
-  have hM_pos : 0 < M := by positivity
   have hpt : ∀ n ∈ Finset.range M,
       deltaS2 t n = ((s2 ((n + t) % M) : ℝ) - (s2 n : ℝ)) + (((n + t) / M : ℕ) : ℝ) := by
     intro n hn
-    have hn_lt : n < M := Finset.mem_range.mp hn
-    have hdiv_lt : (n + t) / M < 2 := by
-      rw [Nat.div_lt_iff_lt_mul hM_pos]; omega
-    have hmod_lt : (n + t) % M < M := Nat.mod_lt _ hM_pos
-    have hdm : n + t = (n + t) % M + ((n + t) / M) * M := by
-      have := Nat.div_add_mod (n + t) M
-      linarith [Nat.mul_comm M ((n + t) / M)]
-    unfold deltaS2
-    have hs2 : s2 (n + t) = s2 ((n + t) % M) + (n + t) / M := by
-      conv_lhs => rw [hdm]
-      exact s2_add_mul_two_pow hmod_lt hdiv_lt
-    rw [hs2]
-    push_cast
-    ring
-  rw [Finset.sum_congr rfl hpt, Finset.sum_add_distrib, Finset.sum_sub_distrib]
-  have hbij : ∑ n ∈ Finset.range M, (s2 ((n + t) % M) : ℝ) = ∑ n ∈ Finset.range M, (s2 n : ℝ) := by
-    refine Finset.sum_bij (fun n _ => (n + t) % M) ?_ ?_ ?_ ?_
-    · intro n _; exact Finset.mem_range.mpr (Nat.mod_lt _ hM_pos)
-    · intro n1 hn1 n2 hn2 heq
-      have h1 : n1 < M := Finset.mem_range.mp hn1
-      have h2 : n2 < M := Finset.mem_range.mp hn2
-      have hinv : ∀ n < M, ((n + t) % M + (M - t)) % M = n := by
-        intro n hn
-        rw [Nat.mod_add_mod]
-        have : n + t + (M - t) = n + 1 * M := by omega
-        rw [this, Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt hn]
-      rw [← hinv n1 h1, ← hinv n2 h2, heq]
-    · intro j hj
-      have hj_lt : j < M := Finset.mem_range.mp hj
-      refine ⟨(j + (M - t)) % M, Finset.mem_range.mpr (Nat.mod_lt _ hM_pos), ?_⟩
-      show ((j + (M - t)) % M + t) % M = j
-      rw [Nat.mod_add_mod]
-      have : j + (M - t) + t = j + 1 * M := by omega
-      rw [this, Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt hj_lt]
-    · intro _ _; rfl
-  rw [hbij, sub_self, zero_add]
-  have hnat : ∑ n ∈ Finset.range M, (n + t) / M = t := by
-    have hval : ∀ n ∈ Finset.range M, (n + t) / M = if M - t ≤ n then 1 else 0 := by
-      intro n hn
-      have hn_lt : n < M := Finset.mem_range.mp hn
-      by_cases hge : M - t ≤ n
-      · simp only [hge, ↓reduceIte]
-        have hlo : 1 ≤ (n + t) / M := (Nat.le_div_iff_mul_le hM_pos).mpr (by omega)
-        have hhi : (n + t) / M < 2 := (Nat.div_lt_iff_lt_mul hM_pos).mpr (by omega)
-        omega
-      · simp only [hge, ↓reduceIte]
-        exact Nat.div_eq_of_lt (by omega)
-    rw [Finset.sum_congr rfl hval, Finset.sum_ite, Finset.sum_const_zero, add_zero,
-      Finset.sum_const, smul_eq_mul, mul_one]
-    have hfilt : (Finset.range M).filter (fun n => M - t ≤ n) = Finset.Ico (M - t) M := by
-      ext x; simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_Ico]; tauto
-    rw [hfilt, Nat.card_Ico]
-    omega
-  exact_mod_cast hnat
+    exact deltaS2_eq_carry (Finset.mem_range.mp hn) ht
+  have hshift := sum_range_cyclic_shift (by positivity : 0 < M) t (fun n => (s2 n : ℝ))
+  rw [Finset.sum_congr rfl hpt, Finset.sum_add_distrib, Finset.sum_sub_distrib, hshift,
+    sub_self, zero_add]
+  exact_mod_cast sum_range_carries ht
 
 /-- Quantitative error bound for `varN t N` when `t < 2 ^ N`:
 `|varN t N - (2 * |A| - 2 * H 2 A)| ≤ (2 * N + 2) * t / 2 ^ N`. -/
@@ -549,18 +459,8 @@ lemma varN_sub_limit_bound {t N : ℕ} (ht : t < 2 ^ N) :
       (deltaS2 t n) ^ 2 = (D n ^ 2 + 2 * C n) + 2 * D n * C n - C n := by
     intro n hn
     have hn_lt : n < M := Finset.mem_range.mp hn
-    have hdiv_lt : (n + t) / M < 2 := by rw [Nat.div_lt_iff_lt_mul hM_pos]; omega
-    have hmod_lt : (n + t) % M < M := Nat.mod_lt _ hM_pos
-    have hdm : n + t = (n + t) % M + ((n + t) / M) * M := by
-      have := Nat.div_add_mod (n + t) M
-      linarith [Nat.mul_comm M ((n + t) / M)]
-    have hs2 : s2 (n + t) = s2 ((n + t) % M) + (n + t) / M := by
-      conv_lhs => rw [hdm]
-      exact s2_add_mul_two_pow hmod_lt hdiv_lt
-    have hD_eq : deltaS2 t n = D n + C n := by
-      unfold deltaS2
-      simp only [D, C]
-      rw [hs2]; push_cast; ring
+    have hdiv_lt := carry_lt_two hn_lt ht
+    have hD_eq : deltaS2 t n = D n + C n := deltaS2_eq_carry hn_lt ht
     have hC_sq : C n ^ 2 = C n := by
       simp only [C]
       have hnat01 : ∀ k : ℕ, k < 2 → k = 0 ∨ k = 1 := fun k hk => by omega
@@ -573,23 +473,7 @@ lemma varN_sub_limit_bound {t N : ℕ} (ht : t < 2 ^ N) :
   have hmod_sum := exact_modular_second_moment N t ht
   have hC_sum : ∑ n ∈ Finset.range M, C n = (t : ℝ) := by
     simp only [C]
-    have hnat : ∑ n ∈ Finset.range M, (n + t) / M = t := by
-      have hval : ∀ n ∈ Finset.range M, (n + t) / M = if M - t ≤ n then 1 else 0 := by
-        intro n hn
-        have hn_lt : n < M := Finset.mem_range.mp hn
-        by_cases hge : M - t ≤ n
-        · simp only [hge, ↓reduceIte]
-          have hlo : 1 ≤ (n + t) / M := (Nat.le_div_iff_mul_le hM_pos).mpr (by omega)
-          have hhi : (n + t) / M < 2 := (Nat.div_lt_iff_lt_mul hM_pos).mpr (by omega)
-          omega
-        · simp only [hge, ↓reduceIte]
-          exact Nat.div_eq_of_lt (by omega)
-      rw [Finset.sum_congr rfl hval, Finset.sum_ite, Finset.sum_const_zero, add_zero,
-        Finset.sum_const, smul_eq_mul, mul_one]
-      have hfilt : (Finset.range M).filter (fun n => M - t ≤ n) = Finset.Ico (M - t) M := by
-        ext x; simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_Ico]; tauto
-      rw [hfilt, Nat.card_Ico]; omega
-    exact_mod_cast hnat
+    exact_mod_cast sum_range_carries ht
   have hdiff_eq :
       ((∑ n ∈ Finset.range M, (D n ^ 2 + 2 * C n)) +
         (∑ n ∈ Finset.range M, 2 * D n * C n) - ∑ n ∈ Finset.range M, C n) / (2 : ℝ) ^ N -
@@ -656,29 +540,7 @@ lemma varN_sub_limit_bound {t N : ℕ} (ht : t < 2 ^ N) :
 /-- Elementary decay: `(N : ℝ) / (2 : ℝ) ^ N → 0` as `N → ∞`. -/
 lemma tendsto_nat_div_two_pow :
     Filter.Tendsto (fun N : ℕ => (N : ℝ) / (2 : ℝ) ^ N) Filter.atTop (nhds 0) := by
-  have hsq : ∀ N : ℕ, N * N ≤ 2 * 2 ^ N := by
-    intro N
-    induction N with
-    | zero => norm_num
-    | succ N ih =>
-      rcases N with _ | _ | _ | N
-      · norm_num
-      · norm_num
-      · norm_num
-      · have h1 : (N + 4) * (N + 4) ≤ 2 * ((N + 3) * (N + 3)) := by nlinarith
-        have h2 : 2 * (2 * 2 ^ (N + 3)) = 2 * 2 ^ (N + 4) := by rw [pow_succ]; ring
-        have ih' : (N + 3) * (N + 3) ≤ 2 * 2 ^ (N + 3) := ih
-        change (N + 4) * (N + 4) ≤ 2 * 2 ^ (N + 4)
-        omega
-  refine squeeze_zero (fun N => by positivity) (fun N => ?_)
-    (tendsto_const_div_atTop_nhds_zero_nat (2 : ℝ))
-  by_cases hN0 : N = 0
-  · subst hN0; simp
-  · have hNpos : (0 : ℝ) < (N : ℝ) := Nat.cast_pos.mpr (Nat.pos_of_ne_zero hN0)
-    have h2pos : (0 : ℝ) < (2 : ℝ) ^ N := by positivity
-    rw [div_le_div_iff₀ h2pos hNpos]
-    have hsq_r : ((N : ℝ) * (N : ℝ)) ≤ 2 * (2 : ℝ) ^ N := by exact_mod_cast hsq N
-    linarith
+  simpa only [pow_one] using tendsto_pow_const_div_const_pow_of_one_lt 1 (by norm_num : 1 < (2 : ℝ))
 
 /-- **Theorem T4 (Variance limit for binary digit sums).**
 For every `t : ℕ`, the uniform variance `varN t N` of `s₂(n + t) - s₂(n)` on `Fin (2 ^ N)`
