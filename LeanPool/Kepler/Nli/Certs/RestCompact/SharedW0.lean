@@ -109,8 +109,10 @@ theorem pin_axis_down_left (k : Fin 6) (cfg : RestFormulaCfg)
       (fun y hy => hpos y fun i => hy i (Set.mem_univ i))
       (fun y hy => hdel y fun i => hy i (Set.mem_univ i))).add continuousOn_const)
     (fun y z hzy hyb hfix hGz => hG_down y z hzy hyb (fun i hi => hfix i (by simpa using hi)) hGz)
-    (fun j hj y hy hyj => by have hjk := Finset.mem_singleton.mp hj; subst hjk; exact hface y hy
-      hyj)
+    (fun j hj y hy hyj => by
+      have hjk := Finset.mem_singleton.mp hj
+      subst hjk
+      exact hface y hy hyj)
     (fun y hy hlt => by
       have hltk := hlt k (Finset.mem_singleton_self k)
       rcases hbulk y hy hltk with hF | hG | hD
@@ -121,6 +123,91 @@ theorem pin_axis_down_left (k : Fin 6) (cfg : RestFormulaCfg)
           (restGamma4F_hasDerivWithinAt_axis k cfg y (hpos y hy) (hdel y hy) (hlm y hy) (hgt y hy
               hltk)).add_const c_const,
           div_pos hD (Real.sqrt_pos.mpr (hdel y hy))⟩))
+
+private theorem v4_fermat_on_face (cfg : RestFormulaCfg) (useRad2 : Bool)
+    (c_extra : ℝ → ℝ → ℝ) (y1 y4 : ℝ)
+    (h1l : (2.4635 : ℝ) ≤ y1) (h1h : y1 ≤ 2.6508)
+    (h4l : (2 : ℝ) ≤ y4) (h4h : y4 ≤ Real.sqrt 8)
+    (hlm0 : if cfg.lmMask 0 then y1 ≤ 2 * h0 else 2 * h0 ≤ y1)
+    (hlm3 : if cfg.lmMask 3 then y4 ≤ 2 * h0 else 2 * h0 ≤ y4)
+    (hlm_v4 : cfg.lmMask 1 = true ∧ cfg.lmMask 2 = true ∧ cfg.lmMask 4 = true ∧ cfg.lmMask 5 = true) :
+    let P : (Fin 6 → ℝ) → Prop := fun x =>
+      0 < restGamma4F cfg x + c_extra y1 y4 ∨ (useRad2 = true ∧ yOfX rad2X (x 0) (x 1) (x 2) (x 3) (x
+        4) (x 5) > 2)
+    ∀ (S : Finset (Fin 6)) (hS_sub : ∀ k ∈ S, k = 1 ∨ k = 2 ∨ k = 4 ∨ k = 5),
+      let a : Fin 6 → ℝ := fun i => if i = 0 then y1 else if i = 3 then y4 else 2
+      let b : Fin 6 → ℝ := fun i => if i = 0 then y1 else if i = 3 then y4 else if i ∈ S then 2 *
+        hminus else 2
+      (∀ k ∈ S, ∀ z, (∀ i, a i ≤ z i ∧ z i ≤ b i) → z k = 2 → P z) →
+      (∀ z, (∀ i, a i ≤ z i ∧ z i ≤ b i) → (∀ k ∈ S, 2 < z k) →
+        0 < restGamma4F cfg z + c_extra y1 y4 ∨
+        (∃ k ∈ S, 0 < restDerivTarget k cfg z) ∨
+        (useRad2 = true ∧ yOfX rad2X (z 0) (z 1) (z 2) (z 3) (z 4) (z 5) > 2)) →
+      ∀ z, (∀ i, a i ≤ z i ∧ z i ≤ b i) → P z := by
+  intro P S hS_sub a b hfaces hbulk
+  have hbi_le : ∀ i : Fin 6, i ≠ 0 → i ≠ 3 → b i ≤ 2 * hminus := fun i h0 h3 => by
+    dsimp only [b]; simp only [h0, h3, ↓reduceIte]; split_ifs <;> linarith
+      [nb17_two_hminus_bounds.1]
+  have hdom_all : ∀ z, (∀ i, a i ≤ z i ∧ z i ≤ b i) → RestCornerDom z := fun z hz => by
+    have hz0 : z 0 = y1 := le_antisymm (by simpa [b] using (hz 0).2) (by simpa [a] using (hz 0).1)
+    have hz3 : z 3 = y4 := le_antisymm (by simpa [b] using (hz 3).2) (by simpa [a] using (hz 3).1)
+    refine restCornerDom_of_bounds (by linarith) (by linarith) fun i => ?_
+    rcases fin6_cases i with rfl | rfl | rfl | rfl | rfl | rfl
+    · exact ⟨by linarith [hz0], by linarith [hz0, two_hplus_le_sqrt8, two_hplus_eq]⟩
+    · exact ⟨by simpa [a] using (hz 1).1, le_trans (le_trans (hz 1).2 (hbi_le 1 (by decide) (by
+      decide))) two_hminus_le_sqrt8⟩
+    · exact ⟨by simpa [a] using (hz 2).1, le_trans (le_trans (hz 2).2 (hbi_le 2 (by decide) (by
+      decide))) two_hminus_le_sqrt8⟩
+    · exact ⟨by linarith [hz3], by linarith [hz3]⟩
+    · exact ⟨by simpa [a] using (hz 4).1, le_trans (le_trans (hz 4).2 (hbi_le 4 (by decide) (by
+      decide))) two_hminus_le_sqrt8⟩
+    · exact ⟨by simpa [a] using (hz 5).1, le_trans (le_trans (hz 5).2 (hbi_le 5 (by decide) (by
+      decide))) two_hminus_le_sqrt8⟩
+  have hpos_all : ∀ z : Fin 6 → ℝ, (∀ i, a i ≤ z i ∧ z i ≤ b i) → ∀ i : Fin 6, 0 < z i := fun z hz
+    i => by
+    linarith [((hdom_all z hz).2.2.1 i).1]
+  have hdel_all : ∀ z : Fin 6 → ℝ, (∀ i, a i ≤ z i ∧ z i ≤ b i) → 0 < deltaXY z := fun z hz =>
+    (hdom_all z hz).2.2.2
+  have hlm_all : ∀ z : Fin 6 → ℝ, (∀ i, a i ≤ z i ∧ z i ≤ b i) → ∀ i : Fin 6,
+      if cfg.lmMask i then z i ≤ 2 * h0 else 2 * h0 ≤ z i := fun z hz i => by
+    have hz0 : z 0 = y1 := le_antisymm (by simpa [b] using (hz 0).2) (by simpa [a] using (hz 0).1)
+    have hz3 : z 3 = y4 := le_antisymm (by simpa [b] using (hz 3).2) (by simpa [a] using (hz 3).1)
+    rcases fin6_cases i with rfl | rfl | rfl | rfl | rfl | rfl
+    · rwa [hz0]
+    · simp only [hlm_v4.1, ↓reduceIte]; linarith [(hz 1).2, hbi_le 1 (by decide) (by decide),
+      two_hminus_lt_two_h0]
+    · simp only [hlm_v4.2.1, ↓reduceIte]; linarith [(hz 2).2, hbi_le 2 (by decide) (by decide),
+      two_hminus_lt_two_h0]
+    · rwa [hz3]
+    · simp only [hlm_v4.2.2.1, ↓reduceIte]; linarith [(hz 4).2, hbi_le 4 (by decide) (by decide),
+      two_hminus_lt_two_h0]
+    · simp only [hlm_v4.2.2.2, ↓reduceIte]; linarith [(hz 5).2, hbi_le 5 (by decide) (by decide),
+      two_hminus_lt_two_h0]
+  refine pos_of_downward_fermat_left (S := S)
+    ((restGamma4F_continuousOn cfg (S := Set.pi Set.univ fun i => Set.Icc (a i) (b i))
+      (fun z hz => hpos_all z fun i => hz i (Set.mem_univ i))
+      (fun z hz => hdel_all z fun i => hz i (Set.mem_univ i))).add continuousOn_const)
+    (fun y z hzy hyb _ ⟨hr, hGz⟩ => ⟨hr, rad2Gt2_downward
+      (hdom_all y fun i => ⟨le_trans (hzy i).1 (hzy i).2, hyb i⟩)
+      (hdom_all z fun i => ⟨(hzy i).1, le_trans (hzy i).2 (hyb i)⟩) (fun i => (hzy i).2) hGz⟩)
+    (fun k hkS z hz hzk => by
+      have hak : a k = 2 := by rcases hS_sub k hkS with rfl | rfl | rfl | rfl <;> rfl
+      exact hfaces k hkS z hz (hak ▸ hzk))
+    (fun z hz hgt => by
+      have hgt2 : ∀ k ∈ S, 2 < z k := fun k hkS => by
+        have hak : a k = 2 := by rcases hS_sub k hkS with rfl | rfl | rfl | rfl <;> rfl
+        have := hgt k hkS; rwa [hak] at this
+      rcases hbulk z hz hgt2 with hF | ⟨k, hkS, hD⟩ | hG
+      · exact Or.inl hF
+      · have hlmk : cfg.lmMask k = true := by
+          rcases hS_sub k hkS with rfl | rfl | rfl | rfl
+          exacts [hlm_v4.1, hlm_v4.2.1, hlm_v4.2.2.1, hlm_v4.2.2.2]
+        exact Or.inr (Or.inr ⟨k, hkS, restDerivTarget k cfg z / Real.sqrt (deltaXY z),
+          (restGamma4F_hasDerivWithinAt_axis k cfg z (hpos_all z hz) (hdel_all z hz) (hlm_all z
+            hz)
+            fun h => by rw [hlmk] at h; cases h).add_const (c_extra y1 y4),
+          div_pos hD (Real.sqrt_pos.mpr (hdel_all z hz))⟩)
+      · exact Or.inr (Or.inl hG))
 
 theorem v4_fermat_cascade_4 (cfg : RestFormulaCfg) (useRad2 : Bool)
     (c_extra : ℝ → ℝ → ℝ) (y1 y4 : ℝ)
@@ -171,81 +258,9 @@ theorem v4_fermat_cascade_4 (cfg : RestFormulaCfg) (useRad2 : Bool)
     intro p hp x hPx; rcases hPx with hF | ⟨hr, hrad⟩
     · exact Or.inl (by rwa [restGamma4F_perm_V4 cfg p hp x] at hF)
     · exact Or.inr ⟨hr, by rwa [(v4_perm_invariants p hp x).2.1] at hrad⟩
-  have hrun : ∀ (S : Finset (Fin 6)) (hS_sub : ∀ k ∈ S, k = 1 ∨ k = 2 ∨ k = 4 ∨ k = 5),
-      let a : Fin 6 → ℝ := fun i => if i = 0 then y1 else if i = 3 then y4 else 2
-      let b : Fin 6 → ℝ := fun i => if i = 0 then y1 else if i = 3 then y4 else if i ∈ S then 2 *
-        hminus else 2
-      (∀ k ∈ S, ∀ z, (∀ i, a i ≤ z i ∧ z i ≤ b i) → z k = 2 → P z) →
-      (∀ z, (∀ i, a i ≤ z i ∧ z i ≤ b i) → (∀ k ∈ S, 2 < z k) →
-        0 < restGamma4F cfg z + c_extra y1 y4 ∨
-        (∃ k ∈ S, 0 < restDerivTarget k cfg z) ∨
-        (useRad2 = true ∧ yOfX rad2X (z 0) (z 1) (z 2) (z 3) (z 4) (z 5) > 2)) →
-      ∀ z, (∀ i, a i ≤ z i ∧ z i ≤ b i) → P z := by
-    intro S hS_sub a b hfaces hbulk
-    have hbi_le : ∀ i : Fin 6, i ≠ 0 → i ≠ 3 → b i ≤ 2 * hminus := fun i h0 h3 => by
-      dsimp only [b]; simp only [h0, h3, ↓reduceIte]; split_ifs <;> linarith
-        [nb17_two_hminus_bounds.1]
-    have hdom_all : ∀ z, (∀ i, a i ≤ z i ∧ z i ≤ b i) → RestCornerDom z := fun z hz => by
-      have hz0 : z 0 = y1 := le_antisymm (by simpa [b] using (hz 0).2) (by simpa [a] using (hz 0).1)
-      have hz3 : z 3 = y4 := le_antisymm (by simpa [b] using (hz 3).2) (by simpa [a] using (hz 3).1)
-      refine restCornerDom_of_bounds (by linarith) (by linarith) fun i => ?_
-      rcases fin6_cases i with rfl | rfl | rfl | rfl | rfl | rfl
-      · exact ⟨by linarith [hz0], by linarith [hz0, two_hplus_le_sqrt8, two_hplus_eq]⟩
-      · exact ⟨by simpa [a] using (hz 1).1, le_trans (le_trans (hz 1).2 (hbi_le 1 (by decide) (by
-        decide))) two_hminus_le_sqrt8⟩
-      · exact ⟨by simpa [a] using (hz 2).1, le_trans (le_trans (hz 2).2 (hbi_le 2 (by decide) (by
-        decide))) two_hminus_le_sqrt8⟩
-      · exact ⟨by linarith [hz3], by linarith [hz3]⟩
-      · exact ⟨by simpa [a] using (hz 4).1, le_trans (le_trans (hz 4).2 (hbi_le 4 (by decide) (by
-        decide))) two_hminus_le_sqrt8⟩
-      · exact ⟨by simpa [a] using (hz 5).1, le_trans (le_trans (hz 5).2 (hbi_le 5 (by decide) (by
-        decide))) two_hminus_le_sqrt8⟩
-    have hpos_all : ∀ z : Fin 6 → ℝ, (∀ i, a i ≤ z i ∧ z i ≤ b i) → ∀ i : Fin 6, 0 < z i := fun z hz
-      i => by
-      linarith [((hdom_all z hz).2.2.1 i).1]
-    have hdel_all : ∀ z : Fin 6 → ℝ, (∀ i, a i ≤ z i ∧ z i ≤ b i) → 0 < deltaXY z := fun z hz =>
-      (hdom_all z hz).2.2.2
-    have hlm_all : ∀ z : Fin 6 → ℝ, (∀ i, a i ≤ z i ∧ z i ≤ b i) → ∀ i : Fin 6,
-        if cfg.lmMask i then z i ≤ 2 * h0 else 2 * h0 ≤ z i := fun z hz i => by
-      have hz0 : z 0 = y1 := le_antisymm (by simpa [b] using (hz 0).2) (by simpa [a] using (hz 0).1)
-      have hz3 : z 3 = y4 := le_antisymm (by simpa [b] using (hz 3).2) (by simpa [a] using (hz 3).1)
-      rcases fin6_cases i with rfl | rfl | rfl | rfl | rfl | rfl
-      · rwa [hz0]
-      · simp only [hlm_v4.1, ↓reduceIte]; linarith [(hz 1).2, hbi_le 1 (by decide) (by decide),
-        two_hminus_lt_two_h0]
-      · simp only [hlm_v4.2.1, ↓reduceIte]; linarith [(hz 2).2, hbi_le 2 (by decide) (by decide),
-        two_hminus_lt_two_h0]
-      · rwa [hz3]
-      · simp only [hlm_v4.2.2.1, ↓reduceIte]; linarith [(hz 4).2, hbi_le 4 (by decide) (by decide),
-        two_hminus_lt_two_h0]
-      · simp only [hlm_v4.2.2.2, ↓reduceIte]; linarith [(hz 5).2, hbi_le 5 (by decide) (by decide),
-        two_hminus_lt_two_h0]
-    refine pos_of_downward_fermat_left (S := S)
-      ((restGamma4F_continuousOn cfg (S := Set.pi Set.univ fun i => Set.Icc (a i) (b i))
-        (fun z hz => hpos_all z fun i => hz i (Set.mem_univ i))
-        (fun z hz => hdel_all z fun i => hz i (Set.mem_univ i))).add continuousOn_const)
-      (fun y z hzy hyb _ ⟨hr, hGz⟩ => ⟨hr, rad2Gt2_downward
-        (hdom_all y fun i => ⟨le_trans (hzy i).1 (hzy i).2, hyb i⟩)
-        (hdom_all z fun i => ⟨(hzy i).1, le_trans (hzy i).2 (hyb i)⟩) (fun i => (hzy i).2) hGz⟩)
-      (fun k hkS z hz hzk => by
-        have hak : a k = 2 := by rcases hS_sub k hkS with rfl | rfl | rfl | rfl <;> rfl
-        exact hfaces k hkS z hz (hak ▸ hzk))
-      (fun z hz hgt => by
-        have hgt2 : ∀ k ∈ S, 2 < z k := fun k hkS => by
-          have hak : a k = 2 := by rcases hS_sub k hkS with rfl | rfl | rfl | rfl <;> rfl
-          have := hgt k hkS; rwa [hak] at this
-        rcases hbulk z hz hgt2 with hF | ⟨k, hkS, hD⟩ | hG
-        · exact Or.inl hF
-        · have hlmk : cfg.lmMask k = true := by
-            rcases hS_sub k hkS with rfl | rfl | rfl | rfl
-            exacts [hlm_v4.1, hlm_v4.2.1, hlm_v4.2.2.1, hlm_v4.2.2.2]
-          exact Or.inr (Or.inr ⟨k, hkS, restDerivTarget k cfg z / Real.sqrt (deltaXY z),
-            (restGamma4F_hasDerivWithinAt_axis k cfg z (hpos_all z hz) (hdel_all z hz) (hlm_all z
-              hz)
-              fun h => by rw [hlmk] at h; cases h).add_const (c_extra y1 y4),
-            div_pos hD (Real.sqrt_pos.mpr (hdel_all z hz))⟩)
-        · exact Or.inr (Or.inl hG))
-  have hvec : ∀ z : Fin 6 → ℝ, z = vec6 (z 0) (z 1) (z 2) (z 3) (z 4) (z 5) := fun _ => by funext i;
+  have hrun := v4_fermat_on_face cfg useRad2 c_extra y1 y4 h1l h1h h4l h4h hlm0 hlm3 hlm_v4
+  have hvec (z : Fin 6 → ℝ) : z = vec6 (z 0) (z 1) (z 2) (z 3) (z 4) (z 5) := by
+    funext i
     fin_cases i <;> rfl
   have hfix : ∀ {S : Finset (Fin 6)} {z : Fin 6 → ℝ}
       (hz : ∀ i : Fin 6, (if i = 0 then y1 else if i = 3 then y4 else 2) ≤ z i ∧
@@ -358,15 +373,21 @@ theorem v4_fermat_cascade_4 (cfg : RestFormulaCfg) (useRad2 : Bool)
       · exact hf_245 (z 2) (z 4) (z 5) (by simpa using (hz 2).1) (by simpa using (hz 2).2) (by simpa
         using (hz 4).1) (by simpa using (hz 4).2) (by simpa using (hz 5).1) (by simpa using (hz
         5).2)
-      · exact hP_v4 cOxIdx1 (Or.inl rfl) _ (by rw [permAct_cOxIdx1_vec6]; exact hf_245 (z 1) (z 5)
-        (z 4) (by simpa using (hz 1).1) (by simpa using (hz 1).2) (by simpa using (hz 5).1) (by
-        simpa using (hz 5).2) (by simpa using (hz 4).1) (by simpa using (hz 4).2))
-      · exact hP_v4 cOxIdx2 (Or.inr (Or.inl rfl)) _ (by rw [permAct_cOxIdx2_vec6]; exact hf_245 (z
-        5) (z 1) (z 2) (by simpa using (hz 5).1) (by simpa using (hz 5).2) (by simpa using (hz 1).1)
-        (by simpa using (hz 1).2) (by simpa using (hz 2).1) (by simpa using (hz 2).2))
-      · exact hP_v4 cOxIdx3 (Or.inr (Or.inr rfl)) _ (by rw [permAct_cOxIdx3_vec6]; exact hf_245 (z
-        4) (z 2) (z 1) (by simpa using (hz 4).1) (by simpa using (hz 4).2) (by simpa using (hz 2).1)
-        (by simpa using (hz 2).2) (by simpa using (hz 1).1) (by simpa using (hz 1).2)))
+      · exact hP_v4 cOxIdx1 (Or.inl rfl) _ (by
+          rw [permAct_cOxIdx1_vec6]
+          exact hf_245 (z 1) (z 5)
+            (z 4) (by simpa using (hz 1).1) (by simpa using (hz 1).2) (by simpa using (hz 5).1) (by
+            simpa using (hz 5).2) (by simpa using (hz 4).1) (by simpa using (hz 4).2))
+      · exact hP_v4 cOxIdx2 (Or.inr (Or.inl rfl)) _ (by
+          rw [permAct_cOxIdx2_vec6]
+          exact hf_245 (z
+            5) (z 1) (z 2) (by simpa using (hz 5).1) (by simpa using (hz 5).2) (by simpa using (hz 1).1)
+            (by simpa using (hz 1).2) (by simpa using (hz 2).1) (by simpa using (hz 2).2))
+      · exact hP_v4 cOxIdx3 (Or.inr (Or.inr rfl)) _ (by
+          rw [permAct_cOxIdx3_vec6]
+          exact hf_245 (z
+            4) (z 2) (z 1) (by simpa using (hz 4).1) (by simpa using (hz 4).2) (by simpa using (hz 2).1)
+            (by simpa using (hz 2).2) (by simpa using (hz 1).1) (by simpa using (hz 1).2)))
     (fun z hz hgt => by
       obtain ⟨h0, h3, _⟩ := hfix hz; rw [hvec z, h0, h3]
       exact hnone (z 1) (z 2) (z 4) (z 5) (hgt 1 (by decide)) (by simpa using (hz 1).2)
@@ -392,8 +413,8 @@ theorem sh_D1_M0_MSSSSS_deriv (x : Fin 6 → ℝ)
        Kepler.Nli.RestCompact.Shards.SH_D1_M0_MSSSSS_S00 in
   have hgoal := restDeriv_tree_sound_analytic 0 sh_D1_M0_cfg [] [] .v4
     d1_m0_msssss_box d1_m0_msssss_tree d1_m0_msssss_ok (fun h => absurd rfl h)
-    (tBox_pos_of_ge2 fun i => by (fin_cases i <;> simp [d1_m0_msssss_box, vec6, qrToQ_toR]);
-      norm_num)
+    (tBox_pos_of_ge2 fun i => by
+      fin_cases i <;> norm_num [d1_m0_msssss_box, vec6, qrToQ_toR])
     (tBox_del_of_wide8001
       (by simp [d1_m0_msssss_box, vec6, qrToQ_toR]; norm_num)
       (by simp [d1_m0_msssss_box, vec6, qrToQ_toR]; norm_num)
@@ -596,7 +617,7 @@ theorem sh_GAMMA3F_0090 (y1 y2 y6 : ℝ)
   by_cases hy1 : y1 ≤ 2 * h0
   · exact hband true gamma3f_0090_m1_box gamma3f_0090_m1_tree gamma3f_0090_m1_ok_any (by simpa using
     hy1)
-      (fun i => by fin_cases i <;> simp [gamma3f_0090_m1_box, tBox, x, vec6, qrToQ_toR] <;> norm_num
+      (fun i => by fin_cases i <;> norm_num [gamma3f_0090_m1_box, tBox, x, vec6, qrToQ_toR]
         <;>
         first | exact ⟨by linarith [two_hminus_lo_rat], by linarith [two_h0_rat]⟩
               | exact ⟨by linarith, by linarith [two_hminus_hi_rat]⟩)
@@ -606,17 +627,18 @@ theorem sh_GAMMA3F_0090 (y1 y2 y6 : ℝ)
         have h0 := hz 0; have h1 := hz 1; have h5 := hz 5
         simp only [gamma3f_0090_m1_box, tBox, vec6, qrToQ_toR] at h0 h1 h5
         exact ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩⟩)
-  · exact hband false gamma3f_0090_m0_box gamma3f_0090_m0_tree gamma3f_0090_m0_ok_any (by simpa
-    using le_of_not_ge hy1)
-      (fun i => by fin_cases i <;> simp [gamma3f_0090_m0_box, tBox, x, vec6, qrToQ_toR] <;> norm_num
-        <;>
-        first | exact ⟨by linarith [two_h0_rat], by linarith [two_hplus_rat]⟩
-              | exact ⟨by linarith, by linarith [two_hminus_hi_rat]⟩)
-      (restBoxDom_of_rat (by simp [gamma3f_0090_m0_box, vec6, qrToQ_toR]; norm_num)
-        fun i => by (fin_cases i <;> simp [gamma3f_0090_m0_box, vec6, qrToQ_toR]); norm_num)
-      (fun z hz => by
-        have h0 := hz 0; have h1 := hz 1; have h5 := hz 5
-        simp only [gamma3f_0090_m0_box, tBox, vec6, qrToQ_toR] at h0 h1 h5
-        exact ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩⟩)
+  · exact
+      hband false gamma3f_0090_m0_box gamma3f_0090_m0_tree gamma3f_0090_m0_ok_any
+        (by simpa using le_of_not_ge hy1)
+        (fun i => by fin_cases i <;> norm_num [gamma3f_0090_m0_box, tBox, x, vec6, qrToQ_toR]
+          <;>
+          first | exact ⟨by linarith [two_h0_rat], by linarith [two_hplus_rat]⟩
+                | exact ⟨by linarith, by linarith [two_hminus_hi_rat]⟩)
+        (restBoxDom_of_rat (by simp [gamma3f_0090_m0_box, vec6, qrToQ_toR]; norm_num)
+          fun i => by (fin_cases i <;> simp [gamma3f_0090_m0_box, vec6, qrToQ_toR]); norm_num)
+        (fun z hz => by
+          have h0 := hz 0; have h1 := hz 1; have h5 := hz 5
+          simp only [gamma3f_0090_m0_box, tBox, vec6, qrToQ_toR] at h0 h1 h5
+          exact ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩⟩)
 
 end Kepler.Nli.RestCompact.SharedW0

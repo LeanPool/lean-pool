@@ -148,7 +148,7 @@ theorem prevEl_listPairs_snd {l : List ℕ}
       omega
     rw [List.getElem_zip, List.getElem_append hv, dite_eq_right hneg]
     simp only [hzero, List.getElem_take]
-    show l[0] = d.1
+    change l[0] = d.1
     exact hdx.symm
   · have hne0 : i ≠ 0 := by omega
     have hlt2 : i - 1 < (l.zip (l.drop 1 ++ l.take 1)).length := by omega
@@ -160,7 +160,7 @@ theorem prevEl_listPairs_snd {l : List ℕ}
     have hdrop : ((l.drop 1)[i - 1]'(by omega))
         = l[1 + (i - 1)]'(by omega) := List.getElem_drop
     simp only [hdrop, show 1 + (i - 1) = i from by omega]
-    show l[i]'hltL = d.1
+    change l[i]'hltL = d.1
     exact hdx.symm
 
 /-- `nList` preserves the first component (`FST`) on darts. -/
@@ -170,7 +170,7 @@ theorem nList_fst {L : fgraph ℕ} (hL : GoodList L) {d : ℕ × ℕ}
   show (eList (prevEl (findFaceDarts L d) d)).1 = d.1
   have hN : (findFaceDarts L d).Nodup := findFaceDarts_nodup hL.1 d
   have hdmem : d ∈ findFaceDarts L d := (dart_in_face L d).mpr hd
-  show (prevEl (findFaceDarts L d) d).2 = d.1
+  change (prevEl (findFaceDarts L d) d).2 = d.1
   exact prevEl_listPairs_snd hN hdmem
 
 /-- Iterates of darts stay in the dart table. -/
@@ -186,7 +186,7 @@ theorem iterNList_fst {L : fgraph ℕ} (hL : GoodList L) {d : ℕ × ℕ}
   induction k with
   | zero => rfl
   | succ k ih =>
-    show (nList L (iterNList L k d)).1 = d.1
+    change (nList L (iterNList L k d)).1 = d.1
     rw [nList_fst hL (iterNList_mem hL hd k)]
     exact ih
 
@@ -284,7 +284,7 @@ Proof of `hL`).
 theorem goodListNodesTl_of_nodesB {L : fgraph ℕ} (hL : GoodList L)
     (hB : nodesB L = true) :
     Kepler.Text.TameLp.GoodListNodesTl L hL := by
-  show (hypermapOfList L hL).nodeSet = Kepler.Text.TameLp.nodesOfListSet L
+  change (hypermapOfList L hL).nodeSet = Kepler.Text.TameLp.nodesOfListSet L
   apply Set.Subset.antisymm
   · -- nodeSet ⊆ nodesOfListSet
     intro O hO
@@ -298,7 +298,7 @@ theorem goodListNodesTl_of_nodesB {L : fgraph ℕ} (hL : GoodList L)
       rwa [darts_hypermapOfList] at h1
     have horb := orbitMap_eq_class hL hB hdL
     refine ⟨d.1, fst_mem_listOfElements hdL, ?_⟩
-    show ({d' | d' ∈ listOfDarts L ∧ d'.1 = d.1} : Set (ℕ × ℕ)) = O
+    change ({d' | d' ∈ listOfDarts L ∧ d'.1 = d.1} : Set (ℕ × ℕ)) = O
     rw [← hOeq, ← horb]
   · -- nodesOfListSet ⊆ nodeSet
     intro O hO
@@ -307,7 +307,7 @@ theorem goodListNodesTl_of_nodesB {L : fgraph ℕ} (hL : GoodList L)
       Kepler.Text.LP.GeoCore.Cond.lpElementsCoverage hx
     have horb := orbitMap_eq_class hL hB hdL
     refine ⟨d, Finset.mem_coe.mpr (List.mem_toFinset.mpr hdL), ?_⟩
-    show orbitMap (hypermapOfList L hL).nodeMap d
+    change orbitMap (hypermapOfList L hL).nodeMap d
       = ({d' | d' ∈ listOfDarts L ∧ d'.1 = x} : Set (ℕ × ℕ))
     rw [horb, hd1]
 

@@ -262,12 +262,15 @@ private theorem ox_pt_2_lo {a : QR} (h : a.le ⟨2, 0⟩ = true) : (qrToQ a : �
   le_trans (qr_le_R h) (by rw [qrToQ_eq_div]; norm_num)
 private theorem ox_pt_2_hi {b : QR} (h : (⟨2, 0⟩ : QR).le b = true) : (2 : ℝ) ≤ (qrToQ b : ℝ) :=
   le_trans (by rw [qrToQ_eq_div]; norm_num) (qr_le_R h)
-private theorem ox_pt_2h0 : 2 * h0 = (qrToQ ⟨63, 24⟩ : ℝ) := by rw [ox_lin_env.1, qrToQ_eq_div];
+private theorem ox_pt_2h0 : 2 * h0 = (qrToQ ⟨63, 24⟩ : ℝ) := by
+  rw [ox_lin_env.1, qrToQ_eq_div]
   norm_num
-private theorem ox_pt_2hp : 2 * hplus = (qrToQ ⟨6627, 2499⟩ : ℝ) := by rw [ox_lin_env.2.1,
-  qrToQ_eq_div]; norm_num
-private theorem ox_pt_hhp : h0 + hplus = (qrToQ ⟨12927, 4999⟩ : ℝ) := by rw [ox_lin_env.1,
-  ox_lin_env.2.1, qrToQ_eq_div]; norm_num
+private theorem ox_pt_2hp : 2 * hplus = (qrToQ ⟨6627, 2499⟩ : ℝ) := by
+  rw [ox_lin_env.2.1, qrToQ_eq_div]
+  norm_num
+private theorem ox_pt_hhp : h0 + hplus = (qrToQ ⟨12927, 4999⟩ : ℝ) := by
+  rw [ox_lin_env.1, ox_lin_env.2.1, qrToQ_eq_div]
+  norm_num
 private theorem ox_pt_1h0_3hp : 1 * h0 / 2 + 3 * hplus / 2 = (qrToQ ⟨26181, 9999⟩ : ℝ) := by
   rw [ox_lin_env.1, ox_lin_env.2.1, qrToQ_eq_div]; norm_num
 private theorem ox_pt_3h0_5hp : 3 * h0 / 4 + 5 * hplus / 4 = (qrToQ ⟨10407, 3999⟩ : ℝ) := by
@@ -844,9 +847,11 @@ theorem nliOx3q1h_n1_i14 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 →
   refine ox_eq_H false false ⟨(63583 : Int), 499999⟩ ⟨(-7331 : Int), 99999⟩ ⟨(947 : Int), 249999⟩
     ⟨(-105909 : Int), 999999⟩ _ _ _ _ y1 y2 y3 y4 y5 y6 (by ox_qr) (by ox_qr) (by ox_qr) (by ox_qr)
     ?_
-  exact master_H_pos_258_H bern_nliOx3q1h_n1_i14 (by simp only [vec6, qrToQ_eq_div]; constructor <;>
-    linarith) (ox_wing_mem h2l h2h) (ox_wing_mem h3l h3h) (by simp only [vec6, qrToQ_eq_div];
-    constructor <;> linarith) (ox_wing_mem h5l h5h) (ox_wing_mem h6l h6h)
+  exact master_H_pos_258_H bern_nliOx3q1h_n1_i14
+    (by simp only [vec6, qrToQ_eq_div]; constructor <;> linarith)
+    (ox_wing_mem h2l h2h) (ox_wing_mem h3l h3h)
+    (by simp only [vec6, qrToQ_eq_div]; constructor <;> linarith)
+    (ox_wing_mem h5l h5h) (ox_wing_mem h6l h6h)
 theorem nliOx3q1h_n2_i14 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2
   → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 2 + 3 / 2) →
   (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun +

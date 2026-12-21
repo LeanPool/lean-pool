@@ -316,8 +316,10 @@ private theorem quad_pro_core {v0 v1 v2 v3 : V3}
       have hs := taum_ge_qpro_std_lo (y4 := dist v0 v2) (y5 := dist v3 v2) (y6 := dist v3 v0) hn3
         hn0 hn2 ⟨hd02_lo, h02_le⟩ (by rw [dist_comm]; exact he23) he30
       rw [dist_comm v2 v0] at hp ⊢; norm_num at *; linarith
-    · have h13_le : dist v1 v3 ≤ 301 / 100 := by by_contra hgt; push Not at hgt; exact hboth
-      ⟨h02_gt.le, hgt.le⟩
+    · have h13_le : dist v1 v3 ≤ 301 / 100 := by
+        by_contra hgt
+        push Not at hgt
+        exact hboth ⟨h02_gt.le, hgt.le⟩
       rw [hsp.2.1, tau3_eq_taum hv2 hv3 hv1 h23 h31 h12, tau3_eq_taum hv0 hv1 hv3 h01 h13 h30]
       have hp := taum_ge_qpro_pro_lo (y4 := dist v1 v3) (y5 := dist v0 v3) (y6 := dist v0 v1) hn0
         hn1 hn3 ⟨hd13_lo, h13_le⟩ (by rw [dist_comm]; exact he30) ⟨he01.1, he01_hi⟩

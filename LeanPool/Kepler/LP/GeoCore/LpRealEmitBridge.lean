@@ -19,7 +19,6 @@ open Kepler.Geom Kepler.Text Kepler.Text.Fan Kepler.Text.TameLp
 open Kepler.Assembly (listOfDarts GoodList)
 open Kepler.Graphs
 open Kepler.Text.LP.G5
-open Classical
 
 /-! ## §1 The fan-side quantity definitions (`lp_ineqs_defs.hl` mirrors) -/
 
@@ -76,8 +75,9 @@ noncomputable def lprhazim3Fan (V : Set V3) (E : Set (Set V3)) (d : V3 × V3) : 
 HOL `sol_fan`(lp_ineqs_defs.hl:30):`abs (sum f (azim − pi) + 2 pi)`.
 The conversion of limited face is the same as `scriptL` (infinite support 0).
 -/
-noncomputable def lpsolFan (V : Set V3) (E : Set (Set V3)) (f : Set (V3 × V3)) : ℝ :=
-  if hf : f.Finite then
+noncomputable def lpsolFan (V : Set V3) (E : Set (Set V3)) (f : Set (V3 × V3)) : ℝ := by
+  classical
+  exact if hf : f.Finite then
     |(∑ d ∈ hf.toFinset, azimDart V E d) - (f.ncard : ℝ) * Real.pi + 2 * Real.pi|
   else 0
 
@@ -155,7 +155,7 @@ noncomputable def lpGeoPoint (V : Set V3) (E : Set (Set V3)) (hfan : FAN 0 V E)
 -/
 theorem azimDart_nonneg (V : Set V3) (E : Set (Set V3)) (d : V3 × V3) :
     0 ≤ azimDart V E d := by
-  show 0 ≤ (if d.1 = d.2 then (2 : ℝ) * Real.pi
+  change 0 ≤ (if d.1 = d.2 then (2 : ℝ) * Real.pi
     else (if (setOfEdge d.1 V E).ncard > 1 then azim 0 d.1 d.2 (sigmaFan 0 V E d.1 d.2)
       else (2 : ℝ) * Real.pi))
   split
@@ -186,70 +186,70 @@ theorem nonnegX_lpGeoPoint (V : Set V3) (E : Set (Set V3)) (hfan : FAN 0 V E)
   intro v
   match v with
   | .inl (.azim d) =>
-      show 0 ≤ azimDart V E (g d)
+      change 0 ≤ azimDart V E (g d)
       exact azimDart_nonneg V E (g d)
   | .inl (.rhazim d) =>
-      show 0 ≤ |1 + lpConst1 * (1 - lmfun (‖(g d).1‖ / 2))| * azimDart V E (g d)
+      change 0 ≤ |1 + lpConst1 * (1 - lmfun (‖(g d).1‖ / 2))| * azimDart V E (g d)
       exact mul_nonneg (abs_nonneg _) (azimDart_nonneg V E (g d))
   | .inl (.rho x) =>
-      show 0 ≤ |1 + lpConst1 * (1 - lmfun (‖h x‖ / 2))|
+      change 0 ≤ |1 + lpConst1 * (1 - lmfun (‖h x‖ / 2))|
       exact abs_nonneg _
   | .inl (.tau i) =>
-      show 0 ≤ |tauVEF_p2 V E (lpFanFace V E hfan g gdata i)|
+      change 0 ≤ |tauVEF_p2 V E (lpFanFace V E hfan g gdata i)|
       exact abs_nonneg _
   | .inl (.ln x) =>
-      show 0 ≤ lmfun (‖h x‖ / 2)
+      change 0 ≤ lmfun (‖h x‖ / 2)
       exact lmfun_nonneg _
   | .inl (.yn x) =>
-      show 0 ≤ ‖h x‖
+      change 0 ≤ ‖h x‖
       exact norm_nonneg _
   | .inl (.ye d) =>
-      show 0 ≤ dist (g d).1 (g d).2
+      change 0 ≤ dist (g d).1 (g d).2
       exact dist_nonneg
   | .inl (.sol i) =>
-      show 0 ≤ lpsolFan V E (lpFanFace V E hfan g gdata i)
+      change 0 ≤ lpsolFan V E (lpFanFace V E hfan g gdata i)
       unfold lpsolFan
       split
       · exact abs_nonneg _
       · exact le_refl 0
   | .inl (.y1 d) =>
-      show 0 ≤ ‖(g d).1‖
+      change 0 ≤ ‖(g d).1‖
       exact norm_nonneg _
   | .inl (.y2 d) =>
-      show 0 ≤ ‖(g d).2‖
+      change 0 ≤ ‖(g d).2‖
       exact norm_nonneg _
   | .inl (.y3 d) =>
-      show 0 ≤ ‖(Function.invFun (fFanPairExt 0 V E) (g d)).1‖
+      change 0 ≤ ‖(Function.invFun (fFanPairExt 0 V E) (g d)).1‖
       exact norm_nonneg _
   | .inl (.y4 d) =>
-      show 0 ≤ dist (fFanPairExt 0 V E (g d)).1 (fFanPairExt 0 V E (g d)).2
+      change 0 ≤ dist (fFanPairExt 0 V E (g d)).1 (fFanPairExt 0 V E (g d)).2
       exact dist_nonneg
   | .inl (.y5 d) =>
-      show 0 ≤ dist (Function.invFun (fFanPairExt 0 V E) (g d)).1
+      change 0 ≤ dist (Function.invFun (fFanPairExt 0 V E) (g d)).1
         (Function.invFun (fFanPairExt 0 V E) (g d)).2
       exact dist_nonneg
   | .inl (.y6 d) =>
-      show 0 ≤ dist (g d).1 (g d).2
+      change 0 ≤ dist (g d).1 (g d).2
       exact dist_nonneg
   | .azim2 d =>
-      show 0 ≤ azimDart V E (fFanPairExt 0 V E (g d))
+      change 0 ≤ azimDart V E (fFanPairExt 0 V E (g d))
       exact azimDart_nonneg V E _
   | .azim3 d =>
-      show 0 ≤ azimDart V E (Function.invFun (fFanPairExt 0 V E) (g d))
+      change 0 ≤ azimDart V E (Function.invFun (fFanPairExt 0 V E) (g d))
       exact azimDart_nonneg V E _
   | .rhazim2 d =>
-      show 0 ≤ |1 + lpConst1 * (1 - lmfun (‖(fFanPairExt 0 V E (g d)).1‖ / 2))|
+      change 0 ≤ |1 + lpConst1 * (1 - lmfun (‖(fFanPairExt 0 V E (g d)).1‖ / 2))|
         * azimDart V E (fFanPairExt 0 V E (g d))
       exact mul_nonneg (abs_nonneg _) (azimDart_nonneg V E _)
   | .rhazim3 d =>
-      show 0 ≤ |1 + lpConst1 * (1 - lmfun (‖(Function.invFun (fFanPairExt 0 V E) (g d)).1‖ / 2))|
+      change 0 ≤ |1 + lpConst1 * (1 - lmfun (‖(Function.invFun (fFanPairExt 0 V E) (g d)).1‖ / 2))|
         * azimDart V E (Function.invFun (fFanPairExt 0 V E) (g d))
       exact mul_nonneg (abs_nonneg _) (azimDart_nonneg V E _)
   | .y8 d =>
-      show 0 ≤ y5Fan V E (Function.invFun (fFanPairExt 0 V E) (g d))
+      change 0 ≤ y5Fan V E (Function.invFun (fFanPairExt 0 V E) (g d))
       exact dist_nonneg
   | .y9 d =>
-      show 0 ≤ dist (fFanPairExt 0 V E (g d)).1 (fFanPairExt 0 V E (g d)).2
+      change 0 ≤ dist (fFanPairExt 0 V E (g d)).1 (fFanPairExt 0 V E (g d)).2
       exact dist_nonneg
 
 /-! ## §4 Sum-transfer kit for the main row -/
@@ -302,7 +302,7 @@ theorem mem_elements_go {x : Nat} : ∀ l : List Nat,
 -/
 theorem mem_elements {gdata : GraphData} {x : Nat} :
     x ∈ gdata.elements ↔ x ∈ gdata.faces.flatten := by
-  show x ∈ GraphData.elements.go gdata.faces.flatten ↔ _
+  change x ∈ GraphData.elements.go gdata.faces.flatten ↔ _
   exact mem_elements_go _
 
 /--
@@ -345,10 +345,11 @@ theorem bijOn_toFinset_transport {α β : Type} [DecidableEq α] {F : α → β}
 /--
 Reindex `lsumR` along an injective map on a duplicate-free list.
 -/
-theorem lsumR_bijOn {α β : Type} [DecidableEq α] [DecidableEq β]
+theorem lsumR_bijOn {α β : Type} [DecidableEq α]
     (F : β → ℝ) (f : α → β) (l : List α) (hl : l.Nodup) (s : Set β)
     (hbij : Set.BijOn f (↑l.toFinset : Set α) s) (hfin : s.Finite) :
     ∑ x ∈ l.toFinset, F (f x) = ∑ v ∈ hfin.toFinset, F v := by
+  classical
   let _ := hl
   have hinj : Set.InjOn f (↑l.toFinset : Set α) := fun a ha b hb heq =>
     hbij.injOn ha hb heq
@@ -381,7 +382,7 @@ theorem sum_elements_bijOn {V : Set V3} (h : ℕ → V3) {L : fgraph ℕ}
   have hl : ∀ x : Nat,
       x ∈ GraphData.elements ⟨L⟩ ↔ x ∈ Kepler.Text.TameLp.elementsOfList L := by
     intro x
-    show x ∈ GraphData.elements ⟨L⟩ ↔ x ∈ L.flatten.eraseDups
+    change x ∈ GraphData.elements ⟨L⟩ ↔ x ∈ L.flatten.eraseDups
     have h1 : x ∈ GraphData.elements ⟨L⟩ ↔ x ∈ ((⟨L⟩ : GraphData).faces.flatten) :=
       mem_elements
     rw [h1]
@@ -855,17 +856,22 @@ noncomputable def modelOfReal (g : GraphData) : FamX → Nat → ModelRowXR
       { lc := [(LpVarX.inl (LpVar.rho (el g i)), -1), (LpVarX.inl (LpVar.ln (el g i)), -lpConst1)],
         rhs := -(1 + lpConst1) }
   | .sol_hi, i => { lc := [(LpVarX.inl (LpVar.sol i), 1)], rhs := 4 * Real.pi }
-  | .crossdiag, i => { lc := (modelOfXR g .crossdiag i).lc, rhs := (-126951 / 25000 : ℝ) + Real.sqrt
-    8 }
-  | .ineq73, i => { lc := (modelOfXR g .ineq73 i).lc, rhs := (-5687 / 2500 : ℝ) + (-149 / 200 : ℝ) *
-    Real.sqrt 8 }
-  | .ineq74, i => { lc := (modelOfXR g .ineq74 i).lc, rhs := (-5687 / 2500 : ℝ) + (-149 / 200 : ℝ) *
-    Real.sqrt 8 }
+  | .crossdiag, i =>
+      { lc := (modelOfXR g .crossdiag i).lc
+        rhs := (-126951 / 25000 : ℝ) + Real.sqrt 8 }
+  | .ineq73, i =>
+      { lc := (modelOfXR g .ineq73 i).lc
+        rhs := (-5687 / 2500 : ℝ) + (-149 / 200 : ℝ) * Real.sqrt 8 }
+  | .ineq74, i =>
+      { lc := (modelOfXR g .ineq74 i).lc
+        rhs := (-5687 / 2500 : ℝ) + (-149 / 200 : ℝ) * Real.sqrt 8 }
   | .ineq82, i => { lc := (modelOfXR g .ineq82 i).lc, rhs := (-126951 / 25000 : ℝ) + Real.sqrt 8 }
-  | .ineq85, i => { lc := (modelOfXR g .ineq85 i).lc, rhs := (6154 / 3125 : ℝ) + (-583 / 8000 : ℝ) *
-    Real.sqrt 8 }
-  | .ineq86, i => { lc := (modelOfXR g .ineq86 i).lc, rhs := (21 / 250 : ℝ) + (-583 / 8000 : ℝ) *
-    Real.sqrt 8 }
+  | .ineq85, i =>
+      { lc := (modelOfXR g .ineq85 i).lc
+        rhs := (6154 / 3125 : ℝ) + (-583 / 8000 : ℝ) * Real.sqrt 8 }
+  | .ineq86, i =>
+      { lc := (modelOfXR g .ineq86 i).lc
+        rhs := (21 / 250 : ℝ) + (-583 / 8000 : ℝ) * Real.sqrt 8 }
   | f, i => modelOfXR g f i
 
 /-! ## §4 Axiom probes -/

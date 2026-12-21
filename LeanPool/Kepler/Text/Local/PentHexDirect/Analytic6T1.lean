@@ -490,15 +490,19 @@ theorem ph_6T1_mid_collapse_y4 {y0 y1 y2 d4_lo d4 d5 d6 : ℝ}
         simp_rw [taum_eq_rho_dihY]
         exact (((tendsto_const_nhds.mul h1_t).add (tendsto_const_nhds.mul h2_t)).add
           (tendsto_const_nhds.mul h3_t)).sub tendsto_const_nhds
-      exact ⟨ge_of_tendsto htau_t (by filter_upwards [hev] with s hs; exact hstep_lt s hs.1.le
-        hs.2), hD_lo⟩
-    · refine ⟨taum_mono_y4_5 y0 y1 y2 d4_lo d4 d5 d6 (by linarith) (by linarith) (by linarith) (by
-      linarith) hd4_le
-        (fun t ht => by rcases eq_or_lt_of_le ht.2 with rfl | hlt'; exact hDpos; exact hD_open t
-          ht.1 hlt')
+      refine ⟨ge_of_tendsto htau_t ?_, hD_lo⟩
+      filter_upwards [hev] with s hs
+      exact hstep_lt s hs.1.le hs.2
+    · refine ⟨taum_mono_y4_5 y0 y1 y2 d4_lo d4 d5 d6 (by linarith) (by linarith)
+        (by linarith) (by linarith) hd4_le ?_
         (fun t ht => upsX_pos_of_ear6Hi h1 h2 ⟨le_trans hd4_lo ht.1, le_trans ht.2 hd4_hi⟩)
         (fun t ht => ph_6T1_mid_dy4_pos h0 h1 h2 ⟨le_trans hd4_lo ht.1, le_trans ht.2 hd4_hi⟩
           hd5_397 hd6_397), hD_lo⟩
+      intro t ht
+      rcases eq_or_lt_of_le ht.2 with rfl | hlt'
+      · exact hDpos
+      · exact hD_open t ht.1 hlt'
+
 
 theorem ph_6T1_mid_collapse3 {y0 y1 y2 d4_lo d4 d5_lo d5 d6_lo d6 : ℝ}
     (h0 : 2 ≤ y0 ∧ y0 ≤ 63 / 25) (h1 : 2 ≤ y1 ∧ y1 ≤ 63 / 25) (h2 : 2 ≤ y2 ∧ y2 ≤ 63 / 25)
@@ -999,7 +1003,7 @@ theorem poly6_6T1_ge_0712 {d_min : ℝ} (hd_lo : 2 ≤ d_min) {v : Fin 6 → V3}
   obtain ⟨b1, hb1_lo, hb1_tau⟩ := ph_6T1_ear_bucket (hnorm 5) (hnorm 4) (hnorm 0) hd40 hDe2
   obtain ⟨b2, hb2_lo, hb2_tau⟩ := ph_6T1_ear_bucket (hnorm 1) (hnorm 0) (hnorm 2) hd02 hDe0
   have hb1_lo' : bk6Lo b1 ‖v 0‖ ‖v 4‖ ≤ dist (v 0) (v 4) := by
-    rw [bk6Lo_comm b1 ‖v 0‖ ‖v 4‖, dist_comm (v 0) (v 4)]
+    rw [bk6Lo_comm b1 ‖v 4‖ ‖v 0‖, dist_comm (v 0) (v 4)]
     exact hb1_lo
   have hb1_hi : dist (v 0) (v 4) ≤ ear6Hi ‖v 0‖ ‖v 4‖ := by
     have hhi := ph_6T1_ear_le_hi (hnorm 5) (hnorm 4) (hnorm 0) hd40 hDe2
@@ -1015,9 +1019,11 @@ theorem poly6_6T1_ge_0712 {d_min : ℝ} (hd_lo : 2 ≤ d_min) {v : Fin 6 → V3}
   have hmid := ph_6T1_mid_bucket b0 b1 b2 (hnorm 0) (hnorm 2) (hnorm 4)
   rw [poly6_6T1_split hd_lo hv, show tauTri (v 1) (v 0) (v 2) = taum ‖v 1‖ ‖v 0‖ ‖v 2‖ (dist (v 0)
     (v 2)) 2 2 by unfold tauTri; rw [he12, dist_comm (v 1) (v 0), he01],
-    show tauTri (v 3) (v 2) (v 4) = taum ‖v 3‖ ‖v 2‖ ‖v 4‖ (dist (v 2) (v 4)) 2 2 by unfold tauTri;
+    show tauTri (v 3) (v 2) (v 4) = taum ‖v 3‖ ‖v 2‖ ‖v 4‖ (dist (v 2) (v 4)) 2 2 by
+      unfold tauTri
       rw [he34, dist_comm (v 3) (v 2), he23],
-    show tauTri (v 5) (v 4) (v 0) = taum ‖v 5‖ ‖v 4‖ ‖v 0‖ (dist (v 4) (v 0)) 2 2 by unfold tauTri;
+    show tauTri (v 5) (v 4) (v 0) = taum ‖v 5‖ ‖v 4‖ ‖v 0‖ (dist (v 4) (v 0)) 2 2 by
+      unfold tauTri
       rw [he50, dist_comm (v 5) (v 4), he45],
     show tauTri (v 0) (v 2) (v 4) = taum ‖v 0‖ ‖v 2‖ ‖v 4‖ (dist (v 2) (v 4)) (dist (v 0) (v 4))
       (dist (v 0) (v 2)) from rfl]

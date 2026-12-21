@@ -89,33 +89,33 @@ private theorem m2d_H_pos_252_L_lo : ∀ (k : Fin 7) (y1 y4 : ℝ),
   intro k y1 y4 h1l h1h h4l h4h
   fin_cases k
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_252_L_0 root2_H_pos_252_L
-    Shards.M2D_H_pos_252_L_Tree.batches_lo_0 Shards.M2D_H_pos_252_L_Tree.tree_lo_0
-    Shards.M2D_H_pos_252_L_Tree.hroot_lo_0 Shards.M2D_H_pos_252_L_Tree.hbatches_lo_0
-    Shards.M2D_H_pos_252_L_Tree.htree_lo_0 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_H_pos_252_L_Tree.batches_lo_0 Shards.M2D_H_pos_252_L_Tree.tree_lo_0
+      Shards.M2D_H_pos_252_L_Tree.hroot_lo_0 Shards.M2D_H_pos_252_L_Tree.hbatches_lo_0
+      Shards.M2D_H_pos_252_L_Tree.htree_lo_0 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_252_L_1 root2_H_pos_252_L
-    Shards.M2D_H_pos_252_L_Tree.batches_lo_1 Shards.M2D_H_pos_252_L_Tree.tree_lo_1
-    Shards.M2D_H_pos_252_L_Tree.hroot_lo_1 Shards.M2D_H_pos_252_L_Tree.hbatches_lo_1
-    Shards.M2D_H_pos_252_L_Tree.htree_lo_1 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_H_pos_252_L_Tree.batches_lo_1 Shards.M2D_H_pos_252_L_Tree.tree_lo_1
+      Shards.M2D_H_pos_252_L_Tree.hroot_lo_1 Shards.M2D_H_pos_252_L_Tree.hbatches_lo_1
+      Shards.M2D_H_pos_252_L_Tree.htree_lo_1 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_252_L_2 root2_H_pos_252_L
-    Shards.M2D_H_pos_252_L_Tree.batches_lo_2 Shards.M2D_H_pos_252_L_Tree.tree_lo_2
-    Shards.M2D_H_pos_252_L_Tree.hroot_lo_2 Shards.M2D_H_pos_252_L_Tree.hbatches_lo_2
-    Shards.M2D_H_pos_252_L_Tree.htree_lo_2 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_H_pos_252_L_Tree.batches_lo_2 Shards.M2D_H_pos_252_L_Tree.tree_lo_2
+      Shards.M2D_H_pos_252_L_Tree.hroot_lo_2 Shards.M2D_H_pos_252_L_Tree.hbatches_lo_2
+      Shards.M2D_H_pos_252_L_Tree.htree_lo_2 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_252_L_3 root2_H_pos_252_L
-    Shards.M2D_H_pos_252_L_Tree.batches_lo_3 Shards.M2D_H_pos_252_L_Tree.tree_lo_3
-    Shards.M2D_H_pos_252_L_Tree.hroot_lo_3 Shards.M2D_H_pos_252_L_Tree.hbatches_lo_3
-    Shards.M2D_H_pos_252_L_Tree.htree_lo_3 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_H_pos_252_L_Tree.batches_lo_3 Shards.M2D_H_pos_252_L_Tree.tree_lo_3
+      Shards.M2D_H_pos_252_L_Tree.hroot_lo_3 Shards.M2D_H_pos_252_L_Tree.hbatches_lo_3
+      Shards.M2D_H_pos_252_L_Tree.htree_lo_3 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_252_L_4 root2_H_pos_252_L
-    Shards.M2D_H_pos_252_L_Tree.batches_lo_4 Shards.M2D_H_pos_252_L_Tree.tree_lo_4
-    Shards.M2D_H_pos_252_L_Tree.hroot_lo_4 Shards.M2D_H_pos_252_L_Tree.hbatches_lo_4
-    Shards.M2D_H_pos_252_L_Tree.htree_lo_4 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_H_pos_252_L_Tree.batches_lo_4 Shards.M2D_H_pos_252_L_Tree.tree_lo_4
+      Shards.M2D_H_pos_252_L_Tree.hroot_lo_4 Shards.M2D_H_pos_252_L_Tree.hbatches_lo_4
+      Shards.M2D_H_pos_252_L_Tree.htree_lo_4 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_252_L_5 root2_H_pos_252_L
-    Shards.M2D_H_pos_252_L_Tree.batches_lo_5 Shards.M2D_H_pos_252_L_Tree.tree_lo_5
-    Shards.M2D_H_pos_252_L_Tree.hroot_lo_5 Shards.M2D_H_pos_252_L_Tree.hbatches_lo_5
-    Shards.M2D_H_pos_252_L_Tree.htree_lo_5 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_H_pos_252_L_Tree.batches_lo_5 Shards.M2D_H_pos_252_L_Tree.tree_lo_5
+      Shards.M2D_H_pos_252_L_Tree.hroot_lo_5 Shards.M2D_H_pos_252_L_Tree.hbatches_lo_5
+      Shards.M2D_H_pos_252_L_Tree.htree_lo_5 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_252_L_6 root2_H_pos_252_L
-    Shards.M2D_H_pos_252_L_Tree.batches_lo_6 Shards.M2D_H_pos_252_L_Tree.tree_lo_6
-    Shards.M2D_H_pos_252_L_Tree.hroot_lo_6 Shards.M2D_H_pos_252_L_Tree.hbatches_lo_6
-    Shards.M2D_H_pos_252_L_Tree.htree_lo_6 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_H_pos_252_L_Tree.batches_lo_6 Shards.M2D_H_pos_252_L_Tree.tree_lo_6
+      Shards.M2D_H_pos_252_L_Tree.hroot_lo_6 Shards.M2D_H_pos_252_L_Tree.hbatches_lo_6
+      Shards.M2D_H_pos_252_L_Tree.htree_lo_6 y1 y4 h1l h1h h4l h4h
 
 private theorem m2d_H_pos_252_L_hi : ∀ (k : Fin 7) (y1 y4 : ℝ),
     (qrToQ (root2_H_pos_252_L.lo 0) : ℝ) ≤ y1 → y1 ≤ (qrToQ (root2_H_pos_252_L.hi 0) : ℝ) →
@@ -127,33 +127,33 @@ private theorem m2d_H_pos_252_L_hi : ∀ (k : Fin 7) (y1 y4 : ℝ),
   intro k y1 y4 h1l h1h h4l h4h
   fin_cases k
   · exact oxCorner2D_gt_poly_analytic56 cfgHi_H_pos_252_L_0 root2_H_pos_252_L
-    Shards.M2D_H_pos_252_L_Tree.batches_hi_0 Shards.M2D_H_pos_252_L_Tree.tree_hi_0
-    Shards.M2D_H_pos_252_L_Tree.hroot_hi_0 Shards.M2D_H_pos_252_L_Tree.hbatches_hi_0
-    Shards.M2D_H_pos_252_L_Tree.htree_hi_0 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_H_pos_252_L_Tree.batches_hi_0 Shards.M2D_H_pos_252_L_Tree.tree_hi_0
+      Shards.M2D_H_pos_252_L_Tree.hroot_hi_0 Shards.M2D_H_pos_252_L_Tree.hbatches_hi_0
+      Shards.M2D_H_pos_252_L_Tree.htree_hi_0 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgHi_H_pos_252_L_1 root2_H_pos_252_L
-    Shards.M2D_H_pos_252_L_Tree.batches_hi_1 Shards.M2D_H_pos_252_L_Tree.tree_hi_1
-    Shards.M2D_H_pos_252_L_Tree.hroot_hi_1 Shards.M2D_H_pos_252_L_Tree.hbatches_hi_1
-    Shards.M2D_H_pos_252_L_Tree.htree_hi_1 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_H_pos_252_L_Tree.batches_hi_1 Shards.M2D_H_pos_252_L_Tree.tree_hi_1
+      Shards.M2D_H_pos_252_L_Tree.hroot_hi_1 Shards.M2D_H_pos_252_L_Tree.hbatches_hi_1
+      Shards.M2D_H_pos_252_L_Tree.htree_hi_1 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgHi_H_pos_252_L_2 root2_H_pos_252_L
-    Shards.M2D_H_pos_252_L_Tree.batches_hi_2 Shards.M2D_H_pos_252_L_Tree.tree_hi_2
-    Shards.M2D_H_pos_252_L_Tree.hroot_hi_2 Shards.M2D_H_pos_252_L_Tree.hbatches_hi_2
-    Shards.M2D_H_pos_252_L_Tree.htree_hi_2 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_H_pos_252_L_Tree.batches_hi_2 Shards.M2D_H_pos_252_L_Tree.tree_hi_2
+      Shards.M2D_H_pos_252_L_Tree.hroot_hi_2 Shards.M2D_H_pos_252_L_Tree.hbatches_hi_2
+      Shards.M2D_H_pos_252_L_Tree.htree_hi_2 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgHi_H_pos_252_L_3 root2_H_pos_252_L
-    Shards.M2D_H_pos_252_L_Tree.batches_hi_3 Shards.M2D_H_pos_252_L_Tree.tree_hi_3
-    Shards.M2D_H_pos_252_L_Tree.hroot_hi_3 Shards.M2D_H_pos_252_L_Tree.hbatches_hi_3
-    Shards.M2D_H_pos_252_L_Tree.htree_hi_3 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_H_pos_252_L_Tree.batches_hi_3 Shards.M2D_H_pos_252_L_Tree.tree_hi_3
+      Shards.M2D_H_pos_252_L_Tree.hroot_hi_3 Shards.M2D_H_pos_252_L_Tree.hbatches_hi_3
+      Shards.M2D_H_pos_252_L_Tree.htree_hi_3 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgHi_H_pos_252_L_4 root2_H_pos_252_L
-    Shards.M2D_H_pos_252_L_Tree.batches_hi_4 Shards.M2D_H_pos_252_L_Tree.tree_hi_4
-    Shards.M2D_H_pos_252_L_Tree.hroot_hi_4 Shards.M2D_H_pos_252_L_Tree.hbatches_hi_4
-    Shards.M2D_H_pos_252_L_Tree.htree_hi_4 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_H_pos_252_L_Tree.batches_hi_4 Shards.M2D_H_pos_252_L_Tree.tree_hi_4
+      Shards.M2D_H_pos_252_L_Tree.hroot_hi_4 Shards.M2D_H_pos_252_L_Tree.hbatches_hi_4
+      Shards.M2D_H_pos_252_L_Tree.htree_hi_4 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgHi_H_pos_252_L_5 root2_H_pos_252_L
-    Shards.M2D_H_pos_252_L_Tree.batches_hi_5 Shards.M2D_H_pos_252_L_Tree.tree_hi_5
-    Shards.M2D_H_pos_252_L_Tree.hroot_hi_5 Shards.M2D_H_pos_252_L_Tree.hbatches_hi_5
-    Shards.M2D_H_pos_252_L_Tree.htree_hi_5 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_H_pos_252_L_Tree.batches_hi_5 Shards.M2D_H_pos_252_L_Tree.tree_hi_5
+      Shards.M2D_H_pos_252_L_Tree.hroot_hi_5 Shards.M2D_H_pos_252_L_Tree.hbatches_hi_5
+      Shards.M2D_H_pos_252_L_Tree.htree_hi_5 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgHi_H_pos_252_L_6 root2_H_pos_252_L
-    Shards.M2D_H_pos_252_L_Tree.batches_hi_6 Shards.M2D_H_pos_252_L_Tree.tree_hi_6
-    Shards.M2D_H_pos_252_L_Tree.hroot_hi_6 Shards.M2D_H_pos_252_L_Tree.hbatches_hi_6
-    Shards.M2D_H_pos_252_L_Tree.htree_hi_6 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_H_pos_252_L_Tree.batches_hi_6 Shards.M2D_H_pos_252_L_Tree.tree_hi_6
+      Shards.M2D_H_pos_252_L_Tree.hroot_hi_6 Shards.M2D_H_pos_252_L_Tree.hbatches_hi_6
+      Shards.M2D_H_pos_252_L_Tree.htree_hi_6 y1 y4 h1l h1h h4l h4h
 
 private theorem m2d_H_pos_252_H_lo : ∀ (k : Fin 7) (y1 y4 : ℝ),
     (qrToQ (root2_H_pos_252_H.lo 0) : ℝ) ≤ y1 → y1 ≤ (qrToQ (root2_H_pos_252_H.hi 0) : ℝ) →
@@ -165,33 +165,33 @@ private theorem m2d_H_pos_252_H_lo : ∀ (k : Fin 7) (y1 y4 : ℝ),
   intro k y1 y4 h1l h1h h4l h4h
   fin_cases k
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_252_H_0 root2_H_pos_252_H
-    Shards.M2D_H_pos_252_H_Tree.batches_lo_0 Shards.M2D_H_pos_252_H_Tree.tree_lo_0
-    Shards.M2D_H_pos_252_H_Tree.hroot_lo_0 Shards.M2D_H_pos_252_H_Tree.hbatches_lo_0
-    Shards.M2D_H_pos_252_H_Tree.htree_lo_0 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_H_pos_252_H_Tree.batches_lo_0 Shards.M2D_H_pos_252_H_Tree.tree_lo_0
+      Shards.M2D_H_pos_252_H_Tree.hroot_lo_0 Shards.M2D_H_pos_252_H_Tree.hbatches_lo_0
+      Shards.M2D_H_pos_252_H_Tree.htree_lo_0 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_252_H_1 root2_H_pos_252_H
-    Shards.M2D_H_pos_252_H_Tree.batches_lo_1 Shards.M2D_H_pos_252_H_Tree.tree_lo_1
-    Shards.M2D_H_pos_252_H_Tree.hroot_lo_1 Shards.M2D_H_pos_252_H_Tree.hbatches_lo_1
-    Shards.M2D_H_pos_252_H_Tree.htree_lo_1 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_H_pos_252_H_Tree.batches_lo_1 Shards.M2D_H_pos_252_H_Tree.tree_lo_1
+      Shards.M2D_H_pos_252_H_Tree.hroot_lo_1 Shards.M2D_H_pos_252_H_Tree.hbatches_lo_1
+      Shards.M2D_H_pos_252_H_Tree.htree_lo_1 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_252_H_2 root2_H_pos_252_H
-    Shards.M2D_H_pos_252_H_Tree.batches_lo_2 Shards.M2D_H_pos_252_H_Tree.tree_lo_2
-    Shards.M2D_H_pos_252_H_Tree.hroot_lo_2 Shards.M2D_H_pos_252_H_Tree.hbatches_lo_2
-    Shards.M2D_H_pos_252_H_Tree.htree_lo_2 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_H_pos_252_H_Tree.batches_lo_2 Shards.M2D_H_pos_252_H_Tree.tree_lo_2
+      Shards.M2D_H_pos_252_H_Tree.hroot_lo_2 Shards.M2D_H_pos_252_H_Tree.hbatches_lo_2
+      Shards.M2D_H_pos_252_H_Tree.htree_lo_2 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_252_H_3 root2_H_pos_252_H
-    Shards.M2D_H_pos_252_H_Tree.batches_lo_3 Shards.M2D_H_pos_252_H_Tree.tree_lo_3
-    Shards.M2D_H_pos_252_H_Tree.hroot_lo_3 Shards.M2D_H_pos_252_H_Tree.hbatches_lo_3
-    Shards.M2D_H_pos_252_H_Tree.htree_lo_3 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_H_pos_252_H_Tree.batches_lo_3 Shards.M2D_H_pos_252_H_Tree.tree_lo_3
+      Shards.M2D_H_pos_252_H_Tree.hroot_lo_3 Shards.M2D_H_pos_252_H_Tree.hbatches_lo_3
+      Shards.M2D_H_pos_252_H_Tree.htree_lo_3 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_252_H_4 root2_H_pos_252_H
-    Shards.M2D_H_pos_252_H_Tree.batches_lo_4 Shards.M2D_H_pos_252_H_Tree.tree_lo_4
-    Shards.M2D_H_pos_252_H_Tree.hroot_lo_4 Shards.M2D_H_pos_252_H_Tree.hbatches_lo_4
-    Shards.M2D_H_pos_252_H_Tree.htree_lo_4 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_H_pos_252_H_Tree.batches_lo_4 Shards.M2D_H_pos_252_H_Tree.tree_lo_4
+      Shards.M2D_H_pos_252_H_Tree.hroot_lo_4 Shards.M2D_H_pos_252_H_Tree.hbatches_lo_4
+      Shards.M2D_H_pos_252_H_Tree.htree_lo_4 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_252_H_5 root2_H_pos_252_H
-    Shards.M2D_H_pos_252_H_Tree.batches_lo_5 Shards.M2D_H_pos_252_H_Tree.tree_lo_5
-    Shards.M2D_H_pos_252_H_Tree.hroot_lo_5 Shards.M2D_H_pos_252_H_Tree.hbatches_lo_5
-    Shards.M2D_H_pos_252_H_Tree.htree_lo_5 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_H_pos_252_H_Tree.batches_lo_5 Shards.M2D_H_pos_252_H_Tree.tree_lo_5
+      Shards.M2D_H_pos_252_H_Tree.hroot_lo_5 Shards.M2D_H_pos_252_H_Tree.hbatches_lo_5
+      Shards.M2D_H_pos_252_H_Tree.htree_lo_5 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_252_H_6 root2_H_pos_252_H
-    Shards.M2D_H_pos_252_H_Tree.batches_lo_6 Shards.M2D_H_pos_252_H_Tree.tree_lo_6
-    Shards.M2D_H_pos_252_H_Tree.hroot_lo_6 Shards.M2D_H_pos_252_H_Tree.hbatches_lo_6
-    Shards.M2D_H_pos_252_H_Tree.htree_lo_6 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_H_pos_252_H_Tree.batches_lo_6 Shards.M2D_H_pos_252_H_Tree.tree_lo_6
+      Shards.M2D_H_pos_252_H_Tree.hroot_lo_6 Shards.M2D_H_pos_252_H_Tree.hbatches_lo_6
+      Shards.M2D_H_pos_252_H_Tree.htree_lo_6 y1 y4 h1l h1h h4l h4h
 
 private theorem m2d_H_pos_252_H_hi : ∀ (k : Fin 7) (y1 y4 : ℝ),
     (qrToQ (root2_H_pos_252_H.lo 0) : ℝ) ≤ y1 → y1 ≤ (qrToQ (root2_H_pos_252_H.hi 0) : ℝ) →
@@ -203,33 +203,33 @@ private theorem m2d_H_pos_252_H_hi : ∀ (k : Fin 7) (y1 y4 : ℝ),
   intro k y1 y4 h1l h1h h4l h4h
   fin_cases k
   · exact oxCorner2D_gt_poly_analytic56 cfgHi_H_pos_252_H_0 root2_H_pos_252_H
-    Shards.M2D_H_pos_252_H_Tree.batches_hi_0 Shards.M2D_H_pos_252_H_Tree.tree_hi_0
-    Shards.M2D_H_pos_252_H_Tree.hroot_hi_0 Shards.M2D_H_pos_252_H_Tree.hbatches_hi_0
-    Shards.M2D_H_pos_252_H_Tree.htree_hi_0 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_H_pos_252_H_Tree.batches_hi_0 Shards.M2D_H_pos_252_H_Tree.tree_hi_0
+      Shards.M2D_H_pos_252_H_Tree.hroot_hi_0 Shards.M2D_H_pos_252_H_Tree.hbatches_hi_0
+      Shards.M2D_H_pos_252_H_Tree.htree_hi_0 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgHi_H_pos_252_H_1 root2_H_pos_252_H
-    Shards.M2D_H_pos_252_H_Tree.batches_hi_1 Shards.M2D_H_pos_252_H_Tree.tree_hi_1
-    Shards.M2D_H_pos_252_H_Tree.hroot_hi_1 Shards.M2D_H_pos_252_H_Tree.hbatches_hi_1
-    Shards.M2D_H_pos_252_H_Tree.htree_hi_1 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_H_pos_252_H_Tree.batches_hi_1 Shards.M2D_H_pos_252_H_Tree.tree_hi_1
+      Shards.M2D_H_pos_252_H_Tree.hroot_hi_1 Shards.M2D_H_pos_252_H_Tree.hbatches_hi_1
+      Shards.M2D_H_pos_252_H_Tree.htree_hi_1 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgHi_H_pos_252_H_2 root2_H_pos_252_H
-    Shards.M2D_H_pos_252_H_Tree.batches_hi_2 Shards.M2D_H_pos_252_H_Tree.tree_hi_2
-    Shards.M2D_H_pos_252_H_Tree.hroot_hi_2 Shards.M2D_H_pos_252_H_Tree.hbatches_hi_2
-    Shards.M2D_H_pos_252_H_Tree.htree_hi_2 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_H_pos_252_H_Tree.batches_hi_2 Shards.M2D_H_pos_252_H_Tree.tree_hi_2
+      Shards.M2D_H_pos_252_H_Tree.hroot_hi_2 Shards.M2D_H_pos_252_H_Tree.hbatches_hi_2
+      Shards.M2D_H_pos_252_H_Tree.htree_hi_2 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgHi_H_pos_252_H_3 root2_H_pos_252_H
-    Shards.M2D_H_pos_252_H_Tree.batches_hi_3 Shards.M2D_H_pos_252_H_Tree.tree_hi_3
-    Shards.M2D_H_pos_252_H_Tree.hroot_hi_3 Shards.M2D_H_pos_252_H_Tree.hbatches_hi_3
-    Shards.M2D_H_pos_252_H_Tree.htree_hi_3 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_H_pos_252_H_Tree.batches_hi_3 Shards.M2D_H_pos_252_H_Tree.tree_hi_3
+      Shards.M2D_H_pos_252_H_Tree.hroot_hi_3 Shards.M2D_H_pos_252_H_Tree.hbatches_hi_3
+      Shards.M2D_H_pos_252_H_Tree.htree_hi_3 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgHi_H_pos_252_H_4 root2_H_pos_252_H
-    Shards.M2D_H_pos_252_H_Tree.batches_hi_4 Shards.M2D_H_pos_252_H_Tree.tree_hi_4
-    Shards.M2D_H_pos_252_H_Tree.hroot_hi_4 Shards.M2D_H_pos_252_H_Tree.hbatches_hi_4
-    Shards.M2D_H_pos_252_H_Tree.htree_hi_4 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_H_pos_252_H_Tree.batches_hi_4 Shards.M2D_H_pos_252_H_Tree.tree_hi_4
+      Shards.M2D_H_pos_252_H_Tree.hroot_hi_4 Shards.M2D_H_pos_252_H_Tree.hbatches_hi_4
+      Shards.M2D_H_pos_252_H_Tree.htree_hi_4 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgHi_H_pos_252_H_5 root2_H_pos_252_H
-    Shards.M2D_H_pos_252_H_Tree.batches_hi_5 Shards.M2D_H_pos_252_H_Tree.tree_hi_5
-    Shards.M2D_H_pos_252_H_Tree.hroot_hi_5 Shards.M2D_H_pos_252_H_Tree.hbatches_hi_5
-    Shards.M2D_H_pos_252_H_Tree.htree_hi_5 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_H_pos_252_H_Tree.batches_hi_5 Shards.M2D_H_pos_252_H_Tree.tree_hi_5
+      Shards.M2D_H_pos_252_H_Tree.hroot_hi_5 Shards.M2D_H_pos_252_H_Tree.hbatches_hi_5
+      Shards.M2D_H_pos_252_H_Tree.htree_hi_5 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgHi_H_pos_252_H_6 root2_H_pos_252_H
-    Shards.M2D_H_pos_252_H_Tree.batches_hi_6 Shards.M2D_H_pos_252_H_Tree.tree_hi_6
-    Shards.M2D_H_pos_252_H_Tree.hroot_hi_6 Shards.M2D_H_pos_252_H_Tree.hbatches_hi_6
-    Shards.M2D_H_pos_252_H_Tree.htree_hi_6 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_H_pos_252_H_Tree.batches_hi_6 Shards.M2D_H_pos_252_H_Tree.tree_hi_6
+      Shards.M2D_H_pos_252_H_Tree.hroot_hi_6 Shards.M2D_H_pos_252_H_Tree.hbatches_hi_6
+      Shards.M2D_H_pos_252_H_Tree.htree_hi_6 y1 y4 h1l h1h h4l h4h
 
 private theorem m2d_H_pos_258_H_lo : ∀ (k : Fin 7) (y1 y4 : ℝ),
     (qrToQ (root2_H_pos_258_H.lo 0) : ℝ) ≤ y1 → y1 ≤ (qrToQ (root2_H_pos_258_H.hi 0) : ℝ) →
@@ -241,33 +241,33 @@ private theorem m2d_H_pos_258_H_lo : ∀ (k : Fin 7) (y1 y4 : ℝ),
   intro k y1 y4 h1l h1h h4l h4h
   fin_cases k
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_258_H_0 root2_H_pos_258_H
-    Shards.M2D_H_pos_258_H_Tree.batches_lo_0 Shards.M2D_H_pos_258_H_Tree.tree_lo_0
-    Shards.M2D_H_pos_258_H_Tree.hroot_lo_0 Shards.M2D_H_pos_258_H_Tree.hbatches_lo_0
-    Shards.M2D_H_pos_258_H_Tree.htree_lo_0 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_H_pos_258_H_Tree.batches_lo_0 Shards.M2D_H_pos_258_H_Tree.tree_lo_0
+      Shards.M2D_H_pos_258_H_Tree.hroot_lo_0 Shards.M2D_H_pos_258_H_Tree.hbatches_lo_0
+      Shards.M2D_H_pos_258_H_Tree.htree_lo_0 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_258_H_1 root2_H_pos_258_H
-    Shards.M2D_H_pos_258_H_Tree.batches_lo_1 Shards.M2D_H_pos_258_H_Tree.tree_lo_1
-    Shards.M2D_H_pos_258_H_Tree.hroot_lo_1 Shards.M2D_H_pos_258_H_Tree.hbatches_lo_1
-    Shards.M2D_H_pos_258_H_Tree.htree_lo_1 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_H_pos_258_H_Tree.batches_lo_1 Shards.M2D_H_pos_258_H_Tree.tree_lo_1
+      Shards.M2D_H_pos_258_H_Tree.hroot_lo_1 Shards.M2D_H_pos_258_H_Tree.hbatches_lo_1
+      Shards.M2D_H_pos_258_H_Tree.htree_lo_1 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_258_H_2 root2_H_pos_258_H
-    Shards.M2D_H_pos_258_H_Tree.batches_lo_2 Shards.M2D_H_pos_258_H_Tree.tree_lo_2
-    Shards.M2D_H_pos_258_H_Tree.hroot_lo_2 Shards.M2D_H_pos_258_H_Tree.hbatches_lo_2
-    Shards.M2D_H_pos_258_H_Tree.htree_lo_2 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_H_pos_258_H_Tree.batches_lo_2 Shards.M2D_H_pos_258_H_Tree.tree_lo_2
+      Shards.M2D_H_pos_258_H_Tree.hroot_lo_2 Shards.M2D_H_pos_258_H_Tree.hbatches_lo_2
+      Shards.M2D_H_pos_258_H_Tree.htree_lo_2 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_258_H_3 root2_H_pos_258_H
-    Shards.M2D_H_pos_258_H_Tree.batches_lo_3 Shards.M2D_H_pos_258_H_Tree.tree_lo_3
-    Shards.M2D_H_pos_258_H_Tree.hroot_lo_3 Shards.M2D_H_pos_258_H_Tree.hbatches_lo_3
-    Shards.M2D_H_pos_258_H_Tree.htree_lo_3 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_H_pos_258_H_Tree.batches_lo_3 Shards.M2D_H_pos_258_H_Tree.tree_lo_3
+      Shards.M2D_H_pos_258_H_Tree.hroot_lo_3 Shards.M2D_H_pos_258_H_Tree.hbatches_lo_3
+      Shards.M2D_H_pos_258_H_Tree.htree_lo_3 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_258_H_4 root2_H_pos_258_H
-    Shards.M2D_H_pos_258_H_Tree.batches_lo_4 Shards.M2D_H_pos_258_H_Tree.tree_lo_4
-    Shards.M2D_H_pos_258_H_Tree.hroot_lo_4 Shards.M2D_H_pos_258_H_Tree.hbatches_lo_4
-    Shards.M2D_H_pos_258_H_Tree.htree_lo_4 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_H_pos_258_H_Tree.batches_lo_4 Shards.M2D_H_pos_258_H_Tree.tree_lo_4
+      Shards.M2D_H_pos_258_H_Tree.hroot_lo_4 Shards.M2D_H_pos_258_H_Tree.hbatches_lo_4
+      Shards.M2D_H_pos_258_H_Tree.htree_lo_4 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_258_H_5 root2_H_pos_258_H
-    Shards.M2D_H_pos_258_H_Tree.batches_lo_5 Shards.M2D_H_pos_258_H_Tree.tree_lo_5
-    Shards.M2D_H_pos_258_H_Tree.hroot_lo_5 Shards.M2D_H_pos_258_H_Tree.hbatches_lo_5
-    Shards.M2D_H_pos_258_H_Tree.htree_lo_5 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_H_pos_258_H_Tree.batches_lo_5 Shards.M2D_H_pos_258_H_Tree.tree_lo_5
+      Shards.M2D_H_pos_258_H_Tree.hroot_lo_5 Shards.M2D_H_pos_258_H_Tree.hbatches_lo_5
+      Shards.M2D_H_pos_258_H_Tree.htree_lo_5 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_258_H_6 root2_H_pos_258_H
-    Shards.M2D_H_pos_258_H_Tree.batches_lo_6 Shards.M2D_H_pos_258_H_Tree.tree_lo_6
-    Shards.M2D_H_pos_258_H_Tree.hroot_lo_6 Shards.M2D_H_pos_258_H_Tree.hbatches_lo_6
-    Shards.M2D_H_pos_258_H_Tree.htree_lo_6 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_H_pos_258_H_Tree.batches_lo_6 Shards.M2D_H_pos_258_H_Tree.tree_lo_6
+      Shards.M2D_H_pos_258_H_Tree.hroot_lo_6 Shards.M2D_H_pos_258_H_Tree.hbatches_lo_6
+      Shards.M2D_H_pos_258_H_Tree.htree_lo_6 y1 y4 h1l h1h h4l h4h
 
 noncomputable def root_H_pos_252_H_face : CBox6 :=
   ⟨vec6 ⟨(63 : Int), 24⟩ wLoQR wLoQR ⟨(63 : Int), 24⟩ wLoQR wLoQR,
@@ -419,8 +419,9 @@ theorem master_H_pos_252_H {cB cA cBb cC a1 b1 : QR}
     simp only [tBox, root_H_pos_252_H_face, vec6, wLoQR, wHiQR, qrToQ_eq_div] at h0 h1 h2 h3 h4 h5
     refine le_of_lt (oxDerivTarget_d2_mono_B_Bb (cfg0 := cfg_H_pos_252_H_d1) rfl rfl hB_bounds.2.1
       hBb (by linarith) (by linarith) ?_ ?_ (d1_H_pos_252_H z hz_d1))
-    · exact upsX_pos_of_bounds (by linarith) (by linarith) (by linarith) (by linarith) (by linarith)
-      (by linarith)
+    · exact
+        upsX_pos_of_bounds (by linarith) (by linarith) (by linarith) (by linarith) (by linarith)
+          (by linarith)
     · exact dXPartY2_pos (by linarith) (by linarith) (by linarith) (by linarith)
         (by linarith) (by linarith) (by linarith) (by linarith) (by linarith) (by linarith) (by
           linarith) (by linarith)

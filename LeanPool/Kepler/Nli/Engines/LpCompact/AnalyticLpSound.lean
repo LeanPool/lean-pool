@@ -889,6 +889,264 @@ private theorem ups123_encl_core {b : CBox6} (hv : boxValidB b.lo b.hi = true)
     | 4, 0 | 4, 1 | 4, 2 | 4, 3 | 4, 4 | 4, 5
     | 5, 0 | 5, 1 | 5, 2 | 5, 3 | 5, 4 | 5, 5 => exact siMem_zero
 
+private theorem mm_poly_coefficient_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true) :
+    let box := mkSBox56 b
+    let e1v := siAddK lOne (siMul56K (siSubK box.c.c0 lTwo) lRhoSlope)
+    let e1V := siAddK lOne (siMul56K (siSubK (ziInfL box.c.c0 box.w.w0) lTwo) lRhoSlope)
+    let f0v := siDblK (siMul56K e1v box.c.c0)
+    let f0g := siDblK (siAddK e1v (siMul56K lRhoSlope box.c.c0))
+    let f0V := siDblK (siMul56K e1V (ziInfL box.c.c0 box.w.w0))
+    let f0G := siDblK (siAddK e1V (siMul56K lRhoSlope (ziInfL box.c.c0 box.w.w0)))
+    let f0H := siDblK (siDblK lRhoSlope)
+    AEncl b (fun x => 2 * (rho (x 0) * (x 0 * (x 1 * x 2))))
+      (ajFrom3 (siMul56K (siMul56K f0v box.c.c1) box.c.c2)
+        (siMul56K (siMul56K f0g box.c.c1) box.c.c2) (siMul56K f0v box.c.c2) (siMul56K f0v box.c.c1)
+        (siMul56K (siMul56K f0H (ziInfL box.c.c1 box.w.w1)) (ziInfL box.c.c2 box.w.w2))
+        (siMul56K f0G (ziInfL box.c.c2 box.w.w2)) .zero
+        (siMul56K f0G (ziInfL box.c.c1 box.w.w1)) f0V .zero) := by
+  intro box e1v e1V f0v f0g f0V f0G f0H
+  have hb := mkSBox56_ok hv
+  have hyc : ∀ k : Fin 6, siMem (box.c.get k) (boxMidV2 b k) := hb.c_mem
+  have hY (k : Fin 6) (ξ : Fin 6 → ℝ) (hξ : boxMemV2 b ξ) :
+      siMem (ziInfL (box.c.get k) (box.w.get k)) (ξ k) :=
+    siMem_ziInfL (hb.c_mem k) (sBoxOk_delta_bound hb hξ k)
+  set sR : ℝ := (25 / 13 : ℝ) * const1
+  have hsol0_lp : solY 2 2 2 2 2 2 = sol0 := AnalyticBase56.solY_222222_eq_sol0
+  have hrho_eq : ∀ y : ℝ, rho y = 1 + (y - 2) * sR := fun y => by
+    dsimp [sR]; unfold rho const1 h0; rw [hsol0_lp]; unfold sol0; norm_num; ring
+  have hcd : ∀ x, ContDiffAt ℝ 2 (fun y : Fin 6 → ℝ => 2 * (rho (y 0) * (y 0 * (y 1 * y 2)))) x :=
+    fun x => by
+    simp_rw [hrho_eq]; fun_prop
+  have he : (fun y : Fin 6 → ℝ => 2 * (rho (y 0) * (y 0 * (y 1 * y 2)))) =
+      fun y => (2 * ((1 + (y 0 - 2) * sR) * y 0)) * (y 1 * y 2) := by funext y; rw [hrho_eq]; ring
+  have hd_all : ∀ x, HasFDerivAt (fun y : Fin 6 → ℝ => (2 * ((1 + (y 0 - 2) * sR) * y 0)) * (y 1 *
+    y 2)) _ x := fun x =>
+    (((((hasFDerivAt_coord6 0 x).sub (hasFDerivAt_const 2 x)).mul_const sR).const_add 1).mul
+      (hasFDerivAt_coord6 0 x) |>.const_mul 2).mul
+      ((hasFDerivAt_coord6 1 x).mul (hasFDerivAt_coord6 2 x))
+  have hp1_all : ∀ i y, partial1 i (fun z : Fin 6 → ℝ => 2 * (rho (z 0) * (z 0 * (z 1 * z 2)))) y
+    =
+      match i.val with
+      | 0 => (2 * ((1 + (y 0 - 2) * sR) + sR * y 0)) * (y 1 * y 2)
+      | 1 => (2 * ((1 + (y 0 - 2) * sR) * y 0)) * y 2
+      | 2 => (2 * ((1 + (y 0 - 2) * sR) * y 0)) * y 1
+      | _ => 0 := fun i y => by
+    rw [he]; unfold partial1; rw [(hd_all y).fderiv]; fin_cases i <;> (simp [coord]; try ring)
+  have e0 := siMem_addK lOne_mem (siMem_mul56K (siMem_subK (hyc 0) lTwo_mem) lRhoSlope_mem)
+  have f0v_m := siMem_dblK (siMem_mul56K e0 (hyc 0))
+  have f0g_m := siMem_dblK (siMem_addK e0 (siMem_mul56K lRhoSlope_mem (hyc 0)))
+  refine aEncl_ajFrom3 hv hcd
+    (by rw [hrho_eq]; exact siMem_eq_r (siMem_mul56K (siMem_mul56K f0v_m (hyc 1)) (hyc 2)) (by
+      ring))
+    ⟨by rw [hp1_all 0]; exact siMem_eq_r (siMem_mul56K (siMem_mul56K f0g_m (hyc 1)) (hyc 2)) (by
+      simp [sR]; ring),
+     by
+       rw [hp1_all 1]
+       apply siMem_eq_r (siMem_mul56K f0v_m (hyc 2))
+       simp only [Fin.isValue, Fin.coe_ofNat_eq_mod, Nat.one_mod, mul_eq_mul_right_iff]
+       left
+       ring,
+     by
+       rw [hp1_all 2]
+       apply siMem_eq_r (siMem_mul56K f0v_m (hyc 1))
+       simp only [Fin.isValue, Fin.coe_ofNat_eq_mod, Nat.reduceMod, mul_eq_mul_right_iff]
+       left
+       ring⟩
+    (by
+      intro ξ hξ
+      have e0B := siMem_addK lOne_mem (siMem_mul56K (siMem_subK (hY 0 ξ hξ) lTwo_mem)
+        lRhoSlope_mem)
+      have f0vB := siMem_dblK (siMem_mul56K e0B (hY 0 ξ hξ))
+      have f0gB := siMem_dblK (siMem_addK e0B (siMem_mul56K lRhoSlope_mem (hY 0 ξ hξ)))
+      have f0hB := siMem_dblK (siMem_dblK lRhoSlope_mem)
+      have c0 := hasFDerivAt_coord6 0 ξ; have c1 := hasFDerivAt_coord6 1 ξ; have c2 :=
+        hasFDerivAt_coord6 2 ξ
+      have hd0 : HasFDerivAt (fun y : Fin 6 → ℝ => (2 * ((1 + (y 0 - 2) * sR) + sR * y 0)) * (y 1
+        * y 2)) _ ξ :=
+        (((((c0.sub (hasFDerivAt_const 2 ξ)).mul_const sR).const_add 1).add (c0.const_mul
+          sR)).const_mul 2).mul (c1.mul c2)
+      have hd1 : HasFDerivAt (fun y : Fin 6 → ℝ => (2 * ((1 + (y 0 - 2) * sR) * y 0)) * y 2) _ ξ
+        :=
+        ((((c0.sub (hasFDerivAt_const 2 ξ)).mul_const sR).const_add 1).mul c0 |>.const_mul 2).mul
+          c2
+      have hd2 : HasFDerivAt (fun y : Fin 6 → ℝ => (2 * ((1 + (y 0 - 2) * sR) * y 0)) * y 1) _ ξ
+        :=
+        ((((c0.sub (hasFDerivAt_const 2 ξ)).mul_const sR).const_add 1).mul c0 |>.const_mul 2).mul
+          c1
+      refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+      · unfold partial2; rw [show (fun y => partial1 0 _ y) = fun y => (2 * ((1 + (y 0 - 2) * sR)
+        + sR * y 0)) * (y 1 * y 2) from funext (hp1_all 0)]
+        rw [hd0.fderiv]
+        simp only [Fin.isValue, Pi.sub_apply, Pi.add_apply, smul_add, sub_zero,
+          add_apply, smul_apply, ContinuousLinearMap.proj_apply, smul_eq_mul]
+        exact siMem_eq_r (siMem_mul56K (siMem_mul56K f0hB (hY 1 ξ hξ)) (hY 2 ξ hξ))
+          (by simp [coord]; ring)
+      · unfold partial2; rw [show (fun y => partial1 1 _ y) = fun y => (2 * ((1 + (y 0 - 2) * sR)
+        * y 0)) * y 2 from funext (hp1_all 1)]
+        rw [hd1.fderiv]
+        simp only [Fin.isValue, Pi.sub_apply, Pi.mul_apply, sub_zero, smul_add,
+          add_apply, smul_apply, ContinuousLinearMap.proj_apply, smul_eq_mul]
+        exact siMem_eq_r (siMem_mul56K f0gB (hY 2 ξ hξ)) (by simp [coord]; ring)
+      · unfold partial2; rw [show (fun y => partial1 1 _ y) = fun y => (2 * ((1 + (y 0 - 2) * sR)
+        * y 0)) * y 2 from funext (hp1_all 1)]
+        rw [hd1.fderiv]
+        simp only [Fin.isValue, Pi.sub_apply, Pi.mul_apply, sub_zero, smul_add,
+          add_apply, smul_apply, ContinuousLinearMap.proj_apply, smul_eq_mul]
+        simpa [coord] using siMem_zero
+      · unfold partial2; rw [show (fun y => partial1 2 _ y) = fun y => (2 * ((1 + (y 0 - 2) * sR)
+        * y 0)) * y 1 from funext (hp1_all 2)]
+        rw [hd2.fderiv]
+        simp only [Fin.isValue, Pi.sub_apply, Pi.mul_apply, sub_zero, smul_add,
+          add_apply, smul_apply, ContinuousLinearMap.proj_apply, smul_eq_mul]
+        exact siMem_eq_r (siMem_mul56K f0gB (hY 1 ξ hξ)) (by simp [coord]; ring)
+      · unfold partial2; rw [show (fun y => partial1 2 _ y) = fun y => (2 * ((1 + (y 0 - 2) * sR)
+        * y 0)) * y 1 from funext (hp1_all 2)]
+        rw [hd2.fderiv]
+        simp only [Fin.isValue, Pi.sub_apply, Pi.mul_apply, sub_zero, smul_add,
+          add_apply, smul_apply, ContinuousLinearMap.proj_apply, smul_eq_mul]
+        exact siMem_eq_r f0vB (by simp [coord]; ring)
+      · unfold partial2; rw [show (fun y => partial1 2 _ y) = fun y => (2 * ((1 + (y 0 - 2) * sR)
+        * y 0)) * y 1 from funext (hp1_all 2)]
+        rw [hd2.fderiv]
+        simp only [Fin.isValue, Pi.sub_apply, Pi.mul_apply, sub_zero, smul_add,
+          add_apply, smul_apply, ContinuousLinearMap.proj_apply, smul_eq_mul]
+        simpa [coord] using siMem_zero)
+    (fun k hk x => by rw [hp1_all k x]; fin_cases k <;> simp at hk ⊢)
+    (fun j k hk x => by
+      unfold partial2; rw [show (fun y => partial1 k _ y) = _ from funext (hp1_all k)]
+      have c0 := hasFDerivAt_coord6 0 x; have c1 := hasFDerivAt_coord6 1 x; have c2 :=
+        hasFDerivAt_coord6 2 x
+      rcases hk with hk | hj
+      · fin_cases k
+        · simp at hk
+        · simp at hk
+        · simp at hk
+        · simp
+        · simp
+        · simp
+      · fin_cases k
+        · have hd0 : HasFDerivAt (fun y : Fin 6 → ℝ => (2 * ((1 + (y 0 - 2) * sR) + sR * y 0)) *
+          (y 1 * y 2)) _ x :=
+            (((((c0.sub (hasFDerivAt_const 2 x)).mul_const sR).const_add 1).add (c0.const_mul
+              sR)).const_mul 2).mul (c1.mul c2)
+          change (fderiv ℝ (fun y : Fin 6 → ℝ => (2 * ((1 + (y 0 - 2) * sR) + sR * y 0)) * (y 1 *
+            y 2)) x) _ = _
+          rw [hd0.fderiv]; fin_cases j <;> (first | exact absurd hj (by decide) | simp [coord,
+            Fin.ext_iff])
+        · have hd1 :
+              HasFDerivAt (fun y : Fin 6 → ℝ => (2 * ((1 + (y 0 - 2) * sR) * y 0)) * y 2)
+                _ x :=
+            ((((c0.sub (hasFDerivAt_const 2 x)).mul_const sR).const_add 1).mul c0 |>.const_mul
+              2).mul c2
+          change (fderiv ℝ
+            (fun y : Fin 6 → ℝ => (2 * ((1 + (y 0 - 2) * sR) * y 0)) * y 2) x) _ = _
+          rw [hd1.fderiv]; fin_cases j <;> (first | exact absurd hj (by decide) | simp [coord,
+            Fin.ext_iff])
+        · have hd2 :
+              HasFDerivAt (fun y : Fin 6 → ℝ => (2 * ((1 + (y 0 - 2) * sR) * y 0)) * y 1)
+                _ x :=
+            ((((c0.sub (hasFDerivAt_const 2 x)).mul_const sR).const_add 1).mul c0 |>.const_mul
+              2).mul c1
+          change (fderiv ℝ
+            (fun y : Fin 6 → ℝ => (2 * ((1 + (y 0 - 2) * sR) * y 0)) * y 1) x) _ = _
+          rw [hd2.fderiv]; fin_cases j <;> (first | exact absurd hj (by decide) | simp [coord,
+            Fin.ext_iff])
+        · simp
+        · simp
+        · simp)
+
+private theorem rho_mul_coord_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
+    (p q : Fin 6) (hpq : p ≠ q) (hp3 : p.val < 3) (hq3 : q.val < 3) :
+    let box := mkSBox56 b
+    AEncl b (fun x => rho (x p) * x q)
+        (ajFrom3 (siMul56K (siAddK lOne (siMul56K (siSubK (box.c.get p) lTwo) lRhoSlope)) (box.c.get
+          q))
+          (if 0 = p then siMul56K lRhoSlope (box.c.get q) else if 0 = q then siAddK lOne (siMul56K
+            (siSubK (box.c.get p) lTwo) lRhoSlope) else .zero)
+          (if 1 = p then siMul56K lRhoSlope (box.c.get q) else if 1 = q then siAddK lOne (siMul56K
+            (siSubK (box.c.get p) lTwo) lRhoSlope) else .zero)
+          (if 2 = p then siMul56K lRhoSlope (box.c.get q) else if 2 = q then siAddK lOne (siMul56K
+            (siSubK (box.c.get p) lTwo) lRhoSlope) else .zero)
+          .zero
+          (if (0 = p ∧ 1 = q) ∨ (1 = p ∧ 0 = q) then lRhoSlope else .zero) .zero
+          (if (0 = p ∧ 2 = q) ∨ (2 = p ∧ 0 = q) then lRhoSlope else .zero)
+          (if (1 = p ∧ 2 = q) ∨ (2 = p ∧ 1 = q) then lRhoSlope else .zero) .zero) := by
+  intro box
+  have hyc := (mkSBox56_ok hv).c_mem
+  set sR : ℝ := (25 / 13 : ℝ) * const1
+  have hsol0_lp : solY 2 2 2 2 2 2 = sol0 := AnalyticBase56.solY_222222_eq_sol0
+  have hrho_eq : ∀ y : ℝ, rho y = 1 + (y - 2) * sR := fun y => by
+    dsimp [sR]; unfold rho const1 h0; rw [hsol0_lp]; unfold sol0; norm_num; ring
+  have he : (fun x : Fin 6 → ℝ => rho (x p) * x q) = fun x => (1 + (x p - 2) * sR) * x q := by
+    funext x; rw [hrho_eq]
+  have hcd (x : Fin 6 → ℝ) :
+      ContDiffAt ℝ 2 (fun y : Fin 6 → ℝ => rho (y p) * y q) x := by
+    rw [he]
+    fun_prop
+  have hp1 : ∀ i x, partial1 i (fun y : Fin 6 → ℝ => rho (y p) * y q) x =
+      if i = p then sR * x q else if i = q then 1 + (x p - 2) * sR else 0 := fun i x => by
+    have hd : HasFDerivAt (fun y : Fin 6 → ℝ => (1 + (y p - 2) * sR) * y q) _ x :=
+      ((((hasFDerivAt_coord6 p x).sub (hasFDerivAt_const 2 x)).mul_const sR).const_add 1).mul
+        (hasFDerivAt_coord6 q x)
+    rw [he]; unfold partial1; rw [hd.fderiv]
+    by_cases h1 : i = p
+    · subst h1; simp [hpq.symm, coord]; ring
+    · by_cases h2 : i = q
+      · subst h2; simp [h1, hpq, coord]
+      · simp [h1, h2, coord]
+  have hp2 : ∀ j i x, partial2 j i (fun y : Fin 6 → ℝ => rho (y p) * y q) x =
+      if (i = p ∧ j = q) ∨ (i = q ∧ j = p) then sR else 0 := fun j i x => by
+    unfold partial2; rw [show (fun y => partial1 i _ y) = _ from funext (hp1 i)]
+    by_cases h1 : i = p
+    · subst h1; simp only [↓reduceIte]
+      have hd : HasFDerivAt (fun y : Fin 6 → ℝ => sR * y q) _ x := (hasFDerivAt_coord6 q
+        x).const_mul sR
+      rw [hd.fderiv]
+      by_cases hj : j = q
+      · subst hj; simp [coord]
+      · simp [hj, hpq, coord]
+    · by_cases h2 : i = q
+      · subst h2; simp only [h1, ↓reduceIte]
+        have hd : HasFDerivAt (fun y : Fin 6 → ℝ => 1 + (y p - 2) * sR) _ x :=
+          (((hasFDerivAt_coord6 p x).sub (hasFDerivAt_const 2 x)).mul_const sR).const_add 1
+        rw [hd.fderiv]
+        by_cases hj : j = p
+        · subst hj; simp [coord]
+        · simp [hj, coord]
+      · simp [h1, h2]
+  have ep := siMem_addK lOne_mem (siMem_mul56K (siMem_subK (hyc p) lTwo_mem) lRhoSlope_mem)
+  have hg_at : ∀ i : Fin 6, siMem (if i = p then siMul56K lRhoSlope (box.c.get q) else if i = q
+    then siAddK lOne (siMul56K (siSubK (box.c.get p) lTwo) lRhoSlope) else .zero) (partial1 i (fun
+    y => rho (y p) * y q) (boxMidV2 b)) := fun i => by
+    rw [hp1]
+    by_cases h1 : i = p
+    · simpa only [h1, ite_true] using siMem_mul56K lRhoSlope_mem (hyc q)
+    · by_cases h2 : i = q
+      · simpa only [hpq.symm, h2, ite_false, ite_true] using ep
+      · simpa only [h1, h2, ite_false] using siMem_zero
+  have hh_at : ∀ (ξ : Fin 6 → ℝ) (i j : Fin 6), siMem (if (i = p ∧ j = q) ∨ (j = p ∧ i = q) then
+    lRhoSlope else .zero) (partial2 i j (fun y => rho (y p) * y q) ξ) := fun ξ i j => by
+    rw [hp2]; by_cases h : (j = p ∧ i = q) ∨ (j = q ∧ i = p)
+    · rw [ite_eq_left h, ite_eq_left (h.elim (fun ⟨a, b⟩ => Or.inr ⟨a, b⟩) (fun ⟨a, b⟩ => Or.inl
+      ⟨b, a⟩))]; exact lRhoSlope_mem
+    · rw [ite_eq_right h, ite_eq_right (fun h' => h (h'.elim (fun ⟨a, b⟩ => Or.inr ⟨b, a⟩) (fun
+      ⟨a, b⟩ => Or.inl ⟨a, b⟩)))]; exact siMem_zero
+  have hdiag : ∀ (ξ : Fin 6 → ℝ) (k : Fin 6), siMem .zero (partial2 k k (fun y => rho (y p) * y q)
+    ξ) := fun ξ k => by
+    have hne : ¬ ((k = p ∧ k = q) ∨ (k = q ∧ k = p)) := by
+      rintro (⟨a, b⟩ | ⟨a, b⟩)
+      · exact hpq (a.symm.trans b)
+      · exact hpq (b.symm.trans a)
+    rw [hp2, ite_eq_right hne]
+    exact siMem_zero
+  refine aEncl_ajFrom3 hv hcd (by rw [hrho_eq]; exact siMem_mul56K ep (hyc q)) ⟨hg_at 0, hg_at 1,
+    hg_at 2⟩
+    (fun ξ _ => ⟨hdiag ξ 0, hh_at ξ 0 1, hdiag ξ 1, hh_at ξ 0 2, hh_at ξ 1 2, hdiag ξ 2⟩)
+    (fun k hk x => by rw [hp1, ite_eq_right (fun h => by subst h; omega), ite_eq_right (fun h =>
+      by subst h; omega)])
+    (fun j k hk x => by rw [hp2, ite_eq_right (by rintro (⟨a, b⟩ | ⟨a, b⟩) <;> rcases hk with h |
+      h <;> (subst a; omega))])
+
 theorem mkMMp0_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true) :
     let res := (mkMMp0 (mkSBox56 b)).2
     AEncl b (fun x => mPolyCore (rho (x 0)) (rho (x 1)) (rho (x 2)) (x 0) (x 1) (x 2) (x 3) (x 4) (x
@@ -923,232 +1181,9 @@ theorem mkMMp0_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true) :
   have hu := ups123_encl_core hv box.c.c1 box.c.c2 box.c.c3
     (ziInfL box.c.c1 box.w.w1) (ziInfL box.c.c2 box.w.w2) (ziInfL box.c.c3 box.w.w3)
     (hyc 1) (hyc 2) (hyc 3) (hY 1) (hY 2) (hY 3)
-  set sR : ℝ := (25 / 13 : ℝ) * const1
-  have hsol0_lp : solY 2 2 2 2 2 2 = sol0 := AnalyticBase56.solY_222222_eq_sol0
-  have hrho_eq : ∀ y : ℝ, rho y = 1 + (y - 2) * sR := fun y => by
-    dsimp [sR]; unfold rho const1 h0; rw [hsol0_lp]; unfold sol0; norm_num; ring
-  let e1v := siAddK lOne (siMul56K (siSubK box.c.c0 lTwo) lRhoSlope)
-  let e1V := siAddK lOne (siMul56K (siSubK (ziInfL box.c.c0 box.w.w0) lTwo) lRhoSlope)
-  let f0v := siDblK (siMul56K e1v box.c.c0)
-  let f0g := siDblK (siAddK e1v (siMul56K lRhoSlope box.c.c0))
-  let f0V := siDblK (siMul56K e1V (ziInfL box.c.c0 box.w.w0))
-  let f0G := siDblK (siAddK e1V (siMul56K lRhoSlope (ziInfL box.c.c0 box.w.w0)))
-  let f0H := siDblK (siDblK lRhoSlope)
-  have hc1_encl : AEncl b (fun x => 2 * (rho (x 0) * (x 0 * (x 1 * x 2))))
-      (ajFrom3 (siMul56K (siMul56K f0v box.c.c1) box.c.c2)
-        (siMul56K (siMul56K f0g box.c.c1) box.c.c2) (siMul56K f0v box.c.c2) (siMul56K f0v box.c.c1)
-        (siMul56K (siMul56K f0H (ziInfL box.c.c1 box.w.w1)) (ziInfL box.c.c2 box.w.w2))
-        (siMul56K f0G (ziInfL box.c.c2 box.w.w2)) .zero
-        (siMul56K f0G (ziInfL box.c.c1 box.w.w1)) f0V .zero) := by
-    have hcd : ∀ x, ContDiffAt ℝ 2 (fun y : Fin 6 → ℝ => 2 * (rho (y 0) * (y 0 * (y 1 * y 2)))) x :=
-      fun x => by
-      simp_rw [hrho_eq]; fun_prop
-    have he : (fun y : Fin 6 → ℝ => 2 * (rho (y 0) * (y 0 * (y 1 * y 2)))) =
-        fun y => (2 * ((1 + (y 0 - 2) * sR) * y 0)) * (y 1 * y 2) := by funext y; rw [hrho_eq]; ring
-    have hd_all : ∀ x, HasFDerivAt (fun y : Fin 6 → ℝ => (2 * ((1 + (y 0 - 2) * sR) * y 0)) * (y 1 *
-      y 2)) _ x := fun x =>
-      (((((hasFDerivAt_coord6 0 x).sub (hasFDerivAt_const 2 x)).mul_const sR).const_add 1).mul
-        (hasFDerivAt_coord6 0 x) |>.const_mul 2).mul
-        ((hasFDerivAt_coord6 1 x).mul (hasFDerivAt_coord6 2 x))
-    have hp1_all : ∀ i y, partial1 i (fun z : Fin 6 → ℝ => 2 * (rho (z 0) * (z 0 * (z 1 * z 2)))) y
-      =
-        match i.val with
-        | 0 => (2 * ((1 + (y 0 - 2) * sR) + sR * y 0)) * (y 1 * y 2)
-        | 1 => (2 * ((1 + (y 0 - 2) * sR) * y 0)) * y 2
-        | 2 => (2 * ((1 + (y 0 - 2) * sR) * y 0)) * y 1
-        | _ => 0 := fun i y => by
-      rw [he]; unfold partial1; rw [(hd_all y).fderiv]; fin_cases i <;> (simp [coord]; try ring)
-    have e0 := siMem_addK lOne_mem (siMem_mul56K (siMem_subK (hyc 0) lTwo_mem) lRhoSlope_mem)
-    have f0v_m := siMem_dblK (siMem_mul56K e0 (hyc 0))
-    have f0g_m := siMem_dblK (siMem_addK e0 (siMem_mul56K lRhoSlope_mem (hyc 0)))
-    refine aEncl_ajFrom3 hv hcd
-      (by rw [hrho_eq]; exact siMem_eq_r (siMem_mul56K (siMem_mul56K f0v_m (hyc 1)) (hyc 2)) (by
-        ring))
-      ⟨by rw [hp1_all 0]; exact siMem_eq_r (siMem_mul56K (siMem_mul56K f0g_m (hyc 1)) (hyc 2)) (by
-        simp [sR]; ring),
-       by rw [hp1_all 1]; exact siMem_eq_r (siMem_mul56K f0v_m (hyc 2)) (by simp [sR]; left; ring),
-       by rw [hp1_all 2]; exact siMem_eq_r (siMem_mul56K f0v_m (hyc 1)) (by simp [sR]; left; ring)⟩
-      (by
-        intro ξ hξ
-        have e0B := siMem_addK lOne_mem (siMem_mul56K (siMem_subK (hY 0 ξ hξ) lTwo_mem)
-          lRhoSlope_mem)
-        have f0vB := siMem_dblK (siMem_mul56K e0B (hY 0 ξ hξ))
-        have f0gB := siMem_dblK (siMem_addK e0B (siMem_mul56K lRhoSlope_mem (hY 0 ξ hξ)))
-        have f0hB := siMem_dblK (siMem_dblK lRhoSlope_mem)
-        have c0 := hasFDerivAt_coord6 0 ξ; have c1 := hasFDerivAt_coord6 1 ξ; have c2 :=
-          hasFDerivAt_coord6 2 ξ
-        have hd0 : HasFDerivAt (fun y : Fin 6 → ℝ => (2 * ((1 + (y 0 - 2) * sR) + sR * y 0)) * (y 1
-          * y 2)) _ ξ :=
-          (((((c0.sub (hasFDerivAt_const 2 ξ)).mul_const sR).const_add 1).add (c0.const_mul
-            sR)).const_mul 2).mul (c1.mul c2)
-        have hd1 : HasFDerivAt (fun y : Fin 6 → ℝ => (2 * ((1 + (y 0 - 2) * sR) * y 0)) * y 2) _ ξ
-          :=
-          ((((c0.sub (hasFDerivAt_const 2 ξ)).mul_const sR).const_add 1).mul c0 |>.const_mul 2).mul
-            c2
-        have hd2 : HasFDerivAt (fun y : Fin 6 → ℝ => (2 * ((1 + (y 0 - 2) * sR) * y 0)) * y 1) _ ξ
-          :=
-          ((((c0.sub (hasFDerivAt_const 2 ξ)).mul_const sR).const_add 1).mul c0 |>.const_mul 2).mul
-            c1
-        refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
-        · unfold partial2; rw [show (fun y => partial1 0 _ y) = fun y => (2 * ((1 + (y 0 - 2) * sR)
-          + sR * y 0)) * (y 1 * y 2) from funext (hp1_all 0)]
-          rw [hd0.fderiv]
-          simp [coord]
-          exact siMem_eq_r (siMem_mul56K (siMem_mul56K f0hB (hY 1 ξ hξ)) (hY 2 ξ hξ)) (by ring)
-        · unfold partial2; rw [show (fun y => partial1 1 _ y) = fun y => (2 * ((1 + (y 0 - 2) * sR)
-          * y 0)) * y 2 from funext (hp1_all 1)]
-          rw [hd1.fderiv]
-          simp [coord]
-          exact siMem_eq_r (siMem_mul56K f0gB (hY 2 ξ hξ)) (by ring)
-        · unfold partial2; rw [show (fun y => partial1 1 _ y) = fun y => (2 * ((1 + (y 0 - 2) * sR)
-          * y 0)) * y 2 from funext (hp1_all 1)]
-          rw [hd1.fderiv]
-          simp [coord]
-          exact siMem_zero
-        · unfold partial2; rw [show (fun y => partial1 2 _ y) = fun y => (2 * ((1 + (y 0 - 2) * sR)
-          * y 0)) * y 1 from funext (hp1_all 2)]
-          rw [hd2.fderiv]
-          simp [coord]
-          exact siMem_eq_r (siMem_mul56K f0gB (hY 1 ξ hξ)) (by ring)
-        · unfold partial2; rw [show (fun y => partial1 2 _ y) = fun y => (2 * ((1 + (y 0 - 2) * sR)
-          * y 0)) * y 1 from funext (hp1_all 2)]
-          rw [hd2.fderiv]
-          simp [coord]
-          exact siMem_eq_r f0vB (by ring)
-        · unfold partial2; rw [show (fun y => partial1 2 _ y) = fun y => (2 * ((1 + (y 0 - 2) * sR)
-          * y 0)) * y 1 from funext (hp1_all 2)]
-          rw [hd2.fderiv]
-          simp [coord]
-          exact siMem_zero)
-      (fun k hk x => by rw [hp1_all k x]; fin_cases k <;> simp at hk ⊢)
-      (fun j k hk x => by
-        unfold partial2; rw [show (fun y => partial1 k _ y) = _ from funext (hp1_all k)]
-        have c0 := hasFDerivAt_coord6 0 x; have c1 := hasFDerivAt_coord6 1 x; have c2 :=
-          hasFDerivAt_coord6 2 x
-        rcases hk with hk | hj
-        · fin_cases k
-          · simp at hk
-          · simp at hk
-          · simp at hk
-          · simp
-          · simp
-          · simp
-        · fin_cases k
-          · have hd0 : HasFDerivAt (fun y : Fin 6 → ℝ => (2 * ((1 + (y 0 - 2) * sR) + sR * y 0)) *
-            (y 1 * y 2)) _ x :=
-              (((((c0.sub (hasFDerivAt_const 2 x)).mul_const sR).const_add 1).add (c0.const_mul
-                sR)).const_mul 2).mul (c1.mul c2)
-            change (fderiv ℝ (fun y : Fin 6 → ℝ => (2 * ((1 + (y 0 - 2) * sR) + sR * y 0)) * (y 1 *
-              y 2)) x) _ = _
-            rw [hd0.fderiv]; fin_cases j <;> (first | exact absurd hj (by decide) | simp [coord,
-              Fin.ext_iff])
-          · have hd1 :
-                HasFDerivAt (fun y : Fin 6 → ℝ => (2 * ((1 + (y 0 - 2) * sR) * y 0)) * y 2)
-                  _ x :=
-              ((((c0.sub (hasFDerivAt_const 2 x)).mul_const sR).const_add 1).mul c0 |>.const_mul
-                2).mul c2
-            change (fderiv ℝ
-              (fun y : Fin 6 → ℝ => (2 * ((1 + (y 0 - 2) * sR) * y 0)) * y 2) x) _ = _
-            rw [hd1.fderiv]; fin_cases j <;> (first | exact absurd hj (by decide) | simp [coord,
-              Fin.ext_iff])
-          · have hd2 :
-                HasFDerivAt (fun y : Fin 6 → ℝ => (2 * ((1 + (y 0 - 2) * sR) * y 0)) * y 1)
-                  _ x :=
-              ((((c0.sub (hasFDerivAt_const 2 x)).mul_const sR).const_add 1).mul c0 |>.const_mul
-                2).mul c1
-            change (fderiv ℝ
-              (fun y : Fin 6 → ℝ => (2 * ((1 + (y 0 - 2) * sR) * y 0)) * y 1) x) _ = _
-            rw [hd2.fderiv]; fin_cases j <;> (first | exact absurd hj (by decide) | simp [coord,
-              Fin.ext_iff])
-          · simp
-          · simp
-          · simp)
-  have hrho_lin : ∀ (p q : Fin 6) (hpq : p ≠ q) (hp3 : p.val < 3) (hq3 : q.val < 3),
-      AEncl b (fun x => rho (x p) * x q)
-        (ajFrom3 (siMul56K (siAddK lOne (siMul56K (siSubK (box.c.get p) lTwo) lRhoSlope)) (box.c.get
-          q))
-          (if 0 = p then siMul56K lRhoSlope (box.c.get q) else if 0 = q then siAddK lOne (siMul56K
-            (siSubK (box.c.get p) lTwo) lRhoSlope) else .zero)
-          (if 1 = p then siMul56K lRhoSlope (box.c.get q) else if 1 = q then siAddK lOne (siMul56K
-            (siSubK (box.c.get p) lTwo) lRhoSlope) else .zero)
-          (if 2 = p then siMul56K lRhoSlope (box.c.get q) else if 2 = q then siAddK lOne (siMul56K
-            (siSubK (box.c.get p) lTwo) lRhoSlope) else .zero)
-          .zero
-          (if (0 = p ∧ 1 = q) ∨ (1 = p ∧ 0 = q) then lRhoSlope else .zero) .zero
-          (if (0 = p ∧ 2 = q) ∨ (2 = p ∧ 0 = q) then lRhoSlope else .zero)
-          (if (1 = p ∧ 2 = q) ∨ (2 = p ∧ 1 = q) then lRhoSlope else .zero) .zero) := by
-    intro p q hpq hp3 hq3
-    have he : (fun x : Fin 6 → ℝ => rho (x p) * x q) = fun x => (1 + (x p - 2) * sR) * x q := by
-      funext x; rw [hrho_eq]
-    have hcd (x : Fin 6 → ℝ) :
-        ContDiffAt ℝ 2 (fun y : Fin 6 → ℝ => rho (y p) * y q) x := by
-      rw [he]
-      fun_prop
-    have hp1 : ∀ i x, partial1 i (fun y : Fin 6 → ℝ => rho (y p) * y q) x =
-        if i = p then sR * x q else if i = q then 1 + (x p - 2) * sR else 0 := fun i x => by
-      have hd : HasFDerivAt (fun y : Fin 6 → ℝ => (1 + (y p - 2) * sR) * y q) _ x :=
-        ((((hasFDerivAt_coord6 p x).sub (hasFDerivAt_const 2 x)).mul_const sR).const_add 1).mul
-          (hasFDerivAt_coord6 q x)
-      rw [he]; unfold partial1; rw [hd.fderiv]
-      by_cases h1 : i = p
-      · subst h1; simp [hpq.symm, coord]; ring
-      · by_cases h2 : i = q
-        · subst h2; simp [h1, hpq, coord]
-        · simp [h1, h2, coord]
-    have hp2 : ∀ j i x, partial2 j i (fun y : Fin 6 → ℝ => rho (y p) * y q) x =
-        if (i = p ∧ j = q) ∨ (i = q ∧ j = p) then sR else 0 := fun j i x => by
-      unfold partial2; rw [show (fun y => partial1 i _ y) = _ from funext (hp1 i)]
-      by_cases h1 : i = p
-      · subst h1; simp only [↓reduceIte]
-        have hd : HasFDerivAt (fun y : Fin 6 → ℝ => sR * y q) _ x := (hasFDerivAt_coord6 q
-          x).const_mul sR
-        rw [hd.fderiv]
-        by_cases hj : j = q
-        · subst hj; simp [coord]
-        · simp [hj, hpq, coord]
-      · by_cases h2 : i = q
-        · subst h2; simp only [h1, ↓reduceIte]
-          have hd : HasFDerivAt (fun y : Fin 6 → ℝ => 1 + (y p - 2) * sR) _ x :=
-            (((hasFDerivAt_coord6 p x).sub (hasFDerivAt_const 2 x)).mul_const sR).const_add 1
-          rw [hd.fderiv]
-          by_cases hj : j = p
-          · subst hj; simp [coord]
-          · simp [hj, coord]
-        · simp [h1, h2]
-    have ep := siMem_addK lOne_mem (siMem_mul56K (siMem_subK (hyc p) lTwo_mem) lRhoSlope_mem)
-    have hg_at : ∀ i : Fin 6, siMem (if i = p then siMul56K lRhoSlope (box.c.get q) else if i = q
-      then siAddK lOne (siMul56K (siSubK (box.c.get p) lTwo) lRhoSlope) else .zero) (partial1 i (fun
-      y => rho (y p) * y q) (boxMidV2 b)) := fun i => by
-      rw [hp1]
-      by_cases h1 : i = p
-      · simpa only [h1, ite_true] using siMem_mul56K lRhoSlope_mem (hyc q)
-      · by_cases h2 : i = q
-        · simpa only [hpq.symm, h2, ite_false, ite_true] using ep
-        · simpa only [h1, h2, ite_false] using siMem_zero
-    have hh_at : ∀ (ξ : Fin 6 → ℝ) (i j : Fin 6), siMem (if (i = p ∧ j = q) ∨ (j = p ∧ i = q) then
-      lRhoSlope else .zero) (partial2 i j (fun y => rho (y p) * y q) ξ) := fun ξ i j => by
-      rw [hp2]; by_cases h : (j = p ∧ i = q) ∨ (j = q ∧ i = p)
-      · rw [ite_eq_left h, ite_eq_left (h.elim (fun ⟨a, b⟩ => Or.inr ⟨a, b⟩) (fun ⟨a, b⟩ => Or.inl
-        ⟨b, a⟩))]; exact lRhoSlope_mem
-      · rw [ite_eq_right h, ite_eq_right (fun h' => h (h'.elim (fun ⟨a, b⟩ => Or.inr ⟨b, a⟩) (fun
-        ⟨a, b⟩ => Or.inl ⟨a, b⟩)))]; exact siMem_zero
-    have hdiag : ∀ (ξ : Fin 6 → ℝ) (k : Fin 6), siMem .zero (partial2 k k (fun y => rho (y p) * y q)
-      ξ) := fun ξ k => by
-      have hne : ¬ ((k = p ∧ k = q) ∨ (k = q ∧ k = p)) := by
-        rintro (⟨a, b⟩ | ⟨a, b⟩)
-        · exact hpq (a.symm.trans b)
-        · exact hpq (b.symm.trans a)
-      rw [hp2, ite_eq_right hne]
-      exact siMem_zero
-    refine aEncl_ajFrom3 hv hcd (by rw [hrho_eq]; exact siMem_mul56K ep (hyc q)) ⟨hg_at 0, hg_at 1,
-      hg_at 2⟩
-      (fun ξ _ => ⟨hdiag ξ 0, hh_at ξ 0 1, hdiag ξ 1, hh_at ξ 0 2, hh_at ξ 1 2, hdiag ξ 2⟩)
-      (fun k hk x => by rw [hp1, ite_eq_right (fun h => by subst h; omega), ite_eq_right (fun h =>
-        by subst h; omega)])
-      (fun j k hk x => by rw [hp2, ite_eq_right (by rintro (⟨a, b⟩ | ⟨a, b⟩) <;> rcases hk with h |
-        h <;> first | (subst a; omega) | (subst b; omega))])
-  have he2y3 := hrho_lin 1 2 (by decide) (by decide) (by decide)
-  have he3y2 := hrho_lin 2 1 (by decide) (by decide) (by decide)
+  have hc1_encl := mm_poly_coefficient_encl hv
+  have he2y3 := rho_mul_coord_encl hv 1 2 (by decide) (by decide) (by decide)
+  have he3y2 := rho_mul_coord_encl hv 2 1 (by decide) (by decide) (by decide)
   have hd42 := mkD4SlotAJ_encl 1 hv
   have hd43 := mkD4SlotAJ_encl 2 hv
   have hD := mkDeltaAJ_encl hv

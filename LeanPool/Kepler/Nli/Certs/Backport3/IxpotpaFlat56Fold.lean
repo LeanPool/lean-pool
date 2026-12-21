@@ -13,6 +13,8 @@ module
 public import LeanPool.Kepler.Nli.Certs.Backport3.IxpotpaFlat56Cert
 public import LeanPool.Kepler.Nli.Engines.RestCompact.Gamma3fAnalytic56Sound
 
+/-! # Interval replay for the IXPOTPA disjunction -/
+
 @[expose] public section
 
 namespace Kepler.Nli.Backport3.IxpotpaFlat56Fold
@@ -228,15 +230,15 @@ private theorem evalIxEtaAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true) :
             * y 5 - y 0 * y 0)) := rfl
         rw [hf_eq, hd_t.fderiv]
         fin_cases j
-        · exact siMem_eq_ix (hhiiM (hX 0 ξ hξ) (hX 1 ξ hξ) (hX 5 ξ hξ)) (by simp
-          [ContinuousLinearMap.proj, coord]; ring)
-        · exact siMem_eq_ix (hhijM (hY 1 ξ hξ) (hY 0 ξ hξ) (hX 5 ξ hξ)) (by simp
-          [ContinuousLinearMap.proj, coord]; ring)
-        · simp [ContinuousLinearMap.proj, coord]; exact siMem_zero_ix
-        · simp [ContinuousLinearMap.proj, coord]; exact siMem_zero_ix
-        · simp [ContinuousLinearMap.proj, coord]; exact siMem_zero_ix
-        · exact siMem_eq_ix (hhijM (hY 5 ξ hξ) (hY 0 ξ hξ) (hX 1 ξ hξ)) (by simp
-          [ContinuousLinearMap.proj, coord]; ring)
+        · exact siMem_eq_ix (hhiiM (hX 0 ξ hξ) (hX 1 ξ hξ) (hX 5 ξ hξ))
+            (by simp [ContinuousLinearMap.proj, coord]; ring)
+        · exact siMem_eq_ix (hhijM (hY 1 ξ hξ) (hY 0 ξ hξ) (hX 5 ξ hξ))
+            (by simp [ContinuousLinearMap.proj, coord]; ring)
+        · simpa [ContinuousLinearMap.proj, coord] using siMem_zero_ix
+        · simpa [ContinuousLinearMap.proj, coord] using siMem_zero_ix
+        · simpa [ContinuousLinearMap.proj, coord] using siMem_zero_ix
+        · exact siMem_eq_ix (hhijM (hY 5 ξ hξ) (hY 0 ξ hξ) (hX 1 ξ hξ))
+            (by simp [ContinuousLinearMap.proj, coord]; ring)
       · have hd := (((c 1 ξ).const_mul 2).mul ((((s 0 ξ).mul (s 5 ξ)).const_mul 2500).sub ((((s 0
         ξ).add (s 5 ξ)).sub (s 1 ξ)).const_mul 8978))).congr_of_eventuallyEq
           (Filter.Eventually.of_forall fun y => by dsimp only [Pi.mul_apply, Pi.sub_apply,
@@ -254,15 +256,15 @@ private theorem evalIxEtaAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true) :
             * y 5 - y 1 * y 1)) := rfl
         rw [hf_eq, hd_t.fderiv]
         fin_cases j
-        · exact siMem_eq_ix (hhijM (hY 1 ξ hξ) (hY 0 ξ hξ) (hX 5 ξ hξ)) (by simp
-          [ContinuousLinearMap.proj, coord]; ring)
-        · exact siMem_eq_ix (hhiiM (hX 1 ξ hξ) (hX 0 ξ hξ) (hX 5 ξ hξ)) (by simp
-          [ContinuousLinearMap.proj, coord]; ring)
-        · simp [ContinuousLinearMap.proj, coord]; exact siMem_zero_ix
-        · simp [ContinuousLinearMap.proj, coord]; exact siMem_zero_ix
-        · simp [ContinuousLinearMap.proj, coord]; exact siMem_zero_ix
-        · exact siMem_eq_ix (hhijM (hY 5 ξ hξ) (hY 1 ξ hξ) (hX 0 ξ hξ)) (by simp
-          [ContinuousLinearMap.proj, coord]; ring)
+        · exact siMem_eq_ix (hhijM (hY 1 ξ hξ) (hY 0 ξ hξ) (hX 5 ξ hξ))
+            (by simp [ContinuousLinearMap.proj, coord]; ring)
+        · exact siMem_eq_ix (hhiiM (hX 1 ξ hξ) (hX 0 ξ hξ) (hX 5 ξ hξ))
+            (by simp [ContinuousLinearMap.proj, coord]; ring)
+        · simpa [ContinuousLinearMap.proj, coord] using siMem_zero_ix
+        · simpa [ContinuousLinearMap.proj, coord] using siMem_zero_ix
+        · simpa [ContinuousLinearMap.proj, coord] using siMem_zero_ix
+        · exact siMem_eq_ix (hhijM (hY 5 ξ hξ) (hY 1 ξ hξ) (hX 0 ξ hξ))
+            (by simp [ContinuousLinearMap.proj, coord]; ring)
       · simp only [fderiv_const_apply]; fin_cases j <;> exact siMem_zero_ix
       · simp only [fderiv_const_apply]; fin_cases j <;> exact siMem_zero_ix
       · simp only [fderiv_const_apply]; fin_cases j <;> exact siMem_zero_ix
@@ -283,15 +285,15 @@ private theorem evalIxEtaAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true) :
             * y 1 - y 5 * y 5)) := rfl
         rw [hf_eq, hd_t.fderiv]
         fin_cases j
-        · exact siMem_eq_ix (hhijM (hY 5 ξ hξ) (hY 0 ξ hξ) (hX 1 ξ hξ)) (by simp
-          [ContinuousLinearMap.proj, coord]; ring)
-        · exact siMem_eq_ix (hhijM (hY 5 ξ hξ) (hY 1 ξ hξ) (hX 0 ξ hξ)) (by simp
-          [ContinuousLinearMap.proj, coord]; ring)
-        · simp [ContinuousLinearMap.proj, coord]; exact siMem_zero_ix
-        · simp [ContinuousLinearMap.proj, coord]; exact siMem_zero_ix
-        · simp [ContinuousLinearMap.proj, coord]; exact siMem_zero_ix
-        · exact siMem_eq_ix (hhiiM (hX 5 ξ hξ) (hX 0 ξ hξ) (hX 1 ξ hξ)) (by simp
-          [ContinuousLinearMap.proj, coord]; ring)
+        · exact siMem_eq_ix (hhijM (hY 5 ξ hξ) (hY 0 ξ hξ) (hX 1 ξ hξ))
+            (by simp [ContinuousLinearMap.proj, coord]; ring)
+        · exact siMem_eq_ix (hhijM (hY 5 ξ hξ) (hY 1 ξ hξ) (hX 0 ξ hξ))
+            (by simp [ContinuousLinearMap.proj, coord]; ring)
+        · simpa [ContinuousLinearMap.proj, coord] using siMem_zero_ix
+        · simpa [ContinuousLinearMap.proj, coord] using siMem_zero_ix
+        · simpa [ContinuousLinearMap.proj, coord] using siMem_zero_ix
+        · exact siMem_eq_ix (hhiiM (hX 5 ξ hξ) (hX 0 ξ hξ) (hX 1 ξ hξ))
+            (by simp [ContinuousLinearMap.proj, coord]; ring)
   simpa [evalIxEtaAJ] using hA.toSActiveEncl
 
 theorem disj2_of_ixTree (m1 : Bool) (cC : OxI.QR) (symPairs : List (Fin 6 × Fin 6))
@@ -395,7 +397,9 @@ theorem zone_disj_m1_z0 (x : Fin 6 → ℝ) (hx : (tBox box_m1_z0).mem x) (hle :
       have h0 := (hy 0).1; have h1 := (hy 1).1; have h5 := (hy 5).1
       simp only [tBox, box_m1_z0, vec6, qrToQ_def] at h0 h1 h5; norm_num at h0 h1 h5
       exact ⟨by linarith, by linarith, by linarith⟩)
-    cert_m1_z0 x hx (fun p hp => by simp only [ixSymPairs, List.mem_singleton] at hp; subst hp;
+    cert_m1_z0 x hx (fun p hp => by
+      simp only [ixSymPairs, List.mem_singleton] at hp
+      subst hp
       exact hle)
 
 theorem zone_disj_m1_z1 (x : Fin 6 → ℝ) (hx : (tBox box_m1_z1).mem x) (hle : x 1 ≤ x 5) :
@@ -406,7 +410,9 @@ theorem zone_disj_m1_z1 (x : Fin 6 → ℝ) (hx : (tBox box_m1_z1).mem x) (hle :
       have h0 := (hy 0).1; have h1 := (hy 1).1; have h5 := (hy 5).1
       simp only [tBox, box_m1_z1, vec6, qrToQ_def] at h0 h1 h5; norm_num at h0 h1 h5
       exact ⟨by linarith, by linarith, by linarith⟩)
-    cert_m1_z1 x hx (fun p hp => by simp only [ixSymPairs, List.mem_singleton] at hp; subst hp;
+    cert_m1_z1 x hx (fun p hp => by
+      simp only [ixSymPairs, List.mem_singleton] at hp
+      subst hp
       exact hle)
 
 theorem zone_disj_m0_z0 (x : Fin 6 → ℝ) (hx : (tBox box_m0_z0).mem x) (hle : x 1 ≤ x 5) :
@@ -417,7 +423,9 @@ theorem zone_disj_m0_z0 (x : Fin 6 → ℝ) (hx : (tBox box_m0_z0).mem x) (hle :
       have h0 := (hy 0).1; have h1 := (hy 1).1; have h5 := (hy 5).1
       simp only [tBox, box_m0_z0, vec6, qrToQ_def] at h0 h1 h5; norm_num at h0 h1 h5
       exact ⟨by linarith, by linarith, by linarith⟩)
-    cert_m0_z0 x hx (fun p hp => by simp only [ixSymPairs, List.mem_singleton] at hp; subst hp;
+    cert_m0_z0 x hx (fun p hp => by
+      simp only [ixSymPairs, List.mem_singleton] at hp
+      subst hp
       exact hle)
 
 theorem zone_disj_m0_z1 (x : Fin 6 → ℝ) (hx : (tBox box_m0_z1).mem x) (hle : x 1 ≤ x 5) :
@@ -428,7 +436,9 @@ theorem zone_disj_m0_z1 (x : Fin 6 → ℝ) (hx : (tBox box_m0_z1).mem x) (hle :
       have h0 := (hy 0).1; have h1 := (hy 1).1; have h5 := (hy 5).1
       simp only [tBox, box_m0_z1, vec6, qrToQ_def] at h0 h1 h5; norm_num at h0 h1 h5
       exact ⟨by linarith, by linarith, by linarith⟩)
-    cert_m0_z1 x hx (fun p hp => by simp only [ixSymPairs, List.mem_singleton] at hp; subst hp;
+    cert_m0_z1 x hx (fun p hp => by
+      simp only [ixSymPairs, List.mem_singleton] at hp
+      subst hp
       exact hle)
 
 end Kepler.Nli.Backport3.IxpotpaFlat56Fold

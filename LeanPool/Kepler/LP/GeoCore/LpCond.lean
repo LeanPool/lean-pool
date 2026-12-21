@@ -22,7 +22,6 @@ namespace Kepler.Text.LP.GeoCore.Cond
 open Kepler.Geom
 open Kepler.Text.Fan
 open Kepler.Text.TameLp
-open Classical
 
 -- 15 new entries (lpElementsCoverage /)
 -- lpBijOnNodeOfIso et al., see comments in the LpCondLayer paragraph: hbijNode(=HOL)
@@ -161,6 +160,7 @@ theorem exists_nodeInverse {L : fgraph ℕ} {h' : V3 → ℕ}
       (∀ v ∈ V, h (h' v) = v) ∧
       Set.BijOn h (elementsOfList L) V ∧
       (∀ x, x ∉ elementsOfList L → h x = 0) := by
+  classical
   have hex : ∀ x : ℕ, x ∈ elementsOfList L → ∃ v : V3, v ∈ V ∧ h' v = x :=
     fun x hx => hbij.surjOn hx
   choose! h hmem heq using hex
@@ -418,7 +418,7 @@ private theorem lpIsoNodeCardLe {V : Set V3} {E : Set (Set V3)} {L : fgraph ℕ}
       f '' O ∈ (hypermapOfList L hL).nodeSet := by
     intro O hO
     obtain ⟨d, hd, rfl⟩ := Set.mem_ofPred.mp hO
-    show f '' (hypermapOfFanTl V E hfan).node d ∈ (hypermapOfList L hL).nodeSet
+    change f '' (hypermapOfFanTl V E hfan).node d ∈ (hypermapOfList L hL).nodeSet
     rw [lpOrbitTransport hfan hisoDart hisoComm (dartsTl_mem hd)]
     exact Set.mem_ofPred.mpr ⟨f d,
       Finset.mem_coe.mpr (hisoDart.mapsTo (Finset.mem_coe.mpr hd)), rfl⟩
@@ -629,7 +629,7 @@ theorem lpCondAssembly {V : Set V3} {E : Set (Set V3)} {L : fgraph ℕ} {hL : Go
     have hd := hdecomp e he
     have h1 : (f e).1 = h' e.1 := by rw [hd]
     have h2 : (f e).2 = h' e.2 := by rw [hd]
-    show (h (f e).1, h (f e).2) = e
+    change (h (f e).1, h (f e).2) = e
     rw [h1, h2, hinvS e.1 hV.1, hinvS e.2 hV.2]
   -- Translate hypermap dart membership to list membership.
   have hdartL_mem : ∀ ⦃d : ℕ × ℕ⦄,
@@ -1039,7 +1039,7 @@ theorem lpSigmaOrbitCovers {x : V3} (hfan : FAN x V E) (hV : V.Finite) {v w : V3
     exact lt_of_le_of_ne hmin1 hneq
   --  Main case
   by_cases hA : azim x v w ((sigmaFan x V E v)^[k - 1] w) < azim x v w a
-  · -- Case loop: k-1 < a) with u_k_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_
+  · -- The final iterate lies before a in azimuth.
     exfalso
     set uk1 := (sigmaFan x V E v)^[k - 1] w with huk1
     have huk1S : uk1 ∈ setOfEdge v V E := hpowS (k - 1)
@@ -1055,7 +1055,6 @@ theorem lpSigmaOrbitCovers {x : V3} (hfan : FAN x V E) (hV : V.Finite) {v w : V3
       have h1 := hkw
       rw [hσk] at h1
       exact h1
-    -- u_k_e_k_k_k_k_k_k_k_k_k_k_k_k_k_k_k_k_k_k_k_k_k_k_k_k_k_k_k_k_k_k_k_k_k_k_k_k_k_k_k_k_k_k_k_k_k_k_d_k_k_d_d_d_d_d_d_d_d_d_d_
     have hSne : setOfEdge v V E ≠ {uk1} := by
       intro he
       have hac : a ∈ ({uk1} : Set V3) := by rw [← he]; exact ha
@@ -1242,7 +1241,7 @@ private theorem lpPrevSndOfPairs {l : List ℕ}
       omega
     rw [List.getElem_zip, List.getElem_append hv, dite_eq_right hneg]
     simp only [hzero, List.getElem_take]
-    show l[0] = d.1
+    change l[0] = d.1
     exact hdx.symm
   · -- At a positive index, the previous dart uses indices `i - 1` and `i`.
     have hne0 : i ≠ 0 := by omega
@@ -1255,7 +1254,7 @@ private theorem lpPrevSndOfPairs {l : List ℕ}
     have hdrop : ((l.drop 1)[i - 1]'(by omega))
         = l[1 + (i - 1)]'(by omega) := List.getElem_drop
     simp only [hdrop, show 1 + (i - 1) = i from by omega]
-    show l[i]'hltL = d.1
+    change l[i]'hltL = d.1
     exact hdx.symm
 
 /--
@@ -1271,7 +1270,7 @@ private theorem lpNListFst {L : fgraph ℕ} (hL : GoodList L)
     rw [hfind] at hnod
     exact hnod
   have hdin' : d ∈ l.zip (l.drop 1 ++ l.take 1) := hdin
-  show (prevEl (findFaceDarts L d) d).2 = d.1
+  change (prevEl (findFaceDarts L d) d).2 = d.1
   rw [hfind]
   exact lpPrevSndOfPairs hN hdin'
 
@@ -1384,7 +1383,7 @@ theorem lpExistsHdecomp {V : Set V3} {E : Set (Set V3)} {L : fgraph ℕ}
   intro d hd
   have h1 := hFST d hd
   have h2 := hSND d hd
-  show f d = ((f (d.1, w d.1)).1, (f (d.2, w d.2)).1)
+  change f d = ((f (d.1, w d.1)).1, (f (d.2, w d.2)).1)
   rw [← h1, ← h2]
 
 /-! ### Final Assembly: `contravening_lp_cond` (`lp_ineqs_proofs.vhl:348`)

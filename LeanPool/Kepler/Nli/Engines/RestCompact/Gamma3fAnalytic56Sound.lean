@@ -153,11 +153,18 @@ private theorem g3_d3_eq {a b c : ℝ} (ha : 0 < a) (hD : 0 < g3D a b c) :
   have ha_ne : a ≠ 0 := ne_of_gt ha
   congr 2; field_simp [ha_ne]
 
+private theorem g3_D_swap (a b c : ℝ) : g3D a c b = g3D a b c := by
+  unfold g3D upsX
+  ring
+
 private theorem g3_d0_sym (a b c : ℝ) : g3D0 a c b = g3D0 a b c := by
-  unfold g3D0 g3DD g3D upsX; congr 3 <;> ring
+  have hdd : g3DD a c b = g3DD a b c := by
+    unfold g3DD
+    ring
+  simp only [g3D0, hdd, g3_D_swap a b c]
 
 private theorem g3_d3_sym (a b c : ℝ) : g3D3 a c b = g3D3 a b c := by
-  unfold g3D3 g3D upsX; congr 3 <;> ring
+  simp only [g3D3, g3_D_swap a b c, add_comm (c * c) (b * b)]
 
 private theorem g3_D_sym (a b c : ℝ) : g3D b a c = g3D a b c ∧ g3D c a b = g3D a b c := by
   unfold g3D upsX; constructor <;> ring
@@ -1267,6 +1274,230 @@ private theorem g3_hw0_mem (lmY1 : Bool) {y0 cSubI : SI} {cy0 cSubR : ℝ}
   · exact siMem_subK (siMem_negK a4Mm1Pi_mem) hcS
   · exact siMem_subK (siMem_negK (siMem_addK aGchi0_mem (siMem_mul56K hy0 aGchi1_mem))) hcS
 
+private theorem g3_first_partials (lmY1 : Bool) (cSubR cCR : ℝ) :
+    let fSimp := g3fSimp lmY1 cSubR cCR
+    let w0f (z : Fin 6 → ℝ) := (if lmY1 then -(gchi0R + z 0 * gchi1R) else -(4 * mm1 / Real.pi)) -
+      cSubR
+    let w1f (z : Fin 6 → ℝ) := -(gchi0R + z 1 * gchi1R)
+    let w2f (z : Fin 6 → ℝ) := -(gchi0R + z 5 * gchi1R)
+    let g0f (z : Fin 6 → ℝ) := g3AlgR (w0f z) (w1f z) (w2f z) (z 0) (z 1) (z 5) * (Real.sqrt (g3D (z
+      0) (z 1) (z 5)))⁻¹ +
+      if lmY1 then g3D3 (z 0) (z 1) (z 5) * (-gchi1R) else 0
+    let g1f (z : Fin 6 → ℝ) := g3AlgR (w1f z) (w0f z) (w2f z) (z 1) (z 0) (z 5) * (Real.sqrt (g3D (z
+      0) (z 1) (z 5)))⁻¹ +
+      g3D3 (z 1) (z 0) (z 5) * (-gchi1R)
+    let g2f (z : Fin 6 → ℝ) := g3AlgR (w2f z) (w0f z) (w1f z) (z 5) (z 0) (z 1) * (Real.sqrt (g3D (z
+      0) (z 1) (z 5)))⁻¹ +
+      g3D3 (z 5) (z 0) (z 1) * (-gchi1R)
+    ∀ z, (0 < z 0 ∧ 0 < z 1 ∧ 0 < z 5) → 0 < g3D (z 0) (z 1) (z 5) →
+      0 < upsX (z 0 * z 0) (z 1 * z 1) (z 5 * z 5) →
+      0 < 8 - z 0 * z 0 → 0 < 8 - z 1 * z 1 → 0 < 8 - z 5 * z 5 →
+      partial1 0 fSimp z = g0f z ∧ partial1 1 fSimp z = g1f z ∧ partial1 5 fSimp z = g2f z := by
+  intro fSimp w0f w1f w2f g0f g1f g2f
+  have hP1_0_pt : ∀ z, (0 < z 0 ∧ 0 < z 1 ∧ 0 < z 5) → 0 < g3D (z 0) (z 1) (z 5) →
+      0 < upsX (z 0 * z 0) (z 1 * z 1) (z 5 * z 5) → 0 < 8 - z 0 * z 0 → 0 < 8 - z 1 * z 1 → 0 < 8 -
+        z 5 * z 5 →
+      partial1 0 fSimp z = g0f z := fun z hz hD hu h80 h81 h82 => by
+    apply partial1_eq_of_hd (g3fSimp_cn lmY1 cSubR cCR 1 z hD) 0
+    exact (hd_g3_axis lmY1 cSubR cCR (w1f z) (w2f z) hz.1 hz.2.1 hz.2.2 hD hu h80 h81
+      h82).congr_of_eventuallyEq
+      (Filter.Eventually.of_forall fun t => by
+        dsimp only [fSimp, g3fSimp, w1f, w2f]
+        simp only [Function.update_self, Function.update_of_ne (by decide : (1 : Fin 6) ≠ 0),
+          Function.update_of_ne (by decide : (5 : Fin 6) ≠ 0), g3_d3_sym (z 5) t (z 1)])
+  have hP1_1_pt : ∀ z, (0 < z 0 ∧ 0 < z 1 ∧ 0 < z 5) → 0 < g3D (z 0) (z 1) (z 5) →
+      0 < upsX (z 0 * z 0) (z 1 * z 1) (z 5 * z 5) → 0 < 8 - z 0 * z 0 → 0 < 8 - z 1 * z 1 → 0 < 8 -
+        z 5 * z 5 →
+      partial1 1 fSimp z = g1f z := fun z hz hD hu h80 h81 h82 => by
+    apply partial1_eq_of_hd (g3fSimp_cn lmY1 cSubR cCR 1 z hD) 1
+    exact ((hd_g3_axis true 0 cCR (w0f z) (w2f z) hz.2.1 hz.1 hz.2.2
+      (by rw [(g3_D_sym _ _ _).1]; exact hD) (by rw [(g3_ups_sym _ _ _).1]; exact hu) h81 h80
+        h82).congr_deriv
+      (by simp only [g1f, w1f, (g3_D_sym (z 0) (z 1) (z 5)).1, ↓reduceIte,
+        sub_zero])).congr_of_eventuallyEq
+      (Filter.Eventually.of_forall fun t => by
+        dsimp only [fSimp, g3fSimp, w0f, w2f]
+        simp only [Function.update_self, Function.update_of_ne (by decide : (0 : Fin 6) ≠ 1),
+          Function.update_of_ne (by decide : (5 : Fin 6) ≠ 1), ↓reduceIte, sub_zero]
+        rw [(g3_D_sym (z 0) t (z 5)).1, g3_d0_sym (z 0) (z 5) t, g3_d0_sym t (z 0) (z 5), g3_d0_sym
+          (z 5) t (z 0),
+            g3_d3_sym (z 0) (z 5) t, g3_d3_sym t (z 0) (z 5), g3_d3_sym (z 5) (z 0) t]
+        ring)
+  have hP1_5_pt : ∀ z, (0 < z 0 ∧ 0 < z 1 ∧ 0 < z 5) → 0 < g3D (z 0) (z 1) (z 5) →
+      0 < upsX (z 0 * z 0) (z 1 * z 1) (z 5 * z 5) → 0 < 8 - z 0 * z 0 → 0 < 8 - z 1 * z 1 → 0 < 8 -
+        z 5 * z 5 →
+      partial1 5 fSimp z = g2f z := fun z hz hD hu h80 h81 h82 => by
+    apply partial1_eq_of_hd (g3fSimp_cn lmY1 cSubR cCR 1 z hD) 5
+    exact ((hd_g3_axis true 0 cCR (w0f z) (w1f z) hz.2.2 hz.1 hz.2.1
+      (by rw [(g3_D_sym _ _ _).2]; exact hD) (by rw [(g3_ups_sym _ _ _).2]; exact hu) h82 h80
+        h81).congr_deriv
+      (by simp only [g2f, w2f, (g3_D_sym (z 0) (z 1) (z 5)).2, ↓reduceIte,
+        sub_zero])).congr_of_eventuallyEq
+      (Filter.Eventually.of_forall fun t => by
+        dsimp only [fSimp, g3fSimp, w0f, w1f]
+        simp only [Function.update_self, Function.update_of_ne (by decide : (0 : Fin 6) ≠ 5),
+          Function.update_of_ne (by decide : (1 : Fin 6) ≠ 5), ↓reduceIte, sub_zero]
+        rw [(g3_D_sym (z 0) (z 1) t).2, g3_d3_sym (z 1) (z 0) t, g3_d3_sym t (z 0) (z 1)]
+        ring)
+  intro z hp hD hu h80 h81 h82
+  exact ⟨hP1_0_pt z hp hD hu h80 h81 h82, hP1_1_pt z hp hD hu h80 h81 h82,
+    hP1_5_pt z hp hD hu h80 h81 h82⟩
+
+private theorem g3_second_from_first {b : CBox6} (lmY1 : Bool) (cSubR cCR : ℝ)
+    (hpos : ∀ x, boxMemV2 b x → 0 < x 0 ∧ 0 < x 1 ∧ 0 < x 5)
+    (hdel3 : ∀ x, boxMemV2 b x → 0 < g3D (x 0) (x 1) (x 5))
+    (hu_pos : ∀ x, boxMemV2 b x → 0 < upsX (x 0 * x 0) (x 1 * x 1) (x 5 * x 5))
+    (h80_pos : ∀ x, boxMemV2 b x → 0 < 8 - x 0 * x 0)
+    (h81_pos : ∀ x, boxMemV2 b x → 0 < 8 - x 1 * x 1)
+    (h82_pos : ∀ x, boxMemV2 b x → 0 < 8 - x 5 * x 5) :
+    let F := gamma3fTarget lmY1 cSubR cCR
+    let fSimp := g3fSimp lmY1 cSubR cCR
+    ∀ (i j : Fin 6) (gf : (Fin 6 → ℝ) → ℝ) (ξ : Fin 6 → ℝ), boxMemV2 b ξ →
+      (∀ z, (0 < z 0 ∧ 0 < z 1 ∧ 0 < z 5) → 0 < g3D (z 0) (z 1) (z 5) →
+        0 < upsX (z 0 * z 0) (z 1 * z 1) (z 5 * z 5) → 0 < 8 - z 0 * z 0 → 0 < 8 - z 1 * z 1 →
+        0 < 8 - z 5 * z 5 → partial1 i fSimp z = gf z) →
+      partial2 j i F ξ = partial1 j gf ξ := by
+  intro F fSimp i j gf ξ hξ hglob
+  unfold partial2
+  rw [(g3f_p1_ev_nbhd lmY1 cSubR cCR i ξ (hpos ξ hξ) (hdel3 ξ hξ)).fderiv_eq]
+  have hO : IsOpen {z : Fin 6 → ℝ | (0 < z 0 ∧ 0 < z 1 ∧ 0 < z 5) ∧ 0 < g3D (z 0) (z 1) (z 5) ∧
+      0 < upsX (z 0 * z 0) (z 1 * z 1) (z 5 * z 5) ∧ 0 < 8 - z 0 * z 0 ∧ 0 < 8 - z 1 * z 1 ∧ 0 < 8
+        - z 5 * z 5} := by
+    have c0 := continuous_apply (0 : Fin 6) (A := fun _ : Fin 6 => ℝ)
+    have c1 := continuous_apply (1 : Fin 6) (A := fun _ : Fin 6 => ℝ)
+    have c5 := continuous_apply (5 : Fin 6) (A := fun _ : Fin 6 => ℝ)
+    have hcD : Continuous (fun z : Fin 6 → ℝ => g3D (z 0) (z 1) (z 5)) := by
+      unfold g3D upsX
+      fun_prop
+    have hcU : Continuous (fun z : Fin 6 → ℝ => upsX (z 0 * z 0) (z 1 * z 1) (z 5 * z 5)) := by
+      unfold upsX; fun_prop
+    have hc80 : Continuous (fun z : Fin 6 → ℝ => 8 - z 0 * z 0) := by fun_prop
+    have hc81 : Continuous (fun z : Fin 6 → ℝ => 8 - z 1 * z 1) := by fun_prop
+    have hc82 : Continuous (fun z : Fin 6 → ℝ => 8 - z 5 * z 5) := by fun_prop
+    exact ((isOpen_lt continuous_const c0).inter ((isOpen_lt continuous_const c1).inter (isOpen_lt
+      continuous_const c5))).inter
+      ((isOpen_lt continuous_const hcD).inter
+        ((isOpen_lt continuous_const hcU).inter
+          ((isOpen_lt continuous_const hc80).inter ((isOpen_lt continuous_const hc81).inter
+            (isOpen_lt continuous_const hc82)))))
+  have hev : partial1 i fSimp =ᶠ[nhds ξ] gf := by
+    filter_upwards [hO.mem_nhds ⟨hpos ξ hξ, hdel3 ξ hξ, hu_pos ξ hξ, h80_pos ξ hξ, h81_pos ξ hξ,
+      h82_pos ξ hξ⟩] with z hz
+    exact hglob z hz.1 hz.2.1 hz.2.2.1 hz.2.2.2.1 hz.2.2.2.2.1 hz.2.2.2.2.2
+  unfold partial1 at hev ⊢
+  exact congrArg (fun L : (Fin 6 → ℝ) →L[ℝ] ℝ => L (coord j)) hev.fderiv_eq
+
+private theorem g3_center_mem (lmY1 : Bool) {c : Fin 6 → ℝ} {cSubR cCR : ℝ}
+    {cSubI ccI y0 y1 y2 s01 s12 s23 dD0m dD1m dD2m sD iSD : SI}
+    (hcS : siMem cSubI cSubR) (hcc : siMem ccI cCR)
+    (hpos : 0 < c 0 ∧ 0 < c 1 ∧ 0 < c 5) (hdel3 : 0 < g3D (c 0) (c 1) (c 5))
+    (hy0c : siMem y0 (c 0)) (hy1c : siMem y1 (c 1)) (hy2c : siMem y2 (c 5))
+    (hs01c : siMem s01 (c 1 * c 1 + c 5 * c 5 - c 0 * c 0))
+    (hs12c : siMem s12 (c 0 * c 0 + c 5 * c 5 - c 1 * c 1))
+    (hs23c : siMem s23 (c 0 * c 0 + c 1 * c 1 - c 5 * c 5))
+    (hdD0c : siMem dD0m (g3DD (c 0) (c 1) (c 5)))
+    (hdD1c : siMem dD1m (g3DD (c 1) (c 0) (c 5)))
+    (hdD2c : siMem dD2m (g3DD (c 5) (c 0) (c 1)))
+    (hsD_mem : siMem sD (Real.sqrt (g3D (c 0) (c 1) (c 5))))
+    (hiSD_mem : siMem iSD (Real.sqrt (g3D (c 0) (c 1) (c 5)))⁻¹) :
+    let i2sD := siMul56K g3CHalf iSD
+    let i8sD := siMul56K g3Inv2s2 iSD
+    let d0 := siAddK aPi2 (siAtanValue56K (siMul56K (siNegK dD0m) i8sD))
+    let d1 := siAddK aPi2 (siAtanValue56K (siMul56K (siNegK dD1m) i8sD))
+    let d2 := siAddK aPi2 (siAtanValue56K (siMul56K (siNegK dD2m) i8sD))
+    let d3 := siAddK aPi2 (siAtanValue56K (siMul56K (siNegK (siMul56K y0 s01)) i2sD))
+    let d4 := siAddK aPi2 (siAtanValue56K (siMul56K (siNegK (siMul56K y1 s12)) i2sD))
+    let d5 := siAddK aPi2 (siAtanValue56K (siMul56K (siNegK (siMul56K y2 s23)) i2sD))
+    let w0m := if lmY1 then siSubK (siNegK (siAddK aGchi0 (siMul56K y0 aGchi1))) cSubI else siSubK
+      (siNegK a4Mm1Pi) cSubI
+    let w1m := siNegK (siAddK aGchi0 (siMul56K y1 aGchi1))
+    let w2m := siNegK (siAddK aGchi0 (siMul56K y2 aGchi1))
+    let val := siAddK (siAddK (siAddK (siMul56K sD g3C1_12) g3C6Mm1)
+        (siMul56K (siAddK (siAddK d0 d1) d2) (siNegK g3C2Mm1Pi)))
+      (siAddK (siAddK (siAddK (siMul56K d3 w0m) (siMul56K d4 w1m)) (siMul56K d5 w2m)) ccI)
+    siMem val (gamma3fTarget lmY1 cSubR cCR c) ∧
+      siMem d3 (g3D3 (c 0) (c 1) (c 5)) ∧ siMem d4 (g3D3 (c 1) (c 5) (c 0)) ∧
+      siMem d5 (g3D3 (c 5) (c 1) (c 0)) := by
+  intro i2sD i8sD d0 d1 d2 d3 d4 d5 w0 w1 w2 val
+  let F := gamma3fTarget lmY1 cSubR cCR
+  have hi2sD_m := siMem_mul56K g3CHalf_mem hiSD_mem
+  have hi8sD_m := siMem_mul56K g3Inv2s2_mem hiSD_mem
+  have hd3_m : siMem (siAddK aPi2 (siAtanValue56K (siMul56K (siNegK (siMul56K y0 s01)) (siMul56K
+    g3CHalf iSD)))) (g3D3 (c 0) (c 1) (c 5)) := by
+    unfold g3D3; refine siMem_addK aPi2_mem ?_; rw [siAtanValue56K_eq_pub]
+    have h := siMem_atanValue56 (siMem_mul56K (siMem_negK (siMem_mul56K hy0c hs01c)) hi2sD_m)
+    rwa [show -(c 0 * (c 1 * c 1 + c 5 * c 5 - c 0 * c 0)) * (1 / 2 * (Real.sqrt (g3D (c 0) (c 1) (c
+      5)))⁻¹) = -(c 0 * (c 1 * c 1 + c 5 * c 5 - c 0 * c 0)) / (2 * Real.sqrt (g3D (c 0) (c 1) (c
+      5))) by ring] at h
+  have hd4_m : siMem (siAddK aPi2 (siAtanValue56K (siMul56K (siNegK (siMul56K y1 s12)) (siMul56K
+    g3CHalf iSD)))) (g3D3 (c 1) (c 5) (c 0)) := by
+    unfold g3D3; refine siMem_addK aPi2_mem ?_; rw [siAtanValue56K_eq_pub]
+    rw [show g3D (c 1) (c 5) (c 0) = g3D (c 0) (c 1) (c 5) by unfold g3D upsX; ring]
+    have h := siMem_atanValue56 (siMem_mul56K (siMem_negK (siMem_mul56K hy1c hs12c)) hi2sD_m)
+    rwa [show -(c 1 * (c 0 * c 0 + c 5 * c 5 - c 1 * c 1)) * (1 / 2 * (Real.sqrt (g3D (c 0) (c 1) (c
+      5)))⁻¹) = -(c 1 * (c 5 * c 5 + c 0 * c 0 - c 1 * c 1)) / (2 * Real.sqrt (g3D (c 0) (c 1) (c
+      5))) by ring] at h
+  have hd5_m : siMem (siAddK aPi2 (siAtanValue56K (siMul56K (siNegK (siMul56K y2 s23)) (siMul56K
+    g3CHalf iSD)))) (g3D3 (c 5) (c 1) (c 0)) := by
+    unfold g3D3; refine siMem_addK aPi2_mem ?_; rw [siAtanValue56K_eq_pub]
+    rw [show g3D (c 5) (c 1) (c 0) = g3D (c 0) (c 1) (c 5) by unfold g3D upsX; ring]
+    have h := siMem_atanValue56 (siMem_mul56K (siMem_negK (siMem_mul56K hy2c hs23c)) hi2sD_m)
+    rwa [show -(c 5 * (c 0 * c 0 + c 1 * c 1 - c 5 * c 5)) * (1 / 2 * (Real.sqrt (g3D (c 0) (c 1) (c
+      5)))⁻¹) = -(c 5 * (c 1 * c 1 + c 0 * c 0 - c 5 * c 5)) / (2 * Real.sqrt (g3D (c 0) (c 1) (c
+      5))) by ring] at h
+  have hw0m := g3_hw0_mem lmY1 hy0c hcS
+  have hd0m : siMem (siAddK aPi2 (siAtanValue56K (siMul56K (siNegK dD0m) (siMul56K g3Inv2s2 iSD))))
+    (g3D0 (c 0) (c 1) (c 5)) := by
+    unfold g3D0; refine siMem_addK aPi2_mem ?_; rw [siAtanValue56K_eq_pub]
+    have h := siMem_atanValue56 (siMem_mul56K (siMem_negK hdD0c) hi8sD_m)
+    rwa [show -g3DD (c 0) (c 1) (c 5) * ((2 * Real.sqrt 2)⁻¹ * (Real.sqrt (g3D (c 0) (c 1) (c
+      5)))⁻¹) = -g3DD (c 0) (c 1) (c 5) / (2 * Real.sqrt 2 * Real.sqrt (g3D (c 0) (c 1) (c 5))) by
+      ring] at h
+  have hd1m : siMem (siAddK aPi2 (siAtanValue56K (siMul56K (siNegK dD1m) (siMul56K g3Inv2s2 iSD))))
+    (g3D0 (c 1) (c 5) (c 0)) := by
+    unfold g3D0; refine siMem_addK aPi2_mem ?_; rw [siAtanValue56K_eq_pub]
+    rw [show g3DD (c 1) (c 5) (c 0) = g3DD (c 1) (c 0) (c 5) by unfold g3DD; ring,
+        show g3D (c 1) (c 5) (c 0) = g3D (c 0) (c 1) (c 5) by unfold g3D upsX; ring]
+    have h := siMem_atanValue56 (siMem_mul56K (siMem_negK hdD1c) hi8sD_m)
+    rwa [show -g3DD (c 1) (c 0) (c 5) * ((2 * Real.sqrt 2)⁻¹ * (Real.sqrt (g3D (c 0) (c 1) (c
+      5)))⁻¹) = -g3DD (c 1) (c 0) (c 5) / (2 * Real.sqrt 2 * Real.sqrt (g3D (c 0) (c 1) (c 5))) by
+      ring] at h
+  have hd2m : siMem (siAddK aPi2 (siAtanValue56K (siMul56K (siNegK dD2m) (siMul56K g3Inv2s2 iSD))))
+    (g3D0 (c 5) (c 0) (c 1)) := by
+    unfold g3D0; refine siMem_addK aPi2_mem ?_; rw [siAtanValue56K_eq_pub]
+    rw [show g3D (c 5) (c 0) (c 1) = g3D (c 0) (c 1) (c 5) by unfold g3D upsX; ring]
+    have h := siMem_atanValue56 (siMem_mul56K (siMem_negK hdD2c) hi8sD_m)
+    rwa [show -g3DD (c 5) (c 0) (c 1) * ((2 * Real.sqrt 2)⁻¹ * (Real.sqrt (g3D (c 0) (c 1) (c
+      5)))⁻¹) = -g3DD (c 5) (c 0) (c 1) / (2 * Real.sqrt 2 * Real.sqrt (g3D (c 0) (c 1) (c 5))) by
+      ring] at h
+  have hw1m := siMem_negK (siMem_addK aGchi0_mem (siMem_mul56K hy1c aGchi1_mem))
+  have hw2m := siMem_negK (siMem_addK aGchi0_mem (siMem_mul56K hy2c aGchi1_mem))
+  have hv_m : siMem (siAddK (siAddK (siAddK (siMul56K sD g3C1_12) g3C6Mm1)
+      (siMul56K (siAddK (siAddK (siAddK aPi2 (siAtanValue56K (siMul56K (siNegK dD0m) (siMul56K
+        g3Inv2s2 iSD))))
+        (siAddK aPi2 (siAtanValue56K (siMul56K (siNegK dD1m) (siMul56K g3Inv2s2 iSD)))))
+        (siAddK aPi2 (siAtanValue56K (siMul56K (siNegK dD2m) (siMul56K g3Inv2s2 iSD))))) (siNegK
+          g3C2Mm1Pi)))
+      (siAddK (siAddK (siAddK
+        (siMul56K (siAddK aPi2 (siAtanValue56K (siMul56K (siNegK (siMul56K y0 s01)) (siMul56K
+          g3CHalf iSD))))
+          (if lmY1 then siSubK (siNegK (siAddK aGchi0 (siMul56K y0 aGchi1))) cSubI else siSubK
+            (siNegK a4Mm1Pi) cSubI))
+        (siMul56K (siAddK aPi2 (siAtanValue56K (siMul56K (siNegK (siMul56K y1 s12)) (siMul56K
+          g3CHalf iSD))))
+          (siNegK (siAddK aGchi0 (siMul56K y1 aGchi1)))))
+        (siMul56K (siAddK aPi2 (siAtanValue56K (siMul56K (siNegK (siMul56K y2 s23)) (siMul56K
+          g3CHalf iSD))))
+          (siNegK (siAddK aGchi0 (siMul56K y2 aGchi1))))) ccI)) (F c) := by
+    dsimp only [F]
+    rw [g3f_eq_simp lmY1 cSubR cCR c hpos.1 hpos.2.1 hpos.2.2 hdel3]
+    dsimp only [g3fSimp]
+    convert siMem_addK (siMem_addK (siMem_addK (siMem_mul56K hsD_mem g3C1_12_mem) g3C6Mm1_mem)
+      (siMem_mul56K (siMem_addK (siMem_addK hd0m hd1m) hd2m) (siMem_negK g3C2Mm1Pi_mem)))
+      (siMem_addK (siMem_addK (siMem_addK (siMem_mul56K hd3_m hw0m)
+        (siMem_mul56K hd4_m hw1m)) (siMem_mul56K hd5_m hw2m)) hcc) using 1; ring
+  exact ⟨hv_m, hd3_m, hd4_m, hd5_m⟩
+
 private theorem g3_body_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
     (lmY1 : Bool) {cSubR cCR : ℝ} {cSubI ccI : SI}
     (hcS : siMem cSubI cSubR) (hcc : siMem ccI cCR)
@@ -1393,166 +1624,18 @@ private theorem g3_body_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
   let g2f (z : Fin 6 → ℝ) := g3AlgR (w2f z) (w0f z) (w1f z) (z 5) (z 0) (z 1) * (Real.sqrt (g3D (z
     0) (z 1) (z 5)))⁻¹ +
     g3D3 (z 5) (z 0) (z 1) * (-gchi1R)
-  have hP1_0_pt : ∀ z, (0 < z 0 ∧ 0 < z 1 ∧ 0 < z 5) → 0 < g3D (z 0) (z 1) (z 5) →
-      0 < upsX (z 0 * z 0) (z 1 * z 1) (z 5 * z 5) → 0 < 8 - z 0 * z 0 → 0 < 8 - z 1 * z 1 → 0 < 8 -
-        z 5 * z 5 →
-      partial1 0 fSimp z = g0f z := fun z hz hD hu h80 h81 h82 => by
-    apply partial1_eq_of_hd (g3fSimp_cn lmY1 cSubR cCR 1 z hD) 0
-    exact (hd_g3_axis lmY1 cSubR cCR (w1f z) (w2f z) hz.1 hz.2.1 hz.2.2 hD hu h80 h81
-      h82).congr_of_eventuallyEq
-      (Filter.Eventually.of_forall fun t => by
-        dsimp only [fSimp, g3fSimp, w1f, w2f]
-        simp only [Function.update_self, Function.update_of_ne (by decide : (1 : Fin 6) ≠ 0),
-          Function.update_of_ne (by decide : (5 : Fin 6) ≠ 0), g3_d3_sym (z 5) t (z 1)])
-  have hP1_1_pt : ∀ z, (0 < z 0 ∧ 0 < z 1 ∧ 0 < z 5) → 0 < g3D (z 0) (z 1) (z 5) →
-      0 < upsX (z 0 * z 0) (z 1 * z 1) (z 5 * z 5) → 0 < 8 - z 0 * z 0 → 0 < 8 - z 1 * z 1 → 0 < 8 -
-        z 5 * z 5 →
-      partial1 1 fSimp z = g1f z := fun z hz hD hu h80 h81 h82 => by
-    apply partial1_eq_of_hd (g3fSimp_cn lmY1 cSubR cCR 1 z hD) 1
-    exact ((hd_g3_axis true 0 cCR (w0f z) (w2f z) hz.2.1 hz.1 hz.2.2
-      (by rw [(g3_D_sym _ _ _).1]; exact hD) (by rw [(g3_ups_sym _ _ _).1]; exact hu) h81 h80
-        h82).congr_deriv
-      (by simp only [g1f, w1f, (g3_D_sym (z 0) (z 1) (z 5)).1, ↓reduceIte,
-        sub_zero])).congr_of_eventuallyEq
-      (Filter.Eventually.of_forall fun t => by
-        dsimp only [fSimp, g3fSimp, w0f, w2f]
-        simp only [Function.update_self, Function.update_of_ne (by decide : (0 : Fin 6) ≠ 1),
-          Function.update_of_ne (by decide : (5 : Fin 6) ≠ 1), ↓reduceIte, sub_zero]
-        rw [(g3_D_sym (z 0) t (z 5)).1, g3_d0_sym (z 0) (z 5) t, g3_d0_sym t (z 0) (z 5), g3_d0_sym
-          (z 5) t (z 0),
-            g3_d3_sym (z 0) (z 5) t, g3_d3_sym t (z 0) (z 5), g3_d3_sym (z 5) (z 0) t]
-        ring)
-  have hP1_5_pt : ∀ z, (0 < z 0 ∧ 0 < z 1 ∧ 0 < z 5) → 0 < g3D (z 0) (z 1) (z 5) →
-      0 < upsX (z 0 * z 0) (z 1 * z 1) (z 5 * z 5) → 0 < 8 - z 0 * z 0 → 0 < 8 - z 1 * z 1 → 0 < 8 -
-        z 5 * z 5 →
-      partial1 5 fSimp z = g2f z := fun z hz hD hu h80 h81 h82 => by
-    apply partial1_eq_of_hd (g3fSimp_cn lmY1 cSubR cCR 1 z hD) 5
-    exact ((hd_g3_axis true 0 cCR (w0f z) (w1f z) hz.2.2 hz.1 hz.2.1
-      (by rw [(g3_D_sym _ _ _).2]; exact hD) (by rw [(g3_ups_sym _ _ _).2]; exact hu) h82 h80
-        h81).congr_deriv
-      (by simp only [g2f, w2f, (g3_D_sym (z 0) (z 1) (z 5)).2, ↓reduceIte,
-        sub_zero])).congr_of_eventuallyEq
-      (Filter.Eventually.of_forall fun t => by
-        dsimp only [fSimp, g3fSimp, w0f, w1f]
-        simp only [Function.update_self, Function.update_of_ne (by decide : (0 : Fin 6) ≠ 5),
-          Function.update_of_ne (by decide : (1 : Fin 6) ≠ 5), ↓reduceIte, sub_zero]
-        rw [(g3_D_sym (z 0) (z 1) t).2, g3_d3_sym (z 1) (z 0) t, g3_d3_sym t (z 0) (z 1)]
-        ring)
+  have hfirst := g3_first_partials lmY1 cSubR cCR
+  have hP1_0_pt z hp hD hu h80 h81 h82 := (hfirst z hp hD hu h80 h81 h82).1
+  have hP1_1_pt z hp hD hu h80 h81 h82 := (hfirst z hp hD hu h80 h81 h82).2.1
+  have hP1_5_pt z hp hD hu h80 h81 h82 := (hfirst z hp hD hu h80 h81 h82).2.2
   have hP1_ev : ∀ (i : Fin 6) (x : Fin 6 → ℝ), boxMemV2 b x →
       partial1 i F x = partial1 i fSimp x := by
     intro i x hx
     unfold partial1
     rw [(g3f_ev_open lmY1 cSubR cCR x (hpos x hx) (hdel3 x hx)).fderiv_eq]
-  have hP2_from_P1 : ∀ (i j : Fin 6) (gf : (Fin 6 → ℝ) → ℝ) (ξ : Fin 6 → ℝ), boxMemV2 b ξ →
-      (∀ z, (0 < z 0 ∧ 0 < z 1 ∧ 0 < z 5) → 0 < g3D (z 0) (z 1) (z 5) →
-        0 < upsX (z 0 * z 0) (z 1 * z 1) (z 5 * z 5) → 0 < 8 - z 0 * z 0 → 0 < 8 - z 1 * z 1 →
-        0 < 8 - z 5 * z 5 → partial1 i fSimp z = gf z) →
-      partial2 j i F ξ = partial1 j gf ξ := by
-    intro i j gf ξ hξ hglob
-    unfold partial2
-    rw [(g3f_p1_ev_nbhd lmY1 cSubR cCR i ξ (hpos ξ hξ) (hdel3 ξ hξ)).fderiv_eq]
-    have hO : IsOpen {z : Fin 6 → ℝ | (0 < z 0 ∧ 0 < z 1 ∧ 0 < z 5) ∧ 0 < g3D (z 0) (z 1) (z 5) ∧
-        0 < upsX (z 0 * z 0) (z 1 * z 1) (z 5 * z 5) ∧ 0 < 8 - z 0 * z 0 ∧ 0 < 8 - z 1 * z 1 ∧ 0 < 8
-          - z 5 * z 5} := by
-      have c0 := continuous_apply (0 : Fin 6) (A := fun _ : Fin 6 => ℝ)
-      have c1 := continuous_apply (1 : Fin 6) (A := fun _ : Fin 6 => ℝ)
-      have c5 := continuous_apply (5 : Fin 6) (A := fun _ : Fin 6 => ℝ)
-      have hcD : Continuous (fun z : Fin 6 → ℝ => g3D (z 0) (z 1) (z 5)) := by
-        unfold g3D upsX
-        fun_prop
-      have hcU : Continuous (fun z : Fin 6 → ℝ => upsX (z 0 * z 0) (z 1 * z 1) (z 5 * z 5)) := by
-        unfold upsX; fun_prop
-      have hc80 : Continuous (fun z : Fin 6 → ℝ => 8 - z 0 * z 0) := by fun_prop
-      have hc81 : Continuous (fun z : Fin 6 → ℝ => 8 - z 1 * z 1) := by fun_prop
-      have hc82 : Continuous (fun z : Fin 6 → ℝ => 8 - z 5 * z 5) := by fun_prop
-      exact ((isOpen_lt continuous_const c0).inter ((isOpen_lt continuous_const c1).inter (isOpen_lt
-        continuous_const c5))).inter
-        ((isOpen_lt continuous_const hcD).inter
-          ((isOpen_lt continuous_const hcU).inter
-            ((isOpen_lt continuous_const hc80).inter ((isOpen_lt continuous_const hc81).inter
-              (isOpen_lt continuous_const hc82)))))
-    have hev : partial1 i fSimp =ᶠ[nhds ξ] gf := by
-      filter_upwards [hO.mem_nhds ⟨hpos ξ hξ, hdel3 ξ hξ, hu_pos ξ hξ, h80_pos ξ hξ, h81_pos ξ hξ,
-        h82_pos ξ hξ⟩] with z hz
-      exact hglob z hz.1 hz.2.1 hz.2.2.1 hz.2.2.2.1 hz.2.2.2.2.1 hz.2.2.2.2.2
-    unfold partial1 at hev ⊢
-    exact congrArg (fun L : (Fin 6 → ℝ) →L[ℝ] ℝ => L (coord j)) hev.fderiv_eq
-  have hi2sD_m := siMem_mul56K g3CHalf_mem hiSD_mem
-  have hi8sD_m := siMem_mul56K g3Inv2s2_mem hiSD_mem
-  have hd3_m : siMem (siAddK aPi2 (siAtanValue56K (siMul56K (siNegK (siMul56K y0 s01)) (siMul56K
-    g3CHalf iSD)))) (g3D3 (c 0) (c 1) (c 5)) := by
-    unfold g3D3; refine siMem_addK aPi2_mem ?_; rw [siAtanValue56K_eq_pub]
-    have h := siMem_atanValue56 (siMem_mul56K (siMem_negK (siMem_mul56K hy0c hs01c)) hi2sD_m)
-    rwa [show -(c 0 * (c 1 * c 1 + c 5 * c 5 - c 0 * c 0)) * (1 / 2 * (Real.sqrt (g3D (c 0) (c 1) (c
-      5)))⁻¹) = -(c 0 * (c 1 * c 1 + c 5 * c 5 - c 0 * c 0)) / (2 * Real.sqrt (g3D (c 0) (c 1) (c
-      5))) by ring] at h
-  have hd4_m : siMem (siAddK aPi2 (siAtanValue56K (siMul56K (siNegK (siMul56K y1 s12)) (siMul56K
-    g3CHalf iSD)))) (g3D3 (c 1) (c 5) (c 0)) := by
-    unfold g3D3; refine siMem_addK aPi2_mem ?_; rw [siAtanValue56K_eq_pub]
-    rw [show g3D (c 1) (c 5) (c 0) = g3D (c 0) (c 1) (c 5) by unfold g3D upsX; ring]
-    have h := siMem_atanValue56 (siMem_mul56K (siMem_negK (siMem_mul56K hy1c hs12c)) hi2sD_m)
-    rwa [show -(c 1 * (c 0 * c 0 + c 5 * c 5 - c 1 * c 1)) * (1 / 2 * (Real.sqrt (g3D (c 0) (c 1) (c
-      5)))⁻¹) = -(c 1 * (c 5 * c 5 + c 0 * c 0 - c 1 * c 1)) / (2 * Real.sqrt (g3D (c 0) (c 1) (c
-      5))) by ring] at h
-  have hd5_m : siMem (siAddK aPi2 (siAtanValue56K (siMul56K (siNegK (siMul56K y2 s23)) (siMul56K
-    g3CHalf iSD)))) (g3D3 (c 5) (c 1) (c 0)) := by
-    unfold g3D3; refine siMem_addK aPi2_mem ?_; rw [siAtanValue56K_eq_pub]
-    rw [show g3D (c 5) (c 1) (c 0) = g3D (c 0) (c 1) (c 5) by unfold g3D upsX; ring]
-    have h := siMem_atanValue56 (siMem_mul56K (siMem_negK (siMem_mul56K hy2c hs23c)) hi2sD_m)
-    rwa [show -(c 5 * (c 0 * c 0 + c 1 * c 1 - c 5 * c 5)) * (1 / 2 * (Real.sqrt (g3D (c 0) (c 1) (c
-      5)))⁻¹) = -(c 5 * (c 1 * c 1 + c 0 * c 0 - c 5 * c 5)) / (2 * Real.sqrt (g3D (c 0) (c 1) (c
-      5))) by ring] at h
-  have hw0m := g3_hw0_mem lmY1 hy0c hcS
-  have hd0m : siMem (siAddK aPi2 (siAtanValue56K (siMul56K (siNegK dD0m) (siMul56K g3Inv2s2 iSD))))
-    (g3D0 (c 0) (c 1) (c 5)) := by
-    unfold g3D0; refine siMem_addK aPi2_mem ?_; rw [siAtanValue56K_eq_pub]
-    have h := siMem_atanValue56 (siMem_mul56K (siMem_negK hdD0c) hi8sD_m)
-    rwa [show -g3DD (c 0) (c 1) (c 5) * ((2 * Real.sqrt 2)⁻¹ * (Real.sqrt (g3D (c 0) (c 1) (c
-      5)))⁻¹) = -g3DD (c 0) (c 1) (c 5) / (2 * Real.sqrt 2 * Real.sqrt (g3D (c 0) (c 1) (c 5))) by
-      ring] at h
-  have hd1m : siMem (siAddK aPi2 (siAtanValue56K (siMul56K (siNegK dD1m) (siMul56K g3Inv2s2 iSD))))
-    (g3D0 (c 1) (c 5) (c 0)) := by
-    unfold g3D0; refine siMem_addK aPi2_mem ?_; rw [siAtanValue56K_eq_pub]
-    rw [show g3DD (c 1) (c 5) (c 0) = g3DD (c 1) (c 0) (c 5) by unfold g3DD; ring,
-        show g3D (c 1) (c 5) (c 0) = g3D (c 0) (c 1) (c 5) by unfold g3D upsX; ring]
-    have h := siMem_atanValue56 (siMem_mul56K (siMem_negK hdD1c) hi8sD_m)
-    rwa [show -g3DD (c 1) (c 0) (c 5) * ((2 * Real.sqrt 2)⁻¹ * (Real.sqrt (g3D (c 0) (c 1) (c
-      5)))⁻¹) = -g3DD (c 1) (c 0) (c 5) / (2 * Real.sqrt 2 * Real.sqrt (g3D (c 0) (c 1) (c 5))) by
-      ring] at h
-  have hd2m : siMem (siAddK aPi2 (siAtanValue56K (siMul56K (siNegK dD2m) (siMul56K g3Inv2s2 iSD))))
-    (g3D0 (c 5) (c 0) (c 1)) := by
-    unfold g3D0; refine siMem_addK aPi2_mem ?_; rw [siAtanValue56K_eq_pub]
-    rw [show g3D (c 5) (c 0) (c 1) = g3D (c 0) (c 1) (c 5) by unfold g3D upsX; ring]
-    have h := siMem_atanValue56 (siMem_mul56K (siMem_negK hdD2c) hi8sD_m)
-    rwa [show -g3DD (c 5) (c 0) (c 1) * ((2 * Real.sqrt 2)⁻¹ * (Real.sqrt (g3D (c 0) (c 1) (c
-      5)))⁻¹) = -g3DD (c 5) (c 0) (c 1) / (2 * Real.sqrt 2 * Real.sqrt (g3D (c 0) (c 1) (c 5))) by
-      ring] at h
-  have hw1m := siMem_negK (siMem_addK aGchi0_mem (siMem_mul56K hy1c aGchi1_mem))
-  have hw2m := siMem_negK (siMem_addK aGchi0_mem (siMem_mul56K hy2c aGchi1_mem))
-  have hv_m : siMem (siAddK (siAddK (siAddK (siMul56K sD g3C1_12) g3C6Mm1)
-      (siMul56K (siAddK (siAddK (siAddK aPi2 (siAtanValue56K (siMul56K (siNegK dD0m) (siMul56K
-        g3Inv2s2 iSD))))
-        (siAddK aPi2 (siAtanValue56K (siMul56K (siNegK dD1m) (siMul56K g3Inv2s2 iSD)))))
-        (siAddK aPi2 (siAtanValue56K (siMul56K (siNegK dD2m) (siMul56K g3Inv2s2 iSD))))) (siNegK
-          g3C2Mm1Pi)))
-      (siAddK (siAddK (siAddK
-        (siMul56K (siAddK aPi2 (siAtanValue56K (siMul56K (siNegK (siMul56K y0 s01)) (siMul56K
-          g3CHalf iSD))))
-          (if lmY1 then siSubK (siNegK (siAddK aGchi0 (siMul56K y0 aGchi1))) cSubI else siSubK
-            (siNegK a4Mm1Pi) cSubI))
-        (siMul56K (siAddK aPi2 (siAtanValue56K (siMul56K (siNegK (siMul56K y1 s12)) (siMul56K
-          g3CHalf iSD))))
-          (siNegK (siAddK aGchi0 (siMul56K y1 aGchi1)))))
-        (siMul56K (siAddK aPi2 (siAtanValue56K (siMul56K (siNegK (siMul56K y2 s23)) (siMul56K
-          g3CHalf iSD))))
-          (siNegK (siAddK aGchi0 (siMul56K y2 aGchi1))))) ccI)) (F c) := by
-    dsimp only [F]
-    rw [g3f_eq_simp lmY1 cSubR cCR c (hpos c hm).1 (hpos c hm).2.1 (hpos c hm).2.2 (hdel3 c hm)]
-    dsimp only [g3fSimp]
-    convert siMem_addK (siMem_addK (siMem_addK (siMem_mul56K hsD_mem g3C1_12_mem) g3C6Mm1_mem)
-      (siMem_mul56K (siMem_addK (siMem_addK hd0m hd1m) hd2m) (siMem_negK g3C2Mm1Pi_mem)))
-      (siMem_addK (siMem_addK (siMem_addK (siMem_mul56K hd3_m hw0m)
-        (siMem_mul56K hd4_m hw1m)) (siMem_mul56K hd5_m hw2m)) hcc) using 1; ring
+  have hP2_from_P1 := g3_second_from_first lmY1 cSubR cCR hpos hdel3 hu_pos h80_pos h81_pos h82_pos
+  obtain ⟨hv_m, hd3_m, hd4_m, hd5_m⟩ := g3_center_mem lmY1 hcS hcc (hpos c hm) (hdel3 c hm)
+    hy0c hy1c hy2c hs01c hs12c hs23c hdD0c hdD1c hdD2c hsD_mem hiSD_mem
   have hF_c2 : ∀ x, boxMemV2 b x → ContDiffAt ℝ 2 F x := fun x hx =>
     (g3fSimp_cn lmY1 cSubR cCR 2 x (hdel3 x hx)).congr_of_eventuallyEq (g3f_ev_open lmY1 cSubR cCR x
       (hpos x hx) (hdel3 x hx))
@@ -2258,8 +2341,8 @@ private theorem gamma3fTree_z2_sound (lmY1 : Bool) (cSubDih cC : OxI.QR)
       rw [hperm_invol]
       exact hdom hne
     exact hp_goal y (runPair false true t01 ih01 hc01 _ hcur_p hdom_p
-      (by unfold permAct; rw [hperm_a]; exact hb) (by unfold permAct; rw [hperm_b]; exact
-        le_of_not_ge ha))
+      (by unfold permAct; rw [hperm_a]; exact hb)
+      (by unfold permAct; rw [hperm_b]; exact le_of_not_ge ha))
   · exact runPair true true t11 ih11 hc11 y hy hdom (le_of_not_ge ha) (le_of_not_ge hb)
 
 /-- Drop-in 3-var analytic `gamma3f` tree soundness (exact same signature as
@@ -2304,7 +2387,8 @@ theorem gamma3f_tree_sound_g3analytic (lmY1 : Bool) (cSubDih cC : OxI.QR)
         | some r =>
           rw [hr] at hc
           exact sSlackOk56_pos (mkSBox56_ok hv)
-            (evalGamma3fAJ_encl hv lmY1 cSubDih cC sqrts (fun z hz => hpos z (hsub z hz)) hr) hc y hy
+            (evalGamma3fAJ_encl hv lmY1 cSubDih cC sqrts (fun z hz => hpos z (hsub z hz)) hr)
+            hc y hy
     | quad _ sqrts =>
       unfold checkGamma3fLeaf at hc
       cases hv : boxValidB cur.lo cur.hi with
@@ -2317,7 +2401,8 @@ theorem gamma3f_tree_sound_g3analytic (lmY1 : Bool) (cSubDih cC : OxI.QR)
         | some r =>
           rw [hr] at hc
           exact sCheckQuadCert56_pos hv
-            (evalGamma3fAJ_encl hv lmY1 cSubDih cC sqrts (fun z hz => hpos z (hsub z hz)) hr) hc y hy
+            (evalGamma3fAJ_encl hv lmY1 cSubDih cC sqrts (fun z hz => hpos z (hsub z hz)) hr)
+            hc y hy
     | dualChol _ sqrts lam =>
       unfold checkGamma3fLeaf at hc
       cases hv : boxValidB cur.lo cur.hi with
@@ -2330,7 +2415,8 @@ theorem gamma3f_tree_sound_g3analytic (lmY1 : Bool) (cSubDih cC : OxI.QR)
         | some r =>
           rw [hr] at hc
           exact sCheckDualChol56_pos hv
-            (evalGamma3fAJ_encl hv lmY1 cSubDih cC sqrts (fun z hz => hpos z (hsub z hz)) hr) lam hc y hy
+            (evalGamma3fAJ_encl hv lmY1 cSubDih cC sqrts (fun z hz => hpos z (hsub z hz)) hr)
+            lam hc y hy
     | _ => simp [checkGamma3fLeaf] at hc
   have go : ∀ (t : RestTree) (cur : CBox6),
       (∀ y, (tBox cur).mem y → (tBox root).mem y) → (cgs ≠ [] → RestBoxDom cur) →

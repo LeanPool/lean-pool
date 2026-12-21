@@ -73,26 +73,26 @@ private theorem m2d_Q_L_lo : ∀ (k : Fin 7) (y1 y4 : ℝ),
   intro k y1 y4 h1l h1h h4l h4h
   fin_cases k
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_Q_L_0 root2_Q_L Shards.M2D_Q_L_Tree.batches_lo_0
-    Shards.M2D_Q_L_Tree.tree_lo_0 Shards.M2D_Q_L_Tree.hroot_lo_0 Shards.M2D_Q_L_Tree.hbatches_lo_0
-    Shards.M2D_Q_L_Tree.htree_lo_0 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_Q_L_Tree.tree_lo_0 Shards.M2D_Q_L_Tree.hroot_lo_0 Shards.M2D_Q_L_Tree.hbatches_lo_0
+      Shards.M2D_Q_L_Tree.htree_lo_0 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_Q_L_1 root2_Q_L Shards.M2D_Q_L_Tree.batches_lo_1
-    Shards.M2D_Q_L_Tree.tree_lo_1 Shards.M2D_Q_L_Tree.hroot_lo_1 Shards.M2D_Q_L_Tree.hbatches_lo_1
-    Shards.M2D_Q_L_Tree.htree_lo_1 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_Q_L_Tree.tree_lo_1 Shards.M2D_Q_L_Tree.hroot_lo_1 Shards.M2D_Q_L_Tree.hbatches_lo_1
+      Shards.M2D_Q_L_Tree.htree_lo_1 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_Q_L_2 root2_Q_L Shards.M2D_Q_L_Tree.batches_lo_2
-    Shards.M2D_Q_L_Tree.tree_lo_2 Shards.M2D_Q_L_Tree.hroot_lo_2 Shards.M2D_Q_L_Tree.hbatches_lo_2
-    Shards.M2D_Q_L_Tree.htree_lo_2 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_Q_L_Tree.tree_lo_2 Shards.M2D_Q_L_Tree.hroot_lo_2 Shards.M2D_Q_L_Tree.hbatches_lo_2
+      Shards.M2D_Q_L_Tree.htree_lo_2 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_Q_L_3 root2_Q_L Shards.M2D_Q_L_Tree.batches_lo_3
-    Shards.M2D_Q_L_Tree.tree_lo_3 Shards.M2D_Q_L_Tree.hroot_lo_3 Shards.M2D_Q_L_Tree.hbatches_lo_3
-    Shards.M2D_Q_L_Tree.htree_lo_3 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_Q_L_Tree.tree_lo_3 Shards.M2D_Q_L_Tree.hroot_lo_3 Shards.M2D_Q_L_Tree.hbatches_lo_3
+      Shards.M2D_Q_L_Tree.htree_lo_3 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_Q_L_4 root2_Q_L Shards.M2D_Q_L_Tree.batches_lo_4
-    Shards.M2D_Q_L_Tree.tree_lo_4 Shards.M2D_Q_L_Tree.hroot_lo_4 Shards.M2D_Q_L_Tree.hbatches_lo_4
-    Shards.M2D_Q_L_Tree.htree_lo_4 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_Q_L_Tree.tree_lo_4 Shards.M2D_Q_L_Tree.hroot_lo_4 Shards.M2D_Q_L_Tree.hbatches_lo_4
+      Shards.M2D_Q_L_Tree.htree_lo_4 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_Q_L_5 root2_Q_L Shards.M2D_Q_L_Tree.batches_lo_5
-    Shards.M2D_Q_L_Tree.tree_lo_5 Shards.M2D_Q_L_Tree.hroot_lo_5 Shards.M2D_Q_L_Tree.hbatches_lo_5
-    Shards.M2D_Q_L_Tree.htree_lo_5 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_Q_L_Tree.tree_lo_5 Shards.M2D_Q_L_Tree.hroot_lo_5 Shards.M2D_Q_L_Tree.hbatches_lo_5
+      Shards.M2D_Q_L_Tree.htree_lo_5 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_Q_L_6 root2_Q_L Shards.M2D_Q_L_Tree.batches_lo_6
-    Shards.M2D_Q_L_Tree.tree_lo_6 Shards.M2D_Q_L_Tree.hroot_lo_6 Shards.M2D_Q_L_Tree.hbatches_lo_6
-    Shards.M2D_Q_L_Tree.htree_lo_6 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_Q_L_Tree.tree_lo_6 Shards.M2D_Q_L_Tree.hroot_lo_6 Shards.M2D_Q_L_Tree.hbatches_lo_6
+      Shards.M2D_Q_L_Tree.htree_lo_6 y1 y4 h1l h1h h4l h4h
 
 private theorem m2d_Q_L_hi : ∀ (k : Fin 7) (y1 y4 : ℝ),
     (qrToQ (root2_Q_L.lo 0) : ℝ) ≤ y1 → y1 ≤ (qrToQ (root2_Q_L.hi 0) : ℝ) →
@@ -104,26 +104,26 @@ private theorem m2d_Q_L_hi : ∀ (k : Fin 7) (y1 y4 : ℝ),
   intro k y1 y4 h1l h1h h4l h4h
   fin_cases k
   · exact oxCorner2D_gt_poly_analytic56 cfgHi_Q_L_0 root2_Q_L Shards.M2D_Q_L_Tree.batches_hi_0
-    Shards.M2D_Q_L_Tree.tree_hi_0 Shards.M2D_Q_L_Tree.hroot_hi_0 Shards.M2D_Q_L_Tree.hbatches_hi_0
-    Shards.M2D_Q_L_Tree.htree_hi_0 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_Q_L_Tree.tree_hi_0 Shards.M2D_Q_L_Tree.hroot_hi_0 Shards.M2D_Q_L_Tree.hbatches_hi_0
+      Shards.M2D_Q_L_Tree.htree_hi_0 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgHi_Q_L_1 root2_Q_L Shards.M2D_Q_L_Tree.batches_hi_1
-    Shards.M2D_Q_L_Tree.tree_hi_1 Shards.M2D_Q_L_Tree.hroot_hi_1 Shards.M2D_Q_L_Tree.hbatches_hi_1
-    Shards.M2D_Q_L_Tree.htree_hi_1 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_Q_L_Tree.tree_hi_1 Shards.M2D_Q_L_Tree.hroot_hi_1 Shards.M2D_Q_L_Tree.hbatches_hi_1
+      Shards.M2D_Q_L_Tree.htree_hi_1 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgHi_Q_L_2 root2_Q_L Shards.M2D_Q_L_Tree.batches_hi_2
-    Shards.M2D_Q_L_Tree.tree_hi_2 Shards.M2D_Q_L_Tree.hroot_hi_2 Shards.M2D_Q_L_Tree.hbatches_hi_2
-    Shards.M2D_Q_L_Tree.htree_hi_2 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_Q_L_Tree.tree_hi_2 Shards.M2D_Q_L_Tree.hroot_hi_2 Shards.M2D_Q_L_Tree.hbatches_hi_2
+      Shards.M2D_Q_L_Tree.htree_hi_2 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgHi_Q_L_3 root2_Q_L Shards.M2D_Q_L_Tree.batches_hi_3
-    Shards.M2D_Q_L_Tree.tree_hi_3 Shards.M2D_Q_L_Tree.hroot_hi_3 Shards.M2D_Q_L_Tree.hbatches_hi_3
-    Shards.M2D_Q_L_Tree.htree_hi_3 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_Q_L_Tree.tree_hi_3 Shards.M2D_Q_L_Tree.hroot_hi_3 Shards.M2D_Q_L_Tree.hbatches_hi_3
+      Shards.M2D_Q_L_Tree.htree_hi_3 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgHi_Q_L_4 root2_Q_L Shards.M2D_Q_L_Tree.batches_hi_4
-    Shards.M2D_Q_L_Tree.tree_hi_4 Shards.M2D_Q_L_Tree.hroot_hi_4 Shards.M2D_Q_L_Tree.hbatches_hi_4
-    Shards.M2D_Q_L_Tree.htree_hi_4 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_Q_L_Tree.tree_hi_4 Shards.M2D_Q_L_Tree.hroot_hi_4 Shards.M2D_Q_L_Tree.hbatches_hi_4
+      Shards.M2D_Q_L_Tree.htree_hi_4 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgHi_Q_L_5 root2_Q_L Shards.M2D_Q_L_Tree.batches_hi_5
-    Shards.M2D_Q_L_Tree.tree_hi_5 Shards.M2D_Q_L_Tree.hroot_hi_5 Shards.M2D_Q_L_Tree.hbatches_hi_5
-    Shards.M2D_Q_L_Tree.htree_hi_5 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_Q_L_Tree.tree_hi_5 Shards.M2D_Q_L_Tree.hroot_hi_5 Shards.M2D_Q_L_Tree.hbatches_hi_5
+      Shards.M2D_Q_L_Tree.htree_hi_5 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgHi_Q_L_6 root2_Q_L Shards.M2D_Q_L_Tree.batches_hi_6
-    Shards.M2D_Q_L_Tree.tree_hi_6 Shards.M2D_Q_L_Tree.hroot_hi_6 Shards.M2D_Q_L_Tree.hbatches_hi_6
-    Shards.M2D_Q_L_Tree.htree_hi_6 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_Q_L_Tree.tree_hi_6 Shards.M2D_Q_L_Tree.hroot_hi_6 Shards.M2D_Q_L_Tree.hbatches_hi_6
+      Shards.M2D_Q_L_Tree.htree_hi_6 y1 y4 h1l h1h h4l h4h
 
 private theorem m2d_Q_H_lo : ∀ (k : Fin 7) (y1 y4 : ℝ),
     (qrToQ (root2_Q_H.lo 0) : ℝ) ≤ y1 → y1 ≤ (qrToQ (root2_Q_H.hi 0) : ℝ) →
@@ -135,26 +135,26 @@ private theorem m2d_Q_H_lo : ∀ (k : Fin 7) (y1 y4 : ℝ),
   intro k y1 y4 h1l h1h h4l h4h
   fin_cases k
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_Q_H_0 root2_Q_H Shards.M2D_Q_H_Tree.batches_lo_0
-    Shards.M2D_Q_H_Tree.tree_lo_0 Shards.M2D_Q_H_Tree.hroot_lo_0 Shards.M2D_Q_H_Tree.hbatches_lo_0
-    Shards.M2D_Q_H_Tree.htree_lo_0 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_Q_H_Tree.tree_lo_0 Shards.M2D_Q_H_Tree.hroot_lo_0 Shards.M2D_Q_H_Tree.hbatches_lo_0
+      Shards.M2D_Q_H_Tree.htree_lo_0 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_Q_H_1 root2_Q_H Shards.M2D_Q_H_Tree.batches_lo_1
-    Shards.M2D_Q_H_Tree.tree_lo_1 Shards.M2D_Q_H_Tree.hroot_lo_1 Shards.M2D_Q_H_Tree.hbatches_lo_1
-    Shards.M2D_Q_H_Tree.htree_lo_1 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_Q_H_Tree.tree_lo_1 Shards.M2D_Q_H_Tree.hroot_lo_1 Shards.M2D_Q_H_Tree.hbatches_lo_1
+      Shards.M2D_Q_H_Tree.htree_lo_1 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_Q_H_2 root2_Q_H Shards.M2D_Q_H_Tree.batches_lo_2
-    Shards.M2D_Q_H_Tree.tree_lo_2 Shards.M2D_Q_H_Tree.hroot_lo_2 Shards.M2D_Q_H_Tree.hbatches_lo_2
-    Shards.M2D_Q_H_Tree.htree_lo_2 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_Q_H_Tree.tree_lo_2 Shards.M2D_Q_H_Tree.hroot_lo_2 Shards.M2D_Q_H_Tree.hbatches_lo_2
+      Shards.M2D_Q_H_Tree.htree_lo_2 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_Q_H_3 root2_Q_H Shards.M2D_Q_H_Tree.batches_lo_3
-    Shards.M2D_Q_H_Tree.tree_lo_3 Shards.M2D_Q_H_Tree.hroot_lo_3 Shards.M2D_Q_H_Tree.hbatches_lo_3
-    Shards.M2D_Q_H_Tree.htree_lo_3 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_Q_H_Tree.tree_lo_3 Shards.M2D_Q_H_Tree.hroot_lo_3 Shards.M2D_Q_H_Tree.hbatches_lo_3
+      Shards.M2D_Q_H_Tree.htree_lo_3 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_Q_H_4 root2_Q_H Shards.M2D_Q_H_Tree.batches_lo_4
-    Shards.M2D_Q_H_Tree.tree_lo_4 Shards.M2D_Q_H_Tree.hroot_lo_4 Shards.M2D_Q_H_Tree.hbatches_lo_4
-    Shards.M2D_Q_H_Tree.htree_lo_4 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_Q_H_Tree.tree_lo_4 Shards.M2D_Q_H_Tree.hroot_lo_4 Shards.M2D_Q_H_Tree.hbatches_lo_4
+      Shards.M2D_Q_H_Tree.htree_lo_4 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_Q_H_5 root2_Q_H Shards.M2D_Q_H_Tree.batches_lo_5
-    Shards.M2D_Q_H_Tree.tree_lo_5 Shards.M2D_Q_H_Tree.hroot_lo_5 Shards.M2D_Q_H_Tree.hbatches_lo_5
-    Shards.M2D_Q_H_Tree.htree_lo_5 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_Q_H_Tree.tree_lo_5 Shards.M2D_Q_H_Tree.hroot_lo_5 Shards.M2D_Q_H_Tree.hbatches_lo_5
+      Shards.M2D_Q_H_Tree.htree_lo_5 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_Q_H_6 root2_Q_H Shards.M2D_Q_H_Tree.batches_lo_6
-    Shards.M2D_Q_H_Tree.tree_lo_6 Shards.M2D_Q_H_Tree.hroot_lo_6 Shards.M2D_Q_H_Tree.hbatches_lo_6
-    Shards.M2D_Q_H_Tree.htree_lo_6 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_Q_H_Tree.tree_lo_6 Shards.M2D_Q_H_Tree.hroot_lo_6 Shards.M2D_Q_H_Tree.hbatches_lo_6
+      Shards.M2D_Q_H_Tree.htree_lo_6 y1 y4 h1l h1h h4l h4h
 
 private theorem m2d_Q_H_hi : ∀ (k : Fin 7) (y1 y4 : ℝ),
     (qrToQ (root2_Q_H.lo 0) : ℝ) ≤ y1 → y1 ≤ (qrToQ (root2_Q_H.hi 0) : ℝ) →
@@ -166,26 +166,26 @@ private theorem m2d_Q_H_hi : ∀ (k : Fin 7) (y1 y4 : ℝ),
   intro k y1 y4 h1l h1h h4l h4h
   fin_cases k
   · exact oxCorner2D_gt_poly_analytic56 cfgHi_Q_H_0 root2_Q_H Shards.M2D_Q_H_Tree.batches_hi_0
-    Shards.M2D_Q_H_Tree.tree_hi_0 Shards.M2D_Q_H_Tree.hroot_hi_0 Shards.M2D_Q_H_Tree.hbatches_hi_0
-    Shards.M2D_Q_H_Tree.htree_hi_0 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_Q_H_Tree.tree_hi_0 Shards.M2D_Q_H_Tree.hroot_hi_0 Shards.M2D_Q_H_Tree.hbatches_hi_0
+      Shards.M2D_Q_H_Tree.htree_hi_0 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgHi_Q_H_1 root2_Q_H Shards.M2D_Q_H_Tree.batches_hi_1
-    Shards.M2D_Q_H_Tree.tree_hi_1 Shards.M2D_Q_H_Tree.hroot_hi_1 Shards.M2D_Q_H_Tree.hbatches_hi_1
-    Shards.M2D_Q_H_Tree.htree_hi_1 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_Q_H_Tree.tree_hi_1 Shards.M2D_Q_H_Tree.hroot_hi_1 Shards.M2D_Q_H_Tree.hbatches_hi_1
+      Shards.M2D_Q_H_Tree.htree_hi_1 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgHi_Q_H_2 root2_Q_H Shards.M2D_Q_H_Tree.batches_hi_2
-    Shards.M2D_Q_H_Tree.tree_hi_2 Shards.M2D_Q_H_Tree.hroot_hi_2 Shards.M2D_Q_H_Tree.hbatches_hi_2
-    Shards.M2D_Q_H_Tree.htree_hi_2 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_Q_H_Tree.tree_hi_2 Shards.M2D_Q_H_Tree.hroot_hi_2 Shards.M2D_Q_H_Tree.hbatches_hi_2
+      Shards.M2D_Q_H_Tree.htree_hi_2 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgHi_Q_H_3 root2_Q_H Shards.M2D_Q_H_Tree.batches_hi_3
-    Shards.M2D_Q_H_Tree.tree_hi_3 Shards.M2D_Q_H_Tree.hroot_hi_3 Shards.M2D_Q_H_Tree.hbatches_hi_3
-    Shards.M2D_Q_H_Tree.htree_hi_3 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_Q_H_Tree.tree_hi_3 Shards.M2D_Q_H_Tree.hroot_hi_3 Shards.M2D_Q_H_Tree.hbatches_hi_3
+      Shards.M2D_Q_H_Tree.htree_hi_3 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgHi_Q_H_4 root2_Q_H Shards.M2D_Q_H_Tree.batches_hi_4
-    Shards.M2D_Q_H_Tree.tree_hi_4 Shards.M2D_Q_H_Tree.hroot_hi_4 Shards.M2D_Q_H_Tree.hbatches_hi_4
-    Shards.M2D_Q_H_Tree.htree_hi_4 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_Q_H_Tree.tree_hi_4 Shards.M2D_Q_H_Tree.hroot_hi_4 Shards.M2D_Q_H_Tree.hbatches_hi_4
+      Shards.M2D_Q_H_Tree.htree_hi_4 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgHi_Q_H_5 root2_Q_H Shards.M2D_Q_H_Tree.batches_hi_5
-    Shards.M2D_Q_H_Tree.tree_hi_5 Shards.M2D_Q_H_Tree.hroot_hi_5 Shards.M2D_Q_H_Tree.hbatches_hi_5
-    Shards.M2D_Q_H_Tree.htree_hi_5 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_Q_H_Tree.tree_hi_5 Shards.M2D_Q_H_Tree.hroot_hi_5 Shards.M2D_Q_H_Tree.hbatches_hi_5
+      Shards.M2D_Q_H_Tree.htree_hi_5 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgHi_Q_H_6 root2_Q_H Shards.M2D_Q_H_Tree.batches_hi_6
-    Shards.M2D_Q_H_Tree.tree_hi_6 Shards.M2D_Q_H_Tree.hroot_hi_6 Shards.M2D_Q_H_Tree.hbatches_hi_6
-    Shards.M2D_Q_H_Tree.htree_hi_6 y1 y4 h1l h1h h4l h4h
+      Shards.M2D_Q_H_Tree.tree_hi_6 Shards.M2D_Q_H_Tree.hroot_hi_6 Shards.M2D_Q_H_Tree.hbatches_hi_6
+      Shards.M2D_Q_H_Tree.htree_hi_6 y1 y4 h1l h1h h4l h4h
 
 /-- **Master Theorem M1a (`Q_L`)**: covers all 24 quarter slices with `y1 ∈ [2.4635, 2.52]`. -/
 theorem master_Q_L {cB cA cBb cC a1 b1 a4 b4 : QR}

@@ -57,47 +57,47 @@ private theorem m2d_Q_L_lo_reuse : ∀ (k : Fin 7) (y1 y4 : ℝ),
   intro k y1 y4 h1l h1h h4l h4h
   fin_cases k
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_RM1_Q_L_0 root2_Q_L
-    Kepler.Nli.Masters.Shards.RM1_M2D_Lo_Tree.batches_QL_c0_lo
-    Kepler.Nli.Masters.Shards.RM1_M2D_Lo_Tree.tree_QL_c0_lo
-    Kepler.Nli.Masters.Shards.RM1_M2D_Lo_Tree.hroot_QL_c0_lo
-    Kepler.Nli.Masters.Shards.RM1_M2D_Lo_Tree.hbatches_QL_c0_lo
-    Kepler.Nli.Masters.Shards.RM1_M2D_Lo_Tree.htree_QL_c0_lo y1 y4 h1l h1h h4l h4h
+      Kepler.Nli.Masters.Shards.RM1_M2D_Lo_Tree.batches_QL_c0_lo
+      Kepler.Nli.Masters.Shards.RM1_M2D_Lo_Tree.tree_QL_c0_lo
+      Kepler.Nli.Masters.Shards.RM1_M2D_Lo_Tree.hroot_QL_c0_lo
+      Kepler.Nli.Masters.Shards.RM1_M2D_Lo_Tree.hbatches_QL_c0_lo
+      Kepler.Nli.Masters.Shards.RM1_M2D_Lo_Tree.htree_QL_c0_lo y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_Q_L_1 root2_Q_L
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.batches_lo_1
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.tree_lo_1
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hroot_lo_1
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hbatches_lo_1
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.htree_lo_1 y1 y4 h1l h1h h4l h4h
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.batches_lo_1
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.tree_lo_1
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hroot_lo_1
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hbatches_lo_1
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.htree_lo_1 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_Q_L_2 root2_Q_L
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.batches_lo_2
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.tree_lo_2
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hroot_lo_2
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hbatches_lo_2
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.htree_lo_2 y1 y4 h1l h1h h4l h4h
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.batches_lo_2
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.tree_lo_2
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hroot_lo_2
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hbatches_lo_2
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.htree_lo_2 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_Q_L_3 root2_Q_L
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.batches_lo_3
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.tree_lo_3
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hroot_lo_3
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hbatches_lo_3
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.htree_lo_3 y1 y4 h1l h1h h4l h4h
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.batches_lo_3
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.tree_lo_3
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hroot_lo_3
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hbatches_lo_3
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.htree_lo_3 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_Q_L_4 root2_Q_L
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.batches_lo_4
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.tree_lo_4
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hroot_lo_4
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hbatches_lo_4
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.htree_lo_4 y1 y4 h1l h1h h4l h4h
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.batches_lo_4
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.tree_lo_4
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hroot_lo_4
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hbatches_lo_4
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.htree_lo_4 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_Q_L_5 root2_Q_L
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.batches_lo_5
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.tree_lo_5
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hroot_lo_5
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hbatches_lo_5
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.htree_lo_5 y1 y4 h1l h1h h4l h4h
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.batches_lo_5
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.tree_lo_5
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hroot_lo_5
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hbatches_lo_5
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.htree_lo_5 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_Q_L_6 root2_Q_L
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.batches_lo_6
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.tree_lo_6
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hroot_lo_6
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hbatches_lo_6
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.htree_lo_6 y1 y4 h1l h1h h4l h4h
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.batches_lo_6
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.tree_lo_6
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hroot_lo_6
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hbatches_lo_6
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.htree_lo_6 y1 y4 h1l h1h h4l h4h
 
 private theorem m2d_RM1_Q_L_hi : ∀ (k : Fin 7) (y1 y4 : ℝ),
     (qrToQ (root2_Q_L.lo 0) : ℝ) ≤ y1 → y1 ≤ (qrToQ (root2_Q_L.hi 0) : ℝ) →
@@ -109,47 +109,47 @@ private theorem m2d_RM1_Q_L_hi : ∀ (k : Fin 7) (y1 y4 : ℝ),
   intro k y1 y4 h1l h1h h4l h4h
   fin_cases k
   · exact oxCorner2D_gt_poly_analytic56 cfgHi_RM1_Q_L_0 root2_Q_L
-    Kepler.Nli.Masters.Shards.RM1_M2D_Tree.batches_QL_c0_hi
-    Kepler.Nli.Masters.Shards.RM1_M2D_Tree.tree_QL_c0_hi
-    Kepler.Nli.Masters.Shards.RM1_M2D_Tree.hroot_QL_c0_hi
-    Kepler.Nli.Masters.Shards.RM1_M2D_Tree.hbatches_QL_c0_hi
-    Kepler.Nli.Masters.Shards.RM1_M2D_Tree.htree_QL_c0_hi y1 y4 h1l h1h h4l h4h
+      Kepler.Nli.Masters.Shards.RM1_M2D_Tree.batches_QL_c0_hi
+      Kepler.Nli.Masters.Shards.RM1_M2D_Tree.tree_QL_c0_hi
+      Kepler.Nli.Masters.Shards.RM1_M2D_Tree.hroot_QL_c0_hi
+      Kepler.Nli.Masters.Shards.RM1_M2D_Tree.hbatches_QL_c0_hi
+      Kepler.Nli.Masters.Shards.RM1_M2D_Tree.htree_QL_c0_hi y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgHi_Q_L_1 root2_Q_L
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.batches_hi_1
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.tree_hi_1
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hroot_hi_1
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hbatches_hi_1
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.htree_hi_1 y1 y4 h1l h1h h4l h4h
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.batches_hi_1
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.tree_hi_1
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hroot_hi_1
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hbatches_hi_1
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.htree_hi_1 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgHi_Q_L_2 root2_Q_L
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.batches_hi_2
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.tree_hi_2
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hroot_hi_2
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hbatches_hi_2
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.htree_hi_2 y1 y4 h1l h1h h4l h4h
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.batches_hi_2
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.tree_hi_2
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hroot_hi_2
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hbatches_hi_2
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.htree_hi_2 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgHi_Q_L_3 root2_Q_L
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.batches_hi_3
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.tree_hi_3
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hroot_hi_3
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hbatches_hi_3
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.htree_hi_3 y1 y4 h1l h1h h4l h4h
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.batches_hi_3
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.tree_hi_3
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hroot_hi_3
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hbatches_hi_3
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.htree_hi_3 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgHi_Q_L_4 root2_Q_L
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.batches_hi_4
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.tree_hi_4
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hroot_hi_4
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hbatches_hi_4
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.htree_hi_4 y1 y4 h1l h1h h4l h4h
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.batches_hi_4
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.tree_hi_4
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hroot_hi_4
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hbatches_hi_4
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.htree_hi_4 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgHi_Q_L_5 root2_Q_L
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.batches_hi_5
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.tree_hi_5
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hroot_hi_5
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hbatches_hi_5
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.htree_hi_5 y1 y4 h1l h1h h4l h4h
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.batches_hi_5
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.tree_hi_5
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hroot_hi_5
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hbatches_hi_5
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.htree_hi_5 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgHi_Q_L_6 root2_Q_L
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.batches_hi_6
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.tree_hi_6
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hroot_hi_6
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hbatches_hi_6
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.htree_hi_6 y1 y4 h1l h1h h4l h4h
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.batches_hi_6
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.tree_hi_6
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hroot_hi_6
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hbatches_hi_6
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.htree_hi_6 y1 y4 h1l h1h h4l h4h
 
 private theorem m2d_Q_H_lo_reuse : ∀ (k : Fin 7) (y1 y4 : ℝ),
     (qrToQ (root2_Q_H.lo 0) : ℝ) ≤ y1 → y1 ≤ (qrToQ (root2_Q_H.hi 0) : ℝ) →
@@ -161,47 +161,47 @@ private theorem m2d_Q_H_lo_reuse : ∀ (k : Fin 7) (y1 y4 : ℝ),
   intro k y1 y4 h1l h1h h4l h4h
   fin_cases k
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_RM1_Q_H_0 root2_Q_H
-    Kepler.Nli.Masters.Shards.RM1_M2D_Lo_Tree.batches_QH_c0_lo
-    Kepler.Nli.Masters.Shards.RM1_M2D_Lo_Tree.tree_QH_c0_lo
-    Kepler.Nli.Masters.Shards.RM1_M2D_Lo_Tree.hroot_QH_c0_lo
-    Kepler.Nli.Masters.Shards.RM1_M2D_Lo_Tree.hbatches_QH_c0_lo
-    Kepler.Nli.Masters.Shards.RM1_M2D_Lo_Tree.htree_QH_c0_lo y1 y4 h1l h1h h4l h4h
+      Kepler.Nli.Masters.Shards.RM1_M2D_Lo_Tree.batches_QH_c0_lo
+      Kepler.Nli.Masters.Shards.RM1_M2D_Lo_Tree.tree_QH_c0_lo
+      Kepler.Nli.Masters.Shards.RM1_M2D_Lo_Tree.hroot_QH_c0_lo
+      Kepler.Nli.Masters.Shards.RM1_M2D_Lo_Tree.hbatches_QH_c0_lo
+      Kepler.Nli.Masters.Shards.RM1_M2D_Lo_Tree.htree_QH_c0_lo y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_Q_H_1 root2_Q_H
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.batches_lo_1
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.tree_lo_1
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hroot_lo_1
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hbatches_lo_1
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.htree_lo_1 y1 y4 h1l h1h h4l h4h
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.batches_lo_1
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.tree_lo_1
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hroot_lo_1
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hbatches_lo_1
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.htree_lo_1 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_Q_H_2 root2_Q_H
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.batches_lo_2
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.tree_lo_2
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hroot_lo_2
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hbatches_lo_2
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.htree_lo_2 y1 y4 h1l h1h h4l h4h
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.batches_lo_2
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.tree_lo_2
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hroot_lo_2
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hbatches_lo_2
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.htree_lo_2 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_Q_H_3 root2_Q_H
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.batches_lo_3
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.tree_lo_3
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hroot_lo_3
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hbatches_lo_3
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.htree_lo_3 y1 y4 h1l h1h h4l h4h
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.batches_lo_3
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.tree_lo_3
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hroot_lo_3
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hbatches_lo_3
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.htree_lo_3 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_Q_H_4 root2_Q_H
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.batches_lo_4
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.tree_lo_4
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hroot_lo_4
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hbatches_lo_4
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.htree_lo_4 y1 y4 h1l h1h h4l h4h
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.batches_lo_4
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.tree_lo_4
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hroot_lo_4
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hbatches_lo_4
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.htree_lo_4 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_Q_H_5 root2_Q_H
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.batches_lo_5
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.tree_lo_5
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hroot_lo_5
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hbatches_lo_5
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.htree_lo_5 y1 y4 h1l h1h h4l h4h
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.batches_lo_5
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.tree_lo_5
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hroot_lo_5
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hbatches_lo_5
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.htree_lo_5 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgLo_Q_H_6 root2_Q_H
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.batches_lo_6
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.tree_lo_6
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hroot_lo_6
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hbatches_lo_6
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.htree_lo_6 y1 y4 h1l h1h h4l h4h
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.batches_lo_6
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.tree_lo_6
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hroot_lo_6
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hbatches_lo_6
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.htree_lo_6 y1 y4 h1l h1h h4l h4h
 
 private theorem m2d_RM1_Q_H_hi : ∀ (k : Fin 7) (y1 y4 : ℝ),
     (qrToQ (root2_Q_H.lo 0) : ℝ) ≤ y1 → y1 ≤ (qrToQ (root2_Q_H.hi 0) : ℝ) →
@@ -213,47 +213,47 @@ private theorem m2d_RM1_Q_H_hi : ∀ (k : Fin 7) (y1 y4 : ℝ),
   intro k y1 y4 h1l h1h h4l h4h
   fin_cases k
   · exact oxCorner2D_gt_poly_analytic56 cfgHi_RM1_Q_H_0 root2_Q_H
-    Kepler.Nli.Masters.Shards.RM1_M2D_Tree.batches_QH_c0_hi
-    Kepler.Nli.Masters.Shards.RM1_M2D_Tree.tree_QH_c0_hi
-    Kepler.Nli.Masters.Shards.RM1_M2D_Tree.hroot_QH_c0_hi
-    Kepler.Nli.Masters.Shards.RM1_M2D_Tree.hbatches_QH_c0_hi
-    Kepler.Nli.Masters.Shards.RM1_M2D_Tree.htree_QH_c0_hi y1 y4 h1l h1h h4l h4h
+      Kepler.Nli.Masters.Shards.RM1_M2D_Tree.batches_QH_c0_hi
+      Kepler.Nli.Masters.Shards.RM1_M2D_Tree.tree_QH_c0_hi
+      Kepler.Nli.Masters.Shards.RM1_M2D_Tree.hroot_QH_c0_hi
+      Kepler.Nli.Masters.Shards.RM1_M2D_Tree.hbatches_QH_c0_hi
+      Kepler.Nli.Masters.Shards.RM1_M2D_Tree.htree_QH_c0_hi y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgHi_Q_H_1 root2_Q_H
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.batches_hi_1
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.tree_hi_1
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hroot_hi_1
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hbatches_hi_1
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.htree_hi_1 y1 y4 h1l h1h h4l h4h
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.batches_hi_1
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.tree_hi_1
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hroot_hi_1
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hbatches_hi_1
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.htree_hi_1 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgHi_Q_H_2 root2_Q_H
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.batches_hi_2
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.tree_hi_2
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hroot_hi_2
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hbatches_hi_2
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.htree_hi_2 y1 y4 h1l h1h h4l h4h
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.batches_hi_2
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.tree_hi_2
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hroot_hi_2
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hbatches_hi_2
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.htree_hi_2 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgHi_Q_H_3 root2_Q_H
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.batches_hi_3
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.tree_hi_3
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hroot_hi_3
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hbatches_hi_3
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.htree_hi_3 y1 y4 h1l h1h h4l h4h
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.batches_hi_3
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.tree_hi_3
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hroot_hi_3
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hbatches_hi_3
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.htree_hi_3 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgHi_Q_H_4 root2_Q_H
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.batches_hi_4
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.tree_hi_4
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hroot_hi_4
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hbatches_hi_4
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.htree_hi_4 y1 y4 h1l h1h h4l h4h
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.batches_hi_4
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.tree_hi_4
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hroot_hi_4
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hbatches_hi_4
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.htree_hi_4 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgHi_Q_H_5 root2_Q_H
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.batches_hi_5
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.tree_hi_5
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hroot_hi_5
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hbatches_hi_5
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.htree_hi_5 y1 y4 h1l h1h h4l h4h
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.batches_hi_5
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.tree_hi_5
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hroot_hi_5
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hbatches_hi_5
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.htree_hi_5 y1 y4 h1l h1h h4l h4h
   · exact oxCorner2D_gt_poly_analytic56 cfgHi_Q_H_6 root2_Q_H
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.batches_hi_6
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.tree_hi_6
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hroot_hi_6
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hbatches_hi_6
-    Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.htree_hi_6 y1 y4 h1l h1h h4l h4h
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.batches_hi_6
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.tree_hi_6
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hroot_hi_6
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hbatches_hi_6
+      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.htree_hi_6 y1 y4 h1l h1h h4l h4h
 
 /-! ## 2. Parametric RM1 Master Theorems (`Q_L` & `Q_H`) -/
 
@@ -411,7 +411,8 @@ private theorem checkSliceNon0Corners_sound {cdLo cdHi : QR} {pLo pHi : Fin 7 �
       have ht_eq : tQ.toR = ((qrToQ cB : ℝ) - (qrToQ cdLo : ℝ)) / ((qrToQ cdHi : ℝ) - (qrToQ cdLo :
         ℝ)) := by
         dsimp [tQ]; simp only [heq, Bool.false_eq_true, ↓reduceIte]
-        rw [RatQ.div_toR _ _ (by rw [RatQ.sub_toR, RatQ.ofQR_toR, RatQ.ofQR_toR, hqr, hqr];
+        rw [RatQ.div_toR _ _ (by
+          rw [RatQ.sub_toR, RatQ.ofQR_toR, RatQ.ofQR_toR, hqr, hqr]
           linarith)]
         rw [RatQ.sub_toR, RatQ.sub_toR, RatQ.ofQR_toR, RatQ.ofQR_toR, RatQ.ofQR_toR, hqr, hqr, hqr]
       rw [ht_eq]
@@ -602,8 +603,8 @@ private theorem rm1_3848_branch_L (y1 y2 y3 y4 y5 y6 : ℝ)
         Int.cast_zero, Nat.cast_zero, zero_add, zero_div, Rat.cast_zero, cB38, cC38, qrVal_eq_div]
           at hc0 ⊢
       norm_num at hc0 ⊢; linarith
-    · obtain ⟨_, _, t, ht0, ht1, hB_eq, hball⟩ := checkSliceNon0Corners_sound
-      bern_3848804089_non0_QL
+    · obtain ⟨_, _, t, ht0, ht1, hB_eq, hball⟩ :=
+        checkSliceNon0Corners_sound bern_3848804089_non0_QL
       have hb := hball k hk0 y1 y4
         (by rw [qrToQ_eq_div]; linarith [hmn.1]) (by rw [qrToQ_eq_div]; linarith)
         (by rw [qrToQ_eq_div]; linarith) (by rw [qrToQ_eq_div]; linarith [hmn.2])
@@ -683,8 +684,8 @@ private theorem rm1_3848_branch_H (y1 y2 y3 y4 y5 y6 : ℝ)
         Int.cast_zero, Nat.cast_zero, zero_add, zero_div, Rat.cast_zero, cB38, cC38, qrVal_eq_div]
           at hc0 ⊢
       norm_num at hc0 ⊢; linarith
-    · obtain ⟨_, _, t, ht0, ht1, hB_eq, hball⟩ := checkSliceNon0Corners_sound
-      bern_3848804089_non0_QH
+    · obtain ⟨_, _, t, ht0, ht1, hB_eq, hball⟩ :=
+        checkSliceNon0Corners_sound bern_3848804089_non0_QH
       have hb := hball k hk0 y1 y4
         (by rw [qrToQ_eq_div]; linarith) (by rw [qrToQ_eq_div]; linarith [hp])
         (by rw [qrToQ_eq_div]; linarith) (by rw [qrToQ_eq_div]; linarith [hmn.2])
