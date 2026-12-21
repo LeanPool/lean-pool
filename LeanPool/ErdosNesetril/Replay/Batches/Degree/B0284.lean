@@ -74,8 +74,7 @@ theorem rowOK0 {V : Type*} [Fintype V]
 
 /-- The checked pattern represented by entry 1 of the degree certificate. -/
 noncomputable def pattern1 : Pattern :=
-  DegreeReuse.fromVerified 4 ⟨16383, (0, 1), (0, 4), #[0, 0, 0, 0, 0, 0]⟩
-    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v15896 (by decide +kernel))
+  pattern0
 
 /-- The weighted graph pattern row at local index 1. -/
 noncomputable def row1 : WeightedRow := ⟨mkRat (-546785) 16777216, degreeTerms% "15896 1;15897 -\
@@ -92,7 +91,8 @@ noncomputable def witnesses1 : List (VerifiedReplayKey × CheckedMaskMove) := de
     808 B18048.257;47825 B18048.277;47877 B18048.258;47221 B18048.287;47808 B18048.259;47825 B1804\
     8.288;47877 B18048.260;47840 B18048.278;47882 B18048.302;47886 B18048.279;47893 B18048.262"
 
-theorem sizeOK1 : size pattern1 ≤ 6 := by decide +kernel
+theorem sizeOK1 : size pattern1 ≤ 6 :=
+  sizeOK0
 
 theorem witnessOK1 :
     degreeRowCachedMasksOK pattern1 sizeOK1 5
@@ -151,8 +151,7 @@ theorem rowOK3 {V : Type*} [Fintype V]
 
 /-- The checked pattern represented by entry 4 of the degree certificate. -/
 noncomputable def pattern4 : Pattern :=
-  DegreeReuse.fromVerified 4 ⟨16383, (0, 1), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
-    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v15902 (by decide +kernel))
+  pattern2
 
 /-- The weighted graph pattern row at local index 4. -/
 noncomputable def row4 : WeightedRow := ⟨mkRat (-626125) 67108864, degreeTerms% "15902 1;15904 -\
@@ -168,7 +167,8 @@ noncomputable def witnesses4 : List (VerifiedReplayKey × CheckedMaskMove) := de
     712 B18048.252;47712 B18048.307;47849 B18048.254;47210 B18048.255;47805 B18048.256;47823 B1804\
     8.257;47878 B18048.308;47823 B18048.259;47878 B18048.290;47878 B18048.309;47894 B18048.262"
 
-theorem sizeOK4 : size pattern4 ≤ 6 := by decide +kernel
+theorem sizeOK4 : size pattern4 ≤ 6 :=
+  sizeOK2
 
 theorem witnessOK4 :
     degreeRowCachedMasksOK pattern4 sizeOK4 0
@@ -194,8 +194,7 @@ theorem rowOK5 {V : Type*} [Fintype V]
 
 /-- The checked pattern represented by entry 6 of the degree certificate. -/
 noncomputable def pattern6 : Pattern :=
-  DegreeReuse.fromVerified 4 ⟨16383, (0, 1), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
-    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v15902 (by decide +kernel))
+  pattern2
 
 /-- The weighted graph pattern row at local index 6. -/
 noncomputable def row6 : WeightedRow := ⟨mkRat (-407767) 67108864, degreeTerms% "15902 1;15903 -\
@@ -211,7 +210,8 @@ noncomputable def witnesses6 : List (VerifiedReplayKey × CheckedMaskMove) := de
     823 B18048.257;47823 B18048.277;47878 B18048.308;47210 B18048.314;47823 B18048.259;47823 B1804\
     8.288;47878 B18048.290;47805 B18048.278;47878 B18048.309;47878 B18048.315;47894 B18048.262"
 
-theorem sizeOK6 : size pattern6 ≤ 6 := by decide +kernel
+theorem sizeOK6 : size pattern6 ≤ 6 :=
+  sizeOK2
 
 theorem witnessOK6 :
     degreeRowCachedMasksOK pattern6 sizeOK6 4
@@ -284,8 +284,7 @@ theorem rowOK9 {V : Type*} [Fintype V]
 
 /-- The checked pattern represented by entry 10 of the degree certificate. -/
 noncomputable def pattern10 : Pattern :=
-  DegreeReuse.fromVerified 4 ⟨16383, (0, 1), (2, 4), #[0, 0, 0, 0, 0, 0]⟩
-    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v15905 (by decide +kernel))
+  pattern8
 
 /-- The weighted graph pattern row at local index 10. -/
 noncomputable def row10 : WeightedRow := ⟨mkRat (-677179) 33554432, degreeTerms% "15905 1;15909 \
@@ -302,7 +301,8 @@ noncomputable def witnesses10 : List (VerifiedReplayKey × CheckedMaskMove) := d
     723 B18048.253;47723 B18048.275;47851 B18048.254;47202 B18048.276;47812 B18048.317;47812 B1804\
     8.319;47878 B18048.258;47818 B18048.278;47885 B18048.261;47885 B18048.279;47895 B18048.262"
 
-theorem sizeOK10 : size pattern10 ≤ 6 := by decide +kernel
+theorem sizeOK10 : size pattern10 ≤ 6 :=
+  sizeOK8
 
 theorem witnessOK10 :
     degreeRowCachedMasksOK pattern10 sizeOK10 2
@@ -318,8 +318,7 @@ theorem rowOK10 {V : Type*} [Fintype V]
 
 /-- The checked pattern represented by entry 11 of the degree certificate. -/
 noncomputable def pattern11 : Pattern :=
-  DegreeReuse.fromVerified 4 ⟨16383, (0, 1), (2, 4), #[0, 0, 0, 0, 0, 0]⟩
-    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v15905 (by decide +kernel))
+  pattern8
 
 /-- The weighted graph pattern row at local index 11. -/
 noncomputable def row11 : WeightedRow := ⟨mkRat (-1107757) 67108864, degreeTerms% "15905 1;1\
@@ -336,7 +335,8 @@ noncomputable def witnesses11 : List (VerifiedReplayKey × CheckedMaskMove) := d
     723 B18048.253;47723 B18048.275;47851 B18048.254;47222 B18048.314;47826 B18048.259;47826 B1804\
     8.288;47879 B18048.260;47818 B18048.278;47885 B18048.261;47885 B18048.279;47895 B18048.262"
 
-theorem sizeOK11 : size pattern11 ≤ 6 := by decide +kernel
+theorem sizeOK11 : size pattern11 ≤ 6 :=
+  sizeOK8
 
 theorem witnessOK11 :
     degreeRowCachedMasksOK pattern11 sizeOK11 3
@@ -352,8 +352,7 @@ theorem rowOK11 {V : Type*} [Fintype V]
 
 /-- The checked pattern represented by entry 12 of the degree certificate. -/
 noncomputable def pattern12 : Pattern :=
-  DegreeReuse.fromVerified 4 ⟨16383, (0, 1), (2, 4), #[0, 0, 0, 0, 0, 0]⟩
-    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v15905 (by decide +kernel))
+  pattern8
 
 /-- The weighted graph pattern row at local index 12. -/
 noncomputable def row12 : WeightedRow := ⟨mkRat (-673341) 33554432, degreeTerms% "15905 1;15907 \
@@ -370,7 +369,8 @@ noncomputable def witnesses12 : List (VerifiedReplayKey × CheckedMaskMove) := d
     812 B18048.317;47812 B18048.319;47878 B18048.258;47222 B18048.314;47826 B18048.259;47826 B1804\
     8.288;47879 B18048.260;47818 B18048.278;47885 B18048.261;47885 B18048.279;47895 B18048.262"
 
-theorem sizeOK12 : size pattern12 ≤ 6 := by decide +kernel
+theorem sizeOK12 : size pattern12 ≤ 6 :=
+  sizeOK8
 
 theorem witnessOK12 :
     degreeRowCachedMasksOK pattern12 sizeOK12 4
@@ -386,8 +386,7 @@ theorem rowOK12 {V : Type*} [Fintype V]
 
 /-- The checked pattern represented by entry 13 of the degree certificate. -/
 noncomputable def pattern13 : Pattern :=
-  DegreeReuse.fromVerified 4 ⟨16383, (0, 1), (2, 4), #[0, 0, 0, 0, 0, 0]⟩
-    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v15905 (by decide +kernel))
+  pattern8
 
 /-- The weighted graph pattern row at local index 13. -/
 noncomputable def row13 : WeightedRow := ⟨mkRat (-713115) 16777216, degreeTerms% "15905 1;15906 \
@@ -404,7 +403,8 @@ noncomputable def witnesses13 : List (VerifiedReplayKey × CheckedMaskMove) := d
     812 B18048.317;47812 B18048.319;47878 B18048.258;47222 B18048.314;47826 B18048.259;47826 B1804\
     8.288;47879 B18048.260;47818 B18048.278;47885 B18048.261;47885 B18048.279;47895 B18048.262"
 
-theorem sizeOK13 : size pattern13 ≤ 6 := by decide +kernel
+theorem sizeOK13 : size pattern13 ≤ 6 :=
+  sizeOK8
 
 theorem witnessOK13 :
     degreeRowCachedMasksOK pattern13 sizeOK13 5
@@ -453,8 +453,7 @@ theorem rowOK14 {V : Type*} [Fintype V]
 
 /-- The checked pattern represented by entry 15 of the degree certificate. -/
 noncomputable def pattern15 : Pattern :=
-  DegreeReuse.fromVerified 4 ⟨16383, (0, 4), (0, 4), #[0, 0, 0, 0, 0, 0]⟩
-    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v15911 (by decide +kernel))
+  pattern14
 
 /-- The weighted graph pattern row at local index 15. -/
 noncomputable def row15 : WeightedRow := ⟨mkRat (-547185) 16777216, degreeTerms% "15911 1;15914 \
@@ -471,7 +470,8 @@ noncomputable def witnesses15 : List (VerifiedReplayKey × CheckedMaskMove) := d
     727 B18048.301;47736 B18048.275;47860 B18048.254;47215 B18048.286;47806 B18048.256;47834 B1804\
     8.277;47880 B18048.258;47834 B18048.288;47880 B18048.260;47888 B18048.325;47896 B18048.262"
 
-theorem sizeOK15 : size pattern15 ≤ 6 := by decide +kernel
+theorem sizeOK15 : size pattern15 ≤ 6 :=
+  sizeOK14
 
 theorem witnessOK15 :
     degreeRowCachedMasksOK pattern15 sizeOK15 1
@@ -528,8 +528,7 @@ namespace EN.Certificate.ReplayDegreeRows.Rows18192
 
 /-- The checked pattern represented by entry 0 of the degree certificate. -/
 noncomputable def pattern0 : Pattern :=
-  DegreeReuse.fromVerified 4 ⟨16383, (0, 4), (0, 4), #[0, 0, 0, 0, 0, 0]⟩
-    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v15911 (by decide +kernel))
+  EN.Certificate.ReplayDegreeRows.Rows18176.pattern14
 
 /-- The weighted graph pattern row at local index 0. -/
 noncomputable def row0 : WeightedRow := ⟨mkRat (-547185) 16777216, degreeTerms% "15911 1;15914 -\
@@ -546,7 +545,8 @@ noncomputable def witnesses0 : List (VerifiedReplayKey × CheckedMaskMove) := de
     727 B18048.301;47736 B18048.275;47860 B18048.254;47215 B18048.286;47806 B18048.256;47834 B1804\
     8.277;47880 B18048.258;47834 B18048.288;47880 B18048.260;47888 B18048.325;47896 B18048.262"
 
-theorem sizeOK0 : size pattern0 ≤ 6 := by decide +kernel
+theorem sizeOK0 : size pattern0 ≤ 6 :=
+  EN.Certificate.ReplayDegreeRows.Rows18176.sizeOK14
 
 theorem witnessOK0 :
     degreeRowCachedMasksOK pattern0 sizeOK0 1
@@ -573,8 +573,7 @@ theorem rowOK1 {V : Type*} [Fintype V]
 
 /-- The checked pattern represented by entry 2 of the degree certificate. -/
 noncomputable def pattern2 : Pattern :=
-  DegreeReuse.fromVerified 4 ⟨16383, (0, 4), (0, 4), #[0, 0, 0, 0, 0, 0]⟩
-    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v15911 (by decide +kernel))
+  EN.Certificate.ReplayDegreeRows.Rows18176.pattern14
 
 /-- The weighted graph pattern row at local index 2. -/
 noncomputable def row2 : WeightedRow := ⟨mkRat (-2422155) 67108864, degreeTerms% "15911 1;15913 \
@@ -590,7 +589,8 @@ noncomputable def witnesses2 : List (VerifiedReplayKey × CheckedMaskMove) := de
     806 B18048.257;47834 B18048.277;47880 B18048.258;47215 B18048.287;47806 B18048.259;47834 B1804\
     8.288;47880 B18048.260;47834 B18048.278;47880 B18048.302;47888 B18048.325;47896 B18048.262"
 
-theorem sizeOK2 : size pattern2 ≤ 6 := by decide +kernel
+theorem sizeOK2 : size pattern2 ≤ 6 :=
+  EN.Certificate.ReplayDegreeRows.Rows18176.sizeOK14
 
 theorem witnessOK2 :
     degreeRowCachedMasksOK pattern2 sizeOK2 4
@@ -606,8 +606,7 @@ theorem rowOK2 {V : Type*} [Fintype V]
 
 /-- The checked pattern represented by entry 3 of the degree certificate. -/
 noncomputable def pattern3 : Pattern :=
-  DegreeReuse.fromVerified 4 ⟨16383, (0, 4), (0, 4), #[0, 0, 0, 0, 0, 0]⟩
-    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v15911 (by decide +kernel))
+  EN.Certificate.ReplayDegreeRows.Rows18176.pattern14
 
 /-- The weighted graph pattern row at local index 3. -/
 noncomputable def row3 : WeightedRow := ⟨mkRat (-2585817) 67108864, degreeTerms% "15911 1;15912 \
@@ -623,7 +622,8 @@ noncomputable def witnesses3 : List (VerifiedReplayKey × CheckedMaskMove) := de
     806 B18048.257;47834 B18048.277;47880 B18048.258;47215 B18048.287;47806 B18048.259;47834 B1804\
     8.288;47880 B18048.260;47834 B18048.278;47880 B18048.302;47888 B18048.325;47896 B18048.262"
 
-theorem sizeOK3 : size pattern3 ≤ 6 := by decide +kernel
+theorem sizeOK3 : size pattern3 ≤ 6 :=
+  EN.Certificate.ReplayDegreeRows.Rows18176.sizeOK14
 
 theorem witnessOK3 :
     degreeRowCachedMasksOK pattern3 sizeOK3 5
@@ -672,8 +672,7 @@ theorem rowOK4 {V : Type*} [Fintype V]
 
 /-- The checked pattern represented by entry 5 of the degree certificate. -/
 noncomputable def pattern5 : Pattern :=
-  DegreeReuse.fromVerified 4 ⟨16383, (0, 4), (0, 5), #[0, 0, 0, 0, 0, 0]⟩
-    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v15916 (by decide +kernel))
+  pattern4
 
 /-- The weighted graph pattern row at local index 5. -/
 noncomputable def row5 : WeightedRow := ⟨mkRat (-1325617) 67108864, degreeTerms% "15916 1;15918 \
@@ -689,7 +688,8 @@ noncomputable def witnesses5 : List (VerifiedReplayKey × CheckedMaskMove) := de
     718 B18048.301;47735 B18048.275;47855 B18048.254;47218 B18048.286;47807 B18048.256;47837 B1804\
     8.277;47881 B18048.258;47837 B18048.288;47881 B18048.260;47889 B18048.279;47897 B18048.262"
 
-theorem sizeOK5 : size pattern5 ≤ 6 := by decide +kernel
+theorem sizeOK5 : size pattern5 ≤ 6 :=
+  sizeOK4
 
 theorem witnessOK5 :
     degreeRowCachedMasksOK pattern5 sizeOK5 1
@@ -725,8 +725,7 @@ theorem rowOK7 {V : Type*} [Fintype V]
 
 /-- The checked pattern represented by entry 8 of the degree certificate. -/
 noncomputable def pattern8 : Pattern :=
-  DegreeReuse.fromVerified 4 ⟨16383, (0, 4), (0, 5), #[0, 0, 0, 0, 0, 0]⟩
-    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v15916 (by decide +kernel))
+  pattern4
 
 /-- The weighted graph pattern row at local index 8. -/
 noncomputable def row8 : WeightedRow := ⟨mkRat (-432513) 67108864, degreeTerms% "15916 1;15917 -\
@@ -742,7 +741,8 @@ noncomputable def witnesses8 : List (VerifiedReplayKey × CheckedMaskMove) := de
     807 B18048.257;47837 B18048.277;47881 B18048.258;47218 B18048.287;47807 B18048.259;47837 B1804\
     8.288;47881 B18048.260;47837 B18048.278;47881 B18048.302;47889 B18048.279;47897 B18048.262"
 
-theorem sizeOK8 : size pattern8 ≤ 6 := by decide +kernel
+theorem sizeOK8 : size pattern8 ≤ 6 :=
+  sizeOK4
 
 theorem witnessOK8 :
     degreeRowCachedMasksOK pattern8 sizeOK8 4
@@ -813,8 +813,7 @@ theorem rowOK11 {V : Type*} [Fintype V]
 
 /-- The checked pattern represented by entry 12 of the degree certificate. -/
 noncomputable def pattern12 : Pattern :=
-  DegreeReuse.fromVerified 4 ⟨16383, (0, 4), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
-    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v15920 (by decide +kernel))
+  pattern10
 
 /-- The weighted graph pattern row at local index 12. -/
 noncomputable def row12 : WeightedRow := ⟨mkRat (-1998109) 67108864, degreeTerms% "15920 1;1\
@@ -831,7 +830,8 @@ noncomputable def witnesses12 : List (VerifiedReplayKey × CheckedMaskMove) := d
     733 B18048.323;47733 B18048.327;47861 B18048.254;47216 B18048.276;47814 B18048.257;47814 B1804\
     8.277;47883 B18048.258;47835 B18048.278;47886 B18048.302;47886 B18048.325;47898 B18048.262"
 
-theorem sizeOK12 : size pattern12 ≤ 6 := by decide +kernel
+theorem sizeOK12 : size pattern12 ≤ 6 :=
+  sizeOK10
 
 theorem witnessOK12 :
     degreeRowCachedMasksOK pattern12 sizeOK12 2
@@ -858,8 +858,7 @@ theorem rowOK13 {V : Type*} [Fintype V]
 
 /-- The checked pattern represented by entry 14 of the degree certificate. -/
 noncomputable def pattern14 : Pattern :=
-  DegreeReuse.fromVerified 4 ⟨16383, (0, 4), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
-    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v15920 (by decide +kernel))
+  pattern10
 
 /-- The weighted graph pattern row at local index 14. -/
 noncomputable def row14 : WeightedRow := ⟨mkRat (-3583963) 67108864, degreeTerms% "15920 1;1\
@@ -875,7 +874,8 @@ noncomputable def witnesses14 : List (VerifiedReplayKey × CheckedMaskMove) := d
     814 B18048.257;47814 B18048.277;47883 B18048.258;47216 B18048.287;47814 B18048.259;47814 B1804\
     8.288;47883 B18048.260;47835 B18048.278;47886 B18048.302;47886 B18048.325;47898 B18048.262"
 
-theorem sizeOK14 : size pattern14 ≤ 6 := by decide +kernel
+theorem sizeOK14 : size pattern14 ≤ 6 :=
+  sizeOK10
 
 theorem witnessOK14 :
     degreeRowCachedMasksOK pattern14 sizeOK14 4
@@ -891,8 +891,7 @@ theorem rowOK14 {V : Type*} [Fintype V]
 
 /-- The checked pattern represented by entry 15 of the degree certificate. -/
 noncomputable def pattern15 : Pattern :=
-  DegreeReuse.fromVerified 4 ⟨16383, (0, 4), (1, 4), #[0, 0, 0, 0, 0, 0]⟩
-    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v15920 (by decide +kernel))
+  pattern10
 
 /-- The weighted graph pattern row at local index 15. -/
 noncomputable def row15 : WeightedRow := ⟨mkRat (-250533) 8388608, degreeTerms% "15920 1;15921 -\
@@ -908,7 +907,8 @@ noncomputable def witnesses15 : List (VerifiedReplayKey × CheckedMaskMove) := d
     814 B18048.257;47814 B18048.277;47883 B18048.258;47216 B18048.287;47814 B18048.259;47814 B1804\
     8.288;47883 B18048.260;47835 B18048.278;47886 B18048.302;47886 B18048.325;47898 B18048.262"
 
-theorem sizeOK15 : size pattern15 ≤ 6 := by decide +kernel
+theorem sizeOK15 : size pattern15 ≤ 6 :=
+  sizeOK10
 
 theorem witnessOK15 :
     degreeRowCachedMasksOK pattern15 sizeOK15 5
@@ -999,8 +999,7 @@ theorem rowOK0 {V : Type*} [Fintype V]
 
 /-- The checked pattern represented by entry 1 of the degree certificate. -/
 noncomputable def pattern1 : Pattern :=
-  DegreeReuse.fromVerified 4 ⟨16383, (0, 4), (1, 5), #[0, 0, 0, 0, 0, 0]⟩
-    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v15925 (by decide +kernel))
+  pattern0
 
 /-- The weighted graph pattern row at local index 1. -/
 noncomputable def row1 : WeightedRow := ⟨mkRat (-834643) 33554432, degreeTerms% "15925 1;15928 -\
@@ -1017,7 +1016,8 @@ noncomputable def witnesses1 : List (VerifiedReplayKey × CheckedMaskMove) := de
     722 B18048.331;47731 B18048.323;47858 B18048.332;47200 B18048.255;47811 B18048.256;47816 B1804\
     8.257;47884 B18048.258;47816 B18048.259;47884 B18048.260;47887 B18048.302;47899 B18048.262"
 
-theorem sizeOK1 : size pattern1 ≤ 6 := by decide +kernel
+theorem sizeOK1 : size pattern1 ≤ 6 :=
+  sizeOK0
 
 theorem witnessOK1 :
     degreeRowCachedMasksOK pattern1 sizeOK1 0
@@ -1033,8 +1033,7 @@ theorem rowOK1 {V : Type*} [Fintype V]
 
 /-- The checked pattern represented by entry 2 of the degree certificate. -/
 noncomputable def pattern2 : Pattern :=
-  DegreeReuse.fromVerified 4 ⟨16383, (0, 4), (1, 5), #[0, 0, 0, 0, 0, 0]⟩
-    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v15925 (by decide +kernel))
+  pattern0
 
 /-- The weighted graph pattern row at local index 2. -/
 noncomputable def row2 : WeightedRow := ⟨mkRat (-1266863) 67108864, degreeTerms% "15925 1;15927 \
@@ -1050,7 +1049,8 @@ noncomputable def witnesses2 : List (VerifiedReplayKey × CheckedMaskMove) := de
     731 B18048.323;47726 B18048.327;47858 B18048.332;47219 B18048.276;47816 B18048.257;47816 B1804\
     8.337;47884 B18048.258;47838 B18048.278;47887 B18048.302;47887 B18048.338;47899 B18048.262"
 
-theorem sizeOK2 : size pattern2 ≤ 6 := by decide +kernel
+theorem sizeOK2 : size pattern2 ≤ 6 :=
+  sizeOK0
 
 theorem witnessOK2 :
     degreeRowCachedMasksOK pattern2 sizeOK2 2
@@ -1076,8 +1076,7 @@ theorem rowOK3 {V : Type*} [Fintype V]
 
 /-- The checked pattern represented by entry 4 of the degree certificate. -/
 noncomputable def pattern4 : Pattern :=
-  DegreeReuse.fromVerified 4 ⟨16383, (0, 4), (1, 5), #[0, 0, 0, 0, 0, 0]⟩
-    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v15925 (by decide +kernel))
+  pattern0
 
 /-- The weighted graph pattern row at local index 4. -/
 noncomputable def row4 : WeightedRow := ⟨mkRat (-127371) 4194304, degreeTerms% "15925 1;1592\
@@ -1094,7 +1093,8 @@ noncomputable def witnesses4 : List (VerifiedReplayKey × CheckedMaskMove) := de
     816 B18048.257;47816 B18048.337;47884 B18048.258;47219 B18048.287;47816 B18048.259;47816 B1804\
     8.340;47884 B18048.260;47838 B18048.278;47887 B18048.302;47887 B18048.338;47899 B18048.262"
 
-theorem sizeOK4 : size pattern4 ≤ 6 := by decide +kernel
+theorem sizeOK4 : size pattern4 ≤ 6 :=
+  sizeOK0
 
 theorem witnessOK4 :
     degreeRowCachedMasksOK pattern4 sizeOK4 4
@@ -1110,8 +1110,7 @@ theorem rowOK4 {V : Type*} [Fintype V]
 
 /-- The checked pattern represented by entry 5 of the degree certificate. -/
 noncomputable def pattern5 : Pattern :=
-  DegreeReuse.fromVerified 4 ⟨16383, (0, 4), (1, 5), #[0, 0, 0, 0, 0, 0]⟩
-    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v15925 (by decide +kernel))
+  pattern0
 
 /-- The weighted graph pattern row at local index 5. -/
 noncomputable def row5 : WeightedRow := ⟨mkRat (-127371) 4194304, degreeTerms% "15925 1;1592\
@@ -1128,7 +1127,8 @@ noncomputable def witnesses5 : List (VerifiedReplayKey × CheckedMaskMove) := de
     816 B18048.257;47816 B18048.337;47884 B18048.258;47219 B18048.287;47816 B18048.259;47816 B1804\
     8.340;47884 B18048.260;47838 B18048.278;47887 B18048.302;47887 B18048.338;47899 B18048.262"
 
-theorem sizeOK5 : size pattern5 ≤ 6 := by decide +kernel
+theorem sizeOK5 : size pattern5 ≤ 6 :=
+  sizeOK0
 
 theorem witnessOK5 :
     degreeRowCachedMasksOK pattern5 sizeOK5 4
@@ -1185,8 +1185,7 @@ theorem rowOK7 {V : Type*} [Fintype V]
 
 /-- The checked pattern represented by entry 8 of the degree certificate. -/
 noncomputable def pattern8 : Pattern :=
-  DegreeReuse.fromVerified 4 ⟨32767, (0, 1), (0, 1), #[0, 0, 0, 0, 0, 0]⟩
-    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v15929 (by decide +kernel))
+  pattern6
 
 /-- The weighted graph pattern row at local index 8. -/
 noncomputable def row8 : WeightedRow := ⟨mkRat (-36225) 8388608, degreeTerms% "15929 1;15930 -1;\
@@ -1202,7 +1201,8 @@ noncomputable def witnesses8 : List (VerifiedReplayKey × CheckedMaskMove) := de
     853 B18048.364;47853 B18048.386;47891 B18048.365;47246 B18048.387;47853 B18048.368;47853 B1804\
     8.388;47891 B18048.369;47863 B18048.389;47896 B18048.372;47896 B18048.390;47900 B18048.373"
 
-theorem sizeOK8 : size pattern8 ≤ 6 := by decide +kernel
+theorem sizeOK8 : size pattern8 ≤ 6 :=
+  sizeOK6
 
 theorem witnessOK8 :
     degreeRowCachedMasksOK pattern8 sizeOK8 2
@@ -1281,8 +1281,7 @@ theorem rowOK12 {V : Type*} [Fintype V]
 
 /-- The checked pattern represented by entry 13 of the degree certificate. -/
 noncomputable def pattern13 : Pattern :=
-  DegreeReuse.fromVerified 4 ⟨32767, (0, 1), (0, 2), #[0, 0, 0, 0, 0, 0]⟩
-    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v15932 (by decide +kernel))
+  pattern12
 
 /-- The weighted graph pattern row at local index 13. -/
 noncomputable def row13 : WeightedRow := ⟨mkRat (-27525) 67108864, degreeTerms% "15932 1;15934 -\
@@ -1298,7 +1297,8 @@ noncomputable def witnesses13 : List (VerifiedReplayKey × CheckedMaskMove) := d
     847 B18048.363;47856 B18048.386;47892 B18048.365;47241 B18048.399;47847 B18048.367;47856 B1804\
     8.388;47892 B18048.369;47859 B18048.400;47893 B18048.371;47898 B18048.390;47901 B18048.373"
 
-theorem sizeOK13 : size pattern13 ≤ 6 := by decide +kernel
+theorem sizeOK13 : size pattern13 ≤ 6 :=
+  sizeOK12
 
 theorem witnessOK13 :
     degreeRowCachedMasksOK pattern13 sizeOK13 1
@@ -1324,8 +1324,7 @@ theorem rowOK14 {V : Type*} [Fintype V]
 
 /-- The checked pattern represented by entry 15 of the degree certificate. -/
 noncomputable def pattern15 : Pattern :=
-  DegreeReuse.fromVerified 4 ⟨32767, (0, 1), (0, 2), #[0, 0, 0, 0, 0, 0]⟩
-    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v15932 (by decide +kernel))
+  pattern12
 
 /-- The weighted graph pattern row at local index 15. -/
 noncomputable def row15 : WeightedRow := ⟨mkRat (-11347) 1048576, degreeTerms% "15932 1;1593\
@@ -1341,7 +1340,8 @@ noncomputable def witnesses15 : List (VerifiedReplayKey × CheckedMaskMove) := d
     847 B18048.364;47856 B18048.386;47892 B18048.365;47247 B18048.405;47854 B18048.370;47859 B1804\
     8.400;47893 B18048.371;47859 B18048.389;47893 B18048.372;47898 B18048.390;47901 B18048.373"
 
-theorem sizeOK15 : size pattern15 ≤ 6 := by decide +kernel
+theorem sizeOK15 : size pattern15 ≤ 6 :=
+  sizeOK12
 
 theorem witnessOK15 :
     degreeRowCachedMasksOK pattern15 sizeOK15 3
@@ -1398,8 +1398,7 @@ namespace EN.Certificate.ReplayDegreeRows.Rows18224
 
 /-- The checked pattern represented by entry 0 of the degree certificate. -/
 noncomputable def pattern0 : Pattern :=
-  DegreeReuse.fromVerified 4 ⟨32767, (0, 1), (0, 2), #[0, 0, 0, 0, 0, 0]⟩
-    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v15932 (by decide +kernel))
+  EN.Certificate.ReplayDegreeRows.Rows18208.pattern12
 
 /-- The weighted graph pattern row at local index 0. -/
 noncomputable def row0 : WeightedRow := ⟨mkRat (-11347) 1048576, degreeTerms% "15932 1;15933 -1;\
@@ -1415,7 +1414,8 @@ noncomputable def witnesses0 : List (VerifiedReplayKey × CheckedMaskMove) := de
     847 B18048.364;47856 B18048.386;47892 B18048.365;47247 B18048.405;47854 B18048.370;47859 B1804\
     8.400;47893 B18048.371;47859 B18048.389;47893 B18048.372;47898 B18048.390;47901 B18048.373"
 
-theorem sizeOK0 : size pattern0 ≤ 6 := by decide +kernel
+theorem sizeOK0 : size pattern0 ≤ 6 :=
+  EN.Certificate.ReplayDegreeRows.Rows18208.sizeOK12
 
 theorem witnessOK0 :
     degreeRowCachedMasksOK pattern0 sizeOK0 3
@@ -1484,8 +1484,7 @@ theorem rowOK3 {V : Type*} [Fintype V]
 
 /-- The checked pattern represented by entry 4 of the degree certificate. -/
 noncomputable def pattern4 : Pattern :=
-  DegreeReuse.fromVerified 4 ⟨32767, (0, 1), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
-    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v15936 (by decide +kernel))
+  pattern2
 
 /-- The weighted graph pattern row at local index 4. -/
 noncomputable def row4 : WeightedRow := ⟨mkRat (186713) 67108864, degreeTerms% "15936 1;1593\
@@ -1501,7 +1500,8 @@ noncomputable def witnesses4 : List (VerifiedReplayKey × CheckedMaskMove) := de
     850 B18048.363;47850 B18048.409;47894 B18048.365;47242 B18048.366;47852 B18048.367;47857 B1804\
     8.368;47895 B18048.369;47857 B18048.370;47895 B18048.371;47895 B18048.410;47902 B18048.373"
 
-theorem sizeOK4 : size pattern4 ≤ 6 := by decide +kernel
+theorem sizeOK4 : size pattern4 ≤ 6 :=
+  sizeOK2
 
 theorem witnessOK4 :
     degreeRowCachedMasksOK pattern4 sizeOK4 0
@@ -1527,8 +1527,7 @@ theorem rowOK5 {V : Type*} [Fintype V]
 
 /-- The checked pattern represented by entry 6 of the degree certificate. -/
 noncomputable def pattern6 : Pattern :=
-  DegreeReuse.fromVerified 4 ⟨32767, (0, 1), (2, 3), #[0, 0, 0, 0, 0, 0]⟩
-    (DegreeReuse.valid_of_verified _ EN.Certificate.SharedKeys.v15936 (by decide +kernel))
+  pattern2
 
 /-- The weighted graph pattern row at local index 6. -/
 noncomputable def row6 : WeightedRow := ⟨mkRat (-83563) 8388608, degreeTerms% "15936 1;15937 -1;\
@@ -1544,7 +1543,8 @@ noncomputable def witnesses6 : List (VerifiedReplayKey × CheckedMaskMove) := de
     857 B18048.368;47857 B18048.388;47895 B18048.369;47242 B18048.418;47857 B18048.370;47857 B1804\
     8.400;47895 B18048.371;47852 B18048.389;47895 B18048.410;47895 B18048.419;47902 B18048.373"
 
-theorem sizeOK6 : size pattern6 ≤ 6 := by decide +kernel
+theorem sizeOK6 : size pattern6 ≤ 6 :=
+  sizeOK2
 
 theorem witnessOK6 :
     degreeRowCachedMasksOK pattern6 sizeOK6 4
