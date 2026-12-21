@@ -258,8 +258,9 @@ lemma wordOfSet_candB {k : ℕ} (hk : 2 ≤ k) :
             · rw [List.getElem_append_right (by simp; omega)]
               simp [show i ≠ k by omega, show i ≠ 2 * k - 1 by omega]
 
-/-- Exact energy gap for the two-hole family:
-`H p (candA k) - H p (candB k) = z^(k - 1) * (2 * z - 1 - z^(k + 1))` where `z = 1 / p`. -/
+/-- Exact energy gap for the two-hole family in Rolando’s Theorem 1.2, equation (3).
+`H p (candA k) - H p (candB k) = z^(k - 1) * (2 * z - 1 - z^(k + 1))` with `z = 1 / p`.
+This first equality holds in Lean for every real `p`, with totalized division at `p = 0`. -/
 theorem two_hole_energy_diff (p : ℝ) {k : ℕ} (hk : 2 ≤ k) :
     H p (candA k) - H p (candB k) =
       (1 / p) ^ (k - 1) * (2 * (1 / p) - 1 - (1 / p) ^ (k + 1)) := by

@@ -15,14 +15,13 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 /-!
 # Sturmian energy — Spectral energy of integral circulant graphs `ICG(p^s, D)`
 
-Formalizes the spectral application from Section 4 of `note_v3.md` and
-Sander & Sander (2011, 2012):
+Formalizes the spectral application in Rolando’s Theorem 1.4(1) and §5.1 using the energy formula
+of Sander and Sander (2011, Theorem 2.1):
 - `icgAdjacencySet p s A`: the connecting set `{x < p^s | ∃ i ∈ A, gcd(x, p^s) = p^i}`
   of the integral circulant graph `ICG(p^s, {p^i : i ∈ A})`.
 - `ramanujanPrimePow p m k`: the prime-power Ramanujan sum `c_{p^m}(k)`.
-- `circulantEigenvalue_eq_icgEigenvalue`: proves that for every prime `p`, `s ≥ 1`,
-  `A ⊆ range s`, and `0 ≤ k < p^s`, the `k`-th DFT eigenvalue of the circulant adjacency
-  matrix of `ICG(p^s, {p^i : i ∈ A})` equals the integer `icgEigenvalue p s A k`.
+- `circulantEigenvalue_eq_icgEigenvalue`: evaluates the Fourier sum of the connecting set at
+  every frequency `k` as the integer `icgEigenvalue p s A k`.
 - `sander_sander_energy`: exact Sander–Sander formula
   `E(p^s, D) = 2 * (p - 1) * p^(s - 1) * (|A| - (p - 1) * H(p, A))`.
 - `icgEnergy_maximizers` / `icgEnergy_maximizer_unique`: complete classification of all
@@ -483,9 +482,11 @@ lemma abs_icgEigenvalue_on_valLayer {p s u k : ℕ} (hp : Nat.Prime p) (hu : u <
     have : (0 : ℝ) ≤ (p : ℝ) - 1 := by linarith
     positivity
 
-/-- **Sander–Sander exact energy formula** (Sander & Sander 2011, Thm. 2.1; 2012, Eq. (1)):
+/-- The exact energy formula of Sander and Sander (2011, Theorem 2.1 and equation (9)).
 For every prime `p`, every `s : ℕ`, and every `A ⊆ range s`,
-`E(p^s, {p^i : i ∈ A}) = 2 * (p - 1) * p^(s - 1) * (|A| - (p - 1) * H(p, A))`. -/
+`E(p^s, {p^i : i ∈ A}) = 2 * (p - 1) * p^(s - 1) * (|A| - (p - 1) * H(p, A))`.
+The Lean identity extends the positive-exponent, nonempty-divisor-set formula to `s = 0`
+and to the empty divisor set, using the same explicit Fourier energy. -/
 theorem sander_sander_energy {p s : ℕ} (hp : Nat.Prime p) {A : Finset ℕ}
     (hA : A ⊆ Finset.range s) :
     icgEnergy p s A =

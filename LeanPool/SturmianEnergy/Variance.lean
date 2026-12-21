@@ -15,7 +15,8 @@ public import Mathlib.Data.Nat.Bitwise
 /-!
 # Sturmian energy — Theorem T4: Binary digit-sum variance limit
 
-Formalizes T4 in this module and the arithmetic theorem of Section 1 of `note_v3.md`:
+Formalizes the variance limit in Rolando’s Theorem 1.4(2) and §5.2, and the variance
+maximizer classification in the concluding part of Theorem 1.4:
 - `s2 n`: number of 1-bits in the binary expansion of `n`.
 - `binarySupport t`: the finite set of bit positions of `t`, satisfying `t = ∑ i ∈
   binarySupport t, 2 ^ i`.
@@ -736,13 +737,13 @@ theorem theorem_T4_single_bit (k : ℕ) :
     omega
   simpa [hH] using h
 
-/-! ### 4. Arithmetic optimization corollary (Section 1 theorem of `note_v3.md`) -/
+/-! ### 4. Arithmetic maximizers -/
 
 /-- Limiting variance `V(t) = 2 * |binarySupport t| - 2 * H(2, binarySupport t)`. -/
 noncomputable def V (t : ℕ) : ℝ :=
   2 * ((binarySupport t).card : ℝ) - 2 * H 2 (binarySupport t)
 
-/-- **Arithmetic theorem (Section 1 of `note_v3.md`):**
+/-- The variance maximizer classification at the end of Rolando’s Theorem 1.4.
 For `2 ≤ r ≤ s` and `t < 2 ^ s` with `s2 t = r`, `t` maximizes `V` among all
 `t' < 2 ^ s` with `s2 t' = r` if and only if
 `binarySupport t = AStar s r ∨ binarySupport t = R s (AStar s r)`. -/

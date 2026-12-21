@@ -54,12 +54,13 @@ sources:
   authors:
   - Jürgen W. Sander
   - Torsten Sander
-  id: https://doiserbia.nb.rs/img/doi/1452-8630/2011/1452-86301100003S.pdf
+  id: 10.2298/AADM110131003S
   type: article
   relationship: formalizes
-  location: Theorem 2.1 and equation (9).
+  location: Theorem 2.1 (p. 25) and equation (9) (p. 31).
   note: The graph module derives the finite energy identity from explicit Fourier eigenvalues and prime-power
-    Ramanujan sums.
+    Ramanujan sums. The cited formula uses a positive exponent and a nonempty divisor set. The Lean identity
+    also covers exponent zero and the empty divisor set.
 - title: Discrépance de la suite de Van der Corput
   authors:
   - Robert Béjian
@@ -126,7 +127,8 @@ alignment:
   - source: Rolando, Theorem 1.2, first equality of equation (3)
     lean: SturmianEnergy.two_hole_energy_diff
     module: LeanPool.SturmianEnergy.Threshold
-    status: proved
+    status: adapted
+    note: The cited equality assumes p > 1. Lean extends it to every real p using totalized division.
   - source: Rolando, Theorem 1.2, universal sharpness conclusion
     lean: SturmianEnergy.theorem_T3
     module: LeanPool.SturmianEnergy.Threshold
@@ -139,10 +141,12 @@ alignment:
     lean: SturmianEnergy.sander_sander_conjecture_6_1_strong
     module: LeanPool.SturmianEnergy.SanderConjecture
     status: proved
-  - source: Rolando, Theorem 1.4(1), energy identity
+  - source: Rolando, Theorem 1.4(1) and §5.1, energy identity
     lean: SturmianEnergy.sander_sander_energy
     module: LeanPool.SturmianEnergy.GraphEnergy
-    status: proved
+    status: adapted
+    note: Extends Sander and Sander’s positive-exponent, nonempty-divisor-set formula to exponent zero
+      and the empty divisor set, with energy defined by the explicit Fourier eigenvalues.
   - source: Rolando, Theorem 1.4(1), maximizer classification
     lean: SturmianEnergy.icgEnergy_maximizers
     module: LeanPool.SturmianEnergy.GraphEnergy

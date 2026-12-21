@@ -15,7 +15,8 @@ public import Mathlib.Analysis.SpecificLimits.Normed
 /-!
 # Sturmian energy — Van der Corput discrepancy identity (Béjian–Faure)
 
-Formalizes the discrepancy identity from Section 5 of `note_v3.md`:
+Formalizes the Béjian–Faure series identity in Rolando’s Theorem 1.4(3) and §5.3, and the
+discrepancy maximizer classification in the concluding part of Theorem 1.4:
 - `distToInt x`: distance `‖x‖ = min (fract x) (1 - fract x)` to the nearest integer,
   proved equal to the minimum of `|x - k|` over `k : ℤ`.
 - `bejianFaureDiscrepancy t`: the Béjian–Faure series `∑' j : ℕ, ‖t / 2^(j+1)‖`.
@@ -310,7 +311,7 @@ theorem tendsto_varN_eq_two_mul_bejianFaure (t : ℕ) :
   rw [two_mul_bejianFaureDiscrepancy t]
   exact theorem_T4 t
 
-/-- **Discrepancy optimality theorem** (Section 5 of `note_v3.md`):
+/-- The discrepancy maximizer classification at the end of Rolando’s Theorem 1.4.
 Under `2 ≤ r ≤ s`, `t < 2^s`, and `s2 t = r`, `bejianFaureDiscrepancy t` is maximized
 if and only if `binarySupport t = AStar s r` or `binarySupport t = R s (AStar s r)`. -/
 theorem bejianFaure_maximizers {s r t : ℕ} (hr : 2 ≤ r) (hrs : r ≤ s)
