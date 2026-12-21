@@ -64,7 +64,7 @@ open FormData.IsDirichlet.Kernel
 
 theorem linear_of_LY [μ.IsOpenPosMeasure] {q : ℝ → X → X → ℝ} (K : h.Kernel q)
     (a : μ = μH[1]) (ha : 0 < A) (hd : 0 < δ) (hr : 0 < R)
-    (L : h.HasLY d q A (A / R^2) δ) :
+    (L : h.HasLY d q A (A / R ^ 2) δ) :
     LinearGrowth μ R ((inputCost A δ)^5 * (64*inputCost A δ)) := by
   have c := zero_le_one.trans (input_one (A := A) (δ := δ))
   cases subsingleton_or_nontrivial X with

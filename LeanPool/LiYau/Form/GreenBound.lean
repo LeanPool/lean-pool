@@ -44,7 +44,7 @@ theorem greenCost_pos : 0 < greenCost hc hC := by
 
 theorem green_bound (hr : 0 < r) (j : r ≤ R) {x : X} (hx : x ∈ ball o r)
     (hM : 0 ≤ M) {u : Lp ℝ 2 μ}
-    (i : ‖u‖ ^ 2 ≤ (gapCost c C * r^2 * M) ^ 2 * (μ (ball o (2 * r))).toReal) :
+    (i : ‖u‖ ^ 2 ≤ (gapCost c C * r ^ 2 * M) ^ 2 * (μ (ball o (2 * r))).toReal) :
     ‖K.row (r^2) x‖ * ‖u‖ + r^2*M ≤ greenCost hc hC * r^2 * M := by
   let G := K.intrinsicShort h d m
   have q : G.V o (2*r) ≤ c^2 * G.V x r := by

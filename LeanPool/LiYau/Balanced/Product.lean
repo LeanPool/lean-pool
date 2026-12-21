@@ -27,12 +27,12 @@ def Small (S : Set X) (Z : Subgroup X) (U : Set X) (δ : ℝ) : Prop :=
 def Cover (S : Set X) : Prop :=
   ∀ ε > (0:ℝ), ∃ M : ℕ, ∀ᶠ n : ℕ in atTop, ∃ T : Finset X, T.card ≤ M ∧
     ∀ l : List X, l.length = n+1 → (∀ x ∈ l, x ∈ S) →
-      ∃ w ∈ T, dist l.prod w ≤ ((n:ℝ)+1)*ε
+      ∃ w ∈ T, dist l.prod w ≤ ((n : ℝ) + 1) * ε
 
 omit [IsTopologicalGroup X] in
 theorem separate_product (h : BallIntersection X) (p : 0 < δ) (k : Small S Z U δ)
-    {n : ℕ} {x : X} (b : dist x 1 < ((n:ℝ)+1) * δ) :
-    ∃ l m : List X, l.length = n+1 ∧ m.length = n+1 ∧ (∀ y ∈ l, y ∈ S) ∧
+    {n : ℕ} {x : X} (b : dist x 1 < ((n : ℝ) + 1) * δ) :
+    ∃ l m : List X, l.length = n + 1 ∧ m.length = n + 1 ∧ (∀ y ∈ l, y ∈ S) ∧
       (∀ y ∈ m, y ∈ Z ∧ y ∈ U) ∧ x = l.prod*m.prod := by
   induction n generalizing x with
   | zero =>

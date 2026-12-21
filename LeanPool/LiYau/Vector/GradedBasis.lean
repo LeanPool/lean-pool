@@ -27,8 +27,9 @@ variable {V : ι → Field 𝓘(ℝ, κ → ℝ) (κ → ℝ)} {σ : κ → ℕ}
 namespace Graded
 variable {m : ℕ} {f : (κ → ℝ) → (κ → ℝ)}
 
-omit [Fintype κ] in
-theorem finite_words (n : ℕ) : {w : Word ι | w.length ≤ n}.Finite := by
+omit [Fintype κ] [Fintype ι] in
+theorem finite_words [Finite ι] (n : ℕ) : {w : Word ι | w.length ≤ n}.Finite := by
+  let _ := Fintype.ofFinite ι
   induction n with
   | zero =>
     apply finite_empty.subset
@@ -50,9 +51,11 @@ def BasisWords (V : ι → Field M Z) {β : Type*} (w : β → Word ι) :=
   LinearIndependent ℝ (fun i => coordinateWord V (w i)) ∧
     ∀ a, coordinateWord V a ∈ Submodule.span ℝ (range (fun i => coordinateWord V (w i)))
 
-theorem basis (d : DegreeOne V (Homeomorph.refl Z) (anisotropic σ))
+omit [Fintype ι] in
+theorem basis [Finite ι] (d : DegreeOne V (Homeomorph.refl Z) (anisotropic σ))
     (j : ∀ i, 0 < σ i) :
     ∃ S : Set (Word ι), S.Finite ∧ BasisWords V (fun w : S => w.val) := by
+  let _ := Fintype.ofFinite ι
   let T := {w : Word ι | w.length ≤ Finset.univ.sup σ}
   have e := linearIndepOn_empty ℝ (coordinateWord V)
   let S := e.extend (empty_subset T)

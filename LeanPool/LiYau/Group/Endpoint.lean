@@ -54,7 +54,7 @@ omit K L m hc Dbl [CompleteSpace X] [μ.IsOpenPosMeasure] [LocallyCompactSpace X
     [μ.Regular] [SigmaFinite μ] [SecondCountableTopology X] in
 theorem dilation_doubling {Q : ℕ} {T : X → X}
     (u : ∀ x, dist (T x) 1 = 2 * dist x 1)
-    (v : MeasurePreserving T (((2:ENNReal) ^ Q) • μ) μ) (r : ℝ) :
+    (v : MeasurePreserving T (((2 : ENNReal) ^ Q) • μ) μ) (r : ℝ) :
     VolumeBound μ r (2^Q) := by
   intro x s _ _
   have e : T ⁻¹' ball 1 (2*s) = ball 1 s := by
@@ -70,7 +70,7 @@ def homogeneousCost (Q : ℕ) := groupCost (one_le_pow₀ (by norm_num : (1:ℝ)
 omit hc Dbl in
 theorem homogeneous_endpoint {Q : ℕ} {T : X → X}
     (u : ∀ x, dist (T x) 1 = 2 * dist x 1)
-    (v : MeasurePreserving T (((2:ENNReal) ^ Q) • μ) μ)
+    (v : MeasurePreserving T (((2 : ENNReal) ^ Q) • μ) μ)
     (ht : 0 < t) (e : ⇑(D.j a) =ᵐ[μ] f)
     {G : X → ℝ} (i : g =ᵐ[μ] fun y => √(h.localGamma d f y))
     (k : G =ᵐ[μ] fun x => √(h.localGamma d (fun z => ∫ y, p t z y * f y ∂μ) x))

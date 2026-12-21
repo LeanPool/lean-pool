@@ -72,7 +72,7 @@ theorem endpoint (hc : 1 ≤ c) (Dbl : ∀ r > 0, VolumeBound μ r c)
 
 theorem homogeneous {Q : ℕ} {T : X → X}
     (l : ∀ x, dist (T x) 1 = 2 * dist x 1)
-    (v : MeasurePreserving T (((2:ENNReal) ^ Q) • μ) μ)
+    (v : MeasurePreserving T (((2 : ENNReal) ^ Q) • μ) μ)
     (ht : 0 < t) (u : CMDiff ∞ f) (k : HasCompactSupport f) (x : X) :
     horizontalNorm V (fun z => ∫ y, p t z y * f y ∂μ) x ≤
       homogeneousCost Q * ∫ y, p t x y * horizontalNorm V f y ∂μ :=

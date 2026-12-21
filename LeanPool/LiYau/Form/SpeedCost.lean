@@ -43,7 +43,7 @@ def inputCost (A δ : ℝ) :=
 theorem input_one : 1 ≤ inputCost A δ := initial_one.trans (le_max_left _ _)
 
 theorem speed_of_LY (hA : 0 < A) (hδ : 0 < δ) (hr : 0 < R)
-    (L : h.HasLY d p A (A / R^2) δ) : speedCondition h d m K R (inputCost A δ) := by
+    (L : h.HasLY d p A (A / R ^ 2) δ) : speedCondition h d m K R (inputCost A δ) := by
   let c := initialCost A δ
   have j : 1 ≤ c := initial_one
   have b := zero_le_one.trans j

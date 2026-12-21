@@ -36,7 +36,7 @@ variable {p : ℝ → X → X → ℝ} (K : (A.dirichlet s).Kernel p) {t : ℝ}
 include K
 variable [I.Boundaryless] {Z : DiffusionSymbol I X}
 
-omit K [IsLocallyFiniteMeasure μ] in
+omit K [IsLocallyFiniteMeasure μ] [I.Boundaryless] in
 theorem op_compact (A : DiffusionSymbol I X) (c : CMDiff ∞ f) (k : HasCompactSupport f) :
     HasCompactSupport (A.operator s f) := by
   apply HasCompactSupport.of_support_subset_isCompact k.isCompact
@@ -47,6 +47,7 @@ theorem op_compact (A : DiffusionSymbol I X) (c : CMDiff ∞ f) (k : HasCompactS
     Comparison.op_const]
   rfl
 
+omit [I.Boundaryless] in
 theorem data_bound (c : CMDiff ∞ f) (k : HasCompactSupport f) :
     ∃ B : ℝ, ∀ t > 0, ∀ x, |evolve μ p f t x| ≤ B ∧ |timeD (evolve μ p f) t x| ≤ B := by
   have := s.full

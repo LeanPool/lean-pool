@@ -39,10 +39,12 @@ omit [DecidableEq κ] in
 theorem axis_val (i : κ) (x : Z) :
     (axis i).val x = e i := rfl
 
-omit [DecidableEq κ] in
-theorem shear_deriv (i j : κ) (c : ℝ) (k : ℕ) (u x : Z) :
+omit [DecidableEq κ] [Fintype κ] in
+theorem shear_deriv [Finite κ] (i j : κ) (c : ℝ) (k : ℕ) (u x : Z) :
+    let _ := Fintype.ofFinite κ
     fderiv ℝ (fun y : Z => u + (c * y i ^ (k+1)) • e j) x (e i) =
       (c * (k+1:ℝ) * x i ^ k) • e j := by
+  let _ := Fintype.ofFinite κ
   let L : Z →L[ℝ] ℝ := ContinuousLinearMap.proj i
   have g := (((L.hasFDerivAt (x:=x)).pow (k+1)).const_mul c).smul_const (e j)
   have h := g.const_add u

@@ -66,7 +66,7 @@ theorem heat_endpoint (hc : 1 ≤ c) (Dbl : ∀ r > 0, VolumeBound μ r c)
 omit [I.Boundaryless] [FiniteDimensional ℝ E] in
 theorem kernel_dimension {Q : ℕ} {T : X → X}
     (l : ∀ x, dist (T x) 1 = 2 * dist x 1)
-    (v : MeasurePreserving T (((2:ENNReal) ^ Q) • μ) μ) :
+    (v : MeasurePreserving T (((2 : ENNReal) ^ Q) • μ) μ) :
     ∃ p, h.Kernel p ∧ h.HasLY d p (4*dimensionC Q) 0 (dimensionDelta Q) := by
   have hc := one_le_pow₀ (by norm_num : (1:ℝ) ≤ 2) (n:=Q)
   obtain ⟨p,K,L⟩ := (B.left (h:=h)).kernel_exists d m hc (dilation_doubling l v 1) one_pos
@@ -77,7 +77,7 @@ theorem kernel_dimension {Q : ℕ} {T : X → X}
 omit [I.Boundaryless] in
 theorem dimension_local {Q : ℕ} {T : X → X}
     (l : ∀ x, dist (T x) 1 = 2 * dist x 1)
-    (v : MeasurePreserving T (((2:ENNReal) ^ Q) • μ) μ)
+    (v : MeasurePreserving T (((2 : ENNReal) ^ Q) • μ) μ)
     {u w : ℝ → X → ℝ} (hr : 0 < R) (s : D.LocalSol (cyl t x R) u w)
     (n : ∀ z ∈ cyl t x R, 0 < u z.1 z.2)
     (a : ∀ᶠ y in 𝓝 x, ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (u t) y) :

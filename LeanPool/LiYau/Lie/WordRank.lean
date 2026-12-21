@@ -56,9 +56,11 @@ theorem word_rank (g : κ → ℝ → X) (p : 0 < r)
     simp only [f,Function.comp_apply,u,j,ContinuousLinearMap.single_apply,l i (Finset.mem_univ _)]
   exact ⟨j 1,by simpa only [z,initial] using! q.deriv.symm⟩
 
-theorem accessible_of_arcs [FiniteDimensional ℝ E] [IsTopologicalGroup X]
+omit [Fintype κ] in
+theorem accessible_of_arcs [Finite κ] [FiniteDimensional ℝ E] [IsTopologicalGroup X]
     (h : ∀ r > 0, ∃ g : κ → ℝ → X, (∀ i, ArcBudget V (g i) r) ∧
       Submodule.span ℝ (range (fun i => initial I (g i))) = ⊤) : Accessible V := by
+  let _ := Fintype.ofFinite κ
   apply accessible_of_endpoints (F:=κ → ℝ)
   intro r hr
   let b : ℝ := Fintype.card κ + 1

@@ -49,7 +49,7 @@ def speedDelta (k A δ : ℝ) := outputDelta (speed_one k A δ)
 include harm
 
 theorem speed_LY (ha : 0 < A) (hd : 0 < δ) (hr : 0 < R)
-    (L : h.HasLY d p A (A / R^2) δ) :
+    (L : h.HasLY d p A (A / R ^ 2) δ) :
     j.HasLY e q (speedA (T.b/T.a) A δ) (speedA (T.b/T.a) A δ / (T.a*R)^2)
       (speedDelta (T.b/T.a) A δ) := by
   let : ProperSpace X := h.intrinsic_proper d m

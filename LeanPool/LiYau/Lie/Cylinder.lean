@@ -78,7 +78,7 @@ def dimensionDelta (Q : ℕ) := localGroupDelta (one_le_pow₀ (by norm_num : (1
 
 theorem homogeneous_local_LY {Q : ℕ} {T : X → X}
     (l : ∀ x, dist (T x) 1 = 2 * dist x 1)
-    (v : MeasurePreserving T (((2:ENNReal) ^ Q) • μ) μ)
+    (v : MeasurePreserving T (((2 : ENNReal) ^ Q) • μ) μ)
     (hr : 0 < R) (s : D.LocalSol (cyl t x R) u w) (n : ∀ z ∈ cyl t x R, 0 < u z.1 z.2)
     (a : ∀ᶠ y in 𝓝 x, ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (u t) y) :
     horizontalPair V (log ∘ u t) (log ∘ u t) x -

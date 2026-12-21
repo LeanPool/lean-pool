@@ -24,9 +24,9 @@ variable {S : Set X} {f : X → ℝ} {δ : ℝ}
 
 theorem improves (a : UniformConjugation X) (k : IsCompact S) (c : ContinuousOn f S)
     (n : ∀ z ∈ S, 0 ≤ f z)
-    (b : ∀ x ∈ S, ∀ z ∈ S, x ≠ z → f z + f z < f x + f (z*x⁻¹ * z))
+    (b : ∀ x ∈ S, ∀ z ∈ S, x ≠ z → f z + f z < f x + f (z * x⁻¹ * z))
     (l : ∀ x ∈ Prod.fst '' budget S f δ, ∀ y ∈ Prod.fst '' budget S f δ,
-      ∃ z, z*z = x * y ∧ ∀ g : X, g*z*g⁻¹ ∈ S) : Improves (budget S f δ) := by
+      ∃ z, z * z = x * y ∧ ∀ g : X, g*z*g⁻¹ ∈ S) : Improves (budget S f δ) := by
   intro x r xr y s ys j
   obtain ⟨z,e,h⟩ := l x ⟨(x,r),xr,rfl⟩ y ⟨(y,s),ys,rfl⟩
   have d : x ≠ z := by

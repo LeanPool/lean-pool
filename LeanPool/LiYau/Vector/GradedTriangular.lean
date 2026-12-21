@@ -46,7 +46,9 @@ theorem Order.triangular (b : Order σ f m) (j : ∀ i, 0 < σ i)
     apply (dist_pi_le_iff (by positivity)).mpr
     intro z
     by_cases o : σ z < σ i
-    · simp [A,h z o]; positivity
+    · have equal : A a x z = A a y z := by simp only [A, h z o]
+      rw [equal, dist_self]
+      positivity
     change dist (a ^ σ z * x z) (a ^ σ z * y z) ≤ _
     rw [Real.dist_eq,← mul_sub,abs_mul,abs_of_pos (by positivity : 0 < a ^ σ z)]
     exact mul_le_mul (pow_le_pow_of_le_one P.le (le_of_lt q) (le_of_not_gt o))

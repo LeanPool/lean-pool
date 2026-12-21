@@ -42,7 +42,7 @@ omit hc Dbl hC P [μ.IsOpenPosMeasure] in
 theorem iterate (L : Raise h d R K) (hr : 0 < r) (j : r ≤ R)
     (p : 0 ≤ M) (w : 0 < W) (q : M * r ^ 2 ≤ W) (k : 1 ≤ K)
     (i : D.HasOperator u z)
-    (a : ∀ᵐ x ∂μ, x ∈ ball o (2 * r) → u x ∈ Icc b (b + 2 * K*W) ∧ |z x| ≤ M)
+    (a : ∀ᵐ x ∂μ, x ∈ ball o (2 * r) → u x ∈ Icc b (b + 2 * K * W) ∧ |z x| ≤ M)
     (n : ℕ) :
     ∃ b' : ℝ, ∀ᵐ x ∂μ, x ∈ ball o (2*(r/4^n)) →
       u x ∈ Icc b' (b'+2*K*(shrink K^n*W)) ∧ |z x| ≤ M := by

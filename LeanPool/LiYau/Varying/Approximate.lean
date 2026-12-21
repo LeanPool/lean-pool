@@ -43,12 +43,13 @@ variable [Fintype ι] {A : ι → F → ℝ}
 /- The projection on the model need only intertwine generators up to
 a smooth multiple of the radius to the order needed to span at x. -/
 include c d j in
-theorem approximate {β : Type*} [Fintype β] (w : β → Word ι)
+theorem approximate {β : Type*} [Finite β] (w : β → Word ι)
     (l : ∀ i, (w i).length ≤ n)
     (r : Submodule.span ℝ (range (fun i => coordinateWord V (w i) x)) = ⊤)
     (b : BracketRank U 0) (m : ∀ p, ψ p 0 = p.1)
     (f : ∀ i, ContDiff ℝ ∞ (A i)) :
     InteriorAt V A x := by
+  let _ := Fintype.ofFinite β
   let Y := higherFields c d V U n
   have g (i) : ContDiff ℝ ∞ (fun z : (P) × (D) => ((Y z.1 i).val z.2 : D)) :=
     higher_smooth c d V U n i

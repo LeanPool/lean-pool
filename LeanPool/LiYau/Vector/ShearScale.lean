@@ -43,8 +43,11 @@ theorem degree (h : ∀ i, law σ (V i)) :
     exact h k a p y
   exact g.first i (c _)
 
-theorem scale_axis (σ : κ → ℕ) (i : κ) (a : ℝ) (p : 0 < a) :
+omit [Fintype κ] in
+theorem scale_axis [Finite κ] (σ : κ → ℕ) (i : κ) (a : ℝ) (p : 0 < a) :
+    let _ := Fintype.ofFinite κ
     anisotropic σ a p (e i) = a^(σ i) • e i := by
+  let _ := Fintype.ofFinite κ
   classical
   ext l
   by_cases q : l = i

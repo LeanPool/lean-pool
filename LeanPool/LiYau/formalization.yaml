@@ -1,0 +1,49 @@
+version: v0.4
+project:
+  name: Li–Yau inequalities on Dirichlet spaces
+  description: Formalizes Li–Yau inequalities for heat kernels of strongly local symmetric
+    Dirichlet forms. The kernel inequality gives conservation, volume growth, Gaussian
+    bounds, Poincaré inequalities, and gradient estimates. Local criteria are uniform
+    across families of spaces. The Lie-group application gives time-uniform gradient
+    estimates on connected groups of polynomial growth and bounds depending only on
+    homogeneous dimension for Carnot groups.
+  authors:
+  - Fabrice Baudoin
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 35K08
+  - 31C25
+  - 58J35
+sources:
+- title: Li–Yau inequalities on Dirichlet spaces
+  id: https://doi.org/10.5281/zenodo.25274134
+  relationship: formalizes
+related_formalizations:
+- name: fbaudoin/li-yau-lean
+  id: https://github.com/fbaudoin/li-yau-lean
+  relationship: adapts
+  note: Source revision e780995c60101e9290ed83f9fd6253e7fdc8e753.
+- name: Yuka Ota's DirichletForms
+  id: https://github.com/Yukaeru/dirichlet_form_lean_trial
+  relationship: adapts
+  note: Dependency revision 1af15f2b531d92aedd656300658bf097bbc2c473.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LiYau.Main.A_gaussian
+  - declaration: LiYau.Main.B_semigroup_with_domain
+  - declaration: LiYau.Main.C
+  - declaration: LiYau.Main.D
+  - declaration: LiYau.Main.CD_family
+  - declaration: LiYau.Main.E
+  - declaration: LiYau.Main.E_carnot
+automation:
+  methods:
+  - method: other
+  notes: Fabrice Baudoin supervised the Lean formalization produced by Fable 5.2 and
+    Astra 6.3.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

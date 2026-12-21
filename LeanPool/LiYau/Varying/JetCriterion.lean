@@ -37,13 +37,14 @@ variable {ψ : F × ℝ → E → F} {R : F × ℝ → ι → E → F}
 
 variable [Fintype ι] {A : ι → F → ℝ}
 include c in
-theorem finite_jets {β : Type*} [Fintype β] (w : β → Word ι)
+theorem finite_jets {β : Type*} [Finite β] (w : β → Word ι)
     (l : ∀ i, (w i).length ≤ n)
     (r : Submodule.span ℝ (range (fun i => coordinateWord V (w i) x)) = ⊤)
     (b : BracketRank U 0) (m : ∀ p, ψ p 0 = p.1)
     (f : ∀ i, ContDiff ℝ ∞ (A i))
     (h : ∀ i q, ∀ k < n, iteratedDeriv k (errorTerm U V ψ i q) 0 = 0) :
     InteriorAt V A x := by
+  let _ := Fintype.ofFinite β
   obtain ⟨R,d,j⟩ := remainder_of_jets c h
   exact approximate c d j w l r b m f
 

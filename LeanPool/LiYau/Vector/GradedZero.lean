@@ -27,8 +27,10 @@ variable {V : ι → Field 𝓘(ℝ, κ → ℝ) (κ → ℝ)} {σ : κ → ℕ}
 namespace Graded
 variable {m : ℕ} {f : (κ → ℝ) → (κ → ℝ)}
 
-theorem Order.vanish (h : Order σ f m) (j : ∀ i, 0 < σ i)
+omit [Fintype κ] in
+theorem Order.vanish [Finite κ] (h : Order σ f m) (j : ∀ i, 0 < σ i)
     (c : Continuous f) (i : κ) (l : σ i < m) (x : Z) : f x i = 0 := by
+  let _ := Fintype.ofFinite κ
   let G (a : ℝ) : Z := fun k => a^σ k * x k
   have g : Tendsto G (𝓝[>] 0) (𝓝 0) :=
     coordinate_tendsto (ψ:=Homeomorph.refl Z) j x

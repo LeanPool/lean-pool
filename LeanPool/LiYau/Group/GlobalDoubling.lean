@@ -23,14 +23,14 @@ variable {X : Type*} [MetricSpace X] [Group X] [IsTopologicalGroup X]
 open Kernel
 
 private theorem double_of_real (hc : 0 ≤ c)
-    (e : μ.real (ball (1:X) (2 * r)) ≤ c * μ.real (ball 1 r)) (x : X) :
+    (e : μ.real (ball (1 : X) (2 * r)) ≤ c * μ.real (ball 1 r)) (x : X) :
     μ (ball x (2*r)) ≤ ENNReal.ofReal c * μ (ball x r) := by
   rw [group_ball μ x,group_ball μ x]
   apply (ENNReal.toReal_le_toReal measure_ball_lt_top.ne
     (ENNReal.mul_ne_top ENNReal.ofReal_ne_top measure_ball_lt_top.ne)).mp
   rwa [ENNReal.toReal_mul,ENNReal.toReal_ofReal hc]
 
-theorem global_doubling (h : ∀ᶠ r : ℝ in atTop, μ (ball (1:X) (2 * r)) ≤ ENNReal.ofReal d * μ
+theorem global_doubling (h : ∀ᶠ r : ℝ in atTop, μ (ball (1 : X) (2 * r)) ≤ ENNReal.ofReal d * μ
   (ball 1 r)) (hR : 0 < R)
     (hc : 1 ≤ c) (Dbl : VolumeBound μ R c) :
     ∃ C ≥ 1, ∀ r > 0, VolumeBound μ r C := by

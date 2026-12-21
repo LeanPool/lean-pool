@@ -37,7 +37,8 @@ variable {β : Type*} (w : β → Word ι)
 
 variable [Fintype β] [Fintype ι] {A : ι → F → ℝ}
 include c e in
-theorem augmented (l : ∀ j, (w j).length ≤ n)
+omit [Fintype β] in
+theorem augmented [Finite β] (l : ∀ j, (w j).length ≤ n)
     (r : Submodule.span ℝ (range (fun j => coordinateWord V (w j) x)) = ⊤)
     (b : BracketRank U 0) (m : ∀ p, Φ p 0 = p.1)
     (g : ScaledMap (Y (x, 0)) U Prod.fst 1)
@@ -45,6 +46,7 @@ theorem augmented (l : ∀ j, (w j).length ≤ n)
     (d : ∀ p z v, fderiv ℝ (Φ p) z (0, v) = p.2 ^ n • v)
     (f : ∀ i, ContDiff ℝ ∞ (A i)) :
     InteriorAt V A x := by
+  let _ := Fintype.ofFinite β
   let B : ι ⊕ β → F → ℝ := Sum.elim A (fun _ => 0)
   have q (i) : ContDiff ℝ ∞ (B i) := by
     rcases i with i|i

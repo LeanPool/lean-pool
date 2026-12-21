@@ -53,8 +53,9 @@ theorem maps (y : Z) (a : ℝ) (p : 0 < a) :
     map_smul,k.push,one_smul]
   rfl
 
-omit d j [Fintype ι] in
-theorem nonempty [Nonempty κ] (r : BracketRank V 0) : Nonempty β := by
+omit d j [Fintype ι] [Fintype β] in
+theorem nonempty [Finite β] [Nonempty κ] (r : BracketRank V 0) : Nonempty β := by
+  let _ := Fintype.ofFinite β
   by_contra! h
   have e (u : Word ι) : coordinateWord V u = 0 := by
     rw [← b.recover u]
