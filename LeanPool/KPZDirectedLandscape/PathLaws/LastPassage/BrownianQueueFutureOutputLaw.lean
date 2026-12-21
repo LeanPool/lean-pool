@@ -34,7 +34,7 @@ theorem one_jump_queue_cut_finite (P : Measure (StationaryOCY.LastPassageModel 1
     [IsProbabilityMeasure P]
     (hB : ∀ i, IsTwoSidedBrownianReal (fun M => M.val i) P)
     (hind : iIndepFun (fun i => fun M : StationaryOCY.LastPassageModel 1 => M.val i) P)
-    (c : ℝ) {ι : Type*} [Fintype ι] (s : ι → ℝ≥0) :
+    (c : ℝ) {ι : Type*} (s : ι → ℝ≥0) :
     IndepFun (fun M => fun i => StationaryOCY.L M (c + (s i : ℝ)) 0 -
       StationaryOCY.L M c 0)
       (fun M => (-M.val 0 c - M.val 1 c + c) -
@@ -58,7 +58,7 @@ theorem one_jump_queue_increment_cut_finite
     (P : Measure (StationaryOCY.LastPassageModel 1)) [IsProbabilityMeasure P]
     (hB : ∀ i, IsTwoSidedBrownianReal (fun M => M.val i) P)
     (hind : iIndepFun (fun i => fun M : StationaryOCY.LastPassageModel 1 => M.val i) P)
-    (c : ℝ) {ι : Type*} [Fintype ι] (s : ι → ℝ≥0) :
+    (c : ℝ) {ι : Type*} (s : ι → ℝ≥0) :
     IndepFun (fun M => fun i =>
       (M.val 1 (c + (s i : ℝ)) +
         ((-M.val 0 (c + (s i : ℝ)) - M.val 1 (c + (s i : ℝ)) + (c + (s i : ℝ))) -
@@ -197,11 +197,12 @@ private theorem input_zero_ae (P : Measure Model)
   rw [h0, h1]
   norm_num
 
-private theorem brownian_finite_identDistrib {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι]
+private theorem brownian_finite_identDistrib {Ω ι : Type*} [MeasurableSpace Ω] [Finite ι]
     {P : Measure Ω} {A B : ℝ≥0 → Ω → ℝ} (hA : IsBrownianReal A P)
     (hB : IsBrownianReal B P) (s : ι → ℝ≥0) :
     IdentDistrib (fun ω i => A (s i) ω) (fun ω i => B (s i) ω) P P := by
   classical
+  let := Fintype.ofFinite ι
   -- Restrict both Brownian laws to the same finite time set, then read back the coordinates.
   let K := Finset.univ.image s
   let e (f : K → ℝ) (i : ι) := f ⟨s i, Finset.mem_image.mpr ⟨i, Finset.mem_univ _, rfl⟩⟩
@@ -211,13 +212,14 @@ private theorem brownian_finite_identDistrib {Ω ι : Type*} [MeasurableSpace Ω
 private theorem one_jump_output_centered_finite (P : Measure Model) [IsProbabilityMeasure P]
     (hB : ∀ i, IsTwoSidedBrownianReal (fun M => rows M i) P)
     (hind : iIndepFun (fun i M => rows M i) P)
-    (c : ℝ) {ι : Type*} [Fintype ι] (s : ι → ℝ≥0) :
+    (c : ℝ) {ι : Type*} [Finite ι] (s : ι → ℝ≥0) :
     IdentDistrib
       (fun M => ((fun i => (output M (c + (s i : ℝ)) - output M c) - (s i : ℝ)),
         fun _ : Unit => workload M c))
       (fun p : Model × ℝ => ((fun i => differencePath p.1 (c + (s i : ℝ)) -
         differencePath p.1 c), fun _ : Unit => p.2))
       P (P.prod (expMeasure 1)) := by
+  let := Fintype.ofFinite ι
   let Δ (w : C(ℝ, ℝ)) (i : ι) := w (c + (s i : ℝ)) - w c
   let S (M : Model) := Δ (sumPath M)
   let D (M : Model) := -Δ (differencePath M)
@@ -368,7 +370,7 @@ private theorem one_jump_output_centered_finite (P : Measure Model) [IsProbabili
 private theorem one_jump_output_finite_path (P : Measure Model) [IsProbabilityMeasure P]
     (hB : ∀ i, IsTwoSidedBrownianReal (fun M => rows M i) P)
     (hind : iIndepFun (fun i M => rows M i) P)
-    (c : ℝ) {ι : Type*} [Fintype ι] (s : ι → ℝ≥0) :
+    (c : ℝ) {ι : Type*} [Finite ι] (s : ι → ℝ≥0) :
     IdentDistrib (fun M => ((fun i => forwardIncrementHalfPath c (output M) (s i)), workload M c))
       (fun p : Model × ℝ => ((fun i => forwardIncrementHalfPath c (input p.1) (s i)), p.2))
       P (P.prod (expMeasure 1)) := by
@@ -396,7 +398,7 @@ by one_jump_queue_cut and identDistrib_pair_of_gaussian_add
 theorem one_jump_future_output_finite_law (P : Measure Model) [IsProbabilityMeasure P]
     (hB : ∀ i, IsTwoSidedBrownianReal (fun M => rows M i) P)
     (hind : iIndepFun (fun i M => rows M i) P)
-    (c : ℝ) {ι : Type*} [Fintype ι] (s : ι → ℝ≥0) :
+    (c : ℝ) {ι : Type*} [Finite ι] (s : ι → ℝ≥0) :
     let v (M : Model) (t : ℝ) := input M t - 2 * (workload M t - workload M 0)
     IdentDistrib (fun M => ((fun i => v M (c + (s i : ℝ)) - v M c), workload M c))
       (fun p : Model × ℝ => ((fun i => input p.1 (c + (s i : ℝ)) - input p.1 c), p.2))

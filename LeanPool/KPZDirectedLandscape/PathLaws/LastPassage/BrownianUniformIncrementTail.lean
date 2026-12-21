@@ -162,16 +162,14 @@ theorem brownian_bulk_increment_uniform_strict_tail (A : ℝ) (hA : 0 < A) :
         ((n.val : ℝ≥0) + h) zero_le g - shortExitBulkValue n 0 (n.val : ℝ≥0) zero_le g - (h : ℝ)|}
         ≤ (rectangleBrownianInputLaw n P).real {g | m * Real.sqrt (h : ℝ) ≤
           |shortExitBulkValue n 0 ((n.val : ℝ≥0) + h) zero_le g -
-            shortExitBulkValue n 0 (n.val : ℝ≥0) zero_le g - (h : ℝ)|} :=
-        by
-          apply measureReal_mono
+            shortExitBulkValue n 0 (n.val : ℝ≥0) zero_le g - (h : ℝ)|} := by
+          refine measureReal_mono ?_ (measure_ne_top _ _)
           intro g hg
           change m * Real.sqrt (h : ℝ) < |shortExitBulkValue n 0 ((n.val : ℝ≥0) + h) zero_le g -
             shortExitBulkValue n 0 (n.val : ℝ≥0) zero_le g - (h : ℝ)| at hg
           change m * Real.sqrt (h : ℝ) ≤ |shortExitBulkValue n 0 ((n.val : ℝ≥0) + h) zero_le g -
             shortExitBulkValue n 0 (n.val : ℝ≥0) zero_le g - (h : ℝ)|
           exact le_of_lt hg
-          exact measure_ne_top _ _
       _ ≤ _ := ht n P hB hind h hp hscale m hm
 
 end PathLaws.DL

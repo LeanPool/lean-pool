@@ -526,10 +526,9 @@ theorem brownian_concrete_long_exit_probability (n : ℕ+)
       hmap, hpm.2.2, hTs]
   have hdom (eg) : Real.exp («λ» * Y eg) ≤ Real.exp («λ» * Z eg) :=
     Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left (hYZ eg) hlam.le)
-  have hYi : Integrable (fun eg => Real.exp («λ» * Y eg)) μ₁ :=
-    hZi.mono' (hYmeas.const_mul «λ»).exp.aestronglyMeasurable
-      (Filter.Eventually.of_forall fun eg => by rw [Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)];
-        exact hdom eg)
+  have hYi : Integrable (fun eg => Real.exp («λ» * Y eg)) μ₁ := by
+    refine hZi.mono' (hYmeas.const_mul «λ»).exp.aestronglyMeasurable (.of_forall fun eg => ?_)
+    simpa only [Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)] using hdom eg
   have hYm := (integral_mono hYi hZi hdom).trans_eq hZm
   -- The full rectangle supplies the negative moment on the unchanged input.
   have hfm := coupled_moment n T a b ha hb P hB hind

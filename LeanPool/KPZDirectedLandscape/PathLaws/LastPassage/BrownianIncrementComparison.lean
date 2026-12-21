@@ -161,7 +161,7 @@ theorem brownian_concrete_increment_comparison_probability (n : ℕ+)
     let rMinus := αT - δ
     let hrPlus : 0 < rPlus := add_pos_of_nonneg_of_pos (Real.sqrt_nonneg _) hδ
     let hrMinus : 0 < rMinus := by
-      show 0 < Real.sqrt ((n.val : ℝ) / (T : ℝ)) - δ
+      change 0 < Real.sqrt ((n.val : ℝ) / (T : ℝ)) - δ
       linarith only [hδ, hδT]
     let ΔL := fun eg : (Fin n.val → ℝ) × (Fin (n.val + 1) → C(ℝ≥0, ℝ)) =>
       shortExitBulkValue n 0 T zero_le eg.2 - shortExitBulkValue n 0 s zero_le eg.2

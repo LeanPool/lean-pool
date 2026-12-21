@@ -31,7 +31,7 @@ theorem brownian_bulk_one_point_characteristic (n : ℕ+)
     (rectangleBrownianInputLaw n P).real
       {g | m * (n.val : ℝ) ^ ((1 : ℝ) / 3) ≤
         |shortExitBulkValue n 0 (n.val : ℝ≥0) zero_le g - 2 * (n.val : ℝ)|} ≤
-      9 * Real.exp (-(m ^ ((3 : ℝ) / 2) / (512 * (128 * 32^3)))) := by
+      9 * Real.exp (-(m ^ ((3 : ℝ) / 2) / (512 * (128 * 32 ^ 3)))) := by
   classical
   let N : ℝ := n.val
   let T : ℝ≥0 := n.val
@@ -61,11 +61,13 @@ theorem brownian_bulk_one_point_characteristic (n : ℕ+)
       Real.exp (-((4 / 3 : ℝ) * m ^ ((3 : ℝ) / 2))) := by
     apply hu.trans
     apply Real.exp_le_exp.mpr
-    rw [show (4 / 3 : ℝ) * N ^ ((1 : ℝ) / 4) * (T : ℝ) ^ (-(3 : ℝ) / 4) *
-      (m * N ^ ((1 : ℝ) / 3)) ^ ((3 : ℝ) / 2) =
-      (4 / 3 : ℝ) * ((N ^ ((1 : ℝ) / 4) * N ^ (-(3 : ℝ) / 4)) *
-      (m * N ^ ((1 : ℝ) / 3)) ^ ((3 : ℝ) / 2)) by change (4 / 3 : ℝ) * N ^ ((1 : ℝ) / 4) * N ^ (-(3
-        : ℝ) / 4) * _ = _; ring, hp]
+    have hrate : (4 / 3 : ℝ) * N ^ ((1 : ℝ) / 4) * (T : ℝ) ^ (-(3 : ℝ) / 4) *
+        (m * N ^ ((1 : ℝ) / 3)) ^ ((3 : ℝ) / 2) =
+        (4 / 3 : ℝ) * ((N ^ ((1 : ℝ) / 4) * N ^ (-(3 : ℝ) / 4)) *
+          (m * N ^ ((1 : ℝ) / 3)) ^ ((3 : ℝ) / 2)) := by
+      change (4 / 3 : ℝ) * N ^ ((1 : ℝ) / 4) * N ^ (-(3 : ℝ) / 4) * _ = _
+      ring
+    rw [hrate, hp]
   have hl := brownian_bulk_lower_tail n P hB hind m hm
   change ν.real {g | L g ≤ 2 * N - m * N ^ ((1 : ℝ) / 3)} ≤ _ at hl
   have hsplit : {g | m * N ^ ((1 : ℝ) / 3) ≤ |L g - 2 * N|} ⊆
@@ -77,7 +79,7 @@ theorem brownian_bulk_one_point_characteristic (n : ℕ+)
     · left; linarith only [h]
     · right; linarith only [h]
   have hexp : Real.exp (-((4 / 3 : ℝ) * m ^ ((3 : ℝ) / 2))) ≤
-      Real.exp (-(m ^ ((3 : ℝ) / 2) / (512 * (128 * 32^3)))) := by
+      Real.exp (-(m ^ ((3 : ℝ) / 2) / (512 * (128 * 32 ^ 3)))) := by
     apply Real.exp_le_exp.mpr
     have h := Real.rpow_nonneg hm ((3 : ℝ) / 2)
     linarith only [h]
@@ -100,7 +102,7 @@ theorem brownian_bulk_general_one_point_tail :
             2 * Real.sqrt ((n.val : ℝ) * (t : ℝ))|} ≤
         K * Real.exp (-c * m ^ ((3 : ℝ) / 2)) := by
   classical
-  refine ⟨9, 1 / (512 * (128 * 32^3)), by norm_num, by norm_num, ?_⟩
+  refine ⟨9, 1 / (512 * (128 * 32 ^ 3)), by norm_num, by norm_num, ?_⟩
   intro n t ht P _ hB hind m hm
   let N : ℝ := n.val
   let T : ℝ≥0 := n.val

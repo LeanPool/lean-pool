@@ -138,8 +138,8 @@ private theorem future_inf_rescale (f : C(ℝ, ℝ)) {a c : ℝ} (ha : 0 < a) (h
       exact ⟨f (a * s), ⟨a * s, mem_Ici.mpr (mul_le_mul_of_nonneg_left (mem_Ici.mp hs) ha.le), rfl⟩,
         rfl⟩
     · rintro ⟨_, ⟨s, hs, rfl⟩, rfl⟩
-      refine ⟨s / a, mem_Ici.mpr ((le_div_iff₀ ha).2 (by simpa only [mul_comm t a] using mem_Ici.mp
-        hs)), ?_⟩
+      have hts : t * a ≤ s := by simpa only [mul_comm t a] using mem_Ici.mp hs
+      refine ⟨s / a, mem_Ici.mpr ((le_div_iff₀ ha).2 hts), ?_⟩
       change c * f (a * (s / a)) = c * f s
       have hsimp : a * (s / a) = s := by field_simp
       rw [hsimp]

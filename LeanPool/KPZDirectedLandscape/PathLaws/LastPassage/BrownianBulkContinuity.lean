@@ -57,10 +57,10 @@ theorem shortExitBulkValue_le_row_oscillation (n : ℕ+) (s h : ℝ≥0)
       change 0 ≤ y ∧ y ≤ (h : ℝ) at hy
       have hx' : Real.toNNReal x ≤ h := by exact Real.toNNReal_le_iff_le_coe.mpr hx.2
       have hy' : Real.toNNReal y ≤ h := by exact Real.toNNReal_le_iff_le_coe.mpr hy.2
-      have hb := ha ⟨j.val + 1, by have := n.pos; omega⟩
-        (s + Real.toNNReal x) (s + Real.toNNReal y)
-        (le_self_add) (by simpa only [add_comm] using add_le_add_left hx' s) (le_self_add) (by simpa
-          only [add_comm] using add_le_add_left hy' s)
+      have hsx : s + x.toNNReal ≤ s + h := add_le_add_right hx' s
+      have hsy : s + y.toNNReal ≤ s + h := add_le_add_right hy' s
+      have hb := ha ⟨j.val + 1, by have := n.pos; omega⟩ (s + x.toNNReal) (s + y.toNNReal)
+        (le_add_of_nonneg_right zero_le) hsx (le_add_of_nonneg_right zero_le) hsy
       have hfx := shortExitBulkProfiles_apply n (fun i => brownianIncrementPath s (g i)) j
         (Real.toNNReal x)
       have hfy := shortExitBulkProfiles_apply n (fun i => brownianIncrementPath s (g i)) j
