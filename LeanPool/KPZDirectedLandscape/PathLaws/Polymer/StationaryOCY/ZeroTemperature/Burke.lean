@@ -207,7 +207,7 @@ theorem blpp_burke_of_deps
     · intro a M s hs
       refine horizontal_error_le x k _ _ A N hA (Nat.cast_nonneg N) _ ?_ s hs
       intro u hu
-      rw [edist_eq_enorm_sub]
+      rw [eDist_eq_eNorm_sub]
       exact point_error_le M (b a) k hu
   -- Intersect the countably many windows and the finitely many levels.
   have hc : ∀ᵐ M ∂ν, ∀ k,

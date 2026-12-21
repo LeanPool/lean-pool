@@ -343,8 +343,10 @@ theorem reference_subunit_pos (β : PositiveReal) (m : ℕ) :
     ext γ
     simp only [mem_ofPred_eq, mem_univ, iff_true, ne_eq, ENNReal.ofReal_eq_zero]
     exact not_le.mpr (mul_pos (pow_pos β.property _) (Real.exp_pos _))
-  rw [hsupport, univ_inter, Measure.restrict_apply (by unfold jump; split <;> exact measurableSet_lt
-    (by fun_prop) measurable_const)] at heq
+  have htime : Measurable (fun γ : JumpTimes m => jump γ (Fin.last m)) := by
+    unfold jump
+    split <;> fun_prop
+  rw [hsupport, univ_inter, Measure.restrict_apply (measurableSet_lt htime measurable_const)] at heq
   apply (ne_of_gt ?_) heq
   have ho : IsOpen ({γ : JumpTimes m | jump γ (Fin.last m) < 1} ∩ simplex m) :=
     (isOpen_lt (by unfold jump; split <;> fun_prop) continuous_const).inter (isOpen_simplex m)

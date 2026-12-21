@@ -224,7 +224,7 @@ theorem horizontal_error_le {n : ℕ+} (x : DownRightPath n)
   have hpoint (i : Fin n.val) : -A ≤ x.val i ∧ x.val i ≤ A := abs_le.mp (hA i)
   have hs0 := s.val.property
   have hsub (a b c d : ℝ) : edist (a - b) (c - d) ≤ edist a c + edist b d := by
-    simp only [edist_eq_enorm_sub]
+    simp only [eDist_eq_eNorm_sub]
     rw [show a - b - (c - d) = (a - c) - (b - d) by ring]
     exact enorm_sub_le
   unfold horizontalAlong

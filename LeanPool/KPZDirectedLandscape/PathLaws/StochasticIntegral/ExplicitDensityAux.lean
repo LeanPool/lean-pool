@@ -185,8 +185,8 @@ theorem boundedVariation_time_cumulative_of_integrable {E : Type*} [NormedAddCom
     calc
       _ ≤ ∑ i ∈ Finset.range n, ν (Ioc (u i) (u (i + 1))) := by
         apply Finset.sum_le_sum
-        intro i _; rw [edist_eq_enorm_sub, hinc _ _ (hu (Nat.le_succ i))]
-        rw [withDensity_apply _ measurableSet_Ioc]; exact enorm_integral_le_lintegral_enorm _
+        intro i _; rw [eDist_eq_eNorm_sub, hinc _ _ (hu (Nat.le_succ i))]
+        rw [withDensity_apply _ measurableSet_Ioc]; exact eNorm_integral_le_lintegral_eNorm _
       _ ≤ ν univ := by
         apply sum_measure_le_measure_univ (fun _ _ => measurableSet_Ioc.nullMeasurableSet)
         intro i _ j _ hij

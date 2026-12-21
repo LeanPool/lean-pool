@@ -175,7 +175,8 @@ theorem IsContinuousBrownianIntegral.tendsto_sum_freezing_error_sq {Ω ι : Type
       atTop (𝓝 0) := by
   classical
   have : IsProbabilityMeasure P := hB.probability
-  have : IsFiniteMeasure (timeProbabilityMeasure T P) := by unfold timeProbabilityMeasure;
+  have : IsFiniteMeasure (timeProbabilityMeasure T P) := by
+    unfold timeProbabilityMeasure
     infer_instance
   let R := fun n (k : Fin (p n).count) ω =>
     I ((p n).point k.succ) ω - I ((p n).point k.castSucc) ω -

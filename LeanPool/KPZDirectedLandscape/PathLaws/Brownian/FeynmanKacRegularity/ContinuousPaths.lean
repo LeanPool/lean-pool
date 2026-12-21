@@ -99,7 +99,7 @@ theorem identDistrib_continuous_path {Ω I E : Type*} [MeasurableSpace Ω]
     Measure.map_apply_of_aemeasurable h.aemeasurable_snd hB] at he
   exact he
 
-private theorem measurable_vector_eval {ι : Type*} [Fintype ι] (t : ℝ≥0) :
+private theorem measurable_vector_eval {ι : Type*} (t : ℝ≥0) :
     Measurable (brownianVectorEval (ι := ι) t) :=
   (WithLp.measurable_toLp 2 (ι → ℝ)).comp (Measurable.of_eval fun i =>
     (ContinuousMap.measurable_eval t).comp (measurable_pi_apply i))
@@ -181,8 +181,7 @@ theorem integral_prefix_add_interval {T : ℝ≥0} (f : Iic T → ℝ)
   have hne : ∀ᵐ u ∂μ, u ≠ s := ae_iff.mpr (by simp [μ])
   have ha : Icc s t =ᵐ[μ] Ioc s t := by
     filter_upwards [hne] with u hu
-    exact propext ⟨fun h => ⟨lt_of_le_of_ne h.1 (Ne.symm hu), h.2⟩,
-      fun h => ⟨h.1.le, h.2⟩⟩
+    exact ⟨fun h => ⟨lt_of_le_of_ne h.1 (Ne.symm hu), h.2⟩, fun h => ⟨h.1.le, h.2⟩⟩
   have hunion : Iic s ∪ Ioc s t = Iic t := by
     ext u
     constructor

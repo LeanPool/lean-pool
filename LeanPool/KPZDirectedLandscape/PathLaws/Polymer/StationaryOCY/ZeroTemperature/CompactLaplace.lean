@@ -86,7 +86,6 @@ theorem compact_laplace (n : ℕ+) (α : ℝ)
     (ball_inter_volume_pos n.val R₀ hR₀ 1 zero_lt_one ⟨0, hz⟩).trans_le
       (measure_mono inter_subset_right)
   have hVpos : 0 < volume.real D := ENNReal.toReal_pos hDpos.ne' hDfin
-
   -- Joint continuity gives both compact integrability and uniform continuity.
   have hh : Continuous (fun p : ℝ × JumpTimes n.val => h p.1 p.2) := by
     have hj : Continuous (fun p : ℝ × JumpTimes n.val => jump p.2 (Fin.last n.val)) := by
@@ -105,14 +104,12 @@ theorem compact_laplace (n : ℕ+) (α : ℝ)
     have : NeZero (volume.restrict D) := ⟨mt Measure.restrict_eq_zero.mp hDpos.ne'⟩
     exact integral_exp_pos (hInt β u)
   refine ⟨fun β u => ⟨hInt β u, hIpos β u⟩, ?_⟩
-
   -- The continuous energy attains its supremum on the compact simplex.
   have hmax (u : ℝ) : ∃ γ : K, h u γ.val = L₀ u ∧ ∀ η ∈ K, h u η ≤ L₀ u := by
     obtain ⟨γ, hγ, hγmax⟩ := hK.exists_isMaxOn hKne (hhu u).continuousOn
     have he : L₀ u = h u γ := IsGreatest.csSup_eq
       ⟨⟨⟨γ, hγ⟩, rfl⟩, by rintro z ⟨η, rfl⟩; exact hγmax η.property⟩
     exact ⟨⟨γ, hγ⟩, he.symm, fun η hη => he ▸ hγmax hη⟩
-
   -- The upper half of `low_B13` uses the volume of the whole integration set.
   have hUpper (β : PositiveReal) (u : ℝ) :
       I β u ≤ volume.real D * Real.exp (β.val * L₀ u) := by
@@ -121,7 +118,6 @@ theorem compact_laplace (n : ℕ+) (α : ℝ)
       (integrableOn_const hDfin) hDm (fun γ hγ =>
         Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left (hbound γ hγ.1) β.property.le))
     simpa only [setIntegral_const, smul_eq_mul] using hi
-
   have hUniform (ε : ℝ) (hε : 0 < ε) :
       ∀ᶠ β in R.zeroTemperatureLimit,
         ∀ u ∈ J, |β.val⁻¹ * Real.log (I β u) - L₀ u| ≤ ε := by
@@ -130,7 +126,6 @@ theorem compact_laplace (n : ℕ+) (α : ℝ)
       ((hJ.prod hK).uniformContinuousOn_of_continuous hh.continuousOn)
         (ε / 2) (half_pos hε)
     obtain ⟨c, hc, hvol⟩ := uniform_ball_volume n.val R₀ hR₀ r hr
-
     -- Integrating in the ball about a maximizer gives the lower half of `low_B13`.
     have hLower (β : PositiveReal) (u : ℝ) (hu : u ∈ J) :
         c * Real.exp (β.val * (L₀ u - ε / 2)) ≤ I β u := by
@@ -160,7 +155,6 @@ theorem compact_laplace (n : ℕ+) (α : ℝ)
         _ ≤ I β u := setIntegral_mono_set (hInt β u)
           (Eventually.of_forall fun _ => (Real.exp_pos _).le)
             (Eventually.of_forall fun _ => fun hη => hη.2)
-
     -- The two logarithmic volume corrections vanish as inverse temperature grows.
     have hβtop : Tendsto (fun β : PositiveReal => β.val) R.zeroTemperatureLimit atTop :=
       tendsto_comap
@@ -180,7 +174,6 @@ theorem compact_laplace (n : ℕ+) (α : ℝ)
     simp only [add_div, mul_div_cancel_left₀ _ β.property.ne'] at hlo' hhi'
     rw [inv_mul_eq_div]
     exact abs_le.mpr ⟨by linarith only [hlo', hcsmall], by linarith only [hhi', hVsmall, hε]⟩
-
   -- Translate the uniform real estimate into the approved extended-real error.
   apply ENNReal.tendsto_nhds_zero.mpr
   intro δ hδ
