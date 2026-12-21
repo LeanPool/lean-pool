@@ -6,7 +6,6 @@ Authors: Michael Stoll
 module
 
 -- Import paths adapted for Lean Pool; local option overrides removed.
--- Lean Pool also streamlined proof elaboration in this file.
 
 public import LeanPool.HyperellipticCurves.Log.Cantor.ReduceCommutes
 public import LeanPool.HyperellipticCurves.Log.Fold.FtauFoldBasic
@@ -104,7 +103,11 @@ coordinates. -/
 theorem chartU_map_evalRingHom {z : Fin n → O} (hz : ∀ j, z j ∈ maximalIdeal O) :
     (chartU u n).map (MvPSeries.evalRingHom (MvPSeries.hasEval_of_mem hz))
       = u + ∑ j : Fin n, Polynomial.C (z j) * Polynomial.X ^ (j : ℕ) := by
-  exact chartU_map_evalRingHom_eq z hz
+  rw [chartU, Polynomial.map_add, Polynomial.map_map, MvPSeries.evalRingHom_comp_C,
+    Polynomial.map_id, Polynomial.map_sum]
+  refine congrArg _ (Finset.sum_congr rfl fun j _ ↦ ?_)
+  rw [Polynomial.map_mul, Polynomial.map_pow, Polynomial.map_C, Polynomial.map_X,
+    MvPSeries.evalRingHom_apply, MvPSeries.eval_X]
 
 /-- The evaluated chart datum satisfies the Mumford divisibility over `O`. -/
 theorem chartU_map_evalRingHom_dvd {z : Fin n → O} (hz : ∀ j, z j ∈ maximalIdeal O) :
@@ -271,7 +274,6 @@ variable {O : Type u'} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
   [Fact (Odd (f.map (algebraMap O (FractionRing O))).natDegree)]
   [Fact (Squarefree (f.map (algebraMap O (FractionRing O))))]
 
-omit [IsAdicComplete (IsLocalRing.maximalIdeal O) O] in
 /-- **The chart parametrization is injective**: equal chart classes have equal
 coordinates, by uniqueness of reduced Mumford representatives. -/
 theorem chartClass_injective
@@ -279,8 +281,37 @@ theorem chartClass_injective
     {z z' : Fin n → O} (hz : ∀ j, z j ∈ maximalIdeal O)
     (hz' : ∀ j, z' j ∈ maximalIdeal O)
     (h : chartClass hu hne hv hw hbez hz = chartClass hu hne hv hw hbez hz') :
-    z = z' :=
-  chartClass_injective_of_natDegree hu hne hv hw hbez hfdeg hz hz' h
+    z = z' := by
+  set K := FractionRing O
+  set ε := MvPSeries.evalRingHom (MvPSeries.hasEval_of_mem hz)
+  set ε' := MvPSeries.evalRingHom (MvPSeries.hasEval_of_mem hz')
+  -- the two evaluated data are reduced Mumford data over `K`
+  have hm₁ := (chartU_map_evalRingHom_monic hu hne hz).map (algebraMap O K)
+  have hm₂ := (chartU_map_evalRingHom_monic hu hne hz').map (algebraMap O K)
+  have hnat₁ : (((chartU u n).map ε).map (algebraMap O K)).natDegree = n := by
+    rw [(chartU_map_evalRingHom_monic hu hne hz).natDegree_map,
+      chartU_map_evalRingHom_natDegree hu hne hz]
+  have hnat₂ : (((chartU u n).map ε').map (algebraMap O K)).natDegree = n := by
+    rw [(chartU_map_evalRingHom_monic hu hne hz').natDegree_map,
+      chartU_map_evalRingHom_natDegree hu hne hz']
+  -- uniqueness of reduced representatives identifies the `u`-parts
+  rw [chartClass_eq hu hne hv hw hbez hz rfl rfl hm₁.ne_zero,
+    chartClass_eq hu hne hv hw hbez hz' rfl rfl hm₂.ne_zero] at h
+  obtain ⟨hUeq, -⟩ := mumfordIdeal_reduced_unique _ hm₁ hm₂
+    ((chartU_map_evalRingHom_monic hu hne hz).degree_map_lt_degree_map _
+      (chartV_map_evalRingHom_degree_lt hu hne hv hw hbez hz))
+    ((chartU_map_evalRingHom_monic hu hne hz').degree_map_lt_degree_map _
+      (chartV_map_evalRingHom_degree_lt hu hne hv hw hbez hz'))
+    (by lia) (by lia)
+    (map_dvd_sq_sub _ (chartU_map_evalRingHom_dvd hu hne hv hw hbez hz))
+    (map_dvd_sq_sub _ (chartU_map_evalRingHom_dvd hu hne hv hw hbez hz')) h
+  -- extract the coordinates
+  have hUeqO : (chartU u n).map ε = (chartU u n).map ε' :=
+    Polynomial.map_injective _ (FaithfulSMul.algebraMap_injective O K) hUeq
+  rw [chartU_map_evalRingHom hz, chartU_map_evalRingHom hz'] at hUeqO
+  funext j
+  rw [← Polynomial.coeff_sum_C_mul_X_pow z j, ← Polynomial.coeff_sum_C_mul_X_pow z' j,
+    add_left_cancel hUeqO]
 
 variable [CharZero (FractionRing O)] [IsAlgClosed (ResidueField O)]
   [NeZero (2 : ResidueField O)]
