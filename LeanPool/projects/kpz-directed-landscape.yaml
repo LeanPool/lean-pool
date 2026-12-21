@@ -31,7 +31,8 @@ source:
     Characterization of the directed landscape from the KPZ fixed point
     (arXiv:2412.13032v3), Theorem 1.3. Matetski–Quastel–Remenik, The KPZ fixed point
     (arXiv:1701.00018), Theorem 3.8 specialized to packed finite wedges and the
-    formula for the finite-dimensional distributions.
+    finite-dimensional distribution formula in equation (4.7). The narrow-wedge
+    one-point law uses their equation (4.14) and scaling from Theorem 4.5(i).
 license: Apache-2.0
 status: verified
 provenance: AI
@@ -81,7 +82,7 @@ main_results:
     informal: >-
       The one-point KPZ distribution function at the spatial origin for one
       narrow wedge equals the rescaled GUE Tracy–Widom distribution function.
-    source_ref: Matetski–Quastel–Remenik, narrow-wedge specialization
+    source_ref: Matetski–Quastel–Remenik, equation (4.14) and Theorem 4.5(i)
 tags:
   - directed-landscape
   - kpz-fixed-point
