@@ -998,19 +998,10 @@ theorem unionTM_transition_reject (tm₁ : TM n₁) (tm₂ : TM n₂) (x : List 
     have hexp := (step_inl_qhalt_cfg tm₁ tm₂ hstate).symm.trans hstep1
     rw [Option.some.injEq] at hexp
     rw [← hexp, Tape.move_cells]; exact hinput_cells
-  -- Input cells ≥ 1 ≠ Γ.start
   have hin_nostart_ri : ∀ i, i ≥ 1 → c_ri.input.cells i ≠ Γ.start := by
-    intro i hi; rw [hin_cells_chain]
-    simp only [Tape.init, show i ≠ 0 from by omega, ↓reduceIte]
-    intro heq
-    have : (x.map Γ.ofBool)[i - 1]?.getD Γ.blank = Γ.start := heq
-    cases hget : (x.map Γ.ofBool)[i - 1]? with
-    | none => simp [hget, Option.getD] at this
-    | some v =>
-      simp only [Option.getD, hget] at this; subst this
-      have hmem := List.mem_of_getElem? hget
-      simp only [List.mem_map, Bool.exists_bool] at hmem
-      rcases hmem with ⟨_, hb⟩ | ⟨_, hb⟩ <;> simp [Γ.ofBool] at hb
+    intro i hi
+    rw [hin_cells_chain]
+    exact Tape.init_ofBool_cells_ne_start x i hi
   -- Input cell 0 = Γ.start
   have hin_cell0_ri : c_ri.input.cells 0 = Γ.start := by
     rw [hin_cells_chain]; simp [Tape.init]

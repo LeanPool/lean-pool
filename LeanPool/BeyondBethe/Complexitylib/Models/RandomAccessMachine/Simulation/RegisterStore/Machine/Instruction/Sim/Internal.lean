@@ -1509,42 +1509,13 @@ theorem bufferedCleanupTM_hoareTime_frame_internal
       hworkParked houtParked
     rw [hi, hw, ho]
     exact ⟨hinp, hwork, hout⟩
-  have htail₀ := TM.seqTM_hoareTime
-    (TM.rewindWorkTM tapes.liftedSource)
-    (TM.binaryCopyIntoTM tapes.lifted.data.update.resultCount
-      tapes.lifted.data.update.remaining tapes.lifted.data.update.found)
-    hrewindSource (hseam sourceReadyWork hsourceReadyParked) hcountFinal
-  have htail₁ := TM.seqTM_hoareTime
-    (TM.resetBinaryWorkTM tapes.buffer)
-    (TM.seqTM (TM.rewindWorkTM tapes.liftedSource)
-      (TM.binaryCopyIntoTM tapes.lifted.data.update.resultCount
-        tapes.lifted.data.update.remaining tapes.lifted.data.update.found))
-    hresetBufferPhase (hseam bufferResetWork hbufferResetParked) htail₀
-  have htail₂ := TM.seqTM_hoareTime
-    (TM.copyWorkToWorkTM tapes.buffer tapes.liftedSource)
-    (TM.seqTM (TM.resetBinaryWorkTM tapes.buffer)
-      (TM.seqTM (TM.rewindWorkTM tapes.liftedSource)
-        (TM.binaryCopyIntoTM tapes.lifted.data.update.resultCount
-          tapes.lifted.data.update.remaining tapes.lifted.data.update.found)))
-    hcopy (hseam copiedWork hcopiedParked) htail₁
-  have htail₃ := TM.seqTM_hoareTime
-    (TM.rewindWorkTM tapes.buffer)
-    (TM.seqTM (TM.copyWorkToWorkTM tapes.buffer tapes.liftedSource)
-      (TM.seqTM (TM.resetBinaryWorkTM tapes.buffer)
-        (TM.seqTM (TM.rewindWorkTM tapes.liftedSource)
-          (TM.binaryCopyIntoTM tapes.lifted.data.update.resultCount
-            tapes.lifted.data.update.remaining tapes.lifted.data.update.found))))
-    hrewind (hseam rewoundWork hrewoundParked) htail₂
-  have hall := TM.seqTM_hoareTime
-    (TM.resetBinaryWorkManyTM targets)
-    (TM.seqTM (TM.rewindWorkTM tapes.buffer)
-      (TM.seqTM (TM.copyWorkToWorkTM tapes.buffer tapes.liftedSource)
-        (TM.seqTM (TM.resetBinaryWorkTM tapes.buffer)
-          (TM.seqTM (TM.rewindWorkTM tapes.liftedSource)
-            (TM.binaryCopyIntoTM tapes.lifted.data.update.resultCount
-              tapes.lifted.data.update.remaining
-              tapes.lifted.data.update.found)))))
-    hreset (hseam resetWork hresetParked) htail₃
+  have htail₀ := TM.seqTM_hoareTime _ _ hrewindSource
+    (hseam sourceReadyWork hsourceReadyParked) hcountFinal
+  have htail₁ := TM.seqTM_hoareTime _ _ hresetBufferPhase
+    (hseam bufferResetWork hbufferResetParked) htail₀
+  have htail₂ := TM.seqTM_hoareTime _ _ hcopy (hseam copiedWork hcopiedParked) htail₁
+  have htail₃ := TM.seqTM_hoareTime _ _ hrewind (hseam rewoundWork hrewoundParked) htail₂
+  have hall := TM.seqTM_hoareTime _ _ hreset (hseam resetWork hresetParked) htail₃
   simpa only [instructionCleanupTM, bufferedCleanupTime,
     nextBits, targets, resetBits, resetHeads] using hall
 

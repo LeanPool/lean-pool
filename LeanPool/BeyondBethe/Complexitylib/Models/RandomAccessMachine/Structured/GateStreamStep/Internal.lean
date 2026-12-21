@@ -868,17 +868,11 @@ private theorem decoders_internal {gateStart base : ℕ} {gate : CircuitCode.Raw
       second index = headerStore store index := by
     rw [hsecondFrame index h7]
     change saveRestartStore first index = headerStore store index
-    rw [saveRestart_apply_of_ne]
+    rw [saveRestart_apply_of_ne _ _ hsaved]
     · exact hfirstFrame index h7
-    · exact hsaved
-    · simp only [UnaryDecode.inputBase] at h7
-      simp only [UnaryDecode.verdictReg]
-      omega
-    · simp only [UnaryDecode.inputBase] at h7
-      simp only [UnaryDecode.valueReg]
-      omega
-    · simp only [UnaryDecode.inputBase] at h7
-      simp only [UnaryDecode.activeReg]
+    all_goals
+      simp only [UnaryDecode.inputBase] at h7
+      simp only [UnaryDecode.verdictReg, UnaryDecode.valueReg, UnaryDecode.activeReg]
       omega
   have hinput0 : second savedInput0Reg = gate.input₀ := by
     rw [hsecondFrame _ (by simp [savedInput0Reg, UnaryDecode.inputBase])]

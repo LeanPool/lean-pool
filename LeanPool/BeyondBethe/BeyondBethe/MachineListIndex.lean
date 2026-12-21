@@ -163,8 +163,8 @@ theorem machineMatrixEntryAtUnary_mem_FP :
 @[simp] theorem machineMatrixEntryAtUnary_encode {n : ℕ}
     (A : Matrix (Fin n) (Fin n) ℚ) (i j : Fin n) :
     machineMatrixEntryAtUnary
-        (pair (List.replicate i.1 true)
-          (pair (List.replicate j.1 true)
+        (pair (List.replicate i.val true)
+          (pair (List.replicate j.val true)
             (rationalMatrixBinaryEncoding.encode ⟨n, A⟩))) =
       rationalEntryBinaryCode (A i j) := by
   rw [machineMatrixEntryAtUnary]

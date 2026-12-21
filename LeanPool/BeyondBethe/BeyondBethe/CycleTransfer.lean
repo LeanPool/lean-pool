@@ -137,18 +137,18 @@ theorem two_mul_cycleFactors_card_le
     2 * h.cycleFactorsFinset.card ≤ n := by
   have htwo : 2 * h.cycleFactorsFinset.card ≤
       ∑ c : h.cycleFactorsFinset,
-        (c : Equiv.Perm (Fin n)).support.card := by
+        (c : Equiv.Perm (Fin n)).supportFinset.card := by
     calc
       2 * h.cycleFactorsFinset.card =
           ∑ _c : h.cycleFactorsFinset, 2 := by simp [Nat.mul_comm]
       _ ≤ ∑ c : h.cycleFactorsFinset,
-          (c : Equiv.Perm (Fin n)).support.card := by
+          (c : Equiv.Perm (Fin n)).supportFinset.card := by
         apply Finset.sum_le_sum
         intro c _
-        exact (Equiv.Perm.mem_cycleFactorsFinset_iff.mp c.property).1.two_le_card_support
+        exact (Equiv.Perm.mem_cycleFactorsFinset_iff.mp c.property).1.two_le_card_supportFinset
   have hsupport :
       (∑ c : h.cycleFactorsFinset,
-        (c : Equiv.Perm (Fin n)).support.card) ≤ n := by
+        (c : Equiv.Perm (Fin n)).supportFinset.card) ≤ n := by
     have hle := sum_cycleSupport_inter_card_le h Finset.univ
     simpa using hle
   omega

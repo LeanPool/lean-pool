@@ -114,9 +114,9 @@ theorem columnMateList_all_isSome_eq_true_iff {n : ℕ}
       AllColumnsMatched mate := by
   constructor
   · intro hall col
-    have hi : col.1 < (columnMateList mate).length := by simp
+    have hi : col.val < (columnMateList mate).length := by simp
     have hvalue := (List.all_eq_true.mp hall)
-      (columnMateList mate)[col.1] (List.getElem_mem hi)
+      (columnMateList mate)[col.val] (List.getElem_mem hi)
     rw [columnMateList_getElem] at hvalue
     cases hmate : mate col with
     | none => simp [hmate] at hvalue

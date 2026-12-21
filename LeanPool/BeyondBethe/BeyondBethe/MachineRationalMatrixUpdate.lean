@@ -215,21 +215,21 @@ def rationalRowsWord (dimension : List Bool)
     (A : Matrix (Fin n) (Fin n) ℚ) (i j : Fin n)
     (replacement : ℚ) :
     machineRationalMatrixUpdateAtUnary
-        (pair (List.replicate i.1 true)
-          (pair (List.replicate j.1 true)
+        (pair (List.replicate i.val true)
+          (pair (List.replicate j.val true)
             (pair (rationalEntryBinaryCode replacement)
               (rationalMatrixBinaryEncoding.encode ⟨n, A⟩)))) =
       rationalRowsWord n.bits
-        ((rationalMatrixRows A).set i.1
-          (((rationalMatrixRows A)[i.1]'(by simp [rationalMatrixRows])).set
-            j.1 replacement)) := by
+        ((rationalMatrixRows A).set i.val
+          (((rationalMatrixRows A)[i.val]'(by simp [rationalMatrixRows])).set
+            j.val replacement)) := by
   change machineRationalMatrixUpdateAtUnary
-      (pair (List.replicate i.1 true)
-        (pair (List.replicate j.1 true)
+      (pair (List.replicate i.val true)
+        (pair (List.replicate j.val true)
           (pair (rationalEntryBinaryCode replacement)
             (rationalRowsWord n.bits (rationalMatrixRows A))))) = _
   exact machineRationalMatrixUpdateAtUnary_rows n.bits
-    (rationalMatrixRows A) replacement i.1 j.1
+    (rationalMatrixRows A) replacement i.val j.val
       (by simp [rationalMatrixRows]) (by simp [rationalMatrixRows])
 
 end BeyondBethe

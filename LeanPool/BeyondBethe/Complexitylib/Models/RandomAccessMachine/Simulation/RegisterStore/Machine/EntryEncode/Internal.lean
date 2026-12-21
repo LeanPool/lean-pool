@@ -289,17 +289,13 @@ theorem rewindEntryEncodeRestoreTM_hoareTime_frame_internal
       (rewindEntryEncodeRestoreTime entry) := by
   intro inp work out hpre
   rcases hpre with ⟨hinp, hwork, hout⟩
-  subst inp
-  subst work
-  subst out
+  subst inp work out
   have haddressHead : 1 ≤ (work₀ tapes.address).head ∧
       (work₀ tapes.address).head ≤ 1 := by
-    rw [haddress.2.1]
-    exact ⟨le_rfl, le_rfl⟩
+    simpa only [haddress.2.1] using And.intro (le_refl 1) (le_refl 1)
   have hvalueHead : 1 ≤ (work₀ tapes.value).head ∧
       (work₀ tapes.value).head ≤ 1 := by
-    rw [hvalue.2.1]
-    exact ⟨le_rfl, le_rfl⟩
+    simpa only [hvalue.2.1] using And.intro (le_refl 1) (le_refl 1)
   have hencode := rewindEntryEncodeTM_hoareTime_frame_internal tapes entry
     1 1 emitted inp₀ work₀ out₀ haddress.2.hasBinaryContent haddress.1
     haddressHead hvalue.2.hasBinaryContent hvalue.1 hvalueHead hinput
@@ -354,12 +350,10 @@ theorem rewindEntryEncodeRestoreTM_hoareTime_frame_internal
       haddressHalt, haddressInput, haddressRestoredCanonical,
       haddressFrame, haddressOutput⟩ :=
     haddressRewind encoded.input encoded.work encoded.output ⟨rfl, rfl, rfl⟩
-  have haddressCanonical : work₀ tapes.address =
-      (Tape.init (entry.1.bits.map Γ.ofBool)).move Dir3.right :=
-    Tape.eq_init_move_right_of_hasBinaryString haddress.2 haddress.1
   have haddressRestored : addressRewound.work tapes.address =
       work₀ tapes.address :=
-    haddressRestoredCanonical.trans haddressCanonical.symm
+    haddressRestoredCanonical.trans
+      (Tape.eq_init_move_right_of_hasBinaryString haddress.2 haddress.1).symm
   have hvalueContent :
       (addressRewound.work tapes.value).HasBinaryContent entry.2.bits := by
     rw [haddressFrame tapes.value (Ne.symm tapes.ne)]
@@ -399,11 +393,9 @@ theorem rewindEntryEncodeRestoreTM_hoareTime_frame_internal
       hvalueOutput⟩ :=
     hvalueRewind addressRewound.input addressRewound.work
       addressRewound.output ⟨rfl, rfl, rfl⟩
-  have hvalueCanonical : work₀ tapes.value =
-      (Tape.init (entry.2.bits.map Γ.ofBool)).move Dir3.right :=
-    Tape.eq_init_move_right_of_hasBinaryString hvalue.2 hvalue.1
   have hvalueRestored : restored.work tapes.value = work₀ tapes.value :=
-    hvalueRestoredCanonical.trans hvalueCanonical.symm
+    hvalueRestoredCanonical.trans
+      (Tape.eq_init_move_right_of_hasBinaryString hvalue.2 hvalue.1).symm
   have hrestoredWork : restored.work = work₀ := by
     funext i
     by_cases hiv : i = tapes.value

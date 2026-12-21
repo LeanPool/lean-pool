@@ -192,13 +192,13 @@ column indices. -/
 def machineBetheFloorCutVectorCanonicalWord {m : ℕ}
     (i j : Fin (m + 1)) : List Bool :=
   pair (List.replicate m true)
-    (pair (List.replicate i.1 true) (List.replicate j.1 true))
+    (pair (List.replicate i.val true) (List.replicate j.val true))
 
 @[simp] theorem machineBetheFloorCutGridEntryInput_encode {m : ℕ}
     (i j : Fin (m + 1)) (a b : Fin m) :
     machineBetheFloorCutGridEntryInput
-        (pair (List.replicate a.1 true)
-          (pair (List.replicate b.1 true)
+        (pair (List.replicate a.val true)
+          (pair (List.replicate b.val true)
             (machineBetheFloorCutVectorCanonicalWord i j))) =
       machineBetheFloorCutEntryCanonicalWord i j a b false := by
   simp [machineBetheFloorCutGridEntryInput,
@@ -215,8 +215,8 @@ def machineBetheFloorCutVectorCanonicalWord {m : ℕ}
 @[simp] theorem machineBetheFloorCutGridEntryCode_encode {m : ℕ}
     (i j : Fin (m + 1)) (a b : Fin m) :
     machineBetheFloorCutGridEntryCode
-        (pair (List.replicate a.1 true)
-          (pair (List.replicate b.1 true)
+        (pair (List.replicate a.val true)
+          (pair (List.replicate b.val true)
             (machineBetheFloorCutVectorCanonicalWord i j))) =
       rationalEntryBinaryCode (explicitBetheFloorCutBaseEntry i j a b) := by
   rw [machineBetheFloorCutGridEntryCode,

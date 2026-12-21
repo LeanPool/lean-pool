@@ -514,8 +514,8 @@ theorem binaryRippleSub_trimHighZeros_length_le : ∀ bits : List Bool,
 
 theorem binaryRippleSub_subtract_length_le (x y : List Bool) :
     (BinaryRippleSub.subtract x y).length ≤ max x.length y.length := by
-  rw [BinaryRippleSub.subtract]
   let raw := BinaryRippleSub.scan false x y
+  change (if raw.borrow then [] else BinaryRippleSub.trimHighZeros raw.bits).length ≤ _
   cases raw.borrow
   · exact (binaryRippleSub_trimHighZeros_length_le raw.bits).trans_eq
       (binaryRippleSub_scan_bits_length false x y)

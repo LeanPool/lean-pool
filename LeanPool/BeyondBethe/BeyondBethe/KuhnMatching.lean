@@ -419,7 +419,7 @@ theorem kuhnSearch_preserves_seen {n : ℕ}
           ih c mateRec (by simp [seen', hc]) hrec
         _ = mate c := by simp [Function.update, hcne]
   | case6 fuel col remaining row seen mate hskip seen' oldRow hmate
-      mateWithoutOld recursive hrec ihRec ihRec' ihContinue =>
+      mateWithoutOld recursive hrec ihRec ihContinue =>
       apply ihContinue c mate' ?_ hresult
       apply kuhnSearch_seen_mono A fuel (List.finRange n) oldRow seen'
         mateWithoutOld
@@ -500,7 +500,7 @@ theorem kuhnSearch_success {n : ℕ}
             · exact Or.inl (Or.inl ⟨hr, hrold⟩)
           · exact Or.inr rfl
   | case6 fuel col remaining row seen mate hskip seen' oldRow hmate
-      mateWithoutOld recursive hrec ihRec ihRec' ihContinue =>
+      mateWithoutOld recursive hrec ihRec ihContinue =>
       exact ihContinue mate' hsupport hunmatched hresult
 
 /-- Every nonzero support neighbor of the row lies in the specified column set. -/
@@ -555,12 +555,12 @@ theorem kuhnSearch_failure_certificate {n : ℕ}
   | case4 => simp_all
   | case5 => simp_all
   | case6 fuel col remaining row seen mate hskip seen' oldRow hmate
-      mateWithoutOld recursive hrec ihRec ihRec' ihContinue =>
+      mateWithoutOld recursive hrec ihRec ihContinue =>
       have hnotSeen : col ∉ seen := by aesop
       have hseenCard : seen'.card = seen.card + 1 := by
         simpa [seen'] using Finset.card_insert_of_notMem hnotSeen
       have hroomRec : n < fuel + seen'.card := by omega
-      have certRec := ihRec' hroomRec hrec
+      have certRec := ihRec hroomRec hrec
       have hcardMono : seen'.card ≤ recursive.seen.card := by
         apply Finset.card_le_card
         simpa [recursive] using certRec.seen_subset
@@ -573,12 +573,11 @@ theorem kuhnSearch_failure_certificate {n : ℕ}
       refine ⟨?_, ?_, ?_⟩
       · intro c hc
         apply hrecSubset
-        apply certRec.seen_subset
-        simp [hc]
+        exact certRec.seen_subset (Finset.mem_insert_of_mem hc)
       · intro c hc hedge
         rcases (List.mem_cons.mp hc) with rfl | hc
         · apply hrecSubset
-          exact certRec.seen_subset (by simp)
+          exact certRec.seen_subset (Finset.mem_insert_self _ _)
         · exact certContinue.scanned c hc hedge
       · intro c hcout hcnot
         by_cases hcinRec : c ∈ recursive.seen
@@ -620,13 +619,13 @@ theorem noPerfectMatching_of_kuhnAugment_failure {n : ℕ}
     (kuhnSearch A (n + 1) (List.finRange n) row ∅ mate).seen
   let SeenColumn := {c : Fin n // c ∈ finalSeen}
   have occupied (c : SeenColumn) :
-      ∃ oldRow, mate c.1 = some oldRow ∧
+      ∃ oldRow, mate c.val = some oldRow ∧
         AllSupportNeighborsIn A oldRow finalSeen := by
-    apply cert.occupied_closed c.1
-    · exact c.2
+    apply cert.occupied_closed c.val
+    · exact c.property
     · simp
   let oldRow : SeenColumn → Fin n := fun c ↦ Classical.choose (occupied c)
-  have oldRow_mate (c : SeenColumn) : mate c.1 = some (oldRow c) := by
+  have oldRow_mate (c : SeenColumn) : mate c.val = some (oldRow c) := by
     exact (Classical.choose_spec (occupied c)).1
   have oldRow_closed (c : SeenColumn) :
       AllSupportNeighborsIn A (oldRow c) finalSeen := by
@@ -643,14 +642,14 @@ theorem noPerfectMatching_of_kuhnAugment_failure {n : ℕ}
         | some c =>
             exfalso
             have hr : row = oldRow c := by simpa [sourceRow] using hxy
-            apply hunmatched c.1
+            apply hunmatched c.val
             simpa [hr] using oldRow_mate c
     | some c =>
         cases y with
         | none =>
             exfalso
             have hr : oldRow c = row := by simpa [sourceRow] using hxy
-            apply hunmatched c.1
+            apply hunmatched c.val
             simpa [← hr] using oldRow_mate c
         | some d =>
             apply congrArg some

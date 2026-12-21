@@ -116,8 +116,8 @@ theorem machineExecutableMatrixEntryCode_mem_FP :
 @[simp] theorem machineExecutableMatrixEntryCode_encode {m : ℕ}
     (y : Fin (m * m) → ℚ) (i j : Fin (m + 1)) :
     machineExecutableMatrixEntryCode
-        (pair (List.replicate i.1 true)
-          (pair (List.replicate j.1 true)
+        (pair (List.replicate i.val true)
+          (pair (List.replicate j.val true)
             (pair (List.replicate m true)
               (rationalFiniteVectorCode y)))) =
       rationalEntryBinaryCode (betheAffineMatrixQ y i j) := by
@@ -630,8 +630,8 @@ theorem machineExecutableColumnPotentialEntryCode_mem_FP :
     (y : Fin (m * m) → ℚ) (p : ℕ)
     (dummy i : Fin (m + 1)) :
     machineExecutableRowPotentialGradientInput
-        (pair (List.replicate dummy.1 true)
-          (pair (List.replicate i.1 true)
+        (pair (List.replicate dummy.val true)
+          (pair (List.replicate i.val true)
             (machineDirectedObjectiveSumCanonicalWord tau A y p))) =
       machineDirectedGradientEntryCanonicalWord tau A y p i 0 := by
   simp [machineExecutableRowPotentialGradientInput,
@@ -644,8 +644,8 @@ theorem machineExecutableColumnPotentialEntryCode_mem_FP :
     (y : Fin (m * m) → ℚ) (p : ℕ)
     (dummy j : Fin (m + 1)) :
     machineExecutableColumnPotentialGradientInput
-        (pair (List.replicate dummy.1 true)
-          (pair (List.replicate j.1 true)
+        (pair (List.replicate dummy.val true)
+          (pair (List.replicate j.val true)
             (machineDirectedObjectiveSumCanonicalWord tau A y p))) =
       machineDirectedGradientEntryCanonicalWord tau A y p 0 j := by
   simp [machineExecutableColumnPotentialGradientInput,
@@ -658,8 +658,8 @@ theorem machineExecutableColumnPotentialEntryCode_mem_FP :
     (y : Fin (m * m) → ℚ) (p : ℕ)
     (dummy j : Fin (m + 1)) :
     machineExecutableOriginGradientInput
-        (pair (List.replicate dummy.1 true)
-          (pair (List.replicate j.1 true)
+        (pair (List.replicate dummy.val true)
+          (pair (List.replicate j.val true)
             (machineDirectedObjectiveSumCanonicalWord tau A y p))) =
       machineDirectedGradientEntryCanonicalWord tau A y p 0 0 := by
   simp [machineExecutableOriginGradientInput,
@@ -672,8 +672,8 @@ theorem machineExecutableColumnPotentialEntryCode_mem_FP :
     (y : Fin (m * m) → ℚ) (p : ℕ)
     (dummy i : Fin (m + 1)) :
     machineExecutableTwoPlusTauRawCode
-        (pair (List.replicate dummy.1 true)
-          (pair (List.replicate i.1 true)
+        (pair (List.replicate dummy.val true)
+          (pair (List.replicate i.val true)
             (machineDirectedObjectiveSumCanonicalWord tau A y p))) =
       rawRatBinaryCode
         (rawOptimizerTwo.add (rawRatOfRat tau)) := by
@@ -686,8 +686,8 @@ theorem machineExecutableColumnPotentialEntryCode_mem_FP :
     (y : Fin (m * m) → ℚ) (p : ℕ)
     (dummy i : Fin (m + 1)) :
     machineExecutableRowPotentialEntryCode
-        (pair (List.replicate dummy.1 true)
-          (pair (List.replicate i.1 true)
+        (pair (List.replicate dummy.val true)
+          (pair (List.replicate i.val true)
             (machineDirectedObjectiveSumCanonicalWord tau A y p))) =
       rationalEntryBinaryCode
         (-directedNegativeGradientLowerMatrix tau A
@@ -710,8 +710,8 @@ theorem machineExecutableColumnPotentialEntryCode_mem_FP :
     (y : Fin (m * m) → ℚ) (p : ℕ)
     (dummy j : Fin (m + 1)) :
     machineExecutableColumnPotentialEntryCode
-        (pair (List.replicate dummy.1 true)
-          (pair (List.replicate j.1 true)
+        (pair (List.replicate dummy.val true)
+          (pair (List.replicate j.val true)
             (machineDirectedObjectiveSumCanonicalWord tau A y p))) =
       rationalEntryBinaryCode
         (-(directedNegativeGradientLowerMatrix tau A
@@ -1191,8 +1191,8 @@ theorem executableColumnPotential_rowsCode_fits_bound {m : ℕ}
     rfl
   have hentry : ∀ i j,
       machineExecutableRowPotentialEntryCode
-        (pair (List.replicate i.1 true)
-          (pair (List.replicate j.1 true) seed)) =
+        (pair (List.replicate i.val true)
+          (pair (List.replicate j.val true) seed)) =
         rationalEntryBinaryCode (f i j) := by
     intro i j
     simpa only [seed, tau, y, p, f] using!
@@ -1242,8 +1242,8 @@ theorem executableColumnPotential_rowsCode_fits_bound {m : ℕ}
     rfl
   have hentry : ∀ i j,
       machineExecutableColumnPotentialEntryCode
-        (pair (List.replicate i.1 true)
-          (pair (List.replicate j.1 true) seed)) =
+        (pair (List.replicate i.val true)
+          (pair (List.replicate j.val true) seed)) =
         rationalEntryBinaryCode (f i j) := by
     intro i j
     simpa only [seed, tau, y, p, f] using!

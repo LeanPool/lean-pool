@@ -59,8 +59,7 @@ theorem entryUpdateTerminal_internal
     parked_of_binaryPrefix_internal houtput
   cases found with
   | false =>
-      have hfoundZero : (work tapes.found).HasBinaryNat 0 := by
-        simpa using! hinv.foundCount
+      have hfoundZero : (work tapes.found).HasBinaryNat 0 := hinv.foundCount
       have hfoundRead : (work tapes.found).read ≠ Γ.one := by
         rw [hfoundZero.read_eq_blank_iff.mpr rfl]
         decide
@@ -105,11 +104,9 @@ theorem entryUpdateTerminal_internal
         obtain ⟨appendDone, appendTime, happendTime, happendReach,
             happendHalt, happendInput, happendWork, happendOutput⟩ :=
           happendContract inp work out ⟨rfl, rfl, rfl⟩
-        have happendReach' :=
-          entryUpdateTM_append_reachesIn_internal tapes happendReach
-        have happendInputParked : TM.Parked appendDone.input := by
-          rw [happendInput]
-          exact hinput
+        have happendReach' := entryUpdateTM_append_reachesIn_internal tapes happendReach
+        have happendInputParked : TM.Parked appendDone.input :=
+          happendInput.symm ▸ hinput
         have happendWorkParked : ∀ i, TM.Parked (appendDone.work i) := by
           intro i
           rw [happendWork]
@@ -130,11 +127,9 @@ theorem entryUpdateTerminal_internal
             happendInputParked.read_ne_start
             (fun i _ => (happendWorkParked i).read_ne_start)
             happendOutputParked.read_ne_start
-        have hsuccReach' :=
-          entryUpdateTM_appendCount_reachesIn_internal tapes hsuccReach
-        have hsuccInputParked : TM.Parked succDone.input := by
-          rw [hsuccInput]
-          exact happendInputParked
+        have hsuccReach' := entryUpdateTM_appendCount_reachesIn_internal tapes hsuccReach
+        have hsuccInputParked : TM.Parked succDone.input :=
+          hsuccInput.symm ▸ happendInputParked
         have hsuccWorkParked : ∀ i, TM.Parked (succDone.work i) := by
           intro i
           by_cases hi : i = tapes.resultCount
@@ -142,9 +137,8 @@ theorem entryUpdateTerminal_internal
             exact entryUpdateParked_of_hasBinaryNat_internal hsuccCount
           · rw [hsuccOther i hi]
             exact happendWorkParked i
-        have hsuccOutputParked : TM.Parked succDone.output := by
-          rw [hsuccOutput]
-          exact happendOutputParked
+        have hsuccOutputParked : TM.Parked succDone.output :=
+          hsuccOutput.symm ▸ happendOutputParked
         have hfinish := entryUpdateTM_step_appendCount_halt_internal tapes
           succDone hsuccHalt hsuccInputParked hsuccWorkParked
           hsuccOutputParked
@@ -165,10 +159,9 @@ theorem entryUpdateTerminal_internal
           TM.reachesIn_trans _
             (TM.reachesIn_trans _ hprefixReach hsuccPrefix)
             (.step hfinish .zero)
-        have hotherWork : ∀ i, i ≠ tapes.resultCount →
-            succDone.work i = work i := by
-          intro i hi
-          exact (hsuccOther i hi).trans (congrFun happendWork i)
+        have hotherWork (i : Fin n) (hi : i ≠ tapes.resultCount) :
+            succDone.work i = work i :=
+          (hsuccOther i hi).trans (congrFun happendWork i)
         have hreadyFinal := hinv.ready.change_resultCount_internal
           hotherWork hsuccCount
         obtain ⟨houtputEq, hcountEq⟩ :=
@@ -186,8 +179,8 @@ theorem entryUpdateTerminal_internal
               intro i hi
               exact hotherWork i (by
                 simpa [EntryUpdateTapes.resultCount] using! hi))
-        have hsuccTimeBound :=
-          binarySuccTime_le_entryUpdateCountTime_internal hinv.resultCount_le
+        have hsuccTimeBound := binarySuccTime_le_entryUpdateCountTime_internal
+          hinv.resultCount_le
         refine ⟨entryUpdateDoneCfg tapes succDone.input succDone.work
             succDone.output,
           (appendTime + 1) + (TM.binarySuccTime resultCount + 1) + 1,
@@ -215,8 +208,7 @@ theorem entryUpdateTerminal_internal
               frame := hfinalFrame }
         · simpa [entryUpdateDoneCfg] using! hfinalOutput
   | true =>
-      have hfoundOne : (work tapes.found).HasBinaryNat 1 := by
-        simpa using! hinv.foundCount
+      have hfoundOne : (work tapes.found).HasBinaryNat 1 := hinv.foundCount
       have hfoundRead : (work tapes.found).read = Γ.one := by
         simpa [Nat.bits, Γ.ofBool] using!
           hfoundOne.2.hasBinarySuffix.read_cons

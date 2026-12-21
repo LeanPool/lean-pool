@@ -270,7 +270,7 @@ noncomputable def supportCoefficient
 /-- The exponent of coordinate `j` in a supported monomial. -/
 def supportExponent
     {σ : Type*} (p : MvPolynomial σ ℝ) (d : p.support) (j : σ) : ℕ :=
-  d.1 j
+  d.val j
 
 theorem finitePolynomial_support_eq_eval
     {σ : Type*} [Fintype σ] (p : MvPolynomial σ ℝ) (z : σ → ℝ) :

@@ -323,6 +323,10 @@ theorem denseIndirectStoreInstructionTM_hoareTime_frame
     exact ⟨final, time, htime, hreach, hhalt, hfinalInput.trans hinp,
       ⟨work, hops, by simpa [address] using! hfinalWork⟩,
       hfinalOutput.trans hout⟩
+  have haddressParked :
+      TM.Parked ((Tape.init (address.bits.map Γ.ofBool)).move Dir3.right) :=
+    ⟨by simp [Tape.move],
+      (Tape.init_move_right_hasBinaryNat address).2.hasBinaryContent.cells_ne_start⟩
   have hvalue :
       (TM.binaryCopyIntoTM tapes.rhs tapes.update.replacement
         tapes.update.found).HoareTime
@@ -380,11 +384,7 @@ theorem denseIndirectStoreInstructionTM_hoareTime_frame
       (fun i _ _ _ => by
         by_cases hi : i = tapes.update.entry.query
         · subst i
-          have hnat := Tape.init_move_right_hasBinaryNat address
-          simpa only [queryWork, Function.update_self] using!
-            (show TM.Parked
-                ((Tape.init (address.bits.map Γ.ofBool)).move Dir3.right) from
-              ⟨by rw [hnat.2.1], hnat.2.hasBinaryContent.cells_ne_start⟩)
+          simpa only [queryWork, Function.update_self] using! haddressParked
         · simpa only [queryWork, Function.update_of_ne hi] using!
             hvalues.2.2.2 i)
       (by simpa [hout] using! houtputParked)
@@ -397,14 +397,11 @@ theorem denseIndirectStoreInstructionTM_hoareTime_frame
       hfinalOutput.trans hout⟩
   have hupdate := denseStore_updateStage tapes input overlay addressRegister source emittedBits
     initialWork out₀ hvalid hinitial hinput houtput
-  have hvalueUpdate := TM.seqTM_hoareTime
-    (TM.binaryCopyIntoTM tapes.rhs tapes.update.replacement tapes.update.found)
-    (taggedEntryUpdateTM tapes.update) hvalue
+  have hvalueUpdate := TM.seqTM_hoareTime _ _ hvalue
     (by
       rintro inp work out ⟨hinp, ⟨operandsWork, queryWork, hops,
         hqueryWork, hwork⟩, hout⟩
-      subst queryWork
-      subst work
+      subst queryWork work
       have hready := denseStoreUpdate_ready tapes input overlay addressRegister
         source initialWork operandsWork hinitial hops
       obtain ⟨hi, hw, ho⟩ := TM.phaseTransition_of_parked
@@ -419,11 +416,7 @@ theorem denseIndirectStoreInstructionTM_hoareTime_frame
       rw [hi, hw, ho]
       exact ⟨hinp, ⟨operandsWork, _, hops, rfl, rfl⟩, hout⟩)
     hupdate
-  have hqueryRest := TM.seqTM_hoareTime
-    (TM.binaryCopyIntoTM tapes.lhs tapes.update.entry.query tapes.update.found)
-    (TM.seqTM
-      (TM.binaryCopyIntoTM tapes.rhs tapes.update.replacement tapes.update.found)
-      (taggedEntryUpdateTM tapes.update)) hquery
+  have hqueryRest := TM.seqTM_hoareTime _ _ hquery
     (by
       rintro inp work out ⟨hinp, ⟨operandsWork, hops, hwork⟩, hout⟩
       subst work
@@ -435,11 +428,7 @@ theorem denseIndirectStoreInstructionTM_hoareTime_frame
         intro i
         by_cases hi : i = tapes.update.entry.query
         · subst i
-          have hnat := Tape.init_move_right_hasBinaryNat address
-          simpa only [Function.update_self] using!
-            (show TM.Parked
-                ((Tape.init (address.bits.map Γ.ofBool)).move Dir3.right) from
-              ⟨by rw [hnat.2.1], hnat.2.hasBinaryContent.cells_ne_start⟩)
+          simpa only [Function.update_self] using! haddressParked
         · simpa only [Function.update_of_ne hi] using! hvalues.2.2.2 i
       obtain ⟨hi, hw, ho⟩ := TM.phaseTransition_of_parked
         (inp := inp)
@@ -450,15 +439,7 @@ theorem denseIndirectStoreInstructionTM_hoareTime_frame
       rw [hi, hw, ho]
       exact ⟨hinp, ⟨operandsWork, hops, rfl⟩, hout⟩)
     hvalueUpdate
-  have hall := TM.seqTM_hoareTime
-    (TM.seqTM (denseOverlayLookupStaticTM tapes.lhsLookup addressRegister)
-      (denseOverlayLookupStaticTM tapes.rhsLookup source))
-    (TM.seqTM
-      (TM.binaryCopyIntoTM tapes.lhs tapes.update.entry.query tapes.update.found)
-      (TM.seqTM
-        (TM.binaryCopyIntoTM tapes.rhs tapes.update.replacement
-          tapes.update.found)
-        (taggedEntryUpdateTM tapes.update))) hoperands
+  have hall := TM.seqTM_hoareTime _ _ hoperands
     (by
       rintro inp work out ⟨hinp, hops, hout⟩
       have hvalues := denseStoreOperands_values tapes input overlay

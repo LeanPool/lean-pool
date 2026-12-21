@@ -255,9 +255,7 @@ private theorem sndBlockTM_scan_loop :
                 output := c.output.writeAndMove (readBackWrite c.output.read)
                   (idleDir c.output.read) }, 1, by simp,
         .step (by simp [TM.step, hstate, sndBlockTM, hread]) .zero, rfl, ?_⟩
-      rw [show c.output.writeAndMove (readBackWrite c.output.read) (idleDir c.output.read)
-          = c.output from by
-            rw [writeAndMove_readBack c.output houtne, idleDir, ite_eq_right houtne, Tape.move]]
+      rw [Tape.writeAndMove_readBack_idle_of_ne_start _ houtne]
       simpa [sndBlock] using! hpre.hasOutput
   | succ fuel ih =>
       intro w hw c hstate hsuf hpre
@@ -274,9 +272,7 @@ private theorem sndBlockTM_scan_loop :
                     output := c.output.writeAndMove (readBackWrite c.output.read)
                       (idleDir c.output.read) }, 1, by simp,
             .step (by simp [TM.step, hstate, sndBlockTM, hread]) .zero, rfl, ?_⟩
-          rw [show c.output.writeAndMove (readBackWrite c.output.read) (idleDir c.output.read)
-              = c.output from by
-                rw [writeAndMove_readBack c.output houtne, idleDir, ite_eq_right houtne, Tape.move]]
+          rw [Tape.writeAndMove_readBack_idle_of_ne_start _ houtne]
           simpa [sndBlock] using! hpre.hasOutput
       | [false] => exact sndBlockTM_scan_single false c hstate hsuf hpre
       | [true] => exact sndBlockTM_scan_single true c hstate hsuf hpre

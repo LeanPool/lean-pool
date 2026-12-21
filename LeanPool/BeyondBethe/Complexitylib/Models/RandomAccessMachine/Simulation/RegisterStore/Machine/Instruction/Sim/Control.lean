@@ -119,6 +119,192 @@ private theorem controlCopy_entryScannerReady
     rw [hsourceCells]
     exact hsourceSuffix.2.2.2 j hj
 
+private theorem controlCopy_hoareTime_frame
+    (tapes : ControlInstructionTapes n) (store : Store)
+    (pcValue newPC : ℕ) (initialWork : Fin (n + 1) → Tape) (inp₀ out₀ : Tape)
+    (hready : InstructionExecutionReady tapes store pcValue initialWork)
+    (hinput : TM.Parked inp₀) (houtput : TM.Parked out₀) :
+    let bits := store.flatMap Entry.encode
+    let source := tapes.liftedSource
+    let buffer := tapes.buffer
+    (TM.copyWorkToWorkTM source buffer).HoareTime
+      (fun inp work out =>
+        inp = inp₀ ∧
+        ControlInstructionResult tapes.lifted store newPC initialWork work ∧
+        out = out₀)
+      (fun inp work out =>
+        inp = inp₀ ∧
+        (work buffer).HasBinaryPrefix bits ∧
+        (work tapes.liftedPC).HasBinaryNat newPC ∧
+        (work tapes.lifted.data.update.resultCount).HasBinaryNat store.length ∧
+        (work tapes.liftedSource).HasBinaryContent bits ∧
+        (∀ slot, (work (instructionCleanupTape tapes slot)).HasBinaryNat 0) ∧
+        (work tapes.lifted.data.update.remaining).HasBinaryNat store.length ∧
+        EntryScanReady tapes.lifted.data.update.entry [] [] work work ∧
+        (work tapes.lifted.data.shift).HasBinaryNat 0 ∧
+        (work tapes.lifted.data.tmp).HasBinaryNat 0 ∧
+        (work tapes.lifted.data.dbl).HasBinaryNat 0 ∧
+        (∀ i, TM.Parked (work i)) ∧
+        out = out₀)
+      (bits.length + 1) := by
+  intro bits source buffer
+  have hsourceBuffer : source ≠ buffer := tapes.liftedSource_ne_buffer
+  rintro inp work out ⟨hinp, hcontrolResult, hout⟩
+  have hsourceHead : (work source).head = 1 := by
+    exact hcontrolResult.ready.lookup.sourceHead
+  have hsourceSuffix : (work source).HasBinarySuffix bits := by
+    exact hcontrolResult.ready.lookup.scanner.source
+  have hsourceOutput : (work source).HasOutput bits := by
+    refine ⟨?_, ?_⟩
+    · intro i hi
+      simpa [hsourceHead, Nat.add_comm] using! hsourceSuffix.2.1 i hi
+    · simpa [hsourceHead, Nat.add_comm] using! hsourceSuffix.2.2.1
+  have hbufferEq : work buffer = (Tape.init []).move Dir3.right := by
+    rw [hcontrolResult.frame buffer
+      tapes.liftedPC_ne_buffer.symm
+      (fun slot => (tapes.liftedData_ne_buffer
+        (BinaryInstructionTapes.lhsLookupSlot slot)).symm)]
+    exact hready.buffer
+  have hcleanup : ∀ slot,
+      (work (instructionCleanupTape tapes slot)).HasBinaryNat 0 := by
+    intro slot
+    fin_cases slot
+    · exact ⟨hcontrolResult.ready.lookup.scanner.queryStart,
+        by simpa [instructionCleanupTape, instructionCleanupParentSlot] using!
+          hcontrolResult.ready.lookup.scanner.query⟩
+    · change (work tapes.lifted.data.update.replacement).HasBinaryNat 0
+      rw [show work tapes.lifted.data.update.replacement =
+          initialWork tapes.lifted.data.update.replacement from
+        hcontrolResult.frame _ (tapes.lifted.data_ne_pc 10)
+          (fun role =>
+            (tapes.lifted.data.lhsLookup_ne_replacement role).symm)]
+      exact hready.replacement
+    · simpa [instructionCleanupTape, instructionCleanupParentSlot] using!
+        hcontrolResult.ready.lookup.copyScratch
+    · simpa [instructionCleanupTape, instructionCleanupParentSlot] using!
+        hcontrolResult.ready.lookup.destination
+    · change (work tapes.lifted.data.rhs).HasBinaryNat 0
+      rw [show work tapes.lifted.data.rhs = initialWork tapes.lifted.data.rhs
+          from hcontrolResult.frame _ (tapes.lifted.data_ne_pc 14)
+            (fun role => (tapes.lifted.data.lhsLookup_ne_rhs role).symm)]
+      exact hready.rhs
+  let P : TM.TapePred (n + 1) := fun inp' work' out' =>
+    inp' = inp₀ ∧ out' = out₀ ∧
+    (work' tapes.liftedPC).HasBinaryNat newPC ∧
+    (work' tapes.lifted.data.update.resultCount).HasBinaryNat store.length ∧
+    (∀ slot, (work' (instructionCleanupTape tapes slot)).HasBinaryNat 0) ∧
+    (work' tapes.lifted.data.update.remaining).HasBinaryNat store.length ∧
+    (∀ i, i ≠ source → i ≠ buffer → TM.Parked (work' i)) ∧
+    ∀ i, i ≠ source → i ≠ buffer → work' i = work i
+  have hP : P inp work out := by
+    refine ⟨hinp, hout, hcontrolResult.ready.pc, ?_, hcleanup,
+      hcontrolResult.ready.lookup.count, ?_, ?_⟩
+    · exact hcontrolResult.ready.lookup.countSource
+    · intro i _ _
+      exact hcontrolResult.ready.lookup.scanner.parked i
+    · intro i _ _
+      rfl
+  have hframe := TM.copyWorkToWorkTM_hoareTime_frame_of_hasOutput
+    source buffer hsourceBuffer bits (work source)
+    (P := P)
+    (by
+      intro inp' work' out' inp'' work'' out'' hPred _ _ _ _ _
+        hinpEq houtEq hworkFrame
+      obtain ⟨hPredInput, hPredOutput, hPredPC, hPredCount,
+        hPredCleanup, hPredRemaining, hPredParked, hPredFrame⟩ := hPred
+      refine ⟨hinpEq.trans hPredInput, houtEq.trans hPredOutput, ?_, ?_,
+        ?_, ?_, ?_, ?_⟩
+      · rw [hworkFrame tapes.liftedPC tapes.liftedPC_ne_source
+          tapes.liftedPC_ne_buffer]
+        exact hPredPC
+      · have hpcResultCount :
+            tapes.lifted.data.update.resultCount ≠ source := by
+          exact tapes.lifted.data.ne (by decide)
+        have hresultBuffer :
+            tapes.lifted.data.update.resultCount ≠ buffer := by
+          exact tapes.liftedData_ne_buffer 12
+        rw [hworkFrame _ hpcResultCount hresultBuffer]
+        exact hPredCount
+      · intro slot
+        rw [hworkFrame _ (instructionCleanupTape_ne_source tapes slot)
+          (instructionCleanupTape_ne_buffer tapes slot)]
+        exact hPredCleanup slot
+      · rw [hworkFrame tapes.lifted.data.update.remaining
+          (tapes.lifted.data.ne (by decide))
+          (tapes.liftedData_ne_buffer 9)]
+        exact hPredRemaining
+      · intro i hiSource hiBuffer
+        rw [hworkFrame i hiSource hiBuffer]
+        exact hPredParked i hiSource hiBuffer
+      · intro i hiSource hiBuffer
+        rw [hworkFrame i hiSource hiBuffer]
+        exact hPredFrame i hiSource hiBuffer)
+  have hinpParked : TM.Parked inp := by simpa [hinp] using! hinput
+  have houtParked : TM.Parked out := by simpa [hout] using! houtput
+  obtain ⟨final, time, htime, hreach, hhalt, hsourceCells,
+      hsourceFinalHead, hsourceFinalOutput, hbufferPrefix, _hbufferStart,
+      hfinalInput, hfinalOutput, hfinalPC, hfinalCount, hfinalCleanup,
+      hfinalRemaining, hotherParked, hotherFrame⟩ :=
+    hframe inp work out
+      ⟨rfl, hsourceHead, hsourceOutput, hbufferEq,
+        hinpParked.read_ne_start,
+        houtParked.read_ne_start,
+        houtParked.1,
+        (fun i hiSource hiBuffer =>
+          ⟨(hcontrolResult.ready.lookup.scanner.parked i).read_ne_start,
+            (hcontrolResult.ready.lookup.scanner.parked i).1⟩),
+        hP⟩
+  have hfinalSourceContent :
+      (final.work source).HasBinaryContent bits := by
+    have hsourceInitial : (work source).cells =
+        (initialWork source).cells := hcontrolResult.sourceCells
+    unfold Tape.HasBinaryContent
+    rw [hsourceCells, hsourceInitial]
+    exact hready.sourceContent
+  have hfinalParked : ∀ i, TM.Parked (final.work i) := by
+    intro i
+    by_cases hiSource : i = source
+    · subst i
+      refine ⟨by omega, ?_⟩
+      intro j hj
+      rw [hsourceCells]
+      exact hsourceSuffix.2.2.2 j hj
+    by_cases hiBuffer : i = buffer
+    · subst i
+      exact TM.hasBinaryPrefix_parked hbufferPrefix
+    · exact hotherParked i hiSource hiBuffer
+  have hfinalScanner : EntryScanReady
+      tapes.lifted.data.update.entry [] [] final.work final.work := by
+    exact controlCopy_entryScannerReady tapes store newPC initialWork work
+      final.work hcontrolResult hotherFrame hfinalParked hsourceSuffix
+      hsourceCells hsourceFinalHead hsourceFinalOutput
+  have hfinalShift :
+      (final.work tapes.lifted.data.shift).HasBinaryNat 0 := by
+    change (final.work (tapes.lifted.data.idx 15)).HasBinaryNat 0
+    rw [hotherFrame _ (tapes.lifted.data.ne (by decide))
+      (tapes.liftedData_ne_buffer 15)]
+    exact hcontrolResult.ready.lookup.querySource
+  have hfinalTmp :
+      (final.work tapes.lifted.data.tmp).HasBinaryNat 0 := by
+    change (final.work (tapes.lifted.data.idx 16)).HasBinaryNat 0
+    rw [hotherFrame _ (tapes.lifted.data.ne (by decide))
+      (tapes.liftedData_ne_buffer 16)]
+    rw [hcontrolResult.frame _ (tapes.lifted.data_ne_pc 16)
+      (fun slot => (tapes.lifted.data.lhsLookup_ne_tmp slot).symm)]
+    exact hready.tmp
+  have hfinalDbl :
+      (final.work tapes.lifted.data.dbl).HasBinaryNat 0 := by
+    change (final.work (tapes.lifted.data.idx 17)).HasBinaryNat 0
+    rw [hotherFrame _ (tapes.lifted.data.ne (by decide))
+      (tapes.liftedData_ne_buffer 17)]
+    rw [hcontrolResult.frame _ (tapes.lifted.data_ne_pc 17)
+      (fun slot => (tapes.lifted.data.lhsLookup_ne_dbl slot).symm)]
+    exact hready.dbl
+  refine ⟨final, time, htime, hreach, hhalt, hfinalInput,
+    hbufferPrefix, hfinalPC, hfinalCount, hfinalSourceContent,
+    hfinalCleanup, hfinalRemaining, hfinalScanner, hfinalShift, hfinalTmp,
+    hfinalDbl, hfinalParked, hfinalOutput⟩
+
 private theorem finishControlInstructionTM_hoareTime_frame_internal
     (tapes : ControlInstructionTapes n) (store : Store)
     (pcValue newPC : ℕ) (initialWork : Fin (n + 1) → Tape)
@@ -155,182 +341,8 @@ private theorem finishControlInstructionTM_hoareTime_frame_internal
   let bits := store.flatMap Entry.encode
   let source := tapes.liftedSource
   let buffer := tapes.buffer
-  have hsourceBuffer : source ≠ buffer := tapes.liftedSource_ne_buffer
-  have hcopy : (TM.copyWorkToWorkTM source buffer).HoareTime
-      (fun inp work out =>
-        inp = inp₀ ∧
-        ControlInstructionResult tapes.lifted store newPC initialWork work ∧
-        out = out₀)
-      (fun inp work out =>
-        inp = inp₀ ∧
-        (work buffer).HasBinaryPrefix bits ∧
-        (work tapes.liftedPC).HasBinaryNat newPC ∧
-        (work tapes.lifted.data.update.resultCount).HasBinaryNat store.length ∧
-        (work tapes.liftedSource).HasBinaryContent bits ∧
-        (∀ slot, (work (instructionCleanupTape tapes slot)).HasBinaryNat 0) ∧
-        (work tapes.lifted.data.update.remaining).HasBinaryNat store.length ∧
-        EntryScanReady tapes.lifted.data.update.entry [] [] work work ∧
-        (work tapes.lifted.data.shift).HasBinaryNat 0 ∧
-        (work tapes.lifted.data.tmp).HasBinaryNat 0 ∧
-        (work tapes.lifted.data.dbl).HasBinaryNat 0 ∧
-        (∀ i, TM.Parked (work i)) ∧
-        out = out₀)
-      (bits.length + 1) := by
-    rintro inp work out ⟨hinp, hcontrolResult, hout⟩
-    have hsourceHead : (work source).head = 1 := by
-      exact hcontrolResult.ready.lookup.sourceHead
-    have hsourceSuffix : (work source).HasBinarySuffix bits := by
-      exact hcontrolResult.ready.lookup.scanner.source
-    have hsourceOutput : (work source).HasOutput bits := by
-      refine ⟨?_, ?_⟩
-      · intro i hi
-        simpa [hsourceHead, Nat.add_comm] using! hsourceSuffix.2.1 i hi
-      · simpa [hsourceHead, Nat.add_comm] using! hsourceSuffix.2.2.1
-    have hbufferEq : work buffer = (Tape.init []).move Dir3.right := by
-      rw [hcontrolResult.frame buffer
-        tapes.liftedPC_ne_buffer.symm
-        (fun slot => (tapes.liftedData_ne_buffer
-          (BinaryInstructionTapes.lhsLookupSlot slot)).symm)]
-      exact hready.buffer
-    have hcleanup : ∀ slot,
-        (work (instructionCleanupTape tapes slot)).HasBinaryNat 0 := by
-      intro slot
-      fin_cases slot
-      · exact ⟨hcontrolResult.ready.lookup.scanner.queryStart,
-          by simpa [instructionCleanupTape, instructionCleanupParentSlot] using!
-            hcontrolResult.ready.lookup.scanner.query⟩
-      · change (work tapes.lifted.data.update.replacement).HasBinaryNat 0
-        rw [show work tapes.lifted.data.update.replacement =
-            initialWork tapes.lifted.data.update.replacement from
-          hcontrolResult.frame _ (tapes.lifted.data_ne_pc 10)
-            (fun role =>
-              (tapes.lifted.data.lhsLookup_ne_replacement role).symm)]
-        exact hready.replacement
-      · simpa [instructionCleanupTape, instructionCleanupParentSlot] using!
-          hcontrolResult.ready.lookup.copyScratch
-      · simpa [instructionCleanupTape, instructionCleanupParentSlot] using!
-          hcontrolResult.ready.lookup.destination
-      · change (work tapes.lifted.data.rhs).HasBinaryNat 0
-        rw [show work tapes.lifted.data.rhs = initialWork tapes.lifted.data.rhs
-            from hcontrolResult.frame _ (tapes.lifted.data_ne_pc 14)
-              (fun role => (tapes.lifted.data.lhsLookup_ne_rhs role).symm)]
-        exact hready.rhs
-    let P : TM.TapePred (n + 1) := fun inp' work' out' =>
-      inp' = inp₀ ∧ out' = out₀ ∧
-      (work' tapes.liftedPC).HasBinaryNat newPC ∧
-      (work' tapes.lifted.data.update.resultCount).HasBinaryNat store.length ∧
-      (∀ slot, (work' (instructionCleanupTape tapes slot)).HasBinaryNat 0) ∧
-      (work' tapes.lifted.data.update.remaining).HasBinaryNat store.length ∧
-      (∀ i, i ≠ source → i ≠ buffer → TM.Parked (work' i)) ∧
-      ∀ i, i ≠ source → i ≠ buffer → work' i = work i
-    have hP : P inp work out := by
-      refine ⟨hinp, hout, hcontrolResult.ready.pc, ?_, hcleanup,
-        hcontrolResult.ready.lookup.count, ?_, ?_⟩
-      · exact hcontrolResult.ready.lookup.countSource
-      · intro i _ _
-        exact hcontrolResult.ready.lookup.scanner.parked i
-      · intro i _ _
-        rfl
-    have hframe := TM.copyWorkToWorkTM_hoareTime_frame_of_hasOutput
-      source buffer hsourceBuffer bits (work source)
-      (P := P)
-      (by
-        intro inp' work' out' inp'' work'' out'' hPred _ _ _ _ _
-          hinpEq houtEq hworkFrame
-        obtain ⟨hPredInput, hPredOutput, hPredPC, hPredCount,
-          hPredCleanup, hPredRemaining, hPredParked, hPredFrame⟩ := hPred
-        refine ⟨hinpEq.trans hPredInput, houtEq.trans hPredOutput, ?_, ?_,
-          ?_, ?_, ?_, ?_⟩
-        · rw [hworkFrame tapes.liftedPC tapes.liftedPC_ne_source
-            tapes.liftedPC_ne_buffer]
-          exact hPredPC
-        · have hpcResultCount :
-              tapes.lifted.data.update.resultCount ≠ source := by
-            exact tapes.lifted.data.ne (by decide)
-          have hresultBuffer :
-              tapes.lifted.data.update.resultCount ≠ buffer := by
-            exact tapes.liftedData_ne_buffer 12
-          rw [hworkFrame _ hpcResultCount hresultBuffer]
-          exact hPredCount
-        · intro slot
-          rw [hworkFrame _ (instructionCleanupTape_ne_source tapes slot)
-            (instructionCleanupTape_ne_buffer tapes slot)]
-          exact hPredCleanup slot
-        · rw [hworkFrame tapes.lifted.data.update.remaining
-            (tapes.lifted.data.ne (by decide))
-            (tapes.liftedData_ne_buffer 9)]
-          exact hPredRemaining
-        · intro i hiSource hiBuffer
-          rw [hworkFrame i hiSource hiBuffer]
-          exact hPredParked i hiSource hiBuffer
-        · intro i hiSource hiBuffer
-          rw [hworkFrame i hiSource hiBuffer]
-          exact hPredFrame i hiSource hiBuffer)
-    have hinpParked : TM.Parked inp := by simpa [hinp] using! hinput
-    have houtParked : TM.Parked out := by simpa [hout] using! houtput
-    obtain ⟨final, time, htime, hreach, hhalt, hsourceCells,
-        hsourceFinalHead, hsourceFinalOutput, hbufferPrefix, _hbufferStart,
-        hfinalInput, hfinalOutput, hfinalPC, hfinalCount, hfinalCleanup,
-        hfinalRemaining, hotherParked, hotherFrame⟩ :=
-      hframe inp work out
-        ⟨rfl, hsourceHead, hsourceOutput, hbufferEq,
-          hinpParked.read_ne_start,
-          houtParked.read_ne_start,
-          houtParked.1,
-          (fun i hiSource hiBuffer =>
-            ⟨(hcontrolResult.ready.lookup.scanner.parked i).read_ne_start,
-              (hcontrolResult.ready.lookup.scanner.parked i).1⟩),
-          hP⟩
-    have hfinalSourceContent :
-        (final.work source).HasBinaryContent bits := by
-      have hsourceInitial : (work source).cells =
-          (initialWork source).cells := hcontrolResult.sourceCells
-      unfold Tape.HasBinaryContent
-      rw [hsourceCells, hsourceInitial]
-      exact hready.sourceContent
-    have hfinalParked : ∀ i, TM.Parked (final.work i) := by
-      intro i
-      by_cases hiSource : i = source
-      · subst i
-        refine ⟨by omega, ?_⟩
-        intro j hj
-        rw [hsourceCells]
-        exact hsourceSuffix.2.2.2 j hj
-      by_cases hiBuffer : i = buffer
-      · subst i
-        exact TM.hasBinaryPrefix_parked hbufferPrefix
-      · exact hotherParked i hiSource hiBuffer
-    have hfinalScanner : EntryScanReady
-        tapes.lifted.data.update.entry [] [] final.work final.work := by
-      exact controlCopy_entryScannerReady tapes store newPC initialWork work
-        final.work hcontrolResult hotherFrame hfinalParked hsourceSuffix
-        hsourceCells hsourceFinalHead hsourceFinalOutput
-    have hfinalShift :
-        (final.work tapes.lifted.data.shift).HasBinaryNat 0 := by
-      change (final.work (tapes.lifted.data.idx 15)).HasBinaryNat 0
-      rw [hotherFrame _ (tapes.lifted.data.ne (by decide))
-        (tapes.liftedData_ne_buffer 15)]
-      exact hcontrolResult.ready.lookup.querySource
-    have hfinalTmp :
-        (final.work tapes.lifted.data.tmp).HasBinaryNat 0 := by
-      change (final.work (tapes.lifted.data.idx 16)).HasBinaryNat 0
-      rw [hotherFrame _ (tapes.lifted.data.ne (by decide))
-        (tapes.liftedData_ne_buffer 16)]
-      rw [hcontrolResult.frame _ (tapes.lifted.data_ne_pc 16)
-        (fun slot => (tapes.lifted.data.lhsLookup_ne_tmp slot).symm)]
-      exact hready.tmp
-    have hfinalDbl :
-        (final.work tapes.lifted.data.dbl).HasBinaryNat 0 := by
-      change (final.work (tapes.lifted.data.idx 17)).HasBinaryNat 0
-      rw [hotherFrame _ (tapes.lifted.data.ne (by decide))
-        (tapes.liftedData_ne_buffer 17)]
-      rw [hcontrolResult.frame _ (tapes.lifted.data_ne_pc 17)
-        (fun slot => (tapes.lifted.data.lhsLookup_ne_dbl slot).symm)]
-      exact hready.dbl
-    refine ⟨final, time, htime, hreach, hhalt, hfinalInput,
-      hbufferPrefix, hfinalPC, hfinalCount, hfinalSourceContent,
-      hfinalCleanup, hfinalRemaining, hfinalScanner, hfinalShift, hfinalTmp,
-      hfinalDbl, hfinalParked, hfinalOutput⟩
+  have hcopy := controlCopy_hoareTime_frame tapes store pcValue newPC initialWork
+    inp₀ out₀ hready hinput houtput
   have hseq := TM.seqTM_hoareTime control
     (TM.copyWorkToWorkTM source buffer) hcontrol
     (by

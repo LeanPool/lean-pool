@@ -119,7 +119,7 @@ theorem rationalTransposeMulVector_row_eq_matrixMul {d : ℕ}
 @[simp] theorem machineRationalMatrixMulRowCode_encode {d : ℕ}
     (A B : Matrix (Fin d) (Fin d) ℚ) (i : Fin d) :
     machineRationalMatrixMulRowCode
-        (pair (List.replicate i.1 true)
+        (pair (List.replicate i.val true)
           (rationalMatrixMulCanonicalWord A B)) =
       rationalFiniteVectorCode (fun j ↦ rationalMatrixMul A B i j) := by
   rw [machineRationalMatrixMulRowCode]
@@ -144,7 +144,7 @@ theorem rationalTransposeMulVector_row_eq_matrixMul {d : ℕ}
 def rawRationalMatrixMulCoordinate {d : ℕ}
     (A B : Matrix (Fin d) (Fin d) ℚ) (i j : Fin d) : RawRat :=
   rawRatListDot RawRat.zero (List.ofFn fun k ↦ A i k)
-    (rationalColumnOfRows (rationalMatrixRows B) j.1)
+    (rationalColumnOfRows (rationalMatrixRows B) j.val)
 
 theorem rawRationalMatrixMulCoordinate_value {d : ℕ}
     (A B : Matrix (Fin d) (Fin d) ℚ) (i j : Fin d) :
@@ -159,7 +159,7 @@ theorem rawRationalMatrixMulCoordinate_width_le_word {d : ℕ}
     rawRatWidth (rawRationalMatrixMulCoordinate A B i j) ≤
       (rationalMatrixMulCanonicalWord A B).length := by
   let row := List.ofFn fun k : Fin d ↦ A i k
-  let column := rationalColumnOfRows (rationalMatrixRows B) j.1
+  let column := rationalColumnOfRows (rationalMatrixRows B) j.val
   have hwidth := rawRatWidth_listDot_le RawRat.zero row column
   simp only [rawRatWidth_zero] at hwidth
   have hcost := rawRatListDotCost_le_codeLength row column
@@ -175,7 +175,7 @@ theorem rawRationalMatrixMulCoordinate_width_le_word {d : ℕ}
       (binaryListCode rationalEntryBinaryCode column).length ≤
         (rationalSquareMatrixRowsCode B).length := by
     simpa only [column, rationalSquareMatrixRowsCode] using!
-      rationalColumnOfRows_code_length_le j.1
+      rationalColumnOfRows_code_length_le j.val
         (rationalMatrixRows B) (rationalMatrixRows_haveColumn B j)
   have hcombined :
       1 + (binaryListCode rationalEntryBinaryCode row).length +
@@ -622,7 +622,7 @@ theorem machineRationalMatrixMulStep_semantics {d : ℕ}
         (binaryListCode (binaryListCode rationalEntryBinaryCode)
           (rationalMatrixMulRowsPrefix A B k).reverse)).take
         (machineRationalMatrixMulInputBound word).length) _ _ = _
-  rw [show finUnaryCode i = List.replicate i.1 true by rfl,
+  rw [show finUnaryCode i = List.replicate i.val true by rfl,
     machineRationalMatrixMulRowCode_encode]
   change machineRationalTransposeMulVectorPack _
       ((pair (binaryListCode rationalEntryBinaryCode

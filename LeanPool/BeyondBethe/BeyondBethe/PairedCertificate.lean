@@ -88,34 +88,18 @@ theorem selectorExponent_eq_sum_single
       ∑ j, Finsupp.single (h j, j) 1 := by
   classical
   ext ⟨c, j⟩
-  simp only [selectorExponent_apply, Finsupp.coe_finsetSum, Finset.sum_apply,
+  simp only [selectorExponent_apply, FunLike.coe_sum, Finset.sum_apply,
     Finsupp.single_apply, Prod.mk.injEq, Finset.sum_boole, Nat.cast_id]
-  by_cases hc : c = h j
-  · subst c
-    have hs : ({x : ι | h x = h j ∧ x = j} : Finset ι) = {j} := by
-      ext x
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and,
-        Finset.mem_singleton]
-      constructor
-      · intro hx
-        simpa using hx.2
-      · intro hx
-        have hxj : x = j := by simpa using hx
-        subst x
-        simp
-    rw [hs]
-    simp
-  · have hs : ({x : ι | h x = c ∧ x = j} : Finset ι) = ∅ := by
-      ext x
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-      constructor
-      · intro hx
-        have hxj : x = j := hx.2
-        subst x
-        exact (hc hx.1.symm).elim
-      · simp
-    rw [hs]
-    simp [hc]
+  have hs : ({x : ι | c = h x ∧ j = x} : Finset ι) =
+      if c = h j then {j} else ∅ := by
+    ext x
+    by_cases hx : x = j
+    · subst x
+      by_cases hc : c = h j <;> simp [hc]
+    · have hjx : j ≠ x := Ne.symm hx
+      split <;> simp_all
+  rw [hs]
+  split <;> simp
 
 theorem selectorExponent_degree
     {κ ι : Type*} [Fintype κ] [DecidableEq κ]
@@ -213,10 +197,10 @@ theorem columnSelector_coeff_selectorExponent
   rw [columnSelector, coeff_sum]
   simp only [coeff_monomial]
   have heq : ∀ h' : ι → κ,
-      (selectorExponent h' = selectorExponent h) ↔ h' = h := fun h' ↦
+      (selectorExponent h = selectorExponent h') ↔ h = h' := fun h' ↦
     (selectorExponent_injective.eq_iff)
   simp_rw [heq]
-  rw [Finset.sum_ite_eq' Finset.univ h]
+  rw [Finset.sum_ite_eq Finset.univ h]
   simp
 
 theorem columnSelector_support
@@ -230,8 +214,8 @@ theorem columnSelector_support
     rw [mem_support_iff, columnSelector, coeff_sum] at hd
     simp only [coeff_monomial] at hd
     obtain ⟨h, _, hh⟩ := Finset.exists_ne_zero_of_sum_ne_zero hd
-    by_cases heq : selectorExponent h = d
-    · exact Finset.mem_image.mpr ⟨h, Finset.mem_univ h, heq⟩
+    by_cases heq : d = selectorExponent h
+    · exact Finset.mem_image.mpr ⟨h, Finset.mem_univ h, heq.symm⟩
     · simp [heq] at hh
   · intro hd
     obtain ⟨h, _, rfl⟩ := Finset.mem_image.mp hd
@@ -297,8 +281,8 @@ theorem expandedClusterPolynomial_support
   rw [expandedClusterPolynomial, coeff_sum] at hd
   simp only [coeff_monomial] at hd
   obtain ⟨σ, _, hσ⟩ := Finset.exists_ne_zero_of_sum_ne_zero hd
-  by_cases heq : selectorExponent (C.clusterAssignment σ) = d
-  · exact ⟨σ, heq.symm⟩
+  by_cases heq : d = selectorExponent (C.clusterAssignment σ)
+  · exact ⟨σ, heq⟩
   · simp [heq] at hσ
 
 theorem columnSelector_coeff_of_mem_expandedClusterPolynomial
@@ -386,8 +370,8 @@ theorem pairPolynomial_coeff_two
     simp [Ne.symm hjk]
   calc
     (∑ e ∈ (Finset.univ : Finset ι).offDiag,
-        if Finsupp.single e.1 1 + Finsupp.single e.2 1 =
-            Finsupp.single j 1 + Finsupp.single k 1 then
+        if Finsupp.single j 1 + Finsupp.single k 1 =
+            Finsupp.single e.1 1 + Finsupp.single e.2 1 then
           u e.1 * v e.2 else 0) =
         ∑ e ∈ (Finset.univ : Finset ι).offDiag,
           if e = (j, k) ∨ e = (k, j) then u e.1 * v e.2 else 0 := by
@@ -395,13 +379,14 @@ theorem pairPolynomial_coeff_two
       intro e he
       have heNe : e.1 ≠ e.2 := (Finset.mem_offDiag.mp he).2.2
       have hiff :
-          (Finsupp.single e.1 1 + Finsupp.single e.2 1 =
-              Finsupp.single j 1 + Finsupp.single k 1) ↔
+          (Finsupp.single j 1 + Finsupp.single k 1 =
+              Finsupp.single e.1 1 + Finsupp.single e.2 1) ↔
             e = (j, k) ∨ e = (k, j) := by
+        refine eq_comm.trans ?_
         rw [single_add_single_one_eq_iff heNe hjk]
         simp only [Prod.ext_iff]
-      by_cases h : Finsupp.single e.1 1 + Finsupp.single e.2 1 =
-          Finsupp.single j 1 + Finsupp.single k 1
+      by_cases h : Finsupp.single j 1 + Finsupp.single k 1 =
+          Finsupp.single e.1 1 + Finsupp.single e.2 1
       · simp [h, hiff.mp h]
       · have hnot : ¬(e = (j, k) ∨ e = (k, j)) := fun heq ↦ h (hiff.mpr heq)
         simp [h, hnot]

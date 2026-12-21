@@ -245,10 +245,10 @@ dimensions and indices. -/
 def machineBetheFloorCutEntryCanonicalWord {m : ℕ}
     (i j : Fin (m + 1)) (a b : Fin m) (isHeight : Bool) : List Bool :=
   pair (List.replicate m true)
-    (pair (List.replicate i.1 true)
-      (pair (List.replicate j.1 true)
-        (pair (List.replicate a.1 true)
-          (pair (List.replicate b.1 true) [isHeight]))))
+    (pair (List.replicate i.val true)
+      (pair (List.replicate j.val true)
+        (pair (List.replicate a.val true)
+          (pair (List.replicate b.val true) [isHeight]))))
 
 @[simp] theorem machineBetheFloorCutEntryQueryLastRowBit_encode {m : ℕ}
     (i j : Fin (m + 1)) (a b : Fin m) (isHeight : Bool) :
@@ -263,7 +263,7 @@ def machineBetheFloorCutEntryCanonicalWord {m : ℕ}
     machineHeadBit_cons]
   by_cases hi : i = Fin.last m
   · simp [hi]
-  · have hval : i.1 ≠ m := by
+  · have hval : i.val ≠ m := by
       intro h
       apply hi
       apply Fin.ext
@@ -283,7 +283,7 @@ def machineBetheFloorCutEntryCanonicalWord {m : ℕ}
     machineHeadBit_cons]
   by_cases hj : j = Fin.last m
   · simp [hj]
-  · have hval : j.1 ≠ m := by
+  · have hval : j.val ≠ m := by
       intro h
       apply hj
       apply Fin.ext
@@ -304,7 +304,7 @@ def machineBetheFloorCutEntryCanonicalWord {m : ℕ}
   by_cases hai : a.castSucc = i
   · subst i
     simp
-  · have hval : a.1 ≠ i.1 := by
+  · have hval : a.val ≠ i.val := by
       intro h
       apply hai
       apply Fin.ext
@@ -325,7 +325,7 @@ def machineBetheFloorCutEntryCanonicalWord {m : ℕ}
   by_cases hbj : b.castSucc = j
   · subst j
     simp
-  · have hval : b.1 ≠ j.1 := by
+  · have hval : b.val ≠ j.val := by
       intro h
       apply hbj
       apply Fin.ext

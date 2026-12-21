@@ -72,12 +72,9 @@ private theorem storeUpdate_ready
       Dir3.right
   let queryWork := Function.update operandsWork tapes.update.entry.query queryTape
   let updateWork := Function.update queryWork tapes.update.replacement valueTape
-  have hqueryNat := Tape.init_move_right_hasBinaryNat
-    (RegisterStore.read store addressRegister)
-  have hvalueNat := Tape.init_move_right_hasBinaryNat
-    (RegisterStore.read store source)
-  have hqueryReplacement :
-      tapes.update.entry.query ≠ tapes.update.replacement :=
+  have hqueryNat := Tape.init_move_right_hasBinaryNat (RegisterStore.read store addressRegister)
+  have hvalueNat := Tape.init_move_right_hasBinaryNat (RegisterStore.read store source)
+  have hqueryReplacement : tapes.update.entry.query ≠ tapes.update.replacement :=
     tapes.update.ne (by decide)
   have hscanner : EntryScanReady tapes.update.entry
       (store.flatMap Entry.encode)
@@ -461,14 +458,11 @@ theorem indirectStoreInstructionTM_hoareTime_frame_internal
       hfinalOutput.trans hout⟩
   have hupdate := sparseStore_updateStage tapes store addressRegister source emittedBits
     initialWork inp₀ out₀ hcanonical hinitial hinput houtput
-  have hvalueUpdate := TM.seqTM_hoareTime
-    (TM.binaryCopyIntoTM tapes.rhs tapes.update.replacement tapes.update.found)
-    (entryUpdateTM tapes.update) hvalue
+  have hvalueUpdate := TM.seqTM_hoareTime _ _ hvalue
     (by
       rintro inp work out ⟨hinp, ⟨operandsWork, queryWork, hops,
         hqueryWork, hwork⟩, hout⟩
-      subst queryWork
-      subst work
+      subst queryWork work
       have hready := storeUpdate_ready tapes store addressRegister source
         initialWork operandsWork hinitial hops
       obtain ⟨hi, hw, ho⟩ := TM.phaseTransition_of_parked
@@ -483,11 +477,7 @@ theorem indirectStoreInstructionTM_hoareTime_frame_internal
       rw [hi, hw, ho]
       exact ⟨hinp, ⟨operandsWork, _, hops, rfl, rfl⟩, hout⟩)
     hupdate
-  have hqueryRest := TM.seqTM_hoareTime
-    (TM.binaryCopyIntoTM tapes.lhs tapes.update.entry.query tapes.update.found)
-    (TM.seqTM
-      (TM.binaryCopyIntoTM tapes.rhs tapes.update.replacement tapes.update.found)
-      (entryUpdateTM tapes.update)) hquery
+  have hqueryRest := TM.seqTM_hoareTime _ _ hquery
     (by
       rintro inp work out ⟨hinp, ⟨operandsWork, hops, hwork⟩, hout⟩
       subst work
@@ -514,14 +504,7 @@ theorem indirectStoreInstructionTM_hoareTime_frame_internal
       rw [hi, hw, ho]
       exact ⟨hinp, ⟨operandsWork, hops, rfl⟩, hout⟩)
     hvalueUpdate
-  have hall := TM.seqTM_hoareTime
-    (TM.seqTM (entryLookupStaticTM tapes.lhsLookup addressRegister)
-      (entryLookupStaticTM tapes.rhsLookup source))
-    (TM.seqTM
-      (TM.binaryCopyIntoTM tapes.lhs tapes.update.entry.query tapes.update.found)
-      (TM.seqTM
-        (TM.binaryCopyIntoTM tapes.rhs tapes.update.replacement tapes.update.found)
-        (entryUpdateTM tapes.update))) hoperands
+  have hall := TM.seqTM_hoareTime _ _ hoperands
     (by
       rintro inp work out ⟨hinp, hops, hout⟩
       have hvalues := storeOperands_values tapes store addressRegister source

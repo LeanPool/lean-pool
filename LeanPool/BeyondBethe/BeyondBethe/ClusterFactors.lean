@@ -87,14 +87,14 @@ theorem injectionPolynomial_fin_two
               simp [Fin.sum_univ_two, Fin.prod_univ_two]
     _ = ∑ p : {(a, b) : Fin n × Fin n | a ≠ b},
           monomial
-            (Finsupp.single p.1.1 1 + Finsupp.single p.1.2 1)
-            (B 0 p.1.1 * B 1 p.1.2) :=
+            (Finsupp.single p.val.1 1 + Finsupp.single p.val.2 1)
+            (B 0 p.val.1 * B 1 p.val.2) :=
       by
         simpa [e, Function.Embedding.twoEmbeddingEquiv] using
           Equiv.sum_comp e (fun p ↦
             monomial
-              (Finsupp.single p.1.1 1 + Finsupp.single p.1.2 1)
-              (B 0 p.1.1 * B 1 p.1.2))
+              (Finsupp.single p.val.1 1 + Finsupp.single p.val.2 1)
+              (B 0 p.val.1 * B 1 p.val.2))
     _ = ∑ p ∈ (Finset.univ : Finset (Fin n)).offDiag,
           monomial
             (Finsupp.single p.1 1 + Finsupp.single p.2 1)

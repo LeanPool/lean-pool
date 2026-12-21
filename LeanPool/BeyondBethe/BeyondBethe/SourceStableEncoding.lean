@@ -91,7 +91,7 @@ theorem multiaffine_eq_boolExpansion
       rw [ite_eq_right]
       intro h
       apply hTS
-      exact boolExponent_injective (h.trans hSd.symm)
+      exact boolExponent_injective (h.symm.trans hSd.symm)
     · intro hS
       exact (hS (Finset.mem_univ S)).elim
   · rw [coeff_eq_zero_of_not_squarefree hp hd, MvPolynomial.coeff_sum]
@@ -103,7 +103,7 @@ theorem multiaffine_eq_boolExpansion
     intro h
     apply hd
     intro i
-    rw [← h, boolExponent_apply]
+    rw [h, boolExponent_apply]
     cases S i <;> simp
 
 /-- The real squarefree monomial selected by the true coordinates of a Boolean vector. -/

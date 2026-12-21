@@ -99,7 +99,7 @@ theorem rationalMatrixRows_zero (d : ℕ) :
 entries are zero. -/
 def rationalDiagonalPrefixMatrix (d k : ℕ) (R : ℚ) :
     Matrix (Fin d) (Fin d) ℚ :=
-  fun i j ↦ if i = j ∧ i.1 < k then R else 0
+  fun i j ↦ if i = j ∧ i.val < k then R else 0
 
 @[simp] theorem rationalDiagonalPrefixMatrix_zero
     (d : ℕ) (R : ℚ) :

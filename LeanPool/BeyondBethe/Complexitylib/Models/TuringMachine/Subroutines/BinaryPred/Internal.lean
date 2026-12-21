@@ -633,21 +633,10 @@ private theorem binaryPredTM_borrow_run
         binaryPredTM_rewind_run (idx := idx) (List.replicate done true)
           inp₀ work₀ out₀ hinp hother hout done c₁ rfl hinput
           (fun i hi => by
-            change Function.update c.work idx target i = work₀ i
-            rw [Function.update_of_ne hi]
-            exact hwork i hi)
-          (by
-            change (Function.update c.work idx target idx).HasBinaryContent _
-            rw [Function.update_self]
-            exact htargetContent)
-          (by
-            change (Function.update c.work idx target idx).cells 0 = _
-            rw [Function.update_self]
-            exact htargetCell0)
-          (by
-            change (Function.update c.work idx target idx).head = done
-            rw [Function.update_self]
-            exact htargetHead)
+            simpa only [c₁, Function.update_of_ne hi] using hwork i hi)
+          (by simpa only [c₁, Function.update_self] using htargetContent)
+          (by simpa only [c₁, Function.update_self] using htargetCell0)
+          (by simpa only [c₁, Function.update_self] using htargetHead)
           houtput
       refine ⟨c', ?_, hhalt, hinput', hwork', ?_, hcell0', houtput'⟩
       · simpa [BinaryPred.steps, Nat.add_assoc] using
@@ -682,22 +671,10 @@ private theorem binaryPredTM_borrow_run
           obtain ⟨c', hreach, hhalt, hinput', hwork', hstring, hcell0', houtput'⟩ :=
             ih (done + 1) c₁ rfl hinput
               (fun i hi => by
-                change Function.update c.work idx target i = work₀ i
-                rw [Function.update_of_ne hi]
-                exact hwork i hi)
-              (by
-                change (Function.update c.work idx target idx).HasBinaryContent _
-                rw [Function.update_self]
-                exact htargetContent)
-              (by
-                change (Function.update c.work idx target idx).cells 0 = _
-                rw [Function.update_self]
-                exact htargetCell0)
-              (by
-                change (Function.update c.work idx target idx).head =
-                  (done + 1) + 1
-                rw [Function.update_self]
-                exact htargetHead)
+                simpa only [c₁, Function.update_of_ne hi] using hwork i hi)
+              (by simpa only [c₁, Function.update_self] using htargetContent)
+              (by simpa only [c₁, Function.update_self] using htargetCell0)
+              (by simpa only [c₁, Function.update_self] using htargetHead)
               houtput
           refine ⟨c', ?_, hhalt, hinput', hwork', ?_, hcell0', houtput'⟩
           · convert! TM.reachesIn.step hstep hreach using 1
@@ -768,22 +745,10 @@ private theorem binaryPredTM_borrow_run
                   (List.replicate done true ++ false :: next :: rest)
                   inp₀ work₀ out₀ hinp hother hout (done + 1) c₂ rfl hinput
                   (fun i hi => by
-                    change Function.update c.work idx target₂ i = work₀ i
-                    rw [Function.update_of_ne hi]
-                    exact hwork i hi)
-                  (by
-                    change (Function.update c.work idx target₂ idx)
-                      |>.HasBinaryContent _
-                    rw [Function.update_self]
-                    exact htarget₂Content)
-                  (by
-                    change (Function.update c.work idx target₂ idx).cells 0 = _
-                    rw [Function.update_self]
-                    exact htarget₂Cell0)
-                  (by
-                    change (Function.update c.work idx target₂ idx).head = done + 1
-                    rw [Function.update_self]
-                    exact htarget₂Head)
+                    simpa only [c₂, Function.update_of_ne hi] using hwork i hi)
+                  (by simpa only [c₂, Function.update_self] using htarget₂Content)
+                  (by simpa only [c₂, Function.update_self] using htarget₂Cell0)
+                  (by simpa only [c₂, Function.update_self] using htarget₂Head)
                   houtput
               have hprefix : (binaryPredTM idx).reachesIn 2 c c₂ := by
                 exact .step hstep (.step hcheck' .zero)

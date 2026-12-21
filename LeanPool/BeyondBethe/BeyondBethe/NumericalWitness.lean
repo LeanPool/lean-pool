@@ -41,7 +41,7 @@ noncomputable def explicitPairWitness
   let ρ := outsideMassTwo α a b
   let δa := 1 - α a
   let δb := 1 - α b
-  capacityWitnessMass ρ δa δb (fun l ↦ α l.1)
+  capacityWitnessMass ρ δa δb (fun l ↦ α l.val)
 
 /-- Logarithm of the explicit witness lower bound on `pairGain`. -/
 noncomputable def explicitPairWitnessLogGain
@@ -104,7 +104,7 @@ theorem cleanGainLowerBound_le_explicitPairWitnessLogGain
     (hρ1 : outsideMassTwo (pairAlpha X r s) a b < 1) :
     cleanGainLowerBound κ τ
         (outsideMassTwo (pairAlpha X r s) a b)
-        (fun l : OutsideColumn a b ↦ pairAlpha X r s l.1) ≤
+        (fun l : OutsideColumn a b ↦ pairAlpha X r s l.val) ≤
       explicitPairWitnessLogGain τ X r s a b := by
   let α := pairAlpha X r s
   let ρ := outsideMassTwo α a b
@@ -116,10 +116,10 @@ theorem cleanGainLowerBound_le_explicitPairWitnessLogGain
   let coeff := cleanWitnessCoefficient Ur Us a b
   have hcore := fourCoreTransfer_lower hτ hXint hcost
   have hδpos := pairAlpha_coreDeficit_pos hX hXint hrs hab hρ
-  have hαpos : ∀ l : OutsideColumn a b, 0 < α l.1 := by
+  have hαpos : ∀ l : OutsideColumn a b, 0 < α l.val := by
     intro l
-    exact add_pos ((hXint r).2 l.1).1 ((hXint s).2 l.1).1
-  have hαsum : ∑ l : OutsideColumn a b, α l.1 = ρ :=
+    exact add_pos ((hXint r).2 l.val).1 ((hXint s).2 l.val).1
+  have hαsum : ∑ l : OutsideColumn a b, α l.val = ρ :=
     sum_outsideColumn_eq_outsideMassTwo α a b
   have hδsum : δa + δb = ρ := by
     have hsplit := twoCore_add_outsideMassTwo_eq_sum α hab
@@ -130,9 +130,9 @@ theorem cleanGainLowerBound_le_explicitPairWitnessLogGain
   have houtside :
       -τ * ρ * Real.log 2 +
           (1 + τ) *
-            (∑ l : OutsideColumn a b, α l.1 * Real.log (α l.1)) ≤
+            (∑ l : OutsideColumn a b, α l.val * Real.log (α l.val)) ≤
         ∑ l : OutsideColumn a b,
-          α l.1 * Real.log (Ur l.1 + Us l.1) := by
+          α l.val * Real.log (Ur l.val + Us l.val) := by
     exact sum_alpha_log_pairTransfer_lower (a := a) (b := b)
       hτ (hXint r) (hXint s)
       (by simpa only [α, ρ, pairAlpha] using hαsum)
@@ -141,7 +141,7 @@ theorem cleanGainLowerBound_le_explicitPairWitnessLogGain
   have hcertificateLower :
       (1 - ρ) * Real.log ((2 * (Real.exp (-κ)) ^ 2) / (1 - ρ)) +
           ρ * Real.log (Real.exp (-κ)) - τ * ρ * Real.log 2 +
-          τ * (∑ l : OutsideColumn a b, α l.1 * Real.log (α l.1)) -
+          τ * (∑ l : OutsideColumn a b, α l.val * Real.log (α l.val)) -
           δa * Real.log (δa / ρ) - δb * Real.log (δb / ρ) ≤
         entropyCapacityCertificate θ coeff := by
     dsimp only [θ, coeff, explicitPairWitness, α, ρ, δa, δb,
@@ -161,7 +161,7 @@ theorem cleanGainLowerBound_le_explicitPairWitnessLogGain
       (∑ j, (1 - α j) * Real.log (1 - α j)) =
         δa * Real.log δa + δb * Real.log δb +
           ∑ l : OutsideColumn a b,
-            (1 - α l.1) * Real.log (1 - α l.1) := by
+            (1 - α l.val) * Real.log (1 - α l.val) := by
     have hsplit := twoCore_add_outsideMassTwo_eq_sum
       (fun j ↦ (1 - α j) * Real.log (1 - α j)) hab
     rw [← sum_outsideColumn_eq_outsideMassTwo] at hsplit
@@ -169,15 +169,15 @@ theorem cleanGainLowerBound_le_explicitPairWitnessLogGain
     exact hsplit.symm
   have houtsideFactor :
       -ρ ≤ ∑ l : OutsideColumn a b,
-        (1 - α l.1) * Real.log (1 - α l.1) := by
+        (1 - α l.val) * Real.log (1 - α l.val) := by
     calc
-      -ρ = ∑ l : OutsideColumn a b, -α l.1 := by
+      -ρ = ∑ l : OutsideColumn a b, -α l.val := by
         rw [Finset.sum_neg_distrib, hαsum]
       _ ≤ ∑ l : OutsideColumn a b,
-          (1 - α l.1) * Real.log (1 - α l.1) := by
+          (1 - α l.val) * Real.log (1 - α l.val) := by
         apply Finset.sum_le_sum
         intro l _
-        exact neg_alpha_le_one_sub_mul_log (hαlt l.1)
+        exact neg_alpha_le_one_sub_mul_log (hαlt l.val)
   have hsumLower :
       δa * Real.log δa + δb * Real.log δb - ρ ≤
         ∑ j, (1 - α j) * Real.log (1 - α j) := by
@@ -252,7 +252,7 @@ theorem coreLowerBound_le_explicitPairWitnessLogGain_of_zeroLeakage
       exact isEmptyElim l
     exact hj.elim (fun h ↦ h ▸ ha) (fun h ↦ h ▸ hb)
   have hθ : explicitPairWitness X r s a b =
-      capacityWitnessMass 0 0 0 (fun l : OutsideColumn a b ↦ α l.1) := by
+      capacityWitnessMass 0 0 0 (fun l : OutsideColumn a b ↦ α l.val) := by
     simp only [explicitPairWitness]
     rw [show outsideMassTwo (pairAlpha X r s) a b = 0 from hzero]
     rw [show 1 - pairAlpha X r s a = 0 by
@@ -427,7 +427,7 @@ theorem explicitPairWitnessLogGain_le_log_pairGain_of_zeroLeakage
       exact isEmptyElim l
     exact hj.elim (fun h ↦ h ▸ ha) (fun h ↦ h ▸ hb)
   have hθ : explicitPairWitness X r s a b =
-      capacityWitnessMass 0 0 0 (fun l : OutsideColumn a b ↦ α l.1) := by
+      capacityWitnessMass 0 0 0 (fun l : OutsideColumn a b ↦ α l.val) := by
     simp only [explicitPairWitness]
     rw [show outsideMassTwo (pairAlpha X r s) a b = 0 from hzero]
     rw [show 1 - pairAlpha X r s a = 0 by

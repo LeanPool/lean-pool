@@ -923,7 +923,7 @@ def machineDirectedObjectiveSumCanonicalState {m : ℕ}
     (i j : Fin (m + 1)) (acc : RawRat) (done : Bool)
     (bound : List Bool) : List Bool :=
   machineDirectedObjectiveSumPack
-    (List.replicate i.1 true) (List.replicate j.1 true)
+    (List.replicate i.val true) (List.replicate j.val true)
     (rawRatBinaryCode acc) bound [done]
     (machineDirectedObjectiveSumCanonicalWord tau A y p)
 
@@ -935,7 +935,7 @@ def machineDirectedObjectiveSumCanonicalState {m : ℕ}
     machineDirectedObjectiveSumRow
         (machineDirectedObjectiveSumCanonicalState
           tau A y p i j acc done bound) =
-      List.replicate i.1 true := by
+      List.replicate i.val true := by
   simp [machineDirectedObjectiveSumCanonicalState]
 
 @[simp] theorem machineDirectedObjectiveSumColumn_canonicalState {m : ℕ}
@@ -946,7 +946,7 @@ def machineDirectedObjectiveSumCanonicalState {m : ℕ}
     machineDirectedObjectiveSumColumn
         (machineDirectedObjectiveSumCanonicalState
           tau A y p i j acc done bound) =
-      List.replicate j.1 true := by
+      List.replicate j.val true := by
   simp [machineDirectedObjectiveSumCanonicalState]
 
 @[simp] theorem machineDirectedObjectiveSumAcc_canonicalState {m : ℕ}
@@ -1069,8 +1069,8 @@ def machineDirectedObjectiveSumCanonicalState {m : ℕ}
     machineDirectedObjectiveSumMatrixEntryInput
         (machineDirectedObjectiveSumCanonicalState
           tau A y p i j acc done bound) =
-      pair (List.replicate i.1 true)
-        (pair (List.replicate j.1 true)
+      pair (List.replicate i.val true)
+        (pair (List.replicate j.val true)
           (rationalMatrixBinaryEncoding.encode ⟨m + 1, A⟩)) := by
   simp [machineDirectedObjectiveSumMatrixEntryInput]
 
@@ -1697,7 +1697,7 @@ def machineDirectedObjectiveSumSemanticCode {m : ℕ}
     machineUnaryRulersEqualBit_replicate]
   by_cases hi : i = Fin.last m
   · simp [hi]
-  · have hval : i.1 ≠ m := by
+  · have hval : i.val ≠ m := by
       intro h
       apply hi
       apply Fin.ext
@@ -1720,7 +1720,7 @@ def machineDirectedObjectiveSumSemanticCode {m : ℕ}
     machineUnaryRulersEqualBit_replicate]
   by_cases hj : j = Fin.last m
   · simp [hj]
-  · have hval : j.1 ≠ m := by
+  · have hval : j.val ≠ m := by
       intro h
       apply hj
       apply Fin.ext
@@ -1774,7 +1774,7 @@ theorem machineDirectedObjectiveSumNextRow_canonicalState
     machineDirectedObjectiveSumNextRow
         (machineDirectedObjectiveSumCanonicalState
           tau A y p i j acc done bound) =
-      List.replicate (betheFloorScanNextFin i).1 true := by
+      List.replicate (betheFloorScanNextFin i).val true := by
   rw [machineDirectedObjectiveSumNextRow,
     machineDirectedObjectiveSumRow_canonicalState,
     machineDirectedObjectiveSumBound_canonicalState,
@@ -1783,12 +1783,12 @@ theorem machineDirectedObjectiveSumNextRow_canonicalState
   apply (List.take_eq_self_iff _).mpr
   simp only [List.length_append, List.length_replicate,
     List.length_singleton]
-  have hval : i.1 ≠ m := by
+  have hval : i.val ≠ m := by
     intro h
     apply hi
     apply Fin.ext
     simpa using! h
-  have : i.1 + 1 ≤ m := by omega
+  have : i.val + 1 ≤ m := by omega
   omega
 
 theorem machineDirectedObjectiveSumNextColumn_canonicalState
@@ -1801,7 +1801,7 @@ theorem machineDirectedObjectiveSumNextColumn_canonicalState
     machineDirectedObjectiveSumNextColumn
         (machineDirectedObjectiveSumCanonicalState
           tau A y p i j acc done bound) =
-      List.replicate (betheFloorScanNextFin j).1 true := by
+      List.replicate (betheFloorScanNextFin j).val true := by
   rw [machineDirectedObjectiveSumNextColumn,
     machineDirectedObjectiveSumColumn_canonicalState,
     machineDirectedObjectiveSumBound_canonicalState,
@@ -1810,12 +1810,12 @@ theorem machineDirectedObjectiveSumNextColumn_canonicalState
   apply (List.take_eq_self_iff _).mpr
   simp only [List.length_append, List.length_replicate,
     List.length_singleton]
-  have hval : j.1 ≠ m := by
+  have hval : j.val ≠ m := by
     intro h
     apply hj
     apply Fin.ext
     simpa using! h
-  have : j.1 + 1 ≤ m := by omega
+  have : j.val + 1 ≤ m := by omega
   omega
 
 theorem machineDirectedObjectiveSumFinish_canonicalState
