@@ -143,13 +143,13 @@ theorem freeTriangleOrder_affineIndependent (T : M.Triangle) (k : Fin 3) :
   exact (M.orderedVertex_affineIndependent T).comp_embedding (Equiv.swap 2 k).toEmbedding
 
 theorem range_freeTriangleOrder (T : M.Triangle) (k : Fin 3) :
-    Set.range (M.freeTriangleOrder T k) = M.position '' (T.1 : Set M.Vertex) := by
+    Set.range (M.freeTriangleOrder T k) = M.position '' (T.val : Set M.Vertex) := by
   change Set.range ((M.position ∘ M.orderedVertex T) ∘ Equiv.swap 2 k) = _
   rw [EquivLike.range_comp]
   rw [Set.range_comp, M.range_orderedVertex T]
 
 theorem triangle_eq_orderedVertices (T : M.Triangle) :
-    T.1 = {M.orderedVertex T 0, M.orderedVertex T 1, M.orderedVertex T 2} := by
+    T.val = {M.orderedVertex T 0, M.orderedVertex T 1, M.orderedVertex T 2} := by
   ext v
   constructor
   · intro hv
@@ -166,7 +166,7 @@ theorem triangle_eq_orderedVertices (T : M.Triangle) :
     · exact M.orderedVertex_mem T 2
 
 theorem triangleEdges_eq_orderedEdges (T : M.Triangle) :
-    M.triangleEdges T.1 =
+    M.triangleEdges T.val =
       {{M.orderedVertex T 0, M.orderedVertex T 1},
         {M.orderedVertex T 0, M.orderedVertex T 2},
         {M.orderedVertex T 1, M.orderedVertex T 2}} := by
@@ -199,13 +199,13 @@ theorem triangleEdges_eq_orderedEdges (T : M.Triangle) :
 
 /-- Moise's first free-triangle case: the frontier meets the triangle in exactly its base edge. -/
 def IsOneEdgeFreeTriangle (T : M.Triangle) (k : Fin 3) : Prop :=
-  frontier M.toPlaneComplex.support ∩ M.triangleCarrier T.1 =
+  frontier M.toPlaneComplex.support ∩ M.triangleCarrier T.val =
     segment ℝ (M.freeTriangleOrder T k 0) (M.freeTriangleOrder T k 1)
 
 /-- Moise's second free-triangle case: the frontier meets the triangle in exactly the two edges
 through the apex. -/
 def IsTwoEdgeFreeTriangle (T : M.Triangle) (k : Fin 3) : Prop :=
-  frontier M.toPlaneComplex.support ∩ M.triangleCarrier T.1 =
+  frontier M.toPlaneComplex.support ∩ M.triangleCarrier T.val =
     segment ℝ (M.freeTriangleOrder T k 0) (M.freeTriangleOrder T k 2) ∪
       segment ℝ (M.freeTriangleOrder T k 1) (M.freeTriangleOrder T k 2)
 
@@ -270,7 +270,7 @@ theorem freeTriangleBaseEdge_card (T : M.Triangle) (k : Fin 3) :
   decide
 
 theorem freeTriangleBaseEdge_subset (T : M.Triangle) (k : Fin 3) :
-    M.freeTriangleBaseEdge T k ⊆ T.1 := by
+    M.freeTriangleBaseEdge T k ⊆ T.val := by
   intro v hv
   obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp hv
   exact M.orderedVertex_mem T i
@@ -278,7 +278,7 @@ theorem freeTriangleBaseEdge_subset (T : M.Triangle) (k : Fin 3) :
 theorem freeTriangleBaseEdge_mem_edges (T : M.Triangle) (k : Fin 3) :
     M.freeTriangleBaseEdge T k ∈ M.edges := by
   apply Finset.mem_biUnion.mpr
-  exact ⟨T.1, T.2, Finset.mem_powersetCard.mpr
+  exact ⟨T.val, T.property, Finset.mem_powersetCard.mpr
     ⟨M.freeTriangleBaseEdge_subset T k, M.freeTriangleBaseEdge_card T k⟩⟩
 
 theorem freeTriangleApexEdge0_card (T : M.Triangle) (k : Fin 3) :
@@ -292,13 +292,13 @@ theorem freeTriangleApexEdge1_card (T : M.Triangle) (k : Fin 3) :
   exact (M.orderedVertex_injective T).ne <| (Equiv.swap 2 k).injective.ne (by decide)
 
 theorem freeTriangleApexEdge0_subset (T : M.Triangle) (k : Fin 3) :
-    M.freeTriangleApexEdge0 T k ⊆ T.1 := by
+    M.freeTriangleApexEdge0 T k ⊆ T.val := by
   intro v hv
   simp only [freeTriangleApexEdge0, Finset.mem_insert, Finset.mem_singleton] at hv
   rcases hv with rfl | rfl <;> exact M.orderedVertex_mem T _
 
 theorem freeTriangleApexEdge1_subset (T : M.Triangle) (k : Fin 3) :
-    M.freeTriangleApexEdge1 T k ⊆ T.1 := by
+    M.freeTriangleApexEdge1 T k ⊆ T.val := by
   intro v hv
   simp only [freeTriangleApexEdge1, Finset.mem_insert, Finset.mem_singleton] at hv
   rcases hv with rfl | rfl <;> exact M.orderedVertex_mem T _
@@ -306,13 +306,13 @@ theorem freeTriangleApexEdge1_subset (T : M.Triangle) (k : Fin 3) :
 theorem freeTriangleApexEdge0_mem_edges (T : M.Triangle) (k : Fin 3) :
     M.freeTriangleApexEdge0 T k ∈ M.edges := by
   apply Finset.mem_biUnion.mpr
-  exact ⟨T.1, T.2, Finset.mem_powersetCard.mpr
+  exact ⟨T.val, T.property, Finset.mem_powersetCard.mpr
     ⟨M.freeTriangleApexEdge0_subset T k, M.freeTriangleApexEdge0_card T k⟩⟩
 
 theorem freeTriangleApexEdge1_mem_edges (T : M.Triangle) (k : Fin 3) :
     M.freeTriangleApexEdge1 T k ∈ M.edges := by
   apply Finset.mem_biUnion.mpr
-  exact ⟨T.1, T.2, Finset.mem_powersetCard.mpr
+  exact ⟨T.val, T.property, Finset.mem_powersetCard.mpr
     ⟨M.freeTriangleApexEdge1_subset T k, M.freeTriangleApexEdge1_card T k⟩⟩
 
 theorem image_freeTriangleBaseEdge (T : M.Triangle) (k : Fin 3) :
@@ -368,7 +368,7 @@ theorem freeTriangleApexEdge1_carrier (T : M.Triangle) (k : Fin 3) :
   exact convexHull_pair _ _
 
 theorem triangleEdges_eq_freeTriangleEdges (T : M.Triangle) (k : Fin 3) :
-    M.triangleEdges T.1 =
+    M.triangleEdges T.val =
       {M.freeTriangleBaseEdge T k, M.freeTriangleApexEdge0 T k,
         M.freeTriangleApexEdge1 T k} := by
   rw [M.triangleEdges_eq_orderedEdges T]
@@ -401,7 +401,7 @@ theorem triangleEdges_eq_freeTriangleEdges (T : M.Triangle) (k : Fin 3) :
 
 /-- Every triangle vertex lies on one of the two apex edges. -/
 theorem triangleVertex_mem_freeTriangleApexEdges (T : M.Triangle) (k : Fin 3)
-    {v : M.Vertex} (hv : v ∈ T.1) :
+    {v : M.Vertex} (hv : v ∈ T.val) :
     M.position v ∈
       segment ℝ (M.freeTriangleOrder T k 0) (M.freeTriangleOrder T k 2) ∪
         segment ℝ (M.freeTriangleOrder T k 1) (M.freeTriangleOrder T k 2) := by
@@ -417,13 +417,13 @@ theorem triangleVertex_mem_freeTriangleApexEdges (T : M.Triangle) (k : Fin 3)
 /-- The frontier of a maximal triangle is covered by the base and the two apex edges in every
 Figure 3.3 ordering. -/
 theorem frontier_triangleCarrier_subset_freeTriangleEdges (T : M.Triangle) (k : Fin 3) :
-    frontier (M.triangleCarrier T.1) ⊆
+    frontier (M.triangleCarrier T.val) ⊆
       segment ℝ (M.freeTriangleOrder T k 0) (M.freeTriangleOrder T k 1) ∪
         (segment ℝ (M.freeTriangleOrder T k 0) (M.freeTriangleOrder T k 2) ∪
           segment ℝ (M.freeTriangleOrder T k 1) (M.freeTriangleOrder T k 2)) := by
   intro p hp
-  obtain ⟨e, hecard, heT, hpe⟩ := M.exists_edge_of_mem_frontier_triangle T.2 hp
-  have he : e ∈ M.triangleEdges T.1 :=
+  obtain ⟨e, hecard, heT, hpe⟩ := M.exists_edge_of_mem_frontier_triangle T.property hp
+  have he : e ∈ M.triangleEdges T.val :=
     Finset.mem_powersetCard.mpr ⟨heT, hecard⟩
   have hcarrier (a b : M.Vertex) :
       convexHull ℝ (M.position '' (({a, b} : Finset M.Vertex) : Set M.Vertex)) =
@@ -522,15 +522,15 @@ theorem freeTriangleBaseSegment_eq_oppositeEdgeCarrier (T : M.Triangle) (k : Fin
     Finset.coe_singleton, convexHull_pair]
 
 theorem isGeometricallyFreeTriangle_of_boundaryEdges_card_one (T : M.Triangle)
-    (hvertices : M.HasNoIsolatedFrontierVertex T.1)
-    (hcard : (M.boundaryEdges T.1).card = 1) :
+    (hvertices : M.HasNoIsolatedFrontierVertex T.val)
+    (hcard : (M.boundaryEdges T.val).card = 1) :
     M.IsGeometricallyFreeTriangle T := by
   obtain ⟨e, hboundary⟩ := Finset.card_eq_one.mp hcard
-  have heMem : e ∈ M.boundaryEdges T.1 := by rw [hboundary]; simp
+  have heMem : e ∈ M.boundaryEdges T.val := by rw [hboundary]; simp
   have heData := M.mem_boundaryEdges_iff.mp heMem
   obtain ⟨k, hedge⟩ := M.exists_oppositeEdgePoints_eq T heData.1 heData.2.1
   refine ⟨k, Or.inl ?_⟩
-  rw [IsOneEdgeFreeTriangle, M.frontier_inter_triangleCarrier_eq_boundaryEdges T.2 hvertices,
+  rw [IsOneEdgeFreeTriangle, M.frontier_inter_triangleCarrier_eq_boundaryEdges T.property hvertices,
     hboundary]
   simp only [Finset.mem_singleton, Set.iUnion_iUnion_eq_left]
   rw [M.freeTriangleBaseSegment_eq_oppositeEdgeCarrier T k, hedge, Finset.coe_image]
@@ -538,25 +538,25 @@ theorem isGeometricallyFreeTriangle_of_boundaryEdges_card_one (T : M.Triangle)
 /-- Moise's second free-triangle case: if exactly two edges of a triangle lie on the mesh
 frontier, their common endpoint can be chosen as the apex of the Figure 3.3 move. -/
 theorem isGeometricallyFreeTriangle_of_boundaryEdges_card_two (T : M.Triangle)
-    (hvertices : M.HasNoIsolatedFrontierVertex T.1)
-    (hcard : (M.boundaryEdges T.1).card = 2) :
+    (hvertices : M.HasNoIsolatedFrontierVertex T.val)
+    (hcard : (M.boundaryEdges T.val).card = 2) :
     M.IsGeometricallyFreeTriangle T := by
-  have hproper : M.boundaryEdges T.1 ⊂ M.triangleEdges T.1 := by
+  have hproper : M.boundaryEdges T.val ⊂ M.triangleEdges T.val := by
     refine Finset.ssubset_iff_subset_ne.mpr
-      ⟨M.boundaryEdges_subset_triangleEdges T.1, ?_⟩
+      ⟨M.boundaryEdges_subset_triangleEdges T.val, ?_⟩
     intro heq
     have := congrArg Finset.card heq
-    rw [hcard, M.card_triangleEdges T.2] at this
+    rw [hcard, M.card_triangleEdges T.property] at this
     omega
   obtain ⟨e, heTriangle, heBoundary⟩ := Finset.exists_of_ssubset hproper
   have heData := Finset.mem_powersetCard.mp heTriangle
   obtain ⟨k, hedge⟩ := M.exists_oppositeEdgePoints_eq T heData.1 heData.2
-  have hboundary : M.boundaryEdges T.1 = (M.triangleEdges T.1).erase e := by
+  have hboundary : M.boundaryEdges T.val = (M.triangleEdges T.val).erase e := by
     apply Finset.eq_of_subset_of_card_le
     · intro d hd
       exact Finset.mem_erase.mpr
-        ⟨fun hde => heBoundary (hde ▸ hd), M.boundaryEdges_subset_triangleEdges T.1 hd⟩
-    · rw [hcard, Finset.card_erase_of_mem heTriangle, M.card_triangleEdges T.2]
+        ⟨fun hde => heBoundary (hde ▸ hd), M.boundaryEdges_subset_triangleEdges T.val hd⟩
+    · rw [hcard, Finset.card_erase_of_mem heTriangle, M.card_triangleEdges T.property]
   have h01 : M.orderedVertex T 0 ≠ M.orderedVertex T 1 :=
     (M.orderedVertex_injective T).ne (by decide)
   have h02 : M.orderedVertex T 0 ≠ M.orderedVertex T 2 :=
@@ -612,7 +612,7 @@ theorem isGeometricallyFreeTriangle_of_boundaryEdges_card_two (T : M.Triangle)
       · exact ⟨b, Or.inr rfl, hp⟩
   refine ⟨k, Or.inr ?_⟩
   rw [IsTwoEdgeFreeTriangle,
-    M.frontier_inter_triangleCarrier_eq_boundaryEdges T.2 hvertices, hboundary]
+    M.frontier_inter_triangleCarrier_eq_boundaryEdges T.property hvertices, hboundary]
   fin_cases k
   · have he : e = {M.orderedVertex T 1, M.orderedVertex T 2} := by
       apply Finset.image_injective M.position_injective
@@ -712,16 +712,16 @@ theorem isGeometricallyFreeTriangle_of_boundaryEdges_card_two (T : M.Triangle)
 an edge-neighbor and no isolated frontier vertex, its frontier trace is one of the two
 configurations in Figure 3.3. -/
 theorem isGeometricallyFreeTriangle_of_isFreeTriangle
-    (T U : M.Triangle) (hfree : M.IsFreeTriangle T.1)
-    (hne : T.1 ≠ U.1) (hneighbors : M.AreEdgeNeighbors T.1 U.1)
-    (hvertices : M.HasNoIsolatedFrontierVertex T.1) :
+    (T U : M.Triangle) (hfree : M.IsFreeTriangle T.val)
+    (hne : T.val ≠ U.val) (hneighbors : M.AreEdgeNeighbors T.val U.val)
+    (hvertices : M.HasNoIsolatedFrontierVertex T.val) :
     M.IsGeometricallyFreeTriangle T := by
   have hnonempty := M.boundaryEdges_nonempty_of_isFreeTriangle hfree
-  have hle : (M.boundaryEdges T.1).card ≤ 2 :=
-    M.card_boundaryEdges_le_two_of_neighbor T.2 U.2 hne hneighbors
-  have hcases : (M.boundaryEdges T.1).card = 1 ∨
-      (M.boundaryEdges T.1).card = 2 := by
-    have hpos : 0 < (M.boundaryEdges T.1).card := Finset.card_pos.mpr hnonempty
+  have hle : (M.boundaryEdges T.val).card ≤ 2 :=
+    M.card_boundaryEdges_le_two_of_neighbor T.property U.property hne hneighbors
+  have hcases : (M.boundaryEdges T.val).card = 1 ∨
+      (M.boundaryEdges T.val).card = 2 := by
+    have hpos : 0 < (M.boundaryEdges T.val).card := Finset.card_pos.mpr hnonempty
     omega
   rcases hcases with hcard | hcard
   · exact M.isGeometricallyFreeTriangle_of_boundaryEdges_card_one T hvertices hcard
@@ -731,33 +731,33 @@ theorem isGeometricallyFreeTriangle_of_isFreeTriangle
 weakly free triangle is not one of the Figure 3.3 configurations, it has one boundary edge and
 an isolated opposite boundary vertex; the other two edges are the cutting diagonals. -/
 theorem exists_cutting_diagonal_configuration
-    (T U : M.Triangle) (hfree : M.IsFreeTriangle T.1)
-    (hne : T.1 ≠ U.1) (hneighbors : M.AreEdgeNeighbors T.1 U.1)
-    (hnot : ¬M.HasNoIsolatedFrontierVertex T.1) :
+    (T U : M.Triangle) (hfree : M.IsFreeTriangle T.val)
+    (hne : T.val ≠ U.val) (hneighbors : M.AreEdgeNeighbors T.val U.val)
+    (hnot : ¬M.HasNoIsolatedFrontierVertex T.val) :
     ∃ a b v : M.Vertex,
       a ≠ b ∧ v ≠ a ∧ v ≠ b ∧
-      T.1 = {a, b, v} ∧ M.boundaryEdges T.1 = {{a, b}} ∧
+      T.val = {a, b, v} ∧ M.boundaryEdges T.val = {{a, b}} ∧
       M.position v ∈ frontier M.toPlaneComplex.support := by
   rw [HasNoIsolatedFrontierVertex] at hnot
   push Not at hnot
   obtain ⟨v, hvFrontier, hvTriangle, hvBoundary⟩ := hnot
-  have hvT : v ∈ T.1 :=
+  have hvT : v ∈ T.val :=
     M.vertex_mem_triangle_of_frontier_not_mem_boundaryEdges T v hvFrontier hvTriangle hvBoundary
   have hnonempty := M.boundaryEdges_nonempty_of_isFreeTriangle hfree
-  have hle : (M.boundaryEdges T.1).card ≤ 2 :=
-    M.card_boundaryEdges_le_two_of_neighbor T.2 U.2 hne hneighbors
-  have hcardCases : (M.boundaryEdges T.1).card = 1 ∨
-      (M.boundaryEdges T.1).card = 2 := by
-    have hpos : 0 < (M.boundaryEdges T.1).card := Finset.card_pos.mpr hnonempty
+  have hle : (M.boundaryEdges T.val).card ≤ 2 :=
+    M.card_boundaryEdges_le_two_of_neighbor T.property U.property hne hneighbors
+  have hcardCases : (M.boundaryEdges T.val).card = 1 ∨
+      (M.boundaryEdges T.val).card = 2 := by
+    have hpos : 0 < (M.boundaryEdges T.val).card := Finset.card_pos.mpr hnonempty
     omega
-  have hcard : (M.boundaryEdges T.1).card = 1 := by
+  have hcard : (M.boundaryEdges T.val).card = 1 := by
     rcases hcardCases with hcard | hcard
     · exact hcard
     · exfalso
       obtain ⟨e, f, hef, hboundary⟩ := Finset.card_eq_two.mp hcard
-      have heMem : e ∈ M.boundaryEdges T.1 := by rw [hboundary]; simp only [Finset.mem_insert,
+      have heMem : e ∈ M.boundaryEdges T.val := by rw [hboundary]; simp only [Finset.mem_insert,
         Finset.mem_singleton, true_or]
-      have hfMem : f ∈ M.boundaryEdges T.1 := by rw [hboundary]; simp only [Finset.mem_insert,
+      have hfMem : f ∈ M.boundaryEdges T.val := by rw [hboundary]; simp only [Finset.mem_insert,
         Finset.mem_singleton, or_true]
       have heData := M.mem_boundaryEdges_iff.mp heMem
       have hfData := M.mem_boundaryEdges_iff.mp hfMem
@@ -767,19 +767,19 @@ theorem exists_cutting_diagonal_configuration
       have hvNotF : v ∉ f := by
         intro hvf
         exact hvBoundary f hfMem (subset_convexHull ℝ _ ⟨v, hvf, rfl⟩)
-      have heraseCard : (T.1.erase v).card = 2 := by
-        rw [Finset.card_erase_of_mem hvT, M.card_triangle T.1 T.2]
-      have heErase : e = T.1.erase v :=
+      have heraseCard : (T.val.erase v).card = 2 := by
+        rw [Finset.card_erase_of_mem hvT, M.card_triangle T.val T.property]
+      have heErase : e = T.val.erase v :=
         Finset.eq_of_subset_of_card_le
           (fun w hw => Finset.mem_erase.mpr ⟨fun hwv => hvNotE (hwv ▸ hw), heData.1 hw⟩)
           (by rw [heData.2.1, heraseCard])
-      have hfErase : f = T.1.erase v :=
+      have hfErase : f = T.val.erase v :=
         Finset.eq_of_subset_of_card_le
           (fun w hw => Finset.mem_erase.mpr ⟨fun hwv => hvNotF (hwv ▸ hw), hfData.1 hw⟩)
           (by rw [hfData.2.1, heraseCard])
       exact hef (heErase.trans hfErase.symm)
   obtain ⟨e, hboundary⟩ := Finset.card_eq_one.mp hcard
-  have heMem : e ∈ M.boundaryEdges T.1 := by rw [hboundary]; simp only [Finset.mem_singleton]
+  have heMem : e ∈ M.boundaryEdges T.val := by rw [hboundary]; simp only [Finset.mem_singleton]
   have heData := M.mem_boundaryEdges_iff.mp heMem
   have hvNotE : v ∉ e := by
     intro hve
@@ -789,7 +789,7 @@ theorem exists_cutting_diagonal_configuration
     true_or])
   have hvb : v ≠ b := fun h => hvNotE (h ▸ by simp only [Finset.mem_insert, Finset.mem_singleton,
     or_true])
-  have htriangle : T.1 = {a, b, v} := by
+  have htriangle : T.val = {a, b, v} := by
     symm
     apply Finset.eq_of_subset_of_card_le
     · intro w hw
@@ -798,7 +798,7 @@ theorem exists_cutting_diagonal_configuration
       · exact heData.1 (by simp only [Finset.mem_insert, Finset.mem_singleton, true_or])
       · exact heData.1 (by simp only [Finset.mem_insert, Finset.mem_singleton, or_true])
       · exact hvT
-    · rw [M.card_triangle T.1 T.2]
+    · rw [M.card_triangle T.val T.property]
       have hcardTriple : ({a, b, v} : Finset M.Vertex).card = 3 := by
         simp only [Finset.mem_insert, hab, Finset.mem_singleton, Ne.symm hva, or_self,
           not_false_eq_true,
@@ -819,7 +819,7 @@ noncomputable def freeTriangleAffineEquiv (T : M.Triangle) (k : Fin 3) : Plane �
 
 theorem freeTriangleAffineEquiv_image_triangle (T : M.Triangle) (k : Fin 3) :
     M.freeTriangleAffineEquiv T k '' convexHull ℝ (Set.range kiteTrianglePosition) =
-      M.triangleCarrier T.1 := by
+      M.triangleCarrier T.val := by
   rw [triangleCarrier, ← M.range_freeTriangleOrder T k]
   exact triangleAffineEquiv_image_convexHull kiteTrianglePosition (M.freeTriangleOrder T k)
     kiteTrianglePosition_affineIndependent (M.freeTriangleOrder_affineIndependent T k)
@@ -828,7 +828,7 @@ theorem freeTriangleAffineEquiv_image_triangle (T : M.Triangle) (k : Fin 3) :
 thin transported kites, except possibly at the two base endpoints. -/
 theorem exists_transportedThinKitePatch_inter_boundaryEdge_subset_baseEndpoints
     (T : M.Triangle) (k : Fin 3)
-    (htrace : frontier M.toPlaneComplex.support ∩ M.triangleCarrier T.1 =
+    (htrace : frontier M.toPlaneComplex.support ∩ M.triangleCarrier T.val =
       segment ℝ (M.freeTriangleOrder T k 0) (M.freeTriangleOrder T k 1))
     (e : Finset M.Vertex) (he : M.IsBoundaryEdge e)
     (hne : e ≠ M.freeTriangleBaseEdge T k) :
@@ -884,7 +884,7 @@ theorem exists_transportedThinKitePatch_inter_boundaryEdge_subset_baseEndpoints
         convexHull ℝ (M.position '' (({v, w} : Finset M.Vertex) : Set M.Vertex)) := by
       rw [hcarrier, ← hsegmentImage]
       exact ⟨p, hp.1, rfl⟩
-    have hpTriangle : E p ∈ M.triangleCarrier T.1 := by
+    have hpTriangle : E p ∈ M.triangleCarrier T.val := by
       rw [← M.freeTriangleAffineEquiv_image_triangle T k]
       exact ⟨p, hp.2, rfl⟩
     have hpFrontier := M.boundaryEdgeCarrier_subset_frontier he hpEdge
@@ -954,7 +954,7 @@ theorem exists_transportedThinKitePatch_inter_boundaryEdge_subset_baseEndpoints
       rw [hcarrier, ← hsegmentImage, ← hE0]
       exact ⟨planePoint (-1) 0, hleft, rfl⟩
     have hv0 : v0 ∈ ({v, w} : Finset M.Vertex) :=
-      M.vertex_mem_edge_of_position_mem_edgeCarrier T.2 (M.orderedVertex_mem T _) he.1 hpEdge
+      M.vertex_mem_edge_of_position_mem_edgeCarrier T.property (M.orderedVertex_mem T _) he.1 hpEdge
     simp only [Finset.mem_insert, Finset.mem_singleton] at hv0
     rcases hv0 with hv0 | hv0
     · left
@@ -971,7 +971,7 @@ theorem exists_transportedThinKitePatch_inter_boundaryEdge_subset_baseEndpoints
       rw [hcarrier, ← hsegmentImage, ← hE1]
       exact ⟨planePoint 1 0, hright, rfl⟩
     have hv1 : v1 ∈ ({v, w} : Finset M.Vertex) :=
-      M.vertex_mem_edge_of_position_mem_edgeCarrier T.2 (M.orderedVertex_mem T _) he.1 hpEdge
+      M.vertex_mem_edge_of_position_mem_edgeCarrier T.property (M.orderedVertex_mem T _) he.1 hpEdge
     simp only [Finset.mem_insert, Finset.mem_singleton] at hv1
     rcases hv1 with hv1 | hv1
     · left
@@ -1053,14 +1053,14 @@ private theorem exists_pos_uniform_finset {α : Type*}
 the entire old boundary carrier away from the deleted triangle. -/
 theorem exists_supported_triangle_push_fixing_boundaryCarrier
     (T : M.Triangle) (k : Fin 3)
-    (htrace : frontier M.toPlaneComplex.support ∩ M.triangleCarrier T.1 =
+    (htrace : frontier M.toPlaneComplex.support ∩ M.triangleCarrier T.val =
       segment ℝ (M.freeTriangleOrder T k 0) (M.freeTriangleOrder T k 1))
-    (U : Set Plane) (hU : IsOpen U) (hTU : M.triangleCarrier T.1 ⊆ U) :
+    (U : Set Plane) (hU : IsOpen U) (hTU : M.triangleCarrier T.val ⊆ U) :
     ∃ δ : ℝ, ∃ hδ : 0 < δ,
       Set.EqOn (transportedThinKiteHomeomorph (M.freeTriangleAffineEquiv T k) δ hδ)
           id Uᶜ ∧
         Set.EqOn (transportedThinKiteHomeomorph (M.freeTriangleAffineEquiv T k) δ hδ)
-          id (M.boundaryCarrier \ M.triangleCarrier T.1) ∧
+          id (M.boundaryCarrier \ M.triangleCarrier T.val) ∧
         transportedThinKiteHomeomorph (M.freeTriangleAffineEquiv T k) δ hδ ''
           segment ℝ (M.freeTriangleOrder T k 0) (M.freeTriangleOrder T k 1) =
           segment ℝ (M.freeTriangleOrder T k 0) (M.freeTriangleOrder T k 2) ∪
@@ -1133,7 +1133,7 @@ theorem exists_supported_triangle_push_fixing_boundaryCarrier
 /-- Moise's Figure 3.3 move in an arbitrary free triangle coordinate system, with support in a
 prescribed open neighborhood of that triangle. -/
 theorem exists_supported_triangle_push (T : M.Triangle) (k : Fin 3)
-    (U : Set Plane) (hU : IsOpen U) (hTU : M.triangleCarrier T.1 ⊆ U) :
+    (U : Set Plane) (hU : IsOpen U) (hTU : M.triangleCarrier T.val ⊆ U) :
     ∃ h : Plane ≃ₜ Plane,
       Set.EqOn h id Uᶜ ∧
         h '' segment ℝ (M.freeTriangleOrder T k 0) (M.freeTriangleOrder T k 1) =
@@ -1163,7 +1163,7 @@ theorem exists_supported_triangle_push (T : M.Triangle) (k : Fin 3)
 
 /-- The inverse Figure 3.3 move removes a triangle whose two apex edges lie on the frontier. -/
 theorem exists_supported_triangle_pull (T : M.Triangle) (k : Fin 3)
-    (U : Set Plane) (hU : IsOpen U) (hTU : M.triangleCarrier T.1 ⊆ U) :
+    (U : Set Plane) (hU : IsOpen U) (hTU : M.triangleCarrier T.val ⊆ U) :
     ∃ h : Plane ≃ₜ Plane,
       Set.EqOn h id Uᶜ ∧
         h '' (segment ℝ (M.freeTriangleOrder T k 0) (M.freeTriangleOrder T k 2) ∪

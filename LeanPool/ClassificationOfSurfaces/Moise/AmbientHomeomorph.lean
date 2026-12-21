@@ -79,7 +79,7 @@ theorem coe_repositionHomeomorph_apply_realization (position' : M.Vertex → Pla
     (M.repositionHomeomorph position' hposition_injective haffineIndependent htriangle_inter
         (M.toPlaneComplex.realizationHomeomorph M.toPlaneComplex_isPure2 x) : Plane) =
       (M.reposition position' hposition_injective haffineIndependent
-        htriangle_inter).toPlaneComplex.baryEval x.1 := by
+        htriangle_inter).toPlaneComplex.baryEval x.val := by
   exact congrArg Subtype.val (M.repositionHomeomorph_apply_realization position'
     hposition_injective haffineIndependent htriangle_inter x)
 
@@ -95,7 +95,7 @@ theorem coe_repositionHomeomorph_apply (position' : M.Vertex → Plane)
         htriangle_inter z : Plane) =
       (M.reposition position' hposition_injective haffineIndependent
         htriangle_inter).toPlaneComplex.baryEval
-          ((M.toPlaneComplex.realizationHomeomorph M.toPlaneComplex_isPure2).symm z).1 := by
+          ((M.toPlaneComplex.realizationHomeomorph M.toPlaneComplex_isPure2).symm z).val := by
   let x := (M.toPlaneComplex.realizationHomeomorph M.toPlaneComplex_isPure2).symm z
   have hz : z = M.toPlaneComplex.realizationHomeomorph M.toPlaneComplex_isPure2 x := by
     exact
@@ -103,7 +103,7 @@ theorem coe_repositionHomeomorph_apply (position' : M.Vertex → Plane)
   change (M.repositionHomeomorph position' hposition_injective haffineIndependent
       htriangle_inter z : Plane) =
     (M.reposition position' hposition_injective haffineIndependent
-      htriangle_inter).toPlaneComplex.baryEval x.1
+      htriangle_inter).toPlaneComplex.baryEval x.val
   rw [hz, repositionHomeomorph_apply_realization]
   rfl
 
@@ -123,7 +123,7 @@ theorem coe_repositionHomeomorph_trans_setCongr_apply
         htriangle_inter).trans (Homeomorph.setCongr hsupport)) z : Plane) =
       (M.reposition position' hposition_injective haffineIndependent
         htriangle_inter).toPlaneComplex.baryEval
-          ((M.toPlaneComplex.realizationHomeomorph M.toPlaneComplex_isPure2).symm z).1 := by
+          ((M.toPlaneComplex.realizationHomeomorph M.toPlaneComplex_isPure2).symm z).val := by
   exact M.coe_repositionHomeomorph_apply position' hposition_injective haffineIndependent
     htriangle_inter z
 
@@ -132,11 +132,11 @@ end TriangleMesh
 /-- Extend a homeomorphism of a closed planar patch by the identity outside the patch. -/
 noncomputable def extendHomeomorphByIdentity {P : Set Plane} (hP : IsClosed P)
     (e : P ≃ₜ P)
-    (hfrontier : ∀ x (hx : x ∈ frontier P), (e ⟨x, hP.frontier_subset hx⟩).1 = x) :
+    (hfrontier : ∀ x (hx : x ∈ frontier P), (e ⟨x, hP.frontier_subset hx⟩).val = x) :
     Plane ≃ₜ Plane := by
   classical
-  let f : Plane → Plane := fun x => if hx : x ∈ P then (e ⟨x, hx⟩).1 else x
-  let g : Plane → Plane := fun x => if hx : x ∈ P then (e.symm ⟨x, hx⟩).1 else x
+  let f : Plane → Plane := fun x => if hx : x ∈ P then (e ⟨x, hx⟩).val else x
+  let g : Plane → Plane := fun x => if hx : x ∈ P then (e.symm ⟨x, hx⟩).val else x
   have hgf : Function.LeftInverse g f := by
     intro x
     by_cases hx : x ∈ P
@@ -148,7 +148,7 @@ noncomputable def extendHomeomorphByIdentity {P : Set Plane} (hP : IsClosed P)
     · simp [f, g, hx]
     · simp [f, g, hx]
   have hfrontierSymm :
-      ∀ x (hx : x ∈ frontier P), (e.symm ⟨x, hP.frontier_subset hx⟩).1 = x := by
+      ∀ x (hx : x ∈ frontier P), (e.symm ⟨x, hP.frontier_subset hx⟩).val = x := by
     intro x hx
     have he : e ⟨x, hP.frontier_subset hx⟩ = ⟨x, hP.frontier_subset hx⟩ := by
       apply Subtype.ext
@@ -157,15 +157,15 @@ noncomputable def extendHomeomorphByIdentity {P : Set Plane} (hP : IsClosed P)
     exact this
   have hfContinuousOn : ContinuousOn f P := by
     rw [continuousOn_iff_continuous_domRestrict]
-    have hcont : Continuous fun x : P => (e x).1 :=
-      continuous_subtype_val.comp e.continuous
+    have hcont : Continuous fun x : P => (e x).val :=
+      continuous_induced_dom.comp e.continuous
     convert hcont using 1
     funext x
     simp [Set.domRestrict, f, x.property]
   have hgContinuousOn : ContinuousOn g P := by
     rw [continuousOn_iff_continuous_domRestrict]
-    have hcont : Continuous fun x : P => (e.symm x).1 :=
-      continuous_subtype_val.comp e.symm.continuous
+    have hcont : Continuous fun x : P => (e.symm x).val :=
+      continuous_induced_dom.comp e.symm.continuous
     convert hcont using 1
     funext x
     simp [Set.domRestrict, g, x.property]
@@ -198,15 +198,15 @@ noncomputable def extendHomeomorphByIdentity {P : Set Plane} (hP : IsClosed P)
 
 theorem extendHomeomorphByIdentity_apply_mem {P : Set Plane} (hP : IsClosed P)
     (e : P ≃ₜ P)
-    (hfrontier : ∀ x (hx : x ∈ frontier P), (e ⟨x, hP.frontier_subset hx⟩).1 = x)
+    (hfrontier : ∀ x (hx : x ∈ frontier P), (e ⟨x, hP.frontier_subset hx⟩).val = x)
     {x : Plane} (hx : x ∈ P) :
-    extendHomeomorphByIdentity hP e hfrontier x = (e ⟨x, hx⟩).1 := by
+    extendHomeomorphByIdentity hP e hfrontier x = (e ⟨x, hx⟩).val := by
   classical
   simp [extendHomeomorphByIdentity, hx]
 
 theorem extendHomeomorphByIdentity_apply_not_mem {P : Set Plane} (hP : IsClosed P)
     (e : P ≃ₜ P)
-    (hfrontier : ∀ x (hx : x ∈ frontier P), (e ⟨x, hP.frontier_subset hx⟩).1 = x)
+    (hfrontier : ∀ x (hx : x ∈ frontier P), (e ⟨x, hP.frontier_subset hx⟩).val = x)
     {x : Plane} (hx : x ∉ P) :
     extendHomeomorphByIdentity hP e hfrontier x = x := by
   classical
@@ -231,7 +231,7 @@ noncomputable def ambientRepositionHomeomorph (position' : M.Vertex → Plane)
     (hfrontier : ∀ x (hx : x ∈ frontier M.toPlaneComplex.support),
       (((M.repositionHomeomorph position' hposition_injective haffineIndependent
         htriangle_inter).trans (Homeomorph.setCongr hsupport))
-          ⟨x, M.toPlaneComplex.isCompact_support.isClosed.frontier_subset hx⟩).1 = x) :
+          ⟨x, M.toPlaneComplex.isCompact_support.isClosed.frontier_subset hx⟩).val = x) :
     Plane ≃ₜ Plane :=
   extendHomeomorphByIdentity M.toPlaneComplex.isCompact_support.isClosed
     ((M.repositionHomeomorph position' hposition_injective haffineIndependent
@@ -250,7 +250,7 @@ theorem ambientRepositionHomeomorph_eqOn_compl (position' : M.Vertex → Plane)
     (hfrontier : ∀ x (hx : x ∈ frontier M.toPlaneComplex.support),
       (((M.repositionHomeomorph position' hposition_injective haffineIndependent
         htriangle_inter).trans (Homeomorph.setCongr hsupport))
-          ⟨x, M.toPlaneComplex.isCompact_support.isClosed.frontier_subset hx⟩).1 = x) :
+          ⟨x, M.toPlaneComplex.isCompact_support.isClosed.frontier_subset hx⟩).val = x) :
     Set.EqOn
       (M.ambientRepositionHomeomorph position' hposition_injective haffineIndependent
         htriangle_inter hsupport hfrontier)

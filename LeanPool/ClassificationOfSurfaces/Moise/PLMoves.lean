@@ -26,7 +26,7 @@ namespace Moise
 setwise. -/
 theorem extendHomeomorphByIdentity_image {P : Set Plane} (hP : IsClosed P)
     (e : P ≃ₜ P)
-    (hfrontier : ∀ x (hx : x ∈ frontier P), (e ⟨x, hP.frontier_subset hx⟩).1 = x) :
+    (hfrontier : ∀ x (hx : x ∈ frontier P), (e ⟨x, hP.frontier_subset hx⟩).val = x) :
     extendHomeomorphByIdentity hP e hfrontier '' P = P := by
   apply Set.Subset.antisymm
   · rintro y ⟨x, hx, rfl⟩
@@ -86,10 +86,10 @@ noncomputable def boundaryComplex : PlaneComplex where
     obtain ⟨u, hu, heu⟩ :=
       Finset.mem_biUnion.mp (M.mem_allBoundaryEdges_iff.mp he).1
     exact (M.affineIndependent_triangle u hu).comp_embedding
-      ⟨fun v : s => (⟨v.1, (Finset.mem_powersetCard.mp heu).1 (hse v.2)⟩ : u), by
+      ⟨fun v : s => (⟨v.val, (Finset.mem_powersetCard.mp heu).1 (hse v.property)⟩ : u), by
         intro v w hvw
         apply Subtype.ext
-        exact congrArg (fun q : u => q.1) hvw⟩
+        exact congrArg (fun q : u => q.val) hvw⟩
   face_inter := by
     intro s hs t ht
     obtain ⟨hsne, es, hes, hses⟩ := M.mem_boundaryFaces_iff.mp hs
@@ -151,7 +151,7 @@ theorem ambientRepositionHomeomorph_eq_repositionMap_on_support
     (hfrontier : ∀ x (hx : x ∈ frontier M.toPlaneComplex.support),
       (((M.repositionHomeomorph position' hinj haffTriangle hinterTriangle).trans
         (Homeomorph.setCongr hsupport))
-          ⟨x, M.toPlaneComplex.isCompact_support.isClosed.frontier_subset hx⟩).1 = x) :
+          ⟨x, M.toPlaneComplex.isCompact_support.isClosed.frontier_subset hx⟩).val = x) :
     Set.EqOn
       (M.ambientRepositionHomeomorph position' hinj haffTriangle hinterTriangle
         hsupport hfrontier)
@@ -226,7 +226,7 @@ theorem ambientRepositionHomeomorph_affineOn
     (hfrontier : ∀ x (hx : x ∈ frontier M.toPlaneComplex.support),
       (((M.repositionHomeomorph position' hinj haffTriangle hinterTriangle).trans
         (Homeomorph.setCongr hsupport))
-          ⟨x, M.toPlaneComplex.isCompact_support.isClosed.frontier_subset hx⟩).1 = x)
+          ⟨x, M.toPlaneComplex.isCompact_support.isClosed.frontier_subset hx⟩).val = x)
     {s : Finset M.Vertex} (hs : s ∈ M.toPlaneComplex.simplexes) :
     IsAffineOn
       (M.ambientRepositionHomeomorph position' hinj haffTriangle hinterTriangle
@@ -269,7 +269,7 @@ noncomputable def ambientRepositionHomeomorphFinitePL
     (hfrontier : ∀ x (hx : x ∈ frontier M.toPlaneComplex.support),
       (((M.repositionHomeomorph position' hinj haffTriangle hinterTriangle).trans
         (Homeomorph.setCongr hsupport))
-          ⟨x, M.toPlaneComplex.isCompact_support.isClosed.frontier_subset hx⟩).1 = x) :
+          ⟨x, M.toPlaneComplex.isCompact_support.isClosed.frontier_subset hx⟩).val = x) :
     FinitePLHomeomorphOn
       (M.ambientRepositionHomeomorph position' hinj haffTriangle hinterTriangle
         hsupport hfrontier)
