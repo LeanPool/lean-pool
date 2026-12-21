@@ -543,7 +543,7 @@ theorem annealed_mollifier_log_lp_convergence {β : PositiveReal} {n : ℕ}
     (hB : ∀ i, IsTwoSidedBrownianReal (fun M => M.val i) P)
     (φ : ℝ → ℝ) (hφ : StationaryOneLevel.is_mollifier φ)
     (ε : ℕ → ℝ≥0) (hε : Tendsto ε atTop (𝓝 0)) (hsmall : ∀ r, ε r ≤ 1)
-    (x : ℝ) (k : Fin (n+1)) (p : ℝ) (hp : 0 < p) :
+    (x : ℝ) (k : Fin (n + 1)) (p : ℝ) (hp : 0 < p) :
     (∀ r, ∀ᵐ M ∂P, integral_domain β (mollifiedEnvironment M.val φ hφ (ε r))) ∧
     (∀ r, MemLp (fun M => Real.log (normalization β (n-k.val) *
       ∫ γ, weight β (mollifiedEnvironment M.val φ hφ (ε r)) x k γ ∂reference β (n-k.val)) -

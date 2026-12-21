@@ -345,7 +345,7 @@ theorem hermiteCircle_compensated_gaussian (n : ℕ) (a b h M u s : ℝ)
 `hermiteCircle_compensated_cubic` to obtain the pointwise phase limit. -/
 theorem tendsto_hermiteCircle_compensated_phase {a b h v : ℕ → ℝ} {u : ℝ}
     (hh : Tendsto h atTop (𝓝[>] 0)) (hv : Tendsto v atTop (𝓝 u))
-    (hscale : ∀ᶠ n in atTop, (a n) ^ 2 = (n : ℝ) ∧ (n : ℝ)*(h n) ^ 3 = 1 ∧
+    (hscale : ∀ᶠ n in atTop, (a n) ^ 2 = (n : ℝ) ∧ (n : ℝ) * (h n) ^ 3 = 1 ∧
       a n * b n * h n = 1) (s : ℝ) :
     Tendsto (fun n => hermiteCirclePhase n (2*a n + b n*v n) (a n*(1-h n)) (h n*s) -
       ((3*(n : ℝ)/2 + a n*b n*v n + (n : ℝ)*Real.log (1-h n) : ℝ) : ℂ))
@@ -388,7 +388,7 @@ theorem tendsto_hermiteCircle_compensated_phase {a b h v : ℕ → ℝ} {u : ℝ
 theorem tendsto_hermiteCircle_compensated_integral {a b h v : ℕ → ℝ} {u : ℝ}
     (hh : Tendsto h atTop (𝓝[>] 0)) (hv : Tendsto v atTop (𝓝 u))
     (hscale : ∀ᶠ n in atTop, 0 < a n ∧ (a n) ^ 2 = (n : ℝ) ∧
-      (n : ℝ)*(h n) ^ 3 = 1 ∧ a n * b n * h n = 1) :
+      (n : ℝ) * (h n) ^ 3 = 1 ∧ a n * b n * h n = 1) :
     let f (n : ℕ) := {s : ℝ | |h n*s| ≤ Real.pi}.indicator (fun s =>
       (Complex.exp (hermiteCirclePhase n (2*a n + b n*v n) (a n*(1-h n)) (h n*s) -
         ((3*(n : ℝ)/2 + a n*b n*v n + (n : ℝ)*Real.log (1-h n) : ℝ) : ℂ))).re)
@@ -477,7 +477,7 @@ theorem tendsto_hermiteMode_airyContour (v : ℕ → ℝ) (u : ℝ)
     refine tendsto_nhdsWithin_iff.mpr ⟨hh₀, ?_⟩
     exact hn.mono fun n hn' => Real.rpow_pos_of_pos hn' _
   have hscale : ∀ᶠ n in atTop, 0 < a n ∧ (a n)^2 = (n : ℝ) ∧
-      (n : ℝ)*(h n)^3 = 1 ∧ a n * b n * h n = 1 := by
+      (n : ℝ) * (h n)^3 = 1 ∧ a n * b n * h n = 1 := by
     filter_upwards [hn] with n hn'
     refine ⟨Real.sqrt_pos.mpr hn', Real.sq_sqrt hn'.le, ?_, ?_⟩
     · dsimp [h]

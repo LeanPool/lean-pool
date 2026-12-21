@@ -506,15 +506,19 @@ theorem firstMeetingEvent_peel {n : ℕ} (y x t s : ℝ) (η γ : JumpTimes n) (
     · simpa only [← Fin.succ_castSucc, jump_firstJumpEquiv, add_assoc] using h.2
 
 /-- Absolute future jump positions after r prefix jumps; R, `sw_prime`, `sw_postp`. -/
-def tailPositions (n r : ℕ) (x : ℝ) (γ : JumpTimes (n + r+1)) : JumpTimes (n + 1) :=
+def tailPositions (n r : ℕ) (x : ℝ) (γ : JumpTimes (n + r + 1)) : JumpTimes (n + 1) :=
   fun i => x + γ ⟨r + i.val, by omega⟩
 
 /-- Peeling the first jump preserves absolute future positions; R, `sw_prime`. -/
-theorem tailPositions_peel (n r : ℕ) (x t : ℝ) (γ : JumpTimes (n + r+1)) :
-    tailPositions n (r + 1) x (firstJumpEquiv (n + r + 1) (t, γ)) = tailPositions n r (x + t) γ := by
+theorem tailPositions_peel (n r : ℕ) (x t : ℝ) (γ : JumpTimes (n + r + 1)) :
+    tailPositions n (r + 1) x (firstJumpEquiv (n + r + 1) (t, γ)) =
+      tailPositions n r (x + t) γ := by
   funext i
   have he : (⟨r + 1 + i.val, by omega⟩ : Fin (n + (r + 1) + 1)) =
-      (⟨r + i.val, by omega⟩ : Fin (n + r + 1)).succ := Fin.ext (by change r + 1 + i.val = r + i.val + 1; omega)
+      (⟨r + i.val, by omega⟩ : Fin (n + r + 1)).succ := by
+    apply Fin.ext
+    change r + 1 + i.val = r + i.val + 1
+    omega
   change x + (firstJumpEquiv (n + r + 1) (t, γ)) ⟨r + 1 + i.val, by omega⟩ = _
   rw [he]
   change x + (γ ⟨r + i.val, by omega⟩ + t) = (x + t) + γ ⟨r + i.val, by omega⟩
@@ -539,7 +543,7 @@ theorem measurable_tailPositions (n r : ℕ) (x : ℝ) : Measurable (tailPositio
 /-- A future coordinate is the corresponding absolute jump position;
 R, `sw_prime`, `sw_postp`. -/
 theorem tailPositions_jump (n r : ℕ) (x : ℝ) (γ : JumpTimes (n + r + 1))
-    (i : Fin (n + r+1)) (hi : r ≤ i.val) :
+    (i : Fin (n + r + 1)) (hi : r ≤ i.val) :
     tailPositions n r x γ ⟨i.val - r, by omega⟩ = x + jump γ i.succ := by
   rw [jump_succ]
   change x + γ ⟨r + (i.val - r), by omega⟩ = x + γ i
@@ -548,11 +552,11 @@ theorem tailPositions_jump (n r : ℕ) (x : ℝ) (γ : JumpTimes (n + r + 1))
 
 /-- The last future coordinate is the terminal absolute position;
 R, `quen_t`, `sw_post0`. -/
-theorem tailPositions_last (n r : ℕ) (x : ℝ) (γ : JumpTimes (n + r+1)) :
+theorem tailPositions_last (n r : ℕ) (x : ℝ) (γ : JumpTimes (n + r + 1)) :
     tailPositions n r x γ (Fin.last n) = x + jump γ (Fin.last (n + r + 1)) := by
   have hh := tailPositions_jump n r x γ (Fin.last (n + r)) (by simp only [Fin.val_last]; omega)
   calc
-    _ = tailPositions n r x γ ⟨(Fin.last (n + r)).val-r, by omega⟩ := by
+    _ = tailPositions n r x γ ⟨(Fin.last (n + r)).val - r, by omega⟩ := by
       apply congrArg (fun i => tailPositions n r x γ i)
       apply Fin.ext
       simp only [Fin.val_last]
