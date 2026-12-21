@@ -85,7 +85,8 @@ theorem Leaves.net (d : ControlDistance V) : Balanced.Cover (steps I X q) := by
   classical
   refine ⟨Z.card,?_⟩
   have f : Tendsto (fun n : ℕ => α/((n:ℝ)+1)) atTop (𝓝 0) :=
-    tendsto_const_nhds.div_atTop (tendsto_atTop_mono (fun n : ℕ => le_add_of_nonneg_right zero_le_one) tendsto_natCast_atTop_atTop)
+    tendsto_const_nhds.div_atTop (tendsto_atTop_mono
+      (fun n : ℕ => le_add_of_nonneg_right zero_le_one) tendsto_natCast_atTop_atTop)
   have z := f.const_mul D
   rw [mul_zero] at z
   filter_upwards [f.eventually (gt_mem_nhds hp),z.eventually (gt_mem_nhds hp)] with n hr hd

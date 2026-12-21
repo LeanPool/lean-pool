@@ -46,6 +46,7 @@ theorem adFlag_deriv (n : ℕ) (v : E) {w : E} (j : w ∈ adFlag I X n) :
     adjointDerivative I X v w ∈ adFlag I X n :=
   stable_deriv (flag_stable (adjointHom I X) n) v j
 
+/-- Lie algebra directions whose adjoint derivative lowers the adjoint flag by one step. -/
 def lowering (I : ModelWithCorners ℝ E H) (X : Type*) [MetricSpace X]
     [ChartedSpace H X] [Group X] [LieGroup I ∞ X] : Submodule ℝ E where
   carrier := {v | ∀ n : ℕ, ∀ w ∈ adFlag I X (n+1), adjointDerivative I X v w ∈ adFlag I X n}

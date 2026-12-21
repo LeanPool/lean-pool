@@ -63,7 +63,7 @@ variable (bd : ∀ x ∈ Z, ‖Ad I x‖ ≤ M₀)
 
 include stable bd
 omit [I.Boundaryless] [FiniteDimensional ℝ E] in
-theorem steps_of_chart {J : E → Op} (i : P 0 = 1) (c : ContMDiff 𝓘(ℝ,E) I 1 P)
+theorem steps_of_chart {J : E → Op} (i : P 0 = 1) (c : ContMDiff 𝓘(ℝ, E) I 1 P)
     (d : Continuous J) (e : ∀ v, Body I P v (J v)) (m : ∀ v w, q (J v w) = 0) :
     ∀ᶠ u in 𝓝 (0:E), ∀ g ∈ Z, g*P u*g⁻¹ ∈ steps I X q := by
   let D := ‖J 0‖ + 1
@@ -96,7 +96,7 @@ theorem steps_of_chart {J : E → Op} (i : P 0 = 1) (c : ContMDiff 𝓘(ℝ,E) I
 
 include b₀
 
-theorem small (o : U₀ ∈ 𝓝 (1:X))
+theorem small (o : U₀ ∈ 𝓝 (1 : X))
     (l : ∀ v γ, Line ((T).symm (j v)) γ → ∀ t, γ t ∈ Z) :
     ∃ δ > 0, Balanced.Small (steps I X q) Z U₀ δ := by
   obtain ⟨P,J,i,c,d,e,h,_,m⟩ := short (I:=I) (X:=X) (S:=LinearMap.ker q.toLinearMap)

@@ -57,6 +57,7 @@ theorem body_unique (a : Body I P u A) (b : Body I Q u B) (e : P =ᶠ[𝓝 u] Q)
   have g := (cast_field _ _ e.eq_of_nhds.symm ((T).symm (B v))).symm.trans g
   exact ((T).symm.injective (field_inj _ _ _ g)).symm
 
+/-- A smooth map fixing the identity whose body derivative locally acts by `S`. -/
 structure Realizes (I : ModelWithCorners ℝ E H) {X : Type*} [MetricSpace X] [ChartedSpace H X]
     [Group X] (S : Op) (m : X → X) : Prop where
   one : m 1 = 1

@@ -55,7 +55,8 @@ theorem rotated_operator (v : E) (p : r ≠ 0) (c : ‖A - 1‖ < 1 / 8)
   have i (w) : Z (-v) (Z v w) = w := by
     have q : scale W r * (Z (-v)*Z v) = scale W r := by
       rw [← mul_assoc,← e,mul_assoc,← e,← mul_assoc,map_neg,
-        ← exp_add_of_commute (Commute.neg_left (Commute.refl (R v))),neg_add_cancel,NormedSpace.exp_zero,one_mul]
+        ← exp_add_of_commute (Commute.neg_left (Commute.refl (R v))),neg_add_cancel,
+        NormedSpace.exp_zero,one_mul]
     have m : scale W r (Z (-v) (Z v w)) = scale W r w := DFunLike.congr_fun q w
     exact Function.LeftInverse.injective (show Function.LeftInverse (scale W r⁻¹) (scale W r)
       from cancel' W p) m

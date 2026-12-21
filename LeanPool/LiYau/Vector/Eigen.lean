@@ -29,6 +29,8 @@ variable {E H X ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {f : X → ℝ} {r : ℝ}
 open FormData.IsDirichlet
 
+/-- The positive spectral parameters admitting nonzero smooth eigenfunctions of the corrected
+operator. -/
 def smoothSpectrum (V : ι → Field I X) (A : ι → X → ℝ) : Set ℝ :=
   {r | 0 < r ∧ ∃ f : X → ℝ, CMDiff ∞ f ∧ f ≠ 0 ∧ ∀ x, laplace V A f x = -r * f x}
 

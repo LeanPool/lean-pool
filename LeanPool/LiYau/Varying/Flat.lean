@@ -48,7 +48,9 @@ theorem flat {F U : Set X} (a : IsClosed F) (u : IsCompact U) (l : Disjoint U F)
     have g : Convex ℝ L := (convex_Icc _ _).prod (convex_singleton _)
     have f : ∀ z ∈ L, DifferentiableAt ℝ (iteratedFDeriv ℝ n (causal (p i₁) x)) z := by
       rintro ⟨s,w⟩ ⟨_,(rfl : w = y)⟩
-      exact (off_smooth (b i₁ j₁) (e i₁ j₁).mass (e i₁ j₁).pole (e i₁ j₁).smooth d s).differentiableAt_iteratedFDeriv (by exact_mod_cast WithTop.coe_lt_top n)
+      have smoothOffPole := off_smooth (b i₁ j₁) (e i₁ j₁).mass (e i₁ j₁).pole
+        (e i₁ j₁).smooth d s
+      exact smoothOffPole.differentiableAt_iteratedFDeriv (by exact_mod_cast WithTop.coe_lt_top n)
     have q : ∀ z ∈ L, ‖fderiv ℝ (iteratedFDeriv ℝ n (causal (p i₁) x)) z‖ ≤ C * t^m₀ := by
       rintro ⟨s,w⟩ ⟨p,(rfl : w = y)⟩
       rw [norm_fderiv_iteratedFDeriv]

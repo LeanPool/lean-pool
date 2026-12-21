@@ -78,7 +78,7 @@ theorem global_gradient (μ : Measure X) [μ.IsHaarMeasure] (hc : 1 ≤ c)
 
 theorem dimension_gradient (μ : Measure X) [μ.IsHaarMeasure] {Q : ℕ} {T : X → X}
     (l : ∀ x, dist (T x) 1 = 2 * dist x 1)
-    (v : MeasurePreserving T (((2:ENNReal) ^ Q) • μ) μ) :
+    (v : MeasurePreserving T (((2 : ENNReal) ^ Q) • μ) μ) :
     ∃ p, (dirichlet μ V).Kernel p ∧ ∀ t > 0, ∀ f : X → ℝ, CMDiff ∞ f →
       HasCompactSupport f → ∀ x, horizontalNorm V (fun z => ∫ y, p t z y * f y ∂μ) x ≤
         homogeneousCost Q * ∫ y, p t x y * horizontalNorm V f y ∂μ :=

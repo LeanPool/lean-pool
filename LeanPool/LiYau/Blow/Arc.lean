@@ -61,7 +61,9 @@ theorem ideal_action {v : E} (i : v ∈ Y) (a : E) (p : r ≠ 0)
   intro w j
   rw [← drift_scale W nil _ _ p,e,frame_apply,frame_apply,← drift_scale W nil _ _ p]
   have z : Preserves (L v) Y := fun w _ => eq.symm ▸ h.range v w
-  exact ⟨z.flow _ _ j,by rw [congrArg (fun M : E →L[ℝ] E →L[ℝ] E => M v) eq];exact h.ideal_exp a i j _⟩
+  refine ⟨z.flow _ _ j, ?_⟩
+  rw [congrArg (fun M : E →L[ℝ] E →L[ℝ] E => M v) eq]
+  exact h.ideal_exp a i j _
 
 theorem ideal_arc {v : E} (i : v ∈ Y) (a : E)
     (g : Line ((T).symm (exp (R a) v)) γ) (p : r ≠ 0) (t : ℝ) :

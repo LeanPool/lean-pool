@@ -36,7 +36,7 @@ include k c b e
 
 theorem pole_estimate {O G : Set (ℝ × X)} (o : IsOpen O) (u : IsCompact G) (v : G ⊆ O)
     {α β : ℝ} (h : α ≤ β) (m : O ⊆ Icc α β ×ˢ univ)
-    {F : Set X} (d : ∀ x ∈ F, ((0:ℝ), x) ∉ O) (n : ℕ) :
+    {F : Set X} (d : ∀ x ∈ F, ((0 : ℝ), x) ∉ O) (n : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∀ l ∈ A, ∀ x ∈ F, ∀ z ∈ G,
       ‖iteratedFDeriv ℝ n (causal (p l) x) z‖ ≤ C := by
   have x (i : ι) : ContDiff ℝ ∞ (fun z : P × (ℝ × X) => (spatial (Y z.1) i).val z.2) :=
@@ -46,7 +46,6 @@ theorem pole_estimate {O G : Set (ℝ × X)} (o : IsOpen O) (u : IsCompact G) (v
   obtain ⟨C,j,D₀⟩ := compact_estimate Λ (T:=fun _ => Parabolic.temporal) (X:=fun p => spatial (Y p))
     (q:=fun p => correction (Y p)) o u v k contDiff_const x a
     (fun p l _ _ => rank fun _ _ => b p l _) n
-
   refine ⟨C*(β-α) + 1,by have := sub_nonneg.mpr h; positivity,fun l hl x hx z hz => ?_⟩
   have E₀ := e l hl
   have M := E₀.mass x α β h

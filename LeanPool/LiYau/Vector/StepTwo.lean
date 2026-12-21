@@ -27,8 +27,10 @@ local notation "Y" => horizontal
 variable [FiniteDimensional ℝ E]
 namespace Bochner
 
+/-- The pairwise Lie brackets of the horizontal fields. -/
 def brackets (V : ι → Field I X) (p : ι × ι) := lie (V p.1) (V p.2)
 
+/-- The horizontal fields and their pairwise brackets span the tangent space at `x`. -/
 def StepTwo (V : ι → Field I X) (x : X) :=
   FullRank (Sum.elim V (brackets V)) x
 
@@ -36,6 +38,7 @@ def StepTwo (V : ι → Field I X) (x : X) :=
 def Symmetries (V : ι → Field I X) (A : ι → X → ℝ) (Z : α → Field I X) :=
   ∀ k, ∀ f : X → ℝ, CMDiff ∞ f → Y (Z k) (laplace V A f) = laplace V A (Y (Z k) f)
 
+/-- The sum of horizontal energies of the derivatives along the auxiliary fields. -/
 def mixed (V : ι → Field I X) (Z : α → Field I X) (f : X → ℝ) (x : X) :=
   ∑ k, horizontalPair V (Y (Z k) f) (Y (Z k) f) x
 

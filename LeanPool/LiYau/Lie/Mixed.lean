@@ -23,9 +23,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 /-- Differentiate the relation between the two partial differentials of
 multiplication. Symmetry of the second derivative interchanges the two slots. -/
 theorem mixed {F : E × E → E} {e : E} (c : ContDiffAt ℝ ∞ F (e, e))
-    (i : ∀ w, fderiv ℝ F (e,e) (w, 0) = w)
+    (i : ∀ w, fderiv ℝ F (e, e) (w, 0) = w)
     {A : E → E} (d : DifferentiableAt ℝ A e)
-    (j : (fun z => fderiv ℝ F (e, z) (A z, 0)) =ᶠ[𝓝 e] (fun z => fderiv ℝ F (z,e) (0, A e)))
+    (j : (fun z => fderiv ℝ F (e, z) (A z, 0)) =ᶠ[𝓝 e] (fun z => fderiv ℝ F (z, e) (0, A e)))
     (v : E) :
     fderiv ℝ A e v = fderiv ℝ (fun z => fderiv ℝ F (z,e) (0,A e)) e v -
       fderiv ℝ (fun z => fderiv ℝ F (z,e) (0,v)) e (A e) := by

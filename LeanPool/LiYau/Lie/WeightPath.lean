@@ -44,12 +44,11 @@ variable {ρ : ℝ} {N : Set X}
 
 omit [I.Boundaryless]
 omit [LieGroup I ∞ X] in
-
 theorem Box.path (h : Box W P Q ρ N) (p : 0 < r) (l : r < ρ)
     {d : ℝ} (k : ∀ t < d, ∀ x, Travel V 1 x t → x ∈ N)
     (b : Travel V x y t) (j : Travel V 1 x s) (u : s + t < d)
-    (m : ‖W.scale r⁻¹ (Q x)‖ + speedBound V / r*t < ρ) :
-    ‖W.scale r⁻¹ (Q y)‖ ≤ ‖W.scale r⁻¹ (Q x)‖ + speedBound V/r*t := by
+    (m : ‖W.scale r⁻¹ (Q x)‖ + speedBound V / r * t < ρ) :
+    ‖W.scale r⁻¹ (Q y)‖ ≤ ‖W.scale r⁻¹ (Q x)‖ + speedBound V / r * t := by
   induction b generalizing s with
   | @join x y z t v b₁ b₂ i₁ i₂ =>
     rw [mul_add,← add_assoc] at m ⊢

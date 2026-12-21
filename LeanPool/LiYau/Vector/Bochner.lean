@@ -53,6 +53,7 @@ theorem sum (v : Field I X) {F : ι → X → ℝ} (c : ∀ i, CMDiff ∞ (F i))
     exact (add v (c i) (ContMDiff.sum (t := S) fun j _ => c j)).trans
       (congrArg (Y v (F i) + ·) ih)
 
+/-- The corrected second-order operator for one field with drift coefficient `a`. -/
 def part (v : Field I X) (a f : X → ℝ) : X → ℝ := Y v (Y v f) - a * Y v f
 
 omit [Fintype ι] in
@@ -72,9 +73,11 @@ theorem part_sum (v : Field I X) (a : X → ℝ) {F : ι → X → ℝ} (c : ∀
   rw [sum _ c,sum _ (fun i => smooth v (c i))]
   simp only [Pi.mul_apply,Pi.sub_apply,Finset.mul_sum,Finset.sum_sub_distrib]
 
+/-- The squared horizontal Hessian norm appearing in the Bochner identity. -/
 def hessian (V : ι → Field I X) (f : X → ℝ) (x : X) :=
   ∑ i, horizontalPair V (Y (V i) f) (Y (V i) f) x
 
+/-- The commutator between a corrected second-order operator and a field derivative. -/
 def error (v w : Field I X) (a f : X → ℝ) (x : X) :=
   part v a (Y w f) x - Y w (part v a f) x
 

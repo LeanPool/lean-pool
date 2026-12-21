@@ -4,8 +4,8 @@ summary: Formalizes Li–Yau inequalities for heat kernels of strongly local sym
   Dirichlet forms. The kernel inequality gives conservation, volume growth, Gaussian
   bounds, Poincaré inequalities, and gradient estimates. Local criteria are uniform
   across families of spaces. The Lie-group application gives time-uniform gradient
-  estimates on connected groups of polynomial growth and bounds depending only on
-  homogeneous dimension for Carnot groups.
+  estimates for bracket-generating sub-Laplacians on connected groups of polynomial
+  volume growth and bounds depending only on homogeneous dimension for Carnot groups.
 branch: analysis of PDEs
 entry_module: LeanPool.LiYau
 authors:
@@ -35,20 +35,27 @@ main_declarations:
 - LiYau.Main.E_carnot
 main_results:
 - declaration: LiYau.Main.A_gaussian
-  informal: Derives two-sided Gaussian bounds for the heat kernel.
+  informal: Derives two-sided Gaussian bounds from a Li–Yau inequality for the intrinsic
+    heat kernel of the Dirichlet form.
 - declaration: LiYau.Main.B_semigroup_with_domain
-  informal: Gives a gradient bound and local domain membership of the heat average.
+  informal: Under the kernel Li–Yau inequality, proves an almost-everywhere gradient
+    bound for the heat average of a form-domain datum and shows both are locally in
+    the form domain.
 - declaration: LiYau.Main.C
-  informal: Characterizes the kernel inequality by elliptic, smoothing, and gradient
-    conditions.
+  informal: Characterizes the uniform kernel inequality by elliptic, smoothing, and
+    gradient conditions, each paired with volume doubling at the relevant scales.
 - declaration: LiYau.Main.D
-  informal: Characterizes the kernel inequality by local Harnack, gradient, and Li–Yau
-    criteria.
+  informal: Characterizes the uniform kernel inequality by three local criteria,
+    namely Harnack with Poisson estimates, Harnack with gradient estimates, and
+    local Li–Yau inequalities.
 - declaration: LiYau.Main.CD_family
-  informal: Gives constants uniform across spaces and scales.
+  informal: Proves the kernel, elliptic, gradient, and local equivalences with common
+    constants across the specified family of spaces and scales, including volume
+    doubling with the elliptic and gradient conditions.
 - declaration: LiYau.Main.E
-  informal: Gives a time-uniform gradient estimate on connected Lie groups of polynomial
-    growth.
+  informal: Gives time-uniform heat-semigroup gradient domination for left-invariant
+    bracket-generating fields on a connected Lie group of polynomial volume growth
+    with Haar measure.
 - declaration: LiYau.Main.E_carnot
   informal: Bounds Carnot-group gradient costs in terms of homogeneous dimension.
 tags:

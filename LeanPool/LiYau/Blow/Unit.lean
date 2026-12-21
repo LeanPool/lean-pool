@@ -116,7 +116,7 @@ theorem Leaves.unit (i : 0 < r) (l : r < ρ)
 
 theorem Leaves.word (i : 0 < r) (l : r < ρ) (xs : List X)
     (k : ∀ x ∈ xs, x ∈ steps I X q)
-    (d : C * (C * r)*xs.length < ρ) :
+    (d : C * (C * r) * xs.length < ρ) :
     ∃ v, F r v = xs.prod ∧ C₀ v = 0 ∧ ‖v‖ ≤ C * (C * r)*xs.length := by
   have hc := h.large
   induction xs using List.reverseRecOn with

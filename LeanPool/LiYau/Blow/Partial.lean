@@ -57,7 +57,8 @@ open LiYau.Levi
 variable {U Y : Submodule ℝ E}
 
 theorem central_frame (p : AdditiveClass P) (a : AdditiveClass Q)
-    (nil : tower L (N + 1) = ⊥) (sk : ∀ v w, L v w = - L w v) (jac : ∀ i, Rotation.Derivation L (L i))
+    (nil : tower L (N + 1) = ⊥) (sk : ∀ v w, L v w = -L w v) (jac : ∀ i,
+      Rotation.Derivation L (L i))
     (cover : enlarged q f U ⊔ Y = ⊤) (z : ∀ x, L (f x) = 0)
     (m : ∀ x ∈ U, W.normalized N 0 x ∈ directions p)
     (b : ∀ x ∈ Y, W.normalized N 0 x ∈ directions a)

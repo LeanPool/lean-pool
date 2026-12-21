@@ -77,7 +77,8 @@ theorem reach_full :
   apply mixed_generates W nil sk jac h.cover
   · exact fun v i l => cartan_first W ctrl (Compatible.plain h) eq nil sub i l
   · exact fun v i l => ideal_first W ctrl (Compatible.plain h) eq nil i l
-  · exact fun v i => down_closed p W v fun _ a => cartan_drift W ctrl (Compatible.plain h) eq nil sub i a
+  · exact fun v i => down_closed p W v fun _ a =>
+      cartan_drift W ctrl (Compatible.plain h) eq nil sub i a
   intro v w j
   obtain ⟨x,i,y,k,rfl⟩ := Submodule.mem_sup.mp (show v ∈ U ⊔ Y by rw [h.cover];trivial)
   rw [down_add]

@@ -37,7 +37,7 @@ local notation "A" => euclideanCorrection Y
 
 omit [MeasurableSpace X] [BorelSpace X] in
 theorem shift (c : Caloric Y A w O) (r : ℝ) {G : Set (ℝ × X)}
-    (i : ∀ z ∈ G, (z.1+r, z.2) ∈ O) : Caloric Y A (fun s => w (s+r)) G := by
+    (i : ∀ z ∈ G, (z.1 + r, z.2) ∈ O) : Caloric Y A (fun s => w (s+r)) G := by
   let L : ℝ × X → ℝ × X := fun z => (z.1+r,z.2)
   have l : ContMDiff Q Q ∞ L :=
     (contMDiff_fst.add contMDiff_const).prodMk contMDiff_snd

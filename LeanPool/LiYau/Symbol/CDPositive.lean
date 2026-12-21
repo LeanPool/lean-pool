@@ -43,7 +43,7 @@ variable (h : Smooth I (Ioi 0) u) (p : ∀ t > 0, ∀ x, 0 < u t x)
   (e : ∀ t > 0, timeD u t = A.operator s (u t))
 include h p e
 variable (j : (A.calculus s Z).Commutes) (cd : (A.calculus s Z).CD R ρ κ N)
-  (n : 0 < N) (v : 0 < c) (l : b = 1 + κ/c) (k : 3*c = 2 * ρ)
+  (n : 0 < N) (v : 0 < c) (l : b = 1 + κ / c) (k : 3 * c = 2 * ρ)
 include j cd n v l k
 variable [CompleteSpace X] {P : ℝ → X → X → ℝ} (m : A.SubunitDistance)
   (q : SmoothKernel I P)

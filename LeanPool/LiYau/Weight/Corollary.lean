@@ -38,7 +38,7 @@ include K
 /-- Finite-scale conclusion. Both output constants depend only on the ratio and the two
 original constants. The final equivalence concerns this same constructed kernel. -/
 theorem bounded_time_change (hA : 0 < A) (hδ : 0 < δ) (hr : 0 < R)
-    (L : H.HasLY d p A (A / R^2) δ) :
+    (L : H.HasLY d p A (A / R ^ 2) δ) :
     let B := speedA (w.b/w.a) A δ
     let Δ := speedDelta (w.b/w.a) A δ
     0 < B ∧ 1 ≤ Δ ∧ ∃ q, w.TargetKernel H d i q ∧

@@ -36,17 +36,17 @@ local notation "B" => (P × X) × X
 variable {ψ : ((P × X) × X) → X} {s : ℝ}
 
 omit [FiniteDimensional ℝ X] [FiniteDimensional ℝ P] [Fintype ι] in
-theorem fiber (g : ∀ᶠ z in 𝓝 ((α,x), u), ContDiffAt ℝ ∞ ψ z) :
+theorem fiber (g : ∀ᶠ z in 𝓝 ((α, x), u), ContDiffAt ℝ ∞ ψ z) :
     ∀ᶠ z in 𝓝 u, ContMDiffAt J J ∞ (fun w => ψ ((α,x),w)) z := by
   have a : ContDiff ℝ ∞ (fun w : X => ((α,x),w)) := contDiff_const.prodMk contDiff_id
   filter_upwards [(a.continuous.tendsto u).eventually g] with z h
   exact contMDiffAt_iff_contDiffAt.mpr (h.comp z a.contDiffAt)
 
 include c in
-theorem enlarge (p : s < r) (a : u ∈ Q) (b : BracketRank (Y α) (ψ ((α,x), u)))
-    (d : ∀ᶠ z in 𝓝 ((α,x), u), ContDiffAt ℝ ∞ ψ z)
-    (k : ∀ᶠ z in 𝓝 ((α,x), u), z.2 ∈ Q → ∃ t < s, Travel (Y z.1.1) z.1.2 (ψ z) t)
-    (i : ι) (o : mpullback J J (fun w => ψ ((α,x), w)) (Y α i).val u ∉ Q) :
+theorem enlarge (p : s < r) (a : u ∈ Q) (b : BracketRank (Y α) (ψ ((α, x), u)))
+    (d : ∀ᶠ z in 𝓝 ((α, x), u), ContDiffAt ℝ ∞ ψ z)
+    (k : ∀ᶠ z in 𝓝 ((α, x), u), z.2 ∈ Q → ∃ t < s, Travel (Y z.1.1) z.1.2 (ψ z) t)
+    (i : ι) (o : mpullback J J (fun w => ψ ((α, x), w)) (Y α i).val u ∉ Q) :
     ∃ R, Q < R ∧ Patch Y α x r R := by
   have h : (mfderiv J J (fun w => ψ ((α,x),w)) u).IsInvertible := by
     by_contra j

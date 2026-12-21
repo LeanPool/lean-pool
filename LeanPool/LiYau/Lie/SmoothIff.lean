@@ -52,7 +52,8 @@ theorem Solution.pointwise (s : Solution μ V (Ioo 0 T) univ u)
   have d := r.continuous.div (show CMDiff ∞ (u t) from fun x => (H' x).space).continuous
     (fun x => (m x).ne')
   have e : ∀ᵐ x ∂μ, horizontalPair V f f x - δ * (timeD u t x / u t x) ≤ b + M / t := by
-    filter_upwards [(identify μ V).gamma_smooth ((identify μ V).dominant (dirichlet μ V)) g,(q _ i).2] with x hx hq
+    filter_upwards [(identify μ V).gamma_smooth ((identify μ V).dominant (dirichlet μ V)) g,
+      (q _ i).2] with x hx hq
     have v : (fun s => w s x) =ᶠ[𝓝 t] fun s => u s x :=
       Filter.Eventually.mono (isOpen_Ioo.mem_nhds i) fun _ hs => congrFun (z hs) x
     rw [j,v.deriv_eq,add_assoc] at hq

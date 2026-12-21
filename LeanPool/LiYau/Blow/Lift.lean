@@ -41,6 +41,7 @@ variable {F G : ℝ → E → X} {J M K : ℝ × E → E →L[ℝ] E} {A B : E �
 variable {P : E → X} {Q : X → E} {u : E} {ρ C D : ℝ}
 open Large (body_comp Speed field_inj cast_field section_at)
 omit [Fintype ι] [I.Boundaryless]
+/-- Two-sided norm control for the linear factor of a chart derivative. -/
 def Good (C : ℝ) (A : E →L[ℝ] E) : Prop :=
   ∀ v, ‖v‖ ≤ C*‖A v‖ ∧ ‖A v‖ ≤ C*‖v‖
 
@@ -70,6 +71,7 @@ theorem lift_speed (hd : 0 ≤ D) (p : r ≠ 0) (j : Good D A)
   rw [← y]
   exact mul_le_mul_of_nonneg_left hv (by positivity)
 
+/-- A chart at the group identity with a controlled factorization of its body derivatives. -/
 structure Chart (I : ModelWithCorners ℝ E H) {X : Type*} [MetricSpace X] [ChartedSpace H X]
     [Group X] (P : E → X) (L : Op) (ρ D : ℝ) : Prop where
   nonneg : 0 ≤ D

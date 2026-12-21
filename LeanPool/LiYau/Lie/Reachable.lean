@@ -92,8 +92,8 @@ theorem Grading.reachable_local (o : IsOpen J) (p : IsOpen U)
     (c : ∀ s ∈ J, ∀ y ∈ U, ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ u.uncurry (s, y))
     (d : ∀ s ∈ J, ∀ y ∈ U, timeD u s y =
       ∑ i, horizontal (V i) (horizontal (V i) (u s)) y)
-    {R : ℝ} (hR : 0 < R) (k : (Icc (t - R^2) t ×ˢ {y | dual V y x
-      ≤ R}) ⊆ J ×ˢ U) (n : ∀ z ∈ (Icc (t - R^2) t ×ˢ {y | dual V y x ≤ R}), 0 < u z.1 z.2) :
+    {R : ℝ} (hR : 0 < R) (k : (Icc (t - R ^ 2) t ×ˢ {y | dual V y x
+      ≤ R}) ⊆ J ×ˢ U) (n : ∀ z ∈ (Icc (t - R ^ 2) t ×ˢ {y | dual V y x ≤ R}), 0 < u z.1 z.2) :
     horizontalPair V (log ∘ u t) (log ∘ u t) x -
       dimensionDelta G.dimension * timeD (fun r => log ∘ u r) t x ≤
       dimensionC G.dimension / R^2 := by

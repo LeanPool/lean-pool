@@ -28,7 +28,7 @@ variable {y z : X} {r s t : ℝ} {γ : ℝ → X} {a : ι → ℝ}
 
 
 omit [LieGroup I ∞ X] in
-theorem initial_eq {L : TangentSpace 𝓘(ℝ,ℝ) (0 : ℝ) →L[ℝ] TangentSpace I (γ 0)}
+theorem initial_eq {L : TangentSpace 𝓘(ℝ, ℝ) (0 : ℝ) →L[ℝ] TangentSpace I (γ 0)}
     (h : HasMFDerivAt 𝓘(ℝ, ℝ) I γ 0 L) (j : γ 0 = 1) :
     initial I γ =
       tangentSpaceCastModel I (γ 0) (L (show TangentSpace 𝓘(ℝ, ℝ) (0 : ℝ) from (1 : ℝ))) := by

@@ -5,8 +5,8 @@ project:
     Dirichlet forms. The kernel inequality gives conservation, volume growth, Gaussian
     bounds, Poincaré inequalities, and gradient estimates. Local criteria are uniform
     across families of spaces. The Lie-group application gives time-uniform gradient
-    estimates on connected groups of polynomial growth and bounds depending only on
-    homogeneous dimension for Carnot groups.
+    estimates for bracket-generating sub-Laplacians on connected groups of polynomial
+    volume growth and bounds depending only on homogeneous dimension for Carnot groups.
   authors:
   - Fabrice Baudoin
   license: Apache-2.0

@@ -65,7 +65,9 @@ theorem smooth_kernel : VectorForm.SmoothKernel I p := by
     have b : ContDiffAt ℝ ∞ (fun w : ℝ => inner ℝ (K.row (t/2) x)
         ((dirichlet μ V).heat (w-t/2-t/2/2) (K.row (t/2/2) y))) t :=
       contDiffAt_const.inner ℝ ((a.contDiffAt (isOpen_Ioi.mem_nhds
-        (show t-t/2-t/2/2 ∈ Ioi 0 by rw [mem_Ioi];linarith))).comp t (f:=fun w => w-t/2-t/2/2) (g:=fun r => (dirichlet μ V).heat r (K.row (t/2/2) y))
+        (show t - t / 2 - t / 2 / 2 ∈ Ioi 0 by rw [mem_Ioi]; linarith))).comp t
+        (f := fun w => w - t / 2 - t / 2 / 2)
+        (g := fun r => (dirichlet μ V).heat r (K.row (t / 2 / 2) y))
           ((contDiffAt_id.sub contDiffAt_const).sub contDiffAt_const))
     apply (b.contMDiffAt.comp (t,x,y) contMDiffAt_fst).congr_of_eventuallyEq
     filter_upwards [(continuous_fst.tendsto (t,x,y)).eventually

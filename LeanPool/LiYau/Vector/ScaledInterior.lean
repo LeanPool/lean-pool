@@ -35,7 +35,7 @@ theorem ScaledMap.estimate (d : ScaledMap V W φ a) (p : 0 < a)
     {C : ℝ} (g : ScaleBound V x 1 C)
     (c : Caloric W 0 u (travelCylinder W t (φ x) (2 * a)))
     (n : ∀ q ∈ travelCylinder W t (φ x) (2 * a), 0 ≤ u q.1 q.2)
-    (b : s ∈ Ioo (t-a^2/4) (t - a^2/16)) :
+    (b : s ∈ Ioo (t - a ^ 2 / 4) (t - a ^ 2 / 16)) :
     u s (φ x) + a * (∑ i, |horizontal (W i) (u s) (φ x)|) ≤ C * u t (φ x) := by
   have j := d.cylinder p h l t x
   have k := d.caloric c j

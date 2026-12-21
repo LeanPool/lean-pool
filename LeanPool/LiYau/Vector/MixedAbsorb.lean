@@ -29,7 +29,7 @@ namespace Bochner
 
 omit [FiniteDimensional ℝ E] in
 theorem split_error {u e g h m C δ t : ℝ} (p : 0 < C) (d : 0 < δ) (j : 0 < t)
-    (a : u ^ 2 ≤ g) (l : 0 ≤ h) (k : 0 ≤ m) (b : e ^ 2 ≤ C * (g + h+m)) :
+    (a : u ^ 2 ≤ g) (l : 0 ≤ h) (k : 0 ≤ m) (b : e ^ 2 ≤ C * (g + h + m)) :
     -((C/δ+δ)+(C/δ)/t)*g - δ*h - δ*t*m ≤ u*e := by
   let r := δ*t/(1+t)
   have y : 0 < r := by unfold r; positivity

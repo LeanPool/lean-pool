@@ -26,11 +26,13 @@ variable {L R : E →L[ℝ] E →L[ℝ] E} {t r s : ℝ} {N : ℕ}
 local notation "Op" => E →L[ℝ] E
 local notation "κ" => Fin (Module.finrank ℝ E)
 
+/-- An operator predicate closed under addition and containing zero. -/
 structure AdditiveClass (P : (E →L[ℝ] E) → Prop) : Prop where
   zero : P 0
   add : ∀ {A B}, P A → P B → P (A+B)
 
 variable {P Q : (E →L[ℝ] E) → Prop}
+/-- The submodule of vectors into which every rank-one operator satisfies `P`. -/
 def directions (p : AdditiveClass P) : Submodule ℝ E where
   carrier := {v | ∀ l : E →L[ℝ] ℝ, P (l.smulRight v)}
   zero_mem' := by

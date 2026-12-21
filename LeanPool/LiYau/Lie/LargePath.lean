@@ -51,7 +51,7 @@ theorem Atlas.rate_pos (h : Atlas W F ρ C) : 0 < rate V C := by
   positivity
 
 theorem Atlas.path (h : Atlas W F ρ C) (i : 0 < r) (j : r < ρ)
-    (b : Travel V x y t) (e : F r u = x) (q : ‖u‖ + 2 * (rate V C*r) * t < ρ) :
+    (b : Travel V x y t) (e : F r u = x) (q : ‖u‖ + 2 * (rate V C * r) * t < ρ) :
     ∃ v, F r v = y ∧ ‖v‖ ≤ ‖u‖ + 2*(rate V C*r)*t := by
   have l := h.rate_pos
   induction b generalizing u with
@@ -68,7 +68,7 @@ theorem Atlas.path (h : Atlas W F ρ C) (i : 0 < r) (j : r < ρ)
     exact ⟨HasMFDerivAt.mdifferentiableAt m,h.speed i j k m⟩
 
 theorem Atlas.ball (h : Atlas W F ρ C) (i : 0 < r) (j : r < ρ)
-    (D : ControlDistance V) (q : 2 * (rate V C * r)*t ≤ ρ / 2) :
+    (D : ControlDistance V) (q : 2 * (rate V C * r) * t ≤ ρ / 2) :
     Metric.ball 1 t ⊆ F r '' closedBall 0 (ρ/2) := by
   intro x hx
   obtain ⟨w,b,_,g⟩ := (D 1 x).exists_between (by rw [dist_comm]; exact mem_ball.mp hx)

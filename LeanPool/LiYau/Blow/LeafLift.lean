@@ -57,6 +57,7 @@ variable {W : Weights (layers L N)} {P₀ : E → X} {v₀ : E}
 omit [Fintype ι]
 open Large (body_comp field_inj cast_field)
 
+/-- A curve velocity with a bounded lift through `L` whose image lies in the kernel of `q`. -/
 def Tangent (I : ModelWithCorners ℝ E H) {X : Type*} [MetricSpace X] [ChartedSpace H X] [Group X]
     (q : E →L[ℝ] D₀) (γ : ℝ → X) (s : ℝ) (L : Op) (C : ℝ) : Prop :=
   MDifferentiableAt 𝓘(ℝ, ℝ) I γ s ∧

@@ -49,16 +49,19 @@ variable {α β : ℝ → E} {D₁ : ℝ × E → E →L[ℝ] E}
 
 variable {W : Weights (layers L N)}
 
+/-- An operator reached at the origin by words for every base curve `α`. -/
 def IdealReach (V : ι → GroupLieAlgebra I X) (W : Weights (layers L N))
     (R : E →L[ℝ] E →L[ℝ] E) (Y : Submodule ℝ E) (A : Op) : Prop :=
   ∃ J M, Limit J M ∧ J (0,0) = A ∧ ∀ α, ∃ F, Word V W R Y α F J M
 
+/-- A scaled word with zero base curve whose adjoint also satisfies the shift condition. -/
 def CartanWord (V : ι → GroupLieAlgebra I X) (W : Weights (layers L N))
     (R : E →L[ℝ] E →L[ℝ] E) (U : Submodule ℝ E)
     (F : ℝ → E → X) (J M : ℝ × E → (Op)) : Prop :=
   Word V W R U 0 F J M ∧ ∀ᶠ z : ℝ × E in 𝓝 (0,0), 0 < z.1 →
     ∃ b, Shift W I R U z.1 (F z.1 z.2)⁻¹ b (M z)
 
+/-- An operator realized at the origin by a Cartan word with continuous limiting data. -/
 def CartanReach (V : ι → GroupLieAlgebra I X) (W : Weights (layers L N))
     (R : E →L[ℝ] E →L[ℝ] E) (U : Submodule ℝ E) (A : Op) : Prop :=
   ∃ F J M, Limit J M ∧ J (0,0) = A ∧ CartanWord V W R U F J M

@@ -41,7 +41,7 @@ theorem Zoom.estimate (d : Zoom V W φ a U) (p : 0 < a) {D : Set E} {C : ℝ}
     (g : Compare V A x D C)
     (c : Caloric W B u (travelCylinder W t (φ x) (2 * a)))
     (n : ∀ q ∈ travelCylinder W t (φ x) (2 * a), 0 ≤ u q.1 q.2)
-    (b : s ∈ Ioo (t-a^2/4) (t - a^2/16)) :
+    (b : s ∈ Ioo (t - a ^ 2 / 4) (t - a ^ 2 / 16)) :
     u s (φ x) + a * (∑ i, |VectorForm.horizontal (W i) (u s) (φ x)|) ≤ C * u t (φ x) := by
   have q : 0 < a^2 := by positivity
   have r : (s-t)/a^2 ∈ Icc (-(1/4:ℝ)) (-(1/16:ℝ)) := by

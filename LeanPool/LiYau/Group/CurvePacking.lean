@@ -40,7 +40,7 @@ theorem pack {R ε : ℝ} {n : ℕ} (f : Fin n → X)
 
 theorem curve {R ε t K : ℝ} (f : ℝ → X) (p : 0 < t) (k : 0 ≤ K)
     (a : ∀ u ∈ Icc 0 t, dist (f u) 1 ≤ R)
-    (b : ∀ u ∈ Icc 0 t, ∀ v ∈ Icc 0 t, dist (f u) (f v) < ε+ε → |u - v| * K ≤ 1) :
+    (b : ∀ u ∈ Icc 0 t, ∀ v ∈ Icc 0 t, dist (f u) (f v) < ε + ε → |u - v| * K ≤ 1) :
     t*K/2 * μ.real (ball (1:X) ε) ≤ μ.real (ball 1 (R+ε)) := by
   rcases k.eq_or_lt with z|z
   · rw [← z,mul_zero,zero_div,zero_mul]; exact measureReal_nonneg

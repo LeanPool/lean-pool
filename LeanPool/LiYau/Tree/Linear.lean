@@ -56,7 +56,7 @@ theorem global (T : Atlas X) (L : ∀ x : X, ∀ r > 0, ℓ (ball x r) ≤ ENNRe
     (growth_pos (R := 1) (C := C) (fun x r e _ => L x r e) one_pos).le L
 
 theorem converse (T : Atlas X) (p : FourPoint X) (a : 0 < A) (d : 0 < δ) (i : 0 < R)
-    (L : T.dirichlet.HasLY T.dominant T.heatKernel A (A / R^2) δ) :
+    (L : T.dirichlet.HasLY T.dominant T.heatKernel A (A / R ^ 2) δ) :
     LinearGrowth ℓ R ((inputCost A δ)^5 * (64 * inputCost A δ)) :=
   linear_of_LY T.dirichlet T.dominant T.intrinsic p T.kernel rfl a d i L
 

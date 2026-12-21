@@ -45,7 +45,7 @@ def TargetLY (q : ℝ → X → X → ℝ) (A Λ δ : ℝ) : Prop :=
 include K J
 
 theorem transfer (ha : 0 < A) (hd : 0 < δ) (hr : 0 < R)
-    (L : H.HasLY d p A (A / R^2) δ) :
+    (L : H.HasLY d p A (A / R ^ 2) δ) :
     w.TargetLY H d i q (speedA (w.b/w.a) A δ)
       (speedA (w.b/w.a) A δ / (w.a*R)^2) (speedDelta (w.b/w.a) A δ) :=
   @speed_LY X F _ _ μ _ _ _ D H _ _ _ _ _ d R A δ p i _ _ K

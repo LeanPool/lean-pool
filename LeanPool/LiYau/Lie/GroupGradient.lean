@@ -34,6 +34,7 @@ include h
 namespace Hormander
 
 omit h in
+/-- A heat kernel gradient domination estimate with coefficient `b` at each positive time. -/
 def GradientEstimate (μ : Measure X) [μ.IsHaarMeasure] (V : ι → GroupLieAlgebra I X)
     (b : ℝ → ℝ) : Prop :=
   let D := dirichlet μ V

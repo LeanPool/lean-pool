@@ -43,7 +43,7 @@ include P L m hK
 
 theorem Radial.log_lip (c : Continuous f) (n : ∀ x, 0 ≤ f x) (e : ⇑(D.j a) =ᵐ[μ] f)
     (l : ∀ v, D.Test (ball z (3 * s)) v → D.energy a v = 0)
-    (p : 0 < s) (i : 3*s ≤ 2 * R) :
+    (p : 0 < s) (i : 3 * s ≤ 2 * R) :
     LipschitzOnWith (logCost K / s).toNNReal (log ∘ f)
       (ball z (s/4) ∩ {y | 0 < f y}) := by
   obtain ⟨χ,b,q,k,t,j,w,y⟩ := cutoff h d m L z p i

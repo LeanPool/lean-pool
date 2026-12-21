@@ -62,7 +62,7 @@ theorem killed_eval (ht : 0 < t) (v : Lp ℝ 2 μ) :
   rw [he,Real.norm_eq_abs,abs_abs,Real.norm_eq_abs]
 
 variable [SigmaFinite μ]
-local instance : Fact ((2:ENNReal) ≠ ⊤) := ⟨by norm_num⟩
+local instance : Fact ((2 : ENNReal) ≠ ⊤) := ⟨by norm_num⟩
 include K in
 theorem killed_rows (ht : 0 < t) :
     ∃ R : X → Lp ℝ 2 μ, StronglyMeasurable R ∧

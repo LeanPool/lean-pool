@@ -36,8 +36,8 @@ local notation "B" => (P × X) × X
 variable {ψ : ((P × X) × X) → X} {s : ℝ}
 
 omit [Fintype ι] in
-theorem endpoint (g : ContDiffAt ℝ ∞ ψ ((α,x), u))
-    (h : (mfderiv J J (fun w => ψ ((α,x), w)) u).IsInvertible) :
+theorem endpoint (g : ContDiffAt ℝ ∞ ψ ((α, x), u))
+    (h : (mfderiv J J (fun w => ψ ((α, x), w)) u).IsInvertible) :
     𝓝 ((α,x),ψ ((α,x),u)) ≤ map (fun z : B => (z.1,ψ z)) (𝓝 ((α,x),u)) := by
   let z := ((α,x),u)
   let F : B → B := fun y => (y.1,ψ y)

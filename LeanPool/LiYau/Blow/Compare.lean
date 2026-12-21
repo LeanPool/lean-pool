@@ -46,7 +46,7 @@ variable {v₁ v₂ : E}
 theorem Atlas.compare (h : Atlas V W F ρ C) (i : 0 < r) (j : r < ρ)
     (p : 0 < D) (q : D * r < ρ) (u₁ : v₁ ∈ closedBall 0 (ρ / 2))
     (u₂ : v₂ ∈ closedBall 0 (ρ / 2))
-    (b : C * C*‖scale W D⁻¹‖ * dist v₂ v₁ < ρ) :
+    (b : C * C * ‖scale W D⁻¹‖ * dist v₂ v₁ < ρ) :
     ∃ t ≤ C*(D*r)⁻¹, Travel V 1 ((F r v₁)⁻¹ * F r v₂) t := by
   let φ := fun s : ℝ => s • (v₂-v₁) + v₁
   let x := (F r v₁)⁻¹

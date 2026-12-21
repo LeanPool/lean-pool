@@ -65,9 +65,9 @@ theorem Zoom.second (j : Zoom V W φ a U) (h : ∀ i y, y ∈ U → A i y = a * 
 
 theorem Zoom.caloric (d : Zoom V W φ a U) {D : Set (ℝ × F)} {T : Set (ℝ × E)}
     (h₁ : ∀ i y, y ∈ U → A i y = a * B i (φ y))
-    (k : ∀ q ∈ T, q.2 ∈ U) (c : Caloric W B u D) (j : ∀ q ∈ T, (a^2*q.1, φ q.2) ∈ D) :
-    Caloric V A (fun s => u (a^2*s) ∘ φ) T := by
-  let G : ℝ × E → ℝ × F := fun z => (a^2*z.1,φ z.2)
+    (k : ∀ q ∈ T, q.2 ∈ U) (c : Caloric W B u D) (j : ∀ q ∈ T, (a ^ 2 * q.1, φ q.2) ∈ D) :
+    Caloric V A (fun s => u (a ^ 2 * s) ∘ φ) T := by
+  let G : ℝ × E → ℝ × F := fun z => (a ^ 2 * z.1, φ z.2)
   have l : ContMDiff (ModelWithCorners.prod S J) (ModelWithCorners.prod S L) ∞ G :=
     (contMDiff_const.mul contMDiff_fst).prodMk (d.smooth.comp contMDiff_snd)
   intro q i

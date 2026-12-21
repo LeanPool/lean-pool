@@ -67,7 +67,7 @@ theorem Solution.local_LY (s : Solution μ V J U u) (o : IsOpen J) (p : IsOpen U
 
 theorem Solution.dimension_LY (s : Solution μ V J U u) (o : IsOpen J) (p : IsOpen U)
     {Q : ℕ} {T : X → X} (l : ∀ x, dist (T x) 1 = 2 * dist x 1)
-    (v : MeasurePreserving T (((2:ENNReal) ^ Q) • μ) μ) (hR : 0 < R)
+    (v : MeasurePreserving T (((2 : ENNReal) ^ Q) • μ) μ) (hR : 0 < R)
     (k : cyl t x R ⊆ J ×ˢ U) (n : ∀ z ∈ cyl t x R, 0 < u z.1 z.2) :
     horizontalPair V (log ∘ u t) (log ∘ u t) x -
       dimensionDelta Q * timeD (fun r => log ∘ u r) t x ≤ dimensionC Q / R^2 := by

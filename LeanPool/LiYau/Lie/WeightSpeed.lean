@@ -59,7 +59,10 @@ theorem control_norm (W : Weights (adLayer V)) (k : ∑ i, a i ^ 2 ≤ 1) (p : 0
   have m : v ∈ U 0 := by
     unfold v
     rw [map_sum]
-    exact Submodule.sum_mem _ (fun i _ => by rw [map_smul];exact Submodule.smul_mem _ _ (layer_basic V i))
+    apply Submodule.sum_mem _
+    intro i _
+    rw [map_smul]
+    exact Submodule.smul_mem _ _ (layer_basic V i)
   have j : ‖v‖ ≤ ∑ i, ‖T (V i)‖ := by
     unfold v
     rw [map_sum]

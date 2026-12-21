@@ -57,15 +57,15 @@ def dimension : ℕ := ∑ i, G.weight i
 
 omit [Fintype ι] in
 theorem volume (μ : Measure X) [μ.IsHaarMeasure] :
-    MeasurePreserving G.T (((2:ENNReal)^G.dimension) • μ) μ := by
+    MeasurePreserving G.T (((2 : ENNReal)^G.dimension) • μ) μ := by
   have q := HaarChart.graded G.T G.smooth G.basis G.weight G.eigen
   have e : (mulEquivHaarChar G.T : ENNReal) = 2^G.dimension := by
     rw [← ENNReal.ofReal_coe_nnreal,q,ENNReal.ofReal_pow (by norm_num : (0:ℝ) ≤ 2)]
     norm_num [dimension]
   refine ⟨G.T.continuous.measurable,?_⟩
   rw [Measure.map_smul,← e]
-  exact mulEquivHaarChar_smul_map μ G.T
-  exact G.T.continuous.measurable.aemeasurable
+  · exact mulEquivHaarChar_smul_map μ G.T
+  · exact G.T.continuous.measurable.aemeasurable
 
 variable (A : ControlDistance V)
 include A

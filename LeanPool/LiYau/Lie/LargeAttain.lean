@@ -89,7 +89,7 @@ theorem Attain.full (h : ∀ v : E, ∀ l : E →L[ℝ] ℝ, Attain W (l.smulRig
   rw [← j]
   exact a _
 
-variable [IsTopologicalGroup X] {W : Weights (layers V N)}
+variable {W : Weights (layers V N)}
 
 include nil in
 theorem Attain.exp (h : Attain W A) (i : ι) (u : ℝ) :

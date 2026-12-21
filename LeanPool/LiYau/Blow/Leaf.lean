@@ -79,7 +79,7 @@ theorem leaves (a : ∀ v, Rotation.Derivation L (R v))
     (s : ∀ r u, ContMDiffAt 𝓘(ℝ, E) I 1 (F r) u)
     (d : ∃ C : ℝ, 0 < C ∧ ∀ᶠ z : ℝ × E in 𝓝 (0, 0), 0 < z.1 →
       ∃ t ≤ C * z.1⁻¹, Travel V 1 (F z.1 z.2) t)
-    (c : ContinuousAt J (0, 0)) (i : J (0,0) + (W.normalized N 0).comp (j.comp C₀) = 1)
+    (c : ContinuousAt J (0, 0)) (i : J (0, 0) + (W.normalized N 0).comp (j.comp C₀) = 1)
     (k : ∀ᶠ z : ℝ × E in 𝓝 (0, 0), 0 < z.1 →
         ∃ w, Body I (F z.1) z.2 (frame W R z.1 w * J z) ∧
           ∀ v, q ((frame W R z.1 w * J z) v) = 0) :
@@ -91,7 +91,8 @@ theorem leaves (a : ∀ v, Rotation.Derivation L (R v))
   have y : 2*D ≤ Y := by unfold Y;linarith [norm_nonneg (W.normalized N 0)]
   let K (z : ℝ × E) := J z + (W.normalized N z.1).comp (j.comp C₀)
   have c₀ : ContinuousAt K (0,0) :=
-    c.add (((W.normalized_continuous N).comp continuous_fst).continuousAt.clm_comp continuousAt_const)
+    c.add (((W.normalized_continuous N).comp continuous_fst).continuousAt.clm_comp
+      continuousAt_const)
   have f : ∀ᶠ z in 𝓝 ((0:ℝ),(0:E)), ‖K z-1‖ < 1/8 :=
     (c₀.sub continuousAt_const).norm.eventually (gt_mem_nhds (by simp [K,i]))
   have h : ∀ᶠ r in 𝓝 (0:ℝ), ‖W.normalized N r‖ < Y :=

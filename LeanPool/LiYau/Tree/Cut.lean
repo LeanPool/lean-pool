@@ -33,7 +33,7 @@ variable [ProperSpace X] (m : h.Intrinsic d) {R K : ℝ} (L : LinearGrowth μ R 
 
 
 include L m
-theorem cutoff (z : X) (p : 0 < s) (i : 3*s ≤ 2 * R) :
+theorem cutoff (z : X) (p : 0 < s) (i : 3 * s ≤ 2 * R) :
     ∃ (χ : X → ℝ) (b : F), Continuous χ ∧ HasCompactSupport χ ∧
       tsupport χ ⊆ ball z (3*s) ∧ ⇑(D.j b) =ᵐ[μ] χ ∧
       (∀ y ∈ ball z s, χ y = 1) ∧ D.energy b b ≤ 3*K/s := by

@@ -68,7 +68,7 @@ theorem ControlDistance.estimates_zero (hc : 1 ≤ c) (Dbl : ∀ r > 0, VolumeBo
 
 theorem ControlDistance.dimension {Q : ℕ} {T : X → X}
     (l : ∀ x, dist (T x) 1 = 2 * dist x 1)
-    (v : MeasurePreserving T (((2:ENNReal) ^ Q) • μ) μ) :
+    (v : MeasurePreserving T (((2 : ENNReal) ^ Q) • μ) μ) :
     Estimates μ V (4 * dimensionC Q) 0 (dimensionDelta Q) := by
   let : IsIsometricSMul X X := A.isometric
   exact A.estimates_zero (one_le_pow₀ (by norm_num : (1:ℝ) ≤ 2))

@@ -48,6 +48,7 @@ local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 variable {α β : ℝ → E} {D₁ : ℝ × E → E →L[ℝ] E}
 
+/-- A scaled family of horizontal words with controlled travel cost and body and adjoint laws. -/
 structure Word (V : ι → GroupLieAlgebra I X) (W : Weights (layers L N))
     (R : E →L[ℝ] E →L[ℝ] E) (Y : Submodule ℝ E) (α : ℝ → E)
     (F : ℝ → E → X) (J M : ℝ × E → (Op)) : Prop where
@@ -60,6 +61,7 @@ structure Word (V : ι → GroupLieAlgebra I X) (W : Weights (layers L N))
     Body I (F z.1) z.2 (frame W R z.1 (α z.1) * J z) ∧
     Carry W I R Y z.1 (F z.1 z.2)⁻¹ (α z.1) (α z.1) (M z)
 
+/-- Continuity of the body and adjoint data at the origin, with identity adjoint limit. -/
 structure Limit (J M : ℝ × E → (Op)) : Prop where
   diff : ContinuousAt J (0,0)
   adj : ContinuousAt M (0,0)
@@ -111,6 +113,7 @@ theorem Limit.mul (h : Limit J M) (k : Limit K D₁) :
   ⟨(k.adj.mul h.diff).add k.diff,k.adj.mul h.adj,by rw [h.adj_zero,k.adj_zero,one_mul]⟩
 
 
+/-- A family of group elements reachable from the identity at inverse-scale travel cost. -/
 def Cheap (V : ι → GroupLieAlgebra I X) (γ : ℝ → X) : Prop :=
   ∃ D : ℝ, 0 < D ∧ ∀ᶠ r in 𝓝 (0:ℝ), 0 < r → ∃ s ≤ D*r⁻¹, Travel V 1 (γ r) s
 

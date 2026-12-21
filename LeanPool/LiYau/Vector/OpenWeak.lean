@@ -33,7 +33,9 @@ variable [MeasurableSpace X] [BorelSpace X] {μ : Measure X}
   [LocallyCompactSpace X] [SecondCountableTopology X] [FiniteDimensional ℝ E]
   [IsLocallyFiniteMeasure μ]
 
-def LocalWeakEstimate (μ : Measure X) [IsLocallyFiniteMeasure μ] (V : ι → Field I X)
+/-- Compact sets admit uniform local Li–Yau estimates for the positive smooth representatives
+of weak solutions. -/
+def LocalWeakEstimate (μ : Measure X) (V : ι → Field I X)
     (A : ι → X → ℝ) :=
   ∀ K : Set X, IsCompact K → ∃ r M δ : ℝ, 0 < r ∧ 0 < M ∧ 1 ≤ δ ∧
     ∀ L : Set ℝ, IsOpen L → ∀ U : Set X, IsOpen U → ∀ u, (form μ V).Weak L U u →
