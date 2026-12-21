@@ -23,8 +23,10 @@ open scoped NNReal ENNReal Topology
 
 namespace PathLaws.DL
 
+/-- Continuous real paths on the closed bridge interval `[0, T]`. -/
 abbrev BridgePath (T : ℝ≥0) := C(Icc (0 : ℝ) (T : ℝ), ℝ)
 
+/-- The affine chord used to adjust the initial and terminal pins of a bridge. -/
 noncomputable def pinChord (T : ℝ≥0) (a b : ℝ) : BridgePath T :=
   ⟨fun u => a + (u : ℝ) / T * (b - a), by fun_prop⟩
 /-- Adding a chord shifts both bridge pins for any driving law, as used in DV (63). -/
@@ -102,6 +104,7 @@ private theorem isClosed_bridge_order (T : ℝ≥0) :
     ((continuous_eval_const u).comp continuous_fst)
     ((continuous_eval_const u).comp continuous_snd)
 
+/-- The law of the ordered bridges with endpoints spaced by `ε`. -/
 noncomputable def spacedBridge {n : ℕ} (T : ℝ≥0) (hT : (0 : ℝ) < T)
     (ε : Ioi (0 : ℝ)) : ProbabilityMeasure (Fin n → BridgePath T) :=
   ⟨orderedBrownianBridgeKernel T hT (fun i => (ε : ℝ) * (i : ℝ))

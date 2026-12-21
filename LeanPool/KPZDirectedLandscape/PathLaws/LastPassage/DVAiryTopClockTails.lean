@@ -241,7 +241,6 @@ private theorem top_event_ae_zero_count (a : ℝ) (P : ProbabilityMeasure (ℕ �
       {v | (fun _ : Fin (1 * 1) => {i | a < v i}.ncard) = 0} := by
   filter_upwards [hord, hfinite] with v hv hf
   simp only [funext_iff, Pi.zero_apply]
-  apply propext
   constructor
   · intro h i
     rw [Set.ncard_eq_zero hf]

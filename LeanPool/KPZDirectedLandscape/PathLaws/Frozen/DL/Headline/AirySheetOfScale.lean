@@ -16,6 +16,7 @@ public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.ContinuumLandsc
 
 namespace PathLaws.DL.Draft
 
+/-- Rescale a unit Airy sheet to the scale whose corresponding time length is `s ^ 3`. -/
 noncomputable def airySheetOfScale (s : ℝ) (hs : 0 < s) (S : C(ℝ × ℝ, ℝ)) : C(ℝ × ℝ, ℝ) :=
   continuumLandscapeScaleSheet (s ^ 3) (pow_pos hs 3) S
 

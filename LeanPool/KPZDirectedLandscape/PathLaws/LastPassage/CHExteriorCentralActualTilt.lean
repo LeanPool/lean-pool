@@ -143,10 +143,9 @@ theorem ch_central_graph_nullMeasurable
   have hGE : G =ᵐ[Q] (R ⁻¹' E) := by
     filter_upwards [hqc] with q hq
     have hr := hcompat ⟨q, hq⟩
-    change (q ∈ G) = (R q ∈ E)
-    apply propext
+    change q ∈ G ↔ R q ∈ E
     rw [hr]
-    change ((∀ u : Icc (1 : ℝ) ((T : ℝ)-1), StrictMono (fun i => _)) ∧ _) ↔ _
+    change ((∀ u : Icc (1 : ℝ) ((T : ℝ) - 1), StrictMono (fun i => _)) ∧ _) ↔ _
     constructor
     · rintro ⟨ho, hw⟩
       constructor
@@ -345,7 +344,7 @@ theorem ch_exterior_central_full_split
     let F := chExteriorCentralObserve (n := n) hs hst htT
     let B := (cond μ A).map (fun p => (F p).1)
     let ν := Measure.pi fun _ : Fin (n + 1) =>
-      (brownianBridgeLaw hst 0 0 standardWienerPathLaw : Measure C(Icc (1 : ℝ) ((T : ℝ)-1), ℝ))
+      (brownianBridgeLaw hst 0 0 standardWienerPathLaw : Measure C(Icc (1 : ℝ) ((T : ℝ) - 1), ℝ))
     let G : Set (CHExteriorCentralCoordinates n 1 ((T : ℝ) - 1) T) := {q |
       (∀ u : Icc (1 : ℝ) ((T : ℝ) - 1), StrictMono (fun i => q.2 i u +
         brownianBridgePath hst ((q.1 i).1 ⟨1, hs.le, le_rfl⟩)
@@ -393,12 +392,12 @@ theorem ch_exterior_central_full_split
     simp only [E, C, mem_preimage, mem_ofPred_eq]
     -- Read the observed middle through the reconstruction and its left inverse.
     let q := F p
-    let q' : {q : CHExteriorCentralCoordinates n 1 ((T : ℝ)-1) T // CHExteriorCentralCompatible hst
+    let q' : {q : CHExteriorCentralCoordinates n 1 ((T : ℝ) - 1) T // CHExteriorCentralCompatible hst
       q} :=
       ⟨q, chExteriorCentralObserve_compatible hs hst htT p⟩
     have hp : chExteriorCentralReconstruct hs hst htT q' = p :=
       chExteriorCentralReconstruct_observe hs hst htT p
-    have hm (u : Icc (1 : ℝ) ((T : ℝ)-1)) (i : Fin (n + 1)) :
+    have hm (u : Icc (1 : ℝ) ((T : ℝ) - 1)) (i : Fin (n + 1)) :
         q.2 i u + brownianBridgePath hst ((q.1 i).1 ⟨1, hs.le, le_rfl⟩)
           ((q.1 i).2 ⟨(T : ℝ)-1, le_rfl, htT.le⟩) (ContinuousMap.const NNReal 0) u =
         p i ⟨u, hs.le.trans u.2.1, u.2.2.trans htT.le⟩ := by
@@ -458,7 +457,7 @@ theorem ch_exterior_central_actual_tilt
     let F := chExteriorCentralObserve (n := n) hs hst htT
     let B := (cond μ A).map (fun p => (F p).1)
     let ν := Measure.pi fun _ : Fin (n + 1) =>
-      (brownianBridgeLaw hst 0 0 standardWienerPathLaw : Measure C(Icc (1 : ℝ) ((T : ℝ)-1), ℝ))
+      (brownianBridgeLaw hst 0 0 standardWienerPathLaw : Measure C(Icc (1 : ℝ) ((T : ℝ) - 1), ℝ))
     let G : Set (CHExteriorCentralCoordinates n 1 ((T : ℝ) - 1) T) := {q |
       (∀ u : Icc (1 : ℝ) ((T : ℝ) - 1), StrictMono (fun i => q.2 i u +
         brownianBridgePath hst ((q.1 i).1 ⟨1, hs.le, le_rfl⟩)
@@ -470,9 +469,9 @@ theorem ch_exterior_central_actual_tilt
     let a := fun ω => (Measure.pi fun i =>
       (brownianBridgeLaw hst ((ω i).1 ⟨1, hs.le, le_rfl⟩)
         ((ω i).2 ⟨(T : ℝ)-1, le_rfl, htT.le⟩) standardWienerPathLaw :
-          Measure C(Icc (1 : ℝ) ((T : ℝ)-1), ℝ)))
+          Measure C(Icc (1 : ℝ) ((T : ℝ) - 1), ℝ)))
       {p | (∀ u, StrictMono (fun i => p i u)) ∧
-        ∀ u : Icc (1 : ℝ) ((T : ℝ)-1), f ⟨u, hs.le.trans u.2.1, u.2.2.trans htT.le⟩ < p 0 u}
+        ∀ u : Icc (1 : ℝ) ((T : ℝ) - 1), f ⟨u, hs.le.trans u.2.1, u.2.2.trans htT.le⟩ < p 0 u}
     let Z := (B.prod ν) G
     0 < Z ∧ AEMeasurable a B ∧ Z = ∫⁻ ω, a ω ∂B ∧
       (cond μ D).map (fun p => (F p).1) = B.withDensity (fun ω => Z⁻¹ * a ω) := by

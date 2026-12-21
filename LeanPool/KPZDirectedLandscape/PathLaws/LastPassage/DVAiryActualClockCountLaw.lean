@@ -369,7 +369,6 @@ private theorem clock_count_mass (s : ℝ)
   apply measure_congr
   filter_upwards [detrended_clock_subseq_strictAnti s P φ hφ hP,
     detrended_clock_subseq_tendsto_atBot s P φ hφ hP] with v hv hd
-  apply propext
   change (∀ a, C v a ≤ b a) ↔ (∀ a, v (b a) ≤ u a)
   apply forall_congr'
   intro a

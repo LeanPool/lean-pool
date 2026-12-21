@@ -276,7 +276,6 @@ private theorem seam_tail_transport
   filter_upwards [hvalue] with q hq
   have horigin : seamProfile s t (W q) 0 = (Q q).1 (0, 0) + (Q q).2 (0, 0) := by
     simpa only [mul_zero] using hprofile q 0
-  apply propext
   change (m * s < airySheetMeasurableComposition (Q q) (0, 0) -
       ((Q q).1 (0, 0) + (Q q).2 (0, 0))) ↔ m * s < M (W q) - seamProfile s t (W q) 0
   rw [hq, horigin]

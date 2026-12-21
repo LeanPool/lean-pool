@@ -24,9 +24,11 @@ local notation "I" => StrictTimeRectangleIndex
 local notation "K" => strictTimeRectangle
 local notation "S" => strictTimeLiftedRectangle
 local notation "X" => {z : Fin 4 → ℝ // z 2 < z 3}
+/-- Each physical rectangle is compact in its subspace topology. -/
 local instance (i : I) : CompactSpace (K i) :=
   isCompact_iff_compactSpace.mp (isCompact_brownianPhysicalRectangle _ _ _ _ _)
 
+/-- Each lifted rectangle is compact in the ordered space-time domain. -/
 local instance (i : I) : CompactSpace (S i) :=
   isCompact_iff_compactSpace.mp (isCompact_strictTimeLiftedRectangle i)
 
@@ -150,22 +152,32 @@ theorem exists_globalLaw_of_compatible
     exact physicalRestrictions_gluePhysicalPaths f
   rw [heq, hmap]
 
+/-- The spatial radius of the indexed physical rectangle. -/
 noncomputable abbrev R₀ : I → ℝ := (fun (i : StrictTimeRectangleIndex) => (strictTimeFiniteCover
   i.1).R i.2.1)
+/-- The first lower time boundary of the indexed rectangle. -/
 noncomputable abbrev a₀ : I → ℝ := (fun (i : StrictTimeRectangleIndex) => (strictTimeFiniteCover
   i.1).a i.2.1)
+/-- The first upper time boundary of the indexed rectangle. -/
 noncomputable abbrev b₀ : I → ℝ := (fun (i : StrictTimeRectangleIndex) => (strictTimeFiniteCover
   i.1).b i.2.1)
+/-- The second lower time boundary of the indexed rectangle. -/
 noncomputable abbrev c₀ : I → ℝ := (fun (i : StrictTimeRectangleIndex) => (strictTimeFiniteCover
   i.1).c i.2.1)
+/-- The second upper time boundary of the indexed rectangle. -/
 noncomputable abbrev d₀ : I → ℝ := (fun (i : StrictTimeRectangleIndex) => (strictTimeFiniteCover
   i.1).d i.2.1)
+/-- The positivity of the radius of the indexed rectangle. -/
 abbrev hR₀ := (fun (i : StrictTimeRectangleIndex) => (strictTimeRectangle_bounds i).1)
+/-- The ordering of the first pair of time boundaries. -/
 abbrev hab₀ := (fun (i : StrictTimeRectangleIndex) => (strictTimeRectangle_bounds i).2.1)
+/-- The strict gap between the first upper boundary and the second lower boundary. -/
 abbrev hbc₀ := (fun (i : StrictTimeRectangleIndex) => (strictTimeRectangle_bounds i).2.2.1)
+/-- The ordering of the second pair of time boundaries. -/
 abbrev hcd₀ := (fun (i : StrictTimeRectangleIndex) => (strictTimeRectangle_bounds i).2.2.2)
-local instance (i : I) : CompactSpace (brownianPhysicalRectangle (R₀ i) (a₀ i) (b₀ i) (c₀ i) (d₀ i))
-  :=
+/-- The coordinate presentation of the indexed physical rectangle is compact. -/
+local instance (i : I) :
+    CompactSpace (brownianPhysicalRectangle (R₀ i) (a₀ i) (b₀ i) (c₀ i) (d₀ i)) :=
   isCompact_iff_compactSpace.mp (isCompact_brownianPhysicalRectangle _ _ _ _ _)
 
 

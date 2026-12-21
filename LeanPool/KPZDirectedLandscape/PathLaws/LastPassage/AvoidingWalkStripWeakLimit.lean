@@ -21,9 +21,13 @@ open scoped Topology ENNReal BoundedContinuousFunction NNReal
 
 namespace PathLaws.DL
 
+/-- The unit time interval used for the strip limit of avoiding walks. -/
 abbrev StripWindow := Set.Icc (0 : ℝ) 1
+/-- A continuous real curve on the unit strip time interval. -/
 abbrev StripCurve := C(StripWindow, ℝ)
+/-- The portions of the strip at or before `a` and at or after `b`. -/
 def stripGapSet (a b : ℝ) : Set StripWindow := {u | (u : ℝ) ≤ a ∨ b ≤ (u : ℝ)}
+/-- The strip mesh indices outside the open time interval `(a, b)`. -/
 def stripMeshSet (a b : ℝ) (m : ℕ) : Set (Fin (m + 2)) :=
   {j | (stripMeshPoint m j : ℝ) ≤ a ∨ b ≤ (stripMeshPoint m j : ℝ)}
 

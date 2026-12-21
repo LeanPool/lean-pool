@@ -18,6 +18,7 @@ public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.RescaledBrownia
 
 namespace PathLaws.DL.Draft
 
+/-- The exact finite Brownian last-passage readout of the sheet plus its coupling error. -/
 def airySheetCouplingIdentity {n : ℕ} (B : RowProfiles n) (S o : C(ℝ × ℝ, ℝ)) : Prop :=
   let N : ℕ+ := ⟨n + 1, Nat.succ_pos n⟩
   ∀ (x y : ℝ) (hxy : airySheetPhysicalStart N x ≤ rescaledMelonTime N y),

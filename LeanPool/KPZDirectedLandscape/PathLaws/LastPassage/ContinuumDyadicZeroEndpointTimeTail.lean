@@ -227,7 +227,6 @@ private theorem adjacent_parent_excess_tail
       {f | u < f ⟨(t, s), htr.trans hrs⟩ (0, 0) -
         (f ⟨(t, r), htr⟩ (0, 0) + f ⟨(r, s), hrs⟩ (0, 0))} =ᵐ[P.toMeasure] F ⁻¹' A := by
     filter_upwards [hcomp] with f hf
-    apply propext
     change (u < f ⟨(t, s), htr.trans hrs⟩ (0, 0) -
       (f ⟨(t, r), htr⟩ (0, 0) + f ⟨(r, s), hrs⟩ (0, 0))) ↔
         u < airySheetMeasurableComposition (F f) (0, 0) - ((F f).1 (0, 0) + (F f).2 (0, 0))

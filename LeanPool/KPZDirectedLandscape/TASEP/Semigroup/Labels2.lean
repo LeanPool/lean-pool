@@ -46,10 +46,9 @@ theorem semigroup_label_lintegral {N : ℕ} (hN : 0 < N) (k l : ℕ) (y : Config
     unfold semigroupLabelMeasure
     infer_instance
   change _ = semigroupLabelMeasure N (k + l) B
-  rw [← hB, ← Measure.map_apply Measurable.of_discrete (MeasurableSet.of_discrete : MeasurableSet
-    E),
-    semigroup_label_map_split, ← lintegral_indicator_one (MeasurableSet.of_discrete : MeasurableSet
-      E),
+  have hE : MeasurableSet E := MeasurableSet.of_discrete
+  rw [← hB, ← Measure.map_apply Measurable.of_discrete hE,
+    semigroup_label_map_split hN, ← lintegral_indicator_one hE,
     lintegral_prod _ Measurable.of_discrete.aemeasurable]
   apply lintegral_congr
   intro a

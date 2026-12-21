@@ -20,6 +20,7 @@ open PathLaws.BrownianBridgeGibbs
 
 namespace PathLaws.DL.Draft
 
+/-- A sheet law obtained from the parabolic Airy line ensemble through the Airy sheet coupling. -/
 def IsAirySheet (σ : ProbabilityMeasure C(ℝ × ℝ, ℝ)) : Prop :=
   ∃ P : ProbabilityMeasure LineEnsemble,
     IsParabolicAiryLineEnsembleLaw P ∧ IsAirySheetLaw P σ

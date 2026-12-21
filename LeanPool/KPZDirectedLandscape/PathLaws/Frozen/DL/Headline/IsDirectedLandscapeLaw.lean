@@ -20,6 +20,7 @@ open MeasureTheory
 
 namespace PathLaws.DL.Draft
 
+/-- The law of a continuous landscape with Airy sheet marginals and directed composition. -/
 def IsDirectedLandscapeLaw (P : ProbabilityMeasure C(DirectedLandscapeDomain, ℝ)) : Prop :=
   ∃ σ : ProbabilityMeasure C(ℝ × ℝ, ℝ), IsAirySheet σ ∧ IsContinuumLandscapeLaw σ P
 

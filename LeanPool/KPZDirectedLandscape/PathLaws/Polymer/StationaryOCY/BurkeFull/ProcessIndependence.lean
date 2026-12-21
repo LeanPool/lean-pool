@@ -431,7 +431,7 @@ private theorem burke_nat (m : ℕ) :
           change k.val + 1 = 1
           omega)
         rw [hk]
-        exact @terminal_horizontal_brownian β ⟨1, by omega⟩ P inst hB x
+        exact @terminal_horizontal_brownian β ⟨1, by omega⟩ P hB x
     · intro i
       change Fin 1 at i
       have hi : i = 0 := Fin.ext (by have := i.isLt; change i.val = 0; omega)

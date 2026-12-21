@@ -194,6 +194,7 @@ theorem dyadicSpatialCoreBoxEval_eq (m : ℕ) (p : DyadicSpatialCore)
       f p.2 ((p.1.1 : ℝ), (p.1.2 : ℝ)) := by
   simp only [dyadicSpatialCoreBoxEval, Equiv.ofInjective_symm_apply]
 
+/-- Round a real coordinate downward to a rational point on the level-`k` dyadic mesh. -/
 noncomputable def dyadicMeshFloor (k : ℕ) (x : ℝ) : ℚ :=
   (⌊(2 : ℝ) ^ k * x⌋ : ℚ) / (2 : ℚ) ^ k
 
