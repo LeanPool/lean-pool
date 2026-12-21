@@ -277,32 +277,40 @@ noncomputable def linearEquiv (P : Patch) (lam : ℝ) (hlam : 0 ≤ lam) :
 theorem linearEquiv_apply (P : Patch) (lam : ℝ) (hlam : 0 ≤ lam) (c : Coeff) :
     linearEquiv P lam hlam c = (linearMatrix P lam).mulVec c := rfl
 
-/-- Quadratic bilin, bundling `toFun`, `map_add`, `map_smul`, `map_add` and the required
-compatibility proofs. -/
+/-- The quadratic moment expression as a linear map in its second coefficient argument. -/
+noncomputable def quadraticLinear (P : Patch) (c : Coeff) : Coeff →ₗ[ℝ] Coeff where
+  toFun d :=
+    ![(1 / 2) * ∑ j, squareMoment P (-1) j * c j * d j,
+      (1 / 2) * ∑ j, squareMoment P 0 j * c j * d j, 0]
+  map_add' d e := by
+    ext i
+    fin_cases i <;>
+      simp only [Pi.add_apply, Fin.sum_univ_three, Fin.isValue, Fin.zero_eta, Fin.mk_one,
+        Fin.reduceFinMk, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
+        add_zero] <;>
+      ring
+  map_smul' r d := by
+    ext i
+    fin_cases i <;>
+      simp only [Pi.smul_apply, smul_eq_mul, Fin.sum_univ_three, Fin.isValue, Fin.zero_eta,
+        Fin.mk_one, Fin.reduceFinMk, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
+        RingHom.id_apply, mul_zero] <;>
+      ring
+
+/-- Evaluate the linear moment map with its first coefficient argument fixed. -/
+theorem quadraticLinear_apply (P : Patch) (c d : Coeff) :
+    quadraticLinear P c d =
+      ![(1 / 2) * ∑ j, squareMoment P (-1) j * c j * d j,
+        (1 / 2) * ∑ j, squareMoment P 0 j * c j * d j, 0] := rfl
+
+/-- The bilinear moment map, sharing the inner linearity proofs through `quadraticLinear`. -/
 noncomputable def quadraticBilin (P : Patch) : Coeff →ₗ[ℝ] Coeff →ₗ[ℝ] Coeff where
-  toFun c :=
-    { toFun := fun d =>
-        ![(1 / 2) * ∑ j, squareMoment P (-1) j * c j * d j,
-          (1 / 2) * ∑ j, squareMoment P 0 j * c j * d j, 0]
-      map_add' := fun d e => by
-        ext i
-        fin_cases i <;>
-          simp only [Pi.add_apply, Fin.sum_univ_three, Fin.isValue, Fin.zero_eta, Fin.mk_one,
-            Fin.reduceFinMk, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
-            add_zero] <;>
-          ring
-      map_smul' := fun r d => by
-        ext i
-        fin_cases i <;>
-          simp only [Pi.smul_apply, smul_eq_mul, Fin.sum_univ_three, Fin.isValue, Fin.zero_eta,
-            Fin.mk_one, Fin.reduceFinMk, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
-            RingHom.id_apply, mul_zero] <;>
-          ring }
+  toFun := quadraticLinear P
   map_add' c d := by
     ext e i
     fin_cases i <;>
       simp only [Pi.add_apply, Fin.sum_univ_three, Fin.isValue, Fin.zero_eta, Fin.mk_one,
-        Fin.reduceFinMk, LinearMap.coe_comp, LinearMap.coe_mk, AddHom.coe_mk, LinearMap.coe_single,
+        Fin.reduceFinMk, LinearMap.coe_comp, quadraticLinear_apply, LinearMap.coe_single,
         comp_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, LinearMap.coe_add,
         add_zero] <;>
       ring
@@ -310,7 +318,7 @@ noncomputable def quadraticBilin (P : Patch) : Coeff →ₗ[ℝ] Coeff →ₗ[�
     ext e i
     fin_cases i <;>
       simp only [Pi.smul_apply, smul_eq_mul, Fin.sum_univ_three, Fin.isValue, Fin.zero_eta,
-        Fin.mk_one, Fin.reduceFinMk, LinearMap.coe_comp, LinearMap.coe_mk, AddHom.coe_mk,
+        Fin.mk_one, Fin.reduceFinMk, LinearMap.coe_comp, quadraticLinear_apply,
         LinearMap.coe_single, comp_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
         Matrix.cons_val, RingHom.id_apply, LinearMap.coe_smul, mul_zero] <;>
       ring
