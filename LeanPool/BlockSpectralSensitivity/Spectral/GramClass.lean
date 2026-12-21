@@ -99,11 +99,11 @@ theorem gram_eq_zero_of_owner_eq {x y : Ones F.ind} (hxy : x ≠ y)
   obtain ⟨z, hxz, hyz⟩ := gram_ne_zero_iff.1 hne
   obtain ⟨p, q, hpq, hy⟩ := exists_pair_of_common_nbr (Subtype.coe_injective.ne hxy) hxz hyz
   have hxs := F.owner_sat x
-  have hys : (F.P (F.owner x)).Sat y.1 := h ▸ F.owner_sat y
-  -- Either midpoint is a free flip of `x`, hence positive, contradicting `z.2`.
-  have key {r : V} (hr : r ∈ ({p, q} : Finset V)) (hz : z.1 = flipSet x.1 {r}) : False :=
+  have hys : (F.P (F.owner x)).Sat y.val := h ▸ F.owner_sat y
+  -- Either midpoint is a free flip of `x`, hence positive, contradicting `z.property`.
+  have key {r : V} (hr : r ∈ ({p, q} : Finset V)) (hz : z.val = flipSet x.val {r}) : False :=
     PartialAssign.notMem_fixedSet_of_apply_ne hxs hys (hy ▸ ne_flipSet_apply hr)
-      (F.mem_fixedSet_of_ind_flipSet_singleton_eq_false hxs (hz ▸ z.2))
+      (F.mem_fixedSet_of_ind_flipSet_singleton_eq_false hxs (hz ▸ z.property))
   rcases eq_flipSet_singleton_of_common_nbr hpq hxz (hy ▸ hyz) with h1 | h1
   · exact key (Finset.mem_insert_self p {q}) h1
   · exact key (by simp) h1
@@ -116,7 +116,7 @@ theorem owner_ne_of_gram_ne_zero {x y : Ones F.ind} (hxy : x ≠ y)
 /-- A point at distance one from another point's certificate is not that point, since every
 point satisfies its own certificate.  This is why the oriented lemmas below take no
 separate `x ≠ y` hypothesis (Section 11.2). -/
-theorem ne_of_dist_eq_one {x y : Ones F.ind} (hd : (F.P (F.owner y)).dist x.1 = 1) : x ≠ y := by
+theorem ne_of_dist_eq_one {x y : Ones F.ind} (hd : (F.P (F.owner y)).dist x.val = 1) : x ≠ y := by
   rintro rfl
   rw [PartialAssign.dist_eq_zero_iff.2 (F.owner_sat x)] at hd
   omega
@@ -125,21 +125,21 @@ theorem ne_of_dist_eq_one {x y : Ones F.ind} (hd : (F.P (F.owner y)).dist x.1 = 
 negative.  Only `exists_flip_pair_of_gram_ne_zero` uses it, twice: once for each of the two
 midpoints. -/
 private theorem exists_flip_pair_of_ind_flipSet_singleton_eq_false {x y : Ones F.ind}
-    (hij : F.owner x ≠ F.owner y) {a b : V} (hab : a ≠ b) (hyf : y.1 = flipSet x.1 {a, b})
-    (hfalse : F.ind (flipSet x.1 {a}) = false) :
+    (hij : F.owner x ≠ F.owner y) {a b : V} (hab : a ≠ b) (hyf : y.val = flipSet x.val {a, b})
+    (hfalse : F.ind (flipSet x.val {a}) = false) :
     ∃ p q : V, p ≠ q ∧ (F.P (F.owner x)).Conflict (F.P (F.owner y)) q ∧
-      y.1 = flipSet x.1 {p, q} ∧
+      y.val = flipSet x.val {p, q} ∧
       ((p ∈ (F.P (F.owner x)).fixedSet ∧ p ∉ (F.P (F.owner y)).fixedSet) ∨
         (p ∈ (F.P (F.owner y)).fixedSet ∧ p ∉ (F.P (F.owner x)).fixedSet)) := by
   have hxs := F.owner_sat x
   have hys := F.owner_sat y
   -- Undoing the `b`-half of the pair flip turns `y` into the same negative midpoint.
-  have hswap : flipSet y.1 {b} = flipSet x.1 {a} := by
+  have hswap : flipSet y.val {b} = flipSet x.val {a} := by
     rw [hyf, flipSet_pair_flipSet_singleton _ hab]
   have hai := F.mem_fixedSet_of_ind_flipSet_singleton_eq_false hxs hfalse
   have hbj := F.mem_fixedSet_of_ind_flipSet_singleton_eq_false hys (hswap ▸ hfalse)
-  have hne_a : x.1 a ≠ y.1 a := hyf ▸ ne_flipSet_apply (Finset.mem_insert_self a {b})
-  have hne_b : x.1 b ≠ y.1 b := hyf ▸ ne_flipSet_apply (by simp)
+  have hne_a : x.val a ≠ y.val a := hyf ▸ ne_flipSet_apply (Finset.mem_insert_self a {b})
+  have hne_b : x.val b ≠ y.val b := hyf ▸ ne_flipSet_apply (by simp)
   have hr := F.conflict_conflictCoord hij
   -- Outside `{a, b}` the two points agree, so the conflict coordinate lies inside it.
   have hrmem : F.conflictCoord hij = a ∨ F.conflictCoord hij = b := by
@@ -163,7 +163,7 @@ exactly one of them. -/
 theorem exists_flip_pair_of_gram_ne_zero {x y : Ones F.ind} (hxy : x ≠ y)
     (hne : gram F.ind x y ≠ 0) :
     ∃ p q : V, p ≠ q ∧ (F.P (F.owner x)).Conflict (F.P (F.owner y)) q ∧
-      y.1 = flipSet x.1 {p, q} ∧
+      y.val = flipSet x.val {p, q} ∧
       ((p ∈ (F.P (F.owner x)).fixedSet ∧ p ∉ (F.P (F.owner y)).fixedSet) ∨
         (p ∈ (F.P (F.owner y)).fixedSet ∧ p ∉ (F.P (F.owner x)).fixedSet)) := by
   obtain ⟨z, hxz, hyz⟩ := gram_ne_zero_iff.1 hne
@@ -171,20 +171,20 @@ theorem exists_flip_pair_of_gram_ne_zero {x y : Ones F.ind} (hxy : x ≠ y)
   have hij := F.owner_ne_of_gram_ne_zero hxy hne
   -- Whichever of the two midpoints `z` is, it is negative.
   rcases eq_flipSet_singleton_of_common_nbr hpq hxz (hyf ▸ hyz) with h1 | h1
-  · exact F.exists_flip_pair_of_ind_flipSet_singleton_eq_false hij hpq hyf (h1 ▸ z.2)
-  · refine F.exists_flip_pair_of_ind_flipSet_singleton_eq_false hij hpq.symm ?_ (h1 ▸ z.2)
+  · exact F.exists_flip_pair_of_ind_flipSet_singleton_eq_false hij hpq hyf (h1 ▸ z.property)
+  · refine F.exists_flip_pair_of_ind_flipSet_singleton_eq_false hij hpq.symm ?_ (h1 ▸ z.property)
     rw [hyf, Finset.pair_comm]
 
 /-- Of the two midpoints between `x` and `y = x^{p,q}`, at least one is positive: some
 certificate containing `x` or `y` leaves `p` or `q` free, because otherwise `p` and `q`
 would both be conflict coordinates of the two owners (Section 11.2). -/
 theorem ind_flipSet_singleton_eq_true_or {x y : Ones F.ind} {p q : V} (hpq : p ≠ q)
-    (hy : y.1 = flipSet x.1 {p, q}) :
-    F.ind (flipSet x.1 {p}) = true ∨ F.ind (flipSet x.1 {q}) = true := by
+    (hy : y.val = flipSet x.val {p, q}) :
+    F.ind (flipSet x.val {p}) = true ∨ F.ind (flipSet x.val {q}) = true := by
   have hxs := F.owner_sat x
   have hys := F.owner_sat y
-  have hne_p : x.1 p ≠ y.1 p := hy ▸ ne_flipSet_apply (Finset.mem_insert_self p {q})
-  have hne_q : x.1 q ≠ y.1 q := hy ▸ ne_flipSet_apply (by simp)
+  have hne_p : x.val p ≠ y.val p := hy ▸ ne_flipSet_apply (Finset.mem_insert_self p {q})
+  have hne_q : x.val q ≠ y.val q := hy ▸ ne_flipSet_apply (by simp)
   have hfree : p ∉ (F.P (F.owner x)).fixedSet ∨ q ∉ (F.P (F.owner x)).fixedSet ∨
       p ∉ (F.P (F.owner y)).fixedSet ∨ q ∉ (F.P (F.owner y)).fixedSet := by
     by_contra hc
@@ -197,9 +197,9 @@ theorem ind_flipSet_singleton_eq_true_or {x y : Ones F.ind} {p q : V} (hpq : p �
         (F.eq_conflictCoord hij
           (PartialAssign.conflict_of_mem_fixedSet hxs hys hqi hqj hne_q)).symm)
   -- Flipping `y` at one of the two coordinates lands on the other midpoint of `x`.
-  have hyq : flipSet y.1 {q} = flipSet x.1 {p} := by
+  have hyq : flipSet y.val {q} = flipSet x.val {p} := by
     rw [hy, flipSet_pair_flipSet_singleton _ hpq]
-  have hyp : flipSet y.1 {p} = flipSet x.1 {q} := by
+  have hyp : flipSet y.val {p} = flipSet x.val {q} := by
     rw [hy, Finset.pair_comm, flipSet_pair_flipSet_singleton _ hpq.symm]
   rcases hfree with h | h | h | h
   · exact Or.inl (F.ind_flipSet_singleton_eq_true hxs h)
@@ -215,13 +215,13 @@ theorem gram_le_one {x y : Ones F.ind} (hxy : x ≠ y) : gram F.ind x y ≤ 1 :=
   intro z hz w hw
   rw [Finset.mem_filter_univ] at hz hw
   obtain ⟨p, q, hpq, hy⟩ := exists_pair_of_common_nbr (Subtype.coe_injective.ne hxy) hz.1 hz.2
-  have hboth : ¬(F.ind (flipSet x.1 {p}) = false ∧ F.ind (flipSet x.1 {q}) = false) := by
+  have hboth : ¬(F.ind (flipSet x.val {p}) = false ∧ F.ind (flipSet x.val {q}) = false) := by
     rcases F.ind_flipSet_singleton_eq_true_or hpq hy with h | h <;> simp [h]
   rcases eq_flipSet_singleton_of_common_nbr hpq hz.1 (hy ▸ hz.2) with hz1 | hz1 <;>
     rcases eq_flipSet_singleton_of_common_nbr hpq hw.1 (hy ▸ hw.2) with hw1 | hw1
   · exact Subtype.ext (hz1.trans hw1.symm)
-  · exact absurd ⟨hz1 ▸ z.2, hw1 ▸ w.2⟩ hboth
-  · exact absurd ⟨hw1 ▸ w.2, hz1 ▸ z.2⟩ hboth
+  · exact absurd ⟨hz1 ▸ z.property, hw1 ▸ w.property⟩ hboth
+  · exact absurd ⟨hw1 ▸ w.property, hz1 ▸ z.property⟩ hboth
   · exact Subtype.ext (hz1.trans hw1.symm)
 
 /-- Orientation of a nonzero off-diagonal entry: one of the two inputs lies at distance
@@ -230,10 +230,10 @@ coordinate is the only violated literal, by
 `PartialAssign.violSet_eq_singleton_of_conflict`. -/
 theorem dist_eq_one_or_dist_eq_one {x y : Ones F.ind} (hxy : x ≠ y)
     (hne : gram F.ind x y ≠ 0) :
-    (F.P (F.owner y)).dist x.1 = 1 ∨ (F.P (F.owner x)).dist y.1 = 1 := by
+    (F.P (F.owner y)).dist x.val = 1 ∨ (F.P (F.owner x)).dist y.val = 1 := by
   obtain ⟨p, q, -, hconf, hyf, hp⟩ := F.exists_flip_pair_of_gram_ne_zero hxy hne
   -- Flipping is an involution, so `x` is equally the `{p, q}`-flip of `y`.
-  have hxf : x.1 = flipSet y.1 {p, q} := by rw [hyf, flipSet_flipSet]
+  have hxf : x.val = flipSet y.val {p, q} := by rw [hyf, flipSet_flipSet]
   rcases hp with hpx | hpy
   · refine Or.inl ?_
     rw [PartialAssign.dist_eq_card_violSet, PartialAssign.violSet_eq_singleton_of_conflict
@@ -246,21 +246,21 @@ theorem dist_eq_one_or_dist_eq_one {x y : Ones F.ind} (hxy : x ≠ y)
 inputs is the near one, the alternative on `p` is resolved — `C_i` fixes `p` and `C_j` leaves
 it free, since otherwise `x` would violate both `p` and `q` of `C_j` (Section 11.3). -/
 theorem exists_flip_pair_of_dist_eq_one {x y : Ones F.ind} (hne : gram F.ind x y ≠ 0)
-    (hd : (F.P (F.owner y)).dist x.1 = 1) :
+    (hd : (F.P (F.owner y)).dist x.val = 1) :
     ∃ p q : V, p ≠ q ∧ (F.P (F.owner x)).Conflict (F.P (F.owner y)) q ∧
-      y.1 = flipSet x.1 {p, q} ∧ p ∈ (F.P (F.owner x)).fixedSet ∧
+      y.val = flipSet x.val {p, q} ∧ p ∈ (F.P (F.owner x)).fixedSet ∧
         p ∉ (F.P (F.owner y)).fixedSet := by
   obtain ⟨p, q, hpq, hconf, hyf, hp⟩ :=
     F.exists_flip_pair_of_gram_ne_zero (F.ne_of_dist_eq_one hd) hne
   refine ⟨p, q, hpq, hconf, hyf, hp.resolve_right fun h ↦ ?_⟩
   obtain ⟨b, hb⟩ := PartialAssign.mem_fixedSet_iff_exists.1 h.1
-  have hxp : x.1 p ≠ b := by
-    have hyp : y.1 p = b := (F.owner_sat y).eq_of_fixed hb
+  have hxp : x.val p ≠ b := by
+    have hyp : y.val p = b := (F.owner_sat y).eq_of_fixed hb
     rw [hyf, flipSet_apply_of_mem (Finset.mem_insert_self p {q})] at hyp
     rw [← hyp]
     exact (Bool.not_ne_self _).symm
   -- Both `p` and `q` would then be violated literals of `C_j` at `x`, contradicting `hd`.
-  have hsub : ({p, q} : Finset V) ⊆ (F.P (F.owner y)).violSet x.1 :=
+  have hsub : ({p, q} : Finset V) ⊆ (F.P (F.owner y)).violSet x.val :=
     Finset.insert_subset (PartialAssign.mem_violSet_iff_exists_ne.2 ⟨b, hb, hxp⟩)
       (Finset.singleton_subset_iff.2 (hconf.mem_violSet (F.owner_sat x)))
   have hcard := Finset.card_le_card hsub
@@ -272,13 +272,13 @@ case the reverse distance is exactly two and is realised by the nearest-point pr
 violates both `p` and `q` for `C_i`, and resetting them returns `x` (Section 11.3,
 column bound). -/
 theorem dist_eq_two_of_dist_eq_one {x y : Ones F.ind} (hne : gram F.ind x y ≠ 0)
-    (hd : (F.P (F.owner y)).dist x.1 = 1) :
-    (F.P (F.owner x)).dist y.1 = 2 ∧ x.1 = (F.P (F.owner x)).proj y.1 := by
+    (hd : (F.P (F.owner y)).dist x.val = 1) :
+    (F.P (F.owner x)).dist y.val = 2 ∧ x.val = (F.P (F.owner x)).proj y.val := by
   obtain ⟨p, q, hpq, hconf, hyf, hpi, -⟩ := F.exists_flip_pair_of_dist_eq_one hne hd
   have hxs := F.owner_sat x
   have hqi : q ∈ (F.P (F.owner x)).fixedSet :=
     PartialAssign.mem_fixedSet_iff_exists.2 (hconf.imp fun _ hb ↦ hb.1)
-  have hviol : (F.P (F.owner x)).violSet y.1 = {p, q} := by
+  have hviol : (F.P (F.owner x)).violSet y.val = {p, q} := by
     rw [hyf]
     exact PartialAssign.violSet_eq_pair_of_conflict hxs (hyf ▸ F.owner_sat y) hconf hpi
   refine ⟨by rw [PartialAssign.dist_eq_card_violSet, hviol, Finset.card_pair hpq],
@@ -293,8 +293,8 @@ theorem dist_eq_two_of_dist_eq_one {x y : Ones F.ind} (hne : gram F.ind x y ≠ 
 from it by flipping the single coordinate `p`, which is fixed by `C_i`
 (Section 11.3, row bound). -/
 theorem exists_flip_proj {x y : Ones F.ind} (hne : gram F.ind x y ≠ 0)
-    (hd : (F.P (F.owner y)).dist x.1 = 1) :
-    ∃ p ∈ (F.P (F.owner x)).fixedSet, y.1 = flipSet ((F.P (F.owner y)).proj x.1) {p} := by
+    (hd : (F.P (F.owner y)).dist x.val = 1) :
+    ∃ p ∈ (F.P (F.owner x)).fixedSet, y.val = flipSet ((F.P (F.owner y)).proj x.val) {p} := by
   obtain ⟨p, q, hpq, hconf, hyf, hpi, -⟩ := F.exists_flip_pair_of_dist_eq_one hne hd
   obtain ⟨v, hv, hx_eq⟩ := PartialAssign.eq_flipSet_proj_of_dist_eq_one hd
   -- `x` satisfies `C_i` and `q` is a conflict, so `q` violates `C_j`; the violation set
