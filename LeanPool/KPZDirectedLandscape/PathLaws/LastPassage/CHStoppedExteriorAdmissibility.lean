@@ -350,7 +350,9 @@ theorem ch_guarded_stoppedBoundaryGood {N n : ℕ} {T U V M : ℝ}
   have hwall : ∀ t : Icc a b, f t ≤ M := by
     intro t
     have ht := horder ⟨t.1, hU.le.trans t.2.1, t.2.2.trans hV.le⟩
-    have hi : (⟨n + 1, hk⟩ : Fin (N + 1)) ≠ 0 := by intro h; have := congrArg Fin.val h;
+    have hi : (⟨n + 1, hk⟩ : Fin (N + 1)) ≠ 0 := by
+      intro h
+      have := congrArg Fin.val h
       simp at this
     have hs : (0 : Fin (N + 1)) < ⟨n + 1, hk⟩ := Fin.pos_iff_ne_zero.mpr hi
     have ho := ht (Fin.rev_lt_rev.mpr hs)

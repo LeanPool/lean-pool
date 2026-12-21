@@ -145,11 +145,13 @@ theorem preliminaryAirySheet_compact_square_norm_tail (R : ℝ) (hR : 0 < R) :
         μ.real {ω | C₀ + (C₁+5)*m < ‖(F ω).comp e‖} :=
       measureReal_mono (fun _ h => lt_of_le_of_lt hthreshold h) (measure_ne_top μ _)
     rw [hrpow] at htail
-    have heq : -min a c * (t ^ ((3 : ℝ)/2) / d ^ ((3 : ℝ)/2)) = -b * t ^ ((3 : ℝ)/2) := by dsimp
-      [b]; ring
+    have heq : -min a c * (t ^ ((3 : ℝ)/2) / d ^ ((3 : ℝ)/2)) = -b * t ^ ((3 : ℝ)/2) := by
+      dsimp [b]
+      ring
     rw [heq] at htail
-    have hk : K+A ≤ K' := by dsimp [K']; have := (inv_pos.mpr (Real.exp_pos (-b * cutoff ^ ((3 :
-      ℝ)/2)))); linarith
+    have hk : K + A ≤ K' := by
+      dsimp [K']
+      exact le_add_of_nonneg_right (inv_pos.mpr (Real.exp_pos _)).le
     exact hmono.trans (htail.trans (mul_le_mul_of_nonneg_right hk (Real.exp_pos _).le))
   -- Below the cutoff, the enlarged prefactor dominates total probability.
   · have hpow : t ^ ((3 : ℝ)/2) ≤ cutoff ^ ((3 : ℝ)/2) :=

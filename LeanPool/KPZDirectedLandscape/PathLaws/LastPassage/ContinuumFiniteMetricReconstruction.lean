@@ -82,7 +82,11 @@ noncomputable def continuumAdjacentFields {n : ℕ} (g : C(X, ℝ))
       apply Continuous.subtype_mk
       apply continuous_pi
       intro j
-      fin_cases j <;> simp <;> fun_prop⟩
+      fin_cases j
+      · exact continuous_fst
+      · exact continuous_snd
+      · exact continuous_const
+      · exact continuous_const⟩
 
 /-- DOV `L:landscape-S`: the all-real attained two-step metric law bounds
 all finite-grid path sums and attains the bound at a real seam tuple. -/

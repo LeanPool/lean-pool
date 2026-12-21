@@ -8,6 +8,7 @@ module
 
 /- Modified by Lean Pool contributors when importing this project. -/
 
+import Mathlib.MeasureTheory.Order.Group.Lattice
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.AiryBridgeGridMixture
 public import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan
 import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.DVConditionedBridgeLogModulus
@@ -142,7 +143,7 @@ private theorem measureReal_tv_le {E : Type*} [MeasurableSpace E] (A B : Measure
     A.real S ≤ B.real S + 2 * b := by
   have ht := (ENNReal.div_le_iff' (by norm_num : (2 : ℝ≥0∞) ≠ 0)
     (by norm_num : (2 : ℝ≥0∞) ≠ ⊤)).1 h
-  have he := (B.toSignedMeasure - A.toSignedMeasure).enorm_measure_le_variation S
+  have he := (B.toSignedMeasure - A.toSignedMeasure).eNorm_measure_le_variation S
   rw [← SignedMeasure.totalVariation_eq_variation, Measure.toSignedMeasure_sub_apply hS,
     Real.eNorm_eq_ofReal_abs] at he
   have hh := he.trans ((measure_mono (subset_univ S)).trans ht)
@@ -173,7 +174,7 @@ private theorem bind_bad_le {E F : Type*} [MeasurableSpace E] [MeasurableSpace F
         simpa only [Set.piecewise_eq_of_notMem G _ _ hz] using
           (prob_le_one (μ := K z) : K z S ≤ 1)
     _ ≤ _ := by
-      rw [lintegral_piecewise hG, lintegral_const, lintegral_const,
+      rw [lintegral_piecewise hG.nullMeasurableSet, lintegral_const, lintegral_const,
         Measure.restrict_apply_univ, Measure.restrict_apply_univ, one_mul, add_comm]
       exact add_le_add_right (show b * ν G ≤ b by
         simpa only [mul_one] using mul_le_mul_right (prob_le_one : ν G ≤ 1) b) _
@@ -352,9 +353,10 @@ theorem comparison_short_tail : ∃ c d : ℝ, 0 < c ∧ 0 < d ∧
   have hbad : MeasurableSet bad := by
     dsimp only [bad]
     rw [Set.ofPred_exists]
+    have hcoord (r : Fin (l + 1)) : Measurable (fun z : Fin (2 * j) → Fin (l + 1) → ℝ => z I r) :=
+      (measurable_pi_apply r).comp (measurable_pi_apply I)
     exact (MeasurableSet.iUnion fun r => measurableSet_lt measurable_const
-      ((((measurable_pi_apply r).comp (measurable_pi_apply I)).add_const _).add_const _).abs).union
-        (largeComponent_measurable δ m)
+      (((hcoord r).add_const _).add_const _).abs).union (largeComponent_measurable δ m)
   let ν := legalObservationLaw j l x μ
   have hmap := map_legalObservationLaw j l x μ hlegal
   have hprob : IsProbabilityMeasure (ν.map Subtype.val) := by rw [hmap]; infer_instance
@@ -387,7 +389,7 @@ theorem comparison_short_tail : ∃ c d : ℝ, 0 < c ∧ 0 < d ∧
       _ ≤ K z (⋃ r, F r) := by
         apply measure_mono
         intro f hf
-        by_contra! hF
+        by_contra hF
         obtain ⟨u,v,hu,hv,hab⟩ := hf
         apply not_le_of_gt hab
         refine short_increment_of_cells hx hl (f I) (by positivity) hshort ?_ u v hu.le hv

@@ -215,7 +215,15 @@ theorem brownianSequence_box_bounds (k : ℕ) :
   simp only [one_div] at he
   constructor
   · intro i
-    fin_cases i <;> simp [brownianSequenceBoxLower, brownianSequenceBoxUpper] <;> positivity
+    fin_cases i
+    · change -B ≤ B
+      linarith
+    · change -B ≤ B
+      linarith
+    · change _ ≤ _ + (1 / n[k]) * ((N[k] : ℝ) + 1)
+      exact le_add_of_nonneg_right (by positivity)
+    · change _ ≤ _ + (1 / n[k]) * ((M[k] : ℝ) + 1)
+      exact le_add_of_nonneg_right (by positivity)
   constructor
   · intro i
     fin_cases i <;> simp [brownianSequenceBoxLower] <;> linarith [he.1, he.2.2.1]
@@ -337,8 +345,10 @@ theorem brownianSequence_box_holder_tail {Ω : Type*} [MeasurableSpace Ω]
 
 /-- The full selected mesh embeds in the fixed box, by `brownianSequence_box_bounds`. -/
 noncomputable def brownianSequenceFullInclusion (k : ℕ)
-    (p : (BrownianGridBox B × TemporalGridPhysicalInterval N[k] ((⌊n[k]*a⌋ : ℝ)/n[k]) (1/n[k])) ×
-      TemporalGridPhysicalInterval M[k] ((⌊n[k]*c⌋ : ℝ)/n[k]) (1/n[k])) : fourCoordinateBox B :=
+    (p : (BrownianGridBox B ×
+        TemporalGridPhysicalInterval N[k] ((⌊n[k] * a⌋ : ℝ) / n[k]) (1 / n[k])) ×
+      TemporalGridPhysicalInterval M[k] ((⌊n[k] * c⌋ : ℝ) / n[k]) (1 / n[k])) :
+    fourCoordinateBox B :=
   fourIntervalBoxInclusion B (brownianSequenceBoxLower R a b c d hR hab hbc hcd k)
     (brownianSequenceBoxUpper R a b c d hR hab hbc hcd k)
     (brownianSequence_box_bounds R a b c d hR hab hbc hcd k).2.1
@@ -355,8 +365,9 @@ theorem brownianSequenceFullInclusion_isometry (k : ℕ) :
 
 /-- Retraction fixes the included full mesh, by `fourIntervalBoxRetraction_inclusion`. -/
 theorem brownianSequenceFullRetraction_inclusion (k : ℕ)
-    (p : (BrownianGridBox B × TemporalGridPhysicalInterval N[k] ((⌊n[k]*a⌋ : ℝ)/n[k]) (1/n[k])) ×
-      TemporalGridPhysicalInterval M[k] ((⌊n[k]*c⌋ : ℝ)/n[k]) (1/n[k])) :
+    (p : (BrownianGridBox B ×
+        TemporalGridPhysicalInterval N[k] ((⌊n[k] * a⌋ : ℝ) / n[k]) (1 / n[k])) ×
+      TemporalGridPhysicalInterval M[k] ((⌊n[k] * c⌋ : ℝ) / n[k]) (1 / n[k])) :
     brownianSequenceFullRetraction R a b c d hR hab hbc hcd k
       (brownianSequenceFullInclusion R a b c d hR hab hbc hcd k p) = p := by
   -- Each coordinate belongs to its corresponding interval.
@@ -435,7 +446,7 @@ theorem brownianSequence_uniform_error {Ω : Type*} (W : ℤ → Ω → C(ℝ, �
     (k : ℕ) (ω : Ω) (L : ℝ) (hL : 0 ≤ L)
     (hhold : ∀ p q, dist (brownianSequenceFullField R a b c d hR hab hbc hcd W k ω p)
       (brownianSequenceFullField R a b c d hR hab hbc hcd W k ω q) ≤
-        L * dist p q ^ ((1 : ℝ)/60))
+        L * dist p q ^ ((1 : ℝ) / 60))
     (z : brownianPhysicalRectangle R a b c d) :
     |brownianSequenceContinuumEvaluation R a b c d hR hab hbc hcd W k z ω -
       brownianSequenceField R a b c d hR hab hbc hcd W k ω z| ≤

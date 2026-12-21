@@ -150,7 +150,7 @@ mean is large. Source: `ProbabilityTheory.meas_ge_le_variance_div_sq`. -/
 theorem measure_count_lower_tail_le {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ] (C : Ω → ℕ)
     (hI : Integrable (fun ω => (C ω : ℝ)) μ)
-    (hI₂ : Integrable (fun ω => (C ω : ℝ)^2) μ)
+    (hI₂ : Integrable (fun ω => (C ω : ℝ) ^ 2) μ)
     (hvar : ProbabilityTheory.variance (fun ω => (C ω : ℝ)) μ ≤
       ∫ ω, (C ω : ℝ) ∂μ) (r : ℕ)
     (hm : (r : ℝ) < ∫ ω, (C ω : ℝ) ∂μ) :

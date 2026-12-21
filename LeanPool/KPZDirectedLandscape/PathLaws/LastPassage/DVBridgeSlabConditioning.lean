@@ -109,7 +109,7 @@ theorem slab_conditioning {k ℓ : ℕ} (t : ℝ) (ht : 0 < t) (hℓ : 0 < ℓ)
   -- Consistency identifies physical and slab acceptance almost everywhere.
   have hae : A =ᵐ[μ] glue ⁻¹' B := by
     filter_upwards [hconsistent] with z hz
-    exact propext (slabEvent_iff_physicalAcceptance t ht hℓ h.val (glue z) z hz).symm
+    exact (slabEvent_iff_physicalAcceptance t ht hℓ h.val (glue z) z hz).symm
   have hmass : μ A = μ (glue ⁻¹' B) := measure_congr hae
   have hcond : cond μ A = cond μ (glue ⁻¹' B) := by
     unfold ProbabilityTheory.cond

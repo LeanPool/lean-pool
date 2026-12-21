@@ -289,7 +289,7 @@ private theorem tendsto_cond_of_eventually_mem_iff {Ω : Type*} [TopologicalSpac
     rw [ProbabilityTheory.cond, integral_smul_measure, hmass, ENNReal.toReal_inv,
       smul_eq_mul, div_eq_inv_mul]
   simp_rw [hquot]
-  simp only [BoundedContinuousFunction.coe_one, Pi.one_apply] at hden
+  simp only [FunLike.coe_one, Pi.one_apply] at hden
   exact (htests F).div hden hne
 
 private theorem strips_nonempty {T : ℝ} (hT : 0 < T) : (strips T).Nonempty :=

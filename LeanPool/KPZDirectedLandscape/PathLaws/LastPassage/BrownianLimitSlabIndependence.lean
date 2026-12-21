@@ -126,8 +126,8 @@ private theorem continuum_readout_scale_congr {Ω : Type*} (W : ℤ → Ω → C
     (n₁ n₂ x y t s : ℝ) (h : n₁ = n₂)
     (hn₁ : 1 ≤ n₁) (hn₂ : 1 ≤ n₂) (hts : t < s)
     (hr₁ : -⌊s * n₁⌋ ≤ -⌊t * n₁⌋) (hr₂ : -⌊s * n₂⌋ ≤ -⌊t * n₂⌋)
-    (ho₁ : t + 2*x*n₁ ^ (-(1 : ℝ)/3) ≤ s + 2*y*n₁ ^ (-(1 : ℝ)/3))
-    (ho₂ : t + 2*x*n₂ ^ (-(1 : ℝ)/3) ≤ s + 2*y*n₂ ^ (-(1 : ℝ)/3)) (ω : Ω) :
+    (ho₁ : t + 2 * x * n₁ ^ (-(1 : ℝ) / 3) ≤ s + 2 * y * n₁ ^ (-(1 : ℝ) / 3))
+    (ho₂ : t + 2 * x * n₂ ^ (-(1 : ℝ) / 3) ≤ s + 2 * y * n₂ ^ (-(1 : ℝ) / 3)) (ω : Ω) :
     brownianPublicContinuumReadout W n₁ x y t s hn₁ hts hr₁ ho₁ ω =
       brownianPublicContinuumReadout W n₂ x y t s hn₂ hts hr₂ ho₂ ω := by
   -- Equal scales give definitionally equal readouts, independently of guard proofs.
@@ -146,8 +146,8 @@ theorem brownianFiniteContinuumEvaluation_eq_readout {Ω : Type*}
       (hbc₀ (finiteEvaluationRectangle (z j))) (hcd₀ (finiteEvaluationRectangle (z j))) ≤ n)
     (hn : (1 : ℝ) ≤ n)
     (hr : -⌊(z j).1 3 * (n : ℝ)⌋ ≤ -⌊(z j).1 2 * (n : ℝ)⌋)
-    (ho : (z j).1 2 + 2 * (z j).1 0 * (n : ℝ) ^ (-(1 : ℝ)/3) ≤
-      (z j).1 3 + 2 * (z j).1 1 * (n : ℝ) ^ (-(1 : ℝ)/3)) (ω : Ω) :
+    (ho : (z j).1 2 + 2 * (z j).1 0 * (n : ℝ) ^ (-(1 : ℝ) / 3) ≤
+      (z j).1 3 + 2 * (z j).1 1 * (n : ℝ) ^ (-(1 : ℝ) / 3)) (ω : Ω) :
     brownianFiniteContinuumEvaluation W z n ω j =
       brownianPublicContinuumReadout W n ((z j).1 0) ((z j).1 1) ((z j).1 2) ((z j).1 3)
         hn (z j).2 hr ho ω := by
@@ -233,8 +233,8 @@ theorem slabFiniteContinuumEvaluation_eventually_joint_law
   have hr : ∀ i j, -⌊(p i j).1 3 * (n : ℝ)⌋ ≤ -⌊(p i j).1 2 * (n : ℝ)⌋ := by
     intro i j
     simpa only [hi i j] using (hg i j).2.2.2.1
-  have ho : ∀ i j, (p i j).1 2 + 2 * (p i j).1 0 * (n : ℝ) ^ (-(1 : ℝ)/3) ≤
-      (p i j).1 3 + 2 * (p i j).1 1 * (n : ℝ) ^ (-(1 : ℝ)/3) := by
+  have ho : ∀ i j, (p i j).1 2 + 2 * (p i j).1 0 * (n : ℝ) ^ (-(1 : ℝ) / 3) ≤
+      (p i j).1 3 + 2 * (p i j).1 1 * (n : ℝ) ^ (-(1 : ℝ) / 3) := by
     intro i j
     simpa only [hi i j] using (hg i j).2.2.2.2
   -- Apply the prelimit product identity and identify each literal readout.
@@ -266,12 +266,13 @@ theorem brownian_limit_strict_slab_finite_law_of_block_limit {Ω : Type*} [Measu
         (fun n (ω : NullMeasurableSpace Ω μ) => slabFiniteContinuumEvaluation W N z (φ n) ω)
         atTop (fun g : C(X, ℝ) => fun i j => g (z i j))
         (fun _ => μ.completion) P.toMeasure) :
-    ∀ (ι : Type) [Fintype ι] (N : ι → ℕ) (z : ∀ i, Fin (N i) → X) (a b : ι → ℝ),
+    ∀ (ι : Type) [Finite ι] (N : ι → ℕ) (z : ∀ i, Fin (N i) → X) (a b : ι → ℝ),
       (∀ i j, a i ≤ (z i j).1 2) → (∀ i j, (z i j).1 3 ≤ b i) →
       (∀ i j, i ≠ j → b i < a j ∨ b j < a i) →
       P.toMeasure.map (fun g i j => g (z i j)) =
         Measure.infinitePi (fun i => P.toMeasure.map (fun g j => g (z i j))) := by
   intro ι _ N z a b hat hsb hsep
+  let _ : Fintype ι := Fintype.ofFinite ι
   let F := fun n (ω : NullMeasurableSpace Ω μ) => slabFiniteContinuumEvaluation W N z (φ n) ω
   let G := fun g : C(X, ℝ) => fun i j => g (z i j)
   have ht := hlim ι N z
@@ -335,12 +336,14 @@ theorem brownian_limit_strict_slab_finite_law {Ω : Type*} [MeasurableSpace Ω]
   -- Keep the common global limit and its finite block convergence.
   obtain ⟨P, φ, hφ, hlim⟩ := brownian_slab_finite_distributions_subseq μ W hW hind
   refine ⟨P, φ, hφ, hlim, ?_⟩
+  intro ι _ N z a b hat hsb hsep
   exact brownian_limit_strict_slab_finite_law_of_block_limit μ W hW hind P φ hφ hlim
+    ι N z a b hat hsb hsep
 
 /-- Product identities for moving finite evaluations pass to their pointwise
 limit on the same global law, by `tendstoInDistribution_of_ae_tendsto` and
 `finite_product_law_of_tendsto` (DOV §11). -/
-theorem slab_finite_law_of_pointwise_limit {ι : Type} [Fintype ι]
+theorem slab_finite_law_of_pointwise_limit {ι : Type} [Finite ι]
     (P : ProbabilityMeasure C(X, ℝ)) (N : ι → ℕ)
     (z : ℕ → ∀ i, Fin (N i) → X) (w : ∀ i, Fin (N i) → X)
     (hz : ∀ i j, Tendsto (fun n => z n i j) atTop (𝓝 (w i j)))
@@ -348,6 +351,7 @@ theorem slab_finite_law_of_pointwise_limit {ι : Type} [Fintype ι]
       Measure.infinitePi (fun i => P.toMeasure.map (fun g j => g (z n i j)))) :
     P.toMeasure.map (fun g i j => g (w i j)) =
       Measure.infinitePi (fun i => P.toMeasure.map (fun g j => g (w i j))) := by
+  let _ : Fintype ι := Fintype.ofFinite ι
   let F := fun n (g : C(X, ℝ)) => fun i j => g (z n i j)
   let G := fun g : C(X, ℝ) => fun i j => g (w i j)
   have hF (n : ℕ) : Continuous (F n) :=
@@ -394,7 +398,7 @@ theorem slab_finite_law_of_pointwise_limit {ι : Type} [Fintype ι]
 /-- Weak separation suffices for nondegenerate slabs on a fixed global law:
 shrink times about each midpoint and use `slab_finite_law_of_pointwise_limit`
 with the strict finite evaluation identity (DOV §11). -/
-theorem slab_finite_law_of_strict_separation {ι : Type} [Fintype ι]
+theorem slab_finite_law_of_strict_separation {ι : Type} [Finite ι]
     (P : ProbabilityMeasure C(X, ℝ))
     (hstrict : ∀ (N : ι → ℕ) (z : ∀ i, Fin (N i) → X) (a b : ι → ℝ),
       (∀ i j, a i ≤ (z i j).1 2) → (∀ i j, (z i j).1 3 ≤ b i) →
@@ -475,12 +479,13 @@ theorem slab_finite_law_including_empty_blocks
       (∀ i j, i ≠ j → b i < a j ∨ b j < a i) →
       P.toMeasure.map (fun g i j => g (z i j)) =
         Measure.infinitePi (fun i => P.toMeasure.map (fun g j => g (z i j))))
-    {ι : Type} [Fintype ι] (N : ι → ℕ) (z : ∀ i, Fin (N i) → X) (a b : ι → ℝ)
+    {ι : Type} [Finite ι] (N : ι → ℕ) (z : ∀ i, Fin (N i) → X) (a b : ι → ℝ)
     (hat : ∀ i j, a i ≤ (z i j).1 2) (hsb : ∀ i j, (z i j).1 3 ≤ b i)
     (hsep : ∀ i j, i ≠ j → b i ≤ a j ∨ b j ≤ a i) :
     P.toMeasure.map (fun g i j => g (z i j)) =
       Measure.infinitePi (fun i => P.toMeasure.map (fun g j => g (z i j))) := by
   classical
+  let _ : Fintype ι := Fintype.ofFinite ι
   let I : Set ι := {i | 0 < N i}
   have hab (i : I) : a i < b i :=
     lt_of_le_of_lt (hat i ⟨0, i.2⟩)

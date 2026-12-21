@@ -416,9 +416,10 @@ def legalGridObservations {k ℓ : ℕ} (hk : 0 < k) (hℓ : 0 < ℓ) (t : ℝ) 
 private theorem measurableSet_legalGridObservations {k ℓ : ℕ} (hk : 0 < k)
     (hℓ : 0 < ℓ) (t : ℝ) (ht : 0 < t) :
     MeasurableSet (legalGridObservations hk hℓ t ht) := by
+  change MeasurableSet (Prod.fst ⁻¹' legalGrids k ℓ ∩
+    {h : (Fin (2 * k) → Fin (ℓ + 1) → ℝ) × C(Icc 0 t, ℝ) |
+      ∀ j, h.2 (meshNode t ht ℓ hℓ j) < h.1 ⟨2 * k - 1, by omega⟩ j})
   apply (measurable_fst (measurableSet_legalGrids k ℓ)).inter
-  change MeasurableSet {h : (Fin (2 * k) → Fin (ℓ + 1) → ℝ) × C(Icc 0 t, ℝ) |
-    ∀ j, h.2 (meshNode t ht ℓ hℓ j) < h.1 ⟨2 * k - 1, by omega⟩ j}
   simp only [Set.ofPred_forall]
   exact MeasurableSet.iInter fun j => measurableSet_lt
     ((ContinuousMap.measurable_eval (meshNode t ht ℓ hℓ j)).comp measurable_snd)
