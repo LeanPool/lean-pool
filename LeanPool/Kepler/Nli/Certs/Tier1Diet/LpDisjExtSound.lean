@@ -800,6 +800,12 @@ private theorem fold_euler_solid_angle
     simp only [h_n59, h_n58, h_n57, h_n56, h_n55, h_n54, h_n53, h_n52, h_n51]
   simp only [h_n63, h_n62, h_n61, h_n60, hn59]
 
+private theorem sig_lax_components {sig : Nat} (hsig : sigLaxOk sig = true) :
+    sig % 4 ≠ 1 ∧ (sig / 4) % 4 < 2 ∧ (sig / 16) % 4 < 2 := by
+    unfold sigLaxOk at hsig
+    simp only [Bool.and_eq_true, bne_iff_ne, decide_eq_true_eq] at hsig
+    exact ⟨hsig.1.1, hsig.1.2, hsig.2⟩
+
 theorem fold_mkEulerTaumNodes_lax {root : CBox6} {P : (Fin 6 → ℝ) → Prop}
     (hcond : LpDeltaCondLax root P)
     (hu1 : ∀ x, (tBox root).mem x → P x → 0 < upsX (x 0 * x 0) (x 1 * x 1) (x 5 * x 5))
@@ -812,10 +818,7 @@ theorem fold_mkEulerTaumNodes_lax {root : CBox6} {P : (Fin 6 → ℝ) → Prop}
       (∀ x, (tBox root).mem x → P x →
         ff x = eulerTaumTarget (qrToQ aDih : ℝ) (qrToQ c0 : ℝ) (fun i => (qrToQ (cy i) : ℝ)) x) :=
           by
-  have hsig' : sig % 4 ≠ 1 ∧ (sig / 4) % 4 < 2 ∧ (sig / 16) % 4 < 2 := by
-    unfold sigLaxOk at hsig
-    simp only [Bool.and_eq_true, bne_iff_ne, decide_eq_true_eq] at hsig
-    exact ⟨hsig.1.1, hsig.1.2, hsig.2⟩
+  have hsig' := sig_lax_components hsig
   obtain ⟨acc0, hfold0, hlen0, hinv0⟩ := fold_lpPreludeDelta s0 s1 s2 s3
   obtain ⟨n63, mSol, hfoldSol, hlenS, hget63, hn63⟩ :=
     fold_euler_solid_angle acc0 hlen0 hinv0
@@ -1004,9 +1007,7 @@ theorem fold_mkEulerTaumNodes_lax {root : CBox6} {P : (Fin 6 → ℝ) → Prop}
     simp only [List.append_assoc, euler_solid_angle_nodes] at hall ⊢
     exact hall
   · rw [hfOut_eq x]
-    have hsum0 : (∑ i : Fin 6, if 0 ≤ i.val then x i * (qrToQ (cy i) : ℝ) else 0) =
-        ∑ i : Fin 6, x i * (qrToQ (cy i) : ℝ) := Finset.sum_congr rfl fun i _ => by simp
-    rw [hsum0]
+    simp only [Nat.zero_le, ↓reduceIte]
     have ht_eq := taumCombo_eq_eulerTaum (qrToQ aDih : ℝ) (x 0) (x 1) (x 2) (x 3) (x 4) (x 5)
       (hcond.coord_pos x hx hP 0) (hcond.coord_pos x hx hP 1) (hcond.coord_pos x hx hP 2)
       (hu1 x hx hP) (hu2 x hx hP) (hu3 x hx hP) (hea x hx hP) (hcond.delta_pos x hx hP)

@@ -44,10 +44,15 @@ private theorem g3Sqrt2_mem : siMem g3Sqrt2 (Real.sqrt 2) := by
   unfold g3Sqrt2 siMem
   have hlo : ((101904826760412361 : ℝ) / (pSNat56 : ℝ)) ^ 2 ≤ 2 := by norm_num [pSNat56]
   have hhi : (2 : ℝ) ≤ ((101904826760412362 : ℝ) / (pSNat56 : ℝ)) ^ 2 := by norm_num [pSNat56]
-  exact ⟨by have h := Real.sqrt_le_sqrt hlo; rw [Real.sqrt_sq (by positivity)] at h; push_cast;
-    exact h,
-         by have h := Real.sqrt_le_sqrt hhi; rw [Real.sqrt_sq (by positivity)] at h; push_cast;
-           exact h⟩
+  constructor
+  · have h := Real.sqrt_le_sqrt hlo
+    rw [Real.sqrt_sq (by positivity)] at h
+    push_cast
+    exact h
+  · have h := Real.sqrt_le_sqrt hhi
+    rw [Real.sqrt_sq (by positivity)] at h
+    push_cast
+    exact h
 
 private theorem g3Inv2s2_mem : siMem g3Inv2s2 ((2 * Real.sqrt 2)⁻¹) := by
   unfold g3Inv2s2 siMem
@@ -127,8 +132,9 @@ private theorem g3_d0_eq {a b c : ℝ} (hD : 0 < g3D a b c) :
   have hd4 : deltaX4 2 2 2 (a * a) (b * b) (c * c) =
       4 * (b * b + c * c - a * a) - b * b * (c * c) := by unfold deltaX4; ring
   have hsq : Real.sqrt (4 * 2 * g3D a b c) = 2 * Real.sqrt 2 * Real.sqrt (g3D a b c) := by
-    rw [show 4 * 2 * g3D a b c = (2 * Real.sqrt 2) ^ 2 * g3D a b c by rw [mul_pow, Real.sq_sqrt (by
-      norm_num)]; ring]
+    rw [show 4 * 2 * g3D a b c = (2 * Real.sqrt 2) ^ 2 * g3D a b c by
+      rw [mul_pow, Real.sq_sqrt (by norm_num)]
+      ring]
     rw [Real.sqrt_mul (by positivity), Real.sqrt_sq (by positivity)]
   rw [hd4, hsq, g3_atn2_xpos _ _ (by positivity)]
 
@@ -537,38 +543,47 @@ private theorem g1Add_encl {b : CBox6} {f g : (Fin 6 → ℝ) → ℝ} {A B : G1
     G1Encl b (fun x => f x + g x) (g1Add A B) :=
   ⟨fun x hx => (hA.diff1 x hx).add (hB.diff1 x hx), fun x hx => siMem_addK (hA.v_mem x hx) (hB.v_mem
       x hx),
-   fun x hx => by rw [partial1_add (hA.diff1 x hx) (hB.diff1 x hx)]; exact siMem_addK (hA.p0_mem x
-     hx) (hB.p0_mem x hx),
-   fun x hx => by rw [partial1_add (hA.diff1 x hx) (hB.diff1 x hx)]; exact siMem_addK (hA.p1_mem x
-     hx) (hB.p1_mem x hx),
-   fun x hx => by rw [partial1_add (hA.diff1 x hx) (hB.diff1 x hx)]; exact siMem_addK (hA.p2_mem x
-     hx) (hB.p2_mem x hx)⟩
+   fun x hx => by
+     rw [partial1_add (hA.diff1 x hx) (hB.diff1 x hx)]
+     exact siMem_addK (hA.p0_mem x hx) (hB.p0_mem x hx),
+   fun x hx => by
+     rw [partial1_add (hA.diff1 x hx) (hB.diff1 x hx)]
+     exact siMem_addK (hA.p1_mem x hx) (hB.p1_mem x hx),
+   fun x hx => by
+     rw [partial1_add (hA.diff1 x hx) (hB.diff1 x hx)]
+     exact siMem_addK (hA.p2_mem x hx) (hB.p2_mem x hx)⟩
 
 private theorem g1Sub_encl {b : CBox6} {f g : (Fin 6 → ℝ) → ℝ} {A B : G1} (hA : G1Encl b f A) (hB :
   G1Encl b g B) :
     G1Encl b (fun x => f x - g x) (g1Sub A B) :=
   ⟨fun x hx => (hA.diff1 x hx).sub (hB.diff1 x hx), fun x hx => siMem_subK (hA.v_mem x hx) (hB.v_mem
       x hx),
-   fun x hx => by rw [partial1_sub (hA.diff1 x hx) (hB.diff1 x hx)]; exact siMem_subK (hA.p0_mem x
-     hx) (hB.p0_mem x hx),
-   fun x hx => by rw [partial1_sub (hA.diff1 x hx) (hB.diff1 x hx)]; exact siMem_subK (hA.p1_mem x
-     hx) (hB.p1_mem x hx),
-   fun x hx => by rw [partial1_sub (hA.diff1 x hx) (hB.diff1 x hx)]; exact siMem_subK (hA.p2_mem x
-     hx) (hB.p2_mem x hx)⟩
+   fun x hx => by
+     rw [partial1_sub (hA.diff1 x hx) (hB.diff1 x hx)]
+     exact siMem_subK (hA.p0_mem x hx) (hB.p0_mem x hx),
+   fun x hx => by
+     rw [partial1_sub (hA.diff1 x hx) (hB.diff1 x hx)]
+     exact siMem_subK (hA.p1_mem x hx) (hB.p1_mem x hx),
+   fun x hx => by
+     rw [partial1_sub (hA.diff1 x hx) (hB.diff1 x hx)]
+     exact siMem_subK (hA.p2_mem x hx) (hB.p2_mem x hx)⟩
 
 private theorem g1MulK_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : G1} {k : ℝ} {K : SI} (hA : G1Encl
   b f A) (hK : siMem K k) :
     G1Encl b (fun x => f x * k) (g1MulK A K) :=
   ⟨fun x hx => (hA.diff1 x hx).mul contDiffAt_const, fun x hx => siMem_mul56K (hA.v_mem x hx) hK,
-   fun x hx => by rw [partial1_mul (hA.diff1 x hx) contDiffAt_const, partial1_eq_of_hd
-     contDiffAt_const 0 (hasDerivAt_const _ k), mul_zero, zero_add, mul_comm]; exact siMem_mul56K
-     (hA.p0_mem x hx) hK,
-   fun x hx => by rw [partial1_mul (hA.diff1 x hx) contDiffAt_const, partial1_eq_of_hd
-     contDiffAt_const 1 (hasDerivAt_const _ k), mul_zero, zero_add, mul_comm]; exact siMem_mul56K
-     (hA.p1_mem x hx) hK,
-   fun x hx => by rw [partial1_mul (hA.diff1 x hx) contDiffAt_const, partial1_eq_of_hd
-     contDiffAt_const 5 (hasDerivAt_const _ k), mul_zero, zero_add, mul_comm]; exact siMem_mul56K
-     (hA.p2_mem x hx) hK⟩
+   fun x hx => by
+     rw [partial1_mul (hA.diff1 x hx) contDiffAt_const,
+       partial1_eq_of_hd contDiffAt_const 0 (hasDerivAt_const _ k), mul_zero, zero_add, mul_comm]
+     exact siMem_mul56K (hA.p0_mem x hx) hK,
+   fun x hx => by
+     rw [partial1_mul (hA.diff1 x hx) contDiffAt_const,
+       partial1_eq_of_hd contDiffAt_const 1 (hasDerivAt_const _ k), mul_zero, zero_add, mul_comm]
+     exact siMem_mul56K (hA.p1_mem x hx) hK,
+   fun x hx => by
+     rw [partial1_mul (hA.diff1 x hx) contDiffAt_const,
+       partial1_eq_of_hd contDiffAt_const 5 (hasDerivAt_const _ k), mul_zero, zero_add, mul_comm]
+     exact siMem_mul56K (hA.p2_mem x hx) hK⟩
 
 private theorem g1Mul_encl {b : CBox6} {f g : (Fin 6 → ℝ) → ℝ} {A B : G1}
     (hA : G1Encl b f A) (hB : G1Encl b g B) :
@@ -990,15 +1005,19 @@ private theorem g3f_eq_simp (lmY1 : Bool) (cSubR cCR : ℝ) (x : Fin 6 → ℝ)
     gamma3fTarget lmY1 cSubR cCR x = g3fSimp lmY1 cSubR cCR x := by
   unfold gamma3fTarget g3fSimp; dsimp only
   rw [g3_delta_eq, g3_d0_eq hD,
-      g3_d0_eq (by rw [show g3D (x 1) (x 5) (x 0) = g3D (x 0) (x 1) (x 5) by unfold g3D upsX; ring];
+      g3_d0_eq (by
+        rw [show g3D (x 1) (x 5) (x 0) = g3D (x 0) (x 1) (x 5) by unfold g3D upsX; ring]
         exact hD),
-      g3_d0_eq (by rw [show g3D (x 5) (x 0) (x 1) = g3D (x 0) (x 1) (x 5) by unfold g3D upsX; ring];
+      g3_d0_eq (by
+        rw [show g3D (x 5) (x 0) (x 1) = g3D (x 0) (x 1) (x 5) by unfold g3D upsX; ring]
         exact hD),
       g3_d3_eq h0 hD,
-      g3_d3_eq h1 (by rw [show g3D (x 1) (x 5) (x 0) = g3D (x 0) (x 1) (x 5) by unfold g3D upsX;
-        ring]; exact hD),
-      g3_d3_eq h5 (by rw [show g3D (x 5) (x 1) (x 0) = g3D (x 0) (x 1) (x 5) by unfold g3D upsX;
-        ring]; exact hD)]
+      g3_d3_eq h1 (by
+        rw [show g3D (x 1) (x 5) (x 0) = g3D (x 0) (x 1) (x 5) by unfold g3D upsX; ring]
+        exact hD),
+      g3_d3_eq h5 (by
+        rw [show g3D (x 5) (x 1) (x 0) = g3D (x 0) (x 1) (x 5) by unfold g3D upsX; ring]
+        exact hD)]
   ring
 
 private theorem g3fSimp_cn (lmY1 : Bool) (cSubR cCR : ℝ) (n : ℕ) (z : Fin 6 → ℝ)
@@ -1031,11 +1050,14 @@ private theorem g3fSimp_cn (lmY1 : Bool) (cSubR cCR : ℝ) (n : ℕ) (z : Fin 6 
     · exact contDiffAt_const
     · have := contDiff_coord6 0; fun_prop
   exact (((((hdp 0 1 5 rfl).mul contDiffAt_const).add contDiffAt_const).add
-    ((((h0d 0 1 5 rfl).add (h0d 1 5 0 (by unfold g3D upsX; ring))).add (h0d 5 0 1 (by unfold g3D
-      upsX; ring))).mul contDiffAt_const)).add
-    ((h3d 0 1 5 rfl).mul hw0c) |>.add ((h3d 1 5 0 (by unfold g3D upsX; ring)).mul (by have :=
-      contDiff_coord6 1; fun_prop))
-    |>.add ((h3d 5 1 0 (by unfold g3D upsX; ring)).mul (by have := contDiff_coord6 5;
+    ((((h0d 0 1 5 rfl).add (h0d 1 5 0 (by unfold g3D upsX; ring))).add (h0d 5 0 1 (by
+      unfold g3D upsX
+      ring))).mul contDiffAt_const)).add
+    ((h3d 0 1 5 rfl).mul hw0c) |>.add ((h3d 1 5 0 (by unfold g3D upsX; ring)).mul (by
+      have := contDiff_coord6 1
+      fun_prop))
+    |>.add ((h3d 5 1 0 (by unfold g3D upsX; ring)).mul (by
+      have := contDiff_coord6 5
       fun_prop))).add contDiffAt_const
 
 private theorem g3D3_mul_c1 (p q s : Fin 6) (ξ : Fin 6 → ℝ) (hD : 0 < g3D (ξ 0) (ξ 1) (ξ 5))
@@ -1215,21 +1237,24 @@ private theorem g3_inv_sqrt_encl {b : CBox6} {Y0 Y1 Y2 : SI} {dD0G dD1G dD2G : G
   · rw [hpd 0 x hx (2 * x 0 * g3DD (x 0) (x 1) (x 5))
       (by simpa [Function.update_self, Function.update_of_ne (by decide : (1 : Fin 6) ≠ 0),
         Function.update_of_ne (by decide : (5 : Fin 6) ≠ 0)] using hd_g3D (x 0) (x 1) (x 5))]
-    exact siMem_mul56K (by convert siMem_dblK (siMem_mul56K (hY0m x hx) (hdD0G.v_mem x hx)) using 1;
+    exact siMem_mul56K (by
+      convert siMem_dblK (siMem_mul56K (hY0m x hx) (hdD0G.v_mem x hx)) using 1
       ring) (hk_mem x hx)
   · rw [hpd 1 x hx (2 * x 1 * g3DD (x 1) (x 0) (x 5))
       ((hd_g3D (x 1) (x 0) (x 5)).congr_of_eventuallyEq (Filter.Eventually.of_forall fun t => by
         simp only [Function.update_self, Function.update_of_ne (by decide : (0 : Fin 6) ≠ 1),
           Function.update_of_ne (by decide : (5 : Fin 6) ≠ 1)]
         exact (g3_D_sym _ _ _).1.symm))]
-    exact siMem_mul56K (by convert siMem_dblK (siMem_mul56K (hY1m x hx) (hdD1G.v_mem x hx)) using 1;
+    exact siMem_mul56K (by
+      convert siMem_dblK (siMem_mul56K (hY1m x hx) (hdD1G.v_mem x hx)) using 1
       ring) (hk_mem x hx)
   · rw [hpd 5 x hx (2 * x 5 * g3DD (x 5) (x 0) (x 1))
       ((hd_g3D (x 5) (x 0) (x 1)).congr_of_eventuallyEq (Filter.Eventually.of_forall fun t => by
         simp only [Function.update_self, Function.update_of_ne (by decide : (0 : Fin 6) ≠ 5),
           Function.update_of_ne (by decide : (1 : Fin 6) ≠ 5)]
         unfold g3D upsX; ring))]
-    exact siMem_mul56K (by convert siMem_dblK (siMem_mul56K (hY2m x hx) (hdD2G.v_mem x hx)) using 1;
+    exact siMem_mul56K (by
+      convert siMem_dblK (siMem_mul56K (hY2m x hx) (hdD2G.v_mem x hx)) using 1
       ring) (hk_mem x hx)
 
 /-- Fully opaque-variable body proof for `evalGamma3fAJ_encl` (ZERO `whnf` blowup!). -/
@@ -1248,7 +1273,7 @@ private theorem g3_body_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
     (hpos : ∀ x, boxMemV2 b x → 0 < x 0 ∧ 0 < x 1 ∧ 0 < x 5)
     {y0 y1 y2 x0 x1 x2 dD0m dD1m dD2m s01 s12 s23 : SI}
     {Y0 Y1 Y2 X0 X1 X2 : SI} {s01G s12G s23G dD0G dD1G dD2G : G1}
-    {dBox sD sDB iSD iSDB iDB iUm : SI} {iUG i80G i81G i82G : G1} {i80m i81m i82m : SI}
+    {dBox sD iSD iSDB iUm : SI} {iUG i80G i81G i82G : G1} {i80m i81m i82m : SI}
     {t0G t1G t2G : G1}
     (hy0c : siMem y0 (boxMidV2 b 0)) (hy1c : siMem y1 (boxMidV2 b 1)) (hy2c : siMem y2 (boxMidV2 b
       5))
@@ -1413,15 +1438,17 @@ private theorem g3_body_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
           Function.update_of_ne (by decide : (1 : Fin 6) ≠ 5), ↓reduceIte, sub_zero]
         rw [(g3_D_sym (z 0) (z 1) t).2, g3_d3_sym (z 1) (z 0) t, g3_d3_sym t (z 0) (z 1)]
         ring)
-  have hP1_ev : ∀ (i : Fin 6) (x : Fin 6 → ℝ), boxMemV2 b x → partial1 i F x = partial1 i fSimp x :=
-    fun i x hx => by
+  have hP1_ev : ∀ (i : Fin 6) (x : Fin 6 → ℝ), boxMemV2 b x →
+      partial1 i F x = partial1 i fSimp x := by
+    intro i x hx
     unfold partial1
     rw [(g3f_ev_open lmY1 cSubR cCR x (hpos x hx) (hdel3 x hx)).fderiv_eq]
   have hP2_from_P1 : ∀ (i j : Fin 6) (gf : (Fin 6 → ℝ) → ℝ) (ξ : Fin 6 → ℝ), boxMemV2 b ξ →
       (∀ z, (0 < z 0 ∧ 0 < z 1 ∧ 0 < z 5) → 0 < g3D (z 0) (z 1) (z 5) →
         0 < upsX (z 0 * z 0) (z 1 * z 1) (z 5 * z 5) → 0 < 8 - z 0 * z 0 → 0 < 8 - z 1 * z 1 →
         0 < 8 - z 5 * z 5 → partial1 i fSimp z = gf z) →
-      partial2 j i F ξ = partial1 j gf ξ := fun i j gf ξ hξ hglob => by
+      partial2 j i F ξ = partial1 j gf ξ := by
+    intro i j gf ξ hξ hglob
     unfold partial2
     rw [(g3f_p1_ev_nbhd lmY1 cSubR cCR i ξ (hpos ξ hξ) (hdel3 ξ hξ)).fderiv_eq]
     have hO : IsOpen {z : Fin 6 → ℝ | (0 < z 0 ∧ 0 < z 1 ∧ 0 < z 5) ∧ 0 < g3D (z 0) (z 1) (z 5) ∧
@@ -1430,7 +1457,8 @@ private theorem g3_body_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
       have c0 := continuous_apply (0 : Fin 6) (A := fun _ : Fin 6 => ℝ)
       have c1 := continuous_apply (1 : Fin 6) (A := fun _ : Fin 6 => ℝ)
       have c5 := continuous_apply (5 : Fin 6) (A := fun _ : Fin 6 => ℝ)
-      have hcD : Continuous (fun z : Fin 6 → ℝ => g3D (z 0) (z 1) (z 5)) := by unfold g3D upsX;
+      have hcD : Continuous (fun z : Fin 6 → ℝ => g3D (z 0) (z 1) (z 5)) := by
+        unfold g3D upsX
         fun_prop
       have hcU : Continuous (fun z : Fin 6 → ℝ => upsX (z 0 * z 0) (z 1 * z 1) (z 5 * z 5)) := by
         unfold upsX; fun_prop
@@ -1583,9 +1611,9 @@ private theorem g3_body_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
       · simp only [g0f, ↓reduceIte]
         have hc_r := g3D3_mul_c1 0 1 5 ξ (hdel3 ξ hξ) rfl
         have hd_r := (hd_g3D3_self (hdel3 ξ hξ) (hu_pos ξ hξ) (h80_pos ξ hξ)).mul_const (-gchi1R)
-        rw [partial1_add (ht0G.diff1 ξ hξ) hc_r, partial1_eq_of_hd hc_r 0 (by simpa
-          [Function.update_self, Function.update_of_ne (by decide : (1 : Fin 6) ≠ 0),
-          Function.update_of_ne (by decide : (5 : Fin 6) ≠ 0)] using hd_r)]
+        rw [partial1_add (ht0G.diff1 ξ hξ) hc_r, partial1_eq_of_hd hc_r 0 (by
+          simpa [Function.update_self, Function.update_of_ne (by decide : (1 : Fin 6) ≠ 0),
+            Function.update_of_ne (by decide : (5 : Fin 6) ≠ 0)] using hd_r)]
         have h2 := siMem_mul56K (siMem_negK aGchi1_mem)
           (g3_dd_diag_mem hdBox_mem hiUG_v hiSDB_mem 0 1 5 ξ hξ (hX0m ξ hξ) (hX1m ξ hξ) (hX2m ξ hξ)
             (hs01m ξ hξ) (hdD0m' ξ hξ) (hi80G_v ξ hξ) rfl rfl)
@@ -1593,11 +1621,15 @@ private theorem g3_body_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
     (fun ξ hξ => by
       rw [hP2_from_P1 1 0 g1f ξ hξ hP1_1_pt]
       have hc_r := g3D3_mul_c1 1 0 5 ξ (hdel3 ξ hξ) (g3_D_sym _ _ _).1
-      have hd_r := (hd_g3D3_other (by rw [(g3_D_sym _ _ _).1]; exact hdel3 ξ hξ) (by rw [(g3_ups_sym
-        _ _ _).1]; exact hu_pos ξ hξ) (h81_pos ξ hξ)).mul_const (-gchi1R)
-      unfold g1f; rw [partial1_add (ht1G.diff1 ξ hξ) hc_r, partial1_eq_of_hd hc_r 0 (by simpa
-        [Function.update_self, Function.update_of_ne (by decide : (1 : Fin 6) ≠ 0),
-        Function.update_of_ne (by decide : (5 : Fin 6) ≠ 0)] using hd_r)]
+      have hd_r := (hd_g3D3_other
+        (by rw [(g3_D_sym _ _ _).1]; exact hdel3 ξ hξ)
+        (by rw [(g3_ups_sym _ _ _).1]; exact hu_pos ξ hξ)
+        (h81_pos ξ hξ)).mul_const (-gchi1R)
+      unfold g1f
+      rw [partial1_add (ht1G.diff1 ξ hξ) hc_r, partial1_eq_of_hd hc_r 0 (by
+        simpa [Function.update_self,
+          Function.update_of_ne (by decide : (1 : Fin 6) ≠ 0),
+          Function.update_of_ne (by decide : (5 : Fin 6) ≠ 0)] using hd_r)]
       have h2 := siMem_mul56K (siMem_negK aGchi1_mem)
         (g3_dd_off_mem hdBox_mem hiUG_v hiSDB_mem 1 0 0 5 ξ hξ (hY1m ξ hξ) (hY0m ξ hξ) (hs12m ξ hξ)
           (hdD0m' ξ hξ) (hi81G_v ξ hξ) (g3_D_sym _ _ _).1 (g3_ups_sym _ _ _).1)
@@ -1605,11 +1637,15 @@ private theorem g3_body_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
     (fun ξ hξ => by
       rw [hP2_from_P1 1 1 g1f ξ hξ hP1_1_pt]
       have hc_r := g3D3_mul_c1 1 0 5 ξ (hdel3 ξ hξ) (g3_D_sym _ _ _).1
-      have hd_r := (hd_g3D3_self (by rw [(g3_D_sym _ _ _).1]; exact hdel3 ξ hξ) (by rw [(g3_ups_sym
-        _ _ _).1]; exact hu_pos ξ hξ) (h81_pos ξ hξ)).mul_const (-gchi1R)
-      unfold g1f; rw [partial1_add (ht1G.diff1 ξ hξ) hc_r, partial1_eq_of_hd hc_r 1 (by simpa
-        [Function.update_self, Function.update_of_ne (by decide : (0 : Fin 6) ≠ 1),
-        Function.update_of_ne (by decide : (5 : Fin 6) ≠ 1)] using hd_r)]
+      have hd_r := (hd_g3D3_self
+        (by rw [(g3_D_sym _ _ _).1]; exact hdel3 ξ hξ)
+        (by rw [(g3_ups_sym _ _ _).1]; exact hu_pos ξ hξ)
+        (h81_pos ξ hξ)).mul_const (-gchi1R)
+      unfold g1f
+      rw [partial1_add (ht1G.diff1 ξ hξ) hc_r, partial1_eq_of_hd hc_r 1 (by
+        simpa [Function.update_self,
+          Function.update_of_ne (by decide : (0 : Fin 6) ≠ 1),
+          Function.update_of_ne (by decide : (5 : Fin 6) ≠ 1)] using hd_r)]
       have h2 := siMem_mul56K (siMem_negK aGchi1_mem)
         (g3_dd_diag_mem hdBox_mem hiUG_v hiSDB_mem 1 0 5 ξ hξ (hX1m ξ hξ) (hX0m ξ hξ) (hX2m ξ hξ)
           (hs12m ξ hξ) (hdD1m' ξ hξ) (hi81G_v ξ hξ) (g3_D_sym _ _ _).1 (g3_ups_sym _ _ _).1)
@@ -1617,11 +1653,15 @@ private theorem g3_body_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
     (fun ξ hξ => by
       rw [hP2_from_P1 5 0 g2f ξ hξ hP1_5_pt]
       have hc_r := g3D3_mul_c1 5 0 1 ξ (hdel3 ξ hξ) (g3_D_sym _ _ _).2
-      have hd_r := (hd_g3D3_other (by rw [(g3_D_sym _ _ _).2]; exact hdel3 ξ hξ) (by rw [(g3_ups_sym
-        _ _ _).2]; exact hu_pos ξ hξ) (h82_pos ξ hξ)).mul_const (-gchi1R)
-      unfold g2f; rw [partial1_add (ht2G.diff1 ξ hξ) hc_r, partial1_eq_of_hd hc_r 0 (by simpa
-        [Function.update_self, Function.update_of_ne (by decide : (1 : Fin 6) ≠ 0),
-        Function.update_of_ne (by decide : (5 : Fin 6) ≠ 0)] using hd_r)]
+      have hd_r := (hd_g3D3_other
+        (by rw [(g3_D_sym _ _ _).2]; exact hdel3 ξ hξ)
+        (by rw [(g3_ups_sym _ _ _).2]; exact hu_pos ξ hξ)
+        (h82_pos ξ hξ)).mul_const (-gchi1R)
+      unfold g2f
+      rw [partial1_add (ht2G.diff1 ξ hξ) hc_r, partial1_eq_of_hd hc_r 0 (by
+        simpa [Function.update_self,
+          Function.update_of_ne (by decide : (1 : Fin 6) ≠ 0),
+          Function.update_of_ne (by decide : (5 : Fin 6) ≠ 0)] using hd_r)]
       have h2 := siMem_mul56K (siMem_negK aGchi1_mem)
         (g3_dd_off_mem hdBox_mem hiUG_v hiSDB_mem 5 0 0 1 ξ hξ (hY2m ξ hξ) (hY0m ξ hξ) (hs23m ξ hξ)
           (by convert hdD0m' ξ hξ using 1; unfold g3DD; ring) (hi82G_v ξ hξ) (g3_D_sym _ _ _).2
@@ -1630,16 +1670,22 @@ private theorem g3_body_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
     (fun ξ hξ => by
       rw [hP2_from_P1 5 1 g2f ξ hξ hP1_5_pt]
       have hc_r := g3D3_mul_c1 5 0 1 ξ (hdel3 ξ hξ) (g3_D_sym _ _ _).2
+      have hDsym : g3D (ξ 5) (ξ 1) (ξ 0) = g3D (ξ 0) (ξ 1) (ξ 5) := by
+        unfold g3D upsX
+        ring
+      have hUsym : upsX (ξ 5 * ξ 5) (ξ 1 * ξ 1) (ξ 0 * ξ 0) =
+          upsX (ξ 0 * ξ 0) (ξ 1 * ξ 1) (ξ 5 * ξ 5) := by
+        unfold upsX
+        ring
       have hd_r : HasDerivAt (fun t => g3D3 (ξ 5) (ξ 0) t * (-gchi1R)) _ (ξ 1) :=
-        ((hd_g3D3_other (by rw [show g3D (ξ 5) (ξ 1) (ξ 0) = g3D (ξ 0) (ξ 1) (ξ 5) by unfold g3D
-          upsX; ring]; exact hdel3 ξ hξ)
-          (by rw [show upsX (ξ 5 * ξ 5) (ξ 1 * ξ 1) (ξ 0 * ξ 0) = upsX (ξ 0 * ξ 0) (ξ 1 * ξ 1) (ξ 5
-            * ξ 5) by unfold upsX; ring]; exact hu_pos ξ hξ) (h82_pos ξ hξ)).mul_const
-            (-gchi1R)).congr_of_eventuallyEq
+        ((hd_g3D3_other (hDsym.symm ▸ hdel3 ξ hξ) (hUsym.symm ▸ hu_pos ξ hξ)
+          (h82_pos ξ hξ)).mul_const (-gchi1R)).congr_of_eventuallyEq
           (Filter.Eventually.of_forall fun t => by dsimp only; rw [g3_d3_sym (ξ 5) t (ξ 0)])
-      unfold g2f; rw [partial1_add (ht2G.diff1 ξ hξ) hc_r, partial1_eq_of_hd hc_r 1 (by simpa
-        [Function.update_self, Function.update_of_ne (by decide : (0 : Fin 6) ≠ 1),
-        Function.update_of_ne (by decide : (5 : Fin 6) ≠ 1)] using hd_r)]
+      unfold g2f
+      rw [partial1_add (ht2G.diff1 ξ hξ) hc_r, partial1_eq_of_hd hc_r 1 (by
+        simpa [Function.update_self,
+          Function.update_of_ne (by decide : (0 : Fin 6) ≠ 1),
+          Function.update_of_ne (by decide : (5 : Fin 6) ≠ 1)] using hd_r)]
       refine siMem_addK (ht2G.p1_mem ξ hξ) ?_
       have h2 := siMem_mul56K (siMem_negK aGchi1_mem)
         (g3_dd_off_mem hdBox_mem hiUG_v hiSDB_mem 5 1 1 0 ξ hξ (hY2m ξ hξ) (hY1m ξ hξ)
@@ -1649,16 +1695,40 @@ private theorem g3_body_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
     (fun ξ hξ => by
       rw [hP2_from_P1 5 5 g2f ξ hξ hP1_5_pt]
       have hc_r := g3D3_mul_c1 5 0 1 ξ (hdel3 ξ hξ) (g3_D_sym _ _ _).2
-      have hd_r := (hd_g3D3_self (by rw [(g3_D_sym _ _ _).2]; exact hdel3 ξ hξ) (by rw [(g3_ups_sym
-        _ _ _).2]; exact hu_pos ξ hξ) (h82_pos ξ hξ)).mul_const (-gchi1R)
-      unfold g2f; rw [partial1_add (ht2G.diff1 ξ hξ) hc_r, partial1_eq_of_hd hc_r 5 (by simpa
-        [Function.update_self, Function.update_of_ne (by decide : (0 : Fin 6) ≠ 5),
-        Function.update_of_ne (by decide : (1 : Fin 6) ≠ 5)] using hd_r)]
+      have hd_r := (hd_g3D3_self
+        (by rw [(g3_D_sym _ _ _).2]; exact hdel3 ξ hξ)
+        (by rw [(g3_ups_sym _ _ _).2]; exact hu_pos ξ hξ)
+        (h82_pos ξ hξ)).mul_const (-gchi1R)
+      unfold g2f
+      rw [partial1_add (ht2G.diff1 ξ hξ) hc_r, partial1_eq_of_hd hc_r 5 (by
+        simpa [Function.update_self,
+          Function.update_of_ne (by decide : (0 : Fin 6) ≠ 5),
+          Function.update_of_ne (by decide : (1 : Fin 6) ≠ 5)] using hd_r)]
       have h2 := siMem_mul56K (siMem_negK aGchi1_mem)
         (g3_dd_diag_mem hdBox_mem hiUG_v hiSDB_mem 5 0 1 ξ hξ (hX2m ξ hξ) (hX0m ξ hξ) (hX1m ξ hξ)
           (hs23m ξ hξ) (hdD2m' ξ hξ) (hi82G_v ξ hξ) (g3_D_sym _ _ _).2 (g3_ups_sym _ _ _).2)
       convert siMem_addK (ht2G.p2_mem ξ hξ) h2 using 1; ring)
     hzero
+
+private theorem g3_dd_encl {b : CBox6} (i j k : Fin 6) {S B C : G1}
+    (hs : G1Encl b (fun x => x j * x j + x k * x k - x i * x i) S)
+    (hb : G1Encl b (fun x => x j * x j) B) (hc : G1Encl b (fun x => x k * x k) C) :
+    G1Encl b (fun x => g3DD (x i) (x j) (x k)) (g1Sub (g1Dbl (g1Dbl S)) (g1Mul B C)) := by
+  let f : (Fin 6 → ℝ) → ℝ := fun x => x j * x j + x k * x k - x i * x i
+  have heq : (fun x => (f x + f x) + (f x + f x) - (x j * x j) * (x k * x k)) =
+      fun x => g3DD (x i) (x j) (x k) := by
+    funext x
+    unfold f g3DD
+    ring
+  exact heq ▸ g1Sub_encl (g1Dbl_encl (g1Dbl_encl hs)) (g1Mul_encl hb hc)
+
+private theorem g3_dd_center_mem {a b c : ℝ} {S B C : SI}
+    (hs : siMem S (b * b + c * c - a * a))
+    (hb : siMem B (b * b)) (hc : siMem C (c * c)) :
+    siMem (siSubK (siDblK (siDblK S)) (siMul56K B C)) (g3DD a b c) := by
+  convert siMem_subK (siMem_dblK (siMem_dblK hs)) (siMem_mul56K hb hc) using 1
+  unfold g3DD
+  ring
 
 /-- Master soundness of `evalGamma3fAJ`! (Thin wrapper — all heavy proofs live in `g3_body_encl`!)
 -/
@@ -1689,18 +1759,9 @@ theorem evalGamma3fAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
     rfl)) hY1m; have hX2G := g1CoordSq_encl 5 (Or.inr (Or.inr rfl)) hY2m
   have hs01G := g1Sub_encl (g1Add_encl hX1G hX2G) hX0G; have hs12G := g1Sub_encl (g1Add_encl hX0G
     hX2G) hX1G; have hs23G := g1Sub_encl (g1Add_encl hX0G hX1G) hX2G
-  have hdD0G := (show (fun x : Fin 6 → ℝ => ((x 1 * x 1 + x 5 * x 5 - x 0 * x 0) + (x 1 * x 1 + x 5
-    * x 5 - x 0 * x 0)) + ((x 1 * x 1 + x 5 * x 5 - x 0 * x 0) + (x 1 * x 1 + x 5 * x 5 - x 0 * x
-    0)) - (x 1 * x 1) * (x 5 * x 5)) = fun x : Fin 6 → ℝ => g3DD (x 0) (x 1) (x 5) by funext x;
-    unfold g3DD; ring) ▸ g1Sub_encl (g1Dbl_encl (g1Dbl_encl hs01G)) (g1Mul_encl hX1G hX2G)
-  have hdD1G := (show (fun x : Fin 6 → ℝ => ((x 0 * x 0 + x 5 * x 5 - x 1 * x 1) + (x 0 * x 0 + x 5
-    * x 5 - x 1 * x 1)) + ((x 0 * x 0 + x 5 * x 5 - x 1 * x 1) + (x 0 * x 0 + x 5 * x 5 - x 1 * x
-    1)) - (x 0 * x 0) * (x 5 * x 5)) = fun x : Fin 6 → ℝ => g3DD (x 1) (x 0) (x 5) by funext x;
-    unfold g3DD; ring) ▸ g1Sub_encl (g1Dbl_encl (g1Dbl_encl hs12G)) (g1Mul_encl hX0G hX2G)
-  have hdD2G := (show (fun x : Fin 6 → ℝ => ((x 0 * x 0 + x 1 * x 1 - x 5 * x 5) + (x 0 * x 0 + x 1
-    * x 1 - x 5 * x 5)) + ((x 0 * x 0 + x 1 * x 1 - x 5 * x 5) + (x 0 * x 0 + x 1 * x 1 - x 5 * x
-    5)) - (x 0 * x 0) * (x 1 * x 1)) = fun x : Fin 6 → ℝ => g3DD (x 5) (x 0) (x 1) by funext x;
-    unfold g3DD; ring) ▸ g1Sub_encl (g1Dbl_encl (g1Dbl_encl hs23G)) (g1Mul_encl hX0G hX1G)
+  have hdD0G := g3_dd_encl 0 1 5 hs01G hX1G hX2G
+  have hdD1G := g3_dd_encl 1 0 5 hs12G hX0G hX2G
+  have hdD2G := g3_dd_encl 5 0 1 hs23G hX0G hX1G
   have huMc := siMem_subK (siMem_dblK (siMem_addK (siMem_addK (siMem_mul56K hx0c hx1c) (siMem_mul56K
     hx0c hx2c)) (siMem_mul56K hx1c hx2c)))
     (siMem_addK (siMem_addK (siMem_mul56K hx0c hx0c) (siMem_mul56K hx1c hx1c)) (siMem_mul56K hx2c
@@ -1720,41 +1781,27 @@ theorem evalGamma3fAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
     5) = g3D (boxMidV2 b 0) (boxMidV2 b 1) (boxMidV2 b 5) by unfold g3D; ring] at hdMc
   have hs01c := siMem_subK (siMem_addK hx1c hx2c) hx0c; have hs12c := siMem_subK (siMem_addK hx0c
     hx2c) hx1c; have hs23c := siMem_subK (siMem_addK hx0c hx1c) hx2c
-  have hdD0c := siMem_subK (siMem_dblK (siMem_dblK hs01c)) (siMem_mul56K hx1c hx2c)
-  have hdD1c := siMem_subK (siMem_dblK (siMem_dblK hs12c)) (siMem_mul56K hx0c hx2c)
-  have hdD2c := siMem_subK (siMem_dblK (siMem_dblK hs23c)) (siMem_mul56K hx0c hx1c)
-  rw [show ((boxMidV2 b 1 * boxMidV2 b 1 + boxMidV2 b 5 * boxMidV2 b 5 - boxMidV2 b 0 * boxMidV2 b
-    0) + (boxMidV2 b 1 * boxMidV2 b 1 + boxMidV2 b 5 * boxMidV2 b 5 - boxMidV2 b 0 * boxMidV2 b 0))
-    + ((boxMidV2 b 1 * boxMidV2 b 1 + boxMidV2 b 5 * boxMidV2 b 5 - boxMidV2 b 0 * boxMidV2 b 0) +
-    (boxMidV2 b 1 * boxMidV2 b 1 + boxMidV2 b 5 * boxMidV2 b 5 - boxMidV2 b 0 * boxMidV2 b 0)) -
-    boxMidV2 b 1 * boxMidV2 b 1 * (boxMidV2 b 5 * boxMidV2 b 5) = g3DD (boxMidV2 b 0) (boxMidV2 b 1)
-    (boxMidV2 b 5) by unfold g3DD; ring] at hdD0c
-  rw [show ((boxMidV2 b 0 * boxMidV2 b 0 + boxMidV2 b 5 * boxMidV2 b 5 - boxMidV2 b 1 * boxMidV2 b
-    1) + (boxMidV2 b 0 * boxMidV2 b 0 + boxMidV2 b 5 * boxMidV2 b 5 - boxMidV2 b 1 * boxMidV2 b 1))
-    + ((boxMidV2 b 0 * boxMidV2 b 0 + boxMidV2 b 5 * boxMidV2 b 5 - boxMidV2 b 1 * boxMidV2 b 1) +
-    (boxMidV2 b 0 * boxMidV2 b 0 + boxMidV2 b 5 * boxMidV2 b 5 - boxMidV2 b 1 * boxMidV2 b 1)) -
-    boxMidV2 b 0 * boxMidV2 b 0 * (boxMidV2 b 5 * boxMidV2 b 5) = g3DD (boxMidV2 b 1) (boxMidV2 b 0)
-    (boxMidV2 b 5) by unfold g3DD; ring] at hdD1c
-  rw [show ((boxMidV2 b 0 * boxMidV2 b 0 + boxMidV2 b 1 * boxMidV2 b 1 - boxMidV2 b 5 * boxMidV2 b
-    5) + (boxMidV2 b 0 * boxMidV2 b 0 + boxMidV2 b 1 * boxMidV2 b 1 - boxMidV2 b 5 * boxMidV2 b 5))
-    + ((boxMidV2 b 0 * boxMidV2 b 0 + boxMidV2 b 1 * boxMidV2 b 1 - boxMidV2 b 5 * boxMidV2 b 5) +
-    (boxMidV2 b 0 * boxMidV2 b 0 + boxMidV2 b 1 * boxMidV2 b 1 - boxMidV2 b 5 * boxMidV2 b 5)) -
-    boxMidV2 b 0 * boxMidV2 b 0 * (boxMidV2 b 1 * boxMidV2 b 1) = g3DD (boxMidV2 b 5) (boxMidV2 b 0)
-    (boxMidV2 b 1) by unfold g3DD; ring] at hdD2c
+  have hdD0c := g3_dd_center_mem (a := boxMidV2 b 0) hs01c hx1c hx2c
+  have hdD1c := g3_dd_center_mem (a := boxMidV2 b 1) hs12c hx0c hx2c
+  have hdD2c := g3_dd_center_mem (a := boxMidV2 b 5) hs23c hx0c hx1c
   have huBox_mem : ∀ x, boxMemV2 b x → siMem _ (upsX (x 0 * x 0) (x 1 * x 1) (x 5 * x 5)) := fun x
     hx =>
     g1BoxOf_mem hv (fun z _ => g3_ups_diff1 z)
       (fun z _ k h0 h1 h5 => partial1_indep (g3_ups_diff1 z) fun t => by simp [Function.update_of_ne
         h0.symm, Function.update_of_ne h1.symm, Function.update_of_ne h5.symm])
       huMc
-      (fun z hz => by rw [g3_ups_p1 0 1 5 z rfl (by decide) (by decide)]; convert siMem_dblK
-        (siMem_dblK (siMem_mul56K (hY0m z hz) (hs01G.v_mem z hz))) using 1; ring)
-      (fun z hz => by rw [g3_ups_p1 1 0 5 z (by funext w; unfold upsX; ring) (by decide) (by
-        decide)]; convert siMem_dblK (siMem_dblK (siMem_mul56K (hY1m z hz) (hs12G.v_mem z hz)))
-        using 1; ring)
-      (fun z hz => by rw [g3_ups_p1 5 0 1 z (by funext w; unfold upsX; ring) (by decide) (by
-        decide)]; convert siMem_dblK (siMem_dblK (siMem_mul56K (hY2m z hz) (hs23G.v_mem z hz)))
-        using 1; ring)
+      (fun z hz => by
+        rw [g3_ups_p1 0 1 5 z rfl (by decide) (by decide)]
+        convert siMem_dblK (siMem_dblK (siMem_mul56K (hY0m z hz) (hs01G.v_mem z hz))) using 1
+        ring)
+      (fun z hz => by
+        rw [g3_ups_p1 1 0 5 z (by funext w; unfold upsX; ring) (by decide) (by decide)]
+        convert siMem_dblK (siMem_dblK (siMem_mul56K (hY1m z hz) (hs12G.v_mem z hz))) using 1
+        ring)
+      (fun z hz => by
+        rw [g3_ups_p1 5 0 1 z (by funext w; unfold upsX; ring) (by decide) (by decide)]
+        convert siMem_dblK (siMem_dblK (siMem_mul56K (hY2m z hz) (hs23G.v_mem z hz))) using 1
+        ring)
       hx
   have hdBox_mem : ∀ x, boxMemV2 b x → siMem _ (g3D (x 0) (x 1) (x 5)) := fun x hx =>
     g1BoxOf_mem hv (fun z _ => g3_D_diff1 z)
@@ -1762,9 +1809,9 @@ theorem evalGamma3fAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
         h0.symm, Function.update_of_ne h1.symm, Function.update_of_ne h5.symm])
       hdMc
       (fun z hz => by
-        rw [partial1_eq_of_hd (g3_D_diff1 z) 0 (by simpa [Function.update_self,
-          Function.update_of_ne (by decide : (1 : Fin 6) ≠ 0), Function.update_of_ne (by decide : (5
-          : Fin 6) ≠ 0)] using hd_g3D (z 0) (z 1) (z 5))]
+        rw [partial1_eq_of_hd (g3_D_diff1 z) 0 (by
+          simpa [Function.update_self, Function.update_of_ne (by decide : (1 : Fin 6) ≠ 0),
+            Function.update_of_ne (by decide : (5 : Fin 6) ≠ 0)] using hd_g3D (z 0) (z 1) (z 5))]
         convert siMem_dblK (siMem_mul56K (hY0m z hz) (hdD0G.v_mem z hz)) using 1; ring)
       (fun z hz => by
         rw [partial1_eq_of_hd (g3_D_diff1 z) 1 ((hd_g3D (z 1) (z 0) (z 5)).congr_of_eventuallyEq
@@ -1781,12 +1828,18 @@ theorem evalGamma3fAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
       hx
   have huG_encl : G1Encl b (fun x => upsX (x 0 * x 0) (x 1 * x 1) (x 5 * x 5)) ⟨_, _, _, _⟩ :=
     ⟨fun x _ => g3_ups_diff1 x, huBox_mem,
-     fun x hx => by rw [g3_ups_p1 0 1 5 x rfl (by decide) (by decide)]; convert siMem_dblK
-       (siMem_dblK (siMem_mul56K (hY0m x hx) (hs01G.v_mem x hx))) using 1; ring,
-     fun x hx => by rw [g3_ups_p1 1 0 5 x (by funext w; unfold upsX; ring) (by decide) (by decide)];
-       convert siMem_dblK (siMem_dblK (siMem_mul56K (hY1m x hx) (hs12G.v_mem x hx))) using 1; ring,
-     fun x hx => by rw [g3_ups_p1 5 0 1 x (by funext w; unfold upsX; ring) (by decide) (by decide)];
-       convert siMem_dblK (siMem_dblK (siMem_mul56K (hY2m x hx) (hs23G.v_mem x hx))) using 1; ring⟩
+     fun x hx => by
+       rw [g3_ups_p1 0 1 5 x rfl (by decide) (by decide)]
+       convert siMem_dblK (siMem_dblK (siMem_mul56K (hY0m x hx) (hs01G.v_mem x hx))) using 1
+       ring,
+     fun x hx => by
+       rw [g3_ups_p1 1 0 5 x (by funext w; unfold upsX; ring) (by decide) (by decide)]
+       convert siMem_dblK (siMem_dblK (siMem_mul56K (hY1m x hx) (hs12G.v_mem x hx))) using 1
+       ring,
+     fun x hx => by
+       rw [g3_ups_p1 5 0 1 x (by funext w; unfold upsX; ring) (by decide) (by decide)]
+       convert siMem_dblK (siMem_dblK (siMem_mul56K (hY2m x hx) (hs23G.v_mem x hx))) using 1
+       ring⟩
   have h80G := g1Sub_encl (g1Const_encl g3CEight_mem) hX0G
   have h81G := g1Sub_encl (g1Const_encl g3CEight_mem) hX1G
   have h82G := g1Sub_encl (g1Const_encl g3CEight_mem) hX2G
@@ -1867,7 +1920,7 @@ theorem evalGamma3fAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
     hY0G hY1G hY2G hX0G hX1G hX2G hdD0G hdD1G hdD2G hiUG_encl hi80G_encl hi81G_encl hi82G_encl 2
     (Or.inr (Or.inr rfl))) hD_inv
   rw [← heval]
-  exact g3_body_encl (sDB := sDB) (iDB := iDB) hv lmY1 (siMem_packQR56K cSubDih) (siMem_packQR56K
+  exact g3_body_encl hv lmY1 (siMem_packQR56K cSubDih) (siMem_packQR56K
     cC) hpos
     hy0c hy1c hy2c hx0c hx1c hx2c hs01c hs12c hs23c hdD0c hdD1c hdD2c
     hY0m hY1m hY2m hX0G.v_mem hX1G.v_mem hX2G.v_mem hs01G.v_mem hs12G.v_mem hs23G.v_mem
@@ -1880,10 +1933,10 @@ theorem evalGamma3fAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
 private theorem qrEqB_g3 {a b : OxI.QR} (h : qrEqB a b = true) :
     (OxCompact.qrToQ a : ℝ) = (OxCompact.qrToQ b : ℝ) := by
   unfold qrEqB at h; rw [Bool.and_eq_true] at h
-  have h1 : (OxCompact.qrToQ a : ℝ) ≤ (OxCompact.qrToQ b : ℝ) := by exact_mod_cast
-    (OxCompact.qrVal_le _ _).mp h.1
-  have h2 : (OxCompact.qrToQ b : ℝ) ≤ (OxCompact.qrToQ a : ℝ) := by exact_mod_cast
-    (OxCompact.qrVal_le _ _).mp h.2
+  have h1 : (OxCompact.qrToQ a : ℝ) ≤ (OxCompact.qrToQ b : ℝ) := by
+    exact_mod_cast (OxCompact.qrVal_le _ _).mp h.1
+  have h2 : (OxCompact.qrToQ b : ℝ) ≤ (OxCompact.qrToQ a : ℝ) := by
+    exact_mod_cast (OxCompact.qrVal_le _ _).mp h.2
   linarith
 
 private theorem tBox_lo_g3 (b : CBox6) (i : Fin 6) :
@@ -1960,11 +2013,13 @@ private theorem boxSplitPair_sub_g3 {cur : CBox6} (hv : boxValidB cur.lo cur.hi 
           [hm_a.2, hhi_eq]⟩; exact ⟨by linarith [hm_a.1, hlo_eq], le_rfl⟩]
       · simp only [beq_eq_false_iff_ne.mpr h2, Bool.false_eq_true, ↓reduceIte]; exact ⟨le_rfl,
         le_rfl⟩
-  exact ⟨fun x hx i => ⟨by rw [tBox_lo_g3]; exact le_trans (hsub_i i).1 (by rw [← tBox_lo_g3]; exact
-    (hx i).1),
-                        by rw [tBox_hi_g3]; exact le_trans (by rw [← tBox_hi_g3]; exact (hx i).2)
-                          (hsub_i i).2⟩,
-         fun i => (hsub_i i).1⟩
+  refine ⟨?_, fun i => (hsub_i i).1⟩
+  intro x hx i
+  constructor
+  · rw [tBox_lo_g3]
+    exact le_trans (hsub_i i).1 (by rw [← tBox_lo_g3]; exact (hx i).1)
+  · rw [tBox_hi_g3]
+    exact le_trans (by rw [← tBox_hi_g3]; exact (hx i).2) (hsub_i i).2
 
 private theorem boxSplitV4_sub_g3 {cur : CBox6} (hv : boxValidB cur.lo cur.hi = true)
     (hsym : boxV4SymB cur = true) (b1 b2 b4 b5 : Bool) :
@@ -1998,24 +2053,214 @@ private theorem boxSplitV4_sub_g3 {cur : CBox6} (hv : boxValidB cur.lo cur.hi = 
     · exact ⟨le_rfl, le_rfl⟩
     · cases b1 <;> simp only [Bool.false_eq_true, ↓reduceIte] <;> [exact ⟨le_rfl, hm1.2⟩; exact
       ⟨hm1.1, le_rfl⟩]
-    · cases b2 <;> simp only [Bool.false_eq_true, ↓reduceIte] <;> [exact ⟨le_rfl, by simpa [show
-      (⟨2, by omega⟩ : Fin 6) = 2 from rfl] using le_trans hm1.2 (le_of_eq hhi2.symm)⟩; exact ⟨by
-      simpa [show (⟨2, by omega⟩ : Fin 6) = 2 from rfl] using le_trans (le_of_eq hlo2) hm1.1,
-      le_rfl⟩]
+    · cases b2 <;> simp only [Bool.false_eq_true, ↓reduceIte]
+      · exact ⟨le_rfl, le_trans hm1.2 (le_of_eq hhi2.symm)⟩
+      · exact ⟨le_trans (le_of_eq hlo2) hm1.1, le_rfl⟩
     · exact ⟨le_rfl, le_rfl⟩
-    · cases b4 <;> simp only [Bool.false_eq_true, ↓reduceIte] <;> [exact ⟨le_rfl, by simpa [show
-      (⟨4, by omega⟩ : Fin 6) = 4 from rfl] using le_trans hm1.2 (le_of_eq hhi4.symm)⟩; exact ⟨by
-      simpa [show (⟨4, by omega⟩ : Fin 6) = 4 from rfl] using le_trans (le_of_eq hlo4) hm1.1,
-      le_rfl⟩]
-    · cases b5 <;> simp only [Bool.false_eq_true, ↓reduceIte] <;> [exact ⟨le_rfl, by simpa [show
-      (⟨5, by omega⟩ : Fin 6) = 5 from rfl] using le_trans hm1.2 (le_of_eq hhi5.symm)⟩; exact ⟨by
-      simpa [show (⟨5, by omega⟩ : Fin 6) = 5 from rfl] using le_trans (le_of_eq hlo5) hm1.1,
-      le_rfl⟩]
-  exact ⟨fun x hx i => ⟨by rw [tBox_lo_g3]; exact le_trans (hsub_i i).1 (by rw [← tBox_lo_g3]; exact
-    (hx i).1),
-                        by rw [tBox_hi_g3]; exact le_trans (by rw [← tBox_hi_g3]; exact (hx i).2)
-                          (hsub_i i).2⟩,
-         fun i => (hsub_i i).1⟩
+    · cases b4 <;> simp only [Bool.false_eq_true, ↓reduceIte]
+      · exact ⟨le_rfl, le_trans hm1.2 (le_of_eq hhi4.symm)⟩
+      · exact ⟨le_trans (le_of_eq hlo4) hm1.1, le_rfl⟩
+    · cases b5 <;> simp only [Bool.false_eq_true, ↓reduceIte]
+      · exact ⟨le_rfl, le_trans hm1.2 (le_of_eq hhi5.symm)⟩
+      · exact ⟨le_trans (le_of_eq hlo5) hm1.1, le_rfl⟩
+  refine ⟨?_, fun i => (hsub_i i).1⟩
+  intro x hx i
+  constructor
+  · rw [tBox_lo_g3]
+    exact le_trans (hsub_i i).1 (by rw [← tBox_lo_g3]; exact (hx i).1)
+  · rw [tBox_hi_g3]
+    exact le_trans (by rw [← tBox_hi_g3]; exact (hx i).2) (hsub_i i).2
+
+private abbrev Gamma3fGoal (lmY1 : Bool) (cSubDih cC : OxI.QR)
+    (cgs : List CornerGuardKind) (ords : List (Fin 6 × Fin 6)) :=
+  RestTreeGoal [gamma3fTarget lmY1 (OxCompact.qrToQ cSubDih : ℝ) (OxCompact.qrToQ cC : ℝ)] cgs ords
+
+private abbrev Gamma3fTreeSoundOn (lmY1 : Bool) (cSubDih cC : OxI.QR)
+    (cgs : List CornerGuardKind) (ords : List (Fin 6 × Fin 6)) (symGrp : SymGroupKind)
+    (root : CBox6) (tree : RestTree) : Prop :=
+  ∀ (cur : CBox6), (∀ y, (tBox cur).mem y → (tBox root).mem y) →
+    (cgs ≠ [] → RestBoxDom cur) → checkGamma3fTree lmY1 cSubDih cC cgs ords symGrp cur tree = true →
+    ∀ y, (tBox cur).mem y → (cgs ≠ [] → RestCornerDom y) → Gamma3fGoal lmY1 cSubDih cC cgs ords y
+
+private theorem gamma3fTree_v4_sound (lmY1 : Bool) (cSubDih cC : OxI.QR)
+    (cgs : List CornerGuardKind) (ords : List (Fin 6 × Fin 6)) (symGrp : SymGroupKind)
+    (root : CBox6) (hsymG : SymInvariant symGrp (Gamma3fGoal lmY1 cSubDih cC cgs ords))
+    (t0 t1 t2 t3 t4 t5 t6 : RestTree)
+    (ih0 : Gamma3fTreeSoundOn lmY1 cSubDih cC cgs ords symGrp root t0)
+    (ih1 : Gamma3fTreeSoundOn lmY1 cSubDih cC cgs ords symGrp root t1)
+    (ih2 : Gamma3fTreeSoundOn lmY1 cSubDih cC cgs ords symGrp root t2)
+    (ih3 : Gamma3fTreeSoundOn lmY1 cSubDih cC cgs ords symGrp root t3)
+    (ih4 : Gamma3fTreeSoundOn lmY1 cSubDih cC cgs ords symGrp root t4)
+    (ih5 : Gamma3fTreeSoundOn lmY1 cSubDih cC cgs ords symGrp root t5)
+    (ih6 : Gamma3fTreeSoundOn lmY1 cSubDih cC cgs ords symGrp root t6)
+    : Gamma3fTreeSoundOn lmY1 cSubDih cC cgs ords symGrp root (.v4Split t0 t1 t2 t3 t4 t5 t6) := by
+  let Goal := Gamma3fGoal lmY1 cSubDih cC cgs ords
+  have hdomInv := restCornerDom_symInv_all symGrp
+  intro cur hsub hbdom' hc y hy hdom
+  simp only [checkGamma3fTree, Bool.and_eq_true] at hc
+  obtain ⟨⟨⟨⟨⟨⟨⟨⟨⟨hsym_eq, hv⟩, hvsym⟩, hc0⟩, hc1⟩, hc2⟩, hc3⟩, hc4⟩, hc5⟩, hc6⟩ := hc
+  have hsg : symGrp = .v4 := by simpa using hsym_eq
+  subst hsg; rcases hsymG with ⟨hp1, hp2, hp3⟩; rcases hdomInv with ⟨hd1, hd2, hd3⟩
+  have hvsym' := hvsym; simp only [boxV4SymB, Bool.and_eq_true] at hvsym'
+  set mR : ℝ := (OxCompact.qrToQ (qrMidRed (cur.lo 1) (cur.hi 1)) : ℝ)
+  have runSub : ∀ (b1 b2 b4 b5 : Bool) (t' : RestTree)
+      (ih : ∀ cur', (∀ z, (tBox cur').mem z → (tBox root).mem z) → (cgs ≠ [] → RestBoxDom cur')
+        →
+        checkGamma3fTree lmY1 cSubDih cC cgs ords .v4 cur' t' = true → ∀ z, (tBox cur').mem z →
+          (cgs ≠ [] → RestCornerDom z) → Goal z)
+      (hc' : checkGamma3fTree lmY1 cSubDih cC cgs ords .v4 (boxSplitV4 cur b1 b2 b4 b5) t' =
+        true)
+      (z : Fin 6 → ℝ), (tBox cur).mem z → (cgs ≠ [] → RestCornerDom z) →
+      (if b1 then mR ≤ z 1 else z 1 ≤ mR) → (if b2 then mR ≤ z 2 else z 2 ≤ mR) →
+      (if b4 then mR ≤ z 4 else z 4 ≤ mR) → (if b5 then mR ≤ z 5 else z 5 ≤ mR) → Goal z := by
+    intro b1 b2 b4 b5 t' ih hc' z hz_c hz_d h1 h2 h4 h5
+    obtain ⟨hsub', hlo'⟩ := boxSplitV4_sub_g3 hv hvsym b1 b2 b4 b5
+    exact ih _ (fun w hw => hsub w (hsub' w hw)) (fun hne => restBoxDom_mono_g3 (hbdom' hne)
+      hlo') hc' z (fun i => by
+      fin_cases i
+      · exact hz_c 0
+      · cases b1 <;> [exact ⟨(hz_c 1).1, by rw [tBox_hi_g3]; simpa [boxSplitV4, halfLo, halfHi,
+        mR] using h1⟩; exact ⟨by rw [tBox_lo_g3]; simpa [boxSplitV4, halfLo, halfHi, mR] using
+        h1, (hz_c 1).2⟩]
+      · cases b2 <;> [exact ⟨(hz_c 2).1, by rw [tBox_hi_g3]; simpa [boxSplitV4, halfLo, halfHi,
+        mR] using h2⟩; exact ⟨by rw [tBox_lo_g3]; simpa [boxSplitV4, halfLo, halfHi, mR] using
+        h2, (hz_c 2).2⟩]
+      · exact hz_c 3
+      · cases b4 <;> [exact ⟨(hz_c 4).1, by rw [tBox_hi_g3]; simpa [boxSplitV4, halfLo, halfHi,
+        mR] using h4⟩; exact ⟨by rw [tBox_lo_g3]; simpa [boxSplitV4, halfLo, halfHi, mR] using
+        h4, (hz_c 4).2⟩]
+      · cases b5 <;> [exact ⟨(hz_c 5).1, by rw [tBox_hi_g3]; simpa [boxSplitV4, halfLo, halfHi,
+        mR] using h5⟩; exact ⟨by rw [tBox_lo_g3]; simpa [boxSplitV4, halfLo, halfHi, mR] using
+        h5, (hz_c 5).2⟩]) hz_d
+  have hcur1 := boxPermSymB_mem_g3 hvsym'.1.1 hy
+  have hcur2 := boxPermSymB_mem_g3 hvsym'.1.2 hy
+  have hcur3 := boxPermSymB_mem_g3 hvsym'.2 hy
+  have hdom1 (hne : cgs ≠ []) : RestCornerDom (permAct OxCompact.cOxIdx1 y) := by
+    apply hd1
+    rw [show permAct OxCompact.cOxIdx1 (permAct OxCompact.cOxIdx1 y) = y by
+      funext i
+      fin_cases i <;> rfl]
+    exact hdom hne
+  have hdom2 (hne : cgs ≠ []) : RestCornerDom (permAct OxCompact.cOxIdx2 y) := by
+    apply hd2
+    rw [show permAct OxCompact.cOxIdx2 (permAct OxCompact.cOxIdx2 y) = y by
+      funext i
+      fin_cases i <;> rfl]
+    exact hdom hne
+  have hdom3 (hne : cgs ≠ []) : RestCornerDom (permAct OxCompact.cOxIdx3 y) := by
+    apply hd3
+    rw [show permAct OxCompact.cOxIdx3 (permAct OxCompact.cOxIdx3 y) = y by
+      funext i
+      fin_cases i <;> rfl]
+    exact hdom hne
+  by_cases h1 : y 1 ≤ mR <;> by_cases h2 : y 2 ≤ mR <;> by_cases h4 : y 4 ≤ mR <;> by_cases h5 :
+    y 5 ≤ mR
+  · exact runSub false false false false t0 ih0 hc0 y hy hdom h1 h2 h4 h5
+  · exact runSub false false false true t1 ih1 hc1 y hy hdom h1 h2 h4 (le_of_not_ge h5)
+  · exact hp1 y (runSub false false false true t1 ih1 hc1 _ hcur1 hdom1 h2 h1 h5 (le_of_not_ge
+    h4))
+  · exact
+      runSub false false true true t2 ih2 hc2 y hy hdom h1 h2 (le_of_not_ge h4)
+        (le_of_not_ge h5)
+  · exact hp2 y (runSub false false false true t1 ih1 hc1 _ hcur2 hdom2 h4 h5 h1 (le_of_not_ge
+    h2))
+  · exact
+      runSub false true false true t3 ih3 hc3 y hy hdom h1 (le_of_not_ge h2) h4
+        (le_of_not_ge h5)
+  · exact
+      runSub false true true false t4 ih4 hc4 y hy hdom h1 (le_of_not_ge h2) (le_of_not_ge
+        h4) h5
+  · exact
+      runSub false true true true t5 ih5 hc5 y hy hdom h1 (le_of_not_ge h2) (le_of_not_ge
+        h4) (le_of_not_ge h5)
+  · exact hp3 y (runSub false false false true t1 ih1 hc1 _ hcur3 hdom3 h5 h4 h2 (le_of_not_ge
+    h1))
+  · exact hp1 y (runSub false true true false t4 ih4 hc4 _ hcur1 hdom1 h2 (le_of_not_ge h1)
+    (le_of_not_ge h5) h4)
+  · exact hp1 y (runSub false true false true t3 ih3 hc3 _ hcur1 hdom1 h2 (le_of_not_ge h1) h5
+    (le_of_not_ge h4))
+  · exact hp1 y (runSub false true true true t5 ih5 hc5 _ hcur1 hdom1 h2 (le_of_not_ge h1)
+    (le_of_not_ge h5) (le_of_not_ge h4))
+  · exact hp2 y (runSub false false true true t2 ih2 hc2 _ hcur2 hdom2 h4 h5 (le_of_not_ge h1)
+    (le_of_not_ge h2))
+  · exact hp2 y (runSub false true true true t5 ih5 hc5 _ hcur2 hdom2 h4 (le_of_not_ge h5)
+    (le_of_not_ge h1) (le_of_not_ge h2))
+  · exact hp3 y (runSub false true true true t5 ih5 hc5 _ hcur3 hdom3 h5 (le_of_not_ge h4)
+    (le_of_not_ge h2) (le_of_not_ge h1))
+  · exact
+      runSub true true true true t6 ih6 hc6 y hy hdom (le_of_not_ge h1) (le_of_not_ge h2)
+        (le_of_not_ge h4) (le_of_not_ge h5)
+
+private theorem gamma3fTree_z2_sound (lmY1 : Bool) (cSubDih cC : OxI.QR)
+    (cgs : List CornerGuardKind) (ords : List (Fin 6 × Fin 6)) (symGrp : SymGroupKind)
+    (root : CBox6) (hsymG : SymInvariant symGrp (Gamma3fGoal lmY1 cSubDih cC cgs ords))
+    (mode : Z2SplitMode)
+    (t00 t01 t11 : RestTree)
+    (ih00 : Gamma3fTreeSoundOn lmY1 cSubDih cC cgs ords symGrp root t00)
+    (ih01 : Gamma3fTreeSoundOn lmY1 cSubDih cC cgs ords symGrp root t01)
+    (ih11 : Gamma3fTreeSoundOn lmY1 cSubDih cC cgs ords symGrp root t11)
+    : Gamma3fTreeSoundOn lmY1 cSubDih cC cgs ords symGrp root (.z2Split mode t00 t01 t11) := by
+  let Goal := Gamma3fGoal lmY1 cSubDih cC cgs ords
+  have hdomInv := restCornerDom_symInv_all symGrp
+  intro cur hsub hbdom' hc y hy hdom
+  simp only [checkGamma3fTree, Bool.and_eq_true] at hc
+  obtain ⟨⟨⟨⟨⟨hallow, hv⟩, hpsym⟩, hc00⟩, hc01⟩, hc11⟩ := hc
+  have hp_goal : ∀ z, Goal (permAct mode.perm z) → Goal z := by
+    cases symGrp <;> cases mode <;> simp [Z2SplitMode.allowedIn] at hallow <;>
+      simp only [SymInvariant, Z2SplitMode.perm] at hsymG ⊢ <;>
+      first | exact hsymG | exact hsymG.1 | exact hsymG.2.1 | exact hsymG.2.2
+  have hp_dom : ∀ z, RestCornerDom (permAct mode.perm z) → RestCornerDom z := by
+    cases symGrp <;> cases mode <;> simp [Z2SplitMode.allowedIn] at hallow <;>
+      simp only [SymInvariant, Z2SplitMode.perm] at hdomInv ⊢ <;>
+      first | exact hdomInv | exact hdomInv.1 | exact hdomInv.2.1 | exact hdomInv.2.2
+  have hperm_invol (z : Fin 6 → ℝ) : permAct mode.perm (permAct mode.perm z) = z := by
+    funext i
+    cases mode <;> (fin_cases i <;> rfl)
+  have hperm_a : mode.perm mode.pair.1 = mode.pair.2 := by cases mode <;> rfl
+  have hperm_b : mode.perm mode.pair.2 = mode.pair.1 := by cases mode <;> rfl
+  set ia := mode.pair.1; set ib := mode.pair.2
+  set mR : ℝ := (OxCompact.qrToQ (qrMidRed (cur.lo ia) (cur.hi ia)) : ℝ)
+  have runPair : ∀ (hiA hiB : Bool) (t' : RestTree)
+      (ih : ∀ cur', (∀ z, (tBox cur').mem z → (tBox root).mem z) → (cgs ≠ [] → RestBoxDom cur')
+        →
+        checkGamma3fTree lmY1 cSubDih cC cgs ords symGrp cur' t' = true → ∀ z, (tBox cur').mem z
+          → (cgs ≠ [] → RestCornerDom z) → Goal z)
+      (hc' : checkGamma3fTree lmY1 cSubDih cC cgs ords symGrp (boxSplitPair cur ia ib hiA hiB)
+        t' = true)
+      (z : Fin 6 → ℝ), (tBox cur).mem z → (cgs ≠ [] → RestCornerDom z) →
+      (if hiA then mR ≤ z ia else z ia ≤ mR) → (if hiB then mR ≤ z ib else z ib ≤ mR) → Goal z
+        := by
+    intro hiA hiB t' ih hc' z hz_c hz_d hza hzb
+    obtain ⟨hsub', hlo'⟩ := boxSplitPair_sub_g3 hv mode hpsym hiA hiB
+    exact ih _ (fun w hw => hsub w (hsub' w hw)) (fun hne => restBoxDom_mono_g3 (hbdom' hne)
+      hlo') hc' z (fun i => by
+      unfold boxSplitPair tBox; dsimp only
+      by_cases h1 : i = ia
+      · subst h1; dsimp only [ia, ib] at hza ⊢; simp only [beq_self_eq_true, ↓reduceIte, halfLo,
+        halfHi]
+        cases hiA <;> simp only [Bool.false_eq_true, ↓reduceIte] <;> [exact ⟨(hz_c
+          mode.pair.1).1, by simpa using hza⟩; exact ⟨by simpa using hza, (hz_c mode.pair.1).2⟩]
+      · dsimp only [ia, ib] at h1 hzb ⊢
+        simp only [beq_eq_false_iff_ne.mpr h1, Bool.false_eq_true, ↓reduceIte]
+        by_cases h2 : i = mode.pair.2
+        · subst h2; simp only [beq_self_eq_true, ↓reduceIte, halfLo, halfHi]
+          cases hiB <;> simp only [Bool.false_eq_true, ↓reduceIte] <;> [exact ⟨(hz_c
+            mode.pair.2).1, by simpa using hzb⟩; exact ⟨by simpa using hzb, (hz_c
+            mode.pair.2).2⟩]
+        · simp only [beq_eq_false_iff_ne.mpr h2, Bool.false_eq_true, ↓reduceIte]; exact hz_c i)
+          hz_d
+  by_cases ha : y ia ≤ mR <;> by_cases hb : y ib ≤ mR
+  · exact runPair false false t00 ih00 hc00 y hy hdom ha hb
+  · exact runPair false true t01 ih01 hc01 y hy hdom ha (le_of_not_ge hb)
+  · have hcur_p := boxPermSymB_mem_g3 hpsym hy
+    have hdom_p (hne : cgs ≠ []) : RestCornerDom (permAct mode.perm y) := by
+      apply hp_dom
+      rw [hperm_invol]
+      exact hdom hne
+    exact hp_goal y (runPair false true t01 ih01 hc01 _ hcur_p hdom_p
+      (by unfold permAct; rw [hperm_a]; exact hb) (by unfold permAct; rw [hperm_b]; exact
+        le_of_not_ge ha))
+  · exact runPair true true t11 ih11 hc11 y hy hdom (le_of_not_ge ha) (le_of_not_ge hb)
 
 /-- Drop-in 3-var analytic `gamma3f` tree soundness (exact same signature as
 `gamma3f_tree_sound_flat56`!). -/
@@ -2049,30 +2294,44 @@ theorem gamma3f_tree_sound_g3analytic (lmY1 : Bool) (cSubDih cC : OxI.QR)
     cases leaf with
     | k2t _ sqrts =>
       unfold checkGamma3fLeaf at hc
-      cases hv : boxValidB cur.lo cur.hi with | false => simp [hv] at hc | true =>
-      rw [hv] at hc; dsimp only at hc
-      cases hr : evalGamma3fAJ lmY1 cSubDih cC sqrts (mkSBox56 cur) with | none => simp [hr] at hc |
-        some r =>
-      rw [hr] at hc; exact sSlackOk56_pos (mkSBox56_ok hv) (evalGamma3fAJ_encl hv lmY1 cSubDih cC
-        sqrts (fun z hz => hpos z (hsub z hz)) hr) hc y hy
+      cases hv : boxValidB cur.lo cur.hi with
+      | false => simp [hv] at hc
+      | true =>
+        rw [hv] at hc
+        dsimp only at hc
+        cases hr : evalGamma3fAJ lmY1 cSubDih cC sqrts (mkSBox56 cur) with
+        | none => simp [hr] at hc
+        | some r =>
+          rw [hr] at hc
+          exact sSlackOk56_pos (mkSBox56_ok hv)
+            (evalGamma3fAJ_encl hv lmY1 cSubDih cC sqrts (fun z hz => hpos z (hsub z hz)) hr) hc y hy
     | quad _ sqrts =>
       unfold checkGamma3fLeaf at hc
-      cases hv : boxValidB cur.lo cur.hi with | false => simp [hv] at hc | true =>
-      rw [hv] at hc; dsimp only at hc
-      cases hr : evalGamma3fAJ lmY1 cSubDih cC sqrts (mkSBox56 cur) with | none => simp [hr] at hc |
-        some r =>
-      rw [hr] at hc; exact sCheckQuadCert56_pos hv (evalGamma3fAJ_encl hv lmY1 cSubDih cC sqrts (fun
-        z hz => hpos z (hsub z hz)) hr) hc y hy
+      cases hv : boxValidB cur.lo cur.hi with
+      | false => simp [hv] at hc
+      | true =>
+        rw [hv] at hc
+        dsimp only at hc
+        cases hr : evalGamma3fAJ lmY1 cSubDih cC sqrts (mkSBox56 cur) with
+        | none => simp [hr] at hc
+        | some r =>
+          rw [hr] at hc
+          exact sCheckQuadCert56_pos hv
+            (evalGamma3fAJ_encl hv lmY1 cSubDih cC sqrts (fun z hz => hpos z (hsub z hz)) hr) hc y hy
     | dualChol _ sqrts lam =>
       unfold checkGamma3fLeaf at hc
-      cases hv : boxValidB cur.lo cur.hi with | false => simp [hv] at hc | true =>
-      rw [hv] at hc; dsimp only at hc
-      cases hr : evalGamma3fAJ lmY1 cSubDih cC sqrts (mkSBox56 cur) with | none => simp [hr] at hc |
-        some r =>
-      rw [hr] at hc; exact sCheckDualChol56_pos hv (evalGamma3fAJ_encl hv lmY1 cSubDih cC sqrts (fun
-        z hz => hpos z (hsub z hz)) hr) lam hc y hy
+      cases hv : boxValidB cur.lo cur.hi with
+      | false => simp [hv] at hc
+      | true =>
+        rw [hv] at hc
+        dsimp only at hc
+        cases hr : evalGamma3fAJ lmY1 cSubDih cC sqrts (mkSBox56 cur) with
+        | none => simp [hr] at hc
+        | some r =>
+          rw [hr] at hc
+          exact sCheckDualChol56_pos hv
+            (evalGamma3fAJ_encl hv lmY1 cSubDih cC sqrts (fun z hz => hpos z (hsub z hz)) hr) lam hc y hy
     | _ => simp [checkGamma3fLeaf] at hc
-  have hdomInv := restCornerDom_symInv_all symGrp
   have go : ∀ (t : RestTree) (cur : CBox6),
       (∀ y, (tBox cur).mem y → (tBox root).mem y) → (cgs ≠ [] → RestBoxDom cur) →
       checkGamma3fTree lmY1 cSubDih cC cgs ords symGrp cur t = true →
@@ -2134,143 +2393,11 @@ theorem gamma3f_tree_sound_g3analytic (lmY1 : Bool) (cSubDih cC : OxI.QR)
             · subst h; simp only [↓reduceIte]; exact ⟨le_of_not_ge hle, (hy i).2⟩
             · simp only [h, ↓reduceIte]; exact hy i) hdom
     | v4Split t0 t1 t2 t3 t4 t5 t6 ih0 ih1 ih2 ih3 ih4 ih5 ih6 =>
-      intro cur hsub hbdom' hc y hy hdom
-      simp only [checkGamma3fTree, Bool.and_eq_true] at hc
-      obtain ⟨⟨⟨⟨⟨⟨⟨⟨⟨hsym_eq, hv⟩, hvsym⟩, hc0⟩, hc1⟩, hc2⟩, hc3⟩, hc4⟩, hc5⟩, hc6⟩ := hc
-      have hsg : symGrp = .v4 := by simpa using hsym_eq
-      subst hsg; rcases hsymG with ⟨hp1, hp2, hp3⟩; rcases hdomInv with ⟨hd1, hd2, hd3⟩
-      have hvsym' := hvsym; simp only [boxV4SymB, Bool.and_eq_true] at hvsym'
-      set mR : ℝ := (OxCompact.qrToQ (qrMidRed (cur.lo 1) (cur.hi 1)) : ℝ)
-      have runSub : ∀ (b1 b2 b4 b5 : Bool) (t' : RestTree)
-          (ih : ∀ cur', (∀ z, (tBox cur').mem z → (tBox root).mem z) → (cgs ≠ [] → RestBoxDom cur')
-            →
-            checkGamma3fTree lmY1 cSubDih cC cgs ords .v4 cur' t' = true → ∀ z, (tBox cur').mem z →
-              (cgs ≠ [] → RestCornerDom z) → Goal z)
-          (hc' : checkGamma3fTree lmY1 cSubDih cC cgs ords .v4 (boxSplitV4 cur b1 b2 b4 b5) t' =
-            true)
-          (z : Fin 6 → ℝ), (tBox cur).mem z → (cgs ≠ [] → RestCornerDom z) →
-          (if b1 then mR ≤ z 1 else z 1 ≤ mR) → (if b2 then mR ≤ z 2 else z 2 ≤ mR) →
-          (if b4 then mR ≤ z 4 else z 4 ≤ mR) → (if b5 then mR ≤ z 5 else z 5 ≤ mR) → Goal z := by
-        intro b1 b2 b4 b5 t' ih hc' z hz_c hz_d h1 h2 h4 h5
-        obtain ⟨hsub', hlo'⟩ := boxSplitV4_sub_g3 hv hvsym b1 b2 b4 b5
-        exact ih _ (fun w hw => hsub w (hsub' w hw)) (fun hne => restBoxDom_mono_g3 (hbdom' hne)
-          hlo') hc' z (fun i => by
-          fin_cases i
-          · exact hz_c 0
-          · cases b1 <;> [exact ⟨(hz_c 1).1, by rw [tBox_hi_g3]; simpa [boxSplitV4, halfLo, halfHi,
-            mR] using h1⟩; exact ⟨by rw [tBox_lo_g3]; simpa [boxSplitV4, halfLo, halfHi, mR] using
-            h1, (hz_c 1).2⟩]
-          · cases b2 <;> [exact ⟨(hz_c 2).1, by rw [tBox_hi_g3]; simpa [boxSplitV4, halfLo, halfHi,
-            mR] using h2⟩; exact ⟨by rw [tBox_lo_g3]; simpa [boxSplitV4, halfLo, halfHi, mR] using
-            h2, (hz_c 2).2⟩]
-          · exact hz_c 3
-          · cases b4 <;> [exact ⟨(hz_c 4).1, by rw [tBox_hi_g3]; simpa [boxSplitV4, halfLo, halfHi,
-            mR] using h4⟩; exact ⟨by rw [tBox_lo_g3]; simpa [boxSplitV4, halfLo, halfHi, mR] using
-            h4, (hz_c 4).2⟩]
-          · cases b5 <;> [exact ⟨(hz_c 5).1, by rw [tBox_hi_g3]; simpa [boxSplitV4, halfLo, halfHi,
-            mR] using h5⟩; exact ⟨by rw [tBox_lo_g3]; simpa [boxSplitV4, halfLo, halfHi, mR] using
-            h5, (hz_c 5).2⟩]) hz_d
-      have hcur1 := boxPermSymB_mem_g3 hvsym'.1.1 hy
-      have hcur2 := boxPermSymB_mem_g3 hvsym'.1.2 hy
-      have hcur3 := boxPermSymB_mem_g3 hvsym'.2 hy
-      have hdom1 : cgs ≠ [] → RestCornerDom (permAct OxCompact.cOxIdx1 y) := fun hne => hd1 _ (by rw
-        [show permAct OxCompact.cOxIdx1 (permAct OxCompact.cOxIdx1 y) = y by funext i; fin_cases i
-        <;> rfl]; exact hdom hne)
-      have hdom2 : cgs ≠ [] → RestCornerDom (permAct OxCompact.cOxIdx2 y) := fun hne => hd2 _ (by rw
-        [show permAct OxCompact.cOxIdx2 (permAct OxCompact.cOxIdx2 y) = y by funext i; fin_cases i
-        <;> rfl]; exact hdom hne)
-      have hdom3 : cgs ≠ [] → RestCornerDom (permAct OxCompact.cOxIdx3 y) := fun hne => hd3 _ (by rw
-        [show permAct OxCompact.cOxIdx3 (permAct OxCompact.cOxIdx3 y) = y by funext i; fin_cases i
-        <;> rfl]; exact hdom hne)
-      by_cases h1 : y 1 ≤ mR <;> by_cases h2 : y 2 ≤ mR <;> by_cases h4 : y 4 ≤ mR <;> by_cases h5 :
-        y 5 ≤ mR
-      · exact runSub false false false false t0 ih0 hc0 y hy hdom h1 h2 h4 h5
-      · exact runSub false false false true t1 ih1 hc1 y hy hdom h1 h2 h4 (le_of_not_ge h5)
-      · exact hp1 y (runSub false false false true t1 ih1 hc1 _ hcur1 hdom1 h2 h1 h5 (le_of_not_ge
-        h4))
-      · exact runSub false false true true t2 ih2 hc2 y hy hdom h1 h2 (le_of_not_ge h4)
-        (le_of_not_ge h5)
-      · exact hp2 y (runSub false false false true t1 ih1 hc1 _ hcur2 hdom2 h4 h5 h1 (le_of_not_ge
-        h2))
-      · exact runSub false true false true t3 ih3 hc3 y hy hdom h1 (le_of_not_ge h2) h4
-        (le_of_not_ge h5)
-      · exact runSub false true true false t4 ih4 hc4 y hy hdom h1 (le_of_not_ge h2) (le_of_not_ge
-        h4) h5
-      · exact runSub false true true true t5 ih5 hc5 y hy hdom h1 (le_of_not_ge h2) (le_of_not_ge
-        h4) (le_of_not_ge h5)
-      · exact hp3 y (runSub false false false true t1 ih1 hc1 _ hcur3 hdom3 h5 h4 h2 (le_of_not_ge
-        h1))
-      · exact hp1 y (runSub false true true false t4 ih4 hc4 _ hcur1 hdom1 h2 (le_of_not_ge h1)
-        (le_of_not_ge h5) h4)
-      · exact hp1 y (runSub false true false true t3 ih3 hc3 _ hcur1 hdom1 h2 (le_of_not_ge h1) h5
-        (le_of_not_ge h4))
-      · exact hp1 y (runSub false true true true t5 ih5 hc5 _ hcur1 hdom1 h2 (le_of_not_ge h1)
-        (le_of_not_ge h5) (le_of_not_ge h4))
-      · exact hp2 y (runSub false false true true t2 ih2 hc2 _ hcur2 hdom2 h4 h5 (le_of_not_ge h1)
-        (le_of_not_ge h2))
-      · exact hp2 y (runSub false true true true t5 ih5 hc5 _ hcur2 hdom2 h4 (le_of_not_ge h5)
-        (le_of_not_ge h1) (le_of_not_ge h2))
-      · exact hp3 y (runSub false true true true t5 ih5 hc5 _ hcur3 hdom3 h5 (le_of_not_ge h4)
-        (le_of_not_ge h2) (le_of_not_ge h1))
-      · exact runSub true true true true t6 ih6 hc6 y hy hdom (le_of_not_ge h1) (le_of_not_ge h2)
-        (le_of_not_ge h4) (le_of_not_ge h5)
+      exact gamma3fTree_v4_sound lmY1 cSubDih cC cgs ords symGrp root hsymG
+        t0 t1 t2 t3 t4 t5 t6 ih0 ih1 ih2 ih3 ih4 ih5 ih6
     | z2Split mode t00 t01 t11 ih00 ih01 ih11 =>
-      intro cur hsub hbdom' hc y hy hdom
-      simp only [checkGamma3fTree, Bool.and_eq_true] at hc
-      obtain ⟨⟨⟨⟨⟨hallow, hv⟩, hpsym⟩, hc00⟩, hc01⟩, hc11⟩ := hc
-      have hp_goal : ∀ z, Goal (permAct mode.perm z) → Goal z := by
-        cases symGrp <;> cases mode <;> simp [Z2SplitMode.allowedIn] at hallow <;>
-          simp [SymInvariant, Z2SplitMode.perm] at hsymG ⊢ <;> first | exact hsymG | exact hsymG.1 |
-            exact hsymG.2.1 | exact hsymG.2.2
-      have hp_dom : ∀ z, RestCornerDom (permAct mode.perm z) → RestCornerDom z := by
-        cases symGrp <;> cases mode <;> simp [Z2SplitMode.allowedIn] at hallow <;>
-          simp [SymInvariant, Z2SplitMode.perm] at hdomInv ⊢ <;> first | exact hdomInv | exact
-            hdomInv.1 | exact hdomInv.2.1 | exact hdomInv.2.2
-      have hperm_invol : ∀ z, permAct mode.perm (permAct mode.perm z) = z := fun z => by funext i;
-        cases mode <;> (fin_cases i <;> rfl)
-      have hperm_a : mode.perm mode.pair.1 = mode.pair.2 := by cases mode <;> rfl
-      have hperm_b : mode.perm mode.pair.2 = mode.pair.1 := by cases mode <;> rfl
-      set ia := mode.pair.1; set ib := mode.pair.2
-      set mR : ℝ := (OxCompact.qrToQ (qrMidRed (cur.lo ia) (cur.hi ia)) : ℝ)
-      have runPair : ∀ (hiA hiB : Bool) (t' : RestTree)
-          (ih : ∀ cur', (∀ z, (tBox cur').mem z → (tBox root).mem z) → (cgs ≠ [] → RestBoxDom cur')
-            →
-            checkGamma3fTree lmY1 cSubDih cC cgs ords symGrp cur' t' = true → ∀ z, (tBox cur').mem z
-              → (cgs ≠ [] → RestCornerDom z) → Goal z)
-          (hc' : checkGamma3fTree lmY1 cSubDih cC cgs ords symGrp (boxSplitPair cur ia ib hiA hiB)
-            t' = true)
-          (z : Fin 6 → ℝ), (tBox cur).mem z → (cgs ≠ [] → RestCornerDom z) →
-          (if hiA then mR ≤ z ia else z ia ≤ mR) → (if hiB then mR ≤ z ib else z ib ≤ mR) → Goal z
-            := by
-        intro hiA hiB t' ih hc' z hz_c hz_d hza hzb
-        obtain ⟨hsub', hlo'⟩ := boxSplitPair_sub_g3 hv mode hpsym hiA hiB
-        exact ih _ (fun w hw => hsub w (hsub' w hw)) (fun hne => restBoxDom_mono_g3 (hbdom' hne)
-          hlo') hc' z (fun i => by
-          unfold boxSplitPair tBox; dsimp only
-          by_cases h1 : i = ia
-          · subst h1; dsimp only [ia, ib] at hza ⊢; simp only [beq_self_eq_true, ↓reduceIte, halfLo,
-            halfHi]
-            cases hiA <;> simp only [Bool.false_eq_true, ↓reduceIte] <;> [exact ⟨(hz_c
-              mode.pair.1).1, by simpa using hza⟩; exact ⟨by simpa using hza, (hz_c mode.pair.1).2⟩]
-          · dsimp only [ia, ib] at h1 hzb ⊢
-            simp only [beq_eq_false_iff_ne.mpr h1, Bool.false_eq_true, ↓reduceIte]
-            by_cases h2 : i = mode.pair.2
-            · subst h2; simp only [beq_self_eq_true, ↓reduceIte, halfLo, halfHi]
-              cases hiB <;> simp only [Bool.false_eq_true, ↓reduceIte] <;> [exact ⟨(hz_c
-                mode.pair.2).1, by simpa using hzb⟩; exact ⟨by simpa using hzb, (hz_c
-                mode.pair.2).2⟩]
-            · simp only [beq_eq_false_iff_ne.mpr h2, Bool.false_eq_true, ↓reduceIte]; exact hz_c i)
-              hz_d
-      by_cases ha : y ia ≤ mR <;> by_cases hb : y ib ≤ mR
-      · exact runPair false false t00 ih00 hc00 y hy hdom ha hb
-      · exact runPair false true t01 ih01 hc01 y hy hdom ha (le_of_not_ge hb)
-      · have hcur_p := boxPermSymB_mem_g3 hpsym hy
-        have hdom_p : cgs ≠ [] → RestCornerDom (permAct mode.perm y) := fun hne => hp_dom _ (by rw
-          [hperm_invol]; exact hdom hne)
-        exact hp_goal y (runPair false true t01 ih01 hc01 _ hcur_p hdom_p
-          (by unfold permAct; rw [hperm_a]; exact hb) (by unfold permAct; rw [hperm_b]; exact
-            le_of_not_ge ha))
-      · exact runPair true true t11 ih11 hc11 y hy hdom (le_of_not_ge ha) (le_of_not_ge hb)
+      exact gamma3fTree_z2_sound lmY1 cSubDih cC cgs ords symGrp root hsymG
+        mode t00 t01 t11 ih00 ih01 ih11
     | _ => intro _ _ _ hc; simp [checkGamma3fTree] at hc
   exact go tree root (fun _ h => h) hbdom hchk
 

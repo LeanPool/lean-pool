@@ -288,7 +288,7 @@ theorem taum_ge_qpro_std_lo {y1 y2 y3 y4 y5 y6 : ℝ}
       ⟨h5.1, by linarith [h5.2]⟩⟩)
     cert_ineq4a_qpro_std (vec6 y1 a2 a3 y4 2 2)
     ((hbox _).mpr ⟨hy1, ha2, ha3, hy4, ⟨le_rfl, le_rfl⟩, ⟨le_rfl, le_rfl⟩⟩)
-    (by intro p hp; simp at hp; subst hp; exact h23)
+    (by intro p hp; simp only [List.mem_singleton] at hp; subst hp; exact h23)
   simp only [vec6, mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ] at hres; norm_num at hres;
     linarith
 

@@ -11,6 +11,8 @@ module
 public import LeanPool.Kepler.LP.StaticBridge.LpIneqProps
 public import LeanPool.Kepler.Nli.Certs.LpCompact.W2.HelpersW2
 
+/-! # Rational bounds for the W2 certificate replay -/
+
 @[expose] public section
 
 namespace Kepler.Nli.LpCompact.W2
@@ -51,7 +53,8 @@ def qrS8Hi : QR := ⟨2828427124747, 999999999999⟩
 
 theorem qr2_val : (qrToQ qr2 : ℝ) = 2 := by rw [qrToQ_eq_real]; norm_num [qr2]
 theorem qr252_val : (qrToQ qr252 : ℝ) = 63 / 25 := by rw [qrToQ_eq_real]; norm_num [qr252]
-theorem qrS8Hi_val : (qrToQ qrS8Hi : ℝ) = 2828427124747 / 1000000000000 := by rw [qrToQ_eq_real];
+theorem qrS8Hi_val : (qrToQ qrS8Hi : ℝ) = 2828427124747 / 1000000000000 := by
+  rw [qrToQ_eq_real]
   norm_num [qrS8Hi]
 
 -- =========================================================================

@@ -175,12 +175,12 @@ private theorem quad_diag_core {v0 v1 v2 v3 : V3}
       lagrangeF56_V3_eq hv2 hv3 hv1 h23 h31 h12, lagrangeF56_V3_eq hv0 hv1 hv3 h01 h13 h30]
   have hf1 := Kepler.Text.Local.PentHexDirect.ph_1BQStd_ge hn1 hn2 hn0 (by rw [dist_comm]; exact
     hd02) (by rw [dist_comm]; exact he01) he12 (deltaY_nonneg_of_V3 v1 v2 v0 hv1)
-  have hf2 := Kepler.Text.Local.PentHexDirect.ph_1BQStd_ge hn3 hn0 hn2 hd02 (by rw [dist_comm];
-    exact he23) he30 (deltaY_nonneg_of_V3 v3 v0 v2 hv3)
+  have hf2 := Kepler.Text.Local.PentHexDirect.ph_1BQStd_ge hn3 hn0 hn2 hd02
+    (by simpa only [dist_comm] using he23) he30 (deltaY_nonneg_of_V3 v3 v0 v2 hv3)
   have hf3 := Kepler.Text.Local.PentHexDirect.ph_1BQStd_ge hn2 hn3 hn1 (by rw [dist_comm]; exact
     hd13) (by rw [dist_comm]; exact he12) he23 (deltaY_nonneg_of_V3 v2 v3 v1 hv2)
-  have hf4 := Kepler.Text.Local.PentHexDirect.ph_1BQStd_ge hn0 hn1 hn3 hd13 (by rw [dist_comm];
-    exact he30) he01 (deltaY_nonneg_of_V3 v0 v1 v3 hv0)
+  have hf4 := Kepler.Text.Local.PentHexDirect.ph_1BQStd_ge hn0 hn1 hn3 hd13
+    (by simpa only [dist_comm] using he30) he01 (deltaY_nonneg_of_V3 v0 v1 v3 hv0)
   norm_num at *; linarith
 
 private theorem card4_setup {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)}
@@ -211,8 +211,9 @@ theorem JEJTVGB_quad_diag_concl_proved : JEJTVGB_quad_diag_concl := by
   obtain ⟨v0, v1, v2, v3, _, hne02, hne03, _, hne13, _, hVeq, ⟨he01, he12, he23, he30⟩,
     ⟨hne_e02, hne_e13⟩, ⟨h01, h12, h23, h30⟩, hn0, hn1, hn2, hn3, hc0, hc1, hc2, hc3, htau⟩ :=
       card4_setup hclf hV hcard
-  have he : ∀ u w, {u, w} ∈ E → 2 ≤ dist u w ∧ dist u w ≤ 63 / 25 := fun u w h => by have := hedge u
-    w h; rwa [two_mul_h0_eq] at this
+  have he (u w : V3) (h : {u, w} ∈ E) : 2 ≤ dist u w ∧ dist u w ≤ 63 / 25 := by
+    have hbound := hedge u w h
+    rwa [two_mul_h0_eq] at hbound
   rw [htau]
   exact quad_diag_core hn0 hn1 hn2 hn3 (he _ _ he01) (he _ _ he12) (he _ _ he23) (he _ _ he30)
     (hnonedge v0 v2 hne02 (hVeq ▸ by simp) (hVeq ▸ by simp) hne_e02)
@@ -230,14 +231,16 @@ theorem JEJTVGB_std4_concl_proved :
   obtain ⟨v0, v1, v2, v3, _, hne02, hne03, _, hne13, _, hVeq, ⟨he01, he12, he23, he30⟩,
     ⟨hne_e02, hne_e13⟩, ⟨h01, h12, h23, h30⟩, hn0, hn1, hn2, hn3, hc0, hc1, hc2, hc3, htau⟩ :=
       card4_setup hclf hV hcard
-  have he : ∀ u w, {u, w} ∈ E → 2 ≤ dist u w ∧ dist u w ≤ 63 / 25 := fun u w h => by have := hedge u
-    w h; rwa [two_mul_h0_eq] at this
+  have he (u w : V3) (h : {u, w} ∈ E) : 2 ≤ dist u w ∧ dist u w ≤ 63 / 25 := by
+    have hbound := hedge u w h
+    rwa [two_mul_h0_eq] at hbound
   have hd02 := hnonedge v0 v2 hne02 (hVeq ▸ by simp) (hVeq ▸ by simp) hne_e02
   have hd13 := hnonedge v1 v3 hne13 (hVeq ▸ by simp) (hVeq ▸ by simp) hne_e13
   rw [two_mul_h0_eq] at hd02 hd13; rw [htau]
   by_cases hboth : 3 ≤ dist v0 v2 ∧ 3 ≤ dist v1 v3
-  · linarith [quad_diag_core hn0 hn1 hn2 hn3 (he _ _ he01) (he _ _ he12) (he _ _ he23) (he _ _ he30)
-    hboth.1 hboth.2 h01 h12 h23 h30 hc0 hc1 hc2 hc3]
+  · have h := quad_diag_core hn0 hn1 hn2 hn3 (he _ _ he01) (he _ _ he12) (he _ _ he23)
+      (he _ _ he30) hboth.1 hboth.2 h01 h12 h23 h30 hc0 hc1 hc2 hc3
+    linarith
   · have hv0 := ne_zero_of_norm_ge_two hn0.1; have hv1 := ne_zero_of_norm_ge_two hn1.1
     have hv2 := ne_zero_of_norm_ge_two hn2.1; have hv3 := ne_zero_of_norm_ge_two hn3.1
     obtain ⟨h02, h13, h20, h31⟩ := not_collinear3_diags hn0 hn1 hn2 hn3
@@ -276,12 +279,12 @@ private theorem quad_pro_core {v0 v1 v2 v3 : V3}
   have hd02_lo : 7071 / 2500 ≤ dist v0 v2 := le_trans hsq8.1 hd02
   have hd13_lo : 7071 / 2500 ≤ dist v1 v3 := le_trans hsq8.1 hd13
   have h02 : ¬ Collinear3 0 v0 v2 := not_collinear3_of_quad_edges hn0.1 hn1.1 hn2.1
-    (by rw [two_mul_h0_eq]; exact hn0.2) (by rw [two_mul_h0_eq]; exact hn2.2) he01.2 (by rw
-      [two_mul_h0_eq]; exact he12.2) (by rw [two_mul_h0_eq]; linarith)
+    (by rw [two_mul_h0_eq]; exact hn0.2) (by rw [two_mul_h0_eq]; exact hn2.2) he01.2
+    (by rw [two_mul_h0_eq]; exact he12.2) (by rw [two_mul_h0_eq]; linarith)
   have h13 : ¬ Collinear3 0 v1 v3 := not_collinear3_of_quad_edges hn1.1 hn0.1 hn3.1
-    (by rw [two_mul_h0_eq]; exact hn1.2) (by rw [two_mul_h0_eq]; exact hn3.2) (by rw [dist_comm];
-      exact he01.2) (by rw [dist_comm, two_mul_h0_eq]; exact he30.2) (by rw [two_mul_h0_eq];
-      linarith)
+    (by rw [two_mul_h0_eq]; exact hn1.2) (by rw [two_mul_h0_eq]; exact hn3.2)
+    (by rw [dist_comm]; exact he01.2) (by rw [dist_comm, two_mul_h0_eq]; exact he30.2)
+    (by rw [two_mul_h0_eq]; linarith)
   have h20 : ¬ Collinear3 0 v2 v0 := fun h => h02 (by simpa [Collinear3, Set.pair_comm] using h)
   have h31 : ¬ Collinear3 0 v3 v1 := fun h => h13 (by simpa [Collinear3, Set.pair_comm] using h)
   have hsp := quad_splits_and_lagrange hv0 hv1 hv2 hv3 h01 h12 h23 h30 h02 h13 hc0 hc1 hc2 hc3
@@ -297,10 +300,12 @@ private theorem quad_pro_core {v0 v1 v2 v3 : V3}
         simpa [dist_comm] using deltaY_nonneg_of_V3 v1 v0 v2 hv1)
     have hf2 := Kepler.Text.Local.PentHexDirect.ph_1BQStd_ge hn3 hn0 hn2 (by linarith [hboth.1]) (by
       rw [dist_comm]; exact he23) he30 (deltaY_nonneg_of_V3 v3 v0 v2 hv3)
-    have hf3 := Kepler.Text.Local.PentHexDirect.ph_1BQStd_ge hn2 hn3 hn1 (by rw [dist_comm];
-      linarith [hboth.2]) (by rw [dist_comm]; exact he12) he23 (deltaY_nonneg_of_V3 v2 v3 v1 hv2)
-    have hf4 := Kepler.Text.Local.PentHexDirect.ph_1BQCut_ge hn0 hn1 hn3 hboth.2 (by rw [dist_comm];
-      exact ⟨he30.1, by linarith [he30.2]⟩) ⟨he01.1, by linarith⟩ (deltaY_nonneg_of_V3 v0 v1 v3 hv0)
+    have hf3 := Kepler.Text.Local.PentHexDirect.ph_1BQStd_ge hn2 hn3 hn1
+      (by rw [dist_comm]; linarith [hboth.2]) (by rw [dist_comm]; exact he12) he23
+      (deltaY_nonneg_of_V3 v2 v3 v1 hv2)
+    have hf4 := Kepler.Text.Local.PentHexDirect.ph_1BQCut_ge hn0 hn1 hn3 hboth.2
+      (by rw [dist_comm]; exact ⟨he30.1, by linarith [he30.2]⟩) ⟨he01.1, by linarith⟩
+      (deltaY_nonneg_of_V3 v0 v1 v3 hv0)
     norm_num at *; linarith
   · rcases le_or_gt (dist v0 v2) (301 / 100) with h02_le | h02_gt
     · rw [hsp.1, tau3_eq_taum hv1 hv2 hv0 h12 h20 h01, tau3_eq_taum hv3 hv0 hv2 h30 h02 h23]
@@ -350,9 +355,13 @@ private theorem quad_pro_rot_case {vp wp a b c d : V3} {E : Set (Set V3)}
     · exact dist_comm _ _
   have pne : ∀ {u w : V3}, (u ≠ a ∧ u ≠ b) ∨ (w ≠ a ∧ w ≠ b) → ({u, w} : Set V3) ≠ {vp, wp} := fun
     {u w} h heq => by
-    rw [hp_eq] at heq; rcases h with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;>
-      [(have : u ∈ ({a, b} : Set V3) := heq ▸ by simp); (have : w ∈ ({a, b} : Set V3) := heq ▸ by
-        simp)] <;> simp_all
+    rw [hp_eq] at heq
+    rcases h with ⟨h1, h2⟩ | ⟨h1, h2⟩
+    · have hm : u ∈ ({a, b} : Set V3) := heq ▸ Set.mem_insert u {w}
+      simp [h1, h2] at hm
+    · have hm : w ∈ ({a, b} : Set V3) :=
+        heq ▸ Set.mem_insert_of_mem u (Set.mem_singleton w)
+      simp [h1, h2] at hm
   have h12e := hother b c hbc_e (pne (Or.inr ⟨hac.symm, hbc_ne.symm⟩))
   have h23e := hother c d hcd_e (pne (Or.inl ⟨hac.symm, hbc_ne.symm⟩))
   have h30e := hother d a hda_e (pne (Or.inl ⟨had.symm, hbd.symm⟩))
@@ -378,24 +387,36 @@ theorem JEJTVGB_quad_pro_concl_proved : JEJTVGB_quad_pro_concl := by
   have hcases : ({vp, wp} : Set V3) = {v0, v1} ∨ ({vp, wp} : Set V3) = {v1, v2} ∨
       ({vp, wp} : Set V3) = {v2, v3} ∨ ({vp, wp} : Set V3) = {v3, v0} := by
     rw [hVeq] at hvpV hwpV; simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hvpV hwpV
-    rcases hvpV with rfl | rfl | rfl | rfl <;> rcases hwpV with rfl | rfl | rfl | rfl <;> first
-      | exact absurd rfl hne_pw | exact absurd hpe hne_e02 | exact absurd (by simpa [Set.pair_comm]
-        using hpe) hne_e02
-      | exact absurd hpe hne_e13 | exact absurd (by simpa [Set.pair_comm] using hpe) hne_e13
-      | exact Or.inl rfl | exact Or.inl (Set.pair_comm _ _) | exact Or.inr (Or.inl rfl) | exact
-        Or.inr (Or.inl (Set.pair_comm _ _))
-      | exact Or.inr (Or.inr (Or.inl rfl)) | exact Or.inr (Or.inr (Or.inl (Set.pair_comm _ _)))
-      | exact Or.inr (Or.inr (Or.inr rfl)) | exact Or.inr (Or.inr (Or.inr (Set.pair_comm _ _)))
+    rcases hvpV with rfl | rfl | rfl | rfl <;> rcases hwpV with rfl | rfl | rfl | rfl <;>
+      first
+      | exact absurd rfl hne_pw
+      | exact absurd hpe hne_e02
+      | exact absurd (by rw [Set.pair_comm]; exact hpe) hne_e02
+      | exact absurd hpe hne_e13
+      | exact absurd (by rw [Set.pair_comm]; exact hpe) hne_e13
+      | exact Or.inl rfl
+      | exact Or.inl (Set.pair_comm _ _)
+      | exact Or.inr (Or.inl rfl)
+      | exact Or.inr (Or.inl (Set.pair_comm _ _))
+      | exact Or.inr (Or.inr (Or.inl rfl))
+      | exact Or.inr (Or.inr (Or.inl (Set.pair_comm _ _)))
+      | exact Or.inr (Or.inr (Or.inr rfl))
+      | exact Or.inr (Or.inr (Or.inr (Set.pair_comm _ _)))
   rw [htau]
   rcases hcases with h01p | h12p | h23p | h30p
-  · exact quad_pro_rot_case hn0 hn1 hn2 hn3 he12 he23 he30 hd02 hd13 h01 h12 h23 h30 hc0 hc1 hc2 hc3
-    hne02 hne03 hne12 hne13 hne_pw h01p hplo hphi hother
-  · linarith [quad_pro_rot_case hn1 hn2 hn3 hn0 he23 he30 he01 hd13 (by rw [dist_comm]; exact hd02)
-    h12 h23 h30 h01 hc1 hc2 hc3 hc0 hne13 hne01.symm hne23 hne02.symm hne_pw h12p hplo hphi hother]
-  · linarith [quad_pro_rot_case hn2 hn3 hn0 hn1 he30 he01 he12 (by rw [dist_comm]; exact hd02) (by
-    rw [dist_comm]; exact hd13) h23 h30 h01 h12 hc2 hc3 hc0 hc1 hne02.symm hne12.symm hne03.symm
-    hne13.symm hne_pw h23p hplo hphi hother]
-  · linarith [quad_pro_rot_case hn3 hn0 hn1 hn2 he01 he12 he23 (by rw [dist_comm]; exact hd13) hd02
-    h30 h01 h12 h23 hc3 hc0 hc1 hc2 hne13.symm hne23.symm hne01 hne02 hne_pw h30p hplo hphi hother]
+  · exact
+      quad_pro_rot_case hn0 hn1 hn2 hn3 he12 he23 he30 hd02 hd13 h01 h12 h23 h30 hc0 hc1 hc2 hc3
+        hne02 hne03 hne12 hne13 hne_pw h01p hplo hphi hother
+  · have h := quad_pro_rot_case hn1 hn2 hn3 hn0 he23 he30 he01 hd13 (by rw [dist_comm]; exact hd02)
+      h12 h23 h30 h01 hc1 hc2 hc3 hc0 hne13 hne01.symm hne23 hne02.symm hne_pw h12p hplo hphi hother
+    linarith
+  · have h := quad_pro_rot_case hn2 hn3 hn0 hn1 he30 he01 he12
+      (by rw [dist_comm]; exact hd02) (by rw [dist_comm]; exact hd13)
+      h23 h30 h01 h12 hc2 hc3 hc0 hc1 hne02.symm hne12.symm hne03.symm hne13.symm hne_pw h23p hplo
+        hphi hother
+    linarith
+  · have h := quad_pro_rot_case hn3 hn0 hn1 hn2 he01 he12 he23 (by rw [dist_comm]; exact hd13) hd02
+      h30 h01 h12 h23 hc3 hc0 hc1 hc2 hne13.symm hne23.symm hne01 hne02 hne_pw h30p hplo hphi hother
+    linarith
 
 end Kepler.Text.Local.QuadDirect

@@ -240,8 +240,9 @@ theorem abs_t_lt_one_252 {y1 y2 y3 y4 y5 y6 : ℝ}
     have hxs : 4 * (s26 + s35) ≤ x1 * (s26 + s35) := by nlinarith only [hx1.1, ha_nn, hb_nn, ha_s,
       hb_s]
     linarith
-  have hd4_eq : d4 = (x5 - x3) * (x2 - x6) + x1 * (x2 + x3 + x5 + x6 - x1 - 2 * x4) := by unfold d4
-    deltaX4; ring
+  have hd4_eq : d4 = (x5 - x3) * (x2 - x6) + x1 * (x2 + x3 + x5 + x6 - x1 - 2 * x4) := by
+    unfold d4 deltaX4
+    ring
   have hd4_lb : -25 < d4 := by
     have hcr : -(23504 / 10000 : ℝ) * (23504 / 10000) ≤ (x5 - x3) * (x2 - x6) := by
       by_cases h : 0 ≤ x5 - x3 <;> nlinarith only [h, hx5.1, hx5.2, hx3.1, hx3.2, hx2.1, hx2.2,
@@ -251,8 +252,9 @@ theorem abs_t_lt_one_252 {y1 y2 y3 y4 y5 y6 : ℝ}
     have hd4_lb2 : -(u1 + u2) < 3 * d4 := by nlinarith only [hu1_lo, hu2_lo, hx1.1, hx1.2, hd4_lb]
     nlinarith only [hd4_ub, hd4_lb2]
   have hu12_gt : 2 * d4 ^ 2 < u1 * u2 := by nlinarith only [hdiff_sq, hd4_sq]
-  have hid : 4 * x1 * deltaX x1 x2 x3 x4 x5 x6 + d4 ^ 2 = u1 * u2 := by unfold u1 u2 d4 upsX deltaX
-    deltaX4; ring
+  have hid : 4 * x1 * deltaX x1 x2 x3 x4 x5 x6 + d4 ^ 2 = u1 * u2 := by
+    unfold u1 u2 d4 upsX deltaX deltaX4
+    ring
   have hsq_lt : d4 ^ 2 < (y1 * (Real.sqrt (deltaX x1 x2 x3 x4 x5 x6) * 2)) ^ 2 := by
     have hsqrt_sq : Real.sqrt (deltaX x1 x2 x3 x4 x5 x6) ^ 2 = deltaX x1 x2 x3 x4 x5 x6 :=
       Real.sq_sqrt (le_of_lt hd)
@@ -292,16 +294,16 @@ private theorem abs_t_lt_one_252_cyc {x : Fin 6 → ℝ}
     intro a b c d e f h
     rcases h with h | h | h <;> cases h <;> unfold deltaXY deltaX <;> ring
   match k with
-  | 0 => simpa [cycPerm, deltaXY] using abs_t_lt_one_252 (hb 0) (hb 1) (hb 2) (hb 3) (hb 4) (hb 5)
-    hd
+  | 0 =>
+    simpa [cycPerm, deltaXY] using abs_t_lt_one_252 (hb 0) (hb 1) (hb 2) (hb 3) (hb 4) (hb 5) hd
   | 1 =>
     have h1 := hd_eq _ _ _ _ _ _ (Or.inr (Or.inl rfl))
-    simpa [cycPerm, h1] using abs_t_lt_one_252 (hb 1) (hb 2) (hb 0) (hb 4) (hb 5) (hb 3) (by rw
-      [h1]; exact hd)
+    simpa [cycPerm, h1] using abs_t_lt_one_252 (hb 1) (hb 2) (hb 0) (hb 4) (hb 5) (hb 3)
+      (by rw [h1]; exact hd)
   | 2 =>
     have h2 := hd_eq _ _ _ _ _ _ (Or.inr (Or.inr rfl))
-    simpa [cycPerm, h2] using abs_t_lt_one_252 (hb 2) (hb 0) (hb 1) (hb 5) (hb 3) (hb 4) (by rw
-      [h2]; exact hd)
+    simpa [cycPerm, h2] using abs_t_lt_one_252 (hb 2) (hb 0) (hb 1) (hb 5) (hb 3) (hb 4)
+      (by rw [h2]; exact hd)
   | _ + 3 => omega
 
 theorem lpDeltaCond_of_sub252 {root : CBox6}
@@ -457,7 +459,8 @@ theorem taumLin_monoOn_y5 (cLin y1 y2 y3 y4 p q y6 : ℝ)
             c := by
     intro c hc
     have hD : deltaY y2 y3 y1 c y6 y4 = deltaY y1 y2 y3 y4 c y6 := by unfold deltaY deltaX; ring
-    have hU : upsX (y3 * y3) (y1 * y1) (c * c) = upsX (y1 * y1) (y3 * y3) (c * c) := by unfold upsX;
+    have hU : upsX (y3 * y3) (y1 * y1) (c * c) = upsX (y1 * y1) (y3 * y3) (c * c) := by
+      unfold upsX
       ring
     have h1 := taumCombo_hasDerivAt_y4_M 0 y2 y3 y1 c y6 y4 hy2 hy3 hy1 (lt_of_lt_of_le hp hc.1)
       (by rw [hD]; exact (hgeom c hc).1) (by rw [hU]; exact (hgeom c hc).2)
@@ -469,8 +472,8 @@ theorem taumLin_monoOn_y5 (cLin y1 y2 y3 y4 p q y6 : ℝ)
         y1 t y6 y4) := by
         funext t; rw [zero_mul, add_zero, taum_cyc]
       rw [heq]; simpa using h1
-    have h2 : HasDerivAt (fun t => cLin * t) cLin c := by simpa using (hasDerivAt_id c).const_mul
-      cLin
+    have h2 : HasDerivAt (fun t => cLin * t) cLin c := by
+      simpa using (hasDerivAt_id c).const_mul cLin
     exact h1'.add h2
   refine monotoneOn_of_deriv_nonneg (convex_Icc p q)
     (fun c hc => (hd c hc).continuousAt.continuousWithinAt)
@@ -484,7 +487,8 @@ theorem taumLin_monoOn_y5 (cLin y1 y2 y3 y4 p q y6 : ℝ)
   dsimp only [Fin.val_one] at hp_c
   have hc_pos : 0 < c := lt_of_lt_of_le hp hcI.1
   have hD : deltaY y2 y3 y1 c y6 y4 = deltaY y1 y2 y3 y4 c y6 := by unfold deltaY deltaX; ring
-  have hU : upsX (y3 * y3) (y1 * y1) (c * c) = upsX (y1 * y1) (y3 * y3) (c * c) := by unfold upsX;
+  have hU : upsX (y3 * y3) (y1 * y1) (c * c) = upsX (y1 * y1) (y3 * y3) (c * c) := by
+    unfold upsX
     ring
   have hD_pos : 0 < deltaY y2 y3 y1 c y6 y4 := by rw [hD]; exact (hgeom c hcI).1
   have hU_pos : 0 < upsX (y3 * y3) (y1 * y1) (c * c) := by rw [hU]; exact (hgeom c hcI).2
@@ -557,8 +561,9 @@ theorem dmPoly_pos_of_corners {x1 x2 x3 x4 x5 x6 l1 u1 l2 u2 l3 u3 l4 l5 u5 l6 u
     have heq : ∀ t, dmPoly a1 a2 a3 l4 a5 t = (-a3) * t * t +
         (2 * a3 * (a1 + a2) - (a2 + a3) * (a1 + a3 - a5)) * t +
         (a1 * (l4 * l4 - (a2 - a3) * (a2 - a3)) - a2 * (a1 + a3 - a5) ^ 2 -
-          a3 * (a1 + a2) ^ 2 + (a2 + a3) * (a1 + a3 - a5) * (a1 + a2)) := fun t => by unfold dmPoly;
-            ring
+          a3 * (a1 + a2) ^ 2 + (a2 + a3) * (a1 + a3 - a5) * (a1 + a2)) := fun t => by
+      unfold dmPoly
+      ring
     rw [heq]; exact quad_concave_min (by linarith) h6.1 h6.2
       (by rw [← heq]; exact hcor a1 ha1 a2 ha2 a3 ha3 a5 ha5 l6 (Or.inl rfl))
       (by rw [← heq]; exact hcor a1 ha1 a2 ha2 a3 ha3 a5 ha5 u6 (Or.inr rfl))
@@ -570,8 +575,9 @@ theorem dmPoly_pos_of_corners {x1 x2 x3 x4 x5 x6 l1 u1 l2 u2 l3 u3 l4 l5 u5 l6 u
     have heq : ∀ t, dmPoly a1 a2 a3 l4 t x6 = (-a2) * t * t +
         (2 * a2 * (a1 + a3) - (a2 + a3) * (a1 + a2 - x6)) * t +
         (a1 * (l4 * l4 - (a2 - a3) * (a2 - a3)) - a2 * (a1 + a3) ^ 2 -
-          a3 * (a1 + a2 - x6) ^ 2 + (a2 + a3) * (a1 + a3) * (a1 + a2 - x6)) := fun t => by unfold
-            dmPoly; ring
+          a3 * (a1 + a2 - x6) ^ 2 + (a2 + a3) * (a1 + a3) * (a1 + a2 - x6)) := fun t => by
+      unfold dmPoly
+      ring
     rw [heq]; exact quad_concave_min (by linarith) h5.1 h5.2
       (by rw [← heq]; exact step6 a1 ha1 a2 ha2 a3 ha3 l5 (Or.inl rfl))
       (by rw [← heq]; exact step6 a1 ha1 a2 ha2 a3 ha3 u5 (Or.inr rfl))
@@ -755,10 +761,17 @@ theorem checkLpTreeFlat56_sound_muDm
         have h1 := checkLpTreeFlat56_sound [mk] [Fs[d]] none root rfl
           (fun i m G hm hG => by
             cases i with
-            | zero => simp at hm hG; subst hm; subst hG; exact ⟨hvoc, hev⟩
+            | zero =>
+              simp only [List.getElem?_cons_zero, Option.some.injEq] at hm hG
+              subst hm
+              subst hG
+              exact ⟨hvoc, hev⟩
             | succ _ => simp at hm)
           leaf sp cur hsub hchk1 x hx hsp trivial
-        rcases h1 with ⟨G, hGmem, hGpos⟩; simp at hGmem; subst hGmem; exact hGpos
+        rcases h1 with ⟨G, hGmem, hGpos⟩
+        simp only [List.mem_singleton] at hGmem
+        subst hGmem
+        exact hGpos
       refine ⟨d, Fs[d], hF, hpos, fun s hs => ?_⟩
       simp only [checkTreeMuDmPos, hs] at hdm
       exact dmSlotCornersOkB_sound s cur hdm x hx
@@ -913,7 +926,8 @@ theorem spec_mu (slot : Fin 3) (cLin : QR) (hcne : cLin.n ≠ 0) (root : CBox6) 
       · exact vocab_deltaFromABlock _ _ _ _ _ _ _ nd h
       · simp only [mk2, mks, List.mem_cons, List.not_mem_nil, or_false] at h
         rcases h with
-          rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
+          rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+          rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
           <;> simp
       · exact vocab_scaleBlock _ _ _ nd h
       · simp only [mk2, List.mem_cons, List.not_mem_nil, or_false] at h; subst h; simp
@@ -1018,16 +1032,19 @@ theorem dihSlot_of_cosElim {y1 y2 y3 y4 y5 y6 Lc0 rem : ℝ} {Ly : Fin 6 → ℝ
     have : deltaY y3 y1 y2 y6 y4 y5 = deltaY y1 y2 y3 y4 y5 y6 := by unfold deltaY deltaX; ring
     rwa [this]
   have hu216 : 0 < upsX (y2 * y2) (y1 * y1) (y6 * y6) := by
-    have : upsX (y2 * y2) (y1 * y1) (y6 * y6) = upsX (y1 * y1) (y2 * y2) (y6 * y6) := by unfold
-      upsX; ring
+    have : upsX (y2 * y2) (y1 * y1) (y6 * y6) = upsX (y1 * y1) (y2 * y2) (y6 * y6) := by
+      unfold upsX
+      ring
     rwa [this]
   have hu315 : 0 < upsX (y3 * y3) (y1 * y1) (y5 * y5) := by
-    have : upsX (y3 * y3) (y1 * y1) (y5 * y5) = upsX (y1 * y1) (y3 * y3) (y5 * y5) := by unfold
-      upsX; ring
+    have : upsX (y3 * y3) (y1 * y1) (y5 * y5) = upsX (y1 * y1) (y3 * y3) (y5 * y5) := by
+      unfold upsX
+      ring
     rwa [this]
   have hu324 : 0 < upsX (y3 * y3) (y2 * y2) (y4 * y4) := by
-    have : upsX (y3 * y3) (y2 * y2) (y4 * y4) = upsX (y2 * y2) (y3 * y3) (y4 * y4) := by unfold
-      upsX; ring
+    have : upsX (y3 * y3) (y2 * y2) (y4 * y4) = upsX (y2 * y2) (y3 * y3) (y4 * y4) := by
+      unfold upsX
+      ring
     rwa [this]
   fin_cases slot <;> cases negSign
   · simp only [Bool.false_eq_true, ↓reduceIte]
@@ -1064,16 +1081,24 @@ theorem dihSlot_of_cosElim_box {y1 y2 y3 y4 y5 y6 Lc0 rem M_up : ℝ} {Ly : Fin 
     (hrem : M_up ^ 13 / 6227020800 ≤ rem)
     (hpos : 0 < cosElimTarget slot neg Lc0 Ly rem (vec6 y1 y2 y3 y4 y5 y6)) :
     if neg then
-      (match slot.val with | 0 => dihY y1 y2 y3 y4 y5 y6 | 1 => dih2Y y1 y2 y3 y4 y5 y6 | _ => dih3Y
-        y1 y2 y3 y4 y5 y6) <
+      (match slot.val with
+      | 0 => dihY y1 y2 y3 y4 y5 y6
+      | 1 => dih2Y y1 y2 y3 y4 y5 y6
+      | _ => dih3Y y1 y2 y3 y4 y5 y6) <
         Lc0 + (y1 * Ly 0 + y2 * Ly 1 + y3 * Ly 2 + y4 * Ly 3 + y5 * Ly 4 + y6 * Ly 5)
     else
       Lc0 + (y1 * Ly 0 + y2 * Ly 1 + y3 * Ly 2 + y4 * Ly 3 + y5 * Ly 4 + y6 * Ly 5) <
-        (match slot.val with | 0 => dihY y1 y2 y3 y4 y5 y6 | 1 => dih2Y y1 y2 y3 y4 y5 y6 | _ =>
-          dih3Y y1 y2 y3 y4 y5 y6) := by
-  have hpi_lo : (3141592 / 1000000 : ℝ) < Real.pi := by have := Real.pi_gt_d6; norm_num at this ⊢;
+        (match slot.val with
+        | 0 => dihY y1 y2 y3 y4 y5 y6
+        | 1 => dih2Y y1 y2 y3 y4 y5 y6
+        | _ => dih3Y y1 y2 y3 y4 y5 y6) := by
+  have hpi_lo : (3141592 / 1000000 : ℝ) < Real.pi := by
+    have hpi := Real.pi_gt_d6
+    norm_num at hpi ⊢
     linarith
-  have hpi_hi : Real.pi < (3141593 / 1000000 : ℝ) := by have := Real.pi_lt_d6; norm_num at this ⊢;
+  have hpi_hi : Real.pi < (3141593 / 1000000 : ℝ) := by
+    have hpi := Real.pi_lt_d6
+    norm_num at hpi ⊢
     linarith
   have hsum : ∑ i : Fin 6, vec6 y1 y2 y3 y4 y5 y6 i * Ly i =
       y1 * Ly 0 + y2 * Ly 1 + y3 * Ly 2 + y4 * Ly 3 + y5 * Ly 4 + y6 * Ly 5 := by simp only
@@ -1129,8 +1154,10 @@ private theorem hasDerivAt_deltaX_456 {x1 x2 x3 t f4' f5' f6' : ℝ} {f4 f5 f6 :
   have h3 := (hf6.const_mul x3).mul (((((hc (x1 + x2 - x3)).add hf4).add hf5).sub hf6))
   have h4 := (hf4.const_mul (x2 * x3)).add ((hf5.const_mul (x1 * x3)).add ((hf6.const_mul (x1 *
     x2)).add ((hf4.mul hf5).mul hf6)))
-  exact (h1.add (h2.add (h3.sub h4))).congr_deriv (by simp only [Pi.add_apply, Pi.sub_apply,
-    Pi.mul_apply]; unfold deltaX4; ring)
+  exact (h1.add (h2.add (h3.sub h4))).congr_deriv (by
+    simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply]
+    unfold deltaX4
+    ring)
 
 private theorem hasDerivAt_dihY_chain {a b c t f4' f5' f6' : ℝ} {f4 f5 f6 : ℝ → ℝ}
     (ha : 0 < a) (hDa : 0 < deltaY a b c (f4 t) (f5 t) (f6 t))
@@ -1246,7 +1273,8 @@ private theorem partial_x4_taum_eq_mPolyCore {r1 r2 r3 y1 y2 y3 y4 y5 y6 : ℝ}
     field_simp [ne_of_gt hy2, ne_of_gt hy3, hu4_ne, hu5_ne, hsd_ne]
     linear_combination hid3
   rw [ht1, ht2, ht3]
-  have hu4_alt : 4 * (x2 * x3) - (x2 + x3 - x4) * (x2 + x3 - x4) = upsX x2 x3 x4 := by unfold upsX;
+  have hu4_alt : 4 * (x2 * x3) - (x2 + x3 - x4) * (x2 + x3 - x4) = upsX x2 x3 x4 := by
+    unfold upsX
     ring
   unfold mPolyCore
   dsimp only [x1, x2, x3, x4, x5, x6, d42, d43] at *
@@ -1302,12 +1330,15 @@ private theorem hasDerivAt_taum_simplex_seg {y1 y2 y3 y6 t : ℝ}
   have hx6_d : HasDerivAt (fun _ : ℝ => y6 * y6) 0 t := hasDerivAt_const t _
   have hd2 : deltaY y2 y3 y1 t y6 y4 = deltaY y1 y2 y3 y4 t y6 := by unfold deltaY deltaX; ring
   have hd3 : deltaY y3 y1 y2 y6 y4 t = deltaY y1 y2 y3 y4 t y6 := by unfold deltaY deltaX; ring
-  have hu216 : upsX (y2 * y2) (y1 * y1) (y6 * y6) = upsX (y1 * y1) (y2 * y2) (y6 * y6) := by unfold
-    upsX; ring
-  have hu315 : upsX (y3 * y3) (y1 * y1) (t * t) = upsX (y1 * y1) (y3 * y3) (t * t) := by unfold
-    upsX; ring
-  have hu324 : upsX (y3 * y3) (y2 * y2) (y4 * y4) = upsX (y2 * y2) (y3 * y3) (y4 * y4) := by unfold
-    upsX; ring
+  have hu216 : upsX (y2 * y2) (y1 * y1) (y6 * y6) = upsX (y1 * y1) (y2 * y2) (y6 * y6) := by
+    unfold upsX
+    ring
+  have hu315 : upsX (y3 * y3) (y1 * y1) (t * t) = upsX (y1 * y1) (y3 * y3) (t * t) := by
+    unfold upsX
+    ring
+  have hu324 : upsX (y3 * y3) (y2 * y2) (y4 * y4) = upsX (y2 * y2) (y3 * y3) (y4 * y4) := by
+    unfold upsX
+    ring
   have h1 := (hasDerivAt_dihY_chain (f4 := fun s => 25 / 4 - y6 - s) (f5 := fun s => s) (f6 := fun _
     => y6)
     hy1 hd hu6 hu5 hx4_d hx5_d hx6_d).const_mul (rho y1)
@@ -1346,6 +1377,36 @@ private theorem hasDerivAt_taum_simplex_seg {y1 y2 y3 y6 t : ℝ}
     (mPolyCore (rho y1) (rho y2) (rho y3) y1 y2 y3 (25 / 4 - y6 - t) t y6)
     (mPolyCore (rho y2) (rho y3) (rho y1) y2 y3 y1 t y6 (25 / 4 - y6 - t))
     hp4 hp5
+
+private theorem hasDerivAt_mPolyCore_simplex_four {y1 y2 y3 y6 t : ℝ}
+    (hx4_d : HasDerivAt (fun s => (25 / 4 - y6 - s) * (25 / 4 - y6 - s))
+      (-2 * (25 / 4 - y6 - t)) t)
+    (hx5_d : HasDerivAt (fun s => s * s) (2 * t) t)
+    (hx6_d : HasDerivAt (fun _ : ℝ => y6 * y6) 0 t) :
+    let y4 := 25 / 4 - y6 - t
+    let dM4_dx5 := 2 * (y2 * y2 * y3) *
+      (2 * (rho y3 * (y2 * y3)) - rho y2 * (y2 * y2 + y3 * y3 - y4 * y4))
+    HasDerivAt (fun s => mPolyCore (rho y1) (rho y2) (rho y3) y1 y2 y3 (25 / 4 - y6 - s)
+    s y6)
+      ((-2 * y4) * mpPolyCore (rho y1) (rho y2) (rho y3) y1 y2 y3 y4 t y6 +
+        (2 * t) * dM4_dx5) t := by
+  intro y4 dM4_dx5
+  have hc := fun v : ℝ => hasDerivAt_const t v
+  have ha1 := (hc (y2 * y2 + y3 * y3)).sub hx4_d
+  have ha2 := (hc (y1 * y1 + y3 * y3)).sub hx5_d
+  have ha3 := hc (y1 * y1 + y2 * y2 - y6 * y6)
+  have hu := (hc (4 * (y2 * y2 * (y3 * y3)))).sub (ha1.mul ha1)
+  have hd42s := hasDerivAt_deltaX4_456 (x1 := y2 * y2) (x2 := y3 * y3) (x3 := y1 * y1) hx5_d hx6_d
+    hx4_d
+  have hd43s := hasDerivAt_deltaX4_456 (x1 := y3 * y3) (x2 := y1 * y1) (x3 := y2 * y2) hx6_d hx4_d
+    hx5_d
+  have hraw := ((hc (2 * (rho y1 * (y1 * (y2 * y3))))).mul hu).add
+    (((hc (rho y2 * y3)).mul ((hd42s.mul ha1).sub (ha3.mul hu))).add
+     ((hc (rho y3 * y2)).mul ((hd43s.mul ha1).sub (ha2.mul hu))))
+  refine (hraw.congr_of_eventuallyEq (Filter.Eventually.of_forall fun s => ?_)).congr_deriv ?_
+  · dsimp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply]; unfold mPolyCore; ring
+  · simp only [Pi.sub_apply, Pi.mul_apply]
+    unfold mpPolyCore dM4_dx5 deltaX4; dsimp only [y4]; ring
 
 private theorem hasDerivAt_taum_simplex_second_deriv {y1 y2 y3 y6 t : ℝ}
     (hy1 : 0 < y1) (hy2 : 0 < y2) (hy3 : 0 < y3)
@@ -1403,29 +1464,13 @@ private theorem hasDerivAt_taum_simplex_second_deriv {y1 y2 y3 y6 t : ℝ}
       funext s; unfold upsX; ring
     rw [h]
     have ha := (hc (y3 * y3 + y1 * y1)).sub hx5_d
-    exact ((hc (4 * (y3 * y3 * (y1 * y1)))).sub (ha.mul ha)).congr_deriv (by simp only
-      [Pi.sub_apply]; ring)
+    exact ((hc (4 * (y3 * y3 * (y1 * y1)))).sub (ha.mul ha)).congr_deriv (by
+      simp only [Pi.sub_apply]
+      ring)
   set dM4_dx5 := 2 * (y2 * y2 * y3) * (2 * (rho y3 * (y2 * y3)) - rho y2 * (y2 * y2 + y3 * y3 - y4 *
     y4))
-  have hM4_d : HasDerivAt (fun s => mPolyCore (rho y1) (rho y2) (rho y3) y1 y2 y3 (25 / 4 - y6 - s)
-    s y6)
-      ((-2 * y4) * mpPolyCore (rho y1) (rho y2) (rho y3) y1 y2 y3 y4 t y6 + (2 * t) * dM4_dx5) t :=
-        by
-    have ha1 := (hc (y2 * y2 + y3 * y3)).sub hx4_d
-    have ha2 := (hc (y1 * y1 + y3 * y3)).sub hx5_d
-    have ha3 := hc (y1 * y1 + y2 * y2 - y6 * y6)
-    have hu := (hc (4 * (y2 * y2 * (y3 * y3)))).sub (ha1.mul ha1)
-    have hd42s := hasDerivAt_deltaX4_456 (x1 := y2 * y2) (x2 := y3 * y3) (x3 := y1 * y1) hx5_d hx6_d
-      hx4_d
-    have hd43s := hasDerivAt_deltaX4_456 (x1 := y3 * y3) (x2 := y1 * y1) (x3 := y2 * y2) hx6_d hx4_d
-      hx5_d
-    have hraw := ((hc (2 * (rho y1 * (y1 * (y2 * y3))))).mul hu).add
-      (((hc (rho y2 * y3)).mul ((hd42s.mul ha1).sub (ha3.mul hu))).add
-       ((hc (rho y3 * y2)).mul ((hd43s.mul ha1).sub (ha2.mul hu))))
-    refine (hraw.congr_of_eventuallyEq (Filter.Eventually.of_forall fun s => ?_)).congr_deriv ?_
-    · dsimp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply]; unfold mPolyCore; ring
-    · simp only [Pi.sub_apply, Pi.mul_apply]
-      unfold mpPolyCore dM4_dx5 deltaX4; dsimp only [y4]; ring
+  have hM4_d := hasDerivAt_mPolyCore_simplex_four (y1 := y1) (y2 := y2) (y3 := y3)
+    hx4_d hx5_d hx6_d
   set dM5_dx4 := 2 * (y1 * y1 * y3) * (2 * (rho y3 * (y1 * y3)) - rho y1 * (y3 * y3 + y1 * y1 - t *
     t))
   have hM5_d : HasDerivAt (fun s => mPolyCore (rho y2) (rho y3) (rho y1) y2 y3 y1 s y6 (25 / 4 - y6
@@ -1600,8 +1645,9 @@ theorem taum_simplex_min_at_endpoints {y1 y2 y3 y6 a b t : ℝ}
       (y3 * Real.sqrt (deltaY y1 y2 y3 (25 / 4 - y6 - s) s y6))) ?_ ?_ ?_ ?_ ht
   · intro s hs; exact hasDerivAt_taum_simplex_seg hy1 hy2 hy3 (hd s hs) (hu4 s hs) (hu5 s hs) hu6
   · intro _ _; norm_num
-  · intro s hs; simpa [one_mul] using hasDerivAt_taum_simplex_second_deriv hy1 hy2 hy3 (hd s hs)
-    (hu4 s hs) (hu5 s hs)
+  · intro s hs
+    simpa [one_mul] using
+      hasDerivAt_taum_simplex_second_deriv hy1 hy2 hy3 (hd s hs) (hu4 s hs) (hu5 s hs)
   · intro s hs
     have hpos_sc := hsc s hs
     have hden : 0 < y3 * Real.sqrt (deltaY y1 y2 y3 (25 / 4 - y6 - s) s y6) := by

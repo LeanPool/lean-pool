@@ -215,8 +215,8 @@ theorem oxGenFCfg_corner_pos_of_bern
       + (qrToQ cC : ℝ) := by
     have hqr : ∀ q : QR, (qrToQ q : ℝ) = (qrVal q : ℝ) := fun _ => rfl
     unfold oxGenFCfg cornerOxCfg oxGenF cornerVec6
-    simp only [vec6, w, hqr, qrVal, dZero, Int.cast_zero, Nat.cast_zero, zero_add, zero_div] at
-      hB_eq ⊢
+    simp only [vec6, w, hqr, qrVal, dZero, Int.cast_zero, Nat.cast_zero, zero_add, zero_div]
+      at hB_eq ⊢
     rw [hB_eq]
     cases gHalf <;> cases hasBump <;> simp only [Bool.false_eq_true, ↓reduceIte] <;> ring
   rw [hlin]

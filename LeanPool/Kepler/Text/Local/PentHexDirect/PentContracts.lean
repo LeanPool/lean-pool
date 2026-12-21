@@ -48,10 +48,12 @@ lemma lagrangeQ_eq_lagrangeF56 (a b c : V3) :
   rw [dist_comm c a, dist_comm c b, dist_comm b a]
   ring
 
-private lemma tauTri_cyc (a b c : V3) : tauTri a b c = tauTri b c a := by rw [tauTri_eq_rho_sum,
-  tauTri_eq_rho_sum]; ring
-private lemma tauTri_swap23 (a b c : V3) : tauTri a b c = tauTri a c b := by rw [tauTri_eq_rho_sum,
-  tauTri_eq_rho_sum, dihTri_sym a b c, dihTri_sym b c a, dihTri_sym c a b]; ring
+private lemma tauTri_cyc (a b c : V3) : tauTri a b c = tauTri b c a := by
+  rw [tauTri_eq_rho_sum, tauTri_eq_rho_sum]
+  ring
+private lemma tauTri_swap23 (a b c : V3) : tauTri a b c = tauTri a c b := by
+  rw [tauTri_eq_rho_sum, tauTri_eq_rho_sum, dihTri_sym a b c, dihTri_sym b c a, dihTri_sym c a b]
+  ring
 private lemma f5_add_eq (i a b c : Fin 5) (h : a + b = c := by decide) : i + a + b = i + c := by rw
   [add_assoc, h]
 private lemma f5_add_zero_eq (i a b : Fin 5) (h : a + b = 0 := by decide) : i + a + b = i := by rw
@@ -67,8 +69,11 @@ private lemma poly5Pro_edges {v : Fin 5 → V3} (hv : v ∈ Poly5Pro) (he0_lo : 
     (63 / 25 ≤ dist (v 0) (v 1) ∧ dist (v 0) (v 1) ≤ 301 / 100) ∧
     ∀ k : Fin 5, k ≠ 0 → 2 ≤ dist (v k) (v (k + 1)) ∧ dist (v k) (v (k + 1)) ≤ 63 / 25 := by
   have h0 := hv.2.1 0; simp only [zero_add, edgeHi5, ↓reduceIte] at h0
-  exact ⟨⟨by linarith, by linarith [h0.2]⟩, fun k hne => by have h := hv.2.1 k; simp only [edgeHi5,
-    hne, ↓reduceIte] at h; exact ⟨h.1, by linarith [h.2]⟩⟩
+  refine ⟨⟨by linarith, by linarith [h0.2]⟩, ?_⟩
+  intro k hne
+  have h := hv.2.1 k
+  simp only [edgeHi5, hne, ↓reduceIte] at h
+  exact ⟨h.1, by linarith [h.2]⟩
 private lemma revPoly5_e0_ge {v : Fin 5 → V3} (he0_lo : 2.52 ≤ dist (v 0) (v 1)) : 2.52 ≤ dist
   (revPoly5 v 0) (revPoly5 v 1) := by
   unfold revPoly5; simp only [sub_zero, sub_self, dist_reflectZ, dist_comm]; exact he0_lo
@@ -103,14 +108,18 @@ private lemma poly5_of_diag_le_301 {d_min ear_lb mid_lb qcut_lb total_lb : ℝ}
   have hd_i : d_min ≤ dist (v i) (v (i + 2)) ∧ dist (v i) (v (i + 2)) ≤ 301 / 100 := ⟨hd_lo i, by
     linarith⟩
   have he01 := he i
-  have he12 : 2 ≤ dist (v (i + 1)) (v (i + 2)) ∧ dist (v (i + 1)) (v (i + 2)) ≤ 63 / 25 := by have
-    := he (i + 1); rwa [f5_add_eq i 1 1 2] at this
-  have he23 : 2 ≤ dist (v (i + 2)) (v (i + 3)) ∧ dist (v (i + 2)) (v (i + 3)) ≤ 63 / 25 := by have
-    := he (i + 2); rwa [f5_add_eq i 2 1 3] at this
-  have he34 : 2 ≤ dist (v (i + 3)) (v (i + 4)) ∧ dist (v (i + 3)) (v (i + 4)) ≤ 63 / 25 := by have
-    := he (i + 3); rwa [f5_add_eq i 3 1 4] at this
-  have he40 : 2 ≤ dist (v (i + 4)) (v i) ∧ dist (v (i + 4)) (v i) ≤ 63 / 25 := by have := he (i +
-    4); rwa [f5_add_zero_eq i 4 1] at this
+  have he12 : 2 ≤ dist (v (i + 1)) (v (i + 2)) ∧ dist (v (i + 1)) (v (i + 2)) ≤ 63 / 25 := by
+    have h := he (i + 1)
+    rwa [f5_add_eq i 1 1 2] at h
+  have he23 : 2 ≤ dist (v (i + 2)) (v (i + 3)) ∧ dist (v (i + 2)) (v (i + 3)) ≤ 63 / 25 := by
+    have h := he (i + 2)
+    rwa [f5_add_eq i 2 1 3] at h
+  have he34 : 2 ≤ dist (v (i + 3)) (v (i + 4)) ∧ dist (v (i + 3)) (v (i + 4)) ≤ 63 / 25 := by
+    have h := he (i + 3)
+    rwa [f5_add_eq i 3 1 4] at h
+  have he40 : 2 ≤ dist (v (i + 4)) (v i) ∧ dist (v (i + 4)) (v i) ≤ 63 / 25 := by
+    have h := he (i + 4)
+    rwa [f5_add_zero_eq i 4 1] at h
   have hEar1 := hEar (v (i + 1)) (v i) (v (i + 2)) (hn (i + 1)) (hn i) (hn (i + 2)) hd_i he12
     (dist_comm (v i) (v (i + 1)) ▸ he01)
   by_cases hd03 : dist (v i) (v (i + 3)) ≤ 3.01
@@ -133,16 +142,17 @@ private lemma poly5_of_diag_le_301 {d_min ear_lb mid_lb qcut_lb total_lb : ℝ}
         (dist_comm (v i) (v (i + 2)) ▸ hd_i) hd24'
       have hE1' := tauTri_swap23 (v (i + 1)) (v (i + 2)) (v i); linarith
     · push Not at hd24
-      have hlag := poly5_ear_quad_lagrange hd2 hv i (33 / 200) (-(11 / 100)); dsimp only at hlag;
-        simp only [lagrangeQ_eq_lagrangeF56] at hlag
+      have hlag := poly5_ear_quad_lagrange hd2 hv i (33 / 200) (-(11 / 100))
+      dsimp only at hlag
+      simp only [lagrangeQ_eq_lagrangeF56] at hlag
       linarith [ph_1BQStd_ge (hn (i + 3)) (hn (i + 4)) (hn (i + 2)) (by rw [dist_comm]; linarith)
         (dist_comm (v (i + 2)) (v (i + 3)) ▸ he23) he34 (deltaY_nonneg_of_v3 _ _ _),
         hQCut (v i) (v (i + 2)) (v (i + 4)) (hn i) (hn (i + 2)) (hn (i + 4)) (by linarith)
           (dist_comm (v (i + 4)) (v i) ▸ he40) hd_i,
         ph_1BQStd_ge (hn (i + 4)) (hn i) (hn (i + 3)) (by linarith) (dist_comm (v (i + 3)) (v (i +
           4)) ▸ he34) he40 (deltaY_nonneg_of_v3 _ _ _),
-        hQCut_sym (v (i + 2)) (v (i + 3)) (v i) (hn (i + 2)) (hn (i + 3)) (hn i) (by rw [dist_comm];
-          linarith) (dist_comm (v i) (v (i + 2)) ▸ hd_i) he23]
+        hQCut_sym (v (i + 2)) (v (i + 3)) (v i) (hn (i + 2)) (hn (i + 3)) (hn i)
+          (by rw [dist_comm]; linarith) (dist_comm (v i) (v (i + 2)) ▸ hd_i) he23]
 
 private lemma poly5_std5_of_diag_le_301 {v : Fin 5 → V3} (hv : v ∈ Poly5 2.52) (i : Fin 5) (hdi :
   dist (v i) (v (i + 2)) ≤ 3.01) : (4819 / 10000 : ℝ) ≤ tau5 v :=
@@ -178,8 +188,8 @@ private lemma poly5_ge_of_lexMin {d_min lb : ℝ} (hd : 2 ≤ d_min) (hd_hi : d_
     i).2.le)]
 
 theorem poly5_std5_ge_04819 {v : Fin 5 → V3} (hv : v ∈ Poly5 2.52) : (0.4819 : ℝ) ≤ tau5 v :=
-  poly5_ge_of_lexMin (by norm_num) (by norm_num) (by norm_num) (fun hv0 i hdi => by linarith
-    [poly5_std5_of_diag_le_301 hv0 i hdi]) hv
+  poly5_ge_of_lexMin (by norm_num) (by norm_num) (by norm_num)
+    (fun hv0 i hdi => by linarith [poly5_std5_of_diag_le_301 hv0 i hdi]) hv
 
 theorem JEJTVGB_std5_concl_proved :
     ∀ (V : Set V3) (E : Set (Set V3)) (FF : Set (V3 × V3)), ConvexLocalFan V E FF → Kepler.Packing V
@@ -193,13 +203,14 @@ theorem JEJTVGB_std5_concl_proved :
   rw [hcard, htau]; unfold dTame; norm_num; linarith [poly5_std5_ge_04819 hv]
 
 theorem poly5_diag_ge_0616 {v : Fin 5 → V3} (hv : v ∈ Poly5 (7071 / 2500)) : (0.616 : ℝ) ≤ tau5 v :=
-  poly5_ge_of_lexMin (by norm_num) (by norm_num) (by norm_num) (fun hv0 i hdi => by linarith
-    [poly5_diag_of_diag_le_301 hv0 i hdi]) hv
+  poly5_ge_of_lexMin (by norm_num) (by norm_num) (by norm_num)
+    (fun hv0 i hdi => by linarith [poly5_diag_of_diag_le_301 hv0 i hdi]) hv
 
 theorem JEJTVGB_pent_diag_concl_proved : JEJTVGB_pent_diag_concl := by
   intro V E FF hclf _hpack hball hcard hdiag hedge
-  have hsq : (7071 / 2500 : ℝ) ≤ Real.sqrt 8 := by rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 7071
-    / 2500)]; exact Real.sqrt_le_sqrt (by norm_num)
+  have hsq : (7071 / 2500 : ℝ) ≤ Real.sqrt 8 := by
+    rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 7071 / 2500)]
+    exact Real.sqrt_le_sqrt (by norm_num)
   obtain ⟨v, hv, htau⟩ := convexLocalFan_card5_to_Poly5 (d_min := 7071 / 2500) (by norm_num) hclf
     hball hcard (fun a b hab ha hb hne => le_trans hsq (hdiag a b hab ha hb hne)) hedge
   rw [htau]; exact poly5_diag_ge_0616 hv
@@ -223,30 +234,39 @@ private lemma poly5Pro_edges5 {v : Fin 5 → V3} (hv : v ∈ Poly5Pro) (he0_lo :
     (2 ≤ dist (v 3) (v 4) ∧ dist (v 3) (v 4) ≤ 63 / 25) ∧ (2 ≤ dist (v 4) (v 0) ∧ dist (v 4) (v 0) ≤
       63 / 25) := by
   obtain ⟨he0, hek⟩ := poly5Pro_edges hv he0_lo
-  exact ⟨he0, hek 1 (by decide), hek 2 (by decide), hek 3 (by decide), by have := hek 4 (by decide);
-    rwa [show (4 : Fin 5) + 1 = 0 by decide] at this⟩
+  refine ⟨he0, hek 1 (by decide), hek 2 (by decide), hek 3 (by decide), ?_⟩
+  have h := hek 4 (by decide)
+  rwa [show (4 : Fin 5) + 1 = 0 by decide] at h
 
 private lemma poly5Pro_of_d02_le_301 {v : Fin 5 → V3} (hv : v ∈ Poly5Pro)
     (he0_lo : 2.52 ≤ dist (v 0) (v 1)) (hd02 : dist (v 0) (v 2) ≤ 3.01) : (616 / 1000 : ℝ) ≤ tau5 v
       := by
   have hn := poly5G_norm_bound hv; obtain ⟨he0, he1, he2, he3, he4⟩ := poly5Pro_edges5 hv he0_lo
-  have hd02' : 63 / 25 ≤ dist (v 0) (v 2) ∧ dist (v 0) (v 2) ≤ 301 / 100 := ⟨by have := hv.2.2.1 0;
-    simp only [zero_add] at this; linarith, by linarith⟩
-  have hEar0 : (2759 / 10000 : ℝ) ≤ tauTri (v 1) (v 0) (v 2) := by rw [tauTri_cyc, tauTri_swap23];
-    unfold tauTri; exact ph_1AMid_ge (hn 0) (hn 1) (hn 2) he1 hd02' he0
+  have hd02' : 63 / 25 ≤ dist (v 0) (v 2) ∧ dist (v 0) (v 2) ≤ 301 / 100 := by
+    have h := hv.2.2.1 0
+    simp only [zero_add] at h
+    constructor <;> linarith
+  have hEar0 : (2759 / 10000 : ℝ) ≤ tauTri (v 1) (v 0) (v 2) := by
+    rw [tauTri_cyc, tauTri_swap23]
+    unfold tauTri
+    exact ph_1AMid_ge (hn 0) (hn 1) (hn 2) he1 hd02' he0
   by_cases hd03 : dist (v 0) (v 3) ≤ 3.01
-  · have hd03' : 63 / 25 ≤ dist (v 0) (v 3) ∧ dist (v 0) (v 3) ≤ 301 / 100 := by have := hv.2.2.1 3;
-    rw [show (3 : Fin 5) + 2 = 0 by decide, dist_comm] at this; exact ⟨by linarith, by linarith⟩
+  · have hd03' : 63 / 25 ≤ dist (v 0) (v 3) ∧ dist (v 0) (v 3) ≤ 301 / 100 := by
+      have h := hv.2.2.1 3
+      rw [show (3 : Fin 5) + 2 = 0 by decide, dist_comm] at h
+      constructor <;> linarith
     have hfan := poly5G_fan_split (le_refl 3.01) (by norm_num) hv 0; simp only [zero_add] at hfan
     unfold tauTri at hfan hEar0
     linarith [ph_1AMid_ge (hn 0) (hn 2) (hn 3) he2 hd03' hd02', ph_1AEar_ge (hn 4) (hn 0) (hn 3)
       hd03' (dist_comm (v 3) (v 4) ▸ he3) he4]
   · push Not at hd03
     by_cases hd24 : dist (v 2) (v 4) ≤ 3.01
-    · have hd24' : 63 / 25 ≤ dist (v 2) (v 4) ∧ dist (v 2) (v 4) ≤ 301 / 100 := ⟨by have := hv.2.2.1
-      2; simp only [Fin.reduceAdd] at this; linarith, by linarith⟩
-      have hfan := poly5G_fan_split (le_refl 3.01) (by norm_num) hv 2; simp only [Fin.reduceAdd] at
-        hfan
+    · have hd24' : 63 / 25 ≤ dist (v 2) (v 4) ∧ dist (v 2) (v 4) ≤ 301 / 100 := by
+        have h := hv.2.2.1 2
+        simp only [Fin.reduceAdd] at h
+        constructor <;> linarith
+      have hfan := poly5G_fan_split (le_refl 3.01) (by norm_num) hv 2
+      simp only [Fin.reduceAdd] at hfan
       have hE0' := tauTri_swap23 (v 1) (v 2) (v 0); unfold tauTri at hfan hE0' hEar0
       linarith [ph_1AEar_ge (hn 3) (hn 2) (hn 4) hd24' he3 (dist_comm (v 2) (v 3) ▸ he2),
         ph_1AMid_ge (hn 2) (hn 4) (hn 0) he4 (dist_comm (v 0) (v 2) ▸ hd02') hd24']
@@ -269,14 +289,17 @@ private lemma poly5Pro_of_d13_le_301 {v : Fin 5 → V3} (hv : v ∈ Poly5Pro)
   · exact poly5Pro_of_d41_le_301_helper poly5Pro_of_d02_le_301 hv he0_lo hd41
   · push Not at hd41; have hn := poly5G_norm_bound hv; obtain ⟨he0, he1, he2, he3, he4⟩ :=
     poly5Pro_edges5 hv he0_lo
-    have hd13' : 63 / 25 ≤ dist (v 1) (v 3) ∧ dist (v 1) (v 3) ≤ 301 / 100 := ⟨by have := hv.2.2.1
-      1; simp only [Fin.reduceAdd] at this; linarith, by linarith⟩
+    have hd13' : 63 / 25 ≤ dist (v 1) (v 3) ∧ dist (v 1) (v 3) ≤ 301 / 100 := by
+      have h := hv.2.2.1 1
+      simp only [Fin.reduceAdd] at h
+      constructor <;> linarith
     by_cases hd03 : dist (v 0) (v 3) ≤ 3.01
-    · have hd03' : 63 / 25 ≤ dist (v 0) (v 3) ∧ dist (v 0) (v 3) ≤ 301 / 100 := by have := hv.2.2.1
-      3; rw [show (3 : Fin 5) + 2 = 0 by decide, dist_comm] at this; exact ⟨by linarith, by
-      linarith⟩
-      have hfan := poly5G_fan_split (le_refl 3.01) (by norm_num) hv 3; simp only [Fin.reduceAdd] at
-        hfan
+    · have hd03' : 63 / 25 ≤ dist (v 0) (v 3) ∧ dist (v 0) (v 3) ≤ 301 / 100 := by
+        have h := hv.2.2.1 3
+        rw [show (3 : Fin 5) + 2 = 0 by decide, dist_comm] at h
+        constructor <;> linarith
+      have hfan := poly5G_fan_split (le_refl 3.01) (by norm_num) hv 3
+      simp only [Fin.reduceAdd] at hfan
       unfold tauTri at hfan
       linarith [ph_1AEar_ge (hn 4) (hn 3) (hn 0) (dist_comm (v 0) (v 3) ▸ hd03') he4 (dist_comm (v
         3) (v 4) ▸ he3),
@@ -311,8 +334,10 @@ private lemma poly5Pro_of_diag_le_301 {v : Fin 5 → V3} (hv : v ∈ Poly5Pro)
       · push Not at hd02 hd41; have hn := poly5G_norm_bound hv; obtain ⟨he0, he1, he2, he3, he4⟩ :=
         poly5Pro_edges5 hv he0_lo
         have hd24' : 63 / 25 ≤ dist (v 2) (v 4) ∧ dist (v 2) (v 4) ≤ 301 / 100 := by
-          change dist (v 2) (v 4) ≤ 3.01 at hdi; exact ⟨by have := hv.2.2.1 2; simp only
-            [Fin.reduceAdd] at this; linarith, by linarith⟩
+          change dist (v 2) (v 4) ≤ 3.01 at hdi
+          have h := hv.2.2.1 2
+          simp only [Fin.reduceAdd] at h
+          constructor <;> linarith
         have hlag := poly5G_ear_quad_lagrange (le_refl 3.01) (by norm_num) hv 2 (33 / 200) (-(11 /
           100)); dsimp only at hlag; simp only [Fin.reduceAdd, lagrangeQ_eq_lagrangeF56] at hlag
         unfold tauTri at hlag
@@ -326,10 +351,11 @@ private lemma poly5Pro_of_diag_le_301 {v : Fin 5 → V3} (hv : v ∈ Poly5Pro)
           ph_1BQCut_sym_ge (hn 4) (hn 0) (hn 2) (by linarith) (dist_comm (v 2) (v 4) ▸ hd24')
             ⟨he4.1, by linarith⟩ (deltaY_nonneg_of_v3 _ _ _)]
   · change dist (v 3) (v 0) ≤ 3.01 at hdi; rw [← revPoly5_tau5 v]
-    exact poly5Pro_of_d13_le_301 (revPoly5_mem hv) (revPoly5_e0_ge he0_lo) (by unfold revPoly5; simp
-      only [sub_self, show (1 : Fin 5) - 3 = 3 by decide, dist_reflectZ]; rw [dist_comm]; exact hdi)
-  · change dist (v 4) (v 1) ≤ 3.01 at hdi; exact poly5Pro_of_d41_le_301_helper
-    poly5Pro_of_d02_le_301 hv he0_lo hdi
+    apply poly5Pro_of_d13_le_301 (revPoly5_mem hv) (revPoly5_e0_ge he0_lo)
+    unfold revPoly5
+    simpa only [sub_self, show (1 : Fin 5) - 3 = 3 by decide, dist_reflectZ, dist_comm] using hdi
+  · change dist (v 4) (v 1) ≤ 3.01 at hdi
+    exact poly5Pro_of_d41_le_301_helper poly5Pro_of_d02_le_301 hv he0_lo hdi
 
 theorem poly5Pro_ext_ge_0616 {v : Fin 5 → V3} (hv : v ∈ Poly5Pro) (he0_lo : 2.52 ≤ dist (v 0) (v 1))
   : (0.616 : ℝ) ≤ tau5 v := by
@@ -347,10 +373,16 @@ theorem poly5Pro_ext_ge_0616 {v : Fin 5 → V3} (hv : v ∈ Poly5Pro) (he0_lo : 
       · exact absurd (poly5Pro_of_diag_le_301 ⟨hv0.1, hv0.2.1, fun k => by linarith [hv0.2.2.1 k],
         hv0.2.2.2.1, hv0.2.2.2.2⟩ he0' i hdi) (by linarith)
       · push Not at he0'
-        have hv0_diag : v0 ∈ Poly5 (7071 / 2500) := ⟨hv0.1, fun k => ⟨(hv0.2.1 k).1, by rw
-          [edgeHi5_252]; by_cases hk : k = 0; { subst hk; simp only [zero_add]; exact he0'.le }; {
-          have h := (hv0.2.1 k).2; simp only [edgeHi5, hk, ↓reduceIte] at h; exact h }⟩, fun k => by
-          linarith [hv0.2.2.1 k], hv0.2.2.2.1, hv0.2.2.2.2⟩
+        have hv0_diag : v0 ∈ Poly5 (7071 / 2500) := by
+          refine ⟨hv0.1, ?_, fun k => by linarith [hv0.2.2.1 k], hv0.2.2.2.1, hv0.2.2.2.2⟩
+          intro k
+          refine ⟨(hv0.2.1 k).1, ?_⟩
+          rw [edgeHi5_252]
+          by_cases hk : k = 0
+          · subst hk
+            simpa only [zero_add] using he0'.le
+          · have h := (hv0.2.1 k).2
+            simpa only [edgeHi5, hk, ↓reduceIte] using h
         linarith [poly5_diag_of_diag_le_301 hv0_diag i hdi]
     · linarith [poly5G_5T1_ge_0616 (le_refl 3.01) (by norm_num) hv0 (fun k => (hall k).1) (fun k =>
       (hall k).2.le)]

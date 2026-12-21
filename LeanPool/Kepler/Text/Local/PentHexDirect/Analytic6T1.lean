@@ -85,7 +85,9 @@ theorem ph_6T1_ear_le_hi {y0 y1 y2 d : ℝ}
     have hsp := lin3DDeltaDirect_spec_ph boxPh6T1EarInfeas (mkQ 7 4) (mkQ 0 1) (mkQ 11 25) (mkQ 2 1)
       (mkQ 0 1) (mkQ 2 1) (mkQ 0 1) (mkQ 0 1) true
     have hres := checkPhTreeDirect_single_sound hsp [(1, 2)] treePh6T1EarInfeas certPh6T1EarInfeas
-      ![a0, a1, a2, 2, 2, 2] hx (fun p hp => by simp only [List.mem_singleton] at hp; subst hp;
+      ![a0, a1, a2, 2, 2, 2] hx (fun p hp => by
+        simp only [List.mem_singleton] at hp
+        subst hp
         exact h12)
     simp only [lin3DDeltaTarget, lin3DDeltaVal, lin3Dd3, lin3Dd4, lin3Dd5, ↓reduceIte,
       Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at hres
@@ -95,8 +97,9 @@ theorem ph_6T1_ear_le_hi {y0 y1 y2 d : ℝ}
   have hneg : deltaY y0 y1 y2 (ear6Hi y1 y2) 2 2 < 0 := by
     rcases le_total y1 y2 with h12 | h21
     · exact hneg_ord y0 y1 y2 h0 h1 h2 h12
-    · rw [show deltaY y0 y1 y2 (ear6Hi y1 y2) 2 2 = deltaY y0 y2 y1 (ear6Hi y2 y1) 2 2 by unfold
-      deltaY deltaX ear6Hi; ring]
+    · rw [show deltaY y0 y1 y2 (ear6Hi y1 y2) 2 2 = deltaY y0 y2 y1 (ear6Hi y2 y1) 2 2 by
+      unfold deltaY deltaX ear6Hi
+      ring]
       exact hneg_ord y0 y2 y1 h0 h2 h1 h21
   by_contra hgt; push Not at hgt
   linarith [ear56_deltaY_strictAnti h0 h1 h2 (by unfold ear6Hi; linarith : 301 / 100 ≤ ear6Hi y1 y2)
@@ -156,14 +159,18 @@ theorem ph_6T1_mid_delta_pos_301 {y0 y1 y2 d5 d6 : ℝ}
         : ℝ) + (qrToQ d4_1 : ℝ) * (y0 + y1)) :=
     fun box tree d4_0 d4_1 hb hchk => by
       rcases le_total y1 y2 with h12 | h21
-      · exact goD box tree [(1, 2)] d4_0 d4_1 d4_0 d4_1 y0 y1 y2 hb h0 h1 h2 (fun p hp => by simp
-        only [List.mem_singleton] at hp; subst hp; exact h12) hchk
+      · exact goD box tree [(1, 2)] d4_0 d4_1 d4_0 d4_1 y0 y1 y2 hb h0 h1 h2 (fun p hp => by
+        simp only [List.mem_singleton] at hp
+        subst hp
+        exact h12) hchk
       · rw [show deltaY y0 y1 y2 (301 / 100) ((qrToQ d4_0 : ℝ) + (qrToQ d4_1 : ℝ) * (y0 + y2))
         ((qrToQ d4_0 : ℝ) + (qrToQ d4_1 : ℝ) * (y0 + y1)) =
             deltaY y0 y2 y1 (301 / 100) ((qrToQ d4_0 : ℝ) + (qrToQ d4_1 : ℝ) * (y0 + y1)) ((qrToQ
               d4_0 : ℝ) + (qrToQ d4_1 : ℝ) * (y0 + y2)) by unfold deltaY deltaX; ring]
-        exact goD box tree [(1, 2)] d4_0 d4_1 d4_0 d4_1 y0 y2 y1 hb h0 h2 h1 (fun p hp => by simp
-          only [List.mem_singleton] at hp; subst hp; exact h21) hchk
+        exact goD box tree [(1, 2)] d4_0 d4_1 d4_0 d4_1 y0 y2 y1 hb h0 h2 h1 (fun p hp => by
+          simp only [List.mem_singleton] at hp
+          subst hp
+          exact h21) hchk
   have hC00 : 0 < deltaY y0 y1 y2 (301 / 100) (301 / 100) (301 / 100) := by
     have h := goSym boxPh6T1DeltaC00 treePh6T1DeltaC00 (mkQ 301 100) (mkQ 0 1)
       (by simp [Box6Pent, boxPh6T1DeltaC00, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph,
@@ -189,15 +196,18 @@ theorem ph_6T1_mid_delta_pos_301 {y0 y1 y2 d5 d6 : ℝ}
   have hperm5 : ∀ c e : ℝ, deltaY y1 y2 y0 e c (301 / 100) = deltaY y0 y1 y2 (301 / 100) e c := fun
     _ _ => by unfold deltaY deltaX; ring
   have hD_d5_0 : 0 < deltaY y0 y1 y2 (301 / 100) d5 (301 / 100) := by
-    rw [← hperm5]; exact deltaY_pos_of_endpoints_y4 (by linarith) (by norm_num) hd5.1 hd5.2 (by rw
-      [hperm5]; exact hC00) (by rw [hperm5]; exact hC10_gen y0 y1 y2 h0 h1 h2)
+    rw [← hperm5]
+    exact deltaY_pos_of_endpoints_y4 (by linarith) (by norm_num) hd5.1 hd5.2
+      (by rw [hperm5]; exact hC00) (by rw [hperm5]; exact hC10_gen y0 y1 y2 h0 h1 h2)
   have hD_d5_1 : 0 < deltaY y0 y1 y2 (301 / 100) d5 (ear6Hi y0 y1) := by
-    rw [← hperm5]; exact deltaY_pos_of_endpoints_y4 (by linarith) (by norm_num) hd5.1 hd5.2 (by rw
-      [hperm5]; exact hC01) (by rw [hperm5]; exact hC11)
+    rw [← hperm5]
+    exact deltaY_pos_of_endpoints_y4 (by linarith) (by norm_num) hd5.1 hd5.2
+      (by rw [hperm5]; exact hC01) (by rw [hperm5]; exact hC11)
   have hperm6 : ∀ e : ℝ, deltaY y2 y0 y1 e (301 / 100) d5 = deltaY y0 y1 y2 (301 / 100) d5 e := fun
     e => by unfold deltaY deltaX; ring
-  rw [← hperm6 d6]; exact deltaY_pos_of_endpoints_y4 (by linarith) (by norm_num) hd6.1 hd6.2 (by rw
-    [hperm6]; exact hD_d5_0) (by rw [hperm6]; exact hD_d5_1)
+  rw [← hperm6 d6]
+  exact deltaY_pos_of_endpoints_y4 (by linarith) (by norm_num) hd6.1 hd6.2
+    (by rw [hperm6]; exact hD_d5_0) (by rw [hperm6]; exact hD_d5_1)
 
 theorem ph_6T1_mid_delta_pos_of_le_173 {y0 y1 y2 d4 d5 d6 : ℝ}
     (h0 : 2 ≤ y0 ∧ y0 ≤ 63 / 25) (h1 : 2 ≤ y1 ∧ y1 ≤ 63 / 25) (h2 : 2 ≤ y2 ∧ y2 ≤ 63 / 25)
@@ -260,8 +270,9 @@ theorem ph_6T1_mid_dy4_pos {y0 y1 y2 d4 d5 d6 : ℝ}
     · have hs := hord y0 y2 y1 d4 d6 d5 h0 h2 h1 ⟨hd4.1, by unfold ear6Hi at hd4 ⊢; linarith
       [hd4.2]⟩ hd6 hd5 h21
       have heq : num1 (rho y0) (rho y2) (rho y1) (xrr y2 y1 d4) (xrr y0 y1 d6) (xrr y0 y2 d5) =
-          num1 (rho y0) (rho y1) (rho y2) (xrr y1 y2 d4) (xrr y0 y2 d5) (xrr y0 y1 d6) := by unfold
-            num1 xrr; ring
+          num1 (rho y0) (rho y1) (rho y2) (xrr y1 y2 d4) (xrr y0 y2 d5) (xrr y0 y1 d6) := by
+        unfold num1 xrr
+        ring
       rwa [heq] at hs
   intro a0 a1 a2 e4 e5 e6 ha0 ha1 ha2 he4 he5 he6 h12
   let x : Fin 6 → ℝ := ![a0, a1, a2, e4, e5, e6]
@@ -296,17 +307,19 @@ theorem ph_6T1_mid_dy4_pos {y0 y1 y2 d4 d5 d6 : ℝ}
     Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
   by_cases ha2_low : a2 ≤ 113 / 50
   · exact evalDy boxPh6T1Dy4LL [(1, 2)] treePh6T1Dy4LL ⟨2, 0⟩ ⟨113, 49⟩ ⟨2, 0⟩ ⟨113, 49⟩ ⟨187, 49⟩ 2
-    (113 / 50) 2 (113 / 50) (187 / 50)
+      (113 / 50) 2 (113 / 50) (187 / 50)
       (by simp [boxPh6T1Dy4LL, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph])
         ⟨ha1.1, le_trans h12 ha2_low⟩ ⟨ha2.1, ha2_low⟩
-      (by unfold ear6Hi at he4; linarith [he4.2]) (fun p hp => by simp only [List.mem_singleton] at
-        hp; subst hp; exact h12) certPh6T1Dy4LL
+      (by unfold ear6Hi at he4; linarith [he4.2]) (fun p hp => by
+          simp only [List.mem_singleton] at hp
+          subst hp
+          exact h12) certPh6T1Dy4LL
       (by norm_num) (by norm_num) qr_val_2_ph h113 qr_val_2_ph h113 (by norm_num [qrToQ,
         Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ])
   · push Not at ha2_low
     by_cases ha1_low : a1 ≤ 113 / 50
     · exact evalDy boxPh6T1Dy4LH [] treePh6T1Dy4LH ⟨2, 0⟩ ⟨113, 49⟩ ⟨113, 49⟩ ⟨63, 24⟩ ⟨193, 49⟩ 2
-      (113 / 50) (113 / 50) (63 / 25) (193 / 50)
+        (113 / 50) (113 / 50) (63 / 25) (193 / 50)
         (by simp [boxPh6T1Dy4LH, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph])
           ⟨ha1.1, ha1_low⟩ ⟨ha2_low.le, ha2.2⟩
         (by unfold ear6Hi at he4; linarith [he4.2]) (by simp) certPh6T1Dy4LH (by norm_num) (by
@@ -317,8 +330,10 @@ theorem ph_6T1_mid_dy4_pos {y0 y1 y2 d4 d5 d6 : ℝ}
         99⟩ (113 / 50) (63 / 25) (113 / 50) (63 / 25) (397 / 100)
         (by simp [boxPh6T1Dy4HH, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph])
           ⟨ha1_low.le, ha1.2⟩ ⟨ha2_low.le, ha2.2⟩
-        (by unfold ear6Hi at he4; linarith [he4.2]) (fun p hp => by simp only [List.mem_singleton]
-          at hp; subst hp; exact h12) certPh6T1Dy4HH
+        (by unfold ear6Hi at he4; linarith [he4.2]) (fun p hp => by
+          simp only [List.mem_singleton] at hp
+          subst hp
+          exact h12) certPh6T1Dy4HH
         (by norm_num) (by norm_num) h113 qr_val_252_ph h113 qr_val_252_ph (by norm_num [qrToQ,
           Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ])
 
@@ -341,7 +356,8 @@ private lemma tendsto_dihY_at_zero_core {N D : ℝ → ℝ} {a q : ℝ}
         q)))) := by
   have hN_ne : N q ≠ 0 := fun h => by rw [h] at hu; norm_num at hu
   let D4 := fun s => 4 * (a * a) * D s
-  have hD4pos : ∀ᶠ s in nhdsWithin q (Set.Iio q), 0 < D4 s := by filter_upwards [hDpos] with s hs;
+  have hD4pos : ∀ᶠ s in nhdsWithin q (Set.Iio q), 0 < D4 s := by
+    filter_upwards [hDpos] with s hs
     positivity
   have hNt : Filter.Tendsto (fun s => -(N s)) (nhdsWithin q (Set.Iio q)) (nhds (-(N q))) :=
     (hcN.neg.continuousAt (x := q)).tendsto.mono_left (nhdsWithin_le_nhds (s := Set.Iio q))
@@ -359,8 +375,10 @@ private lemma tendsto_dihY_at_zero_core {N D : ℝ → ℝ} {a q : ℝ}
       (nhdsWithin q (Set.Iio q)) (nhds L) →
       Filter.Tendsto (fun s => Real.pi / 2 + atn2 (Real.sqrt (D4 s)) (-(N s))) (nhdsWithin q
         (Set.Iio q)) (nhds L) := fun h =>
-    h.congr' (by filter_upwards [hD4pos] with s hs; rw [← div_eq_mul_inv]; exact congrArg (Real.pi /
-      2 + ·) (atn2_eq_arctan (Real.sqrt_pos.mpr hs)).symm)
+    h.congr' (by
+      filter_upwards [hD4pos] with s hs
+      rw [← div_eq_mul_inv]
+      exact congrArg (Real.pi / 2 + ·) (atn2_eq_arctan (Real.sqrt_pos.mpr hs)).symm)
   have hatn0 : atn2 0 (-(N q)) = if 0 < -(N q) then Real.pi / 2 else -(Real.pi / 2) := by
     unfold atn2; have h1 : ¬ |-(N q)| < (0 : ℝ) := not_lt.mpr (abs_nonneg _)
     by_cases hp : 0 < -(N q)
@@ -391,8 +409,9 @@ private lemma tendsto_dihY_at_deltaY_zero_slot6 {a b c d5 d6 q : ℝ} (ha : 0 < 
     zero_add] at hid
   exact tendsto_dihY_at_zero_core (N := fun s => deltaX4 (a * a) (b * b) (c * c) (d5 * d5) (d6 * d6)
     (s * s))
-    (D := fun s => deltaY a b c d5 d6 s) ha hD0 (by nlinarith [mul_pos hu1 hu2]) hDpos (by unfold
-      deltaY deltaX; fun_prop) (by unfold deltaX4; fun_prop)
+    (D := fun s => deltaY a b c d5 d6 s) ha hD0 (by nlinarith [mul_pos hu1 hu2]) hDpos (by
+      unfold deltaY deltaX
+      fun_prop) (by unfold deltaX4; fun_prop)
 
 private lemma tendsto_dihY_at_deltaY_zero_slot4 {a b c d5 d6 q : ℝ} (ha : 0 < a) (hD0 : deltaY a b c
   q d5 d6 = 0)
@@ -405,8 +424,9 @@ private lemma tendsto_dihY_at_deltaY_zero_slot4 {a b c d5 d6 q : ℝ} (ha : 0 < 
     zero_add] at hid
   exact tendsto_dihY_at_zero_core (N := fun s => deltaX4 (a * a) (b * b) (c * c) (s * s) (d5 * d5)
     (d6 * d6))
-    (D := fun s => deltaY a b c s d5 d6) ha hD0 (by nlinarith [mul_pos hu1 hu2]) hDpos (by unfold
-      deltaY deltaX; fun_prop) (by unfold deltaX4; fun_prop)
+    (D := fun s => deltaY a b c s d5 d6) ha hD0 (by nlinarith [mul_pos hu1 hu2]) hDpos (by
+      unfold deltaY deltaX
+      fun_prop) (by unfold deltaX4; fun_prop)
 
 theorem ph_6T1_mid_collapse_y4 {y0 y1 y2 d4_lo d4 d5 d6 : ℝ}
     (h0 : 2 ≤ y0 ∧ y0 ≤ 63 / 25) (h1 : 2 ≤ y1 ∧ y1 ≤ 63 / 25) (h2 : 2 ≤ y2 ∧ y2 ≤ 63 / 25)
@@ -444,24 +464,26 @@ theorem ph_6T1_mid_collapse_y4 {y0 y1 y2 d4_lo d4 d5 d6 : ℝ}
         (upsX_pos_of_ear6Hi h0 h1 hd6) (upsX_pos_of_ear6Hi h0 h2 hd5)
       have h2_t : Filter.Tendsto (fun s => dihY y1 y2 y0 d5 d6 s) (nhdsWithin d4 (Set.Iio d4)) (nhds
         (dihY y1 y2 y0 d5 d6 d4)) := by
-        have hΔeq : ∀ s, deltaY y1 y2 y0 d5 d6 s = deltaY y0 y1 y2 s d5 d6 := fun s => by unfold
-          deltaY deltaX; ring
+        have hΔeq (s : ℝ) : deltaY y1 y2 y0 d5 d6 s = deltaY y0 y1 y2 s d5 d6 := by
+          unfold deltaY deltaX
+          ring
         have hu2 := upsX_pos_of_ear6Hi h1 h0 ⟨hd6.1, by unfold ear6Hi at hd6 ⊢; linarith [hd6.2]⟩
         exact tendsto_dihY_at_deltaY_zero_slot6 (by linarith) (by rw [hΔeq, hD0'])
           (by filter_upwards [hDpos_ev] with s hs; rwa [hΔeq])
-          (upsX_pos_of_ear6Hi h1 h2 ⟨le_trans hd4_lo hlt.le, hd4_hi⟩) (by unfold upsX at hu2 ⊢;
-            linarith)
+          (upsX_pos_of_ear6Hi h1 h2 ⟨le_trans hd4_lo hlt.le, hd4_hi⟩)
+          (by unfold upsX at hu2 ⊢; linarith)
       have h3_t : Filter.Tendsto (fun s => dihY y2 y0 y1 d6 s d5) (nhdsWithin d4 (Set.Iio d4)) (nhds
         (dihY y2 y0 y1 d6 d4 d5)) := by
         have hsw : ∀ s, dihY y2 y0 y1 d6 s d5 = dihY y2 y1 y0 d6 d5 s := fun s => dihY_swap23_5 _ _
           _ _ _ _
         simp_rw [hsw]
-        have hΔeq : ∀ s, deltaY y2 y1 y0 d6 d5 s = deltaY y0 y1 y2 s d5 d6 := fun s => by unfold
-          deltaY deltaX; ring
+        have hΔeq (s : ℝ) : deltaY y2 y1 y0 d6 d5 s = deltaY y0 y1 y2 s d5 d6 := by
+          unfold deltaY deltaX
+          ring
         exact tendsto_dihY_at_deltaY_zero_slot6 (by linarith) (by rw [hΔeq, hD0'])
           (by filter_upwards [hDpos_ev] with s hs; rwa [hΔeq])
-          (upsX_pos_of_ear6Hi h2 h1 ⟨le_trans hd4_lo hlt.le, by unfold ear6Hi at hd4_hi ⊢;
-            linarith⟩)
+          (upsX_pos_of_ear6Hi h2 h1
+            ⟨le_trans hd4_lo hlt.le, by unfold ear6Hi at hd4_hi ⊢; linarith⟩)
           (upsX_pos_of_ear6Hi h2 h0 ⟨hd5.1, by unfold ear6Hi at hd5 ⊢; linarith [hd5.2]⟩)
       have htau_t : Filter.Tendsto (fun s => taum y0 y1 y2 s d5 d6) (nhdsWithin d4 (Set.Iio d4))
         (nhds (taum y0 y1 y2 d4 d5 d6)) := by
@@ -489,16 +511,16 @@ theorem ph_6T1_mid_collapse3 {y0 y1 y2 d4_lo d4 d5_lo d5 d6_lo d6 : ℝ}
     hd5.2.2⟩ ⟨le_trans hd6.1 hd6.2.1, hd6.2.2⟩ hD
   have hD1' : 0 ≤ deltaY y1 y2 y0 d5 d6 d4_lo := by rw [show deltaY y1 y2 y0 d5 d6 d4_lo = deltaY y0
     y1 y2 d4_lo d5 d6 by unfold deltaY deltaX; ring]; exact hD1
-  have ⟨hs2, hD2⟩ := ph_6T1_mid_collapse_y4 h1 h2 h0 hd5.1 hd5.2.1 (by unfold ear6Hi at hd5 ⊢;
-    linarith [hd5.2.2])
+  have ⟨hs2, hD2⟩ := ph_6T1_mid_collapse_y4 h1 h2 h0 hd5.1 hd5.2.1
+    (by unfold ear6Hi at hd5 ⊢; linarith [hd5.2.2])
     ⟨le_trans hd6.1 hd6.2.1, by unfold ear6Hi at hd6 ⊢; linarith [hd6.2.2]⟩ ⟨hd4.1, le_trans hd4.2.1
       hd4.2.2⟩ hD1'
   rw [taum_cyc_5 y0 y1 y2 d4_lo d5_lo d6, taum_cyc_5 y0 y1 y2 d4_lo d5 d6] at hs2
   have hD2' : 0 ≤ deltaY y2 y0 y1 d6 d4_lo d5_lo := by rw [show deltaY y2 y0 y1 d6 d4_lo d5_lo =
     deltaY y1 y2 y0 d5_lo d6 d4_lo by unfold deltaY deltaX; ring]; exact hD2
   have ⟨hs3, _⟩ := ph_6T1_mid_collapse_y4 h2 h0 h1 hd6.1 hd6.2.1 hd6.2.2
-    ⟨hd4.1, by unfold ear6Hi at hd4 ⊢; linarith [hd4.2.1, hd4.2.2]⟩ ⟨hd5.1, by unfold ear6Hi at hd5
-      ⊢; linarith [hd5.2.1, hd5.2.2]⟩ hD2'
+    ⟨hd4.1, by unfold ear6Hi at hd4 ⊢; linarith [hd4.2.1, hd4.2.2]⟩
+    ⟨hd5.1, by unfold ear6Hi at hd5 ⊢; linarith [hd5.2.1, hd5.2.2]⟩ hD2'
   rw [taum_cyc_5 y1 y2 y0 d5_lo d6_lo d4_lo, taum_cyc_5 y0 y1 y2 d4_lo d5_lo d6_lo,
     taum_cyc_5 y1 y2 y0 d5_lo d6 d4_lo, taum_cyc_5 y0 y1 y2 d4_lo d5_lo d6] at hs3
   linarith
@@ -506,8 +528,12 @@ theorem ph_6T1_mid_collapse3 {y0 y1 y2 d4_lo d4 d5_lo d5 d6_lo d6 : ℝ}
 /-! ## 4. 5-Bucket Ear Lower Bounds (`ph_6T1_ear_bucket`) -/
 
 noncomputable def bk6Lo (b : Fin 5) (a c : ℝ) : ℝ :=
-  match b with | 0 => 301 / 100 | 1 => 71 / 50 + (21 / 50) * (a + c) | 2 => 77 / 50 + (21 / 50) * (a
-    + c) | 3 => 33 / 20 + (21 / 50) * (a + c) | 4 => 173 / 100 + (21 / 50) * (a + c)
+  match b with
+  | 0 => 301 / 100
+  | 1 => 71 / 50 + 21 / 50 * (a + c)
+  | 2 => 77 / 50 + 21 / 50 * (a + c)
+  | 3 => 33 / 20 + 21 / 50 * (a + c)
+  | 4 => 173 / 100 + 21 / 50 * (a + c)
 
 noncomputable def bk6Lb (b : Fin 5) : ℝ :=
   match b with | 0 => 1 / 25 | 1 => -(7 / 40) | 2 => -(69 / 200) | 3 => -(59 / 125) | 4 => -(69 /
@@ -566,15 +592,19 @@ private lemma ear6_cert_eval {box : CBox6} {tree : LpTreeL2Plus}
         (z 1 + z 2 + lin3Dd3 (qrToQ d3_0 : ℝ) (qrToQ (mkQ 0 1) : ℝ) (qrToQ s3_1 : ℝ) z) *
         (z 1 + z 2 - lin3Dd3 (qrToQ d3_0 : ℝ) (qrToQ (mkQ 0 1) : ℝ) (qrToQ s3_1 : ℝ) z) *
         (z 1 - z 2 + lin3Dd3 (qrToQ d3_0 : ℝ) (qrToQ (mkQ 0 1) : ℝ) (qrToQ s3_1 : ℝ) z) *
-        (z 2 - z 1 + lin3Dd3 (qrToQ d3_0 : ℝ) (qrToQ (mkQ 0 1) : ℝ) (qrToQ s3_1 : ℝ) z) by unfold
-          upsX; ring]
+        (z 2 - z 1 + lin3Dd3 (qrToQ d3_0 : ℝ) (qrToQ (mkQ 0 1) : ℝ) (qrToQ s3_1 : ℝ) z) by
+          unfold upsX
+          ring]
       exact mul_pos (mul_pos (mul_pos (by linarith) (by linarith)) (by linarith)) (by linarith))
     (fun z hz => by obtain ⟨z0, _, z2⟩ := hbd z hz; rw [show (4 : ℝ) = 2 * 2 by norm_num]; exact
       upsX_pos_of_pent_face z0 z2 (by norm_num : (2 : ℝ) ≤ 2 ∧ (2 : ℝ) ≤ 3237 / 1000))
     (fun z hz => by obtain ⟨z0, z1, z2⟩ := hbd z hz; have hd := hd_bd z hz; exact
       fj_twoEulerAY_pos_of_ear_d_le_4 z0 z1 z2 ⟨by linarith, hd.2.le⟩)
   have hres := checkPhTree3_single_sound ha hsp [(1, 2)] tree hchk ![a0, a1, a2, 2, 2, 2] hx
-    (fun p hp => by simp only [List.mem_singleton] at hp; subst hp; exact h12)
+    (fun p hp => by
+      simp only [List.mem_singleton] at hp
+      subst hp
+      exact h12)
   simp only [lin3DDirectTaumTarget, lin3Dd3, lin3Dd4, lin3Dd5, Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.cons_val] at hres
   have h0 : (qrToQ (mkQ 0 1) : ℝ) = 0 := by norm_num [mkQ, qrToQ,
@@ -678,21 +708,23 @@ theorem ph_6T1_ear_bucket {y0 y1 y2 d : ℝ}
           hb hlo_cur hle_cur hhi_cur hflat hgap hsec hyq hd_eq hc_eq hd_lo_k hd_hi_k hchk hy0_bd hf0
           hb_sec => by
       by_cases hy0 : a0 ≤ y0_hi
-      · have hDc : 0 < deltaY a0 a1 a2 d_cur 2 2 := ear_deltaY_pos_of_secant ⟨ha0.1, hy0, hy0_bd.2⟩
-        ha1 ha2 (by linarith) hhi_cur hf0 hb_sec hsec hgap
+      · have hDc : 0 < deltaY a0 a1 a2 d_cur 2 2 :=
+          ear_deltaY_pos_of_secant ⟨ha0.1, hy0, hy0_bd.2⟩ ha1 ha2 (by linarith) hhi_cur hf0 hb_sec
+            hsec hgap
         have hc := evalBox box tree y0_hi_qr d3_0 (mkQ 21 50) c0_qr y0_hi hb hyq hy0_bd.2 hy0
           (fun z hz => by
             have c1 := mem_tBox_coord_ph hz 1; have c2 := mem_tBox_coord_ph hz 2
             rw [hb.2.2.1, hb.2.2.2.1, qr_val_2_ph, qr_val_252_ph] at c1; rw [hb.2.2.2.2.1,
               hb.2.2.2.2.2.1, qr_val_2_ph, qr_val_252_ph] at c2
-            dsimp only [lin3Dd3]; norm_num [mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ] at
-              hd_lo_k hd_hi_k ⊢; constructor <;> linarith)
+            dsimp only [lin3Dd3]
+            norm_num [mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ] at hd_lo_k hd_hi_k ⊢
+            constructor <;> linarith)
           (by rw [hd_eq]; exact hDc) hchk; rw [hd_eq, hc_eq] at hc
         have hq := taum_ear_quasiconcave_Icc ha0 ha1 ha2 (le_refl 0) hdB0_lo hc0.le hle_cur hDc;
           simp only [zero_mul, add_zero] at hq; exact le_trans (le_min (by linarith) hc) hq
       · have hres := taum_ear_quasiconcave_to_flat_nonneg (B := lb_val) ha0 ha1 ha2 (le_refl 0)
-        hdB0_lo hc0.le hD (by linarith) hDB0.le (by simp; linarith) (by simp; linarith)
-        simp only [zero_mul, add_zero] at hres; exact hres
+          hdB0_lo hc0.le hD (by linarith) hDB0.le (by simp; linarith) (by simp; linarith)
+        simpa only [zero_mul, add_zero] using hres
     by_cases hc1 : e ≤ dB1
     · refine ⟨1, by dsimp only [bk6Lo, dB0] at *; linarith, mkBucketSec dB1 (59 / 25) (-(7 / 40))
       (762 / 100) (240 / 100) ⟨59, 24⟩ (mkQ 77 50) (mkQ 7 40) boxPh6T1EarB1 treePh6T1EarB1
@@ -810,10 +842,12 @@ private lemma mid6T1_eval_eq3 (b : Fin 5) {cGoal : OxI.QR} {tree : LpTreeL2Plus}
     63 / 25) →
       (712 / 1000 : ℝ) - bk6Lb b - bk6Lb b - bk6Lb b ≤ taum a0 a1 a2 (bk6Lo b a1 a2) (bk6Lo b a0 a2)
         (bk6Lo b a0 a1))
-    (fun a0 a1 a2 H ha0 ha1 ha2 => by have h := H ha0 ha2 ha1; rw [bk6Lo_comm b a1 a2,
-      taum_swap23_5] at h; exact h)
-    (fun a0 a1 a2 H ha0 ha1 ha2 => by have h := H ha1 ha2 ha0; rw [bk6Lo_comm b a0 a2, bk6Lo_comm b
-      a0 a1, taum_cyc_5] at h; exact h)
+    (fun a0 a1 a2 H ha0 ha1 ha2 => by
+      have h := H ha0 ha2 ha1
+      rwa [bk6Lo_comm b a1 a2, taum_swap23_5] at h)
+    (fun a0 a1 a2 H ha0 ha1 ha2 => by
+      have h := H ha1 ha2 ha0
+      rwa [bk6Lo_comm b a0 a2, bk6Lo_comm b a0 a1, taum_cyc_5] at h)
     (fun a0 a1 a2 h01 h12 ha0 ha1 ha2 => mid6T1_eval_one b b b [(0, 1), (1, 2)] ha0 ha1 ha2
       (fun p hp => by simp only [List.mem_cons, List.not_mem_nil, or_false] at hp; rcases hp with
         rfl | rfl <;> simpa) hchk hc)
@@ -829,11 +863,15 @@ private lemma mid6T1_eval_eq01 (b0 b2 : Fin 5) {cGoal : OxI.QR} {tree : LpTreeL2
     (712 / 1000 : ℝ) - bk6Lb b0 - bk6Lb b0 - bk6Lb b2 ≤ taum y0 y1 y2 (bk6Lo b0 y1 y2) (bk6Lo b0 y0
       y2) (bk6Lo b2 y0 y1) :=
   (le_total y0 y1).elim
-    (fun h01 => mid6T1_eval_one b0 b0 b2 [(0, 1)] h0 h1 h2 (fun p hp => by simp only
-      [List.mem_singleton] at hp; subst hp; simpa) hchk hc)
+    (fun h01 => mid6T1_eval_one b0 b0 b2 [(0, 1)] h0 h1 h2 (fun p hp => by
+      simp only [List.mem_singleton] at hp
+      subst hp
+      simpa) hchk hc)
     (fun h10 => by
-      have hs := mid6T1_eval_one b0 b0 b2 [(0, 1)] h1 h0 h2 (fun p hp => by simp only
-        [List.mem_singleton] at hp; subst hp; simpa) hchk hc
+      have hs := mid6T1_eval_one b0 b0 b2 [(0, 1)] h1 h0 h2 (fun p hp => by
+        simp only [List.mem_singleton] at hp
+        subst hp
+        simpa) hchk hc
       rwa [show taum y1 y0 y2 (bk6Lo b0 y0 y2) (bk6Lo b0 y1 y2) (bk6Lo b2 y1 y0) = taum y0 y1 y2
         (bk6Lo b0 y1 y2) (bk6Lo b0 y0 y2) (bk6Lo b2 y0 y1) by
         rw [bk6Lo_comm b2 y0 y1, ← taum_cyc_5 y0 y1 y2, ← taum_swap23_5 y1 y2 y0, taum_cyc_5 y2 y1
@@ -849,11 +887,15 @@ private lemma mid6T1_eval_eq12 (b0 b1 : Fin 5) {cGoal : OxI.QR} {tree : LpTreeL2
     (712 / 1000 : ℝ) - bk6Lb b0 - bk6Lb b1 - bk6Lb b1 ≤ taum y0 y1 y2 (bk6Lo b0 y1 y2) (bk6Lo b1 y0
       y2) (bk6Lo b1 y0 y1) :=
   (le_total y1 y2).elim
-    (fun h12 => mid6T1_eval_one b0 b1 b1 [(1, 2)] h0 h1 h2 (fun p hp => by simp only
-      [List.mem_singleton] at hp; subst hp; simpa) hchk hc)
+    (fun h12 => mid6T1_eval_one b0 b1 b1 [(1, 2)] h0 h1 h2 (fun p hp => by
+      simp only [List.mem_singleton] at hp
+      subst hp
+      simpa) hchk hc)
     (fun h21 => by
-      have hs := mid6T1_eval_one b0 b1 b1 [(1, 2)] h0 h2 h1 (fun p hp => by simp only
-        [List.mem_singleton] at hp; subst hp; simpa) hchk hc
+      have hs := mid6T1_eval_one b0 b1 b1 [(1, 2)] h0 h2 h1 (fun p hp => by
+        simp only [List.mem_singleton] at hp
+        subst hp
+        simpa) hchk hc
       rwa [show taum y0 y2 y1 (bk6Lo b0 y2 y1) (bk6Lo b1 y0 y1) (bk6Lo b1 y0 y2) = taum y0 y1 y2
         (bk6Lo b0 y1 y2) (bk6Lo b1 y0 y2) (bk6Lo b1 y0 y1) by
         rw [bk6Lo_comm b0 y1 y2, taum_swap23_5]] at hs)
@@ -910,10 +952,14 @@ theorem ph_6T1_mid_bucket (b0 b1 b2 : Fin 5)
     (2 ≤ a2 ∧ a2 ≤ 63 / 25) →
       (712 / 1000 : ℝ) - bk6Lb c0 - bk6Lb c1 - bk6Lb c2 ≤ taum a0 a1 a2 (bk6Lo c0 a1 a2) (bk6Lo c1
         a0 a2) (bk6Lo c2 a0 a1))
-    (fun c0 c1 c2 H a0 a1 a2 ha0 ha1 ha2 => by have := H a0 a2 a1 ha0 ha2 ha1; rw [bk6Lo_comm c0 a1
-      a2, taum_swap23_5] at this; linarith)
-    (fun c0 c1 c2 H a0 a1 a2 ha0 ha1 ha2 => by have := H a1 a2 a0 ha1 ha2 ha0; rw [bk6Lo_comm c1 a0
-      a2, bk6Lo_comm c2 a0 a1, taum_cyc_5] at this; linarith)
+    (fun c0 c1 c2 H a0 a1 a2 ha0 ha1 ha2 => by
+      have h := H a0 a2 a1 ha0 ha2 ha1
+      rw [bk6Lo_comm c0 a1 a2, taum_swap23_5] at h
+      linarith)
+    (fun c0 c1 c2 H a0 a1 a2 ha0 ha1 ha2 => by
+      have h := H a1 a2 a0 ha1 ha2 ha0
+      rw [bk6Lo_comm c1 a0 a2, bk6Lo_comm c2 a0 a1, taum_cyc_5] at h
+      linarith)
     (fun c0 c1 c2 h01 h12 a0 a1 a2 ha0 ha1 ha2 => ph_6T1_mid_ordered c0 c1 c2 h01 h12 ha0 ha1 ha2)
       b0 b1 b2 y0 y1 y2 h0 h1 h2
 
@@ -928,27 +974,42 @@ theorem poly6_6T1_ge_0712 {d_min : ℝ} (hd_lo : 2 ≤ d_min) {v : Fin 6 → V3}
   have he01 := heq2 0; have he12 := heq2 1; have he23 := heq2 2; have he34 := heq2 3; have he45 :=
     heq2 4; have he50 := heq2 5
   simp only [zero_add, Fin.reduceAdd] at he01 he12 he23 he34 he45 he50
-  have hd02 : 301 / 100 ≤ dist (v 0) (v 2) := by have := hdiag2 0; simp only [zero_add] at this;
+  have hd02 : 301 / 100 ≤ dist (v 0) (v 2) := by
+    have h := hdiag2 0
+    simp only [zero_add] at h
     linarith
-  have hd24 : 301 / 100 ≤ dist (v 2) (v 4) := by have := hdiag2 2; simp only [Fin.reduceAdd] at
-    this; linarith
-  have hd40 : 301 / 100 ≤ dist (v 4) (v 0) := by have := hdiag2 4; simp only [Fin.reduceAdd] at
-    this; linarith
-  have hDe0 : 0 ≤ deltaY ‖v 1‖ ‖v 0‖ ‖v 2‖ (dist (v 0) (v 2)) 2 2 := by have h :=
-    deltaY_nonneg_of_v3 (v 1) (v 0) (v 2); rwa [he12, dist_comm (v 1) (v 0), he01] at h
-  have hDe1 : 0 ≤ deltaY ‖v 3‖ ‖v 2‖ ‖v 4‖ (dist (v 2) (v 4)) 2 2 := by have h :=
-    deltaY_nonneg_of_v3 (v 3) (v 2) (v 4); rwa [he34, dist_comm (v 3) (v 2), he23] at h
-  have hDe2 : 0 ≤ deltaY ‖v 5‖ ‖v 4‖ ‖v 0‖ (dist (v 4) (v 0)) 2 2 := by have h :=
-    deltaY_nonneg_of_v3 (v 5) (v 4) (v 0); rwa [he50, dist_comm (v 5) (v 4), he45] at h
+  have hd24 : 301 / 100 ≤ dist (v 2) (v 4) := by
+    have h := hdiag2 2
+    simp only [Fin.reduceAdd] at h
+    linarith
+  have hd40 : 301 / 100 ≤ dist (v 4) (v 0) := by
+    have h := hdiag2 4
+    simp only [Fin.reduceAdd] at h
+    linarith
+  have hDe0 : 0 ≤ deltaY ‖v 1‖ ‖v 0‖ ‖v 2‖ (dist (v 0) (v 2)) 2 2 := by
+    have h := deltaY_nonneg_of_v3 (v 1) (v 0) (v 2)
+    rwa [he12, dist_comm (v 1) (v 0), he01] at h
+  have hDe1 : 0 ≤ deltaY ‖v 3‖ ‖v 2‖ ‖v 4‖ (dist (v 2) (v 4)) 2 2 := by
+    have h := deltaY_nonneg_of_v3 (v 3) (v 2) (v 4)
+    rwa [he34, dist_comm (v 3) (v 2), he23] at h
+  have hDe2 : 0 ≤ deltaY ‖v 5‖ ‖v 4‖ ‖v 0‖ (dist (v 4) (v 0)) 2 2 := by
+    have h := deltaY_nonneg_of_v3 (v 5) (v 4) (v 0)
+    rwa [he50, dist_comm (v 5) (v 4), he45] at h
   obtain ⟨b0, hb0_lo, hb0_tau⟩ := ph_6T1_ear_bucket (hnorm 3) (hnorm 2) (hnorm 4) hd24 hDe1
   obtain ⟨b1, hb1_lo, hb1_tau⟩ := ph_6T1_ear_bucket (hnorm 5) (hnorm 4) (hnorm 0) hd40 hDe2
   obtain ⟨b2, hb2_lo, hb2_tau⟩ := ph_6T1_ear_bucket (hnorm 1) (hnorm 0) (hnorm 2) hd02 hDe0
+  have hb1_lo' : bk6Lo b1 ‖v 0‖ ‖v 4‖ ≤ dist (v 0) (v 4) := by
+    rw [bk6Lo_comm b1 ‖v 0‖ ‖v 4‖, dist_comm (v 0) (v 4)]
+    exact hb1_lo
+  have hb1_hi : dist (v 0) (v 4) ≤ ear6Hi ‖v 0‖ ‖v 4‖ := by
+    have hhi := ph_6T1_ear_le_hi (hnorm 5) (hnorm 4) (hnorm 0) hd40 hDe2
+    rw [dist_comm (v 0) (v 4)]
+    unfold ear6Hi at hhi ⊢
+    linarith
   have hcol := ph_6T1_mid_collapse3 (hnorm 0) (hnorm 2) (hnorm 4)
     ⟨(bk6Lo_bounds b0 (hnorm 2) (hnorm 4)).1, hb0_lo, ph_6T1_ear_le_hi (hnorm 3) (hnorm 2) (hnorm 4)
       hd24 hDe1⟩
-    ⟨(bk6Lo_bounds b1 (hnorm 0) (hnorm 4)).1, by rw [bk6Lo_comm, dist_comm]; exact hb1_lo,
-      by have hhi := ph_6T1_ear_le_hi (hnorm 5) (hnorm 4) (hnorm 0) hd40 hDe2; rw [dist_comm];
-        unfold ear6Hi at hhi ⊢; linarith⟩
+    ⟨(bk6Lo_bounds b1 (hnorm 0) (hnorm 4)).1, hb1_lo', hb1_hi⟩
     ⟨(bk6Lo_bounds b2 (hnorm 0) (hnorm 2)).1, hb2_lo, ph_6T1_ear_le_hi (hnorm 1) (hnorm 0) (hnorm 2)
       hd02 hDe0⟩ (deltaY_nonneg_of_v3 (v 0) (v 2) (v 4))
   have hmid := ph_6T1_mid_bucket b0 b1 b2 (hnorm 0) (hnorm 2) (hnorm 4)

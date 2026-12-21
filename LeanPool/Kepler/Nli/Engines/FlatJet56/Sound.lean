@@ -189,6 +189,9 @@ theorem oxDeriv_pos_of_flat56 (mode : OxDerivMode) (cfg : OxDebtCfg) (root : CBo
 
 /-! ## 2. Shared Private Helpers for `Flat56` Cover Trees -/
 
+private theorem qrToQ_v2Sound_eq : V2Sound.qrToQ = qrToQ :=
+  funext fun q => (Kepler.Nli.Engines.OxCompact.qrToQ_def q).symm
+
 private theorem fj56_qr_le_R {a b : OxI.QR} (h : a.le b = true) : (qrToQ a : ℝ) ≤ (qrToQ b : ℝ) :=
   by
   exact_mod_cast (Kepler.Nli.Engines.OxCompact.qrVal_le _ _).mp (h)
@@ -336,12 +339,15 @@ theorem checkLpTreeFlat56_single_sound_lax
     | zero =>
       unfold checkLpTreeFlat56 at hchk; simp only [List.getElem?_cons_zero] at hchk
       cases leaf with
-      | k2t s sq => exact fj56_leaf_sound_pred mkNodes F sigOk root cur (.k2t s sq) (fun _ => True)
-        hok hev' hsub hchk x hx trivial
-      | quad s sq => exact fj56_leaf_sound_pred mkNodes F sigOk root cur (.quad s sq) (fun _ =>
-        True) hok hev' hsub hchk x hx trivial
-      | dualChol s sq lam => exact fj56_leaf_sound_pred mkNodes F sigOk root cur (.dualChol s sq
-        lam) (fun _ => True) hok hev' hsub hchk x hx trivial
+      | k2t s sq =>
+        exact fj56_leaf_sound_pred mkNodes F sigOk root cur (.k2t s sq) (fun _ => True)
+          hok hev' hsub hchk x hx trivial
+      | quad s sq =>
+        exact fj56_leaf_sound_pred mkNodes F sigOk root cur (.quad s sq) (fun _ => True)
+          hok hev' hsub hchk x hx trivial
+      | dualChol s sq lam =>
+        exact fj56_leaf_sound_pred mkNodes F sigOk root cur (.dualChol s sq lam) (fun _ => True)
+          hok hev' hsub hchk x hx trivial
       | disj _ _ | bisect _ _ _ _ | monoPin _ _ _ _ _ | concaveSplit _ _ _ _ _ | symPrune _ _ |
         guardPrune =>
         simp [checkLpLeafFlat56] at hchk
@@ -404,8 +410,8 @@ theorem checkLpTreeFlat56_single_sound_lax
           set nsp := symPairs.filter (fun p => if toHi then p.1 != dim else p.2 != dim)
           have hsym' : ∀ p ∈ nsp, x' p.1 ≤ x' p.2 := by
             cases toHi
-            · simp only [nsp, Bool.false_eq_true, ↓reduceIte] at x' ⊢; exact fj56_symPairs_update_lo
-              hsym dim (hx dim).1
+            · simp only [nsp, Bool.false_eq_true, ↓reduceIte] at x' ⊢
+              exact fj56_symPairs_update_lo hsym dim (hx dim).1
             · simp only [nsp, ↓reduceIte] at x' ⊢; exact fj56_symPairs_update_hi hsym dim (hx dim).2
           have hact' := guardMonoSafeB_sound guard cur dim toHi x hx hact hgsafe
           have hpos := ih nsp (boxPinFace cur dim toHi) hsub' hok.2 hchk x' hx' hsym' hact'
@@ -433,8 +439,7 @@ theorem checkLpTreeFlat56_single_sound_lax
           rw [foldI_evalLpFunI_eq_foldV2] at hfold
           have hAE := V2Sound.sEvalRoot56_sound (V2Sound.mkSBox56_ok hv) lpLit7S56_sound hfold hr
           have hmin := V2Sound.sCheckConcave56_sound hAE dim hcstep x hx
-          rw [show V2Sound.qrToQ = qrToQ from funext fun q => by rw
-            [Kepler.Nli.Engines.OxCompact.qrToQ_def]; rfl] at hmin
+          rw [qrToQ_v2Sound_eq] at hmin
           set xLo := Function.update x dim (qrToQ (cur.lo dim) : ℝ)
           set xHi := Function.update x dim (qrToQ (cur.hi dim) : ℝ)
           have hxLo := fj56_boxPinFace_mem hx dim false
@@ -722,8 +727,8 @@ theorem disjDeltaLt_eulerTaum_of_treeFlat56_lax (thresh aDih c0 : OxI.QR) (cy : 
         match sqrts with
         | [s0, s1, s2, s3] =>
           exact fold_mkEulerTaumNodes_lax hcond hu1 hu2 hu3 hea aDih c0 cy sig hok s0 s1 s2 s3
-        | [] | [_] | [_, _] | [_, _, _] | _ :: _ :: _ :: _ :: _ :: _ => simp [mkEulerTaumAdapter] at
-          hne)
+        | [] | [_] | [_, _] | [_, _, _] | _ :: _ :: _ :: _ :: _ :: _ =>
+          simp [mkEulerTaumAdapter] at hne)
       tree symPairs root (fun _ h => h) hsig hchk x hx hsym hg hP
     rcases hres with h0 | h1
     · exact Or.inl (by linarith)
@@ -774,8 +779,8 @@ theorem disjD234Lt_eulerTaum_of_treeFlat56_lax (thresh aDih c0 : OxI.QR) (cy : F
         match sqrts with
         | [s0, s1, s2, s3] =>
           exact fold_mkEulerTaumNodes_lax hcond hu1 hu2 hu3 hea aDih c0 cy sig hok s0 s1 s2 s3
-        | [] | [_] | [_, _] | [_, _, _] | _ :: _ :: _ :: _ :: _ :: _ => simp [mkEulerTaumAdapter] at
-          hne)
+        | [] | [_] | [_, _] | [_, _, _] | _ :: _ :: _ :: _ :: _ :: _ =>
+          simp [mkEulerTaumAdapter] at hne)
       tree symPairs root (fun _ h => h) hsig hchk x hx hsym hg hP
     rcases hres with h0 | h1
     · exact Or.inl (by linarith)
@@ -822,8 +827,11 @@ theorem pEvalRootFlat56_lpDelta_pos {cur : CBox6} (hv : boxValidB cur.lo cur.hi 
               intro p o h; simp only [FoldI] at h
               cases hs' : evalLpFunI p n with
               | none => rw [hs'] at h; cases h
-              | some v => rw [hs'] at h; have := ih (v :: p) o h; simp only [List.length_cons] at
-                this ⊢; omega
+              | some v =>
+                rw [hs'] at h
+                have hlength := ih (v :: p) o h
+                simp only [List.length_cons] at hlength ⊢
+                omega
           simpa [pref45, lpPreludeNodes, lpDeltaBlock] using hfl pref45 [] acc45 hf45
         cases acc45 with
         | nil => simp at hlen45
@@ -1009,6 +1017,170 @@ private theorem sim_checkLpLeafFlat56_sound
     guardPrune =>
     simp [checkLpLeafFlat56] at hchk
 
+private abbrev FlatSimDags :=
+  List (Nat → List OxI.QR → List (OxI.NNode 6))
+
+private abbrev FlatSimFunctions :=
+  List ((Fin 6 → ℝ) → ℝ)
+
+private abbrev FlatSimSpec (mkDags : FlatSimDags) (Fs : FlatSimFunctions)
+    (tagOk : Nat → Nat → Bool) (root : CBox6) : Prop :=
+  ∀ (idx : Nat) (mk : Nat → List OxI.QR → List (OxI.NNode 6)) (F : (Fin 6 → ℝ) → ℝ),
+      mkDags[idx]? = some mk → Fs[idx]? = some F →
+      ∀ (b : CBox6), boxValidB b.lo b.hi = true → ∀ (tags : Nat) (sqrts : List OxI.QR) (r :
+        FlatJet6),
+        (∀ x, (tBox b).mem x → (tBox root).mem x) →
+        tagOk idx tags = true →
+        pEvalRootFlat56 (mkFlatBox56 b) (mk tags sqrts) = some r →
+        mk tags sqrts ≠ [] →
+        ∃ ff fs, FoldI evalLpFunI (mk tags sqrts) [] = some (ff :: fs) ∧
+          (∀ x, (tBox b).mem x → ff x = F x)
+
+private abbrev FlatSimSoundOn (mkDags : FlatSimDags) (Fs : FlatSimFunctions)
+    (tagOk : Nat → Nat → Bool) (guard : Option LpGuard) (root : CBox6)
+    (tree : SimTreeL2Plus) : Prop :=
+  ∀ (symPairs : List (Fin 6 × Fin 6)) (cur : CBox6),
+    (∀ x, (tBox cur).mem x → (tBox root).mem x) →
+    simTreeTagOk tagOk tree = true →
+    checkSimTreeFlat56 mkDags guard symPairs cur tree = true →
+    ∀ x, (tBox cur).mem x → (∀ p ∈ symPairs, x p.1 ≤ x p.2) → guardActive guard x →
+      ∃ F ∈ Fs, 0 < F x
+
+private theorem simFlat_monoPin_sound
+    (mkDags : FlatSimDags) (Fs : FlatSimFunctions) (tagOk : Nat → Nat → Bool)
+    (guard : Option LpGuard) (root : CBox6) (hlen : mkDags.length = Fs.length)
+    (hspec : FlatSimSpec mkDags Fs tagOk root)
+    (dim : Fin 6) (toHi : Bool) (tags : Nat) (sqrts : List OxI.QR) (child : SimTreeL2Plus)
+    (ih : FlatSimSoundOn mkDags Fs tagOk guard root child)
+    : FlatSimSoundOn mkDags Fs tagOk guard root (.monoPin dim toHi tags sqrts child) := by
+  intro symPairs cur hsub htok hchk x hx hsym hact
+  simp only [simTreeTagOk, Bool.and_eq_true] at htok
+  unfold checkSimTreeFlat56 at hchk
+  cases mkDags with
+  | nil => cases hchk
+  | cons mk rest =>
+    cases rest with
+    | cons _ _ => cases hchk
+    | nil =>
+      dsimp only at hchk; split at hchk
+      · rename_i hstep; rw [Bool.and_eq_true] at hstep; obtain ⟨hgsafe, hmstep⟩ := hstep
+        cases Fs with
+        | nil => simp at hlen
+        | cons F restF =>
+          cases restF with
+          | cons _ _ => simp at hlen
+          | nil =>
+            have hev := hspec 0 mk F rfl rfl
+            unfold checkMonoStepFlat56 at hmstep
+            cases hv : boxValidB cur.lo cur.hi with
+            | false => simp [hv] at hmstep
+            | true =>
+              simp only [hv, ↓reduceIte] at hmstep
+              cases hr : sEvalRoot56 false lpLit7S56 (mkSBox56 cur) (mk tags sqrts) with
+              | none => rw [hr] at hmstep; cases hmstep
+              | some r =>
+                rw [hr] at hmstep
+                have hne : mk tags sqrts ≠ [] := V2Sound.sEvalRoot56_ne_nil hr
+                have hr' : pEvalRootFlat56 (mkFlatBox56 cur) (mk tags sqrts) = some
+                  (sJetToFlatJet6 r) := by
+                  unfold pEvalRootFlat56; rw [flatBox56ToSBox_mkFlatBox56 hv, hr]
+                obtain ⟨ff, fs, hfold, hff⟩ := hev cur hv tags sqrts (sJetToFlatJet6 r) hsub
+                  htok.1 hr' hne
+                rw [foldI_evalLpFunI_eq_foldV2] at hfold
+                have hAE := V2Sound.sEvalRoot56_sound (V2Sound.mkSBox56_ok hv) lpLit7S56_sound
+                  hfold hr
+                have hle := sCheckMonoDir56_sound hv hAE dim toHi hmstep x hx
+                set x' := Function.update x dim (if toHi then (qrToQ (cur.hi dim) : ℝ) else (qrToQ
+                  (cur.lo dim) : ℝ))
+                have hx' := fj56_boxPinFace_mem hx dim toHi
+                have hsub' : ∀ y, (tBox (boxPinFace cur dim toHi)).mem y → (tBox root).mem y :=
+                  fun y hy => hsub y (fj56_boxPinFace_sub hv dim toHi y hy)
+                set nsp := symPairs.filter (fun p => if toHi then p.1 != dim else p.2 != dim)
+                have hsym' : ∀ p ∈ nsp, x' p.1 ≤ x' p.2 := by
+                  cases toHi
+                  · simp only [nsp, Bool.false_eq_true, ↓reduceIte] at x' ⊢; exact
+                    fj56_symPairs_update_lo hsym dim (hx dim).1
+                  · simp only [nsp, ↓reduceIte] at x' ⊢
+                    exact fj56_symPairs_update_hi hsym dim (hx dim).2
+                have hact' := guardMonoSafeB_sound guard cur dim toHi x hx hact hgsafe
+                obtain ⟨F', hF'mem, hF'pos⟩ := ih nsp (boxPinFace cur dim toHi) hsub' htok.2 hchk
+                  x' hx' hsym' hact'
+                simp only [List.mem_singleton] at hF'mem; subst hF'mem
+                have h1 := hff x' (fj56_boxPinFace_sub hv dim toHi x' hx'); have h2 := hff x hx
+                exact ⟨F', List.mem_singleton.mpr rfl, by linarith⟩
+      · cases hchk
+
+private theorem simFlat_concaveSplit_sound
+    (mkDags : FlatSimDags) (Fs : FlatSimFunctions) (tagOk : Nat → Nat → Bool)
+    (guard : Option LpGuard) (root : CBox6) (hlen : mkDags.length = Fs.length)
+    (hspec : FlatSimSpec mkDags Fs tagOk root)
+    (dim : Fin 6) (tags : Nat) (sqrts : List OxI.QR) (loChild hiChild : SimTreeL2Plus)
+    (ihLo : FlatSimSoundOn mkDags Fs tagOk guard root loChild)
+    (ihHi : FlatSimSoundOn mkDags Fs tagOk guard root hiChild)
+    : FlatSimSoundOn mkDags Fs tagOk guard root (.concaveSplit dim tags sqrts loChild hiChild) := by
+  intro symPairs cur hsub htok hchk x hx hsym hact
+  simp only [simTreeTagOk, Bool.and_eq_true] at htok
+  unfold checkSimTreeFlat56 at hchk
+  cases mkDags with
+  | nil => cases hchk
+  | cons mk rest =>
+    cases rest with
+    | cons _ _ => cases hchk
+    | nil =>
+      dsimp only at hchk; split at hchk
+      · rename_i hstep; rw [Bool.and_eq_true] at hstep hchk
+        obtain ⟨hgsafe, hcstep⟩ := hstep; obtain ⟨hchkLo, hchkHi⟩ := hchk
+        cases Fs with
+        | nil => simp at hlen
+        | cons F restF =>
+          cases restF with
+          | cons _ _ => simp at hlen
+          | nil =>
+            have hev := hspec 0 mk F rfl rfl
+            unfold checkConcaveStepFlat56 at hcstep
+            cases hv : boxValidB cur.lo cur.hi with
+            | false => simp [hv] at hcstep
+            | true =>
+              simp only [hv, ↓reduceIte] at hcstep
+              cases hr : sEvalRoot56 false lpLit7S56 (mkSBox56 cur) (mk tags sqrts) with
+              | none => rw [hr] at hcstep; cases hcstep
+              | some r =>
+                rw [hr] at hcstep
+                have hne : mk tags sqrts ≠ [] := V2Sound.sEvalRoot56_ne_nil hr
+                have hr' : pEvalRootFlat56 (mkFlatBox56 cur) (mk tags sqrts) = some
+                  (sJetToFlatJet6 r) := by
+                  unfold pEvalRootFlat56; rw [flatBox56ToSBox_mkFlatBox56 hv, hr]
+                obtain ⟨ff, fs, hfold, hff⟩ := hev cur hv tags sqrts (sJetToFlatJet6 r) hsub
+                  htok.1.1 hr' hne
+                rw [foldI_evalLpFunI_eq_foldV2] at hfold
+                have hAE := V2Sound.sEvalRoot56_sound (V2Sound.mkSBox56_ok hv) lpLit7S56_sound
+                  hfold hr
+                have hmin := V2Sound.sCheckConcave56_sound hAE dim hcstep x hx
+                rw [qrToQ_v2Sound_eq] at hmin
+                set xLo := Function.update x dim (qrToQ (cur.lo dim) : ℝ)
+                set xHi := Function.update x dim (qrToQ (cur.hi dim) : ℝ)
+                have hxLo := fj56_boxPinFace_mem hx dim false
+                have hxHi := fj56_boxPinFace_mem hx dim true
+                have hsubLo : ∀ y, (tBox (boxPinFace cur dim false)).mem y → (tBox root).mem y :=
+                  fun y hy => hsub y (fj56_boxPinFace_sub hv dim false y hy)
+                have hsubHi : ∀ y, (tBox (boxPinFace cur dim true)).mem y → (tBox root).mem y :=
+                  fun y hy => hsub y (fj56_boxPinFace_sub hv dim true y hy)
+                have hactLo := guardConcSafeB_sound guard cur dim false x hx hact hgsafe
+                have hactHi := guardConcSafeB_sound guard cur dim true x hx hact hgsafe
+                obtain ⟨FLo, hFLoMem, hFLoPos⟩ := ihLo (symPairs.filter (fun p => p.2 != dim))
+                  (boxPinFace cur dim false) hsubLo htok.1.2 hchkLo xLo hxLo
+                    (fj56_symPairs_update_lo hsym dim (hx dim).1) hactLo
+                obtain ⟨FHi, hFHiMem, hFHiPos⟩ := ihHi (symPairs.filter (fun p => p.1 != dim))
+                  (boxPinFace cur dim true) hsubHi htok.2 hchkHi xHi hxHi (fj56_symPairs_update_hi
+                    hsym dim (hx dim).2) hactHi
+                simp only [List.mem_singleton] at hFLoMem hFHiMem; subst hFLoMem; subst hFHiMem
+                have h1 := hff xLo (fj56_boxPinFace_sub hv dim false xLo hxLo)
+                have h2 := hff xHi (fj56_boxPinFace_sub hv dim true xHi hxHi)
+                have h3 := hff x hx
+                have hltmin : 0 < min (ff xLo) (ff xHi) := lt_min (by linarith) (by linarith)
+                exact ⟨FHi, List.mem_singleton.mpr rfl, by linarith⟩
+      · cases hchk
+
 /-- **Master `SimTreeL2Plus` `Flat56` Soundness** (exact drop-in replacement for
 `checkSimTreeL2Plus_sound`, using `2^56` flat fixed-point jets!). -/
 theorem checkSimTreeFlat56_sound
@@ -1118,62 +1290,8 @@ theorem checkSimTreeFlat56_sound
         · simp only [h, ↓reduceIte]; exact hx i
       exact ihr symPairs (boxSplitRight cur dim cut) hsubR htok.2 hchkR x hxR hsym hact
   | monoPin dim toHi tags sqrts child ih =>
-    intro symPairs cur hsub htok hchk x hx hsym hact
-    simp only [simTreeTagOk, Bool.and_eq_true] at htok
-    unfold checkSimTreeFlat56 at hchk
-    cases mkDags with
-    | nil => cases hchk
-    | cons mk rest =>
-      cases rest with
-      | cons _ _ => cases hchk
-      | nil =>
-        dsimp only at hchk; split at hchk
-        · rename_i hstep; rw [Bool.and_eq_true] at hstep; obtain ⟨hgsafe, hmstep⟩ := hstep
-          cases Fs with
-          | nil => simp at hlen
-          | cons F restF =>
-            cases restF with
-            | cons _ _ => simp at hlen
-            | nil =>
-              have hev := hspec 0 mk F rfl rfl
-              unfold checkMonoStepFlat56 at hmstep
-              cases hv : boxValidB cur.lo cur.hi with
-              | false => simp [hv] at hmstep
-              | true =>
-                simp only [hv, ↓reduceIte] at hmstep
-                cases hr : sEvalRoot56 false lpLit7S56 (mkSBox56 cur) (mk tags sqrts) with
-                | none => rw [hr] at hmstep; cases hmstep
-                | some r =>
-                  rw [hr] at hmstep
-                  have hne : mk tags sqrts ≠ [] := V2Sound.sEvalRoot56_ne_nil hr
-                  have hr' : pEvalRootFlat56 (mkFlatBox56 cur) (mk tags sqrts) = some
-                    (sJetToFlatJet6 r) := by
-                    unfold pEvalRootFlat56; rw [flatBox56ToSBox_mkFlatBox56 hv, hr]
-                  obtain ⟨ff, fs, hfold, hff⟩ := hev cur hv tags sqrts (sJetToFlatJet6 r) hsub
-                    htok.1 hr' hne
-                  rw [foldI_evalLpFunI_eq_foldV2] at hfold
-                  have hAE := V2Sound.sEvalRoot56_sound (V2Sound.mkSBox56_ok hv) lpLit7S56_sound
-                    hfold hr
-                  have hle := sCheckMonoDir56_sound hv hAE dim toHi hmstep x hx
-                  set x' := Function.update x dim (if toHi then (qrToQ (cur.hi dim) : ℝ) else (qrToQ
-                    (cur.lo dim) : ℝ))
-                  have hx' := fj56_boxPinFace_mem hx dim toHi
-                  have hsub' : ∀ y, (tBox (boxPinFace cur dim toHi)).mem y → (tBox root).mem y :=
-                    fun y hy => hsub y (fj56_boxPinFace_sub hv dim toHi y hy)
-                  set nsp := symPairs.filter (fun p => if toHi then p.1 != dim else p.2 != dim)
-                  have hsym' : ∀ p ∈ nsp, x' p.1 ≤ x' p.2 := by
-                    cases toHi
-                    · simp only [nsp, Bool.false_eq_true, ↓reduceIte] at x' ⊢; exact
-                      fj56_symPairs_update_lo hsym dim (hx dim).1
-                    · simp only [nsp, ↓reduceIte] at x' ⊢; exact fj56_symPairs_update_hi hsym dim
-                      (hx dim).2
-                  have hact' := guardMonoSafeB_sound guard cur dim toHi x hx hact hgsafe
-                  obtain ⟨F', hF'mem, hF'pos⟩ := ih nsp (boxPinFace cur dim toHi) hsub' htok.2 hchk
-                    x' hx' hsym' hact'
-                  simp only [List.mem_singleton] at hF'mem; subst hF'mem
-                  have h1 := hff x' (fj56_boxPinFace_sub hv dim toHi x' hx'); have h2 := hff x hx
-                  exact ⟨F', List.mem_singleton.mpr rfl, by linarith⟩
-        · cases hchk
+    exact simFlat_monoPin_sound mkDags Fs tagOk guard root hlen hspec dim toHi tags sqrts child
+      ih
   | simMonoPin dim toHi tags sqrts child ih =>
     intro symPairs cur hsub htok hchk x hx hsym hact
     simp only [simTreeTagOk, Bool.and_eq_true] at htok
@@ -1194,8 +1312,8 @@ theorem checkSimTreeFlat56_sound
         set nsp := symPairs.filter (fun p => if toHi then p.1 != dim else p.2 != dim)
         have hsym' : ∀ p ∈ nsp, x' p.1 ≤ x' p.2 := by
           cases toHi
-          · simp only [nsp, Bool.false_eq_true, ↓reduceIte] at x' ⊢; exact fj56_symPairs_update_lo
-            hsym dim (hx dim).1
+          · simp only [nsp, Bool.false_eq_true, ↓reduceIte] at x' ⊢
+            exact fj56_symPairs_update_lo hsym dim (hx dim).1
           · simp only [nsp, ↓reduceIte] at x' ⊢; exact fj56_symPairs_update_hi hsym dim (hx dim).2
         have hact' := guardMonoSafeB_sound guard cur dim toHi x hx hact hgsafe
         obtain ⟨_, hm, _⟩ := ih nsp (boxPinFace cur dim toHi) hsub' htok.2 hchk x' hx' hsym' hact'
@@ -1211,8 +1329,8 @@ theorem checkSimTreeFlat56_sound
         set nsp := symPairs.filter (fun p => if toHi then p.1 != dim else p.2 != dim)
         have hsym' : ∀ p ∈ nsp, x' p.1 ≤ x' p.2 := by
           cases toHi
-          · simp only [nsp, Bool.false_eq_true, ↓reduceIte] at x' ⊢; exact fj56_symPairs_update_lo
-            hsym dim (hx dim).1
+          · simp only [nsp, Bool.false_eq_true, ↓reduceIte] at x' ⊢
+            exact fj56_symPairs_update_lo hsym dim (hx dim).1
           · simp only [nsp, ↓reduceIte] at x' ⊢; exact fj56_symPairs_update_hi hsym dim (hx dim).2
         have hact' := guardMonoSafeB_sound guard cur dim toHi x hx hact hgsafe
         obtain ⟨F', hF'mem, hF'pos⟩ := ih nsp (boxPinFace cur dim toHi) hsub' htok.2 hchk x' hx'
@@ -1242,69 +1360,8 @@ theorem checkSimTreeFlat56_sound
           exact ⟨F', hF'mem, by linarith⟩
     · cases hchk
   | concaveSplit dim tags sqrts loChild hiChild ihLo ihHi =>
-    intro symPairs cur hsub htok hchk x hx hsym hact
-    simp only [simTreeTagOk, Bool.and_eq_true] at htok
-    unfold checkSimTreeFlat56 at hchk
-    cases mkDags with
-    | nil => cases hchk
-    | cons mk rest =>
-      cases rest with
-      | cons _ _ => cases hchk
-      | nil =>
-        dsimp only at hchk; split at hchk
-        · rename_i hstep; rw [Bool.and_eq_true] at hstep hchk
-          obtain ⟨hgsafe, hcstep⟩ := hstep; obtain ⟨hchkLo, hchkHi⟩ := hchk
-          cases Fs with
-          | nil => simp at hlen
-          | cons F restF =>
-            cases restF with
-            | cons _ _ => simp at hlen
-            | nil =>
-              have hev := hspec 0 mk F rfl rfl
-              unfold checkConcaveStepFlat56 at hcstep
-              cases hv : boxValidB cur.lo cur.hi with
-              | false => simp [hv] at hcstep
-              | true =>
-                simp only [hv, ↓reduceIte] at hcstep
-                cases hr : sEvalRoot56 false lpLit7S56 (mkSBox56 cur) (mk tags sqrts) with
-                | none => rw [hr] at hcstep; cases hcstep
-                | some r =>
-                  rw [hr] at hcstep
-                  have hne : mk tags sqrts ≠ [] := V2Sound.sEvalRoot56_ne_nil hr
-                  have hr' : pEvalRootFlat56 (mkFlatBox56 cur) (mk tags sqrts) = some
-                    (sJetToFlatJet6 r) := by
-                    unfold pEvalRootFlat56; rw [flatBox56ToSBox_mkFlatBox56 hv, hr]
-                  obtain ⟨ff, fs, hfold, hff⟩ := hev cur hv tags sqrts (sJetToFlatJet6 r) hsub
-                    htok.1.1 hr' hne
-                  rw [foldI_evalLpFunI_eq_foldV2] at hfold
-                  have hAE := V2Sound.sEvalRoot56_sound (V2Sound.mkSBox56_ok hv) lpLit7S56_sound
-                    hfold hr
-                  have hmin := V2Sound.sCheckConcave56_sound hAE dim hcstep x hx
-                  rw [show V2Sound.qrToQ = qrToQ from funext fun q => by rw
-                    [Kepler.Nli.Engines.OxCompact.qrToQ_def]; rfl] at hmin
-                  set xLo := Function.update x dim (qrToQ (cur.lo dim) : ℝ)
-                  set xHi := Function.update x dim (qrToQ (cur.hi dim) : ℝ)
-                  have hxLo := fj56_boxPinFace_mem hx dim false
-                  have hxHi := fj56_boxPinFace_mem hx dim true
-                  have hsubLo : ∀ y, (tBox (boxPinFace cur dim false)).mem y → (tBox root).mem y :=
-                    fun y hy => hsub y (fj56_boxPinFace_sub hv dim false y hy)
-                  have hsubHi : ∀ y, (tBox (boxPinFace cur dim true)).mem y → (tBox root).mem y :=
-                    fun y hy => hsub y (fj56_boxPinFace_sub hv dim true y hy)
-                  have hactLo := guardConcSafeB_sound guard cur dim false x hx hact hgsafe
-                  have hactHi := guardConcSafeB_sound guard cur dim true x hx hact hgsafe
-                  obtain ⟨FLo, hFLoMem, hFLoPos⟩ := ihLo (symPairs.filter (fun p => p.2 != dim))
-                    (boxPinFace cur dim false) hsubLo htok.1.2 hchkLo xLo hxLo
-                      (fj56_symPairs_update_lo hsym dim (hx dim).1) hactLo
-                  obtain ⟨FHi, hFHiMem, hFHiPos⟩ := ihHi (symPairs.filter (fun p => p.1 != dim))
-                    (boxPinFace cur dim true) hsubHi htok.2 hchkHi xHi hxHi (fj56_symPairs_update_hi
-                      hsym dim (hx dim).2) hactHi
-                  simp only [List.mem_singleton] at hFLoMem hFHiMem; subst hFLoMem; subst hFHiMem
-                  have h1 := hff xLo (fj56_boxPinFace_sub hv dim false xLo hxLo)
-                  have h2 := hff xHi (fj56_boxPinFace_sub hv dim true xHi hxHi)
-                  have h3 := hff x hx
-                  have hltmin : 0 < min (ff xLo) (ff xHi) := lt_min (by linarith) (by linarith)
-                  exact ⟨FHi, List.mem_singleton.mpr rfl, by linarith⟩
-        · cases hchk
+    exact simFlat_concaveSplit_sound mkDags Fs tagOk guard root hlen hspec dim tags sqrts
+      loChild hiChild ihLo ihHi
   | symPrune a b =>
     intro symPairs cur _ _ hchk x hx hsym _
     unfold checkSimTreeFlat56 at hchk; rw [Bool.and_eq_true] at hchk

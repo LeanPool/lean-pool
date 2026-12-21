@@ -190,7 +190,6 @@ private theorem omkH_approx_endpoint {y1 y2 y3 : ℝ} {x3Num : Int}
         (omkH (rhoApprox y1) (rhoApprox y2) y1 y2 y3 + (3 / 2 : ℝ) * (y2 * y2 - y3 * y3) + (3 / 2 :
           ℝ)) := by
     rw [polyOmkH]
-    dsimp only
     simp only [c_evalPoly_add, c_evalPoly_sub, c_evalPoly_mul, c_evalPoly_neg,
       c_evalPoly_const, c_evalPoly_pDeltaX4, c_evalPoly_pUpsX, c_evalPoly_pSq, pLin,
       c_evalPoly_var]
@@ -244,34 +243,49 @@ private theorem omkH_exact_ge {y1 y2 y3 : ℝ}
   have he1 := rho_approx_err h1
   have he2 := rho_approx_err h2
   set x1 := y1 * y1; set x2 := y2 * y2; set x3 := y3 * y3
-  have hx1 : 4 ≤ x1 ∧ x1 ≤ 7 := ⟨by nlinarith, by nlinarith⟩
-  have hx2 : 4 ≤ x2 ∧ x2 ≤ 7 := ⟨by nlinarith, by nlinarith⟩
-  have hx3 : 4 ≤ x3 ∧ x3 ≤ 7 := ⟨by nlinarith, by nlinarith⟩
+  have hx1 : 4 ≤ x1 ∧ x1 ≤ 7 := by
+    dsimp only [x1]
+    constructor <;> nlinarith only [h1.1, h1.2]
+  have hx2 : 4 ≤ x2 ∧ x2 ≤ 7 := by
+    dsimp only [x2]
+    constructor <;> nlinarith only [h2.1, h2.2]
+  have hx3 : 4 ≤ x3 ∧ x3 ≤ 7 := by
+    dsimp only [x3]
+    constructor <;> nlinarith only [h3.1, h3.2]
   set u := upsX x1 x2 4
-  have hu : 40 ≤ u := by unfold u upsX; nlinarith
+  have hu : 40 ≤ u := by
+    unfold u upsX
+    nlinarith only [hx1.1, hx1.2, hx2.1, hx2.2]
   have hd4_1 : |deltaX4 x1 x2 x3 4 4 4| ≤ 100 := by
-    unfold deltaX4; rw [abs_le]; constructor <;> nlinarith
+    unfold deltaX4
+    rw [abs_le]
+    constructor <;> nlinarith only [hx1.1, hx1.2, hx2.1, hx2.2, hx3.1, hx3.2]
   have hd4_2 : |deltaX4 x2 x3 x1 4 4 4| ≤ 100 := by
-    unfold deltaX4; rw [abs_le]; constructor <;> nlinarith
+    unfold deltaX4
+    rw [abs_le]
+    constructor <;> nlinarith only [hx1.1, hx1.2, hx2.1, hx2.2, hx3.1, hx3.2]
   set c1 := (x1 - x2) + (x2 + 4 - x1) * deltaX4 x1 x2 x3 4 4 4 * u⁻¹
   set c2 := (y1 * y2⁻¹) * (-(x2 - x3 + 4) + (x2 + 4 - x1) * deltaX4 x2 x3 x1 4 4 4 * u⁻¹)
   have huinv : 0 ≤ u⁻¹ ∧ u⁻¹ ≤ 1 / 40 := ⟨inv_nonneg.mpr (by linarith),
     by rw [inv_le_comm₀ (by linarith) (by norm_num)]; linarith⟩
   have hq1 : |deltaX4 x1 x2 x3 4 4 4 * u⁻¹| ≤ 100 / 40 := by
     rw [abs_mul, abs_of_nonneg huinv.1]
-    nlinarith [abs_nonneg (deltaX4 x1 x2 x3 4 4 4)]
+    nlinarith only [hd4_1, huinv.1, huinv.2, abs_nonneg (deltaX4 x1 x2 x3 4 4 4)]
   have hq2 : |deltaX4 x2 x3 x1 4 4 4 * u⁻¹| ≤ 100 / 40 := by
     rw [abs_mul, abs_of_nonneg huinv.1]
-    nlinarith [abs_nonneg (deltaX4 x2 x3 x1 4 4 4)]
+    nlinarith only [hd4_2, huinv.1, huinv.2, abs_nonneg (deltaX4 x2 x3 x1 4 4 4)]
   have hw : 0 ≤ x2 + 4 - x1 ∧ x2 + 4 - x1 ≤ 7 := ⟨by linarith, by linarith⟩
   have hc1 : |c1| ≤ 21 := by
     have ha : |x1 - x2| ≤ 3 := by rw [abs_le]; constructor <;> linarith
     have hb : |(x2 + 4 - x1) * (deltaX4 x1 x2 x3 4 4 4 * u⁻¹)| ≤ 7 * (100 / 40) := by
-      rw [abs_mul, abs_of_nonneg hw.1]; nlinarith [abs_nonneg (deltaX4 x1 x2 x3 4 4 4 * u⁻¹)]
-    calc |c1| = |(x1 - x2) + (x2 + 4 - x1) * (deltaX4 x1 x2 x3 4 4 4 * u⁻¹)| := by dsimp [c1];
-      ring_nf
+      rw [abs_mul, abs_of_nonneg hw.1]
+      exact mul_le_mul hw.2 hq1 (abs_nonneg _) (by norm_num)
+    calc
+      |c1| = |(x1 - x2) + (x2 + 4 - x1) * (deltaX4 x1 x2 x3 4 4 4 * u⁻¹)| := by
+        dsimp [c1]
+        ring_nf
       _ ≤ |x1 - x2| + |(x2 + 4 - x1) * (deltaX4 x1 x2 x3 4 4 4 * u⁻¹)| := abs_add_le _ _
-      _ ≤ 21 := by linarith
+      _ ≤ 21 := by linarith only [ha, hb]
   have hyr : 0 ≤ y1 * y2⁻¹ ∧ y1 * y2⁻¹ ≤ 2 := ⟨by
       have hy1p : 0 < y1 := by linarith
       have hy2p : 0 < y2 := by linarith
@@ -280,27 +294,32 @@ private theorem omkH_exact_ge {y1 y2 y3 : ℝ}
   have hc2 : |c2| ≤ 50 := by
     have ha : |-(x2 - x3 + 4)| ≤ 7 := by rw [abs_le]; constructor <;> linarith
     have hb : |(x2 + 4 - x1) * (deltaX4 x2 x3 x1 4 4 4 * u⁻¹)| ≤ 7 * (100 / 40) := by
-      rw [abs_mul, abs_of_nonneg hw.1]; nlinarith [abs_nonneg (deltaX4 x2 x3 x1 4 4 4 * u⁻¹)]
+      rw [abs_mul, abs_of_nonneg hw.1]
+      exact mul_le_mul hw.2 hq2 (abs_nonneg _) (by norm_num)
     have hsum : |-(x2 - x3 + 4) + (x2 + 4 - x1) * deltaX4 x2 x3 x1 4 4 4 * u⁻¹| ≤ 25 := by
       have h1' := abs_add_le (-(x2 - x3 + 4)) ((x2 + 4 - x1) * (deltaX4 x2 x3 x1 4 4 4 * u⁻¹))
       rw [show (x2 + 4 - x1) * deltaX4 x2 x3 x1 4 4 4 * u⁻¹ = (x2 + 4 - x1) * (deltaX4 x2 x3 x1 4 4
         4 * u⁻¹) by ring]
-      linarith
+      linarith only [ha, hb, h1']
     rw [show c2 = (y1 * y2⁻¹) * (-(x2 - x3 + 4) + (x2 + 4 - x1) * deltaX4 x2 x3 x1 4 4 4 * u⁻¹) from
       rfl,
       abs_mul, abs_of_nonneg hyr.1]
-    nlinarith [abs_nonneg (-(x2 - x3 + 4) + (x2 + 4 - x1) * deltaX4 x2 x3 x1 4 4 4 * u⁻¹)]
+    simpa only [show (2 : ℝ) * 25 = 50 by norm_num] using
+      mul_le_mul hyr.2 hsum (abs_nonneg _) (by norm_num : (0 : ℝ) ≤ 2)
   have hdiff : omkH (rho y1) (rho y2) y1 y2 y3 - omkH (rhoApprox y1) (rhoApprox y2) y1 y2 y3 =
       (rho y1 - rhoApprox y1) * c1 + (rho y2 - rhoApprox y2) * c2 := by
     unfold omkH; dsimp only [c1, c2, x1, x2, x3, u]; ring
   have herr : |(rho y1 - rhoApprox y1) * c1 + (rho y2 - rhoApprox y2) * c2| ≤ 71 / 1000 := by
     have h1' : |(rho y1 - rhoApprox y1) * c1| ≤ (1 / 1000) * 21 := by
-      rw [abs_mul]; nlinarith [abs_nonneg (rho y1 - rhoApprox y1), abs_nonneg c1]
+      rw [abs_mul]
+      exact mul_le_mul he1 hc1 (abs_nonneg _) (by norm_num)
     have h2' : |(rho y2 - rhoApprox y2) * c2| ≤ (1 / 1000) * 50 := by
-      rw [abs_mul]; nlinarith [abs_nonneg (rho y2 - rhoApprox y2), abs_nonneg c2]
-    linarith [abs_add_le ((rho y1 - rhoApprox y1) * c1) ((rho y2 - rhoApprox y2) * c2)]
+      rw [abs_mul]
+      exact mul_le_mul he2 hc2 (abs_nonneg _) (by norm_num)
+    linarith only [h1', h2',
+      abs_add_le ((rho y1 - rhoApprox y1) * c1) ((rho y2 - rhoApprox y2) * c2)]
   have hlow := (abs_le.mp herr).1
-  linarith
+  linarith only [happrox, hdiff, hlow]
 
 private theorem dirtyDeriv_pos_omk {y1 y2 y3 : ℝ}
     (h1 : 2 ≤ y1 ∧ y1 ≤ 63 / 25) (h2 : 2 ≤ y2 ∧ y2 ≤ 63 / 25) (h3 : 2 ≤ y3 ∧ y3 ≤ 63 / 25) :
@@ -354,9 +373,11 @@ private theorem taum_y1_ge_2 {y1 y2 y3 : ℝ}
     taum 2 y2 y3 2 2 2 ≤ taum y1 y2 y3 2 2 2 := by
   have hmon := taumCombo_monoOn_y1_alg 0 2 (63 / 25) y2 y3 2 2 2 (by linarith) (by linarith) (by
     norm_num)
-    (fun c hc => ⟨by linarith [deltaY_pos_of_252 (y1 := c) (y2 := y2) (y3 := y3) (y4 := 2) (y5 := 2)
-        (y6 := 2) hc h2 h3 ⟨by norm_num, by norm_num⟩ ⟨by norm_num, by norm_num⟩ ⟨by norm_num, by
-        norm_num⟩],
+    (fun c hc => ⟨by
+        have hD := deltaY_pos_of_252 (y1 := c) (y2 := y2) (y3 := y3)
+          (y4 := 2) (y5 := 2) (y6 := 2) hc h2 h3
+          ⟨by norm_num, by norm_num⟩ ⟨by norm_num, by norm_num⟩ ⟨by norm_num, by norm_num⟩
+        linarith,
       upsX_pos_of_tri (by linarith [hc.1]) (by linarith [h2.1]) (by norm_num) (by linarith [hc.1,
         h2.1]) (by linarith [hc.2, h2.1]) (by linarith [hc.1, h2.2]),
       upsX_pos_of_tri (by linarith [hc.1]) (by linarith [h3.1]) (by norm_num) (by linarith [hc.1,

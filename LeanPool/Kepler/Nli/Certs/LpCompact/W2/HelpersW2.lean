@@ -90,8 +90,7 @@ theorem deltaY_pos_252_30_4 {y1 y2 y3 y4 y5 y6 : ℝ}
   refine deltaX_pos_of_allCornersDeltaXZ 10000
     40000 63504 40000 63504 40000 63504 40000 90000 40000 63504 40000 63504
     (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
-    (by decide) ?_ ?_ ?_ ?_ ?_ ?_ <;> constructor <;> (first | (norm_num; done) | (norm_num;
-      nlinarith))
+    (by decide) ?_ ?_ ?_ ?_ ?_ ?_ <;> constructor <;> norm_num <;> nlinarith
 
 /-- `deltaY > 0` on `[2, 2.52]^4 × [2, 2828427124747/10^12]^2`. -/
 theorem deltaY_pos_252_s8_56 {y1 y2 y3 y4 y5 y6 : ℝ}
@@ -104,8 +103,7 @@ theorem deltaY_pos_252_s8_56 {y1 y2 y3 y4 y5 y6 : ℝ}
   refine deltaX_pos_of_allCornersDeltaXZ 10000
     40000 63504 40000 63504 40000 63504 40000 63504 40000 80001 40000 80001
     (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
-    (by decide) ?_ ?_ ?_ ?_ ?_ ?_ <;> constructor <;> (first | (norm_num; done) | (norm_num;
-      nlinarith))
+    (by decide) ?_ ?_ ?_ ?_ ?_ ?_ <;> constructor <;> norm_num <;> nlinarith
 
 theorem twoEulerAY_pos_wide {y1 y2 y3 y4 y5 y6 : ℝ}
     (h1 : 2 ≤ y1 ∧ y1 ≤ 63 / 25) (h2 : 2 ≤ y2 ∧ y2 ≤ 63 / 25)
@@ -190,12 +188,15 @@ theorem deltaX4_pos_of_cornersZ (S : Int) (hS : 0 < (S : ℝ))
         ℝ) / S) := by
     intro a1 h1 a2 h2 a3 h3 a4 h4 a5 h5 a6 h6
     unfold allCornersD4PosZ at hok; simp only [List.all_eq_true, decide_eq_true_eq] at hok
-    have hr : (0 : ℝ) < (d4CornerZ a1 a2 a3 a4 a5 a6 : ℝ) := by exact_mod_cast hok a1 h1 a2 h2 a3 h3
-      a4 h4 a5 h5 a6 h6
+    have hr : (0 : ℝ) < (d4CornerZ a1 a2 a3 a4 a5 a6 : ℝ) := by
+      exact_mod_cast hok a1 h1 a2 h2 a3 h3 a4 h4 a5 h5 a6 h6
     rw [show deltaX4 ((a1 : ℝ) / S) ((a2 : ℝ) / S) ((a3 : ℝ) / S) ((a4 : ℝ) / S) ((a5 : ℝ) / S) ((a6
       : ℝ) / S) =
-        (d4CornerZ a1 a2 a3 a4 a5 a6 : ℝ) / ((S : ℝ) * (S : ℝ)) by unfold deltaX4 d4CornerZ;
-          push_cast; field_simp [ne_of_gt hS]; ring]
+        (d4CornerZ a1 a2 a3 a4 a5 a6 : ℝ) / ((S : ℝ) * (S : ℝ)) by
+          unfold deltaX4 d4CornerZ
+          push_cast
+          field_simp [ne_of_gt hS]
+          ring]
     exact div_pos hr (mul_pos hS hS)
   have h1 : ∀ a2 ∈ [l2, u2], ∀ a3 ∈ [l3, u3], ∀ a4 ∈ [l4, u4], ∀ a5 ∈ [l5, u5], ∀ a6 ∈ [l6, u6],
       0 < deltaX4 x1 ((a2 : ℝ) / S) ((a3 : ℝ) / S) ((a4 : ℝ) / S) ((a5 : ℝ) / S) ((a6 : ℝ) / S) :=
@@ -239,8 +240,7 @@ theorem deltaX4_pos_7931_k0 {y1 y2 y3 y4 y5 y6 : ℝ}
     0 < deltaX4 (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) := by
   refine deltaX4_pos_of_cornersZ 10000 (by norm_num)
     40000 63504 40000 63504 40000 63504 40000 63504 63504 80001 63504 80001
-    (by decide) ?_ ?_ ?_ ?_ ?_ ?_ <;> constructor <;> (first | (norm_num; done) | (norm_num;
-      nlinarith))
+    (by decide) ?_ ?_ ?_ ?_ ?_ ?_ <;> constructor <;> norm_num <;> nlinarith
 
 theorem deltaX4_pos_8248_k1 {y1 y2 y3 y4 y5 y6 : ℝ}
     (h1 : 2 ≤ y1 ∧ y1 ≤ 63 / 25) (h2 : 2 ≤ y2 ∧ y2 ≤ 63 / 25)
@@ -250,8 +250,7 @@ theorem deltaX4_pos_8248_k1 {y1 y2 y3 y4 y5 y6 : ℝ}
   subst h5
   refine deltaX4_pos_of_cornersZ 10000 (by norm_num)
     40000 63504 40000 63504 40000 63504 40000 40000 40000 63504 63504 80001
-    (by decide) ?_ ?_ ?_ ?_ ?_ ?_ <;> constructor <;> (first | (norm_num; done) | (norm_num;
-      nlinarith))
+    (by decide) ?_ ?_ ?_ ?_ ?_ ?_ <;> constructor <;> norm_num <;> nlinarith
 
 theorem deltaX4_pos_8248_k2 {y1 y2 y3 y4 y5 y6 : ℝ}
     (h1 : 2 ≤ y1 ∧ y1 ≤ 63 / 25) (h2 : 2 ≤ y2 ∧ y2 ≤ 63 / 25)
@@ -261,8 +260,7 @@ theorem deltaX4_pos_8248_k2 {y1 y2 y3 y4 y5 y6 : ℝ}
   subst h5; subst h6
   refine deltaX4_pos_of_cornersZ 10000 (by norm_num)
     40000 63504 40000 63504 40000 63504 40000 40000 63504 80001 40000 40000
-    (by decide) ?_ ?_ ?_ ?_ ?_ ?_ <;> constructor <;> (first | (norm_num; done) | (norm_num;
-      nlinarith))
+    (by decide) ?_ ?_ ?_ ?_ ?_ ?_ <;> constructor <;> norm_num <;> nlinarith
 
 /-! ## 3. Symmetries (`dihY`, `rhazim`, `solY`, `taum`) -/
 
@@ -386,14 +384,17 @@ theorem dihSlot_of_cosElim {y1 y2 y3 y4 y5 y6 Lc0 rem : ℝ} {Ly : Fin 6 → ℝ
   have hd3 : 0 < deltaY y3 y1 y2 y6 y4 y5 := by
     rwa [show deltaY y3 y1 y2 y6 y4 y5 = deltaY y1 y2 y3 y4 y5 y6 by unfold deltaY deltaX; ring]
   have hu216 : 0 < upsX (y2 * y2) (y1 * y1) (y6 * y6) := by
-    rwa [show upsX (y2 * y2) (y1 * y1) (y6 * y6) = upsX (y1 * y1) (y2 * y2) (y6 * y6) by unfold
-      upsX; ring]
+    rwa [show upsX (y2 * y2) (y1 * y1) (y6 * y6) = upsX (y1 * y1) (y2 * y2) (y6 * y6) by
+      unfold upsX
+      ring]
   have hu315 : 0 < upsX (y3 * y3) (y1 * y1) (y5 * y5) := by
-    rwa [show upsX (y3 * y3) (y1 * y1) (y5 * y5) = upsX (y1 * y1) (y3 * y3) (y5 * y5) by unfold
-      upsX; ring]
+    rwa [show upsX (y3 * y3) (y1 * y1) (y5 * y5) = upsX (y1 * y1) (y3 * y3) (y5 * y5) by
+      unfold upsX
+      ring]
   have hu324 : 0 < upsX (y3 * y3) (y2 * y2) (y4 * y4) := by
-    rwa [show upsX (y3 * y3) (y2 * y2) (y4 * y4) = upsX (y2 * y2) (y3 * y3) (y4 * y4) by unfold
-      upsX; ring]
+    rwa [show upsX (y3 * y3) (y2 * y2) (y4 * y4) = upsX (y2 * y2) (y3 * y3) (y4 * y4) by
+      unfold upsX
+      ring]
   fin_cases slot <;> cases negSign <;> simp only [Bool.false_eq_true, ↓reduceIte]
   · exact dihY_gt_of_cosElim h1 hd hu1 hu2 (le_of_lt hL_lo) (le_of_lt hL_hi) hrem (by simpa
     [cosElimTarget, vec6] using hpos)
@@ -422,13 +423,17 @@ theorem dihSlot_of_cosElim_box {y1 y2 y3 y4 y5 y6 Lc0 rem M_up : ℝ} {Ly : Fin 
     (hrem : M_up ^ 13 / 6227020800 ≤ rem)
     (hpos : 0 < cosElimTarget slot neg Lc0 Ly rem (vec6 y1 y2 y3 y4 y5 y6)) :
     if neg then
-      (match slot.val with | 0 => dihY y1 y2 y3 y4 y5 y6 | 1 => dih2Y y1 y2 y3 y4 y5 y6 | _ => dih3Y
-        y1 y2 y3 y4 y5 y6) <
+      (match slot.val with
+      | 0 => dihY y1 y2 y3 y4 y5 y6
+      | 1 => dih2Y y1 y2 y3 y4 y5 y6
+      | _ => dih3Y y1 y2 y3 y4 y5 y6) <
         Lc0 + (y1 * Ly 0 + y2 * Ly 1 + y3 * Ly 2 + y4 * Ly 3 + y5 * Ly 4 + y6 * Ly 5)
     else
       Lc0 + (y1 * Ly 0 + y2 * Ly 1 + y3 * Ly 2 + y4 * Ly 3 + y5 * Ly 4 + y6 * Ly 5) <
-        (match slot.val with | 0 => dihY y1 y2 y3 y4 y5 y6 | 1 => dih2Y y1 y2 y3 y4 y5 y6 | _ =>
-          dih3Y y1 y2 y3 y4 y5 y6) := by
+        (match slot.val with
+        | 0 => dihY y1 y2 y3 y4 y5 y6
+        | 1 => dih2Y y1 y2 y3 y4 y5 y6
+        | _ => dih3Y y1 y2 y3 y4 y5 y6) := by
   obtain ⟨hpi_lo, hpi_hi⟩ := pi_bounds_w2
   have hsum := sum6_vec6 y1 y2 y3 y4 y5 y6 Ly
   have hL_abs : |Lc0 + ∑ i : Fin 6, vec6 y1 y2 y3 y4 y5 y6 i * Ly i - Real.pi / 2| ≤ M_up := by
@@ -485,8 +490,9 @@ theorem rhazimSlot_gt_of_rhazimCos_box {y1 y2 y3 y4 y5 y6 Lc0 rem M_up : ℝ} {L
       have := mul_le_mul_of_nonneg_right h3r (le_of_lt hr_inv); rwa [mul_assoc, hmul, mul_one] at
         this
     have habs : |L * r⁻¹ - Real.pi / 2| ≤ M_up := by rw [abs_le]; constructor <;> linarith
-    exact ⟨mul_nonneg hL_lo (le_of_lt hr_inv), by linarith, by have := pow_le_pow_left₀ (abs_nonneg
-      _) habs 13; linarith⟩
+    refine ⟨mul_nonneg hL_lo (le_of_lt hr_inv), by linarith, ?_⟩
+    have hpow := pow_le_pow_left₀ (abs_nonneg _) habs 13
+    linarith
   fin_cases slot
   · simp only [↓reduceIte] at hL_hi hM_lo hM_hi ⊢
     obtain ⟨hq0, hqpi, hqrem⟩ := hq_bounds (rho y1) (rho_pos_of_ge2 h1.1) hL_hi hM_lo hM_hi
@@ -500,8 +506,9 @@ theorem rhazimSlot_gt_of_rhazimCos_box {y1 y2 y3 y4 y5 y6 Lc0 rem M_up : ℝ} {L
     have hd2 : 0 < deltaY y2 y3 y1 y5 y6 y4 := by
       rwa [show deltaY y2 y3 y1 y5 y6 y4 = deltaY y1 y2 y3 y4 y5 y6 by unfold deltaY deltaX; ring]
     have hu216 : 0 < upsX (y2 * y2) (y1 * y1) (y6 * y6) := by
-      rwa [show upsX (y2 * y2) (y1 * y1) (y6 * y6) = upsX (y1 * y1) (y2 * y2) (y6 * y6) by unfold
-        upsX; ring]
+      rwa [show upsX (y2 * y2) (y1 * y1) (y6 * y6) = upsX (y1 * y1) (y2 * y2) (y6 * y6) by
+        unfold upsX
+        ring]
     have hres := rhazim_gt_of_rhazimCos (y1 := y2) (y2 := y3) (y3 := y1) (y4 := y5) (y5 := y6) (y6
       := y4)
       (L := L) (rem := rem) (by linarith) (rho_pos_of_ge2 h2.1) hd2 hu3 hu216 hq0 hqpi hqrem
@@ -550,9 +557,11 @@ theorem solY_of_solTan_box {y1 y2 y3 y4 y5 y6 uc0 rem U_up : ℝ} {uy : Fin 6 �
   have habs : |u| ≤ U_up := abs_le.mpr ⟨hU_lo, hU_hi⟩
   have hu_lo : -(Real.pi / 2) < u := by linarith
   have hu_hi : u < Real.pi / 2 := by linarith
-  have hr12 : |u| ^ 12 / 479001600 ≤ rem := by have := pow_le_pow_left₀ (abs_nonneg _) habs 12;
+  have hr12 : |u| ^ 12 / 479001600 ≤ rem := by
+    have hpow := pow_le_pow_left₀ (abs_nonneg _) habs 12
     linarith
-  have hr11 : |u| ^ 11 / 39916800 ≤ rem := by have := pow_le_pow_left₀ (abs_nonneg _) habs 11;
+  have hr11 : |u| ^ 11 / 39916800 ≤ rem := by
+    have hpow := pow_le_pow_left₀ (abs_nonneg _) habs 11
     linarith
   have hd := deltaY_pos_252_30_4 h1 h2 h3 ⟨h4.1, by linarith⟩ h5 h6
   have hea := twoEulerAY_pos_wide h1 h2 h3 ⟨h4.1, by linarith⟩ ⟨h5.1, by linarith⟩ ⟨h6.1, by
@@ -564,20 +573,17 @@ theorem solY_of_solTan_box {y1 y2 y3 y4 y5 y6 uc0 rem U_up : ℝ} {uy : Fin 6 �
   have hu3 := upsX_pos_tri (a := y1) (b := y3) (c := y5) (by linarith) (by linarith) (by linarith)
     (by linarith) (by linarith) (by linarith)
   cases useSq <;> cases negSign <;> simp only [Bool.false_eq_true, ↓reduceIte]
-  · exact solY_gt_of_solTan_sqrt (by linarith) (by linarith) (by linarith) hu1 hu2 hu3 hea hd hu_lo
-    hu_hi hr12 hr11
-      (by simpa [solTanTarget, Fin.sum_univ_six, vec6, hsum, u] using hpos)
-  · exact solY_lt_of_solTan_sqrt (by linarith) (by linarith) (by linarith) hu1 hu2 hu3 hea hd hu_lo
-    hu_hi hr12 hr11
-      (by simpa [solTanTarget, Fin.sum_univ_six, vec6, hsum, u] using hpos)
+  · exact solY_gt_of_solTan_sqrt (by linarith) (by linarith) (by linarith) hu1 hu2 hu3 hea hd
+      hu_lo hu_hi hr12 hr11 (by simpa [solTanTarget, Fin.sum_univ_six, vec6, hsum, u] using hpos)
+  · exact solY_lt_of_solTan_sqrt (by linarith) (by linarith) (by linarith) hu1 hu2 hu3 hea hd
+      hu_lo hu_hi hr12 hr11 (by simpa [solTanTarget, Fin.sum_univ_six, vec6, hsum, u] using hpos)
   · exact solY_gt_of_solTan_sq (by linarith) (by linarith) (by linarith) hu1 hu2 hu3 hea hd hu_lo
-    hu_hi
-      (by linarith [cosPoly10_ge_half (le_trans habs hU_lt), (hsq_ok rfl).1 rfl]) hr12 hr11
+      hu_hi (by linarith [cosPoly10_ge_half (le_trans habs hU_lt), (hsq_ok rfl).1 rfl]) hr12 hr11
       (by simpa [solTanTarget, Fin.sum_univ_six, vec6, hsum, u] using hpos)
   · exact solY_lt_of_solTan_sq (by linarith) (by linarith) (by linarith) hu1 hu2 hu3 hea hd hu_lo
-    hu_hi
-      (by obtain ⟨hulo, hrm⟩ := (hsq_ok rfl).2 rfl; linarith [sinPoly9_ge_twelfth hulo (le_trans
-        hU_hi hU_lt)]) hr12 hr11
+      hu_hi (by
+        obtain ⟨hulo, hrm⟩ := (hsq_ok rfl).2 rfl
+        linarith [sinPoly9_ge_twelfth hulo (le_trans hU_hi hU_lt)]) hr12 hr11
       (by simpa [solTanTarget, Fin.sum_univ_six, vec6, hsum, u] using hpos)
 
 /-! ## 5. Tag-Gated `eulerTaum` Soundness & Reusable Adapter Specs -/
@@ -777,10 +783,11 @@ theorem spec_eulerTaum_tagged (aDih c0 : QR) (cy : Fin 6 → QR)
   · intro sig sqrts hne; unfold gatedAdapter at hne ⊢; split_ifs at hne ⊢ with hs
     · obtain ⟨h0l, h0h, h1l, h1h, h2l, h2h⟩ := hok sig hs
       match sqrts with
-      | [s0, s1, s2, s3] => exact fold_mkEulerTaumNodes_tagged hcond hu1 hu2 hu3 hea aDih c0 cy sig
-        s0 s1 s2 s3 h0l h0h h1l h1h h2l h2h
-      | [] | [_] | [_, _] | [_, _, _] | _ :: _ :: _ :: _ :: _ :: _ => simp [mkEulerTaumAdapter] at
-        hne
+      | [s0, s1, s2, s3] =>
+        exact fold_mkEulerTaumNodes_tagged hcond hu1 hu2 hu3 hea aDih c0 cy sig
+          s0 s1 s2 s3 h0l h0h h1l h1h h2l h2h
+      | [] | [_] | [_, _] | [_, _, _] | _ :: _ :: _ :: _ :: _ :: _ =>
+        simp [mkEulerTaumAdapter] at hne
     · exact absurd rfl hne
 
 theorem eulerTaum_pos_of_treeL2Plus_tagged (aDih c0 : QR) (cy : Fin 6 → QR)
@@ -945,8 +952,10 @@ theorem fermat_slot_branch {cLin y1 y2 y3 y4 y5 y6 : ℝ} (hcne : cLin ≠ 0)
             -(1 / (y4 * y4 * Real.sqrt (deltaY y1 y2 y3 y4 y5 y6))) * uy2Core cLin y1 y2 y3 y4 y5
                 y6, ?_,
             taum_weighted_deriv_uy2 (cLin := cLin) hy1 hy2 hy3 hy4 hd hu,
-            by have : 0 < 1 / (y4 * y4 * Real.sqrt (deltaY y1 y2 y3 y4 y5 y6)) := div_pos one_pos
-              (mul_pos (mul_pos hy4 hy4) hsd); nlinarith⟩
+            by
+              have : 0 < 1 / (y4 * y4 * Real.sqrt (deltaY y1 y2 y3 y4 y5 y6)) :=
+                div_pos one_pos (mul_pos (mul_pos hy4 hy4) hsd)
+              nlinarith⟩
     filter_upwards [continuousAt_id.eventually (Ioi_mem_nhds hy4),
       (hasDerivAt_upsX_y4 y2 y3 y4).continuousAt.eventually (Ioi_mem_nhds hu)] with s hs1 hs2
     exact div_pos (mul_pos (mul_pos hy2 hy3) hs2) (mul_pos hs1 hs1)
@@ -956,8 +965,9 @@ theorem continuousOn_taum_y56 {y1 y2 y3 y4 c5 c6 C a5 b5 a6 b6 : ℝ}
     (hd : ∀ p ∈ Set.Icc a5 b5 ×ˢ Set.Icc a6 b6, 0 < deltaY y1 y2 y3 y4 p.1 p.2) :
     ContinuousOn (fun p : ℝ × ℝ => taum y1 y2 y3 y4 p.1 p.2 + c5 * p.1 + c6 * p.2 + C)
       (Set.Icc a5 b5 ×ˢ Set.Icc a6 b6) := by
-  have hd_cont : Continuous (fun p : ℝ × ℝ => deltaY y1 y2 y3 y4 p.1 p.2) := by unfold deltaY
-    deltaX; fun_prop
+  have hd_cont : Continuous (fun p : ℝ × ℝ => deltaY y1 y2 y3 y4 p.1 p.2) := by
+    unfold deltaY deltaX
+    fun_prop
   have hdih : ∀ (cA : ℝ), 0 < cA → ∀ (f4 : ℝ × ℝ → ℝ), Continuous f4 →
       ContinuousOn (fun p : ℝ × ℝ => Real.pi / 2 + Real.arctan (-(f4 p) / Real.sqrt (4 * (cA * cA) *
         deltaY y1 y2 y3 y4 p.1 p.2)))
@@ -977,11 +987,13 @@ theorem continuousOn_taum_y56 {y1 y2 y3 y4 c5 c6 C a5 b5 a6 b6 : ℝ}
       (continuous_snd.continuousOn.const_mul c6)).add (continuousOn_const (c := C))) fun p hp => ?_
   have hDp := hd p hp
   have hD2 : deltaX (y2 * y2) (y3 * y3) (y1 * y1) (p.1 * p.1) (p.2 * p.2) (y4 * y4) =
-      deltaX (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (p.1 * p.1) (p.2 * p.2) := by unfold deltaX;
-        ring
+      deltaX (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (p.1 * p.1) (p.2 * p.2) := by
+    unfold deltaX
+    ring
   have hD3 : deltaX (y3 * y3) (y1 * y1) (y2 * y2) (p.2 * p.2) (y4 * y4) (p.1 * p.1) =
-      deltaX (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (p.1 * p.1) (p.2 * p.2) := by unfold deltaX;
-        ring
+      deltaX (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (p.1 * p.1) (p.2 * p.2) := by
+    unfold deltaX
+    ring
   unfold deltaY at hDp ⊢
   rw [taum_eq_rhoDih, Kepler.Nli.Engines.OxCompact.dihY_eq_atn hy1 hDp,
       Kepler.Nli.Engines.OxCompact.dihY_eq_atn hy2 (hD2 ▸ hDp),
@@ -1025,20 +1037,33 @@ theorem fermat5_slot0_disj_of_tree (cLin c0 : QR) (cy : Fin 6 → QR) (hcne : cL
      cleanDerivLinTarget 0 true (qrToQ cLin : ℝ) (qrToQ ⟨0, 0⟩ : ℝ),
      muTarget 0 (qrToQ cLin : ℝ), uy2Target 0 (qrToQ cLin : ℝ),
      eulerTaumTarget (qrToQ ⟨0, 0⟩ : ℝ) (qrToQ c0 : ℝ) (fun i => (qrToQ (cy i) : ℝ))]
-  have hres := checkLpTreeOK_sound _ Fs none root rfl (by
+  have hres := checkLpTreeOK_sound
+    [mkCleanDerivLinAdapter 0 false cLin ⟨0, 0⟩, mkCleanDerivLinAdapter 0 true cLin ⟨0, 0⟩,
+     mkMuAdapter 0 cLin, mkUy2Adapter 0 cLin,
+     gatedAdapter ok (mkEulerTaumAdapter ⟨0, 0⟩ c0 cy)] Fs none root rfl (by
     intro idx mk F hmk hF
     match idx with
-    | 0 => simp only [Fs, List.getElem?_cons_zero, Option.some.injEq] at hmk hF; subst hmk hF; exact
-      spec_cleanDerivLin 0 false cLin ⟨0, 0⟩ hcne root
-    | 1 => simp only [Fs, List.getElem?_cons_succ, List.getElem?_cons_zero, Option.some.injEq] at
-      hmk hF; subst hmk hF; exact spec_cleanDerivLin 0 true cLin ⟨0, 0⟩ hcne root
-    | 2 => simp only [Fs, List.getElem?_cons_succ, List.getElem?_cons_zero, Option.some.injEq] at
-      hmk hF; subst hmk hF; exact spec_mu 0 cLin hcne root
-    | 3 => simp only [Fs, List.getElem?_cons_succ, List.getElem?_cons_zero, Option.some.injEq] at
-      hmk hF; subst hmk hF; exact spec_uy2 0 cLin hcne root
-    | 4 => simp only [Fs, List.getElem?_cons_succ, List.getElem?_cons_zero, Option.some.injEq] at
-      hmk hF; subst hmk hF; exact spec_eulerTaum_tagged ⟨0, 0⟩ c0 cy ok allowLo allowHi root hcond
-      hok hu1 hu2 hu3 hea
+    | 0 =>
+      simp only [Fs, List.getElem?_cons_zero, Option.some.injEq] at hmk hF
+      subst hmk hF
+      exact spec_cleanDerivLin 0 false cLin ⟨0, 0⟩ hcne root
+    | 1 =>
+      simp only [Fs, List.getElem?_cons_succ, List.getElem?_cons_zero, Option.some.injEq] at hmk hF
+      subst hmk hF
+      exact spec_cleanDerivLin 0 true cLin ⟨0, 0⟩ hcne root
+    | 2 =>
+      simp only [Fs, List.getElem?_cons_succ, List.getElem?_cons_zero, Option.some.injEq] at hmk hF
+      subst hmk hF
+      exact spec_mu 0 cLin hcne root
+    | 3 =>
+      simp only [Fs, List.getElem?_cons_succ, List.getElem?_cons_zero, Option.some.injEq] at hmk hF
+      subst hmk hF
+      exact spec_uy2 0 cLin hcne root
+    | 4 =>
+      simp only [Fs, List.getElem?_cons_succ, List.getElem?_cons_zero, Option.some.injEq] at hmk hF
+      subst hmk hF
+      exact spec_eulerTaum_tagged ⟨0, 0⟩ c0 cy ok allowLo allowHi root hcond
+        hok hu1 hu2 hu3 hea
     | _ + 5 => simp at hmk) tree symPairs root (fun _ h => h) hchk'
   intro x hx hsym; obtain ⟨F, hFm, hFx⟩ := hres x hx hsym trivial
   simp only [Fs, List.mem_cons, List.not_mem_nil, or_false] at hFm
@@ -1062,17 +1087,27 @@ theorem fermat4_slot_disj_of_tree (slot : Fin 3) (cLin : QR) (hcne : cLin.n ≠ 
     [cleanDerivLinTarget slot false (qrToQ cLin : ℝ) (qrToQ ⟨0, 0⟩ : ℝ),
      cleanDerivLinTarget slot true (qrToQ cLin : ℝ) (qrToQ ⟨0, 0⟩ : ℝ),
      muTarget slot (qrToQ cLin : ℝ), uy2Target slot (qrToQ cLin : ℝ)]
-  have hres := checkLpTreeOK_sound _ Fs none root rfl (by
+  have hres := checkLpTreeOK_sound
+    [mkCleanDerivLinAdapter slot false cLin ⟨0, 0⟩, mkCleanDerivLinAdapter slot true cLin ⟨0, 0⟩,
+     mkMuAdapter slot cLin, mkUy2Adapter slot cLin] Fs none root rfl (by
     intro idx mk F hmk hF
     match idx with
-    | 0 => simp only [Fs, List.getElem?_cons_zero, Option.some.injEq] at hmk hF; subst hmk hF; exact
-      spec_cleanDerivLin slot false cLin ⟨0, 0⟩ hcne root
-    | 1 => simp only [Fs, List.getElem?_cons_succ, List.getElem?_cons_zero, Option.some.injEq] at
-      hmk hF; subst hmk hF; exact spec_cleanDerivLin slot true cLin ⟨0, 0⟩ hcne root
-    | 2 => simp only [Fs, List.getElem?_cons_succ, List.getElem?_cons_zero, Option.some.injEq] at
-      hmk hF; subst hmk hF; exact spec_mu slot cLin hcne root
-    | 3 => simp only [Fs, List.getElem?_cons_succ, List.getElem?_cons_zero, Option.some.injEq] at
-      hmk hF; subst hmk hF; exact spec_uy2 slot cLin hcne root
+    | 0 =>
+      simp only [Fs, List.getElem?_cons_zero, Option.some.injEq] at hmk hF
+      subst hmk hF
+      exact spec_cleanDerivLin slot false cLin ⟨0, 0⟩ hcne root
+    | 1 =>
+      simp only [Fs, List.getElem?_cons_succ, List.getElem?_cons_zero, Option.some.injEq] at hmk hF
+      subst hmk hF
+      exact spec_cleanDerivLin slot true cLin ⟨0, 0⟩ hcne root
+    | 2 =>
+      simp only [Fs, List.getElem?_cons_succ, List.getElem?_cons_zero, Option.some.injEq] at hmk hF
+      subst hmk hF
+      exact spec_mu slot cLin hcne root
+    | 3 =>
+      simp only [Fs, List.getElem?_cons_succ, List.getElem?_cons_zero, Option.some.injEq] at hmk hF
+      subst hmk hF
+      exact spec_uy2 slot cLin hcne root
     | _ + 4 => simp at hmk) tree symPairs root (fun _ h => h) hchk
   intro x hx hsym; obtain ⟨F, hFm, hFx⟩ := hres x hx hsym trivial
   simp only [Fs, List.mem_cons, List.not_mem_nil, or_false] at hFm
@@ -1108,25 +1143,45 @@ theorem fermat8_y56_disj_of_tree (cLin : QR) (hcne : cLin.n ≠ 0)
      cleanDerivLinTarget 2 false (qrToQ cLin : ℝ) (qrToQ ⟨0, 0⟩ : ℝ),
      cleanDerivLinTarget 2 true (qrToQ cLin : ℝ) (qrToQ ⟨0, 0⟩ : ℝ),
      muTarget 2 (qrToQ cLin : ℝ), uy2Target 2 (qrToQ cLin : ℝ)]
-  have hres := checkLpTreeOK_sound _ Fs none root rfl (by
+  have hres := checkLpTreeOK_sound
+    [mkCleanDerivLinAdapter 1 false cLin ⟨0, 0⟩, mkCleanDerivLinAdapter 1 true cLin ⟨0, 0⟩,
+     mkMuAdapter 1 cLin, mkUy2Adapter 1 cLin,
+     mkCleanDerivLinAdapter 2 false cLin ⟨0, 0⟩, mkCleanDerivLinAdapter 2 true cLin ⟨0, 0⟩,
+     mkMuAdapter 2 cLin, mkUy2Adapter 2 cLin] Fs none root rfl (by
     intro idx mk F hmk hF
     match idx with
-    | 0 => simp only [Fs, List.getElem?_cons_zero, Option.some.injEq] at hmk hF; subst hmk hF; exact
-      spec_cleanDerivLin 1 false cLin ⟨0, 0⟩ hcne root
-    | 1 => simp only [Fs, List.getElem?_cons_succ, List.getElem?_cons_zero, Option.some.injEq] at
-      hmk hF; subst hmk hF; exact spec_cleanDerivLin 1 true cLin ⟨0, 0⟩ hcne root
-    | 2 => simp only [Fs, List.getElem?_cons_succ, List.getElem?_cons_zero, Option.some.injEq] at
-      hmk hF; subst hmk hF; exact spec_mu 1 cLin hcne root
-    | 3 => simp only [Fs, List.getElem?_cons_succ, List.getElem?_cons_zero, Option.some.injEq] at
-      hmk hF; subst hmk hF; exact spec_uy2 1 cLin hcne root
-    | 4 => simp only [Fs, List.getElem?_cons_succ, List.getElem?_cons_zero, Option.some.injEq] at
-      hmk hF; subst hmk hF; exact spec_cleanDerivLin 2 false cLin ⟨0, 0⟩ hcne root
-    | 5 => simp only [Fs, List.getElem?_cons_succ, List.getElem?_cons_zero, Option.some.injEq] at
-      hmk hF; subst hmk hF; exact spec_cleanDerivLin 2 true cLin ⟨0, 0⟩ hcne root
-    | 6 => simp only [Fs, List.getElem?_cons_succ, List.getElem?_cons_zero, Option.some.injEq] at
-      hmk hF; subst hmk hF; exact spec_mu 2 cLin hcne root
-    | 7 => simp only [Fs, List.getElem?_cons_succ, List.getElem?_cons_zero, Option.some.injEq] at
-      hmk hF; subst hmk hF; exact spec_uy2 2 cLin hcne root
+    | 0 =>
+      simp only [Fs, List.getElem?_cons_zero, Option.some.injEq] at hmk hF
+      subst hmk hF
+      exact spec_cleanDerivLin 1 false cLin ⟨0, 0⟩ hcne root
+    | 1 =>
+      simp only [Fs, List.getElem?_cons_succ, List.getElem?_cons_zero, Option.some.injEq] at hmk hF
+      subst hmk hF
+      exact spec_cleanDerivLin 1 true cLin ⟨0, 0⟩ hcne root
+    | 2 =>
+      simp only [Fs, List.getElem?_cons_succ, List.getElem?_cons_zero, Option.some.injEq] at hmk hF
+      subst hmk hF
+      exact spec_mu 1 cLin hcne root
+    | 3 =>
+      simp only [Fs, List.getElem?_cons_succ, List.getElem?_cons_zero, Option.some.injEq] at hmk hF
+      subst hmk hF
+      exact spec_uy2 1 cLin hcne root
+    | 4 =>
+      simp only [Fs, List.getElem?_cons_succ, List.getElem?_cons_zero, Option.some.injEq] at hmk hF
+      subst hmk hF
+      exact spec_cleanDerivLin 2 false cLin ⟨0, 0⟩ hcne root
+    | 5 =>
+      simp only [Fs, List.getElem?_cons_succ, List.getElem?_cons_zero, Option.some.injEq] at hmk hF
+      subst hmk hF
+      exact spec_cleanDerivLin 2 true cLin ⟨0, 0⟩ hcne root
+    | 6 =>
+      simp only [Fs, List.getElem?_cons_succ, List.getElem?_cons_zero, Option.some.injEq] at hmk hF
+      subst hmk hF
+      exact spec_mu 2 cLin hcne root
+    | 7 =>
+      simp only [Fs, List.getElem?_cons_succ, List.getElem?_cons_zero, Option.some.injEq] at hmk hF
+      subst hmk hF
+      exact spec_uy2 2 cLin hcne root
     | _ + 8 => simp at hmk) tree symPairs root (fun _ h => h) hchk
   intro x hx hsym; obtain ⟨F, hFm, hFx⟩ := hres x hx hsym trivial
   simp only [Fs, List.mem_cons, List.not_mem_nil, or_false] at hFm

@@ -1624,512 +1624,558 @@ private theorem hasDegS6_emb_tot (l4A l4B : Nat) (pin : S5) (q0s q1s : SN) (q0 q
     exact hasDegS6_add 8 _ _ (hasDegS6_mono 7 8 _ (by omega) hpd)
       (hasDegS6_add 8 _ _ (hasDegS6_mono 5 8 _ (by omega) (hasDegS6_scZS q0s 5 _ hq0))
         (hasDegS6_scZS q1s 8 _ hq1))
-private theorem checkUy2Core5DK_sound
-    {mode : Nat} {cLin s0 : QR} {useQuad : Bool}
-    {a1 b1 a2 b2 a3 b3 a4 b4 a5 b5 a6 b6 : QR}
-    (hc_le0 : cLin.n ≤ 0) (hs0_pos : 0 < s0.n) (hmode_le : mode ≤ 2)
-    (h1p : qrPosIccB a1 b1 = true) (h2p : qrPosIccB a2 b2 = true) (h3p : qrPosIccB a3 b3 = true)
-    (h4p : qrPosIccB a4 b4 = true) (h5p : qrPosIccB a5 b5 = true) (h6p : qrPosIccB a6 b6 = true)
-    (hmok : modeOkB mode a6 b6 = true) (hdsq : diffSqNonnegB a2 b2 a3 b3 a4 = true)
-    (hchk : checkUy2Core5DK mode cLin s0 useQuad a1 b1 a2 b2 a3 b3 a4 b4 a5 b5 a6 b6 = true)
-    {y1 y2 y3 y4 y5 y6 : ℝ}
-    (hy1 : (qrToQ a1 : ℝ) ≤ y1 ∧ y1 ≤ qrToQ b1) (hy2 : (qrToQ a2 : ℝ) ≤ y2 ∧ y2 ≤ qrToQ b2)
-    (hy3 : (qrToQ a3 : ℝ) ≤ y3 ∧ y3 ≤ qrToQ b3) (hy4 : (qrToQ a4 : ℝ) ≤ y4 ∧ y4 ≤ qrToQ b4)
-    (hy5 : (qrToQ a5 : ℝ) ≤ y5 ∧ y5 ≤ qrToQ b5) (hy6 : (qrToQ a6 : ℝ) ≤ y6 ∧ y6 ≤ qrToQ b6)
-    (hd : 0 < deltaY y1 y2 y3 y4 y5 y6) :
-    0 < uy2Core (qrToQ cLin : ℝ) y1 y2 y3 y4 y5 y6 := by
-  obtain ⟨_, ha1_pos, _⟩ := qrPosIccB_sound' h1p
-  obtain ⟨_, ha2_pos, _⟩ := qrPosIccB_sound' h2p
-  obtain ⟨_, ha3_pos, _⟩ := qrPosIccB_sound' h3p
-  obtain ⟨_, ha4_pos, _⟩ := qrPosIccB_sound' h4p
-  have hy2_pos : 0 < y2 := lt_of_lt_of_le ha2_pos hy2.1; have hy3_pos : 0 < y3 := lt_of_lt_of_le
-    ha3_pos hy3.1
-  have hy4_pos : 0 < y4 := lt_of_lt_of_le ha4_pos hy4.1; have hc_r : (qrToQ cLin : ℝ) ≤ 0 := by
-    rw [qrToQ_eq_div']; exact div_nonpos_of_nonpos_of_nonneg (Int.cast_nonpos.mpr hc_le0) (le_of_lt
-      (Int.cast_pos.mpr (qrDen_pos' cLin)))
-  have hs0_r : 0 < (qrToQ s0 : ℝ) := by
-    rw [qrToQ_eq_div']; exact div_pos (Int.cast_pos.mpr hs0_pos) (Int.cast_pos.mpr (qrDen_pos' s0))
-  unfold checkUy2Core5DK at hchk; dsimp only at hchk
-  set l4 := boxL4_48 a4 b4
-  have hl4_posB : (Nat.blt 0 l4.1 || Nat.blt 0 l4.2) = true := by
-    by_contra hf; simp only [Bool.not_eq_true] at hf
-    cases hb1 : Nat.blt 0 l4.1 <;> cases hb2 : Nat.blt 0 l4.2 <;> simp [hb1, hb2] at hf hchk
-  have hl4_cond : Bool.rec (Nat.blt 0 l4.2) true (Nat.blt 0 l4.1) = true := by
-    cases hb1 : Nat.blt 0 l4.1 <;> cases hb2 : Nat.blt 0 l4.2 <;> simp [hb1, hb2] at hl4_posB ⊢
-  rw [hl4_cond] at hchk; dsimp only at hchk
-  set x1 := y1 * y1; set x2 := y2 * y2; set x3 := y3 * y3
-  set x4 := y4 * y4; set x5 := y5 * y5; set x6 := y6 * y6
-  set D : ℝ := deltaX x1 x2 x3 x4 x5 x6
-  set L4 : ℝ := (l4.1 : ℝ) / pS48N + ((l4.2 : ℝ) / pS48N) * x4
-  obtain ⟨hL4_pos, hL4_le_y4⟩ := boxL4_48_sound' h4p hl4_posB y4 hy4.1 hy4.2
-  set ey1 := boxEYAdd ⟨0, 0⟩ a1 b1; set ey2 := boxEYAdd ⟨0, 0⟩ a2 b2; set ey3 := boxEYAdd ⟨0, 0⟩ a3
-    b3
-  set m1A := snOfInt (iqMid ey1.1 * pSh16I); set m1B := snOfInt (iqMid ey1.2 * pSh16I)
-  set m2A := snOfInt (iqMid ey2.1 * pSh16I); set m2B := snOfInt (iqMid ey2.2 * pSh16I)
-  set m3A := snOfInt (iqMid ey3.1 * pSh16I); set m3B := snOfInt (iqMid ey3.2 * pSh16I)
-  have hm_eq : ∀ k : Int, snVal (snOfInt (k * pSh16I)) = (k : ℝ) / pS32 := fun k => by
-    rw [snVal_ofInt, pS48_eq_mul]; push_cast; field_simp [show (pSh16I : ℝ) ≠ 0 by norm_num
-      [pSh16I]]
-  set cw1 := boxCW48 a1 b1; set cw2 := boxCW48 a2 b2; set cw3 := boxCW48 a3 b3
-  set cw4 := boxCW48 a4 b4; set cw5 := boxCW48 a5 b5
-  obtain ⟨hx1_eq, hu1_w, hx1_hi, hxb1⟩ := boxCW48_sound' h1p hy1.1 hy1.2
-  obtain ⟨hx2_eq, hu2_w, hx2_hi, hxb2⟩ := boxCW48_sound' h2p hy2.1 hy2.2
-  obtain ⟨hx3_eq, hu3_w, hx3_hi, hxb3⟩ := boxCW48_sound' h3p hy3.1 hy3.2
-  obtain ⟨hx4_eq, hu4_w, hx4_hi, hxb4⟩ := boxCW48_sound' h4p hy4.1 hy4.2
-  obtain ⟨hx5_eq, hu5_w, hx5_hi, hxb5⟩ := boxCW48_sound' h5p hy5.1 hy5.2
-  set u1 := x1 - (cw1.1 : ℝ) / pS48N; set u2 := x2 - (cw2.1 : ℝ) / pS48N
-  set u3 := x3 - (cw3.1 : ℝ) / pS48N; set u4 := x4 - (cw4.1 : ℝ) / pS48N
-  set u5 := x5 - (cw5.1 : ℝ) / pS48N
-  set X := natMaxK 1 (natMaxK (xBound48K cw1.1 cw1.2) (natMaxK (xBound48K cw2.1 cw2.2) (natMaxK
-    (xBound48K cw3.1 cw3.2)
-             (natMaxK (xBound48K cw4.1 cw4.2) (xBound48K cw5.1 cw5.2)))))
-  have hXeq : X = max 1 (max (xBound48 cw1.1 cw1.2) (max (xBound48 cw2.1 cw2.2) (max (xBound48 cw3.1
-    cw3.2)
-      (max (xBound48 cw4.1 cw4.2) (xBound48 cw5.1 cw5.2))))) := by
-    simp only [X, natMaxK_eq', xBound48K_eq']
-  have hX1 : (xBound48 cw1.1 cw1.2 : ℝ) ≤ X := by
-    rw [hXeq]
-    exact_mod_cast (show xBound48 cw1.1 cw1.2 ≤ _ by omega)
-  have hX2 : (xBound48 cw2.1 cw2.2 : ℝ) ≤ X := by
-    rw [hXeq]
-    exact_mod_cast (show xBound48 cw2.1 cw2.2 ≤ _ by omega)
-  have hX3 : (xBound48 cw3.1 cw3.2 : ℝ) ≤ X := by
-    rw [hXeq]
-    exact_mod_cast (show xBound48 cw3.1 cw3.2 ≤ _ by omega)
-  have hX4 : (xBound48 cw4.1 cw4.2 : ℝ) ≤ X := by
-    rw [hXeq]
-    exact_mod_cast (show xBound48 cw4.1 cw4.2 ≤ _ by omega)
-  have hX5 : (xBound48 cw5.1 cw5.2 : ℝ) ≤ X := by
-    rw [hXeq]
-    exact_mod_cast (show xBound48 cw5.1 cw5.2 ≤ _ by omega)
-  have hx1X : |x1| ≤ X := le_trans hx1_hi (le_trans hxb1 hX1); have hx2X : |x2| ≤ X := le_trans
-    hx2_hi (le_trans hxb2 hX2)
-  have hx3X : |x3| ≤ X := le_trans hx3_hi (le_trans hxb3 hX3); have hx4X : |x4| ≤ X := le_trans
-    hx4_hi (le_trans hxb4 hX4)
-  have hx5X : |x5| ≤ X := le_trans hx5_hi (le_trans hxb5 hX5); have hw_le_cw : ∀ c w : Nat, (w : ℝ)
-    / pS48N ≤ ((Nat.add c w : Nat) : ℝ) / pS48N := fun c w =>
-    div_le_div_of_nonneg_right (by rw [nat_add_eq]; exact_mod_cast Nat.le_add_left w c) (le_of_lt
-      pS48_pos)
-  have hu1X : |u1| ≤ X := le_trans hu1_w (le_trans (hw_le_cw _ _) (le_trans hxb1 hX1)); have hu2X :
-    |u2| ≤ X := le_trans hu2_w (le_trans (hw_le_cw _ _) (le_trans hxb2 hX2))
-  have hu3X : |u3| ≤ X := le_trans hu3_w (le_trans (hw_le_cw _ _) (le_trans hxb3 hX3)); have hu4X :
-    |u4| ≤ X := le_trans hu4_w (le_trans (hw_le_cw _ _) (le_trans hxb4 hX4))
-  have hu5X : |u5| ≤ X := le_trans hu5_w (le_trans (hw_le_cw _ _) (le_trans hxb5 hX5))
-  have h0X : |(0 : ℝ)| ≤ X := by simp
-  set xi1 := boxXIQ a1 b1; set xi2 := boxXIQ a2 b2; set xi3 := boxXIQ a3 b3
-  set xi4 := boxXIQ a4 b4; set xi5 := boxXIQ a5 b5; set xi6 := boxXIQ a6 b6
-  set ac := coarseAbsC123 xi1 xi2 xi3 xi4 xi5 xi6
-  set d1 := iqRad ey1.1 + pCl32 (iqRad ey1.2 * xi1.hi)
-  set d2 := iqRad ey2.1 + pCl32 (iqRad ey2.2 * xi2.hi)
-  set d3 := iqRad ey3.1 + pCl32 (iqRad ey3.2 * xi3.hi)
-  set l4Hi := (iqQR b4).hi
-  set eps32 := pCl32 (l4Hi * (pCl32 (d1 * ac.1) + pCl32 (d2 * ac.2.1) + pCl32 (d3 * ac.2.2)))
-  set Ptrue : ℝ := rho y1 * y1 * evalZ6 x1 x2 x3 x4 x5 x6 zC1 + rho y2 * y2 * evalZ6 x1 x2 x3 x4 x5
-    x6 zC2 + rho y3 * y3 * evalZ6 x1 x2 x3 x4 x5 x6 zC3
-  set Pmid : ℝ := ((iqMid ey1.1 : ℝ) / pS32 + (iqMid ey1.2 : ℝ) / pS32 * x1) * evalZ6 x1 x2 x3 x4 x5
-    x6 zC1 +
-                  ((iqMid ey2.1 : ℝ) / pS32 + (iqMid ey2.2 : ℝ) / pS32 * x2) * evalZ6 x1 x2 x3 x4 x5
-                    x6 zC2 +
-                  ((iqMid ey3.1 : ℝ) / pS32 + (iqMid ey3.2 : ℝ) / pS32 * x3) * evalZ6 x1 x2 x3 x4 x5
-                    x6 zC3
-  have hL4_hi : L4 ≤ (l4Hi : ℝ) / pS32 := le_trans hL4_le_y4 (le_trans hy4.2 (iqMem'_qr b4).2); have
-    hl4Hi_nn : 0 ≤ (l4Hi : ℝ) / pS32 := le_trans (le_of_lt hL4_pos) hL4_hi
-  obtain ⟨hx1m, _⟩ := boxXIQ_sound' h1p hy1.1 hy1.2; obtain ⟨hx2m, _⟩ := boxXIQ_sound' h2p hy2.1
-    hy2.2
-  obtain ⟨hx3m, _⟩ := boxXIQ_sound' h3p hy3.1 hy3.2; obtain ⟨hx4m, _⟩ := boxXIQ_sound' h4p hy4.1
-    hy4.2
-  obtain ⟨hx5m, _⟩ := boxXIQ_sound' h5p hy5.1 hy5.2; obtain ⟨hx6m, _⟩ := boxXIQ_sound' h6p hy6.1
-    hy6.2
-  obtain ⟨hac1, hac2, hac3⟩ := coarseAbsC123_sound' hx1m hx2m hx3m hx4m hx5m hx6m
-  obtain ⟨he1, hmy1⟩ := boxEY0_sound' h1p hy1.1 hy1.2
-  obtain ⟨he2, hmy2⟩ := boxEY0_sound' h2p hy2.1 hy2.2
-  obtain ⟨he3, hmy3⟩ := boxEY0_sound' h3p hy3.1 hy3.2
-  have hterm_err : ∀ (err c : ℝ) (dI acI : Int), |err| ≤ (dI : ℝ) / pS32 → |c| ≤ (acI : ℝ) / pS32 →
-      |err * c| ≤ (pCl32 (dI * acI) : ℝ) / pS32 := fun err c dI acI hdI hacI => by
-    have h1 := mul_le_mul hdI hacI (abs_nonneg c) (le_trans (abs_nonneg err) hdI)
-    have h2 := le_pCl32' (dI * acI); push_cast at h2; rw [abs_mul]
-    linarith only [show (dI : ℝ) / pS32 * ((acI : ℝ) / pS32) = (dI : ℝ) * acI / (pS32 * pS32) by
-      ring, h1, h2]
-  have hLPdiff : |L4 * (Ptrue - Pmid)| ≤ ((Nat.mul eps32.toNat pSh16N : Nat) : ℝ) / pS48N := by
-    have h1e := hterm_err _ _ d1 ac.1 he1 hac1
-    have h2e := hterm_err _ _ d2 ac.2.1 he2 hac2
-    have h3e := hterm_err _ _ d3 ac.2.2 he3 hac3
-    have hPdiff : |Ptrue - Pmid| ≤ ((pCl32 (d1 * ac.1) : ℝ) + pCl32 (d2 * ac.2.1) + pCl32 (d3 *
-      ac.2.2)) / pS32 := by
-      have hsub : Ptrue - Pmid =
-          (rho y1 * y1 - ((iqMid ey1.1 : ℝ) / pS32 + (iqMid ey1.2 : ℝ) / pS32 * x1)) * evalZ6 x1 x2
-            x3 x4 x5 x6 zC1 +
-          (rho y2 * y2 - ((iqMid ey2.1 : ℝ) / pS32 + (iqMid ey2.2 : ℝ) / pS32 * x2)) * evalZ6 x1 x2
-            x3 x4 x5 x6 zC2 +
-          (rho y3 * y3 - ((iqMid ey3.1 : ℝ) / pS32 + (iqMid ey3.2 : ℝ) / pS32 * x3)) * evalZ6 x1 x2
-            x3 x4 x5 x6 zC3 := by dsimp [Ptrue, Pmid]; ring
-      rw [hsub]
-      have ht1 := abs_add_le
-        ((rho y1 * y1 - ((iqMid ey1.1 : ℝ) / pS32 + (iqMid ey1.2 : ℝ) / pS32 * x1)) * evalZ6 x1 x2
-          x3 x4 x5 x6 zC1 +
-         (rho y2 * y2 - ((iqMid ey2.1 : ℝ) / pS32 + (iqMid ey2.2 : ℝ) / pS32 * x2)) * evalZ6 x1 x2
-           x3 x4 x5 x6 zC2)
-        ((rho y3 * y3 - ((iqMid ey3.1 : ℝ) / pS32 + (iqMid ey3.2 : ℝ) / pS32 * x3)) * evalZ6 x1 x2
-          x3 x4 x5 x6 zC3)
-      have ht2 := abs_add_le
-        ((rho y1 * y1 - ((iqMid ey1.1 : ℝ) / pS32 + (iqMid ey1.2 : ℝ) / pS32 * x1)) * evalZ6 x1 x2
-          x3 x4 x5 x6 zC1)
-        ((rho y2 * y2 - ((iqMid ey2.1 : ℝ) / pS32 + (iqMid ey2.2 : ℝ) / pS32 * x2)) * evalZ6 x1 x2
-          x3 x4 x5 x6 zC2)
-      rw [add_div, add_div]; linarith only [ht1, ht2, h1e, h2e, h3e]
-    have h32 : |L4 * (Ptrue - Pmid)| ≤ (eps32 : ℝ) / pS32 := by
-      rw [abs_mul, abs_of_pos hL4_pos]
-      have hmul := mul_le_mul hL4_hi hPdiff (abs_nonneg _) hl4Hi_nn
-      have hcl_e := le_pCl32' (l4Hi * (pCl32 (d1 * ac.1) + pCl32 (d2 * ac.2.1) + pCl32 (d3 *
-        ac.2.2))); push_cast at hcl_e
-      dsimp only [eps32]
-      linarith only [hmul, hcl_e, show (l4Hi : ℝ) / pS32 * (((pCl32 (d1 * ac.1) : ℝ) + pCl32 (d2 *
-        ac.2.1) + pCl32 (d3 * ac.2.2)) / pS32) =
-        (l4Hi : ℝ) * (pCl32 (d1 * ac.1) + pCl32 (d2 * ac.2.1) + pCl32 (d3 * ac.2.2)) / (pS32 * pS32)
-          by ring]
-    have heps_nn : 0 ≤ eps32 := by
-      have h1 : (0 : ℝ) ≤ (eps32 : ℝ) / pS32 := le_trans (abs_nonneg _) h32
-      exact_mod_cast ((div_nonneg_iff.mp h1).elim (fun h => h.1) (fun h => by linarith only [h.2,
-        pS32_pos]))
-    have heq48 : ((Nat.mul eps32.toNat pSh16N : Nat) : ℝ) / pS48N = (eps32 : ℝ) / pS32 := by
-      rw [nat_mul_eq, Nat.cast_mul, pSh16_eq, pS48_eq_mul,
-          show (eps32.toNat : ℝ) = (eps32 : ℝ) by exact_mod_cast Int.toNat_of_nonneg heps_nn]
-      field_simp [show (pSh16I : ℝ) ≠ 0 by norm_num [pSh16I]]
-    rwa [heq48]
-  set q0s := snOfInt (iFlDiv (cLin.n * s0.n * pS48I) (2 * qrDen cLin * qrDen s0))
-  set q1s := snOfInt (iFlDiv (cLin.n * qrDen s0 * pS48I) (2 * qrDen cLin * s0.n))
-  have hq0_le : snVal q0s ≤ (qrToQ cLin : ℝ) * qrToQ s0 / 2 := by
-    rw [snVal_ofInt, div_le_iff₀ pS48_pos]
-    have hfl := iFlDiv_le (cLin.n * s0.n * pS48I) (2 * qrDen cLin * qrDen s0) (by
-      have := qrDen_pos' cLin
-      have := qrDen_pos' s0
-      positivity)
-    push_cast at hfl; rw [pS48I_eq] at hfl; rw [qrToQ_eq_div', qrToQ_eq_div']; linarith only [hfl,
-      show (cLin.n : ℝ) * s0.n * pS48N / (2 * qrDen cLin * qrDen s0) = (cLin.n : ℝ) / qrDen cLin *
-      (s0.n / qrDen s0) / 2 * pS48N by ring]
-  have hq1_le : snVal q1s ≤ (qrToQ cLin : ℝ) / (2 * qrToQ s0) := by
-    rw [snVal_ofInt, div_le_iff₀ pS48_pos]
-    have hfl := iFlDiv_le (cLin.n * qrDen s0 * pS48I) (2 * qrDen cLin * s0.n) (by
-      have := qrDen_pos' cLin
-      positivity)
-    push_cast at hfl; rw [pS48I_eq] at hfl; rw [qrToQ_eq_div', qrToQ_eq_div']
-    have hds_ne : (qrDen s0 : ℝ) ≠ 0 := ne_of_gt (Int.cast_pos.mpr (qrDen_pos' s0))
-    have hs0n_ne : (s0.n : ℝ) ≠ 0 := ne_of_gt (Int.cast_pos.mpr hs0_pos)
-    linarith only [hfl, show (cLin.n : ℝ) * qrDen s0 * pS48N / (2 * qrDen cLin * s0.n) = (cLin.n :
-      ℝ) / qrDen cLin / (2 * (s0.n / qrDen s0)) * pS48N by field_simp [hds_ne, hs0n_ne]]
-  have hdiff_nn := diffSqNonnegB_sound' hdsq hy2.1 hy2.2 hy3.1 hy3.2 hy4.1 ha2_pos ha3_pos ha4_pos
-  have hD_pos : 0 < D := hd
-  have hQ_amgm_bound : (qrToQ cLin : ℝ) * (x4 * x4 - (x2 - x3) * (x2 - x3)) * D * Real.sqrt D ≥
+private theorem rounded_error_product (err c : ℝ) (dI acI : Int)
+    (hdI : |err| ≤ (dI : ℝ) / pS32) (hacI : |c| ≤ (acI : ℝ) / pS32) :
+    |err * c| ≤ (pCl32 (dI * acI) : ℝ) / pS32 := by
+  have h1 := mul_le_mul hdI hacI (abs_nonneg c) (le_trans (abs_nonneg err) hdI)
+  have h2 := le_pCl32' (dI * acI); push_cast at h2; rw [abs_mul]
+  linarith only [show (dI : ℝ) / pS32 * ((acI : ℝ) / pS32) = (dI : ℝ) * acI / (pS32 * pS32) by
+    ring, h1, h2]
+
+private theorem rounded_scaled_error {L error : ℝ} {Lhi total : Int}
+    (hL : 0 < L) (hLhi : L ≤ (Lhi : ℝ) / pS32)
+    (herr : |error| ≤ (total : ℝ) / pS32) :
+    |L * error| ≤ ((Nat.mul (pCl32 (Lhi * total)).toNat pSh16N : Nat) : ℝ) / pS48N := by
+  have hLhi_nn := le_trans (le_of_lt hL) hLhi
+  have h32 : |L * error| ≤ (pCl32 (Lhi * total) : ℝ) / pS32 := by
+    rw [abs_mul, abs_of_pos hL]
+    have hmul := mul_le_mul hLhi herr (abs_nonneg _) hLhi_nn
+    have hcl := le_pCl32' (Lhi * total)
+    push_cast at hcl
+    linarith only [hmul, hcl, show (Lhi : ℝ) / pS32 * ((total : ℝ) / pS32) =
+      (Lhi : ℝ) * total / (pS32 * pS32) by ring]
+  have hnn : 0 ≤ pCl32 (Lhi * total) := by
+    have h : (0 : ℝ) ≤ (pCl32 (Lhi * total) : ℝ) / pS32 := le_trans (abs_nonneg _) h32
+    exact_mod_cast ((div_nonneg_iff.mp h).elim (fun h => h.1)
+      (fun h => by linarith only [h.2, pS32_pos]))
+  have h48 : ((Nat.mul (pCl32 (Lhi * total)).toNat pSh16N : Nat) : ℝ) / pS48N =
+      (pCl32 (Lhi * total) : ℝ) / pS32 := by
+    rw [nat_mul_eq, Nat.cast_mul, pSh16_eq, pS48_eq_mul,
+      show ((pCl32 (Lhi * total)).toNat : ℝ) = (pCl32 (Lhi * total) : ℝ) by
+        exact_mod_cast Int.toNat_of_nonneg hnn]
+    field_simp [show (pSh16I : ℝ) ≠ 0 by norm_num [pSh16I]]
+  rwa [h48]
+
+private theorem uy2_positive_from_lower_bound
+    {cLin : QR} {y1 y2 y3 y4 y5 y6 L4 Q : ℝ}
+    (hy2_pos : 0 < y2) (hy3_pos : 0 < y3) (hy4_pos : 0 < y4)
+    (hd : 0 < deltaY y1 y2 y3 y4 y5 y6) (hL4_pos : 0 < L4) (hL4_le_y4 : L4 ≤ y4) :
+    let x1 := y1 * y1; let x2 := y2 * y2; let x3 := y3 * y3
+    let x4 := y4 * y4; let x5 := y5 * y5; let x6 := y6 * y6
+    let D := deltaX x1 x2 x3 x4 x5 x6
+    let Ptrue := rho y1 * y1 * evalZ6 x1 x2 x3 x4 x5 x6 zC1 +
+      rho y2 * y2 * evalZ6 x1 x2 x3 x4 x5 x6 zC2 +
+      rho y3 * y3 * evalZ6 x1 x2 x3 x4 x5 x6 zC3
+    (Q ≤ (qrToQ cLin : ℝ) * (x4 * x4 - (x2 - x3) * (x2 - x3)) * D * Real.sqrt D ∧ Q ≤ 0) →
+    ∀ sc : ℝ, 0 < sc → 0 < sc * (L4 * Ptrue + if (cLin.n == 0) = true then 0 else Q) →
+      0 < uy2Core (qrToQ cLin : ℝ) y1 y2 y3 y4 y5 y6 := by
+  intro x1 x2 x3 x4 x5 x6 D Ptrue hQ_amgm_bound sc hsc hpos
+  have hbase := (mul_pos_iff_of_pos_left hsc).mp hpos
+  have hnum : 0 < y4 * Ptrue + (qrToQ cLin : ℝ) * (x4 * x4 - (x2 - x3) * (x2 - x3)) * D *
+    Real.sqrt D := by
+    by_cases hc0 : (cLin.n == 0) = true
+    · simp only [hc0, ↓reduceIte, add_zero] at hbase
+      have hcr0 : (qrToQ cLin : ℝ) = 0 := by rw [qrToQ_eq_div', beq_iff_eq.mp hc0]; simp
+      rw [hcr0]; simp only [zero_mul, add_zero]
+      exact mul_pos hy4_pos ((mul_pos_iff_of_pos_left hL4_pos).mp hbase)
+    · simp only [hc0, Bool.false_eq_true, ↓reduceIte] at hbase
+      have hLP : 0 < L4 * Ptrue := by linarith only [hbase, hQ_amgm_bound.2]
+      have hPt : 0 < Ptrue := (mul_pos_iff_of_pos_left hL4_pos).mp hLP
+      linarith only [hbase, mul_le_mul_of_nonneg_right hL4_le_y4 (le_of_lt hPt), hQ_amgm_bound.1]
+  have halg := uy2_alg (qrToQ cLin : ℝ) y1 y2 y3 y4 y5 y6 (ne_of_gt hy4_pos) (ne_of_gt hd)
+  exact (mul_pos_iff_of_pos_left (mul_pos hy4_pos hd)).mp (by
+    rw [halg]
+    exact mul_pos (mul_pos (mul_pos (by norm_num) hy2_pos) hy3_pos) hnum)
+
+private theorem rounded_slice_mvt_error
+    {x1 x2 x3 x4 x5 x6 L4 Pmid8 Pmid : ℝ}
+    {q0s q1s : SN} {l4Hi ey1Hi ey2Hi ey3Hi : Int}
+    (hl4Hi_nn : 0 ≤ (l4Hi : ℝ) / pS32)
+    (he1Hi_nn : 0 ≤ (ey1Hi : ℝ) / pS32)
+    (he2Hi_nn : 0 ≤ (ey2Hi : ℝ) / pS32)
+    (he3Hi_nn : 0 ≤ (ey3Hi : ℝ) / pS32)
+    (hdq0 : |evalZ6 x1 x2 x3 x4 x5 x6 zQ0 - evalZ6 x1 x2 x3 x4 x5 8 zQ0| ≤
+      |x6 - 8| * (mvtQ0_79 : ℝ))
+    (hdq1 : |evalZ6 x1 x2 x3 x4 x5 x6 zQ1 - evalZ6 x1 x2 x3 x4 x5 8 zQ1| ≤
+      |x6 - 8| * (mvtQ1_79 : ℝ))
+    (hdx5 : |x6 - 8| ≤ (dx5MaxNum : ℝ) / dx5MaxDen) :
+    let mvtP32 := pCl32 (l4Hi * (ey1Hi * mvtC1_79 + ey2Hi * mvtC2_79 + ey3Hi * mvtC3_79))
+    |L4 * (Pmid8 - Pmid)| ≤ |x6 - 8| * ((mvtP32 : ℝ) / pS32) →
+∀ (isZ : Bool),
+        let q0Abs : Int := if isZ then 0 else (snAbsK q0s : Int)
+      let q1Abs : Int := if isZ then 0 else (snAbsK q1s : Int)
+      let extra : Nat := (iClDiv (dx5MaxNum * (mvtP32 * pSh16I + (q0Abs * mvtQ0_79 + q1Abs *
+        mvtQ1_79))) dx5MaxDen).toNat
+      |L4 * (Pmid8 - Pmid)| + (if isZ then 0 else |snVal q0s * (evalZ6 x1 x2 x3 x4 x5 8 zQ0 -
+        evalZ6 x1 x2 x3 x4 x5 x6 zQ0) + snVal q1s * (evalZ6 x1 x2 x3 x4 x5 8 zQ1 - evalZ6 x1 x2 x3
+        x4 x5 x6 zQ1)|) ≤
+        (extra : ℝ) / pS48N := by
+  intro mvtP32 hLP8 isZ
+  dsimp only
+  have hP48 : (mvtP32 : ℝ) / pS32 = ((mvtP32 * pSh16I : Int) : ℝ) / pS48N := by
+    rw [pS48_eq_mul]; push_cast; field_simp [show (pSh16I : ℝ) ≠ 0 by norm_num [pSh16I]]
+  have hQ_part : (if isZ then (0 : ℝ) else |snVal q0s * (evalZ6 x1 x2 x3 x4 x5 8 zQ0 - evalZ6 x1
+    x2 x3 x4 x5 x6 zQ0) + snVal q1s * (evalZ6 x1 x2 x3 x4 x5 8 zQ1 - evalZ6 x1 x2 x3 x4 x5 x6
+    zQ1)|) ≤
+      |x6 - 8| * ((((if isZ then (0 : Int) else (snAbsK q0s : Int)) * mvtQ0_79 + (if isZ then (0
+        : Int) else (snAbsK q1s : Int)) * mvtQ1_79) : Int) : ℝ) / pS48N := by
+    cases isZ with
+    | true => simp
+    | false =>
+      have ht := abs_add_le (snVal q0s * (evalZ6 x1 x2 x3 x4 x5 8 zQ0 - evalZ6 x1 x2 x3 x4 x5 x6
+        zQ0))
+        (snVal q1s * (evalZ6 x1 x2 x3 x4 x5 8 zQ1 - evalZ6 x1 x2 x3 x4 x5 x6 zQ1))
+      simp only [abs_mul, abs_sub_comm (evalZ6 x1 x2 x3 x4 x5 8 _), snVal_abs] at ht
+      have h1 := mul_le_mul_of_nonneg_left hdq0 (div_nonneg (Nat.cast_nonneg (snAbs q0s))
+        (le_of_lt pS48_pos))
+      have h2 := mul_le_mul_of_nonneg_left hdq1 (div_nonneg (Nat.cast_nonneg (snAbs q1s))
+        (le_of_lt pS48_pos))
+      have hq_eq : (snAbs q0s : ℝ) / pS48N * (|x6 - 8| * (mvtQ0_79 : ℝ)) =
+          |x6 - 8| * ((snAbs q0s : ℝ) * mvtQ0_79) / pS48N := by ring
+      have hdist : |x6 - 8| * (((snAbs q0s : ℝ) * mvtQ0_79 + (snAbs q1s : ℝ) * mvtQ1_79)) /
+        pS48N =
+          |x6 - 8| * ((snAbs q0s : ℝ) * mvtQ0_79) / pS48N + |x6 - 8| * ((snAbs q1s : ℝ) *
+            mvtQ1_79) / pS48N := by ring
+      simp only [Bool.false_eq_true, ↓reduceIte, snAbsK_eq']; push_cast
+      linarith only [ht, h1, h2, hq_eq, hdist,
+        show (snAbs q1s : ℝ) / pS48N * (|x6 - 8| * (mvtQ1_79 : ℝ)) =
+          |x6 - 8| * ((snAbs q1s : ℝ) * mvtQ1_79) / pS48N by ring]
+  set totI : Int := mvtP32 * pSh16I + ((if isZ then 0 else (snAbsK q0s : Int)) * mvtQ0_79 + (if
+    isZ then 0 else (snAbsK q1s : Int)) * mvtQ1_79)
+  have htot_nn : 0 ≤ totI := by
+    have hl4_nn : 0 ≤ l4Hi := by exact_mod_cast ((div_nonneg_iff.mp hl4Hi_nn).elim (fun h =>
+      h.1) (fun h => by linarith only [h.2, pS32_pos]))
+    have he1_nn : 0 ≤ ey1Hi := by
+      exact_mod_cast ((div_nonneg_iff.mp he1Hi_nn).elim (fun h => h.1)
+        (fun h => by linarith only [h.2, pS32_pos]))
+    have he2_nn : 0 ≤ ey2Hi := by
+      exact_mod_cast ((div_nonneg_iff.mp he2Hi_nn).elim (fun h => h.1)
+        (fun h => by linarith only [h.2, pS32_pos]))
+    have he3_nn : 0 ≤ ey3Hi := by
+      exact_mod_cast ((div_nonneg_iff.mp he3Hi_nn).elim (fun h => h.1)
+        (fun h => by linarith only [h.2, pS32_pos]))
+    have hmvt_nn : 0 ≤ mvtP32 := by
+      dsimp [mvtP32]; have hc := le_pCl32' (l4Hi * (ey1Hi * mvtC1_79 + ey2Hi * mvtC2_79 + ey3Hi
+        * mvtC3_79))
+      push_cast at hc
+      have hnn : 0 ≤ (l4Hi : ℝ) * ((ey1Hi : ℝ) * mvtC1_79 + ey2Hi * mvtC2_79 + ey3Hi * mvtC3_79)
+        / ((pS32 : ℝ) * pS32) := by
+        have h1 : (0 : ℝ) ≤ mvtC1_79 := Nat.cast_nonneg _
+        have h2 : (0 : ℝ) ≤ mvtC2_79 := Nat.cast_nonneg _
+        have h3 : (0 : ℝ) ≤ mvtC3_79 := Nat.cast_nonneg _
+        have hl4r : (0 : ℝ) ≤ l4Hi := by exact_mod_cast hl4_nn
+        have he1r : (0 : ℝ) ≤ ey1Hi := by exact_mod_cast he1_nn
+        have he2r : (0 : ℝ) ≤ ey2Hi := by exact_mod_cast he2_nn
+        have he3r : (0 : ℝ) ≤ ey3Hi := by exact_mod_cast he3_nn
+        exact div_nonneg (mul_nonneg hl4r (add_nonneg (add_nonneg (mul_nonneg he1r h1)
+          (mul_nonneg he2r h2)) (mul_nonneg he3r h3))) (mul_nonneg (le_of_lt pS32_pos) (le_of_lt
+          pS32_pos))
+      have hdiv_nn : 0 ≤ (pCl32 (l4Hi * (ey1Hi * mvtC1_79 + ey2Hi * mvtC2_79 + ey3Hi *
+        mvtC3_79)) : ℝ) / pS32 := le_trans hnn hc
+      exact_mod_cast ((div_nonneg_iff.mp hdiv_nn).elim (fun h => h.1) (fun h => by linarith only
+        [h.2, pS32_pos]))
+    have hp16_nn : (0 : Int) ≤ pSh16I := by decide
+    have hq0_nn : (0 : Int) ≤ mvtQ0_79 := by decide
+    have hq1_nn : (0 : Int) ≤ mvtQ1_79 := by decide
+    dsimp [totI]
+    cases isZ
+    · exact add_nonneg (mul_nonneg hmvt_nn hp16_nn) (add_nonneg (mul_nonneg (Int.natCast_nonneg
+      _) hq0_nn) (mul_nonneg (Int.natCast_nonneg _) hq1_nn))
+    · exact add_nonneg (mul_nonneg hmvt_nn hp16_nn) (by simp)
+  have hcl := le_iClDiv (dx5MaxNum * totI) dx5MaxDen (by decide)
+  have hcnn : 0 ≤ iClDiv (dx5MaxNum * totI) dx5MaxDen := by
+    have h1 : (0 : ℝ) ≤ (dx5MaxNum * totI : Int) / (dx5MaxDen : ℝ) := by
+      push_cast; dsimp [dx5MaxNum, dx5MaxDen]
+      exact div_nonneg (mul_nonneg (by norm_num) (by exact_mod_cast htot_nn)) (by norm_num)
+    exact_mod_cast le_trans h1 hcl
+  have heq_tn : (((iClDiv (dx5MaxNum * totI) dx5MaxDen).toNat : Nat) : ℝ) = (iClDiv (dx5MaxNum *
+    totI) dx5MaxDen : ℝ) := by
+    exact_mod_cast Int.toNat_of_nonneg hcnn
+  have htot_r_nn : 0 ≤ (totI : ℝ) / pS48N := div_nonneg (by exact_mod_cast htot_nn) (le_of_lt
+    pS48_pos)
+  have hmul := mul_le_mul_of_nonneg_right hdx5 htot_r_nn
+  rw [hP48] at hLP8
+  have hstep : |L4 * (Pmid8 - Pmid)| + (if isZ then 0 else |snVal q0s * (evalZ6 x1 x2 x3 x4 x5 8
+    zQ0 - evalZ6 x1 x2 x3 x4 x5 x6 zQ0) + snVal q1s * (evalZ6 x1 x2 x3 x4 x5 8 zQ1 - evalZ6 x1
+    x2 x3 x4 x5 x6 zQ1)|) ≤ |x6 - 8| * ((totI : ℝ) / pS48N) := by
+    have ht_eq : (totI : ℝ) = ((mvtP32 * pSh16I : Int) : ℝ) + ((((if isZ then (0 : Int) else
+      (snAbsK q0s : Int)) * mvtQ0_79 + (if isZ then (0 : Int) else (snAbsK q1s : Int)) *
+      mvtQ1_79) : Int) : ℝ) := by
+      dsimp [totI]; push_cast; rfl
+    linarith only [hLP8, hQ_part, show |x6 - 8| * ((totI : ℝ) / pS48N) = |x6 - 8| * (((mvtP32 *
+      pSh16I : Int) : ℝ) / pS48N) + |x6 - 8| * ((((if isZ then (0 : Int) else (snAbsK q0s :
+      Int)) * mvtQ0_79 + (if isZ then (0 : Int) else (snAbsK q1s : Int)) * mvtQ1_79) : Int) : ℝ)
+      / pS48N by rw [ht_eq]; ring]
+  rw [heq_tn]; push_cast at hcl
+  have hcl' : (dx5MaxNum : ℝ) * totI / dx5MaxDen / pS48N ≤ (iClDiv (dx5MaxNum * totI) dx5MaxDen
+    : ℝ) / pS48N :=
+    div_le_div_of_nonneg_right hcl (le_of_lt pS48_pos)
+  linarith only [hstep, hmul, hcl', show (dx5MaxNum : ℝ) / dx5MaxDen * ((totI : ℝ) / pS48N) =
+    (dx5MaxNum : ℝ) * totI / dx5MaxDen / pS48N by ring]
+
+private theorem rounded_amgm_correction
+    {cLin s0 : QR} {x1 x2 x3 x4 x5 x6 : ℝ} {q0s q1s : SN}
+    (hc_r : (qrToQ cLin : ℝ) ≤ 0) (hs0_r : 0 < (qrToQ s0 : ℝ))
+    (hdiff_nn : 0 ≤ x4 * x4 - (x2 - x3) * (x2 - x3))
+    (hD_pos : 0 < deltaX x1 x2 x3 x4 x5 x6)
+    (hq0_le : snVal q0s ≤ (qrToQ cLin : ℝ) * qrToQ s0 / 2)
+    (hq1_le : snVal q1s ≤ (qrToQ cLin : ℝ) / (2 * qrToQ s0)) :
+    let D := deltaX x1 x2 x3 x4 x5 x6
+    (qrToQ cLin : ℝ) * (x4 * x4 - (x2 - x3) * (x2 - x3)) * D * Real.sqrt D ≥
       snVal q0s * evalZ6 x1 x2 x3 x4 x5 x6 zQ0 + snVal q1s * evalZ6 x1 x2 x3 x4 x5 x6 zQ1 ∧
       snVal q0s * evalZ6 x1 x2 x3 x4 x5 x6 zQ0 + snVal q1s * evalZ6 x1 x2 x3 x4 x5 x6 zQ1 ≤ 0 := by
-    rw [evalZ6_zQ0, evalZ6_zQ1]
-    have hDeq : 4 * (x1 * (x2 * x3)) - x1 * ((x2 + x3 - x4) * (x2 + x3 - x4)) - x2 * ((x1 + x3 - x5)
-      * (x1 + x3 - x5)) - x3 * ((x1 + x2 - x6) * (x1 + x2 - x6)) + (x2 + x3 - x4) * (x1 + x3 - x5) *
-      (x1 + x2 - x6) = D := by dsimp [D]; unfold deltaX; ring
-    simp only [hDeq]
-    have hQ0_nn : 0 ≤ (x4 * x4 - (x2 - x3) * (x2 - x3)) * D := mul_nonneg hdiff_nn (le_of_lt hD_pos)
-    have hQ1_nn : 0 ≤ (x4 * x4 - (x2 - x3) * (x2 - x3)) * D * D := mul_nonneg hQ0_nn (le_of_lt
+  intro D
+  rw [evalZ6_zQ0, evalZ6_zQ1]
+  have hDeq : 4 * (x1 * (x2 * x3)) - x1 * ((x2 + x3 - x4) * (x2 + x3 - x4)) - x2 * ((x1 + x3 - x5)
+    * (x1 + x3 - x5)) - x3 * ((x1 + x2 - x6) * (x1 + x2 - x6)) + (x2 + x3 - x4) * (x1 + x3 - x5) *
+    (x1 + x2 - x6) = D := by dsimp [D]; unfold deltaX; ring
+  simp only [hDeq]
+  have hQ0_nn : 0 ≤ (x4 * x4 - (x2 - x3) * (x2 - x3)) * D := mul_nonneg hdiff_nn (le_of_lt hD_pos)
+  have hQ1_nn : 0 ≤ (x4 * x4 - (x2 - x3) * (x2 - x3)) * D * D := mul_nonneg hQ0_nn (le_of_lt
+    hD_pos)
+  have h1 := mul_le_mul_of_nonneg_right hq0_le hQ0_nn
+  have h2 := mul_le_mul_of_nonneg_right hq1_le hQ1_nn
+  set Qamgm := ((qrToQ cLin : ℝ) * qrToQ s0 / 2) * ((x4 * x4 - (x2 - x3) * (x2 - x3)) * D) +
+    ((qrToQ cLin : ℝ) / (2 * qrToQ s0)) * ((x4 * x4 - (x2 - x3) * (x2 - x3)) * D * D)
+  have hfac : Qamgm = (qrToQ cLin : ℝ) * (x4 * x4 - (x2 - x3) * (x2 - x3)) * D * ((qrToQ s0 + D /
+    qrToQ s0) / 2) := by
+    dsimp [Qamgm]; field_simp [ne_of_gt hs0_r]
+  have hcoef : (qrToQ cLin : ℝ) * (x4 * x4 - (x2 - x3) * (x2 - x3)) * D ≤ 0 :=
+    mul_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonpos_of_nonneg hc_r hdiff_nn) (le_of_lt
       hD_pos)
-    have h1 := mul_le_mul_of_nonneg_right hq0_le hQ0_nn
-    have h2 := mul_le_mul_of_nonneg_right hq1_le hQ1_nn
-    set Qamgm := ((qrToQ cLin : ℝ) * qrToQ s0 / 2) * ((x4 * x4 - (x2 - x3) * (x2 - x3)) * D) +
-      ((qrToQ cLin : ℝ) / (2 * qrToQ s0)) * ((x4 * x4 - (x2 - x3) * (x2 - x3)) * D * D)
-    have hfac : Qamgm = (qrToQ cLin : ℝ) * (x4 * x4 - (x2 - x3) * (x2 - x3)) * D * ((qrToQ s0 + D /
-      qrToQ s0) / 2) := by
-      dsimp [Qamgm]; field_simp [ne_of_gt hs0_r]
-    have hcoef : (qrToQ cLin : ℝ) * (x4 * x4 - (x2 - x3) * (x2 - x3)) * D ≤ 0 :=
-      mul_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonpos_of_nonneg hc_r hdiff_nn) (le_of_lt
-        hD_pos)
-    have hle_true := mul_le_mul_of_nonpos_left (sqrt_le_amgm' hD_pos hs0_r) hcoef
-    have hnp := mul_nonpos_of_nonpos_of_nonneg hcoef (div_nonneg (add_nonneg (le_of_lt hs0_r)
-      (div_nonneg (le_of_lt hD_pos) (le_of_lt hs0_r))) (by norm_num : (0 : ℝ) ≤ 2))
-    have hsum_le : snVal q0s * ((x4 * x4 - (x2 - x3) * (x2 - x3)) * D) + snVal q1s * ((x4 * x4 - (x2
-      - x3) * (x2 - x3)) * D * D) ≤ Qamgm := add_le_add h1 h2
-    exact ⟨le_trans hsum_le (hfac ▸ hle_true), le_trans hsum_le (hfac ▸ hnp)⟩
-  -- Helper: from `test5D` returning `true` on `tot`, deduce `(err - (sh5Err + degErr))` lower bound
-  -- on `evalS5 tot`
-  have hshift_sound : ∀ (err : Nat) (tot : S5) (maxDeg : Nat), hasDegS6 maxDeg (embS5 tot) = true →
+  have hle_true := mul_le_mul_of_nonpos_left (sqrt_le_amgm' hD_pos hs0_r) hcoef
+  have hnp := mul_nonpos_of_nonpos_of_nonneg hcoef (div_nonneg (add_nonneg (le_of_lt hs0_r)
+    (div_nonneg (le_of_lt hD_pos) (le_of_lt hs0_r))) (by norm_num : (0 : ℝ) ≤ 2))
+  have hsum_le : snVal q0s * ((x4 * x4 - (x2 - x3) * (x2 - x3)) * D) + snVal q1s * ((x4 * x4 - (x2
+    - x3) * (x2 - x3)) * D * D) ≤ Qamgm := add_le_add h1 h2
+  exact ⟨le_trans hsum_le (hfac ▸ hle_true), le_trans hsum_le (hfac ▸ hnp)⟩
+
+private theorem shifted_slice_lower_bound
+    {useQuad : Bool} (cw1 cw2 cw3 cw4 cw5 : Nat × Nat)
+    {x1 x2 x3 x4 x5 : ℝ} {X : Nat} :
+    let u1 := x1 - (cw1.1 : ℝ) / pS48N
+    let u2 := x2 - (cw2.1 : ℝ) / pS48N
+    let u3 := x3 - (cw3.1 : ℝ) / pS48N
+    let u4 := x4 - (cw4.1 : ℝ) / pS48N
+    let u5 := x5 - (cw5.1 : ℝ) / pS48N
+    |u1| ≤ (cw1.2 : ℝ) / pS48N → |u1| ≤ X →
+    |u2| ≤ (cw2.2 : ℝ) / pS48N → |u2| ≤ X →
+    |u3| ≤ (cw3.2 : ℝ) / pS48N → |u3| ≤ X →
+    |u4| ≤ (cw4.2 : ℝ) / pS48N → |u4| ≤ X →
+    |u5| ≤ (cw5.2 : ℝ) / pS48N → |u5| ≤ X →
+    |x1| ≤ X → |x2| ≤ X → |x3| ≤ X → |x4| ≤ X → |x5| ≤ X →
+    |(0 : ℝ)| ≤ X →
+    ∀ (err : Nat) (tot : S5) (maxDeg : Nat), hasDegS6 maxDeg (embS5 tot) = true →
+    Bool.casesOn useQuad (checkBound0S5K err cw1.2 cw2.2 cw3.2 cw4.2 cw5.2 (shift5DK cw1.1 cw2.1
+      cw3.1 cw4.1 cw5.1 cw5.2 tot))
+      (checkQuadS5K err cw1.2 cw2.2 cw3.2 cw4.2 cw5.2 (shift5DK cw1.1 cw2.1 cw3.1 cw4.1 cw5.1
+        cw5.2 tot)) = true →
+    (err : ℝ) / pS48N < evalS6 x1 x2 x3 x4 x5 0 (embS5 tot) + (sh5Err6 X maxDeg : ℝ) / pS48N +
+      (ax5Err6 X maxDeg : ℝ) / pS48N := by
+  intro u1 u2 u3 u4 u5 hu1_w hu1X hu2_w hu2X hu3_w hu3X hu4_w hu4X hu5_w hu5X
+    hx1X hx2X hx3X hx4X hx5X h0X err tot maxDeg hdeg hts
+  have hx1_eq : x1 = (cw1.1 : ℝ) / pS48N + u1 := by
+    dsimp only [u1]
+    ring
+  have hx2_eq : x2 = (cw2.1 : ℝ) / pS48N + u2 := by
+    dsimp only [u2]
+    ring
+  have hx3_eq : x3 = (cw3.1 : ℝ) / pS48N + u3 := by
+    dsimp only [u3]
+    ring
+  have hx4_eq : x4 = (cw4.1 : ℝ) / pS48N + u4 := by
+    dsimp only [u4]
+    ring
+  have hx5_eq : x5 = (cw5.1 : ℝ) / pS48N + u5 := by
+    dsimp only [u5]
+    ring
+  have hgt : (err : ℝ) / pS48N < evalS6 u1 u2 u3 u4 u5 0 (shift5Only cw1.1 cw2.1 cw3.1 cw4.1 cw5.1
+    cw5.2 (embS5 tot)) := by
+    rw [← embS5_shift5DK]
+    cases useQuad with
+    | false =>
+      rw [checkBound0S5K_emb] at hts
+      exact checkBound0S6_sound hts hu1_w hu2_w hu3_w hu4_w hu5_w (by simp)
+    | true =>
+      rw [checkQuadS5K_emb] at hts
+      exact checkQuadS6_sound hts hu1_w hu2_w hu3_w hu4_w hu5_w (by simp)
+  have hsh5 := evalS6_shift5Only_err cw1.1 cw2.1 cw3.1 cw4.1 cw5.1 cw5.2 X maxDeg
+    hu1X (by rwa [← hx1_eq]) hu2X (by rwa [← hx2_eq]) hu3X (by rwa [← hx3_eq])
+    hu4X (by rwa [← hx4_eq]) hu5_w hu5X (by rwa [← hx5_eq]) h0X (embS5 tot) hdeg
+  rw [← hx1_eq, ← hx2_eq, ← hx3_eq, ← hx4_eq, ← hx5_eq] at hsh5
+  have hax_nn : (0 : ℝ) ≤ (ax5Err6 X maxDeg : ℝ) / pS48N := div_nonneg (Nat.cast_nonneg _)
+    (le_of_lt pS48_pos)
+  linarith only [(abs_le.mp hsh5).2, hgt, hax_nn]
+
+private theorem check_uy2_slice_eight
+    {cLin s0 : QR} {useQuad : Bool}
+    {a1 b1 a2 b2 a3 b3 a4 b4 a5 b5 a6 b6 : QR} {y1 y2 y3 y4 y5 y6 : ℝ} :
+    let l4 := boxL4_48 a4 b4
+    let x1 := y1 * y1; let x2 := y2 * y2; let x3 := y3 * y3
+    let x4 := y4 * y4; let x5 := y5 * y5; let x6 := y6 * y6
+    let L4 : ℝ := (l4.1 : ℝ) / pS48N + (l4.2 : ℝ) / pS48N * x4
+    let ey1 := boxEYAdd ⟨0, 0⟩ a1 b1; let ey2 := boxEYAdd ⟨0, 0⟩ a2 b2
+    let ey3 := boxEYAdd ⟨0, 0⟩ a3 b3
+    let cw1 := boxCW48 a1 b1; let cw2 := boxCW48 a2 b2; let cw3 := boxCW48 a3 b3
+    let cw4 := boxCW48 a4 b4; let cw5 := boxCW48 a5 b5
+    let X := natMaxK 1 (natMaxK (xBound48K cw1.1 cw1.2) (natMaxK (xBound48K cw2.1 cw2.2)
+      (natMaxK (xBound48K cw3.1 cw3.2) (natMaxK (xBound48K cw4.1 cw4.2) (xBound48K cw5.1 cw5.2)))))
+    let xi1 := boxXIQ a1 b1; let xi2 := boxXIQ a2 b2; let xi3 := boxXIQ a3 b3
+    let xi4 := boxXIQ a4 b4; let xi5 := boxXIQ a5 b5; let xi6 := boxXIQ a6 b6
+    let ac := coarseAbsC123 xi1 xi2 xi3 xi4 xi5 xi6
+    let d1 := iqRad ey1.1 + pCl32 (iqRad ey1.2 * xi1.hi)
+    let d2 := iqRad ey2.1 + pCl32 (iqRad ey2.2 * xi2.hi)
+    let d3 := iqRad ey3.1 + pCl32 (iqRad ey3.2 * xi3.hi)
+    let l4Hi := (iqQR b4).hi
+    let eps32 := pCl32 (l4Hi * (pCl32 (d1 * ac.1) + pCl32 (d2 * ac.2.1) + pCl32 (d3 * ac.2.2)))
+    let Ptrue : ℝ := rho y1 * y1 * evalZ6 x1 x2 x3 x4 x5 x6 zC1 +
+      rho y2 * y2 * evalZ6 x1 x2 x3 x4 x5 x6 zC2 + rho y3 * y3 * evalZ6 x1 x2 x3 x4 x5 x6 zC3
+    let Pmid : ℝ :=
+      ((iqMid ey1.1 : ℝ) / pS32 + (iqMid ey1.2 : ℝ) / pS32 * x1) * evalZ6 x1 x2 x3 x4 x5 x6 zC1 +
+      ((iqMid ey2.1 : ℝ) / pS32 + (iqMid ey2.2 : ℝ) / pS32 * x2) * evalZ6 x1 x2 x3 x4 x5 x6 zC2 +
+      ((iqMid ey3.1 : ℝ) / pS32 + (iqMid ey3.2 : ℝ) / pS32 * x3) * evalZ6 x1 x2 x3 x4 x5 x6 zC3
+    let q0s := snOfInt (iFlDiv (cLin.n * s0.n * pS48I) (2 * qrDen cLin * qrDen s0))
+    let q1s := snOfInt (iFlDiv (cLin.n * qrDen s0 * pS48I) (2 * qrDen cLin * s0.n))
+    ∀ (_ : Bool.rec (Nat.blt 0 l4.2) true (Nat.blt 0 l4.1) = true)
+    (_ : ∀ k : Int, snVal (snOfInt (k * pSh16I)) = (k : ℝ) / pS32)
+    (_ : |x1| ≤ X) (_ : |x2| ≤ X) (_ : |x3| ≤ X) (_ : |x4| ≤ X) (_ : |x5| ≤ X)
+    (_ : |(0 : ℝ)| ≤ X)
+    (_ : |L4 * (Ptrue - Pmid)| ≤ ((eps32.toNat.mul pSh16N : Nat) : ℝ) / pS48N)
+    (_ : ∀ (err : Nat) (tot : S5) (maxDeg : Nat), hasDegS6 maxDeg (embS5 tot) = true →
       Bool.casesOn useQuad (checkBound0S5K err cw1.2 cw2.2 cw3.2 cw4.2 cw5.2 (shift5DK cw1.1 cw2.1
         cw3.1 cw4.1 cw5.1 cw5.2 tot))
         (checkQuadS5K err cw1.2 cw2.2 cw3.2 cw4.2 cw5.2 (shift5DK cw1.1 cw2.1 cw3.1 cw4.1 cw5.1
           cw5.2 tot)) = true →
       (err : ℝ) / pS48N < evalS6 x1 x2 x3 x4 x5 0 (embS5 tot) + (sh5Err6 X maxDeg : ℝ) / pS48N +
-        (ax5Err6 X maxDeg : ℝ) / pS48N := by
-    intro err tot maxDeg hdeg hts
-    have hgt : (err : ℝ) / pS48N < evalS6 u1 u2 u3 u4 u5 0 (shift5Only cw1.1 cw2.1 cw3.1 cw4.1 cw5.1
-      cw5.2 (embS5 tot)) := by
-      rw [← embS5_shift5DK]
-      cases useQuad with
-      | false =>
-        rw [checkBound0S5K_emb] at hts
-        exact checkBound0S6_sound hts hu1_w hu2_w hu3_w hu4_w hu5_w (by simp)
-      | true =>
-        rw [checkQuadS5K_emb] at hts
-        exact checkQuadS6_sound hts hu1_w hu2_w hu3_w hu4_w hu5_w (by simp)
-    have hm1 := mapSh1_6_zero_embS5 tot
-    have hsh5 := evalS6_shift5Only_err cw1.1 cw2.1 cw3.1 cw4.1 cw5.1 cw5.2 X maxDeg
-      hu1X (by rwa [← hx1_eq]) hu2X (by rwa [← hx2_eq]) hu3X (by rwa [← hx3_eq])
-      hu4X (by rwa [← hx4_eq]) hu5_w hu5X (by rwa [← hx5_eq]) h0X (embS5 tot) hdeg
-    rw [← hx1_eq, ← hx2_eq, ← hx3_eq, ← hx4_eq, ← hx5_eq] at hsh5
-    have hax_nn : (0 : ℝ) ≤ (ax5Err6 X maxDeg : ℝ) / pS48N := div_nonneg (Nat.cast_nonneg _)
-      (le_of_lt pS48_pos)
-    linarith only [(abs_le.mp hsh5).2, hgt, hax_nn]
-  have hfin : ∀ (sc : ℝ) (hsc : 0 < sc),
-      0 < sc * (L4 * Ptrue + if (cLin.n == 0) = true then 0 else snVal q0s * evalZ6 x1 x2 x3 x4 x5
-        x6 zQ0 + snVal q1s * evalZ6 x1 x2 x3 x4 x5 x6 zQ1) →
+        (ax5Err6 X maxDeg : ℝ) / pS48N)
+    (_ : ∀ sc : ℝ, 0 < sc →
+      0 < sc * (L4 * Ptrue + if (cLin.n == 0) = true then 0 else
+        snVal q0s * evalZ6 x1 x2 x3 x4 x5 x6 zQ0 + snVal q1s * evalZ6 x1 x2 x3 x4 x5 x6 zQ1) →
+      0 < uy2Core (qrToQ cLin : ℝ) y1 y2 y3 y4 y5 y6)
+    (_ : ∀ maxDeg, (totalRoundErr X maxDeg : ℝ) / pS48N =
+      (((1 + X) * degErr6 X 6 : Nat) : ℝ) / pS48N + (sh5Err6 X maxDeg : ℝ) / pS48N +
+        (ax5Err6 X maxDeg : ℝ) / pS48N)
+    (_ : 0 < L4) (_ : L4 ≤ (l4Hi : ℝ) / pS32) (_ : 0 ≤ (l4Hi : ℝ) / pS32)
+    (_ : |(iqMid ey1.1 : ℝ) / pS32 + (iqMid ey1.2 : ℝ) / pS32 * x1| ≤
+      ((iqAbs ey1.1 + pCl32 (iqAbs ey1.2 * xi1.hi) : Int) : ℝ) / pS32)
+    (_ : |(iqMid ey2.1 : ℝ) / pS32 + (iqMid ey2.2 : ℝ) / pS32 * x2| ≤
+      ((iqAbs ey2.1 + pCl32 (iqAbs ey2.2 * xi2.hi) : Int) : ℝ) / pS32)
+    (_ : |(iqMid ey3.1 : ℝ) / pS32 + (iqMid ey3.2 : ℝ) / pS32 * x3| ≤
+      ((iqAbs ey3.1 + pCl32 (iqAbs ey3.2 * xi3.hi) : Int) : ℝ) / pS32)
+    (_ : modeOkB 0 a6 b6 = true)
+    (_ : (qrToQ a6 : ℝ) ≤ y6 ∧ y6 ≤ qrToQ b6)
+    (_ : checkUy2Core5DK 0 cLin s0 useQuad a1 b1 a2 b2 a3 b3 a4 b4 a5 b5 a6 b6 = true),
       0 < uy2Core (qrToQ cLin : ℝ) y1 y2 y3 y4 y5 y6 := by
-    intro sc hsc hpos
-    have hbase : 0 < L4 * Ptrue + if (cLin.n == 0) = true then 0 else snVal q0s * evalZ6 x1 x2 x3 x4
-      x5 x6 zQ0 + snVal q1s * evalZ6 x1 x2 x3 x4 x5 x6 zQ1 :=
-      (mul_pos_iff_of_pos_left hsc).mp hpos
-    have hnum : 0 < y4 * Ptrue + (qrToQ cLin : ℝ) * (x4 * x4 - (x2 - x3) * (x2 - x3)) * D *
-      Real.sqrt D := by
-      by_cases hc0 : (cLin.n == 0) = true
-      · simp only [hc0, ↓reduceIte, add_zero] at hbase
-        have hcr0 : (qrToQ cLin : ℝ) = 0 := by rw [qrToQ_eq_div', beq_iff_eq.mp hc0]; simp
-        rw [hcr0]; simp only [zero_mul, add_zero]
-        exact mul_pos hy4_pos ((mul_pos_iff_of_pos_left hL4_pos).mp hbase)
-      · simp only [hc0, Bool.false_eq_true, ↓reduceIte] at hbase
-        have hLP : 0 < L4 * Ptrue := by linarith only [hbase, hQ_amgm_bound.2]
-        have hPt : 0 < Ptrue := (mul_pos_iff_of_pos_left hL4_pos).mp hLP
-        linarith only [hbase, mul_le_mul_of_nonneg_right hL4_le_y4 (le_of_lt hPt), hQ_amgm_bound.1]
-    have halg := uy2_alg (qrToQ cLin : ℝ) y1 y2 y3 y4 y5 y6 (ne_of_gt hy4_pos) (ne_of_gt hd)
-    exact (mul_pos_iff_of_pos_left (mul_pos hy4_pos hd)).mp (by rw [halg]; exact mul_pos (mul_pos
-      (mul_pos (by norm_num) hy2_pos) hy3_pos) hnum)
+  intro l4 x1 x2 x3 x4 x5 x6 L4 ey1 ey2 ey3 cw1 cw2 cw3 cw4 cw5
+    X xi1 xi2 xi3 xi4 xi5 xi6 ac d1 d2 d3 l4Hi eps32 Ptrue Pmid q0s q1s hl4_cond hm_eq
+    hx1X hx2X hx3X hx4X hx5X h0X hLPdiff hshift_sound hfin hsum_err
+    hL4_pos hL4_hi hl4Hi_nn hmy1 hmy2 hmy3 hmok hy6 hchk
+  let m1A := snOfInt (iqMid ey1.1 * pSh16I); let m1B := snOfInt (iqMid ey1.2 * pSh16I)
+  let m2A := snOfInt (iqMid ey2.1 * pSh16I); let m2B := snOfInt (iqMid ey2.2 * pSh16I)
+  let m3A := snOfInt (iqMid ey3.1 * pSh16I); let m3B := snOfInt (iqMid ey3.2 * pSh16I)
   have hm_ev := modeOkB_sound hmok hy6
-  have hsum_err : ∀ maxDeg, (totalRoundErr X maxDeg : ℝ) / pS48N =
-      (((1 + X) * degErr6 X 6 : Nat) : ℝ) / pS48N + (sh5Err6 X maxDeg : ℝ) / pS48N + (ax5Err6 X
-        maxDeg : ℝ) / pS48N := fun maxDeg => by
-    unfold totalRoundErr; rw [← sh5_add_ax5_eq X maxDeg]; push_cast; ring
-  have hmode_cases : mode = 0 ∨ mode = 1 ∨ mode = 2 := by omega
-  rcases hmode_cases with rfl | rfl | rfl
-  · -- mode = 0 (`x5 = 8`, MVT bound)
-    have hX7B : Nat.ble X 7 = true := by
-      cases h : Nat.ble X 7 <;> simp [h] at hchk; rfl
-    simp only [Nat.beq_refl, Bool.true_and, hX7B, Bool.not_true, Bool.false_eq_true, ↓reduceIte,
-      show Nat.beq 0 2 = false from rfl] at hchk
-    have hX7 : (X : ℝ) ≤ 7 := by exact_mod_cast Nat.ble_eq.mp hX7B
-    set pin := addS5K (addS5K (mulLinZS0_5K m1A m1B zC1_8) (mulLinZS1_5K m2A m2B zC2_8))
-      (mulLinZS2_5K m3A m3B zC3_8)
-    have hpin_deg := hasDegS6_emb_pin5 m1A m1B m2A m2B m3A m3B zC1_8 zC2_8 zC3_8 hasDegZ6_emb_8_C1
-      hasDegZ6_emb_8_C2 hasDegZ6_emb_8_C3
-    have htot_deg := hasDegS6_emb_tot l4.1 l4.2 pin q0s q1s zQ0_8 zQ1_8 (cLin.n == 0) hpin_deg
-      hasDegZ6_emb_8_Q0 hasDegZ6_emb_8_Q1
-    have hgt := hshift_sound _ _ (if (cLin.n == 0) = true then 7 else 8) htot_deg hchk
-    set Pmid8 : ℝ := ((iqMid ey1.1 : ℝ) / pS32 + (iqMid ey1.2 : ℝ) / pS32 * x1) * evalZ6 x1 x2 x3 x4
-      x5 8 zC1 +
-                     ((iqMid ey2.1 : ℝ) / pS32 + (iqMid ey2.2 : ℝ) / pS32 * x2) * evalZ6 x1 x2 x3 x4
-                       x5 8 zC2 +
-                     ((iqMid ey3.1 : ℝ) / pS32 + (iqMid ey3.2 : ℝ) / pS32 * x3) * evalZ6 x1 x2 x3 x4
-                       x5 8 zC3
-    have hpin_ev : evalS6 x1 x2 x3 x4 x5 0 (embS5 pin) = Pmid8 := by
-      simp only [pin, embS5_add, embS5_mulLinZS0, embS5_mulLinZS1, embS5_mulLinZS2,
-        evalS6_add, evalS6_mulLinZS0, evalS6_mulLinZS1, evalS6_mulLinZS2, evalZ6_embZ5,
-        (evalZ5_slice_8 x1 x2 x3 x4 x5).1, (evalZ5_slice_8 x1 x2 x3 x4 x5).2.1, (evalZ5_slice_8 x1
-            x2 x3 x4 x5).2.2.1,
-        m1A, m1B, m2A, m2B, m3A, m3B, hm_eq]
-      rfl
-    have hp_err : |evalS6 x1 x2 x3 x4 x5 0 (embS5 (mulLinS2_5K l4.1 l4.2 pin)) - L4 * Pmid8| ≤ (((1
-      + X) * degErr6 X 6 : Nat) : ℝ) / pS48N := by
-      rw [embS5_mulLinS2, ← hpin_ev]; exact evalS6_mulLinS3_err l4.1 l4.2 X 6 hx1X hx2X hx3X hx4X
-        hx5X h0X _ hpin_deg
-    -- MVT diff between `x6` and `8`
-    have hx1_7 : |x1| ≤ (7 : Nat) := by push_cast; linarith only [hx1X, hX7]
-    have hx2_7 : |x2| ≤ (7 : Nat) := by push_cast; linarith only [hx2X, hX7]
-    have hx3_7 : |x3| ≤ (7 : Nat) := by push_cast; linarith only [hx3X, hX7]
-    have hx4_7 : |x4| ≤ (7 : Nat) := by push_cast; linarith only [hx4X, hX7]
-    have hx5_7 : |x5| ≤ (7 : Nat) := by push_cast; linarith only [hx5X, hX7]
-    have h8_0 : (0 : ℝ) ≤ 8 := by norm_num
-    have h8_9 : (8 : ℝ) ≤ ((9 : Nat) : ℝ) := by norm_num
-    have hd1 := mvtZ6_sound hx1_7 hx2_7 hx3_7 hx4_7 hx5_7 hm_ev.2.1 (by exact_mod_cast hm_ev.2.2)
-      h8_0 h8_9 zC1
-    have hd2 := mvtZ6_sound hx1_7 hx2_7 hx3_7 hx4_7 hx5_7 hm_ev.2.1 (by exact_mod_cast hm_ev.2.2)
-      h8_0 h8_9 zC2
-    have hd3 := mvtZ6_sound hx1_7 hx2_7 hx3_7 hx4_7 hx5_7 hm_ev.2.1 (by exact_mod_cast hm_ev.2.2)
-      h8_0 h8_9 zC3
-    have hdq0 := mvtZ6_sound hx1_7 hx2_7 hx3_7 hx4_7 hx5_7 hm_ev.2.1 (by exact_mod_cast hm_ev.2.2)
-      h8_0 h8_9 zQ0
-    have hdq1 := mvtZ6_sound hx1_7 hx2_7 hx3_7 hx4_7 hx5_7 hm_ev.2.1 (by exact_mod_cast hm_ev.2.2)
-      h8_0 h8_9 zQ1
-    rw [mvtC1_79_eq] at hd1; rw [mvtC2_79_eq] at hd2; rw [mvtC3_79_eq] at hd3
-    rw [mvtQ0_79_eq] at hdq0; rw [mvtQ1_79_eq] at hdq1
-    have hdx5 : |x6 - 8| ≤ (dx5MaxNum : ℝ) / dx5MaxDen := hm_ev.1
-    set ey1Hi := iqAbs ey1.1 + pCl32 (iqAbs ey1.2 * xi1.hi)
-    set ey2Hi := iqAbs ey2.1 + pCl32 (iqAbs ey2.2 * xi2.hi)
-    set ey3Hi := iqAbs ey3.1 + pCl32 (iqAbs ey3.2 * xi3.hi)
-    set mvtP32 := pCl32 (l4Hi * (ey1Hi * mvtC1_79 + ey2Hi * mvtC2_79 + ey3Hi * mvtC3_79))
-    have hLP8 : |L4 * (Pmid8 - Pmid)| ≤ |x6 - 8| * ((mvtP32 : ℝ) / pS32) := by
-      have h1 := mul_le_mul hmy1 hd1 (abs_nonneg _) (le_trans (abs_nonneg _) hmy1)
-      have h2 := mul_le_mul hmy2 hd2 (abs_nonneg _) (le_trans (abs_nonneg _) hmy2)
-      have h3 := mul_le_mul hmy3 hd3 (abs_nonneg _) (le_trans (abs_nonneg _) hmy3)
-      have hsub : Pmid8 - Pmid =
-          ((iqMid ey1.1 : ℝ) / pS32 + (iqMid ey1.2 : ℝ) / pS32 * x1) * (evalZ6 x1 x2 x3 x4 x5 8 zC1
-            - evalZ6 x1 x2 x3 x4 x5 x6 zC1) +
-          ((iqMid ey2.1 : ℝ) / pS32 + (iqMid ey2.2 : ℝ) / pS32 * x2) * (evalZ6 x1 x2 x3 x4 x5 8 zC2
-            - evalZ6 x1 x2 x3 x4 x5 x6 zC2) +
-          ((iqMid ey3.1 : ℝ) / pS32 + (iqMid ey3.2 : ℝ) / pS32 * x3) * (evalZ6 x1 x2 x3 x4 x5 8 zC3
-            - evalZ6 x1 x2 x3 x4 x5 x6 zC3) := by dsimp [Pmid8, Pmid]; ring
-      have hpd : |Pmid8 - Pmid| ≤ |x6 - 8| * (((ey1Hi : ℝ) * mvtC1_79 + ey2Hi * mvtC2_79 + ey3Hi *
-        mvtC3_79) / pS32) := by
-        rw [hsub]
-        have ht1 := abs_add_le
-          (((iqMid ey1.1 : ℝ) / pS32 + (iqMid ey1.2 : ℝ) / pS32 * x1) * (evalZ6 x1 x2 x3 x4 x5 8 zC1
-            - evalZ6 x1 x2 x3 x4 x5 x6 zC1) +
-           ((iqMid ey2.1 : ℝ) / pS32 + (iqMid ey2.2 : ℝ) / pS32 * x2) * (evalZ6 x1 x2 x3 x4 x5 8 zC2
-             - evalZ6 x1 x2 x3 x4 x5 x6 zC2))
-          (((iqMid ey3.1 : ℝ) / pS32 + (iqMid ey3.2 : ℝ) / pS32 * x3) * (evalZ6 x1 x2 x3 x4 x5 8 zC3
-            - evalZ6 x1 x2 x3 x4 x5 x6 zC3))
-        have ht2 := abs_add_le
-          (((iqMid ey1.1 : ℝ) / pS32 + (iqMid ey1.2 : ℝ) / pS32 * x1) * (evalZ6 x1 x2 x3 x4 x5 8 zC1
-            - evalZ6 x1 x2 x3 x4 x5 x6 zC1))
-          (((iqMid ey2.1 : ℝ) / pS32 + (iqMid ey2.2 : ℝ) / pS32 * x2) * (evalZ6 x1 x2 x3 x4 x5 8 zC2
-            - evalZ6 x1 x2 x3 x4 x5 x6 zC2))
-        simp only [abs_mul, abs_sub_comm (evalZ6 x1 x2 x3 x4 x5 8 _)] at ht1 ht2
-        have hsum_eq :
-            ((ey1Hi : ℝ) / pS32) * (|x6 - 8| * (mvtC1_79 : ℝ)) +
-            ((ey2Hi : ℝ) / pS32) * (|x6 - 8| * (mvtC2_79 : ℝ)) +
-            ((ey3Hi : ℝ) / pS32) * (|x6 - 8| * (mvtC3_79 : ℝ)) =
-            |x6 - 8| * (((ey1Hi : ℝ) * mvtC1_79 + ey2Hi * mvtC2_79 + ey3Hi * mvtC3_79) / pS32) := by
-              ring
-        linarith only [ht1, ht2, h1, h2, h3, hsum_eq]
-      rw [abs_mul, abs_of_pos hL4_pos]
-      have hm := mul_le_mul hL4_hi hpd (abs_nonneg _) hl4Hi_nn
-      have hcl := le_pCl32' (l4Hi * (ey1Hi * mvtC1_79 + ey2Hi * mvtC2_79 + ey3Hi * mvtC3_79));
-        push_cast at hcl
-      have hcl' := mul_le_mul_of_nonneg_left hcl (abs_nonneg (x6 - 8))
-      dsimp only [mvtP32]
-      linarith only [hm, hcl', show (l4Hi : ℝ) / pS32 * (|x6 - 8| * (((ey1Hi : ℝ) * mvtC1_79 + ey2Hi
-        * mvtC2_79 + ey3Hi * mvtC3_79) / pS32)) =
-        |x6 - 8| * ((l4Hi : ℝ) * (ey1Hi * mvtC1_79 + ey2Hi * mvtC2_79 + ey3Hi * mvtC3_79) / (pS32 *
-          pS32)) by ring]
-    have hq_err : ∀ (isZ : Bool),
-        let q0Abs : Int := if isZ then 0 else (snAbsK q0s : Int)
-        let q1Abs : Int := if isZ then 0 else (snAbsK q1s : Int)
-        let extra : Nat := (iClDiv (dx5MaxNum * (mvtP32 * pSh16I + (q0Abs * mvtQ0_79 + q1Abs *
-          mvtQ1_79))) dx5MaxDen).toNat
-        |L4 * (Pmid8 - Pmid)| + (if isZ then 0 else |snVal q0s * (evalZ6 x1 x2 x3 x4 x5 8 zQ0 -
-          evalZ6 x1 x2 x3 x4 x5 x6 zQ0) + snVal q1s * (evalZ6 x1 x2 x3 x4 x5 8 zQ1 - evalZ6 x1 x2 x3
-          x4 x5 x6 zQ1)|) ≤
-          (extra : ℝ) / pS48N := by
-      intro isZ; dsimp only
-      have hP48 : (mvtP32 : ℝ) / pS32 = ((mvtP32 * pSh16I : Int) : ℝ) / pS48N := by
-        rw [pS48_eq_mul]; push_cast; field_simp [show (pSh16I : ℝ) ≠ 0 by norm_num [pSh16I]]
-      have hQ_part : (if isZ then (0 : ℝ) else |snVal q0s * (evalZ6 x1 x2 x3 x4 x5 8 zQ0 - evalZ6 x1
-        x2 x3 x4 x5 x6 zQ0) + snVal q1s * (evalZ6 x1 x2 x3 x4 x5 8 zQ1 - evalZ6 x1 x2 x3 x4 x5 x6
-        zQ1)|) ≤
-          |x6 - 8| * ((((if isZ then (0 : Int) else (snAbsK q0s : Int)) * mvtQ0_79 + (if isZ then (0
-            : Int) else (snAbsK q1s : Int)) * mvtQ1_79) : Int) : ℝ) / pS48N := by
-        cases isZ with
-        | true => simp
-        | false =>
-          have ht := abs_add_le (snVal q0s * (evalZ6 x1 x2 x3 x4 x5 8 zQ0 - evalZ6 x1 x2 x3 x4 x5 x6
-            zQ0))
-            (snVal q1s * (evalZ6 x1 x2 x3 x4 x5 8 zQ1 - evalZ6 x1 x2 x3 x4 x5 x6 zQ1))
-          simp only [abs_mul, abs_sub_comm (evalZ6 x1 x2 x3 x4 x5 8 _), snVal_abs] at ht
-          have h1 := mul_le_mul_of_nonneg_left hdq0 (div_nonneg (Nat.cast_nonneg (snAbs q0s))
-            (le_of_lt pS48_pos))
-          have h2 := mul_le_mul_of_nonneg_left hdq1 (div_nonneg (Nat.cast_nonneg (snAbs q1s))
-            (le_of_lt pS48_pos))
-          have hq_eq : (snAbs q0s : ℝ) / pS48N * (|x6 - 8| * (mvtQ0_79 : ℝ)) =
-              |x6 - 8| * ((snAbs q0s : ℝ) * mvtQ0_79) / pS48N := by ring
-          have hdist : |x6 - 8| * (((snAbs q0s : ℝ) * mvtQ0_79 + (snAbs q1s : ℝ) * mvtQ1_79)) /
-            pS48N =
-              |x6 - 8| * ((snAbs q0s : ℝ) * mvtQ0_79) / pS48N + |x6 - 8| * ((snAbs q1s : ℝ) *
-                mvtQ1_79) / pS48N := by ring
-          simp only [Bool.false_eq_true, ↓reduceIte, snAbsK_eq']; push_cast
-          linarith only [ht, h1, h2, hq_eq, hdist,
-            show (snAbs q1s : ℝ) / pS48N * (|x6 - 8| * (mvtQ1_79 : ℝ)) =
-              |x6 - 8| * ((snAbs q1s : ℝ) * mvtQ1_79) / pS48N by ring]
-      set totI : Int := mvtP32 * pSh16I + ((if isZ then 0 else (snAbsK q0s : Int)) * mvtQ0_79 + (if
-        isZ then 0 else (snAbsK q1s : Int)) * mvtQ1_79)
-      have htot_nn : 0 ≤ totI := by
-        have hl4_nn : 0 ≤ l4Hi := by exact_mod_cast ((div_nonneg_iff.mp hl4Hi_nn).elim (fun h =>
-          h.1) (fun h => by linarith only [h.2, pS32_pos]))
-        have he1_nn : 0 ≤ ey1Hi := by exact_mod_cast ((div_nonneg_iff.mp (le_trans (abs_nonneg _)
-          hmy1)).elim (fun h => h.1) (fun h => by linarith only [h.2, pS32_pos]))
-        have he2_nn : 0 ≤ ey2Hi := by exact_mod_cast ((div_nonneg_iff.mp (le_trans (abs_nonneg _)
-          hmy2)).elim (fun h => h.1) (fun h => by linarith only [h.2, pS32_pos]))
-        have he3_nn : 0 ≤ ey3Hi := by exact_mod_cast ((div_nonneg_iff.mp (le_trans (abs_nonneg _)
-          hmy3)).elim (fun h => h.1) (fun h => by linarith only [h.2, pS32_pos]))
-        have hmvt_nn : 0 ≤ mvtP32 := by
-          dsimp [mvtP32]; have hc := le_pCl32' (l4Hi * (ey1Hi * mvtC1_79 + ey2Hi * mvtC2_79 + ey3Hi
-            * mvtC3_79))
-          push_cast at hc
-          have hnn : 0 ≤ (l4Hi : ℝ) * ((ey1Hi : ℝ) * mvtC1_79 + ey2Hi * mvtC2_79 + ey3Hi * mvtC3_79)
-            / ((pS32 : ℝ) * pS32) := by
-            have h1 : (0 : ℝ) ≤ mvtC1_79 := Nat.cast_nonneg _
-            have h2 : (0 : ℝ) ≤ mvtC2_79 := Nat.cast_nonneg _
-            have h3 : (0 : ℝ) ≤ mvtC3_79 := Nat.cast_nonneg _
-            have hl4r : (0 : ℝ) ≤ l4Hi := by exact_mod_cast hl4_nn
-            have he1r : (0 : ℝ) ≤ ey1Hi := by exact_mod_cast he1_nn
-            have he2r : (0 : ℝ) ≤ ey2Hi := by exact_mod_cast he2_nn
-            have he3r : (0 : ℝ) ≤ ey3Hi := by exact_mod_cast he3_nn
-            exact div_nonneg (mul_nonneg hl4r (add_nonneg (add_nonneg (mul_nonneg he1r h1)
-              (mul_nonneg he2r h2)) (mul_nonneg he3r h3))) (mul_nonneg (le_of_lt pS32_pos) (le_of_lt
-              pS32_pos))
-          have hdiv_nn : 0 ≤ (pCl32 (l4Hi * (ey1Hi * mvtC1_79 + ey2Hi * mvtC2_79 + ey3Hi *
-            mvtC3_79)) : ℝ) / pS32 := le_trans hnn hc
-          exact_mod_cast ((div_nonneg_iff.mp hdiv_nn).elim (fun h => h.1) (fun h => by linarith only
-            [h.2, pS32_pos]))
-        have hp16_nn : (0 : Int) ≤ pSh16I := by decide
-        have hq0_nn : (0 : Int) ≤ mvtQ0_79 := by decide
-        have hq1_nn : (0 : Int) ≤ mvtQ1_79 := by decide
-        dsimp [totI]
-        cases isZ
-        · exact add_nonneg (mul_nonneg hmvt_nn hp16_nn) (add_nonneg (mul_nonneg (Int.natCast_nonneg
-          _) hq0_nn) (mul_nonneg (Int.natCast_nonneg _) hq1_nn))
-        · exact add_nonneg (mul_nonneg hmvt_nn hp16_nn) (by simp)
-      have hcl := le_iClDiv (dx5MaxNum * totI) dx5MaxDen (by decide)
-      have hcnn : 0 ≤ iClDiv (dx5MaxNum * totI) dx5MaxDen := by
-        have h1 : (0 : ℝ) ≤ (dx5MaxNum * totI : Int) / (dx5MaxDen : ℝ) := by
-          push_cast; dsimp [dx5MaxNum, dx5MaxDen]
-          exact div_nonneg (mul_nonneg (by norm_num) (by exact_mod_cast htot_nn)) (by norm_num)
-        exact_mod_cast le_trans h1 hcl
-      have heq_tn : (((iClDiv (dx5MaxNum * totI) dx5MaxDen).toNat : Nat) : ℝ) = (iClDiv (dx5MaxNum *
-        totI) dx5MaxDen : ℝ) := by
-        exact_mod_cast Int.toNat_of_nonneg hcnn
-      have htot_r_nn : 0 ≤ (totI : ℝ) / pS48N := div_nonneg (by exact_mod_cast htot_nn) (le_of_lt
-        pS48_pos)
-      have hmul := mul_le_mul_of_nonneg_right hdx5 htot_r_nn
-      rw [hP48] at hLP8
-      have hstep : |L4 * (Pmid8 - Pmid)| + (if isZ then 0 else |snVal q0s * (evalZ6 x1 x2 x3 x4 x5 8
-        zQ0 - evalZ6 x1 x2 x3 x4 x5 x6 zQ0) + snVal q1s * (evalZ6 x1 x2 x3 x4 x5 8 zQ1 - evalZ6 x1
-        x2 x3 x4 x5 x6 zQ1)|) ≤ |x6 - 8| * ((totI : ℝ) / pS48N) := by
-        have ht_eq : (totI : ℝ) = ((mvtP32 * pSh16I : Int) : ℝ) + ((((if isZ then (0 : Int) else
-          (snAbsK q0s : Int)) * mvtQ0_79 + (if isZ then (0 : Int) else (snAbsK q1s : Int)) *
-          mvtQ1_79) : Int) : ℝ) := by
-          dsimp [totI]; push_cast; rfl
-        linarith only [hLP8, hQ_part, show |x6 - 8| * ((totI : ℝ) / pS48N) = |x6 - 8| * (((mvtP32 *
-          pSh16I : Int) : ℝ) / pS48N) + |x6 - 8| * ((((if isZ then (0 : Int) else (snAbsK q0s :
-          Int)) * mvtQ0_79 + (if isZ then (0 : Int) else (snAbsK q1s : Int)) * mvtQ1_79) : Int) : ℝ)
-          / pS48N by rw [ht_eq]; ring]
-      rw [heq_tn]; push_cast at hcl
-      have hcl' : (dx5MaxNum : ℝ) * totI / dx5MaxDen / pS48N ≤ (iClDiv (dx5MaxNum * totI) dx5MaxDen
-        : ℝ) / pS48N :=
-        div_le_div_of_nonneg_right hcl (le_of_lt pS48_pos)
-      linarith only [hstep, hmul, hcl', show (dx5MaxNum : ℝ) / dx5MaxDen * ((totI : ℝ) / pS48N) =
-        (dx5MaxNum : ℝ) * totI / dx5MaxDen / pS48N by ring]
-    have hqe := hq_err (cLin.n == 0)
-    rw [embS5_mulLinS2] at hp_err
-    refine hfin 1 one_pos ?_; rw [one_mul]
-    simp only [nat_add_eq, Nat.cast_add, add_div, hsum_err] at hgt
-    have h_lpd1 : L4 * (Ptrue - Pmid) = L4 * Ptrue - L4 * Pmid := by ring
-    have h_lpd2 : L4 * (Pmid8 - Pmid) = L4 * Pmid8 - L4 * Pmid := by ring
-    by_cases hc0 : (cLin.n == 0) = true
-    · simp only [hc0, ↓reduceIte, embS5_mulLinS2] at hgt hqe ⊢
-      linarith only [hgt, hqe, h_lpd1, h_lpd2, (abs_le.mp hp_err).2, (abs_le.mp hLPdiff).1,
-        (abs_le.mp (show |L4 * (Pmid8 - Pmid)| ≤ _ by linarith only [hqe])).2]
-    · simp only [hc0, Bool.false_eq_true, ↓reduceIte, embS5_add, embS5_mulLinS2, embS5_scZS,
-        evalS6_add, evalS6_scZS, evalZ6_embZ5, (evalZ5_slice_8 x1 x2 x3 x4 x5).2.2.2.1,
-          (evalZ5_slice_8 x1 x2 x3 x4 x5).2.2.2.2] at hgt hqe ⊢
-      have htri := abs_add_le (L4 * (Pmid8 - Pmid)) (snVal q0s * (evalZ6 x1 x2 x3 x4 x5 8 zQ0 -
-        evalZ6 x1 x2 x3 x4 x5 x6 zQ0) + snVal q1s * (evalZ6 x1 x2 x3 x4 x5 8 zQ1 - evalZ6 x1 x2 x3
-        x4 x5 x6 zQ1))
-      linarith only [hgt, hqe, h_lpd1, h_lpd2, (abs_le.mp hp_err).2, (abs_le.mp hLPdiff).1,
-        le_abs_self (L4 * (Pmid8 - Pmid) + (snVal q0s * (evalZ6 x1 x2 x3 x4 x5 8 zQ0 - evalZ6 x1 x2
-          x3 x4 x5 x6 zQ0) + snVal q1s * (evalZ6 x1 x2 x3 x4 x5 8 zQ1 - evalZ6 x1 x2 x3 x4 x5 x6
-          zQ1))),
-        htri]
+  unfold checkUy2Core5DK at hchk
+  dsimp only at hchk
+  rw [hl4_cond] at hchk
+  dsimp only at hchk
+  rw [show natMaxK 1 (natMaxK (xBound48K cw1.1 cw1.2) (natMaxK (xBound48K cw2.1 cw2.2)
+    (natMaxK (xBound48K cw3.1 cw3.2) (natMaxK (xBound48K cw4.1 cw4.2)
+      (xBound48K cw5.1 cw5.2))))) = X from rfl,
+    show pCl32 (l4Hi * (pCl32 (d1 * ac.1) + pCl32 (d2 * ac.2.1) + pCl32 (d3 * ac.2.2))) =
+      eps32 from rfl] at hchk
+  have hX7B : Nat.ble X 7 = true := by
+    cases h : Nat.ble X 7 <;> simp [h] at hchk; rfl
+  simp only [Nat.beq_refl, Bool.true_and, hX7B, Bool.not_true, Bool.false_eq_true, ↓reduceIte,
+    show Nat.beq 0 2 = false from rfl] at hchk
+  have hX7 : (X : ℝ) ≤ 7 := by exact_mod_cast Nat.ble_eq.mp hX7B
+  set pin := addS5K (addS5K (mulLinZS0_5K m1A m1B zC1_8) (mulLinZS1_5K m2A m2B zC2_8))
+    (mulLinZS2_5K m3A m3B zC3_8)
+  have hpin_deg := hasDegS6_emb_pin5 m1A m1B m2A m2B m3A m3B zC1_8 zC2_8 zC3_8 hasDegZ6_emb_8_C1
+    hasDegZ6_emb_8_C2 hasDegZ6_emb_8_C3
+  have htot_deg := hasDegS6_emb_tot l4.1 l4.2 pin q0s q1s zQ0_8 zQ1_8 (cLin.n == 0) hpin_deg
+    hasDegZ6_emb_8_Q0 hasDegZ6_emb_8_Q1
+  have hgt := hshift_sound _ _ (if (cLin.n == 0) = true then 7 else 8) htot_deg hchk
+  set Pmid8 : ℝ := ((iqMid ey1.1 : ℝ) / pS32 + (iqMid ey1.2 : ℝ) / pS32 * x1) * evalZ6 x1 x2 x3 x4
+    x5 8 zC1 +
+                   ((iqMid ey2.1 : ℝ) / pS32 + (iqMid ey2.2 : ℝ) / pS32 * x2) * evalZ6 x1 x2 x3 x4
+                     x5 8 zC2 +
+                   ((iqMid ey3.1 : ℝ) / pS32 + (iqMid ey3.2 : ℝ) / pS32 * x3) * evalZ6 x1 x2 x3 x4
+                     x5 8 zC3
+  have hpin_ev : evalS6 x1 x2 x3 x4 x5 0 (embS5 pin) = Pmid8 := by
+    simp only [pin, embS5_add, embS5_mulLinZS0, embS5_mulLinZS1, embS5_mulLinZS2,
+      evalS6_add, evalS6_mulLinZS0, evalS6_mulLinZS1, evalS6_mulLinZS2, evalZ6_embZ5,
+      (evalZ5_slice_8 x1 x2 x3 x4 x5).1, (evalZ5_slice_8 x1 x2 x3 x4 x5).2.1, (evalZ5_slice_8 x1
+          x2 x3 x4 x5).2.2.1,
+      m1A, m1B, m2A, m2B, m3A, m3B, hm_eq]
+    rfl
+  have hp_err : |evalS6 x1 x2 x3 x4 x5 0 (embS5 (mulLinS2_5K l4.1 l4.2 pin)) - L4 * Pmid8| ≤ (((1
+    + X) * degErr6 X 6 : Nat) : ℝ) / pS48N := by
+    rw [embS5_mulLinS2, ← hpin_ev]; exact evalS6_mulLinS3_err l4.1 l4.2 X 6 hx1X hx2X hx3X hx4X
+      hx5X h0X _ hpin_deg
+  -- MVT diff between `x6` and `8`
+  have hx1_7 : |x1| ≤ (7 : Nat) := by push_cast; linarith only [hx1X, hX7]
+  have hx2_7 : |x2| ≤ (7 : Nat) := by push_cast; linarith only [hx2X, hX7]
+  have hx3_7 : |x3| ≤ (7 : Nat) := by push_cast; linarith only [hx3X, hX7]
+  have hx4_7 : |x4| ≤ (7 : Nat) := by push_cast; linarith only [hx4X, hX7]
+  have hx5_7 : |x5| ≤ (7 : Nat) := by push_cast; linarith only [hx5X, hX7]
+  have h8_0 : (0 : ℝ) ≤ 8 := by norm_num
+  have h8_9 : (8 : ℝ) ≤ ((9 : Nat) : ℝ) := by norm_num
+  have hd1 := mvtZ6_sound hx1_7 hx2_7 hx3_7 hx4_7 hx5_7 hm_ev.2.1 (by exact_mod_cast hm_ev.2.2)
+    h8_0 h8_9 zC1
+  have hd2 := mvtZ6_sound hx1_7 hx2_7 hx3_7 hx4_7 hx5_7 hm_ev.2.1 (by exact_mod_cast hm_ev.2.2)
+    h8_0 h8_9 zC2
+  have hd3 := mvtZ6_sound hx1_7 hx2_7 hx3_7 hx4_7 hx5_7 hm_ev.2.1 (by exact_mod_cast hm_ev.2.2)
+    h8_0 h8_9 zC3
+  have hdq0 := mvtZ6_sound hx1_7 hx2_7 hx3_7 hx4_7 hx5_7 hm_ev.2.1 (by exact_mod_cast hm_ev.2.2)
+    h8_0 h8_9 zQ0
+  have hdq1 := mvtZ6_sound hx1_7 hx2_7 hx3_7 hx4_7 hx5_7 hm_ev.2.1 (by exact_mod_cast hm_ev.2.2)
+    h8_0 h8_9 zQ1
+  rw [mvtC1_79_eq] at hd1; rw [mvtC2_79_eq] at hd2; rw [mvtC3_79_eq] at hd3
+  rw [mvtQ0_79_eq] at hdq0; rw [mvtQ1_79_eq] at hdq1
+  have hdx5 : |x6 - 8| ≤ (dx5MaxNum : ℝ) / dx5MaxDen := hm_ev.1
+  set ey1Hi := iqAbs ey1.1 + pCl32 (iqAbs ey1.2 * xi1.hi)
+  set ey2Hi := iqAbs ey2.1 + pCl32 (iqAbs ey2.2 * xi2.hi)
+  set ey3Hi := iqAbs ey3.1 + pCl32 (iqAbs ey3.2 * xi3.hi)
+  set mvtP32 := pCl32 (l4Hi * (ey1Hi * mvtC1_79 + ey2Hi * mvtC2_79 + ey3Hi * mvtC3_79))
+  have hLP8 : |L4 * (Pmid8 - Pmid)| ≤ |x6 - 8| * ((mvtP32 : ℝ) / pS32) := by
+    have h1 := mul_le_mul hmy1 hd1 (abs_nonneg _) (le_trans (abs_nonneg _) hmy1)
+    have h2 := mul_le_mul hmy2 hd2 (abs_nonneg _) (le_trans (abs_nonneg _) hmy2)
+    have h3 := mul_le_mul hmy3 hd3 (abs_nonneg _) (le_trans (abs_nonneg _) hmy3)
+    have hsub : Pmid8 - Pmid =
+        ((iqMid ey1.1 : ℝ) / pS32 + (iqMid ey1.2 : ℝ) / pS32 * x1) * (evalZ6 x1 x2 x3 x4 x5 8 zC1
+          - evalZ6 x1 x2 x3 x4 x5 x6 zC1) +
+        ((iqMid ey2.1 : ℝ) / pS32 + (iqMid ey2.2 : ℝ) / pS32 * x2) * (evalZ6 x1 x2 x3 x4 x5 8 zC2
+          - evalZ6 x1 x2 x3 x4 x5 x6 zC2) +
+        ((iqMid ey3.1 : ℝ) / pS32 + (iqMid ey3.2 : ℝ) / pS32 * x3) * (evalZ6 x1 x2 x3 x4 x5 8 zC3
+          - evalZ6 x1 x2 x3 x4 x5 x6 zC3) := by dsimp [Pmid8, Pmid]; ring
+    have hpd : |Pmid8 - Pmid| ≤ |x6 - 8| * (((ey1Hi : ℝ) * mvtC1_79 + ey2Hi * mvtC2_79 + ey3Hi *
+      mvtC3_79) / pS32) := by
+      rw [hsub]
+      have ht1 := abs_add_le
+        (((iqMid ey1.1 : ℝ) / pS32 + (iqMid ey1.2 : ℝ) / pS32 * x1) * (evalZ6 x1 x2 x3 x4 x5 8 zC1
+          - evalZ6 x1 x2 x3 x4 x5 x6 zC1) +
+         ((iqMid ey2.1 : ℝ) / pS32 + (iqMid ey2.2 : ℝ) / pS32 * x2) * (evalZ6 x1 x2 x3 x4 x5 8 zC2
+           - evalZ6 x1 x2 x3 x4 x5 x6 zC2))
+        (((iqMid ey3.1 : ℝ) / pS32 + (iqMid ey3.2 : ℝ) / pS32 * x3) * (evalZ6 x1 x2 x3 x4 x5 8 zC3
+          - evalZ6 x1 x2 x3 x4 x5 x6 zC3))
+      have ht2 := abs_add_le
+        (((iqMid ey1.1 : ℝ) / pS32 + (iqMid ey1.2 : ℝ) / pS32 * x1) * (evalZ6 x1 x2 x3 x4 x5 8 zC1
+          - evalZ6 x1 x2 x3 x4 x5 x6 zC1))
+        (((iqMid ey2.1 : ℝ) / pS32 + (iqMid ey2.2 : ℝ) / pS32 * x2) * (evalZ6 x1 x2 x3 x4 x5 8 zC2
+          - evalZ6 x1 x2 x3 x4 x5 x6 zC2))
+      simp only [abs_mul, abs_sub_comm (evalZ6 x1 x2 x3 x4 x5 8 _)] at ht1 ht2
+      have hsum_eq :
+          ((ey1Hi : ℝ) / pS32) * (|x6 - 8| * (mvtC1_79 : ℝ)) +
+          ((ey2Hi : ℝ) / pS32) * (|x6 - 8| * (mvtC2_79 : ℝ)) +
+          ((ey3Hi : ℝ) / pS32) * (|x6 - 8| * (mvtC3_79 : ℝ)) =
+          |x6 - 8| * (((ey1Hi : ℝ) * mvtC1_79 + ey2Hi * mvtC2_79 + ey3Hi * mvtC3_79) / pS32) := by
+            ring
+      linarith only [ht1, ht2, h1, h2, h3, hsum_eq]
+    rw [abs_mul, abs_of_pos hL4_pos]
+    have hm := mul_le_mul hL4_hi hpd (abs_nonneg _) hl4Hi_nn
+    have hcl := le_pCl32' (l4Hi * (ey1Hi * mvtC1_79 + ey2Hi * mvtC2_79 + ey3Hi * mvtC3_79));
+      push_cast at hcl
+    have hcl' := mul_le_mul_of_nonneg_left hcl (abs_nonneg (x6 - 8))
+    dsimp only [mvtP32]
+    linarith only [hm, hcl', show (l4Hi : ℝ) / pS32 * (|x6 - 8| * (((ey1Hi : ℝ) * mvtC1_79 + ey2Hi
+      * mvtC2_79 + ey3Hi * mvtC3_79) / pS32)) =
+      |x6 - 8| * ((l4Hi : ℝ) * (ey1Hi * mvtC1_79 + ey2Hi * mvtC2_79 + ey3Hi * mvtC3_79) / (pS32 *
+        pS32)) by ring]
+  have hq_err := rounded_slice_mvt_error (q0s := q0s) (q1s := q1s) hl4Hi_nn
+    (le_trans (abs_nonneg _) hmy1) (le_trans (abs_nonneg _) hmy2)
+    (le_trans (abs_nonneg _) hmy3) hdq0 hdq1 hdx5 hLP8
+  have hqe := hq_err (cLin.n == 0)
+  rw [embS5_mulLinS2] at hp_err
+  refine hfin 1 one_pos ?_; rw [one_mul]
+  simp only [nat_add_eq, Nat.cast_add, add_div, hsum_err] at hgt
+  have h_lpd1 : L4 * (Ptrue - Pmid) = L4 * Ptrue - L4 * Pmid := by ring
+  have h_lpd2 : L4 * (Pmid8 - Pmid) = L4 * Pmid8 - L4 * Pmid := by ring
+  by_cases hc0 : (cLin.n == 0) = true
+  · simp only [hc0, ↓reduceIte, embS5_mulLinS2] at hgt hqe ⊢
+    linarith only [hgt, hqe, h_lpd1, h_lpd2, (abs_le.mp hp_err).2, (abs_le.mp hLPdiff).1,
+      (abs_le.mp (show |L4 * (Pmid8 - Pmid)| ≤ _ by linarith only [hqe])).2]
+  · simp only [hc0, Bool.false_eq_true, ↓reduceIte, embS5_add, embS5_mulLinS2, embS5_scZS,
+      evalS6_add, evalS6_scZS, evalZ6_embZ5, (evalZ5_slice_8 x1 x2 x3 x4 x5).2.2.2.1,
+        (evalZ5_slice_8 x1 x2 x3 x4 x5).2.2.2.2] at hgt hqe ⊢
+    have htri := abs_add_le (L4 * (Pmid8 - Pmid)) (snVal q0s * (evalZ6 x1 x2 x3 x4 x5 8 zQ0 -
+      evalZ6 x1 x2 x3 x4 x5 x6 zQ0) + snVal q1s * (evalZ6 x1 x2 x3 x4 x5 8 zQ1 - evalZ6 x1 x2 x3
+      x4 x5 x6 zQ1))
+    linarith only [hgt, hqe, h_lpd1, h_lpd2, (abs_le.mp hp_err).2, (abs_le.mp hLPdiff).1,
+      le_abs_self (L4 * (Pmid8 - Pmid) + (snVal q0s * (evalZ6 x1 x2 x3 x4 x5 8 zQ0 - evalZ6 x1 x2
+        x3 x4 x5 x6 zQ0) + snVal q1s * (evalZ6 x1 x2 x3 x4 x5 8 zQ1 - evalZ6 x1 x2 x3 x4 x5 x6
+        zQ1))),
+      htri]
+
+private theorem check_uy2_exact_slices (mode : Nat)
+    {cLin s0 : QR} {useQuad : Bool}
+    {a1 b1 a2 b2 a3 b3 a4 b4 a5 b5 a6 b6 : QR} {y1 y2 y3 y4 y5 y6 : ℝ} :
+    let l4 := boxL4_48 a4 b4
+    let x1 := y1 * y1; let x2 := y2 * y2; let x3 := y3 * y3
+    let x4 := y4 * y4; let x5 := y5 * y5; let x6 := y6 * y6
+    let L4 : ℝ := (l4.1 : ℝ) / pS48N + (l4.2 : ℝ) / pS48N * x4
+    let ey1 := boxEYAdd ⟨0, 0⟩ a1 b1; let ey2 := boxEYAdd ⟨0, 0⟩ a2 b2
+    let ey3 := boxEYAdd ⟨0, 0⟩ a3 b3
+    let cw1 := boxCW48 a1 b1; let cw2 := boxCW48 a2 b2; let cw3 := boxCW48 a3 b3
+    let cw4 := boxCW48 a4 b4; let cw5 := boxCW48 a5 b5
+    let X := natMaxK 1 (natMaxK (xBound48K cw1.1 cw1.2) (natMaxK (xBound48K cw2.1 cw2.2)
+      (natMaxK (xBound48K cw3.1 cw3.2) (natMaxK (xBound48K cw4.1 cw4.2) (xBound48K cw5.1 cw5.2)))))
+    let xi1 := boxXIQ a1 b1; let xi2 := boxXIQ a2 b2; let xi3 := boxXIQ a3 b3
+    let xi4 := boxXIQ a4 b4; let xi5 := boxXIQ a5 b5; let xi6 := boxXIQ a6 b6
+    let ac := coarseAbsC123 xi1 xi2 xi3 xi4 xi5 xi6
+    let d1 := iqRad ey1.1 + pCl32 (iqRad ey1.2 * xi1.hi)
+    let d2 := iqRad ey2.1 + pCl32 (iqRad ey2.2 * xi2.hi)
+    let d3 := iqRad ey3.1 + pCl32 (iqRad ey3.2 * xi3.hi)
+    let l4Hi := (iqQR b4).hi
+    let eps32 := pCl32 (l4Hi * (pCl32 (d1 * ac.1) + pCl32 (d2 * ac.2.1) + pCl32 (d3 * ac.2.2)))
+    let Ptrue : ℝ := rho y1 * y1 * evalZ6 x1 x2 x3 x4 x5 x6 zC1 +
+      rho y2 * y2 * evalZ6 x1 x2 x3 x4 x5 x6 zC2 + rho y3 * y3 * evalZ6 x1 x2 x3 x4 x5 x6 zC3
+    let Pmid : ℝ :=
+      ((iqMid ey1.1 : ℝ) / pS32 + (iqMid ey1.2 : ℝ) / pS32 * x1) * evalZ6 x1 x2 x3 x4 x5 x6 zC1 +
+      ((iqMid ey2.1 : ℝ) / pS32 + (iqMid ey2.2 : ℝ) / pS32 * x2) * evalZ6 x1 x2 x3 x4 x5 x6 zC2 +
+      ((iqMid ey3.1 : ℝ) / pS32 + (iqMid ey3.2 : ℝ) / pS32 * x3) * evalZ6 x1 x2 x3 x4 x5 x6 zC3
+    let q0s := snOfInt (iFlDiv (cLin.n * s0.n * pS48I) (2 * qrDen cLin * qrDen s0))
+    let q1s := snOfInt (iFlDiv (cLin.n * qrDen s0 * pS48I) (2 * qrDen cLin * s0.n))
+    ∀ (_ : Bool.rec (Nat.blt 0 l4.2) true (Nat.blt 0 l4.1) = true)
+    (_ : ∀ k : Int, snVal (snOfInt (k * pSh16I)) = (k : ℝ) / pS32)
+    (_ : |x1| ≤ X) (_ : |x2| ≤ X) (_ : |x3| ≤ X) (_ : |x4| ≤ X) (_ : |x5| ≤ X)
+    (_ : |(0 : ℝ)| ≤ X)
+    (_ : |L4 * (Ptrue - Pmid)| ≤ ((eps32.toNat.mul pSh16N : Nat) : ℝ) / pS48N)
+    (_ : ∀ (err : Nat) (tot : S5) (maxDeg : Nat), hasDegS6 maxDeg (embS5 tot) = true →
+      Bool.casesOn useQuad (checkBound0S5K err cw1.2 cw2.2 cw3.2 cw4.2 cw5.2 (shift5DK cw1.1 cw2.1
+        cw3.1 cw4.1 cw5.1 cw5.2 tot))
+        (checkQuadS5K err cw1.2 cw2.2 cw3.2 cw4.2 cw5.2 (shift5DK cw1.1 cw2.1 cw3.1 cw4.1 cw5.1
+          cw5.2 tot)) = true →
+      (err : ℝ) / pS48N < evalS6 x1 x2 x3 x4 x5 0 (embS5 tot) + (sh5Err6 X maxDeg : ℝ) / pS48N +
+        (ax5Err6 X maxDeg : ℝ) / pS48N)
+    (_ : ∀ sc : ℝ, 0 < sc →
+      0 < sc * (L4 * Ptrue + if (cLin.n == 0) = true then 0 else
+        snVal q0s * evalZ6 x1 x2 x3 x4 x5 x6 zQ0 + snVal q1s * evalZ6 x1 x2 x3 x4 x5 x6 zQ1) →
+      0 < uy2Core (qrToQ cLin : ℝ) y1 y2 y3 y4 y5 y6)
+    (_ : ∀ maxDeg, (totalRoundErr X maxDeg : ℝ) / pS48N =
+      (((1 + X) * degErr6 X 6 : Nat) : ℝ) / pS48N + (sh5Err6 X maxDeg : ℝ) / pS48N +
+        (ax5Err6 X maxDeg : ℝ) / pS48N)
+    (_ : mode = 1 ∨ mode = 2) (_ : modeOkB mode a6 b6 = true)
+    (_ : (qrToQ a6 : ℝ) ≤ y6 ∧ y6 ≤ qrToQ b6)
+    (_ : checkUy2Core5DK mode cLin s0 useQuad a1 b1 a2 b2 a3 b3 a4 b4 a5 b5 a6 b6 = true),
+      0 < uy2Core (qrToQ cLin : ℝ) y1 y2 y3 y4 y5 y6 := by
+  intro l4 x1 x2 x3 x4 x5 x6 L4 ey1 ey2 ey3 cw1 cw2 cw3 cw4 cw5
+    X xi1 xi2 xi3 xi4 xi5 xi6 ac d1 d2 d3 l4Hi eps32 Ptrue Pmid q0s q1s hl4_cond hm_eq
+    hx1X hx2X hx3X hx4X hx5X h0X hLPdiff hshift_sound hfin hsum_err
+    hmode hmok hy6 hchk
+  let m1A := snOfInt (iqMid ey1.1 * pSh16I); let m1B := snOfInt (iqMid ey1.2 * pSh16I)
+  let m2A := snOfInt (iqMid ey2.1 * pSh16I); let m2B := snOfInt (iqMid ey2.2 * pSh16I)
+  let m3A := snOfInt (iqMid ey3.1 * pSh16I); let m3B := snOfInt (iqMid ey3.2 * pSh16I)
+  have hm_ev := modeOkB_sound hmok hy6
+  unfold checkUy2Core5DK at hchk
+  dsimp only at hchk
+  rw [hl4_cond] at hchk
+  dsimp only at hchk
+  rw [show natMaxK 1 (natMaxK (xBound48K cw1.1 cw1.2) (natMaxK (xBound48K cw2.1 cw2.2)
+    (natMaxK (xBound48K cw3.1 cw3.2) (natMaxK (xBound48K cw4.1 cw4.2)
+      (xBound48K cw5.1 cw5.2))))) = X from rfl,
+    show pCl32 (l4Hi * (pCl32 (d1 * ac.1) + pCl32 (d2 * ac.2.1) + pCl32 (d3 * ac.2.2))) =
+      eps32 from rfl] at hchk
+  rcases hmode with rfl | rfl
   · -- mode = 1 (`x5 = 9`, exact)
     have hm9 : y6 * y6 = 9 := hm_ev
     simp only [show Nat.beq 1 0 = false from rfl, Bool.false_and, show Nat.beq 1 2 = false from rfl,
@@ -2216,6 +2262,185 @@ private theorem checkUy2Core5DK_sound
           (s625_4N : ℝ) * (L4 * Ptrue) + (s625_4N : ℝ) * (snVal q0s * evalZ6 x1 x2 x3 x4 x5 x6 zQ0 +
             snVal q1s * evalZ6 x1 x2 x3 x4 x5 x6 zQ1) := by ring
       linarith only [hgt, h_lps, hdist, hqev, (abs_le.mp hp_err).2, (abs_le.mp hLPsc).1]
+
+private theorem checkUy2Core5DK_sound
+    {mode : Nat} {cLin s0 : QR} {useQuad : Bool}
+    {a1 b1 a2 b2 a3 b3 a4 b4 a5 b5 a6 b6 : QR}
+    (hc_le0 : cLin.n ≤ 0) (hs0_pos : 0 < s0.n) (hmode_le : mode ≤ 2)
+    (h1p : qrPosIccB a1 b1 = true) (h2p : qrPosIccB a2 b2 = true) (h3p : qrPosIccB a3 b3 = true)
+    (h4p : qrPosIccB a4 b4 = true) (h5p : qrPosIccB a5 b5 = true) (h6p : qrPosIccB a6 b6 = true)
+    (hmok : modeOkB mode a6 b6 = true) (hdsq : diffSqNonnegB a2 b2 a3 b3 a4 = true)
+    (hchk : checkUy2Core5DK mode cLin s0 useQuad a1 b1 a2 b2 a3 b3 a4 b4 a5 b5 a6 b6 = true)
+    {y1 y2 y3 y4 y5 y6 : ℝ}
+    (hy1 : (qrToQ a1 : ℝ) ≤ y1 ∧ y1 ≤ qrToQ b1) (hy2 : (qrToQ a2 : ℝ) ≤ y2 ∧ y2 ≤ qrToQ b2)
+    (hy3 : (qrToQ a3 : ℝ) ≤ y3 ∧ y3 ≤ qrToQ b3) (hy4 : (qrToQ a4 : ℝ) ≤ y4 ∧ y4 ≤ qrToQ b4)
+    (hy5 : (qrToQ a5 : ℝ) ≤ y5 ∧ y5 ≤ qrToQ b5) (hy6 : (qrToQ a6 : ℝ) ≤ y6 ∧ y6 ≤ qrToQ b6)
+    (hd : 0 < deltaY y1 y2 y3 y4 y5 y6) :
+    0 < uy2Core (qrToQ cLin : ℝ) y1 y2 y3 y4 y5 y6 := by
+  obtain ⟨_, ha1_pos, _⟩ := qrPosIccB_sound' h1p
+  obtain ⟨_, ha2_pos, _⟩ := qrPosIccB_sound' h2p
+  obtain ⟨_, ha3_pos, _⟩ := qrPosIccB_sound' h3p
+  obtain ⟨_, ha4_pos, _⟩ := qrPosIccB_sound' h4p
+  have hy2_pos : 0 < y2 := lt_of_lt_of_le ha2_pos hy2.1; have hy3_pos : 0 < y3 := lt_of_lt_of_le
+    ha3_pos hy3.1
+  have hy4_pos : 0 < y4 := lt_of_lt_of_le ha4_pos hy4.1; have hc_r : (qrToQ cLin : ℝ) ≤ 0 := by
+    rw [qrToQ_eq_div']; exact div_nonpos_of_nonpos_of_nonneg (Int.cast_nonpos.mpr hc_le0) (le_of_lt
+      (Int.cast_pos.mpr (qrDen_pos' cLin)))
+  have hs0_r : 0 < (qrToQ s0 : ℝ) := by
+    rw [qrToQ_eq_div']; exact div_pos (Int.cast_pos.mpr hs0_pos) (Int.cast_pos.mpr (qrDen_pos' s0))
+  have hcheck := hchk
+  unfold checkUy2Core5DK at hchk; dsimp only at hchk
+  set l4 := boxL4_48 a4 b4
+  have hl4_posB : (Nat.blt 0 l4.1 || Nat.blt 0 l4.2) = true := by
+    by_contra hf; simp only [Bool.not_eq_true] at hf
+    cases hb1 : Nat.blt 0 l4.1 <;> cases hb2 : Nat.blt 0 l4.2 <;> simp [hb1, hb2] at hf hchk
+  have hl4_cond : Bool.rec (Nat.blt 0 l4.2) true (Nat.blt 0 l4.1) = true := by
+    cases hb1 : Nat.blt 0 l4.1 <;> cases hb2 : Nat.blt 0 l4.2 <;> simp [hb1, hb2] at hl4_posB ⊢
+  rw [hl4_cond] at hchk; dsimp only at hchk
+  set x1 := y1 * y1; set x2 := y2 * y2; set x3 := y3 * y3
+  set x4 := y4 * y4; set x5 := y5 * y5; set x6 := y6 * y6
+  set D : ℝ := deltaX x1 x2 x3 x4 x5 x6
+  set L4 : ℝ := (l4.1 : ℝ) / pS48N + ((l4.2 : ℝ) / pS48N) * x4
+  obtain ⟨hL4_pos, hL4_le_y4⟩ := boxL4_48_sound' h4p hl4_posB y4 hy4.1 hy4.2
+  set ey1 := boxEYAdd ⟨0, 0⟩ a1 b1; set ey2 := boxEYAdd ⟨0, 0⟩ a2 b2; set ey3 := boxEYAdd ⟨0, 0⟩ a3
+    b3
+  set m1A := snOfInt (iqMid ey1.1 * pSh16I); set m1B := snOfInt (iqMid ey1.2 * pSh16I)
+  set m2A := snOfInt (iqMid ey2.1 * pSh16I); set m2B := snOfInt (iqMid ey2.2 * pSh16I)
+  set m3A := snOfInt (iqMid ey3.1 * pSh16I); set m3B := snOfInt (iqMid ey3.2 * pSh16I)
+  have hm_eq : ∀ k : Int, snVal (snOfInt (k * pSh16I)) = (k : ℝ) / pS32 := fun k => by
+    rw [snVal_ofInt, pS48_eq_mul]; push_cast; field_simp [show (pSh16I : ℝ) ≠ 0 by norm_num
+      [pSh16I]]
+  set cw1 := boxCW48 a1 b1; set cw2 := boxCW48 a2 b2; set cw3 := boxCW48 a3 b3
+  set cw4 := boxCW48 a4 b4; set cw5 := boxCW48 a5 b5
+  obtain ⟨_, hu1_w, hx1_hi, hxb1⟩ := boxCW48_sound' h1p hy1.1 hy1.2
+  obtain ⟨_, hu2_w, hx2_hi, hxb2⟩ := boxCW48_sound' h2p hy2.1 hy2.2
+  obtain ⟨_, hu3_w, hx3_hi, hxb3⟩ := boxCW48_sound' h3p hy3.1 hy3.2
+  obtain ⟨_, hu4_w, hx4_hi, hxb4⟩ := boxCW48_sound' h4p hy4.1 hy4.2
+  obtain ⟨_, hu5_w, hx5_hi, hxb5⟩ := boxCW48_sound' h5p hy5.1 hy5.2
+  set u1 := x1 - (cw1.1 : ℝ) / pS48N; set u2 := x2 - (cw2.1 : ℝ) / pS48N
+  set u3 := x3 - (cw3.1 : ℝ) / pS48N; set u4 := x4 - (cw4.1 : ℝ) / pS48N
+  set u5 := x5 - (cw5.1 : ℝ) / pS48N
+  set X := natMaxK 1 (natMaxK (xBound48K cw1.1 cw1.2) (natMaxK (xBound48K cw2.1 cw2.2) (natMaxK
+    (xBound48K cw3.1 cw3.2)
+             (natMaxK (xBound48K cw4.1 cw4.2) (xBound48K cw5.1 cw5.2)))))
+  have hXeq : X = max 1 (max (xBound48 cw1.1 cw1.2) (max (xBound48 cw2.1 cw2.2) (max (xBound48 cw3.1
+    cw3.2)
+      (max (xBound48 cw4.1 cw4.2) (xBound48 cw5.1 cw5.2))))) := by
+    simp only [X, natMaxK_eq', xBound48K_eq']
+  have hX1 : (xBound48 cw1.1 cw1.2 : ℝ) ≤ X := by
+    rw [hXeq]
+    exact_mod_cast (show xBound48 cw1.1 cw1.2 ≤ _ by omega)
+  have hX2 : (xBound48 cw2.1 cw2.2 : ℝ) ≤ X := by
+    rw [hXeq]
+    exact_mod_cast (show xBound48 cw2.1 cw2.2 ≤ _ by omega)
+  have hX3 : (xBound48 cw3.1 cw3.2 : ℝ) ≤ X := by
+    rw [hXeq]
+    exact_mod_cast (show xBound48 cw3.1 cw3.2 ≤ _ by omega)
+  have hX4 : (xBound48 cw4.1 cw4.2 : ℝ) ≤ X := by
+    rw [hXeq]
+    exact_mod_cast (show xBound48 cw4.1 cw4.2 ≤ _ by omega)
+  have hX5 : (xBound48 cw5.1 cw5.2 : ℝ) ≤ X := by
+    rw [hXeq]
+    exact_mod_cast (show xBound48 cw5.1 cw5.2 ≤ _ by omega)
+  have hx1X : |x1| ≤ X := le_trans hx1_hi (le_trans hxb1 hX1); have hx2X : |x2| ≤ X := le_trans
+    hx2_hi (le_trans hxb2 hX2)
+  have hx3X : |x3| ≤ X := le_trans hx3_hi (le_trans hxb3 hX3); have hx4X : |x4| ≤ X := le_trans
+    hx4_hi (le_trans hxb4 hX4)
+  have hx5X : |x5| ≤ X := le_trans hx5_hi (le_trans hxb5 hX5); have hw_le_cw : ∀ c w : Nat, (w : ℝ)
+    / pS48N ≤ ((Nat.add c w : Nat) : ℝ) / pS48N := fun c w =>
+    div_le_div_of_nonneg_right (by rw [nat_add_eq]; exact_mod_cast Nat.le_add_left w c) (le_of_lt
+      pS48_pos)
+  have hu1X : |u1| ≤ X := le_trans hu1_w (le_trans (hw_le_cw _ _) (le_trans hxb1 hX1)); have hu2X :
+    |u2| ≤ X := le_trans hu2_w (le_trans (hw_le_cw _ _) (le_trans hxb2 hX2))
+  have hu3X : |u3| ≤ X := le_trans hu3_w (le_trans (hw_le_cw _ _) (le_trans hxb3 hX3)); have hu4X :
+    |u4| ≤ X := le_trans hu4_w (le_trans (hw_le_cw _ _) (le_trans hxb4 hX4))
+  have hu5X : |u5| ≤ X := le_trans hu5_w (le_trans (hw_le_cw _ _) (le_trans hxb5 hX5))
+  have h0X : |(0 : ℝ)| ≤ X := by simp
+  set xi1 := boxXIQ a1 b1; set xi2 := boxXIQ a2 b2; set xi3 := boxXIQ a3 b3
+  set xi4 := boxXIQ a4 b4; set xi5 := boxXIQ a5 b5; set xi6 := boxXIQ a6 b6
+  set ac := coarseAbsC123 xi1 xi2 xi3 xi4 xi5 xi6
+  set d1 := iqRad ey1.1 + pCl32 (iqRad ey1.2 * xi1.hi)
+  set d2 := iqRad ey2.1 + pCl32 (iqRad ey2.2 * xi2.hi)
+  set d3 := iqRad ey3.1 + pCl32 (iqRad ey3.2 * xi3.hi)
+  set l4Hi := (iqQR b4).hi
+  set eps32 := pCl32 (l4Hi * (pCl32 (d1 * ac.1) + pCl32 (d2 * ac.2.1) + pCl32 (d3 * ac.2.2)))
+  set Ptrue : ℝ := rho y1 * y1 * evalZ6 x1 x2 x3 x4 x5 x6 zC1 + rho y2 * y2 * evalZ6 x1 x2 x3 x4 x5
+    x6 zC2 + rho y3 * y3 * evalZ6 x1 x2 x3 x4 x5 x6 zC3
+  set Pmid : ℝ := ((iqMid ey1.1 : ℝ) / pS32 + (iqMid ey1.2 : ℝ) / pS32 * x1) * evalZ6 x1 x2 x3 x4 x5
+    x6 zC1 +
+                  ((iqMid ey2.1 : ℝ) / pS32 + (iqMid ey2.2 : ℝ) / pS32 * x2) * evalZ6 x1 x2 x3 x4 x5
+                    x6 zC2 +
+                  ((iqMid ey3.1 : ℝ) / pS32 + (iqMid ey3.2 : ℝ) / pS32 * x3) * evalZ6 x1 x2 x3 x4 x5
+                    x6 zC3
+  have hL4_hi : L4 ≤ (l4Hi : ℝ) / pS32 := le_trans hL4_le_y4 (le_trans hy4.2 (iqMem'_qr b4).2); have
+    hl4Hi_nn : 0 ≤ (l4Hi : ℝ) / pS32 := le_trans (le_of_lt hL4_pos) hL4_hi
+  obtain ⟨hx1m, _⟩ := boxXIQ_sound' h1p hy1.1 hy1.2; obtain ⟨hx2m, _⟩ := boxXIQ_sound' h2p hy2.1
+    hy2.2
+  obtain ⟨hx3m, _⟩ := boxXIQ_sound' h3p hy3.1 hy3.2; obtain ⟨hx4m, _⟩ := boxXIQ_sound' h4p hy4.1
+    hy4.2
+  obtain ⟨hx5m, _⟩ := boxXIQ_sound' h5p hy5.1 hy5.2; obtain ⟨hx6m, _⟩ := boxXIQ_sound' h6p hy6.1
+    hy6.2
+  obtain ⟨hac1, hac2, hac3⟩ := coarseAbsC123_sound' hx1m hx2m hx3m hx4m hx5m hx6m
+  obtain ⟨he1, hmy1⟩ := boxEY0_sound' h1p hy1.1 hy1.2
+  obtain ⟨he2, hmy2⟩ := boxEY0_sound' h2p hy2.1 hy2.2
+  obtain ⟨he3, hmy3⟩ := boxEY0_sound' h3p hy3.1 hy3.2
+  have hLPdiff : |L4 * (Ptrue - Pmid)| ≤ ((Nat.mul eps32.toNat pSh16N : Nat) : ℝ) / pS48N := by
+    have h1e := rounded_error_product _ _ d1 ac.1 he1 hac1
+    have h2e := rounded_error_product _ _ d2 ac.2.1 he2 hac2
+    have h3e := rounded_error_product _ _ d3 ac.2.2 he3 hac3
+    have hPdiff : |Ptrue - Pmid| ≤ ((pCl32 (d1 * ac.1) : ℝ) + pCl32 (d2 * ac.2.1) + pCl32 (d3 *
+      ac.2.2)) / pS32 := by
+      have hsub : Ptrue - Pmid =
+          (rho y1 * y1 - ((iqMid ey1.1 : ℝ) / pS32 + (iqMid ey1.2 : ℝ) / pS32 * x1)) * evalZ6 x1 x2
+            x3 x4 x5 x6 zC1 +
+          (rho y2 * y2 - ((iqMid ey2.1 : ℝ) / pS32 + (iqMid ey2.2 : ℝ) / pS32 * x2)) * evalZ6 x1 x2
+            x3 x4 x5 x6 zC2 +
+          (rho y3 * y3 - ((iqMid ey3.1 : ℝ) / pS32 + (iqMid ey3.2 : ℝ) / pS32 * x3)) * evalZ6 x1 x2
+            x3 x4 x5 x6 zC3 := by dsimp [Ptrue, Pmid]; ring
+      rw [hsub, add_div, add_div]
+      exact le_trans (abs_add_le _ _)
+        (add_le_add (le_trans (abs_add_le _ _) (add_le_add h1e h2e)) h3e)
+    exact rounded_scaled_error hL4_pos hL4_hi (by push_cast; exact hPdiff)
+  set q0s := snOfInt (iFlDiv (cLin.n * s0.n * pS48I) (2 * qrDen cLin * qrDen s0))
+  set q1s := snOfInt (iFlDiv (cLin.n * qrDen s0 * pS48I) (2 * qrDen cLin * s0.n))
+  have hq0_le : snVal q0s ≤ (qrToQ cLin : ℝ) * qrToQ s0 / 2 := by
+    rw [snVal_ofInt, div_le_iff₀ pS48_pos]
+    have hfl := iFlDiv_le (cLin.n * s0.n * pS48I) (2 * qrDen cLin * qrDen s0) (by
+      have := qrDen_pos' cLin
+      have := qrDen_pos' s0
+      positivity)
+    push_cast at hfl; rw [pS48I_eq] at hfl; rw [qrToQ_eq_div', qrToQ_eq_div']; linarith only [hfl,
+      show (cLin.n : ℝ) * s0.n * pS48N / (2 * qrDen cLin * qrDen s0) = (cLin.n : ℝ) / qrDen cLin *
+      (s0.n / qrDen s0) / 2 * pS48N by ring]
+  have hq1_le : snVal q1s ≤ (qrToQ cLin : ℝ) / (2 * qrToQ s0) := by
+    rw [snVal_ofInt, div_le_iff₀ pS48_pos]
+    have hfl := iFlDiv_le (cLin.n * qrDen s0 * pS48I) (2 * qrDen cLin * s0.n) (by
+      have := qrDen_pos' cLin
+      positivity)
+    push_cast at hfl; rw [pS48I_eq] at hfl; rw [qrToQ_eq_div', qrToQ_eq_div']
+    have hds_ne : (qrDen s0 : ℝ) ≠ 0 := ne_of_gt (Int.cast_pos.mpr (qrDen_pos' s0))
+    have hs0n_ne : (s0.n : ℝ) ≠ 0 := ne_of_gt (Int.cast_pos.mpr hs0_pos)
+    linarith only [hfl, show (cLin.n : ℝ) * qrDen s0 * pS48N / (2 * qrDen cLin * s0.n) = (cLin.n :
+      ℝ) / qrDen cLin / (2 * (s0.n / qrDen s0)) * pS48N by field_simp [hds_ne, hs0n_ne]]
+  have hdiff_nn := diffSqNonnegB_sound' hdsq hy2.1 hy2.2 hy3.1 hy3.2 hy4.1 ha2_pos ha3_pos ha4_pos
+  have hD_pos : 0 < D := hd
+  have hQ_amgm_bound := rounded_amgm_correction hc_r hs0_r hdiff_nn hD_pos hq0_le hq1_le
+  have hshift_sound := shifted_slice_lower_bound (useQuad := useQuad) cw1 cw2 cw3 cw4 cw5
+    hu1_w hu1X hu2_w hu2X hu3_w hu3X hu4_w hu4X hu5_w hu5X
+    hx1X hx2X hx3X hx4X hx5X h0X
+  have hfin := uy2_positive_from_lower_bound
+    hy2_pos hy3_pos hy4_pos hd hL4_pos hL4_le_y4 hQ_amgm_bound
+  have hsum_err : ∀ maxDeg, (totalRoundErr X maxDeg : ℝ) / pS48N =
+      (((1 + X) * degErr6 X 6 : Nat) : ℝ) / pS48N + (sh5Err6 X maxDeg : ℝ) / pS48N + (ax5Err6 X
+        maxDeg : ℝ) / pS48N := fun maxDeg => by
+    unfold totalRoundErr; rw [← sh5_add_ax5_eq X maxDeg]; push_cast; ring
+  by_cases hmode : mode = 0
+  · subst mode
+    exact check_uy2_slice_eight hl4_cond hm_eq hx1X hx2X hx3X hx4X hx5X h0X hLPdiff
+      hshift_sound hfin hsum_err hL4_pos hL4_hi hl4Hi_nn hmy1 hmy2 hmy3 hmok hy6 hcheck
+  · exact check_uy2_exact_slices mode hl4_cond hm_eq hx1X hx2X hx3X hx4X hx5X h0X hLPdiff
+      hshift_sound hfin hsum_err (by omega) hmok hy6 hcheck
+
 private theorem deltaY_perm_eq' (slot : Fin 3) (x : Fin 6 → ℝ) :
     deltaY (x (fCycPerm slot).1) (x (fCycPerm slot).2.1) (x (fCycPerm slot).2.2.1)
       (x (fCycPerm slot).2.2.2.1) (x (fCycPerm slot).2.2.2.2.1) (x (fCycPerm slot).2.2.2.2.2) =
