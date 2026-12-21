@@ -11,6 +11,7 @@ public import LeanPool.BealConjecture.Calibration.MoveBounds
 import LeanPool.BealConjecture.Calibration.LatticeApproximation
 import Mathlib.Analysis.Matrix.LDL
 import Mathlib.LinearAlgebra.Matrix.Block
+import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Mathlib.Data.Matrix.ColumnRowPartitioned
 
 /-! # Move Costs in the Calibration development -/
