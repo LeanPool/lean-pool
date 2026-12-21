@@ -332,6 +332,28 @@ private theorem square_le_of_quadratic_form (u Q g V : ℝ) (hg : 0 < g) (hQ : 0
     2 * g / Q * u ^ 2 ≤ V := h
     _ = 2 * g / Q * (Q / (2 * g) * V) := by field_simp [hg.ne', hQ.ne']
 
+private noncomputable def oscillatory_derivative (k : ℝ) (Y u v : ℝ → ℝ) (t : ℝ) : ℝ :=
+  8 * t * k * (2 * Y t - 5) * u t ^ 2 -
+    4 * t ^ 2 * (4 * (Y t) ^ 2 - 12 * Y t + 3) / Y t * v t * u t +
+    4 * t * (2 * (Y t) ^ 3 - 7 * (Y t) ^ 2 + 6 * Y t + 3) / (Y t) ^ 2 * v t ^ 2
+
+private theorem oscillatory_derivative_continuousOn (n : ℕ) (k : ℝ) {Y : ℝ → ℝ} {s : Set ℝ}
+    (hY : Continuous Y) (hYne : ∀ t ∈ s, Y t ≠ 0) :
+    ContinuousOn (oscillatory_derivative k Y (physicistsHermite n)
+      (deriv (physicistsHermite n))) s := by
+  have hu : Continuous (physicistsHermite n) := by
+    have he : physicistsHermite n =
+        fun t => (Real.sqrt 2) ^ n * aeval (Real.sqrt 2 * t) (hermite n) :=
+      funext (physicistsHermite_eq_scaled n)
+    rw [he]
+    exact continuous_const.mul ((hermite n).continuous_aeval.comp
+      (continuous_const.mul continuous_id))
+  have hv : Continuous (deriv (physicistsHermite n)) := continuous_iff_continuousAt.mpr
+    fun t => (physicistsHermite_ode n t).continuousAt
+  have hYsqne (t : ℝ) (ht : t ∈ s) : Y t ^ 2 ≠ 0 := pow_ne_zero _ (hYne t ht)
+  unfold oscillatory_derivative
+  fun_prop (disch := assumption)
+
 /-- The upper bound in Foster–Krasikov Theorem 1 with its parity-specific
 constant, for the degrees used by Krasikov Lemma 5 through Theorem 2. -/
 theorem foster_krasikov_oscillatory_envelope (n : ℕ) (hn : 6 ≤ n) (x : ℝ)
@@ -367,9 +389,7 @@ theorem foster_krasikov_oscillatory_envelope (n : ℕ) (hn : 6 ≤ n) (x : ℝ)
   let Q (t : ℝ) := 2 * (Y t) ^ 2 - 4 * Y t + 3
   let V (t : ℝ) := 8 * k * (Y t - 1) * u t ^ 2 -
     4 * t * (2 * Y t - 3) * v t * u t + 2 * Q t / Y t * v t ^ 2
-  let D (t : ℝ) := 8 * t * k * (2 * Y t - 5) * u t ^ 2 -
-    4 * t ^ 2 * (4 * (Y t) ^ 2 - 12 * Y t + 3) / Y t * v t * u t +
-    4 * t * (2 * (Y t) ^ 3 - 7 * (Y t) ^ 2 + 6 * Y t + 3) / (Y t) ^ 2 * v t ^ 2
+  let D := oscillatory_derivative k Y u v
   have hY (t : ℝ) (ht : t ∈ Icc 0 x) : 3 / 2 < Y t := by
     have hsq : t ^ 2 ≤ x ^ 2 := by nlinarith [ht.1, ht.2]
     linarith only [show Y t = 2 * k - t ^ 2 from rfl, hx, hsq]
@@ -458,14 +478,6 @@ theorem foster_krasikov_oscillatory_envelope (n : ℕ) (hn : 6 ≤ n) (x : ℝ)
     have hb := (div_le_iff₀ (hV t ht)).mpr (sub_nonpos.mp hw)
     dsimp only [L]
     linarith only [hb]
-  have hcontU : Continuous u := by
-    have he : u = fun t => (Real.sqrt 2)^n * aeval (Real.sqrt 2 * t) (hermite n) :=
-      funext (physicistsHermite_eq_scaled n)
-    rw [he]
-    exact continuous_const.mul ((hermite n).continuous_aeval.comp (continuous_const.mul
-      continuous_id))
-  have hcontV' : Continuous v := continuous_iff_continuousAt.mpr fun t =>
-    (physicistsHermite_ode n t).continuousAt
   have hcontV : ContinuousOn V (Icc 0 x) := fun t ht => (hVD t ht).continuousAt.continuousWithinAt
   have hYcont : Continuous Y := by dsimp [Y]; fun_prop
   have hgcont : Continuous g := by dsimp only [g, oscillatoryG]; fun_prop
@@ -474,13 +486,16 @@ theorem foster_krasikov_oscillatory_envelope (n : ℕ) (hn : 6 ≤ n) (x : ℝ)
   have hVne (t : ℝ) (ht : t ∈ Icc 0 x) : V t ≠ 0 := (hV t ht).ne'
   have hprodne (t : ℝ) (ht : t ∈ Icc 0 x) : Y t * g t ≠ 0 :=
     mul_ne_zero (hYne t ht) (hgne t ht)
-  have hYsqne (t : ℝ) (ht : t ∈ Icc 0 x) : Y t ^ 2 ≠ 0 :=
-    pow_ne_zero _ (hYne t ht)
   -- Continuity on the closed interval supplies integrability of the two exact integrands.
   have hL : IntervalIntegrable L volume 0 x := by
     apply ContinuousOn.intervalIntegrable_of_Icc hx₀
-    dsimp only [L, D, P]
-    fun_prop (disch := assumption)
+    have hDcont : ContinuousOn D (Icc 0 x) :=
+      oscillatory_derivative_continuousOn n k hYcont hYne
+    have hPcont : Continuous P := by dsimp only [P]; fun_prop
+    exact (hDcont.div hcontV hVne).sub
+      ((continuous_const.mul continuous_id).continuousOn.sub
+        (((continuous_const.mul continuous_id).mul hPcont).continuousOn.div
+          (hYcont.mul hgcont).continuousOn hprodne))
   have hR : IntervalIntegrable R volume 0 x := by
     apply ContinuousOn.intervalIntegrable_of_Icc hx₀
     dsimp only [R, oscillatoryDelta]
