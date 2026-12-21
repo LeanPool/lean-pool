@@ -3,6 +3,8 @@ Copyright (c) 2026 Jon Crall, Edward Wang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jon Crall, Edward Wang
 -/
+-- Modified for Lean Pool.
+
 module
 
 
@@ -416,7 +418,11 @@ theorem tan_theta_le (hT : T.IsSymmetric)
           _ = ρ ^ 2 * pv ^ 2 * q ^ 2 := by
               rw [show ‖x‖ ^ 2 - q ^ 2 = pv ^ 2 by linarith [hpyVx]]
       have hq2 : (0 : ℝ) < q ^ 2 := by positivity
-      nlinarith [hC, hq2]
+      rw [mul_pow, mul_pow]
+      apply le_of_mul_le_mul_right _ hq2
+      calc
+        δ ^ 2 * q ^ 2 * q ^ 2 = δ ^ 2 * (q ^ 2) ^ 2 := by ring
+        _ ≤ ρ ^ 2 * pv ^ 2 * q ^ 2 := hC
     have := Real.sqrt_le_sqrt hfin
     rwa [Real.sqrt_sq (mul_nonneg hδ.le (norm_nonneg _)),
       Real.sqrt_sq (mul_nonneg hρ0 (norm_nonneg _))] at this
