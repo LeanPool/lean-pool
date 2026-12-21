@@ -36,7 +36,8 @@ public meta unsafe def main (args : List String) : IO UInt32 := do
     let indices := env.header.moduleNames.map modules.contains
     let decls := env.constants.map₁.fold (init := #[]) fun decls name _ =>
       if indices[(env.getModuleIdxFor? name).get!]! then decls.push name else decls
-    let linters ← getChecks (slow := true) (runAlways := none) (runOnly := none)
+    -- Batteries disables checkType by default starting with the Lean 4.37 pin.
+    let linters ← getChecks (slow := true) (runAlways := some [`checkType]) (runOnly := none)
     let results ← lintCore decls linters (inIO := true) (currentModule := modules[0]!)
     let results := results.map fun (linter, findings) =>
       (linter, nolints.foldl (init := findings) fun findings (linter', declaration) =>
