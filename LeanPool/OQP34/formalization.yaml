@@ -1,0 +1,241 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Quantum correlations with 3 settings and 3 outcomes are not semialgebraic (Open Quantum Problem 34)"
+  description: >-
+    A machine-checked proof about sets of quantum correlations in Bell experiments. C_q is the
+    set of tables of joint probabilities from finite-dimensional tensor-product strategies,
+    C_qa its closure, and C_qc the set from commuting-operator strategies, here with projective
+    measurements and unit vectors. Theorem A: for two parties with 3 settings and 3 outcomes
+    each, no set C with C_q contained in C and C contained in C_qc is semialgebraic, and C_qa is
+    not semialgebraic. Theorem B: the same for any number of parties, at least two, when two of
+    them have at least 3 settings and at least 3 outcomes each and the others have any nonempty
+    finite sets of settings and outcomes. Open Quantum Problem 34 of the IQOQI Vienna list asks
+    whether the closure of the quantum set is semialgebraic in every scenario. The general
+    answer was already known to be no: Gao, Ji and Liu (arXiv:2609.18865) prove it for two
+    parties with at least 4 settings and at least 2 outcomes each. The two-party cases here that
+    their theorem does not cover are those where each party has at least 3 settings and 3
+    outcomes and at least one party has exactly 3 settings. Searches on 13 and 20 December 2026
+    found no earlier proof for 3 settings and 3 outcomes; that is a search result, with the
+    limits given in the README, and no one working in the field has yet confirmed it. The
+    method is that of Gao, Ji and Liu, with three operators of spectrum {0, 1, 2} in place of
+    their four projections.
+  authors:
+    - "Zayn Blore"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Zayn Blore"
+
+repository:
+  role: "substantive-development"
+
+classification:
+  arxiv: ["quant-ph", "math.OA"]
+  msc2020: ["81P40", "14P10"]
+
+sources:
+  - title: "Quantum correlations with 3 settings and 3 outcomes are not semialgebraic: the written proof"
+    authors:
+      - "Zayn Blore"
+    id: "https://github.com/zblore/oqp34-lean/blob/d991cc4e8455b649a28aba074c483db08861b991/PROOF.md"
+    type: "repository"
+    location: "Theorems A and B."
+    relationship: "formalizes"
+    note: >-
+      The written proof that the Lean follows; there is no paper. Its last sections list where
+      the Lean takes a different route. Theorems A and B are first presented in this repository.
+    author_endorsement: "participated"
+  - title: "Open Quantum Problem 34: Algebraic nature of quantum nonlocality"
+    id: "https://oqp.iqoqi.oeaw.ac.at/the-geometry-of-quantum-nonlocality/"
+    type: "other"
+    location: "IQOQI Vienna, Open Quantum Problems, Problem 34."
+    relationship: "background"
+    note: >-
+      The problem this bears on. With the standard passage from general measurements and density
+      operators to projective measurements and unit vectors, which is cited and not formalised,
+      Theorem B answers it in the negative for every scenario the theorem covers.
+    author_endorsement: "not-contacted"
+  - title: "Quantum Behaviors Are Not Semialgebraic"
+    authors:
+      - "M. Gao"
+      - "Z. Ji"
+      - "C. Liu"
+    id: "https://arxiv.org/abs/2609.18865"
+    type: "paper"
+    location: "arXiv:2609.18865 v1 (September 2026). Corollaries S8 and S16."
+    relationship: "adapts"
+    note: >-
+      Proves that the two-party sets are not semialgebraic for at least 4 settings and at least 2
+      outcomes each. The method here is theirs: a test polynomial, synchronous tables and the
+      Tarski-Seidenberg theorem. The operators are different: three with eigenvalues in
+      {0, 1, 2} instead of four projections. Their theorem is not formalised here.
+    author_endorsement: "not-contacted"
+  - title: "On sums of projections"
+    authors:
+      - "S. A. Kruglyak"
+      - "V. I. Rabanovich"
+      - "Yu. S. Samoilenko"
+    id: "https://doi.org/10.1023/A:1020193804109"
+    type: "paper"
+    location: "Funct. Anal. Appl. 36, 182-195 (2002). Proposition 2(a)."
+    relationship: "independently-proves"
+    note: >-
+      Three projections on a nonzero Hilbert space can sum to a multiple g of the identity only
+      for g = 0, 1, 3/2, 2 or 3. Proved here by a spectral argument (three_projections_sum in
+      OQP34/ThreeProjections.lean). The reflection and Coxeter functors used in the proof come
+      from the same school.
+    author_endorsement: "not-contacted"
+  - title: "Estimating quantum chromatic numbers"
+    authors:
+      - "V. I. Paulsen"
+      - "S. Severini"
+      - "D. Stahlke"
+      - "I. G. Todorov"
+      - "A. Winter"
+    id: "https://arxiv.org/abs/1407.6918"
+    type: "paper"
+    location: "J. Funct. Anal. 270, 2188-2222 (2016). Section 2, Theorem 5.5 and Corollary 5.6."
+    relationship: "background"
+    note: >-
+      The written proof uses their theorem on synchronous commuting-operator correlations. The
+      Lean replaces it by a direct argument. Section 2 discusses the step from general to
+      projective measurements, which is not formalised here.
+    author_endorsement: "not-contacted"
+  - title: "About the Connes embedding conjecture: algebraic approaches"
+    authors:
+      - "N. Ozawa"
+    id: "https://arxiv.org/abs/1212.1700"
+    type: "paper"
+    location: "Jpn. J. Math. 8, 147-183 (2013). Section 20."
+    relationship: "background"
+    note: >-
+      Expresses the expectation that two-party sets of this kind are not semialgebraic, apart
+      from two settings with two outcomes. Gives no proof.
+    author_endorsement: "not-contacted"
+  - title: "Extremal quantum correlations for N parties with two dichotomic observables per site"
+    authors:
+      - "Ll. Masanes"
+    id: "https://arxiv.org/abs/quant-ph/0512100"
+    type: "paper"
+    location: "arXiv:quant-ph/0512100."
+    relationship: "background"
+    note: >-
+      Cited by the problem page for the positive answer with two settings and two outcomes, for
+      any number of parties.
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers-2026"
+    relationship: "adapts"
+    note: >-
+      Google DeepMind's Lean proof of the result of Gao, Ji and Liu (arxiv/2609.18865 at commit
+      74af66e). The definitions of synchronous tables and of semialgebraic sets of tables and two
+      small lemmas are copied from it, and the step from a zero of the test polynomial to three
+      operators follows its argument. NOTICE and the files give the details. Not a dependency.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "adapts"
+    note: >-
+      PaperLib, tag v4.36.0, commit 73c76b4. The two-party correlation sets, the inclusion of
+      C_qa in C_qc, the spectrum of a sum of two projections and the description of
+      one-variable semialgebraic sets are copied into OQP34/PaperLib with attribution. Not a
+      dependency.
+  - id: "https://github.com/liuchliuch/nonsemialgebraic-quantum-behaviors-lean"
+    relationship: "independent"
+    note: >-
+      Chenghua Liu's Lean proof of the result of Gao, Ji and Liu. Its results for larger
+      scenarios need at least 4 settings for each party. Not used here.
+
+status:
+  main_results:
+    - declaration: QuantumCorrelations.theorem_A
+    - declaration: QuantumCorrelations.theorem_A_closure
+    - declaration: QuantumCorrelations.theorem_B
+    - declaration: QuantumCorrelations.theorem_B_closure
+  scope: >-
+    Two or more parties, of which two have at least 3 settings and at least 3 outcomes each, the
+    others having any nonempty finite sets of settings and outcomes: no set of tables between
+    C_q and C_qc is semialgebraic, and C_qa is not semialgebraic. The sets are defined with
+    projective measurements and unit vectors. Not covered: the standard arguments that general
+    measurements and density operators give the same closure (cited, not formalised); closedness
+    of C_qc; 3 settings with 2 outcomes; and 2 settings with 3 or more outcomes.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+  notes: >-
+    A Claude Code agent (Claude Opus 5.5) sketched this case in a survey of the open problems on
+    the IQOQI list on 12 December 2026, and I chose it the next day. The written proof (13
+    December) and the Lean (16, 17 and 20 December) were done with Claude Code (Claude Opus
+    5.5). I approved the statements.
+
+fidelity:
+  divergences: >-
+    Against Open Quantum Problem 34: the problem is posed for general measurements and density
+    operators, and the Lean uses projective measurements and unit vectors. The two give the same
+    closure by standard arguments, which are not formalised. The C_q defined here is contained
+    in the one with general measurements, so theorem_A and theorem_B apply to every set between
+    that larger C_q and C_qc without those arguments. 'Semialgebraic' means a finite Boolean
+    combination of polynomial equations and strict inequalities, which includes the single list
+    of inequalities that the problem page asks for. C_qc is defined with a Hilbert space in
+    Type, which is no restriction for finitely many settings. theorem_B_closure takes the sets
+    of settings and outcomes in Type, which is no restriction for finite sets. Against PROOF.md:
+    the last sections of that file list the differences; in particular the Lean proves the
+    existence part of Lemma 8 and not its table of multiplicities, and it does not prove that
+    C_qc is closed.
+
+# Records the upstream review prior to the Lean Pool import.
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Zayn Blore"
+    - "Claude Fable 5.2, in a fresh context (AI-model review commissioned by the author, 13 and 17 December 2026)"
+    - "GPT-6 Astra (AI-model review commissioned by the author, 13 and 20 December 2026)"
+  notes: >-
+    The proof development has no sorry, admit or native_decide; the sorries in Challenge.lean
+    are Comparator's placeholders. audit/Axioms.lean enforces with #guard_msgs that the four
+    theorems, the main results of the library and its controls use only propext, Classical.choice
+    and Quot.sound. audit/Control.lean checks the definitions of Challenge.lean and the
+    hypotheses that settings and outcomes are nonempty. The definitions and statements in
+    Solution.lean are the Challenge's text. According to my review records, which are not
+    published, Claude Fable 5.2 in a fresh context and then GPT-6 Astra each reviewed the
+    written proof (13 December) and the Lean library (17 and 20 December) and found no error in
+    a statement or a proof. Their findings were in scope, documentation, controls and citations
+    and were fixed. The package for this registry (Challenge.lean, Solution.lean, the copies from
+    PaperLib, the audits, PROOF.md, the README and this file) was made afterwards, and GPT-6
+    Astra reviewed it on 20 December. It found no error in a statement or a definition. It asked
+    for the condition n >= 1 in Lemma 7 of PROOF.md and for a fuller attribution notice, and both
+    were added; those fixes were not reviewed again. Both reviewers are AI models: one from the developer of
+    the drafting model, one from a different developer. No person working in this field has
+    reviewed the proof or the searches.
+
+alignment:
+  namespace: "QuantumCorrelations"
+  statements:
+    - source: "PROOF.md, Theorem A, for every set between C_q and C_qc"
+      lean: "QuantumCorrelations.theorem_A"
+      module: "LeanPool.OQP34.Results"
+      status: "proved"
+    - source: "PROOF.md, Theorem A, for C_qa"
+      lean: "QuantumCorrelations.theorem_A_closure"
+      module: "LeanPool.OQP34.Results"
+      status: "proved"
+    - source: "PROOF.md, Theorem B, for every set between C_q and C_qc"
+      lean: "QuantumCorrelations.theorem_B"
+      module: "LeanPool.OQP34.Results"
+      status: "proved"
+    - source: "PROOF.md, Theorem B, for C_qa"
+      lean: "QuantumCorrelations.theorem_B_closure"
+      module: "LeanPool.OQP34.Results"
+      status: "proved"
+
+acknowledgements: >-
+  Thanks to the authors of Lean 4, Mathlib, TauCeti and PaperLib.
