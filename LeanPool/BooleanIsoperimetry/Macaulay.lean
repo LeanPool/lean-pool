@@ -176,7 +176,7 @@ lemma HIncrement_eq_min' {n : ℕ} (p : ℕ) (w : Cube n) (hw : rank w = p) (hne
     simp only [Finset.mem_image, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_range]
     constructor
     · rintro ⟨j, hj, rfl⟩; exact hj
-    · intro hk; exact ⟨⟨k, by have := (w.min' hne).2; omega⟩, hk, rfl⟩
+    · intro hk; exact ⟨⟨k, lt_trans hk (w.min' hne).isLt⟩, hk, rfl⟩
   calc (Finset.univ.filter (fun j : Fin n => (j : ℕ) < (w.min' hne : ℕ))).card
       = ((Finset.univ.filter (fun j : Fin n => (j : ℕ) < (w.min' hne : ℕ))).image (Fin.val)).card :=
         (Finset.card_image_of_injective _ Fin.val_injective).symm
