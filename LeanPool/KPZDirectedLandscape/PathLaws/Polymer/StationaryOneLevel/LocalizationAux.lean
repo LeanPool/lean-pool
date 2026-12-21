@@ -122,7 +122,7 @@ theorem scaled_cutoff_properties_provider (A : ℝ≥0) (χ : ℝ → ℝ) (hχ 
     (add_pos_of_nonneg_of_pos A.coe_nonneg zero_lt_one).trans L.property
   -- The fixed profile and its derivative vanish outside a compact interval.
   have hcomp : HasCompactSupport χ := by
-    apply HasCompactSupport.intro isCompact_Icc
+    refine HasCompactSupport.intro (isCompact_Icc (a := (-2 : ℝ)) (b := 2)) ?_
     intro r hr
     apply hχ.2.2.2.2.1 r
     have h : ¬ (-2 ≤ r ∧ r ≤ 2) := hr

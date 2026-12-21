@@ -282,8 +282,8 @@ theorem brownian_left_slope {Ω : Type*} [MeasurableSpace Ω]
     intro ε hε
     obtain ⟨R, hR⟩ := (hω (ε / 2) (half_pos hε)).1
     filter_upwards [eventually_le_atBot (-max (R : ℝ) 1)] with x hx
-    have hxneg : x < 0 := lt_of_le_of_lt hx (by simp only [neg_lt_zero]; exact lt_of_lt_of_le
-      zero_lt_one (le_max_right _ _))
+    have hxneg : x < 0 :=
+      hx.trans_lt (neg_neg_of_pos (zero_lt_one.trans_le (le_max_right (R : ℝ) 1)))
     have hr : (R : ℝ) ≤ |x| := by
       rw [abs_of_neg hxneg]
       linarith only [hx, le_max_left (R : ℝ) 1]

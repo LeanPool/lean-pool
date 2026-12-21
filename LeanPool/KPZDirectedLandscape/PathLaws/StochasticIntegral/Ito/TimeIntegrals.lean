@@ -375,7 +375,7 @@ theorem continuous_stieltjes_cumulative
   have hnull (u : Set.Iic T) : hA.vectorMeasure.variation {u} = 0 := by
     rw [hA.variation_vectorMeasure_singleton,
       hc.continuousAt.continuousWithinAt.rightLim_eq,
-      hc.continuousAt.continuousWithinAt.leftLim_eq, sub_self, enorm_zero]
+      hc.continuousAt.continuousWithinAt.leftLim_eq, sub_self, eNorm_zero]
   refine ⟨hint, continuous_iff_continuousAt.mpr (fun u => ?_)⟩
   simp_rw [← VectorMeasure.integral_indicator measurableSet_Iic]
   apply VectorMeasure.continuousAt_of_dominated

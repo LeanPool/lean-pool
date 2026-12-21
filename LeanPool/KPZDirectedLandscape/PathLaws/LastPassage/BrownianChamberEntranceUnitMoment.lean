@@ -496,7 +496,7 @@ theorem brownianChamberEntrance_unit_moment {n : ℕ} :
   have hE : Integrable E (μ.prod ν) := by
     exact (gaussian_wiener_product_envelope_integrable n (4 * n + 1)).const_mul _
   have hfinite : (∫⁻ p, ENNReal.ofReal (E p) ∂(μ.prod ν)) < ⊤ :=
-    (lintegral_ofReal_le_lintegral_enorm E).trans_lt hE.2
+    (lintegral_ofReal_le_lintegral_eNorm E).trans_lt hE.2
   have hprod : (∫⁻ x, ∫⁻ w, ENNReal.ofReal (E (x, w)) ∂ν ∂μ) < ⊤ := by
     rw [← lintegral_prod _ hE.1.aemeasurable.ennreal_ofReal]
     exact hfinite

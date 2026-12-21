@@ -334,7 +334,7 @@ theorem existsUnique_subtype_law {E : Type*} [MeasurableSpace E]
     (P : Measure E) [IsProbabilityMeasure P] (s : Set E) (hs : ∀ᵐ x ∂P, x ∈ s) :
     ∃! ν : Measure s, IsProbabilityMeasure ν ∧ ν.map Subtype.val = P := by
   have hsn : NullMeasurableSet s P := nullMeasurableSet_univ.congr
-    (by filter_upwards [hs] with x hx; exact propext (iff_of_true trivial hx))
+    (by filter_upwards [hs] with x hx; exact iff_of_true (mem_univ x) hx)
   let ν : Measure s := P.comap Subtype.val
   have hm : ν.map Subtype.val = P := by
     ext t ht

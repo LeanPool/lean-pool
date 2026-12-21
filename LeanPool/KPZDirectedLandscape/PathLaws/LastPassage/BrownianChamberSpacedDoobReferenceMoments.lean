@@ -102,7 +102,7 @@ theorem brownianChamberDoobPathLaw_unit_moment {n : ℕ} (x : BrownianChamber n)
   have hI : Integrable (fun w => c * B w) (DL.brownianRowLaw n) := by
     exact (standardWienerPathLaw_product_sup_envelope_integrable n (2 * n + 1)).const_mul c
   have hfinite : (∫⁻ w, ENNReal.ofReal (c * B w) ∂DL.brownianRowLaw n) < ⊤ :=
-    (lintegral_ofReal_le_lintegral_enorm _).trans_lt hI.2
+    (lintegral_ofReal_le_lintegral_eNorm _).trans_lt hI.2
   -- Combine the checked terminal Vandermonde and path supremum bounds.
   have hbound (w : Fin n → C(ℝ≥0, ℝ)) :=
     brownianChamberPath_terminal_mul_norm_bound x w
@@ -311,7 +311,7 @@ theorem brownianChamberDoobPathLaw_spaced_suffix_unit_moment {n : ℕ} :
     standardWienerPathLaw_product_sup_envelope_integrable n (2 * n + 1)
   have hE : Integrable E (μ.prod ν) := (hM.mul_prod hB).const_mul _
   have hfinite : (∫⁻ p, ENNReal.ofReal (E p) ∂(μ.prod ν)) < ⊤ :=
-    (lintegral_ofReal_le_lintegral_enorm E).trans_lt hE.2
+    (lintegral_ofReal_le_lintegral_eNorm E).trans_lt hE.2
   have hprod : (∫⁻ x, ∫⁻ w, ENNReal.ofReal (E (x, w)) ∂ν ∂μ) < ⊤ := by
     rw [← lintegral_prod _ hE.1.aemeasurable.ennreal_ofReal]
     exact hfinite
