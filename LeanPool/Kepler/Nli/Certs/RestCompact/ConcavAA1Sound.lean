@@ -986,7 +986,7 @@ private theorem siDihPerm56_mem {d yk inv2sD res : SI} {dv yv D : ℝ}
     convert hfin using 1
     rw [sqrt_4_sq_mul_c hy_pos]
     have h1 : (Real.sqrt D + Real.sqrt D)⁻¹ = (2 * Real.sqrt D)⁻¹ := by ring_nf
-    rw [h1]; ring
+    rw [h1]; ring_nf
 
 private theorem checkCornerG4_sound (gQ : QR) (lm : Fin 6 → Bool) (cB cC : QR) (b : CBox6)
     (hchk : checkCornerG4 gQ lm cB cC b = true) {x : Fin 6 → ℝ} (hx : (tBox b).mem x)

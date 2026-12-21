@@ -855,12 +855,12 @@ private theorem weightedTetraF_axisPerm (axis : Fin 6) (gR : ℝ) (w : Fin 6 →
     rw [hv_eq (deltaX_sym_rot _ _ _ _ _ _).symm,
         dihY_sym_26 (x 5) (x 1) (x 3) (x 2) (x 4) (x 0),
         dihY_sym_26 (x 3) (x 1) (x 5) (x 0) (x 4) (x 2)]
-    ring
+    ring_nf
   · unfold weightedTetraF dihYPerm axisPerm vec6; dsimp only
     rw [hv_eq (deltaX_sym_rot2 _ _ _ _ _ _).symm,
         dihY_sym_26 (x 5) (x 1) (x 3) (x 2) (x 4) (x 0),
         dihY_sym_26 (x 4) (x 2) (x 3) (x 1) (x 5) (x 0)]
-    ring
+    ring_nf
   · unfold weightedTetraF dihYPerm axisPerm vec6; dsimp only
     rw [hv_eq ((deltaX_sym_14_36 _ _ _ _ _ _).trans (deltaX_sym_26_35 _ _ _ _ _ _)).symm,
         dihY_sym_26 (x 2) (x 4) (x 3) (x 5) (x 1) (x 0),
@@ -868,7 +868,7 @@ private theorem weightedTetraF_axisPerm (axis : Fin 6) (gR : ℝ) (w : Fin 6 →
         dihY_sym_25 (x 0) (x 4) (x 5) (x 3) (x 1) (x 2),
         dihY_sym_25 (x 5) (x 3) (x 1) (x 2) (x 0) (x 4),
         dihY_sym_26 (x 1) (x 3) (x 5) (x 4) (x 0) (x 2)]
-    ring
+    ring_nf
   · unfold weightedTetraF dihYPerm axisPerm vec6; dsimp only
     rw [hv_eq (((deltaX_sym_14_25 _ _ _ _ _ _).trans (deltaX_sym_rot _ _ _ _ _ _)).trans
       (deltaX_sym_26_35 _ _ _ _ _ _)).symm,
@@ -877,7 +877,7 @@ private theorem weightedTetraF_axisPerm (axis : Fin 6) (gR : ℝ) (w : Fin 6 →
         dihY_sym_25 (x 1) (x 5) (x 3) (x 4) (x 2) (x 0),
         dihY_sym_23 (x 3) (x 4) (x 2) (x 0) (x 1) (x 5),
         dihY_sym_26 (x 2) (x 4) (x 3) (x 5) (x 1) (x 0)]
-    ring
+    ring_nf
   · unfold weightedTetraF dihYPerm axisPerm vec6; dsimp only
     rw [hv_eq (((deltaX_sym_13_46 _ _ _ _ _ _).trans (deltaX_sym_14_36 _ _ _ _ _ _)).trans
       (deltaX_sym_26_35 _ _ _ _ _ _)).symm,
@@ -886,7 +886,7 @@ private theorem weightedTetraF_axisPerm (axis : Fin 6) (gR : ℝ) (w : Fin 6 →
         dihY_sym_26 (x 2) (x 4) (x 3) (x 5) (x 1) (x 0),
         dihY_sym_25 (x 3) (x 5) (x 1) (x 0) (x 2) (x 4),
         dihY_sym_25 (x 1) (x 5) (x 3) (x 4) (x 2) (x 0)]
-    ring
+    ring_nf
 
 private theorem lmfun_div2_hasDerivWithinAt_le {y : ℝ} (hy : y ≤ 2 * h0) :
     HasDerivWithinAt (fun t => lmfun (t / 2)) (-(1 / (h0 - 1)) / 2) (Set.Iic y) y := by

@@ -691,23 +691,17 @@ theorem fold_lpDihBlock_lax {root : CBox6} {P : (Fin 6 → ℝ) → Prop}
       simp only [n19, n18, n17, n16, n15, n14, n13]
       rw [arctan_shift_hi htgt]; exact hplain_eq x hx hP
 
-theorem fold_mkEulerTaumNodes_lax {root : CBox6} {P : (Fin 6 → ℝ) → Prop}
-    (hcond : LpDeltaCondLax root P)
-    (hu1 : ∀ x, (tBox root).mem x → P x → 0 < upsX (x 0 * x 0) (x 1 * x 1) (x 5 * x 5))
-    (hu2 : ∀ x, (tBox root).mem x → P x → 0 < upsX (x 1 * x 1) (x 2 * x 2) (x 3 * x 3))
-    (hu3 : ∀ x, (tBox root).mem x → P x → 0 < upsX (x 0 * x 0) (x 2 * x 2) (x 4 * x 4))
-    (hea : ∀ x, (tBox root).mem x → P x → 0 < twoEulerAY (x 0) (x 1) (x 2) (x 3) (x 4) (x 5))
-    (aDih c0 : OxI.QR) (cy : Fin 6 → OxI.QR) (sig : Nat)
-    (hsig : sigLaxOk sig = true) (s0 s1 s2 s3 : OxI.QR) :
-    ∃ ff fs, FoldI evalLpFunI (mkEulerTaumNodes aDih c0 cy sig s0 s1 s2 s3) [] = some (ff :: fs) ∧
-      (∀ x, (tBox root).mem x → P x →
-        ff x = eulerTaumTarget (qrToQ aDih : ℝ) (qrToQ c0 : ℝ) (fun i => (qrToQ (cy i) : ℝ)) x) :=
-          by
-  have hsig' : sig % 4 ≠ 1 ∧ (sig / 4) % 4 < 2 ∧ (sig / 16) % 4 < 2 := by
-    unfold sigLaxOk at hsig
-    simp only [Bool.and_eq_true, bne_iff_ne, decide_eq_true_eq] at hsig
-    exact ⟨hsig.1.1, hsig.1.2, hsig.2⟩
-  obtain ⟨acc0, hfold0, hlen0, hinv0⟩ := fold_lpPreludeDelta s0 s1 s2 s3
+private def euler_solid_angle_nodes : List (OxI.NNode 6) :=
+  [mk2 4 1 2, mk2 4 0 51, mk2 4 52 14, mk2 4 0 25, mk2 4 1 29, mk2 2 54 55, mk2 4 2 33,
+   mk2 2 56 57, mk2 2 53 58, mk2 5 59 0, mk2 4 45 60, mk2 11 61 0, mk2 4 62 14]
+
+private theorem fold_euler_solid_angle
+    (acc0 : List ((Fin 6 → ℝ) → ℝ)) (hlen0 : acc0.length = 51) (hinv0 : LpDeltaInv acc0) :
+    ∃ n63 mSol,
+      FoldI evalLpFunI euler_solid_angle_nodes acc0 = some (mSol ++ acc0) ∧
+      (mSol ++ acc0).length = 64 ∧ idxGetG (mSol ++ acc0) 63 = some n63 ∧
+      ∀ x, n63 x = Real.arctan
+        (Real.sqrt (deltaXY x) * (twoEulerAY (x 0) (x 1) (x 2) (x 3) (x 4) (x 5))⁻¹) * 2 := by
   obtain ⟨n51, h_n51⟩ := opaque_fn (fun x => x 1 * x 2)
   obtain ⟨n52, h_n52⟩ := opaque_fn (fun x => x 0 * n51 x)
   obtain ⟨n53, h_n53⟩ := opaque_fn (fun x => n52 x * 2)
@@ -724,9 +718,8 @@ theorem fold_mkEulerTaumNodes_lax {root : CBox6} {P : (Fin 6 → ℝ) → Prop}
   set mSol : List ((Fin 6 → ℝ) → ℝ) := [n63, n62, n61, n60, n59, n58, n57, n56, n55, n54, n53, n52,
     n51]
   have hfoldSol : FoldI evalLpFunI
-      [mk2 4 1 2, mk2 4 0 51, mk2 4 52 14, mk2 4 0 25, mk2 4 1 29, mk2 2 54 55, mk2 4 2 33,
-       mk2 2 56 57, mk2 2 53 58, mk2 5 59 0, mk2 4 45 60, mk2 11 61 0, mk2 4 62 14] acc0 =
-      some (mSol ++ acc0) := by
+      euler_solid_angle_nodes acc0 = some (mSol ++ acc0) := by
+    unfold euler_solid_angle_nodes
     have go0 : ∀ (m : List ((Fin 6 → ℝ) → ℝ)) (idx : Nat), idx < 51 →
         idxGetG (m ++ acc0) idx = idxGetG acc0 idx := fun m idx hi => idxGetG_append m acc0 idx (by
           rw [hlen0]; exact hi)
@@ -788,19 +781,46 @@ theorem fold_mkEulerTaumNodes_lax {root : CBox6} {P : (Fin 6 → ℝ) → Prop}
       61 0) = some n62 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [show (61 : Nat) = 51 +
       [n60, n59, n58, n57, n56, n55, n54, n53, n52, n51].length from rfl, hd0 n61 _]; rw [h_n62]
     have s12 : evalLpFunI ([n62, n61, n60, n59, n58, n57, n56, n55, n54, n53, n52, n51] ++ acc0)
-      (mk2 4 62 14) = some n63 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [show (62 : Nat) =
-      51 + [n61, n60, n59, n58, n57, n56, n55, n54, n53, n52, n51].length from rfl, hd0 n62 _, go0 _
-      14 (by omega), hinv0.hc2]; rw [h_n63]
+        (mk2 4 62 14) = some n63 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [show (62 : Nat) = 51 + [n61, n60, n59, n58, n57, n56, n55, n54, n53, n52, n51].length
+            from rfl, hd0 n62 _, go0 _ 14 (by omega), hinv0.hc2, h_n63]
     exact fold_cons_eq s0 (fold_cons_eq s1 (fold_cons_eq s2 (fold_cons_eq s3 (fold_cons_eq s4
       (fold_cons_eq s5 (fold_cons_eq s6 (fold_cons_eq s7 (fold_cons_eq s8 (fold_cons_eq s9
       (fold_cons_eq s10 (fold_cons_eq s11 (fold_cons_eq s12 rfl))))))))))))
   set accS := mSol ++ acc0
-  have hinvS : LpDeltaInv accS := hinv0.append mSol
   have hlenS : accS.length = 64 := by simp [accS, mSol, hlen0]
   have hget63 : idxGetG accS 63 = some n63 := by
     rw [show (63 : Nat) = acc0.length + [n62, n61, n60, n59, n58, n57, n56, n55, n54, n53, n52,
       n51].length from by rw [hlen0]; simp]
     exact get_head_lp n63 _ acc0
+  refine ⟨n63, mSol, hfoldSol, hlenS, hget63, fun x => ?_⟩
+  have hn59 : n59 x = twoEulerAY (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) := by
+    unfold twoEulerAY
+    simp only [h_n59, h_n58, h_n57, h_n56, h_n55, h_n54, h_n53, h_n52, h_n51]
+  simp only [h_n63, h_n62, h_n61, h_n60, hn59]
+
+theorem fold_mkEulerTaumNodes_lax {root : CBox6} {P : (Fin 6 → ℝ) → Prop}
+    (hcond : LpDeltaCondLax root P)
+    (hu1 : ∀ x, (tBox root).mem x → P x → 0 < upsX (x 0 * x 0) (x 1 * x 1) (x 5 * x 5))
+    (hu2 : ∀ x, (tBox root).mem x → P x → 0 < upsX (x 1 * x 1) (x 2 * x 2) (x 3 * x 3))
+    (hu3 : ∀ x, (tBox root).mem x → P x → 0 < upsX (x 0 * x 0) (x 2 * x 2) (x 4 * x 4))
+    (hea : ∀ x, (tBox root).mem x → P x → 0 < twoEulerAY (x 0) (x 1) (x 2) (x 3) (x 4) (x 5))
+    (aDih c0 : OxI.QR) (cy : Fin 6 → OxI.QR) (sig : Nat)
+    (hsig : sigLaxOk sig = true) (s0 s1 s2 s3 : OxI.QR) :
+    ∃ ff fs, FoldI evalLpFunI (mkEulerTaumNodes aDih c0 cy sig s0 s1 s2 s3) [] = some (ff :: fs) ∧
+      (∀ x, (tBox root).mem x → P x →
+        ff x = eulerTaumTarget (qrToQ aDih : ℝ) (qrToQ c0 : ℝ) (fun i => (qrToQ (cy i) : ℝ)) x) :=
+          by
+  have hsig' : sig % 4 ≠ 1 ∧ (sig / 4) % 4 < 2 ∧ (sig / 16) % 4 < 2 := by
+    unfold sigLaxOk at hsig
+    simp only [Bool.and_eq_true, bne_iff_ne, decide_eq_true_eq] at hsig
+    exact ⟨hsig.1.1, hsig.1.2, hsig.2⟩
+  obtain ⟨acc0, hfold0, hlen0, hinv0⟩ := fold_lpPreludeDelta s0 s1 s2 s3
+  obtain ⟨n63, mSol, hfoldSol, hlenS, hget63, hn63⟩ :=
+    fold_euler_solid_angle acc0 hlen0 hinv0
+  set accS := mSol ++ acc0
+  have hinvS : LpDeltaInv accS := hinv0.append mSol
   set t0 := sig % 4; set t1 := (sig / 4) % 4; set t2 := (sig / 16) % 4
   set b0 := 64
   set b1 := b0 + (lpDihBlock 0 t0 b0).length
@@ -811,14 +831,16 @@ theorem fold_mkEulerTaumNodes_lax {root : CBox6} {P : (Fin 6 → ℝ) → Prop}
   rw [hlenS] at hfd0 hld0
   set accD0 := (fd0 :: md0) ++ accS
   have hinvD0 : LpDeltaInv accD0 := hinvS.append (fd0 :: md0)
-  have hlenD0 : accD0.length = b1 := by simp only [accD0, List.length_append, hld0, hlenS, b1, b0];
+  have hlenD0 : accD0.length = b1 := by
+    simp only [accD0, List.length_append, hld0, hlenS, b1, b0]
     omega
   obtain ⟨fd1, md1, hfd1, hld1, hfd1_eq⟩ := fold_lpDihBlock_lax hcond 1 (by omega) t1
     ⟨by omega, fun _ => hsig'.2.1, by omega⟩ accD0 hinvD0
   rw [hlenD0] at hfd1 hld1
   set accD1 := (fd1 :: md1) ++ accD0
   have hinvD1 : LpDeltaInv accD1 := hinvD0.append (fd1 :: md1)
-  have hlenD1 : accD1.length = b2 := by simp only [accD1, List.length_append, hld1, hlenD0, b2];
+  have hlenD1 : accD1.length = b2 := by
+    simp only [accD1, List.length_append, hld1, hlenD0, b2]
     omega
   obtain ⟨fd2, md2, hfd2, hld2, hfd2_eq⟩ := fold_lpDihBlock_lax hcond 2 (by omega) t2
     ⟨by omega, by omega, fun _ => hsig'.2.2⟩ accD1 hinvD1
@@ -878,41 +900,54 @@ theorem fold_mkEulerTaumNodes_lax {root : CBox6} {P : (Fin 6 → ℝ) → Prop}
           (by rw [hlenD2]; exact hi)
     have hdD : ∀ (f : (Fin 6 → ℝ) → ℝ) (q : List ((Fin 6 → ℝ) → ℝ)) {m : List ((Fin 6 → ℝ) → ℝ)},
         (hm : m = f :: q := by rfl) →
-        idxGetG (m ++ accD2) (b + q.length) = some f := fun f q _ hm => by rw [← hlenD2]; exact
-          get_head_lp f q accD2 hm
+        idxGetG (m ++ accD2) (b + q.length) = some f := fun f q _ hm => by
+      rw [← hlenD2]
+      exact get_head_lp f q accD2 hm
     have stD : ∀ (f : (Fin 6 → ℝ) → ℝ) (p q : List ((Fin 6 → ℝ) → ℝ)) {m : List ((Fin 6 → ℝ) → ℝ)},
         (hm : m = p ++ f :: q := by rfl) →
-        idxGetG (m ++ accD2) (b + q.length) = some f := fun f p q _ hm => by rw [← hlenD2]; exact
-          get_in_m_lp p q accD2 f hm
+        idxGetG (m ++ accD2) (b + q.length) = some f := fun f p q _ hm => by
+      rw [← hlenD2]
+      exact get_in_m_lp p q accD2 f hm
     have hyD0 : idxGetG accD2 0 = some (fun x => x 0) := hinvD2.hy 0
     have hyD1 : idxGetG accD2 1 = some (fun x => x 1) := hinvD2.hy 1
     have hyD2 : idxGetG accD2 2 = some (fun x => x 2) := hinvD2.hy 2
     have h64b : 64 ≤ b := by simp [b, b2, b1, b0]; omega
-    have r0 : evalLpFunI accD2 (mk2 3 0 14) = some u0 := by simp only [evalLpFunI, evalLpFun, mk2];
+    have r0 : evalLpFunI accD2 (mk2 3 0 14) = some u0 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
       rw [hyD0, hinvD2.hc2]
-    have r1 : evalLpFunI ([u0] ++ accD2) (mk2 4 b 22) = some u1 := by simp only [evalLpFunI,
-      evalLpFun, mk2]; rw [show b = b + [].length from rfl, hdD u0 [], goD _ 22 (by omega),
+    have r1 : evalLpFunI ([u0] ++ accD2) (mk2 4 b 22) = some u1 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [show b = b + [].length from rfl, hdD u0 [], goD _ 22 (by omega),
       hinvD2.hRhoSlope]
     have r2 : evalLpFunI ([u1, u0] ++ accD2) (mkc aDih) = some u2 := rfl
-    have r3 : evalLpFunI ([u2, u1, u0] ++ accD2) (mk2 2 (b+1) (b+2)) = some u3 := by simp only
-      [evalLpFunI, evalLpFun, mk2]; rw [show b+1 = b + [u0].length from rfl, stD u1 [u2] _, show b+2
+    have r3 : evalLpFunI ([u2, u1, u0] ++ accD2) (mk2 2 (b+1) (b+2)) = some u3 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [show b+1 = b + [u0].length from rfl, stD u1 [u2] _, show b+2
       = b + [u1, u0].length from rfl, hdD u2 _]
-    have r4 : evalLpFunI ([u3, u2, u1, u0] ++ accD2) (mk2 3 1 14) = some u4 := by simp only
-      [evalLpFunI, evalLpFun, mk2]; rw [goD _ 1 (by omega), hyD1, goD _ 14 (by omega), hinvD2.hc2]
-    have r5 : evalLpFunI ([u4, u3, u2, u1, u0] ++ accD2) (mk2 4 (b+4) 22) = some u5 := by simp only
-      [evalLpFunI, evalLpFun, mk2]; rw [show b+4 = b + [u3, u2, u1, u0].length from rfl, hdD u4 _,
+    have r4 : evalLpFunI ([u3, u2, u1, u0] ++ accD2) (mk2 3 1 14) = some u4 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [goD _ 1 (by omega), hyD1, goD _ 14 (by omega), hinvD2.hc2]
+    have r5 : evalLpFunI ([u4, u3, u2, u1, u0] ++ accD2) (mk2 4 (b+4) 22) = some u5 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [show b+4 = b + [u3, u2, u1, u0].length from rfl, hdD u4 _,
       goD _ 22 (by omega), hinvD2.hRhoSlope]
-    have r6 : evalLpFunI ([u5, u4, u3, u2, u1, u0] ++ accD2) (mk2 3 2 14) = some u6 := by simp only
-      [evalLpFunI, evalLpFun, mk2]; rw [goD _ 2 (by omega), hyD2, goD _ 14 (by omega), hinvD2.hc2]
+    have r6 : evalLpFunI ([u5, u4, u3, u2, u1, u0] ++ accD2) (mk2 3 2 14) = some u6 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [goD _ 2 (by omega), hyD2, goD _ 14 (by omega), hinvD2.hc2]
     have r7 : evalLpFunI ([u6, u5, u4, u3, u2, u1, u0] ++ accD2) (mk2 4 (b+6) 22) = some u7 := by
       simp only [evalLpFunI, evalLpFun, mk2]; rw [show b+6 = b + [u5, u4, u3, u2, u1, u0].length
       from rfl, hdD u6 _, goD _ 22 (by omega), hinvD2.hRhoSlope]
-    have hd0_lt : b0 + (lpDihBlock 0 t0 b0).length - 1 < b := by simp only [List.length_cons] at
-      hld0; simp [b, b2, b1, b0]; omega
-    have hd1_lt : b1 + (lpDihBlock 1 t1 b1).length - 1 < b := by simp only [List.length_cons] at
-      hld1; simp [b, b2, b1, b0]; omega
-    have hd2_lt : b2 + (lpDihBlock 2 t2 b2).length - 1 < b := by simp only [List.length_cons] at
-      hld2; omega
+    have hd0_lt : b0 + (lpDihBlock 0 t0 b0).length - 1 < b := by
+      simp only [List.length_cons] at hld0
+      simp [b, b2, b1, b0]
+      omega
+    have hd1_lt : b1 + (lpDihBlock 1 t1 b1).length - 1 < b := by
+      simp only [List.length_cons] at hld1
+      simp [b, b2, b1, b0]
+      omega
+    have hd2_lt : b2 + (lpDihBlock 2 t2 b2).length - 1 < b := by
+      simp only [List.length_cons] at hld2
+      omega
     have r8 : evalLpFunI ([u7, u6, u5, u4, u3, u2, u1, u0] ++ accD2) (mk2 4 (b0 + (lpDihBlock 0 t0
       b0).length - 1) (b+3)) = some u8 := by
       simp only [evalLpFunI, evalLpFun, mk2]; rw [goD _ _ hd0_lt, hget_d0, show b+3 = b + [u2, u1,
@@ -966,7 +1001,7 @@ theorem fold_mkEulerTaumNodes_lax {root : CBox6} {P : (Fin 6 → ℝ) → Prop}
   · have hall := fold_append_chain (fold_append_chain (fold_append_chain (fold_append_chain
       (fold_append_chain (fold_append_chain hfold0 hfoldSol) hfd0) hfd1) hfd2) hfTail) hfAff
     unfold mkEulerTaumNodes; dsimp only
-    simp only [List.append_assoc] at hall ⊢
+    simp only [List.append_assoc, euler_solid_angle_nodes] at hall ⊢
     exact hall
   · rw [hfOut_eq x]
     have hsum0 : (∑ i : Fin 6, if 0 ≤ i.val then x i * (qrToQ (cy i) : ℝ) else 0) =
@@ -975,13 +1010,10 @@ theorem fold_mkEulerTaumNodes_lax {root : CBox6} {P : (Fin 6 → ℝ) → Prop}
     have ht_eq := taumCombo_eq_eulerTaum (qrToQ aDih : ℝ) (x 0) (x 1) (x 2) (x 3) (x 4) (x 5)
       (hcond.coord_pos x hx hP 0) (hcond.coord_pos x hx hP 1) (hcond.coord_pos x hx hP 2)
       (hu1 x hx hP) (hu2 x hx hP) (hu3 x hx hP) (hea x hx hP) (hcond.delta_pos x hx hP)
-    have hn59 : n59 x = twoEulerAY (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) := by
-      unfold twoEulerAY; simp only [h_n59, h_n58, h_n57, h_n56, h_n55, h_n54, h_n53, h_n52, h_n51]
     have hdxy : deltaXY x = deltaY (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) := rfl
     simp only [eulerTaumTarget, u16, u15, u14, u13, u12, u11, u10, u9, u8, u7, u6, u5, u4, u3, u2,
       u1, u0,
-      h_n63, h_n62, h_n61, h_n60, hn59, hdxy, hfd0_eq x hx hP, hfd1_eq x hx hP, hfd2_eq x hx hP,
-        cycDihY]
+      hn63 x, hdxy, hfd0_eq x hx hP, hfd1_eq x hx hP, hfd2_eq x hx hP, cycDihY]
     linarith
 
 private theorem checkLpLeafL2Plus_sound_lax

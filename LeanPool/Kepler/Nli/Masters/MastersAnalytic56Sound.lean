@@ -230,33 +230,48 @@ theorem rhoSub8DeltaY_mono_axis (axis : Fin 6) (y : Fin 6 → ℝ) (t : ℝ)
         (hsq_b 4).1 (hsq_b 5).1
   · have hsym : ∀ a b c d e f : ℝ, rhoSub8Delta a b c d e f = rhoSub8Delta b c a e f d := by
       intros; unfold rhoSub8Delta rhoX deltaX; ring
-    simp only [Fin.mk_one, Fin.isValue, ge_iff_le]
+    change rhoSub8Delta (y 0 * y 0) (t * t) (y 2 * y 2) (y 3 * y 3)
+      (y 4 * y 4) (y 5 * y 5) ≤
+        rhoSub8Delta (y 0 * y 0) (y 1 * y 1) (y 2 * y 2) (y 3 * y 3)
+          (y 4 * y 4) (y 5 * y 5)
     rw [hsym (y 0 * y 0) (t * t), hsym (y 0 * y 0) (y 1 * y 1)]
     exact rhoSub8Delta_mono_0 htsq_le htsq_lo htsq_hi (hsq_b 2).1 (hsq_b 0).1 (hsq_b 4).1 (hsq_b
       4).2 (hsq_b 5).1 (hsq_b 3).1
   · have hsym : ∀ a b c d e f : ℝ, rhoSub8Delta a b c d e f = rhoSub8Delta c a b f d e := by
       intros; unfold rhoSub8Delta rhoX deltaX; ring
-    simp only [Fin.reduceFinMk, Fin.isValue, ge_iff_le]
+    change rhoSub8Delta (y 0 * y 0) (y 1 * y 1) (t * t) (y 3 * y 3)
+      (y 4 * y 4) (y 5 * y 5) ≤
+        rhoSub8Delta (y 0 * y 0) (y 1 * y 1) (y 2 * y 2) (y 3 * y 3)
+          (y 4 * y 4) (y 5 * y 5)
     rw [hsym (y 0 * y 0) (y 1 * y 1) (t * t), hsym (y 0 * y 0) (y 1 * y 1) (y 2 * y 2)]
     exact rhoSub8Delta_mono_0 htsq_le htsq_lo htsq_hi (hsq_b 0).1 (hsq_b 1).1 (hsq_b 5).1 (hsq_b
       5).2 (hsq_b 3).1 (hsq_b 4).1
   · have hsym : ∀ a b c d e f : ℝ, rhoSub8Delta a b c d e f = rhoSub8Delta d c e a f b := by
       intros; unfold rhoSub8Delta rhoX deltaX; ring
-    simp only [Fin.reduceFinMk, Fin.isValue, ge_iff_le]
+    change rhoSub8Delta (y 0 * y 0) (y 1 * y 1) (y 2 * y 2) (t * t)
+      (y 4 * y 4) (y 5 * y 5) ≤
+        rhoSub8Delta (y 0 * y 0) (y 1 * y 1) (y 2 * y 2) (y 3 * y 3)
+          (y 4 * y 4) (y 5 * y 5)
     rw [hsym (y 0 * y 0) (y 1 * y 1) (y 2 * y 2) (t * t), hsym (y 0 * y 0) (y 1 * y 1) (y 2 * y 2)
       (y 3 * y 3)]
     exact rhoSub8Delta_mono_0 htsq_le htsq_lo htsq_hi (hsq_b 2).1 (hsq_b 4).1 (hsq_b 0).1 (hsq_b
       0).2 (hsq_b 5).1 (hsq_b 1).1
   · have hsym : ∀ a b c d e f : ℝ, rhoSub8Delta a b c d e f = rhoSub8Delta e a f b d c := by
       intros; unfold rhoSub8Delta rhoX deltaX; ring
-    simp only [Fin.reduceFinMk, Fin.isValue, ge_iff_le]
+    change rhoSub8Delta (y 0 * y 0) (y 1 * y 1) (y 2 * y 2) (y 3 * y 3)
+      (t * t) (y 5 * y 5) ≤
+        rhoSub8Delta (y 0 * y 0) (y 1 * y 1) (y 2 * y 2) (y 3 * y 3)
+          (y 4 * y 4) (y 5 * y 5)
     rw [hsym (y 0 * y 0) (y 1 * y 1) (y 2 * y 2) (y 3 * y 3) (t * t),
         hsym (y 0 * y 0) (y 1 * y 1) (y 2 * y 2) (y 3 * y 3) (y 4 * y 4)]
     exact rhoSub8Delta_mono_0 htsq_le htsq_lo htsq_hi (hsq_b 0).1 (hsq_b 5).1 (hsq_b 1).1 (hsq_b
       1).2 (hsq_b 3).1 (hsq_b 2).1
   · have hsym : ∀ a b c d e f : ℝ, rhoSub8Delta a b c d e f = rhoSub8Delta f a e c d b := by
       intros; unfold rhoSub8Delta rhoX deltaX; ring
-    simp only [Fin.reduceFinMk, Fin.isValue, ge_iff_le]
+    change rhoSub8Delta (y 0 * y 0) (y 1 * y 1) (y 2 * y 2) (y 3 * y 3)
+      (y 4 * y 4) (t * t) ≤
+        rhoSub8Delta (y 0 * y 0) (y 1 * y 1) (y 2 * y 2) (y 3 * y 3)
+          (y 4 * y 4) (y 5 * y 5)
     rw [hsym (y 0 * y 0) (y 1 * y 1) (y 2 * y 2) (y 3 * y 3) (y 4 * y 4) (t * t),
         hsym (y 0 * y 0) (y 1 * y 1) (y 2 * y 2) (y 3 * y 3) (y 4 * y 4) (y 5 * y 5)]
     exact rhoSub8Delta_mono_0 htsq_le htsq_lo htsq_hi (hsq_b 0).1 (hsq_b 4).1 (hsq_b 2).1 (hsq_b
@@ -644,90 +659,88 @@ theorem dXPartY_comp (k : Nat) (j : Fin 6) (x : Fin 6 → ℝ) :
 
 /-- Exact `HasDerivAt` of `gamma4fgcy / 2 + cC` along ANY coordinate `axis : Fin 6`,
 proved directly from `Y4Mono`'s `oxGenFCfg_hasDerivAt_y1`, `y2`, `y4` + tetrahedral symmetry! -/
+private theorem gamma4Div2_pull_axis_one (lmMask : Fin 6 → Bool) (cC : ℝ) (x : Fin 6 → ℝ)
+    (hpos : ∀ i : Fin 6, 0 < x i) (hd : 0 < deltaXY x)
+    (hlm : ∀ i : Fin 6, if lmMask i then x i ≤ 2 * h0 else 2 * h0 ≤ x i) :
+    ∀ (k : Fin 6) (_hlmf : lmMask k = false) (_hgt : 2 * h0 < x k),
+    let p := restDihPerm k.val
+    let x' : Fin 6 → ℝ := fun i => x (p i)
+    let lm' : Fin 6 → Bool := fun i => lmMask (p i)
+    HasDerivAt (fun t => gamma4DivTarget 2 cC (Function.update x k t))
+      (oxDerivTarget .d1 (pureHalfCfg lm') x' / Real.sqrt (deltaXY x')) (x k) := by
+  intro k hlmf hgt p x' lm'
+  have hp0 : p 0 = k := by fin_cases k <;> rfl
+  have hD' : deltaXY x' = deltaXY x := by
+    fin_cases k <;> simp only [deltaXY, deltaX, x', p, restDihPerm, vec6, Fin.isValue] <;> ring
+  have hderiv := oxGenFCfg_hasDerivAt_y1 (pureHalfCfg lm') x'
+    (by simp [pureHalfCfg, lm', hp0, hlmf]) (fun i => hpos (p i)) (by rw [hD']; exact hd)
+    (fun i => hlm (p i)) (by simpa only [x', hp0] using hgt)
+  rw [show x' 0 = x k from by simp [x', hp0]] at hderiv
+  have hfun : (fun t => gamma4DivTarget 2 cC (Function.update x k t)) =
+      (fun t => oxGenFCfg (pureHalfCfg lm') (Function.update x' 0 t) + cC) := by
+    funext t
+    rw [oxGenFCfg_pureHalf]
+    unfold gamma4DivTarget
+    have hupd : Function.update x' 0 t = fun i => Function.update x k t (p i) := by
+      funext i; fin_cases k <;> fin_cases i <;> simp [p, x', restDihPerm, vec6, Function.update]
+    rw [hupd, gamma4fgcy_tetPerm k.val (Function.update x k t)]
+    push_cast; rfl
+  rw [hfun]
+  simpa using hderiv.add_const cC
+-- Helper: pull `HasDerivAt` through `oxGenFCfg_hasDerivAt_y2` via ANY rigid tetrahedral perm `p`
+-- with `p 1 = axis`!
+
+private theorem gamma4Div2_pull_axis_two (axis : Fin 6) (lmMask : Fin 6 → Bool)
+    (cC : ℝ) (x : Fin 6 → ℝ)
+    (hpos : ∀ i : Fin 6, 0 < x i) (hd : 0 < deltaXY x)
+    (hlm : ∀ i : Fin 6, if lmMask i then x i ≤ 2 * h0 else 2 * h0 ≤ x i) :
+    ∀ (p : Fin 6 → Fin 6) (_hp1 : p 1 = axis) (_hinj : Function.Injective p)
+    (_hlma : lmMask axis = true) (_hlt : x axis < 2 * h0)
+    (_hgam : ∀ y : Fin 6 → ℝ, gamma4fgcy (y (p 0)) (y (p 1)) (y (p 2)) (y (p 3)) (y (p 4)) (y (p
+      5)) lmfun =
+      gamma4fgcy (y 0) (y 1) (y 2) (y 3) (y 4) (y 5) lmfun)
+    (_hD' : deltaXY (fun i => x (p i)) = deltaXY x),
+    HasDerivAt (fun t => gamma4DivTarget 2 cC (Function.update x axis t))
+      (oxDerivTarget .d2 (pureHalfCfg (fun i => lmMask (p i))) (fun i => x (p i)) / Real.sqrt
+        (deltaXY x)) (x axis) := by
+  intro p hp1 hinj hlma hlt hgam hD'
+  let x' : Fin 6 → ℝ := fun i => x (p i)
+  let lm' : Fin 6 → Bool := fun i => lmMask (p i)
+  have hderiv := oxGenFCfg_hasDerivAt_y2 (pureHalfCfg lm') x'
+    (by simp [pureHalfCfg, lm', hp1, hlma]) (fun i => hpos (p i)) (by rw [hD']; exact hd)
+    (fun i => hlm (p i)) (by simpa only [x', hp1] using hlt)
+  rw [show x' 1 = x axis from by simp [x', hp1], hD'] at hderiv
+  have hfun : (fun t => gamma4DivTarget 2 cC (Function.update x axis t)) =
+      (fun t => oxGenFCfg (pureHalfCfg lm') (Function.update x' 1 t) + cC) := by
+    funext t
+    rw [oxGenFCfg_pureHalf]; unfold gamma4DivTarget
+    have hupd : Function.update x' 1 t = fun i => Function.update x axis t (p i) := by
+      funext i; by_cases hi : i = 1
+      · subst hi; simp [hp1, Function.update]
+      · have hne : p i ≠ axis := by rw [← hp1]; exact fun h => hi (hinj h)
+        simp [hi, hne, x', Function.update]
+    rw [hupd, hgam (Function.update x axis t)]
+    push_cast; rfl
+  rw [hfun]
+  simpa using hderiv.add_const cC
+
+private theorem oxDerivCoef_pureHalfCfg (lm : Fin 6 → Bool) (y : Fin 6 → ℝ) (k : Fin 6) :
+    oxDerivCoef (pureHalfCfg lm) k y =
+      -(1 / 2 : ℝ) * (if lm k then gchi0R + y k * gchi1R else 4 * mm1 / Real.pi) := by
+  unfold oxDerivCoef pureHalfCfg
+  cases hlk : lm k <;> simp [hlk, qrZero, Kepler.Nli.Engines.OxCompact.qrVal] <;> ring
+
 theorem gamma4Div2_hasDerivAt (axis : Fin 6) (lmMask : Fin 6 → Bool) (cC : ℝ) (x : Fin 6 → ℝ)
     (hpos : ∀ i : Fin 6, 0 < x i) (hd : 0 < deltaXY x)
     (hlm : ∀ i : Fin 6, if lmMask i then x i ≤ 2 * h0 else 2 * h0 ≤ x i)
     (hstrict : if lmMask axis then x axis < 2 * h0 else 2 * h0 < x axis) :
     HasDerivAt (fun t => gamma4DivTarget 2 cC (Function.update x axis t))
       (schlafliTarget axis lmMask x / Real.sqrt (deltaXY x)) (x axis) := by
-  have hconst_add : ∀ {a : ℝ} {f : ℝ → ℝ} {d : ℝ}, HasDerivAt f d a →
-      HasDerivAt (fun t => f t + cC) d a := fun h => by
-    simpa using h.add_const cC
-  have hcoef : ∀ (lm : Fin 6 → Bool) (y : Fin 6 → ℝ) (k : Fin 6),
-      oxDerivCoef (pureHalfCfg lm) k y =
-        -(1 / 2 : ℝ) * (if lm k then gchi0R + y k * gchi1R else 4 * mm1 / Real.pi) := by
-    intro lm y k
-    unfold oxDerivCoef pureHalfCfg
-    cases hlk : lm k <;> simp [hlk, qrZero, Kepler.Nli.Engines.OxCompact.qrVal] <;> ring
-  have hdih_sw : ∀ a b c d e f : ℝ, dihY a b c d e f = dihY a c b d f e := by
-    intro a b c d e f; unfold dihY dihXf
-    have ha : deltaX (a*a) (b*b) (c*c) (d*d) (e*e) (f*f) = deltaX (a*a) (c*c) (b*b) (d*d) (f*f)
-      (e*e) := by unfold deltaX; ring
-    have hb : deltaX4 (a*a) (b*b) (c*c) (d*d) (e*e) (f*f) = deltaX4 (a*a) (c*c) (b*b) (d*d) (f*f)
-      (e*e) := by unfold deltaX4; ring
-    rw [ha, hb]
-  have hdx_eq : ∀ (a b c d e f : ℝ),
-      deltaX4 a b c d e f = deltaX4 a c b d f e := fun _ _ _ _ _ _ => by unfold deltaX4; ring
-  have hups_sym : ∀ (a b c : ℝ), upsX a b c = upsX b a c ∧ upsX a b c = upsX a c b ∧ upsX a b c =
-    upsX c b a :=
-    fun _ _ _ => ⟨by unfold upsX; ring, by unfold upsX; ring, by unfold upsX; ring⟩
+  have hcoef := oxDerivCoef_pureHalfCfg
   -- Helper: pull `HasDerivAt` through a tetrahedral permutation `restDihPerm k` (`p 0 = k` or `p 1
   -- = ...`)!
-  have pull_y1 : ∀ (k : Fin 6) (hlmf : lmMask k = false) (hgt : 2 * h0 < x k),
-      let p := restDihPerm k.val
-      let x' : Fin 6 → ℝ := fun i => x (p i)
-      let lm' : Fin 6 → Bool := fun i => lmMask (p i)
-      HasDerivAt (fun t => gamma4DivTarget 2 cC (Function.update x k t))
-        (oxDerivTarget .d1 (pureHalfCfg lm') x' / Real.sqrt (deltaXY x')) (x k) := by
-    intro k hlmf hgt p x' lm'
-    have hp0 : p 0 = k := by fin_cases k <;> rfl
-    have hD' : deltaXY x' = deltaXY x := by
-      fin_cases k <;> simp only [deltaXY, deltaX, x', p, restDihPerm, vec6, Fin.isValue] <;> ring
-    have hderiv := oxGenFCfg_hasDerivAt_y1 (pureHalfCfg lm') x'
-      (by simp [pureHalfCfg, lm', hp0, hlmf]) (fun i => hpos (p i)) (by rw [hD']; exact hd)
-      (fun i => hlm (p i)) (by simp [x', hp0]; exact hgt)
-    rw [show x' 0 = x k from by simp [x', hp0]] at hderiv
-    have hfun : (fun t => gamma4DivTarget 2 cC (Function.update x k t)) =
-        (fun t => oxGenFCfg (pureHalfCfg lm') (Function.update x' 0 t) + cC) := by
-      funext t
-      rw [oxGenFCfg_pureHalf]
-      unfold gamma4DivTarget
-      have hupd : Function.update x' 0 t = fun i => Function.update x k t (p i) := by
-        funext i; fin_cases k <;> fin_cases i <;> simp [p, x', restDihPerm, vec6, Function.update]
-      rw [hupd, gamma4fgcy_tetPerm k.val (Function.update x k t)]
-      push_cast; rfl
-    rw [hfun]
-    exact hconst_add hderiv
-  -- Helper: pull `HasDerivAt` through `oxGenFCfg_hasDerivAt_y2` via ANY rigid tetrahedral perm `p`
-  -- with `p 1 = axis`!
-  have pull_y2_gen : ∀ (p : Fin 6 → Fin 6) (hp1 : p 1 = axis) (hinj : Function.Injective p)
-      (hlma : lmMask axis = true) (hlt : x axis < 2 * h0)
-      (hgam : ∀ y : Fin 6 → ℝ, gamma4fgcy (y (p 0)) (y (p 1)) (y (p 2)) (y (p 3)) (y (p 4)) (y (p
-        5)) lmfun =
-        gamma4fgcy (y 0) (y 1) (y 2) (y 3) (y 4) (y 5) lmfun)
-      (hD' : deltaXY (fun i => x (p i)) = deltaXY x),
-      HasDerivAt (fun t => gamma4DivTarget 2 cC (Function.update x axis t))
-        (oxDerivTarget .d2 (pureHalfCfg (fun i => lmMask (p i))) (fun i => x (p i)) / Real.sqrt
-          (deltaXY x)) (x axis) := by
-    intro p hp1 hinj hlma hlt hgam hD'
-    let x' : Fin 6 → ℝ := fun i => x (p i)
-    let lm' : Fin 6 → Bool := fun i => lmMask (p i)
-    have hderiv := oxGenFCfg_hasDerivAt_y2 (pureHalfCfg lm') x'
-      (by simp [pureHalfCfg, lm', hp1, hlma]) (fun i => hpos (p i)) (by rw [hD']; exact hd)
-      (fun i => hlm (p i)) (by simp [x', hp1]; exact hlt)
-    rw [show x' 1 = x axis from by simp [x', hp1], hD'] at hderiv
-    have hfun : (fun t => gamma4DivTarget 2 cC (Function.update x axis t)) =
-        (fun t => oxGenFCfg (pureHalfCfg lm') (Function.update x' 1 t) + cC) := by
-      funext t
-      rw [oxGenFCfg_pureHalf]; unfold gamma4DivTarget
-      have hupd : Function.update x' 1 t = fun i => Function.update x axis t (p i) := by
-        funext i; by_cases hi : i = 1
-        · subst hi; simp [hp1, Function.update]
-        · have hne : p i ≠ axis := by rw [← hp1]; exact fun h => hi (hinj h)
-          simp [hi, hne, x', Function.update]
-      rw [hupd, hgam (Function.update x axis t)]
-      push_cast; rfl
-    rw [hfun]; exact hconst_add hderiv
+  have pull_y1 := gamma4Div2_pull_axis_one lmMask cC x hpos hd hlm
+  have pull_y2_gen := gamma4Div2_pull_axis_two axis lmMask cC x hpos hd hlm
   have hu1 : upsX (x 1 * x 1) (x 0 * x 0) (x 5 * x 5) = upsX (x 0 * x 0) (x 1 * x 1) (x 5 * x 5) :=
     by unfold upsX; ring
   have hu2 : upsX (x 5 * x 5) (x 0 * x 0) (x 1 * x 1) = upsX (x 0 * x 0) (x 1 * x 1) (x 5 * x 5) :=
@@ -855,8 +868,9 @@ theorem gamma4Div2_hasDerivAt (axis : Fin 6) (lmMask : Fin 6 → Bool) (cC : ℝ
         show ((5 : Fin 6) : Nat) = 5 from rfl, hu1]
       ring
     · -- axis = 2: `p = restDihPerm 1` (`p 1 = 2`)
-      have hD' : deltaXY (fun i => x (restDihPerm 1 i)) = deltaXY x := by simp only [deltaXY,
-        deltaX, restDihPerm, vec6, Fin.isValue]; ring
+      have hD' : deltaXY (fun i => x (restDihPerm 1 i)) = deltaXY x := by
+        simp only [deltaXY, deltaX, restDihPerm, vec6, Fin.isValue]
+        ring
       refine (pull_y2_gen (restDihPerm 1) rfl (by decide) hlma hstrict (gamma4fgcy_tetPerm 1)
         hD').congr_deriv ?_
       congr 1; dsimp only at hlma ⊢; simp only [hf2] at hlma ⊢
@@ -872,8 +886,9 @@ theorem gamma4Div2_hasDerivAt (axis : Fin 6) (lmMask : Fin 6 → Bool) (cC : ℝ
       ring
     · -- axis = 3: `p = restDihPerm 3 ∘ restDihPerm 2` (`p 1 = 3`)
       let p : Fin 6 → Fin 6 := fun i => restDihPerm 3 (restDihPerm 2 i)
-      have hD' : deltaXY (fun i => x (p i)) = deltaXY x := by simp only [deltaXY, deltaX, p,
-        restDihPerm, vec6, Fin.isValue]; ring
+      have hD' : deltaXY (fun i => x (p i)) = deltaXY x := by
+        simp only [deltaXY, deltaX, p, restDihPerm, vec6, Fin.isValue]
+        ring
       refine (pull_y2_gen p rfl (by decide) hlma hstrict (hcomp_gam 3 2) hD').congr_deriv ?_
       congr 1; dsimp only at hlma ⊢; simp only [hf3] at hlma ⊢
       unfold schlafliTarget oxDerivTarget oxDerivAlg2
@@ -888,8 +903,9 @@ theorem gamma4Div2_hasDerivAt (axis : Fin 6) (lmMask : Fin 6 → Bool) (cC : ℝ
       ring
     · -- axis = 4: `p = restDihPerm 4 ∘ restDihPerm 2` (`p 1 = 4`)
       let p : Fin 6 → Fin 6 := fun i => restDihPerm 4 (restDihPerm 2 i)
-      have hD' : deltaXY (fun i => x (p i)) = deltaXY x := by simp only [deltaXY, deltaX, p,
-        restDihPerm, vec6, Fin.isValue]; ring
+      have hD' : deltaXY (fun i => x (p i)) = deltaXY x := by
+        simp only [deltaXY, deltaX, p, restDihPerm, vec6, Fin.isValue]
+        ring
       refine (pull_y2_gen p rfl (by decide) hlma hstrict (hcomp_gam 4 2) hD').congr_deriv ?_
       congr 1; dsimp only at hlma ⊢; simp only [hf4] at hlma ⊢
       unfold schlafliTarget oxDerivTarget oxDerivAlg2
@@ -904,8 +920,9 @@ theorem gamma4Div2_hasDerivAt (axis : Fin 6) (lmMask : Fin 6 → Bool) (cC : ℝ
       ring
     · -- axis = 5: `p = restDihPerm 5 ∘ restDihPerm 2` (`p 1 = 5`)
       let p : Fin 6 → Fin 6 := fun i => restDihPerm 5 (restDihPerm 2 i)
-      have hD' : deltaXY (fun i => x (p i)) = deltaXY x := by simp only [deltaXY, deltaX, p,
-        restDihPerm, vec6, Fin.isValue]; ring
+      have hD' : deltaXY (fun i => x (p i)) = deltaXY x := by
+        simp only [deltaXY, deltaX, p, restDihPerm, vec6, Fin.isValue]
+        ring
       refine (pull_y2_gen p rfl (by decide) hlma hstrict (hcomp_gam 5 2) hD').congr_deriv ?_
       congr 1; dsimp only at hlma ⊢; simp only [hf5] at hlma ⊢
       unfold schlafliTarget oxDerivTarget oxDerivAlg2
@@ -1058,7 +1075,12 @@ theorem schlafliTarget_div_sqrt_continuousOn (axis : Fin 6) (lmMask : Fin 6 → 
   have hc : ∀ k : Fin 6, ContinuousOn (fun t =>
       -(1 / 2 : ℝ) * (if lmMask k then gchi0R + Function.update x axis t k * gchi1R else 4 * mm1 /
         Real.pi)) (Set.Icc lo hi) := by
-    intro k; cases lmMask k <;> simp <;> fun_prop
+    intro k
+    cases lmMask k
+    · simp only [one_div, Bool.false_eq_true, ↓reduceIte, neg_mul, continuousOn_fun_neg_iff]
+      fun_prop
+    · simp only [one_div, ↓reduceIte, neg_mul, continuousOn_fun_neg_iff]
+      fun_prop
   have hdc : ∀ k : Fin 6, ContinuousOn (fun t =>
       (-(1 / 2 : ℝ) * (if lmMask k then gchi0R + Function.update x axis t k * gchi1R else 4 * mm1 /
         Real.pi)) *

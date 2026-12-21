@@ -79,7 +79,11 @@ private theorem evalAxis5Z1_eq (num den : Int) (maxD : Nat) (hden : den ≠ 0) (
             := by
         by_cases h1 : den = 1
         · subst h1; simp; ring
-        · have hk : k ≤ maxD := by rcases hlen with h | h; exact absurd h h1; simp at h; omega
+        · have hk : k ≤ maxD := by
+            rcases hlen with h | h
+            · exact absurd h h1
+            · simp at h
+              omega
           have hb : (den == 1) = false := beq_eq_false_iff_ne.mpr h1
           simp only [hb, Bool.false_eq_true, ↓reduceIte]
           push_cast
@@ -113,16 +117,16 @@ private theorem evalZ6_evalAxis5Z (num den : Int) (maxD : Nat) (hden : den ≠ 0
   refine hl _ _ _ _ x4 c fun d hd => ?_
   refine hl _ _ _ _ x5 d fun e he => ?_
   exact evalAxis5Z1_eq num den maxD hden e (hdeg.imp id fun h => h a ha b hb c hc d hd e he)
-private theorem deg5_zC1 : ∀ a ∈ zC1, ∀ b ∈ a, ∀ c ∈ b, ∀ d ∈ c, ∀ e ∈ d, e.length ≤ 3 := by decide
-  +kernel
-private theorem deg5_zC2 : ∀ a ∈ zC2, ∀ b ∈ a, ∀ c ∈ b, ∀ d ∈ c, ∀ e ∈ d, e.length ≤ 4 := by decide
-  +kernel
-private theorem deg5_zC3 : ∀ a ∈ zC3, ∀ b ∈ a, ∀ c ∈ b, ∀ d ∈ c, ∀ e ∈ d, e.length ≤ 4 := by decide
-  +kernel
-private theorem deg5_zQ0 : ∀ a ∈ zQ0, ∀ b ∈ a, ∀ c ∈ b, ∀ d ∈ c, ∀ e ∈ d, e.length ≤ 3 := by decide
-  +kernel
-private theorem deg5_zQ1 : ∀ a ∈ zQ1, ∀ b ∈ a, ∀ c ∈ b, ∀ d ∈ c, ∀ e ∈ d, e.length ≤ 5 := by decide
-  +kernel
+private theorem deg5_zC1 : ∀ a ∈ zC1, ∀ b ∈ a, ∀ c ∈ b, ∀ d ∈ c, ∀ e ∈ d, e.length ≤ 3 := by
+  decide +kernel
+private theorem deg5_zC2 : ∀ a ∈ zC2, ∀ b ∈ a, ∀ c ∈ b, ∀ d ∈ c, ∀ e ∈ d, e.length ≤ 4 := by
+  decide +kernel
+private theorem deg5_zC3 : ∀ a ∈ zC3, ∀ b ∈ a, ∀ c ∈ b, ∀ d ∈ c, ∀ e ∈ d, e.length ≤ 4 := by
+  decide +kernel
+private theorem deg5_zQ0 : ∀ a ∈ zQ0, ∀ b ∈ a, ∀ c ∈ b, ∀ d ∈ c, ∀ e ∈ d, e.length ≤ 3 := by
+  decide +kernel
+private theorem deg5_zQ1 : ∀ a ∈ zQ1, ∀ b ∈ a, ∀ c ∈ b, ∀ d ∈ c, ∀ e ∈ d, e.length ≤ 5 := by
+  decide +kernel
 private theorem evalZ5_slice_8 (x1 x2 x3 x4 x5 : ℝ) :
     evalZ5 x1 x2 x3 x4 x5 zC1_8 = evalZ6 x1 x2 x3 x4 x5 8 zC1 ∧
     evalZ5 x1 x2 x3 x4 x5 zC2_8 = evalZ6 x1 x2 x3 x4 x5 8 zC2 ∧
@@ -130,16 +134,21 @@ private theorem evalZ5_slice_8 (x1 x2 x3 x4 x5 : ℝ) :
     evalZ5 x1 x2 x3 x4 x5 zQ0_8 = evalZ6 x1 x2 x3 x4 x5 8 zQ0 ∧
     evalZ5 x1 x2 x3 x4 x5 zQ1_8 = evalZ6 x1 x2 x3 x4 x5 8 zQ1 := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
-  · have h := evalZ6_evalAxis5Z 8 1 0 (by decide) zC1 (Or.inl rfl) x1 x2 x3 x4 x5; rw [zC1_8_eq] at
-    h; simpa using h
-  · have h := evalZ6_evalAxis5Z 8 1 0 (by decide) zC2 (Or.inl rfl) x1 x2 x3 x4 x5; rw [zC2_8_eq] at
-    h; simpa using h
-  · have h := evalZ6_evalAxis5Z 8 1 0 (by decide) zC3 (Or.inl rfl) x1 x2 x3 x4 x5; rw [zC3_8_eq] at
-    h; simpa using h
-  · have h := evalZ6_evalAxis5Z 8 1 0 (by decide) zQ0 (Or.inl rfl) x1 x2 x3 x4 x5; rw [zQ0_8_eq] at
-    h; simpa using h
-  · have h := evalZ6_evalAxis5Z 8 1 0 (by decide) zQ1 (Or.inl rfl) x1 x2 x3 x4 x5; rw [zQ1_8_eq] at
-    h; simpa using h
+  · have h := evalZ6_evalAxis5Z 8 1 0 (by decide) zC1 (Or.inl rfl) x1 x2 x3 x4 x5
+    rw [zC1_8_eq] at h
+    simpa using h
+  · have h := evalZ6_evalAxis5Z 8 1 0 (by decide) zC2 (Or.inl rfl) x1 x2 x3 x4 x5
+    rw [zC2_8_eq] at h
+    simpa using h
+  · have h := evalZ6_evalAxis5Z 8 1 0 (by decide) zC3 (Or.inl rfl) x1 x2 x3 x4 x5
+    rw [zC3_8_eq] at h
+    simpa using h
+  · have h := evalZ6_evalAxis5Z 8 1 0 (by decide) zQ0 (Or.inl rfl) x1 x2 x3 x4 x5
+    rw [zQ0_8_eq] at h
+    simpa using h
+  · have h := evalZ6_evalAxis5Z 8 1 0 (by decide) zQ1 (Or.inl rfl) x1 x2 x3 x4 x5
+    rw [zQ1_8_eq] at h
+    simpa using h
 private theorem evalZ5_slice_9 (x1 x2 x3 x4 x5 : ℝ) :
     evalZ5 x1 x2 x3 x4 x5 zC1_9 = evalZ6 x1 x2 x3 x4 x5 9 zC1 ∧
     evalZ5 x1 x2 x3 x4 x5 zC2_9 = evalZ6 x1 x2 x3 x4 x5 9 zC2 ∧
@@ -147,16 +156,21 @@ private theorem evalZ5_slice_9 (x1 x2 x3 x4 x5 : ℝ) :
     evalZ5 x1 x2 x3 x4 x5 zQ0_9 = evalZ6 x1 x2 x3 x4 x5 9 zQ0 ∧
     evalZ5 x1 x2 x3 x4 x5 zQ1_9 = evalZ6 x1 x2 x3 x4 x5 9 zQ1 := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
-  · have h := evalZ6_evalAxis5Z 9 1 0 (by decide) zC1 (Or.inl rfl) x1 x2 x3 x4 x5; rw [zC1_9_eq] at
-    h; simpa using h
-  · have h := evalZ6_evalAxis5Z 9 1 0 (by decide) zC2 (Or.inl rfl) x1 x2 x3 x4 x5; rw [zC2_9_eq] at
-    h; simpa using h
-  · have h := evalZ6_evalAxis5Z 9 1 0 (by decide) zC3 (Or.inl rfl) x1 x2 x3 x4 x5; rw [zC3_9_eq] at
-    h; simpa using h
-  · have h := evalZ6_evalAxis5Z 9 1 0 (by decide) zQ0 (Or.inl rfl) x1 x2 x3 x4 x5; rw [zQ0_9_eq] at
-    h; simpa using h
-  · have h := evalZ6_evalAxis5Z 9 1 0 (by decide) zQ1 (Or.inl rfl) x1 x2 x3 x4 x5; rw [zQ1_9_eq] at
-    h; simpa using h
+  · have h := evalZ6_evalAxis5Z 9 1 0 (by decide) zC1 (Or.inl rfl) x1 x2 x3 x4 x5
+    rw [zC1_9_eq] at h
+    simpa using h
+  · have h := evalZ6_evalAxis5Z 9 1 0 (by decide) zC2 (Or.inl rfl) x1 x2 x3 x4 x5
+    rw [zC2_9_eq] at h
+    simpa using h
+  · have h := evalZ6_evalAxis5Z 9 1 0 (by decide) zC3 (Or.inl rfl) x1 x2 x3 x4 x5
+    rw [zC3_9_eq] at h
+    simpa using h
+  · have h := evalZ6_evalAxis5Z 9 1 0 (by decide) zQ0 (Or.inl rfl) x1 x2 x3 x4 x5
+    rw [zQ0_9_eq] at h
+    simpa using h
+  · have h := evalZ6_evalAxis5Z 9 1 0 (by decide) zQ1 (Or.inl rfl) x1 x2 x3 x4 x5
+    rw [zQ1_9_eq] at h
+    simpa using h
 private theorem evalZ5_slice_252 (x1 x2 x3 x4 x5 : ℝ) :
     (s625_2 : ℝ) * evalZ5 x1 x2 x3 x4 x5 zC1_252 = (s625_4N : ℝ) * evalZ6 x1 x2 x3 x4 x5 (3969 /
       625) zC1 ∧
@@ -187,9 +201,11 @@ private theorem snAddK_eq' : snAddK = snAdd := by
   · cases Nat.ble _ _ <;> rfl
 private theorem snMulCK_eq' (c : Nat) : snMulCK c = snMulC c := by
   funext s; cases s with
-  | pos m => change SN.pos (Nat.shiftRight (Nat.mul m c) 48) = SN.pos (Nat.div (Nat.mul m c) pS48N);
+  | pos m =>
+    change SN.pos (Nat.shiftRight (Nat.mul m c) 48) = SN.pos (Nat.div (Nat.mul m c) pS48N)
     rw [shift48_eq_div']
-  | neg m => change SN.neg (Nat.shiftRight (Nat.mul m c) 48) = SN.neg (Nat.div (Nat.mul m c) pS48N);
+  | neg m =>
+    change SN.neg (Nat.shiftRight (Nat.mul m c) 48) = SN.neg (Nat.div (Nat.mul m c) pS48N)
     rw [shift48_eq_div']
 private theorem snMulIntK_eq' : snMulIntK = snMulInt := by
   funext k s; cases k with
@@ -601,8 +617,10 @@ private theorem sumW5K_emb (minDeg w0 w1 w2 w3 w4 : Nat) (p : S5) (deg : Nat) (e
       have hnot : Bool.casesOn ce true false = !ce := by cases ce <;> rfl
       cases xs with
       | nil => change sumW1K _ _ x d _ true w a = _; rw [hev, h1]; rfl
-      | cons y ys => change sumW2K _ _ _ (y :: ys) _ _ _ _ _ = _; rw [hev, hnot, h1, mulCeil48K_eq',
-        ih]; rfl
+      | cons y ys =>
+        change sumW2K _ _ _ (y :: ys) _ _ _ _ _ = _
+        rw [hev, hnot, h1, mulCeil48K_eq', ih]
+        rfl
   have h3 : ∀ (q : S3) (d : Nat) (e ce : Bool) (w a : Nat),
       sumW3K minDeg w2 w3 w4 q d e ce w a = sumW4 minDeg w2 w3 w4 0 (embS5_3 q) d e ce w a := by
     intro q; induction q with | nil => intros; rfl | cons x xs ih =>
@@ -713,10 +731,12 @@ private theorem pow_sub_abs_le {x c M : ℝ} (hx0 : 0 ≤ x) (hxM : x ≤ M) (hc
     have hrec : x ^ (k + 1) - c ^ (k + 1) = (x - c) * x ^ k + c * (x ^ k - c ^ k) := by ring
     rw [hrec]
     have h1 := abs_add_le ((x - c) * x ^ k) (c * (x ^ k - c ^ k))
-    have hxk : |x ^ k| ≤ M ^ k := by rw [abs_of_nonneg (pow_nonneg hx0 k)]; exact pow_le_pow_left₀
-      hx0 hxM k
-    have h2 : |(x - c) * x ^ k| ≤ |x - c| * M ^ k := by rw [abs_mul]; exact
-      mul_le_mul_of_nonneg_left hxk (abs_nonneg _)
+    have hxk : |x ^ k| ≤ M ^ k := by
+      rw [abs_of_nonneg (pow_nonneg hx0 k)]
+      exact pow_le_pow_left₀ hx0 hxM k
+    have h2 : |(x - c) * x ^ k| ≤ |x - c| * M ^ k := by
+      rw [abs_mul]
+      exact mul_le_mul_of_nonneg_left hxk (abs_nonneg _)
     have h3 : |c * (x ^ k - c ^ k)| ≤ M * |x ^ k - c ^ k| := by
       rw [abs_mul, abs_of_nonneg hc0]; exact mul_le_mul_of_nonneg_right hcM (abs_nonneg _)
     cases k with
@@ -926,7 +946,7 @@ private theorem iqMul_mem' {a b : IQ} {x y : ℝ} (ha : iqMem' a x) (hb : iqMem'
       · have ha1r : (a.hi : ℝ) ≤ 0 := by exact_mod_cast ha1
         simp only [ha1, ↓reduceIte]; apply hmk <;> push_cast
         · exact le_trans (mul_le_mul_of_nonpos_left hb'.2 (le_trans ha'.1 (le_trans ha'.2 ha1r)))
-          (mul_le_mul_of_nonneg_right ha'.1 hYr)
+            (mul_le_mul_of_nonneg_right ha'.1 hYr)
         · exact le_trans (mul_le_mul_of_nonneg_right ha'.2 hYr) (mul_le_mul_of_nonpos_left hb'.1
           ha1r)
       · have ha0n : (a.lo : ℝ) ≤ 0 := by exact_mod_cast (by omega : a.lo ≤ 0)
@@ -945,7 +965,7 @@ private theorem iqMul_mem' {a b : IQ} {x y : ℝ} (ha : iqMem' a x) (hb : iqMem'
       · have ha0r : (0 : ℝ) ≤ a.lo := by exact_mod_cast ha0
         simp only [ha0, ↓reduceIte]; apply hmk <;> push_cast
         · exact le_trans (mul_le_mul_of_nonneg_left hb'.1 (le_trans ha0r (le_trans ha'.1 ha'.2)))
-          (mul_le_mul_of_nonpos_right ha'.2 hYr)
+            (mul_le_mul_of_nonpos_right ha'.2 hYr)
         · exact le_trans (mul_le_mul_of_nonpos_right ha'.1 hYr) (mul_le_mul_of_nonneg_left hb'.2
           ha0r)
       · simp only [ha0, ↓reduceIte]
@@ -973,7 +993,7 @@ private theorem iqMul_mem' {a b : IQ} {x y : ℝ} (ha : iqMem' a x) (hb : iqMem'
         · exact le_trans (mul_le_mul_of_nonpos_right ha'.2 hb0n) (mul_le_mul_of_nonneg_left hb'.1
           (le_trans ha0r ha'.1))
         · exact le_trans (mul_le_mul_of_nonneg_left hb'.2 (le_trans ha0r ha'.1))
-          (mul_le_mul_of_nonneg_right ha'.2 hb1p)
+            (mul_le_mul_of_nonneg_right ha'.2 hb1p)
       · simp only [ha0, ↓reduceIte]
         by_cases ha1 : a.hi ≤ 0
         · have ha1r : (a.hi : ℝ) ≤ 0 := by exact_mod_cast ha1
@@ -983,10 +1003,10 @@ private theorem iqMul_mem' {a b : IQ} {x y : ℝ} (ha : iqMem' a x) (hb : iqMem'
             · exact le_trans (mul_le_mul_of_nonpos_left hb'.2 ha_lo_np) (mul_le_mul_of_nonneg_right
               ha'.1 hYp)
             · exact le_trans (mul_nonpos_of_nonpos_of_nonneg ha_lo_np hb1p)
-              (mul_nonneg_of_nonpos_of_nonpos (le_trans ha'.2 ha1r) hYn)
+                (mul_nonneg_of_nonpos_of_nonpos (le_trans ha'.2 ha1r) hYn)
           · rcases le_total 0 Y with hYp | hYn
             · exact le_trans (mul_nonpos_of_nonpos_of_nonneg (le_trans ha'.2 ha1r) hYp)
-              (mul_nonneg_of_nonpos_of_nonpos ha_lo_np hb0n)
+                (mul_nonneg_of_nonpos_of_nonpos ha_lo_np hb0n)
             · exact le_trans (mul_le_mul_of_nonpos_right ha'.1 hYn) (mul_le_mul_of_nonpos_left hb'.1
               ha_lo_np)
         · have ha0n : (a.lo : ℝ) ≤ 0 := by exact_mod_cast (by omega : a.lo ≤ 0)
@@ -1029,34 +1049,53 @@ private theorem iqMulNN_mem' {a s : IQ} {x y : ℝ} (ha : iqMem' a x) (hs : iqMe
   · have h0a : (0 : ℝ) ≤ (a.lo : ℝ) := by exact_mod_cast ha0
     have hys_nn : 0 ≤ y * (pS32 : ℝ) := le_trans hsn' hs'.1
     have hXY : (x * y) * ((pS32 : ℝ) * (pS32 : ℝ)) = (x * (pS32 : ℝ)) * (y * (pS32 : ℝ)) := by ring
-    exact ⟨le_trans (pFl32_le' _) (by push_cast; rw [div_le_iff₀ (by positivity), hXY]; exact
-      mul_le_mul ha'.1 hs'.1 hsn' (le_trans h0a ha'.1)),
-           le_trans (by push_cast; rw [le_div_iff₀ (by positivity), hXY]; exact mul_le_mul ha'.2
-             hs'.2 hys_nn (le_trans h0a (le_trans ha'.1 ha'.2))) (le_pCl32' _)⟩
+    exact ⟨le_trans (pFl32_le' _) (by
+      push_cast
+      rw [div_le_iff₀ (by positivity), hXY]
+      exact mul_le_mul ha'.1 hs'.1 hsn' (le_trans h0a ha'.1)),
+      le_trans (by
+        push_cast
+        rw [le_div_iff₀ (by positivity), hXY]
+        exact mul_le_mul ha'.2 hs'.2 hys_nn (le_trans h0a (le_trans ha'.1 ha'.2))) (le_pCl32' _)⟩
   · have h1a : (a.hi : ℝ) ≤ 0 := by exact_mod_cast ha1
     have hys_nn : 0 ≤ y * (pS32 : ℝ) := le_trans hsn' hs'.1
     have hXY : (x * y) * ((pS32 : ℝ) * (pS32 : ℝ)) = (x * (pS32 : ℝ)) * (y * (pS32 : ℝ)) := by ring
-    exact ⟨le_trans (pFl32_le' _) (by push_cast; rw [div_le_iff₀ (by positivity), hXY]; exact
-      le_trans (mul_le_mul_of_nonpos_left hs'.2 (le_trans ha'.1 (le_trans ha'.2 h1a)))
-      (mul_le_mul_of_nonneg_right ha'.1 hys_nn)),
-           le_trans (by push_cast; rw [le_div_iff₀ (by positivity), hXY]; exact le_trans
+    exact ⟨le_trans (pFl32_le' _) (by
+        push_cast
+        rw [div_le_iff₀ (by positivity), hXY]
+        exact le_trans (mul_le_mul_of_nonpos_left hs'.2 (le_trans ha'.1 (le_trans ha'.2 h1a)))
+          (mul_le_mul_of_nonneg_right ha'.1 hys_nn)),
+           le_trans (by
+        push_cast
+        rw [le_div_iff₀ (by positivity), hXY]
+        exact le_trans
              (mul_le_mul_of_nonneg_right ha'.2 hys_nn) (mul_le_mul_of_nonpos_left hs'.1 h1a))
              (le_pCl32' _)⟩
   · have h0a : (a.lo : ℝ) ≤ 0 := by exact_mod_cast le_of_not_ge ha0
     have h1a : (0 : ℝ) ≤ (a.hi : ℝ) := by exact_mod_cast le_of_not_ge ha1
     have hys_nn : 0 ≤ y * (pS32 : ℝ) := le_trans hsn' hs'.1
     have hXY : (x * y) * ((pS32 : ℝ) * (pS32 : ℝ)) = (x * (pS32 : ℝ)) * (y * (pS32 : ℝ)) := by ring
-    exact ⟨le_trans (pFl32_le' _) (by push_cast; rw [div_le_iff₀ (by positivity), hXY]; exact
-      le_trans (mul_le_mul_of_nonpos_left hs'.2 h0a) (mul_le_mul_of_nonneg_right ha'.1 hys_nn)),
-           le_trans (by push_cast; rw [le_div_iff₀ (by positivity), hXY]; exact le_trans
+    exact ⟨le_trans (pFl32_le' _) (by
+        push_cast
+        rw [div_le_iff₀ (by positivity), hXY]
+        exact le_trans (mul_le_mul_of_nonpos_left hs'.2 h0a)
+          (mul_le_mul_of_nonneg_right ha'.1 hys_nn)),
+           le_trans (by
+        push_cast
+        rw [le_div_iff₀ (by positivity), hXY]
+        exact le_trans
              (mul_le_mul_of_nonneg_right ha'.2 hys_nn) (mul_le_mul_of_nonneg_left hs'.2 h1a))
              (le_pCl32' _)⟩
-private theorem iqAbs_mem' {a : IQ} {x : ℝ} (ha : iqMem' a x) : |x| ≤ (iqAbs a : ℝ) / (pS32 : ℝ) :=
-  by
-  have h1 : -(iqAbs a : Int) ≤ a.lo := by unfold iqAbs; have := le_max_left (if a.lo < 0 then -a.lo
-    else a.lo) (if a.hi < 0 then -a.hi else a.hi); split_ifs at this <;> omega
-  have h2 : a.hi ≤ iqAbs a := by unfold iqAbs; have := le_max_right (if a.lo < 0 then -a.lo else
-    a.lo) (if a.hi < 0 then -a.hi else a.hi); split_ifs at this <;> omega
+private theorem iqAbs_mem' {a : IQ} {x : ℝ} (ha : iqMem' a x) :
+    |x| ≤ (iqAbs a : ℝ) / (pS32 : ℝ) := by
+  have h1 : -(iqAbs a : Int) ≤ a.lo := by
+    unfold iqAbs
+    have := le_max_left (if a.lo < 0 then -a.lo else a.lo) (if a.hi < 0 then -a.hi else a.hi)
+    split_ifs at this <;> omega
+  have h2 : a.hi ≤ iqAbs a := by
+    unfold iqAbs
+    have := le_max_right (if a.lo < 0 then -a.lo else a.lo) (if a.hi < 0 then -a.hi else a.hi)
+    split_ifs at this <;> omega
   have h1r : -(iqAbs a : ℝ) / pS32 ≤ (a.lo : ℝ) / pS32 := div_le_div_of_nonneg_right (by
     exact_mod_cast h1) (le_of_lt pS32_pos)
   have h2r : (a.hi : ℝ) / pS32 ≤ (iqAbs a : ℝ) / pS32 := div_le_div_of_nonneg_right (by
@@ -1065,10 +1104,14 @@ private theorem iqAbs_mem' {a : IQ} {x : ℝ} (ha : iqMem' a x) : |x| ≤ (iqAbs
 private theorem iqMid_rad_mem' {a : IQ} {x : ℝ} (ha : iqMem' a x) :
     |x - (iqMid a : ℝ) / (pS32 : ℝ)| ≤ (iqRad a : ℝ) / (pS32 : ℝ) := by
   rw [abs_le]; unfold iqMem' at ha
-  have h1 : iqMid a - iqRad a ≤ a.lo := by dsimp only [iqRad]; have := le_max_left (iqMid a - a.lo)
-    (a.hi - iqMid a); omega
-  have h2 : a.hi ≤ iqMid a + iqRad a := by dsimp only [iqRad]; have := le_max_right (iqMid a - a.lo)
-    (a.hi - iqMid a); omega
+  have h1 : iqMid a - iqRad a ≤ a.lo := by
+    dsimp only [iqRad]
+    have := le_max_left (iqMid a - a.lo) (a.hi - iqMid a)
+    omega
+  have h2 : a.hi ≤ iqMid a + iqRad a := by
+    dsimp only [iqRad]
+    have := le_max_right (iqMid a - a.lo) (a.hi - iqMid a)
+    omega
   have hp := pS32_pos
   have h1r : ((iqMid a : ℝ) - (iqRad a : ℝ)) / pS32 ≤ (a.lo : ℝ) / pS32 :=
     div_le_div_of_nonneg_right (by exact_mod_cast h1) (le_of_lt hp)
@@ -1112,13 +1155,15 @@ private theorem boxCW48_sound' {a b : QR} (hab : qrPosIccB a b = true) {y : ℝ}
   have ha_sq : (qrToQ a : ℝ) * qrToQ a ≤ y * y := mul_self_le_mul_self ha_pos.le hyl
   have hb_sq : y * y ≤ (qrToQ b : ℝ) * qrToQ b := mul_self_le_mul_self (le_trans ha_pos.le hyl) hyh
   have hxlo_le : (xlo : ℝ) / pS48N ≤ y * y := by
-    refine le_trans ?_ ha_sq; rw [qrToQ_eq_div', div_le_iff₀ hp]; push_cast at hfl; rw [pS48I_eq] at
-      hfl
+    refine le_trans ?_ ha_sq
+    rw [qrToQ_eq_div', div_le_iff₀ hp]
+    push_cast at hfl
+    rw [pS48I_eq] at hfl
     calc _ ≤ (a.n : ℝ) * a.n * pS48N / (qrDen a * qrDen a) := hfl
       _ = _ := by ring
   have hle_xhi : y * y ≤ (xhi : ℝ) / pS48N := by
-    refine le_trans hb_sq ?_; rw [qrToQ_eq_div', le_div_iff₀ hp]; push_cast at hcl; rw [pS48I_eq] at
-      hcl
+    refine le_trans hb_sq ?_; rw [qrToQ_eq_div', le_div_iff₀ hp]; push_cast at hcl
+    rw [pS48I_eq] at hcl
     calc _ = (b.n : ℝ) * b.n * pS48N / (qrDen b * qrDen b) := by ring
       _ ≤ _ := hcl
   have hxlo_nn : 0 ≤ xlo := Int.ediv_nonneg (mul_nonneg (mul_self_nonneg _) (by decide)) (le_of_lt
@@ -1159,8 +1204,9 @@ private theorem boxL4_48_sound' {a b : QR} (hab : qrPosIccB a b = true)
       (l4.1 : ℝ) / pS48N + ((l4.2 : ℝ) / pS48N) * (y * y) ≤ y := by
   obtain ⟨han, ha_pos, hab_le⟩ := qrPosIccB_sound' hab
   have hda := qrDen_pos' a; have hdb := qrDen_pos' b; have hbn : (0 : Int) < b.n := by
-    have h1 : (0 : ℝ) < (b.n : ℝ) / qrDen b := by rw [← qrToQ_eq_div']; exact lt_of_lt_of_le ha_pos
-      hab_le
+    have h1 : (0 : ℝ) < (b.n : ℝ) / qrDen b := by
+      rw [← qrToQ_eq_div']
+      exact lt_of_lt_of_le ha_pos hab_le
     have hdb_r : (0 : ℝ) < qrDen b := Int.cast_pos.mpr hdb
     exact_mod_cast (div_pos_iff_of_pos_right hdb_r).mp h1
   set sumN := a.n * qrDen b + b.n * qrDen a
@@ -1176,13 +1222,13 @@ private theorem boxL4_48_sound' {a b : QR} (hab : qrPosIccB a b = true)
       (le_of_lt hda) (le_of_lt hdb)) (by decide)) (le_of_lt hsum_pos))
   have hp := pS48_pos; have hAle : ((boxL4_48 a b).1 : ℝ) / pS48N ≤ (qrToQ a : ℝ) * qrToQ b / (qrToQ
     a + qrToQ b) := by
-    rw [hAeq, div_le_iff₀ hp, qrToQ_eq_div', qrToQ_eq_div']; push_cast at hflA; rw [pS48I_eq] at
-      hflA
+    rw [hAeq, div_le_iff₀ hp, qrToQ_eq_div', qrToQ_eq_div']; push_cast at hflA
+    rw [pS48I_eq] at hflA
     calc _ ≤ (a.n : ℝ) * b.n * pS48N / sumN := hflA
       _ = _ := by dsimp [sumN]; push_cast; field_simp
   have hBle : ((boxL4_48 a b).2 : ℝ) / pS48N ≤ 1 / (qrToQ a + qrToQ b) := by
-    rw [hBeq, div_le_iff₀ hp, qrToQ_eq_div', qrToQ_eq_div']; push_cast at hflB; rw [pS48I_eq] at
-      hflB
+    rw [hBeq, div_le_iff₀ hp, qrToQ_eq_div', qrToQ_eq_div']; push_cast at hflB
+    rw [pS48I_eq] at hflB
     calc _ ≤ (qrDen a : ℝ) * qrDen b * pS48N / sumN := hflB
       _ = _ := by dsimp [sumN]; push_cast; field_simp
   dsimp only; intro y hyl hyh
@@ -1195,8 +1241,9 @@ private theorem boxL4_48_sound' {a b : QR} (hab : qrPosIccB a b = true)
       (Nat.cast_pos.mpr hB) hp) (mul_pos hy_pos hy_pos)]
   · have hdiff : y - ((qrToQ a : ℝ) * qrToQ b / (qrToQ a + qrToQ b) + 1 / (qrToQ a + qrToQ b) * (y *
     y)) =
-        ((qrToQ b : ℝ) - y) * (y - qrToQ a) / (qrToQ a + qrToQ b) := by field_simp [ne_of_gt
-          hsum_r]; ring
+        ((qrToQ b : ℝ) - y) * (y - qrToQ a) / (qrToQ a + qrToQ b) := by
+      field_simp [ne_of_gt hsum_r]
+      ring
     nlinarith [div_nonneg (show 0 ≤ ((qrToQ b : ℝ) - y) * (y - qrToQ a) by nlinarith) (le_of_lt
       hsum_r), mul_self_nonneg y]
 private theorem boxEY0_sound' {a b : QR} (hab : qrPosIccB a b = true) {y : ℝ}
@@ -1209,8 +1256,9 @@ private theorem boxEY0_sound' {a b : QR} (hab : qrPosIccB a b = true) {y : ℝ}
     |mA + mB * (y * y)| ≤ (eyHi : ℝ) / pS32 := by
   obtain ⟨han, ha_pos, hab_le⟩ := qrPosIccB_sound' hab
   have hda := qrDen_pos' a; have hdb := qrDen_pos' b; have hbn : (0 : Int) < b.n := by
-    have h1 : (0 : ℝ) < (b.n : ℝ) / qrDen b := by rw [← qrToQ_eq_div']; exact lt_of_lt_of_le ha_pos
-      hab_le
+    have h1 : (0 : ℝ) < (b.n : ℝ) / qrDen b := by
+      rw [← qrToQ_eq_div']
+      exact lt_of_lt_of_le ha_pos hab_le
     have hdb_r : (0 : ℝ) < qrDen b := Int.cast_pos.mpr hdb
     exact_mod_cast (div_pos_iff_of_pos_right hdb_r).mp h1
   set sumN := a.n * qrDen b + b.n * qrDen a
@@ -1501,11 +1549,13 @@ private theorem modeOkB_sound {mode : Nat} {a6 b6 : QR} (hm : modeOkB mode a6 b6
     have hlo : (qrToQ qrS8Lo5 : ℝ) ≤ y6 := le_trans (by exact_mod_cast (qrVal_le _ _).mp hm.1) hy6.1
     have hhi : y6 ≤ (qrToQ qrS8Hi5 : ℝ) := le_trans hy6.2 (by exact_mod_cast (qrVal_le _ _).mp hm.2)
     have hlo' : (1414213562373 / 500000000000 : ℝ) ≤ y6 := by
-      have : (1414213562373 / 500000000000 : ℝ) = (qrToQ qrS8Lo5 : ℝ) := by rw [qrToQ_eq_div'];
+      have : (1414213562373 / 500000000000 : ℝ) = (qrToQ qrS8Lo5 : ℝ) := by
+        rw [qrToQ_eq_div']
         norm_num [qrS8Lo5, qrDen]
       linarith only [hlo, this]
     have hhi' : y6 ≤ (2828427124747 / 1000000000000 : ℝ) := by
-      have : (qrToQ qrS8Hi5 : ℝ) = (2828427124747 / 1000000000000 : ℝ) := by rw [qrToQ_eq_div'];
+      have : (qrToQ qrS8Hi5 : ℝ) = (2828427124747 / 1000000000000 : ℝ) := by
+        rw [qrToQ_eq_div']
         norm_num [qrS8Hi5, qrDen]
       linarith only [hhi, this]
     have hy6_nn : 0 ≤ y6 := by linarith only [hlo']
@@ -1521,10 +1571,14 @@ private theorem modeOkB_sound {mode : Nat} {a6 b6 : QR} (hm : modeOkB mode a6 b6
     | zero =>
       intro hm
       unfold modeOkB at hm; simp only [Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at hm
-      have ha : (qrToQ a6 : ℝ) = 3 := by rw [qrToQ_eq_div', hm.1]; push_cast; field_simp [ne_of_gt
-        (Int.cast_pos.mpr (qrDen_pos' a6))]
-      have hb : (qrToQ b6 : ℝ) = 3 := by rw [qrToQ_eq_div', hm.2]; push_cast; field_simp [ne_of_gt
-        (Int.cast_pos.mpr (qrDen_pos' b6))]
+      have ha : (qrToQ a6 : ℝ) = 3 := by
+        rw [qrToQ_eq_div', hm.1]
+        push_cast
+        field_simp [ne_of_gt (Int.cast_pos.mpr (qrDen_pos' a6))]
+      have hb : (qrToQ b6 : ℝ) = 3 := by
+        rw [qrToQ_eq_div', hm.2]
+        push_cast
+        field_simp [ne_of_gt (Int.cast_pos.mpr (qrDen_pos' b6))]
       have : y6 = 3 := le_antisymm (by linarith only [hy6.2, hb]) (by linarith only [hy6.1, ha])
       change y6 * y6 = 9; rw [this]; norm_num
     | succ m =>
@@ -1633,18 +1687,21 @@ private theorem checkUy2Core5DK_sound
     cw3.2)
       (max (xBound48 cw4.1 cw4.2) (xBound48 cw5.1 cw5.2))))) := by
     simp only [X, natMaxK_eq', xBound48K_eq']
-  have hX1 : (xBound48 cw1.1 cw1.2 : ℝ) ≤ X := by rw [hXeq]; exact_mod_cast le_trans (le_max_left _
-    _) (le_max_right 1 _)
-  have hX2 : (xBound48 cw2.1 cw2.2 : ℝ) ≤ X := by rw [hXeq]; exact_mod_cast le_trans (le_trans
-    (le_max_left _ _) (le_max_right _ _)) (le_max_right 1 _)
-  have hX3 : (xBound48 cw3.1 cw3.2 : ℝ) ≤ X := by rw [hXeq]; exact_mod_cast le_trans (le_trans
-    (le_trans (le_max_left _ _) (le_max_right _ _)) (le_max_right _ _)) (le_max_right 1 _)
-  have hX4 : (xBound48 cw4.1 cw4.2 : ℝ) ≤ X := by rw [hXeq]; exact_mod_cast le_trans (le_trans
-    (le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) (le_max_right _ _)) (le_max_right _
-    _)) (le_max_right 1 _)
-  have hX5 : (xBound48 cw5.1 cw5.2 : ℝ) ≤ X := by rw [hXeq]; exact_mod_cast le_trans (le_trans
-    (le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) (le_max_right _ _)) (le_max_right _
-    _)) (le_max_right 1 _)
+  have hX1 : (xBound48 cw1.1 cw1.2 : ℝ) ≤ X := by
+    rw [hXeq]
+    exact_mod_cast (show xBound48 cw1.1 cw1.2 ≤ _ by omega)
+  have hX2 : (xBound48 cw2.1 cw2.2 : ℝ) ≤ X := by
+    rw [hXeq]
+    exact_mod_cast (show xBound48 cw2.1 cw2.2 ≤ _ by omega)
+  have hX3 : (xBound48 cw3.1 cw3.2 : ℝ) ≤ X := by
+    rw [hXeq]
+    exact_mod_cast (show xBound48 cw3.1 cw3.2 ≤ _ by omega)
+  have hX4 : (xBound48 cw4.1 cw4.2 : ℝ) ≤ X := by
+    rw [hXeq]
+    exact_mod_cast (show xBound48 cw4.1 cw4.2 ≤ _ by omega)
+  have hX5 : (xBound48 cw5.1 cw5.2 : ℝ) ≤ X := by
+    rw [hXeq]
+    exact_mod_cast (show xBound48 cw5.1 cw5.2 ≤ _ by omega)
   have hx1X : |x1| ≤ X := le_trans hx1_hi (le_trans hxb1 hX1); have hx2X : |x2| ≤ X := le_trans
     hx2_hi (le_trans hxb2 hX2)
   have hx3X : |x3| ≤ X := le_trans hx3_hi (le_trans hxb3 hX3); have hx4X : |x4| ≤ X := le_trans
@@ -1743,15 +1800,18 @@ private theorem checkUy2Core5DK_sound
   set q1s := snOfInt (iFlDiv (cLin.n * qrDen s0 * pS48I) (2 * qrDen cLin * s0.n))
   have hq0_le : snVal q0s ≤ (qrToQ cLin : ℝ) * qrToQ s0 / 2 := by
     rw [snVal_ofInt, div_le_iff₀ pS48_pos]
-    have hfl := iFlDiv_le (cLin.n * s0.n * pS48I) (2 * qrDen cLin * qrDen s0) (by have := qrDen_pos'
-      cLin; have := qrDen_pos' s0; positivity)
+    have hfl := iFlDiv_le (cLin.n * s0.n * pS48I) (2 * qrDen cLin * qrDen s0) (by
+      have := qrDen_pos' cLin
+      have := qrDen_pos' s0
+      positivity)
     push_cast at hfl; rw [pS48I_eq] at hfl; rw [qrToQ_eq_div', qrToQ_eq_div']; linarith only [hfl,
       show (cLin.n : ℝ) * s0.n * pS48N / (2 * qrDen cLin * qrDen s0) = (cLin.n : ℝ) / qrDen cLin *
       (s0.n / qrDen s0) / 2 * pS48N by ring]
   have hq1_le : snVal q1s ≤ (qrToQ cLin : ℝ) / (2 * qrToQ s0) := by
     rw [snVal_ofInt, div_le_iff₀ pS48_pos]
-    have hfl := iFlDiv_le (cLin.n * qrDen s0 * pS48I) (2 * qrDen cLin * s0.n) (by have := qrDen_pos'
-      cLin; positivity)
+    have hfl := iFlDiv_le (cLin.n * qrDen s0 * pS48I) (2 * qrDen cLin * s0.n) (by
+      have := qrDen_pos' cLin
+      positivity)
     push_cast at hfl; rw [pS48I_eq] at hfl; rw [qrToQ_eq_div', qrToQ_eq_div']
     have hds_ne : (qrDen s0 : ℝ) ≠ 0 := ne_of_gt (Int.cast_pos.mpr (qrDen_pos' s0))
     have hs0n_ne : (s0.n : ℝ) ≠ 0 := ne_of_gt (Int.cast_pos.mpr hs0_pos)
@@ -1800,10 +1860,12 @@ private theorem checkUy2Core5DK_sound
       cw5.2 (embS5 tot)) := by
       rw [← embS5_shift5DK]
       cases useQuad with
-      | false => rw [checkBound0S5K_emb] at hts; exact checkBound0S6_sound hts hu1_w hu2_w hu3_w
-        hu4_w hu5_w (by simp)
-      | true => rw [checkQuadS5K_emb] at hts; exact checkQuadS6_sound hts hu1_w hu2_w hu3_w hu4_w
-        hu5_w (by simp)
+      | false =>
+        rw [checkBound0S5K_emb] at hts
+        exact checkBound0S6_sound hts hu1_w hu2_w hu3_w hu4_w hu5_w (by simp)
+      | true =>
+        rw [checkQuadS5K_emb] at hts
+        exact checkQuadS6_sound hts hu1_w hu2_w hu3_w hu4_w hu5_w (by simp)
     have hm1 := mapSh1_6_zero_embS5 tot
     have hsh5 := evalS6_shift5Only_err cw1.1 cw2.1 cw3.1 cw4.1 cw5.1 cw5.2 X maxDeg
       hu1X (by rwa [← hx1_eq]) hu2X (by rwa [← hx2_eq]) hu3X (by rwa [← hx3_eq])
@@ -2207,8 +2269,9 @@ theorem checkFermat5DTree_sound (mode : Nat) (slot : Fin 3) (cLin : QR) (symPair
       0 < deltaY (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) →
       0 < uy2Target slot (qrToQ cLin : ℝ) x := by
   induction tree generalizing root with
-  | leaf s0 useQuad => intro x hx _ hd; exact checkUy2Leaf5D_sound mode slot cLin s0 useQuad root
-    hchk x hx hd
+  | leaf s0 useQuad =>
+    intro x hx _ hd
+    exact checkUy2Leaf5D_sound mode slot cLin s0 useQuad root hchk x hx hd
   | bisect dim cut l r ihl ihr =>
       intro x hx hsym hd
       simp only [checkFermat5DTree, Bool.and_eq_true] at hchk

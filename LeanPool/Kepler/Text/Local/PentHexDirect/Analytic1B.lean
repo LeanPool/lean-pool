@@ -110,8 +110,9 @@ theorem ph_lagNum1_pos {y1 y2 y3 y4 y5 y6 : ℝ}
     have hnum_sym : num1 ((1 / 2 : ℝ) * rho y1 + 33 / 200) ((1 / 2 : ℝ) * rho y3 - 33 / 200)
         ((1 / 2 : ℝ) * rho y2 - 33 / 200) (xrr y2 y3 y4) (xrr y1 y2 y6) (xrr y1 y3 y5) =
         num1 ((1 / 2 : ℝ) * rho y1 + 33 / 200) ((1 / 2 : ℝ) * rho y2 - 33 / 200)
-        ((1 / 2 : ℝ) * rho y3 - 33 / 200) (xrr y2 y3 y4) (xrr y1 y3 y5) (xrr y1 y2 y6) := by unfold
-          num1; ring
+        ((1 / 2 : ℝ) * rho y3 - 33 / 200) (xrr y2 y3 y4) (xrr y1 y3 y5) (xrr y1 y2 y6) := by
+      unfold num1
+      ring
     linarith
 
 /-- Derivative of `lagrangeF56` in `y5`. -/
@@ -135,8 +136,9 @@ private lemma lagrangeF56_hasDerivAt_y5 {y1 y2 y3 y4 y6 t : ℝ}
   have hd' : 0 < deltaY y2 y3 y1 t y6 y4 := by unfold deltaY at hd ⊢; rw [g4d_deltaX_p231564]; exact
     hd
   have h := (weightedDih_hasDerivAt_y4_5 e2 e3 e1 y2 y3 y1 t y6 y4 hy2 hy3 hy1 hd' hu).add_const cst
-  rw [show xrr y3 y1 t = xrr y1 y3 t by unfold xrr; ring, show xrr y2 y1 y6 = xrr y1 y2 y6 by unfold
-    xrr; ring] at h
+  rw [show xrr y3 y1 t = xrr y1 y3 t by unfold xrr; ring, show xrr y2 y1 y6 = xrr y1 y2 y6 by
+    unfold xrr
+    ring] at h
   rwa [show (fun s => e2 * dihY y2 y3 y1 s y6 y4 + e3 * dihY y3 y1 y2 y6 y4 s + e1 * dihY y1 y2 y3
     y4 s y6 + cst) =
     fun s => lagrangeF56 y1 y2 y3 y4 s y6 from funext fun s => (hFeq s).symm] at h
@@ -156,7 +158,9 @@ private lemma lagrangeF56_mono_y5 {y1 y2 y3 y4 p q y6 : ℝ}
     (fun t ht => (hderiv t (interior_subset ht)).differentiableAt.differentiableWithinAt) (fun t ht
       => by
       have htc := interior_subset ht; rw [(hderiv t htc).deriv]
-      have hd' : 0 < deltaY y2 y3 y1 t y6 y4 := by unfold deltaY at hd ⊢; rw [g4d_deltaX_p231564];
+      have hd' : 0 < deltaY y2 y3 y1 t y6 y4 := by
+        unfold deltaY at hd ⊢
+        rw [g4d_deltaX_p231564]
         exact hd t htc
       have : 0 < t := lt_of_lt_of_le hp htc.1
       have : 0 < Real.sqrt (deltaY y2 y3 y1 t y6 y4) := Real.sqrt_pos.mpr hd'
@@ -177,7 +181,9 @@ private lemma lagrangeF56_anti_y5 {y1 y2 y3 y4 p q y6 : ℝ}
     (fun t ht => (hderiv t (interior_subset ht)).differentiableAt.differentiableWithinAt) (fun t ht
       => by
       have htc := interior_subset ht; rw [(hderiv t htc).deriv]
-      have hd' : 0 < deltaY y2 y3 y1 t y6 y4 := by unfold deltaY at hd ⊢; rw [g4d_deltaX_p231564];
+      have hd' : 0 < deltaY y2 y3 y1 t y6 y4 := by
+        unfold deltaY at hd ⊢
+        rw [g4d_deltaX_p231564]
         exact hd t htc
       have : 0 < t := lt_of_lt_of_le hp htc.1
       have : 0 < Real.sqrt (deltaY y2 y3 y1 t y6 y4) := Real.sqrt_pos.mpr hd'
@@ -264,15 +270,18 @@ private lemma ph_1B_box_ok {box : CBox6} {l0 h0' d4_qr l4 h4' l5 h5' : OxI.QR}
       linarith, by linarith⟩,
     fun z hz => by obtain ⟨a0, _, a2, _, a4, _⟩ := hmem z hz; exact upsX_pos_of_pent_face a0 a2 ⟨by
       linarith, by linarith⟩,
-    fun z hz => by obtain ⟨a0, a1, a2, a3, a4, a5⟩ := hmem z hz; exact twoEulerAY_pos_of_pent_ear a0
-      a1 a2 ⟨by linarith, by linarith⟩ ⟨by linarith, by linarith⟩ ⟨by linarith, by linarith⟩⟩
+    fun z hz => by
+      obtain ⟨a0, a1, a2, a3, a4, a5⟩ := hmem z hz
+      exact twoEulerAY_pos_of_pent_ear a0 a1 a2
+        ⟨by linarith, by linarith⟩ ⟨by linarith, by linarith⟩ ⟨by linarith, by linarith⟩⟩
 
 private lemma ph_1B_cut_D0 {y1 y2 y3 y5 y6 : ℝ}
     (h1 : 2 ≤ y1 ∧ y1 ≤ 63 / 25) (h2 : 2 ≤ y2 ∧ y2 ≤ 63 / 25) (h3 : 2 ≤ y3 ∧ y3 ≤ 63 / 25)
     (h5 : 2 ≤ y5 ∧ y5 ≤ 63 / 25) (h6 : 63 / 25 ≤ y6 ∧ y6 ≤ 301 / 100) :
     0 < deltaY y1 y2 y3 (301 / 100) y5 y6 := by
-  rw [show deltaY y1 y2 y3 (301 / 100) y5 y6 = deltaY y2 y3 y1 y5 y6 (301 / 100) by unfold deltaY
-    deltaX; ring]
+  rw [show deltaY y1 y2 y3 (301 / 100) y5 y6 = deltaY y2 y3 y1 y5 y6 (301 / 100) by
+    unfold deltaY deltaX
+    ring]
   exact deltaY_pos_1AMid_full_ph h2 h3 h1 h5 h6 ⟨by norm_num, le_rfl⟩
 
 /-! ## 1. Unified 5-Band `1BQStd` Bound (`y4 ≥ 3, y5, y6 ∈ [2, 63/25]`) -/
@@ -664,16 +673,18 @@ private lemma ph_1BQCut_sp_base3d {y1 y2 y3 y6 : ℝ}
   have hc0 : (qrToQ (mkQ (-267) 2000) : ℝ) = -(267 / 2000 : ℝ) := by norm_num [mkQ, qrToQ,
     Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
   simp only [hcd, hr1, hc0, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at hres
-  have h3d : (267 / 2000 : ℝ) ≤ lagrangeF56 y1 y2 y3 (301 / 100) 2 (301 / 100) := by unfold
-    lagrangeF56; linarith
+  have h3d : (267 / 2000 : ℝ) ≤ lagrangeF56 y1 y2 y3 (301 / 100) 2 (301 / 100) := by
+    unfold lagrangeF56
+    linarith
   have hanti : lagrangeF56 y1 y2 y3 (301 / 100) 2 (301 / 100) ≤ lagrangeF56 y1 y2 y3 (301 / 100) 2
     y6 := by
     rw [← lagrangeF56_swap23 y1 y2 y3 (301 / 100) 2 (301 / 100), ← lagrangeF56_swap23 y1 y2 y3 (301
       / 100) 2 y6]
     exact lagrangeF56_anti_y5 (by linarith) (by linarith) (by linarith) (by linarith) h6.2
       (fun t ht => by
-        rw [show deltaY y1 y3 y2 (301 / 100) t 2 = deltaY y1 y2 y3 (301 / 100) 2 t by unfold deltaY
-          deltaX; ring]
+        rw [show deltaY y1 y3 y2 (301 / 100) t 2 = deltaY y1 y2 y3 (301 / 100) 2 t by
+          unfold deltaY deltaX
+          ring]
         exact ph_1B_cut_D0 h1' h2 h3 ⟨le_rfl, by norm_num⟩ ⟨le_trans h6.1 ht.1, ht.2⟩)
       (fun t ht => upsX_pos_of_pent_face h2 h1' ⟨by linarith [h6.1, ht.1], by linarith [ht.2]⟩)
       (fun t ht => ph_lagNum1_y5_neg_eval (mem_tBox_of_6_ph
@@ -716,8 +727,8 @@ private theorem ph_1BQCut_sp_ge {y1 y2 y3 y4 y5 y6 : ℝ}
               _)
             boxPh1BQCutSPLo rfl rfl [] treePh1BQCutSPLo hpos hu1 hu2 hu3 hea certPh1BQCutSPLo
             ![y1, y2, y3, 301 / 100, 2, y6] hx (by simp)
-          simp only [hcd, hr1, hc0, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at
-            hres
+          simp only [hcd, hr1, hc0, Matrix.cons_val_zero, Matrix.cons_val_one,
+            Matrix.cons_val] at hres
           unfold lagrangeF56; linarith
         · push Not at hy1_226
           exact ph_1BQCut_sp_base3d ⟨hy1_226.le, h1.2⟩ h2 h3 h6
@@ -769,8 +780,8 @@ private theorem ph_1BQCut_sp_ge {y1 y2 y3 y4 y5 y6 : ℝ}
           ph_siMem_halfSubLag ph_siMem_twoDihLag (V2Sound.siMem_packQR56 _) (ph_siMem_c0EffLagPh _)
           boxPh1BQCutSPHiLo rfl [] treePh1BQCutSPHiLo hpos hu1 hu2 hu3 hea certPh1BQCutSPHiLo
           ![y1, y2, y3, 301 / 100, y5, y6] hx (by simp)
-        simp only [hcd, hr1, hc0, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at
-          hres
+        simp only [hcd, hr1, hc0, Matrix.cons_val_zero, Matrix.cons_val_one,
+            Matrix.cons_val] at hres
         unfold lagrangeF56; linarith
   exact lagrangeF56_ge_of_y4_lo h1 h2 h3 (by norm_num) h4 ⟨h5.1, by linarith⟩ ⟨by linarith, h6.2⟩
     hD0 hD
@@ -802,8 +813,10 @@ private theorem ph_1BQCut_pp_ge {y1 y2 y3 y4 y5 y6 : ℝ}
       ph_siMem_halfSubLag ph_siMem_twoDihLag (V2Sound.siMem_packQR56 _) (ph_siMem_c0EffLagPh _)
       boxPh1BQCutPPPin ⟨rfl, rfl, rfl⟩ rfl rfl rfl [(1, 2)] treePh1BQCutPPPin hpos hu1 hu2 hu3 hea
         certPh1BQCutPPPin
-      ![a1, a2, a3, 301 / 100, 63 / 25, 63 / 25] hx (fun p hp => by simp only [List.mem_singleton]
-        at hp; subst hp; exact h23)
+      ![a1, a2, a3, 301 / 100, 63 / 25, 63 / 25] hx (fun p hp => by
+        simp only [List.mem_singleton] at hp
+        subst hp
+        exact h23)
     have hcd : (qrToQ (mkQ 33 200) : ℝ) = 33 / 200 := by norm_num [mkQ, qrToQ,
       Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
     have hr1 : (qrToQ (mkQ (-11) 100) : ℝ) = -(11 / 100 : ℝ) := by norm_num [mkQ, qrToQ,
@@ -811,8 +824,9 @@ private theorem ph_1BQCut_pp_ge {y1 y2 y3 y4 y5 y6 : ℝ}
     have hc0 : (qrToQ (mkQ (-267) 2000) : ℝ) = -(267 / 2000 : ℝ) := by norm_num [mkQ, qrToQ,
       Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
     simp only [hcd, hr1, hc0, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at hres
-    have hpin : (267 / 2000 : ℝ) ≤ lagrangeF56 a1 a2 a3 (301 / 100) (63 / 25) (63 / 25) := by unfold
-      lagrangeF56; linarith
+    have hpin : (267 / 2000 : ℝ) ≤ lagrangeF56 a1 a2 a3 (301 / 100) (63 / 25) (63 / 25) := by
+      unfold lagrangeF56
+      linarith
     have hpp_num : ∀ u1 u2 u3 u5 u6 : ℝ, (2 ≤ u1 ∧ u1 ≤ 63 / 25) → (2 ≤ u2 ∧ u2 ≤ 63 / 25) → (2 ≤ u3
       ∧ u3 ≤ 63 / 25) →
         (63 / 25 ≤ u5 ∧ u5 ≤ 301 / 100) → (63 / 25 ≤ u6 ∧ u6 ≤ 301 / 100) →
