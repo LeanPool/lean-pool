@@ -314,8 +314,9 @@ theorem fold_eulerTaumPureBlock {root : CBox6}
          hget_63]
     exact ⟨_, _, rfl, rfl, fun _ => rfl⟩
   obtain ⟨u12, mT, hfoldT, hmT, hu12⟩ := htail; simp only [List.nil_append] at hfoldT
-  refine ⟨u12, mT ++ accD2, ?_, by simp [eulerTaumPureBlock, hmT, hlenD2, b, b2, b1, b0, t0, t1,
-    t2]; omega,
+  refine ⟨u12, mT ++ accD2, ?_, by
+    simp [eulerTaumPureBlock, hmT, hlenD2, b, b2, b1, b0, t0, t1, t2]
+    omega,
     (hinvD2.append (u12 :: mT)).toLpPreludeInv, fun x hx => ?_⟩
   · have h := fold_append_chain hfold0 (fold_append_chain hfoldSol (fold_append_chain hfd0
     (fold_append_chain hfd1 (fold_append_chain hfd2 hfoldT))))
@@ -549,8 +550,10 @@ private theorem fold_w4b_single_mud {root : CBox6} (ia ib ic : Fin 6)
   have hinvM : LpPreludeInv accM := hinvt.append (fm :: mm)
   have hgetT2 : idxGetG accM tmIdx = some ft := by
     rw [idxGetG_append _ accT tmIdx (by omega)]
-    exact idxG_head_app ft [] rt (by simp only [accT,
-      List.length_cons] at hlt; simp; omega)
+    exact idxG_head_app ft [] rt (by
+      simp only [accT, List.length_cons] at hlt
+      simp
+      omega)
   have hgetM : idxGetG accM (tmIdx + 1 + 23) = some fm := idxG_head_app fm mm accT (by rw [hlt,
     hlm])
   have hfZ : ∃ z3 mZ, FoldI evalLpFunI [mk2 2 tmIdx (tmIdx + 1 + 23), mk2 3 (tmIdx + 1 + 24) 20, mkc
@@ -565,8 +568,9 @@ private theorem fold_w4b_single_mud {root : CBox6} (ia ib ic : Fin 6)
        hgetT2, hgetM, hinvM.hSol0]
     exact ⟨_, _, rfl, fun _ => rfl⟩
   obtain ⟨z3, mZ, hZ, hz3⟩ := hfZ; simp only [List.nil_append] at hZ
-  exact ⟨z3, mZ ++ accM, fold_append_chain (fold_append_chain hft hfm) hZ, fun x hx => by rw [hz3 x,
-    hft_eq x hx, hfm_eq x]; rfl⟩
+  refine ⟨z3, mZ ++ accM, fold_append_chain (fold_append_chain hft hfm) hZ, fun x hx => ?_⟩
+  rw [hz3 x, hft_eq x hx, hfm_eq x]
+  rfl
 
 theorem fold_mkW4b2320Nodes {root : CBox6}
     (hcoord : ∀ x, (tBox root).mem x → ∀ i : Fin 6, 0 < x i) (hdelta : ∀ x, (tBox root).mem x → 0 <
@@ -638,8 +642,9 @@ theorem fold_mkW4b7997Nodes {root : CBox6}
     have hgetT2 : idxGetG acc2 tmIdx = some ft := by
       rw [idxGetG_append _ acc1 tmIdx (by omega), idxGetG_append _ accT tmIdx (by omega)]
       exact idxG_head_app ft [] rt (by simp only [accT, List.length_cons] at hlt; simp; omega)
-    have hgetM1 : idxGetG acc2 (tmIdx + 1 + 23) = some fm1 := by rw [idxGetG_append _ acc1 _ (by
-      omega)]; exact idxG_head_app fm1 mm1 accT (by rw [hlt, hlm1])
+    have hgetM1 : idxGetG acc2 (tmIdx + 1 + 23) = some fm1 := by
+      rw [idxGetG_append _ acc1 _ (by omega)]
+      exact idxG_head_app fm1 mm1 accT (by rw [hlt, hlm1])
     have hgetM2 : idxGetG acc2 (tmIdx + 1 + 24 + 23) = some fm2 := idxG_head_app fm2 mm2 acc1 (by rw
       [hlen1, hlm2])
     have hfZ : ∃ z5 mZ, FoldI evalLpFunI [mk2 4 14 20, mk2 2 (tmIdx+1+23) (tmIdx+1+24+23), mk2 2
@@ -695,8 +700,9 @@ theorem fold_mkW4b2565Nodes {root : CBox6}
     have hgetT2 : idxGetG acc2 tmIdx = some ft := by
       rw [idxGetG_append _ acc1 tmIdx (by omega), idxGetG_append _ accT tmIdx (by omega)]
       exact idxG_head_app ft [] rt (by simp only [accT, List.length_cons] at hlt; simp; omega)
-    have hgetF1 : idxGetG acc2 (tmIdx + 1 + 27) = some ff1 := by rw [idxGetG_append _ acc1 _ (by
-      omega)]; exact idxG_head_app ff1 mf1 accT (by rw [hlt, hlf1])
+    have hgetF1 : idxGetG acc2 (tmIdx + 1 + 27) = some ff1 := by
+      rw [idxGetG_append _ acc1 _ (by omega)]
+      exact idxG_head_app ff1 mf1 accT (by rw [hlt, hlf1])
     have hgetM : idxGetG acc2 (tmIdx + 1 + 28 + 23) = some fm := idxG_head_app fm mm acc1 (by rw
       [hlen1, hlm])
     have hfZ : ∃ z4 mZ, FoldI evalLpFunI [mk2 2 (tmIdx+1+27) (tmIdx+1+28+23), mk2 2 tmIdx p3,
@@ -766,7 +772,8 @@ theorem fold_mkW4b1008Nodes {root : CBox6}
       rw [idxGetG_append _ acc2 tmIdx (by omega), idxGetG_append _ acc1 tmIdx (by omega),
         idxGetG_append _ accT tmIdx (by omega)]
       exact idxG_head_app ft [] rt (by simp only [accT, List.length_cons] at hlt; simp; omega)
-    have hgetSc : idxGetG acc3 (p2 + 1) = some sc1 := by rw [idxGetG_append _ acc2 _ (by omega)];
+    have hgetSc : idxGetG acc3 (p2 + 1) = some sc1 := by
+      rw [idxGetG_append _ acc2 _ (by omega)]
       exact idxG_head_app sc1 [_] acc1 (by simp [hlen1])
     have hgetF2 : idxGetG acc3 (p3 + 27) = some ff2 := idxG_head_app ff2 mf2 acc2 (by rw [hlen2,
       hlf2])
@@ -1089,103 +1096,108 @@ private theorem fold_scoutHead31 (cTan : QR) (u0 u1 u2 u3 v0 v1 v2 v3 p0 p1 p2 p
     refine ⟨mH, ?_, rfl, ?_, ?_, ?_, ?_, ?_⟩
     · refine fold_step_add' (hget_lt 6 (by omega) hx0) (hget_lt 8 (by omega) hx2) ?_
       refine fold_step_sub' (hget_ge 24 (by omega) (by
-        simp only [List.length_cons, List.length_nil, mH]
+        simp only [List.length_cons, List.length_nil]
         omega) rfl) (hget_lt 10 (by omega) hx4) ?_
       refine fold_step_add' (hget_lt 6 (by omega) hx0) (hget_lt 7 (by omega) hx1) ?_
       refine fold_step_sub' (hget_ge 26 (by omega) (by
-        simp only [List.length_cons, List.length_nil, mH]
+        simp only [List.length_cons, List.length_nil]
         omega) rfl) (hget_lt 11 (by omega) hx5) ?_
       refine fold_step_mul' (hget_lt 16 (by omega) hc4) (hget_lt 6 (by omega) hx0) ?_
       refine fold_step_mul' (hget_ge 28 (by omega) (by
-        simp only [List.length_cons, List.length_nil, mH]
+        simp only [List.length_cons, List.length_nil]
         omega) rfl) (hget_lt 7 (by omega) hx1) ?_
       refine fold_step_mul' (hget_ge 27 (by omega) (by
-        simp only [List.length_cons, List.length_nil, mH]
+        simp only [List.length_cons, List.length_nil]
         omega) rfl) (hget_ge 27 (by omega) (by
-        simp only [List.length_cons, List.length_nil, mH]
+        simp only [List.length_cons, List.length_nil]
         omega) rfl) ?_
       refine fold_step_sub' (hget_ge 29 (by omega) (by
-        simp only [List.length_cons, List.length_nil, mH]
+        simp only [List.length_cons, List.length_nil]
         omega) rfl) (hget_ge 30 (by omega) (by
-        simp only [List.length_cons, List.length_nil, mH]
+        simp only [List.length_cons, List.length_nil]
         omega) rfl) ?_
       refine fold_step_mul' (hget_lt 16 (by omega) hc4) (hget_lt 6 (by omega) hx0) ?_
       refine fold_step_mul' (hget_ge 32 (by omega) (by
-        simp only [List.length_cons, List.length_nil, mH]
+        simp only [List.length_cons, List.length_nil]
         omega) rfl) (hget_lt 8 (by omega) hx2) ?_
       refine fold_step_mul' (hget_ge 25 (by omega) (by
-        simp only [List.length_cons, List.length_nil, mH]
+        simp only [List.length_cons, List.length_nil]
         omega) rfl) (hget_ge 25 (by omega) (by
-        simp only [List.length_cons, List.length_nil, mH]
+        simp only [List.length_cons, List.length_nil]
         omega) rfl) ?_
       refine fold_step_sub' (hget_ge 33 (by omega) (by
-        simp only [List.length_cons, List.length_nil, mH]
+        simp only [List.length_cons, List.length_nil]
         omega) rfl) (hget_ge 34 (by omega) (by
-        simp only [List.length_cons, List.length_nil, mH]
+        simp only [List.length_cons, List.length_nil]
         omega) rfl) ?_
-      refine fold_step_sqrt' (hget_ge 31 (by omega) (by simp only [List.length_cons,
-        List.length_nil, mH]; omega) rfl) ?_
-      refine fold_step_sqrt' (hget_ge 35 (by omega) (by simp only [List.length_cons,
-        List.length_nil, mH]; omega) rfl) ?_
+      refine fold_step_sqrt' (hget_ge 31 (by omega) (by
+        simp only [List.length_cons, List.length_nil]
+        omega) rfl) ?_
+      refine fold_step_sqrt' (hget_ge 35 (by omega) (by
+        simp only [List.length_cons, List.length_nil]
+        omega) rfl) ?_
       refine fold_step_c' hcTanP1 ?_
-      refine fold_step_sqrt' (hget_ge 38 (by omega) (by simp only [List.length_cons,
-        List.length_nil, mH]; omega) rfl) ?_
+      refine fold_step_sqrt' (hget_ge 38 (by omega) (by
+        simp only [List.length_cons, List.length_nil]
+        omega) rfl) ?_
       refine fold_step_c' rfl ?_
-      refine fold_step_sqrt' (hget_ge 40 (by omega) (by simp only [List.length_cons,
-        List.length_nil, mH]; omega) rfl) ?_
-      refine fold_step_mul' (hget_lt 14 (by omega) hc2) (hget_ge 41 (by omega) (by simp only
-        [List.length_cons, List.length_nil, mH]; omega) rfl) ?_
+      refine fold_step_sqrt' (hget_ge 40 (by omega) (by
+        simp only [List.length_cons, List.length_nil]
+        omega) rfl) ?_
+      refine fold_step_mul' (hget_lt 14 (by omega) hc2) (hget_ge 41 (by omega) (by
+        simp only [List.length_cons, List.length_nil]
+        omega) rfl) ?_
       refine fold_step_mul' (hget_ge 25 (by omega) (by
-        simp only [List.length_cons, List.length_nil, mH]
+        simp only [List.length_cons, List.length_nil]
         omega) rfl) (hget_ge 36 (by omega) (by
-        simp only [List.length_cons, List.length_nil, mH]
+        simp only [List.length_cons, List.length_nil]
         omega) rfl) ?_
       refine fold_step_mul' (hget_ge 39 (by omega) (by
-        simp only [List.length_cons, List.length_nil, mH]
+        simp only [List.length_cons, List.length_nil]
         omega) rfl) (hget_ge 43 (by omega) (by
-        simp only [List.length_cons, List.length_nil, mH]
+        simp only [List.length_cons, List.length_nil]
         omega) rfl) ?_
       refine fold_step_mul' (hget_ge 27 (by omega) (by
-        simp only [List.length_cons, List.length_nil, mH]
+        simp only [List.length_cons, List.length_nil]
         omega) rfl) (hget_ge 37 (by omega) (by
-        simp only [List.length_cons, List.length_nil, mH]
+        simp only [List.length_cons, List.length_nil]
         omega) rfl) ?_
       refine fold_step_mul' (hget_ge 39 (by omega) (by
-        simp only [List.length_cons, List.length_nil, mH]
+        simp only [List.length_cons, List.length_nil]
         omega) rfl) (hget_ge 45 (by omega) (by
-        simp only [List.length_cons, List.length_nil, mH]
+        simp only [List.length_cons, List.length_nil]
         omega) rfl) ?_
       refine fold_step_sub' (hget_ge 44 (by omega) (by
-        simp only [List.length_cons, List.length_nil, mH]
+        simp only [List.length_cons, List.length_nil]
         omega) rfl) (hget_ge 45 (by omega) (by
-        simp only [List.length_cons, List.length_nil, mH]
+        simp only [List.length_cons, List.length_nil]
         omega) rfl) ?_
       refine fold_step_mul' (hget_lt 0 (by omega) hy0) (hget_lt 1 (by omega) hy1) ?_
       refine fold_step_mul' (hget_ge 42 (by omega) (by
-        simp only [List.length_cons, List.length_nil, mH]
+        simp only [List.length_cons, List.length_nil]
         omega) rfl) (hget_ge 48 (by omega) (by
-        simp only [List.length_cons, List.length_nil, mH]
+        simp only [List.length_cons, List.length_nil]
         omega) rfl) ?_
       refine fold_step_mul' (hget_ge 49 (by omega) (by
-        simp only [List.length_cons, List.length_nil, mH]
+        simp only [List.length_cons, List.length_nil]
         omega) rfl) (hget_ge 37 (by omega) (by
-        simp only [List.length_cons, List.length_nil, mH]
+        simp only [List.length_cons, List.length_nil]
         omega) rfl) ?_
       refine fold_step_sub' (hget_ge 46 (by omega) (by
-        simp only [List.length_cons, List.length_nil, mH]
+        simp only [List.length_cons, List.length_nil]
         omega) rfl) (hget_ge 43 (by omega) (by
-        simp only [List.length_cons, List.length_nil, mH]
+        simp only [List.length_cons, List.length_nil]
         omega) rfl) ?_
       refine fold_step_mul' (hget_lt 0 (by omega) hy0) (hget_lt 2 (by omega) hy2) ?_
       refine fold_step_mul' (hget_ge 42 (by omega) (by
-        simp only [List.length_cons, List.length_nil, mH]
+        simp only [List.length_cons, List.length_nil]
         omega) rfl) (hget_ge 52 (by omega) (by
-        simp only [List.length_cons, List.length_nil, mH]
+        simp only [List.length_cons, List.length_nil]
         omega) rfl) ?_
       refine fold_step_mul' (hget_ge 53 (by omega) (by
-        simp only [List.length_cons, List.length_nil, mH]
+        simp only [List.length_cons, List.length_nil]
         omega) rfl) (hget_ge 36 (by omega) (by
-        simp only [List.length_cons, List.length_nil, mH]
+        simp only [List.length_cons, List.length_nil]
         omega) rfl) ?_
       exact foldI_nil_app
     · exact hget_ge 41 (by omega) (by simp only [List.length_cons, List.length_nil, mH]; omega) rfl
@@ -1248,8 +1260,8 @@ private theorem fold_scoutD1Nodes (dih1Mode : Nat) (cTan : QR) (hcPos : 0 < (qrT
     rw [show accH = [] ++ accH from rfl]
     simp (discharger := first | omega | (simp only [List.length_cons, List.length_nil]; omega)) only
       [scoutD1Nodes, foldI_cons_app, foldI_nil_app, evalLpFunI, evalLpFun, mk2, idxG_app_lt' hlenH,
-       nthOptG_zero, nthOptG_ofNat, List.length_cons, List.length_nil, Nat.zero_add, Nat.sub_self,
-       Nat.reduceAdd, Nat.reduceSub, hg41]
+       List.length_cons, List.length_nil, Nat.zero_add,
+       hg41]
     exact ⟨_, _, rfl, rfl, fun _ => rfl⟩
   | succ m =>
     cases m with
@@ -1271,7 +1283,7 @@ private theorem fold_scoutD1Nodes (dih1Mode : Nat) (cTan : QR) (hcPos : 0 < (qrT
         only
         [scoutD1Nodes, foldI_cons_app, foldI_nil_app, evalLpFunI, evalLpFun, mk2, idxG_app_lt'
             hlenH, idxG_app_ge hlenH,
-         nthOptG_zero, nthOptG_ofNat, List.length_cons, List.length_nil, Nat.zero_add, Nat.sub_self,
+         nthOptG_zero, List.length_cons, List.length_nil, Nat.zero_add, Nat.sub_self,
          Nat.reduceAdd, Nat.reduceSub, hg41, hinvH.hPi2]
       exact ⟨_, _, rfl, rfl, fun _ => by
         rw [Real.arctan_inv_of_pos (Real.sqrt_pos.mpr hcPos)]
@@ -1406,7 +1418,8 @@ theorem fold_mkScoutTaumNodes {root : CBox6} (cTan cTau : QR) (dih1Mode sig : Na
          hget_r1, hget_r2, hget_r3, hget_d1, hget_d2, hget_d3, hinvR3.hPi, hinvR3.hSol0]
       exact ⟨_, _, rfl, fun _ => rfl⟩
     obtain ⟨w8, mT, hT, hw8⟩ := hfT; simp only [List.nil_append, List.cons_append] at hT
-    refine ⟨w8, mT ++ accR3, ?_, fun x hx => by rw [hw8 x, hfd1_eq x, hfd2_eq x hx, hfd3_eq x hx];
+    refine ⟨w8, mT ++ accR3, ?_, fun x hx => by
+      rw [hw8 x, hfd1_eq x, hfd2_eq x hx, hfd3_eq x hx]
       rfl⟩
     dsimp only [d1Nodes, b2, b3, br, bt, idx1, idx2, idx3] at hfd1 hfd2 hfd3 hfR hT ⊢
     have hch := fold_append_chain (fold_append_chain (fold_append_chain (fold_append_chain

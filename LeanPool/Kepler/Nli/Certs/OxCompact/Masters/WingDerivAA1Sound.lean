@@ -148,8 +148,10 @@ private theorem aaSqrtConst_body {u : Fin 6 → ℝ} {S : AA6} {v : ℝ}
     have hmid_sub : (Nat.shiftRight (Nat.add sLo sHi) 1 : ℝ) - (sLo : ℝ) ≤
         (sHi : ℝ) - (Nat.shiftRight (Nat.add sLo sHi) 1 : ℝ) := by
       have : 2 * (Nat.shiftRight (Nat.add sLo sHi) 1 : ℝ) ≤ (sLo : ℝ) + (sHi : ℝ) := by
-        exact_mod_cast (show 2 * Nat.shiftRight (Nat.add sLo sHi) 1 ≤ sLo + sHi by rw [hmid_eq];
-          omega)
+        have hn : 2 * Nat.shiftRight (Nat.add sLo sHi) 1 ≤ sLo + sHi := by
+          rw [hmid_eq]
+          omega
+        exact_mod_cast hn
       linarith
     refine ⟨hv_pos, ?_⟩
     change |Real.sqrt v * (aaPS56 : ℝ) - (Nat.shiftRight (Nat.add sLo sHi) 1 : ℝ)| ≤
@@ -287,8 +289,9 @@ private theorem aaSqrtPos_inner {u : Fin 6 → ℝ} (hu : ∀ i : Fin 6, |u i| �
         dsimp only [g]; field_simp [ne_of_gt hkR, hPne]; ring
       linarith
     exact le_trans hquad hceil
-  have hmid_eq : mid = (gLo + gHi) / 2 := by rw [hmid_eq']; exact Nat.shiftRight_eq_div_pow (gLo +
-    gHi) 1
+  have hmid_eq : mid = (gLo + gHi) / 2 := by
+    rw [hmid_eq']
+    exact Nat.shiftRight_eq_div_pow (gLo + gHi) 1
   have hmid_le : mid ≤ gHi := by rw [hmid_eq]; omega
   have hmid_sub : (mid : ℝ) - (gLo : ℝ) ≤ (gHi : ℝ) - (mid : ℝ) := by
     have : 2 * (mid : ℝ) ≤ (gLo : ℝ) + (gHi : ℝ) := by
@@ -730,44 +733,7 @@ private theorem evalD2DerivAA1Flat_sound (cfg : OxDebtCfg)
       (x 1 * x 1 + x 2 * x 2 - x 3 * x 3) * (x 0 * x 0 + x 2 * x 2 - x 4 * x 4) * (x 0 * x 0 + x 1 *
         x 1 - x 5 * x 5) =
       deltaXY x by unfold deltaXY deltaX; ring] at hD
-  have hS := aaMem_add (aaMem_add ht25 hx2) (aaMem_add (aaMem_add hx3 hx4) hx5)
-  have hdX0 := aaMem_add (aaMem_mul hu (aaMem_sub hx5 hx4) (aaMem_sub hx2 hx1))
-    (aaMem_mul hu hx3 (aaMem_sub (aaMem_sub hS (aaMem_scale2 hx3)) (aaMem_scale3 hx0)))
-  rw [show (x 5 * x 5 - x 4 * x 4) * (x 2 * x 2 - x 1 * x 1) +
-      x 3 * x 3 * (x 0 * x 0 + x 1 * x 1 + x 2 * x 2 + (x 3 * x 3 + x 4 * x 4 + x 5 * x 5) -
-        2 * (x 3 * x 3) - 3 * (x 0 * x 0)) = dXPartY 0 x by
-      simp only [dXPartY]; unfold g4dDX1; ring] at hdX0
-  have hdX1 := aaMem_add (aaMem_mul hu (aaMem_sub hx3 hx5) (aaMem_sub hx0 hx2))
-    (aaMem_mul hu hx4 (aaMem_sub (aaMem_sub hS (aaMem_scale2 hx4)) (aaMem_scale3 hx1)))
-  rw [show (x 3 * x 3 - x 5 * x 5) * (x 0 * x 0 - x 2 * x 2) +
-      x 4 * x 4 * (x 0 * x 0 + x 1 * x 1 + x 2 * x 2 + (x 3 * x 3 + x 4 * x 4 + x 5 * x 5) -
-        2 * (x 4 * x 4) - 3 * (x 1 * x 1)) = dXPartY 1 x by
-      simp only [dXPartY]; unfold g4dDX2; ring] at hdX1
-  have hdX2 := aaMem_add (aaMem_mul hu (aaMem_sub hx3 hx4) (aaMem_sub hx0 hx1))
-    (aaMem_mul hu hx5 (aaMem_sub (aaMem_sub hS (aaMem_scale2 hx5)) (aaMem_scale3 hx2)))
-  rw [show (x 3 * x 3 - x 4 * x 4) * (x 0 * x 0 - x 1 * x 1) +
-      x 5 * x 5 * (x 0 * x 0 + x 1 * x 1 + x 2 * x 2 + (x 3 * x 3 + x 4 * x 4 + x 5 * x 5) -
-        2 * (x 5 * x 5) - 3 * (x 2 * x 2)) = dXPartY 2 x by
-      simp only [dXPartY]; unfold g4dDX3; ring] at hdX2
-  have hdX3 := aaMem_add (aaMem_mul hu (aaMem_sub hx4 hx2) (aaMem_sub hx1 hx5))
-    (aaMem_mul hu hx0 (aaMem_sub (aaMem_sub hS (aaMem_scale2 hx0)) (aaMem_scale3 hx3)))
-  rw [show (x 4 * x 4 - x 2 * x 2) * (x 1 * x 1 - x 5 * x 5) +
-      x 0 * x 0 * (x 0 * x 0 + x 1 * x 1 + x 2 * x 2 + (x 3 * x 3 + x 4 * x 4 + x 5 * x 5) -
-        2 * (x 0 * x 0) - 3 * (x 3 * x 3)) = dXPartY 3 x by
-      simp only [dXPartY]; unfold deltaX4; ring] at hdX3
-  have hdX4 := aaMem_add (aaMem_mul hu (aaMem_sub hx5 hx0) (aaMem_sub hx2 hx3))
-    (aaMem_mul hu hx1 (aaMem_sub (aaMem_sub hS (aaMem_scale2 hx1)) (aaMem_scale3 hx4)))
-  rw [show (x 5 * x 5 - x 0 * x 0) * (x 2 * x 2 - x 3 * x 3) +
-      x 1 * x 1 * (x 0 * x 0 + x 1 * x 1 + x 2 * x 2 + (x 3 * x 3 + x 4 * x 4 + x 5 * x 5) -
-        2 * (x 1 * x 1) - 3 * (x 4 * x 4)) = deltaX4 (x 1 * x 1) (x 2 * x 2) (x 0 * x 0) (x 4 * x 4)
-          (x 5 * x 5) (x 3 * x 3) by
-      unfold deltaX4; ring] at hdX4
-  have hdX5 := aaMem_add (aaMem_mul hu (aaMem_sub hx3 hx1) (aaMem_sub hx0 hx4))
-    (aaMem_mul hu hx2 (aaMem_sub (aaMem_sub hS (aaMem_scale2 hx2)) (aaMem_scale3 hx5)))
-  rw [show (x 3 * x 3 - x 1 * x 1) * (x 0 * x 0 - x 4 * x 4) +
-      x 2 * x 2 * (x 0 * x 0 + x 1 * x 1 + x 2 * x 2 + (x 3 * x 3 + x 4 * x 4 + x 5 * x 5) -
-        2 * (x 2 * x 2) - 3 * (x 5 * x 5)) = dXPartY 5 x by
-      simp only [dXPartY]; unfold g4dDX6; ring] at hdX5
+  obtain ⟨hdX0, hdX1, hdX2, hdX3, hdX4, hdX5⟩ := aaMem_delta_partials hx
   have habA := aaMem_add hy1 hy0; have hacA := aaMem_add hy1 hy5; have hbcA := aaMem_add hy0 hy5
   have hUa := aaMem_mul hu (aaMem_mul hu (aaMem_add habA hy5) (aaMem_sub habA hy5))
     (aaMem_mul hu (aaMem_sub hacA hy0) (aaMem_sub hbcA hy1))
@@ -799,10 +765,11 @@ private theorem evalD2DerivAA1Flat_sound (cfg : OxDebtCfg)
         ((1 / 2 : ℝ) * ((Real.sqrt (deltaXY x))⁻¹ * (x 1)⁻¹))
       have ht_mem := aaMem_mul hu (aaMem_sub h0m hdX4) (aaMem_mul hu hhalf (aaMem_mul hu hinvsD
         hinvy1))
-      rw [show (0 - deltaX4 (x 1 * x 1) (x 2 * x 2) (x 0 * x 0) (x 4 * x 4) (x 5 * x 5) (x 3 * x 3))
-        *
-          ((1 / 2 : ℝ) * ((Real.sqrt (deltaXY x))⁻¹ * (x 1)⁻¹)) = tVal by dsimp [tVal]; ring] at
-            ht_mem
+      rw [show (0 - deltaX4
+          (x 1 * x 1) (x 2 * x 2) (x 0 * x 0) (x 4 * x 4) (x 5 * x 5) (x 3 * x 3)) *
+          ((1 / 2 : ℝ) * ((Real.sqrt (deltaXY x))⁻¹ * (x 1)⁻¹)) = tVal by
+            dsimp [tVal]
+            ring] at ht_mem
       obtain ⟨dihHiR, hdih_ge, hdih_mem⟩ := aaMem_dihHi hu ht_mem
       have hdih_eq : Real.pi / 2 + Real.arctan tVal = dihYPerm 1 x := by
         have hD1 : deltaX (x 1 * x 1) (x 2 * x 2) (x 0 * x 0) (x 4 * x 4) (x 5 * x 5) (x 3 * x 3) =
@@ -1003,9 +970,11 @@ private theorem checkD4FullTreeAux_sound (cfg : OxDebtCfg) (t : WingSplitTree) :
       | 4 => simp only [Bool.and_eq_true] at hchk; exact (le_total (x 4) (qrVal mid : ℝ)).elim (fun
         h => ihl _ _ _ _ _ _ _ _ _ _ _ _ hchk.1 x ((wing_mem_split_left hx).2.2.2.2.1 h)) (fun h =>
         ihr _ _ _ _ _ _ _ _ _ _ _ _ hchk.2 x ((wing_mem_split_right hx).2.2.2.2.1 h))
-      | _ + 5 => simp only [Bool.and_eq_true] at hchk; exact (le_total (x 5) (qrVal mid : ℝ)).elim
-        (fun h => ihl _ _ _ _ _ _ _ _ _ _ _ _ hchk.1 x ((wing_mem_split_left hx).2.2.2.2.2 h)) (fun
-        h => ihr _ _ _ _ _ _ _ _ _ _ _ _ hchk.2 x ((wing_mem_split_right hx).2.2.2.2.2 h))
+      | _ + 5 =>
+        simp only [Bool.and_eq_true] at hchk
+        exact (le_total (x 5) (qrVal mid : ℝ)).elim
+          (fun h => ihl _ _ _ _ _ _ _ _ _ _ _ _ hchk.1 x ((wing_mem_split_left hx).2.2.2.2.2 h))
+          (fun h => ihr _ _ _ _ _ _ _ _ _ _ _ _ hchk.2 x ((wing_mem_split_right hx).2.2.2.2.2 h))
 
 private theorem checkD2DerivTreeAux_sound (cfg : OxDebtCfg) (t : WingSplitTree) :
     ∀ (l0 l1 l2 l3 l4 l5 h0 h1 h2 h3 h4 h5 : QR),
@@ -1043,9 +1012,11 @@ private theorem checkD2DerivTreeAux_sound (cfg : OxDebtCfg) (t : WingSplitTree) 
       | 4 => simp only [Bool.and_eq_true] at hchk; exact (le_total (x 4) (qrVal mid : ℝ)).elim (fun
         h => ihl _ _ _ _ _ _ _ _ _ _ _ _ hchk.1 x ((wing_mem_split_left hx).2.2.2.2.1 h)) (fun h =>
         ihr _ _ _ _ _ _ _ _ _ _ _ _ hchk.2 x ((wing_mem_split_right hx).2.2.2.2.1 h))
-      | _ + 5 => simp only [Bool.and_eq_true] at hchk; exact (le_total (x 5) (qrVal mid : ℝ)).elim
-        (fun h => ihl _ _ _ _ _ _ _ _ _ _ _ _ hchk.1 x ((wing_mem_split_left hx).2.2.2.2.2 h)) (fun
-        h => ihr _ _ _ _ _ _ _ _ _ _ _ _ hchk.2 x ((wing_mem_split_right hx).2.2.2.2.2 h))
+      | _ + 5 =>
+        simp only [Bool.and_eq_true] at hchk
+        exact (le_total (x 5) (qrVal mid : ℝ)).elim
+          (fun h => ihl _ _ _ _ _ _ _ _ _ _ _ _ hchk.1 x ((wing_mem_split_left hx).2.2.2.2.2 h))
+          (fun h => ihr _ _ _ _ _ _ _ _ _ _ _ _ hchk.2 x ((wing_mem_split_right hx).2.2.2.2.2 h))
 
 theorem oxD4Full_pos_of_aa1_tree (cfg : OxDebtCfg) (root : CBox6) (t : WingSplitTree)
     (htree : checkD4FullTree cfg t root = true) :

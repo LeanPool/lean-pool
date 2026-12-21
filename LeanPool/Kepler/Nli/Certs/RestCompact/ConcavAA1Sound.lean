@@ -296,7 +296,7 @@ private theorem caaF_hasDerivAt_y1 (gQ : QR) (lm : Fin 6 → Bool) (bIdx : Fin 6
     dXPartY 0 x := rfl
   rw [hdx1_d4, hdx1_d1, hdx2_p, hdx3_p, hdx5_p, hu0, hu2, hu3, hu5]
   rw [show deltaY (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) = deltaXY x from rfl]
-  simp only [hD_eq, hd0_eq, hd1_eq, hd2_eq, hd3_eq, hd5_eq]
+  simp only [hD_eq, hd1_eq, hd2_eq]
   have hy0_ne : x 0 ≠ 0 := ne_of_gt (hpos 0)
   have hy1_ne : x 1 ≠ 0 := ne_of_gt (hpos 1)
   have hy2_ne : x 2 ≠ 0 := ne_of_gt (hpos 2)
@@ -309,13 +309,9 @@ private theorem caaF_hasDerivAt_y1 (gQ : QR) (lm : Fin 6 → Bool) (bIdx : Fin 6
   simp only [hdc_eq,
       show deltaX (x 1 * x 1) (x 2 * x 2) (x 0 * x 0) (x 4 * x 4) (x 5 * x 5) (x 3 * x 3) = deltaXY
         x by unfold deltaXY deltaX; ring,
-      show deltaX (x 2 * x 2) (x 0 * x 0) (x 1 * x 1) (x 5 * x 5) (x 3 * x 3) (x 4 * x 4) = deltaXY
-        x by unfold deltaXY deltaX; ring,
       show deltaX (x 3 * x 3) (x 2 * x 2) (x 4 * x 4) (x 0 * x 0) (x 5 * x 5) (x 1 * x 1) = deltaXY
         x by unfold deltaXY deltaX; ring,
       show deltaX (x 4 * x 4) (x 0 * x 0) (x 5 * x 5) (x 1 * x 1) (x 3 * x 3) (x 2 * x 2) = deltaXY
-        x by unfold deltaXY deltaX; ring,
-      show deltaX (x 5 * x 5) (x 0 * x 0) (x 4 * x 4) (x 2 * x 2) (x 3 * x 3) (x 1 * x 1) = deltaXY
         x by unfold deltaXY deltaX; ring,
       hschlafli2]
   generalize upsX (x 1 * x 1) (x 0 * x 0) (x 5 * x 5) = Ua at hUa_ne ⊢
@@ -522,37 +518,17 @@ private theorem evalD2Slot1AA1Flat_sound (gQ : QR) (lmG lm : Fin 6 → Bool) (bI
     ht18)))
     (aaMem_mul hu hx1 (aaMem_sqr hu ht22))) (aaMem_mul hu hx2 (aaMem_sqr hu ht26)))
     (aaMem_mul hu (aaMem_mul hu ht18 ht22) ht26)
-  have hS := aaMem_add (aaMem_add ht25 hx2) (aaMem_add (aaMem_add hx3 hx4) hx5)
-  have hdX0 := aaEq (aaMem_add (aaMem_mul hu (aaMem_sub hx5 hx4) (aaMem_sub hx2 hx1))
-    (aaMem_mul hu hx3 (aaMem_sub (aaMem_sub hS (aaMem_scale2 hx3)) (aaMem_scale3 hx0))))
-    (show _ = dXPartY 0 x by simp only [dXPartY]; unfold g4dDX1; ring)
-  have hdX1 := aaEq (aaMem_add (aaMem_mul hu (aaMem_sub hx3 hx5) (aaMem_sub hx0 hx2))
-    (aaMem_mul hu hx4 (aaMem_sub (aaMem_sub hS (aaMem_scale2 hx4)) (aaMem_scale3 hx1))))
-    (show _ = dXPartY 1 x by simp only [dXPartY]; unfold g4dDX2; ring)
-  have hdX2 := aaEq (aaMem_add (aaMem_mul hu (aaMem_sub hx3 hx4) (aaMem_sub hx0 hx1))
-    (aaMem_mul hu hx5 (aaMem_sub (aaMem_sub hS (aaMem_scale2 hx5)) (aaMem_scale3 hx2))))
-    (show _ = dXPartY 2 x by simp only [dXPartY]; unfold g4dDX3; ring)
-  have hdX3 := aaEq (aaMem_add (aaMem_mul hu (aaMem_sub hx4 hx2) (aaMem_sub hx1 hx5))
-    (aaMem_mul hu hx0 (aaMem_sub (aaMem_sub hS (aaMem_scale2 hx0)) (aaMem_scale3 hx3))))
-    (show _ = dXPartY 3 x by simp only [dXPartY]; unfold deltaX4; ring)
-  have hdX5 := aaEq (aaMem_add (aaMem_mul hu (aaMem_sub hx3 hx1) (aaMem_sub hx0 hx4))
-    (aaMem_mul hu hx2 (aaMem_sub (aaMem_sub hS (aaMem_scale2 hx2)) (aaMem_scale3 hx5))))
-    (show _ = dXPartY 5 x by simp only [dXPartY]; unfold g4dDX6; ring)
-  have habA := aaMem_add hy1 hy0; have hacA := aaMem_add hy1 hy5; have hbcA := aaMem_add hy0 hy5
-  have hUa := aaEq (aaMem_mul hu (aaMem_mul hu (aaMem_add habA hy5) (aaMem_sub habA hy5))
-    (aaMem_mul hu (aaMem_sub hacA hy0) (aaMem_sub hbcA hy1)))
-    (show _ = upsX (x 1 * x 1) (x 0 * x 0) (x 5 * x 5) by unfold upsX; ring)
-  have habB := aaMem_add hy1 hy2; have hacB := aaMem_add hy1 hy3; have hbcB := aaMem_add hy2 hy3
-  have hUb := aaEq (aaMem_mul hu (aaMem_mul hu (aaMem_add habB hy3) (aaMem_sub habB hy3))
-    (aaMem_mul hu (aaMem_sub hacB hy2) (aaMem_sub hbcB hy1)))
-    (show _ = upsX (x 1 * x 1) (x 2 * x 2) (x 3 * x 3) by unfold upsX; ring)
+  obtain ⟨hdX0, hdX1, hdX2, hdX3, _, hdX5⟩ := aaMem_delta_partials hx
+  have hUa := aaMem_upsX_heron hu hy1 hy0 hy5
+  have hUb := aaMem_upsX_heron hu hy1 hy2 hy3
   unfold evalD2Slot1AA1Flat at heval; simp only [aaVarAndSqr_eq] at heval
   split at heval
   next invUa invUb invD hIUa hIUb hID =>
     obtain ⟨hUa_pos, hinvUa⟩ := aaMem_invPos hu hIUa hUa
     obtain ⟨hUb_pos, hinvUb⟩ := aaMem_invPos hu hIUb hUb
-    obtain ⟨hD_pos, hinvD⟩ := aaMem_invPos hu hID (aaEq hD0 (show _ = deltaXY x by unfold deltaXY
-      deltaX; ring))
+    obtain ⟨hD_pos, hinvD⟩ := aaMem_invPos hu hID (aaEq hD0 (show _ = deltaXY x by
+      unfold deltaXY deltaX
+      ring))
     have hr_eq := Option.some.inj heval; subst hr_eq
     refine ⟨hD_pos, hUa_pos, hUb_pos, ?_⟩
     have haddB : ∀ (k : Fin 6) (a : AA6) (v : ℝ), aaMem u a v →
@@ -656,8 +632,8 @@ private theorem evalD2Slot1AA1Flat_sound (gQ : QR) (lmG lm : Fin 6 → Bool) (bI
             (if lm 1 then gchi1R * -(qrVal gQ : ℝ) else 0))) := fun k yk hyk => by
       cases hand : (lm 1 && lm k)
       · cases h1 : lm 1
-        · convert hmkC k yk hyk using 1; simp [h1]
-        · convert aaMem_sub (hmkC k yk hyk) (aaMem_mul hu hyk htwoDc1) using 1; simp [h1]
+        · convert hmkC k yk hyk using 1; simp []
+        · convert aaMem_sub (hmkC k yk hyk) (aaMem_mul hu hyk htwoDc1) using 1; simp []
       · simp only [Bool.and_eq_true] at hand
         have hA := haddB k _ _ (aaMem_sub hng0 (aaMem_mul hu hyk hdc1))
         convert hA using 1
@@ -740,10 +716,13 @@ theorem checkD2Slot1AA1Depth_sound (gQ : QR) (lmG lm : Fin 6 → Bool) (bIdx : F
       cases hv : boxValidB b.lo b.hi <;> simp only [hv] at hchk
       · cases hchk
       · cases he : evalD2Slot1AA1 (packConcavAA1Cfg gQ lmG cB cC) lm bIdx b with
-        | none => simp only [he, Bool.and_eq_true] at hchk; rcases box_split_mem (pickSplitDimAA
-          none b) (qrMidCompact (b.lo (pickSplitDimAA none b)) (b.hi (pickSplitDimAA none b))) hx
-          with hl | hr; exact checkD2Slot1AA1Depth_sound gQ lmG lm bIdx cB cC d _ hchk.1 x hl; exact
-          checkD2Slot1AA1Depth_sound gQ lmG lm bIdx cB cC d _ hchk.2 x hr
+        | none =>
+          simp only [he, Bool.and_eq_true] at hchk
+          rcases box_split_mem (pickSplitDimAA none b)
+            (qrMidCompact (b.lo (pickSplitDimAA none b)) (b.hi (pickSplitDimAA none b))) hx
+            with hl | hr
+          · exact checkD2Slot1AA1Depth_sound gQ lmG lm bIdx cB cC d _ hchk.1 x hl
+          · exact checkD2Slot1AA1Depth_sound gQ lmG lm bIdx cB cC d _ hchk.2 x hr
         | some r =>
           simp only [he] at hchk
           by_cases hp : aaPosB r = true
@@ -863,7 +842,7 @@ private theorem checkD2AxisAA1_reduce (gQ : QR) (lm : Fin 6 → Bool) (cB cC : Q
       refine ⟨-caaD2Target gQ lm' bIdx' cB (Function.update x' 1 t) / Real.sqrt (deltaXY
         (Function.update x' 1 t)), ?_, ?_⟩
       · have hd2 := caaDeriv2_hasDerivAt_y1 gQ lm' bIdx' cB (Function.update x' 1 t) (hpos_t t ht)
-        hD hUa hUb
+          hD hUa hUb
         have heq_f : (fun s => caaDeriv1 gQ lm' bIdx' cB (Function.update (Function.update x' 1 t) 1
           s)) = f' := by
           funext s; simp only [f', Function.update_idem]
@@ -983,7 +962,7 @@ private theorem siDX4_mem {x0 x1 x2 x3 x4 x5 : SI} {v0 v1 v2 v3 v4 v5 : ℝ}
 private theorem siDihPerm56_mem {d yk inv2sD res : SI} {dv yv D : ℝ}
     (hok : siDihPerm56 d yk inv2sD = some res)
     (hd : siMem d dv) (hy : siMem yk yv) (hinvD : siMem inv2sD (Real.sqrt D + Real.sqrt D)⁻¹)
-    (hD : 0 < D) :
+    (_hD : 0 < D) :
     siMem res (Real.pi / 2 + Real.arctan (-dv / Real.sqrt (4 * (yv * yv) * D))) := by
   unfold siDihPerm56 at hok
   cases hiy : siInvPos56K yk with
@@ -1310,9 +1289,21 @@ private theorem d2Slot1_pt_v4 {gQ : QR} {lm : Fin 6 → Bool} {bIdx : Fin 6} {cB
     unfold caaCoef
     have h1 : lm k = lm (p k) := by
       rcases hlm with ⟨h02, h03, h05⟩
-      rcases hp with rfl | rfl | rfl <;> fin_cases k <;> simp [vec6, h02] <;>
-        first | exact h02.symm.trans h03 | exact h03.symm.trans h02 | exact h02.symm.trans h05 |
-          exact h05.symm.trans h02 | exact h03.symm.trans h05 | exact h05.symm.trans h03
+      rcases hp with rfl | rfl | rfl <;> fin_cases k <;>
+        first
+        | rfl
+        | exact h02
+        | exact h02.symm
+        | exact h03
+        | exact h03.symm
+        | exact h05
+        | exact h05.symm
+        | exact h02.symm.trans h03
+        | exact h03.symm.trans h02
+        | exact h02.symm.trans h05
+        | exact h05.symm.trans h02
+        | exact h03.symm.trans h05
+        | exact h05.symm.trans h03
     have h2 : (if k = bIdx then (qrVal cB : ℝ) else 0) = (if p k = bIdx then (qrVal cB : ℝ) else 0)
       := by
       rcases hb with h0 | h1b | h4b
@@ -1525,7 +1516,7 @@ theorem d2Axis_reduce_of_ok {gQ : QR} {lm : Fin 6 → Bool} {cB cC : QR}
       refine ⟨-caaD2Target gQ lm' bIdx' cB (Function.update x' 1 t) / Real.sqrt (deltaXY
         (Function.update x' 1 t)), ?_, ?_⟩
       · have hd2' := caaDeriv2_hasDerivAt_y1 gQ lm' bIdx' cB (Function.update x' 1 t) (hpos_t t ht)
-        hD hUa hUb
+          hD hUa hUb
         have heq_f : (fun s => caaDeriv1 gQ lm' bIdx' cB (Function.update (Function.update x' 1 t) 1
           s)) = f' := by
           funext s; simp only [f', Function.update_idem]

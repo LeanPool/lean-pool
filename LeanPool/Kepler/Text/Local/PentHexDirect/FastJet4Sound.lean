@@ -193,18 +193,22 @@ private theorem j4VBPB_eq_sFullSums (pin5 : Bool) (box : SBox56)
           · simp only [↓reduceIte]
     · intro h0; simp only [j4VBPB, j4E, sFullSumsK, hw4z, hw5z, h0, fj_bool_casesOn_ite,
       fj_option_casesOn_match,
-      fj_wAbsK_zero_w, Nat.add_eq, Nat.add_zero, Nat.add_assoc]
+      fj_wAbsK_zero_w, Nat.add_eq, Nat.add_zero,
+      Nat.add_assoc]
       cases h3 : box.a.a3 <;> simp [hw3f, h3, fj_wAbsK_zero_w]
     · intro h1; simp only [j4VBPB, j4E, sFullSumsK, hw4z, hw5z, h1, fj_bool_casesOn_ite,
       fj_option_casesOn_match, hf _ _ hw0,
-      fj_wAbsK_zero_w, Nat.add_eq, Nat.add_zero, Nat.add_assoc]
+      fj_wAbsK_zero_w, Nat.add_eq, Nat.add_zero,
+      Nat.add_assoc]
       cases h3 : box.a.a3 <;> simp [hw3f, h3, fj_wAbsK_zero_w]
     · intro h2; simp only [j4VBPB, j4E, sFullSumsK, hw4z, hw5z, h2, fj_bool_casesOn_ite,
-      fj_option_casesOn_match, hf _ _ hw0, hf _ _ hw1, fj_wAbsK_zero_w, Nat.add_eq, Nat.add_zero, Nat.add_assoc]
+      fj_option_casesOn_match, hf _ _ hw0, hf _ _ hw1, fj_wAbsK_zero_w, Nat.add_eq, Nat.add_zero,
+      Nat.add_assoc]
       cases h3 : box.a.a3 <;> simp [hw3f, h3, fj_wAbsK_zero_w]
     · intro h3; simp only [j4VBPB, j4E, sFullSumsK, hw4z, hw5z, h3,
       fj_bool_casesOn_ite, hf _ _ hw0, hf _
-      _ hw1, hf _ _ hw2, fj_wAbsK_zero_w, Nat.add_eq, Nat.add_zero, Nat.add_assoc]
+      _ hw1, hf _ _ hw2, fj_wAbsK_zero_w, Nat.add_eq, Nat.add_zero,
+      Nat.add_assoc]
   · obtain ⟨hw3z, hw4z, hw5f⟩ := hwrest
     rcases hinact with ⟨ha3, ha4⟩
     have hm5 : ∀ y : SI, wAbsK box.w.w5 (Bool.casesOn box.a.a5 .zero y) = wAbsK box.w.w5 y := fun y
@@ -265,18 +269,22 @@ private theorem j4VBPB_eq_sFullSums (pin5 : Bool) (box : SBox56)
           · simp only [↓reduceIte]
     · intro h0; simp only [j4VBPB, j4E, sFullSumsK, hw3z, hw4z, h0, fj_bool_casesOn_ite,
       fj_option_casesOn_match,
-      fj_wAbsK_zero_w, Nat.add_eq, Nat.add_zero, Nat.add_assoc]
+      fj_wAbsK_zero_w, Nat.add_eq, Nat.add_zero,
+      Nat.add_assoc]
       cases h5 : box.a.a5 <;> simp [hw5f, h5, fj_wAbsK_zero_w]
     · intro h1; simp only [j4VBPB, j4E, sFullSumsK, hw3z, hw4z, h1, fj_bool_casesOn_ite,
       fj_option_casesOn_match, hf _ _ hw0,
-      fj_wAbsK_zero_w, Nat.add_eq, Nat.add_zero, Nat.add_assoc]
+      fj_wAbsK_zero_w, Nat.add_eq, Nat.add_zero,
+      Nat.add_assoc]
       cases h5 : box.a.a5 <;> simp [hw5f, h5, fj_wAbsK_zero_w]
     · intro h2; simp only [j4VBPB, j4E, sFullSumsK, hw3z, hw4z, h2, fj_bool_casesOn_ite,
-      fj_option_casesOn_match, hf _ _ hw0, hf _ _ hw1, fj_wAbsK_zero_w, Nat.add_eq, Nat.add_zero, Nat.add_assoc]
+      fj_option_casesOn_match, hf _ _ hw0, hf _ _ hw1, fj_wAbsK_zero_w, Nat.add_eq, Nat.add_zero,
+      Nat.add_assoc]
       cases h5 : box.a.a5 <;> simp [hw5f, h5, fj_wAbsK_zero_w]
     · intro h5; simp only [j4VBPB, j4E, sFullSumsK, row5SumK, hw3z, hw4z, h5,
       fj_bool_casesOn_ite, hf _ _ hw0, hf _
-      _ hw1, hf _ _ hw2, fj_wAbsK_zero_w, Nat.add_eq, Nat.add_zero, Nat.add_assoc]
+      _ hw1, hf _ _ hw2, fj_wAbsK_zero_w, Nat.add_eq, Nat.add_zero,
+      Nat.add_assoc]
 
 private theorem j4PB_eq_sFullSums (pin5 : Bool) (box : SBox56)
     (hinact : if pin5 then box.a.a3 = false ∧ box.a.a4 = false else box.a.a4 = false ∧ box.a.a5 =
@@ -484,12 +492,13 @@ private theorem j4_eqOn_mulK (pin5 : Bool) (a : SBoxA)
     refine ⟨rfl, ?_, ?_⟩
     · intro i _
       cases pin5 <;> fin_cases i <;>
-        simp only [j4ToSJet, j4MulK, j4Const, sMulJetK56K, SJet56.getG, SVec6.get, hzero] <;> rfl
+        simp only [j4ToSJet, j4MulK, j4Const, sMulJetK56K, SJet56.getG, SVec6.get, hzero]
     · intro i k hi hk
       cases pin5 <;> fin_cases i <;> fin_cases k <;> (
         simp only [SBoxA.get] at hi hk
         simp only [j4ToSJet, j4MulK, j4Const, sMulJetK56K, SJet56.getE, SHess6.get, hzero,
-          hi, hk, fj_bool_casesOn_ite, Option.getD_some] <;> rfl)
+          hi, hk, fj_bool_casesOn_ite, Option.getD_some, Option.getD_none,
+          sRow3Zero, sRow4Zero, sRow5Zero])
   | pos lo hi =>
     change SJetEqOn a (j4ToSJet pin5 a (j4MulKBody x (.pos lo hi))) _
     rw [j4_mulKBody_full]
@@ -665,7 +674,6 @@ private theorem j4_eqOn_unary_of_pb (pin5 : Bool) (box : SBox56)
         simp only [j4Unary, SHess6.get, SVec6.get, mulKGK,
           fj_bool_casesOn_ite, Bool.and_true, hi, hj,
           Option.getD_some, h0, h1, h2, h3] <;> rfl
-
   · refine ⟨rfl, ?_, ?_⟩
     · intro i hi; fin_cases i <;> simp_all [j4ToSJet, j4Unary, sUnaryJetWithPB56K, mulKGK,
       SJet56.getG, SVec6.get, SBoxA.get]
@@ -688,7 +696,8 @@ private theorem j4_eqOn_invPos (pin5 : Bool) (box : SBox56)
       r) R := by
   obtain ⟨hv, _, h0, h1, h2, h3⟩ := j4_sVBPB_toSJet pin5 box hinact haw x
   unfold j4InvPos at h
-  cases hi1 : siInvPos56K x.v <;> simp only [hi1, fj_option_casesOn_match, reduceCtorEq] at h; rename_i invV
+  cases hi1 : siInvPos56K x.v <;> simp only [hi1, fj_option_casesOn_match, reduceCtorEq] at h
+  rename_i invV
   cases hi2 : siInvPos56K (j4VBPB box.w.w0 box.w.w1 box.w.w2 (Bool.casesOn pin5 box.w.w3 box.w.w5)
     x).vb <;> simp only [hi2, reduceCtorEq] at h
   rename_i invB
@@ -1258,7 +1267,9 @@ private theorem j4_chol_eq_aux_f (vLo : Nat) (a0 a1 a2 a3 : Bool) (w0 w1 w2 w3 w
           snBracketRes p32 (snAdd (snAdd p0.1 p1.1) p2.1) (snAdd (snAdd p0.2 p1.2) p2.2)))
         let sqC (l : SN) (d : Nat) := let a := snAbs l; snNatCeilShift56 (Nat.mul (Nat.mul a a) d)
         let sh0 := Bool.casesOn a0 0 (
-          let mo := Nat.add (Nat.add (snNatCeilDiv (Nat.mul r10 w1) w0) (snNatCeilDiv (Nat.mul r20 w2) w0)) (snNatCeilDiv (Nat.mul r30 w3) w0)
+          let mo := Nat.add (Nat.add (snNatCeilDiv (Nat.mul r10 w1) w0)
+            (snNatCeilDiv (Nat.mul r20 w2) w0))
+            (snNatCeilDiv (Nat.mul r30 w3) w0)
           snNatCeilShift113
           (Nat.mul (Nat.mul (Nat.add lam0 (snSubPos (.pos (Nat.add d0 mo)) a00)) w0) w0))
         let sh1 := Bool.casesOn a1 0 (
@@ -1355,7 +1366,9 @@ private theorem j4_chol_eq_aux_t (vLo : Nat) (a0 a1 a2 a5 : Bool) (w0 w1 w2 w3 w
           snBracketRes p52 (snAdd (snAdd p0.1 p1.1) p2.1) (snAdd (snAdd p0.2 p1.2) p2.2)))
         let sqC (l : SN) (d : Nat) := let a := snAbs l; snNatCeilShift56 (Nat.mul (Nat.mul a a) d)
         let sh0 := Bool.casesOn a0 0 (
-          let mo := Nat.add (Nat.add (snNatCeilDiv (Nat.mul r10 w1) w0) (snNatCeilDiv (Nat.mul r20 w2) w0)) (snNatCeilDiv (Nat.mul r50 w5) w0)
+          let mo := Nat.add (Nat.add (snNatCeilDiv (Nat.mul r10 w1) w0)
+            (snNatCeilDiv (Nat.mul r20 w2) w0))
+            (snNatCeilDiv (Nat.mul r50 w5) w0)
           snNatCeilShift113
           (Nat.mul (Nat.mul (Nat.add lam0 (snSubPos (.pos (Nat.add d0 mo)) a00)) w0) w0))
         let sh1 := Bool.casesOn a1 0 (
@@ -1572,13 +1585,13 @@ theorem j4CheckMonoDir_eq (pin5 : Bool) (box : SBox56)
       box.w.w2 box.w.w3 r).p3 := fun h => (h3 h).2
     fin_cases dim
     · cases h : box.a.a0 <;> simp only [h, hp0, Nat.ble, Nat.beq,
-      fj_bool_casesOn_ite] <;> rfl
+      fj_bool_casesOn_ite]; rfl
     · cases h : box.a.a1 <;> simp only [h, hp1, Nat.ble, Nat.beq,
-      fj_bool_casesOn_ite] <;> rfl
+      fj_bool_casesOn_ite]; rfl
     · cases h : box.a.a2 <;> simp only [h, hp2, Nat.ble, Nat.beq,
-      fj_bool_casesOn_ite] <;> rfl
+      fj_bool_casesOn_ite]; rfl
     · cases h : box.a.a3 <;> simp only [h, hp3, Nat.ble, Nat.beq,
-      fj_bool_casesOn_ite] <;> rfl
+      fj_bool_casesOn_ite]; rfl
     · simp [Nat.ble, Nat.beq, hinact.1]
     · simp [Nat.ble, Nat.beq, hinact.2]
   · have hp0 : box.a.a0 = true → (sPB56 box (j4ToSJet true box.a r)).p0 = (j4VBPB box.w.w0 box.w.w1
@@ -1591,11 +1604,11 @@ theorem j4CheckMonoDir_eq (pin5 : Bool) (box : SBox56)
       box.w.w2 box.w.w5 r).p3 := fun h => (h3 h).2
     fin_cases dim
     · cases h : box.a.a0 <;> simp only [h, hp0, Nat.ble, Nat.beq,
-      fj_bool_casesOn_ite] <;> rfl
+      fj_bool_casesOn_ite]; rfl
     · cases h : box.a.a1 <;> simp only [h, hp1, Nat.ble, Nat.beq,
-      fj_bool_casesOn_ite] <;> rfl
+      fj_bool_casesOn_ite]; rfl
     · cases h : box.a.a2 <;> simp only [h, hp2, Nat.ble, Nat.beq,
-      fj_bool_casesOn_ite] <;> rfl
+      fj_bool_casesOn_ite]; rfl
     · simp [Nat.ble, Nat.beq, hinact.1]
     · simp [Nat.ble, Nat.beq, hinact.2]
     · cases h : box.a.a5 <;> simp only [h, hp5, Nat.ble, Nat.beq,
@@ -1761,17 +1774,16 @@ theorem checkPhTree4_eq_direct (pin5 : Bool)
           intro i hi; by_cases h : i = dim; · subst h; cases toHi <;> simp only [boxPinFace,
             ↓reduceIte] <;> exact (OxCompact.qrVal_le _ _).mpr le_rfl
           · simpa [boxPinFace, h] using hv i hi
-        simp only [checkPhTree4, checkPhTreeDirect, List.map_cons, List.map_nil, hv,
-          fj_bool_casesOn_ite, ↓reduceIte]
+        simp only [checkPhTree4, checkPhTreeDirect, List.map_cons, List.map_nil, hv]
         cases he : ev (mkSBox56 cur) tags sqrts with
         | none => simp [checkPhMonoStepDirect, hv, he]
         | some r =>
           have hm := j4CheckMonoDir_eq pin5 (mkSBox56 cur) hinact (fj_w_zero_of_a_false cur) r dim
             toHi
-          simp only [checkPhMonoStepDirect, hv, he, Option.map_some, fj_bool_casesOn_ite,
-            ↓reduceIte, ← hm]
+          simp only [checkPhMonoStepDirect, hv, he, Option.map_some,
+            ← hm]
           by_cases hmd : j4CheckMonoDir pin5 (mkSBox56 cur) r dim toHi = true
-          · simp only [hmd, Bool.false_eq_true, ↓reduceIte]; exact ih _ _ hv' (fj_inact_pin pin5 cur
+          · simp only [hmd, ↓reduceIte]; exact ih _ _ hv' (fj_inact_pin pin5 cur
             dim toHi hinact hv)
           · simp only [hmd, Bool.false_eq_true, ↓reduceIte]
   | concaveSplit dim tags sqrts loChild hiChild ihLo ihHi =>
@@ -1782,41 +1794,269 @@ theorem checkPhTree4_eq_direct (pin5 : Bool)
       | cons _ _ => simp [checkPhTree4, checkPhTreeDirect]
       | nil =>
         have hstep : (Bool.casesOn (boxValidB cur.lo cur.hi) false
-            (let box := mkSBox56 cur; match ev box tags sqrts with | some root => j4CheckConcave
-              pin5 box root dim | none => false)) =
+            (let box := mkSBox56 cur
+             match ev box tags sqrts with
+             | some root => j4CheckConcave pin5 box root dim
+             | none => false)) =
             checkPhConcaveStepDirect (fun box t s => (ev box t s).map (j4ToSJet pin5 box.a)) cur dim
               tags sqrts := by
-          simp only [checkPhConcaveStepDirect, hv, fj_bool_casesOn_ite, ↓reduceIte]
-          cases ev (mkSBox56 cur) tags sqrts with | none => rfl | some r => exact j4CheckConcave_eq
-            pin5 _ hinact r dim
+          simp only [checkPhConcaveStepDirect, hv]
+          cases ev (mkSBox56 cur) tags sqrts with
+          | none => rfl
+          | some r => exact j4CheckConcave_eq pin5 _ hinact r dim
         have hvLo : boxValidB (boxPinFace cur dim false).lo (boxPinFace cur dim false).hi = true :=
           by
           simp only [OxCompact.boxValidB, List.all_eq_true] at hv ⊢
-          intro i hi; by_cases h : i = dim; · subst h; simp only [boxPinFace, ↓reduceIte]; exact
-            (OxCompact.qrVal_le _ _).mpr le_rfl
+          intro i hi
+          by_cases h : i = dim
+          · subst h
+            simp only [boxPinFace, ↓reduceIte]
+            exact (OxCompact.qrVal_le _ _).mpr le_rfl
           · simpa [boxPinFace, h] using hv i hi
         have hvHi : boxValidB (boxPinFace cur dim true).lo (boxPinFace cur dim true).hi = true := by
           simp only [OxCompact.boxValidB, List.all_eq_true] at hv ⊢
-          intro i hi; by_cases h : i = dim; · subst h; simp only [boxPinFace, ↓reduceIte]; exact
-            (OxCompact.qrVal_le _ _).mpr le_rfl
+          intro i hi
+          by_cases h : i = dim
+          · subst h
+            simp only [boxPinFace, ↓reduceIte]
+            exact (OxCompact.qrVal_le _ _).mpr le_rfl
           · simpa [boxPinFace, h] using hv i hi
-        simp only [checkPhTree4, checkPhTreeDirect, List.map_cons, List.map_nil, hv,
-          fj_bool_casesOn_ite, ↓reduceIte]
+        simp only [checkPhTree4, checkPhTreeDirect, List.map_cons, List.map_nil, hv]
         cases he : ev (mkSBox56 cur) tags sqrts with
         | none => simp [checkPhConcaveStepDirect, hv, he]
         | some r =>
           have hc := j4CheckConcave_eq pin5 (mkSBox56 cur) hinact r dim
-          simp only [checkPhConcaveStepDirect, hv, he, Option.map_some, fj_bool_casesOn_ite,
-            ↓reduceIte, ← hc]
+          simp only [checkPhConcaveStepDirect, hv, he, Option.map_some,
+            ← hc]
           by_cases hcc : j4CheckConcave pin5 (mkSBox56 cur) r dim = true
-          · simp only [hcc, Bool.false_eq_true, ↓reduceIte]; rw [ihLo _ _ hvLo (fj_inact_pin pin5
+          · simp only [hcc, ↓reduceIte]; rw [ihLo _ _ hvLo (fj_inact_pin pin5
             cur dim false hinact hv), ihHi _ _ hvHi (fj_inact_pin pin5 cur dim true hinact hv)];
             simp only [List.map_cons, List.map_nil]
-          · simp only [hcc, Bool.false_eq_true, ↓reduceIte, List.map_cons, List.map_nil]
+          · simp only [hcc, Bool.false_eq_true, ↓reduceIte]
   | symPrune _ _ => rfl
   | guardPrune => rfl
 
 /-! ## Common 4D Analytic Geometry Soundness & Public Wrappers -/
+
+private theorem j4TetraPreAxis3_delta_eqOn (box : SBox56)
+    (h4 : box.a.a4 = false) (h5 : box.a.a5 = false) :
+    SJetEqOn box.a (j4ToSJet false box.a (j4TetraPreAxis3 box).delta)
+      ((mkTetraPre56 box).delta) := by
+  refine ⟨rfl, ?_, ?_⟩
+  · intro i hi
+    fin_cases i <;> (
+      simp only [SBoxA.get, h4, h5] at hi
+      first
+      | exact Bool.noConfusion hi
+      | (dsimp only [j4ToSJet, j4TetraPreAxis3, mkTetraPre56, SJet56.getG, SVec6.get]
+         try simp only [hi, h4, h5, ↓reduceIte, Bool.false_eq_true, fj_bool_casesOn_ite]))
+  · intro i j hi hj
+    fin_cases i <;> fin_cases j <;> (
+      simp only [SBoxA.get, h4, h5] at hi hj
+      first
+      | exact Bool.noConfusion hi
+      | exact Bool.noConfusion hj
+      | (dsimp only [j4ToSJet, j4TetraPreAxis3, mkTetraPre56, SJet56.getE, SHess6.get]
+         simp only [Option.getD_some, hi, hj, h4, h5, Bool.true_and, Bool.and_true,
+           ↓reduceIte, Bool.false_eq_true, fj_bool_casesOn_ite]))
+
+private theorem j4TetraPreAxis3_eulerA2_eqOn (box : SBox56)
+    (h4 : box.a.a4 = false) (h5 : box.a.a5 = false) :
+    SJetEqOn box.a (j4ToSJet false box.a (j4TetraPreAxis3 box).eulerA2)
+      (mkEulerA2Jet56 box.a (mkTetraPre56 box)) := by
+  refine ⟨rfl, ?_, ?_⟩
+  · intro i hi
+    fin_cases i <;> (
+      simp only [SBoxA.get, h4, h5] at hi
+      first
+      | exact Bool.noConfusion hi
+      | (dsimp only [j4ToSJet, j4TetraPreAxis3, mkEulerA2Jet56, mkTetraPre56, SJet56.getG, SVec6.get]
+         try simp only [hi, h4, h5, ↓reduceIte, Bool.false_eq_true, fj_bool_casesOn_ite]))
+  · intro i j hi hj
+    fin_cases i <;> fin_cases j <;> (
+      simp only [SBoxA.get, h4, h5] at hi hj
+      first
+      | exact Bool.noConfusion hi
+      | exact Bool.noConfusion hj
+      | (dsimp only [j4ToSJet, j4TetraPreAxis3, mkEulerA2Jet56, mkTetraPre56, SJet56.getE, SHess6.get]
+         simp only [Option.getD_some, hi, hj, h4, h5, Bool.true_and, Bool.and_true,
+           ↓reduceIte, Bool.false_eq_true, fj_bool_casesOn_ite]))
+
+private theorem j4TetraPreAxis3_dih0_eqOn (box : SBox56)
+    (h4 : box.a.a4 = false) (h5 : box.a.a5 = false) :
+    SJetEqOn box.a (j4ToSJet false box.a (j4TetraPreAxis3 box).dih0)
+      (mkD4Jet0 box.a (mkTetraPre56 box)) := by
+  refine ⟨rfl, ?_, ?_⟩
+  · intro i hi
+    fin_cases i <;> (
+      simp only [SBoxA.get, h4, h5] at hi
+      first
+      | exact Bool.noConfusion hi
+      | (dsimp only [j4ToSJet, j4TetraPreAxis3, mkD4Jet0, mkTetraPre56, SJet56.getG, SVec6.get]
+         try simp only [hi, h4, h5, ↓reduceIte, Bool.false_eq_true, fj_bool_casesOn_ite]))
+  · intro i j hi hj
+    fin_cases i <;> fin_cases j <;> (
+      simp only [SBoxA.get, h4, h5] at hi hj
+      first
+      | exact Bool.noConfusion hi
+      | exact Bool.noConfusion hj
+      | (dsimp only [j4ToSJet, j4TetraPreAxis3, mkD4Jet0, mkTetraPre56, SJet56.getE, SHess6.get]
+         simp only [Option.getD_some, hi, hj, h4, h5, Bool.true_and, Bool.and_true,
+           ↓reduceIte, Bool.false_eq_true, fj_bool_casesOn_ite]))
+
+private theorem j4TetraPreAxis3_dih1_eqOn (box : SBox56)
+    (h4 : box.a.a4 = false) (h5 : box.a.a5 = false) :
+    SJetEqOn box.a (j4ToSJet false box.a (j4TetraPreAxis3 box).dih1)
+      (mkD4Jet1 box.a (mkTetraPre56 box)) := by
+  refine ⟨rfl, ?_, ?_⟩
+  · intro i hi
+    fin_cases i <;> (
+      simp only [SBoxA.get, h4, h5] at hi
+      first
+      | exact Bool.noConfusion hi
+      | (dsimp only [j4ToSJet, j4TetraPreAxis3, mkD4Jet1, mkTetraPre56, SJet56.getG, SVec6.get]
+         try simp only [hi, h4, h5, ↓reduceIte, Bool.false_eq_true, fj_bool_casesOn_ite]))
+  · intro i j hi hj
+    fin_cases i <;> fin_cases j <;> (
+      simp only [SBoxA.get, h4, h5] at hi hj
+      first
+      | exact Bool.noConfusion hi
+      | exact Bool.noConfusion hj
+      | (dsimp only [j4ToSJet, j4TetraPreAxis3, mkD4Jet1, mkTetraPre56, SJet56.getE, SHess6.get]
+         simp only [Option.getD_some, hi, hj, h4, h5, Bool.true_and, Bool.and_true,
+           ↓reduceIte, Bool.false_eq_true, fj_bool_casesOn_ite]))
+
+private theorem j4TetraPreAxis3_dih2_eqOn (box : SBox56)
+    (h4 : box.a.a4 = false) (h5 : box.a.a5 = false) :
+    SJetEqOn box.a (j4ToSJet false box.a (j4TetraPreAxis3 box).dih2)
+      (mkD4Jet2 box.a (mkTetraPre56 box)) := by
+  refine ⟨rfl, ?_, ?_⟩
+  · intro i hi
+    fin_cases i <;> (
+      simp only [SBoxA.get, h4, h5] at hi
+      first
+      | exact Bool.noConfusion hi
+      | (dsimp only [j4ToSJet, j4TetraPreAxis3, mkD4Jet2, mkTetraPre56, SJet56.getG, SVec6.get]
+         try simp only [hi, h4, h5, ↓reduceIte, Bool.false_eq_true, fj_bool_casesOn_ite]))
+  · intro i j hi hj
+    fin_cases i <;> fin_cases j <;> (
+      simp only [SBoxA.get, h4, h5] at hi hj
+      first
+      | exact Bool.noConfusion hi
+      | exact Bool.noConfusion hj
+      | (dsimp only [j4ToSJet, j4TetraPreAxis3, mkD4Jet2, mkTetraPre56, SJet56.getE, SHess6.get]
+         simp only [Option.getD_some, hi, hj, h4, h5, Bool.true_and, Bool.and_true,
+           ↓reduceIte, Bool.false_eq_true, fj_bool_casesOn_ite]))
+
+private theorem j4TetraPreAxis5_delta_eqOn (box : SBox56)
+    (h3 : box.a.a3 = false) (h4 : box.a.a4 = false) :
+    SJetEqOn box.a (j4ToSJet true box.a (j4TetraPreAxis5 box).delta)
+      ((mkTetraPre56 box).delta) := by
+  refine ⟨rfl, ?_, ?_⟩
+  · intro i hi
+    fin_cases i <;> (
+      simp only [SBoxA.get, h3, h4] at hi
+      first
+      | exact Bool.noConfusion hi
+      | (dsimp only [j4ToSJet, j4TetraPreAxis5, mkTetraPre56, SJet56.getG, SVec6.get]
+         try simp only [hi, h3, h4, ↓reduceIte, Bool.false_eq_true, fj_bool_casesOn_ite]))
+  · intro i j hi hj
+    fin_cases i <;> fin_cases j <;> (
+      simp only [SBoxA.get, h3, h4] at hi hj
+      first
+      | exact Bool.noConfusion hi
+      | exact Bool.noConfusion hj
+      | (dsimp only [j4ToSJet, j4TetraPreAxis5, mkTetraPre56, SJet56.getE, SHess6.get]
+         simp only [Option.getD_some, hi, hj, h3, h4, Bool.true_and, Bool.and_true,
+           ↓reduceIte, Bool.false_eq_true, fj_bool_casesOn_ite]))
+
+private theorem j4TetraPreAxis5_eulerA2_eqOn (box : SBox56)
+    (h3 : box.a.a3 = false) (h4 : box.a.a4 = false) :
+    SJetEqOn box.a (j4ToSJet true box.a (j4TetraPreAxis5 box).eulerA2)
+      (mkEulerA2Jet56 box.a (mkTetraPre56 box)) := by
+  refine ⟨rfl, ?_, ?_⟩
+  · intro i hi
+    fin_cases i <;> (
+      simp only [SBoxA.get, h3, h4] at hi
+      first
+      | exact Bool.noConfusion hi
+      | (dsimp only [j4ToSJet, j4TetraPreAxis5, mkEulerA2Jet56, mkTetraPre56, SJet56.getG, SVec6.get]
+         try simp only [hi, h3, h4, ↓reduceIte, Bool.false_eq_true, fj_bool_casesOn_ite]))
+  · intro i j hi hj
+    fin_cases i <;> fin_cases j <;> (
+      simp only [SBoxA.get, h3, h4] at hi hj
+      first
+      | exact Bool.noConfusion hi
+      | exact Bool.noConfusion hj
+      | (dsimp only [j4ToSJet, j4TetraPreAxis5, mkEulerA2Jet56, mkTetraPre56, SJet56.getE, SHess6.get]
+         simp only [Option.getD_some, hi, hj, h3, h4, Bool.true_and, Bool.and_true,
+           ↓reduceIte, Bool.false_eq_true, fj_bool_casesOn_ite]))
+
+private theorem j4TetraPreAxis5_dih0_eqOn (box : SBox56)
+    (h3 : box.a.a3 = false) (h4 : box.a.a4 = false) :
+    SJetEqOn box.a (j4ToSJet true box.a (j4TetraPreAxis5 box).dih0)
+      (mkD4Jet0 box.a (mkTetraPre56 box)) := by
+  refine ⟨rfl, ?_, ?_⟩
+  · intro i hi
+    fin_cases i <;> (
+      simp only [SBoxA.get, h3, h4] at hi
+      first
+      | exact Bool.noConfusion hi
+      | (dsimp only [j4ToSJet, j4TetraPreAxis5, mkD4Jet0, mkTetraPre56, SJet56.getG, SVec6.get]
+         try simp only [hi, h3, h4, ↓reduceIte, Bool.false_eq_true, fj_bool_casesOn_ite]))
+  · intro i j hi hj
+    fin_cases i <;> fin_cases j <;> (
+      simp only [SBoxA.get, h3, h4] at hi hj
+      first
+      | exact Bool.noConfusion hi
+      | exact Bool.noConfusion hj
+      | (dsimp only [j4ToSJet, j4TetraPreAxis5, mkD4Jet0, mkTetraPre56, SJet56.getE, SHess6.get]
+         simp only [Option.getD_some, hi, hj, h3, h4, Bool.true_and, Bool.and_true,
+           ↓reduceIte, Bool.false_eq_true, fj_bool_casesOn_ite]))
+
+private theorem j4TetraPreAxis5_dih1_eqOn (box : SBox56)
+    (h3 : box.a.a3 = false) (h4 : box.a.a4 = false) :
+    SJetEqOn box.a (j4ToSJet true box.a (j4TetraPreAxis5 box).dih1)
+      (mkD4Jet1 box.a (mkTetraPre56 box)) := by
+  refine ⟨rfl, ?_, ?_⟩
+  · intro i hi
+    fin_cases i <;> (
+      simp only [SBoxA.get, h3, h4] at hi
+      first
+      | exact Bool.noConfusion hi
+      | (dsimp only [j4ToSJet, j4TetraPreAxis5, mkD4Jet1, mkTetraPre56, SJet56.getG, SVec6.get]
+         try simp only [hi, h3, h4, ↓reduceIte, Bool.false_eq_true, fj_bool_casesOn_ite]))
+  · intro i j hi hj
+    fin_cases i <;> fin_cases j <;> (
+      simp only [SBoxA.get, h3, h4] at hi hj
+      first
+      | exact Bool.noConfusion hi
+      | exact Bool.noConfusion hj
+      | (dsimp only [j4ToSJet, j4TetraPreAxis5, mkD4Jet1, mkTetraPre56, SJet56.getE, SHess6.get]
+         simp only [Option.getD_some, hi, hj, h3, h4, Bool.true_and, Bool.and_true,
+           ↓reduceIte, Bool.false_eq_true, fj_bool_casesOn_ite]))
+
+private theorem j4TetraPreAxis5_dih2_eqOn (box : SBox56)
+    (h3 : box.a.a3 = false) (h4 : box.a.a4 = false) :
+    SJetEqOn box.a (j4ToSJet true box.a (j4TetraPreAxis5 box).dih2)
+      (mkD4Jet2 box.a (mkTetraPre56 box)) := by
+  refine ⟨rfl, ?_, ?_⟩
+  · intro i hi
+    fin_cases i <;> (
+      simp only [SBoxA.get, h3, h4] at hi
+      first
+      | exact Bool.noConfusion hi
+      | (dsimp only [j4ToSJet, j4TetraPreAxis5, mkD4Jet2, mkTetraPre56, SJet56.getG, SVec6.get]
+         try simp only [hi, h3, h4, ↓reduceIte, Bool.false_eq_true, fj_bool_casesOn_ite]))
+  · intro i j hi hj
+    fin_cases i <;> fin_cases j <;> (
+      simp only [SBoxA.get, h3, h4] at hi hj
+      first
+      | exact Bool.noConfusion hi
+      | exact Bool.noConfusion hj
+      | (dsimp only [j4ToSJet, j4TetraPreAxis5, mkD4Jet2, mkTetraPre56, SJet56.getE, SHess6.get]
+         simp only [Option.getD_some, hi, hj, h3, h4, Bool.true_and, Bool.and_true,
+           ↓reduceIte, Bool.false_eq_true, fj_bool_casesOn_ite]))
 
 private theorem j4_geom_sound (pin5 : Bool) {b : CBox6} (hb : V2Sound.SBoxOk (mkSBox56 b) b)
     (hinact : if pin5 then (mkSBox56 b).a.a3 = false ∧ (mkSBox56 b).a.a4 = false
@@ -1903,7 +2143,7 @@ private theorem j4_geom_sound (pin5 : Bool) {b : CBox6} (hb : V2Sound.SBoxOk (mk
     cases hdi : j4InvPos box.w.w0 box.w.w1 box.w.w2 w3 den with
     | none => simp [hdi] at hdih
     | some invDen =>
-      simp [hdi] at hdih
+      simp only [hdi, fj_option_casesOn_match] at hdih
       obtain ⟨Ri, hRi, hEqI⟩ := j4_eqOn_invPos pin5 box hinact haw hdi
       have hInvD := sActiveEncl_of_eqOn (j4ToSJet_isFull _ _ _) (j4ToSJet_hess_rows _ _ hinact _)
         hEqI
@@ -1919,7 +2159,7 @@ private theorem j4_geom_sound (pin5 : Bool) {b : CBox6} (hb : V2Sound.SBoxOk (mk
           exact V2Sound.sActiveEncl_mulS hb hNegD hInvD)
       have hTeq : ∀ x, (0 - fd4 x) * (fDen x)⁻¹ = -(fd4 x) * (fDen x)⁻¹ := fun _ => by ring
       by_cases ht0 : Nat.beq tag 0 = true
-      · simp [ht0] at hdih; subst hdih
+      · simp only [ht0, Option.some.injEq] at hdih; subst hdih
         obtain ⟨Ra, hRa, hEqA⟩ := j4_eqOn_atan pin5 box hinact haw t
         have hA := sActiveEncl_of_eqOn (j4ToSJet_isFull _ _ _) (j4ToSJet_hess_rows _ _ hinact _)
           hEqA
@@ -1936,7 +2176,7 @@ private theorem j4_geom_sound (pin5 : Bool) {b : CBox6} (hb : V2Sound.SBoxOk (mk
           cases h1m : j4InvPos box.w.w0 box.w.w1 box.w.w2 w3 (j4AddK (j4Neg t) siOne56) with
           | none => simp [h1m] at hdih
           | some inv1mt =>
-            simp [h1m] at hdih; subst hdih
+            simp only [h1m, Option.some.injEq] at hdih; subst hdih
             have hNegT := sActiveEncl_of_eqOn (j4ToSJet_isFull _ _ _) (j4ToSJet_hess_rows _ _ hinact
               _)
               (j4_eqOn_neg pin5 box.a hinact t) (by
@@ -1981,7 +2221,7 @@ private theorem j4_geom_sound (pin5 : Bool) {b : CBox6} (hb : V2Sound.SBoxOk (mk
           cases h1p : j4InvPos box.w.w0 box.w.w1 box.w.w2 w3 (j4AddK t siOne56) with
           | none => simp [h1p] at hdih
           | some invtp1 =>
-            simp [h1p] at hdih; subst hdih
+            simp only [h1p, Option.some.injEq] at hdih; subst hdih
             have htp1 := sActiveEncl_of_eqOn (j4ToSJet_isFull _ _ _) (j4ToSJet_hess_rows _ _ hinact
               _)
               (j4_eqOn_addK pin5 box.a hinact t siOne56) (by
@@ -2110,75 +2350,23 @@ theorem euler4_1AEar_pos_j4 (c0 : OxI.QR) (c0Eff : SI)
         j4_geom_sound false hb hin hsq hinv hd0 hd1 hd2
           (sActiveEncl_of_eqOn (Y := (mkTetraPre56 box).delta) (j4ToSJet_isFull _ _ _)
             (j4ToSJet_hess_rows _ _ hin _)
-            ⟨rfl, fun i hi => by
-              dsimp only [box] at hi ha4c ha5c ⊢
-              fin_cases i <;> (simp only [SBoxA.get, ha4c, ha5c] at hi
-                first
-                | exact Bool.noConfusion hi
-                | (dsimp only [j4ToSJet, mkTetraPre56, SJet56.getG, SVec6.get]
-                   try simp only [hi, ha4c, ha5c, ↓reduceIte, Bool.false_eq_true, fj_bool_casesOn_ite])),
-                  fun i j hi hj => by dsimp only [box] at hi hj ha4c ha5c ⊢; fin_cases i <;>
-                    fin_cases j <;> (simp only [SBoxA.get, ha4c, ha5c] at hi hj; first | exact
-                    Bool.noConfusion hi | exact Bool.noConfusion hj | (dsimp only [j4ToSJet,
-                    mkTetraPre56, SJet56.getE, SHess6.get]; simp only [Option.getD_some, hi, hj,
-                    ha4c, ha5c, Bool.true_and, Bool.and_true, ↓reduceIte, Bool.false_eq_true,
-                    fj_bool_casesOn_ite]))⟩
+            (j4TetraPreAxis3_delta_eqOn box ha4c ha5c)
             hDel0)
           (sActiveEncl_of_eqOn (Y := mkEulerA2Jet56 box.a (mkTetraPre56 box)) (j4ToSJet_isFull _ _
             _) (j4ToSJet_hess_rows _ _ hin _)
-            ⟨rfl, fun i hi => by
-              dsimp only [box] at hi ha4c ha5c ⊢
-              fin_cases i <;> (simp only [SBoxA.get, ha4c, ha5c] at hi; first | exact Bool.noConfusion hi | (dsimp only
-              [j4ToSJet, mkEulerA2Jet56, mkTetraPre56, SJet56.getG, SVec6.get]; try simp only [hi,
-              ha4c, ha5c, ↓reduceIte, Bool.false_eq_true, fj_bool_casesOn_ite])),
-                  fun i j hi hj => by dsimp only [box] at hi hj ha4c ha5c ⊢; fin_cases i <;>
-                    fin_cases j <;> (simp only [SBoxA.get, ha4c, ha5c] at hi hj; first | exact
-                    Bool.noConfusion hi | exact Bool.noConfusion hj | (dsimp only [j4ToSJet,
-                    mkEulerA2Jet56, mkTetraPre56, SJet56.getE, SHess6.get]; simp only
-                    [Option.getD_some, hi, hj, ha4c, ha5c, Bool.true_and, Bool.and_true, ↓reduceIte,
-                    Bool.false_eq_true, fj_bool_casesOn_ite]))⟩
+            (j4TetraPreAxis3_eulerA2_eqOn box ha4c ha5c)
             hEA20)
           (sActiveEncl_of_eqOn (Y := mkD4Jet0 box.a (mkTetraPre56 box)) (j4ToSJet_isFull _ _ _)
             (j4ToSJet_hess_rows _ _ hin _)
-            ⟨rfl, fun i hi => by
-              dsimp only [box] at hi ha4c ha5c ⊢
-              fin_cases i <;> (simp only [SBoxA.get, ha4c, ha5c] at hi; first | exact Bool.noConfusion hi | (dsimp only
-              [j4ToSJet, mkD4Jet0, mkTetraPre56, SJet56.getG, SVec6.get]; try simp only [hi, ha4c,
-              ha5c, ↓reduceIte, Bool.false_eq_true, fj_bool_casesOn_ite])),
-                  fun i j hi hj => by dsimp only [box] at hi hj ha4c ha5c ⊢; fin_cases i <;>
-                    fin_cases j <;> (simp only [SBoxA.get, ha4c, ha5c] at hi hj; first | exact
-                    Bool.noConfusion hi | exact Bool.noConfusion hj | (dsimp only [j4ToSJet,
-                    mkD4Jet0, mkTetraPre56, SJet56.getE, SHess6.get]; simp only [Option.getD_some,
-                    hi, hj, ha4c, ha5c, Bool.true_and, Bool.and_true, ↓reduceIte,
-                    Bool.false_eq_true, fj_bool_casesOn_ite]))⟩
+            (j4TetraPreAxis3_dih0_eqOn box ha4c ha5c)
             hD4_00)
           (sActiveEncl_of_eqOn (Y := mkD4Jet1 box.a (mkTetraPre56 box)) (j4ToSJet_isFull _ _ _)
             (j4ToSJet_hess_rows _ _ hin _)
-            ⟨rfl, fun i hi => by
-              dsimp only [box] at hi ha4c ha5c ⊢
-              fin_cases i <;> (simp only [SBoxA.get, ha4c, ha5c] at hi; first | exact Bool.noConfusion hi | (dsimp only
-              [j4ToSJet, mkD4Jet1, mkTetraPre56, SJet56.getG, SVec6.get]; try simp only [hi, ha4c,
-              ha5c, ↓reduceIte, Bool.false_eq_true, fj_bool_casesOn_ite])),
-                  fun i j hi hj => by dsimp only [box] at hi hj ha4c ha5c ⊢; fin_cases i <;>
-                    fin_cases j <;> (simp only [SBoxA.get, ha4c, ha5c] at hi hj; first | exact
-                    Bool.noConfusion hi | exact Bool.noConfusion hj | (dsimp only [j4ToSJet,
-                    mkD4Jet1, mkTetraPre56, SJet56.getE, SHess6.get]; simp only [Option.getD_some,
-                    hi, hj, ha4c, ha5c, Bool.true_and, Bool.and_true, ↓reduceIte,
-                    Bool.false_eq_true, fj_bool_casesOn_ite]))⟩
+            (j4TetraPreAxis3_dih1_eqOn box ha4c ha5c)
             hD4_10)
           (sActiveEncl_of_eqOn (Y := mkD4Jet2 box.a (mkTetraPre56 box)) (j4ToSJet_isFull _ _ _)
             (j4ToSJet_hess_rows _ _ hin _)
-            ⟨rfl, fun i hi => by
-              dsimp only [box] at hi ha4c ha5c ⊢
-              fin_cases i <;> (simp only [SBoxA.get, ha4c, ha5c] at hi; first | exact Bool.noConfusion hi | (dsimp only
-              [j4ToSJet, mkD4Jet2, mkTetraPre56, SJet56.getG, SVec6.get]; try simp only [hi, ha4c,
-              ha5c, ↓reduceIte, Bool.false_eq_true, fj_bool_casesOn_ite])),
-                  fun i j hi hj => by dsimp only [box] at hi hj ha4c ha5c ⊢; fin_cases i <;>
-                    fin_cases j <;> (simp only [SBoxA.get, ha4c, ha5c] at hi hj; first | exact
-                    Bool.noConfusion hi | exact Bool.noConfusion hj | (dsimp only [j4ToSJet,
-                    mkD4Jet2, mkTetraPre56, SJet56.getE, SHess6.get]; simp only [Option.getD_some,
-                    hi, hj, ha4c, ha5c, Bool.true_and, Bool.and_true, ↓reduceIte,
-                    Bool.false_eq_true, fj_bool_casesOn_ite]))⟩
+            (j4TetraPreAxis3_dih2_eqOn box ha4c ha5c)
             hD4_20)
       have hw0 := fj_linAff0_encl (b := cur) ((25 / 13 : ℝ) * const1) 0 ph_siMem_rhoSlope
         (by
@@ -2193,13 +2381,16 @@ theorem euler4_1AEar_pos_j4 (c0 : OxI.QR) (c0Eff : SI)
           simpa [zero_add] using V2Sound.siMem_mul56
             (V2Sound.siMem_sub (hb.c_mem 2) fj_siMem_two) ph_siMem_rhoSlope)
       have hwd0 := sActiveEncl_of_eqOn (j4ToSJet_isFull _ _ _) (j4ToSJet_hess_rows _ _ hin _)
-        (j4_eqOn_mulAff0 false box hin haw _ _ _) (by rw [AnalyticTetra56Sound.tetraMulAff0K_eq];
+        (j4_eqOn_mulAff0 false box hin haw _ _ _) (by
+          rw [AnalyticTetra56Sound.tetraMulAff0K_eq]
           exact V2Sound.sActiveEncl_mulS hb hw0 hD0)
       have hwd1 := sActiveEncl_of_eqOn (j4ToSJet_isFull _ _ _) (j4ToSJet_hess_rows _ _ hin _)
-        (j4_eqOn_mulAff1 false box hin haw _ _ _) (by rw [AnalyticTetra56Sound.tetraMulAff1K_eq];
+        (j4_eqOn_mulAff1 false box hin haw _ _ _) (by
+          rw [AnalyticTetra56Sound.tetraMulAff1K_eq]
           exact V2Sound.sActiveEncl_mulS hb hw1 hD1)
       have hwd2 := sActiveEncl_of_eqOn (j4ToSJet_isFull _ _ _) (j4ToSJet_hess_rows _ _ hin _)
-        (j4_eqOn_mulAff2 false box hin haw _ _ _) (by rw [AnalyticTetra56Sound.tetraMulAff2K_eq];
+        (j4_eqOn_mulAff2 false box hin haw _ _ _) (by
+          rw [AnalyticTetra56Sound.tetraMulAff2K_eq]
           exact V2Sound.sActiveEncl_mulS hb hw2 hD2)
       have h12 := sActiveEncl_of_eqOn (j4ToSJet_isFull _ _ _) (j4ToSJet_hess_rows _ _ hin _)
         (j4_eqOn_add false box.a hin _ _) (by
@@ -2305,75 +2496,23 @@ theorem lagrange4_1BQCutSP_pos_j4 (cDih r1 c0 : OxI.QR) (cHalfSub cTwoDih cR1 c0
         j4_geom_sound true hb hin hsq hinv hd0 hd1 hd2
           (sActiveEncl_of_eqOn (Y := (mkTetraPre56 box).delta) (j4ToSJet_isFull _ _ _)
             (j4ToSJet_hess_rows _ _ hin _)
-            ⟨rfl, fun i hi => by
-              dsimp only [box] at hi ha3c ha4c ⊢
-              fin_cases i <;> (simp only [SBoxA.get, ha3c, ha4c] at hi
-                first
-                | exact Bool.noConfusion hi
-                | (dsimp only [j4ToSJet, mkTetraPre56, SJet56.getG, SVec6.get]
-                   try simp only [hi, ha3c, ha4c, ↓reduceIte, Bool.false_eq_true, fj_bool_casesOn_ite])),
-                  fun i j hi hj => by dsimp only [box] at hi hj ha3c ha4c ⊢; fin_cases i <;>
-                    fin_cases j <;> (simp only [SBoxA.get, ha3c, ha4c] at hi hj; first | exact
-                    Bool.noConfusion hi | exact Bool.noConfusion hj | (dsimp only [j4ToSJet,
-                    mkTetraPre56, SJet56.getE, SHess6.get]; simp only [Option.getD_some, hi, hj,
-                    ha3c, ha4c, Bool.true_and, Bool.and_true, ↓reduceIte, Bool.false_eq_true,
-                    fj_bool_casesOn_ite]))⟩
+            (j4TetraPreAxis5_delta_eqOn box ha3c ha4c)
             hDel0)
           (sActiveEncl_of_eqOn (Y := mkEulerA2Jet56 box.a (mkTetraPre56 box)) (j4ToSJet_isFull _ _
             _) (j4ToSJet_hess_rows _ _ hin _)
-            ⟨rfl, fun i hi => by
-              dsimp only [box] at hi ha3c ha4c ⊢
-              fin_cases i <;> (simp only [SBoxA.get, ha3c, ha4c] at hi; first | exact Bool.noConfusion hi | (dsimp only
-              [j4ToSJet, mkEulerA2Jet56, mkTetraPre56, SJet56.getG, SVec6.get]; try simp only [hi,
-              ha3c, ha4c, ↓reduceIte, Bool.false_eq_true, fj_bool_casesOn_ite])),
-                  fun i j hi hj => by dsimp only [box] at hi hj ha3c ha4c ⊢; fin_cases i <;>
-                    fin_cases j <;> (simp only [SBoxA.get, ha3c, ha4c] at hi hj; first | exact
-                    Bool.noConfusion hi | exact Bool.noConfusion hj | (dsimp only [j4ToSJet,
-                    mkEulerA2Jet56, mkTetraPre56, SJet56.getE, SHess6.get]; simp only
-                    [Option.getD_some, hi, hj, ha3c, ha4c, Bool.true_and, Bool.and_true, ↓reduceIte,
-                    Bool.false_eq_true, fj_bool_casesOn_ite]))⟩
+            (j4TetraPreAxis5_eulerA2_eqOn box ha3c ha4c)
             hEA20)
           (sActiveEncl_of_eqOn (Y := mkD4Jet0 box.a (mkTetraPre56 box)) (j4ToSJet_isFull _ _ _)
             (j4ToSJet_hess_rows _ _ hin _)
-            ⟨rfl, fun i hi => by
-              dsimp only [box] at hi ha3c ha4c ⊢
-              fin_cases i <;> (simp only [SBoxA.get, ha3c, ha4c] at hi; first | exact Bool.noConfusion hi | (dsimp only
-              [j4ToSJet, mkD4Jet0, mkTetraPre56, SJet56.getG, SVec6.get]; try simp only [hi, ha3c,
-              ha4c, ↓reduceIte, Bool.false_eq_true, fj_bool_casesOn_ite])),
-                  fun i j hi hj => by dsimp only [box] at hi hj ha3c ha4c ⊢; fin_cases i <;>
-                    fin_cases j <;> (simp only [SBoxA.get, ha3c, ha4c] at hi hj; first | exact
-                    Bool.noConfusion hi | exact Bool.noConfusion hj | (dsimp only [j4ToSJet,
-                    mkD4Jet0, mkTetraPre56, SJet56.getE, SHess6.get]; simp only [Option.getD_some,
-                    hi, hj, ha3c, ha4c, Bool.true_and, Bool.and_true, ↓reduceIte,
-                    Bool.false_eq_true, fj_bool_casesOn_ite]))⟩
+            (j4TetraPreAxis5_dih0_eqOn box ha3c ha4c)
             hD4_00)
           (sActiveEncl_of_eqOn (Y := mkD4Jet1 box.a (mkTetraPre56 box)) (j4ToSJet_isFull _ _ _)
             (j4ToSJet_hess_rows _ _ hin _)
-            ⟨rfl, fun i hi => by
-              dsimp only [box] at hi ha3c ha4c ⊢
-              fin_cases i <;> (simp only [SBoxA.get, ha3c, ha4c] at hi; first | exact Bool.noConfusion hi | (dsimp only
-              [j4ToSJet, mkD4Jet1, mkTetraPre56, SJet56.getG, SVec6.get]; try simp only [hi, ha3c,
-              ha4c, ↓reduceIte, Bool.false_eq_true, fj_bool_casesOn_ite])),
-                  fun i j hi hj => by dsimp only [box] at hi hj ha3c ha4c ⊢; fin_cases i <;>
-                    fin_cases j <;> (simp only [SBoxA.get, ha3c, ha4c] at hi hj; first | exact
-                    Bool.noConfusion hi | exact Bool.noConfusion hj | (dsimp only [j4ToSJet,
-                    mkD4Jet1, mkTetraPre56, SJet56.getE, SHess6.get]; simp only [Option.getD_some,
-                    hi, hj, ha3c, ha4c, Bool.true_and, Bool.and_true, ↓reduceIte,
-                    Bool.false_eq_true, fj_bool_casesOn_ite]))⟩
+            (j4TetraPreAxis5_dih1_eqOn box ha3c ha4c)
             hD4_10)
           (sActiveEncl_of_eqOn (Y := mkD4Jet2 box.a (mkTetraPre56 box)) (j4ToSJet_isFull _ _ _)
             (j4ToSJet_hess_rows _ _ hin _)
-            ⟨rfl, fun i hi => by
-              dsimp only [box] at hi ha3c ha4c ⊢
-              fin_cases i <;> (simp only [SBoxA.get, ha3c, ha4c] at hi; first | exact Bool.noConfusion hi | (dsimp only
-              [j4ToSJet, mkD4Jet2, mkTetraPre56, SJet56.getG, SVec6.get]; try simp only [hi, ha3c,
-              ha4c, ↓reduceIte, Bool.false_eq_true, fj_bool_casesOn_ite])),
-                  fun i j hi hj => by dsimp only [box] at hi hj ha3c ha4c ⊢; fin_cases i <;>
-                    fin_cases j <;> (simp only [SBoxA.get, ha3c, ha4c] at hi hj; first | exact
-                    Bool.noConfusion hi | exact Bool.noConfusion hj | (dsimp only [j4ToSJet,
-                    mkD4Jet2, mkTetraPre56, SJet56.getE, SHess6.get]; simp only [Option.getD_some,
-                    hi, hj, ha3c, ha4c, Bool.true_and, Bool.and_true, ↓reduceIte,
-                    Bool.false_eq_true, fj_bool_casesOn_ite]))⟩
+            (j4TetraPreAxis5_dih2_eqOn box ha3c ha4c)
             hD4_20)
       have hw0 := fj_linAff0_encl (b := cur) ((1 / 2 : ℝ) * ((25 / 13 : ℝ) * const1)) (2 * (qrToQ
         cDih : ℝ))
@@ -2384,19 +2523,24 @@ theorem lagrange4_1BQCutSP_pos_j4 (cDih r1 c0 : OxI.QR) (cHalfSub cTwoDih cR1 c0
       have hw1 := fj_linAff1_encl (b := cur) ((1 / 2 : ℝ) * ((25 / 13 : ℝ) * const1)) 0
         ph_siMem_halfRhoSlope
         (by
-        simpa [zero_add] using V2Sound.siMem_mul56 (V2Sound.siMem_sub (hb.c_mem 1) fj_siMem_two) ph_siMem_halfRhoSlope)
+        simpa [zero_add] using V2Sound.siMem_mul56
+          (V2Sound.siMem_sub (hb.c_mem 1) fj_siMem_two) ph_siMem_halfRhoSlope)
       have hw2 := fj_linAff2_encl (b := cur) ((1 / 2 : ℝ) * ((25 / 13 : ℝ) * const1)) 0
         ph_siMem_halfRhoSlope
         (by
-        simpa [zero_add] using V2Sound.siMem_mul56 (V2Sound.siMem_sub (hb.c_mem 2) fj_siMem_two) ph_siMem_halfRhoSlope)
+        simpa [zero_add] using V2Sound.siMem_mul56
+          (V2Sound.siMem_sub (hb.c_mem 2) fj_siMem_two) ph_siMem_halfRhoSlope)
       have hwd0 := sActiveEncl_of_eqOn (j4ToSJet_isFull _ _ _) (j4ToSJet_hess_rows _ _ hin _)
-        (j4_eqOn_mulAff0 true box hin haw _ _ _) (by rw [AnalyticTetra56Sound.tetraMulAff0K_eq];
+        (j4_eqOn_mulAff0 true box hin haw _ _ _) (by
+          rw [AnalyticTetra56Sound.tetraMulAff0K_eq]
           exact V2Sound.sActiveEncl_mulS hb hw0 hD0)
       have hwd1 := sActiveEncl_of_eqOn (j4ToSJet_isFull _ _ _) (j4ToSJet_hess_rows _ _ hin _)
-        (j4_eqOn_mulAff1 true box hin haw _ _ _) (by rw [AnalyticTetra56Sound.tetraMulAff1K_eq];
+        (j4_eqOn_mulAff1 true box hin haw _ _ _) (by
+          rw [AnalyticTetra56Sound.tetraMulAff1K_eq]
           exact V2Sound.sActiveEncl_mulS hb hw1 hD1)
       have hwd2 := sActiveEncl_of_eqOn (j4ToSJet_isFull _ _ _) (j4ToSJet_hess_rows _ _ hin _)
-        (j4_eqOn_mulAff2 true box hin haw _ _ _) (by rw [AnalyticTetra56Sound.tetraMulAff2K_eq];
+        (j4_eqOn_mulAff2 true box hin haw _ _ _) (by
+          rw [AnalyticTetra56Sound.tetraMulAff2K_eq]
           exact V2Sound.sActiveEncl_mulS hb hw2 hD2)
       have hsK := sActiveEncl_of_eqOn (j4ToSJet_isFull _ _ _) (j4ToSJet_hess_rows _ _ hin _)
         (j4_eqOn_mulK true box.a _ cHalfSub) (by
@@ -2443,15 +2587,18 @@ theorem lagrange4_1BQCutSP_pos_j4 (cDih r1 c0 : OxI.QR) (cHalfSub cTwoDih cR1 c0
             c0 : ℝ)) x).add
             ((((p 0).mul_const 2).sub ((p 1).add (p 2))).mul_const (qrToQ r1 : ℝ))
           convert h using 1
-          · ext v; dsimp only [f]; simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply,
+          · ext v; dsimp only [f]; simp only [Pi.add_apply, Pi.sub_apply,
             ContinuousLinearMap.proj_apply]
           · ext v; change (2 * (qrToQ r1 : ℝ)) * v 0 + (-(qrToQ r1 : ℝ)) * v 1 + (-(qrToQ r1 : ℝ)) *
             v 2 =
               0 + (qrToQ r1 : ℝ) * (2 * v 0 - (v 1 + v 2)); ring
         have hp1 : ∀ (i : Fin 6) (x : Fin 6 → ℝ),
             OxCompact.Partial2.partial1 i f x =
-              match i.val with | 0 => 2 * (qrToQ r1 : ℝ) | 1 => -(qrToQ r1 : ℝ) | 2 => -(qrToQ r1 :
-                ℝ) | _ => 0 := fun i x => by
+              match i.val with
+              | 0 => 2 * (qrToQ r1 : ℝ)
+              | 1 => -(qrToQ r1 : ℝ)
+              | 2 => -(qrToQ r1 : ℝ)
+              | _ => 0 := fun i x => by
           unfold OxCompact.Partial2.partial1; rw [(hfd x).fderiv]
           fin_cases i <;> simp [OxCompact.Partial2.coord, Pi.single_apply]
         have hp2 : ∀ (j i : Fin 6) (x : Fin 6 → ℝ), OxCompact.Partial2.partial2 j i f x = 0 := fun j

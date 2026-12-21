@@ -405,12 +405,13 @@ private theorem j5_eqOn_mulK (a : SBoxA)
     refine ⟨rfl, ?_, ?_⟩
     · intro i _
       fin_cases i <;>
-        simp only [j5ToSJet, j5MulK, j5Const, sMulJetK56K, SJet56.getG, SVec6.get, hzero] <;> rfl
+        simp only [j5ToSJet, j5MulK, j5Const, sMulJetK56K, SJet56.getG, SVec6.get, hzero]
     · intro i k hi hk
       fin_cases i <;> fin_cases k <;> (
         simp only [SBoxA.get] at hi hk
         simp only [j5ToSJet, j5MulK, j5Const, sMulJetK56K, SJet56.getE, SHess6.get, hzero,
-          hi, hk, fj_bool_casesOn_ite, Option.getD_some] <;> rfl)
+          hi, hk, fj_bool_casesOn_ite, Option.getD_some, Option.getD_none,
+          sRow3Zero, sRow4Zero, sRow5Zero])
   | pos lo hi =>
     change SJetEqOn a (j5ToSJet a (j5MulKBody x (.pos lo hi))) _
     rw [j5_mulKBody_full]
@@ -961,7 +962,10 @@ private theorem j5_chol_eq_aux (vLo : Nat) (a0 a1 a2 a4 a5 : Bool) (w0 w1 w2 w3 
             (snAdd (snAdd (snAdd p0.2 p1.2) p2.2) p4.2)))
         let sqC (l : SN) (d : Nat) := let a := snAbs l; snNatCeilShift56 (Nat.mul (Nat.mul a a) d)
         let sh0 := Bool.casesOn a0 0 (
-          let mo := Nat.add (Nat.add (Nat.add (snNatCeilDiv (Nat.mul r10 w1) w0) (snNatCeilDiv (Nat.mul r20 w2) w0)) (snNatCeilDiv (Nat.mul r40 w4) w0)) (snNatCeilDiv (Nat.mul r50 w5) w0)
+          let mo := Nat.add (Nat.add
+            (Nat.add (snNatCeilDiv (Nat.mul r10 w1) w0) (snNatCeilDiv (Nat.mul r20 w2) w0))
+            (snNatCeilDiv (Nat.mul r40 w4) w0))
+            (snNatCeilDiv (Nat.mul r50 w5) w0)
           snNatCeilShift113 (Nat.mul (Nat.mul (Nat.add lam0
           (snSubPos (.pos (Nat.add d0 mo)) a00)) w0) w0))
         let sh1 := Bool.casesOn a1 0 (
@@ -1032,8 +1036,7 @@ private theorem j5_chol_eq_aux (vLo : Nat) (a0 a1 a2 a4 a5 : Bool) (w0 w1 w2 w3 
   have hbrZZ : ∀ (b : Bool), Bool.casesOn b (snZero, snZero) (snZero, snZero) = (snZero, snZero) :=
     fun b => by cases b <;> rfl
   dsimp only [sCholCheckCosts]
-  simp only [hbr0, hbr0', hadd0r, hadd0l, hmul0l, fj_natCeilDiv_zero, Nat.add_zero, Nat.zero_add,
-    Nat.zero_mul, Nat.mul_zero,
+  simp only [hbr0, hadd0r, hmul0l, fj_natCeilDiv_zero,
     hlin4, hlin5, hr54]
 
 theorem j5CheckDualChol_eq (box : SBox56) (ha3 : box.a.a3 = false) (r : J5) (lam : Fin 6 → Nat) :
@@ -1133,8 +1136,7 @@ theorem j5CheckDualChol_eq (box : SBox56) (ha3 : box.a.a3 = false) (r : J5) (lam
       simp only [← fj_bool_casesOn_ite]
       symm; rw [j5_chol_eq_aux]
       dsimp only
-      simp only [hbr0, hbr0', hadd0r, hmul0l, fj_natCeilDiv_zero, Nat.add_zero, Nat.zero_add,
-        Nat.zero_mul, Nat.mul_zero]
+      simp only [hadd0r, hmul0l, fj_natCeilDiv_zero]
     · simp only [hite_same, hpair_congr, hgr_congr,
       hlo_id,
         fj_bool_casesOn_ite, fj_option_casesOn_match,
@@ -1152,8 +1154,7 @@ theorem j5CheckDualChol_eq (box : SBox56) (ha3 : box.a.a3 = false) (r : J5) (lam
       simp only [← fj_bool_casesOn_ite]
       symm; rw [j5_chol_eq_aux]
       dsimp only
-      simp only [hbr0, hbr0', hadd0r, hmul0l, fj_natCeilDiv_zero, Nat.add_zero, Nat.zero_add,
-        Nat.zero_mul, Nat.mul_zero]
+      simp only [hadd0r, hmul0l, fj_natCeilDiv_zero]
     · simp only [hite_same, hpair_congr, hgr_congr,
       hlo_id,
         fj_bool_casesOn_ite, fj_option_casesOn_match,
@@ -1171,8 +1172,7 @@ theorem j5CheckDualChol_eq (box : SBox56) (ha3 : box.a.a3 = false) (r : J5) (lam
       simp only [← fj_bool_casesOn_ite]
       symm; rw [j5_chol_eq_aux]
       dsimp only
-      simp only [hbr0, hbr0', hadd0r, hmul0l, fj_natCeilDiv_zero, Nat.add_zero, Nat.zero_add,
-        Nat.zero_mul, Nat.mul_zero]
+      simp only [hadd0r, hmul0l, fj_natCeilDiv_zero]
     · simp only [hite_same, hpair_congr, hgr_congr,
       hlo_id,
         fj_bool_casesOn_ite, fj_option_casesOn_match,
@@ -1297,7 +1297,7 @@ private theorem j5_geom_sound {b : CBox6} (hb : V2Sound.SBoxOk (mkSBox56 b) b)
     cases hdi : j5InvPos box.w den with
     | none => simp [hdi] at hdih
     | some invDen =>
-      simp [hdi] at hdih
+      simp only [hdi, fj_option_casesOn_match] at hdih
       obtain ⟨Ri, hRi, hEqI⟩ := j5_eqOn_invPos box ha3 haw hdi
       have hInvD := sActiveEncl_of_eqOn (j5ToSJet_isFull _ _) (j5ToSJet_hess_rows _ ha3 _) hEqI
         (V2Sound.sActiveEncl_inv hb hDen (by rwa [sInvJet56K_eq] at hRi)).2
@@ -1312,7 +1312,7 @@ private theorem j5_geom_sound {b : CBox6} (hb : V2Sound.SBoxOk (mkSBox56 b) b)
           exact V2Sound.sActiveEncl_mulS hb hNegD hInvD)
       have hTeq : ∀ x, (0 - fd4 x) * (fDen x)⁻¹ = -(fd4 x) * (fDen x)⁻¹ := fun x => by ring
       by_cases ht0 : Nat.beq tag 0 = true
-      · simp [ht0] at hdih; subst hdih
+      · simp only [ht0, Option.some.injEq] at hdih; subst hdih
         obtain ⟨Ra, hRa, hEqA⟩ := j5_eqOn_atan box ha3 haw t
         have hA := sActiveEncl_of_eqOn (j5ToSJet_isFull _ _) (j5ToSJet_hess_rows _ ha3 _) hEqA
           (V2Sound.sActiveEncl_atan hb hT (by rwa [sAtanJet56K_eq] at hRa))
@@ -1329,7 +1329,7 @@ private theorem j5_geom_sound {b : CBox6} (hb : V2Sound.SBoxOk (mkSBox56 b) b)
           cases h1m : j5InvPos box.w (j5Sub (j5Const siOne56) t) with
           | none => simp [h1m] at hdih
           | some inv1mt =>
-            simp [h1m] at hdih; subst hdih
+            simp only [h1m, Option.some.injEq] at hdih; subst hdih
             have h1mtJ : V2Sound.SActiveEncl box b (fun x => 1 - (0 - fd4 x) * (fDen x)⁻¹) (j5ToSJet
               box.a (j5Sub (j5Const siOne56) t)) := by
               have hs := V2Sound.sActiveEncl_sub hb (V2Sound.sActiveEncl_const 1 V2Sound.siMem_one)
@@ -1342,7 +1342,7 @@ private theorem j5_geom_sound {b : CBox6} (hb : V2Sound.SBoxOk (mkSBox56 b) b)
                 refine ⟨rfl, ?_, ?_⟩
                 · intro i hi; fin_cases i <;> (simp only [j5ToSJet, j5Sub, j5Const, sSubJet56K,
                   negGK, SJet56.getG, SVec6.get,
-                  fj_bool_casesOn_ite, hng, hneg_ite]; try rfl)
+                  fj_bool_casesOn_ite, hng, hneg_ite])
                 · intro i j hi hj; fin_cases i <;> fin_cases j <;>
                     first
                     | (simp only [SBoxA.get] at hi hj; done)
@@ -1381,7 +1381,7 @@ private theorem j5_geom_sound {b : CBox6} (hb : V2Sound.SBoxOk (mkSBox56 b) b)
           cases h1p : j5InvPos box.w (j5AddK t siOne56) with
           | none => simp [h1p] at hdih
           | some invtp1 =>
-            simp [h1p] at hdih; subst hdih
+            simp only [h1p, Option.some.injEq] at hdih; subst hdih
             have htp1 := sActiveEncl_of_eqOn (j5ToSJet_isFull _ _) (j5ToSJet_hess_rows _ ha3 _)
               (j5_eqOn_addK box.a ha3 t siOne56) (by
                 rw [sAddJet56K_eq]
@@ -1532,14 +1532,14 @@ theorem checkPhTree5_eq_direct
     · obtain ⟨hc1, hc2⟩ := (Bool.and_eq_true _ _).mp hc
       have hvl : boxValidB (OxCompact.boxSplitLeft cur dim cut).lo (OxCompact.boxSplitLeft cur dim
         cut).hi = true := by
-        simp only [OxCompact.boxValidB, Bool.and_eq_true, List.all_eq_true] at hv ⊢
+        simp only [OxCompact.boxValidB, List.all_eq_true] at hv ⊢
         intro i hi
         by_cases h : i = dim
         · subst h; simp [OxCompact.boxSplitLeft, hc1]
         · simpa [OxCompact.boxSplitLeft, h] using hv i hi
       have hvr : boxValidB (OxCompact.boxSplitRight cur dim cut).lo (OxCompact.boxSplitRight cur dim
         cut).hi = true := by
-        simp only [OxCompact.boxValidB, Bool.and_eq_true, List.all_eq_true] at hv ⊢
+        simp only [OxCompact.boxValidB, List.all_eq_true] at hv ⊢
         intro i hi
         by_cases h : i = dim
         · subst h; simp [OxCompact.boxSplitRight, hc2]
@@ -1559,11 +1559,11 @@ theorem checkPhTree5_eq_direct
         have hstep_eq : checkPhMonoStep5 ev cur dim toHi tags sqrts =
             checkPhMonoStepDirect (fun box t s => (ev box t s).map (j5ToSJet box.a)) cur dim toHi
               tags sqrts := by
-          simp only [checkPhMonoStep5, checkPhMonoStepDirect, hv, fj_bool_casesOn_ite, ↓reduceIte]
+          simp only [checkPhMonoStep5, checkPhMonoStepDirect, hv]
           cases ev (mkSBox56 cur) tags sqrts with
           | none => rfl
-          | some r => exact j5CheckMonoDir_eq (mkSBox56 cur) ha3 (fj_w_zero_of_a_false cur) r dim
-            toHi
+          | some r =>
+            exact j5CheckMonoDir_eq (mkSBox56 cur) ha3 (fj_w_zero_of_a_false cur) r dim toHi
         have hv' : boxValidB (boxPinFace cur dim toHi).lo (boxPinFace cur dim toHi).hi = true := by
           simp only [OxCompact.boxValidB, List.all_eq_true] at hv ⊢
           intro i hi; by_cases h : i = dim
@@ -1583,8 +1583,7 @@ theorem checkPhTree5_eq_direct
         have hstep_eq : checkPhConcaveStep5 ev cur dim tags sqrts =
             checkPhConcaveStepDirect (fun box t s => (ev box t s).map (j5ToSJet box.a)) cur dim tags
               sqrts := by
-          simp only [checkPhConcaveStep5, checkPhConcaveStepDirect, hv, fj_bool_casesOn_ite,
-            ↓reduceIte]
+          simp only [checkPhConcaveStep5, checkPhConcaveStepDirect, hv]
           cases ev (mkSBox56 cur) tags sqrts with
           | none => rfl
           | some r => exact j5CheckConcave_eq (mkSBox56 cur) ha3 r dim
@@ -1748,11 +1747,13 @@ theorem evPh5Lagrange_spec (cDih r1 c0 : OxI.QR)
     have hw1 := fj_linAff1_encl (b := cur) ((1 / 2 : ℝ) * ((25 / 13 : ℝ) * const1)) 0
       ph_siMem_halfRhoSlope
       (by
-        simpa [zero_add] using V2Sound.siMem_mul56 (V2Sound.siMem_sub (hb.c_mem 1) fj_siMem_two) ph_siMem_halfRhoSlope)
+        simpa [zero_add] using V2Sound.siMem_mul56
+          (V2Sound.siMem_sub (hb.c_mem 1) fj_siMem_two) ph_siMem_halfRhoSlope)
     have hw2 := fj_linAff2_encl (b := cur) ((1 / 2 : ℝ) * ((25 / 13 : ℝ) * const1)) 0
       ph_siMem_halfRhoSlope
       (by
-        simpa [zero_add] using V2Sound.siMem_mul56 (V2Sound.siMem_sub (hb.c_mem 2) fj_siMem_two) ph_siMem_halfRhoSlope)
+        simpa [zero_add] using V2Sound.siMem_mul56
+          (V2Sound.siMem_sub (hb.c_mem 2) fj_siMem_two) ph_siMem_halfRhoSlope)
     have hwd0 := sActiveEncl_of_eqOn (j5ToSJet_isFull _ _) (j5ToSJet_hess_rows _ ha3c _)
       (j5_eqOn_mulAff0 box ha3c haw _ _ _) (by
         rw [AnalyticTetra56Sound.tetraMulAff0K_eq]

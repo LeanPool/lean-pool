@@ -212,96 +212,113 @@ noncomputable def j4DihAnalytic (w0 w1 w2 w3 : Nat) (tag : Nat) (d4 yTwoSqrtD : 
 
 /-! ## Closed-form 4D `Pre` for Ear `(0,1,2,3)` (`y4,y5` pinned) -/
 
+/-- Value, Euler term and dihedral numerator enclosures shared by a four-coordinate evaluator. -/
+structure J4TetraPre where
+  delta : J4
+  eulerA2 : J4
+  dih0 : J4
+  dih1 : J4
+  dih2 : J4
+
+/-- Four-coordinate tetrahedral enclosures with coordinate 3 active. -/
+@[inline] noncomputable def j4TetraPreAxis3 (box : SBox56) : J4TetraPre :=
+  let a := box.a
+  let w0 := box.w.w0; let w1 := box.w.w1; let w2 := box.w.w2; let w3 := box.w.w3
+  let c0 := box.c.c0; let c1 := box.c.c1; let c2 := box.c.c2
+  let c3 := box.c.c3; let c4 := box.c.c4; let c5 := box.c.c5
+  let cx0 := siMul56K c0 c0; let cx1 := siMul56K c1 c1; let cx2 := siMul56K c2 c2
+  let cx3 := siMul56K c3 c3; let cx4 := siMul56K c4 c4; let cx5 := siMul56K c5 c5
+  let u0c := siAddK (siSubK (siSubK (siAddK cx1 cx2) cx0) cx3) (siAddK cx4 cx5)
+  let u1c := siAddK (siSubK (siSubK (siAddK cx0 cx2) cx1) cx4) (siAddK cx3 cx5)
+  let u2c := siAddK (siSubK (siSubK (siAddK cx0 cx1) cx2) cx5) (siAddK cx3 cx4)
+  let a1c := siSubK (siAddK cx1 cx2) cx3
+  let a2c := siSubK (siAddK cx0 cx2) cx4
+  let a3c := siSubK (siAddK cx0 cx1) cx5
+  let dVal := siSubK
+    (siAddK (siMul56K (siQuadK cx0) (siMul56K cx1 cx2)) (siMul56K (siMul56K a1c a2c) a3c))
+    (siAddK (siAddK (siMul56K cx0 (siMul56K a1c a1c)) (siMul56K cx1 (siMul56K a2c a2c)))
+            (siMul56K cx2 (siMul56K a3c a3c)))
+  let dx3c := siAddK (siMul56K cx0 (siSubK u0c cx3)) (siMul56K (siSubK cx1 cx5) (siSubK cx4 cx2))
+  let dx4c := siAddK (siMul56K cx1 (siSubK u1c cx4)) (siMul56K (siSubK cx2 cx3) (siSubK cx5 cx0))
+  let dx5c := siAddK (siMul56K cx2 (siSubK u2c cx5)) (siMul56K (siSubK cx0 cx4) (siSubK cx3 cx1))
+  let g0 := siDblK (siMul56K c0 (siAddK (siMul56K cx3 (siSubK u0c cx0)) (siMul56K (siSubK cx1 cx2) (siSubK cx4 cx5))))
+  let g1 := siDblK (siMul56K c1 (siAddK (siMul56K cx4 (siSubK u1c cx1)) (siMul56K (siSubK cx2 cx0) (siSubK cx5 cx3))))
+  let g2 := siDblK (siMul56K c2 (siAddK (siMul56K cx5 (siSubK u2c cx2)) (siMul56K (siSubK cx0 cx1) (siSubK cx3 cx4))))
+  let g3 := siDblK (siMul56K c3 dx3c)
+  let by0 := Bool.casesOn a.a0 c0 (siInflateK c0 w0)
+  let by1 := Bool.casesOn a.a1 c1 (siInflateK c1 w1)
+  let by2 := Bool.casesOn a.a2 c2 (siInflateK c2 w2)
+  let by3 := Bool.casesOn a.a3 c3 (siInflateK c3 w3)
+  let bx0 := Bool.casesOn a.a0 cx0 (siMul56K by0 by0)
+  let bx1 := Bool.casesOn a.a1 cx1 (siMul56K by1 by1)
+  let bx2 := Bool.casesOn a.a2 cx2 (siMul56K by2 by2)
+  let bx3 := Bool.casesOn a.a3 cx3 (siMul56K by3 by3)
+  let u0b := siAddK (siSubK (siSubK (siAddK bx1 bx2) bx0) bx3) (siAddK cx4 cx5)
+  let u1b := siAddK (siSubK (siSubK (siAddK bx0 bx2) bx1) cx4) (siAddK bx3 cx5)
+  let u2b := siAddK (siSubK (siSubK (siAddK bx0 bx1) bx2) cx5) (siAddK bx3 cx4)
+  let _a1b := siSubK (siAddK bx1 bx2) bx3
+  let a2b := siSubK (siAddK bx0 bx2) cx4
+  let a3b := siSubK (siAddK bx0 bx1) cx5
+  let bdx3 := siAddK (siMul56K bx0 (siSubK u0b bx3)) (siMul56K (siSubK bx1 cx5) (siSubK cx4 bx2))
+  let delta : J4 := ⟨dVal, g0, g1, g2, g3,
+    siSubK (siDblK (siAddK (siMul56K bx3 (siSubK u0b bx0)) (siMul56K (siSubK bx1 bx2) (siSubK cx4 cx5)))) (siDblK (siQuadK (siMul56K bx0 bx3))),
+    siQuadK (siMul56K (siMul56K by1 by0) (siSubK (siAddK bx3 cx4) cx5)),
+    siSubK (siDblK (siAddK (siMul56K cx4 (siSubK u1b bx1)) (siMul56K (siSubK bx2 bx0) (siSubK cx5 bx3)))) (siDblK (siQuadK (siMul56K bx1 cx4))),
+    siQuadK (siMul56K (siMul56K by2 by0) (siAddK (siSubK bx3 cx4) cx5)),
+    siQuadK (siMul56K (siMul56K by2 by1) (siAddK (siSubK cx4 bx3) cx5)),
+    siSubK (siDblK (siAddK (siMul56K cx5 (siSubK u2b bx2)) (siMul56K (siSubK bx0 bx1) (siSubK bx3 cx4)))) (siDblK (siQuadK (siMul56K bx2 cx5))),
+    siQuadK (siMul56K (siMul56K by3 by0) (siSubK (siSubK u0b bx0) bx3)),
+    siQuadK (siMul56K (siMul56K by3 by1) (siAddK (siSubK bx0 bx2) cx4)),
+    siQuadK (siMul56K (siMul56K by3 by2) (siAddK (siSubK bx0 bx1) cx5)),
+    siSubK (siDblK bdx3) (siDblK (siQuadK (siMul56K bx3 bx0)))⟩
+  let s012 := siDblK (siAddK (siAddK by0 by1) by2)
+  let eA2 : J4 := ⟨
+    siAddK (siDblK (siMul56K (siMul56K c0 c1) c2))
+      (siAddK (siAddK (siMul56K c0 a1c) (siMul56K c1 a2c)) (siMul56K c2 a3c)),
+    siAddK (siAddK (siDblK (siMul56K c1 c2)) a1c) (siDblK (siMul56K c0 (siAddK c1 c2))),
+    siAddK (siAddK (siDblK (siMul56K c0 c2)) a2c) (siDblK (siMul56K c1 (siAddK c0 c2))),
+    siAddK (siAddK (siDblK (siMul56K c0 c1)) a3c) (siDblK (siMul56K c2 (siAddK c0 c1))),
+    siNegK (siDblK (siMul56K c0 c3)),
+    siDblK (siAddK by1 by2), s012, siDblK (siAddK by0 by2), s012, s012, siDblK (siAddK by0 by1),
+    siNegK (siDblK by3), .zero, .zero, siNegK (siDblK by0)⟩
+  let d4_0 : J4 := ⟨dx3c,
+    siDblK (siMul56K c0 (siSubK (siSubK (siAddK (siAddK cx1 cx2) (siAddK cx4 cx5)) (siDblK cx0)) (siDblK cx3))),
+    siDblK (siMul56K c1 (siAddK (siSubK cx0 cx2) cx4)),
+    siDblK (siMul56K c2 (siAddK (siSubK cx0 cx1) cx5)),
+    siNegK (siQuadK (siMul56K c3 cx0)),
+    siSubK (siDblK (siSubK (siSubK u0b bx0) bx3)) (siQuadK (siDblK bx0)),
+    siQuadK (siMul56K by1 by0), siDblK (siAddK (siSubK bx0 bx2) cx4),
+    siQuadK (siMul56K by2 by0), siNegK (siQuadK (siMul56K by2 by1)), siDblK (siAddK (siSubK bx0 bx1) cx5),
+    siNegK (siDblK (siQuadK (siMul56K by3 by0))), .zero, .zero, siNegK (siQuadK bx0)⟩
+  let d4_1 : J4 := ⟨dx4c,
+    siDblK (siMul56K c0 (siAddK (siSubK cx1 cx2) cx3)),
+    siDblK (siMul56K c1 (siSubK (siSubK (siAddK (siAddK cx0 cx2) (siAddK cx3 cx5)) (siDblK cx1)) (siDblK cx4))),
+    siDblK (siMul56K c2 (siAddK (siSubK cx1 cx0) cx5)),
+    siDblK (siMul56K c3 a3c),
+    siDblK (siAddK (siSubK bx1 bx2) bx3),
+    siQuadK (siMul56K by1 by0), siSubK (siDblK (siSubK (siSubK u1b bx1) cx4)) (siQuadK (siDblK bx1)),
+    siNegK (siQuadK (siMul56K by2 by0)), siQuadK (siMul56K by2 by1), siDblK (siAddK (siSubK bx1 bx0) cx5),
+    siQuadK (siMul56K by3 by0), siQuadK (siMul56K by3 by1), .zero, siDblK a3b⟩
+  let d4_2 : J4 := ⟨dx5c,
+    siDblK (siMul56K c0 (siAddK (siSubK cx2 cx1) cx3)),
+    siDblK (siMul56K c1 (siAddK (siSubK cx2 cx0) cx4)),
+    siDblK (siMul56K c2 (siSubK (siSubK (siAddK (siAddK cx0 cx1) (siAddK cx3 cx4)) (siDblK cx2)) (siDblK cx5))),
+    siDblK (siMul56K c3 a2c),
+    siDblK (siAddK (siSubK bx2 bx1) bx3),
+    siNegK (siQuadK (siMul56K by1 by0)), siDblK (siAddK (siSubK bx2 bx0) cx4),
+    siQuadK (siMul56K by2 by0), siQuadK (siMul56K by2 by1),
+    siSubK (siDblK (siSubK (siSubK u2b bx2) cx5)) (siQuadK (siDblK bx2)),
+    siQuadK (siMul56K by3 by0), .zero, siQuadK (siMul56K by3 by2), siDblK a2b⟩
+  ⟨delta, eA2, d4_0, d4_1, d4_2⟩
+
 noncomputable def mkJ4Ear (box : SBox56) (tags : Nat) (sqrts : List QR) (fn : J4 → J4 → J4 → J4 → J4) : Option J4 :=
   match sqrts with
   | [s0, s1, s2, s3] =>
-    let a := box.a
     let w0 := box.w.w0; let w1 := box.w.w1; let w2 := box.w.w2; let w3 := box.w.w3
     let c0 := box.c.c0; let c1 := box.c.c1; let c2 := box.c.c2
-    let c3 := box.c.c3; let c4 := box.c.c4; let c5 := box.c.c5
-    let cx0 := siMul56K c0 c0; let cx1 := siMul56K c1 c1; let cx2 := siMul56K c2 c2
-    let cx3 := siMul56K c3 c3; let cx4 := siMul56K c4 c4; let cx5 := siMul56K c5 c5
-    let u0c := siAddK (siSubK (siSubK (siAddK cx1 cx2) cx0) cx3) (siAddK cx4 cx5)
-    let u1c := siAddK (siSubK (siSubK (siAddK cx0 cx2) cx1) cx4) (siAddK cx3 cx5)
-    let u2c := siAddK (siSubK (siSubK (siAddK cx0 cx1) cx2) cx5) (siAddK cx3 cx4)
-    let a1c := siSubK (siAddK cx1 cx2) cx3
-    let a2c := siSubK (siAddK cx0 cx2) cx4
-    let a3c := siSubK (siAddK cx0 cx1) cx5
-    let dVal := siSubK
-      (siAddK (siMul56K (siQuadK cx0) (siMul56K cx1 cx2)) (siMul56K (siMul56K a1c a2c) a3c))
-      (siAddK (siAddK (siMul56K cx0 (siMul56K a1c a1c)) (siMul56K cx1 (siMul56K a2c a2c)))
-              (siMul56K cx2 (siMul56K a3c a3c)))
-    let dx3c := siAddK (siMul56K cx0 (siSubK u0c cx3)) (siMul56K (siSubK cx1 cx5) (siSubK cx4 cx2))
-    let dx4c := siAddK (siMul56K cx1 (siSubK u1c cx4)) (siMul56K (siSubK cx2 cx3) (siSubK cx5 cx0))
-    let dx5c := siAddK (siMul56K cx2 (siSubK u2c cx5)) (siMul56K (siSubK cx0 cx4) (siSubK cx3 cx1))
-    let g0 := siDblK (siMul56K c0 (siAddK (siMul56K cx3 (siSubK u0c cx0)) (siMul56K (siSubK cx1 cx2) (siSubK cx4 cx5))))
-    let g1 := siDblK (siMul56K c1 (siAddK (siMul56K cx4 (siSubK u1c cx1)) (siMul56K (siSubK cx2 cx0) (siSubK cx5 cx3))))
-    let g2 := siDblK (siMul56K c2 (siAddK (siMul56K cx5 (siSubK u2c cx2)) (siMul56K (siSubK cx0 cx1) (siSubK cx3 cx4))))
-    let g3 := siDblK (siMul56K c3 dx3c)
-    let by0 := Bool.casesOn a.a0 c0 (siInflateK c0 w0)
-    let by1 := Bool.casesOn a.a1 c1 (siInflateK c1 w1)
-    let by2 := Bool.casesOn a.a2 c2 (siInflateK c2 w2)
-    let by3 := Bool.casesOn a.a3 c3 (siInflateK c3 w3)
-    let bx0 := Bool.casesOn a.a0 cx0 (siMul56K by0 by0)
-    let bx1 := Bool.casesOn a.a1 cx1 (siMul56K by1 by1)
-    let bx2 := Bool.casesOn a.a2 cx2 (siMul56K by2 by2)
-    let bx3 := Bool.casesOn a.a3 cx3 (siMul56K by3 by3)
-    let u0b := siAddK (siSubK (siSubK (siAddK bx1 bx2) bx0) bx3) (siAddK cx4 cx5)
-    let u1b := siAddK (siSubK (siSubK (siAddK bx0 bx2) bx1) cx4) (siAddK bx3 cx5)
-    let u2b := siAddK (siSubK (siSubK (siAddK bx0 bx1) bx2) cx5) (siAddK bx3 cx4)
-    let _a1b := siSubK (siAddK bx1 bx2) bx3
-    let a2b := siSubK (siAddK bx0 bx2) cx4
-    let a3b := siSubK (siAddK bx0 bx1) cx5
-    let bdx3 := siAddK (siMul56K bx0 (siSubK u0b bx3)) (siMul56K (siSubK bx1 cx5) (siSubK cx4 bx2))
-    let delta : J4 := ⟨dVal, g0, g1, g2, g3,
-      siSubK (siDblK (siAddK (siMul56K bx3 (siSubK u0b bx0)) (siMul56K (siSubK bx1 bx2) (siSubK cx4 cx5)))) (siDblK (siQuadK (siMul56K bx0 bx3))),
-      siQuadK (siMul56K (siMul56K by1 by0) (siSubK (siAddK bx3 cx4) cx5)),
-      siSubK (siDblK (siAddK (siMul56K cx4 (siSubK u1b bx1)) (siMul56K (siSubK bx2 bx0) (siSubK cx5 bx3)))) (siDblK (siQuadK (siMul56K bx1 cx4))),
-      siQuadK (siMul56K (siMul56K by2 by0) (siAddK (siSubK bx3 cx4) cx5)),
-      siQuadK (siMul56K (siMul56K by2 by1) (siAddK (siSubK cx4 bx3) cx5)),
-      siSubK (siDblK (siAddK (siMul56K cx5 (siSubK u2b bx2)) (siMul56K (siSubK bx0 bx1) (siSubK bx3 cx4)))) (siDblK (siQuadK (siMul56K bx2 cx5))),
-      siQuadK (siMul56K (siMul56K by3 by0) (siSubK (siSubK u0b bx0) bx3)),
-      siQuadK (siMul56K (siMul56K by3 by1) (siAddK (siSubK bx0 bx2) cx4)),
-      siQuadK (siMul56K (siMul56K by3 by2) (siAddK (siSubK bx0 bx1) cx5)),
-      siSubK (siDblK bdx3) (siDblK (siQuadK (siMul56K bx3 bx0)))⟩
-    let s012 := siDblK (siAddK (siAddK by0 by1) by2)
-    let eA2 : J4 := ⟨
-      siAddK (siDblK (siMul56K (siMul56K c0 c1) c2))
-        (siAddK (siAddK (siMul56K c0 a1c) (siMul56K c1 a2c)) (siMul56K c2 a3c)),
-      siAddK (siAddK (siDblK (siMul56K c1 c2)) a1c) (siDblK (siMul56K c0 (siAddK c1 c2))),
-      siAddK (siAddK (siDblK (siMul56K c0 c2)) a2c) (siDblK (siMul56K c1 (siAddK c0 c2))),
-      siAddK (siAddK (siDblK (siMul56K c0 c1)) a3c) (siDblK (siMul56K c2 (siAddK c0 c1))),
-      siNegK (siDblK (siMul56K c0 c3)),
-      siDblK (siAddK by1 by2), s012, siDblK (siAddK by0 by2), s012, s012, siDblK (siAddK by0 by1),
-      siNegK (siDblK by3), .zero, .zero, siNegK (siDblK by0)⟩
-    let d4_0 : J4 := ⟨dx3c,
-      siDblK (siMul56K c0 (siSubK (siSubK (siAddK (siAddK cx1 cx2) (siAddK cx4 cx5)) (siDblK cx0)) (siDblK cx3))),
-      siDblK (siMul56K c1 (siAddK (siSubK cx0 cx2) cx4)),
-      siDblK (siMul56K c2 (siAddK (siSubK cx0 cx1) cx5)),
-      siNegK (siQuadK (siMul56K c3 cx0)),
-      siSubK (siDblK (siSubK (siSubK u0b bx0) bx3)) (siQuadK (siDblK bx0)),
-      siQuadK (siMul56K by1 by0), siDblK (siAddK (siSubK bx0 bx2) cx4),
-      siQuadK (siMul56K by2 by0), siNegK (siQuadK (siMul56K by2 by1)), siDblK (siAddK (siSubK bx0 bx1) cx5),
-      siNegK (siDblK (siQuadK (siMul56K by3 by0))), .zero, .zero, siNegK (siQuadK bx0)⟩
-    let d4_1 : J4 := ⟨dx4c,
-      siDblK (siMul56K c0 (siAddK (siSubK cx1 cx2) cx3)),
-      siDblK (siMul56K c1 (siSubK (siSubK (siAddK (siAddK cx0 cx2) (siAddK cx3 cx5)) (siDblK cx1)) (siDblK cx4))),
-      siDblK (siMul56K c2 (siAddK (siSubK cx1 cx0) cx5)),
-      siDblK (siMul56K c3 a3c),
-      siDblK (siAddK (siSubK bx1 bx2) bx3),
-      siQuadK (siMul56K by1 by0), siSubK (siDblK (siSubK (siSubK u1b bx1) cx4)) (siQuadK (siDblK bx1)),
-      siNegK (siQuadK (siMul56K by2 by0)), siQuadK (siMul56K by2 by1), siDblK (siAddK (siSubK bx1 bx0) cx5),
-      siQuadK (siMul56K by3 by0), siQuadK (siMul56K by3 by1), .zero, siDblK a3b⟩
-    let d4_2 : J4 := ⟨dx5c,
-      siDblK (siMul56K c0 (siAddK (siSubK cx2 cx1) cx3)),
-      siDblK (siMul56K c1 (siAddK (siSubK cx2 cx0) cx4)),
-      siDblK (siMul56K c2 (siSubK (siSubK (siAddK (siAddK cx0 cx1) (siAddK cx3 cx4)) (siDblK cx2)) (siDblK cx5))),
-      siDblK (siMul56K c3 a2c),
-      siDblK (siAddK (siSubK bx2 bx1) bx3),
-      siNegK (siQuadK (siMul56K by1 by0)), siDblK (siAddK (siSubK bx2 bx0) cx4),
-      siQuadK (siMul56K by2 by0), siQuadK (siMul56K by2 by1),
-      siSubK (siDblK (siSubK (siSubK u2b bx2) cx5)) (siQuadK (siDblK bx2)),
-      siQuadK (siMul56K by3 by0), .zero, siQuadK (siMul56K by3 by2), siDblK a2b⟩
+    let pre := j4TetraPreAxis3 box
+    let delta := pre.delta; let eA2 := pre.eulerA2
+    let d4_0 := pre.dih0; let d4_1 := pre.dih1; let d4_2 := pre.dih2
     let t0 := tags % 4; let t1 := (tags / 4) % 4; let t2 := (tags / 16) % 4
     Option.casesOn (j4Sqrt w0 w1 w2 w3 s0 s1 s2 s3 delta) none fun sqrtD =>
       Option.casesOn (j4InvPos w0 w1 w2 w3 eA2) none fun invEA2 =>
@@ -327,97 +344,106 @@ noncomputable def evPh4Ear (c0Eff : SI) (box : SBox56) (tags : Nat) (sqrts : Lis
 
 /-! ## Closed-form 4D Lagrange evaluator for Pin4 `(0,1,2,5)` (`y3,y4` pinned) -/
 
+/-- Four-coordinate tetrahedral enclosures with coordinate 5 active. -/
+@[inline] noncomputable def j4TetraPreAxis5 (box : SBox56) : J4TetraPre :=
+  let a := box.a
+  let w0 := box.w.w0; let w1 := box.w.w1; let w2 := box.w.w2; let w3 := box.w.w5
+  let c0 := box.c.c0; let c1 := box.c.c1; let c2 := box.c.c2
+  let c3 := box.c.c3; let c4 := box.c.c4; let c5 := box.c.c5
+  let cx0 := siMul56K c0 c0; let cx1 := siMul56K c1 c1; let cx2 := siMul56K c2 c2
+  let cx3 := siMul56K c3 c3; let cx4 := siMul56K c4 c4; let cx5 := siMul56K c5 c5
+  let u0c := siAddK (siSubK (siSubK (siAddK cx1 cx2) cx0) cx3) (siAddK cx4 cx5)
+  let u1c := siAddK (siSubK (siSubK (siAddK cx0 cx2) cx1) cx4) (siAddK cx3 cx5)
+  let u2c := siAddK (siSubK (siSubK (siAddK cx0 cx1) cx2) cx5) (siAddK cx3 cx4)
+  let a1c := siSubK (siAddK cx1 cx2) cx3
+  let a2c := siSubK (siAddK cx0 cx2) cx4
+  let a3c := siSubK (siAddK cx0 cx1) cx5
+  let dVal := siSubK
+    (siAddK (siMul56K (siQuadK cx0) (siMul56K cx1 cx2)) (siMul56K (siMul56K a1c a2c) a3c))
+    (siAddK (siAddK (siMul56K cx0 (siMul56K a1c a1c)) (siMul56K cx1 (siMul56K a2c a2c)))
+            (siMul56K cx2 (siMul56K a3c a3c)))
+  let dx3c := siAddK (siMul56K cx0 (siSubK u0c cx3)) (siMul56K (siSubK cx1 cx5) (siSubK cx4 cx2))
+  let dx4c := siAddK (siMul56K cx1 (siSubK u1c cx4)) (siMul56K (siSubK cx2 cx3) (siSubK cx5 cx0))
+  let dx5c := siAddK (siMul56K cx2 (siSubK u2c cx5)) (siMul56K (siSubK cx0 cx4) (siSubK cx3 cx1))
+  let g0 := siDblK (siMul56K c0 (siAddK (siMul56K cx3 (siSubK u0c cx0)) (siMul56K (siSubK cx1 cx2) (siSubK cx4 cx5))))
+  let g1 := siDblK (siMul56K c1 (siAddK (siMul56K cx4 (siSubK u1c cx1)) (siMul56K (siSubK cx2 cx0) (siSubK cx5 cx3))))
+  let g2 := siDblK (siMul56K c2 (siAddK (siMul56K cx5 (siSubK u2c cx2)) (siMul56K (siSubK cx0 cx1) (siSubK cx3 cx4))))
+  let g3 := siDblK (siMul56K c5 dx5c)
+  let by0 := Bool.casesOn a.a0 c0 (siInflateK c0 w0)
+  let by1 := Bool.casesOn a.a1 c1 (siInflateK c1 w1)
+  let by2 := Bool.casesOn a.a2 c2 (siInflateK c2 w2)
+  let by5 := Bool.casesOn a.a5 c5 (siInflateK c5 w3)
+  let bx0 := Bool.casesOn a.a0 cx0 (siMul56K by0 by0)
+  let bx1 := Bool.casesOn a.a1 cx1 (siMul56K by1 by1)
+  let bx2 := Bool.casesOn a.a2 cx2 (siMul56K by2 by2)
+  let bx5 := Bool.casesOn a.a5 cx5 (siMul56K by5 by5)
+  let u0b := siAddK (siSubK (siSubK (siAddK bx1 bx2) bx0) cx3) (siAddK cx4 bx5)
+  let u1b := siAddK (siSubK (siSubK (siAddK bx0 bx2) bx1) cx4) (siAddK cx3 bx5)
+  let u2b := siAddK (siSubK (siSubK (siAddK bx0 bx1) bx2) bx5) (siAddK cx3 cx4)
+  let a1b := siSubK (siAddK bx1 bx2) cx3
+  let a2b := siSubK (siAddK bx0 bx2) cx4
+  let bdx5 := siAddK (siMul56K bx2 (siSubK u2b bx5)) (siMul56K (siSubK bx0 cx4) (siSubK cx3 bx1))
+  let delta : J4 := ⟨dVal, g0, g1, g2, g3,
+    siSubK (siDblK (siAddK (siMul56K cx3 (siSubK u0b bx0)) (siMul56K (siSubK bx1 bx2) (siSubK cx4 bx5)))) (siDblK (siQuadK (siMul56K bx0 cx3))),
+    siQuadK (siMul56K (siMul56K by1 by0) (siSubK (siAddK cx3 cx4) bx5)),
+    siSubK (siDblK (siAddK (siMul56K cx4 (siSubK u1b bx1)) (siMul56K (siSubK bx2 bx0) (siSubK bx5 cx3)))) (siDblK (siQuadK (siMul56K bx1 cx4))),
+    siQuadK (siMul56K (siMul56K by2 by0) (siAddK (siSubK cx3 cx4) bx5)),
+    siQuadK (siMul56K (siMul56K by2 by1) (siAddK (siSubK cx4 cx3) bx5)),
+    siSubK (siDblK (siAddK (siMul56K bx5 (siSubK u2b bx2)) (siMul56K (siSubK bx0 bx1) (siSubK cx3 cx4)))) (siDblK (siQuadK (siMul56K bx2 bx5))),
+    siQuadK (siMul56K (siMul56K by5 by0) (siAddK (siSubK bx2 bx1) cx3)),
+    siQuadK (siMul56K (siMul56K by5 by1) (siAddK (siSubK bx2 bx0) cx4)),
+    siQuadK (siMul56K (siMul56K by5 by2) (siSubK (siSubK u2b bx2) bx5)),
+    siSubK (siDblK bdx5) (siDblK (siQuadK (siMul56K bx5 bx2)))⟩
+  let s012 := siDblK (siAddK (siAddK by0 by1) by2)
+  let eA2 : J4 := ⟨
+    siAddK (siDblK (siMul56K (siMul56K c0 c1) c2))
+      (siAddK (siAddK (siMul56K c0 a1c) (siMul56K c1 a2c)) (siMul56K c2 a3c)),
+    siAddK (siAddK (siDblK (siMul56K c1 c2)) a1c) (siDblK (siMul56K c0 (siAddK c1 c2))),
+    siAddK (siAddK (siDblK (siMul56K c0 c2)) a2c) (siDblK (siMul56K c1 (siAddK c0 c2))),
+    siAddK (siAddK (siDblK (siMul56K c0 c1)) a3c) (siDblK (siMul56K c2 (siAddK c0 c1))),
+    siNegK (siDblK (siMul56K c2 c5)),
+    siDblK (siAddK by1 by2), s012, siDblK (siAddK by0 by2), s012, s012, siDblK (siAddK by0 by1),
+    .zero, .zero, siNegK (siDblK by5), siNegK (siDblK by2)⟩
+  let d4_0 : J4 := ⟨dx3c,
+    siDblK (siMul56K c0 (siSubK (siSubK (siAddK (siAddK cx1 cx2) (siAddK cx4 cx5)) (siDblK cx0)) (siDblK cx3))),
+    siDblK (siMul56K c1 (siAddK (siSubK cx0 cx2) cx4)),
+    siDblK (siMul56K c2 (siAddK (siSubK cx0 cx1) cx5)),
+    siDblK (siMul56K c5 a2c),
+    siSubK (siDblK (siSubK (siSubK u0b bx0) cx3)) (siQuadK (siDblK bx0)),
+    siQuadK (siMul56K by1 by0), siDblK (siAddK (siSubK bx0 bx2) cx4),
+    siQuadK (siMul56K by2 by0), siNegK (siQuadK (siMul56K by2 by1)), siDblK (siAddK (siSubK bx0 bx1) bx5),
+    siQuadK (siMul56K by5 by0), .zero, siQuadK (siMul56K by5 by2), siDblK a2b⟩
+  let d4_1 : J4 := ⟨dx4c,
+    siDblK (siMul56K c0 (siAddK (siSubK cx1 cx2) cx3)),
+    siDblK (siMul56K c1 (siSubK (siSubK (siAddK (siAddK cx0 cx2) (siAddK cx3 cx5)) (siDblK cx1)) (siDblK cx4))),
+    siDblK (siMul56K c2 (siAddK (siSubK cx1 cx0) cx5)),
+    siDblK (siMul56K c5 a1c),
+    siDblK (siAddK (siSubK bx1 bx2) cx3),
+    siQuadK (siMul56K by1 by0), siSubK (siDblK (siSubK (siSubK u1b bx1) cx4)) (siQuadK (siDblK bx1)),
+    siNegK (siQuadK (siMul56K by2 by0)), siQuadK (siMul56K by2 by1), siDblK (siAddK (siSubK bx1 bx0) bx5),
+    .zero, siQuadK (siMul56K by5 by1), siQuadK (siMul56K by5 by2), siDblK a1b⟩
+  let d4_2 : J4 := ⟨dx5c,
+    siDblK (siMul56K c0 (siAddK (siSubK cx2 cx1) cx3)),
+    siDblK (siMul56K c1 (siAddK (siSubK cx2 cx0) cx4)),
+    siDblK (siMul56K c2 (siSubK (siSubK (siAddK (siAddK cx0 cx1) (siAddK cx3 cx4)) (siDblK cx2)) (siDblK cx5))),
+    siNegK (siQuadK (siMul56K c5 cx2)),
+    siDblK (siAddK (siSubK bx2 bx1) cx3),
+    siNegK (siQuadK (siMul56K by1 by0)), siDblK (siAddK (siSubK bx2 bx0) cx4),
+    siQuadK (siMul56K by2 by0), siQuadK (siMul56K by2 by1),
+    siSubK (siDblK (siSubK (siSubK u2b bx2) bx5)) (siQuadK (siDblK bx2)),
+    .zero, .zero, siNegK (siDblK (siQuadK (siMul56K by5 by2))), siNegK (siQuadK bx2)⟩
+  ⟨delta, eA2, d4_0, d4_1, d4_2⟩
+
 /-- Fast 4D Lagrange evaluator (`1BQCutSP_lo`, `1BQCutSP_hi_hi`: dims `0,1,2,5`, `y3,y4` pinned). -/
 noncomputable def evPh4LagrangePin4 (cHalfSub cTwoDih cR1 c0Eff : SI)
     (box : SBox56) (tags : Nat) (sqrts : List QR) : Option J4 :=
   match sqrts with
   | [s0, s1, s2, s3] =>
-    let a := box.a
     let w0 := box.w.w0; let w1 := box.w.w1; let w2 := box.w.w2; let w3 := box.w.w5
     let c0 := box.c.c0; let c1 := box.c.c1; let c2 := box.c.c2
-    let c3 := box.c.c3; let c4 := box.c.c4; let c5 := box.c.c5
-    let cx0 := siMul56K c0 c0; let cx1 := siMul56K c1 c1; let cx2 := siMul56K c2 c2
-    let cx3 := siMul56K c3 c3; let cx4 := siMul56K c4 c4; let cx5 := siMul56K c5 c5
-    let u0c := siAddK (siSubK (siSubK (siAddK cx1 cx2) cx0) cx3) (siAddK cx4 cx5)
-    let u1c := siAddK (siSubK (siSubK (siAddK cx0 cx2) cx1) cx4) (siAddK cx3 cx5)
-    let u2c := siAddK (siSubK (siSubK (siAddK cx0 cx1) cx2) cx5) (siAddK cx3 cx4)
-    let a1c := siSubK (siAddK cx1 cx2) cx3
-    let a2c := siSubK (siAddK cx0 cx2) cx4
-    let a3c := siSubK (siAddK cx0 cx1) cx5
-    let dVal := siSubK
-      (siAddK (siMul56K (siQuadK cx0) (siMul56K cx1 cx2)) (siMul56K (siMul56K a1c a2c) a3c))
-      (siAddK (siAddK (siMul56K cx0 (siMul56K a1c a1c)) (siMul56K cx1 (siMul56K a2c a2c)))
-              (siMul56K cx2 (siMul56K a3c a3c)))
-    let dx3c := siAddK (siMul56K cx0 (siSubK u0c cx3)) (siMul56K (siSubK cx1 cx5) (siSubK cx4 cx2))
-    let dx4c := siAddK (siMul56K cx1 (siSubK u1c cx4)) (siMul56K (siSubK cx2 cx3) (siSubK cx5 cx0))
-    let dx5c := siAddK (siMul56K cx2 (siSubK u2c cx5)) (siMul56K (siSubK cx0 cx4) (siSubK cx3 cx1))
-    let g0 := siDblK (siMul56K c0 (siAddK (siMul56K cx3 (siSubK u0c cx0)) (siMul56K (siSubK cx1 cx2) (siSubK cx4 cx5))))
-    let g1 := siDblK (siMul56K c1 (siAddK (siMul56K cx4 (siSubK u1c cx1)) (siMul56K (siSubK cx2 cx0) (siSubK cx5 cx3))))
-    let g2 := siDblK (siMul56K c2 (siAddK (siMul56K cx5 (siSubK u2c cx2)) (siMul56K (siSubK cx0 cx1) (siSubK cx3 cx4))))
-    let g3 := siDblK (siMul56K c5 dx5c)
-    let by0 := Bool.casesOn a.a0 c0 (siInflateK c0 w0)
-    let by1 := Bool.casesOn a.a1 c1 (siInflateK c1 w1)
-    let by2 := Bool.casesOn a.a2 c2 (siInflateK c2 w2)
-    let by5 := Bool.casesOn a.a5 c5 (siInflateK c5 w3)
-    let bx0 := Bool.casesOn a.a0 cx0 (siMul56K by0 by0)
-    let bx1 := Bool.casesOn a.a1 cx1 (siMul56K by1 by1)
-    let bx2 := Bool.casesOn a.a2 cx2 (siMul56K by2 by2)
-    let bx5 := Bool.casesOn a.a5 cx5 (siMul56K by5 by5)
-    let u0b := siAddK (siSubK (siSubK (siAddK bx1 bx2) bx0) cx3) (siAddK cx4 bx5)
-    let u1b := siAddK (siSubK (siSubK (siAddK bx0 bx2) bx1) cx4) (siAddK cx3 bx5)
-    let u2b := siAddK (siSubK (siSubK (siAddK bx0 bx1) bx2) bx5) (siAddK cx3 cx4)
-    let a1b := siSubK (siAddK bx1 bx2) cx3
-    let a2b := siSubK (siAddK bx0 bx2) cx4
-    let bdx5 := siAddK (siMul56K bx2 (siSubK u2b bx5)) (siMul56K (siSubK bx0 cx4) (siSubK cx3 bx1))
-    let delta : J4 := ⟨dVal, g0, g1, g2, g3,
-      siSubK (siDblK (siAddK (siMul56K cx3 (siSubK u0b bx0)) (siMul56K (siSubK bx1 bx2) (siSubK cx4 bx5)))) (siDblK (siQuadK (siMul56K bx0 cx3))),
-      siQuadK (siMul56K (siMul56K by1 by0) (siSubK (siAddK cx3 cx4) bx5)),
-      siSubK (siDblK (siAddK (siMul56K cx4 (siSubK u1b bx1)) (siMul56K (siSubK bx2 bx0) (siSubK bx5 cx3)))) (siDblK (siQuadK (siMul56K bx1 cx4))),
-      siQuadK (siMul56K (siMul56K by2 by0) (siAddK (siSubK cx3 cx4) bx5)),
-      siQuadK (siMul56K (siMul56K by2 by1) (siAddK (siSubK cx4 cx3) bx5)),
-      siSubK (siDblK (siAddK (siMul56K bx5 (siSubK u2b bx2)) (siMul56K (siSubK bx0 bx1) (siSubK cx3 cx4)))) (siDblK (siQuadK (siMul56K bx2 bx5))),
-      siQuadK (siMul56K (siMul56K by5 by0) (siAddK (siSubK bx2 bx1) cx3)),
-      siQuadK (siMul56K (siMul56K by5 by1) (siAddK (siSubK bx2 bx0) cx4)),
-      siQuadK (siMul56K (siMul56K by5 by2) (siSubK (siSubK u2b bx2) bx5)),
-      siSubK (siDblK bdx5) (siDblK (siQuadK (siMul56K bx5 bx2)))⟩
-    let s012 := siDblK (siAddK (siAddK by0 by1) by2)
-    let eA2 : J4 := ⟨
-      siAddK (siDblK (siMul56K (siMul56K c0 c1) c2))
-        (siAddK (siAddK (siMul56K c0 a1c) (siMul56K c1 a2c)) (siMul56K c2 a3c)),
-      siAddK (siAddK (siDblK (siMul56K c1 c2)) a1c) (siDblK (siMul56K c0 (siAddK c1 c2))),
-      siAddK (siAddK (siDblK (siMul56K c0 c2)) a2c) (siDblK (siMul56K c1 (siAddK c0 c2))),
-      siAddK (siAddK (siDblK (siMul56K c0 c1)) a3c) (siDblK (siMul56K c2 (siAddK c0 c1))),
-      siNegK (siDblK (siMul56K c2 c5)),
-      siDblK (siAddK by1 by2), s012, siDblK (siAddK by0 by2), s012, s012, siDblK (siAddK by0 by1),
-      .zero, .zero, siNegK (siDblK by5), siNegK (siDblK by2)⟩
-    let d4_0 : J4 := ⟨dx3c,
-      siDblK (siMul56K c0 (siSubK (siSubK (siAddK (siAddK cx1 cx2) (siAddK cx4 cx5)) (siDblK cx0)) (siDblK cx3))),
-      siDblK (siMul56K c1 (siAddK (siSubK cx0 cx2) cx4)),
-      siDblK (siMul56K c2 (siAddK (siSubK cx0 cx1) cx5)),
-      siDblK (siMul56K c5 a2c),
-      siSubK (siDblK (siSubK (siSubK u0b bx0) cx3)) (siQuadK (siDblK bx0)),
-      siQuadK (siMul56K by1 by0), siDblK (siAddK (siSubK bx0 bx2) cx4),
-      siQuadK (siMul56K by2 by0), siNegK (siQuadK (siMul56K by2 by1)), siDblK (siAddK (siSubK bx0 bx1) bx5),
-      siQuadK (siMul56K by5 by0), .zero, siQuadK (siMul56K by5 by2), siDblK a2b⟩
-    let d4_1 : J4 := ⟨dx4c,
-      siDblK (siMul56K c0 (siAddK (siSubK cx1 cx2) cx3)),
-      siDblK (siMul56K c1 (siSubK (siSubK (siAddK (siAddK cx0 cx2) (siAddK cx3 cx5)) (siDblK cx1)) (siDblK cx4))),
-      siDblK (siMul56K c2 (siAddK (siSubK cx1 cx0) cx5)),
-      siDblK (siMul56K c5 a1c),
-      siDblK (siAddK (siSubK bx1 bx2) cx3),
-      siQuadK (siMul56K by1 by0), siSubK (siDblK (siSubK (siSubK u1b bx1) cx4)) (siQuadK (siDblK bx1)),
-      siNegK (siQuadK (siMul56K by2 by0)), siQuadK (siMul56K by2 by1), siDblK (siAddK (siSubK bx1 bx0) bx5),
-      .zero, siQuadK (siMul56K by5 by1), siQuadK (siMul56K by5 by2), siDblK a1b⟩
-    let d4_2 : J4 := ⟨dx5c,
-      siDblK (siMul56K c0 (siAddK (siSubK cx2 cx1) cx3)),
-      siDblK (siMul56K c1 (siAddK (siSubK cx2 cx0) cx4)),
-      siDblK (siMul56K c2 (siSubK (siSubK (siAddK (siAddK cx0 cx1) (siAddK cx3 cx4)) (siDblK cx2)) (siDblK cx5))),
-      siNegK (siQuadK (siMul56K c5 cx2)),
-      siDblK (siAddK (siSubK bx2 bx1) cx3),
-      siNegK (siQuadK (siMul56K by1 by0)), siDblK (siAddK (siSubK bx2 bx0) cx4),
-      siQuadK (siMul56K by2 by0), siQuadK (siMul56K by2 by1),
-      siSubK (siDblK (siSubK (siSubK u2b bx2) bx5)) (siQuadK (siDblK bx2)),
-      .zero, .zero, siNegK (siDblK (siQuadK (siMul56K by5 by2))), siNegK (siQuadK bx2)⟩
+    let pre := j4TetraPreAxis5 box
+    let delta := pre.delta; let eA2 := pre.eulerA2
+    let d4_0 := pre.dih0; let d4_1 := pre.dih1; let d4_2 := pre.dih2
     let t0 := tags % 4; let t1 := (tags / 4) % 4; let t2 := (tags / 16) % 4
     Option.casesOn (j4Sqrt w0 w1 w2 w3 s0 s1 s2 s3 delta) none fun sqrtD =>
       Option.casesOn (j4InvPos w0 w1 w2 w3 eA2) none fun invEA2 =>

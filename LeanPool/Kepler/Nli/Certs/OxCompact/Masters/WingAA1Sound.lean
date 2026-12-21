@@ -1070,7 +1070,97 @@ theorem aaMem_sqr {u : Fin 6 → ℝ} (hu : ∀ i : Fin 6, |u i| ≤ 1)
       dsimp only [L, aaLin]; ring]
     rw [abs_le] at hbase hf0 hf1 hf2 hf3 hf4 hf5 ⊢; constructor <;> linarith
 
-private theorem aaMem_invPos_const {u : Fin 6 → ℝ} {c : AASN} {e : Nat}
+private theorem aaMem_delta_partials {b : CBox6} {x : Fin 6 → ℝ}
+    (hx : (tBox b).mem x) :
+    let u := boxU b x
+    let X (i : Fin 6) := aaSqrVar i.val (b.lo i) (b.hi i)
+    let X0 := X 0
+    let X1 := X 1
+    let X2 := X 2
+    let X3 := X 3
+    let X4 := X 4
+    let X5 := X 5
+    let S := aaAdd (aaAdd (aaAdd X0 X1) X2) (aaAdd (aaAdd X3 X4) X5)
+    aaMem u (aaAdd (aaMul (aaSub X5 X4) (aaSub X2 X1))
+      (aaMul X3 (aaSub (aaSub S (aaScale2 X3)) (aaScale3 X0))))
+      (dXPartY 0 x) ∧
+    aaMem u (aaAdd (aaMul (aaSub X3 X5) (aaSub X0 X2))
+      (aaMul X4 (aaSub (aaSub S (aaScale2 X4)) (aaScale3 X1))))
+      (dXPartY 1 x) ∧
+    aaMem u (aaAdd (aaMul (aaSub X3 X4) (aaSub X0 X1))
+      (aaMul X5 (aaSub (aaSub S (aaScale2 X5)) (aaScale3 X2))))
+      (dXPartY 2 x) ∧
+    aaMem u (aaAdd (aaMul (aaSub X4 X2) (aaSub X1 X5))
+      (aaMul X0 (aaSub (aaSub S (aaScale2 X0)) (aaScale3 X3))))
+      (dXPartY 3 x) ∧
+    aaMem u (aaAdd (aaMul (aaSub X5 X0) (aaSub X2 X3))
+      (aaMul X1 (aaSub (aaSub S (aaScale2 X1)) (aaScale3 X4))))
+      (deltaX4 (x 1 * x 1) (x 2 * x 2) (x 0 * x 0) (x 4 * x 4) (x 5 * x 5) (x 3 * x 3)) ∧
+    aaMem u (aaAdd (aaMul (aaSub X3 X1) (aaSub X0 X4))
+      (aaMul X2 (aaSub (aaSub S (aaScale2 X2)) (aaScale3 X5))))
+      (dXPartY 5 x) := by
+  dsimp only
+  have hu i : |boxU b x i| ≤ 1 := (boxU_spec hx i).1
+  have hx0 := aaMem_sqrVar hx 0
+  have hx1 := aaMem_sqrVar hx 1
+  have hx2 := aaMem_sqrVar hx 2
+  have hx3 := aaMem_sqrVar hx 3
+  have hx4 := aaMem_sqrVar hx 4
+  have hx5 := aaMem_sqrVar hx 5
+  have ht25 := aaMem_add hx0 hx1
+  have hS := aaMem_add (aaMem_add ht25 hx2) (aaMem_add (aaMem_add hx3 hx4) hx5)
+  have hdX0 := aaMem_add (aaMem_mul hu (aaMem_sub hx5 hx4) (aaMem_sub hx2 hx1))
+    (aaMem_mul hu hx3 (aaMem_sub (aaMem_sub hS (aaMem_scale2 hx3)) (aaMem_scale3 hx0)))
+  rw [show (x 5 * x 5 - x 4 * x 4) * (x 2 * x 2 - x 1 * x 1) +
+      x 3 * x 3 * (x 0 * x 0 + x 1 * x 1 + x 2 * x 2 + (x 3 * x 3 + x 4 * x 4 + x 5 * x 5) -
+        2 * (x 3 * x 3) - 3 * (x 0 * x 0)) = dXPartY 0 x by
+      simp only [dXPartY]; unfold g4dDX1; ring] at hdX0
+  have hdX1 := aaMem_add (aaMem_mul hu (aaMem_sub hx3 hx5) (aaMem_sub hx0 hx2))
+    (aaMem_mul hu hx4 (aaMem_sub (aaMem_sub hS (aaMem_scale2 hx4)) (aaMem_scale3 hx1)))
+  rw [show (x 3 * x 3 - x 5 * x 5) * (x 0 * x 0 - x 2 * x 2) +
+      x 4 * x 4 * (x 0 * x 0 + x 1 * x 1 + x 2 * x 2 + (x 3 * x 3 + x 4 * x 4 + x 5 * x 5) -
+        2 * (x 4 * x 4) - 3 * (x 1 * x 1)) = dXPartY 1 x by
+      simp only [dXPartY]; unfold g4dDX2; ring] at hdX1
+  have hdX2 := aaMem_add (aaMem_mul hu (aaMem_sub hx3 hx4) (aaMem_sub hx0 hx1))
+    (aaMem_mul hu hx5 (aaMem_sub (aaMem_sub hS (aaMem_scale2 hx5)) (aaMem_scale3 hx2)))
+  rw [show (x 3 * x 3 - x 4 * x 4) * (x 0 * x 0 - x 1 * x 1) +
+      x 5 * x 5 * (x 0 * x 0 + x 1 * x 1 + x 2 * x 2 + (x 3 * x 3 + x 4 * x 4 + x 5 * x 5) -
+        2 * (x 5 * x 5) - 3 * (x 2 * x 2)) = dXPartY 2 x by
+      simp only [dXPartY]; unfold g4dDX3; ring] at hdX2
+  have hdX3 := aaMem_add (aaMem_mul hu (aaMem_sub hx4 hx2) (aaMem_sub hx1 hx5))
+    (aaMem_mul hu hx0 (aaMem_sub (aaMem_sub hS (aaMem_scale2 hx0)) (aaMem_scale3 hx3)))
+  rw [show (x 4 * x 4 - x 2 * x 2) * (x 1 * x 1 - x 5 * x 5) +
+      x 0 * x 0 * (x 0 * x 0 + x 1 * x 1 + x 2 * x 2 + (x 3 * x 3 + x 4 * x 4 + x 5 * x 5) -
+        2 * (x 0 * x 0) - 3 * (x 3 * x 3)) = dXPartY 3 x by
+      simp only [dXPartY]; unfold deltaX4; ring] at hdX3
+  have hdX4 := aaMem_add (aaMem_mul hu (aaMem_sub hx5 hx0) (aaMem_sub hx2 hx3))
+    (aaMem_mul hu hx1 (aaMem_sub (aaMem_sub hS (aaMem_scale2 hx1)) (aaMem_scale3 hx4)))
+  rw [show (x 5 * x 5 - x 0 * x 0) * (x 2 * x 2 - x 3 * x 3) +
+      x 1 * x 1 * (x 0 * x 0 + x 1 * x 1 + x 2 * x 2 + (x 3 * x 3 + x 4 * x 4 + x 5 * x 5) -
+        2 * (x 1 * x 1) - 3 * (x 4 * x 4)) = deltaX4 (x 1 * x 1) (x 2 * x 2) (x 0 * x 0) (x 4 * x 4)
+          (x 5 * x 5) (x 3 * x 3) by
+      unfold deltaX4; ring] at hdX4
+  have hdX5 := aaMem_add (aaMem_mul hu (aaMem_sub hx3 hx1) (aaMem_sub hx0 hx4))
+    (aaMem_mul hu hx2 (aaMem_sub (aaMem_sub hS (aaMem_scale2 hx2)) (aaMem_scale3 hx5)))
+  rw [show (x 3 * x 3 - x 1 * x 1) * (x 0 * x 0 - x 4 * x 4) +
+      x 2 * x 2 * (x 0 * x 0 + x 1 * x 1 + x 2 * x 2 + (x 3 * x 3 + x 4 * x 4 + x 5 * x 5) -
+        2 * (x 2 * x 2) - 3 * (x 5 * x 5)) = dXPartY 5 x by
+      simp only [dXPartY]; unfold g4dDX6; ring] at hdX5
+  exact ⟨hdX0, hdX1, hdX2, hdX3, hdX4, hdX5⟩
+
+/-- Enclose the squared-edge upsilon polynomial through its factored Heron formula. -/
+theorem aaMem_upsX_heron {u : Fin 6 → ℝ} (hu : ∀ i, |u i| ≤ 1)
+    {A B C : AA6} {a b c : ℝ}
+    (ha : aaMem u A a) (hb : aaMem u B b) (hc : aaMem u C c) :
+    aaMem u
+      (aaMul (aaMul (aaAdd (aaAdd A B) C) (aaSub (aaAdd A B) C))
+        (aaMul (aaSub (aaAdd A C) B) (aaSub (aaAdd B C) A)))
+      (upsX (a * a) (b * b) (c * c)) := by
+  rw [upsX_sq_heron]
+  exact aaMem_mul hu (aaMem_mul hu (aaMem_add (aaMem_add ha hb) hc) (aaMem_sub (aaMem_add ha hb) hc))
+    (aaMem_mul hu (aaMem_sub (aaMem_add ha hc) hb) (aaMem_sub (aaMem_add hb hc) ha))
+
+theorem aaMem_invPos_const {u : Fin 6 → ℝ} {c : AASN} {e : Nat}
     {U : AA6} {v : ℝ} (hok : aaInvPos (.const c e) = some U)
     (hv : aaMem u (.const c e) v) : 0 < v ∧ aaMem u U v⁻¹ := by
   set P : ℝ := (aaPS56 : ℝ)

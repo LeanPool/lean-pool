@@ -262,7 +262,7 @@ private theorem scoutTaumVal_hasDerivAt_y5
     t)))
       (2 * y5 * p135 / s135) y5 := by
     exact (hu.sqrt (ne_of_gt hu135)).congr_deriv (by
-      show 4 * y5 * p135 / (2 * s135) = 2 * y5 * p135 / s135
+      change 4 * y5 * p135 / (2 * s135) = 2 * y5 * p135 / s135
       field_simp [ne_of_gt hs135]; ring)
   -- Derivative of q2(t) = num2(t) / den2(t)
   have hnum2 : HasDerivAt (fun t : ℝ =>
@@ -540,7 +540,7 @@ theorem deltaY_y42_pos_of_x4StarGt_nonpos
       d4s := by
       rw [← Real.sqrt_mul (le_of_lt hu126), ← Real.sqrt_mul (mul_nonneg (le_of_lt hu126) (le_of_lt
         hu135))]
-      show Real.sqrt (U * (1 / (1 + cTan))) = Real.sqrt (U / (cTan + 1))
+      change Real.sqrt (U * (1 / (1 + cTan))) = Real.sqrt (U / (cTan + 1))
       congr 1; ring
     change 2 * x1 * (x2 + x3 - 4) - (x1 + x2 - x6) * (x1 + x3 - x5) -
       Real.sqrt (4 * x1 * x2 - (x1 + x2 - x6) * (x1 + x2 - x6)) *
