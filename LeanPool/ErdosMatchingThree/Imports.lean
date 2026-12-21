@@ -20,11 +20,18 @@ public import LeanPool.ErdosMatchingThree.Biased.TableStep
 public import LeanPool.ErdosMatchingThree.CertificateForms
 public import LeanPool.ErdosMatchingThree.Submission
 public import LeanPool.ErdosMatchingThree.Uniform.Certificate
+public import LeanPool.ErdosMatchingThree.Uniform.CertificateArithmetic
 public import LeanPool.ErdosMatchingThree.Uniform.Compare
 public import LeanPool.ErdosMatchingThree.Uniform.Corollary
 public import LeanPool.ErdosMatchingThree.Uniform.Cube
 public import LeanPool.ErdosMatchingThree.Uniform.EndCertificate
 public import LeanPool.ErdosMatchingThree.Uniform.EndCertificate.Boundary
+public import LeanPool.ErdosMatchingThree.Uniform.EndCertificate.Checks.IntervalFive
+public import LeanPool.ErdosMatchingThree.Uniform.EndCertificate.Checks.IntervalFour
+public import LeanPool.ErdosMatchingThree.Uniform.EndCertificate.Checks.IntervalOne
+public import LeanPool.ErdosMatchingThree.Uniform.EndCertificate.Checks.IntervalThree
+public import LeanPool.ErdosMatchingThree.Uniform.EndCertificate.Checks.IntervalTwo
+public import LeanPool.ErdosMatchingThree.Uniform.EndCertificate.Checks.IntervalZero
 public import LeanPool.ErdosMatchingThree.Uniform.EndCertificate.Derivative
 public import LeanPool.ErdosMatchingThree.Uniform.EndCertificate.IntervalFive
 public import LeanPool.ErdosMatchingThree.Uniform.EndCertificate.IntervalFour
@@ -32,6 +39,7 @@ public import LeanPool.ErdosMatchingThree.Uniform.EndCertificate.IntervalOne
 public import LeanPool.ErdosMatchingThree.Uniform.EndCertificate.IntervalThree
 public import LeanPool.ErdosMatchingThree.Uniform.EndCertificate.IntervalTwo
 public import LeanPool.ErdosMatchingThree.Uniform.EndCertificate.IntervalZero
+public import LeanPool.ErdosMatchingThree.Uniform.EndCertificate.Programs
 public import LeanPool.ErdosMatchingThree.Uniform.EndLemma
 public import LeanPool.ErdosMatchingThree.Uniform.EndPotential
 public import LeanPool.ErdosMatchingThree.Uniform.Families
