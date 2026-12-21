@@ -247,7 +247,7 @@ theorem airy_actualTopRow_upper_cdf
         (fun f i => if h : i < n+1 then f ⟨i,h⟩ else 0))
     (P : ProbabilityMeasure LineEnsemble) (hQ : Tendsto Q atTop (𝓝 P))
     {k : ℕ} (t b : Fin k → ℝ) (ht : StrictMono t) (a : ℝ) (ha : ∀ i, a ≤ b i) :
-    (P.map airySheet_actualTopRow : Measure C(ℝ, ℝ)).real {f | ∀ i, f (t i) ≤ b i} =
+    (P.map airySheetActualTopRow : Measure C(ℝ, ℝ)).real {f | ∀ i, f (t i) ≤ b i} =
       physicalAiryGapSeries t b a := by
   let X := Fin k × ℝ
   let μ : Measure X := Measure.count.prod volume
@@ -380,13 +380,13 @@ theorem airy_actualTopRow_stationary_ergodic
       (rescaledBrownianMelonLaw (⟨n+1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.map
         (fun f i => if h : i < n+1 then f ⟨i,h⟩ else 0))
     (P : ProbabilityMeasure LineEnsemble) (hQ : Tendsto Q atTop (𝓝 P)) :
-    let μ : Measure C(ℝ, ℝ) := (P.map airySheet_actualTopRow).toMeasure
+    let μ : Measure C(ℝ, ℝ) := (P.map airySheetActualTopRow).toMeasure
     (∀ s : ℝ, MeasurePreserving (ErgodicTheory.curveTimeShift s) μ μ) ∧
       Ergodic (ErgodicTheory.curveTimeShift 1) μ ∧
       Ergodic (ErgodicTheory.curveTimeShift (-1)) μ := by
   intro μ
   have : IsProbabilityMeasure μ := inferInstanceAs
-    (IsProbabilityMeasure (P.map airySheet_actualTopRow).toMeasure)
+    (IsProbabilityMeasure (P.map airySheetActualTopRow).toMeasure)
   apply stationary_ergodic_of_upper_cdf μ
   · intro n t b ht s
     -- A lower bound for the finite set of thresholds works for both cylinders.

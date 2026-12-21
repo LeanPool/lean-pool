@@ -23,8 +23,10 @@ namespace KPZDirectedLandscape.TASEP
 
 open KPZFixedPoint
 
+/-- A hitting point or a cemetery state representing no hit. -/
 abbrev PackedLimitCemetery := Unit ⊕ HitPoint
 
+/-- Extend a hitting factor to the cemetery state by zero. -/
 noncomputable def packedLimitCemeteryFactor {m : ℕ} (f : HitPoint → PackedLimitSite m → ℝ)
     (p : PackedLimitCemetery) : PackedLimitSite m → ℝ := Sum.elim (fun _ => 0) f p
 
@@ -196,6 +198,7 @@ private theorem core_rep {m : ℕ} (b : Fin m → ℝ)
   rw [one_mul, cemetery_product ν measurable_fst h₁ hA hB u v,
     cemetery_product ν measurable_snd h₂ ha hc u v]
 
+/-- The coupling property for packed and continuum hitting measures restricted to a common box. -/
 abbrev PackedLimitCoreCoupling : Prop :=
   ∀ {k m : ℕ} (h : PackedWedge k)
     (r : Positive) (ξ b : Fin m → ℝ) (R η : ℝ) (_hR : 0 < R) (_hη : 0 < η)
@@ -220,10 +223,14 @@ abbrev PackedLimitCoreCoupling : Prop :=
           factorL2 μ (a p.2) * factorL2 μ (B p.1 - c p.2)
       Integrable mass ν ∧ (∫ p, mass p ∂ν) ≤ η
 
+/-- The hitting part of the packed kernel, integrated against the discrete hitting-point measure.
+The hitting part of the packed kernel, integrated against the discrete hitting-point measure. -/
 noncomputable def packedLimitDiscreteHit {k m : ℕ} (h : PackedWedge k)
     (ε r : Positive) (ξ b : Fin m → ℝ) (u v : PackedLimitSite m) : ℝ :=
   ∫ p, packedHittingFactor h ε r ξ b p u * packedFreeFactor h ε r ξ b p.1 v ∂packedHitMeasure h ε
 
+/-- The hitting part of the continuum kernel, integrated against the Gaussian hitting-point measure.
+The hitting part of the continuum kernel, integrated against the Gaussian hitting-point measure. -/
 noncomputable def packedLimitContinuumHit {k m : ℕ} (h : PackedWedge k)
     (r : Positive) (ξ : Fin m → ℝ) (u v : PackedLimitSite m) : ℝ :=
   ∫ p, continuumHittingFactor h r ξ p u * continuumFreeFactor h r ξ p.1 v ∂continuumHitMeasure h

@@ -17,6 +17,7 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 
 namespace PathLaws
 
+/-- Shift time by `a` and subtract the value at the new origin. -/
 def reanchorPath (a : ℝ) (w : C(ℝ, ℝ)) : C(ℝ, ℝ) where
   toFun x := w (x + a) - w a
   continuous_toFun :=

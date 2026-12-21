@@ -66,7 +66,7 @@ theorem measurable_ratComp : Measurable ratComp :=
 
 /-- Under metric composition, `K(x, s; y, t)` is the rational composition of the row of the slab
 `(s, r)` from `x` and the column of the slab `(r, t)` into `y`. -/
-theorem ae_fieldAt_eq_ratComp {μ : FieldLaw} (hμ : metric_composition μ) {s r t : ℝ}
+theorem ae_fieldAt_eq_ratComp {μ : FieldLaw} (hμ : metricComposition μ) {s r t : ℝ}
     (hsr : s < r) (hrt : r < t) :
     ∀ᵐ K ∂(μ : Measure Field), ∀ x y, fieldAt K s t (hsr.trans hrt) x y =
       ratComp (fieldRow s r hsr x K, fieldColumn r t hrt y K) := by

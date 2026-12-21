@@ -67,7 +67,7 @@ theorem duration_chart_duration_edge (t d t' d' : ℝ) (hT : t = t') :
 theorem dyadic_compact_coordinate_tails
     (L : ProbabilityMeasure LineEnsemble) (σ : ProbabilityMeasure C(ℝ × ℝ, ℝ))
     (hσ : IsAirySheetLaw L σ) (hc : IsDyadicSheetCompositionLaw σ)
-    (hdiag : ∀ a : ℝ, σ.toMeasure.map (airySheet_diagonalShift a) = σ.toMeasure)
+    (hdiag : ∀ a : ℝ, σ.toMeasure.map (airySheetDiagonalShift a) = σ.toMeasure)
     (hterm : ∀ a : ℝ, σ.toMeasure.map (terminalShiftFiniteField 1 1 a) = σ.toMeasure)
     (hreflect : σ.toMeasure.map airySheetReflection = σ.toMeasure)
     (hGaussian : ∃ c a : ℝ, 0 < c ∧ 0 < a ∧ ∀ (t s m : ℝ), 0 < s → 0 < m →

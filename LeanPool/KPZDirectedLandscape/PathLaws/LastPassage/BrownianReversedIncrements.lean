@@ -42,7 +42,7 @@ theorem continuous_reversedIncrementPath (a : ℝ) :
 /-- Reversed increments retain the standard two-sided Brownian path law. Brownian tail route, Steps
 1 and 4. -/
 theorem IsTwoSidedBrownianReal.reversed_increments
-    {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+    {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {B : Ω → C(ℝ, ℝ)} (hB : IsTwoSidedBrownianReal B P) (a : ℝ) :
     IsTwoSidedBrownianReal (fun ω => reversedIncrementPath a (B ω)) P ∧
       IdentDistrib (fun ω => reversedIncrementPath a (B ω)) B P P := by

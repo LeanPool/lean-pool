@@ -29,6 +29,7 @@ open scoped NNReal ENNReal
 
 namespace PathLaws.StationaryOCY
 
+/-- The row energy of an admissible last-passage path. -/
 noncomputable def lastPassageEnergy {n : ℕ} (B : Environment n) (x : ℝ)
     (k : Fin (n + 1)) (γ : closedSimplex (n - k.val)) : ℝ :=
   H B x k γ.val - jump γ.val (Fin.last (n - k.val))

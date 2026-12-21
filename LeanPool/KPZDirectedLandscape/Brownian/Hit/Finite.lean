@@ -46,14 +46,14 @@ private theorem measurableSet_windowLowerHit (T : ℝ≥0) (u : ℝ) :
   exact (isClosedMap_fst_of_compactSpace _ hS).measurableSet
 
 private theorem map_hitEndpoint {W : PathLaw} {m : ℝ}
-    (hW : is_two_sided_brownian 2 m W) (s : ℝ) {T : ℝ≥0} :
+    (hW : isTwoSidedBrownian 2 m W) (s : ℝ) {T : ℝ≥0} :
     (W : Measure C(ℝ, ℝ)).map (fun f => f (s + T) - f s) =
       gaussianReal (m * T) (2 * T) := by
   have h := (hasLaw_increment hW s (s + T)).map_eq
   have he : s + (T : ℝ) - s = T := by ring
   simpa only [he, abs_of_nonneg (show (0 : ℝ) ≤ T from T.property), Real.toNNReal_coe] using h
 
-private theorem lowerHit_reflect {W : PathLaw} (hW : is_two_sided_wiener₂ W)
+private theorem lowerHit_reflect {W : PathLaw} (hW : isTwoSidedWiener₂ W)
     (s : ℝ) {T : ℝ≥0} (hT : 0 < T) {u : ℝ} (hu : 0 < u)
     {A : Set ℝ} (hA : MeasurableSet A) (hle : A ⊆ Ioi (-u)) :
     (W : Measure C(ℝ, ℝ))
@@ -68,7 +68,7 @@ private theorem lowerHit_reflect {W : PathLaw} (hW : is_two_sided_wiener₂ W)
     have hh : -u < -x := hle hx
     change x < u
     linarith
-  have hW₀ : is_two_sided_brownian 2 0 W := hW
+  have hW₀ : isTwoSidedBrownian 2 0 W := hW
   have hN := hasLaw_neg hW₀ (V := W) (by simpa only [neg_zero] using hW₀)
   have h₁ : N ⁻¹' (upperHit s T u ∩ X ⁻¹' B) =
       (window s T ⁻¹' windowLowerHit T u) ∩ X ⁻¹' A := by
@@ -138,13 +138,13 @@ private theorem hit_reflected_integral (m u : ℝ) {T : ℝ≥0} (hT : 0 < T) :
   · exact (measurable_hitTilt _ _).comp (measurable_const.sub measurable_id)
 
 theorem measure_hits_lower_by_eq {W : PathLaw} {m : ℝ}
-    (hW : is_two_sided_brownian 2 m W) (s : ℝ) {T : ℝ≥0} (hT : 0 < T)
+    (hW : isTwoSidedBrownian 2 m W) (s : ℝ) {T : ℝ≥0} (hT : 0 < T)
     {u : ℝ} (hu : 0 < u) :
     (W : Measure C(ℝ, ℝ)) {f | ∃ t ∈ Icc (0 : ℝ) (T : ℝ), f (s + t) - f s ≤ -u} =
       gaussianReal (m * T) (2 * T) (Iic (-u)) +
         ENNReal.ofReal (Real.exp (-(m * u))) * gaussianReal (-m * T) (2 * T) (Iio (-u)) := by
   let V := brownianLaw 2 0
-  have hV : is_two_sided_wiener₂ V := is_two_sided_brownian_brownianLaw 2 0
+  have hV : isTwoSidedWiener₂ V := is_two_sided_brownian_brownianLaw 2 0
   let e : Icc (0 : ℝ) (T : ℝ) := ⟨T, T.property, le_rfl⟩
   let E : WindowPath T → ℝ := fun g => g e
   let X : C(ℝ, ℝ) → ℝ := fun f => f (s + T) - f s

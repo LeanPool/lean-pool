@@ -26,6 +26,7 @@ open scoped Topology ENNReal ContDiff
 
 namespace GaussianAnalysis
 
+/-- The partial derivative in the last, vertical coordinate. -/
 noncomputable def cornerVerticalPartial {p m : ℕ} (f : CornerTest p m)
     (z : ((Fin p → ℝ) × (Fin m → ℝ)) × ℝ) : ℝ :=
   fderiv ℝ f.val z ((0, 0), 1)

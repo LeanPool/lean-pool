@@ -80,7 +80,7 @@ theorem conditioned_word_output_drifted_rows
         (driftRows ξ r) := by
   intro X Z E hE
   -- Deterministic drift preserves independence and gives the required row drifts.
-  have hX (i : Fin (n + 1)) : is_two_sided_brownian_with_drift (X i) P 1 (r * ξ i) := by
+  have hX (i : Fin (n + 1)) : isTwoSidedBrownianWithDrift (X i) P 1 (r * ξ i) := by
     simpa only [X, affineBrownianPath, one_smul, one_pow] using
       (is_two_sided_brownian_with_drift_affine_provider P (B i) (hB i) 1 (r * ξ i) one_ne_zero)
   have hXi : iIndepFun X P :=
@@ -247,7 +247,7 @@ private theorem driftedMelon_prefix_test_bound
   change Q.map D = _ at hD
   have hz : ∀ᵐ ω ∂P, ∀ i, B i ω 0 = 0 :=
     ae_all_iff.mpr fun i => (hB (Fin.rev i).val).aemeasurable_and_zero_provider.2
-  have hX (i : Fin (n + 1)) : is_two_sided_brownian_with_drift (X i) P 1 (μ i) := by
+  have hX (i : Fin (n + 1)) : isTwoSidedBrownianWithDrift (X i) P 1 (μ i) := by
     simpa only [X, affineBrownianPath, one_smul, one_pow] using
       (is_two_sided_brownian_with_drift_affine_provider P (B i) (hB _) 1 (μ i) one_ne_zero)
   have hXi : iIndepFun X P :=

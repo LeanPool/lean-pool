@@ -18,6 +18,7 @@ public import Mathlib.Topology.Order.Cadlag
 
 namespace PathLaws.DL
 
+/-- An antitone càdlàg row path with the prescribed starting and ending rows. -/
 def Path (k : ℕ) (ℓ : ℤ) (xy : TimeInterval) :=
   {π : Set.Icc xy.val.1 xy.val.2 → ℤ //
     Antitone π ∧ IsCadlag π ∧

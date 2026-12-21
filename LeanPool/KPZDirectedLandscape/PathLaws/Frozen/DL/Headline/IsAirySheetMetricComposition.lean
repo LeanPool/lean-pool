@@ -17,6 +17,7 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 
 namespace PathLaws.DL.Draft
 
+/-- The condition that `Q` gives the attained max-plus composition of `S` and `T`. -/
 def IsAirySheetMetricComposition (S T Q : C(ℝ × ℝ, ℝ)) : Prop :=
   ∀ x z : ℝ, IsGreatest (Set.range fun y : ℝ => S (x, y) + T (y, z)) (Q (x, z))
 

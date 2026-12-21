@@ -27,7 +27,8 @@ open scoped NNReal ENNReal
 
 namespace PathLaws.StationaryOCY
 
-abbrev LastPassageModel (n : ℕ) := {B : Environment n // last_passage_domain B}
+/-- An environment in which the last-passage suprema are bounded above. -/
+abbrev LastPassageModel (n : ℕ) := {B : Environment n // lastPassageDomain B}
 
 end PathLaws.StationaryOCY
 

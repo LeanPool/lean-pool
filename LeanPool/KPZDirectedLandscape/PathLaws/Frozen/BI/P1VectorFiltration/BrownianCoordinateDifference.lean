@@ -19,6 +19,7 @@ open scoped NNReal
 
 namespace PathLaws
 
+/-- The difference between Brownian coordinates `i` and `j`. -/
 def brownianCoordinateDifference {Ω : Type*} {ι : Type*} {T : ℝ≥0}
     (B : Set.Iic T → Ω → EuclideanSpace ℝ ι) (i j : ι) :
     Set.Iic T → Ω → EuclideanSpace ℝ (Fin 1) :=

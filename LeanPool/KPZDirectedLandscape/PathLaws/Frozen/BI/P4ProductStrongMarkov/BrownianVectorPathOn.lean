@@ -19,6 +19,7 @@ open scoped NNReal
 
 namespace PathLaws
 
+/-- Restrict each coordinate path to the time interval ending at `L`. -/
 def brownianVectorPathOn {ι : Type*} (L : ℝ≥0) (w : ι → C(ℝ≥0, ℝ)) :
     ι → C(Set.Iic L, ℝ) :=
   fun i => (w i).restrict (Set.Iic L)

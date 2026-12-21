@@ -32,7 +32,7 @@ namespace PathLaws.StationaryOCY.BF.Moments
 R, `LP_logZRL`, pinned ZH-E6 §4. -/
 theorem cutoff_partition_bounds {β : PositiveReal} {n : ℕ}
     (M : Model β n) (A : ℝ≥0) (χ : ℝ → ℝ)
-    (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (u : Icc (-(A : ℝ)) A)
     (k : Fin (n + 1)) :
     IntegrableOn (weight β M.val u.val k)
@@ -74,7 +74,7 @@ theorem uniform_cutoff_log_bound (β : PositiveReal) {n : ℕ}
     (k : Fin (n + 1)) (A : ℝ≥0) :
     ∃ D : ℝ, 0 < D ∧ ∀ (M : Model β n) (E : ℝ), 1 ≤ E →
       (∀ i t, |M.val i t| ≤ E * (1 + |t| ^ (3 / 4 : ℝ))) →
-      ∀ (χ : ℝ → ℝ) (hχ : StationaryOneLevel.is_cutoff_profile χ)
+      ∀ (χ : ℝ → ℝ) (hχ : StationaryOneLevel.isCutoffProfile χ)
         (L : StationaryOneLevel.CutoffScale A) (u : Icc (-(A : ℝ)) A),
         |Real.log (cutoffPartition M A χ hχ L u k).val| ≤ D * (1 + E ^ 4) := by
   obtain ⟨D, hD, hfull⟩ := uniform_log_Z_bound β k A A.coe_nonneg
@@ -102,7 +102,7 @@ theorem uniform_cutoff_log_bound (β : PositiveReal) {n : ℕ}
 insertion; R, `int_uc` and `expec_Q`. -/
 theorem cutoff_integrable_of_Q {β : PositiveReal} {n : ℕ}
     (M : Model β n) (A : ℝ≥0) (χ : ℝ → ℝ)
-    (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (u : Icc (-(A : ℝ)) A)
     (k : Fin (n + 1)) (g : JumpTimes (n - k.val) → ℝ)
     (hc : Continuous g) (hg : Integrable g (Q M u.val k)) :
@@ -136,7 +136,7 @@ theorem cutoff_integrable_of_Q {β : PositiveReal} {n : ℕ}
 R, `expec_Q`, pinned ZH-E6 §4. -/
 theorem integral_cutoff {β : PositiveReal} {n : ℕ}
     (M : Model β n) (A : ℝ≥0) (χ : ℝ → ℝ)
-    (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (u : Icc (-(A : ℝ)) A)
     (k : Fin (n + 1)) (g : JumpTimes (n - k.val) → ℝ)
     (hg : Integrable g (cutoffQ M A χ hχ L u k)) :
@@ -172,7 +172,7 @@ theorem integral_cutoff {β : PositiveReal} {n : ℕ}
 the partition ratio; R, `expec_Q`. -/
 theorem integral_cutoff_le_Q {β : PositiveReal} {n : ℕ}
     (M : Model β n) (A : ℝ≥0) (χ : ℝ → ℝ)
-    (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (u : Icc (-(A : ℝ)) A)
     (k : Fin (n + 1)) (g : JumpTimes (n - k.val) → ℝ)
     (hc : Continuous g) (hg : Integrable g (Q M u.val k)) (hn : ∀ γ, 0 ≤ g γ) :
@@ -203,7 +203,7 @@ theorem uniform_cutoff_endpoint_bound (β : PositiveReal) {n : ℕ}
     (k : Fin (n + 1)) (A : ℝ≥0) :
     ∃ D : ℝ, 0 < D ∧ ∀ (M : Model β n) (E : ℝ), 1 ≤ E →
       (∀ i t, |M.val i t| ≤ E * (1 + |t| ^ (3 / 4 : ℝ))) →
-      ∀ (χ : ℝ → ℝ) (hχ : StationaryOneLevel.is_cutoff_profile χ)
+      ∀ (χ : ℝ → ℝ) (hχ : StationaryOneLevel.isCutoffProfile χ)
         (L : StationaryOneLevel.CutoffScale A) (u : Icc (-(A : ℝ)) A),
         Integrable (fun γ => jump γ (Fin.last (n - k.val))) (cutoffQ M A χ hχ L u k) ∧
         (∫ γ, jump γ (Fin.last (n - k.val)) ∂cutoffQ M A χ hχ L u k) ≤ D * (1 + E ^ 4) := by

@@ -32,7 +32,7 @@ input R, Lemma A.2. This supplies the domain, rather than assuming an estimate. 
 theorem integral_domain_ae_provider (β : PositiveReal) (n : ℕ)
     (P : Measure (Environment n)) [IsProbabilityMeasure P]
     (hB : ∀ i, IsTwoSidedBrownianReal (fun B => B i) P) :
-    ∀ᵐ B ∂P, integral_domain β B := by
+    ∀ᵐ B ∂P, integralDomain β B := by
   -- R's common polynomial envelope controls every start and level.
   filter_upwards [ae_polynomial_bound n P hB] with B hB'
   obtain ⟨M, hM, hb⟩ := hB'
@@ -44,7 +44,7 @@ theorem model_law_provider (β : PositiveReal) (n : ℕ)
     (P : Measure (Environment n)) [IsProbabilityMeasure P]
     (hB : ∀ i, IsTwoSidedBrownianReal (fun B => B i) P) :
     ∃! ν : Measure (Model β n), IsProbabilityMeasure ν ∧ ν.map Subtype.val = P := by
-  exact existsUnique_subtype_law P {B | integral_domain β B}
+  exact existsUnique_subtype_law P {B | integralDomain β B}
     (integral_domain_ae_provider β n P hB)
 
 /-- The terminal level has no integral, and its quenched measure is a point
@@ -98,7 +98,7 @@ spatial starts and levels; Z, `eq:BLPP-value`. -/
 theorem last_passage_domain_ae_provider (n : ℕ)
     (P : Measure (Environment n)) [IsProbabilityMeasure P]
     (hB : ∀ i, IsTwoSidedBrownianReal (fun B => B i) P) :
-    ∀ᵐ B ∂P, last_passage_domain B := by
+    ∀ᵐ B ∂P, lastPassageDomain B := by
   -- The sublinear Hamiltonian is dominated by the negative terminal jump.
   filter_upwards [ae_polynomial_bound n P hB] with B hB'
   obtain ⟨M, hM, hb⟩ := hB'
@@ -110,14 +110,14 @@ theorem last_passage_model_law_provider (n : ℕ)
     (P : Measure (Environment n)) [IsProbabilityMeasure P]
     (hB : ∀ i, IsTwoSidedBrownianReal (fun B => B i) P) :
     ∃! ν : Measure (LastPassageModel n), IsProbabilityMeasure ν ∧ ν.map Subtype.val = P := by
-  exact existsUnique_subtype_law P {B | last_passage_domain B}
+  exact existsUnique_subtype_law P {B | lastPassageDomain B}
     (last_passage_domain_ae_provider n P hB)
 
 /-- The restricted-interval Brownian predicate on the full half-line agrees
 with Mathlib's Brownian predicate; Z, `cor:Burke`, continuous-path conclusion. -/
 theorem is_standard_brownian_on_univ_iff_provider {Ω : Type*} [MeasurableSpace Ω]
     (X : ℝ≥0 → Ω → ℝ) (P : Measure Ω) :
-    is_standard_brownian_on univ (fun t => X t.val) P ↔ IsBrownianReal X P := by
+    isStandardBrownianOn univ (fun t => X t.val) P ↔ IsBrownianReal X P := by
   constructor
   · rintro ⟨_, hlaw, hmesh, hcont⟩
     have hl (t : ℝ≥0) : HasLaw (X t) (gaussianReal 0 t) P := hlaw ⟨t, mem_univ t⟩
@@ -179,7 +179,7 @@ This supplies all formula guards without assuming them of a raw Brownian law. -/
 theorem zero_temperature_domain_ae_provider (n : ℕ) (α : ℝ)
     (P : Measure (Environment n)) [IsProbabilityMeasure P]
     (hB : ∀ i, IsTwoSidedBrownianReal (fun B => B i) P) :
-    ∀ᵐ B ∂P, zero_temperature_domain α B := by
+    ∀ᵐ B ∂P, zeroTemperatureDomain α B := by
   -- The event is chosen before beta; no uncountable intersection of events is used.
   filter_upwards [ae_polynomial_bound n P hB] with B hB'
   obtain ⟨M, hM, hb⟩ := hB'
@@ -193,7 +193,7 @@ theorem model_law_provider (n : ℕ) (α : ℝ)
     (P : Measure (Environment n)) [IsProbabilityMeasure P]
     (hB : ∀ i, IsTwoSidedBrownianReal (fun B => B i) P) :
     ∃! ν : Measure (Model α n), IsProbabilityMeasure ν ∧ ν.map Subtype.val = P := by
-  exact existsUnique_subtype_law P {B | zero_temperature_domain α B}
+  exact existsUnique_subtype_law P {B | zeroTemperatureDomain α B}
     (zero_temperature_domain_ae_provider n α P hB)
 
 end R

@@ -78,7 +78,7 @@ theorem map_branchAffine_brownianLaw (v : ℝ≥0) (a : ℝ) {c k : ℝ} (z : �
     have := hlt s t hst
     have := mul_pos hkpos (sub_pos.2 hst)
     linarith
-  have key : is_two_sided_brownian v (c * k * a) ((brownianLaw v a).map (branchAffine c k z)) := by
+  have key : isTwoSidedBrownian v (c * k * a) ((brownianLaw v a).map (branchAffine c k z)) := by
     refine ⟨?_, fun s t hst => ?_, fun n s t hst hdis => ?_⟩
     · rw [ProbabilityMeasure.toMeasure_map]
       refine (ae_map_iff hm.aemeasurable

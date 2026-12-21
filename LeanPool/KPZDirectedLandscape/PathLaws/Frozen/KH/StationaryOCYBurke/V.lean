@@ -28,6 +28,7 @@ open scoped NNReal ENNReal
 
 namespace PathLaws.StationaryOCY
 
+/-- The free-energy increment between consecutive levels at a fixed position. -/
 noncomputable def V {β : PositiveReal} {n : ℕ} (M : Model β n) (x : ℝ) (i : Fin n) : ℝ :=
   F M x i.succ - F M x i.castSucc
 

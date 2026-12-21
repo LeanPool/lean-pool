@@ -31,6 +31,7 @@ open scoped NNReal ENNReal
 
 namespace PathLaws.StationaryOCY
 
+/-- Evaluate the stationary polymer output at the chosen coordinate of the down-right path. -/
 noncomputable def pathOutput {β : PositiveReal} {n : ℕ+} (x : DownRightPath n) :
     (j : Fin (n.val + 1) ⊕ Fin n.val) → Model β n.val → OutputSpace x j
   | Sum.inl k => fun M => horizontal M x k

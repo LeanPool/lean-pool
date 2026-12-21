@@ -21,6 +21,7 @@ open scoped Topology
 
 namespace PathLaws.DL.Draft
 
+/-- The parabolic Airy line ensemble law defined through finite rescaled Brownian ensembles. -/
 def IsParabolicAiryLineEnsembleLaw (P : ProbabilityMeasure LineEnsemble) : Prop :=
   ∃ Q : ℕ → ProbabilityMeasure LineEnsemble,
     (∀ n, (Q n : Measure LineEnsemble) =

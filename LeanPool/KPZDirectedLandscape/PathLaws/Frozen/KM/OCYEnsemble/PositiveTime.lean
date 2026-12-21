@@ -16,6 +16,7 @@ public import Mathlib.Basic.Real.Basic
 
 namespace PathLaws.Polymer.OCY
 
+/-- The subtype of strictly positive real times. -/
 abbrev PositiveTime := Set.Ioi (0 : ℝ)
 
 end PathLaws.Polymer.OCY

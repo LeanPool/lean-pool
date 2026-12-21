@@ -22,6 +22,7 @@ open scoped NNReal
 
 namespace PathLaws
 
+/-- The sum of the maximum absolute values of the shifted coordinate paths on `[0, T]`. -/
 noncomputable def pathL1Max
     {ι : Type*} [Fintype ι]
     (T : ℝ≥0) (x : ι → ℝ)

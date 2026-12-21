@@ -16,6 +16,7 @@ public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.DL.FiniteLastPassage
 
 namespace PathLaws.DL
 
+/-- The supremum of path lengths over all admissible jump times. -/
 noncomputable def lastPassage {k : ℕ} (f : RowProfiles k) (xy : TimeInterval) : ℝ :=
   sSup (Set.range (pathLength f xy))
 

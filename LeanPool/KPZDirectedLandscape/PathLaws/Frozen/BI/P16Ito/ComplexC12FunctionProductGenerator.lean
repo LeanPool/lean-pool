@@ -21,6 +21,7 @@ namespace PathLaws
 open Set
 open scoped NNReal
 
+/-- The generator applied to the product of two complex tests. -/
 noncomputable def ComplexC12Function.productGenerator
     {ι : Type*} [Fintype ι] [DecidableEq ι] {T : ℝ≥0}
     (F G : ComplexC12Function ι T) (a : Matrix ι ι ℝ)

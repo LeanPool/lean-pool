@@ -19,6 +19,7 @@ open scoped NNReal
 
 namespace PathLaws
 
+/-- A linear absolute-value bound valid beyond a common radius in both time directions. -/
 def EventuallyTwoSidedLinearBound
     {ι : Type*} (w : ι → C(ℝ, ℝ)) (a : ℝ) : Prop :=
   ∃ R : ℝ≥0, ∀ i, ∀ y : ℝ,

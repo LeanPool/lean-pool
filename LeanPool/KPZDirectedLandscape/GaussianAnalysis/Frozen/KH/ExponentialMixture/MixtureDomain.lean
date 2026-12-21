@@ -25,7 +25,8 @@ open scoped Topology ENNReal ContDiff
 
 namespace GaussianAnalysis.ExponentialMixture
 
-noncomputable def mixture_domain {T : Type*} [MeasurableSpace T] (ν : Measure T) (k : T → ℝ) : Prop
+/-- Integrability and positivity of the exponential partition integral at every real parameter. -/
+noncomputable def mixtureDomain {T : Type*} [MeasurableSpace T] (ν : Measure T) (k : T → ℝ) : Prop
   :=
   ∀ b : ℝ, Integrable (fun t => Real.exp (b * k t)) ν ∧
     0 < ∫ t, Real.exp (b * k t) ∂ν

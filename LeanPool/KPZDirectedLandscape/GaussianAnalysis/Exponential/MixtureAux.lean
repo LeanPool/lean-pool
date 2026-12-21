@@ -103,7 +103,7 @@ namespace GaussianAnalysis.OneJumpLocalization
 /-- The squared norm of the two orthogonal noise components is their sum;
 pinned ZH-E6 §7.3, (12), (18). -/
 theorem two_component_norm_sq {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] (a b : E) :
+ (a b : E) :
     ‖PiLp.single (β := fun _ : Fin 2 => E) 2 (0 : Fin 2) a + PiLp.single 2 (1 : Fin 2) b‖ ^ 2 =
       ‖a‖ ^ 2 + ‖b‖ ^ 2 := by
   rw [PiLp.norm_sq_eq_of_L2]

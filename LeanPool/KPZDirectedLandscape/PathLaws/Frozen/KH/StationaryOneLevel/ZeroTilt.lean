@@ -26,6 +26,7 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The zero value in the subtype of admissible tilt parameters. -/
 noncomputable def zeroTilt (β : PositiveReal) : Tilt β := ⟨0, le_rfl, β.property⟩
 
 end PathLaws.StationaryOneLevel

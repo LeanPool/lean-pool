@@ -81,8 +81,8 @@ theorem one_jump_brownian_sum_difference
     (P : Measure (StationaryOCY.LastPassageModel 1)) [IsProbabilityMeasure P]
     (hB : ∀ i, IsTwoSidedBrownianReal (fun M => M.val i) P)
     (hind : iIndepFun (fun i => fun M : StationaryOCY.LastPassageModel 1 => M.val i) P) :
-    is_two_sided_brownian_with_drift (fun M => M.val 1 + -M.val 0) P 2 0 ∧
-    is_two_sided_brownian_with_drift (fun M => -M.val 0 - M.val 1) P 2 0 ∧
+    isTwoSidedBrownianWithDrift (fun M => M.val 1 + -M.val 0) P 2 0 ∧
+    isTwoSidedBrownianWithDrift (fun M => -M.val 0 - M.val 1) P 2 0 ∧
     IndepFun (fun M => M.val 1 + -M.val 0) (fun M => -M.val 0 - M.val 1) P := by
   -- Negation preserves the first row law and its independence from the second.
   have h0 := (hB 0).neg_paths
@@ -499,7 +499,7 @@ theorem one_jump_future_output_law (P : Measure Model) [IsProbabilityMeasure P]
     have hmZ : Measurable Z := by dsimp only [Z]; fun_prop
     have hmH : Measurable H := by dsimp only [H]; fun_prop
     have hD := (one_jump_brownian_sum_difference P hB hind).2.1
-    have hInput : is_two_sided_brownian_with_drift input P 2 1 := by
+    have hInput : isTwoSidedBrownianWithDrift input P 2 1 := by
       refine ⟨hD.1, ?_⟩
       have hz : linearDriftPath 0 = 0 := by ext t; simp [linearDriftPath]
       simpa only [add_sub_cancel_right, hz, sub_zero] using hD.2

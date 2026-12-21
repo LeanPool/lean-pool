@@ -64,8 +64,8 @@ theorem identDistrib_of_brownian_add_provider
     (P : Measure Ω) (Q : Measure Ω')
     [IsProbabilityMeasure P] [IsProbabilityMeasure Q]
     (S V : Ω → C(ℝ, ℝ)) (S' V' : Ω' → C(ℝ, ℝ)) (d m : ℝ)
-    (hS : is_two_sided_brownian_with_drift S P d m)
-    (hS' : is_two_sided_brownian_with_drift S' Q d m)
+    (hS : isTwoSidedBrownianWithDrift S P d m)
+    (hS' : isTwoSidedBrownianWithDrift S' Q d m)
     (hV : AEMeasurable V P) (hV' : AEMeasurable V' Q)
     (hInd : IndepFun S V P) (hInd' : IndepFun S' V' Q)
     (hSum : IdentDistrib (fun ω => S ω + V ω) (fun ω => S' ω + V' ω) P Q) :
@@ -113,8 +113,8 @@ Brownian inputs of equal diffusivity; H A.1's orthogonality step. -/
 theorem brownian_linear_combination_covariance
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
     {B Y : Ω → C(ℝ, ℝ)} {dB dY b y : ℝ}
-    (hB : is_two_sided_brownian_with_drift B P dB b)
-    (hY : is_two_sided_brownian_with_drift Y P dY y) (hi : IndepFun B Y P)
+    (hB : isTwoSidedBrownianWithDrift B P dB b)
+    (hY : isTwoSidedBrownianWithDrift Y P dY y) (hi : IndepFun B Y P)
     (a₁ a₂ c₁ c₂ s t : ℝ) :
     cov[fun ω => a₁ * B ω s + a₂ * Y ω s,
       fun ω => c₁ * B ω t + c₂ * Y ω t; P] =
@@ -156,10 +156,10 @@ Gaussian construction step of H A.1's sum/difference argument. -/
 theorem brownian_linear_combination
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
     {B Y : Ω → C(ℝ, ℝ)} {dB dY b y : ℝ}
-    (hB : is_two_sided_brownian_with_drift B P dB b)
-    (hY : is_two_sided_brownian_with_drift Y P dY y) (hi : IndepFun B Y P)
+    (hB : isTwoSidedBrownianWithDrift B P dB b)
+    (hY : isTwoSidedBrownianWithDrift Y P dY y) (hi : IndepFun B Y P)
     (a c : ℝ) (hpos : 0 < a ^ 2 * dB + c ^ 2 * dY) :
-    is_two_sided_brownian_with_drift (fun ω => a • B ω + c • Y ω) P
+    isTwoSidedBrownianWithDrift (fun ω => a • B ω + c • Y ω) P
       (a ^ 2 * dB + c ^ 2 * dY) (a * b + c * y) := by
   obtain ⟨hgB, hmB, _⟩ :=
     (is_two_sided_brownian_with_drift_iff_gaussian_provider P B dB b hB.1).mp hB
@@ -185,8 +185,8 @@ are independent as path random elements; H A.1. -/
 theorem brownian_orthogonal_combinations_independent
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
     {B Y : Ω → C(ℝ, ℝ)} {d b y : ℝ}
-    (hB : is_two_sided_brownian_with_drift B P d b)
-    (hY : is_two_sided_brownian_with_drift Y P d y) (hi : IndepFun B Y P)
+    (hB : isTwoSidedBrownianWithDrift B P d b)
+    (hY : isTwoSidedBrownianWithDrift Y P d y) (hi : IndepFun B Y P)
     (a c r q : ℝ) (ho : a * r + c * q = 0) :
     IndepFun (fun ω => a • B ω + c • Y ω) (fun ω => r • B ω + q • Y ω) P := by
   classical
@@ -217,11 +217,11 @@ theorem brownian_sum_sub_independent_provider
     {Ω : Type u} [MeasurableSpace Ω]
     (P : Measure Ω) [IsProbabilityMeasure P]
     (B Y : Ω → C(ℝ, ℝ)) (d b y : ℝ)
-    (hB : is_two_sided_brownian_with_drift B P d b)
-    (hY : is_two_sided_brownian_with_drift Y P d y)
+    (hB : isTwoSidedBrownianWithDrift B P d b)
+    (hY : isTwoSidedBrownianWithDrift Y P d y)
     (hInd : IndepFun B Y P) :
-    is_two_sided_brownian_with_drift (fun ω => B ω + Y ω) P (2 * d) (b + y) ∧
-      is_two_sided_brownian_with_drift (fun ω => Y ω - B ω) P (2 * d) (y - b) ∧
+    isTwoSidedBrownianWithDrift (fun ω => B ω + Y ω) P (2 * d) (b + y) ∧
+      isTwoSidedBrownianWithDrift (fun ω => Y ω - B ω) P (2 * d) (y - b) ∧
       IndepFun (fun ω => B ω + Y ω) (fun ω => Y ω - B ω) P := by
   have hs := brownian_linear_combination hB hY hInd 1 1 (by nlinarith only [hB.1])
   have hv := brownian_linear_combination hB hY hInd (-1) 1 (by nlinarith only [hB.1])
@@ -236,12 +236,12 @@ theorem brownian_half_sub_half_add_independent_provider
     {Ω : Type u} [MeasurableSpace Ω]
     (P : Measure Ω) [IsProbabilityMeasure P]
     (S V : Ω → C(ℝ, ℝ)) (d s v : ℝ)
-    (hS : is_two_sided_brownian_with_drift S P d s)
-    (hV : is_two_sided_brownian_with_drift V P d v)
+    (hS : isTwoSidedBrownianWithDrift S P d s)
+    (hV : isTwoSidedBrownianWithDrift V P d v)
     (hInd : IndepFun S V P) :
-    is_two_sided_brownian_with_drift
+    isTwoSidedBrownianWithDrift
         (fun ω => (1 / 2 : ℝ) • (S ω - V ω)) P (d / 2) ((s - v) / 2) ∧
-      is_two_sided_brownian_with_drift
+      isTwoSidedBrownianWithDrift
         (fun ω => (1 / 2 : ℝ) • (S ω + V ω)) P (d / 2) ((s + v) / 2) ∧
       IndepFun (fun ω => (1 / 2 : ℝ) • (S ω - V ω))
         (fun ω => (1 / 2 : ℝ) • (S ω + V ω)) P := by
@@ -535,19 +535,19 @@ theorem is_two_sided_brownian_with_drift_of_half_add_provider
     {Ω : Type u} [MeasurableSpace Ω]
     (P : Measure Ω) [IsProbabilityMeasure P]
     (S V : Ω → C(ℝ, ℝ)) (dS mS dD mD : ℝ)
-    (hS : is_two_sided_brownian_with_drift S P dS mS)
+    (hS : isTwoSidedBrownianWithDrift S P dS mS)
     (hV : AEMeasurable V P) (hInd : IndepFun S V P)
-    (hD : is_two_sided_brownian_with_drift
+    (hD : isTwoSidedBrownianWithDrift
       (fun ω => (1 / 2 : ℝ) • (S ω + V ω)) P dD mD)
     (hd : 0 < 4 * dD - dS) :
-    is_two_sided_brownian_with_drift V P (4 * dD - dS) (2 * mD - mS) := by
+    isTwoSidedBrownianWithDrift V P (4 * dD - dS) (2 * mD - mS) := by
   let dV := 4 * dD - dS
   let mV := 2 * mD - mS
   let X := fun ω => (Real.sqrt dS)⁻¹ • (S ω - linearDriftPath mS)
   let V₀ := fun ω => affineBrownianPath (Real.sqrt dV) mV (X ω)
   -- The already supplied Brownian input supplies a reference law, so this
   -- argument does not require an unconditional Wiener-law existence theorem.
-  have hV₀ : is_two_sided_brownian_with_drift V₀ P dV mV := by
+  have hV₀ : isTwoSidedBrownianWithDrift V₀ P dV mV := by
     have h := is_two_sided_brownian_with_drift_affine_provider P X hS.2
       (Real.sqrt dV) mV (Real.sqrt_pos.2 hd).ne'
     have hsquare : Real.sqrt dV ^ 2 = dV := Real.sq_sqrt (show 0 ≤ dV from hd.le)
@@ -571,7 +571,7 @@ theorem is_two_sided_brownian_with_drift_of_half_add_provider
   have hlin := brownian_linear_combination hS' hV' hi (1/2) (1/2) hpos
   have hdcalc : (1/2 : ℝ) ^ 2 * dS + (1/2 : ℝ) ^ 2 * dV = dD := by dsimp only [dV]; ring
   have hmcalc : (1/2 : ℝ) * mS + (1/2 : ℝ) * mV = mD := by dsimp only [mV]; ring
-  have hD' : is_two_sided_brownian_with_drift
+  have hD' : isTwoSidedBrownianWithDrift
       (fun z : Ω × Ω => (1/2 : ℝ) • (S z.1 + V₀ z.2)) (P.prod P) dD mD := by
     simpa only [hdcalc, hmcalc, ← smul_add] using hlin
   have hhalf := identDistrib_two_sided_brownian_with_drift_provider P (P.prod P)
@@ -595,7 +595,7 @@ theorem existsUnique_drifted_law_of_standard_law
     (P₀ : Measure C(ℝ, ℝ)) (h₀ : IsTwoSidedBrownianReal id P₀)
     (d m : ℝ) (hd : 0 < d) :
     ∃! P : Measure C(ℝ, ℝ),
-      IsProbabilityMeasure P ∧ is_two_sided_brownian_with_drift id P d m := by
+      IsProbabilityMeasure P ∧ isTwoSidedBrownianWithDrift id P d m := by
   have := h₀.1.isGaussianProcess.isProbabilityMeasure
   let f := affineBrownianPath (Real.sqrt d) m
   have hf : Measurable f := by

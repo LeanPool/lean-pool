@@ -353,7 +353,7 @@ private theorem reversedRootInputMap_output {n : ℕ} {p q : Fin n} (hpq : p ≠
 private theorem brownian_gap_good
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     {n : ℕ} (X : Fin n → Ω → C(ℝ, ℝ)) (μ : Fin n → ℝ)
-    (hX : ∀ j, is_two_sided_brownian_with_drift (X j) P 1 (μ j))
+    (hX : ∀ j, isTwoSidedBrownianWithDrift (X j) P 1 (μ j))
     {p q : Fin n} (hpq : μ q < μ p) :
     ∀ᵐ ω ∂P, (∀ j, X j ω 0 = 0) ∧
       Tendsto (⇑(X p ω - X q ω)) atBot atBot ∧ FutureAdmissible (X p ω - X q ω) := by
@@ -399,7 +399,7 @@ private theorem brownian_gap_good
 private theorem reversedWordInput_readout
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     {n : ℕ} (X : Fin n → Ω → C(ℝ, ℝ)) (μ : Fin n → ℝ)
-    (hX : ∀ j, is_two_sided_brownian_with_drift (X j) P 1 (μ j))
+    (hX : ∀ j, isTwoSidedBrownianWithDrift (X j) P 1 (μ j))
     (hi : iIndepFun X P) (w : List (Fin n × Fin n))
     (hw : ∀ r ∈ w, r.1 ≠ r.2 ∧ μ r.2 < μ r.1) :
     ∃ M : (Fin n → NonnegativePath) → Fin n → NonnegativePath, Measurable M ∧
@@ -418,7 +418,7 @@ private theorem reversedWordInput_readout
     let Y (j : Fin n) (ω : Ω) := twoSidedRootWord w (fun i => X i ω) j
     -- The tail's vector law supplies coercivity and zero starts for the next inverse.
     have hlaw := positive_root_word_identDistrib P X μ hX hi w htail
-    have hY (j : Fin n) : is_two_sided_brownian_with_drift (Y j) P 1 (μ j) :=
+    have hY (j : Fin n) : isTwoSidedBrownianWithDrift (Y j) P 1 (μ j) :=
       brownian_drift_of_identDistrib (hX j) ((hlaw.comp (measurable_pi_apply j)).symm)
     refine ⟨M ∘ reversedRootInputMap r.1 r.2,
       hM.comp (measurable_reversedRootInputMap _ _), ?_⟩
@@ -432,7 +432,7 @@ exists_positive_rootWord_last and brownian_complete_word_reverse_ae_eq. -/
 theorem brownian_canonical_forward_indep_simple_workloads
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     {n : ℕ} (X : Fin (n + 1) → Ω → C(ℝ, ℝ)) (μ : Fin (n + 1) → ℝ)
-    (hX : ∀ j, is_two_sided_brownian_with_drift (X j) P 1 (μ j))
+    (hX : ∀ j, isTwoSidedBrownianWithDrift (X j) P 1 (μ j))
     (hi : iIndepFun X P) (hμ : StrictAnti μ) :
     let Y := fun ω => brownianFutureWordOutput (pitmanCanonicalWord (n + 1)).reverse
       (fun j => X j ω)
@@ -523,7 +523,7 @@ and the independence input from Lemma 5.4. -/
 theorem brownian_canonical_forward_cond_strict_survival
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     {n : ℕ} (X : Fin (n + 1) → Ω → C(ℝ, ℝ)) (μ x : Fin (n + 1) → ℝ)
-    (hX : ∀ j, is_two_sided_brownian_with_drift (X j) P 1 (μ j))
+    (hX : ∀ j, isTwoSidedBrownianWithDrift (X j) P 1 (μ j))
     (hi : iIndepFun X P) (hμ : StrictAnti μ) (_hx : StrictAnti x) :
     let E := {ω | ∀ t : ℝ≥0, StrictAnti (fun j => x j + X j ω (t : ℝ))}
     P E ≠ 0 →
@@ -567,7 +567,7 @@ Reanchoring cancels the starting shift, and Lemma 5.4 supplies workload independ
 theorem brownian_shifted_start_conditioned_word_law
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     {n : ℕ} (X : Fin (n + 1) → Ω → C(ℝ, ℝ)) (μ x : Fin (n + 1) → ℝ)
-    (hX : ∀ j, is_two_sided_brownian_with_drift (X j) P 1 (μ j))
+    (hX : ∀ j, isTwoSidedBrownianWithDrift (X j) P 1 (μ j))
     (hi : iIndepFun X P) (hμ : StrictAnti μ) (hx : StrictAnti x) :
     let Z := fun ω j => X j ω + ContinuousMap.const ℝ (x j)
     let E := {ω | ∀ t : ℝ≥0, StrictAnti (fun j => Z ω j (t : ℝ))}

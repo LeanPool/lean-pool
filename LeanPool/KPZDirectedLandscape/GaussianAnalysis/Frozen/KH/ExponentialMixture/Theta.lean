@@ -27,6 +27,7 @@ open scoped Topology ENNReal ContDiff
 
 namespace GaussianAnalysis
 
+/-- The integral of the scaled mollifier from zero to `t`. -/
 noncomputable def theta (φ : RealMollifier) (ε : {r : ℝ // 0 < r}) (t : ℝ) : ℝ :=
   let f : {f : ℝ → ℝ // IntervalIntegrable f volume 0 t} :=
     ⟨φ.rescale ε, (φ.rescale_properties_provider ε).1.continuous.intervalIntegrable 0 t⟩

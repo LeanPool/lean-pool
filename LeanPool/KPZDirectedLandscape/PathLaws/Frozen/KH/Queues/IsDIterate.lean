@@ -20,11 +20,12 @@ public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.KH.Queues.PinnedPath
 
 namespace PathLaws.Queues
 
-def is_d_iterate (β : PositiveTemperature) :
+/-- The relation defining the departure path obtained by iterating the queue transform. -/
+def isDIterate (β : PositiveTemperature) :
     (n : ℕ) → (Fin (n + 1) → PinnedPath) → PinnedPath → Prop
   | 0, Y, η => η = Y 0
   | n + 1, Y, η => ∃ Z : PinnedPath,
-      is_d_iterate β n (fun i => Y i.succ) Z ∧ is_d β (Y 0) Z η
+      isDIterate β n (fun i => Y i.succ) Z ∧ isD β (Y 0) Z η
 
 end PathLaws.Queues
 

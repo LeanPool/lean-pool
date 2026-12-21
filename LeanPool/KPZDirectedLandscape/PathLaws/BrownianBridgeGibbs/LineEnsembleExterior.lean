@@ -19,6 +19,7 @@ open MeasureTheory
 
 namespace PathLaws.BrownianBridgeGibbs
 
+/-- A sequence of continuous real-valued paths on the real line. -/
 abbrev LineEnsemble := ℕ → C(ℝ, ℝ)
 
 /-- The exterior evaluation coordinates in Aggarwal–Huang, Definition 2.2. -/

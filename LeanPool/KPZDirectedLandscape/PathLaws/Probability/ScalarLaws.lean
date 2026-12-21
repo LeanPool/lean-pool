@@ -166,7 +166,7 @@ theorem measure_eq_of_compact_product_tests_provider
     (hμ : ∀ᵐ x ∂μ, x ∈ coordinateDomain U)
     (hν : ∀ᵐ x ∂ν, x ∈ coordinateDomain U)
     (htest : ∀ f : Fin n → ℝ → ℝ,
-      (∀ i, is_compact_c1_test (U i) (f i)) →
+      (∀ i, isCompactC1Test (U i) (f i)) →
       (∀ i x, 0 ≤ f i x) →
       Integrable (productTest f) μ ∧ Integrable (productTest f) ν ∧
         (∫ x, productTest f x ∂μ) = ∫ x, productTest f x ∂ν) :
@@ -174,7 +174,7 @@ theorem measure_eq_of_compact_product_tests_provider
   classical
   -- Cutoffs compare the measures on every open rectangle inside the domain.
   have hle : ∀ (ρ σ : Measure (Fin n → ℝ)) [IsFiniteMeasure ρ] [IsFiniteMeasure σ],
-      (∀ f : Fin n → ℝ → ℝ, (∀ i, is_compact_c1_test (U i) (f i)) →
+      (∀ f : Fin n → ℝ → ℝ, (∀ i, isCompactC1Test (U i) (f i)) →
         (∀ i x, 0 ≤ f i x) → Integrable (productTest f) ρ ∧
           Integrable (productTest f) σ ∧
           (∫ x, productTest f x ∂ρ) = ∫ x, productTest f x ∂σ) →
@@ -184,7 +184,7 @@ theorem measure_eq_of_compact_product_tests_provider
     rw [(isOpen_set_pi (finite_univ) (fun i _ => hO i)).measure_eq_iSup_isCompact ρ]
     refine iSup_le fun K => iSup_le fun hKO => iSup_le fun hK => ?_
     have hcut : ∀ i : Fin n, ∃ f : ℝ → ℝ,
-        is_compact_c1_test (U i) f ∧ tsupport f ⊆ O i ∧ (∀ x, f x ∈ Icc 0 1) ∧
+        isCompactC1Test (U i) f ∧ tsupport f ⊆ O i ∧ (∀ x, f x ∈ Icc 0 1) ∧
           ∀ x ∈ K, f (x i) = 1 := by
       intro i
       obtain ⟨f, hfd, hfc, hfs, hfr, hfK⟩ := exists_compact_c1_cutoff
@@ -267,7 +267,7 @@ theorem eq_prod_of_compact_weighted_laws_provider
     (μ : Measure ((Fin d → ℝ) × ℝ)) [IsFiniteMeasure μ]
     (ν : Measure ℝ) [IsProbabilityMeasure ν]
     (hμ : ∀ᵐ z ∂μ, z.1 ∈ U ∧ z.2 ∈ V) (hν : ∀ᵐ x ∂ν, x ∈ V)
-    (hweighted : ∀ (h : (Fin d → ℝ) → ℝ) (hh : is_compact_c1_test U h),
+    (hweighted : ∀ (h : (Fin d → ℝ) → ℝ) (hh : isCompactC1Test U h),
       (∀ x, 0 ≤ h x) →
       Integrable (fun z => h z.1) μ ∧
         weightedLaw μ Prod.snd (fun z => Real.toNNReal (h z.1))
@@ -291,7 +291,7 @@ theorem eq_prod_pi_of_compact_weighted_coordinate_laws_provider
     (hν : ∀ i, ∀ᵐ x ∂ν i, x ∈ V i)
     (hweighted : ∀ (j : Fin n)
       (h : ((Fin d → ℝ) × ({i : Fin n // i ≠ j} → ℝ)) → ℝ)
-      (hh : is_compact_c1_test
+      (hh : isCompactC1Test
         (U ×ˢ coordinateDomain (fun i : {i : Fin n // i ≠ j} => V i.1)) h),
       (∀ z, 0 ≤ h z) →
       Integrable (fun z => h (coordinateComplement j z)) μ ∧
@@ -437,7 +437,7 @@ theorem eq_prod_pi_of_compact_weighted_coordinate_laws_provider
 /-- Integration by parts for the Gamma density on compact tests away from zero,
 the forward characterization in Z `rem:Stein-operators`. -/
 theorem satisfies_gamma_stein_identity_gammaMeasure (a r : ℝ) (ha : 0 < a) (hr : 0 < r) :
-    satisfies_gamma_stein_identity (gammaMeasure a r) a r := by
+    satisfiesGammaSteinIdentity (gammaMeasure a r) a r := by
   let : IsProbabilityMeasure (gammaMeasure a r) := isProbabilityMeasure_gammaMeasure ha hr
   intro f hf
   refine ⟨integrable_gamma_stein_test _ a r f hf, ?_⟩
@@ -497,7 +497,7 @@ theorem satisfies_gamma_stein_identity_gammaMeasure (a r : ℝ) (ha : 0 < a) (hr
 zero mass, as used in Z `rem:Stein-operators`. -/
 theorem satisfies_gamma_stein_identity_smul_gammaMeasure (a r : ℝ)
     (ha : 0 < a) (hr : 0 < r) (c : ℝ≥0∞) (hc : c ≠ ∞) :
-    satisfies_gamma_stein_identity (c • gammaMeasure a r) a r := by
+    satisfiesGammaSteinIdentity (c • gammaMeasure a r) a r := by
   let : IsProbabilityMeasure (gammaMeasure a r) := isProbabilityMeasure_gammaMeasure ha hr
   let : IsFiniteMeasure (c • gammaMeasure a r) :=
     ⟨by rw [smul_apply, measure_univ, smul_eq_mul, mul_one]; exact hc.lt_top⟩
@@ -513,7 +513,7 @@ give finite measures and positivity of `G` gives the support premise. -/
 theorem eq_smul_gammaMeasure_iff_stein_provider
     (ν : Measure ℝ) [IsFiniteMeasure ν] (a r : ℝ)
     (ha : 0 < a) (hr : 0 < r) (hpos : ∀ᵐ g ∂ν, 0 < g) :
-    ν = ν univ • gammaMeasure a r ↔ satisfies_gamma_stein_identity ν a r := by
+    ν = ν univ • gammaMeasure a r ↔ satisfiesGammaSteinIdentity ν a r := by
   let : IsProbabilityMeasure (gammaMeasure a r) := isProbabilityMeasure_gammaMeasure ha hr
   constructor
   · intro heq
@@ -537,12 +537,12 @@ theorem eq_smul_gammaMeasure_iff_stein_provider
       apply measure_eq_of_nonneg_compact_c1_integrals (Ioi 0) isOpen_Ioi ν _ hpos
         (Measure.smul_absolutelyContinuous.ae_le (gammaMeasure_ae_pos_provider a r ha hr))
       intro h hd hs hp _
-      have hh : is_compact_c1_test (Ioi 0) h := ⟨hd, hs, hp⟩
+      have hh : isCompactC1Test (Ioi 0) h := ⟨hd, hs, hp⟩
       have hiν : Integrable h ν := hd.continuous.integrable_of_hasCompactSupport hs
       have hiγ : Integrable h (gammaMeasure a r) := hd.continuous.integrable_of_hasCompactSupport hs
       let d := (∫ x, h x ∂gammaMeasure a r) / (∫ x, χ x ∂gammaMeasure a r)
       let k := fun x => h x - d * χ x
-      have hk : is_compact_c1_test (Ioi 0) k :=
+      have hk : isCompactC1Test (Ioi 0) k :=
         ⟨hd.sub (contDiff_const.mul hχ.1), hs.sub hχ.2.1.mul_left,
           (tsupport_sub h (fun x => d * χ x)).trans
             (union_subset hp (tsupport_mul_subset_right.trans hχ.2.2))⟩
@@ -574,7 +574,7 @@ theorem hasLaw_gammaMeasure_iff_stein_provider
     (G : Ω → ℝ) (hG : AEMeasurable G P) (hpos : ∀ᵐ ω ∂P, 0 < G ω)
     (a r : ℝ) (ha : 0 < a) (hr : 0 < r) :
     HasLaw G (gammaMeasure a r) P ↔
-      satisfies_gamma_stein_identity (P.map G) a r := by
+      satisfiesGammaSteinIdentity (P.map G) a r := by
   let : IsProbabilityMeasure (P.map G) := (Measure.isProbabilityMeasure_map_iff hG).mpr
     inferInstance
   have hp : ∀ᵐ x ∂P.map G, 0 < x := (ae_map_iff hG measurableSet_Ioi).mpr hpos

@@ -29,6 +29,7 @@ open scoped NNReal ENNReal
 
 namespace PathLaws.StationaryOCY.R
 
+/-- The level-zero free energy in the terminally modified environment. -/
 noncomputable def F {α : ℝ} {n : ℕ} (M : Model α n) (β : PositiveReal) (z : ℝ) : ℝ :=
   StationaryOCY.F (atTemperature M β) z 0
 

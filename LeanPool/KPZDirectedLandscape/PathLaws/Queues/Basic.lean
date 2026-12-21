@@ -99,7 +99,7 @@ theorem queueKernel_eq_weight (β : PositiveTemperature) (B Y : PinnedPath) (y x
 /-- H, `Q400`: the minimal corrected slope condition gives all integral guards. -/
 -- ERRATUM KH-E15: well-definedness on the positive-liminf domain, not a finite-integral extension.
 theorem queue_integrals_of_domain_provider (β : PositiveTemperature) (B Y : PinnedPath)
-    (h : queue_domain B Y) : queue_integrals β B Y := by
+    (h : queueDomain B Y) : queueIntegrals β B Y := by
   -- A positive liminf supplies one positive lower bound for the slope ratio.
   obtain ⟨c, hc, hclim⟩ := EReal.exists_between_coe_real h
   have hcpos : 0 < c := EReal.coe_lt_coe_iff.mp hc
@@ -191,8 +191,8 @@ theorem r_exponential_formula_provider (β : PositiveTemperature) (p : QueueInpu
 /-- H, `sec:queue`: weak increment order is a Borel relation on pinned paths. -/
 -- ERRATUM KH-E16: weak increment order can be tested on rational endpoints.
 theorem measurableSet_increment_le_provider :
-    MeasurableSet {p : PinnedPath × PinnedPath | increment_le p.1 p.2} := by
-  have heq (B Y : PinnedPath) : increment_le B Y ↔
+    MeasurableSet {p : PinnedPath × PinnedPath | incrementLe p.1 p.2} := by
+  have heq (B Y : PinnedPath) : incrementLe B Y ↔
       ∀ u v : ℚ, u < v → increment B u v ≤ increment Y u v :=
     continuous_increment_le_iff_rational B.1.continuous Y.1.continuous
   simp only [heq, Set.ofPred_forall]
@@ -206,7 +206,7 @@ theorem measurableSet_increment_le_provider :
 
 /-- H, `Xndef`: strict order is weak order plus strict tests on rational interior intervals. -/
 theorem increment_lt_iff_rational (B Y : PinnedPath) :
-    increment_lt B Y ↔ increment_le B Y ∧
+    incrementLt B Y ↔ incrementLe B Y ∧
       ∀ u v : ℚ, u < v → increment B u v < increment Y u v := by
   have hstrict := continuous_increment_lt_iff_rational B.1.continuous Y.1.continuous
   constructor
@@ -218,7 +218,7 @@ theorem increment_lt_iff_rational (B Y : PinnedPath) :
 /-- H, `Xndef`: strict increment order is a Borel relation on pinned paths. -/
 -- ERRATUM KH-E16: insert rational interior intervals and use weak order on the margins.
 theorem measurableSet_increment_lt_provider :
-    MeasurableSet {p : PinnedPath × PinnedPath | increment_lt p.1 p.2} := by
+    MeasurableSet {p : PinnedPath × PinnedPath | incrementLt p.1 p.2} := by
   simp only [increment_lt_iff_rational, Set.ofPred_and, Set.ofPred_forall]
   refine measurableSet_increment_le_provider.inter
     (.iInter (fun u => .iInter (fun v => .iInter (fun _ => ?_))))
@@ -231,9 +231,9 @@ theorem measurableSet_increment_lt_provider :
 
 /-- H, `QPDpRp`: existence and uniqueness of the continuous-path queue outputs. -/
 theorem queue_outputs_exists_unique_provider (β : PositiveTemperature) (B Y : PinnedPath)
-    (h : queue_domain B Y) :
-    (∃! Q : C(ℝ, ℝ), is_q β B Y Q) ∧
-      (∃! D : PinnedPath, is_d β B Y D) ∧ (∃! R : PinnedPath, is_r β B Y R) := by
+    (h : queueDomain B Y) :
+    (∃! Q : C(ℝ, ℝ), isQ β B Y Q) ∧
+      (∃! D : PinnedPath, isD β B Y D) ∧ (∃! R : PinnedPath, isR β B Y R) := by
   -- The domain provides all guards, and continuity supplies the path realizations.
   let p : QueueInput β := ⟨(B, Y), h, queue_integrals_of_domain_provider β B Y h⟩
   obtain ⟨hq, hd, hr, hd0, hr0⟩ := queue_outputs_continuous_provider β p
@@ -256,11 +256,11 @@ theorem queue_outputs_exists_unique_provider (β : PositiveTemperature) (B Y : P
 /-- H, `Andef`: the finite-left-slope relation is Borel in path and slope. -/
 -- ERRATUM KH-E16: finite left-slope limits have countable Borel tests.
 theorem measurableSet_has_left_slope_provider :
-    MeasurableSet {p : PinnedPath × ℝ | has_left_slope p.1 p.2} := by
-  have heq : {p : PinnedPath × ℝ | has_left_slope p.1 p.2} =
+    MeasurableSet {p : PinnedPath × ℝ | hasLeftSlope p.1 p.2} := by
+  have heq : {p : PinnedPath × ℝ | hasLeftSlope p.1 p.2} =
       {p : PinnedPath × ℝ | Tendsto (fun x : ℝ => p.1 x / x - p.2) atBot (𝓝 0)} := by
     ext p
-    simp only [Set.mem_ofPred_eq, has_left_slope]
+    simp only [Set.mem_ofPred_eq, hasLeftSlope]
     constructor
     · intro hp
       simpa only [sub_self] using hp.sub_const p.2
@@ -274,7 +274,7 @@ theorem measurableSet_has_left_slope_provider :
 /-- H, `Q400`: the minimal corrected queue domain is Borel. -/
 -- ERRATUM KH-E16: make the Borel domain used by the queue maps explicit.
 theorem measurableSet_queue_domain_provider :
-    MeasurableSet {p : PinnedPath × PinnedPath | queue_domain p.1 p.2} := by
+    MeasurableSet {p : PinnedPath × PinnedPath | queueDomain p.1 p.2} := by
   exact measurableSet_positive_liminf _ (fun x =>
     ((continuous_eval_const x).comp (continuous_subtype_val.comp continuous_snd)).sub
       ((continuous_eval_const x).comp (continuous_subtype_val.comp continuous_fst)))
@@ -283,8 +283,8 @@ theorem measurableSet_queue_domain_provider :
 -- ERRATUM KH-E16: truncated integrals yield Borel maps on the corrected domain.
 theorem queue_maps_measurable_provider (β : PositiveTemperature) :
     ∃ (Q : QueueDomain → C(ℝ, ℝ)) (D R : QueueDomain → PinnedPath),
-      (∀ p : QueueDomain, is_q β p.1.1 p.1.2 (Q p) ∧
-        is_d β p.1.1 p.1.2 (D p) ∧ is_r β p.1.1 p.1.2 (R p)) ∧
+      (∀ p : QueueDomain, isQ β p.1.1 p.1.2 (Q p) ∧
+        isD β p.1.1 p.1.2 (D p) ∧ isR β p.1.1 p.1.2 (R p)) ∧
       Measurable Q ∧ Measurable D ∧ Measurable R := by
   let input : QueueDomain → QueueInput β := fun p =>
     ⟨p.1, p.2, queue_integrals_of_domain_provider β p.1.1 p.1.2 p.2⟩
@@ -326,15 +326,15 @@ random elements. The graph is asserted on the queue domain only. -/
 theorem queue_output_extensions (β : PositiveTemperature) :
     ∃ D R : (PinnedPath × PinnedPath) → PinnedPath,
       Measurable D ∧ Measurable R ∧
-      ∀ p, queue_domain p.1 p.2 →
-        is_d β p.1 p.2 (D p) ∧ is_r β p.1 p.2 (R p) := by
+      ∀ p, queueDomain p.1 p.2 →
+        isD β p.1 p.2 (D p) ∧ isR β p.1 p.2 (R p) := by
   classical
   obtain ⟨_, D, R, hg, _, hD, hR⟩ := queue_maps_measurable_provider β
   let z : PinnedPath := ⟨0, by simp⟩
   let D' : (PinnedPath × PinnedPath) → PinnedPath :=
-    fun p => if h : queue_domain p.1 p.2 then D ⟨p, h⟩ else z
+    fun p => if h : queueDomain p.1 p.2 then D ⟨p, h⟩ else z
   let R' : (PinnedPath × PinnedPath) → PinnedPath :=
-    fun p => if h : queue_domain p.1 p.2 then R ⟨p, h⟩ else z
+    fun p => if h : queueDomain p.1 p.2 then R ⟨p, h⟩ else z
   refine ⟨D', R', hD.dite measurable_const measurableSet_queue_domain_provider,
     hR.dite measurable_const measurableSet_queue_domain_provider, ?_⟩
   intro p hp
@@ -344,12 +344,12 @@ theorem queue_output_extensions (β : PositiveTemperature) :
 are preserved by its residual and departure, respectively. -/
 -- ERRATUM KH-E18: the eventual exponential squeeze chooses 0 < 2ε < b-a.
 theorem queue_preserves_left_slopes_provider (β : PositiveTemperature) (B Y : PinnedPath)
-    (a b : ℝ) (hB : has_left_slope B a) (hY : has_left_slope Y b) (hab : a < b) :
-    queue_domain B Y ∧ ∃ p : QueueInput β, p.1 = (B, Y) ∧
-      has_left_slope (r β p) a ∧ has_left_slope (d β p) b := by
+    (a b : ℝ) (hB : hasLeftSlope B a) (hY : hasLeftSlope Y b) (hab : a < b) :
+    queueDomain B Y ∧ ∃ p : QueueInput β, p.1 = (B, Y) ∧
+      hasLeftSlope (r β p) a ∧ hasLeftSlope (d β p) b := by
   have hgap : Tendsto (fun x : ℝ => (Y x - B x) / x) atBot (𝓝 (b - a)) := by
     simpa only [sub_div] using hY.sub hB
-  have hdom : queue_domain B Y := by
+  have hdom : queueDomain B Y := by
     change (0 : EReal) < _
     rw [(EReal.tendsto_coe.mpr hgap).liminf_eq]
     exact EReal.coe_lt_coe_iff.mpr (sub_pos.mpr hab)
@@ -359,7 +359,7 @@ theorem queue_preserves_left_slopes_provider (β : PositiveTemperature) (B Y : P
     simpa only [mul_div_assoc] using hgap.const_mul β.1
   have hlog := tendsto_log_integral_Iic_div (mul_pos β.2 (sub_pos.mpr hab)) hexp
     (fun y => (p.2.2 y).2.1)
-  have hq : has_left_slope (q β p) 0 := by
+  have hq : hasLeftSlope (q β p) 0 := by
     change Tendsto (fun x : ℝ => q β p x / x) atBot (𝓝 0)
     have hsum := (hB.sub hY).add (hlog.const_mul β.1⁻¹)
     have hc : a - b + β.1⁻¹ * (β.1 * (b - a)) = 0 := by
@@ -374,14 +374,14 @@ theorem queue_preserves_left_slopes_provider (β : PositiveTemperature) (B Y : P
   -- The fixed normalization at zero vanishes after division by the spatial variable.
   have hconst := tendsto_id.const_div_atBot (q β p 0)
   refine ⟨hdom, p, rfl, ?_, ?_⟩
-  · simpa only [has_left_slope, r, add_div, sub_div, id_eq, add_zero, sub_zero]
+  · simpa only [hasLeftSlope, r, add_div, sub_div, id_eq, add_zero, sub_zero]
       using (hB.add hconst).sub hq
-  · simpa only [has_left_slope, d, add_div, sub_div, id_eq, add_zero, sub_zero]
+  · simpa only [hasLeftSlope, d, add_div, sub_div, id_eq, add_zero, sub_zero]
       using (hY.add hq).sub hconst
 
 /-- H, `QPDpRp`: the departure graph has at most one output. -/
 theorem is_d_unique (β : PositiveTemperature) (B Y D D' : PinnedPath)
-    (hD : is_d β B Y D) (hD' : is_d β B Y D') : D = D' := by
+    (hD : isD β B Y D) (hD' : isD β B Y D') : D = D' := by
   obtain ⟨p, hp, hd⟩ := hD
   obtain ⟨p', hp', hd'⟩ := hD'
   have heq : p = p' := Subtype.ext (hp.trans hp'.symm)
@@ -392,9 +392,9 @@ theorem is_d_unique (β : PositiveTemperature) (B Y D D' : PinnedPath)
 recursive domain, uniqueness, and the final input's slope for the output. -/
 theorem d_iterate_exists_unique_of_left_slopes_provider (β : PositiveTemperature) (n : ℕ)
     (Y : Fin (n + 1) → PinnedPath) (a : Fin (n + 1) → ℝ)
-    (hY : ∀ i, has_left_slope (Y i) (a i)) (ha : StrictMono a) :
-    (∃! η : PinnedPath, is_d_iterate β n Y η) ∧
-      ∀ η : PinnedPath, is_d_iterate β n Y η → has_left_slope η (a (Fin.last n)) := by
+    (hY : ∀ i, hasLeftSlope (Y i) (a i)) (ha : StrictMono a) :
+    (∃! η : PinnedPath, isDIterate β n Y η) ∧
+      ∀ η : PinnedPath, isDIterate β n Y η → hasLeftSlope η (a (Fin.last n)) := by
   induction n with
   | zero =>
       refine ⟨⟨Y 0, rfl, fun _ h => h⟩, ?_⟩
@@ -407,7 +407,7 @@ theorem d_iterate_exists_unique_of_left_slopes_provider (β : PositiveTemperatur
       obtain ⟨⟨Z, hZ, hZunique⟩, hZslope⟩ :=
         ih (fun i => Y i.succ) (fun i => a i.succ) (fun i => hY i.succ)
           (ha.comp Fin.strictMono_succ)
-      have hZlast : has_left_slope Z (a (Fin.last (n + 1))) := by
+      have hZlast : hasLeftSlope Z (a (Fin.last (n + 1))) := by
         simpa only [Fin.succ_last] using hZslope Z hZ
       have hgap : a 0 < a (Fin.last (n + 1)) := ha (by
         change (0 : ℕ) < n + 1
@@ -416,9 +416,9 @@ theorem d_iterate_exists_unique_of_left_slopes_provider (β : PositiveTemperatur
         (a 0) (a (Fin.last (n + 1))) (hY 0) hZlast hgap
       let D : PinnedPath := ⟨⟨d β p, (queue_outputs_continuous_provider β p).2.1⟩,
         (queue_outputs_continuous_provider β p).2.2.2.1⟩
-      have hD : is_d β (Y 0) Z D := ⟨p, hp, fun _ => rfl⟩
+      have hD : isD β (Y 0) Z D := ⟨p, hp, fun _ => rfl⟩
       -- Uniqueness propagates through the inner and outer queue graphs.
-      have hunique (η : PinnedPath) (hη : is_d_iterate β (n + 1) Y η) : η = D := by
+      have hunique (η : PinnedPath) (hη : isDIterate β (n + 1) Y η) : η = D := by
         obtain ⟨Z', hZ', hout⟩ := hη
         have heq : Z' = Z := hZunique Z' hZ'
         subst Z'
@@ -432,8 +432,8 @@ theorem d_iterate_exists_unique_of_left_slopes_provider (β : PositiveTemperatur
 at every endpoint follow from the input slopes. -/
 theorem simplex_integrals_of_left_slopes_provider (β : PositiveTemperature) (n : ℕ)
     (Y : Fin (n + 1) → PinnedPath) (a : Fin (n + 1) → ℝ)
-    (hY : ∀ i, has_left_slope (Y i) (a i)) (ha : StrictMono a) :
-    simplex_integrals β Y := by
+    (hY : ∀ i, hasLeftSlope (Y i) (a i)) (ha : StrictMono a) :
+    simplexIntegrals β Y := by
   let f : Fin n → ℝ → ℝ := fun i => queueWeight β (Y i.castSucc) (Y i.succ)
   have hc (i : Fin n) : Continuous (f i) := continuous_queueWeight β _ _
   have hp (i : Fin n) (x : ℝ) : 0 < f i x := Real.exp_pos _
@@ -459,12 +459,12 @@ theorem d_increment_eq_log_ratio (β : PositiveTemperature) (p : QueueInput β) 
 /-- H, `lem:OCYmont`: the departure is strictly above the driver in increment order,
 and weak or strict increment order of arrivals is preserved. -/
 theorem d_preserves_increment_order_provider (β : PositiveTemperature) (B Y Y' : PinnedPath)
-    (a b b' : ℝ) (hB : has_left_slope B a) (hY : has_left_slope Y b)
-    (hY' : has_left_slope Y' b') (hab : a < b) (hab' : a < b')
-    (hYY' : increment_le Y Y') :
+    (a b b' : ℝ) (hB : hasLeftSlope B a) (hY : hasLeftSlope Y b)
+    (hY' : hasLeftSlope Y' b') (hab : a < b) (hab' : a < b')
+    (hYY' : incrementLe Y Y') :
     ∃ p p' : QueueInput β, p.1 = (B, Y) ∧ p'.1 = (B, Y') ∧
-      increment_lt B (d β p) ∧ increment_le (d β p) (d β p') ∧
-      (increment_lt Y Y' → increment_lt (d β p) (d β p')) := by
+      incrementLt B (d β p) ∧ incrementLe (d β p) (d β p') ∧
+      (incrementLt Y Y' → incrementLt (d β p) (d β p')) := by
   have hdom := (queue_preserves_left_slopes_provider β B Y a b hB hY hab).1
   have hdom' := (queue_preserves_left_slopes_provider β B Y' a b' hB hY' hab').1
   let p : QueueInput β := ⟨(B, Y), hdom, queue_integrals_of_domain_provider β B Y hdom⟩

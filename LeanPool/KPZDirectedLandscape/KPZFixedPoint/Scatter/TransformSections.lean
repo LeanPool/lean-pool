@@ -83,10 +83,12 @@ noncomputable def scatterLeft (h : FiniteWedge) : wedgeGrid h :=
   ⟨-wedgeRadius h, by simp [wedgeGrid]⟩
 
 open Classical in
+/-- The right endpoint of the grid used for wedge scattering. -/
 noncomputable def scatterRight (h : FiniteWedge) : wedgeGrid h :=
   ⟨wedgeRadius h, by simp [wedgeGrid]⟩
 
 open Classical in
+/-- A wedge site regarded as a point of the scattering grid. -/
 def scatterSite (h : FiniteWedge) (i : h.sites) : wedgeGrid h :=
   ⟨i, by simp [wedgeGrid, i.property]⟩
 

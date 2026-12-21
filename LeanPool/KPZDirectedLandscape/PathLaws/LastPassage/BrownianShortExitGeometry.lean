@@ -232,7 +232,7 @@ private theorem restricted_sSup_split {k : ℕ} (f : RowProfiles (k + 1))
 /-- The reverse bulk keeps exactly the forward profiles and subtracts the
 reflected value from its terminal value (DOV `L:rev-wm-fact`, tail route Step 4). -/
 def shortExitReverseProfiles {k : ℕ} (T : ℝ≥0) (f : RowProfiles k) : RowProfiles k :=
-  fun j => ContinuousMap.const ℝ (f j.rev T) + R_z (T : ℝ) f j
+  fun j => ContinuousMap.const ℝ (f j.rev T) + RZ (T : ℝ) f j
 
 /-- Evaluation of the reverse increment, including its sign and row order
 (DOV `L:rev-wm-fact`, Brownian tail route Step 4). -/
@@ -244,17 +244,17 @@ theorem shortExitReverseProfiles_apply {k : ℕ} (T : ℝ≥0) (f : RowProfiles 
 (DOV `L:rev-wm-fact`, Brownian tail route Step 4). -/
 theorem pathLength_shortExitReverseProfiles {k : ℕ} (T : ℝ≥0)
     (f : RowProfiles k) (xy : TimeInterval) (γ : jumpSimplex k xy) :
-    pathLength (shortExitReverseProfiles T f) xy γ = pathLength (R_z T f) xy γ := by
+    pathLength (shortExitReverseProfiles T f) xy γ = pathLength (RZ T f) xy γ := by
   apply Finset.sum_congr rfl
   intro j _
-  change (f j.rev T + R_z T f j _) - (f j.rev T + R_z T f j _) = _
+  change (f j.rev T + RZ T f j _) - (f j.rev T + RZ T f j _) = _
   ring
 
 /-- Cancellation passes through the literal last-passage supremum
 (DOV `L:rev-wm-fact`, Brownian tail route Step 4). -/
 theorem lastPassage_shortExitReverseProfiles {k : ℕ} (T : ℝ≥0)
     (f : RowProfiles k) (xy : TimeInterval) :
-    lastPassage (shortExitReverseProfiles T f) xy = lastPassage (R_z T f) xy := by
+    lastPassage (shortExitReverseProfiles T f) xy = lastPassage (RZ T f) xy := by
   unfold lastPassage
   congr 1
   exact congrArg Set.range (funext (pathLength_shortExitReverseProfiles T f xy))

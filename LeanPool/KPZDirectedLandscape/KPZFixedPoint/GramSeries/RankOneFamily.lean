@@ -21,20 +21,27 @@ open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.KPZFixedPoint
 
+/-- A measure-indexed family of left and right functions defining rank-one kernels. -/
 structure RankOneFamily (X Θ : Type*) [MeasurableSpace Θ] where
+  /-- The measure over the rank-one factors. -/
   law : Measure Θ
+  /-- The first-variable function of each rank-one kernel. -/
   left : Θ → X → ℝ
+  /-- The second-variable function of each rank-one kernel. -/
   right : Θ → X → ℝ
 
+/-- The kernel formed by integrating the product of the two factors. -/
 noncomputable def rankOneKernel {X Θ : Type*} [MeasurableSpace Θ]
     (f : RankOneFamily X Θ) (x y : X) : ℝ :=
   ∫ θ, f.left θ x * f.right θ y ∂f.law
 
+/-- The integrated product of the two factor `L²` norms. -/
 noncomputable def rankOneMass {X Θ : Type*} [MeasurableSpace X] [MeasurableSpace Θ]
     (μ : Measure X) (f : RankOneFamily X Θ) : ℝ :=
   ∫ θ, Real.sqrt (∫ x, (f.left θ x) ^ 2 ∂μ) *
     Real.sqrt (∫ y, (f.right θ y) ^ 2 ∂μ) ∂f.law
 
+/-- Measurability and integrability conditions for a rank-one Fredholm representation. -/
 structure RankOneIntegrable {X Θ : Type*} [MeasurableSpace X] [MeasurableSpace Θ]
     (μ : Measure X) (f : RankOneFamily X Θ) : Prop where
   sigmaFinite_law : SigmaFinite f.law
@@ -48,6 +55,7 @@ structure RankOneIntegrable {X Θ : Type*} [MeasurableSpace X] [MeasurableSpace 
 
 variable {X Θ : Type*} [MeasurableSpace X] [MeasurableSpace Θ]
 
+/-- The product of the `L²` norms of the factors at one index. -/
 noncomputable def rankOneWeight (μ : Measure X) (f : RankOneFamily X Θ) (θ : Θ) : ℝ :=
   Real.sqrt (∫ x, (f.left θ x) ^ 2 ∂μ) * Real.sqrt (∫ y, (f.right θ y) ^ 2 ∂μ)
 

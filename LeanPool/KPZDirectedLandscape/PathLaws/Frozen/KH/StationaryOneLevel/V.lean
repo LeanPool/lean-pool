@@ -27,6 +27,7 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The difference between the level-one and level-zero free energies. -/
 noncomputable def V {β : PositiveReal} {φ : ℝ → ℝ} (M : Model β φ) (ε : ℝ≥0) (x : ℝ) : ℝ :=
   F M ε x 1 - F M ε x 0
 

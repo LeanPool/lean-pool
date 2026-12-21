@@ -20,6 +20,7 @@ open scoped Topology
 
 namespace PathLaws.WholeLine
 
+/-- Extract one coordinate of a continuous product-valued path. -/
 def profileCoordinate {ι : Type*} (i : ι) (f : C(ℝ, ι → ℝ)) : C(ℝ, ℝ) :=
   (ContinuousMap.eval i).comp f
 

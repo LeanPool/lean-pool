@@ -66,7 +66,7 @@ private theorem measurable_killing_integral (N : ℕ) (t : ℝ≥0) :
 witness yields conservative endpoint kernels for the literal normalized killed
 Brownian path density, including the identity transition at time zero. -/
 theorem exists_smooth_whittaker_doob_transition (N : ℕ) :
-    ∃ ψ : TodaState N → ℝ, ContDiff ℝ ∞ ψ ∧ (∀ x, whittaker_value N x (ψ x)) ∧
+    ∃ ψ : TodaState N → ℝ, ContDiff ℝ ∞ ψ ∧ (∀ x, whittakerValue N x (ψ x)) ∧
       ∀ W : ProbabilityMeasure C(ℝ≥0, ℝ),
         IsBrownianReal (fun u w => w u) W.toMeasure →
         let R := fun (t : ℝ≥0) (x : TodaState N) (w : InputPaths N) =>

@@ -20,6 +20,7 @@ namespace PathLaws
 open MeasureTheory Set
 open scoped NNReal ENNReal
 
+/-- The finite stochastic sum of the coefficients times the Brownian increments. -/
 noncomputable def PredictableElementary.brownianSum
     {Ω ι : Type*} {mΩ : MeasurableSpace Ω}
     {ℱ : Filtration ℝ≥0 mΩ} {T : ℝ≥0} {P : Measure Ω}

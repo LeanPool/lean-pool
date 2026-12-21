@@ -22,7 +22,7 @@ open scoped ENNReal NNReal Topology
 namespace KPZDirectedLandscape.Brownian
 
 private theorem eq_of_brownian_laws {d : ℝ≥0} {m : ℝ} {W V : PathLaw}
-    (hW : is_two_sided_brownian d m W) (hV : is_two_sided_brownian d m V) : W = V := by
+    (hW : isTwoSidedBrownian d m W) (hV : isTwoSidedBrownian d m V) : W = V := by
   classical
   apply FieldProbability.eq_of_fieldMarginal_eq_on_dense (D := univ) dense_univ
   intro k a
@@ -49,7 +49,7 @@ private theorem brownian_of_transformed_increments {d : ℝ≥0} {m : ℝ} {W : 
     (hind : ∀ (k : ℕ) (s t : Fin k → ℝ), (∀ i, s i < t i) →
       Pairwise (fun i j => Disjoint (Ioo (s i) (t i)) (Ioo (s j) (t j))) →
       iIndepFun (fun i f => T f (t i) - T f (s i)) (W : Measure C(ℝ, ℝ))) :
-    is_two_sided_brownian d m (W.map T) := by
+    isTwoSidedBrownian d m (W.map T) := by
   have hm (s t : ℝ) : Measurable (fun f : C(ℝ, ℝ) => f t - f s) :=
     (ContinuousMap.measurable_eval t).sub (ContinuousMap.measurable_eval s)
   refine ⟨?_, ?_, ?_⟩
@@ -72,9 +72,9 @@ private theorem brownian_of_transformed_increments {d : ℝ≥0} {m : ℝ} {W : 
     exact (hind k s t hst hdisj).measure_inter_preimage_eq_mul S hA
 
 theorem map_reanchor {d : ℝ≥0} {m : ℝ} {W : PathLaw}
-    (hW : is_two_sided_brownian d m W) (a : ℝ) :
+    (hW : isTwoSidedBrownian d m W) (a : ℝ) :
     (W : Measure C(ℝ, ℝ)).map (reanchor a) = (W : Measure C(ℝ, ℝ)) := by
-  have hp : is_two_sided_brownian d m (W.map (reanchor a)) := by
+  have hp : isTwoSidedBrownian d m (W.map (reanchor a)) := by
     refine brownian_of_transformed_increments (measurable_reanchor a) ?_ ?_ ?_
     · exact Filter.Eventually.of_forall fun f => by simp [reanchor]
     · intro s t hst
@@ -101,8 +101,8 @@ theorem map_reanchor {d : ℝ≥0} {m : ℝ} {W : PathLaw}
   exact congrArg ProbabilityMeasure.toMeasure (eq_of_brownian_laws hp hW)
 
 theorem is_two_sided_brownian_map_addDrift {d : ℝ≥0} {m : ℝ} {W : PathLaw}
-    (hW : is_two_sided_brownian d m W) (c : ℝ) :
-    is_two_sided_brownian d (m + c) (W.map (addDrift c)) := by
+    (hW : isTwoSidedBrownian d m W) (c : ℝ) :
+    isTwoSidedBrownian d (m + c) (W.map (addDrift c)) := by
   have he (f : C(ℝ, ℝ)) (s t : ℝ) :
       addDrift c f t - addDrift c f s = (f t - f s) + c * (t - s) := by
     change f t + c * t - (f s + c * s) = _
@@ -122,13 +122,13 @@ theorem is_two_sided_brownian_map_addDrift {d : ℝ≥0} {m : ℝ} {W : PathLaw}
     simpa only [he] using h
 
 theorem hasLaw_time_reverse {d : ℝ≥0} {m : ℝ} {W V : PathLaw}
-    (hW : is_two_sided_brownian d m W) (hV : is_two_sided_brownian d (-m) V) :
+    (hW : isTwoSidedBrownian d m W) (hV : isTwoSidedBrownian d (-m) V) :
     HasLaw (fun f : C(ℝ, ℝ) => f.comp ⟨Neg.neg, continuous_neg⟩)
       (V : Measure C(ℝ, ℝ)) (W : Measure C(ℝ, ℝ)) := by
   let T (f : C(ℝ, ℝ)) := f.comp ⟨Neg.neg, continuous_neg⟩
   have hT : Measurable T :=
     ContinuousMap.measurable_iff_eval.2 fun t => ContinuousMap.measurable_eval (-t)
-  have hp : is_two_sided_brownian d (-m) (W.map T) := by
+  have hp : isTwoSidedBrownian d (-m) (W.map T) := by
     refine brownian_of_transformed_increments hT ?_ ?_ ?_
     · simpa only [T, ContinuousMap.comp_apply, ContinuousMap.coe_mk, neg_zero] using hW.1
     · intro s t hst
@@ -156,13 +156,13 @@ theorem hasLaw_time_reverse {d : ℝ≥0} {m : ℝ} {W V : PathLaw}
   exact ⟨hT.aemeasurable, congrArg ProbabilityMeasure.toMeasure (eq_of_brownian_laws hp hV)⟩
 
 theorem hasLaw_neg {d : ℝ≥0} {m : ℝ} {W V : PathLaw}
-    (hW : is_two_sided_brownian d m W) (hV : is_two_sided_brownian d (-m) V) :
+    (hW : isTwoSidedBrownian d m W) (hV : isTwoSidedBrownian d (-m) V) :
     HasLaw (fun f : C(ℝ, ℝ) => -f) (V : Measure C(ℝ, ℝ)) (W : Measure C(ℝ, ℝ)) := by
   have hT : Measurable (fun f : C(ℝ, ℝ) => -f) :=
     ContinuousMap.measurable_iff_eval.2 fun t => (ContinuousMap.measurable_eval t).neg
   have he (f : C(ℝ, ℝ)) (s t : ℝ) : (-f) t - (-f) s = -(f t - f s) := by
     simp only [ContinuousMap.neg_apply, neg_sub_neg, neg_sub]
-  have hp : is_two_sided_brownian d (-m) (W.map (fun f => -f)) := by
+  have hp : isTwoSidedBrownian d (-m) (W.map (fun f => -f)) := by
     refine brownian_of_transformed_increments hT ?_ ?_ ?_
     · filter_upwards [hW.1] with f hf
       simp only [ContinuousMap.neg_apply, hf, neg_zero]

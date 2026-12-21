@@ -17,6 +17,7 @@ public import Mathlib.Topology.Instances.NNReal.Lemmas
 
 namespace PathLaws
 
+/-- A common affine bound in the absolute value of time for the two-sided paths. -/
 def HasTwoSidedLinearEnvelope
     {ι : Type*} (w : ι → C(ℝ, ℝ)) (a : ℝ) : Prop :=
   ∃ A : ℝ, 0 ≤ A ∧ ∀ i, ∀ y : ℝ,

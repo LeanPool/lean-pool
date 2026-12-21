@@ -27,6 +27,7 @@ open scoped NNReal ENNReal
 
 namespace PathLaws.StationaryOCY
 
+/-- The supremum of last-passage energy over the closed jump simplex. -/
 noncomputable def L {n : ℕ} (M : LastPassageModel n) (x : ℝ) (k : Fin (n + 1)) : ℝ :=
   sSup (range (lastPassageEnergy M.val x k))
 

@@ -26,6 +26,7 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
+/-- A common bound for the polynomial growth of both environmental rows. -/
 noncomputable def polynomialEnvelope {β : PositiveReal} {φ : ℝ → ℝ} (M : Model β φ) : ℝ≥0∞ :=
   1 + ⨆ i : Fin 2, ⨆ t : ℝ, ENNReal.ofReal (|M.val i t| / (1 + |t| ^ (3 / 4 : ℝ)))
 

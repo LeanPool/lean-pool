@@ -80,7 +80,7 @@ theorem measurableSet_tailStepColCond {m : ℕ} (pts : Fin m → Bool × ℝ) (b
       measurable_const
 
 /-- The cdf event of the column pair, read through `(C_t, K_{s,t})`, almost surely. -/
-theorem tailStep_colEvent_ae {ρ : FieldLaw} (hρ : metric_composition ρ) {s t : ℝ} (hst : s < t)
+theorem tailStep_colEvent_ae {ρ : FieldLaw} (hρ : metricComposition ρ) {s t : ℝ} (hst : s < t)
     (ht : t < 1) (y : ℝ) {m : ℕ} (pts : Fin m → Bool × ℝ) (b : Fin m → ℝ) :
     {K : Field | ∀ i, K.comp (tailStepColPoint (hst.trans ht) ht y) (pts i) ≤ b i} =ᵐ[(ρ : Measure
       Field)]

@@ -17,6 +17,7 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 
 namespace PathLaws.Queues
 
+/-- The open simplex of strictly descending times lying below the endpoint `y`. -/
 def orderedSimplex (n : ℕ) (y : ℝ) : Set (Fin n → ℝ) :=
   {x | (∀ i : Fin n, x i < y) ∧ StrictAnti x}
 

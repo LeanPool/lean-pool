@@ -25,7 +25,7 @@ namespace PathLaws.StationaryOneLevel
 
 /-- Polynomial endpoint factors and the spatial insertion are integrable
 before normalization; pinned ZH-E6 §7.3, (5a). -/
-theorem physical_insertions_integrable {β : PositiveReal} {φ : ℝ → ℝ} (hφ : is_mollifier φ)
+theorem physical_insertions_integrable {β : PositiveReal} {φ : ℝ → ℝ} (hφ : isMollifier φ)
     (M : PolynomialModel β φ) (ε : PositiveReal) (A : ℝ≥0) (a : Icc (-(A : ℝ)) A)
     (ℓ : Tilt β) (q : ℝ) (hq : 0 ≤ q) :
     IntegrableOn (fun t => t ^ q * smoothWeight M.val ε (fun _ => 1) a ℓ t *
@@ -67,9 +67,9 @@ theorem physical_insertions_integrable {β : PositiveReal} {φ : ℝ → ℝ} (h
 
 /-- All integral guards are produced before Jensen; pinned ZH-E6 §7.3–4, (5a). -/
 theorem smooth_cutoff_domain_of_polynomial_provider {β : PositiveReal} {φ : ℝ → ℝ}
-    (hφ : is_mollifier φ) (M : PolynomialModel β φ) (ε : PositiveReal)
-    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : is_terminal_cutoff A χ) :
-    smooth_cutoff_domain M.val ε A χ := by
+    (hφ : isMollifier φ) (M : PolynomialModel β φ) (ε : PositiveReal)
+    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : isTerminalCutoff A χ) :
+    smoothCutoffDomain M.val ε A χ := by
   intro a ℓ
   have hci : Continuous χ := hχ.1.continuous
   have hc := continuous_smoothWeight hφ M.val ε χ hci a ℓ
@@ -150,7 +150,7 @@ theorem smooth_cutoff_domain_of_polynomial_provider {β : PositiveReal} {φ : �
 
 /-- The constant cutoff on its proved integral domain;
 pinned ZH-E6 §7.4, the case `L = ∞` of (6)–(9). -/
-noncomputable def uncutSmoothCutoff {β : PositiveReal} {φ : ℝ → ℝ} (hφ : is_mollifier φ)
+noncomputable def uncutSmoothCutoff {β : PositiveReal} {φ : ℝ → ℝ} (hφ : isMollifier φ)
     (M : PolynomialModel β φ) (ε : PositiveReal) (A : ℝ≥0) : SmoothCutoff M.val ε A :=
   ⟨fun _ => 1, ⟨⟨contDiff_const, fun _ => ⟨zero_le_one, le_rfl⟩, Or.inr rfl,
     fun _ _ _ _ => rfl⟩, smooth_cutoff_domain_of_polynomial_provider hφ M ε A _
@@ -158,7 +158,7 @@ noncomputable def uncutSmoothCutoff {β : PositiveReal} {φ : ℝ → ℝ} (hφ 
 
 /-- Removing the cutoff gives the original physical partition function with
 the printed reference normalization; pinned ZH-E6 (6), (14), (35). -/
-theorem smoothZ_uncut {β : PositiveReal} {φ : ℝ → ℝ} (hφ : is_mollifier φ)
+theorem smoothZ_uncut {β : PositiveReal} {φ : ℝ → ℝ} (hφ : isMollifier φ)
     (M : PolynomialModel β φ) (ε : PositiveReal) (A : ℝ≥0) (a : Icc (-(A : ℝ)) A) :
     smoothZ (uncutSmoothCutoff hφ M ε A) a (zeroTilt β) = Z M.val ⟨ε.val, ε.property.le⟩ a 0 := by
   let e : ℝ≥0 := ⟨ε.val, ε.property.le⟩
@@ -186,7 +186,7 @@ theorem smoothZ_uncut {β : PositiveReal} {φ : ℝ → ℝ} (hφ : is_mollifier
 
 /-- The uncut density is the existing endpoint density, including its factor
 `β⁻¹`; pinned ZH-E6 (14), (35). -/
-theorem smoothDensity_uncut {β : PositiveReal} {φ : ℝ → ℝ} (hφ : is_mollifier φ)
+theorem smoothDensity_uncut {β : PositiveReal} {φ : ℝ → ℝ} (hφ : isMollifier φ)
     (M : PolynomialModel β φ) (ε : PositiveReal) (A : ℝ≥0) (a : Icc (-(A : ℝ)) A) (t : ℝ) :
     smoothDensity (uncutSmoothCutoff hφ M ε A) a t =
       density M.val ⟨ε.val, ε.property.le⟩ a 0 fullCutoff (zeroTilt β) t := by
@@ -202,7 +202,7 @@ theorem smoothDensity_uncut {β : PositiveReal} {φ : ℝ → ℝ} (hφ : is_mol
 
 /-- The uncut endpoint measure is the existing Gibbs law;
 pinned ZH-E6 §7.10, (35). -/
-theorem smoothQ_uncut {β : PositiveReal} {φ : ℝ → ℝ} (hφ : is_mollifier φ)
+theorem smoothQ_uncut {β : PositiveReal} {φ : ℝ → ℝ} (hφ : isMollifier φ)
     (M : PolynomialModel β φ) (ε : PositiveReal) (A : ℝ≥0) (a : Icc (-(A : ℝ)) A) :
     smoothQ (uncutSmoothCutoff hφ M ε A) a = Q M.val ⟨ε.val, ε.property.le⟩ a 0 := by
   unfold smoothQ Q truncatedQ
@@ -210,8 +210,8 @@ theorem smoothQ_uncut {β : PositiveReal} {φ : ℝ → ℝ} (hφ : is_mollifier
 
 /-- Dominated convergence removes the absolute terminal cutoff from any
 absolutely integrable insertion; pinned ZH-E6 §7.10, (35). -/
-theorem tendsto_smoothWeight_integral {β : PositiveReal} {φ : ℝ → ℝ} (hφ : is_mollifier φ)
-    (ε : PositiveReal) (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : is_cutoff_profile χ)
+theorem tendsto_smoothWeight_integral {β : PositiveReal} {φ : ℝ → ℝ} (hφ : isMollifier φ)
+    (ε : PositiveReal) (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : isCutoffProfile χ)
     (cut : (M : PolynomialModel β φ) → CutoffScale A → SmoothCutoff M.val ε A)
     (hcut : ∀ M L, (cut M L).val = scaledCutoff χ L) (M : PolynomialModel β φ)
     (a : Icc (-(A : ℝ)) A) (g : ℝ → ℝ) (hg : Continuous g)
@@ -241,8 +241,8 @@ theorem tendsto_smoothWeight_integral {β : PositiveReal} {φ : ℝ → ℝ} (h�
 
 /-- Removal of the smooth cutoff in partition functions, free energies, and
 spatial insertions, all at fixed positive scale; pinned ZH-E6 §7.10, (35). -/
-theorem smooth_cutoff_convergence_provider {β : PositiveReal} {φ : ℝ → ℝ} (hφ : is_mollifier φ)
-    (ε : PositiveReal) (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : is_cutoff_profile χ)
+theorem smooth_cutoff_convergence_provider {β : PositiveReal} {φ : ℝ → ℝ} (hφ : isMollifier φ)
+    (ε : PositiveReal) (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : isCutoffProfile χ)
     (cut : (M : PolynomialModel β φ) → CutoffScale A → SmoothCutoff M.val ε A)
     (hcut : ∀ M L, (cut M L).val = scaledCutoff χ L) (M : PolynomialModel β φ)
     (a : Icc (-(A : ℝ)) A) :
@@ -281,8 +281,8 @@ theorem smooth_cutoff_convergence_provider {β : PositiveReal} {φ : ℝ → ℝ
 
 /-- The probability-mixture bound gives full `L¹` total variation, including
 the case of retained mass one; pinned ZH-E6 §7.10, (36). -/
-theorem smooth_tv_convergence_provider {β : PositiveReal} {φ : ℝ → ℝ} (hφ : is_mollifier φ)
-    (ε : PositiveReal) (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : is_cutoff_profile χ)
+theorem smooth_tv_convergence_provider {β : PositiveReal} {φ : ℝ → ℝ} (hφ : isMollifier φ)
+    (ε : PositiveReal) (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : isCutoffProfile χ)
     (cut : (M : PolynomialModel β φ) → CutoffScale A → SmoothCutoff M.val ε A)
     (hcut : ∀ M L, (cut M L).val = scaledCutoff χ L) (M : PolynomialModel β φ)
     (a : Icc (-(A : ℝ)) A) :
@@ -293,7 +293,7 @@ theorem smooth_tv_convergence_provider {β : PositiveReal} {φ : ℝ → ℝ} (h
       2 * (1 - smoothZ (cut M L) a (zeroTilt β) / Z M.val ⟨ε.val, ε.property.le⟩ a 0)) ∧
     Tendsto (fun L => ∫ t, |smoothDensity (cut M L) a t - density M.val ⟨ε.val, ε.property.le⟩ a 0
       fullCutoff (zeroTilt β) t| ∂reference β 0) (Filter.comap Subtype.val atTop) (𝓝 0) := by
-  have hp : is_probability_density (reference β 0)
+  have hp : isProbabilityDensity (reference β 0)
       (density M.val ⟨ε.val, ε.property.le⟩ a 0 fullCutoff (zeroTilt β)) := by
     have he : smoothDensity (uncutSmoothCutoff hφ M ε A) a =
         density M.val ⟨ε.val, ε.property.le⟩ a 0 fullCutoff (zeroTilt β) :=
@@ -302,7 +302,7 @@ theorem smooth_tv_convergence_provider {β : PositiveReal} {φ : ℝ → ℝ} (h
     exact smoothDensity_probability (uncutSmoothCutoff hφ M ε A) a
   have hZ : Z M.val ⟨ε.val, ε.property.le⟩ a 0 ≠ 0 :=
     (partition_pos_provider M.val ⟨ε.val, ε.property.le⟩ a 0 fullCutoff (zeroTilt β)).2.ne'
-  -- The retained density has mass c = Z_L / Z, with no division by 1 - c.
+  -- The retained density has mass c = ZL / Z, with no division by 1 - c.
   have hbound (L : CutoffScale A) := density_cutoff_tv (reference β 0)
     (density M.val ⟨ε.val, ε.property.le⟩ a 0 fullCutoff (zeroTilt β))
     (smoothDensity (cut M L) a) (fun t => scaledCutoff χ L (a + t)) hp
@@ -329,10 +329,10 @@ theorem smooth_tv_convergence_provider {β : PositiveReal} {φ : ℝ → ℝ} (h
 
 /-- Differentiating includes the derivative of the deterministic absolute cutoff;
 pinned ZH-E6 §7.9–10, (26)–(27). -/
-theorem smooth_spatial_derivative_provider {β : PositiveReal} {φ : ℝ → ℝ} (hφ : is_mollifier φ)
+theorem smooth_spatial_derivative_provider {β : PositiveReal} {φ : ℝ → ℝ} (hφ : isMollifier φ)
     (M : PolynomialModel β φ) (ε : PositiveReal) (A : ℝ≥0) (χ : SmoothCutoff M.val ε A)
     (a : Icc (-(A : ℝ)) A) : Integrable (velocity M.val ε a) (smoothQ χ a) ∧
-    has_smooth_free_energy_derivative M.val ε χ.val a
+    hasSmoothFreeEnergyDerivative M.val ε χ.val a
       ((∫ t, velocity M.val ε a t ∂smoothQ χ a) + smoothRemainder χ a) := by
   let W (u t : ℝ) := smoothWeight M.val ε χ.val u (zeroTilt β) t
   let E (u t : ℝ) := smoothWeight M.val ε (fun _ => 1) u (zeroTilt β) t
@@ -437,8 +437,8 @@ pinned ZH-E6 §7.10, (37). -/
 theorem product_density_tv_provider {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
     (μ : Measure X) (ν : Measure Y) [SFinite μ] [SFinite ν]
     (p₀ p₁ : X → ℝ) (q₀ q₁ : Y → ℝ)
-    (hp₀ : is_probability_density μ p₀) (hp₁ : is_probability_density μ p₁)
-    (hq₀ : is_probability_density ν q₀) (hq₁ : is_probability_density ν q₁) :
+    (hp₀ : isProbabilityDensity μ p₀) (hp₁ : isProbabilityDensity μ p₁)
+    (hq₀ : isProbabilityDensity ν q₀) (hq₁ : isProbabilityDensity ν q₁) :
     Integrable (fun x => |p₁ x - p₀ x|) μ ∧ Integrable (fun y => |q₁ y - q₀ y|) ν ∧
     Integrable (fun z : X × Y => |p₁ z.1 * q₁ z.2 - p₀ z.1 * q₀ z.2|) (μ.prod ν) ∧
     (∫ z : X × Y, |p₁ z.1 * q₁ z.2 - p₀ z.1 * q₀ z.2| ∂μ.prod ν) ≤
@@ -473,8 +473,8 @@ absolute integrability; pinned ZH-E6 §7.10, (37). -/
 theorem bounded_pairing_tv_provider {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
     (μ : Measure X) (ν : Measure Y) [SFinite μ] [SFinite ν]
     (p₀ p₁ : X → ℝ) (q₀ q₁ : Y → ℝ)
-    (hp₀ : is_probability_density μ p₀) (hp₁ : is_probability_density μ p₁)
-    (hq₀ : is_probability_density ν q₀) (hq₁ : is_probability_density ν q₁)
+    (hp₀ : isProbabilityDensity μ p₀) (hp₁ : isProbabilityDensity μ p₁)
+    (hq₀ : isProbabilityDensity ν q₀) (hq₁ : isProbabilityDensity ν q₁)
     (b : X × Y → ℝ) (hb : Measurable b) (B : ℝ) (hB : ∀ z, |b z| ≤ B) :
     Integrable (fun x => |p₁ x - p₀ x|) μ ∧ Integrable (fun y => |q₁ y - q₀ y|) ν ∧
     Integrable (fun z : X × Y => b z * (p₁ z.1 * q₁ z.2)) (μ.prod ν) ∧

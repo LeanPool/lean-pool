@@ -28,6 +28,7 @@ open scoped Topology ENNReal ContDiff
 
 namespace GaussianAnalysis.OneJumpLocalization
 
+/-- The `L²` pair of translated mollifier tests for the spatial derivative. -/
 noncomputable def spatialTest (φ : RealMollifier) (ε : {r : ℝ // 0 < r}) (x t : ℝ) : Noise :=
   PiLp.single 2 0 (φ.slopeTest ε (x + t) - φ.slopeTest ε x) +
     PiLp.single 2 1 (φ.slopeTest ε (x + t))

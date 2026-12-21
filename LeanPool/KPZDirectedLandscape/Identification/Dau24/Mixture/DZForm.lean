@@ -58,7 +58,7 @@ private theorem map_shiftIncr_brownianLaw (d : ℝ≥0) (m a : ℝ) :
     ring
   have hmi (s t : ℝ) : Measurable fun f : C(ℝ, ℝ) => f t - f s :=
     (ContinuousMap.measurable_eval t).sub (ContinuousMap.measurable_eval s)
-  have key : is_two_sided_brownian d m ((brownianLaw d m).map (shiftIncr a)) := by
+  have key : isTwoSidedBrownian d m ((brownianLaw d m).map (shiftIncr a)) := by
     refine ⟨?_, fun s t hst => ?_, fun k s t hst hdis => ?_⟩
     · rw [ProbabilityMeasure.toMeasure_map]
       refine (ae_map_iff hm.aemeasurable

@@ -27,7 +27,7 @@ namespace KPZDirectedLandscape
 
 /-- Almost-sure metric composition, with a finite supremum and one event for all arguments
 (landscape.tex lines 182–184). -/
-def metric_composition (μ : FieldLaw) : Prop :=
+def metricComposition (μ : FieldLaw) : Prop :=
   ∀ᵐ K ∂(μ : Measure Field), ∀ (s u t x y : ℝ) (hsu : s < u) (hut : u < t),
     IsLUB (range fun z => fieldAt K s u hsu x z + fieldAt K u t hut z y)
       (fieldAt K s t (hsu.trans hut) x y)

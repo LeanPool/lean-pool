@@ -29,6 +29,7 @@ open scoped Topology ENNReal NNReal ContDiff
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The normalized density obtained from the smooth terminal cutoff weight. -/
 noncomputable def smoothDensity {β : PositiveReal} {φ : ℝ → ℝ} {M : Model β φ}
     {ε : PositiveReal} {A : ℝ≥0} (χ : SmoothCutoff M ε A) (a : Icc (-(A : ℝ)) A) (t : ℝ) : ℝ :=
   χ.val (a + t) * Real.exp (β.val * hamiltonian (environment M ⟨ε.val, ε.property.le⟩) a 0 t) /

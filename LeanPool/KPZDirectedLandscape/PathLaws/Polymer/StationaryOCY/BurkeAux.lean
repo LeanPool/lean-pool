@@ -244,7 +244,7 @@ partition integrals; R, `B_poly`, `D_grow`, `int_uc`, specialized to Z `eq:Z`. -
 theorem integral_domain_of_polynomial (β : PositiveReal) {n : ℕ} (B : Environment n)
     (M : ℝ) (hM : 0 ≤ M)
     (hb : ∀ i t, |B i t| ≤ M * (1 + |t| ^ (3 / 4 : ℝ))) :
-    integral_domain β B := by
+    integralDomain β B := by
   intro x k
   have hβ : 0 < β.val := β.property
   by_cases h0 : n - k.val = 0
@@ -308,7 +308,7 @@ energy; R, `D_grow`, and Z, `eq:BLPP-value`. -/
 theorem last_passage_domain_of_polynomial {n : ℕ} (B : Environment n)
     (M : ℝ) (hM : 0 ≤ M)
     (hb : ∀ i t, |B i t| ≤ M * (1 + |t| ^ (3 / 4 : ℝ))) :
-    last_passage_domain B := by
+    lastPassageDomain B := by
   intro x k
   obtain ⟨C, _, hC⟩ := H_linear_bound B x k M hM hb 1 zero_lt_one
   refine ⟨C, ?_⟩

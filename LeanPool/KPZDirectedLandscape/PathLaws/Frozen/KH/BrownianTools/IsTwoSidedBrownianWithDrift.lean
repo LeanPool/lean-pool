@@ -20,7 +20,8 @@ universe u v
 
 namespace PathLaws
 
-def is_two_sided_brownian_with_drift
+/-- The law of a two-sided Brownian path with diffusivity `d` and drift `m`. -/
+def isTwoSidedBrownianWithDrift
     {Ω : Type u} [MeasurableSpace Ω]
     (B : Ω → C(ℝ, ℝ)) (P : Measure Ω) (d m : ℝ) : Prop :=
   0 < d ∧ IsTwoSidedBrownianReal

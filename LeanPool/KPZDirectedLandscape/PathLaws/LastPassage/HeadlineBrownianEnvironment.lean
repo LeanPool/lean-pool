@@ -33,7 +33,7 @@ theorem airySheet_brownian_environment_exists :
   let : IsProbabilityMeasure μ := hμ
   have hStandard : IsTwoSidedBrownianReal id μ :=
     (isTwoSidedBrownianReal_iff_drift_one_zero_provider μ id).mpr (by simpa
-      [is_two_sided_brownian_with_drift, linearDriftPath] using hBrownian.2)
+      [isTwoSidedBrownianWithDrift, linearDriftPath] using hBrownian.2)
   -- Its countable product over integer row indices is the environment law.
   let βm : Measure SheetBrownianEnvironment := Measure.infinitePi (fun _ : ℤ => μ)
   let : IsProbabilityMeasure βm := inferInstance

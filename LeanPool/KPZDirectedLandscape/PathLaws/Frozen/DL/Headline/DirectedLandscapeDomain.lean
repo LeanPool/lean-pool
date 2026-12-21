@@ -17,6 +17,7 @@ public import Mathlib.Basic.Real.Basic
 
 namespace PathLaws.DL.Draft
 
+/-- The ordered space-time pairs on which the directed landscape is defined. -/
 abbrev DirectedLandscapeDomain := {u : Fin 4 → ℝ // u 2 < u 3}
 
 end PathLaws.DL.Draft

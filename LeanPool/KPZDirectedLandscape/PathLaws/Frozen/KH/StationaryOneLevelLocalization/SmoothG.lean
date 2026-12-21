@@ -28,6 +28,7 @@ open scoped Topology ENNReal NNReal ContDiff
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The partition ratio for the smooth terminal cutoff model. -/
 noncomputable def smoothG {β : PositiveReal} {φ : ℝ → ℝ} {M : Model β φ}
     {ε : PositiveReal} {A : ℝ≥0} (χ : SmoothCutoff M ε A) (a : Icc (-(A : ℝ)) A) : ℝ :=
   Real.exp (β.val * environment M ⟨ε.val, ε.property.le⟩ 1 a) / smoothZ χ a (zeroTilt β)

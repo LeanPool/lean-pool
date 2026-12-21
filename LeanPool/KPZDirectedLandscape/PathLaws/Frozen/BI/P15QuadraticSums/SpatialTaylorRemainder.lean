@@ -19,6 +19,7 @@ namespace PathLaws
 open Set
 open scoped NNReal
 
+/-- The spatial Taylor error after subtracting the linear and quadratic terms. -/
 noncomputable def spatialTaylorRemainder {ι : Type*} [Fintype ι] {T : ℝ≥0}
     (F : {F : Set.Iic T → EuclideanSpace ℝ ι → ℝ // IsSpatialC2 F})
     (u : Set.Iic T) (x h : EuclideanSpace ℝ ι) : ℝ :=

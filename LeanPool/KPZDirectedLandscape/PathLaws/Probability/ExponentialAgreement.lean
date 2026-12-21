@@ -26,7 +26,7 @@ namespace PathLaws
 Step 3 of the approved Brownian tail route. Cauchy–Schwarz bounds the squared
 probability by the product of the positive and negative exponential moments. -/
 theorem measure_real_sq_le_integral_exp_mul_of_ae_eq
-    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
+    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
     {E : Set Ω} (hE : MeasurableSet E) (A B : Ω → ℝ) (t : ℝ)
     (hAB : A =ᵐ[μ.restrict E] B)
     (hA : Integrable (fun x => Real.exp (t * A x)) μ)

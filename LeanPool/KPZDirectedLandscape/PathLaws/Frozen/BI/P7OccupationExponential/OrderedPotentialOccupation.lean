@@ -21,6 +21,7 @@ open scoped NNReal ENNReal
 
 namespace PathLaws
 
+/-- The integral of the product of potential values over ordered observation times. -/
 noncomputable def orderedPotentialOccupation {E : Type*} {T : ℝ≥0}
     (V : E → ℝ≥0) (X : Iic T → E) (n : ℕ) : ℝ≥0∞ :=
   ∫⁻ u in {u : Fin n → Iic T | StrictMono u},

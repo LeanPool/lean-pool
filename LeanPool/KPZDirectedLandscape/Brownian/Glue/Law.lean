@@ -118,7 +118,7 @@ private theorem glued_indepFun_map {P : Measure (HalfPath × HalfPath)}
   exact hi.map_prod_eq_prod_map_map (hR.comp hG).aemeasurable (hL.comp hG).aemeasurable
 
 private theorem exists_glued_brownian_law (d : ℝ≥0) (hd : 0 < d) (m : ℝ) :
-    ∃ W : PathLaw, is_two_sided_brownian d m W := by
+    ∃ W : PathLaw, isTwoSidedBrownian d m W := by
   obtain ⟨V, hV, _⟩ := existsUnique_isBrownianReal_eval
   let μ : Measure HalfPath := V
   let P := μ.prod μ
@@ -174,7 +174,7 @@ private noncomputable def driftPath (m : ℝ) : C(ℝ, ℝ) :=
   ⟨fun t => m * t, continuous_const.mul continuous_id⟩
 
 private theorem dirac_drift_is_two_sided_brownian (m : ℝ) :
-    is_two_sided_brownian 0 m (⟨Measure.dirac (driftPath m), inferInstance⟩ : PathLaw) := by
+    isTwoSidedBrownian 0 m (⟨Measure.dirac (driftPath m), inferInstance⟩ : PathLaw) := by
   let f := driftPath m
   have hm (s t : ℝ) : Measurable (fun g : C(ℝ, ℝ) => g t - g s) :=
     (ContinuousMap.measurable_eval t).sub (ContinuousMap.measurable_eval s)
@@ -211,7 +211,7 @@ private theorem dirac_drift_is_two_sided_brownian (m : ℝ) :
       rw [Measure.dirac_apply' _ (hmeas i hi), indicator_of_notMem hpre]
 
 private theorem brownian_fieldMarginal_eq {d : ℝ≥0} {m : ℝ} {W V : PathLaw}
-    (hW : is_two_sided_brownian d m W) (hV : is_two_sided_brownian d m V)
+    (hW : isTwoSidedBrownian d m W) (hV : isTwoSidedBrownian d m V)
     {k : ℕ} (a : Fin k → ℝ) :
     FieldProbability.fieldMarginal a W = FieldProbability.fieldMarginal a V := by
   classical
@@ -229,8 +229,8 @@ private theorem brownian_fieldMarginal_eq {d : ℝ≥0} {m : ℝ} {W V : PathLaw
     (is_two_sided_brownian_iff_gridLaw d m V).1 hV J]
 
 theorem existsUnique_is_two_sided_brownian (d : ℝ≥0) (m : ℝ) :
-    ∃! W : PathLaw, is_two_sided_brownian d m W := by
-  have hex : ∃ W : PathLaw, is_two_sided_brownian d m W := by
+    ∃! W : PathLaw, isTwoSidedBrownian d m W := by
+  have hex : ∃ W : PathLaw, isTwoSidedBrownian d m W := by
     rcases eq_or_lt_of_le (show 0 ≤ d from zero_le) with hd | hd
     · subst d
       exact ⟨_, dirac_drift_is_two_sided_brownian m⟩
@@ -246,11 +246,11 @@ theorem existsUnique_is_two_sided_brownian (d : ℝ≥0) (m : ℝ) :
   Classical.choose (existsUnique_is_two_sided_brownian d m).exists
 
 theorem is_two_sided_brownian_brownianLaw (d : ℝ≥0) (m : ℝ) :
-    is_two_sided_brownian d m (brownianLaw d m) :=
+    isTwoSidedBrownian d m (brownianLaw d m) :=
   Classical.choose_spec (existsUnique_is_two_sided_brownian d m).exists
 
 theorem eq_brownianLaw_of_is_two_sided_brownian {d : ℝ≥0} {m : ℝ} {W : PathLaw}
-    (hW : is_two_sided_brownian d m W) :
+    (hW : isTwoSidedBrownian d m W) :
     W = brownianLaw d m :=
   (existsUnique_is_two_sided_brownian d m).unique hW (is_two_sided_brownian_brownianLaw d m)
 

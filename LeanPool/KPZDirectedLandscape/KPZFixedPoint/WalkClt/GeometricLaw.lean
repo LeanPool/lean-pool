@@ -23,11 +23,14 @@ open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.KPZFixedPoint
 
+/-- The filter on the positive subtype induced by approaching zero from the right. -/
 def positiveAtZero : Filter TASEP.Positive := comap Subtype.val (𝓝[>] (0 : ℝ))
 
+/-- The geometric distribution with mass `2 ^ (-(j + 1))` at `j`. -/
 noncomputable def geometricStep : Measure ℕ :=
   Measure.sum fun j : ℕ => ENNReal.ofReal ((1 / 2 : ℝ) ^ (j + 1)) • Measure.dirac j
 
+/-- Center a geometric increment by subtracting it from one. -/
 def centeredStep (j : ℕ) : ℝ := 1 - (j : ℝ)
 
 instance geometricStep_prob : IsProbabilityMeasure geometricStep where

@@ -104,7 +104,7 @@ private theorem coe_tiltGap {n : ℕ} {p : Fin (n + 1) → ℝ} (hp : Monotone p
     (tiltGap p i : ℝ) = p i.succ - p i.castSucc :=
   Real.coe_toNNReal _ (sub_nonneg.mpr (hp (by exact Nat.le_succ i.val)))
 
-private theorem map_tiltIncrements {W : PathLaw} {m : ℝ} (hW : is_two_sided_brownian 2 m W)
+private theorem map_tiltIncrements {W : PathLaw} {m : ℝ} (hW : isTwoSidedBrownian 2 m W)
     {n : ℕ} (p : Fin (n + 1) → ℝ) (hp : Monotone p) :
     (W : Measure C(ℝ, ℝ)).map (tiltIncrements p) =
       Measure.pi (fun i => gaussianReal (m * tiltGap p i) (2 * tiltGap p i)) := by
@@ -128,7 +128,7 @@ private theorem map_tiltIncrements {W : PathLaw} {m : ℝ} (hW : is_two_sided_br
   rw [coe_tiltGap hp i]
   simpa only [abs_of_nonneg (sub_nonneg.mpr (hle i)), tiltGap, tiltIncrements] using hl
 
-private theorem lintegral_tilt_cells {W : PathLaw} (hW : is_two_sided_wiener₂ W)
+private theorem lintegral_tilt_cells {W : PathLaw} (hW : isTwoSidedWiener₂ W)
     {n : ℕ} (p : Fin (n + 1) → ℝ) (hp : Monotone p) (m : Fin n → ℝ)
     {α : Type*} [MeasurableSpace α] {μ : Measure α} {Y : α → Fin n → ℝ}
     (hY : Measurable Y)

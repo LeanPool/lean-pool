@@ -29,10 +29,11 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
-noncomputable def model_domain (β : PositiveReal) (φ : ℝ → ℝ) (B : Environment) : Prop :=
-  (∀ i, Continuous (B i)) ∧ integral_domain β B ∧
-    ∀ ε : PositiveReal, ∃ h : smoothing_domain φ ε B,
-      integral_domain β (mollifiedEnvironment φ ε ⟨B, h⟩)
+/-- The continuity, integrability, and smoothing conditions imposed on a one-level environment. -/
+noncomputable def modelDomain (β : PositiveReal) (φ : ℝ → ℝ) (B : Environment) : Prop :=
+  (∀ i, Continuous (B i)) ∧ integralDomain β B ∧
+    ∀ ε : PositiveReal, ∃ h : smoothingDomain φ ε B,
+      integralDomain β (mollifiedEnvironment φ ε ⟨B, h⟩)
 
 end PathLaws.StationaryOneLevel
 

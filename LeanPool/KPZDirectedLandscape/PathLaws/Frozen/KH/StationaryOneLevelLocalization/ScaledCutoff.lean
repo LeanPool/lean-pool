@@ -23,6 +23,7 @@ open scoped Topology ENNReal NNReal ContDiff
 
 namespace PathLaws.StationaryOneLevel
 
+/-- Rescale a cutoff profile to the specified spatial scale. -/
 noncomputable def scaledCutoff {A : ℝ≥0} (χ : ℝ → ℝ) (L : CutoffScale A) (r : ℝ) : ℝ := χ (r /
   L.val)
 

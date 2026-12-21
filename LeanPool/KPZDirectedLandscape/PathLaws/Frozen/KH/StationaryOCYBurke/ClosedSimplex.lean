@@ -27,6 +27,7 @@ open scoped NNReal ENNReal
 
 namespace PathLaws.StationaryOCY
 
+/-- The closed simplex of weakly ordered jump times, with the initial time fixed at zero. -/
 def closedSimplex (m : ℕ) : Set (JumpTimes m) := {γ | Monotone (jump γ)}
 
 end PathLaws.StationaryOCY

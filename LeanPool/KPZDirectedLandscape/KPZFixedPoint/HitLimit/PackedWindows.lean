@@ -29,18 +29,22 @@ namespace KPZDirectedLandscape.KPZFixedPoint
 
 open TASEP
 
+/-- The lattice site at the given label in the packed configuration. -/
 noncomputable def packedHitSite {k : ℕ} (h : PackedWedge k) (ε : Positive)
     (d : Fin (packedSites h ε).card) : ℤ :=
   (configOfSites (packedSites h ε)).val d
 
+/-- The rescaled time at which the discrete walk reads the given packed label. -/
 noncomputable def packedHitTime {k : ℕ} (h : PackedWedge k) (ε : Positive)
     (d : Fin (packedSites h ε).card) : ℝ :=
   ε.val * d.val
 
+/-- The rescaled crossing height associated with the packed lattice site. -/
 noncomputable def packedHitThreshold {k : ℕ} (h : PackedWedge k) (ε : Positive)
     (d : Fin (packedSites h ε).card) : ℝ :=
   Real.sqrt ε.val * ((packedInitialHeight h ε (packedHitSite h ε d) + 2 : ℤ) : ℝ)
 
+/-- The time of a limiting wedge observation measured from the first site. -/
 def packedTargetTime {k : ℕ} (h : PackedWedge k) (i : Fin (k + 1)) : ℝ :=
   h.time i - h.time 0
 

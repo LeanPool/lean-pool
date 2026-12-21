@@ -31,6 +31,7 @@ open scoped Topology ENNReal NNReal
 universe u v
 
 open Classical in
+/-- Read the future Brownian increment path starting at time `r`. -/
 def brownianIncrementPath : ℝ≥0 → C(ℝ≥0, ℝ) → C(ℝ≥0, ℝ) :=
   fun r w => ⟨fun u => w (r + u) - w r, by fun_prop⟩
 

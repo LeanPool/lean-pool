@@ -27,6 +27,7 @@ open scoped NNReal ENNReal
 
 namespace PathLaws.StationaryOCY
 
+/-- The horizontal process or vertical scalar associated with a path output coordinate. -/
 def OutputSpace {n : ℕ+} (x : DownRightPath n) : Fin (n.val + 1) ⊕ Fin n.val → Type
   | Sum.inl k => horizontalInterval x k → ℝ
   | Sum.inr _ => ℝ

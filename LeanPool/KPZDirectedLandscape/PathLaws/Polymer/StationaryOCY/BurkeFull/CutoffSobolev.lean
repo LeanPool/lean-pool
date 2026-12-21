@@ -32,8 +32,8 @@ graph; pinned ZH-E6 §7.5, (15)–(17). -/
 theorem sobolev_const_mul {H Ω : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [CompleteSpace H] [MeasurableSpace Ω]
     (P : Measure Ω) (W : H → Ω → ℝ) (hW : IsIsonormalProcess P W)
-    {f : Ω → ℝ} {D : Ω → H} (hf : GaussianSobolev.has_malliavin_derivative P W f D) (c : ℝ) :
-    GaussianSobolev.has_malliavin_derivative P W (fun s => c * f s) (fun s => c • D s) := by
+    {f : Ω → ℝ} {D : Ω → H} (hf : GaussianSobolev.hasMalliavinDerivative P W f D) (c : ℝ) :
+    GaussianSobolev.hasMalliavinDerivative P W (fun s => c * f s) (fun s => c • D s) := by
   have ht := GaussianSobolev.has_derivative_linear P W hW (fun _ : Fin 1 => f)
     (fun _ => D) (fun _ => hf) (c • (ContinuousLinearMap.proj 0 : (Fin 1 → ℝ) →L[ℝ] ℝ))
   simpa only [smul_apply, ContinuousLinearMap.proj_apply,
@@ -48,7 +48,7 @@ theorem normalized_log_mixture_sobolev {H Ω T : Type*} [NormedAddCommGroup H]
     (e : T → Ω → ℝ) (k : T → H) (κ : T → ℝ)
     (hκ : Measurable κ) (hκb : ∀ t, 0 ≤ κ t ∧ κ t ≤ 1)
     (hk : AEStronglyMeasurable k ν) (hkb : ∀ᵐ t ∂ν, ‖k t‖ ≤ K)
-    (he : ∀ᵐ t ∂ν, GaussianSobolev.has_malliavin_derivative P W (e t) (fun s => (β * e t s) • k t))
+    (he : ∀ᵐ t ∂ν, GaussianSobolev.hasMalliavinDerivative P W (e t) (fun s => (β * e t s) • k t))
     (hem : AEStronglyMeasurable (fun z : T × Ω => e z.1 z.2) (ν.prod P))
     (hen : ∀ t s, 0 ≤ e t s)
     (hei : ∀ s, Integrable (fun t => κ t * e t s) ν)
@@ -57,7 +57,7 @@ theorem normalized_log_mixture_sobolev {H Ω T : Type*} [NormedAddCommGroup H]
     (heb : ∀ᵐ z ∂ν.prod P, e z.1 z.2 ≤ G z.2)
     (hl : MemLp (fun s => Real.log (Z s)) 2 P) :
     let A := fun s => (Z s)⁻¹ • ∫ t, (κ t * e t s) • k t ∂ν
-    GaussianSobolev.has_malliavin_derivative P W (fun s => β⁻¹ * Real.log (Z s)) A ∧
+    GaussianSobolev.hasMalliavinDerivative P W (fun s => β⁻¹ * Real.log (Z s)) A ∧
       (∀ s, Integrable (fun t => (κ t * e t s) • k t) ν ∧ ‖A s‖ ≤ K) := by
   have : IsProbabilityMeasure P := hW.2.1.isProbabilityMeasure
   let A := fun s => (Z s)⁻¹ • ∫ t, (κ t * e t s) • k t ∂ν
@@ -66,8 +66,8 @@ theorem normalized_log_mixture_sobolev {H Ω T : Type*} [NormedAddCommGroup H]
     (hκ.comp measurable_fst).aestronglyMeasurable.mul hem
   have hD : AEStronglyMeasurable (fun z : T × Ω => (β * (κ z.1 * e z.1 z.2)) • k z.1) (ν.prod P) :=
     (hw.const_mul β).smul hk.comp_fst
-  have hzsob : GaussianSobolev.has_malliavin_derivative P W Z dZ := by
-    have hs : ∀ᵐ t ∂ν, GaussianSobolev.has_malliavin_derivative P W
+  have hzsob : GaussianSobolev.hasMalliavinDerivative P W Z dZ := by
+    have hs : ∀ᵐ t ∂ν, GaussianSobolev.hasMalliavinDerivative P W
         (fun s => κ t * e t s) (fun s => (β * (κ t * e t s)) • k t) := by
       filter_upwards [he] with t ht
       have hh := sobolev_const_mul P W hW ht (κ t)
@@ -133,16 +133,16 @@ theorem sobolev_sub {H Ω : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [CompleteSpace H] [MeasurableSpace Ω]
     (P : Measure Ω) (W : H → Ω → ℝ) (hW : IsIsonormalProcess P W)
     {f g : Ω → ℝ} {Df Dg : Ω → H}
-    (hf : GaussianSobolev.has_malliavin_derivative P W f Df)
-    (hg : GaussianSobolev.has_malliavin_derivative P W g Dg) :
-    GaussianSobolev.has_malliavin_derivative P W (fun s => f s - g s) (fun s => Df s - Dg s) := by
+    (hf : GaussianSobolev.hasMalliavinDerivative P W f Df)
+    (hg : GaussianSobolev.hasMalliavinDerivative P W g Dg) :
+    GaussianSobolev.hasMalliavinDerivative P W (fun s => f s - g s) (fun s => Df s - Dg s) := by
   have ht := GaussianSobolev.has_derivative_linear P W hW ![f, g] ![Df, Dg]
     (fun j => by
       fin_cases j
       · exact hf
       · exact hg)
     ((ContinuousLinearMap.proj 0 : (Fin 2 → ℝ) →L[ℝ] ℝ) - ContinuousLinearMap.proj 1)
-  have ht' : GaussianSobolev.has_malliavin_derivative P W (fun s => f s - g s)
+  have ht' : GaussianSobolev.hasMalliavinDerivative P W (fun s => f s - g s)
       (fun s => Df s + -Dg s) := by
     simpa only [sub_apply, ContinuousLinearMap.proj_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Fin.sum_univ_two, Pi.single_eq_same,
@@ -158,11 +158,11 @@ theorem normalized_density_sobolev {H Ω : Type*} [NormedAddCommGroup H]
     (P : Measure Ω) (W : H → Ω → ℝ) (hW : IsIsonormalProcess P W)
     (β c K : ℝ) (hβ : 0 < β) (k : H)
     {H₀ F₀ : Ω → ℝ} {A : Ω → H}
-    (hH : GaussianSobolev.has_malliavin_derivative P W H₀ (fun _ => k))
-    (hF : GaussianSobolev.has_malliavin_derivative P W F₀ A)
+    (hH : GaussianSobolev.hasMalliavinDerivative P W H₀ (fun _ => k))
+    (hF : GaussianSobolev.hasMalliavinDerivative P W F₀ A)
     (hk : ‖k‖ ≤ K) (hA : ∀ᵐ s ∂P, ‖A s‖ ≤ K)
     (he : MemLp (fun s => Real.exp (β * (H₀ s - F₀ s))) 2 P) :
-    GaussianSobolev.has_malliavin_derivative P W
+    GaussianSobolev.hasMalliavinDerivative P W
       (fun s => c * Real.exp (β * (H₀ s - F₀ s)))
       (fun s => (β * (c * Real.exp (β * (H₀ s - F₀ s)))) • (k - A s)) := by
   -- The logarithmic normalizer centers the energy derivative before exponentiation.
@@ -278,12 +278,12 @@ theorem compact_energy_bound {β : PositiveReal} {n : ℕ}
 every cutoff partition; R, `LP_logZRL`, Z, `lem:mollified-ibp`. -/
 theorem cutoff_partition_lower {β : PositiveReal} {n : ℕ}
     (φ : RealMollifier) (ε : Scale) (A : ℝ≥0)
-    (χ : ℝ → ℝ) (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (χ : ℝ → ℝ) (hχ : StationaryOneLevel.isCutoffProfile χ)
     (k : Fin (n + 1)) :
     ∃ c C : ℝ, 0 < c ∧ 0 < C ∧
       ∀ (M : PolyModel β n) (L : StationaryOneLevel.CutoffScale A)
         (u : Icc (-(A : ℝ)) A),
-        c * Real.exp (-C * envelope M) ≤ (Z_L M φ ε A χ hχ L u k).val := by
+        c * Real.exp (-C * envelope M) ≤ (ZL M φ ε A χ hχ L u k).val := by
   let μ := reference β (n - k.val)
   let U := {γ : JumpTimes (n - k.val) | jump γ (Fin.last (n - k.val)) < 1}
   have hj : Continuous (fun γ : JumpTimes (n - k.val) => jump γ (Fin.last (n - k.val))) := by
@@ -328,7 +328,7 @@ theorem cutoff_partition_lower {β : PositiveReal} {n : ℕ}
 pinned ZH-E6, the localization in Z, `lem:mollified-ibp`. -/
 theorem cutoff_support {β : PositiveReal} {n : ℕ}
     (M : Model β n) (A : ℝ≥0) (χ : ℝ → ℝ)
-    (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (u : Icc (-(A : ℝ)) A)
     (k : Fin (n + 1)) (γ : JumpTimes (n - k.val))
     (ht : 2 * L.val + A < jump γ (Fin.last (n - k.val))) :
@@ -347,7 +347,7 @@ theorem cutoff_support {β : PositiveReal} {n : ℕ}
 Z, `lem:mollified-ibp`, before signed Fubini. -/
 theorem cutoff_weight_joint_continuous {β : PositiveReal} {n : ℕ}
     (φ : RealMollifier) (ε : Scale) (A : ℝ≥0) (χ : ℝ → ℝ)
-    (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (u : Icc (-(A : ℝ)) A)
     (k : Fin (n + 1)) :
     Continuous (fun z : PolyModel β n × JumpTimes (n - k.val) =>
@@ -367,12 +367,12 @@ theorem cutoff_weight_joint_continuous {β : PositiveReal} {n : ℕ}
 model space; Z, `lem:mollified-ibp`. -/
 theorem cutoff_partition_measurable {β : PositiveReal} {n : ℕ}
     (φ : RealMollifier) (ε : Scale) (A : ℝ≥0) (χ : ℝ → ℝ)
-    (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (u : Icc (-(A : ℝ)) A)
     (k : Fin (n + 1)) :
-    Measurable (fun M : PolyModel β n => (Z_L M φ ε A χ hχ L u k).val) ∧
-      Measurable (fun M : PolyModel β n => F_L M φ ε A χ hχ L u k) := by
-  have hz : Measurable (fun M : PolyModel β n => (Z_L M φ ε A χ hχ L u k).val) :=
+    Measurable (fun M : PolyModel β n => (ZL M φ ε A χ hχ L u k).val) ∧
+      Measurable (fun M : PolyModel β n => FL M φ ε A χ hχ L u k) := by
+  have hz : Measurable (fun M : PolyModel β n => (ZL M φ ε A χ hχ L u k).val) :=
     (cutoff_weight_joint_continuous φ ε A χ hχ L u
       k).stronglyMeasurable.integral_prod_right.measurable.const_mul
       (normalization β (n - k.val))
@@ -406,11 +406,11 @@ of the cutoff partition by a linear envelope, giving its second moment;
 R, `LP_logZRL`, Z, `lem:mollified-ibp`. -/
 theorem cutoff_log_bound {β : PositiveReal} {n : ℕ}
     (φ : RealMollifier) (ε : Scale) (A : ℝ≥0) (χ : ℝ → ℝ)
-    (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (u : Icc (-(A : ℝ)) A)
     (k : Fin (n + 1)) :
     ∃ D : ℝ, 0 < D ∧ ∀ M : PolyModel β n,
-      |Real.log (Z_L M φ ε A χ hχ L u k).val| ≤ D * (1 + envelope M) := by
+      |Real.log (ZL M φ ε A χ hχ L u k).val| ≤ D * (1 + envelope M) := by
   let μ := reference β (n - k.val)
   let a := normalization β (n - k.val)
   have ha : 0 < a := inv_pos.mpr (pow_pos β.property _)
@@ -422,7 +422,7 @@ theorem cutoff_log_bound {β : PositiveReal} {n : ℕ}
   let b := a * (μ.real univ + 1)
   have hb : 0 < b := mul_pos ha (add_pos_of_nonneg_of_pos ENNReal.toReal_nonneg zero_lt_one)
   have hupper (M : PolyModel β n) :
-      (Z_L M φ ε A χ hχ L u k).val ≤ b * Real.exp ((β.val * C) * envelope M) := by
+      (ZL M φ ε A χ hχ L u k).val ≤ b * Real.exp ((β.val * C) * envelope M) := by
     have hi := (cutoff_integral_domain (smoothedModel M φ ε) A χ hχ L u k).1
     have hi' : (∫ γ, cutoffWeight (smoothedModel M φ ε) A χ L u k γ ∂μ) ≤
         μ.real univ * Real.exp ((β.val * C) * envelope M) := by
@@ -454,13 +454,13 @@ theorem cutoff_log_bound {β : PositiveReal} {n : ℕ}
     (add_nonneg (add_nonneg (add_nonneg (abs_nonneg _) (abs_nonneg _)) hC₁.le)
       (mul_nonneg β.property.le hC.le)) zero_lt_one
   refine ⟨D, hD, fun M => ?_⟩
-  have hz := (Z_L M φ ε A χ hχ L u k).property
+  have hz := (ZL M φ ε A χ hχ L u k).property
   have hl := Real.log_le_log (mul_pos hc (Real.exp_pos _)) (hlo M L u)
   have hu := Real.log_le_log hz (hupper M)
   rw [Real.log_mul hc.ne' (Real.exp_pos _).ne', Real.log_exp] at hl
   rw [Real.log_mul hb.ne' (Real.exp_pos _).ne', Real.log_exp] at hu
   have hE : 0 ≤ envelope M := ENNReal.toReal_nonneg
-  have hbound : |Real.log (Z_L M φ ε A χ hχ L u k).val| ≤
+  have hbound : |Real.log (ZL M φ ε A χ hχ L u k).val| ≤
       |Real.log c| + |Real.log b| + (C₁ + β.val * C) * envelope M := by
     apply abs_le.mpr
     constructor <;> linarith only [hl, hu, neg_abs_le (Real.log c), le_abs_self (Real.log b),
@@ -478,10 +478,10 @@ theorem cutoff_log_memLp_two {β : PositiveReal} {n : ℕ}
     (P : Measure (PolyModel β n)) [IsProbabilityMeasure P]
     (hB : ∀ i, IsTwoSidedBrownianReal (fun M => M.val.val i) P)
     (φ : RealMollifier) (ε : Scale) (A : ℝ≥0) (χ : ℝ → ℝ)
-    (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (u : Icc (-(A : ℝ)) A)
     (k : Fin (n + 1)) :
-    MemLp (fun M => Real.log (Z_L M φ ε A χ hχ L u k).val) 2 P := by
+    MemLp (fun M => Real.log (ZL M φ ε A χ hχ L u k).val) 2 P := by
   obtain ⟨D, _, hb⟩ := cutoff_log_bound φ ε A χ hχ L u k
   have he : MemLp (fun M : PolyModel β n => 1 + envelope M) 2 P := by
     simpa only [pow_one, zero_mul, Real.exp_zero, mul_one] using envelope_memLp_two P hB 1 0
@@ -495,9 +495,9 @@ theorem cutoff_log_memLp_two {β : PositiveReal} {n : ℕ}
 reference density, with vector-valued insertions; Z, `eq:Q` and
 `lem:mollified-ibp`. -/
 theorem cutoff_law_integral_smul {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [CompleteSpace E] {β : PositiveReal} {n : ℕ}
+ {β : PositiveReal} {n : ℕ}
     (M : Model β n) (A : ℝ≥0) (χ : ℝ → ℝ)
-    (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (u : Icc (-(A : ℝ)) A)
     (k : Fin (n + 1)) (f : JumpTimes (n - k.val) → E)
     (hf : Integrable (fun γ => cutoffWeight M A χ L u k γ • f γ)
@@ -532,16 +532,16 @@ theorem cutoff_law_integral_smul {E : Type*} [NormedAddCommGroup E] [NormedSpace
 /-- Polynomial test growth and the localized exponential density bound justify
 the unbounded product in the Gaussian Sobolev graph; pinned ZH-E6 (17). -/
 theorem localized_test_density_product_sobolev {β : PositiveReal} {N : ℕ}
-    (P : Measure (PolyModel β N)) [IsProbabilityMeasure P]
+    (P : Measure (PolyModel β N))
     (W : LocalNoise.Noise N → PolyModel β N → ℝ) (hW : IsIsonormalProcess P W)
     {f ρ : PolyModel β N → ℝ} {Df Dρ : PolyModel β N → LocalNoise.Noise N}
-    (hf : GaussianSobolev.has_malliavin_derivative P W f Df)
-    (hρ : GaussianSobolev.has_malliavin_derivative P W ρ Dρ)
+    (hf : GaussianSobolev.hasMalliavinDerivative P W f Df)
+    (hρ : GaussianSobolev.hasMalliavinDerivative P W ρ Dρ)
     (C R b c : ℝ) (n : ℕ) (hR : 0 ≤ R) (hb : 0 ≤ b)
     (hmoment : MemLp (fun M => (1 + envelope M) ^ n * Real.exp (c * envelope M)) 2 P)
     (hfb : ∀ M, |f M| + ‖Df M‖ ≤ C * (1 + envelope M) ^ n)
     (hρb : ∀ M, 0 ≤ ρ M ∧ ρ M ≤ R * Real.exp (c * envelope M) ∧ ‖Dρ M‖ ≤ b * ρ M) :
-    GaussianSobolev.has_malliavin_derivative P W (fun M => f M * ρ M)
+    GaussianSobolev.hasMalliavinDerivative P W (fun M => f M * ρ M)
       (fun M => ρ M • Df M + f M • Dρ M) ∧
     ∀ M, |f M * ρ M| + ‖ρ M • Df M + f M • Dρ M‖ ≤
       ((1 + b) * R * C) * ((1 + envelope M) ^ n * Real.exp (c * envelope M)) := by

@@ -27,8 +27,9 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
+/-- A two-row environment satisfying the one-level model conditions. -/
 abbrev Model (β : PositiveReal) (φ : ℝ → ℝ) :=
-  {B : Environment // model_domain β φ B}
+  {B : Environment // modelDomain β φ B}
 
 end PathLaws.StationaryOneLevel
 

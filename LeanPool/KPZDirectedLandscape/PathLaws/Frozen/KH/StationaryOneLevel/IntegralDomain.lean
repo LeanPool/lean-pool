@@ -31,7 +31,8 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
-noncomputable def integral_domain (β : PositiveReal) (B : Environment) : Prop :=
+/-- Integrability of the one-level weights for all positions, levels, cutoffs, and tilts. -/
+noncomputable def integralDomain (β : PositiveReal) (B : Environment) : Prop :=
   ∀ (x : ℝ) (k : Fin 2) (R : Truncation) (ℓ : Tilt β),
     Integrable (weight β B x k R ℓ) (reference β k) ∧
       0 < normalization β k * ∫ γ, weight β B x k R ℓ γ ∂reference β k

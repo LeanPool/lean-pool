@@ -22,6 +22,7 @@ open scoped Convolution
 
 namespace GaussianAnalysis.RealMollifier
 
+/-- The mollification of the oriented interval from zero to `y`. -/
 def intervalFunction (φ : RealMollifier) (ε : {a : ℝ // 0 < a}) (y : ℝ) : ℝ → ℝ :=
   φ.rescale ε ⋆ orientedInterval y
 

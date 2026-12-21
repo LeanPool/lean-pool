@@ -21,6 +21,7 @@ namespace PathLaws
 open Set
 open scoped NNReal
 
+/-- The complex spatial derivative with respect to the real Euclidean coordinates. -/
 noncomputable def ComplexC12Function.gradient {ι : Type*} [Fintype ι] {T : ℝ≥0}
     (F : ComplexC12Function ι T) (u : Set.Iic T) (x : EuclideanSpace ℝ ι) :
     EuclideanSpace ℝ ι →L[ℝ] ℂ :=

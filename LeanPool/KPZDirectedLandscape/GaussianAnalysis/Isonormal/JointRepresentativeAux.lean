@@ -125,7 +125,7 @@ theorem stronglyMeasurable_countable_eval
 representatives at every parameter, by fast simple approximation (BI-5.2). -/
 theorem exists_joint_l2_representative
     {A Ω F : Type*} [MeasurableSpace A] [MeasurableSpace Ω]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
+    [NormedAddCommGroup F] [CompleteSpace F]
     (P : Measure Ω) (f : A → Lp F 2 P) (hf : StronglyMeasurable f) :
     ∃ r : A × Ω → F, StronglyMeasurable r ∧
       ∀ a, (fun ω => r (a, ω)) =ᵐ[P] (f a : Ω → F) := by
@@ -178,7 +178,7 @@ theorem exists_joint_l2_representative
 L² norm of its L²-valued family (BI-6.1). -/
 theorem eLpNorm_joint_l2_representative
     {A Ω F : Type*} [MeasurableSpace A] [MeasurableSpace Ω]
-    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup F]
     (μ : Measure A) (P : Measure Ω) [SigmaFinite P]
     (f : A → Lp F 2 P) (hf : AEStronglyMeasurable f μ)
     (r : A × Ω → F) (hr : StronglyMeasurable r)
@@ -204,7 +204,7 @@ theorem eLpNorm_joint_l2_representative
 /-- On a probability space, the first absolute moment of an L² random
 variable is bounded by its L² norm (BI-5.2). -/
 theorem lp2_integrable_norm_bound
-    {Ω F : Type*} [MeasurableSpace Ω] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {Ω F : Type*} [MeasurableSpace Ω] [NormedAddCommGroup F]
     (P : Measure Ω) [IsProbabilityMeasure P] (x : Lp F 2 P) :
     Integrable (x : Ω → F) P ∧ (∫ ω, ‖x ω‖ ∂P) ≤ ‖x‖ := by
   have hi : Integrable (x : Ω → F) P := (Lp.memLp x).integrable (by norm_num)
@@ -221,7 +221,7 @@ theorem lp2_integrable_norm_bound
 on probability-space L², used to identify parameter integrals in BI-5.2. -/
 theorem exists_setIntegral_l2_clm
     {Ω F : Type*} [MeasurableSpace Ω] [NormedAddCommGroup F] [NormedSpace ℝ F]
-    [CompleteSpace F] (P : Measure Ω) [IsProbabilityMeasure P]
+ (P : Measure Ω) [IsProbabilityMeasure P]
     (s : Set Ω) :
     ∃ L : Lp F 2 P →L[ℝ] F, ∀ (x : Lp F 2 P),
       IntegrableOn (x : Ω → F) s P ∧ L x = ∫ ω in s, x ω ∂P := by

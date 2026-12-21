@@ -49,20 +49,20 @@ private theorem windowMax_zero (s m : ℝ) (f : C(ℝ, ℝ)) :
   have ht0 : t = 0 := le_antisymm ht.2 ht.1
   simpa only [ht0, add_zero, sub_self, mul_zero, sub_zero, abs_zero] using h.symm
 
-private theorem centered_terminal_law {V : PathLaw} (hV : is_two_sided_wiener₂ V)
+private theorem centered_terminal_law {V : PathLaw} (hV : isTwoSidedWiener₂ V)
     (s : ℝ) (T : ℝ≥0) :
     HasLaw (fun f : C(ℝ, ℝ) => f (s + T) - f s) (gaussianReal 0 (2 * T))
       (V : Measure C(ℝ, ℝ)) := by
   simpa only [add_sub_cancel_left, zero_mul, abs_of_nonneg T.coe_nonneg,
     Real.toNNReal_coe] using hasLaw_increment hV s (s + T)
 
-private theorem centered_maxTail_le {V : PathLaw} (hV : is_two_sided_wiener₂ V)
+private theorem centered_maxTail_le {V : PathLaw} (hV : isTwoSidedWiener₂ V)
     (s : ℝ) {T : ℝ≥0} (hT : 0 < T) {u : ℝ} (hu : 0 < u) :
     (V : Measure C(ℝ, ℝ)) {f | u ≤ windowAbsMax s 0 T f} ≤
       4 * gaussianReal 0 (2 * T) (Ici u) := by
   have hneg : HasLaw (fun f : C(ℝ, ℝ) => -f) (V : Measure C(ℝ, ℝ))
       (V : Measure C(ℝ, ℝ)) :=
-    hasLaw_neg hV (by simpa only [neg_zero] using (show is_two_sided_brownian 2 0 V from hV))
+    hasLaw_neg hV (by simpa only [neg_zero] using (show isTwoSidedBrownian 2 0 V from hV))
   have heq : {f : C(ℝ, ℝ) | u ≤ windowAbsMax s 0 T f} =
       upperHit s T u ∪ (fun f : C(ℝ, ℝ) => -f) ⁻¹' upperHit s T u := by
     rw [← absHit_eq_maxTail]
@@ -82,13 +82,13 @@ private theorem centered_maxTail_le {V : PathLaw} (hV : is_two_sided_wiener₂ V
   norm_num
 
 private theorem windowMax_tail_le_gaussian {W : PathLaw} {m : ℝ}
-    (hW : is_two_sided_brownian 2 m W) (s : ℝ)
+    (hW : isTwoSidedBrownian 2 m W) (s : ℝ)
     {T : ℝ≥0} (hT : 0 < T) {u : ℝ} (hu : 0 < u) :
     (W : Measure C(ℝ, ℝ)) {f | u ≤ windowAbsMax s m T f} ≤
       4 * gaussianReal 0 (2 * T) (Ici u) := by
   let V := W.map (addDrift (-m))
-  have hV : is_two_sided_wiener₂ V := by
-    change is_two_sided_brownian 2 0 V
+  have hV : isTwoSidedWiener₂ V := by
+    change isTwoSidedBrownian 2 0 V
     simpa only [add_neg_cancel] using is_two_sided_brownian_map_addDrift hW (-m)
   have hmap : HasLaw (addDrift (-m)) (V : Measure C(ℝ, ℝ)) (W : Measure C(ℝ, ℝ)) :=
     ⟨(measurable_addDrift _).aemeasurable,
@@ -124,7 +124,7 @@ private theorem gaussian_chernoff {T : ℝ≥0} (hT : 0 < T) {u : ℝ} (hu : 0 <
   exact ENNReal.ofReal_le_ofReal h
 
 theorem measure_abs_max_le {W : PathLaw} {m : ℝ}
-    (hW : is_two_sided_brownian 2 m W) (s : ℝ)
+    (hW : isTwoSidedBrownian 2 m W) (s : ℝ)
     {T : ℝ≥0} (hT : 0 < T) {u : ℝ} (hu : 0 < u) :
     (W : Measure C(ℝ, ℝ))
         {f | ∃ t ∈ Icc (0 : ℝ) (T : ℝ), u ≤ |f (s + t) - f s - m * t|} ≤
@@ -179,7 +179,7 @@ private theorem lintegral_exp_layer {α : Type*} [MeasurableSpace α] (μ : Meas
   rw [lintegral_add_left measurable_const, lintegral_const, one_mul, hl]
 
 private theorem windowMax_lintegral_le {W : PathLaw} {m : ℝ}
-    (hW : is_two_sided_brownian 2 m W) (s : ℝ) {c : ℝ} (hc : 0 ≤ c)
+    (hW : isTwoSidedBrownian 2 m W) (s : ℝ) {c : ℝ} (hc : 0 ≤ c)
     {T : ℝ≥0} (hT : 0 < T) :
     (∫⁻ f, ENNReal.ofReal (Real.exp (c * windowAbsMax s m T f)) ∂(W : Measure C(ℝ, ℝ))) ≤
       ENNReal.ofReal (4 * Real.exp (c ^ 2 * T)) := by
@@ -232,7 +232,7 @@ private theorem windowMax_lintegral_le {W : PathLaw} {m : ℝ}
     ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 4), ENNReal.ofReal_ofNat]
 
 theorem integrable_exp_mul_windowAbsMax {W : PathLaw} {m : ℝ}
-    (hW : is_two_sided_brownian 2 m W) (s c : ℝ) (T : ℝ≥0) :
+    (hW : isTwoSidedBrownian 2 m W) (s c : ℝ) (T : ℝ≥0) :
     Integrable (fun f => Real.exp (c * windowAbsMax s m T f)) (W : Measure C(ℝ, ℝ)) := by
   have hmeas : Measurable (fun f => Real.exp (c * windowAbsMax s m T f)) :=
     Real.continuous_exp.measurable.comp (measurable_const.mul (measurable_windowAbsMax s m T))
@@ -250,7 +250,7 @@ theorem integrable_exp_mul_windowAbsMax {W : PathLaw} {m : ℝ}
       ENNReal.ofReal_lt_top
 
 theorem integral_exp_mul_windowAbsMax_le {W : PathLaw} {m : ℝ}
-    (hW : is_two_sided_brownian 2 m W) (s : ℝ) {c : ℝ} (hc : 0 ≤ c) (T : ℝ≥0) :
+    (hW : isTwoSidedBrownian 2 m W) (s : ℝ) {c : ℝ} (hc : 0 ≤ c) (T : ℝ≥0) :
     (∫ f, Real.exp (c * windowAbsMax s m T f) ∂(W : Measure C(ℝ, ℝ))) ≤
       4 * Real.exp (c ^ 2 * T) := by
   rcases eq_or_ne T 0 with rfl | hT

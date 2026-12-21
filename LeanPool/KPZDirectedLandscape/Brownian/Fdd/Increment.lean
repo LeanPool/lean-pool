@@ -29,7 +29,7 @@ namespace KPZDirectedLandscape.Brownian
 abbrev PathLaw := ProbabilityMeasure C(ℝ, ℝ)
 
 /-- Pinned continuous Brownian laws with diffusion `d` and increasing-time drift `m`. -/
-@[expose] def is_two_sided_brownian (d : ℝ≥0) (m : ℝ) (W : PathLaw) : Prop :=
+@[expose] def isTwoSidedBrownian (d : ℝ≥0) (m : ℝ) (W : PathLaw) : Prop :=
   (∀ᵐ f ∂(W : Measure C(ℝ, ℝ)), f 0 = 0) ∧
   (∀ s t : ℝ, s < t →
     (W : Measure C(ℝ, ℝ)).map (fun f => f t - f s) =
@@ -39,15 +39,15 @@ abbrev PathLaw := ProbabilityMeasure C(ℝ, ℝ)
     iIndepFun (fun i (f : C(ℝ, ℝ)) => f (t i) - f (s i)) (W : Measure C(ℝ, ℝ)))
 
 /-- The centered diffusion-two specialization. -/
-@[expose] def is_two_sided_wiener₂ (W : PathLaw) : Prop :=
-  is_two_sided_brownian 2 0 W
+@[expose] def isTwoSidedWiener₂ (W : PathLaw) : Prop :=
+  isTwoSidedBrownian 2 0 W
 
 private theorem measurable_increment (s t : ℝ) :
     Measurable (fun f : C(ℝ, ℝ) => f t - f s) :=
   (ContinuousMap.measurable_eval t).sub (ContinuousMap.measurable_eval s)
 
 theorem hasLaw_increment {d : ℝ≥0} {m : ℝ} {W : PathLaw}
-    (hW : is_two_sided_brownian d m W) (s t : ℝ) :
+    (hW : isTwoSidedBrownian d m W) (s t : ℝ) :
     HasLaw (fun f : C(ℝ, ℝ) => f t - f s)
       (gaussianReal (m * (t - s)) (d * Real.toNNReal |t - s|)) (W : Measure C(ℝ, ℝ)) := by
   rcases lt_trichotomy s t with h | rfl | h
@@ -62,7 +62,7 @@ theorem hasLaw_increment {d : ℝ≥0} {m : ℝ} {W : PathLaw}
     simpa only [Pi.neg_def, neg_sub] using gaussianReal_neg hl
 
 theorem iIndepFun_increments {d : ℝ≥0} {m : ℝ} {W : PathLaw}
-    (hW : is_two_sided_brownian d m W)
+    (hW : isTwoSidedBrownian d m W)
     (k : ℕ) (s t : Fin k → ℝ) (hst : ∀ i, s i ≤ t i)
     (hdisj : Pairwise fun i j => Disjoint (Ioo (s i) (t i)) (Ioo (s j) (t j))) :
     iIndepFun (fun i (f : C(ℝ, ℝ)) => f (t i) - f (s i)) (W : Measure C(ℝ, ℝ)) := by

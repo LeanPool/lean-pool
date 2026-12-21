@@ -26,6 +26,7 @@ open scoped NNReal ENNReal
 
 namespace PathLaws.StationaryOCY
 
+/-- Positive real parameters used for stationary models. -/
 abbrev PositiveReal := StationaryOneLevel.PositiveReal
 
 end PathLaws.StationaryOCY

@@ -190,15 +190,15 @@ random elements. The graph is asserted on the queue domain only. -/
 theorem queue_output_extensions (β : PositiveTemperature) :
     ∃ D R : (PinnedPath × PinnedPath) → PinnedPath,
       Measurable D ∧ Measurable R ∧
-      ∀ p, queue_domain p.1 p.2 →
-        is_d β p.1 p.2 (D p) ∧ is_r β p.1 p.2 (R p) := by
+      ∀ p, queueDomain p.1 p.2 →
+        isD β p.1 p.2 (D p) ∧ isR β p.1 p.2 (R p) := by
   classical
   obtain ⟨_, D, R, hg, _, hD, hR⟩ := queue_maps_measurable_provider β
   let z : PinnedPath := ⟨0, by simp⟩
   let D' : (PinnedPath × PinnedPath) → PinnedPath :=
-    fun p => if h : queue_domain p.1 p.2 then D ⟨p, h⟩ else z
+    fun p => if h : queueDomain p.1 p.2 then D ⟨p, h⟩ else z
   let R' : (PinnedPath × PinnedPath) → PinnedPath :=
-    fun p => if h : queue_domain p.1 p.2 then R ⟨p, h⟩ else z
+    fun p => if h : queueDomain p.1 p.2 then R ⟨p, h⟩ else z
   refine ⟨D', R', hD.dite measurable_const measurableSet_queue_domain_provider,
     hR.dite measurable_const measurableSet_queue_domain_provider, ?_⟩
   intro p hp
@@ -269,8 +269,8 @@ theorem two_sided_brownian_of_forward_increments
 /-- H, Appendix A.1: Brownian paths have their deterministic left slope. -/
 theorem brownian_left_slope {Ω : Type*} [MeasurableSpace Ω]
     (P : Measure Ω) [IsProbabilityMeasure P] (B : Ω → C(ℝ, ℝ)) (m : ℝ)
-    (hB : PathLaws.is_two_sided_brownian_with_drift B P 1 m) :
-    ∀ᵐ ω ∂P, has_left_slope (B ω) m := by
+    (hB : PathLaws.isTwoSidedBrownianWithDrift B P 1 m) :
+    ∀ᵐ ω ∂P, hasLeftSlope (B ω) m := by
   let W : Ω → C(ℝ, ℝ) := fun ω => B ω - PathLaws.linearDriftPath m
   have hW : PathLaws.IsTwoSidedBrownianReal W P := by
     simpa only [Real.sqrt_one, inv_one, one_smul] using hB.2
@@ -309,11 +309,11 @@ theorem exists_unit_gap_brownian_departure {β : PositiveReal} {φ : ℝ → ℝ
     (hbottom : ∀ c, IsBrownianReal (fun s M => bottomProcess M c s) P) :
     ∃ B Y D : Model β φ → PinnedPath,
       Measurable B ∧ Measurable Y ∧ Measurable D ∧
-      is_two_sided_brownian_with_drift (fun M => (B M).val) P 1 0 ∧
-      is_two_sided_brownian_with_drift (fun M => (Y M).val) P 1 1 ∧
+      isTwoSidedBrownianWithDrift (fun M => (B M).val) P 1 0 ∧
+      isTwoSidedBrownianWithDrift (fun M => (Y M).val) P 1 1 ∧
       IndepFun B Y P ∧
-      (∀ᵐ M ∂P, is_d β (B M) (Y M) (D M)) ∧
-      is_two_sided_brownian_with_drift (fun M => (D M).val) P 1 1 ∧
+      (∀ᵐ M ∂P, isD β (B M) (Y M) (D M)) ∧
+      isTwoSidedBrownianWithDrift (fun M => (D M).val) P 1 1 ∧
       (∀ᵐ M ∂P, ∀ t,
         B M t = -originalPath M 0 (-t) ∧
         Y M t = originalPath M 1 (-t) + t ∧
@@ -349,14 +349,14 @@ theorem exists_unit_gap_brownian_departure {β : PositiveReal} {φ : ℝ → ℝ
       ((isTwoSidedBrownianReal_iff_drift_one_zero_provider P _).mp (hB i))
     exact (isTwoSidedBrownianReal_iff_drift_one_zero_provider P _).mpr (by
       simpa only [neg_zero] using h)
-  have hb : is_two_sided_brownian_with_drift (fun M => (B M).val) P 1 0 := by
+  have hb : isTwoSidedBrownianWithDrift (fun M => (B M).val) P 1 0 := by
     apply (isTwoSidedBrownianReal_iff_drift_one_zero_provider P _).mp
     apply (href 0).neg_paths.congr_paths
     filter_upwards [hpin] with M hM
     ext t
     change -(1 * M.val 0 (-1 * t)) = -M.val 0 (-t) + M.val 0 0
     simp only [neg_one_mul, one_mul, hM, add_zero]
-  have hy : is_two_sided_brownian_with_drift (fun M => (Y M).val) P 1 1 := by
+  have hy : isTwoSidedBrownianWithDrift (fun M => (Y M).val) P 1 1 := by
     have h := is_two_sided_brownian_with_drift_affine_provider P _ (href 1) 1 1 one_ne_zero
     have he : (fun M => affineBrownianPath 1 1
         (rescaleBrownianPath (-1) 1 (originalPath M 1))) =ᵐ[P]
@@ -370,13 +370,13 @@ theorem exists_unit_gap_brownian_departure {β : PositiveReal} {φ : ℝ → ℝ
         (is_two_sided_brownian_with_drift_aemeasurable_zero_provider P _ _ _ h).1 he)
   have hi : IndepFun B Y P := hind.comp mf mg
   -- Brownian slopes put the inputs on the actual queue domain almost surely.
-  have hdom : ∀ᵐ M ∂P, queue_domain (B M) (Y M) := by
+  have hdom : ∀ᵐ M ∂P, queueDomain (B M) (Y M) := by
     filter_upwards [brownian_left_slope P _ 0 hb, brownian_left_slope P _ 1 hy] with M hM hN
     exact (queue_preserves_left_slopes_provider β (B M) (Y M) 0 1 hM hN zero_lt_one).1
   obtain ⟨dmap, _, mdmap, _, hdmap⟩ := queue_output_extensions β
   let D := fun M => dmap (B M, Y M)
   have mD : Measurable D := mdmap.comp (mB.prodMk mY)
-  have hd : ∀ᵐ M ∂P, is_d β (B M) (Y M) (D M) :=
+  have hd : ∀ᵐ M ∂P, isD β (B M) (Y M) (D M) :=
     hdom.mono fun M hM => (hdmap (B M, Y M) hM).1
   -- R1 identifies the departure with the reflected pinned free energy.
   have hformula : ∀ᵐ M ∂P, ∀ t,

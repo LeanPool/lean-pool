@@ -20,6 +20,7 @@ open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.KPZFixedPoint
 
+/-- The open box of hitting points with all coordinates of absolute value less than `R`. -/
 def hitCore (R : ℝ) : Set HitPoint :=
   {p | |p.1| < R ∧ |p.2.1| < R ∧ |p.2.2| < R}
 

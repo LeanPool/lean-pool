@@ -43,7 +43,7 @@ theorem gaussian_ibp_provider
     {H Ω : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [MeasurableSpace Ω]
     (P : Measure Ω) (W : H → Ω → ℝ)
     (hW : IsIsonormalProcess P W) (F : Ω → ℝ) (DF : Ω → H)
-    (hF : has_malliavin_derivative P W F DF) (h : H) :
+    (hF : hasMalliavinDerivative P W F DF) (h : H) :
     Integrable (fun sample => F sample * W h sample) P ∧
       Integrable (fun sample => inner ℝ (DF sample) h) P ∧
       (∫ sample, F sample * W h sample ∂P) =
@@ -73,9 +73,9 @@ theorem gaussian_ibp_provider
 
 /-- The derivative of an isonormal coordinate; pinned ZH-E6 §7.5, (12). -/
 theorem isonormal_coordinate_provider {H Ω : Type*} [NormedAddCommGroup H]
-    [InnerProductSpace ℝ H] [CompleteSpace H] [MeasurableSpace Ω]
+    [InnerProductSpace ℝ H] [MeasurableSpace Ω]
     (P : Measure Ω) (W : H → Ω → ℝ) (hW : IsIsonormalProcess P W) (h : H) :
-    has_malliavin_derivative P W (W h) (fun _ => h) := by
+    hasMalliavinDerivative P W (W h) (fun _ => h) := by
   have := hW.2.1.isProbabilityMeasure
   -- Compact smooth coordinate approximations are supplied by the finite-chart lemma.
   apply has_derivative_finite_chart P W hW.1 (fun _ : Unit => h)
@@ -92,7 +92,7 @@ theorem isonormal_coordinate_provider {H Ω : Type*} [NormedAddCommGroup H]
 theorem Cylinder.product_derivative {H Ω : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [MeasurableSpace Ω] (P : Measure Ω) [IsFiniteMeasure P]
     (W : H → Ω → ℝ) (hW : ∀ h, Measurable (W h)) (C E : Cylinder H) :
-    has_malliavin_derivative P W (fun s => C.value W s * E.value W s)
+    hasMalliavinDerivative P W (fun s => C.value W s * E.value W s)
       (fun s => E.value W s • C.gradient W s + C.value W s • E.gradient W s) := by
   have hC := C.memLp_top P W hW
   have hE := E.memLp_top P W hW
@@ -128,7 +128,7 @@ theorem Cylinder.product_derivative {H Ω : Type*} [NormedAddCommGroup H]
 theorem gaussian_weighted_ibp {H Ω : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [MeasurableSpace Ω] (P : Measure Ω) (W : H → Ω → ℝ)
     (hW : IsIsonormalProcess P W) (F : Ω → ℝ) (DF : Ω → H)
-    (hF : has_malliavin_derivative P W F DF) (G : Cylinder H) (h : H) :
+    (hF : hasMalliavinDerivative P W F DF) (G : Cylinder H) (h : H) :
     Integrable (fun s => G.value W s * inner ℝ (DF s) h) P ∧
     Integrable (fun s => F s * (G.value W s * W h s - inner ℝ (G.gradient W s) h)) P ∧
     (∫ s, G.value W s * inner ℝ (DF s) h ∂P) =
@@ -185,9 +185,9 @@ theorem gaussian_weighted_ibp {H Ω : Type*} [NormedAddCommGroup H]
 /-- The closed cylindrical gradient is single valued; pinned ZH-E6 §7.5,
 the closedness argument used in (15)–(17). -/
 theorem derivative_unique_provider {H Ω : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
-    [CompleteSpace H] [MeasurableSpace Ω] (P : Measure Ω) (W : H → Ω → ℝ)
+ [MeasurableSpace Ω] (P : Measure Ω) (W : H → Ω → ℝ)
     (hW : IsIsonormalProcess P W) (f : Ω → ℝ) (D E : Ω → H)
-    (hD : has_malliavin_derivative P W f D) (hE : has_malliavin_derivative P W f E) :
+    (hD : hasMalliavinDerivative P W f D) (hE : hasMalliavinDerivative P W f E) :
     D =ᵐ[P] E := by
   classical
   have := hW.2.1.isProbabilityMeasure
@@ -213,7 +213,7 @@ theorem derivative_unique_provider {H Ω : Type*} [NormedAddCommGroup H] [InnerP
       i)).2.2.trans
       (gaussian_weighted_ibp P W hW f E hE (Q.coordinateDerivative i) (Q.directions i)).2.2.symm
   -- Each candidate derivative is an L² limit of these core gradients.
-  have hz (V : Ω → H) (hV : has_malliavin_derivative P W f V) :
+  have hz (V : Ω → H) (hV : hasMalliavinDerivative P W f V) :
       inner ℝ u (hV.2.1.toLp V) = 0 := by
     obtain ⟨C, hC, _hv, hd⟩ := hV.2.2
     have hd' := (Lp.tendsto_Lp_iff_tendsto_eLpNorm''

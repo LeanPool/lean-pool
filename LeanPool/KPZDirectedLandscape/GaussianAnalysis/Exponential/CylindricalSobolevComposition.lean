@@ -38,10 +38,10 @@ Z, pinned ZH-E6 §7.5, the smooth stage of the chain rule before (17). -/
 theorem smooth_chain {H Ω : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [CompleteSpace H] [MeasurableSpace Ω] (P : Measure Ω) (W : H → Ω → ℝ)
     (hW : IsIsonormalProcess P W) {m : ℕ} (f : Fin m → Ω → ℝ) (D : Fin m → Ω → H)
-    (hf : ∀ j, has_malliavin_derivative P W (f j) (D j))
+    (hf : ∀ j, hasMalliavinDerivative P W (f j) (D j))
     (g : (Fin m → ℝ) → ℝ) (hg : ContDiff ℝ ∞ g) (B : ℝ≥0)
     (hB : ∀ x, ‖fderiv ℝ g x‖ ≤ B) :
-    has_malliavin_derivative P W (fun s => g (fun j => f j s))
+    hasMalliavinDerivative P W (fun s => g (fun j => f j s))
       (fun s => ∑ j, (fderiv ℝ g (fun i => f i s) (Pi.single j 1)) • D j s) := by
   classical
   have := hW.2.1.isProbabilityMeasure
@@ -83,7 +83,7 @@ theorem smooth_chain {H Ω : Type*} [NormedAddCommGroup H] [InnerProductSpace �
   have hDn (n : ℕ) : MemLp (Dn n) 2 P := hder (hFn n) (fun j => (hC j n).2)
   have hDg : MemLp Dg 2 P := hder hF (fun j => (hf j).2.1)
   -- The smooth finite-coordinate chain rule applies to every core approximant.
-  have hcore (n : ℕ) : has_malliavin_derivative P W (fun s => g (Fn n s)) (Dn n) :=
+  have hcore (n : ℕ) : hasMalliavinDerivative P W (fun s => g (Fn n s)) (Dn n) :=
     has_derivative_smooth_cylinders P W hW.1 (fun j => C j n) g hg (hval (hFn n)) (hDn n)
   have hvc : Tendsto (fun n => eLpNorm (fun s => g (Fn (ns n) s) - g (F s)) 2 P) atTop (𝓝 0) := by
     apply tendsto_eLpNorm_two_of_le_mul _ _ B
@@ -192,8 +192,8 @@ derivative of T_L before (17). -/
 theorem chain_provider {H Ω : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [CompleteSpace H] [MeasurableSpace Ω] (P : Measure Ω) (W : H → Ω → ℝ)
     (hW : IsIsonormalProcess P W) {m : ℕ} (f : Fin m → Ω → ℝ) (D : Fin m → Ω → H)
-    (hf : ∀ j, has_malliavin_derivative P W (f j) (D j)) (test : BoundedGradientTest m) :
-    has_malliavin_derivative P W (fun sample => test.val (fun j => f j sample))
+    (hf : ∀ j, hasMalliavinDerivative P W (f j) (D j)) (test : BoundedGradientTest m) :
+    hasMalliavinDerivative P W (fun sample => test.val (fun j => f j sample))
       (fun sample => ∑ j, testPartial test j (fun i => f i sample) • D j sample) := by
   classical
   have := hW.2.1.isProbabilityMeasure
@@ -221,7 +221,7 @@ theorem chain_provider {H Ω : Type*} [NormedAddCommGroup H] [InnerProductSpace 
     apply memLp_finsetSum Finset.univ
     intro j _
     exact (hcm test.val test.property.1 hB j).smul (r := 2) (hf j).2.1
-  have hn (n : ℕ) : has_malliavin_derivative P W (fun s => q n (F s)) (Dn n) :=
+  have hn (n : ℕ) : hasMalliavinDerivative P W (fun s => q n (F s)) (Dn n) :=
     smooth_chain P W hW f D hf (q n) (hq n).1 B (hq n).2
   have htarget : MemLp (fun s => test.val (F s)) 2 P :=
     bounded_gradient_test_memLp_two P F hF test
@@ -283,9 +283,9 @@ theorem chain_provider {H Ω : Type*} [NormedAddCommGroup H] [InnerProductSpace 
 theorem scalar_chain {H Ω : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [CompleteSpace H] [MeasurableSpace Ω] (P : Measure Ω) (W : H → Ω → ℝ)
     (hW : IsIsonormalProcess P W) (f : Ω → ℝ) (D : Ω → H)
-    (hf : has_malliavin_derivative P W f D) (g : ℝ → ℝ) (hg : ContDiff ℝ 1 g)
+    (hf : hasMalliavinDerivative P W f D) (g : ℝ → ℝ) (hg : ContDiff ℝ 1 g)
     (hb : ∃ B : ℝ, ∀ x, ‖deriv g x‖ ≤ B) :
-    has_malliavin_derivative P W (fun s => g (f s)) (fun s => deriv g (f s) • D s) := by
+    hasMalliavinDerivative P W (fun s => g (f s)) (fun s => deriv g (f s) • D s) := by
   let q (x : Fin 1 → ℝ) := g (x 0)
   have hq : ContDiff ℝ 1 q := hg.comp (contDiff_pi.mp contDiff_id 0)
   have hd (x : Fin 1 → ℝ) : fderiv ℝ q x =

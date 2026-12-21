@@ -27,6 +27,7 @@ open scoped Topology ENNReal ContDiff
 
 namespace GaussianAnalysis.ExponentialMixture
 
+/-- The expectation of `f` under the exponentially tilted density. -/
 noncomputable def insertion {T : Type*} [MeasurableSpace T] {ν : Measure T} (K : Family ν) (b : ℝ)
     (f : {f : T → ℝ // Integrable (fun t => f t * density K b t) ν}) : ℝ :=
   ∫ t, f.val t * density K b t ∂ν

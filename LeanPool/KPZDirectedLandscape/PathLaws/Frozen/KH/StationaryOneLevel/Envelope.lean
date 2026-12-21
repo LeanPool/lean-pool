@@ -27,6 +27,7 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The real value of the polynomial envelope of the two-row environment. -/
 noncomputable def envelope {β : PositiveReal} {φ : ℝ → ℝ} (M : PolynomialModel β φ) : ℝ :=
   (polynomialEnvelope M.val).toReal
 

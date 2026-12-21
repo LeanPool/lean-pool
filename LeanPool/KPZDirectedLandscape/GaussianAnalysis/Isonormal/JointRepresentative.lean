@@ -426,7 +426,7 @@ Used for endpoint-indexed chaos terms in BI-6.1. -/
 theorem exists_parameterized_l2_image_provider
     [CompleteSpace F]
     {A : Type*} [MeasurableSpace A]
-    (μ : Measure A) [SigmaFinite μ]
+    (μ : Measure A)
     (P : Measure Ω) [SigmaFinite P]
     (T : E →L[ℝ] Lp F 2 P)
     (k : A → E) (hk : MemLp k 2 μ) :

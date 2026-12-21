@@ -24,6 +24,7 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
+/-- A cutoff value at least one, with infinity allowed. -/
 abbrev Truncation := {R : ℝ≥0∞ // 1 ≤ R}
 
 end PathLaws.StationaryOneLevel

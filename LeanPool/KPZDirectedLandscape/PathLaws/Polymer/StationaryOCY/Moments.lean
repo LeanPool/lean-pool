@@ -33,7 +33,7 @@ Only the jump-coordinate carrier changes, by the explicit scalar-to-tail map.
 The domain witness is produced in the conclusion, not required as a premise. -/
 theorem one_level_identification_provider {β : PositiveReal} {φ : ℝ → ℝ}
     (M : StationaryOneLevel.Model β φ) :
-    ∃ h : integral_domain β (fun i => StationaryOneLevel.originalPath M i),
+    ∃ h : integralDomain β (fun i => StationaryOneLevel.originalPath M i),
       (∀ (u : ℝ) (k : Fin 2),
         Z ⟨(fun i => StationaryOneLevel.originalPath M i), h⟩ u k = StationaryOneLevel.Z M 0 u k ∧
         F ⟨(fun i => StationaryOneLevel.originalPath M i), h⟩ u k = StationaryOneLevel.F M 0 u k ∧
@@ -64,7 +64,7 @@ top processes, as functions on the whole nonnegative half-line;
 Z, `eq:top-process`, `eq:bottom-process`. -/
 theorem one_level_horizontal_identification_provider {β : PositiveReal} {φ : ℝ → ℝ}
     (M : StationaryOneLevel.Model β φ) (c : ℝ) :
-    ∃ h : integral_domain β (fun i => StationaryOneLevel.originalPath M i),
+    ∃ h : integralDomain β (fun i => StationaryOneLevel.originalPath M i),
       (fun s : ℝ≥0 => horizontal (n := 1) ⟨(fun i => StationaryOneLevel.originalPath M i), h⟩
         (oneLevelPath c) 0 ⟨s, by simp [horizontalInterval]⟩) = StationaryOneLevel.bottomProcess M c
           ∧
@@ -141,7 +141,7 @@ theorem ae_integrable_Q_terminal_pow {β : PositiveReal} {n : ℕ}
 /-- Terminal cutoffs exhaust every integrable Banach-valued insertion,
 including the empty tail; R, `LPcvg_ZR`, `int_uc`. -/
 theorem tendsto_integral_terminal_truncation {m : ℕ} {E : Type*}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
     (ν : Measure (JumpTimes m)) (g : JumpTimes m → E) (hg : Integrable g ν) :
     (∀ R : ℕ, IntegrableOn g {γ | jump γ (Fin.last m) ≤ (R : ℝ)} ν) ∧
       Filter.Tendsto (fun R : ℕ => ∫ γ in {γ | jump γ (Fin.last m) ≤ (R : ℝ)}, g γ ∂ν)
@@ -602,7 +602,7 @@ theorem uniform_log_Z_cutoff_bound (β : PositiveReal) {n : ℕ} (k : Fin (n + 1
 /-- Rescaling the pinned convolution gives its unscaled-kernel formula;
 R, `Beps_path`, Z, `eq:mollification`. Both integrals are integrable. -/
 theorem mollification_change_variable {n : ℕ} (B : Environment n) (i : Fin (n + 1))
-    (φ : ℝ → ℝ) (hφ : StationaryOneLevel.is_mollifier φ) (ε : PositiveReal) (t : ℝ) :
+    (φ : ℝ → ℝ) (hφ : StationaryOneLevel.isMollifier φ) (ε : PositiveReal) (t : ℝ) :
     Integrable (fun r => ε.val⁻¹ * φ (r / ε.val) * (B i (t - r) - B i (-r))) ∧
     Integrable (fun r => φ r * (B i (t - ε.val * r) - B i (-(ε.val * r)))) ∧
     (∫ r, ε.val⁻¹ * φ (r / ε.val) * (B i (t - r) - B i (-r))) =

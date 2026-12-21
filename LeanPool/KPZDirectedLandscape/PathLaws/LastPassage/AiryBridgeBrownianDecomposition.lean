@@ -28,9 +28,11 @@ D:bridge-rep. -/
 def SingletonComponent {n ℓ : ℕ} {a : Vertex n ℓ → Vertex n ℓ → Bool}
     (v : ComponentLabel a) : Prop := (componentRows a v.1).card = 1
 
+/-- Decide whether the component consists of one row in the fixed graph. -/
 noncomputable local instance {n ℓ : ℕ} {a : Vertex n ℓ → Vertex n ℓ → Bool} :
     DecidablePred (SingletonComponent (a := a)) := Classical.decPred _
 
+/-- Decide membership in the representative set of the fixed graph. -/
 noncomputable local instance {n ℓ : ℕ} (a : Vertex n ℓ → Vertex n ℓ → Bool) :
     DecidablePred (ComponentRepresentative a) := Classical.decPred _
 

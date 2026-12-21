@@ -23,11 +23,13 @@ namespace PathLaws
 open MeasureTheory ProbabilityTheory Set
 open scoped NNReal ENNReal
 
+/-- The nested operator norm used to differentiate the Markov semigroup formula twice. -/
 noncomputable local instance markovSecondDerivativeNormedAddCommGroup {E F : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] :
     NormedAddCommGroup (E →L[ℝ] E →L[ℝ] F) := ContinuousLinearMap.toNormedAddCommGroup
 
+/-- The scalar action on second derivatives in the Markov semigroup argument. -/
 noncomputable local instance markovSecondDerivativeNormedSpace {E F : Type*} [NormedAddCommGroup E]
   [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] :

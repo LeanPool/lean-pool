@@ -61,7 +61,7 @@ theorem exists_lineEnsemble_of_isAirySheet {σ : ProbabilityMeasure C(ℝ × ℝ
 
 /-- Diagonal stationarity of an Airy sheet (DOV Lemma 9.1): `S(x + a, y + a) =d S(x, y)`. -/
 theorem isAirySheet_diagonalShift {σ : ProbabilityMeasure C(ℝ × ℝ, ℝ)} (hσ : IsAirySheet σ)
-    (a : ℝ) : σ.toMeasure.map (airySheet_diagonalShift a) = σ.toMeasure := by
+    (a : ℝ) : σ.toMeasure.map (airySheetDiagonalShift a) = σ.toMeasure := by
   obtain ⟨_, _, hσL⟩ := hσ
   exact hσL.1 a
 

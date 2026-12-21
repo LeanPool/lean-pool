@@ -21,11 +21,12 @@ open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.KPZFixedPoint
 
-noncomputable def packedHitTail_anchor (a z : ℝ) : ℝ :=
+/-- An exponential bound in the starting height used for the packed hitting estimates. -/
+noncomputable def packedHitTailAnchor (a z : ℝ) : ℝ :=
   Real.exp (a * min z 0 + 2 * a * max z 0 + |z|)
 
 theorem packedHitTail_anchor_measurable (a : ℝ) :
-    Measurable (packedHitTail_anchor a) :=
+    Measurable (packedHitTailAnchor a) :=
   Real.continuous_exp.measurable.comp
     ((((measurable_id.min measurable_const).const_mul a).add
       ((measurable_id.max measurable_const).const_mul (2 * a))).add continuous_abs.measurable)
@@ -37,7 +38,7 @@ private theorem packedHitTail_lintegral_exp_Iic {a : ℝ} (ha : 0 < a) (H : ℝ)
     (ae_of_all _ fun _ => Real.exp_nonneg _), integral_exp_mul_Iic ha]
 
 theorem packedHitTail_anchor_integral {a H M : ℝ} (ha : 1 < a) (hM : 0 ≤ M) :
-    (∫⁻ z in Iic (H + M), ENNReal.ofReal (packedHitTail_anchor a z)) ≤
+    (∫⁻ z in Iic (H + M), ENNReal.ofReal (packedHitTailAnchor a z)) ≤
       ENNReal.ofReal ((a - 1)⁻¹ + Real.exp ((2 * a + 1) * H) / (2 * a + 1)) *
         ENNReal.ofReal (Real.exp ((2 * a + 1) * M)) := by
   let θ := 2 * a + 1
@@ -54,12 +55,12 @@ theorem packedHitTail_anchor_integral {a H M : ℝ} (ha : 1 < a) (hM : 0 ≤ M) 
       · rw [indicator_of_mem hz, show g z = _ from indicator_of_mem hz _]
         by_cases h : z ≤ 0
         · rw [show f z = _ from indicator_of_mem (show z ∈ Iic (0 : ℝ) from h) _,
-          packedHitTail_anchor,
+          packedHitTailAnchor,
             min_eq_left h, max_eq_right h, abs_of_nonpos h]
           rw [show a * z + 2 * a * 0 + -z = (a - 1) * z by ring]
           exact le_self_add
         · have hz0 := le_of_lt (lt_of_not_ge h)
-          rw [packedHitTail_anchor, min_eq_right hz0, max_eq_left hz0, abs_of_nonneg hz0]
+          rw [packedHitTailAnchor, min_eq_right hz0, max_eq_left hz0, abs_of_nonneg hz0]
           simpa only [θ, mul_zero, zero_add, add_mul, one_mul] using
             (show ENNReal.ofReal (Real.exp (θ * z)) ≤ f z + ENNReal.ofReal (Real.exp (θ * z)) from
               le_add_self)
@@ -96,13 +97,13 @@ theorem packedHitTail_anchor_prod {Ω : Type*} [MeasurableSpace Ω] (μ : Measur
     [SFinite μ] {M : Ω → ℝ} (hM : Measurable M) (hM0 : ∀ w, 0 ≤ M w)
     {a : ℝ} (ha : 1 < a) (H : ℝ) {q : ℝ≥0∞} :
     (∫⁻ p : ℝ × Ω, {p : ℝ × Ω | p.1 ≤ H + M p.2}.indicator
-        (fun p => q * ENNReal.ofReal (packedHitTail_anchor a p.1)) p ∂volume.prod μ) ≤
+        (fun p => q * ENNReal.ofReal (packedHitTailAnchor a p.1)) p ∂volume.prod μ) ≤
       (q * ENNReal.ofReal ((a - 1)⁻¹ + Real.exp ((2 * a + 1) * H) / (2 * a + 1))) *
         (∫⁻ w, ENNReal.ofReal (Real.exp ((2 * a + 1) * M w)) ∂μ) := by
   have hs : MeasurableSet {p : ℝ × Ω | p.1 ≤ H + M p.2} :=
     measurableSet_le measurable_fst ((hM.comp measurable_snd).const_add _)
   have hf : Measurable ({p : ℝ × Ω | p.1 ≤ H + M p.2}.indicator
-      (fun p => q * ENNReal.ofReal (packedHitTail_anchor a p.1))) :=
+      (fun p => q * ENNReal.ofReal (packedHitTailAnchor a p.1))) :=
     ((measurable_const (a := q)).mul
     (((packedHitTail_anchor_measurable a).comp (measurable_fst (β := Ω))).ennreal_ofReal)).indicator
       hs
@@ -113,7 +114,7 @@ theorem packedHitTail_anchor_prod {Ω : Type*} [MeasurableSpace Ω] (μ : Measur
   apply lintegral_mono
   intro w
   change (∫⁻ z : ℝ, (Iic (H + M w)).indicator
-    (fun z => q * ENNReal.ofReal (packedHitTail_anchor a z)) z) ≤ _
+    (fun z => q * ENNReal.ofReal (packedHitTailAnchor a z)) z) ≤ _
   dsimp only
   rw [lintegral_indicator measurableSet_Iic,
     lintegral_const_mul _ (packedHitTail_anchor_measurable a).ennreal_ofReal, mul_assoc]

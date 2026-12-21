@@ -26,6 +26,7 @@ open scoped NNReal ENNReal
 
 namespace PathLaws.StationaryOCY
 
+/-- The normalizing factor `β` raised to minus the number of jump times. -/
 noncomputable def normalization (β : PositiveReal) (m : ℕ) : ℝ := (β.val ^ m)⁻¹
 
 end PathLaws.StationaryOCY

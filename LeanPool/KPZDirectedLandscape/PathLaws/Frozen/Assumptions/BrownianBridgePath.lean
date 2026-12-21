@@ -21,6 +21,7 @@ open scoped NNReal
 
 namespace PathLaws
 
+/-- Center a Wiener path on the interval and add the affine interpolation of the endpoints. -/
 noncomputable def brownianBridgePath :
     ∀ {s t : ℝ}, s < t → ℝ → ℝ → C(ℝ≥0, ℝ) → C(↥(Set.Icc s t), ℝ) :=
   fun {s t} h y x w =>

@@ -26,8 +26,10 @@ namespace KPZDirectedLandscape
 /-- A real height at each site of a finite nonempty support, with height `−∞` elsewhere
 (landscape.tex lines 225–229). -/
 structure FiniteWedge where
+  /-- The spatial sites of the finite wedge. -/
   sites : Finset ℝ
   nonempty : sites.Nonempty
+  /-- The initial height assigned to each site of the wedge. -/
   height : sites → ℝ
 
 end KPZDirectedLandscape

@@ -17,10 +17,11 @@ public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.KM.OCYEnsemble.Eleme
 
 namespace PathLaws.Polymer.OCY
 
-def transform_steps (N : ℕ) :
+/-- Apply the elementary transforms in the order specified by the list of row indices. -/
+def transformSteps (N : ℕ) :
     List (Fin N) → EnsemblePaths N → EnsemblePaths N → Prop
   | [], η, ξ => ξ = η
-  | i :: word, η, ξ => ∃ ζ, elementary_transform N i η ζ ∧ transform_steps N word ζ ξ
+  | i :: word, η, ξ => ∃ ζ, elementaryTransform N i η ζ ∧ transformSteps N word ζ ξ
 
 end PathLaws.Polymer.OCY
 

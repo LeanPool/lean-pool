@@ -380,7 +380,7 @@ theorem Q_first_jump_density {β : PositiveReal} {n : ℕ}
 first-coordinate weight and conditional second-coordinate densities;
 Z, prefix conditioning in `eq:mixed-sign-identification`. -/
 theorem withDensity_prod_disintegration {E F : Type*} [MeasurableSpace E] [MeasurableSpace F]
-    (μ : Measure E) (ν : Measure F) [SFinite μ] [SFinite ν]
+    (μ : Measure E) (ν : Measure F) [SFinite ν]
     (a : E → ℝ≥0∞) (d : E → F → ℝ≥0∞) (ha : Measurable a)
     (hd : Measurable (Function.uncurry d)) (s : Set (E × F)) (hs : MeasurableSet s) :
     ((μ.prod ν).withDensity (fun z => a z.1 * d z.1 z.2)) s =

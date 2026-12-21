@@ -22,6 +22,7 @@ open scoped NNReal
 
 namespace PathLaws
 
+/-- The maximum absolute value of the path on `[0, T]`. -/
 noncomputable def pathAbsMax
     (T : ℝ≥0) (w : C(ℝ≥0, ℝ)) : ℝ :=
   ‖w.restrict (Icc 0 T)‖

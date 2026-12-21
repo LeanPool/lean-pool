@@ -21,8 +21,9 @@ public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.KH.Queues.PinnedPath
 
 namespace PathLaws.Queues
 
+/-- Pairs of pinned paths satisfying the queue domain and integrability conditions. -/
 abbrev QueueInput (β : PositiveTemperature) :=
-  {p : PinnedPath × PinnedPath // queue_domain p.1 p.2 ∧ queue_integrals β p.1 p.2}
+  {p : PinnedPath × PinnedPath // queueDomain p.1 p.2 ∧ queueIntegrals β p.1 p.2}
 
 end PathLaws.Queues
 

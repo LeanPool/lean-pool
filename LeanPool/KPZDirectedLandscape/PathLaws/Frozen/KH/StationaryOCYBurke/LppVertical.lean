@@ -27,6 +27,7 @@ open scoped NNReal ENNReal
 
 namespace PathLaws.StationaryOCY
 
+/-- The difference of last-passage values at consecutive levels. -/
 noncomputable def lppVertical {n : ℕ} (M : LastPassageModel n) (x : ℝ) (i : Fin n) : ℝ :=
   L M x i.succ - L M x i.castSucc
 

@@ -30,7 +30,8 @@ open scoped NNReal ENNReal
 
 namespace PathLaws.StationaryOCY
 
-def integral_domain {n : ℕ} (β : PositiveReal) (B : Environment n) : Prop :=
+/-- Integrability of the polymer weight for every starting location and level. -/
+def integralDomain {n : ℕ} (β : PositiveReal) (B : Environment n) : Prop :=
   ∀ (x : ℝ) (k : Fin (n + 1)),
     Integrable (weight β B x k) (reference β (n - k.val)) ∧
       0 < normalization β (n - k.val) * ∫ γ, weight β B x k γ ∂reference β (n - k.val)

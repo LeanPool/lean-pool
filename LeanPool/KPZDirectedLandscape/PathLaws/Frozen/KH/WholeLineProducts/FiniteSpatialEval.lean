@@ -20,6 +20,7 @@ open scoped Topology
 
 namespace PathLaws.WholeLine
 
+/-- Evaluate a continuous path at every point of the finite set `A`. -/
 def finiteSpatialEval {E : Type*} [TopologicalSpace E]
     (A : Finset ℝ) (f : C(ℝ, E)) : A → E :=
   fun x => f x.1

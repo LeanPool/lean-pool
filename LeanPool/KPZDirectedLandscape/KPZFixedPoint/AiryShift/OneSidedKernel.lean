@@ -22,6 +22,8 @@ open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.KPZFixedPoint
 
+/-- The finite-wedge KPZ kernel obtained from reflected Airy hitting factors and free propagation.
+The finite-wedge KPZ kernel obtained from reflected Airy hitting factors and free propagation. -/
 noncomputable def oneSidedPackedKernel {k m : ℕ} (h : TASEP.PackedWedge k) (c : ℝ)
     (r : TASEP.Positive) (ξ : Fin m → ℝ) (u v : Fin m × ℝ) : ℝ :=
   (∫ z, hittingAiryKernel (packedReflectionWedge h c) true r (-ξ u.1) z u.2 *

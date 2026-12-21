@@ -16,6 +16,7 @@ public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.DL.FiniteLastPassage
 
 namespace PathLaws.DL.Draft
 
+/-- The joint state space of the Airy sheet and the sequence of finite row environments. -/
 abbrev AirySheetCouplingSpace := C(ℝ × ℝ, ℝ) × (∀ n : ℕ, RowProfiles n)
 
 end PathLaws.DL.Draft

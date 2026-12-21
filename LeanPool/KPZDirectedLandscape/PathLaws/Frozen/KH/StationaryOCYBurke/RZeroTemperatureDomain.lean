@@ -30,9 +30,11 @@ open scoped NNReal ENNReal
 
 namespace PathLaws.StationaryOCY.R
 
-def zero_temperature_domain {n : ℕ} (α : ℝ) (B : Environment n) : Prop :=
-  (∀ β : PositiveReal, integral_domain β (terminalEnvironment α B)) ∧
-    last_passage_domain (terminalEnvironment α B)
+/-- Admissibility of the modified environment for every positive temperature and for last passage.
+Admissibility of the modified environment for every positive temperature and for last passage. -/
+def zeroTemperatureDomain {n : ℕ} (α : ℝ) (B : Environment n) : Prop :=
+  (∀ β : PositiveReal, integralDomain β (terminalEnvironment α B)) ∧
+    lastPassageDomain (terminalEnvironment α B)
 
 end PathLaws.StationaryOCY.R
 

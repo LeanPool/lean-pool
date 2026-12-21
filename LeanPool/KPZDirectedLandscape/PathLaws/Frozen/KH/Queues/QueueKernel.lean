@@ -21,6 +21,7 @@ public import Mathlib.Analysis.SpecialFunctions.Exp
 
 namespace PathLaws.Queues
 
+/-- The exponential of `β` times the difference of the two increments from `x` to `y`. -/
 noncomputable def queueKernel (β : PositiveTemperature) (B Y : PinnedPath) (y x : ℝ) : ℝ :=
   Real.exp (β.1 * (increment B x y - increment Y x y))
 

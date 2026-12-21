@@ -30,6 +30,7 @@ open scoped NNReal ENNReal
 
 namespace PathLaws.StationaryOCY
 
+/-- Integrate the path weight against the reference measure and apply the level normalization. -/
 noncomputable def Z {β : PositiveReal} {n : ℕ} (M : Model β n) (x : ℝ)
     (k : Fin (n + 1)) : ℝ :=
   normalization β (n - k.val) * ∫ γ, weight β M.val x k γ ∂reference β (n - k.val)

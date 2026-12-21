@@ -24,12 +24,12 @@ namespace PathLaws.DL
 /-- The actual parabolically detrended top line, from DOV `D:airy-sheet` (ii).
 Its stationarity and ergodicity inputs are those cited in DOV `P:uniq-sheet`,
 Prähofer–Spohn (5.15). -/
-noncomputable def airySheet_actualTopRow (L : LineEnsemble) : C(ℝ, ℝ) :=
+noncomputable def airySheetActualTopRow (L : LineEnsemble) : C(ℝ, ℝ) :=
   ⟨fun z => L 0 z + z ^ 2, by fun_prop⟩
 
 /-- Measurability of the detrended top curve gives its pushforward law in
 the Lean proof of DOV `P:uniq-sheet`. -/
-theorem measurable_airySheet_actualTopRow : Measurable airySheet_actualTopRow := by
+theorem measurable_airySheet_actualTopRow : Measurable airySheetActualTopRow := by
   -- Each evaluation is a measurable ensemble coordinate plus a constant.
   apply ContinuousMap.measurable_iff_eval.mpr
   intro z
@@ -37,7 +37,7 @@ theorem measurable_airySheet_actualTopRow : Measurable airySheet_actualTopRow :=
     measurable_pi_apply 0)).add measurable_const
 
 private theorem measurable_airySheet_detrendedZeroRow' :
-    Measurable airySheet_detrendedZeroRow := by
+    Measurable airySheetDetrendedZeroRow := by
   -- Evaluation of a continuous sheet is measurable.
   apply ContinuousMap.measurable_iff_eval.mpr
   intro z
@@ -69,15 +69,15 @@ theorem airySheet_law_eq_of_couplings
             w.2 (p.1, p.2.2) - w.2 (p.1, p.2.1))
     (hstationaryμ : ∀ s : ℝ,
       ((μ : Measure (LineEnsemble × C(ℝ × ℝ, ℝ))).map Prod.snd).map
-      (airySheet_diagonalShift s) =
+      (airySheetDiagonalShift s) =
         ((μ : Measure (LineEnsemble × C(ℝ × ℝ, ℝ))).map Prod.snd))
     (hstationaryν : ∀ s : ℝ,
       ((ν : Measure (LineEnsemble × C(ℝ × ℝ, ℝ))).map Prod.snd).map
-        (airySheet_diagonalShift s) =
+        (airySheetDiagonalShift s) =
           ((ν : Measure (LineEnsemble × C(ℝ × ℝ, ℝ))).map Prod.snd))
     (row : ProbabilityMeasure C(ℝ, ℝ))
     (hrow : row.toMeasure = ((μ : Measure (LineEnsemble × C(ℝ × ℝ, ℝ))).map Prod.fst).map
-      airySheet_actualTopRow)
+      airySheetActualTopRow)
     (hstat : ∀ t : ℝ, MeasurePreserving (ErgodicTheory.curveTimeShift t) row.toMeasure
       row.toMeasure)
     (hfwd : Ergodic (ErgodicTheory.curveTimeShift 1) row.toMeasure)
@@ -89,7 +89,7 @@ theorem airySheet_law_eq_of_couplings
   let μs : ProbabilityMeasure C(ℝ × ℝ, ℝ) := μ.map Prod.snd
   let νs : ProbabilityMeasure C(ℝ × ℝ, ℝ) := ν.map Prod.snd
   -- The zero-row identification transfers the common line law to the sheet row.
-  have hrowμ : (μs : Measure C(ℝ × ℝ, ℝ)).map airySheet_detrendedZeroRow = row.toMeasure := by
+  have hrowμ : (μs : Measure C(ℝ × ℝ, ℝ)).map airySheetDetrendedZeroRow = row.toMeasure := by
     rw [show (μs : Measure C(ℝ × ℝ, ℝ)) =
       (μ : Measure (LineEnsemble × C(ℝ × ℝ, ℝ))).map Prod.snd from rfl]
     rw [Measure.map_map measurable_airySheet_detrendedZeroRow' measurable_snd]
@@ -100,7 +100,7 @@ theorem airySheet_law_eq_of_couplings
     change w.2 (0, z) + z ^ 2 = w.1 0 z + z ^ 2
     rw [hw z]
   -- Use the same line law for the second coupling.
-  have hrowν : (νs : Measure C(ℝ × ℝ, ℝ)).map airySheet_detrendedZeroRow = row.toMeasure := by
+  have hrowν : (νs : Measure C(ℝ × ℝ, ℝ)).map airySheetDetrendedZeroRow = row.toMeasure := by
     rw [show (νs : Measure C(ℝ × ℝ, ℝ)) =
       (ν : Measure (LineEnsemble × C(ℝ × ℝ, ℝ))).map Prod.snd from rfl]
     rw [Measure.map_map measurable_airySheet_detrendedZeroRow' measurable_snd]

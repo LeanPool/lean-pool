@@ -25,6 +25,7 @@ open scoped Topology ENNReal ContDiff
 
 namespace GaussianAnalysis.ExponentialMixture
 
+/-- A bounded measurable real kernel. -/
 abbrev BoundedKernel (T : Type*) [MeasurableSpace T] :=
   {k : T → ℝ // Measurable k ∧ ∃ C : ℝ, ∀ t, |k t| ≤ C}
 

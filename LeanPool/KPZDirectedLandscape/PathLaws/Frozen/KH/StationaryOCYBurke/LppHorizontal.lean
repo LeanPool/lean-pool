@@ -30,6 +30,7 @@ open scoped NNReal ENNReal
 
 namespace PathLaws.StationaryOCY
 
+/-- Horizontal last-passage increments measured from the corner of the down-right path. -/
 noncomputable def lppHorizontal {n : ℕ+} (M : LastPassageModel n.val)
     (x : DownRightPath n) (k : Fin (n.val + 1)) : horizontalInterval x k → ℝ :=
   horizontalAlong (fun k u => L M u k) x k

@@ -18,6 +18,7 @@ public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.KM.OCYEnsemble.Posit
 
 namespace PathLaws.Polymer.OCY
 
+/-- The continuous ensemble rows indexed by strictly positive time. -/
 abbrev EnsemblePaths (N : ℕ) := Fin (N + 1) → C(PositiveTime, ℝ)
 
 end PathLaws.Polymer.OCY

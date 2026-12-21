@@ -22,7 +22,8 @@ open MeasureTheory Set
 
 namespace PathLaws.Polymer.SemiDiscrete
 
-def boundary_domain (B : Environment) (β : InverseTemperature) (n : ℤ)
+/-- The admissible boundary level and integrability condition at terminal time `y`. -/
+def boundaryDomain (B : Environment) (β : InverseTemperature) (n : ℤ)
     (f : ℝ → ℝ) (y : ℝ) : Prop :=
   -1 ≤ n ∧ ∀ hn : 0 ≤ n,
     Integrable (boundaryWeight B β n hn f y)

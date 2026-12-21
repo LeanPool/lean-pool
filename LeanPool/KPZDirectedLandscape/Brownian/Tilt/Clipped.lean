@@ -91,7 +91,7 @@ private theorem clipped_increment {n : ℕ} {p : Fin (n + 1) → ℝ} (hp : Mono
         rw [hextRight _ hs, hextRight _ hc]
         simp [clippedSlope, hiZ, hiR]
 
-private theorem map_clipped_cells {W : PathLaw} (hW : is_two_sided_wiener₂ W)
+private theorem map_clipped_cells {W : PathLaw} (hW : isTwoSidedWiener₂ W)
     {n : ℕ} {p : Fin (n + 1) → ℝ} (hp : Monotone p)
     {R : ℝ≥0} {l z r : Fin (n + 1)} (hl : p l = -(R : ℝ)) (hz : p z = 0)
     (hr : p r = R) (hlz : l ≤ z) (mLeft mRight : ℝ) :
@@ -154,7 +154,7 @@ private theorem clipped_cell_weights {n : ℕ} {p : Fin (n + 1) → ℝ} (hp : M
   congr 2
   ring
 
-theorem map_addClippedDrifts_eq_withDensity {W : PathLaw} (hW : is_two_sided_wiener₂ W)
+theorem map_addClippedDrifts_eq_withDensity {W : PathLaw} (hW : isTwoSidedWiener₂ W)
     (R : ℝ≥0) (mLeft mRight : ℝ) :
     (W : Measure C(ℝ, ℝ)).map (addClippedDrifts R mLeft mRight) =
       (W : Measure C(ℝ, ℝ)).withDensity (fun f =>

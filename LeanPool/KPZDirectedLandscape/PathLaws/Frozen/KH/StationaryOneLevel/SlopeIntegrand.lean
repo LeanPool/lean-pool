@@ -26,6 +26,7 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The derivative of the scaled mollifier multiplied by the shifted environmental row. -/
 noncomputable def slopeIntegrand (φ : ℝ → ℝ) (ε : PositiveReal)
     (B : Environment) (i : Fin 2) (t z : ℝ) : ℝ :=
   (ε.val⁻¹) ^ 2 * deriv φ ((t - z) / ε.val) * B i z

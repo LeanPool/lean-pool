@@ -27,6 +27,7 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The level-zero horizontal free-energy increment after the corner at `c`. -/
 noncomputable def bottomProcess {β : PositiveReal} {φ : ℝ → ℝ} (M : Model β φ) (c : ℝ) (s : ℝ≥0) : ℝ
   :=
   F M 0 (c + s.val) 0 - F M 0 c 0

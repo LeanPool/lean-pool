@@ -19,6 +19,7 @@ namespace PathLaws
 open Set
 open scoped NNReal
 
+/-- The spatial derivative of the real test function as a continuous linear map. -/
 noncomputable def C12Function.gradient {ι : Type*} [Fintype ι] {T : ℝ≥0}
     (F : C12Function ι T) (u : Set.Iic T) (x : EuclideanSpace ℝ ι) :
     EuclideanSpace ℝ ι →L[ℝ] ℝ :=

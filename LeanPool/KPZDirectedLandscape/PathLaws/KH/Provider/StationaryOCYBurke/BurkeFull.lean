@@ -38,7 +38,7 @@ theorem burke_full_provider (n : ℕ+) (β : PositiveReal)
     (hind : iIndepFun (fun i => fun M : Model β n.val => M.val i) P)
     (x : DownRightPath n) :
     iIndepFun (pathOutput x) P ∧
-      (∀ k, is_standard_brownian_on (horizontalInterval x k) (fun s M => horizontal M x k s) P) ∧
+      (∀ k, isStandardBrownianOn (horizontalInterval x k) (fun s M => horizontal M x k s) P) ∧
       (∀ i, HasLaw (fun M => G M (x.val i) i) (gammaMeasure β.val⁻¹ (β.val ^ 2)⁻¹) P) ∧
       (∀ᵐ M ∂P, ∀ k, Continuous (horizontal M x k)) := by
   exact BF.burke_full_of_deps BF.corner_product_law n β P hB hind x

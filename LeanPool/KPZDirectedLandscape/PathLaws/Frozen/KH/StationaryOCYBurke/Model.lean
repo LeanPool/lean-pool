@@ -28,7 +28,8 @@ open scoped NNReal ENNReal
 
 namespace PathLaws.StationaryOCY
 
-abbrev Model (β : PositiveReal) (n : ℕ) := {B : Environment n // integral_domain β B}
+/-- An environment admitting all the stationary partition integrals at temperature `β`. -/
+abbrev Model (β : PositiveReal) (n : ℕ) := {B : Environment n // integralDomain β B}
 
 end PathLaws.StationaryOCY
 

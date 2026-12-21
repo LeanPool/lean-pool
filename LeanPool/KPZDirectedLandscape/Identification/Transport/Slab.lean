@@ -16,7 +16,7 @@ public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.ContinuumLandsc
 # Two-time spatial slices: host and DOV
 
 The host reads a field `K` between times `s < t` as the sheet `(x, y) ↦ K(x, s; y, t)`
-(the map inside `increment_independent`, and `fieldAt`). DOV reads a landscape `g` between
+(the map inside `incrementIndependent`, and `fieldAt`). DOV reads a landscape `g` between
 times `s < t` as `continuumLandscapeSlab s t`. Under `dovToField` the two readings agree.
 -/
 
@@ -33,11 +33,11 @@ open KPZDirectedLandscape PathLaws.DL PathLaws.DL.Draft
   ⟨fun z => ⟨(z.1, s, z.2, t), hst⟩, by fun_prop⟩
 
 /-- The host's two-time spatial slice of a field, `(x, y) ↦ K(x, s; y, t)`. This is the map
-inside `increment_independent`. -/
+inside `incrementIndependent`. -/
 @[expose] def fieldSlab (s t : ℝ) (hst : s < t) : C(Field, C(ℝ × ℝ, ℝ)) :=
   ContinuousMap.compRightContinuousMap ℝ (slabPoint s t hst)
 
-/-- The slice in the inline form used by `increment_independent`. -/
+/-- The slice in the inline form used by `incrementIndependent`. -/
 theorem fieldSlab_eq_comp (s t : ℝ) (hst : s < t) (K : Field) :
     fieldSlab s t hst K = K.comp ⟨fun z => ⟨(z.1, s, z.2, t), hst⟩, by fun_prop⟩ :=
   rfl

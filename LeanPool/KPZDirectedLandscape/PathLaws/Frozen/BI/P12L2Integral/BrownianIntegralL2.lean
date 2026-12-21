@@ -19,6 +19,7 @@ namespace PathLaws
 open MeasureTheory Set
 open scoped NNReal ENNReal
 
+/-- The `L²` Brownian stochastic integral obtained by extending the elementary integral. -/
 noncomputable def brownianIntegralL2
     {Ω ι : Type*} {mΩ : MeasurableSpace Ω} [Fintype ι] [DecidableEq ι]
     {ℱ : Filtration ℝ≥0 mΩ} {T : ℝ≥0} {P : Measure Ω}

@@ -22,6 +22,7 @@ open scoped Topology ENNReal NNReal ContDiff
 
 namespace PathLaws.StationaryOneLevel
 
+/-- Cutoff scales strictly larger than `A + 1`. -/
 abbrev CutoffScale (A : ℝ≥0) := {L : ℝ // (A : ℝ) + 1 < L}
 
 end PathLaws.StationaryOneLevel

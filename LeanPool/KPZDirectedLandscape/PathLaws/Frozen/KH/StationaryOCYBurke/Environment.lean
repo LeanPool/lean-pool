@@ -25,6 +25,7 @@ open scoped NNReal ENNReal
 
 namespace PathLaws.StationaryOCY
 
+/-- The `n + 1` continuous real paths specifying the stationary environment. -/
 abbrev Environment (n : ℕ) := Fin (n + 1) → C(ℝ, ℝ)
 
 end PathLaws.StationaryOCY

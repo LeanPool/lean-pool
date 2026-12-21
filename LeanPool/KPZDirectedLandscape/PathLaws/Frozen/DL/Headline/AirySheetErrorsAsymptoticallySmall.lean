@@ -22,6 +22,7 @@ open scoped Topology
 
 namespace PathLaws.DL.Draft
 
+/-- The measurability and asymptotic smallness condition for the Airy sheet coupling errors. -/
 def AirySheetErrorsAsymptoticallySmall {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) (o : ℕ → Ω → C(ℝ × ℝ, ℝ)) : Prop :=
   (∀ n, Measurable (o n)) ∧

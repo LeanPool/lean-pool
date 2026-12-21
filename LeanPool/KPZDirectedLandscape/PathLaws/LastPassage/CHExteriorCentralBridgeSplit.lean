@@ -49,7 +49,7 @@ theorem measurable_ch_bridge_exterior_central_observation
 -- Move the middle factor to the end without changing any of the other coordinates.
 private theorem regroup_four {A B C D : Type*} [MeasurableSpace A] [MeasurableSpace B]
     [MeasurableSpace C] [MeasurableSpace D] (μ : Measure A) (ν : Measure B)
-    (ρ : Measure C) (ξ : Measure D) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
+    (ρ : Measure C) (ξ : Measure D) [IsProbabilityMeasure ν]
     [IsProbabilityMeasure ρ] [IsProbabilityMeasure ξ] :
     (μ.prod (ν.prod (ρ.prod ξ))).map
       (fun z => ((z.1, (z.2.1, z.2.2.2)), z.2.2.1)) =

@@ -27,6 +27,7 @@ open scoped BigOperators ENNReal NNReal Topology
 namespace KPZDirectedLandscape.TASEP
 
 open Classical in
+/-- The packed TASEP finite-dimensional height distribution at the scaled observation points. -/
 noncomputable def packedCdf {k m : ℕ} (h : PackedWedge k) (ε t : Positive)
     (ξ a : Fin m → ℝ) : ℝ :=
   (law ⟨2 * t.val / (ε.val * Real.sqrt ε.val), by

@@ -20,6 +20,7 @@ universe u v
 
 namespace PathLaws
 
+/-- Evaluate the path at time `a * x` and multiply its height by `c`. -/
 noncomputable def rescaleBrownianPath (a c : ℝ) (w : C(ℝ, ℝ)) : C(ℝ, ℝ) where
   toFun x := c * w (a * x)
   continuous_toFun := continuous_const.mul

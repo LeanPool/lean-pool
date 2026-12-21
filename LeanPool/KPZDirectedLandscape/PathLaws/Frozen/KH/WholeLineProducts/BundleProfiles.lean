@@ -20,6 +20,7 @@ open scoped Topology
 
 namespace PathLaws.WholeLine
 
+/-- Bundle a family of continuous real paths as one continuous path into the product. -/
 def bundleProfiles {ι : Type*} (f : ι → C(ℝ, ℝ)) : C(ℝ, ι → ℝ) :=
   ContinuousMap.piEquiv ℝ (fun _ : ι => ℝ) f
 

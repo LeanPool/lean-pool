@@ -28,6 +28,7 @@ open scoped NNReal ENNReal
 
 namespace PathLaws.StationaryOCY.R
 
+/-- Evaluate the terminally modified environment as a last-passage model. -/
 noncomputable def atZero {α : ℝ} {n : ℕ} (M : Model α n) : LastPassageModel n :=
   ⟨terminalEnvironment α M.val, M.property.2⟩
 

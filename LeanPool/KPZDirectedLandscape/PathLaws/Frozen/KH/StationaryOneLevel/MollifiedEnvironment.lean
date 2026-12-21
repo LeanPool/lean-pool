@@ -28,8 +28,9 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
+/-- Convolve each environmental row with the mollifier at scale `ε`. -/
 noncomputable def mollifiedEnvironment (φ : ℝ → ℝ) (ε : PositiveReal)
-    (B : {B : Environment // smoothing_domain φ ε B}) : Environment :=
+    (B : {B : Environment // smoothingDomain φ ε B}) : Environment :=
   fun i t => ∫ r, smoothingIntegrand φ ε B.val i t r
 
 end PathLaws.StationaryOneLevel

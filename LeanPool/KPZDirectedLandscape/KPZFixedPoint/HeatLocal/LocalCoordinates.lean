@@ -22,6 +22,7 @@ open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.KPZFixedPoint
 
+/-- The centered geometric-walk transition mass embedded as a cell density. -/
 noncomputable def centeredGeometricCell (ε : TASEP.Positive) (n : ℕ) (u v : ℝ) : ℝ :=
   (Real.sqrt ε.val)⁻¹ *
     TASEP.qPower n (-⌊u / Real.sqrt ε.val⌋) (-⌊v / Real.sqrt ε.val⌋ - 2 * (n : ℤ))

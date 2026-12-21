@@ -18,6 +18,7 @@ public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
 
 namespace PathLaws.Queues
 
+/-- A continuous real path taking value zero at the origin. -/
 abbrev PinnedPath := {f : C(ℝ, ℝ) // f 0 = 0}
 
 end PathLaws.Queues

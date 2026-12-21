@@ -22,6 +22,7 @@ namespace PathLaws
 open MeasureTheory Set
 open scoped NNReal ENNReal
 
+/-- The submodule of `L²` time-sample functions represented by predictable elementary processes. -/
 noncomputable def elementaryIntegralDomain
     {Ω : Type*} {mΩ : MeasurableSpace Ω}
     (ℱ : Filtration ℝ≥0 mΩ) (T : ℝ≥0) (P : Measure Ω) :

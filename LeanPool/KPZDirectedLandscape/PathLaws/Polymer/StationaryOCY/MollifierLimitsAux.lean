@@ -153,8 +153,8 @@ theorem abs_log_sub_le {a b c : ℝ} (hc : 0 < c) (ha : c ≤ a) (hb : c ≤ b) 
 change of probability densities; R, `Q_uc`. Integrability is explicit. -/
 theorem bounded_density_test_difference {E : Type*} [MeasurableSpace E]
     (μ : Measure E) (p q g : E → ℝ)
-    (hp : StationaryOneLevel.is_probability_density μ p)
-    (hq : StationaryOneLevel.is_probability_density μ q)
+    (hp : StationaryOneLevel.isProbabilityDensity μ p)
+    (hq : StationaryOneLevel.isProbabilityDensity μ q)
     (hg : Measurable g) (C : ℝ) (hC : ∀ z, |g z| ≤ C) :
     Integrable (fun z => g z * p z) μ ∧ Integrable (fun z => g z * q z) μ ∧
       Integrable (fun z => |p z - q z|) μ ∧
@@ -174,7 +174,7 @@ theorem bounded_density_test_difference {E : Type*} [MeasurableSpace E]
 Z, `eq:Q`, R, `Q_uc`. -/
 theorem Q_is_probability_density {β : PositiveReal} {n : ℕ} (M : Model β n)
     (x : ℝ) (k : Fin (n + 1)) :
-    StationaryOneLevel.is_probability_density (reference β (n - k.val))
+    StationaryOneLevel.isProbabilityDensity (reference β (n - k.val))
       (fun γ => normalization β (n - k.val) * weight β M.val x k γ / Z M x k) := by
   refine ⟨fun γ => div_nonneg (mul_nonneg (inv_nonneg.mpr (pow_nonneg β.property.le _))
     (Real.exp_nonneg _)) (M.property x k).2.le, (Q_probability M x k).1, ?_⟩
@@ -387,7 +387,7 @@ the integral domain instead of introducing an off-domain partition. -/
 noncomputable def mollifiedModel {β : PositiveReal} {n : ℕ} (B : Environment n)
     (A : ℝ) (hA : 0 ≤ A)
     (hb : ∀ i t, |B i t| ≤ A * (1 + |t| ^ (3 / 4 : ℝ)))
-    (φ : ℝ → ℝ) (hφ : StationaryOneLevel.is_mollifier φ)
+    (φ : ℝ → ℝ) (hφ : StationaryOneLevel.isMollifier φ)
     (ε : ℝ≥0) (hε : ε ≤ 1) : Model β n :=
   ⟨mollifiedEnvironment B φ hφ ε, by
     obtain ⟨C, hC, hc⟩ := mollification_polynomial_bound (n := n) φ hφ
@@ -481,7 +481,7 @@ theorem integral_density_error_le_profile_error {β : PositiveReal} {n : ℕ} (M
 
 /-- The compact-kernel convolution is continuous in its input environment; R, `Beps_path`. -/
 theorem continuous_mollifiedEnvironment_input {n : ℕ} (φ : ℝ → ℝ)
-    (hφ : StationaryOneLevel.is_mollifier φ) (ε : ℝ≥0) :
+    (hφ : StationaryOneLevel.isMollifier φ) (ε : ℝ≥0) :
     Continuous (fun B : Environment n => mollifiedEnvironment B φ hφ ε) := by
   apply continuous_pi
   intro i

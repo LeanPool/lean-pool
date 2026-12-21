@@ -26,6 +26,7 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The original environmental row viewed as a continuous real path. -/
 noncomputable def originalPath {β : PositiveReal} {φ : ℝ → ℝ} (M : Model β φ) (i : Fin 2) : C(ℝ,
   ℝ) :=
   ⟨M.val i, M.property.1 i⟩

@@ -21,6 +21,7 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 namespace PathLaws.Queues
 
+/-- The integral of the queue weight up to time `y`. -/
 noncomputable def queueWeightIntegral (β : PositiveTemperature) (p : QueueInput β) (y : ℝ) : ℝ :=
   ∫ x in Set.Iic y, queueWeight β p.1.1 p.1.2 x
 

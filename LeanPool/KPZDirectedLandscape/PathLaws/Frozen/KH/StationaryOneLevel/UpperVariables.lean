@@ -27,6 +27,7 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The increments of the upper process across the supplied intervals. -/
 noncomputable def upperVariables
     {β : PositiveReal} {φ : ℝ → ℝ} {p : ℕ} (M : Model β φ) (c : ℝ) (s t : Fin p → ℝ≥0) :
     Fin p → ℝ := fun r => topProcess M c (t r) - topProcess M c (s r)

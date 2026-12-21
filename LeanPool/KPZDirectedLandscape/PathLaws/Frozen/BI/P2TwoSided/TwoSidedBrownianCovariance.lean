@@ -16,6 +16,7 @@ public import Mathlib.Basic.Real.Basic
 
 namespace PathLaws
 
+/-- The covariance of two-sided standard Brownian motion at real times `x` and `y`. -/
 noncomputable def twoSidedBrownianCovariance (x y : ℝ) : ℝ :=
   (|x| + |y| - |x - y|) / 2
 

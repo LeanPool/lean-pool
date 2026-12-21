@@ -25,6 +25,7 @@ open scoped Topology ENNReal ContDiff
 
 namespace GaussianAnalysis.OneJumpLocalization
 
+/-- The Hilbert space of two real `L²` noise coordinates. -/
 abbrev Noise := PiLp 2 (fun _ : Fin 2 => Lp ℝ 2 (volume : Measure ℝ))
 
 end GaussianAnalysis.OneJumpLocalization

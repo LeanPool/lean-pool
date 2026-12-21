@@ -32,9 +32,9 @@ namespace GaussianAnalysis.GaussianSobolev
 theorem exponential_provider {H Ω : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [CompleteSpace H] [MeasurableSpace Ω] (P : Measure Ω) (W : H → Ω → ℝ)
     (hW : IsIsonormalProcess P W) (f : Ω → ℝ) (D : Ω → H)
-    (hf : has_malliavin_derivative P W f D) (he : MemLp (fun s => Real.exp (f s)) 2 P)
+    (hf : hasMalliavinDerivative P W f D) (he : MemLp (fun s => Real.exp (f s)) 2 P)
     (hDe : MemLp (fun s => Real.exp (f s) • D s) 2 P) :
-    has_malliavin_derivative P W (fun s => Real.exp (f s))
+    hasMalliavinDerivative P W (fun s => Real.exp (f s))
       (fun s => Real.exp (f s) • D s) := by
   let r (n : ℕ) : ℝ := ((n : ℝ) + 1)⁻¹
   have hr (n : ℕ) : 0 < r n := by dsimp [r]; positivity
@@ -65,7 +65,7 @@ theorem exponential_provider {H Ω : Type*} [NormedAddCommGroup H] [InnerProduct
     apply (div_le_div_iff₀ (hp n x) (hr n)).mpr
     simp only [one_mul]
     linarith only [show 0 ≤ r n * Real.exp x from by positivity]
-  have hn (n : ℕ) : has_malliavin_derivative P W (fun s => q n (f s)) (fun s => deriv (q n) (f s) •
+  have hn (n : ℕ) : hasMalliavinDerivative P W (fun s => q n (f s)) (fun s => deriv (q n) (f s) •
     D s) :=
     scalar_chain P W hW f D hf (q n) (hq n) ⟨(r n)⁻¹, fun x => by
       rw [Real.norm_of_nonneg (hdb n x).1]; exact (hdb n x).2.2⟩
@@ -157,9 +157,9 @@ closure; pinned ZH-E6 §7.5, (15). -/
 theorem logarithm_provider {H Ω : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [CompleteSpace H] [MeasurableSpace Ω] (P : Measure Ω) (W : H → Ω → ℝ)
     (hW : IsIsonormalProcess P W) (f : Ω → ℝ) (D : Ω → H)
-    (hf : has_malliavin_derivative P W f D) (hp : ∀ᵐ s ∂P, 0 < f s)
+    (hf : hasMalliavinDerivative P W f D) (hp : ∀ᵐ s ∂P, 0 < f s)
     (hl : MemLp (fun s => Real.log (f s)) 2 P) (hDl : MemLp (fun s => (f s)⁻¹ • D s) 2 P) :
-    has_malliavin_derivative P W (fun s => Real.log (f s)) (fun s => (f s)⁻¹ • D s) := by
+    hasMalliavinDerivative P W (fun s => Real.log (f s)) (fun s => (f s)⁻¹ • D s) := by
   have := hW.2.1.isProbabilityMeasure
   let r (n : ℕ) : ℝ := ((n : ℝ) + 1)⁻¹
   have hr (n : ℕ) : 0 < r n := by dsimp [r]; positivity
@@ -169,7 +169,7 @@ theorem logarithm_provider {H Ω : Type*} [NormedAddCommGroup H] [InnerProductSp
     tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)
   -- Apply the bounded-derivative chain rule to global extensions of the shifted logarithm.
   choose q hq hqb hqp using fun n => log_regularization (r n) (hr n)
-  have hn (n : ℕ) : has_malliavin_derivative P W (fun s => q n (f s)) (fun s => deriv (q n) (f s) •
+  have hn (n : ℕ) : hasMalliavinDerivative P W (fun s => q n (f s)) (fun s => deriv (q n) (f s) •
     D s) :=
     scalar_chain P W hW f D hf (q n) (hq n) ⟨(r n)⁻¹, fun x => by
       rw [Real.norm_of_nonneg (hqb n x).1]; exact (hqb n x).2⟩
@@ -286,10 +286,10 @@ theorem smooth_bounded_truncations : ∃ a : ℕ → ℝ → ℝ,
 theorem product_provider {H Ω : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [CompleteSpace H] [MeasurableSpace Ω] (P : Measure Ω) (W : H → Ω → ℝ)
     (hW : IsIsonormalProcess P W) (f g : Ω → ℝ) (Df Dg : Ω → H)
-    (hf : has_malliavin_derivative P W f Df) (hg : has_malliavin_derivative P W g Dg)
+    (hf : hasMalliavinDerivative P W f Df) (hg : hasMalliavinDerivative P W g Dg)
     (hp : MemLp (fun s => f s * g s) 2 P)
     (hDp : MemLp (fun s => |g s| * ‖Df s‖ + |f s| * ‖Dg s‖) 2 P) :
-    has_malliavin_derivative P W (fun s => f s * g s)
+    hasMalliavinDerivative P W (fun s => f s * g s)
       (fun s => g s • Df s + f s • Dg s) := by
   classical
   -- Truncate both factors with contractive smooth bounded functions.
@@ -332,7 +332,7 @@ theorem product_provider {H Ω : Type*} [NormedAddCommGroup H] [InnerProductSpac
   let U (s : Ω) := g s • Df s + f s • Dg s
   let G (s : Ω) := |g s| * ‖Df s‖ + |f s| * ‖Dg s‖
   -- The bounded-gradient two-variable chain rule gives the bounded product rule.
-  have hn (n : ℕ) : has_malliavin_derivative P W (fun s => a n (f s) * a n (g s)) (V n) := by
+  have hn (n : ℕ) : hasMalliavinDerivative P W (fun s => a n (f s) * a n (g s)) (V n) := by
     have ht := chain_provider P W hW ![f, g] ![Df, Dg] (fun j => by
       fin_cases j
       · exact hf

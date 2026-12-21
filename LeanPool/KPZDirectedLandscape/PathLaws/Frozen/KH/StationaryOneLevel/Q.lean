@@ -29,6 +29,7 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The one-level jump-time law at full cutoff and zero tilt. -/
 noncomputable def Q {β : PositiveReal} {φ : ℝ → ℝ} (M : Model β φ) (ε : ℝ≥0) (x : ℝ) (k : Fin 2) :
   Measure ℝ :=
   truncatedQ M ε x k fullCutoff (zeroTilt β)

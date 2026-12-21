@@ -19,6 +19,7 @@ namespace PathLaws
 open Set
 open scoped NNReal
 
+/-- The second spatial Fréchet derivative at a specified time and point. -/
 noncomputable def spatialHessian {ι : Type*} [Fintype ι] {T : ℝ≥0}
     (F : {F : Set.Iic T → EuclideanSpace ℝ ι → ℝ // IsSpatialC2 F})
     (u : Set.Iic T) (x : EuclideanSpace ℝ ι) :

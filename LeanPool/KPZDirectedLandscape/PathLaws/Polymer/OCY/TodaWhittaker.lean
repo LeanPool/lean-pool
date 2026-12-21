@@ -75,7 +75,7 @@ theorem whittaker_weight_integrable (N : ℕ) (x : TodaState N)
 /-- O'Connell, equation `if`: the positive Whittaker integral has a unique
 guarded value at every last row. -/
 theorem existsUnique_whittaker_value (N : ℕ) (x : TodaState N) :
-    ∃! r : ℝ, whittaker_value N x r := by
+    ∃! r : ℝ, whittakerValue N x r := by
   -- The exponential tail bound supplies the integral certificate.
   have hi : Integrable (fun u : TriangleCoordinates N =>
       Real.exp (-whittakerEnergy N x u)) := by
@@ -89,7 +89,7 @@ theorem existsUnique_whittaker_value (N : ℕ) (x : TodaState N) :
 /-- O'Connell, equation `if`: the unique positive guarded Whittaker values
 form a continuous function of the fixed last row. -/
 theorem exists_continuous_whittaker_values (N : ℕ) :
-    ∃ ψ : TodaState N → ℝ, (∀ x, whittaker_value N x (ψ x)) ∧ Continuous ψ := by
+    ∃ ψ : TodaState N → ℝ, (∀ x, whittakerValue N x (ψ x)) ∧ Continuous ψ := by
   -- Select values only after proving their existence and uniqueness everywhere.
   choose ψ hψ using fun x => (existsUnique_whittaker_value N x).exists
   refine ⟨ψ, hψ, ?_⟩
@@ -169,7 +169,7 @@ theorem whittaker_weight_derivatives_locally_dominated (N : ℕ) (n : ℕ) (x : 
 /-- O'Connell, equation `if`: the unique positive guarded Whittaker values
 form a smooth function of the fixed last row. -/
 theorem exists_smooth_whittaker_values (N : ℕ) :
-    ∃ ψ : TodaState N → ℝ, (∀ x, whittaker_value N x (ψ x)) ∧ ContDiff ℝ ∞ ψ := by
+    ∃ ψ : TodaState N → ℝ, (∀ x, whittakerValue N x (ψ x)) ∧ ContDiff ℝ ∞ ψ := by
   choose ψ hψ using fun x => (existsUnique_whittaker_value N x).exists
   refine ⟨ψ, hψ, ?_⟩
   have heq : ψ = fun x => ∫ u : TriangleCoordinates N, Real.exp (-whittakerEnergy N x u) :=
@@ -187,7 +187,7 @@ theorem exists_smooth_whittaker_values (N : ℕ) :
 the integral of the corresponding derivative of the triangular weight.
 Every derivative integrand is integrable. -/
 theorem whittaker_values_iteratedFDeriv (N : ℕ) (ψ : TodaState N → ℝ)
-    (hψ : ∀ x, whittaker_value N x (ψ x)) :
+    (hψ : ∀ x, whittakerValue N x (ψ x)) :
     (∀ (n : ℕ) (x : TodaState N), Integrable (fun u : TriangleCoordinates N =>
       iteratedFDeriv ℝ n (fun y => Real.exp (-whittakerEnergy N y u)) x)) ∧
       ∀ (n : ℕ) (x : TodaState N), iteratedFDeriv ℝ n ψ x =
@@ -321,8 +321,8 @@ theorem whittaker_energy_succ_split (N : ℕ) (x : TodaState (N + 1))
 rank is the zero-drift link integral of the guarded values at the preceding
 rank. The outer integral is integrable, including when the lower triangle is empty. -/
 theorem whittaker_value_succ_integral (N : ℕ) (x : TodaState (N + 1))
-    (ψ : TodaState N → ℝ) (hψ : ∀ y, whittaker_value N y (ψ y))
-    (r : ℝ) (hr : whittaker_value (N + 1) x r) :
+    (ψ : TodaState N → ℝ) (hψ : ∀ y, whittakerValue N y (ψ y))
+    (r : ℝ) (hr : whittakerValue (N + 1) x r) :
     Integrable (fun y : TodaState N => Real.exp (-(∑ i : Fin (N + 1),
       (Real.exp (y i - x i.castSucc) + Real.exp (x i.succ - y i)))) * ψ y) ∧
       r = ∫ y : TodaState N, Real.exp (-(∑ i : Fin (N + 1),
@@ -360,15 +360,15 @@ theorem whittaker_value_succ_integral (N : ℕ) (x : TodaState (N + 1))
 /-- O'Connell, equation `if`: Lean rank zero is the one-coordinate case,
 whose zero-drift Whittaker value is one. -/
 theorem whittaker_value_zero_iff (x : TodaState 0) (r : ℝ) :
-    whittaker_value 0 x r ↔ r = 1 := by
+    whittakerValue 0 x r ↔ r = 1 := by
   let : ∀ a : (Σ k : Fin 0, Fin (k.1 + 1)), IsProbabilityMeasure (volume : Measure ℝ) :=
     fun a => Fin.elim0 a.1
   have : IsProbabilityMeasure (volume : Measure (TriangleCoordinates 0)) := by
     change IsProbabilityMeasure (Measure.pi fun _ : Σ k : Fin 0, Fin (k.1 + 1) => (volume : Measure
       ℝ))
     infer_instance
-  have hvalue : whittaker_value 0 x 1 := by
-    simp only [whittaker_value, whittakerEnergy, Finset.univ_eq_empty, Finset.sum_empty,
+  have hvalue : whittakerValue 0 x 1 := by
+    simp only [whittakerValue, whittakerEnergy, Finset.univ_eq_empty, Finset.sum_empty,
       neg_zero, Real.exp_zero, integrable_const, integral_const, probReal_univ,
       smul_eq_mul, one_mul, zero_lt_one, and_self]
   constructor

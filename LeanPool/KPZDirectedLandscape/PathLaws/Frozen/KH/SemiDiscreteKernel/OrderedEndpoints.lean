@@ -18,6 +18,7 @@ open Set
 
 namespace PathLaws.Polymer.SemiDiscrete
 
+/-- An ordered pair of real endpoints for the interval of allowed jump times. -/
 abbrev OrderedEndpoints := {xy : ℝ × ℝ // xy.1 ≤ xy.2}
 
 end PathLaws.Polymer.SemiDiscrete

@@ -121,11 +121,11 @@ theorem last_passage_energy_drop {n : ℕ} (B : Environment (n + 1)) (x : ℝ)
 /-- The upper environment retains every integral and supremum guard;
 Z, `eq:shifted-zero-temperature-limit`. -/
 theorem domain_drop {n : ℕ} (M : R.Model 1 (n + 1)) :
-    zero_temperature_domain 1 (dropEnvironment M.val) := by
-  have hM : (∀ β : PositiveReal, integral_domain β M.val) ∧
-      last_passage_domain M.val := by
-    simpa only [zero_temperature_domain, terminalEnvironment_one] using M.property
-  rw [zero_temperature_domain, terminalEnvironment_one]
+    zeroTemperatureDomain 1 (dropEnvironment M.val) := by
+  have hM : (∀ β : PositiveReal, integralDomain β M.val) ∧
+      lastPassageDomain M.val := by
+    simpa only [zeroTemperatureDomain, terminalEnvironment_one] using M.property
+  rw [zeroTemperatureDomain, terminalEnvironment_one]
   constructor
   · intro β x i
     -- The reference dimension and the partition integral are unchanged.
@@ -203,7 +203,6 @@ theorem joint_environment_law_drop {n : ℕ} (P : Measure (R.Model 1 (n + 1))) :
 /-- Each retained path remains Brownian under the relabeled law;
 Z, `eq:shifted-zero-temperature-limit`. -/
 theorem brownian_drop {n : ℕ} (P : Measure (R.Model 1 (n + 1)))
-    [IsProbabilityMeasure P]
     (hB : ∀ i, IsTwoSidedBrownianReal (fun M => M.val i) P) :
     ∀ i, IsTwoSidedBrownianReal (fun M : R.Model 1 n => M.val i)
       (P.map dropModel) := by

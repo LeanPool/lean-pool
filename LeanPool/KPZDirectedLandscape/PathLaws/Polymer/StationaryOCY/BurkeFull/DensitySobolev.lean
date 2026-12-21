@@ -36,7 +36,7 @@ theorem hamiltonian_sobolev {β : PositiveReal} {n : ℕ}
     (hEnv : ∀ i t, W (PiLp.single 2 i (φ.intervalTest ⟨ε.val, ε.property.1⟩ t)) =ᵐ[P]
       fun M => (smoothedModel M φ ε).val i t)
     (x : ℝ) (k : Fin (n + 1)) (γ : JumpTimes (n - k.val)) :
-    GaussianSobolev.has_malliavin_derivative P W
+    GaussianSobolev.hasMalliavinDerivative P W
       (fun M => H (smoothedModel M φ ε).val x k γ)
       (fun _ => LocalNoise.loading (φ.intervalTest ⟨ε.val, ε.property.1⟩) x k γ) := by
   have he := LocalNoise.loading_coordinate P W hW (φ.intervalTest ⟨ε.val, ε.property.1⟩)
@@ -54,7 +54,7 @@ theorem cutoff_free_energy_sobolev {β : PositiveReal} {n : ℕ}
     (φ : RealMollifier) (ε : Scale)
     (hEnv : ∀ i t, W (PiLp.single 2 i (φ.intervalTest ⟨ε.val, ε.property.1⟩ t)) =ᵐ[P]
       fun M => (smoothedModel M φ ε).val i t)
-    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (u : Icc (-(A : ℝ)) A)
     (k : Fin (n + 1)) :
     let ν := (reference β (n - k.val)).restrict
@@ -63,10 +63,10 @@ theorem cutoff_free_energy_sobolev {β : PositiveReal} {n : ℕ}
       cutoffWeight (smoothedModel M φ ε) A χ L u k γ
     let e := LocalNoise.loading (φ.intervalTest ⟨ε.val, ε.property.1⟩) u.val k
     ∃ K : ℝ, 0 < K ∧ ∃ D : PolyModel β n → LocalNoise.Noise n,
-      GaussianSobolev.has_malliavin_derivative P W (fun M => F_L M φ ε A χ hχ L u k) D ∧
+      GaussianSobolev.hasMalliavinDerivative P W (fun M => FL M φ ε A χ hχ L u k) D ∧
       (∀ M, ‖D M‖ ≤ K) ∧ ∀ M,
         Integrable (fun γ => w M γ • e γ) ν ∧
-        D M = (Z_L M φ ε A χ hχ L u k).val⁻¹ • ∫ γ, w M γ • e γ ∂ν := by
+        D M = (ZL M φ ε A χ hχ L u k).val⁻¹ • ∫ γ, w M γ • e γ ∂ν := by
   let T : ℝ := 2 * L.val + A
   let V := {γ : JumpTimes (n - k.val) | jump γ (Fin.last (n - k.val)) ≤ T}
   let ν := (reference β (n - k.val)).restrict V
@@ -77,7 +77,7 @@ theorem cutoff_free_energy_sobolev {β : PositiveReal} {n : ℕ}
   let g := LocalNoise.loading (φ.intervalTest ⟨ε.val, ε.property.1⟩) u.val k
   let κ := fun γ : JumpTimes (n - k.val) =>
     StationaryOneLevel.scaledCutoff χ L (u.val + jump γ (Fin.last (n - k.val)))
-  let Z₀ := fun M : PolyModel β n => (Z_L M φ ε A χ hχ L u k).val
+  let Z₀ := fun M : PolyModel β n => (ZL M φ ε A χ hχ L u k).val
   have hL : 0 < L.val := lt_trans (by positivity : (0 : ℝ) < A + 1) L.property
   have hT : 0 ≤ T := by dsimp only [T]; positivity
   let K : ℝ := (2 * (n - k.val : ℕ) + 1) * ((A : ℝ) + T + 1)
@@ -99,7 +99,7 @@ theorem cutoff_free_energy_sobolev {β : PositiveReal} {n : ℕ}
     apply mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr ?_) ha.le
     have h := (le_abs_self _).trans (hH M u γ hγ.1 hγ.2)
     exact (mul_le_mul_of_nonneg_left h β.property.le).trans_eq (by ring)
-  have he : ∀ᵐ γ ∂ν, GaussianSobolev.has_malliavin_derivative P W (e γ)
+  have he : ∀ᵐ γ ∂ν, GaussianSobolev.hasMalliavinDerivative P W (e γ)
       (fun M => (β.val * e γ M) • g γ) := by
     filter_upwards [hgood] with γ hγ
     have hH₀ := hamiltonian_sobolev P W hW φ ε hEnv u.val k γ
@@ -153,7 +153,7 @@ theorem cutoff_free_energy_sobolev {β : PositiveReal} {n : ℕ}
     (Measure.quasiMeasurePreserving_fst.ae hgood).mono fun z hz => heb z.1 hz z.2
   obtain ⟨hF, hD⟩ := normalized_log_mixture_sobolev P W hW ν β.val K β.property hK.le e g κ
     hκ hκb hg.aestronglyMeasurable hgb he hem (fun γ M => mul_nonneg ha.le (Real.exp_nonneg _))
-    hei Z₀ hZ (fun M => (Z_L M φ ε A χ hχ L u k).property) G hG hbound
+    hei Z₀ hZ (fun M => (ZL M φ ε A χ hχ L u k).property) G hG hbound
     (cutoff_log_memLp_two P hB φ ε A χ hχ L u k)
   refine ⟨K, hK, _, hF, fun M => (hD M).2, fun M => ?_⟩
   constructor
@@ -170,15 +170,15 @@ theorem cutoff_free_energy_gradient {β : PositiveReal} {n : ℕ}
     (φ : RealMollifier) (ε : Scale)
     (hEnv : ∀ i t, W (PiLp.single 2 i (φ.intervalTest ⟨ε.val, ε.property.1⟩ t)) =ᵐ[P]
       fun M => (smoothedModel M φ ε).val i t)
-    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (u : Icc (-(A : ℝ)) A)
     (k : Fin (n + 1)) :
     let g := LocalNoise.loading (φ.intervalTest ⟨ε.val, ε.property.1⟩) u.val k
     ∃ K : ℝ, 0 < K ∧ ∃ D : PolyModel β n → LocalNoise.Noise n,
-      GaussianSobolev.has_malliavin_derivative P W (fun M => F_L M φ ε A χ hχ L u k) D ∧
+      GaussianSobolev.hasMalliavinDerivative P W (fun M => FL M φ ε A χ hχ L u k) D ∧
       (∀ M, ‖D M‖ ≤ K) ∧ ∀ M,
-        Integrable g (Q_L M φ ε A χ hχ L u k) ∧
-        D M = ∫ γ, g γ ∂Q_L M φ ε A χ hχ L u k := by
+        Integrable g (QL M φ ε A χ hχ L u k) ∧
+        D M = ∫ γ, g γ ∂QL M φ ε A χ hχ L u k := by
   let g := LocalNoise.loading (φ.intervalTest ⟨ε.val, ε.property.1⟩) u.val k
   obtain ⟨K, hK, D, hD, hDb, hi⟩ := cutoff_free_energy_sobolev P hB W hW φ ε hEnv A χ hχ L u k
   refine ⟨K, hK, D, hD, hDb, fun M => ?_⟩
@@ -204,13 +204,13 @@ theorem cutoff_free_energy_gradient {β : PositiveReal} {n : ℕ}
   have hlaw := cutoff_law_integral_smul (smoothedModel M φ ε) A χ hχ L u k g hwi
   refine ⟨hlaw.1, ?_⟩
   calc
-    D M = (Z_L M φ ε A χ hχ L u k).val⁻¹ •
+    D M = (ZL M φ ε A χ hχ L u k).val⁻¹ •
         ∫ γ in V, (a * w γ) • g γ ∂reference β (n - k.val) := (hi M).2
-    _ = (Z_L M φ ε A χ hχ L u k).val⁻¹ •
+    _ = (ZL M φ ε A χ hχ L u k).val⁻¹ •
         ∫ γ, (a * w γ) • g γ ∂reference β (n - k.val) := by
       rw [setIntegral_eq_integral_of_forall_compl_eq_zero
         (fun γ hγ => by rw [hz γ hγ, mul_zero, zero_smul])]
-    _ = (a / (Z_L M φ ε A χ hχ L u k).val) •
+    _ = (a / (ZL M φ ε A χ hχ L u k).val) •
         ∫ γ, w γ • g γ ∂reference β (n - k.val) := by
       have hs : (∫ γ, (a * w γ) • g γ ∂reference β (n - k.val)) =
           a • ∫ γ, w γ • g γ ∂reference β (n - k.val) := by
@@ -219,7 +219,7 @@ theorem cutoff_free_energy_gradient {β : PositiveReal} {n : ℕ}
       rw [hs, smul_smul]
       apply congrArg (fun r : ℝ => r • ∫ γ, w γ • g γ ∂reference β (n - k.val))
       rw [div_eq_mul_inv, mul_comm a]
-    _ = ∫ γ, g γ ∂Q_L M φ ε A χ hχ L u k := hlaw.2.symm
+    _ = ∫ γ, g γ ∂QL M φ ε A χ hχ L u k := hlaw.2.symm
 
 /-- The multilevel chain rule holds on the common cutoff domain, with a
 polynomial bound on the test and its derivative;
@@ -231,28 +231,28 @@ theorem cutoff_test_sobolev {β : PositiveReal} {n m : ℕ}
     (φ : RealMollifier) (ε : Scale)
     (hEnv : ∀ i t, W (PiLp.single 2 i (φ.intervalTest ⟨ε.val, ε.property.1⟩ t)) =ᵐ[P]
       fun M => (smoothedModel M φ ε).val i t)
-    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (y : Fin m → Icc (-(A : ℝ)) A)
     (k : Fin m → Fin (n + 1)) (f : BoundedGradientTest m) :
     ∃ D : Fin m → PolyModel β n → LocalNoise.Noise n,
-      (∀ j, GaussianSobolev.has_malliavin_derivative P W
-        (fun M => F_L M φ ε A χ hχ L (y j) (k j)) (D j)) ∧
+      (∀ j, GaussianSobolev.hasMalliavinDerivative P W
+        (fun M => FL M φ ε A χ hχ L (y j) (k j)) (D j)) ∧
       (∀ j M, Integrable
         (LocalNoise.loading (φ.intervalTest ⟨ε.val, ε.property.1⟩) (y j).val (k j))
-        (Q_L M φ ε A χ hχ L (y j) (k j)) ∧
+        (QL M φ ε A χ hχ L (y j) (k j)) ∧
         D j M = ∫ γ, LocalNoise.loading (φ.intervalTest ⟨ε.val, ε.property.1⟩) (y j).val (k j) γ
-          ∂Q_L M φ ε A χ hχ L (y j) (k j)) ∧
-      GaussianSobolev.has_malliavin_derivative P W
-        (fun M => f.val (Fvec_L M φ ε A χ hχ L y k))
-        (fun M => ∑ j, testPartial f j (Fvec_L M φ ε A χ hχ L y k) • D j M) ∧
+          ∂QL M φ ε A χ hχ L (y j) (k j)) ∧
+      GaussianSobolev.hasMalliavinDerivative P W
+        (fun M => f.val (FvecL M φ ε A χ hχ L y k))
+        (fun M => ∑ j, testPartial f j (FvecL M φ ε A χ hχ L y k) • D j M) ∧
       ∃ C : ℝ, 0 < C ∧ ∀ M,
-        |f.val (Fvec_L M φ ε A χ hχ L y k)| +
-          ‖∑ j, testPartial f j (Fvec_L M φ ε A χ hχ L y k) • D j M‖ ≤ C * (1 + envelope M) := by
+        |f.val (FvecL M φ ε A χ hχ L y k)| +
+          ‖∑ j, testPartial f j (FvecL M φ ε A χ hχ L y k) • D j M‖ ≤ C * (1 + envelope M) := by
   classical
   choose K hK D hD hDb hGrad using fun j =>
     cutoff_free_energy_gradient P hB W hW φ ε hEnv A χ hχ L (y j) (k j)
   have hchain := GaussianSobolev.chain_provider P W hW
-    (fun j M => F_L M φ ε A χ hχ L (y j) (k j)) D hD f
+    (fun j M => FL M φ ε A χ hχ L (y j) (k j)) D hD f
   obtain ⟨B₀, hB₀⟩ := f.property.2
   let B : ℝ≥0 := ⟨max B₀ 0, le_max_right _ _⟩
   have hfder (v : Fin m → ℝ) : ‖fderiv ℝ f.val v‖ ≤ B := (hB₀ v).trans (le_max_left _ _)
@@ -264,7 +264,7 @@ theorem cutoff_test_sobolev {β : PositiveReal} {n m : ℕ}
   let CD : ℝ := B * ∑ j, K j
   have hCD : 0 ≤ CD := mul_nonneg B.coe_nonneg (Finset.sum_nonneg fun j _ => (hK j).le)
   have hd (M : PolyModel β n) :
-      ‖∑ j, testPartial f j (Fvec_L M φ ε A χ hχ L y k) • D j M‖ ≤ CD := by
+      ‖∑ j, testPartial f j (FvecL M φ ε A χ hχ L y k) • D j M‖ ≤ CD := by
     apply (norm_sum_le _ _).trans
     dsimp only [CD]
     rw [Finset.mul_sum]
@@ -277,12 +277,12 @@ theorem cutoff_test_sobolev {β : PositiveReal} {n m : ℕ}
   have hC₁ : 0 < C₁ := add_pos_of_nonneg_of_pos
     (Finset.sum_nonneg fun j _ => mul_nonneg (inv_pos.mpr β.property).le (hb j).le) zero_lt_one
   have hF (j : Fin m) (M : PolyModel β n) :
-      |F_L M φ ε A χ hχ L (y j) (k j)| ≤ C₁ * (1 + envelope M) := by
+      |FL M φ ε A χ hχ L (y j) (k j)| ≤ C₁ * (1 + envelope M) := by
     have he : 0 ≤ 1 + envelope M := add_nonneg zero_le_one ENNReal.toReal_nonneg
     have hc : β.val⁻¹ * b j ≤ C₁ :=
       (Finset.single_le_sum (fun i _ => mul_nonneg (inv_pos.mpr β.property).le (hb i).le)
         (Finset.mem_univ j)).trans (le_add_of_nonneg_right zero_le_one)
-    rw [F_L, abs_mul, abs_of_pos (inv_pos.mpr β.property)]
+    rw [FL, abs_mul, abs_of_pos (inv_pos.mpr β.property)]
     exact (mul_le_mul_of_nonneg_left (hlog j M) (inv_pos.mpr β.property).le).trans
       (by rw [← mul_assoc]; exact mul_le_mul_of_nonneg_right hc he)
   have hLip : LipschitzWith B f.val := lipschitzWith_of_nnNorm_fderiv_le
@@ -290,11 +290,11 @@ theorem cutoff_test_sobolev {β : PositiveReal} {n m : ℕ}
   let C := B * C₁ + |f.val 0| + CD + 1
   have hC : 0 < C := by dsimp only [C]; positivity
   refine ⟨D, hD, hGrad, hchain, C, hC, fun M => ?_⟩
-  have hv : ‖Fvec_L M φ ε A χ hχ L y k‖ ≤ C₁ * (1 + envelope M) :=
+  have hv : ‖FvecL M φ ε A χ hχ L y k‖ ≤ C₁ * (1 + envelope M) :=
     (pi_norm_le_iff_of_nonneg (mul_nonneg hC₁.le (by positivity))).mpr fun j => by
-      simpa only [Real.norm_eq_abs, Fvec_L] using hF j M
-  have ht := hLip.norm_sub_le (Fvec_L M φ ε A χ hχ L y k) 0
-  have hn := norm_sub_norm_le (f.val (Fvec_L M φ ε A χ hχ L y k)) (f.val 0)
+      simpa only [Real.norm_eq_abs, FvecL] using hF j M
+  have ht := hLip.norm_sub_le (FvecL M φ ε A χ hχ L y k) 0
+  have hn := norm_sub_norm_le (f.val (FvecL M φ ε A χ hχ L y k)) (f.val 0)
   simp only [sub_zero, Real.norm_eq_abs] at ht hn
   have he : 0 ≤ envelope M := ENNReal.toReal_nonneg
   have hm := mul_le_mul_of_nonneg_left hv B.coe_nonneg
@@ -306,31 +306,31 @@ theorem cutoff_test_sobolev {β : PositiveReal} {n m : ℕ}
 Z, the density in `eq:bulk-cancellation`, `eq:terminal-cancellation`. -/
 theorem cutoff_density_exponential {β : PositiveReal} {n : ℕ}
     (M : PolyModel β n) (φ : RealMollifier) (ε : Scale)
-    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (u : Icc (-(A : ℝ)) A)
     (k : Fin (n + 1)) (γ : JumpTimes (n - k.val)) :
     cutoffDensity (smoothedModel M φ ε) A χ hχ L u k γ =
       (normalization β (n - k.val) *
         StationaryOneLevel.scaledCutoff χ L (u.val + jump γ (Fin.last (n - k.val)))) *
-          Real.exp (β.val * (H (smoothedModel M φ ε).val u.val k γ - F_L M φ ε A χ hχ L u k)) := by
-  have hz := (Z_L M φ ε A χ hχ L u k).property
-  unfold F_L
+          Real.exp (β.val * (H (smoothedModel M φ ε).val u.val k γ - FL M φ ε A χ hχ L u k)) := by
+  have hz := (ZL M φ ε A χ hχ L u k).property
+  unfold FL
   rw [mul_sub, ← mul_assoc β.val β.val⁻¹, mul_inv_cancel₀ β.property.ne', one_mul,
     Real.exp_sub, Real.exp_log hz]
-  unfold cutoffDensity cutoffWeight weight Z_L
+  unfold cutoffDensity cutoffWeight weight ZL
   ring
 
 /-- The centered Hamiltonian exponential has a common linear-exponential
 envelope on the finite terminal window; R, `LP_logZRL`, Z, `lem:mollified-ibp`. -/
 theorem centered_exponential_bound {β : PositiveReal} {n : ℕ}
     (φ : RealMollifier) (ε : Scale) (A : ℝ≥0) (χ : ℝ → ℝ)
-    (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (u : Icc (-(A : ℝ)) A)
     (k : Fin (n + 1)) :
     ∃ R c : ℝ, 0 < R ∧ 0 < c ∧
       ∀ (M : PolyModel β n) (γ : JumpTimes (n - k.val)), γ ∈ closedSimplex (n - k.val) →
         jump γ (Fin.last (n - k.val)) ≤ 2 * L.val + A →
-        Real.exp (β.val * (H (smoothedModel M φ ε).val u.val k γ - F_L M φ ε A χ hχ L u k)) ≤
+        Real.exp (β.val * (H (smoothedModel M φ ε).val u.val k γ - FL M φ ε A χ hχ L u k)) ≤
           R * Real.exp (c * envelope M) := by
   have hL : 0 < L.val := lt_trans (by positivity : (0 : ℝ) < A + 1) L.property
   have hT : 0 ≤ 2 * L.val + (A : ℝ) := by positivity
@@ -342,7 +342,7 @@ theorem centered_exponential_bound {β : PositiveReal} {n : ℕ}
   rw [Real.log_mul ha.ne' (Real.exp_pos _).ne', Real.log_exp] at hl
   rw [← Real.exp_add]
   apply Real.exp_le_exp.mpr
-  unfold F_L
+  unfold FL
   rw [mul_sub, ← mul_assoc β.val β.val⁻¹, mul_inv_cancel₀ β.property.ne', one_mul]
   have hh := mul_le_mul_of_nonneg_left ((le_abs_self _).trans (hH M u γ hγ ht)) β.property.le
   linarith only [hl, hh]
@@ -357,17 +357,17 @@ theorem cutoff_density_sobolev {β : PositiveReal} {n : ℕ}
     (φ : RealMollifier) (ε : Scale)
     (hEnv : ∀ i t, W (PiLp.single 2 i (φ.intervalTest ⟨ε.val, ε.property.1⟩ t)) =ᵐ[P]
       fun M => (smoothedModel M φ ε).val i t)
-    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (u : Icc (-(A : ℝ)) A)
     (k : Fin (n + 1)) (D : PolyModel β n → LocalNoise.Noise n)
-    (hF : GaussianSobolev.has_malliavin_derivative P W (fun M => F_L M φ ε A χ hχ L u k) D)
+    (hF : GaussianSobolev.hasMalliavinDerivative P W (fun M => FL M φ ε A χ hχ L u k) D)
     (K : ℝ) (hK : 0 < K) (hDb : ∀ M, ‖D M‖ ≤ K) :
     let ν := (reference β (n - k.val)).restrict
       {γ | jump γ (Fin.last (n - k.val)) ≤ 2 * L.val + A}
     let g := LocalNoise.loading (φ.intervalTest ⟨ε.val, ε.property.1⟩) u.val k
     let ρ := fun γ M => cutoffDensity (smoothedModel M φ ε) A χ hχ L u k γ
     ∃ R b c : ℝ, 0 < R ∧ 0 ≤ b ∧ 0 < c ∧ ∀ᵐ γ ∂ν,
-      GaussianSobolev.has_malliavin_derivative P W (ρ γ)
+      GaussianSobolev.hasMalliavinDerivative P W (ρ γ)
         (fun M => (β.val * ρ γ M) • (g γ - D M)) ∧
       ∀ M, 0 ≤ ρ γ M ∧ ρ γ M ≤ R * Real.exp (c * envelope M) ∧
         ‖(β.val * ρ γ M) • (g γ - D M)‖ ≤ b * ρ γ M := by
@@ -392,7 +392,7 @@ theorem cutoff_density_sobolev {β : PositiveReal} {n : ℕ}
   have hH := hamiltonian_sobolev P W hW φ ε hEnv u.val k γ
   have hY := sobolev_const_mul P W hW (sobolev_sub P W hW hH hF) β.val
   have he : MemLp (fun M => Real.exp
-      (β.val * (H (smoothedModel M φ ε).val u.val k γ - F_L M φ ε A χ hχ L u k))) 2 P :=
+      (β.val * (H (smoothedModel M φ ε).val u.val k γ - FL M φ ε A χ hχ L u k))) 2 P :=
     hG.mono' (Real.continuous_exp.comp_aestronglyMeasurable hY.1.aestronglyMeasurable)
       (Eventually.of_forall fun M => by
         rw [Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
@@ -424,28 +424,28 @@ theorem cutoff_product_sobolev {β : PositiveReal} {n m : ℕ}
     (φ : RealMollifier) (ε : Scale)
     (hEnv : ∀ i t, W (PiLp.single 2 i (φ.intervalTest ⟨ε.val, ε.property.1⟩ t)) =ᵐ[P]
       fun M => (smoothedModel M φ ε).val i t)
-    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (y : Fin m → Icc (-(A : ℝ)) A)
     (k : Fin m → Fin (n + 1)) (f : BoundedGradientTest m) (x : Icc (-(A : ℝ)) A) :
     let ν := (reference β n).restrict {γ | jump γ (Fin.last n) ≤ 2 * L.val + A}
-    let T := fun M => f.val (Fvec_L M φ ε A χ hχ L y k)
+    let T := fun M => f.val (FvecL M φ ε A χ hχ L y k)
     let g := LocalNoise.loading (φ.intervalTest ⟨ε.val, ε.property.1⟩) x.val 0
     let ρ := fun γ M => cutoffDensity (smoothedModel M φ ε) A χ hχ L x 0 γ
     ∃ D : Fin m → PolyModel β n → LocalNoise.Noise n,
       ∃ Dx : PolyModel β n → LocalNoise.Noise n,
-      (∀ j, GaussianSobolev.has_malliavin_derivative P W
-        (fun M => F_L M φ ε A χ hχ L (y j) (k j)) (D j)) ∧
+      (∀ j, GaussianSobolev.hasMalliavinDerivative P W
+        (fun M => FL M φ ε A χ hχ L (y j) (k j)) (D j)) ∧
       (∀ j M, Integrable (LocalNoise.loading (φ.intervalTest ⟨ε.val, ε.property.1⟩) (y j).val (k j))
-        (Q_L M φ ε A χ hχ L (y j) (k j)) ∧
+        (QL M φ ε A χ hχ L (y j) (k j)) ∧
         D j M = ∫ η, LocalNoise.loading (φ.intervalTest ⟨ε.val, ε.property.1⟩) (y j).val (k j) η
-          ∂Q_L M φ ε A χ hχ L (y j) (k j)) ∧
-      GaussianSobolev.has_malliavin_derivative P W (fun M => F_L M φ ε A χ hχ L x 0) Dx ∧
-      (∀ M, Integrable g (Q_L M φ ε A χ hχ L x 0) ∧
-        Dx M = ∫ γ, g γ ∂Q_L M φ ε A χ hχ L x 0) ∧
+          ∂QL M φ ε A χ hχ L (y j) (k j)) ∧
+      GaussianSobolev.hasMalliavinDerivative P W (fun M => FL M φ ε A χ hχ L x 0) Dx ∧
+      (∀ M, Integrable g (QL M φ ε A χ hχ L x 0) ∧
+        Dx M = ∫ γ, g γ ∂QL M φ ε A χ hχ L x 0) ∧
       ∃ G : PolyModel β n → ℝ, MemLp G 2 P ∧ ∀ᵐ γ ∂ν,
-        let DG := fun M => ρ γ M • (∑ j, testPartial f j (Fvec_L M φ ε A χ hχ L y k) • D j M) +
+        let DG := fun M => ρ γ M • (∑ j, testPartial f j (FvecL M φ ε A χ hχ L y k) • D j M) +
           T M • ((β.val * ρ γ M) • (g γ - Dx M))
-        GaussianSobolev.has_malliavin_derivative P W (fun M => T M * ρ γ M) DG ∧
+        GaussianSobolev.hasMalliavinDerivative P W (fun M => T M * ρ γ M) DG ∧
           ∀ M, |T M * ρ γ M| + ‖DG M‖ ≤ G M := by
   obtain ⟨D, hD, hGrad, hT, C, hC, hTb⟩ := cutoff_test_sobolev P hB W hW φ ε hEnv A χ hχ L y k f
   obtain ⟨Kx, hKx, Dx, hDx, hDxb, hDxGrad⟩ :=
@@ -463,9 +463,9 @@ theorem cutoff_product_sobolev {β : PositiveReal} {n m : ℕ}
 quenched law, including exceptional environments; Z, `lem:mollified-ibp`. -/
 theorem cutoff_velocity_integrable {β : PositiveReal} {n : ℕ}
     (M : PolyModel β n) (φ : RealMollifier) (ε : Scale)
-    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (x : Icc (-(A : ℝ)) A) :
-    Integrable (velocityε M φ ε x.val 0) (Q_L M φ ε A χ hχ L x 0) := by
+    Integrable (velocityε M φ ε x.val 0) (QL M φ ε A χ hχ L x 0) := by
   classical
   let T : ℝ := 2 * L.val + A
   have hcont (i : Fin (n + 1)) : Continuous (noiseε M φ ε i) :=
@@ -525,7 +525,7 @@ theorem cutoff_velocity_integrable {β : PositiveReal} {n : ℕ}
 the replica; Z, `lem:mollified-ibp`, before signed Fubini. -/
 theorem cutoff_density_measurable {β : PositiveReal} {n : ℕ}
     (φ : RealMollifier) (ε : Scale) (A : ℝ≥0) (χ : ℝ → ℝ)
-    (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (x : Icc (-(A : ℝ)) A) (k : Fin (n + 1)) :
     Measurable (fun z : PolyModel β n × JumpTimes (n - k.val) =>
       cutoffDensity (smoothedModel z.1 φ ε) A χ hχ L x k z.2) := by
@@ -555,12 +555,12 @@ private theorem integral_density_restrict {Ω : Type*} [MeasurableSpace Ω]
 finite terminal window; Z, `eq:Q`, `lem:mollified-ibp`. -/
 theorem cutoff_integral_density {β : PositiveReal} {n : ℕ}
     (M : PolyModel β n) (φ : RealMollifier) (ε : Scale)
-    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (x : Icc (-(A : ℝ)) A)
-    (k : Fin (n + 1)) (f : JumpTimes (n - k.val) → ℝ) (hf : Integrable f (Q_L M φ ε A χ hχ L x k)) :
+    (k : Fin (n + 1)) (f : JumpTimes (n - k.val) → ℝ) (hf : Integrable f (QL M φ ε A χ hχ L x k)) :
     IntegrableOn (fun γ => cutoffDensity (smoothedModel M φ ε) A χ hχ L x k γ * f γ)
       {γ | jump γ (Fin.last (n - k.val)) ≤ 2 * L.val + A} (reference β (n - k.val)) ∧
-    (∫ γ, f γ ∂Q_L M φ ε A χ hχ L x k) =
+    (∫ γ, f γ ∂QL M φ ε A χ hχ L x k) =
       ∫ γ in {γ | jump γ (Fin.last (n - k.val)) ≤ 2 * L.val + A},
         cutoffDensity (smoothedModel M φ ε) A χ hχ L x k γ * f γ ∂reference β (n - k.val) := by
   have hn := (cutoff_probability (smoothedModel M φ ε) A χ hχ L x k).1

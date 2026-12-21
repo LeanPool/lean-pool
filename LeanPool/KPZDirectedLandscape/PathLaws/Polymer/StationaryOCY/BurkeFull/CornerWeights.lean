@@ -62,11 +62,11 @@ Z, `rem:Stein-operators`. -/
 noncomputable def tensor {d n : ℕ} (U : Set (Fin d → ℝ)) (V : Fin n → Set ℝ)
     (j : Fin n)
     (h : ((Fin d → ℝ) × ({i : Fin n // i ≠ j} → ℝ)) → ℝ)
-    (hh : is_compact_c1_test
+    (hh : isCompactC1Test
       (U ×ˢ coordinateDomain (fun i : {i : Fin n // i ≠ j} => V i.val)) h)
-    (f : ℝ → ℝ) (hf : is_compact_c1_test (V j) f) :
+    (f : ℝ → ℝ) (hf : isCompactC1Test (V j) f) :
     {T : ((Fin d → ℝ) × (Fin n → ℝ)) → ℝ //
-      is_compact_c1_test (U ×ˢ coordinateDomain V) T} := by
+      isCompactC1Test (U ×ˢ coordinateDomain V) T} := by
   let e := split (d := d) j
   let T := fun w : ((Fin d → ℝ) × ({i : Fin n // i ≠ j} → ℝ)) × ℝ =>
     h w.1 * f w.2
@@ -97,9 +97,9 @@ Z, `rem:Stein-operators`. -/
 theorem tensor_partial {d n : ℕ} (U : Set (Fin d → ℝ)) (V : Fin n → Set ℝ)
     (j : Fin n)
     (h : ((Fin d → ℝ) × ({i : Fin n // i ≠ j} → ℝ)) → ℝ)
-    (hh : is_compact_c1_test
+    (hh : isCompactC1Test
       (U ×ˢ coordinateDomain (fun i : {i : Fin n // i ≠ j} => V i.val)) h)
-    (f : ℝ → ℝ) (hf : is_compact_c1_test (V j) f)
+    (f : ℝ → ℝ) (hf : isCompactC1Test (V j) f)
     (z : (Fin d → ℝ) × (Fin n → ℝ)) :
     fderiv ℝ (tensor U V j h hh f hf).val z (0, Pi.single j 1) =
       h (coordinateComplement j z) * deriv f (z.2 j) := by
@@ -226,12 +226,12 @@ theorem weighted_gaussian {d n : ℕ} (U : Set (Fin d → ℝ)) (V : Fin n → S
     (μ : Measure ((Fin d → ℝ) × (Fin n → ℝ))) [IsFiniteMeasure μ]
     (j : Fin n) (v : ℝ≥0) (hV : V j = univ)
     (hFirst : Integrable (fun z => z.2 j) μ)
-    (hstein : ∀ T, is_compact_c1_test (U ×ˢ coordinateDomain V) T →
+    (hstein : ∀ T, isCompactC1Test (U ×ˢ coordinateDomain V) T →
       Integrable (fun z => z.2 j * T z) μ ∧
       Integrable (fun z => fderiv ℝ T z (0, Pi.single j 1)) μ ∧
       (∫ z, z.2 j * T z ∂μ) = (v : ℝ) * ∫ z, fderiv ℝ T z (0, Pi.single j 1) ∂μ)
     (h : ((Fin d → ℝ) × ({i : Fin n // i ≠ j} → ℝ)) → ℝ)
-    (hh : is_compact_c1_test
+    (hh : isCompactC1Test
       (U ×ˢ coordinateDomain (fun i : {i : Fin n // i ≠ j} => V i.val)) h)
     (hn : ∀ z, 0 ≤ h z) :
     Integrable (fun z => h (coordinateComplement j z)) μ ∧
@@ -263,9 +263,9 @@ theorem weighted_gaussian {d n : ℕ} (U : Set (Fin d → ℝ)) (V : Fin n → S
     simpa only [hwr, id_eq] using
       hFirst.bdd_mul hhM.aestronglyMeasurable (.of_forall fun z => hB _)
   -- Product tests supply the finite weighted measure's scalar Stein identity.
-  have hρStein : satisfies_compact_stein_identity id 0 v ρ := by
+  have hρStein : satisfiesCompactSteinIdentity id 0 v ρ := by
     intro f hf hfc
-    have hft : is_compact_c1_test (V j) f := ⟨hf, hfc, by rw [hV]; exact subset_univ _⟩
+    have hft : isCompactC1Test (V j) f := ⟨hf, hfc, by rw [hV]; exact subset_univ _⟩
     let T := tensor U V j h hh f hft
     obtain ⟨hL, hD, he⟩ := hstein T.val T.property
     have hLP : Integrable (fun z => (w z : ℝ) * ((Y z - 0) * f (Y z))) μ :=
@@ -303,12 +303,12 @@ theorem weighted_gamma {d n : ℕ} (U : Set (Fin d → ℝ)) (V : Fin n → Set 
     (μ : Measure ((Fin d → ℝ) × (Fin n → ℝ))) [IsFiniteMeasure μ]
     (j : Fin n) (a r : ℝ) (ha : 0 < a) (hr : 0 < r) (hV : V j = Ioi 0)
     (hpos : ∀ᵐ z ∂μ, 0 < z.2 j)
-    (hstein : ∀ T, is_compact_c1_test (U ×ˢ coordinateDomain V) T →
+    (hstein : ∀ T, isCompactC1Test (U ×ˢ coordinateDomain V) T →
       Integrable (fun z => z.2 j * fderiv ℝ T z (0, Pi.single j 1) +
         (a - r * z.2 j) * T z) μ ∧
       (∫ z, z.2 j * fderiv ℝ T z (0, Pi.single j 1) + (a - r * z.2 j) * T z ∂μ) = 0)
     (h : ((Fin d → ℝ) × ({i : Fin n // i ≠ j} → ℝ)) → ℝ)
-    (hh : is_compact_c1_test
+    (hh : isCompactC1Test
       (U ×ˢ coordinateDomain (fun i : {i : Fin n // i ≠ j} => V i.val)) h)
     (hn : ∀ z, 0 ≤ h z) :
     Integrable (fun z => h (coordinateComplement j z)) μ ∧
@@ -338,9 +338,9 @@ theorem weighted_gamma {d n : ℕ} (U : Set (Fin d → ℝ)) (V : Fin n → Set 
       measurableSet_Ioi).mpr
       ((withDensity_absolutelyContinuous μ _).ae_le hpos)
   -- The combined Gamma operator is transported as one integrable function.
-  have hρStein : satisfies_gamma_stein_identity ρ a r := by
+  have hρStein : satisfiesGammaSteinIdentity ρ a r := by
     intro f hf
-    have hft : is_compact_c1_test (V j) f := by rw [hV]; exact hf
+    have hft : isCompactC1Test (V j) f := by rw [hV]; exact hf
     let T := tensor U V j h hh f hft
     obtain ⟨_, he⟩ := hstein T.val T.property
     have hscalar := integrable_gamma_stein_test ρ a r f hf

@@ -31,10 +31,12 @@ namespace KPZDirectedLandscape.KPZFixedPoint
 
 open TASEP
 
+/-- The discrete walk heights sampled at the times associated with the wedge peaks. -/
 noncomputable def packedPeakHeights {k : ℕ} (h : PackedWedge k) (ε : Positive)
     (z : ℝ) (w : ℕ → ℕ) (i : Fin (k + 1)) : ℝ :=
   z - Real.sqrt ε.val * geometricPrefix (packedPeakIndex h ε i) w
 
+/-- The continuum Gaussian heights at the reflected wedge peaks. -/
 noncomputable def gaussianPeakHeights {k : ℕ} (h : PackedWedge k) (z : ℝ)
     (w : (packedReflectionWedge h (h.time 0)).sites → ℝ) (i : Fin (k + 1)) : ℝ :=
   z + gridBrownian (packedReflectionWedge h (h.time 0)).sites w (packedReflectedLabel h i)
@@ -299,10 +301,12 @@ theorem tendsto_packedPeakHeights_test {k : ℕ} (h : PackedWedge k) (z : ℝ)
   intro j _
   split_ifs <;> simp only [W, a, n, mul_zero]
 
+/-- The joint law of the discrete heights at the wedge peaks. -/
 noncomputable def packedPeakLaw {k : ℕ} (h : PackedWedge k) (z : ℝ) (ε : Positive) :
     ProbabilityMeasure (Fin (k + 1) → ℝ) :=
   ProbabilityMeasure.map ⟨geometricSequence, inferInstance⟩ (packedPeakHeights h ε z)
 
+/-- The joint law of the Gaussian heights at the wedge peaks. -/
 noncomputable def gaussianPeakLaw {k : ℕ} (h : PackedWedge k) (z : ℝ) :
     ProbabilityMeasure (Fin (k + 1) → ℝ) := by
   let g := packedReflectionWedge h (h.time 0)

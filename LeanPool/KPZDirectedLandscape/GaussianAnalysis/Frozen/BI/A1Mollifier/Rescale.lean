@@ -20,6 +20,7 @@ noncomputable section
 
 namespace GaussianAnalysis.RealMollifier
 
+/-- Scale the real mollifier by `ε`, preserving its integral. -/
 def rescale (φ : RealMollifier) (ε : {a : ℝ // 0 < a}) (x : ℝ) : ℝ :=
   (ε : ℝ)⁻¹ * φ.toFun (x / (ε : ℝ))
 

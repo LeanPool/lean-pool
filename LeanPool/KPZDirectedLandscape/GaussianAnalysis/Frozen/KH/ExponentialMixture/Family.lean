@@ -27,8 +27,10 @@ open scoped Topology ENNReal ContDiff
 
 namespace GaussianAnalysis.ExponentialMixture
 
+/-- A bounded measurable kernel admitting positive, finite exponential normalizers for all tilts.
+A bounded measurable kernel admitting positive, finite exponential normalizers for all tilts. -/
 abbrev Family {T : Type*} [MeasurableSpace T] (ν : Measure T) :=
-  {k : BoundedKernel T // mixture_domain ν k.val}
+  {k : BoundedKernel T // mixtureDomain ν k.val}
 
 end GaussianAnalysis.ExponentialMixture
 

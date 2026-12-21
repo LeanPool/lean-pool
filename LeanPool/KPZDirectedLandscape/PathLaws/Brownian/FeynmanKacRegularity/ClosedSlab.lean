@@ -25,11 +25,13 @@ namespace PathLaws
 open MeasureTheory ProbabilityTheory Set
 open scoped NNReal ENNReal
 
+/-- The nested operator norm used for second derivatives on the closed slab. -/
 noncomputable local instance closedSlabSecondDerivativeNormedAddCommGroup {E F : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] :
     NormedAddCommGroup (E →L[ℝ] E →L[ℝ] F) := ContinuousLinearMap.toNormedAddCommGroup
 
+/-- The scalar action on the nested operator space for closed-slab derivatives. -/
 noncomputable local instance closedSlabSecondDerivativeNormedSpace {E F : Type*} [NormedAddCommGroup
   E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] :

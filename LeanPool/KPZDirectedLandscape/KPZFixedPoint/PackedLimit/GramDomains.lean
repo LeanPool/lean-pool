@@ -31,15 +31,18 @@ namespace KPZDirectedLandscape.TASEP
 open KPZFixedPoint
 
 open Classical in
+/-- An observation label together with its continuous height coordinate. -/
 abbrev PackedLimitSite (m : ℕ) := Fin m × ℝ
 
 open Classical in
+/-- Cut both variables of the kernel to the Fredholm threshold region. -/
 noncomputable def packedLimitCut {m : ℕ} (b : Fin m → ℝ)
     (K : PackedLimitSite m → PackedLimitSite m → ℝ) :
     PackedLimitSite m → PackedLimitSite m → ℝ :=
   fun u v => if u ∈ Fredholm.thresholdSet b ∧ v ∈ Fredholm.thresholdSet b then K u v else 0
 
 open Classical in
+/-- A thresholded kernel with an integrable rank-one representation of mass at most `M`. -/
 def PackedLimitRep {m : ℕ} (b : Fin m → ℝ) (K : PackedLimitSite m → PackedLimitSite m → ℝ)
     (M : ℝ) : Prop :=
   ∃ (Θ : Type) (s : MeasurableSpace Θ) (f : @RankOneFamily (PackedLimitSite m) Θ s),

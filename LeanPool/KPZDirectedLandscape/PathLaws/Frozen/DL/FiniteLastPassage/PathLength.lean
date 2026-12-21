@@ -20,6 +20,7 @@ open scoped BigOperators
 
 namespace PathLaws.DL
 
+/-- The sum of row increments on the intervals between successive jumps. -/
 noncomputable def pathLength {k : ℕ} (f : RowProfiles k) (xy : TimeInterval)
     (t : jumpSimplex k xy) : ℝ :=
   ∑ j : Fin (k + 1),

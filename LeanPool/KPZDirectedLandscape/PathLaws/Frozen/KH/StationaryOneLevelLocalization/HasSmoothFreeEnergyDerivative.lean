@@ -26,7 +26,8 @@ open scoped Topology ENNReal NNReal ContDiff
 
 namespace PathLaws.StationaryOneLevel
 
-def has_smooth_free_energy_derivative {β : PositiveReal} {φ : ℝ → ℝ} (M : Model β φ)
+/-- The differentiability condition identifying `v` as the derivative of the cutoff free energy. -/
+def hasSmoothFreeEnergyDerivative {β : PositiveReal} {φ : ℝ → ℝ} (M : Model β φ)
     (ε : PositiveReal) (χ : ℝ → ℝ) (a v : ℝ) : Prop :=
   ∃ f : ℝ → ℝ, HasDerivAt f v a ∧ ∀ᶠ u in 𝓝 a,
     IntegrableOn (smoothWeight M ε χ u (zeroTilt β)) (Ioi 0) ∧

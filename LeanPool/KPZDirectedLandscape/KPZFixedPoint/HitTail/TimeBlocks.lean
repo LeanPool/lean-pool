@@ -22,6 +22,7 @@ open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.KPZFixedPoint
 
+/-- An exponential weight in the absolute values of all three hitting-point coordinates. -/
 noncomputable def hitTailWeight (p : HitPoint) : ℝ :=
   Real.exp (|p.1| + |p.2.1| + |p.2.2|)
 
@@ -33,11 +34,12 @@ theorem hitTailWeight_measurable : Measurable hitTailWeight :=
 theorem hitTailWeight_one_le (p : HitPoint) : 1 ≤ hitTailWeight p :=
   Real.one_le_exp (by positivity)
 
-noncomputable def packedHitTail_envelope (a b : ℝ) (p : HitPoint) : ℝ :=
+/-- The packed hitting envelope depending on starting height, hitting time, and hitting height. -/
+noncomputable def packedHitTailEnvelope (a b : ℝ) (p : HitPoint) : ℝ :=
   Real.exp (a * min p.1 0 + 2 * a * max p.1 0) *
     Real.exp (b / 2 * p.2.2 - b ^ 2 * p.2.1)
 
-theorem packedHitTail_envelope_measurable (a b : ℝ) : Measurable (packedHitTail_envelope a b) := by
+theorem packedHitTail_envelope_measurable (a b : ℝ) : Measurable (packedHitTailEnvelope a b) := by
   apply Measurable.mul
   · exact Real.continuous_exp.measurable.comp
       (((measurable_fst.min measurable_const).const_mul a).add
@@ -48,12 +50,12 @@ theorem packedHitTail_envelope_measurable (a b : ℝ) : Measurable (packedHitTai
 
 private theorem packedHitTail_weight_block {a b B z S β : ℝ} (hb : 2 < b)
     (hB : 0 ≤ B) (hβ : β ≤ B) {N : ℕ} (hN : (N : ℝ) ≤ S) :
-    hitTailWeight (z, S, β) * packedHitTail_envelope a b (z, S, β) ≤
-      Real.exp ((b / 2 + 1) * B - (b ^ 2 - 1) * N) * packedHitTail_anchor a z := by
+    hitTailWeight (z, S, β) * packedHitTailEnvelope a b (z, S, β) ≤
+      Real.exp ((b / 2 + 1) * B - (b ^ 2 - 1) * N) * packedHitTailAnchor a z := by
   have hb2 : 0 ≤ b ^ 2 - 1 := by nlinarith only [hb, sq_nonneg (b - 2)]
   have hS : 0 ≤ S := (Nat.cast_nonneg N).trans hN
   have hh := packedHitTail_height_weight (show 1 ≤ b / 2 by linarith) hB hβ
-  unfold hitTailWeight packedHitTail_envelope packedHitTail_anchor
+  unfold hitTailWeight packedHitTailEnvelope packedHitTailAnchor
   dsimp only
   rw [← Real.exp_add, ← Real.exp_add, ← Real.exp_add, abs_of_nonneg hS]
   exact Real.exp_le_exp.mpr (by linarith only [hh, mul_le_mul_of_nonneg_left hN hb2])
@@ -65,7 +67,7 @@ theorem packedHitTail_weighted_envelope {k : ℕ} (h : TASEP.PackedWedge k)
         ((packedAnchor h ε - (TASEP.configOfSites (TASEP.packedSites h ε)).val d -
           2 * (d.val : ℤ) : ℤ) : ℝ) ≤ B) :
     ∃ b : ℝ, 2 < b ∧ ∃ C : ℝ≥0∞, C < ∞ ∧ ∀ᶠ ε in positiveAtZero,
-      (∫⁻ p, ENNReal.ofReal (hitTailWeight p * packedHitTail_envelope a b p)
+      (∫⁻ p, ENNReal.ofReal (hitTailWeight p * packedHitTailEnvelope a b p)
         ∂packedHitMeasure h ε) ≤ C := by
   obtain ⟨c, hc, htail⟩ := geometricWindow_max_tail
   let θ := 2 * a + 1
@@ -93,10 +95,10 @@ theorem packedHitTail_weighted_envelope {k : ℕ} (h : TASEP.PackedWedge k)
     (div_pos hc hl)] with ε hbar hε hδ hsmall
   let Ω := Fin (TASEP.packedSites h ε).card → ℕ
   let ν := geometricSteps (TASEP.packedSites h ε).card
-  let M (N : ℕ) := packedHitTail_window (n := (TASEP.packedSites h ε).card) ε N
+  let M (N : ℕ) := packedHitTailWindow (n := (TASEP.packedSites h ε).card) ε N
   let Q (N : ℕ) := ENNReal.ofReal (Real.exp ((b / 2 + 1) * B - (b ^ 2 - 1) * N))
   let F (N : ℕ) := {p : ℝ × Ω | p.1 ≤ B + 1 + M N p.2}.indicator
-    (fun p => Q N * ENNReal.ofReal (packedHitTail_anchor a p.1))
+    (fun p => Q N * ENNReal.ofReal (packedHitTailAnchor a p.1))
   have hm (N : ℕ) : Measurable (M N) := measurable_of_countable _
   have hf (N : ℕ) : Measurable (F N) :=
     ((measurable_const (a := Q N)).mul

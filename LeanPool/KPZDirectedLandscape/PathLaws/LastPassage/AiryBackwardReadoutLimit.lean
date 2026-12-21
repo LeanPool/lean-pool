@@ -30,11 +30,11 @@ theorem neg_backwardFirstPassage_reflect {k : ℕ} (f : RowProfiles k)
   rw [backwardFirstPassage_eq_neg_lastPassage, neg_neg]
   -- Reflection reverses both the interval and chronological row order.
   have h := lastPassage_reverse 0 (negatedRows f) ⟨(z - x, z), by linarith⟩
-  have hp : R_z 0 (negatedRows f) = (fun i => (f i.rev).comp
+  have hp : RZ 0 (negatedRows f) = (fun i => (f i.rev).comp
       ⟨fun t => -t, continuous_neg⟩) := by
     funext i
     ext t
-    simp [R_z, negatedRows]
+    simp [RZ, negatedRows]
   have hi : reverseTimeInterval 0 ⟨(z - x, z), by linarith⟩ =
       ⟨(-z, x - z), by linarith⟩ := by
     apply Subtype.ext

@@ -25,7 +25,8 @@ open scoped NNReal ENNReal
 
 namespace PathLaws.StationaryOCY
 
-def is_standard_brownian_on {Ω : Type*} [MeasurableSpace Ω] (I : Set ℝ≥0)
+/-- A standard Brownian law read at the times in `I`, including the origin. -/
+def isStandardBrownianOn {Ω : Type*} [MeasurableSpace Ω] (I : Set ℝ≥0)
     (X : I → Ω → ℝ) (P : Measure Ω) : Prop :=
   0 ∈ I ∧ (∀ t, HasLaw (X t) (gaussianReal 0 t.val) P) ∧
     (∀ (m : ℕ) (t : Fin (m + 1) → I), StrictMono (fun j => (t j).val) →

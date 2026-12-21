@@ -32,6 +32,7 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The truncated and tilted jump-time density before normalization. -/
 noncomputable def density {β : PositiveReal} {φ : ℝ → ℝ} (M : Model β φ) (ε : ℝ≥0) (x : ℝ) (k : Fin
   2)
     (R : Truncation) (ℓ : Tilt β) (γ : ℝ) : ℝ :=

@@ -70,12 +70,12 @@ theorem lastPassage_signed_reversal {k : ℕ} (B : ℤ → C(ℝ, ℝ))
     omega
   -- Reversal reverses the index; the remaining difference is the row value at zero.
   have hg (i : Fin (k + 1)) (x : ℝ) :
-      g i x = R_z 0 f i x + B (ℓ - i.rev.val) 0 := by
+      g i x = RZ 0 f i x + B (ℓ - i.rev.val) 0 := by
     simp only [g, hrow, reversedIncrementPath_apply, R_z_apply, f, zero_sub]
     ring
   -- Cancel these constants and apply the deterministic last-passage reversal.
   exact (lastPassage_reverse 0 f xy).symm.trans
-    (lastPassage_add_row_constants (R_z 0 f) g (reverseTimeInterval 0 xy)
+    (lastPassage_add_row_constants (RZ 0 f) g (reverseTimeInterval 0 xy)
       (fun i => B (ℓ - i.rev.val) 0) hg).symm
 
 /-- The start-time increment has the terminal-time tail after signed reversal.

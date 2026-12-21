@@ -26,6 +26,7 @@ open scoped Topology ENNReal ContDiff
 
 namespace GaussianAnalysis.GaussianSobolev
 
+/-- The Hilbert-space gradient of the cylindrical test at the sampled Gaussian coordinates. -/
 noncomputable def Cylinder.gradient
     {H Ω : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] (C : Cylinder H) (W : H → Ω
       → ℝ) (sample : Ω) : H :=

@@ -26,8 +26,9 @@ open scoped Topology ENNReal NNReal ContDiff
 
 namespace PathLaws.StationaryOneLevel
 
+/-- Terminal cutoffs satisfying the integrability and positivity conditions for the model. -/
 abbrev SmoothCutoff {β : PositiveReal} {φ : ℝ → ℝ} (M : Model β φ) (ε : PositiveReal) (A : ℝ≥0) :=
-  {χ : ℝ → ℝ // is_terminal_cutoff A χ ∧ smooth_cutoff_domain M ε A χ}
+  {χ : ℝ → ℝ // isTerminalCutoff A χ ∧ smoothCutoffDomain M ε A χ}
 
 end PathLaws.StationaryOneLevel
 

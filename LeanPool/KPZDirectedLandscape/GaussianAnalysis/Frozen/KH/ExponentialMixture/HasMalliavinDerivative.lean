@@ -30,7 +30,8 @@ open scoped Topology ENNReal ContDiff
 
 namespace GaussianAnalysis.GaussianSobolev
 
-noncomputable def has_malliavin_derivative
+/-- The condition that `DF` is the Malliavin derivative of `F` under the Gaussian family `W`. -/
+noncomputable def hasMalliavinDerivative
     {H Ω : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [MeasurableSpace Ω] (P : Measure Ω)
       (W : H → Ω → ℝ)
     (F : Ω → ℝ) (DF : Ω → H) : Prop :=

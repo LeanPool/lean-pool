@@ -19,6 +19,7 @@ open scoped NNReal
 
 namespace PathLaws.Polymer.OCY
 
+/-- A family of continuous real input paths on nonnegative time. -/
 abbrev InputPaths (N : ℕ) := Fin (N + 1) → C(ℝ≥0, ℝ)
 
 end PathLaws.Polymer.OCY

@@ -23,7 +23,7 @@ open scoped Topology
 namespace KPZDirectedLandscape.FieldProbability
 
 /-- Finite joint evaluation laws on a dense set determine the law of a continuous real field. -/
-theorem eq_of_fieldMarginal_eq_on_dense {X : Type*} [TopologicalSpace X] [T2Space X]
+theorem eq_of_fieldMarginal_eq_on_dense {X : Type*} [TopologicalSpace X]
     [LocallyCompactSpace X] [SecondCountableTopology X] {D : Set X} (hD : Dense D)
     {μ ν : ProbabilityMeasure C(X, ℝ)}
     (h : ∀ (m : ℕ) (a : Fin m → D),

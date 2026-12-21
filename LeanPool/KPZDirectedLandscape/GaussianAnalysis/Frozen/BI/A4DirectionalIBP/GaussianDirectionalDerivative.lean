@@ -19,6 +19,7 @@ public import LeanPool.KPZDirectedLandscape.GaussianAnalysis.Frozen.BI.A4Directi
 
 namespace GaussianAnalysis
 
+/-- The derivative of the scalar section along the normalized Gaussian direction. -/
 noncomputable def gaussianDirectionalDerivative {H Ω A : Type*} [NormedAddCommGroup H]
   [InnerProductSpace ℝ H] (W : H → Ω → ℝ)
     (g : {g : H // g ≠ 0}) (U : Ω → A)

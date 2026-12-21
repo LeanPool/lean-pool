@@ -27,6 +27,7 @@ open scoped Topology ENNReal ContDiff
 
 namespace GaussianAnalysis.ExponentialMixture
 
+/-- The exponential tilt at parameter `b`, divided by its partition integral. -/
 noncomputable def density {T : Type*} [MeasurableSpace T] {ν : Measure T} (K : Family ν) (b : ℝ) (t
   : T) : ℝ :=
   Real.exp (b * K.val.val t) / normalizer K b

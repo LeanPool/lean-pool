@@ -28,7 +28,8 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
-noncomputable def smoothing_domain (φ : ℝ → ℝ) (ε : PositiveReal) (B : Environment) : Prop :=
+/-- Integrability of the mollification integrands for every row and position. -/
+noncomputable def smoothingDomain (φ : ℝ → ℝ) (ε : PositiveReal) (B : Environment) : Prop :=
   ∀ (i : Fin 2) (t : ℝ),
     Integrable (smoothingIntegrand φ ε B i t) ∧
       Integrable (slopeIntegrand φ ε B i t)

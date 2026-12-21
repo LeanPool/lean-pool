@@ -19,6 +19,7 @@ import Mathlib.Tactic.FunProp
 
 namespace PathLaws.Polymer.OCY
 
+/-- Read the finite block of environmental rows in reverse order at nonnegative times. -/
 def reversedRows (N : ℕ) (B : PathLaws.Polymer.SemiDiscrete.Environment) : InputPaths N :=
   fun i => ⟨fun t => B ((N : ℤ) - (i.1 : ℤ)) t, by fun_prop⟩
 

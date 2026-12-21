@@ -25,6 +25,7 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The inverse-temperature normalization for the selected one-level partition function. -/
 noncomputable def normalization (β : PositiveReal) (k : Fin 2) : ℝ :=
   (β.val ^ (1 - k.val))⁻¹
 

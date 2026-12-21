@@ -320,7 +320,7 @@ private theorem expMeasure_map_div (a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
       field_simp
 
 private theorem rectangleBrownianInput_map_dilate (n : ℕ+) (a : ℝ) (ha : 0 < a)
-    (P : Measure (StationaryOCY.LastPassageModel n.val)) [IsProbabilityMeasure P]
+    (P : Measure (StationaryOCY.LastPassageModel n.val))
     (hB : ∀ i, PathLaws.IsTwoSidedBrownianReal (fun M => M.val i) P)
     (i : Fin (n.val + 1)) :
     (P.map (fun M => rectangleBrownianInput M i)).map (rectanglePathDilation a ha) =

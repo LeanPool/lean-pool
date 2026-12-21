@@ -21,9 +21,11 @@ open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.KPZFixedPoint
 
+/-- The square root of the integral of a real factor squared. -/
 noncomputable def factorL2 {X : Type*} [MeasurableSpace X] (μ : Measure X) (f : X → ℝ) : ℝ :=
   Real.sqrt (∫ x, f x ^ 2 ∂μ)
 
+/-- The polynomial weight used to conjugate the packed kernel at an observation node. -/
 noncomputable def packedConjugatingWeight {m : ℕ} (ξ : Fin m → ℝ) (u : Fin m × ℝ) : ℝ :=
   (1 + u.2 ^ 2) ^ ((Finset.univ.filter fun i => ξ i < ξ u.1).card + 1)
 

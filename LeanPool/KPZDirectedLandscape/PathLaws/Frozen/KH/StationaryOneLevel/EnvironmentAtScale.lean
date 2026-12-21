@@ -28,6 +28,7 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The original environment at zero smoothing scale and the mollified environment otherwise. -/
 noncomputable def environment {β : PositiveReal} {φ : ℝ → ℝ} (M : Model β φ) (ε : ℝ≥0) : Environment
   :=
   if h : ε.val = 0 then M.val

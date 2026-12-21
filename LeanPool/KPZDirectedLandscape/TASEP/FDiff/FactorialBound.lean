@@ -23,6 +23,7 @@ derivatives. Polynomial weights can be absorbed by enlarging the time bound. -/
 
 namespace KPZDirectedLandscape.TASEP
 
+/-- The factorial term `s ^ m / m!` in the bound for the Schütz kernel. -/
 noncomputable def schutzFactorialTerm (s : ℝ) (m : ℕ) : ℝ :=
   s ^ m / (m.factorial : ℝ)
 

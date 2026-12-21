@@ -28,6 +28,7 @@ open scoped Topology ENNReal NNReal ContDiff
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The remainder in the smooth-cutoff free-energy derivative formula. -/
 noncomputable def smoothRemainder {β : PositiveReal} {φ : ℝ → ℝ} {M : Model β φ}
     {ε : PositiveReal} {A : ℝ≥0} (χ : SmoothCutoff M ε A) (a : Icc (-(A : ℝ)) A) : ℝ :=
   (β.val * smoothZ χ a (zeroTilt β))⁻¹ * ∫ t in Ioi 0,

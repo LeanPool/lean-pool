@@ -19,6 +19,7 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 
 namespace PathLaws.Polymer.OCY
 
+/-- The ensemble paths restricted to positive times at or before `t`. -/
 abbrev PastPaths (N : ℕ) (t : PositiveTime) :=
   Fin (N + 1) → C({s : PositiveTime // s ≤ t}, ℝ)
 

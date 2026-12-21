@@ -27,6 +27,7 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
+/-- A one-level model whose polynomial growth envelope is finite. -/
 abbrev PolynomialModel (β : PositiveReal) (φ : ℝ → ℝ) :=
   {M : Model β φ // polynomialEnvelope M < ∞}
 

@@ -25,7 +25,7 @@ namespace PathLaws.DL
 line law, with the zero row and all rational passage differences identified. -/
 def IsAirySheetLaw (P : ProbabilityMeasure LineEnsemble)
     (σ : ProbabilityMeasure C(ℝ × ℝ, ℝ)) : Prop :=
-  (∀ t : ℝ, σ.toMeasure.map (airySheet_diagonalShift t) = σ.toMeasure) ∧
+  (∀ t : ℝ, σ.toMeasure.map (airySheetDiagonalShift t) = σ.toMeasure) ∧
   ∃ π : ProbabilityMeasure (LineEnsemble × C(ℝ × ℝ, ℝ)),
     π.map Prod.fst = P ∧ π.map Prod.snd = σ ∧
     ∀ᵐ w ∂π.toMeasure,
@@ -124,7 +124,7 @@ theorem airySheetLaw_unique
     (hμ.mono fun _ h => h.1) (hν.mono fun _ h => h.1)
     (fun p => hμ.mono fun _ h => h.2 p) (fun p => hν.mono fun _ h => h.2 p)
     (fun s => by rw [hμs']; exact hs s) (fun s => by rw [hνs']; exact ht s)
-    (P.map airySheet_actualTopRow)
+    (P.map airySheetActualTopRow)
     (by rw [hμl']; rfl) hstat hfwd hbwd hmoment
   apply ProbabilityMeasure.toMeasure_injective
   simpa only [hμs', hνs', Measure.coe_toProbabilityMeasure] using

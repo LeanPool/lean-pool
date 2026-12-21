@@ -20,6 +20,7 @@ namespace PathLaws
 open MeasureTheory Set
 open scoped NNReal ENNReal
 
+/-- Adaptedness and almost-sure path continuity on the specified finite horizon. -/
 def IsContinuousAdaptedOn
     {Ω : Type*} {mΩ : MeasurableSpace Ω}
     (ℱ : Filtration ℝ≥0 mΩ) (T : ℝ≥0) (P : Measure Ω)

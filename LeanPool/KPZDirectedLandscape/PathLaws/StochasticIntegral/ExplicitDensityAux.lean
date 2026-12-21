@@ -80,7 +80,7 @@ theorem integrable_positive_density_iff {Ω E : Type*} {mΩ : MeasurableSpace Ω
 /-- The set integral under a positive density is the reference integral with that density inserted;
 [BI-4.5]. -/
 theorem setIntegral_positive_density {Ω E : Type*} {mΩ : MeasurableSpace Ω} [NormedAddCommGroup E]
-  [NormedSpace ℝ E] [CompleteSpace E] {P : Measure Ω}
+  [NormedSpace ℝ E] {P : Measure Ω}
     {ρ : Ω → ℝ} (hρint : Integrable ρ P) (hρpos : ∀ᵐ ω ∂P, 0 < ρ ω) (X : Ω → E) (hX : Integrable X
       (P.withDensity (fun ω => ENNReal.ofReal (ρ ω)))) {s
     : Set Ω} (hs : MeasurableSet s) : Integrable (fun ω => ρ ω • X ω) P ∧ (∫ ω in s,
@@ -125,8 +125,7 @@ theorem integrable_density_of_integrable_condExp_smul {Ω E : Type*} {mΩ : Meas
 /-- Ordinary time integration preserves adaptedness for continuous paths on a finite horizon;
 [BI-4.5]. -/
 theorem measurable_time_integral_of_continuous_adapted {Ω E : Type*} {mΩ : MeasurableSpace Ω}
-  [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace
-    E] [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] {ℱ : Filtration ℝ≥0 mΩ} {T :
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] {ℱ : Filtration ℝ≥0 mΩ} {T :
       ℝ≥0} (U : Ω → C(Iic T, E)) (hU : ∀ u : Iic T,
     Measurable[ℱ u.1] (fun ω => U ω u)) (u : Iic T) : Measurable[ℱ u.1] (fun ω => ∫ v in Iic u,
       U ω v ∂occupationTimeMeasure T) := by
@@ -154,7 +153,7 @@ theorem measurable_time_integral_of_continuous_adapted {Ω E : Type*} {mΩ : Mea
 /-- Integrable time sections have continuous cumulative integrals for the atomless finite time
 measure; [BI-4.5]. -/
 theorem continuous_time_cumulative_of_integrable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
-  E] [CompleteSpace E] {T : ℝ≥0} (g : Iic T → E) (hg
+  E] {T : ℝ≥0} (g : Iic T → E) (hg
     : Integrable g (occupationTimeMeasure T)) : Continuous (fun u => ∫ v in Iic u,
       g v ∂occupationTimeMeasure T) := by
   classical
@@ -170,7 +169,7 @@ theorem continuous_time_cumulative_of_integrable {E : Type*} [NormedAddCommGroup
 
 /-- Integrating a continuous time section gives a path of bounded variation; [BI-4.5]. -/
 theorem boundedVariation_time_cumulative_of_integrable {E : Type*} [NormedAddCommGroup E]
-  [NormedSpace ℝ E] [CompleteSpace E] {T : ℝ≥0} (g : Iic T →
+  [NormedSpace ℝ E] {T : ℝ≥0} (g : Iic T →
     E) (hg : Integrable g (occupationTimeMeasure T)) : BoundedVariationOn (fun u => ∫ v in Iic u,
       g v ∂occupationTimeMeasure T) univ := by
   let μ := occupationTimeMeasure T

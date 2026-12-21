@@ -21,6 +21,7 @@ open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.KPZFixedPoint
 
+/-- The first crossing of the leftward Gaussian walk against the wedge heights. -/
 noncomputable def rootLeftFirstHit (h : FiniteWedge) (z : ℝ) (w : h.sites → ℝ) :
     Option (ℝ × ℝ) := by
   classical
@@ -29,6 +30,7 @@ noncomputable def rootLeftFirstHit (h : FiniteWedge) (z : ℝ) (w : h.sites → 
     y.val ≤ 0 ∧ X y ≤ h.height y).sort (· ≥ ·)).head?
   exact hit.map fun y => (-y.val, X y)
 
+/-- The bijection from the packed labels to the spatial sites of the reflected wedge. -/
 noncomputable def packedReflectedLabel {k : ℕ} (h : TASEP.PackedWedge k) :
     Fin (k + 1) ≃ (packedReflectionWedge h (h.time 0)).sites := by
   classical
@@ -61,6 +63,7 @@ theorem packedReflectedLabel_height {k : ℕ} (h : TASEP.PackedWedge k) (i : Fin
     rw [ite_eq_right hne]
   · simp
 
+/-- The preceding wedge label, using zero when the input label is zero. -/
 def hitPreviousLabel {k : ℕ} (i : Fin (k + 1)) : Fin (k + 1) :=
   ⟨i.val - 1, (Nat.sub_le ..).trans_lt i.isLt⟩
 

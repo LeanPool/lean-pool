@@ -83,7 +83,7 @@ theorem isBrownianReal_reverse_top (n : ℕ+) (T : ℝ≥0) (r : ℝ) (hr : 0 < 
     ⟨fun _ => -(A : ℝ), fun _ _ _ => le_rfl⟩
   -- Level zero has the full horizontal interval and starts at the fixed cut.
   have hhorizontal := (StationaryOCY.blpp_burke n P hB hind x).2.1 0
-  change StationaryOCY.is_standard_brownian_on Set.univ
+  change StationaryOCY.isStandardBrownianOn Set.univ
     (fun s M => StationaryOCY.L M (-(A : ℝ) + (s.val : ℝ)) 0 -
       StationaryOCY.L M (-(A : ℝ)) 0) P at hhorizontal
   have hW : IsBrownianReal (fun s M =>

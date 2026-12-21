@@ -19,7 +19,8 @@ public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.KH.Queues.PinnedPath
 
 namespace PathLaws.Queues
 
-abbrev QueueDomain := {p : PinnedPath × PinnedPath // queue_domain p.1 p.2}
+/-- Pairs of pinned paths satisfying the left-tail condition for the queue map. -/
+abbrev QueueDomain := {p : PinnedPath × PinnedPath // queueDomain p.1 p.2}
 
 end PathLaws.Queues
 

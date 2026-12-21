@@ -23,7 +23,7 @@ namespace PathLaws
 /-- Finite binary prefix masses determine a finite law, the uniqueness ingredient
 for the Skorokhod representation used in DOV Lemma L:Sn-tight. -/
 theorem binary_code_measure_ext_prefix
-    (μ ν : Measure (ℕ → Bool)) [IsFiniteMeasure μ] [IsFiniteMeasure ν]
+    (μ ν : Measure (ℕ → Bool)) [IsFiniteMeasure μ]
     (h : ∀ (p : List Bool),
       μ {v | List.ofFn (fun i : Fin p.length => v i.val) = p} =
         ν {v | List.ofFn (fun i : Fin p.length => v i.val) = p}) :

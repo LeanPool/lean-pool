@@ -18,6 +18,7 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 
 namespace PathLaws.DL.Draft
 
+/-- The exponential weight of the supremum norm of an error field on the compact set. -/
 noncomputable def airySheetErrorWeight (K : Set (ℝ × ℝ)) (hK : IsCompact K)
     (a : ℝ) (_ha : 1 < a) (o : C(ℝ × ℝ, ℝ)) : ℝ :=
   letI : CompactSpace K := isCompact_iff_compactSpace.mp hK

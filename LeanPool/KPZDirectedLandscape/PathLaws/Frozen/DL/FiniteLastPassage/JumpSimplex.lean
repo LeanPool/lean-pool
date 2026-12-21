@@ -17,6 +17,7 @@ public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.KH.SemiDiscreteKerne
 
 namespace PathLaws.DL
 
+/-- The simplex of weakly ordered jump times within the given interval. -/
 abbrev jumpSimplex (k : ℕ) (xy : TimeInterval) : Set (Fin k → ℝ) :=
   PathLaws.Polymer.SemiDiscrete.simplex k xy.val.1 xy.val.2
 

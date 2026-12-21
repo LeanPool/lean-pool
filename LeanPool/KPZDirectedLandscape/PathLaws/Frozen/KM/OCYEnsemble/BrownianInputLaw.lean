@@ -22,6 +22,7 @@ open scoped NNReal
 
 namespace PathLaws.Polymer.OCY
 
+/-- The product of independent Wiener path laws for the O’Connell–Yor input rows. -/
 noncomputable def brownianInputLaw (N : ℕ) (W : ProbabilityMeasure C(ℝ≥0, ℝ)) :
     Measure (InputPaths N) := Measure.pi fun _ : Fin (N + 1) => (W : Measure C(ℝ≥0, ℝ))
 

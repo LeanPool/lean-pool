@@ -21,6 +21,7 @@ universe u v
 
 namespace PathLaws
 
+/-- A common weighted supremum bound for the polynomial growth of the row paths. -/
 noncomputable def polynomialBrownianEnvelope (θ : BrownianGrowthExponent) {n : ℕ}
     (w : Fin (n + 1) → C(ℝ, ℝ)) : ℝ≥0∞ :=
   1 + ⨆ i, ⨆ t : ℝ,

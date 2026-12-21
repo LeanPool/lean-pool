@@ -37,8 +37,8 @@ weighted law apply this to its normalization; zero mass is handled below. -/
 theorem satisfies_stein_identity_of_compact_tests_provider
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     (X : Ω → ℝ) (m : ℝ) (v : ℝ≥0) (hX : Integrable X P)
-    (hcompact : satisfies_compact_stein_identity X m v P) :
-    satisfies_stein_identity X m v P := by
+    (hcompact : satisfiesCompactSteinIdentity X m v P) :
+    satisfiesSteinIdentity X m v P := by
   intro f hf
   obtain ⟨hf1, B, hB⟩ := hf
   obtain ⟨C, hC, χ, hχ⟩ := exists_gaussian_cutoffs_aux
@@ -126,7 +126,7 @@ BI A9 supplies the characterization after the cutoff adapter above. -/
 theorem eq_smul_gaussianReal_of_compact_stein_provider
     (ν : Measure ℝ) [IsFiniteMeasure ν] (m : ℝ) (v : ℝ≥0)
     (hFirst : Integrable (fun x : ℝ => x) ν)
-    (hcompact : satisfies_compact_stein_identity id m v ν) :
+    (hcompact : satisfiesCompactSteinIdentity id m v ν) :
     ν = ν Set.univ • gaussianReal m v := by
   -- Zero weighted mass gives the zero measure directly.
   by_cases hν : ν = 0
@@ -141,7 +141,7 @@ theorem eq_smul_gaussianReal_of_compact_stein_provider
     exact ENNReal.inv_mul_cancel hmass hfinite
   -- Normalize both guarded integrals by the same finite scalar.
   have hFirstP : Integrable (fun x : ℝ => x) P := hFirst.smul_measure hscale
-  have hcompactP : satisfies_compact_stein_identity id m v P := by
+  have hcompactP : satisfiesCompactSteinIdentity id m v P := by
     intro f hf hs
     obtain ⟨hL, hD, heq⟩ := hcompact f hf hs
     refine ⟨hL.smul_measure hscale, hD.smul_measure hscale, ?_⟩

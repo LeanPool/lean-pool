@@ -32,6 +32,7 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The one-level partition integral with a terminal cutoff and an exponential tilt. -/
 noncomputable def partition {β : PositiveReal} {φ : ℝ → ℝ} (M : Model β φ) (ε : ℝ≥0) (x : ℝ) (k :
   Fin 2)
     (R : Truncation) (ℓ : Tilt β) : ℝ :=

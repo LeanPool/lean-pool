@@ -29,6 +29,7 @@ open scoped Topology ENNReal ContDiff
 
 namespace GaussianAnalysis
 
+/-- The convolution pairing the integrated mollifier with its scaled density. -/
 noncomputable def psi (φ : RealMollifier) (ε : {r : ℝ // 0 < r}) (r : ℝ) : ℝ :=
   let f : {f : ℝ → ℝ // Integrable f} :=
     ⟨fun z => theta φ ε (r - z) * φ.rescale ε z, psi_integrable φ ε r⟩

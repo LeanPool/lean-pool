@@ -28,6 +28,8 @@ open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.KPZFixedPoint
 
+/-- The discrete Airy factor divided by the lattice mesh width, with the variant chosen by `bar`.
+The discrete Airy factor divided by the lattice mesh width, with the variant chosen by `bar`. -/
 noncomputable def scaledDiscreteAiry (bar : Bool) (ε r : TASEP.Positive)
     (n : ℕ+) (y p : ℤ) : ℝ :=
   (Real.sqrt ε.val)⁻¹ *

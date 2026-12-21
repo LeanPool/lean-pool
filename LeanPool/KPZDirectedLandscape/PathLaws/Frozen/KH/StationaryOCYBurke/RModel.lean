@@ -27,7 +27,9 @@ open scoped NNReal ENNReal
 
 namespace PathLaws.StationaryOCY.R
 
-abbrev Model (α : ℝ) (n : ℕ) := {B : Environment n // zero_temperature_domain α B}
+/-- A terminally modified environment for which the positive- and zero-temperature readouts exist.
+A terminally modified environment for which the positive- and zero-temperature readouts exist. -/
+abbrev Model (α : ℝ) (n : ℕ) := {B : Environment n // zeroTemperatureDomain α B}
 
 end PathLaws.StationaryOCY.R
 

@@ -24,6 +24,7 @@ open scoped Topology ENNReal NNReal ContDiff
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The admissible tilt equal to half the inverse temperature. -/
 noncomputable def halfTilt (β : PositiveReal) : Tilt β :=
   ⟨β.val / 2, div_nonneg β.property.le zero_le_two, half_lt_self β.property⟩
 

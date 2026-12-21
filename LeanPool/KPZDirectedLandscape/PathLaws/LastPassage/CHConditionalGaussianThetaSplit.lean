@@ -56,7 +56,7 @@ theorem ch_section_gap_le_of_theta
 -- Integrating the section mass over an observation event gives its accepted mass.
 private theorem ch_obs_mass
     {Ω X : Type*} [MeasurableSpace Ω] [MeasurableSpace X]
-    (μ : Measure Ω) (ν : Measure X) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
+    (μ : Measure Ω) (ν : Measure X) [IsProbabilityMeasure ν]
     {G : Set (Ω × X)} (hG : MeasurableSet G) {S : Set Ω} (hS : MeasurableSet S) :
     (μ.prod ν) (G ∩ Prod.fst ⁻¹' S) =
       ∫⁻ ω, S.indicator (fun ω => ν ((fun x => (ω, x)) ⁻¹' G)) ω ∂μ := by
@@ -68,7 +68,7 @@ private theorem ch_obs_mass
 -- The same calculation with a midpoint event identifies its accepted mass.
 private theorem ch_obs_event_mass
     {Ω X : Type*} [MeasurableSpace Ω] [MeasurableSpace X]
-    (μ : Measure Ω) (ν : Measure X) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
+    (μ : Measure Ω) (ν : Measure X) [IsProbabilityMeasure ν]
     {G : Set (Ω × X)} (hG : MeasurableSet G) {S : Set Ω} (hS : MeasurableSet S)
     {E : Set X} (hE : MeasurableSet E) :
     (μ.prod ν) (G ∩ (Prod.fst ⁻¹' S ∩ Prod.snd ⁻¹' E)) =

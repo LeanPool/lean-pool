@@ -22,6 +22,7 @@ open scoped BigOperators ENNReal NNReal Topology
 namespace KPZDirectedLandscape.TASEP
 
 open Classical in
+/-- The particle and triangular-array indices used in the rectangular encoding. -/
 abbrev RectangleArrayIndex (N : ℕ) := Fin N ⊕ ((n : Fin N) × Fin (n.val + 1))
 
 open Classical in

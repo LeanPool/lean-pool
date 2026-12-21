@@ -25,6 +25,7 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The reference measure for jump times at the selected level. -/
 noncomputable def reference (β : PositiveReal) (k : Fin 2) : Measure ℝ :=
   if k = 0 then
     (volume.restrict (Ioi 0)).withDensity

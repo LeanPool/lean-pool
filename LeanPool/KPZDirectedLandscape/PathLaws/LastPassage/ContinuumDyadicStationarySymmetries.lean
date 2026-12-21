@@ -139,7 +139,7 @@ private theorem landscapeSheetShift_scale (d : ℝ) (hd : 0 < d) (α β : ℝ) :
     landscapeSheetShift d hd α β ∘ continuumLandscapeScaleSheet d hd =
       continuumLandscapeScaleSheet d hd ∘
         terminalShiftFiniteField 1 1 ((β - α) / d ^ ((2 : ℝ) / 3)) ∘
-        airySheet_diagonalShift (α / d ^ ((2 : ℝ) / 3)) := by
+        airySheetDiagonalShift (α / d ^ ((2 : ℝ) / 3)) := by
   let k : ℝ := d ^ (-(2 : ℝ) / 3)
   have hk : (d ^ ((2 : ℝ) / 3))⁻¹ = k := by
     dsimp [k]
@@ -155,7 +155,7 @@ private theorem landscapeSheetShift_scale (d : ℝ) (hd : 0 < d) (α β : ℝ) :
   -- Conjugate both shifts by the spatial dilation.
   simp only [Function.comp_apply, landscapeSheetShift, continuumLandscapeScaleSheet,
     ContinuousMap.coe_mk, ContinuousMap.smul_apply, ContinuousMap.comp_apply, smul_eq_mul,
-    terminalShift_unit_apply, airySheet_diagonalShift,
+    terminalShift_unit_apply, airySheetDiagonalShift,
     div_eq_mul_inv α, div_eq_mul_inv (β - α),
     div_eq_mul_inv (2 * (y - x) * (β - α) + (β - α) ^ 2) d, hk]
   change d ^ ((1 : ℝ) / 3) * f ((x + α) * k, (y + β) * k) +
@@ -172,7 +172,7 @@ private theorem landscapeSheetShift_scale (d : ℝ) (hd : 0 < d) (α β : ℝ) :
 parabolic correction from `preliminaryAirySheet_limit_diagonal_stationary`
 and `preliminaryAirySheet_terminal_shift_limit` (DOV `L:airy-facts`). -/
 theorem landscapeSheetShift_scaled_law (σ : ProbabilityMeasure C(ℝ × ℝ, ℝ))
-    (hdiag : ∀ a : ℝ, σ.toMeasure.map (airySheet_diagonalShift a) = σ.toMeasure)
+    (hdiag : ∀ a : ℝ, σ.toMeasure.map (airySheetDiagonalShift a) = σ.toMeasure)
     (hterm : ∀ a : ℝ, σ.toMeasure.map (terminalShiftFiniteField 1 1 a) = σ.toMeasure)
     (d : ℝ) (hd : 0 < d) (α β : ℝ) :
     (σ.toMeasure.map (continuumLandscapeScaleSheet d hd)).map
@@ -274,7 +274,7 @@ using the unit laws from `preliminaryAirySheet_limit_diagonal_stationary` and
 theorem dyadicShear_law (σ : ProbabilityMeasure C(ℝ × ℝ, ℝ))
     (P : ProbabilityMeasure DyadicLandscape) (hP : IsDyadicLandscapeLaw σ P)
     (huniq : ∀ Q : ProbabilityMeasure DyadicLandscape, IsDyadicLandscapeLaw σ Q → Q = P)
-    (hdiag : ∀ a : ℝ, σ.toMeasure.map (airySheet_diagonalShift a) = σ.toMeasure)
+    (hdiag : ∀ a : ℝ, σ.toMeasure.map (airySheetDiagonalShift a) = σ.toMeasure)
     (hterm : ∀ a : ℝ, σ.toMeasure.map (terminalShiftFiniteField 1 1 a) = σ.toMeasure)
     (c : ℝ) : P.map (dyadicShear c) = P := by
   apply huniq
@@ -289,18 +289,18 @@ theorem dyadicShear_law (σ : ProbabilityMeasure C(ℝ × ℝ, ℝ))
 /-- The diagonal law of `preliminaryAirySheet_limit_diagonal_stationary`
 is preserved by duration scaling (DOV `D:directed-landscape`). -/
 theorem landscapeSheet_diagonal_scaled_law (σ : ProbabilityMeasure C(ℝ × ℝ, ℝ))
-    (hdiag : ∀ a : ℝ, σ.toMeasure.map (airySheet_diagonalShift a) = σ.toMeasure)
+    (hdiag : ∀ a : ℝ, σ.toMeasure.map (airySheetDiagonalShift a) = σ.toMeasure)
     (d : ℝ) (hd : 0 < d) (a : ℝ) :
-    (σ.toMeasure.map (continuumLandscapeScaleSheet d hd)).map (airySheet_diagonalShift a) =
+    (σ.toMeasure.map (continuumLandscapeScaleSheet d hd)).map (airySheetDiagonalShift a) =
       σ.toMeasure.map (continuumLandscapeScaleSheet d hd) := by
   -- Scaling converts the displacement to unit-sheet coordinates.
   let b := a * d ^ (-(2 : ℝ) / 3)
-  have hcomm : airySheet_diagonalShift a ∘ continuumLandscapeScaleSheet d hd =
-      continuumLandscapeScaleSheet d hd ∘ airySheet_diagonalShift b := by
+  have hcomm : airySheetDiagonalShift a ∘ continuumLandscapeScaleSheet d hd =
+      continuumLandscapeScaleSheet d hd ∘ airySheetDiagonalShift b := by
     funext f
     apply ContinuousMap.ext
     rintro ⟨x, y⟩
-    simp only [Function.comp_apply, airySheet_diagonalShift, continuumLandscapeScaleSheet,
+    simp only [Function.comp_apply, airySheetDiagonalShift, continuumLandscapeScaleSheet,
       ContinuousMap.comp_apply, ContinuousMap.smul_apply, ContinuousMap.coe_mk, b, add_mul]
   have hs := measurable_scaleSheet d hd
   rw [Measure.map_map (measurable_airySheet_diagonalShift a) hs, hcomm,
@@ -376,7 +376,7 @@ noncomputable def dyadicTimeShift (a : DyadicClock) (f : DyadicLandscape) : Dyad
 
 /-- The simultaneous spatial translation in DOV `L:land-props`. -/
 def dyadicSpatialShift (a : ℝ) (f : DyadicLandscape) : DyadicLandscape :=
-  fun I => airySheet_diagonalShift a (f I)
+  fun I => airySheetDiagonalShift a (f I)
 
 /-- The space-time flip in DOV `L:land-props`. -/
 def dyadicFlip (f : DyadicLandscape) : DyadicLandscape :=
@@ -412,7 +412,7 @@ private theorem dyadicSpatialShift_inverse (a : ℝ) (f : DyadicLandscape) :
   funext I
   apply ContinuousMap.ext
   rintro ⟨x, y⟩
-  simp only [dyadicSpatialShift, airySheet_diagonalShift,
+  simp only [dyadicSpatialShift, airySheetDiagonalShift,
     ContinuousMap.coe_mk, neg_add_cancel_right]
 
 private noncomputable def dyadicSpatialShiftEquiv (a : ℝ) : DyadicLandscape ≃ᵐ DyadicLandscape where
@@ -466,11 +466,11 @@ theorem dyadicTimeShift_law (σ : ProbabilityMeasure C(ℝ × ℝ, ℝ))
 theorem dyadicSpatialShift_law (σ : ProbabilityMeasure C(ℝ × ℝ, ℝ))
     (P : ProbabilityMeasure DyadicLandscape) (hP : IsDyadicLandscapeLaw σ P)
     (huniq : ∀ Q : ProbabilityMeasure DyadicLandscape, IsDyadicLandscapeLaw σ Q → Q = P)
-    (hdiag : ∀ a : ℝ, σ.toMeasure.map (airySheet_diagonalShift a) = σ.toMeasure)
+    (hdiag : ∀ a : ℝ, σ.toMeasure.map (airySheetDiagonalShift a) = σ.toMeasure)
     (a : ℝ) : P.map (dyadicSpatialShift a) = P := by
   apply huniq
   refine dyadicLaw_map hP (dyadicSpatialShiftEquiv a) (Equiv.refl _)
-    (fun _ => airySheet_diagonalShift a) (fun _ => measurable_airySheet_diagonalShift a)
+    (fun _ => airySheetDiagonalShift a) (fun _ => measurable_airySheet_diagonalShift a)
     (fun _ _ => rfl) (fun _ => landscapeSheet_diagonal_scaled_law σ hdiag _ _ a)
     (fun _ _ h => h) ?_
   -- Translate the seam and pull the maximizing old seam back by subtracting `a`.
@@ -478,7 +478,7 @@ theorem dyadicSpatialShift_law (σ : ProbabilityMeasure C(ℝ × ℝ, ℝ))
   obtain ⟨hle, z, hz⟩ := hf t r s (x + a) (y + a) htr hrs
   refine ⟨fun w => hle (w + a), z - a, ?_⟩
   simpa only [dyadicSpatialShiftEquiv, MeasurableEquiv.coe_mk, Equiv.coe_fn_mk,
-    dyadicSpatialShift, airySheet_diagonalShift, ContinuousMap.comp_apply, ContinuousMap.coe_mk,
+    dyadicSpatialShift, airySheetDiagonalShift, ContinuousMap.comp_apply, ContinuousMap.coe_mk,
     sub_add_cancel] using hz
 
 /-- The space-time flip preserves the whole law in DOV `L:land-props`, by
@@ -521,7 +521,7 @@ theorem preliminaryAirySheet_limit_symmetries
     (hlim : TendstoInDistribution
       (fun n ω => preliminaryAirySheet (fun i : Fin (φ n + 1) => B (-(i.val : ℤ)) ω))
       Filter.atTop V (fun _ => μ) ν) :
-    (∀ a : ℝ, (ν.map V).map (airySheet_diagonalShift a) = ν.map V) ∧
+    (∀ a : ℝ, (ν.map V).map (airySheetDiagonalShift a) = ν.map V) ∧
     (∀ a : ℝ, (ν.map V).map (terminalShiftFiniteField 1 1 a) = ν.map V) ∧
     (ν.map V).map airySheetReflection = ν.map V := by
   -- Regard the same convergence as weak convergence of the probability measures.
@@ -560,7 +560,7 @@ dyadic field of `E:stat-landscape`, as used in `L:mod-sk`. -/
 theorem dyadicStationary_laws (σ : ProbabilityMeasure C(ℝ × ℝ, ℝ))
     (P : ProbabilityMeasure DyadicLandscape) (hP : IsDyadicLandscapeLaw σ P)
     (huniq : ∀ Q : ProbabilityMeasure DyadicLandscape, IsDyadicLandscapeLaw σ Q → Q = P)
-    (hdiag : ∀ a : ℝ, σ.toMeasure.map (airySheet_diagonalShift a) = σ.toMeasure)
+    (hdiag : ∀ a : ℝ, σ.toMeasure.map (airySheetDiagonalShift a) = σ.toMeasure)
     (hterm : ∀ a : ℝ, σ.toMeasure.map (terminalShiftFiniteField 1 1 a) = σ.toMeasure)
     (hreflect : σ.toMeasure.map airySheetReflection = σ.toMeasure) :
     (∀ a : DyadicClock, (P.map dyadicStationary).map (dyadicTimeShift a) = P.map dyadicStationary) ∧

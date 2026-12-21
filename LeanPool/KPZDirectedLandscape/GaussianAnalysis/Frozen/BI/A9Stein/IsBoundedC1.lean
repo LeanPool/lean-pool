@@ -19,7 +19,8 @@ public import Mathlib.Analysis.Calculus.Deriv.Basic
 
 namespace GaussianAnalysis
 
-def is_bounded_c1 (F : ℝ → ℝ) : Prop :=
+/-- Continuous differentiability with uniform bounds on the function and its derivative. -/
+def isBoundedC1 (F : ℝ → ℝ) : Prop :=
   ContDiff ℝ 1 F ∧
     ∃ C : ℝ, ∀ x, ‖F x‖ ≤ C ∧ ‖deriv F x‖ ≤ C
 

@@ -134,7 +134,7 @@ theorem lastPassage_suffix_readout (k : ℕ+) (B : ℤ → C(ℝ, ℝ))
   rw [hinterval] at hrev
   -- The reflected rows differ from the reversed increments by row constants.
   have hg (i : Fin (k.val - 1 + 1)) (x : ℝ) (hx : 0 ≤ x) :
-      g i x = R_z C f i x - (- B (j + (i.val : ℤ)) C) := by
+      g i x = RZ C f i x - (- B (j + (i.val : ℤ)) C) := by
     rw [← NNReal.coe_mk x hx]
     dsimp only [g]
     rw [shortExitBulkProfiles_apply]
@@ -148,7 +148,7 @@ theorem lastPassage_suffix_readout (k : ℕ+) (B : ℤ → C(ℝ, ℝ))
       omega
     rw [hv]
     ring
-  have ht := lastPassage_translate_rows (R_z C f) g 0 (C - U) (sub_nonneg.mpr h)
+  have ht := lastPassage_translate_rows (RZ C f) g 0 (C - U) (sub_nonneg.mpr h)
     (fun i => - B (j + (i.val : ℤ)) C) (by simpa only [zero_add] using hg)
   change lastPassage f ⟨(U, C), h⟩ =
     lastPassage g ⟨(0, C - U), sub_nonneg.mpr h⟩

@@ -112,11 +112,11 @@ theorem uniform_level_bound (β : PositiveReal) {n : ℕ}
     (φ : RealMollifier) (ε : Scale) (A : ℝ≥0) (k : Fin (n + 1)) :
     ∃ C : ℝ, 0 < C ∧ ∀ (M : PolyModel β n),
       let E := (polynomialBrownianEnvelope ⟨3 / 4, by norm_num, by norm_num⟩ M.val.val).toReal
-      (∀ (χ : ℝ → ℝ) (hχ : StationaryOneLevel.is_cutoff_profile χ)
+      (∀ (χ : ℝ → ℝ) (hχ : StationaryOneLevel.isCutoffProfile χ)
         (L : StationaryOneLevel.CutoffScale A) (u : Icc (-(A : ℝ)) A),
-        Integrable (velocityε M φ ε u.val k) (Q_L M φ ε A χ hχ L u k) ∧
-        |F_L M φ ε A χ hχ L u k| +
-          (∫ γ, |velocityε M φ ε u.val k γ| ∂Q_L M φ ε A χ hχ L u k) ≤ C * E ^ 8) ∧
+        Integrable (velocityε M φ ε u.val k) (QL M φ ε A χ hχ L u k) ∧
+        |FL M φ ε A χ hχ L u k| +
+          (∫ γ, |velocityε M φ ε u.val k γ| ∂QL M φ ε A χ hχ L u k) ≤ C * E ^ 8) ∧
       (∀ (u : Icc (-(A : ℝ)) A),
         Integrable (velocityε M φ ε u.val k) (Qε M φ ε u.val k) ∧
         |Fε M φ ε u.val k| +
@@ -166,15 +166,15 @@ theorem uniform_level_bound (β : PositiveReal) {n : ℕ}
   constructor
   · intro χ hχ L u
     have ht := hcutT (smoothedModel M φ ε) (s * E) hsE henv χ hχ L u
-    have : IsProbabilityMeasure (Q_L M φ ε A χ hχ L u k) := Q_L_probability M φ ε A χ hχ L u k
-    have hsupp : ∀ᵐ γ ∂Q_L M φ ε A χ hχ L u k, γ ∈ closedSimplex (n - k.val) :=
+    have : IsProbabilityMeasure (QL M φ ε A χ hχ L u k) := Q_L_probability M φ ε A χ hχ L u k
+    have hsupp : ∀ᵐ γ ∂QL M φ ε A χ hχ L u k, γ ∈ closedSimplex (n - k.val) :=
       (withDensity_absolutelyContinuous _ _).ae_le (reference_ae_closedSimplex β (n - k.val))
-    have hvel := hv M u (Q_L M φ ε A χ hχ L u k) hsupp ht.1
+    have hvel := hv M u (QL M φ ε A χ hχ L u k) hsupp ht.1
     refine ⟨hvel.1, hcombine _ _ _ ?_ ?_ hvel.2⟩
     · apply hFbound
       have h := hcutlog (smoothedModel M φ ε) (s * E) hsE henv χ hχ L u
       have hn : 0 ≤ D * (1 + (s * E) ^ 4) := by positivity
-      dsimp only [F_L, Z_L]
+      dsimp only [FL, ZL]
       exact h.trans (by nlinarith only [hn])
     · have hn : 0 ≤ T * (1 + (s * E) ^ 4) := by positivity
       dsimp only [r]
@@ -207,17 +207,17 @@ theorem cutoff_moment_majorant {β : PositiveReal} {n : ℕ+}
     (P : Measure (PolyModel β n.val)) [IsProbabilityMeasure P]
     (hB : ∀ i, IsTwoSidedBrownianReal (fun M => M.val.val i) P)
     (φ : RealMollifier) (ε : Scale) (A : ℝ≥0)
-    (χ : ℝ → ℝ) (hχ : StationaryOneLevel.is_cutoff_profile χ) :
+    (χ : ℝ → ℝ) (hχ : StationaryOneLevel.isCutoffProfile χ) :
     ∃ D : PolyModel β n.val → ℝ,
       AEMeasurable D P ∧
       (∀ M, 1 ≤ D M) ∧
       (∀ p : ℝ, 0 < p → Integrable (fun M => D M ^ p) P) ∧
       (∀ M L (u : Set.Icc (-(A : ℝ)) A) k,
         Integrable (velocityε M φ ε u k)
-          (Q_L M φ ε A χ hχ L u k) ∧
-        |F_L M φ ε A χ hχ L u k| +
+          (QL M φ ε A χ hχ L u k) ∧
+        |FL M φ ε A χ hχ L u k| +
           (∫ γ, |velocityε M φ ε u k γ|
-            ∂Q_L M φ ε A χ hχ L u k) ≤ D M) ∧
+            ∂QL M φ ε A χ hχ L u k) ≤ D M) ∧
       (∀ M (u : Set.Icc (-(A : ℝ)) A) k,
         Integrable (velocityε M φ ε u k) (Qε M φ ε u k) ∧
         |Fε M φ ε u k| +

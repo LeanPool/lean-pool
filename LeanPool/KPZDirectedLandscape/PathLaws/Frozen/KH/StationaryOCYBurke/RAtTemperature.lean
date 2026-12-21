@@ -29,6 +29,7 @@ open scoped NNReal ENNReal
 
 namespace PathLaws.StationaryOCY.R
 
+/-- Evaluate the terminally modified environment as a positive-temperature polymer model. -/
 noncomputable def atTemperature {α : ℝ} {n : ℕ} (M : Model α n) (β : PositiveReal) :
     StationaryOCY.Model β n := ⟨terminalEnvironment α M.val, M.property.1 β⟩
 

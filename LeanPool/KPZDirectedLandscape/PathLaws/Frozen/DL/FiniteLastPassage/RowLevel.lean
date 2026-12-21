@@ -16,6 +16,7 @@ public import Mathlib.Data.Int.Basic
 
 namespace PathLaws.DL
 
+/-- Translate the finite row index to the corresponding descending integer row level. -/
 def rowLevel {k : ℕ} (ℓ : ℤ) (j : Fin (k + 1)) : ℤ :=
   ℓ - (j.val : ℤ)
 

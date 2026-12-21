@@ -31,7 +31,7 @@ namespace PathLaws.StationaryOCY.BLPP
 /-- Independent finite restrictions give independence of the processes;
 Z, `cor:BLPP-Burke`, passage from finite meshes to processes. -/
 theorem independent_processes_of_finite {Ω ι : Type*} [MeasurableSpace Ω]
-    {T : ι → Type*} (P : Measure Ω) [IsProbabilityMeasure P]
+    {T : ι → Type*} (P : Measure Ω)
     (g : (i : ι) → Ω → T i → ℝ) (hg : ∀ i, Measurable (g i))
     (hfinite : ∀ (S : Finset ι) (t : (i : S) → Finset (T i)),
       iIndepFun (fun (i : S) ω => (t i).restrict (g i ω)) P) :
@@ -93,7 +93,7 @@ theorem independent_process_limit {Ω ι : Type*} [MeasurableSpace Ω]
 /-- Compact-uniform errors with vanishing expectations have an almost-sure
 subsequence tending to zero; Z, `cor:BLPP-Burke`, continuity step. -/
 theorem exists_seq_error_tendsto {Ω : Type*} [MeasurableSpace Ω]
-    (P : Measure Ω) [IsFiniteMeasure P]
+    (P : Measure Ω)
     (e : ℕ → Ω → ℝ≥0∞) (he : ∀ a, AEMeasurable (e a) P)
     (hfinite : ∀ a, (∫⁻ ω, e a ω ∂P) < ∞)
     (hlim : Tendsto (fun a => ∫⁻ ω, e a ω ∂P) atTop (𝓝 0)) :
@@ -152,9 +152,9 @@ theorem standard_brownian_on_limit {Ω : Type*} [MeasurableSpace Ω]
     (f : ℕ → I → Ω → ℝ) (g : I → Ω → ℝ)
     (hf : ∀ a t, Measurable (f a t)) (hg : ∀ t, Measurable (g t))
     (hconv : ∀ t, TendstoInMeasure P (fun a => f a t) atTop (g t))
-    (hb : ∀ a, is_standard_brownian_on I (f a) P)
+    (hb : ∀ a, isStandardBrownianOn I (f a) P)
     (hc : ∀ᵐ ω ∂P, Continuous (fun t => g t ω)) :
-    is_standard_brownian_on I g P := by
+    isStandardBrownianOn I g P := by
   refine ⟨(hb 0).1, fun t => ?_, ?_, hc⟩
   · exact hasLaw_limit P (hg t).aemeasurable (hconv t) (fun a => (hb a).2.1 t)
   · intro m t ht

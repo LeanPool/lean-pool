@@ -49,12 +49,12 @@ theorem sum_relaxed_noninterlacing_eq_zero {N : ℕ} (x : Config N) (L U : ℤ)
   let site (A : ParticleArray N) (hA : A ∈ bad) : ArrayCrossingSite N :=
     arrayFirstCrossing A (exists_array_fails_at (hbad hA).2.2.1 (hbad hA).2.2.2)
   have hsite (A : ParticleArray N) (hA : A ∈ bad) :
-      array_first_crossing_at A (site A hA) :=
+      arrayFirstCrossingAt A (site A hA) :=
     array_first_crossing_at_firstCrossing A _
   let exchange (A : ParticleArray N) (hA : A ∈ bad) : ParticleArray N :=
     arraySwapTails (site A hA) A
   have hexchange (A : ParticleArray N) (hA : A ∈ bad) :
-      array_first_crossing_at (exchange A hA) (site A hA) :=
+      arrayFirstCrossingAt (exchange A hA) (site A hA) :=
     array_first_crossing_at_arraySwapTails (hbad hA).2.2.1 (hsite A hA)
   have hmem (A : ParticleArray N) (hA : A ∈ bad) : exchange A hA ∈ bad := by
     obtain ⟨hrect, hedge, hrel, _⟩ := hbad hA

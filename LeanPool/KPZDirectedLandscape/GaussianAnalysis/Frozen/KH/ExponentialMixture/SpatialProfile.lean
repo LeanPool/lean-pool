@@ -27,6 +27,7 @@ open scoped Topology ENNReal ContDiff
 
 namespace GaussianAnalysis.OneJumpLocalization
 
+/-- The spatial derivative profile of the two-component localized noise test. -/
 noncomputable def spatialProfile (φ : RealMollifier) (ε : {r : ℝ // 0 < r})
     (x : ℝ) (i : Fin 2) (t z : ℝ) : ℝ :=
   if i = 0 then φ.rescale ε (x + t - z) - φ.rescale ε (x - z)

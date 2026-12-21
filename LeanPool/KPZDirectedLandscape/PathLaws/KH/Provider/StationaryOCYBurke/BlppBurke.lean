@@ -38,7 +38,7 @@ theorem blpp_burke_provider (n : ℕ+)
     (hind : iIndepFun (fun i => fun M : LastPassageModel n.val => M.val i) P)
     (x : DownRightPath n) :
     iIndepFun (lppOutput x) P ∧
-      (∀ k, is_standard_brownian_on (horizontalInterval x k)
+      (∀ k, isStandardBrownianOn (horizontalInterval x k)
         (fun s M => horizontalAlong (fun k u => L M u k) x k s) P) ∧
       (∀ i, HasLaw (fun M => -lppVertical M (x.val i) i) (expMeasure 1) P) ∧
       (∀ᵐ M ∂P, ∀ k, Continuous (horizontalAlong (fun k u => L M u k) x k)) := by

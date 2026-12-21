@@ -153,10 +153,10 @@ theorem airySheet_absolute_tail
     rw [measure_congr hcoupleSet]
   -- Shift the zero-row event by x and simplify the parabolic correction.
   have hshift : σ.toMeasure.real D = σ.toMeasure.real B := by
-    have hpre : airySheet_diagonalShift x ⁻¹' B = D := by
+    have hpre : airySheetDiagonalShift x ⁻¹' B = D := by
       ext f
       simp only [Set.mem_preimage, B, D, mem_ofPred_eq,
-        airySheet_diagonalShift, ContinuousMap.coe_mk, zero_add]
+        airySheetDiagonalShift, ContinuousMap.coe_mk, zero_add]
       dsimp [s]
       have hxy : y - x + x = y := by ring
       rw [hxy]
@@ -164,7 +164,7 @@ theorem airySheet_absolute_tail
       rw [hsquare]
     simp only [measureReal_def]
     calc
-      (σ.toMeasure D).toReal = ((σ.toMeasure.map (airySheet_diagonalShift x)) B).toReal := by
+      (σ.toMeasure D).toReal = ((σ.toMeasure.map (airySheetDiagonalShift x)) B).toReal := by
         rw [Measure.map_apply (measurable_airySheet_diagonalShift x) hB, hpre]
       _ = (σ.toMeasure B).toReal := by rw [hstationary x]
   change σ.toMeasure.real D ≤ _

@@ -27,6 +27,7 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The probability that the level-zero terminal position is strictly above zero. -/
 noncomputable def terminalProbability {β : PositiveReal} {φ : ℝ → ℝ} (M : Model β φ) (ε : ℝ≥0) (x :
   ℝ) : ℝ :=
   ((Q M ε x 0) {γ | -x < γ}).toReal

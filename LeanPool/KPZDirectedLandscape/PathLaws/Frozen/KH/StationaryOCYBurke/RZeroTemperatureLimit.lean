@@ -26,6 +26,7 @@ open scoped NNReal ENNReal
 
 namespace PathLaws.StationaryOCY.R
 
+/-- The filter of inverse temperatures tending to positive infinity. -/
 noncomputable def zeroTemperatureLimit : Filter PositiveReal :=
   Filter.comap Subtype.val Filter.atTop
 

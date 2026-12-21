@@ -25,6 +25,7 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The cutoff that imposes no finite bound on jump times. -/
 noncomputable def fullCutoff : Truncation := ⟨∞, le_top⟩
 
 end PathLaws.StationaryOneLevel

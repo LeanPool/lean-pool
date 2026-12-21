@@ -22,6 +22,7 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 namespace PathLaws.Queues
 
+/-- Integrate the path weight over the simplex of strictly ordered times below `y`. -/
 noncomputable def simplexIntegral (β : PositiveTemperature) {n : ℕ} (Y : SimplexInput β n)
     (y : ℝ) : ℝ := ∫ x in orderedSimplex n y, simplexWeight β Y.1 x
 

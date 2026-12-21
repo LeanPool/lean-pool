@@ -21,6 +21,7 @@ open scoped BigOperators Topology
 namespace KPZDirectedLandscape.TASEP
 
 open Classical in
+/-- The discrete `S` kernel from the mode function and the exponential time factor. -/
 noncomputable def discreteS (t : ℝ) (n : ℕ+) (x z : ℤ) : ℝ :=
   Real.exp (t / 2) * psiMode t (n.val : ℤ) x z
 

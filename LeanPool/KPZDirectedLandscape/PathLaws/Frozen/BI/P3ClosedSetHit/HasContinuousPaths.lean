@@ -19,6 +19,7 @@ open scoped NNReal
 
 namespace PathLaws
 
+/-- The condition that every sample path of a process is continuous. -/
 def HasContinuousPaths {Ω : Type*} {E : Type*} [TopologicalSpace E] (X : ℝ≥0 → Ω → E) : Prop :=
   ∀ ω, Continuous (fun v => X v ω)
 

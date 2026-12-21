@@ -16,6 +16,7 @@ public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.KH.StationaryOCYBurk
 
 namespace PathLaws.DL
 
+/-- The continuous row profiles used in finite last-passage percolation. -/
 abbrev RowProfiles (k : ℕ) := PathLaws.StationaryOCY.Environment k
 
 end PathLaws.DL

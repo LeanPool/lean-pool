@@ -23,7 +23,7 @@ namespace PathLaws.FeynmanKacRegularityAux
 open MeasureTheory ProbabilityTheory Set
 open scoped NNReal ENNReal
 
--- Cache the nested operator norm structure before requesting its continuous enorm.
+/-- Cache the nested operator norm in the spatial Itô calculation. -/
 noncomputable local instance spatialItoSecondDerivativeNormedAddCommGroup {E F : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] :

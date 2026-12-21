@@ -16,6 +16,7 @@ public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.DL.FiniteLastPassage
 
 namespace PathLaws.DL
 
+/-- Read the suffix beginning at the row shared with the prefix. -/
 def commonRowSuffix {a b : ℕ} (f : RowProfiles (a + b)) : RowProfiles b :=
   fun j => f ⟨a + j.val, by omega⟩
 

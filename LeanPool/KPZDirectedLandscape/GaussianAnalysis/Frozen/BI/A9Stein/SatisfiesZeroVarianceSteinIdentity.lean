@@ -19,9 +19,10 @@ open MeasureTheory
 
 namespace GaussianAnalysis
 
-def satisfies_zero_variance_stein_identity {Ω : Type*} [MeasurableSpace Ω] (X : Ω → ℝ) (m : ℝ)
+/-- The zero-variance Stein identity with center `m`. -/
+def satisfiesZeroVarianceSteinIdentity {Ω : Type*} [MeasurableSpace Ω] (X : Ω → ℝ) (m : ℝ)
     (P : Measure Ω) : Prop :=
-  ∀ F : ℝ → ℝ, is_bounded_c1 F →
+  ∀ F : ℝ → ℝ, isBoundedC1 F →
     Integrable (fun ω => (X ω - m) * F (X ω)) P ∧
     (∫ ω, (X ω - m) * F (X ω) ∂P) = 0
 

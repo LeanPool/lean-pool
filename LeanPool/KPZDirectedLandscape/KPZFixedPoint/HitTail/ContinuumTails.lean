@@ -120,7 +120,7 @@ private theorem packedHitTail_continuum_env_integral (g : FiniteWedge)
   dsimp only [Q]
   rw [← ENNReal.ofReal_mul (Real.exp_nonneg _)]
   apply ENNReal.ofReal_le_ofReal
-  unfold hitTailWeight packedHitTail_continuumEnv packedHitTail_anchor
+  unfold hitTailWeight packedHitTail_continuumEnv packedHitTailAnchor
   dsimp only [Pi.mul_apply]
   rw [← Real.exp_add, ← Real.exp_add, ← Real.exp_add]
   apply Real.exp_le_exp.mpr

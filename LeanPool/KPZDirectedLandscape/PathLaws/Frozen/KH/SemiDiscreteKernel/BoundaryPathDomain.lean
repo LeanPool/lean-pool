@@ -20,9 +20,10 @@ open Set
 
 namespace PathLaws.Polymer.SemiDiscrete
 
-def boundary_path_domain (B : Environment) (β : InverseTemperature) (n : ℤ)
+/-- The boundary integrability condition at every terminal time. -/
+def boundaryPathDomain (B : Environment) (β : InverseTemperature) (n : ℤ)
     (f : ℝ → ℝ) : Prop :=
-  ∀ y : ℝ, boundary_domain B β n f y
+  ∀ y : ℝ, boundaryDomain B β n f y
 
 end PathLaws.Polymer.SemiDiscrete
 

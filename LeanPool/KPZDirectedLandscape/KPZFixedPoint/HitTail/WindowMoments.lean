@@ -96,15 +96,15 @@ theorem packedHitTail_scaled_window_tail {c : ℝ} (hc : 0 < c)
         ENNReal.ofReal (2 * Real.exp (-c * min (u ^ 2 / (m + 1 : ℝ)) u)))
     (ε : TASEP.Positive) (hε : ε.val ≤ 1) {l : ℝ}
     (hcut : Real.sqrt ε.val * l ≤ c) (n N : ℕ) {t : ℝ} (ht : 0 ≤ t) :
-    geometricSteps n {w | t ≤ packedHitTail_window ε N w} ≤
+    geometricSteps n {w | t ≤ packedHitTailWindow ε N w} ≤
       ENNReal.ofReal (2 * Real.exp (-l * t + l ^ 2 * ((N : ℝ) + 2) / (4 * c))) := by
   let δ := Real.sqrt ε.val
-  let m := packedHitTail_prefix ε n N
+  let m := packedHitTailPrefix ε n N
   let e : Fin m ↪ Fin n := ⟨Fin.castLE (min_le_left ..), Fin.castLE_injective _⟩
   let L := ε.val * ((m : ℝ) + 1)
   have hδ : 0 < δ := Real.sqrt_pos.2 ε.property
   have hL : 0 < L := mul_pos ε.property (by positivity)
-  have hs : {w | t ≤ packedHitTail_window ε N w} =
+  have hs : {w | t ≤ packedHitTailWindow ε N w} =
       {w | t / δ ≤ geometricWalkMaximum (fun j => w (e j))} := by
     ext w
     change t ≤ δ * geometricWalkMaximum _ ↔ t / δ ≤ geometricWalkMaximum _

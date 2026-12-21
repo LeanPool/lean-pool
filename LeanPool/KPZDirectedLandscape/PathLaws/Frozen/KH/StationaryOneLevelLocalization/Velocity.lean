@@ -25,6 +25,7 @@ open scoped Topology ENNReal NNReal ContDiff
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The difference of the two smoothed row slopes at the shifted position. -/
 noncomputable def velocity {β : PositiveReal} {φ : ℝ → ℝ} (M : Model β φ)
     (ε : PositiveReal) (a t : ℝ) : ℝ := noise M ε 0 (a + t) - noise M ε 0 a + noise M ε 1 (a + t)
 

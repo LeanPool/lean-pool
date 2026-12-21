@@ -36,7 +36,7 @@ theorem preliminary_sheet_plane_tightness_and_stationary_limits
         Tendsto (fun n => Q (φ n)) atTop (𝓝 P)) ∧
       ∀ (φ : ℕ → ℕ) (P : ProbabilityMeasure C(ℝ × ℝ, ℝ)),
         Tendsto (fun n => Q (φ n)) atTop (𝓝 P) →
-        ∀ c : ℝ, P.toMeasure.map (airySheet_diagonalShift c) = P.toMeasure := by
+        ∀ c : ℝ, P.toMeasure.map (airySheetDiagonalShift c) = P.toMeasure := by
   let Q (n : ℕ) : ProbabilityMeasure C(ℝ × ℝ, ℝ) :=
     ⟨μ.map (fun ω => preliminaryAirySheet (fun i : Fin (n+1) => B (-(i.val : ℤ)) ω)),
       isProbabilityMeasure_map_preliminaryAirySheet_brownian μ _ (fun i => hB _)⟩

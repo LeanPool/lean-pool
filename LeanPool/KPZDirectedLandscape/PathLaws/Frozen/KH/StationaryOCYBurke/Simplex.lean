@@ -27,6 +27,7 @@ open scoped NNReal ENNReal
 
 namespace PathLaws.StationaryOCY
 
+/-- The open simplex of strictly increasing jump times starting after zero. -/
 def simplex (m : ℕ) : Set (JumpTimes m) :=
   {γ | StrictMono (jump γ)}
 

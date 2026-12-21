@@ -16,6 +16,7 @@ public import Mathlib.Data.List.FinRange
 
 namespace PathLaws.Polymer.OCY
 
+/-- The canonical sequence of adjacent row indices for the O’Connell–Yor transform. -/
 def transformWord (N : ℕ) : List (Fin N) :=
   (List.finRange N).flatMap fun k =>
     ((List.finRange (k.1 + 1)).reverse).map fun i =>

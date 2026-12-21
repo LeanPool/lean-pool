@@ -24,7 +24,9 @@ open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.KPZFixedPoint
 
-noncomputable def hitCouple_cost {k m : ℕ} (h : TASEP.PackedWedge k)
+/-- A cost on coupled hitting points measuring the discrepancy of the associated Fredholm factors.
+A cost on coupled hitting points measuring the discrepancy of the associated Fredholm factors. -/
+noncomputable def hitCoupleCost {k m : ℕ} (h : TASEP.PackedWedge k)
     (ε r : TASEP.Positive) (ξ b : Fin m → ℝ)
     (p : (Unit ⊕ HitPoint) × (Unit ⊕ HitPoint)) : ℝ :=
   let μ := fredholmMeasure b
@@ -68,7 +70,7 @@ private theorem rankOne_cost_measurable {X Y : Type*} [MeasurableSpace X] [Measu
 
 theorem hitCouple_cost_measurable {k m : ℕ} (h : TASEP.PackedWedge k)
     (ε r : TASEP.Positive) (ξ b : Fin m → ℝ) :
-    Measurable (hitCouple_cost h ε r ξ b) := by
+    Measurable (hitCoupleCost h ε r ξ b) := by
   let : SigmaFinite (fredholmMeasure b) := Fredholm.sigmaFinite_fredholmMeasure b
   let Y := Fin m × ℝ
   let B (q : HitPoint) := packedFreeFactor h ε r ξ b q.1
@@ -87,13 +89,13 @@ theorem hitCouple_cost_measurable {k m : ℕ} (h : TASEP.PackedWedge k)
     (packedHitTail_hit_joint h ε r ξ b)
   have ha' := measurable_extend_zero (f := continuumHittingFactor h r ξ)
     (packedHitTail_continuum_hit_joint h r ξ)
-  unfold hitCouple_cost
+  unfold hitCoupleCost
   exact rankOne_cost_measurable (fredholmMeasure b) hA' hB' ha' hc'
 
 theorem hitCouple_cost_nonneg {k m : ℕ} (h : TASEP.PackedWedge k)
     (ε r : TASEP.Positive) (ξ b : Fin m → ℝ) (p : (Unit ⊕ HitPoint) × (Unit ⊕ HitPoint)) :
-    0 ≤ hitCouple_cost h ε r ξ b p := by
-  unfold hitCouple_cost factorL2
+    0 ≤ hitCoupleCost h ε r ξ b p := by
+  unfold hitCoupleCost factorL2
   positivity
 
 private theorem factorL2_eq_lpNorm {Y : Type*} [MeasurableSpace Y] {μ : Measure Y} {f : Y → ℝ}
@@ -184,10 +186,10 @@ theorem hitCouple_cost_control {k m : ℕ} (h : TASEP.PackedWedge k)
     (r : TASEP.Positive) (ξ b : Fin m → ℝ) (R : ℝ) (hR : 0 ≤ R) :
     ∃ M > 0, ∀ e > 0, ∃ d > 0, ∀ᶠ ε in positiveAtZero,
       (∀ x ∈ hitCore R, 0 ≤ x.2.1 → ∀ y ∈ hitCore R, dist x y < d →
-        hitCouple_cost h ε r ξ b (Sum.inr x, Sum.inr y) ≤ e) ∧
+        hitCoupleCost h ε r ξ b (Sum.inr x, Sum.inr y) ≤ e) ∧
       (∀ x ∈ hitCore R, 0 ≤ x.2.1 →
-        hitCouple_cost h ε r ξ b (Sum.inr x, Sum.inl ()) ≤ M) ∧
-      (∀ y ∈ hitCore R, hitCouple_cost h ε r ξ b (Sum.inl (), Sum.inr y) ≤ M) := by
+        hitCoupleCost h ε r ξ b (Sum.inr x, Sum.inl ()) ≤ M) ∧
+      (∀ y ∈ hitCore R, hitCoupleCost h ε r ξ b (Sum.inl (), Sum.inr y) ≤ M) := by
   let μ := fredholmMeasure b
   obtain ⟨A, c, hA, hc, hmesh⟩ := packedFactors_mesh_envelope h r ξ b R hR
   obtain ⟨B, hB, hcont⟩ := packedFactors_continuum_bounds h r ξ b R c hR hc
@@ -228,7 +230,7 @@ theorem hitCouple_cost_control {k m : ℕ} (h : TASEP.PackedWedge k)
     have hmod := hclose x (core_closedBall hx) y (core_closedBall hy) hxy
     have hL := factorL2_triangle hG hg (continuum_memLp h r ξ b y).2
     have hR' := factorL2_triangle hF hf (continuum_memLp h r ξ b y).1
-    dsimp only [hitCouple_cost, Sum.elim_inr]
+    dsimp only [hitCoupleCost, Sum.elim_inr]
     calc
       _ ≤ factorL2 μ (packedHittingFactor h ε r ξ b x - continuumHittingFactor h r ξ y) * C +
           factorL2 μ (packedFreeFactor h ε r ξ b x.1 - continuumFreeFactor h r ξ y.1) * C := by
@@ -241,11 +243,11 @@ theorem hitCouple_cost_control {k m : ℕ} (h : TASEP.PackedWedge k)
         linarith only [hL, hR', herror, hmod]
       _ = e := by dsimp [α]; field_simp
   · intro x hx ht
-    simp only [hitCouple_cost, Sum.elim_inr, Sum.elim_inl, sub_zero, factorL2_zero, zero_mul,
+    simp only [hitCoupleCost, Sum.elim_inr, Sum.elim_inl, sub_zero, factorL2_zero, zero_mul,
       add_zero]
     exact mul_le_mul (hpack x hx ht).2 (hpack x hx ht).1 (factorL2_nonneg _ _) hC.le
   · intro y hy
-    simp only [hitCouple_cost, Sum.elim_inr, Sum.elim_inl, factorL2_zero, mul_zero, zero_add,
+    simp only [hitCoupleCost, Sum.elim_inr, Sum.elim_inl, factorL2_zero, mul_zero, zero_add,
       zero_sub, factorL2_neg]
     exact mul_le_mul (hcont' y hy).2 (hcont' y hy).1 (factorL2_nonneg _ _) hC.le
 

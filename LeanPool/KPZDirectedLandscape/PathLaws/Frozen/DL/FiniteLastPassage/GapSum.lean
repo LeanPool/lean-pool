@@ -19,6 +19,7 @@ open scoped BigOperators
 
 namespace PathLaws.DL
 
+/-- The sum of the adjacent row differences at the jump times. -/
 noncomputable def gapSum {k : ℕ} (f : RowProfiles k) {xy : TimeInterval}
     (t : jumpSimplex k xy) : ℝ :=
   ∑ j : Fin k, gap f j (t.val j)

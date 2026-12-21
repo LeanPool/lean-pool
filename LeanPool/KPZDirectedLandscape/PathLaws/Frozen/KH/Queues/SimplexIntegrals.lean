@@ -24,7 +24,8 @@ open MeasureTheory
 
 namespace PathLaws.Queues
 
-def simplex_integrals (β : PositiveTemperature) {n : ℕ}
+/-- Measurability and integrability of the ordered simplex weights at all terminal times. -/
+def simplexIntegrals (β : PositiveTemperature) {n : ℕ}
     (Y : Fin (n + 1) → PinnedPath) : Prop :=
   Measurable (simplexWeight β Y) ∧ ∀ y : ℝ,
     MeasurableSet (orderedSimplex n y) ∧

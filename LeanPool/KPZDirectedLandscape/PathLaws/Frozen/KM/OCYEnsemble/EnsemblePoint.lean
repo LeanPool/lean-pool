@@ -18,6 +18,7 @@ public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.KM.OCYEnsemble.TodaS
 
 namespace PathLaws.Polymer.OCY
 
+/-- Evaluate all ensemble rows at one time to obtain the Toda state. -/
 def ensemblePoint (N : ℕ) (η : EnsemblePaths N) (t : PositiveTime) : TodaState N :=
   fun i => η i t
 

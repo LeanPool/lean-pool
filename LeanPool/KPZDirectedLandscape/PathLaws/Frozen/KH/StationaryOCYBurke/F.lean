@@ -28,6 +28,7 @@ open scoped NNReal ENNReal
 
 namespace PathLaws.StationaryOCY
 
+/-- The free energy, equal to the log partition function divided by the inverse temperature. -/
 noncomputable def F {β : PositiveReal} {n : ℕ} (M : Model β n) (x : ℝ)
     (k : Fin (n + 1)) : ℝ := β.val⁻¹ * Real.log (Z M x k)
 

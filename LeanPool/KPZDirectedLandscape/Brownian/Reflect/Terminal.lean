@@ -247,7 +247,7 @@ theorem measurableSet_upperHit (s : ℝ) (T : ℝ≥0) (u : ℝ) :
   exact (measurableSet_oneSidedUpperHit _ _).preimage
     ((measurable_reflectHalf _).comp (measurable_reanchor s))
 
-private theorem isBrownianReal_reflectHalf_map {W : PathLaw} (hW : is_two_sided_wiener₂ W) :
+private theorem isBrownianReal_reflectHalf_map {W : PathLaw} (hW : isTwoSidedWiener₂ W) :
     IsBrownianReal (fun t (f : C(ℝ≥0, ℝ)) => f t)
       ((W.map (reflectHalf (Real.sqrt 2)⁻¹) : ProbabilityMeasure C(ℝ≥0, ℝ)) : Measure C(ℝ≥0,
         ℝ)) := by
@@ -267,7 +267,7 @@ private theorem isBrownianReal_reflectHalf_map {W : PathLaw} (hW : is_two_sided_
   rw [heval]
   exact (hpos.toIsPreBrownianReal.hasLaw I).map_eq
 
-theorem measure_upperHit_terminal_eq_reflect {W : PathLaw} (hW : is_two_sided_wiener₂ W)
+theorem measure_upperHit_terminal_eq_reflect {W : PathLaw} (hW : isTwoSidedWiener₂ W)
     (s : ℝ) {T : ℝ≥0} (_hT : 0 < T) {u : ℝ} (hu : 0 < u)
     {A : Set ℝ} (hA : MeasurableSet A) (hle : A ⊆ Iio u) :
     (W : Measure C(ℝ, ℝ))
@@ -320,7 +320,7 @@ theorem measure_upperHit_terminal_eq_reflect {W : PathLaw} (hW : is_two_sided_wi
   rw [← hmap, Measure.map_apply hF hL, Measure.map_apply hF hR, hleft, hright] at hsym
   exact hsym
 
-theorem measure_upperHit_eq_two_mul {W : PathLaw} (hW : is_two_sided_wiener₂ W)
+theorem measure_upperHit_eq_two_mul {W : PathLaw} (hW : isTwoSidedWiener₂ W)
     (s : ℝ) {T : ℝ≥0} (hT : 0 < T) {u : ℝ} (hu : 0 < u) :
     (W : Measure C(ℝ, ℝ)) (upperHit s T u) =
       2 * (W : Measure C(ℝ, ℝ)) {f | u ≤ f (s + T) - f s} := by

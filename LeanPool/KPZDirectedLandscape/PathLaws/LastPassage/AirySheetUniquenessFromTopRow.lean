@@ -21,10 +21,10 @@ open scoped Topology
 namespace PathLaws.DL
 
 /-- The detrended zero row of a continuous sheet, as in DOV `P:uniq-sheet`. -/
-noncomputable def airySheet_detrendedZeroRow (f : C(ℝ × ℝ, ℝ)) : C(ℝ, ℝ) :=
+noncomputable def airySheetDetrendedZeroRow (f : C(ℝ × ℝ, ℝ)) : C(ℝ, ℝ) :=
   ⟨fun z => f (0, z) + z^2, by fun_prop⟩
 
-private theorem measurable_detrendedZeroRow : Measurable airySheet_detrendedZeroRow := by
+private theorem measurable_detrendedZeroRow : Measurable airySheetDetrendedZeroRow := by
   apply ContinuousMap.measurable_iff_eval.mpr
   intro z
   exact (ContinuousMap.measurable_eval (0, z)).add measurable_const
@@ -32,7 +32,7 @@ private theorem measurable_detrendedZeroRow : Measurable airySheet_detrendedZero
 private theorem pullback_symmetric_average
     (μ : ProbabilityMeasure C(ℝ × ℝ, ℝ))
     (row : ProbabilityMeasure C(ℝ, ℝ))
-    (hrow : (μ : Measure C(ℝ × ℝ, ℝ)).map airySheet_detrendedZeroRow = row.toMeasure)
+    (hrow : (μ : Measure C(ℝ × ℝ, ℝ)).map airySheetDetrendedZeroRow = row.toMeasure)
     (htime0 : Integrable (fun f : C(ℝ, ℝ) => f 0) row.toMeasure)
     (hinter : ∀ (f : C(ℝ, ℝ)) (a b : ℝ), IntervalIntegrable f volume a b)
     (havg : ∀ᵐ f ∂row.toMeasure, Tendsto
@@ -47,7 +47,7 @@ private theorem pullback_symmetric_average
         (∫ z in (-((k : ℝ) + 1))..((k : ℝ) + 1),
           (f (0, z) + z ^ 2))) atTop (𝓝 (∫ f : C(ℝ, ℝ), f 0 ∂row.toMeasure)) := by
   -- Pull the common curve event back under the measurable zero-row map.
-  have havg' : ∀ᵐ f ∂((μ : Measure C(ℝ × ℝ, ℝ)).map airySheet_detrendedZeroRow), Tendsto
+  have havg' : ∀ᵐ f ∂((μ : Measure C(ℝ × ℝ, ℝ)).map airySheetDetrendedZeroRow), Tendsto
       (fun n : ℕ => (2 * (((n + 1 : ℕ) : ℝ)))⁻¹ *
         ∫ t in -(((n + 1 : ℕ) : ℝ))..(((n + 1 : ℕ) : ℝ)), f t)
       atTop (𝓝 (∫ f : C(ℝ, ℝ), f 0 ∂row.toMeasure)) := by
@@ -57,9 +57,9 @@ private theorem pullback_symmetric_average
   -- The provider's interval certificate applies to the actual detrended row.
   refine ⟨htime0, ?_⟩
   filter_upwards [hp] with f hf
-  refine ⟨fun k => hinter (airySheet_detrendedZeroRow f) _ _, ?_⟩
+  refine ⟨fun k => hinter (airySheetDetrendedZeroRow f) _ _, ?_⟩
   -- The natural radius casts agree with the reconstruction normalization.
-  simpa only [airySheet_detrendedZeroRow, ContinuousMap.coe_mk, Nat.cast_add, Nat.cast_one] using hf
+  simpa only [airySheetDetrendedZeroRow, ContinuousMap.coe_mk, Nat.cast_add, Nat.cast_one] using hf
 
 /-- DOV `P:uniq-sheet`: the common detrended zero-row law is stationary under
 every real time shift and has a finite absolute first moment at zero. Together
@@ -72,15 +72,15 @@ rational-row difference law determine the continuous sheet law via
 theorem airySheet_law_eq_of_common_ergodic_top_row
     (μ ν : ProbabilityMeasure C(ℝ × ℝ, ℝ))
     (row : ProbabilityMeasure C(ℝ, ℝ))
-    (hrowμ : (μ : Measure C(ℝ × ℝ, ℝ)).map airySheet_detrendedZeroRow = row.toMeasure)
-    (hrowν : (ν : Measure C(ℝ × ℝ, ℝ)).map airySheet_detrendedZeroRow = row.toMeasure)
+    (hrowμ : (μ : Measure C(ℝ × ℝ, ℝ)).map airySheetDetrendedZeroRow = row.toMeasure)
+    (hrowν : (ν : Measure C(ℝ × ℝ, ℝ)).map airySheetDetrendedZeroRow = row.toMeasure)
     (hstat : ∀ t : ℝ, MeasurePreserving (ErgodicTheory.curveTimeShift t) row.toMeasure
       row.toMeasure)
     (hfwd : Ergodic (ErgodicTheory.curveTimeShift 1) row.toMeasure)
     (hbwd : Ergodic (ErgodicTheory.curveTimeShift (-1)) row.toMeasure)
     (h0 : Integrable (fun f : C(ℝ, ℝ) => |f 0|) row.toMeasure)
-    (hstationaryμ : ∀ s : ℝ, (μ : Measure C(ℝ × ℝ, ℝ)).map (airySheet_diagonalShift s) = μ)
-    (hstationaryν : ∀ s : ℝ, (ν : Measure C(ℝ × ℝ, ℝ)).map (airySheet_diagonalShift s) = ν)
+    (hstationaryμ : ∀ s : ℝ, (μ : Measure C(ℝ × ℝ, ℝ)).map (airySheetDiagonalShift s) = μ)
+    (hstationaryν : ∀ s : ℝ, (ν : Measure C(ℝ × ℝ, ℝ)).map (airySheetDiagonalShift s) = ν)
     (hdifferences : (μ : Measure C(ℝ × ℝ, ℝ)).map
         (fun f (p : {x : ℚ // 0 < x} × ℚ × ℚ) =>
           f (p.1, p.2.1) - f (p.1, p.2.2)) =

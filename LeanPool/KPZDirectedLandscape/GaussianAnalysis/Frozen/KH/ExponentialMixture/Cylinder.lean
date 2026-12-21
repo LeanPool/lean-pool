@@ -25,9 +25,13 @@ open scoped Topology ENNReal ContDiff
 
 namespace GaussianAnalysis.GaussianSobolev
 
+/-- A smooth cylindrical test specified by finitely many Hilbert-space directions. -/
 structure Cylinder (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℝ H] where
+  /-- The number of coordinates read by the cylindrical test. -/
   dimension : ℕ
+  /-- The Hilbert-space directions read by the cylindrical test. -/
   directions : Fin dimension → H
+  /-- The smooth compactly supported test on the finite coordinate vector. -/
   test : (Fin dimension → ℝ) → ℝ
   smooth : ContDiff ℝ ∞ test
   compact : HasCompactSupport test

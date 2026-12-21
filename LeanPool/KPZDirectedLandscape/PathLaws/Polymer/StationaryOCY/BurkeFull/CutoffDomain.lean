@@ -31,7 +31,7 @@ namespace PathLaws.StationaryOCY.BF
 /-- The absolute cutoff equals one on every short terminal displacement;
 pinned ZH-E6 §4, including the zero displacement at terminal level. -/
 theorem cutoff_short_plateau (A : ℝ≥0) (χ : ℝ → ℝ)
-    (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (u : Icc (-(A : ℝ)) A)
     (t : ℝ) (ht : 0 ≤ t) (ht1 : t ≤ 1) :
     StationaryOneLevel.scaledCutoff χ L (u.val + t) = 1 := by
@@ -57,7 +57,7 @@ noncomputable def cutoffWeight {β : PositiveReal} {n : ℕ}
 pinned ZH-E6 §4, Z, `eq:mollified-polymer`. -/
 theorem cutoff_weight_continuous {β : PositiveReal} {n : ℕ}
     (M : Model β n) (A : ℝ≥0) (χ : ℝ → ℝ)
-    (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (u : Icc (-(A : ℝ)) A)
     (k : Fin (n + 1)) : Continuous (cutoffWeight M A χ L u k) := by
   have hj : Continuous (fun γ : JumpTimes (n - k.val) =>
@@ -73,7 +73,7 @@ theorem cutoff_weight_continuous {β : PositiveReal} {n : ℕ}
 strict positivity; pinned ZH-E6 §4, the domain preceding (6)–(9). -/
 theorem cutoff_integral_domain {β : PositiveReal} {n : ℕ}
     (M : Model β n) (A : ℝ≥0) (χ : ℝ → ℝ)
-    (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (u : Icc (-(A : ℝ)) A)
     (k : Fin (n + 1)) :
     Integrable (cutoffWeight M A χ L u k) (reference β (n - k.val)) ∧
@@ -109,7 +109,7 @@ theorem cutoff_integral_domain {β : PositiveReal} {n : ℕ}
 pinned ZH-E6 §4, Z, `eq:mollified-polymer`. -/
 noncomputable def cutoffPartition {β : PositiveReal} {n : ℕ}
     (M : Model β n) (A : ℝ≥0) (χ : ℝ → ℝ)
-    (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (u : Icc (-(A : ℝ)) A)
     (k : Fin (n + 1)) : PositiveReal :=
   ⟨normalization β (n - k.val) *
@@ -120,7 +120,7 @@ noncomputable def cutoffPartition {β : PositiveReal} {n : ℕ}
 pinned ZH-E6 §4, Z, `eq:Q`. -/
 noncomputable def cutoffDensity {β : PositiveReal} {n : ℕ}
     (M : Model β n) (A : ℝ≥0) (χ : ℝ → ℝ)
-    (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (u : Icc (-(A : ℝ)) A)
     (k : Fin (n + 1)) (γ : JumpTimes (n - k.val)) : ℝ :=
   normalization β (n - k.val) * cutoffWeight M A χ L u k γ /
@@ -130,7 +130,7 @@ noncomputable def cutoffDensity {β : PositiveReal} {n : ℕ}
 pinned ZH-E6 §4, Z, `eq:Q`. -/
 noncomputable def cutoffQ {β : PositiveReal} {n : ℕ}
     (M : Model β n) (A : ℝ≥0) (χ : ℝ → ℝ)
-    (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (u : Icc (-(A : ℝ)) A)
     (k : Fin (n + 1)) : Measure (JumpTimes (n - k.val)) :=
   (reference β (n - k.val)).withDensity
@@ -140,7 +140,7 @@ noncomputable def cutoffQ {β : PositiveReal} {n : ℕ}
 pinned ZH-E6 §4, normalization of the cutoff law. -/
 theorem cutoff_probability {β : PositiveReal} {n : ℕ}
     (M : Model β n) (A : ℝ≥0) (χ : ℝ → ℝ)
-    (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (u : Icc (-(A : ℝ)) A)
     (k : Fin (n + 1)) :
     (∀ γ, 0 ≤ cutoffDensity M A χ hχ L u k γ) ∧
@@ -167,7 +167,7 @@ theorem cutoff_probability {β : PositiveReal} {n : ℕ}
 pinned ZH-E6 §4, Z, `eq:top`. -/
 theorem cutoff_weight_terminal {β : PositiveReal} {n : ℕ}
     (M : Model β n) (A : ℝ≥0) (χ : ℝ → ℝ)
-    (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (u : Icc (-(A : ℝ)) A) :
     cutoffWeight M A χ L u (Fin.last n) = weight β M.val u.val (Fin.last n) := by
   funext γ
@@ -182,7 +182,7 @@ theorem cutoff_weight_terminal {β : PositiveReal} {n : ℕ}
 pinned ZH-E6 §4, Z, `eq:top`. -/
 theorem cutoff_partition_terminal {β : PositiveReal} {n : ℕ}
     (M : Model β n) (A : ℝ≥0) (χ : ℝ → ℝ)
-    (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (u : Icc (-(A : ℝ)) A) :
     (cutoffPartition M A χ hχ L u (Fin.last n)).val = Z M u.val (Fin.last n) := by
   change normalization β _ * ∫ γ, cutoffWeight M A χ L u (Fin.last n) γ ∂reference β _ = _
@@ -193,7 +193,7 @@ theorem cutoff_partition_terminal {β : PositiveReal} {n : ℕ}
 pinned ZH-E6 §4, Z, `eq:top`. -/
 theorem cutoff_Q_terminal {β : PositiveReal} {n : ℕ}
     (M : Model β n) (A : ℝ≥0) (χ : ℝ → ℝ)
-    (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (u : Icc (-(A : ℝ)) A) :
     cutoffQ M A χ hχ L u (Fin.last n) = Q M u.val (Fin.last n) := by
   unfold cutoffQ cutoffDensity

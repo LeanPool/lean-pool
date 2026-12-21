@@ -27,6 +27,7 @@ open scoped Topology ENNReal NNReal ContDiff
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The one-level partition function with a smooth terminal cutoff. -/
 noncomputable def smoothZ {β : PositiveReal} {φ : ℝ → ℝ} {M : Model β φ}
     {ε : PositiveReal} {A : ℝ≥0} (χ : SmoothCutoff M ε A) (a : Icc (-(A : ℝ)) A) (ℓ : Tilt β) : ℝ :=
   ∫ t in Ioi 0, smoothWeight M ε χ.val a ℓ t

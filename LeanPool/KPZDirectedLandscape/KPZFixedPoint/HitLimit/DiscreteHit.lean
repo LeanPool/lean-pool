@@ -27,11 +27,15 @@ open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.KPZFixedPoint
 
+/-- The starting height, time of the hit, and height at the hit. -/
 abbrev HitPoint := ℝ × (ℝ × ℝ)
 
+/-- The downward walk after `d` steps, with one plus the geometric label subtracted at each step.
+The downward walk after `d` steps, with one plus the geometric label subtracted at each step. -/
 def discreteWalkPosition {n : ℕ} (w : Fin n → ℕ) (z : ℤ) (d : ℕ) : ℤ :=
   z - ∑ j : Fin n, if j.val < d then (w j : ℤ) + 1 else 0
 
+/-- The first time and height at which the discrete walk hits the packed-wedge boundary. -/
 noncomputable def packedFirstHit {k : ℕ} (h : TASEP.PackedWedge k)
     (ε : TASEP.Positive) (z : ℝ) (w : Fin (TASEP.packedSites h ε).card → ℕ) :
     Option (ℝ × ℝ) := by

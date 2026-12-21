@@ -20,12 +20,14 @@ open scoped BigOperators
 namespace KPZDirectedLandscape.TASEP
 
 open Classical in
+/-- The finite strictly descending reverse paths of the prescribed length ending at `z`. -/
 noncomputable def reverseDownPaths (z : ℤ) : ℕ → ℤ → Finset (List ℤ)
   | 0, x => if x = z then {[]} else ∅
   | k + 1, x =>
     (Finset.Ico z x).biUnion fun w => (reverseDownPaths z k w).image (List.cons x)
 
 open Classical in
+/-- The finite strictly ascending reverse paths of the prescribed length starting at `x`. -/
 noncomputable def reverseUpPaths (x : ℤ) : ℕ → ℤ → Finset (List ℤ)
   | 0, z => if z = x then {[]} else ∅
   | k + 1, z =>

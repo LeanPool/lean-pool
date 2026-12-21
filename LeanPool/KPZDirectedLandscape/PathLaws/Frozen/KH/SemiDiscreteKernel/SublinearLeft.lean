@@ -20,7 +20,8 @@ open Set Filter Topology
 
 namespace PathLaws.Polymer.SemiDiscrete
 
-def sublinear_left (B : Environment) (mn : LevelInterval) : Prop :=
+/-- Sublinear growth at negative infinity on every row of the level interval. -/
+def sublinearLeft (B : Environment) (mn : LevelInterval) : Prop :=
   ∀ j : ℤ, mn.1.1 ≤ j → j ≤ mn.1.2 →
     Tendsto (fun x : ℝ => B j x / x) atBot (𝓝 0)
 

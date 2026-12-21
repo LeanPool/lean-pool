@@ -20,6 +20,7 @@ import Mathlib.Tactic.FunProp
 
 namespace PathLaws.Polymer.OCY
 
+/-- Read the observed past of each ensemble coordinate up to time `t`. -/
 def pastRestriction (N : ℕ) (t : PositiveTime) (η : EnsemblePaths N) : PastPaths N t :=
   fun i => ⟨fun s => η i s.1, by fun_prop⟩
 

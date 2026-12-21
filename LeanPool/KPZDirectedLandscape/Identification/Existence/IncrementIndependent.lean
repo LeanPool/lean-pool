@@ -19,7 +19,7 @@ import LeanPool.KPZDirectedLandscape.Identification.Transport.Independence
 
 DOV Definition 1.4 (i) (clause 2 of `IsContinuumLandscapeLaw`) gives independence of the
 slabs over finitely many time intervals that may share endpoints
-(`s i ≤ t j ∨ s j ≤ t i`). The host's `increment_independent` asks for this only for pairwise
+(`s i ≤ t j ∨ s j ≤ t i`). The host's `incrementIndependent` asks for this only for pairwise
 disjoint closed intervals, which is a special case; the slabs are moved to host slices by
 `iIndepFun_fieldSlab_dovFieldLaw_iff`.
 -/
@@ -46,7 +46,7 @@ theorem separated_of_disjoint_Icc {a b c d : ℝ} (hab : a < b) (hcd : c < d)
 theorem increment_independent_dovFieldLaw_of_isContinuumLandscapeLaw
     {σ : ProbabilityMeasure C(ℝ × ℝ, ℝ)}
     {P : ProbabilityMeasure C(DirectedLandscapeDomain, ℝ)}
-    (hσP : IsContinuumLandscapeLaw σ P) : increment_independent (dovFieldLaw P) := by
+    (hσP : IsContinuumLandscapeLaw σ P) : incrementIndependent (dovFieldLaw P) := by
   intro k s t hst hdisj
   have hsep : ∀ i j, i ≠ j → t i ≤ s j ∨ t j ≤ s i := fun i j hij =>
     separated_of_disjoint_Icc (hst i) (hst j) (hdisj hij)
@@ -56,7 +56,7 @@ theorem increment_independent_dovFieldLaw_of_isContinuumLandscapeLaw
 increments in the host's sense. -/
 theorem increment_independent_dovFieldLaw
     (P : ProbabilityMeasure C(DirectedLandscapeDomain, ℝ)) (hP : IsDirectedLandscapeLaw P) :
-    increment_independent (dovFieldLaw P) := by
+    incrementIndependent (dovFieldLaw P) := by
   obtain ⟨_, _, hσP⟩ := hP
   exact increment_independent_dovFieldLaw_of_isContinuumLandscapeLaw hσP
 

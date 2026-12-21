@@ -99,7 +99,7 @@ private theorem sum_prefix_differences {n : ℕ} (u : Fin (n + 1) → ℝ) (j : 
 resulting cells lie within their own window interiors, including when two
 windows touch. A singleton list has no cells. -/
 private theorem indep_window_coordinates {d : ℝ≥0} {m : ℝ} {W : PathLaw}
-    (hW : is_two_sided_brownian d m W) {k : ℕ} (s : Fin k → ℝ) (T : Fin k → ℝ≥0)
+    (hW : isTwoSidedBrownian d m W) {k : ℕ} (s : Fin k → ℝ) (T : Fin k → ℝ≥0)
     (hdisj : Pairwise fun i j => Disjoint (Ioo (s i) (s i + T i)) (Ioo (s j) (s j + T j)))
     (Q : (i : Fin k) → Finset (Icc (0 : ℝ) (T i : ℝ))) :
     iIndepFun (fun i (f : C(ℝ, ℝ)) (q : Q i) => window (s i) (T i) f q)
@@ -182,7 +182,7 @@ private theorem path_eval_comap (T : ℝ≥0) :
   rfl
 
 theorem iIndepFun_windows {d : ℝ≥0} {m : ℝ} {W : PathLaw}
-    (hW : is_two_sided_brownian d m W) (k : ℕ) (s : Fin k → ℝ) (T : Fin k → ℝ≥0)
+    (hW : isTwoSidedBrownian d m W) (k : ℕ) (s : Fin k → ℝ) (T : Fin k → ℝ≥0)
     (hdisj : Pairwise fun i j => Disjoint (Ioo (s i) (s i + T i)) (Ioo (s j) (s j + T j))) :
     iIndepFun (fun i => window (s i) (T i)) (W : Measure C(ℝ, ℝ)) := by
   classical
@@ -215,7 +215,7 @@ theorem iIndepFun_windows {d : ℝ≥0} {m : ℝ} {W : PathLaw}
     exact Finset.prod_congr rfl fun i hi => congrArg (W : Measure C(ℝ, ℝ)) (hEq i hi).symm
 
 theorem indepFun_eval_window {d : ℝ≥0} {m : ℝ} {W : PathLaw}
-    (hW : is_two_sided_brownian d m W) {a : ℝ} (ha : 0 ≤ a) (T : ℝ≥0) :
+    (hW : isTwoSidedBrownian d m W) {a : ℝ} (ha : 0 ≤ a) (T : ℝ≥0) :
     IndepFun (fun f : C(ℝ, ℝ) => f a) (window a T) (W : Measure C(ℝ, ℝ)) := by
   let A : ℝ≥0 := ⟨a, ha⟩
   let s : Fin 2 → ℝ := ![0, a]

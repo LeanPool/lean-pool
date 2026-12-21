@@ -32,6 +32,7 @@ open scoped NNReal ENNReal
 
 namespace PathLaws.StationaryOCY.R
 
+/-- The uniform error between free energy and last-passage values on `J` at level `k`. -/
 noncomputable def uniformError {α : ℝ} {n : ℕ} (M : Model α n) (β : PositiveReal)
     (k : Fin (n + 1)) (J : Set ℝ) : ℝ≥0∞ :=
   StationaryOneLevel.compactError J

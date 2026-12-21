@@ -218,7 +218,7 @@ end Continuous
 
 section Measurable
 
-variable [MetricSpace E] [SecondCountableTopology E]
+variable [MetricSpace E]
 variable [MeasurableSpace E] [BorelSpace E]
 variable [MeasurableSpace Ω]
 
@@ -227,7 +227,7 @@ open Classical in
 by an observed time is measurable in the observed filtration;
 used in [BI-4.1] and [BI-4.7]. -/
 theorem measurableSet_hit_of_continuous_provider
-    {Ω E : Type*} [MetricSpace E] [SecondCountableTopology E]
+    {Ω E : Type*} [MetricSpace E]
     [MeasurableSpace E] [BorelSpace E] [MeasurableSpace Ω]
     (ℱ : Filtration ℝ≥0 (inferInstance : MeasurableSpace Ω))
     (X : ℝ≥0 → Ω → E) (S : Set E) (v : ℝ≥0)

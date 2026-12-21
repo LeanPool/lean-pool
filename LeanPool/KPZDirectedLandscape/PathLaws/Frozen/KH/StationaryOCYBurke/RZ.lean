@@ -29,6 +29,7 @@ open scoped NNReal ENNReal
 
 namespace PathLaws.StationaryOCY.R
 
+/-- The level-zero partition function in the terminally modified environment. -/
 noncomputable def Z {α : ℝ} {n : ℕ} (M : Model α n) (β : PositiveReal) (z : ℝ) : ℝ :=
   StationaryOCY.Z (atTemperature M β) z 0
 

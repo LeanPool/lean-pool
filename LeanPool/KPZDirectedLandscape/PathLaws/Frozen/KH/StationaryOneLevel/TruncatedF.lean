@@ -29,6 +29,7 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The free energy formed from a partition function with cutoff and tilt. -/
 noncomputable def truncatedF {β : PositiveReal} {φ : ℝ → ℝ} (M : Model β φ) (ε : ℝ≥0) (x : ℝ) (k :
   Fin 2)
     (R : Truncation) (ℓ : Tilt β) : ℝ :=

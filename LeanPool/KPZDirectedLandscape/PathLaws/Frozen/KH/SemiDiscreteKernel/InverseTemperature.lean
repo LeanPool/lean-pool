@@ -18,6 +18,7 @@ open Set
 
 namespace PathLaws.Polymer.SemiDiscrete
 
+/-- Positive inverse temperatures for the semi-discrete polymer. -/
 abbrev InverseTemperature := Set.Ioi (0 : ℝ)
 
 end PathLaws.Polymer.SemiDiscrete

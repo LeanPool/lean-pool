@@ -28,6 +28,7 @@ open scoped BigOperators ENNReal NNReal Topology
 namespace KPZDirectedLandscape.TASEP
 
 open Classical in
+/-- A configuration of `N` particles with strictly decreasing integer positions. -/
 abbrev Config (N : ℕ) := {x : Fin N → ℤ // StrictAnti x}
 
 open Classical in

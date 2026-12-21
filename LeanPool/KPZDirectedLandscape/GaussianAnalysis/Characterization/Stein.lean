@@ -43,7 +43,7 @@ variable {Ω : Type*} [MeasurableSpace Ω]
 
 /-- Sine tests at every real frequency belong to `C_b¹`, as used in [BI-6.2]. -/
 theorem is_bounded_c1_sin_mul_provider (a : ℝ) :
-    is_bounded_c1 (fun x => Real.sin (a * x)) := by
+    isBoundedC1 (fun x => Real.sin (a * x)) := by
   refine ⟨by fun_prop, |a| + 1, ?_⟩
   intro x
   have hd : deriv (fun x => Real.sin (a * x)) x = Real.cos (a * x) * a := by
@@ -60,7 +60,7 @@ theorem is_bounded_c1_sin_mul_provider (a : ℝ) :
 
 /-- Cosine tests at every real frequency belong to `C_b¹`, as used in [BI-6.2]. -/
 theorem is_bounded_c1_cos_mul_provider (a : ℝ) :
-    is_bounded_c1 (fun x => Real.cos (a * x)) := by
+    isBoundedC1 (fun x => Real.cos (a * x)) := by
   refine ⟨by fun_prop, |a| + 1, ?_⟩
   intro x
   have hd : deriv (fun x => Real.cos (a * x)) x = -Real.sin (a * x) * a := by
@@ -81,7 +81,7 @@ variable {P : Measure Ω}
 are integrable. This supplies the integral guards used in [BI-6.2]. -/
 theorem integrable_stein_terms_provider [IsProbabilityMeasure P]
     {X : Ω → ℝ} (m : ℝ) (hX : Integrable X P)
-    {F : ℝ → ℝ} (hF : is_bounded_c1 F) :
+    {F : ℝ → ℝ} (hF : isBoundedC1 F) :
     Integrable (fun ω => (X ω - m) * F (X ω)) P ∧
       Integrable (fun ω => deriv F (X ω)) P := by
   obtain ⟨hC1, C, hC⟩ := hF
@@ -102,7 +102,7 @@ equation and initial value. The differentiated expectation is integrable.
 At mean zero this is the sine/cosine argument of [BI-6.2]. -/
 theorem charFun_map_ode_of_stein_provider [IsProbabilityMeasure P]
     {X : Ω → ℝ} (m : ℝ) (v : ℝ≥0) (hX : Integrable X P)
-    (hStein : satisfies_stein_identity X m v P) :
+    (hStein : satisfiesSteinIdentity X m v P) :
     charFun (P.map X) 0 = 1 ∧
       ∀ a : ℝ,
         Integrable
@@ -217,7 +217,7 @@ theorem charFun_map_ode_of_stein_provider [IsProbabilityMeasure P]
 characteristic function, including zero variance, as in [BI-6.2]. -/
 theorem charFun_map_eq_of_stein_provider [IsProbabilityMeasure P]
     {X : Ω → ℝ} (m : ℝ) (v : ℝ≥0) (hX : Integrable X P)
-    (hStein : satisfies_stein_identity X m v P) :
+    (hStein : satisfiesSteinIdentity X m v P) :
     ∀ a : ℝ,
       charFun (P.map X) a =
         Complex.exp ((m : ℂ) * (a : ℂ) * Complex.I -
@@ -327,7 +327,7 @@ The centered specialization is consumed by [BI-6.2]. -/
 theorem hasLaw_gaussianReal_iff_stein_provider [IsProbabilityMeasure P]
     (X : Ω → ℝ) (m : ℝ) (v : ℝ≥0) :
     HasLaw X (gaussianReal m v) P ↔
-      Integrable X P ∧ satisfies_stein_identity X m v P := by
+      Integrable X P ∧ satisfiesSteinIdentity X m v P := by
   constructor
   · intro hLaw
     have hX := hLaw.hasGaussianLaw.integrable
@@ -354,7 +354,7 @@ theorem hasLaw_gaussianReal_iff_stein_provider [IsProbabilityMeasure P]
 mean almost surely. This covers the degenerate case in [BI-6.2]. -/
 theorem ae_eq_const_of_stein_zero_provider [IsProbabilityMeasure P]
     {X : Ω → ℝ} (m : ℝ) (hX : Integrable X P)
-    (hStein : satisfies_stein_identity X m 0 P) :
+    (hStein : satisfiesSteinIdentity X m 0 P) :
     X =ᵐ[P] (fun _ => m) := by
   have hLaw := (hasLaw_gaussianReal_iff_stein_provider X m 0).2 ⟨hX, hStein⟩
   have hconst : ∀ᵐ x ∂gaussianReal m 0, x = m := by
@@ -371,7 +371,7 @@ theorem hasGaussianLaw_fin_family_of_stein_provider [IsProbabilityMeasure P]
     {n : ℕ} (Y : Fin n → Ω → ℝ) (g : Fin n → H)
     (hY : ∀ i, Integrable (Y i) P)
     (hStein : ∀ a : Fin n → ℝ,
-      satisfies_stein_identity (fun ω => ∑ i, a i * Y i ω) 0
+      satisfiesSteinIdentity (fun ω => ∑ i, a i * Y i ω) 0
         ⟨‖∑ i, a i • g i‖ ^ 2, sq_nonneg _⟩ P) :
     HasGaussianLaw (fun ω i => Y i ω) P ∧
       (∀ i, (∫ ω, Y i ω ∂P) = 0) ∧

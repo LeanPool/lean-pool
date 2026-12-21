@@ -18,6 +18,7 @@ universe u
 
 namespace PathLaws.Simplex
 
+/-- Adjoin specified initial and terminal coordinates to a finite vector. -/
 def withEndpoints {α : Type u} (k : ℕ) (x y : α) (v : Fin k → α) :
     Fin (k + 2) → α :=
   Fin.cons x (Fin.snoc v y)

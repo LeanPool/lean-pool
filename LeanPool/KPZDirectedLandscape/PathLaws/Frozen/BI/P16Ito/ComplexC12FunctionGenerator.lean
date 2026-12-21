@@ -21,6 +21,7 @@ namespace PathLaws
 open Set
 open scoped NNReal
 
+/-- The complex generator obtained by applying the real generator to each component. -/
 noncomputable def ComplexC12Function.generator
     {ι : Type*} [Fintype ι] [DecidableEq ι] {T : ℝ≥0}
     (F : ComplexC12Function ι T) (a : Matrix ι ι ℝ)

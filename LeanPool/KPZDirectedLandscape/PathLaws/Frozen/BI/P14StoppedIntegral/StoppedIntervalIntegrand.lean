@@ -19,6 +19,7 @@ namespace PathLaws
 open Set
 open scoped NNReal
 
+/-- The integrand restricted samplewise to the stochastic interval between the stopping times. -/
 noncomputable def stoppedIntervalIntegrand
     {Ω : Type*} {T : ℝ≥0} (H : ℝ≥0 → Ω → ℝ)
     (σ τ : Ω → Set.Iic T) (v : ℝ≥0) (ω : Ω) : ℝ :=

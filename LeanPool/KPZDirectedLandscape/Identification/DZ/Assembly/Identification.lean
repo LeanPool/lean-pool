@@ -26,7 +26,7 @@ Dauvergne–Zhang (arXiv:2412.13032, §3.2, first paragraph): by the metric comp
 independence of increments, to identify a law it suffices that its two-time slabs have the
 same laws as the directed landscape's. Here:
 
-* `eq_of_slab_law_eq`: two field laws with `increment_independent` and `metric_composition`
+* `eq_of_slab_law_eq`: two field laws with `incrementIndependent` and `metricComposition`
   whose slabs `K_{s,t}` have the same laws for all `s < t` are equal. On a finite time grid the
   adjacent slabs are independent (touching independence) with equal laws, and every field value
   on the grid is a measurable function of them (`ae_fieldAt_eq_gridComp`); finitely many
@@ -62,15 +62,15 @@ theorem pairwise_disjoint_Ioo_grid {n : ℕ} {t : Fin n → ℝ} (ht : StrictMon
 
 /-- The adjacent slabs of a grid have the same joint law under two laws with independent
 increments and equal slab laws. -/
-theorem map_gridSlabs_eq {μ ν : FieldLaw} (hμ : increment_independent μ)
-    (hν : increment_independent ν)
+theorem map_gridSlabs_eq {μ ν : FieldLaw} (hμ : incrementIndependent μ)
+    (hν : incrementIndependent ν)
     (hslab : ∀ s t (hst : s < t),
       (μ : Measure Field).map (fieldSlab s t hst) = (ν : Measure Field).map (fieldSlab s t hst))
     {n : ℕ} (t : Fin n → ℝ) (ht : StrictMono t) :
     (μ : Measure Field).map (gridSlabs t ht) = (ν : Measure Field).map (gridSlabs t ht) := by
   have hlt : ∀ j : Fin (n - 1), t ⟨j, by omega⟩ < t ⟨j + 1, by omega⟩ :=
     fun j => ht (Fin.mk_lt_mk.mpr (Nat.lt_succ_self _))
-  have hind (ρ : FieldLaw) (hρ : increment_independent ρ) :
+  have hind (ρ : FieldLaw) (hρ : incrementIndependent ρ) :
       iIndepFun (fun j K => gridSlabs t ht K j) (ρ : Measure Field) :=
     Independence.iIndepFun_slice_of_disjoint_Ioo hρ (n - 1) _ _ hlt
       (pairwise_disjoint_Ioo_grid ht)
@@ -88,8 +88,8 @@ theorem map_gridSlabs_eq {μ ν : FieldLaw} (hμ : increment_independent μ)
 
 /-- **U12, abstract form.** Two field laws with independent increments and the metric
 composition law whose two-time slabs have the same laws are equal. -/
-theorem eq_of_slab_law_eq {μ ν : FieldLaw} (hμi : increment_independent μ)
-    (hμc : metric_composition μ) (hνi : increment_independent ν) (hνc : metric_composition ν)
+theorem eq_of_slab_law_eq {μ ν : FieldLaw} (hμi : incrementIndependent μ)
+    (hμc : metricComposition μ) (hνi : incrementIndependent ν) (hνc : metricComposition ν)
     (hslab : ∀ s t (hst : s < t),
       (μ : Measure Field).map (fieldSlab s t hst) = (ν : Measure Field).map (fieldSlab s t hst)) :
     μ = ν := by
@@ -114,7 +114,7 @@ theorem eq_of_slab_law_eq {μ ν : FieldLaw} (hμi : increment_independent μ)
     rw [this]
     exact MeasurableSet.iInter fun i =>
       measurableSet_le ((measurable_pi_apply i).comp hΨ) measurable_const
-  have hae (ρ : FieldLaw) (hρ : metric_composition ρ) :
+  have hae (ρ : FieldLaw) (hρ : metricComposition ρ) :
       {K : Field | ∀ i, K (pts i) ≤ b i} =ᵐ[(ρ : Measure Field)]
         gridSlabs tg tg.strictMono ⁻¹' {S | ∀ i, Ψ S i ≤ b i} := by
     filter_upwards [ae_fieldAt_eq_gridComp tg tg.strictMono hρ] with K hK

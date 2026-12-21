@@ -28,6 +28,7 @@ open scoped NNReal ENNReal
 
 namespace PathLaws.StationaryOCY
 
+/-- The energy of the path specified by the level and its ordered jump times. -/
 noncomputable def H {n : ℕ} (B : Environment n) (x : ℝ) (k : Fin (n + 1))
     (γ : JumpTimes (n - k.val)) : ℝ :=
   B (Fin.last n) (x + jump γ (Fin.last (n - k.val))) +

@@ -27,6 +27,7 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The larger of the two path supremum norms on the interval of radius `R`. -/
 noncomputable def compactMaximum {β : PositiveReal} {φ : ℝ → ℝ}
     (M : Model β φ) (R : ℝ≥0) : ℝ :=
   max ‖(originalPath M 0).restrict (Set.Icc (-(R : ℝ)) R)‖

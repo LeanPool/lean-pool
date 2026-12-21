@@ -26,6 +26,7 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The upper row read backward from `c` and centered at its value there. -/
 noncomputable def topProcess {β : PositiveReal} {φ : ℝ → ℝ} (M : Model β φ) (c : ℝ) (s : ℝ≥0) : ℝ :=
   M.val 1 c - M.val 1 (c - s.val)
 

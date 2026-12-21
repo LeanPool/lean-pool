@@ -24,7 +24,8 @@ open MeasureTheory
 
 namespace PathLaws.Queues
 
-def queue_integrals (β : PositiveTemperature) (B Y : PinnedPath) : Prop :=
+/-- Integrability and strictly positive mass of the queue kernel at each terminal time. -/
+def queueIntegrals (β : PositiveTemperature) (B Y : PinnedPath) : Prop :=
   ∀ y : ℝ,
     (IntegrableOn (queueKernel β B Y y) (Set.Iic y) ∧
       0 < ∫ x in Set.Iic y, queueKernel β B Y y x) ∧

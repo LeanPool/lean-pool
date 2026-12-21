@@ -26,26 +26,32 @@ open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.KPZFixedPoint
 
+/-- The microscopic TASEP time corresponding to macroscopic time `r` at scale `ε`. -/
 noncomputable def packedMicroTime (ε r : TASEP.Positive) : ℝ≥0 :=
   ⟨2 * r.val / (ε.val * Real.sqrt ε.val),
     div_nonneg (mul_nonneg (by norm_num) r.property.le)
       (mul_nonneg ε.property.le (Real.sqrt_nonneg _))⟩
 
+/-- The lattice coordinate obtained by rounding the rescaled height displacement. -/
 noncomputable def packedCell {k : ℕ} (h : TASEP.PackedWedge k)
     (ε : TASEP.Positive) (x b v : ℝ) : ℤ :=
   TASEP.latticeObservation h ε x - 1 - ⌊(v - b) / Real.sqrt ε.val⌋
 
+/-- The particle label read at the packed-wedge observation point. -/
 noncomputable def packedLabel {k : ℕ} (h : TASEP.PackedWedge k)
     (ε r : TASEP.Positive) (x b : ℝ) : ℕ :=
   (TASEP.observationLabel h ε r x b).toNat
 
+/-- The initial lattice height of the packed wedge at spatial coordinate zero. -/
 noncomputable def packedAnchor {k : ℕ} (h : TASEP.PackedWedge k)
     (ε : TASEP.Positive) : ℤ := TASEP.packedInitialHeight h ε 0
 
+/-- The starting lattice height with the rounded rescaled offset `z`. -/
 noncomputable def packedStart {k : ℕ} (h : TASEP.PackedWedge k)
     (ε : TASEP.Positive) (z : ℝ) : ℤ :=
   packedAnchor h ε - ⌊z / Real.sqrt ε.val⌋
 
+/-- The packed TASEP kernel embedded in continuous height cells and divided by cell width. -/
 noncomputable def packedEmbeddedKernel {k m : ℕ} (h : TASEP.PackedWedge k)
     (ε r : TASEP.Positive) (ξ b : Fin m → ℝ)
     (labels : Fin m ↪ Fin (TASEP.packedSites h ε).card) (u v : Fin m × ℝ) : ℝ :=

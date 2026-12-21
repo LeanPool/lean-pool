@@ -20,6 +20,7 @@ open MeasureTheory
 
 namespace GaussianAnalysis.RealMollifier
 
+/-- The mollified oriented interval as an element of real `L²`. -/
 def intervalTest (φ : RealMollifier) (ε : {a : ℝ // 0 < a}) (y : ℝ) : Lp ℝ 2 (volume : Measure ℝ) :=
   (φ.tests_memLp ε y).2.toLp (φ.intervalFunction ε y)
 

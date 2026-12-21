@@ -19,8 +19,11 @@ namespace PathLaws
 open Set
 open scoped NNReal
 
+/-- A complex test function given by real and imaginary `C¹,²` components. -/
 structure ComplexC12Function (ι : Type*) [Fintype ι] (T : ℝ≥0) where
+  /-- The real component of the complex test function. -/
   re : C12Function ι T
+  /-- The imaginary component of the complex test function. -/
   im : C12Function ι T
 
 end PathLaws

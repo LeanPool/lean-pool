@@ -19,6 +19,7 @@ open MeasureTheory
 
 namespace GaussianAnalysis
 
+/-- Almost every scalar section of the test function is continuously differentiable. -/
 def HasAEC1ScalarSections {R : Type*} [MeasurableSpace R]
     (μ : Measure R) (q : ℝ × R → ℝ) : Prop :=
   ∀ᵐ r ∂μ, ContDiff ℝ 1 (fun b => q (b, r))

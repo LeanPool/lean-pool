@@ -21,7 +21,8 @@ open MeasureTheory NNReal
 
 namespace GaussianAnalysis
 
-def satisfies_compact_stein_identity
+/-- The Gaussian integration-by-parts identity restricted to compactly supported `C¹` tests. -/
+def satisfiesCompactSteinIdentity
     {Ω : Type*} [MeasurableSpace Ω] (X : Ω → ℝ) (m : ℝ) (v : ℝ≥0)
     (P : Measure Ω) : Prop :=
   ∀ f : ℝ → ℝ, ContDiff ℝ 1 f → HasCompactSupport f →

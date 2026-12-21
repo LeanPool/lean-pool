@@ -22,7 +22,8 @@ open MeasureTheory
 
 namespace PathLaws.Polymer.OCY
 
-def whittaker_value (N : ℕ) (x : TodaState N) (r : ℝ) : Prop :=
+/-- The integral relation specifying the Whittaker function value at the state `x`. -/
+def whittakerValue (N : ℕ) (x : TodaState N) (r : ℝ) : Prop :=
   Integrable (fun u : TriangleCoordinates N => Real.exp (-whittakerEnergy N x u)) volume ∧
     0 < r ∧ r = ∫ u : TriangleCoordinates N, Real.exp (-whittakerEnergy N x u)
 

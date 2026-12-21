@@ -44,7 +44,7 @@ theorem map_brownianLaw_nqrReflectedGrid (J : Finset ℝ) :
       (gridGaussian J).map (fun w s => gridBrownian J w s) := by
   set W := Brownian.brownianLaw 2 0
   have hW := Brownian.is_two_sided_brownian_brownianLaw 2 0
-  have hW' : Brownian.is_two_sided_brownian 2 (-0) W := by rw [neg_zero]; exact hW
+  have hW' : Brownian.isTwoSidedBrownian 2 (-0) W := by rw [neg_zero]; exact hW
   have hrev := Brownian.hasLaw_time_reverse hW hW'
   have hneg := Brownian.hasLaw_neg hW hW'
   have hT := hneg.comp hrev

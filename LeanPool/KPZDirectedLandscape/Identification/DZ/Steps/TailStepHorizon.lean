@@ -45,12 +45,12 @@ theorem tailStep_brownian_tail (m : ℝ) {ε Λ : ℝ} (hε : 0 < ε) (hΛ : 0 <
   set W := brownianLaw 2 m
   have hW := is_two_sided_brownian_brownianLaw 2 m
   set V := W.map (addDrift (-m))
-  have hV : is_two_sided_wiener₂ V := by
-    change is_two_sided_brownian 2 0 V
+  have hV : isTwoSidedWiener₂ V := by
+    change isTwoSidedBrownian 2 0 V
     simpa only [add_neg_cancel] using is_two_sided_brownian_map_addDrift hW (-m)
   let T : C(ℝ, ℝ) → C(ℝ, ℝ) := fun g => g.comp ⟨Neg.neg, continuous_neg⟩
   have hT : HasLaw T (V : Measure C(ℝ, ℝ)) (V : Measure C(ℝ, ℝ)) :=
-    hasLaw_time_reverse hV (by simpa only [neg_zero] using (show is_two_sided_brownian 2 0 V from
+    hasLaw_time_reverse hV (by simpa only [neg_zero] using (show isTwoSidedBrownian 2 0 V from
       hV))
   have hTm : Measurable T :=
     ContinuousMap.measurable_iff_eval.2 fun t => ContinuousMap.measurable_eval (-t)

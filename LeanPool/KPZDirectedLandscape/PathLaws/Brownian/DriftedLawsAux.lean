@@ -74,9 +74,9 @@ theorem isTwoSidedBrownianReal_iff_drift_one_zero_provider
     {Ω : Type u} [MeasurableSpace Ω]
     (P : Measure Ω) (B : Ω → C(ℝ, ℝ)) :
     IsTwoSidedBrownianReal B P ↔
-      is_two_sided_brownian_with_drift B P 1 0 := by
+      isTwoSidedBrownianWithDrift B P 1 0 := by
   have hz : linearDriftPath 0 = 0 := by ext x; simp [linearDriftPath]
-  simp only [is_two_sided_brownian_with_drift, Real.sqrt_one, inv_one, hz,
+  simp only [isTwoSidedBrownianWithDrift, Real.sqrt_one, inv_one, hz,
     sub_zero, one_smul, zero_lt_one, true_and]
 
 /-- Affine construction of a drifted Brownian path. H A.1/A.2 and the
@@ -85,7 +85,7 @@ theorem is_two_sided_brownian_with_drift_affine_provider
     {Ω : Type u} [MeasurableSpace Ω]
     (P : Measure Ω) (B : Ω → C(ℝ, ℝ))
     (hB : IsTwoSidedBrownianReal B P) (σ m : ℝ) (hσ : σ ≠ 0) :
-    is_two_sided_brownian_with_drift
+    isTwoSidedBrownianWithDrift
       (fun ω => affineBrownianPath σ m (B ω)) P (σ ^ 2) m := by
   refine ⟨sq_pos_of_ne_zero hσ, ?_⟩
   simp only [affineBrownianPath, add_sub_cancel_right, Real.sqrt_sq_eq_abs, smul_smul]
@@ -99,7 +99,7 @@ theorem is_two_sided_brownian_with_drift_affine_provider
 theorem brownian_drift_reconstruction
     {Ω : Type u} [MeasurableSpace Ω]
     (P : Measure Ω) (B : Ω → C(ℝ, ℝ)) (d m : ℝ)
-    (hB : is_two_sided_brownian_with_drift B P d m) (ω : Ω) :
+    (hB : isTwoSidedBrownianWithDrift B P d m) (ω : Ω) :
     Real.sqrt d • ((Real.sqrt d)⁻¹ • (B ω - linearDriftPath m)) +
       linearDriftPath m = B ω := by
   rw [smul_smul, mul_inv_cancel₀ (Real.sqrt_pos.2 hB.1).ne', one_smul,
@@ -110,7 +110,7 @@ surely. H A.1's queue input and Z `cor:Burke` supply the Brownian predicate. -/
 theorem is_two_sided_brownian_with_drift_aemeasurable_zero_provider
     {Ω : Type u} [MeasurableSpace Ω]
     (P : Measure Ω) (B : Ω → C(ℝ, ℝ)) (d m : ℝ)
-    (hB : is_two_sided_brownian_with_drift B P d m) :
+    (hB : isTwoSidedBrownianWithDrift B P d m) :
     AEMeasurable B P ∧ ∀ᵐ ω ∂P, B ω 0 = 0 := by
   obtain ⟨hm, hz⟩ := hB.2.aemeasurable_and_zero_provider
   have he := brownian_drift_reconstruction P B d m hB
@@ -130,8 +130,8 @@ theorem identDistrib_two_sided_brownian_with_drift_provider
     {Ω : Type u} {Ω' : Type v} [MeasurableSpace Ω] [MeasurableSpace Ω']
     (P : Measure Ω) (Q : Measure Ω') (B : Ω → C(ℝ, ℝ))
     (B' : Ω' → C(ℝ, ℝ)) (d m : ℝ)
-    (hB : is_two_sided_brownian_with_drift B P d m)
-    (hB' : is_two_sided_brownian_with_drift B' Q d m) :
+    (hB : isTwoSidedBrownianWithDrift B P d m)
+    (hB' : isTwoSidedBrownianWithDrift B' Q d m) :
     IdentDistrib B B' P Q := by
   have hi := hB.2.identDistrib_provider hB'.2
   have hc := hi.comp (u := fun w : C(ℝ, ℝ) => Real.sqrt d • w + linearDriftPath m)
@@ -143,8 +143,8 @@ theorem identDistrib_two_sided_brownian_with_drift_provider
 existence is supplied separately by a continuous Wiener-law construction. -/
 theorem two_sided_brownian_with_drift_law_unique
     (d m : ℝ) (P Q : Measure C(ℝ, ℝ))
-    (hP : is_two_sided_brownian_with_drift id P d m)
-    (hQ : is_two_sided_brownian_with_drift id Q d m) : P = Q := by
+    (hP : isTwoSidedBrownianWithDrift id P d m)
+    (hQ : isTwoSidedBrownianWithDrift id Q d m) : P = Q := by
   have h := identDistrib_two_sided_brownian_with_drift_provider P Q id id d m hP hQ
   simpa only [Measure.map_id] using h.map_eq
 
@@ -153,8 +153,8 @@ adapters and Z `cor:Burke` use each deterministic corner separately. -/
 theorem is_two_sided_brownian_with_drift_reanchor_provider
     {Ω : Type u} [MeasurableSpace Ω]
     (P : Measure Ω) (B : Ω → C(ℝ, ℝ)) (d m : ℝ)
-    (hB : is_two_sided_brownian_with_drift B P d m) (a : ℝ) :
-    is_two_sided_brownian_with_drift
+    (hB : isTwoSidedBrownianWithDrift B P d m) (a : ℝ) :
+    isTwoSidedBrownianWithDrift
       (fun ω => reanchorPath a (B ω)) P d m := by
   refine ⟨hB.1, ?_⟩
   have h := (hB.2.reanchor_provider a).1
@@ -171,7 +171,7 @@ theorem is_two_sided_brownian_with_drift_reanchor_provider
 theorem has_gaussian_law_add_deterministic
     {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E]
     [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
-    [SecondCountableTopology E] {P : Measure Ω} {X : Ω → E}
+ {P : Measure Ω} {X : Ω → E}
     (hX : HasGaussianLaw X P) (c : E) :
     HasGaussianLaw (fun ω => X ω + c) P := by
   have := hX.isGaussian_map
@@ -186,7 +186,7 @@ meshes, repeated points, and points on both sides of zero. -/
 theorem is_two_sided_brownian_with_drift_finite_laws_provider
     {Ω : Type u} [MeasurableSpace Ω]
     (P : Measure Ω) (B : Ω → C(ℝ, ℝ)) (d m : ℝ)
-    (hB : is_two_sided_brownian_with_drift B P d m)
+    (hB : isTwoSidedBrownianWithDrift B P d m)
     {ι : Type*} [Finite ι] (t : ι → ℝ) :
     HasGaussianLaw (fun ω i => B ω (t i)) P ∧
       (∀ i, Integrable (fun ω => B ω (t i)) P ∧
@@ -231,7 +231,7 @@ This gives the full two-sided law needed in the H A.1 reduction. -/
 theorem is_two_sided_brownian_with_drift_iff_gaussian_provider
     {Ω : Type u} [MeasurableSpace Ω]
     (P : Measure Ω) (B : Ω → C(ℝ, ℝ)) (d m : ℝ) (hd : 0 < d) :
-    is_two_sided_brownian_with_drift B P d m ↔
+    isTwoSidedBrownianWithDrift B P d m ↔
       IsGaussianProcess (fun t ω => B ω t) P ∧
         (∀ t, Integrable (fun ω => B ω t) P ∧
           (∫ ω, B ω t ∂P) = m * t) ∧
@@ -285,7 +285,7 @@ theorem is_two_sided_brownian_with_drift_iff_gaussian_provider
 product input construction supplies independent one-sided Brownian paths. -/
 theorem isTwoSidedBrownianReal_glue_provider
     {Ω : Type u} [MeasurableSpace Ω]
-    (P : Measure Ω) [IsProbabilityMeasure P]
+    (P : Measure Ω)
     (B N : Ω → C(ℝ≥0, ℝ))
     (hB : IsBrownianReal (fun t ω => B ω t) P)
     (hN : IsBrownianReal (fun t ω => N ω t) P)
@@ -341,7 +341,7 @@ and H A.1/A.2; no event is asserted simultaneously over random endpoints. -/
 theorem is_two_sided_brownian_with_drift_hasLaw_increment_provider
     {Ω : Type u} [MeasurableSpace Ω]
     (P : Measure Ω) (B : Ω → C(ℝ, ℝ)) (d m : ℝ)
-    (hB : is_two_sided_brownian_with_drift B P d m) (s t : ℝ) :
+    (hB : isTwoSidedBrownianWithDrift B P d m) (s t : ℝ) :
     HasLaw (fun ω => B ω t - B ω s)
       (gaussianReal (m * (t - s))
         ⟨d * |t - s|, mul_nonneg hB.1.le (abs_nonneg _)⟩) P := by
@@ -367,9 +367,9 @@ theorem is_two_sided_brownian_with_drift_hasLaw_increment_provider
 theorem is_two_sided_brownian_with_drift_rescale_provider
     {Ω : Type u} [MeasurableSpace Ω]
     (P : Measure Ω) (B : Ω → C(ℝ, ℝ)) (d m : ℝ)
-    (hB : is_two_sided_brownian_with_drift B P d m)
+    (hB : isTwoSidedBrownianWithDrift B P d m)
     (a c : ℝ) (ha : a ≠ 0) (hc : c ≠ 0) :
-    is_two_sided_brownian_with_drift
+    isTwoSidedBrownianWithDrift
       (fun ω => rescaleBrownianPath a c (B ω)) P
       (c ^ 2 * |a| * d) (c * a * m) := by
   obtain ⟨hg, hm, hcov⟩ :=
@@ -406,8 +406,8 @@ theorem is_two_sided_brownian_with_drift_rescale_provider
 theorem is_two_sided_brownian_with_drift_reflect_provider
     {Ω : Type u} [MeasurableSpace Ω]
     (P : Measure Ω) (B : Ω → C(ℝ, ℝ)) (d m : ℝ)
-    (hB : is_two_sided_brownian_with_drift B P d m) :
-    is_two_sided_brownian_with_drift
+    (hB : isTwoSidedBrownianWithDrift B P d m) :
+    isTwoSidedBrownianWithDrift
       (fun ω => rescaleBrownianPath (-1) 1 (B ω)) P d (-m) := by
   simpa only [one_pow, abs_neg, abs_one, one_mul, mul_neg_one, neg_one_mul] using
     is_two_sided_brownian_with_drift_rescale_provider P B d m hB (-1) 1
@@ -576,8 +576,8 @@ the law-transfer step of H A.1's deconvolution. -/
 theorem brownian_drift_of_identDistrib
     {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
     {P : Measure Ω} {Q : Measure Ω'} {B : Ω → C(ℝ, ℝ)} {B' : Ω' → C(ℝ, ℝ)}
-    {d m : ℝ} (hB : is_two_sided_brownian_with_drift B P d m)
-    (hi : IdentDistrib B B' P Q) : is_two_sided_brownian_with_drift B' Q d m := by
+    {d m : ℝ} (hB : isTwoSidedBrownianWithDrift B P d m)
+    (hi : IdentDistrib B B' P Q) : isTwoSidedBrownianWithDrift B' Q d m := by
   obtain ⟨hg, hm, hc⟩ := (is_two_sided_brownian_with_drift_iff_gaussian_provider P B d m hB.1).mp hB
   apply (is_two_sided_brownian_with_drift_iff_gaussian_provider Q B' d m hB.1).mpr
   refine ⟨⟨fun I => ?_⟩, fun t => ?_, fun s t => ?_⟩

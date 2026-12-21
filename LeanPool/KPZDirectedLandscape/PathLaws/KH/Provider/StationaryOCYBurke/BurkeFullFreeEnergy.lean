@@ -35,7 +35,7 @@ theorem burke_full_free_energy_provider (n : ℕ+) (β : PositiveReal)
     (hind : iIndepFun (fun i => fun M : Model β n.val => M.val i) P)
     (x : DownRightPath n) :
     iIndepFun (freeEnergyOutput x) P ∧
-      (∀ k, is_standard_brownian_on (horizontalInterval x k) (fun s M => horizontal M x k s) P) ∧
+      (∀ k, isStandardBrownianOn (horizontalInterval x k) (fun s M => horizontal M x k s) P) ∧
       (∀ i, HasLaw (fun M => V M (x.val i) i) (scaledLogGammaLaw β) P) ∧
       (∀ᵐ M ∂P, (∀ k, Continuous (horizontal M x k)) ∧
         ∀ i, 0 < G M (x.val i) i ∧ V M (x.val i) i = β.val⁻¹ * Real.log (G M (x.val i) i)) := by

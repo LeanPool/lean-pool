@@ -17,6 +17,7 @@ public import Mathlib.Topology.CompactOpen
 
 namespace PathLaws
 
+/-- Subtract the affine interpolation of the endpoints from a path on `[s, t]`. -/
 noncomputable def centeredPath :
     ∀ {s t : ℝ}, (h : s < t) →
       C(↥(Set.Icc s t), ℝ) → C(↥(Set.Icc s t), ℝ) :=

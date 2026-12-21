@@ -135,7 +135,7 @@ theorem map_landscapeRow {P : ProbabilityMeasure C(DirectedLandscapeDomain, ℝ)
   have hrow : landscapeRow x s t h = rowOf ∘ continuumLandscapeSlab s t h := rfl
   -- Write the row of the scaled sheet as a rescaled zero row of a diagonally shifted sheet.
   have hfac : rowOf ∘ continuumLandscapeScaleSheet d hd =
-      airyRowRescale d x ∘ sheetZeroRow ∘ airySheet_diagonalShift (x * k) := by
+      airyRowRescale d x ∘ sheetZeroRow ∘ airySheetDiagonalShift (x * k) := by
     funext S
     ext y
     change d ^ ((1 : ℝ) / 3) * S (x * k, y * k) =
@@ -169,7 +169,7 @@ theorem map_landscapeColumn {P : ProbabilityMeasure C(DirectedLandscapeDomain, �
   have hrefl := continuous_airySheetReflection.measurable
   -- After a reflection, the column is a rescaled zero row of a diagonally shifted sheet.
   have hfac : (colOf ∘ continuumLandscapeScaleSheet d hd) ∘ airySheetReflection =
-      airyColumnRescale d y ∘ sheetZeroRow ∘ airySheet_diagonalShift (-(y * k)) := by
+      airyColumnRescale d y ∘ sheetZeroRow ∘ airySheetDiagonalShift (-(y * k)) := by
     funext S
     ext x
     change d ^ ((1 : ℝ) / 3) * S (-(y * k), -(x * k)) =
@@ -189,8 +189,8 @@ theorem map_landscapeColumn {P : ProbabilityMeasure C(DirectedLandscapeDomain, �
 ensemble plus `z²`) is stationary under every real shift `c`. -/
 theorem parabolicAiry_detrended_stationary {Lens : ProbabilityMeasure LineEnsemble}
     (hLens : IsParabolicAiryLineEnsembleLaw Lens) (c : ℝ) :
-    (Lens.toMeasure.map airySheet_actualTopRow).map (ErgodicTheory.curveTimeShift c) =
-      Lens.toMeasure.map airySheet_actualTopRow :=
+    (Lens.toMeasure.map airySheetActualTopRow).map (ErgodicTheory.curveTimeShift c) =
+      Lens.toMeasure.map airySheetActualTopRow :=
   ((airy_actualTopRow_stationary_ergodic _ (fun _ => ProbabilityMeasure.toMeasure_map _) Lens
     (tendsto_padded_of_isParabolicAiryLineEnsembleLaw hLens)).1 c).map_eq
 

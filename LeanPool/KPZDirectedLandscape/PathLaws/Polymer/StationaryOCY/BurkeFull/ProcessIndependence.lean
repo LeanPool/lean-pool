@@ -410,7 +410,7 @@ private theorem burke_nat (m : ℕ) :
       (x : DownRightPath ⟨m + 1, Nat.succ_pos m⟩),
       iIndepFun (m := fun j => outputSpaceMeasurable (n := ⟨m + 1, Nat.succ_pos m⟩) x j)
         (pathOutput (β := β) (n := ⟨m + 1, Nat.succ_pos m⟩) x) P ∧
-        (∀ k, is_standard_brownian_on (horizontalInterval (n := ⟨m + 1, Nat.succ_pos m⟩) x k)
+        (∀ k, isStandardBrownianOn (horizontalInterval (n := ⟨m + 1, Nat.succ_pos m⟩) x k)
           (fun s M => horizontal (β := β) (n := ⟨m + 1, Nat.succ_pos m⟩) M x k s) P) ∧
         (∀ i, HasLaw (fun M => G M (x.val i) i) (gammaMeasure β.val⁻¹ (β.val ^ 2)⁻¹) P) ∧
         (∀ᵐ M ∂P, ∀ k, Continuous (horizontal (β := β) (n := ⟨m + 1, Nat.succ_pos m⟩) M x k)) := by
@@ -504,7 +504,7 @@ theorem burke_full_of_deps (h_corner_product_law : ∀ {β : PositiveReal} {n : 
     (hind : iIndepFun (fun i => fun M : Model β n.val => M.val i) P)
     (x : DownRightPath n) :
     iIndepFun (pathOutput x) P ∧
-      (∀ k, is_standard_brownian_on (horizontalInterval x k) (fun s M => horizontal M x k s) P) ∧
+      (∀ k, isStandardBrownianOn (horizontalInterval x k) (fun s M => horizontal M x k s) P) ∧
       (∀ i, HasLaw (fun M => G M (x.val i) i) (gammaMeasure β.val⁻¹ (β.val ^ 2)⁻¹) P) ∧
       (∀ᵐ M ∂P, ∀ k, Continuous (horizontal M x k)) := by
   have hP : IsProbabilityMeasure P := inferInstance

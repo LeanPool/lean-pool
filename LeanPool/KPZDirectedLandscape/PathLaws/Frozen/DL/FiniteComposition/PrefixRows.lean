@@ -16,6 +16,7 @@ public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.DL.FiniteLastPassage
 
 namespace PathLaws.DL
 
+/-- Read the initial `a + 1` row profiles. -/
 def prefixRows {a b : ℕ} (f : RowProfiles (a + b)) : RowProfiles a :=
   fun j => f ⟨j.val, by omega⟩
 

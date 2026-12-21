@@ -35,16 +35,16 @@ private theorem semigroup_bind_apply_of_pos {N : ℕ} (hN : 0 < N) (s t : ℝ≥
     Measure.bind (law s y) (law t) A =
       ∑' k : ℕ, ∑' l : ℕ, (poissonMeasure ((N : ℝ≥0) * s) {k} *
         poissonMeasure ((N : ℝ≥0) * t) {l}) *
-        semigroupLabelMeasure hN (k + l) ((fun a => (List.ofFn a).foldl attempt y) ⁻¹' A) := by
+        semigroupLabelMeasure N (k + l) ((fun a => (List.ofFn a).foldl attempt y) ⁻¹' A) := by
   have hLaw : Measurable (law (N := N) t) := Measurable.of_discrete
   have hsum : law s y =
       Measure.sum fun k : ℕ =>
         poissonMeasure ((N : ℝ≥0) * s) {k} •
-          (semigroupLabelMeasure hN k).map (fun a => (List.ofFn a).foldl attempt y) := by
+          (semigroupLabelMeasure N k).map (fun a => (List.ofFn a).foldl attempt y) := by
     simp only [law, dite_eq_left hN, semigroupLabelMeasure]
   have hEval (z : Config N) : law t z A =
       ∑' l : ℕ, poissonMeasure ((N : ℝ≥0) * t) {l} *
-        semigroupLabelMeasure hN l ((fun b => (List.ofFn b).foldl attempt z) ⁻¹' A) :=
+        semigroupLabelMeasure N l ((fun b => (List.ofFn b).foldl attempt z) ⁻¹' A) :=
     law_apply_of_pos hN t z hA
   rw [Measure.bind_apply hA hLaw.aemeasurable, hsum, lintegral_sum_measure]
   apply tsum_congr
@@ -67,7 +67,7 @@ theorem law_add {N : ℕ} (s t : ℝ≥0) (y : Config N) :
   · ext1 A hA
     rw [semigroup_bind_apply_of_pos hN s t y hA]
     have hCounts := semigroup_poisson_add N s t (fun n =>
-      semigroupLabelMeasure hN n
+      semigroupLabelMeasure N n
         ((fun a : Fin n → Fin N => (List.ofFn a).foldl attempt y) ⁻¹' A))
     exact hCounts.trans (law_apply_of_pos hN (s + t) y hA).symm
   · rw [law_of_not_pos hN s y, Measure.dirac_bind Measurable.of_discrete,

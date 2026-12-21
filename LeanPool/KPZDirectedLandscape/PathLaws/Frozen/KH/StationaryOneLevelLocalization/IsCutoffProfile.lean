@@ -22,7 +22,8 @@ open scoped Topology ENNReal NNReal ContDiff
 
 namespace PathLaws.StationaryOneLevel
 
-def is_cutoff_profile (χ : ℝ → ℝ) : Prop :=
+/-- A smooth, even cutoff profile taking values in `[0, 1]` and equal to one near zero. -/
+def isCutoffProfile (χ : ℝ → ℝ) : Prop :=
   ContDiff ℝ ∞ χ ∧ Function.Even χ ∧ (∀ r, 0 ≤ χ r ∧ χ r ≤ 1) ∧
     (∀ r, |r| ≤ 1 → χ r = 1) ∧ (∀ r, 2 ≤ |r| → χ r = 0) ∧
     AntitoneOn χ (Ici 0)

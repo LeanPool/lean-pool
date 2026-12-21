@@ -21,6 +21,7 @@ open scoped Convolution
 
 namespace GaussianAnalysis.RealMollifier
 
+/-- The convolution of the mollifier with itself at scale `ε`. -/
 def covariance (φ : RealMollifier) (ε : {a : ℝ // 0 < a}) : ℝ → ℝ :=
   φ.rescale ε ⋆ φ.rescale ε
 

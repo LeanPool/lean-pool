@@ -27,6 +27,7 @@ open scoped NNReal ENNReal
 
 namespace PathLaws.StationaryOCY
 
+/-- Read the anchored horizontal increments of a family of real functions along the path. -/
 noncomputable def horizontalAlong {n : ℕ+} (f : Fin (n.val + 1) → ℝ → ℝ)
     (x : DownRightPath n) (k : Fin (n.val + 1)) (s : horizontalInterval x k) : ℝ :=
   if k = 0 then

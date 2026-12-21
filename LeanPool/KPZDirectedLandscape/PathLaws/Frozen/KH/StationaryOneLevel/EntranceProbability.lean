@@ -27,6 +27,7 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The probability that the polymer enters through the specified interval of starting points. -/
 noncomputable def entranceProbability
     {β : PositiveReal} {φ : ℝ → ℝ} (M : Model β φ) (ε : ℝ≥0) (x y : ℝ) (k : Fin 2) : ℝ :=
   ((Q M ε x 0) {γ | y - x < if k = 0 then 0 else γ}).toReal

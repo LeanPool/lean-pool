@@ -27,6 +27,7 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The free energies evaluated on a finite list of positions and levels. -/
 noncomputable def freeEnergyVector {β : PositiveReal} {φ : ℝ → ℝ} {m : ℕ} (M : Model β φ) (ε : ℝ≥0)
     (y : Fin m → ℝ) (k : Fin m → Fin 2) : Fin m → ℝ :=
   fun j => F M ε (y j) (k j)

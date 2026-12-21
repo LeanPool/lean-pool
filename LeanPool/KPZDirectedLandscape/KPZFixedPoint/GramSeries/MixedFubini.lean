@@ -22,9 +22,11 @@ open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.KPZFixedPoint
 
+/-- The determinant of the matrix obtained by evaluating each factor at every sample point. -/
 def rankOneEvalDet {X : Type*} {k : ℕ} (a : Fin k → X → ℝ) (z : Fin k → X) : ℝ :=
   (Matrix.of fun i j => a i (z j)).det
 
+/-- The product of the evaluation determinants for the left and right factors. -/
 def rankOneEvalProduct {X Θ : Type*} [MeasurableSpace Θ] {k : ℕ}
     (f : RankOneFamily X Θ) (t : Fin k → Θ) (z : Fin k → X) : ℝ :=
   rankOneEvalDet (fun i => f.left (t i)) z * rankOneEvalDet (fun i => f.right (t i)) z

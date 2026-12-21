@@ -19,6 +19,7 @@ public import Mathlib.Logic.Encodable.Basic
 
 namespace GaussianAnalysis
 
+/-- The first `n` terms of the Gaussian series in the encoded Hilbert basis. -/
 noncomputable def basisPartialSum {H Ω ι : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
   [Encodable ι] (b : HilbertBasis ι ℝ H)
     (W : H → Ω → ℝ) (n : ℕ) (h : H) (ω : Ω) : ℝ :=

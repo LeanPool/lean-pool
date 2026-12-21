@@ -22,7 +22,8 @@ open MeasureTheory
 
 namespace PathLaws.Polymer.OCY
 
-def elementary_transform (N : ℕ) (i : Fin N)
+/-- The relation stating that `ξ` results from one elementary transform of `η` at row `i`. -/
+def elementaryTransform (N : ℕ) (i : Fin N)
     (η ξ : EnsemblePaths N) : Prop :=
   ∀ t : PositiveTime,
     IntegrableOn (fun s : PositiveTime => Real.exp (η i.succ s - η i.castSucc s))

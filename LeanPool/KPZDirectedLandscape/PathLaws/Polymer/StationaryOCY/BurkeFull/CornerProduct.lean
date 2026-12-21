@@ -55,7 +55,7 @@ private theorem lowerDomain_open (m : ℕ) (i : Fin (m + 1)) : IsOpen (lowerDoma
 Z, `rem:Stein-operators`. -/
 noncomputable def cornerTest {p q m : ℕ}
     (T : ((Fin (p + q) → ℝ) × (Fin (m + 1) → ℝ)) → ℝ)
-    (hT : is_compact_c1_test
+    (hT : isCompactC1Test
       (upperDomain p q ×ˢ coordinateDomain (lowerDomain m)) T) : FullCornerTest p q m :=
   ⟨T ∘ pack (p + q) m, hT.1.comp (pack (p + q) m).contDiff,
     hT.2.1.comp_homeomorph (pack (p + q) m).toHomeomorph, by
@@ -86,7 +86,7 @@ private theorem pack_vertical (d m : ℕ) :
 
 private theorem cornerTest_horizontal {p q m : ℕ}
     (T : ((Fin (p + q) → ℝ) × (Fin (m + 1) → ℝ)) → ℝ)
-    (hT : is_compact_c1_test
+    (hT : isCompactC1Test
       (upperDomain p q ×ˢ coordinateDomain (lowerDomain m)) T)
     (j : Fin m) (z : (((Fin (p + q) → ℝ) × (Fin m → ℝ)) × ℝ)) :
     horizontalPartial (cornerTest T hT) j z =
@@ -99,7 +99,7 @@ private theorem cornerTest_horizontal {p q m : ℕ}
 
 private theorem cornerTest_vertical {p q m : ℕ}
     (T : ((Fin (p + q) → ℝ) × (Fin (m + 1) → ℝ)) → ℝ)
-    (hT : is_compact_c1_test
+    (hT : isCompactC1Test
       (upperDomain p q ×ˢ coordinateDomain (lowerDomain m)) T)
     (z : (((Fin (p + q) → ℝ) × (Fin m → ℝ)) × ℝ)) :
     verticalPartial (cornerTest T hT) z =

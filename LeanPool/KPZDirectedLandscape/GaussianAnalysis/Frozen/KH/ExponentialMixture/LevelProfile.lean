@@ -29,6 +29,7 @@ open scoped Topology ENNReal ContDiff
 
 namespace GaussianAnalysis.OneJumpLocalization
 
+/-- The pair of integrated mollifier profiles on branch `k`, evaluated in component `i`. -/
 noncomputable def levelProfile (φ : RealMollifier) (ε : {r : ℝ // 0 < r})
     (y : ℝ) (k i : Fin 2) (s z : ℝ) : ℝ :=
   if k = 0 then profile φ ε y i s z

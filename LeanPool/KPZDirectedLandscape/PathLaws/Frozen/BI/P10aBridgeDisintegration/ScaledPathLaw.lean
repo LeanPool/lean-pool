@@ -22,6 +22,7 @@ namespace PathLaws
 open MeasureTheory
 open scoped NNReal
 
+/-- The path law obtained by multiplying the Wiener path by the square root of its variance. -/
 noncomputable def scaledPathLaw
     (v : ℝ≥0) (W : ProbabilityMeasure C(ℝ≥0, ℝ)) :
     ProbabilityMeasure C(ℝ≥0, ℝ) :=

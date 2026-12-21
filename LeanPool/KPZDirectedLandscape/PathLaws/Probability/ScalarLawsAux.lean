@@ -52,12 +52,12 @@ theorem integrable_gammaPDFReal (a r : ℝ) (ha : 0 < a) (hr : 0 < r) :
 
 example {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (U : Set E) (f : E → ℝ) :
-    is_compact_c1_test U f ↔
+    isCompactC1Test U f ↔
       ContDiff ℝ 1 f ∧ HasCompactSupport f ∧ tsupport f ⊆ U := Iff.rfl
 
 example (ν : Measure ℝ) (a r : ℝ) :
-    satisfies_gamma_stein_identity ν a r ↔
-      ∀ f : ℝ → ℝ, is_compact_c1_test (Ioi 0) f →
+    satisfiesGammaSteinIdentity ν a r ↔
+      ∀ f : ℝ → ℝ, isCompactC1Test (Ioi 0) f →
         Integrable (fun g => g * deriv f g + (a - r * g) * f g) ν ∧
           (∫ g, g * deriv f g + (a - r * g) * f g ∂ν) = 0 := Iff.rfl
 
@@ -266,7 +266,7 @@ theorem eq_prod_of_compact_weighted_laws_aux
     (μ : Measure (E × ℝ)) [IsFiniteMeasure μ]
     (ν : Measure ℝ) [IsProbabilityMeasure ν]
     (hμ : ∀ᵐ z ∂μ, z.1 ∈ U ∧ z.2 ∈ V) (hν : ∀ᵐ x ∂ν, x ∈ V)
-    (hweighted : ∀ (h : E → ℝ) (hh : is_compact_c1_test U h),
+    (hweighted : ∀ (h : E → ℝ) (hh : isCompactC1Test U h),
       (∀ x, 0 ≤ h x) →
       Integrable (fun z => h z.1) μ ∧
         weightedLaw μ Prod.snd (fun z => Real.toNNReal (h z.1))
@@ -293,7 +293,7 @@ theorem eq_prod_of_compact_weighted_laws_aux
         (ae_restrict_of_ae (hμ.mono (fun _ hz => hz.1)))
     · exact (Measure.smul_absolutelyContinuous : (ν B) • μ.map Prod.fst ≪ μ.map Prod.fst).ae_le hu
     · intro h hd hc hs hn
-      have hh : is_compact_c1_test U h := ⟨hd, hc, hs⟩
+      have hh : isCompactC1Test U h := ⟨hd, hc, hs⟩
       obtain ⟨hhi, hweq⟩ := hweighted h hh hn
       have hhm : Integrable h (μ.map Prod.fst) :=
         (integrable_map_measure hd.continuous.aestronglyMeasurable
@@ -344,7 +344,7 @@ theorem eq_prod_of_compact_weighted_laws_aux
 /-- Compact Gamma Stein tests are integrable for every finite measure,
 without a moment assumption, as required in Z `rem:Stein-operators`. -/
 theorem integrable_gamma_stein_test (ν : Measure ℝ) [IsFiniteMeasure ν]
-    (a r : ℝ) (f : ℝ → ℝ) (hf : is_compact_c1_test (Ioi 0) f) :
+    (a r : ℝ) (f : ℝ → ℝ) (hf : isCompactC1Test (Ioi 0) f) :
     Integrable (fun g => g * deriv f g + (a - r * g) * f g) ν := by
   have hc : Continuous (fun g => g * deriv f g + (a - r * g) * f g) :=
     (continuous_id.mul (hf.1.continuous_deriv le_rfl)).add
@@ -360,7 +360,7 @@ construction for the Gamma Stein equation in Z `rem:Stein-operators`. -/
 theorem exists_compact_positive_primitive (g : ℝ → ℝ) (hg : Continuous g)
     (hgc : HasCompactSupport g) (hgp : tsupport g ⊆ Ioi 0)
     (_hgi : Integrable g volume) (hgz : (∫ x, g x) = 0) :
-    ∃ F : ℝ → ℝ, is_compact_c1_test (Ioi 0) F ∧ ∀ x, deriv F x = g x := by
+    ∃ F : ℝ → ℝ, isCompactC1Test (Ioi 0) F ∧ ∀ x, deriv F x = g x := by
   classical
   by_cases hn : (tsupport g).Nonempty
   · -- Compact support inside the positive half-line provides positive bounds.
@@ -418,9 +418,9 @@ theorem exists_compact_positive_primitive (g : ℝ → ℝ) (hg : Continuous g)
 /-- A centered compact test admits a compact Gamma Stein solution on the
 positive half-line, the scalar characterization in Z `rem:Stein-operators`. -/
 theorem exists_compact_gamma_stein_solution (a r : ℝ) (ha : 0 < a) (hr : 0 < r)
-    (h : ℝ → ℝ) (hh : is_compact_c1_test (Ioi 0) h)
+    (h : ℝ → ℝ) (hh : isCompactC1Test (Ioi 0) h)
     (_hhi : Integrable h (gammaMeasure a r)) (hhz : (∫ x, h x ∂gammaMeasure a r) = 0) :
-    ∃ f : ℝ → ℝ, is_compact_c1_test (Ioi 0) f ∧
+    ∃ f : ℝ → ℝ, isCompactC1Test (Ioi 0) f ∧
       ∀ x : ℝ, 0 < x → x * deriv f x + (a - r * x) * f x = h x := by
   -- Multiply the centered test by the unnormalized Gamma density.
   let g := fun x : ℝ => x ^ (a - 1) * Real.exp (-(r * x)) * h x
@@ -497,7 +497,7 @@ nonnegative compact smooth test, for Z `rem:Stein-operators`. -/
 theorem exists_nonneg_compact_c1_integral_ne_zero
     (μ : Measure ℝ) [IsFiniteMeasure μ] (hμ : μ ≠ 0)
     (U : Set ℝ) (hU : IsOpen U) (hpos : ∀ᵐ x ∂μ, x ∈ U) :
-    ∃ f : ℝ → ℝ, is_compact_c1_test U f ∧ (∀ x, 0 ≤ f x) ∧
+    ∃ f : ℝ → ℝ, isCompactC1Test U f ∧ (∀ x, 0 ≤ f x) ∧
       Integrable f μ ∧ (∫ x, f x ∂μ) ≠ 0 := by
   by_contra hn
   apply hμ

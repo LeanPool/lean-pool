@@ -19,6 +19,7 @@ open MeasureTheory Set ENNReal NNReal
 
 namespace PathLaws
 
+/-- The law of `X` obtained by weighting the sample measure with `w`. -/
 noncomputable def weightedLaw {Ω S : Type*} [MeasurableSpace Ω] [MeasurableSpace S]
     (P : Measure Ω) (X : Ω → S) (w : Ω → ℝ≥0)
     (_hX : AEMeasurable X P) (_hw : AEMeasurable w P) : Measure S :=

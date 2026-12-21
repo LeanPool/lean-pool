@@ -26,7 +26,8 @@ open scoped NNReal
 
 namespace PathLaws.Polymer.OCY
 
-def has_transition_kernels (N : ℕ) (T : OCYTransform N)
+/-- The transition-kernel condition for the transformed Wiener ensemble. -/
+def hasTransitionKernels (N : ℕ) (T : OCYTransform N)
     (W : ProbabilityMeasure C(ℝ≥0, ℝ))
     (K : ℝ≥0 → Kernel (TodaState N) (TodaState N)) : Prop :=
   ∀ (s : PositiveTime) (t : ℝ≥0),

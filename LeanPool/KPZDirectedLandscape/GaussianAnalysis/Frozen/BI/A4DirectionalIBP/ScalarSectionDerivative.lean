@@ -19,6 +19,7 @@ open scoped Topology
 
 namespace GaussianAnalysis
 
+/-- The derivative of a test function in its scalar coordinate, set to zero if absent. -/
 noncomputable def scalarSectionDerivative {R : Type*} (q : ℝ × R → ℝ) (z : ℝ × R) : ℝ := by
   classical
   exact

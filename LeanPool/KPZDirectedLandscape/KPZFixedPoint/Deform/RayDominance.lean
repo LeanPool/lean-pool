@@ -27,8 +27,11 @@ open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.KPZFixedPoint
 
+/-- The difference of the logarithmic distances to `-1` and `1` in the deformed phase. -/
 noncomputable def deformLogDiff (z : ℂ) : ℝ := Real.log ‖1 + z‖ - Real.log ‖1 - z‖
+/-- The sum of the logarithmic distances to `-1` and `1` in the deformed phase. -/
 noncomputable def deformLogSum (z : ℂ) : ℝ := Real.log ‖1 + z‖ + Real.log ‖1 - z‖
+/-- The half log difference after subtracting the linear real part of the phase. -/
 noncomputable def deformLeadingPhase (z : ℂ) : ℝ := deformLogDiff z / 2 - z.re
 
 theorem deformWeight_log_decompose (bar : Bool) (ε r : TASEP.Positive) (n : ℕ+) (y p : ℤ)

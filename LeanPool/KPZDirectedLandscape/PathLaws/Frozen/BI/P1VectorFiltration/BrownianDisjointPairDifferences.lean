@@ -20,6 +20,7 @@ open scoped NNReal
 
 namespace PathLaws
 
+/-- Take the coordinate differences in two disjoint pairs of the four Brownian rows. -/
 def brownianDisjointPairDifferences {Ω : Type*} {T : ℝ≥0}
     (B4 : Set.Iic T → Ω → EuclideanSpace ℝ (Fin 4)) :
     Set.Iic T → Ω → EuclideanSpace ℝ (Fin 2) :=

@@ -18,6 +18,7 @@ open Set
 
 namespace PathLaws.Polymer.SemiDiscrete
 
+/-- An ordered pair of integer levels for a finite polymer segment. -/
 abbrev LevelInterval := {mn : ℤ × ℤ // mn.1 ≤ mn.2}
 
 end PathLaws.Polymer.SemiDiscrete

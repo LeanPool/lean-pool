@@ -16,6 +16,7 @@ public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.KH.SemiDiscreteKerne
 
 namespace PathLaws.DL
 
+/-- An ordered pair of real endpoints specifying a closed time interval. -/
 abbrev TimeInterval := PathLaws.Polymer.SemiDiscrete.OrderedEndpoints
 
 end PathLaws.DL

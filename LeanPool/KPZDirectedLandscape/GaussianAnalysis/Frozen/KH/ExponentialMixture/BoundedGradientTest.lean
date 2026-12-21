@@ -25,6 +25,7 @@ open scoped Topology ENNReal ContDiff
 
 namespace GaussianAnalysis
 
+/-- A continuously differentiable test on `ℝᵐ` with globally bounded derivative. -/
 abbrev BoundedGradientTest (m : ℕ) :=
   {f : (Fin m → ℝ) → ℝ // ContDiff ℝ 1 f ∧
     ∃ C : ℝ, ∀ u, ‖fderiv ℝ f u‖ ≤ C}

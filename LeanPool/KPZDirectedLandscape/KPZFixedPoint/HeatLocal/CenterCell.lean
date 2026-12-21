@@ -21,6 +21,7 @@ open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.KPZFixedPoint
 
+/-- The middle lattice coordinate in the centered discrete heat factorization. -/
 noncomputable def heatMiddleCell {k : ℕ} (h : TASEP.PackedWedge k)
     (ε r : TASEP.Positive) (n : ℕ) (z : ℝ) : ℤ :=
   packedAnchor h ε + ⌊r.val / (ε.val * Real.sqrt ε.val)⌋ -

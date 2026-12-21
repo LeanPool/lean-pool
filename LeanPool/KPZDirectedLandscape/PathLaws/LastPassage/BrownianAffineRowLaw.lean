@@ -43,7 +43,7 @@ theorem continuous_brownianAffinePath (a c : ℝ) (hc : 0 < c) :
 by reanchoring, the variance-one zero-drift adapter, and the general Brownian
 rescaling provider (D:directed-landscape). -/
 theorem brownianAffinePath_isTwoSidedBrownianReal {Ω : Type*} [MeasurableSpace Ω]
-    (μ : Measure Ω) [IsProbabilityMeasure μ] (B : Ω → C(ℝ, ℝ))
+    (μ : Measure Ω) (B : Ω → C(ℝ, ℝ))
     (hB : IsTwoSidedBrownianReal B μ) (a c : ℝ) (hc : 0 < c) :
     IsTwoSidedBrownianReal (fun ω => brownianAffinePath a c hc (B ω)) μ := by
   -- Reanchor the row, preserving its standard Brownian law.
@@ -66,7 +66,7 @@ theorem brownianAffinePath_isTwoSidedBrownianReal {Ω : Type*} [MeasurableSpace 
     ext t
     rfl
   rw [hpath] at hscale
-  have hscale' : is_two_sided_brownian_with_drift
+  have hscale' : isTwoSidedBrownianWithDrift
       (fun ω => brownianAffinePath a c hc (B ω)) μ 1 0 := hscale
   exact (isTwoSidedBrownianReal_iff_drift_one_zero_provider μ _).mpr hscale'
 

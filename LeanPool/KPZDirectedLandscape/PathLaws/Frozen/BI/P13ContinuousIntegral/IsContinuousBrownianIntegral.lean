@@ -19,6 +19,7 @@ namespace PathLaws
 open MeasureTheory Set
 open scoped NNReal ENNReal
 
+/-- The condition that a continuous process realizes the `L²` stochastic integral at each time. -/
 def IsContinuousBrownianIntegral
     {Ω ι : Type*} {mΩ : MeasurableSpace Ω} [Fintype ι] [DecidableEq ι]
     {ℱ : Filtration ℝ≥0 mΩ} {T : ℝ≥0} {P : Measure Ω}

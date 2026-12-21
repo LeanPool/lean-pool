@@ -426,7 +426,7 @@ duration box uses the author-approved box repair in
 theorem compactEdge_normalized_tails
     (L : ProbabilityMeasure LineEnsemble) (σ : ProbabilityMeasure C(ℝ × ℝ, ℝ))
     (hσ : IsAirySheetLaw L σ) (hc : IsDyadicSheetCompositionLaw σ)
-    (hdiag : ∀ a : ℝ, σ.toMeasure.map (airySheet_diagonalShift a) = σ.toMeasure)
+    (hdiag : ∀ a : ℝ, σ.toMeasure.map (airySheetDiagonalShift a) = σ.toMeasure)
     (hterm : ∀ a : ℝ, σ.toMeasure.map (terminalShiftFiniteField 1 1 a) = σ.toMeasure)
     (hreflect : σ.toMeasure.map airySheetReflection = σ.toMeasure)
     (hGaussian : ∃ c a : ℝ, 0 < c ∧ 0 < a ∧ ∀ (t s m : ℝ), 0 < s → 0 < m →
@@ -528,7 +528,7 @@ box repair in
 theorem compactEdge_random_constant
     (L : ProbabilityMeasure LineEnsemble) (σ : ProbabilityMeasure C(ℝ × ℝ, ℝ))
     (hσ : IsAirySheetLaw L σ) (hc : IsDyadicSheetCompositionLaw σ)
-    (hdiag : ∀ a : ℝ, σ.toMeasure.map (airySheet_diagonalShift a) = σ.toMeasure)
+    (hdiag : ∀ a : ℝ, σ.toMeasure.map (airySheetDiagonalShift a) = σ.toMeasure)
     (hterm : ∀ a : ℝ, σ.toMeasure.map (terminalShiftFiniteField 1 1 a) = σ.toMeasure)
     (hreflect : σ.toMeasure.map airySheetReflection = σ.toMeasure)
     (hGaussian : ∃ c a : ℝ, 0 < c ∧ 0 < a ∧ ∀ (t s m : ℝ), 0 < s → 0 < m →

@@ -84,7 +84,7 @@ theorem packedHit_core_coupling {k m : ℕ} (h : TASEP.PackedWedge k)
   filter_upwards [hcost, hdisc.eventually_lt_const (show 0 < η / (2 * M) by positivity)]
     with ε hε hsmall
   let P := packedHitMeasure h ε
-  let f := hitCouple_cost h ε r ξ b
+  let f := hitCoupleCost h ε r ξ b
   let U (i : ι) := S i ∩ {p : HitPoint | 0 ≤ p.2.1}
   have hU (i : ι) : MeasurableSet (U i) :=
     (hS i).inter (measurableSet_le measurable_const (measurable_fst.comp measurable_snd))

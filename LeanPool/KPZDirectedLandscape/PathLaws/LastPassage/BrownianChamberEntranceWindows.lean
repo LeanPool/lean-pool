@@ -397,7 +397,7 @@ theorem brownianChamber_suffix_test_integral {n : ℕ} (q : ℝ≥0)
 /-- Tonelli's theorem and `brownianChamber_suffix_test_integral` integrate a
 suffix test over any measure supported on chamber positions. -/
 theorem brownianChamber_suffix_test_product_integral {n : ℕ} (q : ℝ≥0)
-    (x : BrownianChamber n) (μ : Measure (Fin n → ℝ)) [SFinite μ]
+    (x : BrownianChamber n) (μ : Measure (Fin n → ℝ))
     (hμ : ∀ᵐ y ∂μ, StrictMono y)
     (f : (Fin n → C(Set.Icc (0 : ℝ) q, ℝ)) → ℝ≥0∞) (hf : Measurable f) :
     let Q := (DL.brownianRowLaw n : Measure (Fin n → C(ℝ≥0, ℝ))).map

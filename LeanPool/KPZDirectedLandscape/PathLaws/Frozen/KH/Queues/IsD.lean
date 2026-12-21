@@ -21,7 +21,8 @@ public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.KH.Queues.PinnedPath
 
 namespace PathLaws.Queues
 
-def is_d (β : PositiveTemperature) (B Y D : PinnedPath) : Prop :=
+/-- The predicate that `D` is the departure path for the specified inputs. -/
+def isD (β : PositiveTemperature) (B Y D : PinnedPath) : Prop :=
   ∃ p : QueueInput β, p.1 = (B, Y) ∧ ∀ y : ℝ, D y = d β p y
 
 end PathLaws.Queues

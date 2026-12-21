@@ -337,7 +337,7 @@ theorem annealed_log_Z_cutoff_convergence {β : PositiveReal} {n : ℕ}
 every compact spatial set, at every environment level; R, `Beps_path`,
 `D_Hloc`. The unscaled kernel is the change of variable r = epsilon u. -/
 theorem compact_uniform_mollification {n : ℕ} (B : Environment n)
-    (hpin : ∀ i, B i 0 = 0) (φ : ℝ → ℝ) (hφ : StationaryOneLevel.is_mollifier φ)
+    (hpin : ∀ i, B i 0 = 0) (φ : ℝ → ℝ) (hφ : StationaryOneLevel.isMollifier φ)
     (K : Compacts ℝ) (i : Fin (n + 1)) :
     ∃ f : ℝ≥0 → C(K, ℝ),
       (∀ ε t, Integrable (fun r => φ r * (B i (t.val - ε.val * r) - B i (-(ε.val * r)))) ∧
@@ -380,7 +380,7 @@ theorem compact_uniform_mollification {n : ℕ} (B : Environment n)
 /-- Mollification preserves a common polynomial envelope uniformly over
 scales at most one and over all levels; R, `B_poly`, `H_grow`, `D_grow`. -/
 theorem mollification_polynomial_bound {n : ℕ} (φ : ℝ → ℝ)
-    (hφ : StationaryOneLevel.is_mollifier φ) :
+    (hφ : StationaryOneLevel.isMollifier φ) :
     ∃ C : ℝ, 0 < C ∧ ∀ (B : Environment n) (A : ℝ), 0 ≤ A →
       (∀ i t, |B i t| ≤ A * (1 + |t| ^ (3 / 4 : ℝ))) →
       ∀ ε : ℝ≥0, ε ≤ 1 → ∀ (i : Fin (n + 1)) (t : ℝ),
@@ -464,7 +464,7 @@ theorem prefix_conditioned_quenched_disintegration {β : PositiveReal} (n r : �
 domain; R, `Beps_path`. Integrability is proved in `mollification_change_variable`
 and `compact_uniform_mollification`. -/
 noncomputable def mollifiedEnvironment {n : ℕ} (B : Environment n) (φ : ℝ → ℝ)
-    (hφ : StationaryOneLevel.is_mollifier φ) (ε : ℝ≥0) : Environment n :=
+    (hφ : StationaryOneLevel.isMollifier φ) (ε : ℝ≥0) : Environment n :=
   fun i => ⟨fun t => ∫ r, φ r * (B i (t - ε.val * r) - B i (-(ε.val * r))), by
     have hφc := hφ.1.continuous
     apply continuousOn_univ.mp
@@ -475,7 +475,7 @@ noncomputable def mollifiedEnvironment {n : ℕ} (B : Environment n) (φ : ℝ �
 /-- The pinned convolution depends continuously on its scale in the
 compact-open environment topology; R, `Beps_path`, `D_Hloc`. -/
 theorem continuous_mollifiedEnvironment {n : ℕ} (B : Environment n) (φ : ℝ → ℝ)
-    (hφ : StationaryOneLevel.is_mollifier φ) : Continuous (mollifiedEnvironment B φ hφ) := by
+    (hφ : StationaryOneLevel.isMollifier φ) : Continuous (mollifiedEnvironment B φ hφ) := by
   apply continuous_pi
   intro i
   apply ContinuousMap.continuous_of_continuous_uncurry
@@ -489,7 +489,7 @@ theorem continuous_mollifiedEnvironment {n : ℕ} (B : Environment n) (φ : ℝ 
 /-- Removing the mollifier recovers the original pinned environment in
 the compact-open topology; R, `Beps_path`, `D_Hloc`. -/
 theorem tendsto_mollifiedEnvironment {n : ℕ} (B : Environment n)
-    (hpin : ∀ i, B i 0 = 0) (φ : ℝ → ℝ) (hφ : StationaryOneLevel.is_mollifier φ) :
+    (hpin : ∀ i, B i 0 = 0) (φ : ℝ → ℝ) (hφ : StationaryOneLevel.isMollifier φ) :
     Tendsto (mollifiedEnvironment B φ hφ) (𝓝 0) (𝓝 B) := by
   have he : mollifiedEnvironment B φ hφ 0 = B := by
     funext i
@@ -505,7 +505,7 @@ with integrability at every scale; R, `int_uc`, `wt_L1`. -/
 theorem compact_uniform_mollifier_weight_convergence (β : PositiveReal) {n : ℕ}
     (B : Environment n) (hpin : ∀ i, B i 0 = 0) (A : ℝ) (hA : 0 ≤ A)
     (hb : ∀ i t, |B i t| ≤ A * (1 + |t| ^ (3 / 4 : ℝ)))
-    (φ : ℝ → ℝ) (hφ : StationaryOneLevel.is_mollifier φ)
+    (φ : ℝ → ℝ) (hφ : StationaryOneLevel.isMollifier φ)
     (ε : ℕ → ℝ≥0) (hε : Tendsto ε atTop (𝓝 0)) (hsmall : ∀ r, ε r ≤ 1)
     (K : Compacts ℝ) (k : Fin (n + 1)) (q : ℝ) (hq : 0 ≤ q) :
     (∀ r, Integrable (fun γ => ‖expHOn K q (mollifiedEnvironment B φ hφ (ε r)) k γ -

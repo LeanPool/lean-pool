@@ -135,7 +135,7 @@ theorem pi_tendstoInMeasure {Ω ι τ : Type*} [MeasurableSpace Ω]
 probability; Z, `eq:BLPP-product-transform`. -/
 theorem tendsto_charFunDual {Ω τ E : Type*} [MeasurableSpace Ω]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
-    [BorelSpace E] [SecondCountableTopology E]
+    [BorelSpace E]
     (P : Measure Ω) [IsProbabilityMeasure P] {l : Filter τ}
     [l.NeBot] [l.IsCountablyGenerated]
     {f : τ → Ω → E} {g : Ω → E}
@@ -157,7 +157,7 @@ theorem tendsto_charFunDual {Ω τ E : Type*} [MeasurableSpace Ω]
 probability; Z, `eq:finite-mesh-zero-temperature`. -/
 theorem continuous_comp_tendstoInMeasure {Ω E D : Type*}
     [MeasurableSpace Ω] [PseudoEMetricSpace E] [MeasurableSpace E]
-    [BorelSpace E] [SecondCountableTopology E]
+    [BorelSpace E]
     [PseudoEMetricSpace D] [MeasurableSpace D] [BorelSpace D]
     [SecondCountableTopology D] (P : Measure Ω) [IsFiniteMeasure P]
     {f : ℕ → Ω → E} {g : Ω → E} (hf : ∀ a, AEMeasurable (f a) P)

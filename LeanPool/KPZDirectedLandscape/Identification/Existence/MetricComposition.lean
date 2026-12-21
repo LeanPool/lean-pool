@@ -20,7 +20,7 @@ import LeanPool.KPZDirectedLandscape.Identification.Transport.Slab
 DOV Definition 1.4 (iii) (clause 3 of `IsContinuumLandscapeLaw`) gives, on one almost-sure
 event, that for all `x, y` and times `t < r < s` every path through time `r` is bounded by
 `L(x, t; y, s)` and some path attains it. An attained bound is a greatest element, hence a
-least upper bound, which is the host's `metric_composition`.
+least upper bound, which is the host's `metricComposition`.
 -/
 
 public section
@@ -35,7 +35,7 @@ open KPZDirectedLandscape PathLaws.DL PathLaws.DL.Draft KPZIdentification.Transp
 theorem metric_composition_dovFieldLaw_of_isContinuumLandscapeLaw
     {σ : ProbabilityMeasure C(ℝ × ℝ, ℝ)}
     {P : ProbabilityMeasure C(DirectedLandscapeDomain, ℝ)}
-    (hσP : IsContinuumLandscapeLaw σ P) : metric_composition (dovFieldLaw P) := by
+    (hσP : IsContinuumLandscapeLaw σ P) : metricComposition (dovFieldLaw P) := by
   change ∀ᵐ K ∂(dovFieldLaw P : Measure Field), _
   rw [ae_dovFieldLaw_iff]
   filter_upwards [hσP.2.2] with g hg
@@ -49,7 +49,7 @@ theorem metric_composition_dovFieldLaw_of_isContinuumLandscapeLaw
 almost-sure metric composition. -/
 theorem metric_composition_dovFieldLaw
     (P : ProbabilityMeasure C(DirectedLandscapeDomain, ℝ)) (hP : IsDirectedLandscapeLaw P) :
-    metric_composition (dovFieldLaw P) := by
+    metricComposition (dovFieldLaw P) := by
   obtain ⟨_, _, hσP⟩ := hP
   exact metric_composition_dovFieldLaw_of_isContinuumLandscapeLaw hσP
 

@@ -67,7 +67,7 @@ theorem martingale_withDensity_of_density_smul_provider {Ω E : Type*} {mΩ : Me
 /-- The drift correction uses ordinary integrable time sections at every sample and endpoint; no
 exceptional or out-of-domain value is needed; [BI-4.5]. -/
 theorem driftCorrectedProcess_time_integrable_provider {Ω E : Type*} [NormedAddCommGroup E]
-  [NormedSpace ℝ E] [CompleteSpace E] {T : ℝ≥0} (U : Ω →
+ {T : ℝ≥0} (U : Ω →
     C(Iic T, E)) (u : Iic T) (ω : Ω) : Integrable (fun v : Iic T => U ω v) ((occupationTimeMeasure
       T).restrict {v | v ≤ u}) := by
   -- A continuous function on the compact time carrier is integrable for
@@ -147,7 +147,7 @@ theorem driftCorrectedProcess_zero {Ω E : Type*} [NormedAddCommGroup E] [Normed
 /-- A compensated-exponential martingale determines the conditional Gaussian characteristic function
 of each increment; [BI-4.5]. -/
 theorem conditional_charFun_of_compensated_martingale {Ω ι : Type*} {mΩ : MeasurableSpace Ω}
-  [Fintype ι] {P : Measure Ω} [IsFiniteMeasure P] {ℱ :
+  [Fintype ι] {P : Measure Ω} {ℱ :
     Filtration ℝ≥0 mΩ} {T : ℝ≥0} (X : Iic T → Ω → EuclideanSpace ℝ ι) (hX : ∀ u, Measurable[ℱ u.1]
       (X u)) (θ : EuclideanSpace ℝ ι) (hM : Martingale
     (compensatedBrownianExponential X θ) (finiteHorizonFiltration ℱ T) P) (s t : Iic T) (hst : s

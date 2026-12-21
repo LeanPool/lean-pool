@@ -52,7 +52,7 @@ theorem toMeasure_rescaleStepLaw (s q : ℝ) (hq : 0 < q) (μ : FieldLaw) :
   q⁻¹ • f.comp ⟨fun z => (q ^ 2 * z.1, q ^ 2 * z.2), by fun_prop⟩
 
 theorem increment_independent_rescaleStepLaw (s q : ℝ) (hq : 0 < q) {μ : FieldLaw}
-    (hμ : increment_independent μ) : increment_independent (rescaleStepLaw s q hq μ) := by
+    (hμ : incrementIndependent μ) : incrementIndependent (rescaleStepLaw s q hq μ) := by
   intro k a b hab hdisj
   rw [toMeasure_rescaleStepLaw]
   refine landscape_iIndepFun_map_of_comp (measurable_rescaleStepField s q hq)
@@ -97,7 +97,7 @@ theorem isLUB_range_rescaleStep {q : ℝ} (hq : 0 < q) {F : ℝ → ℝ} {v : �
   exact (OrderIso.mulLeft₀ q⁻¹ (inv_pos.mpr hq)).isLUB_image'.mpr h
 
 theorem metric_composition_rescaleStepLaw (s q : ℝ) (hq : 0 < q) {μ : FieldLaw}
-    (hμ : metric_composition μ) : metric_composition (rescaleStepLaw s q hq μ) := by
+    (hμ : metricComposition μ) : metricComposition (rescaleStepLaw s q hq μ) := by
   change ∀ᵐ K ∂(rescaleStepLaw s q hq μ : Measure Field), _
   rw [toMeasure_rescaleStepLaw, (measurableEmbedding_rescaleStepField s q hq).ae_map_iff]
   filter_upwards [hμ] with K hK

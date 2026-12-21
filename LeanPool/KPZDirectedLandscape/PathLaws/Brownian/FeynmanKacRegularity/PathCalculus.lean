@@ -23,7 +23,7 @@ namespace PathLaws.FeynmanKacRegularityAux
 open MeasureTheory ProbabilityTheory Set
 open scoped NNReal ENNReal
 
--- Cache the nested operator norm structure before requesting its continuous enorm.
+/-- Cache the nested operator norm used for the second derivative of a path integral. -/
 noncomputable local instance pathCalculusSecondDerivativeNormedAddCommGroup {E F : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] :
@@ -35,7 +35,7 @@ a translated continuous path on the compact time interval. This is the
 pathwise differentiation step of [BI-4.5]. -/
 theorem hasFDerivAt_time_integral_translate {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
     (φ : E → F) (hφ : ContDiff ℝ 1 φ) (b : ℝ)
     (hb : ∀ y, ‖fderiv ℝ φ y‖ ≤ b) (q : ℝ≥0) (z : C(Iic q, E)) (x : E) :
     Integrable (fun u : Iic q => φ (x + z u)) (occupationTimeMeasure q) ∧
@@ -248,7 +248,7 @@ differentiating an expectation. This is the dominated-expectation step in
 [BI-4.5]; the input includes measurability and integrability explicitly. -/
 theorem contDiff_two_integral_of_dominated {Ω E F : Type*} [MeasurableSpace Ω]
     [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
     (P : Measure Ω) (f : E → Ω → F) (hc : ∀ ω, ContDiff ℝ 2 (fun x => f x ω))
     (hi : ∀ x, Integrable (f x) P)
     (hm : ∀ x, AEStronglyMeasurable (fun ω => fderiv ℝ (fun y => f y ω) x) P)
@@ -318,7 +318,7 @@ theorem contDiff_two_integral_of_dominated {Ω E F : Type*} [MeasurableSpace Ω]
 /-- The actual finite time integral is the ordinary real interval integral, with both integrability
 assertions; [BI-4.5]. -/
 theorem time_integral_real_formula {E Z : Type*}
-    [NormedAddCommGroup E] [NormedAddCommGroup Z] [NormedSpace ℝ Z] [CompleteSpace Z]
+    [NormedAddCommGroup E] [NormedAddCommGroup Z] [NormedSpace ℝ Z]
     (φ : E → Z) (hφ : Continuous φ) (X : C(ℝ≥0, E)) (q : ℝ≥0) :
     Integrable (fun u : Iic q => φ (X u.1)) (occupationTimeMeasure q) ∧
     IntervalIntegrable (fun r : ℝ => φ (X r.toNNReal)) volume 0 (q : ℝ) ∧
@@ -350,7 +350,7 @@ theorem time_integral_real_formula {E Z : Type*}
 /-- A continuous family of continuous paths has continuous running integrals as the upper time
 varies; [BI-4.5]. -/
 theorem continuous_time_integral {A E Z : Type*} [TopologicalSpace A]
-    [FirstCountableTopology A] [NormedAddCommGroup E]
+ [NormedAddCommGroup E]
     [NormedAddCommGroup Z] [NormedSpace ℝ Z] [CompleteSpace Z]
     (φ : E → Z) (hφ : Continuous φ) (X : A → C(ℝ≥0, E))
     (hX : Continuous (fun p : A × ℝ≥0 => X p.1 p.2)) :

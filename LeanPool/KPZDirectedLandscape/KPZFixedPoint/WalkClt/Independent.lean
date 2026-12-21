@@ -23,9 +23,11 @@ open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.KPZFixedPoint
 
+/-- The law of a finite vector of independent geometric increments. -/
 noncomputable def geometricSteps (n : ℕ) : Measure (Fin n → ℕ) :=
   Measure.pi fun _ => geometricStep
 
+/-- The sum of the centered geometric increments before time `j`. -/
 def geometricWalk {n : ℕ} (w : Fin n → ℕ) (j : ℕ) : ℝ :=
   ∑ i : Fin n, if i.val < j then centeredStep (w i) else 0
 
@@ -82,6 +84,7 @@ theorem geometricWalk_memLp_two (n : ℕ) :
     geometricStep_memLp_two.comp_measurePreserving
       (measurePreserving_eval (fun _ : Fin n => geometricStep) i)
 
+/-- The infinite product law of independent geometric increments. -/
 noncomputable def geometricSequence : Measure (ℕ → ℕ) :=
   Measure.infinitePi fun _ => geometricStep
 
@@ -89,6 +92,7 @@ instance geometricSequence_prob : IsProbabilityMeasure geometricSequence := by
   unfold geometricSequence
   infer_instance
 
+/-- The centered geometric increment at coordinate `i`. -/
 def geometricCoordinate (i : ℕ) (w : ℕ → ℕ) : ℝ := centeredStep (w i)
 
 theorem geometricCoordinate_measurable (i : ℕ) : Measurable (geometricCoordinate i) :=
@@ -108,6 +112,7 @@ theorem measurePreserving_geometric_prefix (n : ℕ) :
   rw [geometricSequence, geometricSteps, Measure.map_infinitePi_infinitePi_of_inj Fin.val_injective,
     Measure.infinitePi_eq_pi]
 
+/-- The sum of the first `n` centered geometric increments of the infinite sequence. -/
 def geometricPrefix (n : ℕ) (w : ℕ → ℕ) : ℝ :=
   ∑ i ∈ Finset.range n, geometricCoordinate i w
 

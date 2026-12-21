@@ -26,6 +26,7 @@ open scoped Topology ENNReal ContDiff
 
 namespace GaussianAnalysis
 
+/-- The partial derivative of the finite-dimensional test in coordinate `j`. -/
 noncomputable def testPartial {m : ℕ} (f : BoundedGradientTest m) (j : Fin m) (u : Fin m → ℝ) : ℝ :=
   fderiv ℝ f.val u (Pi.single j 1)
 

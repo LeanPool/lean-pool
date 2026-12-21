@@ -20,6 +20,7 @@ public import Mathlib.Analysis.SpecialFunctions.Exp
 
 namespace PathLaws.Queues
 
+/-- The pointwise exponential weight associated with the difference of the input paths. -/
 noncomputable def queueWeight (β : PositiveTemperature) (B Y : PinnedPath) (x : ℝ) : ℝ :=
   Real.exp (β.1 * (Y x - B x))
 

@@ -25,6 +25,7 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The filter of positive mollification scales tending to zero. -/
 noncomputable def mollificationLimit : Filter PositiveReal :=
   Filter.comap Subtype.val (𝓝[>] (0 : ℝ))
 

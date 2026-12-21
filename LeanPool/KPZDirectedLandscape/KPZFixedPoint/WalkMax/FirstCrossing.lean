@@ -22,6 +22,7 @@ open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.KPZFixedPoint
 
+/-- The largest absolute partial sum over all times of the finite geometric walk. -/
 noncomputable def geometricWalkMaximum {n : ℕ} (w : Fin n → ℕ) : ℝ :=
   Finset.univ.sup' Finset.univ_nonempty (fun k : Fin (n + 1) => |geometricWalk w k.val|)
 

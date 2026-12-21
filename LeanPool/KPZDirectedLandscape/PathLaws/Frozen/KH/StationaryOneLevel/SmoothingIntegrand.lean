@@ -26,6 +26,7 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The product of the scaled mollifier and the translated environmental row. -/
 noncomputable def smoothingIntegrand (φ : ℝ → ℝ) (ε : PositiveReal)
     (B : Environment) (i : Fin 2) (t r : ℝ) : ℝ :=
   ε.val⁻¹ * φ (r / ε.val) * (B i (t - r) - B i (-r))

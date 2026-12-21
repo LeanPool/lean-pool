@@ -24,6 +24,7 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The rectangular increment of a function of the displacement between two endpoints. -/
 noncomputable def fourPoint (ψ : ℝ → ℝ) (x y η γ : ℝ) : ℝ :=
   ψ (y + η - x - γ) - ψ (y - x - γ) - ψ (y + η - x) + ψ (y - x)
 

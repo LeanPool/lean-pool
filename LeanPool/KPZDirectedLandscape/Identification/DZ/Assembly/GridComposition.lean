@@ -17,7 +17,7 @@ import LeanPool.KPZDirectedLandscape.Identification.DZ.Marginals.TwoPoint
 # Fields on a time grid are functions of the adjacent slabs (A-K4 node U12, part 1)
 
 For a strictly increasing grid `t₀ < t₁ < ⋯ < t_{n-1}` and a field `K` satisfying the
-metric composition law (`metric_composition`, a least upper bound, not necessarily attained),
+metric composition law (`metricComposition`, a least upper bound, not necessarily attained),
 every value `K(x, t_p; y, t_q)` with `p < q` is an iterated supremum over rational intermediate
 points of the adjacent slabs `K_{t_j, t_{j+1}}`:
 `K(x, t_p; y, t_{p+k+1}) = sup_{z ∈ ℚ} K(x, t_p; z, t_{p+k}) + K(z, t_{p+k}; y, t_{p+k+1})`.
@@ -102,9 +102,9 @@ theorem fieldAt_eq_gridComp_of {K : Field}
       rw [← ih (by omega) q, slabAt_gridSlabs t ht K (p + k + 1) (by omega) ((q : ℝ), y)]
       rfl
 
-/-- **Grid representation.** Under `metric_composition μ`, almost surely, for all grid indices
+/-- **Grid representation.** Under `metricComposition μ`, almost surely, for all grid indices
 `p < q` and all `x, y`, `K(x, t_p; y, t_q) = gridComp (gridSlabs K) p (q - p - 1) x y`. -/
-theorem ae_fieldAt_eq_gridComp {μ : FieldLaw} (hμ : metric_composition μ) :
+theorem ae_fieldAt_eq_gridComp {μ : FieldLaw} (hμ : metricComposition μ) :
     ∀ᵐ K ∂(μ : Measure Field), ∀ (p q : Fin n) (hpq : p < q) (x y : ℝ),
       fieldAt K (t p) (t q) (ht hpq) x y = gridComp (gridSlabs t ht K) p (q - p - 1) x y := by
   filter_upwards [hμ] with K hK p q hpq x y

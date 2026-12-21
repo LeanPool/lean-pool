@@ -27,6 +27,7 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The free energy of the one-level polymer at the chosen scale, position, and level. -/
 noncomputable def F {β : PositiveReal} {φ : ℝ → ℝ} (M : Model β φ) (ε : ℝ≥0) (x : ℝ) (k : Fin 2) : ℝ
   :=
   β.val⁻¹ * Real.log (Z M ε x k)

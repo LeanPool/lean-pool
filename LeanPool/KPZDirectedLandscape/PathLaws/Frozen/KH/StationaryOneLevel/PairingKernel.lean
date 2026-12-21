@@ -28,6 +28,7 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The paired jump expectation of the level-dependent interaction integrand. -/
 noncomputable def pairingKernel {β : PositiveReal} {φ : ℝ → ℝ} (M : Model β φ) (ε : ℝ≥0) (k : Fin 2)
   (x y : ℝ)
     (ψ : {ψ : ℝ → ℝ //

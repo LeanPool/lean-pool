@@ -25,7 +25,9 @@ open scoped ENNReal Topology
 
 namespace PathLaws.DL
 
-local instance : MeasurableSpace (ℕ → C(ℝ, ℝ)) := MeasurableSpace.pi
+/-- The product measurable space of countably many continuous real paths. -/
+local instance instMeasurableSpaceForallNatContinuousMapRealLeanPool :
+    MeasurableSpace (ℕ → C(ℝ, ℝ)) := MeasurableSpace.pi
 
 private def compactGapBad (k m : ℕ) (δ : ℝ) : Set (ℕ → C(ℝ, ℝ)) :=
   {f | ∃ i : ℕ, i + 1 < k ∧ ∃ t : Icc (-(m : ℝ)) (m : ℝ),

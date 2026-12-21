@@ -62,7 +62,7 @@ private theorem map_center_airy {Lens : ProbabilityMeasure LineEnsemble}
       ((Lens : Measure LineEnsemble).map fun F => F 0).map
         (addDrift (-2 * u) ∘ branchCenter 0) := by
   have hst := parabolicAiry_detrended_stationary hLens u
-  set A : Measure C(ℝ, ℝ) := (Lens : Measure LineEnsemble).map airySheet_actualTopRow
+  set A : Measure C(ℝ, ℝ) := (Lens : Measure LineEnsemble).map airySheetActualTopRow
   have hΨ : Measurable (addDrift (-2 * u) ∘ branchCenter 0) :=
     (measurable_addDrift _).comp (measurable_branchCenter 0)
   have hA : (Lens : Measure LineEnsemble).map (fun F => F 0) = A.map detrend := by

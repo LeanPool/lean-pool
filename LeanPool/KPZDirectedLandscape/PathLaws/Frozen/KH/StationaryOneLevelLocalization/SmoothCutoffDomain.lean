@@ -28,7 +28,8 @@ open scoped Topology ENNReal NNReal ContDiff
 
 namespace PathLaws.StationaryOneLevel
 
-def smooth_cutoff_domain {β : PositiveReal} {φ : ℝ → ℝ} (M : Model β φ)
+/-- The analytic conditions on terminal cutoff weights at all starting points in the slab. -/
+def smoothCutoffDomain {β : PositiveReal} {φ : ℝ → ℝ} (M : Model β φ)
     (ε : PositiveReal) (A : ℝ≥0) (χ : ℝ → ℝ) : Prop :=
   ∀ (a : Icc (-(A : ℝ)) A) (ℓ : Tilt β),
     IntegrableOn (smoothWeight M ε χ a ℓ) (Ioi 0) ∧

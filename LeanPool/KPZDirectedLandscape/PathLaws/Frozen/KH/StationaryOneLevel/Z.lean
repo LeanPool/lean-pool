@@ -29,6 +29,7 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The one-level partition function at full cutoff and zero tilt. -/
 noncomputable def Z {β : PositiveReal} {φ : ℝ → ℝ} (M : Model β φ) (ε : ℝ≥0) (x : ℝ) (k : Fin 2) : ℝ
   :=
   partition M ε x k fullCutoff (zeroTilt β)

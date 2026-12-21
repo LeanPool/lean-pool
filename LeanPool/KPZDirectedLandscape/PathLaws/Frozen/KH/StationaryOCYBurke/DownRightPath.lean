@@ -25,6 +25,7 @@ open scoped NNReal ENNReal
 
 namespace PathLaws.StationaryOCY
 
+/-- A down-right path encoded by its nonincreasing crossing times. -/
 abbrev DownRightPath (n : ℕ+) := {x : Fin n.val → ℝ // Antitone x}
 
 end PathLaws.StationaryOCY

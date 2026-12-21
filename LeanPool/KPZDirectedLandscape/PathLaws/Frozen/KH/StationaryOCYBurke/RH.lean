@@ -29,6 +29,7 @@ open scoped NNReal ENNReal
 
 namespace PathLaws.StationaryOCY.R
 
+/-- The level-zero path energy after modifying the terminal row. -/
 noncomputable def H {n : ℕ} (α : ℝ) (B : Environment n) (z : ℝ) (γ : JumpTimes n) : ℝ :=
   StationaryOCY.H (terminalEnvironment α B) z 0 γ
 

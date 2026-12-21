@@ -18,6 +18,7 @@ open scoped NNReal
 
 namespace PathLaws
 
+/-- The event of hitting `S` at a time strictly before `v`. -/
 def hitBefore {Ω : Type*} {E : Type*} (X : ℝ≥0 → Ω → E) (S : Set E) (v : ℝ≥0) : Set Ω :=
   {ω | ∃ u < v, X u ω ∈ S}
 

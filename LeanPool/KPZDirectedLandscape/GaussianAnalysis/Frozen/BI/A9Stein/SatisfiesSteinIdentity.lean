@@ -20,9 +20,10 @@ open scoped NNReal
 
 namespace GaussianAnalysis
 
-def satisfies_stein_identity {Ω : Type*} [MeasurableSpace Ω] (X : Ω → ℝ) (m : ℝ) (v : ℝ≥0)
+/-- The Gaussian integration-by-parts identity with mean `m` and variance `v`. -/
+def satisfiesSteinIdentity {Ω : Type*} [MeasurableSpace Ω] (X : Ω → ℝ) (m : ℝ) (v : ℝ≥0)
     (P : Measure Ω) : Prop :=
-  ∀ F : ℝ → ℝ, is_bounded_c1 F →
+  ∀ F : ℝ → ℝ, isBoundedC1 F →
     Integrable (fun ω => (X ω - m) * F (X ω)) P ∧
     Integrable (fun ω => deriv F (X ω)) P ∧
     (∫ ω, (X ω - m) * F (X ω) ∂P) =

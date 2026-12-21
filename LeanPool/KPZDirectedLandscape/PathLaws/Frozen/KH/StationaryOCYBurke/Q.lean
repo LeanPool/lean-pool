@@ -32,6 +32,7 @@ open scoped NNReal ENNReal
 
 namespace PathLaws.StationaryOCY
 
+/-- The probability measure on jump times obtained by normalizing the polymer weight. -/
 noncomputable def Q {β : PositiveReal} {n : ℕ} (M : Model β n) (x : ℝ)
     (k : Fin (n + 1)) : Measure (JumpTimes (n - k.val)) :=
   (reference β (n - k.val)).withDensity

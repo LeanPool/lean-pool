@@ -20,6 +20,7 @@ public import Mathlib.Analysis.SpecialFunctions.Exp
 
 namespace PathLaws.Queues
 
+/-- The product of the exponential weights at the successive simplex coordinates. -/
 noncomputable def simplexWeight (β : PositiveTemperature) {n : ℕ}
     (Y : Fin (n + 1) → PinnedPath) (x : Fin n → ℝ) : ℝ :=
   Finset.prod Finset.univ

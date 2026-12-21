@@ -18,6 +18,7 @@ public import LeanPool.KPZDirectedLandscape.GaussianAnalysis.Frozen.BI.A4Directi
 
 namespace GaussianAnalysis
 
+/-- The orthogonal Gaussian residual together with the auxiliary random input. -/
 noncomputable def gaussianResidualWithAux {H Ω A : Type*} [NormedAddCommGroup H] [InnerProductSpace
   ℝ H] (W : H → Ω → ℝ)
     (g : {g : H // g ≠ 0}) (U : Ω → A) (ω : Ω) : (H → ℝ) × A :=

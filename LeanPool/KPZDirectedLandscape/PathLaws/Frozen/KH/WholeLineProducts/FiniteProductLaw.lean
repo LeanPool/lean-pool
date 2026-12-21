@@ -25,6 +25,7 @@ open scoped Topology
 
 namespace PathLaws.WholeLine
 
+/-- The finite product of the coordinate laws of continuous paths. -/
 noncomputable def finiteProductLaw {ι : Type*} [Fintype ι]
     (P : ι → ProbabilityMeasure C(ℝ, ℝ)) : ProbabilityMeasure (ι → C(ℝ, ℝ)) :=
   ⟨Measure.pi (fun i => (P i : Measure C(ℝ, ℝ))), inferInstance⟩

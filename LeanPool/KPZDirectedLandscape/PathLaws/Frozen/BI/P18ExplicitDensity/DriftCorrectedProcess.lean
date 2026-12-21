@@ -21,8 +21,9 @@ namespace PathLaws
 open MeasureTheory Set
 open scoped NNReal ENNReal
 
+/-- The path obtained by subtracting the time integral of the prescribed drift from `B`. -/
 noncomputable def driftCorrectedProcess
-    {Ω E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    {Ω E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {T : ℝ≥0} (B : Iic T → Ω → E) (U : Ω → C(Iic T, E)) :
     Iic T → Ω → E :=
   fun u ω => B u ω - ∫ v : Iic T in {v | v ≤ u}, U ω v ∂occupationTimeMeasure T

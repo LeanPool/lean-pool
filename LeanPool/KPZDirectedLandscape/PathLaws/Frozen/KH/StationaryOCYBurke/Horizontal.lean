@@ -31,6 +31,7 @@ open scoped NNReal ENNReal
 
 namespace PathLaws.StationaryOCY
 
+/-- Horizontal free-energy increments measured from the corner of the down-right path. -/
 noncomputable def horizontal {β : PositiveReal} {n : ℕ+} (M : Model β n.val)
     (x : DownRightPath n) (k : Fin (n.val + 1)) : horizontalInterval x k → ℝ :=
   horizontalAlong (fun k u => F M u k) x k

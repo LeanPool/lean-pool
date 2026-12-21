@@ -20,8 +20,9 @@ public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.KH.Queues.PinnedPath
 
 namespace PathLaws.Queues
 
+/-- Finite path families whose ordered simplex weights satisfy the integrability conditions. -/
 abbrev SimplexInput (β : PositiveTemperature) (n : ℕ) :=
-  {Y : Fin (n + 1) → PinnedPath // simplex_integrals β Y}
+  {Y : Fin (n + 1) → PinnedPath // simplexIntegrals β Y}
 
 end PathLaws.Queues
 

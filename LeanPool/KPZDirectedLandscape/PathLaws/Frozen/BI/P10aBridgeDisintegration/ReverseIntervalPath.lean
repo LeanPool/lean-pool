@@ -21,6 +21,7 @@ namespace PathLaws
 open Set
 open scoped NNReal
 
+/-- Reverse time on `[s, t]` by reflecting about its midpoint. -/
 def reverseIntervalPath (s t : ℝ)
     (X : C(↥(Set.Icc s t), ℝ)) :
     C(↥(Set.Icc s t), ℝ) :=

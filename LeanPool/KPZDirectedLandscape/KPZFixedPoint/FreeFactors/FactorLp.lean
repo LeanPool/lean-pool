@@ -23,6 +23,7 @@ open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.KPZFixedPoint
 
+/-- The exponential and polynomial envelope for the packed Fredholm factors. -/
 noncomputable def packedFactorsEnvelope {m : ℕ} (b : Fin m → ℝ) (c : ℝ)
     (u : Fin m × ℝ) : ℝ :=
   Real.exp (-c * (u.2 - b u.1)) * (1 + u.2 ^ 2) ^ (m + 1)

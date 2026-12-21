@@ -19,6 +19,7 @@ universe u v
 
 namespace PathLaws
 
+/-- Apply a spatial scale and add a linear drift to the continuous path. -/
 noncomputable def affineBrownianPath (σ m : ℝ) (w : C(ℝ, ℝ)) : C(ℝ, ℝ) :=
   σ • w + linearDriftPath m
 

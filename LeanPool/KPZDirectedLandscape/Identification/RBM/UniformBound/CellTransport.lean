@@ -38,7 +38,7 @@ open KPZDirectedLandscape KPZIdentification.RBM.TasepLimit
 /-- A kernel pulled back along a map that multiplies the measure by `c^{−1}`, times `c`, has the
 same Fredholm determinant. -/
 theorem detOneSub_comp_of_map {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] [Countable Y]
-    [MeasurableSingletonClass Y] {μ : Measure X} [SigmaFinite μ] {ν : Measure Y} [SigmaFinite ν]
+ {μ : Measure X} [SigmaFinite μ] {ν : Measure Y} [SigmaFinite ν]
     {f : X → Y} (hf : Measurable f) {c : ℝ} (hc : 0 < c)
     (hmap : μ.map f = ENNReal.ofReal c⁻¹ • ν) {K : Y → Y → ℝ} (hK : Fredholm.IsAdmissible ν K) :
     ∃ h : Fredholm.IsAdmissible μ (fun x x' => c * K (f x) (f x')),

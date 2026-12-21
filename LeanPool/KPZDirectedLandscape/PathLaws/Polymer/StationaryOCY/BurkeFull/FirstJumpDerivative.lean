@@ -391,7 +391,7 @@ theorem partial_regular_bound {N : ℕ} (f : BoundedGradientTest N) :
 /-- Compact tests and their weighted derivatives pass to expectations by
 bounded convergence; Z, `eq:combined-contraction`. -/
 theorem compact_expectation_limit {Ω E : Type*} [MeasurableSpace Ω]
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
+    [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E]
     (P : Measure Ω) [IsProbabilityMeasure P] (q : Scale → Ω → E) (q₀ : Ω → E)
     (hm : ∀ ε, Measurable (q ε)) (hm₀ : Measurable q₀)
     (ht : ∀ ω, Tendsto (fun ε => q ε ω) smoothingLimit (𝓝 (q₀ ω)))

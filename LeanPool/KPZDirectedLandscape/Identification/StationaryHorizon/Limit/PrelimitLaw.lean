@@ -53,7 +53,7 @@ theorem scaledRow_law {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsPro
     AEMeasurable (fun ω => scaledRow s (X ω)) μ ∧
       μ.map (fun ω => scaledRow s (X ω)) = bmLaw 2 (-2 * s ^ 2) := by
   have h0 : linearDriftPath 0 = 0 := by ext t; exact zero_mul t
-  have h1 : is_two_sided_brownian_with_drift X μ 1 0 := by
+  have h1 : isTwoSidedBrownianWithDrift X μ 1 0 := by
     refine ⟨one_pos, ?_⟩
     simpa only [Real.sqrt_one, inv_one, one_smul, h0, sub_zero] using hX
   have h2 := (is_two_sided_brownian_with_drift_rescale_provider μ X 1 0 h1 (2 / s ^ 2) s

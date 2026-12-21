@@ -40,7 +40,7 @@ the free top bridge tilted by the single top bond. The smooth Whittaker
 witness precedes the Brownian law; the same density and conservative semigroup
 are retained. The invariant bond formula also covers the empty bond set. -/
 theorem exists_smooth_whittaker_doob_top_bridge (N : ℕ) :
-    ∃ ψ : TodaState N → ℝ, ContDiff ℝ ∞ ψ ∧ (∀ x, whittaker_value N x (ψ x)) ∧
+    ∃ ψ : TodaState N → ℝ, ContDiff ℝ ∞ ψ ∧ (∀ x, whittakerValue N x (ψ x)) ∧
       ∀ W : ProbabilityMeasure C(ℝ≥0, ℝ),
         IsBrownianReal (fun u w => w u) W.toMeasure →
         let R := fun (t : ℝ≥0) (x : TodaState N) (w : InputPaths N) =>
@@ -59,7 +59,7 @@ theorem exists_smooth_whittaker_doob_top_bridge (N : ℕ) :
           (∀ w, 0 < R t x w) ∧ Integrable (R t x) (brownianInputLaw N W) ∧
           (∫ w, R t x w ∂brownianInputLaw N W) = 1) ∧
         ∃ K : ℝ≥0 → Kernel (TodaState N) (TodaState N),
-          is_conservative_transition_semigroup N K ∧
+          isConservativeTransitionSemigroup N K ∧
           (∀ t x, K t x = Measure.map (fun w : InputPaths N => fun i => x i + w i t)
             ((brownianInputLaw N W).withDensity (fun w => ENNReal.ofReal (R t x w)))) ∧
           ∀ (x : TodaState N) (t : ℝ≥0) (ht : (0 : ℝ) < t),

@@ -27,6 +27,7 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The smoothed noise at time `t`, obtained by integrating the slope integrand. -/
 noncomputable def noise
     {β : PositiveReal} {φ : ℝ → ℝ} (M : Model β φ) (ε : PositiveReal) (i : Fin 2) (t : ℝ) : ℝ :=
   ∫ z, slopeIntegrand φ ε M.val i t z

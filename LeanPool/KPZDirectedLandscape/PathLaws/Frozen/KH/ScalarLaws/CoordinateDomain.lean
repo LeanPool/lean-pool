@@ -18,6 +18,7 @@ open Set
 
 namespace PathLaws
 
+/-- The set of vectors with each coordinate in its prescribed domain. -/
 def coordinateDomain {ι : Type*} (U : ι → Set ℝ) : Set (ι → ℝ) :=
   {x | ∀ i, x i ∈ U i}
 

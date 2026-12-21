@@ -29,6 +29,7 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The finite collection of corner readouts used in the one-level Burke law. -/
 noncomputable def cornerVariables {β : PositiveReal} {φ : ℝ → ℝ} {p m : ℕ} (M : Model β φ) (c : ℝ)
     (s t : Fin p → ℝ≥0) (a : Fin (m + 1) → ℝ) :
     ((Fin p → ℝ) × (Fin m → ℝ)) × ℝ :=

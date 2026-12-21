@@ -27,6 +27,7 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The lower-row free-energy increments across successive marked positions. -/
 noncomputable def lowerVariables {β : PositiveReal} {φ : ℝ → ℝ} {m : ℕ} (M : Model β φ) (a : Fin (m
   + 1) → ℝ) :
     Fin m → ℝ := fun j => F M 0 (a j.succ) 0 - F M 0 (a j.castSucc) 0

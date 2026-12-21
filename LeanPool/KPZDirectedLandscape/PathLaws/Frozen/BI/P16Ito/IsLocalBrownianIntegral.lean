@@ -20,6 +20,7 @@ namespace PathLaws
 open MeasureTheory ProbabilityTheory Set Filter
 open scoped NNReal ENNReal Topology
 
+/-- A stochastic integral represented by continuous Brownian integrals after localization. -/
 def IsLocalBrownianIntegral
     {Ω ι : Type*} {mΩ : MeasurableSpace Ω} [Fintype ι] [DecidableEq ι]
     {ℱ : Filtration ℝ≥0 mΩ} {T : ℝ≥0} {P : Measure Ω}

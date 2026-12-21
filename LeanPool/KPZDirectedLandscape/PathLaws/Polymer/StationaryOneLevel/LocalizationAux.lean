@@ -88,7 +88,7 @@ namespace PathLaws.StationaryOneLevel
 
 
 /-- The standard smooth monotone cutoff can be chosen; pinned ZH-E6 §1, before (6). -/
-theorem exists_cutoff_profile_provider : ∃ χ : ℝ → ℝ, is_cutoff_profile χ := by
+theorem exists_cutoff_profile_provider : ∃ χ : ℝ → ℝ, isCutoffProfile χ := by
   -- Compose the standard smooth transition with a decreasing even quadratic.
   refine ⟨fun r => Real.smoothTransition ((4 - r ^ 2) / 3), ?_⟩
   refine ⟨Real.smoothTransition.contDiff.comp
@@ -112,8 +112,8 @@ theorem exists_cutoff_profile_provider : ∃ χ : ℝ → ℝ, is_cutoff_profile
 
 /-- The absolute scaled profile has the required range, plateau, compact support,
 monotonicity in scale, and `C/L` derivative bound; pinned ZH-E6 §7.4. -/
-theorem scaled_cutoff_properties_provider (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : is_cutoff_profile χ) :
-    (∀ L : CutoffScale A, is_terminal_cutoff A (scaledCutoff χ L)) ∧
+theorem scaled_cutoff_properties_provider (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : isCutoffProfile χ) :
+    (∀ L : CutoffScale A, isTerminalCutoff A (scaledCutoff χ L)) ∧
     (∀ r : ℝ, Monotone (fun L : CutoffScale A => scaledCutoff χ L r)) ∧
     (∀ r : ℝ, Tendsto (fun L : CutoffScale A => scaledCutoff χ L r)
       (Filter.comap Subtype.val atTop) (𝓝 1)) ∧
@@ -182,7 +182,7 @@ theorem scaled_cutoff_properties_provider (A : ℝ≥0) (χ : ℝ → ℝ) (hχ 
 
 /-- At positive scale the mollified path and its spatial noise are continuous;
 pinned ZH-E6 §7.3, (4). -/
-theorem continuous_environment_noise {β : PositiveReal} {φ : ℝ → ℝ} (hφ : is_mollifier φ)
+theorem continuous_environment_noise {β : PositiveReal} {φ : ℝ → ℝ} (hφ : isMollifier φ)
     (M : Model β φ) (ε : PositiveReal) (i : Fin 2) :
     Continuous (environment M ⟨ε.val, ε.property.le⟩ i) ∧ Continuous (noise M ε i) := by
   let B : Fin 2 → C(ℝ, ℝ) := originalPath M
@@ -196,7 +196,7 @@ theorem continuous_environment_noise {β : PositiveReal} {φ : ℝ → ℝ} (hφ
 
 /-- The convolution derivative is the pathwise noise insertion;
 pinned ZH-E6 §7.3, (4). -/
-theorem environment_hasDerivAt {β : PositiveReal} {φ : ℝ → ℝ} (hφ : is_mollifier φ)
+theorem environment_hasDerivAt {β : PositiveReal} {φ : ℝ → ℝ} (hφ : isMollifier φ)
     (M : Model β φ) (ε : PositiveReal) (i : Fin 2) (t : ℝ) :
     HasDerivAt (environment M ⟨ε.val, ε.property.le⟩ i) (noise M ε i t) t := by
   have h := (continuous_mollification_provider φ hφ ε).2.2.2 (originalPath M) i t
@@ -206,7 +206,7 @@ theorem environment_hasDerivAt {β : PositiveReal} {φ : ℝ → ℝ} (hφ : is_
 
 /-- Smooth terminal weights are continuous in the endpoint;
 pinned ZH-E6 §7.3–4, (5a)–(6). -/
-theorem continuous_smoothWeight {β : PositiveReal} {φ : ℝ → ℝ} (hφ : is_mollifier φ)
+theorem continuous_smoothWeight {β : PositiveReal} {φ : ℝ → ℝ} (hφ : isMollifier φ)
     (M : Model β φ) (ε : PositiveReal) (χ : ℝ → ℝ) (hχ : Continuous χ) (a : ℝ) (ℓ : Tilt β) :
     Continuous (smoothWeight M ε χ a ℓ) := by
   have he (i : Fin 2) := (continuous_environment_noise hφ M ε i).1
@@ -221,7 +221,7 @@ theorem continuous_smoothWeight {β : PositiveReal} {φ : ℝ → ℝ} (hφ : is
 
 /-- The spatial Hamiltonian insertion is continuous for a smooth mollifier;
 pinned ZH-E6 §7.3, (5). -/
-theorem continuous_velocity {β : PositiveReal} {φ : ℝ → ℝ} (hφ : is_mollifier φ)
+theorem continuous_velocity {β : PositiveReal} {φ : ℝ → ℝ} (hφ : isMollifier φ)
     (M : Model β φ) (ε : PositiveReal) (a : ℝ) : Continuous (velocity M ε a) := by
   exact (((continuous_environment_noise hφ M ε 0).2.comp
     (continuous_const.add continuous_id)).sub continuous_const).add
@@ -229,7 +229,7 @@ theorem continuous_velocity {β : PositiveReal} {φ : ℝ → ℝ} (hφ : is_mol
 
 /-- Spatial differentiation of the localized weight retains the derivative
 of the absolute cutoff; pinned ZH-E6 (26)–(27). -/
-theorem smoothWeight_hasDerivAt {β : PositiveReal} {φ : ℝ → ℝ} (hφ : is_mollifier φ)
+theorem smoothWeight_hasDerivAt {β : PositiveReal} {φ : ℝ → ℝ} (hφ : isMollifier φ)
     (M : Model β φ) (ε : PositiveReal) (χ : ℝ → ℝ) (hχ : ContDiff ℝ ∞ χ) (a t : ℝ) :
     HasDerivAt (fun u => smoothWeight M ε χ u (zeroTilt β) t)
       (deriv χ (a + t) * smoothWeight M ε (fun _ => 1) a (zeroTilt β) t +
@@ -275,7 +275,7 @@ theorem smoothDensity_reference_mul {β : PositiveReal} {φ : ℝ → ℝ} {M : 
 pinned ZH-E6 §7.4, (8), (14). -/
 theorem smoothDensity_probability {β : PositiveReal} {φ : ℝ → ℝ} {M : Model β φ}
     {ε : PositiveReal} {A : ℝ≥0} (χ : SmoothCutoff M ε A) (a : Icc (-(A : ℝ)) A) :
-    is_probability_density (reference β 0) (smoothDensity χ a) := by
+    isProbabilityDensity (reference β 0) (smoothDensity χ a) := by
   have hZ : 0 < smoothZ χ a (zeroTilt β) := (χ.property.2 a (zeroTilt β)).2.2.2.2
   have hrm : Measurable (fun t : ℝ => ENNReal.ofReal (β.val * Real.exp (-β.val * t))) := by fun_prop
   have hrn (t : ℝ) : 0 ≤ β.val * Real.exp (-β.val * t) := mul_nonneg β.property.le (Real.exp_nonneg
@@ -383,7 +383,7 @@ theorem smoothQ_probability_provider {β : PositiveReal} {φ : ℝ → ℝ} {M :
 
 /-- Endpoint integration by parts retains the lower boundary and the inverse ratio;
 pinned ZH-E6 §7.9, (29). -/
-theorem smooth_endpoint_identity_provider {β : PositiveReal} {φ : ℝ → ℝ} (hφ : is_mollifier φ)
+theorem smooth_endpoint_identity_provider {β : PositiveReal} {φ : ℝ → ℝ} (hφ : isMollifier φ)
     (M : PolynomialModel β φ) (ε : PositiveReal) (A : ℝ≥0) (χ : SmoothCutoff M.val ε A)
     (a : Icc (-(A : ℝ)) A) :
     Integrable (fun t => noise M.val ε 0 (a + t) + noise M.val ε 1 (a + t)) (smoothQ χ a) ∧
@@ -461,7 +461,7 @@ theorem smooth_endpoint_identity_provider {β : PositiveReal} {φ : ℝ → ℝ}
 /-- Splitting a probability density into retained and discarded mass gives
 the full `L¹` mixture bound, including retained mass one; pinned ZH-E6 (36). -/
 theorem density_cutoff_tv {X : Type*} [MeasurableSpace X] (μ : Measure X)
-    (p q k : X → ℝ) (hp : is_probability_density μ p) (hq : is_probability_density μ q)
+    (p q k : X → ℝ) (hp : isProbabilityDensity μ p) (hq : isProbabilityDensity μ q)
     (hk : ∀ x, 0 ≤ k x ∧ k x ≤ 1) (c : ℝ)
     (hret : ∀ x, c * q x = k x * p x) :
     Integrable (fun x => |q x - p x|) μ ∧ (∫ x, |q x - p x| ∂μ) ≤ 2 * (1 - c) := by

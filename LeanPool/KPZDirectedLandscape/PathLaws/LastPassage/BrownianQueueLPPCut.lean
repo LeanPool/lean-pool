@@ -113,7 +113,7 @@ theorem one_jump_cut (P : Measure (StationaryOCY.LastPassageModel 1))
     (hind : iIndepFun (fun i => fun M : StationaryOCY.LastPassageModel 1 => M.val i) P)
     (c : ℝ) :
     let x : StationaryOCY.DownRightPath (1 : ℕ+) := ⟨fun _ => c, fun _ _ _ => le_rfl⟩
-    StationaryOCY.is_standard_brownian_on (StationaryOCY.horizontalInterval x 0)
+    StationaryOCY.isStandardBrownianOn (StationaryOCY.horizontalInterval x 0)
       (fun s M => StationaryOCY.horizontalAlong (fun k u => StationaryOCY.L M u k) x 0 s) P ∧
     IndepFun (fun M => StationaryOCY.lppHorizontal M x 0)
       (fun M => -StationaryOCY.lppVertical M c 0) P ∧
@@ -136,7 +136,7 @@ theorem one_jump_queue_cut (P : Measure (StationaryOCY.LastPassageModel 1))
     (hind : iIndepFun (fun i => fun M : StationaryOCY.LastPassageModel 1 => M.val i) P)
     (c : ℝ) :
     let x : StationaryOCY.DownRightPath (1 : ℕ+) := ⟨fun _ => c, fun _ _ _ => le_rfl⟩
-    StationaryOCY.is_standard_brownian_on (StationaryOCY.horizontalInterval x 0)
+    StationaryOCY.isStandardBrownianOn (StationaryOCY.horizontalInterval x 0)
       (fun s M => StationaryOCY.L M (c + (s.val : ℝ)) 0 - StationaryOCY.L M c 0) P ∧
     IndepFun (fun M => fun s : StationaryOCY.horizontalInterval x 0 =>
       StationaryOCY.L M (c + (s.val : ℝ)) 0 - StationaryOCY.L M c 0)

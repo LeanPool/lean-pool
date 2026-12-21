@@ -72,7 +72,7 @@ private theorem reference_transport {β : PositiveReal} {d e : ℕ} (h : d = e)
 /-- The upper environment retains all positive partition integrals;
 Z, `cor:Burke`, removal of the lowest input. -/
 theorem drop_domain {β : PositiveReal} {n : ℕ} (M : Model β (n + 1)) :
-    integral_domain β (fun i : Fin (n + 1) => M.val i.succ) := by
+    integralDomain β (fun i : Fin (n + 1) => M.val i.succ) := by
   intro u k
   have hd : n + 1 - k.succ.val = n - k.val := by
     simp only [Fin.val_succ, Nat.add_sub_add_right]

@@ -56,7 +56,7 @@ theorem weight_one {β : PositiveReal} {φ : ℝ → ℝ}
 Z, `eq:Z`, `eq:top`. -/
 theorem integral_domain_one {β : PositiveReal} {φ : ℝ → ℝ}
     (M : StationaryOneLevel.Model β φ) :
-    integral_domain β (fun i => StationaryOneLevel.originalPath M i) := by
+    integralDomain β (fun i => StationaryOneLevel.originalPath M i) := by
   intro x k
   fin_cases k
   · let e : ℝ ≃ᵐ JumpTimes 1 := (MeasurableEquiv.piUnique (fun _ : Fin 1 => ℝ)).symm

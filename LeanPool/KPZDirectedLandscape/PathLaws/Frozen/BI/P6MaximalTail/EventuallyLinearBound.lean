@@ -19,6 +19,7 @@ open scoped NNReal
 
 namespace PathLaws
 
+/-- A linear absolute-value bound valid for all coordinates beyond a common positive time. -/
 def EventuallyLinearBound
     {ι : Type*} (w : ι → C(ℝ≥0, ℝ)) (a : ℝ) : Prop :=
   ∃ R : ℝ≥0, ∀ i, ∀ u : ℝ≥0,

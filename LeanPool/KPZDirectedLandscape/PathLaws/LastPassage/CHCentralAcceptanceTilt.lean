@@ -25,7 +25,7 @@ zero. Identifying the physical exterior laws `B*`, `B′` and the join-vector
 acceptance weight is a separate application. -/
 theorem ch_central_acceptance_tilt
     {Ω X : Type*} [MeasurableSpace Ω] [MeasurableSpace X]
-    (μ : Measure Ω) (ν : Measure X) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
+    (μ : Measure Ω) (ν : Measure X) [IsProbabilityMeasure ν]
     {G : Set (Ω × X)} (hG : MeasurableSet G) :
     let a : Ω → ℝ≥0∞ := fun ω => ν ((fun x => (ω, x)) ⁻¹' G)
     let Z : ℝ≥0∞ := (μ.prod ν) G

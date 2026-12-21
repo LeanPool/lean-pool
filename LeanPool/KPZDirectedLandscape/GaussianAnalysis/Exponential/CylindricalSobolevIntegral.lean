@@ -171,7 +171,7 @@ theorem simple_L2_sections {T Ω E : Type*} [MeasurableSpace T]
 representatives; pinned ZH-E6 §7.5, graph-norm integration in (15). -/
 theorem exists_measurable_L2_sections {T Ω E : Type*} [MeasurableSpace T]
     [MeasurableSpace Ω] [NormedAddCommGroup E] (P : Measure Ω) [IsFiniteMeasure P]
-    (ν : Measure T) [SFinite ν] (f : T → Ω → E)
+    (ν : Measure T) (f : T → Ω → E)
     (hm : AEStronglyMeasurable (fun z : T × Ω => f z.1 z.2) (ν.prod P))
     (hf : ∀ᵐ t ∂ν, MemLp (f t) 2 P) :
     ∃ u : T → Lp E 2 P, AEStronglyMeasurable u ν ∧
@@ -224,8 +224,8 @@ theorem exists_measurable_L2_sections {T Ω E : Type*} [MeasurableSpace T]
 integration in (15). -/
 theorem has_derivative_congr {H Ω : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [MeasurableSpace Ω] {P : Measure Ω} {W : H → Ω → ℝ}
-    {f g : Ω → ℝ} {D E : Ω → H} (hf : has_malliavin_derivative P W f D)
-    (hfg : f =ᵐ[P] g) (hDE : D =ᵐ[P] E) : has_malliavin_derivative P W g E := by
+    {f g : Ω → ℝ} {D E : Ω → H} (hf : hasMalliavinDerivative P W f D)
+    (hfg : f =ᵐ[P] g) (hDE : D =ᵐ[P] E) : hasMalliavinDerivative P W g E := by
   obtain ⟨hf, hD, C, hC, hc, hDc⟩ := hf
   refine ⟨(memLp_congr_ae hfg).mp hf, (memLp_congr_ae hDE).mp hD, C, hC, ?_, ?_⟩
   · exact hc.congr fun n => eLpNorm_congr_ae (EventuallyEq.rfl.sub hfg)
@@ -236,9 +236,9 @@ in (15). -/
 theorem has_derivative_linear {H Ω : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [CompleteSpace H] [MeasurableSpace Ω] (P : Measure Ω) (W : H → Ω → ℝ)
     (hW : IsIsonormalProcess P W) {m : ℕ} (f : Fin m → Ω → ℝ) (D : Fin m → Ω → H)
-    (hf : ∀ j, has_malliavin_derivative P W (f j) (D j))
+    (hf : ∀ j, hasMalliavinDerivative P W (f j) (D j))
     (L : (Fin m → ℝ) →L[ℝ] ℝ) :
-    has_malliavin_derivative P W (fun s => L (fun j => f j s))
+    hasMalliavinDerivative P W (fun s => L (fun j => f j s))
       (fun s => ∑ j, L (Pi.single j 1) • D j s) := by
   simpa only [L.hasFDerivAt.fderiv] using smooth_chain P W hW f D hf L L.contDiff ‖L‖₊
     (fun x => by rw [L.hasFDerivAt.fderiv]; exact le_rfl)
@@ -248,7 +248,7 @@ pinned ZH-E6 §7.5, graph-norm integration in (15). -/
 noncomputable def sobolevGraph {H Ω : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [CompleteSpace H] [MeasurableSpace Ω] (P : Measure Ω) (W : H → Ω → ℝ)
     (hW : IsIsonormalProcess P W) : Submodule ℝ (Lp ℝ 2 P × Lp H 2 P) where
-  carrier := {u | has_malliavin_derivative P W u.1 u.2}
+  carrier := {u | hasMalliavinDerivative P W u.1 u.2}
   zero_mem' := by
     have := hW.2.1.isProbabilityMeasure
     have hz := has_derivative_smooth_coordinates P W hW.1 (fun i : Fin 0 => Fin.elim0 i)
@@ -270,7 +270,7 @@ noncomputable def sobolevGraph {H Ω : Type*} [NormedAddCommGroup H] [InnerProdu
         · exact hu
         · exact hv)
       ((ContinuousLinearMap.proj 0 : (Fin 2 → ℝ) →L[ℝ] ℝ) + ContinuousLinearMap.proj 1)
-    have ht' : has_malliavin_derivative P W (fun s => u.1 s + v.1 s)
+    have ht' : hasMalliavinDerivative P W (fun s => u.1 s + v.1 s)
         (fun s => u.2 s + v.2 s) := by
       simpa only [add_apply, ContinuousLinearMap.proj_apply, Matrix.cons_val_zero,
         Matrix.cons_val_one, Fin.sum_univ_two, Pi.single_eq_same,
@@ -282,7 +282,7 @@ noncomputable def sobolevGraph {H Ω : Type*} [NormedAddCommGroup H] [InnerProdu
     have ht := has_derivative_linear P W hW (fun _ : Fin 1 => (u.1 : Ω → ℝ))
       (fun _ => (u.2 : Ω → H)) (fun _ => hu)
       (a • (ContinuousLinearMap.proj 0 : (Fin 1 → ℝ) →L[ℝ] ℝ))
-    have ht' : has_malliavin_derivative P W (fun s => a • u.1 s) (fun s => a • u.2 s) := by
+    have ht' : hasMalliavinDerivative P W (fun s => a • u.1 s) (fun s => a • u.2 s) := by
       simpa only [smul_apply, ContinuousLinearMap.proj_apply, Fin.sum_univ_one,
         Pi.single_eq_same, smul_eq_mul, mul_one] using ht
     exact has_derivative_congr ht' (Lp.coeFn_smul a u.1).symm (Lp.coeFn_smul a u.2).symm
@@ -338,13 +338,13 @@ theorem integral_provider {H Ω T : Type*} [NormedAddCommGroup H] [InnerProductS
     [CompleteSpace H] [MeasurableSpace Ω] [MeasurableSpace T]
     (P : Measure Ω) (W : H → Ω → ℝ) (hW : IsIsonormalProcess P W)
     (ν : Measure T) [IsFiniteMeasure ν] (f : T → Ω → ℝ) (D : T → Ω → H)
-    (hf : ∀ᵐ t ∂ν, has_malliavin_derivative P W (f t) (D t))
+    (hf : ∀ᵐ t ∂ν, hasMalliavinDerivative P W (f t) (D t))
     (hm : AEStronglyMeasurable (fun z : T × Ω => f z.1 z.2) (ν.prod P))
     (hDm : AEStronglyMeasurable (fun z : T × Ω => D z.1 z.2) (ν.prod P))
     (G : Ω → ℝ) (hG : MemLp G 2 P)
     (hb : ∀ᵐ z ∂ν.prod P, |f z.1 z.2| + ‖D z.1 z.2‖ ≤ G z.2) :
     (∀ᵐ sample ∂P, Integrable (fun t => f t sample) ν ∧ Integrable (fun t => D t sample) ν) ∧
-    has_malliavin_derivative P W (fun sample => ∫ t, f t sample ∂ν)
+    hasMalliavinDerivative P W (fun sample => ∫ t, f t sample ∂ν)
       (fun sample => ∫ t, D t sample ∂ν) := by
   have := hW.2.1.isProbabilityMeasure
   -- The common majorant makes both product integrands integrable.
@@ -366,8 +366,8 @@ theorem integral_provider {H Ω T : Type*} [NormedAddCommGroup H] [InnerProductS
     exact has_derivative_congr ht hut.symm hvt.symm
   -- Simple graph approximations and closedness put the integral in the graph.
   have hi := integral_mem_sobolevGraph P W hW ν (fun t => (u t, v t)) (hui.prodMk hvi) hgraph
-  have hi' : has_malliavin_derivative P W (↑(∫ t, u t ∂ν)) (↑(∫ t, v t ∂ν)) := by
-    change has_malliavin_derivative P W (↑(∫ t, (u t, v t) ∂ν).1) (↑(∫ t, (u t, v t) ∂ν).2) at hi
+  have hi' : hasMalliavinDerivative P W (↑(∫ t, u t ∂ν)) (↑(∫ t, v t ∂ν)) := by
+    change hasMalliavinDerivative P W (↑(∫ t, (u t, v t) ∂ν).1) (↑(∫ t, (u t, v t) ∂ν).2) at hi
     simpa only [integral_pair hui hvi] using hi
   -- Fubini identifies these two graph coordinates with the prescribed integrals.
   obtain ⟨hfu, heu⟩ := coeFn_integral_L2_sections P ν f hfi u hui hue

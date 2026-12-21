@@ -18,6 +18,7 @@ open Set
 
 namespace PathLaws.Polymer.SemiDiscrete
 
+/-- The closed simplex of nondecreasing jump times between `x` and `y`. -/
 def simplex (d : ℕ) (x y : ℝ) : Set (Fin d → ℝ) :=
   Set.Icc (fun _ => x) (fun _ => y) ∩ {w | Monotone w}
 

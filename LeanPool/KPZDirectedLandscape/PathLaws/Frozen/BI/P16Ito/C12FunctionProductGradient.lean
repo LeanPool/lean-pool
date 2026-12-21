@@ -19,6 +19,7 @@ namespace PathLaws
 open Set
 open scoped NNReal
 
+/-- The spatial derivative of a product, computed by the product rule. -/
 noncomputable def C12Function.productGradient {ι : Type*} [Fintype ι] {T : ℝ≥0}
     (F G : C12Function ι T) (u : Set.Iic T) (x : EuclideanSpace ℝ ι) :
     EuclideanSpace ℝ ι →L[ℝ] ℝ :=

@@ -20,8 +20,9 @@ open MeasureTheory Set
 
 namespace PathLaws
 
-def satisfies_gamma_stein_identity (ν : Measure ℝ) (a r : ℝ) : Prop :=
-  ∀ f : ℝ → ℝ, is_compact_c1_test (Ioi 0) f →
+/-- The gamma integration-by-parts identity with shape `a` and rate `r`. -/
+def satisfiesGammaSteinIdentity (ν : Measure ℝ) (a r : ℝ) : Prop :=
+  ∀ f : ℝ → ℝ, isCompactC1Test (Ioi 0) f →
     Integrable (fun g => g * deriv f g + (a - r * g) * f g) ν ∧
       (∫ g, g * deriv f g + (a - r * g) * f g ∂ν) = 0
 

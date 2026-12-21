@@ -18,6 +18,7 @@ open Set
 
 namespace PathLaws
 
+/-- Preserve the first component and remove coordinate `j` of the second component. -/
 def coordinateComplement {E : Type*} {n : ℕ} (j : Fin n)
     (z : E × (Fin n → ℝ)) : E × ({i : Fin n // i ≠ j} → ℝ) :=
   (z.1, fun i => z.2 i)

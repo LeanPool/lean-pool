@@ -17,10 +17,10 @@ public import Mathlib.MeasureTheory.Measure.WithDensity
 /-! # U7m, steps N3–N4: the mixing measure on drifts
 
 For the Gibbs window `[-S, S]` and `J = [-S, 0] ∪ [T, S]`, write `G_L` for the free bridge of the
-top line (`topBridge`), `Z_L = G_L(NI)` for the full avoidance probability. The mixing measure of
+top line (`topBridge`), `ZL = G_L(NI)` for the full avoidance probability. The mixing measure of
 DAU24-PLAN §2.6 is
 
-`m(B) = E[ Z_L⁻¹ · G_L(NI_J ∩ {(X(T) - X(0))/T ∈ B}) ]`
+`m(B) = E[ ZL⁻¹ · G_L(NI_J ∩ {(X(T) - X(0))/T ∈ B}) ]`
 
 (`mixMeasure`, evaluated in `lintegral_mixMeasure`; by Dau24 Lemma 3.1 this is the plan's
 `E[Z⁻¹; Δ/T ∈ B]`). `airyIncrementWindow_le_mix` is the domination
@@ -81,7 +81,7 @@ theorem measurableSet_jointJ : MeasurableSet (jointJ S T) :=
     ((isClosed_le continuous_subtype_val continuous_const).union
       (isClosed_le continuous_const continuous_subtype_val))
 
-/-- The full avoidance probability `Z_L = G_L(NI)` is measurable in the ensemble. -/
+/-- The full avoidance probability `ZL = G_L(NI)` is measurable in the ensemble. -/
 theorem measurable_topAvoid_prob (hS : -S < S) :
     Measurable fun L : LineEnsemble => topBridge hS L (topAvoid (-S) S L) := by
   have h := measurableSet_joint_avoid (S := S) (K := univ) isClosed_univ
@@ -96,7 +96,7 @@ theorem measurable_jAvoid_prob (hS : -S < S) :
     Measurable fun L : LineEnsemble => topBridge hS L (jAvoid S T (L 1)) :=
   Kernel.measurable_kernel_prodMk_left (κ := topBridgeKernel hS) (measurableSet_jointJ (T := T))
 
-/-- The density `Z_L⁻¹ 1{X ∈ NI_J}` on pairs (ensemble, bridge). -/
+/-- The density `ZL⁻¹ 1{X ∈ NI_J}` on pairs (ensemble, bridge). -/
 @[expose] noncomputable def mixDensity (hS : -S < S) (T : ℝ)
     (p : LineEnsemble × C(Icc (-S) S, ℝ)) : ℝ≥0∞ :=
   (topBridge hS p.1 (topAvoid (-S) S p.1))⁻¹ * (jointJ S T).indicator 1 p
@@ -105,7 +105,7 @@ theorem measurable_mixDensity (hS : -S < S) : Measurable (mixDensity hS (T : ℝ
   ((measurable_topAvoid_prob hS).comp measurable_fst).inv.mul
     (measurable_one.indicator measurableSet_jointJ)
 
-/-- **The mixing measure** `m(B) = E[Z_L⁻¹ G_L(NI_J ∩ {midDrift ∈ B})]`. -/
+/-- **The mixing measure** `m(B) = E[ZL⁻¹ G_L(NI_J ∩ {midDrift ∈ B})]`. -/
 @[expose] noncomputable def mixMeasure (P : ProbabilityMeasure LineEnsemble) (hS : -S < S)
     (hS0 : -S ≤ 0) (hTS : (T : ℝ) ≤ S) : Measure ℝ :=
   (((P : Measure LineEnsemble) ⊗ₘ topBridgeKernel hS).withDensity (mixDensity hS T)).map

@@ -27,6 +27,7 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The joint measure of two independent jump times at positions `x` and `y`. -/
 noncomputable def replicaMeasure {β : PositiveReal} {φ : ℝ → ℝ} (M : Model β φ) (ε : ℝ≥0) (k : Fin
   2) (x y : ℝ) :
     Measure (ℝ × ℝ) := (Q M ε y k).prod (Q M ε x 0)

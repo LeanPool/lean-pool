@@ -19,6 +19,7 @@ open scoped ContDiff
 
 namespace GaussianAnalysis
 
+/-- A smooth cutoff that equals one on the interval of radius `n`, with controlled derivative. -/
 def IsGaussianCutoff (C : ℝ) (n : ℕ) (χ : ℝ → ℝ) : Prop :=
   ContDiff ℝ ∞ χ ∧
   (∀ x, 0 ≤ χ x ∧ χ x ≤ 1) ∧

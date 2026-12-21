@@ -36,11 +36,13 @@ namespace PathLaws
 open MeasureTheory ProbabilityTheory Set
 open scoped NNReal ENNReal
 
+/-- Cache the nested derivative operator norm structure before requesting its continuous enorm. -/
 noncomputable local instance basicSecondDerivativeNormedAddCommGroup {E F : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] :
     NormedAddCommGroup (E →L[ℝ] E →L[ℝ] F) := ContinuousLinearMap.toNormedAddCommGroup
 
+/-- The scalar action on the space of second Fréchet derivatives, fixed before elaboration. -/
 noncomputable local instance basicSecondDerivativeNormedSpace {E F : Type*} [NormedAddCommGroup E]
   [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] :

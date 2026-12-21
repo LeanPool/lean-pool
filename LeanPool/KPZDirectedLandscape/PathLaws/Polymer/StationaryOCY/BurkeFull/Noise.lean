@@ -75,7 +75,7 @@ private theorem independent_completed_coordinates {Ω ι E F : Type*}
 direct sum, with every interval coordinate represented on the original space;
 Z, `eq:mollification`, `lem:Gaussian-IBP`. -/
 theorem exists_interval_isometry {Ω : Type*} [MeasurableSpace Ω]
-    (P : Measure Ω) [IsProbabilityMeasure P] {n : ℕ}
+    (P : Measure Ω) {n : ℕ}
     (B : Fin (n + 1) → Ω → C(ℝ, ℝ))
     (hB : ∀ i, IsTwoSidedBrownianReal (B i) P)
     (hind : iIndepFun B P) :

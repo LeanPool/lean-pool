@@ -30,15 +30,18 @@ open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.KPZFixedPoint
 
+/-- Push forward the starting-height and walk measure on the event where a hit occurs. -/
 noncomputable def hitPointMeasure {Ω : Type*} [MeasurableSpace Ω] (ν : Measure Ω)
     (H : ℝ → Ω → Option (ℝ × ℝ)) : Measure HitPoint :=
   ((volume.prod ν).restrict {p | (H p.1 p.2).isSome}).map
     (fun p => (p.1, (H p.1 p.2).getD (0, 0)))
 
+/-- The measure of hitting points for the packed discrete walk. -/
 noncomputable def packedHitMeasure {k : ℕ} (h : TASEP.PackedWedge k)
     (ε : TASEP.Positive) : Measure HitPoint :=
   hitPointMeasure (geometricSteps (TASEP.packedSites h ε).card) (packedFirstHit h ε)
 
+/-- The measure of hitting points for the Gaussian walk on the reflected wedge. -/
 noncomputable def continuumHitMeasure {k : ℕ} (h : TASEP.PackedWedge k) : Measure HitPoint :=
   let g := packedReflectionWedge h (h.time 0)
   hitPointMeasure (gridGaussian g.sites) (rootLeftFirstHit g)

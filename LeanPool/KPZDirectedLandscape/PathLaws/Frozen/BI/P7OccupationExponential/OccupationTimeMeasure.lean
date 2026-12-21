@@ -20,6 +20,7 @@ open scoped NNReal
 
 namespace PathLaws
 
+/-- Lebesgue time measure transported to the subtype of times at most `T`. -/
 noncomputable def occupationTimeMeasure (T : ℝ≥0) : Measure (Iic T) :=
   (volume : Measure ℝ).comap (fun u : Iic T => (u.1 : ℝ))
 

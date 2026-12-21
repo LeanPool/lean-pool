@@ -23,6 +23,7 @@ open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.KPZFixedPoint
 
+/-- The two continuum heat factors at a middle height, with the conjugating weights split. -/
 noncomputable def continuumHeatFactors {m : ℕ} (ξ : Fin m → ℝ) (i j : Fin m) (z : ℝ) :
     (Fin m × ℝ → ℝ) × (Fin m × ℝ → ℝ) :=
   let M := Real.sqrt (packedConjugatingWeight ξ (i, z) * packedConjugatingWeight ξ (j, z))

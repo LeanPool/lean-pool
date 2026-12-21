@@ -30,6 +30,7 @@ open scoped NNReal ENNReal
 
 namespace PathLaws.StationaryOCY
 
+/-- The reference measure on jump times used for the stationary partition integral. -/
 noncomputable def reference (β : PositiveReal) (m : ℕ) : Measure (JumpTimes m) :=
   if m = 0 then Measure.dirac (fun _ => 0)
   else if m = 1 then

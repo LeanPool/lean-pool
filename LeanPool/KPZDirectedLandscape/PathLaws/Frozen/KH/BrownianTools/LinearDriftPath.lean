@@ -20,6 +20,7 @@ universe u v
 
 namespace PathLaws
 
+/-- The continuous real path with constant slope `m` and value zero at the origin. -/
 noncomputable def linearDriftPath (m : ℝ) : C(ℝ, ℝ) where
   toFun x := m * x
   continuous_toFun := continuous_const.mul continuous_id

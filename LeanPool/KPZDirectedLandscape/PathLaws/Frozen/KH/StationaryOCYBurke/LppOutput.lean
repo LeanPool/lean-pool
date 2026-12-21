@@ -31,6 +31,7 @@ open scoped NNReal ENNReal
 
 namespace PathLaws.StationaryOCY
 
+/-- The horizontal and vertical last-passage readouts along a down-right path. -/
 noncomputable def lppOutput {n : ℕ+} (x : DownRightPath n) :
     (j : Fin (n.val + 1) ⊕ Fin n.val) → LastPassageModel n.val → OutputSpace x j
   | Sum.inl k => fun M => horizontalAlong (fun k u => L M u k) x k

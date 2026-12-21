@@ -27,6 +27,7 @@ open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.KPZFixedPoint
 
+/-- The two packed discrete heat factors at a middle height. -/
 noncomputable def discreteHeatFactors {k m : ℕ} (h : TASEP.PackedWedge k)
     (ε r : TASEP.Positive) (ξ b : Fin m → ℝ) (i j : Fin m) (z : ℝ) :
     (Fin m × ℝ → ℝ) × (Fin m × ℝ → ℝ) :=

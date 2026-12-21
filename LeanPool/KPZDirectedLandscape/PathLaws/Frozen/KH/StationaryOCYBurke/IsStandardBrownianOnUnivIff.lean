@@ -32,7 +32,7 @@ namespace PathLaws.StationaryOCY
 
 theorem is_standard_brownian_on_univ_iff {Ω : Type*} [MeasurableSpace Ω]
     (X : ℝ≥0 → Ω → ℝ) (P : Measure Ω) :
-    is_standard_brownian_on univ (fun t => X t.val) P ↔ IsBrownianReal X P :=
+    isStandardBrownianOn univ (fun t => X t.val) P ↔ IsBrownianReal X P :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
 by exact PathLaws.StationaryOCY.is_standard_brownian_on_univ_iff_provider X P
 -- FROZEN_ANCHOR_PROOF_END

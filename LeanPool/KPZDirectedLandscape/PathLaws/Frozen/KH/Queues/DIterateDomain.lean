@@ -20,8 +20,9 @@ public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.KH.Queues.PinnedPath
 
 namespace PathLaws.Queues
 
-def d_iterate_domain (β : PositiveTemperature) (n : ℕ)
-    (Y : Fin (n + 1) → PinnedPath) : Prop := ∃ η : PinnedPath, is_d_iterate β n Y η
+/-- The path families for which the iterated departure map has a value. -/
+def dIterateDomain (β : PositiveTemperature) (n : ℕ)
+    (Y : Fin (n + 1) → PinnedPath) : Prop := ∃ η : PinnedPath, isDIterate β n Y η
 
 end PathLaws.Queues
 

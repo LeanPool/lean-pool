@@ -17,6 +17,7 @@ public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.KM.OCYEnsemble.Trian
 
 namespace PathLaws.Polymer.OCY
 
+/-- Read an entry of the triangular array, using `x` on the top row. -/
 def triangleEntry (N : ℕ) (x : TodaState N) (u : TriangleCoordinates N)
     (k : Fin (N + 1)) (i : Fin (k.1 + 1)) : ℝ :=
   if h : k.1 < N then u ⟨⟨k.1, h⟩, i⟩ else x ⟨i.1, by omega⟩

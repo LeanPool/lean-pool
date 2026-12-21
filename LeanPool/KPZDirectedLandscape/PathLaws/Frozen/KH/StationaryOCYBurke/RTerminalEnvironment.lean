@@ -26,6 +26,7 @@ open scoped NNReal ENNReal
 
 namespace PathLaws.StationaryOCY.R
 
+/-- Multiply the terminal row by `α` and retain the remaining rows. -/
 noncomputable def terminalEnvironment {n : ℕ} (α : ℝ) (B : Environment n) : Environment n :=
   fun i => if i = Fin.last n then α • B i else B i
 

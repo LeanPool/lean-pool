@@ -20,6 +20,7 @@ namespace PathLaws
 open MeasureTheory Set
 open scoped NNReal ENNReal
 
+/-- The condition that the partition weights are bounded and measurable at their left times. -/
 def TimePartition.HasBoundedLeftMeasurableWeights
     {Ω : Type*} [mΩ : MeasurableSpace Ω] {T : ℝ≥0} (p : TimePartition T)
     (ℱ : Filtration ℝ≥0 mΩ) (P : Measure Ω)

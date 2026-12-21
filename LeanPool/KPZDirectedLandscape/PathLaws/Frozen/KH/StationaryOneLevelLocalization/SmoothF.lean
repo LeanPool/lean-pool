@@ -27,6 +27,7 @@ open scoped Topology ENNReal NNReal ContDiff
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The free energy associated with the smooth terminal cutoff partition function. -/
 noncomputable def smoothF {β : PositiveReal} {φ : ℝ → ℝ} {M : Model β φ}
     {ε : PositiveReal} {A : ℝ≥0} (χ : SmoothCutoff M ε A) (a : Icc (-(A : ℝ)) A) : ℝ :=
   β.val⁻¹ * Real.log (smoothZ χ a (zeroTilt β))

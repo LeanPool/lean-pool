@@ -28,9 +28,7 @@ namespace KPZDirectedLandscape.TASEP
 
 open Classical in
 /-- The uniform independent label vector conditional on the number of attempts. -/
-noncomputable def semigroupLabelMeasure {N : ℕ} (hN : 0 < N) (k : ℕ) :
-    Measure (Fin k → Fin N) :=
-  letI : Nonempty (Fin N) := ⟨⟨0, hN⟩⟩
+noncomputable def semigroupLabelMeasure (N k : ℕ) : Measure (Fin k → Fin N) :=
   Measure.pi fun _ => attemptLabelMeasure N
 
 open Classical in
@@ -69,8 +67,8 @@ theorem semigroup_foldl_split {N k l : ℕ} (y : Config N) (a : Fin (k + l) → 
 
 open Classical in
 theorem semigroup_label_map_split {N : ℕ} (hN : 0 < N) (k l : ℕ) :
-    (semigroupLabelMeasure hN (k + l)).map semigroupSplitLabels =
-      (semigroupLabelMeasure hN k).prod (semigroupLabelMeasure hN l) := by
+    (semigroupLabelMeasure N (k + l)).map semigroupSplitLabels =
+      (semigroupLabelMeasure N k).prod (semigroupLabelMeasure N l) := by
   apply Measure.ext_of_singleton
   rintro ⟨a, b⟩
   have hpre : semigroupSplitLabels ⁻¹' ({(a, b)} : Set ((Fin k → Fin N) × (Fin l → Fin N))) =

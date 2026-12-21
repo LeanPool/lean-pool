@@ -343,8 +343,11 @@ theorem free_vector_interior_bridge_with_independent_complement (k : ℕ)
       (((Measure.pi (fun _ : Fin k => W.toMeasure)).map O).prod ν) ⊗ₘ K :=
   free_vector_interior_bridge_with_independent_complement_finite (Fin k) W hW x hab ν
 
+/-- Continuous paths on the closed window with endpoints `a` and `b`. -/
 abbrev InteriorBlockWindow (a b : ℝ≥0) := C(Icc (a : ℝ) (b : ℝ), ℝ)
+/-- Times outside the open interior window and at or before `t`. -/
 abbrev InteriorBlockExterior (t a b : ℝ≥0) := ↥((Iic a ∪ Ici b) ∩ Iic t)
+/-- The selected rows outside the window together with the unselected rows on the full interval. -/
 abbrev InteriorBlockObservation {N : ℕ} (I : Finset (Fin (N + 1))) (t a b : ℝ≥0) :=
   ({i // i ∈ I} → C(InteriorBlockExterior t a b, ℝ)) ×
     ({i // i ∉ I} → InteriorBlockWindow 0 t)
@@ -353,15 +356,18 @@ local instance exteriorCompact (t a b : ℝ≥0) :
     LocallyCompactSpace (InteriorBlockExterior t a b) :=
   ((isClosed_Iic.union isClosed_Ici).inter isClosed_Iic).locallyCompactSpace
 
+/-- Read the exterior observation of the rows translated by the initial Toda state. -/
 def observeInteriorBlock {N : ℕ} (I : Finset (Fin (N + 1))) (t a b : ℝ≥0)
     (x : TodaState N) (w : InputPaths N) : InteriorBlockObservation I t a b :=
   (fun i => ⟨fun v => x i + w i v.1, by fun_prop⟩,
     fun i => brownianSegment t (x i) (w i))
 
+/-- Read the translated selected rows on the interior window. -/
 def interiorBlockSegment {N : ℕ} (I : Finset (Fin (N + 1))) (a b : ℝ≥0)
     (x : TodaState N) (w : InputPaths N) : {i // i ∈ I} → InteriorBlockWindow a b :=
   fun i => ⟨fun u => x i + w i ⟨u.1, a.coe_nonneg.trans u.2.1⟩, by fun_prop⟩
 
+/-- The boundary heights at both ends of the window, extracted from the exterior observation. -/
 def interiorBlockEndpoints {N : ℕ} {I : Finset (Fin (N + 1))} {t a b : ℝ≥0}
     (hab : a < b) (hbt : b ≤ t) (o : InteriorBlockObservation I t a b) :
     {i // i ∈ I} → ℝ × ℝ :=

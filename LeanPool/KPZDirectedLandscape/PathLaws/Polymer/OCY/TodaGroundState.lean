@@ -105,7 +105,7 @@ private theorem link_lower_weight_locally_dominated (N : ℕ) (x₀ : TodaState 
 
 -- The forward derivatives are derivatives of the same triangular integral.
 private theorem link_forward_derivatives_locally_dominated (N : ℕ)
-    (ψ : TodaState N → ℝ) (hψ : ∀ y, whittaker_value N y (ψ y))
+    (ψ : TodaState N → ℝ) (hψ : ∀ y, whittakerValue N y (ψ y))
     (m : ℕ) (x₀ : TodaState (N + 1)) :
     ∃ g : TodaState N → ℝ, Integrable g ∧
       ∀ x ∈ Metric.ball x₀ 1, ∀ y,
@@ -152,7 +152,7 @@ private theorem link_forward_derivatives_locally_dominated (N : ℕ)
 
 -- The lower derivatives also retain half of the full triangular energy.
 private theorem link_lower_derivatives_locally_dominated (N : ℕ)
-    (ψ : TodaState N → ℝ) (hψ : ∀ y, whittaker_value N y (ψ y))
+    (ψ : TodaState N → ℝ) (hψ : ∀ y, whittakerValue N y (ψ y))
     (m : ℕ) (x₀ : TodaState (N + 1)) :
     ∃ g : TodaState N → ℝ, Integrable g ∧ (∀ y, 0 ≤ g y) ∧
       ∀ x ∈ Metric.ball x₀ 1, ∀ y,
@@ -298,8 +298,8 @@ private theorem coordinate_hessian_bound (N : ℕ) (f : TodaState N → ℝ)
 
 -- Local envelopes justify the actual upper-row second derivatives in `ior`.
 private theorem link_hessian_integral (N : ℕ) (ψ : TodaState N → ℝ)
-    (hψ : ∀ y, whittaker_value N y (ψ y)) (hs : ContDiff ℝ ∞ ψ)
-    (Ψ : TodaState (N + 1) → ℝ) (hΨ : ∀ x, whittaker_value (N + 1) x (Ψ x))
+    (hψ : ∀ y, whittakerValue N y (ψ y)) (hs : ContDiff ℝ ∞ ψ)
+    (Ψ : TodaState (N + 1) → ℝ) (hΨ : ∀ x, whittakerValue (N + 1) x (Ψ x))
     (hS : ContDiff ℝ ∞ Ψ) (x : TodaState (N + 1)) (v : TodaState (N + 1)) :
     Integrable (fun y => fderiv ℝ
       (fun z => fderiv ℝ (fun w => zeroLink N w y) z v) x v * ψ y) ∧
@@ -381,7 +381,7 @@ private theorem coordinate_derivative_bound (N : ℕ) (f : TodaState N → ℝ)
 
 -- Both kinds of cutoff error vanish: the gradient cross terms and the cutoff Hessians.
 private theorem cutoff_operator_integral_tendsto_zero (N : ℕ) (ψ : TodaState N → ℝ)
-    (hψ : ∀ y, whittaker_value N y (ψ y)) (hs : ContDiff ℝ ∞ ψ)
+    (hψ : ∀ y, whittakerValue N y (ψ y)) (hs : ContDiff ℝ ∞ ψ)
     (hz : ∀ y, todaOperator N ψ hs y = 0) (χ : ℕ → TodaState N → ℝ) (C : ℝ)
     (hc : ∀ k, ContDiff ℝ ∞ (χ k) ∧ HasCompactSupport (χ k))
     (hb : ∀ k m, m ≤ 2 → ∀ y, ‖iteratedFDeriv ℝ m (χ k) y‖ ≤ C)
@@ -453,7 +453,7 @@ private theorem cutoff_operator_integral_tendsto_zero (N : ℕ) (ψ : TodaState 
   simpa only [integral_zero] using h
 
 private theorem whittaker_zero_equation (N : ℕ) :
-    ∀ (Ψ : TodaState N → ℝ), (∀ x, whittaker_value N x (Ψ x)) →
+    ∀ (Ψ : TodaState N → ℝ), (∀ x, whittakerValue N x (Ψ x)) →
       ∀ hS : ContDiff ℝ ∞ Ψ, ∀ x, todaOperator N Ψ hS x = 0 := by
   induction N with
   | zero =>
@@ -507,7 +507,7 @@ at zero drift the smooth positive guarded Whittaker function is annihilated
 by the Toda Hamiltonian. Lean rank `N` has `N + 1` coordinates. -/
 theorem exists_smooth_whittaker_ground_state (N : ℕ) :
     ∃ ψ : TodaState N → ℝ, ContDiff ℝ ∞ ψ ∧
-      (∀ x, whittaker_value N x (ψ x)) ∧
+      (∀ x, whittakerValue N x (ψ x)) ∧
       ∀ x, (∑ i : Fin (N + 1), fderiv ℝ
         (fun z => fderiv ℝ ψ z (Pi.single i 1)) x (Pi.single i 1)) -
           2 * (∑ i : Fin N, Real.exp (x i.succ - x i.castSucc)) * ψ x = 0 := by

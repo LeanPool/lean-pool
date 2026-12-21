@@ -21,6 +21,7 @@ universe u v
 
 namespace PathLaws
 
+/-- Glue two one-sided paths at zero after centering each at its initial value. -/
 noncomputable def glueBrownianHalves (p n : C(ℝ≥0, ℝ)) : C(ℝ, ℝ) where
   toFun x := p (Real.toNNReal x) - p 0 + n (Real.toNNReal (-x)) - n 0
   continuous_toFun := by fun_prop

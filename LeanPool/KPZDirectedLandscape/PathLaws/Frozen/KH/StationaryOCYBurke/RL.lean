@@ -28,6 +28,7 @@ open scoped NNReal ENNReal
 
 namespace PathLaws.StationaryOCY.R
 
+/-- The level-zero last-passage value in the terminally modified environment. -/
 noncomputable def L {α : ℝ} {n : ℕ} (M : Model α n) (z : ℝ) : ℝ :=
   StationaryOCY.L (atZero M) z 0
 

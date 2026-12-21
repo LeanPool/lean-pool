@@ -26,6 +26,7 @@ open scoped NNReal ENNReal
 
 namespace PathLaws.StationaryOCY
 
+/-- Read the augmented jump-time vector, with value zero at the initial coordinate. -/
 def jump {m : ℕ} (γ : JumpTimes m) (j : Fin (m + 1)) : ℝ :=
   if h : j.val = 0 then 0 else γ ⟨j.val - 1, by omega⟩
 

@@ -20,6 +20,7 @@ open scoped NNReal
 
 namespace PathLaws
 
+/-- Read the vector of Brownian coordinates at time `u`. -/
 def brownianVectorEval {ι : Type*} (u : ℝ≥0)
     (w : ι → C(ℝ≥0, ℝ)) : EuclideanSpace ℝ ι :=
   WithLp.toLp 2 (fun i => w i u)

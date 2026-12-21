@@ -20,6 +20,7 @@ open scoped Topology
 
 namespace PathLaws.WholeLine
 
+/-- Extract the family of continuous coordinate paths from a product-valued path. -/
 def unbundleProfiles {ι : Type*} (f : C(ℝ, ι → ℝ)) : ι → C(ℝ, ℝ) :=
   (ContinuousMap.piEquiv ℝ (fun _ : ι => ℝ)).symm f
 

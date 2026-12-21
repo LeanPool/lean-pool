@@ -160,7 +160,7 @@ theorem brownian_extremal_disjoint_reflection {Ω : Type*} [MeasurableSpace Ω]
       (hB i.rev).aemeasurable_and_zero_provider.1)
   -- Reanchoring adds one constant per row to the signed reversal.
   have hc (ω : Ω) (i : Fin (k + 1)) (t : ℝ) :
-      G ω i t = R_z z (F ω) i t + B i.rev ω z := by
+      G ω i t = RZ z (F ω) i t + B i.rev ω z := by
     simp only [G, F, reversedIncrementPath_apply, R_z_apply]
     ring
   have hevent : {ω | ∃ (p : Path k ℓ xy) (q : Path k ℓ uv),
@@ -168,7 +168,7 @@ theorem brownian_extremal_disjoint_reflection {Ω : Type*} [MeasurableSpace Ω]
       HasJumpTimes q (greatestOptimizer (F ω) uv) ∧ AdjacentDisjoint p q} = G ⁻¹' E := by
     ext ω
     have hopt (v : TimeInterval) := extremalOptimizers_add_row_constants
-      (R_z z (F ω)) (G ω) (fun i => B i.rev ω z) (hc ω) v
+      (RZ z (F ω)) (G ω) (fun i => B i.rev ω z) (hc ω) v
     simp only [Set.mem_ofPred_eq, Set.mem_preimage, E]
     constructor
     -- Reflection swaps the intervals and exchanges the least and greatest extremizers.

@@ -23,7 +23,7 @@ open scoped NNReal ENNReal
 finite-dimensional laws of processes starting at zero; used in [BI-4.1]. -/
 theorem identDistrib_finite {Ω J E : Type*} [mΩ : MeasurableSpace Ω]
     [LinearOrder J] [OrderBot J] [MeasurableSpace E] [AddCommGroup E]
-    [MeasurableAdd₂ E] [MeasurableSub₂ E]
+    [MeasurableAdd₂ E]
     (P : Measure Ω) [IsProbabilityMeasure P]
     (F G : Filtration J mΩ) (X Y : J → Ω → E)
     (hmX : ∀ t, Measurable[F t] (X t)) (hmY : ∀ t, Measurable[G t] (Y t))

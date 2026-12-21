@@ -18,7 +18,8 @@ public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.KM.OCYEnsemble.IsOcy
 
 namespace PathLaws.Polymer.OCY
 
-abbrev OCYTransform (N : ℕ) := {T : InputPaths N → EnsemblePaths N // is_ocy_transform N T}
+/-- Maps implementing the O’Connell–Yor path transform. -/
+abbrev OCYTransform (N : ℕ) := {T : InputPaths N → EnsemblePaths N // isOcyTransform N T}
 
 end PathLaws.Polymer.OCY
 

@@ -131,7 +131,7 @@ theorem mesh_incrementPath_joint_law {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-- The physical zero-endpoint residual of a vector path on a positive cell,
 with variance multiplied by two, as in `brownianBridgePath`. -/
-noncomputable def cellResidual {ι : Type*} [Fintype ι] (q : ℝ≥0)
+noncomputable def cellResidual {ι : Type*} (q : ℝ≥0)
     (u : C(Iic q, EuclideanSpace ℝ ι)) (j : ι) : C(Icc (0 : ℝ) (q : ℝ), ℝ) :=
   ⟨fun t => Real.sqrt 2 *
     (u ⟨⟨t.1, t.2.1⟩, by exact_mod_cast t.2.2⟩ j -

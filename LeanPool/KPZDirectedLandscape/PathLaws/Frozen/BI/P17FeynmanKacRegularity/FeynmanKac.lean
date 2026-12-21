@@ -21,6 +21,7 @@ namespace PathLaws
 open MeasureTheory Set
 open scoped NNReal ENNReal
 
+/-- The Feynman–Kac integral of the exponential weight against the given path measure. -/
 noncomputable def feynmanKac {ι : Type*} [Fintype ι]
     (μ : Measure (ι → C(ℝ≥0, ℝ))) (D : SmoothFeynmanKacData ι)
     (q : ℝ≥0) (x : EuclideanSpace ℝ ι) : ℝ≥0∞ :=

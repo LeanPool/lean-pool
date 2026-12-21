@@ -26,6 +26,7 @@ open scoped Topology ENNReal ContDiff
 
 namespace GaussianAnalysis
 
+/-- The partial derivative in coordinate `j` of the second horizontal block. -/
 noncomputable def cornerHorizontalPartial {p m : ℕ} (f : CornerTest p m)
     (j : Fin m) (z : ((Fin p → ℝ) × (Fin m → ℝ)) × ℝ) : ℝ :=
   fderiv ℝ f.val z ((0, Pi.single j 1), 0)

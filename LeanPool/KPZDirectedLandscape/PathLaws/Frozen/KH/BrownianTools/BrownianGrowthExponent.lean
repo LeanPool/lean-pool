@@ -19,6 +19,7 @@ universe u v
 
 namespace PathLaws
 
+/-- The allowable exponents between one half and one for polynomial path growth. -/
 noncomputable abbrev BrownianGrowthExponent := Ioo (1 / 2 : ℝ) 1
 
 end PathLaws

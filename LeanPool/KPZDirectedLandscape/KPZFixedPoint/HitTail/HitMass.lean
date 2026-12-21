@@ -20,11 +20,13 @@ open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.KPZFixedPoint
 
+/-- The product of the packed hitting and free factor norms at a hitting point. -/
 noncomputable def packedHitNorm {k m : ℕ} (h : TASEP.PackedWedge k)
     (ε r : TASEP.Positive) (ξ b : Fin m → ℝ) (p : HitPoint) : ℝ :=
   factorL2 (fredholmMeasure b) (packedHittingFactor h ε r ξ b p) *
     factorL2 (fredholmMeasure b) (packedFreeFactor h ε r ξ b p.1)
 
+/-- The product of the continuum hitting and free factor norms at a hitting point. -/
 noncomputable def continuumHitNorm {k m : ℕ} (h : TASEP.PackedWedge k)
     (r : TASEP.Positive) (ξ b : Fin m → ℝ) (p : HitPoint) : ℝ :=
   factorL2 (fredholmMeasure b) (continuumHittingFactor h r ξ p) *

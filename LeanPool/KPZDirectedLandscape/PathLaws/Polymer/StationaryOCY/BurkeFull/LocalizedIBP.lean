@@ -101,7 +101,7 @@ private theorem cutoff_contractions_integrable {β : PositiveReal} {n : ℕ}
     (φ : RealMollifier) (ε : Scale)
     (hξ : ∀ i t, W (PiLp.single 2 i (φ.slopeTest ⟨ε.val, ε.property.1⟩ t)) =ᵐ[P]
       fun M => noiseε M φ ε i t)
-    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (x : Icc (-(A : ℝ)) A)
     (T : PolyModel β n → ℝ) (grad Dx : PolyModel β n → LocalNoise.Noise n)
     (hTm : AEStronglyMeasurable T P) (hgrad : AEStronglyMeasurable grad P)
@@ -175,7 +175,7 @@ theorem localized_noise_ibp {β : PositiveReal} {n : ℕ+}
     (hB : ∀ i, IsTwoSidedBrownianReal (fun M => M.val.val i) P)
     (hind : iIndepFun (fun i M => M.val.val i) P)
     (φ : RealMollifier) (ε : Scale) (A : ℝ≥0)
-    (χ : ℝ → ℝ) (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (χ : ℝ → ℝ) (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A)
     {m : ℕ} (_hm : 0 < m)
     (y : Fin m → Set.Icc (-(A : ℝ)) A)
@@ -183,15 +183,15 @@ theorem localized_noise_ibp {β : PositiveReal} {n : ℕ+}
     (f : BoundedGradientTest m)
     (x : Set.Icc (-(A : ℝ)) A) :
     Integrable (fun M => noiseε M φ ε 0 x *
-      f.val (Fvec_L M φ ε A χ hχ L y k)) P ∧
+      f.val (FvecL M φ ε A χ hχ L y k)) P ∧
     (∀ j, Integrable (fun M =>
-      testPartial f j (Fvec_L M φ ε A χ hχ L y k) *
-        (if k j = 0 then J_L M φ ε A χ hχ L x (y j) else 0)) P) ∧
+      testPartial f j (FvecL M φ ε A χ hχ L y k) *
+        (if k j = 0 then JL M φ ε A χ hχ L x (y j) else 0)) P) ∧
     (∫ M, noiseε M φ ε 0 x *
-      f.val (Fvec_L M φ ε A χ hχ L y k) ∂P) =
+      f.val (FvecL M φ ε A χ hχ L y k) ∂P) =
       ∑ j, ∫ M,
-        testPartial f j (Fvec_L M φ ε A χ hχ L y k) *
-          (if k j = 0 then J_L M φ ε A χ hχ L x (y j) else 0) ∂P := by
+        testPartial f j (FvecL M φ ε A χ hχ L y k) *
+          (if k j = 0 then JL M φ ε A χ hχ L x (y j) else 0) ∂P := by
   classical
   -- Represent all Brownian levels by the same isonormal process.
   obtain ⟨W, hW, hrep⟩ := LocalNoise.exists_environment P hB hind
@@ -201,32 +201,32 @@ theorem localized_noise_ibp {β : PositiveReal} {n : ℕ+}
   let v : LocalNoise.Noise n.val := PiLp.single 2 0 (φ.slopeTest ⟨ε.val, ε.property.1⟩ x.val)
   -- The first segment is the only energy component seen by level-zero noise.
   have hpair (j : Fin m) (M : PolyModel β n.val) : inner ℝ (D j M) v =
-      if k j = 0 then J_L M φ ε A χ hχ L x (y j) else 0 := by
+      if k j = 0 then JL M φ ε A χ hχ L x (y j) else 0 := by
     rw [(hGrad j M).2]
     exact LocalCancellation.averaged_noise_pairing M φ ε A χ hχ L x (y j) (k j) (hGrad j M).1
-  have hF : MemLp (fun M => Fvec_L M φ ε A χ hχ L y k) 2 P := MemLp.of_eval fun j => (hD j).1
+  have hF : MemLp (fun M => FvecL M φ ε A χ hχ L y k) 2 P := MemLp.of_eval fun j => (hD j).1
   have hi (j : Fin m) : Integrable (fun M =>
-      testPartial f j (Fvec_L M φ ε A χ hχ L y k) * inner ℝ (D j M) v) P :=
+      testPartial f j (FvecL M φ ε A χ hχ L y k) * inner ℝ (D j M) v) P :=
     ((partial_memLp_top P f _ hF j).mul (r := 2) ((hD j).2.1.inner_const v)).integrable (by
       norm_num)
   -- Apply duality only after the chain rule has placed the actual test in its domain.
   obtain ⟨hleft, _, hdual⟩ := GaussianSobolev.gaussian_ibp_provider P W hW _ _ hT v
-  have heq : (fun M => f.val (Fvec_L M φ ε A χ hχ L y k) * W v M) =ᵐ[P]
-      fun M => noiseε M φ ε 0 x * f.val (Fvec_L M φ ε A χ hχ L y k) := by
+  have heq : (fun M => f.val (FvecL M φ ε A χ hχ L y k) * W v M) =ᵐ[P]
+      fun M => noiseε M φ ε 0 x * f.val (FvecL M φ ε A χ hχ L y k) := by
     filter_upwards [(hrep φ ε 0 x.val).2] with M hM
     change _ * W (PiLp.single 2 0 (φ.slopeTest ⟨ε.val, ε.property.1⟩ x.val)) M = _
     rw [hM, mul_comm]
   refine ⟨hleft.congr heq, fun j => (hi j).congr (Eventually.of_forall fun M =>
-    congrArg (fun r : ℝ => testPartial f j (Fvec_L M φ ε A χ hχ L y k) * r) (hpair j M)), ?_⟩
+    congrArg (fun r : ℝ => testPartial f j (FvecL M φ ε A χ hχ L y k) * r) (hpair j M)), ?_⟩
   calc
-    _ = ∫ M, f.val (Fvec_L M φ ε A χ hχ L y k) * W v M ∂P :=
+    _ = ∫ M, f.val (FvecL M φ ε A χ hχ L y k) * W v M ∂P :=
       (integral_congr_ae heq).symm
-    _ = ∫ M, inner ℝ (∑ j, testPartial f j (Fvec_L M φ ε A χ hχ L y k) • D j M) v ∂P := hdual
-    _ = ∑ j, ∫ M, testPartial f j (Fvec_L M φ ε A χ hχ L y k) * inner ℝ (D j M) v ∂P := by
+    _ = ∫ M, inner ℝ (∑ j, testPartial f j (FvecL M φ ε A χ hχ L y k) • D j M) v ∂P := hdual
+    _ = ∑ j, ∫ M, testPartial f j (FvecL M φ ε A χ hχ L y k) * inner ℝ (D j M) v ∂P := by
       simp_rw [sum_inner, real_inner_smul_left]
       exact integral_finsetSum _ (fun j _ => hi j)
     _ = _ := Finset.sum_congr rfl fun j _ => integral_congr_ae (Eventually.of_forall fun M =>
-      congrArg (fun r : ℝ => testPartial f j (Fvec_L M φ ε A χ hχ L y k) * r) (hpair j M))
+      congrArg (fun r : ℝ => testPartial f j (FvecL M φ ε A χ hχ L y k) * r) (hpair j M))
 
 /-- The common-cutoff velocity integration by parts identity, including
 quenched and annealed absolute integrability; Z, `lem:mollified-ibp`,
@@ -236,19 +236,19 @@ theorem localized_ibp {β : PositiveReal} {n : ℕ+}
     (hB : ∀ i, IsTwoSidedBrownianReal (fun M => M.val.val i) P)
     (hind : iIndepFun (fun i M => M.val.val i) P)
     (φ : RealMollifier) (ε : Scale) (A : ℝ≥0)
-    (χ : ℝ → ℝ) (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (χ : ℝ → ℝ) (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A)
     {m : ℕ} (_hm : 0 < m)
     (y : Fin m → Icc (-(A : ℝ)) A) (k : Fin m → Fin (n.val + 1))
     (f : BoundedGradientTest m) (x : Icc (-(A : ℝ)) A) :
-    let T := fun M => f.val (Fvec_L M φ ε A χ hχ L y k)
-    (∀ M : PolyModel β n.val, Integrable (velocityε M φ ε x 0) (Q_L M φ ε A χ hχ L x 0)) ∧
-    Integrable (fun M => T M * (∫ γ, velocityε M φ ε x 0 γ ∂Q_L M φ ε A χ hχ L x 0)) P ∧
-    (∀ j, Integrable (fun M => testPartial f j (Fvec_L M φ ε A χ hχ L y k) *
-      K_L M φ ε A χ hχ L (k j) x (y j)) P) ∧
-    (∫ M, T M * (∫ γ, velocityε M φ ε x 0 γ ∂Q_L M φ ε A χ hχ L x 0) ∂P) =
-      ∑ j, ∫ M, testPartial f j (Fvec_L M φ ε A χ hχ L y k) *
-        K_L M φ ε A χ hχ L (k j) x (y j) ∂P := by
+    let T := fun M => f.val (FvecL M φ ε A χ hχ L y k)
+    (∀ M : PolyModel β n.val, Integrable (velocityε M φ ε x 0) (QL M φ ε A χ hχ L x 0)) ∧
+    Integrable (fun M => T M * (∫ γ, velocityε M φ ε x 0 γ ∂QL M φ ε A χ hχ L x 0)) P ∧
+    (∀ j, Integrable (fun M => testPartial f j (FvecL M φ ε A χ hχ L y k) *
+      KL M φ ε A χ hχ L (k j) x (y j)) P) ∧
+    (∫ M, T M * (∫ γ, velocityε M φ ε x 0 γ ∂QL M φ ε A χ hχ L x 0) ∂P) =
+      ∑ j, ∫ M, testPartial f j (FvecL M φ ε A χ hχ L y k) *
+        KL M φ ε A χ hχ L (k j) x (y j) ∂P := by
   classical
   -- One Gaussian environment represents every level and every insertion.
   obtain ⟨W, hW, hrep⟩ := LocalNoise.exists_environment P hB hind
@@ -256,8 +256,8 @@ theorem localized_ibp {β : PositiveReal} {n : ℕ+}
   have hξ i t := (hrep φ ε i t).2
   obtain ⟨D, Dx, hD, hGrad, hDx, hDxGrad, G, hG, he⟩ :=
     LocalDensity.cutoff_product_sobolev P hB W hW φ ε hEnv A χ hχ L y k f x
-  let T := fun M : PolyModel β n.val => f.val (Fvec_L M φ ε A χ hχ L y k)
-  let q : PolyModel β n.val → Measure (JumpTimes n.val) := fun M => Q_L M φ ε A χ hχ L x 0
+  let T := fun M : PolyModel β n.val => f.val (FvecL M φ ε A χ hχ L y k)
+  let q : PolyModel β n.val → Measure (JumpTimes n.val) := fun M => QL M φ ε A χ hχ L x 0
   let ν : Measure (JumpTimes n.val) := (reference β n.val).restrict
     {γ | jump γ (Fin.last n.val) ≤ 2 * L.val + A}
   let ρ := fun (γ : JumpTimes n.val) (M : PolyModel β n.val) => cutoffDensity (smoothedModel M φ ε)
@@ -266,12 +266,12 @@ theorem localized_ibp {β : PositiveReal} {n : ℕ+}
     LocalNoise.loading (φ.intervalTest ⟨ε.val, ε.property.1⟩) x.val 0
   let S : JumpTimes n.val → LocalNoise.Noise n.val :=
     LocalNoise.loading (φ.slopeTest ⟨ε.val, ε.property.1⟩) x.val 0
-  let grad := fun M => ∑ j, testPartial f j (Fvec_L M φ ε A χ hχ L y k) • D j M
+  let grad := fun M => ∑ j, testPartial f j (FvecL M φ ε A χ hχ L y k) • D j M
   let DG := fun γ M => ρ γ M • grad M + T M • ((β.val * ρ γ M) • (g γ - Dx M))
   let U := fun z : JumpTimes n.val × PolyModel β n.val =>
     T z.2 * ρ z.1 z.2 * velocityε z.2 φ ε x.val 0 z.1
   let V := fun z : JumpTimes n.val × PolyModel β n.val => inner ℝ (DG z.1 z.2) (S z.1)
-  have hF : MemLp (fun M => Fvec_L M φ ε A χ hχ L y k) 2 P := MemLp.of_eval fun j => (hD j).1
+  have hF : MemLp (fun M => FvecL M φ ε A χ hχ L y k) 2 P := MemLp.of_eval fun j => (hD j).1
   have hT := GaussianSobolev.chain_provider P W hW _ D hD f
   have hS : Continuous S := LocalNoise.loading_continuous
     (φ.contDiff_slopeTest ⟨ε.val, ε.property.1⟩).continuous x.val 0
@@ -335,13 +335,13 @@ theorem localized_ibp {β : PositiveReal} {n : ℕ+}
   -- Each remaining replica pairing is exactly the stated covariance kernel.
   have hpair (j : Fin m) (M : PolyModel β n.val) :
       Integrable (fun γ => inner ℝ (D j M) (S γ)) (q M) ∧
-      (∫ γ, inner ℝ (D j M) (S γ) ∂q M) = K_L M φ ε A χ hχ L (k j) x (y j) := by
+      (∫ γ, inner ℝ (D j M) (S γ) ∂q M) = KL M φ ε A χ hχ L (k j) x (y j) := by
     rw [(hGrad j M).2]
     exact LocalCancellation.averaged_loading_pairing M φ ε A χ hχ L x (y j) (k j) (hGrad j M).1
   have hρ : Measurable (fun z : PolyModel β n.val × JumpTimes n.val => ρ z.2 z.1) :=
     LocalDensity.cutoff_density_measurable (β := β) (n := n.val) φ ε A χ hχ L x 0
-  have hKi (j : Fin m) : MemLp (fun M => K_L M φ ε A χ hχ L (k j) x (y j)) 2 P := by
-    have hm : AEStronglyMeasurable (fun M => K_L M φ ε A χ hχ L (k j) x (y j)) P := by
+  have hKi (j : Fin m) : MemLp (fun M => KL M φ ε A χ hχ L (k j) x (y j)) 2 P := by
+    have hm : AEStronglyMeasurable (fun M => KL M φ ε A χ hχ L (k j) x (y j)) P := by
       have hj : AEStronglyMeasurable (fun z : PolyModel β n.val × JumpTimes n.val =>
           ρ z.2 z.1 * inner ℝ (D j z.1) (S z.2)) (P.prod ν) :=
         hρ.aestronglyMeasurable.mul ((hD j).2.1.aestronglyMeasurable.comp_fst.inner
@@ -359,11 +359,11 @@ theorem localized_ibp {β : PositiveReal} {n : ℕ+}
         (Eventually.of_forall fun γ => ((norm_inner_le_norm _ _).trans
           (mul_le_mul_of_nonneg_left (hSb γ) (norm_nonneg _))).trans_eq (mul_comm _ _))
       simpa only [probReal_univ, mul_one] using hh
-  have hi (j : Fin m) : Integrable (fun M => testPartial f j (Fvec_L M φ ε A χ hχ L y k) *
-      K_L M φ ε A χ hχ L (k j) x (y j)) P :=
+  have hi (j : Fin m) : Integrable (fun M => testPartial f j (FvecL M φ ε A χ hχ L y k) *
+      KL M φ ε A χ hχ L (k j) x (y j)) P :=
     ((partial_memLp_top P f _ hF j).mul (r := 2) (hKi j)).integrable (by norm_num)
   have hrow (M : PolyModel β n.val) : (∫ γ, inner ℝ (grad M) (S γ) ∂q M) =
-      ∑ j, testPartial f j (Fvec_L M φ ε A χ hχ L y k) * K_L M φ ε A χ hχ L (k j) x (y j) := by
+      ∑ j, testPartial f j (FvecL M φ ε A χ hχ L y k) * KL M φ ε A χ hχ L (k j) x (y j) := by
     simp only [grad, sum_inner, real_inner_smul_left]
     rw [integral_finsetSum _ (fun j _ => (hpair j M).1.const_mul _)]
     exact Finset.sum_congr rfl fun j _ => by rw [integral_const_mul, (hpair j M).2]
@@ -371,8 +371,8 @@ theorem localized_ibp {β : PositiveReal} {n : ℕ+}
   calc
     _ = ∫ M, ∫ γ, U (γ, M) ∂ν ∂P := integral_congr_ae (Eventually.of_forall hprimal)
     _ = ∫ M, ∫ γ, V (γ, M) ∂ν ∂P := hswap
-    _ = ∫ M, ∑ j, testPartial f j (Fvec_L M φ ε A χ hχ L y k) *
-        K_L M φ ε A χ hχ L (k j) x (y j) ∂P :=
+    _ = ∫ M, ∑ j, testPartial f j (FvecL M φ ε A χ hχ L y k) *
+        KL M φ ε A χ hχ L (k j) x (y j) ∂P :=
       integral_congr_ae (Eventually.of_forall fun M => (hdual M).trans (hrow M))
     _ = _ := integral_finsetSum _ (fun j _ => hi j)
 

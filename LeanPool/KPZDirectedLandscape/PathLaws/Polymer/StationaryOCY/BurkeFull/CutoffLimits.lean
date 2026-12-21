@@ -38,7 +38,7 @@ private theorem continuous_jump {m : ℕ} (j : Fin (m + 1)) :
 pinned ZH-E6 (35). -/
 theorem cutoff_inserted_weight_tendsto {β : PositiveReal} {n : ℕ}
     (M : Model β n) (A : ℝ≥0) (χ : ℝ → ℝ)
-    (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : ℕ → StationaryOneLevel.CutoffScale A)
     (hL : Tendsto L atTop (Filter.comap Subtype.val atTop))
     (u : Icc (-(A : ℝ)) A) (k : Fin (n + 1))
@@ -83,7 +83,7 @@ theorem cutoff_inserted_weight_tendsto {β : PositiveReal} {n : ℕ}
 pinned ZH-E6 (35). -/
 theorem cutoff_partition_tendsto {β : PositiveReal} {n : ℕ}
     (M : Model β n) (A : ℝ≥0) (χ : ℝ → ℝ)
-    (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : ℕ → StationaryOneLevel.CutoffScale A)
     (hL : Tendsto L atTop (Filter.comap Subtype.val atTop))
     (u : Icc (-(A : ℝ)) A) (k : Fin (n + 1)) :
@@ -99,11 +99,11 @@ theorem cutoff_partition_tendsto {β : PositiveReal} {n : ℕ}
 pinned ZH-E6 (35). -/
 theorem cutoff_free_energy_tendsto {β : PositiveReal} {n : ℕ}
     (M : PolyModel β n) (φ : RealMollifier) (ε : Scale)
-    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : ℕ → StationaryOneLevel.CutoffScale A)
     (hL : Tendsto L atTop (Filter.comap Subtype.val atTop))
     (u : Icc (-(A : ℝ)) A) (k : Fin (n + 1)) :
-    Tendsto (fun r => F_L M φ ε A χ hχ (L r) u k) atTop
+    Tendsto (fun r => FL M φ ε A χ hχ (L r) u k) atTop
       (𝓝 (Fε M φ ε u.val k)) := by
   -- Positivity permits continuity of the logarithm in (35).
   exact ((cutoff_partition_tendsto (smoothedModel M φ ε) A χ hχ L hL u k).log
@@ -113,7 +113,7 @@ theorem cutoff_free_energy_tendsto {β : PositiveReal} {n : ℕ}
 average is the normalized inserted weight; pinned ZH-E6 (35). -/
 theorem cutoff_integral_formula {β : PositiveReal} {n : ℕ}
     (M : Model β n) (A : ℝ≥0) (χ : ℝ → ℝ)
-    (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A)
     (u : Icc (-(A : ℝ)) A) (k : Fin (n + 1))
     (g : JumpTimes (n - k.val) → ℝ) (hg : Integrable g (Q M u.val k)) :
@@ -161,7 +161,7 @@ theorem cutoff_integral_formula {β : PositiveReal} {n : ℕ}
 expectation; pinned ZH-E6 (35). -/
 theorem cutoff_integral_tendsto {β : PositiveReal} {n : ℕ}
     (M : Model β n) (A : ℝ≥0) (χ : ℝ → ℝ)
-    (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : ℕ → StationaryOneLevel.CutoffScale A)
     (hL : Tendsto L atTop (Filter.comap Subtype.val atTop))
     (u : Icc (-(A : ℝ)) A) (k : Fin (n + 1))
@@ -181,7 +181,7 @@ theorem cutoff_integral_tendsto {β : PositiveReal} {n : ℕ}
 convention, including retained mass one; pinned ZH-E6 (36). -/
 theorem cutoff_density_tendsto_L1 {β : PositiveReal} {n : ℕ}
     (M : Model β n) (A : ℝ≥0) (χ : ℝ → ℝ)
-    (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : ℕ → StationaryOneLevel.CutoffScale A)
     (hL : Tendsto L atTop (Filter.comap Subtype.val atTop))
     (u : Icc (-(A : ℝ)) A) (k : Fin (n + 1)) :
@@ -228,8 +228,8 @@ private theorem bounded_pairing_withDensity {X Y : Type*}
     [MeasurableSpace X] [MeasurableSpace Y]
     (μ : Measure X) (ν : Measure Y) [SFinite μ] [SFinite ν]
     (p : X → ℝ) (q : Y → ℝ)
-    (hp : StationaryOneLevel.is_probability_density μ p)
-    (hq : StationaryOneLevel.is_probability_density ν q)
+    (hp : StationaryOneLevel.isProbabilityDensity μ p)
+    (hq : StationaryOneLevel.isProbabilityDensity ν q)
     (hpm : Measurable p) (hqm : Measurable q)
     (b : X × Y → ℝ) (hb : Measurable b) (C : ℝ) (hC : ∀ z, |b z| ≤ C) :
     Integrable (fun z => b z * (p z.1 * q z.2)) (μ.prod ν) ∧
@@ -261,7 +261,7 @@ private theorem bounded_pairing_withDensity {X Y : Type*}
 in L1; pinned ZH-E6 (36)–(37). -/
 theorem cutoff_kernel_tendsto {β : PositiveReal} {n : ℕ}
     (M : Model β n) (ψ : Primitive)
-    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : ℕ → StationaryOneLevel.CutoffScale A)
     (hL : Tendsto L atTop (Filter.comap Subtype.val atTop))
     (k : Fin (n + 1)) (x y : Icc (-(A : ℝ)) A) :
@@ -274,7 +274,7 @@ theorem cutoff_kernel_tendsto {β : PositiveReal} {n : ℕ}
     (γ : JumpTimes (n - i.val)) =>
     normalization β (n - i.val) * weight β M.val a.val i γ / Z M a.val i
   have hp (a : Icc (-(A : ℝ)) A) (i : Fin (n + 1)) (r : ℕ) :
-      StationaryOneLevel.is_probability_density (reference β (n - i.val)) (p a i r) := by
+      StationaryOneLevel.isProbabilityDensity (reference β (n - i.val)) (p a i r) := by
     refine ⟨(cutoff_probability M A χ hχ (L r) a i).1,
       (cutoff_probability M A χ hχ (L r) a i).2.1, ?_⟩
     dsimp only [p, cutoffDensity]
@@ -379,7 +379,7 @@ theorem test_growth {m : ℕ} (f : BoundedGradientTest m) :
 limit in pinned ZH-E6 (35); Z, `eq:white-noise-kernel`. -/
 theorem cutoff_noise_kernel_tendsto {β : PositiveReal} {n : ℕ+}
     (M : Model β n.val) (ψ : Primitive)
-    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : ℕ → StationaryOneLevel.CutoffScale A)
     (hL : Tendsto L atTop (Filter.comap Subtype.val atTop))
     (x y : Icc (-(A : ℝ)) A) :
@@ -392,7 +392,7 @@ theorem cutoff_noise_kernel_tendsto {β : PositiveReal} {n : ℕ+}
 Z, `eq:covariance-kernel`, pinned ZH-E6 (37). -/
 theorem cutoff_kernel_bound {β : PositiveReal} {n : ℕ}
     (M : Model β n) (ψ : Primitive)
-    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (k : Fin (n + 1))
     (x y : Icc (-(A : ℝ)) A) :
     |cutoffKernel M ψ A χ hχ L k x y| ≤ 2 * (n - k.val : ℕ) + 1 := by
@@ -412,7 +412,7 @@ theorem cutoff_kernel_bound {β : PositiveReal} {n : ℕ}
 Z, `eq:white-noise-kernel`, pinned ZH-E6 (37). -/
 theorem cutoff_noise_kernel_bound {β : PositiveReal} {n : ℕ+}
     (M : Model β n.val) (ψ : Primitive)
-    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (x y : Icc (-(A : ℝ)) A) :
     |cutoffNoiseKernel M ψ A χ hχ L x y| ≤ 1 := by
   have : IsProbabilityMeasure (cutoffQ M A χ hχ L y 0) :=

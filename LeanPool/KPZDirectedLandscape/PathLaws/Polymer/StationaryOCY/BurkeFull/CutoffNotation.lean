@@ -30,53 +30,53 @@ namespace PathLaws.StationaryOCY.BF
 
 /-- The positive mollified partition with absolute terminal cutoff;
 pinned ZH-E6 §4, Z, `eq:mollified-polymer`. -/
-noncomputable def Z_L {β : PositiveReal} {n : ℕ}
+noncomputable def ZL {β : PositiveReal} {n : ℕ}
     (M : PolyModel β n) (φ : RealMollifier) (ε : Scale)
-    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (u : Icc (-(A : ℝ)) A)
     (k : Fin (n + 1)) : PositiveReal :=
   cutoffPartition (smoothedModel M φ ε) A χ hχ L u k
 
 /-- The cutoff free energy on its proved positive integral domain;
 pinned ZH-E6 §4, Z, `eq:mollified-polymer`. -/
-noncomputable def F_L {β : PositiveReal} {n : ℕ}
+noncomputable def FL {β : PositiveReal} {n : ℕ}
     (M : PolyModel β n) (φ : RealMollifier) (ε : Scale)
-    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (u : Icc (-(A : ℝ)) A)
-    (k : Fin (n + 1)) : ℝ := β.val⁻¹ * Real.log (Z_L M φ ε A χ hχ L u k).val
+    (k : Fin (n + 1)) : ℝ := β.val⁻¹ * Real.log (ZL M φ ε A χ hχ L u k).val
 
 /-- The cutoff quenched law on its proved integral domain;
 pinned ZH-E6 §4, Z, `eq:mollified-polymer`. -/
-noncomputable def Q_L {β : PositiveReal} {n : ℕ}
+noncomputable def QL {β : PositiveReal} {n : ℕ}
     (M : PolyModel β n) (φ : RealMollifier) (ε : Scale)
-    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (u : Icc (-(A : ℝ)) A)
     (k : Fin (n + 1)) : Measure (JumpTimes (n - k.val)) :=
   cutoffQ (smoothedModel M φ ε) A χ hχ L u k
 
 /-- The cutoff marked vector with guarded starts;
 pinned ZH-E6 §4, Z, `lem:mollified-ibp`. -/
-noncomputable def Fvec_L {β : PositiveReal} {n m : ℕ}
+noncomputable def FvecL {β : PositiveReal} {n m : ℕ}
     (M : PolyModel β n) (φ : RealMollifier) (ε : Scale)
-    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (y : Fin m → Icc (-(A : ℝ)) A)
     (k : Fin m → Fin (n + 1)) : Fin m → ℝ :=
-  fun j => F_L M φ ε A χ hχ L (y j) (k j)
+  fun j => FL M φ ε A χ hχ L (y j) (k j)
 
 /-- The cutoff quenched law is a probability measure;
 pinned ZH-E6 §4, normalization of the cutoff law. -/
 theorem Q_L_probability {β : PositiveReal} {n : ℕ}
     (M : PolyModel β n) (φ : RealMollifier) (ε : Scale)
-    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (u : Icc (-(A : ℝ)) A)
-    (k : Fin (n + 1)) : IsProbabilityMeasure (Q_L M φ ε A χ hχ L u k) :=
+    (k : Fin (n + 1)) : IsProbabilityMeasure (QL M φ ε A χ hχ L u k) :=
   (cutoff_probability (smoothedModel M φ ε) A χ hχ L u k).2.2
 
 /-- The covariance kernel with a bounded measurable primitive and both
 replicas cut off; pinned ZH-E6 §4, Z, `eq:covariance-kernel`. -/
 noncomputable def cutoffKernel {β : PositiveReal} {n : ℕ}
     (M : Model β n) (ψ : Primitive)
-    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (k : Fin (n + 1))
     (x y : Icc (-(A : ℝ)) A) : ℝ :=
   ∫ z, pairingIntegrand ψ.val k x.val y.val z
@@ -86,7 +86,7 @@ noncomputable def cutoffKernel {β : PositiveReal} {n : ℕ}
 premise; pinned ZH-E6 §4, Z, `eq:covariance-kernel`. -/
 theorem cutoff_kernel_spec {β : PositiveReal} {n : ℕ}
     (M : Model β n) (ψ : Primitive)
-    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (k : Fin (n + 1))
     (x y : Icc (-(A : ℝ)) A) :
     Integrable (pairingIntegrand ψ.val k x.val y.val)
@@ -101,9 +101,9 @@ theorem cutoff_kernel_spec {β : PositiveReal} {n : ℕ}
 
 /-- The cutoff mollified covariance kernel;
 pinned ZH-E6 §4, Z, `eq:covariance-kernel`. -/
-noncomputable def K_L {β : PositiveReal} {n : ℕ}
+noncomputable def KL {β : PositiveReal} {n : ℕ}
     (M : PolyModel β n) (φ : RealMollifier) (ε : Scale)
-    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (k : Fin (n + 1))
     (x y : Icc (-(A : ℝ)) A) : ℝ :=
   cutoffKernel (smoothedModel M φ ε) (primitiveε φ ε) A χ hχ L k x y
@@ -112,21 +112,21 @@ noncomputable def K_L {β : PositiveReal} {n : ℕ}
 pinned ZH-E6 §4, Z, `eq:covariance-kernel`. -/
 theorem kernel_L_spec {β : PositiveReal} {n : ℕ}
     (M : PolyModel β n) (φ : RealMollifier) (ε : Scale)
-    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (k : Fin (n + 1))
     (x y : Icc (-(A : ℝ)) A) :
     Integrable (pairingIntegrand (primitiveε φ ε).val k x.val y.val)
-      ((Q_L M φ ε A χ hχ L y k).prod (Q_L M φ ε A χ hχ L x 0)) ∧
-    K_L M φ ε A χ hχ L k x y =
+      ((QL M φ ε A χ hχ L y k).prod (QL M φ ε A χ hχ L x 0)) ∧
+    KL M φ ε A χ hχ L k x y =
       ∫ z, pairingIntegrand (primitiveε φ ε).val k x.val y.val z
-        ∂(Q_L M φ ε A χ hχ L y k).prod (Q_L M φ ε A χ hχ L x 0) :=
+        ∂(QL M φ ε A χ hχ L y k).prod (QL M φ ε A χ hχ L x 0) :=
   cutoff_kernel_spec (smoothedModel M φ ε) (primitiveε φ ε) A χ hχ L k x y
 
 /-- The first-jump noise contraction under the cutoff law;
 pinned ZH-E6 §4, Z, `eq:white-noise-kernel`. -/
 noncomputable def cutoffNoiseKernel {β : PositiveReal} {n : ℕ+}
     (M : Model β n.val) (ψ : Primitive)
-    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (x y : Icc (-(A : ℝ)) A) : ℝ :=
   ∫ γ, noiseIntegrand ψ.val x.val y.val γ ∂cutoffQ M A χ hχ L y 0
 
@@ -134,7 +134,7 @@ noncomputable def cutoffNoiseKernel {β : PositiveReal} {n : ℕ+}
 pinned ZH-E6 §4, Z, `eq:white-noise-kernel`. -/
 theorem cutoff_noise_kernel_spec {β : PositiveReal} {n : ℕ+}
     (M : Model β n.val) (ψ : Primitive)
-    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (x y : Icc (-(A : ℝ)) A) :
     Integrable (noiseIntegrand ψ.val x.val y.val) (cutoffQ M A χ hχ L y 0) ∧
     cutoffNoiseKernel M ψ A χ hχ L x y =
@@ -144,9 +144,9 @@ theorem cutoff_noise_kernel_spec {β : PositiveReal} {n : ℕ+}
 
 /-- The mollified first-jump kernel under the cutoff quenched law;
 pinned ZH-E6 §4, Z, `eq:white-noise-kernel`. -/
-noncomputable def J_L {β : PositiveReal} {n : ℕ+}
+noncomputable def JL {β : PositiveReal} {n : ℕ+}
     (M : PolyModel β n.val) (φ : RealMollifier) (ε : Scale)
-    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (x y : Icc (-(A : ℝ)) A) : ℝ :=
   cutoffNoiseKernel (smoothedModel M φ ε) (primitiveε φ ε) A χ hχ L x y
 
@@ -154,23 +154,23 @@ noncomputable def J_L {β : PositiveReal} {n : ℕ+}
 pinned ZH-E6 §4, Z, `eq:white-noise-kernel`. -/
 theorem noise_kernel_L_spec {β : PositiveReal} {n : ℕ+}
     (M : PolyModel β n.val) (φ : RealMollifier) (ε : Scale)
-    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (x y : Icc (-(A : ℝ)) A) :
     Integrable (noiseIntegrand (primitiveε φ ε).val x.val y.val)
-      (Q_L M φ ε A χ hχ L y 0) ∧
-    J_L M φ ε A χ hχ L x y =
+      (QL M φ ε A χ hχ L y 0) ∧
+    JL M φ ε A χ hχ L x y =
       ∫ γ, noiseIntegrand (primitiveε φ ε).val x.val y.val γ
-        ∂Q_L M φ ε A χ hχ L y 0 :=
+        ∂QL M φ ε A χ hχ L y 0 :=
   cutoff_noise_kernel_spec (smoothedModel M φ ε) (primitiveε φ ε) A χ hχ L x y
 
 /-- Terminal cutoff free energies equal the uncut mollified free energies;
 pinned ZH-E6 §4, Z, `eq:top`. -/
 theorem F_L_terminal {β : PositiveReal} {n : ℕ}
     (M : PolyModel β n) (φ : RealMollifier) (ε : Scale)
-    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (u : Icc (-(A : ℝ)) A) :
-    F_L M φ ε A χ hχ L u (Fin.last n) = Fε M φ ε u.val (Fin.last n) := by
-  unfold F_L Z_L
+    FL M φ ε A χ hχ L u (Fin.last n) = Fε M φ ε u.val (Fin.last n) := by
+  unfold FL ZL
   rw [cutoff_partition_terminal (smoothedModel M φ ε) A χ hχ L u]
   rfl
 
@@ -178,9 +178,9 @@ theorem F_L_terminal {β : PositiveReal} {n : ℕ}
 pinned ZH-E6 §4, Z, `eq:top`. -/
 theorem Q_L_terminal {β : PositiveReal} {n : ℕ}
     (M : PolyModel β n) (φ : RealMollifier) (ε : Scale)
-    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (u : Icc (-(A : ℝ)) A) :
-    Q_L M φ ε A χ hχ L u (Fin.last n) = Qε M φ ε u.val (Fin.last n) :=
+    QL M φ ε A χ hχ L u (Fin.last n) = Qε M φ ε u.val (Fin.last n) :=
   cutoff_Q_terminal (smoothedModel M φ ε) A χ hχ L u
 
 end PathLaws.StationaryOCY.BF

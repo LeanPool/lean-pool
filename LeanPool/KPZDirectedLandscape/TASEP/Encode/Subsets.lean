@@ -22,6 +22,7 @@ open scoped BigOperators ENNReal NNReal Topology
 namespace KPZDirectedLandscape.TASEP
 
 open Classical in
+/-- The particle and rectangle-point indices of an encoded minor. -/
 abbrev RectangleMinorIndex {N : ℕ} {L U : ℤ} (S : Finset (RectanglePoint N L U)) :=
   Fin N ⊕ ↥S
 

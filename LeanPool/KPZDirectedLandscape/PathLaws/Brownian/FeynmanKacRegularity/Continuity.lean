@@ -23,11 +23,13 @@ namespace PathLaws
 open MeasureTheory ProbabilityTheory Set
 open scoped NNReal ENNReal
 
+/-- The nested operator norm used in continuity estimates for the second derivative. -/
 noncomputable local instance continuitySecondDerivativeNormedAddCommGroup {E F : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] :
     NormedAddCommGroup (E →L[ℝ] E →L[ℝ] F) := ContinuousLinearMap.toNormedAddCommGroup
 
+/-- The real normed-space structure for the second derivative in the continuity argument. -/
 noncomputable local instance continuitySecondDerivativeNormedSpace {E F : Type*} [NormedAddCommGroup
   E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] :

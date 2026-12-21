@@ -20,6 +20,7 @@ open scoped NNReal
 
 namespace PathLaws
 
+/-- The explicit exponential moment bound for the occupation estimate at duration `T`. -/
 noncomputable def occupationExponentialBound (T α : ℝ≥0) : ℝ :=
   (2 : ℝ) ^ ⌈(T : ℝ) * (1 + 4 * (α : ℝ) ^ 2) / Real.pi⌉₊
 

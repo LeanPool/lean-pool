@@ -28,6 +28,7 @@ open scoped Topology ENNReal ContDiff
 
 namespace GaussianAnalysis.OneJumpLocalization
 
+/-- Integrated mollifier differences based at `x` or zero, according to the component. -/
 noncomputable def profile (φ : RealMollifier) (ε : {r : ℝ // 0 < r})
     (x : ℝ) (i : Fin 2) (t z : ℝ) : ℝ :=
   if i = 0 then theta φ ε (x + t - z) - theta φ ε (x - z)

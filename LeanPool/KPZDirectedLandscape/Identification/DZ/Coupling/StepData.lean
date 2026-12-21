@@ -135,7 +135,7 @@ theorem ae_interpVec_start (hμ : IsDLLaw μ) (h0 : 0 < s) (hst : s < t) (ht : t
       midSup (Hc (outerData h0 ht ω).1 i) (colProfiles y (outerData h0 ht ω).2 i)
         (fieldSlab s t hst ω.2.2) := by
   have h1 := hμ.2.1
-  unfold metric_composition at h1
+  unfold metricComposition at h1
   rw [← tripleLaw_map_snd_snd (a := a) (P := P) (μ := μ)] at h1
   have h2 := ae_of_ae_map (measurable_snd.comp measurable_snd).aemeasurable h1
   filter_upwards [hprof, h2] with ω h3 h4 i
@@ -152,7 +152,7 @@ theorem ae_interpVec_end (hν : IsDLLaw (dovFieldLaw P)) (h0 : 0 < s) (hst : s <
       midSup (Hc (outerData h0 ht ω).1 i) (colProfiles y (outerData h0 ht ω).2 i)
         (fieldSlab s t hst ω.2.1) := by
   have h1 := hν.2.1
-  unfold metric_composition at h1
+  unfold metricComposition at h1
   rw [← tripleLaw_map_snd_fst (a := a) (P := P) (μ := μ)] at h1
   have h2 := ae_of_ae_map (measurable_fst.comp measurable_snd).aemeasurable h1
   filter_upwards [hprof, h2] with ω h3 h4 i

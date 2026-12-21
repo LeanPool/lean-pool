@@ -213,7 +213,7 @@ theorem airySheet_vector_curve_law_eq_of_rational_evaluations (n : ℕ)
     _ = ν s := by rw [Measure.map_apply he ht, hst]
 
 /-- The joint row-difference curve used in DOV `P:uniq-sheet`. -/
-def airySheet_rowDifferenceCurve {n : ℕ} (x y : Fin n → ℝ)
+def airySheetRowDifferenceCurve {n : ℕ} (x y : Fin n → ℝ)
     (f : C(ℝ × ℝ, ℝ)) : C(ℝ, Fin n → ℝ) :=
   ⟨fun z i => f (x i, y i) - f (x i, z + x i), by
     apply continuous_pi
@@ -223,7 +223,7 @@ def airySheet_rowDifferenceCurve {n : ℕ} (x y : Fin n → ℝ)
 /-- The finite family of row-difference curves in DOV `P:uniq-sheet` is
 measurable jointly in the sheet. -/
 theorem measurable_airySheet_rowDifferenceCurve {n : ℕ} (x y : Fin n → ℝ) :
-    Measurable (airySheet_rowDifferenceCurve x y) := by
+    Measurable (airySheetRowDifferenceCurve x y) := by
   -- Test the curve at each real argument and each vector coordinate.
   apply ContinuousMap.measurable_iff_eval.mpr
   intro z
@@ -240,8 +240,8 @@ theorem airySheet_rowDifferenceCurve_law_eq {n : ℕ} (x y : Fin n → ℝ)
         f (x i, y i) - f (x i, (q : ℝ) + x i)) =
       ν.map (fun f : C(ℝ × ℝ, ℝ) => fun q : ℚ => fun i : Fin n =>
         f (x i, y i) - f (x i, (q : ℝ) + x i))) :
-    μ.map (airySheet_rowDifferenceCurve x y) =
-      ν.map (airySheet_rowDifferenceCurve x y) := by
+    μ.map (airySheetRowDifferenceCurve x y) =
+      ν.map (airySheetRowDifferenceCurve x y) := by
   -- Rational evaluation of the vector curve is the stated difference array.
   apply airySheet_vector_curve_law_eq_of_rational_evaluations
   have he : Measurable (fun f : C(ℝ, Fin n → ℝ) => fun q : ℚ => f (q : ℝ)) := by
@@ -256,8 +256,8 @@ theorem airySheet_rowDifferenceCurve_law_eq {n : ℕ} (x y : Fin n → ℝ)
 the joint law of the continuous row-difference curves. -/
 theorem airySheet_joint_readout_law_eq {n : ℕ} (x y : Fin n → ℝ)
     (μ ν : Measure C(ℝ × ℝ, ℝ)) (m : ℝ) (k : ℕ)
-    (h : μ.map (airySheet_rowDifferenceCurve x y) =
-      ν.map (airySheet_rowDifferenceCurve x y)) :
+    (h : μ.map (airySheetRowDifferenceCurve x y) =
+      ν.map (airySheetRowDifferenceCurve x y)) :
     (∀ f : C(ℝ × ℝ, ℝ), ∀ i : Fin n,
       IntervalIntegrable (fun z : ℝ => f (x i, y i) - (f (x i, z + x i) + z ^ 2))
         volume (-((k : ℝ) + 1)) ((k : ℝ) + 1)) ∧
@@ -290,17 +290,17 @@ theorem airySheet_joint_readout_law_eq {n : ℕ} (x y : Fin n → ℝ)
   rw [Measure.map_map hF (measurable_airySheet_rowDifferenceCurve x y),
     Measure.map_map hF (measurable_airySheet_rowDifferenceCurve x y)] at hm
   convert hm using 1 <;> congr 1 <;> funext f i <;>
-    simp only [Function.comp_apply, F, airySheet_rowDifferenceCurve, ContinuousMap.coe_mk]
+    simp only [Function.comp_apply, F, airySheetRowDifferenceCurve, ContinuousMap.coe_mk]
   all_goals congr 2; apply intervalIntegral.integral_congr; intro z _; ring
 
 /-- Diagonal translation of a continuous sheet, as in DOV `P:uniq-sheet`. -/
-def airySheet_diagonalShift (x : ℝ) (f : C(ℝ × ℝ, ℝ)) : C(ℝ × ℝ, ℝ) :=
+def airySheetDiagonalShift (x : ℝ) (f : C(ℝ × ℝ, ℝ)) : C(ℝ × ℝ, ℝ) :=
   ⟨fun p => f (p.1 + x, p.2 + x), by fun_prop⟩
 
 /-- Diagonal translation is measurable on continuous sheet space, as used in
 DOV `P:uniq-sheet`. -/
 theorem measurable_airySheet_diagonalShift (x : ℝ) :
-    Measurable (airySheet_diagonalShift x) := by
+    Measurable (airySheetDiagonalShift x) := by
   -- Every shifted evaluation is a measurable evaluation of the original sheet.
   apply ContinuousMap.measurable_iff_eval.mpr
   intro p
@@ -310,7 +310,7 @@ theorem measurable_airySheet_diagonalShift (x : ℝ) :
 row in DOV `P:uniq-sheet`. -/
 theorem airySheet_row_mean_of_stationarity
     (μ : Measure C(ℝ × ℝ, ℝ)) (x m : ℝ)
-    (hstationary : μ.map (airySheet_diagonalShift x) = μ)
+    (hstationary : μ.map (airySheetDiagonalShift x) = μ)
     (hmean : ∀ᵐ f ∂μ, (∀ k : ℕ, IntervalIntegrable (fun z : ℝ => f (0, z) + z ^ 2)
       volume (-((k : ℝ) + 1)) ((k : ℝ) + 1)) ∧ Tendsto (fun n : ℕ =>
       (2 * ((n : ℝ) + 1))⁻¹ *
@@ -326,8 +326,8 @@ theorem airySheet_row_mean_of_stationarity
   have hshift : ∀ᵐ f ∂μ, Tendsto (fun n : ℕ =>
       (2 * ((n : ℝ) + 1))⁻¹ *
         (∫ z in (-((n : ℝ) + 1))..((n : ℝ) + 1),
-          (airySheet_diagonalShift x f (0, z) + z ^ 2))) atTop (𝓝 m) := by
-    have hm : ∀ᵐ f ∂μ.map (airySheet_diagonalShift x), Tendsto (fun n : ℕ =>
+          (airySheetDiagonalShift x f (0, z) + z ^ 2))) atTop (𝓝 m) := by
+    have hm : ∀ᵐ f ∂μ.map (airySheetDiagonalShift x), Tendsto (fun n : ℕ =>
         (2 * ((n : ℝ) + 1))⁻¹ *
           (∫ z in (-((n : ℝ) + 1))..((n : ℝ) + 1),
             (f (0, z) + z ^ 2))) atTop (𝓝 m) := by
@@ -338,13 +338,13 @@ theorem airySheet_row_mean_of_stationarity
   filter_upwards [hshift] with f hf
   -- Continuity supplies integrability at each stated radius.
   refine ⟨fun n => (airySheet_row_integrable f x 0 _ _).1, ?_⟩
-  simpa only [airySheet_diagonalShift, ContinuousMap.coe_mk, zero_add] using hf
+  simpa only [airySheetDiagonalShift, ContinuousMap.coe_mk, zero_add] using hf
 
 /-- A finite family of centered row means converges simultaneously under
 stationarity, as used in DOV `P:uniq-sheet`. -/
 theorem airySheet_joint_row_mean_of_stationarity {n : ℕ}
     (μ : Measure C(ℝ × ℝ, ℝ)) (x : Fin n → ℝ) (m : ℝ)
-    (hstationary : ∀ i, μ.map (airySheet_diagonalShift (x i)) = μ)
+    (hstationary : ∀ i, μ.map (airySheetDiagonalShift (x i)) = μ)
     (hmean : ∀ᵐ f ∂μ, (∀ k : ℕ, IntervalIntegrable (fun z : ℝ => f (0, z) + z ^ 2)
       volume (-((k : ℝ) + 1)) ((k : ℝ) + 1)) ∧ Tendsto (fun k : ℕ =>
       (2 * ((k : ℝ) + 1))⁻¹ *
@@ -364,7 +364,7 @@ theorem airySheet_joint_row_mean_of_stationarity {n : ℕ}
 sheet values under the stationarity and mean inputs of DOV `P:uniq-sheet`. -/
 theorem airySheet_joint_readout_ae_tendsto {n : ℕ}
     (μ : Measure C(ℝ × ℝ, ℝ)) (x y : Fin n → ℝ) (m : ℝ)
-    (hstationary : ∀ i, μ.map (airySheet_diagonalShift (x i)) = μ)
+    (hstationary : ∀ i, μ.map (airySheetDiagonalShift (x i)) = μ)
     (hmean : ∀ᵐ f ∂μ, (∀ k : ℕ, IntervalIntegrable (fun z : ℝ => f (0, z) + z ^ 2)
       volume (-((k : ℝ) + 1)) ((k : ℝ) + 1)) ∧ Tendsto (fun k : ℕ =>
       (2 * ((k : ℝ) + 1))⁻¹ *
@@ -385,8 +385,8 @@ theorem airySheet_joint_readout_ae_tendsto {n : ℕ}
 joint sheet values, as in DOV `P:uniq-sheet`. -/
 theorem airySheet_joint_values_law_eq {n : ℕ} (x y : Fin n → ℝ)
     (μ ν : ProbabilityMeasure C(ℝ × ℝ, ℝ)) (m : ℝ)
-    (hstationaryμ : ∀ i, (μ : Measure C(ℝ × ℝ, ℝ)).map (airySheet_diagonalShift (x i)) = μ)
-    (hstationaryν : ∀ i, (ν : Measure C(ℝ × ℝ, ℝ)).map (airySheet_diagonalShift (x i)) = ν)
+    (hstationaryμ : ∀ i, (μ : Measure C(ℝ × ℝ, ℝ)).map (airySheetDiagonalShift (x i)) = μ)
+    (hstationaryν : ∀ i, (ν : Measure C(ℝ × ℝ, ℝ)).map (airySheetDiagonalShift (x i)) = ν)
     (hmeanμ : ∀ᵐ f ∂(μ : Measure C(ℝ × ℝ, ℝ)), (∀ k : ℕ, IntervalIntegrable (fun z : ℝ => f (0,
       z) + z ^ 2)
       volume (-((k : ℝ) + 1)) ((k : ℝ) + 1)) ∧ Tendsto (fun k : ℕ =>
@@ -399,8 +399,8 @@ theorem airySheet_joint_values_law_eq {n : ℕ} (x y : Fin n → ℝ)
       (2 * ((k : ℝ) + 1))⁻¹ *
         (∫ z in (-((k : ℝ) + 1))..((k : ℝ) + 1),
           (f (0, z) + z ^ 2))) atTop (𝓝 m))
-    (hcurve : (μ : Measure C(ℝ × ℝ, ℝ)).map (airySheet_rowDifferenceCurve x y) =
-      (ν : Measure C(ℝ × ℝ, ℝ)).map (airySheet_rowDifferenceCurve x y)) :
+    (hcurve : (μ : Measure C(ℝ × ℝ, ℝ)).map (airySheetRowDifferenceCurve x y) =
+      (ν : Measure C(ℝ × ℝ, ℝ)).map (airySheetRowDifferenceCurve x y)) :
     μ.map (fun f => fun i => f (x i, y i)) =
       ν.map (fun f => fun i => f (x i, y i)) := by
   let R : ℕ → C(ℝ × ℝ, ℝ) → (Fin n → ℝ) := fun k f i =>
@@ -430,8 +430,8 @@ theorem airySheet_joint_values_law_eq {n : ℕ} (x y : Fin n → ℝ)
 under the common mean and stationarity inputs in DOV `P:uniq-sheet`. -/
 theorem airySheet_joint_values_law_eq_of_rational_differences {n : ℕ}
     (x y : Fin n → ℝ) (μ ν : ProbabilityMeasure C(ℝ × ℝ, ℝ)) (m : ℝ)
-    (hstationaryμ : ∀ i, (μ : Measure C(ℝ × ℝ, ℝ)).map (airySheet_diagonalShift (x i)) = μ)
-    (hstationaryν : ∀ i, (ν : Measure C(ℝ × ℝ, ℝ)).map (airySheet_diagonalShift (x i)) = ν)
+    (hstationaryμ : ∀ i, (μ : Measure C(ℝ × ℝ, ℝ)).map (airySheetDiagonalShift (x i)) = μ)
+    (hstationaryν : ∀ i, (ν : Measure C(ℝ × ℝ, ℝ)).map (airySheetDiagonalShift (x i)) = ν)
     (hmeanμ : ∀ᵐ f ∂(μ : Measure C(ℝ × ℝ, ℝ)), (∀ k : ℕ, IntervalIntegrable (fun z : ℝ => f (0,
       z) + z ^ 2)
       volume (-((k : ℝ) + 1)) ((k : ℝ) + 1)) ∧ Tendsto (fun k : ℕ =>
@@ -460,8 +460,8 @@ positive rational-row differences, and the common almost-sure centered zero-row
 mean determine the sheet law. -/
 theorem airySheet_law_eq_of_rational_differences
     (μ ν : ProbabilityMeasure C(ℝ × ℝ, ℝ)) (m : ℝ)
-    (hstationaryμ : ∀ s : ℝ, (μ : Measure C(ℝ × ℝ, ℝ)).map (airySheet_diagonalShift s) = μ)
-    (hstationaryν : ∀ s : ℝ, (ν : Measure C(ℝ × ℝ, ℝ)).map (airySheet_diagonalShift s) = ν)
+    (hstationaryμ : ∀ s : ℝ, (μ : Measure C(ℝ × ℝ, ℝ)).map (airySheetDiagonalShift s) = μ)
+    (hstationaryν : ∀ s : ℝ, (ν : Measure C(ℝ × ℝ, ℝ)).map (airySheetDiagonalShift s) = ν)
     (hmeanμ : ∀ᵐ f ∂(μ : Measure C(ℝ × ℝ, ℝ)),
       (∀ k : ℕ, IntervalIntegrable (fun z : ℝ => f (0, z) + z ^ 2)
         volume (-((k : ℝ) + 1)) ((k : ℝ) + 1)) ∧ Tendsto (fun k : ℕ =>
@@ -523,9 +523,9 @@ theorem airySheet_law_eq_of_rational_differences
       (p : Measure (Fin n → ℝ))) (hpositive (fun i => x i + s) (fun i => y i + s) hxs)
     let p : Fin n → ℝ × ℝ := fun i => (x i, y i)
     have hcompose : E (fun i => ((↑(x i + s) : ℝ), (↑(y i + s) : ℝ))) =
-        E p ∘ airySheet_diagonalShift s := by
+        E p ∘ airySheetDiagonalShift s := by
       funext f i
-      simp only [E, p, Function.comp_apply, airySheet_diagonalShift, ContinuousMap.coe_mk,
+      simp only [E, p, Function.comp_apply, airySheetDiagonalShift, ContinuousMap.coe_mk,
         Rat.cast_add]
     -- Stationarity identifies the two shifted marginals with their original marginals.
     apply ProbabilityMeasure.toMeasure_injective

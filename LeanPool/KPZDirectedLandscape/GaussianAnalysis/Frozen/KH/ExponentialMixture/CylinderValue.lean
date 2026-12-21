@@ -26,6 +26,7 @@ open scoped Topology ENNReal ContDiff
 
 namespace GaussianAnalysis.GaussianSobolev
 
+/-- Evaluate the cylindrical test on a sample of the Gaussian family. -/
 noncomputable def Cylinder.value
     {H Ω : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] (C : Cylinder H) (W : H → Ω
       → ℝ) (sample : Ω) : ℝ :=

@@ -43,17 +43,17 @@ theorem expected_derivative_of_deps
     (P : Measure (PolyModel β n.val)) [IsProbabilityMeasure P]
     (_hB : ∀ i, IsTwoSidedBrownianReal (fun M => M.val.val i) P)
     (φ : RealMollifier) (ε : Scale) (A : ℝ≥0)
-    (χ : ℝ → ℝ) (hχ : StationaryOneLevel.is_cutoff_profile χ),
+    (χ : ℝ → ℝ) (hχ : StationaryOneLevel.isCutoffProfile χ),
     ∃ D : PolyModel β n.val → ℝ,
       AEMeasurable D P ∧
       (∀ M, 1 ≤ D M) ∧
       (∀ p : ℝ, 0 < p → Integrable (fun M => D M ^ p) P) ∧
       (∀ M L (u : Set.Icc (-(A : ℝ)) A) k,
         Integrable (velocityε M φ ε u k)
-          (Q_L M φ ε A χ hχ L u k) ∧
-        |F_L M φ ε A χ hχ L u k| +
+          (QL M φ ε A χ hχ L u k) ∧
+        |FL M φ ε A χ hχ L u k| +
           (∫ γ, |velocityε M φ ε u k γ|
-            ∂Q_L M φ ε A χ hχ L u k) ≤ D M) ∧
+            ∂QL M φ ε A χ hχ L u k) ≤ D M) ∧
       (∀ M (u : Set.Icc (-(A : ℝ)) A) k,
         Integrable (velocityε M φ ε u k) (Qε M φ ε u k) ∧
         |Fε M φ ε u k| +
@@ -216,17 +216,17 @@ theorem mollified_ibp_of_deps
     (P : Measure (PolyModel β n.val)) [IsProbabilityMeasure P]
     (_hB : ∀ i, IsTwoSidedBrownianReal (fun M => M.val.val i) P)
     (φ : RealMollifier) (ε : Scale) (A : ℝ≥0)
-    (χ : ℝ → ℝ) (hχ : StationaryOneLevel.is_cutoff_profile χ),
+    (χ : ℝ → ℝ) (hχ : StationaryOneLevel.isCutoffProfile χ),
     ∃ D : PolyModel β n.val → ℝ,
       AEMeasurable D P ∧
       (∀ M, 1 ≤ D M) ∧
       (∀ p : ℝ, 0 < p → Integrable (fun M => D M ^ p) P) ∧
       (∀ M L (u : Set.Icc (-(A : ℝ)) A) k,
         Integrable (velocityε M φ ε u k)
-          (Q_L M φ ε A χ hχ L u k) ∧
-        |F_L M φ ε A χ hχ L u k| +
+          (QL M φ ε A χ hχ L u k) ∧
+        |FL M φ ε A χ hχ L u k| +
           (∫ γ, |velocityε M φ ε u k γ|
-            ∂Q_L M φ ε A χ hχ L u k) ≤ D M) ∧
+            ∂QL M φ ε A χ hχ L u k) ≤ D M) ∧
       (∀ M (u : Set.Icc (-(A : ℝ)) A) k,
         Integrable (velocityε M φ ε u k) (Qε M φ ε u k) ∧
         |Fε M φ ε u k| +
@@ -236,28 +236,28 @@ theorem mollified_ibp_of_deps
     (_hB : ∀ i, IsTwoSidedBrownianReal (fun M => M.val.val i) P)
     (_hind : iIndepFun (fun i M => M.val.val i) P)
     (φ : RealMollifier) (ε : Scale) (A : ℝ≥0)
-    (χ : ℝ → ℝ) (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (χ : ℝ → ℝ) (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A)
     {m : ℕ} (_hm : 0 < m)
     (y : Fin m → Set.Icc (-(A : ℝ)) A)
     (k : Fin m → Fin (n.val + 1))
     (f : BoundedGradientTest m)
     (x : Set.Icc (-(A : ℝ)) A),
-    let T := fun M => f.val (Fvec_L M φ ε A χ hχ L y k)
+    let T := fun M => f.val (FvecL M φ ε A χ hχ L y k)
     (∀ M : PolyModel β n.val, Integrable (velocityε M φ ε x 0)
-      (Q_L M φ ε A χ hχ L x 0)) ∧
+      (QL M φ ε A χ hχ L x 0)) ∧
     Integrable (fun M => T M *
       ∫ γ, velocityε M φ ε x 0 γ
-        ∂Q_L M φ ε A χ hχ L x 0) P ∧
+        ∂QL M φ ε A χ hχ L x 0) P ∧
     (∀ j, Integrable (fun M =>
-      testPartial f j (Fvec_L M φ ε A χ hχ L y k) *
-        K_L M φ ε A χ hχ L (k j) x (y j)) P) ∧
+      testPartial f j (FvecL M φ ε A χ hχ L y k) *
+        KL M φ ε A χ hχ L (k j) x (y j)) P) ∧
     (∫ M, T M *
       (∫ γ, velocityε M φ ε x 0 γ
-        ∂Q_L M φ ε A χ hχ L x 0) ∂P) =
+        ∂QL M φ ε A χ hχ L x 0) ∂P) =
       ∑ j, ∫ M,
-        testPartial f j (Fvec_L M φ ε A χ hχ L y k) *
-          K_L M φ ε A χ hχ L (k j) x (y j) ∂P) :
+        testPartial f j (FvecL M φ ε A χ hχ L y k) *
+          KL M φ ε A χ hχ L (k j) x (y j) ∂P) :
     ∀ {β : PositiveReal} {n : ℕ+}
     (P : Measure (PolyModel β n.val)) [IsProbabilityMeasure P]
     (_hB : ∀ i, IsTwoSidedBrownianReal (fun M => M.val.val i) P)
@@ -301,15 +301,15 @@ theorem mollified_ibp_of_deps
       Tendsto (fun r : ℕ => (r : ℝ)) atTop atTop).atTop_add
         (tendsto_const_nhds (x := (A : ℝ) + 2)))
   let v := fun r (M : PolyModel β n.val) =>
-    f.val (Fvec_L M φ ε A χ hχ (L r) yg k) *
-      ∫ γ, velocityε M φ ε x 0 γ ∂Q_L M φ ε A χ hχ (L r) xg 0
+    f.val (FvecL M φ ε A χ hχ (L r) yg k) *
+      ∫ γ, velocityε M φ ε x 0 γ ∂QL M φ ε A χ hχ (L r) xg 0
   let w := fun r (M : PolyModel β n.val) j =>
-    testPartial f j (Fvec_L M φ ε A χ hχ (L r) yg k) *
-      K_L M φ ε A χ hχ (L r) (k j) xg (yg j)
+    testPartial f j (FvecL M φ ε A χ hχ (L r) yg k) *
+      KL M φ ε A χ hχ (L r) (k j) xg (yg j)
   have hcut (r : ℕ) := hlocal P hB hind φ ε A χ hχ (L r) hm yg k f xg
   -- Equation (35): all marked free energies and the velocity insertion converge.
   have hvec (M : PolyModel β n.val) :
-      Tendsto (fun r => Fvec_L M φ ε A χ hχ (L r) yg k) atTop
+      Tendsto (fun r => FvecL M φ ε A χ hχ (L r) yg k) atTop
         (𝓝 (Fvecε M φ ε y k)) :=
     tendsto_pi_nhds.mpr fun j => cutoff_free_energy_tendsto M φ ε A χ hχ L hL (yg j) (k j)
   have hv (M : PolyModel β n.val) : Tendsto (fun r => v r M) atTop
@@ -325,26 +325,26 @@ theorem mollified_ibp_of_deps
   obtain ⟨C, hC, hgrowth, hpartial⟩ := test_growth f
   have hD0 (M : PolyModel β n.val) : 0 ≤ D M := zero_le_one.trans (hD1 M)
   have hFb (r : ℕ) (M : PolyModel β n.val) (j : Fin m) :
-      |F_L M φ ε A χ hχ (L r) (yg j) (k j)| ≤ D M := by
+      |FL M φ ε A χ hχ (L r) (yg j) (k j)| ≤ D M := by
     have hb := (hcutbound M (L r) (yg j) (k j)).2
     have hn : 0 ≤ ∫ γ, |velocityε M φ ε (yg j) (k j) γ|
-        ∂Q_L M φ ε A χ hχ (L r) (yg j) (k j) := integral_nonneg fun _ => abs_nonneg _
+        ∂QL M φ ε A χ hχ (L r) (yg j) (k j) := integral_nonneg fun _ => abs_nonneg _
     linarith only [hb, hn]
   have hTb (r : ℕ) (M : PolyModel β n.val) :
-      |f.val (Fvec_L M φ ε A χ hχ (L r) yg k)| ≤ 2 * C * D M := by
-    have hnorm : ‖Fvec_L M φ ε A χ hχ (L r) yg k‖ ≤ D M :=
+      |f.val (FvecL M φ ε A χ hχ (L r) yg k)| ≤ 2 * C * D M := by
+    have hnorm : ‖FvecL M φ ε A χ hχ (L r) yg k‖ ≤ D M :=
       (pi_norm_le_iff_of_nonneg (hD0 M)).mpr (hFb r M)
-    have hb := (hgrowth (Fvec_L M φ ε A χ hχ (L r) yg k)).trans
+    have hb := (hgrowth (FvecL M φ ε A χ hχ (L r) yg k)).trans
       (mul_le_mul_of_nonneg_left (add_le_add (le_refl (1 : ℝ)) hnorm) hC)
     have hd := mul_le_mul_of_nonneg_left (hD1 M) hC
     linarith only [hb, hd]
   have hVb (r : ℕ) (M : PolyModel β n.val) :
-      |∫ γ, velocityε M φ ε x 0 γ ∂Q_L M φ ε A χ hχ (L r) xg 0| ≤ D M := by
+      |∫ γ, velocityε M φ ε x 0 γ ∂QL M φ ε A χ hχ (L r) xg 0| ≤ D M := by
     have hb := (hcutbound M (L r) xg 0).2
-    have hi : |∫ γ, velocityε M φ ε x 0 γ ∂Q_L M φ ε A χ hχ (L r) xg 0| ≤
-        ∫ γ, |velocityε M φ ε x 0 γ| ∂Q_L M φ ε A χ hχ (L r) xg 0 :=
+    have hi : |∫ γ, velocityε M φ ε x 0 γ ∂QL M φ ε A χ hχ (L r) xg 0| ≤
+        ∫ γ, |velocityε M φ ε x 0 γ| ∂QL M φ ε A χ hχ (L r) xg 0 :=
       abs_integral_le_integral_abs
-    linarith only [hb, hi, abs_nonneg (F_L M φ ε A χ hχ (L r) xg 0)]
+    linarith only [hb, hi, abs_nonneg (FL M φ ε A χ hχ (L r) xg 0)]
   have hD2 : Integrable (fun M => D M ^ (2 : ℕ)) P := by
     simpa only [Real.rpow_two] using hDp 2 (by norm_num)
   have hleft := dominated_limit P v
@@ -367,10 +367,10 @@ theorem mollified_ibp_of_deps
     · intro r M
       have hK := cutoff_kernel_bound (smoothedModel M φ ε) (primitiveε φ ε)
         A χ hχ (L r) (k j) xg (yg j)
-      change |K_L M φ ε A χ hχ (L r) (k j) xg (yg j)| ≤
+      change |KL M φ ε A χ hχ (L r) (k j) xg (yg j)| ≤
         2 * (n.val - (k j).val : ℕ) + 1 at hK
       have hn : ((n.val - (k j).val : ℕ) : ℝ) ≤ n.val := Nat.cast_le.mpr (Nat.sub_le _ _)
-      have hKb : |K_L M φ ε A χ hχ (L r) (k j) xg (yg j)| ≤ 2 * n.val + 1 := by
+      have hKb : |KL M φ ε A χ hχ (L r) (k j) xg (yg j)| ≤ 2 * n.val + 1 := by
         linarith only [hK, hn]
       dsimp only [w]
       rw [abs_mul]

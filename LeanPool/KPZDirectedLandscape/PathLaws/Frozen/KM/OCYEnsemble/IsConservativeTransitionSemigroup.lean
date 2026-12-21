@@ -20,7 +20,8 @@ open scoped NNReal
 
 namespace PathLaws.Polymer.OCY
 
-def is_conservative_transition_semigroup (N : ℕ)
+/-- A Markov kernel family with identity at time zero and the semigroup composition law. -/
+def isConservativeTransitionSemigroup (N : ℕ)
     (K : ℝ≥0 → Kernel (TodaState N) (TodaState N)) : Prop :=
   (∀ t, IsMarkovKernel (K t)) ∧ K 0 = Kernel.id ∧
     ∀ u v, K (u + v) = Kernel.comp (K v) (K u)

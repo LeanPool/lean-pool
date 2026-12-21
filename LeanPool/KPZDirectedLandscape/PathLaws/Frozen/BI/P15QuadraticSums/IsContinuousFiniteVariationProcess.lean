@@ -22,6 +22,7 @@ namespace PathLaws
 open MeasureTheory Set
 open scoped NNReal ENNReal
 
+/-- The condition that the process has continuous paths of finite variation. -/
 def IsContinuousFiniteVariationProcess
     {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι] {T : ℝ≥0}
     (A : Set.Iic T → Ω → EuclideanSpace ℝ ι) (P : Measure Ω) : Prop :=

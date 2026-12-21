@@ -31,7 +31,7 @@ theorem preliminaryAirySheet_actual_limit_stationary
     (φ : ℕ → ℕ) (σ : ProbabilityMeasure C(ℝ × ℝ, ℝ))
     (hσ : Tendsto (fun n => β.map (fun B => preliminaryAirySheet (sheetBrownianRows (φ n) B)))
       atTop (𝓝 σ)) :
-    ∀ c : ℝ, σ.toMeasure.map (airySheet_diagonalShift c) = σ.toMeasure := by
+    ∀ c : ℝ, σ.toMeasure.map (airySheetDiagonalShift c) = σ.toMeasure := by
   intro c
   apply preliminaryAirySheet_limit_diagonal_stationary β.toMeasure
     (fun j B => B j) hB hind

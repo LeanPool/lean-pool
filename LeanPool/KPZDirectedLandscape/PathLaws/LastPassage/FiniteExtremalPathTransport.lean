@@ -23,25 +23,25 @@ namespace PathLaws.DL
 using `pathLength_reverse` and `extremalOptimizer_spec`. -/
 theorem reverse_leastOptimizer {k : ℕ} (z : ℝ) (f : RowProfiles k) (xy : TimeInterval) :
     reverseJumpSimplexEquiv z xy (leastOptimizer f xy) =
-      greatestOptimizer (R_z z f) (reverseTimeInterval z xy) := by
+      greatestOptimizer (RZ z f) (reverseTimeInterval z xy) := by
   -- The reversed least optimizer is optimal by preservation of lengths.
   let e := reverseJumpSimplexEquiv (k := k) z xy
-  have hopt : pathLength (R_z z f) (reverseTimeInterval z xy) (e (leastOptimizer f xy)) =
-      lastPassage (R_z z f) (reverseTimeInterval z xy) := by
+  have hopt : pathLength (RZ z f) (reverseTimeInterval z xy) (e (leastOptimizer f xy)) =
+      lastPassage (RZ z f) (reverseTimeInterval z xy) := by
     rw [pathLength_reverse, lastPassage_reverse, (extremalOptimizer_spec f xy).1]
   -- The inverse image of the greatest reversed optimizer is optimal as well.
-  let s := greatestOptimizer (R_z z f) (reverseTimeInterval z xy)
+  let s := greatestOptimizer (RZ z f) (reverseTimeInterval z xy)
   let t := e.symm s
   have ht : pathLength f xy t = lastPassage f xy := by
     have h := pathLength_reverse z f xy t
-    have hs := (extremalOptimizer_spec (R_z z f) (reverseTimeInterval z xy)).2.1
+    have hs := (extremalOptimizer_spec (RZ z f) (reverseTimeInterval z xy)).2.1
     rw [e.apply_symm_apply] at h
     rw [← h, hs, lastPassage_reverse]
   -- The original least bound reverses, and the reversed greatest bound closes equality.
   apply Subtype.ext
   funext i
   apply le_antisymm
-  · exact (extremalOptimizer_spec (R_z z f) (reverseTimeInterval z xy)).2.2 _ hopt |>.2 i
+  · exact (extremalOptimizer_spec (RZ z f) (reverseTimeInterval z xy)).2.2 _ hopt |>.2 i
   · have hle := (extremalOptimizer_spec f xy).2.2 t ht |>.1 i.rev
     have he : e t = s := e.apply_symm_apply s
     have hi := congrArg (fun v : jumpSimplex k (reverseTimeInterval z xy) => v.val i) he
@@ -53,26 +53,26 @@ theorem reverse_leastOptimizer {k : ℕ} (z : ℝ) (f : RowProfiles k) (xy : Tim
 using `reverse_leastOptimizer` and the involution of reversal. -/
 theorem reverse_greatestOptimizer {k : ℕ} (z : ℝ) (f : RowProfiles k) (xy : TimeInterval) :
     reverseJumpSimplexEquiv z xy (greatestOptimizer f xy) =
-      leastOptimizer (R_z z f) (reverseTimeInterval z xy) := by
+      leastOptimizer (RZ z f) (reverseTimeInterval z xy) := by
   -- Apply the preceding identity to the reversed environment and reverse again.
-  have h := reverse_leastOptimizer z (R_z z f) (reverseTimeInterval z xy)
+  have h := reverse_leastOptimizer z (RZ z f) (reverseTimeInterval z xy)
   have hval := congrArg Subtype.val h
   apply Subtype.ext
   funext i
   have hi := congrFun hval i.rev
-  change z - (leastOptimizer (R_z z f) (reverseTimeInterval z xy)).val i.rev.rev =
-    (greatestOptimizer (R_z z (R_z z f)) (reverseTimeInterval z (reverseTimeInterval z xy))).val
+  change z - (leastOptimizer (RZ z f) (reverseTimeInterval z xy)).val i.rev.rev =
+    (greatestOptimizer (RZ z (RZ z f)) (reverseTimeInterval z (reverseTimeInterval z xy))).val
       i.rev at hi
   simp only [Fin.rev_rev] at hi
-  have hg : (greatestOptimizer (R_z z (R_z z f))
+  have hg : (greatestOptimizer (RZ z (RZ z f))
       (reverseTimeInterval z (reverseTimeInterval z xy))).val =
       (greatestOptimizer f xy).val := by
-    have hp : (R_z z (R_z z f), reverseTimeInterval z (reverseTimeInterval z xy)) =
+    have hp : (RZ z (RZ z f), reverseTimeInterval z (reverseTimeInterval z xy)) =
         (f, xy) := Prod.ext (R_z_involutive z f) (reverseTimeInterval_involutive z xy)
     exact congrArg (fun p : RowProfiles k × TimeInterval => (greatestOptimizer p.1 p.2).val) hp
   rw [hg] at hi
   change z - (greatestOptimizer f xy).val i.rev =
-    (leastOptimizer (R_z z f) (reverseTimeInterval z xy)).val i
+    (leastOptimizer (RZ z f) (reverseTimeInterval z xy)).val i
   linarith
 
 
@@ -367,8 +367,8 @@ theorem extremal_adjacentDisjoint_reverse {k : ℕ} {ℓ : ℤ} {xy uv : TimeInt
     (q' : Path k ℓ (reverseTimeInterval z uv))
     (hp : HasJumpTimes p (leastOptimizer f xy))
     (hq : HasJumpTimes q (greatestOptimizer f uv))
-    (hp' : HasJumpTimes p' (greatestOptimizer (R_z z f) (reverseTimeInterval z xy)))
-    (hq' : HasJumpTimes q' (leastOptimizer (R_z z f) (reverseTimeInterval z uv)))
+    (hp' : HasJumpTimes p' (greatestOptimizer (RZ z f) (reverseTimeInterval z xy)))
+    (hq' : HasJumpTimes q' (leastOptimizer (RZ z f) (reverseTimeInterval z uv)))
     (hx : xy.val.1 ≤ uv.val.1) (hy : xy.val.2 ≤ uv.val.2) :
     AdjacentDisjoint p q ↔ AdjacentDisjoint q' p' := by
   -- The least and greatest tuples exchange under reflection.

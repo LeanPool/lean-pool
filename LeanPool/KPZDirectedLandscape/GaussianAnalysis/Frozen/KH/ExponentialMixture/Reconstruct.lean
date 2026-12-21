@@ -25,6 +25,7 @@ open scoped Topology ENNReal ContDiff
 
 namespace GaussianAnalysis.OneJumpLocalization
 
+/-- Add the prescribed direction times the scalar coordinate to each residual path. -/
 noncomputable def reconstruct (d : Fin 2 → C(ℝ, ℝ))
     (r : ℝ) (b : Fin 2 → C(ℝ, ℝ)) : Fin 2 → C(ℝ, ℝ) := fun i => b i + r • d i
 

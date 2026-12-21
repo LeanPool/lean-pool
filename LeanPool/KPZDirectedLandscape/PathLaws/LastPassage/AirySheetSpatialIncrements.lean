@@ -62,10 +62,10 @@ theorem airySheet_row_increment_event
     rw [measure_congr hcoupleSet]
   -- Shift both evaluations together, retaining their joint law.
   have hshift : σ.toMeasure.real D = σ.toMeasure.real B := by
-    have hpre : airySheet_diagonalShift x ⁻¹' B = D := by
+    have hpre : airySheetDiagonalShift x ⁻¹' B = D := by
       ext f
       simp only [Set.mem_preimage, B, D, mem_ofPred_eq,
-        airySheet_diagonalShift, ContinuousMap.coe_mk, zero_add]
+        airySheetDiagonalShift, ContinuousMap.coe_mk, zero_add]
       have hy : y - x + x = y := by ring
       have hz : z - x + x = z := by ring
       have hy2 : (y - x)^2 = (x-y)^2 := by ring
@@ -73,7 +73,7 @@ theorem airySheet_row_increment_event
       rw [hy, hz, hy2, hz2]
     simp only [measureReal_def]
     calc
-      (σ.toMeasure D).toReal = ((σ.toMeasure.map (airySheet_diagonalShift x)) B).toReal := by
+      (σ.toMeasure D).toReal = ((σ.toMeasure.map (airySheetDiagonalShift x)) B).toReal := by
         rw [Measure.map_apply (measurable_airySheet_diagonalShift x) hB, hpre]
       _ = (σ.toMeasure B).toReal := by rw [hstationary x]
   exact hshift.trans hrow.symm

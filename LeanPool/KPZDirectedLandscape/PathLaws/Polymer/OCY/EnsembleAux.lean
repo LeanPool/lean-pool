@@ -207,7 +207,7 @@ theorem continuous_regularizedStep (N : ℕ) (i : Fin N) :
 O'Connell `gmy`, and its normalized remainder is the continuous update. -/
 theorem regularizedStep_spec (N : ℕ) (i : Fin N) (c : Fin (N + 1) → ℤ)
     (f : InputPaths N) (hgap : c i.succ - c i.castSucc = (i.1 : ℤ)) :
-    elementary_transform N i (logLift N c f)
+    elementaryTransform N i (logLift N c f)
       (logLift N (fun j => c j + (i.1 + 1 : ℤ) *
         ((Pi.single i.castSucc 1 : Fin (N + 1) → ℤ) j -
           (Pi.single i.succ 1 : Fin (N + 1) → ℤ) j)) (regularizedStep N i f)) := by

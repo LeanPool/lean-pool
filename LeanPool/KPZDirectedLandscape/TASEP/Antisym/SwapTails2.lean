@@ -26,7 +26,7 @@ namespace KPZDirectedLandscape.TASEP
 
 private theorem arraySwapTails_seam {N : ℕ} {s : ArrayCrossingSite N}
     {A : ParticleArray N} (hrel : arrayRelaxed A)
-    (hs : array_first_crossing_at A s) (hpos : 0 < s.col.val)
+    (hs : arrayFirstCrossingAt A s) (hpos : 0 < s.col.val)
     (i : Fin (s.row.val + 1)) :
     A s.row i ≤ A s.nextRow (s.tailPerm s.nextRow i.succ) := by
   rw [array_tailPerm_nextRow]
@@ -46,7 +46,7 @@ private theorem arraySwapTails_seam {N : ℕ} {s : ArrayCrossingSite N}
       exact hrel s.row s.next_lt i
 
 theorem arrayRelaxed_arraySwapTails {N : ℕ} {s : ArrayCrossingSite N}
-    {A : ParticleArray N} (hrel : arrayRelaxed A) (hs : array_first_crossing_at A s)
+    {A : ParticleArray N} (hrel : arrayRelaxed A) (hs : arrayFirstCrossingAt A s)
     (hpos : 0 < s.col.val) : arrayRelaxed (arraySwapTails s A) := by
   intro n hn i
   change A n (s.tailPerm n i) ≤ A ⟨n.val + 1, hn⟩ (s.tailPerm ⟨n.val + 1, hn⟩ i.succ)
@@ -61,9 +61,9 @@ theorem arrayRelaxed_arraySwapTails {N : ℕ} {s : ArrayCrossingSite N}
     exact hrel n hn (s.tailPerm n i)
 
 private theorem array_fails_at_arraySwapTails_of_before {N : ℕ}
-    (A : ParticleArray N) {s t : ArrayCrossingSite N} (h : array_site_before t s) :
-    array_fails_at (arraySwapTails s A) t ↔ array_fails_at A t := by
-  unfold array_fails_at arraySwapTails
+    (A : ParticleArray N) {s t : ArrayCrossingSite N} (h : arraySiteBefore t s) :
+    arrayFailsAt (arraySwapTails s A) t ↔ arrayFailsAt A t := by
+  unfold arrayFailsAt arraySwapTails
   rcases h with h | ⟨hr, hc⟩
   · unfold ArrayCrossingSite.nextRow
     rw [array_tailPerm_apply_of_le s t.row h.le,
@@ -93,10 +93,10 @@ private theorem array_fails_at_arraySwapTails_of_before {N : ℕ}
 
 theorem array_first_crossing_at_arraySwapTails {N : ℕ}
     {A : ParticleArray N} {s : ArrayCrossingSite N}
-    (hrel : arrayRelaxed A) (hs : array_first_crossing_at A s) :
-    array_first_crossing_at (arraySwapTails s A) s := by
+    (hrel : arrayRelaxed A) (hs : arrayFirstCrossingAt A s) :
+    arrayFirstCrossingAt (arraySwapTails s A) s := by
   refine ⟨?_, fun t ht hf => hs.2 t ht ((array_fails_at_arraySwapTails_of_before A ht).mp hf)⟩
-  unfold array_fails_at arraySwapTails
+  unfold arrayFailsAt arraySwapTails
   rw [array_tailPerm_apply_of_le s s.row le_rfl, array_tailPerm_nextRow]
   unfold ArrayCrossingSite.nextRow
   rw [Equiv.swap_apply_left]

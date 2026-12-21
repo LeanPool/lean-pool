@@ -296,7 +296,7 @@ pathwise integrals through that endpoint, with integrability on both
 carriers included; [BI-3.4a]. -/
 theorem stieltjes_integral_restrictHorizon
     {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
-    [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
+    [NormedAddCommGroup G] [NormedSpace ℝ G]
     {T : ℝ≥0} {A : Set.Iic T → E} (hA : BoundedVariationOn A Set.univ)
     (hc : Continuous A) (u : Set.Iic T) (L : Set.Iic T → E →L[ℝ] G) (hL : Continuous L) :
     hA.vectorMeasure.Integrable L ∧
@@ -321,7 +321,7 @@ theorem stieltjes_integral_restrictHorizon
 original integrals through that endpoint, with both integrability
 conditions included; [BI-3.4a]. -/
 theorem time_integral_restrictHorizon
-    {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
+    {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     {T : ℝ≥0} (u : Set.Iic T) (g : Set.Iic T → G) (hg : Continuous g) :
     Integrable g (occupationTimeMeasure T) ∧
       Integrable (fun v : Set.Iic u.1 => g ⟨v.1, v.2.trans u.2⟩) (occupationTimeMeasure u.1) ∧
@@ -364,7 +364,7 @@ continuous finite-variation path are continuous in their endpoint.
 Integrability is included; [BI-3.4a]. -/
 theorem continuous_stieltjes_cumulative
     {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
-    [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
+    [NormedAddCommGroup G] [NormedSpace ℝ G]
     {T : ℝ≥0} {A : Set.Iic T → E} (hA : BoundedVariationOn A Set.univ)
     (hc : Continuous A) (L : Set.Iic T → E →L[ℝ] G) (hL : Continuous L) :
     hA.vectorMeasure.Integrable L ∧ Continuous (fun u =>
@@ -393,7 +393,7 @@ theorem continuous_stieltjes_cumulative
 horizon are continuous in their endpoint, with integrability included;
 [BI-3.4a]. -/
 theorem continuous_time_cumulative
-    {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
+    {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     {T : ℝ≥0} (g : Set.Iic T → G) (hg : Continuous g) :
     Integrable g (occupationTimeMeasure T) ∧
       Continuous (fun u => ∫ v in Set.Iic u, g v ∂occupationTimeMeasure T) := by

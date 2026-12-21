@@ -21,6 +21,7 @@ open scoped NNReal ENNReal
 
 namespace PathLaws
 
+/-- A Brownian vector process with covariance `a` on the given filtered time interval. -/
 structure IsBrownianVectorOn {Ω : Type*} {ι : Type*} {mΩ : MeasurableSpace Ω} [Fintype ι]
   [DecidableEq ι]
     (ℱ : Filtration ℝ≥0 mΩ) (a : Matrix ι ι ℝ) (T : ℝ≥0)

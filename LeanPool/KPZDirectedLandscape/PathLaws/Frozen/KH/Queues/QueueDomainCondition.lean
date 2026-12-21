@@ -21,7 +21,8 @@ open Filter
 
 namespace PathLaws.Queues
 
-def queue_domain (B Y : PinnedPath) : Prop :=
+/-- Positivity of the lower limiting slope of the difference at negative infinity. -/
+def queueDomain (B Y : PinnedPath) : Prop :=
   (0 : EReal) < liminf (fun x : ℝ => (((Y x - B x) / x : ℝ) : EReal)) atBot
 
 end PathLaws.Queues

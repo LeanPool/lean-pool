@@ -117,17 +117,17 @@ theorem noise_ibp_of_deps
     (P : Measure (PolyModel β n.val)) [IsProbabilityMeasure P]
     (_hB : ∀ i, IsTwoSidedBrownianReal (fun M => M.val.val i) P)
     (φ : RealMollifier) (ε : Scale) (A : ℝ≥0)
-    (χ : ℝ → ℝ) (hχ : StationaryOneLevel.is_cutoff_profile χ),
+    (χ : ℝ → ℝ) (hχ : StationaryOneLevel.isCutoffProfile χ),
     ∃ D : PolyModel β n.val → ℝ,
       AEMeasurable D P ∧
       (∀ M, 1 ≤ D M) ∧
       (∀ p : ℝ, 0 < p → Integrable (fun M => D M ^ p) P) ∧
       (∀ M L (u : Set.Icc (-(A : ℝ)) A) k,
         Integrable (velocityε M φ ε u k)
-          (Q_L M φ ε A χ hχ L u k) ∧
-        |F_L M φ ε A χ hχ L u k| +
+          (QL M φ ε A χ hχ L u k) ∧
+        |FL M φ ε A χ hχ L u k| +
           (∫ γ, |velocityε M φ ε u k γ|
-            ∂Q_L M φ ε A χ hχ L u k) ≤ D M) ∧
+            ∂QL M φ ε A χ hχ L u k) ≤ D M) ∧
       (∀ M (u : Set.Icc (-(A : ℝ)) A) k,
         Integrable (velocityε M φ ε u k) (Qε M φ ε u k) ∧
         |Fε M φ ε u k| +
@@ -137,7 +137,7 @@ theorem noise_ibp_of_deps
     (_hB : ∀ i, IsTwoSidedBrownianReal (fun M => M.val.val i) P)
     (_hind : iIndepFun (fun i M => M.val.val i) P)
     (φ : RealMollifier) (ε : Scale) (A : ℝ≥0)
-    (χ : ℝ → ℝ) (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (χ : ℝ → ℝ) (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A)
     {m : ℕ} (_hm : 0 < m)
     (y : Fin m → Set.Icc (-(A : ℝ)) A)
@@ -145,15 +145,15 @@ theorem noise_ibp_of_deps
     (f : BoundedGradientTest m)
     (x : Set.Icc (-(A : ℝ)) A),
     Integrable (fun M => noiseε M φ ε 0 x *
-      f.val (Fvec_L M φ ε A χ hχ L y k)) P ∧
+      f.val (FvecL M φ ε A χ hχ L y k)) P ∧
     (∀ j, Integrable (fun M =>
-      testPartial f j (Fvec_L M φ ε A χ hχ L y k) *
-        (if k j = 0 then J_L M φ ε A χ hχ L x (y j) else 0)) P) ∧
+      testPartial f j (FvecL M φ ε A χ hχ L y k) *
+        (if k j = 0 then JL M φ ε A χ hχ L x (y j) else 0)) P) ∧
     (∫ M, noiseε M φ ε 0 x *
-      f.val (Fvec_L M φ ε A χ hχ L y k) ∂P) =
+      f.val (FvecL M φ ε A χ hχ L y k) ∂P) =
       ∑ j, ∫ M,
-        testPartial f j (Fvec_L M φ ε A χ hχ L y k) *
-          (if k j = 0 then J_L M φ ε A χ hχ L x (y j) else 0) ∂P) :
+        testPartial f j (FvecL M φ ε A χ hχ L y k) *
+          (if k j = 0 then JL M φ ε A χ hχ L x (y j) else 0) ∂P) :
     ∀ {β : PositiveReal} {n : ℕ+}
     (P : Measure (PolyModel β n.val)) [IsProbabilityMeasure P]
     (_hB : ∀ i, IsTwoSidedBrownianReal (fun M => M.val.val i) P)
@@ -191,30 +191,30 @@ theorem noise_ibp_of_deps
       Tendsto (fun r : ℕ => (r : ℝ)) atTop atTop).atTop_add
         (tendsto_const_nhds (x := (A : ℝ) + 2)))
   let v := fun r (M : PolyModel β n.val) => noiseε M φ ε 0 x *
-    f.val (Fvec_L M φ ε A χ hχ (L r) yg k)
+    f.val (FvecL M φ ε A χ hχ (L r) yg k)
   let w := fun r (M : PolyModel β n.val) j =>
-    testPartial f j (Fvec_L M φ ε A χ hχ (L r) yg k) *
-      (if k j = 0 then J_L M φ ε A χ hχ (L r) xg (yg j) else 0)
+    testPartial f j (FvecL M φ ε A χ hχ (L r) yg k) *
+      (if k j = 0 then JL M φ ε A χ hχ (L r) xg (yg j) else 0)
   have hcut (r : ℕ) := hlocal P hB hind φ ε A χ hχ (L r) hm yg k f xg
   -- Equation (35): all the test factors converge with the marked free energies.
   have hvec (M : PolyModel β n.val) :
-      Tendsto (fun r => Fvec_L M φ ε A χ hχ (L r) yg k) atTop
+      Tendsto (fun r => FvecL M φ ε A χ hχ (L r) yg k) atTop
         (𝓝 (Fvecε M φ ε y k)) :=
     tendsto_pi_nhds.mpr fun j => cutoff_free_energy_tendsto M φ ε A χ hχ L hL (yg j) (k j)
   obtain ⟨D, _, hD1, hDp, hcutbound, _⟩ := hmoment P hB φ ε A χ hχ
   obtain ⟨C, hC, hgrowth, hpartial⟩ := test_growth f
   have hD0 (M : PolyModel β n.val) : 0 ≤ D M := zero_le_one.trans (hD1 M)
   have hFb (r : ℕ) (M : PolyModel β n.val) (j : Fin m) :
-      |F_L M φ ε A χ hχ (L r) (yg j) (k j)| ≤ D M := by
+      |FL M φ ε A χ hχ (L r) (yg j) (k j)| ≤ D M := by
     have hb := (hcutbound M (L r) (yg j) (k j)).2
     have hn : 0 ≤ ∫ γ, |velocityε M φ ε (yg j) (k j) γ|
-        ∂Q_L M φ ε A χ hχ (L r) (yg j) (k j) := integral_nonneg fun _ => abs_nonneg _
+        ∂QL M φ ε A χ hχ (L r) (yg j) (k j) := integral_nonneg fun _ => abs_nonneg _
     linarith only [hb, hn]
   have hTb (r : ℕ) (M : PolyModel β n.val) :
-      |f.val (Fvec_L M φ ε A χ hχ (L r) yg k)| ≤ 2 * C * D M := by
-    have hnorm : ‖Fvec_L M φ ε A χ hχ (L r) yg k‖ ≤ D M :=
+      |f.val (FvecL M φ ε A χ hχ (L r) yg k)| ≤ 2 * C * D M := by
+    have hnorm : ‖FvecL M φ ε A χ hχ (L r) yg k‖ ≤ D M :=
       (pi_norm_le_iff_of_nonneg (hD0 M)).mpr (hFb r M)
-    have hb := (hgrowth (Fvec_L M φ ε A χ hχ (L r) yg k)).trans
+    have hb := (hgrowth (FvecL M φ ε A χ hχ (L r) yg k)).trans
       (mul_le_mul_of_nonneg_left (add_le_add (le_refl (1 : ℝ)) hnorm) hC)
     have hd := mul_le_mul_of_nonneg_left (hD1 M) hC
     linarith only [hb, hd]
@@ -245,7 +245,7 @@ theorem noise_ibp_of_deps
     apply dominated_limit P (fun r M => w r M j) _
       (fun _ => C) (fun r => ((hcut r).2.1 j).aestronglyMeasurable) (integrable_const _)
     · intro r M
-      have hKb : |if k j = 0 then J_L M φ ε A χ hχ (L r) xg (yg j) else 0| ≤ 1 := by
+      have hKb : |if k j = 0 then JL M φ ε A χ hχ (L r) xg (yg j) else 0| ≤ 1 := by
         split
         · exact cutoff_noise_kernel_bound (smoothedModel M φ ε) (primitiveε φ ε)
             A χ hχ (L r) xg (yg j)

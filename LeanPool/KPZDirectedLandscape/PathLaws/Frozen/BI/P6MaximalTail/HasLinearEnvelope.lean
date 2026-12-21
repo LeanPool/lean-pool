@@ -19,6 +19,7 @@ open scoped NNReal
 
 namespace PathLaws
 
+/-- A common affine bound on the absolute values of the paths at nonnegative times. -/
 def HasLinearEnvelope
     {ι : Type*} (w : ι → C(ℝ≥0, ℝ)) (a : ℝ) : Prop :=
   ∃ A : ℝ, 0 ≤ A ∧ ∀ i, ∀ u : ℝ≥0,

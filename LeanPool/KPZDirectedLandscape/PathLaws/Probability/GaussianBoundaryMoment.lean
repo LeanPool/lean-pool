@@ -25,7 +25,7 @@ EJS, `PLMId` (approved route, Step 1). An explicit equal-rate terminal law gives
 the mixed-rate exponential moment, including integrability. The time and number
 of coordinates may be zero, and either positive rate may be larger. -/
 theorem integrable_integral_exp_exponentialProduct_of_hasLaw_gaussian
-    {Ω : Type*} [MeasurableSpace Ω] (ν : Measure Ω) [IsProbabilityMeasure ν]
+    {Ω : Type*} [MeasurableSpace Ω] (ν : Measure Ω)
     (n : ℕ) (a b : ℝ) (ha : 0 < a) (hb : 0 < b) (T : ℝ≥0)
     (F : Ω × (Fin n → ℝ) → ℝ) (hF : Measurable F)
     (hLaw : HasLaw (fun z => F z - ∑ i, z.2 i)

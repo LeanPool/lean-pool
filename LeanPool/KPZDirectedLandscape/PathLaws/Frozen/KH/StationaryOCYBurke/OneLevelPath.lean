@@ -26,6 +26,7 @@ open scoped NNReal ENNReal
 
 namespace PathLaws.StationaryOCY
 
+/-- The down-right path with one corner, at the fixed position `c`. -/
 def oneLevelPath (c : ℝ) : DownRightPath 1 :=
   ⟨fun _ => c, by intro _ _ _; exact le_rfl⟩
 

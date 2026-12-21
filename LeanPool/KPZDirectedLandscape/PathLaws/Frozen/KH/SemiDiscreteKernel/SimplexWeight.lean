@@ -21,6 +21,7 @@ open Set
 
 namespace PathLaws.Polymer.SemiDiscrete
 
+/-- The exponential of the inverse temperature times the energy of the specified jump times. -/
 noncomputable def simplexWeight (B : Environment) (β : InverseTemperature) (m : ℤ)
     (d : ℕ) (x y : ℝ) (w : Fin d → ℝ) : ℝ :=
   Real.exp (β.1 * ∑ i : Fin (d + 1),

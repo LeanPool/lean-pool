@@ -59,19 +59,19 @@ private theorem preimage_eventualLowerHit_addDrift (s c u : ℝ) :
   exact exists_congr fun _ => and_congr_right fun _ =>
     ⟨fun h => by linarith, fun h => by linarith⟩
 
-private theorem measure_lower_linear_side {W : PathLaw} (hW : is_two_sided_wiener₂ W)
+private theorem measure_lower_linear_side {W : PathLaw} (hW : isTwoSidedWiener₂ W)
     (s : ℝ) {c u : ℝ} (hc : 0 < c) (hu : 0 < u) :
     (W : Measure C(ℝ, ℝ)) {f | ∃ t : ℝ, 0 ≤ t ∧ f (s + t) - f s ≤ -(u + c * t)} =
       ENNReal.ofReal (Real.exp (-(c * u))) := by
-  have hW₀ : is_two_sided_brownian 2 0 W := hW
-  have hWc : is_two_sided_brownian 2 c (W.map (addDrift c)) := by
+  have hW₀ : isTwoSidedBrownian 2 0 W := hW
+  have hWc : isTwoSidedBrownian 2 c (W.map (addDrift c)) := by
     simpa only [zero_add] using is_two_sided_brownian_map_addDrift hW₀ c
   rw [← preimage_eventualLowerHit_addDrift, ← ProbabilityMeasure.map_apply' W (measurable_addDrift
     c).aemeasurable
     (measurableSet_eventualLowerHit s u)]
   exact measure_hits_lower_eq hWc hc s hu
 
-theorem measure_crosses_linear_boundary_le {W : PathLaw} (hW : is_two_sided_wiener₂ W)
+theorem measure_crosses_linear_boundary_le {W : PathLaw} (hW : isTwoSidedWiener₂ W)
     (s : ℝ) {c u : ℝ} (hc : 0 < c) (hu : 0 < u) :
     (W : Measure C(ℝ, ℝ)) {f | ∃ t : ℝ, 0 ≤ t ∧ u + c * t ≤ |f (s + t) - f s|} ≤
       ENNReal.ofReal (2 * Real.exp (-(c * u))) := by
@@ -104,7 +104,7 @@ theorem measure_crosses_linear_boundary_le {W : PathLaw} (hW : is_two_sided_wien
       f (s + t) - f s ≤ -(u + c * t)}
     rw [← preimage_eventualLowerHit_addDrift]
     exact (measurableSet_eventualLowerHit s u).preimage (measurable_addDrift c)
-  have hW₀ : is_two_sided_brownian 2 0 W := hW
+  have hW₀ : isTwoSidedBrownian 2 0 W := hW
   have hn := hasLaw_neg hW₀ (V := W) (by simpa only [neg_zero] using hW₀)
   have hneg : (W : Measure C(ℝ, ℝ)) (N ⁻¹' L) = (W : Measure C(ℝ, ℝ)) L := by
     rw [← Measure.map_apply (show Measurable N from measurable_hitNeg) hL, hn.map_eq]

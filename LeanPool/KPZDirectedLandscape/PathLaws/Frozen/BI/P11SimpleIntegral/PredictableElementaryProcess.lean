@@ -19,6 +19,7 @@ namespace PathLaws
 open MeasureTheory Set
 open scoped NNReal ENNReal
 
+/-- Evaluate the predictable step process by summing its weighted interval indicators. -/
 noncomputable def PredictableElementary.process
     {Ω : Type*} {mΩ : MeasurableSpace Ω}
     {ℱ : Filtration ℝ≥0 mΩ} {T : ℝ≥0} {P : Measure Ω}

@@ -27,6 +27,7 @@ open scoped Topology ENNReal NNReal ContDiff
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The jump-time law with the normalized smooth terminal cutoff weight. -/
 noncomputable def smoothQ {β : PositiveReal} {φ : ℝ → ℝ} {M : Model β φ}
     {ε : PositiveReal} {A : ℝ≥0} (χ : SmoothCutoff M ε A) (a : Icc (-(A : ℝ)) A) : Measure ℝ :=
   (reference β 0).withDensity (fun t => ENNReal.ofReal (smoothDensity χ a t))

@@ -47,6 +47,7 @@ theorem rectangle_gap_iff {N m : ℕ} (labels : Fin m ↪ Fin N) (a : Fin m → 
       (h z.val.1)
 
 open Classical in
+/-- Sum the array weights over interlacing arrays satisfying the gap restrictions. -/
 noncomputable def rectangleGapWeight {N m : ℕ} (t : ℝ≥0) (y : Config N)
     (labels : Fin m ↪ Fin N) (a : Fin m → ℝ) (L U : ℤ) : ℝ :=
   ∑ A ∈ rectangleArrays N L U with arrayInterlaces A ∧

@@ -424,7 +424,7 @@ theorem process_smul (c : ℝ) (H : PredictableElementary ℱ T P) (u : ℝ≥0)
 elementary processes themselves. This supplies the approximation domain
 for [BI-3.4a] and [BI-4.5], without any chosen representatives. -/
 theorem mem_elementaryIntegralDomain_iff_provider
-    [IsProbabilityMeasure P] (f : Lp ℝ 2 (timeProbabilityMeasure T P)) :
+ (f : Lp ℝ 2 (timeProbabilityMeasure T P)) :
     f ∈ elementaryIntegralDomain ℱ T P ↔
       ∃ (H : ℕ → PredictableElementary ℱ T P)
         (g : ℕ → Lp ℝ 2 (timeProbabilityMeasure T P)),

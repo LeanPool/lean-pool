@@ -540,33 +540,33 @@ theorem centered_loading_cancellation {n : ℕ} (φ : RealMollifier) (ε : Scale
 cutoff covariance kernel; Z, `eq:covariance-kernel`. -/
 theorem averaged_loading_pairing {β : PositiveReal} {n : ℕ}
     (M : PolyModel β n) (φ : RealMollifier) (ε : Scale)
-    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (x y : Icc (-(A : ℝ)) A)
     (k : Fin (n + 1))
     (hi : Integrable (LocalNoise.loading (φ.intervalTest ⟨ε.val, ε.property.1⟩) y.val k)
-      (Q_L M φ ε A χ hχ L y k)) :
+      (QL M φ ε A χ hχ L y k)) :
     Integrable (fun γ => inner ℝ
       (∫ η, LocalNoise.loading (φ.intervalTest ⟨ε.val, ε.property.1⟩) y.val k η
-        ∂Q_L M φ ε A χ hχ L y k)
+        ∂QL M φ ε A χ hχ L y k)
       (LocalNoise.loading (φ.slopeTest ⟨ε.val, ε.property.1⟩) x.val 0 γ))
-      (Q_L M φ ε A χ hχ L x 0) ∧
+      (QL M φ ε A χ hχ L x 0) ∧
     (∫ γ, inner ℝ
       (∫ η, LocalNoise.loading (φ.intervalTest ⟨ε.val, ε.property.1⟩) y.val k η
-        ∂Q_L M φ ε A χ hχ L y k)
+        ∂QL M φ ε A χ hχ L y k)
       (LocalNoise.loading (φ.slopeTest ⟨ε.val, ε.property.1⟩) x.val 0 γ)
-        ∂Q_L M φ ε A χ hχ L x 0) = K_L M φ ε A χ hχ L k x y := by
-  let μ : Measure (JumpTimes n) := Q_L M φ ε A χ hχ L x 0
-  let ν : Measure (JumpTimes (n - k.val)) := Q_L M φ ε A χ hχ L y k
+        ∂QL M φ ε A χ hχ L x 0) = KL M φ ε A χ hχ L k x y := by
+  let μ : Measure (JumpTimes n) := QL M φ ε A χ hχ L x 0
+  let ν : Measure (JumpTimes (n - k.val)) := QL M φ ε A χ hχ L y k
   have : IsProbabilityMeasure μ := Q_L_probability M φ ε A χ hχ L x 0
   have : IsProbabilityMeasure ν := Q_L_probability M φ ε A χ hχ L y k
   have hK : Integrable (pairingIntegrand (primitiveε φ ε).val k x.val y.val) (ν.prod μ) :=
     (kernel_L_spec M φ ε A χ hχ L k x y).1
   have he (γ : JumpTimes n) : inner ℝ
       (∫ η, LocalNoise.loading (φ.intervalTest ⟨ε.val, ε.property.1⟩) y.val k η
-        ∂Q_L M φ ε A χ hχ L y k)
+        ∂QL M φ ε A χ hχ L y k)
       (LocalNoise.loading (φ.slopeTest ⟨ε.val, ε.property.1⟩) x.val 0 γ) =
       ∫ η, pairingIntegrand (primitiveε φ ε).val k x.val y.val (η, γ)
-        ∂Q_L M φ ε A χ hχ L y k := by
+        ∂QL M φ ε A χ hχ L y k := by
     rw [real_inner_comm, ← integral_inner hi]
     apply integral_congr_ae
     exact Eventually.of_forall fun η => (real_inner_comm _ _).trans
@@ -583,15 +583,15 @@ kernel, with zero contribution from a higher start;
 Z, `eq:white-noise-kernel`. -/
 theorem averaged_noise_pairing {β : PositiveReal} {n : ℕ+}
     (M : PolyModel β n.val) (φ : RealMollifier) (ε : Scale)
-    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.is_cutoff_profile χ)
+    (A : ℝ≥0) (χ : ℝ → ℝ) (hχ : StationaryOneLevel.isCutoffProfile χ)
     (L : StationaryOneLevel.CutoffScale A) (x y : Icc (-(A : ℝ)) A)
     (k : Fin (n.val + 1))
     (hi : Integrable (LocalNoise.loading (φ.intervalTest ⟨ε.val, ε.property.1⟩) y.val k)
-      (Q_L M φ ε A χ hχ L y k)) :
+      (QL M φ ε A χ hχ L y k)) :
     inner ℝ (∫ η, LocalNoise.loading (φ.intervalTest ⟨ε.val, ε.property.1⟩) y.val k η
-      ∂Q_L M φ ε A χ hχ L y k)
+      ∂QL M φ ε A χ hχ L y k)
       (PiLp.single 2 (0 : Fin (n.val + 1)) (φ.slopeTest ⟨ε.val, ε.property.1⟩ x.val)) =
-        if k = 0 then J_L M φ ε A χ hχ L x y else 0 := by
+        if k = 0 then JL M φ ε A χ hχ L x y else 0 := by
   rw [real_inner_comm, ← integral_inner hi]
   by_cases hk : k = 0
   · subst k
@@ -599,8 +599,8 @@ theorem averaged_noise_pairing {β : PositiveReal} {n : ℕ+}
     change (∫ η, inner ℝ
         (PiLp.single 2 (0 : Fin (n.val + 1)) (φ.slopeTest ⟨ε.val, ε.property.1⟩ x.val))
         (LocalNoise.loading (φ.intervalTest ⟨ε.val, ε.property.1⟩) y.val 0 η)
-        ∂Q_L M φ ε A χ hχ L y 0) =
-      ∫ η, noiseIntegrand (primitiveε φ ε).val x.val y.val η ∂Q_L M φ ε A χ hχ L y 0
+        ∂QL M φ ε A χ hχ L y 0) =
+      ∫ η, noiseIntegrand (primitiveε φ ε).val x.val y.val η ∂QL M φ ε A χ hχ L y 0
     apply integral_congr_ae
     exact Eventually.of_forall fun η => (real_inner_comm _ _).trans
       (loading_noise_pairing n.pos φ ε x.val y.val η)

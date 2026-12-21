@@ -32,7 +32,7 @@ in H `thm:ocy` supplies `d > 0`. -/
 theorem existsUnique_two_sided_brownian_with_drift_law_provider
     (d m : ℝ) (hd : 0 < d) :
     ∃! P : Measure C(ℝ, ℝ),
-      IsProbabilityMeasure P ∧ is_two_sided_brownian_with_drift id P d m := by
+      IsProbabilityMeasure P ∧ isTwoSidedBrownianWithDrift id P d m := by
   -- Take two independent copies of the continuous one-sided coordinate law.
   obtain ⟨W, hW, _⟩ := existsUnique_isBrownianReal_eval
   let μ : Measure C(ℝ≥0, ℝ) := W

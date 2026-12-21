@@ -43,7 +43,7 @@ private theorem window_cell_weights {n : ℕ} (p : Fin (n + 1) → ℝ) (hp : Mo
   ring
 
 theorem map_window_eq_withDensity {W V : PathLaw} {m : ℝ}
-    (hW : is_two_sided_wiener₂ W) (hV : is_two_sided_brownian 2 m V)
+    (hW : isTwoSidedWiener₂ W) (hV : isTwoSidedBrownian 2 m V)
     (s : ℝ) (T : ℝ≥0) :
     (V : Measure C(ℝ, ℝ)).map (window s T) =
       ((W : Measure C(ℝ, ℝ)).map (window s T)).withDensity

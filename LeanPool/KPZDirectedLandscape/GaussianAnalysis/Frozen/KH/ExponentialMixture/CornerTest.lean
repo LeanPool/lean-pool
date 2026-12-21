@@ -25,6 +25,8 @@ open scoped Topology ENNReal ContDiff
 
 namespace GaussianAnalysis
 
+/-- A compactly supported continuously differentiable test supported at positive vertical
+coordinate. -/
 abbrev CornerTest (p m : ℕ) :=
   {f : ((Fin p → ℝ) × (Fin m → ℝ)) × ℝ → ℝ //
     ContDiff ℝ 1 f ∧ HasCompactSupport f ∧ tsupport f ⊆ {z | 0 < z.2}}

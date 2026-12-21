@@ -22,15 +22,15 @@ open scoped BigOperators
 namespace PathLaws.DL
 
 /-- The literal signed row and time reversal in DOV §5, preceding L:rev-wm-fact. -/
-def R_z {k : ℕ} (z : ℝ) (f : RowProfiles k) : RowProfiles k :=
+def RZ {k : ℕ} (z : ℝ) (f : RowProfiles k) : RowProfiles k :=
   fun j => -(f j.rev).comp ⟨fun t => z - t, continuous_const.sub continuous_id⟩
 
 /-- Evaluation of DOV's signed reversal, preceding L:rev-wm-fact. -/
 theorem R_z_apply {k : ℕ} (z : ℝ) (f : RowProfiles k) (j : Fin (k + 1)) (t : ℝ) :
-    R_z z f j t = -f j.rev (z - t) := rfl
+    RZ z f j t = -f j.rev (z - t) := rfl
 
 /-- DOV's reversal is an involution (L:rev-wm-fact). -/
-theorem R_z_involutive {k : ℕ} (z : ℝ) : Function.Involutive (R_z (k := k) z) := by
+theorem R_z_involutive {k : ℕ} (z : ℝ) : Function.Involutive (RZ (k := k) z) := by
   intro f
   funext j
   apply ContinuousMap.ext
@@ -100,13 +100,13 @@ theorem withEndpoints_reverseJumpTuple {k : ℕ} (z : ℝ) (xy : TimeInterval)
 /-- Each reversed path has exactly its original length (DOV L:rev-wm-fact). -/
 theorem pathLength_reverse {k : ℕ} (z : ℝ) (f : RowProfiles k) (xy : TimeInterval)
     (t : jumpSimplex k xy) :
-    pathLength (R_z z f) (reverseTimeInterval z xy) (reverseJumpSimplexEquiv z xy t) =
+    pathLength (RZ z f) (reverseTimeInterval z xy) (reverseJumpSimplexEquiv z xy t) =
       pathLength f xy t := by
   -- Each new increment is the old increment on the reversed row.
   have hrow (j : Fin (k + 1)) :
-      R_z z f j (PathLaws.Simplex.withEndpoints k (reverseTimeInterval z xy).val.1
+      RZ z f j (PathLaws.Simplex.withEndpoints k (reverseTimeInterval z xy).val.1
         (reverseTimeInterval z xy).val.2 (reverseJumpTuple z t.val) j.succ) -
-      R_z z f j (PathLaws.Simplex.withEndpoints k (reverseTimeInterval z xy).val.1
+      RZ z f j (PathLaws.Simplex.withEndpoints k (reverseTimeInterval z xy).val.1
         (reverseTimeInterval z xy).val.2 (reverseJumpTuple z t.val) j.castSucc) =
       f j.rev (PathLaws.Simplex.withEndpoints k xy.val.1 xy.val.2 t.val j.rev.succ) -
       f j.rev (PathLaws.Simplex.withEndpoints k xy.val.1 xy.val.2 t.val j.rev.castSucc) := by
@@ -125,7 +125,7 @@ theorem pathLength_reverse {k : ℕ} (z : ℝ) (f : RowProfiles k) (xy : TimeInt
 /-- Reversal preserves the literal range of path lengths (DOV L:rev-wm-fact). -/
 theorem range_pathLength_reverse {k : ℕ} (z : ℝ) (f : RowProfiles k)
     (xy : TimeInterval) :
-    Set.range (pathLength (R_z z f) (reverseTimeInterval z xy)) =
+    Set.range (pathLength (RZ z f) (reverseTimeInterval z xy)) =
       Set.range (pathLength f xy) := by
   -- The simplex equivalence transports every path in both directions.
   ext a
@@ -139,7 +139,7 @@ theorem range_pathLength_reverse {k : ℕ} (z : ℝ) (f : RowProfiles k)
 /-- Single-path last-passage values are invariant under DOV's signed reversal
 (the first equality of L:rev-wm-fact). -/
 theorem lastPassage_reverse {k : ℕ} (z : ℝ) (f : RowProfiles k) (xy : TimeInterval) :
-    lastPassage (R_z z f) (reverseTimeInterval z xy) = lastPassage f xy := by
+    lastPassage (RZ z f) (reverseTimeInterval z xy) = lastPassage f xy := by
   -- Equal length ranges have equal suprema, including degenerate intervals.
   unfold lastPassage
   rw [range_pathLength_reverse]

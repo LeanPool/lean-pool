@@ -213,7 +213,7 @@ theorem disjointFamilyLength_reverse_exists {n k : ℕ} {ℓ : ℤ}
     (f : RowProfiles k) (xy : TimeInterval) (z : ℝ)
     (t : DisjointFamilyJumps k ℓ (fun _ : Fin n => xy)) :
     ∃ u : DisjointFamilyJumps k ℓ (fun _ : Fin n => reverseTimeInterval z xy),
-      disjointFamilyLength (R_z z f) _ u = disjointFamilyLength f _ t := by
+      disjointFamilyLength (RZ z f) _ u = disjointFamilyLength f _ t := by
   classical
   -- Reverse both the family labels and all jump tuples.
   obtain ⟨π, hπ⟩ := t.property
@@ -223,7 +223,7 @@ theorem disjointFamilyLength_reverse_exists {n k : ℕ} {ℓ : ℤ}
   refine ⟨u, ?_⟩
   -- Single-path length preservation followed by the family permutation.
   unfold disjointFamilyLength
-  change (∑ i : Fin n, pathLength (R_z z f) (reverseTimeInterval z xy)
+  change (∑ i : Fin n, pathLength (RZ z f) (reverseTimeInterval z xy)
       (reverseJumpSimplexEquiv z xy (t.val i.rev))) = _
   simp_rw [pathLength_reverse]
   exact Equiv.sum_comp Fin.revPerm (fun i => pathLength f xy (t.val i))
@@ -232,18 +232,18 @@ theorem disjointFamilyLength_reverse_exists {n k : ℕ} {ℓ : ℤ}
 range of common-endpoint family lengths. -/
 theorem range_disjointFamilyLength_reverse {n k : ℕ} {ℓ : ℤ}
     (f : RowProfiles k) (xy : TimeInterval) (z : ℝ) :
-    Set.range (disjointFamilyLength (ℓ := ℓ) (R_z z f)
+    Set.range (disjointFamilyLength (ℓ := ℓ) (RZ z f)
       (fun _ : Fin n => reverseTimeInterval z xy)) =
     Set.range (disjointFamilyLength (ℓ := ℓ) f (fun _ : Fin n => xy)) := by
   -- Apply the forward transport twice and use the two involutions.
   ext v
   constructor
   · rintro ⟨t, rfl⟩
-    have h := disjointFamilyLength_reverse_exists (R_z z f)
+    have h := disjointFamilyLength_reverse_exists (RZ z f)
       (reverseTimeInterval z xy) z t
     have hxy : reverseTimeInterval z (reverseTimeInterval z xy) = xy :=
       reverseTimeInterval_involutive z xy
-    have hf : R_z z (R_z z f) = f := R_z_involutive z f
+    have hf : RZ z (RZ z f) = f := R_z_involutive z f
     rw [hxy, hf] at h
     obtain ⟨u, hu⟩ := h
     exact ⟨u, hu⟩
@@ -309,7 +309,7 @@ theorem pitman_reversal_prefix_sum (n k : ℕ) (hk : k ≤ n + 1) (ℓ : ℤ)
     simp
   -- On [0,T], the input profiles differ from signed reversal by row constants.
   have hrow : ∀ j s, xy.val.1 ≤ s → s ≤ xy.val.2 →
-      G j s = f j T + R_z (T : ℝ) F j s := by
+      G j s = f j T + RZ (T : ℝ) F j s := by
     intro j s hs ht
     change 0 ≤ s at hs
     change s ≤ (T : ℝ) at ht
@@ -326,7 +326,7 @@ theorem pitman_reversal_prefix_sum (n k : ℕ) (hk : k ≤ n + 1) (ℓ : ℤ)
     ring
   -- Row constants cancel, and the reversal preserves the full length range.
   have hlength : disjointFamilyLength (ℓ := ℓ) G (fun _ : Fin k => xy) =
-      disjointFamilyLength (ℓ := ℓ) (R_z (T : ℝ) F) (fun _ : Fin k => xy) := by
+      disjointFamilyLength (ℓ := ℓ) (RZ (T : ℝ) F) (fun _ : Fin k => xy) := by
     funext t
     exact disjointFamilyLength_eq_of_row_constants _ _ xy (fun j => f j T) hrow t
   have hrange := range_disjointFamilyLength_reverse (n := k) (ℓ := ℓ) F xy (T : ℝ)

@@ -20,6 +20,7 @@ open MeasureTheory
 
 namespace GaussianAnalysis
 
+/-- The oriented interval viewed as an `L²` test function. -/
 def orientedIntervalTest (y : ℝ) : Lp ℝ 2 (volume : Measure ℝ) :=
   (orientedInterval_memLp y).toLp (orientedInterval y)
 

@@ -28,7 +28,7 @@ namespace KPZDirectedLandscape.FieldProbability
 
 /-- The compact-open space of real-valued paths on a locally compact second-countable
 Hausdorff domain is Polish. -/
-theorem polishSpace_continuousMap_real (X : Type*) [TopologicalSpace X] [T2Space X]
+theorem polishSpace_continuousMap_real (X : Type*) [TopologicalSpace X]
     [LocallyCompactSpace X] [SecondCountableTopology X] : PolishSpace C(X, ℝ) := by
   -- Combine the real entourages with a compact exhaustion of the domain.
   obtain ⟨_, hV⟩ := exists_antitone_basis (𝓤 ℝ)

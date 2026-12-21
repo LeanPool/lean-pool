@@ -24,8 +24,11 @@ open scoped ContDiff
 
 namespace GaussianAnalysis
 
+/-- A smooth, even real mollifier of positive support radius and unit integral. -/
 structure RealMollifier where
+  /-- The real-valued mollifier profile. -/
   toFun : ℝ → ℝ
+  /-- The positive radius bounding the support of the profile. -/
   radius : ℝ
   radius_pos : 0 < radius
   smooth : ContDiff ℝ ∞ toFun

@@ -38,7 +38,7 @@ private theorem sqrt_diffusion_sq (d : ℝ≥0) :
   NNReal.eq (Real.sq_sqrt d.coe_nonneg)
 
 private theorem half_point_law {d : ℝ≥0} (hd : 0 < d) {m : ℝ} {W : PathLaw}
-    (hW : is_two_sided_brownian d m W) (time : ℝ≥0 → ℝ) (t : ℝ≥0)
+    (hW : isTwoSidedBrownian d m W) (time : ℝ≥0 → ℝ) (t : ℝ≥0)
     (ht : |time t| = (t : ℝ)) :
     HasLaw (standardizedHalf d m time t) (gaussianReal 0 t) (W : Measure C(ℝ, ℝ)) := by
   have h := hasLaw_increment hW 0 (time t)
@@ -60,7 +60,7 @@ private theorem disjoint_ordered_cells {n : ℕ} (u v : Fin n → ℝ)
   · exact (Set.disjoint_left.2 fun _ hj hi => (hj.2.trans_le (h j i hlt)).not_gt hi.1).symm
 
 private theorem half_independent_increments {d : ℝ≥0} {m : ℝ} {W : PathLaw}
-    (hW : is_two_sided_brownian d m W) (time : ℝ≥0 → ℝ)
+    (hW : isTwoSidedBrownian d m W) (time : ℝ≥0 → ℝ)
     (htime : Monotone time ∨ Antitone time) :
     HasIndepIncrements (standardizedHalf d m time) (W : Measure C(ℝ, ℝ)) := by
   intro n t ht
@@ -93,7 +93,7 @@ private theorem half_independent_increments {d : ℝ≥0} {m : ℝ} {W : PathLaw
     ring
 
 private theorem half_isBrownian {d : ℝ≥0} (hd : 0 < d) {m : ℝ} {W : PathLaw}
-    (hW : is_two_sided_brownian d m W) (time : ℝ≥0 → ℝ)
+    (hW : isTwoSidedBrownian d m W) (time : ℝ≥0 → ℝ)
     (hc : Continuous time) (htime : Monotone time ∨ Antitone time)
     (ha : ∀ t, |time t| = (t : ℝ)) :
     IsBrownianReal (standardizedHalf d m time) (W : Measure C(ℝ, ℝ)) := by
@@ -150,7 +150,7 @@ private theorem gridHeights_fillCells {J : Finset ℝ} (S : Finset J)
   · rfl
 
 private theorem halves_independent {d : ℝ≥0} {m : ℝ} {W : PathLaw}
-    (hW : is_two_sided_brownian d m W) :
+    (hW : isTwoSidedBrownian d m W) :
     IndepFun (fun f t => standardizedHalf d m (fun u => (u : ℝ)) t f)
       (fun f t => standardizedHalf d m (fun u => -(u : ℝ)) t f) (W : Measure C(ℝ, ℝ)) := by
   classical
@@ -442,7 +442,7 @@ theorem is_two_sided_brownian_iff_standardized_halves
     let P := (W : Measure C(ℝ, ℝ))
     let positive := standardizedHalf d m (fun t => (t : ℝ))
     let negative := standardizedHalf d m (fun t => -(t : ℝ))
-    is_two_sided_brownian d m W ↔
+    isTwoSidedBrownian d m W ↔
       IsBrownianReal positive P ∧ IsBrownianReal negative P ∧
         IndepFun (fun f t => positive t f) (fun f t => negative t f) P := by
   dsimp only

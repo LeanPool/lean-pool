@@ -391,7 +391,7 @@ theorem one_jump_switch_provider {β : PositiveReal} {φ : ℝ → ℝ} (M : Mod
 
 /-- A compact-maximum bound for both continuous convolution versions, used
 before finite-cutoff differentiation; pinned ZH-E6 §7.3, (13), and after (27). -/
-theorem compact_mollification_bound_provider (φ : ℝ → ℝ) (hφ : is_mollifier φ) (ε : PositiveReal)
+theorem compact_mollification_bound_provider (φ : ℝ → ℝ) (hφ : isMollifier φ) (ε : PositiveReal)
     (R : ℝ≥0) (hR : tsupport φ ⊆ Icc (-(R : ℝ)) R) :
     ∃ C : ℝ, 0 < C ∧ ∀ (β : PositiveReal) (M : Model β φ) (T : ℝ≥0) (i : Fin 2) (t : ℝ),
       |t| ≤ T → |environment M ⟨ε.val, ε.property.le⟩ i t| + |noise M ε i t| ≤
@@ -482,7 +482,7 @@ theorem compactMaximum_le_envelope {β : PositiveReal} {φ : ℝ → ℝ}
 
 /-- The smoothed paths and noise have polynomial growth for every fixed
 positive scale; pinned ZH-E6 §7.3, (4). The constant is independent of `β`. -/
-theorem mollified_polynomial_growth_provider (φ : ℝ → ℝ) (hφ : is_mollifier φ) (ε : PositiveReal) :
+theorem mollified_polynomial_growth_provider (φ : ℝ → ℝ) (hφ : isMollifier φ) (ε : PositiveReal) :
     ∃ C : ℝ, 0 < C ∧ ∀ (β : PositiveReal) (M : PolynomialModel β φ) (i : Fin 2) (t : ℝ),
       |environment M.val ⟨ε.val, ε.property.le⟩ i t| + |noise M.val ε i t| ≤
         C * envelope M * (1 + |t| ^ (3 / 4 : ℝ)) := by
@@ -516,7 +516,7 @@ theorem mollified_polynomial_growth_provider (φ : ℝ → ℝ) (hφ : is_mollif
 
 /-- The weighted spatial-insertion tail before Jensen is invoked;
 pinned ZH-E6 §7.3, (5a). The random majorant is only pathwise. -/
-theorem weighted_spatial_tail_provider {β : PositiveReal} {φ : ℝ → ℝ} (hφ : is_mollifier φ)
+theorem weighted_spatial_tail_provider {β : PositiveReal} {φ : ℝ → ℝ} (hφ : isMollifier φ)
     (ε : PositiveReal) (K : Set ℝ) (hK : IsCompact K) (ℓ : Tilt β) :
     ∃ C : ℝ, 0 < C ∧ ∀ (M : PolynomialModel β φ) (a : ℝ), a ∈ K → ∀ t : ℝ, 0 ≤ t →
       Real.exp (ℓ.val * t + β.val * (hamiltonian (environment M.val ⟨ε.val, ε.property.le⟩) a 0 t -

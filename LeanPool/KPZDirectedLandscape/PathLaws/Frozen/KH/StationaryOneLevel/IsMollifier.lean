@@ -24,7 +24,8 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
-def is_mollifier (φ : ℝ → ℝ) : Prop :=
+/-- The smoothness, symmetry, compact support, and normalization conditions for a mollifier. -/
+def isMollifier (φ : ℝ → ℝ) : Prop :=
   ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ ∧ Function.Even φ ∧ HasCompactSupport φ ∧
     (∀ t, 0 ≤ φ t) ∧ Integrable φ ∧ (∫ t, φ t) = 1
 

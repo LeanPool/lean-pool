@@ -17,6 +17,7 @@ public import Mathlib.Algebra.Group.Indicator
 
 namespace PathLaws
 
+/-- The signed indicator of the oriented interval from `a` to `b`. -/
 noncomputable def orientedIntervalIndicator (a b : ℝ) : ℝ → ℝ :=
   fun z =>
     (Set.Ioc a b).indicator (fun _ : ℝ => (1 : ℝ)) z -

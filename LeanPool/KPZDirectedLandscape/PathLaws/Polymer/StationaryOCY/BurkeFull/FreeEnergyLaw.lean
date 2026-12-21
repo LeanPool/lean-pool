@@ -39,7 +39,7 @@ theorem burke_full_free_energy_of_deps
       (_ : iIndepFun (fun i => fun M : Model β n.val => M.val i) P)
       (x : DownRightPath n),
       iIndepFun (pathOutput x) P ∧
-        (∀ k, is_standard_brownian_on (horizontalInterval x k)
+        (∀ k, isStandardBrownianOn (horizontalInterval x k)
           (fun s M => horizontal M x k s) P) ∧
         (∀ i, HasLaw (fun M => G M (x.val i) i)
           (gammaMeasure β.val⁻¹ (β.val ^ 2)⁻¹) P) ∧
@@ -50,7 +50,7 @@ theorem burke_full_free_energy_of_deps
     (hind : iIndepFun (fun i => fun M : Model β n.val => M.val i) P)
     (x : DownRightPath n) :
     iIndepFun (freeEnergyOutput x) P ∧
-      (∀ k, is_standard_brownian_on (horizontalInterval x k)
+      (∀ k, isStandardBrownianOn (horizontalInterval x k)
         (fun s M => horizontal M x k s) P) ∧
       (∀ i, HasLaw (fun M => V M (x.val i) i) (scaledLogGammaLaw β) P) ∧
       (∀ᵐ M ∂P, (∀ k, Continuous (horizontal M x k)) ∧

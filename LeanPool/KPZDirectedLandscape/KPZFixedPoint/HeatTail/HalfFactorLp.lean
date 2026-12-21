@@ -72,6 +72,7 @@ private theorem heatTail_envelope_integral {m : ℕ} (b : Fin m → ℝ) {C : �
   rw [integral_const, hc, smul_eq_mul, div_eq_mul_inv]
   exact le_of_eq (by ring)
 
+/-- Square-integrability and uniform `L²` bounds for discrete and continuum heat factors. -/
 structure HeatTailL2Control {m : ℕ} (b : Fin m → ℝ)
     (F : TASEP.Positive → ℝ → Fin m × ℝ → ℝ) (f : ℝ → Fin m × ℝ → ℝ) : Prop where
   continuum : Integrable (fun z => factorL2 (fredholmMeasure b) (f z) ^ 2)

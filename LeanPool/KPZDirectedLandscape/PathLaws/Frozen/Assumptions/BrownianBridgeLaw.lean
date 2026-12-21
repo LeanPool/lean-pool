@@ -23,6 +23,7 @@ open scoped NNReal
 
 namespace PathLaws
 
+/-- Push forward a Wiener law to bridges on `[s, t]` with the prescribed endpoints. -/
 noncomputable def brownianBridgeLaw :
     ∀ {s t : ℝ}, s < t → ℝ → ℝ → ProbabilityMeasure C(ℝ≥0, ℝ) →
       ProbabilityMeasure C(↥(Set.Icc s t), ℝ) :=

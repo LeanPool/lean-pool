@@ -18,7 +18,8 @@ public import Mathlib.Basic.Real.Basic
 
 namespace PathLaws.Queues
 
-def increment_le (f g : ℝ → ℝ) : Prop :=
+/-- The pointwise comparison of the increments of two paths over ordered times. -/
+def incrementLe (f g : ℝ → ℝ) : Prop :=
   ∀ x y : ℝ, x < y → increment f x y ≤ increment g x y
 
 end PathLaws.Queues

@@ -28,6 +28,7 @@ open scoped NNReal ENNReal
 
 namespace PathLaws.StationaryOCY
 
+/-- The ratio of partition functions at consecutive levels. -/
 noncomputable def G {β : PositiveReal} {n : ℕ} (M : Model β n) (x : ℝ) (i : Fin n) : ℝ :=
   Z M x i.succ / Z M x i.castSucc
 

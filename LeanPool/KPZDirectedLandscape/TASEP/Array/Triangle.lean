@@ -27,6 +27,7 @@ open scoped BigOperators ENNReal NNReal Topology
 namespace KPZDirectedLandscape.TASEP
 
 open Classical in
+/-- A triangular array of integer positions, with `n + 1` positions in row `n`. -/
 abbrev ParticleArray (N : ℕ) := (n : Fin N) → Fin (n.val + 1) → ℤ
 
 open Classical in

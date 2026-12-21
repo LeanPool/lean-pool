@@ -19,6 +19,7 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 
 namespace GaussianAnalysis
 
+/-- Normalize a nonzero direction to unit norm. -/
 noncomputable def unitDirection {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] (g : {g :
   H // g ≠ 0}) : H :=
   NormedSpace.normalize g.val

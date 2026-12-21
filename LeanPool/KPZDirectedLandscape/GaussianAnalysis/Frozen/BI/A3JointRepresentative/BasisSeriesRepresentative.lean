@@ -19,6 +19,7 @@ open scoped Topology
 
 namespace GaussianAnalysis
 
+/-- The representative of the Gaussian basis series obtained from its pointwise limit. -/
 noncomputable def basisSeriesRepresentative {H Ω ι : Type*} [NormedAddCommGroup H]
   [InnerProductSpace ℝ H] [Encodable ι]
     (b : HilbertBasis ι ℝ H) (W : H → Ω → ℝ)

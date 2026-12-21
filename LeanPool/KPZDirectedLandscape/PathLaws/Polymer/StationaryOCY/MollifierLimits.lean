@@ -242,10 +242,10 @@ and one common polynomial envelope, including scale zero; R, `Beps_path`. -/
 theorem mollified_models_polynomial_bound {β : PositiveReal} {n : ℕ}
     (B : Environment n) (A : ℝ) (hA : 0 ≤ A)
     (hb : ∀ i t, |B i t| ≤ A * (1 + |t| ^ (3 / 4 : ℝ)))
-    (φ : ℝ → ℝ) (hφ : StationaryOneLevel.is_mollifier φ) :
+    (φ : ℝ → ℝ) (hφ : StationaryOneLevel.isMollifier φ) :
     ∃ D : ℝ, 1 ≤ D ∧ ∀ ε : ℝ≥0, ε ≤ 1 →
       (∀ i t, |mollifiedEnvironment B φ hφ ε i t| ≤ D * (1 + |t| ^ (3 / 4 : ℝ))) ∧
-      integral_domain β (mollifiedEnvironment B φ hφ ε) := by
+      integralDomain β (mollifiedEnvironment B φ hφ ε) := by
   obtain ⟨C, hC, hc⟩ := mollification_polynomial_bound (n := n) φ hφ
   let D := 1 + C * A
   have hD : 1 ≤ D := le_add_of_nonneg_right (mul_nonneg hC.le hA)
@@ -338,7 +338,7 @@ free energies and normalized densities at every level; R, `Beps_path`,
 theorem compact_uniform_mollifier_limits {β : PositiveReal} {n : ℕ} (M : Model β n)
     (hpin : ∀ i, M.val i 0 = 0) (A : ℝ) (hA : 0 ≤ A)
     (hb : ∀ i t, |M.val i t| ≤ A * (1 + |t| ^ (3 / 4 : ℝ)))
-    (φ : ℝ → ℝ) (hφ : StationaryOneLevel.is_mollifier φ)
+    (φ : ℝ → ℝ) (hφ : StationaryOneLevel.isMollifier φ)
     (ε : ℕ → ℝ≥0) (hε : Tendsto ε atTop (𝓝 0)) (hsmall : ∀ r, ε r ≤ 1)
     (K : Compacts ℝ) (k : Fin (n + 1)) :
     let Mε := fun r => mollifiedModel (β := β) M.val A hA hb φ hφ (ε r) (hsmall r)
@@ -428,10 +428,10 @@ uses compact-uniform pathwise convergence and polynomial Brownian envelope momen
 theorem annealed_mollifier_log_moments {β : PositiveReal} {n : ℕ}
     (P : Measure (Model β n)) [IsProbabilityMeasure P]
     (hB : ∀ i, IsTwoSidedBrownianReal (fun M => M.val i) P)
-    (φ : ℝ → ℝ) (hφ : StationaryOneLevel.is_mollifier φ)
+    (φ : ℝ → ℝ) (hφ : StationaryOneLevel.isMollifier φ)
     (ε : ℕ → ℝ≥0) (hε : Tendsto ε atTop (𝓝 0)) (hsmall : ∀ r, ε r ≤ 1)
     (x : ℝ) (k : Fin (n + 1)) (p : ℝ) (hp : 0 < p) :
-    (∀ r, ∀ᵐ M ∂P, integral_domain β (mollifiedEnvironment M.val φ hφ (ε r))) ∧
+    (∀ r, ∀ᵐ M ∂P, integralDomain β (mollifiedEnvironment M.val φ hφ (ε r))) ∧
     (∀ r, Integrable (fun M => |Real.log (normalization β (n-k.val) *
       ∫ γ, weight β (mollifiedEnvironment M.val φ hφ (ε r)) x k γ ∂reference β (n-k.val)) -
         Real.log (Z M x k)| ^ p) P) ∧
@@ -457,7 +457,7 @@ theorem annealed_mollifier_log_moments {β : PositiveReal} {n : ℕ}
     have hw := (Real.continuous_exp.comp (hc.const_mul β.val)).stronglyMeasurable
     exact ((hw.integral_prod_right').measurable.const_mul _).log.sub
       (((measurable_Z_F k).1.comp (measurable_id.prodMk measurable_const)).log)
-  have hdomain : ∀ᵐ M ∂P, ∀ r, integral_domain β (mollifiedEnvironment M.val φ hφ (ε r)) := by
+  have hdomain : ∀ᵐ M ∂P, ∀ r, integralDomain β (mollifiedEnvironment M.val φ hφ (ε r)) := by
     filter_upwards [hfin] with M hM
     obtain ⟨hE,hb⟩ := PathLaws.polynomialBrownianEnvelope_bound_provider θ M.val hM
     exact fun r => (mollifiedModel M.val (E M) (zero_le_one.trans hE) hb φ hφ (ε r) (hsmall
@@ -541,10 +541,10 @@ seminorms tend to zero; R, `LPcvg_eps`. Integral-domain guards are retained. -/
 theorem annealed_mollifier_log_lp_convergence {β : PositiveReal} {n : ℕ}
     (P : Measure (Model β n)) [IsProbabilityMeasure P]
     (hB : ∀ i, IsTwoSidedBrownianReal (fun M => M.val i) P)
-    (φ : ℝ → ℝ) (hφ : StationaryOneLevel.is_mollifier φ)
+    (φ : ℝ → ℝ) (hφ : StationaryOneLevel.isMollifier φ)
     (ε : ℕ → ℝ≥0) (hε : Tendsto ε atTop (𝓝 0)) (hsmall : ∀ r, ε r ≤ 1)
     (x : ℝ) (k : Fin (n + 1)) (p : ℝ) (hp : 0 < p) :
-    (∀ r, ∀ᵐ M ∂P, integral_domain β (mollifiedEnvironment M.val φ hφ (ε r))) ∧
+    (∀ r, ∀ᵐ M ∂P, integralDomain β (mollifiedEnvironment M.val φ hφ (ε r))) ∧
     (∀ r, MemLp (fun M => Real.log (normalization β (n-k.val) *
       ∫ γ, weight β (mollifiedEnvironment M.val φ hφ (ε r)) x k γ ∂reference β (n-k.val)) -
         Real.log (Z M x k)) (ENNReal.ofReal p) P) ∧
@@ -587,10 +587,10 @@ R, `LPcvg_eps`. Sequential convergence yields the neighborhood limit. -/
 theorem annealed_mollifier_log_lp_limit {β : PositiveReal} {n : ℕ}
     (P : Measure (Model β n)) [IsProbabilityMeasure P]
     (hB : ∀ i, IsTwoSidedBrownianReal (fun M => M.val i) P)
-    (φ : ℝ → ℝ) (hφ : StationaryOneLevel.is_mollifier φ)
+    (φ : ℝ → ℝ) (hφ : StationaryOneLevel.isMollifier φ)
     (x : ℝ) (k : Fin (n + 1)) (p : ℝ) (hp : 0 < p) :
     (∀ ε : ℝ≥0, ε ≤ 1 →
-      (∀ᵐ M ∂P, integral_domain β (mollifiedEnvironment M.val φ hφ ε)) ∧
+      (∀ᵐ M ∂P, integralDomain β (mollifiedEnvironment M.val φ hφ ε)) ∧
       MemLp (fun M => Real.log (normalization β (n-k.val) *
         ∫ γ, weight β (mollifiedEnvironment M.val φ hφ ε) x k γ ∂reference β (n-k.val)) -
           Real.log (Z M x k)) (ENNReal.ofReal p) P) ∧

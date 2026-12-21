@@ -26,8 +26,8 @@ namespace PathLaws.Polymer.OCY
 
 /-- The elementary transform preceding O'Connell `gmy` has at most one output. -/
 theorem elementary_transform_unique (N : ℕ) (i : Fin N)
-    (η ξ ζ : EnsemblePaths N) (hξ : elementary_transform N i η ξ)
-    (hζ : elementary_transform N i η ζ) : ξ = ζ := by
+    (η ξ ζ : EnsemblePaths N) (hξ : elementaryTransform N i η ξ)
+    (hζ : elementaryTransform N i η ζ) : ξ = ζ := by
   funext j
   apply ContinuousMap.ext
   intro t
@@ -35,8 +35,8 @@ theorem elementary_transform_unique (N : ℕ) (i : Fin N)
 
 /-- Every finite composition in O'Connell `gmy` has at most one output. -/
 theorem transform_steps_unique (N : ℕ) (word : List (Fin N))
-    (η ξ ζ : EnsemblePaths N) (hξ : transform_steps N word η ξ)
-    (hζ : transform_steps N word η ζ) : ξ = ζ := by
+    (η ξ ζ : EnsemblePaths N) (hξ : transformSteps N word η ξ)
+    (hζ : transformSteps N word η ζ) : ξ = ζ := by
   induction word generalizing η with
   | nil => exact hξ.trans hζ.symm
   | cons i word ih =>
@@ -49,8 +49,8 @@ theorem transform_steps_unique (N : ℕ) (word : List (Fin N))
 /-- Composing finite words gives the literal composition in O'Connell `gmy`. -/
 theorem transform_steps_append (N : ℕ) (a b : List (Fin N))
     (η ξ : EnsemblePaths N) :
-    transform_steps N (a ++ b) η ξ ↔
-      ∃ ζ, transform_steps N a η ζ ∧ transform_steps N b ζ ξ := by
+    transformSteps N (a ++ b) η ξ ↔
+      ∃ ζ, transformSteps N a η ζ ∧ transformSteps N b ζ ξ := by
   induction a generalizing η with
   | nil =>
     constructor
@@ -60,7 +60,7 @@ theorem transform_steps_append (N : ℕ) (a b : List (Fin N))
       subst ζ
       exact hξ
   | cons i a ih =>
-    simp only [List.cons_append, transform_steps, ih]
+    simp only [List.cons_append, transformSteps, ih]
     constructor
     · rintro ⟨α, hα, β, hβ, hξ⟩
       exact ⟨β, ⟨α, hα, hβ⟩, hξ⟩
@@ -170,7 +170,7 @@ theorem wordRemainder_append (N : ℕ) (a b : List (Fin N)) (f : InputPaths N) :
 explicit logarithmic entrance exponents and continuous remainders. -/
 theorem transform_sweep (N k r : ℕ) (hr : r ≤ N) (hrk : r ≤ k + 1)
     (f : InputPaths N) :
-    transform_steps N (descendingWord N r hr) (logLift N (sweepSlopes N k r) f)
+    transformSteps N (descendingWord N r hr) (logLift N (sweepSlopes N k r) f)
       (logLift N (sweepSlopes N k 0) (wordRemainder N (descendingWord N r hr) f)) := by
   induction r generalizing f with
   | zero => rfl
@@ -186,7 +186,7 @@ theorem transform_sweep (N k r : ℕ) (hr : r ≤ N) (hrk : r ≤ k + 1)
 /-- The completed sweeps preceding O'Connell `gmy` have the explicit entrance
 exponents and continuous remainders, for arbitrary continuous inputs. -/
 theorem transform_prefix (N k : ℕ) (hk : k ≤ N) (f : InputPaths N) :
-    transform_steps N (prefixWord N k hk) (logLift N (rowSlopes N 0) f)
+    transformSteps N (prefixWord N k hk) (logLift N (rowSlopes N 0) f)
       (logLift N (rowSlopes N k) (wordRemainder N (prefixWord N k hk) f)) := by
   induction k with
   | zero => rfl
@@ -220,7 +220,7 @@ theorem logLift_initial (N : ℕ) (w : InputPaths N) :
 /-- The literal finite word preceding O'Connell `gmy` has the constructed
 continuous output, for every continuous input. -/
 theorem transform_full (N : ℕ) (w : InputPaths N) :
-    transform_steps N (transformWord N) (positiveRestriction N w)
+    transformSteps N (transformWord N) (positiveRestriction N w)
       (logLift N (rowSlopes N N) (wordRemainder N (transformWord N) w)) := by
   simpa only [prefixWord_full, logLift_initial] using transform_prefix N N le_rfl w
 
@@ -228,7 +228,7 @@ theorem transform_full (N : ℕ) (w : InputPaths N) :
 paths, and has a unique continuous positive-time output. -/
 theorem existsUnique_transform_output_provider (N : ℕ) (w : InputPaths N) :
     ∃! η : EnsemblePaths N,
-      transform_steps N (transformWord N) (positiveRestriction N w) η := by
+      transformSteps N (transformWord N) (positiveRestriction N w) η := by
   -- Construct the output from the normalized descending sweeps.
   refine ⟨logLift N (rowSlopes N N) (wordRemainder N (transformWord N) w),
     transform_full N w, ?_⟩
@@ -239,7 +239,7 @@ theorem existsUnique_transform_output_provider (N : ℕ) (w : InputPaths N) :
 /-- The geometric transform preceding O'Connell `gmy` determines a unique map;
 this is the well-definedness statement before any probabilistic construction. -/
 theorem existsUnique_ocy_transform_provider (N : ℕ) :
-    ∃! T : InputPaths N → EnsemblePaths N, is_ocy_transform N T := by
+    ∃! T : InputPaths N → EnsemblePaths N, isOcyTransform N T := by
   -- Use the same explicit finite construction simultaneously for all inputs.
   refine ⟨fun w => logLift N (rowSlopes N N) (wordRemainder N (transformWord N) w),
     transform_full N, ?_⟩

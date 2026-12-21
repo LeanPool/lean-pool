@@ -109,7 +109,7 @@ theorem brownianLaw_eq_map_addDrift (m : ℝ) :
 theorem brownianLaw_map_addClippedDrifts_ac (m : ℝ) (R : ℝ≥0) (mL mR : ℝ) :
     (brownianLaw 2 m : Measure C(ℝ, ℝ)).map (addClippedDrifts R mL mR) ≪
       (brownianLaw 2 m : Measure C(ℝ, ℝ)) := by
-  have hW : is_two_sided_wiener₂ (brownianLaw 2 0) := is_two_sided_brownian_brownianLaw 2 0
+  have hW : isTwoSidedWiener₂ (brownianLaw 2 0) := is_two_sided_brownian_brownianLaw 2 0
   have hcomm : addClippedDrifts R mL mR ∘ addDrift m = addDrift m ∘ addClippedDrifts R mL mR := by
     funext f; ext t
     change f t + m * t + _ = f t + _ + m * t

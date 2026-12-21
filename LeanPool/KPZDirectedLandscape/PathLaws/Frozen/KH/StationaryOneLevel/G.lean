@@ -27,6 +27,7 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The ratio of the level-one partition function to the level-zero partition function. -/
 noncomputable def G {β : PositiveReal} {φ : ℝ → ℝ} (M : Model β φ) (ε : ℝ≥0) (x : ℝ) : ℝ :=
   Z M ε x 1 / Z M ε x 0
 

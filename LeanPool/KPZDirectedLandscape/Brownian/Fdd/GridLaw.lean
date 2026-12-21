@@ -194,7 +194,7 @@ private noncomputable def centeredCell (a m : ℝ) (J : Finset ℝ)
   f x - f (predecessor a J x) - m * ((x : ℝ) - predecessor a J x)
 
 private theorem centeredCell_product {d : ℝ≥0} {m : ℝ} {W : PathLaw}
-    (hW : is_two_sided_brownian d m W) (a : ℝ) (J : Finset ℝ) :
+    (hW : isTwoSidedBrownian d m W) (a : ℝ) (J : Finset ℝ) :
     HasLaw (centeredCell a m J) (gridGaussian d a J) (W : Measure C(ℝ, ℝ)) := by
   classical
   let b := predecessor a J
@@ -308,7 +308,7 @@ private theorem gridHeights_centeredCell (a m : ℝ) (J : Finset ℝ) (ha : a �
       linarith
 
 theorem hasLaw_grid_increments {d : ℝ≥0} {m : ℝ} {W : PathLaw}
-    (hW : is_two_sided_brownian d m W) (a : ℝ) (J : Finset ℝ) :
+    (hW : isTwoSidedBrownian d m W) (a : ℝ) (J : Finset ℝ) :
     HasLaw (fun (f : C(ℝ, ℝ)) (x : J) => f x - f a)
       (gridLaw d a m J) (W : Measure C(ℝ, ℝ)) := by
   classical
@@ -561,7 +561,7 @@ private theorem grid_joint_increments {d : ℝ≥0} {m : ℝ} {W : PathLaw}
   exact h₂.map_fun_eq_pi_map fun i => ((hmD i).comp hmG).aemeasurable
 
 theorem is_two_sided_brownian_iff_gridLaw (d : ℝ≥0) (m : ℝ) (W : PathLaw) :
-    is_two_sided_brownian d m W ↔
+    isTwoSidedBrownian d m W ↔
       ∀ J : Finset ℝ, (W : Measure C(ℝ, ℝ)).map (fun f (x : J) => f x) = gridLaw d 0 m J := by
   classical
   constructor

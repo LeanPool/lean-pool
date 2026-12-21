@@ -50,7 +50,7 @@ private theorem whittaker_scaled_integral_exp_bound (N : ℕ) (a : ℝ) (ha : 0 
 have exponential growth, with constants depending only on the rank. -/
 theorem whittaker_values_exp_growth (N : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ ψ : TodaState N → ℝ,
-      (∀ x, whittaker_value N x (ψ x)) → ∀ x,
+      (∀ x, whittakerValue N x (ψ x)) → ∀ x,
         |ψ x| ≤ C * Real.exp ‖x‖ ∧ ‖fderiv ℝ ψ x‖ ≤ C * Real.exp ‖x‖ := by
   obtain ⟨C₀, hC₀, hb₀⟩ := whittaker_scaled_integral_exp_bound N 1 zero_lt_one
   obtain ⟨C₁, hC₁, hb₁⟩ := whittaker_scaled_integral_exp_bound N (1 / 2) (by norm_num)
@@ -121,7 +121,7 @@ private theorem killingPotential_nonneg (N : ℕ) (x : TodaState N) :
     0 ≤ killingPotential N x := Finset.sum_nonneg fun _ _ => Real.exp_nonneg _
 
 private theorem killed_expectation (N : ℕ) (ψ : TodaState N → ℝ)
-    (hs : ContDiff ℝ ∞ ψ) (hψ : ∀ x, whittaker_value N x (ψ x))
+    (hs : ContDiff ℝ ∞ ψ) (hψ : ∀ x, whittakerValue N x (ψ x))
     (hz : ∀ x, (∑ i : Fin (N + 1), fderiv ℝ
       (fun z => fderiv ℝ ψ z (Pi.single i 1)) x (Pi.single i 1)) -
         2 * killingPotential N x * ψ x = 0)
@@ -313,7 +313,7 @@ preserves the zero-drift Whittaker function. The same smooth guarded witness
 works for every Brownian law, starting state, and finite time, including zero.
 Both versions of the actual time integral carry integrability certificates. -/
 theorem exists_smooth_whittaker_killed_harmonic (N : ℕ) :
-    ∃ ψ : TodaState N → ℝ, ContDiff ℝ ∞ ψ ∧ (∀ x, whittaker_value N x (ψ x)) ∧
+    ∃ ψ : TodaState N → ℝ, ContDiff ℝ ∞ ψ ∧ (∀ x, whittakerValue N x (ψ x)) ∧
       ∀ W : ProbabilityMeasure C(ℝ≥0, ℝ),
         IsBrownianReal (fun u w => w u) W.toMeasure → ∀ (x : TodaState N) (t : ℝ≥0),
         (∀ w : InputPaths N,

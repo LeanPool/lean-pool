@@ -22,6 +22,7 @@ open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.KPZFixedPoint
 
+/-- The centered prefix sum divided by the square root of the number of steps. -/
 noncomputable def geometricNormalizedPrefix (n : ℕ) (w : ℕ → ℕ) : ℝ :=
   (Real.sqrt (n : ℝ))⁻¹ * geometricPrefix n w
 

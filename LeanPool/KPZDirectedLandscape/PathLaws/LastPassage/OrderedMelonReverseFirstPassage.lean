@@ -98,7 +98,7 @@ theorem disjointFamilyLength_reverse_mixed_exists {n k : ℕ} {ℓ : ℤ}
     (hright : Monotone (fun i => (xy i).val.2))
     (t : DisjointFamilyJumps k ℓ xy) :
     ∃ u : DisjointFamilyJumps k ℓ (fun i => reverseTimeInterval z (xy i.rev)),
-      disjointFamilyLength (R_z z f) _ u = disjointFamilyLength f xy t := by
+      disjointFamilyLength (RZ z f) _ u = disjointFamilyLength f xy t := by
   classical
   -- Reverse the family, then preserve each path length and permute the sum.
   obtain ⟨π, hπ⟩ := t.property
@@ -107,7 +107,7 @@ theorem disjointFamilyLength_reverse_mixed_exists {n k : ℕ} {ℓ : ℤ}
     ⟨fun i => reverseJumpSimplexEquiv z (xy i.rev) (t.val i.rev), ρ, hρ⟩
   refine ⟨u, ?_⟩
   unfold disjointFamilyLength
-  change (∑ i : Fin n, pathLength (R_z z f) (reverseTimeInterval z (xy i.rev))
+  change (∑ i : Fin n, pathLength (RZ z f) (reverseTimeInterval z (xy i.rev))
       (reverseJumpSimplexEquiv z (xy i.rev) (t.val i.rev))) = _
   simp_rw [pathLength_reverse]
   exact Equiv.sum_comp Fin.revPerm (fun i => pathLength f (xy i) (t.val i))
@@ -118,7 +118,7 @@ theorem range_disjointFamilyLength_reverse_mixed {n k : ℕ} {ℓ : ℤ}
     (f : RowProfiles k) (xy : Fin n → TimeInterval) (z : ℝ)
     (hleft : Monotone (fun i => (xy i).val.1))
     (hright : Monotone (fun i => (xy i).val.2)) :
-    Set.range (disjointFamilyLength (ℓ := ℓ) (R_z z f)
+    Set.range (disjointFamilyLength (ℓ := ℓ) (RZ z f)
       (fun i => reverseTimeInterval z (xy i.rev))) =
     Set.range (disjointFamilyLength (ℓ := ℓ) f xy) := by
   -- Apply the length-preserving transport twice, using both involutions.
@@ -135,7 +135,7 @@ theorem range_disjointFamilyLength_reverse_mixed {n k : ℕ} {ℓ : ℤ}
   ext v
   constructor
   · rintro ⟨t, rfl⟩
-    have h := disjointFamilyLength_reverse_mixed_exists (R_z z f)
+    have h := disjointFamilyLength_reverse_mixed_exists (RZ z f)
       (fun i => reverseTimeInterval z (xy i.rev)) z hrevleft hrevright t
     have hxy : (fun i : Fin n => reverseTimeInterval z
         (reverseTimeInterval z (xy i.rev.rev))) = xy := by
@@ -174,7 +174,7 @@ theorem disjointFamilyLastPassage_reverse_mixed {n k : ℕ} {ℓ : ℤ}
     (f : RowProfiles k) (xy : Fin n → TimeInterval) (z : ℝ)
     (h : DisjointFamilyAdmissible k ℓ xy)
     (hr : DisjointFamilyAdmissible k ℓ (fun i => reverseTimeInterval z (xy i.rev))) :
-    disjointFamilyLastPassage (R_z z f) _ hr = disjointFamilyLastPassage f xy h := by
+    disjointFamilyLastPassage (RZ z f) _ hr = disjointFamilyLastPassage f xy h := by
   -- Identical length ranges have identical suprema.
   unfold disjointFamilyLastPassage
   rw [range_disjointFamilyLength_reverse_mixed f xy z h.1 h.2.1]
@@ -343,7 +343,7 @@ theorem ordered_melon_reverse_firstPassage (n k : ℕ) (hk : k ≤ n)
   -- from signed reversal by the original centered endpoint on that row.
   have hrow (i : Fin (k + 1)) (j : Fin (a + k + 1)) (s : ℝ)
       (hs : (xy i).val.1 ≤ s) (ht : s ≤ (xy i).val.2) :
-      G j s = f₀ j z + R_z Z F j s := by
+      G j s = f₀ j z + RZ Z F j s := by
     change 0 ≤ s at hs
     have hright : (xy i).val.2 ≤ Z := by
       change (if i.val = 0 then Z - x else Z) ≤ Z
@@ -361,15 +361,15 @@ theorem ordered_melon_reverse_firstPassage (n k : ℕ) (hk : k ≤ n)
     simp only [G, F, g, f₀, R_z_apply, ContinuousMap.coe_mk, Fin.rev_rev, htime]
     ring
   have hlength : disjointFamilyLength (ℓ := 0) G xy =
-      disjointFamilyLength (ℓ := 0) (R_z Z F) xy := by
+      disjointFamilyLength (ℓ := 0) (RZ Z F) xy := by
     funext t
     exact disjointFamilyLength_mixed_eq_of_row_constants _ _ xy (fun j => f₀ j z) hrow t
   have hshift : disjointFamilyLastPassage G xy hend =
-      disjointFamilyLastPassage (R_z Z F) xy hend := by
+      disjointFamilyLastPassage (RZ Z F) xy hend := by
     unfold disjointFamilyLastPassage
     rw [hlength]
   -- E:revv reflects the endpoints and restores the melon on the reverse input.
-  have hreflect : disjointFamilyLastPassage (R_z Z F) xy hend =
+  have hreflect : disjointFamilyLastPassage (RZ Z F) xy hend =
       disjointFamilyLastPassage F uv hstart := by
     have hxy : (fun i : Fin (k + 1) => reverseTimeInterval Z (uv i.rev)) = xy := by
       funext i

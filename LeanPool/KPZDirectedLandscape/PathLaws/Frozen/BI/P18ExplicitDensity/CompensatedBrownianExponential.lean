@@ -21,6 +21,7 @@ namespace PathLaws
 open Set
 open scoped NNReal
 
+/-- The exponential of a Brownian linear functional with its covariance compensation. -/
 noncomputable def compensatedBrownianExponential
     {Ω ι : Type*} [Fintype ι] {T : ℝ≥0}
     (X : Iic T → Ω → EuclideanSpace ℝ ι) (θ : EuclideanSpace ℝ ι) :

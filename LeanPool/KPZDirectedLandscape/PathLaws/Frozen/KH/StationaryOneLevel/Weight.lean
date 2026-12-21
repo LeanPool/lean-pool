@@ -29,6 +29,7 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The tilted Boltzmann weight restricted by the jump-time cutoff. -/
 noncomputable def weight (β : PositiveReal) (B : Environment) (x : ℝ) (k : Fin 2)
     (R : Truncation) (ℓ : Tilt β) (γ : ℝ) : ℝ :=
   Real.exp (ℓ.val * γ + β.val * hamiltonian B x k γ) *

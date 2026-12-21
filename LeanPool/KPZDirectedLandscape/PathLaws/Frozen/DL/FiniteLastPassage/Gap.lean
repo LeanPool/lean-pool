@@ -16,6 +16,7 @@ public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.DL.FiniteLastPassage
 
 namespace PathLaws.DL
 
+/-- The difference of adjacent row heights at time `s`. -/
 noncomputable def gap {k : ℕ} (f : RowProfiles k) (j : Fin k) (s : ℝ) : ℝ :=
   f j.succ s - f j.castSucc s
 

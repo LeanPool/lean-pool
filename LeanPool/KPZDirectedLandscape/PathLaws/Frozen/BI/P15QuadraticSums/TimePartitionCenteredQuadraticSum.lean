@@ -21,8 +21,9 @@ namespace PathLaws
 open Set
 open scoped NNReal
 
+/-- The weighted sum of centered products of process increments over the partition. -/
 noncomputable def TimePartition.centeredQuadraticSum
-    {Ω ι : Type*} [Fintype ι] {T : ℝ≥0} (p : TimePartition T)
+    {Ω ι : Type*} {T : ℝ≥0} (p : TimePartition T)
     (X : Set.Iic T → Ω → EuclideanSpace ℝ ι) (a : Matrix ι ι ℝ)
     (H : Set.Iic T → Ω → ℝ) (i j : ι) (ω : Ω) : ℝ :=
   ∑ k : Fin p.count, H (p.point k.castSucc) ω *

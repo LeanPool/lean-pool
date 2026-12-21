@@ -35,7 +35,7 @@ set glue measurably on one event of probability one. This is the gluing step of
 Krätschmer–Urusov Proposition 2.1 (`lokalHoelder`), used for `prop:polyexist`. -/
 theorem exists_glued_window_modification
     {Ω : Type v} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
-    {S : Type u} [MetricSpace S] [CompleteSpace S] [TopologicalSpace.SeparableSpace S]
+    {S : Type u} [MetricSpace S] [TopologicalSpace.SeparableSpace S]
     [MeasurableSpace S] [BorelSpace S] :
     ∀ (I : Set ℝ), IsClosed I →
     ∀ (X : ↥I → Ω → S), (∀ u, Measurable (X u)) →

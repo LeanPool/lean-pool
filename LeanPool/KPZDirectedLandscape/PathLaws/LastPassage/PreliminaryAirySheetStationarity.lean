@@ -24,7 +24,7 @@ namespace PathLaws.DL
 /-- Translating both coordinates reanchors the rows of the continuous extension,
 including the collapsed intervals, by `lastPassage_spatialTranslate` (DOV §8). -/
 theorem preliminaryAirySheet_diagonalShift {n : ℕ} (f : RowProfiles n) (c : ℝ) :
-    airySheet_diagonalShift c (preliminaryAirySheet f) =
+    airySheetDiagonalShift c (preliminaryAirySheet f) =
       preliminaryAirySheet (fun i => reanchorPath
         (2 * c * ((⟨n + 1, Nat.succ_pos n⟩ : ℕ+) : ℝ) ^ (-(1 / 3 : ℝ))) (f i)) := by
   let N : ℕ+ := ⟨n + 1, Nat.succ_pos n⟩
@@ -59,7 +59,7 @@ theorem preliminaryAirySheet_diagonal_stationary {Ω : Type*} [MeasurableSpace �
     (hB : ∀ j, IsTwoSidedBrownianReal (B j) μ) (hind : iIndepFun B μ)
     (n : ℕ) (c : ℝ) :
     (μ.map (fun ω => preliminaryAirySheet (fun i : Fin (n + 1) => B (-(i.val : ℤ)) ω))).map
-      (airySheet_diagonalShift c) =
+      (airySheetDiagonalShift c) =
     μ.map (fun ω => preliminaryAirySheet (fun i : Fin (n + 1) => B (-(i.val : ℤ)) ω)) := by
   let h := 2 * c * ((⟨n + 1, Nat.succ_pos n⟩ : ℕ+) : ℝ) ^ (-(1 / 3 : ℝ))
   let S := fun ω j => B j ω
@@ -78,11 +78,11 @@ theorem preliminaryAirySheet_diagonal_stationary {Ω : Type*} [MeasurableSpace �
     rw [← AEMeasurable.map_map_of_aemeasurable hF.aemeasurable hR,
       ← AEMeasurable.map_map_of_aemeasurable hF.aemeasurable hS,
       brownianRows_reanchor_joint_law μ B hB hind h]
-  change (μ.map (F ∘ S)).map (airySheet_diagonalShift c) = μ.map (F ∘ S)
+  change (μ.map (F ∘ S)).map (airySheetDiagonalShift c) = μ.map (F ∘ S)
   rw [AEMeasurable.map_map_of_aemeasurable (measurable_airySheet_diagonalShift c).aemeasurable
     (hF.comp_aemeasurable hS)]
-  change μ.map (fun ω => airySheet_diagonalShift c (F (S ω))) = μ.map (F ∘ S)
-  have he : (fun ω => airySheet_diagonalShift c (F (S ω))) = F ∘ R := by
+  change μ.map (fun ω => airySheetDiagonalShift c (F (S ω))) = μ.map (F ∘ S)
+  have he : (fun ω => airySheetDiagonalShift c (F (S ω))) = F ∘ R := by
     funext ω
     exact preliminaryAirySheet_diagonalShift _ c
   rw [he, hl]
@@ -97,19 +97,19 @@ theorem preliminaryAirySheet_limit_diagonal_stationary {Ω : Type*} [MeasurableS
       preliminaryAirySheet (fun i : Fin (n + 1) => B (-(i.val : ℤ)) ω)))
     (P : ProbabilityMeasure C(ℝ × ℝ, ℝ)) (φ : ℕ → ℕ)
     (hlim : Tendsto (fun n => Q (φ n)) atTop (𝓝 P)) (c : ℝ) :
-    P.toMeasure.map (airySheet_diagonalShift c) = P.toMeasure := by
+    P.toMeasure.map (airySheetDiagonalShift c) = P.toMeasure := by
   let U : C(ℝ × ℝ, ℝ × ℝ) := ⟨fun p => (p.1 + c, p.2 + c), by fun_prop⟩
-  have hcont : Continuous (airySheet_diagonalShift c) := by
+  have hcont : Continuous (airySheetDiagonalShift c) := by
     change Continuous (fun f : C(ℝ × ℝ, ℝ) => f.comp U)
     exact ContinuousMap.continuous_precomp U
   -- The continuous mapping theorem sends the same sequence to the shifted limit.
   have hs := (ProbabilityMeasure.continuous_map hcont).continuousAt.tendsto.comp hlim
   -- The finite laws are fixed by the shift, so uniqueness identifies the limits.
-  have he (n : ℕ) : (Q n).map (airySheet_diagonalShift c) = Q n := by
+  have he (n : ℕ) : (Q n).map (airySheetDiagonalShift c) = Q n := by
     apply ProbabilityMeasure.toMeasure_injective
     rw [ProbabilityMeasure.toMeasure_map, hQ n]
     exact preliminaryAirySheet_diagonal_stationary μ B hB hind n c
-  have hs' : Tendsto (fun n => Q (φ n)) atTop (𝓝 (P.map (airySheet_diagonalShift c))) := by
+  have hs' : Tendsto (fun n => Q (φ n)) atTop (𝓝 (P.map (airySheetDiagonalShift c))) := by
     simpa only [Function.comp_def, he] using hs
   have hid := tendsto_nhds_unique hs' hlim
   exact congrArg ProbabilityMeasure.toMeasure hid

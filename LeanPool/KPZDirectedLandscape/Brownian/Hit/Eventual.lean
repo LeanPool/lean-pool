@@ -105,7 +105,7 @@ private theorem gaussian_lower_limit {m u : ℝ} (hm : 0 < m) :
   rw [he]
 
 theorem measure_hits_lower_eq {W : PathLaw} {m : ℝ}
-    (hW : is_two_sided_brownian 2 m W) (hm : 0 < m) (s : ℝ) {u : ℝ} (hu : 0 < u) :
+    (hW : isTwoSidedBrownian 2 m W) (hm : 0 < m) (s : ℝ) {u : ℝ} (hu : 0 < u) :
     (W : Measure C(ℝ, ℝ)) {f | ∃ t : ℝ, 0 ≤ t ∧ f (s + t) - f s ≤ -u} =
       ENNReal.ofReal (Real.exp (-(m * u))) := by
   let H (n : ℕ) : Set C(ℝ, ℝ) :=

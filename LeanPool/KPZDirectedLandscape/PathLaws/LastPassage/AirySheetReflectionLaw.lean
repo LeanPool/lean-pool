@@ -46,13 +46,13 @@ theorem preliminaryAirySheet_reflection {n : ℕ} (f : RowProfiles n) :
   let N : ℕ+ := ⟨n + 1, Nat.succ_pos n⟩
   let g : RowProfiles n := fun i => reversedIncrementPath 1 (f i.rev)
   -- Reanchoring adds a rowwise constant to signed reversal.
-  have hg (i : Fin (n + 1)) (t : ℝ) : g i t = R_z 1 f i t + f i.rev 1 := by
+  have hg (i : Fin (n + 1)) (t : ℝ) : g i t = RZ 1 f i t + f i.rev 1 := by
     simp only [g, reversedIncrementPath_apply, R_z_apply]
     ring
   -- Cancel those constants and reflect the passage interval.
   have hp (xy : TimeInterval) : lastPassage g (reverseTimeInterval 1 xy) =
       lastPassage f xy := by
-    rw [lastPassage_add_row_constants (R_z 1 f) g _ (fun i => f i.rev 1) hg,
+    rw [lastPassage_add_row_constants (RZ 1 f) g _ (fun i => f i.rev 1) hg,
       lastPassage_reverse]
   -- The physical clock exchanges its endpoints under spatial reflection.
   have hs (x : ℝ) : airySheetPhysicalStart N (-x) = 1 - rescaledMelonTime N x := by

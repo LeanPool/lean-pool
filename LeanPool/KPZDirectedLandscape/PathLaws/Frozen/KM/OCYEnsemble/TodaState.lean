@@ -16,6 +16,7 @@ public import Mathlib.Basic.Real.Basic
 
 namespace PathLaws.Polymer.OCY
 
+/-- The real heights of the `N + 1` Toda coordinates at one time. -/
 abbrev TodaState (N : ℕ) := Fin (N + 1) → ℝ
 
 end PathLaws.Polymer.OCY

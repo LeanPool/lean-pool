@@ -128,6 +128,7 @@ private theorem scaledPrefix_tendsto_zero {n : TASEP.Positive → ℕ}
   rw [htail, le_div_iff₀ (sq_pos_of_pos hd), mul_comm, ← he]
   exact mul_meas_ge_le_integral_of_nonneg (ae_of_all _ fun _ => sq_nonneg _) hi (d ^ 2)
 
+/-- The law of the finite walk sum scaled by the square root of the mesh. -/
 noncomputable def geometricScaledLaw (ε : TASEP.Positive) (n : ℕ) : ProbabilityMeasure ℝ :=
   ⟨(geometricSteps n).map (fun w => Real.sqrt ε.val * geometricWalk w n),
     inferInstance⟩

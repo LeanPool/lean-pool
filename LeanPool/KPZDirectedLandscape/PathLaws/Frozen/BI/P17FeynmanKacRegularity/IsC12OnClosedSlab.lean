@@ -21,6 +21,8 @@ namespace PathLaws
 open Set
 open scoped NNReal
 
+/-- Joint time and space regularity, with one time derivative and two spatial derivatives on the
+slab. -/
 def IsC12OnClosedSlab {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (T : ℝ≥0) (F timeDeriv : ℝ → E → ℝ) : Prop :=
   ContinuousOn (fun p : ℝ × E => F p.1 p.2) (Icc 0 (T : ℝ) ×ˢ univ) ∧

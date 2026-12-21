@@ -86,7 +86,7 @@ namespace GaussianAnalysis.ExponentialMixture
 This produces the domain guard for Z, `lem:mollified-ibp`. Pinned ZH-E6 §7.5 and §8 C0. -/
 theorem bounded_kernel_domain_provider {T : Type*} [MeasurableSpace T] (ν : Measure T)
   [IsProbabilityMeasure ν]
-    (k : BoundedKernel T) : mixture_domain ν k.val := by
+    (k : BoundedKernel T) : mixtureDomain ν k.val := by
   intro b
   obtain ⟨C, hC⟩ := k.property.2
   -- A deterministic exponential bound gives integrability on a probability space.
@@ -313,13 +313,13 @@ namespace GaussianAnalysis.GaussianSobolev
 /-- The Gaussian gradient is closed in the graph norm; pinned ZH-E6 §7.5,
 equations (15)–(17). The limit pairs are actual `L²` functions. -/
 theorem closed_graph_provider {H Ω : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
-    [CompleteSpace H] [MeasurableSpace Ω] (P : Measure Ω) (W : H → Ω → ℝ)
+ [MeasurableSpace Ω] (P : Measure Ω) (W : H → Ω → ℝ)
     (hW : IsIsonormalProcess P W) (f : ℕ → Ω → ℝ) (D : ℕ → Ω → H)
-    (hf : ∀ n, has_malliavin_derivative P W (f n) (D n))
+    (hf : ∀ n, hasMalliavinDerivative P W (f n) (D n))
     (g : Ω → ℝ) (Dg : Ω → H) (hg : MemLp g 2 P) (hDg : MemLp Dg 2 P)
     (hc : Tendsto (fun n => eLpNorm (f n - g) 2 P) atTop (𝓝 0))
     (hDc : Tendsto (fun n => eLpNorm (D n - Dg) 2 P) atTop (𝓝 0)) :
-    has_malliavin_derivative P W g Dg := by
+    hasMalliavinDerivative P W g Dg := by
   classical
   obtain ⟨_hMeas, _hGaussian, _hMean, _hLinear, _hCov⟩ := hW
   -- Represent the cylindrical graph in the product of the two actual L² spaces.

@@ -30,6 +30,7 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The jump-time measure normalized from the truncated and tilted weights. -/
 noncomputable def truncatedQ {β : PositiveReal} {φ : ℝ → ℝ} (M : Model β φ) (ε : ℝ≥0) (x : ℝ) (k :
   Fin 2)
     (R : Truncation) (ℓ : Tilt β) : Measure ℝ :=

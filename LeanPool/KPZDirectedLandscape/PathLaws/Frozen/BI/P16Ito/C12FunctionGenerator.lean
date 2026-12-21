@@ -20,6 +20,7 @@ namespace PathLaws
 open Set
 open scoped NNReal
 
+/-- The time derivative plus half the contraction of the covariance with the spatial Hessian. -/
 noncomputable def C12Function.generator {ι : Type*} [Fintype ι] [DecidableEq ι]
     {T : ℝ≥0} (F : C12Function ι T) (a : Matrix ι ι ℝ)
     (u : Set.Iic T) (x : EuclideanSpace ℝ ι) : ℝ :=

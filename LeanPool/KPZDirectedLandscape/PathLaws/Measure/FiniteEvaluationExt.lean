@@ -34,7 +34,7 @@ theorem eq_of_finset_eval_map_eq_on_dense
     {I S : Type*} [TopologicalSpace I] [LocallyCompactSpace I]
     [SecondCountableTopology I] [MetricSpace S] [TopologicalSpace.SeparableSpace S]
     [MeasurableSpace S] [BorelSpace S]
-    (μ ν : Measure C(I, S)) [IsFiniteMeasure μ] [IsFiniteMeasure ν] (D : Set I)
+    (μ ν : Measure C(I, S)) [IsFiniteMeasure μ] (D : Set I)
     (hD : Dense D)
     (h : ∀ F : Finset ↥D, μ.map (fun f (u : F) => f u.1.1) =
       ν.map (fun f (u : F) => f u.1.1)) : μ = ν := by

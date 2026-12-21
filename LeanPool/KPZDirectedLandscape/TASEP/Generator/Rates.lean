@@ -36,7 +36,7 @@ open Classical in
 
 open Classical in
 /-- The probability of an event after exactly `k` independent uniform attempts. -/
-@[expose] noncomputable def attemptCountMass {N : ℕ} [Nonempty (Fin N)] (y : Config N)
+@[expose] noncomputable def attemptCountMass {N : ℕ} (y : Config N)
     (A : Set (Config N)) (k : ℕ) : ℝ :=
   (Measure.pi fun _ : Fin k => attemptLabelMeasure N).real
     ((fun labels => (List.ofFn labels).foldl attempt y) ⁻¹' A)

@@ -29,11 +29,13 @@ namespace KPZDirectedLandscape.KPZFixedPoint
 
 open TASEP
 
+/-- The earliest wedge site where the input height is at or below the boundary, if any. -/
 noncomputable def targetHitIndex {k : ℕ} (h : PackedWedge k) (v : Fin (k + 1) → ℝ) :
     Option (Fin (k + 1)) := by
   classical
   exact ((Finset.univ.filter fun i => v i ≤ h.height i).sort (· ≤ ·)).head?
 
+/-- Evaluate the reward at the first crossing, with zero reward when there is no crossing. -/
 noncomputable def targetHitReward {k : ℕ} (h : PackedWedge k) (F : ℝ × ℝ → ℝ)
     (v : Fin (k + 1) → ℝ) : ℝ :=
   ((targetHitIndex h v).map fun i => F (packedTargetTime h i, v i)).getD 0
@@ -87,6 +89,7 @@ theorem rootLeftFirstHit_eq_target {k : ℕ} (h : PackedWedge k) (z : ℝ)
     ring
   exact Prod.ext hh rfl
 
+/-- The walk height after rounding its initial height to the lattice and rescaling its steps. -/
 noncomputable def packedRoundedHeight (ε : Positive) (z : ℝ) (w : ℕ → ℕ) (d : ℕ) : ℝ :=
   Real.sqrt ε.val * ((⌊z / Real.sqrt ε.val⌋ : ℤ) - geometricPrefix d w)
 
@@ -100,6 +103,7 @@ theorem packedRoundedHeight_error (ε : Positive) (z : ℝ) (w : ℕ → ℕ) (d
   unfold packedRoundedHeight
   constructor <;> linarith
 
+/-- Indices at which the walk crosses the packed boundary within the cutoff time. -/
 noncomputable def packedCutoffHitIndices {k : ℕ} (h : PackedWedge k) (ε : Positive)
     (z : ℝ) (w : ℕ → ℕ) (T : ℝ) : Finset (Fin (packedSites h ε).card) := by
   classical
@@ -263,6 +267,7 @@ theorem packed_cutoffReward_close {k : ℕ} (h : PackedWedge k) (ε : Positive)
   · rw [hs, hu]
     exact hmod _ _ _ _ ht' hX
 
+/-- A clipped linear approximation to the indicator that the height lies below the boundary. -/
 noncomputable def packedHitGate (b h x : ℝ) : ℝ :=
   max 0 (min 1 (1 / 2 + (h - x) / (2 * b)))
 

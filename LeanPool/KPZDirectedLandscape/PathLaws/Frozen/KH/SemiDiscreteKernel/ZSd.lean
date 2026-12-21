@@ -26,6 +26,7 @@ open MeasureTheory Set
 
 namespace PathLaws.Polymer.SemiDiscrete
 
+/-- The semi-discrete partition function over the jump simplex between the given endpoints. -/
 noncomputable def zSd (B : Environment) (β : InverseTemperature) (mn : LevelInterval)
     (xy : OrderedEndpoints) :
     {z : ℝ //

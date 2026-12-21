@@ -25,6 +25,7 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The energy of the selected one-level path at jump time `γ`. -/
 noncomputable def hamiltonian (B : Environment) (x : ℝ) (k : Fin 2) (γ : ℝ) : ℝ :=
   B 1 (x + γ) + if k = 0 then B 0 (x + γ) - B 0 x else 0
 

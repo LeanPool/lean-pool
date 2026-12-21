@@ -18,7 +18,8 @@ open Filter Topology
 
 namespace PathLaws.Queues
 
-def has_left_slope (f : ℝ → ℝ) (a : ℝ) : Prop :=
+/-- The limiting slope of the ratio `f x / x` as `x` tends to negative infinity. -/
+def hasLeftSlope (f : ℝ → ℝ) (a : ℝ) : Prop :=
   Tendsto (fun x : ℝ => f x / x) atBot (𝓝 a)
 
 end PathLaws.Queues

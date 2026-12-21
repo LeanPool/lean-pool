@@ -18,6 +18,7 @@ public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.DL.FiniteLastPassage
 
 namespace PathLaws.DL
 
+/-- The condition identifying the row path with the prescribed vector of jump times. -/
 def HasJumpTimes {k : ℕ} {ℓ : ℤ} {xy : TimeInterval}
     (π : Path k ℓ xy) (t : jumpSimplex k xy) : Prop :=
   ∀ j : Fin k, ∀ s : Set.Icc xy.val.1 xy.val.2,

@@ -28,6 +28,7 @@ open scoped Topology ENNReal ContDiff
 
 namespace GaussianAnalysis.OneJumpLocalization
 
+/-- The pair of mollified interval tests for the chosen branch of the localized energy. -/
 noncomputable def energyTest (φ : RealMollifier) (ε : {r : ℝ // 0 < r})
     (x : ℝ) (k : Fin 2) (t : ℝ) : Noise :=
   if k = 0 then PiLp.single 2 0 (φ.intervalTest ε (x + t) - φ.intervalTest ε x) +

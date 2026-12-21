@@ -81,10 +81,10 @@ theorem measurable_queuePair : Measurable queuePair :=
 private theorem burke_pair_unit {a b : ℝ} (hab : a < b) :
     ((bmLaw 1 a).prod (bmLaw 1 b)).map queuePair = (bmLaw 1 b).prod (bmLaw 1 a) := by
   set P := (bmLaw 1 a).prod (bmLaw 1 b)
-  have hA : PathLaws.is_two_sided_brownian_with_drift Prod.fst P 1 a :=
+  have hA : PathLaws.isTwoSidedBrownianWithDrift Prod.fst P 1 a :=
     (isBM_iff_map_eq one_pos).2 ⟨measurable_fst.aemeasurable, by
       rw [Measure.map_fst_prod, measure_univ, one_smul]⟩
-  have hB : PathLaws.is_two_sided_brownian_with_drift Prod.snd P 1 b :=
+  have hB : PathLaws.isTwoSidedBrownianWithDrift Prod.snd P 1 b :=
     (isBM_iff_map_eq one_pos).2 ⟨measurable_snd.aemeasurable, by
       rw [Measure.map_snd_prod, measure_univ, one_smul]⟩
   have hi : IndepFun Prod.fst Prod.snd P := by

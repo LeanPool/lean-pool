@@ -18,6 +18,7 @@ public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.KH.Queues.PinnedPath
 
 namespace PathLaws.Queues
 
+/-- Restrict the finite path family to its prefix ending at index `i`. -/
 def pathPrefix {n : ℕ} (Y : Fin n → PinnedPath) (i : Fin n) :
     Fin (i.1 + 1) → PinnedPath :=
   fun j => Y ⟨j.1, Nat.lt_of_lt_of_le j.2 (Nat.succ_le_of_lt i.2)⟩

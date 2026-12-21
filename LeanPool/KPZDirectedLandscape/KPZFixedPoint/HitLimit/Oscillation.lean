@@ -25,6 +25,7 @@ open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.KPZFixedPoint
 
+/-- The greatest absolute excursion within the specified finite block of walk increments. -/
 noncomputable def hitWindowMaximum (a m : ℕ) (w : ℕ → ℕ) : ℝ :=
   geometricWalkMaximum (fun j : Fin m => w (a + j.val))
 

@@ -21,6 +21,7 @@ open scoped BigOperators
 namespace KPZDirectedLandscape.TASEP
 
 open Classical in
+/-- The reversed right modes summed over the first-hit sites of the endpoint list. -/
 noncomputable def reverseRightModes (x : ℤ) : List ℤ → ℤ → ℝ
   | [], _ => 0
   | b :: bs, z =>

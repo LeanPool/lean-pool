@@ -19,6 +19,7 @@ namespace PathLaws
 open MeasureTheory Set
 open scoped NNReal ENNReal
 
+/-- Restrict a filtration to times at or before the horizon `T`. -/
 def finiteHorizonFiltration
     {Ω : Type*} {mΩ : MeasurableSpace Ω}
     (ℱ : Filtration ℝ≥0 mΩ) (T : ℝ≥0) :

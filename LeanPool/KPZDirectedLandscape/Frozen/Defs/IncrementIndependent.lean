@@ -26,7 +26,7 @@ namespace KPZDirectedLandscape
 
 /-- Independence of the two-time spatial slices on disjoint closed intervals
 (landscape.tex lines 221–229, 741, and Dauvergne–Zhang Definition 2.1(I)). -/
-def increment_independent (μ : FieldLaw) : Prop :=
+def incrementIndependent (μ : FieldLaw) : Prop :=
   ∀ (k : ℕ) (s t : Fin k → ℝ) (hst : ∀ i, s i < t i),
     Pairwise (fun i j => Disjoint (Icc (s i) (t i)) (Icc (s j) (t j))) →
     iIndepFun (β := fun _ => C(ℝ × ℝ, ℝ))

@@ -25,6 +25,7 @@ open scoped NNReal ENNReal
 
 namespace PathLaws.StationaryOCY
 
+/-- A vector of `m` real jump times. -/
 abbrev JumpTimes (m : ℕ) := Fin m → ℝ
 
 end PathLaws.StationaryOCY

@@ -109,13 +109,13 @@ path, by `one_jump_future_output_law` and Brownian law uniqueness
 (Biane–Bougerol–O’Connell §5.4). -/
 theorem rate_one_future_output_law
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
-    (X : Ω → C(ℝ, ℝ)) (hX : is_two_sided_brownian_with_drift X P 2 1) :
+    (X : Ω → C(ℝ, ℝ)) (hX : isTwoSidedBrownianWithDrift X P 2 1) :
     IdentDistrib (fun ω => extendedFuturePitman (X ω)) X P P := by
   -- The lifted product reference has the same variance-two drift-one law.
   obtain ⟨R, hR, hB, hind⟩ := exists_rate_one_reference
   let : IsProbabilityMeasure R := hR
   have hD := (one_jump_brownian_sum_difference R hB hind).2.1
-  have href : is_two_sided_brownian_with_drift
+  have href : isTwoSidedBrownianWithDrift
       (fun M : StationaryOCY.LastPassageModel 1 =>
         -M.val 0 - M.val 1 + linearDriftPath 1) R 2 1 := by
     refine ⟨hD.1, ?_⟩
@@ -185,7 +185,7 @@ private theorem future_bddBelow (f : C(ℝ, ℝ)) (hf : FutureAdmissible f) (t :
 private theorem positive_drift_future_admissible
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     (X : Ω → C(ℝ, ℝ)) (δ : ℝ) (hδ : 0 < δ)
-    (hX : is_two_sided_brownian_with_drift X P 2 δ) :
+    (hX : isTwoSidedBrownianWithDrift X P 2 δ) :
     ∀ᵐ ω ∂P, FutureAdmissible (X ω) := by
   -- Normalize the path and use the standard Brownian linear-growth bound.
   let Z (ω : Ω) : C(ℝ, ℝ) := (Real.sqrt 2)⁻¹ • (X ω - linearDriftPath δ)
@@ -234,7 +234,7 @@ drift has the input law, by `rate_one_future_output_law` and Brownian scaling
 theorem positive_drift_future_output_law
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     (X : Ω → C(ℝ, ℝ)) (δ : ℝ) (hδ : 0 < δ)
-    (hX : is_two_sided_brownian_with_drift X P 2 δ) :
+    (hX : isTwoSidedBrownianWithDrift X P 2 δ) :
     IdentDistrib (fun ω => extendedFuturePitman (X ω)) X P P := by
   let a : ℝ := (δ ^ 2)⁻¹
   let T (f : C(ℝ, ℝ)) := rescaleBrownianPath a δ f
@@ -246,7 +246,7 @@ theorem positive_drift_future_output_law
   -- Scale the input to variance two and drift one.
   have hscaled := is_two_sided_brownian_with_drift_rescale_provider P X 2 δ hX
     a δ ha.ne' hδ.ne'
-  have hstd : is_two_sided_brownian_with_drift (fun ω => T (X ω)) P 2 1 := by
+  have hstd : isTwoSidedBrownianWithDrift (fun ω => T (X ω)) P 2 1 := by
     convert hscaled using 1
     · dsimp [a]; rw [abs_of_pos (inv_pos.mpr (sq_pos_of_pos hδ))]; field_simp
     · dsimp [a]; field_simp
@@ -275,18 +275,18 @@ independent Brownian paths with their original drifts, by
 theorem positive_root_output_brownian_pair
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     (A B : Ω → C(ℝ, ℝ)) (a b : ℝ) (hab : a < b)
-    (hA : is_two_sided_brownian_with_drift A P 1 a)
-    (hB : is_two_sided_brownian_with_drift B P 1 b) (hi : IndepFun A B P) :
-    is_two_sided_brownian_with_drift
+    (hA : isTwoSidedBrownianWithDrift A P 1 a)
+    (hB : isTwoSidedBrownianWithDrift B P 1 b) (hi : IndepFun A B P) :
+    isTwoSidedBrownianWithDrift
       (fun ω => (1 / 2 : ℝ) • (A ω + B ω - extendedFuturePitman (B ω - A ω))) P 1 a ∧
-    is_two_sided_brownian_with_drift
+    isTwoSidedBrownianWithDrift
       (fun ω => (1 / 2 : ℝ) • (A ω + B ω + extendedFuturePitman (B ω - A ω))) P 1 b ∧
     IndepFun
       (fun ω => (1 / 2 : ℝ) • (A ω + B ω - extendedFuturePitman (B ω - A ω)))
       (fun ω => (1 / 2 : ℝ) • (A ω + B ω + extendedFuturePitman (B ω - A ω))) P := by
   -- The Gaussian sum and difference are independent variance-two paths.
   obtain ⟨hS, hD, hSD⟩ := brownian_sum_sub_independent_provider P A B 1 a b hA hB hi
-  have hD' : is_two_sided_brownian_with_drift (fun ω => B ω - A ω) P 2 (b - a) := by
+  have hD' : isTwoSidedBrownianWithDrift (fun ω => B ω - A ω) P 2 (b - a) := by
     simpa using hD
   have hY := brownian_drift_of_identDistrib hD'
     (positive_drift_future_output_law P (fun ω => B ω - A ω) (b - a)
@@ -305,7 +305,7 @@ independent of the entire forward output increment path, by
 (Biane–Bougerol–O’Connell §5.4). -/
 theorem rate_one_future_output_cut
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
-    (X : Ω → C(ℝ, ℝ)) (hX : is_two_sided_brownian_with_drift X P 2 1) (c : ℝ) :
+    (X : Ω → C(ℝ, ℝ)) (hX : isTwoSidedBrownianWithDrift X P 2 1) (c : ℝ) :
     HasLaw (fun ω => X ω c - sInf (X ω '' Ici c)) (expMeasure 1) P ∧
       IndepFun (fun ω => forwardIncrementHalfPath c (extendedFuturePitman (X ω)))
         (fun ω => X ω c - sInf (X ω '' Ici c)) P := by
@@ -319,7 +319,7 @@ theorem rate_one_future_output_cut
       sInf ((fun u => -M.val 0 u - M.val 1 u + u) '' Ici c)
   -- The reference input has the same variance-two drift-one path law as X.
   have hD := (one_jump_brownian_sum_difference R hB hind).2.1
-  have hI : is_two_sided_brownian_with_drift I R 2 1 := by
+  have hI : isTwoSidedBrownianWithDrift I R 2 1 := by
     refine ⟨hD.1, ?_⟩
     have hz : linearDriftPath 0 = 0 := by ext t; simp [linearDriftPath]
     simpa only [I, add_sub_cancel_right, hz, sub_zero] using hD.2
@@ -401,7 +401,7 @@ independent of the full forward increment path of the output, by
 theorem positive_drift_future_output_cut
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     (X : Ω → C(ℝ, ℝ)) (δ : ℝ) (hδ : 0 < δ)
-    (hX : is_two_sided_brownian_with_drift X P 2 δ) (c : ℝ) :
+    (hX : isTwoSidedBrownianWithDrift X P 2 δ) (c : ℝ) :
     HasLaw (fun ω => X ω c - sInf (X ω '' Ici c)) (expMeasure δ) P ∧
       IndepFun (fun ω => forwardIncrementHalfPath c (extendedFuturePitman (X ω)))
         (fun ω => X ω c - sInf (X ω '' Ici c)) P := by
@@ -410,7 +410,7 @@ theorem positive_drift_future_output_cut
   have ha : 0 < a := inv_pos.mpr (sq_pos_of_pos hδ)
   have hscaled := is_two_sided_brownian_with_drift_rescale_provider P X 2 δ hX
     a δ ha.ne' hδ.ne'
-  have hstd : is_two_sided_brownian_with_drift (fun ω => T (X ω)) P 2 1 := by
+  have hstd : isTwoSidedBrownianWithDrift (fun ω => T (X ω)) P 2 1 := by
     convert hscaled using 1
     · dsimp [a]; rw [abs_of_pos (inv_pos.mpr (sq_pos_of_pos hδ))]; field_simp
     · dsimp [a]; field_simp

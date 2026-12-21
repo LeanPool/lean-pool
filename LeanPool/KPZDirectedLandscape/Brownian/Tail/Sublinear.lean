@@ -28,7 +28,7 @@ namespace KPZDirectedLandscape.Brownian
 private def dyadicAbsHit (ε : ℝ) (n : ℕ) : Set C(ℝ, ℝ) :=
   {f | ∃ t ∈ Icc (0 : ℝ) (2 ^ (n + 1)), ε * 2 ^ n ≤ |f t - f 0|}
 
-private theorem dyadicAbsHit_measure_le {W : PathLaw} (hW : is_two_sided_wiener₂ W)
+private theorem dyadicAbsHit_measure_le {W : PathLaw} (hW : isTwoSidedWiener₂ W)
     {ε : ℝ} (hε : 0 < ε) (n : ℕ) :
     (W : Measure C(ℝ, ℝ)) (dyadicAbsHit ε n) ≤
       4 * (ENNReal.ofReal (Real.exp (-(ε ^ 2 / 8)))) ^ n := by
@@ -57,7 +57,7 @@ private theorem dyadicAbsHit_measure_le {W : PathLaw} (hW : is_two_sided_wiener�
   exact ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left
     (Real.exp_le_exp.mpr hmul) (by norm_num))
 
-private theorem ae_eventually_no_dyadicAbsHit {W : PathLaw} (hW : is_two_sided_wiener₂ W)
+private theorem ae_eventually_no_dyadicAbsHit {W : PathLaw} (hW : isTwoSidedWiener₂ W)
     {ε : ℝ} (hε : 0 < ε) :
     ∀ᵐ f ∂(W : Measure C(ℝ, ℝ)), ∀ᶠ n in atTop, f ∉ dyadicAbsHit ε n := by
   let r := ENNReal.ofReal (Real.exp (-(ε ^ 2 / 8)))
@@ -68,7 +68,7 @@ private theorem ae_eventually_no_dyadicAbsHit {W : PathLaw} (hW : is_two_sided_w
   rw [ENNReal.tsum_mul_left]
   exact ENNReal.mul_ne_top (by norm_num) (tsum_geometric_lt_top.mpr hr).ne
 
-private theorem ae_sublinear_centered_atTop {W : PathLaw} (hW : is_two_sided_wiener₂ W) :
+private theorem ae_sublinear_centered_atTop {W : PathLaw} (hW : isTwoSidedWiener₂ W) :
     ∀ᵐ f ∂(W : Measure C(ℝ, ℝ)),
       Tendsto (fun t : ℝ => f t / |t|) atTop (𝓝 0) := by
   have hgood : ∀ᵐ f ∂(W : Measure C(ℝ, ℝ)), ∀ q : {q : ℚ // 0 < q},
@@ -99,18 +99,18 @@ private theorem ae_sublinear_centered_atTop {W : PathLaw} (hW : is_two_sided_wie
     _ ≤ (q : ℝ) * t := mul_le_mul_of_nonneg_left hn hq.le
     _ < ε * t := mul_lt_mul_of_pos_right hqε htpos
 
-theorem ae_tendsto_sublinear {W : PathLaw} {m : ℝ} (hW : is_two_sided_brownian 2 m W) :
+theorem ae_tendsto_sublinear {W : PathLaw} {m : ℝ} (hW : isTwoSidedBrownian 2 m W) :
     ∀ᵐ f ∂(W : Measure C(ℝ, ℝ)),
       Tendsto (fun t : ℝ => (f t - m * t) / |t|) atTop (𝓝 0) ∧
       Tendsto (fun t : ℝ => (f t - m * t) / |t|) atBot (𝓝 0) := by
   let V := W.map (addDrift (-m))
-  have hV : is_two_sided_wiener₂ V := by
-    change is_two_sided_brownian 2 0 V
+  have hV : isTwoSidedWiener₂ V := by
+    change isTwoSidedBrownian 2 0 V
     simpa only [add_neg_cancel] using is_two_sided_brownian_map_addDrift hW (-m)
   let reverse (f : C(ℝ, ℝ)) := f.comp ⟨Neg.neg, continuous_neg⟩
   have hlaw : HasLaw reverse (V : Measure C(ℝ, ℝ)) (V : Measure C(ℝ, ℝ)) :=
     hasLaw_time_reverse hV (by
-      simpa only [neg_zero] using (show is_two_sided_brownian 2 0 V from hV))
+      simpa only [neg_zero] using (show isTwoSidedBrownian 2 0 V from hV))
   have htop := ae_sublinear_centered_atTop hV
   have hreverse : ∀ᵐ f ∂(V : Measure C(ℝ, ℝ)),
       Tendsto (fun t : ℝ => reverse f t / |t|) atTop (𝓝 0) := by

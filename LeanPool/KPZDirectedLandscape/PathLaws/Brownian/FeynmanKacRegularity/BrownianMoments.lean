@@ -24,7 +24,7 @@ namespace PathLaws.FeynmanKacRegularityAux
 open MeasureTheory ProbabilityTheory Set
 open scoped NNReal ENNReal
 
--- Cache the nested operator norm structure before requesting its continuous enorm.
+/-- Cache the nested derivative norm structure used in the Brownian moment bounds. -/
 noncomputable local instance brownianMomentsSecondDerivativeNormedAddCommGroup {E F : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] :

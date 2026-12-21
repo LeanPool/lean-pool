@@ -159,7 +159,7 @@ theorem lastPassage_eq_reversedRows {n : ℕ} (W : Fin (n + 1) → C(ℝ, ℝ)) 
     lastPassage W ⟨(z, T), hzT⟩ =
       lastPassage (reversedRows T W) (horizontalInterval (T - z) (sub_nonneg.2 hzT)) := by
   rw [← lastPassage_reverse T W ⟨(z, T), hzT⟩]
-  rw [← lastPassage_add_row_constants (R_z T W) (reversedRows T W) _ (fun j => W j.rev T)
+  rw [← lastPassage_add_row_constants (RZ T W) (reversedRows T W) _ (fun j => W j.rev T)
     (fun j x => by
       simp only [reversedRows, reversedIncrementPath_apply, R_z_apply]
       ring)]

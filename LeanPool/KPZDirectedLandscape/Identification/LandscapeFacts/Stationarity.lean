@@ -152,7 +152,7 @@ theorem map_landscapeTimeShift {P : ProbabilityMeasure C(DirectedLandscapeDomain
 theorem map_landscapeSpatialShift {P : ProbabilityMeasure C(DirectedLandscapeDomain, ℝ)}
     (hP : IsDirectedLandscapeLaw P) (c : ℝ) : P.map (landscapeSpatialShift c) = P := by
   refine map_eq_of_transfer hP _ (measurableEmbedding_landscapeSpatialShift c) id
-    (fun _ => airySheet_diagonalShift c) (fun _ => measurable_airySheet_diagonalShift c)
+    (fun _ => airySheetDiagonalShift c) (fun _ => measurable_airySheet_diagonalShift c)
     (fun g i => rfl) ?_ (fun _ _ h => h) ?_
   · intro σ hσ i
     exact landscapeSheet_diagonal_scaled_law σ (isAirySheet_diagonalShift hσ) _ _ c

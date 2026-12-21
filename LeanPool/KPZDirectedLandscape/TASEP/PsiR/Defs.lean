@@ -16,6 +16,7 @@ public import LeanPool.KPZDirectedLandscape.TASEP.Newton.Coefficients
 
 namespace KPZDirectedLandscape.TASEP
 
+/-- The `R` kernel written as a Poisson coefficient times the spatial weight. -/
 noncomputable def rKernel (t : ℝ) (x y : ℤ) : ℝ :=
   (2 : ℝ) ^ (y - x) * poissonCoeff t (x - y)
 

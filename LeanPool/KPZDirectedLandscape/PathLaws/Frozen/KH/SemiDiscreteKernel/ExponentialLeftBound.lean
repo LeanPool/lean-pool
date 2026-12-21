@@ -19,7 +19,8 @@ open Set
 
 namespace PathLaws.Polymer.SemiDiscrete
 
-def exponential_left_bound (f : ℝ → ℝ) : Prop :=
+/-- Exponential decay of the absolute value of a boundary function at negative infinity. -/
+def exponentialLeftBound (f : ℝ → ℝ) : Prop :=
   ∃ C a R : ℝ, 0 < C ∧ 0 < a ∧ ∀ x ≤ R, |f x| ≤ C * Real.exp (a * x)
 
 end PathLaws.Polymer.SemiDiscrete

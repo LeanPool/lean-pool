@@ -16,7 +16,7 @@ import Mathlib.Order.Interval.Set.Disjoint
 /-!
 # Independence of two-time slices on touching intervals (A-K4 node U1)
 
-`increment_independent μ` gives independence of the two-time spatial slices
+`incrementIndependent μ` gives independence of the two-time spatial slices
 `(x, y) ↦ K(x, s_i; y, t_i)` for finitely many pairwise disjoint *closed* intervals `[s_i, t_i]`.
 Here it is extended to intervals that are only pairwise disjoint as *open* intervals, so that
 endpoints may touch (DOV arXiv:1812.00309, the remark after Definition 1.4: "extends to intervals
@@ -96,10 +96,10 @@ theorem tendsto_touchShrink (s t : ℝ) : Tendsto (touchShrink s t) atTop (𝓝 
   rw [show touchShrink s t = fun n : ℕ => s + (t - s) / ((n : ℝ) + 2) from rfl]
   simpa using (tendsto_const_nhds (x := s)).add h
 
-/-- **Touching independence (U1).** Under `increment_independent μ`, the two-time slices
+/-- **Touching independence (U1).** Under `incrementIndependent μ`, the two-time slices
 `(x, y) ↦ K(x, s_i; y, t_i)` are independent whenever the *open* intervals `(s_i, t_i)` are
 pairwise disjoint (endpoints may coincide). -/
-theorem iIndepFun_slice_of_disjoint_Ioo {μ : FieldLaw} (hμ : increment_independent μ)
+theorem iIndepFun_slice_of_disjoint_Ioo {μ : FieldLaw} (hμ : incrementIndependent μ)
     (k : ℕ) (s t : Fin k → ℝ) (hst : ∀ i, s i < t i)
     (hdisj : Pairwise fun i j => Disjoint (Ioo (s i) (t i)) (Ioo (s j) (t j))) :
     iIndepFun (β := fun _ => C(ℝ × ℝ, ℝ))

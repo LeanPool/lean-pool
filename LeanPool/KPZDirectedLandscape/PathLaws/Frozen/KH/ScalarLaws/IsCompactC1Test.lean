@@ -19,7 +19,8 @@ open Set
 
 namespace PathLaws
 
-def is_compact_c1_test {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+/-- A continuously differentiable compactly supported test with support contained in `U`. -/
+def isCompactC1Test {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (U : Set E) (f : E → ℝ) : Prop :=
   ContDiff ℝ 1 f ∧ HasCompactSupport f ∧ tsupport f ⊆ U
 

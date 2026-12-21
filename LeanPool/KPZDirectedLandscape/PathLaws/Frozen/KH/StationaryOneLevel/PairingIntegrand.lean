@@ -25,6 +25,7 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The difference of potential values integrated against the paired jump coordinates. -/
 noncomputable def pairingIntegrand (ψ : ℝ → ℝ) (k : Fin 2) (x y : ℝ) (ηγ : ℝ × ℝ) : ℝ :=
   (if k = 0 then fourPoint ψ x y ηγ.1 ηγ.2 else 0) +
     ψ (y + ηγ.1 - x - ηγ.2) + ψ (x + ηγ.2)

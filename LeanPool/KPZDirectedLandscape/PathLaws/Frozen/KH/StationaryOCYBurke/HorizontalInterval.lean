@@ -26,6 +26,7 @@ open scoped NNReal ENNReal
 
 namespace PathLaws.StationaryOCY
 
+/-- The allowed horizontal time offsets at the given level on the down-right path. -/
 def horizontalInterval {n : ℕ+} (x : DownRightPath n) (k : Fin (n.val + 1)) : Set ℝ≥0 :=
   if hk : 0 < k.val ∧ k.val < n.val then
     {s | s.val ≤ x.val ⟨k.val - 1, by omega⟩ - x.val ⟨k.val, hk.2⟩}

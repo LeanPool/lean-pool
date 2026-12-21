@@ -52,7 +52,7 @@ a measurable no-touch event has zero mass when the coefficient law is atomless.
 This is the midpoint-conditioning step of Corwin–Hammond, Corollary 2.9. -/
 theorem measure_nonnegative_touch_coefficients_zero {α Ω : Type*}
     [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
-    (ν : MeasureTheory.Measure ℝ) [MeasureTheory.SFinite ν]
+    (ν : MeasureTheory.Measure ℝ)
     [MeasureTheory.NullSingletonClass ν] (f : Ω → α → ℝ) (g : α → ℝ)
     (hm : MeasurableSet {p : Ω × ℝ | (∀ t, 0 ≤ f p.1 t + p.2 * g t) ∧
       ∃ t, 0 < g t ∧ f p.1 t + p.2 * g t = 0}) :
@@ -205,7 +205,7 @@ theorem indepFun_centered_bridge_midpoint_residual (T : ℝ≥0)
 /-- The compact-path no-touch event in Corwin–Hammond, Corollary 2.9,
 is measurable, including its interior zero condition expressed by a positive tent. -/
 theorem measurableSet_nonnegative_touch_paths {α : Type*}
-    [TopologicalSpace α] [CompactSpace α] [T2Space α]
+    [TopologicalSpace α] [CompactSpace α]
     (g : C(α, ℝ)) :
     MeasurableSet {p : C(α, ℝ) × ℝ | (∀ t, 0 ≤ p.1 t + p.2 * g t) ∧
       ∃ t, 0 < g t ∧ p.1 t + p.2 * g t = 0} := by

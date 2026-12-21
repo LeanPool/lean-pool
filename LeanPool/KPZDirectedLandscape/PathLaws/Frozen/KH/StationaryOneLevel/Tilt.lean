@@ -25,6 +25,7 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
+/-- A nonnegative tilt parameter strictly smaller than the inverse temperature. -/
 abbrev Tilt (β : PositiveReal) := {ℓ : ℝ // 0 ≤ ℓ ∧ ℓ < β.val}
 
 end PathLaws.StationaryOneLevel

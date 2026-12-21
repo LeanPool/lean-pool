@@ -23,11 +23,13 @@ namespace PathLaws
 open MeasureTheory ProbabilityTheory Set
 open scoped NNReal ENNReal
 
+/-- The operator norm on the second spatial derivative of the Feynman–Kac functional. -/
 noncomputable local instance spatialDerivativesSecondDerivativeNormedAddCommGroup {E F : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] :
     NormedAddCommGroup (E →L[ℝ] E →L[ℝ] F) := ContinuousLinearMap.toNormedAddCommGroup
 
+/-- The real normed-space structure on the second spatial derivative operators. -/
 noncomputable local instance spatialDerivativesSecondDerivativeNormedSpace {E F : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] :

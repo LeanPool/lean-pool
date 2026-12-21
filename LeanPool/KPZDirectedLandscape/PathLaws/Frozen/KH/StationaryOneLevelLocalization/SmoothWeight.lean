@@ -27,6 +27,7 @@ open scoped Topology ENNReal NNReal ContDiff
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The tilted one-level weight multiplied by the smooth terminal cutoff. -/
 noncomputable def smoothWeight {β : PositiveReal} {φ : ℝ → ℝ} (M : Model β φ)
     (ε : PositiveReal) (χ : ℝ → ℝ) (a : ℝ) (ℓ : Tilt β) (t : ℝ) : ℝ :=
   χ (a + t) * Real.exp (ℓ.val * t + β.val *

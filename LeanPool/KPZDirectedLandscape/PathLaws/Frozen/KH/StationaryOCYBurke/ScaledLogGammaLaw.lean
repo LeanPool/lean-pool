@@ -26,6 +26,7 @@ open scoped NNReal ENNReal
 
 namespace PathLaws.StationaryOCY
 
+/-- The law obtained from the specified gamma variable by taking its scaled logarithm. -/
 noncomputable def scaledLogGammaLaw (β : PositiveReal) : Measure ℝ :=
   ((gammaMeasure β.val⁻¹ (β.val ^ 2)⁻¹).comap (Subtype.val : PositiveReal → ℝ)).map
     (fun g => β.val⁻¹ * Real.log g.val)

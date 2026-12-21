@@ -62,7 +62,7 @@ theorem measurable_brownianLaw_apply {S : Set C(ℝ, ℝ)} (hS : MeasurableSet S
 
 /-- Integrals over the mixture times an independent factor. -/
 theorem branchMix_prod_apply {β : Type*} [MeasurableSpace β] (ρ : Measure ℝ)
-    [IsProbabilityMeasure ρ] (lam : Measure β) [IsProbabilityMeasure lam]
+ (lam : Measure β) [IsProbabilityMeasure lam]
     {S : Set (C(ℝ, ℝ) × β)} (hS : MeasurableSet S) :
     ((branchMix ρ).prod lam) S =
       ∫⁻ σ, ((brownianLaw 2 σ : Measure C(ℝ, ℝ)).prod lam) S ∂ρ := by

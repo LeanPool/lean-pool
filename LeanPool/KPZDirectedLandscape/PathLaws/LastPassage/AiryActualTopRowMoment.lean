@@ -34,11 +34,11 @@ theorem airy_actualTopRow_time_zero_abs_integrable
       (rescaledBrownianMelonLaw (⟨n+1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.map
         (fun f i => if h : i < n+1 then f ⟨i,h⟩ else 0))
     (P : ProbabilityMeasure LineEnsemble) (hQ : Tendsto Q atTop (𝓝 P)) :
-    let μ : Measure C(ℝ, ℝ) := (P.map airySheet_actualTopRow).toMeasure
+    let μ : Measure C(ℝ, ℝ) := (P.map airySheetActualTopRow).toMeasure
     Integrable (fun f : C(ℝ, ℝ) => |f 0|) μ := by
   intro μ
   have hμ : IsProbabilityMeasure μ := inferInstanceAs
-    (IsProbabilityMeasure (P.map airySheet_actualTopRow).toMeasure)
+    (IsProbabilityMeasure (P.map airySheetActualTopRow).toMeasure)
   let _ : IsProbabilityMeasure μ := hμ
   obtain ⟨C, d, hC, hd, htails⟩ := detrended_clock_top_tails
   let e : LineEnsemble → ℕ → ℝ := fun L i => L i 0
@@ -107,10 +107,10 @@ theorem airy_actualTopRow_time_zero_abs_integrable
         change MeasurableSet {v : ℕ → ℝ | t < |v 0|}
         exact measurableSet_lt measurable_const
           (continuous_abs.measurable.comp (measurable_pi_apply 0))
-      have hpre : airySheet_actualTopRow ⁻¹' A = e ⁻¹' B := by
+      have hpre : airySheetActualTopRow ⁻¹' A = e ⁻¹' B := by
         ext L
-        simp [A, B, e, airySheet_actualTopRow]
-      change ((P.map airySheet_actualTopRow : ProbabilityMeasure C(ℝ, ℝ)).toMeasure A).toReal =
+        simp [A, B, e, airySheetActualTopRow]
+      change ((P.map airySheetActualTopRow : ProbabilityMeasure C(ℝ, ℝ)).toMeasure A).toReal =
         ((P.map e : ProbabilityMeasure (ℕ → ℝ)).toMeasure B).toReal
       rw [ProbabilityMeasure.toMeasure_map, Measure.map_apply measurable_airySheet_actualTopRow hA,
         ProbabilityMeasure.toMeasure_map, Measure.map_apply he.measurable hB, hpre]

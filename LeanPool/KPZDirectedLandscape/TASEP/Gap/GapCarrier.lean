@@ -26,6 +26,7 @@ open scoped BigOperators ENNReal NNReal Topology
 namespace KPZDirectedLandscape.TASEP
 
 open Classical in
+/-- Counting measure on labelled sites at or below their respective gap thresholds. -/
 noncomputable def gapMeasure {m : ℕ} (a : Fin m → ℝ) : Measure (Fin m × ℤ) :=
   Measure.count.restrict {z | (z.2 : ℝ) ≤ a z.1}
 
@@ -36,6 +37,7 @@ noncomputable instance instSigmaFiniteGapMeasure {m : ℕ} (a : Fin m → ℝ) :
   infer_instance
 
 open Classical in
+/-- The finite gap window cut off below at the integer `L`. -/
 noncomputable def gapWindow {m : ℕ} (a : Fin m → ℝ) (L : ℤ) : Finset (Fin m × ℤ) :=
   Finset.univ.biUnion (fun i => (Finset.Icc L ⌊a i⌋).image (Prod.mk i))
 

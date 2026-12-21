@@ -257,10 +257,12 @@ theorem packedLimitRep_telescope {m : ℕ} (b : Fin m → ℝ)
   simp only [integral_const_mul]
   ring
 
+/-- The integrated product of the two heat factor norms. -/
 noncomputable def packedLimitHeatMass {m : ℕ} (b : Fin m → ℝ)
     (F : ℝ → (PackedLimitSite m → ℝ) × (PackedLimitSite m → ℝ)) : ℝ :=
   ∫ z, factorL2 (fredholmMeasure b) (F z).1 * factorL2 (fredholmMeasure b) (F z).2
 
+/-- An integrated factor-norm bound on the discrepancy between two heat representations. -/
 noncomputable def packedLimitHeatError {m : ℕ} (b : Fin m → ℝ)
     (F G : ℝ → (PackedLimitSite m → ℝ) × (PackedLimitSite m → ℝ)) : ℝ :=
   ∫ z, factorL2 (fredholmMeasure b) ((F z).1 - (G z).1) * factorL2 (fredholmMeasure b) (F z).2 +

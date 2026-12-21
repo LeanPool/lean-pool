@@ -130,7 +130,7 @@ theorem C12Function.compLinear_gradient {ι κ : Type*} [Fintype ι] [Fintype κ
     norm_num) (P z)).hasFDerivAt.comp z P.hasFDerivAt).fderiv
 /-- Forget the extra potential coordinate while retaining all Brownian coordinates, in the lifted
 Itô calculation of [BI-4.5]. -/
-noncomputable def brownianPotentialProjection {ι : Type*} [Fintype ι] : EuclideanSpace ℝ (Option ι)
+noncomputable def brownianPotentialProjection {ι : Type*} : EuclideanSpace ℝ (Option ι)
   →L[ℝ] EuclideanSpace ℝ ι :=
   (PiLp.continuousLinearEquiv 2 ℝ (fun _ : ι => ℝ)).symm.toContinuousLinearMap.comp
     (ContinuousLinearMap.pi fun i => PiLp.proj 2 (fun _ : Option ι => ℝ) (some i))

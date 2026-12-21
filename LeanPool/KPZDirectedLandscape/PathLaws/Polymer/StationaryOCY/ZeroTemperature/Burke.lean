@@ -48,8 +48,8 @@ private theorem hasLaw_push {Ω E D : Type*} [MeasurableSpace Ω]
 private theorem brownian_on_comp {Ω E : Type*} [MeasurableSpace Ω]
     [MeasurableSpace E] (P : Measure Ω) {T : Ω → E} (hT : Measurable T)
     {I : Set ℝ≥0} {X : I → E → ℝ} (hX : ∀ t, Measurable (X t))
-    (h : is_standard_brownian_on I X (P.map T)) :
-    is_standard_brownian_on I (fun t ω => X t (T ω)) P := by
+    (h : isStandardBrownianOn I X (P.map T)) :
+    isStandardBrownianOn I (fun t ω => X t (T ω)) P := by
   refine ⟨h.1, fun t => (h.2.1 t).fun_comp (hasLaw_map hT.aemeasurable), ?_,
     ae_of_ae_map hT.aemeasurable h.2.2.2⟩
   intro m t ht
@@ -60,9 +60,9 @@ private theorem brownian_on_comp {Ω E : Type*} [MeasurableSpace Ω]
 private theorem brownian_on_push {Ω E : Type*} [MeasurableSpace Ω]
     [MeasurableSpace E] (P : Measure Ω) {T : Ω → E} (hT : Measurable T)
     {I : Set ℝ≥0} {X : I → E → ℝ} (hX : ∀ t, Measurable (X t))
-    (h : is_standard_brownian_on I (fun t ω => X t (T ω)) P)
+    (h : isStandardBrownianOn I (fun t ω => X t (T ω)) P)
     (hc : ∀ᵐ ω ∂P.map T, Continuous (fun t => X t ω)) :
-    is_standard_brownian_on I X (P.map T) := by
+    isStandardBrownianOn I X (P.map T) := by
   refine ⟨h.1, fun t => hasLaw_push P hT (hX t) (h.2.1 t), ?_, hc⟩
   intro m t ht
   obtain ⟨hi, hl⟩ := h.2.2.1 m t ht
@@ -80,7 +80,7 @@ theorem blpp_burke_of_deps
       (_ : iIndepFun (fun i => fun M : Model β n.val => M.val i) P)
       (x : DownRightPath n),
       iIndepFun (freeEnergyOutput x) P ∧
-        (∀ k, is_standard_brownian_on (horizontalInterval x k)
+        (∀ k, isStandardBrownianOn (horizontalInterval x k)
           (fun s M => horizontal M x k s) P) ∧
         (∀ i, HasLaw (fun M => V M (x.val i) i) (scaledLogGammaLaw β) P) ∧
         (∀ᵐ M ∂P, (∀ k, Continuous (horizontal M x k)) ∧
@@ -101,7 +101,7 @@ theorem blpp_burke_of_deps
     (hind : iIndepFun (fun i => fun M : LastPassageModel n.val => M.val i) P)
     (x : DownRightPath n) :
     iIndepFun (lppOutput x) P ∧
-      (∀ k, is_standard_brownian_on (horizontalInterval x k)
+      (∀ k, isStandardBrownianOn (horizontalInterval x k)
         (fun s M => horizontalAlong (fun k u => L M u k) x k s) P) ∧
       (∀ i, HasLaw (fun M => -lppVertical M (x.val i) i) (expMeasure 1) P) ∧
       (∀ᵐ M ∂P, ∀ k, Continuous (horizontalAlong (fun k u => L M u k) x k)) := by
@@ -122,7 +122,7 @@ theorem blpp_burke_of_deps
   -- Apply positive-temperature Burke to each realization of this same environment.
   have htemp (β : PositiveReal) :
       iIndepFun (fun j M => freeEnergyOutput x j (R.atTemperature M β)) ν ∧
-      (∀ k, is_standard_brownian_on (horizontalInterval x k)
+      (∀ k, isStandardBrownianOn (horizontalInterval x k)
         (fun s M => horizontal (R.atTemperature M β) x k s) ν) ∧
       (∀ i, HasLaw (fun M => V (R.atTemperature M β) (x.val i) i)
         (scaledLogGammaLaw β) ν) ∧
@@ -225,7 +225,7 @@ theorem blpp_burke_of_deps
       exact Filter.mem_of_superset (hopen.mem_nhds hN) (fun _ ht => ht.le)
     exact (hM k N s hN.le).continuousAt hnhds
   -- The fixed Gaussian finite-mesh laws and common continuity give Brownian paths.
-  have hbm (k : Fin (n.val + 1)) : is_standard_brownian_on (horizontalInterval x k)
+  have hbm (k : Fin (n.val + 1)) : isStandardBrownianOn (horizontalInterval x k)
       (fun s M => horizontalAlong (fun k u => L (R.atZero M) u k) x k s) ν :=
     standard_brownian_on_limit ν _ _ _
       (fun a s => (measurable_pi_apply s).comp
@@ -247,8 +247,8 @@ theorem blpp_burke_of_deps
       rw [heq, hνmap]
     exact (huniq _ ⟨inferInstance, hmap⟩).trans (huniq P ⟨inferInstance, rfl⟩).symm
   have hcP : ∀ᵐ M ∂P, ∀ k, Continuous (horizontalAlong (fun k u => L M u k) x k) :=
-    ae_transfer_subtype {B : Environment n.val | R.zero_temperature_domain 1 B}
-      {B : Environment n.val | last_passage_domain B} P ν
+    ae_transfer_subtype {B : Environment n.val | R.zeroTemperatureDomain 1 B}
+      {B : Environment n.val | lastPassageDomain B} P ν
       (R.zero_temperature_domain_ae_provider n.val 1 μ hμB)
       hνmap R.atZero (fun M => terminalEnvironment_one M.val) _ hc
   refine ⟨?_, ?_, ?_, hcP⟩

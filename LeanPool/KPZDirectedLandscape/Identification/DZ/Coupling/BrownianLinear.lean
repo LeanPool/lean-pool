@@ -39,13 +39,13 @@ theorem brownian_linear_tail (m b : ℝ) {c u : ℝ} (hc : 0 < c) (hu : 0 < u) :
   set W := brownianLaw 2 m
   have hW := is_two_sided_brownian_brownianLaw 2 m
   set V := W.map (addDrift (-m))
-  have hV : is_two_sided_wiener₂ V := by
-    change is_two_sided_brownian 2 0 V
+  have hV : isTwoSidedWiener₂ V := by
+    change isTwoSidedBrownian 2 0 V
     simpa only [add_neg_cancel] using is_two_sided_brownian_map_addDrift hW (-m)
   let T : C(ℝ, ℝ) → C(ℝ, ℝ) := fun g => g.comp ⟨Neg.neg, continuous_neg⟩
   have hT : (V : Measure C(ℝ, ℝ)).map T = V :=
     (hasLaw_time_reverse hV (by
-      simpa only [neg_zero] using (show is_two_sided_brownian 2 0 V from hV))).map_eq
+      simpa only [neg_zero] using (show isTwoSidedBrownian 2 0 V from hV))).map_eq
   have hTm : Measurable T :=
     ContinuousMap.measurable_iff_eval.2 fun t => ContinuousMap.measurable_eval (-t)
   have hD := measurable_addDrift (-m)

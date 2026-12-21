@@ -23,6 +23,7 @@ namespace PathLaws
 open MeasureTheory Set
 open scoped NNReal ENNReal
 
+/-- The exponential of the terminal log weight and the accumulated potential along the path. -/
 noncomputable def feynmanKacWeight {ι : Type*} [Fintype ι]
     (D : SmoothFeynmanKacData ι) (q : ℝ≥0) (x : EuclideanSpace ℝ ι)
     (w : ι → C(ℝ≥0, ℝ)) : ℝ :=

@@ -18,7 +18,7 @@ import LeanPool.KPZDirectedLandscape.PathLaws.Brownian.MaximalTail
 /-! # Two-sided Brownian laws: bridge between the host and the DOV package
 
 The host law `brownianLaw v m` (diffusion coefficient `v`, slope `m`) is the law of every path
-satisfying the package predicate `is_two_sided_brownian_with_drift · · v m`. We record this
+satisfying the package predicate `isTwoSidedBrownianWithDrift · · v m`. We record this
 bridge, the almost sure pinning and asymptotic slope of Brownian paths, and Brownian scaling
 `√v • bmLaw 1 (m / √v) = bmLaw v m`. -/
 
@@ -39,7 +39,7 @@ noncomputable abbrev bmLaw (v : ℝ≥0) (m : ℝ) : Measure C(ℝ, ℝ) :=
 variable {v : ℝ≥0} {m : ℝ}
 
 theorem isBM_id_bmLaw (hv : 0 < v) :
-    PathLaws.is_two_sided_brownian_with_drift id (bmLaw v m) v m := by
+    PathLaws.isTwoSidedBrownianWithDrift id (bmLaw v m) v m := by
   obtain ⟨hp, hn, hi⟩ :=
     (KPZDirectedLandscape.Brownian.is_two_sided_brownian_iff_standardized_halves
     v hv m (brownianLaw v m)).1 (KPZDirectedLandscape.Brownian.is_two_sided_brownian_brownianLaw v
@@ -59,8 +59,8 @@ theorem isBM_id_bmLaw (hv : 0 < v) :
 
 /-- Bridge: a path is two-sided Brownian in the package's sense iff its law is `bmLaw v m`. -/
 theorem isBM_iff_map_eq (hv : 0 < v) {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
-    [IsProbabilityMeasure P] {X : Ω → C(ℝ, ℝ)} :
-    PathLaws.is_two_sided_brownian_with_drift X P v m ↔ AEMeasurable X P ∧ P.map X = bmLaw v m := by
+ {X : Ω → C(ℝ, ℝ)} :
+    PathLaws.isTwoSidedBrownianWithDrift X P v m ↔ AEMeasurable X P ∧ P.map X = bmLaw v m := by
   constructor
   · intro hX
     have hid := PathLaws.identDistrib_two_sided_brownian_with_drift_provider P (bmLaw v m) X id

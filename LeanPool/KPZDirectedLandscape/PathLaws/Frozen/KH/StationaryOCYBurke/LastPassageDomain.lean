@@ -27,7 +27,8 @@ open scoped NNReal ENNReal
 
 namespace PathLaws.StationaryOCY
 
-def last_passage_domain {n : ℕ} (B : Environment n) : Prop :=
+/-- Boundedness above of the last-passage energies for every location and level. -/
+def lastPassageDomain {n : ℕ} (B : Environment n) : Prop :=
   ∀ (x : ℝ) (k : Fin (n + 1)), BddAbove (range (lastPassageEnergy B x k))
 
 end PathLaws.StationaryOCY

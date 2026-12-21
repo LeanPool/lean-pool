@@ -24,6 +24,7 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
+/-- A real parameter constrained to be strictly positive. -/
 abbrev PositiveReal := {r : ℝ // 0 < r}
 
 end PathLaws.StationaryOneLevel

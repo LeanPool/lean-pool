@@ -17,6 +17,7 @@ public import Mathlib.Basic.Real.Basic
 
 namespace PathLaws.Queues
 
+/-- Positive real values of the queue parameter `β`. -/
 abbrev PositiveTemperature := {β : ℝ // 0 < β}
 
 end PathLaws.Queues

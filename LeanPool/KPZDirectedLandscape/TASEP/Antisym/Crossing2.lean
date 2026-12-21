@@ -22,13 +22,13 @@ Minimize the row of a failed comparison, then minimize its column in that row.
 namespace KPZDirectedLandscape.TASEP
 
 theorem existsUnique_array_first_crossing_at {N : ℕ} (A : ParticleArray N)
-    (h : ∃ s, array_fails_at A s) : ∃! s, array_first_crossing_at A s := by
+    (h : ∃ s, arrayFailsAt A s) : ∃! s, arrayFirstCrossingAt A s := by
   classical
-  have hr : ∃ r : ℕ, ∃ s : ArrayCrossingSite N, s.row.val = r ∧ array_fails_at A s := by
+  have hr : ∃ r : ℕ, ∃ s : ArrayCrossingSite N, s.row.val = r ∧ arrayFailsAt A s := by
     obtain ⟨s, hs⟩ := h
     exact ⟨s.row.val, s, rfl, hs⟩
   have hc : ∃ c : ℕ, ∃ s : ArrayCrossingSite N,
-      s.row.val = Nat.find hr ∧ s.col.val = c ∧ array_fails_at A s := by
+      s.row.val = Nat.find hr ∧ s.col.val = c ∧ arrayFailsAt A s := by
     obtain ⟨s, hs, hf⟩ := Nat.find_spec hr
     exact ⟨s.col.val, s, hs, rfl, hf⟩
   obtain ⟨s, hsrow, hscol, hsfail⟩ := Nat.find_spec hc
@@ -45,11 +45,11 @@ theorem existsUnique_array_first_crossing_at {N : ℕ} (A : ParticleArray N)
 
 /-- The unique earliest failed comparison. -/
 noncomputable def arrayFirstCrossing {N : ℕ} (A : ParticleArray N)
-    (h : ∃ s, array_fails_at A s) : ArrayCrossingSite N :=
+    (h : ∃ s, arrayFailsAt A s) : ArrayCrossingSite N :=
   Classical.choose (existsUnique_array_first_crossing_at A h)
 
 theorem array_first_crossing_at_firstCrossing {N : ℕ} (A : ParticleArray N)
-    (h : ∃ s, array_fails_at A s) : array_first_crossing_at A (arrayFirstCrossing A h) :=
+    (h : ∃ s, arrayFailsAt A s) : arrayFirstCrossingAt A (arrayFirstCrossing A h) :=
   (Classical.choose_spec (existsUnique_array_first_crossing_at A h)).1
 
 end KPZDirectedLandscape.TASEP

@@ -24,6 +24,7 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The two real row functions of the one-level model. -/
 abbrev Environment := Fin 2 → ℝ → ℝ
 
 end PathLaws.StationaryOneLevel

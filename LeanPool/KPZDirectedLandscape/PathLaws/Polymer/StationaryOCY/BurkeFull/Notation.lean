@@ -45,7 +45,7 @@ abbrev PolyModel (β : PositiveReal) (n : ℕ) :=
 
 /-- The real mollifier has the deterministic smoothing domain;
 Z, `eq:mollification`. -/
-theorem mollifier_domain (φ : RealMollifier) : StationaryOneLevel.is_mollifier φ.toFun :=
+theorem mollifier_domain (φ : RealMollifier) : StationaryOneLevel.isMollifier φ.toFun :=
   ⟨φ.smooth, φ.even,
     isCompact_Icc.of_isClosed_subset isClosed_closure φ.support_subset,
     φ.nonneg, φ.integrable, φ.integral_eq_one⟩

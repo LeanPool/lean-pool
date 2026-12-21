@@ -20,8 +20,11 @@ namespace PathLaws
 open Set
 open scoped NNReal
 
+/-- A real function with one continuous time derivative and two continuous spatial derivatives. -/
 structure C12Function (ι : Type*) [Fintype ι] (T : ℝ≥0) where
+  /-- The value of the time-dependent function at a spatial point. -/
   toFun : ℝ → EuclideanSpace ℝ ι → ℝ
+  /-- The specified time derivative of the function. -/
   timeDeriv : ℝ → EuclideanSpace ℝ ι → ℝ
   spatialC2 : IsSpatialC2 (fun u : Set.Iic T => toFun (u.1 : ℝ))
   continuous : Continuous (fun z : Set.Iic T × EuclideanSpace ℝ ι =>

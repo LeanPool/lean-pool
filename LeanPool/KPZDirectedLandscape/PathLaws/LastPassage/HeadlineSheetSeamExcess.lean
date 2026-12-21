@@ -32,7 +32,7 @@ local macro "paddedLaw" : term =>
   `(fun n : ℕ => (rescaledBrownianMelonLaw ⟨n + 1, Nat.succ_pos n⟩).map
     (fun f i => if h : i < n + 1 then f ⟨i, h⟩ else 0))
 
-private theorem measurable_detrendedRow : Measurable airySheet_detrendedZeroRow := by
+private theorem measurable_detrendedRow : Measurable airySheetDetrendedZeroRow := by
   apply ContinuousMap.measurable_iff_eval.mpr
   intro z
   exact (ContinuousMap.measurable_eval (0, z)).add measurable_const
@@ -40,7 +40,7 @@ private theorem measurable_detrendedRow : Measurable airySheet_detrendedZeroRow 
 -- The zero-row coupling in DOV `D:airy-sheet` (ii) identifies the whole curve.
 private theorem detrendedZeroRow_law (L : ProbabilityMeasure LineEnsemble)
     (σ : ProbabilityMeasure Sheet) (hσ : IsAirySheetLaw L σ) :
-    σ.toMeasure.map airySheet_detrendedZeroRow = L.toMeasure.map airySheet_actualTopRow := by
+    σ.toMeasure.map airySheetDetrendedZeroRow = L.toMeasure.map airySheetActualTopRow := by
   obtain ⟨_, π, hfst, hsnd, hrow⟩ := hσ
   have hf := congrArg ProbabilityMeasure.toMeasure hfst
   have hs := congrArg ProbabilityMeasure.toMeasure hsnd
@@ -58,8 +58,8 @@ private abbrev reverseCurve (f : Curve) : Curve :=
 
 private theorem topRow_reverse_law (L : ProbabilityMeasure LineEnsemble)
     (hL : Tendsto paddedLaw atTop (𝓝 L)) :
-    (L.toMeasure.map airySheet_actualTopRow).map reverseCurve =
-      L.toMeasure.map airySheet_actualTopRow := by
+    (L.toMeasure.map airySheetActualTopRow).map reverseCurve =
+      L.toMeasure.map airySheetActualTopRow := by
   -- Identify the padded limit carrying the rectangle certificates for reflection.
   obtain ⟨P, hP, _, hrect⟩ := rescaledMelon_actual_ordered_padded_path_limit paddedLaw
     (fun _ => ProbabilityMeasure.toMeasure_map _)
@@ -95,9 +95,9 @@ private theorem topRow_reverse_law (L : ProbabilityMeasure LineEnsemble)
     _ = _ := by rw [hlaw, Measure.map_map hd hr]; rfl
 
 private noncomputable abbrev seamColumn (f : Sheet) : Curve :=
-  reverseCurve (airySheet_detrendedZeroRow (airySheetReflection f))
+  reverseCurve (airySheetDetrendedZeroRow (airySheetReflection f))
 
-private noncomputable abbrev seamRow := airySheet_detrendedZeroRow
+private noncomputable abbrev seamRow := airySheetDetrendedZeroRow
 
 private theorem seam_strips_law (L : ProbabilityMeasure LineEnsemble)
     (hL : Tendsto paddedLaw atTop (𝓝 L)) (σ : ProbabilityMeasure Sheet)
@@ -105,15 +105,15 @@ private theorem seam_strips_law (L : ProbabilityMeasure LineEnsemble)
     (hreflect : σ.toMeasure.map airySheetReflection = σ.toMeasure) :
     Measurable seamColumn ∧ Measurable seamRow ∧
       (σ.toMeasure.prod σ.toMeasure).map (Prod.map seamRow seamColumn) =
-        (L.toMeasure.map airySheet_actualTopRow).prod
-          (L.toMeasure.map airySheet_actualTopRow) := by
+        (L.toMeasure.map airySheetActualTopRow).prod
+          (L.toMeasure.map airySheetActualTopRow) := by
   have hrev : Measurable reverseCurve := (ContinuousMap.continuous_precomp _).measurable
   have hreflectMeas := continuous_airySheetReflection.measurable
   have hcol : Measurable seamColumn := hrev.comp (measurable_detrendedRow.comp hreflectMeas)
   refine ⟨hcol, measurable_detrendedRow, ?_⟩
   -- Reflection converts the incoming column to a row with its parameter reversed.
-  have hfirst : σ.toMeasure.map seamColumn = L.toMeasure.map airySheet_actualTopRow := by
-    change σ.toMeasure.map (reverseCurve ∘ (airySheet_detrendedZeroRow ∘ airySheetReflection)) = _
+  have hfirst : σ.toMeasure.map seamColumn = L.toMeasure.map airySheetActualTopRow := by
+    change σ.toMeasure.map (reverseCurve ∘ (airySheetDetrendedZeroRow ∘ airySheetReflection)) = _
     rw [← Measure.map_map hrev (measurable_detrendedRow.comp hreflectMeas),
       ← Measure.map_map measurable_detrendedRow hreflectMeas, hreflect,
       detrendedZeroRow_law L σ hσ, topRow_reverse_law L hL]
@@ -168,7 +168,7 @@ private theorem measure_le_of_real_le {Ω : Type*} [MeasurableSpace Ω]
 private theorem onePoint_topRow (L : ProbabilityMeasure LineEnsemble)
     (σ : ProbabilityMeasure Sheet) (hσ : IsAirySheetLaw L σ)
     (hL : Tendsto paddedLaw atTop (𝓝 L)) :
-    let μ := (L.map airySheet_actualTopRow).toMeasure
+    let μ := (L.map airySheetActualTopRow).toMeasure
     ∃ C d : ℝ, 0 < C ∧ 0 < d ∧ ∀ t m : ℝ, 0 < m →
       μ {f | m < |f t|} ≤ ENNReal.ofReal (C * Real.exp (-d * m ^ ((3 : ℝ) / 2))) := by
   intro μ
@@ -188,7 +188,7 @@ private theorem onePoint_topRow (L : ProbabilityMeasure LineEnsemble)
         ContinuousMap.coe_comp, ContinuousMap.coe_mk, Function.comp_apply, zero_add]
     _ = _ := congrArg (fun ν : Measure Curve => ν A) hstat.map_eq
   rw [heval]
-  change ((L.map airySheet_actualTopRow).toMeasure) A ≤ _
+  change ((L.map airySheetActualTopRow).toMeasure) A ≤ _
   rw [ProbabilityMeasure.toMeasure_map, ← detrendedZeroRow_law L σ hσ,
     Measure.map_apply measurable_detrendedRow hA]
   have hunit : continuumLandscapeScaleSheet 1 one_pos = (id : Sheet → Sheet) := by
@@ -200,13 +200,13 @@ private theorem onePoint_topRow (L : ProbabilityMeasure LineEnsemble)
   have h := htail 1 one_pos 0 0 m hm
   rw [hunit, Measure.map_id] at h
   apply measure_le_of_real_le
-  simpa only [A, preimage_ofPred_eq, airySheet_detrendedZeroRow, ContinuousMap.coe_mk,
+  simpa only [A, preimage_ofPred_eq, airySheetDetrendedZeroRow, ContinuousMap.coe_mk,
     zero_pow (by decide : (2 : ℕ) ≠ 0), add_zero, Real.one_rpow, mul_one, sub_self, zero_div] using
       h
 
 private theorem gaussian_topRow (L : ProbabilityMeasure LineEnsemble)
     (hL : Tendsto paddedLaw atTop (𝓝 L)) :
-    let μ := (L.map airySheet_actualTopRow).toMeasure
+    let μ := (L.map airySheetActualTopRow).toMeasure
     ∃ C d : ℝ, 0 < C ∧ 0 < d ∧ ∀ t s m : ℝ, 0 < s → 0 < m →
       μ {f | m * Real.sqrt s < |f t - f (t + s)|} ≤
         ENNReal.ofReal (C * Real.exp (-d * m ^ 2)) := by
@@ -217,7 +217,7 @@ private theorem gaussian_topRow (L : ProbabilityMeasure LineEnsemble)
   have hset : MeasurableSet {f : Curve | m * Real.sqrt s < |f t - f (t + s)|} :=
     measurableSet_lt measurable_const
       ((ContinuousMap.measurable_eval t).sub (ContinuousMap.measurable_eval (t + s))).abs
-  change (L.map airySheet_actualTopRow).toMeasure _ ≤ _
+  change (L.map airySheetActualTopRow).toMeasure _ ≤ _
   rw [ProbabilityMeasure.toMeasure_map, Measure.map_apply measurable_airySheet_actualTopRow hset]
   exact measure_le_of_real_le L.toMeasure _ (htail t s m hs hm)
 
@@ -307,9 +307,9 @@ theorem airySheet_actual_seam_excess_tail_of_deps
             airySheetMeasurableComposition q (0, 0) - (q.1 (0, 0) + q.2 (0, 0))} ≤
             c * Real.exp (-d * m ^ ((3 : ℝ) / 2)) := by
   -- Apply the stationary-curve estimate with the tails of the same coupled top row.
-  let μ := (L.map airySheet_actualTopRow).toMeasure
+  let μ := (L.map airySheetActualTopRow).toMeasure
   have : IsProbabilityMeasure μ :=
-    inferInstanceAs (IsProbabilityMeasure (L.map airySheet_actualTopRow).toMeasure)
+    inferInstanceAs (IsProbabilityMeasure (L.map airySheetActualTopRow).toMeasure)
   have hStationary := (airy_actualTopRow_stationary_ergodic paddedLaw
     (fun _ => ProbabilityMeasure.toMeasure_map _) L hL).1
   obtain ⟨K, k, hK, hk, hGaussian⟩ := gaussian_topRow L hL

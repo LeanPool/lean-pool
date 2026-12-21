@@ -19,6 +19,7 @@ open Set
 
 namespace PathLaws.Polymer.SemiDiscrete
 
+/-- An integer-indexed family of continuous real row paths. -/
 abbrev Environment := ℤ → C(ℝ, ℝ)
 
 end PathLaws.Polymer.SemiDiscrete

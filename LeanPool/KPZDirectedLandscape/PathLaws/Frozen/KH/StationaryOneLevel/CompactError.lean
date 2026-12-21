@@ -24,6 +24,7 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The supremum of the absolute discrepancy of two functions on `K`. -/
 noncomputable def compactError (K : Set ℝ) (f g : ℝ → ℝ) : ℝ≥0∞ :=
   ⨆ x : K, ENNReal.ofReal (|f x.val - g x.val|)
 

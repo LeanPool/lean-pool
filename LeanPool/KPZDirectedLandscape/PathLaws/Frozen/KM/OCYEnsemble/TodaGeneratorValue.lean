@@ -19,7 +19,8 @@ open scoped ContDiff
 
 namespace PathLaws.Polymer.OCY
 
-def toda_generator_value (N : ℕ) (ψ f : TodaState N → ℝ)
+/-- The differential relation defining the Toda generator value at state `x`. -/
+def todaGeneratorValue (N : ℕ) (ψ f : TodaState N → ℝ)
     (x : TodaState N) (r : ℝ) : Prop :=
   ContDiff ℝ 1 ψ ∧ ContDiff ℝ 2 f ∧ 0 < ψ x ∧
     r = (1 / 2 : ℝ) * (∑ i : Fin (N + 1),

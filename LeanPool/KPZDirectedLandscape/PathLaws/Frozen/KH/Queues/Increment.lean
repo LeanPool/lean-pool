@@ -17,6 +17,7 @@ public import Mathlib.Basic.Real.Basic
 
 namespace PathLaws.Queues
 
+/-- The increment of a real function from `x` to `y`. -/
 def increment (f : ℝ → ℝ) (x y : ℝ) : ℝ := f y - f x
 
 end PathLaws.Queues

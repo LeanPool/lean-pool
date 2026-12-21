@@ -61,9 +61,12 @@ theorem measurableEmbedding_chExteriorCentralCompatible {n : ℕ} {s t T : ℝ} 
   MeasurableEmbedding.subtype_coe (measurableSet_chExteriorCentralCompatible hst)
 
 
+/-- The left endpoint of each of the three exterior and central cells. -/
 def cellLeft (s t : ℝ) : Fin 3 → ℝ := ![0, s, t]
+/-- The right endpoint of each of the three exterior and central cells. -/
 def cellRight (s t T : ℝ) : Fin 3 → ℝ := ![s, t, T]
 
+/-- The closed cell at index `i`, viewed inside the observation interval. -/
 def cells (s t T : ℝ) (i : Fin 3) : Set (Icc (0 : ℝ) T) :=
   {x | cellLeft s t i ≤ x.1 ∧ x.1 ≤ cellRight s t T i}
 
@@ -90,6 +93,7 @@ def cellMap (s t T : ℝ) (i : Fin 3) :
   ⟨fun x => ⟨x.1.1, x.2⟩,
     (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _⟩
 
+/-- The three continuous pieces of row `j` recovered from the exterior and central coordinates. -/
 noncomputable def rowCells {n : ℕ} {s t T : ℝ} (hst : s < t)
     (hs : 0 < s) (htT : t < T) (q : CHExteriorCentralCoordinates n s t T) (j : Fin (n + 1)) :
     ∀ i, C(cells s t T i, ℝ) :=

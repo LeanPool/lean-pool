@@ -16,6 +16,7 @@ public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.DL.FiniteLastPassage
 
 namespace PathLaws.DL
 
+/-- The portion of the time interval to the left of the seam, including the seam. -/
 def TimeInterval.leftOfSeam (xy : TimeInterval) (z : Set.Icc xy.val.1 xy.val.2) :
     TimeInterval :=
   ⟨(xy.val.1, z.val), z.property.1⟩

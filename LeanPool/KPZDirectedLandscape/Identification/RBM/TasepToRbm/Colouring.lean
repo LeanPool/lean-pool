@@ -42,7 +42,7 @@ instance attemptWord_discrete (N : ℕ) : DiscreteMeasurableSpace (List (Fin N))
 
 /-- The law of the word of attempts in a time interval of length `h`: a Poisson(`N h`) number of
 independent uniform labels. -/
-noncomputable def attemptWordLaw (N : ℕ) [Nonempty (Fin N)] (h : ℝ≥0) : Measure (List (Fin N)) :=
+noncomputable def attemptWordLaw (N : ℕ) (h : ℝ≥0) : Measure (List (Fin N)) :=
   Measure.sum fun k : ℕ => poissonMeasure ((N : ℝ≥0) * h) {k} •
     (Measure.pi fun _ : Fin k => TASEP.attemptLabelMeasure N).map List.ofFn
 

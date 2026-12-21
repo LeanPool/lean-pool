@@ -28,6 +28,7 @@ open scoped Topology ENNReal NNReal
 
 namespace PathLaws.StationaryOneLevel
 
+/-- The probability-based kernel appearing in the limit of the one-level model. -/
 noncomputable def limitKernel {β : PositiveReal} {φ : ℝ → ℝ} (M : Model β φ) (k : Fin 2) (x y : ℝ) :
   ℝ :=
   terminalProbability M 0 x - entranceProbability M 0 x y k -

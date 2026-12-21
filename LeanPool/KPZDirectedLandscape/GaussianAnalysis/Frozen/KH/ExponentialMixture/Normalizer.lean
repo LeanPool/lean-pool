@@ -26,6 +26,7 @@ open scoped Topology ENNReal ContDiff
 
 namespace GaussianAnalysis.ExponentialMixture
 
+/-- The partition integral for tilting by `b` times the kernel. -/
 noncomputable def normalizer {T : Type*} [MeasurableSpace T] {ν : Measure T} (K : Family ν) (b : ℝ)
   : ℝ :=
   ∫ t, Real.exp (b * K.val.val t) ∂ν

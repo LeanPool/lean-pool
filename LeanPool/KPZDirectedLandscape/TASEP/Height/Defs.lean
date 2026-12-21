@@ -28,6 +28,7 @@ open scoped BigOperators ENNReal NNReal Topology
 namespace KPZDirectedLandscape.TASEP
 
 open Classical in
+/-- The lattice observation coordinate after shifting by the first wedge time. -/
 noncomputable def latticeObservation {k : ℕ} (h : PackedWedge k) (ε : Positive) (x : ℝ) : ℤ :=
   ⌊2 * (x + h.time 0) / ε.val⌋
 

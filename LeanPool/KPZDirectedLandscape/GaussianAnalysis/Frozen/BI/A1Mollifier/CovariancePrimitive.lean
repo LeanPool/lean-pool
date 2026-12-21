@@ -21,6 +21,7 @@ open MeasureTheory
 
 namespace GaussianAnalysis.RealMollifier
 
+/-- The integral of the mollified covariance from zero to displacement `d`. -/
 def covariancePrimitive (φ : RealMollifier) (ε : {a : ℝ // 0 < a}) (d : ℝ) : ℝ :=
   ∫ z in 0..d, φ.covariance ε z
 

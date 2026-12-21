@@ -21,6 +21,7 @@ open scoped NNReal ENNReal
 
 namespace PathLaws
 
+/-- The exponential of the potential occupation multiplied by `α`. -/
 noncomputable def potentialOccupationExponential {E : Type*} {T : ℝ≥0}
     (α : ℝ≥0) (V : E → ℝ≥0) (X : Iic T → E) : ℝ≥0∞ :=
   EReal.exp (((α : ℝ≥0∞) * potentialOccupation V X).toEReal)

@@ -23,8 +23,9 @@ open MeasureTheory Set
 
 namespace PathLaws.Polymer.SemiDiscrete
 
+/-- The boundary partition function, with the integrability certificate at its terminal time. -/
 noncomputable def zBoundary (B : Environment) (β : InverseTemperature) (n : ℤ) (f : ℝ → ℝ)
-    (y : ℝ) (h : boundary_domain B β n f y) :
+    (y : ℝ) (h : boundaryDomain B β n f y) :
     {z : ℝ // (n = -1 → z = f y) ∧ ∀ hn : 0 ≤ n,
       Integrable (boundaryWeight B β n hn f y)
         (volume.comap (Subtype.val : Set.Iic y → ℝ)) ∧

@@ -38,7 +38,7 @@ namespace PathLaws.FeynmanKacRegularityAux
 open MeasureTheory ProbabilityTheory Set
 open scoped NNReal ENNReal
 
--- Cache the nested operator norm structure before requesting its continuous enorm.
+/-- Cache the operator norm for differentiating the continuous-path functionals twice. -/
 noncomputable local instance continuousPathsSecondDerivativeNormedAddCommGroup {E F : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] :
@@ -47,7 +47,7 @@ noncomputable local instance continuousPathsSecondDerivativeNormedAddCommGroup {
 
 /-- The continuous vector path on its actual finite time domain, used for
 deterministic-time conditioning in [BI-4.5]. -/
-def vectorPathOn {ι : Type*} [Fintype ι] (q : ℝ≥0)
+def vectorPathOn {ι : Type*} (q : ℝ≥0)
     (w : ι → C(ℝ≥0, ℝ)) : C(Iic q, EuclideanSpace ℝ ι) :=
   ⟨fun u => brownianVectorEval u.1 w,
     (PiLp.continuous_toLp 2 (fun _ : ι => ℝ)).comp
@@ -259,7 +259,7 @@ theorem measurable_continuousPathWeight {E : Type*} [NormedAddCommGroup E]
 /-- The running integral is measurable in the continuous path, so its
 prefix is measurable in the Brownian past in [BI-4.5]. -/
 theorem measurable_continuousPathIntegral {E : Type*} [NormedAddCommGroup E]
-    [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]
+    [MeasurableSpace E]
     (V : C(E, ℝ)) (q : ℝ≥0) (x : E) :
     Measurable (fun z : C(Iic q, E) =>
       ∫ u : Iic q, V (x + z u) ∂occupationTimeMeasure q) := by

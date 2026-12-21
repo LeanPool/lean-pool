@@ -31,8 +31,8 @@ namespace PathLaws.DL
 theorem positive_root_output_pair_identDistrib
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     (A B : Ω → C(ℝ, ℝ)) (a b : ℝ) (hab : a < b)
-    (hA : is_two_sided_brownian_with_drift A P 1 a)
-    (hB : is_two_sided_brownian_with_drift B P 1 b) (hi : IndepFun A B P) :
+    (hA : isTwoSidedBrownianWithDrift A P 1 a)
+    (hB : isTwoSidedBrownianWithDrift B P 1 b) (hi : IndepFun A B P) :
     IdentDistrib
       (fun ω => ((1 / 2 : ℝ) • (A ω + B ω - extendedFuturePitman (B ω - A ω)),
         (1 / 2 : ℝ) • (A ω + B ω + extendedFuturePitman (B ω - A ω))))
@@ -49,7 +49,7 @@ all untouched coordinates, by `positive_root_output_pair_identDistrib` and
 theorem positive_root_output_vector_identDistrib
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     {n : ℕ} (X : Fin n → Ω → C(ℝ, ℝ)) (μ : Fin n → ℝ)
-    (hX : ∀ i, is_two_sided_brownian_with_drift (X i) P 1 (μ i))
+    (hX : ∀ i, isTwoSidedBrownianWithDrift (X i) P 1 (μ i))
     (hi : iIndepFun X P) (p q : Fin n) (hpq : p ≠ q) (hμ : μ q < μ p) :
     IdentDistrib
       (fun ω j => if j = q then
@@ -148,7 +148,7 @@ vector law, by repeated application of `positive_root_output_vector_identDistrib
 theorem positive_root_word_identDistrib
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     {n : ℕ} (X : Fin n → Ω → C(ℝ, ℝ)) (μ : Fin n → ℝ)
-    (hX : ∀ i, is_two_sided_brownian_with_drift (X i) P 1 (μ i))
+    (hX : ∀ i, isTwoSidedBrownianWithDrift (X i) P 1 (μ i))
     (hi : iIndepFun X P) (w : List (Fin n × Fin n))
     (hw : ∀ r ∈ w, r.1 ≠ r.2 ∧ μ r.2 < μ r.1) :
     IdentDistrib (fun ω => twoSidedRootWord w (fun i => X i ω))
@@ -331,7 +331,7 @@ brownian_two_sided_ae_linear_growth_provider. -/
 theorem brownian_forward_word_slopes
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     {n : ℕ} (X : Fin n → Ω → C(ℝ, ℝ)) (μ : Fin n → ℝ)
-    (hX : ∀ j, is_two_sided_brownian_with_drift (X j) P 1 (μ j)) (c : ℝ) :
+    (hX : ∀ j, isTwoSidedBrownianWithDrift (X j) P 1 (μ j)) (c : ℝ) :
     ∀ᵐ ω ∂P, ∀ ε > 0, ∃ b : ℝ≥0, ∀ j t, b ≤ t →
       |forwardIncrementHalfPath c (X j ω) t - μ j * (t : ℝ)| ≤ ε * (t : ℝ) := by
   let Z (j : Fin n) (ω : Ω) := X j ω - linearDriftPath (μ j)
@@ -378,7 +378,7 @@ futureWordQAction_eq and pitmanWordAction_eq_canonical_of_positive. -/
 theorem brownian_forward_word_eq_canonical
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     {n : ℕ} (X : Fin n → Ω → C(ℝ, ℝ)) (μ : Fin n → ℝ)
-    (hX : ∀ j, is_two_sided_brownian_with_drift (X j) P 1 (μ j))
+    (hX : ∀ j, isTwoSidedBrownianWithDrift (X j) P 1 (μ j))
     (hμ : StrictAnti μ) (c : ℝ)
     (w : List ℕ) (hw : RootWordPositive n w)
     (hrev : futureWordFinSwaps n w = Fin.revPerm) :
@@ -445,7 +445,7 @@ forward_twoSidedRootWord. -/
 theorem brownian_canonical_forward_identDistrib
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     {n : ℕ} (X : Fin n → Ω → C(ℝ, ℝ)) (μ : Fin n → ℝ)
-    (hX : ∀ j, is_two_sided_brownian_with_drift (X j) P 1 (μ j))
+    (hX : ∀ j, isTwoSidedBrownianWithDrift (X j) P 1 (μ j))
     (hi : iIndepFun X P) (hμ : StrictAnti μ) (c : ℝ) :
     let w := (pitmanCanonicalWord n).reverse
     IdentDistrib (fun ω j => forwardIncrementHalfPath c
@@ -465,7 +465,7 @@ two-sided word law. -/
 theorem brownian_positive_word_halves_indep
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     {n : ℕ} (X : Fin n → Ω → C(ℝ, ℝ)) (μ : Fin n → ℝ)
-    (hX : ∀ j, is_two_sided_brownian_with_drift (X j) P 1 (μ j))
+    (hX : ∀ j, isTwoSidedBrownianWithDrift (X j) P 1 (μ j))
     (hi : iIndepFun X P) (w : List (Fin n × Fin n))
     (hw : ∀ r ∈ w, r.1 ≠ r.2 ∧ μ r.2 < μ r.1) :
     let Y := fun ω => twoSidedRootWord w (fun i => X i ω)
@@ -545,7 +545,7 @@ integer cuts and subtract the two increments from a common cut. -/
 theorem brownian_complete_word_reverse_ae_eq
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     {n : ℕ} (X : Fin n → Ω → C(ℝ, ℝ)) (μ : Fin n → ℝ)
-    (hX : ∀ j, is_two_sided_brownian_with_drift (X j) P 1 (μ j))
+    (hX : ∀ j, isTwoSidedBrownianWithDrift (X j) P 1 (μ j))
     (hμ : StrictAnti μ) (w : List ℕ) (hw : RootWordPositive n w)
     (hrev : futureWordFinSwaps n w = Fin.revPerm) :
     (fun ω j => reversedIncrementHalfPath 0 (brownianFutureWordOutput w (fun i => X i ω) j)) =ᵐ[P]

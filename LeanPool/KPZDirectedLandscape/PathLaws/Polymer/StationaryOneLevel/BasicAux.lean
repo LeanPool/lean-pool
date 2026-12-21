@@ -202,7 +202,7 @@ theorem partition_pos_provider {β : PositiveReal} {φ : ℝ → ℝ} (M : Model
     Integrable (weight β (environment M ε) x k R ℓ) (reference β k) ∧
       0 < partition M ε x k R ℓ := by
   -- The model domain supplies the original and each positive-scale domain.
-  have hd : integral_domain β (environment M ε) := by
+  have hd : integralDomain β (environment M ε) := by
     unfold environment
     split
     · exact M.property.2.1
@@ -241,7 +241,7 @@ theorem truncatedQ_probability_provider {β : PositiveReal} {φ : ℝ → ℝ} (
 
 /-- Rescaling the smooth compactly supported kernel gives the derivative
 used in pinned ZH-E6 §7.3, (4). -/
-theorem mollifier_kernel_calculus (φ : ℝ → ℝ) (hφ : is_mollifier φ) (ε : PositiveReal) :
+theorem mollifier_kernel_calculus (φ : ℝ → ℝ) (hφ : isMollifier φ) (ε : PositiveReal) :
     let k : ℝ → ℝ := fun r => ε.val⁻¹ * φ (r / ε.val)
     let d : ℝ → ℝ := fun r => (ε.val⁻¹) ^ 2 * deriv φ (r / ε.val)
     HasCompactSupport k ∧ ContDiff ℝ 1 k ∧ HasCompactSupport d ∧ Continuous d ∧ deriv k = d := by
@@ -268,7 +268,7 @@ theorem mollifier_kernel_calculus (φ : ℝ → ℝ) (hφ : is_mollifier φ) (ε
 
 /-- The convolution versions are jointly continuous in the continuous input
 paths and space, with the displayed spatial derivative; pinned ZH-E6 §7.3, (4), §7.6. -/
-theorem continuous_mollification_provider (φ : ℝ → ℝ) (hφ : is_mollifier φ) (ε : PositiveReal) :
+theorem continuous_mollification_provider (φ : ℝ → ℝ) (hφ : isMollifier φ) (ε : PositiveReal) :
     (∀ (B : Fin 2 → C(ℝ, ℝ)) (i : Fin 2) (t : ℝ),
       Integrable (smoothingIntegrand φ ε (fun j u => B j u) i t) ∧
       Integrable (slopeIntegrand φ ε (fun j u => B j u) i t)) ∧

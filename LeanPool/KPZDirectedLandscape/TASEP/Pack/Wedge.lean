@@ -31,12 +31,15 @@ namespace KPZDirectedLandscape.TASEP
 open Classical in
 /-- A nonempty one-sided wedge, indexed in increasing order of reflection time. -/
 structure PackedWedge (k : ℕ) where
+  /-- The ordered observation times indexing the packed wedge. -/
   time : Fin (k + 1) → ℝ
   time_nonneg : ∀ i, 0 ≤ time i
   time_strictMono : StrictMono time
+  /-- The height of the wedge at each of its specified times. -/
   height : Fin (k + 1) → ℝ
 
 open Classical in
+/-- The subtype of strictly positive real parameters. -/
 abbrev Positive := Set.Ioi (0 : ℝ)
 
 open Classical in

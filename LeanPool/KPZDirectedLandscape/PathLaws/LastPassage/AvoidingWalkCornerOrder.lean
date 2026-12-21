@@ -18,6 +18,7 @@ Lemmas 2.6 and 2.7, §6. -/
 
 namespace PathLaws.AvoidingWalk
 
+/-- Integer heights of the walk rows at the labelled observation columns. -/
 abbrev Heights (n m : ℕ) := Fin n → Fin (m + 2) → ℤ
 
 /-- Corwin–Hammond, Lemmas 2.6 and 2.7: nearest-neighbor bridges with strict

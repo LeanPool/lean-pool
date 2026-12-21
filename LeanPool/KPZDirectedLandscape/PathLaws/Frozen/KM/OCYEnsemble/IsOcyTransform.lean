@@ -20,8 +20,9 @@ public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.KM.OCYEnsemble.Trans
 
 namespace PathLaws.Polymer.OCY
 
-def is_ocy_transform (N : ℕ) (T : InputPaths N → EnsemblePaths N) : Prop :=
-  ∀ w, transform_steps N (transformWord N) (positiveRestriction N w) (T w)
+/-- The condition that the map implements the canonical word of elementary transforms. -/
+def isOcyTransform (N : ℕ) (T : InputPaths N → EnsemblePaths N) : Prop :=
+  ∀ w, transformSteps N (transformWord N) (positiveRestriction N w) (T w)
 
 end PathLaws.Polymer.OCY
 

@@ -20,6 +20,7 @@ open scoped NNReal
 
 namespace PathLaws
 
+/-- A continuous path with independent Brownian halves at the origin. -/
 def IsTwoSidedBrownianReal {Ω : Type*} [MeasurableSpace Ω]
     (B : Ω → C(ℝ, ℝ)) (P : Measure Ω) : Prop :=
   IsBrownianReal (fun t ω => B ω (t : ℝ)) P ∧

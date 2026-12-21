@@ -23,6 +23,7 @@ open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.KPZFixedPoint
 
+/-- The discrete free Airy factor at the packed observation label. -/
 noncomputable def packedFreeFactor {k m : ℕ} (h : TASEP.PackedWedge k)
     (ε r : TASEP.Positive) (ξ b : Fin m → ℝ) (z : ℝ) (v : Fin m × ℝ) : ℝ :=
   let n := packedLabel h ε r (ξ v.1) (b v.1)
@@ -31,6 +32,7 @@ noncomputable def packedFreeFactor {k m : ℕ} (h : TASEP.PackedWedge k)
       (packedCell h ε (ξ v.1) (b v.1) v.2) / packedConjugatingWeight ξ v
   else 0
 
+/-- The discrete hitting factor after accounting for the steps already used at the hit. -/
 noncomputable def packedHittingFactor {k m : ℕ} (h : TASEP.PackedWedge k)
     (ε r : TASEP.Positive) (ξ b : Fin m → ℝ) (p : HitPoint) (u : Fin m × ℝ) : ℝ :=
   let d := ⌊p.2.1 / ε.val⌋.toNat
@@ -41,10 +43,12 @@ noncomputable def packedHittingFactor {k m : ℕ} (h : TASEP.PackedWedge k)
         (packedStart h ε p.2.2 - 2 * (d : ℤ)) (packedCell h ε (ξ u.1) (b u.1) u.2)
   else 0
 
+/-- The continuum free Airy factor divided by the packed conjugating weight. -/
 noncomputable def continuumFreeFactor {k m : ℕ} (h : TASEP.PackedWedge k)
     (r : TASEP.Positive) (ξ : Fin m → ℝ) (z : ℝ) (v : Fin m × ℝ) : ℝ :=
   airyKernel r (ξ v.1 + h.time 0) z v.2 / packedConjugatingWeight ξ v
 
+/-- The continuum Airy factor from the hit location, multiplied by the row conjugating weight. -/
 noncomputable def continuumHittingFactor {k m : ℕ} (h : TASEP.PackedWedge k)
     (r : TASEP.Positive) (ξ : Fin m → ℝ) (p : HitPoint) (u : Fin m × ℝ) : ℝ :=
   packedConjugatingWeight ξ u *

@@ -193,7 +193,7 @@ theorem has_derivative_smooth_coordinates {H Ω : Type*} [NormedAddCommGroup H]
     (q : (Fin m → ℝ) → ℝ) (hq : ContDiff ℝ ∞ q)
     (hf : MemLp (fun s => q (fun i => W (a i) s)) 2 P)
     (hD : MemLp (fun s => ∑ i, (fderiv ℝ q (fun j => W (a j) s) (Pi.single i 1)) • a i) 2 P) :
-    has_malliavin_derivative P W (fun s => q (fun i => W (a i) s))
+    hasMalliavinDerivative P W (fun s => q (fun i => W (a i) s))
       (fun s => ∑ i, (fderiv ℝ q (fun j => W (a j) s) (Pi.single i 1)) • a i) := by
   classical
   let X (s : Ω) := fun i => W (a i) s
@@ -309,7 +309,7 @@ theorem has_derivative_finite_chart {H Ω ι : Type*} [NormedAddCommGroup H]
     (hf : MemLp (fun s => q (fun i => W (a i) s)) 2 P) (hD : MemLp D 2 P)
     (hd : ∀ s h, inner ℝ (D s) h =
       fderiv ℝ q (fun i => W (a i) s) (fun i => inner ℝ (a i) h)) :
-    has_malliavin_derivative P W (fun s => q (fun i => W (a i) s)) D := by
+    hasMalliavinDerivative P W (fun s => q (fun i => W (a i) s)) D := by
   classical
   let e := (Fintype.equivFin ι).symm
   let R : (Fin (Fintype.card ι) → ℝ) →L[ℝ] (ι → ℝ) :=
@@ -347,7 +347,7 @@ theorem has_derivative_finite_chart {H Ω ι : Type*} [NormedAddCommGroup H]
   have hD' : MemLp (fun s => ∑ k,
       (fderiv ℝ q' (X s) (Pi.single k 1)) • a (e k)) 2 P := by rw [hgrad]; exact hD
   have ht := has_derivative_smooth_coordinates P W hW (fun k => a (e k)) q' hq' hf' hD'
-  change has_malliavin_derivative P W (fun s => q' (X s))
+  change hasMalliavinDerivative P W (fun s => q' (X s))
     (fun s => ∑ k, (fderiv ℝ q' (X s) (Pi.single k 1)) • a (e k)) at ht
   rw [hgrad] at ht
   simpa only [q', Function.comp_def, hR] using ht
@@ -361,7 +361,7 @@ theorem has_derivative_smooth_cylinders {H Ω : Type*} [NormedAddCommGroup H]
     (hf : MemLp (fun s => g (fun j => (C j).value W s)) 2 P)
     (hD : MemLp (fun s => ∑ j, (fderiv ℝ g (fun i => (C i).value W s)
       (Pi.single j 1)) • (C j).gradient W s) 2 P) :
-    has_malliavin_derivative P W (fun s => g (fun j => (C j).value W s))
+    hasMalliavinDerivative P W (fun s => g (fun j => (C j).value W s))
       (fun s => ∑ j, (fderiv ℝ g (fun i => (C i).value W s)
         (Pi.single j 1)) • (C j).gradient W s) := by
   classical

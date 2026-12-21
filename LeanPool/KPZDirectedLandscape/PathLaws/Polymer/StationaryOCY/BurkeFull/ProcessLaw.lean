@@ -234,7 +234,7 @@ theorem lowest_horizontal_brownian_of_deps {β : PositiveReal} {n : ℕ+}
     (P : Measure (Model β n.val)) [IsProbabilityMeasure P]
     (hB : ∀ i, IsTwoSidedBrownianReal (fun M => M.val i) P)
     (hind : iIndepFun (fun i M => M.val i) P) (x : DownRightPath n) :
-    is_standard_brownian_on (horizontalInterval x 0)
+    isStandardBrownianOn (horizontalInterval x 0)
       (fun s M => horizontal M x 0 s) P := by
   refine ⟨zero_mem_interval x 0,
     lowest_horizontal_eval_of_deps h_corner_product_law P hB hind x,
@@ -247,9 +247,9 @@ end CornerLaw
 /-- Restricting a Brownian output to a smaller interval containing zero
 preserves its laws, including singleton intervals; Z, `cor:Burke`. -/
 theorem brownian_restrict {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
-    {I J : Set ℝ≥0} (X : I → Ω → ℝ) (hX : is_standard_brownian_on I X P)
+    {I J : Set ℝ≥0} (X : I → Ω → ℝ) (hX : isStandardBrownianOn I X P)
     (hJI : J ⊆ I) (hJ0 : 0 ∈ J) :
-    is_standard_brownian_on J (fun t => X ⟨t.val, hJI t.property⟩) P := by
+    isStandardBrownianOn J (fun t => X ⟨t.val, hJI t.property⟩) P := by
   refine ⟨hJ0, fun t => hX.2.1 ⟨t.val, hJI t.property⟩, ?_, ?_⟩
   · intro m t ht
     exact hX.2.2.1 m (fun j => ⟨(t j).val, hJI (t j).property⟩) ht
@@ -261,8 +261,8 @@ back along the upper-model projection; Z, `cor:Burke`. -/
 theorem brownian_pullback {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
     (P : Measure Ω) [IsProbabilityMeasure P] (d : Ω → Ω') (md : Measurable d)
     {I : Set ℝ≥0} (X : I → Ω' → ℝ)
-    (hX : is_standard_brownian_on I X (P.map d)) :
-    is_standard_brownian_on I (fun t ω => X t (d ω)) P := by
+    (hX : isStandardBrownianOn I X (P.map d)) :
+    isStandardBrownianOn I (fun t ω => X t (d ω)) P := by
   refine ⟨hX.1, fun t => (hX.2.1 t).fun_comp (hasLaw_map md.aemeasurable), ?_, ?_⟩
   · intro m t ht
     obtain ⟨hi, hl⟩ := hX.2.2.1 m t ht
@@ -273,9 +273,9 @@ theorem brownian_pullback {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace
 /-- The terminal horizontal output is the reversed Brownian input;
 Z, `eq:top-process` and the base case of `cor:Burke`. -/
 theorem terminal_horizontal_brownian {β : PositiveReal} {n : ℕ+}
-    (P : Measure (Model β n.val)) [IsProbabilityMeasure P]
+    (P : Measure (Model β n.val))
     (hB : ∀ i, IsTwoSidedBrownianReal (fun M => M.val i) P) (x : DownRightPath n) :
-    is_standard_brownian_on (horizontalInterval x (Fin.last n.val))
+    isStandardBrownianOn (horizontalInterval x (Fin.last n.val))
       (fun s M => horizontal M x (Fin.last n.val) s) P := by
   let c := x.val ⟨n.val - 1, by have := n.pos; omega⟩
   let W : ℝ≥0 → Model β n.val → ℝ := fun t M =>

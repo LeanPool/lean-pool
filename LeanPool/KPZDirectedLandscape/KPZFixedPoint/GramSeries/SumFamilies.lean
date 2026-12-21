@@ -31,12 +31,14 @@ private theorem rankOne_embedding_inl : MeasurableEmbedding (@Sum.inl Θ Ψ) :=
 private theorem rankOne_embedding_inr : MeasurableEmbedding (@Sum.inr Θ Ψ) :=
   ⟨Sum.inr_injective, measurable_inr, fun _ hs => hs.inr_image⟩
 
+/-- The rank-one family on a disjoint union whose kernel is the sum of the two kernels. -/
 noncomputable def rankOneSumFamily (f : RankOneFamily X Θ) (d : RankOneFamily X Ψ) :
     RankOneFamily X (Θ ⊕ Ψ) where
   law := f.law.map Sum.inl + d.law.map Sum.inr
   left := Sum.elim f.left d.left
   right := Sum.elim f.right d.right
 
+/-- The left summand of the disjoint-union family, with its measure supported on the left. -/
 noncomputable def rankOneLeftFamily (f : RankOneFamily X Θ) (d : RankOneFamily X Ψ) :
     RankOneFamily X (Θ ⊕ Ψ) :=
   { rankOneSumFamily f d with law := f.law.map Sum.inl }

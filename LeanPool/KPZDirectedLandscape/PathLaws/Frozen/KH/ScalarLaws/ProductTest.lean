@@ -19,6 +19,7 @@ open Set BigOperators
 
 namespace PathLaws
 
+/-- The product of the scalar tests evaluated at their respective coordinates. -/
 noncomputable def productTest {ι : Type*} [Fintype ι]
     (f : ι → ℝ → ℝ) (x : ι → ℝ) : ℝ :=
   ∏ i, f i (x i)

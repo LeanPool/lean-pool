@@ -249,7 +249,7 @@ def HasDeterminantalFactorialCorrelation {a c : ℝ}
 Dauvergne–Virág Proposition 5.4, using the paired determinant estimate and
 the finite matching bound of Lemma 5.5. -/
 theorem close_gap_factorial_moment {a c b δ : ℝ} {K K₁ K₂ K₁₂ : ℝ → ℝ → ℝ}
-    (μ : Measure (IntervalConfiguration a c)) [IsProbabilityMeasure μ]
+    (μ : Measure (IntervalConfiguration a c))
     (n : ℕ) (hac : a ≤ c) (hb : 0 < b) (hδ : 0 < δ)
     (hcorr : HasDeterminantalFactorialCorrelation μ K)
     (hK : ∀ u ∈ Icc a c, ∀ v ∈ Icc a c, |K u v| ≤ b)

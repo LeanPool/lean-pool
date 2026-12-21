@@ -83,7 +83,7 @@ theorem paired_close_gap_det {n : ℕ} {b δ : ℝ} (hb : 0 < b) (hδ : 0 < δ)
       rw [← hpow]
       ring
 
-/- The full paired kernel matrix sampled at `x` and `y`, with the pair coordinate first. -/
+/-- The full paired kernel matrix sampled at `x` and `y`, with the pair coordinate first. -/
 def pairedKernelMatrix {n : ℕ} (x y : Fin n → ℝ) (K : ℝ → ℝ → ℝ) :
     Matrix (Fin 2 × Fin n) (Fin 2 × Fin n) ℝ :=
   fun p q => K (if p.1 = 0 then x p.2 else y p.2)

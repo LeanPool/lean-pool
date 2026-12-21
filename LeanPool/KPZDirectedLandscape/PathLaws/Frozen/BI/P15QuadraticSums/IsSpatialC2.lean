@@ -20,6 +20,8 @@ namespace PathLaws
 open Set
 open scoped NNReal
 
+/-- Twice continuous spatial differentiability, with the function and derivatives jointly
+continuous. -/
 def IsSpatialC2 {ι : Type*} [Fintype ι] {T : ℝ≥0}
     (F : Set.Iic T → EuclideanSpace ℝ ι → ℝ) : Prop :=
   (∀ u, ContDiff ℝ 2 (F u)) ∧

@@ -19,6 +19,7 @@ open scoped NNReal
 
 namespace PathLaws
 
+/-- Sum a pair potential over the differences of coordinates specified by the edges. -/
 def pairOccupationPotential {ι : Type*} (V : ℝ → ℝ≥0) (edges : Finset (ι × ι))
     (x : ι → ℝ) : ℝ≥0 :=
   ∑ e ∈ edges, V (x e.2 - x e.1)

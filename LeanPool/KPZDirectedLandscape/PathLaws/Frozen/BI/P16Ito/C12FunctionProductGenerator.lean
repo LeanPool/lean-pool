@@ -20,6 +20,7 @@ namespace PathLaws
 open Set
 open scoped NNReal
 
+/-- The generator of the product, including the covariance pairing of the spatial gradients. -/
 noncomputable def C12Function.productGenerator
     {ι : Type*} [Fintype ι] [DecidableEq ι] {T : ℝ≥0}
     (F G : C12Function ι T) (a : Matrix ι ι ℝ)
