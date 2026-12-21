@@ -27,8 +27,89 @@ namespace LiYau
 noncomputable section
 variable {E H X ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  [MetricSpace X] [ChartedSpace H X] [IsManifold I ∞ X]
+  [MetricSpace X] [ChartedSpace H X]
+namespace TangentGraph
+
+variable {f g : X → ℝ}
+
+/-! The graph construction uses the values of each field. Smoothness of a field is needed
+to construct graph elements from compactly supported functions in downstream modules. -/
+
+/-- Select the function itself or one of its horizontal derivatives. -/
+def component (V : ι → (x : X) → TangentSpace I x) (f : X → ℝ) : Option ι → X → ℝ
+  | none => f
+  | some i => fun x => mvfderiv I f x (V i x)
+
+theorem component_add (V : ι → (x : X) → TangentSpace I x) (c : CMDiff ∞ f) (d : CMDiff ∞ g)
+    (j : Option ι) (x : X) :
+    component V (f+g) j x = component V f j x + component V g j x := by
+  cases j with
+  | none => rfl
+  | some i =>
+    simp only [component,mvfderiv_add ((c x).mdifferentiableAt (by simp))
+      ((d x).mdifferentiableAt (by simp))]
+    rfl
+
+theorem component_smul (V : ι → (x : X) → TangentSpace I x) (c : CMDiff ∞ f) (r : ℝ)
+    (j : Option ι) (x : X) :
+    component V (r • f) j x = r * component V f j x := by
+  cases j with
+  | none => rfl
+  | some i =>
+    have hconst : CMDiff ∞ (fun _ : X => r) := contMDiff_const
+    change mvfderiv I ((fun _ => r) * f) x (V i x) = _
+    rw [mvfderiv_mul ((hconst x).mdifferentiableAt (by simp))
+      ((c x).mdifferentiableAt (by simp))]
+    simp [component,mvfderiv_const]
+
+variable [MeasurableSpace X] [Fintype ι]
+
+/-- The L² product space for a function and its derivative components. -/
+abbrev Ambient (μ : Measure X) (ι : Type*) :=
+  PiLp 2 (fun _ : Option ι => Lp ℝ 2 μ)
+
+/-- The derivative graph of smooth compactly supported functions. -/
+def core (μ : Measure X) (V : ι → (x : X) → TangentSpace I x) : Submodule ℝ (Ambient μ ι) where
+  carrier := {a | ∃ f : X → ℝ, CMDiff ∞ f ∧ HasCompactSupport f ∧
+    ∀ j, ⇑(a j) =ᵐ[μ] component V f j}
+  zero_mem' := by
+    refine ⟨0,contMDiff_const,HasCompactSupport.zero,?_⟩
+    intro j
+    apply (Lp.coeFn_zero ℝ 2 μ).trans
+    filter_upwards with x
+    cases j <;> simp [component,mvfderiv_zero]
+  add_mem' := by
+    rintro a b ⟨u,c,k,e⟩ ⟨v,d,l,q⟩
+    refine ⟨u+v,c.add d,k.add l,fun j => ?_⟩
+    change ⇑(a j + b j) =ᵐ[μ] _
+    filter_upwards [Lp.coeFn_add (a j) (b j),e j,q j] with x hx hy hz
+    rw [hx,Pi.add_apply,hy,hz,component_add V c d]
+  smul_mem' := by
+    rintro r a ⟨u,c,k,e⟩
+    refine ⟨r • u,contMDiff_const.mul c,k.smul_left,fun j => ?_⟩
+    change ⇑(r • a j) =ᵐ[μ] _
+    filter_upwards [Lp.coeFn_smul r (a j),e j] with x hx hy
+    rw [hx,Pi.smul_apply,smul_eq_mul,hy,component_smul V c]
+
+/-- The closure of the graph of derivatives of the smooth core. -/
+abbrev graph (μ : Measure X) (V : ι → (x : X) → TangentSpace I x) :=
+  (core μ V).topologicalClosure
+
+/-- The continuous extension of the horizontal derivative graph as a normed space. -/
+abbrev Space (μ : Measure X) (V : ι → (x : X) → TangentSpace I x) := ↥(graph μ V)
+
+instance (μ : Measure X) (V : ι → (x : X) → TangentSpace I x) : CompleteSpace (Space μ V) :=
+  (core μ V).isClosed_topologicalClosure.completeSpace_coe
+
+/-- Project to the function or an indicated derivative component of a graph element. -/
+def read (μ : Measure X) (V : ι → (x : X) → TangentSpace I x) (j : Option ι) :
+    Space μ V →L[ℝ] Lp ℝ 2 μ :=
+  (PiLp.proj 2 (fun _ : Option ι => Lp ℝ 2 μ) j).comp (graph μ V).subtypeL
+
+end TangentGraph
+
 namespace VectorForm
+variable [IsManifold I ∞ X]
 /-- A smooth tangent vector field on the manifold. -/
 abbrev Field (I : ModelWithCorners ℝ E H) (X : Type*) [MetricSpace X] [ChartedSpace H X]
     [IsManifold I ∞ X] :=
@@ -82,74 +163,44 @@ theorem off (v : Field I X) (j : x ∉ tsupport f) : horizontal v f x = 0 := by
   rw [horizontal_congr v (notMem_tsupport_iff_eventuallyEq.mp j)]
   simp [horizontal,mvfderiv_zero]
 
-/-- The L² product space for a function and its derivative components. -/
-abbrev Ambient (μ : Measure X) (ι : Type*) :=
-  PiLp 2 (fun _ : Option ι => Lp ℝ 2 μ)
+/-- The product L² space of a function and its derivative components. -/
+abbrev Ambient (μ : Measure X) (ι : Type*) := TangentGraph.Ambient μ ι
 
-/-- Select the function itself or one of its horizontal derivatives. -/
-def component (V : ι → Field I X) (f : X → ℝ) : Option ι → X → ℝ
-  | none => f
-  | some i => horizontal (V i) f
+/-- Select the function itself or one of its directional derivatives. -/
+def component (V : ι → Field I X) (f : X → ℝ) : Option ι → X → ℝ :=
+  TangentGraph.component (fun i => (V i).val) f
 
 omit [BorelSpace X] [MeasurableSpace X] [Fintype ι] in
 theorem component_add (V : ι → Field I X) (c : CMDiff ∞ f) (d : CMDiff ∞ g)
     (j : Option ι) (x : X) :
-    component V (f+g) j x = component V f j x + component V g j x := by
-  cases j with
-  | none => rfl
-  | some i =>
-    simp only [component,horizontal,mvfderiv_add ((c x).mdifferentiableAt (by simp))
-      ((d x).mdifferentiableAt (by simp))]
-    rfl
+    component V (f+g) j x = component V f j x + component V g j x :=
+  TangentGraph.component_add (fun i => (V i).val) c d j x
 
 omit [BorelSpace X] [MeasurableSpace X] [Fintype ι] in
 theorem component_smul (V : ι → Field I X) (c : CMDiff ∞ f) (r : ℝ)
     (j : Option ι) (x : X) :
-    component V (r • f) j x = r * component V f j x := by
-  cases j with
-  | none => rfl
-  | some i =>
-    change horizontal (V i) ((fun _ => r) * f) x = _
-    rw [horizontal_mul _ contMDiff_const c]
-    simp [horizontal,component,mvfderiv_const]
+    component V (r • f) j x = r * component V f j x :=
+  TangentGraph.component_smul (fun i => (V i).val) c r j x
 
-/-- The derivative graph of smooth compactly supported functions. -/
-def core (μ : Measure X) (V : ι → Field I X) : Submodule ℝ (Ambient μ ι) where
-  carrier := {a | ∃ f : X → ℝ, CMDiff ∞ f ∧ HasCompactSupport f ∧
-    ∀ j, ⇑(a j) =ᵐ[μ] component V f j}
-  zero_mem' := by
-    refine ⟨0,contMDiff_const,HasCompactSupport.zero,?_⟩
-    intro j
-    apply (Lp.coeFn_zero ℝ 2 μ).trans
-    filter_upwards with x
-    cases j <;> simp [component,horizontal,mvfderiv_zero]
-  add_mem' := by
-    rintro a b ⟨u,c,k,e⟩ ⟨v,d,l,q⟩
-    refine ⟨u+v,c.add d,k.add l,fun j => ?_⟩
-    change ⇑(a j + b j) =ᵐ[μ] _
-    filter_upwards [Lp.coeFn_add (a j) (b j),e j,q j] with x hx hy hz
-    rw [hx,Pi.add_apply,hy,hz,component_add V c d]
-  smul_mem' := by
-    rintro r a ⟨u,c,k,e⟩
-    refine ⟨r • u,contMDiff_const.mul c,k.smul_left,fun j => ?_⟩
-    change ⇑(r • a j) =ᵐ[μ] _
-    filter_upwards [Lp.coeFn_smul r (a j),e j] with x hx hy
-    rw [hx,Pi.smul_apply,smul_eq_mul,hy,component_smul V c]
+/-- The derivative graph of compactly supported smooth functions. -/
+def core (μ : Measure X) (V : ι → Field I X) : Submodule ℝ (Ambient μ ι) :=
+  TangentGraph.core μ (fun i => (V i).val)
 
-/-- The closure of the graph of derivatives of the smooth core. -/
+/-- The closure of the smooth derivative graph. -/
 abbrev graph (μ : Measure X) (V : ι → Field I X) :=
-  (core μ V).topologicalClosure
+  TangentGraph.graph μ (fun i => (V i).val)
 
-/-- The continuous extension of the horizontal derivative graph as a normed space. -/
-abbrev Space (μ : Measure X) (V : ι → Field I X) := ↥(graph μ V)
+/-- The normed space of function and derivative tuples in the closed graph. -/
+abbrev Space (μ : Measure X) (V : ι → Field I X) :=
+  TangentGraph.Space μ (fun i => (V i).val)
 
 instance (μ : Measure X) (V : ι → Field I X) : CompleteSpace (Space μ V) :=
-  (core μ V).isClosed_topologicalClosure.completeSpace_coe
+  inferInstanceAs (CompleteSpace (TangentGraph.Space μ (fun i => (V i).val)))
 
-/-- Project to the function or an indicated derivative component of a graph element. -/
+/-- Project a graph element onto the function itself or a derivative component. -/
 def read (μ : Measure X) (V : ι → Field I X) (j : Option ι) :
     Space μ V →L[ℝ] Lp ℝ 2 μ :=
-  (PiLp.proj 2 (fun _ : Option ι => Lp ℝ 2 μ) j).comp (graph μ V).subtypeL
+  TangentGraph.read μ (fun i => (V i).val) j
 
 end VectorForm
 end
