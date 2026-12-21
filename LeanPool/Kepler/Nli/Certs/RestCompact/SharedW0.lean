@@ -130,11 +130,12 @@ private theorem v4_fermat_on_face (cfg : RestFormulaCfg) (useRad2 : Bool)
     (h4l : (2 : ℝ) ≤ y4) (h4h : y4 ≤ Real.sqrt 8)
     (hlm0 : if cfg.lmMask 0 then y1 ≤ 2 * h0 else 2 * h0 ≤ y1)
     (hlm3 : if cfg.lmMask 3 then y4 ≤ 2 * h0 else 2 * h0 ≤ y4)
-    (hlm_v4 : cfg.lmMask 1 = true ∧ cfg.lmMask 2 = true ∧ cfg.lmMask 4 = true ∧ cfg.lmMask 5 = true) :
+    (hlm_v4 :
+      cfg.lmMask 1 = true ∧ cfg.lmMask 2 = true ∧ cfg.lmMask 4 = true ∧ cfg.lmMask 5 = true) :
     let P : (Fin 6 → ℝ) → Prop := fun x =>
-      0 < restGamma4F cfg x + c_extra y1 y4 ∨ (useRad2 = true ∧ yOfX rad2X (x 0) (x 1) (x 2) (x 3) (x
-        4) (x 5) > 2)
-    ∀ (S : Finset (Fin 6)) (hS_sub : ∀ k ∈ S, k = 1 ∨ k = 2 ∨ k = 4 ∨ k = 5),
+      0 < restGamma4F cfg x + c_extra y1 y4 ∨
+        (useRad2 = true ∧ yOfX rad2X (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) > 2)
+    ∀ (S : Finset (Fin 6)) (_ : ∀ k ∈ S, k = 1 ∨ k = 2 ∨ k = 4 ∨ k = 5),
       let a : Fin 6 → ℝ := fun i => if i = 0 then y1 else if i = 3 then y4 else 2
       let b : Fin 6 → ℝ := fun i => if i = 0 then y1 else if i = 3 then y4 else if i ∈ S then 2 *
         hminus else 2
@@ -380,13 +381,13 @@ theorem v4_fermat_cascade_4 (cfg : RestFormulaCfg) (useRad2 : Bool)
             simpa using (hz 5).2) (by simpa using (hz 4).1) (by simpa using (hz 4).2))
       · exact hP_v4 cOxIdx2 (Or.inr (Or.inl rfl)) _ (by
           rw [permAct_cOxIdx2_vec6]
-          exact hf_245 (z
-            5) (z 1) (z 2) (by simpa using (hz 5).1) (by simpa using (hz 5).2) (by simpa using (hz 1).1)
+          exact hf_245 (z 5) (z 1) (z 2) (by simpa using (hz 5).1) (by simpa using (hz 5).2)
+            (by simpa using (hz 1).1)
             (by simpa using (hz 1).2) (by simpa using (hz 2).1) (by simpa using (hz 2).2))
       · exact hP_v4 cOxIdx3 (Or.inr (Or.inr rfl)) _ (by
           rw [permAct_cOxIdx3_vec6]
-          exact hf_245 (z
-            4) (z 2) (z 1) (by simpa using (hz 4).1) (by simpa using (hz 4).2) (by simpa using (hz 2).1)
+          exact hf_245 (z 4) (z 2) (z 1) (by simpa using (hz 4).1) (by simpa using (hz 4).2)
+            (by simpa using (hz 2).1)
             (by simpa using (hz 2).2) (by simpa using (hz 1).1) (by simpa using (hz 1).2)))
     (fun z hz hgt => by
       obtain ⟨h0, h3, _⟩ := hfix hz; rw [hvec z, h0, h3]
@@ -626,7 +627,8 @@ theorem sh_GAMMA3F_0090 (y1 y2 y6 : ℝ)
       (fun z hz => by
         have h0 := hz 0; have h1 := hz 1; have h5 := hz 5
         simp only [gamma3f_0090_m1_box, tBox, vec6, qrToQ_toR] at h0 h1 h5
-        exact ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩⟩)
+        exact ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩,
+            ⟨by linarith, by linarith⟩⟩)
   · exact
       hband false gamma3f_0090_m0_box gamma3f_0090_m0_tree gamma3f_0090_m0_ok_any
         (by simpa using le_of_not_ge hy1)
@@ -639,6 +641,7 @@ theorem sh_GAMMA3F_0090 (y1 y2 y6 : ℝ)
         (fun z hz => by
           have h0 := hz 0; have h1 := hz 1; have h5 := hz 5
           simp only [gamma3f_0090_m0_box, tBox, vec6, qrToQ_toR] at h0 h1 h5
-          exact ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩⟩)
+          exact ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩,
+            ⟨by linarith, by linarith⟩⟩)
 
 end Kepler.Nli.RestCompact.SharedW0

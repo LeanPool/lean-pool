@@ -41,7 +41,7 @@ theorem y7_lo {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E) (hsub : V ⊆ b
   have h1 : Function.invFun (fFanPairExt 0 V E) d ∈ dart1OfFan V E := yk_ifd_in hfan hd
   have h2 : Function.invFun (fFanPairExt 0 V E)
       (Function.invFun (fFanPairExt 0 V E) d) ∈ dart1OfFan V E := yk_ifd_in hfan h1
-  show (2 : ℝ) ≤ ‖(Function.invFun (fFanPairExt 0 V E)
+  change (2 : ℝ) ≤ ‖(Function.invFun (fFanPairExt 0 V E)
     (Function.invFun (fFanPairExt 0 V E) d)).1‖
   exact (yk_norm_v hsub (yk_in_dart_inV hfan h2).1).1
 
@@ -52,7 +52,7 @@ theorem y7_hi {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E) (hsub : V ⊆ b
   have h1 : Function.invFun (fFanPairExt 0 V E) d ∈ dart1OfFan V E := yk_ifd_in hfan hd
   have h2 : Function.invFun (fFanPairExt 0 V E)
       (Function.invFun (fFanPairExt 0 V E) d) ∈ dart1OfFan V E := yk_ifd_in hfan h1
-  show ‖(Function.invFun (fFanPairExt 0 V E)
+  change ‖(Function.invFun (fFanPairExt 0 V E)
     (Function.invFun (fFanPairExt 0 V E) d)).1‖ ≤ 2 * h0
   exact (yk_norm_v hsub (yk_in_dart_inV hfan h2).1).2
 
@@ -110,21 +110,21 @@ theorem fan4_cycle {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
     have h := (INVERSE1_SIGMA_FAN hfan).1 u hw'uE
     rwa [← hv3_def] at h
   -- dart memberships
-  have hwu1 : (w, u) ∈ dart1OfFan V E := by show {w, u} ∈ E; exact hwuE
-  have huw'1 : (u, w') ∈ dart1OfFan V E := by show {u, w'} ∈ E; exact huw'E
-  have hw'v3_1 : (w', v3) ∈ dart1OfFan V E := by show {w', v3} ∈ E; exact hw'v3E
+  have hwu1 : (w, u) ∈ dart1OfFan V E := by change {w, u} ∈ E; exact hwuE
+  have huw'1 : (u, w') ∈ dart1OfFan V E := by change {u, w'} ∈ E; exact huw'E
+  have hw'v3_1 : (w', v3) ∈ dart1OfFan V E := by change {w', v3} ∈ E; exact hw'v3E
   -- one-step face-map equations
   have hx0 : H.faceMap (v, w) = (w, u) := by
     rw [faceMapTl_apply hd]
-    show (w, inverseSigmaFan 0 V E w v) = (w, u)
+    change (w, inverseSigmaFan 0 V E w v) = (w, u)
     rw [hu_def, inverse_sigma_fan_eq_inverse1 hfan hwvE]
   have hx1 : H.faceMap (w, u) = (u, w') := by
     rw [faceMapTl_apply hwu1]
-    show (u, inverseSigmaFan 0 V E u w) = (u, w')
+    change (u, inverseSigmaFan 0 V E u w) = (u, w')
     rw [hw'_def, inverse_sigma_fan_eq_inverse1 hfan huwE]
   have hx2 : H.faceMap (u, w') = (w', v3) := by
     rw [faceMapTl_apply huw'1]
-    show (w', inverseSigmaFan 0 V E w' u) = (w', v3)
+    change (w', inverseSigmaFan 0 V E w' u) = (w', v3)
     rw [hv3_def, inverse_sigma_fan_eq_inverse1 hfan hw'uE]
   -- iterates
   have hf2 : (H.faceMap^[2]) (v, w) = (u, w') := by
@@ -169,7 +169,7 @@ theorem fan4_cycle {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
   set v4 : V3 := inverse1SigmaFan 0 V E v3 w' with hv4_def
   have hx3 : H.faceMap (w', v3) = (v3, v4) := by
     rw [faceMapTl_apply hw'v3_1]
-    show (v3, inverseSigmaFan 0 V E v3 w') = (v3, v4)
+    change (v3, inverseSigmaFan 0 V E v3 w') = (v3, v4)
     rw [hv4_def, inverse_sigma_fan_eq_inverse1 hfan (by rw [Set.pair_comm]; exact hw'v3E)]
   have hx4eq : (v3, v4) = (v, w) := by
     have hx4iter : (H.faceMap^[4]) (v, w) = (v3, v4) := by
@@ -209,24 +209,24 @@ theorem fan4_cycle {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
     rw [← hv3_def] at h
     rwa [hv3] at h
   have hw'v1 : (w', v) ∈ dart1OfFan V E := by
-    show {w', v} ∈ E
+    change {w', v} ∈ E
     rw [Set.pair_comm]
     exact hvw'E
   have hx2' : fFanPairExt 0 V E (u, w') = (w', v) := by
     rw [fFanPairExt, ite_eq_left huw'1]
-    show (w', inverseSigmaFan 0 V E w' u) = (w', v)
+    change (w', inverseSigmaFan 0 V E w' u) = (w', v)
     rw [← inverse_sigma_fan_eq_inverse1 hfan hw'uE, ← hv3_def, hv3]
   have hx3' : fFanPairExt 0 V E (w', v) = (v, w) := by
     rw [fFanPairExt, ite_eq_left hw'v1]
-    show (v, inverseSigmaFan 0 V E v w') = (v, w)
+    change (v, inverseSigmaFan 0 V E v w') = (v, w)
     rw [← inverse_sigma_fan_eq_inverse1 hfan hvw'E, hinv1vw']
   have hx0' : fFanPairExt 0 V E (v, w) = (w, u) := by
     rw [fFanPairExt, ite_eq_left hd]
-    show (w, inverseSigmaFan 0 V E w v) = (w, u)
+    change (w, inverseSigmaFan 0 V E w v) = (w, u)
     rw [hu_def, inverse_sigma_fan_eq_inverse1 hfan hwvE]
   have hx1' : fFanPairExt 0 V E (w, u) = (u, w') := by
     rw [fFanPairExt, ite_eq_left hwu1]
-    show (u, inverseSigmaFan 0 V E u w) = (u, w')
+    change (u, inverseSigmaFan 0 V E u w) = (u, w')
     rw [hw'_def, inverse_sigma_fan_eq_inverse1 hfan huwE]
   rw [hv3] at hface4
   exact ⟨hface4, hwu1, huw'1, hw'v1, hσvw, hσw'v, hx0', hx1', hx2', hx3'⟩
@@ -258,7 +258,7 @@ theorem y78_eq {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
   have hinv2 := inverse_fFanPairExt_power2 hfan hd h4
   dsimp only at hinv2
   constructor
-  · show dist (Function.invFun (fFanPairExt 0 V E)
+  · change dist (Function.invFun (fFanPairExt 0 V E)
         (Function.invFun (fFanPairExt 0 V E) (v, w))).1
       (Function.invFun (fFanPairExt 0 V E)
         (Function.invFun (fFanPairExt 0 V E) (v, w))).2 = dist
@@ -266,7 +266,7 @@ theorem y78_eq {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
       (inverse1SigmaFan 0 V E w v)
     rw [hinv2]
     exact dist_comm _ _
-  · show ‖(Function.invFun (fFanPairExt 0 V E)
+  · change ‖(Function.invFun (fFanPairExt 0 V E)
         (Function.invFun (fFanPairExt 0 V E) (v, w))).1‖
       = ‖inverse1SigmaFan 0 V E w v‖
     rw [hinv2]
@@ -280,7 +280,7 @@ theorem y9_eq {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
     y9Fan V E (v, w) = dist w u := by
   dsimp only
   obtain ⟨-, -, -, -, -, -, hx0, -, -, -⟩ := fan4_cycle hfan hd h4
-  show dist (fFanPairExt 0 V E (v, w)).1 (fFanPairExt 0 V E (v, w)).2
+  change dist (fFanPairExt 0 V E (v, w)).1 (fFanPairExt 0 V E (v, w)).2
     = dist w (inverse1SigmaFan 0 V E w v)
   rw [hx0]
 
@@ -351,38 +351,38 @@ theorem dart4_yf_eq {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
     rw [h]
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · -- y1 (f d) = y2 d
-    show ‖(fFanPairExt 0 V E (v, w)).1‖ = ‖(v, w).2‖
+    change ‖(fFanPairExt 0 V E (v, w)).1‖ = ‖(v, w).2‖
     rw [hx0]
   · -- y2 (f d) = y7 d
-    show ‖(fFanPairExt 0 V E (v, w)).2‖
+    change ‖(fFanPairExt 0 V E (v, w)).2‖
       = ‖(Function.invFun (fFanPairExt 0 V E)
           (Function.invFun (fFanPairExt 0 V E) (v, w))).1‖
     rw [hx0, hinv2]
   · -- y3 (f d) = y1 d
-    show ‖(Function.invFun (fFanPairExt 0 V E) (fFanPairExt 0 V E (v, w))).1‖
+    change ‖(Function.invFun (fFanPairExt 0 V E) (fFanPairExt 0 V E (v, w))).1‖
       = ‖(v, w).1‖
     rw [hx0, hinvwu]
   · -- y5 (f d) = y6 d
-    show dist (Function.invFun (fFanPairExt 0 V E) (fFanPairExt 0 V E (v, w))).1
+    change dist (Function.invFun (fFanPairExt 0 V E) (fFanPairExt 0 V E (v, w))).1
         (Function.invFun (fFanPairExt 0 V E) (fFanPairExt 0 V E (v, w))).2
       = dist (v, w).1 (v, w).2
     rw [hx0, hinvwu]
   · -- y6 (f d) = y9 d
-    show dist (fFanPairExt 0 V E (v, w)).1 (fFanPairExt 0 V E (v, w)).2
+    change dist (fFanPairExt 0 V E (v, w)).1 (fFanPairExt 0 V E (v, w)).2
       = dist (fFanPairExt 0 V E (v, w)).1 (fFanPairExt 0 V E (v, w)).2
     rfl
   · -- y7 (f d) = y3 d
-    show ‖(Function.invFun (fFanPairExt 0 V E)
+    change ‖(Function.invFun (fFanPairExt 0 V E)
         (Function.invFun (fFanPairExt 0 V E)
           (fFanPairExt 0 V E (v, w)))).1‖
       = ‖(Function.invFun (fFanPairExt 0 V E) (v, w)).1‖
     rw [hx0, hinvwu, hinvvw]
   · -- y8 (f d) = y5 d
-    show y5Fan V E (Function.invFun (fFanPairExt 0 V E) (fFanPairExt 0 V E (v, w)))
+    change y5Fan V E (Function.invFun (fFanPairExt 0 V E) (fFanPairExt 0 V E (v, w)))
       = y5Fan V E (v, w)
     rw [hx0, hinvwu]
   · -- y9 (f d) = y8 d
-    show dist (fFanPairExt 0 V E (fFanPairExt 0 V E (v, w))).1
+    change dist (fFanPairExt 0 V E (fFanPairExt 0 V E (v, w))).1
         (fFanPairExt 0 V E (fFanPairExt 0 V E (v, w))).2
       = y8Fan V E (v, w)
     rw [hx0, hx1]
@@ -427,20 +427,20 @@ theorem dart4_y_invf_eq {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
     rw [h]
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · -- y1 (inv d) = y3 d
-    show ‖(Function.invFun (fFanPairExt 0 V E) (v, w)).1‖
+    change ‖(Function.invFun (fFanPairExt 0 V E) (v, w)).1‖
       = ‖(Function.invFun (fFanPairExt 0 V E) (v, w)).1‖
     rfl
   · -- y2 (inv d) = y1 d
-    show ‖(Function.invFun (fFanPairExt 0 V E) (v, w)).2‖ = ‖(v, w).1‖
+    change ‖(Function.invFun (fFanPairExt 0 V E) (v, w)).2‖ = ‖(v, w).1‖
     rw [hinvvw]
   · -- y3 (inv d) = y7 d
-    show ‖(Function.invFun (fFanPairExt 0 V E)
+    change ‖(Function.invFun (fFanPairExt 0 V E)
         (Function.invFun (fFanPairExt 0 V E) (v, w))).1‖
       = ‖(Function.invFun (fFanPairExt 0 V E)
           (Function.invFun (fFanPairExt 0 V E) (v, w))).1‖
     rfl
   · -- y5 (inv d) = y8 d
-    show dist (Function.invFun (fFanPairExt 0 V E)
+    change dist (Function.invFun (fFanPairExt 0 V E)
           (Function.invFun (fFanPairExt 0 V E) (v, w))).1
         (Function.invFun (fFanPairExt 0 V E)
           (Function.invFun (fFanPairExt 0 V E) (v, w))).2
@@ -450,25 +450,25 @@ theorem dart4_y_invf_eq {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
           (Function.invFun (fFanPairExt 0 V E) (v, w))).2
     rfl
   · -- y6 (inv d) = y5 d
-    show dist (Function.invFun (fFanPairExt 0 V E) (v, w)).1
+    change dist (Function.invFun (fFanPairExt 0 V E) (v, w)).1
         (Function.invFun (fFanPairExt 0 V E) (v, w)).2
       = dist (Function.invFun (fFanPairExt 0 V E) (v, w)).1
           (Function.invFun (fFanPairExt 0 V E) (v, w)).2
     rfl
   · -- y7 (inv d) = y2 d
-    show ‖(Function.invFun (fFanPairExt 0 V E)
+    change ‖(Function.invFun (fFanPairExt 0 V E)
         (Function.invFun (fFanPairExt 0 V E)
           (Function.invFun (fFanPairExt 0 V E) (v, w)))).1‖ = ‖(v, w).2‖
     rw [hinvvw, hinvw'v, hinvuw']
   · -- y8 (inv d) = y9 d
-    show y5Fan V E (Function.invFun (fFanPairExt 0 V E)
+    change y5Fan V E (Function.invFun (fFanPairExt 0 V E)
         (Function.invFun (fFanPairExt 0 V E) (v, w)))
       = dist (fFanPairExt 0 V E (v, w)).1 (fFanPairExt 0 V E (v, w)).2
     rw [hinvvw, hinvw'v]
     unfold y5Fan
     rw [hinvuw', hx0]
   · -- y9 (inv d) = y6 d
-    show dist (fFanPairExt 0 V E
+    change dist (fFanPairExt 0 V E
         (Function.invFun (fFanPairExt 0 V E) (v, w))).1
         (fFanPairExt 0 V E (Function.invFun (fFanPairExt 0 V E) (v, w))).2
       = dist (v, w).1 (v, w).2
@@ -501,7 +501,7 @@ theorem dart4_cross_eq_y4' {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
     rw [yk_invFunFFanPairExt_apply hfan (v, w), ite_eq_left hd, hσvw]
   have hinvw'v : Function.invFun (fFanPairExt 0 V E) (w', v) = (u, w') := by
     rw [yk_invFunFFanPairExt_apply hfan (w', v), ite_eq_left hw'v1, hσw'v]
-  show dist (fFanPairExt 0 V E (v, w)).2
+  change dist (fFanPairExt 0 V E (v, w)).2
       (Function.invFun (fFanPairExt 0 V E) (fFanPairExt 0 V E (v, w))).1
     = dist (Function.invFun (fFanPairExt 0 V E) (v, w)).2
         (Function.invFun (fFanPairExt 0 V E)
@@ -1310,7 +1310,7 @@ theorem dihY_sym23_local (a b c d e g : ℝ) :
   have hD4 : ∀ x1 x2 x3 x4 x5 x6 : ℝ,
       deltaX4 x1 x2 x3 x4 x5 x6 = deltaX4 x1 x3 x2 x4 x6 x5 := fun _ _ _ _ _ _ => by
     simp only [deltaX4]; ring
-  show dihXf (a * a) (b * b) (c * c) (d * d) (e * e) (g * g)
+  change dihXf (a * a) (b * b) (c * c) (d * d) (e * e) (g * g)
       = dihXf (a * a) (c * c) (b * b) (d * d) (g * g) (e * e)
   unfold dihXf
   rw [hD2 (a * a) (b * b) (c * c) (d * d) (e * e) (g * g),
@@ -1383,11 +1383,11 @@ theorem quad4240815464A (hlpineq : Kepler.Assembly.LpIneqs) :
   set dh : ℝ := dihY y1 y2 y3 y4 y5 y6 with hdh_def
   set dl : ℝ := deltaY y1 y2 y3 y4 y5 y6 with hdl
   have htq12 : tq = t1 + t2 := by
-    show tauq y1 y2 y3 y4 y5 y6 y7 y8 y9
+    change tauq y1 y2 y3 y4 y5 y6 y7 y8 y9
       = taum y1 y2 y3 y4 y5 y6 + taum y7 y2 y3 y4 y8 y9
     rfl
-  have hh0 : (2 : ℝ) * h0 = 2.52 := by show (2 : ℝ) * 1.26 = 2.52; norm_num
-  have h4h0 : (4 : ℝ) * h0 = 5.04 := by show (4 : ℝ) * 1.26 = 5.04; norm_num
+  have hh0 : (2 : ℝ) * h0 = 2.52 := by change (2 : ℝ) * 1.26 = 2.52; norm_num
+  have h4h0 : (4 : ℝ) * h0 = 5.04 := by change (4 : ℝ) * 1.26 = 5.04; norm_num
   have hy1 : 0 < y1 := by linarith [h1b.1]
   by_cases ha : tq < 0.206
   · exact Or.inl ha

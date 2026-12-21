@@ -52,23 +52,30 @@ theorem lpW2_7394240696 : lpIneqStatement_084 := by
       (63 / 25 : ℝ)) → ((2 : ℝ) ≤ a5 ∧ a5 ≤ (63 / 25 : ℝ)) → ((2 : ℝ) ≤ a6 ∧ a6 ≤ (63 / 25 : ℝ)) → 2
       * ((6621 / 8000 : ℝ) + (a1 * -(19 / 100 : ℝ) + a2 * -(19 / 100 : ℝ) + a3 * -(19 / 100 : ℝ) +
       a4 * (49 / 500 : ℝ) + a5 * (49 / 500 : ℝ) + a6 * (49 / 500 : ℝ))) < solY a1 a2 a3 a4 a5 a6)
-      (fun a1 a2 a3 a4 a5 a6 h h1 h2 h3 h4 h5 h6 => by have := h h2 h1 h3 h5 h4 h6; rw [←
-        solY_swap12 a1 a2 a3 a4 a5 a6] at this; linarith)
-      (fun a1 a2 a3 a4 a5 a6 h h1 h2 h3 h4 h5 h6 => by have := h h1 h3 h2 h4 h6 h5; rw [←
-        solY_swap23 a1 a2 a3 a4 a5 a6] at this; linarith)
+      (fun a1 a2 a3 a4 a5 a6 h h1 h2 h3 h4 h5 h6 => by
+        have hp := h h2 h1 h3 h5 h4 h6
+        rw [← solY_swap12 a1 a2 a3 a4 a5 a6] at hp
+        linarith)
+      (fun a1 a2 a3 a4 a5 a6 h h1 h2 h3 h4 h5 h6 => by
+        have hp := h h1 h3 h2 h4 h6 h5
+        rw [← solY_swap23 a1 a2 a3 a4 a5 a6] at hp
+        linarith)
       (fun a1 a2 a3 a4 a5 a6 h12 h23 h1 h2 h3 h4 h5 h6 => hcore a1 a2 a3 a4 a5 a6 h1 h2 h3 h4 h5 h6
         h12 h23)
       y1 y2 y3 y4 y5 y6 hy1 hy2 hy3 hy4 hy5 hy6
     linarith
   intro y1 y2 y3 y4 y5 y6 hb1 hb2 hb3 hb4 hb5 hb6 hsp0 hsp1
   set x : Fin 6 → ℝ := vec6 y1 y2 y3 y4 y5 y6
-  have huc_c : (qrToQ ⟨(6621 : Int), 7999⟩ : ℝ) = (6621 / 8000 : ℝ) := by simp only [qrToQ_def];
+  have huc_c : (qrToQ ⟨(6621 : Int), 7999⟩ : ℝ) = (6621 / 8000 : ℝ) := by
+    simp only [qrToQ_def]
     norm_num
-  have hRm_c : (qrToQ ⟨(3 : Int), 999999999999⟩ : ℝ) = (3 / 1000000000000 : ℝ) := by simp only
-    [qrToQ_def]; norm_num
+  have hRm_c : (qrToQ ⟨(3 : Int), 999999999999⟩ : ℝ) = (3 / 1000000000000 : ℝ) := by
+    simp only [qrToQ_def]
+    norm_num
   have huy_c : (fun i : Fin 6 => (qrToQ (vec6 ⟨(-19 : Int), 99⟩ ⟨(-19 : Int), 99⟩ ⟨(-19 : Int), 99⟩
     ⟨(49 : Int), 499⟩ ⟨(49 : Int), 499⟩ ⟨(49 : Int), 499⟩ i) : ℝ)) = vec6 (-(19 / 100 : ℝ)) (-(19 /
-    100 : ℝ)) (-(19 / 100 : ℝ)) ((49 / 500 : ℝ)) ((49 / 500 : ℝ)) ((49 / 500 : ℝ)) := by funext i;
+    100 : ℝ)) (-(19 / 100 : ℝ)) ((49 / 500 : ℝ)) ((49 / 500 : ℝ)) ((49 / 500 : ℝ)) := by
+    funext i
     fin_cases i <;> (dsimp [vec6]; simp only [qrToQ_def]; norm_num)
   have hrun : ∀ (b : CBox6) (t : LpTreeL2Plus), checkLpTreeAnalytic [.solTan0 ⟨(6621 : Int), 7999⟩
     (vec6 ⟨(-19 : Int), 99⟩ ⟨(-19 : Int), 99⟩ ⟨(-19 : Int), 99⟩ ⟨(49 : Int), 499⟩ ⟨(49 : Int), 499⟩
@@ -77,9 +84,13 @@ theorem lpW2_7394240696 : lpIneqStatement_084 := by
     / 100 : ℝ)) ((49 / 500 : ℝ)) ((49 / 500 : ℝ)) ((49 / 500 : ℝ))) (3 / 1000000000000 : ℝ) x := by
     intro b t hchk hmem; have hp := solTan0_pos_of_analytic ⟨(6621 : Int), 7999⟩ (vec6 ⟨(-19 : Int),
       99⟩ ⟨(-19 : Int), 99⟩ ⟨(-19 : Int), 99⟩ ⟨(49 : Int), 499⟩ ⟨(49 : Int), 499⟩ ⟨(49 : Int), 499⟩)
-      ⟨(3 : Int), 999999999999⟩ none b [(0, 1), (1, 2)] t hchk x hmem (fun p hp => by simp only
-      [List.mem_cons, List.not_mem_nil, or_false] at hp; rcases hp with rfl | rfl; exact hsp0; exact
-      hsp1) trivial; rwa [huc_c, huy_c, hRm_c] at hp
+      ⟨(3 : Int), 999999999999⟩ none b [(0, 1), (1, 2)] t hchk x hmem
+      (fun p hp => by
+        simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+        rcases hp with rfl | rfl
+        · exact hsp0
+        · exact hsp1) trivial
+    rwa [huc_c, huy_c, hRm_c] at hp
   have hpos : 0 < solTanTarget false false (6621 / 8000 : ℝ) (vec6 (-(19 / 100 : ℝ)) (-(19 / 100 :
     ℝ)) (-(19 / 100 : ℝ)) ((49 / 500 : ℝ)) ((49 / 500 : ℝ)) ((49 / 500 : ℝ))) (3 / 1000000000000 :
     ℝ) x := by

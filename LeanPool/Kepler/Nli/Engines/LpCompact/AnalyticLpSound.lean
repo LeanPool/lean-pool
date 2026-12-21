@@ -931,7 +931,11 @@ private theorem mm_poly_coefficient_encl {b : CBox6} (hv : boxValidB b.lo b.hi =
       | 1 => (2 * ((1 + (y 0 - 2) * sR) * y 0)) * y 2
       | 2 => (2 * ((1 + (y 0 - 2) * sR) * y 0)) * y 1
       | _ => 0 := fun i y => by
-    rw [he]; unfold partial1; rw [(hd_all y).fderiv]; fin_cases i <;> (simp [coord]; try ring)
+    rw [he]
+    unfold partial1
+    rw [(hd_all y).fderiv]
+    fin_cases i <;> simp [coord]
+    ring
   have e0 := siMem_addK lOne_mem (siMem_mul56K (siMem_subK (hyc 0) lTwo_mem) lRhoSlope_mem)
   have f0v_m := siMem_dblK (siMem_mul56K e0 (hyc 0))
   have f0g_m := siMem_dblK (siMem_addK e0 (siMem_mul56K lRhoSlope_mem (hyc 0)))

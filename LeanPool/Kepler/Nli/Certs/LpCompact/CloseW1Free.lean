@@ -79,7 +79,7 @@ private theorem cosElim_pos_of_treeFlat56 (dihSlot : Fin 3) (negSign : Bool) (Lc
         rcases h with
           rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|hlast
         all_goals (try simp)
-        cases negSign <;> simp at hlast <;> subst hlast <;> simp
+        cases negSign <;> simp only [Bool.false_eq_true, ↓reduceIte, List.mem_singleton] at hlast <;> subst hlast <;> simp
       · exact vocab_ups _ _ _ _ nd h
       · exact vocab_ups _ _ _ _ nd h
       · simp only [mks, mk2, List.mem_cons, List.not_mem_nil, or_false] at h; rcases h with
@@ -90,7 +90,7 @@ private theorem cosElim_pos_of_treeFlat56 (dihSlot : Fin 3) (negSign : Bool) (Lc
       · simp only [mk2, List.mem_cons, List.not_mem_nil, or_false] at h
         rcases h with rfl | hlast
         · simp
-        · cases negSign <;> simp at hlast <;> subst hlast <;> simp
+        · cases negSign <;> simp only [Bool.false_eq_true, ↓reduceIte, List.mem_singleton] at hlast <;> subst hlast <;> simp
     | [] | [_] | [_, _] | [_, _, _] | [_, _, _, _] | [_, _, _, _, _] | [_, _, _, _, _, _] | [_, _,
       _, _, _, _, _] | _ :: _ :: _ :: _ :: _ :: _ :: _ :: _ :: _ :: _ => simp at h
   · intro _ sqrts hne; unfold mkCosElimAdapter at hne ⊢
@@ -255,7 +255,6 @@ private noncomputable def p239_tree : LpTreeL2Plus :=
     ⟨(8454691996867 : Int), 999999999999⟩] p239_t0 p239_t5
 private theorem p239_cert : checkLpTreeFlat56 [p239_cosElimDag56] none [] p239_rootBox p239_tree =
     true :=
-
   checkLpTreeFlat56_concaveSplit_eq p239_x0 p239_x5 (by decide +kernel) p239_h0 p239_h5
 
 /-- 1. `nliLp_2390583444` (`lpIneqStatement_021`): inlined `Flat56` proof (detaches `NegCtlFlat56`).
@@ -403,8 +402,8 @@ theorem lpW1_6988401556 : lpIneqStatement_076 := by
   have hfl7 : (0.115 : ℝ) = 23 / 200 := by norm_num
   have hfl8 : (0.0 : ℝ) = 0 := by norm_num
   have hfl9 : (0.103 : ℝ) = 103 / 1000 := by norm_num
-  simp only [hfl0, hfl1, hfl2, hfl3, hfl4, hfl5, hfl6, hfl7, hfl8, hfl9] at hy1 hy2 hy3 hy4 hy5 hy6
-    h82 ⊢
+  simp only [hfl0, hfl1, hfl2, hfl3, hfl4, hfl5, hfl6, hfl7, hfl8, hfl9]
+    at hy1 hy2 hy3 hy4 hy5 hy6 h82 ⊢
   by_cases hlin : (3 / 1000 : ℝ) ≤
       (53 / 200 : ℝ) * (y5 + y6 - 4) + (3 / 50 : ℝ) * (y4 - 63 / 25) +
       (4 / 25 : ℝ) * (y1 - 2) + (23 / 200 : ℝ) * (y2 + y3 - 4)

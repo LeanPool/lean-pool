@@ -853,7 +853,7 @@ theorem crossdiagFanCore_of_numCore (ctx : LpGeoCtx) {i : Nat}
     rw [hd2]
     show fFanPairExt 0 ctx.V ctx.E (eFanPairExt ctx.V ctx.E (w, w')) = _
     rw [eFanPairExt_eq', ite_eq_left hd1]
-    show fFanPairExt 0 ctx.V ctx.E (w', w) = _
+    change fFanPairExt 0 ctx.V ctx.E (w', w) = _
     rw [fFanPairExt_eq', ite_eq_left hw'wDart]
   set v : V3 := inverseSigmaFan 0 ctx.V ctx.E w w' with hv
   have hσv : sigmaFan 0 ctx.V ctx.E w v = w' := by
@@ -868,7 +868,7 @@ theorem crossdiagFanCore_of_numCore (ctx : LpGeoCtx) {i : Nat}
   have hw'S : w' ∈ setOfEdge w ctx.V ctx.E :=
     (properties_of_setOfEdge_fan 0 ctx.V ctx.E w w' ctx.hfan).mp hwvE
   have hvwDart : (v, w) ∈ dart1OfFan ctx.V ctx.E := by
-    show {v, w} ∈ ctx.E
+    change {v, w} ∈ ctx.E
     rwa [Set.pair_comm]
   have hneS' : setOfEdge w ctx.V ctx.E ≠ {w'} := by
     intro h
@@ -1147,7 +1147,7 @@ theorem crossdiagNumCoreG_of_lpIneqs (ctx : LpGeoCtx)
   have hd1 : d ∈ dart1OfFan ctx.V ctx.E := ctx.g_mem_dart1 hdL
   have hed : eFanPairExt ctx.V ctx.E d ∈ dart1OfFan ctx.V ctx.E := by
     rw [eFanPairExt_eq', ite_eq_left hd1]
-    show {d.2, d.1} ∈ ctx.E
+    change {d.2, d.1} ∈ ctx.E
     rw [Set.pair_comm]
     exact hd1
   have hd2dart : d2 ∈ dart1OfFan ctx.V ctx.E := by
@@ -1216,7 +1216,7 @@ theorem crossdiagNumCore_of_numCoreG (ctx : LpGeoCtx) {i : Nat}
     rw [hd2]
     show fFanPairExt 0 ctx.V ctx.E (eFanPairExt ctx.V ctx.E (w, w')) = _
     rw [eFanPairExt_eq', ite_eq_left hd1]
-    show fFanPairExt 0 ctx.V ctx.E (w', w) = _
+    change fFanPairExt 0 ctx.V ctx.E (w', w) = _
     rw [fFanPairExt_eq', ite_eq_left hw'wDart]
   set v : V3 := inverseSigmaFan 0 ctx.V ctx.E w w' with hv
   have hσv : sigmaFan 0 ctx.V ctx.E w v = w' := by
@@ -1231,7 +1231,7 @@ theorem crossdiagNumCore_of_numCoreG (ctx : LpGeoCtx) {i : Nat}
   have hw'S : w' ∈ setOfEdge w ctx.V ctx.E :=
     (properties_of_setOfEdge_fan 0 ctx.V ctx.E w w' ctx.hfan).mp hwvE
   have hvwDart : (v, w) ∈ dart1OfFan ctx.V ctx.E := by
-    show {v, w} ∈ ctx.E
+    change {v, w} ∈ ctx.E
     rwa [Set.pair_comm]
   have hcard : 1 < (setOfEdge w ctx.V ctx.E).ncard :=
     yk6_fs_ncard_gt1 ctx.hfan ctx.hlpfan.2.1 hd1

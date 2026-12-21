@@ -129,10 +129,10 @@ private theorem arctan_mobius_shift {p q : ℝ} (hp : 0 < p) (hq : 0 < q) :
   set u := (p - q) * (p + q)⁻¹
   have hpq : 0 < p + q := by linarith
   have hu_lt : u < 1 := by
-    show (p - q) * (p + q)⁻¹ < 1
+    change (p - q) * (p + q)⁻¹ < 1
     rw [← div_eq_mul_inv, div_lt_one hpq]; linarith
   have hu_gt : -1 < u := by
-    show -1 < (p - q) * (p + q)⁻¹
+    change -1 < (p - q) * (p + q)⁻¹
     rw [← div_eq_mul_inv, lt_div_iff₀ hpq]; linarith
   have ha_lt : Real.arctan u < Real.pi / 4 := by
     rw [← Real.arctan_one]; exact Real.arctan_strictMono hu_lt
@@ -154,7 +154,7 @@ private theorem arctan_mobius_shift {p q : ℝ} (hp : 0 < p) (hq : 0 < q) :
         Real.sqrt 2 / 2 * (u * Real.cos (Real.arctan u))) = (1 + u) / (1 - u) := by
       field_simp [hs2, hcos2, h1mu]
     rw [hcancel]
-    show (1 + (p - q) * (p + q)⁻¹) / (1 - (p - q) * (p + q)⁻¹) = p * q⁻¹
+    change (1 + (p - q) * (p + q)⁻¹) / (1 - (p - q) * (p + q)⁻¹) = p * q⁻¹
     field_simp [ne_of_gt hpq, ne_of_gt hq]; ring
   rw [← htan, Real.arctan_tan hθ_lo hθ_hi]
 
@@ -228,8 +228,9 @@ private theorem dihXf_base_eq (u v w : ℝ) (hu : 0 < u) (hvw : 0 < v + w - u * 
       Real.arctan (2 * Real.sqrt (2 * upsX (u * u) v w - u * u * v * w) * (u * (v + w - u * u))⁻¹)
         := by
   unfold dihXf
-  have hd : deltaX (u * u) 2 w 2 v 2 = 2 * upsX (u * u) v w - u * u * v * w := by unfold deltaX
-    upsX; ring
+  have hd : deltaX (u * u) 2 w 2 v 2 = 2 * upsX (u * u) v w - u * u * v * w := by
+    unfold deltaX upsX
+    ring
   have hd4 : deltaX4 (u * u) 2 w 2 v 2 = u * u * (v + w - u * u) := by unfold deltaX4; ring
   rw [hd, hd4]
   set D := 2 * upsX (u * u) v w - u * u * v * w
@@ -244,8 +245,8 @@ private theorem dihXf_base_eq (u v w : ℝ) (hu : 0 < u) (hvw : 0 < v + w - u * 
   have ht : 0 < u * (v + w - u * u) / (2 * Real.sqrt D) := div_pos (mul_pos hu hvw) (by linarith)
   have hinv := Real.arctan_inv_of_pos ht
   have hrec : (u * (v + w - u * u) / (2 * Real.sqrt D))⁻¹ =
-      2 * Real.sqrt D * (u * (v + w - u * u))⁻¹ := by field_simp [ne_of_gt hu, ne_of_gt hs, ne_of_gt
-        hvw]
+      2 * Real.sqrt D * (u * (v + w - u * u))⁻¹ := by
+    field_simp [ne_of_gt hu, ne_of_gt hs, ne_of_gt hvw]
   rw [hrec] at hinv; linarith
 
 private theorem dihXf_base_sym (u v w : ℝ) :
@@ -288,8 +289,9 @@ private theorem gamma3_sub_dih_eq_g3Fun (m y1 a b : ℝ)
   set s := Real.sqrt D
   have hs_pos : 0 < s := Real.sqrt_pos.mpr hD
   have hs8_pos : 0 < Real.sqrt 8 := Real.sqrt_pos.mpr (by norm_num)
-  have hups_eq : upsX x y z = 2 * (x * y + x * z + y * z) - (x * x + y * y + z * z) := by unfold
-    upsX; ring
+  have hups_eq : upsX x y z = 2 * (x * y + x * z + y * z) - (x * x + y * y + z * z) := by
+    unfold upsX
+    ring
   have hD_vol : deltaX 2 2 2 x y z = D := by dsimp only [D]; unfold deltaX upsX; ring
   have hD_yxz : 2 * upsX y z x - y * z * x = D := by dsimp only [D]; unfold upsX; ring
   have hD_zxy : 2 * upsX z x y - z * x * y = D := by dsimp only [D]; unfold upsX; ring
@@ -484,15 +486,16 @@ private theorem gamma3fTarget_eq_g3Fun (m1 : Bool) (cC y1 a b : ℝ)
       (by linarith) (by linarith) (by linarith) hdom.1 hdom.2.1 hdom.2.2.1 hdom.2.2.2.1 hdom.2.2.2.2
     rw [← hsplit]
     have hsx : ∀ u : ℝ, 0 ≤ u → Real.sqrt (u * u) = u := fun u hu => Real.sqrt_mul_self hu
-    have hsq1 := hsx y1 (by linarith); have hsqa := hsx a (by linarith); have hsqb := hsx b (by
-      linarith)
+    have hsq1 := hsx y1 (by linarith)
+    have hsqa := hsx a (by linarith)
+    have hsqb := hsx b (by linarith)
     have h008 : (1 / 125 : ℝ) = 0.008 := by norm_num
-    have hd1 := hdih (y1 * y1) (a * a) 2 2 2 (b * b) (y1 * y1) 2 (b * b) 2 (a * a) 2 rfl (by unfold
-      deltaX; ring) (by unfold deltaX4; ring)
-    have hd2 := hdih (a * a) (b * b) 2 2 2 (y1 * y1) (a * a) 2 (y1 * y1) 2 (b * b) 2 rfl (by unfold
-      deltaX; ring) (by unfold deltaX4; ring)
-    have hd3 := hdih (b * b) (y1 * y1) 2 2 2 (a * a) (b * b) 2 (a * a) 2 (y1 * y1) 2 rfl (by unfold
-      deltaX; ring) (by unfold deltaX4; ring)
+    have hd1 := hdih (y1 * y1) (a * a) 2 2 2 (b * b) (y1 * y1) 2 (b * b) 2 (a * a) 2 rfl
+      (by unfold deltaX; ring) (by unfold deltaX4; ring)
+    have hd2 := hdih (a * a) (b * b) 2 2 2 (y1 * y1) (a * a) 2 (y1 * y1) 2 (b * b) 2 rfl
+      (by unfold deltaX; ring) (by unfold deltaX4; ring)
+    have hd3 := hdih (b * b) (y1 * y1) 2 2 2 (a * a) (b * b) 2 (a * a) 2 (y1 * y1) 2 rfl
+      (by unfold deltaX; ring) (by unfold deltaX4; ring)
     change _ = volX 2 2 2 (y1 * y1) (a * a) (b * b) -
       ((solX (a * a) 2 (y1 * y1) 2 (b * b) 2 + solX (b * b) 2 (a * a) 2 (y1 * y1) 2 + solX (y1 * y1)
         2 (b * b) 2 (a * a) 2) * (2 * mm1 / Real.pi) -
@@ -505,8 +508,8 @@ private theorem gamma3fTarget_eq_g3Fun (m1 : Bool) (cC y1 a b : ℝ)
     rw [h008, hsq1, hsqa, hsqb,
       show y1 * 0.5 = y1 / 2 by ring, show a * 0.5 = a / 2 by ring, show b * 0.5 = b / 2 by ring,
       hd2, hd3, hd1]
-    have hd1' := hdih (y1 * y1) 2 (b * b) 2 (a * a) 2 (y1 * y1) (a * a) 2 2 2 (b * b) rfl (by unfold
-      deltaX; ring) (by unfold deltaX4; ring)
+    have hd1' := hdih (y1 * y1) 2 (b * b) 2 (a * a) 2 (y1 * y1) (a * a) 2 2 2 (b * b) rfl
+      (by unfold deltaX; ring) (by unfold deltaX4; ring)
     rw [hd1']; ring
   dsimp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
   linarith [hbase]
@@ -549,6 +552,11 @@ private theorem zone_unordered (m : ℝ) (c : ℝ) (y1Lo y1Hi aLo aHi bLo bHi : 
     have h := hOrd y1 b a hy1l hy1h hbl (le_trans hge hah) hva (le_trans hah ha_le_b) hge
     rw [etaY_symm23 y1 a b, g3Fun_symm m y1 a b]; exact h
 
+private theorem ix_subdih_value :
+    (Kepler.Nli.Engines.LpCompact.V2Sound.qrToQ ⟨1, 124⟩ : ℝ) = 1 / 125 := by
+  change (qrToQ ⟨1, 124⟩ : ℝ) = 1 / 125
+  norm_num [qrToQ_def]
+
 private theorem g3_m1_z0 {y1 a b : ℝ}
     (hy1l : (2.4635 : ℝ) ≤ y1) (hy1h : y1 ≤ 2.52)
     (hal : (2 : ℝ) ≤ a) (hah : a ≤ 2.047) (hbl : (2 : ℝ) ≤ b) (hbh : b ≤ 2.047) :
@@ -566,8 +574,7 @@ private theorem g3_m1_z0 {y1 a b : ℝ}
       (simp only [box_m1_z0, vec6, qrToQ_def]; constructor <;> norm_num <;> linarith)
   rcases zone_disj_m1_z0 ![y1, u, 2, 2, 2, v] hmem hle with hg | he
   · right
-    rw [show (Kepler.Nli.Engines.LpCompact.V2Sound.qrToQ ⟨1, 124⟩ : ℝ) = 1 / 125 by change (qrToQ
-      ⟨1, 124⟩ : ℝ) = 1 / 125; norm_num [qrToQ_def]] at hg
+    rw [ix_subdih_value] at hg
     rw [gamma3fTarget_eq_g3Fun true _ y1 u v h1l (by linarith) hul (by linarith) hvl (by linarith)
           (by unfold h0; norm_num; linarith) heta'] at hg
     have hc : (Kepler.Nli.Engines.LpCompact.V2Sound.qrToQ (⟨(1 : Int), 999⟩ : OxI.QR) : ℝ) = (10 /
@@ -593,8 +600,7 @@ private theorem g3_m1_z1 {y1 a b : ℝ}
       (simp only [box_m1_z1, vec6, qrToQ_def]; constructor <;> norm_num <;> linarith)
   rcases zone_disj_m1_z1 ![y1, u, 2, 2, 2, v] hmem hle with hg | he
   · right
-    rw [show (Kepler.Nli.Engines.LpCompact.V2Sound.qrToQ ⟨1, 124⟩ : ℝ) = 1 / 125 by change (qrToQ
-      ⟨1, 124⟩ : ℝ) = 1 / 125; norm_num [qrToQ_def]] at hg
+    rw [ix_subdih_value] at hg
     rw [gamma3fTarget_eq_g3Fun true _ y1 u v h1l (by linarith) hul huh (by linarith) hvh
           (by unfold h0; norm_num; linarith) heta'] at hg
     have hc : (Kepler.Nli.Engines.LpCompact.V2Sound.qrToQ (⟨(-13 : Int), 4999⟩ : OxI.QR) : ℝ) = (-26
@@ -619,8 +625,7 @@ private theorem g3_m0_z0 {y1 a b : ℝ}
       (simp only [box_m0_z0, vec6, qrToQ_def]; constructor <;> norm_num <;> linarith)
   rcases zone_disj_m0_z0 ![y1, u, 2, 2, 2, v] hmem hle with hg | he
   · right
-    rw [show (Kepler.Nli.Engines.LpCompact.V2Sound.qrToQ ⟨1, 124⟩ : ℝ) = 1 / 125 by change (qrToQ
-      ⟨1, 124⟩ : ℝ) = 1 / 125; norm_num [qrToQ_def]] at hg
+    rw [ix_subdih_value] at hg
     rw [gamma3fTarget_eq_g3Fun false _ y1 u v (by linarith) h1h hul (by linarith) hvl (by linarith)
           (by unfold h0; norm_num; linarith) heta'] at hg
     have hc : (Kepler.Nli.Engines.LpCompact.V2Sound.qrToQ (⟨(7 : Int), 1999⟩ : OxI.QR) : ℝ) = (35 /
@@ -646,8 +651,7 @@ private theorem g3_m0_z1 {y1 a b : ℝ}
       (simp only [box_m0_z1, vec6, qrToQ_def]; constructor <;> norm_num <;> linarith)
   rcases zone_disj_m0_z1 ![y1, u, 2, 2, 2, v] hmem hle with hg | he
   · right
-    rw [show (Kepler.Nli.Engines.LpCompact.V2Sound.qrToQ ⟨1, 124⟩ : ℝ) = 1 / 125 by change (qrToQ
-      ⟨1, 124⟩ : ℝ) = 1 / 125; norm_num [qrToQ_def]] at hg
+    rw [ix_subdih_value] at hg
     rw [gamma3fTarget_eq_g3Fun false _ y1 u v (by linarith) h1h hul huh (by linarith) hvh
           (by unfold h0; norm_num; linarith) heta'] at hg
     have hc : (Kepler.Nli.Engines.LpCompact.V2Sound.qrToQ (⟨(-51 : Int), 9999⟩ : OxI.QR) : ℝ) = (-51
@@ -863,8 +867,9 @@ theorem nliRestIXPOTPA : bank_IXPOTPA := by
     rw [hm]
     by_cases h1in : y2 ≤ 2.064 ∧ y6 ≤ 2.064
     · by_cases h2in : y3 ≤ 2.064 ∧ y5 ≤ 2.064
-      · exact absurd (b3_kill_m0 hy1_ge h2l h1in.1 h3l h2in.1 h4l h5l h2in.2 h6l h1in.2 hups1 hups2)
-        hb3
+      · exact
+          absurd (b3_kill_m0 hy1_ge h2l h1in.1 h3l h2in.1 h4l h5l h2in.2 h6l h1in.2 hups1 hups2)
+            hb3
       · have hg1 := (g3_m0_z0 hy1_ge hs126.2.1 h2l h1in.1 h6l h1in.2).resolve_left he5q
         have h2out : (2.064 : ℝ) ≤ y3 ∨ (2.064 : ℝ) ≤ y5 := by
           by_cases h : y3 ≤ 2.064

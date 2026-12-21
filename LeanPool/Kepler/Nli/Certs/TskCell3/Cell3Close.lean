@@ -42,12 +42,9 @@ private theorem c3_mem_box {b : CBox6} {y4 y5 y6 : ℝ}
     (tBox b).mem (vec6 1 1 1 y4 y5 y6) := by
   intro i
   fin_cases i
-  · exact ⟨by change (qrToQ (b.lo 0) : ℝ) ≤ 1; linarith, by change 1 ≤ (qrToQ (b.hi 0) : ℝ);
-    linarith⟩
-  · exact ⟨by change (qrToQ (b.lo 1) : ℝ) ≤ 1; linarith, by change 1 ≤ (qrToQ (b.hi 1) : ℝ);
-    linarith⟩
-  · exact ⟨by change (qrToQ (b.lo 2) : ℝ) ≤ 1; linarith, by change 1 ≤ (qrToQ (b.hi 2) : ℝ);
-    linarith⟩
+  · exact ⟨h0l.le, h0h.ge⟩
+  · exact ⟨h1l.le, h1h.ge⟩
+  · exact ⟨h2l.le, h2h.ge⟩
   · exact ⟨h3l, h3h⟩
   · exact ⟨h4l, h4h⟩
   · exact ⟨h5l, h5h⟩

@@ -65,7 +65,7 @@ theorem y4pFan_hi {V : Set V3} (hlpfan : LpFan V (ESTD V))
   have hfan : FAN 0 V (ESTD V) := hlpfan.1
   have hsub : V ⊆ ballAnnulus := hlpfan.2.2.2.1
   have hpack : Packing V := hlpfan.2.2.2.2
-  have hh0 : (2 : ℝ) * h0 = 2.52 := by show (2 : ℝ) * 1.26 = 2.52; norm_num
+  have hh0 : (2 : ℝ) * h0 = 2.52 := by change (2 : ℝ) * 1.26 = 2.52; norm_num
   -- the gate at (y4' d, y9 d, y6 d, y4' (f d), y5 d, y8 d)
   have hst : Kepler.Assembly.lpIneqStatement_122 := hlpineq "3287695934" (by decide)
   have hle4 : y4pFan V (ESTD V) d ≤ 4 * h0 := y4pFan_le_4h0 hfan hsub hd
@@ -85,7 +85,7 @@ theorem y4pFan_hi {V : Set V3} (hlpfan : LpFan V (ESTD V))
       simp only [fFanPairExt, ite_eq_left hd]
     have hEq := orbitMap_eq_of_mem
       (hypermapOfFanTl V (ESTD V) hlpfan.1).faceMap_permutes hmem1
-    show (orbitMap (hypermapOfFanTl V (ESTD V) hlpfan.1).faceMap
+    change (orbitMap (hypermapOfFanTl V (ESTD V) hlpfan.1).faceMap
       (fFanPairExt 0 V (ESTD V) d)).ncard = 4
     rw [hEq]
     exact h4
@@ -127,14 +127,14 @@ theorem y4pFan_hi {V : Set V3} (hlpfan : LpFan V (ESTD V))
     rw [← hu_def] at h
     exact h
   have hy6 : y6Fan (v, w) = dist w v := by
-    show dist (v, w).1 (v, w).2 = dist w v
+    change dist (v, w).1 (v, w).2 = dist w v
     exact dist_comm v w
   have hy4pf : y4pFan V (ESTD V) (fFanPairExt 0 V (ESTD V) (v, w)) = dist u v := by
     rw [(ys_eq_alt hfan hfd).2.2.2.1, hx0]
-    show dist u (sigmaFan 0 V (ESTD V) w u) = dist u v
+    change dist u (sigmaFan 0 V (ESTD V) w u) = dist u v
     rw [hσwu]
   have hy5 : y5Fan V (ESTD V) (v, w) = dist v w' := by
-    show dist (Function.invFun (fFanPairExt 0 V (ESTD V)) (v, w)).1
+    change dist (Function.invFun (fFanPairExt 0 V (ESTD V)) (v, w)).1
       (Function.invFun (fFanPairExt 0 V (ESTD V)) (v, w)).2 = dist v w'
     rw [hinvvw]
     exact dist_comm w' v
@@ -248,7 +248,7 @@ theorem ineq119TauVEF {V : Set V3} (hlpfan : LpFan V (ESTD V))
   have hfs : FullySurrounded V (ESTD V) := hlpfan.2.1
   have hsub : V ⊆ ballAnnulus := hlpfan.2.2.2.1
   have hpack : Packing V := hlpfan.2.2.2.2
-  have hh0 : (2 : ℝ) * h0 = 2.52 := by show (2 : ℝ) * 1.26 = 2.52; norm_num
+  have hh0 : (2 : ℝ) * h0 = 2.52 := by change (2 : ℝ) * 1.26 = 2.52; norm_num
   set f := fFanPairExt 0 V (ESTD V) (v, w) with hf
   set c : ℝ := y4pFan V (ESTD V) f with hc
   have hfd : f ∈ dart1OfFan V (ESTD V) := yk_fd_in hfan hd
@@ -261,7 +261,7 @@ theorem ineq119TauVEF {V : Set V3} (hlpfan : LpFan V (ESTD V))
       simp only [fFanPairExt, ite_eq_left hd]
     have hEq := orbitMap_eq_of_mem
       (hypermapOfFanTl V (ESTD V) hlpfan.1).faceMap_permutes hmem1
-    show (orbitMap (hypermapOfFanTl V (ESTD V) hlpfan.1).faceMap f).ncard = 4
+    change (orbitMap (hypermapOfFanTl V (ESTD V) hlpfan.1).faceMap f).ncard = 4
     rw [hEq]
     exact h4
   have hcge : (2.52 : ℝ) ≤ c := y4pFan_ge_252_of_card_gt_3 hlpfan hfd (by omega)
@@ -397,7 +397,7 @@ theorem ineq120TauVEF {V : Set V3} (hlpfan : LpFan V (ESTD V))
   have hfs : FullySurrounded V (ESTD V) := hlpfan.2.1
   have hsub : V ⊆ ballAnnulus := hlpfan.2.2.2.1
   have hpack : Packing V := hlpfan.2.2.2.2
-  have hh0 : (2 : ℝ) * h0 = 2.52 := by show (2 : ℝ) * 1.26 = 2.52; norm_num
+  have hh0 : (2 : ℝ) * h0 = 2.52 := by change (2 : ℝ) * 1.26 = 2.52; norm_num
   have hcge : (2.52 : ℝ) ≤ y4pFan V (ESTD V) (v, w) :=
     y4pFan_ge_252_of_card_gt_3 hlpfan hd (by omega)
   have hchi : y4pFan V (ESTD V) (v, w) ≤ 4.37 :=
@@ -695,9 +695,9 @@ private theorem fFanPairExt_apply_invFun {V : Set V3} {E : Set (Set V3)} (hfan :
       simp only [extensionSigmaFan, ite_eq_right (not_not.mpr hsoe)]
     rw [← hext]
     exact congrFun hcomp e.2
-  show fFanPairExt 0 V E (sigmaFan 0 V E e.1 e.2, e.1) = e
+  change fFanPairExt 0 V E (sigmaFan 0 V E e.1 e.2, e.1) = e
   rw [hfe]
-  show (e.1, inverseSigmaFan 0 V E e.1 (sigmaFan 0 V E e.1 e.2)) = e
+  change (e.1, inverseSigmaFan 0 V E e.1 (sigmaFan 0 V E e.1 e.2)) = e
   rw [hinv]
 
 /-- HOL `fully_surrounded_tau_eq_taum`, non-`abs` form (`tauVEF_p2`). -/
@@ -780,7 +780,7 @@ theorem dart4_azim2_eq_sum {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
     rwa [hd2u] at h
   -- dart memberships in the split fan
   have hww1_E1 : (w, sigmaFan 0 V E v w) ∈ dart1OfFan V (splitFanEdge V E v w) := by
-    show ({w, sigmaFan 0 V E v w} : Set V3) ∈ splitFanEdge V E v w
+    change ({w, sigmaFan 0 V E v w} : Set V3) ∈ splitFanEdge V E v w
     unfold splitFanEdge
     exact Set.mem_insert _ _
   have hd2u_E1 : (w, u) ∈ dart1OfFan V (splitFanEdge V E v w) := by
@@ -930,7 +930,7 @@ theorem dart4_tauVEF_eq_tauq {V : Set V3} {E : Set (Set V3)}
   have hvw1 : (v, w) ∈ dart1OfFan V (splitFanEdge V E v w) :=
     dart1_subset_splitFanEdge v w hd
   have hw1w1 : (sigmaFan 0 V E v w, w) ∈ dart1OfFan V (splitFanEdge V E v w) := by
-    show ({sigmaFan 0 V E v w, w} : Set V3) ∈ splitFanEdge V E v w
+    change ({sigmaFan 0 V E v w, w} : Set V3) ∈ splitFanEdge V E v w
     rw [Set.pair_comm]
     unfold splitFanEdge
     exact Set.mem_insert _ _

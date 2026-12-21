@@ -230,7 +230,7 @@ theorem listPairs_u2rotL {α : Type} (l : List α) (i : Nat) (hi : i ≤ l.lengt
       rw [u2rotL_succ_cons a rest k hk, ih (rest ++ [a]) (by omega), listPairs_rot1]
       cases rest with
       | nil =>
-        have hk0 : k = 0 := by simp at hk; exact hk
+        have hk0 : k = 0 := Nat.eq_zero_of_le_zero hk
         subst hk0; simp [u2rotL, listPairs]
       | cons b tl =>
         have hcons : listPairs (a :: b :: tl) = (a, b) :: (b :: tl).zip (tl ++ [a]) := by
@@ -626,7 +626,9 @@ theorem u2splitFacesAt_darts_perm {L : fgraph ℕ} (hL : GoodList L) {d : ℕ ×
   intro w1
   obtain ⟨L₁, f, L₂, w1', u, tail, hLeq, hsplit, -, -, -, -, hperm_lp, -, -, hprev_d, -, -⟩ :=
     u2splitFacesAt_decomp hL hd h3
-  have hw1 : w1 = w1' := by show (prevEl (findFaceDarts L d) d).1 = w1'; rw [hprev_d]
+  have hw1 : w1 = w1' := by
+    change (prevEl (findFaceDarts L d) d).1 = w1'
+    rw [hprev_d]
   rw [hw1, hsplit]
   conv_rhs => rw [hLeq]
   unfold listOfDarts
@@ -768,6 +770,44 @@ private theorem findFaceDarts_of_mem_good {L : fgraph ℕ} (hL : GoodList L) {g 
     findFaceDarts L x = listPairs g := by
   exact Kepler.Text.TameLp.findFaceDarts_eq_of_mem hL.1 hg hx
 
+private theorem splitTriangle_succ {L : fgraph ℕ} (hL' : GoodList L) {f₁ : List ℕ}
+    (hf₁_mem : f₁ ∈ L) {w1' : ℕ} {d : ℕ × ℕ}
+    (hf₁_lp : listPairs f₁ = [(w1', d.1), (d.1, d.2), (d.2, w1')])
+    (hnod_f₁ : (listPairs f₁).Nodup) :
+    fList L d = (d.2, w1') ∧ fList L (d.2, w1') = (w1', d.1) := by
+  -- Distinctness of darts in `f₁`
+  have hne_w1v_d : (w1', d.1) ≠ d := by
+    rw [hf₁_lp] at hnod_f₁
+    have h1 := (List.nodup_cons.mp hnod_f₁).1
+    intro h; exact h1 (by rw [h]; exact List.mem_cons_self ..)
+  have hne_w1v_ww1 : (w1', d.1) ≠ (d.2, w1') := by
+    rw [hf₁_lp] at hnod_f₁
+    have h1 := (List.nodup_cons.mp hnod_f₁).1
+    intro h; exact h1 (by rw [h]; simp)
+  have hne_d_ww1 : d ≠ (d.2, w1') := by
+    rw [hf₁_lp] at hnod_f₁
+    have h2 := (List.nodup_cons.mp (List.nodup_cons.mp hnod_f₁).2).1
+    intro h
+    have h' : (d.1, d.2) = (d.2, w1') := (Prod.eta d).trans h
+    exact h2 (List.mem_singleton.mpr h')
+  -- Case 1: `fList L d = (d.2, w1')`
+  have hc1 : fList L d = (d.2, w1') := by
+    unfold fList
+    rw [findFaceDarts_of_mem_good hL' hf₁_mem (by rw [hf₁_lp, ← Prod.eta d]; simp), hf₁_lp]
+    unfold nextEl
+    rw [List.idxOf_cons_ne _ hne_w1v_d, show (d.1, d.2) = d from Prod.eta d, List.idxOf_cons_self]
+    rfl
+  -- Case 2: `fList L (d.2, w1') = (w1', d.1)`
+  have hc2 : fList L (d.2, w1') = (w1', d.1) := by
+    unfold fList
+    rw [findFaceDarts_of_mem_good hL' hf₁_mem (by rw [hf₁_lp]; simp), hf₁_lp]
+    unfold nextEl
+    rw [List.idxOf_cons_ne _ hne_w1v_ww1,
+      show (d.1, d.2) = d from Prod.eta d, List.idxOf_cons_ne _ hne_d_ww1,
+      List.idxOf_cons_self]
+    rfl
+  exact ⟨hc1, hc2⟩
+
 /-- **Exact 5-case `fList` formula on `u2splitFacesAt L d`**: matches
 `SplitFan.f_split_fan_face` (`LpGeoSplitFanFSplit.lean:266`) dart-for-dart! -/
 theorem u2splitFacesAt_fList {L : fgraph ℕ} (hL : GoodList L) {d : ℕ × ℕ}
@@ -787,9 +827,11 @@ theorem u2splitFacesAt_fList {L : fgraph ℕ} (hL : GoodList L) {d : ℕ × ℕ}
   have hL' : GoodList L' := u2splitFacesAt_goodList hL hd h3 hnotmem hne
   obtain ⟨L₁, f, L₂, w1', u, tail, hLeq, hsplit, hdf, hnot, hfind, hperm_rf, hperm_lp,
     hnext_f, hprev_f, hprev_d, hnext_d, hprev_w1v⟩ := u2splitFacesAt_decomp hL hd h3
-  have hw1 : w1 = w1' := by show (prevEl (findFaceDarts L d) d).1 = w1'; rw [hprev_d]
+  have hw1 : w1 = w1' := by
+    change (prevEl (findFaceDarts L d) d).1 = w1'
+    rw [hprev_d]
   have hd_prev2_eq : d_prev2 = ((u :: tail).getLast (List.cons_ne_nil u tail), w1') := by
-    show prevEl (findFaceDarts L d) (w1, d.1) = _
+    change prevEl (findFaceDarts L d) (w1, d.1) = _
     rw [hw1, hprev_w1v]
   set f₁ : List ℕ := [w1', d.1, d.2]
   set f₂ : List ℕ := w1' :: d.2 :: u :: tail
@@ -809,39 +851,8 @@ theorem u2splitFacesAt_fList {L : fgraph ℕ} (hL : GoodList L) {d : ℕ × ℕ}
     rw [hsplit] at hnod; unfold listOfDarts at hnod
     simp only [List.map_append, List.map_cons, List.flatten_append, List.flatten_cons] at hnod
     exact (((List.nodup_append.mp hnod).2.1 |> List.nodup_append.mp).2.1 |> List.nodup_append.mp).1
-  -- Distinctness of darts in `f₁`
-  have hne_w1v_d : (w1', d.1) ≠ d := by
-    rw [hf₁_lp] at hnod_f₁
-    have h1 := (List.nodup_cons.mp hnod_f₁).1
-    intro h; exact h1 (by rw [h]; exact List.mem_cons_self ..)
-  have hne_w1v_ww1 : (w1', d.1) ≠ (d.2, w1') := by
-    rw [hf₁_lp] at hnod_f₁
-    have h1 := (List.nodup_cons.mp hnod_f₁).1
-    intro h; exact h1 (by rw [h]; simp)
-  have hne_d_ww1 : d ≠ (d.2, w1') := by
-    rw [hf₁_lp] at hnod_f₁
-    have h2 := (List.nodup_cons.mp (List.nodup_cons.mp hnod_f₁).2).1
-    intro h
-    have h' : (d.1, d.2) = (d.2, w1') := (Prod.eta d).trans h
-    exact h2 (List.mem_singleton.mpr h')
-  -- Case 1: `fList L' d = (d.2, w1)`
-  have hc1 : fList L' d = (d.2, w1) := by
-    rw [hw1]
-    unfold fList
-    rw [findFaceDarts_of_mem_good hL' hf₁_mem (by rw [hf₁_lp, ← Prod.eta d]; simp), hf₁_lp]
-    unfold nextEl
-    rw [List.idxOf_cons_ne _ hne_w1v_d, show (d.1, d.2) = d from Prod.eta d, List.idxOf_cons_self]
-    rfl
-  -- Case 2: `fList L' (d.2, w1) = (w1, d.1)`
-  have hc2 : fList L' (d.2, w1) = (w1, d.1) := by
-    rw [hw1]
-    unfold fList
-    rw [findFaceDarts_of_mem_good hL' hf₁_mem (by rw [hf₁_lp]; simp), hf₁_lp]
-    unfold nextEl
-    rw [List.idxOf_cons_ne _ hne_w1v_ww1,
-      show (d.1, d.2) = d from Prod.eta d, List.idxOf_cons_ne _ hne_d_ww1,
-      List.idxOf_cons_self]
-    rfl
+  have ⟨hc1, hc2⟩ := splitTriangle_succ hL' hf₁_mem hf₁_lp hnod_f₁
+  rw [← hw1] at hc1 hc2
   -- Case 3: `fList L' (w1, d.2) = fList L d`
   have hc3 : fList L' (w1, d.2) = fList L d := by
     rw [hw1, hnext_d]
@@ -947,7 +958,7 @@ theorem u2splitFacesAt_fList {L : fgraph ℕ} (hL : GoodList L) {d : ℕ × ℕ}
       rw [hfL', hfL]
     · exact absurd (Prod.eta d) hx_d
     · exact absurd hw1.symm (fun h => hx_ww1 (by rw [h]))
-  · -- Face `f₂ = w1' :: d.2 :: u :: tail`: `x ≠ (w1', d.2)` and `x ≠ d_prev2`, so `x` is in `(d.2, u) :: zip`, not last!
+  · -- In the other split face, `x` is neither the first dart nor the predecessor.
     have hxg2 : x ∈ (w1', d.2) :: (d.2, u) :: (u :: tail).zip (tail ++ [w1']) := by
       rwa [← hf₂_lp]
     rcases List.mem_cons.mp hxg2 with rfl | hx_tl
@@ -962,12 +973,14 @@ theorem u2splitFacesAt_fList {L : fgraph ℕ} (hL : GoodList L) {d : ℕ × ℕ}
         have hnod_rf : (listPairs (w1' :: d.1 :: d.2 :: u :: tail)).Nodup :=
           hperm_lp.nodup_iff.mpr (by
             have hnod := hL.1; rw [hLeq] at hnod; unfold listOfDarts at hnod
-            simp only [List.map_append, List.map_cons, List.flatten_append, List.flatten_cons] at
-              hnod
+            simp only [List.map_append, List.map_cons, List.flatten_append, List.flatten_cons]
+              at hnod
             exact ((List.nodup_append.mp hnod).2.1 |> List.nodup_append.mp).1)
         rw [hrf_lp] at hnod_rf
-        intro h; exact (List.nodup_cons.mp hnod_rf).1 (by rw [h]; exact List.mem_cons_of_mem _
-          hx_tl)
+        intro h
+        exact (List.nodup_cons.mp hnod_rf).1 (by
+          rw [h]
+          exact List.mem_cons_of_mem _ hx_tl)
       have hne_vw : (d.1, d.2) ≠ x := by
         intro h; exact hx_d (by rw [← Prod.eta d, h])
       -- Neither in `f₂` nor in `rf` is `x` the last element (because `x ≠ d_prev2`!)

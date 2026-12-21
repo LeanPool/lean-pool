@@ -78,18 +78,42 @@ private theorem sub252_of_qr (b : CBox6)
   intro x hx i
   have hi := hx i
   match i with
-  | 0 => exact ⟨le_trans (by rw [← h2]; exact qr_le_sound_s hl0) hi.1, le_trans hi.2 (by rw [←
-    h252]; exact qr_le_sound_s hu0)⟩
-  | 1 => exact ⟨le_trans (by rw [← h2]; exact qr_le_sound_s hl1) hi.1, le_trans hi.2 (by rw [←
-    h252]; exact qr_le_sound_s hu1)⟩
-  | 2 => exact ⟨le_trans (by rw [← h2]; exact qr_le_sound_s hl2) hi.1, le_trans hi.2 (by rw [←
-    h252]; exact qr_le_sound_s hu2)⟩
-  | 3 => exact ⟨le_trans (by rw [← h2]; exact qr_le_sound_s hl3) hi.1, le_trans hi.2 (by rw [←
-    h252]; exact qr_le_sound_s hu3)⟩
-  | 4 => exact ⟨le_trans (by rw [← h2]; exact qr_le_sound_s hl4) hi.1, le_trans hi.2 (by rw [←
-    h252]; exact qr_le_sound_s hu4)⟩
-  | 5 => exact ⟨le_trans (by rw [← h2]; exact qr_le_sound_s hl5) hi.1, le_trans hi.2 (by rw [←
-    h252]; exact qr_le_sound_s hu5)⟩
+  | 0 =>
+    refine ⟨le_trans ?_ hi.1, le_trans hi.2 ?_⟩
+    · rw [← h2]
+      exact qr_le_sound_s hl0
+    · rw [← h252]
+      exact qr_le_sound_s hu0
+  | 1 =>
+    refine ⟨le_trans ?_ hi.1, le_trans hi.2 ?_⟩
+    · rw [← h2]
+      exact qr_le_sound_s hl1
+    · rw [← h252]
+      exact qr_le_sound_s hu1
+  | 2 =>
+    refine ⟨le_trans ?_ hi.1, le_trans hi.2 ?_⟩
+    · rw [← h2]
+      exact qr_le_sound_s hl2
+    · rw [← h252]
+      exact qr_le_sound_s hu2
+  | 3 =>
+    refine ⟨le_trans ?_ hi.1, le_trans hi.2 ?_⟩
+    · rw [← h2]
+      exact qr_le_sound_s hl3
+    · rw [← h252]
+      exact qr_le_sound_s hu3
+  | 4 =>
+    refine ⟨le_trans ?_ hi.1, le_trans hi.2 ?_⟩
+    · rw [← h2]
+      exact qr_le_sound_s hl4
+    · rw [← h252]
+      exact qr_le_sound_s hu4
+  | 5 =>
+    refine ⟨le_trans ?_ hi.1, le_trans hi.2 ?_⟩
+    · rw [← h2]
+      exact qr_le_sound_s hl5
+    · rw [← h252]
+      exact qr_le_sound_s hu5
 
 private theorem memVec6_qr_s (b : CBox6) (y1 y2 y3 y4 y5 y6 : ℝ)
     (l1 l2 l3 l4 l5 l6 u1 u2 u3 u4 u5 u6 : QR)
@@ -401,10 +425,14 @@ private theorem close_s3_225_family {bhi c0_r ca_r cb_r : ℝ} {c0_q : QR} {cy_q
       0 < taum a1 a2 a3 (9 / 4) 2 2 + c0_r + ca_r * (a1 + a2 + a3) + cb_r * (9 / 4 + 2 + 2) := by
     intro a1 a2 a3 ha1 ha2 ha3
     by_cases h23 : a2 ≤ a3
-    · exact heval hsubLLH hLLH (hmLLH a1 a2 a3 ha1 ha2 ha3) fun p hp => by simp at hp; subst hp;
-      exact h23
+    · exact heval hsubLLH hLLH (hmLLH a1 a2 a3 ha1 ha2 ha3) (fun p hp => by
+        simp only [List.mem_singleton] at hp
+        subst hp
+        exact h23)
     · rw [taum_swap23]
-      have := heval hsubLLH hLLH (hmLLH a1 a3 a2 ha1 ha3 ha2) fun p hp => by simp at hp; subst hp;
+      have := heval hsubLLH hLLH (hmLLH a1 a3 a2 ha1 ha3 ha2) fun p hp => by
+        simp only [List.mem_singleton] at hp
+        subst hp
         exact le_of_not_ge h23
       linarith
   have fLHH : ∀ a1 a2 a3, (2 ≤ a1 ∧ a1 ≤ bhi) → (2 ≤ a2 ∧ a2 ≤ bhi) → (2 ≤ a3 ∧ a3 ≤ bhi) →
@@ -412,10 +440,14 @@ private theorem close_s3_225_family {bhi c0_r ca_r cb_r : ℝ} {c0_q : QR} {cy_q
         4) := by
     intro a1 a2 a3 ha1 ha2 ha3
     by_cases h23 : a2 ≤ a3
-    · exact heval hsubLHH hLHH (hmLHH a1 a2 a3 ha1 ha2 ha3) fun p hp => by simp at hp; subst hp;
-      exact h23
+    · exact heval hsubLHH hLHH (hmLHH a1 a2 a3 ha1 ha2 ha3) (fun p hp => by
+        simp only [List.mem_singleton] at hp
+        subst hp
+        exact h23)
     · rw [taum_swap23]
-      have := heval hsubLHH hLHH (hmLHH a1 a3 a2 ha1 ha3 ha2) fun p hp => by simp at hp; subst hp;
+      have := heval hsubLHH hLHH (hmLHH a1 a3 a2 ha1 ha3 ha2) fun p hp => by
+        simp only [List.mem_singleton] at hp
+        subst hp
         exact le_of_not_ge h23
       linarith
   have hres := c1_225_pos_of_corners (K := c0_r + ca_r * (y1 + y2 + y3)) hcb hcb_ne
@@ -449,8 +481,10 @@ theorem lpW1_4491491732 : lpIneqStatement_052 := by
       ⟨-2127, 9999⟩ ⟨-2127, 9999⟩)
     ⟨by norm_num, by norm_num⟩ (by norm_num) (by norm_num)
     (by simp only [qrToQ_def]; norm_num)
-    (fun i => by match i with | 0 | 1 | 2 => exact qrToQ_neg_rat_eq_s ⟨-1631, 9999⟩ 1631 10000 | 3 |
-      4 | 5 => exact qrToQ_neg_rat_eq_s ⟨-2127, 9999⟩ 2127 10000)
+    (fun i => by
+      match i with
+      | 0 | 1 | 2 => exact qrToQ_neg_rat_eq_s ⟨-1631, 9999⟩ 1631 10000
+      | 3 | 4 | 5 => exact qrToQ_neg_rat_eq_s ⟨-2127, 9999⟩ 2127 10000)
     (sub252_of_qr box_nliLp_4491491732_face_3d_LLL (by decide +kernel))
     (sub252_of_qr box_nliLp_4491491732_face_3d_LLH (by decide +kernel))
     (sub252_of_qr box_nliLp_4491491732_face_3d_LHH (by decide +kernel))
@@ -649,14 +683,20 @@ theorem continuousOn_taum_y456 {c4 c5 c6 K y1 y2 y3 : ℝ}
     fun_prop) (by fun_prop) (by fun_prop) hD
   have hd2 := hdih y2 y3 y1 (fun p => p.1.2) (fun p => p.2) (fun p => p.1.1) (by linarith) (by
     fun_prop) (by fun_prop) (by fun_prop)
-    (fun p hp => by have : deltaY y2 y3 y1 p.1.2 p.2 p.1.1 = deltaY y1 y2 y3 p.1.1 p.1.2 p.2 := by
-      unfold deltaY deltaX; ring
-                    rw [this]; exact hD p hp)
+    (fun p hp => by
+      have : deltaY y2 y3 y1 p.1.2 p.2 p.1.1 = deltaY y1 y2 y3 p.1.1 p.1.2 p.2 := by
+        unfold deltaY deltaX
+        ring
+      rw [this]
+      exact hD p hp)
   have hd3 := hdih y3 y1 y2 (fun p => p.2) (fun p => p.1.1) (fun p => p.1.2) (by linarith) (by
     fun_prop) (by fun_prop) (by fun_prop)
-    (fun p hp => by have : deltaY y3 y1 y2 p.2 p.1.1 p.1.2 = deltaY y1 y2 y3 p.1.1 p.1.2 p.2 := by
-      unfold deltaY deltaX; ring
-                    rw [this]; exact hD p hp)
+    (fun p hp => by
+      have : deltaY y3 y1 y2 p.2 p.1.1 p.1.2 = deltaY y1 y2 y3 p.1.1 p.1.2 p.2 := by
+        unfold deltaY deltaX
+        ring
+      rw [this]
+      exact hD p hp)
   exact (((((((continuousOn_const.mul hd1).add (continuousOn_const.mul hd2)).add
     (continuousOn_const.mul hd3)).sub continuousOn_const).add
     (by fun_prop : Continuous fun p : (ℝ × ℝ) × ℝ => c4 * p.1.1).continuousOn).add
@@ -803,10 +843,15 @@ theorem lpW1_3636849632 : lpIneqStatement_041 := by
             y3) := by
       intro b t hsub hc q4 q5 hmem
       by_cases h23 : y2 ≤ y3
-      · exact heval hsub hc (hmem y2 y3 hy2 hy3) fun p hp => by simp at hp; subst hp; exact h23
+      · exact heval hsub hc (hmem y2 y3 hy2 hy3) (fun p hp => by
+          simp only [List.mem_singleton] at hp
+          subst hp
+          exact h23)
       · rw [taum_swap23]
-        have := heval hsub hc (hmem y3 y2 hy3 hy2) fun p hp => by simp at hp; subst hp; exact
-          le_of_not_ge h23
+        have := heval hsub hc (hmem y3 y2 hy3 hy2) fun p hp => by
+          simp only [List.mem_singleton] at hp
+          subst hp
+          exact le_of_not_ge h23
         linarith
     rcases ha4 with rfl | rfl <;> rcases ha5 with rfl | rfl <;> rcases ha6 with rfl | rfl
     · exact hwing (sub252_of_qr box_nliLp_3636849632_face_3d_LLL (by decide +kernel))

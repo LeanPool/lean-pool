@@ -329,7 +329,7 @@ theorem famGuard2Var_ineq119_box {g : GraphData} {P : LpPointX} {i : Nat}
         (FamX.inl Fam.ineq119 : FamX) = FamX.inl Fam.ineq120)) := by simp
   unfold famGuard2Var
   rw [ite_eq_right hc97, ite_eq_right hcq]
-  show (true : Bool) = true ∧ dartStd4Box g P i
+  change (true : Bool) = true ∧ dartStd4Box g P i
   exact ⟨rfl, hb⟩
 
 /-- V1 quad guard = the `dart_std4` box (`ineq120`). -/
@@ -343,7 +343,7 @@ theorem famGuard2Var_ineq120_box {g : GraphData} {P : LpPointX} {i : Nat}
         (FamX.inl Fam.ineq120 : FamX) = FamX.inl Fam.ineq120)) := by simp
   unfold famGuard2Var
   rw [ite_eq_right hc97, ite_eq_right hcq]
-  show (true : Bool) = true ∧ dartStd4Box g P i
+  change (true : Bool) = true ∧ dartStd4Box g P i
   exact ⟨rfl, hb⟩
 
 /-- `ModelSatR2` over an explicit variant (V1 = `false`, V2 = `true`). -/

@@ -63,7 +63,7 @@ theorem dihY_sym23_local (a b c d e g : ℝ) :
   have hD4 : ∀ x1 x2 x3 x4 x5 x6 : ℝ,
       deltaX4 x1 x2 x3 x4 x5 x6 = deltaX4 x1 x3 x2 x4 x6 x5 := fun _ _ _ _ _ _ => by
     simp only [deltaX4]; ring
-  show dihXf (a * a) (b * b) (c * c) (d * d) (e * e) (g * g)
+  change dihXf (a * a) (b * b) (c * c) (d * d) (e * e) (g * g)
       = dihXf (a * a) (c * c) (b * b) (d * d) (g * g) (e * e)
   unfold dihXf
   rw [hD2 (a * a) (b * b) (c * c) (d * d) (e * e) (g * g),

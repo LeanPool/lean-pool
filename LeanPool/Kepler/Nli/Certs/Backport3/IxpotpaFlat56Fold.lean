@@ -95,6 +95,33 @@ private theorem ixEta_p1 (i : Fin 6) (x : Fin 6 → ℝ) :
   · simp [ContinuousLinearMap.proj, coord]
   · simp [ContinuousLinearMap.proj, coord]; ring
 
+private theorem ix_eta_gradient_mem : ∀ {ya xa xb xc : SI} {yar xar xbr xcr : ℝ},
+    siMem ya yar → siMem xa xar → siMem xb xbr → siMem xc xcr →
+    siMem (siDblK (siMul56K ya (siSubK (siMul56K ixC2500 (siMul56K xb xc))
+                                       (siMul56K ixC8978 (siSubK (siAddK xb xc) xa)))))
+      (2 * yar * (2500 * (xbr * xcr) - 8978 * (xbr + xcr - xar))) :=
+  fun hy ha hb' hc => siMem_eq_ix
+    (siMem_dblK (siMem_mul56K hy (siMem_subK (siMem_mul56K ixC2500_mem (siMem_mul56K hb' hc))
+      (siMem_mul56K ixC8978_mem (siMem_subK (siMem_addK hb' hc) ha))))) (by ring)
+
+private theorem ix_eta_diagonal_mem : ∀ {Xa Xb Xc : SI} {xar xbr xcr : ℝ},
+    siMem Xa xar → siMem Xb xbr → siMem Xc xcr →
+    siMem (siDblK (siSubK (siMul56K ixC2500 (siMul56K Xb Xc))
+                          (siMul56K ixC8978 (siSubK (siAddK Xb Xc) (siMul56K ixC3 Xa)))))
+      (2 * (2500 * (xbr * xcr) - 8978 * (xbr + xcr - 3 * xar))) :=
+  fun ha hb' hc => siMem_eq_ix
+    (siMem_dblK (siMem_subK (siMem_mul56K ixC2500_mem (siMem_mul56K hb' hc))
+      (siMem_mul56K ixC8978_mem (siMem_subK (siMem_addK hb' hc) (siMem_mul56K ixC3_mem ha))))) (by
+        ring)
+
+private theorem ix_eta_mixed_mem : ∀ {Ya Yb Xc : SI} {yar ybr xcr : ℝ},
+    siMem Ya yar → siMem Yb ybr → siMem Xc xcr →
+    siMem (siMul56K (siMul56K ixC4 (siMul56K Ya Yb)) (siSubK (siMul56K ixC2500 Xc) ixC8978))
+      (4 * yar * ybr * (2500 * xcr - 8978)) :=
+  fun ha hb' hc => siMem_eq_ix
+    (siMem_mul56K (siMem_mul56K ixC4_mem (siMem_mul56K ha hb'))
+      (siMem_subK (siMem_mul56K ixC2500_mem hc) ixC8978_mem)) (by ring)
+
 private theorem evalIxEtaAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true) :
     SActiveEncl (mkSBox56 b) b ixEtaTarget (evalIxEtaAJ (mkSBox56 b)) := by
   have hb := mkSBox56_ok hv
@@ -107,30 +134,6 @@ private theorem evalIxEtaAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true) :
     fun k x hx => siMem_mul56K (hY k x hx) (hY k x hx)
   have hx : ∀ k : Fin 6, siMem (siMul56K ((mkSBox56 b).c.get k) ((mkSBox56 b).c.get k))
       (boxMidV2 b k * boxMidV2 b k) := fun k => siMem_mul56K (hb.c_mem k) (hb.c_mem k)
-  have hgM : ∀ {ya xa xb xc : SI} {yar xar xbr xcr : ℝ},
-      siMem ya yar → siMem xa xar → siMem xb xbr → siMem xc xcr →
-      siMem (siDblK (siMul56K ya (siSubK (siMul56K ixC2500 (siMul56K xb xc))
-                                         (siMul56K ixC8978 (siSubK (siAddK xb xc) xa)))))
-        (2 * yar * (2500 * (xbr * xcr) - 8978 * (xbr + xcr - xar))) :=
-    fun hy ha hb' hc => siMem_eq_ix
-      (siMem_dblK (siMem_mul56K hy (siMem_subK (siMem_mul56K ixC2500_mem (siMem_mul56K hb' hc))
-        (siMem_mul56K ixC8978_mem (siMem_subK (siMem_addK hb' hc) ha))))) (by ring)
-  have hhiiM : ∀ {Xa Xb Xc : SI} {xar xbr xcr : ℝ},
-      siMem Xa xar → siMem Xb xbr → siMem Xc xcr →
-      siMem (siDblK (siSubK (siMul56K ixC2500 (siMul56K Xb Xc))
-                            (siMul56K ixC8978 (siSubK (siAddK Xb Xc) (siMul56K ixC3 Xa)))))
-        (2 * (2500 * (xbr * xcr) - 8978 * (xbr + xcr - 3 * xar))) :=
-    fun ha hb' hc => siMem_eq_ix
-      (siMem_dblK (siMem_subK (siMem_mul56K ixC2500_mem (siMem_mul56K hb' hc))
-        (siMem_mul56K ixC8978_mem (siMem_subK (siMem_addK hb' hc) (siMem_mul56K ixC3_mem ha))))) (by
-          ring)
-  have hhijM : ∀ {Ya Yb Xc : SI} {yar ybr xcr : ℝ},
-      siMem Ya yar → siMem Yb ybr → siMem Xc xcr →
-      siMem (siMul56K (siMul56K ixC4 (siMul56K Ya Yb)) (siSubK (siMul56K ixC2500 Xc) ixC8978))
-        (4 * yar * ybr * (2500 * xcr - 8978)) :=
-    fun ha hb' hc => siMem_eq_ix
-      (siMem_mul56K (siMem_mul56K ixC4_mem (siMem_mul56K ha hb'))
-        (siMem_subK (siMem_mul56K ixC2500_mem hc) ixC8978_mem)) (by ring)
   have hA : AEncl b ixEtaTarget
       ⟨siSubK (siMul56K ixC2500 (siMul56K (siMul56K (siMul56K (mkSBox56 b).c.c0 (mkSBox56 b).c.c0)
         (siMul56K (mkSBox56 b).c.c1 (mkSBox56 b).c.c1)) (siMul56K (mkSBox56 b).c.c5 (mkSBox56
@@ -203,12 +206,12 @@ private theorem evalIxEtaAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true) :
               (siMem_mul56K (hx 5) (hx 5)))))) (by ring)
     · intro i; rw [ixEta_p1 i (boxMidV2 b)]
       fin_cases i
-      · exact hgM (hb.c_mem 0) (hx 0) (hx 1) (hx 5)
-      · exact hgM (hb.c_mem 1) (hx 1) (hx 0) (hx 5)
+      · exact ix_eta_gradient_mem (hb.c_mem 0) (hx 0) (hx 1) (hx 5)
+      · exact ix_eta_gradient_mem (hb.c_mem 1) (hx 1) (hx 0) (hx 5)
       · exact siMem_zero_ix
       · exact siMem_zero_ix
       · exact siMem_zero_ix
-      · exact hgM (hb.c_mem 5) (hx 5) (hx 0) (hx 1)
+      · exact ix_eta_gradient_mem (hb.c_mem 5) (hx 5) (hx 0) (hx 1)
     · intro i j ξ hξ
       have s := hasFDerivAt_sq6_ix; have c := hasFDerivAt_coord6_ix
       unfold partial2; rw [show (fun y => partial1 i ixEtaTarget y) = _ from funext (ixEta_p1 i)]
@@ -230,14 +233,17 @@ private theorem evalIxEtaAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true) :
             * y 5 - y 0 * y 0)) := rfl
         rw [hf_eq, hd_t.fderiv]
         fin_cases j
-        · exact siMem_eq_ix (hhiiM (hX 0 ξ hξ) (hX 1 ξ hξ) (hX 5 ξ hξ))
+        · exact siMem_eq_ix (ix_eta_diagonal_mem (hX 0 ξ hξ) (hX 1 ξ hξ) (hX 5 ξ hξ))
             (by simp [ContinuousLinearMap.proj, coord]; ring)
-        · exact siMem_eq_ix (hhijM (hY 1 ξ hξ) (hY 0 ξ hξ) (hX 5 ξ hξ))
+        · exact siMem_eq_ix (ix_eta_mixed_mem (hY 1 ξ hξ) (hY 0 ξ hξ) (hX 5 ξ hξ))
             (by simp [ContinuousLinearMap.proj, coord]; ring)
-        · simpa [ContinuousLinearMap.proj, coord] using siMem_zero_ix
-        · simpa [ContinuousLinearMap.proj, coord] using siMem_zero_ix
-        · simpa [ContinuousLinearMap.proj, coord] using siMem_zero_ix
-        · exact siMem_eq_ix (hhijM (hY 5 ξ hξ) (hY 0 ξ hξ) (hX 1 ξ hξ))
+        · change siMem .zero _
+          simpa [ContinuousLinearMap.proj, coord] using siMem_zero_ix
+        · change siMem .zero _
+          simpa [ContinuousLinearMap.proj, coord] using siMem_zero_ix
+        · change siMem .zero _
+          simpa [ContinuousLinearMap.proj, coord] using siMem_zero_ix
+        · exact siMem_eq_ix (ix_eta_mixed_mem (hY 5 ξ hξ) (hY 0 ξ hξ) (hX 1 ξ hξ))
             (by simp [ContinuousLinearMap.proj, coord]; ring)
       · have hd := (((c 1 ξ).const_mul 2).mul ((((s 0 ξ).mul (s 5 ξ)).const_mul 2500).sub ((((s 0
         ξ).add (s 5 ξ)).sub (s 1 ξ)).const_mul 8978))).congr_of_eventuallyEq
@@ -256,14 +262,17 @@ private theorem evalIxEtaAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true) :
             * y 5 - y 1 * y 1)) := rfl
         rw [hf_eq, hd_t.fderiv]
         fin_cases j
-        · exact siMem_eq_ix (hhijM (hY 1 ξ hξ) (hY 0 ξ hξ) (hX 5 ξ hξ))
+        · exact siMem_eq_ix (ix_eta_mixed_mem (hY 1 ξ hξ) (hY 0 ξ hξ) (hX 5 ξ hξ))
             (by simp [ContinuousLinearMap.proj, coord]; ring)
-        · exact siMem_eq_ix (hhiiM (hX 1 ξ hξ) (hX 0 ξ hξ) (hX 5 ξ hξ))
+        · exact siMem_eq_ix (ix_eta_diagonal_mem (hX 1 ξ hξ) (hX 0 ξ hξ) (hX 5 ξ hξ))
             (by simp [ContinuousLinearMap.proj, coord]; ring)
-        · simpa [ContinuousLinearMap.proj, coord] using siMem_zero_ix
-        · simpa [ContinuousLinearMap.proj, coord] using siMem_zero_ix
-        · simpa [ContinuousLinearMap.proj, coord] using siMem_zero_ix
-        · exact siMem_eq_ix (hhijM (hY 5 ξ hξ) (hY 1 ξ hξ) (hX 0 ξ hξ))
+        · change siMem .zero _
+          simpa [ContinuousLinearMap.proj, coord] using siMem_zero_ix
+        · change siMem .zero _
+          simpa [ContinuousLinearMap.proj, coord] using siMem_zero_ix
+        · change siMem .zero _
+          simpa [ContinuousLinearMap.proj, coord] using siMem_zero_ix
+        · exact siMem_eq_ix (ix_eta_mixed_mem (hY 5 ξ hξ) (hY 1 ξ hξ) (hX 0 ξ hξ))
             (by simp [ContinuousLinearMap.proj, coord]; ring)
       · simp only [fderiv_const_apply]; fin_cases j <;> exact siMem_zero_ix
       · simp only [fderiv_const_apply]; fin_cases j <;> exact siMem_zero_ix
@@ -285,14 +294,17 @@ private theorem evalIxEtaAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true) :
             * y 1 - y 5 * y 5)) := rfl
         rw [hf_eq, hd_t.fderiv]
         fin_cases j
-        · exact siMem_eq_ix (hhijM (hY 5 ξ hξ) (hY 0 ξ hξ) (hX 1 ξ hξ))
+        · exact siMem_eq_ix (ix_eta_mixed_mem (hY 5 ξ hξ) (hY 0 ξ hξ) (hX 1 ξ hξ))
             (by simp [ContinuousLinearMap.proj, coord]; ring)
-        · exact siMem_eq_ix (hhijM (hY 5 ξ hξ) (hY 1 ξ hξ) (hX 0 ξ hξ))
+        · exact siMem_eq_ix (ix_eta_mixed_mem (hY 5 ξ hξ) (hY 1 ξ hξ) (hX 0 ξ hξ))
             (by simp [ContinuousLinearMap.proj, coord]; ring)
-        · simpa [ContinuousLinearMap.proj, coord] using siMem_zero_ix
-        · simpa [ContinuousLinearMap.proj, coord] using siMem_zero_ix
-        · simpa [ContinuousLinearMap.proj, coord] using siMem_zero_ix
-        · exact siMem_eq_ix (hhiiM (hX 5 ξ hξ) (hX 0 ξ hξ) (hX 1 ξ hξ))
+        · change siMem .zero _
+          simpa [ContinuousLinearMap.proj, coord] using siMem_zero_ix
+        · change siMem .zero _
+          simpa [ContinuousLinearMap.proj, coord] using siMem_zero_ix
+        · change siMem .zero _
+          simpa [ContinuousLinearMap.proj, coord] using siMem_zero_ix
+        · exact siMem_eq_ix (ix_eta_diagonal_mem (hX 5 ξ hξ) (hX 0 ξ hξ) (hX 1 ξ hξ))
             (by simp [ContinuousLinearMap.proj, coord]; ring)
   simpa [evalIxEtaAJ] using hA.toSActiveEncl
 

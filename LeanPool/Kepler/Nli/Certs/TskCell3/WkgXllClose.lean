@@ -352,29 +352,42 @@ private theorem deltaX_pos_of_corners {l1 u1 l2 u2 l3 u3 l4 u4 l5 u5 l6 u6 x1 x2
       (a3 = l3 ∨ a3 = u3) → (a4 = l4 ∨ a4 = u4) → (a5 = l5 ∨ a5 = u5) → (a6 = l6 ∨ a6 = u6) →
       0 < deltaX a1 a2 a3 a4 a5 a6) :
     0 < deltaX x1 x2 x3 x4 x5 x6 := by
-  have hs2 : ∀ a b c d e f, deltaX a b c d e f = deltaX b c a e f d := fun _ _ _ _ _ _ => by unfold
-    deltaX; ring
-  have hs3 : ∀ a b c d e f, deltaX a b c d e f = deltaX c a b f d e := fun _ _ _ _ _ _ => by unfold
-    deltaX; ring
-  have hs4 : ∀ a b c d e f, deltaX a b c d e f = deltaX d c e a f b := fun _ _ _ _ _ _ => by unfold
-    deltaX; ring
-  have hs5 : ∀ a b c d e f, deltaX a b c d e f = deltaX e a f b d c := fun _ _ _ _ _ _ => by unfold
-    deltaX; ring
-  have hs6 : ∀ a b c d e f, deltaX a b c d e f = deltaX f b d c e a := fun _ _ _ _ _ _ => by unfold
-    deltaX; ring
+  have hs2 : ∀ a b c d e f, deltaX a b c d e f = deltaX b c a e f d := fun _ _ _ _ _ _ => by
+    unfold deltaX
+    ring
+  have hs3 : ∀ a b c d e f, deltaX a b c d e f = deltaX c a b f d e := fun _ _ _ _ _ _ => by
+    unfold deltaX
+    ring
+  have hs4 : ∀ a b c d e f, deltaX a b c d e f = deltaX d c e a f b := fun _ _ _ _ _ _ => by
+    unfold deltaX
+    ring
+  have hs5 : ∀ a b c d e f, deltaX a b c d e f = deltaX e a f b d c := fun _ _ _ _ _ _ => by
+    unfold deltaX
+    ring
+  have hs6 : ∀ a b c d e f, deltaX a b c d e f = deltaX f b d c e a := fun _ _ _ _ _ _ => by
+    unfold deltaX
+    ring
   have c6 : ∀ a1 a2 a3 a4 a5, (a1=l1∨a1=u1) → (a2=l2∨a2=u2) → (a3=l3∨a3=u3) → (a4=l4∨a4=u4) →
     (a5=l5∨a5=u5) →
       0 < deltaX a1 a2 a3 a4 a5 x6 := fun _ _ _ _ _ h1 h2 h3 h4 h5 => by
-    rw [hs6]; exact lt_of_lt_of_le (lt_min (by rw [← hs6]; exact hcor _ _ _ _ _ _ h1 h2 h3 h4 h5
-      (Or.inl rfl))
-      (by rw [← hs6]; exact hcor _ _ _ _ _ _ h1 h2 h3 h4 h5 (Or.inr rfl)))
-      (deltaX_concave_1 _ _ _ _ _ l6 u6 x6 (by rcases h3 with rfl|rfl <;> linarith) h6l h6h h6lt)
+    rw [hs6]
+    refine lt_of_lt_of_le (lt_min ?_ ?_)
+      (deltaX_concave_1 _ _ _ _ _ l6 u6 x6
+        (by rcases h3 with rfl | rfl <;> linarith) h6l h6h h6lt)
+    · rw [← hs6]
+      exact hcor _ _ _ _ _ _ h1 h2 h3 h4 h5 (Or.inl rfl)
+    · rw [← hs6]
+      exact hcor _ _ _ _ _ _ h1 h2 h3 h4 h5 (Or.inr rfl)
   have c5 : ∀ a1 a2 a3 a4, (a1=l1∨a1=u1) → (a2=l2∨a2=u2) → (a3=l3∨a3=u3) → (a4=l4∨a4=u4) →
       0 < deltaX a1 a2 a3 a4 x5 x6 := fun _ _ _ _ h1 h2 h3 h4 => by
-    rw [hs5]; exact lt_of_lt_of_le (lt_min (by rw [← hs5]; exact c6 _ _ _ _ _ h1 h2 h3 h4 (Or.inl
-      rfl))
-      (by rw [← hs5]; exact c6 _ _ _ _ _ h1 h2 h3 h4 (Or.inr rfl)))
-      (deltaX_concave_1 _ _ _ _ _ l5 u5 x5 (by rcases h2 with rfl|rfl <;> linarith) h5l h5h h5lt)
+    rw [hs5]
+    refine lt_of_lt_of_le (lt_min ?_ ?_)
+      (deltaX_concave_1 _ _ _ _ _ l5 u5 x5
+        (by rcases h2 with rfl | rfl <;> linarith) h5l h5h h5lt)
+    · rw [← hs5]
+      exact c6 _ _ _ _ _ h1 h2 h3 h4 (Or.inl rfl)
+    · rw [← hs5]
+      exact c6 _ _ _ _ _ h1 h2 h3 h4 (Or.inr rfl)
   have c4 : ∀ a1 a2 a3, (a1=l1∨a1=u1) → (a2=l2∨a2=u2) → (a3=l3∨a3=u3) → 0 < deltaX a1 a2 a3 x4 x5 x6
     := fun _ _ _ h1 h2 h3 => by
     rw [hs4]; exact lt_of_lt_of_le (lt_min (by rw [← hs4]; exact c5 _ _ _ _ h1 h2 h3 (Or.inl rfl))
@@ -480,18 +493,24 @@ theorem wing_deriv_pos_6d (k : Fin 6) (hk : k = 1 ∨ k = 2 ∨ k = 4 ∨ k = 5)
   rcases hk with rfl | rfl | rfl | rfl
   · exact h1_of x h0l h0h h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h hdel
   · have h := h1_of (permAct cOxIdx1 x) h0l h0h h2l h2h h1l h1h h3l h3h h5l h5h h4l h4h
-      (by change 0 < yOfX deltaX _ _ _ _ _ _; rw [(v4_perm_invariants cOxIdx1 (Or.inl rfl) x).1];
+      (by
+        change 0 < yOfX deltaX _ _ _ _ _ _
+        rw [(v4_perm_invariants cOxIdx1 (Or.inl rfl) x).1]
         exact hdel)
     rwa [restDerivTarget_perm_V4_all 1 cfgXll cOxIdx1 (Or.inl rfl) (hlm_p cOxIdx1 (Or.inl rfl)) x]
       at h
   · have h := h1_of (permAct cOxIdx2 x) h0l h0h h4l h4h h5l h5h h3l h3h h1l h1h h2l h2h
-      (by change 0 < yOfX deltaX _ _ _ _ _ _; rw [(v4_perm_invariants cOxIdx2 (Or.inr (Or.inl rfl))
-        x).1]; exact hdel)
+      (by
+        change 0 < yOfX deltaX _ _ _ _ _ _
+        rw [(v4_perm_invariants cOxIdx2 (Or.inr (Or.inl rfl)) x).1]
+        exact hdel)
     rwa [restDerivTarget_perm_V4_all 1 cfgXll cOxIdx2 (Or.inr (Or.inl rfl)) (hlm_p cOxIdx2 (Or.inr
       (Or.inl rfl))) x] at h
   · have h := h1_of (permAct cOxIdx3 x) h0l h0h h5l h5h h4l h4h h3l h3h h2l h2h h1l h1h
-      (by change 0 < yOfX deltaX _ _ _ _ _ _; rw [(v4_perm_invariants cOxIdx3 (Or.inr (Or.inr rfl))
-        x).1]; exact hdel)
+      (by
+        change 0 < yOfX deltaX _ _ _ _ _ _
+        rw [(v4_perm_invariants cOxIdx3 (Or.inr (Or.inr rfl)) x).1]
+        exact hdel)
     rwa [restDerivTarget_perm_V4_all 1 cfgXll cOxIdx3 (Or.inr (Or.inr rfl)) (hlm_p cOxIdx3 (Or.inr
       (Or.inr rfl))) x] at h
 
@@ -570,33 +589,38 @@ private theorem pin_4wings_xll_wkg {y1 y2 y3 y4 y5 y6 w1lo wHi : ℝ}
       (fun i hi => by rcases hi with rfl|rfl|rfl <;> simp only [vec6] <;> exact ⟨le_rfl, by
         linarith⟩)
       (fun z hz hz5 => by
-        rw [show z = vec6 y1 w1lo 2 y4 2 2 by funext i; have hzi := hz i; fin_cases i <;> first |
-          exact hz5 | (simp only [vec6] at hzi ⊢; linarith)]
+        rw [show z = vec6 y1 w1lo 2 y4 2 2 by
+          funext i
+          have hzi := hz i
+          fin_cases i <;> first | exact hz5 | (simp only [vec6] at hzi ⊢; linarith)]
         exact hbase)
   have s4 : ∀ z, (∀ i, vec6 y1 w1lo 2 y4 2 2 i ≤ z i ∧ z i ≤ vec6 y1 w1lo 2 y4 wHi wHi i) → 0 <
     restGamma4F cfgXll z :=
     pin1 4 (Or.inr (Or.inr (Or.inl rfl))) _ _ rfl rfl rfl rfl le_rfl hwhi
       (fun i hi => by rcases hi with rfl|rfl|rfl <;> simp only [vec6] <;> exact ⟨le_rfl, by
         linarith⟩)
-      (fun z hz hz4 => s5 z fun i => by have hzi := hz i; rcases (by fin_cases i <;> simp : i = 0 ∨
-        i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 ∨ i = 5) with rfl | rfl | rfl | rfl | rfl | rfl <;> (simp only
-        [vec6] at hz4 hzi ⊢; exact ⟨by linarith, by linarith⟩))
+      (fun z hz hz4 => s5 z fun i => by
+        have hzi := hz i
+        fin_cases i <;> simp only [vec6] at hzi ⊢ <;>
+          first | exact hzi | exact ⟨hzi.1, le_of_eq hz4⟩)
   have s2 : ∀ z, (∀ i, vec6 y1 w1lo 2 y4 2 2 i ≤ z i ∧ z i ≤ vec6 y1 w1lo wHi y4 wHi wHi i) → 0 <
     restGamma4F cfgXll z :=
     pin1 2 (Or.inr (Or.inl rfl)) _ _ rfl rfl rfl rfl le_rfl hwhi
       (fun i hi => by rcases hi with rfl|rfl|rfl <;> simp only [vec6] <;> exact ⟨le_rfl, by
         linarith⟩)
-      (fun z hz hz2 => s4 z fun i => by have hzi := hz i; rcases (by fin_cases i <;> simp : i = 0 ∨
-        i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 ∨ i = 5) with rfl | rfl | rfl | rfl | rfl | rfl <;> (simp only
-        [vec6] at hz2 hzi ⊢; exact ⟨by linarith, by linarith⟩))
+      (fun z hz hz2 => s4 z fun i => by
+        have hzi := hz i
+        fin_cases i <;> simp only [vec6] at hzi ⊢ <;>
+          first | exact hzi | exact ⟨hzi.1, le_of_eq hz2⟩)
   have s1 : ∀ z, (∀ i, vec6 y1 w1lo 2 y4 2 2 i ≤ z i ∧ z i ≤ vec6 y1 wHi wHi y4 wHi wHi i) → 0 <
     restGamma4F cfgXll z :=
     pin1 1 (Or.inl rfl) _ _ rfl rfl rfl rfl le_rfl le_rfl
       (fun i hi => by rcases hi with rfl|rfl|rfl <;> simp only [vec6] <;> exact ⟨le_rfl, by
         linarith⟩)
-      (fun z hz hz1 => s2 z fun i => by have hzi := hz i; rcases (by fin_cases i <;> simp : i = 0 ∨
-        i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 ∨ i = 5) with rfl | rfl | rfl | rfl | rfl | rfl <;> (simp only
-        [vec6] at hz1 hzi ⊢; exact ⟨by linarith, by linarith⟩))
+      (fun z hz hz1 => s2 z fun i => by
+        have hzi := hz i
+        fin_cases i <;> simp only [vec6] at hzi ⊢ <;>
+          first | exact hzi | exact ⟨hzi.1, le_of_eq hz1⟩)
   have hfin := s1 (vec6 y1 y2 y3 y4 y5 y6) fun i => by fin_cases i <;> simp only [vec6] <;> exact
     ⟨by linarith, by linarith⟩
   rwa [restGamma4F_cfgXll_eq] at hfin

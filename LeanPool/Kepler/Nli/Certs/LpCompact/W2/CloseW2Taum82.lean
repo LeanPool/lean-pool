@@ -113,14 +113,22 @@ private theorem euler82_LL_of_box (b : CBox6) (sp : List (Fin 6 × Fin 6)) (t : 
     199⟩ ⟨(-23 : Int), 199⟩ ⟨(-3 : Int), 49⟩ ⟨(-53 : Int), 199⟩ ⟨(-53 : Int), 199⟩) none b
     (fun x hx => by obtain ⟨h0, h1, h2, _, _, _⟩ := hb x hx; exact ⟨by linarith, by linarith, by
       linarith⟩)
-    (fun x hx => by obtain ⟨h0, h1, _, _, _, h5⟩ := hb x hx; exact upsX_pos_tri (by linarith) (by
-      linarith) (by linarith) (by linarith) (by linarith) (by linarith))
-    (fun x hx => by obtain ⟨_, h1, h2, h3, _, _⟩ := hb x hx; exact upsX_pos_tri (by linarith) (by
-      linarith) (by linarith) (by linarith) (by linarith) (by linarith))
-    (fun x hx => by obtain ⟨h0, _, h2, _, h4, _⟩ := hb x hx; exact upsX_pos_tri (by linarith) (by
-      linarith) (by linarith) (by linarith) (by linarith) (by linarith))
-    (fun x hx => by obtain ⟨h0, h1, h2, h3, h4, h5⟩ := hb x hx; exact twoEulerAY_pos_wide h0 h1 h2
-      ⟨by linarith, by linarith⟩ ⟨h4.1, by linarith⟩ ⟨h5.1, by linarith⟩)
+    (fun x hx => by
+      obtain ⟨h0, h1, _, _, _, h5⟩ := hb x hx
+      exact upsX_pos_tri (by linarith) (by linarith) (by linarith)
+        (by linarith) (by linarith) (by linarith))
+    (fun x hx => by
+      obtain ⟨_, h1, h2, h3, _, _⟩ := hb x hx
+      exact upsX_pos_tri (by linarith) (by linarith) (by linarith)
+        (by linarith) (by linarith) (by linarith))
+    (fun x hx => by
+      obtain ⟨h0, _, h2, _, h4, _⟩ := hb x hx
+      exact upsX_pos_tri (by linarith) (by linarith) (by linarith)
+        (by linarith) (by linarith) (by linarith))
+    (fun x hx => by
+      obtain ⟨h0, h1, h2, h3, h4, h5⟩ := hb x hx
+      exact twoEulerAY_pos_wide h0 h1 h2
+        ⟨by linarith, by linarith⟩ ⟨h4.1, by linarith⟩ ⟨h5.1, by linarith⟩)
     sp t hchk _ hmem hsym trivial
   unfold eulerTaumTarget at hp
   simp only [Fin.sum_univ_six, vec6, qrToQ_def] at hp
@@ -140,14 +148,22 @@ private theorem euler82_LH_of_box (b : CBox6) (sp : List (Fin 6 × Fin 6)) (t : 
     199⟩ ⟨(-23 : Int), 199⟩ ⟨(-3 : Int), 49⟩ ⟨(-53 : Int), 199⟩ ⟨(-53 : Int), 199⟩) none b
     (fun x hx => by obtain ⟨h0, h1, h2, _, _, _⟩ := hb x hx; exact ⟨by linarith, by linarith, by
       linarith⟩)
-    (fun x hx => by obtain ⟨h0, h1, _, _, _, h5⟩ := hb x hx; exact upsX_pos_tri (by linarith) (by
-      linarith) (by linarith) (by linarith) (by linarith) (by linarith))
-    (fun x hx => by obtain ⟨_, h1, h2, h3, _, _⟩ := hb x hx; exact upsX_pos_tri (by linarith) (by
-      linarith) (by linarith) (by linarith) (by linarith) (by linarith))
-    (fun x hx => by obtain ⟨h0, _, h2, _, h4, _⟩ := hb x hx; exact upsX_pos_tri (by linarith) (by
-      linarith) (by linarith) (by linarith) (by linarith) (by linarith))
-    (fun x hx => by obtain ⟨h0, h1, h2, h3, h4, h5⟩ := hb x hx; exact twoEulerAY_pos_wide h0 h1 h2
-      ⟨by linarith, by linarith⟩ ⟨h4.1, by linarith⟩ ⟨h5.1, by linarith⟩)
+    (fun x hx => by
+      obtain ⟨h0, h1, _, _, _, h5⟩ := hb x hx
+      exact upsX_pos_tri (by linarith) (by linarith) (by linarith)
+        (by linarith) (by linarith) (by linarith))
+    (fun x hx => by
+      obtain ⟨_, h1, h2, h3, _, _⟩ := hb x hx
+      exact upsX_pos_tri (by linarith) (by linarith) (by linarith)
+        (by linarith) (by linarith) (by linarith))
+    (fun x hx => by
+      obtain ⟨h0, _, h2, _, h4, _⟩ := hb x hx
+      exact upsX_pos_tri (by linarith) (by linarith) (by linarith)
+        (by linarith) (by linarith) (by linarith))
+    (fun x hx => by
+      obtain ⟨h0, h1, h2, h3, h4, h5⟩ := hb x hx
+      exact twoEulerAY_pos_wide h0 h1 h2
+        ⟨by linarith, by linarith⟩ ⟨h4.1, by linarith⟩ ⟨h5.1, by linarith⟩)
     sp t hchk _ hmem hsym trivial
   unfold eulerTaumTarget at hp
   simp only [Fin.sum_univ_six, vec6, qrToQ_def] at hp
@@ -167,14 +183,22 @@ private theorem euler82_HH_of_box (b : CBox6) (sp : List (Fin 6 × Fin 6)) (t : 
     199⟩ ⟨(-23 : Int), 199⟩ ⟨(-3 : Int), 49⟩ ⟨(-53 : Int), 199⟩ ⟨(-53 : Int), 199⟩) none b
     (fun x hx => by obtain ⟨h0, h1, h2, _, _, _⟩ := hb x hx; exact ⟨by linarith, by linarith, by
       linarith⟩)
-    (fun x hx => by obtain ⟨h0, h1, _, _, _, h5⟩ := hb x hx; exact upsX_pos_tri (by linarith) (by
-      linarith) (by linarith) (by linarith) (by linarith) (by linarith))
-    (fun x hx => by obtain ⟨_, h1, h2, h3, _, _⟩ := hb x hx; exact upsX_pos_tri (by linarith) (by
-      linarith) (by linarith) (by linarith) (by linarith) (by linarith))
-    (fun x hx => by obtain ⟨h0, _, h2, _, h4, _⟩ := hb x hx; exact upsX_pos_tri (by linarith) (by
-      linarith) (by linarith) (by linarith) (by linarith) (by linarith))
-    (fun x hx => by obtain ⟨h0, h1, h2, h3, h4, h5⟩ := hb x hx; exact twoEulerAY_pos_wide h0 h1 h2
-      ⟨by linarith, by linarith⟩ ⟨h4.1, by linarith⟩ ⟨h5.1, by linarith⟩)
+    (fun x hx => by
+      obtain ⟨h0, h1, _, _, _, h5⟩ := hb x hx
+      exact upsX_pos_tri (by linarith) (by linarith) (by linarith)
+        (by linarith) (by linarith) (by linarith))
+    (fun x hx => by
+      obtain ⟨_, h1, h2, h3, _, _⟩ := hb x hx
+      exact upsX_pos_tri (by linarith) (by linarith) (by linarith)
+        (by linarith) (by linarith) (by linarith))
+    (fun x hx => by
+      obtain ⟨h0, _, h2, _, h4, _⟩ := hb x hx
+      exact upsX_pos_tri (by linarith) (by linarith) (by linarith)
+        (by linarith) (by linarith) (by linarith))
+    (fun x hx => by
+      obtain ⟨h0, h1, h2, h3, h4, h5⟩ := hb x hx
+      exact twoEulerAY_pos_wide h0 h1 h2
+        ⟨by linarith, by linarith⟩ ⟨h4.1, by linarith⟩ ⟨h5.1, by linarith⟩)
     sp t hchk _ hmem hsym trivial
   unfold eulerTaumTarget at hp
   simp only [Fin.sum_univ_six, vec6, qrToQ_def] at hp
@@ -264,12 +288,21 @@ private theorem s7_82_face_252_LL {y1 y2 y3 y4 y5 y6 : ℝ}
         ⟨(-23 : Int), 199⟩ ⟨(-3 : Int), 49⟩ ⟨(-53 : Int), 199⟩ ⟨(-53 : Int), 199⟩)] none [(1, 2)] b
         t = true →
       (tBox b).mem x → 0 < F82 y1 y2 y3 y4 y5 y6 := fun b t hok hchk hmem => euler82_LL_of_box b
-        [(1, 2)] t hok hchk hmem (fun p hp => by simp at hp; subst hp; exact h23)
+        [(1, 2)] t hok hchk hmem (fun p hp => by
+          simp only [List.mem_singleton] at hp
+          subst hp
+          exact h23)
   exact hrun box_nliLp_8248508703_face_3d_252_LL tree_nliLp_8248508703_face_3d_252_LL (by decide)
     cert_nliLp_8248508703_face_3d_252_LL fun i => by
-    fin_cases i <;> (dsimp [x, box_nliLp_8248508703_face_3d_252_LL, tBox, vec6]; simp only
-      [qrToQ_def]; norm_num); exact ⟨hb1.1, hb1.2⟩; exact ⟨hb2.1, hb2.2⟩; exact ⟨hb3.1, hb3.2⟩;
-      exact ⟨hb4.1, hb4.2⟩; exact ⟨hb5.1, hb5.2⟩; exact ⟨hb6.1, hb6.2⟩
+    fin_cases i <;>
+      (dsimp [x, box_nliLp_8248508703_face_3d_252_LL, tBox, vec6];
+        simp only [qrToQ_def]; norm_num)
+    · exact ⟨hb1.1, hb1.2⟩
+    · exact ⟨hb2.1, hb2.2⟩
+    · exact ⟨hb3.1, hb3.2⟩
+    · exact ⟨hb4.1, hb4.2⟩
+    · exact ⟨hb5.1, hb5.2⟩
+    · exact ⟨hb6.1, hb6.2⟩
 
 private theorem s8_82_face_252_LH {y1 y2 y3 y4 y5 y6 : ℝ}
     (hb1 : 2 ≤ y1 ∧ y1 ≤ 63 / 25) (hb2 : 2 ≤ y2 ∧ y2 ≤ 63 / 25)
@@ -286,14 +319,26 @@ private theorem s8_82_face_252_LH {y1 y2 y3 y4 y5 y6 : ℝ}
   by_cases hc_0_8341 : y1 ≤ (113 / 50 : ℝ)
   · exact hrun box_nliLp_8248508703_face_3d_252_LH_s0 tree_nliLp_8248508703_face_3d_252_LH_s0 (by
     decide) cert_nliLp_8248508703_face_3d_252_LH_s0 fun i => by
-      fin_cases i <;> (dsimp [x, box_nliLp_8248508703_face_3d_252_LH_s0, tBox, vec6]; simp only
-        [qrToQ_def]; norm_num); exact ⟨hb1.1, hc_0_8341⟩; exact ⟨hb2.1, hb2.2⟩; exact ⟨hb3.1,
-        hb3.2⟩; exact ⟨hb4.1, hb4.2⟩; exact ⟨hb5.1, hb5.2⟩; exact ⟨hb6.1, hb6.2⟩
+      fin_cases i <;>
+        (dsimp [x, box_nliLp_8248508703_face_3d_252_LH_s0, tBox, vec6];
+          simp only [qrToQ_def]; norm_num)
+      · exact ⟨hb1.1, hc_0_8341⟩
+      · exact ⟨hb2.1, hb2.2⟩
+      · exact ⟨hb3.1, hb3.2⟩
+      · exact ⟨hb4.1, hb4.2⟩
+      · exact ⟨hb5.1, hb5.2⟩
+      · exact ⟨hb6.1, hb6.2⟩
   · exact hrun box_nliLp_8248508703_face_3d_252_LH_s1 tree_nliLp_8248508703_face_3d_252_LH_s1 (by
     decide) cert_nliLp_8248508703_face_3d_252_LH_s1 fun i => by
-      fin_cases i <;> (dsimp [x, box_nliLp_8248508703_face_3d_252_LH_s1, tBox, vec6]; simp only
-        [qrToQ_def]; norm_num); exact ⟨le_of_not_ge hc_0_8341, hb1.2⟩; exact ⟨hb2.1, hb2.2⟩; exact
-        ⟨hb3.1, hb3.2⟩; exact ⟨hb4.1, hb4.2⟩; exact ⟨hb5.1, hb5.2⟩; exact ⟨hb6.1, hb6.2⟩
+      fin_cases i <;>
+        (dsimp [x, box_nliLp_8248508703_face_3d_252_LH_s1, tBox, vec6];
+          simp only [qrToQ_def]; norm_num)
+      · exact ⟨le_of_not_ge hc_0_8341, hb1.2⟩
+      · exact ⟨hb2.1, hb2.2⟩
+      · exact ⟨hb3.1, hb3.2⟩
+      · exact ⟨hb4.1, hb4.2⟩
+      · exact ⟨hb5.1, hb5.2⟩
+      · exact ⟨hb6.1, hb6.2⟩
 
 private theorem s9_82_face_252_HH {y1 y2 y3 y4 y5 y6 : ℝ}
     (hb1 : 2 ≤ y1 ∧ y1 ≤ 63 / 25) (hb2 : 2 ≤ y2 ∧ y2 ≤ 63 / 25)
@@ -306,12 +351,21 @@ private theorem s9_82_face_252_HH {y1 y2 y3 y4 y5 y6 : ℝ}
         ⟨(-23 : Int), 199⟩ ⟨(-3 : Int), 49⟩ ⟨(-53 : Int), 199⟩ ⟨(-53 : Int), 199⟩)] none [(1, 2)] b
         t = true →
       (tBox b).mem x → 0 < F82 y1 y2 y3 y4 y5 y6 := fun b t hok hchk hmem => euler82_HH_of_box b
-        [(1, 2)] t hok hchk hmem (fun p hp => by simp at hp; subst hp; exact h23)
+        [(1, 2)] t hok hchk hmem (fun p hp => by
+          simp only [List.mem_singleton] at hp
+          subst hp
+          exact h23)
   exact hrun box_nliLp_8248508703_face_3d_252_HH tree_nliLp_8248508703_face_3d_252_HH (by decide)
     cert_nliLp_8248508703_face_3d_252_HH fun i => by
-    fin_cases i <;> (dsimp [x, box_nliLp_8248508703_face_3d_252_HH, tBox, vec6]; simp only
-      [qrToQ_def]; norm_num); exact ⟨hb1.1, hb1.2⟩; exact ⟨hb2.1, hb2.2⟩; exact ⟨hb3.1, hb3.2⟩;
-      exact ⟨hb4.1, hb4.2⟩; exact ⟨hb5.1, hb5.2⟩; exact ⟨hb6.1, hb6.2⟩
+    fin_cases i <;>
+      (dsimp [x, box_nliLp_8248508703_face_3d_252_HH, tBox, vec6];
+        simp only [qrToQ_def]; norm_num)
+    · exact ⟨hb1.1, hb1.2⟩
+    · exact ⟨hb2.1, hb2.2⟩
+    · exact ⟨hb3.1, hb3.2⟩
+    · exact ⟨hb4.1, hb4.2⟩
+    · exact ⟨hb5.1, hb5.2⟩
+    · exact ⟨hb6.1, hb6.2⟩
 
 private theorem s10_82_face_s8_LL {y1 y2 y3 y4 y5 y6 : ℝ}
     (hb1 : 2 ≤ y1 ∧ y1 ≤ 63 / 25) (hb2 : 2 ≤ y2 ∧ y2 ≤ 63 / 25)
@@ -325,24 +379,45 @@ private theorem s10_82_face_s8_LL {y1 y2 y3 y4 y5 y6 : ℝ}
         ⟨(-23 : Int), 199⟩ ⟨(-3 : Int), 49⟩ ⟨(-53 : Int), 199⟩ ⟨(-53 : Int), 199⟩)] none [(1, 2)] b
         t = true →
       (tBox b).mem x → 0 < F82 y1 y2 y3 y4 y5 y6 := fun b t hok hchk hmem => euler82_LL_of_box b
-        [(1, 2)] t hok hchk hmem (fun p hp => by simp at hp; subst hp; exact h23)
+        [(1, 2)] t hok hchk hmem (fun p hp => by
+          simp only [List.mem_singleton] at hp
+          subst hp
+          exact h23)
   by_cases hc_0_1296 : y1 ≤ (113 / 50 : ℝ)
   · by_cases hc_1_6057 : y2 ≤ (113 / 50 : ℝ)
     · exact hrun box_nliLp_8248508703_face_3d_s8_LL_s0 tree_nliLp_8248508703_face_3d_s8_LL_s0 (by
       decide) cert_nliLp_8248508703_face_3d_s8_LL_s0 fun i => by
-        fin_cases i <;> (dsimp [x, box_nliLp_8248508703_face_3d_s8_LL_s0, tBox, vec6]; simp only
-          [qrToQ_def]; norm_num); exact ⟨hb1.1, hc_0_1296⟩; exact ⟨hb2.1, hc_1_6057⟩; exact ⟨hb3.1,
-          hb3.2⟩; exact ⟨hb4.1, hb4.2⟩; exact ⟨hb5.1, hb5.2⟩; exact ⟨hb6.1, hb6.2⟩
+        fin_cases i <;>
+          (dsimp [x, box_nliLp_8248508703_face_3d_s8_LL_s0, tBox, vec6];
+            simp only [qrToQ_def]; norm_num)
+        · exact ⟨hb1.1, hc_0_1296⟩
+        · exact ⟨hb2.1, hc_1_6057⟩
+        · exact ⟨hb3.1, hb3.2⟩
+        · exact ⟨hb4.1, hb4.2⟩
+        · exact ⟨hb5.1, hb5.2⟩
+        · exact ⟨hb6.1, hb6.2⟩
     · exact hrun box_nliLp_8248508703_face_3d_s8_LL_s1 tree_nliLp_8248508703_face_3d_s8_LL_s1 (by
       decide) cert_nliLp_8248508703_face_3d_s8_LL_s1 fun i => by
-        fin_cases i <;> (dsimp [x, box_nliLp_8248508703_face_3d_s8_LL_s1, tBox, vec6]; simp only
-          [qrToQ_def]; norm_num); exact ⟨hb1.1, hc_0_1296⟩; exact ⟨le_of_not_ge hc_1_6057, hb2.2⟩;
-          exact ⟨hb3.1, hb3.2⟩; exact ⟨hb4.1, hb4.2⟩; exact ⟨hb5.1, hb5.2⟩; exact ⟨hb6.1, hb6.2⟩
+        fin_cases i <;>
+          (dsimp [x, box_nliLp_8248508703_face_3d_s8_LL_s1, tBox, vec6];
+            simp only [qrToQ_def]; norm_num)
+        · exact ⟨hb1.1, hc_0_1296⟩
+        · exact ⟨le_of_not_ge hc_1_6057, hb2.2⟩
+        · exact ⟨hb3.1, hb3.2⟩
+        · exact ⟨hb4.1, hb4.2⟩
+        · exact ⟨hb5.1, hb5.2⟩
+        · exact ⟨hb6.1, hb6.2⟩
   · exact hrun box_nliLp_8248508703_face_3d_s8_LL_s2 tree_nliLp_8248508703_face_3d_s8_LL_s2 (by
     decide) cert_nliLp_8248508703_face_3d_s8_LL_s2 fun i => by
-      fin_cases i <;> (dsimp [x, box_nliLp_8248508703_face_3d_s8_LL_s2, tBox, vec6]; simp only
-        [qrToQ_def]; norm_num); exact ⟨le_of_not_ge hc_0_1296, hb1.2⟩; exact ⟨hb2.1, hb2.2⟩; exact
-        ⟨hb3.1, hb3.2⟩; exact ⟨hb4.1, hb4.2⟩; exact ⟨hb5.1, hb5.2⟩; exact ⟨hb6.1, hb6.2⟩
+      fin_cases i <;>
+        (dsimp [x, box_nliLp_8248508703_face_3d_s8_LL_s2, tBox, vec6];
+          simp only [qrToQ_def]; norm_num)
+      · exact ⟨le_of_not_ge hc_0_1296, hb1.2⟩
+      · exact ⟨hb2.1, hb2.2⟩
+      · exact ⟨hb3.1, hb3.2⟩
+      · exact ⟨hb4.1, hb4.2⟩
+      · exact ⟨hb5.1, hb5.2⟩
+      · exact ⟨hb6.1, hb6.2⟩
 
 private theorem s11_82_face_s8_LH {y1 y2 y3 y4 y5 y6 : ℝ}
     (hb1 : 2 ≤ y1 ∧ y1 ≤ 63 / 25) (hb2 : 2 ≤ y2 ∧ y2 ≤ 63 / 25)
@@ -359,9 +434,15 @@ private theorem s11_82_face_s8_LH {y1 y2 y3 y4 y5 y6 : ℝ}
         t hok hchk hmem (fun _ h => by cases h)
   exact hrun box_nliLp_8248508703_face_3d_s8_LH tree_nliLp_8248508703_face_3d_s8_LH (by decide)
     cert_nliLp_8248508703_face_3d_s8_LH fun i => by
-    fin_cases i <;> (dsimp [x, box_nliLp_8248508703_face_3d_s8_LH, tBox, vec6]; simp only
-      [qrToQ_def]; norm_num); exact ⟨hb1.1, hb1.2⟩; exact ⟨hb2.1, hb2.2⟩; exact ⟨hb3.1, hb3.2⟩;
-      exact ⟨hb4.1, hb4.2⟩; exact ⟨hb5.1, hb5.2⟩; exact ⟨hb6.1, hb6.2⟩
+    fin_cases i <;>
+      (dsimp [x, box_nliLp_8248508703_face_3d_s8_LH, tBox, vec6];
+        simp only [qrToQ_def]; norm_num)
+    · exact ⟨hb1.1, hb1.2⟩
+    · exact ⟨hb2.1, hb2.2⟩
+    · exact ⟨hb3.1, hb3.2⟩
+    · exact ⟨hb4.1, hb4.2⟩
+    · exact ⟨hb5.1, hb5.2⟩
+    · exact ⟨hb6.1, hb6.2⟩
 
 private theorem s12_82_face_s8_HH {y1 y2 y3 y4 y5 y6 : ℝ}
     (hb1 : 2 ≤ y1 ∧ y1 ≤ 63 / 25) (hb2 : 2 ≤ y2 ∧ y2 ≤ 63 / 25)
@@ -375,12 +456,21 @@ private theorem s12_82_face_s8_HH {y1 y2 y3 y4 y5 y6 : ℝ}
         ⟨(-23 : Int), 199⟩ ⟨(-3 : Int), 49⟩ ⟨(-53 : Int), 199⟩ ⟨(-53 : Int), 199⟩)] none [(1, 2)] b
         t = true →
       (tBox b).mem x → 0 < F82 y1 y2 y3 y4 y5 y6 := fun b t hok hchk hmem => euler82_HH_of_box b
-        [(1, 2)] t hok hchk hmem (fun p hp => by simp at hp; subst hp; exact h23)
+        [(1, 2)] t hok hchk hmem (fun p hp => by
+          simp only [List.mem_singleton] at hp
+          subst hp
+          exact h23)
   exact hrun box_nliLp_8248508703_face_3d_s8_HH tree_nliLp_8248508703_face_3d_s8_HH (by decide)
     cert_nliLp_8248508703_face_3d_s8_HH fun i => by
-    fin_cases i <;> (dsimp [x, box_nliLp_8248508703_face_3d_s8_HH, tBox, vec6]; simp only
-      [qrToQ_def]; norm_num); exact ⟨hb1.1, hb1.2⟩; exact ⟨hb2.1, hb2.2⟩; exact ⟨hb3.1, hb3.2⟩;
-      exact ⟨hb4.1, hb4.2⟩; exact ⟨hb5.1, hb5.2⟩; exact ⟨hb6.1, hb6.2⟩
+    fin_cases i <;>
+      (dsimp [x, box_nliLp_8248508703_face_3d_s8_HH, tBox, vec6];
+        simp only [qrToQ_def]; norm_num)
+    · exact ⟨hb1.1, hb1.2⟩
+    · exact ⟨hb2.1, hb2.2⟩
+    · exact ⟨hb3.1, hb3.2⟩
+    · exact ⟨hb4.1, hb4.2⟩
+    · exact ⟨hb5.1, hb5.2⟩
+    · exact ⟨hb6.1, hb6.2⟩
 
 
 theorem lpW2_8248508703 : lpIneqStatement_075 := by
@@ -469,8 +559,8 @@ theorem lpW2_8248508703 : lpIneqStatement_075 := by
         0 < F82 a1 a2 a3 sqrt8 2 2 := fun a1 a2 a3 h1 h2 h3 => by
       by_cases h23 : a2 ≤ a3
       · exact s10_82_face_s8_LL h1 h2 h3 hs8_b ⟨le_rfl, le_rfl⟩ ⟨le_rfl, le_rfl⟩ h23
-      · rw [← F82_sym]; exact s10_82_face_s8_LL h1 h3 h2 hs8_b ⟨le_rfl, le_rfl⟩ ⟨le_rfl, le_rfl⟩
-        (le_of_not_ge h23)
+      · rw [← F82_sym]
+        exact s10_82_face_s8_LL h1 h3 h2 hs8_b ⟨le_rfl, le_rfl⟩ ⟨le_rfl, le_rfl⟩ (le_of_not_ge h23)
     have h_LH : ∀ a1 a2 a3 : ℝ, (2 ≤ a1 ∧ a1 ≤ 63 / 25) → (2 ≤ a2 ∧ a2 ≤ 63 / 25) → (2 ≤ a3 ∧ a3 ≤
       63 / 25) →
         0 < F82 a1 a2 a3 sqrt8 2 (63 / 25) := fun a1 a2 a3 h1 h2 h3 =>
@@ -480,8 +570,8 @@ theorem lpW2_8248508703 : lpIneqStatement_075 := by
         0 < F82 a1 a2 a3 sqrt8 (63 / 25) (63 / 25) := fun a1 a2 a3 h1 h2 h3 => by
       by_cases h23 : a2 ≤ a3
       · exact s12_82_face_s8_HH h1 h2 h3 hs8_b ⟨le_rfl, le_rfl⟩ ⟨le_rfl, le_rfl⟩ h23
-      · rw [← F82_sym]; exact s12_82_face_s8_HH h1 h3 h2 hs8_b ⟨le_rfl, le_rfl⟩ ⟨le_rfl, le_rfl⟩
-        (le_of_not_ge h23)
+      · rw [← F82_sym]
+        exact s12_82_face_s8_HH h1 h3 h2 hs8_b ⟨le_rfl, le_rfl⟩ ⟨le_rfl, le_rfl⟩ (le_of_not_ge h23)
     intro a1 a2 a3 a5 a6 h1 h2 h3 h5 h6
     refine hred_y5 a1 a2 a3 sqrt8 a5 a6 h1 h2 h3 ⟨by linarith [hs8_b.1], by linarith [hs8_b.2]⟩ h5
       h6

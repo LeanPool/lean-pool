@@ -238,8 +238,9 @@ theorem eval_g3fun_tree (lmY1 : Bool) (cC : OxI.QR) (sym : SymGroupKind)
       · cases ho
   have h := gamma3f_tree_sound_g3analytic lmY1 ⟨(1 : Int), 124⟩ cC [.eta126Gt] [] sym box tree hok
     (fun _ => restBoxDom_of_rat h0l hlo)
-    (fun y hy => by simp only [tBox] at hy; exact ⟨by linarith [(hy 0).1, hlo 0], by linarith [(hy
-      1).1, hlo 1], by linarith [(hy 5).1, hlo 5]⟩)
+    (fun y hy => ⟨lt_of_lt_of_le (by norm_num) (le_trans (hlo 0) (hy 0).1),
+      lt_of_lt_of_le (by norm_num) (le_trans (hlo 1) (hy 1).1),
+      lt_of_lt_of_le (by norm_num) (le_trans (hlo 5) (hy 5).1)⟩)
     (fun y hy hact => by
       have hnot : ¬ (eta_y (y 0) (y 1) (y 5) ^ 2 > 1.34 ^ 2) := hact.1 .eta126Gt (by simp)
       have hle : eta_y (y 0) (y 1) (y 5) ^ 2 ≤ 1.34 ^ 2 := le_of_not_gt hnot
@@ -269,8 +270,8 @@ theorem eval_g3fun_tree (lmY1 : Bool) (cC : OxI.QR) (sym : SymGroupKind)
     rw [hsubDih] at hFp
     simp only [tBox] at hx
     have heq := g3Fun_eq_gamma3fTarget lmY1 (qrToQ cC : ℝ) x
-      (by linarith [(hx 0).1, hlo 0]) (by linarith [(hx 1).1, hlo 1]) (by linarith [(hx 5).1, hlo
-        5])
+      (by linarith [(hx 0).1, hlo 0]) (by linarith [(hx 1).1, hlo 1])
+      (by linarith [(hx 5).1, hlo 5])
       (hlm0 x hx) (le_trans (hx 1).2 hlm1) (le_trans (hx 5).2 hlm5)
     exact Or.inl (by linarith)
   · simp only [List.mem_singleton] at hcg; subst hcg; exact Or.inr hcgp
@@ -358,8 +359,11 @@ theorem sh_g3fun_lo_202 (y1 y2 y6 : ℝ)
       norm_num)
     (fun i => by fin_cases i <;> (unfold g3fun_m1_lo_202_box vec6; simp only [qrToQ_def]) <;>
       norm_num)
-    (fun y hy => by have := (hy 0).2; simp only [tBox, g3fun_m1_lo_202_box, vec6, tQR_toQ_toR] at
-      this; norm_num at this; simp only [↓reduceIte]; linarith [two_h0_eq])
+    (fun y hy => by
+      have hb := (hy 0).2
+      simp only [tBox, g3fun_m1_lo_202_box, vec6, tQR_toQ_toR] at hb
+      norm_num at hb
+      simp only [↓reduceIte]; linarith [two_h0_eq])
     (by unfold g3fun_m1_lo_202_box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
     (by unfold g3fun_m1_lo_202_box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
     (vec6 y1 y2 2 2 2 y6) hx hdom
@@ -388,8 +392,11 @@ theorem sh_g3fun_md_202 (y1 y2 y6 : ℝ)
         norm_num)
       (fun i => by fin_cases i <;> (unfold g3fun_m1_md_202_box vec6; simp only [qrToQ_def]) <;>
         norm_num)
-      (fun y hy => by have := (hy 0).2; simp only [tBox, g3fun_m1_md_202_box, vec6, tQR_toQ_toR] at
-        this; norm_num at this; simp only [↓reduceIte]; linarith [two_h0_eq])
+      (fun y hy => by
+        have hb := (hy 0).2
+        simp only [tBox, g3fun_m1_md_202_box, vec6, tQR_toQ_toR] at hb
+        norm_num at hb
+        simp only [↓reduceIte]; linarith [two_h0_eq])
       (by unfold g3fun_m1_md_202_box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
       (by unfold g3fun_m1_md_202_box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
       (vec6 y1 y2 2 2 2 y6) hx hdom
@@ -408,8 +415,12 @@ theorem sh_g3fun_md_202 (y1 y2 y6 : ℝ)
         norm_num)
       (fun i => by fin_cases i <;> (unfold g3fun_m0_md_202_box vec6; simp only [qrToQ_def]) <;>
         norm_num)
-      (fun y hy => by have := (hy 0).1; simp only [tBox, g3fun_m0_md_202_box, vec6, tQR_toQ_toR] at
-        this; norm_num at this; simp only [Bool.false_eq_true, ↓reduceIte]; linarith [two_h0_eq])
+      (fun y hy => by
+        have h := (hy 0).1
+        simp only [tBox, g3fun_m0_md_202_box, vec6, tQR_toQ_toR] at h
+        norm_num at h
+        simp only [Bool.false_eq_true, ↓reduceIte]
+        linarith [two_h0_eq])
       (by unfold g3fun_m0_md_202_box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
       (by unfold g3fun_m0_md_202_box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
       (vec6 y1 y2 2 2 2 y6) hx hdom
@@ -435,8 +446,12 @@ theorem sh_g3fun_hi_202 (y1 y2 y6 : ℝ)
       norm_num)
     (fun i => by fin_cases i <;> (unfold g3fun_m0_hi_202_box vec6; simp only [qrToQ_def]) <;>
       norm_num)
-    (fun y hy => by have := (hy 0).1; simp only [tBox, g3fun_m0_hi_202_box, vec6, tQR_toQ_toR] at
-      this; norm_num at this; simp only [Bool.false_eq_true, ↓reduceIte]; linarith [two_h0_eq])
+    (fun y hy => by
+      have h := (hy 0).1
+      simp only [tBox, g3fun_m0_hi_202_box, vec6, tQR_toQ_toR] at h
+      norm_num at h
+      simp only [Bool.false_eq_true, ↓reduceIte]
+      linarith [two_h0_eq])
     (by unfold g3fun_m0_hi_202_box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
     (by unfold g3fun_m0_hi_202_box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
     (vec6 y1 y2 2 2 2 y6) hx hdom
@@ -465,8 +480,11 @@ theorem sh_g3fun_md2008 (y1 y2 y6 : ℝ)
         norm_num)
       (fun i => by fin_cases i <;> (unfold g3fun_m1_md2008_box vec6; simp only [qrToQ_def]) <;>
         norm_num)
-      (fun y hy => by have := (hy 0).2; simp only [tBox, g3fun_m1_md2008_box, vec6, tQR_toQ_toR] at
-        this; norm_num at this; simp only [↓reduceIte]; linarith [two_h0_eq])
+      (fun y hy => by
+        have hb := (hy 0).2
+        simp only [tBox, g3fun_m1_md2008_box, vec6, tQR_toQ_toR] at hb
+        norm_num at hb
+        simp only [↓reduceIte]; linarith [two_h0_eq])
       (by unfold g3fun_m1_md2008_box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
       (by unfold g3fun_m1_md2008_box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
       (vec6 y1 y2 2 2 2 y6) hx hdom
@@ -485,8 +503,12 @@ theorem sh_g3fun_md2008 (y1 y2 y6 : ℝ)
         norm_num)
       (fun i => by fin_cases i <;> (unfold g3fun_m0_md2008_box vec6; simp only [qrToQ_def]) <;>
         norm_num)
-      (fun y hy => by have := (hy 0).1; simp only [tBox, g3fun_m0_md2008_box, vec6, tQR_toQ_toR] at
-        this; norm_num at this; simp only [Bool.false_eq_true, ↓reduceIte]; linarith [two_h0_eq])
+      (fun y hy => by
+        have h := (hy 0).1
+        simp only [tBox, g3fun_m0_md2008_box, vec6, tQR_toQ_toR] at h
+        norm_num at h
+        simp only [Bool.false_eq_true, ↓reduceIte]
+        linarith [two_h0_eq])
       (by unfold g3fun_m0_md2008_box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
       (by unfold g3fun_m0_md2008_box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
       (vec6 y1 y2 2 2 2 y6) hx hdom
@@ -513,8 +535,11 @@ theorem sh_g3fun_ge202 (y1 y2 y6 : ℝ)
         norm_num)
       (fun i => by fin_cases i <;> (unfold g3fun_m1_ge202_box vec6; simp only [qrToQ_def]) <;>
         norm_num)
-      (fun y hy => by have := (hy 0).2; simp only [tBox, g3fun_m1_ge202_box, vec6, tQR_toQ_toR] at
-        this; norm_num at this; simp only [↓reduceIte]; linarith [two_h0_eq])
+      (fun y hy => by
+        have hb := (hy 0).2
+        simp only [tBox, g3fun_m1_ge202_box, vec6, tQR_toQ_toR] at hb
+        norm_num at hb
+        simp only [↓reduceIte]; linarith [two_h0_eq])
       (by unfold g3fun_m1_ge202_box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
       (by unfold g3fun_m1_ge202_box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
       (vec6 y1 y2 2 2 2 y6) hx hdom
@@ -533,8 +558,12 @@ theorem sh_g3fun_ge202 (y1 y2 y6 : ℝ)
         norm_num)
       (fun i => by fin_cases i <;> (unfold g3fun_m0_ge202_box vec6; simp only [qrToQ_def]) <;>
         norm_num)
-      (fun y hy => by have := (hy 0).1; simp only [tBox, g3fun_m0_ge202_box, vec6, tQR_toQ_toR] at
-        this; norm_num at this; simp only [Bool.false_eq_true, ↓reduceIte]; linarith [two_h0_eq])
+      (fun y hy => by
+        have h := (hy 0).1
+        simp only [tBox, g3fun_m0_ge202_box, vec6, tQR_toQ_toR] at h
+        norm_num at h
+        simp only [Bool.false_eq_true, ↓reduceIte]
+        linarith [two_h0_eq])
       (by unfold g3fun_m0_ge202_box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
       (by unfold g3fun_m0_ge202_box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
       (vec6 y1 y2 2 2 2 y6) hx hdom
@@ -596,7 +625,7 @@ theorem eval_cosDih_gt_tree (ang : ℝ) (hang0 : 0 ≤ ang) (hangpi : ang ≤ Re
     (RestTreeGoal ([RestDagSpec.cosDih thr true].map RestDagSpec.target) cgs []) hok
     (fun _ => restBoxDom_of_rat h0l hlo)
     (tBox_pos_of_ge2 hlo) (tBox_del_of_wide8001 h0l h0h hlo hhi)
-    (fun s hs => by simp at hs; subst hs; trivial)
+    (fun s hs => by simp only [List.mem_singleton] at hs; subst hs; trivial)
     (fun _ _ hg => hg) hsym_cgs.toOn
     (fun F x y hFs hcgs _ _ _ hle hy => by
       simp only [List.map_cons, List.map_nil, List.cons.injEq, and_true] at hFs; subst F
@@ -653,8 +682,9 @@ theorem sh_dihY_gt_2089 (x : Fin 6 → ℝ)
         simp,
         by dsimp only [RestDagSpec.target] at hFp ⊢; rwa [cosDih_v4_inv_gt _ p hp z] at hFp⟩
     · simp only [List.mem_singleton] at hcg; subst hcg
-      exact Or.inr (Or.inl ⟨.rad2Lt2, List.mem_singleton.mpr rfl, by dsimp only [cornerGuardProp] at
-        hcgp ⊢; rwa [(v4_perm_invariants p hp z).2.1] at hcgp⟩)
+      exact Or.inr (Or.inl ⟨.rad2Lt2, List.mem_singleton.mpr rfl, by
+        dsimp only [cornerGuardProp] at hcgp ⊢
+        rwa [(v4_perm_invariants p hp z).2.1] at hcgp⟩)
     · cases ho
   have hr := eval_cosDih_gt_tree 2.089 (by norm_num) (by linarith [Real.pi_gt_three])
     ⟨(-9906409003457 : Int), 19999999999999⟩ hthr [.rad2Lt2] .v4
@@ -706,44 +736,51 @@ theorem sh_dihY_gt_107 (x : Fin 6 → ℝ)
         by dsimp only [RestDagSpec.target] at hFp ⊢; rwa [cosDih_v4_inv_gt _ p hp z] at hFp⟩
     · simp only [List.mem_cons, List.not_mem_nil, or_false] at hcg
       rcases hcg with rfl | rfl | rfl
-      · exact Or.inr (Or.inl ⟨.rad2Lt2, by simp, by dsimp only [cornerGuardProp] at hcgp ⊢; rwa
-        [(v4_perm_invariants p hp z).2.1] at hcgp⟩)
+      · exact Or.inr (Or.inl ⟨.rad2Lt2, by simp, by
+          dsimp only [cornerGuardProp] at hcgp ⊢
+          rwa [(v4_perm_invariants p hp z).2.1] at hcgp⟩)
       · rcases hp with rfl | rfl | rfl
         · exact Or.inr (Or.inl ⟨.eta135Gt, by simp, by
             change eta_y (z 0) (z 2) (z 4) ^ 2 > 1.34 ^ 2
             have : eta_y (permAct cOxIdx1 z 0) (permAct cOxIdx1 z 1) (permAct cOxIdx1 z 5) ^ 2 =
-                eta_y (z 0) (z 2) (z 4) ^ 2 := by unfold permAct cOxIdx1 vec6 eta_y etaY etaX upsX;
+                eta_y (z 0) (z 2) (z 4) ^ 2 := by
+                  unfold permAct cOxIdx1 vec6 eta_y etaY etaX upsX
                   ring_nf
             dsimp only [cornerGuardProp] at hcgp; linarith [hcgp]⟩)
         · exact Or.inr (Or.inl ⟨.eta135Gt, by simp, by
             change eta_y (z 0) (z 2) (z 4) ^ 2 > 1.34 ^ 2
             have : eta_y (permAct cOxIdx2 z 0) (permAct cOxIdx2 z 1) (permAct cOxIdx2 z 5) ^ 2 =
-                eta_y (z 0) (z 2) (z 4) ^ 2 := by unfold permAct cOxIdx2 vec6 eta_y etaY etaX upsX;
+                eta_y (z 0) (z 2) (z 4) ^ 2 := by
+                  unfold permAct cOxIdx2 vec6 eta_y etaY etaX upsX
                   ring_nf
             dsimp only [cornerGuardProp] at hcgp; linarith [hcgp]⟩)
         · exact Or.inr (Or.inl ⟨.eta126Gt, by simp, by
             change eta_y (z 0) (z 1) (z 5) ^ 2 > 1.34 ^ 2
             have : eta_y (permAct cOxIdx3 z 0) (permAct cOxIdx3 z 1) (permAct cOxIdx3 z 5) ^ 2 =
-                eta_y (z 0) (z 1) (z 5) ^ 2 := by unfold permAct cOxIdx3 vec6 eta_y etaY etaX upsX;
+                eta_y (z 0) (z 1) (z 5) ^ 2 := by
+                  unfold permAct cOxIdx3 vec6 eta_y etaY etaX upsX
                   ring_nf
             dsimp only [cornerGuardProp] at hcgp; linarith [hcgp]⟩)
       · rcases hp with rfl | rfl | rfl
         · exact Or.inr (Or.inl ⟨.eta126Gt, by simp, by
             change eta_y (z 0) (z 1) (z 5) ^ 2 > 1.34 ^ 2
             have : eta_y (permAct cOxIdx1 z 0) (permAct cOxIdx1 z 2) (permAct cOxIdx1 z 4) ^ 2 =
-                eta_y (z 0) (z 1) (z 5) ^ 2 := by unfold permAct cOxIdx1 vec6 eta_y etaY etaX upsX;
+                eta_y (z 0) (z 1) (z 5) ^ 2 := by
+                  unfold permAct cOxIdx1 vec6 eta_y etaY etaX upsX
                   ring_nf
             dsimp only [cornerGuardProp] at hcgp; linarith [hcgp]⟩)
         · exact Or.inr (Or.inl ⟨.eta126Gt, by simp, by
             change eta_y (z 0) (z 1) (z 5) ^ 2 > 1.34 ^ 2
             have : eta_y (permAct cOxIdx2 z 0) (permAct cOxIdx2 z 2) (permAct cOxIdx2 z 4) ^ 2 =
-                eta_y (z 0) (z 1) (z 5) ^ 2 := by unfold permAct cOxIdx2 vec6 eta_y etaY etaX upsX;
+                eta_y (z 0) (z 1) (z 5) ^ 2 := by
+                  unfold permAct cOxIdx2 vec6 eta_y etaY etaX upsX
                   ring_nf
             dsimp only [cornerGuardProp] at hcgp; linarith [hcgp]⟩)
         · exact Or.inr (Or.inl ⟨.eta135Gt, by simp, by
             change eta_y (z 0) (z 2) (z 4) ^ 2 > 1.34 ^ 2
             have : eta_y (permAct cOxIdx3 z 0) (permAct cOxIdx3 z 2) (permAct cOxIdx3 z 4) ^ 2 =
-                eta_y (z 0) (z 2) (z 4) ^ 2 := by unfold permAct cOxIdx3 vec6 eta_y etaY etaX upsX;
+                eta_y (z 0) (z 2) (z 4) ^ 2 := by
+                  unfold permAct cOxIdx3 vec6 eta_y etaY etaX upsX
                   ring_nf
             dsimp only [cornerGuardProp] at hcgp; linarith [hcgp]⟩)
     · cases ho

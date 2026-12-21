@@ -944,29 +944,15 @@ private theorem rm2_5400b_g3f_ord (y1 y2 y6 : ℝ)
     have hsound := Kepler.Nli.Engines.RestCompact.gamma3f_tree_sound_g3analytic
       true ⟨0, 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [(⟨5, by decide⟩, ⟨1, by decide⟩)] .id
       rm2_5400b_g3f_L_box rm2_5400b_g3f_L_tree rm2_5400b_g3f_L_ok
-      (fun _ => ⟨by simp [rm2_5400b_g3f_L_box, vec6, qrVal]; norm_num,
-                 fun i => by fin_cases i <;> (simp only [rm2_5400b_g3f_L_box, vec6, qrVal];
-                   norm_num)⟩)
+      (fun _ => ⟨by norm_num [rm2_5400b_g3f_L_box, vec6, qrVal], fun i => by
+        fin_cases i <;> norm_num [rm2_5400b_g3f_L_box, vec6, qrVal]⟩)
       hcond
       (fun z hz hact => let ⟨h0, h1, h5⟩ := hL_rng z hz; rm2_g3f_del3_act z h0 h1 h5 hact)
       (hsym_inv true)
     have hxmem : (tBox rm2_5400b_g3f_L_box).mem x := by
-      intro i; fin_cases i
-      · change (qrToQ (rm2_5400b_g3f_L_box.lo 0) : ℝ) ≤ y1 ∧ y1 ≤ (qrToQ (rm2_5400b_g3f_L_box.hi 0)
-        : ℝ); simp only [rm2_5400b_g3f_L_box, vec6, qrToQ_def]; norm_num; exact ⟨by linarith
-        [hmn.1], by linarith⟩
-      · change (qrToQ (rm2_5400b_g3f_L_box.lo 1) : ℝ) ≤ y2 ∧ y2 ≤ (qrToQ (rm2_5400b_g3f_L_box.hi 1)
-        : ℝ); simp only [rm2_5400b_g3f_L_box, vec6, qrToQ_def]; norm_num; exact ⟨by linarith, by
-        linarith [hmn.2]⟩
-      · change (qrToQ (rm2_5400b_g3f_L_box.lo 2) : ℝ) ≤ 2 ∧ 2 ≤ (qrToQ (rm2_5400b_g3f_L_box.hi 2) :
-        ℝ); simp only [rm2_5400b_g3f_L_box, vec6, qrToQ_def]; norm_num
-      · change (qrToQ (rm2_5400b_g3f_L_box.lo 3) : ℝ) ≤ 2 ∧ 2 ≤ (qrToQ (rm2_5400b_g3f_L_box.hi 3) :
-        ℝ); simp only [rm2_5400b_g3f_L_box, vec6, qrToQ_def]; norm_num
-      · change (qrToQ (rm2_5400b_g3f_L_box.lo 4) : ℝ) ≤ 2 ∧ 2 ≤ (qrToQ (rm2_5400b_g3f_L_box.hi 4) :
-        ℝ); simp only [rm2_5400b_g3f_L_box, vec6, qrToQ_def]; norm_num
-      · change (qrToQ (rm2_5400b_g3f_L_box.lo 5) : ℝ) ≤ y6 ∧ y6 ≤ (qrToQ (rm2_5400b_g3f_L_box.hi 5)
-        : ℝ); simp only [rm2_5400b_g3f_L_box, vec6, qrToQ_def]; norm_num; exact ⟨by linarith, by
-        linarith [hmn.2]⟩
+      intro i
+      fin_cases i <;> norm_num [tBox, rm2_5400b_g3f_L_box, x, vec6, qrToQ_def] <;>
+        constructor <;> linarith [hmn.1, hmn.2]
     have hcdom : Kepler.Nli.Engines.RestCompact.RestCornerDom x :=
       ⟨by dsimp [x, vec6]; linarith [hmn.1], by dsimp [x, vec6]; linarith,
        fun i => by fin_cases i <;> (dsimp [x, vec6]; exact ⟨by linarith [hmn.1], hsq8 _ (by linarith
@@ -985,8 +971,11 @@ private theorem rm2_5400b_g3f_ord (y1 y2 y6 : ℝ)
             ⟨by dsimp [x, vec6]; linarith, by dsimp [x, vec6]; linarith [hmn.2]⟩
             ⟨by dsimp [x, vec6]; linarith, by dsimp [x, vec6]; linarith [hmn.2]⟩
             ⟨fun cg hcg hc => by simp only [List.mem_singleton] at hcg; subst hcg; exact he2 hc,
-             fun p hp hlt => by simp only [List.mem_singleton] at hp; subst hp; dsimp [x, vec6] at
-               hlt; linarith⟩
+             fun p hp hlt => by
+               simp only [List.mem_singleton] at hp
+               subst hp
+               dsimp [x, vec6] at hlt
+               linarith⟩
         rwa [rm2_g3f_target_eq_total true x (hcond x hxmem).1 (hcond x hxmem).2.1 (hcond x
           hxmem).2.2 hd_pos] at hFpos
       · simp only [List.mem_singleton] at hcg; subst hcg; exact absurd hcgP he2
@@ -1010,29 +999,15 @@ private theorem rm2_5400b_g3f_ord (y1 y2 y6 : ℝ)
     have hsound := Kepler.Nli.Engines.RestCompact.gamma3f_tree_sound_g3analytic
       false ⟨0, 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [(⟨5, by decide⟩, ⟨1, by decide⟩)] .id
       rm2_5400b_g3f_H_box rm2_5400b_g3f_H_tree rm2_5400b_g3f_H_ok
-      (fun _ => ⟨by simp [rm2_5400b_g3f_H_box, vec6, qrVal]; norm_num,
-                 fun i => by fin_cases i <;> (simp only [rm2_5400b_g3f_H_box, vec6, qrVal];
-                   norm_num)⟩)
+      (fun _ => ⟨by norm_num [rm2_5400b_g3f_H_box, vec6, qrVal], fun i => by
+        fin_cases i <;> norm_num [rm2_5400b_g3f_H_box, vec6, qrVal]⟩)
       hcond
       (fun z hz hact => let ⟨h0, h1, h5⟩ := hH_rng z hz; rm2_g3f_del3_act z h0 h1 h5 hact)
       (hsym_inv false)
     have hxmem : (tBox rm2_5400b_g3f_H_box).mem x := by
-      intro i; fin_cases i
-      · change (qrToQ (rm2_5400b_g3f_H_box.lo 0) : ℝ) ≤ y1 ∧ y1 ≤ (qrToQ (rm2_5400b_g3f_H_box.hi 0)
-        : ℝ); simp only [rm2_5400b_g3f_H_box, vec6, qrToQ_def]; norm_num; exact ⟨by linarith
-        [hmn.1], by linarith [hp]⟩
-      · change (qrToQ (rm2_5400b_g3f_H_box.lo 1) : ℝ) ≤ y2 ∧ y2 ≤ (qrToQ (rm2_5400b_g3f_H_box.hi 1)
-        : ℝ); simp only [rm2_5400b_g3f_H_box, vec6, qrToQ_def]; norm_num; exact ⟨by linarith, by
-        linarith [hmn.2]⟩
-      · change (qrToQ (rm2_5400b_g3f_H_box.lo 2) : ℝ) ≤ 2 ∧ 2 ≤ (qrToQ (rm2_5400b_g3f_H_box.hi 2) :
-        ℝ); simp only [rm2_5400b_g3f_H_box, vec6, qrToQ_def]; norm_num
-      · change (qrToQ (rm2_5400b_g3f_H_box.lo 3) : ℝ) ≤ 2 ∧ 2 ≤ (qrToQ (rm2_5400b_g3f_H_box.hi 3) :
-        ℝ); simp only [rm2_5400b_g3f_H_box, vec6, qrToQ_def]; norm_num
-      · change (qrToQ (rm2_5400b_g3f_H_box.lo 4) : ℝ) ≤ 2 ∧ 2 ≤ (qrToQ (rm2_5400b_g3f_H_box.hi 4) :
-        ℝ); simp only [rm2_5400b_g3f_H_box, vec6, qrToQ_def]; norm_num
-      · change (qrToQ (rm2_5400b_g3f_H_box.lo 5) : ℝ) ≤ y6 ∧ y6 ≤ (qrToQ (rm2_5400b_g3f_H_box.hi 5)
-        : ℝ); simp only [rm2_5400b_g3f_H_box, vec6, qrToQ_def]; norm_num; exact ⟨by linarith, by
-        linarith [hmn.2]⟩
+      intro i
+      fin_cases i <;> norm_num [tBox, rm2_5400b_g3f_H_box, x, vec6, qrToQ_def] <;>
+        constructor <;> linarith [hmn.1, hmn.2, hp]
     have hcdom : Kepler.Nli.Engines.RestCompact.RestCornerDom x :=
       ⟨by dsimp [x, vec6]; linarith [hmn.1], by dsimp [x, vec6]; linarith [hp],
        fun i => by fin_cases i <;> (dsimp [x, vec6]; exact ⟨by linarith [hmn.1], hsq8 _ (by linarith
@@ -1052,8 +1027,11 @@ private theorem rm2_5400b_g3f_ord (y1 y2 y6 : ℝ)
             ⟨by dsimp [x, vec6]; linarith, by dsimp [x, vec6]; linarith [hmn.2]⟩
             ⟨by dsimp [x, vec6]; linarith, by dsimp [x, vec6]; linarith [hmn.2]⟩
             ⟨fun cg hcg hc => by simp only [List.mem_singleton] at hcg; subst hcg; exact he2 hc,
-             fun p hp hlt => by simp only [List.mem_singleton] at hp; subst hp; dsimp [x, vec6] at
-               hlt; linarith⟩
+             fun p hp hlt => by
+               simp only [List.mem_singleton] at hp
+               subst hp
+               dsimp [x, vec6] at hlt
+               linarith⟩
         rwa [rm2_g3f_target_eq_total false x (hcond x hxmem).1 (hcond x hxmem).2.1 (hcond x
           hxmem).2.2 hd_pos] at hFpos
       · simp only [List.mem_singleton] at hcg; subst hcg; exact absurd hcgP he2

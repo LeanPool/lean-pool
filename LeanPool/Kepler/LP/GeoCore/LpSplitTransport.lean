@@ -116,14 +116,24 @@ theorem split5_cases (a0 a1 a2 a3 a4 : ℝ) :
 theorem split6_cases (a0 a1 a2 a3 a4 a5 : ℝ) :
     (sqrt8 ≤ a0 ∧ sqrt8 ≤ a1 ∧ sqrt8 ≤ a2 ∧ sqrt8 ≤ a3 ∧ sqrt8 ≤ a4 ∧ sqrt8 ≤ a5) ∨
     a0 ≤ sqrt8 ∨ a1 ≤ sqrt8 ∨ a2 ≤ sqrt8 ∨ a3 ≤ sqrt8 ∨ a4 ≤ sqrt8 ∨ a5 ≤ sqrt8 := by
-  rcases le_total sqrt8 a0 with h0 | h0; swap; exact Or.inr (Or.inl h0)
-  rcases le_total sqrt8 a1 with h1 | h1; swap; exact Or.inr (Or.inr (Or.inl h1))
-  rcases le_total sqrt8 a2 with h2 | h2; swap; exact Or.inr (Or.inr (Or.inr (Or.inl h2)))
-  rcases le_total sqrt8 a3 with h3 | h3; swap; exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h3))))
-  rcases le_total sqrt8 a4 with h4 | h4; swap; exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl
-    h4)))))
-  rcases le_total sqrt8 a5 with h5 | h5; swap; exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr
-    h5)))))
+  rcases le_total sqrt8 a0 with h0 | h0
+  swap
+  · exact Or.inr (Or.inl h0)
+  rcases le_total sqrt8 a1 with h1 | h1
+  swap
+  · exact Or.inr (Or.inr (Or.inl h1))
+  rcases le_total sqrt8 a2 with h2 | h2
+  swap
+  · exact Or.inr (Or.inr (Or.inr (Or.inl h2)))
+  rcases le_total sqrt8 a3 with h3 | h3
+  swap
+  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h3))))
+  rcases le_total sqrt8 a4 with h4 | h4
+  swap
+  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h4)))))
+  rcases le_total sqrt8 a5 with h5 | h5
+  swap
+  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr h5)))))
   exact Or.inl ⟨h0, h1, h2, h3, h4, h5⟩
 
 theorem split218_cases (y : ℝ) : (109 / 50 : ℝ) ≤ y ∨ y ≤ (109 / 50 : ℝ) := le_total _ _
@@ -170,7 +180,7 @@ theorem fan_faceMap_sigma {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E) {v 
     (properties_of_setOfEdge_fan 0 V E v w1 hfan).mpr
       (sigma_fan_in_setOfEdge hfan ((properties_of_setOfEdge_fan 0 V E v w hfan).mp hd))
   have hw1v1 : (w1, v) ∈ dart1OfFan V E := by
-    show ({w1, v} : Set V3) ∈ E; rwa [Set.pair_comm]
+    change ({w1, v} : Set V3) ∈ E; rwa [Set.pair_comm]
   have hinv : inverseSigmaFan 0 V E v w1 = w := by
     rw [← inverse_sigma_fan_eq_inverse1 (v := v) (w := w1) hfan hvw1E]
     exact (INVERSE1_SIGMA_FAN (v := v) hfan).2.2 w hd
@@ -232,7 +242,7 @@ theorem ctx_g_prevEl2_eq_sigma (ctx : LpGeoCtx) {d : ℕ × ℕ} (hd : d ∈ lis
   intro w1_nat d_prev2 w1
   obtain ⟨L₁, f, L₂, w1', u, tail, hLeq, -, hdf, -, hfind, -, hperm_lp, -, -, hprev_d, -, -⟩ :=
     u2splitFacesAt_decomp ctx.hL hd h3
-  have hw1_eq : w1_nat = w1' := by show (prevEl (findFaceDarts ctx.L d) d).1 = w1'; rw [hprev_d]
+  have hw1_eq : w1_nat = w1' := by change (prevEl (findFaceDarts ctx.L d) d).1 = w1'; rw [hprev_d]
   have hd_prev_eq : (w1_nat, d.1) = prevEl (findFaceDarts ctx.L d) d := by
     rw [hprev_d, hw1_eq]
   have hw1v_mem : (w1_nat, d.1) ∈ listOfDarts ctx.L := by
@@ -296,7 +306,7 @@ noncomputable def lpCondTrans1 (ctx : LpGeoCtx) {d : ℕ × ℕ}
   have hd1 : ctx.g d ∈ dart1OfFan ctx.V ctx.E := ctx.g_mem_dart1 hd
   have hd_fan : ctx.g d ∈ dartOfFan ctx.V ctx.E := Or.inr hd1
   have hE'_eq : E' = splitFanEdge ctx.V ctx.E (ctx.g d).1 (ctx.g d).2 := by
-    show addDiag ctx.V ctx.E (ctx.g d) = _
+    change addDiag ctx.V ctx.E (ctx.g d) = _
     rw [addDiag_of_mem hd1]; rfl
   have hsplit := fan_split_fan_face ctx.hfan ctx.hlpfan.2.1 hd_fan
   have hfan' : FAN 0 ctx.V E' := by rw [hE'_eq]; exact hsplit.1
@@ -450,10 +460,10 @@ noncomputable def lpCondTrans1 (ctx : LpGeoCtx) {d : ℕ × ℕ}
                 obtain ⟨L₁, f, L₂, w1', u, tail, hLeq, -, -, -, hfind, -, hperm_lp, -, -, hprev_d,
                   -, hprev_w1v⟩ :=
                   u2splitFacesAt_decomp ctx.hL hd h3
-                have hw1_eq : w1_nat = w1' := by show (prevEl (findFaceDarts ctx.L d) d).1 = w1'; rw
+                have hw1_eq : w1_nat = w1' := by change (prevEl (findFaceDarts ctx.L d) d).1 = w1'; rw
                   [hprev_d]
                 have hdp2_in_f : d_prev2 ∈ listPairs f := by
-                  show prevEl (findFaceDarts ctx.L d) (w1_nat, d.1) ∈ listPairs f
+                  change prevEl (findFaceDarts ctx.L d) (w1_nat, d.1) ∈ listPairs f
                   rw [hw1_eq, hfind]
                   have hm : (w1', d.1) ∈ listPairs f :=
                     hperm_lp.mem_iff.mp (by rw [listPairs_four_plus]; exact List.mem_cons_self ..)
@@ -711,7 +721,7 @@ theorem lpCondTrans1_mainSatX (ctx : LpGeoCtx) {d : ℕ × ℕ}
       (fun x => (lpCondTrans1 ctx hd h3).P (.inl (.ln x)))) =
       lsumR (ctx.gdata.elements.map (fun x => ctx.P (.inl (.ln x)))) :=
     lsumR_perm (hperm.map (fun x => ctx.P (.inl (.ln x))))
-  show (12 : ℝ) ≤ lsumR _
+  change (12 : ℝ) ≤ lsumR _
   rw [heq]
   exact hmain
 

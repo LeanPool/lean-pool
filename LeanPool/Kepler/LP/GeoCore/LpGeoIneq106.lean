@@ -56,7 +56,7 @@ theorem mSatRX_stdNonlin14 (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
   have hsub : ctx.V ⊆ ballAnnulus := ctx.hlpfan.2.2.2.1
   have hpack : Packing ctx.V := ctx.hlpfan.2.2.2.2
   have hfs : FullySurrounded ctx.V ctx.E := ctx.hlpfan.2.1
-  have hh0 : (2 : ℝ) * h0 = 2.52 := by show (2 : ℝ) * 1.26 = 2.52; norm_num
+  have hh0 : (2 : ℝ) * h0 = 2.52 := by change (2 : ℝ) * 1.26 = 2.52; norm_num
   have hbox3 : ∀ hi3 : i ∈ dartKIdx ctx.gdata 3,
       let d := ctx.g (dk ctx.gdata 3 i)
       ((2.0 : ℝ) ≤ y1Fan d ∧ y1Fan d ≤ 2.52) ∧
@@ -296,7 +296,7 @@ private theorem fullySurrounded_conforming_106 (V : Set V3) (E : Set (Set V3))
     have hlt : azimDart V E (v, u) < Real.pi := hsN v hvV (v, u) (Set.mem_union_right _ he) rfl
     have hne : v ≠ u := edge_ne_of_fan hfan he
     have heq : azimDart V E (v, u) = azim 0 v u (sigmaFan 0 V E v u) := by
-      show (if (v, u).1 = (v, u).2 then 2 * Real.pi else
+      change (if (v, u).1 = (v, u).2 then 2 * Real.pi else
         if (setOfEdge (v, u).1 V E).ncard > 1 then
           azim 0 (v, u).1 (v, u).2 (sigmaFan 0 V E (v, u).1 (v, u).2) else 2 * Real.pi) = _
       rw [ite_eq_right hne, ite_eq_left (hcard v hvV)]
@@ -343,7 +343,7 @@ theorem y4pFan_ge_252_of_card_gt_3 {V : Set V3} (hlpfan : LpFan V (ESTD V))
   let f := H.face (v, w)
   have hfs_face : f ∈ @Hypermap.faceSet (V3 × V3) (fun a b => instDecidableEqProd a b)
       (hypermapOfFan 0 V (ESTD V) hfan) := by
-    show H.face (v, w) ∈ H.faceSet
+    change H.face (v, w) ∈ H.faceSet
     exact ⟨(v, w), mem_dartsTl hd, rfl⟩
   -- Face iteration via wk_fan3 toolkit: f d = (w, u), f² d = (u, v), f³ d = d
   have hba : {w, v} ∈ ESTD V := by rw [Set.pair_comm]; exact hd
@@ -355,7 +355,7 @@ theorem y4pFan_ge_252_of_card_gt_3 {V : Set V3} (hlpfan : LpFan V (ESTD V))
   have hww'1 : (w, u') ∈ dart1OfFan V (ESTD V) := (INVERSE1_SIGMA_FAN hfan).1 v hba
   have hww'_f : (w, u') ∈ f := ⟨1, by simp [hfw]⟩
   have huv1 : (u, v) ∈ dart1OfFan V (ESTD V) := by
-    show {u, v} ∈ ESTD V
+    change {u, v} ∈ ESTD V
     rw [Set.pair_comm]; exact hvu1
   have hz : H.faceMap (u, v) = (v, w) := by
     have hsym : {u, v} ∈ ESTD V := by rw [Set.pair_comm]; exact hvu1
@@ -466,7 +466,7 @@ theorem mSatRX_ineq106_guarded (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
   have hfs : FullySurrounded ctx.V ctx.E := ctx.hlpfan.2.1
   have hsub : ctx.V ⊆ ballAnnulus := ctx.hlpfan.2.2.2.1
   have hpack : Packing ctx.V := ctx.hlpfan.2.2.2.2
-  have hh0 : (2 : ℝ) * h0 = 2.52 := by show (2 : ℝ) * 1.26 = 2.52; norm_num
+  have hh0 : (2 : ℝ) * h0 = 2.52 := by change (2 : ℝ) * 1.26 = 2.52; norm_num
   have hface_card : 3 < ((hypermapOfFanTl ctx.V ctx.E ctx.hfan).face (ctx.g (dr ctx.gdata i))).ncard
     := by
     have hfeq := ctx.face_image_eq hdL

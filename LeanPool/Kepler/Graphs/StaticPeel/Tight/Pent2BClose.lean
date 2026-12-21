@@ -347,8 +347,9 @@ private theorem taumCombo_hasDerivAt_y5_M (a y1 y2 y3 y4 y5 y6 : ℝ)
   refine hbase.congr_deriv ?_
   have hnum := num1_eq_32_mPolyCore (rho y2) (rho y3) (rho y1 + a) y2 y3 y1 y5 y6 y4
     (ne_of_gt hy2) (ne_of_gt hy3) (ne_of_gt hy1)
-  have hu5' : upsX (y3 * y3) (y1 * y1) (y5 * y5) = upsX (y1 * y1) (y3 * y3) (y5 * y5) := by unfold
-    upsX; ring
+  have hu5' : upsX (y3 * y3) (y1 * y1) (y5 * y5) = upsX (y1 * y1) (y3 * y3) (y5 * y5) := by
+    unfold upsX
+    ring
   have hd' : deltaY y2 y3 y1 y5 y6 y4 = deltaY y1 y2 y3 y4 y5 y6 := by unfold deltaY deltaX; ring
   have hx1 : xrr y1 y3 y5 = xrr y3 y1 y5 := by unfold xrr; ring
   have hx2 : xrr y1 y2 y6 = xrr y2 y1 y6 := by unfold xrr; ring
@@ -505,11 +506,17 @@ private theorem checkTree2B_sound
           have hpin_sub : ∀ y, (tBox (boxPinFace cur dim toHi)).mem y → (tBox root).mem y := fun y
             hy =>
             hsub y fun i => by
-              have hi := hy i; by_cases hd : i = dim
-              · subst hd; cases toHi <;> simp [boxPinFace, tBox] at hi ⊢
-                · exact ⟨hi.1, le_trans hi.2 hcur_le⟩
-                · exact ⟨le_trans hcur_le hi.1, hi.2⟩
-              · simpa [boxPinFace, tBox, hd] using hi
+              have hi := hy i
+              dsimp only [boxPinFace, tBox] at hi
+              dsimp only [tBox]
+              by_cases hd : i = dim
+              · subst hd
+                cases toHi
+                · simp only [Bool.false_eq_true, ↓reduceIte] at hi
+                  exact ⟨hi.1, hi.2.trans hcur_le⟩
+                · simp only [↓reduceIte] at hi
+                  exact ⟨hcur_le.trans hi.1, hi.2⟩
+              · simpa only [hd, ↓reduceIte] using hi
           exact lt_of_lt_of_le (ih (boxPinFace cur dim toHi) hpin_sub hchk _ hpin_mem) hle
   | _ => intro _ _ hchk; unfold checkTree2B at hchk; cases hchk
 
@@ -517,8 +524,9 @@ private theorem mkUps3AJ_encl (p q r : Fin 6) (hpq : p ≠ q) (hpr : p ≠ r) (h
     {b : CBox6} (hv : boxValidB b.lo b.hi = true) :
     let box := mkSBox56 b
     let yp := box.c.get p; let yq := box.c.get q; let yr := box.c.get r
-    let Yp := ziInfL yp (box.w.get p); let Yq := ziInfL yq (box.w.get q); let Yr := ziInfL yr
-      (box.w.get r)
+    let Yp := ziInfL yp (box.w.get p)
+    let Yq := ziInfL yq (box.w.get q)
+    let Yr := ziInfL yr (box.w.get r)
     let xp := siMul56K yp yp; let xq := siMul56K yq yq; let xr := siMul56K yr yr
     let Xp := siMul56K Yp Yp; let Xq := siMul56K Yq Yq; let Xr := siMul56K Yr Yr
     let a := siSubK (siAddK xq xr) xp
@@ -583,15 +591,15 @@ private theorem mkUps3AJ_encl (p q r : Fin 6) (hpq : p ≠ q) (hpr : p ≠ r) (h
     by_cases h1 : i = p
     · simp only [h1, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj, Pi.add_apply, Pi.sub_apply,
       Pi.single_apply, hpq, hpr, hpq.symm, hpr.symm, mul_one, mul_zero, add_zero, zero_add,
-      sub_zero, zero_sub]; ring
+      sub_zero]; ring
     · by_cases h2 : i = q
       · simp only [h2, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj, Pi.add_apply, Pi.sub_apply,
-        Pi.single_apply, hpq, hpr, hpq.symm, hqr, hqr.symm, mul_one, mul_zero, add_zero, zero_add,
-        sub_zero, zero_sub]; ring
+        Pi.single_apply, hpq, hpq.symm, hqr, hqr.symm, mul_one, mul_zero, add_zero, zero_add,
+        sub_zero]; ring
       · by_cases h3 : i = r
         · simp only [h3, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj, Pi.add_apply,
           Pi.sub_apply, Pi.single_apply, hpr, hqr, hpr.symm, hqr.symm, mul_one, mul_zero, add_zero,
-          zero_add, sub_zero, zero_sub]; ring
+          zero_add, zero_sub]; ring
         · simp only [h1, h2, h3, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj, Pi.add_apply,
           Pi.sub_apply, Pi.single_apply, Ne.symm h1, Ne.symm h2, Ne.symm h3, mul_zero, add_zero,
           sub_zero]
@@ -618,21 +626,20 @@ private theorem mkUps3AJ_encl (p q r : Fin 6) (hpq : p ≠ q) (hpr : p ≠ r) (h
       rw [hd.fderiv]
       by_cases hj1 : j = p
       · simp only [hj1, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj, Pi.add_apply, Pi.sub_apply,
-        Pi.single_apply, hpq, hpr, hpq.symm, hpr.symm, and_self, and_false, false_and, or_self,
-        mul_one, mul_zero, add_zero, zero_add, sub_zero, zero_sub]; ring
+        Pi.single_apply, hpq.symm, hpr.symm, and_self,
+        mul_one, mul_zero, add_zero, zero_sub]; ring
       · by_cases hj2 : j = q
         · simp only [hj2, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj, Pi.add_apply,
-          Pi.sub_apply, Pi.single_apply, hpq, hpr, hpq.symm, hqr, hqr.symm, and_self, and_false,
-          false_and, true_or, or_true, mul_one, mul_zero, add_zero, zero_add, sub_zero, zero_sub];
+          Pi.sub_apply, Pi.single_apply, hpq, hpq.symm, hqr, hqr.symm, and_self, and_false,
+          false_and, true_or, mul_one, mul_zero, add_zero, sub_zero];
           ring
         · by_cases hj3 : j = r
           · simp only [hj3, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj, Pi.add_apply,
-            Pi.sub_apply, Pi.single_apply, hpq, hpr, hqr, hpr.symm, hqr.symm, and_self, and_false,
-            false_and, true_or, or_true, or_self, mul_one, mul_zero, add_zero, zero_add, sub_zero,
-            zero_sub]; ring
+            Pi.sub_apply, Pi.single_apply, hpr, hqr, hpr.symm, hqr.symm, and_self, and_false,
+            false_and, true_or, or_self, mul_one, mul_zero, add_zero, zero_add, sub_zero]; ring
           · simp only [hj1, hj2, hj3, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj, Pi.add_apply,
             Pi.sub_apply, Pi.single_apply, Ne.symm hj1, Ne.symm hj2, Ne.symm hj3, and_false,
-            false_and, or_self, mul_zero, add_zero, sub_zero]
+            or_self, mul_zero, add_zero, sub_zero]
     · by_cases h2 : i = q
       · simp only [h2, hpq.symm, ↓reduceIte, hqr, zero_add, add_zero]
         have hd : HasFDerivAt (fun y : Fin 6 → ℝ => 4 * (y q * (y p * y p + y r * y r - y q * y q)))
@@ -641,21 +648,20 @@ private theorem mkUps3AJ_encl (p q r : Fin 6) (hpq : p ≠ q) (hpr : p ≠ r) (h
         rw [hd.fderiv]
         by_cases hj1 : j = p
         · simp only [hj1, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj, Pi.add_apply,
-          Pi.sub_apply, Pi.single_apply, hpq, hpr, hpq.symm, hpr.symm, hqr, hqr.symm, and_self,
-          and_false, false_and, true_or, or_true, mul_one, mul_zero, add_zero, zero_add, sub_zero,
-          zero_sub]; ring
+          Pi.sub_apply, Pi.single_apply, hpq, hpr, hpq.symm, hpr.symm, and_self,
+          and_false, false_and, or_true, mul_one, mul_zero, add_zero, sub_zero]; ring
         · by_cases hj2 : j = q
           · simp only [hj2, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj, Pi.add_apply,
-            Pi.sub_apply, Pi.single_apply, hpq, hpr, hpq.symm, hqr, hqr.symm, and_self, and_false,
-            false_and, or_self, mul_one, mul_zero, add_zero, zero_add, sub_zero, zero_sub]; ring
+            Pi.sub_apply, Pi.single_apply, hpq, hpq.symm, hqr.symm, and_self,
+            mul_one, mul_zero, add_zero, zero_sub]; ring
           · by_cases hj3 : j = r
             · simp only [hj3, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj, Pi.add_apply,
-              Pi.sub_apply, Pi.single_apply, hpq, hpr, hpq.symm, hqr, hpr.symm, hqr.symm, and_self,
-              and_false, false_and, true_or, or_true, or_self, mul_one, mul_zero, add_zero,
-              zero_add, sub_zero, zero_sub]; ring
+              Pi.sub_apply, Pi.single_apply, hpr, hqr, hpr.symm, hqr.symm, and_self,
+              and_false, false_and, true_or, or_self, mul_one, mul_zero, add_zero,
+              zero_add, sub_zero]; ring
             · simp only [hj1, hj2, hj3, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj,
               Pi.add_apply, Pi.sub_apply, Pi.single_apply, Ne.symm hj1, Ne.symm hj2, Ne.symm hj3,
-              and_false, false_and, or_self, mul_zero, add_zero, sub_zero]
+              and_false, or_self, mul_zero, add_zero, sub_zero]
       · by_cases h3 : i = r
         · simp only [h3, hpr.symm, hqr.symm, ↓reduceIte, zero_add]
           have hd : HasFDerivAt (fun y : Fin 6 → ℝ => 4 * (y r * (y p * y p + y q * y q - y r * y
@@ -664,24 +670,23 @@ private theorem mkUps3AJ_encl (p q r : Fin 6) (hpq : p ≠ q) (hpr : p ≠ r) (h
           rw [hd.fderiv]
           by_cases hj1 : j = p
           · simp only [hj1, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj, Pi.add_apply,
-            Pi.sub_apply, Pi.single_apply, hpq, hpr, hpq.symm, hqr, hpr.symm, hqr.symm, and_self,
-            and_false, false_and, true_or, or_true, or_self, mul_one, mul_zero, add_zero, zero_add,
-            sub_zero, zero_sub]; ring
+            Pi.sub_apply, Pi.single_apply, hpq, hpr, hpq.symm, hpr.symm, and_self,
+            and_false, false_and, or_true, or_self, mul_one, mul_zero, add_zero,
+            sub_zero]; ring
           · by_cases hj2 : j = q
             · simp only [hj2, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj, Pi.add_apply,
-              Pi.sub_apply, Pi.single_apply, hpq, hpr, hpq.symm, hqr, hpr.symm, hqr.symm, and_self,
-              and_false, false_and, true_or, or_true, or_self, mul_one, mul_zero, add_zero,
-              zero_add, sub_zero, zero_sub]; ring
+              Pi.sub_apply, Pi.single_apply, hpq, hpq.symm, hqr, hqr.symm, and_self,
+              and_false, false_and, or_true, or_self, mul_one, mul_zero, add_zero,
+              zero_add, sub_zero]; ring
             · by_cases hj3 : j = r
               · simp only [hj3, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj, Pi.add_apply,
-                Pi.sub_apply, Pi.single_apply, hpq, hpr, hpq.symm, hqr, hpr.symm, hqr.symm,
-                and_self, and_false, false_and, or_self, mul_one, mul_zero, add_zero, zero_add,
-                sub_zero, zero_sub]; ring
+                Pi.sub_apply, Pi.single_apply, hpr, hqr, hpr.symm, hqr.symm,
+                and_self, mul_one, mul_zero, add_zero,
+                zero_sub]; ring
               · simp only [hj1, hj2, hj3, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj,
                 Pi.add_apply, Pi.sub_apply, Pi.single_apply, Ne.symm hj1, Ne.symm hj2, Ne.symm hj3,
-                and_false, false_and, or_self, mul_zero, add_zero, sub_zero]
-        · simp only [h1, h2, h3, ↓reduceIte, false_and, or_self, add_zero, fderiv_const_apply,
-          Pi.zero_apply]; rfl
+                and_false, or_self, mul_zero, add_zero, sub_zero]
+        · simp only [h1, h2, h3, ↓reduceIte, false_and, or_self, add_zero, fderiv_const_apply]; rfl
   refine ⟨hv, fun x _ => by dsimp only [f]; unfold upsX; fun_prop, ?_, ?_, ?_⟩
   · have hm := siMem_subK (siMem_dblK (siMem_dblK (siMem_mul56K (hxc p) (hxc q))))
       (siMem_mul56K (siMem_subK (siMem_addK (hxc p) (hxc q)) (hxc r)) (siMem_subK (siMem_addK (hxc
@@ -776,8 +781,7 @@ private theorem mkQuadDiagAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
     have c_smul : ∀ (c : ℝ) (f : (Fin 6 → ℝ) →L[ℝ] ℝ) (v), (c • f) v = c * f v := fun _ _ _ => rfl
     have c_proj : ∀ (m : Fin 6) (v : Fin 6 → ℝ), ContinuousLinearMap.proj (R := ℝ) m v = v m := fun
       _ _ => rfl
-    simp only [Fin.sum_univ_six, c_add, c_smul, c_proj, coord, Pi.single_apply, mul_one, mul_zero,
-      add_zero, zero_add]
+    simp only [Fin.sum_univ_six, c_add, c_smul, c_proj, coord, Pi.single_apply]
     match i with | 0 | 1 | 2 | 3 | 4 | 5 => simp only [Fin.isValue, Fin.reduceEq, ↓reduceIte,
       mul_one, mul_zero, add_zero, zero_add]; ring
   have hp2 : ∀ j i x, partial2 j i (fun y : Fin 6 → ℝ => ∑ m : Fin 6, kR m * (y m * y m)) x =
@@ -803,21 +807,27 @@ private theorem mkQuadDiagAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
   · intro i
     rw [hp1 i]
     fin_cases i
-    · exact siMem_eq_r (siMem_mul56K (siMem_dblK (hk 0)) (hyc 0)) (by change _ = 2 * kR 0 * boxMidV2
-      b 0; ring)
-    · exact siMem_eq_r (siMem_mul56K (siMem_dblK (hk 1)) (hyc 1)) (by change _ = 2 * kR 1 * boxMidV2
-      b 1; ring)
-    · exact siMem_eq_r (siMem_mul56K (siMem_dblK (hk 2)) (hyc 2)) (by change _ = 2 * kR 2 * boxMidV2
-      b 2; ring)
-    · exact siMem_eq_r (siMem_mul56K (siMem_dblK (hk 3)) (hyc 3)) (by change _ = 2 * kR 3 * boxMidV2
-      b 3; ring)
-    · exact siMem_eq_r (siMem_mul56K (siMem_dblK (hk 4)) (hyc 4)) (by change _ = 2 * kR 4 * boxMidV2
-      b 4; ring)
-    · exact siMem_eq_r (siMem_mul56K (siMem_dblK (hk 5)) (hyc 5)) (by change _ = 2 * kR 5 * boxMidV2
-      b 5; ring)
+    · exact siMem_eq_r (siMem_mul56K (siMem_dblK (hk 0)) (hyc 0)) (by
+        change _ = 2 * kR 0 * boxMidV2 b 0
+        ring)
+    · exact siMem_eq_r (siMem_mul56K (siMem_dblK (hk 1)) (hyc 1)) (by
+        change _ = 2 * kR 1 * boxMidV2 b 1
+        ring)
+    · exact siMem_eq_r (siMem_mul56K (siMem_dblK (hk 2)) (hyc 2)) (by
+        change _ = 2 * kR 2 * boxMidV2 b 2
+        ring)
+    · exact siMem_eq_r (siMem_mul56K (siMem_dblK (hk 3)) (hyc 3)) (by
+        change _ = 2 * kR 3 * boxMidV2 b 3
+        ring)
+    · exact siMem_eq_r (siMem_mul56K (siMem_dblK (hk 4)) (hyc 4)) (by
+        change _ = 2 * kR 4 * boxMidV2 b 4
+        ring)
+    · exact siMem_eq_r (siMem_mul56K (siMem_dblK (hk 5)) (hyc 5)) (by
+        change _ = 2 * kR 5 * boxMidV2 b 5
+        ring)
   · intro i j ξ _
     rw [hp2 j i ξ]
-    fin_cases i <;> fin_cases j <;> simp only [afhGet, mkQuadDiagAJ, Fin.isValue, Fin.reduceEq,
+    fin_cases i <;> fin_cases j <;> simp only [afhGet, mkQuadDiagAJ, Fin.isValue,
       ↓reduceIte] <;>
       first
       | exact siMem_eq_r (siMem_dblK (hk 0)) (by change _ = 2 * kR 0; ring)
@@ -883,36 +893,38 @@ private theorem mkInvCoordAJ_encl (k : Fin 3) (hk : k.val = 1 ∨ k.val = 2) {b 
         nsmul_eq_mul, Nat.reduceSub, pow_one, Nat.cast_ofNat]; field_simp [hne]
       · simp only [hj, Ne.symm hj, ↓reduceIte, coord, c_neg, c_smul, c_proj, Pi.single_apply,
         mul_zero, neg_zero]
-    · simp only [hi, ↓reduceIte, fderiv_const_apply, Pi.zero_apply]; rfl
+    · simp only [hi, ↓reduceIte, fderiv_const_apply]; rfl
   rcases hk with h1 | h2
   · have hkf : kf = 1 := Fin.ext h1
     simp only [h1]
-    refine ⟨hv, fun x hx => (contDiffAt_inv ℝ (ne_of_gt (hpos x hx))).comp x (contDiff_coord6_lp
-      kf).contDiffAt,
-      hv_m, fun i => by
-        have hv1 : siMem iv (boxMidV2 b 1)⁻¹ := hkf ▸ hv_m
-        rw [hp1 i _ hm, hkf]; fin_cases i <;>
-          first | exact siMem_zero | exact siMem_negK (siMem_mul56K hv1 hv1),
-      fun i j ξ hξ => by
-        have hb_m := (siMem_invPos56 hiB_ok (hY ξ hξ)).2
-        rw [hp2 j i ξ hξ, hkf]
-        fin_cases i <;> fin_cases j <;>
-          first | exact siMem_zero | exact siMem_eq_r (siMem_dblK (siMem_mul56K (siMem_mul56K hb_m
-            hb_m) hb_m)) (by simp [hkf]; ring)⟩
+    refine ⟨hv, ?_, hv_m, ?_, ?_⟩
+    · intro x hx
+      exact (contDiffAt_inv ℝ (ne_of_gt (hpos x hx))).comp x (contDiff_coord6_lp kf).contDiffAt
+    · intro i
+      have hc : siMem iv (boxMidV2 b 1)⁻¹ := hkf ▸ hv_m
+      rw [hp1 i _ hm, hkf]
+      fin_cases i <;> first | exact siMem_zero | exact siMem_negK (siMem_mul56K hc hc)
+    · intro i j ξ hξ
+      have hb_m := (siMem_invPos56 hiB_ok (hY ξ hξ)).2
+      rw [hp2 j i ξ hξ, hkf]
+      have hb_cube := siMem_dblK (siMem_mul56K (siMem_mul56K hb_m hb_m) hb_m)
+      fin_cases i <;> fin_cases j <;>
+        first | exact siMem_zero | exact siMem_eq_r hb_cube (by simp [hkf]; ring)
   · have hkf : kf = 2 := Fin.ext h2
     simp only [h2]
-    refine ⟨hv, fun x hx => (contDiffAt_inv ℝ (ne_of_gt (hpos x hx))).comp x (contDiff_coord6_lp
-      kf).contDiffAt,
-      hv_m, fun i => by
-        have hv2 : siMem iv (boxMidV2 b 2)⁻¹ := hkf ▸ hv_m
-        rw [hp1 i _ hm, hkf]; fin_cases i <;>
-          first | exact siMem_zero | exact siMem_negK (siMem_mul56K hv2 hv2),
-      fun i j ξ hξ => by
-        have hb_m := (siMem_invPos56 hiB_ok (hY ξ hξ)).2
-        rw [hp2 j i ξ hξ, hkf]
-        fin_cases i <;> fin_cases j <;>
-          first | exact siMem_zero | exact siMem_eq_r (siMem_dblK (siMem_mul56K (siMem_mul56K hb_m
-            hb_m) hb_m)) (by simp [hkf]; ring)⟩
+    refine ⟨hv, ?_, hv_m, ?_, ?_⟩
+    · intro x hx
+      exact (contDiffAt_inv ℝ (ne_of_gt (hpos x hx))).comp x (contDiff_coord6_lp kf).contDiffAt
+    · intro i
+      have hc : siMem iv (boxMidV2 b 2)⁻¹ := hkf ▸ hv_m
+      rw [hp1 i _ hm, hkf]
+      fin_cases i <;> first | exact siMem_zero | exact siMem_negK (siMem_mul56K hc hc)
+    · intro i j ξ hξ
+      have hb_m := (siMem_invPos56 hiB_ok (hY ξ hξ)).2
+      rw [hp2 j i ξ hξ, hkf]
+      have hb_cube := siMem_dblK (siMem_mul56K (siMem_mul56K hb_m hb_m) hb_m)
+      fin_cases i <;> fin_cases j <;>
+        first | exact siMem_zero | exact siMem_eq_r hb_cube (by simp [hkf]; ring)
 
 private theorem evalEulerTaumAAJ_encl (aDih c0 : QR) (cy : Fin 6 → QR) (sig : Nat) (sq : List QR)
     {b : CBox6} {R : AJ}
@@ -1084,7 +1096,10 @@ private theorem evalEulerTaumAAJ_encl (aDih c0 : QR) (cy : Fin 6 → QR) (sig : 
     unfold eulerTaumTarget accF
     change _ = taum (y 0) (y 1) (y 2) (y 3) (y 4) (y 5) + aR * dihY (y 0) (y 1) (y 2) (y 3) (y 4) (y
       5) + (qrToQ c0 : ℝ) + ∑ i : Fin 6, y i * kR i
-    rw [ht]; dsimp [c0R, sR, dihYPerm]; unfold deltaXY deltaY; simp only [pow_two]; ring
+    rw [ht]
+    dsimp [c0R, sR, aR, dihYPerm]
+    unfold deltaXY deltaY
+    ring_nf
   | [] | [_] | [_, _] | [_, _, _] | _ :: _ :: _ :: _ :: _ :: _ => cases hok
 
 private theorem evalDirtyDeriv0AJ_encl (aDih : QR) (sig : Nat) (sq : List QR)
@@ -1291,8 +1306,9 @@ private theorem evalCleanDerivLin2AJ_encl (cLin aDih : QR) (sig : Nat) (sq : Lis
             · subst h2; simp only [h1, hqr, and_self, ↓reduceIte, zero_add, sub_zero]; exact
               lTwo_mem
             · by_cases h3 : k = r
-              · subst h3; simp only [h1, h2, ↓reduceIte, zero_add, or_self, and_self, false_and,
-                zero_mul, zero_sub]; exact siMem_eq_r (siMem_negK lTwo_mem) (by ring)
+              · subst h3
+                simp only [h1, h2, ↓reduceIte, zero_add, or_self, and_self, zero_sub]
+                exact siMem_eq_r (siMem_negK lTwo_mem) (by ring)
               · simp only [h1, h2, h3, and_self, ↓reduceIte, add_zero, sub_zero]; exact siMem_zero
         by_cases hij : i = j
         · subst hij; have hd := hdiag i; fin_cases i <;> simpa [afhGet] using hd
@@ -1312,8 +1328,8 @@ private theorem evalCleanDerivLin2AJ_encl (cLin aDih : QR) (sig : Nat) (sq : Lis
       fun k {_ A} hA => aMulByLin1_encl k hA (VA := (aCalcVBPBL pb A).1)
         (PA := (aCalcVBPBL pb A).2) (fun i x hx => (aCalcVBPBL_mem hA hx).2 i)
         (by simpa [zero_add, one_mul] using hpb.c_mem k) lOne_mem
-        (fun x hx => by simpa [zero_add, one_mul] using siMem_ziInfL (hpb.c_mem k)
-          (sBoxOk_delta_bound hpb hx k))
+        (fun x hx => by
+          simpa [zero_add, one_mul] using siMem_ziInfL (hpb.c_mem k) (sBoxOk_delta_bound hpb hx k))
     have hy2t := hmul_y 2 ht
     have hM := aAddL_encl hM0 (aMulKL_encl hy2t (siMem_packQR56K aDih))
     have hy3M := hmul_y 3 hM
@@ -1344,7 +1360,7 @@ private theorem evalCleanDerivLin2AJ_encl (cLin aDih : QR) (sig : Nat) (sq : Lis
           | 1, 1 | 2, 2 | 1, 3 | 1, 4 | 1, 5 | 2, 3 | 2, 4 | 2, 5
           | 3, 1 | 3, 2 | 3, 3 | 3, 4 | 3, 5 | 4, 1 | 4, 2 | 4, 3 | 4, 4 | 4, 5
           | 5, 1 | 5, 2 | 5, 3 | 5, 4 | 5, 5 => exact siMem_eq_r siMem_zero (by simp only
-            [Fin.isValue, Fin.reduceEq, ↓reduceIte, mul_one, mul_zero, add_zero, zero_add])⟩
+            [Fin.isValue, Fin.reduceEq, ↓reduceIte, mul_one, mul_zero, add_zero])⟩
     have hct := aMulKL_encl (hmul (hmul hy12 hu) hsD) (siMem_packQR56K cLin)
     have hraw := aAddL_encl hy3M hct
     have hcRne : (qrToQ cLin : ℝ) ≠ 0 := by
@@ -1363,8 +1379,7 @@ private theorem evalCleanDerivLin2AJ_encl (cLin aDih : QR) (sig : Nat) (sq : Lis
           4)) (x (cycEquiv 2 5))) =
         cleanDerivLinTarget 2 false (qrToQ cLin : ℝ) (qrToQ aDih : ℝ) := by
       funext x; unfold cleanDerivLinTarget; simp only [cycEquiv, Equiv.coe_fn_mk, Fin.isValue, show
-        (2 : Fin 3).val = 2 from rfl, Bool.false_eq_true, ↓reduceIte, Fin.val_zero, Fin.val_one,
-        Fin.val_two]
+        (2 : Fin 3).val = 2 from rfl, Bool.false_eq_true, ↓reduceIte]
     rw [hfeq] at hunp
     exact hunp
   | [] | [_] | [_, _] | [_, _, _] | _ :: _ :: _ :: _ :: _ :: _ => cases hok
@@ -1404,10 +1419,11 @@ private theorem pin_y5_lin2 {aDih cLin : QR} {aR cR : ℝ}
     have hcI := interior_subset hc
     rw [(hderiv c hcI).deriv]
     obtain ⟨hd, hu1, _, _, _⟩ := geom_of_2B h0 h1 h2 h3p h4 hcI
-    have hD' : deltaY y2 y0 y1 c (63 / 25) y4 = deltaY y0 y1 y2 (63 / 25) y4 c := by unfold deltaY
-      deltaX; ring
-    have hsd : 0 < Real.sqrt (deltaY y2 y0 y1 c (63 / 25) y4) := by rw [hD']; exact
-      Real.sqrt_pos.mpr hd
+    have hD' : deltaY y2 y0 y1 c (63 / 25) y4 = deltaY y0 y1 y2 (63 / 25) y4 c := by
+      unfold deltaY deltaX
+      ring
+    have hsd : 0 < Real.sqrt (deltaY y2 y0 y1 c (63 / 25) y4) :=
+      Real.sqrt_pos.mpr (by rwa [hD'])
     have hy0p : 0 < y0 := by linarith
     have hy1p : 0 < y1 := by linarith
     have hden : 0 < y0 * y1 * upsX (y0 * y0) (y1 * y1) (c * c) * Real.sqrt (deltaY y2 y0 y1 c (63 /
@@ -1422,8 +1438,9 @@ private theorem pin_y5_lin2 {aDih cLin : QR} {aR cR : ℝ}
       | 4 => simp only [boxPin3, tBox, vec6, qr252_val, qrS8_val]; exact h4
       | 5 => simp only [boxPin3, tBox, vec6, qr2_val, qr252_val]; exact hcI
     have hp := hpos (vec6 y0 y1 y2 (63 / 25) y4 c) hmem
-    have hcRne : cR ≠ 0 := by rw [← hcR, qrToQ_eq_real]; exact div_ne_zero (by exact_mod_cast hcne)
-      (by positivity)
+    have hcRne : cR ≠ 0 := by
+      rw [← hcR, qrToQ_eq_real]
+      exact div_ne_zero (by exact_mod_cast hcne) (by positivity)
     simp only [cleanDerivLinTarget, cleanDerivLinCore, Bool.false_eq_true, ↓reduceIte, haR, hcR,
       hcRne, vec6] at hp
     rw [div_add' _ _ _ (ne_of_gt hden)]
@@ -1474,15 +1491,17 @@ private theorem pin_y5_pure {aDih : QR} {aR : ℝ} (haR : (qrToQ aDih : ℝ) = a
     have hy1p : 0 < y1 := by linarith
     have hy2p : 0 < y2 := by linarith
     have hx1 : xrr y0 y2 y4 = xrr y2 y0 y4 := by unfold xrr; ring
-    rw [show xrr y1 y2 (63 / 25) = xrr y2 y1 (63 / 25) by unfold xrr; ring, hx1] at hp
-    rw [num1_eq_32_mPolyCore (rho y2) (rho y0 + aR) (rho y1) y2 y0 y1 c (63 / 25) y4 (ne_of_gt hy2p)
-      (ne_of_gt hy0p) (ne_of_gt hy1p)] at hp
+    have hx2 : xrr y1 y2 (63 / 25) = xrr y2 y1 (63 / 25) := by unfold xrr; ring
+    rw [hx2, hx1] at hp
+    rw [num1_eq_32_mPolyCore (rho y2) (rho y0 + aR) (rho y1) y2 y0 y1 c (63 / 25) y4
+      (ne_of_gt hy2p) (ne_of_gt hy0p) (ne_of_gt hy1p)] at hp
     have hden_n : 0 < y2 * (y0 * y0 * y0) * (y1 * y1 * y1) := by positivity
     have hM : 0 < mPolyCore (rho y2) (rho y0 + aR) (rho y1) y2 y0 y1 c (63 / 25) y4 := by
       have h1' := (div_pos_iff_of_pos_right hden_n).mp hp
       linarith
-    have hD' : deltaY y2 y0 y1 c (63 / 25) y4 = deltaY y0 y1 y2 (63 / 25) y4 c := by unfold deltaY
-      deltaX; ring
+    have hD' : deltaY y2 y0 y1 c (63 / 25) y4 = deltaY y0 y1 y2 (63 / 25) y4 c := by
+      unfold deltaY deltaX
+      ring
     have hsd : 0 < Real.sqrt (deltaY y2 y0 y1 c (63 / 25) y4) := Real.sqrt_pos.mpr (by rwa [hD'])
     have hcpos : 0 < c := by linarith [hcI.1]
     exact le_of_lt (by positivity)
@@ -1536,18 +1555,21 @@ private theorem pin_y4_pure {aDih : QR} {aR : ℝ} (haR : (qrToQ aDih : ℝ) = a
     have hy0p : 0 < y0 := by linarith
     have hy1p : 0 < y1 := by linarith
     have hy2p : 0 < y2 := by linarith
-    rw [show xrr y0 y2 c = xrr y2 y0 c by unfold xrr; ring, show xrr y0 y1 2 = xrr y1 y0 2 by unfold
-      xrr; ring] at hp
+    have hx1 : xrr y0 y2 c = xrr y2 y0 c := by unfold xrr; ring
+    have hx2 : xrr y0 y1 2 = xrr y1 y0 2 := by unfold xrr; ring
+    rw [hx1, hx2] at hp
     rw [num1_eq_32_mPolyCore (rho y1) (rho y2) (rho y0 + aR) y1 y2 y0 c 2 (63 / 25) (ne_of_gt hy1p)
       (ne_of_gt hy2p) (ne_of_gt hy0p)] at hp
     have hden_n : 0 < y1 * (y2 * y2 * y2) * (y0 * y0 * y0) := by positivity
     have hM : 0 < mPolyCore (rho y1) (rho y2) (rho y0 + aR) y1 y2 y0 c 2 (63 / 25) := by
       have h1' := (div_pos_iff_of_pos_right hden_n).mp hp
       linarith
-    have hD' : deltaY y1 y2 y0 c 2 (63 / 25) = deltaY y0 y1 y2 (63 / 25) c 2 := by unfold deltaY
-      deltaX; ring
-    have hU' : upsX (y2 * y2) (y0 * y0) (c * c) = upsX (y0 * y0) (y2 * y2) (c * c) := by unfold
-      upsX; ring
+    have hD' : deltaY y1 y2 y0 c 2 (63 / 25) = deltaY y0 y1 y2 (63 / 25) c 2 := by
+      unfold deltaY deltaX
+      ring
+    have hU' : upsX (y2 * y2) (y0 * y0) (c * c) = upsX (y0 * y0) (y2 * y2) (c * c) := by
+      unfold upsX
+      ring
     have hsd : 0 < Real.sqrt (deltaY y1 y2 y0 c 2 (63 / 25)) := Real.sqrt_pos.mpr (by rwa [hD'])
     have hcpos : 0 < c := by linarith [hcI.1]
     have hUpos : 0 < upsX (y2 * y2) (y0 * y0) (c * c) := by rwa [hU']

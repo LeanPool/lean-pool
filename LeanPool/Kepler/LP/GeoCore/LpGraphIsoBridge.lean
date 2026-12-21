@@ -347,7 +347,7 @@ theorem list_face_eq_findFaceDarts (ctx : LpGeoCtx) {d : ℕ × ℕ}
           = (s.length + s.idxOf x) % s.length := by congr 1; omega
       rw [Nat.add_mod, Nat.mod_mod, ← Nat.add_mod, h1, Nat.add_mod_left, Nat.mod_eq_of_lt hxlt]
     refine ⟨n, ?_⟩
-    show (hypermapOfList ctx.L ctx.hL).faceMap^[n] d = x
+    change (hypermapOfList ctx.L ctx.hL).faceMap^[n] d = x
     rw [(hiter n).1, hmod, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hxlt,
         Option.getD_some, List.getElem_idxOf hxlt]
 

@@ -64,10 +64,12 @@ theorem lpW2_9251360200 : lpIneqStatement_071 := by
     linarith
   intro y1 y2 y3 y4 y5 y6 hb1 hb2 hb3 hb4 hb5 hb6 hsp0
   set x : Fin 6 → ℝ := vec6 y1 y2 y3 y4 y5 y6
-  have hLc_c : (qrToQ ⟨(4074 : Int), 3124⟩ : ℝ) = (4074 / 3125 : ℝ) := by simp only [qrToQ_def];
+  have hLc_c : (qrToQ ⟨(4074 : Int), 3124⟩ : ℝ) = (4074 / 3125 : ℝ) := by
+    simp only [qrToQ_def]
     norm_num
-  have hRm_c : (qrToQ ⟨(51 : Int), 499999999999⟩ : ℝ) = (51 / 500000000000 : ℝ) := by simp only
-    [qrToQ_def]; norm_num
+  have hRm_c : (qrToQ ⟨(51 : Int), 499999999999⟩ : ℝ) = (51 / 500000000000 : ℝ) := by
+    simp only [qrToQ_def]
+    norm_num
   have hLy_c : (fun i : Fin 6 => (qrToQ (vec6 ⟨(433 : Int), 499⟩ ⟨(-761 : Int), 1999⟩ ⟨(-761 : Int),
     1999⟩ ⟨(841 : Int), 999⟩ ⟨(-501 : Int), 999⟩ ⟨(-501 : Int), 999⟩ i) : ℝ)) = vec6 ((433 / 500 :
     ℝ)) (-(761 / 2000 : ℝ)) (-(761 / 2000 : ℝ)) ((841 / 1000 : ℝ)) (-(501 / 1000 : ℝ)) (-(501 / 1000
@@ -81,7 +83,10 @@ theorem lpW2_9251360200 : lpIneqStatement_071 := by
     intro b t hchk hmem; have hp := rhazimCos0_pos_of_analytic ⟨(4074 : Int), 3124⟩ (vec6 ⟨(433 :
       Int), 499⟩ ⟨(-761 : Int), 1999⟩ ⟨(-761 : Int), 1999⟩ ⟨(841 : Int), 999⟩ ⟨(-501 : Int), 999⟩
       ⟨(-501 : Int), 999⟩) ⟨(51 : Int), 499999999999⟩ none b [(1, 2)] t hchk x hmem (fun p hp => by
-      simp at hp; subst hp; exact hsp0) trivial; rwa [hLc_c, hLy_c, hRm_c] at hp
+        simp only [List.mem_singleton] at hp
+        subst hp
+        exact hsp0) trivial
+    rwa [hLc_c, hLy_c, hRm_c] at hp
   have hpos : 0 < rhazimCosTarget 0 false (4074 / 3125 : ℝ) (vec6 ((433 / 500 : ℝ)) (-(761 / 2000 :
     ℝ)) (-(761 / 2000 : ℝ)) ((841 / 1000 : ℝ)) (-(501 / 1000 : ℝ)) (-(501 / 1000 : ℝ))) (51 /
     500000000000 : ℝ) x := by
@@ -94,35 +99,60 @@ theorem lpW2_9251360200 : lpIneqStatement_071 := by
               · by_cases hc_4_3982 : y5 ≤ (213 / 100 : ℝ)
                 · exact hrun box_nliLp_9251360200_rhazim_cos_s0 tree_nliLp_9251360200_rhazim_cos_s0
                   cert_nliLp_9251360200_rhazim_cos_s0 fun i => by
-                    fin_cases i <;> (dsimp [x, box_nliLp_9251360200_rhazim_cos_s0, tBox, vec6]; simp
-                      only [qrToQ_def]; norm_num); exact ⟨hb1.1, hc_0_6325⟩; exact ⟨hb2.1,
-                      hc_1_3103⟩; exact ⟨hb3.1, hc_2_5299⟩; exact ⟨hb4.1, hb4.2⟩; exact ⟨hb5.1,
-                      hc_4_3982⟩; exact ⟨hb6.1, hc_5_3318⟩
+                    fin_cases i <;>
+                      (dsimp [x, box_nliLp_9251360200_rhazim_cos_s0, tBox, vec6];
+                        simp only [qrToQ_def]; norm_num)
+                    · exact ⟨hb1.1, hc_0_6325⟩
+                    · exact ⟨hb2.1, hc_1_3103⟩
+                    · exact ⟨hb3.1, hc_2_5299⟩
+                    · exact ⟨hb4.1, hb4.2⟩
+                    · exact ⟨hb5.1, hc_4_3982⟩
+                    · exact ⟨hb6.1, hc_5_3318⟩
                 · exact hrun box_nliLp_9251360200_rhazim_cos_s1 tree_nliLp_9251360200_rhazim_cos_s1
                   cert_nliLp_9251360200_rhazim_cos_s1 fun i => by
-                    fin_cases i <;> (dsimp [x, box_nliLp_9251360200_rhazim_cos_s1, tBox, vec6]; simp
-                      only [qrToQ_def]; norm_num); exact ⟨hb1.1, hc_0_6325⟩; exact ⟨hb2.1,
-                      hc_1_3103⟩; exact ⟨hb3.1, hc_2_5299⟩; exact ⟨hb4.1, hb4.2⟩; exact
-                      ⟨le_of_not_ge hc_4_3982, hc_4_2848⟩; exact ⟨hb6.1, hc_5_3318⟩
+                    fin_cases i <;>
+                      (dsimp [x, box_nliLp_9251360200_rhazim_cos_s1, tBox, vec6];
+                        simp only [qrToQ_def]; norm_num)
+                    · exact ⟨hb1.1, hc_0_6325⟩
+                    · exact ⟨hb2.1, hc_1_3103⟩
+                    · exact ⟨hb3.1, hc_2_5299⟩
+                    · exact ⟨hb4.1, hb4.2⟩
+                    · exact ⟨le_of_not_ge hc_4_3982, hc_4_2848⟩
+                    · exact ⟨hb6.1, hc_5_3318⟩
               · exact hrun box_nliLp_9251360200_rhazim_cos_s2 tree_nliLp_9251360200_rhazim_cos_s2
                 cert_nliLp_9251360200_rhazim_cos_s2 fun i => by
-                  fin_cases i <;> (dsimp [x, box_nliLp_9251360200_rhazim_cos_s2, tBox, vec6]; simp
-                    only [qrToQ_def]; norm_num); exact ⟨le_of_not_ge hc_0_6325, hc_0_5191⟩; exact
-                    ⟨hb2.1, hc_1_3103⟩; exact ⟨hb3.1, hc_2_5299⟩; exact ⟨hb4.1, hb4.2⟩; exact
-                    ⟨hb5.1, hc_4_2848⟩; exact ⟨hb6.1, hc_5_3318⟩
+                  fin_cases i <;>
+                    (dsimp [x, box_nliLp_9251360200_rhazim_cos_s2, tBox, vec6];
+                      simp only [qrToQ_def]; norm_num)
+                  · exact ⟨le_of_not_ge hc_0_6325, hc_0_5191⟩
+                  · exact ⟨hb2.1, hc_1_3103⟩
+                  · exact ⟨hb3.1, hc_2_5299⟩
+                  · exact ⟨hb4.1, hb4.2⟩
+                  · exact ⟨hb5.1, hc_4_2848⟩
+                  · exact ⟨hb6.1, hc_5_3318⟩
             · by_cases hc_4_5817 : y5 ≤ (213 / 100 : ℝ)
               · exact hrun box_nliLp_9251360200_rhazim_cos_s3 tree_nliLp_9251360200_rhazim_cos_s3
                 cert_nliLp_9251360200_rhazim_cos_s3 fun i => by
-                  fin_cases i <;> (dsimp [x, box_nliLp_9251360200_rhazim_cos_s3, tBox, vec6]; simp
-                    only [qrToQ_def]; norm_num); exact ⟨hb1.1, hc_0_5191⟩; exact ⟨hb2.1, hc_1_3103⟩;
-                    exact ⟨le_of_not_ge hc_2_5299, hb3.2⟩; exact ⟨hb4.1, hb4.2⟩; exact ⟨hb5.1,
-                    hc_4_5817⟩; exact ⟨hb6.1, hc_5_3318⟩
+                  fin_cases i <;>
+                    (dsimp [x, box_nliLp_9251360200_rhazim_cos_s3, tBox, vec6];
+                      simp only [qrToQ_def]; norm_num)
+                  · exact ⟨hb1.1, hc_0_5191⟩
+                  · exact ⟨hb2.1, hc_1_3103⟩
+                  · exact ⟨le_of_not_ge hc_2_5299, hb3.2⟩
+                  · exact ⟨hb4.1, hb4.2⟩
+                  · exact ⟨hb5.1, hc_4_5817⟩
+                  · exact ⟨hb6.1, hc_5_3318⟩
               · exact hrun box_nliLp_9251360200_rhazim_cos_s4 tree_nliLp_9251360200_rhazim_cos_s4
                 cert_nliLp_9251360200_rhazim_cos_s4 fun i => by
-                  fin_cases i <;> (dsimp [x, box_nliLp_9251360200_rhazim_cos_s4, tBox, vec6]; simp
-                    only [qrToQ_def]; norm_num); exact ⟨hb1.1, hc_0_5191⟩; exact ⟨hb2.1, hc_1_3103⟩;
-                    exact ⟨le_of_not_ge hc_2_5299, hb3.2⟩; exact ⟨hb4.1, hb4.2⟩; exact ⟨le_of_not_ge
-                    hc_4_5817, hc_4_2848⟩; exact ⟨hb6.1, hc_5_3318⟩
+                  fin_cases i <;>
+                    (dsimp [x, box_nliLp_9251360200_rhazim_cos_s4, tBox, vec6];
+                      simp only [qrToQ_def]; norm_num)
+                  · exact ⟨hb1.1, hc_0_5191⟩
+                  · exact ⟨hb2.1, hc_1_3103⟩
+                  · exact ⟨le_of_not_ge hc_2_5299, hb3.2⟩
+                  · exact ⟨hb4.1, hb4.2⟩
+                  · exact ⟨le_of_not_ge hc_4_5817, hc_4_2848⟩
+                  · exact ⟨hb6.1, hc_5_3318⟩
           · exact hrun box_nliLp_9251360200_rhazim_cos_s5 tree_nliLp_9251360200_rhazim_cos_s5
             cert_nliLp_9251360200_rhazim_cos_s5 fun i => by
               fin_cases i <;> (dsimp [x, box_nliLp_9251360200_rhazim_cos_s5, tBox, vec6]; simp only
@@ -225,20 +255,26 @@ theorem lpW2_5957966880 : lpIneqStatement_080 := by
       : ℝ)) → (393 / 250 : ℝ) + (a1 * (3 / 5 : ℝ) + a2 * -(3639 / 10000 : ℝ) + a3 * -(3639 / 10000 :
       ℝ) + a4 * (137 / 200 : ℝ) + a5 * -(3639 / 10000 : ℝ) + a6 * -(3639 / 10000 : ℝ)) < rhazim a1
       a2 a3 a4 a5 a6)
-      (fun a1 a2 a3 a4 a5 a6 h h1 h2 h3 h4 h5 h6 => by have := h h1 h3 h2 h4 h6 h5; rw [←
-        rhazim_sym_wing a1 a2 a3 a4 a5 a6] at this; linarith)
-      (fun a1 a2 a3 a4 a5 a6 h h1 h2 h3 h4 h5 h6 => by have := h h1 h6 h5 h4 h3 h2; rw [←
-        rhazim_sym_fb a1 a2 a3 a4 a5 a6] at this; linarith)
+      (fun a1 a2 a3 a4 a5 a6 h h1 h2 h3 h4 h5 h6 => by
+        have hp := h h1 h3 h2 h4 h6 h5
+        rw [← rhazim_sym_wing a1 a2 a3 a4 a5 a6] at hp
+        linarith)
+      (fun a1 a2 a3 a4 a5 a6 h h1 h2 h3 h4 h5 h6 => by
+        have hp := h h1 h6 h5 h4 h3 h2
+        rw [← rhazim_sym_fb a1 a2 a3 a4 a5 a6] at hp
+        linarith)
       (fun a1 a2 a3 a4 a5 a6 h23 h25 h26 h1 h2 h3 h4 h5 h6 => hcore a1 a2 a3 a4 a5 a6 h1 h2 h3 h4 h5
         h6 h23 h25 h26)
       y1 y2 y3 y4 y5 y6 hb1 hb2 hb3 hb4 hb5 hb6
     linarith
   intro y1 y2 y3 y4 y5 y6 hb1 hb2 hb3 hb4 hb5 hb6 hsp0 hsp1 hsp2
   set x : Fin 6 → ℝ := vec6 y1 y2 y3 y4 y5 y6
-  have hLc_c : (qrToQ ⟨(393 : Int), 249⟩ : ℝ) = (393 / 250 : ℝ) := by simp only [qrToQ_def];
+  have hLc_c : (qrToQ ⟨(393 : Int), 249⟩ : ℝ) = (393 / 250 : ℝ) := by
+    simp only [qrToQ_def]
     norm_num
-  have hRm_c : (qrToQ ⟨(603 : Int), 499999999999⟩ : ℝ) = (603 / 500000000000 : ℝ) := by simp only
-    [qrToQ_def]; norm_num
+  have hRm_c : (qrToQ ⟨(603 : Int), 499999999999⟩ : ℝ) = (603 / 500000000000 : ℝ) := by
+    simp only [qrToQ_def]
+    norm_num
   have hLy_c : (fun i : Fin 6 => (qrToQ (vec6 ⟨(3 : Int), 4⟩ ⟨(-3639 : Int), 9999⟩ ⟨(-3639 : Int),
     9999⟩ ⟨(137 : Int), 199⟩ ⟨(-3639 : Int), 9999⟩ ⟨(-3639 : Int), 9999⟩ i) : ℝ)) = vec6 ((3 / 5 :
     ℝ)) (-(3639 / 10000 : ℝ)) (-(3639 / 10000 : ℝ)) ((137 / 200 : ℝ)) (-(3639 / 10000 : ℝ)) (-(3639
@@ -252,9 +288,14 @@ theorem lpW2_5957966880 : lpIneqStatement_080 := by
     intro b t hchk hmem; have hp := rhazimCos0_pos_of_analytic ⟨(393 : Int), 249⟩ (vec6 ⟨(3 : Int),
       4⟩ ⟨(-3639 : Int), 9999⟩ ⟨(-3639 : Int), 9999⟩ ⟨(137 : Int), 199⟩ ⟨(-3639 : Int), 9999⟩
       ⟨(-3639 : Int), 9999⟩) ⟨(603 : Int), 499999999999⟩ none b [(1, 2), (1, 4), (1, 5)] t hchk x
-      hmem (fun p hp => by simp only [List.mem_cons, List.not_mem_nil, or_false] at hp; rcases hp
-      with rfl | rfl | rfl; exact hsp0; exact hsp1; exact hsp2) trivial; rwa [hLc_c, hLy_c, hRm_c]
-      at hp
+      hmem
+      (fun p hp => by
+        simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+        rcases hp with rfl | rfl | rfl
+        · exact hsp0
+        · exact hsp1
+        · exact hsp2) trivial
+    rwa [hLc_c, hLy_c, hRm_c] at hp
   have hpos : 0 < rhazimCosTarget 0 false (393 / 250 : ℝ) (vec6 ((3 / 5 : ℝ)) (-(3639 / 10000 : ℝ))
     (-(3639 / 10000 : ℝ)) ((137 / 200 : ℝ)) (-(3639 / 10000 : ℝ)) (-(3639 / 10000 : ℝ))) (603 /
     500000000000 : ℝ) x := by

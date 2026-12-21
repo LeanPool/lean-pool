@@ -88,8 +88,8 @@ theorem nliRestTXQTPVC : bank_TXQTPVC := by
   unfold bank_TXQTPVC
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
   by_cases hall : y2 ≤ 2.02 ∧ y3 ≤ 2.02 ∧ y5 ≤ 2.02 ∧ y6 ≤ 2.02
-  · rcases sh_dihY_gt_2089 (vec6 y1 y2 y3 y4 y5 y6) h1l h1h h2l hall.1 h3l hall.2.1 h4l h4h h5l
-    hall.2.2.1 h6l hall.2.2.2 with hd | hr
+  · rcases sh_dihY_gt_2089 (vec6 y1 y2 y3 y4 y5 y6) h1l h1h h2l hall.1 h3l hall.2.1 h4l h4h
+      h5l hall.2.2.1 h6l hall.2.2.2 with hd | hr
     · exact Or.inr (Or.inr (Or.inl hd))
     · exact Or.inr (Or.inl hr)
   · by_cases hdl : dihY y1 y2 y3 y4 y5 y6 < 1.946
@@ -164,8 +164,12 @@ private theorem pem_g3_ge208 (y1 y2 y6 : ℝ)
         norm_num)
       (fun i => by fin_cases i <;> (unfold pem_g3_ge208_m1_box vec6; simp only [qrToQ_def]) <;>
         norm_num)
-      (fun y hy => by have := (hy 0).2; simp only [tBox, pem_g3_ge208_m1_box, vec6, tQR_toQ_toR] at
-        this; norm_num at this; simp only [↓reduceIte]; linarith [two_h0_eq])
+      (fun y hy => by
+        have h := (hy 0).2
+        simp only [tBox, pem_g3_ge208_m1_box, vec6, tQR_toQ_toR] at h
+        norm_num at h
+        simp only [↓reduceIte]
+        linarith [two_h0_eq])
       (by unfold pem_g3_ge208_m1_box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
       (by unfold pem_g3_ge208_m1_box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
       (vec6 y1 y2 2 2 2 y6) hx hdom
@@ -184,8 +188,12 @@ private theorem pem_g3_ge208 (y1 y2 y6 : ℝ)
         norm_num)
       (fun i => by fin_cases i <;> (unfold pem_g3_ge208_m0_box vec6; simp only [qrToQ_def]) <;>
         norm_num)
-      (fun y hy => by have := (hy 0).1; simp only [tBox, pem_g3_ge208_m0_box, vec6, tQR_toQ_toR] at
-        this; norm_num at this; simp only [Bool.false_eq_true, ↓reduceIte]; linarith [two_h0_eq])
+      (fun y hy => by
+        have h := (hy 0).1
+        simp only [tBox, pem_g3_ge208_m0_box, vec6, tQR_toQ_toR] at h
+        norm_num at h
+        simp only [Bool.false_eq_true, ↓reduceIte]
+        linarith [two_h0_eq])
       (by unfold pem_g3_ge208_m0_box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
       (by unfold pem_g3_ge208_m0_box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
       (vec6 y1 y2 2 2 2 y6) hx hdom
@@ -213,8 +221,12 @@ private theorem pem_g3_ge215 (y1 y2 y6 : ℝ)
         norm_num)
       (fun i => by fin_cases i <;> (unfold pem_g3_ge215_m1_box vec6; simp only [qrToQ_def]) <;>
         norm_num)
-      (fun y hy => by have := (hy 0).2; simp only [tBox, pem_g3_ge215_m1_box, vec6, tQR_toQ_toR] at
-        this; norm_num at this; simp only [↓reduceIte]; linarith [two_h0_eq])
+      (fun y hy => by
+        have h := (hy 0).2
+        simp only [tBox, pem_g3_ge215_m1_box, vec6, tQR_toQ_toR] at h
+        norm_num at h
+        simp only [↓reduceIte]
+        linarith [two_h0_eq])
       (by unfold pem_g3_ge215_m1_box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
       (by unfold pem_g3_ge215_m1_box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
       (vec6 y1 y2 2 2 2 y6) hx hdom
@@ -233,8 +245,12 @@ private theorem pem_g3_ge215 (y1 y2 y6 : ℝ)
         norm_num)
       (fun i => by fin_cases i <;> (unfold pem_g3_ge215_m0_box vec6; simp only [qrToQ_def]) <;>
         norm_num)
-      (fun y hy => by have := (hy 0).1; simp only [tBox, pem_g3_ge215_m0_box, vec6, tQR_toQ_toR] at
-        this; norm_num at this; simp only [Bool.false_eq_true, ↓reduceIte]; linarith [two_h0_eq])
+      (fun y hy => by
+        have h := (hy 0).1
+        simp only [tBox, pem_g3_ge215_m0_box, vec6, tQR_toQ_toR] at h
+        norm_num at h
+        simp only [Bool.false_eq_true, ↓reduceIte]
+        linarith [two_h0_eq])
       (by unfold pem_g3_ge215_m0_box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
       (by unfold pem_g3_ge215_m0_box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
       (vec6 y1 y2 2 2 2 y6) hx hdom
@@ -427,7 +443,8 @@ theorem nliRestPEMKWU : bank_PEMKWU := by
   · exact pemkwu_ordered y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h h53
   · have h35 : y3 ≤ y5 := le_of_not_ge h53
     have hinv := v4_perm_invariants cOxIdx3 (Or.inr (Or.inr rfl)) (vec6 y1 y2 y3 y4 y5 y6)
-    have hp : permAct cOxIdx3 (vec6 y1 y2 y3 y4 y5 y6) = vec6 y1 y6 y5 y4 y3 y2 := by funext i;
+    have hp : permAct cOxIdx3 (vec6 y1 y2 y3 y4 y5 y6) = vec6 y1 y6 y5 y4 y3 y2 := by
+      funext i
       fin_cases i <;> rfl
     rw [hp] at hinv; simp only [vec6] at hinv
     have hdih : dihY y1 y6 y5 y4 y3 y2 = dihY y1 y2 y3 y4 y5 y6 := hinv.2.2.1

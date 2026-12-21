@@ -157,7 +157,7 @@ theorem dart3_azim2_eq_dih2Y_at_P (ctx : LpGeoCtx) {i : Nat}
   rw [haz, hfd, azimDart_eq_dihY_clean ctx.hfan hfs hwu1]
   obtain ⟨h1, h2, h3, h4, h5, h6⟩ := dart3_yf_eq ctx hi hd
   simp only [h1, h2, h3, h4, h5, h6]
-  show dihY (y2Fan d) (y3Fan ctx.V ctx.E d) (y1Fan d) (y5Fan ctx.V ctx.E d)
+  change dihY (y2Fan d) (y3Fan ctx.V ctx.E d) (y1Fan d) (y5Fan ctx.V ctx.E d)
       (y6Fan d) (y4Fan ctx.V ctx.E d)
     = dih2Y (y1Fan d) (y2Fan d) (y3Fan ctx.V ctx.E d) (y4Fan ctx.V ctx.E d)
         (y5Fan ctx.V ctx.E d) (y6Fan d)
@@ -232,7 +232,7 @@ theorem dart3_rhazim3_eq_rhazim2_perm_at_P (ctx : LpGeoCtx) {i : Nat}
   rw [haz, hinv, rhazimFan_eq_rhazim_clean ctx.hfan hfs hsub huv1]
   obtain ⟨h1, h2, h3, h4, h5, h6⟩ := dart3_y_invf_eq ctx hi hd
   simp only [h1, h2, h3, h4, h5, h6]
-  show rhazim (y3Fan ctx.V ctx.E d) (y1Fan d) (y2Fan d) (y6Fan d)
+  change rhazim (y3Fan ctx.V ctx.E d) (y1Fan d) (y2Fan d) (y6Fan d)
       (y4Fan ctx.V ctx.E d) (y5Fan ctx.V ctx.E d)
     = rhazim2 (y1Fan d) (y3Fan ctx.V ctx.E d) (y2Fan d) (y4Fan ctx.V ctx.E d)
         (y6Fan d) (y5Fan ctx.V ctx.E d)
