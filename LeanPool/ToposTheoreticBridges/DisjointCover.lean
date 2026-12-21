@@ -49,7 +49,7 @@ variable {C : Type u} [Category.{v} C]
 
 /-- Two morphisms out of `Z` agree when they agree on the pullbacks of the coprojections of a
 finite coproduct along a morphism `Z ⟶ ∐ Y`. -/
-theorem hom_ext_of_sigma [FinitaryPreExtensive C] [HasPullbacks C] {ι : Type} [Finite ι]
+theorem hom_ext_of_sigma [FinitaryPreExtensive C] {ι : Type} [Finite ι]
     {Y : ι → C} {Z W : C} (f : Z ⟶ ∐ Y) {g h : Z ⟶ W}
     (H : ∀ i, pullback.fst f (Sigma.ι Y i) ≫ g = pullback.fst f (Sigma.ι Y i) ≫ h) :
     g = h := by
