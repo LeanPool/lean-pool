@@ -27,7 +27,7 @@ namespace KPZDirectedLandscape
 
 /-- The directed-landscape law in the finite-wedge KPZ characterization
 (landscape.tex lines 221–229, 668–672, and 736–742). The marginal clause uses
-MQR (4.7), as in the input to Dauvergne–Zhang Theorem 1.3. -/
+equation (4.7) of the Acta edition of MQR, as in the input to Dauvergne–Zhang Theorem 1.3. -/
 def IsDLLaw (μ : FieldLaw) : Prop :=
   incrementIndependent μ ∧ metricComposition μ ∧
   ∀ (s t : ℝ) (hst : s < t) (h : FiniteWedge) (m : ℕ+)

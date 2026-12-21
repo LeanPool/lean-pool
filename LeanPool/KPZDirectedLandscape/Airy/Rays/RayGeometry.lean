@@ -16,7 +16,7 @@ import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 # Geometry and absolute integrability of the upward Airy rays
 
 The frozen contour travels from the lower ray to the upper ray through zero
-(MQR, p. 15, footnote 17, and ls:695–701). The cubic is real and negative on
+(MQR, Acta edition, footnote 17, and ls:695–701). The cubic is real and negative on
 both rays. For a fixed spectral argument the linear term can be absorbed in
 a cubic envelope.
 -/

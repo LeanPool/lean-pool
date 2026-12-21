@@ -19,7 +19,8 @@ import LeanPool.KPZDirectedLandscape.TASEP.Height.Bounds2
 
 For small mesh the one-based labels are in range and decrease as the
 observations increase. Thus the transposed transfer term is ordered as in
-MQR (3.22). Lower thresholds give a common real domain for tuple integrals.
+equation (3.22) of the Acta edition of MQR. Lower thresholds give a common real
+domain for tuple integrals.
 -/
 
 public section

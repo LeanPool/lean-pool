@@ -22,7 +22,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 At each pair of imaginary heights, a primitive on a disk compares the two
 truncated rays joined by horizontal segments to the unit vertical line.
 Cubic damping makes the horizontal contributions vanish (DLMF §9.5(ii),
-MQR p. 15, footnote 17).
+MQR, Acta edition, footnote 17).
 -/
 
 @[expose] public section

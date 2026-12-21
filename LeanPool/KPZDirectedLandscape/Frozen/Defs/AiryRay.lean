@@ -23,7 +23,7 @@ open scoped BigOperators ENNReal NNReal
 
 namespace KPZDirectedLandscape
 
-/-- A parameterization of the upward Airy rays in MQR (3.10)
+/-- A parameterization of the upward Airy rays in equation (3.10) of the Acta edition of MQR
 (landscape.tex lines 695–701). -/
 noncomputable def airyRay (u : ℝ) : ℂ :=
   ((|u| / 2 : ℝ) : ℂ) + Complex.I * ((Real.sqrt 3 / 2 * u : ℝ) : ℂ)

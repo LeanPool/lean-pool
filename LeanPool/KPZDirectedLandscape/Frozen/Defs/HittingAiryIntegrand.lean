@@ -28,7 +28,7 @@ open scoped BigOperators ENNReal NNReal
 namespace KPZDirectedLandscape
 
 /-- The contribution to the Airy integrand of a specified first hit
-(landscape.tex lines 695–703, MQR (3.11)). -/
+(landscape.tex lines 695–703, equation (3.11) of the Acta edition of MQR). -/
 noncomputable def hittingAiryIntegrand (h : FiniteWedge) (left : Bool)
     (r : Set.Ioi (0 : ℝ)) (x z v : ℝ) (i : h.sites) (w : h.sites → ℝ) : ℝ := by
   classical

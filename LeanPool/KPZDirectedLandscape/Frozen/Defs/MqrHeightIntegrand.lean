@@ -26,7 +26,7 @@ open scoped BigOperators ENNReal NNReal
 
 namespace KPZDirectedLandscape
 
-/-- The common-height integrand in MQR (4.5), split at zero
+/-- The common-height integrand in equation (4.5) of the Acta edition of MQR, split at zero
 (landscape.tex lines 695–703). -/
 noncomputable def mqrHeightIntegrand {m : ℕ} (h : FiniteWedge) (r : Set.Ioi (0 : ℝ))
     (ξ : Fin m → ℝ) (u v : Fin m × ℝ) (z : ℝ) : ℝ :=

@@ -17,8 +17,8 @@ import Mathlib.Analysis.Complex.Exponential
 For each tuple, the product of the row factors cancels the product of the
 column factors in the sampled principal minor. The admissibility certificate
 and the Fredholm series therefore transfer for arbitrary unit-valued weights,
-including the polynomial weight of MQR (4.6) and the exponential weight of
-`landscape.tex`, line 705.
+including the polynomial weight in equation (4.6) of the Acta edition of MQR
+and the exponential weight of `landscape.tex`, line 705.
 -/
 
 public section
@@ -87,7 +87,7 @@ section Applications
 
 variable {m : ℕ} {μ : Measure (Fin m × ℝ)} [SigmaFinite μ]
 
--- MQR (4.6) uses one-based labels, so the exponent at `i : Fin m` is `2 * (i.val + 1)`.
+-- Equation (4.6) of the Acta edition uses one-based labels. The exponent is `2 * (i.val + 1)`.
 example (K : Kernel ℝ μ) :
     let weight := fun x : Fin m × ℝ => (1 + x.2 ^ 2) ^ (2 * (x.1.val + 1))
     let K' := fun x y => weight x * K.val x y * (weight y)⁻¹

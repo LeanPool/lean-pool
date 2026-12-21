@@ -13,7 +13,8 @@ public import LeanPool.KPZDirectedLandscape.KPZFixedPoint.Cells.CellProduct
 /-!
 # Reflected discrete minors
 
-MQR (3.21)–(3.22) reflect the height coordinates and transpose the kernel.
+Equations (3.21)–(3.22) of the Acta edition of MQR reflect the height coordinates
+and transpose the kernel.
 Here the reflected height coordinate is the cell map. Transposing the
 sampled matrix preserves its determinant, and row rescaling gives one inverse
 mesh factor per row.

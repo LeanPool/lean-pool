@@ -24,7 +24,7 @@ open scoped BigOperators ENNReal NNReal
 namespace KPZDirectedLandscape
 
 /-- The tangent of the upward Airy rays away from the single corner
-(landscape.tex lines 695–701, MQR (3.10)). -/
+(landscape.tex lines 695–701, equation (3.10) of the Acta edition of MQR). -/
 noncomputable def airyRayTangent (u : ℝ) : ℂ :=
   (if u < 0 then -(1 : ℂ) / 2 else 1 / 2) + Complex.I * ((Real.sqrt 3 / 2 : ℝ) : ℂ)
 

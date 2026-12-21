@@ -26,7 +26,7 @@ open scoped BigOperators ENNReal NNReal
 
 namespace KPZDirectedLandscape
 
-/-- The parameterized free Airy integrand in MQR (3.10)
+/-- The parameterized free Airy integrand in equation (3.10) of the Acta edition of MQR
 (landscape.tex lines 695–701). -/
 noncomputable def airyIntegrand (r : Set.Ioi (0 : ℝ)) (x z v u : ℝ) : ℂ :=
   Complex.exp ((r : ℝ) * airyRay u ^ 3 / 3 +

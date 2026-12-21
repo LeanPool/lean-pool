@@ -37,7 +37,8 @@ theorem fredholmTerm_zeroWedge_eq_airyTerm (r : Ioi (0 : ℝ)) (b : ℝ) (n : �
   fredholmTerm_zeroWedge_eq_airyTerm_of_inputs mqrExtendedKernel_zeroWedge
     isAdmissible_mqrExtendedKernel_zeroWedge r b n
 
-/-- The zero-wedge MQR CDF equals the GUE Tracy–Widom CDF at the rescaled threshold. -/
+/-- The zero-wedge MQR CDF equals the GUE Tracy–Widom CDF at the rescaled threshold,
+using the units of equation (4.14) and Theorem 4.5(i) in the Acta edition of MQR. -/
 theorem mqrCdf_zeroWedge_eq_tracyWidomGUE (r : Ioi (0 : ℝ)) (b : ℝ) :
     mqrCdf zeroWedge r (fun _ : Fin 1 => 0)
         strictMono_zeroObservation (fun _ => b) =

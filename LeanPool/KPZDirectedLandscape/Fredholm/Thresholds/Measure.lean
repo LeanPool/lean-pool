@@ -15,7 +15,8 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 # Measure on tagged threshold half-lines
 
 The observation domain is the disjoint union of the open half-lines in
-landscape.tex line 674, with the strict cutoff of MQR (2.4) and (4.7).
+landscape.tex line 674, with the strict cutoff of equations (2.4) and (4.7)
+in the Acta edition of MQR.
 The subtype measure pushes forward to the restriction of counting times Lebesgue measure.
 -/
 

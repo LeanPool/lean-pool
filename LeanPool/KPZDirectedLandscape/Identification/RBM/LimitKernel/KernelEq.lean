@@ -19,7 +19,8 @@ import Mathlib.MeasureTheory.Group.Integral
 # NQR's kernel (3.1) is MQR's extended kernel, transposed and reflected
 
 For a one-sided finite wedge, `K^FP_t(x_i,u;x_j,u') = K^MQR(x_j,−u';x_i,−u)`, where `K^MQR` is the
-host's frozen `mqrExtendedKernel` (MQR (4.5) split at zero). The reflection `u ↦ −u` turns
+host's frozen `mqrExtendedKernel` (equation (4.5) of the Acta edition of MQR, split at zero).
+The reflection `u ↦ −u` turns
 NQR's `bar(χ)_{−a}` into MQR's `χ_a`; the transposition does not change Fredholm minors.
 -/
 

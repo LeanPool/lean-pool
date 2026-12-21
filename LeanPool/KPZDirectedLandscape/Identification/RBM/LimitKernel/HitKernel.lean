@@ -19,7 +19,8 @@ import LeanPool.KPZDirectedLandscape.KPZFixedPoint.AiryHit.GaussianHit
 # NQR's Brownian hitting kernel is MQR's left-hit kernel
 
 `S^{epi(−h₀⁻)}_{−t,x}(v,u)` equals the host's `hittingAiryKernel h true t x (−v) (−u)`
-(MQR (3.11) on the left half-line): reflect `B ↦ −B` and the time axis, split the hitting time
+(equation (3.11) of the Acta edition of MQR on the left half-line): reflect `B ↦ −B`
+and the time axis, then split the hitting time
 over sites, and identify the reflected path on the sites with the frozen Gaussian grid.
 -/
 

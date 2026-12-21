@@ -16,7 +16,8 @@ import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 /-!
 # MQR's free Airy kernel is NQR's `S_{−t,x}`
 
-The host's `airyKernel r x z v` (MQR (3.10), a contour integral) is NQR's `S_{−r,x}(v − z)`.
+The host's `airyKernel r x z v` is the contour integral from equation (3.10) of
+MQR's Acta edition and equals NQR's `S_{−r,x}(v − z)`.
 Shift the vertical contour by `x/r` and rescale it by `r^{1/3}`.
 -/
 

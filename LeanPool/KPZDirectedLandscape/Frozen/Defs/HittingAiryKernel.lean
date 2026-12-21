@@ -26,7 +26,8 @@ open scoped BigOperators ENNReal NNReal
 
 namespace KPZDirectedLandscape
 
-/-- MQR's Brownian first-hit Airy kernel (3.11) for a finite set of heights on the chosen
+/-- The Brownian first-hit Airy kernel in equation (3.11) of MQR's Acta edition,
+for a finite set of heights on the chosen
 half-line (landscape.tex lines 695–703). -/
 noncomputable def hittingAiryKernel (h : FiniteWedge) (left : Bool)
     (r : Set.Ioi (0 : ℝ)) (x z v : ℝ) : ℝ :=

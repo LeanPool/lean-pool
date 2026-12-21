@@ -20,7 +20,8 @@ import Mathlib.Data.Fintype.Order
 /-!
 # Joint continuity of the finite-threshold MQR series
 
-Near a given threshold vector the two cutoffs in MQR (4.7) are placed on
+Near a given threshold vector the two cutoffs in equation (4.7) of the Acta
+edition of MQR are placed on
 one fixed lower domain for the series (A.1). Kernel entries stabilize for
 every pair of points outside the union of the threshold faces, including
 pairs with equal arguments.

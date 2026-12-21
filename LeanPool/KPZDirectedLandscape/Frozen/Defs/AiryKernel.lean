@@ -24,7 +24,8 @@ open scoped BigOperators ENNReal NNReal
 
 namespace KPZDirectedLandscape
 
-/-- The real free Airy kernel, MQR (3.10) (landscape.tex lines 695–701). -/
+/-- The real free Airy kernel in equation (3.10) of the Acta edition of MQR
+(landscape.tex lines 695–701). -/
 noncomputable def airyKernel (r : Set.Ioi (0 : ℝ)) (x z v : ℝ) : ℝ :=
   (∫ u : ℝ, airyIntegrand r x z v u).re
 

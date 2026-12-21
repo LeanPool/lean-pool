@@ -26,7 +26,8 @@ open scoped BigOperators ENNReal NNReal
 
 namespace KPZDirectedLandscape
 
-/-- MQR's extended kernel (4.5), split at zero. The three products are the
+/-- The extended kernel in equation (4.5) of MQR's Acta edition, split at zero.
+The three products are the
 left-hit, right-hit and both-hit terms (landscape.tex lines 695–705). -/
 noncomputable def mqrExtendedKernel {m : ℕ} (h : FiniteWedge) (r : Set.Ioi (0 : ℝ))
     (ξ : Fin m → ℝ) (hξ : StrictMono ξ) (u v : Fin m × ℝ) : ℝ :=

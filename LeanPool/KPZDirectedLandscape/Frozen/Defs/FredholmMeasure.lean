@@ -24,7 +24,8 @@ open scoped BigOperators ENNReal NNReal
 namespace KPZDirectedLandscape
 
 /-- Counting times Lebesgue measure, restricted to the disjoint half-lines above the
-observation thresholds (landscape.tex lines 668–674, MQR (4.7)). -/
+observation thresholds (landscape.tex lines 668–674 and equation (4.7) of the Acta edition
+of MQR). -/
 noncomputable def fredholmMeasure {m : ℕ} (b : Fin m → ℝ) : Measure (Fin m × ℝ) :=
   (Measure.count.prod volume).restrict {v | b v.1 < v.2}
 

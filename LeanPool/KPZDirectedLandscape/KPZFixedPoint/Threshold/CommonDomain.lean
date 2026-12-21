@@ -16,7 +16,8 @@ import Mathlib.MeasureTheory.Integral.Bochner.Set
 /-!
 # Threshold cutoffs on a common lower domain
 
-The two cutoffs in MQR (4.7) restrict the order-wise integrals in (A.1)
+The two cutoffs in equation (4.7) of the Acta edition of MQR restrict the
+order-wise integrals in (A.1)
 to the product of strict upper half-lines.
 -/
 

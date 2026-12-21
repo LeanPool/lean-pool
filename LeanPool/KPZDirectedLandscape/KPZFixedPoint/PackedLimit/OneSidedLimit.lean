@@ -11,7 +11,11 @@ module
 public import LeanPool.KPZDirectedLandscape.KPZFixedPoint.PackedLimit.ProbabilityRange
 import LeanPool.KPZDirectedLandscape.KPZFixedPoint.HitCouple.CoreDifference
 
-/-! The packed one-sided probability limit and the range of its Fredholm determinant. -/
+/-!
+The one-sided probability limit for finite-particle truncations of packed TASEP and the
+range of its Fredholm determinant. Proposition 3.6 and equation (3.22) in the
+Acta Mathematica edition of Matetski–Quastel–Remenik give the one-sided formula.
+-/
 
 public section
 

@@ -20,7 +20,8 @@ import LeanPool.KPZDirectedLandscape.KPZFixedPoint.Domains.LiteralSeries
 
 The reflected packed wedge is the original wedge translated by its rightmost
 site. Translating the observation vector by the same amount identifies the
-one-sided limit from MQR (3.22) with the finite-wedge CDF.
+one-sided limit from MQR, Acta Mathematica edition, equation (3.22), with the
+finite-wedge CDF.
 -/
 
 public section

@@ -13,7 +13,8 @@ public import LeanPool.KPZDirectedLandscape.Frozen.Defs.MqrCdf
 import LeanPool.KPZDirectedLandscape.Defs.FredholmLemmas
 
 /-!
-The certified zero-wedge Fredholm series in MQR (4.7) and (A.1) equals the
+The certified zero-wedge Fredholm series in equations (4.7) and (A.1) of the
+Acta edition of MQR equals the
 Airy Fredholm series at the threshold in unit-time coordinates.
 -/
 
@@ -24,7 +25,7 @@ open scoped BigOperators ENNReal Topology
 
 namespace KPZDirectedLandscape.Airy
 
-/-- The zero-wedge MQR CDF in the narrow-wedge units of MQR (4.14). -/
+/-- The zero-wedge MQR CDF in the narrow-wedge units of equation (4.14) of the Acta edition. -/
 theorem mqrCdf_zeroWedge_eq_tracyWidomGUE_of_inputs
     (h_mqrExtendedKernel_zeroWedge : ∀ (r : Ioi (0 : ℝ)) (v w : ℝ),
       mqrExtendedKernel zeroWedge r (fun _ : Fin 1 => 0)

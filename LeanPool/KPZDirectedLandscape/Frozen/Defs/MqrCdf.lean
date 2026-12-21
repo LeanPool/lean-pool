@@ -27,7 +27,8 @@ open scoped BigOperators ENNReal NNReal
 
 namespace KPZDirectedLandscape
 
-/-- MQR's transition CDF (4.7), specialized to finite wedges, as its Fredholm series (A.1).
+/-- The finite-wedge transition CDF from equation (4.7) of Matetski–Quastel–Remenik,
+Acta Math. 227 (2021), as its Fredholm series (A.1).
 The polynomial conjugation (4.6) cancels in each determinant. The finite-wedge comparison
 certifies absolute integrability and summability for all these inputs
 (landscape.tex lines 668–674 and 685–705). -/

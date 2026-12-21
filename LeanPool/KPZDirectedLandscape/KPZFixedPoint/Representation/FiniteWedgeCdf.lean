@@ -23,6 +23,10 @@ open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.KPZFixedPoint
 
+/-- Joint CDF convergence for far-left finite-particle truncations of packed finite-wedge
+TASEP, at fixed positive time and strictly increasing spatial observation points.
+The source for the one-sided formula is Proposition 3.6 in the Acta Mathematica edition of
+Matetski–Quastel–Remenik. Their Theorem 3.8 gives the general UC convergence result. -/
 theorem tendsto_packedCdf_mqrCdf {m : ℕ} (h : FiniteWedge) (r : TASEP.Positive)
     (ξ : Fin m → ℝ) (hξ : StrictMono ξ) (b : Fin m → ℝ) :
     Tendsto (fun ε : TASEP.Positive =>

@@ -15,7 +15,8 @@ public import LeanPool.KPZDirectedLandscape.Frozen.Defs.FredholmTerm
 import LeanPool.KPZDirectedLandscape.Airy.MqrScale.OnePointMeasure
 
 /-!
-For the one-point Fredholm series (MQR (A.1), landscape.tex lines 685–691),
+For the one-point Fredholm series (equation (A.1) of the Acta edition of MQR,
+landscape.tex lines 685–691),
 the power from scaling the sampled determinant cancels the Jacobian of
 the tuple measure. The same calculation includes the order-zero term.
 -/
