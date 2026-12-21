@@ -82,9 +82,7 @@ theorem measurePreserving_nqrReflect {m : ℕ} (a : Fin m → ℝ) :
   have hae : {p : Fin m × ℝ | a p.1 ≤ p.2} =ᵐ[Measure.count.prod volume]
       {p | a p.1 < p.2} := by
     filter_upwards [measure_eq_zero_iff_ae_notMem.mp (nqr_boundary_null a)] with p hp
-    apply propext
     have hp' : ¬p.2 = a p.1 := hp
-    show a p.1 ≤ p.2 ↔ a p.1 < p.2
     exact ⟨fun hle => lt_of_le_of_ne hle fun he => hp' he.symm, le_of_lt⟩
   unfold nqrFredholmMeasure fredholmMeasure
   rw [hpre, ← (nqrReflect m).restrict_map, nqr_map_count_prod_volume,

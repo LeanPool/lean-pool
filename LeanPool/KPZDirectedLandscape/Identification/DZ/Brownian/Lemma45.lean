@@ -205,7 +205,7 @@ theorem dz_lemma_4_5 {v : ℝ≥0} (hv : 0 < v) :
     have hAT : ∀ ω ∈ A, (X ω, Y ω) ∈ {p : C(ℝ, ℝ) × C(ℝ, ℝ) | p.1 1 < p.2 1 + 1} := by
       intro ω hω
       have := hω 1 ⟨zero_le_one, le_rfl⟩
-      show X ω 1 < Y ω 1 + 1
+      change X ω 1 < Y ω 1 + 1
       linarith
     have htr := lemma45_transfer hXlaw hYlaw hind hM0 hT hAT (by linarith) hb
     have hpow : 1 - c < ε ^ δ2 := by

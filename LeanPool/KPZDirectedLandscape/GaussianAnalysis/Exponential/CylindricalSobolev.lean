@@ -390,14 +390,18 @@ theorem product_provider {H Ω : Type*} [NormedAddCommGroup H] [InnerProductSpac
       calc
         ‖V n s - U s‖ ≤ ‖V n s‖ + ‖U s‖ := norm_sub_le _ _
         _ ≤ G s + G s := add_le_add (hVb n s) (hUb s)
-        _ = ‖2 * G s‖ := by rw [Real.norm_of_nonneg (show 0 ≤ 2 * G s from by dsimp [G];
-          positivity)]; ring
+        _ = ‖2 * G s‖ := by
+          have hG : 0 ≤ 2 * G s := by
+            dsimp [G]
+            positivity
+          rw [Real.norm_of_nonneg hG]
+          ring
     · exact Eventually.of_forall fun s => by
         have ht := (((hat (g s)).1.mul (hat (f s)).2).smul_const (Df s)).add
           (((hat (f s)).1.mul (hat (g s)).2).smul_const (Dg s))
         change Tendsto (fun n => V n s - U s) atTop (𝓝 0)
-        simpa only [V, U, mul_one, Pi.mul_def, sub_self] using ht.sub (tendsto_const_nhds (x
-          := U s))
+        simpa only [V, U, mul_one, Pi.mul_def, sub_self]
+          using ht.sub (tendsto_const_nhds (x := U s))
   exact closed_graph_provider P W hW _ _ hn _ U hp hU hv hd
 
 end GaussianAnalysis.GaussianSobolev

@@ -61,10 +61,11 @@ theorem isBrownianReal_increment_half_families [IsProbabilityMeasure μ]
 /-- The complete forward and reversed half-path families of finitely many independent
 two-sided Brownian paths are independent on the original probability space.
 Brownian tail route, Step 1. -/
-theorem independent_increment_half_families [Fintype ι] [IsProbabilityMeasure μ]
+theorem independent_increment_half_families [Finite ι] [IsProbabilityMeasure μ]
     (hB : ∀ i, IsTwoSidedBrownianReal (B i) μ) (hInd : iIndepFun B μ) (a : ℝ) :
     IndepFun (fun ω i => forwardIncrementHalfPath a (B i ω))
       (fun ω i => reversedIncrementHalfPath a (B i ω)) μ := by
+  let : Fintype ι := Fintype.ofFinite ι
   let F : ι → Ω → C(ℝ≥0, ℝ) := fun i ω => forwardIncrementHalfPath a (B i ω)
   let R : ι → Ω → C(ℝ≥0, ℝ) := fun i ω => reversedIncrementHalfPath a (B i ω)
   -- The two-sided laws supply almost everywhere measurability of the actual paths.

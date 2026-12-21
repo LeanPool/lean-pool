@@ -35,7 +35,7 @@ theorem ranked_rewrite_join {α : Type*} (R : α → α → Prop) (rank : α →
     | tail _ hxy ih => exact (hdecrease hxy).le.trans ih
   -- Join the first steps, then join the remaining trajectories by induction.
   induction ha : rank a using Nat.strong_induction_on generalizing a b c with
-  | h k ih =>
+  | ind k ih =>
     rcases hab.cases_head with rfl | ⟨b', hb', hbb⟩
     · exact ⟨c, hac, .refl⟩
     rcases hac.cases_head with rfl | ⟨c', hc', hcc⟩
@@ -101,7 +101,7 @@ theorem ranked_rewrite_terminal_exists {α : Type*} (R : α → α → Prop) (ra
   -- Induct on the rank, continuing whenever a step exists.
   classical
   induction ha : rank a using Nat.strong_induction_on generalizing a with
-  | h k ih =>
+  | ind k ih =>
     by_cases h : ∃ b, R a b
     · obtain ⟨b, hb⟩ := h
       obtain ⟨c, hbc, hc⟩ := ih (rank b) (ha ▸ hdecrease hb) b rfl
@@ -412,8 +412,8 @@ private theorem positive_snoc {n : ℕ} {w : List ℕ} {i : ℕ}
   rcases hcases with ⟨l, hl, he⟩ | ⟨l, hl, he⟩
   · cases l with
     | nil =>
-      simp at hl
-      simp at he
+      simp only [List.append_nil] at hl
+      simp only [List.nil_append, List.cons.injEq] at he
       obtain ⟨rfl, rfl⟩ := he
       subst u
       exact hi
@@ -421,13 +421,13 @@ private theorem positive_snoc {n : ℕ} {w : List ℕ} {i : ℕ}
       simp at he
   · cases l with
     | nil =>
-      simp at hl
-      simp at he
+      simp only [List.append_nil] at hl
+      simp only [List.nil_append, List.cons.injEq] at he
       obtain ⟨rfl, rfl⟩ := he
       subst u
       exact hi
     | cons k l =>
-      simp at he
+      simp only [List.cons_append, List.cons.injEq] at he
       obtain ⟨rfl, _⟩ := he
       exact hw u l j hl
 

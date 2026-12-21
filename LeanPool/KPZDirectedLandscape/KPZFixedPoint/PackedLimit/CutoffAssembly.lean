@@ -31,8 +31,10 @@ noncomputable def packedLimitCemeteryFactor {m : ℕ} (f : HitPoint → PackedLi
 private theorem cemetery_measurable {m : ℕ} {f : HitPoint → PackedLimitSite m → ℝ}
     (hf : Measurable (Function.uncurry f)) :
     Measurable (Function.uncurry (packedLimitCemeteryFactor f)) := by
-  convert (measurable_const.sumElim hf |>.comp
-    (MeasurableEquiv.sumProdDistrib Unit HitPoint (PackedLimitSite m)).measurable) using 1
+  let e := MeasurableEquiv.sumProdDistrib Unit HitPoint (PackedLimitSite m)
+  have hm : Measurable ((Sum.elim (fun _ : Unit × PackedLimitSite m => (0 : ℝ))
+      (Function.uncurry f)) ∘ e) := (measurable_const.sumElim hf).comp e.measurable
+  convert hm using 1
   funext p
   rcases p with ⟨p | p, u⟩ <;> rfl
 

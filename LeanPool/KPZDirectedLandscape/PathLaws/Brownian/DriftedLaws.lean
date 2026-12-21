@@ -36,13 +36,14 @@ theorem identDistrib_of_gaussian_add_provider
     {Ω : Type u} {Ω' : Type v} [MeasurableSpace Ω] [MeasurableSpace Ω']
     (P : Measure Ω) (Q : Measure Ω')
     [IsProbabilityMeasure P] [IsProbabilityMeasure Q]
-    {ι : Type*} [Fintype ι]
+    {ι : Type*} [Finite ι]
     (S V : Ω → (ι → ℝ)) (S' V' : Ω' → (ι → ℝ))
     (hS : HasGaussianLaw S P) (hSS' : IdentDistrib S S' P Q)
     (hV : AEMeasurable V P) (hV' : AEMeasurable V' Q)
     (hInd : IndepFun S V P) (hInd' : IndepFun S' V' Q)
     (hSum : IdentDistrib (fun ω => S ω + V ω) (fun ω => S' ω + V' ω) P Q) :
     IdentDistrib V V' P Q := by
+  let : Fintype ι := Fintype.ofFinite ι
   refine ⟨hV, hV', Measure.ext_of_charFunDual (funext fun L => ?_)⟩
   -- Independence factors the characteristic function of each sum.
   have he := congrArg (fun μ => charFunDual μ L) hSum.map_eq
@@ -335,8 +336,8 @@ theorem polynomial_brownian_envelope_dyadic_tail
       ENNReal.ofReal (8 * Real.exp (-(v ^ 2) * r ^ k / 4)) := by
     have hp := brownian_abs_max_tail_le_provider P (Bp i) (hB i).1 (T k) (by dsimp [T]; positivity)
       (A k) (hA k)
-    have hn := brownian_abs_max_tail_le_provider P (Bn i) (hB i).2.1 (T k) (by dsimp [T];
-      positivity) (A k) (hA k)
+    have hn := brownian_abs_max_tail_le_provider P (Bn i) (hB i).2.1 (T k)
+      (by dsimp [T]; positivity) (A k) (hA k)
     rw [hexp] at hp hn
     calc
       _ ≤ P {ω | A k ≤ pathAbsMax (T k) (Bp i ω)} + P {ω | A k ≤ pathAbsMax (T k) (Bn i ω)}
@@ -427,8 +428,8 @@ theorem polynomial_brownian_envelope_tail_provider
         nlinarith only [hu, hu']
       have hreal : 1 ≤ C * Real.exp (-(1/32 : ℝ) * u ^ 2) := hlow.trans
         (mul_le_mul_of_nonneg_right (le_add_of_nonneg_left hK) (Real.exp_nonneg _))
-      exact prob_le_one.trans (by simpa only [ENNReal.ofReal_one] using ENNReal.ofReal_le_ofReal
-        hreal)
+      exact prob_le_one.trans (by
+        simpa only [ENNReal.ofReal_one] using ENNReal.ofReal_le_ofReal hreal)
   -- Letting the tail level tend to infinity excludes an infinite envelope.
   have hz : P {ω | polynomialBrownianEnvelope θ (fun i => B i ω) = ∞} = 0 := by
     have hb (k : ℕ) : P {ω | polynomialBrownianEnvelope θ (fun i => B i ω) = ∞} ≤
@@ -495,8 +496,8 @@ theorem polynomial_brownian_envelope_moments_provider
           this])]
       have hreal : 1 ≤ D * Real.exp (-c * t ^ 2) := hlow.trans
         (mul_le_mul_of_nonneg_right (le_add_of_nonneg_left hC.le) (Real.exp_nonneg _))
-      exact prob_le_one.trans (by simpa only [ENNReal.ofReal_one] using ENNReal.ofReal_le_ofReal
-        hreal)
+      exact prob_le_one.trans (by
+        simpa only [ENNReal.ofReal_one] using ENNReal.ofReal_le_ofReal hreal)
   refine ⟨hfin, fun p hp => ?_⟩
   rcases eq_or_lt_of_le hp with hzero | hpos
   · subst p; simpa only [Real.rpow_zero] using integrable_const (1 : ℝ)
@@ -601,7 +602,6 @@ theorem existsUnique_drifted_law_of_standard_law
   have hf : Measurable f := by
     change Measurable (fun w : C(ℝ, ℝ) => Real.sqrt d • w + linearDriftPath m)
     fun_prop
-
   have h := is_two_sided_brownian_with_drift_affine_provider P₀ id h₀
     (Real.sqrt d) m (Real.sqrt_pos.2 hd).ne'
   have hsquare : Real.sqrt d ^ 2 = d := Real.sq_sqrt hd.le

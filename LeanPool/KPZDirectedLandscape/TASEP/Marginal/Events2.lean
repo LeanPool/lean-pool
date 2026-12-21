@@ -29,8 +29,8 @@ private theorem bfps_tsum_law_singletons {N : ℕ} (t : ℝ≥0) (y : Config N)
     (∑' x : E, (law t y).real {x.val}) = (law t y).real E := by
   let _ := law_isProbabilityMeasure t y
   have hm := MeasureTheory.tsum_measure_preimage_singleton (μ := law t y)
-    (f := id) E.to_countable (fun x _ => by simpa only [preimage_id] using measurableSet_singleton
-      x)
+    (f := id) E.to_countable (fun x _ => by
+      simpa only [preimage_id] using measurableSet_singleton x)
   simp only [preimage_id] at hm
   change (∑' x : E, (law t y {x.val}).toReal) = (law t y E).toReal
   rw [← ENNReal.tsum_toReal_eq (fun _ => measure_ne_top _ _), hm]

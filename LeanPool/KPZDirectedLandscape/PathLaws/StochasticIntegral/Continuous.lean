@@ -264,7 +264,7 @@ theorem memLp_continuousMap_of_grid_bound
     have hn : ‖(hM n).toLp (M n)‖ ≤ R := by
       rw [heq] at hi
       nlinarith only [hi, hR, norm_nonneg ((hM n).toLp (M n))]
-    rw [← Lp.enorm_toLp (hM n), ← ofReal_norm]
+    rw [← Lp.eNorm_toLp (hM n), ← ofReal_norm]
     exact ENNReal.ofReal_le_ofReal hn
   have hlim (ω : Ω) : Tendsto (fun n => M n ω) atTop (𝓝 ‖Z ω‖) := by
     have hupper (n : ℕ) : M n ω ≤ ‖Z ω‖ :=
