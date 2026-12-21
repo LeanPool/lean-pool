@@ -215,20 +215,22 @@ theorem feynmanKac_pde_closed_slab_provider {ι : Type*} [Fintype ι] [Decidable
   exact (FeynmanKacRegularityAux.hasDerivWithinAt_of_increment_integral
     (T : ℝ) (fun r => H r x) K hK hinc q hq).congr_deriv hK0
 
-private theorem gradient_log_formula {ι : Type*} [Fintype ι] [DecidableEq ι]
+private theorem gradient_log_formula {ι : Type*} [Fintype ι]
     (f : EuclideanSpace ℝ ι → ℝ) (hf : ContDiff ℝ 2 f) (hpos : ∀ x, 0 < f x)
     (x : EuclideanSpace ℝ ι) :
     gradient (fun y => Real.log (f y)) x = (f x)⁻¹ • gradient f x := by
+  classical
   apply (InnerProductSpace.toDual ℝ (EuclideanSpace ℝ ι)).injective
   rw [toDual_gradient, map_smul, toDual_gradient]
   exact (FeynmanKacRegularityAux.log_spatial_jets f hf hpos).2.1 x
 
-private theorem logarithmic_generator_formula {ι : Type*} [Fintype ι] [DecidableEq ι]
+private theorem logarithmic_generator_formula {ι : Type*} [Fintype ι]
     (f : EuclideanSpace ℝ ι → ℝ) (hf : ContDiff ℝ 2 f) (hpos : ∀ x, 0 < f x)
     (x : EuclideanSpace ℝ ι) (v : ℝ) :
     (1 / 2 : ℝ) * Laplacian.laplacian (fun y => Real.log (f y)) x +
       (1 / 2 : ℝ) * ‖gradient (fun y => Real.log (f y)) x‖ ^ 2 + v =
       (f x)⁻¹ * ((1 / 2 : ℝ) * Laplacian.laplacian f x + v * f x) := by
+  classical
   have hs : (∑ i, (fderiv ℝ f x (EuclideanSpace.single i 1)) ^ 2) = ‖gradient f x‖ ^ 2 := by
     have ht := (EuclideanSpace.basisFun ι ℝ).sum_sq_inner_left (gradient f x)
     simpa only [EuclideanSpace.basisFun_apply, inner_gradient_left] using ht

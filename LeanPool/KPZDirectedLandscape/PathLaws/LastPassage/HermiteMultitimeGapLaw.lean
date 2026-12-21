@@ -378,7 +378,6 @@ theorem integral_masked_relative_transition_det {n : ℕ}
     (fun i => S.indicator (f i)) g (fun i => (hf i).indicator hS)
     (fun j => by unfold g gaussianPDFReal; fun_prop) (fun i j => (hcross i j).1)
   refine ⟨ha.1, ha.2.trans ?_⟩
-
   congr 1
   ext i j
   exact (hcross i j).2

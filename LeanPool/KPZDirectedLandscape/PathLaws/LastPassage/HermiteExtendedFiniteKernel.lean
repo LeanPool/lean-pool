@@ -354,7 +354,7 @@ theorem gaussianPDFReal_affine_convolution (u z s : ℝ) (a b : ℝ≥0)
 /-- The symmetric Gaussian propagator composes, because its two conjugations
 cancel the intermediate spatial variable before Gaussian convolution, by
 `gaussianPDFReal_affine_convolution`. -/
-theorem symmetricGaussianTransition_comp (r s x z : ℝ) (hr : r^2 < 1) (hs : s^2 < 1) :
+theorem symmetricGaussianTransition_comp (r s x z : ℝ) (hr : r ^ 2 < 1) (hs : s ^ 2 < 1) :
     let hrs : (r*s)^2 < 1 := by
       rw [mul_pow]
       nlinarith [sq_nonneg r, sq_nonneg s, mul_nonneg (sq_nonneg r) (sub_nonneg.mpr hs.le)]

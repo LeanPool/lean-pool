@@ -47,7 +47,7 @@ theorem walkInterpolant_cell_readout_dist_le
     cases e ⟨k, hk⟩ <;> simp [abs_of_nonneg hθ₀, hθ₁]
   nlinarith
 
- /-- Flooring the time on the common compact interval changes the interpolated
+/-- Flooring the time on the common compact interval changes the interpolated
 walk by at most one step, including at the terminal mesh point, by
 `RandomWalk.walkInterpolant_mesh` and `walkInterpolant_cell_readout_dist_le`
 (Corwin–Hammond §6, Lemmas 2.6–2.7). -/
@@ -82,7 +82,7 @@ theorem walkInterpolant_floor_readout_dist_le
     rw [hk, hte, walkInterpolant_mesh]
     simpa only [mul_comm, dist_self] using (Real.sqrt_nonneg (T / m))
 
- /-- The flooring error is bounded uniformly over any finite family of times,
+/-- The flooring error is bounded uniformly over any finite family of times,
 including repeated and unordered observations, by
 `walkInterpolant_floor_readout_dist_le` (Corwin–Hammond §6, Lemmas 2.6–2.7). -/
 theorem walkInterpolant_finite_floor_readout_dist_le
@@ -96,7 +96,7 @@ theorem walkInterpolant_finite_floor_readout_dist_le
   intro j
   exact walkInterpolant_floor_readout_dist_le T hT m hm x e (t j)
 
- /-- At the terminal time, the interpolated bridge has its prescribed endpoint,
+/-- At the terminal time, the interpolated bridge has its prescribed endpoint,
 by `RandomWalk.walkInterpolant_mesh` and `RandomWalk.walkBridgeCarrier`
 (Corwin–Hammond §6, Lemmas 2.6–2.7). -/
 theorem walkInterpolant_terminal_of_mem_bridgeCarrier
@@ -179,7 +179,7 @@ private theorem levyProkhorovDist_map_le_of_ae_dist {Ω E : Type*}
 by `tendsto_walkBridgeObservationLaw` and `standardBrownianBridge_endpoints_ae`
 (Corwin–Hammond §6, Lemmas 2.6–2.7). -/
 theorem tendsto_walkBridgeInterpolantLaw_finite_eval
-    {ι : Type*} [Fintype ι] (T : ℝ) (hT : 0 < T)
+    {ι : Type*} [Finite ι] (T : ℝ) (hT : 0 < T)
     (m : ℕ → ℕ) (hm : ∀ n, 0 < m n) (z : ℕ → ℤ) (x : ℕ → ℝ) (x₀ z₀ : ℝ)
     (hfeasible : ∀ n, (walkBridgeCarrier (m n) (z n)).Nonempty)
     (hm_tendsto : Tendsto m atTop atTop)
@@ -195,6 +195,7 @@ theorem tendsto_walkBridgeInterpolantLaw_finite_eval
         ProbabilityMeasure C(Set.Icc (0 : ℝ) T, ℝ))
         (fun (f : C(Set.Icc (0 : ℝ) T, ℝ)) j => f (u j)))) := by
   classical
+  let _ := Fintype.ofFinite ι
   -- Sort the distinct interior times by enumerating a finite set in order.
   let A : Finset (Set.Icc (0 : ℝ) T) := (Finset.univ.image u).filter (fun (v : Set.Icc (0 : ℝ) T)
     => 0 < (v : ℝ) ∧ (v : ℝ) < T)
