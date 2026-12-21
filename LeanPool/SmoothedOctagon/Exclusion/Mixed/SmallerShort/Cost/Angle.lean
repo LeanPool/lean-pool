@@ -365,12 +365,13 @@ theorem cost_angle_core (hx : 1 < x) (hal : 0 < al) (hbe : 0 < be) (hρ : 0 < ρ
   have hs3 : √3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
   -- the lower-row identities
   set A := ssAn x be al with hA
+  have entry_scale (b : ℝ) :
+      2 * (1 + x) * b / (al + be) = (2 * (1 + x) / (al + be)) * b := by ring
   have hGΛ : 2 * (1 + x) / (al + be) * (8 * (1 + x) * (x ^ 2 + x + 1) *
       (al ^ 2 + al * be + be ^ 2) / (al + be)) =
       3 * (2 * (1 + x) * (be * x - al) / (al + be)) ^ 2 +
         (2 * (1 + x) * ((2 * x + 1) * al + (x + 2) * be) / (al + be)) ^ 2 := by
-    have scale (b : ℝ) : 2 * (1 + x) * b / (al + be) = (2 * (1 + x) / (al + be)) * b := by ring
-    rw [scale, scale, cost_lower_row_norm]
+    rw [entry_scale, entry_scale, cost_lower_row_norm]
     ring
   have hAΛ : (1 + A) * (3 * (2 * (1 + x) * (be * x - al) / (al + be)) ^ 2 +
       (2 * (1 + x) * ((2 * x + 1) * al + (x + 2) * be) / (al + be)) ^ 2) =
@@ -410,8 +411,8 @@ theorem cost_angle_core (hx : 1 < x) (hal : 0 < al) (hbe : 0 < be) (hρ : 0 < ρ
       2 * (1 + x) * ((2 * x + 1) * al + (x + 2) * be) / (al + be) * b₂ = η * Λ := by
     rw [← hGΛ]
     linear_combination 2 * (1 + x) / (al + be) * hsh
-  set c := 4 * (x ^ 2 + x + 1) * Tk
-  set k₁ := 12 * u * (1 + x) ^ 2 * (1 - ρ) ^ 2
+  generalize 4 * (x ^ 2 + x + 1) * Tk = c at hRe hIm hg
+  generalize 12 * u * (1 + x) ^ 2 * (1 - ρ) ^ 2 = k₁ at hRe hIm hg
   have hfin : 16 * (x ^ 2 + x + 1) ^ 2 * (2 * (1 + x) / (al + be)) *
       (√3 * cos δ * (((2 * x + 1) * al + (x + 2) * be) * BB - (be * x - al) * AA) -
         sin δ * (((2 * x + 1) * al + (x + 2) * be) * AA + 3 * (be * x - al) * BB)) =
@@ -432,7 +433,10 @@ theorem cost_angle_core (hx : 1 < x) (hal : 0 < al) (hbe : 0 < be) (hρ : 0 < ρ
       linear_combination √3 * cos δ * hIm - sin δ * hRe +
         (√3 * cos δ * κ₂ - sin δ * (c + k₁)) * hΔ' -
         (√3 * cos δ * (c + k₁) + 3 * sin δ * κ₂) * hσ' + sin δ * κ₂ * η * Λ * hs3
-    rw [← combined]
+    rw [← combined, entry_scale, entry_scale]
+    generalize 2 * (1 + x) / (al + be) = scale
+    generalize (2 * x + 1) * al + (x + 2) * be = long
+    generalize be * x - al = short
     ring
   have hΛ0 : 0 < Λ := by
     rw [hΛ]

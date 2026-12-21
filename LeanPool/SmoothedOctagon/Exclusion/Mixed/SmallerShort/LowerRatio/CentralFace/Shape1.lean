@@ -299,7 +299,13 @@ theorem lrcPafs_pos {t s : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ (9 / 25 : ℝ)) (hs
 
 theorem lrcPafx_eq (x a : ℝ) : lrcPafx x a = lrcPafs (x - 41 / 25) ((1013 * x + 676) / 2340
   - a) := by
-  unfold lrcPafx lrcPafs
+  change _ = (fun s : ℝ ↦ lrcPafs (x - 41 / 25) s) ((1013 * x + 676) / 2340 - a)
+  conv_rhs =>
+    fun
+    intro s
+    unfold lrcPafs
+    ring_nf
+  unfold lrcPafx
   ring
 
 /-- Numerator of `(r₀)_α + (10/13)(r₀)_β - 1/40 - 2/625` along `β₊`, `u = 19/25`. -/
@@ -476,7 +482,13 @@ theorem lrcPavs_pos {t s : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ (9 / 25 : ℝ)) (hs
 
 theorem lrcPavx_eq (x a : ℝ) : lrcPavx x a = lrcPavs (x - 41 / 25) ((1013 * x + 676) / 2340
   - a) := by
-  unfold lrcPavx lrcPavs
+  change _ = (fun s : ℝ ↦ lrcPavs (x - 41 / 25) s) ((1013 * x + 676) / 2340 - a)
+  conv_rhs =>
+    fun
+    intro s
+    unfold lrcPavs
+    ring_nf
+  unfold lrcPavx
   ring
 
 

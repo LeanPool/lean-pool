@@ -1,11 +1,13 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
 version: v0.4
 project:
-  name: The compactly supported Thom–Chern character formula
-  description: Computes the fiber integral of the compactly supported Chern character
-    of the K-theoretic Thom class for the complexified normal bundle pulled back over
-    the tangent bundle of a compact smooth manifold immersed in Euclidean space. The
-    formula uses the inverse Todd class and retains the exterior-symbol sign.
+  name: The Atiyah–Singer index theorem
+  description: Proves that the analytic index of an elliptic pseudodifferential operator of real
+    order on a compact smooth manifold equals the topological index of its intrinsic full symbol.
+    The formalization gives signed tangent-bundle and oriented-base characteristic-number formulas in atlas
+    and fixed-rank bundle presentations. It proves the twisted positive spin Dirac formula in every
+    even dimension and computes the compactly supported Thom–Chern character of the original normal
+    pullback.
   authors:
   - Alpha Squared Labs
   license: Apache-2.0
@@ -14,7 +16,15 @@ classification:
   - 19L10
   - 55N15
   - 57R20
+  - 58J20
+  - 58J05
 sources:
+- title: The Index of Elliptic Operators I
+  id: https://annals.math.princeton.edu/1968/87-3/p05
+  relationship: formalizes
+  authors:
+  - Michael F. Atiyah
+  - Isadore M. Singer
 - title: Spin Geometry
   id: https://doi.org/10.1515/9781400883912
   relationship: formalizes
@@ -25,7 +35,8 @@ related_formalizations:
 - name: alpha-squared-labs/Lean-Atiyah-Singer
   id: https://github.com/alpha-squared-labs/Lean-Atiyah-Singer
   relationship: adapts
-  note: 'Source revision recorded on import: 09fc7bab3f9ff606901bde4b5a5580470da63a70.'
+  note: 'Source revision recorded on import: 09fc7bab3f9ff606901bde4b5a5580470da63a70. The index
+    endpoints use source revision 687bb244144ef6153199ae953fc63610221267e4.'
 status:
   sorry_count: 0
   sorry_in_definitions: 0
@@ -33,6 +44,14 @@ status:
   - declaration: AtiyahSinger.supportedIntegral_normalChernCharacter_supportedThom
   - declaration: AtiyahSinger.supportedIntegral_chernCharacter_of_compactification
   - declaration: AtiyahSinger.compactSupportCohomologyToOnePoint_normal_bijective
+  - declaration: AtiyahSinger.AtlasPseudodifferentialOperator.index_eq_cotangentTopologicalIndex_fullSymbol
+  - declaration: AtiyahSinger.PseudodifferentialOperator.index_eq_cotangentTopologicalIndex_fullSymbol
+  - declaration: AtiyahSinger.DifferentialOperator.index_eq_cotangentTopologicalIndex
+  - declaration: AtiyahSinger.AtlasPseudodifferentialOperator.index_eq_tangent_characteristic_number_fullSymbol
+  - declaration: AtiyahSinger.PseudodifferentialOperator.index_eq_tangent_characteristic_number_fullSymbol
+  - declaration: AtiyahSinger.AtlasPseudodifferentialOperator.index_eq_base_characteristic_number_fullSymbol
+  - declaration: AtiyahSinger.PseudodifferentialOperator.index_eq_base_characteristic_number_fullSymbol
+  - declaration: AtiyahSinger.EvenDimensionalSpinInput.twistedDiracPlus_index
 automation:
   methods:
   - method: other

@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Query lower bounds for envy-free cake cutting
+  description: Every successful run of a correct deterministic Robertson–Webb interval-query
+    protocol on uniform valuations uses at least six queries for three agents. The
+    development models arbitrary measurable pieces, proves a lower bound of two queries
+    per agent for three or more agents, and formalizes the Selfridge–Conway and Dubins–Spanier
+    existence results.
+  authors:
+  - Lorenzo Coacci
+  license: MIT
+classification:
+  msc2020:
+  - 91B32
+  - 68Q17
+sources:
+- title: 'Three Agents Need Six Queries: A Machine-Checked Lower Bound for Envy-Free
+    Cake Cutting'
+  relationship: formalizes
+  id: https://hexagonmath.org/pdf/2612.02773v1
+related_formalizations:
+- name: lollococce/lean-envy-free-cake-cutting
+  id: https://github.com/lollococce/lean-envy-free-cake-cutting
+  relationship: adapts
+  note: >-
+    Source revision recorded on import: fa71822dfe0b6d3df6096e31ae36388138dd1975.
+    Coacci's Theorem 6 gives Selfridge–Conway existence. The construction and the
+    trimmings comparison use Cake.stage_one and Cake.stage_two in the pinned revision.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Cake.three_agents_six
+  - declaration: Cake.combined_lower_bound
+  - declaration: Cake.selfridge_conway
+  - declaration: Cake.dubins_spanier
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated. The acknowledgments
+    credit AI agents with writing the Lean code at Lorenzo Coacci's direction.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Orthogonality spaces and orthomodular lattices
+  description: An orthogonality space is a set with a symmetric relation in which a
+    self-orthogonal point is orthogonal to every point. Its closed sets, the parts equal to
+    their double orthogonal, form a complete ortholattice for inclusion and the orthogonal.
+    Conversely every complete ortholattice is isomorphic, as a complete ortholattice, to the
+    closed sets of an orthogonality space, its canonical one, and a map from an orthogonality
+    space into a complete ortholattice extends to such an isomorphism exactly when it preserves
+    and reflects orthogonality and its image is join-dense. For a pair b ≤ c in a nontrivial
+    complete ortholattice, generating a Boolean subalgebra, generating one with 2, 4 or 8
+    elements, the orthomodular identity for b ≤ c and for the orthocomplements, and three
+    complementation relations between b, c ⊓ b⊥ and c⊥ are equivalent. The orthomodular law is
+    equivalent to distributivity of the closure under join, meet and orthocomplement of each
+    pair b ≤ c, each orthogonal pair, or each finite orthogonal family. A family of pairwise
+    orthogonal elements lies in a complete Boolean subalgebra exactly when its partial suprema
+    commute with the orthocomplement once the family is completed to supremum ⊤. Transposes of
+    correspondences between orthogonality spaces are characterised in five equivalent ways. The
+    path on four points gives the hexagon O6, which is not orthomodular, and two orthogonal
+    pairs give MO2, which is orthomodular but not distributive.
+  authors:
+  - Michel Hua
+  license: Apache-2.0
+classification:
+  msc2020:
+  - '06C15'
+  - '06C20'
+  - '81P10'
+sources:
+- title: Complemented lattice, sections on orthocomplementation and orthomodular lattices
+    (Wikipedia)
+  id: https://en.wikipedia.org/wiki/Complemented_lattice
+  relationship: formalizes
+related_formalizations:
+- name: GrothendieckArchivesProofs, folder 156-9 (orthogonality spaces, called dispositions)
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d72dc00b231711925be8a8656ef09a6d5c705a70/Grothendieck/Order/Folder156_9Spatios.lean
+  relationship: adapts
+  note: Source of the closed-set lattice, the representation theorem, its characterisation
+    and the four forms of orthomodularity, written with AI assistance while formalising
+    A. Grothendieck's notes Vers une géométrie des formes (1986); the statements about the
+    manuscript itself are left out.
+- name: GrothendieckArchivesProofs, folder 156-9 (transposes and commensurable families)
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d72dc00b231711925be8a8656ef09a6d5c705a70/Grothendieck/Order/Folder156_9Transposes.lean
+  relationship: adapts
+  note: Source of the transposes of correspondences and of the commensurable orthogonal
+    families; the atelier axioms, flags of figures and counterexamples to the manuscript are
+    left out.
+- name: GrothendieckArchivesProofs, folder 156-9 (finite examples)
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d72dc00b231711925be8a8656ef09a6d5c705a70/Grothendieck/Order/Folder156_9.lean
+  relationship: adapts
+  note: Source of the four-point examples O6 and MO2, restated here for the closed-set lattice.
+- name: Mathlib formal concepts
+  id: https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Order/Concept.lean
+  relationship: builds-on
+  note: Mathlib has polarities, closure operators, formal concepts and the Dedekind-MacNeille
+    completion, but no orthocomplemented or orthomodular lattices.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LeanPool.OrthogonalitySpaces.exists_orderIso_closedSet
+  - declaration: LeanPool.OrthogonalitySpaces.exists_orderIso_iff
+  - declaration: LeanPool.OrthogonalitySpaces.generatesBoolean_pair_tfae
+  - declaration: LeanPool.OrthogonalitySpaces.isOrthomodular_tfae
+  - declaration: LeanPool.OrthogonalitySpaces.commensurable_range_iff
+  - declaration: LeanPool.OrthogonalitySpaces.OrthogonalitySpace.exists_transposes_tfae
+  - declaration: LeanPool.OrthogonalitySpaces.OrthogonalitySpace.not_isOrthomodular_pathSpace
+  - declaration: LeanPool.OrthogonalitySpaces.OrthogonalitySpace.isOrthomodular_pairsSpace
+  - declaration: LeanPool.OrthogonalitySpaces.OrthogonalitySpace.not_distrib_pairsSpace
+  - declaration: LeanPool.OrthogonalitySpaces.OrthogonalitySpace.instCompleteOrtholattice
+  - declaration: LeanPool.OrthogonalitySpaces.orderIsoClosedSet_orth
+  - declaration: LeanPool.OrthogonalitySpaces.isJoinDense_iff
+  - declaration: LeanPool.OrthogonalitySpaces.commensurable_range_extendTop_iff
+  - declaration: LeanPool.OrthogonalitySpaces.OrthogonalitySpace.Transposes.closure_eq
+  - declaration: LeanPool.OrthogonalitySpaces.CompleteBooleanAlgebra.isOrthomodular
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

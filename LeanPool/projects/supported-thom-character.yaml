@@ -1,10 +1,10 @@
 slug: supported-thom-character
-title: The compactly supported Thom–Chern character formula
-summary: >-
-  Computes the fiber integral of the compactly supported Chern character of the
-  K-theoretic Thom class for the complexified normal bundle pulled back over the
-  tangent bundle of a compact smooth manifold immersed in Euclidean space.
-  The formula uses the inverse Todd class and retains the exterior-symbol sign.
+title: The Atiyah–Singer index theorem
+summary: Proves that the analytic index of an elliptic pseudodifferential operator of real order
+  on a compact smooth manifold equals the topological index of its intrinsic full symbol. The formalization
+  gives signed tangent-bundle and oriented-base characteristic-number formulas in atlas and fixed-rank bundle
+  presentations. It proves the twisted positive spin Dirac formula in every even dimension and computes
+  the compactly supported Thom–Chern character of the original normal pullback.
 branch: algebraic topology and differential geometry
 entry_module: LeanPool.AtiyahSinger
 authors:
@@ -14,12 +14,12 @@ source:
   authors:
   - H. Blaine Lawson Jr.
   - Marie-Louise Michelsohn
-  doi: '10.1515/9781400883912'
-  url: https://github.com/alpha-squared-labs/Lean-Atiyah-Singer/tree/09fc7bab3f9ff606901bde4b5a5580470da63a70
+  doi: 10.1515/9781400883912
+  url: https://github.com/alpha-squared-labs/Lean-Atiyah-Singer/tree/687bb244144ef6153199ae953fc63610221267e4
   github_repo: alpha-squared-labs/Lean-Atiyah-Singer
-  commit: 09fc7bab3f9ff606901bde4b5a5580470da63a70
-  announcement_date: '2026-11-06'
-  announcement_url: https://github.com/alpha-squared-labs/Lean-Atiyah-Singer/activity
+  commit: 687bb244144ef6153199ae953fc63610221267e4
+  announcement_date: '2026-11-06T18:15:58Z'
+  announcement_url: https://github.com/alpha-squared-labs/Lean-Atiyah-Singer/commit/09fc7bab3f9ff606901bde4b5a5580470da63a70
 license: Apache-2.0
 status: verified
 provenance: AI
@@ -27,6 +27,14 @@ main_declarations:
 - AtiyahSinger.supportedIntegral_normalChernCharacter_supportedThom
 - AtiyahSinger.supportedIntegral_chernCharacter_of_compactification
 - AtiyahSinger.compactSupportCohomologyToOnePoint_normal_bijective
+- AtiyahSinger.AtlasPseudodifferentialOperator.index_eq_cotangentTopologicalIndex_fullSymbol
+- AtiyahSinger.PseudodifferentialOperator.index_eq_cotangentTopologicalIndex_fullSymbol
+- AtiyahSinger.DifferentialOperator.index_eq_cotangentTopologicalIndex
+- AtiyahSinger.AtlasPseudodifferentialOperator.index_eq_tangent_characteristic_number_fullSymbol
+- AtiyahSinger.PseudodifferentialOperator.index_eq_tangent_characteristic_number_fullSymbol
+- AtiyahSinger.AtlasPseudodifferentialOperator.index_eq_base_characteristic_number_fullSymbol
+- AtiyahSinger.PseudodifferentialOperator.index_eq_base_characteristic_number_fullSymbol
+- AtiyahSinger.EvenDimensionalSpinInput.twistedDiracPlus_index
 main_results:
 - declaration: AtiyahSinger.supportedIntegral_normalChernCharacter_supportedThom
   informal: >-
@@ -58,12 +66,58 @@ main_results:
   source_ref: >-
     A supporting comparison proved in the formalization by cofinal compact
     disks and relative cohomology of the one-point pair.
+- declaration: AtiyahSinger.AtlasPseudodifferentialOperator.index_eq_cotangentTopologicalIndex_fullSymbol
+  informal: The analytic index of a real-order elliptic pseudodifferential operator on smooth complex
+    bundle atlases equals the topological index of its intrinsic full-symbol class.
+  source_ref: Spin Geometry, III.13.2, p. 244, with the upstream full-symbol evaluation.
+- declaration: AtiyahSinger.PseudodifferentialOperator.index_eq_cotangentTopologicalIndex_fullSymbol
+  informal: The same index equality holds for an elliptic operator on fixed-rank smooth bundles with
+    its specified positive smooth density.
+  source_ref: Spin Geometry, III.13.2, p. 244, with the upstream native full-symbol evaluation.
+- declaration: AtiyahSinger.DifferentialOperator.index_eq_cotangentTopologicalIndex
+  informal: For an elliptic differential operator, the analytic index equals the topological
+    index of its principal-symbol class, with a supplied positive smooth density and quantization
+    presentation. The symbol class is independent of those choices.
+  source_ref: Spin Geometry, III.13.2, p. 244, applied to the differential principal symbol.
+- declaration: AtiyahSinger.AtlasPseudodifferentialOperator.index_eq_tangent_characteristic_number_fullSymbol
+  informal: For a compact base of dimension n, the rational analytic index of an elliptic atlas operator is
+    (-1)^n times the characteristic pairing of its tangent-transported full symbol with the
+    locally finite fundamental class of the tangent bundle.
+  source_ref: Spin Geometry, III.13.8, (13.18), pp. 254–255.
+- declaration: AtiyahSinger.PseudodifferentialOperator.index_eq_tangent_characteristic_number_fullSymbol
+  informal: For an elliptic operator on fixed-rank smooth bundles on a compact base of dimension n,
+    the rational analytic index is (-1)^n times the characteristic pairing of its tangent-transported full symbol with
+    the locally finite fundamental class of the tangent bundle, with the operator's given positive
+    smooth density.
+  source_ref: Spin Geometry, III.13.8, (13.18), pp. 254–255.
+- declaration: AtiyahSinger.AtlasPseudodifferentialOperator.index_eq_base_characteristic_number_fullSymbol
+  informal: For an integral orientation of a compact base of dimension n, an elliptic atlas operator's
+    rational analytic index is (-1)^(n*(n+1)/2) times the characteristic number obtained by
+    the compactly supported inverse Thom map.
+  source_ref: Spin Geometry, III.13.8, (13.24), pp. 255–256.
+- declaration: AtiyahSinger.PseudodifferentialOperator.index_eq_base_characteristic_number_fullSymbol
+  informal: For an integrally oriented compact base of dimension n, the elliptic fixed-rank operator's
+    rational analytic index is (-1)^(n*(n+1)/2) times the characteristic number obtained by the
+    compactly supported inverse Thom map, with its supplied positive smooth density.
+  source_ref: Spin Geometry, III.13.8, (13.24), pp. 255–256.
+- declaration: AtiyahSinger.EvenDimensionalSpinInput.twistedDiracPlus_index
+  informal: For the supplied spin input, smooth tangent metric, and coefficient connection, the twisted
+    positive spin Dirac index is the integral of the Chern character of the coefficient bundle times
+    the A-hat class, with a positive empty-frame orientation in dimension zero.
+  source_ref: Spin Geometry, III.13.10, (13.26), pp. 256–257, and the upstream native zero-dimensional
+    continuation.
 tags:
 - characteristic-classes
 - compact-support
 - k-theory
 - vector-bundles
+- index-theory
+- spin-geometry
 msc:
 - 19L10
 - 55N15
 - 57R20
+- 58J20
+- 58J05
+provenance_evidence: Alpha Squared Labs directed Codex in formalizing the theorem. The upstream human-verification
+  comments record review of selected statements and their mathematical correspondence.

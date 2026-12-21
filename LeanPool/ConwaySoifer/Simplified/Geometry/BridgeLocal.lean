@@ -54,6 +54,27 @@ def bridgeLocalPoint (s : ℝ) : Fin 5 → Point :=
       3) * (s ^ 2))), (((-1 / 3) * s) + ((1 / 3) * (s ^ 2)))), ((((-1 / 3) * (s ^ 2)) + ((1 / 3) *
       s)), (((-2 / 3) * s) + ((2 / 3) * (s ^ 2)))), ((1 + (-2 * s)), (2 * s))]
 
+private theorem point_zero (s : ℝ) :
+    bridgeLocalPoint s 0 = ((((-1 / 3) * s) + ((1 / 3) * (s ^ 2))), (((-2 / 3) * (s ^ 2)) +
+      ((2 / 3) * s))) := by
+  simp only [bridgeLocalPoint]
+  rfl
+
+private theorem point_one (s : ℝ) :
+    bridgeLocalPoint s 1 = ((((-2 / 3) * s) + ((2 / 3) * (s ^ 2))), (((-1 / 3) * (s ^ 2)) +
+      ((1 / 3) * s))) := rfl
+
+private theorem point_two (s : ℝ) :
+    bridgeLocalPoint s 2 = ((((-1 / 3) * s) + ((1 / 3) * (s ^ 2))), (((-1 / 3) * s) + ((1 /
+      3) * (s ^ 2)))) := rfl
+
+private theorem point_three (s : ℝ) :
+    bridgeLocalPoint s 3 = ((((-1 / 3) * (s ^ 2)) + ((1 / 3) * s)), (((-2 / 3) * s) + ((2 /
+      3) * (s ^ 2)))) := rfl
+
+private theorem point_four (s : ℝ) :
+    bridgeLocalPoint s 4 = ((1 + (-2 * s)), (2 * s)) := rfl
+
 private theorem arithmeticBound0 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - 0 ∧ 0 ≤ (1 / 6) - s) :
     0 < cross (1, 0) ((1 + ((-5 / 3) * s) + ((-1 / 3) * (s ^ 2))), (((2 / 3) * (s ^ 2)) + ((4 / 3) *
@@ -67,32 +88,26 @@ private theorem arithmeticBound1 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - 0 ∧ 0 ≤ (1 / 6) - s) :
     len (1, 0) ≤ supportNum (1, 0) (bridgeLocalPoint s 4) (bridgeLocalPoint s 2) (bridgeLocalPoint s
         4) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := BridgeLocalPolynomials.polynomialNonneg1 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := BridgeLocalPolynomials.polynomialNonneg2 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (BridgeLocalPolynomials.polynomialNonneg1 conditions)
+    (BridgeLocalPolynomials.polynomialNonneg2 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_two, point_four]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound2 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - 0 ∧ 0 ≤ (1 / 6) - s) :
     len ((1 + ((-5 / 3) * s) + ((-1 / 3) * (s ^ 2))), (((2 / 3) * (s ^ 2)) + ((4 / 3) * s))) ≤
         supportNum ((1 + ((-5 / 3) * s) + ((-1 / 3) * (s ^ 2))), (((2 / 3) * (s ^ 2)) + ((4 / 3) *
         s))) (bridgeLocalPoint s 4) (bridgeLocalPoint s 2) (bridgeLocalPoint s 4) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := BridgeLocalPolynomials.polynomialNonneg3 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := BridgeLocalPolynomials.polynomialNonneg4 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (BridgeLocalPolynomials.polynomialNonneg3 conditions)
+    (BridgeLocalPolynomials.polynomialNonneg4 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_two, point_four]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound3 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - 0 ∧ 0 ≤ (1 / 6) - s) :
@@ -109,31 +124,25 @@ private theorem arithmeticBound4 {s : ℝ}
     len ((1 + ((-5 / 3) * s) + ((-1 / 3) * (s ^ 2))), (((2 / 3) * (s ^ 2)) + ((4 / 3) * s))) ≤
         supportNum ((1 + ((-5 / 3) * s) + ((-1 / 3) * (s ^ 2))), (((2 / 3) * (s ^ 2)) + ((4 / 3) *
         s))) (bridgeLocalPoint s 0) (bridgeLocalPoint s 2) (bridgeLocalPoint s 4) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := BridgeLocalPolynomials.polynomialNonneg3 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := BridgeLocalPolynomials.polynomialNonneg4 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (BridgeLocalPolynomials.polynomialNonneg3 conditions)
+    (BridgeLocalPolynomials.polynomialNonneg4 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_zero, point_two, point_four]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound5 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - 0 ∧ 0 ≤ (1 / 6) - s) :
     len (0, (s + (-1 * (s ^ 2)))) ≤ supportNum (0, (s + (-1 * (s ^ 2)))) (bridgeLocalPoint s 0)
         (bridgeLocalPoint s 2) (bridgeLocalPoint s 4) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := BridgeLocalPolynomials.polynomialNonneg5 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := BridgeLocalPolynomials.polynomialNonneg6 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (BridgeLocalPolynomials.polynomialNonneg5 conditions)
+    (BridgeLocalPolynomials.polynomialNonneg6 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_zero, point_two, point_four]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound6 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - 0 ∧ 0 ≤ (1 / 6) - s) :
@@ -149,32 +158,26 @@ private theorem arithmeticBound7 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - 0 ∧ 0 ≤ (1 / 6) - s) :
     len (0, (s + (-1 * (s ^ 2)))) ≤ supportNum (0, (s + (-1 * (s ^ 2)))) (bridgeLocalPoint s 1)
         (bridgeLocalPoint s 3) (bridgeLocalPoint s 4) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := BridgeLocalPolynomials.polynomialNonneg7 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := BridgeLocalPolynomials.polynomialNonneg8 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (BridgeLocalPolynomials.polynomialNonneg7 conditions)
+    (BridgeLocalPolynomials.polynomialNonneg8 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_one, point_three, point_four]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound8 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - 0 ∧ 0 ≤ (1 / 6) - s) :
     len ((((-8 / 3) * s) + ((2 / 3) * (s ^ 2))), (1 + ((-1 / 3) * (s ^ 2)) + ((1 / 3) * s))) ≤
         supportNum ((((-8 / 3) * s) + ((2 / 3) * (s ^ 2))), (1 + ((-1 / 3) * (s ^ 2)) + ((1 / 3) *
         s))) (bridgeLocalPoint s 1) (bridgeLocalPoint s 3) (bridgeLocalPoint s 4) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := BridgeLocalPolynomials.polynomialNonneg9 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := BridgeLocalPolynomials.polynomialNonneg10 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (BridgeLocalPolynomials.polynomialNonneg9 conditions)
+    (BridgeLocalPolynomials.polynomialNonneg10 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_one, point_three, point_four]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound9 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - 0 ∧ 0 ≤ (1 / 6) - s) :
@@ -191,32 +194,26 @@ private theorem arithmeticBound10 {s : ℝ}
     len ((((-8 / 3) * s) + ((2 / 3) * (s ^ 2))), (1 + ((-1 / 3) * (s ^ 2)) + ((1 / 3) * s))) ≤
         supportNum ((((-8 / 3) * s) + ((2 / 3) * (s ^ 2))), (1 + ((-1 / 3) * (s ^ 2)) + ((1 / 3) *
         s))) (bridgeLocalPoint s 1) (bridgeLocalPoint s 4) (bridgeLocalPoint s 4) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := BridgeLocalPolynomials.polynomialNonneg9 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := BridgeLocalPolynomials.polynomialNonneg10 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (BridgeLocalPolynomials.polynomialNonneg9 conditions)
+    (BridgeLocalPolynomials.polynomialNonneg10 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_one, point_four]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound11 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - 0 ∧ 0 ≤ (1 / 6) - s) :
     len ((((-1 / 3) * s) + ((1 / 3) * (s ^ 2))), (((-2 / 3) * (s ^ 2)) + ((2 / 3) * s))) ≤
         supportNum ((((-1 / 3) * s) + ((1 / 3) * (s ^ 2))), (((-2 / 3) * (s ^ 2)) + ((2 / 3) * s)))
         (bridgeLocalPoint s 1) (bridgeLocalPoint s 4) (bridgeLocalPoint s 4) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := BridgeLocalPolynomials.polynomialNonneg11 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := BridgeLocalPolynomials.polynomialNonneg12 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (BridgeLocalPolynomials.polynomialNonneg11 conditions)
+    (BridgeLocalPolynomials.polynomialNonneg12 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_one, point_four]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound12 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - 0 ∧ 0 ≤ (1 / 6) - s) :
@@ -233,31 +230,25 @@ private theorem arithmeticBound13 {s : ℝ}
     len ((((-1 / 3) * s) + ((1 / 3) * (s ^ 2))), (((-2 / 3) * (s ^ 2)) + ((2 / 3) * s))) ≤
         supportNum ((((-1 / 3) * s) + ((1 / 3) * (s ^ 2))), (((-2 / 3) * (s ^ 2)) + ((2 / 3) * s)))
         (bridgeLocalPoint s 2) (bridgeLocalPoint s 4) (bridgeLocalPoint s 4) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := BridgeLocalPolynomials.polynomialNonneg11 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := BridgeLocalPolynomials.polynomialNonneg12 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (BridgeLocalPolynomials.polynomialNonneg11 conditions)
+    (BridgeLocalPolynomials.polynomialNonneg12 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_two, point_four]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound14 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - 0 ∧ 0 ≤ (1 / 6) - s) :
     len (-1, 1) ≤ supportNum (-1, 1) (bridgeLocalPoint s 2) (bridgeLocalPoint s 4) (bridgeLocalPoint
         s 4) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := BridgeLocalPolynomials.polynomialNonneg1 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := BridgeLocalPolynomials.polynomialNonneg2 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (BridgeLocalPolynomials.polynomialNonneg1 conditions)
+    (BridgeLocalPolynomials.polynomialNonneg2 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_two, point_four]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound15 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (1 / 6) ∧ 0 ≤ (5 / 24) - s) :
@@ -272,32 +263,26 @@ private theorem arithmeticBound16 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (1 / 6) ∧ 0 ≤ (5 / 24) - s) :
     len (1, 0) ≤ supportNum (1, 0) (bridgeLocalPoint s 4) (bridgeLocalPoint s 2) (bridgeLocalPoint s
         4) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := BridgeLocalPolynomials.polynomialNonneg13 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := BridgeLocalPolynomials.polynomialNonneg14 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (BridgeLocalPolynomials.polynomialNonneg13 conditions)
+    (BridgeLocalPolynomials.polynomialNonneg14 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_two, point_four]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound17 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (1 / 6) ∧ 0 ≤ (5 / 24) - s) :
     len ((1 + ((-4 / 3) * s) + ((-2 / 3) * (s ^ 2))), (((1 / 3) * (s ^ 2)) + ((5 / 3) * s))) ≤
         supportNum ((1 + ((-4 / 3) * s) + ((-2 / 3) * (s ^ 2))), (((1 / 3) * (s ^ 2)) + ((5 / 3) *
         s))) (bridgeLocalPoint s 4) (bridgeLocalPoint s 2) (bridgeLocalPoint s 4) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := BridgeLocalPolynomials.polynomialNonneg15 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := BridgeLocalPolynomials.polynomialNonneg16 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (BridgeLocalPolynomials.polynomialNonneg15 conditions)
+    (BridgeLocalPolynomials.polynomialNonneg16 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_two, point_four]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound18 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (1 / 6) ∧ 0 ≤ (5 / 24) - s) :
@@ -314,31 +299,25 @@ private theorem arithmeticBound19 {s : ℝ}
     len ((1 + ((-4 / 3) * s) + ((-2 / 3) * (s ^ 2))), (((1 / 3) * (s ^ 2)) + ((5 / 3) * s))) ≤
         supportNum ((1 + ((-4 / 3) * s) + ((-2 / 3) * (s ^ 2))), (((1 / 3) * (s ^ 2)) + ((5 / 3) *
         s))) (bridgeLocalPoint s 0) (bridgeLocalPoint s 2) (bridgeLocalPoint s 4) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := BridgeLocalPolynomials.polynomialNonneg17 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := BridgeLocalPolynomials.polynomialNonneg18 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (BridgeLocalPolynomials.polynomialNonneg17 conditions)
+    (BridgeLocalPolynomials.polynomialNonneg18 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_zero, point_two, point_four]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound20 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (1 / 6) ∧ 0 ≤ (5 / 24) - s) :
     len (0, (s + (-1 * (s ^ 2)))) ≤ supportNum (0, (s + (-1 * (s ^ 2)))) (bridgeLocalPoint s 0)
         (bridgeLocalPoint s 2) (bridgeLocalPoint s 4) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := BridgeLocalPolynomials.polynomialNonneg19 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := BridgeLocalPolynomials.polynomialNonneg20 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (BridgeLocalPolynomials.polynomialNonneg19 conditions)
+    (BridgeLocalPolynomials.polynomialNonneg20 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_zero, point_two, point_four]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound21 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (1 / 6) ∧ 0 ≤ (5 / 24) - s) :
@@ -354,32 +333,26 @@ private theorem arithmeticBound22 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (1 / 6) ∧ 0 ≤ (5 / 24) - s) :
     len (0, (s + (-1 * (s ^ 2)))) ≤ supportNum (0, (s + (-1 * (s ^ 2)))) (bridgeLocalPoint s 1)
         (bridgeLocalPoint s 3) (bridgeLocalPoint s 4) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := BridgeLocalPolynomials.polynomialNonneg21 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := BridgeLocalPolynomials.polynomialNonneg22 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (BridgeLocalPolynomials.polynomialNonneg21 conditions)
+    (BridgeLocalPolynomials.polynomialNonneg22 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_one, point_three, point_four]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound23 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (1 / 6) ∧ 0 ≤ (5 / 24) - s) :
     len ((((-8 / 3) * s) + ((2 / 3) * (s ^ 2))), (1 + ((-1 / 3) * (s ^ 2)) + ((1 / 3) * s))) ≤
         supportNum ((((-8 / 3) * s) + ((2 / 3) * (s ^ 2))), (1 + ((-1 / 3) * (s ^ 2)) + ((1 / 3) *
         s))) (bridgeLocalPoint s 1) (bridgeLocalPoint s 3) (bridgeLocalPoint s 4) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := BridgeLocalPolynomials.polynomialNonneg23 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := BridgeLocalPolynomials.polynomialNonneg24 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (BridgeLocalPolynomials.polynomialNonneg23 conditions)
+    (BridgeLocalPolynomials.polynomialNonneg24 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_one, point_three, point_four]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound24 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (1 / 6) ∧ 0 ≤ (5 / 24) - s) :
@@ -396,32 +369,26 @@ private theorem arithmeticBound25 {s : ℝ}
     len ((((-8 / 3) * s) + ((2 / 3) * (s ^ 2))), (1 + ((-1 / 3) * (s ^ 2)) + ((1 / 3) * s))) ≤
         supportNum ((((-8 / 3) * s) + ((2 / 3) * (s ^ 2))), (1 + ((-1 / 3) * (s ^ 2)) + ((1 / 3) *
         s))) (bridgeLocalPoint s 1) (bridgeLocalPoint s 4) (bridgeLocalPoint s 4) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := BridgeLocalPolynomials.polynomialNonneg23 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := BridgeLocalPolynomials.polynomialNonneg24 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (BridgeLocalPolynomials.polynomialNonneg23 conditions)
+    (BridgeLocalPolynomials.polynomialNonneg24 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_one, point_four]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound26 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (1 / 6) ∧ 0 ≤ (5 / 24) - s) :
     len ((((-1 / 3) * s) + ((1 / 3) * (s ^ 2))), (((-2 / 3) * (s ^ 2)) + ((2 / 3) * s))) ≤
         supportNum ((((-1 / 3) * s) + ((1 / 3) * (s ^ 2))), (((-2 / 3) * (s ^ 2)) + ((2 / 3) * s)))
         (bridgeLocalPoint s 1) (bridgeLocalPoint s 4) (bridgeLocalPoint s 4) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := BridgeLocalPolynomials.polynomialNonneg25 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := BridgeLocalPolynomials.polynomialNonneg26 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (BridgeLocalPolynomials.polynomialNonneg25 conditions)
+    (BridgeLocalPolynomials.polynomialNonneg26 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_one, point_four]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound27 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (1 / 6) ∧ 0 ≤ (5 / 24) - s) :
@@ -438,31 +405,25 @@ private theorem arithmeticBound28 {s : ℝ}
     len ((((-1 / 3) * s) + ((1 / 3) * (s ^ 2))), (((-2 / 3) * (s ^ 2)) + ((2 / 3) * s))) ≤
         supportNum ((((-1 / 3) * s) + ((1 / 3) * (s ^ 2))), (((-2 / 3) * (s ^ 2)) + ((2 / 3) * s)))
         (bridgeLocalPoint s 2) (bridgeLocalPoint s 4) (bridgeLocalPoint s 4) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := BridgeLocalPolynomials.polynomialNonneg25 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := BridgeLocalPolynomials.polynomialNonneg26 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (BridgeLocalPolynomials.polynomialNonneg25 conditions)
+    (BridgeLocalPolynomials.polynomialNonneg26 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_two, point_four]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound29 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (1 / 6) ∧ 0 ≤ (5 / 24) - s) :
     len (-1, 1) ≤ supportNum (-1, 1) (bridgeLocalPoint s 2) (bridgeLocalPoint s 4) (bridgeLocalPoint
         s 4) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := BridgeLocalPolynomials.polynomialNonneg13 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := BridgeLocalPolynomials.polynomialNonneg14 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (BridgeLocalPolynomials.polynomialNonneg13 conditions)
+    (BridgeLocalPolynomials.polynomialNonneg14 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_two, point_four]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound30 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (5 / 24) ∧ 0 ≤ (1 / 4) - s) :
@@ -477,32 +438,26 @@ private theorem arithmeticBound31 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (5 / 24) ∧ 0 ≤ (1 / 4) - s) :
     len (1, 0) ≤ supportNum (1, 0) (bridgeLocalPoint s 4) (bridgeLocalPoint s 2) (bridgeLocalPoint s
         4) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := BridgeLocalPolynomials.polynomialNonneg27 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := BridgeLocalPolynomials.polynomialNonneg28 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (BridgeLocalPolynomials.polynomialNonneg27 conditions)
+    (BridgeLocalPolynomials.polynomialNonneg28 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_two, point_four]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound32 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (5 / 24) ∧ 0 ≤ (1 / 4) - s) :
     len ((1 + ((-4 / 3) * s) + ((-2 / 3) * (s ^ 2))), (((1 / 3) * (s ^ 2)) + ((5 / 3) * s))) ≤
         supportNum ((1 + ((-4 / 3) * s) + ((-2 / 3) * (s ^ 2))), (((1 / 3) * (s ^ 2)) + ((5 / 3) *
         s))) (bridgeLocalPoint s 4) (bridgeLocalPoint s 2) (bridgeLocalPoint s 4) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := BridgeLocalPolynomials.polynomialNonneg29 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := BridgeLocalPolynomials.polynomialNonneg30 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (BridgeLocalPolynomials.polynomialNonneg29 conditions)
+    (BridgeLocalPolynomials.polynomialNonneg30 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_two, point_four]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound33 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (5 / 24) ∧ 0 ≤ (1 / 4) - s) :
@@ -519,31 +474,25 @@ private theorem arithmeticBound34 {s : ℝ}
     len ((1 + ((-4 / 3) * s) + ((-2 / 3) * (s ^ 2))), (((1 / 3) * (s ^ 2)) + ((5 / 3) * s))) ≤
         supportNum ((1 + ((-4 / 3) * s) + ((-2 / 3) * (s ^ 2))), (((1 / 3) * (s ^ 2)) + ((5 / 3) *
         s))) (bridgeLocalPoint s 0) (bridgeLocalPoint s 2) (bridgeLocalPoint s 4) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := BridgeLocalPolynomials.polynomialNonneg31 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := BridgeLocalPolynomials.polynomialNonneg32 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (BridgeLocalPolynomials.polynomialNonneg31 conditions)
+    (BridgeLocalPolynomials.polynomialNonneg32 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_zero, point_two, point_four]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound35 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (5 / 24) ∧ 0 ≤ (1 / 4) - s) :
     len (0, (s + (-1 * (s ^ 2)))) ≤ supportNum (0, (s + (-1 * (s ^ 2)))) (bridgeLocalPoint s 0)
         (bridgeLocalPoint s 2) (bridgeLocalPoint s 4) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := BridgeLocalPolynomials.polynomialNonneg33 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := BridgeLocalPolynomials.polynomialNonneg34 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (BridgeLocalPolynomials.polynomialNonneg33 conditions)
+    (BridgeLocalPolynomials.polynomialNonneg34 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_zero, point_two, point_four]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound36 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (5 / 24) ∧ 0 ≤ (1 / 4) - s) :
@@ -559,32 +508,26 @@ private theorem arithmeticBound37 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (5 / 24) ∧ 0 ≤ (1 / 4) - s) :
     len (0, (s + (-1 * (s ^ 2)))) ≤ supportNum (0, (s + (-1 * (s ^ 2)))) (bridgeLocalPoint s 1)
         (bridgeLocalPoint s 3) (bridgeLocalPoint s 4) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := BridgeLocalPolynomials.polynomialNonneg35 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := BridgeLocalPolynomials.polynomialNonneg36 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (BridgeLocalPolynomials.polynomialNonneg35 conditions)
+    (BridgeLocalPolynomials.polynomialNonneg36 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_one, point_three, point_four]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound38 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (5 / 24) ∧ 0 ≤ (1 / 4) - s) :
     len ((((-8 / 3) * s) + ((2 / 3) * (s ^ 2))), (1 + ((-1 / 3) * (s ^ 2)) + ((1 / 3) * s))) ≤
         supportNum ((((-8 / 3) * s) + ((2 / 3) * (s ^ 2))), (1 + ((-1 / 3) * (s ^ 2)) + ((1 / 3) *
         s))) (bridgeLocalPoint s 1) (bridgeLocalPoint s 3) (bridgeLocalPoint s 4) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := BridgeLocalPolynomials.polynomialNonneg37 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := BridgeLocalPolynomials.polynomialNonneg38 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (BridgeLocalPolynomials.polynomialNonneg37 conditions)
+    (BridgeLocalPolynomials.polynomialNonneg38 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_one, point_three, point_four]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound39 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (5 / 24) ∧ 0 ≤ (1 / 4) - s) :
@@ -601,31 +544,25 @@ private theorem arithmeticBound40 {s : ℝ}
     len ((((-8 / 3) * s) + ((2 / 3) * (s ^ 2))), (1 + ((-1 / 3) * (s ^ 2)) + ((1 / 3) * s))) ≤
         supportNum ((((-8 / 3) * s) + ((2 / 3) * (s ^ 2))), (1 + ((-1 / 3) * (s ^ 2)) + ((1 / 3) *
         s))) (bridgeLocalPoint s 2) (bridgeLocalPoint s 4) (bridgeLocalPoint s 4) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := BridgeLocalPolynomials.polynomialNonneg39 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := BridgeLocalPolynomials.polynomialNonneg40 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (BridgeLocalPolynomials.polynomialNonneg39 conditions)
+    (BridgeLocalPolynomials.polynomialNonneg40 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_two, point_four]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound41 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (5 / 24) ∧ 0 ≤ (1 / 4) - s) :
     len (-1, 1) ≤ supportNum (-1, 1) (bridgeLocalPoint s 2) (bridgeLocalPoint s 4) (bridgeLocalPoint
         s 4) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := BridgeLocalPolynomials.polynomialNonneg27 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := BridgeLocalPolynomials.polynomialNonneg28 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (BridgeLocalPolynomials.polynomialNonneg27 conditions)
+    (BridgeLocalPolynomials.polynomialNonneg28 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_two, point_four]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound42 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (1 / 4) ∧ 0 ≤ (1 / 3) - s) :
@@ -640,32 +577,26 @@ private theorem arithmeticBound43 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (1 / 4) ∧ 0 ≤ (1 / 3) - s) :
     len (1, 0) ≤ supportNum (1, 0) (bridgeLocalPoint s 4) (bridgeLocalPoint s 2) (bridgeLocalPoint s
         4) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := BridgeLocalPolynomials.polynomialNonneg41 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := BridgeLocalPolynomials.polynomialNonneg42 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (BridgeLocalPolynomials.polynomialNonneg41 conditions)
+    (BridgeLocalPolynomials.polynomialNonneg42 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_two, point_four]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound44 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (1 / 4) ∧ 0 ≤ (1 / 3) - s) :
     len ((1 + ((-5 / 3) * s) + ((-1 / 3) * (s ^ 2))), (((2 / 3) * (s ^ 2)) + ((4 / 3) * s))) ≤
         supportNum ((1 + ((-5 / 3) * s) + ((-1 / 3) * (s ^ 2))), (((2 / 3) * (s ^ 2)) + ((4 / 3) *
         s))) (bridgeLocalPoint s 4) (bridgeLocalPoint s 2) (bridgeLocalPoint s 4) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := BridgeLocalPolynomials.polynomialNonneg43 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := BridgeLocalPolynomials.polynomialNonneg44 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (BridgeLocalPolynomials.polynomialNonneg43 conditions)
+    (BridgeLocalPolynomials.polynomialNonneg44 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_two, point_four]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound45 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (1 / 4) ∧ 0 ≤ (1 / 3) - s) :
@@ -682,32 +613,26 @@ private theorem arithmeticBound46 {s : ℝ}
     len ((1 + ((-5 / 3) * s) + ((-1 / 3) * (s ^ 2))), (((2 / 3) * (s ^ 2)) + ((4 / 3) * s))) ≤
         supportNum ((1 + ((-5 / 3) * s) + ((-1 / 3) * (s ^ 2))), (((2 / 3) * (s ^ 2)) + ((4 / 3) *
         s))) (bridgeLocalPoint s 1) (bridgeLocalPoint s 3) (bridgeLocalPoint s 4) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := BridgeLocalPolynomials.polynomialNonneg45 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := BridgeLocalPolynomials.polynomialNonneg46 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (BridgeLocalPolynomials.polynomialNonneg45 conditions)
+    (BridgeLocalPolynomials.polynomialNonneg46 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_one, point_three, point_four]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound47 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (1 / 4) ∧ 0 ≤ (1 / 3) - s) :
     len ((((-8 / 3) * s) + ((2 / 3) * (s ^ 2))), (1 + ((-1 / 3) * (s ^ 2)) + ((1 / 3) * s))) ≤
         supportNum ((((-8 / 3) * s) + ((2 / 3) * (s ^ 2))), (1 + ((-1 / 3) * (s ^ 2)) + ((1 / 3) *
         s))) (bridgeLocalPoint s 1) (bridgeLocalPoint s 3) (bridgeLocalPoint s 4) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := BridgeLocalPolynomials.polynomialNonneg47 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := BridgeLocalPolynomials.polynomialNonneg48 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (BridgeLocalPolynomials.polynomialNonneg47 conditions)
+    (BridgeLocalPolynomials.polynomialNonneg48 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_one, point_three, point_four]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound48 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (1 / 4) ∧ 0 ≤ (1 / 3) - s) :
@@ -724,31 +649,25 @@ private theorem arithmeticBound49 {s : ℝ}
     len ((((-8 / 3) * s) + ((2 / 3) * (s ^ 2))), (1 + ((-1 / 3) * (s ^ 2)) + ((1 / 3) * s))) ≤
         supportNum ((((-8 / 3) * s) + ((2 / 3) * (s ^ 2))), (1 + ((-1 / 3) * (s ^ 2)) + ((1 / 3) *
         s))) (bridgeLocalPoint s 2) (bridgeLocalPoint s 4) (bridgeLocalPoint s 4) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := BridgeLocalPolynomials.polynomialNonneg49 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := BridgeLocalPolynomials.polynomialNonneg50 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (BridgeLocalPolynomials.polynomialNonneg49 conditions)
+    (BridgeLocalPolynomials.polynomialNonneg50 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_two, point_four]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound50 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (1 / 4) ∧ 0 ≤ (1 / 3) - s) :
     len (-1, 1) ≤ supportNum (-1, 1) (bridgeLocalPoint s 2) (bridgeLocalPoint s 4) (bridgeLocalPoint
         s 4) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := BridgeLocalPolynomials.polynomialNonneg41 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := BridgeLocalPolynomials.polynomialNonneg42 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [bridgeLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (BridgeLocalPolynomials.polynomialNonneg41 conditions)
+    (BridgeLocalPolynomials.polynomialNonneg42 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_two, point_four]
+    ring
+  · simp only [normSq]
+    ring
 
 theorem bridgeLocal_obstruction {Q : EquilateralTriangle} {s : ℝ}
     (hs0 : 0 < s) (hs : s ≤ (1 / 3)) (hq : 0 < Q.side)

@@ -82,8 +82,8 @@ noncomputable def lgrPT0 : List (List ℝ) :=
 theorem lgrPT0_eq (x a : ℝ) :
     lgrH2 (lgrFLT x a) (x + (3 / 5) * (a - 1)) 0 =
       (4 / 125) * lgrH2 lgrPT0 (a - (2 * x + 3) / 5) (x - 2) := by
-  rw [← lgrFLT_link]
-  simp only [lgrNoT, lgrLoN, lgrWoN, ssDg, lgrH2, List.map, polyHorner, lgrPT0]
+  rw [lgrFLT, lgr_large_numerator_value]
+  simp only [lgrLoN, lgrWoN, ssDg, lgrH2, List.map, polyHorner, lgrPT0]
   ring
 
 /-- **`P_{T0} > 0`** on `2/5 ≤ X ≤ 7`, `0 ≤ A ≤ 3(X + 1)/5` (one sign change in `A`). -/
@@ -134,8 +134,8 @@ theorem lgrPT1_eq (x a : ℝ) :
     lgrH2 (lgrFLT x a) (x + (3 / 5) * (a - 1)) 0 + ((x + (3 / 2) * (a - 1)) - (x + (3 / 5)
       * (a - 1))) / 3 * lgrH2 (lgrD2 (lgrFLT x a)) (x + (3 / 5) * (a - 1)) 0 =
       (2 / 25) * lgrH2 lgrPT1 (a - (2 * x + 3) / 5) (x - 2) := by
-  simp only [lgrFLT, lgrNoL, lgrWoNL, lgrLoNL, lgrcD, lgrMul2, lgrMul, Horner.mul, lgrSmul2,
-    lgrAdd2, lgrAdd, Horner.add, lgrSmul, Horner.smul, lgrD2, lgrH2, List.map, polyHorner, lgrPT1]
+  rw [lgrFLT, lgr_large_numerator_control]
+  simp only [lgrLoN, lgrWoN, ssDg, lgrH2, List.map, polyHorner, lgrPT1]
   ring
 
 /-- **`P_{T1} > 0`** on `2/5 ≤ X ≤ 7`, `0 ≤ A ≤ 3(X + 1)/5` (one sign change in `A`). -/
@@ -185,8 +185,8 @@ theorem lgrPT2_eq (x a : ℝ) :
     lgrH2 (lgrFLT x a) (x + (3 / 2) * (a - 1)) 0 - ((x + (3 / 2) * (a - 1)) - (x + (3 / 5)
       * (a - 1))) / 3 * lgrH2 (lgrD2 (lgrFLT x a)) (x + (3 / 2) * (a - 1)) 0 =
       (2 / 5) * lgrH2 lgrPT2 (a - (2 * x + 3) / 5) (x - 2) := by
-  simp only [lgrFLT, lgrNoL, lgrWoNL, lgrLoNL, lgrcD, lgrMul2, lgrMul, Horner.mul, lgrSmul2,
-    lgrAdd2, lgrAdd, Horner.add, lgrSmul, Horner.smul, lgrD2, lgrH2, List.map, polyHorner, lgrPT2]
+  rw [sub_eq_add_neg, ← neg_mul, lgrFLT, lgr_large_numerator_control]
+  simp only [lgrLoN, lgrWoN, ssDg, lgrH2, List.map, polyHorner, lgrPT2]
   ring
 
 /-- **`P_{T2} > 0`** on `2/5 ≤ X ≤ 7`, `0 ≤ A ≤ 3(X + 1)/5` (one sign change in `A`). -/
@@ -235,8 +235,8 @@ noncomputable def lgrPT3 : List (List ℝ) :=
 theorem lgrPT3_eq (x a : ℝ) :
     lgrH2 (lgrFLT x a) (x + (3 / 2) * (a - 1)) 0 =
       2 * lgrH2 lgrPT3 (a - (2 * x + 3) / 5) (x - 2) := by
-  rw [← lgrFLT_link]
-  simp only [lgrNoT, lgrLoN, lgrWoN, ssDg, lgrH2, List.map, polyHorner, lgrPT3]
+  rw [lgrFLT, lgr_large_numerator_value]
+  simp only [lgrLoN, lgrWoN, ssDg, lgrH2, List.map, polyHorner, lgrPT3]
   ring
 
 /-- **`P_{T3} > 0`** on `2/5 ≤ X ≤ 7`, `0 ≤ A ≤ 3(X + 1)/5` (one sign change in `A`). -/
@@ -301,8 +301,8 @@ noncomputable def lgrP80 : List (List ℝ) :=
 theorem lgrP80_eq (x a : ℝ) :
     lgrH2 (lgrFL8 x a) (x + (3 / 5) * (a - 1)) 0 =
       (8 / 125) * lgrH2 lgrP80 (a - (2 * x + 3) / 5) (x - 2) := by
-  rw [← lgrFL8_link]
-  simp only [lgrNo8, lgrLoN, lgrWoN, ssDg, lgrH2, List.map, polyHorner, lgrP80]
+  rw [lgrFL8, lgr_large_numerator_value]
+  simp only [lgrLoN, lgrWoN, ssDg, lgrH2, List.map, polyHorner, lgrP80]
   ring
 
 /-- **`P_{80} > 0`** on `2/5 ≤ X ≤ 7`, `0 ≤ A ≤ 3(X + 1)/5` (one sign change in `A`). -/
@@ -353,8 +353,8 @@ theorem lgrP81_eq (x a : ℝ) :
     lgrH2 (lgrFL8 x a) (x + (3 / 5) * (a - 1)) 0 + ((x + (3 / 2) * (a - 1)) - (x + (3 / 5)
       * (a - 1))) / 3 * lgrH2 (lgrD2 (lgrFL8 x a)) (x + (3 / 5) * (a - 1)) 0 =
       (4 / 25) * lgrH2 lgrP81 (a - (2 * x + 3) / 5) (x - 2) := by
-  simp only [lgrFL8, lgrNoL, lgrWoNL, lgrLoNL, lgrcD, lgrMul2, lgrMul, Horner.mul, lgrSmul2,
-    lgrAdd2, lgrAdd, Horner.add, lgrSmul, Horner.smul, lgrD2, lgrH2, List.map, polyHorner, lgrP81]
+  rw [lgrFL8, lgr_large_numerator_control]
+  simp only [lgrLoN, lgrWoN, ssDg, lgrH2, List.map, polyHorner, lgrP81]
   ring
 
 /-- **`P_{81} > 0`** on `2/5 ≤ X ≤ 7`, `0 ≤ A ≤ 3(X + 1)/5` (one sign change in `A`). -/
@@ -405,8 +405,8 @@ theorem lgrP82_eq (x a : ℝ) :
     lgrH2 (lgrFL8 x a) (x + (3 / 2) * (a - 1)) 0 - ((x + (3 / 2) * (a - 1)) - (x + (3 / 5)
       * (a - 1))) / 3 * lgrH2 (lgrD2 (lgrFL8 x a)) (x + (3 / 2) * (a - 1)) 0 =
       (2 / 5) * lgrH2 lgrP82 (a - (2 * x + 3) / 5) (x - 2) := by
-  simp only [lgrFL8, lgrNoL, lgrWoNL, lgrLoNL, lgrcD, lgrMul2, lgrMul, Horner.mul, lgrSmul2,
-    lgrAdd2, lgrAdd, Horner.add, lgrSmul, Horner.smul, lgrD2, lgrH2, List.map, polyHorner, lgrP82]
+  rw [sub_eq_add_neg, ← neg_mul, lgrFL8, lgr_large_numerator_control]
+  simp only [lgrLoN, lgrWoN, ssDg, lgrH2, List.map, polyHorner, lgrP82]
   ring
 
 /-- **`P_{82} > 0`** on `2/5 ≤ X ≤ 7`, `0 ≤ A ≤ 3(X + 1)/5` (one sign change in `A`). -/
@@ -455,8 +455,8 @@ noncomputable def lgrP83 : List (List ℝ) :=
 theorem lgrP83_eq (x a : ℝ) :
     lgrH2 (lgrFL8 x a) (x + (3 / 2) * (a - 1)) 0 =
       2 * lgrH2 lgrP83 (a - (2 * x + 3) / 5) (x - 2) := by
-  rw [← lgrFL8_link]
-  simp only [lgrNo8, lgrLoN, lgrWoN, ssDg, lgrH2, List.map, polyHorner, lgrP83]
+  rw [lgrFL8, lgr_large_numerator_value]
+  simp only [lgrLoN, lgrWoN, ssDg, lgrH2, List.map, polyHorner, lgrP83]
   ring
 
 /-- **`P_{83} > 0`** on `2/5 ≤ X ≤ 7`, `0 ≤ A ≤ 3(X + 1)/5` (one sign change in `A`). -/
@@ -521,8 +521,8 @@ noncomputable def lgrP20 : List (List ℝ) :=
 theorem lgrP20_eq (x a : ℝ) :
     lgrH2 (lgrFL2 x a) (x + (3 / 5) * (a - 1)) 0 =
       (4 / 25) * lgrH2 lgrP20 (a - (2 * x + 3) / 5) (x - 2) := by
-  rw [← lgrFL2_link]
-  simp only [lgrNo2, lgrLoN, lgrWoN, ssDg, lgrH2, List.map, polyHorner, lgrP20]
+  rw [lgrFL2, lgr_large_numerator_value]
+  simp only [lgrLoN, lgrWoN, ssDg, lgrH2, List.map, polyHorner, lgrP20]
   ring
 
 /-- **`P_{20} > 0`** on `2/5 ≤ X ≤ 7`, `0 ≤ A ≤ 3(X + 1)/5` (one sign change in `A`). -/
@@ -573,8 +573,8 @@ theorem lgrP21_eq (x a : ℝ) :
     lgrH2 (lgrFL2 x a) (x + (3 / 5) * (a - 1)) 0 + ((x + (3 / 2) * (a - 1)) - (x + (3 / 5)
       * (a - 1))) / 3 * lgrH2 (lgrD2 (lgrFL2 x a)) (x + (3 / 5) * (a - 1)) 0 =
       (2 / 25) * lgrH2 lgrP21 (a - (2 * x + 3) / 5) (x - 2) := by
-  simp only [lgrFL2, lgrNoL, lgrWoNL, lgrLoNL, lgrcD, lgrMul2, lgrMul, Horner.mul, lgrSmul2,
-    lgrAdd2, lgrAdd, Horner.add, lgrSmul, Horner.smul, lgrD2, lgrH2, List.map, polyHorner, lgrP21]
+  rw [lgrFL2, lgr_large_numerator_control]
+  simp only [lgrLoN, lgrWoN, ssDg, lgrH2, List.map, polyHorner, lgrP21]
   ring
 
 /-- **`P_{21} > 0`** on `2/5 ≤ X ≤ 7`, `0 ≤ A ≤ 3(X + 1)/5` (one sign change in `A`). -/
@@ -624,8 +624,8 @@ theorem lgrP22_eq (x a : ℝ) :
     lgrH2 (lgrFL2 x a) (x + (3 / 2) * (a - 1)) 0 - ((x + (3 / 2) * (a - 1)) - (x + (3 / 5)
       * (a - 1))) / 3 * lgrH2 (lgrD2 (lgrFL2 x a)) (x + (3 / 2) * (a - 1)) 0 =
       (2 / 5) * lgrH2 lgrP22 (a - (2 * x + 3) / 5) (x - 2) := by
-  simp only [lgrFL2, lgrNoL, lgrWoNL, lgrLoNL, lgrcD, lgrMul2, lgrMul, Horner.mul, lgrSmul2,
-    lgrAdd2, lgrAdd, Horner.add, lgrSmul, Horner.smul, lgrD2, lgrH2, List.map, polyHorner, lgrP22]
+  rw [sub_eq_add_neg, ← neg_mul, lgrFL2, lgr_large_numerator_control]
+  simp only [lgrLoN, lgrWoN, ssDg, lgrH2, List.map, polyHorner, lgrP22]
   ring
 
 /-- **`P_{22} > 0`** on `2/5 ≤ X ≤ 7`, `0 ≤ A ≤ 3(X + 1)/5` (one sign change in `A`). -/
@@ -674,8 +674,8 @@ noncomputable def lgrP23 : List (List ℝ) :=
 theorem lgrP23_eq (x a : ℝ) :
     lgrH2 (lgrFL2 x a) (x + (3 / 2) * (a - 1)) 0 =
       2 * lgrH2 lgrP23 (a - (2 * x + 3) / 5) (x - 2) := by
-  rw [← lgrFL2_link]
-  simp only [lgrNo2, lgrLoN, lgrWoN, ssDg, lgrH2, List.map, polyHorner, lgrP23]
+  rw [lgrFL2, lgr_large_numerator_value]
+  simp only [lgrLoN, lgrWoN, ssDg, lgrH2, List.map, polyHorner, lgrP23]
   ring
 
 /-- **`P_{23} > 0`** on `2/5 ≤ X ≤ 7`, `0 ≤ A ≤ 3(X + 1)/5` (one sign change in `A`). -/

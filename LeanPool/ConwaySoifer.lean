@@ -102,9 +102,10 @@ exclude_checkpoint to apply the closed-interval statement directly. Pair checks 
 hotspots use Boolean reflexivity with as_aux_lemma. Measured groups with memory headroom use
 decide +kernel to reduce elaboration work. Both forms preserve the auxiliary proof boundaries.
 Large witness definitions are compiled in re-exported FanData modules.
-For split intervals, check the two subintervals separately and combine them with the endpoint
-conditions. Rebuild the complete aggregate, regenerate
-indexes with lake exe mk_all --module, and run Mathlib linters, style and repository
+For split intervals, use decide +kernel on the whole check when it is cheaper. The other
+proofs check the two subintervals separately and combine them with the endpoint conditions.
+Rebuild the complete aggregate, regenerate indexes with lake exe mk_all --module, and run
+Mathlib linters, style and repository
 quality/trust checks. No option override, extra axiom or native proof result is permitted. The
 acceptance proofs, not the producer, establish correctness.
 
@@ -252,8 +253,8 @@ checkpoint declarations, and emits the complete state payload and every exclusio
 Pairs and support triples are searched again. Retained orientation directions, split intervals
 and hint modes are seeds; they are not proof assumptions.
 
-The current output contains 100 Data inputs, 639 checkpoint/replay consumers, 60 FanData
-modules and 180 FanChecks modules (979 files). Checkpoint point literals, point lists, caps,
+The current output contains 100 Data inputs, 639 checkpoint/replay consumers, 89 FanData
+modules and 180 FanChecks modules (1,008 files). Checkpoint point literals, point lists, caps,
 flags and steps are rendered from the fresh payload. Shared fan definitions are recursively
 expanded before proposal generation and comparison; their values and each exclusion-check
 context are validated and rendered from the same freshly generated proposals. Separate leaf and

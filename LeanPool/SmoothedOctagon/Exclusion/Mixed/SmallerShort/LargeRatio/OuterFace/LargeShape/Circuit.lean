@@ -186,10 +186,9 @@ noncomputable def lgrFLT (x a : ℝ) : List (List ℝ) :=
 
 theorem lgrFLT_link (x a b : ℝ) :
     lgrNoT (x + 1) a (a + b) (x + 74) 100 (ssDg x b a) = lgrH2 (lgrFLT x a) b 0 := by
-  have h6 := lgr_H2_cD [[x]] [[a]] [[0], [1]] b 0
   unfold lgrFLT
-  rw [lgr_H2_NoTL, h6]
-  simp [lgrH2, polyHorner, lgrAdd2, lgrAdd, Horner.add]
+  rw [lgr_H2_NoTL, lgr_H2_cD, lgr_H2_add2]
+  simp only [lgrH2, List.map, polyHorner, mul_zero, add_zero, zero_add, mul_one]
 
 /-- The large-shape numerator of the `T` test is a cubic in `β`. -/
 theorem lgrFLT_len (x a : ℝ) : (lgrFLT x a).length ≤ 4 :=
@@ -204,10 +203,9 @@ noncomputable def lgrFL8 (x a : ℝ) : List (List ℝ) :=
 
 theorem lgrFL8_link (x a b : ℝ) :
     lgrNo8 (x + 1) a (a + b) (x + 74) 100 (ssDg x b a) = lgrH2 (lgrFL8 x a) b 0 := by
-  have h6 := lgr_H2_cD [[x]] [[a]] [[0], [1]] b 0
   unfold lgrFL8
-  rw [lgr_H2_No8L, h6]
-  simp [lgrH2, polyHorner, lgrAdd2, lgrAdd, Horner.add]
+  rw [lgr_H2_No8L, lgr_H2_cD, lgr_H2_add2]
+  simp only [lgrH2, List.map, polyHorner, mul_zero, add_zero, zero_add, mul_one]
 
 /-- The large-shape numerator of the `8` test is a cubic in `β`. -/
 theorem lgrFL8_len (x a : ℝ) : (lgrFL8 x a).length ≤ 4 :=
@@ -222,13 +220,130 @@ noncomputable def lgrFL2 (x a : ℝ) : List (List ℝ) :=
 
 theorem lgrFL2_link (x a b : ℝ) :
     lgrNo2 (x + 1) a (a + b) (x + 74) 100 (ssDg x b a) = lgrH2 (lgrFL2 x a) b 0 := by
-  have h6 := lgr_H2_cD [[x]] [[a]] [[0], [1]] b 0
   unfold lgrFL2
-  rw [lgr_H2_No2L, h6]
-  simp [lgrH2, polyHorner, lgrAdd2, lgrAdd, Horner.add]
+  rw [lgr_H2_No2L, lgr_H2_cD, lgr_H2_add2]
+  simp only [lgrH2, List.map, polyHorner, mul_zero, add_zero, zero_add, mul_one]
 
 /-- The large-shape numerator of the `2` test is a cubic in `β`. -/
 theorem lgrFL2_len (x a : ℝ) : (lgrFL2 x a).length ≤ 4 :=
   lgr_large_numerator_length 504 180 0 3528 2268 7903 (-3528) x a
+
+private theorem lgrLoN_hasDerivAt {D : ℝ → ℝ} {b slope : ℝ}
+    (s a u v : ℝ) (hD : HasDerivAt D slope b) :
+    HasDerivAt (fun t ↦ lgrLoN s a u v (D t)) (2 * s * slope * u) b := by
+  unfold lgrLoN
+  exact (((hD.const_mul (2 * s)).mul_const u).sub_const _)
+
+private theorem lgrWoN_hasDerivAt {D : ℝ → ℝ} {b slope : ℝ}
+    (s a u v : ℝ) (hD : HasDerivAt D slope b) :
+    HasDerivAt (fun t ↦ lgrWoN s a u v (D t))
+      (s * (2 * D b * slope) * u -
+        slope * ((6 * a ^ 2 + 1) * (s ^ 2 * (u - v) + v) + (2 * s - 1) * s * v)) b := by
+  unfold lgrWoN
+  have hSquare : HasDerivAt (fun t ↦ D t ^ 2) (2 * D b * slope) b := by
+    simpa only [Nat.cast_ofNat, Nat.reduceSub, pow_one] using hD.fun_pow 2
+  exact HasDerivAt.sub (((hSquare.const_mul s).mul_const u).const_add _) (hD.mul_const _)
+
+private theorem lgr_outer_numerator_hasDerivAt {B D : ℝ → ℝ} {b slope : ℝ}
+    (e₁ e₂ e₃ e₄ c₁ c₂ c₃ s a u v : ℝ)
+    (hB : HasDerivAt B 1 b) (hD : HasDerivAt D slope b) :
+    let d := D b
+    let n := (6 * a ^ 2 + 1) * (s ^ 2 * (u - v) + v) + (2 * s - 1) * s * v
+    HasDerivAt (fun t ↦
+      e₁ * a ^ 2 * B t * lgrLoN s a u v (D t) -
+        (e₂ * B t + e₃ * a) * lgrWoN s a u v (D t) -
+        e₄ * a ^ 3 * B t ^ 2 * s * u +
+        v * (c₁ * a ^ 3 * B t ^ 2 * s + c₂ * a ^ 4 * B t * s + c₃ * a ^ 5 * s))
+      (e₁ * a ^ 2 * lgrLoN s a u v d + e₁ * a ^ 2 * B b * (2 * s * slope * u) -
+        (e₂ * lgrWoN s a u v d + (e₂ * B b + e₃ * a) * (s * (2 * d * slope) * u - slope * n)) -
+        e₄ * a ^ 3 * (2 * B b) * s * u +
+        v * (c₁ * a ^ 3 * (2 * B b) * s + c₂ * a ^ 4 * s)) b := by
+  have hSquare : HasDerivAt (fun t ↦ B t ^ 2) (2 * B b) b := by
+    simpa only [Nat.cast_ofNat, Nat.reduceSub, pow_one, mul_one] using hB.fun_pow 2
+  have hFirst := (hB.const_mul (e₁ * a ^ 2)).fun_mul (lgrLoN_hasDerivAt s a u v hD)
+  have hSecond := ((hB.const_mul e₂).add_const (e₃ * a)).fun_mul (lgrWoN_hasDerivAt s a u v hD)
+  have hThird := ((hSquare.const_mul (e₄ * a ^ 3)).mul_const s).mul_const u
+  have hFourth :=
+    ((((hSquare.const_mul (c₁ * a ^ 3)).mul_const s).fun_add
+      ((hB.const_mul (c₂ * a ^ 4)).mul_const s)).add_const (c₃ * a ^ 5 * s)).const_mul v
+  simpa only [mul_one] using ((hFirst.fun_sub hSecond).fun_sub hThird).fun_add hFourth
+
+private theorem ssDg_beta_hasDerivAt (x a b : ℝ) :
+    HasDerivAt (fun t ↦ ssDg x t a) (2 * (a - x)) b := by
+  have h : HasDerivAt (fun t : ℝ ↦ (2 * (a - x)) * t + (a ^ 2 + 1 + 2 * x))
+      (2 * (a - x)) b := (hasDerivAt_const_mul (x := b) _).add_const _
+  apply h.congr_of_eventuallyEq
+  apply Filter.Eventually.of_forall
+  intro t
+  unfold ssDg
+  ring
+
+/-- Evaluate the derivative of the cleared numerator in the beta coordinate using its
+scalar product formula. The two affine inputs are `a + b` and `ssDg x b a`. -/
+theorem lgr_large_numerator_derivative (e₁ e₂ e₃ e₄ c₁ c₂ c₃ x a b : ℝ) :
+    lgrH2 (lgrD2 (lgrNoL e₁ e₂ e₃ e₄ c₁ c₂ c₃ [[x + 1]] [[a]]
+      (lgrAdd2 [[a]] [[0], [1]]) [[x + 74]] [[100]] (lgrcD [[x]] [[a]] [[0], [1]]))) b 0 =
+      let s := x + 1
+      let u := x + 74
+      let v : ℝ := 100
+      let d := ssDg x b a
+      let slope := 2 * (a - x)
+      let n := (6 * a ^ 2 + 1) * (s ^ 2 * (u - v) + v) + (2 * s - 1) * s * v
+      e₁ * a ^ 2 * lgrLoN s a u v d + e₁ * a ^ 2 * (a + b) * (2 * s * slope * u) -
+        (e₂ * lgrWoN s a u v d +
+          (e₂ * (a + b) + e₃ * a) * (s * (2 * d * slope) * u - slope * n)) -
+        e₄ * a ^ 3 * (2 * (a + b)) * s * u +
+        v * (c₁ * a ^ 3 * (2 * (a + b)) * s + c₂ * a ^ 4 * s) := by
+  let coefficients := lgrNoL e₁ e₂ e₃ e₄ c₁ c₂ c₃ [[x + 1]] [[a]]
+    (lgrAdd2 [[a]] [[0], [1]]) [[x + 74]] [[100]] (lgrcD [[x]] [[a]] [[0], [1]])
+  change lgrH2 (lgrD2 coefficients) b 0 = _
+  rw [lgr_H2_D]
+  have hB : HasDerivAt (fun t : ℝ ↦ a + t) 1 b := (hasDerivAt_id b).const_add a
+  have h := lgr_outer_numerator_hasDerivAt e₁ e₂ e₃ e₄ c₁ c₂ c₃ (x + 1) a (x + 74) 100
+    hB (ssDg_beta_hasDerivAt x a b)
+  refine (poly_hasDerivAt_horner (coefficients.map (fun row ↦ polyHorner row 0)) b).unique
+    (h.congr_of_eventuallyEq (Filter.Eventually.of_forall ?_))
+  intro t
+  change lgrH2 coefficients t 0 = _
+  dsimp only [coefficients]
+  rw [lgr_H2_NoL, lgr_H2_cD, lgr_H2_add2]
+  simp only [lgrH2, List.map, polyHorner, mul_zero, add_zero, zero_add, mul_one]
+
+/-- Combine the numerator and its beta derivative before expanding the control value. -/
+theorem lgr_large_numerator_control (e₁ e₂ e₃ e₄ c₁ c₂ c₃ x a b step : ℝ) :
+    let coefficients := lgrNoL e₁ e₂ e₃ e₄ c₁ c₂ c₃ [[x + 1]] [[a]]
+      (lgrAdd2 [[a]] [[0], [1]]) [[x + 74]] [[100]] (lgrcD [[x]] [[a]] [[0], [1]])
+    lgrH2 coefficients b 0 + step * lgrH2 (lgrD2 coefficients) b 0 =
+      let s := x + 1
+      let u := x + 74
+      let v : ℝ := 100
+      let total := a + b
+      let d := ssDg x b a
+      let slope := 2 * (a - x)
+      let n := (6 * a ^ 2 + 1) * (s ^ 2 * (u - v) + v) + (2 * s - 1) * s * v
+      e₁ * a ^ 2 * ((total + step) * lgrLoN s a u v d + step * total * (2 * s * slope * u)) -
+        ((e₂ * (total + step) + e₃ * a) * lgrWoN s a u v d +
+          step * (e₂ * total + e₃ * a) * (s * (2 * d * slope) * u - slope * n)) +
+        a ^ 3 * s * ((c₁ * v - e₄ * u) * total * (total + 2 * step) +
+          v * (c₂ * a * (total + step) + c₃ * a ^ 2)) := by
+  dsimp only
+  rw [lgr_large_numerator_derivative, lgr_H2_NoL, lgr_H2_cD, lgr_H2_add2]
+  simp only [lgrH2, List.map, polyHorner, mul_zero, add_zero, zero_add, mul_one]
+  ring
+
+/-- The endpoint value is the control value with zero step. -/
+theorem lgr_large_numerator_value (e₁ e₂ e₃ e₄ c₁ c₂ c₃ x a b : ℝ) :
+    lgrH2 (lgrNoL e₁ e₂ e₃ e₄ c₁ c₂ c₃ [[x + 1]] [[a]]
+      (lgrAdd2 [[a]] [[0], [1]]) [[x + 74]] [[100]] (lgrcD [[x]] [[a]] [[0], [1]])) b 0 =
+      let s := x + 1
+      let u := x + 74
+      let v : ℝ := 100
+      let total := a + b
+      let d := ssDg x b a
+      e₁ * a ^ 2 * (total * lgrLoN s a u v d) -
+        (e₂ * total + e₃ * a) * lgrWoN s a u v d +
+        a ^ 3 * s * ((c₁ * v - e₄ * u) * total ^ 2 + v * (c₂ * a * total + c₃ * a ^ 2)) := by
+  simpa only [zero_mul, mul_zero, add_zero, zero_add, pow_two, mul_assoc] using
+    lgr_large_numerator_control e₁ e₂ e₃ e₄ c₁ c₂ c₃ x a b 0
 
 end SmoothedOctagon

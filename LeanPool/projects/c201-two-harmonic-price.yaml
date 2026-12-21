@@ -1,0 +1,112 @@
+slug: c201-two-harmonic-price
+title: The sharp entropy price of two prescribed harmonics
+entry_module: LeanPool.TwoHarmonicPrice
+authors:
+- Mark Gladden
+- AbPh contributors
+source:
+  title: When the detector can carry the drive, Paid calibration v1.1, Appendix B
+  url: https://github.com/VanGogh7777/c201-lean/blob/5ec70377370c1fffca1ddd7fcebb431b1148b0ad/paper/A62U4-002_Paid_calibration_v1_1.pdf
+  github_repo: VanGogh7777/c201-lean
+  commit: 5ec70377370c1fffca1ddd7fcebb431b1148b0ad
+  paper: https://github.com/VanGogh7777/c201-lean/blob/5ec70377370c1fffca1ddd7fcebb431b1148b0ad/paper/A62U4-002_Paid_calibration_v1_1.pdf
+status: verified
+provenance: AI
+provenance_note: >-
+  Mark Gladden directed the research and selected the claims. Phaedrus assisted with
+  research development. OpenAI Codex agents developed and checked the Lean proofs.
+  The contributors report that a separate Codex agent compared the formal statements
+  and model with the manuscript.
+main_declarations:
+- C201.AppendixB.torusDurationClockCorrelation_eq_forward
+- C201.AppendixB.GeneratorLaw.weighted
+- C201.AppendixB.GeneratorLaw.entropy
+- C201.AppendixB.GeneratorLaw.epigraph
+- C201.AppendixB.compatible_liminf
+- C201.AppendixB.appendixB_sharp_price
+tags:
+- stochastic-analysis
+- stationary-diffusions
+- entropy-production
+- mathematical-physics
+summary: >-
+  Two cosine correlations of a visible angle at an independent exponential lag constrain
+  entropy production in a stationary diffusion. For positive mean visible mobility m tending
+  to zero, with C₁ = 1/(1+m) and (1−C₂)/m tending to r in (0,4), the least compatible
+  entropy production per unit mobility converges to the boundary H(r) of a closed convex
+  upper epigraph. For every positive cost tolerance and all sufficiently late prescribed
+  targets, a single smooth strictly elliptic stationary diffusion on a compact connected
+  three-torus has the exact mobility and correlations, with cost at most H(r) plus that tolerance.
+branch: Stochastic analysis and mathematical physics
+main_results:
+- declaration: C201.AppendixB.torusDurationClockCorrelation_eq_forward
+  informal: >-
+    For any probability law of a lifted trajectory on a finite product of circles and any
+    natural-number harmonic n, the cosine expectation at an independent mean-one
+    exponential time is unchanged by averaging the forward and reversed path windows.
+    Reversal negates the real visible displacement, and the cosine is even.
+  source_ref: >-
+    [Paid calibration v1.1, Appendix B, p. 13, averaging over the independent clock](https://github.com/VanGogh7777/c201-lean/blob/5ec70377370c1fffca1ddd7fcebb431b1148b0ad/paper/A62U4-002_Paid_calibration_v1_1.pdf#page=13)
+    · [Lean statement](https://github.com/VanGogh7777/c201-lean/blob/5ec70377370c1fffca1ddd7fcebb431b1148b0ad/src/NativeTorusWindowFrontier.lean#L57)
+    · [Scope](https://github.com/VanGogh7777/c201-lean/blob/5ec70377370c1fffca1ddd7fcebb431b1148b0ad/paper/APPENDIX_B_COVERAGE_20261219.md)
+- declaration: C201.AppendixB.GeneratorLaw.weighted
+  informal: >-
+    In the stationary torus model with signed generator tests on the actual forward and
+    reversed paths and the midpoint Markov property, every nonnegative duration s has
+    symmetric path-law expectation of Z² tanh(u)/u at most 2ms. Here Z is the real
+    lifted visible displacement, m is the stationary mean visible mobility, and u is
+    the absolute half-log likelihood ratio of the forward and reversed full-window
+    path laws. The weight equals one at u = 0.
+  source_ref: >-
+    [Paid calibration v1.1, Appendix B, p. 13, equation (11)](https://github.com/VanGogh7777/c201-lean/blob/5ec70377370c1fffca1ddd7fcebb431b1148b0ad/paper/A62U4-002_Paid_calibration_v1_1.pdf#page=13)
+    · [Lean statement](https://github.com/VanGogh7777/c201-lean/blob/5ec70377370c1fffca1ddd7fcebb431b1148b0ad/src/NativePriceLower.lean#L60)
+    · [Scope](https://github.com/VanGogh7777/c201-lean/blob/5ec70377370c1fffca1ddd7fcebb431b1148b0ad/paper/APPENDIX_B_COVERAGE_20261219.md)
+- declaration: C201.AppendixB.GeneratorLaw.entropy
+  informal: >-
+    For every positive duration s in the same model, the relative entropy of the actual
+    forward full-window law with respect to its literal time reversal is at most σs.
+    The rate σ is the stationary mean of vᵀM⁻¹v for mobility M and current velocity v.
+  source_ref: >-
+    [Paid calibration v1.1, Section 2, p. 2, and Appendix B, p. 13, path entropy upper bound](https://github.com/VanGogh7777/c201-lean/blob/5ec70377370c1fffca1ddd7fcebb431b1148b0ad/paper/A62U4-002_Paid_calibration_v1_1.pdf#page=2)
+    · [Lean statement](https://github.com/VanGogh7777/c201-lean/blob/5ec70377370c1fffca1ddd7fcebb431b1148b0ad/src/NativePriceLower.lean#L67)
+    · [Scope](https://github.com/VanGogh7777/c201-lean/blob/5ec70377370c1fffca1ddd7fcebb431b1148b0ad/paper/APPENDIX_B_COVERAGE_20261219.md)
+- declaration: C201.AppendixB.GeneratorLaw.epigraph
+  informal: >-
+    Every such model has m > 0. For the first two cosine observations C₁ and C₂ at the
+    independent mean-one exponential lag, ((1−C₁)/m, (1−C₂)/m, σ/m) belongs to the
+    closed convex upper epigraph of the excursions in equation (10), with lengths in
+    (0,π] and nonnegative tilt, and the null and Brownian atoms (0,0,0) and (1,4,0).
+  source_ref: >-
+    [Paid calibration v1.1, Appendix B, p. 13, equation (10) and the finite-mobility bound](https://github.com/VanGogh7777/c201-lean/blob/5ec70377370c1fffca1ddd7fcebb431b1148b0ad/paper/A62U4-002_Paid_calibration_v1_1.pdf#page=13)
+    · [Lean statement](https://github.com/VanGogh7777/c201-lean/blob/5ec70377370c1fffca1ddd7fcebb431b1148b0ad/src/NativePriceLower.lean#L52)
+    · [Scope](https://github.com/VanGogh7777/c201-lean/blob/5ec70377370c1fffca1ddd7fcebb431b1148b0ad/paper/APPENDIX_B_COVERAGE_20261219.md)
+- declaration: C201.AppendixB.compatible_liminf
+  informal: >-
+    For a family of those models along any nontrivial countably generated filter,
+    including ordinary sequences, suppose m tends to zero, C₁ = 1/(1+m) eventually,
+    and (1−C₂)/m tends to r. Then the extended nonnegative limit inferior of σ/m is
+    at least H(r), the lower frontier at (1,r). The dimensions, periods and probability
+    spaces may vary within the family.
+  source_ref: >-
+    [Paid calibration v1.1, Appendix B, p. 13, lower limit for all compatible completions](https://github.com/VanGogh7777/c201-lean/blob/5ec70377370c1fffca1ddd7fcebb431b1148b0ad/paper/A62U4-002_Paid_calibration_v1_1.pdf#page=13)
+    · [Lean statement](https://github.com/VanGogh7777/c201-lean/blob/5ec70377370c1fffca1ddd7fcebb431b1148b0ad/src/NativePriceAppendixB.lean#L26)
+    · [Scope](https://github.com/VanGogh7777/c201-lean/blob/5ec70377370c1fffca1ddd7fcebb431b1148b0ad/paper/APPENDIX_B_COVERAGE_20261219.md)
+- declaration: C201.AppendixB.appendixB_sharp_price
+  informal: >-
+    Along any filter take prescribed m, C₁ and C₂ with m eventually positive and tending
+    to zero, C₁ = 1/(1+m) eventually, and (1−C₂)/m tending to r with 0 < r < 4. The
+    lower frontier H(r) is finite, the compatible rate sets are eventually nonempty
+    and bounded below, and their real infima converge to H(r). For every ε > 0 and
+    every sufficiently late prescription, one smooth strictly elliptic stationary
+    Markov diffusion with periods (2π,1,1) attains m, C₁ and C₂ exactly and has
+    σ/m ≤ H(r) + ε. The infimum ranges over the regular signed-generator class on
+    ordinary small probability spaces in arbitrary finite torus dimension.
+  source_ref: >-
+    [Paid calibration v1.1, Appendix B, pp. 13–14, interior price limit and exact steering](https://github.com/VanGogh7777/c201-lean/blob/5ec70377370c1fffca1ddd7fcebb431b1148b0ad/paper/A62U4-002_Paid_calibration_v1_1.pdf#page=13)
+    · [Lean statement](https://github.com/VanGogh7777/c201-lean/blob/5ec70377370c1fffca1ddd7fcebb431b1148b0ad/src/NativePriceAppendixB.lean#L41)
+    · [Scope](https://github.com/VanGogh7777/c201-lean/blob/5ec70377370c1fffca1ddd7fcebb431b1148b0ad/paper/APPENDIX_B_COVERAGE_20261219.md)
+msc:
+- 60J60
+- 60H10
+- 82C31
+license: Apache-2.0

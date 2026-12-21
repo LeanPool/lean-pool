@@ -10,6 +10,9 @@ summary: Three material intensities and two coherent sum intensities recover the
   estimate changes sign and exceeds positive regional forward energy by a
   factor between 49034 and 49035 at layer 37 for sufficiently small positive
   amplitudes.
+  Opposite errors persist at sufficiently small positive launch scales for both signs
+  of the preparation, uniformly for fractional period errors bounded by a fixed
+  multiple of the scale.
 branch: mathematical physics
 entry_module: LeanPool.C19ClockBias
 authors:
@@ -18,9 +21,9 @@ source:
   title: A transient regional overestimate at layer 37
   authors:
   - G. D. Partin
-  url: https://github.com/gpartin/LeanDarkMatterDerivation/blob/6e72565d5a38cbeaca9dd5982748ff7f70b381cc/V3/SURPLUS.md
+  url: https://github.com/gpartin/LeanDarkMatterDerivation/blob/7e39d6cb78cd8f28081eee98d1e8ddc877c4dcce/V3/SURPLUS.md
   github_repo: gpartin/LeanDarkMatterDerivation
-  commit: 6e72565d5a38cbeaca9dd5982748ff7f70b381cc
+  commit: 7e39d6cb78cd8f28081eee98d1e8ddc877c4dcce
 license: MIT
 status: verified
 provenance: AI
@@ -38,6 +41,7 @@ main_declarations:
 - Dent.Dynamic.opposite
 - Dent.Dynamic.no_floor
 - Dent.Transient.compact_bias
+- Dent.Inference.Timing.opposite
 main_results:
 - declaration: Dent.Inference.scalar_read
   informal: On aligned layers with a live middle sample, three local intensities and
@@ -74,10 +78,18 @@ main_results:
   informal: For every compact perturbation, time threshold and positive bound, at
     some later or equal sample the full signed error is below that bound.
 - declaration: Dent.Transient.compact_bias
-  informal: For a compact perturbation starting with flat axial data, a static
+  informal: >-
+    For a compact perturbation starting with flat axial data, a static
     regional estimate changes sign and exceeds positive regional forward
     energy by a factor between 49034 and 49035 at layer 37 for sufficiently
     small positive amplitudes.
+    Source: [pinned regional overestimate](https://github.com/gpartin/LeanDarkMatterDerivation/blob/7e39d6cb78cd8f28081eee98d1e8ddc877c4dcce/V3/SURPLUS.md).
+- declaration: Dent.Inference.Timing.opposite
+  informal: >-
+    Paired opposite errors survive at sufficiently small positive launch scales
+    when each of the four fractional period errors is bounded by a fixed positive
+    multiple of the launch scale.
+    Source: [pinned timing theorem](https://github.com/gpartin/LeanDarkMatterDerivation/blob/7e39d6cb78cd8f28081eee98d1e8ddc877c4dcce/LeanDarkMatterDerivation/ClockTolerance.lean#L156).
 tags:
 - mathematical-physics
 - lattice

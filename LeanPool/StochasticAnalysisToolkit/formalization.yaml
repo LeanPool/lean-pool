@@ -63,6 +63,43 @@ project:
     for product Bernoulli measures as a corollary of Mathlib's FKG inequality.
     They also prove Stein's characterization of the standard Gaussian law
     by the operator f' - x f on bounded smooth test functions.
+    Marked point process files use the Ionescu-Tulcea theorem to construct the law from an initial
+    law and Markov kernels for the next point. With a fixed mark for subsequent points at infinity,
+    the initial law and history-indexed hazards determine the process law, a form of Jacod's
+    uniqueness theorem. The files prove the predictable compensator identity, uniqueness among
+    random measures given by s-finite history kernels on the strata, the local martingale property
+    of the compensated counting process under nonexplosion, and the martingale property at finite
+    times of integrable predictable compensated integrals. The uniqueness and martingale theorems
+    assume T_n < T_{n+1} or T_{n+1} = ∞ for every outcome and index. An atomless time hazard L_G
+    gives survival G([t,
+    ∞] × E) = exp(-L_G([0, t) × E)). For atomless time hazards the files construct admissible
+    Girsanov changes and compute densities on finite histories. They prove the relative entropy
+    formula for these histories when the predictable density is bounded above and away from zero.
+    For finite mark intensity they give the pathwise Doléans-Dade identity for the marked Poisson
+    likelihood product on finite jump sequences. They also treat changes of marks, predictable
+    integration against Poisson random measures, and one direction of Campbell's finiteness
+    criterion.
+    Further marked point process files prove the martingale representation theorem. Assume
+    T_n < T_{n+1} or T_{n+1} = ∞ for every outcome and index, conditional next-point laws without
+    atoms at finite times, and no explosion. Then for every square-integrable h there is a
+    predictable W with E[h | F_t] = E[h | Y_0] + ∫_{[0, t] × E} W d(ξ - ν) on {T_0 ≤ t} and
+    E[(∫_{[0, t] × E} W d(ξ - ν))²] = E ∫_{[0, t] × E} W² dν, and if moreover T_0 = 0 every
+    martingale of the natural filtration indexed by [0, ∞) is M_0 plus a compensated integral. On
+    the canonical space a non-explosive Girsanov transform P^y that shares the law of (T_0, Z_0)
+    with P is absolutely continuous with respect to P on F_∞ = ⨆_t F_t iff its density process is
+    uniformly integrable. When the reference kernels have atomless hazards and a fixed mark at
+    infinity, a law locally absolutely continuous on the histories is obtained by transforming
+    those kernels and using its own initial law. For a marked Poisson law and its Girsanov transform
+    with finite mark intensity, a common initial law of (T_0, Z_0), and a predictable factor bounded
+    above and away from zero, the files prove Girsanov's theorem at stopping times and Hellinger
+    criteria on F_∞. For a deterministic factor φ and a deterministic first time s₀, P^φ and P
+    are equivalent or mutually singular according as ∫_{(s₀, ∞] × E} (√φ - 1)² dt ν(dz) is finite
+    or infinite. For a random factor, the Kabanov–Liptser–Shiryaev criterion gives equivalence iff
+    the Hellinger integral over times strictly after T_0 is finite almost surely under both laws.
+    The files also treat changes of marks and their quasi-invariance, relative entropy of Girsanov
+    transforms on the full canonical path space, a variational formula of Donsker–Varadhan type
+    with random predictable factors, the Donsker–Varadhan formula for functions unbounded below,
+    and the convergence of relative entropies along increasing observations.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -74,6 +111,8 @@ classification:
   - 94A17
   - 60F05
   - 60E15
+  - 60G44
+  - 60G57
 sources:
 - title: Über den zentralen Grenzwertsatz der Wahrscheinlichkeitsrechnung
   id: https://doi.org/10.1007/BF01218878
@@ -274,6 +313,16 @@ sources:
   - A. N. Shiryaev
   note: The product case of the predictable absolute continuity and singularity criterion
     in Theorem 1.
+- title: Absolute continuity and singularity of locally absolutely continuous probability distributions. II
+  id: https://doi.org/10.1070/SM1980v036n01ABEH001760
+  relationship: formalizes
+  authors:
+  - Yu. M. Kabanov
+  - R. Sh. Liptser
+  - A. N. Shiryaev
+  note: Equation (155) and Theorem 20 give the Hellinger criterion for multivariate point
+    processes. Lean specializes its atomless case to marked Poisson laws and applies the
+    criterion in both directions for equivalence.
 - title: Absolute Continuity of Poisson Random Fields
   id: https://doi.org/10.2977/prims/1195170849
   relationship: background
@@ -300,6 +349,65 @@ sources:
   authors:
   - Nicolas Privault
   note: The discrete gradient and the Clark formula for Bernoulli sequences.
+- title: 'Multivariate point processes: predictable projection, Radon-Nikodym derivatives,
+    representation of martingales'
+  id: https://doi.org/10.1007/BF00536010
+  relationship: formalizes
+  authors:
+  - Jean Jacod
+  note: Proposition 3.1 gives the compensator, and Theorem 2.1 gives its defining identity
+    and uniqueness, with a stopped counting martingale formulation. Lemma 3.3 gives predictable
+    factorization. Theorem 3.4 gives uniqueness for a common initial law and predictable
+    projection, and Theorem 3.6 constructs a law from a suitable predictable random measure.
+    The Lean existence proof instead starts with next-point kernels and uses Ionescu-Tulcea.
+    The Lean change of measure is a next-point-kernel variant of Theorems 4.5 and 5.1.
+- title: Sur la représentation des martingales comme intégrales stochastiques dans les processus
+    ponctuels
+  id: https://doi.org/10.1007/BFb0102993
+  relationship: formalizes
+  authors:
+  - C. S. Chou
+  - P.-A. Meyer
+  note: Propositions 2 and 4 treat unmarked point processes. The one-point construction
+    and the passage to successive jumps inform the marked, atomless Lean proof.
+- title: 'Martingales on jump processes. I: Representation results'
+  id: https://doi.org/10.1137/0313063
+  relationship: background
+  authors:
+  - R. Boel
+  - P. Varaiya
+  - E. Wong
+  note: Lemma 3.3 and Theorem 3.3 give square-integrable stochastic integration and
+    martingale representation for jump processes with totally inaccessible jump times.
+- title: Calcul stochastique et problèmes de martingales
+  id: https://doi.org/10.1007/BFb0064907
+  relationship: background
+  authors:
+  - Jean Jacod
+  note: Absolute continuity of laws of point processes on the terminal σ-algebra through uniform
+    integrability of the density process.
+- title: Asymptotic evaluation of certain Markov process expectations for large time, I
+  id: https://doi.org/10.1002/cpa.3160280102
+  relationship: formalizes
+  authors:
+  - M. D. Donsker
+  - S. R. S. Varadhan
+  note: The general entropy variational identity for log E_P[e^f]. Lean treats functions
+    unbounded below and derives the marked Poisson version with predictable factors.
+- title: Quelques applications de la formule de changement de variables pour les semimartingales
+  id: https://doi.org/10.1007/BF00534595
+  relationship: background
+  authors:
+  - Catherine Doléans-Dade
+  note: The exponential equation, solved pathwise for the Girsanov density of a marked Poisson
+    process.
+- title: Poisson Processes
+  id: https://doi.org/10.1093/oso/9780198536932.001.0001
+  relationship: formalizes
+  authors:
+  - J. F. C. Kingman
+  note: One direction of Campbell's finiteness criterion (Section 3.2), proved from the Laplace
+    functional.
 related_formalizations:
 - name: Contributed Lean sources
   id: https://github.com/mycaule/lean-pool/blob/219e43ad2b98502f45a87ec78f1ca3f6f1aabb1f/LeanPool/StochasticAnalysisToolkit.lean
@@ -365,6 +473,20 @@ status:
   - declaration: MeasureTheory.Measure.poissonLaw_withDensity_equivalent_or_mutuallySingular
   - declaration: MeasureTheory.Measure.lintegral_comp_map_mul_rnDeriv_poissonLaw
   - declaration: ProbabilityTheory.ProductMalliavin.tendsto_eLpNorm_clark_condExp
+  - declaration: ProbabilityTheory.MarkedPointProcess.markedSurvival_eq_expNeg
+  - declaration: ProbabilityTheory.MarkedPointProcess.existsUnique_mpp_markedHazard
+  - declaration: ProbabilityTheory.MarkedPointProcess.martingale_mppCompensatedIntegral
+  - declaration: ProbabilityTheory.MarkedPointProcess.ae_eq_mppCompensator_of_isCompensator
+  - declaration: ProbabilityTheory.MarkedPointProcess.eq_mppLaw_girsanovKernel_iff
+  - declaration: ProbabilityTheory.MarkedPointProcess.klDiv_map_mppHist_mppLaw_girsanovKernel_eq_sum
+  - declaration: ProbabilityTheory.MarkedPointProcess.exists_condExp_mppRepresentation_isometry_of_memLp
+  - declaration: ProbabilityTheory.MarkedPointProcess.exists_mppRepresentation_of_martingale
+  - declaration: ProbabilityTheory.MarkedPointProcess.uniformIntegrable_iff_girsanovKernel_absolutelyContinuous
+  - declaration: ProbabilityTheory.MarkedPointProcess.girsanovKernel_poissonMPPKernel_equivalent_of_hellinger
+  - declaration: ProbabilityTheory.MarkedPointProcess.girsanovKernel_poissonMPPKernel_mutuallySingular
+  - declaration: ProbabilityTheory.MarkedPointProcess.girsanovKernel_poissonMPPKernel_equivalent_iff
+  - declaration: ProbabilityTheory.MarkedPointProcess.girsanovKernel_poissonMPPKernel_eq_setLIntegral_of_subset
+  - declaration: InformationTheory.isLUB_integral_sub_toReal_klDiv
 automation:
   methods:
   - method: other

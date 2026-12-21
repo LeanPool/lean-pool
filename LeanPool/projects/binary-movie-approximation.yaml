@@ -1,0 +1,42 @@
+slug: binary-movie-approximation
+entry_module: LeanPool.BinaryMovieApproximation
+title: Sharp resource costs for approximating a reversible binary movie
+authors:
+- Mark Gladden
+source:
+  title: The dissipation cost of approximating a reversible binary movie
+  authors:
+  - Mark Gladden
+  url: https://github.com/VanGogh7777/c195-lean/blob/02893e5b539867561b83e75a5006f56c08046745/LeanPool/BinaryMovieApproximation/WitnessExact.lean
+  github_repo: VanGogh7777/c195-lean
+  commit: 02893e5b539867561b83e75a5006f56c08046745
+  paper_url: https://hexagonmath.org/2612.03983v1
+license: Apache-2.0
+status: verified
+provenance: AI
+tags:
+- continuous-time-markov-chains
+- stochastic-thermodynamics
+- total-variation
+msc:
+- 60J27
+- 82C05
+branch: Probability and mathematical physics
+summary: >-
+  For the prescribed reversible binary process and fixed positive design parameters, the infima of
+  stationary entropy production, mean jump rate and peak escape rate over finite stationary hidden
+  models in the fixed-window total-variation ball have matching orders ε⁻¹, ε⁻¹ and ε⁻². A single
+  finite witness realizes the three upper bounds and the stated exact observable constraints.
+main_declarations:
+- C195.WitnessExact.frozenRateWithExactObservables
+main_results:
+- declaration: C195.WitnessExact.frozenRateWithExactObservables
+  informal: >-
+    Fix the design of Eq. (4), including the cutoff on the two positive times and the strict bound
+    on the short window. For all sufficiently small positive ε, the three fixed-window resource
+    optima satisfy the matching lower and upper bounds of Eq. (5). One finite irreducible model
+    with bidirectional edges attains all three upper bounds within the same total-variation tolerance.
+    Its observed law is exactly reversible; its half occupations and directional crossing intensities,
+    prescribed Palm products and persistent nonproduct marginal hold for that same witness. The
+    ideal short movie equals the equilibrium telegraph; the finite witness only approximates it.
+  source_ref: Hexagon Math 2612.03983v1, Theorem 1 (including Eq. (5)) and Appendix A.

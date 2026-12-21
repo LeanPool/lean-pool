@@ -162,7 +162,7 @@ def reciprocalTensorSymbolEquiv (d : E₀ →ₗ[ℂ] E₁) (d' : E₁ →ₗ[�
   right_inv := (reciprocalTensorSymbol_inverse_laws d d' e e' r s h₀ h₁ k₀ k₁ h).2
 
 /-- The signed tensor block commutes with four maps intertwining its reciprocal pairs. -/
-theorem reciprocalTensorSymbol_natural {A₀ A₁ B₀ B₁ C₀ C₁ D₀ D₁ : Type}
+theorem reciprocalTensorSymbol_natural {A₀ A₁ B₀ B₁ C₀ C₁ D₀ D₁ : Type*}
     [AddCommGroup A₀] [Module ℂ A₀] [AddCommGroup A₁] [Module ℂ A₁]
     [AddCommGroup B₀] [Module ℂ B₀] [AddCommGroup B₁] [Module ℂ B₁]
     [AddCommGroup C₀] [Module ℂ C₀] [AddCommGroup C₁] [Module ℂ C₁]
@@ -185,7 +185,7 @@ theorem reciprocalTensorSymbol_natural {A₀ A₁ B₀ B₁ C₀ C₁ D₀ D₁ 
     simp [reciprocalTensorSymbol, hD, hD', hE, hE']
 
 /-- Pointwise naturality of the signed tensor block. -/
-theorem reciprocalTensorSymbol_natural_apply {A₀ A₁ B₀ B₁ C₀ C₁ D₀ D₁ : Type}
+theorem reciprocalTensorSymbol_natural_apply {A₀ A₁ B₀ B₁ C₀ C₁ D₀ D₁ : Type*}
     [AddCommGroup A₀] [Module ℂ A₀] [AddCommGroup A₁] [Module ℂ A₁]
     [AddCommGroup B₀] [Module ℂ B₀] [AddCommGroup B₁] [Module ℂ B₁]
     [AddCommGroup C₀] [Module ℂ C₀] [AddCommGroup C₁] [Module ℂ C₁]
