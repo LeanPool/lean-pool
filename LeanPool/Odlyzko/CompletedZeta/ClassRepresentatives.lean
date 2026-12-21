@@ -44,8 +44,8 @@ private noncomputable def idealNormFiberEquivNonzero
       {I : (Ideal (𝓞 K))⁰ // absNorm (I : Ideal (𝓞 K)) = n} where
   toFun I :=
     ⟨⟨I, mem_nonZeroDivisors_iff_ne_zero.mpr fun hI ↦
-      hn <| I.2.symm.trans (Ideal.absNorm_eq_zero_iff.mpr hI)⟩, I.2⟩
-  invFun I := ⟨I.1.1, I.2⟩
+      hn <| I.property.symm.trans (Ideal.absNorm_eq_zero_iff.mpr hI)⟩, I.property⟩
+  invFun I := ⟨I.val.val, I.property⟩
   left_inv I := by simp
   right_inv I := by
     simp
@@ -68,7 +68,7 @@ theorem sum_classIdealNormCount {n : ℕ} (hn : n ≠ 0) :
     _ = ∑ C : ClassGroup (𝓞 K),
         Nat.card {I : {I : (Ideal (𝓞 K))⁰ //
           absNorm (I : Ideal (𝓞 K)) = n} //
-            ClassGroup.mk0 I.1 = C} := by
+            ClassGroup.mk0 I.val = C} := by
       apply Finset.sum_congr rfl
       intro C _
       exact (Nat.card_congr (e C)).symm
@@ -76,13 +76,13 @@ theorem sum_classIdealNormCount {n : ℕ} (hn : n ≠ 0) :
         (Σ C : ClassGroup (𝓞 K),
           {I : {I : (Ideal (𝓞 K))⁰ //
             absNorm (I : Ideal (𝓞 K)) = n} //
-              ClassGroup.mk0 I.1 = C}) := Nat.card_sigma.symm
+              ClassGroup.mk0 I.val = C}) := Nat.card_sigma.symm
     _ = Nat.card {I : (Ideal (𝓞 K))⁰ //
         absNorm (I : Ideal (𝓞 K)) = n} :=
       Nat.card_congr
         (Equiv.sigmaFiberEquiv
           (fun I : {I : (Ideal (𝓞 K))⁰ //
-            absNorm (I : Ideal (𝓞 K)) = n} ↦ ClassGroup.mk0 I.1))
+            absNorm (I : Ideal (𝓞 K)) = n} ↦ ClassGroup.mk0 I.val))
     _ = idealNormCount K n := by
       rw [idealNormCount]
       exact Nat.card_congr (idealNormFiberEquivNonzero K hn).symm
@@ -98,7 +98,7 @@ theorem classIdealNormCount_le_idealNormCount
       {I : (Ideal (𝓞 K))⁰ //
         ClassGroup.mk0 I = C ∧ absNorm (I : Ideal (𝓞 K)) = n} →
         {I : Ideal (𝓞 K) // absNorm I = n} :=
-    fun I ↦ ⟨I.1.1, I.2.2⟩
+    fun I ↦ ⟨I.val.val, I.property.2⟩
   exact Nat.card_le_card_of_injective f fun I I' h ↦ by
     grind
 
@@ -121,7 +121,7 @@ open Classical in
 private def classIdealNormFiberEquiv
     (C : ClassGroup (𝓞 K)) (n : ℕ) :
     {I : {I : (Ideal (𝓞 K))⁰ // ClassGroup.mk0 I = C} //
-      absNorm (I.1 : Ideal (𝓞 K)) = n} ≃
+      absNorm (I.val : Ideal (𝓞 K)) = n} ≃
       {I : (Ideal (𝓞 K))⁰ //
         ClassGroup.mk0 I = C ∧ absNorm (I : Ideal (𝓞 K)) = n} :=
   Equiv.subtypeSubtypeEquivSubtypeInter
@@ -132,14 +132,14 @@ private noncomputable instance finite_classIdealNormFiber
     (C : ClassGroup (𝓞 K)) (n : ℕ) :
     Finite
       {I : {I : (Ideal (𝓞 K))⁰ // ClassGroup.mk0 I = C} //
-        absNorm (I.1 : Ideal (𝓞 K)) = n} := by
+        absNorm (I.val : Ideal (𝓞 K)) = n} := by
   let : Fintype {I : Ideal (𝓞 K) // absNorm I = n} :=
     (Ring.HasFiniteQuotients.finite_absNorm_eq n).fintype
   let f :
       {I : (Ideal (𝓞 K))⁰ //
         ClassGroup.mk0 I = C ∧ absNorm (I : Ideal (𝓞 K)) = n} →
         {I : Ideal (𝓞 K) // absNorm I = n} :=
-    fun I ↦ ⟨I.1.1, I.2.2⟩
+    fun I ↦ ⟨I.val.val, I.property.2⟩
   have hf : Function.Injective f := fun I I' h ↦ by
     grind
   let : Finite
@@ -154,12 +154,12 @@ private theorem summable_inverseNormPower_inverseIdealClass
     (C : ClassGroup (𝓞 K)) {s : ℂ} (hs : 1 < s.re) :
     Summable
       (fun I : {I : (Ideal (𝓞 K))⁰ // ClassGroup.mk0 I = C} ↦
-        ((absNorm (I.1 : Ideal (𝓞 K)) : ℂ) ^ (-s))) :=
+        ((absNorm (I.val : Ideal (𝓞 K)) : ℂ) ^ (-s))) :=
   by
     let f :
         {I : (Ideal (𝓞 K))⁰ // ClassGroup.mk0 I = C} →
           Ideal (𝓞 K) :=
-      fun I ↦ I.1.1
+      fun I ↦ I.val.val
     have hf : Function.Injective f := fun I I' h ↦ by
       grind
     have hsum :=
@@ -167,24 +167,24 @@ private theorem summable_inverseNormPower_inverseIdealClass
     apply hsum.congr
     intro I
     change idealInverseNormPower K s (f I) =
-      ((absNorm (I.1 : Ideal (𝓞 K)) : ℂ) ^ (-s))
+      ((absNorm (I.val : Ideal (𝓞 K)) : ℂ) ^ (-s))
     rw [idealInverseNormPower_of_ne_zero K s]
-    change (I.1 : Ideal (𝓞 K)) ≠ 0
-    exact mem_nonZeroDivisors_iff_ne_zero.mp I.1.2
+    change (I.val : Ideal (𝓞 K)) ≠ 0
+    exact mem_nonZeroDivisors_iff_ne_zero.mp I.val.property
 
 open Classical in
 theorem hasSum_inverseIdealClass_inverseNormPower
     (C : ClassGroup (𝓞 K)) {s : ℂ} (hs : 1 < s.re) :
     HasSum
       (fun I : {I : (Ideal (𝓞 K))⁰ // ClassGroup.mk0 I = C} ↦
-        ((absNorm (I.1 : Ideal (𝓞 K)) : ℂ) ^ (-s)))
+        ((absNorm (I.val : Ideal (𝓞 K)) : ℂ) ^ (-s)))
       (partialDedekindZeta K C s) := by
   let ν :
       {I : (Ideal (𝓞 K))⁰ // ClassGroup.mk0 I = C} → ℕ :=
-    fun I ↦ absNorm (I.1 : Ideal (𝓞 K))
+    fun I ↦ absNorm (I.val : Ideal (𝓞 K))
   have hν (I : {I : (Ideal (𝓞 K))⁰ // ClassGroup.mk0 I = C}) :
       ν I ≠ 0 :=
-    absNorm_ne_zero_of_nonZeroDivisors I.1
+    absNorm_ne_zero_of_nonZeroDivisors I.val
   have h := hasSum_inversePower_eq_lSeries_fiberCard ν hν
     (summable_inverseNormPower_inverseIdealClass K C hs)
   have hcoeff :
@@ -243,7 +243,7 @@ noncomputable def inverseIdealClassEquivPrincipalIdealAbove
   let e₁ :
       InverseIdealClass K J ≃
         {I : {I : (Ideal (𝓞 K))⁰ // J ∣ I} //
-          IsPrincipal (I.1 : Ideal (𝓞 K))} :=
+          IsPrincipal (I.val : Ideal (𝓞 K))} :=
     (Equiv.dvd J).subtypeEquiv fun I ↦ by
       rw [← ClassGroup.mk0_eq_one_iff (SetLike.coe_mem _)]
       simp only [Equiv.dvd_apply]
@@ -255,7 +255,7 @@ noncomputable def inverseIdealClassEquivPrincipalIdealAbove
       · exact mul_eq_one_iff_eq_inv'.mp
   let e₂ :
       {I : {I : (Ideal (𝓞 K))⁰ // J ∣ I} //
-          IsPrincipal (I.1 : Ideal (𝓞 K))} ≃
+          IsPrincipal (I.val : Ideal (𝓞 K))} ≃
         {I : (Ideal (𝓞 K))⁰ // J ∣ I ∧
           IsPrincipal (I : Ideal (𝓞 K))} :=
     Equiv.subtypeSubtypeEquivSubtypeInter
@@ -272,9 +272,9 @@ noncomputable def inverseIdealClassEquivPrincipalIdealAbove
 open Classical in
 theorem absNorm_inverseIdealClassEquivPrincipalIdealAbove
     (J : (Ideal (𝓞 K))⁰) (I : InverseIdealClass K J) :
-    absNorm (inverseIdealClassEquivPrincipalIdealAbove K J I).1.1 =
+    absNorm (inverseIdealClassEquivPrincipalIdealAbove K J I).val.val =
       absNorm (J : Ideal (𝓞 K)) *
-        absNorm I.1.1 := by
+        absNorm I.val.val := by
   simp [inverseIdealClassEquivPrincipalIdealAbove, Equiv.dvd_apply,
     map_mul]
 
@@ -282,7 +282,7 @@ open Classical in
 private def principalIdealAboveNormFiberEquiv
     (J : (Ideal (𝓞 K))⁰) (n : ℕ) :
     {I : PrincipalIdealAbove K J //
-      absNorm I.1.1 = n} ≃
+      absNorm I.val.val = n} ≃
       {I : (Ideal (𝓞 K))⁰ //
         (J : Ideal (𝓞 K)) ∣ I ∧ IsPrincipal (I : Ideal (𝓞 K)) ∧
           absNorm (I : Ideal (𝓞 K)) = n} := by
@@ -296,7 +296,7 @@ private def principalIdealAboveNormFiberEquiv
 private noncomputable instance finite_principalIdealAboveNormFiber
     (J : (Ideal (𝓞 K))⁰) (n : ℕ) :
     Finite {I : PrincipalIdealAbove K J //
-      absNorm I.1.1 = n} := by
+      absNorm I.val.val = n} := by
   let : Fintype {I : Ideal (𝓞 K) // absNorm I = n} :=
     (Ring.HasFiniteQuotients.finite_absNorm_eq n).fintype
   let f :
@@ -304,7 +304,7 @@ private noncomputable instance finite_principalIdealAboveNormFiber
         (J : Ideal (𝓞 K)) ∣ I ∧ IsPrincipal (I : Ideal (𝓞 K)) ∧
           absNorm (I : Ideal (𝓞 K)) = n} →
         {I : Ideal (𝓞 K) // absNorm I = n} :=
-    fun I ↦ ⟨I.1.1, I.2.2.2⟩
+    fun I ↦ ⟨I.val.val, I.property.2.2⟩
   have hf : Function.Injective f := fun I I' h ↦ by
     grind
   let : Finite
@@ -320,30 +320,30 @@ private theorem summable_inverseNormPower_principalIdealAbove
     (J : (Ideal (𝓞 K))⁰) {s : ℂ} (hs : 1 < s.re) :
     Summable
       (fun I : PrincipalIdealAbove K J ↦
-        ((absNorm I.1.1 : ℂ) ^ (-s))) := by
-  let f : PrincipalIdealAbove K J → Ideal (𝓞 K) := fun I ↦ I.1.1
+        ((absNorm I.val.val : ℂ) ^ (-s))) := by
+  let f : PrincipalIdealAbove K J → Ideal (𝓞 K) := fun I ↦ I.val.val
   have hf : Function.Injective f := fun I I' h ↦ by
     grind
   have hsum := (summable_idealInverseNormPower K hs).comp_injective hf
   apply hsum.congr
   intro I
   change idealInverseNormPower K s (f I) =
-    ((absNorm I.1.1 : ℂ) ^ (-s))
+    ((absNorm I.val.val : ℂ) ^ (-s))
   rw [idealInverseNormPower_of_ne_zero K s]
-  change I.1.1 ≠ 0
-  exact mem_nonZeroDivisors_iff_ne_zero.mp I.1.2
+  change I.val.val ≠ 0
+  exact mem_nonZeroDivisors_iff_ne_zero.mp I.val.property
 
 open Classical in
 theorem hasSum_principalIdealAbove_inverseNormPower
     (J : (Ideal (𝓞 K))⁰) {s : ℂ} (hs : 1 < s.re) :
     HasSum
       (fun I : PrincipalIdealAbove K J ↦
-        ((absNorm I.1.1 : ℂ) ^ (-s)))
+        ((absNorm I.val.val : ℂ) ^ (-s)))
       (principalIdealZeta K J s) := by
   let ν : PrincipalIdealAbove K J → ℕ :=
-    fun I ↦ absNorm I.1.1
+    fun I ↦ absNorm I.val.val
   have hν (I : PrincipalIdealAbove K J) : ν I ≠ 0 :=
-    absNorm_ne_zero_of_nonZeroDivisors I.1
+    absNorm_ne_zero_of_nonZeroDivisors I.val
   have h := hasSum_inversePower_eq_lSeries_fiberCard ν hν
     (summable_inverseNormPower_principalIdealAbove K J hs)
   have hcoeff :
@@ -369,33 +369,33 @@ theorem principalIdealZeta_eq_inverseNormPower_mul_partialDedekindZeta
       HasSum
         (fun I : InverseIdealClass K J ↦
           ((absNorm (J : Ideal (𝓞 K)) : ℂ) ^ (-s)) *
-            ((absNorm I.1.1 : ℂ) ^ (-s)))
+            ((absNorm I.val.val : ℂ) ^ (-s)))
         (((absNorm (J : Ideal (𝓞 K)) : ℂ) ^ (-s)) *
           partialDedekindZeta K (ClassGroup.mk0 J)⁻¹ s) :=
     hclass.mul_left ((absNorm (J : Ideal (𝓞 K)) : ℂ) ^ (-s))
   have habove :
       HasSum
         (fun I : PrincipalIdealAbove K J ↦
-          ((absNorm I.1.1 : ℂ) ^ (-s)))
+          ((absNorm I.val.val : ℂ) ^ (-s)))
         (((absNorm (J : Ideal (𝓞 K)) : ℂ) ^ (-s)) *
           partialDedekindZeta K (ClassGroup.mk0 J)⁻¹ s) := by
     apply e.hasSum_iff.mp
     change HasSum
       (fun I : InverseIdealClass K J ↦
-        ((absNorm (e I).1.1 : ℂ) ^ (-s)))
+        ((absNorm (e I).val.val : ℂ) ^ (-s)))
       (((absNorm (J : Ideal (𝓞 K)) : ℂ) ^ (-s)) *
         partialDedekindZeta K (ClassGroup.mk0 J)⁻¹ s)
     have hfun :
         (fun I : InverseIdealClass K J ↦
-          ((absNorm (e I).1.1 : ℂ) ^ (-s))) =
+          ((absNorm (e I).val.val : ℂ) ^ (-s))) =
         (fun I : InverseIdealClass K J ↦
           ((absNorm (J : Ideal (𝓞 K)) : ℂ) ^ (-s)) *
-            ((absNorm I.1.1 : ℂ) ^ (-s))) := by
+            ((absNorm I.val.val : ℂ) ^ (-s))) := by
       funext I
       rw [show e I = inverseIdealClassEquivPrincipalIdealAbove K J I from rfl,
         absNorm_inverseIdealClassEquivPrincipalIdealAbove]
       rw [Nat.cast_mul]
-      exact Complex.mul_cpow_ofReal_nonneg
+      exact Complex.ofReal_mul_cpow
         (Nat.cast_nonneg _) (Nat.cast_nonneg _) (-s)
     simp_all
   exact (hasSum_principalIdealAbove_inverseNormPower K J hs).unique habove

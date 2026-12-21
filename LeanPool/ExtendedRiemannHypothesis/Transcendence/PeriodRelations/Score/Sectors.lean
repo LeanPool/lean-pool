@@ -39,13 +39,13 @@ structure Keys (L : Layout S X) where
   /-- Site to which this sector coordinate belongs. -/
   site : L.supp
   /-- Leg of the layout at the selected site. -/
-  idx : L.Leg site.1
+  idx : L.Leg site.val
 
 open scoped Classical in
 noncomputable instance [Finite X] (L : Layout S X) : Fintype (Keys L) := by
   haveI : Finite L.supp := L.finite_supp
   haveI : Finite (Keys L) := Finite.of_surjective
-    (fun k : Σ a : L.supp, L.Leg a.1 => (⟨k.1,k.2⟩ : Keys L)) (fun k => ⟨⟨k.1,k.2⟩, rfl⟩)
+    (fun k : Σ a : L.supp, L.Leg a.val => (⟨k.1,k.2⟩ : Keys L)) (fun k => ⟨⟨k.site,k.idx⟩, rfl⟩)
   exact Fintype.ofFinite _
 
 open scoped Classical in
@@ -57,22 +57,22 @@ variable {n : ℕ}
 open scoped Classical in
 /-- Fine sector decomposition by local types. -/
 def sect (L : Layout S X) (x : Fin n → X) : Sector L n :=
-  fun k => wordType (fun i => L.coord k.1.1 (x i)) k.2
+  fun k => wordType (fun i => L.coord k.site.val (x i)) k.idx
 
 variable {L : Layout S X}
 
 open scoped Classical in
 lemma sect_at (k : Keys L) :
-    (L.pow n).At k.1.1 (fun x => sect L x k) := by
+    (L.pow n).At k.site.val (fun x => sect L x k) := by
   intro x y h
   unfold sect
   beta_reduce
-  rw [show (fun i => L.coord k.1.1 (x i)) =
-      (fun i => L.coord k.1.1 (y i)) from funext fun i => L.at_coord _ _ _ (h i)]
+  rw [show (fun i => L.coord k.site.val (x i)) =
+      (fun i => L.coord k.site.val (y i)) from funext fun i => L.at_coord _ _ _ (h i)]
 
 open scoped Classical in
 lemma sect_local :
-    (L.pow n).Local (Layout.shared (fun k : Keys L => k.1.1) (Fin (n+1))) (sect L) :=
+    (L.pow n).Local (Layout.shared (fun k : Keys L => k.site.val) (Fin (n+1))) (sect L) :=
   Layout.local_pi fun k => (sect_at k).local_atom
 
 variable [Finite X]
@@ -228,7 +228,7 @@ theorem fee_le_iff_sector_map (hs : IsScore L s) (hT : T ≠ 0)
     exact iff_of_true (by positivity) (by simp)
   · have hp : 0 < v.ρ ((L.map f).pow n) (piece q T) :=
       zero_lt_one.trans_le (v.one_le _ h)
-    rw [imp_iff_right h, ← Real.exp_nat_mul, ← Real.log_le_log_iff (by positivity)
+    rw [imp_iff_right h, ← Real.exp_natCast_mul, ← Real.log_le_log_iff (by positivity)
       (Real.exp_pos _), Real.log_mul hp.ne' (Real.exp_pos _).ne', Real.log_exp, Real.log_exp]
 
 open scoped Classical in

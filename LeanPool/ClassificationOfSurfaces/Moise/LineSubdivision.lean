@@ -1151,13 +1151,13 @@ variable (M : TriangleMesh) (f : Plane →ᵃ[ℝ] ℝ)
 abbrev Triangle := {t : Finset M.Vertex // t ∈ M.triangles}
 
 /-- A proof-independent ordering of the three vertices of a maximal triangle. -/
-noncomputable def triangleEquiv (t : M.Triangle) : t.1 ≃ Fin 3 :=
+noncomputable def triangleEquiv (t : M.Triangle) : t.val ≃ Fin 3 :=
   Fintype.equivFinOfCardEq (by
-    rw [Fintype.card_coe, M.card_triangle t.1 t.2])
+    rw [Fintype.card_coe, M.card_triangle t.val t.property])
 
 /-- A proof-independent ordering of the three vertices of a maximal triangle. -/
 noncomputable def orderedVertex (t : M.Triangle) : Fin 3 → M.Vertex :=
-  fun i => ((M.triangleEquiv t).symm i).1
+  fun i => ((M.triangleEquiv t).symm i).val
 
 theorem orderedVertex_injective (t : M.Triangle) :
     Function.Injective (M.orderedVertex t) := by
@@ -1165,25 +1165,25 @@ theorem orderedVertex_injective (t : M.Triangle) :
   exact (M.triangleEquiv t).symm.injective (Subtype.ext hij)
 
 theorem range_orderedVertex (t : M.Triangle) :
-    Set.range (M.orderedVertex t) = (t.1 : Set M.Vertex) := by
+    Set.range (M.orderedVertex t) = (t.val : Set M.Vertex) := by
   ext v
   constructor
   · rintro ⟨i, rfl⟩
-    exact ((M.triangleEquiv t).symm i).2
+    exact ((M.triangleEquiv t).symm i).property
   · intro hv
-    let vt : t.1 := ⟨v, hv⟩
+    let vt : t.val := ⟨v, hv⟩
     exact ⟨M.triangleEquiv t vt, by
       simp only [orderedVertex, Equiv.symm_apply_apply, vt]⟩
 
-theorem orderedVertex_mem (t : M.Triangle) (i : Fin 3) : M.orderedVertex t i ∈ t.1 := by
+theorem orderedVertex_mem (t : M.Triangle) (i : Fin 3) : M.orderedVertex t i ∈ t.val := by
   have h : M.orderedVertex t i ∈ Set.range (M.orderedVertex t) := Set.mem_range_self i
   rwa [M.range_orderedVertex t] at h
 
 theorem orderedVertex_affineIndependent (t : M.Triangle) :
     AffineIndependent ℝ (M.position ∘ M.orderedVertex t) := by
-  let e : Fin 3 ≃ t.1 := (M.triangleEquiv t).symm
-  have h := (affineIndependent_equiv e).mpr (M.affineIndependent_triangle t.1 t.2)
-  have heq : ((fun v : t.1 => M.position v) ∘ e) =
+  let e : Fin 3 ≃ t.val := (M.triangleEquiv t).symm
+  have h := (affineIndependent_equiv e).mpr (M.affineIndependent_triangle t.val t.property)
+  have heq : ((fun v : t.val => M.position v) ∘ e) =
       M.position ∘ M.orderedVertex t := by
     rfl
   rw [← heq]
@@ -1268,8 +1268,8 @@ theorem refinementPoints_neg : M.refinementPoints (-f) = M.refinementPoints f :=
 
 /-- Identifying the coherent vertex pools for `f` and `-f`; geometrically this is the identity. -/
 noncomputable def refinedVertexNegEquiv : M.RefinedVertex (-f) ≃ M.RefinedVertex f where
-  toFun v := ⟨v.1, by rw [← M.refinementPoints_neg f]; exact v.2⟩
-  invFun v := ⟨v.1, by rw [M.refinementPoints_neg f]; exact v.2⟩
+  toFun v := ⟨v.val, by rw [← M.refinementPoints_neg f]; exact v.property⟩
+  invFun v := ⟨v.val, by rw [M.refinementPoints_neg f]; exact v.property⟩
   left_inv v := Subtype.ext rfl
   right_inv v := Subtype.ext rfl
 
@@ -1401,7 +1401,7 @@ theorem strictLocalMesh_support (t : M.Triangle)
     (h1 : f (M.position (M.orderedVertex t 1)) < 0)
     (h2 : f (M.position (M.orderedVertex t 2)) < 0) :
     (M.strictLocalMesh f t h0 h1 h2).toPlaneComplex.support =
-      convexHull ℝ (M.position '' (t.1 : Set M.Vertex)) := by
+      convexHull ℝ (M.position '' (t.val : Set M.Vertex)) := by
   let a := triangleCutParameter f (M.position (M.orderedVertex t 0))
     (M.position (M.orderedVertex t 1))
   let b := triangleCutParameter f (M.position (M.orderedVertex t 0))
@@ -1428,13 +1428,13 @@ theorem strictLocalMesh_support (t : M.Triangle)
   calc
     _ = (R.mapAffineEquiv e).toPlaneComplex.support := by
       apply TriangleMesh.reindex_support
-    _ = convexHull ℝ (M.position '' (t.1 : Set M.Vertex)) := by
+    _ = convexHull ℝ (M.position '' (t.val : Set M.Vertex)) := by
       rw [TriangleMesh.mapAffineEquiv_support]
       rw [show R.toPlaneComplex.support =
           convexHull ℝ (Set.range standardTrianglePosition) from
         referenceSplitMesh_support a b _ _ _ _]
       have hrange : Set.range (M.position ∘ M.orderedVertex t) =
-          M.position '' (t.1 : Set M.Vertex) := by
+          M.position '' (t.val : Set M.Vertex) := by
         rw [Set.range_comp, M.range_orderedVertex t]
       rw [← hrange]
       exact triangleAffineEquiv_image_convexHull standardTrianglePosition
@@ -1456,7 +1456,7 @@ theorem strictNegativeLocalMesh_support (t : M.Triangle)
     (h1 : 0 < f (M.position (M.orderedVertex t 1)))
     (h2 : 0 < f (M.position (M.orderedVertex t 2))) :
     (M.strictNegativeLocalMesh f t h0 h1 h2).toPlaneComplex.support =
-      convexHull ℝ (M.position '' (t.1 : Set M.Vertex)) := by
+      convexHull ℝ (M.position '' (t.val : Set M.Vertex)) := by
   rw [show M.strictNegativeLocalMesh f t h0 h1 h2 =
       (M.strictLocalMesh (-f) t (by simpa only [Fin.isValue, FunLike.coe_neg, Pi.neg_apply,
         Left.neg_pos_iff]) (by simpa only [Fin.isValue, FunLike.coe_neg,
@@ -1470,7 +1470,7 @@ theorem strictNegativeLocalMesh_support (t : M.Triangle)
       Pi.neg_apply, Left.neg_neg_iff]) (by simpa only [Fin.isValue,
       FunLike.coe_neg, Pi.neg_apply, Left.neg_neg_iff])).toPlaneComplex.support := by
       apply TriangleMesh.reindex_support
-    _ = convexHull ℝ (M.position '' (t.1 : Set M.Vertex)) :=
+    _ = convexHull ℝ (M.position '' (t.val : Set M.Vertex)) :=
       M.strictLocalMesh_support (-f) t (by simpa only [Fin.isValue, FunLike.coe_neg,
         Pi.neg_apply, Left.neg_pos_iff]) (by simpa only [Fin.isValue, FunLike.coe_neg,
         Pi.neg_apply, Left.neg_neg_iff]) (by simpa only [Fin.isValue,
@@ -1762,7 +1762,7 @@ theorem orderedVertex_perm_affineIndependent (t : M.Triangle) (σ : Equiv.Perm (
 
 theorem range_orderedVertex_perm (t : M.Triangle) (σ : Equiv.Perm (Fin 3)) :
     Set.range (M.position ∘ M.orderedVertex t ∘ σ) =
-      M.position '' (t.1 : Set M.Vertex) := by
+      M.position '' (t.val : Set M.Vertex) := by
   ext x
   constructor
   · rintro ⟨i, rfl⟩
@@ -1865,7 +1865,7 @@ noncomputable def localRefinementMesh (t : M.Triangle) : TriangleMesh := by
 
 theorem localRefinementMesh_support (t : M.Triangle) :
     (M.localRefinementMesh f t).toPlaneComplex.support =
-      convexHull ℝ (M.position '' (t.1 : Set M.Vertex)) := by
+      convexHull ℝ (M.position '' (t.val : Set M.Vertex)) := by
   classical
   unfold localRefinementMesh
   split_ifs with hp hn hep hen
@@ -2652,7 +2652,7 @@ theorem card_of_mem_localMeshTriangles (t : M.Triangle)
 
 theorem affineIndependent_of_mem_localMeshTriangles (t : M.Triangle)
     {s : Finset (M.RefinedVertex f)} (hs : s ∈ M.localMeshTriangles f t) :
-    AffineIndependent ℝ fun v : s => (v.1 : Plane) := by
+    AffineIndependent ℝ fun v : s => (v.val : Plane) := by
   revert hs
   refine M.localMeshTriangles_cases f t ?_ ?_ ?_ ?_ ?_
   · intro o hs
@@ -2733,7 +2733,7 @@ lies on the cutting line. -/
 theorem local_child_vertex_old_or_zero (t : M.Triangle)
     {s : Finset (M.RefinedVertex f)} (hs : s ∈ M.localMeshTriangles f t)
     {x : M.RefinedVertex f} (hx : x ∈ s) :
-    (∃ v ∈ t.1, (x : Plane) = M.position v) ∨ f (x : Plane) = 0 := by
+    (∃ v ∈ t.val, (x : Plane) = M.position v) ∨ f (x : Plane) = 0 := by
   classical
   revert hs
   refine M.localMeshTriangles_cases f t ?_ ?_ ?_ ?_ ?_
@@ -2814,7 +2814,7 @@ theorem local_child_vertex_old_or_zero (t : M.Triangle)
 theorem localMeshTriangles_support (t : M.Triangle) :
     (⋃ s ∈ M.localMeshTriangles f t,
       convexHull ℝ (((↑) : M.RefinedVertex f → Plane) '' (s : Set (M.RefinedVertex f)))) =
-      convexHull ℝ (M.position '' (t.1 : Set M.Vertex)) := by
+      convexHull ℝ (M.position '' (t.val : Set M.Vertex)) := by
   classical
   refine M.localMeshTriangles_cases f t ?_ ?_ ?_ ?_ ?_
   · intro o
@@ -2879,7 +2879,7 @@ theorem localMeshTriangles_inter (t : M.Triangle)
 theorem convexHull_child_subset_parent (t : M.Triangle)
     {s : Finset (M.RefinedVertex f)} (hs : s ∈ M.localMeshTriangles f t) :
     convexHull ℝ (((↑) : M.RefinedVertex f → Plane) '' (s : Set (M.RefinedVertex f))) ⊆
-      convexHull ℝ (M.position '' (t.1 : Set M.Vertex)) := by
+      convexHull ℝ (M.position '' (t.val : Set M.Vertex)) := by
   rw [← M.localMeshTriangles_support f t]
   exact Set.subset_iUnion_of_subset s
     (Set.subset_iUnion_of_subset hs subset_rfl)
@@ -2887,7 +2887,7 @@ theorem convexHull_child_subset_parent (t : M.Triangle)
 theorem child_vertex_mem_parent (t : M.Triangle)
     {s : Finset (M.RefinedVertex f)} (hs : s ∈ M.localMeshTriangles f t)
     {v : M.RefinedVertex f} (hv : v ∈ s) :
-    (v : Plane) ∈ convexHull ℝ (M.position '' (t.1 : Set M.Vertex)) := by
+    (v : Plane) ∈ convexHull ℝ (M.position '' (t.val : Set M.Vertex)) := by
   apply M.convexHull_child_subset_parent f t hs
   exact subset_convexHull ℝ _ ⟨v, hv, rfl⟩
 
@@ -2911,10 +2911,10 @@ theorem oppositeEdgePoints_subset_parentPoints (t : M.Triangle) (k : Fin 3) :
   exact Finset.image_subset_image (Finset.erase_subset _ _)
 
 theorem oppositeCoord_nonneg_of_mem_parent (t : M.Triangle) (k : Fin 3)
-    {x : Plane} (hx : x ∈ convexHull ℝ (M.position '' (t.1 : Set M.Vertex))) :
+    {x : Plane} (hx : x ∈ convexHull ℝ (M.position '' (t.val : Set M.Vertex))) :
     0 ≤ M.oppositeCoord t k x := by
   have hrange : Set.range (M.position ∘ M.orderedVertex t) =
-      M.position '' (t.1 : Set M.Vertex) := by
+      M.position '' (t.val : Set M.Vertex) := by
     rw [Set.range_comp, M.range_orderedVertex t]
   rw [← hrange] at hx
   apply convexHull_min ?_ ((convex_Ici (0 : ℝ)).affine_preimage (M.oppositeCoord t k)) hx
@@ -2924,13 +2924,13 @@ theorem oppositeCoord_nonneg_of_mem_parent (t : M.Triangle) (k : Fin 3)
   split_ifs <;> norm_num
 
 theorem parent_inter_oppositeCoord_zero (t : M.Triangle) (k : Fin 3) :
-    convexHull ℝ (M.position '' (t.1 : Set M.Vertex)) ∩
+    convexHull ℝ (M.position '' (t.val : Set M.Vertex)) ∩
         {x | M.oppositeCoord t k x = 0} =
       convexHull ℝ ((M.oppositeEdgePoints t k : Finset Plane) : Set Plane) := by
   let p : Fin 3 → Plane := M.position ∘ M.orderedVertex t
   have hp : Function.Injective p :=
     M.position_injective.comp (M.orderedVertex_injective t)
-  have hrange : M.position '' (t.1 : Set M.Vertex) =
+  have hrange : M.position '' (t.val : Set M.Vertex) =
       ((Finset.univ.image p : Finset Plane) : Set Plane) := by
     rw [Finset.coe_image, Finset.coe_univ, Set.image_univ, Set.range_comp,
       M.range_orderedVertex t]
@@ -2979,7 +2979,7 @@ theorem child_inter_oppositeEdge (t : M.Triangle) (k : Fin 3)
   classical
   let A := convexHull ℝ
     (((↑) : M.RefinedVertex f → Plane) '' (s : Set (M.RefinedVertex f)))
-  let P := convexHull ℝ (M.position '' (t.1 : Set M.Vertex))
+  let P := convexHull ℝ (M.position '' (t.val : Set M.Vertex))
   let Z : Set Plane := {x | M.oppositeCoord t k x = 0}
   have hAP : A ⊆ P := M.convexHull_child_subset_parent f t hs
   have hedge : P ∩ Z =
@@ -3012,25 +3012,25 @@ theorem child_inter_oppositeEdge (t : M.Triangle) (k : Fin 3)
       (M.child_vertex_mem_parent f t hs hv)
 
 theorem exists_oppositeEdgePoints_eq (t : M.Triangle) {e : Finset M.Vertex}
-    (het : e ⊆ t.1) (hecard : e.card = 2) :
+    (het : e ⊆ t.val) (hecard : e.card = 2) :
     ∃ k : Fin 3, M.oppositeEdgePoints t k = e.image M.position := by
-  have hne : e ≠ t.1 := by
+  have hne : e ≠ t.val := by
     intro h
     have hc := hecard
-    rw [h, M.card_triangle t.1 t.2] at hc
+    rw [h, M.card_triangle t.val t.property] at hc
     omega
-  have hss : e ⊂ t.1 := Finset.ssubset_iff_subset_ne.mpr ⟨het, hne⟩
+  have hss : e ⊂ t.val := Finset.ssubset_iff_subset_ne.mpr ⟨het, hne⟩
   obtain ⟨w, hwt, hwe⟩ := Finset.exists_of_ssubset hss
   have hwrange : w ∈ Set.range (M.orderedVertex t) := by
     rw [M.range_orderedVertex t]
     exact hwt
   obtain ⟨k, hwk⟩ := hwrange
-  have herase : t.1.erase w = e := by
+  have herase : t.val.erase w = e := by
     symm
     apply Finset.eq_of_subset_of_card_le
     · intro v hv
       exact Finset.mem_erase.mpr ⟨fun hvw => hwe (hvw ▸ hv), het hv⟩
-    · rw [Finset.card_erase_of_mem hwt, M.card_triangle t.1 t.2, hecard]
+    · rw [Finset.card_erase_of_mem hwt, M.card_triangle t.val t.property, hecard]
   refine ⟨k, ?_⟩
   apply Finset.ext
   intro x
@@ -3043,7 +3043,7 @@ theorem exists_oppositeEdgePoints_eq (t : M.Triangle) {e : Finset M.Vertex}
     exact Finset.mem_erase.mpr ⟨fun hiw => hik (M.orderedVertex_injective t
       (hiw.trans hwk.symm)), M.orderedVertex_mem t i⟩
   · rintro ⟨v, hve, rfl⟩
-    have hvt : v ∈ t.1 := het hve
+    have hvt : v ∈ t.val := het hve
     have hvrange : v ∈ Set.range (M.orderedVertex t) := by
       rw [M.range_orderedVertex t]
       exact hvt
@@ -3112,7 +3112,7 @@ theorem affineIndependent_subset_pair {p q : Plane} (hpq : p ≠ q)
 
 theorem old_vertex_mem_of_oppositeCoord_zero (t : M.Triangle) (k : Fin 3)
     {e : Finset M.Vertex} (hedge : M.oppositeEdgePoints t k = e.image M.position)
-    {v : M.Vertex} (hvt : v ∈ t.1)
+    {v : M.Vertex} (hvt : v ∈ t.val)
     (hzero : M.oppositeCoord t k (M.position v) = 0) : v ∈ e := by
   have hvrange : v ∈ Set.range (M.orderedVertex t) := by
     rw [M.range_orderedVertex t]
@@ -3606,7 +3606,7 @@ def TransverseToEdges : Prop :=
 
 theorem lineRefinementTriangles_inter_of_parent_inter_card_two
     (T U : M.Triangle)
-    (hcard : (T.1 ∩ U.1).card = 2)
+    (hcard : (T.val ∩ U.val).card = 2)
     {s q : Finset (M.RefinedVertex f)} (hs : s ∈ M.localMeshTriangles f T)
     (hq : q ∈ M.localMeshTriangles f U) :
     convexHull ℝ (((↑) : M.RefinedVertex f → Plane) '' (s : Set (M.RefinedVertex f))) ∩
@@ -3614,9 +3614,9 @@ theorem lineRefinementTriangles_inter_of_parent_inter_card_two
       convexHull ℝ (((↑) : M.RefinedVertex f → Plane) ''
         ((s ∩ q : Finset (M.RefinedVertex f)) : Set (M.RefinedVertex f))) := by
   classical
-  let e : Finset M.Vertex := T.1 ∩ U.1
-  have heT : e ⊆ T.1 := Finset.inter_subset_left
-  have heU : e ⊆ U.1 := Finset.inter_subset_right
+  let e : Finset M.Vertex := T.val ∩ U.val
+  have heT : e ⊆ T.val := Finset.inter_subset_left
+  have heU : e ⊆ U.val := Finset.inter_subset_right
   obtain ⟨a, b, hab, he⟩ := Finset.card_eq_two.mp hcard
   have he' : e = {a, b} := he
   obtain ⟨kT, hkT⟩ := M.exists_oppositeEdgePoints_eq T heT hcard
@@ -3631,10 +3631,10 @@ theorem lineRefinementTriangles_inter_of_parent_inter_card_two
     (s : Set (M.RefinedVertex f)))
   let Q := convexHull ℝ (((↑) : M.RefinedVertex f → Plane) ''
     (q : Set (M.RefinedVertex f)))
-  let PT := convexHull ℝ (M.position '' (T.1 : Set M.Vertex))
-  let PU := convexHull ℝ (M.position '' (U.1 : Set M.Vertex))
+  let PT := convexHull ℝ (M.position '' (T.val : Set M.Vertex))
+  let PU := convexHull ℝ (M.position '' (U.val : Set M.Vertex))
   let F := convexHull ℝ (M.position '' (e : Set M.Vertex))
-  have hparent : PT ∩ PU = F := M.triangle_inter T.1 T.2 U.1 U.2
+  have hparent : PT ∩ PU = F := M.triangle_inter T.val T.property U.val U.property
   have hSsub : S ⊆ PT := M.convexHull_child_subset_parent f T hs
   have hQsub : Q ⊆ PU := M.convexHull_child_subset_parent f U hq
   have hrestrict : S ∩ Q = (S ∩ F) ∩ (Q ∩ F) := by
@@ -3748,10 +3748,10 @@ noncomputable def vertexSupportCoord (t : M.Triangle) (i : Fin 3) : Plane →ᵃ
   split_ifs <;> ring
 
 theorem vertexSupportCoord_nonneg_of_mem_parent (t : M.Triangle) (i : Fin 3)
-    {x : Plane} (hx : x ∈ convexHull ℝ (M.position '' (t.1 : Set M.Vertex))) :
+    {x : Plane} (hx : x ∈ convexHull ℝ (M.position '' (t.val : Set M.Vertex))) :
     0 ≤ M.vertexSupportCoord t i x := by
   have hrange : Set.range (M.position ∘ M.orderedVertex t) =
-      M.position '' (t.1 : Set M.Vertex) := by
+      M.position '' (t.val : Set M.Vertex) := by
     rw [Set.range_comp, M.range_orderedVertex t]
   rw [← hrange] at hx
   apply convexHull_min ?_
@@ -3762,11 +3762,11 @@ theorem vertexSupportCoord_nonneg_of_mem_parent (t : M.Triangle) (i : Fin 3)
   split_ifs <;> norm_num
 
 theorem parent_inter_vertexSupportCoord_zero (t : M.Triangle) (i : Fin 3) :
-    convexHull ℝ (M.position '' (t.1 : Set M.Vertex)) ∩
+    convexHull ℝ (M.position '' (t.val : Set M.Vertex)) ∩
         {x | M.vertexSupportCoord t i x = 0} =
       {M.position (M.orderedVertex t i)} := by
   let p : Fin 3 → Plane := M.position ∘ M.orderedVertex t
-  have hrange : M.position '' (t.1 : Set M.Vertex) =
+  have hrange : M.position '' (t.val : Set M.Vertex) =
       ((Finset.univ.image p : Finset Plane) : Set Plane) := by
     rw [Finset.coe_image, Finset.coe_univ, Set.image_univ, Set.range_comp,
       M.range_orderedVertex t]
@@ -3835,7 +3835,7 @@ theorem old_vertex_mem_child_of_position_mem (t : M.Triangle) (i : Fin 3)
   have hvparent := M.child_vertex_mem_parent f t hs hv
   have hvcorner : (v : Plane) = M.position (M.orderedVertex t i) := by
     have : (v : Plane) ∈
-        convexHull ℝ (M.position '' (t.1 : Set M.Vertex)) ∩ {x | g x = 0} := by
+        convexHull ℝ (M.position '' (t.val : Set M.Vertex)) ∩ {x | g x = 0} := by
       refine ⟨hvparent, ?_⟩
       change g (v : Plane) = 0
       have hpzero := hp'.2
@@ -3848,15 +3848,15 @@ theorem old_vertex_mem_child_of_position_mem (t : M.Triangle) (i : Fin 3)
   rwa [← hvEq]
 
 theorem lineRefinementTriangles_inter_of_parent_inter_card_zero
-    (T U : M.Triangle) (hcard : (T.1 ∩ U.1).card = 0)
+    (T U : M.Triangle) (hcard : (T.val ∩ U.val).card = 0)
     {s q : Finset (M.RefinedVertex f)} (hs : s ∈ M.localMeshTriangles f T)
     (hq : q ∈ M.localMeshTriangles f U) :
     convexHull ℝ (((↑) : M.RefinedVertex f → Plane) '' (s : Set (M.RefinedVertex f))) ∩
         convexHull ℝ (((↑) : M.RefinedVertex f → Plane) '' (q : Set (M.RefinedVertex f))) =
       convexHull ℝ (((↑) : M.RefinedVertex f → Plane) ''
         ((s ∩ q : Finset (M.RefinedVertex f)) : Set (M.RefinedVertex f))) := by
-  have he : T.1 ∩ U.1 = ∅ := Finset.card_eq_zero.mp hcard
-  have hparents := M.triangle_inter T.1 T.2 U.1 U.2
+  have he : T.val ∩ U.val = ∅ := Finset.card_eq_zero.mp hcard
+  have hparents := M.triangle_inter T.val T.property U.val U.property
   rw [he] at hparents
   have hinter : convexHull ℝ (((↑) : M.RefinedVertex f → Plane) ''
         (s : Set (M.RefinedVertex f))) ∩
@@ -3864,8 +3864,8 @@ theorem lineRefinementTriangles_inter_of_parent_inter_card_zero
         (q : Set (M.RefinedVertex f))) = ∅ := by
     apply Set.Subset.antisymm
     · intro x hx
-      have hxparent : x ∈ convexHull ℝ (M.position '' (T.1 : Set M.Vertex)) ∩
-          convexHull ℝ (M.position '' (U.1 : Set M.Vertex)) :=
+      have hxparent : x ∈ convexHull ℝ (M.position '' (T.val : Set M.Vertex)) ∩
+          convexHull ℝ (M.position '' (U.val : Set M.Vertex)) :=
         ⟨M.convexHull_child_subset_parent f T hs hx.1,
           M.convexHull_child_subset_parent f U hq hx.2⟩
       rw [hparents] at hxparent
@@ -3877,8 +3877,8 @@ theorem lineRefinementTriangles_inter_of_parent_inter_card_zero
     · intro hv
       have hv' := Finset.mem_inter.mp hv
       have hvparent : (v : Plane) ∈
-          convexHull ℝ (M.position '' (T.1 : Set M.Vertex)) ∩
-            convexHull ℝ (M.position '' (U.1 : Set M.Vertex)) :=
+          convexHull ℝ (M.position '' (T.val : Set M.Vertex)) ∩
+            convexHull ℝ (M.position '' (U.val : Set M.Vertex)) :=
         ⟨M.child_vertex_mem_parent f T hs hv'.1,
           M.child_vertex_mem_parent f U hq hv'.2⟩
       rw [hparents] at hvparent
@@ -3889,7 +3889,7 @@ theorem lineRefinementTriangles_inter_of_parent_inter_card_zero
   simp
 
 theorem lineRefinementTriangles_inter_of_parent_inter_card_one
-    (T U : M.Triangle) (hcard : (T.1 ∩ U.1).card = 1)
+    (T U : M.Triangle) (hcard : (T.val ∩ U.val).card = 1)
     {s q : Finset (M.RefinedVertex f)} (hs : s ∈ M.localMeshTriangles f T)
     (hq : q ∈ M.localMeshTriangles f U) :
     convexHull ℝ (((↑) : M.RefinedVertex f → Plane) '' (s : Set (M.RefinedVertex f))) ∩
@@ -3898,8 +3898,8 @@ theorem lineRefinementTriangles_inter_of_parent_inter_card_one
         ((s ∩ q : Finset (M.RefinedVertex f)) : Set (M.RefinedVertex f))) := by
   classical
   obtain ⟨a, hea⟩ := Finset.card_eq_one.mp hcard
-  have haT : a ∈ T.1 := Finset.mem_of_mem_inter_left (by rw [hea]; simp)
-  have haU : a ∈ U.1 := Finset.mem_of_mem_inter_right (by rw [hea]; simp)
+  have haT : a ∈ T.val := Finset.mem_of_mem_inter_left (by rw [hea]; simp)
+  have haU : a ∈ U.val := Finset.mem_of_mem_inter_right (by rw [hea]; simp)
   have harangeT : a ∈ Set.range (M.orderedVertex T) := by
     rw [M.range_orderedVertex T]
     exact haT
@@ -3908,13 +3908,13 @@ theorem lineRefinementTriangles_inter_of_parent_inter_card_one
     exact haU
   obtain ⟨iT, hiT⟩ := harangeT
   obtain ⟨iU, hiU⟩ := harangeU
-  have hparents := M.triangle_inter T.1 T.2 U.1 U.2
+  have hparents := M.triangle_inter T.val T.property U.val U.property
   rw [hea] at hparents
   simp only [Finset.coe_singleton, Set.image_singleton, convexHull_singleton] at hparents
   apply Set.Subset.antisymm
   · intro x hx
-    have hxparent : x ∈ convexHull ℝ (M.position '' (T.1 : Set M.Vertex)) ∩
-        convexHull ℝ (M.position '' (U.1 : Set M.Vertex)) :=
+    have hxparent : x ∈ convexHull ℝ (M.position '' (T.val : Set M.Vertex)) ∩
+        convexHull ℝ (M.position '' (U.val : Set M.Vertex)) :=
       ⟨M.convexHull_child_subset_parent f T hs hx.1,
         M.convexHull_child_subset_parent f U hq hx.2⟩
     rw [hparents] at hxparent
@@ -3955,7 +3955,7 @@ theorem card_of_mem_lineRefinementTriangles {s : Finset (M.RefinedVertex f)}
 
 theorem affineIndependent_of_mem_lineRefinementTriangles
     {s : Finset (M.RefinedVertex f)} (hs : s ∈ M.lineRefinementTriangles f) :
-    AffineIndependent ℝ fun v : s => (v.1 : Plane) := by
+    AffineIndependent ℝ fun v : s => (v.val : Plane) := by
   obtain ⟨t, ht⟩ := M.mem_lineRefinementTriangles_iff f |>.mp hs
   exact M.affineIndependent_of_mem_localMeshTriangles f t ht
 
@@ -3969,7 +3969,7 @@ theorem lineRefinementTriangles_support :
   constructor
   · rintro ⟨s, hs, hxs⟩
     obtain ⟨t, hst⟩ := M.mem_lineRefinementTriangles_iff f |>.mp hs
-    refine ⟨t.1, t.2, ?_⟩
+    refine ⟨t.val, t.property, ?_⟩
     rw [← M.localMeshTriangles_support f t]
     exact Set.mem_iUnion.mpr ⟨s, Set.mem_iUnion.mpr ⟨hst, hxs⟩⟩
   · rintro ⟨t, ht, hxt⟩
@@ -3991,15 +3991,15 @@ theorem lineRefinementTriangles_inter
   by_cases hTU : T = U
   · subst U
     exact M.localMeshTriangles_inter f T hsT hqU
-  · have hle : (T.1 ∩ U.1).card ≤ 3 := by
+  · have hle : (T.val ∩ U.val).card ≤ 3 := by
       calc
-        (T.1 ∩ U.1).card ≤ T.1.card := Finset.card_le_card Finset.inter_subset_left
-        _ = 3 := M.card_triangle T.1 T.2
-    have hne3 : (T.1 ∩ U.1).card ≠ 3 := by
+        (T.val ∩ U.val).card ≤ T.val.card := Finset.card_le_card Finset.inter_subset_left
+        _ = 3 := M.card_triangle T.val T.property
+    have hne3 : (T.val ∩ U.val).card ≠ 3 := by
       intro hc
-      have hT : T.1 ∩ U.1 = T.1 := Finset.eq_of_subset_of_card_le
-        Finset.inter_subset_left (by rw [M.card_triangle T.1 T.2, hc])
-      have hU : T.1 ∩ U.1 = U.1 := Finset.eq_of_subset_of_card_le
+      have hT : T.val ∩ U.val = T.val := Finset.eq_of_subset_of_card_le
+        Finset.inter_subset_left (by rw [M.card_triangle T.val T.property, hc])
+      have hU : T.val ∩ U.1 = U.1 := Finset.eq_of_subset_of_card_le
         Finset.inter_subset_right (by rw [M.card_triangle U.1 U.2, hc])
       apply hTU
       apply Subtype.ext

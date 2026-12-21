@@ -888,13 +888,13 @@ theorem DirichletBarrierPair.exists_perronClass_dominate_on_isCompact
   let base : PerronFamily C boundary F g B.lower B.upper :=
     ⟨B.lower, B.lower_mem_perronClass⟩
   let ws : List (PerronFamily C boundary F g B.lower B.upper) :=
-    t.toList.map fun z : K => w z z.2
+    t.toList.map fun z : K => w z z.property
   refine ⟨ViscositySolns.pointwiseMaxList base.fun (ws.map PerronFamily.fun),
     PerronFamily.pointwiseMaxList_mem base ws, ?_⟩
   intro y hyK
   rcases Set.mem_iUnion₂.1 (hcover hyK) with ⟨z, hzt, hyV⟩
-  have hq : q y <= (w z z.2).fun y := hyV
-  have hmem : w z z.2 ∈ ws := by
+  have hq : q y <= (w z z.property).fun y := hyV
+  have hmem : w z z.property ∈ ws := by
     exact List.mem_map.mpr ⟨z, Finset.mem_toList.mpr hzt, rfl⟩
   exact hq.trans
     (PerronFamily.fun_le_pointwiseMaxList_of_mem

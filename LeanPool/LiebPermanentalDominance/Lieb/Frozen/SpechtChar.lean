@@ -30,18 +30,18 @@ noncomputable def spechtChar {n : ℕ} (p : Nat.Partition n) : Equiv.Perm (Fin n
   let ρ : Representation ℂ (Equiv.Perm (Fin n)) V :=
     { toFun := fun σ =>
         { toFun := fun v =>
-            ⟨MonoidAlgebra.single σ (1 : ℂ) * v.1,
-              v.2.elim fun x hx =>
+            ⟨MonoidAlgebra.single σ (1 : ℂ) * v.val,
+              v.property.elim fun x hx =>
                 ⟨MonoidAlgebra.single σ (1 : ℂ) * x,
                   (mul_assoc (MonoidAlgebra.single σ (1 : ℂ)) x c).trans
                     (congrArg (MonoidAlgebra.single σ (1 : ℂ) * ·) hx)⟩⟩
           map_add' := fun _ _ => Subtype.ext (mul_add _ _ _)
           map_smul' := fun r _ => Subtype.ext (mul_smul_comm r _ _) }
       map_one' := LinearMap.ext fun v => Subtype.ext <|
-        (congrArg (· * v.1) (MonoidAlgebra.one_def (R := ℂ) (M := Equiv.Perm (Fin n))).symm).trans
-          (one_mul v.1)
+        (congrArg (· * v.val) (MonoidAlgebra.one_def (R := ℂ) (M := Equiv.Perm (Fin n))).symm).trans
+          (one_mul v.val)
       map_mul' := fun σ τ => LinearMap.ext fun v => Subtype.ext <|
-        (congrArg (· * v.1)
+        (congrArg (· * v.val)
           ((congrArg (MonoidAlgebra.single (σ * τ)) (one_mul (1 : ℂ)).symm).trans
             (MonoidAlgebra.single_mul_single σ τ (1 : ℂ) 1).symm)).trans
           (mul_assoc _ _ _) }

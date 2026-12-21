@@ -54,7 +54,7 @@ theorem gammaDiffOfRealProductScale_le
   have hmain : ENNReal.ofReal (C * d ^ a * e ^ b) ^ q ≤
       ENNReal.ofReal (C * (A * (1 / (2 : ℝ) ^ N)) ^ a *
         (B * (1 / (2 : ℝ) ^ (N + l))) ^ b) ^ q :=
-    ENNReal.pow_le_pow_left (ENNReal.ofReal_le_ofReal hprod)
+    pow_le_pow_left (ENNReal.ofReal_le_ofReal hprod)
   have hrewrite :
       ENNReal.ofReal (C * (A * (1 / (2 : ℝ) ^ N)) ^ a *
         (B * (1 / (2 : ℝ) ^ (N + l))) ^ b) ^ q =

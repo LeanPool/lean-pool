@@ -58,7 +58,7 @@ private theorem runFrom_congr {b l : ℕ} (M : Transducer b l)
     | some d =>
       have hn : M.next x d = some c := by
         simpa [runFrom, hd] using hc
-      cases hs : M.step d.state (fun i => x i.1 (d.pos i.1)) with
+      cases hs : M.step d.state (fun i => x i.val (d.pos i.val)) with
       | none =>
         simp [Transducer.next, hs] at hn
       | some r =>
@@ -78,11 +78,11 @@ private theorem runFrom_congr {b l : ℕ} (M : Transducer b l)
         have hd' : runFrom M x' z t = some d :=
           ih d hd (fun j i hi => hagree j i (hi.trans_le (hmono j)))
         have hletters :
-            (fun i : ↥(M.mask d.state) => x' i.1 (d.pos i.1)) =
-              fun i => x i.1 (d.pos i.1) := by
+            (fun i : ↥(M.mask d.state) => x' i.val (d.pos i.val)) =
+              fun i => x i.val (d.pos i.val) := by
           funext i
           symm
-          apply hagree i.1 (d.pos i.1)
+          apply hagree i.val (d.pos i.val)
           rw [hpos, ite_eq_left i.property]
           exact Nat.lt_succ_self _
         have hn' : M.next x' d = M.next x d := by
@@ -164,16 +164,16 @@ theorem forwardPlus_prefix {b : ℕ} (M : Transducer b 2) (a₀ : Fin b)
       exact forwardWordStream_prefix a₀ v v' hpre i (lt_trans hi ho)
   have hletters :
       (fun i : ↥(M.mask c.state) =>
-        input2 x (forwardWordStream a₀ v') i.1 (c.pos i.1)) =
-      fun i => input2 x (forwardWordStream a₀ v) i.1 (c.pos i.1) := by
+        input2 x (forwardWordStream a₀ v') i.val (c.pos i.val)) =
+      fun i => input2 x (forwardWordStream a₀ v) i.val (c.pos i.val) := by
     funext i
-    have hcases : i.1 = (0 : Fin 2) ∨ i.1 = (1 : Fin 2) := by
-      by_cases hzero : i.1 = 0
+    have hcases : i.val = (0 : Fin 2) ∨ i.val = (1 : Fin 2) := by
+      by_cases hzero : i.val = 0
       · exact Or.inl hzero
       · right
         apply Fin.ext
-        have hlt := i.1.isLt
-        have hne : i.1.val ≠ 0 := by
+        have hlt := i.val.isLt
+        have hne : i.val.val ≠ 0 := by
           intro hval
           apply hzero
           exact Fin.ext hval

@@ -42,8 +42,8 @@ variable {E X : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 private lemma map_line {f : E → X} (hf : Isometry f) (x y : E) (t : I) :
     f (lineMap x y (t : ℝ)) = chord (f x) (f y) t := by
   apply eq_chord
-  · rw [hf.dist_eq, hf.dist_eq, dist_lineMap_left, Real.norm_of_nonneg t.2.1]
-  · rw [hf.dist_eq, hf.dist_eq, dist_lineMap_right, Real.norm_of_nonneg (sub_nonneg.mpr t.2.2)]
+  · rw [hf.dist_eq, hf.dist_eq, dist_lineMap_left, Real.norm_of_nonneg t.property.1]
+  · rw [hf.dist_eq, hf.dist_eq, dist_lineMap_right, Real.norm_of_nonneg (sub_nonneg.mpr t.property.2)]
 
 /-- An upper bound on distances in CAT(0) which binds at an interior point binds everywhere
 on the region. Convexity of the region is not needed since `f` is defined everywhere. -/

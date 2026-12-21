@@ -69,7 +69,7 @@ private theorem interpolate_ne {a b : Sp1} (h : a ≠ b) (t : I) :
   rw [sub_eq_zero] at hn
   have he := congrArg norm hn
   rw [norm_smul, norm_smul, a.norm_coe, b.norm_coe, mul_one, mul_one,
-    Real.norm_of_nonneg (sub_nonneg.mpr t.2.2), Real.norm_of_nonneg t.2.1] at he
+    Real.norm_of_nonneg (sub_nonneg.mpr t.property.2), Real.norm_of_nonneg t.property.1] at he
   rw [he] at hn
   have ht : (t : ℝ) ≠ 0 := by intro ht; rw [ht] at he; norm_num at he
   exact h (Sp1.ext (smul_right_injective ℍ ht hn))
@@ -156,7 +156,7 @@ private theorem turn_adjust {S : Submodule ℝ ImaginaryQuaternion} {q : Sp1}
   rw [Sp1.ad_mul, h.2.2, NormedSpace.normalize, map_smul]
   apply S.smul_mem
   rw [adjust, ← Sp1.ad_mul, mul_inv_cancel, map_one]
-  exact (S.orthogonalProjectionOnto _).2
+  exact (S.orthogonalProjectionOnto _).property
 
 private def adjustFamily {L : I × X → Submodule ℝ ImaginaryQuaternion} (hL : Line L) :
     C(I, C(X × Sp1, ImaginaryQuaternion)) :=
@@ -245,7 +245,7 @@ public theorem null_of_line {X : Type} [TopologicalSpace X] [CompactSpace X] [No
       (ImaginaryQuaternion.basis.norm_eq_one _)
     apply null_of_avoids _ q
     intro x hx
-    rw [ContinuousMap.mul_apply, ContinuousMap.inv_apply, ContinuousMap.mul_apply,
+    rw [mul_apply, inv_apply, mul_apply,
       inv_mul_eq_iff_eq_mul] at hx
     have hm := hc x _ (hfZ x)
     rw [← Sp1.ad_mul, hx, Sp1.ad_mul, hq, line_eq hR (1, x) (g x) (hgZ x)] at hm
@@ -305,10 +305,10 @@ private theorem extendLine (w : RadialChart X) (hl : IsLine V l)
   let j (p : I × Sp1) := h (p.1, w.equator p.2)
   have hj : Continuous j :=
     hh.continuousOn.comp_continuous
-      ((continuous_subtype_val.comp continuous_fst).prodMk
+      ((continuous_subtypeVal.comp continuous_fst).prodMk
         (w.equator_smooth.continuous.comp continuous_snd))
-      (fun p => ⟨p.1.2, hm p.2⟩)
-  have hjm (p) : j p ∈ s := hms ⟨p.1.2, hm p.2⟩
+      (fun p => ⟨p.1.property, hm p.2⟩)
+  have hjm (p) : j p ∈ s := hms ⟨p.1.property, hm p.2⟩
   refine ⟨inFrame e l ∘ j, ?_, ?_, ?_⟩
   · intro p
     obtain ⟨u, un, hu⟩ := hl (j p)

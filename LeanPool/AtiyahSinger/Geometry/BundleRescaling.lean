@@ -94,7 +94,7 @@ theorem extChartAt_bundleFiberScale (x : B) (a : ℝ) (w : TotalSpace F V)
   rw [e.coe_fst' (show (bundleFiberScale a w).proj ∈ e.baseSet from hw'), e.coe_fst' hw']
   apply Prod.ext
   · rfl
-  · change (e ⟨w.proj, a • w.2⟩).2 = a • (e w).2
+  · change (e ⟨w.proj, a • w.snd⟩).2 = a • (e w).2
     simp only [← e.continuousLinearMapAt_apply_of_mem ℝ hw', map_smul]
 
 /-- Identity normal derivative in the actual chosen chart gives joint continuity at zero scale. -/
@@ -170,7 +170,7 @@ theorem continuousAt_rescaleBundleMap_zero (f : TotalSpace F V → TotalSpace F 
       simp
     change c (f (c.symm (b, 0))) = (b, 0)
     rw [← hzeroVector]
-    change c (f ⟨(c.symm (b, 0)).proj, 0 • (c.symm (b, 0)).2⟩) = (b, 0)
+    change c (f ⟨(c.symm (b, 0)).proj, 0 • (c.symm (b, 0)).snd⟩) = (b, 0)
     rw [zero_smul, hzero]
     rw [show (⟨(c.symm (b, 0)).proj, 0⟩ : TotalSpace F V) = c.symm (b, 0) by
       simpa only [bundleFiberScale, zero_smul] using hzeroVector]

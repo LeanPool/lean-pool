@@ -138,7 +138,7 @@ lemma dim_pow (hf : Cost f) : Cost (fun u => f u ^ u.d) := by
   refine ⟨X * R, fun u => ?_⟩
   rw [Nat.cast_pow, eval₂_mul, eval₂_X]
   apply (pow_le_pow_left₀ (Nat.cast_nonneg _) (hR u) _).trans
-  rw [← Real.exp_nat_mul]
+  rw [← Real.exp_natCast_mul]
   exact Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right u.hd
     (natPolynomial_eval_nonneg R u.hp))
 

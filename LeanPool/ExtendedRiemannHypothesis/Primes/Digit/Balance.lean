@@ -72,7 +72,7 @@ public theorem exists_balanced_generator :
     fundamentalCone.smul_mem_of_mem hu (Real.exp_pos _).ne'
   have hnz : mixedEmbedding.norm z = 1 := by
     rw [mixedEmbedding.norm_smul, ← e, norm_unit_smul, hnx, abs_of_pos (Real.exp_pos _),
-      ← Real.exp_nat_mul, ← Real.exp_add, mul_neg, neg_add_cancel, Real.exp_zero]
+      ← Real.exp_natCast_mul, ← Real.exp_add, mul_neg, neg_add_cancel, Real.exp_zero]
   intro σ
   obtain ⟨σ', hσ'⟩ := exists_embedding_of_ringOfIntegers σ
   rw [← hσ' y]

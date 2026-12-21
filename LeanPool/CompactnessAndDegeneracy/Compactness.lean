@@ -1901,7 +1901,7 @@ section PointClass
 variable (K : Type*) [Field K]
 
 private def SymplecticPointRelated (p q : SymplecticPoint K) : Prop :=
-  p ≠ q ∧ ∃ L : SymplecticLine K, p.val ≤ L.1 ∧ q.1 ≤ L.1
+  p ≠ q ∧ ∃ L : SymplecticLine K, p.val ≤ L.val ∧ q.val ≤ L.val
 
 private lemma symplecticPointRelated_symm
     {p q : SymplecticPoint K}
@@ -1913,19 +1913,19 @@ private lemma symplecticPointRelated_symm
 private lemma symplecticPointRelated_iff_orthogonal
     (p q : SymplecticPoint K) :
     SymplecticPointRelated K p q ↔
-      p ≠ q ∧ p.1 ≤ SymplecticPointOrthogonal K q := by
+      p ≠ q ∧ p.val ≤ SymplecticPointOrthogonal K q := by
   constructor
   · rintro ⟨hpq, L, hpL, hqL⟩
     refine ⟨hpq, ?_⟩
     intro x hx
-    change ∀ y ∈ q.1, standardSymplecticForm K y x = 0
+    change ∀ y ∈ q.val, standardSymplecticForm K y x = 0
     intro y hy
-    exact L.2.2 y (hqL hy) x (hpL hx)
+    exact L.property.2 y (hqL hy) x (hpL hx)
   · rintro ⟨hpq, hporth⟩
-    let U : Submodule K (SymplecticVector K) := p.1 ⊔ q.1
+    let U : Submodule K (SymplecticVector K) := p.val ⊔ q.val
     have hdim : Module.finrank K U = 2 :=
       symplecticPoint_sup_finrank K hpq
-    have hqU : q.1 ≤ U := le_sup_right
+    have hqU : q.val ≤ U := le_sup_right
     have hUorth : U ≤ SymplecticPointOrthogonal K q :=
       sup_le hporth (symplecticPoint_le_orthogonal K q)
     exact ⟨hpq,
@@ -1970,7 +1970,7 @@ private lemma subdivisionPoint_pair_incidence
     (hcenter : copy (.inl (.inr center)) = .inl c) :
     ∃ L : SymplecticLine K,
       copy (.inr (base, center)) = .inr L ∧
-        p.1 ≤ L.1 ∧ c.1 ≤ L.1 := by
+        p.val ≤ L.val ∧ c.val ≤ L.val := by
   have hbaseadj := copy.toHom.map_rel
     (subdivisionGraph_base_pair_adj k base center)
   change (symplecticQuadrangle K).Adj
@@ -2107,7 +2107,7 @@ private lemma symplecticPointSpan_orthogonal_finrank
     {y z : SymplecticPoint K} (hyz : y ≠ z) :
     Module.finrank K
       ((standardSymplecticBilin K).orthogonal
-        (y.1 ⊔ z.1)) = 2 := by
+        (y.val ⊔ z.val)) = 2 := by
   rw [LinearMap.BilinForm.finrank_orthogonal
     (standardSymplecticBilin_nondegenerate K),
     symplecticPoint_sup_finrank K hyz]
@@ -2116,16 +2116,16 @@ private lemma symplecticPointSpan_orthogonal_finrank
 private lemma symplecticPoint_centers_span_orthogonal
     {y z c d : SymplecticPoint K}
     (hyz : y ≠ z) (hcd : c ≠ d)
-    (hcy : c.1 ≤ SymplecticPointOrthogonal K y)
-    (hcz : c.1 ≤ SymplecticPointOrthogonal K z)
-    (hdy : d.1 ≤ SymplecticPointOrthogonal K y)
-    (hdz : d.1 ≤ SymplecticPointOrthogonal K z) :
-    c.1 ⊔ d.1 =
-      (standardSymplecticBilin K).orthogonal (y.1 ⊔ z.1) := by
+    (hcy : c.val ≤ SymplecticPointOrthogonal K y)
+    (hcz : c.val ≤ SymplecticPointOrthogonal K z)
+    (hdy : d.val ≤ SymplecticPointOrthogonal K y)
+    (hdz : d.val ≤ SymplecticPointOrthogonal K z) :
+    c.val ⊔ d.val =
+      (standardSymplecticBilin K).orthogonal (y.val ⊔ z.val) := by
   apply Submodule.eq_of_le_of_finrank_eq
   · apply sup_le
     · intro w hw
-      change ∀ u ∈ y.1 ⊔ z.1,
+      change ∀ u ∈ y.val ⊔ z.val,
         standardSymplecticForm K u w = 0
       intro u hu
       obtain ⟨a, ha, b, hb, rfl⟩ := Submodule.mem_sup.mp hu
@@ -2139,7 +2139,7 @@ private lemma symplecticPoint_centers_span_orthogonal
         exact h
       rw [standardSymplecticForm_add_left, haorth, hborth, add_zero]
     · intro w hw
-      change ∀ u ∈ y.1 ⊔ z.1,
+      change ∀ u ∈ y.val ⊔ z.val,
         standardSymplecticForm K u w = 0
       intro u hu
       obtain ⟨a, ha, b, hb, rfl⟩ := Submodule.mem_sup.mp hu
@@ -2158,19 +2158,19 @@ private lemma symplecticPoint_centers_span_orthogonal
 private lemma symplecticPoint_mem_span_of_two_centers
     {x y z c d : SymplecticPoint K}
     (hyz : y ≠ z) (hcd : c ≠ d)
-    (hcx : c.1 ≤ SymplecticPointOrthogonal K x)
-    (hcy : c.1 ≤ SymplecticPointOrthogonal K y)
-    (hcz : c.1 ≤ SymplecticPointOrthogonal K z)
-    (hdx : d.1 ≤ SymplecticPointOrthogonal K x)
-    (hdy : d.1 ≤ SymplecticPointOrthogonal K y)
-    (hdz : d.1 ≤ SymplecticPointOrthogonal K z) :
-    x.1 ≤ y.1 ⊔ z.1 := by
+    (hcx : c.val ≤ SymplecticPointOrthogonal K x)
+    (hcy : c.val ≤ SymplecticPointOrthogonal K y)
+    (hcz : c.val ≤ SymplecticPointOrthogonal K z)
+    (hdx : d.val ≤ SymplecticPointOrthogonal K x)
+    (hdy : d.val ≤ SymplecticPointOrthogonal K y)
+    (hdz : d.val ≤ SymplecticPointOrthogonal K z) :
+    x.val ≤ y.val ⊔ z.val := by
   have hcenters := symplecticPoint_centers_span_orthogonal K
     hyz hcd hcy hcz hdy hdz
   have hxorth :
-      x.1 ≤ (standardSymplecticBilin K).orthogonal (c.1 ⊔ d.1) := by
+      x.val ≤ (standardSymplecticBilin K).orthogonal (c.val ⊔ d.val) := by
     intro w hw
-    change ∀ u ∈ c.1 ⊔ d.1,
+    change ∀ u ∈ c.val ⊔ d.val,
       standardSymplecticForm K u w = 0
     intro u hu
     obtain ⟨a, ha, b, hb, rfl⟩ := Submodule.mem_sup.mp hu
@@ -2209,7 +2209,7 @@ private theorem symplecticPoint_point_class_avoidance
     (hd'y : SymplecticPointRelated K d' y)
     (hd'z : SymplecticPointRelated K d' z) :
     ¬ SymplecticPointRelated K x x' := by
-  have hxspan : x.1 ≤ y.1 ⊔ z.1 :=
+  have hxspan : x.val ≤ y.val ⊔ z.val :=
     symplecticPoint_mem_span_of_two_centers K hyz hcd
       ((symplecticPointRelated_iff_orthogonal K c x).mp hcx).2
       ((symplecticPointRelated_iff_orthogonal K c y).mp hcy).2
@@ -2217,7 +2217,7 @@ private theorem symplecticPoint_point_class_avoidance
       ((symplecticPointRelated_iff_orthogonal K d x).mp hdx).2
       ((symplecticPointRelated_iff_orthogonal K d y).mp hdy).2
       ((symplecticPointRelated_iff_orthogonal K d z).mp hdz).2
-  have hx'span : x'.1 ≤ y.1 ⊔ z.1 :=
+  have hx'span : x'.val ≤ y.val ⊔ z.val :=
     symplecticPoint_mem_span_of_two_centers K hyz hc'd'
       ((symplecticPointRelated_iff_orthogonal K c' x').mp hc'x').2
       ((symplecticPointRelated_iff_orthogonal K c' y).mp hc'y).2
@@ -2227,11 +2227,11 @@ private theorem symplecticPoint_point_class_avoidance
       ((symplecticPointRelated_iff_orthogonal K d' z).mp hd'z).2
   intro hrelated
   obtain ⟨_, L, hxL, hx'L⟩ := hrelated
-  have hspan : x.1 ⊔ x'.1 = y.1 ⊔ z.1 := by
+  have hspan : x.val ⊔ x'.val = y.val ⊔ z.val := by
     apply Submodule.eq_of_le_of_finrank_eq (sup_le hxspan hx'span)
     rw [symplecticPoint_sup_finrank K hxx',
       symplecticPoint_sup_finrank K hyz]
-  have hyzL : y.1 ⊔ z.1 ≤ L.1 := by
+  have hyzL : y.val ⊔ z.val ≤ L.val := by
     rw [← hspan]
     exact sup_le hxL hx'L
   exact hyz_unrelated
@@ -2576,7 +2576,7 @@ private lemma subdivisionLine_pair_incidence
     (hcenter : copy (.inl (.inr center)) = .inr C) :
     ∃ p : SymplecticPoint K,
       copy (.inr (base, center)) = .inl p ∧
-        p.1 ≤ L.1 ∧ p.1 ≤ C.1 := by
+        p.val ≤ L.val ∧ p.val ≤ C.val := by
   have hbaseadj := copy.toHom.map_rel
     (subdivisionGraph_base_pair_adj k base center)
   change (symplecticQuadrangle K).Adj
@@ -2687,15 +2687,15 @@ private lemma subdivisionLine_bases_disjoint
     (hcenter : ∀ center : Fin k,
       copy (.inl (.inr center)) = .inr (C center))
     {i j : Fin 3} (hij : i ≠ j) (center : Fin k) :
-    Disjoint (L i).1 (L j).1 := by
+    Disjoint (L i).val (L j).val := by
   apply Submodule.disjoint_def.mpr
   intro x hxi hxj
   by_contra hx
   let p : SymplecticPoint K :=
     ⟨K ∙ x, finrank_span_singleton hx⟩
-  have hpLi : p.1 ≤ (L i).1 :=
+  have hpLi : p.val ≤ (L i).val :=
     (Submodule.span_le).mpr (by simpa only [Set.singleton_subset_iff, SetLike.mem_coe] using hxi)
-  have hpLj : p.1 ≤ (L j).1 :=
+  have hpLj : p.val ≤ (L j).val :=
     (Submodule.span_le).mpr (by simpa only [Set.singleton_subset_iff, SetLike.mem_coe] using hxj)
   obtain ⟨pi, hpairi, hpiLi, hpiC⟩ :=
     subdivisionLine_pair_incidence K copy (hbase i) (hcenter center)
@@ -2724,7 +2724,7 @@ private lemma subdivisionLine_bases_disjoint
     cases Sum.inl.inj hsource
   have hpjp : pj ≠ p := by
     intro heq
-    have hpjLi : pj.1 ≤ (L i).1 := by
+    have hpjLi : pj.val ≤ (L i).val := by
       simpa only [heq] using hpLi
     have hline : C center = L i :=
       symplecticLine_eq_of_points K hpipj
@@ -3374,7 +3374,7 @@ private lemma card_nonbacktrackingFourPath_lower
 private def nonbacktrackingFourPathPair
     (G : SimpleGraph V) {u : V}
     (path : NonbacktrackingFourPath G u) : V × V :=
-  (path.2.2.2.1, path.2.1.1)
+  (path.2.2.2.val, path.2.1.val)
 
 omit [Fintype V] [DecidableEq V] in
 private lemma nonbacktrackingFourPath_endpoint_ne
@@ -3541,12 +3541,12 @@ private def fourPathEndpointWitnessEquiv
       Σ v : UnrelatedFourPathEndpoint G u,
         CommonSecondNeighbor G u (v : V) where
   toFun pair :=
-    ⟨⟨pair.1.1, pair.2.1, pair.2.2.1⟩,
-      ⟨pair.1.2, pair.2.2.2.1, pair.2.2.2.2⟩⟩
+    ⟨⟨pair.val.1, pair.property.1, pair.property.2.1⟩,
+      ⟨pair.val.2, pair.property.2.2.1, pair.property.2.2.2⟩⟩
   invFun pair :=
     ⟨((pair.1 : V), (pair.2 : V)),
-      pair.1.2.1, pair.1.2.2,
-      pair.2.2.1, pair.2.2.2⟩
+      pair.1.property.1, pair.1.property.2,
+      pair.2.property.1, pair.2.property.2⟩
   left_inv pair := Subtype.ext rfl
   right_inv pair := by
     rcases pair with ⟨v, w⟩
@@ -3655,7 +3655,7 @@ private abbrev NonbacktrackingThreePath (G : SimpleGraph V) (u : V) :=
 private def nonbacktrackingThreePathEndpoint
     (G : SimpleGraph V) {u : V}
     (path : NonbacktrackingThreePath G u) : V :=
-  path.2.2.1
+  path.2.2.val
 
 private lemma card_nonbacktrackingThreePath_lower
     (G : SimpleGraph V) [DecidableRel G.Adj]
@@ -4026,7 +4026,7 @@ private noncomputable def fiberRepresentative
 
 private lemma fiberRepresentative_spec
     {α β : Type*} (g : α → β) (b : Set.range g) :
-    g (fiberRepresentative g b) = b.1 :=
+    g (fiberRepresentative g b) = b.val :=
   Classical.choose_spec b.property
 
 private noncomputable def kernelNormalForm
@@ -4063,7 +4063,7 @@ private lemma kernelNormalForm_idempotent
 private lemma kernelNormalForm_fixed
     {α β : Type*} (g : α → β)
     (u : Set.range (kernelNormalForm g)) :
-    kernelNormalForm g u.1 = u.1 := by
+    kernelNormalForm g u.val = u.val := by
   obtain ⟨x, hx⟩ := u.property
   rw [← hx]
   exact kernelNormalForm_idempotent g x
@@ -4073,42 +4073,42 @@ private noncomputable def kernelQuotientCopy
     (target : SimpleGraph β) (hom : source →g target) :
     SimpleGraph.Copy
       (quotientGraph source (kernelNormalForm hom)) target := by
-  refine ⟨⟨fun u => hom u.1, ?_⟩, ?_⟩
+  refine ⟨⟨fun u => hom u.val, ?_⟩, ?_⟩
   · intro u v hadj
     rcases (SimpleGraph.fromRel_adj
       (quotientRelation source (kernelNormalForm hom))
         u v).mp hadj with ⟨_, hforward | hbackward⟩
     · obtain ⟨x, y, hx, hy, hxy⟩ := hforward
-      have hu : hom u.1 = hom x := by
+      have hu : hom u.val = hom x := by
         calc
-          hom u.1 = hom (kernelNormalForm hom x) :=
+          hom u.val = hom (kernelNormalForm hom x) :=
             congrArg hom hx.symm
           _ = hom x := kernelNormalForm_spec hom x
-      have hv : hom v.1 = hom y := by
+      have hv : hom v.val = hom y := by
         calc
-          hom v.1 = hom (kernelNormalForm hom y) :=
+          hom v.val = hom (kernelNormalForm hom y) :=
             congrArg hom hy.symm
           _ = hom y := kernelNormalForm_spec hom y
-      change target.Adj (hom u.1) (hom v.1)
+      change target.Adj (hom u.val) (hom v.val)
       rw [hu, hv]
       exact hom.map_rel hxy
     · obtain ⟨x, y, hx, hy, hxy⟩ := hbackward
-      have hv : hom v.1 = hom x := by
+      have hv : hom v.val = hom x := by
         calc
-          hom v.1 = hom (kernelNormalForm hom x) :=
+          hom v.val = hom (kernelNormalForm hom x) :=
             congrArg hom hx.symm
           _ = hom x := kernelNormalForm_spec hom x
-      have hu : hom u.1 = hom y := by
+      have hu : hom u.val = hom y := by
         calc
-          hom u.1 = hom (kernelNormalForm hom y) :=
+          hom u.val = hom (kernelNormalForm hom y) :=
             congrArg hom hy.symm
           _ = hom y := kernelNormalForm_spec hom y
-      change target.Adj (hom u.1) (hom v.1)
+      change target.Adj (hom u.val) (hom v.val)
       rw [hu, hv]
       exact (hom.map_rel hxy).symm
   · intro u v huv
     apply Subtype.ext
-    have h := (kernelNormalForm_eq_iff hom u.1 v.1).mpr huv
+    have h := (kernelNormalForm_eq_iff hom u.val v.val).mpr huv
     rwa [kernelNormalForm_fixed hom u,
       kernelNormalForm_fixed hom v] at h
 

@@ -89,8 +89,8 @@ variable [assumptions : Assumptions.{u}]
 instance : Nonempty (Iio (succ κ).ord) := ⟨0,
   ord_zero ▸ (ord_lt_ord.mpr <| (aleph0_pos.trans hκ).trans (lt_succ κ))⟩
 
-theorem isSuccLimit_of_mem_S {α : S} : IsSuccLimit α.1 :=
-  one_lt_cof_iff.mp (one_lt_aleph0.trans_le (hS α α.2 ▸ hκ).le)
+theorem isSuccLimit_of_mem_S {α : S} : IsSuccLimit α.val :=
+  one_lt_cof_iff.mp (one_lt_aleph0.trans_le (hS α α.property ▸ hκ).le)
 
 theorem aleph0_lt_cof_Ϟ : ℵ₀ < Ϟ.cof :=
   hκ.trans ((lt_succ κ).trans hcof)
@@ -103,9 +103,9 @@ def f : (α : S) → Club α := fun _ ↦ Classical.choose <| exists_club_card i
 point in `S` that is an accumulation point of `E` by intersecting every `f α` with `E`. -/
 def restrict (E : Club Ϟ) : (α : S) → Club α := fun α ↦
   open Classical in
-  if h : IsAccPt α.1 E then
-    ⟨(f α).1 ∩ E,
-      IsClub.inter (hS α α.2 ▸ hκ) (f α).2 <| IsClub.isClub_of_isAcc (hSub α.2) E.2 h⟩
+  if h : IsAccPt α.val E then
+    ⟨(f α).carrier ∩ E,
+      IsClub.inter (hS α α.property ▸ hκ) (f α).isClub <| IsClub.isClub_of_isAcc (hSub α.property) E.isClub h⟩
   else univClub isSuccLimit_of_mem_S
 
 /-- The sequence of clubs `E_α` obtained by repeatedly choosing a club not guessed by the
@@ -115,23 +115,23 @@ def F : Iio (succ κ).ord → Club Ϟ := by
     Classical.choose <| exists_club_of_not_isClubGuessing _
       ((hCont <| restrict ⟨⋂ α, ih α, ?_⟩))
   apply IsClub.iInter_Iio aleph0_lt_cof_Ϟ
-  · exact (lt_ord.mp o.2).trans hcof
+  · exact (lt_ord.mp o.property).trans hcof
   · exact fun x ↦ (ih x).isClub
 
 /-- Prefix intersections of `F`. -/
 def F' : Iio (succ κ).ord → Club Ϟ := fun δ ↦ ⟨⋂ α : Iio δ, F α,
-  IsClub.iInter_Iio aleph0_lt_cof_Ϟ ((lt_ord.mp δ.2).trans hcof) fun x ↦ (F x).2⟩
+  IsClub.iInter_Iio aleph0_lt_cof_Ϟ ((lt_ord.mp δ.property).trans hcof) fun x ↦ (F x).isClub⟩
 
 /-- The intersection of all clubs `F α` for `α < succ κ`. -/
 def E : Club Ϟ := ⟨⋂ α : Iio (succ κ).ord, F α, by
-  apply IsClub.iInter_lift aleph0_lt_cof_Ϟ fun i ↦ (F i).2
+  apply IsClub.iInter_lift aleph0_lt_cof_Ϟ fun i ↦ (F i).isClub
   rw [Ordinal.cardinalMk_Iio, Cardinal.lift_lift, Cardinal.lift_lt, card_ord]
   exact hcof⟩
 
 /-- Since `E` is a club and `S` is stationary, there is some `α ∈ S ∩ E'`; this is one
 such witness. -/
 def α : assumptions.S := by
-  have : Set.Nonempty _ := hStat.inter_isClub (E.2.derivedSet aleph0_lt_cof_Ϟ)
+  have : Set.Nonempty _ := hStat.inter_isClub (E.isClub.derivedSet aleph0_lt_cof_Ϟ)
   exact ⟨Classical.choose this, (Classical.choose_spec this).1.1⟩
 
 theorem isAcc_α : IsAccPt α E := by
@@ -173,7 +173,7 @@ theorem restrict_ssubset_restrict {β γ : Iio (succ κ).ord} (h : β < γ) :
     restrict (F' γ) α ⊂ restrict (F' β) α := by
   apply LE.le.ssubset_of_ne
   · apply restrict_subset_restrict
-    · exact fun x hx s ⟨z, hz⟩ ↦ hx s ⟨⟨z.1, z.2.trans h⟩, hz⟩
+    · exact fun x hx s ⟨z, hz⟩ ↦ hx s ⟨⟨z.val, z.property.trans h⟩, hz⟩
     · exact isAcc_α_F' _
   · exact fun heq ↦ restrict_not_subset β (heq ▸ (restrict_subset h))
 
@@ -184,7 +184,7 @@ theorem contradiction : False := by
     have : #↑(f α).carrier = Cardinal.lift.{u + 1, u} κ := by
       unfold f
       generalize_proofs pf
-      exact (hS α α.2) ▸ Classical.choose_spec pf
+      exact (hS α α.property) ▸ Classical.choose_spec pf
     simp_all
   apply not_exists_ssubset_chain_lift (isSuccLimit_ord (hκ.trans (lt_succ κ)).le) this
   use fun x ↦ restrict (F' x) α
@@ -203,13 +203,13 @@ theorem exists_isClubGuessing_of_cof_uncountable {Ϟ : Ordinal} {κ : Cardinal} 
     inter_subset_right, (fun _ ⟨h, _⟩ ↦ hS _ h), ?_⟩
   · exact ClubGuessing.Assumptions.contradiction
   · intro f hf
-    let g : (α : S) → (Club α) := fun α ↦ if hα : α.1 ∈ (Iio Ϟ) then (f ⟨α.1, ⟨α.2, hα⟩⟩) else
-      univClub (one_lt_cof_iff.mp (one_lt_aleph0.trans_le (hS α α.2 ▸ hκ).le))
+    let g : (α : S) → (Club α) := fun α ↦ if hα : α.val ∈ (Iio Ϟ) then (f ⟨α.val, ⟨α.property, hα⟩⟩) else
+      univClub (one_lt_cof_iff.mp (one_lt_aleph0.trans_le (hS α α.property ▸ hκ).le))
     refine h g fun C ↦ ?_
-    obtain ⟨δ, hδ⟩ := hf ⟨C.1 ∩ Iio Ϟ, C.2.inter_Iio⟩
-    use ⟨δ.1, δ.2.1⟩
+    obtain ⟨δ, hδ⟩ := hf ⟨C.carrier ∩ Iio Ϟ, C.isClub.inter_Iio⟩
+    use ⟨δ.val, δ.property.1⟩
     unfold g
-    rw [dite_eq_left δ.2.2]
+    rw [dite_eq_left δ.property.2]
     exact hδ.trans inter_subset_left
 
 end Ordinal

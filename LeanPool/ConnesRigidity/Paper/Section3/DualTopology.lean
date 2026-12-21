@@ -218,7 +218,7 @@ theorem shearedLinear_eval (χ : CharacterSpace) (d : D) :
     Function.comp_apply, LinearMap.add_apply, LinearMap.coe_inr,
     PaperDualHaar.characterCoordinatesEquiv, AddEquiv.trans_apply,
     AddEquiv.coe_mk, AddHom.toFun_eq_coe, LinearMap.coe_toAddHom,
-    LinearEquiv.coe_coe, LinearEquiv.invFun_eq_symm, Equiv.coe_fn_mk]
+    LinearEquiv.coe_toLinearMap, LinearEquiv.invFun_eq_symm, Equiv.coe_fn_mk]
   have hchar :
       BinaryPontryaginDual.characterLinear (M := D)
           (Additive.toMul χ) (u, 0) +

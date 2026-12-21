@@ -52,6 +52,6 @@ theorem prime_class_no_trace {m q : ℕ} (hq : 1 < q) (hm : 0 < m) (cop : m.Copr
   apply exp_pivots_nonsingular (fun i => W i^m) _ (pivot_rotations_from_primes hq cop X W xn wp z
     zp gen test) ι _ (by positivity) a ha
   intro i
-  simp only [map_pow,ev,←Complex.ofReal_pow,Complex.ofReal_inj,←Real.exp_nat_mul]
+  simp only [map_pow,ev,←Complex.ofReal_pow,Complex.ofReal_inj,←Real.exp_natCast_mul]
   congr 1;ring
 end C179

@@ -92,7 +92,7 @@ theorem packedFactors_square_envelope {m : ℕ} (b : Fin m → ℝ) {c : ℝ} (h
     change Real.exp (2 * c * b i) *
       (Real.exp (-(2 * c) * x) * (1 + x ^ 2) ^ ((m + 1) * 2)) =
       (Real.exp (-c * (x - b i)) * (1 + x ^ 2) ^ (m + 1)) ^ 2
-    rw [← mul_assoc, ← Real.exp_add, mul_pow, ← pow_mul, ← Real.exp_nat_mul]
+    rw [← mul_assoc, ← Real.exp_add, mul_pow, ← pow_mul, ← Real.exp_natCast_mul]
     congr 2
     push_cast
     ring

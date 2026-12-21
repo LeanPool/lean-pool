@@ -100,7 +100,7 @@ theorem solution
           rw [← IsScalarTower.algebraMap_apply K F F', IsScalarTower.algebraMap_apply K K' F']
           exact IntermediateField.algebraMap_mem Kt' _
         · exact mem_adjoin_simple_self K' t'
-      exact hle a.2
+      exact hle a.property
     let σ : Kt →+* Kt' :=
       ((algebraMap F F').comp (algebraMap Kt F)).codRestrict Kt'.toSubring hmem
     have hσF' : (algebraMap Kt' F').comp σ = (algebraMap F F').comp (algebraMap Kt F) :=

@@ -2292,30 +2292,30 @@ private theorem geodesic_splitRotate_component_counts {n : ℕ}
     by_cases hi : i.val < k.val
     · have hinv : (e₁.symm i).val = ⟨i.val, by omega⟩ := by
         change (if h : i.val < k.val then
-        (⟨⟨i.val, by omega⟩, Or.inl h⟩ : {x // p x}) else last1).1 = _
+        (⟨⟨i.val, by omega⟩, Or.inl h⟩ : {x // p x}) else last1).val = _
         rw [dite_eq_left hi]
-      have hne_last : (e₁.symm i).1 ≠ last := by
+      have hne_last : (e₁.symm i).val ≠ last := by
         rw [hinv]; intro h; have := congrArg Fin.val h; simp [last] at this; omega
-      have hαi := hα_apply (e₁.symm i).1
+      have hαi := hα_apply (e₁.symm i).val
       rw [dite_eq_right hne_last] at hαi
       rw [finRotate_apply_of_lt i hi]
       by_cases hi1 : i.val + 1 = k.val
-      · have hαi' : (α₁ (e₁.symm i)).1 = last := by
-          change α (e₁.symm i).1 = last
+      · have hαi' : (α₁ (e₁.symm i)).val = last := by
+          change α (e₁.symm i).val = last
           rw [hαi, dite_eq_left (by rw [hinv]; exact hi1)]
-        have hnot : ¬ (α₁ (e₁.symm i)).1.val < k.val := by rw [hαi']; simp [last]; omega
-        change (if h : (α₁ (e₁.symm i)).1.val < k.val then _ else Fin.last k.val).val = _
+        have hnot : ¬ (α₁ (e₁.symm i)).val.val < k.val := by rw [hαi']; simp [last]; omega
+        change (if h : (α₁ (e₁.symm i)).val.val < k.val then _ else Fin.last k.val).val = _
         rw [dite_eq_right hnot]; simp [hi1]
       · have hne_n : i.val + 1 ≠ n := by omega
-        have hαi' : (α₁ (e₁.symm i)).1 = ⟨i.val + 1, by omega⟩ := by
-          change α (e₁.symm i).1 = _
+        have hαi' : (α₁ (e₁.symm i)).val = ⟨i.val + 1, by omega⟩ := by
+          change α (e₁.symm i).val = _
           rw [hαi, dite_eq_right (by rw [hinv]; exact hi1),
           dite_eq_right (by rw [hinv]; exact hne_n)]
           exact Fin.ext (by dsimp only; rw [hinv])
-        have hlt' : (α₁ (e₁.symm i)).1.val < k.val := by
-          have hv : (α₁ (e₁.symm i)).1.val = i.val + 1 := congrArg Fin.val hαi'
+        have hlt' : (α₁ (e₁.symm i)).val.val < k.val := by
+          have hv : (α₁ (e₁.symm i)).val.val = i.val + 1 := congrArg Fin.val hαi'
           omega
-        change (if h : (α₁ (e₁.symm i)).1.val < k.val then _ else Fin.last k.val).val = _
+        change (if h : (α₁ (e₁.symm i)).val.val < k.val then _ else Fin.last k.val).val = _
         rw [dite_eq_left hlt']
         dsimp only
         exact congrArg Fin.val hαi'
@@ -2325,19 +2325,19 @@ private theorem geodesic_splitRotate_component_counts {n : ℕ}
         change (if h : (Fin.last k.val).val < k.val then _ else last1) = last1
         exact dite_eq_right (by simp)
       rw [hinv, finRotate_last]
-      have hαl : (α₁ last1).1 = if k.val = 0 then last else ⟨0, Nat.succ_pos n⟩ := by
+      have hαl : (α₁ last1).val = if k.val = 0 then last else ⟨0, Nat.succ_pos n⟩ := by
         change α last = _
         rw [hα_apply last, dite_eq_left rfl]
       by_cases hk0 : k.val = 0
-      · have hnot : ¬ (α₁ last1).1.val < k.val := by omega
-        change (if h : (α₁ last1).1.val < k.val then _ else Fin.last k.val).val = _
+      · have hnot : ¬ (α₁ last1).val.val < k.val := by omega
+        change (if h : (α₁ last1).val.val < k.val then _ else Fin.last k.val).val = _
         rw [dite_eq_right hnot]; simp [hk0]
-      · have hαl0 : (α₁ last1).1.val = 0 := by
+      · have hαl0 : (α₁ last1).val.val = 0 := by
           have := congrArg Fin.val hαl
           rw [ite_eq_right hk0] at this
           exact this
-        have hlt' : (α₁ last1).1.val < k.val := by omega
-        change (if h : (α₁ last1).1.val < k.val then _ else Fin.last k.val).val = _
+        have hlt' : (α₁ last1).val.val < k.val := by omega
+        change (if h : (α₁ last1).val.val < k.val then _ else Fin.last k.val).val = _
         rw [dite_eq_left hlt']
         exact hαl0
   have hcard1 : ((geodesicSet α₁).filter (fun τ₁ => τ₁ last1 = last1)).card = catalan k.val := by
@@ -2396,27 +2396,27 @@ private theorem geodesic_splitRotate_component_counts {n : ℕ}
   have he₂_conj : e₂.permCongr α₂ = finRotate (n - k.val) := by
     ext i
     rw [Equiv.permCongr_apply, finRotate_apply_val]
-    have hinv : (e₂.symm i).1 = ⟨i.val + k.val, by omega⟩ := rfl
-    have hne_last : (e₂.symm i).1 ≠ last := fun h => (e₂.symm i).2 (Or.inr h)
-    have hαi := hα_apply (e₂.symm i).1
+    have hinv : (e₂.symm i).val = ⟨i.val + k.val, by omega⟩ := rfl
+    have hne_last : (e₂.symm i).val ≠ last := fun h => (e₂.symm i).property (Or.inr h)
+    have hαi := hα_apply (e₂.symm i).val
     rw [dite_eq_right hne_last] at hαi
-    have hne_k : (e₂.symm i).1.val + 1 ≠ k.val := by rw [hinv]; dsimp; omega
+    have hne_k : (e₂.symm i).val.val + 1 ≠ k.val := by rw [hinv]; dsimp; omega
     rw [dite_eq_right hne_k] at hαi
     by_cases hin : (i.val + k.val) + 1 = n
-    · have hαi' : (α₂ (e₂.symm i)).1 = k := by
-        change α (e₂.symm i).1 = k
+    · have hαi' : (α₂ (e₂.symm i)).val = k := by
+        change α (e₂.symm i).val = k
         rw [hαi, dite_eq_left (by rw [hinv]; exact hin)]
       have hlhs : (e₂ (α₂ (e₂.symm i))).val = 0 := by
-        change (α₂ (e₂.symm i)).1.val - k.val = 0
+        change (α₂ (e₂.symm i)).val.val - k.val = 0
         rw [hαi']; omega
       have hi_eq : i.val + 1 = n - k.val := by omega
       rw [hlhs, ite_eq_left hi_eq]
-    · have hαi' : (α₂ (e₂.symm i)).1 = ⟨(i.val + k.val) + 1, by omega⟩ := by
-        change α (e₂.symm i).1 = _
+    · have hαi' : (α₂ (e₂.symm i)).val = ⟨(i.val + k.val) + 1, by omega⟩ := by
+        change α (e₂.symm i).val = _
         rw [hαi, dite_eq_right (by rw [hinv]; exact hin)]
         exact Fin.ext (by dsimp only; rw [hinv])
       have hlhs : (e₂ (α₂ (e₂.symm i))).val = i.val + 1 := by
-        change (α₂ (e₂.symm i)).1.val - k.val = i.val + 1
+        change (α₂ (e₂.symm i)).val.val - k.val = i.val + 1
         rw [hαi']; dsimp only; omega
       have hi_ne : i.val + 1 ≠ n - k.val := by omega
       rw [hlhs, ite_eq_right hi_ne]
@@ -2647,9 +2647,9 @@ theorem card_geodesic_eq_prod_catalan.{u} {α : Type u} [Fintype α] [DecidableE
                Quotient (Equiv.Perm.SameCycle.setoid γ₂) ≃
                Quotient (Equiv.Perm.SameCycle.setoid γ) :=
         { toFun := Sum.elim
-            (Quotient.lift (fun x => Quotient.mk _ x.1)
+            (Quotient.lift (fun x => Quotient.mk _ x.val)
               (fun _ _ h => Quotient.sound (Equiv.Perm.sameCycle_subtypePerm.mp h)))
-            (Quotient.lift (fun x => Quotient.mk _ x.1)
+            (Quotient.lift (fun x => Quotient.mk _ x.val)
               (fun _ _ h => Quotient.sound (Equiv.Perm.sameCycle_subtypePerm.mp h)))
           invFun := Quotient.lift (fun x =>
               if hx : p x then Sum.inl (Quotient.mk _ ⟨x, hx⟩)
@@ -2664,7 +2664,7 @@ theorem card_geodesic_eq_prod_catalan.{u} {α : Type u} [Fintype α] [DecidableE
                   congr 1; exact Quotient.sound (Equiv.Perm.sameCycle_subtypePerm.mpr hxy))
           left_inv := fun s => by
             rcases s with q | q <;> induction q using Quotient.inductionOn with
-            | h x => simp [x.2]
+            | h x => simp [x.property]
           right_inv := fun q => by
             induction q using Quotient.inductionOn with
             | h x => by_cases hx : p x <;> simp [hx] }
@@ -2687,9 +2687,9 @@ theorem card_geodesic_eq_prod_catalan.{u} {α : Type u} [Fintype α] [DecidableE
               refine Fintype.card_congr ?_
               exact
                 { toFun := fun ⟨x, hx⟩ =>
-                    ⟨x.1, Quotient.sound (Equiv.Perm.sameCycle_subtypePerm.mp (Quotient.exact hx))⟩
+                    ⟨x.val, Quotient.sound (Equiv.Perm.sameCycle_subtypePerm.mp (Quotient.exact hx))⟩
                   invFun := fun ⟨x, hx⟩ =>
-                    ⟨⟨x, a.2.trans (Quotient.exact hx).symm⟩,
+                    ⟨⟨x, a.property.trans (Quotient.exact hx).symm⟩,
                      Quotient.sound (Equiv.Perm.sameCycle_subtypePerm.mpr (Quotient.exact hx))⟩
                   left_inv := fun _ => rfl
                   right_inv := fun _ => rfl }
@@ -2700,9 +2700,9 @@ theorem card_geodesic_eq_prod_catalan.{u} {α : Type u} [Fintype α] [DecidableE
               refine Fintype.card_congr ?_
               exact
                 { toFun := fun ⟨x, hx⟩ =>
-                    ⟨x.1, Quotient.sound (Equiv.Perm.sameCycle_subtypePerm.mp (Quotient.exact hx))⟩
+                    ⟨x.val, Quotient.sound (Equiv.Perm.sameCycle_subtypePerm.mp (Quotient.exact hx))⟩
                   invFun := fun ⟨x, hx⟩ =>
-                    ⟨⟨x, fun hpx => a.2 (hpx.trans (Quotient.exact hx))⟩,
+                    ⟨⟨x, fun hpx => a.property (hpx.trans (Quotient.exact hx))⟩,
                      Quotient.sound (Equiv.Perm.sameCycle_subtypePerm.mpr (Quotient.exact hx))⟩
                   left_inv := fun _ => rfl
                   right_inv := fun _ => rfl })

@@ -51,7 +51,7 @@ theorem probability_natMoment_le_of_higher
     _ = eLpNorm' f (p : ℝ) P ^ p := by
       simpa only [ENNReal.rpow_natCast] using
         (lintegral_rpow_eNorm_eq_rpow_eLpNorm' (f := f) (μ := P) hpR)
-    _ ≤ _ := ENNReal.pow_le_pow_left hroot
+    _ ≤ _ := pow_le_pow_left hroot
 
 private theorem global_source_deterministic_moment
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
@@ -61,7 +61,7 @@ private theorem global_source_deterministic_moment
     rw [Real.eNorm_eq_ofReal_abs]
     exact ENNReal.ofReal_le_ofReal (h ω)
   simpa only [lintegral_const, measure_univ, mul_one] using
-    lintegral_mono (μ := P) (fun ω => ENNReal.pow_le_pow_left (he ω) (n := p))
+    lintegral_mono (μ := P) (fun ω => pow_le_pow_left (he ω) (n := p))
 
 variable {ι E Ω : Type*} [Fintype ι] [DecidableEq ι]
   [MeasurableSpace E] [MeasurableSpace Ω] {μ : Measure E} {P : Measure Ω}

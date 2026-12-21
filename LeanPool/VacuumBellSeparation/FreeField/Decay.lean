@@ -32,18 +32,18 @@ open scoped InnerProductSpace ComplexConjugate
 
 namespace VacuumBellSeparation
 
-theorem differentiable_testFunction (F : RealTestFunction) : Differentiable ℝ F.1 := by
-  exact (contDiff_infty_iff_fderiv.1 F.2.1).1
+theorem differentiable_testFunction (F : RealTestFunction) : Differentiable ℝ F.val := by
+  exact (contDiff_infty_iff_fderiv.1 F.property.1).1
 
 /-- The spatial directional derivative `∂_v F` of a real test function, again a test function. -/
 noncomputable def spatialDeriv (F : RealTestFunction) (v : EuclideanSpace ℝ (Fin 3)) :
     RealTestFunction :=
-  ⟨fun x => fderiv ℝ F.1 x ((0 : ℝ), v),
-    (contDiff_infty_iff_fderiv.1 F.2.1).2.clm_apply contDiff_const,
-    F.2.2.fderiv_apply ℝ ((0 : ℝ), v)⟩
+  ⟨fun x => fderiv ℝ F.val x ((0 : ℝ), v),
+    (contDiff_infty_iff_fderiv.1 F.property.1).2.clm_apply contDiff_const,
+    F.property.2.fderiv_apply ℝ ((0 : ℝ), v)⟩
 
 theorem spatialDeriv_apply (F : RealTestFunction) (v : EuclideanSpace ℝ (Fin 3))
-    (x : Spacetime) : (spatialDeriv F v).1 x = fderiv ℝ F.1 x ((0 : ℝ), v) := rfl
+    (x : Spacetime) : (spatialDeriv F v).val x = fderiv ℝ F.val x ((0 : ℝ), v) := rfl
 
 /-- The phase `x ↦ i (ω_m(𝐩) x⁰ - ⟪𝐩, 𝐱⟫)` of the plane wave, as a real-linear map. -/
 noncomputable def phaseCLM (m : ℝ) (p : EuclideanSpace ℝ (Fin 3)) : Spacetime →L[ℝ] ℂ :=
@@ -61,8 +61,8 @@ theorem oneParticle_spatialDeriv (m : ℝ) (F : RealTestFunction)
     oneParticle m (spatialDeriv F v) p = Complex.I * (⟪p, v⟫_ℝ : ℂ) * oneParticle m F p := by
   have hD0 : phaseCLM m p ((0 : ℝ), v) = -(Complex.I * (⟪p, v⟫_ℝ : ℂ)) := by
     simp [phaseCLM_apply]
-  have hg : ∀ x : Spacetime, HasFDerivAt (fun y => ((F.1 y : ℝ) : ℂ))
-      (Complex.ofRealCLM.comp (fderiv ℝ F.1 x)) x := fun x =>
+  have hg : ∀ x : Spacetime, HasFDerivAt (fun y => ((F.val y : ℝ) : ℂ))
+      (Complex.ofRealCLM.comp (fderiv ℝ F.val x)) x := fun x =>
     Complex.ofRealCLM.hasFDerivAt.comp x ((differentiable_testFunction F x).hasFDerivAt)
   have he : ∀ x : Spacetime, HasFDerivAt (fun y => Complex.exp (phaseCLM m p y))
       (Complex.exp (phaseCLM m p x) • phaseCLM m p) x := fun x =>
@@ -73,54 +73,54 @@ theorem oneParticle_spatialDeriv (m : ℝ) (F : RealTestFunction)
     intro x
     rw [(he x).fderiv, smul_apply, hD0, smul_eq_mul]
     ring
-  have hgd : ∀ x : Spacetime, fderiv ℝ (fun y => ((F.1 y : ℝ) : ℂ)) x ((0 : ℝ), v) =
-      (((spatialDeriv F v).1 x : ℝ) : ℂ) := by
+  have hgd : ∀ x : Spacetime, fderiv ℝ (fun y => ((F.val y : ℝ) : ℂ)) x ((0 : ℝ), v) =
+      (((spatialDeriv F v).val x : ℝ) : ℂ) := by
     intro x
     rw [(hg x).fderiv]
     rfl
   have hfun1 : (fun x : Spacetime =>
-      fderiv ℝ (fun y => Complex.exp (phaseCLM m p y)) x ((0 : ℝ), v) * ((F.1 x : ℝ) : ℂ)) =
+      fderiv ℝ (fun y => Complex.exp (phaseCLM m p y)) x ((0 : ℝ), v) * ((F.val x : ℝ) : ℂ)) =
       fun x => -(Complex.I * (⟪p, v⟫_ℝ : ℂ)) * oneParticleIntegrand m F p x := by
     funext x
     rw [hfd]
     simp only [oneParticleIntegrand, phaseCLM_apply]
     ring
   have hfun2 : (fun x : Spacetime =>
-      Complex.exp (phaseCLM m p x) * fderiv ℝ (fun y => ((F.1 y : ℝ) : ℂ)) x ((0 : ℝ), v)) =
+      Complex.exp (phaseCLM m p x) * fderiv ℝ (fun y => ((F.val y : ℝ) : ℂ)) x ((0 : ℝ), v)) =
       oneParticleIntegrand m (spatialDeriv F v) p := by
     funext x
     rw [hgd]
     simp only [oneParticleIntegrand, phaseCLM_apply]
-  have hfun3 : (fun x : Spacetime => Complex.exp (phaseCLM m p x) * ((F.1 x : ℝ) : ℂ)) =
+  have hfun3 : (fun x : Spacetime => Complex.exp (phaseCLM m p x) * ((F.val x : ℝ) : ℂ)) =
       oneParticleIntegrand m F p := by
     funext x
     simp only [oneParticleIntegrand, phaseCLM_apply]
   have hint1 : MeasureTheory.Integrable (fun x : Spacetime =>
-      fderiv ℝ (fun y => Complex.exp (phaseCLM m p y)) x ((0 : ℝ), v) * ((F.1 x : ℝ) : ℂ)) := by
+      fderiv ℝ (fun y => Complex.exp (phaseCLM m p y)) x ((0 : ℝ), v) * ((F.val x : ℝ) : ℂ)) := by
     rw [hfun1]
     exact (integrable_oneParticleIntegrand m F p).const_mul _
   have hint2 : MeasureTheory.Integrable (fun x : Spacetime =>
-      Complex.exp (phaseCLM m p x) * fderiv ℝ (fun y => ((F.1 y : ℝ) : ℂ)) x ((0 : ℝ), v)) := by
+      Complex.exp (phaseCLM m p x) * fderiv ℝ (fun y => ((F.val y : ℝ) : ℂ)) x ((0 : ℝ), v)) := by
     rw [hfun2]
     exact integrable_oneParticleIntegrand m (spatialDeriv F v) p
   have hint3 : MeasureTheory.Integrable
-      (fun x : Spacetime => Complex.exp (phaseCLM m p x) * ((F.1 x : ℝ) : ℂ)) := by
+      (fun x : Spacetime => Complex.exp (phaseCLM m p x) * ((F.val x : ℝ) : ℂ)) := by
     rw [hfun3]
     exact integrable_oneParticleIntegrand m F p
   have : (MeasureTheory.volume : MeasureTheory.Measure Spacetime).IsAddHaarMeasure :=
     MeasureTheory.Measure.prod.instIsAddHaarMeasure _ _
   have key : ∫ x : Spacetime,
-      Complex.exp (phaseCLM m p x) * fderiv ℝ (fun y => ((F.1 y : ℝ) : ℂ)) x ((0 : ℝ), v) =
+      Complex.exp (phaseCLM m p x) * fderiv ℝ (fun y => ((F.val y : ℝ) : ℂ)) x ((0 : ℝ), v) =
       - ∫ x : Spacetime,
-        fderiv ℝ (fun y => Complex.exp (phaseCLM m p y)) x ((0 : ℝ), v) * ((F.1 x : ℝ) : ℂ) :=
+        fderiv ℝ (fun y => Complex.exp (phaseCLM m p y)) x ((0 : ℝ), v) * ((F.val x : ℝ) : ℂ) :=
     integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable hint1 hint2 hint3
       (fun x _ => (he x).differentiableAt) (fun x _ => (hg x).differentiableAt)
   calc oneParticle m (spatialDeriv F v) p
       = ∫ x : Spacetime,
-          Complex.exp (phaseCLM m p x) * fderiv ℝ (fun y => ((F.1 y : ℝ) : ℂ)) x ((0 : ℝ), v) := by
+          Complex.exp (phaseCLM m p x) * fderiv ℝ (fun y => ((F.val y : ℝ) : ℂ)) x ((0 : ℝ), v) := by
         rw [oneParticle_eq_integral, hfun2]
     _ = - ∫ x : Spacetime,
-          fderiv ℝ (fun y => Complex.exp (phaseCLM m p y)) x ((0 : ℝ), v) * ((F.1 x : ℝ) : ℂ) :=
+          fderiv ℝ (fun y => Complex.exp (phaseCLM m p y)) x ((0 : ℝ), v) * ((F.val x : ℝ) : ℂ) :=
         key
     _ = - ∫ x : Spacetime, -(Complex.I * (⟪p, v⟫_ℝ : ℂ)) * oneParticleIntegrand m F p x := by
         rw [hfun1]
@@ -148,20 +148,20 @@ theorem oneParticle_spatialDeriv2 (m : ℝ) (F : RealTestFunction) (j : Fin 3)
 /-- Decay of the one-particle wave function: `|κ_m F(𝐩)| ≤ C / (1 + |𝐩|²)`. -/
 theorem norm_oneParticle_le_div (m : ℝ) (F : RealTestFunction) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ p, ‖oneParticle m F p‖ ≤ C / (1 + ‖p‖ ^ 2) := by
-  refine ⟨(∫ x, |F.1 x|) + ∑ j : Fin 3, ∫ x, |(spatialDeriv2 F j).1 x|, ?_, ?_⟩
+  refine ⟨(∫ x, |F.val x|) + ∑ j : Fin 3, ∫ x, |(spatialDeriv2 F j).val x|, ?_, ?_⟩
   · exact add_nonneg (MeasureTheory.integral_nonneg fun x => abs_nonneg _)
       (Finset.sum_nonneg fun j _ => MeasureTheory.integral_nonneg fun x => abs_nonneg _)
   · intro p
     rw [le_div_iff₀ (by positivity)]
     have h1 : ∀ j : Fin 3, (p j) ^ 2 * ‖oneParticle m F p‖ ≤
-        ∫ x, |(spatialDeriv2 F j).1 x| := by
+        ∫ x, |(spatialDeriv2 F j).val x| := by
       intro j
       have h := norm_oneParticle_le m (spatialDeriv2 F j) p
       rw [oneParticle_spatialDeriv2, norm_mul, norm_neg, norm_pow, Complex.norm_real,
         Real.norm_eq_abs, sq_abs] at h
       exact h
     have h2 : ‖p‖ ^ 2 * ‖oneParticle m F p‖ ≤
-        ∑ j : Fin 3, ∫ x, |(spatialDeriv2 F j).1 x| := by
+        ∑ j : Fin 3, ∫ x, |(spatialDeriv2 F j).val x| := by
       rw [EuclideanSpace.real_norm_sq_eq, Finset.sum_mul]
       exact Finset.sum_le_sum fun j _ => h1 j
     have h0 := norm_oneParticle_le m F p
@@ -183,16 +183,16 @@ theorem le_dispersion {m : ℝ} (hm : 0 ≤ m) (p : EuclideanSpace ℝ (Fin 3)) 
 theorem continuous_oneParticle (m : ℝ) (F : RealTestFunction) :
     Continuous (oneParticle m F) := by
   change Continuous fun p => ∫ x, oneParticleIntegrand m F p x
-  refine MeasureTheory.continuous_of_dominated (bound := fun x => |F.1 x|)
+  refine MeasureTheory.continuous_of_dominated (bound := fun x => |F.val x|)
     (fun p => (integrable_oneParticleIntegrand m F p).aestronglyMeasurable) ?_ ?_ ?_
   · intro p
     refine Filter.Eventually.of_forall fun x => le_of_eq ?_
     simp only [oneParticleIntegrand, norm_mul, Complex.norm_exp_I_mul_ofReal, one_mul,
       Complex.norm_real, Real.norm_eq_abs]
-  · exact ((continuous_testFunction F).integrable_of_hasCompactSupport F.2.2).abs
+  · exact ((continuous_testFunction F).integrable_of_hasCompactSupport F.property.2).abs
   · refine Filter.Eventually.of_forall fun x => ?_
     change Continuous fun p : EuclideanSpace ℝ (Fin 3) =>
-      Complex.exp (Complex.I * ((dispersion m p * x.1 - ⟪p, x.2⟫_ℝ : ℝ) : ℂ)) * ((F.1 x : ℝ) : ℂ)
+      Complex.exp (Complex.I * ((dispersion m p * x.1 - ⟪p, x.2⟫_ℝ : ℝ) : ℂ)) * ((F.val x : ℝ) : ℂ)
     exact (Complex.continuous_exp.comp (continuous_const.mul (Complex.continuous_ofReal.comp
       (((continuous_dispersion m).mul continuous_const).sub
         (continuous_id.inner continuous_const))))).mul continuous_const

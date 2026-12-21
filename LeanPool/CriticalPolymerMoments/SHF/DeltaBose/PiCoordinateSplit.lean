@@ -35,13 +35,13 @@ noncomputable def insertCoordinate {ι : Type*} [DecidableEq ι] (j : ι)
 /-- Inserting a coordinate leaves every other coordinate unchanged. -/
 @[simp] theorem insertCoordinate_other {ι : Type*} [DecidableEq ι] (j : ι)
     (v : {i : ι // i ≠ j} → Plane) (q : Plane) (i : {i : ι // i ≠ j}) :
-    insertCoordinate j v q i.1 = v i := by
-  simp only [insertCoordinate, i.2, dite_false]
+    insertCoordinate j v q i.val = v i := by
+  simp only [insertCoordinate, i.property, dite_false]
 
 /-- The equality-coordinate subspace has a canonical one-point index type. -/
 @[instance_reducible] noncomputable def coordinateEqUnique {ι : Type*} (j : ι) :
     Unique {i : ι // i = j} :=
-  ⟨⟨j, rfl⟩, fun i => Subtype.ext i.2⟩
+  ⟨⟨j, rfl⟩, fun i => Subtype.ext i.property⟩
 
 /-- Identify the equality-coordinate product with its one planar coordinate. -/
 noncomputable def coordinateEqEquiv {ι : Type*} (j : ι) :
@@ -50,7 +50,7 @@ noncomputable def coordinateEqEquiv {ι : Type*} (j : ι) :
   invFun q _ := q
   left_inv f := by
     funext i
-    have hi : i = ⟨j, rfl⟩ := Subtype.ext i.2
+    have hi : i = ⟨j, rfl⟩ := Subtype.ext i.property
     rw [hi]
   right_inv _ := rfl
   measurable_toFun := by
@@ -72,10 +72,10 @@ noncomputable def splitCoordinate {ι : Type*} [DecidableEq ι] (j : ι) :
 /-- Splitting a configuration separates the distinguished coordinate from the remaining coordinates.
 -/
 @[simp] theorem splitCoordinate_apply {ι : Type*} [DecidableEq ι] (j : ι)
-    (x : ι → Plane) : splitCoordinate j x = (fun i => x i.1, x j) := by
-  change (fun i : {i : ι // i ≠ j} => x i.1,
-    coordinateEqEquiv j (fun i : {i : ι // i = j} => x i.1)) =
-    (fun i : {i : ι // i ≠ j} => x i.1, x j)
+    (x : ι → Plane) : splitCoordinate j x = (fun i => x i.val, x j) := by
+  change (fun i : {i : ι // i ≠ j} => x i.val,
+    coordinateEqEquiv j (fun i : {i : ι // i = j} => x i.val)) =
+    (fun i : {i : ι // i ≠ j} => x i.val, x j)
   apply Prod.ext
   · rfl
   · rfl
@@ -88,7 +88,7 @@ theorem splitCoordinate_symm_apply {ι : Type*} [DecidableEq ι] (j : ι)
   rw [MeasurableEquiv.apply_symm_apply, splitCoordinate_apply]
   apply Prod.ext
   · funext i
-    simp [insertCoordinate, i.2]
+    simp [insertCoordinate, i.property]
   · simp [insertCoordinate]
 
 /-- Splitting one coordinate preserves the ordinary product volumes exactly. -/
@@ -162,7 +162,7 @@ theorem lintegral_splitCoordinate {ι : Type*} [Fintype ι] [DecidableEq ι] (j 
 
 /-- Product decomposition compatible with the selected-coordinate disintegration. -/
 theorem prod_splitCoordinate {ι M : Type*} [Fintype ι] [DecidableEq ι] [CommMonoid M]
-    (j : ι) (f : ι → M) : (∏ i, f i) = f j * ∏ i : {i : ι // i ≠ j}, f i.1 := by
+    (j : ι) (f : ι → M) : (∏ i, f i) = f j * ∏ i : {i : ι // i ≠ j}, f i.val := by
   rw [← Finset.mul_prod_erase Finset.univ f (Finset.mem_univ j)]
   congr 1
   exact Finset.prod_subtype _ (by simp) f

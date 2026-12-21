@@ -502,22 +502,22 @@ theorem card_tail_slice {K : Type} [Field K] [Fintype K] {n k d r s : ℕ}
             inf_eq_left.mpr (Submodule.comap_mono h1),
             by rw [finrank_comap_subtype h2, hU₀_dim, h3]; omega⟩
         invFun := fun ⟨J, h1, _, h3⟩ =>
-          ⟨J.map X.1.subtype,
+          ⟨J.map X.val.subtype,
             by
-              have hm : U₀.map X.1.subtype ≤ J.map X.1.subtype := Submodule.map_mono h1
+              have hm : U₀.map X.val.subtype ≤ J.map X.val.subtype := Submodule.map_mono h1
               rwa [Submodule.map_comap_eq, Submodule.range_subtype,
                 inf_eq_right.mpr inf_le_right] at hm,
             by
               intro y hy
               rcases Submodule.mem_map.mp hy with ⟨x, _, rfl⟩
-              exact x.2,
+              exact x.property,
             by
-              have heq : (J.map X.1.subtype).comap X.1.subtype = J :=
+              have heq : (J.map X.val.subtype).comap X.val.subtype = J :=
                 Submodule.comap_map_eq_of_injective Subtype.val_injective J
-              have hle : J.map X.1.subtype ≤ X.1 := by
+              have hle : J.map X.val.subtype ≤ X.val := by
                 intro y hy
                 rcases Submodule.mem_map.mp hy with ⟨x, _, rfl⟩
-                exact x.2
+                exact x.property
               have hdim := finrank_comap_subtype hle
               rw [heq] at hdim
               rw [← hdim, h3, hU₀_dim]
@@ -532,46 +532,46 @@ theorem card_tail_slice {K : Type} [Field K] [Fintype K] {n k d r s : ℕ}
           exact Submodule.comap_map_eq_of_injective Subtype.val_injective J }
     rw [Nat.card_congr eI]
     have h := card_extSubspaces U₀ U₀ le_rfl (s - r) (by
-      rw [hU₀_dim, X.2]; omega)
-    simpa [hU₀_dim, X.2] using h
+      rw [hU₀_dim, X.property]; omega)
+    simpa [hU₀_dim, X.property] using h
   by_cases hsm : s ≤ k - d + r
   · have hfiber : ∀ I : InterType,
-        Nat.card { Y : SubspaceOfDim K n k // A.1 ≤ Y.1 ∧ X.1 ⊓ Y.1 = I.1 } =
+        Nat.card { Y : SubspaceOfDim K n k // A.val ≤ Y.val ∧ X.val ⊓ Y.val = I.val } =
           Fintype.card K ^ ((k - s) * (k - d + r - s)) *
             gaussBinom (Fintype.card K) (n - k - d + r) (k - d + r - s) := by
       intro I
-      let U := A.1 ⊔ I.1
-      let E := A.1 ⊔ X.1
-      have hUE : U ≤ E := sup_le_sup_left I.2.2.1 A.1
-      have hAI : A.1 ⊓ I.1 = A.1 ⊓ X.1 := by
+      let U := A.val ⊔ I.val
+      let E := A.val ⊔ X.val
+      have hUE : U ≤ E := sup_le_sup_left I.property.2.1 A.val
+      have hAI : A.val ⊓ I.val = A.val ⊓ X.val := by
         apply le_antisymm
-        · exact inf_le_inf_left A.1 I.2.2.1
-        · exact le_inf inf_le_left I.2.1
+        · exact inf_le_inf_left A.val I.property.2.1
+        · exact le_inf inf_le_left I.property.1
       have hU_dim : Module.finrank K ↥U = d + s - r := by
-        have h := Submodule.finrank_sup_add_finrank_inf_eq A.1 I.1
-        rw [hAI, A.2, I.2.2.2, hr] at h
+        have h := Submodule.finrank_sup_add_finrank_inf_eq A.val I.val
+        rw [hAI, A.property, I.property.2.2, hr] at h
         dsimp only [U]
         omega
       have hE_dim : Module.finrank K ↥E = d + k - r := by
-        have h := Submodule.finrank_sup_add_finrank_inf_eq A.1 X.1
-        rw [A.2, X.2, hr] at h
+        have h := Submodule.finrank_sup_add_finrank_inf_eq A.val X.val
+        rw [A.property, X.property, hr] at h
         dsimp only [E]
         omega
-      have hUX : U ⊓ X.1 = I.1 := by
+      have hUX : U ⊓ X.val = I.val := by
         apply le_antisymm
         · intro u hu
           have huU : u ∈ U := hu.1
-          have huX : u ∈ X.1 := hu.2
+          have huX : u ∈ X.val := hu.2
           rw [Submodule.mem_sup] at huU
           obtain ⟨a, haA, xI, hxI, rfl⟩ := huU
-          have haX : a ∈ X.1 := by
-            have hsub := X.1.sub_mem huX (I.2.2.1 hxI)
+          have haX : a ∈ X.val := by
+            have hsub := X.val.sub_mem huX (I.property.2.1 hxI)
             simpa using hsub
-          have haI : a ∈ I.1 := I.2.1 ⟨haA, haX⟩
-          exact I.1.add_mem haI hxI
-        · exact le_inf le_sup_right I.2.2.1
+          have haI : a ∈ I.val := I.property.1 ⟨haA, haX⟩
+          exact I.val.add_mem haI hxI
+        · exact le_inf le_sup_right I.property.2.1
       have hiff : ∀ Y : Submodule K (Fin n → K),
-          (A.1 ≤ Y ∧ X.1 ⊓ Y = I.1) ↔ (U ≤ Y ∧ E ⊓ Y = U) := by
+          (A.val ≤ Y ∧ X.val ⊓ Y = I.val) ↔ (U ≤ Y ∧ E ⊓ Y = U) := by
         intro Y
         constructor
         · rintro ⟨hAY, hXY⟩
@@ -585,18 +585,18 @@ theorem card_tail_slice {K : Type} [Field K] [Fintype K] {n k d r s : ℕ}
           have hxY : x ∈ Y := by
             have hsub := Y.sub_mem hyY (hAY haA)
             simpa using hsub
-          have hxI : x ∈ I.1 := hXY ▸ ⟨hxX, hxY⟩
+          have hxI : x ∈ I.val := hXY ▸ ⟨hxX, hxY⟩
           exact Submodule.add_mem_sup haA hxI
         · rintro ⟨hUY, hEY⟩
           refine ⟨le_sup_left.trans hUY, ?_⟩
           calc
-            X.1 ⊓ Y = (X.1 ⊓ E) ⊓ Y := by
-              rw [show X.1 ⊓ E = X.1 from inf_eq_left.mpr le_sup_right]
-            _ = X.1 ⊓ (E ⊓ Y) := inf_assoc X.1 E Y
-            _ = U ⊓ X.1 := by rw [hEY, inf_comm]
-            _ = I.1 := hUX
+            X.val ⊓ Y = (X.val ⊓ E) ⊓ Y := by
+              rw [show X.val ⊓ E = X.val from inf_eq_left.mpr le_sup_right]
+            _ = X.val ⊓ (E ⊓ Y) := inf_assoc X.val E Y
+            _ = U ⊓ X.val := by rw [hEY, inf_comm]
+            _ = I.val := hUX
       let t := k - d + r - s
-      let eY : { Y : SubspaceOfDim K n k // A.1 ≤ Y.1 ∧ X.1 ⊓ Y.1 = I.1 } ≃
+      let eY : { Y : SubspaceOfDim K n k // A.val ≤ Y.val ∧ X.val ⊓ Y.val = I.val } ≃
           { Y : Submodule K (Fin n → K) // U ≤ Y ∧ E ⊓ Y = U ∧
             Module.finrank K ↥Y = Module.finrank K ↥U + t } :=
         { toFun := fun ⟨⟨Y, hY⟩, hcond⟩ =>
@@ -619,21 +619,21 @@ theorem card_tail_slice {K : Type} [Field K] [Fintype K] {n k d r s : ℕ}
     simp only [tailCount, hcond, and_self, ↓reduceIte]
     ring
   · have hzero : ∀ I : InterType,
-        Nat.card { Y : SubspaceOfDim K n k // A.1 ≤ Y.1 ∧ X.1 ⊓ Y.1 = I.1 } = 0 := by
+        Nat.card { Y : SubspaceOfDim K n k // A.val ≤ Y.val ∧ X.val ⊓ Y.val = I.val } = 0 := by
       intro I
-      let : Fintype { Y : SubspaceOfDim K n k // A.1 ≤ Y.1 ∧ X.1 ⊓ Y.1 = I.1 } := Fintype.ofFinite _
+      let : Fintype { Y : SubspaceOfDim K n k // A.val ≤ Y.val ∧ X.val ⊓ Y.val = I.val } := Fintype.ofFinite _
       rw [Nat.card_eq_fintype_card, Fintype.card_eq_zero_iff]
       refine ⟨fun ⟨Y, hAY, hXY⟩ => ?_⟩
-      have hAI : A.1 ⊓ I.1 = A.1 ⊓ X.1 :=
-        le_antisymm (inf_le_inf_left A.1 I.2.2.1) (le_inf inf_le_left I.2.1)
-      have hU_dim : Module.finrank K ↥(A.1 ⊔ I.1) = d + s - r := by
-        have h := Submodule.finrank_sup_add_finrank_inf_eq A.1 I.1
-        rw [hAI, A.2, I.2.2.2, hr] at h
+      have hAI : A.val ⊓ I.val = A.val ⊓ X.val :=
+        le_antisymm (inf_le_inf_left A.val I.property.2.1) (le_inf inf_le_left I.property.1)
+      have hU_dim : Module.finrank K ↥(A.val ⊔ I.val) = d + s - r := by
+        have h := Submodule.finrank_sup_add_finrank_inf_eq A.val I.val
+        rw [hAI, A.property, I.property.2.2, hr] at h
         omega
-      have hle : A.1 ⊔ I.1 ≤ Y.1 := sup_le hAY (hXY ▸ inf_le_right)
-      have hdim_le : Module.finrank K ↥(A.1 ⊔ I.1) ≤ Module.finrank K ↥Y.1 :=
+      have hle : A.val ⊔ I.val ≤ Y.val := sup_le hAY (hXY ▸ inf_le_right)
+      have hdim_le : Module.finrank K ↥(A.val ⊔ I.val) ≤ Module.finrank K ↥Y.val :=
         Submodule.finrank_mono hle
-      rw [hU_dim, Y.2] at hdim_le
+      rw [hU_dim, Y.property] at hdim_le
       omega
     simp_rw [hzero, Finset.sum_const_zero]
     simp [tailCount, hsm]

@@ -415,20 +415,20 @@ theorem mixer (h : ℕ) :
     fun m => ⟨f m, rfl⟩, fun i hi x y hxy => ?_⟩
   let B := {m : Eˣ // ancestor hi (f m x) = ancestor hi (f m y)}
   let K := {x : Cell h // ancestor hi x = 0}
-  let g (m : B) : K := ⟨f m.1 (x - y), by
+  let g (m : B) : K := ⟨f m.val (x - y), by
     rw [map_sub]
-    change ancestor hi (f m.1 x) - ancestor hi (f m.1 y) = 0
-    exact sub_eq_zero.mpr m.2⟩
+    change ancestor hi (f m.val x) - ancestor hi (f m.val y) = 0
+    exact sub_eq_zero.mpr m.property⟩
   have inj : Function.Injective g := by
     intro m n eq
-    have he : e.symm (m.1.val * e (x - y)) = e.symm (n.1.val * e (x - y)) :=
+    have he : e.symm (m.val.val * e (x - y)) = e.symm (n.val.val * e (x - y)) :=
       congrArg Subtype.val eq
     have hne : e (x - y) ≠ 0 := e.map_eq_zero_iff.not.mpr (sub_ne_zero.mpr hxy)
     exact Subtype.ext (Units.ext (mul_right_cancel₀ hne (e.symm.injective he)))
   have miss : (⟨0, rfl⟩ : K) ∉ Set.range g := by
     rintro ⟨m, hm⟩
-    have he : f m.1 (x - y) = 0 := congrArg Subtype.val hm
-    exact hxy (sub_eq_zero.mp ((f m.1).map_eq_zero_iff.mp he))
+    have he : f m.val (x - y) = 0 := congrArg Subtype.val hm
+    exact hxy (sub_eq_zero.mp ((f m.val).map_eq_zero_iff.mp he))
   have hsmall := (Fintype.card_lt_of_injective_of_notMem g inj miss).trans_eq (card_prefix hi 0)
   have bound : Fintype.card B * 2 ^ i ≤ Fintype.card Eˣ := by
     have := Nat.mul_lt_mul_of_pos_right hsmall (by positivity : 0 < 2 ^ i)

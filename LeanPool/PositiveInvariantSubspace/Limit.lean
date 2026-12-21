@@ -372,8 +372,8 @@ theorem limit_quasinilpotent {s : Stages} (hs : Admissible s) :
       unfold dyadic
       positivity)]
     calc spectralRadius ℂ (limitOp hs) ^ dim n
-        ≤ spectralRadius ℂ (limitOp hs ^ dim n) := spectrum.spectralRadius_pow_le _ _ hd.ne'
-      _ ≤ _ := spectralRadius_le_nnNorm _
+        ≤ spectralRadius ℂ (limitOp hs ^ dim n) := spectralRadius_pow_le _ _ hd.ne'
+      _ ≤ _ := spectralRadius_le_eNorm _
       _ = ENNReal.ofReal ‖limitOp hs ^ dim n‖ := ENNReal.ofReal_coe_nnreal.symm
       _ ≤ ENNReal.ofReal (dyadic (n+1) ^ dim n) := by
         have h := (limit_power_estimate hs n).2

@@ -333,18 +333,18 @@ theorem S'_sup_V (X : M.Ob) : (S' X).sub ⊔ M.V = X.val.1.sub ⊔ M.V := by
     rw [e]
     refine add_mem (mem_sup_left ⟨hx0, hs1⟩) ?_
     have h := span_R_le X ⟨z, hz, rfl⟩
-    have hle : M.V ⊓ X.val.2.sub ⊔ X.1.1.sub ≤ X.1.1.sub ⊔ M.V :=
+    have hle : M.V ⊓ X.val.2.sub ⊔ X.val.1.sub ≤ X.val.1.sub ⊔ M.V :=
       sup_le (inf_le_left.trans le_sup_right) le_sup_left
     exact hle h
   · exact sup_le_sup_right (RSub.sub_mono (S_le_S' X)) _
 
 /-- **The key estimate**: `e(S, T) ≤ dim R - dim (R ∩ A₁)`. -/
 theorem e_le_R {X : M.Ob} {A1 : Submodule ℚ (Fin M.d1 → ℂ)} (hA1 : A1 ≤ Fpts ℚ (Fin M.d1))
-    (hS1 : X.1.1.S1 = span ℂ (A1 : Set (Fin M.d1 → ℂ))) :
+    (hS1 : X.val.1.S1 = span ℂ (A1 : Set (Fin M.d1 → ℂ))) :
     e X + finrank ℚ ↥(R X ⊓ A1) ≤ finrank ℚ (R X) := by
   have hfY := M.hYfin
-  set S := X.1.1
-  set T := X.1.2
+  set S := X.val.1
+  set T := X.val.2
   set μR : Submodule ℚ (E M.d0 M.d1) := (R X).map (μ M.d0 M.d1) with hμR
   set Q : Submodule ℚ (E M.d0 M.d1) := μR ⊔ (M.Y ⊓ subQ T) with hQ
   have : FiniteDimensional ℚ μR := Module.Finite.map _ _
@@ -384,7 +384,7 @@ theorem e_le_R {X : M.Ob} {A1 : Submodule ℚ (Fin M.d1 → ℂ)} (hA1 : A1 ≤ 
       exact ⟨hyG.1.1, hyS⟩
     · intro y hy
       refine ⟨Y_le_G X hy, ?_, hy.2⟩
-      exact mem_sup_right ⟨hy.1, RSub.sub_mono X.2 hy.2⟩
+      exact mem_sup_right ⟨hy.1, RSub.sub_mono X.property hy.2⟩
   -- (iii) μR ∩ QS = μ (R ∩ A₁)
   have hiii : μR ⊓ QS = (R X ⊓ A1).map (μ M.d0 M.d1) := by
     apply le_antisymm
@@ -418,11 +418,11 @@ theorem e_le_R {X : M.Ob} {A1 : Submodule ℚ (Fin M.d1 → ℂ)} (hA1 : A1 ≤ 
 
 /-- Dimension of the new `S₁`. -/
 theorem finrank_S'1 {X : M.Ob} {A1 : Submodule ℚ (Fin M.d1 → ℂ)} (hA1 : A1 ≤ Fpts ℚ (Fin M.d1))
-    (hS1 : X.1.1.S1 = span ℂ (A1 : Set (Fin M.d1 → ℂ))) :
-    finrank ℂ (S' X).S1 + finrank ℚ ↥(R X ⊓ A1) = finrank ℂ X.1.1.S1 + finrank ℚ (R X) := by
+    (hS1 : X.val.1.S1 = span ℂ (A1 : Set (Fin M.d1 → ℂ))) :
+    finrank ℂ (S' X).S1 + finrank ℚ ↥(R X ⊓ A1) = finrank ℂ X.val.1.S1 + finrank ℚ (R X) := by
   have : FiniteDimensional ℚ A1 := Submodule.finiteDimensional_of_le hA1
   have e1 : (S' X).S1 = span ℂ ((A1 ⊔ R X : Submodule ℚ (Fin M.d1 → ℂ)) : Set (Fin M.d1 → ℂ)) := by
-    change X.1.1.S1 ⊔ _ = _
+    change X.val.1.S1 ⊔ _ = _
     rw [hS1, span_coe_sup]
   rw [e1, finrank_span_of_le_Fpts _ (sup_le hA1 (R_le_Fpts X)), hS1,
     finrank_span_of_le_Fpts _ hA1]
@@ -432,12 +432,12 @@ theorem finrank_S'1 {X : M.Ob} {A1 : Submodule ℚ (Fin M.d1 → ℂ)} (hA1 : A1
 
 /-- `e ≤ d₁` and Roy's Proposition 3 (dimension part). -/
 theorem d1f_prop3_add_e (X : M.Ob) : d1f (prop3Ob X) + e X ≤ d1f X := by
-  obtain ⟨A1, hA1, hS1⟩ := X.1.1.h1
+  obtain ⟨A1, hA1, hS1⟩ := X.val.1.h1
   have hk := e_le_R hA1 hS1
   have hf := finrank_S'1 hA1 hS1
-  have hT : finrank ℂ (S' X).S1 ≤ finrank ℂ X.1.2.S1 := Submodule.finrank_mono (prop3Ob X).2.2
-  have hd1 : d1f (prop3Ob X) = finrank ℂ X.1.2.S1 - finrank ℂ (S' X).S1 := rfl
-  have hd2 : d1f X = finrank ℂ X.1.2.S1 - finrank ℂ X.1.1.S1 := rfl
+  have hT : finrank ℂ (S' X).S1 ≤ finrank ℂ X.val.2.S1 := Submodule.finrank_mono (prop3Ob X).property.2
+  have hd1 : d1f (prop3Ob X) = finrank ℂ X.val.2.S1 - finrank ℂ (S' X).S1 := rfl
+  have hd2 : d1f X = finrank ℂ X.val.2.S1 - finrank ℂ X.val.1.S1 := rfl
   omega
 
 theorem e_le_d1f (X : M.Ob) : e X ≤ d1f X := by
@@ -446,22 +446,22 @@ theorem e_le_d1f (X : M.Ob) : e X ≤ d1f X := by
 theorem b_prop3 (X : M.Ob) : b (prop3Ob X) = b X := by
   have hS := S'_sup_V X
   have e1 := Submodule.finrank_sup_add_finrank_inf_eq (S' X).sub M.V
-  have e2 := Submodule.finrank_sup_add_finrank_inf_eq X.1.1.sub M.V
+  have e2 := Submodule.finrank_sup_add_finrank_inf_eq X.val.1.sub M.V
   rw [hS] at e1
-  have v1 : finrank ℂ ↥(M.V ⊓ X.1.2.sub) + finrank ℂ (S' X).sub ≤
-      finrank ℂ X.1.2.sub + finrank ℂ ↥(M.V ⊓ (S' X).sub) := vd_le_aux (prop3Ob X)
+  have v1 : finrank ℂ ↥(M.V ⊓ X.val.2.sub) + finrank ℂ (S' X).sub ≤
+      finrank ℂ X.val.2.sub + finrank ℂ ↥(M.V ⊓ (S' X).sub) := vd_le_aux (prop3Ob X)
   have v2 := vd_le_aux X
-  have f1 : finrank ℂ (S' X).sub ≤ finrank ℂ X.1.2.sub := finrank_sub_le (prop3Ob X)
+  have f1 : finrank ℂ (S' X).sub ≤ finrank ℂ X.val.2.sub := finrank_sub_le (prop3Ob X)
   have f2 := finrank_sub_le X
-  have g1 : finrank ℂ ↥(M.V ⊓ (S' X).sub) ≤ finrank ℂ ↥(M.V ⊓ X.1.2.sub) :=
+  have g1 : finrank ℂ ↥(M.V ⊓ (S' X).sub) ≤ finrank ℂ ↥(M.V ⊓ X.val.2.sub) :=
     finrank_V_le (prop3Ob X)
   have g2 := finrank_V_le X
   have c1 : finrank ℂ ↥((S' X).sub ⊓ M.V) = finrank ℂ ↥(M.V ⊓ (S' X).sub) := by rw [inf_comm]
-  have c2 : finrank ℂ ↥(X.1.1.sub ⊓ M.V) = finrank ℂ ↥(M.V ⊓ X.1.1.sub) := by rw [inf_comm]
-  have hb1 : b (prop3Ob X) = (finrank ℂ X.1.2.sub - finrank ℂ (S' X).sub) -
-      (finrank ℂ ↥(M.V ⊓ X.1.2.sub) - finrank ℂ ↥(M.V ⊓ (S' X).sub)) := rfl
-  have hb2 : b X = (finrank ℂ X.1.2.sub - finrank ℂ X.1.1.sub) -
-      (finrank ℂ ↥(M.V ⊓ X.1.2.sub) - finrank ℂ ↥(M.V ⊓ X.1.1.sub)) := rfl
+  have c2 : finrank ℂ ↥(X.val.1.sub ⊓ M.V) = finrank ℂ ↥(M.V ⊓ X.val.1.sub) := by rw [inf_comm]
+  have hb1 : b (prop3Ob X) = (finrank ℂ X.val.2.sub - finrank ℂ (S' X).sub) -
+      (finrank ℂ ↥(M.V ⊓ X.val.2.sub) - finrank ℂ ↥(M.V ⊓ (S' X).sub)) := rfl
+  have hb2 : b X = (finrank ℂ X.val.2.sub - finrank ℂ X.val.1.sub) -
+      (finrank ℂ ↥(M.V ⊓ X.val.2.sub) - finrank ℂ ↥(M.V ⊓ X.val.1.sub)) := rfl
   omega
 
 /-- **Roy, Proposition 3.** -/
@@ -474,15 +474,15 @@ theorem prop3 (X : M.Ob) :
 /-! ### Roy's Proposition 2: additivity -/
 
 theorem ex_eqs {A B C : M.Ob} (h : M.sys.Ex A B C) :
-    A.1.1 = B.1.1 ∧ A.1.2 = C.1.1 ∧ B.1.2 = C.1.2 := h
+    A.val.1 = B.val.1 ∧ A.val.2 = C.val.1 ∧ B.val.2 = C.val.2 := h
 
 /-- Telescoping for functions of the form `φ T - φ S` with `φ` monotone. -/
 theorem telescope (φ : RSub M.d0 M.d1 → ℕ) (hφ : ∀ S T : RSub M.d0 M.d1, S ≤ T → φ S ≤ φ T)
     {A B C : M.Ob} (h : M.sys.Ex A B C) :
-    φ B.1.2 - φ B.1.1 = (φ A.1.2 - φ A.1.1) + (φ C.1.2 - φ C.1.1) := by
+    φ B.val.2 - φ B.val.1 = (φ A.val.2 - φ A.val.1) + (φ C.val.2 - φ C.val.1) := by
   obtain ⟨h1, h2, h3⟩ := ex_eqs h
-  have hA := hφ _ _ A.2
-  have hC := hφ _ _ C.2
+  have hA := hφ _ _ A.property
+  have hC := hφ _ _ C.property
   rw [h1, h2] at hA
   rw [← h3] at hC
   rw [h1, h2, ← h3]
@@ -535,47 +535,47 @@ theorem d_add : Additive M.sys d := by
 theorem e_lower {A B C : M.Ob} (h : M.sys.Ex A B C) : e B ≤ e A + e C := by
   have hY := M.hYfin
   obtain ⟨h1, h2, h3⟩ := ex_eqs h
-  have hSM : A.1.1 ≤ A.1.2 := A.2
-  have hYM : FiniteDimensional ℚ ↥(M.Y ⊓ subQ A.1.2) :=
+  have hSM : A.val.1 ≤ A.val.2 := A.property
+  have hYM : FiniteDimensional ℚ ↥(M.Y ⊓ subQ A.val.2) :=
     Submodule.finiteDimensional_of_le inf_le_left
   -- `G(S,T) ∩ (Y ∩ M) ≤ G(S,M)`
-  have ha : G B ⊓ (M.Y ⊓ subQ A.1.2) ≤ G A := by
+  have ha : G B ⊓ (M.Y ⊓ subQ A.val.2) ≤ G A := by
     rintro y ⟨⟨⟨hyY, -⟩, hyΩ⟩, -, hyM⟩
     refine ⟨⟨hyY, hyM⟩, ?_⟩
-    have hyΩ' : y ∈ Omega M.d0 M.d1 ⊓ subQ B.1.2 ⊔ subQ A.1.1 := by rw [h1]; exact hyΩ
+    have hyΩ' : y ∈ Omega M.d0 M.d1 ⊓ subQ B.val.2 ⊔ subQ A.val.1 := by rw [h1]; exact hyΩ
     obtain ⟨w, ⟨hwΩ, -⟩, s, hs, rfl⟩ := mem_sup.mp hyΩ'
-    have hsM : s ∈ subQ A.1.2 := RSub.sub_mono hSM hs
-    have hwM : w ∈ subQ A.1.2 := by
+    have hsM : s ∈ subQ A.val.2 := RSub.sub_mono hSM hs
+    have hwM : w ∈ subQ A.val.2 := by
       have : w = (w + s) - s := by abel
       rw [this]; exact sub_mem hyM hsM
     exact add_mem (mem_sup_left ⟨hwΩ, hwM⟩) (mem_sup_right hs)
   -- `G(S,T) ⊔ (Y ∩ M) ≤ G(M,T)`
-  have hb : G B ⊔ (M.Y ⊓ subQ A.1.2) ≤ G C := by
+  have hb : G B ⊔ (M.Y ⊓ subQ A.val.2) ≤ G C := by
     apply sup_le
     · rintro y ⟨⟨hyY, hyT⟩, hyΩ⟩
-      change y ∈ M.Y ⊓ subQ C.1.2 ⊓ (Omega M.d0 M.d1 ⊓ subQ C.1.2 ⊔ subQ C.1.1)
+      change y ∈ M.Y ⊓ subQ C.val.2 ⊓ (Omega M.d0 M.d1 ⊓ subQ C.val.2 ⊔ subQ C.val.1)
       rw [← h2, ← h3]
       refine ⟨⟨hyY, hyT⟩, ?_⟩
-      have hle : subQ B.1.1 ≤ subQ A.1.2 := by
+      have hle : subQ B.val.1 ≤ subQ A.val.2 := by
         rw [← h1]; exact fun x hx => RSub.sub_mono hSM hx
       exact (sup_le_sup_left hle _) hyΩ
     · intro y hy
       have := Y_le_G C
       rw [← h2] at this
       exact this hy
-  have e1 := Submodule.finrank_sup_add_finrank_inf_eq (G B) (M.Y ⊓ subQ A.1.2)
-  have f1 : finrank ℚ ↥(G B ⊔ (M.Y ⊓ subQ A.1.2)) ≤ finrank ℚ (G C) := Submodule.finrank_mono hb
-  have f2 : finrank ℚ ↥(G B ⊓ (M.Y ⊓ subQ A.1.2)) ≤ finrank ℚ (G A) := Submodule.finrank_mono ha
-  have k1 : finrank ℚ ↥(M.Y ⊓ subQ A.1.1) ≤ finrank ℚ (G A) :=
+  have e1 := Submodule.finrank_sup_add_finrank_inf_eq (G B) (M.Y ⊓ subQ A.val.2)
+  have f1 : finrank ℚ ↥(G B ⊔ (M.Y ⊓ subQ A.val.2)) ≤ finrank ℚ (G C) := Submodule.finrank_mono hb
+  have f2 : finrank ℚ ↥(G B ⊓ (M.Y ⊓ subQ A.val.2)) ≤ finrank ℚ (G A) := Submodule.finrank_mono ha
+  have k1 : finrank ℚ ↥(M.Y ⊓ subQ A.val.1) ≤ finrank ℚ (G A) :=
     Submodule.finrank_mono (Y_le_G A)
-  have eB : e B = finrank ℚ (G B) - finrank ℚ ↥(M.Y ⊓ subQ A.1.1) := by
-    change finrank ℚ (G B) - finrank ℚ ↥(M.Y ⊓ subQ B.1.1) = _
+  have eB : e B = finrank ℚ (G B) - finrank ℚ ↥(M.Y ⊓ subQ A.val.1) := by
+    change finrank ℚ (G B) - finrank ℚ ↥(M.Y ⊓ subQ B.val.1) = _
     rw [h1]
-  have eA : e A = finrank ℚ (G A) - finrank ℚ ↥(M.Y ⊓ subQ A.1.1) := rfl
-  have eC : e C = finrank ℚ (G C) - finrank ℚ ↥(M.Y ⊓ subQ A.1.2) := by
-    change finrank ℚ (G C) - finrank ℚ ↥(M.Y ⊓ subQ C.1.1) = _
+  have eA : e A = finrank ℚ (G A) - finrank ℚ ↥(M.Y ⊓ subQ A.val.1) := rfl
+  have eC : e C = finrank ℚ (G C) - finrank ℚ ↥(M.Y ⊓ subQ A.val.2) := by
+    change finrank ℚ (G C) - finrank ℚ ↥(M.Y ⊓ subQ C.val.1) = _
     rw [h2]
-  have k2 : finrank ℚ ↥(M.Y ⊓ subQ A.1.2) ≤ finrank ℚ (G C) := by
+  have k2 : finrank ℚ ↥(M.Y ⊓ subQ A.val.2) ≤ finrank ℚ (G C) := by
     have := Y_le_G C; rw [← h2] at this; exact Submodule.finrank_mono this
   omega
 
@@ -586,10 +586,10 @@ theorem a_upper : UpperAdd M.sys a := by
   have := e_le_d1f A; have := e_le_d1f B; have := e_le_d1f C
   unfold a; omega
 
-theorem eq_of_r_eq_zero {X : M.Ob} (h : r X = 0) : X.1.1 = X.1.2 := by
+theorem eq_of_r_eq_zero {X : M.Ob} (h : r X = 0) : X.val.1 = X.val.2 := by
   have h1 := finrank_sub_le X
-  have h2 : finrank ℂ X.1.2.sub ≤ finrank ℂ X.1.1.sub := by unfold r at h; omega
-  exact RSub.eq_of_sub_eq (Submodule.eq_of_le_of_finrank_le (RSub.sub_mono X.2) h2)
+  have h2 : finrank ℂ X.val.2.sub ≤ finrank ℂ X.val.1.sub := by unfold r at h; omega
+  exact RSub.eq_of_sub_eq (Submodule.eq_of_le_of_finrank_le (RSub.sub_mono X.property) h2)
 
 theorem van (X : M.Ob) (h : r X = 0) : a X = 0 ∧ b X = 0 ∧ c X = 0 ∧ d X = 0 := by
   have hST := eq_of_r_eq_zero h

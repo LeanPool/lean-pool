@@ -54,7 +54,7 @@ namespace GameCode
 def mk (x : ZFSet.{u}) (h : IsGameCode x) : GameCode.{u} := ⟨x, h⟩
 
 /-- The underlying ZFC set of a game code. -/
-def val (x : GameCode.{u}) : ZFSet.{u} := x.1
+def val (x : GameCode.{u}) : ZFSet.{u} := x.val
 
 instance : Coe GameCode.{u} ZFSet.{u} := ⟨val⟩
 
@@ -62,7 +62,7 @@ instance : Coe GameCode.{u} ZFSet.{u} := ⟨val⟩
 theorem coe_mk (x : ZFSet.{u}) (h : IsGameCode x) : (mk x h : ZFSet.{u}) = x := (rfl)
 
 /-- Every game code satisfies its defining grammar. -/
-theorem isGameCode (x : GameCode.{u}) : IsGameCode (x : ZFSet.{u}) := x.2
+theorem isGameCode (x : GameCode.{u}) : IsGameCode (x : ZFSet.{u}) := x.property
 
 @[ext]
 theorem ext {x y : GameCode.{u}} (h : (x : ZFSet.{u}) = (y : ZFSet.{u})) : x = y :=
@@ -81,12 +81,12 @@ namespace IGame
 /-- Encode a game as an ordered pair of the ZFC sets of recursively encoded options. -/
 def toZFSet (x : IGame.{u}) : ZFSet.{u} :=
   IGame.moveRecOn x fun z ih ↦
-    ZFSet.pair (ZFSet.range fun y : z.moves left ↦ ih left y.1 y.2)
-      (ZFSet.range fun y : z.moves right ↦ ih right y.1 y.2)
+    ZFSet.pair (ZFSet.range fun y : z.moves left ↦ ih left y.val y.property)
+      (ZFSet.range fun y : z.moves right ↦ ih right y.val y.property)
 
 /-- The set of codes of a game's options for one player. -/
 def optionsZFSet (p : Player) (x : IGame.{u}) : ZFSet.{u} :=
-  ZFSet.range fun y : x.moves p ↦ toZFSet y.1
+  ZFSet.range fun y : x.moves p ↦ toZFSet y.val
 
 @[simp]
 theorem mem_optionsZFSet {p : Player} {x : IGame.{u}} {z : ZFSet.{u}} :
@@ -102,7 +102,7 @@ theorem toZFSet_eq_pair (x : IGame.{u}) :
 @[simp]
 theorem toZFSet_ofSets (s t : Set IGame.{u}) [Small.{u} s] [Small.{u} t] :
     toZFSet !{s | t} = ZFSet.pair
-      (ZFSet.range fun y : s ↦ toZFSet y.1) (ZFSet.range fun y : t ↦ toZFSet y.1) := by
+      (ZFSet.range fun y : s ↦ toZFSet y.val) (ZFSet.range fun y : t ↦ toZFSet y.val) := by
   rw [toZFSet_eq_pair]
   apply congrArg₂ ZFSet.pair <;> apply ZFSet.ext <;> intro z <;>
     simp [mem_optionsZFSet]
@@ -160,10 +160,10 @@ theorem exists_toZFSet_eq_of_isGameCode {z : ZFSet.{u}} (hz : ZFSet.IsGameCode z
     ∃ x : IGame.{u}, toZFSet x = z := by
   induction hz with
   | mk L R _ _ ihL ihR =>
-    let l : L → IGame.{u} := fun a ↦ Classical.choose (ihL a.1 a.2)
-    let r : R → IGame.{u} := fun a ↦ Classical.choose (ihR a.1 a.2)
-    have hl (a : L) : toZFSet (l a) = a.1 := Classical.choose_spec (ihL a.1 a.2)
-    have hr (a : R) : toZFSet (r a) = a.1 := Classical.choose_spec (ihR a.1 a.2)
+    let l : L → IGame.{u} := fun a ↦ Classical.choose (ihL a.val a.property)
+    let r : R → IGame.{u} := fun a ↦ Classical.choose (ihR a.val a.property)
+    have hl (a : L) : toZFSet (l a) = a.val := Classical.choose_spec (ihL a.val a.property)
+    have hr (a : R) : toZFSet (r a) = a.val := Classical.choose_spec (ihR a.val a.property)
     refine ⟨!{Set.range l | Set.range r}, ?_⟩
     rw [toZFSet_eq_pair]
     apply congrArg₂ ZFSet.pair
@@ -173,7 +173,7 @@ theorem exists_toZFSet_eq_of_isGameCode {z : ZFSet.{u}} (hz : ZFSet.IsGameCode z
       constructor
       · rintro ⟨g, ⟨a, rfl⟩, h⟩
         rw [hl a] at h
-        exact h ▸ a.2
+        exact h ▸ a.property
       · intro h
         exact ⟨l ⟨z, h⟩, ⟨⟨z, h⟩, rfl⟩, hl ⟨z, h⟩⟩
     · apply ZFSet.ext
@@ -182,7 +182,7 @@ theorem exists_toZFSet_eq_of_isGameCode {z : ZFSet.{u}} (hz : ZFSet.IsGameCode z
       constructor
       · rintro ⟨g, ⟨a, rfl⟩, h⟩
         rw [hr a] at h
-        exact h ▸ a.2
+        exact h ▸ a.property
       · intro h
         exact ⟨r ⟨z, h⟩, ⟨⟨z, h⟩, rfl⟩, hr ⟨z, h⟩⟩
 

@@ -60,7 +60,7 @@ theorem isStronglyProgressive_of_rc [TopologicalSpace V] [TopologicalSpace.Pseud
       Y (min i (dyUp m p.1)) p.2 := by
     intro m
     have h1 : Measurable fun p : Set.Iic i × Ω => (⌈(p.1 : ℝ≥0) * 2 ^ m⌉₊, p.2) :=
-      (Nat.measurable_ceil.comp ((measurable_subtype_coe.comp measurable_fst).mul_const _)).prodMk
+      (Nat.measurable_ceil.comp ((measurable_subtypeVal.comp measurable_fst).mul_const _)).prodMk
         measurable_snd
     have hmk : ∀ k : ℕ, Measurable fun ω : Ω => Y (min i ((k : ℝ≥0) / 2 ^ m)) ω :=
       fun k => (hY (min i ((k : ℝ≥0) / 2 ^ m))).mono (f.mono (min_le_left _ _)) le_rfl
@@ -79,7 +79,7 @@ theorem isStronglyProgressive_of_rc [TopologicalSpace V] [TopologicalSpace.Pseud
     simp only [mem_preimage, mem_singleton_iff, mem_iUnion, mem_iInter]
     obtain ⟨m0, hm0⟩ := exists_plateau (hrc p.2) (p.1 : ℝ≥0)
     have key : ∀ m, m0 ≤ m → Y (min i (dyUp m p.1)) p.2 = Y p.1 p.2 := fun m hm =>
-      hm0 m hm _ (le_min p.1.2 (le_dyUp m _)) ((min_le_right _ _))
+      hm0 m hm _ (le_min p.1.property (le_dyUp m _)) ((min_le_right _ _))
     constructor
     · intro hv
       exact ⟨m0, fun m hm => (key m hm).trans hv⟩

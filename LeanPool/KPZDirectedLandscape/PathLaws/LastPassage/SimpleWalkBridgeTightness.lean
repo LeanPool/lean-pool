@@ -35,7 +35,7 @@ private theorem interval_cover (T : ℝ) (hT : 0 < T) :
   let g : Icc (0 : ℝ) T → W := fun u =>
     ⟨u, by rw [abs_of_nonneg u.property.1]; exact u.property.2⟩
   have hg : Isometry g := by intro u v; rfl
-  have hsurj : Function.Surjective g := fun u => ⟨u.1, Subtype.ext rfl⟩
+  have hsurj : Function.Surjective g := fun u => ⟨u.val, Subtype.ext rfl⟩
   have hrange : g '' univ = univ := by rw [image_univ, hsurj.range_eq]
   obtain ⟨_, hcov⟩ := real_window_coveringNumber_le (Icc (0 : ℝ) T) isClosed_Icc T hT
   intro η hη hd

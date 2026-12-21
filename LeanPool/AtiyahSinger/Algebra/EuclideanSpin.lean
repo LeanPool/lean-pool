@@ -100,8 +100,8 @@ theorem euclideanSpinGroup_isTopologicalGroup (n : ℕ) :
   refine { continuous_mul := ?_, continuous_inv := ?_ }
   · apply Continuous.subtype_mk
     exact hproduct.comp
-      ((continuous_subtype_val.comp continuous_fst).prodMk
-        (continuous_subtype_val.comp continuous_snd))
+      ((continuous_subtypeVal.comp continuous_fst).prodMk
+        (continuous_subtypeVal.comp continuous_snd))
   · -- Native inversion is the same real-linear Clifford conjugation restricted to the group.
     apply Continuous.subtype_mk
     change Continuous (fun g : spinGroup (euclideanSpinQuadraticForm n) ↦
@@ -109,7 +109,7 @@ theorem euclideanSpinGroup_isTopologicalGroup (n : ℕ) :
         CliffordAlgebra (euclideanSpinQuadraticForm n))))
     exact CliffordAlgebra.reverse.continuous_of_finiteDimensional.comp
       (CliffordAlgebra.involute.toLinearMap.continuous_of_finiteDimensional.comp
-        continuous_subtype_val)
+        continuous_subtypeVal)
 
 /-- The canonical vector embedding identifies real Euclidean space with its actual image. -/
 def euclideanSpinVectorEmbeddingEquiv (n : ℕ) :
@@ -364,7 +364,7 @@ theorem continuous_euclideanSpinVectorRepresentation (n : ℕ) :
     (product.continuous_of_finiteDimensional.comp continuous_fst).clm_apply continuous_snd
   have hg : Continuous (fun p : spinGroup (euclideanSpinQuadraticForm n) ×
       EuclideanSpace ℝ (Fin n) ↦ (p.1 : CliffordAlgebra (euclideanSpinQuadraticForm n))) :=
-    continuous_subtype_val.comp continuous_fst
+    continuous_subtypeVal.comp continuous_fst
   have hv : Continuous (fun p : spinGroup (euclideanSpinQuadraticForm n) ×
       EuclideanSpace ℝ (Fin n) ↦ CliffordAlgebra.ι (euclideanSpinQuadraticForm n) p.2) :=
     (CliffordAlgebra.ι (euclideanSpinQuadraticForm n)).continuous_of_finiteDimensional.comp
@@ -372,7 +372,7 @@ theorem continuous_euclideanSpinVectorRepresentation (n : ℕ) :
   have hinv : Continuous (fun p : spinGroup (euclideanSpinQuadraticForm n) ×
       EuclideanSpace ℝ (Fin n) ↦ ((p.1⁻¹ : spinGroup (euclideanSpinQuadraticForm n)) :
         CliffordAlgebra (euclideanSpinQuadraticForm n))) :=
-    continuous_subtype_val.comp (continuous_inv.comp continuous_fst)
+    continuous_subtypeVal.comp (continuous_inv.comp continuous_fst)
   -- The specified injective linear vector map is an embedding for these exact topologies.
   have hinjective : Function.Injective (CliffordAlgebra.ι (euclideanSpinQuadraticForm n)) := by
     intro v w hvw
@@ -527,10 +527,10 @@ theorem continuous_euclideanSpinEvenEquiv (m : ℕ) :
   constructor
   · apply Continuous.subtype_mk
     exact (euclideanSpinCliffordEvenEquiv m).toLinearMap.continuous_of_finiteDimensional.comp
-      continuous_subtype_val
+      continuous_subtypeVal
   · apply Continuous.subtype_mk
     exact (euclideanSpinCliffordEvenEquiv m).symm.toLinearMap.continuous_of_finiteDimensional.comp
-      continuous_subtype_val
+      continuous_subtypeVal
 
 -- Human-verified.
 -- - The negative-definite Euclidean Clifford algebra and Spin coordinates. The review covers the

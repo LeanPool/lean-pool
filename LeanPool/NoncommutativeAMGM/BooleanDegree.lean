@@ -31,7 +31,7 @@ theorem booleanDegreeLE_sum {n d : ℕ} {ι : Type*} (s : Finset ι)
   intro S hS
   by_contra hcard
   apply hS
-  rw [MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
+  rw [MonoidAlgebra.coeff_sum, sum_apply]
   apply Finset.sum_eq_zero
   intro i hi
   by_contra hne

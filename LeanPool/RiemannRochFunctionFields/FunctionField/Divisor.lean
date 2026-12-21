@@ -636,7 +636,7 @@ theorem eq_zero_of_effective_deg_zero {D : DivisorA k K} (hD : IsEffective k K D
     mul_nonneg (hD v) (Int.natCast_nonneg (placeDegree k K v)))).1 hdeg
   apply Finsupp.ext
   intro v
-  simp only [Finsupp.zero_apply]
+  simp only [zero_apply]
   by_cases hv : v ∈ D.support
   · have hmul := hall v hv
     have hplace : (placeDegree k K v : ℤ) ≠ 0 := by
@@ -666,6 +666,6 @@ theorem deg_nonpos {D : DivisorA k K} (hD : D ≤ 0) : deg k K D ≤ 0 := by
 omit [IsScalarTower k[X] k⟮X⟯ K] [FunctionField k K] [Algebra.IsSeparable k⟮X⟯ K] in
 theorem le_iff_sub_effective {D D' : DivisorA k K} :
     D ≤ D' ↔ IsEffective k K (D' - D) := by
-  simp only [Finsupp.le_def, IsEffective, Finsupp.sub_apply, sub_nonneg]
+  simp only [Finsupp.le_def, IsEffective, sub_apply, sub_nonneg]
 
 end FunctionField.Chart

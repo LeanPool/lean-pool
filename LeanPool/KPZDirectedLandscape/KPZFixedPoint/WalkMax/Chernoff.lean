@@ -69,7 +69,7 @@ private theorem walk_signed_chernoff (n : ℕ) (a v C : ℝ) (ha : -Real.log 2 <
       ∫ w, Real.exp (a * geometricWalk w n) ∂geometricSteps n :=
     setIntegral_le_integral (hi n) (Eventually.of_forall fun _ => Real.exp_nonneg _)
   have hpow := pow_le_pow_left₀ (integral_nonneg (fun _ => Real.exp_nonneg _) ) hC n
-  rw [← Real.exp_nat_mul, ← walk_exp_integral n a] at hpow
+  rw [← Real.exp_natCast_mul, ← walk_exp_integral n a] at hpow
   have h' := h.trans (ENNReal.ofReal_le_ofReal (hset.trans hpow))
   have hr := ENNReal.toReal_mono ENNReal.ofReal_ne_top h'
   rw [ENNReal.toReal_mul, ENNReal.coe_toReal, ENNReal.toReal_ofReal (Real.exp_nonneg _)] at hr

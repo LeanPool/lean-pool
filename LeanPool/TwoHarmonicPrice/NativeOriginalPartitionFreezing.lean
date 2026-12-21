@@ -22,11 +22,11 @@ namespace C201.AppendixB.Path
 
 /-- Physical inclusion of a subwindow in the original horizon. -/
 def nativeWindowTimeInclusion {a b : ℝ} (l r : Icc a b) (s : Icc (l : ℝ) (r : ℝ)) : Icc a b :=
-  ⟨s.1, l.2.1.trans s.2.1, s.2.2.trans r.2.2⟩
+  ⟨s.val, l.property.1.trans s.property.1, s.property.2.trans r.property.2⟩
 
 theorem native_window_time_inclusion_continuous {a b : ℝ} (l r : Icc a b) :
     Continuous (nativeWindowTimeInclusion l r) :=
-  continuous_subtype_val.subtype_mk _
+  continuous_subtypeVal.subtype_mk _
 
 /-- The actual same-sample window laws restrict, including past and both
 exact old dates. The raw variance is not rescaled. -/
@@ -123,7 +123,7 @@ theorem native_uniform_window_past_test_center {Ω S ι : Type*} [M : Measurable
       (∫ ω, H ω * nativeAdaptedCell (A k) (dW k) ω ∂P) = 0 := by
     exact
       native_adapted_cell_test_zero P (F (t k)) (D.pastLe (t k)) (A k) (dW k) H C (Cm (t k))
-        (Hm.mono (D.pastMono (show s ≤ t k from (t k).2.1)) le_rfl)
+        (Hm.mono (D.pastMono (show s ≤ t k from (t k).property.1)) le_rfl)
         (Hi.integrable (by norm_num)) (fun j ω => Cb _ j)
         (fun j =>
           ((D.eval (t (k + 1)) j).mono (D.pastLe (t (k + 1))) le_rfl).sub
@@ -253,8 +253,8 @@ theorem native_partition_same_driver_freezing_and_center {Ω S ι : Type*}
       have diff (s : Icc (l n k : ℝ) (r n k : ℝ)) : dist (i n k s) (l n k) < δ := by
         rw [Subtype.dist_eq, Real.dist_eq]
         change |(s : ℝ) - (l n k : ℝ)| < δ
-        rw [abs_of_nonneg (sub_nonneg.mpr s.2.1)]
-        exact (sub_le_sub_right s.2.2 _).trans_lt ((meshBound n k hk).trans_lt hn)
+        rw [abs_of_nonneg (sub_nonneg.mpr s.property.1)]
+        exact (sub_le_sub_right s.property.2 _).trans_lt ((meshBound n k hk).trans_lt hn)
       have E (s : Icc (l n k : ℝ) (r n k : ℝ)) :
         (∫ ω,
             ∑ j, (σ (X' n k s ω) j - σ (X' n k ⟨(l n k : ℝ), le_rfl, ab' n k⟩ ω) j) ^ 2 ∂P) ≤
@@ -266,7 +266,7 @@ theorem native_partition_same_driver_freezing_and_center {Ω S ι : Type*}
     have dur : (∑ k ∈ range (N n), h k) ≤ T := by
       change (∑ k ∈ range (N n), ((τ n (k + 1) : ℝ) - (τ n k : ℝ))) ≤ b - a
       rw [physical_duration_sum (fun k => (τ n k : ℝ)) (N n)]
-      exact sub_le_sub (τ n (N n)).2.2 (τ n 0).2.1
+      exact sub_le_sub (τ n (N n)).property.2 (τ n 0).property.1
     have bd : (∑ k ∈ range (N n), Q k) ≤ T * e := by
       calc
         _ ≤ ∑ k ∈ range (N n), h k * e := sum_le_sum fun k hk => tq k (mem_range.mp hk)

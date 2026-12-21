@@ -71,8 +71,8 @@ theorem photonSlot_eq_or_of_photonCt {x y s : Wick.PhotonSlot κ} (hx : x.1 = s.
 two-vertex fermion loop, or the two fields of one `photonCt` vertex (the clause of (C₁)). -/
 def InsPair (C : Contraction 1 1 κ) (s s' : Wick.PhotonSlot κ) : Prop :=
   (κ s.1 = .gauge ∧ κ s'.1 = .gauge ∧ s.1 ≠ s'.1 ∧
-      ∃ u w : Wick.FermionVertex κ, u.1 = s.1 ∧ w.1 = s'.1 ∧
-        C.1.1 (.inr u) = .inr w ∧ C.1.1 (.inr w) = .inr u) ∨
+      ∃ u w : Wick.FermionVertex κ, u.val = s.1 ∧ w.val = s'.1 ∧
+        C.val.1 (.inr u) = .inr w ∧ C.val.1 (.inr w) = .inr u) ∨
     (κ s.1 = .photonCt ∧ s'.1 = s.1 ∧ s' ≠ s)
 
 theorem InsPair.symm {C : Contraction 1 1 κ} {s s' : Wick.PhotonSlot κ} (h : InsPair C s s') :
@@ -112,20 +112,20 @@ theorem order_sum_of_isVPChain {n : ℕ} {C : Contraction 1 1 κ} (h : QED.VPCha
     ∑ t, (κ t).order = 2 * n + 3 := by
   obtain ⟨a, b, c, sb, src, dst, ha, hb, hc, h0a, hab, hbc, hc0, hsb, hτ0, hsrc0, hdstn, hτ,
     hins, hall⟩ := h
-  have hinv := C.2
-  have hτ' : ∀ i, C.1.2 (.inr (dst i)) = .inr (src i) := fun i => by
+  have hinv := C.property
+  have hτ' : ∀ i, C.val.2 (.inr (dst i)) = .inr (src i) := fun i => by
     rw [← hτ i, (hinv _).1]
-  have hτsb : C.1.2 (.inr sb) = .inl 0 := by rw [← hτ0, (hinv _).1]
+  have hτsb : C.val.2 (.inr sb) = .inl 0 := by rw [← hτ0, (hinv _).1]
   have hR : ∀ i : Fin n, InsPair C (dst i.castSucc) (src i.succ) := hins
   -- the open-line vertices
-  have hac : a.1 ≠ c.1 := by
+  have hac : a.val ≠ c.val := by
     intro h
     have h' : a = c := Subtype.ext h
     rw [h', hc0] at hab
     exact Sum.inl_ne_inr hab
   -- the vertices of the insertions are not `a` or `c`
-  have hloop : ∀ u w : Wick.FermionVertex κ, C.1.1 (.inr u) = .inr w →
-      C.1.1 (.inr w) = .inr u → u.1 ≠ a.1 ∧ u.1 ≠ c.1 := by
+  have hloop : ∀ u w : Wick.FermionVertex κ, C.val.1 (.inr u) = .inr w →
+      C.val.1 (.inr w) = .inr u → u.val ≠ a.val ∧ u.val ≠ c.val := by
     intro u w huw hwu
     refine ⟨fun h => ?_, fun h => ?_⟩
     · have hu : u = a := Subtype.ext h
@@ -139,17 +139,17 @@ theorem order_sum_of_isVPChain {n : ℕ} {C : Contraction 1 1 κ} (h : QED.VPCha
       subst hu
       rw [hc0] at huw
       exact Sum.inl_ne_inr huw
-  have hinsv : ∀ i : Fin n, (dst i.castSucc).1 ≠ a.1 ∧ (dst i.castSucc).1 ≠ c.1 ∧
-      (src i.succ).1 ≠ a.1 ∧ (src i.succ).1 ≠ c.1 := by
+  have hinsv : ∀ i : Fin n, (dst i.castSucc).1 ≠ a.val ∧ (dst i.castSucc).1 ≠ c.val ∧
+      (src i.succ).1 ≠ a.val ∧ (src i.succ).1 ≠ c.val := by
     intro i
     rcases hins i with ⟨-, -, -, u, w, hu, hw, huw, hwu⟩ | ⟨hct, heq, -⟩
     · rw [← hu, ← hw]
       exact ⟨(hloop u w huw hwu).1, (hloop u w huw hwu).2, (hloop w u hwu huw).1,
         (hloop w u hwu huw).2⟩
     · rw [heq]
-      have hna : (dst i.castSucc).1 ≠ a.1 := fun h => by
+      have hna : (dst i.castSucc).1 ≠ a.val := fun h => by
         rw [h, ha] at hct; exact absurd hct (by decide)
-      have hnc : (dst i.castSucc).1 ≠ c.1 := fun h => by
+      have hnc : (dst i.castSucc).1 ≠ c.val := fun h => by
         rw [h, hc] at hct; exact absurd hct (by decide)
       exact ⟨hna, hnc, hna, hnc⟩
   -- no `src` is a `dst`

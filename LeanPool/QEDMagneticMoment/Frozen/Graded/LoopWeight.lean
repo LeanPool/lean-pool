@@ -26,7 +26,7 @@ representative field. Only flavourings that `C` preserves (G₁′′) enter (G�
 flavour is constant on each loop. -/
 noncomputable def loopWeight {F : Type} (Φ : Lepton.Flavors F) {nf nA N : ℕ}
     {κ : Fin N → Wick.VertexKind} (C : Contraction nf nA κ) (φ : Flavoring F κ) : ℝ :=
-  ∏ q : ClosedLoop C, Φ.coeff (fermionFlavor Φ φ q.1.out)
+  ∏ q : ClosedLoop C, Φ.coeff (fermionFlavor Φ φ q.val.out)
 
 end QED.Graded
 

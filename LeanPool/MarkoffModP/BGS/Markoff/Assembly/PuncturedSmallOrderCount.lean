@@ -27,14 +27,14 @@ noncomputable def normalizedPuncturedMarkoffPointsWithSmallFirstTwoRotationOrder
     Finset ↑(normalizedPuncturedSurface (ZMod p)) := by
   classical
   exact Finset.univ.filter fun x =>
-    rotationOrder x.1.u1 < bound ∧ rotationOrder x.1.u2 < bound
+    rotationOrder x.val.u1 < bound ∧ rotationOrder x.val.u2 < bound
 
 @[simp]
 theorem mem_normalizedPuncturedMarkoffPointsWithSmallFirstTwoRotationOrders_iff
     {p : ℕ} [Fact p.Prime] {bound : ℕ}
     {x : ↑(normalizedPuncturedSurface (ZMod p))} :
     x ∈ normalizedPuncturedMarkoffPointsWithSmallFirstTwoRotationOrders p bound ↔
-      rotationOrder x.1.u1 < bound ∧ rotationOrder x.1.u2 < bound := by
+      rotationOrder x.val.u1 < bound ∧ rotationOrder x.val.u2 < bound := by
   classical
   simp [normalizedPuncturedMarkoffPointsWithSmallFirstTwoRotationOrders]
 
@@ -49,7 +49,7 @@ theorem normalizedPuncturedSmallOrderValues_subset
   obtain ⟨y, hy, rfl⟩ := Finset.mem_map.mp hx
   rw [mem_normalizedPuncturedMarkoffPointsWithSmallFirstTwoRotationOrders_iff] at hy
   exact mem_normalizedMarkoffPointsWithSmallFirstTwoRotationOrders_iff.mpr
-    ⟨y.2.1, hy.1, hy.2⟩
+    ⟨y.property.1, hy.1, hy.2⟩
 
 /-- After forgetting the puncture proof, the punctured small-order set is exactly the canonical
 ambient small-order set with the normalized origin erased.  Thus the puncture is exposed rather
@@ -67,8 +67,8 @@ theorem normalizedPuncturedSmallOrderValues_eq_erase_origin
     rw [mem_normalizedPuncturedMarkoffPointsWithSmallFirstTwoRotationOrders_iff] at hy
     apply Finset.mem_erase.mpr
     refine ⟨?_, mem_normalizedMarkoffPointsWithSmallFirstTwoRotationOrders_iff.mpr
-      ⟨y.2.1, hy.1, hy.2⟩⟩
-    simpa using y.2.2
+      ⟨y.property.1, hy.1, hy.2⟩⟩
+    simpa using y.property.2
   · intro hx
     obtain ⟨hxOrigin, hxSmall⟩ := Finset.mem_erase.mp hx
     rw [mem_normalizedMarkoffPointsWithSmallFirstTwoRotationOrders_iff] at hxSmall

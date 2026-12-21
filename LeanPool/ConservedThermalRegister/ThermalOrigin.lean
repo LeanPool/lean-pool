@@ -32,14 +32,14 @@ theorem boltzmann_summable (u : ℝ) {T : ℝ} (hT : 0 < T) : Summable (boltzman
   · apply
       Summable.of_nonneg_of_le (fun n => (Real.exp_pos _).le) _
         (geo.mul_left (Real.exp (u + T / 2)))
-    intro n; rw [← Real.exp_nat_mul, ← Real.exp_add, Real.exp_le_exp]
+    intro n; rw [← Real.exp_natCast_mul, ← Real.exp_add, Real.exp_le_exp]
     push_cast
     apply (div_le_iff₀ (by positivity : 0 < 2 * T)).2
     nlinarith [sq_nonneg ((n : ℝ) - u - T)]
   · apply
       Summable.of_nonneg_of_le (fun n => (Real.exp_pos _).le) _
         (geo.mul_left (Real.exp (-u + T / 2)))
-    intro n; rw [← Real.exp_nat_mul, ← Real.exp_add, Real.exp_le_exp]
+    intro n; rw [← Real.exp_natCast_mul, ← Real.exp_add, Real.exp_le_exp]
     push_cast
     apply (div_le_iff₀ (by positivity : 0 < 2 * T)).2
     nlinarith [sq_nonneg ((n : ℝ) + u - T)]

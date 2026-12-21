@@ -634,18 +634,18 @@ theorem mk_pt_le (η : Cardinal.{u}) (hη : ℵ₀ ≤ η) : #(Pt η) ≤ (2 : C
   let eval : S → Stage η → Sign := fun p x =>
     if hx : x ≤ p.1 then p.2 ⟨x, hx⟩ else sZero
   have inj : Function.Injective fun f : Pt η =>
-      (⟨Classical.choose f.property, fun i => f.1 i.1⟩ : S) := by
+      (⟨Classical.choose f.property, fun i => f.val i.val⟩ : S) := by
     intro f g h
-    have heval : eval ⟨Classical.choose f.property, fun i => f.1 i.1⟩ =
-        eval ⟨Classical.choose g.property, fun i => g.1 i.1⟩ := congrArg eval h
+    have heval : eval ⟨Classical.choose f.property, fun i => f.val i.val⟩ =
+        eval ⟨Classical.choose g.property, fun i => g.val i.val⟩ := congrArg eval h
     have hβ : Classical.choose f.property = Classical.choose g.property :=
       congrArg Sigma.fst h
     refine Subtype.ext (funext fun x => ?_)
     by_cases hx : x ≤ Classical.choose f.property
     · have hxg : x ≤ Classical.choose g.property := by rwa [← hβ]
-      have hf : eval ⟨Classical.choose f.property, fun i => f.1 i.1⟩ x = f.1 x := by
+      have hf : eval ⟨Classical.choose f.property, fun i => f.val i.val⟩ x = f.val x := by
         simp [eval, hx]
-      have hg : eval ⟨Classical.choose g.property, fun i => g.1 i.1⟩ x = g.1 x := by
+      have hg : eval ⟨Classical.choose g.property, fun i => g.val i.val⟩ x = g.val x := by
         simp [eval, hxg]
       exact hf.symm.trans (congrFun heval x |>.trans hg)
     · have hf := Classical.choose_spec f.property x (le_of_not_ge hx)
@@ -703,7 +703,7 @@ structure PadIndex (μ η : Cardinal.{u}) where
 open Classical in
 /-- Recover the ordinal represented by a padded-sum index. -/
 def PadIndex.ord {μ η : Cardinal.{u}} (a : PadIndex μ η) : Ordinal.{u} :=
-  (Ordinal.ToType.toOrd a.val).1
+  (Ordinal.ToType.toOrd a.val).val
 
 open Classical in
 theorem PadIndex.ord_injective (μ η : Cardinal.{u}) :
@@ -724,7 +724,7 @@ instance (μ η : Cardinal.{u}) : WellFoundedLT (PadIndex μ η) :=
 open Classical in
 theorem PadIndex.ord_lt_mul {μ η : Cardinal.{u}} (a : PadIndex μ η) :
     a.ord < μ.ord * (Order.succ η).ord :=
-  (Ordinal.ToType.toOrd a.val).2
+  (Ordinal.ToType.toOrd a.val).property
 
 open Classical in
 theorem PadIndex.exists_gt (μ η : Cardinal.{u}) (hμ : ℵ₀ ≤ μ) (hη : ℵ₀ ≤ η)
@@ -822,22 +822,22 @@ theorem padSum_fills (μ η : Cardinal.{u}) (hη : ℵ₀ ≤ η) (hμ : ℵ₀ 
     let Lf : Set (Pt η) := {x | ∃ a ∈ L, idx a = β ∧ (ofLex a).2 = x}
     let Rf : Set (Pt η) := {x | ∃ b ∈ R, idx b = β ∧ (ofLex b).2 = x}
     have hLf : #Lf ≤ η := by
-      let φ : Lf → L := fun x => ⟨Classical.choose x.2, (Classical.choose_spec x.2).1⟩
+      let φ : Lf → L := fun x => ⟨Classical.choose x.property, (Classical.choose_spec x.property).1⟩
       have : Function.Injective φ := by
         intro x y h
-        have hx := Classical.choose_spec x.2
-        have hy := Classical.choose_spec y.2
-        have heq : Classical.choose x.2 = Classical.choose y.2 :=
+        have hx := Classical.choose_spec x.property
+        have hy := Classical.choose_spec y.property
+        have heq : Classical.choose x.property = Classical.choose y.property :=
           Subtype.ext_iff.mp h
         exact Subtype.ext (hx.2.2.symm.trans ((congrArg (fun p => (ofLex p).2) heq).trans hy.2.2))
       exact (mk_le_of_injective this).trans (by simpa using hL)
     have hRf : #Rf ≤ η := by
-      let φ : Rf → R := fun x => ⟨Classical.choose x.2, (Classical.choose_spec x.2).1⟩
+      let φ : Rf → R := fun x => ⟨Classical.choose x.property, (Classical.choose_spec x.property).1⟩
       have : Function.Injective φ := by
         intro x y h
-        have hx := Classical.choose_spec x.2
-        have hy := Classical.choose_spec y.2
-        have heq : Classical.choose x.2 = Classical.choose y.2 :=
+        have hx := Classical.choose_spec x.property
+        have hy := Classical.choose_spec y.property
+        have heq : Classical.choose x.property = Classical.choose y.property :=
           Subtype.ext_iff.mp h
         exact Subtype.ext (hx.2.2.symm.trans ((congrArg (fun p => (ofLex p).2) heq).trans hy.2.2))
       exact (mk_le_of_injective this).trans (by simpa using hR)
@@ -880,16 +880,16 @@ theorem padSum_padded (μ η : Cardinal.{u}) (hη : ℵ₀ ≤ η) (hμ0 : ℵ�
   let s : Set (PadSum μ η) := Set.range fun α : PadIndex μ η => toLex (α, q0)
   refine ⟨s, ?_, ?_⟩
   · have e : PadIndex μ η ≃ s :=
-      ⟨fun α => ⟨toLex (α, q0), α, rfl⟩, fun p => (ofLex p.1).1, fun _ => rfl,
-        fun p => by obtain ⟨α, hα⟩ := p.2; exact Subtype.ext (by simp [← hα])⟩
+      ⟨fun α => ⟨toLex (α, q0), α, rfl⟩, fun p => (ofLex p.val).1, fun _ => rfl,
+        fun p => by obtain ⟨α, hα⟩ := p.property; exact Subtype.ext (by simp [← hα])⟩
     calc
       #s = #(PadIndex μ η) := (mk_congr e).symm
       _ = μ := PadIndex.mk_eq μ η hμ0 hημ
       _ = #(PadSum μ η) := (mk_padSum μ η hη hμ0 hημ h2).symm
-  · let φ : s → PadIndex μ η := fun p => (ofLex p.1).1
+  · let φ : s → PadIndex μ η := fun p => (ofLex p.val).1
     refine (InvImage.wf φ (wellFounded_lt (α := PadIndex μ η))).mono fun p q hpq => ?_
-    obtain ⟨α, hα⟩ := p.2
-    obtain ⟨β, hβ⟩ := q.2
+    obtain ⟨α, hα⟩ := p.property
+    obtain ⟨β, hβ⟩ := q.property
     have hpq' : toLex (α, q0) < toLex (β, q0) := by
       change (p : PadSum μ η) < q at hpq
       rwa [← hα, ← hβ] at hpq

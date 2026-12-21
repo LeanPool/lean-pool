@@ -47,21 +47,21 @@ private theorem scaleR_pt2_combo (x y a b : ℝ) (hab : a + b = 1) :
     simpa only [mul_one] using hab
   · rfl
 
-private theorem scaleR_vertical_pos (μ : PtNorm 1) : 0 < μ.1 (pt2 0 1) := by
+private theorem scaleR_vertical_pos (μ : PtNorm 1) : 0 < μ.val (pt2 0 1) := by
   refine lt_of_le_of_ne (apply_nonneg _ _) (Ne.symm ?_)
   intro h
-  have hz := congrArg (fun p : Pt 1 => p.snd (0 : Fin 1)) (μ.2 _ h)
+  have hz := congrArg (fun p : Pt 1 => p.snd (0 : Fin 1)) (μ.property _ h)
   change (1 : ℝ) = 0 at hz
   exact one_ne_zero hz
 
 private theorem scaleR_slope_dist_le (μ : PtNorm 1) (x y : ℝ) :
-    |slopeCost μ x - slopeCost μ y| ≤ μ.1 (pt2 0 1) * |x - y| := by
+    |slopeCost μ x - slopeCost μ y| ≤ μ.val (pt2 0 1) * |x - y| := by
   calc
-    _ ≤ μ.1 (pt2 1 x - pt2 1 y) := μ.1.norm_sub_map_le_sub _ _
+    _ ≤ μ.val (pt2 1 x - pt2 1 y) := μ.val.norm_sub_map_le_sub _ _
     _ = _ := by rw [scaleR_pt2_sub, map_smul_eq_mul, Real.norm_eq_abs, mul_comm]
 
 private theorem scaleR_slope_continuous (μ : PtNorm 1) : Continuous (slopeCost μ) := by
-  apply (LipschitzWith.of_dist_le' (K := μ.1 (pt2 0 1)) _).continuous
+  apply (LipschitzWith.of_dist_le' (K := μ.val (pt2 0 1)) _).continuous
   intro x y
   simpa only [Real.dist_eq] using scaleR_slope_dist_le μ x y
 
@@ -69,7 +69,7 @@ private theorem scaleR_slope_combo (μ : PtNorm 1) (x y a b : ℝ)
     (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1) :
     slopeCost μ (a * x + b * y) ≤ a * slopeCost μ x + b * slopeCost μ y := by
   simpa only [slopeCost, scaleR_pt2_combo x y a b hab, smul_eq_mul] using
-    μ.1.convexOn.2 (mem_univ (pt2 1 x)) (mem_univ (pt2 1 y)) ha hb hab
+    μ.val.convexOn.2 (mem_univ (pt2 1 x)) (mem_univ (pt2 1 y)) ha hb hab
 
 private theorem secondDiff_convex_combo (μ : PtNorm 1) (t x y a b : ℝ)
     (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1) :
@@ -107,7 +107,7 @@ private theorem secondDiff_mul_le (μ : PtNorm 1) (t : ℝ) {u v : ℝ}
   exact h
 
 private theorem secondDiff_le_vertical (μ : PtNorm 1) (t u : ℝ) :
-    secondDiff μ t u ≤ μ.1 (pt2 0 1) * |u| := by
+    secondDiff μ t u ≤ μ.val (pt2 0 1) * |u| := by
   have hp := (le_abs_self (slopeCost μ (t + u) - slopeCost μ t)).trans
     (scaleR_slope_dist_le μ (t + u) t)
   have hm := (le_abs_self (slopeCost μ (t - u) - slopeCost μ t)).trans
@@ -118,8 +118,8 @@ private theorem secondDiff_le_vertical (μ : PtNorm 1) (t u : ℝ) :
   linarith only [hp, hm]
 
 private theorem secondDiff_ge_vertical (μ : PtNorm 1) (t u : ℝ) :
-    μ.1 (pt2 0 1) * |u| - slopeCost μ t ≤ secondDiff μ t u := by
-  have h := map_add_le_add μ.1 (pt2 1 (t + u)) (-pt2 1 (t - u))
+    μ.val (pt2 0 1) * |u| - slopeCost μ t ≤ secondDiff μ t u := by
+  have h := map_add_le_add μ.val (pt2 1 (t + u)) (-pt2 1 (t - u))
   rw [← sub_eq_add_neg, scaleR_pt2_sub, map_smul_eq_mul, Real.norm_eq_abs, map_neg_eq_map] at h
   rw [show t + u - (t - u) = 2 * u by ring, abs_mul, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)] at h
   unfold secondDiff slopeCost
@@ -133,7 +133,7 @@ private theorem secondDiff_continuous (μ : PtNorm 1) (t : ℝ) :
 
 private theorem scaleR_exists_root (μ : PtNorm 1) {s : ℝ} (hs : 0 < s) (t : ℝ) :
     ∃ R : ℝ, 0 < R ∧ s * secondDiff μ t (R ^ 2 / s) = R := by
-  let L := μ.1 (pt2 0 1)
+  let L := μ.val (pt2 0 1)
   have hL : 0 < L := scaleR_vertical_pos μ
   have hg : 0 ≤ slopeCost μ t := apply_nonneg _ _
   let a := 1 / (L + 1)

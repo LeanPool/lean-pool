@@ -155,7 +155,7 @@ theorem heavy_crossing_trials_indep
   calc ∏ ν, (1 - (environmentLaw μ).real (E ν ∩ {ω : Environment | ∀ z ∈ B ν, ω z ≤ w}))
       ≤ ∏ _ν : Fin N, Real.exp (-(q0 / 2)) := hbound
     _ = Real.exp (-(q0 / 2 * (N : ℝ))) := by
-      rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin, ← Real.exp_nat_mul]
+      rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin, ← Real.exp_natCast_mul]
       congr 1
       ring
 

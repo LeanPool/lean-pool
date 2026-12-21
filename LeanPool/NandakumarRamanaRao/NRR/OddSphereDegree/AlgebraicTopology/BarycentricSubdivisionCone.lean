@@ -39,11 +39,11 @@ theorem coneTailFun_mem {k : ℕ} (x : Delta (k + 1))
     (hx : (x : Fin (k + 1 + 1) → ℝ) 0 ≠ 1) :
     coneTailFun x ∈ SphereOddDegree.finiteSimplex ℝ (Fin (k + 1)) := by
   refine ⟨fun i => ?_, ?_⟩
-  · exact div_nonneg (x.2.1 _) (sub_nonneg.2 (x.2.2 ▸ Finset.single_le_sum (fun a _ => x.2.1 a)
+  · exact div_nonneg (x.property.1 _) (sub_nonneg.2 (x.property.2 ▸ Finset.single_le_sum (fun a _ => x.property.1 a)
       (Finset.mem_univ 0)))
   · have hxsum : (x : Fin (k + 1 + 1) → ℝ) 0 + ∑ i : Fin (k + 1), (x : Fin (k + 1 + 1) → ℝ)
       i.succ = 1 := by
-      have h := x.2.2
+      have h := x.property.2
       rw [Fin.sum_univ_succ] at h
       exact h
     have h_sum : ∑ i : Fin (k + 1), (x : Fin (k + 1 + 1) → ℝ) i.succ = 1 - (x : Fin (k + 1 + 1)
@@ -142,8 +142,8 @@ theorem continuousOn_coneTail {k : ℕ} :
   have h_cont_tail : ContinuousOn (fun x : Delta (k + 1) => (coneTail x : Fin (k + 1) → ℝ)) S := by
     refine ContinuousOn.congr ?_ (fun x hx => funext (fun i => coneTail_apply x hx i))
     exact continuousOn_pi.mpr fun i =>
-      ContinuousOn.div (continuous_apply _ |>.comp continuous_subtype_val |>.continuousOn)
-        (continuousOn_const.sub (continuous_apply 0 |>.comp continuous_subtype_val |>.continuousOn))
+      ContinuousOn.div (continuous_apply _ |>.comp continuous_subtypeVal |>.continuousOn)
+        (continuousOn_const.sub (continuous_apply 0 |>.comp continuous_subtypeVal |>.continuousOn))
         fun x hx => sub_ne_zero_of_ne (Ne.symm hx)
   rw [continuousOn_iff_continuous_domRestrict] at *
   exact continuous_induced_rng.mpr h_cont_tail
@@ -161,7 +161,7 @@ theorem continuous_affineConeMap {n k : ℕ} (v : Delta n) (τ : C(Delta k, Delt
       have hlim : Filter.Tendsto (fun e : Delta (k + 1) => abs (1 - (e : Fin (k + 1 + 1) → ℝ)
         0)) (nhds x) (nhds 0) := by
         have h_cont : Continuous (fun e : Delta (k + 1) => abs (1 - (e : Fin (k + 1 + 1) → ℝ) 0)) :=
-          Continuous.abs (continuous_const.sub (continuous_apply 0 |>.comp continuous_subtype_val))
+          Continuous.abs (continuous_const.sub (continuous_apply 0 |>.comp continuous_subtypeVal))
         have := h_cont.continuousAt (x := x)
         dsimp [ContinuousAt] at this
         have hx0 : abs (1 - (x : Fin (k + 1 + 1) → ℝ) 0) = 0 := by simp [hx]
@@ -188,16 +188,16 @@ theorem continuous_affineConeMap {n k : ℕ} (v : Delta n) (τ : C(Delta k, Delt
       exact h_prod
     · refine ContinuousAt.mul ?_ ?_
       · exact ContinuousAt.sub continuousAt_const (continuous_apply 0 |>.comp
-          continuous_subtype_val |>.continuousAt)
+          continuous_subtypeVal |>.continuousAt)
       · have h_tail_at := continuousOn_coneTail.continuousAt (IsOpen.mem_nhds
-          (isOpen_compl_singleton.preimage (continuous_apply 0 |>.comp continuous_subtype_val)) hx)
+          (isOpen_compl_singleton.preimage (continuous_apply 0 |>.comp continuous_subtypeVal)) hx)
         have h_tau_at := τ.continuous.continuousAt (x := coneTail x)
-        have h_eval := (continuous_apply j |>.comp continuous_subtype_val).continuousAt (x := τ
+        have h_eval := (continuous_apply j |>.comp continuous_subtypeVal).continuousAt (x := τ
           (coneTail x))
         exact (h_eval.comp h_tau_at).comp h_tail_at
   have hA_cont : Continuous (fun x : Delta (k + 1) => (x : Fin (k + 1 + 1) → ℝ) 0 * (v : Fin (n
     + 1) → ℝ) j) :=
-    (continuous_apply 0 |>.comp continuous_subtype_val).mul continuous_const
+    (continuous_apply 0 |>.comp continuous_subtypeVal).mul continuous_const
   exact hA_cont.add hB_cont
 
 /-- The affine cone construction bundled as a continuous map. -/
@@ -224,7 +224,7 @@ theorem cone_face_zero {n k : ℕ} (v : Delta n) (τ : Delta k → Delta n) :
     apply Subtype.ext
     ext m
     have h_app := coneTail_apply (cofaceTop k 0 y) h_ne m
-    change (coneTail (cofaceTop k 0 y) : Fin (k + 1) → ℝ) m = y.1 m
+    change (coneTail (cofaceTop k 0 y) : Fin (k + 1) → ℝ) m = y.val m
     rw [h_app, h0, sub_zero, div_one]
     change (cofaceTop k 0 y : Fin (k + 1 + 1) → ℝ) m.succ = y m
     change (SphereOddDegree.FiniteSimplex.map (S := ℝ) (Fin.succAbove 0) y : Fin (k + 1 + 1) →
@@ -415,7 +415,7 @@ theorem coneSimplex_face_one_zero (n : ℕ) (v : Delta n)
     have hcast := cofaceTop_last_castSucc 0 0 y
     have h0 : (0 : Fin 1).castSucc = (0 : Fin 2) := rfl
     have hy0 : (y : Fin 1 → ℝ) 0 = 1 :=
-      (Fin.sum_univ_one (fun i => (y : Fin 1 → ℝ) i)).symm.trans y.2.2
+      (Fin.sum_univ_one (fun i => (y : Fin 1 → ℝ) i)).symm.trans y.property.2
     rw [h0] at hcast
     exact hcast.trans hy0
   apply Subtype.ext

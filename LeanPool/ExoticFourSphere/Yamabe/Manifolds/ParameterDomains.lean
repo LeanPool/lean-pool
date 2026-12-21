@@ -123,7 +123,7 @@ theorem paramTarget_induced {W : Type u} [TopologicalSpace W] [ParamTarget X]
     with _ hy using hy.comp hi.continuousAt
 
 instance (priority := 10) [ParamTarget X] {p : X → Prop} : ParamTarget (Subtype p) :=
-  paramTarget_induced continuous_subtype_val
+  paramTarget_induced continuous_subtypeVal
 
 theorem paramSource_iff : ParamSource X ↔
     ∀ x : X, ∃ p : parameters X → X, (∀ᶠ y in 𝓝 (parameter x), ContinuousAt p y) ∧

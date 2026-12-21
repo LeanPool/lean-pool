@@ -22,6 +22,6 @@ namespace LPP.Busemann
 /-- Read the plus trace at a time in the domain. -/
 def evalPlus {S : Set ℝ} {J : Type*} (f : PairedSkorokhodPath S J)
     (t : {u : ℝ // u ∈ S}) : J → ℝ :=
-  f.1.2 t
+  f.val.2 t
 
 end LPP.Busemann

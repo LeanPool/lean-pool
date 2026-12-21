@@ -92,7 +92,7 @@ theorem det_one_add_strictTime {T X : Type*} [Fintype T] [LinearOrder T]
   intro t _
   have hblock : (1 + N).toSquareBlock Prod.fst t = 1 := by
     ext i j
-    simp [Matrix.toSquareBlock_def, hN i.1 j.1 (by simp [i.2, j.2]),
+    simp [Matrix.toSquareBlock_def, hN i.val j.val (by simp [i.property, j.property]),
       Matrix.one_apply, Subtype.ext_iff]
   rw [hblock, Matrix.det_one]
 

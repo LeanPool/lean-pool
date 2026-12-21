@@ -153,14 +153,14 @@ theorem prop311_ineq (b : 𝔅 → K) (hb : Function.Injective b) (c : Fin n →
   have hθV : ∀ t, θ t ∈ vanishG (om2 n S2) (P2 Qp S2) 0 T := by
     intro t
     rw [hθ]
-    exact Submodule.sum_mem _ (fun s _ => Submodule.smul_mem _ _ (hlamV s s.2))
+    exact Submodule.sum_mem _ (fun s _ => Submodule.smul_mem _ _ (hlamV s s.property))
   have hθgps : ∀ t, gps (om2 n S2) (P2 Qp S2) (θ t) 0
       = gps (om1 n b) (P1 𝔅 Qp) (c1 c) 0 * ∑ s : S1, t s • E (s : K) := by
     intro t
     rw [← gpsL_apply, hθ, map_sum, Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro s _
-    rw [map_smul, gpsL_apply, gps_lamS b c Qp S2 s (hS s s.2), mul_smul_comm]
+    rw [map_smul, gpsL_apply, gps_lamS b c Qp S2 s (hS s s.property), mul_smul_comm]
   have hθN : ∀ t, θ t ∈ relSub (om2 n S2) (P2 Qp S2) → t = 0 := by
     intro t ht
     have h1 := gps_eq_zero_of_mem_relSub _ _ _ ht
@@ -202,7 +202,7 @@ theorem prop311_ineq (b : 𝔅 → K) (hb : Function.Injective b) (c : Fin n →
     apply Finset.sum_eq_zero
     intro s2 _
     by_cases hu : (s2 : K) = u
-    · have h3 : QL Qp (ρ s2 : Fin n → K) = 0 := LinearMap.mem_ker.mp (ρ s2).2
+    · have h3 : QL Qp (ρ s2 : Fin n → K) = 0 := LinearMap.mem_ker.mp (ρ s2).property
       rw [QL_apply] at h3
       refine Eq.trans ?_ h3
       apply Finset.sum_congr rfl

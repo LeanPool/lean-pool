@@ -112,7 +112,7 @@ theorem tensorSectionOperator_eq_zero_of_eval_eq_zero
     (x : B) (h : ∀ v, (L v).val x = 0) (w : dualTensorSections U A) :
     (tensorSectionOperator U A C L w).val x = 0 := by
   obtain ⟨v, rfl⟩ := (tensorSectionEquiv U A).surjective w
-  simp only [tensorSectionOperator, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [tensorSectionOperator, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.symm_apply_apply, tensorSectionEquiv_apply]
   induction v using TensorProduct.inductionOn with
   | tmul u v =>
@@ -126,7 +126,7 @@ theorem tensorSectionOperator_comp_eq_id_sub (X : Submodule ℂ (∀ x, E x))
     tensorSectionOperator U Y X R (tensorSectionOperator U X Y Q w) =
       w - tensorSectionOperator U X X K w := by
   obtain ⟨z, rfl⟩ := (tensorSectionEquiv U X).surjective w
-  simp only [tensorSectionOperator, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [tensorSectionOperator, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.symm_apply_apply]
   rw [← LinearMap.lTensor_comp_apply, h, LinearMap.lTensor_sub, LinearMap.sub_apply,
     LinearMap.lTensor_id_apply, map_sub]

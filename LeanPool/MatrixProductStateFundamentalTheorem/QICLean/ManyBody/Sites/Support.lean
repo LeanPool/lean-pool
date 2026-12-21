@@ -121,8 +121,8 @@ private theorem IsSupportedOn.mul_apply (hA : IsSupportedOn A D) (σ τ : Config
   refine Finset.sum_congr rfl fun a _ ↦ ?_
   refine Finset.sum_eq_single _ (fun y _ hy ↦ ?_) (fun h ↦ absurd (Finset.mem_univ _) h)
   obtain ⟨v, hv⟩ := Function.ne_iff.mp hy
-  rw [hA.1 _ _ ⟨v.1, v.2, ?_⟩, zero_mul]
-  rw [cutEquiv_symm_apply_not_mem _ _ v.2]
+  rw [hA.1 _ _ ⟨v.val, v.property, ?_⟩, zero_mul]
+  rw [cutEquiv_symm_apply_not_mem _ _ v.property]
   exact fun h ↦ hv h.symm
 
 omit [∀ v, DecidableEq (X v)] in

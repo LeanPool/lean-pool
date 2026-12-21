@@ -189,8 +189,8 @@ theorem exists_convReal_derivative_bound {d : ℕ} {D : Set (Space d)}
       Continuous (fun z : P × Space d => iteratedFDeriv ℝ n (g z.1) z.2) := by
     intro n
     have hmap : Continuous (fun z : P × Space d => ((z.1.1.val, z.1.2.val), z.2)) :=
-      ((continuous_subtype_val.comp continuous_fst.fst).prodMk
-        (continuous_subtype_val.comp continuous_fst.snd)).prodMk continuous_snd
+      ((continuous_subtypeVal.comp continuous_fst.fst).prodMk
+        (continuous_subtypeVal.comp continuous_fst.snd)).prodMk continuous_snd
     exact (contDiff_uncurry_iteratedFDeriv hjoint n).continuous.comp hmap
   obtain ⟨C, hC, hpair⟩ := exists_uniform_test_pairing_bound g hL
     (fun p => (htest p).1) (fun p => (htest p).2.2) hcont s

@@ -67,10 +67,10 @@ theorem ext_rowLen {μ ν : YoungDiagram} (h : ∀ i, μ.rowLen i = ν.rowLen i)
 theorem rowLen_le_of_le {ν μ : YoungDiagram} (h : ν ≤ μ) (i : ℕ) : ν.rowLen i ≤ μ.rowLen i := by
   by_contra hc
   have h1 : (i, μ.rowLen i) ∈ ν := ν.mem_iff_lt_rowLen.2 (not_le.1 hc)
-  exact lt_irrefl _ (μ.mem_iff_lt_rowLen.1 (IsConcreteLE.le_iff.1 h h1))
+  exact lt_irrefl _ (μ.mem_iff_lt_rowLen.1 (IsMemLE.le_iff_mem_imp_mem.1 h h1))
 
 theorem le_of_rowLen_le {ν μ : YoungDiagram} (h : ∀ i, ν.rowLen i ≤ μ.rowLen i) : ν ≤ μ :=
-  IsConcreteLE.le_iff.2 fun c hc => by
+  IsMemLE.le_iff_mem_imp_mem.2 fun c hc => by
     obtain ⟨i, j⟩ := c
     rw [YoungDiagram.mem_iff_lt_rowLen] at hc ⊢
     exact lt_of_lt_of_le hc (h i)
@@ -103,11 +103,11 @@ end YoungAux
 
 noncomputable instance (μ : YoungDiagram) : Fintype {ν // Interlaces ν μ} :=
   Fintype.ofInjective
-    (fun ν => (⟨ν.1.cells, mem_powerset.2 (YoungDiagram.cells_subset_iff.2 ν.2.1)⟩ :
+    (fun ν => (⟨ν.val.cells, mem_powerset.2 (YoungDiagram.cells_subset_iff.2 ν.property.1)⟩ :
       μ.cells.powerset))
     (by
       intro a b h
-      have h' : a.1.cells = b.1.cells := congrArg Subtype.val h
+      have h' : a.val.cells = b.val.cells := congrArg Subtype.val h
       exact Subtype.ext (SetLike.ext fun c => by
         rw [← YoungDiagram.mem_cells, ← YoungDiagram.mem_cells, h']))
 
@@ -117,28 +117,28 @@ variable {μ : YoungDiagram} {d : ℕ}
 
 /-- The cells of `μ` whose entry in `T` is below `d`. -/
 @[expose] def lowerShape (T : ssytBounded μ (d + 1)) : YoungDiagram where
-  cells := μ.cells.filter fun c => T.1 c.1 c.2 < d
+  cells := μ.cells.filter fun c => T.val c.1 c.2 < d
   isLowerSet := by
     rintro ⟨a1, a2⟩ ⟨b1, b2⟩ ⟨h1, h2⟩ ha
     rw [Finset.mem_coe, Finset.mem_filter, YoungDiagram.mem_cells] at ha ⊢
     have hb : (b1, b2) ∈ μ := μ.up_left_mem h1 h2 ha.1
     refine ⟨hb, lt_of_le_of_lt ?_ ha.2⟩
-    exact (T.1.row_weak_of_le h2 (μ.up_left_mem h1 le_rfl ha.1)).trans (T.1.col_weak h1 ha.1)
+    exact (T.val.row_weak_of_le h2 (μ.up_left_mem h1 le_rfl ha.1)).trans (T.val.col_weak h1 ha.1)
 
 theorem mem_lowerShape (T : ssytBounded μ (d + 1)) {c : ℕ × ℕ} :
-    c ∈ lowerShape T ↔ c ∈ μ ∧ T.1 c.1 c.2 < d := by
+    c ∈ lowerShape T ↔ c ∈ μ ∧ T.val c.1 c.2 < d := by
   rw [← YoungDiagram.mem_cells, ← YoungDiagram.mem_cells]
   exact Finset.mem_filter
 
 theorem interlaces_lowerShape (T : ssytBounded μ (d + 1)) : Interlaces (lowerShape T) μ := by
-  refine ⟨IsConcreteLE.le_iff.2 fun c hc => ((mem_lowerShape T).1 hc).1, fun i => ?_⟩
+  refine ⟨IsMemLE.le_iff_mem_imp_mem.2 fun c hc => ((mem_lowerShape T).1 hc).1, fun i => ?_⟩
   by_contra hc
   set j := (lowerShape T).rowLen i
   have h1 : (i + 1, j) ∈ μ := μ.mem_iff_lt_rowLen.2 (not_le.1 hc)
   have h2 : (i, j) ∉ lowerShape T := fun h => lt_irrefl _ ((lowerShape T).mem_iff_lt_rowLen.1 h)
   have h3 : (i, j) ∈ μ := μ.up_left_mem (Nat.le_succ i) le_rfl h1
-  have h4 := T.1.col_strict (Nat.lt_add_one i) h1
-  have h5 := T.2 _ ((μ.mem_cells _).2 h1)
+  have h4 := T.val.col_strict (Nat.lt_add_one i) h1
+  have h5 := T.property _ ((μ.mem_cells _).2 h1)
   exact h2 ((mem_lowerShape T).2 ⟨h3, by simp only at h5 ⊢; omega⟩)
 
 /-- `lowerShape` as an element of the interlacing subtype. -/
@@ -148,16 +148,16 @@ def lowerShapeI (T : ssytBounded μ (d + 1)) : {ν // Interlaces ν μ} :=
 /-- Extend a tableau of an interlacing shape `ν` by filling `μ / ν` with the label `d`. -/
 @[expose] def extend {ν : YoungDiagram} (hν : Interlaces ν μ) (S : ssytBounded ν d) :
     ssytBounded μ (d + 1) :=
-  ⟨{ entry := fun i j => if (i, j) ∈ ν then S.1 i j else if (i, j) ∈ μ then d else 0
+  ⟨{ entry := fun i j => if (i, j) ∈ ν then S.val i j else if (i, j) ∈ μ then d else 0
      row_weak' := by
        intro i j1 j2 hj h
        by_cases h2 : (i, j2) ∈ ν
        · have h1 : (i, j1) ∈ ν := ν.up_left_mem le_rfl hj.le h2
          simp only [h1, h2, ↓reduceIte]
-         exact S.1.row_weak hj h2
+         exact S.val.row_weak hj h2
        · simp only [h2, h, ↓reduceIte]
          split_ifs with h1
-         · exact (S.2 _ ((ν.mem_cells _).2 h1)).le
+         · exact (S.property _ ((ν.mem_cells _).2 h1)).le
          · exact le_rfl
          · exact Nat.zero_le _
      col_strict' := by
@@ -165,25 +165,25 @@ def lowerShapeI (T : ssytBounded μ (d + 1)) : {ν // Interlaces ν μ} :=
        by_cases h2 : (i2, j) ∈ ν
        · have h1 : (i1, j) ∈ ν := ν.up_left_mem hi.le le_rfl h2
          simp only [h1, h2, ↓reduceIte]
-         exact S.1.col_strict hi h2
+         exact S.val.col_strict hi h2
        · have h3 : (i1 + 1, j) ∈ μ := μ.up_left_mem hi le_rfl h
          have h1 : (i1, j) ∈ ν := ν.mem_iff_lt_rowLen.2
            (lt_of_lt_of_le (μ.mem_iff_lt_rowLen.1 h3) (hν.2 i1))
          simp only [h1, h2, h, ↓reduceIte]
-         exact S.2 _ ((ν.mem_cells _).2 h1)
+         exact S.property _ ((ν.mem_cells _).2 h1)
      zeros' := by
        intro i j h
-       have h' : (i, j) ∉ ν := fun h' => h (IsConcreteLE.le_iff.1 hν.1 h')
+       have h' : (i, j) ∉ ν := fun h' => h (IsMemLE.le_iff_mem_imp_mem.1 hν.1 h')
        simp only [h, h', ↓reduceIte] },
     fun c hc => by
-      change (if (c.1, c.2) ∈ ν then S.1 c.1 c.2 else if (c.1, c.2) ∈ μ then d else 0) < d + 1
+      change (if (c.1, c.2) ∈ ν then S.val c.1 c.2 else if (c.1, c.2) ∈ μ then d else 0) < d + 1
       have hc' : (c.1, c.2) ∈ μ := (μ.mem_cells _).1 hc
       split_ifs with h1
-      · exact Nat.lt_succ_of_lt (S.2 _ ((ν.mem_cells _).2 h1))
+      · exact Nat.lt_succ_of_lt (S.property _ ((ν.mem_cells _).2 h1))
       · exact Nat.lt_succ_self d⟩
 
 theorem extend_apply {ν : YoungDiagram} (hν : Interlaces ν μ) (S : ssytBounded ν d) (i j : ℕ) :
-    (extend hν S).1 i j = if (i, j) ∈ ν then S.1 i j else if (i, j) ∈ μ then d else 0 :=
+    (extend hν S).val i j = if (i, j) ∈ ν then S.val i j else if (i, j) ∈ μ then d else 0 :=
   rfl
 
 theorem lowerShape_extend {ν : YoungDiagram} (hν : Interlaces ν μ) (S : ssytBounded ν d) :
@@ -193,7 +193,7 @@ theorem lowerShape_extend {ν : YoungDiagram} (hν : Interlaces ν μ) (S : ssyt
   rw [mem_lowerShape, extend_apply]
   by_cases h1 : (i, j) ∈ ν
   · simp only [h1, ↓reduceIte, iff_true]
-    exact ⟨IsConcreteLE.le_iff.1 hν.1 h1, S.2 _ ((ν.mem_cells _).2 h1)⟩
+    exact ⟨IsMemLE.le_iff_mem_imp_mem.1 hν.1 h1, S.property _ ((ν.mem_cells _).2 h1)⟩
   · simp only [h1, iff_false, ↓reduceIte]
     rintro ⟨hμ, hlt⟩
     rw [ite_eq_left hμ] at hlt
@@ -201,23 +201,23 @@ theorem lowerShape_extend {ν : YoungDiagram} (hν : Interlaces ν μ) (S : ssyt
 
 /-- Restrict a tableau `T` to a shape `ν` consisting exactly of the cells with entry `< d`. -/
 @[expose] def restrictTo (ν : YoungDiagram) (T : ssytBounded μ (d + 1))
-    (hT : ∀ c, c ∈ ν ↔ c ∈ μ ∧ T.1 c.1 c.2 < d) : ssytBounded ν d :=
-  ⟨{ entry := fun i j => if (i, j) ∈ ν then T.1 i j else 0
+    (hT : ∀ c, c ∈ ν ↔ c ∈ μ ∧ T.val c.1 c.2 < d) : ssytBounded ν d :=
+  ⟨{ entry := fun i j => if (i, j) ∈ ν then T.val i j else 0
      row_weak' := by
        intro i j1 j2 hj h
        have h1 : (i, j1) ∈ ν := ν.up_left_mem le_rfl hj.le h
        simp only [h1, h, ↓reduceIte]
-       exact T.1.row_weak hj ((hT _).1 h).1
+       exact T.val.row_weak hj ((hT _).1 h).1
      col_strict' := by
        intro i1 i2 j hi h
        have h1 : (i1, j) ∈ ν := ν.up_left_mem hi.le le_rfl h
        simp only [h1, h, ↓reduceIte]
-       exact T.1.col_strict hi ((hT _).1 h).1
+       exact T.val.col_strict hi ((hT _).1 h).1
      zeros' := by
        intro i j h
        simp only [h, ↓reduceIte] },
     fun c hc => by
-      change (if (c.1, c.2) ∈ ν then T.1 c.1 c.2 else 0) < d
+      change (if (c.1, c.2) ∈ ν then T.val c.1 c.2 else 0) < d
       have hc' : (c.1, c.2) ∈ ν := (ν.mem_cells _).1 hc
       rw [ite_eq_left hc']
       exact ((hT _).1 hc').2⟩
@@ -225,43 +225,43 @@ theorem lowerShape_extend {ν : YoungDiagram} (hν : Interlaces ν μ) (S : ssyt
 /-- For a fixed interlacing shape `ν`, tableaux of `ν` with entries `< d` are in bijection with
 tableaux of `μ` with entries `≤ d` whose entries `< d` occupy exactly `ν`. -/
 def fiberEquiv (ν : {ν // Interlaces ν μ}) :
-    ssytBounded ν.1 d ≃ {T : ssytBounded μ (d + 1) // lowerShapeI T = ν} where
-  toFun S := ⟨extend ν.2 S, Subtype.ext (lowerShape_extend ν.2 S)⟩
-  invFun T := restrictTo ν.1 T.1 fun c => by
+    ssytBounded ν.val d ≃ {T : ssytBounded μ (d + 1) // lowerShapeI T = ν} where
+  toFun S := ⟨extend ν.property S, Subtype.ext (lowerShape_extend ν.property S)⟩
+  invFun T := restrictTo ν.val T.val fun c => by
     rw [← mem_lowerShape]
-    have h := congrArg Subtype.val T.2
-    exact (by rw [← h]; rfl : c ∈ ν.1 ↔ c ∈ lowerShape T.1)
+    have h := congrArg Subtype.val T.property
+    exact (by rw [← h]; rfl : c ∈ ν.val ↔ c ∈ lowerShape T.val)
   left_inv S := by
     apply Subtype.ext
     apply SemistandardYoungTableau.ext
     intro i j
-    change (if (i, j) ∈ ν.1 then (extend ν.2 S).1 i j else 0) = S.1 i j
+    change (if (i, j) ∈ ν.val then (extend ν.property S).val i j else 0) = S.val i j
     rw [extend_apply]
-    by_cases h : (i, j) ∈ ν.1
+    by_cases h : (i, j) ∈ ν.val
     · simp only [h, ↓reduceIte]
     · simp only [h, ↓reduceIte]
-      exact (S.1.zeros h).symm
+      exact (S.val.zeros h).symm
   right_inv T := by
-    have hT : ∀ c, c ∈ ν.1 ↔ c ∈ μ ∧ T.1.1 c.1 c.2 < d := fun c => by
+    have hT : ∀ c, c ∈ ν.val ↔ c ∈ μ ∧ T.val.val c.1 c.2 < d := fun c => by
       rw [← mem_lowerShape]
-      have h := congrArg Subtype.val T.2
-      exact (by rw [← h]; rfl : c ∈ ν.1 ↔ c ∈ lowerShape T.1)
+      have h := congrArg Subtype.val T.property
+      exact (by rw [← h]; rfl : c ∈ ν.val ↔ c ∈ lowerShape T.val)
     apply Subtype.ext
     apply Subtype.ext
     apply SemistandardYoungTableau.ext
     intro i j
-    change (if (i, j) ∈ ν.1 then (if (i, j) ∈ ν.1 then T.1.1 i j else 0)
-      else if (i, j) ∈ μ then d else 0) = T.1.1 i j
-    by_cases h : (i, j) ∈ ν.1
+    change (if (i, j) ∈ ν.val then (if (i, j) ∈ ν.val then T.val.val i j else 0)
+      else if (i, j) ∈ μ then d else 0) = T.val.val i j
+    by_cases h : (i, j) ∈ ν.val
     · simp only [h, ↓reduceIte]
     · simp only [h, ↓reduceIte]
       by_cases hμ : (i, j) ∈ μ
       · rw [ite_eq_left hμ]
-        have h1 := T.1.2 _ ((μ.mem_cells _).2 hμ)
-        have h2 : ¬ T.1.1 i j < d := fun h2 => h ((hT _).2 ⟨hμ, h2⟩)
+        have h1 := T.val.property _ ((μ.mem_cells _).2 hμ)
+        have h2 : ¬ T.val.val i j < d := fun h2 => h ((hT _).2 ⟨hμ, h2⟩)
         simp only at h1
         omega
-      · rw [ite_eq_right hμ, T.1.1.zeros hμ]
+      · rw [ite_eq_right hμ, T.val.val.zeros hμ]
 
 end ssytBounded
 
@@ -274,10 +274,10 @@ variable {R : Type*} [CommSemiring R] {d : ℕ}
   if h : n < d then x ⟨n, h⟩ else 1
 
 theorem prod_label_eq_prod_cells {μ : YoungDiagram} (T : ssytBounded μ d) (x : Fin d → R) :
-    ∏ c : μ.cells, x (T.label c) = ∏ c ∈ μ.cells, extendFun x (T.1 c.1 c.2) := by
+    ∏ c : μ.cells, x (T.label c) = ∏ c ∈ μ.cells, extendFun x (T.val c.1 c.2) := by
   rw [← Finset.prod_coe_sort μ.cells]
   refine prod_congr rfl fun c _ => ?_
-  simp only [extendFun, dite_eq_left (T.2 c.1 c.2)]
+  simp only [extendFun, dite_eq_left (T.property c.val c.property)]
   rfl
 
 theorem prod_label_extend {μ ν : YoungDiagram} (hν : Interlaces ν μ) (S : ssytBounded ν d)
@@ -296,7 +296,7 @@ theorem prod_label_extend {μ ν : YoungDiagram} (hν : Interlaces ν μ) (S : s
     rfl
   · refine prod_congr rfl fun c hc => ?_
     have hc' : (c.1, c.2) ∈ ν := (ν.mem_cells _).1 hc
-    have hS := S.2 _ hc
+    have hS := S.property _ hc
     rw [ssytBounded.extend_apply, ite_eq_left hc', extendFun, extendFun, dite_eq_left hS,
       dite_eq_left (Nat.lt_succ_of_lt hS)]
     rfl
@@ -304,14 +304,14 @@ theorem prod_label_extend {μ ν : YoungDiagram} (hν : Interlaces ν μ) (S : s
 /-- **Branching rule**: removing the cells labelled `d` from a tableau with labels `≤ d`. -/
 theorem schurPoly_succ_eq_sum_interlacing (μ : YoungDiagram) (x : Fin (d + 1) → R) :
     schurPoly μ x = ∑ ν : {ν // Interlaces ν μ},
-      x (Fin.last d) ^ (μ.card - ν.1.card) * schurPoly ν.1 (x ∘ Fin.castSucc) := by
+      x (Fin.last d) ^ (μ.card - ν.val.card) * schurPoly ν.val (x ∘ Fin.castSucc) := by
   classical
   unfold schurPoly
   rw [← Fintype.sum_fiberwise ssytBounded.lowerShapeI]
   refine Fintype.sum_congr _ _ fun ν => ?_
   rw [mul_sum]
   exact (Fintype.sum_equiv (ssytBounded.fiberEquiv ν) _ _
-    fun S => (prod_label_extend ν.2 S x).symm).symm
+    fun S => (prod_label_extend ν.property S x).symm).symm
 
 end Branching
 
@@ -372,7 +372,7 @@ theorem det_pow_succ {d : ℕ} (e : Fin (d + 1) → ℕ) (he : ∀ j : Fin d, e 
       · simp [M, U, M']
       · intro p hp
         have h2 : (p : ℕ) ≠ (Fin.last d : ℕ) + 1 := by
-          have := p.2
+          have := p.isLt
           simp only [Fin.val_last]
           omega
         simp only [U, Matrix.of_apply, hp, h2, ↓reduceIte, mul_zero]
@@ -489,18 +489,18 @@ theorem sum_piFinset_eq_sum_interlacing (μ : YoungDiagram) {d : ℕ} (hμ : μ.
     (F : (Fin d → ℕ) → R) :
     y ^ e (Fin.last d) * ∑ r ∈ Fintype.piFinset (fun j : Fin d => Ico (e j.succ) (e j.castSucc)),
         (∏ j, y ^ (e j.castSucc - 1 - r j)) * F r =
-      ∑ ν : {ν // Interlaces ν μ}, if ν.1.colLen 0 ≤ d then
-        y ^ (μ.card - ν.1.card) * F (fun j => ν.1.rowLen j + (d - 1 - j)) else 0 := by
+      ∑ ν : {ν // Interlaces ν μ}, if ν.val.colLen 0 ≤ d then
+        y ^ (μ.card - ν.val.card) * F (fun j => ν.val.rowLen j + (d - 1 - j)) else 0 := by
   classical
   rw [← sum_filter, mul_sum]
   symm
-  refine sum_bij (fun ν _ => fun j : Fin d => ν.1.rowLen j + (d - 1 - j)) ?_ ?_ ?_ ?_
+  refine sum_bij (fun ν _ => fun j : Fin d => ν.val.rowLen j + (d - 1 - j)) ?_ ?_ ?_ ?_
   · intro ν hν
     rw [Fintype.mem_piFinset]
     intro j
-    have h1 := ν.2.2 j
-    have h2 := YoungAux.rowLen_le_of_le ν.2.1 j
-    have hj := j.2
+    have h1 := ν.property.2 j
+    have h2 := YoungAux.rowLen_le_of_le ν.property.1 j
+    have hj := j.isLt
     rw [mem_Ico, he, he, Fin.val_succ, Fin.val_castSucc]
     omega
   · intro ν₁ h₁ ν₂ h₂ h
@@ -545,26 +545,26 @@ theorem sum_piFinset_eq_sum_interlacing (μ : YoungDiagram) {d : ℕ} (hμ : μ.
     · funext j
       have hrj := hr j
       simp only [mem_Ico, he, Fin.val_succ, Fin.val_castSucc] at hrj
-      have hj := j.2
-      simp only [ν, YoungAux.rowLen_ofRowFun, w, j.2, ↓reduceDIte, Fin.eta]
+      have hj := j.isLt
+      simp only [ν, YoungAux.rowLen_ofRowFun, w, j.isLt, ↓reduceDIte, Fin.eta]
       omega
   · intro ν hν
     rw [mem_filter] at hν
-    have hle : ∀ i, ν.1.rowLen i ≤ μ.rowLen i := YoungAux.rowLen_le_of_le ν.2.1
-    have h1 : ∀ j : Fin d, e j.castSucc - 1 - (ν.1.rowLen j + (d - 1 - j)) =
-        μ.rowLen j - ν.1.rowLen j := by
+    have hle : ∀ i, ν.val.rowLen i ≤ μ.rowLen i := YoungAux.rowLen_le_of_le ν.property.1
+    have h1 : ∀ j : Fin d, e j.castSucc - 1 - (ν.val.rowLen j + (d - 1 - j)) =
+        μ.rowLen j - ν.val.rowLen j := by
       intro j
       rw [he, Fin.val_castSucc]
-      have := j.2
+      have := j.isLt
       have := hle j
       omega
-    have hexp : μ.card - ν.1.card = e (Fin.last d) +
-        ∑ j : Fin d, (e j.castSucc - 1 - (ν.1.rowLen j + (d - 1 - j))) := by
+    have hexp : μ.card - ν.val.card = e (Fin.last d) +
+        ∑ j : Fin d, (e j.castSucc - 1 - (ν.val.rowLen j + (d - 1 - j))) := by
       rw [sum_congr rfl fun j _ => h1 j,
-        Fin.sum_univ_eq_sum_range (fun i => μ.rowLen i - ν.1.rowLen i),
+        Fin.sum_univ_eq_sum_range (fun i => μ.rowLen i - ν.val.rowLen i),
         sum_tsub_distrib _ fun i _ => hle i, YoungAux.card_eq_sum_rowLen μ hμ, sum_range_succ,
-        YoungAux.card_eq_sum_rowLen ν.1 hν.2, he, Fin.val_last]
-      have : ∑ i ∈ range d, ν.1.rowLen i ≤ ∑ i ∈ range d, μ.rowLen i :=
+        YoungAux.card_eq_sum_rowLen ν.val hν.2, he, Fin.val_last]
+      have : ∑ i ∈ range d, ν.val.rowLen i ≤ ∑ i ∈ range d, μ.rowLen i :=
         sum_le_sum fun i _ => hle i
       omega
     rw [hexp, pow_add, prod_pow_eq_pow_sum]
@@ -589,7 +589,7 @@ theorem schurPoly_mul_vandermonde : ∀ {d : ℕ} (μ : YoungDiagram), μ.colLen
         intro j
         rw [he', he', Fin.val_succ, Fin.val_castSucc]
         have := κ.rowLen_anti j (j + 1) (Nat.le_succ _)
-        have := j.2
+        have := j.isLt
         omega
       have hA : alternantMatrix κ x = Matrix.of fun i j => x i ^ e j := rfl
       rw [hA, det_pow_succ e hmono x,
@@ -599,8 +599,8 @@ theorem schurPoly_mul_vandermonde : ∀ {d : ℕ} (μ : YoungDiagram), μ.colLen
       rw [schurPoly_succ_eq_sum_interlacing κ x, mul_sum]
       refine sum_congr rfl fun ν _ => ?_
       split_ifs with hν
-      · have ih := schurPoly_mul_vandermonde ν.1 hν x'
-        change y ^ (κ.card - ν.1.card) * (alternantMatrix ν.1 x').det = _
+      · have ih := schurPoly_mul_vandermonde ν.val hν x'
+        change y ^ (κ.card - ν.val.card) * (alternantMatrix ν.val x').det = _
         rw [← ih]
         ring
       · rw [schurPoly_zero_of_lt_colLen (not_le.1 hν), mul_zero, mul_zero]
@@ -623,7 +623,7 @@ theorem strictAnti_shiftedRowLen (μ : YoungDiagram) (d : ℕ) :
     StrictAnti (shiftedRowLen μ d) := by
   intro i j hij
   have h1 := μ.rowLen_anti i j hij.le
-  have h2 := j.2
+  have h2 := j.isLt
   have h3 : (i : ℕ) < j := hij
   simp only [shiftedRowLen]
   omega
@@ -680,17 +680,17 @@ theorem schurPoly_ones_mul_prod (μ : YoungDiagram) {d : ℕ} (hμ : μ.colLen 0
 
 theorem prod_Ioi_sub_bot (d : ℕ) :
     ∏ i : Fin d, ∏ j ∈ Ioi i, ((shiftedRowLen ⊥ d i - shiftedRowLen ⊥ d j : ℕ) : ℝ) =
-      ∏ i : Fin d, ∏ j ∈ Ioi i, ((j.1 - i.1 : ℕ) : ℝ) := by
+      ∏ i : Fin d, ∏ j ∈ Ioi i, ((j.val - i.val : ℕ) : ℝ) := by
   refine prod_congr rfl fun i _ => prod_congr rfl fun j hj => ?_
   have h1 : (i : ℕ) < j := Fin.lt_def.1 (mem_Ioi.1 hj)
-  have h2 := j.2
+  have h2 := j.isLt
   rw [shiftedRowLen_bot, shiftedRowLen_bot, show d - 1 - (i : ℕ) - (d - 1 - j) = j - i by omega]
 
 /-- **Weyl dimension formula**: `s_μ(1^d) = ∏_{i<j} (a_i - a_j) / ∏_{i<j} (j - i)`. -/
 theorem schurPoly_ones_eq_weyl (μ : YoungDiagram) {d : ℕ} (hμ : μ.colLen 0 ≤ d) :
     schurPoly μ (fun _ : Fin d => (1 : ℝ)) =
       (∏ i : Fin d, ∏ j ∈ Ioi i, ((shiftedRowLen μ d i - shiftedRowLen μ d j : ℕ) : ℝ)) /
-        ∏ i : Fin d, ∏ j ∈ Ioi i, ((j.1 - i.1 : ℕ) : ℝ) := by
+        ∏ i : Fin d, ∏ j ∈ Ioi i, ((j.val - i.1 : ℕ) : ℝ) := by
   have hD : ∏ i : Fin d, ∏ j ∈ Ioi i, ((j.1 - i.1 : ℕ) : ℝ) ≠ 0 :=
     prod_ne_zero_iff.2 fun i _ => prod_ne_zero_iff.2 fun j hj => by
       have : (i : ℕ) < j := Fin.lt_def.1 (mem_Ioi.1 hj)

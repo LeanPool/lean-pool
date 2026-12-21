@@ -248,7 +248,7 @@ theorem even_labels [Nonempty Z] :
     (by rw [Fintype.card_prod, Fintype.card_fin]; exact h.1)
   refine ⟨fun x => (e x).1, fun z => ?_⟩
   have hinj : Function.Injective (fun x : {x // (e x).1 = z} => (e x.val).2) :=
-    fun x y he => Subtype.ext (e.injective (Prod.ext (x.2.trans y.2.symm) he))
+    fun x y he => Subtype.ext (e.injective (Prod.ext (x.property.trans y.property.symm) he))
   have hm := Fintype.card_le_of_injective _ hinj
   rw [Fintype.card_fin] at hm
   exact (Nat.mul_le_mul_right r hm).trans (by rw [mul_comm]; exact h.2)

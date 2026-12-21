@@ -80,7 +80,7 @@ theorem integral_products_of_normalizer {N : ℕ} {Γ : Subgroup SL(2, ℝ)}
   have hTU := isIntR_entries_of_mem
     (subgroup_le (hconj _ (mul_mem translation_mem lower_translation_mem)))
   have hdet : x * w - y * z = 1 := by
-    have := g.2
+    have := g.property
     rw [det_fin_two, hx, hy, hz, hw] at this
     exact this
   -- explicit conjugates
@@ -179,7 +179,7 @@ theorem primitive_form_of_normalizer {N : ℕ} [NeZero N] {Γ : Subgroup SL(2, �
     integral_products_of_normalizer subgroup_le translation_mem lower_translation_mem hg
       hx.symm hy.symm hz.symm hw.symm
   have hdet : x * w - y * z = 1 := by
-    have := g.2
+    have := g.property
     rwa [det_fin_two] at this
   have hN : (N : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (NeZero.ne N)
   have hh : (scale : ℝ) ≠ 0 := Nat.cast_ne_zero.2 scale_pos.ne'

@@ -70,7 +70,7 @@ theorem po_ge {r : ℝ} (hr : 0 < r) (m : ℕ) :
       linarith
     have hA : Real.exp (-((m : ℝ) - r) ^ 2 / r) ≤
         Real.exp (-r) * (r * Real.exp 1 / m) ^ m := by
-      rw [← Real.exp_log (show 0 < r * Real.exp 1 / m by positivity), ← Real.exp_nat_mul,
+      rw [← Real.exp_log (show 0 < r * Real.exp 1 / m by positivity), ← Real.exp_natCast_mul,
         ← Real.exp_add]
       apply Real.exp_le_exp.2
       have : (m : ℝ) * Real.log (r * Real.exp 1 / m) ≥ m * (2 - m / r) :=

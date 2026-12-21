@@ -42,7 +42,7 @@ structure AccessibleFibers (f : Y → Z) (K U : Set Y) : Prop where
       (A ∩ (Subtype.val ⁻¹' K)).Nonempty
 
 lemma mem_front_of_open {x : U} (h : IsOpen U) (v : x ∈ frontier cK) : x.val ∈ frontier K := by
-  rw [← h.isOpenMap_subtype_val.preimage_frontier_eq_frontier_preimage continuous_subtype_val] at v
+  rw [← h.isOpenMap_subtype_val.preimage_frontier_eq_frontier_preimage continuous_subtypeVal] at v
   exact v
 
 namespace AccessibleFibers
@@ -53,7 +53,7 @@ include p
 theorem exists_contact (x : U) (h : x.val ∉ K) : ∃ y : U, y.val ∈ K ∧ y ∈ closure
     (ConfigurationFiber x) := by
   have i : (univ ∩ cK).Nonempty := by rw [univ_inter]; exact p.connected.1
-  obtain ⟨y,-, u, b⟩ := exists_accessible_point (p.closed.preimage continuous_subtype_val)
+  obtain ⟨y,-, u, b⟩ := exists_accessible_point (p.closed.preimage continuous_subtypeVal)
     isPreconnected_univ
     (x := x) (mem_univ x) h i
   exact ⟨y, b, u⟩
@@ -68,8 +68,8 @@ theorem projection_value {x y : U} (t : x.val ∉ K) (m : y ∈ closure (Configu
     (b : y.val ∈ K) : p.proj x.val = f y.val := by
   let l := (Subtype.val : U → Y)
   unfold proj; rw [dite_eq_right t]
-  exact front_const (f := f ∘ l) (K := cK) p.connected.2 (p.closed.preimage continuous_subtype_val)
-    (p.cont.comp continuous_subtype_val.continuousOn (fun _ h => h)) (p.countable_frontier.mono (by
+  exact front_const (f := f ∘ l) (K := cK) p.connected.2 (p.closed.preimage continuous_subtypeVal)
+    (p.cont.comp continuous_subtypeVal.continuousOn (fun _ h => h)) (p.countable_frontier.mono (by
       rintro _ ⟨x, h, rfl⟩; exact ⟨x.val, ⟨mem_front_of_open p.openU h, x.prop⟩, rfl⟩))
     isPreconnected_connectedComponentIn (connectedComponentIn_subset _ _) (p.exists_contact x
       t).choose_spec.2 m
@@ -91,7 +91,7 @@ theorem image_frontier {x : U} (t : x.val ∉ K) : p.proj x.val ∈ f '' (fronti
 lemma locallyConstant_off {y : Y} (h : y ∉ K) : ∀ᶠ z in 𝓝 y, p.proj y = p.proj z := by
   let x : U := ⟨_, p.compl_subset h⟩
   have k := (p.openU.isOpenMap_subtype_val _
-    ((p.closed.preimage continuous_subtype_val).isOpen_compl.connectedComponentIn)).mem_nhds
+    ((p.closed.preimage continuous_subtypeVal).isOpen_compl.connectedComponentIn)).mem_nhds
     (mem_image_of_mem Subtype.val (show x ∈ ConfigurationFiber x from mem_connectedComponentIn h))
   refine mem_of_superset k ?_; rintro _ ⟨v, t, rfl⟩; exact p.projection_eq t
 
@@ -101,7 +101,7 @@ theorem at_design {x : Y} (h : x ∈ K) (N : Set Y) (m : N ∈ 𝓝 x) :
   by_cases g : z ∈ K
   · exact ⟨z, ⟨g, hz⟩, (p.use_proj z g).symm⟩
   obtain ⟨A, w, H, e, F⟩ := t g
-  obtain ⟨y, b, l, i⟩ := exists_accessible_point (p.closed.preimage continuous_subtype_val) H w g F
+  obtain ⟨y, b, l, i⟩ := exists_accessible_point (p.closed.preimage continuous_subtypeVal) H w g F
   exact ⟨(y : Y), ⟨i, e b⟩, (p.projection_value (x := ⟨z, p.compl_subset g⟩) g l i).symm⟩
 
 theorem continuous : Continuous p.proj := by

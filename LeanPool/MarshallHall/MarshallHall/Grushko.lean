@@ -229,7 +229,7 @@ theorem rank_freeGroup_finite (α : Type u) [Fintype α] :
       change Module.finrank ℤ (Submodule.span ℤ (T : Set (FreeAddCommGroup α))) ≤ T.card at hfin
       rw [hspan] at hfin
       simpa only [finrank_top] using hfin
-    rw [Module.finrank_eq_card_basis (FreeAbelianGroup.basis α)] at hfin'
+    rw [Module.finrank_eq_card_basis (FreeAddCommGroup.basis α)] at hfin'
     have hT : T.card ≤ S.card := by
       simpa only [T] using
         (Finset.card_image_le : (S.image abelianizedValue).card ≤ S.card)

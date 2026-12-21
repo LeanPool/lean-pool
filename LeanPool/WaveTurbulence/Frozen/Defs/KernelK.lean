@@ -61,10 +61,10 @@ noncomputable def kernelK (F : ℕ → Mom d → ℝ) (LG : LayeredGarden w)
     (nfl : Fin d → ℤ) : ℂ :=
   (coupling d L γ δ : ℂ) ^ LG.garden.order * LG.garden.zeta *
     ∑' κ : GenDecoration LG.garden d nroot nfl,
-      (epsDec LG.garden κ.1 : ℂ) *
-        phaseIntegral L γ δ LG.garden (kDomain LG up s) s (cosetDecoration LG.garden L k₀ κ.1) *
+      (epsDec LG.garden κ.val : ℂ) *
+        phaseIntegral L γ δ LG.garden (kDomain LG up s) s (cosetDecoration LG.garden L k₀ κ.val) *
         ∏ ℓ ∈ inputLeaves LG.garden,
-          (F (LG.layer ℓ.toNode) (cosetDecoration LG.garden L k₀ κ.1 ℓ.toNode) : ℂ)
+          (F (LG.layer ℓ.toNode) (cosetDecoration LG.garden L k₀ κ.val ℓ.toNode) : ℂ)
 
 end Kernels
 end WaveTurbulence

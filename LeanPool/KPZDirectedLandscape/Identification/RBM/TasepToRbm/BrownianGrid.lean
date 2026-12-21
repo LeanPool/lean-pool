@@ -167,7 +167,7 @@ theorem hasLaw_brownianIncrement (hW : ∀ j, PathLaws.IsTwoSidedBrownianReal (W
   · have h1 := (hW (p.1 + 1 : ℕ)).1.hasLaw_sub (t * p.2 / M) (t * (p.2 + 1 : ℕ) / M)
     have hvar : nndist ((t * p.2 / M : ℝ≥0) : ℝ) ((t * (p.2 + 1 : ℕ) / M : ℝ≥0) : ℝ) = t / M := by
       apply NNReal.coe_injective
-      rw [coe_nndist, Real.dist_eq, abs_sub_comm]
+      rw [coe_nnDist, Real.dist_eq, abs_sub_comm]
       push_cast
       rw [show (t : ℝ) * ((p.2 : ℕ) + 1) / M - t * (p.2 : ℕ) / M = t / M by ring]
       exact abs_of_nonneg (by positivity)

@@ -404,7 +404,7 @@ noncomputable def activeSimplexes : Finset (Finset K.ActiveVertex) :=
   simp only [activeSimplexes, Finset.mem_filter, Finset.mem_univ, true_and]
 
 theorem active_position_image (s : Finset K.ActiveVertex) :
-    (fun v : K.ActiveVertex => K.position v.1) '' (s : Set K.ActiveVertex) =
+    (fun v : K.ActiveVertex => K.position v.val) '' (s : Set K.ActiveVertex) =
       K.position '' ((s.map K.activeEmbedding : Finset K.Vertex) : Set K.Vertex) := by
   ext x
   simp only [Set.mem_image, SetLike.mem_coe, Subtype.exists, exists_and_right, activeEmbedding,
@@ -415,7 +415,7 @@ theorem active_position_image (s : Finset K.ActiveVertex) :
 /-- Delete all unused vertices without changing the support or any face geometry. -/
 noncomputable def active : PlaneComplex where
   Vertex := K.ActiveVertex
-  position := fun v => K.position v.1
+  position := fun v => K.position v.val
   position_injective := fun v w h => Subtype.ext (K.position_injective h)
   simplexes := K.activeSimplexes
   nonempty_of_mem := by
@@ -436,11 +436,11 @@ noncomputable def active : PlaneComplex where
     intro s hs
     have h := K.affineIndependent (s.map K.activeEmbedding) (K.mem_activeSimplexes.mp hs)
     let e : s ↪ (s.map K.activeEmbedding) :=
-      { toFun := fun v => ⟨v.1.1, Finset.mem_map.mpr ⟨v.1, v.2, rfl⟩⟩
+      { toFun := fun v => ⟨v.val.val, Finset.mem_map.mpr ⟨v.val, v.property, rfl⟩⟩
         inj' := by
           intro v w hvw
-          have hval : v.1.1 = w.1.1 :=
-            congrArg (fun q : (s.map K.activeEmbedding) => q.1) hvw
+          have hval : v.val.val = w.val.val :=
+            congrArg (fun q : (s.map K.activeEmbedding) => q.val) hvw
           exact Subtype.ext (Subtype.ext hval) }
     exact h.comp_embedding e
   face_inter := by
@@ -466,7 +466,7 @@ theorem active_support : (active K).support = K.support := by
     rw [PlaneComplex.support] at hx ⊢
     simp only [Set.mem_iUnion] at hx ⊢
     obtain ⟨s, hs, hxs⟩ := hx
-    let t : Finset K.ActiveVertex := Finset.univ.filter fun v => v.1 ∈ s
+    let t : Finset K.ActiveVertex := Finset.univ.filter fun v => v.val ∈ s
     have hmap : t.map K.activeEmbedding = s := by
       apply Finset.Subset.antisymm
       · intro v hv
@@ -487,7 +487,7 @@ theorem IsPure2.active (hpure : K.IsPure2) : (active K).IsPure2 := by
   intro s hs
   obtain ⟨t, ht, hst, htcard⟩ := hpure (s.map K.activeEmbedding)
     (K.mem_activeSimplexes.mp hs)
-  let t' := (Finset.univ : Finset K.ActiveVertex).filter fun v => v.1 ∈ t
+  let t' := (Finset.univ : Finset K.ActiveVertex).filter fun v => v.val ∈ t
   have hmap : t'.map K.activeEmbedding = t := by
     apply Finset.Subset.antisymm
     · intro v hv
@@ -560,7 +560,7 @@ noncomputable def usedSimplexes : Finset (Finset K.UsedVertex) :=
   simp only [usedSimplexes, Finset.mem_filter, Finset.mem_univ, true_and]
 
 theorem used_position_image (s : Finset K.UsedVertex) :
-    (fun v : K.UsedVertex => K.position v.1) '' (s : Set K.UsedVertex) =
+    (fun v : K.UsedVertex => K.position v.val) '' (s : Set K.UsedVertex) =
       K.position '' ((s.map K.usedEmbedding : Finset K.Vertex) : Set K.Vertex) := by
   ext x
   simp only [Set.mem_image, SetLike.mem_coe, Subtype.exists, exists_and_right, usedEmbedding,
@@ -571,7 +571,7 @@ theorem used_position_image (s : Finset K.UsedVertex) :
 /-- Delete vertices unused by every face, without changing the represented complex. -/
 noncomputable def used : PlaneComplex where
   Vertex := K.UsedVertex
-  position := fun v => K.position v.1
+  position := fun v => K.position v.val
   position_injective := fun v w h => Subtype.ext (K.position_injective h)
   simplexes := K.usedSimplexes
   nonempty_of_mem := by
@@ -592,10 +592,10 @@ noncomputable def used : PlaneComplex where
     intro s hs
     have h := K.affineIndependent (s.map K.usedEmbedding) (K.mem_usedSimplexes.mp hs)
     let e : s ↪ (s.map K.usedEmbedding) :=
-      { toFun := fun v => ⟨v.1.1, Finset.mem_map.mpr ⟨v.1, v.2, rfl⟩⟩
+      { toFun := fun v => ⟨v.val.val, Finset.mem_map.mpr ⟨v.val, v.property, rfl⟩⟩
         inj' := by
           intro v w hvw
-          have hval : v.1.1 = w.1.1 := congrArg (fun q => q.1) hvw
+          have hval : v.val.val = w.val.val := congrArg (fun q => q.val) hvw
           exact Subtype.ext (Subtype.ext hval) }
     exact h.comp_embedding e
   face_inter := by
@@ -621,7 +621,7 @@ theorem used_support : (used K).support = K.support := by
     rw [PlaneComplex.support] at hx ⊢
     simp only [Set.mem_iUnion] at hx ⊢
     obtain ⟨s, hs, hxs⟩ := hx
-    let t : Finset K.UsedVertex := Finset.univ.filter fun v => v.1 ∈ s
+    let t : Finset K.UsedVertex := Finset.univ.filter fun v => v.val ∈ s
     have hmap : t.map K.usedEmbedding = s := by
       apply Finset.Subset.antisymm
       · intro v hv
@@ -639,8 +639,8 @@ theorem used_support : (used K).support = K.support := by
 theorem used_vertex_face (v : K.UsedVertex) :
     ({v} : Finset (used K).Vertex) ∈ (used K).simplexes := by
   apply K.mem_usedSimplexes.mpr
-  obtain ⟨s, hs, hvs⟩ := v.2
-  apply K.down_closed s hs {v.1}
+  obtain ⟨s, hs, hvs⟩ := v.property
+  apply K.down_closed s hs {v.val}
   · simpa [usedEmbedding] using hvs
   · exact Finset.singleton_nonempty _
 
@@ -650,7 +650,7 @@ theorem exists_used_face_eq (s : Finset K.Vertex) (hs : s ∈ K.simplexes) :
     ∃ t : Finset (used K).Vertex, t ∈ (used K).simplexes ∧
       t.map K.usedEmbedding = s ∧ (used K).cellCarrier t = K.cellCarrier s := by
   classical
-  let t : Finset K.UsedVertex := Finset.univ.filter fun v => v.1 ∈ s
+  let t : Finset K.UsedVertex := Finset.univ.filter fun v => v.val ∈ s
   have hmap : t.map K.usedEmbedding = s := by
     apply Finset.Subset.antisymm
     · intro v hv
@@ -668,7 +668,7 @@ theorem IsPure2.used (hpure : K.IsPure2) : (used K).IsPure2 := by
   intro s hs
   obtain ⟨t, ht, hst, htcard⟩ := hpure (s.map K.usedEmbedding)
     (K.mem_usedSimplexes.mp hs)
-  let t' : Finset K.UsedVertex := Finset.univ.filter fun v => v.1 ∈ t
+  let t' : Finset K.UsedVertex := Finset.univ.filter fun v => v.val ∈ t
   have hmap : t'.map K.usedEmbedding = t := by
     apply Finset.Subset.antisymm
     · intro v hv
@@ -777,13 +777,13 @@ noncomputable def mapGraph (f : Plane → Plane)
         exact K.position_injective (hinj (hvertex v) (hvertex w) h)
     have hAI := affineIndependent_finset_of_card_le_two A hAcard
     let e : s ↪ A :=
-      { toFun := fun v => ⟨f (K.position v), Finset.mem_image.mpr ⟨v, v.2, rfl⟩⟩
+      { toFun := fun v => ⟨f (K.position v), Finset.mem_image.mpr ⟨v, v.property, rfl⟩⟩
         inj' := by
           intro v w hvw
-          have hval : f (K.position v.1) = f (K.position w.1) :=
-            congrArg (fun q : A => q.1) hvw
+          have hval : f (K.position v.val) = f (K.position w.val) :=
+            congrArg (fun q : A => q.val) hvw
           exact Subtype.ext (K.position_injective
-            (hinj (hvertex v.1) (hvertex w.1) hval)) }
+            (hinj (hvertex v.val) (hvertex w.val) hval)) }
     exact hAI.comp_embedding e
   face_inter := by
     intro s hs t ht
@@ -873,13 +873,13 @@ noncomputable def realizationHomeomorphAll :
     GeometricRealization K.Vertex K.simplexes ≃ₜ K.support := by
   classical
   have hmem : ∀ x : GeometricRealization K.Vertex K.simplexes,
-      K.baryEval x.1 ∈ K.support := by
+      K.baryEval x.val ∈ K.support := by
     rintro ⟨x, ⟨h0, h1⟩, t, ht, hsupp⟩
     exact Set.mem_biUnion ht (K.baryEval_mem_cellCarrier hsupp h0 h1)
   let phi : GeometricRealization K.Vertex K.simplexes → K.support :=
-    fun x => ⟨K.baryEval x.1, hmem x⟩
+    fun x => ⟨K.baryEval x.val, hmem x⟩
   have hcont : Continuous phi :=
-    Continuous.subtype_mk (K.continuous_baryEval.comp continuous_subtype_val) _
+    Continuous.subtype_mk (K.continuous_baryEval.comp continuous_subtypeVal) _
   have hinj : Function.Injective phi := by
     rintro ⟨x, ⟨hx0, hx1⟩, t, ht, hxsupp⟩ ⟨y, ⟨hy0, hy1⟩, u, hu, hysupp⟩ heq
     have heval : K.baryEval x = K.baryEval y := congrArg Subtype.val heq
@@ -913,7 +913,7 @@ noncomputable def realizationHomeomorphAll :
 
 @[simp] theorem realizationHomeomorphAll_apply
     (x : GeometricRealization K.Vertex K.simplexes) :
-    (K.realizationHomeomorphAll x).1 = K.baryEval x.1 := rfl
+    (K.realizationHomeomorphAll x).val = K.baryEval x.val := rfl
 
 /-- Reposition a plane complex while retaining its abstract simplexes. -/
 noncomputable def reposition (position' : K.Vertex → Plane)
@@ -959,7 +959,7 @@ noncomputable def repositionMap (position' : K.Vertex → Plane)
   classical
   exact fun x =>
     if hx : x ∈ K.support then
-      (K.repositionHomeomorphAll position' hinj haff hface ⟨x, hx⟩).1
+      (K.repositionHomeomorphAll position' hinj haff hface ⟨x, hx⟩).val
     else 0
 
 theorem repositionMap_apply_realization (position' : K.Vertex → Plane)
@@ -970,14 +970,14 @@ theorem repositionMap_apply_realization (position' : K.Vertex → Plane)
           convexHull ℝ (position' '' (t : Set K.Vertex)) =
         convexHull ℝ (position' '' ((s ∩ t : Finset K.Vertex) : Set K.Vertex)))
     (x : GeometricRealization K.Vertex K.simplexes) :
-    K.repositionMap position' hinj haff hface (K.baryEval x.1) =
-      (K.reposition position' hinj haff hface).baryEval x.1 := by
-  have hxmem : K.baryEval x.1 ∈ K.support :=
-    (K.realizationHomeomorphAll x).2
+    K.repositionMap position' hinj haff hface (K.baryEval x.val) =
+      (K.reposition position' hinj haff hface).baryEval x.val := by
+  have hxmem : K.baryEval x.val ∈ K.support :=
+    (K.realizationHomeomorphAll x).property
   simp only [repositionMap, dite_eq_left hxmem, repositionHomeomorphAll]
   change ((K.reposition position' hinj haff hface).realizationHomeomorphAll
-    (K.realizationHomeomorphAll.symm ⟨K.baryEval x.1, hxmem⟩)).1 = _
-  have heq : K.realizationHomeomorphAll.symm ⟨K.baryEval x.1, hxmem⟩ = x := by
+    (K.realizationHomeomorphAll.symm ⟨K.baryEval x.val, hxmem⟩)).val = _
+  have heq : K.realizationHomeomorphAll.symm ⟨K.baryEval x.val, hxmem⟩ = x := by
     apply K.realizationHomeomorphAll.injective
     apply Subtype.ext
     simp

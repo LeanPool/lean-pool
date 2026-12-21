@@ -51,7 +51,7 @@ theorem bernoulli_cover_exponential_le (p a s : ℝ) (r M : ℕ)
     simpa only [mul_comm] using this
   have hMexp := mul_le_mul_of_nonneg_left hMp hexp
   have hpow : (9 ^ r : ℝ) = Real.exp ((r : ℝ) * Real.log 9) := by
-    rw [Real.exp_nat_mul, Real.exp_log (by norm_num : (0 : ℝ) < 9)]
+    rw [Real.exp_natCast_mul, Real.exp_log (by norm_num : (0 : ℝ) < 9)]
   rw [hpow, ← Real.exp_add]
   apply Real.exp_le_exp.mpr
   nlinarith only [hrlog, hMexp]

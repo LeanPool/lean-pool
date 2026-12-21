@@ -63,7 +63,7 @@ noncomputable def futureWordDInfinite {n : ℕ} (p q : Fin n)
   ⟨fun t => f ((Equiv.swap p q) j) t + futureWordRoot p q j *
     (futureMin g t - futureMin g 0),
     (f ((Equiv.swap p q) j)).continuous.add (continuous_const.mul
-      (((continuous_futureMin g).comp continuous_subtype_val).sub continuous_const))⟩
+      (((continuous_futureMin g).comp continuous_subtypeVal).sub continuous_const))⟩
 
 /-- BBO (5.5): the continuous infinite root operation has the centered
 future-infimum formula on nonnegative times. -/

@@ -83,7 +83,7 @@ theorem isUnimodular_one_of_rankAtStalk_ne_zero
   have h1 : (1 : R) ∈ m • (⊤ : Submodule k R) := by
     rw [← hs 1, Finsupp.linearCombination_apply]
     exact Submodule.sum_mem _ fun j _ ↦
-      Submodule.smul_mem_smul (hIm ⟨Finsupp.lapply j ∘ₗ s, rfl⟩) trivial
+      Submodule.smul_mem_smul (hIm ⟨FunLike.evalLinearMap j ∘ₗ s, rfl⟩) trivial
   -- Hence every `x = x · 1` is in `𝔪 R`.
   have htop : (⊤ : Submodule k R) ≤ m • ⊤ := fun x _ ↦ by
     have hx := Submodule.mem_map_of_mem (f := LinearMap.mulLeft k x) h1
@@ -114,7 +114,7 @@ theorem nonempty_of_rankAtStalk_eq_two (hR : Module.rankAtStalk (R := k) R = fun
     simp [π, LinearMap.toSpanSingleton_apply]
   have hdecomp (x : R) : x = l x • (1 : R) + (π x : R) := by rw [hπ]; abel
   have hπL (y : L) : π y = y := Subtype.ext (by
-    rw [hπ, LinearMap.mem_ker.mp y.2, zero_smul, sub_zero])
+    rw [hπ, LinearMap.mem_ker.mp y.property, zero_smul, sub_zero])
   have hπ1 : π 1 = 0 := Subtype.ext (by rw [hπ, hl, one_smul, sub_self]; rfl)
   have : Module.Finite k L := Module.Finite.of_surjective π fun y ↦ ⟨y, hπL y⟩
   have : Module.Projective k L :=

@@ -50,12 +50,12 @@ theorem slopeCost_convexOn (μ : PtNorm 1) : ConvexOn ℝ univ (slopeCost μ) :=
   refine ⟨convex_univ, ?_⟩
   intro x _ y _ a b ha hb hab
   simpa only [slopeCost, smul_eq_mul, convex_pt2_combo x y a b hab] using
-    μ.1.convexOn.2 (mem_univ (pt2 1 x)) (mem_univ (pt2 1 y)) ha hb hab
+    μ.val.convexOn.2 (mem_univ (pt2 1 x)) (mem_univ (pt2 1 y)) ha hb hab
 
 theorem abs_slopeCost_sub_le (μ : PtNorm 1) (s t : ℝ) :
-    |slopeCost μ s - slopeCost μ t| ≤ μ.1 (pt2 0 1) * |s - t| := by
+    |slopeCost μ s - slopeCost μ t| ≤ μ.val (pt2 0 1) * |s - t| := by
   calc
-    _ ≤ μ.1 (pt2 1 s - pt2 1 t) := μ.1.norm_sub_map_le_sub _ _
+    _ ≤ μ.val (pt2 1 s - pt2 1 t) := μ.val.norm_sub_map_le_sub _ _
     _ = _ := by rw [convex_pt2_sub, map_smul_eq_mul, Real.norm_eq_abs, mul_comm]
 
 private theorem convex_pt2_smul (a x y : ℝ) : a • pt2 x y = pt2 (a * x) (a * y) := by
@@ -65,19 +65,19 @@ private theorem convex_pt2_smul (a x y : ℝ) : a • pt2 x y = pt2 (a * x) (a *
 /-- `g(t) = |t| g(1/t)` (scales.tex l.172), from the lattice symmetries (LD-SYM's
 `timeConstant_swap`, `timeConstant_refl` supply `hswap`, `hrefl` for the time constant). -/
 theorem slopeCost_eq_abs_mul_slopeCost_inv (μ : PtNorm 1)
-    (hswap : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 b a))
-    (hrefl : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b))) {t : ℝ} (ht : t ≠ 0) :
+    (hswap : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 b a))
+    (hrefl : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b))) {t : ℝ} (ht : t ≠ 0) :
     slopeCost μ t = |t| * slopeCost μ t⁻¹ := by
   have hpos (s : ℝ) (hs : 0 < s) : slopeCost μ s = s * slopeCost μ s⁻¹ := by
-    change μ.1 (pt2 1 s) = s * μ.1 (pt2 1 s⁻¹)
+    change μ.val (pt2 1 s) = s * μ.val (pt2 1 s⁻¹)
     calc
-      μ.1 (pt2 1 s) = μ.1 (pt2 s 1) := hswap 1 s
-      _ = μ.1 (s • pt2 1 s⁻¹) := by
+      μ.val (pt2 1 s) = μ.val (pt2 s 1) := hswap 1 s
+      _ = μ.val (s • pt2 1 s⁻¹) := by
         rw [convex_pt2_smul, mul_one, mul_inv_cancel₀ hs.ne']
-      _ = s * μ.1 (pt2 1 s⁻¹) := by
+      _ = s * μ.val (pt2 1 s⁻¹) := by
         rw [map_smul_eq_mul, Real.norm_eq_abs, abs_of_pos hs]
   rcases ht.lt_or_gt with h | h
-  · change μ.1 (pt2 1 t) = |t| * μ.1 (pt2 1 t⁻¹)
+  · change μ.val (pt2 1 t) = |t| * μ.val (pt2 1 t⁻¹)
     rw [hrefl 1 t, abs_of_neg h, hrefl 1 t⁻¹]
     simpa only [slopeCost, inv_neg] using hpos (-t) (neg_pos.mpr h)
   · rw [abs_of_pos h]
@@ -133,7 +133,7 @@ theorem secondDiff_monotoneOn (μ : PtNorm 1) (t : ℝ) : MonotoneOn (secondDiff
       (mul_le_of_le_one_left (secondDiff_nonneg μ t y) ((div_le_one hy).2 hxy.le))
 
 theorem secondDiff_le_mul_abs (μ : PtNorm 1) (t u : ℝ) :
-    secondDiff μ t u ≤ μ.1 (pt2 0 1) * |u| := by
+    secondDiff μ t u ≤ μ.val (pt2 0 1) * |u| := by
   have hp := (le_abs_self (slopeCost μ (t + u) - slopeCost μ t)).trans
     (abs_slopeCost_sub_le μ (t + u) t)
   have hm := (le_abs_self (slopeCost μ (t - u) - slopeCost μ t)).trans
@@ -144,8 +144,8 @@ theorem secondDiff_le_mul_abs (μ : PtNorm 1) (t u : ℝ) :
   linarith only [hp, hm]
 
 theorem abs_mul_sub_le_secondDiff (μ : PtNorm 1) (t u : ℝ) :
-    |u| * μ.1 (pt2 0 1) - 2 * slopeCost μ t ≤ secondDiff μ t u := by
-  have h := map_add_le_add μ.1 (pt2 1 (t + u)) (-pt2 1 (t - u))
+    |u| * μ.val (pt2 0 1) - 2 * slopeCost μ t ≤ secondDiff μ t u := by
+  have h := map_add_le_add μ.val (pt2 1 (t + u)) (-pt2 1 (t - u))
   rw [← sub_eq_add_neg, convex_pt2_sub, map_smul_eq_mul, Real.norm_eq_abs, map_neg_eq_map,
     show t + u - (t - u) = 2 * u by ring, abs_mul,
     abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)] at h

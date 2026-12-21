@@ -41,11 +41,11 @@ private theorem apGeom_pt2_add (a b x y : ℝ) :
     intro i
     rfl
 
-private theorem apGeom_norm_pos (μ : PtNorm 1) {z : Pt 1} (hz : z ≠ 0) : 0 < μ.1 z :=
-  lt_of_le_of_ne (apply_nonneg _ _) (fun h => hz (μ.2 _ h.symm))
+private theorem apGeom_norm_pos (μ : PtNorm 1) {z : Pt 1} (hz : z ≠ 0) : 0 < μ.val z :=
+  lt_of_le_of_ne (apply_nonneg _ _) (fun h => hz (μ.property _ h.symm))
 
 private theorem apGeom_chart_gap (μ : PtNorm 1) (t b₀ : ℝ) {a b : ℝ} (ha : 0 < a) :
-    μ.1 (pt2 a b) - ((slopeCost μ t - b₀ * t) * a + b₀ * b) =
+    μ.val (pt2 a b) - ((slopeCost μ t - b₀ * t) * a + b₀ * b) =
       a * (slopeCost μ (t + (b / a - t)) - slopeCost μ t - b₀ * (b / a - t)) := by
   have he : a • pt2 1 (b / a) = pt2 a b := by
     rw [apGeom_pt2_smul, mul_one, mul_comm a, div_mul_cancel₀ _ ha.ne']
@@ -67,7 +67,7 @@ private theorem apGeom_gap_pos_off_ray (μ : PtNorm 1) (t b₀ d r : ℝ)
     (hlower : ∀ v : ℝ, |v| ≤ r →
       d * v ^ 2 ≤ slopeCost μ (t + v) - slopeCost μ t - b₀ * v)
     {a b : ℝ} (hz : pt2 a b ≠ 0) (hoff : a ≤ 0 ∨ r * a ≤ |b - a * t|) :
-    0 < μ.1 (pt2 a b) - ((slopeCost μ t - b₀ * t) * a + b₀ * b) := by
+    0 < μ.val (pt2 a b) - ((slopeCost μ t - b₀ * t) * a + b₀ * b) := by
   by_cases hline : b - a * t = 0
   · have hb : b = a * t := sub_eq_zero.mp hline
     have han : a ≤ 0 := by
@@ -106,14 +106,14 @@ private theorem apGeom_gap_pos_off_ray (μ : PtNorm 1) (t b₀ d r : ℝ)
       linarith only [abs_nonneg a]
     have hvne : y / x - t ≠ 0 := by rw [hv]; exact div_ne_zero hline hx.ne'
     have hgap := apGeom_chart_gap μ t b₀ hx (b := y)
-    have hstrict : 0 < μ.1 (pt2 x y) - ((slopeCost μ t - b₀ * t) * x + b₀ * y) := by
+    have hstrict : 0 < μ.val (pt2 x y) - ((slopeCost μ t - b₀ * t) * x + b₀ * y) := by
       rw [hgap]
       exact mul_pos hx ((mul_pos hd (sq_pos_of_ne_zero hvne)).trans_le (hlower _ hvr))
     have hadd : pt2 a b + (x - a) • pt2 1 t = pt2 x y := by
       rw [apGeom_pt2_smul, mul_one, apGeom_pt2_add, add_sub_cancel]
-    have htri := map_add_le_add μ.1 (pt2 a b) ((x - a) • pt2 1 t)
+    have htri := map_add_le_add μ.val (pt2 a b) ((x - a) • pt2 1 t)
     rw [hadd, map_smul_eq_mul, Real.norm_eq_abs, abs_of_pos hshift] at htri
-    change _ ≤ μ.1 (pt2 a b) + (x - a) * slopeCost μ t at htri
+    change _ ≤ μ.val (pt2 a b) + (x - a) * slopeCost μ t at htri
     have haff : (slopeCost μ t - b₀ * t) * x + b₀ * y =
         (slopeCost μ t - b₀ * t) * a + b₀ * b + (x - a) * slopeCost μ t := by
       dsimp [y]
@@ -126,10 +126,10 @@ private theorem apGeom_gap_uniform_off_ray (μ : PtNorm 1) (t b₀ d r : ℝ)
     (hlower : ∀ v : ℝ, |v| ≤ r →
       d * v ^ 2 ≤ slopeCost μ (t + v) - slopeCost μ t - b₀ * v) :
     ∃ η : ℝ, 0 < η ∧ ∀ a b : ℝ, (a ≤ 0 ∨ r * a ≤ |b - a * t|) →
-      η * ‖pt2 a b‖ ≤ μ.1 (pt2 a b) - ((slopeCost μ t - b₀ * t) * a + b₀ * b) := by
+      η * ‖pt2 a b‖ ≤ μ.val (pt2 a b) - ((slopeCost μ t - b₀ * t) * a + b₀ * b) := by
   let S : Set (Pt 1) := Metric.sphere 0 1 ∩
     ({z : Pt 1 | z.fst ≤ 0} ∪ {z : Pt 1 | r * z.fst ≤ |z.snd 0 - z.fst * t|})
-  let G : Pt 1 → ℝ := fun z => μ.1 z - ((slopeCost μ t - b₀ * t) * z.fst + b₀ * z.snd 0)
+  let G : Pt 1 → ℝ := fun z => μ.val z - ((slopeCost μ t - b₀ * t) * z.fst + b₀ * z.snd 0)
   have ha : Continuous (fun z : Pt 1 => z.fst) := WithLp.continuous_fst _ _ _
   have hb : Continuous (fun z : Pt 1 => z.snd 0) :=
     (PiLp.continuous_apply 2 (fun _ : Fin 1 => ℝ) 0).comp (WithLp.continuous_snd _ _ _)
@@ -140,8 +140,8 @@ private theorem apGeom_gap_uniform_off_ray (μ : PtNorm 1) (t b₀ d r : ℝ)
     refine ⟨pt2 0 1, ?_, Or.inl (show (0 : ℝ) ≤ 0 from le_rfl)⟩
     rw [Metric.mem_sphere, dist_zero_right, apGeom_pt2_norm]
     norm_num
-  have hμ : Continuous (fun z : Pt 1 => μ.1 z) :=
-    continuousOn_univ.mp (μ.1.convexOn.continuousOn isOpen_univ)
+  have hμ : Continuous (fun z : Pt 1 => μ.val z) :=
+    continuousOn_univ.mp (μ.val.convexOn.continuousOn isOpen_univ)
   have hG : Continuous G :=
     hμ.sub ((continuous_const.mul ha).add (continuous_const.mul hb))
   obtain ⟨z, hz, hmin⟩ := hS.exists_isMinOn hnonempty hG.continuousOn
@@ -182,13 +182,13 @@ private theorem apGeom_gap_uniform_off_ray (μ : PtNorm 1) (t b₀ d r : ℝ)
         abs_mul, abs_of_pos (inv_pos.mpr hN), show r * (N⁻¹ * a) = N⁻¹ * (r * a) by ring]
       exact mul_le_mul_of_nonneg_left h (inv_nonneg.mpr hN.le)
   have hscale : G w =
-      N⁻¹ * (μ.1 (pt2 a b) - ((slopeCost μ t - b₀ * t) * a + b₀ * b)) := by
-    have hnorm : μ.1 w = N⁻¹ * μ.1 (pt2 a b) := by
+      N⁻¹ * (μ.val (pt2 a b) - ((slopeCost μ t - b₀ * t) * a + b₀ * b)) := by
+    have hnorm : μ.val w = N⁻¹ * μ.val (pt2 a b) := by
       rw [show w = N⁻¹ • pt2 a b by rfl, map_smul_eq_mul, Real.norm_eq_abs,
         abs_of_pos (inv_pos.mpr hN)]
-    change μ.1 w - _ = _
+    change μ.val w - _ = _
     rw [hnorm, hw]
-    change N⁻¹ * μ.1 (pt2 a b) - ((slopeCost μ t - b₀ * t) * (N⁻¹ * a) + b₀ * (N⁻¹ * b)) = _
+    change N⁻¹ * μ.val (pt2 a b) - ((slopeCost μ t - b₀ * t) * (N⁻¹ * a) + b₀ * (N⁻¹ * b)) = _
     ring
   have hm := mul_le_mul_of_nonneg_left (hmin hwS) hN.le
   rw [hscale, ← mul_assoc, mul_inv_cancel₀ hN.ne', one_mul, mul_comm N] at hm
@@ -202,7 +202,7 @@ theorem exists_mul_angle_sq_le_of_bounds (μ : PtNorm 1) (t₀ d₀ D₀ b₀ δ
         slopeCost μ (t₀ + v) - slopeCost μ t₀ - b₀ * v ≤ D₀ * |v| ^ (1 + δ)) :
     ∃ c : ℝ, 0 < c ∧ ∀ a b : ℝ,
       c * ‖pt2 a b‖ * InnerProductGeometry.angle (pt2 a b) (pt2 1 t₀) ^ 2 ≤
-        μ.1 (pt2 a b) - ((slopeCost μ t₀ - b₀ * t₀) * a + b₀ * b) := by
+        μ.val (pt2 a b) - ((slopeCost μ t₀ - b₀ * t₀) * a + b₀ * b) := by
   have hlower := fun v hv => (hG v hv).1
   obtain ⟨η, hη, haway⟩ := apGeom_gap_uniform_off_ray μ t₀ b₀ d₀ r hd₀ hr hlower
   let M := 1 + |t₀| + r

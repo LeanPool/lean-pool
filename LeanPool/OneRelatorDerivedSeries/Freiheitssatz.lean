@@ -1035,7 +1035,7 @@ private lemma schreierRepresentation_on_letters {S : Type} [DecidableEq S] {t x 
   let shift := shiftLetter t x m M
   let Ψ := schreierRepresentation ht_ne hm_le_M ρ τ
   let tm : S0 := ⟨(⟨t, ht_ne⟩, m), fun _ ↦ ⟨le_refl m, hm_le_M⟩⟩
-  change ∀ p : S0, Ψ (schreierEmbed x (FreeGroup.of p.1)) = ρ (PresentedGroup.of p)
+  change ∀ p : S0, Ψ (schreierEmbed x (FreeGroup.of p.val)) = ρ (PresentedGroup.of p)
   rintro ⟨⟨⟨s, hsx⟩, i⟩, hp⟩
   simp only [schreierEmbed, FreeGroup.lift_apply_of, map_mul, map_zpow, Ψ, schreierRepresentation,
       ↓reduceDIte]
@@ -1064,7 +1064,7 @@ private lemma schreierRepresentation_on_letters {S : Type} [DecidableEq S] {t x 
         let pA : A0 :=
           ⟨⟨(⟨s, hsx⟩, m + (k : ℤ)), fun _ => ⟨by omega, by omega⟩⟩, fun _ => by dsimp only; omega⟩
         have hconj := hτ_gen pA
-        have hshift_eq : (shift pA).1 =
+        have hshift_eq : (shift pA).val =
             (⟨(⟨s, hsx⟩, m + ((k + 1 : ℕ) : ℤ)), fun _ => ⟨by omega, hle⟩⟩ : S0) := by
           apply Subtype.ext
           apply Prod.ext
@@ -1092,7 +1092,7 @@ private lemma schreierRepresentation_on_letters {S : Type} [DecidableEq S] {t x 
         let pA : A0 := ⟨⟨(⟨s, hsx⟩, (k : ℤ)), fun h => absurd h hst⟩, fun h => absurd h hst⟩
         have hconj := hτ_gen pA
         rw [← ihk] at hconj
-        have hshift_eq : (shift pA).1 =
+        have hshift_eq : (shift pA).val =
             (⟨(⟨s, hsx⟩, (k : ℤ) + 1), fun h => absurd h hst⟩ : S0) := by
           apply Subtype.ext; rfl
         rw [hshift_eq] at hconj
@@ -1104,7 +1104,7 @@ private lemma schreierRepresentation_on_letters {S : Type} [DecidableEq S] {t x 
       · intro k ihk
         let pA : A0 := ⟨⟨(⟨s, hsx⟩, -(k : ℤ) - 1), fun h => absurd h hst⟩, fun h => absurd h hst⟩
         have hconj := hτ_inv_gen pA
-        have hshift_eq : (shift pA).1 =
+        have hshift_eq : (shift pA).val =
             (⟨(⟨s, hsx⟩, -(k : ℤ)), fun h => absurd h hst⟩ : S0) := by
           apply Subtype.ext; ext
           · rfl
@@ -1132,7 +1132,7 @@ private lemma injective_of_schreierRepresentation {S : Type} [DecidableEq S]
       (FreeGroup.map (Subtype.val : LowerLetter t x m M → BoundedLetter t x m M)))) :
     Function.Injective ((PresentedGroup.mk ({r} : Set (FreeGroup S))).comp
         (FreeGroup.map (Subtype.val : {s : S // s ≠ t} → S))) := by
-  let P0 : {s : S // s ≠ x} × ℤ → Prop := fun p ↦ p.1.1 = t → m ≤ p.2 ∧ p.2 ≤ M
+  let P0 : {s : S // s ≠ x} × ℤ → Prop := fun p ↦ p.1.val = t → m ≤ p.2 ∧ p.2 ≤ M
   let S0 := BoundedLetter t x m M
   let A0 := LowerLetter t x m M
   let fA := (PresentedGroup.mk {r0}).comp (FreeGroup.map (Subtype.val : A0 → S0))
@@ -1162,20 +1162,20 @@ private lemma injective_of_schreierRepresentation {S : Type} [DecidableEq S]
   -- Every letter of w.toWord is ≠ t
   have hw_no_t : ∀ p ∈ w.toWord, p.1 ≠ t := by
     intro p hp
-    have hword : w.toWord = u.toWord.map (fun q => (q.1.1, q.2)) :=
+    have hword : w.toWord = u.toWord.map (fun q => (q.1.val, q.2)) :=
       freeGroup_map_toWord Subtype.val_injective u
     rw [hword, List.mem_map] at hp
     rcases hp with ⟨⟨s, _⟩, _, rfl⟩
-    exact s.2
+    exact s.property
   -- Rewrite w into rewriteList x 0 w.toWord, which lies in A0 ⊆ S0
   let Mw := rewriteList x 0 w.toWord
-  have hMw_no_t : ∀ p ∈ Mw, p.1.1.1 ≠ t := fun p hp =>
-    hw_no_t (p.1.1.1, p.2) (mem_of_mem_rewriteList hp)
+  have hMw_no_t : ∀ p ∈ Mw, p.1.1.val ≠ t := fun p hp =>
+    hw_no_t (p.1.1.val, p.2) (mem_of_mem_rewriteList hp)
   have hMw_P0 : ∀ p ∈ Mw, P0 p.1 := fun p hp hpt => absurd hpt (hMw_no_t p hp)
   let Mw_S0 := liftListToSub Mw hMw_P0
-  have hMw_A0 : ∀ p ∈ Mw_S0, p.1.1.1.1 = t → p.1.1.2 < M := by
+  have hMw_A0 : ∀ p ∈ Mw_S0, p.1.val.1.val = t → p.1.val.2 < M := by
     intro p hp hpt
-    have hmem : (p.1.1, p.2) ∈ Mw := (mem_liftListToSub_iff hMw_P0).1 hp
+    have hmem : (p.1.val, p.2) ∈ Mw := (mem_liftListToSub_iff hMw_P0).1 hp
     exact absurd hpt (hMw_no_t _ hmem)
   let v0 : FreeGroup A0 := FreeGroup.mk (liftListToSub Mw_S0 hMw_A0)
   have hw_eq : w = schreierEmbed x (FreeGroup.map (Subtype.val : S0 → _)
@@ -1214,7 +1214,7 @@ lemma freiheitssatz_expSum_zero_other {n : ℕ}
   have hcrM : IsCyclicallyReduced (FreeGroup.mk M_raw) := rewriteList_cyclicallyReduced hcr hsum
   have ht_ne : t ≠ x := hxt.symm
   -- Indices of t_i appearing in M_raw
-  let tIdx : List ℤ := M_raw.filterMap (fun p => if p.1.1.1 = t then some p.1.2 else none)
+  let tIdx : List ℤ := M_raw.filterMap (fun p => if p.1.1.val = t then some p.1.2 else none)
   have htIdx_ne : tIdx ≠ [] := by
     obtain ⟨b, hb⟩ := ht
     obtain ⟨j, hj⟩ := mem_rewriteList_of_mem ht_ne (k := 0) hb
@@ -1227,7 +1227,7 @@ lemma freiheitssatz_expSum_zero_other {n : ℕ}
   obtain ⟨m, M, hm_mem, hM_mem, hbound⟩ := list_int_exists_min_max tIdx htIdx_ne
   have hm_le_M : m ≤ M := (hbound M hM_mem).1
   -- Restrict to S₀ = { (s, i) : s = t → m ≤ i ≤ M }
-  let P0 : ({s : S // s ≠ x} × ℤ) → Prop := fun p => p.1.1 = t → m ≤ p.2 ∧ p.2 ≤ M
+  let P0 : ({s : S // s ≠ x} × ℤ) → Prop := fun p => p.1.val = t → m ≤ p.2 ∧ p.2 ≤ M
   have hP0_all : ∀ p ∈ M_raw, P0 p.1 := by
     intro p hp hpt
     have hmem : p.1.2 ∈ tIdx := by
@@ -1270,16 +1270,16 @@ lemma freiheitssatz_expSum_zero_other {n : ℕ}
   let A0 := LowerLetter t x m M
   let B0 := UpperLetter t x m M
   let incA0 : A0 → {p : S0 // p ≠ tM} := fun p =>
-    ⟨p.1, fun heq => by
-      have h1 : p.1.1.1.1 = t := congrArg (fun q : S0 => q.1.1.1) heq
-      have h2 : p.1.1.2 = M := congrArg (fun q : S0 => q.1.2) heq
-      have hlt := p.2 h1
+    ⟨p.val, fun heq => by
+      have h1 : p.val.val.1.val = t := congrArg (fun q : S0 => q.val.1.val) heq
+      have h2 : p.val.val.2 = M := congrArg (fun q : S0 => q.val.2) heq
+      have hlt := p.property h1
       omega⟩
   let incB0 : B0 → {p : S0 // p ≠ tm} := fun p =>
-    ⟨p.1, fun heq => by
-      have h1 : p.1.1.1.1 = t := congrArg (fun q : S0 => q.1.1.1) heq
-      have h2 : p.1.1.2 = m := congrArg (fun q : S0 => q.1.2) heq
-      have hgt := p.2 h1
+    ⟨p.val, fun heq => by
+      have h1 : p.val.val.1.val = t := congrArg (fun q : S0 => q.val.1.val) heq
+      have h2 : p.val.val.2 = m := congrArg (fun q : S0 => q.val.2) heq
+      have hgt := p.property h1
       omega⟩
   have hincA0_inj : Function.Injective incA0 := fun _ _ h =>
     Subtype.ext (congrArg (Subtype.val : {p : S0 // p ≠ tM} → S0) h)
@@ -1309,33 +1309,33 @@ lemma freiheitssatz_expSum_zero_other {n : ℕ}
   obtain ⟨Ω, ρ, τ, hρ_inj, hτ_rel⟩ := exists_hnn_embedding fA.range fB.range φ
   -- Key conjugation relation on generators of A0
   have hτ_gen : ∀ p : A0,
-      τ * ρ (PresentedGroup.of p.1) * τ⁻¹ = ρ (PresentedGroup.of (shift p).1) := by
+      τ * ρ (PresentedGroup.of p.val) * τ⁻¹ = ρ (PresentedGroup.of (shift p).val) := by
     intro p
-    have hmemA : PresentedGroup.of p.1 ∈ fA.range :=
+    have hmemA : PresentedGroup.of p.val ∈ fA.range :=
       ⟨FreeGroup.of p, by simp [fA, PresentedGroup.of]⟩
-    have hφ_eq : (φ ⟨PresentedGroup.of p.1, hmemA⟩ : H0) = PresentedGroup.of (shift p).1 := by
-      have h1 : (MonoidHom.ofInjective hfA_inj).symm ⟨PresentedGroup.of p.1, hmemA⟩ =
+    have hφ_eq : (φ ⟨PresentedGroup.of p.val, hmemA⟩ : H0) = PresentedGroup.of (shift p).val := by
+      have h1 : (MonoidHom.ofInjective hfA_inj).symm ⟨PresentedGroup.of p.val, hmemA⟩ =
           FreeGroup.of p := by
         apply (MonoidHom.ofInjective hfA_inj).injective
         rw [MulEquiv.apply_symm_apply]
         apply Subtype.ext
-        change PresentedGroup.of p.1 = fA (FreeGroup.of p)
+        change PresentedGroup.of p.val = fA (FreeGroup.of p)
         simp [fA, PresentedGroup.of]
       change (MonoidHom.ofInjective hfB_inj
         (FreeGroup.freeGroupCongr shift
-          ((MonoidHom.ofInjective hfA_inj).symm ⟨PresentedGroup.of p.1, hmemA⟩)) : H0) = _
+          ((MonoidHom.ofInjective hfA_inj).symm ⟨PresentedGroup.of p.val, hmemA⟩)) : H0) = _
       rw [h1]
-      change fB (FreeGroup.freeGroupCongr shift (FreeGroup.of p)) = PresentedGroup.of (shift p).1
+      change fB (FreeGroup.freeGroupCongr shift (FreeGroup.of p)) = PresentedGroup.of (shift p).val
       simp [fB, PresentedGroup.of]
-    have hrel := hτ_rel ⟨PresentedGroup.of p.1, hmemA⟩
+    have hrel := hτ_rel ⟨PresentedGroup.of p.val, hmemA⟩
     rwa [hφ_eq] at hrel
   have hτ_inv_gen : ∀ p : A0,
-      τ⁻¹ * ρ (PresentedGroup.of (shift p).1) * τ = ρ (PresentedGroup.of p.1) := by
+      τ⁻¹ * ρ (PresentedGroup.of (shift p).val) * τ = ρ (PresentedGroup.of p.val) := by
     intro p
     have h := hτ_gen p
-    calc τ⁻¹ * ρ (PresentedGroup.of (shift p).1) * τ
-        = τ⁻¹ * (τ * ρ (PresentedGroup.of p.1) * τ⁻¹) * τ := by rw [h]
-      _ = ρ (PresentedGroup.of p.1) := by group
+    calc τ⁻¹ * ρ (PresentedGroup.of (shift p).val) * τ
+        = τ⁻¹ * (τ * ρ (PresentedGroup.of p.val) * τ⁻¹) * τ := by rw [h]
+      _ = ρ (PresentedGroup.of p.val) := by group
   let Ψ := schreierRepresentation ht_ne hm_le_M ρ τ
   have hΨ_S0 := schreierRepresentation_on_letters ht_ne hm_le_M ρ τ hτ_gen hτ_inv_gen
   -- Homomorphism equality on FreeGroup S0
@@ -1429,16 +1429,16 @@ lemma freiheitssatz_expSum_zero_self {n : ℕ}
   let H0 := PresentedGroup ({r0} : Set (FreeGroup S0))
   have hinj_M := ih r0.toWord.length hr0_len S0 r0 gM rfl hr0_cr hgM_mem
   have hinj_m := ih r0.toWord.length hr0_len S0 r0 gm rfl hr0_cr hgm_mem
-  let A0 : Type := {p : S0 // p.1.2 < M}
-  let B0 : Type := {p : S0 // m < p.1.2}
+  let A0 : Type := {p : S0 // p.val.2 < M}
+  let B0 : Type := {p : S0 // m < p.val.2}
   let incA0 : A0 → {p : S0 // p ≠ gM} := fun p =>
-    ⟨p.1, fun heq => by
-      have h2 : p.1.1.2 = M := (congrArg (fun q : S0 => q.1.2) heq).trans hpM_eq
-      have := p.2; omega⟩
+    ⟨p.val, fun heq => by
+      have h2 : p.val.val.2 = M := (congrArg (fun q : S0 => q.val.2) heq).trans hpM_eq
+      have := p.property; omega⟩
   let incB0 : B0 → {p : S0 // p ≠ gm} := fun p =>
-    ⟨p.1, fun heq => by
-      have h2 : p.1.1.2 = m := (congrArg (fun q : S0 => q.1.2) heq).trans hpm_eq
-      have := p.2; omega⟩
+    ⟨p.val, fun heq => by
+      have h2 : p.val.val.2 = m := (congrArg (fun q : S0 => q.val.2) heq).trans hpm_eq
+      have := p.property; omega⟩
   have hincA0_inj : Function.Injective incA0 := fun _ _ h =>
     Subtype.ext (congrArg (Subtype.val : {p : S0 // p ≠ gM} → S0) h)
   have hincB0_inj : Function.Injective incB0 := fun _ _ h =>
@@ -1461,11 +1461,11 @@ lemma freiheitssatz_expSum_zero_self {n : ℕ}
     exact hinj_m.comp (freeGroup_map_injective hincB0_inj)
   let shift : A0 ≃ B0 :=
     { toFun := fun p =>
-        ⟨⟨(p.1.1.1, p.1.1.2 + 1), ⟨by have := p.1.2.1; omega, by have := p.2; omega⟩⟩,
-         by dsimp only; have := p.1.2.1; omega⟩
+        ⟨⟨(p.val.val.1, p.val.val.2 + 1), ⟨by have := p.val.property.1; omega, by have := p.property; omega⟩⟩,
+         by dsimp only; have := p.val.property.1; omega⟩
       invFun := fun q =>
-        ⟨⟨(q.1.1.1, q.1.1.2 - 1), ⟨by have := q.2; omega, by have := q.1.2.2; omega⟩⟩,
-         by dsimp only; have := q.1.2.2; omega⟩
+        ⟨⟨(q.val.val.1, q.val.val.2 - 1), ⟨by have := q.property; omega, by have := q.val.property.2; omega⟩⟩,
+         by dsimp only; have := q.val.property.2; omega⟩
       left_inv := fun p => by apply Subtype.ext; apply Subtype.ext; ext <;> simp
       right_inv := fun q => by apply Subtype.ext; apply Subtype.ext; ext <;> simp }
   let φ : fA.range ≃* fB.range :=
@@ -1473,25 +1473,25 @@ lemma freiheitssatz_expSum_zero_self {n : ℕ}
       (MonoidHom.ofInjective hfB_inj)
   obtain ⟨Ω, ρ, τ, hρ_inj, hτ_rel⟩ := exists_hnn_embedding fA.range fB.range φ
   have hτ_gen : ∀ p : A0,
-      τ * ρ (PresentedGroup.of p.1) * τ⁻¹ = ρ (PresentedGroup.of (shift p).1) := by
+      τ * ρ (PresentedGroup.of p.val) * τ⁻¹ = ρ (PresentedGroup.of (shift p).val) := by
     intro p
-    have hmemA : PresentedGroup.of p.1 ∈ fA.range :=
+    have hmemA : PresentedGroup.of p.val ∈ fA.range :=
       ⟨FreeGroup.of p, by simp [fA, PresentedGroup.of]⟩
-    have hφ_eq : (φ ⟨PresentedGroup.of p.1, hmemA⟩ : H0) = PresentedGroup.of (shift p).1 := by
-      have h1 : (MonoidHom.ofInjective hfA_inj).symm ⟨PresentedGroup.of p.1, hmemA⟩ =
+    have hφ_eq : (φ ⟨PresentedGroup.of p.val, hmemA⟩ : H0) = PresentedGroup.of (shift p).val := by
+      have h1 : (MonoidHom.ofInjective hfA_inj).symm ⟨PresentedGroup.of p.val, hmemA⟩ =
           FreeGroup.of p := by
         apply (MonoidHom.ofInjective hfA_inj).injective
         rw [MulEquiv.apply_symm_apply]
         apply Subtype.ext
-        change PresentedGroup.of p.1 = fA (FreeGroup.of p)
+        change PresentedGroup.of p.val = fA (FreeGroup.of p)
         simp [fA, PresentedGroup.of]
       change (MonoidHom.ofInjective hfB_inj
         (FreeGroup.freeGroupCongr shift
-          ((MonoidHom.ofInjective hfA_inj).symm ⟨PresentedGroup.of p.1, hmemA⟩)) : H0) = _
+          ((MonoidHom.ofInjective hfA_inj).symm ⟨PresentedGroup.of p.val, hmemA⟩)) : H0) = _
       rw [h1]
-      change fB (FreeGroup.freeGroupCongr shift (FreeGroup.of p)) = PresentedGroup.of (shift p).1
+      change fB (FreeGroup.freeGroupCongr shift (FreeGroup.of p)) = PresentedGroup.of (shift p).val
       simp [fB, PresentedGroup.of]
-    have hrel := hτ_rel ⟨PresentedGroup.of p.1, hmemA⟩
+    have hrel := hτ_rel ⟨PresentedGroup.of p.val, hmemA⟩
     rwa [hφ_eq] at hrel
   -- Define Ψ : FreeGroup S →* Equiv.Perm Ω
   let toA0_m : {s : S // s ≠ t} → A0 := fun s =>
@@ -1499,14 +1499,14 @@ lemma freiheitssatz_expSum_zero_self {n : ℕ}
   let Ψ : FreeGroup S →* Equiv.Perm Ω :=
     FreeGroup.lift (fun s =>
       if hst : s = t then τ
-      else τ ^ (-m) * ρ (PresentedGroup.of (toA0_m ⟨s, hst⟩).1) * τ ^ m)
+      else τ ^ (-m) * ρ (PresentedGroup.of (toA0_m ⟨s, hst⟩).val) * τ ^ m)
   have hΨ_S0 : ∀ p : S0,
-      Ψ (schreierEmbed t (FreeGroup.of p.1)) = ρ (PresentedGroup.of p) := by
+      Ψ (schreierEmbed t (FreeGroup.of p.val)) = ρ (PresentedGroup.of p) := by
     rintro ⟨⟨s, i⟩, ⟨hmi, hiM⟩⟩
-    simp only [schreierEmbed, FreeGroup.lift_apply_of, map_mul, map_zpow, Ψ, ↓reduceDIte, s.2]
+    simp only [schreierEmbed, FreeGroup.lift_apply_of, map_mul, map_zpow, Ψ, ↓reduceDIte, s.property]
     obtain ⟨k, hk⟩ : ∃ k : ℕ, i = m + (k : ℤ) := ⟨(i - m).toNat, by omega⟩
     have hstep : ∀ (k : ℕ) (hle : m + (k : ℤ) ≤ M),
-        τ ^ (m + (k : ℤ)) * (τ ^ (-m) * ρ (PresentedGroup.of (toA0_m s).1) * τ ^ m) *
+        τ ^ (m + (k : ℤ)) * (τ ^ (-m) * ρ (PresentedGroup.of (toA0_m s).val) * τ ^ m) *
           τ ^ (-(m + (k : ℤ))) =
         ρ (PresentedGroup.of ⟨(s, m + (k : ℤ)), ⟨by omega, hle⟩⟩) := by
       intro k
@@ -1514,8 +1514,8 @@ lemma freiheitssatz_expSum_zero_self {n : ℕ}
       | zero =>
         intro hle
         simp only [Nat.cast_zero, add_zero]
-        have h1 : τ ^ m * (τ ^ (-m) * ρ (PresentedGroup.of (toA0_m s).1) * τ ^ m) * τ ^ (-m) =
-            ρ (PresentedGroup.of (toA0_m s).1) := by
+        have h1 : τ ^ m * (τ ^ (-m) * ρ (PresentedGroup.of (toA0_m s).val) * τ ^ m) * τ ^ (-m) =
+            ρ (PresentedGroup.of (toA0_m s).val) := by
           rw [← mul_assoc, ← mul_assoc, ← zpow_add, add_neg_cancel, zpow_zero, one_mul,
             mul_assoc, ← zpow_add, add_neg_cancel, zpow_zero, mul_one]
         exact h1
@@ -1524,7 +1524,7 @@ lemma freiheitssatz_expSum_zero_self {n : ℕ}
         have hprev := ihk (by omega)
         let pA : A0 := ⟨⟨(s, m + (k : ℤ)), ⟨by omega, by omega⟩⟩, by dsimp only; omega⟩
         have hconj := hτ_gen pA
-        have hshift_eq : (shift pA).1 =
+        have hshift_eq : (shift pA).val =
             (⟨(s, m + ((k + 1 : ℕ) : ℤ)), ⟨by omega, hle⟩⟩ : S0) := by
           apply Subtype.ext
           apply Prod.ext

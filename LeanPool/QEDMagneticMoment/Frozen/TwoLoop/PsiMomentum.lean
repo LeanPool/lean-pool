@@ -35,7 +35,7 @@ fermion line. With `k` the routing (X₂₂) it is (X₂₃). -/
 noncomputable def psiMomentum₂ {nf nA N : ℕ} {κ : Fin N → Wick.VertexKind}
     (C : Contraction nf nA κ) (pIn : Fin nf → Fin 4 → ℝ) (k : Line C → Fin 4 → ℝ)
     (t : Wick.FermionVertex κ) : Fin 4 → ℝ :=
-  match h : C.1.1 (.inr t) with
+  match h : C.val.1 (.inr t) with
   | .inl i => pIn i
   | .inr _ => k (.inl ⟨t, by simp [h]⟩)
 

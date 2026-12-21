@@ -37,10 +37,10 @@ def PreservesCorner {D : ℕ} (P : MatrixAlg D) (T : MatrixEnd D) : Prop :=
 def cornerRestriction {D : ℕ} (P : MatrixAlg D) (T : MatrixEnd D)
     (hInv : PreservesCorner P T) :
     cornerSubmodule P →ₗ[ℂ] cornerSubmodule P where
-  toFun X := ⟨T X.1, by
-    change P * T X.1 * P = T X.1
-    have hX : P * X.1 * P = X.1 := X.2
-    have h := hInv X.1
+  toFun X := ⟨T X.val, by
+    change P * T X.val * P = T X.val
+    have hX : P * X.val * P = X.val := X.property
+    have h := hInv X.val
     rw [hX] at h
     exact h⟩
   map_add' X Y := by

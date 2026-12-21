@@ -41,54 +41,54 @@ theorem evenSign_eq_one_of_smul_eq
     (hfixed : s • x = x) :
     s = 1 := by
   have fixedPoint :
-      evenSignPoint s x.1.1 = x.1.1 := by
-    exact congrArg (fun y : PuncturedMarkoffSurface F => y.1.1) hfixed
+      evenSignPoint s x.val.val = x.val.val := by
+    exact congrArg (fun y : PuncturedMarkoffSurface F => y.val.val) hfixed
   cases s with
   | id =>
       rfl
   | neg12 =>
-      have hfirst : x.1.1.x1 = 0 :=
+      have hfirst : x.val.val.x1 = 0 :=
         eq_zero_of_neg_eq htwo (congrArg Point.x1 fixedPoint)
-      have hsecond : x.1.1.x2 = 0 :=
+      have hsecond : x.val.val.x2 = 0 :=
         eq_zero_of_neg_eq htwo (congrArg Point.x2 fixedPoint)
-      have hthird : x.1.1.x3 = 0 := by
-        have hmarkoff := x.1.2
+      have hthird : x.val.val.x3 = 0 := by
+        have hmarkoff := x.val.property
         simp only [IsMarkoff, markoffPolynomial, ne_eq, hfirst, OfNat.ofNat_ne_zero,
           not_false_eq_true, zero_pow, hsecond, add_zero, zero_add, mul_zero, zero_mul,
           sub_zero, pow_eq_zero_iff] at hmarkoff
         exact hmarkoff
       exfalso
-      apply x.2
+      apply x.property
       apply Subtype.ext
       ext <;> simp [surfaceOrigin, origin, hfirst, hsecond, hthird]
   | neg13 =>
-      have hfirst : x.1.1.x1 = 0 :=
+      have hfirst : x.val.val.x1 = 0 :=
         eq_zero_of_neg_eq htwo (congrArg Point.x1 fixedPoint)
-      have hthird : x.1.1.x3 = 0 :=
+      have hthird : x.val.val.x3 = 0 :=
         eq_zero_of_neg_eq htwo (congrArg Point.x3 fixedPoint)
-      have hsecond : x.1.1.x2 = 0 := by
-        have hmarkoff := x.1.2
+      have hsecond : x.val.val.x2 = 0 := by
+        have hmarkoff := x.val.property
         simp only [IsMarkoff, markoffPolynomial, ne_eq, hfirst, OfNat.ofNat_ne_zero,
           not_false_eq_true, zero_pow, zero_add, hthird, add_zero, mul_zero, zero_mul,
           sub_zero, pow_eq_zero_iff] at hmarkoff
         exact hmarkoff
       exfalso
-      apply x.2
+      apply x.property
       apply Subtype.ext
       ext <;> simp [surfaceOrigin, origin, hfirst, hsecond, hthird]
   | neg23 =>
-      have hsecond : x.1.1.x2 = 0 :=
+      have hsecond : x.val.val.x2 = 0 :=
         eq_zero_of_neg_eq htwo (congrArg Point.x2 fixedPoint)
-      have hthird : x.1.1.x3 = 0 :=
+      have hthird : x.val.val.x3 = 0 :=
         eq_zero_of_neg_eq htwo (congrArg Point.x3 fixedPoint)
-      have hfirst : x.1.1.x1 = 0 := by
-        have hmarkoff := x.1.2
+      have hfirst : x.val.val.x1 = 0 := by
+        have hmarkoff := x.val.property
         simp only [IsMarkoff, markoffPolynomial, ne_eq, hsecond, OfNat.ofNat_ne_zero,
           not_false_eq_true, zero_pow, add_zero, hthird, mul_zero, sub_zero, pow_eq_zero_iff]
           at hmarkoff
         exact hmarkoff
       exfalso
-      apply x.2
+      apply x.property
       apply Subtype.ext
       ext <;> simp [surfaceOrigin, origin, hfirst, hsecond, hthird]
 

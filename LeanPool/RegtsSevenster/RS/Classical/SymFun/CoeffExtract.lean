@@ -28,7 +28,7 @@ variable {k : ℕ}
 theorem sum_single_apply (c : Fin k → ℕ) (j : Fin k) :
     (∑ i, Finsupp.single i (c i)) j = c j := by
   classical
-  rw [Finsupp.finsetSum_apply]
+  rw [sum_apply]
   have h := Finset.sum_eq_single (s := Finset.univ)
     (f := fun i : Fin k => (Finsupp.single i (c i)) j) j
     (fun b _ hb => Finsupp.single_eq_of_ne (Ne.symm hb))

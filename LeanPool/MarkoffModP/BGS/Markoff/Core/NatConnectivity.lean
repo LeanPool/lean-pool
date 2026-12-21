@@ -95,59 +95,59 @@ theorem isSemiringMarkoff_natVieta3 (x : Point ℕ) (hx : IsSemiringMarkoff x) :
 
 /-- The first natural-number Vieta move restricted to the Markoff surface. -/
 def natVieta1Surface (x : SemiringMarkoffSurface ℕ) : SemiringMarkoffSurface ℕ :=
-  ⟨natVieta1 x.1, isSemiringMarkoff_natVieta1 x.1 x.2⟩
+  ⟨natVieta1 x.val, isSemiringMarkoff_natVieta1 x.val x.property⟩
 
 /-- The second natural-number Vieta move restricted to the Markoff surface. -/
 def natVieta2Surface (x : SemiringMarkoffSurface ℕ) : SemiringMarkoffSurface ℕ :=
-  ⟨natVieta2 x.1, isSemiringMarkoff_natVieta2 x.1 x.2⟩
+  ⟨natVieta2 x.val, isSemiringMarkoff_natVieta2 x.val x.property⟩
 
 /-- The third natural-number Vieta move restricted to the Markoff surface. -/
 def natVieta3Surface (x : SemiringMarkoffSurface ℕ) : SemiringMarkoffSurface ℕ :=
-  ⟨natVieta3 x.1, isSemiringMarkoff_natVieta3 x.1 x.2⟩
+  ⟨natVieta3 x.val, isSemiringMarkoff_natVieta3 x.val x.property⟩
 
 /-- Exchange the first two coordinates of a natural-number Markoff solution. -/
 def natSwap12Surface (x : SemiringMarkoffSurface ℕ) : SemiringMarkoffSurface ℕ :=
-  ⟨swap12 x.1, by
+  ⟨swap12 x.val, by
     simpa [IsSemiringMarkoff, swap12, add_comm, add_left_comm, add_assoc,
-      mul_comm, mul_left_comm, mul_assoc] using x.2⟩
+      mul_comm, mul_left_comm, mul_assoc] using x.property⟩
 
 /-- Exchange the last two coordinates of a natural-number Markoff solution. -/
 def natSwap23Surface (x : SemiringMarkoffSurface ℕ) : SemiringMarkoffSurface ℕ :=
-  ⟨swap23 x.1, by
+  ⟨swap23 x.val, by
     simpa [IsSemiringMarkoff, swap23, add_comm, add_left_comm, add_assoc,
-      mul_comm, mul_left_comm, mul_assoc] using x.2⟩
+      mul_comm, mul_left_comm, mul_assoc] using x.property⟩
 
 @[simp] theorem natVieta1Surface_coe (x : SemiringMarkoffSurface ℕ) :
-    (natVieta1Surface x).1 = natVieta1 x.1 := rfl
+    (natVieta1Surface x).val = natVieta1 x.val := rfl
 
 @[simp] theorem natVieta2Surface_coe (x : SemiringMarkoffSurface ℕ) :
-    (natVieta2Surface x).1 = natVieta2 x.1 := rfl
+    (natVieta2Surface x).val = natVieta2 x.val := rfl
 
 @[simp] theorem natVieta3Surface_coe (x : SemiringMarkoffSurface ℕ) :
-    (natVieta3Surface x).1 = natVieta3 x.1 := rfl
+    (natVieta3Surface x).val = natVieta3 x.val := rfl
 
 @[simp] theorem natSwap12Surface_coe (x : SemiringMarkoffSurface ℕ) :
-    (natSwap12Surface x).1 = swap12 x.1 := rfl
+    (natSwap12Surface x).val = swap12 x.val := rfl
 
 @[simp] theorem natSwap23Surface_coe (x : SemiringMarkoffSurface ℕ) :
-    (natSwap23Surface x).1 = swap23 x.1 := rfl
+    (natSwap23Surface x).val = swap23 x.val := rfl
 
 @[simp]
 theorem natVieta1Surface_involutive (x : SemiringMarkoffSurface ℕ) :
     natVieta1Surface (natVieta1Surface x) = x := by
-  have hle : x.1.x1 ≤ 3 * x.1.x2 * x.1.x3 :=
-    coordinate_le_vietaProduct x.2
+  have hle : x.val.x1 ≤ 3 * x.val.x2 * x.val.x3 :=
+    coordinate_le_vietaProduct x.property
   apply Subtype.ext
   ext <;> simp [natVieta1Surface, natVieta1, Nat.sub_sub_self hle]
 
 @[simp]
 theorem natVieta2Surface_involutive (x : SemiringMarkoffSurface ℕ) :
     natVieta2Surface (natVieta2Surface x) = x := by
-  have hreorder : x.1.x2 ^ 2 + x.1.x1 ^ 2 + x.1.x3 ^ 2 =
-      3 * x.1.x2 * x.1.x1 * x.1.x3 := by
+  have hreorder : x.val.x2 ^ 2 + x.val.x1 ^ 2 + x.val.x3 ^ 2 =
+      3 * x.val.x2 * x.val.x1 * x.val.x3 := by
     simpa [IsSemiringMarkoff, add_comm, add_left_comm, add_assoc,
-      mul_comm, mul_left_comm, mul_assoc] using x.2
-  have hle : x.1.x2 ≤ 3 * x.1.x1 * x.1.x3 :=
+      mul_comm, mul_left_comm, mul_assoc] using x.property
+  have hle : x.val.x2 ≤ 3 * x.val.x1 * x.val.x3 :=
     coordinate_le_vietaProduct hreorder
   apply Subtype.ext
   ext <;> simp [natVieta2Surface, natVieta2, Nat.sub_sub_self hle]
@@ -155,11 +155,11 @@ theorem natVieta2Surface_involutive (x : SemiringMarkoffSurface ℕ) :
 @[simp]
 theorem natVieta3Surface_involutive (x : SemiringMarkoffSurface ℕ) :
     natVieta3Surface (natVieta3Surface x) = x := by
-  have hreorder : x.1.x3 ^ 2 + x.1.x1 ^ 2 + x.1.x2 ^ 2 =
-      3 * x.1.x3 * x.1.x1 * x.1.x2 := by
+  have hreorder : x.val.x3 ^ 2 + x.val.x1 ^ 2 + x.val.x2 ^ 2 =
+      3 * x.val.x3 * x.val.x1 * x.val.x2 := by
     simpa [IsSemiringMarkoff, add_comm, add_left_comm, add_assoc,
-      mul_comm, mul_left_comm, mul_assoc] using x.2
-  have hle : x.1.x3 ≤ 3 * x.1.x1 * x.1.x2 :=
+      mul_comm, mul_left_comm, mul_assoc] using x.property
+  have hle : x.val.x3 ≤ 3 * x.val.x1 * x.val.x2 :=
     coordinate_le_vietaProduct hreorder
   apply Subtype.ext
   ext <;> simp [natVieta3Surface, natVieta3, Nat.sub_sub_self hle]
@@ -302,7 +302,7 @@ theorem eqvGen_natMarkoffStep_sameComponent {x y : SemiringMarkoffSurface ℕ}
 
 /-- Sum of the coordinates, used as the well-founded descent measure. -/
 def natMarkoffHeight (x : SemiringMarkoffSurface ℕ) : ℕ :=
-  x.1.x1 + x.1.x2 + x.1.x3
+  x.val.x1 + x.val.x2 + x.val.x3
 
 private theorem ordered_descending_vieta {a b c : ℕ}
     (ha : 0 < a) (hab : a ≤ b) (hbc : b ≤ c)
@@ -362,45 +362,45 @@ private theorem ordered_descending_vieta {a b c : ℕ}
   exact ⟨Nat.sub_pos_of_lt hc_lt, by omega⟩
 
 theorem natMarkoff_eq_origin_of_x1_eq_zero (x : SemiringMarkoffSurface ℕ)
-    (hx1 : x.1.x1 = 0) : x = semiringSurfaceOrigin ℕ := by
-  have heq := x.2
-  change x.1.x1 ^ 2 + x.1.x2 ^ 2 + x.1.x3 ^ 2 =
-    3 * x.1.x1 * x.1.x2 * x.1.x3 at heq
-  have hsum : x.1.x2 ^ 2 + x.1.x3 ^ 2 = 0 := by simpa [hx1] using heq
-  have hx2 : x.1.x2 = 0 := by nlinarith [hsum]
-  have hx3 : x.1.x3 = 0 := by nlinarith [hsum]
+    (hx1 : x.val.x1 = 0) : x = semiringSurfaceOrigin ℕ := by
+  have heq := x.property
+  change x.val.x1 ^ 2 + x.val.x2 ^ 2 + x.val.x3 ^ 2 =
+    3 * x.val.x1 * x.val.x2 * x.val.x3 at heq
+  have hsum : x.val.x2 ^ 2 + x.val.x3 ^ 2 = 0 := by simpa [hx1] using heq
+  have hx2 : x.val.x2 = 0 := by nlinarith [hsum]
+  have hx3 : x.val.x3 = 0 := by nlinarith [hsum]
   apply Subtype.ext
   ext <;> simp [semiringSurfaceOrigin, origin, hx1, hx2, hx3]
 
 theorem natMarkoff_eq_origin_of_x2_eq_zero (x : SemiringMarkoffSurface ℕ)
-    (hx2 : x.1.x2 = 0) : x = semiringSurfaceOrigin ℕ := by
-  have heq := x.2
-  change x.1.x1 ^ 2 + x.1.x2 ^ 2 + x.1.x3 ^ 2 =
-    3 * x.1.x1 * x.1.x2 * x.1.x3 at heq
-  have hsum : x.1.x1 ^ 2 + x.1.x3 ^ 2 = 0 := by simpa [hx2] using heq
-  have hx1 : x.1.x1 = 0 := by nlinarith [hsum]
+    (hx2 : x.val.x2 = 0) : x = semiringSurfaceOrigin ℕ := by
+  have heq := x.property
+  change x.val.x1 ^ 2 + x.val.x2 ^ 2 + x.val.x3 ^ 2 =
+    3 * x.val.x1 * x.val.x2 * x.val.x3 at heq
+  have hsum : x.val.x1 ^ 2 + x.val.x3 ^ 2 = 0 := by simpa [hx2] using heq
+  have hx1 : x.val.x1 = 0 := by nlinarith [hsum]
   exact natMarkoff_eq_origin_of_x1_eq_zero x hx1
 
 theorem natMarkoff_eq_origin_of_x3_eq_zero (x : SemiringMarkoffSurface ℕ)
-    (hx3 : x.1.x3 = 0) : x = semiringSurfaceOrigin ℕ := by
-  have heq := x.2
-  change x.1.x1 ^ 2 + x.1.x2 ^ 2 + x.1.x3 ^ 2 =
-    3 * x.1.x1 * x.1.x2 * x.1.x3 at heq
-  have hsum : x.1.x1 ^ 2 + x.1.x2 ^ 2 = 0 := by simpa [hx3] using heq
-  have hx1 : x.1.x1 = 0 := by nlinarith [hsum]
+    (hx3 : x.val.x3 = 0) : x = semiringSurfaceOrigin ℕ := by
+  have heq := x.property
+  change x.val.x1 ^ 2 + x.val.x2 ^ 2 + x.val.x3 ^ 2 =
+    3 * x.val.x1 * x.val.x2 * x.val.x3 at heq
+  have hsum : x.val.x1 ^ 2 + x.val.x2 ^ 2 = 0 := by simpa [hx3] using heq
+  have hx1 : x.val.x1 = 0 := by nlinarith [hsum]
   exact natMarkoff_eq_origin_of_x1_eq_zero x hx1
 
 /-- Every coordinate of a nonzero natural Markoff solution is positive. -/
 theorem natMarkoff_coordinates_pos_of_ne_origin (x : SemiringMarkoffSurface ℕ)
     (hx : x ≠ semiringSurfaceOrigin ℕ) :
-    0 < x.1.x1 ∧ 0 < x.1.x2 ∧ 0 < x.1.x3 := by
+    0 < x.val.x1 ∧ 0 < x.val.x2 ∧ 0 < x.val.x3 := by
   refine ⟨Nat.pos_of_ne_zero fun h => hx (natMarkoff_eq_origin_of_x1_eq_zero x h),
     Nat.pos_of_ne_zero fun h => hx (natMarkoff_eq_origin_of_x2_eq_zero x h),
     Nat.pos_of_ne_zero fun h => hx (natMarkoff_eq_origin_of_x3_eq_zero x h)⟩
 
 private theorem natMarkoff_eq_root_of_coordinates_eq_one
-    (x : SemiringMarkoffSurface ℕ) (hx1 : x.1.x1 = 1)
-    (hx2 : x.1.x2 = 1) (hx3 : x.1.x3 = 1) :
+    (x : SemiringMarkoffSurface ℕ) (hx1 : x.val.x1 = 1)
+    (hx2 : x.val.x2 = 1) (hx3 : x.val.x3 = 1) :
     x = semiringSurfaceRoot ℕ := by
   apply Subtype.ext
   ext <;> simp [semiringSurfaceRoot, hx1, hx2, hx3]
@@ -408,12 +408,12 @@ private theorem natMarkoff_eq_root_of_coordinates_eq_one
 private theorem exists_ordered_sameNatMarkoffComponent (x : SemiringMarkoffSurface ℕ) :
     ∃ y : SemiringMarkoffSurface ℕ,
       SameNatMarkoffComponent x y ∧
-      y.1.x1 ≤ y.1.x2 ∧ y.1.x2 ≤ y.1.x3 ∧
+      y.val.x1 ≤ y.val.x2 ∧ y.val.x2 ≤ y.val.x3 ∧
       natMarkoffHeight y = natMarkoffHeight x := by
-  by_cases h12 : x.1.x1 ≤ x.1.x2
-  · by_cases h23 : x.1.x2 ≤ x.1.x3
+  by_cases h12 : x.val.x1 ≤ x.val.x2
+  · by_cases h23 : x.val.x2 ≤ x.val.x3
     · exact ⟨x, sameNatMarkoffComponent_refl x, h12, h23, rfl⟩
-    · have h32 : x.1.x3 < x.1.x2 := Nat.lt_of_not_ge h23
+    · have h32 : x.val.x3 < x.val.x2 := Nat.lt_of_not_ge h23
       by_cases h13 : x.1.x1 ≤ x.1.x3
       · refine ⟨natSwap23Surface x, sameNatMarkoffComponent_swap23 x, ?_, ?_, ?_⟩
         · exact h13

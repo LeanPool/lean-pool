@@ -21,15 +21,15 @@ namespace GoldbergSeymour
 
 theorem IncidentCoreIncidence {V E : Type*} (G : LooplessMultigraph V E)
     (x : IncidentVertex G) (e : E) :
-    Incident (IncidentCore G) x e ↔ Incident G x.1 e := by
+    Incident (IncidentCore G) x e ↔ Incident G x.val e := by
   classical
-  change x ∈ (IncidentCore G).ends e ↔ x.1 ∈ G.ends e
+  change x ∈ (IncidentCore G).ends e ↔ x.val ∈ G.ends e
   constructor
   · intro hx
     rw [← IncidentCoreEndpoints G e]
     exact Sym2.mem_map.mpr ⟨x, hx, rfl⟩
   · intro hx
-    have hx' : x.1 ∈ Sym2.map (fun y : IncidentVertex G => y.1)
+    have hx' : x.val ∈ Sym2.map (fun y : IncidentVertex G => y.val)
         ((IncidentCore G).ends e) := by
       rw [IncidentCoreEndpoints G e]
       exact hx

@@ -307,7 +307,7 @@ private theorem exp_add_exp_neg (L : ℝ) (hL : 0 < L) (n : ℤ) (x : ℝ) :
 theorem fourierCoeff_evenPeriodic {L : ℝ} (hL : 0 < L) {w w' : ℝ → ℝ}
     (h : NeumannW21 L w w') (n : ℤ) :
     haveI : Fact (0 < 2 * L) := ⟨by positivity⟩
-    fourierCoeff (evenPeriodic hL h) n = (halfCoeff L w n : ℂ) := by
+    AddCircle.fourierCoeff (evenPeriodic hL h) n = (halfCoeff L w n : ℂ) := by
   have : Fact (0 < 2 * L) := ⟨by positivity⟩
   set g : ℝ → ℂ := fun x =>
     Complex.exp (2 * Real.pi * Complex.I * (-n : ℤ) * x / (2 * L : ℝ)) * evenExt w x
@@ -315,7 +315,7 @@ theorem fourierCoeff_evenPeriodic {L : ℝ} (hL : 0 < L) {w w' : ℝ → ℝ}
   have hgc : ContinuousOn g (Icc (-L) L) := by
     refine ContinuousOn.mul (Continuous.continuousOn (by fun_prop)) ?_
     exact continuousOn_evenExt hL h
-  rw [fourierCoeff_eq_intervalIntegral _ n (-L), show -L + 2 * L = L by ring]
+  rw [AddCircle.fourierCoeff_eq_intervalIntegral _ n (-L), show -L + 2 * L = L by ring]
   have h1 : ∫ x in (-L)..L, fourier (-n) (x : AddCircle (2 * L)) •
       evenPeriodic hL h (x : AddCircle (2 * L)) = ∫ x in (-L)..L, g x := by
     refine intervalIntegral.integral_congr_Ioo_of_le (by linarith) fun x hx => ?_
@@ -393,15 +393,15 @@ theorem hasSum_cosineCoeff (L : ℝ) (hL : 0 < L) {w w' : ℝ → ℝ}
     HasSum (fun k : ℕ => cosineCoeff L w k * Real.cos ((k : ℝ) * Real.pi * x / L))
       (w x) := by
   have : Fact (0 < 2 * L) := ⟨by positivity⟩
-  have hsum : Summable (fourierCoeff (evenPeriodic hL h)) := by
-    have : fourierCoeff (evenPeriodic hL h) = fun n => (halfCoeff L w n : ℂ) :=
+  have hsum : Summable (AddCircle.fourierCoeff (evenPeriodic hL h)) := by
+    have : AddCircle.fourierCoeff (evenPeriodic hL h) = fun n => (halfCoeff L w n : ℂ) :=
       funext (fourierCoeff_evenPeriodic hL h)
     rw [this]
     exact Complex.summable_ofReal.mpr (summable_halfCoeff L hL h)
-  have hp := has_pointwise_sum_fourier_series_of_summable hsum (x : AddCircle (2 * L))
+  have hp := AddCircle.hasSum_fourier_series_apply_of_summable hsum (x : AddCircle (2 * L))
   rw [evenPeriodic_apply hL h hx] at hp
   have hq := hp.nat_add_neg
-  simp only [fourierCoeff_evenPeriodic hL h, fourier_coe_apply, halfCoeff_neg,
+  simp only [fourierCoeff_evenPeriodic hL h, AddCircle.fourier_coe_apply, halfCoeff_neg,
     smul_eq_mul, Int.cast_zero, mul_zero, zero_mul, zero_div, Complex.exp_zero,
     mul_one] at hq
   have hterm : ∀ k : ℕ,
@@ -482,19 +482,19 @@ theorem two_cosines_two_sines_of_neumann (L : ℝ) (hL : 0 < L) {u u' v v' : ℝ
           Real.sin ((k : ℝ) * Real.pi * x / L) =
       L / 8 *
         ((∑' p : {p : ℕ × ℕ // (p.1 : ℤ) - p.2 = (n : ℤ) - k},
-            cosineCoeff L u p.1.1 * cosineCoeff L v p.1.2) +
+            cosineCoeff L u p.val.1 * cosineCoeff L v p.val.2) +
           (∑' p : {p : ℕ × ℕ // (p.1 : ℤ) - p.2 = -((n : ℤ) - k)},
-            cosineCoeff L u p.1.1 * cosineCoeff L v p.1.2) +
+            cosineCoeff L u p.val.1 * cosineCoeff L v p.val.2) +
           (∑' p : {p : ℕ × ℕ // (p.1 : ℤ) + p.2 = (n : ℤ) - k},
-            cosineCoeff L u p.1.1 * cosineCoeff L v p.1.2) +
+            cosineCoeff L u p.val.1 * cosineCoeff L v p.val.2) +
           (∑' p : {p : ℕ × ℕ // (p.1 : ℤ) + p.2 = -((n : ℤ) - k)},
-            cosineCoeff L u p.1.1 * cosineCoeff L v p.1.2) -
+            cosineCoeff L u p.val.1 * cosineCoeff L v p.val.2) -
           (∑' p : {p : ℕ × ℕ // (p.1 : ℤ) - p.2 = (n : ℤ) + k},
-            cosineCoeff L u p.1.1 * cosineCoeff L v p.1.2) -
+            cosineCoeff L u p.val.1 * cosineCoeff L v p.val.2) -
           (∑' p : {p : ℕ × ℕ // (p.1 : ℤ) - p.2 = -((n : ℤ) + k)},
-            cosineCoeff L u p.1.1 * cosineCoeff L v p.1.2) -
+            cosineCoeff L u p.val.1 * cosineCoeff L v p.val.2) -
           (∑' p : {p : ℕ × ℕ // (p.1 : ℤ) + p.2 = (n : ℤ) + k},
-            cosineCoeff L u p.1.1 * cosineCoeff L v p.1.2)) := by
+            cosineCoeff L u p.val.1 * cosineCoeff L v p.val.2)) := by
   rw [← ProductIdentities.two_cosines_two_sines L hL (cosineCoeff L u) (cosineCoeff L v)
     (summable_norm_cosineCoeff L hL hu) (summable_norm_cosineCoeff L hL hv) n k hn hk]
   refine intervalIntegral.integral_congr fun x hx => ?_
@@ -507,11 +507,11 @@ theorem cos_cos_cos_of_neumann (L : ℝ) (hL : 0 < L) {u u' v v' : ℝ → ℝ}
     (hu : NeumannW21 L u u') (hv : NeumannW21 L v v') (k : ℕ) :
     ∫ x in (0 : ℝ)..L, u x * v x * Real.cos ((k : ℝ) * Real.pi * x / L) =
       L / 4 * ((∑' p : {p : ℕ × ℕ // (p.1 : ℤ) - p.2 = k},
-            cosineCoeff L u p.1.1 * cosineCoeff L v p.1.2) +
+            cosineCoeff L u p.val.1 * cosineCoeff L v p.val.2) +
           (∑' p : {p : ℕ × ℕ // (p.1 : ℤ) - p.2 = -(k : ℤ)},
-            cosineCoeff L u p.1.1 * cosineCoeff L v p.1.2) +
+            cosineCoeff L u p.val.1 * cosineCoeff L v p.val.2) +
           (∑' p : {p : ℕ × ℕ // (p.1 : ℤ) + p.2 = k},
-            cosineCoeff L u p.1.1 * cosineCoeff L v p.1.2)) +
+            cosineCoeff L u p.val.1 * cosineCoeff L v p.val.2)) +
         L / 4 * (if k = 0 then cosineCoeff L u 0 * cosineCoeff L v 0 else 0) := by
   rw [← ProductIdentities.cos_cos_cos L hL (cosineCoeff L u) (cosineCoeff L v)
     (summable_norm_cosineCoeff L hL hu) (summable_norm_cosineCoeff L hL hv) k]
@@ -527,19 +527,19 @@ theorem cos_cos_cos_cos_of_neumann (L : ℝ) (hL : 0 < L) {u u' v v' w w' : ℝ 
     ∫ x in (0 : ℝ)..L, u x * v x * w x * Real.cos ((k : ℝ) * Real.pi * x / L) =
       L / 8 *
         ((∑' t : {t : ℕ × ℕ × ℕ // (t.1 : ℤ) + t.2.1 + t.2.2 = k},
-            cosineCoeff L u t.1.1 * cosineCoeff L v t.1.2.1 * cosineCoeff L w t.1.2.2) +
+            cosineCoeff L u t.val.1 * cosineCoeff L v t.val.2.1 * cosineCoeff L w t.val.2.2) +
           (∑' t : {t : ℕ × ℕ × ℕ // (t.1 : ℤ) + t.2.1 - t.2.2 = k},
-            cosineCoeff L u t.1.1 * cosineCoeff L v t.1.2.1 * cosineCoeff L w t.1.2.2) +
+            cosineCoeff L u t.val.1 * cosineCoeff L v t.val.2.1 * cosineCoeff L w t.val.2.2) +
           (∑' t : {t : ℕ × ℕ × ℕ // (t.1 : ℤ) + t.2.1 - t.2.2 = -(k : ℤ)},
-            cosineCoeff L u t.1.1 * cosineCoeff L v t.1.2.1 * cosineCoeff L w t.1.2.2) +
+            cosineCoeff L u t.val.1 * cosineCoeff L v t.val.2.1 * cosineCoeff L w t.val.2.2) +
           (∑' t : {t : ℕ × ℕ × ℕ // (t.1 : ℤ) - t.2.1 + t.2.2 = k},
-            cosineCoeff L u t.1.1 * cosineCoeff L v t.1.2.1 * cosineCoeff L w t.1.2.2) +
+            cosineCoeff L u t.val.1 * cosineCoeff L v t.val.2.1 * cosineCoeff L w t.val.2.2) +
           (∑' t : {t : ℕ × ℕ × ℕ // (t.1 : ℤ) - t.2.1 + t.2.2 = -(k : ℤ)},
-            cosineCoeff L u t.1.1 * cosineCoeff L v t.1.2.1 * cosineCoeff L w t.1.2.2) +
+            cosineCoeff L u t.val.1 * cosineCoeff L v t.val.2.1 * cosineCoeff L w t.val.2.2) +
           (∑' t : {t : ℕ × ℕ × ℕ // (t.1 : ℤ) - t.2.1 - t.2.2 = k},
-            cosineCoeff L u t.1.1 * cosineCoeff L v t.1.2.1 * cosineCoeff L w t.1.2.2) +
+            cosineCoeff L u t.val.1 * cosineCoeff L v t.val.2.1 * cosineCoeff L w t.val.2.2) +
           (∑' t : {t : ℕ × ℕ × ℕ // (t.1 : ℤ) - t.2.1 - t.2.2 = -(k : ℤ)},
-            cosineCoeff L u t.1.1 * cosineCoeff L v t.1.2.1 * cosineCoeff L w t.1.2.2)) +
+            cosineCoeff L u t.val.1 * cosineCoeff L v t.val.2.1 * cosineCoeff L w t.val.2.2)) +
         L / 8 * (if k = 0 then
           cosineCoeff L u 0 * cosineCoeff L v 0 * cosineCoeff L w 0 else 0) := by
   rw [← ProductIdentities.cos_cos_cos_cos L hL (cosineCoeff L u) (cosineCoeff L v)

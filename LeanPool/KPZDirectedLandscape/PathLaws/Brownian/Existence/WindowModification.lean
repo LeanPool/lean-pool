@@ -36,21 +36,21 @@ theorem exists_window_modification
     ∀ (X : ↥I → Ω → S), (∀ u, Measurable (X u)) →
     ∀ A ν q : ℝ, 0 ≤ A → 0 < ν → 1 < q →
     (∀ u v : ↥{u : ↥I | abs (u : ℝ) ≤ R},
-      (∫⁻ ω, ENNReal.ofReal (dist (X u.1 ω) (X v.1 ω) ^ ν) ∂μ) ≤
+      (∫⁻ ω, ENNReal.ofReal (dist (X u.val ω) (X v.val ω) ^ ν) ∂μ) ≤
         ENNReal.ofReal (A * dist u v ^ q)) →
     ∃ Y : Ω → C(↥{u : ↥I | abs (u : ℝ) ≤ R}, S),
-      Measurable Y ∧ ∀ u, ∀ᵐ ω ∂μ, Y ω u = X u.1 ω := by
+      Measurable Y ∧ ∀ u, ∀ᵐ ω ∂μ, Y ω u = X u.val ω := by
   intro I hI R hR X hX A ν q hA hν hq hmom
   let W := ↥{u : ↥I | abs (u : ℝ) ≤ R}
   let : LocallyCompactSpace ↥I := hI.locallyCompactSpace
   let : LocallyCompactSpace W :=
-    (isClosed_le continuous_subtype_val.abs continuous_const).locallyCompactSpace
+    (isClosed_le continuous_subtypeVal.abs continuous_const).locallyCompactSpace
   -- Use covering exponent one and a strictly positive enlarged moment constant.
   obtain ⟨hTB, hcov⟩ := real_window_coveringNumber_le I hI R hR
   obtain ⟨L, hKC⟩ := kolmogorov_chentsov_metric (4 * R) 1 ν q
     (by positivity) (by norm_num) hν hq
   obtain ⟨Z, hZm, hZae, hZh, _⟩ := hKC W hTB hcov S Ω μ
-    (fun u => X u.1) (fun u => hX u.1) (A + 1) (by linarith) (fun u v =>
+    (fun u => X u.val) (fun u => hX u.val) (A + 1) (by linarith) (fun u v =>
       (hmom u v).trans (ENNReal.ofReal_le_ofReal
         (mul_le_mul_of_nonneg_right (by linarith) (Real.rpow_nonneg (dist_nonneg) _))))
   -- A positive admissible Hölder exponent gives continuity of every sample path.

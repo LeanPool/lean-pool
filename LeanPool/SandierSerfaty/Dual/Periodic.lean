@@ -33,8 +33,8 @@ theorem gauge_add_add (hP : ∀ q, q + γ ∈ P ↔ q ∈ P) (p w : ℂ) :
     gauge P (p + γ) w = gauge P p w := by
   unfold gauge
   let e : P ≃ P :=
-    { toFun := fun q => ⟨q.1 + γ, (hP q.1).2 q.2⟩
-      invFun := fun q => ⟨q.1 - γ, by rw [← hP]; simp⟩
+    { toFun := fun q => ⟨q.val + γ, (hP q.val).2 q.property⟩
+      invFun := fun q => ⟨q.val - γ, by rw [← hP]; simp⟩
       left_inv := fun q => by ext; simp
       right_inv := fun q => by ext; simp }
   rw [← Equiv.iSup_comp e]

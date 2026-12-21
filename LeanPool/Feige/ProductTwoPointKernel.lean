@@ -50,7 +50,7 @@ theorem augmentedConditionalProduct_coordinate_support {n : ℕ}
     augmentedTwoPointKernel (p i)
         (match p i with
           | Sum.inl _ => ({1} : Set ℝ)ᶜ
-          | Sum.inr q => ({q.1.1, q.1.2} : Set ℝ)ᶜ) = 0 :=
+          | Sum.inr q => ({q.val.1, q.val.2} : Set ℝ)ᶜ) = 0 :=
   augmentedTwoPointKernel_support (p i)
 
 /-- Binary Fubini exchange: independently binding two latent laws against

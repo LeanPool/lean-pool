@@ -47,13 +47,13 @@ instance : SecondCountableTopology RoadEntry := by
   infer_instance
 
 theorem measurable_vertex_eval :
-    Measurable (fun x : ParametrizedWalk × ℤ => x.1.1.1 x.2) := by
+    Measurable (fun x : ParametrizedWalk × ℤ => x.1.val.1 x.2) := by
   apply measurable_from_prod_countable_left
   intro i
-  exact (measurable_pi_apply i).comp (measurable_fst.comp measurable_subtype_coe)
+  exact (measurable_pi_apply i).comp (measurable_fst.comp measurable_subtypeVal)
 
 theorem measurable_clock_joint :
-    Measurable (fun x : ParametrizedWalk × ℝ => x.1.1.2 x.2) :=
+    Measurable (fun x : ParametrizedWalk × ℝ => x.1.val.2 x.2) :=
   ((continuous_eval : Continuous (fun x : C(ℝ, ℝ) × ℝ => x.1 x.2)).measurable).comp
     ((measurable_clock.comp measurable_fst).prodMk measurable_snd)
 
@@ -61,10 +61,10 @@ theorem measurable_walkPoint :
     Measurable (fun x : ParametrizedWalk × ℝ => walkPoint x.1 x.2) := by
   have hi : Measurable (fun x : ParametrizedWalk × ℝ => (⌊x.2⌋ : ℤ)) :=
     Int.measurable_floor.comp measurable_snd
-  have hp : Measurable (fun x : ParametrizedWalk × ℝ => toPlane (x.1.1.1 ⌊x.2⌋)) :=
+  have hp : Measurable (fun x : ParametrizedWalk × ℝ => toPlane (x.1.val.1 ⌊x.2⌋)) :=
     (measurable_of_countable toPlane).comp
       (measurable_vertex_eval.comp (measurable_fst.prodMk hi))
-  have hq : Measurable (fun x : ParametrizedWalk × ℝ => toPlane (x.1.1.1 (⌊x.2⌋ + 1))) :=
+  have hq : Measurable (fun x : ParametrizedWalk × ℝ => toPlane (x.1.val.1 (⌊x.2⌋ + 1))) :=
     (measurable_of_countable toPlane).comp
       (measurable_vertex_eval.comp (measurable_fst.prodMk (hi.add_const 1)))
   have hf : Measurable (fun x : ParametrizedWalk × ℝ => x.2 - (⌊x.2⌋ : ℤ)) :=
@@ -73,8 +73,8 @@ theorem measurable_walkPoint :
 
 /-- The entire clock on an occurrence segment, rather than its two endpoint values. -/
 def segmentClock (R : ParametrizedWalk) (u v : ℝ) : C(unitInterval, ℝ) :=
-  ⟨fun t => R.1.2 (u + (t : ℝ) * (v - u)),
-    R.1.2.continuous.comp (by fun_prop)⟩
+  ⟨fun t => R.val.2 (u + (t : ℝ) * (v - u)),
+    R.val.2.continuous.comp (by fun_prop)⟩
 
 theorem measurable_segmentClock :
     Measurable (fun x : ParametrizedWalk × (ℝ × ℝ) => segmentClock x.1 x.2.1 x.2.2) := by
@@ -99,7 +99,7 @@ def occurrenceRight (x : RecordDomain) (k : ℕ) : ℝ := min x.2.2 (occurrenceI
 
 /-- Directed edge, clipped fractions, and clock of one occurrence in the record domain. -/
 def occurrenceEntry (x : RecordDomain) (k : ℕ) : RoadEntry :=
-  ((x.1.1.1 (occurrenceIndex x k), x.1.1.1 (occurrenceIndex x k + 1)),
+  ((x.1.val.1 (occurrenceIndex x k), x.1.val.1 (occurrenceIndex x k + 1)),
     (occurrenceLeft x k - occurrenceIndex x k, occurrenceRight x k - occurrenceIndex x k),
     segmentClock x.1 (occurrenceLeft x k) (occurrenceRight x k))
 

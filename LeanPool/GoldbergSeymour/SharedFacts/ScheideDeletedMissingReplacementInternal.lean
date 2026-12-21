@@ -40,7 +40,7 @@ theorem phiDAlpha0.{u_1, u_2} : phiDAlpha0Statement.{u_1, u_2} := by
   intro V E _ _ _ G k e0 phi T C D d gamma phiD hGammaDelta hAlpha0Gamma hAlpha0Delta f
   simp only [phiD, TwoColorComponentSwap]
   by_cases hf : Sum.inr f ∈
-      TwoColorComponent G phi gamma d.1 (Sum.inl (D.v0 d))
+      TwoColorComponent G phi gamma d.val (Sum.inl (D.v0 d))
   · by_cases hfg : phi f = some gamma
     · simp only [hf, ite_eq_left, hfg, Option.some.injEq]
       constructor
@@ -48,7 +48,7 @@ theorem phiDAlpha0.{u_1, u_2} : phiDAlpha0Statement.{u_1, u_2} := by
         exact False.elim (hAlpha0Delta h.symm)
       · intro h
         exact False.elim (hAlpha0Gamma h.symm)
-    · by_cases hfd : phi f = some d.1
+    · by_cases hfd : phi f = some d.val
       · simp [hf, hfd, hGammaDelta.symm, hAlpha0Gamma.symm, hAlpha0Delta.symm]
       · simp [hf, hfg, hfd]
   · simp [hf]

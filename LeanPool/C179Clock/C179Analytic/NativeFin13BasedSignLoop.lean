@@ -131,7 +131,7 @@ public theorem native_B1_fin13_single_based_sign_loop
       exact (hFlipSq _ _).trans (hStemValues j t).2
   have hArc : JoinedIn Cset (b, q) (b, flipTuple q) := by
     let θ (t : I) := 2 * Real.pi * (t : ℝ)
-    have hθ : Continuous θ := continuous_const.mul continuous_subtype_val
+    have hθ : Continuous θ := continuous_const.mul continuous_subtypeVal
     have hθ₀ : θ 0 = 0 := by simp [θ]
     have hθ₁ : θ 1 = 2 * Real.pi := by simp [θ]
     let f (t : I) := (circleMap w r (θ t), fun j => Wcircle j (θ t))

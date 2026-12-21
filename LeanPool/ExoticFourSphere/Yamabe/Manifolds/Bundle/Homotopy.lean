@@ -106,7 +106,7 @@ lemma schedulePayload {X Y : Type*} [TopologicalSpace X] {s : Set X}
   · exact ⟨b₀, fun _ hx => hx.elim⟩
   let S := Icc (0:ℝ) 1 ×ˢ s
   have : Nonempty S := ((nonempty_Icc.mpr zero_le_one).prod hsne).coe_sort
-  choose f hc hnn hpos hg using fun p : S => advance p.1 p.2
+  choose f hc hnn hpos hg using fun p : S => advance p.val p.property
   obtain ⟨sched, hsched⟩ := schedule hs f hc hnn fun p hp => ⟨⟨p, hp⟩, hpos _⟩
   let a : ℕ → X → ℝ := Nat.rec (fun _ => 0)
     (fun n a x => a x + f (sched n) (a x, x))
@@ -118,19 +118,19 @@ lemma schedulePayload {X Y : Type*} [TopologicalSpace X] {s : Set X}
     monotone_nat_of_le_succ fun n => le_add_of_nonneg_right (hnn _ _)
   choose nxt ng ne using hg
   let b : (n : ℕ) → {b // Regular (a n) b} := Nat.rec
-    ⟨b₀, h₀⟩ (fun n b => ⟨nxt (sched n) (a n) b.1 b.2, ng ..⟩)
+    ⟨b₀, h₀⟩ (fun n b => ⟨nxt (sched n) (a n) b.val b.property, ng ..⟩)
   have const (x : X) (hx : x ∈ s) (n : ℕ) (hn : 1 < a n x) (m : ℕ) (hm : n ≤ m) :
-      (b m).1 x = (b n).1 x := by
+      (b m).val x = (b n).val x := by
     induction m, hm using Nat.le_induction with
     | base => rfl
     | succ m hm ih =>
       exact (ne _ _ _ _ x hx (lt_of_lt_of_le hn (am x hm))).trans ih
   have pass (x : X) (hx : x ∈ s) : ∃ n, 1 < a n x :=
     hsched x hx (fun n => a n x) rfl (fun _ => rfl)
-  refine ⟨fun x => if h : x ∈ s then (b (pass x h).choose).1 x else b₀ x, ?_⟩
+  refine ⟨fun x => if h : x ∈ s then (b (pass x h).choose).val x else b₀ x, ?_⟩
   intro x hx
   obtain ⟨n, hn⟩ := pass x hx
-  refine ⟨_, _, (b n).2, ?_⟩
+  refine ⟨_, _, (b n).property, ?_⟩
   filter_upwards [self_mem_nhdsWithin, (ac n).continuousAt.continuousWithinAt
     (lt_mem_nhds hn)] with y hy hyn
   refine ⟨hyn, ?_⟩

@@ -1941,20 +1941,20 @@ theorem Internal.negative_step {ι : Type v} (G : ι → Type u)
       _ = rawTreeRepresentative G H
           (actionOrbitMk H (RawBassSerreVertex G) b) :=
         quotientEdgeLabel_transport_coherent G H q
-  have hst : s.1 • rawBassSerreEdgeDataSource G d =
+  have hst : s.val • rawBassSerreEdgeDataSource G d =
       rawTreeRepresentative G H
         (actionOrbitMk H (RawBassSerreVertex G) a) := by
     exact quotientEdgeCoherentSourceAlign_spec G H q
   let k : H := (u * t)⁻¹ * r
-  have hks : k.1 • rawBassSerreEdgeDataTarget G d =
+  have hks : k.val • rawBassSerreEdgeDataTarget G d =
       rawBassSerreEdgeDataTarget G d := by
     calc
-      k.1 • rawBassSerreEdgeDataTarget G d =
-          (u * t)⁻¹.1 • (r.1 • rawBassSerreEdgeDataTarget G d) := by
+      k.val • rawBassSerreEdgeDataTarget G d =
+          (u * t)⁻¹.val • (r.val • rawBassSerreEdgeDataTarget G d) := by
             apply (smul_smul ((u * t)⁻¹ : H) r
               (rawBassSerreEdgeDataTarget G d)).symm
-      _ = (u * t)⁻¹.1 • b := by rw [htarget]
-      _ = (u * t)⁻¹.1 • (u.1 •
+      _ = (u * t)⁻¹.val • b := by rw [htarget]
+      _ = (u * t)⁻¹.val • (u.val •
           rawTreeRepresentative G H
             (actionOrbitMk H (RawBassSerreVertex G) b)) := by
         rw [hu]
@@ -1963,52 +1963,52 @@ theorem Internal.negative_step {ι : Type v} (G : ι → Type u)
         rw [smul_smul]
         simp
   let vH : H :=
-    ⟨t.1 * k.1 * t.1⁻¹,
+    ⟨t.val * k.val * t.val⁻¹,
       H.mul_mem (H.mul_mem t.property k.property) (H.inv_mem t.property)⟩
   let v : treeVertexStabilizer G H
       (actionOrbitMk H (RawBassSerreVertex G) b) :=
     ⟨vH, by
-      change vH.1 • rawTreeRepresentative G H
+      change vH.val • rawTreeRepresentative G H
         (actionOrbitMk H (RawBassSerreVertex G) b) = _
       rw [← htd]
       exact Internal.conjugate_mem_stabilizer
-        (rawBassSerreEdgeDataTarget G d) t.1 k.1 hks⟩
+        (rawBassSerreEdgeDataTarget G d) t.val k.val hks⟩
   have hcoef : r = u * v * t := by
     apply Subtype.ext
     calc
-      r.1 = u.1 * (t.1 * k.1 * t.1⁻¹) * t.1 := by
-        exact (Internal.stabilizer_conjugate_eq t.1 k.1 u.1 r.1).2 rfl |>.symm
-      _ = (u * v * t).1 := by
+      r.val = u.val * (t.val * k.val * t.val⁻¹) * t.val := by
+        exact (Internal.stabilizer_conjugate_eq t.val k.val u.val r.val).2 rfl |>.symm
+      _ = (u * v * t).val := by
         simp [v, vH, mul_assoc]
   refine ⟨v, ?_, ?_⟩
   · apply Subtype.ext
     exact congrArg Subtype.val hcoef
   · calc
-      a = r.1 • rawBassSerreEdgeDataSource G d := hsource.symm
-      _ = (u * v * t).1 • rawBassSerreEdgeDataSource G d := by
+      a = r.val • rawBassSerreEdgeDataSource G d := hsource.symm
+      _ = (u * v * t).val • rawBassSerreEdgeDataSource G d := by
         rw [← hcoef]
-      _ = (u * v).1 • (t.1 • rawBassSerreEdgeDataSource G d) := by
+      _ = (u * v).val • (t.val • rawBassSerreEdgeDataSource G d) := by
         calc
-          (u * v * t).1 • rawBassSerreEdgeDataSource G d =
-              ((u * v).1 * t.1) • rawBassSerreEdgeDataSource G d := by
+          (u * v * t).val • rawBassSerreEdgeDataSource G d =
+              ((u * v).val * t.val) • rawBassSerreEdgeDataSource G d := by
             rw [Subgroup.coe_mul]
-          _ = (u * v).1 • (t.1 • rawBassSerreEdgeDataSource G d) :=
+          _ = (u * v).val • (t.val • rawBassSerreEdgeDataSource G d) :=
             (smul_smul (u * v) t (rawBassSerreEdgeDataSource G d)).symm
-      _ = (u * v).1 • (l.1 •
+      _ = (u * v).val • (l.val •
           rawTreeRepresentative G H
             (actionOrbitMk H (RawBassSerreVertex G) a)) := by
         congr 1
-        rw [show t.1 • rawBassSerreEdgeDataSource G d =
-            l.1 • rawTreeRepresentative G H
+        rw [show t.val • rawBassSerreEdgeDataSource G d =
+            l.val • rawTreeRepresentative G H
               (actionOrbitMk H (RawBassSerreVertex G) a) by
-          change (l * s).1 • rawBassSerreEdgeDataSource G d = _
+          change (l * s).val • rawBassSerreEdgeDataSource G d = _
           calc
-            (l * s).1 • rawBassSerreEdgeDataSource G d =
-                l.1 • (s.1 • rawBassSerreEdgeDataSource G d) :=
+            (l * s).val • rawBassSerreEdgeDataSource G d =
+                l.val • (s.val • rawBassSerreEdgeDataSource G d) :=
               (smul_smul l s (rawBassSerreEdgeDataSource G d)).symm
-            _ = l.1 • rawTreeRepresentative G H
+            _ = l.val • rawTreeRepresentative G H
                 (actionOrbitMk H (RawBassSerreVertex G) a) := by rw [hst]]
-      _ = (u * v * l).1 •
+      _ = (u * v * l).val •
           rawTreeRepresentative G H
             (actionOrbitMk H (RawBassSerreVertex G) a) := by
         simp only [Subgroup.coe_mul]
@@ -2020,7 +2020,7 @@ noncomputable def Internal.positiveStepVertex {ι : Type v} (G : ι → Type u)
     {a b : RawBassSerreVertex G}
     (e : @Quiver.Hom (RawBassSerreVertex G) (rawBassSerreQuiver G) a b)
     (u : H)
-    (hu : u.1 • rawTreeRepresentative G H
+    (hu : u.val • rawTreeRepresentative G H
       (actionOrbitMk H (RawBassSerreVertex G) a) = a) :
     treeVertexStabilizer G H
       (actionOrbitMk H (RawBassSerreVertex G) a) :=
@@ -2031,11 +2031,11 @@ theorem Internal.positiveStepVertex_endpoint {ι : Type v} (G : ι → Type u)
     {a b : RawBassSerreVertex G}
     (e : @Quiver.Hom (RawBassSerreVertex G) (rawBassSerreQuiver G) a b)
     (u : H)
-    (hu : u.1 • rawTreeRepresentative G H
+    (hu : u.val • rawTreeRepresentative G H
       (actionOrbitMk H (RawBassSerreVertex G) a) = a) :
     b = (u * Internal.positiveStepVertex G H e u hu *
       (quotientEdgeLabel G H
-        (rawBassSerreOrbitEdgeMap G H e))⁻¹).1 •
+        (rawBassSerreOrbitEdgeMap G H e))⁻¹).val •
       rawTreeRepresentative G H
         (actionOrbitMk H (RawBassSerreVertex G) b) := by
   simpa [Internal.positiveStepVertex] using
@@ -2047,7 +2047,7 @@ noncomputable def Internal.negativeStepVertex {ι : Type v} (G : ι → Type u)
     {a b : RawBassSerreVertex G}
     (e : @Quiver.Hom (RawBassSerreVertex G) (rawBassSerreQuiver G) a b)
     (u : H)
-    (hu : u.1 • rawTreeRepresentative G H
+    (hu : u.val • rawTreeRepresentative G H
       (actionOrbitMk H (RawBassSerreVertex G) b) = b) :
     treeVertexStabilizer G H
       (actionOrbitMk H (RawBassSerreVertex G) b) :=
@@ -2058,11 +2058,11 @@ theorem Internal.negativeStepVertex_endpoint {ι : Type v} (G : ι → Type u)
     {a b : RawBassSerreVertex G}
     (e : @Quiver.Hom (RawBassSerreVertex G) (rawBassSerreQuiver G) a b)
     (u : H)
-    (hu : u.1 • rawTreeRepresentative G H
+    (hu : u.val • rawTreeRepresentative G H
       (actionOrbitMk H (RawBassSerreVertex G) b) = b) :
     a = (u * Internal.negativeStepVertex G H e u hu *
       quotientEdgeLabel G H
-        (rawBassSerreOrbitEdgeMap G H e)).1 •
+        (rawBassSerreOrbitEdgeMap G H e)).val •
       rawTreeRepresentative G H
         (actionOrbitMk H (RawBassSerreVertex G) a) := by
   simpa [Internal.negativeStepVertex] using
@@ -2074,13 +2074,13 @@ noncomputable def Internal.rawPathAlignmentGenerated {ι : Type v} (G : ι → T
     {x : RawBassSerreVertex G} :
     @Quiver.Path (RawBassSerreVertex G) (Internal.rawSpanningTreeQuiver G)
       (RawBassSerreVertex.central 1) x →
-      {u : H // x = u.1 • rawTreeRepresentative G H
+      {u : H // x = u.val • rawTreeRepresentative G H
         (actionOrbitMk H (RawBassSerreVertex G) x) ∧
         u ∈ Internal.treeDataGenerated G H}
   | @Quiver.Path.nil (RawBassSerreVertex G) (Internal.rawSpanningTreeQuiver G) _ => by
       refine ⟨1, ?_, ?_⟩
       · change RawBassSerreVertex.central 1 =
-          (1 : H).1 • rawTreeRepresentative G H
+          (1 : H).val • rawTreeRepresentative G H
             (rawBassSerreOrbitRoot G H)
         rw [Internal.rawTreeRepresentative_root G H]
         change RawBassSerreVertex.central 1 =
@@ -2091,8 +2091,8 @@ noncomputable def Internal.rawPathAlignmentGenerated {ι : Type v} (G : ι → T
   | @Quiver.Path.cons (RawBassSerreVertex G) (Internal.rawSpanningTreeQuiver G)
       _ _ _ p e => by
       let ih := Internal.rawPathAlignmentGenerated G H p
-      let u : H := ih.1
-      have hu := ih.2.1.symm
+      let u : H := ih.val
+      have hu := ih.property.1.symm
       cases e using Subtype.casesOn with
       | mk e he =>
           cases e using Sum.casesOn with
@@ -2104,7 +2104,7 @@ noncomputable def Internal.rawPathAlignmentGenerated {ι : Type v} (G : ι → T
               · exact Internal.positiveStepVertex_endpoint G H f u hu
               · apply (Internal.treeDataGenerated G H).mul_mem
                 · apply (Internal.treeDataGenerated G H).mul_mem
-                  · exact ih.2.2
+                  · exact ih.property.2
                   · exact Internal.treeDataGenerated_mem_vertex G H _ v
                 · exact (Internal.treeDataGenerated G H).inv_mem
                     (Internal.treeDataGenerated_mem_edge G H
@@ -2116,7 +2116,7 @@ noncomputable def Internal.rawPathAlignmentGenerated {ι : Type v} (G : ι → T
               · exact Internal.negativeStepVertex_endpoint G H f u hu
               · apply (Internal.treeDataGenerated G H).mul_mem
                 · apply (Internal.treeDataGenerated G H).mul_mem
-                  · exact ih.2.2
+                  · exact ih.property.2
                   · exact Internal.treeDataGenerated_mem_vertex G H _ v
                 · exact Internal.treeDataGenerated_mem_edge G H
                     ⟨_, _, rawBassSerreOrbitEdgeMap G H f⟩
@@ -2131,8 +2131,8 @@ noncomputable def Internal.rawPathProduct {ι : Type v} (G : ι → Type u)
   | @Quiver.Path.cons (RawBassSerreVertex G) (Internal.rawSpanningTreeQuiver G)
       _ _ _ p e => by
       let ih := Internal.rawPathAlignmentGenerated G H p
-      let u : H := ih.1
-      have hu := ih.2.1.symm
+      let u : H := ih.val
+      have hu := ih.property.1.symm
       let pp := Internal.rawPathProduct G H p
       cases e using Subtype.casesOn with
       | mk e he =>
@@ -2143,8 +2143,8 @@ noncomputable def Internal.rawPathProduct {ι : Type v} (G : ι → Type u)
                   (actionOrbitMk H (RawBassSerreVertex G)
                     (rawBassSerreEdgeDataSource G
                       (rawBassSerreEdgeDataOf G f))) :=
-                ⟨v.1, by
-                  change v.1 • rawTreeRepresentative G H
+                ⟨v.val, by
+                  change v.val • rawTreeRepresentative G H
                     (actionOrbitMk H (RawBassSerreVertex G)
                       (rawBassSerreEdgeDataSource G
                         (rawBassSerreEdgeDataOf G f))) = _
@@ -2162,8 +2162,8 @@ noncomputable def Internal.rawPathProduct {ι : Type v} (G : ι → Type u)
                   (actionOrbitMk H (RawBassSerreVertex G)
                     (rawBassSerreEdgeDataTarget G
                       (rawBassSerreEdgeDataOf G f))) :=
-                ⟨v.1, by
-                  change v.1 • rawTreeRepresentative G H
+                ⟨v.val, by
+                  change v.val • rawTreeRepresentative G H
                     (actionOrbitMk H (RawBassSerreVertex G)
                       (rawBassSerreEdgeDataTarget G
                         (rawBassSerreEdgeDataOf G f))) = _
@@ -2182,14 +2182,14 @@ theorem treeKuroshProductToH_testRawPathProduct {ι : Type v}
     (p : @Quiver.Path (RawBassSerreVertex G) (Internal.rawSpanningTreeQuiver G)
       (RawBassSerreVertex.central 1) x) :
     treeKuroshProductToH G H (Internal.rawPathProduct G H p) =
-      (Internal.rawPathAlignmentGenerated G H p).1 := by
+      (Internal.rawPathAlignmentGenerated G H p).val := by
   induction p with
   | nil =>
       simp [Internal.rawPathProduct, Internal.rawPathAlignmentGenerated]
   | @cons y z p e ih =>
       let iha := Internal.rawPathAlignmentGenerated G H p
-      let u : H := iha.1
-      have hu := iha.2.1.symm
+      let u : H := iha.val
+      have hu := iha.property.1.symm
       cases e using Subtype.casesOn with
       | mk e he =>
           cases e using Sum.casesOn with

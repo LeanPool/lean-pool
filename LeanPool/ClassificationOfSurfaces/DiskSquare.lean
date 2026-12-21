@@ -236,12 +236,12 @@ noncomputable def circleBoundaryHomeomorph : Circle ≃ₜ boundary where
   toFun z := ⟨radialToBoundary z z.coe_ne_zero,
     radialToBoundary_maxAbs z z.coe_ne_zero⟩
   invFun z :=
-    ⟨z.1 / ‖z.1‖, by
-      have hz0 : z.1 ≠ 0 := by
+    ⟨z.val / ‖z.val‖, by
+      have hz0 : z.val ≠ 0 := by
         intro h
-        have := z.2
+        have := z.property
         simp [boundary, h, maxAbs] at this
-      have hnorm : ‖z.1 / (‖z.1‖ : ℂ)‖ = 1 := by
+      have hnorm : ‖z.val / (‖z.val‖ : ℂ)‖ = 1 := by
         rw [norm_div, norm_real, Real.norm_eq_abs, abs_norm,
           div_self (norm_ne_zero_iff.mpr hz0)]
       simpa [Submonoid.unitSphere, mem_sphere_zero_iff_norm] using hnorm⟩
@@ -264,43 +264,43 @@ noncomputable def circleBoundaryHomeomorph : Circle ≃ₜ boundary where
   right_inv := by
     intro z
     apply Subtype.ext
-    have hz0 : z.1 ≠ 0 := by
+    have hz0 : z.val ≠ 0 := by
       intro hz
-      have := z.2
+      have := z.property
       simp [boundary, hz, maxAbs] at this
-    have hn : 0 < ‖z.1‖ := norm_pos_iff.mpr hz0
-    have hm : maxAbs z.1 = 1 := z.2
+    have hn : 0 < ‖z.val‖ := norm_pos_iff.mpr hz0
+    have hm : maxAbs z.val = 1 := z.property
     change
-      (z.1 / (‖z.1‖ : ℂ)) /
-          (maxAbs (z.1 / (‖z.1‖ : ℂ)) : ℂ) =
-        z.1
+      (z.val / (‖z.val‖ : ℂ)) /
+          (maxAbs (z.val / (‖z.val‖ : ℂ)) : ℂ) =
+        z.val
     have hmax :
-        maxAbs (z.1 / ‖z.1‖) = 1 / ‖z.1‖ := by
-      rw [maxAbs_div_of_pos z.1 hn, hm]
+        maxAbs (z.val / ‖z.val‖) = 1 / ‖z.val‖ := by
+      rw [maxAbs_div_of_pos z.val hn, hm]
     rw [hmax]
     push_cast
     field_simp [hn.ne']
   continuous_toFun := by
     apply continuous_induced_rng.2
     change Continuous (fun z : Circle ↦ (z : ℂ) / maxAbs (z : ℂ))
-    exact continuous_subtype_val.div₀
+    exact continuous_subtypeVal.div₀
       (Complex.continuous_ofReal.comp
-        (continuous_maxAbs.comp continuous_subtype_val))
+        (continuous_maxAbs.comp continuous_subtypeVal))
       fun z ↦ Complex.ofReal_ne_zero.mpr
         (maxAbs_pos (Circle.coe_ne_zero z)).ne'
   continuous_invFun := by
     apply continuous_induced_rng.2
-    change Continuous (fun z : boundary ↦ z.1 / ‖z.1‖)
-    exact continuous_subtype_val.div₀
-      (Complex.continuous_ofReal.comp continuous_subtype_val.norm)
+    change Continuous (fun z : boundary ↦ z.val / ‖z.val‖)
+    exact continuous_subtypeVal.div₀
+      (Complex.continuous_ofReal.comp continuous_subtypeVal.norm)
       fun z ↦ Complex.ofReal_ne_zero.mpr <| by
         intro h
-        have hz0 : z.1 = 0 := norm_eq_zero.mp h
-        have := z.2
+        have hz0 : z.val = 0 := norm_eq_zero.mp h
+        have := z.property
         simp [boundary, hz0, maxAbs] at this
 
 theorem circleBoundaryHomeomorph_val (z : Circle) :
-    (circleBoundaryHomeomorph z).1 =
+    (circleBoundaryHomeomorph z).val =
       radialToBoundary z z.coe_ne_zero :=
   rfl
 
@@ -333,9 +333,9 @@ theorem squareAmbientHomeomorph_image_boundary :
 noncomputable def squareCellHomeomorph (n : ℕ) :
     square ≃ₜ PolygonCell n where
   toFun z :=
-    ⟨squareAmbientHomeomorph z.1, by
+    ⟨squareAmbientHomeomorph z.val, by
       rw [← squareAmbientHomeomorph_image_square]
-      exact ⟨z.1, z.2, rfl⟩⟩
+      exact ⟨z.val, z.property, rfl⟩⟩
   invFun z :=
     ⟨squareAmbientHomeomorph.symm z.val, by
       have hz :
@@ -349,14 +349,14 @@ noncomputable def squareCellHomeomorph (n : ℕ) :
   left_inv := by
     intro z
     apply Subtype.ext
-    exact squareAmbientHomeomorph.symm_apply_apply z.1
+    exact squareAmbientHomeomorph.symm_apply_apply z.val
   right_inv := by
     intro z
     apply PolygonCell.ext
     exact squareAmbientHomeomorph.apply_symm_apply z.val
   continuous_toFun := by
     apply continuous_induced_rng.2
-    exact squareAmbientHomeomorph.continuous.comp continuous_subtype_val
+    exact squareAmbientHomeomorph.continuous.comp continuous_subtypeVal
   continuous_invFun := by
     apply continuous_induced_rng.2
     exact squareAmbientHomeomorph.symm.continuous.comp PolygonCell.continuous_val
@@ -365,10 +365,10 @@ noncomputable def squareCellHomeomorph (n : ℕ) :
 noncomputable def boundaryCircleHomeomorph :
     boundary ≃ₜ Circle where
   toFun z :=
-    ⟨squareAmbientHomeomorph z.1, by
-      change squareAmbientHomeomorph z.1 ∈ Metric.sphere 0 1
+    ⟨squareAmbientHomeomorph z.val, by
+      change squareAmbientHomeomorph z.val ∈ Metric.sphere 0 1
       rw [← squareAmbientHomeomorph_image_boundary]
-      exact ⟨z.1, z.2, rfl⟩⟩
+      exact ⟨z.val, z.property, rfl⟩⟩
   invFun z :=
     ⟨squareAmbientHomeomorph.symm z, by
       have hz :
@@ -382,22 +382,22 @@ noncomputable def boundaryCircleHomeomorph :
   left_inv := by
     intro z
     apply Subtype.ext
-    exact squareAmbientHomeomorph.symm_apply_apply z.1
+    exact squareAmbientHomeomorph.symm_apply_apply z.val
   right_inv := by
     intro z
     apply Circle.ext
     exact squareAmbientHomeomorph.apply_symm_apply z
   continuous_toFun := by
     apply continuous_induced_rng.2
-    exact squareAmbientHomeomorph.continuous.comp continuous_subtype_val
+    exact squareAmbientHomeomorph.continuous.comp continuous_subtypeVal
   continuous_invFun := by
     apply continuous_induced_rng.2
-    exact squareAmbientHomeomorph.symm.continuous.comp continuous_subtype_val
+    exact squareAmbientHomeomorph.symm.continuous.comp continuous_subtypeVal
 
 /-- Include the square frontier into the closed square. -/
 def boundaryInclusion : C(boundary, square) where
-  toFun z := ⟨z.1, z.2.le⟩
-  continuous_toFun := continuous_induced_rng.2 continuous_subtype_val
+  toFun z := ⟨z.val, z.property.le⟩
+  continuous_toFun := continuous_induced_rng.2 continuous_subtypeVal
 
 theorem squareCellHomeomorph_boundary (n : ℕ) (z : boundary) :
     squareCellHomeomorph n (boundaryInclusion z) =
@@ -727,7 +727,7 @@ theorem finalSide_eq_firstSide_symm
 theorem finalSideBoundaryHomeomorph_re
     (l : ℕ) (hl : 0 < l) (t : unitInterval) :
     (finalSideBoundaryHomeomorph l hl
-      (Circle.exp (PolygonCell.sideAngle (Fin.last l) t))).1.re = 1 := by
+      (Circle.exp (PolygonCell.sideAngle (Fin.last l) t))).val.re = 1 := by
   rw [finalSideBoundaryHomeomorph_apply]
   rw [circleBoundaryHomeomorph_val]
   apply radialToBoundary_re_eq_one_of_angle
@@ -737,7 +737,7 @@ theorem firstSideBoundaryHomeomorph_re
     (r : ℕ) (hr : 0 < r) (t : unitInterval) :
     (firstSideBoundaryHomeomorph r hr
       (Circle.exp
-        (PolygonCell.sideAngle (0 : Fin (r + 1)) t))).1.re = 1 := by
+        (PolygonCell.sideAngle (0 : Fin (r + 1)) t))).val.re = 1 := by
   rw [firstSideBoundaryHomeomorph_apply]
   rw [circleBoundaryHomeomorph_val]
   apply radialToBoundary_re_eq_one_of_angle
@@ -781,25 +781,25 @@ theorem firstSideCellHomeomorph_side
 theorem finalSideCell_eq_firstSideCell_symm
     (l r : ℕ) (hl : 0 < l) (hr : 0 < r) (t : unitInterval) :
     (finalSideCellHomeomorph l hl
-        (PolygonCell.side (Fin.last l) t)).1 =
+        (PolygonCell.side (Fin.last l) t)).val =
       (firstSideCellHomeomorph r hr
         (PolygonCell.side (0 : Fin (r + 1))
-          (unitInterval.symm t))).1 := by
+          (unitInterval.symm t))).val := by
   rw [finalSideCellHomeomorph_side, firstSideCellHomeomorph_side]
-  exact congrArg (fun z : boundary ↦ z.1)
+  exact congrArg (fun z : boundary ↦ z.val)
     (finalSide_eq_firstSide_symm l r hl hr t)
 
 theorem finalSideCellHomeomorph_side_re
     (l : ℕ) (hl : 0 < l) (t : unitInterval) :
     (finalSideCellHomeomorph l hl
-      (PolygonCell.side (Fin.last l) t)).1.re = 1 := by
+      (PolygonCell.side (Fin.last l) t)).val.re = 1 := by
   rw [finalSideCellHomeomorph_side]
   exact finalSideBoundaryHomeomorph_re l hl t
 
 theorem firstSideCellHomeomorph_side_re
     (r : ℕ) (hr : 0 < r) (t : unitInterval) :
     (firstSideCellHomeomorph r hr
-      (PolygonCell.side (0 : Fin (r + 1)) t)).1.re = 1 := by
+      (PolygonCell.side (0 : Fin (r + 1)) t)).val.re = 1 := by
   rw [firstSideCellHomeomorph_side]
   exact firstSideBoundaryHomeomorph_re r hr t
 
@@ -808,7 +808,7 @@ theorem finalSideBoundaryHomeomorph_zero_im
     (l : ℕ) (hl : 0 < l) :
     (finalSideBoundaryHomeomorph l hl
       (Circle.exp
-        (PolygonCell.sideAngle (Fin.last l) 0))).1.im = -1 := by
+        (PolygonCell.sideAngle (Fin.last l) 0))).val.im = -1 := by
   rw [finalSideBoundaryHomeomorph_apply]
   rw [circleBoundaryHomeomorph_val]
   change
@@ -831,7 +831,7 @@ theorem finalSideBoundaryHomeomorph_one_im
     (l : ℕ) (hl : 0 < l) :
     (finalSideBoundaryHomeomorph l hl
       (Circle.exp
-        (PolygonCell.sideAngle (Fin.last l) 1))).1.im = 1 := by
+        (PolygonCell.sideAngle (Fin.last l) 1))).val.im = 1 := by
   rw [finalSideBoundaryHomeomorph_apply]
   rw [circleBoundaryHomeomorph_val]
   change
@@ -854,17 +854,17 @@ theorem finalSideBoundaryHomeomorph_one_im
 
 /-- The distinguished final side covers every point of the local square's right edge. -/
 theorem exists_finalSideCellHomeomorph_side_of_re_eq_one
-    (l : ℕ) (hl : 0 < l) (z : square) (hz : z.1.re = 1) :
+    (l : ℕ) (hl : 0 < l) (z : square) (hz : z.val.re = 1) :
     ∃ t : unitInterval,
       finalSideCellHomeomorph l hl
         (PolygonCell.side (Fin.last l) t) = z := by
-  have hzIm : z.1.im ∈ Set.Icc (-1 : ℝ) 1 := by
-    have him := abs_im_le_maxAbs z.1 |>.trans z.2
+  have hzIm : z.val.im ∈ Set.Icc (-1 : ℝ) 1 := by
+    have him := abs_im_le_maxAbs z.val |>.trans z.property
     rw [abs_le] at him
     exact him
   let seamIm : unitInterval → ℝ := fun t ↦
     (finalSideCellHomeomorph l hl
-      (PolygonCell.side (Fin.last l) t)).1.im
+      (PolygonCell.side (Fin.last l) t)).val.im
   have hcontinuous : Continuous seamIm := by
     dsimp [seamIm]
     fun_prop
@@ -876,7 +876,7 @@ theorem exists_finalSideCellHomeomorph_side_of_re_eq_one
     dsimp [seamIm]
     rw [finalSideCellHomeomorph_side]
     exact finalSideBoundaryHomeomorph_one_im l hl
-  have hrange : z.1.im ∈ Set.range seamIm := by
+  have hrange : z.val.im ∈ Set.range seamIm := by
     apply (intermediate_value_univ (0 : unitInterval) 1 hcontinuous)
     simpa only [hzero, hone] using hzIm
   rcases hrange with ⟨t, ht⟩
@@ -888,7 +888,7 @@ theorem exists_finalSideCellHomeomorph_side_of_re_eq_one
 
 /-- The distinguished first side covers every point of the local square's right edge. -/
 theorem exists_firstSideCellHomeomorph_side_of_re_eq_one
-    (r : ℕ) (hr : 0 < r) (z : square) (hz : z.1.re = 1) :
+    (r : ℕ) (hr : 0 < r) (z : square) (hz : z.val.re = 1) :
     ∃ t : unitInterval,
       firstSideCellHomeomorph r hr
         (PolygonCell.side (0 : Fin (r + 1)) t) = z := by
@@ -904,10 +904,10 @@ theorem exists_firstSideCellHomeomorph_side_of_re_eq_one
 /-- Place a local square as the left half of the outer square. -/
 noncomputable def leftPlacement : C(square, square) where
   toFun z :=
-    ⟨Complex.mk ((z.1.re - 1) / 2) z.1.im, by
-      change max |(z.1.re - 1) / 2| |z.1.im| ≤ 1
-      have hre := abs_re_le_maxAbs z.1 |>.trans z.2
-      have him := abs_im_le_maxAbs z.1 |>.trans z.2
+    ⟨Complex.mk ((z.val.re - 1) / 2) z.val.im, by
+      change max |(z.val.re - 1) / 2| |z.val.im| ≤ 1
+      have hre := abs_re_le_maxAbs z.val |>.trans z.property
+      have him := abs_im_le_maxAbs z.val |>.trans z.property
       rw [abs_le] at hre him
       apply max_le
       · rw [abs_le]
@@ -916,11 +916,11 @@ noncomputable def leftPlacement : C(square, square) where
   continuous_toFun := by
     apply continuous_induced_rng.2
     change Continuous (fun z : square ↦
-      Complex.mk ((z.1.re - 1) / 2) z.1.im)
-    have hre : Continuous (fun z : square ↦ (z.1.re - 1) / 2) := by
+      Complex.mk ((z.val.re - 1) / 2) z.val.im)
+    have hre : Continuous (fun z : square ↦ (z.val.re - 1) / 2) := by
       fun_prop
-    have him : Continuous (fun z : square ↦ z.1.im) :=
-      Complex.continuous_im.comp continuous_subtype_val
+    have him : Continuous (fun z : square ↦ z.val.im) :=
+      Complex.continuous_im.comp continuous_subtypeVal
     convert
       (Complex.continuous_ofReal.comp hre).add
         ((Complex.continuous_ofReal.comp him).mul
@@ -931,10 +931,10 @@ noncomputable def leftPlacement : C(square, square) where
 /-- Place a local square, reflected horizontally, as the right half of the outer square. -/
 noncomputable def rightPlacement : C(square, square) where
   toFun z :=
-    ⟨Complex.mk ((1 - z.1.re) / 2) z.1.im, by
-      change max |(1 - z.1.re) / 2| |z.1.im| ≤ 1
-      have hre := abs_re_le_maxAbs z.1 |>.trans z.2
-      have him := abs_im_le_maxAbs z.1 |>.trans z.2
+    ⟨Complex.mk ((1 - z.val.re) / 2) z.val.im, by
+      change max |(1 - z.val.re) / 2| |z.val.im| ≤ 1
+      have hre := abs_re_le_maxAbs z.val |>.trans z.property
+      have him := abs_im_le_maxAbs z.val |>.trans z.property
       rw [abs_le] at hre him
       apply max_le
       · rw [abs_le]
@@ -943,11 +943,11 @@ noncomputable def rightPlacement : C(square, square) where
   continuous_toFun := by
     apply continuous_induced_rng.2
     change Continuous (fun z : square ↦
-      Complex.mk ((1 - z.1.re) / 2) z.1.im)
-    have hre : Continuous (fun z : square ↦ (1 - z.1.re) / 2) := by
+      Complex.mk ((1 - z.val.re) / 2) z.val.im)
+    have hre : Continuous (fun z : square ↦ (1 - z.val.re) / 2) := by
       fun_prop
-    have him : Continuous (fun z : square ↦ z.1.im) :=
-      Complex.continuous_im.comp continuous_subtype_val
+    have him : Continuous (fun z : square ↦ z.val.im) :=
+      Complex.continuous_im.comp continuous_subtypeVal
     convert
       (Complex.continuous_ofReal.comp hre).add
         ((Complex.continuous_ofReal.comp him).mul
@@ -957,47 +957,47 @@ noncomputable def rightPlacement : C(square, square) where
 
 @[simp]
 theorem leftPlacement_re (z : square) :
-    (leftPlacement z).1.re = (z.1.re - 1) / 2 :=
+    (leftPlacement z).val.re = (z.val.re - 1) / 2 :=
   rfl
 
 @[simp]
 theorem leftPlacement_im (z : square) :
-    (leftPlacement z).1.im = z.1.im :=
+    (leftPlacement z).val.im = z.val.im :=
   rfl
 
 @[simp]
 theorem rightPlacement_re (z : square) :
-    (rightPlacement z).1.re = (1 - z.1.re) / 2 :=
+    (rightPlacement z).val.re = (1 - z.val.re) / 2 :=
   rfl
 
 @[simp]
 theorem rightPlacement_im (z : square) :
-    (rightPlacement z).1.im = z.1.im :=
+    (rightPlacement z).val.im = z.val.im :=
   rfl
 
 theorem leftPlacement_injective : Function.Injective leftPlacement := by
   intro z w h
   apply Subtype.ext
   apply Complex.ext
-  · have hre := congrArg (fun q : square ↦ q.1.re) h
+  · have hre := congrArg (fun q : square ↦ q.val.re) h
     simp only [leftPlacement_re] at hre
     linarith
   · simpa only [leftPlacement_im] using
-      congrArg (fun q : square ↦ q.1.im) h
+      congrArg (fun q : square ↦ q.val.im) h
 
 theorem rightPlacement_injective : Function.Injective rightPlacement := by
   intro z w h
   apply Subtype.ext
   apply Complex.ext
-  · have hre := congrArg (fun q : square ↦ q.1.re) h
+  · have hre := congrArg (fun q : square ↦ q.val.re) h
     simp only [rightPlacement_re] at hre
     linarith
   · simpa only [rightPlacement_im] using
-      congrArg (fun q : square ↦ q.1.im) h
+      congrArg (fun q : square ↦ q.val.im) h
 
 theorem leftPlacement_re_nonpos (z : square) :
-    (leftPlacement z).1.re ≤ 0 := by
-  have hre := abs_re_le_maxAbs z.1 |>.trans z.2
+    (leftPlacement z).val.re ≤ 0 := by
+  have hre := abs_re_le_maxAbs z.val |>.trans z.2
   exact div_nonpos_of_nonpos_of_nonneg
     (sub_nonpos.mpr (le_trans (le_abs_self _) hre)) (by norm_num)
 

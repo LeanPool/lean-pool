@@ -49,13 +49,13 @@ private theorem intCastAddHom_rational_injective :
 /-- An additive homomorphism on `ℚ` extending the integer character with value `t` at one. -/
 def extendRationalCoordinate (t : UnitAddCircle) : ℚ →+ UnitAddCircle :=
   Classical.choose <| private_decl%
-    ((Module.Baer.of_divisible UnitAddCircle).extension_property_addMonoidHom
+    ((Module.Baer.of_isDivisibleBy UnitAddCircle).extension_property_addMonoidHom
       (Int.castAddHom ℚ) intCastAddHom_rational_injective (integerCircleHom t))
 
 private theorem extendRationalCoordinate_comp_intCast (t : UnitAddCircle) :
     (extendRationalCoordinate t).comp (Int.castAddHom ℚ) = integerCircleHom t :=
   Classical.choose_spec <|
-    (Module.Baer.of_divisible UnitAddCircle).extension_property_addMonoidHom
+    (Module.Baer.of_isDivisibleBy UnitAddCircle).extension_property_addMonoidHom
       (Int.castAddHom ℚ) intCastAddHom_rational_injective (integerCircleHom t)
 
 @[simp]

@@ -111,7 +111,7 @@ theorem exists_repLift (d : CircleQuotient c) (ρ : SmoothRepresentation G E)
     apply coe_proj_of_fix hu
     change (ρ.lin j * ρ.lin g) x = ρ.lin g x
     rw [← map_mul, hc, map_mul]
-    exact congrArg (ρ.lin g) x.2
+    exact congrArg (ρ.lin g) x.property
   have hone (x) : f 1 x = x := by
     apply Subtype.ext
     rw [← map_one d.q, eq, map_one]
@@ -214,9 +214,9 @@ theorem proper (hg : a.SequentiallyProper) : a'.SequentiallyProper := by
   intro g x y z hx hz
   choose f ef using fun n => d.surjective (g n)
   have hx' : Tendsto (fun n => (x n : E)) atTop (𝓝 (y : E)) :=
-    continuous_subtype_val.continuousAt.tendsto.comp hx
+    continuous_subtypeVal.continuousAt.tendsto.comp hx
   have hz' : Tendsto (fun n => a.act (f n) (x n)) atTop (𝓝 (z : E)) := by
-    refine (continuous_subtype_val.continuousAt.tendsto.comp hz).congr
+    refine (continuous_subtypeVal.continuousAt.tendsto.comp hz).congr
       (fun n => ?_)
     rw [Function.comp_apply, ← h.act, ef]
   obtain ⟨φ, k, hφ, hk⟩ := hg hx' hz'
@@ -242,9 +242,9 @@ theorem bumps (hg : HasBumps E) : HasBumps (Fixed u) := by
   obtain ⟨t, ht, hts⟩ := hs
   obtain ⟨f, hf, hf1, hf2⟩ := hg t ht
   refine ⟨_, hf.comp (smooth_iff.mpr (Fixed u).subtypeL.contDiff),
-    hf1.comp_tendsto (continuous_subtype_val.tendsto (0 : Fixed u)), ?_⟩
+    hf1.comp_tendsto (continuous_subtypeVal.tendsto (0 : Fixed u)), ?_⟩
   intro x hx
-  exact hts (hf2 (continuous_subtype_val.closure_preimage_subset (Function.support f) hx))
+  exact hts (hf2 (continuous_subtypeVal.closure_preimage_subset (Function.support f) hx))
 
 omit [LieGroup K] in
 theorem regular_action (hg : a.Regular) : a'.Regular where
@@ -304,7 +304,7 @@ theorem embedding : ∃ F : a'.OrbitSpace → a.OrbitSpace, IsEmbedding F ∧
   refine ⟨?_, fun _ _ he => (hs _).symm.trans (((h.orbit_eq _ _).mpr he).trans (hs _)), ?_⟩
   · apply (a'.isOpenMap_q.isQuotientMap a'.continuous_q a'.surjective_q).continuous_iff.mpr
     rw [show F ∘ a'.orbitProjection = a.orbitProjection ∘ Subtype.val from funext eq]
-    exact a.continuous_q.comp continuous_subtype_val
+    exact a.continuous_q.comp continuous_subtypeVal
   · intro v hv
     have pre : a.orbitProjection ⁻¹' (F '' v) = Subtype.val '' (a'.orbitProjection ⁻¹' v) := by
       ext x

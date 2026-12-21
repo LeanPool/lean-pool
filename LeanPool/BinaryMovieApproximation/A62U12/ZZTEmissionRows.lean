@@ -91,8 +91,8 @@ def cp7Rows {B J D g a} (G : Guarantees (M := M) B J D g a) (hg : ∀ t, Prob (g
     (marginal_prob hg mg).2,ENNReal.ofReal_one]
   · intro m;exact cond_mass hg mg m (pp m) rfl
   · intro m;exact cond_mass G.normalized (corrected_meas B J D g) m (pp m) (G.marginal_eq m)
-  · intro z;exact ENNReal.ofReal_le_ofReal (cond_bound hg ha (hp z.1) z.2.2)
-  · intro z;exact ENNReal.ofReal_le_ofReal (cond_bound G.normalized ha (hp z.1) z.2.2)
+  · intro z;exact ENNReal.ofReal_le_ofReal (cond_bound hg ha (hp z.1) z.2.val_nonneg)
+  · intro z;exact ENNReal.ofReal_le_ofReal (cond_bound G.normalized ha (hp z.1) z.2.val_nonneg)
   · rintro ⟨m,t⟩;unfold decorated lift gap;rw [←ENNReal.ofReal_add (qq m t) (abs_nonneg _)]
     apply ENNReal.ofReal_le_ofReal;linarith only [neg_abs_le (q m t-f m t)]
   · rintro ⟨m,t⟩;unfold decorated lift gap;rw [←ENNReal.ofReal_add (fq m t) (abs_nonneg _)]

@@ -39,7 +39,7 @@ private theorem compact_bound (hA : ∀ x, ContinuousOn (fun t ↦ A t x) (Icc 0
     ∃ K : ℝ≥0, ∀ t ∈ Icc 0 L, ‖A t‖ ≤ K := by
   have hpt (x : E) : ∃ B, ∀ t : Icc (0 : ℝ) L, ‖A t x‖ ≤ B := by
     obtain ⟨B, hB⟩ := isCompact_Icc.exists_bound_of_continuousOn (hA x)
-    exact ⟨B, fun t ↦ hB t t.2⟩
+    exact ⟨B, fun t ↦ hB t t.property⟩
   obtain ⟨B, hB⟩ := banach_steinhaus (g := fun t : Icc (0 : ℝ) L ↦ A t) hpt
   exact ⟨⟨max B 0, le_max_right _ _⟩, fun t ht ↦ (hB ⟨t, ht⟩).trans (le_max_left _ _)⟩
 
@@ -60,10 +60,10 @@ theorem exists_global_linear_ivp (hL : 0 ≤ L)
   have hF : Continuous (uncurry F) := by
     apply hG.comp_continuous (f := fun v : ℝ × E ↦ ((p v.1 : ℝ), v.2))
     · exact
-        ((continuous_subtype_val.comp (continuous_projIcc.comp continuous_fst)).prodMk
+        ((continuous_subtypeVal.comp (continuous_projIcc.comp continuous_fst)).prodMk
           continuous_snd)
-    · exact fun v ↦ ⟨(p v.1).2, trivial⟩
-  have hLip (t : ℝ) : LipschitzWith K (F t) := field_lipschitz A b (hK _ (p t).2)
+    · exact fun v ↦ ⟨(p v.1).property, trivial⟩
+  have hLip (t : ℝ) : LipschitzWith K (F t) := field_lipschitz A b (hK _ (p t).property)
   obtain ⟨u, h0, hu⟩ := exists_solution_of_uniform_lipschitz hL F hF K hLip z
   have hder (t : ℝ) (ht : t ∈ Icc 0 L) : HasDerivAt u (A t (u t) + b t) t := by
     simpa only [F, G, p, projIcc_of_mem _ ht] using hu t ht

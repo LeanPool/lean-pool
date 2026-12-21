@@ -96,10 +96,10 @@ noncomputable def vertexWedgeCongrPresentation
   vertex_cover := by
     rintro (x | x)
     · exact Or.inl ⟨φ.vertexEquiv.symm x, by simp⟩
-    · refine Or.inr ⟨ψ.vertexEquiv.symm x.1, ?_⟩
-      have hx : ψ.vertexEquiv (ψ.vertexEquiv.symm x.1) ≠ ψ.vertexEquiv b := by
+    · refine Or.inr ⟨ψ.vertexEquiv.symm x.val, ?_⟩
+      have hx : ψ.vertexEquiv (ψ.vertexEquiv.symm x.val) ≠ ψ.vertexEquiv b := by
         intro h
-        exact x.2 (by simpa using h)
+        exact x.property (by simpa using h)
       rw [wedgeRightVertex_unmarked _ _ _ _ _ hx]
       apply congrArg Sum.inr
       apply Subtype.ext

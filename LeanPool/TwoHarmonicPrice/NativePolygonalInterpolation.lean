@@ -42,7 +42,7 @@ def nativePolygonalInterpolation {E : Type*} [NormedAddCommGroup E] [NormedSpace
     apply continuous_finsetSum _
     intro k _
     exact
-      (hat_continuous k).comp (continuous_const.mul continuous_subtype_val) |>.smul
+      (hat_continuous k).comp (continuous_const.mul continuous_subtypeVal) |>.smul
         continuous_const
 
 theorem nativePolygonalInterpolation_continuous {E : Type*} [NormedAddCommGroup E]
@@ -56,7 +56,7 @@ theorem nativePolygonalInterpolation_continuous {E : Type*} [NormedAddCommGroup 
   intro k _
   exact
     ((hat_continuous k).comp
-          (continuous_const.mul (continuous_subtype_val.comp continuous_snd))).smul
+          (continuous_const.mul (continuous_subtypeVal.comp continuous_snd))).smul
       ((continuous_apply k).comp continuous_fst)
 
 theorem nativePolygonalInterpolation_measurable {E : Type*} [NormedAddCommGroup E]
@@ -66,7 +66,7 @@ theorem nativePolygonalInterpolation_measurable {E : Type*} [NormedAddCommGroup 
 
 /-- The normalized date of a stored node. The case n=0 uses date zero. -/
 def nativePolygonalNodeDate (n : ℕ) (i : Fin (n + 1)) : NativePolygonalClock :=
-  ⟨(i.1 : ℝ) / (n : ℝ), div_nonneg (by positivity) (by positivity),
+  ⟨(i.val : ℝ) / (n : ℝ), div_nonneg (by positivity) (by positivity),
     by
     by_cases h : n = 0
     · simp [h]
@@ -74,13 +74,13 @@ def nativePolygonalNodeDate (n : ℕ) (i : Fin (n + 1)) : NativePolygonalClock :
       exact_mod_cast Nat.le_of_lt_succ i.isLt⟩
 
 private theorem nodeDate_scale (n : ℕ) (i : Fin (n + 1)) :
-    (n : ℝ) * (nativePolygonalNodeDate n i : ℝ) = (i.1 : ℝ) := by
+    (n : ℝ) * (nativePolygonalNodeDate n i : ℝ) = (i.val : ℝ) := by
   by_cases h : n = 0
   · subst n
     have : i = 0 := Fin.eq_zero i
     subst i
     simp
-  · change (n : ℝ) * ((i.1 : ℝ) / (n : ℝ)) = (i.1 : ℝ)
+  · change (n : ℝ) * ((i.val : ℝ) / (n : ℝ)) = (i.val : ℝ)
     field_simp
 
 /-- The polygonal map reads back the actual node at every original grid point. -/
@@ -95,26 +95,26 @@ theorem nativePolygonalInterpolation_at_node {E : Type*} [NormedAddCommGroup E]
   rw [nodeDate_scale, Finset.sum_eq_single i]
   · simp [nativePolygonalHat]
   · intro j _ hji
-    have hval : j.1 ≠ i.1 := fun h ↦ hji (Fin.ext h)
-    have hgap : (1 : ℝ) ≤ |(i.1 : ℝ) - (j.1 : ℝ)| := by
+    have hval : j.val ≠ i.val := fun h ↦ hji (Fin.ext h)
+    have hgap : (1 : ℝ) ≤ |(i.val : ℝ) - (j.val : ℝ)| := by
       rcases lt_or_gt_of_ne hval with hj | hj
-      · have hh : (j.1 : ℝ) + 1 ≤ (i.1 : ℝ) := by exact_mod_cast (Nat.succ_le_of_lt hj)
+      · have hh : (j.val : ℝ) + 1 ≤ (i.val : ℝ) := by exact_mod_cast (Nat.succ_le_of_lt hj)
         rw [abs_of_nonneg (by linarith)]
         linarith
-      · have hh : (i.1 : ℝ) + 1 ≤ (j.1 : ℝ) := by exact_mod_cast (Nat.succ_le_of_lt hj)
+      · have hh : (i.val : ℝ) + 1 ≤ (j.val : ℝ) := by exact_mod_cast (Nat.succ_le_of_lt hj)
         rw [abs_of_nonpos (by linarith)]
         linarith
     simp [nativePolygonalHat, max_eq_left (sub_nonpos.mpr hgap)]
   · simp
 
 private theorem exists_cell {n : ℕ} (hn : 0 < n) (t : NativePolygonalClock) :
-    ∃ i : Fin n, (i.1 : ℝ) ≤ (n : ℝ) * (t : ℝ) ∧ (n : ℝ) * (t : ℝ) ≤ (i.1 : ℝ) + 1 := by
+    ∃ i : Fin n, (i.val : ℝ) ≤ (n : ℝ) * (t : ℝ) ∧ (n : ℝ) * (t : ℝ) ≤ (i.val : ℝ) + 1 := by
   let x := (n : ℝ) * (t : ℝ)
-  have hx0 : 0 ≤ x := mul_nonneg (by positivity) t.2.1
+  have hx0 : 0 ≤ x := mul_nonneg (by positivity) t.property.1
   have hxn : x ≤ (n : ℝ) := by
     dsimp [x]
     simpa only [mul_one] using
-      mul_le_mul_of_nonneg_left t.2.2 (show (0 : ℝ) ≤ n by positivity)
+      mul_le_mul_of_nonneg_left t.property.2 (show (0 : ℝ) ≤ n by positivity)
   by_cases ht : x = (n : ℝ)
   · have hi : n - 1 < n := by omega
     have hs : (n - 1 : ℕ) + 1 = n := by omega
@@ -127,13 +127,13 @@ private theorem exists_cell {n : ℕ} (hn : 0 < n) (t : NativePolygonalClock) :
 /-- Affine readback between two adjacent nodes in the normalized window. -/
 theorem nativePolygonalInterpolation_cell {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {n : ℕ} (p : Fin (n + 1) → E) (i : Fin n) (t : NativePolygonalClock)
-    (hl : (i.1 : ℝ) ≤ (n : ℝ) * (t : ℝ)) (hu : (n : ℝ) * (t : ℝ) ≤ (i.1 : ℝ) + 1) :
-    let r : ℝ := (n : ℝ) * (t : ℝ) - (i.1 : ℝ)
+    (hl : (i.val : ℝ) ≤ (n : ℝ) * (t : ℝ)) (hu : (n : ℝ) * (t : ℝ) ≤ (i.val : ℝ) + 1) :
+    let r : ℝ := (n : ℝ) * (t : ℝ) - (i.val : ℝ)
     nativePolygonalInterpolation n p t = (1 - r) • p i.castSucc + r • p i.succ := by
   classical
   dsimp only
   let x : ℝ := (n : ℝ) * (t : ℝ)
-  have hval : (i.succ.1 : ℝ) = (i.1 : ℝ) + 1 := by simp
+  have hval : (i.succ.val : ℝ) = (i.val : ℝ) + 1 := by simp
   have hj : i.castSucc ≠ i.succ := fun h ↦
     by
     have hv := congrArg Fin.val h
@@ -143,27 +143,27 @@ theorem nativePolygonalInterpolation_cell {E : Type*} [NormedAddCommGroup E] [No
     Finset.sum_subset (s₁ := { i.castSucc, i.succ }) (Finset.subset_univ _)
       (by
         intro k _ hk
-        have hne₁ : k.1 ≠ i.1 := fun h ↦
-          hk (by simp [Fin.ext (show k.1 = i.castSucc.1 from h)])
-        have hne₂ : k.1 ≠ i.1 + 1 := fun h ↦
-          hk (by simp [Fin.ext (show k.1 = i.succ.1 from h)])
-        have hgap : 1 ≤ |x - (k.1 : ℝ)| := by
-          by_cases hki : k.1 < i.1
-          · have h : (k.1 : ℝ) + 1 ≤ (i.1 : ℝ) := by exact_mod_cast hki
-            rw [abs_of_nonneg (by change (0 : ℝ) ≤ _; linarith [show (i.1 : ℝ) ≤ x from hl])]
-            linarith [show (i.1 : ℝ) ≤ x from hl]
-          · have hki' : i.1 + 2 ≤ k.1 := by omega
-            have h : (i.1 : ℝ) + 2 ≤ (k.1 : ℝ) := by exact_mod_cast hki'
-            rw [abs_of_nonpos (by linarith [show x ≤ (i.1 : ℝ) + 1 from hu])]
-            linarith [show x ≤ (i.1 : ℝ) + 1 from hu]
+        have hne₁ : k.val ≠ i.val := fun h ↦
+          hk (by simp [Fin.ext (show k.val = i.castSucc.val from h)])
+        have hne₂ : k.val ≠ i.val + 1 := fun h ↦
+          hk (by simp [Fin.ext (show k.val = i.succ.val from h)])
+        have hgap : 1 ≤ |x - (k.val : ℝ)| := by
+          by_cases hki : k.val < i.val
+          · have h : (k.val : ℝ) + 1 ≤ (i.val : ℝ) := by exact_mod_cast hki
+            rw [abs_of_nonneg (by change (0 : ℝ) ≤ _; linarith [show (i.val : ℝ) ≤ x from hl])]
+            linarith [show (i.val : ℝ) ≤ x from hl]
+          · have hki' : i.val + 2 ≤ k.val := by omega
+            have h : (i.val : ℝ) + 2 ≤ (k.val : ℝ) := by exact_mod_cast hki'
+            rw [abs_of_nonpos (by linarith [show x ≤ (i.val : ℝ) + 1 from hu])]
+            linarith [show x ≤ (i.val : ℝ) + 1 from hu]
         simp [nativePolygonalHat, max_eq_left (sub_nonpos.mpr hgap)]),
     Finset.sum_pair hj]
-  have hl' : (i.1 : ℝ) ≤ x := hl
-  have hu' : x ≤ (i.1 : ℝ) + 1 := hu
-  have hleft : nativePolygonalHat x i.castSucc = 1 - (x - (i.1 : ℝ)) := by
-    change max 0 (1 - |x - (i.1 : ℝ)|) = _
+  have hl' : (i.val : ℝ) ≤ x := hl
+  have hu' : x ≤ (i.val : ℝ) + 1 := hu
+  have hleft : nativePolygonalHat x i.castSucc = 1 - (x - (i.val : ℝ)) := by
+    change max 0 (1 - |x - (i.val : ℝ)|) = _
     rw [abs_of_nonneg (sub_nonneg.mpr hl'), max_eq_right (by linarith)]
-  have hright : nativePolygonalHat x i.succ = x - (i.1 : ℝ) := by
+  have hright : nativePolygonalHat x i.succ = x - (i.val : ℝ) := by
     unfold nativePolygonalHat
     rw [hval, abs_of_nonpos (sub_nonpos.mpr hu'), max_eq_right (by linarith)]
     ring
@@ -188,13 +188,13 @@ private theorem affine_dist_le {E : Type*} [NormedAddCommGroup E] [NormedSpace �
     _ = B := by ring
 
 private theorem cell_node_distance {n : ℕ} (i : Fin n) (t : NativePolygonalClock)
-    (hl : (i.1 : ℝ) ≤ (n : ℝ) * (t : ℝ)) (hu : (n : ℝ) * (t : ℝ) ≤ (i.1 : ℝ) + 1) :
+    (hl : (i.val : ℝ) ≤ (n : ℝ) * (t : ℝ)) (hu : (n : ℝ) * (t : ℝ) ≤ (i.val : ℝ) + 1) :
     dist (nativePolygonalNodeDate n i.castSucc) t ≤ 1 / (n : ℝ) ∧
       dist (nativePolygonalNodeDate n i.succ) t ≤ 1 / (n : ℝ) := by
   have hn : (0 : ℝ) < n := by exact_mod_cast (Nat.zero_lt_of_lt i.isLt)
   have left := nodeDate_scale n i.castSucc
   have right := nodeDate_scale n i.succ
-  change (n : ℝ) * (nativePolygonalNodeDate n i.castSucc : ℝ) = (i.1 : ℝ) at left
+  change (n : ℝ) * (nativePolygonalNodeDate n i.castSucc : ℝ) = (i.val : ℝ) at left
   simp only [Fin.val_succ, Nat.cast_add, Nat.cast_one] at right
   constructor
   · rw [Subtype.dist_eq, Real.dist_eq, le_div_iff₀ hn, ← abs_of_pos hn, ← abs_mul, abs_le,

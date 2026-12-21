@@ -46,7 +46,7 @@ lemma sawCoeff_eq_fourierCoeffOn (α : ℝ) (k : ℤ) :
   unfold sawCoeff
   refine intervalIntegral.integral_congr fun x _ => ?_
   simp only [smul_eq_mul]
-  rw [fourier_coe_apply, mul_comm]
+  rw [AddCircle.fourier_coe_apply, mul_comm]
   unfold ee
   congr 2
   push_cast

@@ -38,14 +38,14 @@ theorem infra_79s_seq_shrink {K : AbstractElementaryClass.{u}} {S : SystemShape.
   classical
   have hle : Order.succ (seq.τ + ℵ₀) ≤ #seq.κIndex := Order.succ_le_of_lt hlong
   obtain ⟨s, hs⟩ := Cardinal.le_mk_iff_exists_set.mp hle
-  refine ⟨⟨seq.τ, s, fun k => seq.family k.1, ?_, ?_⟩, rfl, ?_, hs⟩
+  refine ⟨⟨seq.τ, s, fun k => seq.family k.val, ?_, ?_⟩, rfl, ?_, hs⟩
   · refine lt_of_le_of_lt ?_ seq.concat_bounded
-    exact Cardinal.mk_le_of_injective (f := fun x : s × p.idx => (x.1.1, x.2))
+    exact Cardinal.mk_le_of_injective (f := fun x : s × p.idx => (x.1.val, x.2))
       (fun a b h => Prod.ext (Subtype.ext (Prod.ext_iff.mp h).1) (Prod.ext_iff.mp h).2)
   · intro ι Z hι
     refine le_trans ?_ (seq.few_exceptions Z hι)
     exact Cardinal.mk_le_of_injective
-      (f := fun x => (⟨x.1.1, x.2⟩ : {i : seq.κIndex // ¬ W.DiagramEq (X := p.host) (Y := A)
+      (f := fun x => (⟨x.val.val, x.property⟩ : {i : seq.κIndex // ¬ W.DiagramEq (X := p.host) (Y := A)
         (typeJoint Z) (seqJoint (seq.family i) Z)}))
       (fun a b h => Subtype.ext (Subtype.ext (by simpa using congrArg Subtype.val h)))
   · change seq.τ + ℵ₀ < #s

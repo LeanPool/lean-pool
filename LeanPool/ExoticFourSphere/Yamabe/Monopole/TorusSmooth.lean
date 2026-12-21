@@ -66,7 +66,7 @@ end
 variable {s s' : Finset (Fin 3)} (x y : CentralizerGroup s)
 
 /-- Val defined by `x.1`. -/
-@[coe] def val : GaugeGroup := x.1
+@[coe] def val : GaugeGroup := x.val
 
 instance : CoeOut (CentralizerGroup s) GaugeGroup := ⟨val⟩
 
@@ -77,7 +77,7 @@ theorem val_injective : Function.Injective (val (s := s)) := fun _ _ => ext
 
 @[simp] theorem val_inj : (x : GaugeGroup) = y ↔ x = y := val_injective.eq_iff
 
-@[simp] theorem val_mem : (x : GaugeGroup) ∈ Centralizer s := x.2
+@[simp] theorem val_mem : (x : GaugeGroup) ∈ Centralizer s := x.property
 
 /-- Constructor defined by `⟨g,h⟩`. -/
 def mk (g : GaugeGroup) (h : g ∈ Centralizer s) : CentralizerGroup s := ⟨g,h⟩

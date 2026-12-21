@@ -30,22 +30,22 @@ open Filter MeasureTheory Set
 
 private abbrev pathPast {a b : ℝ} (u : Icc a b) : MeasurableSpace C(Icc a b, ℝ) :=
   ⨆ v : {v : Icc a b // v ≤ u},
-    (borel ℝ).comap (fun X : C(Icc a b, ℝ) => X v.1)
+    (borel ℝ).comap (fun X : C(Icc a b, ℝ) => X v.val)
 
 private theorem pathPast_le {a b : ℝ} (u : Icc a b) :
     pathPast u ≤ (inferInstance : MeasurableSpace C(Icc a b, ℝ)) := by
   refine iSup_le fun v => ?_
-  exact (continuous_eval_const v.1).measurable.comap_le
+  exact (continuous_eval_const v.val).measurable.comap_le
 
 private theorem pathPast_mono {a b : ℝ} {u v : Icc a b} (huv : u ≤ v) :
     pathPast u ≤ pathPast v := by
   refine iSup_le fun w => ?_
-  exact le_iSup_of_le ⟨w.1, w.2.trans huv⟩ le_rfl
+  exact le_iSup_of_le ⟨w.val, w.property.trans huv⟩ le_rfl
 
 private theorem pathPast_eval {a b : ℝ} (u v : Icc a b) (hvu : v ≤ u) :
     @Measurable _ _ (pathPast u) inferInstance (fun X : C(Icc a b, ℝ) => X v) := by
   exact measurable_iff_comap_le.mpr (le_iSup (fun w : {w : Icc a b // w ≤ u} =>
-    (borel ℝ).comap (fun X : C(Icc a b, ℝ) => X w.1)) ⟨v, hvu⟩)
+    (borel ℝ).comap (fun X : C(Icc a b, ℝ) => X w.val)) ⟨v, hvu⟩)
 
 /-- Strict order throughout a compact time interval is a Borel path event,
 as used by the stopped test in `prop:KMG`. -/
@@ -121,7 +121,7 @@ theorem karlin_mcgregor_test {n : ℕ} {a b : ℝ} (h : a < b)
     (hend : ∀ j x, g j (⟨b, h.le, le_rfl⟩ : Icc a b) x = φ j x)
     (hce : ∀ i j (u : Icc a b),
       condExp (⨆ v : {v : Icc a b // v ≤ u},
-        (borel ℝ).comap (fun X : C(Icc a b, ℝ) => X v.1)) (Q i).toMeasure
+        (borel ℝ).comap (fun X : C(Icc a b, ℝ) => X v.val)) (Q i).toMeasure
         (fun X => φ j (X (⟨b, h.le, le_rfl⟩ : Icc a b))) =ᵐ[(Q i).toMeasure]
         fun X => g j u (X u)) :
     let A := {X : Fin n → C(Icc a b, ℝ) |

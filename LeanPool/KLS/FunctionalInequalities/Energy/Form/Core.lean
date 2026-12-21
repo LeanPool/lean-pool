@@ -39,7 +39,7 @@ variable {X : Type u} [TopologicalSpace X] (P : PreEnergy X)
 converging to the prescribed extended value. -/
 def HasRecoverySequenceAt (energy : Functional X) (x : X) : Prop :=
   ∃ f : P.ApproximatingSequence x,
-    Tendsto (fun n ↦ (P.energy (f.1 n) : ENNReal)) atTop (𝓝 (energy x))
+    Tendsto (fun n ↦ (P.energy (f.val n) : ENNReal)) atTop (𝓝 (energy x))
 
 /-- The concrete energy is constant on fibers of the realization map.
 

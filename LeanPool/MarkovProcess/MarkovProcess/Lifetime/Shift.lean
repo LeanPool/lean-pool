@@ -36,7 +36,7 @@ def shift (S : NNReal) (ω : LifetimePath α) : LifetimePath α where
     exact lt_tsub_iff_right.mp t.property⟩
   continuous_livePath := by
     apply ω.continuous_livePath.comp
-    exact (continuous_const.add continuous_subtype_val).subtype_mk _
+    exact (continuous_const.add continuous_subtypeVal).subtype_mk _
 
 @[simp]
 theorem lifetime_shift (S : NNReal) (ω : LifetimePath α) :

@@ -140,7 +140,7 @@ theorem volterraOperator_injective : Function.Injective (volterraOperator T hT B
       intro t
       have hp := integral_hasDerivWithinAt T hT (multiplier B h) t
       rw [← he] at hp
-      simpa only [extendPath, projIcc_of_mem hT t.property, ContinuousMap.zero_apply,
+      simpa only [extendPath, projIcc_of_mem hT t.property, zero_apply,
         add_zero, multiplier_apply] using hp
     have h₀ : extendPath T hT h 0 = 0 := by
       rw [he]
@@ -150,7 +150,7 @@ theorem volterraOperator_injective : Function.Injective (volterraOperator T hT B
       rw [← U.forcingOperator_eq, map_zero]
     ext t
     have hu := U.solution_unique 0 0 (extendPath T hT h) hd h₀ t
-    simpa only [extendPath, projIcc_of_mem hT t.property, hz, ContinuousMap.zero_apply] using hu
+    simpa only [extendPath, projIcc_of_mem hT t.property, hz, zero_apply] using hu
   intro u v huv
   have hz : volterraOperator T hT B (u-v) = 0 := by rw [map_sub, huv, sub_self]
   exact sub_eq_zero.mp (hker (u-v) hz)
@@ -163,7 +163,7 @@ theorem volterra_inverse_operator (h : C(Icc (0 : ℝ) T, E)) :
 
 /-- The actual two-sided Volterra equivalence. -/
 def volterraEquiv : C(Icc (0 : ℝ) T,E) ≃L[ℝ] C(Icc (0 : ℝ) T,E) :=
-  ContinuousLinearEquiv.equivOfInverse (volterraOperator T hT B) U.volterraInverse
+  ContinuousLinearEquiv.ofContinuousLinearMap (volterraOperator T hT B) U.volterraInverse
     U.volterra_inverse_operator U.volterra_operator_inverse
 
 end Evolution

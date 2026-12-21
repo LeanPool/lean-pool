@@ -197,7 +197,7 @@ theorem measure_lt_maxLargest_le {a : ℕ} (r : ℕ) {x : ℝ} (hx : 0 < x) :
   classical
   set R : ℝ := Real.sqrt m * 2 ^ ((r : ℝ) / 2) * M with hR
   set q : ℝ≥0∞ := ENNReal.ofReal ((x ^ (4 * (m + 1)))⁻¹) ^ a with hq
-  let e : {S : Finset (Fin M) // S.card = a} → Fin a → Fin M := fun S => S.1.orderEmbOfFin S.2
+  let e : {S : Finset (Fin M) // S.card = a} → Fin a → Fin M := fun S => S.val.orderEmbOfFin S.property
   let A : {S : Finset (Fin M) // S.card = a} → (Fin a → IdxPair m) → Set Ω :=
     fun S L => ⋂ h : Fin a, {ω | x < Z (e S h) ω (L h).1 (L h).2}
   have hsub : {ω | ENNReal.ofReal x < maxLargest Z r a ω} ⊆
@@ -216,7 +216,7 @@ theorem measure_lt_maxLargest_le {a : ℕ} (r : ℕ) {x : ℝ} (hx : 0 < x) :
       (pathPt 0 k ((e ⟨S, hS⟩ h : ℕ) + 1))
     rwa [pathPt_succ]
   have hA : ∀ S L, P (A S L) ≤ q := fun S L =>
-    measure_iInter_lt_le hmeas hnonneg hind hint hmom (S.1.orderEmbOfFin S.2).injective L hx
+    measure_iInter_lt_le hmeas hnonneg hind hint hmom (S.val.orderEmbOfFin S.property).injective L hx
   have hL : ∀ S, P (⋃ (L) (_ : pairLength a 0 L ≤ R), A S L) ≤ pairCount m a R * q := by
     intro S
     calc P (⋃ (L) (_ : pairLength a 0 L ≤ R), A S L)

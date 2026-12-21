@@ -82,8 +82,8 @@ private noncomputable def scForce_incident (x : Vertex 1) : Finset (Edge 1) := b
   classical
   exact ((latticeGraph 1).incidenceFinset x).attach.map
     ⟨fun (e : ↥((latticeGraph 1).incidenceFinset x)) =>
-      ⟨e.1, (mem_incidenceFinset.mp e.2).1⟩, fun _ _ h =>
-      Subtype.ext (congrArg (fun e : Edge 1 => e.1) h)⟩
+      ⟨e.val, (mem_incidenceFinset.mp e.property).1⟩, fun _ _ h =>
+      Subtype.ext (congrArg (fun e : Edge 1 => e.val) h)⟩
 
 private theorem scForce_card_incident (x : Vertex 1) : (scForce_incident x).card = 4 := by
   classical
@@ -93,19 +93,19 @@ private theorem scForce_card_incident (x : Vertex 1) : (scForce_incident x).card
 /-- At most four internal edges per vertex suffice to cover all edges of walks in the tube. -/
 theorem scForce_exists_internal_edges (V : Finset (Vertex 1)) :
     ∃ E : Finset (Edge 1), E.card ≤ V.card * 4 ∧
-      ∀ e : Edge 1, (∀ x ∈ e.1, x ∈ V) → e ∈ E := by
+      ∀ e : Edge 1, (∀ x ∈ e.val, x ∈ V) → e ∈ E := by
   classical
   let A := V.biUnion scForce_incident
-  let E := A.filter (fun e => ∀ x ∈ e.1, x ∈ V)
+  let E := A.filter (fun e => ∀ x ∈ e.val, x ∈ V)
   refine ⟨E, (Finset.card_filter_le _ _).trans ?_, ?_⟩
   · exact Finset.card_biUnion_le_card_mul V _ _ (fun x _ => (scForce_card_incident x).le)
   · intro e he
-    obtain ⟨x, hx⟩ : ∃ x, x ∈ e.1 := by
-      obtain ⟨p, hp⟩ := Sym2.mk_surjective e.1
+    obtain ⟨x, hx⟩ : ∃ x, x ∈ e.val := by
+      obtain ⟨p, hp⟩ := Sym2.mk_surjective e.val
       exact ⟨p.1, hp ▸ Sym2.mem_mk_left p.1 p.2⟩
     refine Finset.mem_filter.mpr ⟨Finset.mem_biUnion.mpr ⟨x, he x hx, ?_⟩, he⟩
     rw [scForce_incident, Finset.mem_map]
-    exact ⟨⟨e.1, mem_incidenceFinset.mpr ⟨e.2, hx⟩⟩, Finset.mem_attach _ _, Subtype.ext rfl⟩
+    exact ⟨⟨e.val, mem_incidenceFinset.mpr ⟨e.property, hx⟩⟩, Finset.mem_attach _ _, Subtype.ext rfl⟩
 
 end FPPLattice
 

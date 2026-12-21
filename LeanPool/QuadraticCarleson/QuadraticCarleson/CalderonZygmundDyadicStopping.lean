@@ -379,7 +379,7 @@ instance stoppingNode_countable (f : ℝ → ℂ) : Countable (stoppingNode f) :
   Subtype.val_injective.countable
 
 theorem stoppingNode_lower_average {f : ℝ → ℂ} (p : stoppingNode f) :
-    1 < p.1.normAverage f (rootLength f) := p.2.2
+    1 < p.val.normAverage f (rootLength f) := p.property.2
 
 theorem root_not_stopping {f : ℝ → ℂ} (hf : Integrable f) (q : ℤ) :
     ¬ IsStoppingNode f (rootLength f) (.root q) := by
@@ -388,7 +388,7 @@ theorem root_not_stopping {f : ℝ → ℂ} (hf : Integrable f) (q : ℤ) :
 
 /-- The parent of a stopping node is height-one good. -/
 theorem stoppingNode_parent_good {f : ℝ → ℂ} (p : stoppingNode f) :
-    match p.1 with
+    match p.val with
     | .root _ => True
     | .left parent => parent.normAverage f (rootLength f) ≤ 1
     | .right parent => parent.normAverage f (rootLength f) ≤ 1 := by
@@ -407,7 +407,7 @@ The factor two is exactly the ratio between a parent and either child on the
 line. -/
 theorem stoppingNode_upper_average {f : ℝ → ℂ} (hf : Integrable f)
     (p : stoppingNode f) :
-    p.1.normAverage f (rootLength f) ≤ 2 := by
+    p.val.normAverage f (rootLength f) ≤ 2 := by
   rcases p with ⟨p, hp⟩
   cases p with
   | root q =>
@@ -423,14 +423,14 @@ theorem stoppingNode_upper_average {f : ℝ → ℂ} (hf : Integrable f)
 
 theorem stoppingNode_average_mem_Ioc {f : ℝ → ℂ} (hf : Integrable f)
     (p : stoppingNode f) :
-    p.1.normAverage f (rootLength f) ∈ Set.Ioc 1 2 :=
+    p.val.normAverage f (rootLength f) ∈ Set.Ioc 1 2 :=
   ⟨stoppingNode_lower_average p, stoppingNode_upper_average hf p⟩
 
 /-- Distinct intrinsic first-crossing nodes represent disjoint half-open
 intervals. -/
 theorem stoppingNode_pairwiseDisjoint {f : ℝ → ℂ} :
     Pairwise (Disjoint on fun p : stoppingNode f ↦
-      p.1.interval (rootLength f)) := by
+      p.val.interval (rootLength f)) := by
   intro p q hpq
   have reverse_of_subset {a b : DyadicNode} (hab : a.depth ≤ b.depth)
       (hsub : a.interval (rootLength f) ⊆ b.interval (rootLength f)) :
@@ -440,44 +440,44 @@ theorem stoppingNode_pairwiseDisjoint {f : ℝ → ℂ} :
     · exact hrev
     · obtain ⟨x, hx⟩ := dyadicInterval_nonempty rootLength_pos a.depth a.index
       exact False.elim (Set.disjoint_left.1 hdis (hsub hx) hx)
-  rcases dyadicInterval_laminar rootLength_pos p.1.depth p.1.index
-      q.1.depth q.1.index with hpqsub | hqpsub | hdis
-  · rcases lt_trichotomy p.1.depth q.1.depth with hlt | heq | hgt
+  rcases dyadicInterval_laminar rootLength_pos p.val.depth p.val.index
+      q.val.depth q.val.index with hpqsub | hqpsub | hdis
+  · rcases lt_trichotomy p.val.depth q.val.depth with hlt | heq | hgt
     · have hrev := reverse_of_subset hlt.le hpqsub
-      have hgood := q.2.1 p.1.depth p.1.index hlt hrev
-      exact False.elim ((not_lt_of_ge hgood) p.2.2)
-    · by_cases hindex : p.1.index = q.1.index
+      have hgood := q.property.1 p.val.depth p.val.index hlt hrev
+      exact False.elim ((not_lt_of_ge hgood) p.property.2)
+    · by_cases hindex : p.val.index = q.val.index
       · apply False.elim
         apply hpq
         apply Subtype.ext
         apply DyadicNode.depth_index_injective
         exact Prod.ext heq hindex
       · change Disjoint
-          (dyadicInterval (rootLength f) p.1.depth p.1.index)
-          (dyadicInterval (rootLength f) q.1.depth q.1.index)
+          (dyadicInterval (rootLength f) p.val.depth p.val.index)
+          (dyadicInterval (rootLength f) q.val.depth q.val.index)
         rw [← heq]
         exact dyadicInterval_disjoint_of_sameDepth (L := rootLength f)
-          rootLength_pos p.1.depth hindex
-    · have hgood := p.2.1 q.1.depth q.1.index hgt hpqsub
-      exact False.elim ((not_lt_of_ge hgood) q.2.2)
-  · rcases lt_trichotomy q.1.depth p.1.depth with hlt | heq | hgt
+          rootLength_pos p.val.depth hindex
+    · have hgood := p.property.1 q.val.depth q.val.index hgt hpqsub
+      exact False.elim ((not_lt_of_ge hgood) q.property.2)
+  · rcases lt_trichotomy q.val.depth p.val.depth with hlt | heq | hgt
     · have hrev := reverse_of_subset hlt.le hqpsub
-      have hgood := p.2.1 q.1.depth q.1.index hlt hrev
-      exact False.elim ((not_lt_of_ge hgood) q.2.2)
-    · by_cases hindex : p.1.index = q.1.index
+      have hgood := p.property.1 q.val.depth q.val.index hlt hrev
+      exact False.elim ((not_lt_of_ge hgood) q.property.2)
+    · by_cases hindex : p.val.index = q.val.index
       · apply False.elim
         apply hpq
         apply Subtype.ext
         apply DyadicNode.depth_index_injective
         exact Prod.ext heq.symm hindex
       · change Disjoint
-          (dyadicInterval (rootLength f) p.1.depth p.1.index)
-          (dyadicInterval (rootLength f) q.1.depth q.1.index)
+          (dyadicInterval (rootLength f) p.val.depth p.val.index)
+          (dyadicInterval (rootLength f) q.val.depth q.val.index)
         rw [heq]
         exact dyadicInterval_disjoint_of_sameDepth (L := rootLength f)
-          rootLength_pos p.1.depth hindex
-    · have hgood := q.2.1 p.1.depth p.1.index hgt hqpsub
-      exact False.elim ((not_lt_of_ge hgood) p.2.2)
+          rootLength_pos p.val.depth hindex
+    · have hgood := q.property.1 p.val.depth p.val.index hgt hqpsub
+      exact False.elim ((not_lt_of_ge hgood) p.property.2)
   · exact hdis
 
 /-! ## Canonically indexed stopping cells
@@ -524,12 +524,12 @@ instance stoppingCell_countable (f : ℝ → ℂ) : Countable (stoppingCell f) :
   Subtype.val_injective.countable
 
 theorem stoppingCell_lower_average {f : ℝ → ℂ} (c : stoppingCell f) :
-    1 < c.1.normAverage f (rootLength f) := c.2.2
+    1 < c.val.normAverage f (rootLength f) := c.property.2
 
 /-- The parent argument gives the uniform upper average two on every
 canonical first-crossing cell. -/
 theorem stoppingCell_upper_average {f : ℝ → ℂ} (hf : Integrable f)
-    (c : stoppingCell f) : c.1.normAverage f (rootLength f) ≤ 2 := by
+    (c : stoppingCell f) : c.val.normAverage f (rootLength f) ≤ 2 := by
   rcases c with ⟨⟨n, q⟩, hc⟩
   cases n with
   | zero =>
@@ -545,63 +545,63 @@ theorem stoppingCell_upper_average {f : ℝ → ℂ} (hf : Integrable f)
 
 theorem stoppingCell_average_mem_Ioc {f : ℝ → ℂ} (hf : Integrable f)
     (c : stoppingCell f) :
-    c.1.normAverage f (rootLength f) ∈ Set.Ioc 1 2 :=
+    c.val.normAverage f (rootLength f) ∈ Set.Ioc 1 2 :=
   ⟨stoppingCell_lower_average c, stoppingCell_upper_average hf c⟩
 
 /-- The canonical first-crossing intervals are exactly pairwise disjoint. -/
 theorem stoppingCell_pairwiseDisjoint {f : ℝ → ℂ} :
     Pairwise (Disjoint on fun c : stoppingCell f ↦
-      c.1.interval (rootLength f)) := by
+      c.val.interval (rootLength f)) := by
   intro c d hcd
-  rcases dyadicInterval_laminar rootLength_pos c.1.depth c.1.index
-      d.1.depth d.1.index with hsub | hsub | hdis
-  · rcases lt_trichotomy c.1.depth d.1.depth with hlt | heq | hgt
+  rcases dyadicInterval_laminar rootLength_pos c.val.depth c.val.index
+      d.val.depth d.val.index with hsub | hsub | hdis
+  · rcases lt_trichotomy c.val.depth d.val.depth with hlt | heq | hgt
     · rcases dyadicInterval_subset_or_disjoint_of_le rootLength_pos hlt.le
-          c.1.index d.1.index with hrev | hdis'
-      · exact False.elim ((not_lt_of_ge (d.2.1 c.1.depth c.1.index hlt hrev)) c.2.2)
-      · obtain ⟨x, hx⟩ := dyadicInterval_nonempty rootLength_pos c.1.depth c.1.index
+          c.val.index d.val.index with hrev | hdis'
+      · exact False.elim ((not_lt_of_ge (d.property.1 c.val.depth c.val.index hlt hrev)) c.property.2)
+      · obtain ⟨x, hx⟩ := dyadicInterval_nonempty rootLength_pos c.val.depth c.val.index
         exact False.elim (Set.disjoint_left.1 hdis' (hsub hx) hx)
-    · by_cases hi : c.1.index = d.1.index
+    · by_cases hi : c.val.index = d.val.index
       · apply False.elim
         apply hcd
         apply Subtype.ext
-        cases hc : c.1
-        cases hd : d.1
+        cases hc : c.val
+        cases hd : d.val
         simp_all
       · change Disjoint
-          (dyadicInterval (rootLength f) c.1.depth c.1.index)
-          (dyadicInterval (rootLength f) d.1.depth d.1.index)
+          (dyadicInterval (rootLength f) c.val.depth c.val.index)
+          (dyadicInterval (rootLength f) d.val.depth d.val.index)
         rw [← heq]
         exact dyadicInterval_disjoint_of_sameDepth (L := rootLength f)
-          rootLength_pos c.1.depth hi
+          rootLength_pos c.val.depth hi
     · exact False.elim ((not_lt_of_ge
-        (c.2.1 d.1.depth d.1.index hgt hsub)) d.2.2)
-  · rcases lt_trichotomy d.1.depth c.1.depth with hlt | heq | hgt
+        (c.property.1 d.val.depth d.val.index hgt hsub)) d.property.2)
+  · rcases lt_trichotomy d.val.depth c.val.depth with hlt | heq | hgt
     · rcases dyadicInterval_subset_or_disjoint_of_le rootLength_pos hlt.le
-          d.1.index c.1.index with hrev | hdis'
-      · exact False.elim ((not_lt_of_ge (c.2.1 d.1.depth d.1.index hlt hrev)) d.2.2)
-      · obtain ⟨x, hx⟩ := dyadicInterval_nonempty rootLength_pos d.1.depth d.1.index
+          d.val.index c.val.index with hrev | hdis'
+      · exact False.elim ((not_lt_of_ge (c.property.1 d.val.depth d.val.index hlt hrev)) d.property.2)
+      · obtain ⟨x, hx⟩ := dyadicInterval_nonempty rootLength_pos d.val.depth d.val.index
         exact False.elim (Set.disjoint_left.1 hdis' (hsub hx) hx)
-    · by_cases hi : c.1.index = d.1.index
+    · by_cases hi : c.val.index = d.val.index
       · apply False.elim
         apply hcd
         apply Subtype.ext
-        cases hc : c.1
-        cases hd : d.1
+        cases hc : c.val
+        cases hd : d.val
         simp_all
       · change Disjoint
-          (dyadicInterval (rootLength f) c.1.depth c.1.index)
-          (dyadicInterval (rootLength f) d.1.depth d.1.index)
+          (dyadicInterval (rootLength f) c.val.depth c.val.index)
+          (dyadicInterval (rootLength f) d.val.depth d.val.index)
         rw [heq]
         exact dyadicInterval_disjoint_of_sameDepth (L := rootLength f)
-          rootLength_pos c.1.depth hi
+          rootLength_pos c.val.depth hi
     · exact False.elim ((not_lt_of_ge
-        (d.2.1 c.1.depth c.1.index hgt hsub)) c.2.2)
+        (d.property.1 c.val.depth c.val.index hgt hsub)) c.property.2)
   · exact hdis
 
 /-- The union of all canonical stopping intervals for `f`. -/
 def stoppingBadUnion (f : ℝ → ℂ) : Set ℝ :=
-  ⋃ c : stoppingCell f, c.1.interval (rootLength f)
+  ⋃ c : stoppingCell f, c.val.interval (rootLength f)
 
 theorem measurableSet_stoppingCell_interval {f : ℝ → ℂ} (c : stoppingCell f) :
     MeasurableSet (c.1.interval (rootLength f)) := measurableSet_Ico

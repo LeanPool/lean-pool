@@ -31,7 +31,7 @@ namespace QED.WickModel
 /-- (X₁₁) The vertex photon field contracted with the indexing field of an internal photon line. -/
 def PhotonLine.head {nf nA N : ℕ} {κ : Fin N → Wick.VertexKind} {C : Contraction nf nA κ}
     (g : PhotonLine C) : Wick.PhotonSlot κ :=
-  (C.1.2 (.inr g.1)).getRight (Sum.isRight_iff.mpr (g.2.imp fun _ h => h.1))
+  (C.val.2 (.inr g.val)).getRight (Sum.isRight_iff.mpr (g.property.imp fun _ h => h.1))
 
 end QED.WickModel
 

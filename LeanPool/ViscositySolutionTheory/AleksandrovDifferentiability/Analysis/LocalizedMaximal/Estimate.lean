@@ -191,11 +191,11 @@ theorem localizedMaximalEstimateStatement_four :
               Metric.ball (SourceMaximalWitnessInterval.center I)
                 ((4 : ℝ) * SourceMaximalWitnessInterval.radius I)) ≤
           ENNReal.ofReal ((4 : ℝ) / t) *
-            ∑' I : u, μ (SourceMaximalWitnessInterval.interval I.1) :=
+            ∑' I : u, μ (SourceMaximalWitnessInterval.interval I.val) :=
       volume_biUnion_enlarged_witnessBall_le_mul_tsum_measure
         (μ := μ) (t := t) (τ := (4 : ℝ)) hcount ht hτ_nonneg hfinite
     have hmass :
-        (∑' I : u, μ (SourceMaximalWitnessInterval.interval I.1)) ≤
+        (∑' I : u, μ (SourceMaximalWitnessInterval.interval I.val)) ≤
           μ sourceMaximalDomain :=
       tsum_measure_witnessInterval_le_sourceMaximalDomain hcount hdisj
     calc
@@ -207,7 +207,7 @@ theorem localizedMaximalEstimateStatement_four :
         measure_mono hcover
       _ ≤
           ENNReal.ofReal ((4 : ℝ) / t) *
-            ∑' I : u, μ (SourceMaximalWitnessInterval.interval I.1) :=
+            ∑' I : u, μ (SourceMaximalWitnessInterval.interval I.val) :=
         hballs
       _ ≤ ENNReal.ofReal ((4 : ℝ) / t) * μ sourceMaximalDomain :=
         mul_le_mul_right hmass (ENNReal.ofReal ((4 : ℝ) / t))

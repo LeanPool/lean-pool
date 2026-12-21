@@ -87,7 +87,7 @@ theorem weightedCyclicUnshift_mem (hc : ∀ i, c i ≠ 0) (W : Submodule K (Fin 
   have hinj : Function.Injective f := by
     intro a b hab
     have h := congrArg (fun z : W => weightedCyclicUnshift c (z : Fin (m + 1) → K)) hab
-    simp only [f, LinearMap.coe_restrict_apply, Matrix.toLin'_apply,
+    simp only [f, LinearMap.coe_restrict_apply, Matrix.mulVecLin_apply,
       weightedCyclicUnshift_mulVec c hc] at h
     exact Subtype.ext h
   obtain ⟨w', hw'⟩ := (LinearMap.injective_iff_surjective.mp hinj) ⟨w, hw⟩

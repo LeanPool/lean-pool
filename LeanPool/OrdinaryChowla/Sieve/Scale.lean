@@ -53,7 +53,7 @@ lemma bands_inv_density (hR : 0 < R) (i : Fin k) :
       apply Real.exp_le_exp.mpr
       push_cast
       linarith [bands_recip hR i]
-    _ = Real.exp 1 ^ 8 := Real.exp_nat_mul _ _
+    _ = Real.exp 1 ^ 8 := Real.exp_natCast_mul _ _
     _ ≤ (4 : ℝ) ^ 8 := pow_le_pow_left₀ (Real.exp_pos 1).le
       (Real.exp_one_lt_three.le.trans (by norm_num)) _
     _ = _ := by norm_num

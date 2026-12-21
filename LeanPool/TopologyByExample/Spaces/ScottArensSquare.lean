@@ -308,7 +308,7 @@ theorem not_functionallyHausdorffSpace : ¬FunctionallyHausdorffSpace ScottArens
     have := congrArg (fun p : ScottArensSquare ↦ p.val.x) h
     simp at this
   obtain ⟨f, hf0, hf1⟩ := h.exists_continuousMap _ _ hne
-  have := eq_of_continuous (f := fun p ↦ (f p : ℝ)) (continuous_subtype_val.comp f.continuous)
+  have := eq_of_continuous (f := fun p ↦ (f p : ℝ)) (continuous_subtypeVal.comp f.continuous)
   simp only [hf0, hf1] at this
   norm_num at this
 

@@ -51,7 +51,7 @@ lemma morrey_cylinder_lp_bound {P θ : ℝ} (hP : 1 ≤ P) (hPθ : P ≤ θ)
   have hcell : morreyCell P θ f z r ≤ morreyNorm P θ f := by
     unfold morreyNorm
     exact le_iSup_of_le z
-      (le_iSup (fun s : {s : ℝ // 0 < s} => morreyCell P θ f z s.1)
+      (le_iSup (fun s : {s : ℝ // 0 < s} => morreyCell P θ f z s.val)
         ⟨r, hr⟩)
   have hexp : -(5 * (1 - P / θ) / P) = -d := by
     dsimp [d]

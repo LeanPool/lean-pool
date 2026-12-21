@@ -29,7 +29,7 @@ Gaussian law and is independent from every original past coordinate. -/
 theorem nativeCellStandardIncrement {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {W : ℝ≥0 → Ω → ℝ} (B : IsPreBrownianReal W P) (s h : ℝ≥0) (hh : 0 < h) :
     let D := fun ω => (Real.sqrt (h : ℝ))⁻¹ * (W (s + h) ω - W s ω)
-    HasLaw D (gaussianReal 0 1) P ∧ IndepFun (fun ω (r : Iic s) => W r.1 ω) D P := by
+    HasLaw D (gaussianReal 0 1) P ∧ IndepFun (fun ω (r : Iic s) => W r.val ω) D P := by
   let R := fun ω => W (s + h) ω - W s ω
   let D := fun ω => (Real.sqrt (h : ℝ))⁻¹ * R ω
   have root0 : Real.sqrt (h : ℝ) ≠ 0 := (Real.sqrt_pos.2 (by exact_mod_cast hh)).ne'
@@ -40,7 +40,7 @@ theorem nativeCellStandardIncrement {Ω : Type*} [MeasurableSpace Ω] {P : Measu
     change ((Real.sqrt (h : ℝ))⁻¹) ^ 2 * (h : ℝ) = 1
     calc
       _ = ((Real.sqrt (h : ℝ))⁻¹) ^ 2 * (Real.sqrt (h : ℝ)) ^ 2 := by
-        have h0 : (0 : ℝ) ≤ (h : ℝ) := h.2
+        have h0 : (0 : ℝ) ≤ (h : ℝ) := h.val_nonneg
         rw [Real.sq_sqrt h0]
       _ = 1 := by field_simp
   simp only [mul_zero, variance] at scaled

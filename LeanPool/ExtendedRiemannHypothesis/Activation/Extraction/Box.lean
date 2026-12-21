@@ -156,13 +156,13 @@ private theorem exists_box_aux
   · intro z c w
     apply (hZ _ _).mpr
     have hc : WidthLE (c : R) (A * m) := by
-      obtain ⟨n, hn', hn⟩ := Finset.mem_image.mp c.2
+      obtain ⟨n, hn', hn⟩ := Finset.mem_image.mp c.property
       rw [← hn]
       apply WidthLE.natCast
       refine le_trans ?_ ((log_le_iff_le_exp hCpos).mp hCwidth)
       rw [hC]
       exact_mod_cast (Finset.mem_Ioc.mp hn').2
-    apply ((hZ i z).mp z.2).add_of_le (hc.mul ((hW w).mp w.2))
+    apply ((hZ i z).mp z.property).add_of_le (hc.mul ((hW w).mp w.property))
     simp only [s, exp_add]
     rw [exp_log (by positivity), exp_log (by positivity)]
     push_cast
@@ -205,7 +205,7 @@ public theorem exists_box (K : Type*) [Field K] [NumberField K]
   obtain ⟨b, hW, hZ, h⟩ := hb
   refine ⟨b, hW, ?_, h⟩
   intro p hp hpm φ x y hxy
-  refine Subtype.ext ((hZ x x.2).eq_of_map_eq (hZ y y.2) hp (lt_of_lt_of_le ?_ hpm) φ hxy)
+  refine Subtype.ext ((hZ x x.property).eq_of_map_eq (hZ y y.property) hp (lt_of_lt_of_le ?_ hpm) φ hxy)
   have hm' : 1 ≤ (m : ℝ) := by exact_mod_cast h1
   have hlog : log 2 ≤ (m : ℝ) := by
     linarith [log_le_sub_one_of_pos (show (0 : ℝ) < 2 by norm_num)]

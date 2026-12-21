@@ -41,7 +41,7 @@ namespace MixedPastFuture
 /-- Past labels occurring in a finite mixed-coordinate set, viewed as dense absolute times. -/
 def pastFinset (S : DenseTime) (I : Finset (Set.Iic S ⊕ DenseTime)) : Finset DenseTime :=
   I.toLeft.map
-    ⟨(fun r ↦ r.1), fun _ _ h ↦ Subtype.ext h⟩
+    ⟨(fun r ↦ r.val), fun _ _ h ↦ Subtype.ext h⟩
 
 /-- Future labels occurring in a finite mixed-coordinate set. -/
 def futureFinset (S : DenseTime) (I : Finset (Set.Iic S ⊕ DenseTime)) : Finset DenseTime :=
@@ -81,7 +81,7 @@ theorem mem_absoluteFinset (S : DenseTime) (I : Finset (Set.Iic S ⊕ DenseTime)
 /-- Send a mixed label to the absolute dense time which it observes.  This map need not be
 injective: the terminal past label and future zero both map to `S`. -/
 def absoluteTime (S : DenseTime) : Set.Iic S ⊕ DenseTime → DenseTime
-  | Sum.inl r => r.1
+  | Sum.inl r => r.val
   | Sum.inr t => S + t
 
 @[simp]
@@ -102,10 +102,10 @@ theorem absoluteTime_terminal_eq_zeroFuture (S : DenseTime) :
 def absoluteIndex (S : DenseTime) (I : Finset (Set.Iic S ⊕ DenseTime)) (i : I) :
     absoluteFinset S I := by
   refine ⟨absoluteTime S i, ?_⟩
-  cases hi : i.1 with
+  cases hi : i.val with
   | inl r =>
     have hir : Sum.inl r ∈ I := by simpa only [hi] using i.property
-    change r.1 ∈ pastFinset S I ∪ DenseTime.addFinset S (futureFinset S I)
+    change r.val ∈ pastFinset S I ∪ DenseTime.addFinset S (futureFinset S I)
     apply Finset.mem_union_left
     rw [pastFinset, Finset.mem_map]
     exact ⟨r, Finset.mem_toLeft.mpr hir, rfl⟩
@@ -673,8 +673,8 @@ theorem measurable_orderedSplitToCutCoordinates {alpha : Type*} [MeasurableSpace
 /-- A past label as a coordinate of the cut-augmented past set. -/
 def pastCutIndex (S : DenseTime) (I : Finset (Set.Iic S ⊕ DenseTime))
     (r : I.toLeft) : pastWithTerminalFinset S I :=
-  ⟨r.1.1, (mem_pastWithTerminalFinset S I r).mpr
-    (Or.inl ⟨r.1.property, Finset.mem_toLeft.mp r.property⟩)⟩
+  ⟨r.val.val, (mem_pastWithTerminalFinset S I r).mpr
+    (Or.inl ⟨r.val.property, Finset.mem_toLeft.mp r.property⟩)⟩
 
 @[simp]
 theorem pastCutIndex_val (S : DenseTime) (I : Finset (Set.Iic S ⊕ DenseTime))
@@ -684,7 +684,7 @@ theorem pastCutIndex_val (S : DenseTime) (I : Finset (Set.Iic S ⊕ DenseTime))
 `none`, meaning that concatenation should read the terminal past coordinate. -/
 def futureCutIndex (S : DenseTime) (I : Finset (Set.Iic S ⊕ DenseTime))
     (t : I.toRight) : Option (positiveFutureFinset S I) :=
-  if ht : t.1 = 0 then none else
+  if ht : t.val = 0 then none else
     some ⟨t, (mem_positiveFutureFinset S I t).mpr
       ⟨Finset.mem_toRight.mp t.property, bot_lt_iff_ne_bot.mpr ht⟩⟩
 
@@ -700,7 +700,7 @@ variable {alpha : Type*}
 /-- Select the augmented-past or strict-future coordinate represented by a mixed label. -/
 def cutCoordinateIndex (S : DenseTime) (I : Finset (Set.Iic S ⊕ DenseTime)) (i : I) :
     pastWithTerminalFinset S I ⊕ positiveFutureFinset S I := by
-  cases hi : i.1 with
+  cases hi : i.val with
   | inl r =>
       exact Sum.inl ⟨r, (mem_pastWithTerminalFinset S I r).mpr
         (Or.inl ⟨r.property, by simpa only [hi] using i.property⟩)⟩

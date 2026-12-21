@@ -862,7 +862,7 @@ private theorem l2_criterion {n r : ℕ} {ι : Type}
   let : CompactSpace K := isCompact_iff_compactSpace.mp (isCompact_closedBall (0 : X) R)
   obtain ⟨C, hC, hbound, hlip⟩ := hlocal R hR
   let f (i : ι) : K →ᵇ V := BoundedContinuousFunction.mkOfCompact
-    ⟨fun x ↦ F i x, (hF i).comp continuous_subtype_val⟩
+    ⟨fun x ↦ F i x, (hF i).comp continuous_subtypeVal⟩
   have hcompact : IsCompact (closure (range f)) := by
     apply BoundedContinuousFunction.arzela_ascoli (Metric.closedBall (0 : V) C)
       (isCompact_closedBall (0 : V) C)

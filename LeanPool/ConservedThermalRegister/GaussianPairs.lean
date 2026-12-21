@@ -58,7 +58,7 @@ theorem gPair_factor (a u t : ℝ) (j : ℕ) :
   have hw :
     gWeight a u ((j : ℤ) + 1) =
       gWeight a u (-(j : ℤ)) * Real.exp (-a * (1 - 2 * u)) ^ (2 * j + 1) :=
-    by unfold gWeight; rw [← Real.exp_nat_mul, ← Real.exp_add]; congr 1; push_cast; ring
+    by unfold gWeight; rw [← Real.exp_natCast_mul, ← Real.exp_add]; congr 1; push_cast; ring
   have ph :
     circlePhase (t * ((j : ℤ) + 1 : ℤ)) =
       circlePhase (t * ((-(j : ℤ) : ℤ) : ℝ)) * circlePhase t ^ (2 * j + 1) :=
@@ -96,7 +96,7 @@ theorem weight_decay {a u : ℝ} (pa : 3 ≤ a) (hu : 0 ≤ u) (j : ℕ) :
     rw [Real.exp_neg, one_div, inv_le_inv₀ (Real.exp_pos _) (by norm_num)]
     have e : 2 ≤ Real.exp 1 := by linarith [Real.add_one_le_exp 1]
     have h := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 2) e 3
-    have ht : Real.exp (3 : ℝ) = Real.exp 1 ^ 3 := by rw [← Real.exp_nat_mul]; norm_num
+    have ht : Real.exp (3 : ℝ) = Real.exp 1 ^ 3 := by rw [← Real.exp_natCast_mul]; norm_num
     rw [ht]; norm_num at h ⊢; exact h
   have p : ∀ j : ℕ, (j : ℝ) ≤ (j : ℝ) ^ 2 := by
     intro j
@@ -106,7 +106,7 @@ theorem weight_decay {a u : ℝ} (pa : 3 ≤ a) (hu : 0 ≤ u) (j : ℕ) :
   calc
     _ ≤ gWeight a u 0 * (Real.exp (-3)) ^ j :=
       by
-      unfold gWeight; rw [← Real.exp_nat_mul, ← Real.exp_add, Real.exp_le_exp]
+      unfold gWeight; rw [← Real.exp_natCast_mul, ← Real.exp_add, Real.exp_le_exp]
       push_cast; ring_nf
       nlinarith [mul_nonneg (by linarith : 0 ≤ a)
           (mul_nonneg hu (Nat.cast_nonneg (α := ℝ) j)),

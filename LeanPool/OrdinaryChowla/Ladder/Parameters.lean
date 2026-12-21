@@ -173,7 +173,7 @@ theorem cost_le {i : ℕ} (hi : i ≤ steps δ) : cost i ≤ Real.exp (Real.sqrt
       _ = _ := by rw [← pow_add]
   calc
     _ ≤ Real.exp 7 ^ i := pow_le_pow_left₀ (by norm_num) (by linarith [Real.add_one_le_exp 7]) i
-    _ = Real.exp (i * 7) := (Real.exp_nat_mul 7 i).symm
+    _ = Real.exp (i * 7) := (Real.exp_natCast_mul 7 i).symm
     _ ≤ _ := Real.exp_le_exp.mpr hb
 
 end Small

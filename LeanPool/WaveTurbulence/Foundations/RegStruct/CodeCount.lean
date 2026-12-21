@@ -22,7 +22,7 @@ namespace WaveTurbulence.Reg
 
 /-- A bounded word is embedded into a fixed finite product, with `none` padding. -/
 def wordSlots {α : Type*} (N : ℕ) (l : {l : List α // l.length ≤ N}) : Fin N → Option α :=
-  fun i => l.1[i.val]?
+  fun i => l.val[i.val]?
 
 theorem wordSlots_injective {α : Type*} (N : ℕ) : Function.Injective (wordSlots (α := α) N) := by
   intro a b h
@@ -31,18 +31,18 @@ theorem wordSlots_injective {α : Type*} (N : ℕ) : Function.Injective (wordSlo
   intro i
   by_cases hi : i < N
   · exact congrFun h ⟨i,hi⟩
-  · rw [List.getElem?_eq_none (by have := a.2; omega),
-      List.getElem?_eq_none (by have := b.2; omega)]
+  · rw [List.getElem?_eq_none (by have := a.property; omega),
+      List.getElem?_eq_none (by have := b.property; omega)]
 
 /-- Couple-code words of order `2m`, as bounded words. -/
 def boundedCoupleWord (m : ℕ) (Q : {Q : RegCpl // Q.wf = true ∧ Q.size = 2 * m}) :
     {l : List (Fin 11) // l.length ≤ 8 * m + 1} :=
-  ⟨coupleWord Q.1, by have h := coupleWord_length Q.1 Q.2.1; rw [Q.2.2] at h; omega⟩
+  ⟨coupleWord Q.val, by have h := coupleWord_length Q.val Q.property.1; rw [Q.property.2] at h; omega⟩
 
 /-- Tree-code words of order `2m`, as bounded words. -/
 def boundedChainWord (m : ℕ) (X : {X : RegChain // X.wf = true ∧ X.size = 2 * m}) :
     {l : List (Fin 11) // l.length ≤ 8 * m + 1} :=
-  ⟨chainWord X.1, by have h := (chainWord_length X.1 X.2.1).1; rw [X.2.2] at h; omega⟩
+  ⟨chainWord X.val, by have h := (chainWord_length X.val X.property.1).1; rw [X.property.2] at h; omega⟩
 
 theorem boundedCoupleWord_injective (m : ℕ) : Function.Injective (boundedCoupleWord m) := by
   intro Q R h
@@ -98,12 +98,12 @@ theorem eq_nil_of_size_zero (X : RegChain) (hs : X.size = 0) : X = .nil := by
 @[simp] theorem coupleCodeCount_zero : coupleCodeCount 0 = 1 := by
   apply Nat.card_eq_one_iff_exists.mpr
   refine ⟨⟨.triv, rfl, rfl⟩, fun Q => Subtype.ext ?_⟩
-  exact eq_triv_of_wf_size_zero Q.1 Q.2.1 Q.2.2
+  exact eq_triv_of_wf_size_zero Q.val Q.property.1 Q.property.2
 
 @[simp] theorem chainCodeCount_zero : chainCodeCount 0 = 1 := by
   apply Nat.card_eq_one_iff_exists.mpr
   refine ⟨⟨.nil, rfl, rfl⟩, fun X => Subtype.ext ?_⟩
-  exact eq_nil_of_size_zero X.1 X.2.2
+  exact eq_nil_of_size_zero X.val X.property.2
 
 /-- A single absolute exponential base works for all couple-code orders, including zero. -/
 theorem coupleCodeCount_le_pow (m : ℕ) : coupleCodeCount m ≤ (12 ^ 9) ^ m := by

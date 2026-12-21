@@ -80,12 +80,12 @@ theorem circleNonnegativeFourierProjection_fourierCoeff (f : CircleFourierL2) (n
     AddCircle.fourierCoeff (circleNonnegativeFourierProjection f) n =
       if 0 ≤ n then AddCircle.fourierCoeff f n else 0 := by
   -- Use the original Fourier isometry and its exact identity-or-zero coefficient map.
-  rw [← AddCircle.fourierBasis_repr, ← fourierBasis_repr]
-  change ((fourierBasis (T := 2 * Real.pi)).repr
-    ((fourierBasis (T := 2 * Real.pi)).repr.symm
+  rw [← AddCircle.fourierBasis_repr, ← AddCircle.fourierBasis_repr]
+  change ((AddCircle.fourierBasis (T := 2 * Real.pi)).repr
+    ((AddCircle.fourierBasis (T := 2 * Real.pi)).repr.symm
       ((lp.mapCLM 2 (fun n : ℤ ↦ if 0 ≤ n then ContinuousLinearMap.id ℂ ℂ else 0)
         (K := 1) zero_le_one (by intro n; split_ifs <;> simp))
-        ((fourierBasis (T := 2 * Real.pi)).repr f)))) n = _
+        ((AddCircle.fourierBasis (T := 2 * Real.pi)).repr f)))) n = _
   rw [LinearIsometryEquiv.apply_symm_apply]
   split_ifs with hn
   · simp [lp.mapCLM, hn]
@@ -99,7 +99,7 @@ theorem circleFourierIndexOperator_fourierLp (n : ℤ) :
   -- The coefficient isometry detects the original Fourier modes and their cutoff.
   have hcoeff (j k : ℤ) : AddCircle.fourierCoeff (AddCircle.fourierLp (T := 2 * Real.pi) 2 j) k =
       if k = j then 1 else 0 := by
-    rw [AddCircle.fourierCoeff_congr_ae (AddCircle.coeFn_fourierLp 2 j), fourierCoeff_fourier]
+    rw [AddCircle.fourierCoeff_congr_ae (AddCircle.coeFn_fourierLp 2 j), AddCircle.fourierCoeff_fourier]
     simp [Pi.single_apply]
   have hproj : circleNonnegativeFourierProjection (AddCircle.fourierLp (T := 2 * Real.pi) 2 n) =
       if 0 ≤ n then AddCircle.fourierLp (T := 2 * Real.pi) 2 n else 0 := by
@@ -115,8 +115,8 @@ theorem circleFourierIndexOperator_fourierLp (n : ℤ) :
         simp only [hcoeff, hn, ite_true]
       · simp only [hcoeff, hk, ite_false, ite_self]
     · rw [ite_eq_right hn]
-      have hzero : fourierCoeff (0 : CircleFourierL2) k = 0 := by
-        rw [← fourierBasis_repr]
+      have hzero : AddCircle.fourierCoeff (0 : CircleFourierL2) k = 0 := by
+        rw [← AddCircle.fourierBasis_repr]
         simp
       rw [hzero, hcoeff]
       by_cases hk : k = n

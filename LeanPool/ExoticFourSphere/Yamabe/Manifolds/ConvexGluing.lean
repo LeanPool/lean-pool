@@ -94,7 +94,7 @@ lemma convexGlue (n : ℕ∞) [HasSmoothBumps n X] {s : Set X} [LindelofSpace s]
   choose f hf using fun x : s ↦ hl x x.property
   obtain ⟨ρ, hρ, hU⟩ := partitionOfUnity n (fun i ↦ {y : s | p y (f i)}) fun x ↦ by
     have h := hf x
-    rw [← map_nhds_subtype_val] at h
+    rw [← map_nhds_subtypeVal] at h
     exact ⟨x, eventually_map.mp h⟩
   let w (i : s) (x : X) := if hx : x ∈ s then ρ i ⟨x, hx⟩ else 0
   have we (i) (y : s) : w i y = ρ i y := dite_eq_left y.property
@@ -108,11 +108,11 @@ lemma convexGlue (n : ℕ∞) [HasSmoothBumps n X] {s : Set X} [LindelofSpace s]
     fun i hi ↦ hU i ((ρ.mem_fintsupport_iff _ _).mp hi)
   refine hc x hx _ _ (convexGerm_sum n hx _ (hc x hx) (hm x hx)
     (fun i _ ↦ hw i x hx) hfa ?_) ?_
-  · rw [nhdsWithin_eq_map_subtype_coe hx, eventually_map]
+  · rw [nhdsWithin_eq_map_subtypeVal hx, eventually_map]
     filter_upwards [ρ.eventually_finsupport_subset _] with y hy
     simp only [we]
     exact ⟨fun _ _ ↦ ρ.nonneg _ _, ρ.sum_finsupport' (mem_univ y) hy⟩
-  · rw [nhdsWithin_eq_map_subtype_coe hx, EventuallyEq, eventually_map]
+  · rw [nhdsWithin_eq_map_subtypeVal hx, EventuallyEq, eventually_map]
     filter_upwards [ρ.eventually_finsupport_subset _] with y hy
     simp only [we]
     refine finsum_eq_sum_of_support_subset _ (fun i hi ↦ hy ((ρ.mem_finsupport y).mpr ?_))

@@ -37,9 +37,9 @@ noncomputable def irredGhost
       (ConjRootClass (Fp p) (Ext p n))
       (classRelevantEquiv p n)
   exact ∑ P : RelevantIrred p n,
-    (P.1.natDegree : ℂ) *
-      KloostermanWeil.Dickson.etaPoly p t P.1 ^
-        (n / P.1.natDegree)
+    (P.val.natDegree : ℂ) *
+      KloostermanWeil.Dickson.etaPoly p t P.val ^
+        (n / P.val.natDegree)
 
 lemma minpoly_zero_class_eq_X
     (p n : ℕ) [Fact p.Prime] :
@@ -68,9 +68,9 @@ theorem classGhost_eq_irredGhost
         KloostermanWeil.Dickson.etaPoly p t c.minpoly ^
           (n / c.minpoly.natDegree))
     (fun P : RelevantIrred p n =>
-      (P.1.natDegree : ℂ) *
-        KloostermanWeil.Dickson.etaPoly p t P.1 ^
-          (n / P.1.natDegree)) ?_
+      (P.val.natDegree : ℂ) *
+        KloostermanWeil.Dickson.etaPoly p t P.val ^
+          (n / P.val.natDegree)) ?_
   intro c
   change
     (if c = 0 then (0 : ℂ)

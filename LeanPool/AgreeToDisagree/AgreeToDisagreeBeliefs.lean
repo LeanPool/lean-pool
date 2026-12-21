@@ -106,7 +106,7 @@ lemma measure_pos_of_evident_belief {P : Partition Ω}
 omit [IsProbabilityMeasure μ] in
 /-- A set of positive measure is nonempty. -/
 lemma nonempty_of_measure_pos {s : Set Ω} (h : 0 < μ s) : s.Nonempty :=
-  Set.nonempty_iff_ne_empty.mpr fun he ↦ by simp [he] at h
+  Set.ne_empty_iff_nonempty.mpr fun he ↦ by simp [he] at h
 
 omit [IsProbabilityMeasure μ] in
 /-- If `A ⊆ P.belief μ p {ω | P.probabilityAt μ E ω = r}`, then probability equals r on A. -/
@@ -216,19 +216,19 @@ lemma core_bound.atom_real_bound {P : Partition Ω} (hP' : ∀ s ∈ P, μ s > 0
 
 lemma core_bound.tsum_decomp_A {P : Partition Ω} (hP : P.Measurable)
     (hP' : ∀ s ∈ P, μ s > 0) {A : Set Ω} (hA : MeasurableSet A) :
-    μ A = ∑' (s : P.val), μ (A ∩ s.1) := by
+    μ A = ∑' (s : P.val), μ (A ∩ s.val) := by
   have : Countable P.val := (Partition.countable_of_measure_pos hP hP').to_subtype
-  have hUnion : A = ⋃ (s : P.val), A ∩ s.1 := by
+  have hUnion : A = ⋃ (s : P.val), A ∩ s.val := by
     ext ω
     simp only [mem_iUnion, mem_inter_iff]
     refine ⟨fun hA ↦ ?_, fun ⟨_, hA, _⟩ ↦ hA⟩
-    obtain ⟨s, hs, hωs⟩ : ω ∈ ⋃₀ P.val := by rw [P.2.sUnion_eq_univ]; trivial
+    obtain ⟨s, hs, hωs⟩ : ω ∈ ⋃₀ P.val := by rw [P.property.sUnion_eq_univ]; trivial
     exact ⟨⟨s, hs⟩, hA, hωs⟩
   conv_lhs => rw [hUnion]
   exact measure_iUnion
-    (fun s t hst ↦ (P.2.pairwiseDisjoint s.2 t.2 (fun h ↦ hst (Subtype.ext h))).mono
+    (fun s t hst ↦ (P.property.pairwiseDisjoint s.property t.property (fun h ↦ hst (Subtype.ext h))).mono
       inter_subset_right inter_subset_right)
-    (fun s ↦ hA.inter (hP s.1 s.2))
+    (fun s ↦ hA.inter (hP s.val s.property))
 
 lemma core_bound.abs_sub_div_le_of_mul {T q r b : ℝ} (hT : 0 < T)
     (h : |r * T - q| ≤ T * b) : |r - q / T| ≤ b := by
@@ -237,49 +237,49 @@ lemma core_bound.abs_sub_div_le_of_mul {T q r b : ℝ} (hT : 0 < T)
 
 lemma core_bound.weighted_atom_bound
     {P : Partition Ω} {A E : Set Ω} {p r : ENNReal}
-    (hAtom : ∀ (s : P.val), 0 < μ (A ∩ s.1) →
-        |(μ (E ∩ A ∩ s.1) / μ (A ∩ s.1)).toReal - r.toReal| ≤ 1 - p.toReal)
+    (hAtom : ∀ (s : P.val), 0 < μ (A ∩ s.val) →
+        |(μ (E ∩ A ∩ s.val) / μ (A ∩ s.val)).toReal - r.toReal| ≤ 1 - p.toReal)
     (s : P.val) :
-    |(μ (A ∩ s.1)).toReal * r.toReal - (μ (E ∩ A ∩ s.1)).toReal|
-      ≤ (μ (A ∩ s.1)).toReal * (1 - p.toReal) := by
-  by_cases hpos : 0 < μ (A ∩ s.1)
-  · have ha : 0 < (μ (A ∩ s.1)).toReal :=
+    |(μ (A ∩ s.val)).toReal * r.toReal - (μ (E ∩ A ∩ s.val)).toReal|
+      ≤ (μ (A ∩ s.val)).toReal * (1 - p.toReal) := by
+  by_cases hpos : 0 < μ (A ∩ s.val)
+  · have ha : 0 < (μ (A ∩ s.val)).toReal :=
       ENNReal.toReal_pos hpos.ne' (measure_ne_top μ _)
     have h := hAtom s hpos
     rw [ENNReal.toReal_div] at h
-    rw [show (μ (A ∩ s.1)).toReal * r.toReal - (μ (E ∩ A ∩ s.1)).toReal =
-      (μ (A ∩ s.1)).toReal * (r.toReal - (μ (E ∩ A ∩ s.1)).toReal / (μ (A ∩ s.1)).toReal)
+    rw [show (μ (A ∩ s.val)).toReal * r.toReal - (μ (E ∩ A ∩ s.val)).toReal =
+      (μ (A ∩ s.val)).toReal * (r.toReal - (μ (E ∩ A ∩ s.val)).toReal / (μ (A ∩ s.val)).toReal)
       by field_simp, abs_mul, abs_of_pos ha, abs_sub_comm]
     exact mul_le_mul_of_nonneg_left h ha.le
   · push Not at hpos
-    have hμA_zero : μ (A ∩ s.1) = 0 := le_antisymm hpos zero_le
-    have hμEA_zero : μ (E ∩ A ∩ s.1) = 0 :=
+    have hμA_zero : μ (A ∩ s.val) = 0 := le_antisymm hpos zero_le
+    have hμEA_zero : μ (E ∩ A ∩ s.val) = 0 :=
       le_antisymm (hμA_zero ▸ measure_mono fun _ ⟨⟨_, h⟩, h'⟩ ↦ ⟨h, h'⟩) zero_le
     simp [hμA_zero, hμEA_zero]
 
 lemma core_bound.weighted_sum_bound
     {P : Partition Ω}
     {p : ENNReal} {A E : Set Ω} {r : ENNReal}
-    (hμA : μ A = ∑' (s : P.val), μ (A ∩ s.1))
-    (hμEA : μ (E ∩ A) = ∑' (s : P.val), μ (E ∩ A ∩ s.1))
-    (hAtom : ∀ (s : P.val), 0 < μ (A ∩ s.1) →
-        |(μ (E ∩ A ∩ s.1) / μ (A ∩ s.1)).toReal - r.toReal| ≤ 1 - p.toReal) :
+    (hμA : μ A = ∑' (s : P.val), μ (A ∩ s.val))
+    (hμEA : μ (E ∩ A) = ∑' (s : P.val), μ (E ∩ A ∩ s.val))
+    (hAtom : ∀ (s : P.val), 0 < μ (A ∩ s.val) →
+        |(μ (E ∩ A ∩ s.val) / μ (A ∩ s.val)).toReal - r.toReal| ≤ 1 - p.toReal) :
     |r.toReal * (μ A).toReal - (μ (E ∩ A)).toReal|
       ≤ (μ A).toReal * (1 - p.toReal) := by
-  have hSumA : Summable (fun s : P.val ↦ (μ (A ∩ s.1)).toReal) :=
+  have hSumA : Summable (fun s : P.val ↦ (μ (A ∩ s.val)).toReal) :=
     ENNReal.summable_toReal (hμA ▸ measure_ne_top μ A)
-  have hSumEA : Summable (fun s : P.val ↦ (μ (E ∩ A ∩ s.1)).toReal) :=
+  have hSumEA : Summable (fun s : P.val ↦ (μ (E ∩ A ∩ s.val)).toReal) :=
     ENNReal.summable_toReal (hμEA ▸ measure_ne_top μ _)
-  have hAtsum : (μ A).toReal = ∑' s : P.val, (μ (A ∩ s.1)).toReal := by
+  have hAtsum : (μ A).toReal = ∑' s : P.val, (μ (A ∩ s.val)).toReal := by
     rw [hμA, ENNReal.tsum_toReal_eq (fun _ ↦ measure_ne_top μ _)]
-  have hEAtsum : (μ (E ∩ A)).toReal = ∑' s : P.val, (μ (E ∩ A ∩ s.1)).toReal := by
+  have hEAtsum : (μ (E ∩ A)).toReal = ∑' s : P.val, (μ (E ∩ A ∩ s.val)).toReal := by
     rw [hμEA, ENNReal.tsum_toReal_eq (fun _ ↦ measure_ne_top μ _)]
   rw [hAtsum, hEAtsum]
   have hSumRA := hSumA.mul_left r.toReal
   rw [← tsum_mul_left, ← Summable.tsum_sub hSumRA hSumEA]
   have hterm : ∀ s : P.val,
-      ‖r.toReal * (μ (A ∩ s.1)).toReal - (μ (E ∩ A ∩ s.1)).toReal‖
-        ≤ (μ (A ∩ s.1)).toReal * (1 - p.toReal) := fun s ↦ by
+      ‖r.toReal * (μ (A ∩ s.val)).toReal - (μ (E ∩ A ∩ s.val)).toReal‖
+        ≤ (μ (A ∩ s.val)).toReal * (1 - p.toReal) := fun s ↦ by
     simpa [Real.norm_eq_abs, mul_comm] using core_bound.weighted_atom_bound (μ := μ) hAtom s
   refine (tsum_of_norm_bounded (hSumA.mul_right _).hasSum hterm).trans ?_
   rw [tsum_mul_right, ← hAtsum]
@@ -291,15 +291,15 @@ lemma core_bound {P : Partition Ω} (hP : P.Measurable) (hP' : ∀ s ∈ P, μ s
     (hE : MeasurableSet E) {r : ENNReal}
     (hAR : ∀ ω ∈ A, P.probabilityAt μ E ω = r) :
     |r.toReal - (μ (E ∩ A) / μ A).toReal| ≤ 1 - p.toReal := by
-  have hμA : μ A = ∑' (s : P.val), μ (A ∩ s.1) := core_bound.tsum_decomp_A hP hP' hA
-  have hμEA : μ (E ∩ A) = ∑' (s : P.val), μ (E ∩ A ∩ s.1) :=
+  have hμA : μ A = ∑' (s : P.val), μ (A ∩ s.val) := core_bound.tsum_decomp_A hP hP' hA
+  have hμEA : μ (E ∩ A) = ∑' (s : P.val), μ (E ∩ A ∩ s.val) :=
     core_bound.tsum_decomp_A hP hP' (hE.inter hA)
-  have hAtom : ∀ (s : P.val), 0 < μ (A ∩ s.1) →
-      |(μ (E ∩ A ∩ s.1) / μ (A ∩ s.1)).toReal - r.toReal| ≤ 1 - p.toReal := fun s hAs ↦ by
-    obtain ⟨ω, hω⟩ : (A ∩ s.1).Nonempty :=
-      Set.nonempty_iff_ne_empty.mpr (fun h ↦ by simp [h] at hAs)
-    exact core_bound.atom_real_bound hP' hA s.2 hAs
-      (core_bound.atom_E_eq hP' hAR s.2 hω) (core_bound.atom_evidence hP' hAev s.2 hω)
+  have hAtom : ∀ (s : P.val), 0 < μ (A ∩ s.val) →
+      |(μ (E ∩ A ∩ s.val) / μ (A ∩ s.val)).toReal - r.toReal| ≤ 1 - p.toReal := fun s hAs ↦ by
+    obtain ⟨ω, hω⟩ : (A ∩ s.val).Nonempty :=
+      Set.ne_empty_iff_nonempty.mpr (fun h ↦ by simp [h] at hAs)
+    exact core_bound.atom_real_bound hP' hA s.property hAs
+      (core_bound.atom_E_eq hP' hAR s.property hω) (core_bound.atom_evidence hP' hAev s.property hω)
   rw [ENNReal.toReal_div]
   exact core_bound.abs_sub_div_le_of_mul
     (ENNReal.toReal_pos hAmu.ne' (measure_lt_top μ A).ne)

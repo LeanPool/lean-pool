@@ -410,17 +410,17 @@ theorem krauseLacey_finiteStoppingTree_isSparse
     IsSparse (1 / 4) (↑S : Set RealInterval) := by
   classical
   let E : {I : RealInterval // I ∈ (↑S : Set RealInterval)} → Set ℝ :=
-    fun I ↦ krauseLaceyStoppingMajorSubset (children I.1) id I.1
+    fun I ↦ krauseLaceyStoppingMajorSubset (children I.val) id I.val
   refine ⟨by norm_num1, by norm_num1, E, ?_, ?_, ?_, ?_⟩
   · intro I
-    exact measurableSet_krauseLaceyStoppingMajorSubset (children I.1) id I.1
+    exact measurableSet_krauseLaceyStoppingMajorSubset (children I.val) id I.val
   · intro I
     exact sdiff_subset
   · intro I J hIJ
-    have hval_ne : I.1 ≠ J.1 := by
+    have hval_ne : I.val ≠ J.val := by
       intro h
       exact hIJ (Subtype.ext h)
-    rcases htree I.2 J.2 hval_ne with hparents | hdesc | hdesc
+    rcases htree I.property J.property hval_ne with hparents | hdesc | hdesc
     · exact hparents.mono sdiff_subset sdiff_subset
     · rcases hdesc with ⟨K, hK, hJK⟩
       apply Set.disjoint_left.2
@@ -436,8 +436,8 @@ theorem krauseLacey_finiteStoppingTree_isSparse
         exact ⟨K, hK, hIK hxI.1⟩)
   · intro I
     exact krauseLacey_stoppingMajorSubset_measure_ge_quarter
-      (children I.1) id I.1 f g (hchild_disj I.1 I.2)
-      (fun J hJ ↦ hchild_sub I.1 I.2 J hJ) hf.integrableOn hg.integrableOn
-      (fun J hJ ↦ hbad I.1 I.2 J hJ)
+      (children I.val) id I.val f g (hchild_disj I.val I.property)
+      (fun J hJ ↦ hchild_sub I.val I.property J hJ) hf.integrableOn hg.integrableOn
+      (fun J hJ ↦ hbad I.val I.property J hJ)
 
 end QuadraticCarleson

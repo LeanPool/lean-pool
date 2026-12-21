@@ -94,7 +94,7 @@ theorem two_pow_le_exp_of_le (d : ℕ) {p : ℝ} (hd : (d : ℝ) ≤ p) :
   have htwo : (2 : ℝ) ≤ Real.exp 1 := by linarith [Real.add_one_le_exp (1 : ℝ)]
   calc
     _ ≤ (Real.exp 1) ^ d := pow_le_pow_left₀ (by norm_num) htwo d
-    _ = Real.exp d := by rw [← Real.exp_nat_mul, mul_one]
+    _ = Real.exp d := by rw [← Real.exp_natCast_mul, mul_one]
     _ ≤ _ := Real.exp_le_exp.mpr hd
 
 theorem exp_neg_nat_mul_le_inverse_pow (N d : ℕ) (hN : 0 < N) {p : ℝ} (hd : (d : ℝ) ≤ p) :
@@ -103,7 +103,7 @@ theorem exp_neg_nat_mul_le_inverse_pow (N d : ℕ) (hN : 0 < N) {p : ℝ} (hd : 
   have hpow : (N : ℝ) ^ d ≤ Real.exp ((N : ℝ) * p) := by
     calc
       _ ≤ (Real.exp N) ^ d := pow_le_pow_left₀ (Nat.cast_nonneg N) hbase d
-      _ = Real.exp ((d : ℝ) * N) := (Real.exp_nat_mul _ _).symm
+      _ = Real.exp ((d : ℝ) * N) := (Real.exp_natCast_mul _ _).symm
       _ ≤ _ := Real.exp_le_exp.mpr (by nlinarith [show (0 : ℝ) ≤ N from Nat.cast_nonneg N])
   have hn : (0 : ℝ) < N := by exact_mod_cast hN
   have hi := one_div_le_one_div_of_le (pow_pos hn d) hpow
@@ -124,7 +124,7 @@ theorem retained_exponential_weight (d : ℕ) {p r : ℝ} (hd : (d : ℝ) ≤ p)
     calc
       _ = (Real.exp (-r) ^ 2 / Real.exp (p + 1) ^ 2) / 2 := by ring
       _ = Real.exp (2 * (-r) - 2 * (p + 1)) / 2 := by
-        rw [← Real.exp_nat_mul, ← Real.exp_nat_mul, ← Real.exp_sub]
+        rw [← Real.exp_natCast_mul, ← Real.exp_natCast_mul, ← Real.exp_sub]
         norm_num
       _ = (Real.exp 4 * Real.exp (-L)) / 2 := by
         rw [← Real.exp_add]
@@ -166,7 +166,7 @@ theorem box_detection_exponential_product (s a b c d : ℕ) {p : ℝ} (hd : (d :
         Real.exp (-(boxRetainedBudget a p + p)) ^ (s + 1) *
         Real.exp (-((boxInductionInputBudget a b p + c) ^ c)) ^ (2 ^ (s + 1)) *
         Real.exp (-boxRetainedBudget a p) := by
-      simp only [← Real.exp_nat_mul, ← Real.exp_add]
+      simp only [← Real.exp_natCast_mul, ← Real.exp_add]
       congr 1
       unfold boxDetectionStepBudget
       ring

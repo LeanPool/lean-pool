@@ -29,7 +29,7 @@ laws give exact fresh increment moments and independence from its past. -/
 theorem native_scalar_brownian_cell {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     (W : ℝ≥0 → Ω → ℝ) (B : IsPreBrownianReal W P) {s t : ℝ≥0}
     (st : s ≤ t) :
-    IndepFun (fun ω (r : Iic s) => W r.1 ω) (fun ω => W t ω - W s ω) P ∧
+    IndepFun (fun ω (r : Iic s) => W r.val ω) (fun ω => W t ω - W s ω) P ∧
       Integrable (fun ω => W t ω - W s ω) P ∧
         Integrable (fun ω => (W t ω - W s ω) ^ 2) P ∧
           (∫ ω, (W t ω - W s ω) ∂P) = 0 ∧ (∫ ω, (W t ω - W s ω) ^ 2 ∂P) = (t : ℝ) - (s : ℝ) := by
@@ -86,7 +86,7 @@ theorem native_timed_signed_hessian_of_original_brownian {Ω E : Type*} [M : Mea
     native_driver_enlarged_fresh P Y V s t Ym Wm initial paths (fun i => (data i).1)
   have ambient : nativeDriverPastSigma Y V s ≤ M :=
     (Ym.prodMk
-        (Measurable.of_eval fun i => Measurable.of_eval fun r : Iic s => Wm i r.1)).comap_le
+        (Measurable.of_eval fun i => Measurable.of_eval fun r : Iic s => Wm i r.val)).comap_le
   exact
     native_timed_signed_hessian_of_adapted_driver P F (hF.trans ambient) d m W s t A σ C
       coefMeas coefBound (fun i => (Wm i t).sub (Wm i s))

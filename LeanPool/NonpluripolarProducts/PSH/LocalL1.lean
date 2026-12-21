@@ -89,8 +89,8 @@ theorem tendsto_localL1_iInf {I : Type*} [Preorder I] [IsDirectedOrder I] [Nonem
       ((hu i).disc.ne_top x hxU)
   obtain ⟨a, ha, heq⟩ := exists_monotone_subfamily_iInf
     (fun i (x : U) ↦ u i x)
-    (fun i ↦ upperSemicontinuousOn_iff_restrict.mpr (hu i).disc.upperSemicontinuousOn)
-    (fun x ↦ hanti x.1 x.2)
+    (fun i ↦ upperSemicontinuous_restrict_iff.mpr (hu i).disc.upperSemicontinuousOn)
+    (fun x ↦ hanti x.val x.property)
   have hseq : Tendsto (fun n ↦ ∫ x in K, ‖(u (a n) x).toReal - (v x).toReal‖ ∂μ)
       atTop (𝓝 0) := by
     have hlim : ∀ᵐ x ∂μ.restrict K, Tendsto

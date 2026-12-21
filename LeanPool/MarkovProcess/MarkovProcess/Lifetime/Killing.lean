@@ -35,7 +35,7 @@ def killAt (T : NNReal) (ω : LifetimePath α) : LifetimePath α where
   livePath := fun t ↦ ω.livePath ⟨t, lt_of_lt_of_le t.property (min_le_left _ _)⟩
   continuous_livePath := by
     apply ω.continuous_livePath.comp
-    exact continuous_subtype_val.subtype_mk _
+    exact continuous_subtypeVal.subtype_mk _
 
 @[simp]
 theorem lifetime_killAt (T : NNReal) (ω : LifetimePath α) :

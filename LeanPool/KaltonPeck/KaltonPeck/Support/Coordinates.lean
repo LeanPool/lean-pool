@@ -1524,7 +1524,7 @@ theorem canonicalKaltonPeckBanach :
           _ = ε := by ring
     have hsection (x : L2) (hx : Set.Finite {n | x n ≠ 0}) :
         canonicalSection x ∈ D := by
-      change IsFiniteCoordinatePair (canonicalSection x).1
+      change IsFiniteCoordinatePair (canonicalSection x).val
       change Set.Finite {n | centralizer (fun n ↦ x n) n ≠ 0} ∧
         Set.Finite {n | x n ≠ 0}
       refine ⟨hx.subset ?_, hx⟩

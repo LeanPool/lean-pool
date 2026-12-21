@@ -95,7 +95,7 @@ theorem booleanPolynomial_eq_sum_homogeneous {n d : ℕ} (f : BooleanPolynomial 
   classical
   apply MonoidAlgebra.ext
   ext T
-  simp only [MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply,
+  simp only [MonoidAlgebra.coeff_sum, sum_apply,
     homogeneousPolynomial_coeff, homogeneousComponent_coefficient]
   rw [Finset.sum_ite_eq]
   by_cases hT : T.toFinset.card ≤ d

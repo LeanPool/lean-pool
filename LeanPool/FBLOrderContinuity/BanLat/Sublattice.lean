@@ -68,11 +68,11 @@ protected theorem smul_mem (c : ℝ) {x : X} (hx : x ∈ Y) :
 
 /-- A vector sublattice inherits supremum from its ambient vector lattice. -/
 instance instSupCoe : Max Y where
-  max x y := ⟨x ⊔ y, Y.sup_mem x.2 y.2⟩
+  max x y := ⟨x ⊔ y, Y.sup_mem x.property y.property⟩
 
 /-- A vector sublattice inherits infimum from its ambient vector lattice. -/
 instance instInfCoe : Min Y where
-  min x y := ⟨x ⊓ y, Y.inf_mem x.2 y.2⟩
+  min x y := ⟨x ⊓ y, Y.inf_mem x.property y.property⟩
 
 /-- Suprema in a vector sublattice are computed in the ambient vector lattice. -/
 @[simp, norm_cast]

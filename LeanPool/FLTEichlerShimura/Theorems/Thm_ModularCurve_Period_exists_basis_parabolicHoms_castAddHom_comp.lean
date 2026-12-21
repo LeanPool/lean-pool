@@ -424,7 +424,7 @@ private theorem coord_bijective (hg : Subgroup.closure (Set.range g) = ⊤)
       →+ A))) := by
   constructor
   · intro φ ψ h
-    exact Subtype.ext (ev_injective g hg (Λ_injective g hA (ev_perp g φ.2) (ev_perp g ψ.2) h))
+    exact Subtype.ext (ev_injective g hg (Λ_injective g hA (ev_perp g φ.property) (ev_perp g ψ.property) h))
   · intro y
     obtain ⟨z, hz, hy⟩ := Λ_surjective g y
     exact ⟨⟨liftHom g hg z hz, liftHom_mem g hg hz⟩, by simp only [ev_liftHom]; exact hy⟩
@@ -497,11 +497,11 @@ private theorem coordK_bijective (hg : Subgroup.closure (Set.range g) = ⊤) (K 
   have hb := coord_bijective g hg (field_tf K)
   refine ⟨fun φ ψ h => ?_, fun y => ?_⟩
   · have key := @hb.1
-      ⟨(φ : Additive Γ →+ K), (mem_parabolicHoms_iff _).2 ((mem_parabolicHoms_iff _).1 φ.2)⟩
-      ⟨(ψ : Additive Γ →+ K), (mem_parabolicHoms_iff _).2 ((mem_parabolicHoms_iff _).1 ψ.2)⟩ h
+      ⟨(φ : Additive Γ →+ K), (mem_parabolicHoms_iff _).2 ((mem_parabolicHoms_iff _).1 φ.property)⟩
+      ⟨(ψ : Additive Γ →+ K), (mem_parabolicHoms_iff _).2 ((mem_parabolicHoms_iff _).1 ψ.property)⟩ h
     exact Subtype.ext (congrArg Subtype.val key)
   · obtain ⟨φ, hφ⟩ := hb.2 y
-    exact ⟨⟨(φ : Additive Γ →+ K), (mem_parabolicHoms_iff _).2 ((mem_parabolicHoms_iff _).1 φ.2)⟩,
+    exact ⟨⟨(φ : Additive Γ →+ K), (mem_parabolicHoms_iff _).2 ((mem_parabolicHoms_iff _).1 φ.property)⟩,
       hφ⟩
 
 private noncomputable def coordK (hg : Subgroup.closure (Set.range g) = ⊤) (K : Type*) [Field K]
@@ -532,7 +532,7 @@ private theorem main (Γ : Subgroup SL(2, ℤ)) [Γ.FiniteIndex] :
   have hmem : (Int.castAddHom K).comp
       ((Module.Basis.ofEquivFun (coordZ g hg) i : ModularCurve.Period.parabolicHoms ℤ Γ ℤ) :
         Additive Γ →+ ℤ) ∈ ModularCurve.Period.parabolicHoms K Γ K :=
-    castAddHom_comp_mem K (Module.Basis.ofEquivFun (coordZ g hg) i).2
+    castAddHom_comp_mem K (Module.Basis.ofEquivFun (coordZ g hg) i).property
   have hcoord : coordK g hg K ⟨_, hmem⟩ = Pi.single i 1 := by
     funext k
     rw [coordK_apply]

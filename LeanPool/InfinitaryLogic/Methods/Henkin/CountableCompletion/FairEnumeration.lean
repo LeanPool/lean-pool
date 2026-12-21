@@ -311,57 +311,57 @@ private theorem spec_negIInf (acc : SetIn P) (φs : ℕ → L[[ℕ]].Sentenceω)
     (hU : ((BoundedFormulaω.iInf φs).not) ∈ U) (idx : ℕ)
     (hmem : (BoundedFormulaω.iInf φs).not ∈ acc.val) :
     ∃ k, (φs k).not ∈ (process acc (.decompose ⟨(BoundedFormulaω.iInf φs).not, hU⟩ idx)).val := by
-  change ∃ k, (φs k).not ∈ (processDecompose acc ⟨(BoundedFormulaω.iInf φs).not, hU⟩ idx).1
+  change ∃ k, (φs k).not ∈ (processDecompose acc ⟨(BoundedFormulaω.iInf φs).not, hU⟩ idx).val
   simp only [processDecompose, dite_eq_left hmem]
   exact ⟨_, Set.mem_union_right _ rfl⟩
 
 private theorem spec_iSup (acc : SetIn P) (φs : ℕ → L[[ℕ]].Sentenceω)
-    (hU : (BoundedFormulaω.iSup φs) ∈ U) (idx : ℕ) (hmem : BoundedFormulaω.iSup φs ∈ acc.1) :
-    ∃ k, φs k ∈ (process acc (.decompose ⟨BoundedFormulaω.iSup φs, hU⟩ idx)).1 := by
-  change ∃ k, φs k ∈ (processDecompose acc ⟨BoundedFormulaω.iSup φs, hU⟩ idx).1
+    (hU : (BoundedFormulaω.iSup φs) ∈ U) (idx : ℕ) (hmem : BoundedFormulaω.iSup φs ∈ acc.val) :
+    ∃ k, φs k ∈ (process acc (.decompose ⟨BoundedFormulaω.iSup φs, hU⟩ idx)).val := by
+  change ∃ k, φs k ∈ (processDecompose acc ⟨BoundedFormulaω.iSup φs, hU⟩ idx).val
   simp only [processDecompose, dite_eq_left hmem]
   exact ⟨_, Set.mem_union_right _ rfl⟩
 
 private theorem spec_negISup (acc : SetIn P) (φs : ℕ → L[[ℕ]].Sentenceω)
     (hU : ((BoundedFormulaω.iSup φs).not) ∈ U) (idx : ℕ)
-    (hmem : (BoundedFormulaω.iSup φs).not ∈ acc.1) :
-    (φs idx).not ∈ (process acc (.decompose ⟨(BoundedFormulaω.iSup φs).not, hU⟩ idx)).1 := by
-  change (φs idx).not ∈ (processDecompose acc ⟨(BoundedFormulaω.iSup φs).not, hU⟩ idx).1
+    (hmem : (BoundedFormulaω.iSup φs).not ∈ acc.val) :
+    (φs idx).not ∈ (process acc (.decompose ⟨(BoundedFormulaω.iSup φs).not, hU⟩ idx)).val := by
+  change (φs idx).not ∈ (processDecompose acc ⟨(BoundedFormulaω.iSup φs).not, hU⟩ idx).val
   simp only [processDecompose, dite_eq_left hmem]
   exact Set.mem_union_right _ rfl
 
 private theorem spec_allInst (acc : SetIn P) (φ : L[[ℕ]].BoundedFormulaω Empty 1)
-    (hU : (φ.all) ∈ U) (idx : ℕ) (hmem : φ.all ∈ acc.1) :
-    instConst idx φ ∈ (process acc (.decompose ⟨φ.all, hU⟩ idx)).1 := by
-  change instConst idx φ ∈ (processDecompose acc ⟨φ.all, hU⟩ idx).1
+    (hU : (φ.all) ∈ U) (idx : ℕ) (hmem : φ.all ∈ acc.val) :
+    instConst idx φ ∈ (process acc (.decompose ⟨φ.all, hU⟩ idx)).val := by
+  change instConst idx φ ∈ (processDecompose acc ⟨φ.all, hU⟩ idx).val
   simp only [processDecompose, dite_eq_left hmem]
   exact Set.mem_union_right _ rfl
 
 private theorem spec_negAll (acc : SetIn P) (φ : L[[ℕ]].BoundedFormulaω Empty 1)
-    (hU : (φ.all.not) ∈ U) (idx : ℕ) (hmem : φ.all.not ∈ acc.1) :
-    ∃ c, (instConst c φ).not ∈ (process acc (.decompose ⟨φ.all.not, hU⟩ idx)).1 := by
-  change ∃ c, (instConst c φ).not ∈ (processDecompose acc ⟨φ.all.not, hU⟩ idx).1
+    (hU : (φ.all.not) ∈ U) (idx : ℕ) (hmem : φ.all.not ∈ acc.val) :
+    ∃ c, (instConst c φ).not ∈ (process acc (.decompose ⟨φ.all.not, hU⟩ idx)).val := by
+  change ∃ c, (instConst c φ).not ∈ (processDecompose acc ⟨φ.all.not, hU⟩ idx).val
   simp only [processDecompose, dite_eq_left hmem]
   exact ⟨_, Set.mem_union_right _ rfl⟩
 
 private theorem spec_eqRefl (acc : SetIn P) (c : ℕ) :
-    constEq c c ∈ (process acc (.eqRefl c)).1 := Set.mem_union_right _ rfl
+    constEq c c ∈ (process acc (.eqRefl c)).val := Set.mem_union_right _ rfl
 
-private theorem spec_eqSymm (acc : SetIn P) (a b : ℕ) (hmem : constEq a b ∈ acc.1) :
-    constEq b a ∈ (process acc (.eqSymm a b)).1 := by
+private theorem spec_eqSymm (acc : SetIn P) (a b : ℕ) (hmem : constEq a b ∈ acc.val) :
+    constEq b a ∈ (process acc (.eqSymm a b)).val := by
   simp only [process, dite_eq_left hmem]; exact Set.mem_union_right _ rfl
 
 private theorem spec_eqTrans (acc : SetIn P) (a b d : ℕ)
-    (h1 : constEq a b ∈ acc.1) (h2 : constEq b d ∈ acc.1) :
-    constEq a d ∈ (process acc (.eqTrans a b d)).1 := by
-  simp only [process, dite_eq_left (⟨h1, h2⟩ : constEq a b ∈ acc.1 ∧ constEq b d ∈ acc.1)]
+    (h1 : constEq a b ∈ acc.val) (h2 : constEq b d ∈ acc.val) :
+    constEq a d ∈ (process acc (.eqTrans a b d)).val := by
+  simp only [process, dite_eq_left (⟨h1, h2⟩ : constEq a b ∈ acc.val ∧ constEq b d ∈ acc.val)]
   exact Set.mem_union_right _ rfl
 
 private theorem spec_relCongr
     (acc : SetIn P) (l : ℕ) (R : L.Relations l) (g : Fin l → ℕ) (i : Fin l)
-    (b : ℕ) (h1 : relInst R g ∈ acc.1) (h2 : constEq (g i) b ∈ acc.1) :
-    relInst R (Function.update g i b) ∈ (process acc (.relCongr l R g i b)).1 := by
-  simp only [process, dite_eq_left (⟨h1, h2⟩ : relInst R g ∈ acc.1 ∧ constEq (g i) b ∈ acc.1)]
+    (b : ℕ) (h1 : relInst R g ∈ acc.val) (h2 : constEq (g i) b ∈ acc.val) :
+    relInst R (Function.update g i b) ∈ (process acc (.relCongr l R g i b)).val := by
+  simp only [process, dite_eq_left (⟨h1, h2⟩ : relInst R g ∈ acc.val ∧ constEq (g i) b ∈ acc.val)]
   exact Set.mem_union_right _ rfl
 
 /-! ## The limit is Henkin-complete -/
@@ -374,7 +374,7 @@ include he
 then `target ∈ S*`. -/
 private theorem mem_Sstar_of_fires {member target : L[[ℕ]].Sentenceω} (r : Request U)
     (hmem : member ∈ Sstar e S₀)
-    (hspec : ∀ acc : SetIn P, member ∈ acc.1 → target ∈ (process acc r).1) :
+    (hspec : ∀ acc : SetIn P, member ∈ acc.val → target ∈ (process acc r).val) :
     target ∈ Sstar e S₀ := by
   obtain ⟨m, hm⟩ := (mem_Sstar_iff e S₀).mp hmem
   obtain ⟨n, _, acc, hacc, hout⟩ := request_fires_after e he S₀ r m
@@ -383,8 +383,8 @@ private theorem mem_Sstar_of_fires {member target : L[[ℕ]].Sentenceω} (r : Re
 /-- Disjunctive variant (for branching fields). -/
 private theorem or_mem_Sstar_of_fires {member t₁ t₂ : L[[ℕ]].Sentenceω} (r : Request U)
     (hmem : member ∈ Sstar e S₀)
-    (hspec : ∀ acc : SetIn P, member ∈ acc.1 →
-      t₁ ∈ (process acc r).1 ∨ t₂ ∈ (process acc r).1) :
+    (hspec : ∀ acc : SetIn P, member ∈ acc.val →
+      t₁ ∈ (process acc r).val ∨ t₂ ∈ (process acc r).val) :
     t₁ ∈ Sstar e S₀ ∨ t₂ ∈ Sstar e S₀ := by
   obtain ⟨m, hm⟩ := (mem_Sstar_iff e S₀).mp hmem
   obtain ⟨n, _, acc, hacc, hout⟩ := request_fires_after e he S₀ r m
@@ -395,7 +395,7 @@ private theorem or_mem_Sstar_of_fires {member t₁ t₂ : L[[ℕ]].Sentenceω} (
 /-- Existential variant (for witness fields). -/
 private theorem exists_mem_Sstar_of_fires {member : L[[ℕ]].Sentenceω} {α : Sort*}
     {motive : α → L[[ℕ]].Sentenceω} (r : Request U) (hmem : member ∈ Sstar e S₀)
-    (hspec : ∀ acc : SetIn P, member ∈ acc.1 → ∃ a, motive a ∈ (process acc r).1) :
+    (hspec : ∀ acc : SetIn P, member ∈ acc.val → ∃ a, motive a ∈ (process acc r).val) :
     ∃ a, motive a ∈ Sstar e S₀ := by
   obtain ⟨m, hm⟩ := (mem_Sstar_iff e S₀).mp hmem
   obtain ⟨n, _, acc, hacc, hout⟩ := request_fires_after e he S₀ r m
@@ -404,14 +404,14 @@ private theorem exists_mem_Sstar_of_fires {member : L[[ℕ]].Sentenceω} {α : S
 
 /-- Unconditional variant (for reflexivity, which has no trigger). -/
 private theorem mem_Sstar_of_fires_uncond {target : L[[ℕ]].Sentenceω} (r : Request U)
-    (hspec : ∀ acc : SetIn P, target ∈ (process acc r).1) : target ∈ Sstar e S₀ := by
+    (hspec : ∀ acc : SetIn P, target ∈ (process acc r).val) : target ∈ Sstar e S₀ := by
   obtain ⟨n, _, acc, _, hout⟩ := request_fires_after e he S₀ r 0
   exact (mem_Sstar_iff e S₀).mpr ⟨n + 1, hout (hspec acc)⟩
 
 /-- Two-premise variant (for transitivity / relation congruence). -/
 private theorem mem_Sstar_of_fires₂ {m₁ m₂ target : L[[ℕ]].Sentenceω} (r : Request U)
     (h₁ : m₁ ∈ Sstar e S₀) (h₂ : m₂ ∈ Sstar e S₀)
-    (hspec : ∀ acc : SetIn P, m₁ ∈ acc.1 → m₂ ∈ acc.1 → target ∈ (process acc r).1) :
+    (hspec : ∀ acc : SetIn P, m₁ ∈ acc.val → m₂ ∈ acc.val → target ∈ (process acc r).val) :
     target ∈ Sstar e S₀ := by
   obtain ⟨n₁, hn₁⟩ := (mem_Sstar_iff e S₀).mp h₁
   obtain ⟨n₂, hn₂⟩ := (mem_Sstar_iff e S₀).mp h₂
@@ -426,12 +426,12 @@ private theorem henkinComplete_Sstar : HenkinComplete U (Sstar e S₀) where
   no_falsum := by
     intro hf
     obtain ⟨n, hn⟩ := (mem_Sstar_iff e S₀).mp hf
-    exact P.C0_no_falsum _ (stage e S₀ n).2 hn
+    exact P.C0_no_falsum _ (stage e S₀ n).property hn
   no_contradiction φ := by
     rintro ⟨h₁, h₂⟩
     obtain ⟨m₁, hm₁⟩ := (mem_Sstar_iff e S₀).mp h₁
     obtain ⟨m₂, hm₂⟩ := (mem_Sstar_iff e S₀).mp h₂
-    exact P.C0_no_contradiction _ (stage e S₀ (max m₁ m₂)).2 φ
+    exact P.C0_no_contradiction _ (stage e S₀ (max m₁ m₂)).property φ
       ⟨stage_mono e S₀ (le_max_left m₁ m₂) hm₁, stage_mono e S₀ (le_max_right m₁ m₂) hm₂⟩
   imp φ ψ h :=
     or_mem_Sstar_of_fires e he S₀ (.impC1 ⟨φ.imp ψ, Sstar_subset_U e S₀ h⟩) h
@@ -481,7 +481,7 @@ U` (over a countable `U` and countable relation symbols) extends to a Henkin-com
 inside `U`. -/
 theorem exists_henkinComplete [Countable U] [Countable (Σ l, L.Relations l)] :
     ∃ Sstar : Set L[[ℕ]].Sentenceω,
-      S₀.1 ⊆ Sstar ∧ Sstar ⊆ U ∧ HenkinComplete U Sstar := by
+      S₀.val ⊆ Sstar ∧ Sstar ⊆ U ∧ HenkinComplete U Sstar := by
   have : Nonempty (Request U) := ⟨.eqRefl 0⟩
   obtain ⟨e', he'⟩ := exists_surjective_nat (Request U)
   exact ⟨Sstar e' S₀, subset_Sstar e' S₀, Sstar_subset_U e' S₀,

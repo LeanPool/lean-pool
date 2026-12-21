@@ -75,7 +75,7 @@ lemma listInv_remOf (P : List (Fin n)) (hP : P.Nodup) :
   refine ⟨List.Nodup.map Fin.val_injective hP, remOf_nodup n _, ?_, ?_, ?_⟩
   · intro v hv
     obtain ⟨x, -, rfl⟩ := List.mem_map.1 hv
-    exact x.2
+    exact x.isLt
   · intro v hv
     exact (mem_remOf.1 hv).1
   · intro v hv
@@ -125,7 +125,7 @@ theorem pickAt_spec (P : List (Fin n)) (hP : P.Nodup) (hlt : P.length < n) :
   have hrem : remOf n (P.map Fin.val) ≠ [] := by
     intro h
     have hxm : x.val ∈ remOf n (P.map Fin.val) := by
-      refine mem_remOf.2 ⟨x.2, fun hm => hx ?_⟩
+      refine mem_remOf.2 ⟨x.isLt, fun hm => hx ?_⟩
       obtain ⟨y, hy, hyx⟩ := List.mem_map.1 hm
       rwa [← Fin.ext hyx]
     rw [h] at hxm
@@ -200,7 +200,7 @@ lemma regreedy_inv (pref : List (Fin n)) (hnd : pref.Nodup)
       have hrem : remOf a.length (P.map Fin.val) ≠ [] := by
         intro h
         have hwm : w.val ∈ remOf a.length (P.map Fin.val) := by
-          refine mem_remOf.2 ⟨by rw [ha]; exact w.2, fun hm => hwP ?_⟩
+          refine mem_remOf.2 ⟨by rw [ha]; exact w.isLt, fun hm => hwP ?_⟩
           obtain ⟨y, hy, hyw⟩ := List.mem_map.1 hm
           rwa [← Fin.ext hyw]
         rw [h] at hwm

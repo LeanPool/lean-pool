@@ -183,7 +183,7 @@ theorem card_liftedSupport_le_pow_dim [Fact p.Prime]
     {K : Φ.flag.Node → ℕ} (hK : Φ.IsKBounded K) (x : Φ.flag.Node) :
     (Φ.liftedSupport x).card ≤ (2 * K x + 1) ^ d :=
   (Φ.card_liftedSupport_le hK x).trans
-    (pow_le_pow_right' (by omega) (Φ.representation.rank_le x))
+    (pow_le_pow_right (by omega) (Φ.representation.rank_le x))
 
 /-- Gap cleanup of all local atoms, before rebuilding the active polytopes.
 Its loss bound counts only the original lifted supports. The theorem applies

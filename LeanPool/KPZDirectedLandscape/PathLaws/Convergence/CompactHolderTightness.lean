@@ -58,12 +58,12 @@ theorem isCompact_modulus_set {K : Type*} [MetricSpace K] [CompactSpace K]
     simp only [Real.dist_eq, sub_zero] at ht
     linarith only [ht, hf.1, hf', hm]
   -- The uniformly vanishing modulus yields equicontinuity.
-  have hequi : UniformEquicontinuous (fun f : A => (f.1 : K → ℝ)) := by
+  have hequi : UniformEquicontinuous (fun f : A => (f.val : K → ℝ)) := by
     rw [Metric.uniformEquicontinuous_iff]
     intro ε hε
     by_cases hzero : L = 0
     · refine ⟨1, zero_lt_one, fun x y _ f => ?_⟩
-      have h := f.2.2 x y
+      have h := f.property.2 x y
       rw [hzero, zero_mul] at h
       exact lt_of_le_of_lt h hε
     · have hpos : 0 < L := lt_of_le_of_ne hL (Ne.symm hzero)
@@ -71,7 +71,7 @@ theorem isCompact_modulus_set {K : Type*} [MetricSpace K] [CompactSpace K]
       refine ⟨δ, hδ, fun x y hxy f => ?_⟩
       have hm := mul_lt_mul_of_pos_left (hδprop x y hxy) hpos
       rw [mul_div_cancel₀ _ hzero] at hm
-      exact (f.2.2 x y).trans_lt hm
+      exact (f.property.2 x y).trans_lt hm
   -- Apply Arzelà–Ascoli to bounded continuous maps and transfer back.
   let T : Set (K →ᵇ ℝ) := BoundedContinuousFunction.toContinuousMap ⁻¹' A
   have hto : Continuous (BoundedContinuousFunction.toContinuousMap : (K →ᵇ ℝ) → C(K, ℝ)) :=
@@ -80,7 +80,7 @@ theorem isCompact_modulus_set {K : Type*} [MetricSpace K] [CompactSpace K]
     BoundedContinuousFunction.arzela_ascoli₂ (Icc (-B) B) isCompact_Icc T
       (hclosed.preimage hto)
       (fun f x hf => abs_le.mp (hbound f.toContinuousMap hf x))
-      (hequi.equicontinuous.comp (fun f : T => (⟨f.1.toContinuousMap, f.2⟩ : A)))
+      (hequi.equicontinuous.comp (fun f : T => (⟨f.val.toContinuousMap, f.property⟩ : A)))
   have himage : BoundedContinuousFunction.toContinuousMap '' T = A := by
     apply Subset.antisymm (image_preimage_subset _ _)
     intro f hf

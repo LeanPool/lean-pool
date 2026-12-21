@@ -114,7 +114,7 @@ lemma rightCombTree_leaves_length {n : ℕ} (hn : 1 ≤ n) :
 
 /-- Each Cantor point matches exactly one of the listed prefixes. -/
 def IsCompleteCode (A : List (List Bool)) : Prop :=
-  ∀ ξ : Cantor, ∃! i : Fin A.length, matchPrefix (A[i.1]'i.2) ξ ≠ none
+  ∀ ξ : Cantor, ∃! i : Fin A.length, matchPrefix (A[i.val]'i.isLt) ξ ≠ none
 
 lemma isCompleteCode_leaves (t : BinTree) : IsCompleteCode t.leaves := by
   induction t with
@@ -125,7 +125,7 @@ lemma isCompleteCode_leaves (t : BinTree) : IsCompleteCode t.leaves := by
       simp [matchPrefix]
     · intro j _
       apply Fin.ext
-      have hlt := j.2
+      have hlt := j.isLt
       simp [BinTree.leaves] at hlt
       omega
   | node l r ihl ihr =>
@@ -133,54 +133,54 @@ lemma isCompleteCode_leaves (t : BinTree) : IsCompleteCode t.leaves := by
     cases h0 : ξ 0
     · obtain ⟨i₀, hi₀, huniq⟩ := ihl (btail ξ)
       let idx : Fin (BinTree.node l r).leaves.length :=
-        ⟨i₀.1, by simp [BinTree.leaves]; omega⟩
-      have hget : (BinTree.node l r).leaves[idx.1]'idx.2 = false :: (l.leaves[i₀.1]'i₀.2) :=
-        BinTree.getElem_leaves_node_left l r i₀.2 idx.2
+        ⟨i₀.val, by simp [BinTree.leaves]; omega⟩
+      have hget : (BinTree.node l r).leaves[idx.val]'idx.isLt = false :: (l.leaves[i₀.val]'i₀.isLt) :=
+        BinTree.getElem_leaves_node_left l r i₀.isLt idx.isLt
       refine ⟨idx, ?_, ?_⟩
-      · change matchPrefix ((BinTree.node l r).leaves[idx.1]'idx.2) ξ ≠ none
+      · change matchPrefix ((BinTree.node l r).leaves[idx.val]'idx.isLt) ξ ≠ none
         rw [hget]
         simp [matchPrefix, h0, hi₀]
       · intro j hj
-        change matchPrefix ((BinTree.node l r).leaves[j.1]'j.2) ξ ≠ none at hj
-        by_cases hj_lt : j.1 < l.leaves.length
-        · rw [BinTree.getElem_leaves_node_left l r hj_lt j.2] at hj
+        change matchPrefix ((BinTree.node l r).leaves[j.val]'j.isLt) ξ ≠ none at hj
+        by_cases hj_lt : j.val < l.leaves.length
+        · rw [BinTree.getElem_leaves_node_left l r hj_lt j.isLt] at hj
           simp only [matchPrefix, h0, BEq.rfl, ↓reduceIte] at hj
-          have heq := huniq ⟨j.1, hj_lt⟩ hj
+          have heq := huniq ⟨j.val, hj_lt⟩ hj
           exact Fin.ext (by dsimp only [idx]; rw [← heq])
-        · rw [BinTree.getElem_leaves_node_right l r (Nat.le_of_not_lt hj_lt) j.2] at hj
+        · rw [BinTree.getElem_leaves_node_right l r (Nat.le_of_not_lt hj_lt) j.isLt] at hj
           simp [matchPrefix, h0] at hj
     · obtain ⟨i₁, hi₁, huniq⟩ := ihr (btail ξ)
       let idx : Fin (BinTree.node l r).leaves.length :=
-        ⟨l.leaves.length + i₁.1, by simp [BinTree.leaves]⟩
-      have hget : (BinTree.node l r).leaves[idx.1]'idx.2 = true :: (r.leaves[i₁.1]'i₁.2) := by
-        rw [BinTree.getElem_leaves_node_right l r (Nat.le_add_right _ _) idx.2]
+        ⟨l.leaves.length + i₁.val, by simp [BinTree.leaves]⟩
+      have hget : (BinTree.node l r).leaves[idx.val]'idx.isLt = true :: (r.leaves[i₁.val]'i₁.isLt) := by
+        rw [BinTree.getElem_leaves_node_right l r (Nat.le_add_right _ _) idx.isLt]
         congr 1
-        exact getElem_congr_idx r.leaves (Nat.add_sub_cancel_left _ _) _ i₁.2
+        exact getElem_congr_idx r.leaves (Nat.add_sub_cancel_left _ _) _ i₁.isLt
       refine ⟨idx, ?_, ?_⟩
-      · change matchPrefix ((BinTree.node l r).leaves[idx.1]'idx.2) ξ ≠ none
+      · change matchPrefix ((BinTree.node l r).leaves[idx.val]'idx.isLt) ξ ≠ none
         rw [hget]
         simp [matchPrefix, h0, hi₁]
       · intro j hj
-        change matchPrefix ((BinTree.node l r).leaves[j.1]'j.2) ξ ≠ none at hj
-        by_cases hj_lt : j.1 < l.leaves.length
-        · rw [BinTree.getElem_leaves_node_left l r hj_lt j.2] at hj
+        change matchPrefix ((BinTree.node l r).leaves[j.val]'j.isLt) ξ ≠ none at hj
+        by_cases hj_lt : j.val < l.leaves.length
+        · rw [BinTree.getElem_leaves_node_left l r hj_lt j.isLt] at hj
           simp [matchPrefix, h0] at hj
-        · have hj_ge : l.leaves.length ≤ j.1 := Nat.le_of_not_lt hj_lt
-          have hj_lt_r : j.1 - l.leaves.length < r.leaves.length := by
-            have htot := j.2; simp [BinTree.leaves] at htot; omega
-          rw [BinTree.getElem_leaves_node_right l r hj_ge j.2] at hj
+        · have hj_ge : l.leaves.length ≤ j.val := Nat.le_of_not_lt hj_lt
+          have hj_lt_r : j.val - l.leaves.length < r.leaves.length := by
+            have htot := j.isLt; simp [BinTree.leaves] at htot; omega
+          rw [BinTree.getElem_leaves_node_right l r hj_ge j.isLt] at hj
           simp only [matchPrefix, h0, BEq.rfl, ↓reduceIte] at hj
-          have heq := huniq ⟨j.1 - l.leaves.length, hj_lt_r⟩ hj
-          have hval : j.1 - l.leaves.length = i₁.1 := congrArg Fin.val heq
+          have heq := huniq ⟨j.val - l.leaves.length, hj_lt_r⟩ hj
+          have hval : j.val - l.leaves.length = i₁.val := congrArg Fin.val heq
           apply Fin.ext
-          change j.1 = l.leaves.length + i₁.1
+          change j.val = l.leaves.length + i₁.val
           omega
 
 /-- Apply the bijection of leaves of two prefix codes, preserving the associated tails. -/
 noncomputable def mkVFun (A B : List (List Bool)) (hA : IsCompleteCode A)
     (hLen : A.length = B.length) (ξ : Cantor) : Cantor :=
   let i : Fin A.length := Classical.choose (hA ξ).exists
-  prepend (B[i.1]'(hLen ▸ i.2)) (dropPrefixN (A[i.1]'i.2).length ξ)
+  prepend (B[i.val]'(hLen ▸ i.isLt)) (dropPrefixN (A[i.val]'i.isLt).length ξ)
 
 lemma mkVFun_prepend (A B : List (List Bool)) (hA : IsCompleteCode A)
     (hLen : A.length = B.length) (k : ℕ) (hk : k < A.length) (η : Cantor) :
@@ -190,7 +190,7 @@ lemma mkVFun_prepend (A B : List (List Bool)) (hA : IsCompleteCode A)
   have hmatch : matchPrefix (A[k]'hk) ξ ≠ none := by simp [ξ]
   have hi_eq : Classical.choose (hA ξ).exists = ⟨k, hk⟩ :=
     (hA ξ).unique (Classical.choose_spec (hA ξ).exists) hmatch
-  have hval : (Classical.choose (hA ξ).exists).1 = k := congrArg Fin.val hi_eq
+  have hval : (Classical.choose (hA ξ).exists).val = k := congrArg Fin.val hi_eq
   simp only [ξ, hval, dropPrefixN_prepend]
 
 /-- The Thompson permutation corresponding to a bijection of two tree leaf lists. -/
@@ -201,50 +201,50 @@ noncomputable def mkV (A B : List (List Bool)) (hA : IsCompleteCode A) (hB : IsC
     invFun := mkVFun B A hB hLen.symm
     left_inv := fun ξ => by
       let i : Fin A.length := Classical.choose (hA ξ).exists
-      have hi : matchPrefix (A[i.1]'i.2) ξ ≠ none := Classical.choose_spec (hA ξ).exists
-      have hξ : prepend (A[i.1]'i.2) (dropPrefixN (A[i.1]'i.2).length ξ) = ξ :=
+      have hi : matchPrefix (A[i.val]'i.isLt) ξ ≠ none := Classical.choose_spec (hA ξ).exists
+      have hξ : prepend (A[i.val]'i.isLt) (dropPrefixN (A[i.val]'i.isLt).length ξ) = ξ :=
         matchPrefix_eq_some_dropPrefixN hi
       conv_lhs => rw [← hξ]
-      rw [mkVFun_prepend A B hA hLen i.1 i.2, mkVFun_prepend B A hB hLen.symm i.1 (hLen ▸ i.2)]
+      rw [mkVFun_prepend A B hA hLen i.val i.isLt, mkVFun_prepend B A hB hLen.symm i.val (hLen ▸ i.isLt)]
       exact hξ
     right_inv := fun ξ => by
       let j : Fin B.length := Classical.choose (hB ξ).exists
-      have hj : matchPrefix (B[j.1]'j.2) ξ ≠ none := Classical.choose_spec (hB ξ).exists
-      have hξ : prepend (B[j.1]'j.2) (dropPrefixN (B[j.1]'j.2).length ξ) = ξ :=
+      have hj : matchPrefix (B[j.val]'j.isLt) ξ ≠ none := Classical.choose_spec (hB ξ).exists
+      have hξ : prepend (B[j.val]'j.isLt) (dropPrefixN (B[j.val]'j.isLt).length ξ) = ξ :=
         matchPrefix_eq_some_dropPrefixN hj
       conv_lhs => rw [← hξ]
-      rw [mkVFun_prepend B A hB hLen.symm j.1 j.2, mkVFun_prepend A B hA hLen j.1 (hLen.symm ▸ j.2)]
+      rw [mkVFun_prepend B A hB hLen.symm j.val j.isLt, mkVFun_prepend A B hA hLen j.val (hLen.symm ▸ j.isLt)]
       exact hξ
   }, ?_⟩
   let N : ℕ := (A.map List.length).foldr max 0
   refine ⟨N, fun w hw => ?_⟩
   let ξ₀ : Cantor := prepend w (fun _ => false)
   let i : Fin A.length := Classical.choose (hA ξ₀).exists
-  have hi : matchPrefix (A[i.1]'i.2) ξ₀ ≠ none := Classical.choose_spec (hA ξ₀).exists
-  have hi_len : (A[i.1]'i.2).length ≤ N := by
+  have hi : matchPrefix (A[i.val]'i.isLt) ξ₀ ≠ none := Classical.choose_spec (hA ξ₀).exists
+  have hi_len : (A[i.val]'i.isLt).length ≤ N := by
     apply le_foldr_max
-    exact List.mem_map.mpr ⟨A[i.1]'i.2, List.getElem_mem i.2, rfl⟩
+    exact List.mem_map.mpr ⟨A[i.val]'i.isLt, List.getElem_mem i.isLt, rfl⟩
   obtain ⟨η₀, hη₀⟩ := matchPrefix_ne_none_iff.mp hi
   obtain ⟨hw_eq, _⟩ := prepend_eq_prepend_of_le (hw ▸ hi_len) hη₀
-  refine ⟨(B[i.1]'(hLen ▸ i.2)) ++ w.drop (A[i.1]'i.2).length, fun η => ?_⟩
+  refine ⟨(B[i.val]'(hLen ▸ i.isLt)) ++ w.drop (A[i.val]'i.isLt).length, fun η => ?_⟩
   change mkVFun A B hA hLen (prepend w η) = _
   conv_lhs => rw [hw_eq, prepend_append]
-  rw [mkVFun_prepend A B hA hLen i.1 i.2, prepend_append]
+  rw [mkVFun_prepend A B hA hLen i.val i.isLt, prepend_append]
 
 lemma mkV_prepend (A B : List (List Bool)) (hA : IsCompleteCode A) (hB : IsCompleteCode B)
     (hLen : A.length = B.length) (k : ℕ) (hk : k < A.length) (η : Cantor) :
-    (mkV A B hA hB hLen).1 (prepend (A[k]'hk) η) = prepend (B[k]'(hLen ▸ hk)) η :=
+    (mkV A B hA hB hLen).val (prepend (A[k]'hk) η) = prepend (B[k]'(hLen ▸ hk)) η :=
   mkVFun_prepend A B hA hLen k hk η
 
 lemma v_eq_of_prepend_complete {A : List (List Bool)} (hA : IsCompleteCode A) {g₁ g₂ : ↥V}
     (h : ∀ (k : ℕ) (hk : k < A.length) (η : Cantor),
-      g₁.1 (prepend (A[k]'hk) η) = g₂.1 (prepend (A[k]'hk) η)) :
+      g₁.val (prepend (A[k]'hk) η) = g₂.val (prepend (A[k]'hk) η)) :
     g₁ = g₂ := by
   apply Subtype.ext; apply Equiv.ext; intro ξ
   let i : Fin A.length := Classical.choose (hA ξ).exists
-  have hi : matchPrefix (A[i.1]'i.2) ξ ≠ none := Classical.choose_spec (hA ξ).exists
+  have hi : matchPrefix (A[i.val]'i.isLt) ξ ≠ none := Classical.choose_spec (hA ξ).exists
   rw [← matchPrefix_eq_some_dropPrefixN hi]
-  exact h i.1 i.2 _
+  exact h i.val i.isLt _
 
 /-- The canonical leaf-order-preserving map from the right comb to a given tree. -/
 noncomputable def fTree (t : BinTree) : ↥V :=
@@ -253,7 +253,7 @@ noncomputable def fTree (t : BinTree) : ↥V :=
     (rightCombTree_leaves_length t.numLeaves_pos)
 
 lemma fTree_prepend (t : BinTree) (k : ℕ) (hk : k < t.leaves.length) (η : Cantor) :
-    (fTree t).1 (prepend ((rightCombTree t.numLeaves).leaves[k]'(by
+    (fTree t).val (prepend ((rightCombTree t.numLeaves).leaves[k]'(by
       rw [rightCombTree_leaves_length t.numLeaves_pos]; exact hk)) η) =
       prepend (t.leaves[k]'hk) η :=
   mkV_prepend _ _ _ _ _ k _ η
@@ -311,7 +311,7 @@ lemma fTree_node_leaf (r : BinTree) : fTree (.node .leaf r) = ι₁ (fTree r) :=
 
 lemma x0_leaves_assoc (a b r : BinTree) (k : ℕ)
     (hk : k < (BinTree.node (.node a b) r).leaves.length) (η : Cantor) :
-    x₀.1 (prepend ((BinTree.node (.node a b) r).leaves[k]'hk) η) =
+    x₀.val (prepend ((BinTree.node (.node a b) r).leaves[k]'hk) η) =
       prepend ((BinTree.node a (.node b r)).leaves[k]'(by
         simp [BinTree.leaves] at hk ⊢; omega)) η := by
   have hk2 : k < (BinTree.node a (.node b r)).leaves.length := by
@@ -420,7 +420,7 @@ lemma fTree_mem_closure_SV (t : BinTree) : fTree t ∈ Subgroup.closure thompson
 /-- The prefix table permuting the leaves of the right comb. -/
 def permCombList (n : ℕ) (hn : 1 ≤ n) (σ : Equiv.Perm (Fin n)) : List (List Bool) :=
   List.ofFn fun i : Fin n =>
-    (rightCombTree n).leaves[(σ i).1]'((rightCombTree_leaves_length hn).symm ▸ (σ i).2)
+    (rightCombTree n).leaves[(σ i).val]'((rightCombTree_leaves_length hn).symm ▸ (σ i).isLt)
 
 lemma isCompleteCode_permCombList (n : ℕ) (hn : 1 ≤ n) (σ : Equiv.Perm (Fin n)) :
     IsCompleteCode (permCombList n hn σ) := by
@@ -428,15 +428,15 @@ lemma isCompleteCode_permCombList (n : ℕ) (hn : 1 ≤ n) (σ : Equiv.Perm (Fin
   have hR_len : R.length = n := rightCombTree_leaves_length hn
   intro ξ
   obtain ⟨j, hj, huniq⟩ := isCompleteCode_leaves (rightCombTree n) ξ
-  have hj_n : j.1 < n := by
-    have h1 := j.2
+  have hj_n : j.val < n := by
+    have h1 := j.isLt
     have h2 := rightCombTree_leaves_length hn
     omega
-  let j_fin : Fin n := ⟨j.1, hj_n⟩
-  let i₀ : Fin (permCombList n hn σ).length := ⟨(σ⁻¹ j_fin).1, by simp [permCombList]⟩
-  have hB_i₀ : (permCombList n hn σ)[i₀.1]'i₀.2 = R[j.1]'j.2 := by
-    have h1 : (permCombList n hn σ)[i₀.1]'i₀.2 =
-        R[(σ (σ⁻¹ j_fin)).1]'(hR_len.symm ▸ (σ (σ⁻¹ j_fin)).2) := by
+  let j_fin : Fin n := ⟨j.val, hj_n⟩
+  let i₀ : Fin (permCombList n hn σ).length := ⟨(σ⁻¹ j_fin).val, by simp [permCombList]⟩
+  have hB_i₀ : (permCombList n hn σ)[i₀.val]'i₀.isLt = R[j.val]'j.isLt := by
+    have h1 : (permCombList n hn σ)[i₀.val]'i₀.isLt =
+        R[(σ (σ⁻¹ j_fin)).val]'(hR_len.symm ▸ (σ (σ⁻¹ j_fin)).2) := by
       simp [permCombList, R, i₀]
     rw [h1]
     have h2 := perm_apply_inv_self σ j_fin

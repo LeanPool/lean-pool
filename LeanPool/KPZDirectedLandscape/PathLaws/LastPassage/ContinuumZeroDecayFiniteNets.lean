@@ -498,11 +498,11 @@ theorem zeroDecayNet_approx {b : ℝ} (hb : 2 ≤ b) (v : X) (hv : ∀ i, |v.val
         (v.val 3 - v.val 2) / 2 ≤ u.val 3 - u.val 2 ∧ u.val 3 - u.val 2 ≤ v.val 3 - v.val 2 ∧
         ‖u.val - v.val‖ ≤ mesh[b, k] ∧
         mesh[b, k] ≤ (min (v.val 3 - v.val 2) 1 / (4 * b)) ^ 3 ∧
-        b * ‖u.val - v.val‖ ^ (1 / 3 : ℝ) ≤ min (min (v.1 3 - v.1 2) (u.1 3 - u.1 2)) 1 / 2 ∧
+        b * ‖u.val - v.val‖ ^ (1 / 3 : ℝ) ≤ min (min (v.val 3 - v.val 2) (u.val 3 - u.val 2)) 1 / 2 ∧
         (v ∈ zeroDecayNet b k → u = v) := by
-  have hbox : v.1 3 - v.1 2 ≤ 2 * b := by
+  have hbox : v.val 3 - v.val 2 ≤ 2 * b := by
     linarith only [(abs_le.mp (hv 3)).2, (abs_le.mp (hv 2)).1]
-  obtain ⟨k, hk, hlo, hlt, hhi⟩ := exists_zeroDecay_level hb (sub_pos.mpr v.2) hbox
+  obtain ⟨k, hk, hlo, hlt, hhi⟩ := exists_zeroDecay_level hb (sub_pos.mpr v.property) hbox
   exact ⟨k, hk, hlo, hlt, approximation_at_level hb k v hv hlo hhi⟩
 
 end PathLaws.DL

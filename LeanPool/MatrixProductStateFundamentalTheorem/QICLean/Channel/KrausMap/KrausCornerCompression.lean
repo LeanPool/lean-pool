@@ -90,14 +90,14 @@ theorem exists_corner_compression_of_supported_projection
       ((n : ℂ) = Matrix.trace P) ∧
       IsTP C ∧
       (∀ X : MatrixAlg n,
-        (φ (adjointMap C X)).1 = adjointMap A (φ X).1) ∧
-      (∀ X Y : MatrixAlg n, (φ (X * Y)).1 = (φ X).1 * (φ Y).1) ∧
-      (∀ X : MatrixAlg n, (φ Xᴴ).1 = ((φ X).1)ᴴ) ∧
-      (∀ i : ι, (φ (C i)).1 = A i) ∧
+        (φ (adjointMap C X)).val = adjointMap A (φ X).val) ∧
+      (∀ X Y : MatrixAlg n, (φ (X * Y)).val = (φ X).val * (φ Y).val) ∧
+      (∀ X : MatrixAlg n, (φ Xᴴ).val = ((φ X).val)ᴴ) ∧
+      (∀ i : ι, (φ (C i)).val = A i) ∧
       (∀ i : ι, C i = Vᴴ * A i * V) ∧
       Vᴴ * V = 1 ∧
       V * Vᴴ = P ∧
-      (∀ X : MatrixAlg n, (φ X).1 = V * X * Vᴴ) := by
+      (∀ X : MatrixAlg n, (φ X).val = V * X * Vᴴ) := by
   classical
   obtain ⟨Umat, S, T, n, -, eST, eS, hUU, hU'U, hPdiag_std, hP_decomp,
     hPdiag_back, htrace, -⟩ := ProjectionSpectralSplit.ofOrthogonalProjection P hP
@@ -120,7 +120,7 @@ theorem exists_corner_compression_of_supported_projection
       simpa [V, expand] using
         (cornerCompressionExpand_eq_isometry Umat eST eS (1 : MatrixAlg n)).symm]
     exact hExpand_one
-  have hφ_apply (X : MatrixAlg n) : (φ X).1 = expand X := rfl
+  have hφ_apply (X : MatrixAlg n) : (φ X).val = expand X := rfl
   have hExpand_eq_V (X : MatrixAlg n) : expand X = V * X * Vᴴ := by
     simpa [expand, V] using cornerCompressionExpand_eq_isometry Umat eST eS X
   let C : ι → MatrixAlg n := fun i => Vᴴ * A i * V

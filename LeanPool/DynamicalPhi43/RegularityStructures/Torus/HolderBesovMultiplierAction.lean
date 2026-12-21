@@ -44,7 +44,7 @@ theorem torusMultiplierAction_apply (K g : C(Torus3, ℂ)) (x : Torus3) :
 private theorem character_space_sub (k : Fin 3 → ℤ) (x y : Torus3) :
     mFourier k (x - y) = mFourier k x * mFourier (-k) y := by
   simp only [mFourier, ContinuousMap.coe_mk, Pi.add_apply, Pi.neg_apply,
-    fourier_apply, sub_eq_add_neg, zsmul_add, zsmul_neg, neg_zsmul,
+    AddCircle.fourier_apply, sub_eq_add_neg, zsmul_add, zsmul_neg, neg_zsmul,
     AddCircle.toCircle_add, Circle.coe_mul, Finset.prod_mul_distrib]
 
 theorem torusMultiplierAction_mFourier (K : C(Torus3, ℂ)) (k : Fin 3 → ℤ) :
@@ -68,7 +68,7 @@ theorem torusMultiplierAction_mFourier (K : C(Torus3, ℂ)) (k : Fin 3 → ℤ) 
 theorem torusMultiplierAction_smul (K g : C(Torus3, ℂ)) (c : ℂ) :
     torusMultiplierAction K (c • g) = c • torusMultiplierAction K g := by
   ext x
-  simp only [torusMultiplierAction_apply, ContinuousMap.smul_apply, smul_eq_mul]
+  simp only [torusMultiplierAction_apply, smul_apply, smul_eq_mul]
   rw [← integral_const_mul]
   apply integral_congr_ae
   filter_upwards [] with y
@@ -78,7 +78,7 @@ theorem torusMultiplierAction_sum {ι : Type*} (K : C(Torus3, ℂ))
     (S : Finset ι) (g : ι → C(Torus3, ℂ)) :
     torusMultiplierAction K (∑ j ∈ S, g j) = ∑ j ∈ S, torusMultiplierAction K (g j) := by
   ext x
-  simp only [torusMultiplierAction_apply, ContinuousMap.sum_apply, Finset.mul_sum]
+  simp only [torusMultiplierAction_apply, sum_apply, Finset.mul_sum]
   rw [integral_finsetSum]
   intro j _
   exact ((K.continuous.comp (continuous_const.sub continuous_id)).mul

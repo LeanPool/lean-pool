@@ -88,8 +88,8 @@ theorem general_lemma_6_1_scheme {K : AbstractElementaryClass.{u}} {S : SystemSh
   let prof : (ι → Occurrence K S (W.asSystem hμ X)) → OrbProfile Pd.fs ι P :=
     fun xs => orbTermProfile Pd.fs P (fun i => term (xs i))
   let pick : Set.range prof → (ι → Occurrence K S (W.asSystem hμ X)) :=
-    fun π => Classical.choose π.2
-  have hpick : ∀ π, prof (pick π) = π.1 := fun π => Classical.choose_spec π.2
+    fun π => Classical.choose π.property
+  have hpick : ∀ π, prof (pick π) = π.val := fun π => Classical.choose_spec π.property
   refine ⟨Set.range pick, ?_, fun xs => ⟨pick ⟨prof xs, xs, rfl⟩, ⟨_, rfl⟩, ?_⟩⟩
   · refine mk_range_le.trans ((mk_set_le _).trans ?_)
     exact infra_61s_profile_card Pd.fs P hσ hpow hb hlab hι hP

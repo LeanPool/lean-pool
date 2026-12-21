@@ -52,7 +52,7 @@ theorem exists_eq_fiberMin {ι : Type*} [Finite ι] (a b : ι → ℝ) (i : ι) 
     ∃ j, a j = a i ∧ b j = fiberMin a b (a i) := by
   have : Nonempty {j : ι // a j = a i} := ⟨⟨i, rfl⟩⟩
   obtain ⟨j, hj⟩ := exists_eq_ciInf_of_finite (f := fun j : {j : ι // a j = a i} => b j)
-  exact ⟨j, j.2, hj⟩
+  exact ⟨j, j.property, hj⟩
 
 /-- Merging repeated evaluation points: thresholds at the same point are replaced by their
 minimum. -/
@@ -131,7 +131,7 @@ theorem map_eq_of_backward {μ ν : FieldLaw} (hμ : IsDLLaw μ) (hν : IsDLLaw 
   if hx : x ∈ w.sites then w.height ⟨x, hx⟩ else 0
 
 theorem wedgeHeight_coe (w : FiniteWedge) (x : w.sites) : wedgeHeight w x = w.height x := by
-  simp [wedgeHeight, x.2]
+  simp [wedgeHeight, x.property]
 
 /-- The backward finite-wedge profile `x ↦ max_{y ∈ sites} K(x, s; y, t) + g(y)`, DZ's
 `K_{s,t} ◇ g` for a finite wedge `g`. -/
@@ -153,7 +153,7 @@ theorem bwdWedgeProfile_le_iff (g : FiniteWedge) (s t : ℝ) (hst : s < t) (K : 
   · intro H y hy
     simpa [wedgeHeight, Finset.mem_coe.mp hy] using H ⟨y, hy⟩
   · intro H y
-    simpa [wedgeHeight_coe] using H y y.2
+    simpa [wedgeHeight_coe] using H y y.property
 
 theorem measurable_bwdWedgeProfile (g : FiniteWedge) (s t : ℝ) (hst : s < t) :
     Measurable (bwdWedgeProfile g s t hst) := by
@@ -192,7 +192,7 @@ theorem map_evolveWedgeProfile_eq {μ ν : FieldLaw} (hμ : IsDLLaw μ) (hν : I
   · intro H x hx
     simpa [wedgeHeight, Finset.mem_coe.mp hx] using H ⟨x, hx⟩
   · intro H x
-    simpa [wedgeHeight_coe] using H x x.2
+    simpa [wedgeHeight_coe] using H x x.property
 
 /-- **Backward finite-wedge profiles (DZ (17), `K_{s,t} ◇ g =d L_{s,t} ◇ g`).** -/
 theorem map_bwdWedgeProfile_eq {μ ν : FieldLaw} (hμ : IsDLLaw μ) (hν : IsDLLaw ν)
