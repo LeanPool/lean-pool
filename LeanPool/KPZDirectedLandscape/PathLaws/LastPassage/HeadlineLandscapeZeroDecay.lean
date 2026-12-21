@@ -8,6 +8,7 @@ module
 
 /- Modified by Lean Pool contributors when importing this project. -/
 
+import Mathlib.MeasureTheory.Order.Group.Lattice
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.ContinuumDyadicRealSlabLaws
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.ContinuumDyadicCompactEdgeRandomConstant
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.ContinuumZeroDecayUniformBox

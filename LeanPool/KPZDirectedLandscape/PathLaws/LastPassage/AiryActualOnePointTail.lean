@@ -8,6 +8,7 @@ module
 
 /- Modified by Lean Pool contributors when importing this project. -/
 
+import Mathlib.MeasureTheory.Order.Group.Lattice
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.AiryActualTopRowMoment
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.AirySheetLawUniqueness
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.ContinuumLandscapeLawInterface

@@ -8,6 +8,7 @@ module
 
 /- Modified by Lean Pool contributors when importing this project. -/
 
+import Mathlib.MeasureTheory.Order.Group.Lattice
 public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.DL.Headline.IsDirectedLandscapeLaw
 import LeanPool.KPZDirectedLandscape.Identification.LandscapeFacts.Presentation
 import LeanPool.KPZDirectedLandscape.Identification.LandscapeFacts.Transfer

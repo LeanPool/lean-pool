@@ -8,6 +8,7 @@ module
 
 /- Modified by Lean Pool contributors when importing this project. -/
 
+import Mathlib.Order.Interval.Set.Nat
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.DVAiryActualClockFactorial
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.DVAiryActualMixedFactorialCorrelation
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.AiryIntervalFactorialTransport

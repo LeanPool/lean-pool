@@ -8,6 +8,7 @@ module
 
 /- Modified by Lean Pool contributors when importing this project. -/
 
+import Mathlib.MeasureTheory.Order.Group.Lattice
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.AiryBridgeGridMixture
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.RescaledBrownianMelon
 public import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan

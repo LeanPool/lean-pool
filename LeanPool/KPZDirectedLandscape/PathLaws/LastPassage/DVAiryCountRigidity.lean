@@ -8,6 +8,7 @@ module
 
 /- Modified by Lean Pool contributors when importing this project. -/
 
+import Mathlib.Order.Interval.Set.Nat
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.DVAiryCountMomentTransfer
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.DVRigidityCountScales
 import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.DVAiryCountBernstein

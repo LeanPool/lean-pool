@@ -8,6 +8,7 @@ module
 
 /- Modified by Lean Pool contributors when importing this project. -/
 
+import Mathlib.MeasureTheory.Order.Group.Lattice
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.ContinuumDyadicStationarySymmetries
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.AirySheetSpatialIncrements
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.ContinuumDyadicZeroEndpointTimeTail
