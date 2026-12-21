@@ -164,34 +164,34 @@ noncomputable def approx (hu : DenseRange u) (hne : ∀ a, (Φ a).Nonempty)
     ⟨baseFun hu hne, baseFun_measurable hu hne hΦ, fun a => by
       simpa using baseFun_spec hu hne a⟩
   | n + 1 =>
-    ⟨stepFun hu (approx hu hne hΦ n).2.2 (pow_pos one_half_pos (n + 1)),
-      stepFun_measurable hu hΦ (approx hu hne hΦ n).2.2 (pow_pos one_half_pos (n + 1))
-        (approx hu hne hΦ n).2.1,
+    ⟨stepFun hu (approx hu hne hΦ n).property.2 (pow_pos one_half_pos (n + 1)),
+      stepFun_measurable hu hΦ (approx hu hne hΦ n).property.2 (pow_pos one_half_pos (n + 1))
+        (approx hu hne hΦ n).property.1,
       fun a =>
         Exists.imp (fun _ hy => ⟨hy.1, hy.2.1⟩)
-          (stepFun_spec hu (approx hu hne hΦ n).2.2 (pow_pos one_half_pos (n + 1)) a)⟩
+          (stepFun_spec hu (approx hu hne hΦ n).property.2 (pow_pos one_half_pos (n + 1)) a)⟩
 
 /-- Successive stages of the scheme select points close both to `Φ a` and to the
 previous stage. -/
 theorem approx_succ_spec (hu : DenseRange u) (hne : ∀ a, (Φ a).Nonempty)
     (hΦ : ∀ U : Set Y, IsOpen U → MeasurableSet {a | (Φ a ∩ U).Nonempty})
     (n : ℕ) (a : α) :
-    (Φ a ∩ (ball (u ((approx hu hne hΦ (n + 1)).1 a)) ((1 / 2 : ℝ) ^ (n + 1)) ∩
-      ball (u ((approx hu hne hΦ n).1 a)) ((1 / 2 : ℝ) ^ n))).Nonempty :=
-  stepFun_spec hu (approx hu hne hΦ n).2.2 (pow_pos one_half_pos (n + 1)) a
+    (Φ a ∩ (ball (u ((approx hu hne hΦ (n + 1)).val a)) ((1 / 2 : ℝ) ^ (n + 1)) ∩
+      ball (u ((approx hu hne hΦ n).val a)) ((1 / 2 : ℝ) ^ n))).Nonempty :=
+  stepFun_spec hu (approx hu hne hΦ n).property.2 (pow_pos one_half_pos (n + 1)) a
 
 /-- The `n`-th approximate selection `α → Y`: the dense sequence composed with the
 `n`-th selector index. -/
 noncomputable def approxFun (hu : DenseRange u) (hne : ∀ a, (Φ a).Nonempty)
     (hΦ : ∀ U : Set Y, IsOpen U → MeasurableSet {a | (Φ a ∩ U).Nonempty})
     (n : ℕ) (a : α) : Y :=
-  u ((approx hu hne hΦ n).1 a)
+  u ((approx hu hne hΦ n).val a)
 
 theorem approxFun_close (hu : DenseRange u) (hne : ∀ a, (Φ a).Nonempty)
     (hΦ : ∀ U : Set Y, IsOpen U → MeasurableSet {a | (Φ a ∩ U).Nonempty})
     (n : ℕ) (a : α) :
     (Φ a ∩ ball (approxFun hu hne hΦ n a) ((1 / 2 : ℝ) ^ n)).Nonempty :=
-  (approx hu hne hΦ n).2.2 a
+  (approx hu hne hΦ n).property.2 a
 
 theorem approxFun_dist_succ (hu : DenseRange u) (hne : ∀ a, (Φ a).Nonempty)
     (hΦ : ∀ U : Set Y, IsOpen U → MeasurableSet {a | (Φ a ∩ U).Nonempty})
@@ -210,7 +210,7 @@ theorem approxFun_measurable [MeasurableSpace Y] (hu : DenseRange u)
     (hne : ∀ a, (Φ a).Nonempty)
     (hΦ : ∀ U : Set Y, IsOpen U → MeasurableSet {a | (Φ a ∩ U).Nonempty}) (n : ℕ) :
     Measurable (approxFun hu hne hΦ n) :=
-  (Measurable.of_discrete (f := u)).comp (approx hu hne hΦ n).2.1
+  (Measurable.of_discrete (f := u)).comp (approx hu hne hΦ n).property.1
 
 section Limit
 
