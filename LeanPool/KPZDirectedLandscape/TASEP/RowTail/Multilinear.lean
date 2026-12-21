@@ -9,6 +9,7 @@ module
 /- Modified by Lean Pool contributors when importing this project. -/
 
 public import Mathlib.Analysis.Normed.Ring.InfiniteSum
+import Mathlib.Analysis.Normed.Group.InfiniteSum
 import Mathlib.Algebra.BigOperators.Fin
 
 /-! Products of absolutely summable independent row weights. Each induction

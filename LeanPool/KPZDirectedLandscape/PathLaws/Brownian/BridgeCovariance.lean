@@ -39,7 +39,7 @@ theorem hasGaussianLaw_preBrownian_affine_eval {Ω ι : Type*} [MeasurableSpace 
     (τ : ι → ℝ≥0) (a m : ι → ℝ) :
     HasGaussianLaw (fun w i => a i * B (τ i) w + m i) P := by
   classical
-  letI := Fintype.ofFinite ι
+  let : Fintype ι := Fintype.ofFinite ι
   let I := Finset.univ.image τ
   let A : (I → ℝ) →L[ℝ] (ι → ℝ) :=
     ContinuousLinearMap.pi fun i =>
@@ -61,7 +61,7 @@ theorem hasGaussianLaw_brownianBridgePath_eval
       ∀ i j, cov[fun w => X w i, fun w => X w j; P] =
         min ((τ i).1 - s) ((τ j).1 - s) - ((τ i).1 - s) * ((τ j).1 - s) / (t - s) := by
   classical
-  letI := Fintype.ofFinite ι
+  let : Fintype ι := Fintype.ofFinite ι
   dsimp only
   let L : ℝ≥0 := ⟨t - s, sub_nonneg.mpr h.le⟩
   let r (i : ι) : ℝ≥0 := ⟨(τ i).1 - s, sub_nonneg.mpr (τ i).2.1⟩

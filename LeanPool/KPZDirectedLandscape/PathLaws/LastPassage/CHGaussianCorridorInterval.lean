@@ -24,7 +24,6 @@ theorem ch_gaussian_uniform_interval_lower (L ρ vmin vmax : ℝ)
       ∀ (a m : ℝ) (v : NNReal), vmin ≤ (v : ℝ) → (v : ℝ) ≤ vmax →
         |m - a| ≤ L → q ≤ gaussianReal a v (Ioo (m - ρ) (m + ρ)) := by
   -- Bound the density using the extreme variance and displacement.
-
   let c : ℝ := (Real.sqrt (2 * Real.pi * vmax))⁻¹ *
     Real.exp (-(L + ρ)^2 / (2 * vmin))
   have hvmax : 0 < vmax := lt_of_lt_of_le hvmin hv

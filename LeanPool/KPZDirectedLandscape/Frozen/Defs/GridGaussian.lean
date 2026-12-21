@@ -29,6 +29,10 @@ namespace KPZDirectedLandscape
 noncomputable def gridGaussian (J : Finset ℝ) : Measure (J → ℝ) :=
   Measure.pi fun x => gaussianReal 0 (gridIncrementVariance J x)
 
+instance (J : Finset ℝ) : IsProbabilityMeasure (gridGaussian J) := by
+  unfold gridGaussian
+  infer_instance
+
 end KPZDirectedLandscape
 
 end

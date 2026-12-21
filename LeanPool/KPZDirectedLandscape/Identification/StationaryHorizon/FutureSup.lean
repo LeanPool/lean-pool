@@ -26,7 +26,7 @@ measurability in the path. -/
 public section
 
 open Set Filter
-open scoped Topology
+open scoped Pointwise Topology
 
 namespace KPZIdentification.StationaryHorizon
 

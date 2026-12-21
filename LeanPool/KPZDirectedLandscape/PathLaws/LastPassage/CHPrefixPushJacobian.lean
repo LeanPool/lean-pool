@@ -42,11 +42,13 @@ private theorem prefix_shift_det {n : ℕ} (j : Fin n) (δ : ℝ) :
       · simp [hi, hs]
   rw [hf]
   congr 1
-  simpa only [ite_true] using (Finset.sum_eq_single_of_mem j.castSucc (Finset.mem_univ _) (by intro
-    b _ hb; simp only [hb, ite_false]) : (∑ i : Fin (n+1), if i = j.castSucc then δ⁻¹ else 0)
-    = if j.castSucc = j.castSucc then δ⁻¹ else 0)
+  have hs := Finset.sum_eq_single_of_mem (f := fun i : Fin (n + 1) =>
+    if i = j.castSucc then δ⁻¹ else 0) j.castSucc (Finset.mem_univ _) (by
+      intro b _ hb
+      simp only [hb, ite_false])
+  simpa only [ite_true] using hs
 
-private theorem prefix_shift_affine {n : ℕ} (j : Fin n) (δ : ℝ) (z : Fin (n+1) → ℝ) :
+private theorem prefix_shift_affine {n : ℕ} (j : Fin n) (δ : ℝ) (z : Fin (n + 1) → ℝ) :
     let M := (1 + Matrix.replicateCol Unit
       (fun i : Fin (n+1) => if i ≤ j.castSucc then (1 : ℝ) else 0) *
       Matrix.replicateRow Unit
@@ -83,8 +85,8 @@ private theorem prefix_shift_affine {n : ℕ} (j : Fin n) (δ : ℝ) (z : Fin (n
 /-- The prefix push transports nonnegative densities by the Jacobian in
 Corwin–Hammond Lemma 5.12, (41). -/
 theorem ch_prefix_push_lintegral {n : ℕ} (j : Fin n)
-    (δ : ℝ) (hδ : 0 < δ) (S : Set (Fin (n+1) → ℝ)) (hS : MeasurableSet S)
-    (g : (Fin (n+1) → ℝ) → ℝ≥0∞) :
+    (δ : ℝ) (hδ : 0 < δ) (S : Set (Fin (n + 1) → ℝ)) (hS : MeasurableSet S)
+    (g : (Fin (n + 1) → ℝ) → ℝ≥0∞) :
     let F (z : Fin (n+1) → ℝ) (i : Fin (n+1)) :=
       if i ≤ j.castSucc then z i + (1 + (z j.castSucc - z j.succ) / δ) else z i
     ∫⁻ z in F '' S, g z ∂volume =
@@ -122,7 +124,7 @@ theorem ch_prefix_push_lintegral {n : ℕ} (j : Fin n)
 /-- The prefix push expands volume by the factor in Corwin–Hammond
 Lemma 5.12, (41). -/
 theorem ch_prefix_push_volume {n : ℕ} (j : Fin n)
-    (δ : ℝ) (hδ : 0 < δ) (S : Set (Fin (n+1) → ℝ)) (hS : MeasurableSet S) :
+    (δ : ℝ) (hδ : 0 < δ) (S : Set (Fin (n + 1) → ℝ)) (hS : MeasurableSet S) :
     let F (z : Fin (n+1) → ℝ) (i : Fin (n+1)) :=
       if i ≤ j.castSucc then z i + (1 + (z j.castSucc - z j.succ) / δ) else z i
     volume (F '' S) = ENNReal.ofReal (1 + δ⁻¹) * volume S := by

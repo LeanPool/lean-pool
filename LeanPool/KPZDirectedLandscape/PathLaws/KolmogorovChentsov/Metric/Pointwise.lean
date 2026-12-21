@@ -113,7 +113,7 @@ theorem kc_metric_pointwise {Θ S : Type*} [MetricSpace Θ] [DecidableEq Θ] [Me
       ← Real.rpow_neg (hε (m + 1)).le]
   change _ ≤ ∑' n, ENNReal.ofReal ((Δ / 2 ^ (n + 1)) ^ (-p)) *
     (V n + 2 * ∑' k, W (n + k)) ^ ν
-  exact hratio.trans (ENNReal.le_tsum (f := fun n : ℕ =>
+  exact hratio.trans (le_tsum (fun n : ℕ =>
     ENNReal.ofReal ((Δ / 2 ^ (n + 1)) ^ (-p)) *
       (V n + 2 * ∑' k, W (n + k)) ^ ν) m)
 

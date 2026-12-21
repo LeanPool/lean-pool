@@ -30,7 +30,7 @@ private theorem schutz_law_eq_det {N : ℕ} (y : Config N) (n : ℕ) :
     ∀ x : Config N, schutzDisplacement y x = n → ∀ t : ℝ≥0,
       (law t y).real {x} = schutzDet t y x.val := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro x hdisp t
     by_cases hreach : ∀ i, y.val i ≤ x.val i
     · apply schutz_eq_of_predecessor_eq y x _ t

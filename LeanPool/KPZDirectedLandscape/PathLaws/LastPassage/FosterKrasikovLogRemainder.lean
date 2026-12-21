@@ -86,13 +86,13 @@ private theorem remainder_primitive_deriv (y : ℝ) (hy : 3 / 2 < y) :
   have hy0 : y ≠ 0 := by linarith
   have hz0 : 2*y-3 ≠ 0 := by linarith
   have hd := (((((hasDerivAt_const y (4/27 : ℝ)).mul (Real.hasDerivAt_log hy0)).sub
-    ((hasDerivAt_const y (1 : ℝ)).div ((hasDerivAt_const y (9 : ℝ)).mul (hasDerivAt_id y)) (by simpa
-      using mul_ne_zero (by norm_num : (9 : ℝ) ≠ 0) hy0))).sub
+    ((hasDerivAt_const y (1 : ℝ)).div ((hasDerivAt_const y (9 : ℝ)).mul (hasDerivAt_id y))
+      (mul_ne_zero (by norm_num : (9 : ℝ) ≠ 0) hy0))).sub
     ((hasDerivAt_const y (4/27 : ℝ)).mul (Real.hasDerivAt_log hz0 |>.comp y
       (((hasDerivAt_const y (2 : ℝ)).mul (hasDerivAt_id y)).sub (hasDerivAt_const y 3))))).sub
     ((hasDerivAt_const y (2 : ℝ)).div ((hasDerivAt_const y (9 : ℝ)).mul
-      (((hasDerivAt_const y (2 : ℝ)).mul (hasDerivAt_id y)).sub (hasDerivAt_const y 3))) (by simpa
-        using mul_ne_zero (by norm_num : (9 : ℝ) ≠ 0) hz0)))
+      (((hasDerivAt_const y (2 : ℝ)).mul (hasDerivAt_id y)).sub (hasDerivAt_const y 3)))
+      (mul_ne_zero (by norm_num : (9 : ℝ) ≠ 0) hz0)))
   -- The resulting rational expression is the stated partial fraction identity.
   convert hd using 1
   · rfl

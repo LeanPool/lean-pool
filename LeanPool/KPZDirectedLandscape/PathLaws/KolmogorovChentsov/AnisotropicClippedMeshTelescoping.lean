@@ -265,7 +265,6 @@ theorem clipped_floor_field_tendsto (o x h : Fin 4 → ℝ)
           (x j - o j)⌋ : ℝ) := by
       exact_mod_cast Int.toNat_of_nonneg hfloor
     rw [hcast]
-
   · apply Filter.Eventually.of_forall
     intro n j
     have hfloor := (signed_origin_floor_bounds (o j) (x j) (h j)

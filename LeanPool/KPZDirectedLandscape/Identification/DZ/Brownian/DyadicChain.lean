@@ -136,7 +136,7 @@ private theorem chain_step [IsProbabilityMeasure P] (hB : IsPreBrownianReal B P)
     rcases eq_or_lt_of_le (zero_le : (0 : ℝ≥0) ≤ τ) with h0 | h0
     · filter_upwards [hB.eval_zero_ae_eq_zero] with ω hω
       right
-      show B τ ω = 0
+      change B τ ω = 0
       rw [← h0]
       exact hω
     · exact ae_of_all _ fun _ => Or.inl h0
@@ -229,7 +229,7 @@ theorem lyapunov_chain_measure_le (hB : IsPreBrownianReal B P) {θ γ ρ : ℝ}
           Finset.prod_eq_one fun t ht => by
             rw [indicator_of_mem (show B t ω / √(t : ℝ) ∈ Ici θ from hω t ht)]
             rfl
-        show 1 ≤ (∏ t ∈ S, (Ici θ).indicator (1 : ℝ → ℝ≥0∞) (B t ω / √(t : ℝ))) *
+        change 1 ≤ (∏ t ∈ S, (Ici θ).indicator (1 : ℝ → ℝ≥0∞) (B t ω / √(t : ℝ))) *
           ENNReal.ofReal (1 + γ * exp (B (S.sup id) ω / √((S.sup id : ℝ≥0) : ℝ)))
         rw [h1, one_mul, ← ENNReal.ofReal_one]
         exact ENNReal.ofReal_le_ofReal (by

@@ -9,6 +9,8 @@ module
 /- Modified by Lean Pool contributors when importing this project. -/
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.LaguerreQuarticForm
 public import Mathlib.Analysis.Calculus.LocalExtr.Polynomial
+import Mathlib.Analysis.Calculus.Deriv.Polynomial
+import Mathlib.Analysis.Calculus.LocalExtr.Rolle
 public import Mathlib.FieldTheory.Separable
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.PolynomialExp

@@ -57,8 +57,8 @@ theorem ch_corridor_three_chords {T : ℝ} (hT : 3 ≤ T)
 /-- Corwin–Hammond Lemma 5.13, Figure 6: cell durations, slopes and
 conditional Gaussian variances for the translated centers. -/
 theorem ch_corridor_numeric_parameters {T K lWall rWall : ℝ} {n : ℕ}
-    (hT : 3 ≤ T) (hK : 0 ≤ K) (hΔ : |rWall-lWall| ≤ K*T)
-    (i : Fin (n+1)) :
+    (hT : 3 ≤ T) (hK : 0 ≤ K) (hΔ : |rWall - lWall| ≤ K*T)
+    (i : Fin (n + 1)) :
     let a : ℝ := lWall - 1/2 - n + i.val
     let b : ℝ := lWall + K + 1 + i.val
     let c : ℝ := rWall + K + 1 + i.val
@@ -93,7 +93,7 @@ theorem ch_corridor_numeric_parameters {T K lWall rWall : ℝ} {n : ℕ}
 /-- Corwin–Hammond Lemma 5.13 and Lemma 2.8: the offsets of
 the first target and the conditional second target from their chord means. -/
 theorem ch_corridor_mean_offsets {T : ℝ} (hT : 3 ≤ T)
-    (n : ℕ) (K lWall rWall e : ℝ) (i : Fin (n+1)) :
+    (n : ℕ) (K lWall rWall e : ℝ) (i : Fin (n + 1)) :
     let a : ℝ := lWall - 1/2 - n + i.val
     let b : ℝ := lWall + K + 1 + i.val
     let c : ℝ := rWall + K + 1 + i.val
@@ -111,7 +111,7 @@ theorem ch_corridor_mean_offsets {T : ℝ} (hT : 3 ≤ T)
 /-- Corwin–Hammond Lemma 5.13 and Lemma 2.8: a common
 bound for both target offsets, uniformly for the first-height band. -/
 theorem ch_corridor_mean_offset_bounds {T K lWall rWall η e : ℝ} {n : ℕ}
-    (hT : 3 ≤ T) (hK : 0 ≤ K) (hΔ : |rWall-lWall| ≤ K*T)
+    (hT : 3 ≤ T) (hK : 0 ≤ K) (hΔ : |rWall - lWall| ≤ K*T)
     (he : |e| < η) :
     let A : ℝ := K+n+3/2
     |A - (rWall-lWall)/T| ≤ 2*A+2*K+η ∧

@@ -45,7 +45,7 @@ theorem tuple_measure_ext {k : ℕ} {μ ν : Measure (Fin k → C(ℝ, ℝ))} [I
       MeasurableSpace.generateFrom (preimage Φ '' cyl) := by
     rw [← MeasurableSpace.comap_generateFrom, generateFrom_measurableCylinders]
     refine le_antisymm ?_ hΦ.comap_le
-    show MeasurableSpace.pi ≤ _
+    change MeasurableSpace.pi ≤ _
     refine iSup_le fun i => ?_
     rw [ContinuousMap.measurableSpace_eq_iSup_comap_eval, MeasurableSpace.comap_iSup]
     refine iSup_le fun x => ?_

@@ -37,7 +37,7 @@ theorem law_apply_of_pos {N : ℕ} (hN : 0 < N) (t : ℝ≥0) (y : Config N)
     law t y s =
       letI : Nonempty (Fin N) := ⟨⟨0, hN⟩⟩
       ∑' k : ℕ, poissonMeasure ((N : ℝ≥0) * t) {k} *
-        (Measure.pi fun _ : Fin k => (PMF.uniformOfFintype (Fin N)).toMeasure)
+        (Measure.pi fun _ : Fin k => attemptLabelMeasure N)
           ((fun labels => (List.ofFn labels).foldl attempt y) ⁻¹' s) := by
   simp only [law, dite_eq_left hN, Measure.sum_apply _ hs, smul_apply, smul_eq_mul,
     Measure.map_apply (law_measurable_foldl y) hs]
@@ -52,10 +52,11 @@ open Classical in
 /-- The probability of a prescribed vector of labels in the conditional experiment. -/
 theorem law_label_vector_singleton {N k : ℕ} (hN : 0 < N) (labels : Fin k → Fin N) :
     letI : Nonempty (Fin N) := ⟨⟨0, hN⟩⟩
-    (Measure.pi fun _ : Fin k => (PMF.uniformOfFintype (Fin N)).toMeasure) {labels} =
+    (Measure.pi fun _ : Fin k => attemptLabelMeasure N) {labels} =
       ((N : ℝ≥0∞)⁻¹) ^ k := by
   let _ : Nonempty (Fin N) := ⟨⟨0, hN⟩⟩
-  simp only [Measure.pi_singleton, PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _),
-    PMF.uniformOfFintype_apply, Fintype.card_fin, Finset.prod_const, Finset.card_univ]
+  simp only [Measure.pi_singleton, attemptLabelMeasure,
+    Measure.uniformOfFinset_apply_singleton_of_mem (Finset.mem_univ _),
+    Fintype.card_fin, Finset.prod_const, Finset.card_univ]
 
 end KPZDirectedLandscape.TASEP

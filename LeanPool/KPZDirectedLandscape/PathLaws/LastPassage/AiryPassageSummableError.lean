@@ -101,11 +101,14 @@ theorem airy_passage_summable_error {Ω : Type*} [MeasurableSpace Ω]
       _ ≤ _ := by
         calc
           _ ≤ μ n ((((E₁ ∪ E₂) ∪ E₃) ∪ E₄) ∪ E₅) + μ n E₆ := MeasureTheory.measure_union_le _ _
-          _ ≤ (μ n (((E₁ ∪ E₂) ∪ E₃) ∪ E₄) + μ n E₅) + μ n E₆ := by gcongr;
+          _ ≤ (μ n (((E₁ ∪ E₂) ∪ E₃) ∪ E₄) + μ n E₅) + μ n E₆ := by
+            gcongr
             exact MeasureTheory.measure_union_le _ _
-          _ ≤ ((μ n ((E₁ ∪ E₂) ∪ E₃) + μ n E₄) + μ n E₅) + μ n E₆ := by gcongr;
+          _ ≤ ((μ n ((E₁ ∪ E₂) ∪ E₃) + μ n E₄) + μ n E₅) + μ n E₆ := by
+            gcongr
             exact MeasureTheory.measure_union_le _ _
-          _ ≤ (((μ n (E₁ ∪ E₂) + μ n E₃) + μ n E₄) + μ n E₅) + μ n E₆ := by gcongr;
+          _ ≤ (((μ n (E₁ ∪ E₂) + μ n E₃) + μ n E₄) + μ n E₅) + μ n E₆ := by
+            gcongr
             exact MeasureTheory.measure_union_le _ _
           _ ≤ _ := by gcongr; exact MeasureTheory.measure_union_le _ _
   -- Sum the union bound, using the six summable inputs.

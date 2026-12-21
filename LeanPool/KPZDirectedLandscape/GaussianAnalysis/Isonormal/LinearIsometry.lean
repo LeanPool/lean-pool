@@ -35,7 +35,7 @@ theorem isIsonormalProcess_of_linearIsometry {H Ω : Type*}
   · intro a b f g
     have hmap : Φ (a • f + b • g) = a • Φ f + b • Φ g := by
       rw [map_add, map_smul, map_smul]
-    show ∀ᵐ ω ∂P, (Φ (a • f + b • g) : Ω → ℝ) ω =
+    change ∀ᵐ ω ∂P, (Φ (a • f + b • g) : Ω → ℝ) ω =
       a * (Φ f : Ω → ℝ) ω + b * (Φ g : Ω → ℝ) ω
     rw [hmap]
     filter_upwards [Lp.coeFn_add (a • Φ f) (b • Φ g), Lp.coeFn_smul a (Φ f),

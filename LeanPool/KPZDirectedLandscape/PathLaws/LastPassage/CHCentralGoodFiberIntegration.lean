@@ -98,8 +98,9 @@ theorem ch_central_good_fiber_integration
     change z.1 ∈ Aᶜ
     simpa [C] using hz.2
   have hsplit : Q E = Q (E ∩ C) + Q (E ∩ Cᶜ) := by
-    rw [← measure_union (disjoint_left.mpr fun z hz hz' => hz'.2 hz.2)
-      (hE.inter hC.compl)]
+    have hd : Disjoint (E ∩ C) (E ∩ Cᶜ) :=
+      disjoint_left.mpr fun _ hz hz' => hz'.2 hz.2
+    rw [← measure_union hd (hE.inter hC.compl)]
     congr 1
     ext z
     simp [C]

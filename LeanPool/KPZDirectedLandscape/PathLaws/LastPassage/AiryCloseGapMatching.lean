@@ -61,7 +61,7 @@ theorem adjacent_matching (edge : ℕ → Prop) (a L : ℕ)
       (∀ i ∈ s, ∀ j ∈ s, i < j → i + 2 ≤ j) := by
   classical
   induction L using Nat.strong_induction_on generalizing a with
-  | h L ih =>
+  | ind L ih =>
     by_cases hz : L = 0
     · subst L
       exact ⟨∅, by simp, by simp, by simp⟩

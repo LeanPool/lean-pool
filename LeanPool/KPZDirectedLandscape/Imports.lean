@@ -31,7 +31,6 @@ public import LeanPool.KPZDirectedLandscape.Brownian.Anchor.HeightLaw
 public import LeanPool.KPZDirectedLandscape.Brownian.Anchor.Reanchor
 public import LeanPool.KPZDirectedLandscape.Brownian.Bridge.Halves
 public import LeanPool.KPZDirectedLandscape.Brownian.Bridge.Standardization
-public import LeanPool.KPZDirectedLandscape.Brownian.Extension.CompactApproximation
 public import LeanPool.KPZDirectedLandscape.Brownian.Extension.CylinderContinuity
 public import LeanPool.KPZDirectedLandscape.Brownian.Extension.ProjectiveLimit
 public import LeanPool.KPZDirectedLandscape.Brownian.Fdd.GridLaw
@@ -45,10 +44,7 @@ public import LeanPool.KPZDirectedLandscape.Brownian.Grid.Restriction
 public import LeanPool.KPZDirectedLandscape.Brownian.Hit.Eventual
 public import LeanPool.KPZDirectedLandscape.Brownian.Hit.Finite
 public import LeanPool.KPZDirectedLandscape.Brownian.Hit.LinearBoundary
-public import LeanPool.KPZDirectedLandscape.Brownian.Modification.CompactWindow
-public import LeanPool.KPZDirectedLandscape.Brownian.Modification.DenseLimit
 public import LeanPool.KPZDirectedLandscape.Brownian.Modification.Glue
-public import LeanPool.KPZDirectedLandscape.Brownian.Modification.Interpolation
 public import LeanPool.KPZDirectedLandscape.Brownian.Reflect.StoppedSymmetry
 public import LeanPool.KPZDirectedLandscape.Brownian.Reflect.Terminal
 public import LeanPool.KPZDirectedLandscape.Brownian.Stop.CappedHit
@@ -93,9 +89,7 @@ public import LeanPool.KPZDirectedLandscape.FieldProbability.Nets.Internal
 public import LeanPool.KPZDirectedLandscape.FieldProbability.Nets.PairReduction
 public import LeanPool.KPZDirectedLandscape.FieldProbability.Weak.Polish
 public import LeanPool.KPZDirectedLandscape.Fredholm.Andreief.Integral
-public import LeanPool.KPZDirectedLandscape.Fredholm.Binet.Expansion
 public import LeanPool.KPZDirectedLandscape.Fredholm.Binet.Formula
-public import LeanPool.KPZDirectedLandscape.Fredholm.Binet.Selections
 public import LeanPool.KPZDirectedLandscape.Fredholm.Conjugation.Diagonal
 public import LeanPool.KPZDirectedLandscape.Fredholm.Core.Defs
 public import LeanPool.KPZDirectedLandscape.Fredholm.Core.Series

@@ -114,7 +114,8 @@ theorem cappedUpperHit_isStoppingTime (T : ℝ≥0) (u : ℝ) :
         cappedUpperHit_dense_test hD hdense, mem_preimage, tests, mem_iInter, mem_iUnion]
       exact forall_congr' fun n => ⟨fun ⟨d, hd, h⟩ => ⟨⟨d, hd⟩, h⟩,
         fun ⟨d, h⟩ => ⟨d, d.property, h⟩⟩
-    rw [he, brownianNaturalFiltration, Filtration.natural_eq_comap]
+    rw [he, brownianNaturalFiltration, PathLaws.brownianNaturalFiltration,
+      Filtration.natural_eq_comap]
     exact ⟨tests, htests, rfl⟩
 
 theorem cappedUpperHit_attains (T : ℝ≥0) {u : ℝ} (hu : 0 < u) (f : C(ℝ≥0, ℝ))

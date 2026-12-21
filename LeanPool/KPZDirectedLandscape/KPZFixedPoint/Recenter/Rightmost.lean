@@ -24,16 +24,10 @@ private theorem gridBrownian_at_zero (J : Finset ℝ) (w : J → ℝ)
     (i : J) (hi : i.val = 0) : gridBrownian J w i = 0 := by
   simp [gridBrownian, hi]
 
-private theorem isProbabilityMeasure_rootGrid (J : Finset ℝ) :
-    IsProbabilityMeasure (gridGaussian J) := by
-  unfold gridGaussian
-  infer_instance
-
 private theorem hittingAiryKernel_of_anchor_hit (h : FiniteWedge) (left : Bool)
     (r : TASEP.Positive) (x z v : ℝ) (i : h.sites) (hi : i.val = 0) (hz : z ≤ h.height i) :
     hittingAiryKernel h left r x z v = airyKernel r x z v := by
   classical
-  let : IsProbabilityMeasure (gridGaussian h.sites) := isProbabilityMeasure_rootGrid h.sites
   have ht : sideDistance left i = 0 := by cases left <;> simp [sideDistance, hi]
   have hrow (w : h.sites → ℝ) : hittingAiryIntegrand h left r x z v i w = airyKernel r x z v := by
     unfold hittingAiryIntegrand

@@ -13,6 +13,7 @@ module
 /- Modified by Lean Pool contributors when importing this project. -/
 
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
 import Mathlib.Tactic

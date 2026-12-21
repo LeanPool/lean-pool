@@ -88,3 +88,7 @@ theorem exists_subseq_tendsto_of_countable_marginals
     simpa only [Set.image, Set.range, mem_ofPred_eq, exists_exists_eq_and] using ht
   obtain ⟨Q, _, φ, hφ, hQ⟩ := hc.tendsto_subseq fun n => subset_closure (mem_range_self n)
   exact ⟨Q, φ, hφ, hQ⟩
+
+end PathLaws
+
+end

@@ -189,7 +189,7 @@ theorem eLpNorm_joint_l2_representative
     eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num : (2 : ℝ≥0∞) ≠ 0)
       (by norm_num) hf]
   congr 1
-  rw [lintegral_prod _ (hr.enorm.pow_const _).aemeasurable]
+  rw [lintegral_prod _ (hr.eNorm.pow_const _).aemeasurable]
   apply lintegral_congr_ae
   filter_upwards [hsection] with a ha
   calc

@@ -84,8 +84,10 @@ theorem tendsto_prod_inter_preimage
       Tendsto (fun i => P.real ((A ×ˢ C) ∩ R i ⁻¹' (B ×ˢ D))) l
         (𝓝 (P.real (A ×ˢ C) * P.real (B ×ˢ D))) := by
     have heq (i) : (A ×ˢ C) ∩ R i ⁻¹' (B ×ˢ D) =
-        (A ∩ T i ⁻¹' B) ×ˢ (C ∩ S i ⁻¹' D) := by ext p; simp only [mem_inter_iff, mem_prod,
-          mem_preimage, R]; tauto
+        (A ∩ T i ⁻¹' B) ×ˢ (C ∩ S i ⁻¹' D) := by
+      ext p
+      simp only [mem_inter_iff, mem_prod, mem_preimage, R]
+      tauto
     simp only [heq, P, measureReal_prod_prod]
     simpa only [mul_mul_mul_comm] using (hmT A B hA hB).mul (hmS C D hC hD)
   -- First extend the target rectangle, with a source rectangle fixed.

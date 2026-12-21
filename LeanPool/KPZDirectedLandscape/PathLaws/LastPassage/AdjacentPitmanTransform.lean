@@ -178,10 +178,14 @@ theorem adjacentPitmanUpdate_commute {n : ℕ} (i j : Fin n)
       adjacentPitmanUpdate j hj (adjacentPitmanUpdate i hi f) := by
   -- Disjointness makes each update leave the other's two inputs unchanged.
   have h1 : i ≠ j := by intro h; have := congrArg Fin.val h; omega
-  have h2 : i ≠ (⟨j.val + 1, hj⟩ : Fin n) := by intro h; have hh : i.val = j.val + 1 := congrArg
-    Fin.val h; omega
-  have h3 : (⟨i.val + 1, hi⟩ : Fin n) ≠ j := by intro h; have hh : i.val + 1 = j.val := congrArg
-    Fin.val h; omega
+  have h2 : i ≠ (⟨j.val + 1, hj⟩ : Fin n) := by
+    intro h
+    have hh : i.val = j.val + 1 := congrArg Fin.val h
+    omega
+  have h3 : (⟨i.val + 1, hi⟩ : Fin n) ≠ j := by
+    intro h
+    have hh : i.val + 1 = j.val := congrArg Fin.val h
+    omega
   have h4 : (⟨i.val + 1, hi⟩ : Fin n) ≠ ⟨j.val + 1, hj⟩ := by
     intro h; have hh : i.val + 1 = j.val + 1 := congrArg Fin.val h; omega
   funext k

@@ -19,7 +19,7 @@ universe u v
 
 namespace PathLaws
 
-abbrev BrownianGrowthExponent := Ioo (1 / 2 : ℝ) 1
+noncomputable abbrev BrownianGrowthExponent := Ioo (1 / 2 : ℝ) 1
 
 end PathLaws
 

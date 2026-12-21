@@ -73,7 +73,10 @@ theorem sq_det_le_pow_of_abs_entries_le {n : ℕ} (A : Matrix (Fin n) (Fin n) �
             (by simpa [abs_of_nonneg hC] using hA j i)
         _ = _ := by simp [pow_two, mul_assoc]
     have ham := Real.geom_mean_le_arith_mean Finset.univ (fun _ : Fin (n+1) => 1) z
-      (by simp) (by simp; positivity) (fun i _ => hz i)
+      (by simp) (by
+        simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
+          Nat.cast_add, Nat.cast_one, mul_one]
+        positivity) (fun i _ => hz i)
     have ham' : (∏ i, z i) ^ ((n + 1 : ℝ)⁻¹) ≤ (n + 1 : ℝ) * C^2 := by
       have hh : (∏ i, z i) ^ ((n + 1 : ℝ)⁻¹) ≤ G.trace / (n + 1 : ℝ) := by
         rw [hG.isHermitian.trace_eq_sum_eigenvalues]

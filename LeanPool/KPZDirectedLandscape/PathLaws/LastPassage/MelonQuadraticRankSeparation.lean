@@ -31,9 +31,9 @@ three comparisons `r₁ t < r t`, `r₁ t < 2*x*t^2`, and `2*x*t^2 < r₂ t`
 simultaneously on one common `atBot` tail, as in the comparison step of DOV E:close. -/
 theorem eventually_melon_rank_separation
     (r₁ r r₂ : ℝ → ℕ) {x₁ x x₂ : ℝ} (h₁x : x₁ < x) (hx₂ : x < x₂)
-    (h₁ : Tendsto (fun t => (r₁ t : ℝ) / t^2) atBot (𝓝 (2*x₁)))
-    (h : Tendsto (fun t => (r t : ℝ) / t^2) atBot (𝓝 (2*x)))
-    (h₂ : Tendsto (fun t => (r₂ t : ℝ) / t^2) atBot (𝓝 (2*x₂))) :
+    (h₁ : Tendsto (fun t => (r₁ t : ℝ) / t ^ 2) atBot (𝓝 (2 * x₁)))
+    (h : Tendsto (fun t => (r t : ℝ) / t ^ 2) atBot (𝓝 (2 * x)))
+    (h₂ : Tendsto (fun t => (r₂ t : ℝ) / t ^ 2) atBot (𝓝 (2 * x₂))) :
     ∀ᶠ t in atBot,
       r₁ t < r t ∧ (r₁ t : ℝ) < 2*x*t^2 ∧ 2*x*t^2 < (r₂ t : ℝ) := by
   -- Strictly ordered slopes order the earlier and central limits, and the central and later limits.

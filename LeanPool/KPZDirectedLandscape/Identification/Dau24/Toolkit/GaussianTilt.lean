@@ -76,7 +76,7 @@ theorem dau24_covariance_eq_zero_of_variance_eq_zero {Ω : Type*} [MeasurableSpa
 
 /-- An independent centered Gaussian coordinate `L ~ N(0, v)` is shifted by `v` under the tilt
 `exp (L - v / 2)`, inside any nonnegative test of `R + L • β`. -/
-theorem dau24_lintegral_tilt_indep {Ω S : Type*} [MeasurableSpace Ω] [Fintype S]
+theorem dau24_lintegral_tilt_indep {Ω S : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} [IsProbabilityMeasure P] {R : Ω → S → ℝ} {L : Ω → ℝ}
     (hR : Measurable R) (hL : Measurable L) (hind : IndepFun R L P) (v : ℝ≥0)
     (hlaw : P.map L = gaussianReal 0 v) (β : S → ℝ)

@@ -236,7 +236,6 @@ theorem krasikov_rational_factor_at_lower_endpoint {m : ℝ} (hm : 3 / 2 < m) :
     k * y - 12 * k)) < 2 / (3 * m) := by
     rw [div_lt_div_iff₀ hs (by positivity : 0 < 3 * m)]
     nlinarith
-
   simpa only [y, k, t, ← pow_mul] using hfinal
 
 /-- The sign of the cleared logarithmic derivative in Krasikov, Lemma 3.

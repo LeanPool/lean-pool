@@ -137,8 +137,11 @@ theorem measureReal_iUnion_le_tsum_majorant {Ω : Type*} [MeasurableSpace Ω]
       _ ≤ ∑' n, ENNReal.ofReal (a n) := by
         apply tsum_le_tsum
         intro n
-        rw [← ENNReal.ofReal_toReal (MeasureTheory.measure_ne_top μ (s n))]
-        exact ENNReal.ofReal_le_ofReal (h n)
+        change μ (s n) ≤ ENNReal.ofReal (a n)
+        calc
+          μ (s n) = ENNReal.ofReal (μ.real (s n)) :=
+            (ENNReal.ofReal_toReal (MeasureTheory.measure_ne_top μ (s n))).symm
+          _ ≤ ENNReal.ofReal (a n) := ENNReal.ofReal_le_ofReal (h n)
       _ = ENNReal.ofReal (∑' n, a n) :=
         (ENNReal.ofReal_tsum_of_nonneg ha hs).symm
   have ht := ENNReal.toReal_mono ENNReal.ofReal_ne_top hle
@@ -285,8 +288,8 @@ theorem dyadic_point_le_geometric {Ω : Type*} (F : ℝ → Ω → ℝ) (m : ℝ
         dsimp [t]
         omega
       rw [hleft, hright] at hstep
-      change |F ((j : ℝ) / 2 ^ (k + 1)) ω - F (((j / 2 : ℕ) : ℝ) / 2 ^ k) ω| ≤ m * q ^ (k + 1) at
-        hstep
+      change |F ((j : ℝ) / 2 ^ (k + 1)) ω - F (((j / 2 : ℕ) : ℝ) / 2 ^ k) ω| ≤
+        m * q ^ (k + 1) at hstep
       have htri := abs_sub_le (F ((j : ℝ) / 2 ^ (k + 1)) ω)
         (F (((j / 2 : ℕ) : ℝ) / 2 ^ k) ω) (F 0 ω)
       linarith

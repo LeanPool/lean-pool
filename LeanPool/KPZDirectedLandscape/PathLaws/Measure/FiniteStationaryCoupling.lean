@@ -109,7 +109,12 @@ theorem exists_stationary_probability {S : Type*} [Fintype S] [Nonempty S]
   have hu : ∀ n, (∀ x, 0 ≤ u n x) ∧ (∑ x, u n x = 1) := by
     intro n
     induction n with
-    | zero => simp [u, Pi.single_apply]; exact fun x => ite_nonneg zero_le_one le_rfl
+    | zero =>
+      constructor
+      · intro x
+        simp only [u, Function.iterate_zero_apply, Pi.single_apply]
+        exact ite_nonneg zero_le_one le_rfl
+      · simp [u, Pi.single_apply]
     | succ n ih =>
       have hstep : u (n + 1) = u n ᵥ* P := by simp [u, Function.iterate_succ_apply']
       rw [hstep]

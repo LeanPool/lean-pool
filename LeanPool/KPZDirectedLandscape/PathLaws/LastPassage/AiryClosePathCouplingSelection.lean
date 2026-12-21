@@ -52,7 +52,6 @@ theorem eventually_meeting_of_coupled_events {Ω : Type*} [MeasurableSpace Ω]
     have hsets : (L j)ᶜ =ᵐ[μ] ⋃ N, A N := by
       filter_upwards [hagree j] with ω hω
       simp only [mem_compl_iff, mem_iUnion, A, mem_iInter]
-      apply propext
       constructor
       · intro hnot
         rw [eventually_atTop] at hω

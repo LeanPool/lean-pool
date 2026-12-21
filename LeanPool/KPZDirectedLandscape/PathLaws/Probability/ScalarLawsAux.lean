@@ -152,7 +152,7 @@ theorem measure_eq_of_nonneg_compact_c1_integrals
       intro ρ hρ
       apply measure_congr
       filter_upwards [hρ] with x hx
-      exact propext ⟨fun ho => ⟨ho, hx⟩, fun ho => ho.1⟩
+      exact ⟨fun ho => ⟨ho, hx⟩, fun ho => ho.1⟩
     rw [hr μ hμ, hr ν hν]
     refine le_antisymm (hle μ ν ht _ (hO.inter hU) inter_subset_right) ?_
     refine hle ν μ (fun f hd hc hs hn => ?_) _ (hO.inter hU) inter_subset_right

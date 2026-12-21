@@ -28,7 +28,7 @@ open Filter MeasureTheory ProbabilityTheory
 open scoped Topology
 
 /-- Independent coordinates remain independent under a joint weak limit. -/
-theorem iIndepFun_eval_of_probabilityMeasure_tendsto {ι : Type*} [Fintype ι]
+theorem iIndepFun_eval_of_probabilityMeasure_tendsto {ι : Type*} [Finite ι]
     {X : ι → Type*} [∀ i, TopologicalSpace (X i)] [∀ i, SecondCountableTopology (X i)]
     [∀ i, TopologicalSpace.MetrizableSpace (X i)] [∀ i, MeasurableSpace (X i)] [∀ i, BorelSpace (X
       i)]
@@ -37,6 +37,7 @@ theorem iIndepFun_eval_of_probabilityMeasure_tendsto {ι : Type*} [Fintype ι]
     (hIndep : ∀ᶠ n in atTop,
       iIndepFun (fun i (x : ∀ i, X i) => x i) (μ n : Measure (∀ i, X i))) :
     iIndepFun (fun i (x : ∀ i, X i) => x i) (ν : Measure (∀ i, X i)) := by
+  let : Fintype ι := Fintype.ofFinite ι
   let marginals (ρ : ProbabilityMeasure (∀ i, X i)) (i : ι) : ProbabilityMeasure (X i) :=
     ρ.map (fun x ↦ x i)
   have indep_iff (ρ : ProbabilityMeasure (∀ i, X i)) :

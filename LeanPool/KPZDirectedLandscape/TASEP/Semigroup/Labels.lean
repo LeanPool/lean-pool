@@ -31,7 +31,7 @@ open Classical in
 noncomputable def semigroupLabelMeasure {N : ℕ} (hN : 0 < N) (k : ℕ) :
     Measure (Fin k → Fin N) :=
   letI : Nonempty (Fin N) := ⟨⟨0, hN⟩⟩
-  Measure.pi fun _ => (PMF.uniformOfFintype (Fin N)).toMeasure
+  Measure.pi fun _ => attemptLabelMeasure N
 
 open Classical in
 /-- Split the vector at the boundary between the two intervals of attempts. -/

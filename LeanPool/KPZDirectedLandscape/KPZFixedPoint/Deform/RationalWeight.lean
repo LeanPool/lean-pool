@@ -175,14 +175,14 @@ theorem scaledDiscreteAiry_eq_normalized_circle (bar : Bool) (ε r : TASEP.Posit
   · simp only [scaledDiscreteAiry, Bool.false_eq_true, ↓reduceIte, Complex.ofReal_mul,
       Complex.ofReal_inv]
     change (Real.sqrt ε.val : ℂ)⁻¹ * (TASEP.discreteS t n y p : ℂ) = _
-    rw [hf, circleIntegral.integral_congr hrad (fun w _ => by simpa only [Bool.false_eq_true,
-      ↓reduceIte] using he false w)]
+    rw [hf, circleIntegral.integral_congr hrad (fun w _ => by
+      simpa only [Bool.false_eq_true, ↓reduceIte] using he false w)]
     rw [show ρ.val = deformCircleRadius / 2 by rfl, deform_circle_change]
     ring
   · simp only [scaledDiscreteAiry, ↓reduceIte, Complex.ofReal_mul, Complex.ofReal_inv]
     change (Real.sqrt ε.val : ℂ)⁻¹ * (TASEP.discreteSBar t n y p : ℂ) = _
-    rw [hb, circleIntegral.integral_congr hrad (fun w _ => by simpa only [↓reduceIte] using he true
-      w)]
+    rw [hb, circleIntegral.integral_congr hrad (fun w _ => by
+      simpa only [↓reduceIte] using he true w)]
     rw [show ρ.val = deformCircleRadius / 2 by rfl, deform_circle_change]
     ring
 

@@ -42,11 +42,13 @@ private theorem map_uncurry_cells {ι : Type*} [Fintype ι] {κ : ι → Type*}
   simp_rw [Measure.pi_pi]
   exact (Fintype.prod_sigma (fun j : Σ i, κ i => ν j (A j))).symm
 
-private theorem indep_cell_blocks {ι Ω : Type*} [Fintype ι] {κ : ι → Type*}
-    [∀ i, Fintype (κ i)] [MeasurableSpace Ω] {μ : Measure Ω}
+private theorem indep_cell_blocks {ι Ω : Type*} [Finite ι] {κ : ι → Type*}
+    [∀ i, Finite (κ i)] [MeasurableSpace Ω] {μ : Measure Ω}
     {X : (Σ i, κ i) → Ω → ℝ} (hX : ∀ j, Measurable (X j))
     (hind : iIndepFun X μ) :
     iIndepFun (fun i f j => X ⟨i, j⟩ f) μ := by
+  let : Fintype ι := Fintype.ofFinite ι
+  let : ∀ i, Fintype (κ i) := fun i => Fintype.ofFinite (κ i)
   have := hind.isProbabilityMeasure
   let ν j := μ.map (X j)
   let block (i : ι) := Measure.pi (fun j : κ i => ν ⟨i, j⟩)

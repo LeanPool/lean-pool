@@ -115,7 +115,7 @@ theorem orderedAfter_bot [OrderBot I] [NullSingletonClass μ]
   have hs : {u : Fin n → I | StrictMono u ∧ ∀ i, ⊥ < u i} =ᵐ[Measure.pi (fun _ => μ)]
       {u : Fin n → I | StrictMono u} := by
     filter_upwards [hne] with u hu
-    exact propext ⟨fun h => h.1, fun h => ⟨h, fun i => bot_lt_iff_ne_bot.mpr (hu i)⟩⟩
+    exact ⟨fun h => h.1, fun h => ⟨h, fun i => bot_lt_iff_ne_bot.mpr (hu i)⟩⟩
   exact congrArg (fun ν => ∫⁻ u, ∏ i, X (u i) ω ∂ν) (Measure.restrict_congr_set hs)
 
 omit [TopologicalSpace I] [OrderClosedTopology I] [SecondCountableTopology I]

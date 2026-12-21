@@ -55,7 +55,7 @@ private theorem field_eLpNorm_le_geometric {Ω : Type*} [MeasurableSpace Ω]
   have ht := (one_div_pos.mpr (NNReal.coe_pos.mpr hp)).le
   rw [eLpNorm_nnreal_eq_lintegral hp.ne' hf.aestronglyMeasurable]
   have hpow := ENNReal.rpow_le_rpow hM ht
-  simpa only [enorm_eq_self,
+  simpa only [eNorm_eq_self,
     ← ENNReal.coe_rpow_of_nonneg _ ht, NNReal.mul_rpow, ← NNReal.rpow_natCast_mul,
     mul_comm (n : ℝ), NNReal.rpow_mul_natCast] using hpow
 
@@ -82,7 +82,7 @@ private theorem field_lintegral_pow_le_of_eLpNorm_le {Ω : Type*} [MeasurableSpa
   rw [eLpNorm_nnreal_pow_eq_lintegral hp.ne' hf.aestronglyMeasurable,
     ← ENNReal.coe_rpow_of_nonneg _ hpR.le, NNReal.mul_rpow, ← NNReal.rpow_mul,
     one_div_mul_cancel hpR.ne', NNReal.rpow_one] at hpow
-  simpa only [enorm_eq_self] using hpow
+  simpa only [eNorm_eq_self] using hpow
 
 private theorem field_lintegral_sum_pow_le_of_one_le {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) (N : ℕ) (f : ℕ → Ω → ℝ≥0) (hf : ∀ n, Measurable (f n))

@@ -492,7 +492,7 @@ theorem contDiff_whittaker_energy (N : ℕ) :
   apply ContDiff.sum
   intro i _
   have hcoord : ContDiff ℝ ∞ (fun p : TodaState N × TriangleCoordinates N => p.2 ⟨k, i⟩) :=
-    (contDiff_apply ℝ ℝ (⟨k, i⟩ : Σ k : Fin N, Fin (k.1 + 1))).comp contDiff_snd
+    (contDiff_apply ℝ (fun _ : Σ j : Fin N, Fin (j.1 + 1) => ℝ) ⟨k, i⟩).comp contDiff_snd
   exact (hcoord.sub (hentry k.succ i.castSucc)).exp.add
     ((hentry k.succ i.succ).sub hcoord).exp
 

@@ -31,7 +31,7 @@ theorem hasDerivAt_gaussianPDFReal_time {τ : ℝ} (hτ : 0 < τ) (x : ℝ) :
   -- Differentiate the normalizing factor and the exponential separately.
   have hnorm := (((hasDerivAt_id τ).const_mul (2 * Real.pi)).sqrt hp).inv hs
   have hexp := (((hasDerivAt_const τ (-x ^ 2)).div
-    ((hasDerivAt_id τ).const_mul 2) (by positivity))).exp
+    ((hasDerivAt_id τ).const_mul 2) (mul_ne_zero (by norm_num) hτ0))).exp
   convert hnorm.mul hexp using 1
   · rfl
   · simp only [gaussianPDFReal, NNReal.coe_mk, sub_zero, id_eq, mul_one,

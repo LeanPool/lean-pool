@@ -282,6 +282,7 @@ private theorem domain_bothHitSite_integrable (h : FiniteWedge) (r : TASEP.Posit
       (∫ w, hittingAiryIntegrand h false r y z v j w ∂gridGaussian h.sites)) := by
   let W := h.sites → ℝ
   let μ := gridGaussian h.sites
+  let : IsProbabilityMeasure μ := inferInstanceAs (IsProbabilityMeasure (gridGaussian h.sites))
   let L (p : ℝ × W) := hittingAiryIntegrand h true r x p.1 u i p.2
   let R (p : ℝ × W) := hittingAiryIntegrand h false r y p.1 v j p.2
   let F (p : ℝ × W × W) := L (p.1, p.2.1) * R (p.1, p.2.2)

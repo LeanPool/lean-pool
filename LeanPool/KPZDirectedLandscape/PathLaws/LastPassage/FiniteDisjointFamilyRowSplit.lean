@@ -100,7 +100,7 @@ theorem split_jump_tuple {a b : ℕ} {xy : TimeInterval}
   exact ⟨z, l, r, rfl, (fun _ => rfl), (fun _ => rfl)⟩
 
 
- /-- DOV L:split-path and E:split-at-m: adjoining the seam to two weak
+/-- DOV L:split-path and E:split-at-m: adjoining the seam to two weak
 jump tuples gives a full tuple and preserves every coordinate. -/
 theorem rejoin_jump_tuple {a b : ℕ} (xy : TimeInterval)
     (z : Icc xy.val.1 xy.val.2)

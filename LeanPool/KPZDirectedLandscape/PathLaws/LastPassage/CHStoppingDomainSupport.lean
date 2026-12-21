@@ -82,7 +82,7 @@ theorem support_spec (f : C(Icc a b, ℝ)) (K : ℝ) :
     intro u
     simpa only [neg_mul, ← sub_eq_add_neg] using ht u
 
- /-- The least and greatest maximizing contacts are unique (Corwin–Hammond Definition 5.4). -/
+/-- The least and greatest maximizing contacts are unique (Corwin–Hammond Definition 5.4). -/
 theorem support_unique (f : C(Icc a b, ℝ)) (K : ℝ)
     (l r : Icc a b)
     (hl : ∀ t, f t - K * (t : ℝ) ≤ f l - K * (l : ℝ))

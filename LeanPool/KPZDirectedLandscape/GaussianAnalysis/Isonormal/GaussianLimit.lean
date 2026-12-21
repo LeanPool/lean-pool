@@ -58,7 +58,7 @@ theorem hasGaussianLaw_of_tendsto_L2 {Ω : Type*} [MeasurableSpace Ω]
         push_cast
         ring_nf
       rw [dist_eq_norm, hsplit, norm_mul, Complex.norm_exp_ofReal_mul_I, one_mul,
-        Real.dist_eq, coe_nnnorm, Real.norm_eq_abs, ← abs_mul]
+        Real.dist_eq, coe_nnNorm, Real.norm_eq_abs, ← abs_mul]
       calc ‖Complex.exp (Complex.I * ↑(t * (a - b))) - 1‖ ≤ ‖t * (a - b)‖ :=
             Real.norm_exp_I_mul_ofReal_sub_one_le
         _ = |t * (a - b)| := Real.norm_eq_abs _

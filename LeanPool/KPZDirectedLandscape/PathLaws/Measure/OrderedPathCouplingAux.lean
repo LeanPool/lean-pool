@@ -177,7 +177,6 @@ theorem exists_coupling_lift {A B S T : Type*}
   obtain ⟨Γ, hprob, hfstΓ, hsndΓ, hmap⟩ :=
     exists_joint_observation_coupling_lift μ ν hf hg π hfst hsnd
   refine ⟨Γ, hprob, hfstΓ, hsndΓ, ?_⟩
-
   have hrel : ∀ᵐ q ∂Γ.map (Prod.map f g), q ∈ R := by simpa [hmap] using hπ
   -- Pull the relation on the observation law back along the observation map.
   exact (ae_map_iff (hf.prodMap hg).aemeasurable hR).1 hrel

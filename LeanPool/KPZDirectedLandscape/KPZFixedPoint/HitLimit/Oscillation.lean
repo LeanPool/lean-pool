@@ -182,8 +182,9 @@ theorem hitWindow_eventually_control {m : ℕ} (n : TASEP.Positive → Fin m →
     (htail ε 0 N hM).trans (le_trans (by gcongr; exact mul_nonneg ε.property.le (Nat.cast_nonneg _))
       hMtail)
   have hB₁le (i : Fin m) : geometricSequence.real (B₁ i) ≤ p / (2 * ((m : ℝ) + 1)) :=
-    (htail ε (a i) (2 * L) hu).trans (le_trans (by gcongr; exact mul_nonneg ε.property.le
-      (Nat.cast_nonneg _)) hδtail)
+    (htail ε (a i) (2 * L) hu).trans (le_trans (by
+      gcongr
+      exact mul_nonneg ε.property.le (Nat.cast_nonneg _)) hδtail)
   refine ⟨B₀ ∪ ⋃ i, B₁ i, hB₀.union (MeasurableSet.iUnion hB₁), ?_, ?_⟩
   · have hb := (measureReal_union_le B₀ (⋃ i, B₁ i)).trans
       (add_le_add hB₀le (measureReal_iUnion_fintype_le B₁))

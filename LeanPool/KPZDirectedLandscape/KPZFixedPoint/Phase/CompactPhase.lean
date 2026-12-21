@@ -36,10 +36,10 @@ private theorem airy_scaled_exponent_bounds
   have habs : |A| + |B| ≤ |A - B| + |A + B| := by
     have ha := abs_add_le (A - B) (A + B)
     have hb := abs_sub (A + B) (A - B)
-    rw [show A - B + (A + B) = 2 * A by ring, abs_mul, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)] at
-      ha
-    rw [show A + B - (A - B) = 2 * B by ring, abs_mul, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)] at
-      hb
+    rw [show A - B + (A + B) = 2 * A by ring, abs_mul,
+      abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)] at ha
+    rw [show A + B - (A - B) = 2 * B by ring, abs_mul,
+      abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)] at hb
     linarith only [ha, hb]
   have ho : |δ ^ 3 * (A - B)| ≤ r + R + 1 := by
     rw [hodd]

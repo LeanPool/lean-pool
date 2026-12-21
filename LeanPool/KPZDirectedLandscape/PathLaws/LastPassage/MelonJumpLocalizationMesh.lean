@@ -71,7 +71,7 @@ theorem normalized_jump_mesh_brackets (m : ℕ) (hm : 0 < m) {a : ℝ}
     refine ⟨e, e, ?_, ?_, ?_⟩
     · simpa [e] using he.le
     · simpa [e] using he.ge
-    · simp [e]
+    · simp only [one_div, sub_self]
       positivity
   · have ha_lt : a < 2 := lt_of_le_of_ne ha₁ ha
     have hsub : (0 : ℝ) ≤ a - 1 / 4 := by linarith

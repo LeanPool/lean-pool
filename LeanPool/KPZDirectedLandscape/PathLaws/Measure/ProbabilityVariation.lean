@@ -34,13 +34,13 @@ theorem totalVariation_sub_div_two_le_of_apply_bound
   -- Express the event bound as a bound on the signed measure's extended norm.
   have hevent (A : Set E) (hA : MeasurableSet A) : ‖s A‖ₑ ≤ C := by
     simpa only [s, Measure.toSignedMeasure_sub_apply hA, measureReal_def,
-      Real.enorm_eq_ofReal_abs] using h A hA
+      Real.eNorm_eq_ofReal_abs] using h A hA
   -- Approximate attainment of variation reduces its bound to one measurable event.
   have hvariation : s.variation univ ≤ 2 * C := by
     apply le_of_forall_lt_imp_le_of_dense
     intro a ha
     obtain ⟨A, _, hA, haA⟩ :=
-      s.exists_subset_lt_enorm_apply_of_lt_variation MeasurableSet.univ ha
+      s.exists_subset_lt_eNorm_apply_of_lt_variation MeasurableSet.univ ha
     have hmul : 2 * ‖s A‖ₑ ≤ 2 * C := by
       gcongr
       exact hevent A hA

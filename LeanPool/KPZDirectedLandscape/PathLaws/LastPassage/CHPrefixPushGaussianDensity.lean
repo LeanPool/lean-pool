@@ -51,8 +51,8 @@ theorem ch_gaussian_prefix_push_density {n : ℕ} (j : Fin n) (δ M : ℝ) (v : 
   have hsquare (i : Fin (n + 1)) :
       (z i + s - a i)^2 - (z i - a i)^2 ≤ 8 * M + 4 := by
     have hmul : 2 * s * (z i - a i) ≤ 8 * M := by
-      have h := mul_nonneg (show 0 ≤ 2 * s by linarith) (show 0 ≤ 2 * M - (z i - a i) by linarith
-        [hcoord i])
+      have h := mul_nonneg (show 0 ≤ 2 * s by linarith) (show 0 ≤ 2 * M - (z i - a i) by
+        linarith [hcoord i])
       have h' := mul_nonneg (show 0 ≤ 2 - s by linarith) hM
       nlinarith
     nlinarith [sq_nonneg (s - 2)]

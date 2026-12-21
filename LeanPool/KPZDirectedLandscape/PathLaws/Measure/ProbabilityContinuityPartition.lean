@@ -139,9 +139,8 @@ theorem exists_finite_continuity_labeling
     simp only [mem_compl_iff, mem_iUnion, not_exists]
     intro z hz hxz
     let i := e.symm ⟨z, hz⟩
-    have hi := congrFun hx i
-    simp [f, bad, B, i] at hi
-    exact (not_lt_of_ge hi) hxz
+    have hi : x ∉ B i := of_decide_eq_false (congrFun hx i)
+    exact hi (by simpa [B, i] using hxz)
   · -- A nonzero profile selects one ball common to both points.
     intro a ha x y hx hy
     have hex : ∃ i, a i = true := by

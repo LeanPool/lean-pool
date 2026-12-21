@@ -44,7 +44,7 @@ theorem errors_small {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProb
       simpa [Real.norm_eq_abs] using this
     have h32 : δ ^ ((3 : ℝ) / 2) ≤ ‖(o n w).restrict K‖ ^ ((3 : ℝ) / 2) :=
       Real.rpow_le_rpow hδ.le hle (by norm_num)
-    show c - 1 ≤ a ^ (‖(o n w).restrict K‖ ^ ((3 : ℝ) / 2)) - 1
+    change c - 1 ≤ a ^ (‖(o n w).restrict K‖ ^ ((3 : ℝ) / 2)) - 1
     linarith [Real.rpow_le_rpow_of_exponent_le ha.le h32]
   have hev : ∀ᶠ n in atTop, ∫ w, airySheetErrorWeight K hK a ha (o n w) ∂μ < 1 + ε * (c - 1) :=
     hlim.eventually (gt_mem_nhds (by nlinarith))

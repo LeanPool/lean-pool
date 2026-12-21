@@ -35,7 +35,7 @@ theorem greedy_interval_estimate
     (∑ j ∈ Finset.range K, if bad j then a else 0) ≤
       ∑ j ∈ Finset.range (K + L), x j := by
   induction K using Nat.strong_induction_on generalizing x bad with
-  | h K ih =>
+  | ind K ih =>
     by_cases hK : K = 0
     · subst K
       simpa only [Finset.range_zero, Finset.sum_empty, zero_add] using

@@ -59,7 +59,7 @@ theorem ordered_row_upper_count_iff {n : ℕ} (v : Fin n → ℝ)
 equivalence, including repeated zero-based ranks, thresholds, or clocks. This
 is a Lean auxiliary derivation for the finite-dimensional step of DOV
 T:airy-line. -/
-theorem ordered_row_upper_count_tests_iff {n : ℕ} {ι : Type*} [Fintype ι]
+theorem ordered_row_upper_count_tests_iff {n : ℕ} {ι : Type*}
     (v : ι → Fin n → ℝ) (hv : ∀ a, ∀ i j, i ≤ j → v a j ≤ v a i)
     (rank : ι → Fin n) (u : ι → ℝ) :
     (∀ a, v a (rank a) ≤ u a) ↔

@@ -38,7 +38,7 @@ theorem conditional_det_add_optional_one {β γ : Type*} [Fintype β] [Fintype �
 
 open Classical in
 /-- Sum over subsets of a finite subtype by mapping them back to the ambient type. -/
-theorem conditional_sum_subtype_powerset {γ : Type*} [DecidableEq γ]
+theorem conditional_sum_subtype_powerset {γ : Type*}
     (A : Finset γ) (f : Finset γ → ℝ) :
     (∑ T ∈ (Finset.univ : Finset A).powerset, f (T.map (Function.Embedding.subtype _))) =
       ∑ B ∈ A.powerset, f B := by

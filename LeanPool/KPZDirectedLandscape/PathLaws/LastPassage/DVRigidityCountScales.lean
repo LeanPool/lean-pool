@@ -39,7 +39,6 @@ theorem dv_rigidity_count_scale_bounds {kappa i m : ℝ}
   have ha : 0 < a := Real.rpow_pos_of_pos hi _
   have ht : 0 < t := div_pos hm (mul_pos hk hi)
   -- Factor both normalized thresholds using the adjacent powers of i.
-
   have hab : a = i * b := by
     dsimp [a, b]
     exact rpow_two_thirds_eq_mul_neg_one_third hi
@@ -108,7 +107,6 @@ theorem dv_rigidity_count_scale_pi_bounds {i m : ℝ} (hi : 0 < i) (hm : 0 < m) 
   let k : ℝ := (3 * Real.pi / 2) ^ ((2 : ℝ) / 3)
   have hk : 0 < k := Real.rpow_pos_of_pos (by positivity) _
   -- The bound on π gives κ³ < 27, hence κ < 3.
-
   have hk3 : k < 3 := by
     have hp : 0 < 3 * Real.pi / 2 := by positivity
     have hpow : k ^ (3 : ℝ) = (3 * Real.pi / 2) ^ (2 : ℕ) := by
@@ -120,7 +118,6 @@ theorem dv_rigidity_count_scale_pi_bounds {i m : ℝ} (hi : 0 < i) (hm : 0 < m) 
       nlinarith [Real.pi_pos, Real.pi_lt_d2, sq_nonneg (Real.pi - 3)]
     exact (Real.rpow_lt_rpow_iff hk.le (by norm_num) (by norm_num)).mp hcube
   -- Apply the general count inequalities and compare their constants.
-
   have hbase := dv_rigidity_count_scale_bounds hk hi hm
   dsimp only at hbase
   have hmk : m / 5 ≤ m / k := by

@@ -99,7 +99,7 @@ theorem lintegral_prefix_add_interval {T : ℝ≥0} (f : Iic T → ℝ≥0∞)
   have hne : ∀ᵐ u ∂μ, u ≠ s := ae_iff.mpr (by simp)
   have ha : Icc s t =ᵐ[μ] Ioc s t := by
     filter_upwards [hne] with u hu
-    exact propext ⟨fun h => ⟨lt_of_le_of_ne h.1 (Ne.symm hu), h.2⟩,
+    exact ⟨fun h => ⟨lt_of_le_of_ne h.1 (Ne.symm hu), h.2⟩,
       fun h => ⟨h.1.le, h.2⟩⟩
   have hunion : Iic s ∪ Ioc s t = Iic t := by
     ext u

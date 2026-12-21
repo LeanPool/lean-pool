@@ -39,7 +39,6 @@ theorem tendsto_exp_compactNorm_sub_of_stretched_tail
   have hq : 0 < q := by norm_num [q]
   have hqp : q * p = 1 := by norm_num [p, q]
   have hpq : p * q = 1 := by norm_num [p, q]
-
   -- Transfer each strict tail bound to the limit by Fatou on indicators.
   have htailV : ∀ t : ℝ, 0 < t →
       μ {ω | t < ‖V ω‖} ≤ ENNReal.ofReal (K * Real.exp (-b * t ^ p)) := by
@@ -51,7 +50,6 @@ theorem tendsto_exp_compactNorm_sub_of_stretched_tail
       exact measurableSet_lt measurable_const (hU n).norm
     have hB : MeasurableSet B :=
       measurableSet_lt measurable_const hV.norm
-
     -- Strict inequality persists eventually along each convergent sample path.
     have hind : ∀ᵐ ω ∂μ,
         B.indicator (fun _ => (1 : ℝ≥0∞)) ω ≤
@@ -69,7 +67,6 @@ theorem tendsto_exp_compactNorm_sub_of_stretched_tail
         rw [Filter.liminf_congr hval]
         simp
       · simp only [Set.indicator_of_notMem hωB, zero_le]
-
     have h_int :
         (∫⁻ ω, B.indicator (fun _ => (1 : ℝ≥0∞)) ω ∂μ) ≤
           liminf
@@ -81,7 +78,6 @@ theorem tendsto_exp_compactNorm_sub_of_stretched_tail
           lintegral_mono_ae hind
         _ ≤ _ :=
           lintegral_liminf_le (fun n => measurable_const.indicator (hA n))
-
     have hIntA (n : ℕ) :
         (∫⁻ ω, (A n).indicator (fun _ => (1 : ℝ≥0∞)) ω ∂μ) = μ (A n) := by
       rw [lintegral_indicator (hA n)]
@@ -90,7 +86,6 @@ theorem tendsto_exp_compactNorm_sub_of_stretched_tail
         (∫⁻ ω, B.indicator (fun _ => (1 : ℝ≥0∞)) ω ∂μ) = μ B := by
       rw [lintegral_indicator hB]
       simp
-
     have h_le : μ B ≤ liminf (fun n => μ (A n)) atTop := by
       simpa only [hIntA, hIntB] using h_int
     change μ B ≤ ENNReal.ofReal (K * Real.exp (-b * t ^ p))
@@ -101,18 +96,15 @@ theorem tendsto_exp_compactNorm_sub_of_stretched_tail
         Filter.liminf_le_liminf
           (Filter.Eventually.of_forall (fun n => htail n t ht))
       _ = _ := by simp
-
   -- The powered error is measurable and converges almost surely to zero.
   let X : ℕ → Ω → ℝ := fun n ω => ‖U n ω - V ω‖ ^ p
   have hX : ∀ n, Measurable (X n) := by
     intro n
     exact (Real.continuous_rpow_const hp.le).measurable.comp ((hU n).sub hV).norm
-
   have hpow : Tendsto (fun x : ℝ => x ^ p) (𝓝 0) (𝓝 0) := by
     have hc : ContinuousAt (fun x : ℝ => x ^ p) 0 :=
       continuousAt_id.rpow continuousAt_const (Or.inr hp)
     simpa only [Real.zero_rpow hp.ne'] using hc.tendsto
-
   have hXlim : ∀ᵐ ω ∂μ, Tendsto (fun n => X n ω) atTop (𝓝 0) := by
     filter_upwards [hlim] with ω hω
     have hsub : Tendsto (fun n => U n ω - V ω) atTop (𝓝 0) := by
@@ -122,7 +114,6 @@ theorem tendsto_exp_compactNorm_sub_of_stretched_tail
     have hnorm : Tendsto (fun n => ‖U n ω - V ω‖) atTop (𝓝 0) := by
       simpa using hsub.norm
     exact hpow.comp hnorm
-
   -- Split the error tail at half of the inverse power and use the union bound.
   have hXtail : ∀ n u, 0 < u →
       μ {ω | u < X n ω} ≤
@@ -136,7 +127,6 @@ theorem tendsto_exp_compactNorm_sub_of_stretched_tail
       dsimp [s]
       rw [Real.div_rpow (Real.rpow_nonneg hu.le q) (by norm_num : (0 : ℝ) ≤ 2)]
       rw [← Real.rpow_mul hu.le, hqp, Real.rpow_one]
-
     have hsub : {ω | u < X n ω} ⊆
         {ω | s < ‖U n ω‖} ∪ {ω | s < ‖V ω‖} := by
       intro ω hω
@@ -159,7 +149,6 @@ theorem tendsto_exp_compactNorm_sub_of_stretched_tail
               _ ≤ s + s := add_le_add hUnle hVle
               _ = u ^ q := by dsimp [s]; ring
           exact (not_lt_of_ge hle) hpowlt
-
     calc
       μ {ω | u < X n ω} ≤ μ ({ω | s < ‖U n ω‖} ∪ {ω | s < ‖V ω‖}) :=
         measure_mono hsub
@@ -177,7 +166,6 @@ theorem tendsto_exp_compactNorm_sub_of_stretched_tail
           ring
         rw [he]
         ring
-
   -- Choose a rate strictly below the decay rate and apply the accepted result.
   have hd : 0 < b / (2 : ℝ) ^ p :=
     div_pos hb (Real.rpow_pos_of_pos (by norm_num) _)
@@ -189,10 +177,8 @@ theorem tendsto_exp_compactNorm_sub_of_stretched_tail
       (fun n ω => Real.rpow_nonneg (norm_nonneg _) _) hXlim
       (2 * K) (b / (2 : ℝ) ^ p) r
       (mul_nonneg (by norm_num) hK.le) hr hrd hXtail
-
   have hexp (x : ℝ) : (Real.exp r) ^ x = Real.exp (r * x) := by
     rw [Real.rpow_def_of_pos (Real.exp_pos r), Real.log_exp]
-
   refine ⟨Real.exp r, Real.one_lt_exp_iff.mpr hr, ?_, ?_⟩
   · intro n
     simpa only [X, p, hexp] using hInt n

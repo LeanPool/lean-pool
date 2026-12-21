@@ -99,7 +99,7 @@ private theorem gaussianWeighted_hermite_ou (r s x : ℝ) (hrs : r ^ 2 + s ^ 2 =
       r ^ n * (realHermite n).eval x * gaussianWeighted 1 := by
   -- Combine the Hermite recurrence with Gaussian integration by parts.
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     cases n with
     | zero => simp [realHermite_zero]
     | succ n =>
@@ -144,7 +144,6 @@ unit-variance Gaussian Ornstein–Uhlenbeck transition with eigenvalue r to the 
 proved using the polynomial recurrence and the degree-one case of
 PathLaws.integral_polynomial_mul_hermite_gaussian.
 This is an auxiliary calculation for Adler–van Moerbeke §7.1, (7.2). -/
-
 theorem integral_hermite_gaussian_ou (r s x : ℝ) (hrs : r ^ 2 + s ^ 2 = 1) (n : ℕ) :
     Integrable (fun z : ℝ => aeval (r * x + s * z) (hermite n)) (gaussianReal 0 1) ∧
     (∫ z : ℝ, aeval (r * x + s * z) (hermite n) ∂gaussianReal 0 1) =
@@ -171,7 +170,6 @@ theorem integral_hermite_gaussian_ou (r s x : ℝ) (hrs : r ^ 2 + s ^ 2 = 1) (n 
 /-- The Gaussian transition with correlation `r` has Hermite eigenvalue `r ^ n`,
 by `integral_hermite_gaussian_ou` and `gaussianReal_map_const_mul`; see
 Adler–van Moerbeke §7.1. -/
-
 theorem integral_hermite_gaussian_transition (r x : ℝ) (hr : r ^ 2 ≤ 1) (n : ℕ) :
     Integrable (fun y : ℝ => aeval y (hermite n))
       (gaussianReal (r * x) ⟨1 - r ^ 2, sub_nonneg.mpr hr⟩) ∧
@@ -197,7 +195,6 @@ theorem integral_hermite_gaussian_transition (r x : ℝ) (hr : r ^ 2 ≤ 1) (n :
 
 /-- Pointwise Gaussian detailed balance, an auxiliary calculation for the kernel in
 Adler–van Moerbeke §7.1. -/
-
 theorem gaussian_transition_detailed_balance (r x y : ℝ) (hr : r ^ 2 < 1) :
     gaussianPDFReal 0 1 x * gaussianPDFReal (r * x) ⟨1 - r ^ 2, (sub_pos.mpr hr).le⟩ y =
     gaussianPDFReal 0 1 y * gaussianPDFReal (r * y) ⟨1 - r ^ 2, (sub_pos.mpr hr).le⟩ x := by
@@ -221,7 +218,6 @@ theorem gaussian_transition_detailed_balance (r x y : ℝ) (hr : r ^ 2 < 1) :
 
 /-- Gaussian transition matrix elements for Adler–van Moerbeke §7.1, (7.2), using
 `integral_hermite_gaussian_transition` and `integral_hermite_mul_hermite_gaussian`. -/
-
 theorem integral_hermite_gaussian_transition_matrix (r : ℝ) (hr : r ^ 2 ≤ 1) (m n : ℕ) :
     (∀ x : ℝ, Integrable (fun y : ℝ => aeval y (hermite n))
       (gaussianReal (r * x) ⟨1 - r ^ 2, sub_nonneg.mpr hr⟩)) ∧

@@ -138,7 +138,7 @@ theorem isStoppingTime_cappedDyadicCeil_provider
 /-- Shifting a fixed continuous path gives a continuous family of future paths,
 as used in the limit in [BI-4.1] and [BI-4.7]. -/
 theorem continuous_brownianVectorIncrementPathOn_provider
-    {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {ι : Type*}
     (L : ℝ≥0) (w : ι → C(ℝ≥0, ℝ)) :
     Continuous (fun r => brownianVectorIncrementPathOn L r w) := by
   -- Continuity of evaluation gives continuity of both shifted endpoint values.
@@ -151,7 +151,7 @@ theorem continuous_brownianVectorIncrementPathOn_provider
 /-- The stopped future path is measurable, the random variable used in
 [BI-4.1] and [BI-4.7]. -/
 theorem measurable_brownianVectorIncrementPathOn_stopping_provider
-    {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {ι : Type*} [Fintype ι]
     (L : ℝ≥0) (τ : (ι → C(ℝ≥0, ℝ)) → ℝ≥0)
     (hτ : IsStoppingTime (brownianVectorNaturalFiltration (ι := ι))
       (fun w => (τ w : WithTop ℝ≥0))) :
@@ -439,6 +439,7 @@ theorem brownianVector_strongMarkov_provider
   exact ((Measure.map_apply hm hS).symm.trans
     (congrArg (fun μ => μ S) hlaw)).symm
 
+omit [DecidableEq ι] in
 /-- Independent Brownian coordinates satisfy the joint stopping-time identity
 used for suffix exchange in [BI-4.1] and reflection in [BI-4.7]. -/
 theorem brownianProduct_strongMarkov_provider
@@ -456,6 +457,7 @@ theorem brownianProduct_strongMarkov_provider
         (fun w => brownianVectorIncrementPathOn L (τ w) w)
         (inferInstance : MeasurableSpace (ι → C(Set.Iic L, ℝ))))
       (Measure.pi (fun i => (W i).toMeasure)) := by
+  classical
   exact brownianVector_strongMarkov_provider _ (1 : Matrix ι ι ℝ) T L
     (isBrownianVectorOn_pi_provider W hW (T + L)) τ hτ hcap
 

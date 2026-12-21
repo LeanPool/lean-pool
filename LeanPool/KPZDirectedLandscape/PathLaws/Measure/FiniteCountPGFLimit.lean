@@ -71,7 +71,7 @@ theorem cauchySeq_count_coeff_of_pgf (p : ℕ → ℕ → ℝ)
     ∀ m, CauchySeq (fun n => p n m) := by
   intro m
   induction m using Nat.strong_induction_on with
-  | h m ih =>
+  | ind m ih =>
     apply Metric.cauchySeq_iff.2
     intro ε hε
     let z : ℝ := min (ε / 4) 1

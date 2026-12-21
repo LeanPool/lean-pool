@@ -40,7 +40,6 @@ private theorem raise_root {ν : ℝ} {x y : ℝ≥0∞}
 
 /-- Summable real moment bounds control a countable sum
 (Krätschmer–Urusov, Theorem 1.1, moment estimate). -/
-
 theorem lintegral_rpow_tsum_le_ofReal {Ω ι : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     [Countable ι] {f : ι → Ω → ℝ≥0∞} (hf : ∀ i, AEMeasurable (f i) μ) {ν : ℝ} (hν : 0 < ν)
     {b : ι → ℝ} (hb : ∀ i, 0 ≤ b i) (hbs : Summable b)

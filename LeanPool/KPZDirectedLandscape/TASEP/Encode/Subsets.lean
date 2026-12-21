@@ -84,7 +84,9 @@ private theorem rectangle_col_fiber_card {N : ℕ} {L U : ℤ}
   classical
   rw [Fintype.card_congr Equiv.subtypeSum, Fintype.card_sum]
   have : IsEmpty {i : Fin N // rectangleColBlock (Sum.inl i : RectangleMinorIndex S) =
-      n.castSucc} := ⟨fun i => by have h := congrArg Fin.val i.property; change N = n.val at h;
+      n.castSucc} := ⟨fun i => by
+        have h := congrArg Fin.val i.property
+        change N = n.val at h
         omega⟩
   rw [Fintype.card_eq_zero, zero_add]
   let e := (Equiv.subtypeEquivRight (fun p : S =>

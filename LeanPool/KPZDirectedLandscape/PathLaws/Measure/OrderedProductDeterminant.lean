@@ -122,7 +122,7 @@ private theorem restrict_box_eq_of_ordered_test_integrals {n : ℕ}
     (ofCompactSupport (θ i) (θ i).continuous (hθ i).2.1).compContinuous
       ⟨fun w => w i, continuous_apply i⟩
   have hΘ (w : Fin n → ℝ) : Θ w = ∏ i, θ i (w i) := by
-    simp only [Θ, coe_prod, Finset.prod_apply, compContinuous_apply, ofCompactSupport]
+    simp only [Θ, FunLike.coe_prod, Finset.prod_apply, compContinuous_apply, ofCompactSupport]
     rfl
   have hΘnonneg (w : Fin n → ℝ) : 0 ≤ Θ w := by
     rw [hΘ]
@@ -249,7 +249,7 @@ theorem measure_ordered_product_eq_integral_det {n : ℕ} (N : Measure (Fin n �
       (ofCompactSupport (φ i) (hφ i).1 (hφ i).2).compContinuous
         ⟨fun w => w i, continuous_apply i⟩
     have hf (w : Fin n → ℝ) : f w = ∏ i, φ i (w i) := by
-      simp only [f, coe_prod, Finset.prod_apply, compContinuous_apply, ofCompactSupport]
+      simp only [f, FunLike.coe_prod, Finset.prod_apply, compContinuous_apply, ofCompactSupport]
       rfl
     have hidentity := (htest φ hφ horder).2.2
     have hparts := integral_density_parts d hd f

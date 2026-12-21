@@ -299,7 +299,7 @@ theorem eLpNorm_top_eq_at_zero {f : ℝ → ℝ} (hf : Continuous f)
   have hae : ∀ᵐ x ∂volume, f x ≤ (eLpNormEssSup f volume).toReal := by
     filter_upwards [ae_le_eLpNormEssSup (f := f) (μ := volume)] with x hx
     have hh := ENNReal.toReal_mono hfinite hx
-    simpa only [toReal_enorm, Real.norm_eq_abs, abs_of_nonneg (hn x)] using hh
+    simpa only [toReal_eNorm, Real.norm_eq_abs, abs_of_nonneg (hn x)] using hh
   have hclosed : IsClosed {x | f x ≤ (eLpNormEssSup f volume).toReal} :=
     isClosed_le hf continuous_const
   have hall : ∀ x, f x ≤ (eLpNormEssSup f volume).toReal := by

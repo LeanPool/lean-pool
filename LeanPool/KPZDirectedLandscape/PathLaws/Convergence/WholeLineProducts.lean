@@ -72,7 +72,7 @@ theorem continuous_restrictToWindow_provider {E : Type*} [TopologicalSpace E] (m
 
 /-- Tuples of continuous profiles and vector-valued continuous paths have
 the same compact-open topology (H `lem:mubetaweak`). -/
-theorem continuous_bundleProfiles_provider {ι : Type*} [Fintype ι] :
+theorem continuous_bundleProfiles_provider {ι : Type*} :
     Continuous (bundleProfiles (ι := ι)) := by
   -- Joint evaluation is continuous in each profile coordinate.
   apply ContinuousMap.continuous_of_continuous_uncurry
@@ -81,7 +81,7 @@ theorem continuous_bundleProfiles_provider {ι : Type*} [Fintype ι] :
 
 /-- The inverse tuple identification is continuous, for the law spaces in
 H `lem:mubetaweak` and `prop:KPZH_cons`. -/
-theorem continuous_unbundleProfiles_provider {ι : Type*} [Fintype ι] :
+theorem continuous_unbundleProfiles_provider {ι : Type*} :
     Continuous (unbundleProfiles (ι := ι)) := by
   -- Each component is postcomposition with a coordinate evaluation.
   exact continuous_pi fun i => ContinuousMap.continuous_postcomp (ContinuousMap.eval i)
@@ -172,7 +172,7 @@ theorem isTightMeasureSet_iff_window_restrictions_provider
 /-- Tight coordinate marginals make a finite tuple of whole-line paths
 tight, even when the coordinates are dependent (H `lem:mubetaweak`). -/
 theorem isTightMeasureSet_finite_profiles_of_marginals_provider
-    {ι : Type*} [Fintype ι] (S : Set (ProbabilityMeasure (ι → C(ℝ, ℝ))))
+    {ι : Type*} [Countable ι] (S : Set (ProbabilityMeasure (ι → C(ℝ, ℝ))))
     (h : ∀ i : ι, IsTightMeasureSet
       ((fun P : ProbabilityMeasure (ι → C(ℝ, ℝ)) =>
         (P.map (fun f => f i)).toMeasure) '' S)) :
@@ -300,7 +300,7 @@ theorem tendsto_of_window_restrictions_provider
 /-- Compact-window tightness of every scalar coordinate gives tightness
 of a finite vector of whole-line paths (H `lem:mubetaweak`). -/
 theorem isTightMeasureSet_vector_paths_of_tight_window_marginals_provider
-    {ι : Type*} [Fintype ι] (S : Set (ProbabilityMeasure C(ℝ, ι → ℝ)))
+    {ι : Type*} [Finite ι] (S : Set (ProbabilityMeasure C(ℝ, ι → ℝ)))
     (h : ∀ (i : ι) (m : ℕ), IsTightMeasureSet
       ((fun P : ProbabilityMeasure C(ℝ, ι → ℝ) =>
         (P.map (fun f => restrictToWindow m (profileCoordinate i f))).toMeasure) '' S)) :
@@ -357,7 +357,7 @@ evaluations identify a vector-valued whole-line path limit. This is the
 general concluding step of H `lem:mubetaweak`, consumed again when real
 drift laws are identified in `prop:KPZH_cons`. -/
 theorem tendsto_vector_paths_of_tight_window_marginals_of_fdd_provider
-    {ι : Type*} [Fintype ι] (Q : ℕ → ProbabilityMeasure C(ℝ, ι → ℝ))
+    {ι : Type*} [Finite ι] (Q : ℕ → ProbabilityMeasure C(ℝ, ι → ℝ))
     (P : ProbabilityMeasure C(ℝ, ι → ℝ))
     (htight : ∀ (i : ι) (m : ℕ), IsTightMeasureSet
       (range (fun n => ((Q n).map
@@ -365,6 +365,7 @@ theorem tendsto_vector_paths_of_tight_window_marginals_of_fdd_provider
     (hfdd : ∀ A : Finset ℝ,
       Tendsto (fun n => (Q n).map (finiteSpatialEval A)) atTop
         (𝓝 (P.map (finiteSpatialEval A)))) : Tendsto Q atTop (𝓝 P) := by
+  let : Fintype ι := Fintype.ofFinite ι
   -- The scalar window bounds imply joint tightness; finite evaluations
   -- identify every cluster law by the continuous-path uniqueness theorem.
   have ht := isTightMeasureSet_vector_paths_of_tight_window_marginals_provider (range Q) (by

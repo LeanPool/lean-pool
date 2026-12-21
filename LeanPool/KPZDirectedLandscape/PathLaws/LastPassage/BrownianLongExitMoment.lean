@@ -42,15 +42,15 @@ theorem brownian_long_exit_probability {Ω : Type*} [MeasurableSpace Ω]
     (hYm : (∫ z, Real.exp (((1 / 32 : ℝ) *
       ((Real.sqrt m * n ^ ((2 : ℝ) / 3)) / n)) * Y z) ∂μ) ≤
       Real.exp (∫ u in (Real.sqrt (n / (n - Real.sqrt m * n ^ ((2 : ℝ) / 3))) -
-        ((1 / 32 : ℝ) * ((Real.sqrt m * n ^ ((2 : ℝ) / 3)) / n)) / 2)..
-        (Real.sqrt (n / (n - Real.sqrt m * n ^ ((2 : ℝ) / 3))) +
+        ((1 / 32 : ℝ) * ((Real.sqrt m * n ^ ((2 : ℝ) / 3)) / n)) / 2)..(Real.sqrt
+        (n / (n - Real.sqrt m * n ^ ((2 : ℝ) / 3))) +
         ((1 / 32 : ℝ) * ((Real.sqrt m * n ^ ((2 : ℝ) / 3)) / n)) / 2),
         (n - Real.sqrt m * n ^ ((2 : ℝ) / 3)) * u + n / u))
     (hFm : (∫ z, Real.exp (-((1 / 32 : ℝ) *
       ((Real.sqrt m * n ^ ((2 : ℝ) / 3)) / n)) * F z) ∂μ) ≤
       Real.exp (∫ u in (1 + 2 * ((1 / 32 : ℝ) *
-        ((Real.sqrt m * n ^ ((2 : ℝ) / 3)) / n)))..
-        (1 + ((1 / 32 : ℝ) * ((Real.sqrt m * n ^ ((2 : ℝ) / 3)) / n))),
+        ((Real.sqrt m * n ^ ((2 : ℝ) / 3)) / n)))..(1 + ((1 / 32 : ℝ) *
+        ((Real.sqrt m * n ^ ((2 : ℝ) / 3)) / n))),
         n * u + n / u)) :
     let p := Real.sqrt m * n ^ ((2 : ℝ) / 3)
     let «λ» := (1 / 32 : ℝ) * (p / n)

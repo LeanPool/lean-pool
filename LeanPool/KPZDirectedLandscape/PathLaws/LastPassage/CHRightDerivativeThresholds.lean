@@ -10,6 +10,7 @@ module
 
 public import Mathlib.Analysis.Convex.Deriv
 public import Mathlib.Topology.Instances.EReal.Lemmas
+import Mathlib.Analysis.Convex.Slope
 import Mathlib.Tactic
 
 /-! # CH right derivative thresholds -/

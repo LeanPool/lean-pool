@@ -90,8 +90,9 @@ theorem PredictableElementary.memLp_process_provider
   intro k _
   have hc := (H.memLp_coeff k).comp_snd μ
   -- Restricting to a deterministic interval preserves L².
-  convert hc.indicator ((measurableSet_Ioc : MeasurableSet
-    (Ioc (H.left k).1 (H.right k).1)).preimage measurable_fst) using 1
+  have hioc : MeasurableSet (Prod.fst ⁻¹' Ioc (H.left k).1 (H.right k).1 : Set (ℝ≥0 × Ω)) :=
+    measurableSet_Ioc.preimage measurable_fst
+  convert hc.indicator hioc.nullMeasurableSet using 1
   ext z
   simp only [Set.indicator_apply, Set.mem_preimage, Set.mem_Ioc]
 
@@ -250,7 +251,7 @@ theorem condExp_weighted_increment_zero
   intro A hA _
   have hAs := ℱ.mono hqs A hA
   have hz := integral_weighted_increment hB s t hst i (A.indicator ξ)
-    (hm.indicator hAs) (hξ.indicator (ℱ.le s.1 A hAs))
+    (hm.indicator hAs) (hξ.indicator (ℱ.le s.1 A hAs).nullMeasurableSet)
   simp only [Pi.zero_apply, integral_zero]
   symm
   rw [← integral_indicator (ℱ.le q.1 A hA)]

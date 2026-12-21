@@ -39,7 +39,7 @@ theorem closeGapTransform_entry_formulas (b δ e f g h : ℝ) :
   -- Expand both two-term products entry by entry and collect the average and difference terms.
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [closeGapTransform, Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_two,
+    simp [closeGapTransform, Matrix.mul_apply, Fin.sum_univ_two,
       Matrix.of_apply] <;> ring
 
 /-- Dauvergne–Virág, *Bulk properties of the Airy line ensemble*, Proposition 5.4:

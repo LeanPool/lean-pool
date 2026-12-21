@@ -43,7 +43,7 @@ theorem rankOne_evalProduct_integrable (μ : Measure X) [SigmaFinite μ]
   refine (integrable_prod_iff (μ := ν) (ν := ρ) hm.aestronglyMeasurable).2 ⟨?_, ?_⟩
   · exact he.mono (fun t ht => (rankOne_evalProduct_section hf t ht).1)
   · refine (hw.const_mul (k.factorial : ℝ)).mono' hm.norm.integral_prod_right'.aestronglyMeasurable
-    ?_
+      ?_
     filter_upwards [he] with t ht
     change ‖∫ z, ‖rankOneEvalProduct f t z‖ ∂ρ‖ ≤ _
     rw [Real.norm_of_nonneg (integral_nonneg fun z => norm_nonneg (rankOneEvalProduct f t z))]

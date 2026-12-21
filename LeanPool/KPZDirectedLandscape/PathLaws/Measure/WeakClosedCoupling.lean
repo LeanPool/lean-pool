@@ -73,7 +73,6 @@ theorem exists_closed_coupling_of_marginal_tendsto {A B : Type*}
   have hne : (atTop ⊓ comap Q (𝓝 P)).NeBot := by
     rw [neBot_inf_comap_iff_map]
     simpa only [MapClusterPt, ClusterPt, inf_comm] using hP
-
   have hQlim : Tendsto Q (atTop ⊓ comap Q (𝓝 P)) (𝓝 P) :=
     tendsto_comap.mono_left inf_le_right
   -- Continuity of each coordinate projection transfers weak convergence to the limit marginals.

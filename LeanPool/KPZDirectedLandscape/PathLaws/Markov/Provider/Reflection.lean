@@ -54,7 +54,6 @@ theorem brownian_reflection_principle_provider :
       W.toMeasure {w | a ≤ w T} := by
     apply measure_congr
     filter_upwards [hrem] with w hw
-    apply propext
     change (w ∈ E ∧ 0 ≤ (brownianIncrementPath (τ w) w) (T - τ w)) ↔ a ≤ w T
     constructor
     · rintro ⟨hwE, hwpos⟩
@@ -68,7 +67,6 @@ theorem brownian_reflection_principle_provider :
       W.toMeasure (E \ {w | a ≤ w T}) := by
     apply measure_congr
     filter_upwards [hrem, hne] with w hw hwne
-    apply propext
     change (w ∈ E ∧ (brownianIncrementPath (τ w) w) (T - τ w) ≤ 0) ↔
       (w ∈ E ∧ ¬ a ≤ w T)
     constructor

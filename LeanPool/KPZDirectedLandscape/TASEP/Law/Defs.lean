@@ -29,6 +29,18 @@ open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+/-- The uniform distribution of one attempted update label. -/
+noncomputable def attemptLabelMeasure (N : ℕ) : Measure (Fin N) :=
+  Measure.uniformOfFinset Finset.univ
+
+instance (N : ℕ) [Nonempty (Fin N)] : IsProbabilityMeasure (attemptLabelMeasure N) := by
+  refine ⟨?_⟩
+  rw [attemptLabelMeasure, Measure.uniformOfFinset_apply]
+  simp only [Set.mem_univ, Finset.filter_true, Finset.card_univ, Fintype.card_fin]
+  have hN : 0 < N := by
+    simpa only [Fintype.card_fin] using (Fintype.card_pos (α := Fin N))
+  exact ENNReal.div_self (by exact_mod_cast hN.ne') ENNReal.natCast_ne_top
+
 open Classical in
 /-- The transition law obtained by superposing the labelled attempt clocks. -/
 noncomputable def law {N : ℕ} (t : ℝ≥0) (y : Config N) : Measure (Config N) := by
@@ -37,7 +49,7 @@ noncomputable def law {N : ℕ} (t : ℝ≥0) (y : Config N) : Measure (Config N
     letI : Nonempty (Fin N) := ⟨⟨0, h⟩⟩
     Measure.sum fun k : ℕ =>
       poissonMeasure ((N : ℝ≥0) * t) {k} •
-        (Measure.pi fun _ : Fin k => (PMF.uniformOfFintype (Fin N)).toMeasure).map
+        (Measure.pi fun _ : Fin k => attemptLabelMeasure N).map
           (fun labels => (List.ofFn labels).foldl attempt y)
   else Measure.dirac y
 

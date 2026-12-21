@@ -456,7 +456,7 @@ theorem reaches_lower {n m : ℕ} {S : Set (Fin (m + 2))}
       Relation.ReflTransGen (DownStep S b l r p) y z := by
     intro k
     induction k using Nat.strong_induction_on with
-    | h k ih =>
+    | ind k ih =>
       intro y hw hy hyord
       by_cases heq : y = z
       · subst y

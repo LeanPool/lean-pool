@@ -540,7 +540,6 @@ theorem gaussian_chamber_entrance_l1 {n : ℕ} {t : ℝ≥0} (ht : 0 < t) :
     apply Filter.Tendsto.congr' _ tendsto_const_nhds
     filter_upwards [hsmall] with ε hε using
       (integral_spaced_gaussian_chamber_eq_one (n := n) ht hε.1).2.symm
-  refine ⟨hLI, hmass, ?_, ?_⟩
   -- The absolute differences tend to zero and are bounded by twice the majorant.
   have hconv : Filter.Tendsto (fun ε : ℝ => ∫ y, |D ε y - L y| ∂μ)
       (nhdsWithin 0 (Set.Ioi 0)) (nhds (∫ _y, (0 : ℝ) ∂μ)) := by
@@ -557,9 +556,9 @@ theorem gaussian_chamber_entrance_l1 {n : ℕ} {t : ℝ≥0} (ht : 0 < t) :
     · exact (hM.const_mul 2).integrableOn
     · exact Filter.Eventually.of_forall (fun y => by
         simpa only [sub_self, abs_zero] using ((hlim y).sub_const (L y)).abs)
-  · simpa only [integral_zero] using hconv
-  · intro ε hε
-    -- Subtraction and absolute value preserve integrability of the two densities.
-    exact ((integral_spaced_gaussian_chamber_eq_one (n := n) ht hε).1.sub hLI).norm
+  refine ⟨hLI, hmass, by simpa only [integral_zero] using hconv, ?_⟩
+  intro ε hε
+  -- Subtraction and absolute value preserve integrability of the two densities.
+  exact ((integral_spaced_gaussian_chamber_eq_one (n := n) ht hε).1.sub hLI).norm
 
 end PathLaws

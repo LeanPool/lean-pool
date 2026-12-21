@@ -146,7 +146,7 @@ theorem tendsto_detOneSub_rbmBiorthogonal_threshold (X0 : ℕ → ℝ) {t : ℝ}
         · show q.2 ≤ a q.1 - 1 / ((N : ℝ) + 1)
           linarith [hmono Nq (le_of_max_le_right hN)]
       exact tendsto_const_nhds.congr' (hev.mono fun N hN => by
-        show K' p q = tlCutKernel (D N) K' p q
+        change K' p q = tlCutKernel (D N) K' p q
         rw [tlCutKernel_of_mem _ hN.1 hN.2]))
   have hleft (N : ℕ) : Fredholm.detOneSub (Kf N) = Fredholm.detOneSub (⟨K,
       isAdmissible_rbmBiorthogonalKernel X0 ht n (rbmThresholdSeq a N)⟩ :

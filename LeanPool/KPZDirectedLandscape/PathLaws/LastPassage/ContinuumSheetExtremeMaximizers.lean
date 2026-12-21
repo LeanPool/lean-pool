@@ -119,8 +119,6 @@ theorem isCompact_sheetSeamMaximizers_of_bounded_attainment
   have hclosed : IsClosed {y : ℝ | A (p.1, y) + B (y, p.2) = M} := by
     exact isClosed_eq (A.continuous.comp (continuous_const.prodMk continuous_id) |>.add
       (B.continuous.comp (continuous_id.prodMk continuous_const))) continuous_const
-  apply IsCompact.of_isClosed_subset isCompact_Icc hclosed
-  intro y hy
-  exact hconfined y hy
+  exact isCompact_Icc.of_isClosed_subset hclosed (fun y hy => hconfined y hy)
 
 end PathLaws.DL

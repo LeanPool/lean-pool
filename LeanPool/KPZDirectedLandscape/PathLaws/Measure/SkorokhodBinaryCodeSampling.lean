@@ -33,21 +33,17 @@ theorem exists_binary_prefix_interval_sampler (w : List Bool → ℝ)
       ∀ p, (Measure.comap ((↑) : Ico (0 : ℝ) 1 → ℝ) volume)
         {u | List.ofFn (fun i : Fin p.length => sample u i.val) = p} = ENNReal.ofReal (w p) := by
   classical
-
   /- Recursive definition on snoc, implemented by recursion on the reversed list. -/
   let loAux : List Bool → ℝ :=
     List.rec 0 (fun b p ih =>
       ih + if b then w (p.reverse ++ [false]) else 0)
   let lo : List Bool → ℝ := fun p => loAux p.reverse
-
   have hlo_nil : lo [] = 0 := by
     simp [lo, loAux]
-
   have hlo_snoc (p : List Bool) (b : Bool) :
       lo (p ++ [b]) =
         lo p + if b then w (p ++ [false]) else 0 := by
     simp [lo, loAux]
-
   /- The list after n steps.  At each step, false is selected exactly below
      the left/right child boundary. -/
   let path : Ico (0 : ℝ) 1 → ℕ → List Bool := fun u n =>
@@ -55,19 +51,15 @@ theorem exists_binary_prefix_interval_sampler (w : List Bool → ℝ)
       (fun _ p =>
         p ++ [if (u : ℝ) < lo p + w (p ++ [false]) then false else true])
       n
-
   let sample : Ico (0 : ℝ) 1 → ℕ → Bool := fun u n =>
     if (u : ℝ) < lo (path u n) + w (path u n ++ [false])
     then false
     else true
-
   have hpath_zero (u : Ico (0 : ℝ) 1) : path u 0 = [] := by
     rfl
-
   have hpath_succ (u : Ico (0 : ℝ) 1) (n : ℕ) :
       path u (n + 1) = path u n ++ [sample u n] := by
     rfl
-
   have hpath_ofFn : ∀ (n : ℕ) (u : Ico (0 : ℝ) 1),
       List.ofFn (fun i : Fin n => sample u i.val) = path u n := by
     intro n
@@ -80,7 +72,6 @@ theorem exists_binary_prefix_interval_sampler (w : List Bool → ℝ)
         rw [List.ofFn_succ']
         simpa only [Fin.val_castSucc, Fin.val_last, List.concat_eq_append] using congrArg (fun q
           => q ++ [sample u n]) (ih u) |>.trans (hpath_succ u n).symm
-
   /- Exact interval characterization for the recursively generated path. -/
   have hchar : ∀ (p : List Bool) (u : Ico (0 : ℝ) 1),
       path u p.length = p ↔
@@ -93,7 +84,6 @@ theorem exists_binary_prefix_interval_sampler (w : List Bool → ℝ)
       have hF : 0 ≤ w (p ++ [false]) := hw _
       have hT : 0 ≤ w (p ++ [true]) := hw _
       have hsum := hchildren p
-
       have hchild_parent (c : Bool)
           (hc : (u : ℝ) ∈ Ico (lo (p ++ [c]))
             (lo (p ++ [c]) + w (p ++ [c]))) :
@@ -101,7 +91,6 @@ theorem exists_binary_prefix_interval_sampler (w : List Bool → ℝ)
         cases c <;>
           simp [hlo_snoc, Set.mem_Ico] at hc ⊢ <;>
           constructor <;> linarith [hc.1, hc.2]
-
       have hbit (hp : path u p.length = p)
           (hparent : (u : ℝ) ∈ Ico (lo p) (lo p + w p)) :
           sample u p.length = b ↔
@@ -116,7 +105,6 @@ theorem exists_binary_prefix_interval_sampler (w : List Bool → ℝ)
           by_cases hlt : (u : ℝ) < lo p + w (p ++ [false]) <;>
           simp [hlt, hlo_snoc, Set.mem_Ico] at hparent ⊢ <;>
           grind
-
       rw [show (p ++ [b]).length = p.length + 1 by simp,
         hpath_succ]
       conv_lhs => rw [← List.concat_eq_append, ← List.concat_eq_append, List.concat_inj]
@@ -128,14 +116,12 @@ theorem exists_binary_prefix_interval_sampler (w : List Bool → ℝ)
           hchild_parent b hc
         have hp : path u p.length = p := (ih u).mpr hparent
         exact ⟨hp, (hbit hp hparent).mpr hc⟩
-
   have hprefix : ∀ (p : List Bool) (u : Ico (0 : ℝ) 1),
       List.ofFn (fun i : Fin p.length => sample u i.val) = p ↔
         (u : ℝ) ∈ Ico (lo p) (lo p + w p) := by
     intro p u
     rw [hpath_ofFn]
     exact hchar p u
-
   /- Each bit fiber is a finite union of prefix intervals. -/
   have hfiber (n : ℕ) (b : Bool) :
       {u : Ico (0 : ℝ) 1 | sample u n = b} =
@@ -159,17 +145,14 @@ theorem exists_binary_prefix_interval_sampler (w : List Bool → ℝ)
         List.length_singleton] at heq
       rw [hpath_succ, ← hpath_ofFn n u] at heq
       exact ((List.concat_inj.mp (by simpa only [List.concat_eq_append] using heq))).2
-
   have hmeas_fiber (n : ℕ) (b : Bool) :
       MeasurableSet {u : Ico (0 : ℝ) 1 | sample u n = b} := by
     rw [hfiber n b]
     exact MeasurableSet.iUnion fun f =>
       measurable_subtype_coe measurableSet_Ico
-
   have hcoord (n : ℕ) :
       Measurable (fun u : Ico (0 : ℝ) 1 => sample u n) := by
     exact measurable_to_countable' (fun b => hmeas_fiber n b)
-
   /- Child intervals remain inside the root interval. -/
   have hbounds : ∀ p, 0 ≤ lo p ∧ lo p + w p ≤ 1 := by
     intro p
@@ -181,7 +164,6 @@ theorem exists_binary_prefix_interval_sampler (w : List Bool → ℝ)
       have hs := hchildren p
       cases b <;> simp only [hlo_snoc, Bool.false_eq_true,
         ite_false, ite_true, add_zero] <;> constructor <;> linarith
-
   have hprob (p : List Bool) :
       (Measure.comap ((↑) : Ico (0 : ℝ) 1 → ℝ) volume)
         {u | List.ofFn (fun i : Fin p.length => sample u i.val) = p} =
@@ -204,7 +186,6 @@ theorem exists_binary_prefix_interval_sampler (w : List Bool → ℝ)
     rw [hset, himage, Real.volume_Ico]
     congr 1
     ring
-
   exact ⟨lo, sample, hlo_nil, measurable_pi_iff.mpr hcoord,
     hlo_snoc, hprefix, hprob⟩
 

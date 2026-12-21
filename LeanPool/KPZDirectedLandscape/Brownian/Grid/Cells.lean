@@ -118,8 +118,7 @@ private theorem sum_gridCut_length {ι : Type*} [Fintype ι] (p : ι → Prop)
   intro S
   induction S using Finset.strongInductionOn
   rename_i S ih
-  ·
-    intro v hv hS
+  · intro v hv hS
     subst S
     rcases hv with rfl | ⟨x, hx, rfl⟩
     · have he : gridCut p r 0 = ∅ := by
