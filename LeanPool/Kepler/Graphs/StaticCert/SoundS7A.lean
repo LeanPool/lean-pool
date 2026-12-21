@@ -27,7 +27,6 @@ Complete Pure-Kernel Soundness of the Extended `StaticPeel` S7A Iso-DAG Checker 
 
 namespace Kepler.Graphs.StaticCert
 
-open Classical
 open Kepler.Text
 open Kepler.Assembly
 open Kepler.Graphs
@@ -203,8 +202,9 @@ private theorem checkHolesMaskS7AK_sound {mask : Nat} {hs : List (List Nat)}
 private theorem checkFinalsDualGmpS7AK_eq_spec (D y3 y4 yA : Nat) (fs : List (List Nat)) (acc : Nat)
   :
     checkFinalsDualGmpS7AK D y3 y4 yA fs acc = checkFinalsDualGmpS7 D y3 y4 yA fs acc := by
-  have hsh4 : ∀ v, Nat.shiftLeft v 4 = Nat.mul 16 v := fun v => by rw [nat_shiftLeft_eq]; change v *
-    16 = 16 * v; exact Nat.mul_comm v 16
+  have hsh4 : ∀ v, Nat.shiftLeft v 4 = Nat.mul 16 v := fun v => by
+    rw [nat_shiftLeft_eq]
+    exact Nat.mul_comm v 16
   rw [← checkFinalsDualGmpS7K_eq]
   induction fs generalizing acc with
   | nil => rfl
@@ -217,16 +217,16 @@ private theorem checkFinalsDualGmpS7AK_eq_spec (D y3 y4 yA : Nat) (fs : List (Li
       acc) _ =
         Bool.rec (motive := fun _ => Option Nat) none (checkFinalsDualGmpS7K D y3 y4 yA fs acc) _
       simp only [hsh4]; rw [ih]; rfl
-    · change Bool.rec (motive := fun _ => Option Nat) none (checkFinalsDualGmpS7AK D y3 y4 yA fs _)
-      _ =
+    · change Bool.rec (motive := fun _ => Option Nat) none
+        (checkFinalsDualGmpS7AK D y3 y4 yA fs _) _ =
         Bool.rec (motive := fun _ => Option Nat) none (checkFinalsDualGmpS7K D y3 y4 yA fs _) _
       simp only [hsh4]; rw [ih]; rfl
-    · change Bool.rec (motive := fun _ => Option Nat) none (checkFinalsDualGmpS7AK D y3 y4 yA fs _)
-      _ =
+    · change Bool.rec (motive := fun _ => Option Nat) none
+        (checkFinalsDualGmpS7AK D y3 y4 yA fs _) _ =
         Bool.rec (motive := fun _ => Option Nat) none (checkFinalsDualGmpS7K D y3 y4 yA fs _) _
       simp only [hsh4]; rw [ih]; rfl
-    · change Bool.rec (motive := fun _ => Option Nat) none (checkFinalsDualGmpS7AK D y3 y4 yA fs _)
-      _ =
+    · change Bool.rec (motive := fun _ => Option Nat) none
+        (checkFinalsDualGmpS7AK D y3 y4 yA fs _) _ =
         Bool.rec (motive := fun _ => Option Nat) none (checkFinalsDualGmpS7K D y3 y4 yA fs _) _
       simp only [hsh4]; rw [ih]; rfl
     · exact ih _
@@ -234,8 +234,9 @@ private theorem checkFinalsDualGmpS7AK_eq_spec (D y3 y4 yA : Nat) (fs : List (Li
 private theorem checkFinalsDualGmpD1S7AK_eq_spec (y3 y4 yA : Nat) (fs : List (List Nat)) (acc : Nat)
   :
     checkFinalsDualGmpD1S7AK y3 y4 yA fs acc = checkFinalsDualGmpS7 1 y3 y4 yA fs acc := by
-  have hsh4 : ∀ v, Nat.shiftLeft v 4 = Nat.mul 16 v := fun v => by rw [nat_shiftLeft_eq]; change v *
-    16 = 16 * v; exact Nat.mul_comm v 16
+  have hsh4 : ∀ v, Nat.shiftLeft v 4 = Nat.mul 16 v := fun v => by
+    rw [nat_shiftLeft_eq]
+    exact Nat.mul_comm v 16
   have hmul1 : ∀ x : Nat, Nat.mul 1 x = x := fun x => Nat.one_mul x
   have hd1 : ∀ (gs : List (List Nat)) (a cs W : Nat), Nat.ble cs 1 = true →
       Bool.rec (motive := fun _ => Option Nat) (checkFinalsDualGmpS7K 1 y3 y4 yA gs a)
@@ -244,10 +245,14 @@ private theorem checkFinalsDualGmpD1S7AK_eq_spec (y3 y4 yA : Nat) (fs : List (Li
         hcs => by
     have := Nat.ble_eq.mp hcs
     match cs with
-    | 0 => change checkFinalsDualGmpS7K 1 y3 y4 yA gs (a + W) = checkFinalsDualGmpS7K 1 y3 y4 yA gs
-      (a + 1 * W); rw [Nat.one_mul]
-    | 1 => change checkFinalsDualGmpS7K 1 y3 y4 yA gs a = checkFinalsDualGmpS7K 1 y3 y4 yA gs (a + 0
-      * W); simp
+    | 0 =>
+      change checkFinalsDualGmpS7K 1 y3 y4 yA gs (a + W) =
+        checkFinalsDualGmpS7K 1 y3 y4 yA gs (a + 1 * W)
+      rw [Nat.one_mul]
+    | 1 =>
+      change checkFinalsDualGmpS7K 1 y3 y4 yA gs a =
+        checkFinalsDualGmpS7K 1 y3 y4 yA gs (a + 0 * W)
+      simp
     | _ + 2 => omega
   have hsf_k : ∀ (l : List Nat), squanderFaceFastS7AK (listLenS7AK l 0) = squanderFaceFastK
     (listLenK l 0) := fun l => by
@@ -318,8 +323,9 @@ private theorem farkasPassSmallS7AK_eq (effMaxF : Nat) (P : PeelState) (vc hGmp 
     y0BuildSpec ds y0 = st5.2.2.2.2 ∧
     y0SumSpec ds ≤ fuel * 255 ∧
     (∀ d ∈ ds, d.1 = 0 → d.2.1 < 16) := by
-  have hsh4 : ∀ v, Nat.shiftLeft v 4 = Nat.mul 16 v := fun v => by rw [nat_shiftLeft_eq]; change v *
-    16 = 16 * v; exact Nat.mul_comm v 16
+  have hsh4 : ∀ v, Nat.shiftLeft v 4 = Nat.mul 16 v := fun v => by
+    rw [nat_shiftLeft_eq]
+    exact Nat.mul_comm v 16
   induction fuel generalizing code rhs0 y3 y4 yA y0 with
   | zero =>
     change Bool.rec (motive := fun _ => Option (Nat × Nat × Nat × Nat × Nat)) none (some (rhs0, y3,
@@ -374,8 +380,10 @@ private theorem farkasPassSmallS7AK_eq (effMaxF : Nat) (P : PeelState) (vc hGmp 
       rw [he_eq, hvk_eq, hk_eq, hv_eq, hy_eq, hc'_eq] at h
       let e := Nat.mod code 16384; let vk := Nat.mod e 64; let kind := Nat.div vk 16; let v :=
         Nat.mod vk 16; let y := Nat.div e 64; let code' := Nat.div code 16384
-      have hy_le : y ≤ 255 := by have : e < 16384 := Nat.mod_lt code (by decide); change e / 64 ≤
-        255; omega
+      have hy_le : y ≤ 255 := by
+        have : e < 16384 := Nat.mod_lt code (by decide)
+        change e / 64 ≤ 255
+        omega
       by_cases hnv : Nat.ble P.nv v = true
       · rw [show Nat.ble P.nv (Nat.mod (Nat.mod (Nat.mod code 16384) 64) 16) = true from hnv] at h;
         cases h
@@ -391,7 +399,6 @@ private theorem farkasPassSmallS7AK_eq (effMaxF : Nat) (P : PeelState) (vc hGmp 
         rw [hsh4, hh_eq, minVertexWeightS7FastK_eq, minVertexWeightS7K_eq, triExcessS7K_eq,
           tqExcessS7K_eq, hdy] at h
         unfold sumDualRhsGmpS7 buildDualGmpS7 y0BuildSpec y0SumSpec
-        simp only [Bool.eq_false_iff.mpr hnv, Bool.false_eq_true, ↓reduceIte]
         by_cases hk0 : Nat.beq kind 0 = true
         · rw [show Nat.beq (Nat.div (Nat.mod (Nat.mod code 16384) 64) 16) 0 = true from hk0] at h
           have hk0_u : Nat.beq (Nat.div (Nat.mod (Nat.mod code 16384) 64) 16) 0 = true := hk0
@@ -400,7 +407,9 @@ private theorem farkasPassSmallS7AK_eq (effMaxF : Nat) (P : PeelState) (vc hGmp 
           rcases ih code' _ _ _ _ _ h with ⟨hr, hb, hy0, hys, hd16⟩
           refine ⟨by rw [← hvc]; exact hr, hb, hy0, Nat.le_trans (Nat.add_le_add hys hy_le) (by rw
             [Nat.add_mul, Nat.one_mul]), fun d hm hkd => ?_⟩
-          rcases List.mem_cons.mp hm with rfl | hm'; exact hv16; exact hd16 d hm' hkd
+          rcases List.mem_cons.mp hm with rfl | hm'
+          · exact hv16
+          · exact hd16 d hm' hkd
         · have hk0b := Bool.eq_false_iff.mpr hk0
           rw [show Nat.beq (Nat.div (Nat.mod (Nat.mod code 16384) 64) 16) 0 = false from hk0b] at h
           have hk0b_u : Nat.beq (Nat.div (Nat.mod (Nat.mod code 16384) 64) 16) 0 = false := hk0b
@@ -413,16 +422,19 @@ private theorem farkasPassSmallS7AK_eq (effMaxF : Nat) (P : PeelState) (vc hGmp 
             have hnot0 : ∀ d ∈ (kind, v, y) :: unpackSmallDualsS7 f code', (∀ d' ∈
               unpackSmallDualsS7 f code', d'.1 = 0 → d'.2.1 < 16) → d.1 = 0 → d.2.1 < 16 := fun d hm
               hrest hkd => by
-              rcases List.mem_cons.mp hm with rfl | hm'; exfalso; dsimp only at hkd; rw [hkd] at
-                hk0b; cases hk0b; exact hrest d hm' hkd
+              rcases List.mem_cons.mp hm with rfl | hm'
+              · dsimp only at hkd
+                rw [hkd] at hk0b
+                cases hk0b
+              · exact hrest d hm' hkd
             by_cases hk1 : Nat.beq kind 1 = true
-            · rw [show Nat.beq (Nat.div (Nat.mod (Nat.mod code 16384) 64) 16) 1 = true from hk1] at
-              h
+            · have hk1u : Nat.beq (Nat.div (Nat.mod (Nat.mod code 16384) 64) 16) 1 = true := hk1
+              rw [hk1u] at h
               simp only [show Nat.beq (Nat.div (Nat.mod (Nat.mod code 16384) 64) 16) 1 = true from
                 hk1, hh0_u, ↓reduceIte]
               rcases ih code' _ _ _ _ _ h with ⟨hr, hb, hy0, hys, hd16⟩
-              exact ⟨by rw [← hvc]; exact hr, hb, hy0, Nat.le_trans hys (by rw [Nat.add_mul,
-                Nat.one_mul]; exact Nat.le_add_right _ 255), fun d hm => hnot0 d hm hd16⟩
+              exact ⟨by rw [← hvc]; exact hr, hb, hy0,
+                Nat.le_trans hys (by omega), fun d hm => hnot0 d hm hd16⟩
             · have hk1b := Bool.eq_false_iff.mpr hk1
               rw [show Nat.beq (Nat.div (Nat.mod (Nat.mod code 16384) 64) 16) 1 = false from hk1b]
                 at h
@@ -434,8 +446,8 @@ private theorem farkasPassSmallS7AK_eq (effMaxF : Nat) (P : PeelState) (vc hGmp 
                 simp only [show Nat.beq (Nat.div (Nat.mod (Nat.mod code 16384) 64) 16) 2 = true from
                   hk2, hh0_u, ↓reduceIte]
                 rcases ih code' _ _ _ _ _ h with ⟨hr, hb, hy0, hys, hd16⟩
-                exact ⟨by rw [← hvc]; exact hr, hb, hy0, Nat.le_trans hys (by rw [Nat.add_mul,
-                  Nat.one_mul]; exact Nat.le_add_right _ 255), fun d hm => hnot0 d hm hd16⟩
+                exact ⟨by rw [← hvc]; exact hr, hb, hy0,
+                Nat.le_trans hys (by omega), fun d hm => hnot0 d hm hd16⟩
               · rw [show Nat.beq (Nat.div (Nat.mod (Nat.mod code 16384) 64) 16) 2 = false from
                 Bool.eq_false_iff.mpr hk2] at h; cases h
           · simp only [Bool.eq_false_iff.mpr hh0] at h; cases h
@@ -447,7 +459,9 @@ theorem pruneFarkasSmallS7AK_imp {maxFace : Nat} {P : PeelState} {nf fsq vc adj 
     (h : pruneFarkasSmallS7AK maxFace P fsq vc D code = true) :
     pruneFarkasGmpS7 maxFace P D (unpackSmallDualsS7 32 code) = true := by
   unfold pruneFarkasSmallS7AK at h; unfold pruneFarkasGmpS7
-  by_cases hD : Nat.beq D 0 = true; simp only [hD] at h; cases h
+  by_cases hD : Nat.beq D 0 = true
+  · simp only [hD] at h
+    cases h
   simp only [Bool.eq_false_iff.mpr hD, Bool.false_eq_true, ↓reduceIte] at h ⊢
   have hsq : faceSqSum P.finals = (scanFinalsGmp P.finals 0 0).1 := (faceSqSum_eq_scanFinalsGmp
     P.finals 0 0).symm
@@ -560,10 +574,86 @@ private theorem testBit_lt_two_pow {a v u : Nat} (ha : a < 2 ^ v) (hu : v ≤ u)
 
 private theorem placedFaceW_def : ∀ f : List Nat,
     (match f.length with | 4 => 2058 | 5 => 4819 | 6 => 7120 | _ => 0) =
-      match f with | [_, _, _, _] => 2058 | [_, _, _, _, _] => 4819 | [_, _, _, _, _, _] => 7120 | _
-        => 0
+      match f with
+      | [_, _, _, _] => 2058
+      | [_, _, _, _, _] => 4819
+      | [_, _, _, _, _, _] => 7120
+      | _ => 0
   | [] | [_] | [_, _] | [_, _, _] | [_, _, _, _] | [_, _, _, _, _] | [_, _, _, _, _, _] | _ :: _ ::
     _ :: _ :: _ :: _ :: _ :: _ => rfl
+
+private theorem packedFaceMaskBit (fmask v : Nat) :
+    ∀ i < 32, (Nat.land (Nat.shiftRight fmask (Nat.shiftLeft v 5)) 4294967295).testBit i =
+      fmask.testBit (32 * v + i) := by
+  intro i hi
+  have hshift : Nat.shiftLeft v 5 = Nat.mul 32 v := by
+    rw [nat_shiftLeft_eq]
+    exact Nat.mul_comm v 32
+  rw [land_4294967295_eq_mod, hshift, shiftRight_eq_div_shift, nat_shiftLeft_eq, Nat.one_mul,
+    Nat.testBit_eq_decide_div_mod_eq, Nat.testBit_eq_decide_div_mod_eq]
+  have hp : (4294967296 : Nat) = 2 ^ (32 - i) * 2 ^ i := by
+    rw [← Nat.pow_add, show 32 - i + i = 32 by omega]
+  have h2d : 2 ∣ 2 ^ (32 - i) := by
+    rw [show 32 - i = 1 + (32 - i - 1) by omega, Nat.pow_add, Nat.pow_one]
+    exact Nat.dvd_mul_right 2 _
+  obtain ⟨q, hq⟩ := h2d
+  change decide ((fmask / 2 ^ (32 * v)) % 4294967296 / 2 ^ i % 2 = 1) =
+    decide (fmask / 2 ^ (32 * v + i) % 2 = 1)
+  rw [hp, Nat.mul_comm (2 ^ (32 - i)), Nat.mod_mul_right_div_self, hq, Nat.mod_mul_right_mod,
+    Nat.div_div_eq_div_mul, ← Nat.pow_add]
+
+private theorem maskIndexLt {mask v u : Nat} (hmask : mask < 2 ^ v)
+    (hu : u < v + 1) (hbit : mask.testBit u = true) : u < v := by
+  by_contra hne
+  have hbit0 := testBit_lt_two_pow hmask (show v ≤ u by omega)
+  rw [hbit0] at hbit
+  cases hbit
+
+private theorem packedNewFaceMaskDisjoint {fmask v usedF maskPref : Nat}
+    (hused : ∀ i < 32, usedF.testBit i = true ↔
+      ∃ u < v, maskPref.testBit u = true ∧ fmask.testBit (32 * u + i) = true)
+    (hfmd0 : Nat.land usedF (Nat.land (Nat.shiftRight fmask (Nat.shiftLeft v 5)) 4294967295) = 0) :
+    ∀ u < v, maskPref.testBit u = true → fmaskDisjointS7A fmask u v = true := by
+  intro u huv hu
+  unfold fmaskDisjointS7A; dsimp only
+  by_contra hne0
+  have hnz : Nat.land (Nat.land (Nat.shiftRight fmask (Nat.shiftLeft u 5))
+    4294967295) (Nat.land (Nat.shiftRight fmask (Nat.shiftLeft v 5)) 4294967295) ≠ 0
+    := fun hz => hne0 (Nat.beq_eq.mpr hz)
+  have ⟨i, hi_b⟩ : ∃ i, (Nat.land (Nat.land (Nat.shiftRight fmask (Nat.shiftLeft u
+    5)) 4294967295) (Nat.land (Nat.shiftRight fmask (Nat.shiftLeft v 5))
+    4294967295)).testBit i = true := by
+    cases hval : Nat.land (Nat.land (Nat.shiftRight fmask (Nat.shiftLeft u 5))
+      4294967295) (Nat.land (Nat.shiftRight fmask (Nat.shiftLeft v 5)) 4294967295)
+      with
+    | zero => exact False.elim (hnz hval)
+    | succ n =>
+      by_contra hno; push Not at hno
+      have hall : ∀ k, (n + 1).testBit k = false := fun k => by
+        cases hk : (n + 1).testBit k
+        · rfl
+        · exact False.elim (hno k hk)
+      have : n + 1 = 0 := Nat.eq_of_testBit_eq fun k => by rw [hall k]; simp
+      omega
+  rw [show Nat.land _ _ = _ &&& _ from rfl, Nat.testBit_and] at hi_b
+  obtain ⟨hbu, hbv⟩ := Bool.and_eq_true_iff.mp hi_b
+  have hi32 : i < 32 := by
+    by_contra hge
+    rw [land_4294967295_eq_mod] at hbv
+    have hf_bit := testBit_lt_two_pow (a := (Nat.shiftRight fmask (Nat.shiftLeft v
+      5)) % 4294967296) (v := 32) (u := i)
+      (Nat.mod_lt _ (by decide : 0 < 2 ^ 32)) (by omega)
+    change ((fmask.shiftRight (v.shiftLeft 5)) % 4294967296).testBit i = true at hbv
+    rw [hf_bit] at hbv
+    cases hbv
+  have hfu : fmask.testBit (32 * u + i) = true := by
+    have hfm_u := packedFaceMaskBit fmask u i hi32
+    rwa [hfm_u] at hbu
+  have hused_i : usedF.testBit i = true := (hused i hi32).mpr ⟨u, huv, hu, hfu⟩
+  have hbad : (Nat.land usedF (Nat.land (Nat.shiftRight fmask (Nat.shiftLeft v 5))
+    4294967295)).testBit i = true := by
+    rw [show Nat.land _ _ = _ &&& _ from rfl, Nat.testBit_and, hused_i, hbv]; rfl
+  rw [hfmd0] at hbad; simp at hbad
 
 private theorem maskLoopS7AK_sound (effMaxF nv vc fmask hGmp mask0 fsq0 : Nat) :
     ∀ fuel v mask usedF rhs pfsq maskPref,
@@ -590,10 +680,12 @@ private theorem maskLoopS7AK_sound (effMaxF nv vc fmask hGmp mask0 fsq0 : Nat) :
           u)).sum ≤
           (((List.range 16).filter maskS.testBit).map fun u => minVertexWeightS7 effMaxF (getVCGmp
             vc u) (permBitsGet hGmp u)).sum + fsq0 := by
-  have hsh4 : ∀ v, Nat.shiftLeft v 4 = Nat.mul 16 v := fun v => by rw [nat_shiftLeft_eq]; change v *
-    16 = 16 * v; exact Nat.mul_comm v 16
-  have hsh5 : ∀ v, Nat.shiftLeft v 5 = Nat.mul 32 v := fun v => by rw [nat_shiftLeft_eq]; change v *
-    32 = 32 * v; exact Nat.mul_comm v 32
+  have hsh4 : ∀ v, Nat.shiftLeft v 4 = Nat.mul 16 v := fun v => by
+    rw [nat_shiftLeft_eq]
+    exact Nat.mul_comm v 16
+  have hsh5 : ∀ v, Nat.shiftLeft v 5 = Nat.mul 32 v := fun v => by
+    rw [nat_shiftLeft_eq]
+    exact Nat.mul_comm v 32
   have hfin_pref : ∀ (v maskPref : Nat), v ≤ 16 → maskPref < 2 ^ v →
       (List.range 16).filter maskPref.testBit = (List.range v).filter maskPref.testBit := fun v
         maskPref hv hlt => by
@@ -689,20 +781,7 @@ private theorem maskLoopS7AK_sound (effMaxF nv vc fmask hGmp mask0 fsq0 : Nat) :
               rw [Nat.testBit_eq_decide_div_mod_eq]; simp only [Nat.pow_zero, Nat.div_one]
               have := Nat.eq_of_beq_eq_true hbit; rw [show Nat.land mask 1 = mask % 2 from
                 land_1_eq_mod2 mask] at this; simp [this]
-            have hfm_bit : ∀ i < 32, (Nat.land (Nat.shiftRight fmask (Nat.shiftLeft v 5))
-              4294967295).testBit i = fmask.testBit (32 * v + i) := fun i hi => by
-              rw [land_4294967295_eq_mod, hsh5,
-                shiftRight_eq_div_shift, nat_shiftLeft_eq, Nat.one_mul,
-                  Nat.testBit_eq_decide_div_mod_eq, Nat.testBit_eq_decide_div_mod_eq]
-              have hp : (4294967296 : Nat) = 2 ^ (32 - i) * 2 ^ i := by rw [← Nat.pow_add, show 32 -
-                i + i = 32 by omega]
-              have h2d : 2 ∣ 2 ^ (32 - i) := by rw [show 32 - i = 1 + (32 - i - 1) by omega,
-                Nat.pow_add, Nat.pow_one]; exact Nat.dvd_mul_right 2 _
-              rcases h2d with ⟨q, hq⟩
-              change decide ((fmask / 2 ^ (32 * v)) % 4294967296 / 2 ^ i % 2 = 1) = decide (fmask /
-                2 ^ (32 * v + i) % 2 = 1)
-              rw [hp, Nat.mul_comm (2 ^ (32 - i)), Nat.mod_mul_right_div_self, hq,
-                Nat.mod_mul_right_mod, Nat.div_div_eq_div_mul, ← Nat.pow_add]
+            have hfm_bit := packedFaceMaskBit fmask v
             let maskPref' := maskPref + 2 ^ v
             have hlt' : maskPref' < 2 ^ (v + 1) := by
               have hpw : 2 ^ (v + 1) = 2 ^ v + 2 ^ v := by rw [Nat.pow_succ, Nat.mul_two]
@@ -712,8 +791,10 @@ private theorem maskLoopS7AK_sound (effMaxF nv vc fmask hGmp mask0 fsq0 : Nat) :
               rw [List.range_succ, List.filter_append, List.filter_singleton]
               have hf1 : (List.range v).filter maskPref'.testBit = (List.range v).filter
                 maskPref.testBit :=
-                List.filter_congr fun u hu => by rw [testBit_add_pow2_lt hlt]; have :=
-                  List.mem_range.mp hu; simp [show u ≠ v by omega]
+                List.filter_congr fun u hu => by
+                  rw [testBit_add_pow2_lt hlt]
+                  have hu_lt := List.mem_range.mp hu
+                  simp [show u ≠ v by omega]
               rw [hf1, testBit_add_pow2_lt hlt]; simp
             have hvc := getVCGmp_bit_eq vc v; dsimp only at hvc
             have hh_eq : Nat.land (Nat.shiftRight hGmp (Nat.shiftLeft v 2)) 15 = permBitsGet hGmp v
@@ -729,11 +810,18 @@ private theorem maskLoopS7AK_sound (effMaxF nv vc fmask hGmp mask0 fsq0 : Nat) :
             refine ih (v + 1) (Nat.shiftRight mask 1) (Nat.lor usedF (Nat.land (Nat.shiftRight fmask
               (Nat.shiftLeft v 5)) 4294967295))
               _ _ maskPref' (by omega) hlt'
-              (fun u hu => by rw [testBit_add_pow2_lt hlt] at hu; rcases Bool.or_eq_true_iff.mp hu
-                with h1 | h2; exact hm0 u h1; rw [of_decide_eq_true h2]; simpa using hmask 0 (by
-                omega) hmv0)
-              (fun u hu => by rw [testBit_add_pow2_lt hlt] at hu; rcases Bool.or_eq_true_iff.mp hu
-                with h1 | h2; exact hnv u h1; rw [of_decide_eq_true h2]; exact ⟨hvnv', by omega⟩)
+              (fun u hu => by
+                rw [testBit_add_pow2_lt hlt] at hu
+                rcases Bool.or_eq_true_iff.mp hu with h1 | h2
+                · exact hm0 u h1
+                · rw [of_decide_eq_true h2]
+                  simpa using hmask 0 (by omega) hmv0)
+              (fun u hu => by
+                rw [testBit_add_pow2_lt hlt] at hu
+                rcases Bool.or_eq_true_iff.mp hu with h1 | h2
+                · exact hnv u h1
+                · rw [of_decide_eq_true h2]
+                  exact ⟨hvnv', by omega⟩)
               (fun i hi => by
                 rw [show Nat.lor usedF _ = usedF ||| _ from rfl, Nat.testBit_or,
                   Bool.or_eq_true_iff, hused i hi, hfm_bit i hi]; constructor
@@ -742,62 +830,15 @@ private theorem maskLoopS7AK_sound (effMaxF nv vc fmask hGmp mask0 fsq0 : Nat) :
                   · exact ⟨v, by omega, by rw [testBit_add_pow2_lt hlt]; simp, hfv⟩
                 · rintro ⟨u, huv, hu, hfi⟩; rw [testBit_add_pow2_lt hlt] at hu
                   rcases Bool.or_eq_true_iff.mp hu with h1 | h2
-                  · exact Or.inl ⟨u, by have hne_u : u ≠ v := (fun he => by subst he; rw
-                    [testBit_lt_two_pow hlt (Nat.le_refl _)] at h1; cases h1); omega, h1, hfi⟩
+                  · have hne_u : u ≠ v := by
+                      intro he
+                      subst u
+                      rw [testBit_lt_two_pow hlt (Nat.le_refl _)] at h1
+                      cases h1
+                    exact Or.inl ⟨u, by omega, h1, hfi⟩
                   · rw [of_decide_eq_true h2] at hfi; exact Or.inr hfi)
               (fun u1 u2 hu1 hu2 hne h1 h2 => by
-                have hdisj_v : ∀ u < v, maskPref.testBit u = true → fmaskDisjointS7A fmask u v =
-                  true := fun u huv hu => by
-                  unfold fmaskDisjointS7A; dsimp only
-                  by_contra hne0
-                  have hnz : Nat.land (Nat.land (Nat.shiftRight fmask (Nat.shiftLeft u 5))
-                    4294967295) (Nat.land (Nat.shiftRight fmask (Nat.shiftLeft v 5)) 4294967295) ≠ 0
-                    := fun hz => hne0 (Nat.beq_eq.mpr hz)
-                  have ⟨i, hi_b⟩ : ∃ i, (Nat.land (Nat.land (Nat.shiftRight fmask (Nat.shiftLeft u
-                    5)) 4294967295) (Nat.land (Nat.shiftRight fmask (Nat.shiftLeft v 5))
-                    4294967295)).testBit i = true := by
-                    cases hval : Nat.land (Nat.land (Nat.shiftRight fmask (Nat.shiftLeft u 5))
-                      4294967295) (Nat.land (Nat.shiftRight fmask (Nat.shiftLeft v 5)) 4294967295)
-                      with
-                    | zero => exact False.elim (hnz hval)
-                    | succ n =>
-                      by_contra hno; push Not at hno
-                      have hall : ∀ k, (n + 1).testBit k = false := fun k => by cases hk : (n +
-                        1).testBit k; rfl; exact False.elim (hno k hk)
-                      have : n + 1 = 0 := Nat.eq_of_testBit_eq fun k => by rw [hall k]; simp
-                      omega
-                  rw [show Nat.land _ _ = _ &&& _ from rfl, Nat.testBit_and] at hi_b
-                  obtain ⟨hbu, hbv⟩ := Bool.and_eq_true_iff.mp hi_b
-                  have hi32 : i < 32 := by
-                    by_contra hge
-                    rw [land_4294967295_eq_mod] at hbv
-                    have hf_bit := testBit_lt_two_pow (a := (Nat.shiftRight fmask (Nat.shiftLeft v
-                      5)) % 4294967296) (v := 32) (u := i)
-                      (Nat.mod_lt _ (by decide : 0 < 2 ^ 32)) (by omega)
-                    change ((fmask.shiftRight (v.shiftLeft 5)) % 4294967296).testBit i = true at hbv
-                    rw [hf_bit] at hbv
-                    cases hbv
-                  have hfu : fmask.testBit (32 * u + i) = true := by
-                    have hfm_u : (Nat.land (Nat.shiftRight fmask (Nat.shiftLeft u 5))
-                      4294967295).testBit i = fmask.testBit (32 * u + i) := by
-                      rw [land_4294967295_eq_mod, hsh5,
-                        shiftRight_eq_div_shift, nat_shiftLeft_eq, Nat.one_mul,
-                          Nat.testBit_eq_decide_div_mod_eq, Nat.testBit_eq_decide_div_mod_eq]
-                      have hp : (4294967296 : Nat) = 2 ^ (32 - i) * 2 ^ i := by rw [← Nat.pow_add,
-                        show 32 - i + i = 32 by omega]
-                      have h2d : 2 ∣ 2 ^ (32 - i) := by rw [show 32 - i = 1 + (32 - i - 1) by omega,
-                        Nat.pow_add, Nat.pow_one]; exact Nat.dvd_mul_right 2 _
-                      rcases h2d with ⟨q, hq⟩
-                      change decide ((fmask / 2 ^ (32 * u)) % 4294967296 / 2 ^ i % 2 = 1) = decide
-                        (fmask / 2 ^ (32 * u + i) % 2 = 1)
-                      rw [hp, Nat.mul_comm (2 ^ (32 - i)), Nat.mod_mul_right_div_self, hq,
-                        Nat.mod_mul_right_mod, Nat.div_div_eq_div_mul, ← Nat.pow_add]
-                    rwa [hfm_u] at hbu
-                  have hused_i : usedF.testBit i = true := (hused i hi32).mpr ⟨u, huv, hu, hfu⟩
-                  have hbad : (Nat.land usedF (Nat.land (Nat.shiftRight fmask (Nat.shiftLeft v 5))
-                    4294967295)).testBit i = true := by
-                    rw [show Nat.land _ _ = _ &&& _ from rfl, Nat.testBit_and, hused_i, hbv]; rfl
-                  rw [hfmd0] at hbad; simp at hbad
+                have hdisj_v := packedNewFaceMaskDisjoint hused hfmd0
                 have hsym : ∀ a b, fmaskDisjointS7A fmask a b = fmaskDisjointS7A fmask b a := fun a
                   b => by
                   unfold fmaskDisjointS7A; dsimp only; rw [show Nat.land (Nat.land _ _) _ = Nat.land
@@ -805,10 +846,8 @@ private theorem maskLoopS7AK_sound (effMaxF nv vc fmask hGmp mask0 fsq0 : Nat) :
                 rw [testBit_add_pow2_lt hlt] at h1 h2
                 rcases Bool.or_eq_true_iff.mp h1 with h1a | h1b <;> rcases Bool.or_eq_true_iff.mp h2
                   with h2a | h2b
-                · exact hdisj u1 u2 (by have hne1 : u1 ≠ v := (fun he => by subst he; rw
-                  [testBit_lt_two_pow hlt (Nat.le_refl _)] at h1a; cases h1a); omega)
-                    (by have hne2 : u2 ≠ v := (fun he => by subst he; rw [testBit_lt_two_pow hlt
-                      (Nat.le_refl _)] at h2a; cases h2a); omega) hne h1a h2a
+                · exact hdisj u1 u2 (maskIndexLt hlt hu1 h1a) (maskIndexLt hlt hu2 h2a)
+                    hne h1a h2a
                 · rw [of_decide_eq_true h2b] at hne ⊢; exact hdisj_v u1 (by omega) h1a
                 · rw [of_decide_eq_true h1b] at hne ⊢; rw [hsym]; exact hdisj_v u2 (by omega) h2a
                 · exact False.elim (hne (by rw [of_decide_eq_true h1b, of_decide_eq_true h2b])))
@@ -825,28 +864,35 @@ private theorem maskLoopS7AK_sound (effMaxF nv vc fmask hGmp mask0 fsq0 : Nat) :
             (Nat.le_refl _)]; simp
         exact ih (v + 1) (Nat.shiftRight mask 1) usedF rhs pfsq maskPref (by omega)
           (Nat.lt_trans hlt (Nat.pow_lt_pow_right (by decide) (by omega))) hm0 hnv
-          (fun i hi => by rw [hused i hi]; constructor; rintro ⟨u, huv, hu, hfi⟩; exact ⟨u, by
-            omega, hu, hfi⟩; rintro ⟨u, huv, hu, hfi⟩; exact ⟨u, by have hne : u ≠ v := (fun he =>
-            by subst he; rw [testBit_lt_two_pow hlt (Nat.le_refl _)] at hu; cases hu); omega, hu,
-            hfi⟩)
-          (fun u1 u2 hu1 hu2 hne h1 h2 => hdisj u1 u2 (by have hne1 : u1 ≠ v := (fun he => by subst
-            he; rw [testBit_lt_two_pow hlt (Nat.le_refl _)] at h1; cases h1); omega) (by have hne2 :
-            u2 ≠ v := (fun he => by subst he; rw [testBit_lt_two_pow hlt (Nat.le_refl _)] at h2;
-            cases h2); omega) hne h1 h2)
+          (fun i hi => by
+            rw [hused i hi]
+            constructor
+            · rintro ⟨u, huv, hu, hfi⟩
+              exact ⟨u, by omega, hu, hfi⟩
+            · rintro ⟨u, huv, hu, hfi⟩
+              exact ⟨u, maskIndexLt hlt huv hu, hu, hfi⟩)
+          (fun u1 u2 hu1 hu2 hne h1 h2 =>
+            hdisj u1 u2 (maskIndexLt hlt hu1 h1) (maskIndexLt hlt hu2 h2) hne h1 h2)
           (by rw [hrange]; exact hrhs) (by rw [hrange]; exact hpfsq) hmask' hloop
 
 private theorem placedFaceSq_vCount_eq_face_sum (u : Nat) (fs : List (List Nat))
     (hvalid : AllFacesValid36 fs) (hnodup : ∀ f ∈ fs, f.Nodup) :
     placedFaceSq (vCountFinalsAux u fs 0 0 0 0) =
       (fs.map fun f => if u ∈ f then
-        match f with | [_, _, _, _] => 2058 | [_, _, _, _, _] => 4819 | [_, _, _, _, _, _] => 7120 |
-          _ => 0
+        match f with
+        | [_, _, _, _] => 2058
+        | [_, _, _, _, _] => 4819
+        | [_, _, _, _, _, _] => 7120
+        | _ => 0
         else 0).sum := by
   have hgen : ∀ (fs : List (List Nat)) t q r5 r6, AllFacesValid36 fs → (∀ f ∈ fs, f.Nodup) →
       placedFaceSq (vCountFinalsAux u fs t q r5 r6) = placedFaceSq ⟨t, q, r5, r6⟩ +
         (fs.map fun f => if u ∈ f then
-          match f with | [_, _, _, _] => 2058 | [_, _, _, _, _] => 4819 | [_, _, _, _, _, _] => 7120
-            | _ => 0
+          match f with
+          | [_, _, _, _] => 2058
+          | [_, _, _, _, _] => 4819
+          | [_, _, _, _, _, _] => 7120
+          | _ => 0
           else 0).sum := by
     intro fs; induction fs with
     | nil => intro t q r5 r6 _ _; simp [vCountFinalsAux]
@@ -872,20 +918,271 @@ private theorem placedFaceSq_vCount_eq_face_sum (u : Nat) (fs : List (List Nat))
       · dsimp only [List.length_nil] at hf; omega
       · dsimp only [List.length_cons, List.length_nil] at hf; omega
       · dsimp only [List.length_cons, List.length_nil] at hf; omega
-      · simp only [vCountFinalsAux, listLenAux, hstep3]; by_cases hm : u ∈ [a, b, c] <;> (simp only
-        [hm, decide_true, decide_false, ↓reduceIte, Bool.false_eq_true, List.map_cons,
-        List.sum_cons]; rw [ih _ _ _ _ hrest hndr]; simp only [placedFaceSq]; omega)
-      · simp only [vCountFinalsAux, listLenAux, hstep4]; by_cases hm : u ∈ [a, b, c, d] <;> (simp
-        only [hm, decide_true, decide_false, ↓reduceIte, Bool.false_eq_true, List.map_cons,
-        List.sum_cons]; rw [ih _ _ _ _ hrest hndr]; simp only [placedFaceSq]; omega)
-      · simp only [vCountFinalsAux, listLenAux, hstep5]; by_cases hm : u ∈ [a, b, c, d, e] <;> (simp
-        only [hm, decide_true, decide_false, ↓reduceIte, Bool.false_eq_true, List.map_cons,
-        List.sum_cons]; rw [ih _ _ _ _ hrest hndr]; simp only [placedFaceSq]; omega)
-      · simp only [vCountFinalsAux, listLenAux, hstep6]; by_cases hm : u ∈ [a, b, c, d, e, g] <;>
-        (simp only [hm, decide_true, decide_false, ↓reduceIte, Bool.false_eq_true, List.map_cons,
-        List.sum_cons]; rw [ih _ _ _ _ hrest hndr]; simp only [placedFaceSq]; omega)
+      · simp only [hstep3]
+        by_cases hm : u ∈ [a, b, c]
+        all_goals
+          simp only [hm, decide_true, decide_false, ↓reduceIte, Bool.false_eq_true, List.map_cons,
+            List.sum_cons]
+          rw [ih _ _ _ _ hrest hndr]
+          simp only [placedFaceSq]
+          omega
+      · simp only [hstep4]
+        by_cases hm : u ∈ [a, b, c, d]
+        all_goals
+          simp only [hm, decide_true, decide_false, ↓reduceIte, Bool.false_eq_true, List.map_cons,
+            List.sum_cons]
+          rw [ih _ _ _ _ hrest hndr]
+          simp only [placedFaceSq]
+          omega
+      · simp only [hstep5]
+        by_cases hm : u ∈ [a, b, c, d, e]
+        all_goals
+          simp only [hm, decide_true, decide_false, ↓reduceIte, Bool.false_eq_true, List.map_cons,
+            List.sum_cons]
+          rw [ih _ _ _ _ hrest hndr]
+          simp only [placedFaceSq]
+          omega
+      · simp only [hstep6]
+        by_cases hm : u ∈ [a, b, c, d, e, g]
+        all_goals
+          simp only [hm, decide_true, decide_false, ↓reduceIte, Bool.false_eq_true, List.map_cons,
+            List.sum_cons]
+          rw [ih _ _ _ _ hrest hndr]
+          simp only [placedFaceSq]
+          omega
       · have hle6 := hval.2.1; dsimp only [List.length_cons] at hle6; omega
   simpa [placedFaceSq] using hgen fs 0 0 0 0 hvalid hnodup
+
+private theorem pow16v_eq_pow : ∀ x, pow16v x = 2 ^ (16 * x) := fun x => by
+  rw [pow16v_eq_shift, nat_shiftLeft_eq, Nat.one_mul]
+  rfl
+private theorem getDual16_add_pow : ∀ (a u : Nat), u < 16 → getDual16 a u = 0 → a < 2 ^ 256 →
+    a + 2 ^ (16 * u) < 2 ^ 256 ∧ ∀ w, getDual16 (a + 2 ^ (16 * u)) w = if w = u then 1 else
+      getDual16 a w := by
+  intro a u hu h0 ha
+  have h0' : (a / 2 ^ (16 * u)) % 65536 = 0 := by
+    unfold getDual16 at h0
+    rwa [pow16v_eq_pow] at h0
+  have hpu : 2 ^ (16 * (u + 1)) = 65536 * 2 ^ (16 * u) := by rw [show 16 * (u + 1) = 16 + 16 * u
+    by omega, Nat.pow_add]
+  have hrem_q : (a % 2 ^ (16 * (u + 1))) / 2 ^ (16 * u) = 0 := by
+    rw [hpu, Nat.mul_comm, Nat.mod_mul_right_div_self]; exact h0'
+  have hrem_lt : a % 2 ^ (16 * (u + 1)) + 2 ^ (16 * u) < 2 ^ (16 * (u + 1)) := by
+    have hdm := Nat.div_add_mod (a % 2 ^ (16 * (u + 1))) (2 ^ (16 * u))
+    have hm := Nat.mod_lt (a % 2 ^ (16 * (u + 1))) (Nat.two_pow_pos (16 * u))
+    rw [hrem_q, Nat.mul_zero, Nat.zero_add] at hdm; rw [hdm] at hm
+    have hpos_m : 2 ^ (16 * u) ≤ 65535 * 2 ^ (16 * u) := by
+      have hmul := Nat.mul_le_mul_right (2 ^ (16 * u)) (by decide : 1 ≤ 65535)
+      rwa [Nat.one_mul] at hmul
+    have hsum_p : 65536 * 2 ^ (16 * u) = 2 ^ (16 * u) + 65535 * 2 ^ (16 * u) := by
+      rw [show (65536 : Nat) = 1 + 65535 from rfl, Nat.add_mul, Nat.one_mul]
+    rw [hpu] at hdm hm ⊢; omega
+  refine ⟨?_, fun w => ?_⟩
+  · have hdm := Nat.div_add_mod a (2 ^ (16 * (u + 1)))
+    have hq : a / 2 ^ (16 * (u + 1)) < 2 ^ (256 - 16 * (u + 1)) := by
+      rw [Nat.div_lt_iff_lt_mul (Nat.two_pow_pos _), ← Nat.pow_add, show 256 - 16 * (u + 1) + 16
+        * (u + 1) = 256 by omega]; exact ha
+    have h1 : (a / 2 ^ (16 * (u + 1)) + 1) * 2 ^ (16 * (u + 1)) ≤ 2 ^ (256 - 16 * (u + 1)) * 2 ^
+      (16 * (u + 1)) := Nat.mul_le_mul_right _ hq
+    rw [← Nat.pow_add, show 256 - 16 * (u + 1) + 16 * (u + 1) = 256 by omega, Nat.add_mul,
+      Nat.one_mul] at h1
+    rw [Nat.mul_comm (2 ^ (16 * (u + 1)))] at hdm
+    omega
+  · unfold getDual16
+    rw [pow16v_eq_pow]
+    change ((a + 2 ^ (16 * u)) / 2 ^ (16 * w)) % 65536 =
+      if w = u then 1 else (a / 2 ^ (16 * w)) % 65536
+    by_cases hwu : w = u
+    · subst hwu; rw [Nat.add_div_right _ (Nat.two_pow_pos _), Nat.add_mod, h0']; simp
+    · rcases Nat.lt_or_gt_of_ne hwu with hlt | hgt
+      · have hp : 2 ^ (16 * u) = 2 ^ (16 * (u - w)) * 2 ^ (16 * w) := by rw [← Nat.pow_add, show
+        16 * (u - w) + 16 * w = 16 * u by omega]
+        have h65 : 65536 ∣ 2 ^ (16 * (u - w)) := by
+          rw [show 16 * (u - w) = 16 + 16 * (u - w - 1) by omega, Nat.pow_add]; exact
+            Nat.dvd_mul_right _ _
+        rcases h65 with ⟨q, hq⟩
+        rw [hp, Nat.add_mul_div_right _ _ (Nat.two_pow_pos _), hq, Nat.add_mul_mod_self_left];
+          simp [hwu]
+      · have hdm := Nat.div_add_mod a (2 ^ (16 * (u + 1)))
+        have hsp : a + 2 ^ (16 * u) = (a % 2 ^ (16 * (u + 1)) + 2 ^ (16 * u)) + (a / 2 ^ (16 *
+          (u + 1))) * 2 ^ (16 * (u + 1)) := by
+          rw [Nat.mul_comm (2 ^ (16 * (u + 1)))] at hdm; omega
+        have hp : 2 ^ (16 * w) = 2 ^ (16 * (w - (u + 1))) * 2 ^ (16 * (u + 1)) := by rw [←
+          Nat.pow_add, show 16 * (w - (u + 1)) + 16 * (u + 1) = 16 * w by omega]
+        have hdiv_eq : ∀ b, b < 2 ^ (16 * (u + 1)) →
+            (b + (a / 2 ^ (16 * (u + 1))) * 2 ^ (16 * (u + 1))) / 2 ^ (16 * w) =
+            (a / 2 ^ (16 * (u + 1))) / 2 ^ (16 * (w - (u + 1))) := fun b hb => by
+          rw [hp, Nat.mul_comm (2 ^ (16 * (w - (u + 1)))), ← Nat.div_div_eq_div_mul,
+            Nat.add_mul_div_right _ _ (Nat.two_pow_pos _), Nat.div_eq_of_lt hb, Nat.zero_add]
+        have ha_eq : a = a % 2 ^ (16 * (u + 1)) + (a / 2 ^ (16 * (u + 1))) * 2 ^ (16 * (u + 1))
+          := by
+          rw [Nat.mul_comm (2 ^ (16 * (u + 1)))] at hdm; omega
+        have hsplit : a / 2 ^ (16 * w) =
+            (a / 2 ^ (16 * (u + 1))) / 2 ^ (16 * (w - (u + 1))) := by
+          conv_lhs => rw [ha_eq]
+          exact hdiv_eq _ (Nat.mod_lt a (Nat.two_pow_pos _))
+        rw [ite_eq_right hwu, hsp, hdiv_eq _ hrem_lt, hsplit]
+
+private theorem sumIndicator (xs : List Nat) (predicate : Nat → Bool) (weight : Nat) :
+    (xs.map fun u => if predicate u then weight else 0).sum =
+      (xs.filter predicate).length * weight := by
+  induction xs with
+  | nil => simp
+  | cons u us ih =>
+    cases hu : predicate u <;> simp [hu, ih, Nat.succ_mul, Nat.add_comm]
+
+private theorem filteredLengthLeOne (predicate : Nat → Bool) (xs : List Nat)
+    (hn : xs.Nodup) (hsame : ∀ u ∈ xs.filter predicate, ∀ v ∈ xs.filter predicate, u = v) :
+    (xs.filter predicate).length ≤ 1 := by
+  have hnd := hn.filter predicate
+  generalize xs.filter predicate = selected at hsame hnd ⊢
+  cases selected with
+  | nil => simp
+  | cons u us =>
+    cases us with
+    | nil => simp
+    | cons v tail =>
+      have huv := hsame u List.mem_cons_self v (List.mem_cons_of_mem _ List.mem_cons_self)
+      exact False.elim ((List.nodup_cons.mp hnd).1 (huv.symm ▸ List.mem_cons_self))
+
+private theorem maskFaceIndicatorSum (S f : List Nat) (mask : Nat)
+    (hS : S.Nodup) (hmem : ∀ u, u ∈ S ↔ mask.testBit u = true) (hf : f.Nodup)
+    (hunique : ∀ u ∈ f, ∀ v ∈ f, mask.testBit u = true → mask.testBit v = true → u = v) :
+    (∀ w : Nat, (S.map fun u => if u ∈ f then w else 0).sum =
+      (f.map fun u => if mask.testBit u then 1 else 0).sum * w) ∧
+    (f.map fun u => if mask.testBit u then 1 else 0).sum ≤ 1 := by
+  have hperm : (S.filter fun u => decide (u ∈ f)).Perm (f.filter mask.testBit) := by
+    refine (List.perm_ext_iff_of_nodup (hS.filter _) (hf.filter _)).mpr fun u => ?_
+    simp only [List.mem_filter, decide_eq_true_eq, hmem, and_comm]
+  have hone := sumIndicator f mask.testBit 1
+  rw [Nat.mul_one] at hone
+  constructor
+  · intro w
+    simpa only [decide_eq_true_eq, hone, hperm.length_eq] using
+      sumIndicator S (fun u => decide (u ∈ f)) w
+  · rw [hone]
+    exact filteredLengthLeOne mask.testBit f hf (by
+      intro u hu v hv
+      obtain ⟨huf, hm_u⟩ := List.mem_filter.mp hu
+      obtain ⟨hvf, hm_v⟩ := List.mem_filter.mp hv
+      exact hunique u huf v hvf hm_u hm_v)
+
+
+private theorem checkFinalsDualMask (S : List Nat) (maskS yM : Nat)
+    (hS_nd : S.Nodup) (hS_mem : ∀ u, u ∈ S ↔ maskS.testBit u = true)
+    (hyM_get : ∀ u, getDual16 yM u = if maskS.testBit u then 1 else 0) :
+    ∀ (fs : List (List Nat)), AllFacesValid36 fs → (∀ f ∈ fs, f.Nodup) →
+    (∀ f ∈ fs, ∀ u1 ∈ f, ∀ u2 ∈ f, maskS.testBit u1 = true → maskS.testBit u2 = true → u1 = u2)
+      →
+    ∀ acc, ∃ rhs, checkFinalsDualGmpS7 1 yM yM yM fs acc = some rhs ∧
+      rhs + (fs.map fun f => (S.map fun u => if u ∈ f then
+        match f with
+        | [_, _, _, _] => 2058
+        | [_, _, _, _, _] => 4819
+        | [_, _, _, _, _, _] => 7120
+        | _ => 0
+        else 0).sum).sum = acc + faceSqSum fs := by
+  intro fs; induction fs with
+  | nil => intro _ _ _ acc; exact ⟨acc, rfl, by simp [faceSqSum, faceSqSumAux]⟩
+  | cons f rest ih =>
+    intro hval hnd hfd acc
+    have hf := hval.1; have hf6 := hval.2.1; have hfn' := hnd f List.mem_cons_self; have hfdisj
+      := hfd f List.mem_cons_self
+    obtain ⟨hsum_f, hcs_le1_aux⟩ := maskFaceIndicatorSum S f maskS hS_nd hS_mem hfn' hfdisj
+    have hstep_ih := ih hval.2.2.2.2 (fun g hg => hnd g (List.mem_cons_of_mem _ hg))
+      (fun g hg => hfd g (List.mem_cons_of_mem _ hg))
+    rcases f with _ | ⟨a, _ | ⟨b, _ | ⟨c, _ | ⟨d, _ | ⟨e, _ | ⟨g, _ | _⟩⟩⟩⟩⟩⟩ <;>
+      simp only [List.length_nil, List.length_cons] at hf hf6
+    all_goals try omega
+    · obtain ⟨rhs, hrhs, heq⟩ := hstep_ih acc
+      have hle1 : Nat.blt 1 (getDual16 yM a + getDual16 yM b + getDual16 yM c) = false := by
+        simp only [hyM_get] at *; simp only [List.map_cons, List.map_nil, List.sum_cons,
+          List.sum_nil, Nat.add_zero] at hcs_le1_aux
+        apply Bool.eq_false_iff.mpr
+        intro hb
+        have := Nat.blt_eq.mp hb
+        omega
+      refine ⟨rhs, ?_, ?_⟩
+      · simpa only [checkFinalsDualGmpS7, hle1, Bool.false_eq_true, ↓reduceIte] using hrhs
+      · have hsf : (S.map fun u => if u ∈ [a, b, c] then 0 else 0).sum = 0 := by
+          simpa only [Nat.mul_zero] using hsum_f 0
+        rw [List.map_cons, List.sum_cons, hsf, faceSqSum_cons_eq,
+          show squanderFaceFast ([a, b, c].length) = 0 from rfl]
+        omega
+    · have hle1' : (if maskS.testBit a then 1 else 0) + (if maskS.testBit b then 1 else 0) + (if
+      maskS.testBit c then 1 else 0) + (if maskS.testBit d then 1 else 0) ≤ 1 := by
+        simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
+          Nat.add_zero] at hcs_le1_aux
+        omega
+      have hle1 : Nat.blt 1 (getDual16 yM a + getDual16 yM b + getDual16 yM c + getDual16 yM d)
+        = false := by
+        simp only [hyM_get]
+        exact Bool.eq_false_iff.mpr fun hb => Nat.not_lt_of_ge hle1' (Nat.blt_eq.mp hb)
+      obtain ⟨rhs, hrhs, heq⟩ := hstep_ih (acc + (1 - (getDual16 yM a + getDual16 yM b +
+        getDual16 yM c + getDual16 yM d)) * 2058)
+      refine ⟨rhs, ?_, ?_⟩
+      · simpa only [checkFinalsDualGmpS7, hle1, Bool.false_eq_true, ↓reduceIte] using hrhs
+      · have hsf := hsum_f 2058; simp only [List.map_cons, List.map_nil, List.sum_cons,
+          List.sum_nil, Nat.add_zero] at hsf
+        rw [List.map_cons, List.sum_cons, hsf, faceSqSum_cons_eq, show squanderFaceFast ([a, b, c,
+          d].length) = 2058 from rfl]
+        simp only [hyM_get] at heq ⊢; omega
+    · have hle1' : (if maskS.testBit a then 1 else 0) + (if maskS.testBit b then 1 else 0) + (if
+      maskS.testBit c then 1 else 0) + (if maskS.testBit d then 1 else 0) + (if maskS.testBit e
+      then 1 else 0) ≤ 1 := by
+        simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
+          Nat.add_zero] at hcs_le1_aux
+        omega
+      have hle1 : Nat.blt 1 (getDual16 yM a + getDual16 yM b + getDual16 yM c + getDual16 yM d +
+        getDual16 yM e) = false := by
+        simp only [hyM_get]
+        exact Bool.eq_false_iff.mpr fun hb => Nat.not_lt_of_ge hle1' (Nat.blt_eq.mp hb)
+      obtain ⟨rhs, hrhs, heq⟩ := hstep_ih (acc + (1 - (getDual16 yM a + getDual16 yM b +
+        getDual16 yM c + getDual16 yM d + getDual16 yM e)) * 4819)
+      refine ⟨rhs, ?_, ?_⟩
+      · simpa only [checkFinalsDualGmpS7, hle1, Bool.false_eq_true, ↓reduceIte] using hrhs
+      · have hsf := hsum_f 4819; simp only [List.map_cons, List.map_nil, List.sum_cons,
+          List.sum_nil, Nat.add_zero] at hsf
+        rw [List.map_cons, List.sum_cons, hsf, faceSqSum_cons_eq, show squanderFaceFast ([a, b, c,
+          d, e].length) = 4819 from rfl]
+        simp only [hyM_get] at heq ⊢; omega
+    · have hle1' : (if maskS.testBit a then 1 else 0) + (if maskS.testBit b then 1 else 0) + (if
+      maskS.testBit c then 1 else 0) + (if maskS.testBit d then 1 else 0) + (if maskS.testBit e
+      then 1 else 0) + (if maskS.testBit g then 1 else 0) ≤ 1 := by
+        simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
+          Nat.add_zero] at hcs_le1_aux
+        omega
+      have hle1 : Nat.blt 1 (getDual16 yM a + getDual16 yM b + getDual16 yM c + getDual16 yM d +
+        getDual16 yM e + getDual16 yM g) = false := by
+        simp only [hyM_get]
+        exact Bool.eq_false_iff.mpr fun hb => Nat.not_lt_of_ge hle1' (Nat.blt_eq.mp hb)
+      obtain ⟨rhs, hrhs, heq⟩ := hstep_ih (acc + (1 - (getDual16 yM a + getDual16 yM b +
+        getDual16 yM c + getDual16 yM d + getDual16 yM e + getDual16 yM g)) * 7120)
+      refine ⟨rhs, ?_, ?_⟩
+      · simpa only [checkFinalsDualGmpS7, hle1, Bool.false_eq_true, ↓reduceIte] using hrhs
+      · have hsf := hsum_f 7120; simp only [List.map_cons, List.map_nil, List.sum_cons,
+          List.sum_nil, Nat.add_zero] at hsf
+        rw [List.map_cons, List.sum_cons, hsf, faceSqSum_cons_eq, show squanderFaceFast ([a, b, c,
+          d, e, g].length) = 7120 from rfl]
+        simp only [hyM_get] at heq ⊢; omega
+
+private def maskedFaceSq (f : List Nat) (u : Nat) : Nat :=
+  if u ∈ f then
+    match f with
+    | [_, _, _, _] => 2058
+    | [_, _, _, _, _] => 4819
+    | [_, _, _, _, _, _] => 7120
+    | _ => 0
+  else 0
+
+private theorem sumMaskedFaces (xs : List Nat) (fs : List (List Nat)) :
+    (fs.map fun f => (xs.map fun u => maskedFaceSq f u).sum).sum =
+      (xs.map fun u => (fs.map fun f => maskedFaceSq f u).sum).sum := by
+  induction fs with
+  | nil => simp
+  | cons f rest ih =>
+    simp only [List.map_cons, List.sum_cons, ih]
+    rw [← List.sum_map_add]
 
 private theorem pruneMaskS7AK_imp {maxFace : Nat} {P : PeelState} {nf fsq vc adj fmask mask0 : Nat}
     (hinv : StateInv P nf fsq vc adj fmask)
@@ -904,8 +1201,8 @@ private theorem pruneMaskS7AK_imp {maxFace : Nat} {P : PeelState} {nf fsq vc adj
       scanHolesGmp_eq hhs hbnd v hv
     have hml := maskLoopS7AK_sound (effSplitMaxFaceS7 maxFace fsq) P.nv vc fmask (scanHolesGmp
       P.holes 0) mask0 fsq
-      16 0 mask0 0 fsq 0 0 (by omega) (by decide) (fun _ h => by simp at h) (fun _ h => by simp at
-        h)
+      16 0 mask0 0 fsq 0 0 (by omega) (by decide) (fun _ h => by simp at h)
+      (fun _ h => by simp at h)
       (fun _ _ => by simp) (fun _ _ _ _ _ h => by simp at h) (by simp) (by simp) (fun u _ hu => by
         simpa using hu) h
     obtain ⟨maskS, hlt16, hsub, hnv, hdisj_f, hle⟩ := hml
@@ -934,8 +1231,9 @@ private theorem pruneMaskS7AK_imp {maxFace : Nat} {P : PeelState} {nf fsq vc adj
           rcases List.mem_cons.mp hx with rfl | hx'
           · rintro ⟨a, b⟩; rw [(natContains_eq u1 x).mpr a, (natContains_eq u2 x).mpr b] at hnl;
             cases hnl
-          · cases hc : natContains u1 g && natContains u2 g; rw [hc] at hnl; exact ihg hnl x hx'; rw
-            [hc] at hnl; cases hnl
+          · cases hc : natContains u1 g && natContains u2 g
+            · rw [hc] at hnl; exact ihg hnl x hx'
+            · rw [hc] at hnl; cases hnl
       exact hgo P.finals this f hf ⟨hu1, hu2⟩
     unfold pruneFarkasGmpS7; simp only [show Nat.beq 1 0 = false from rfl, Bool.false_eq_true,
       ↓reduceIte]
@@ -952,8 +1250,11 @@ private theorem pruneMaskS7AK_imp {maxFace : Nat} {P : PeelState} {nf fsq vc adj
       | nil => intro acc _; simp [sumDualRhsGmpS7]
       | cons u rest ih =>
         intro acc hxs; have hu := hxs u List.mem_cons_self
-        have hnb : Nat.ble P.nv u = false := by cases hb : Nat.ble P.nv u; rfl; have :=
-          Nat.ble_eq.mp hb; omega
+        have hnb : Nat.ble P.nv u = false := by
+          cases hb : Nat.ble P.nv u
+          · rfl
+          · have := Nat.ble_eq.mp hb
+            omega
         simp only [List.map_cons, sumDualRhsGmpS7, hnb, show Nat.beq 0 0 = true from rfl,
           Bool.false_eq_true, ↓reduceIte, Nat.one_mul]
         rw [ih _ (fun x hx => hxs x (List.mem_cons_of_mem _ hx)), hhGmp u hu.2]; simp only
@@ -970,70 +1271,7 @@ private theorem pruneMaskS7AK_imp {maxFace : Nat} {P : PeelState} {nf fsq vc adj
           ↓reduceIte, Nat.one_mul]
         rw [ih]; simp only [List.sum_cons]; exact congrArg (fun x => (x, x, x)) (by omega)
     rw [hbd S 0, Nat.add_zero]; dsimp only
-    have hpow16 : ∀ x, pow16v x = 2 ^ (16 * x) := fun x => by rw [pow16v_eq_shift, nat_shiftLeft_eq,
-      Nat.one_mul]; rfl
-    have hget_add1 : ∀ (a u : Nat), u < 16 → getDual16 a u = 0 → a < 2 ^ 256 →
-        a + 2 ^ (16 * u) < 2 ^ 256 ∧ ∀ w, getDual16 (a + 2 ^ (16 * u)) w = if w = u then 1 else
-          getDual16 a w := by
-      intro a u hu h0 ha
-      have h0' : (a / 2 ^ (16 * u)) % 65536 = 0 := by unfold getDual16 at h0; rw [hpow16] at h0;
-        exact h0
-      have hpu : 2 ^ (16 * (u + 1)) = 65536 * 2 ^ (16 * u) := by rw [show 16 * (u + 1) = 16 + 16 * u
-        by omega, Nat.pow_add]
-      have hrem_q : (a % 2 ^ (16 * (u + 1))) / 2 ^ (16 * u) = 0 := by
-        rw [hpu, Nat.mul_comm, Nat.mod_mul_right_div_self]; exact h0'
-      have hrem_lt : a % 2 ^ (16 * (u + 1)) + 2 ^ (16 * u) < 2 ^ (16 * (u + 1)) := by
-        have hdm := Nat.div_add_mod (a % 2 ^ (16 * (u + 1))) (2 ^ (16 * u))
-        have hm := Nat.mod_lt (a % 2 ^ (16 * (u + 1))) (Nat.two_pow_pos (16 * u))
-        rw [hrem_q, Nat.mul_zero, Nat.zero_add] at hdm; rw [hdm] at hm
-        have hpos_m : 2 ^ (16 * u) ≤ 65535 * 2 ^ (16 * u) := by
-          have := Nat.mul_le_mul_right (2 ^ (16 * u)) (by decide : 1 ≤ 65535); rw [Nat.one_mul] at
-            this; exact this
-        have hsum_p : 65536 * 2 ^ (16 * u) = 2 ^ (16 * u) + 65535 * 2 ^ (16 * u) := by
-          rw [show (65536 : Nat) = 1 + 65535 from rfl, Nat.add_mul, Nat.one_mul]
-        rw [hpu] at hdm hm ⊢; omega
-      refine ⟨?_, fun w => ?_⟩
-      · have hdm := Nat.div_add_mod a (2 ^ (16 * (u + 1)))
-        have hq : a / 2 ^ (16 * (u + 1)) < 2 ^ (256 - 16 * (u + 1)) := by
-          rw [Nat.div_lt_iff_lt_mul (Nat.two_pow_pos _), ← Nat.pow_add, show 256 - 16 * (u + 1) + 16
-            * (u + 1) = 256 by omega]; exact ha
-        have h1 : (a / 2 ^ (16 * (u + 1)) + 1) * 2 ^ (16 * (u + 1)) ≤ 2 ^ (256 - 16 * (u + 1)) * 2 ^
-          (16 * (u + 1)) := Nat.mul_le_mul_right _ hq
-        rw [← Nat.pow_add, show 256 - 16 * (u + 1) + 16 * (u + 1) = 256 by omega, Nat.add_mul,
-          Nat.one_mul] at h1
-        rw [Nat.mul_comm (2 ^ (16 * (u + 1)))] at hdm
-        omega
-      · unfold getDual16; rw [hpow16]; change ((a + 2 ^ (16 * u)) / 2 ^ (16 * w)) % 65536 = if w = u
-        then 1 else (a / 2 ^ (16 * w)) % 65536
-        by_cases hwu : w = u
-        · subst hwu; rw [Nat.add_div_right _ (Nat.two_pow_pos _), Nat.add_mod, h0']; simp
-        · rcases Nat.lt_or_gt_of_ne hwu with hlt | hgt
-          · have hp : 2 ^ (16 * u) = 2 ^ (16 * (u - w)) * 2 ^ (16 * w) := by rw [← Nat.pow_add, show
-            16 * (u - w) + 16 * w = 16 * u by omega]
-            have h65 : 65536 ∣ 2 ^ (16 * (u - w)) := by
-              rw [show 16 * (u - w) = 16 + 16 * (u - w - 1) by omega, Nat.pow_add]; exact
-                Nat.dvd_mul_right _ _
-            rcases h65 with ⟨q, hq⟩
-            rw [hp, Nat.add_mul_div_right _ _ (Nat.two_pow_pos _), hq, Nat.add_mul_mod_self_left];
-              simp [hwu]
-          · have hdm := Nat.div_add_mod a (2 ^ (16 * (u + 1)))
-            have hsp : a + 2 ^ (16 * u) = (a % 2 ^ (16 * (u + 1)) + 2 ^ (16 * u)) + (a / 2 ^ (16 *
-              (u + 1))) * 2 ^ (16 * (u + 1)) := by
-              rw [Nat.mul_comm (2 ^ (16 * (u + 1)))] at hdm; omega
-            have hp : 2 ^ (16 * w) = 2 ^ (16 * (w - (u + 1))) * 2 ^ (16 * (u + 1)) := by rw [←
-              Nat.pow_add, show 16 * (w - (u + 1)) + 16 * (u + 1) = 16 * w by omega]
-            have hdiv_eq : ∀ b, b < 2 ^ (16 * (u + 1)) →
-                (b + (a / 2 ^ (16 * (u + 1))) * 2 ^ (16 * (u + 1))) / 2 ^ (16 * w) =
-                (a / 2 ^ (16 * (u + 1))) / 2 ^ (16 * (w - (u + 1))) := fun b hb => by
-              rw [hp, Nat.mul_comm (2 ^ (16 * (w - (u + 1)))), ← Nat.div_div_eq_div_mul,
-                Nat.add_mul_div_right _ _ (Nat.two_pow_pos _), Nat.div_eq_of_lt hb, Nat.zero_add]
-            have ha_eq : a = a % 2 ^ (16 * (u + 1)) + (a / 2 ^ (16 * (u + 1))) * 2 ^ (16 * (u + 1))
-              := by
-              rw [Nat.mul_comm (2 ^ (16 * (u + 1)))] at hdm; omega
-            rw [ite_eq_right hwu, hsp, hdiv_eq _ hrem_lt, show a / 2 ^ (16 * w) = (a / 2 ^ (16 * (u + 1)))
-              / 2 ^ (16 * (w - (u + 1))) by
-              conv_lhs => rw [ha_eq]
-              exact hdiv_eq _ (Nat.mod_lt a (Nat.two_pow_pos _))]
+    have hpow16 := pow16v_eq_pow
     let yM := (S.map pow16v).sum
     have hyM_get : ∀ v, getDual16 yM v = if maskS.testBit v then 1 else 0 := by
       have hy_aux : ∀ (xs : List Nat) (a : Nat), xs.Nodup → (∀ u ∈ xs, u < 16) →
@@ -1045,7 +1283,7 @@ private theorem pruneMaskS7AK_imp {maxFace : Nat} {P : PeelState} {nf fsq vc adj
           intro a hnd hlt16 hzero ha256 v
           rw [List.nodup_cons] at hnd
           have hu16 : u < 16 := hlt16 u List.mem_cons_self
-          have hstep := hget_add1 a u hu16 (hzero u List.mem_cons_self) ha256
+          have hstep := getDual16_add_pow a u hu16 (hzero u List.mem_cons_self) ha256
           rw [List.map_cons, List.sum_cons, ← Nat.add_assoc, hpow16 u]
           rw [ih (a + 2 ^ (16 * u)) hnd.2 (fun x hx => hlt16 x (List.mem_cons_of_mem _ hx))
             (fun x hx => by rw [hstep.2 x, ite_eq_right (fun he : x = u => hnd.1 (he ▸ hx)), hzero x
@@ -1055,226 +1293,22 @@ private theorem pruneMaskS7AK_imp {maxFace : Nat} {P : PeelState} {nf fsq vc adj
           · subst hvu; simp [hnd.1, hstep.2 v]
           · simp [hvu, hstep.2 v]
       intro v
-      have := hy_aux S 0 hS_nd (fun u hu => (hnv u ((hS_mem u).mp hu)).2) (fun _ _ => by unfold
-        getDual16; change (0 / _) % 65536 = 0; rw [Nat.zero_div, Nat.zero_mod]) (by decide) v
-      rw [Nat.zero_add] at this; rw [this]
+      have hget0 (u : Nat) : getDual16 0 u = 0 := by
+        unfold getDual16
+        change (0 / _) % 65536 = 0
+        rw [Nat.zero_div, Nat.zero_mod]
+      have hget := hy_aux S 0 hS_nd (fun u hu => (hnv u ((hS_mem u).mp hu)).2)
+        (fun u _ => hget0 u) (by decide) v
+      rw [Nat.zero_add] at hget
+      rw [hget]
       by_cases hv : v ∈ S
       · simp [hv, (hS_mem v).mp hv]
-      · have hf : maskS.testBit v = false := by cases ht : maskS.testBit v; rfl; exact False.elim
-        (hv ((hS_mem v).mpr ht))
-        simp only [hv, hf, Bool.false_eq_true, ↓reduceIte]; unfold getDual16; change (0 / _) % 65536
-          = 0; rw [Nat.zero_div, Nat.zero_mod]
+      · have hf : maskS.testBit v = false := Bool.eq_false_iff.mpr fun ht =>
+          hv ((hS_mem v).mpr ht)
+        simp only [hv, hf, hget0, Bool.false_eq_true, ↓reduceIte]
     -- 3. checkFinalsDualGmpS7
-    have hcf_aux : ∀ (fs : List (List Nat)), AllFacesValid36 fs → (∀ f ∈ fs, f.Nodup) →
-        (∀ f ∈ fs, ∀ u1 ∈ f, ∀ u2 ∈ f, maskS.testBit u1 = true → maskS.testBit u2 = true → u1 = u2)
-          →
-        ∀ acc, ∃ rhs, checkFinalsDualGmpS7 1 yM yM yM fs acc = some rhs ∧
-          rhs + (fs.map fun f => (S.map fun u => if u ∈ f then
-            match f with | [_, _, _, _] => 2058 | [_, _, _, _, _] => 4819 | [_, _, _, _, _, _] =>
-              7120 | _ => 0
-            else 0).sum).sum = acc + faceSqSum fs := by
-      intro fs; induction fs with
-      | nil => intro _ _ _ acc; exact ⟨acc, rfl, by simp [faceSqSum, faceSqSumAux]⟩
-      | cons f rest ih =>
-        intro hval hnd hfd acc
-        have hf := hval.1; have hf6 := hval.2.1; have hfn' := hnd f List.mem_cons_self; have hfdisj
-          := hfd f List.mem_cons_self
-        have hsum_f : ∀ (w : Nat),
-            (S.map fun u => if u ∈ f then w else 0).sum = (f.map fun x => if maskS.testBit x then 1
-              else 0).sum * w := fun w => by
-          have h1 : ∀ (xs : List Nat), xs.Nodup → (xs.map fun x => if maskS.testBit x then 1 else
-            0).sum ≤ 1 →
-              (∀ u1 ∈ xs, ∀ u2 ∈ xs, maskS.testBit u1 = true → maskS.testBit u2 = true → u1 = u2) →
-              (S.map fun u => if u ∈ xs then w else 0).sum = (xs.map fun x => if maskS.testBit x
-                then 1 else 0).sum * w := fun xs => by
-            intro hxnd _ hxd
-            by_cases hex : ∃ x ∈ xs, maskS.testBit x = true
-            · obtain ⟨x0, hx0, htx0⟩ := hex
-              have hS_eq : ∀ u, (if u ∈ xs then (if maskS.testBit u then w else 0) else 0) = if u =
-                x0 then w else 0 := fun u => by
-                by_cases hux : u = x0; subst hux; simp [hx0, htx0]
-                by_cases hum : u ∈ xs; cases htu : maskS.testBit u; simp [hum, htu, hux]; exact
-                  False.elim (hux (hxd u hum x0 hx0 htu htx0))
-                simp [hum, hux]
-              have hL : (S.map fun u => if u ∈ xs then w else 0).sum = w := by
-                have hfil : ∀ (l : List Nat), l.Nodup → x0 ∈ l → (l.map fun u => if u = x0 then w
-                  else 0).sum = w := fun l => by
-                  induction l with | nil => intro _ hm; cases hm | cons y ys ihl =>
-                    intro hnd' hm; rw [List.nodup_cons] at hnd'; rcases List.mem_cons.mp hm with rfl
-                      | hmy
-                    · simp only [List.map_cons, List.sum_cons, ↓reduceIte]
-                      have h0 : ∀ (ms : List Nat), x0 ∉ ms → (ms.map fun u => if u = x0 then w else
-                        0).sum = 0 := fun ms => by
-                        induction ms with | nil => intro _; simp | cons z zs izs => intro hn; simp
-                          [show z ≠ x0 from fun he => hn (he ▸ List.mem_cons_self), izs (fun hm =>
-                          hn (List.mem_cons_of_mem _ hm))]
-                      have := h0 ys hnd'.1; omega
-                    · simp only [List.map_cons, List.sum_cons, show y ≠ x0 from fun he => hnd'.1 (he
-                      ▸ hmy), ↓reduceIte, Nat.zero_add]; exact ihl hnd'.2 hmy
-                have heq : S.map (fun u => if u ∈ xs then w else 0) = S.map (fun u => if u = x0 then
-                  w else 0) :=
-                  List.map_congr_left fun u hu => by have htu := (hS_mem u).mp hu; simpa [htu] using
-                    hS_eq u
-                rw [heq]; exact hfil S hS_nd ((hS_mem x0).mpr htx0)
-              have hR : (xs.map fun x => if maskS.testBit x then 1 else 0).sum = 1 := by
-                have hfil : ∀ (l : List Nat), l.Nodup → x0 ∈ l → (∀ z ∈ l, z ≠ x0 → maskS.testBit z
-                  = false) → (l.map fun x => if maskS.testBit x then 1 else 0).sum = 1 := fun l =>
-                  by
-                  induction l with | nil => intro _ hm _; cases hm | cons y ys ihl =>
-                    intro hnd' hm hall; rw [List.nodup_cons] at hnd'; rcases List.mem_cons.mp hm
-                      with rfl | hmy
-                    · simp only [List.map_cons, List.sum_cons, htx0, ↓reduceIte]
-                      have h0 : ∀ (ms : List Nat), (∀ z ∈ ms, maskS.testBit z = false) → (ms.map fun
-                        x => if maskS.testBit x then 1 else 0).sum = 0 := fun ms => by
-                        induction ms with | nil => intro _; simp | cons z zs izs => intro ha; simp
-                          [ha z List.mem_cons_self, izs (fun w' hw' => ha w' (List.mem_cons_of_mem _
-                          hw'))]
-                      have := h0 ys (fun z hz => hall z (List.mem_cons_of_mem _ hz) (fun he =>
-                        hnd'.1 (he ▸ hz))); omega
-                    · simp only [List.map_cons, List.sum_cons, hall y List.mem_cons_self (fun he =>
-                      hnd'.1 (he ▸ hmy)), Bool.false_eq_true, ↓reduceIte, Nat.zero_add]
-                      exact ihl hnd'.2 hmy (fun z hz => hall z (List.mem_cons_of_mem _ hz))
-                exact hfil xs hxnd hx0 (fun z hz hne => by cases htz : maskS.testBit z; rfl; exact
-                  False.elim (hne (hxd z hz x0 hx0 htz htx0)))
-              rw [hL, hR, Nat.one_mul]
-            · push Not at hex
-              have hL : (S.map fun u => if u ∈ xs then w else 0).sum = 0 := by
-                have : ∀ l : List Nat, (∀ u ∈ l, u ∉ xs) → (l.map fun u => if u ∈ xs then w else
-                  0).sum = 0 := fun l => by
-                  induction l with | nil => intro _; simp | cons y ys ihl => intro hn; simp [hn y
-                    List.mem_cons_self, ihl (fun u hu => hn u (List.mem_cons_of_mem _ hu))]
-                exact this S (fun u hu hum => hex u hum ((hS_mem u).mp hu))
-              have hR : (xs.map fun x => if maskS.testBit x then 1 else 0).sum = 0 := by
-                have : ∀ l : List Nat, (∀ x ∈ l, maskS.testBit x = false) → (l.map fun x => if
-                  maskS.testBit x then 1 else 0).sum = 0 := fun l => by
-                  induction l with | nil => intro _; simp | cons y ys ihl => intro hn; simp [hn y
-                    List.mem_cons_self, ihl (fun u hu => hn u (List.mem_cons_of_mem _ hu))]
-                exact this xs (fun x hx => Bool.eq_false_iff.mpr (hex x hx))
-              rw [hL, hR, Nat.zero_mul]
-          have hcs_le1 : (f.map fun x => if maskS.testBit x then 1 else 0).sum ≤ 1 := by
-            by_contra hgt
-            have hge1 : ∀ ms : List Nat, 1 ≤ (ms.map fun x => if maskS.testBit x then 1 else 0).sum
-              → ∃ u ∈ ms, maskS.testBit u = true := fun ms => by
-              induction ms with | nil => intro h1; simp at h1 | cons z zs izs =>
-                intro h1; simp only [List.map_cons, List.sum_cons] at h1; cases htz : maskS.testBit
-                  z
-                · simp only [htz, Bool.false_eq_true, ↓reduceIte, Nat.zero_add] at h1; obtain ⟨u,
-                  hu, htu⟩ := izs h1; exact ⟨u, List.mem_cons_of_mem _ hu, htu⟩
-                · exact ⟨z, List.mem_cons_self, htz⟩
-            have hge2 : ∀ l : List Nat, l.Nodup → 2 ≤ (l.map fun x => if maskS.testBit x then 1 else
-              0).sum → ∃ u1 ∈ l, ∃ u2 ∈ l, u1 ≠ u2 ∧ maskS.testBit u1 = true ∧ maskS.testBit u2 =
-              true := fun l => by
-              induction l with | nil => intro _ h2; simp at h2 | cons y ys ihl =>
-                intro hnd' h2; rw [List.nodup_cons] at hnd'; simp only [List.map_cons,
-                  List.sum_cons] at h2
-                cases hty : maskS.testBit y
-                · simp only [hty, Bool.false_eq_true, ↓reduceIte, Nat.zero_add] at h2
-                  obtain ⟨u1, hu1, u2, hu2, hne, ht1, ht2⟩ := ihl hnd'.2 h2; exact ⟨u1,
-                    List.mem_cons_of_mem _ hu1, u2, List.mem_cons_of_mem _ hu2, hne, ht1, ht2⟩
-                · simp only [hty, ↓reduceIte] at h2
-                  obtain ⟨u2, hu2, ht2⟩ := hge1 ys (by omega)
-                  exact ⟨y, List.mem_cons_self, u2, List.mem_cons_of_mem _ hu2, fun he => hnd'.1 (he
-                    ▸ hu2), hty, ht2⟩
-            obtain ⟨u1, hu1, u2, hu2, hne, ht1, ht2⟩ := hge2 f hfn' (by omega)
-            exact hne (hfdisj u1 hu1 u2 hu2 ht1 ht2)
-          exact h1 f hfn' hcs_le1 hfdisj
-        have hcs_le1_aux : (f.map fun x => if maskS.testBit x then 1 else 0).sum ≤ 1 := by
-          by_contra hgt
-          have hge1 : ∀ ms : List Nat, 1 ≤ (ms.map fun x => if maskS.testBit x then 1 else 0).sum →
-            ∃ u ∈ ms, maskS.testBit u = true := fun ms => by
-            induction ms with | nil => intro h1; simp at h1 | cons z zs izs =>
-              intro h1; simp only [List.map_cons, List.sum_cons] at h1; cases htz : maskS.testBit z
-              · simp only [htz, Bool.false_eq_true, ↓reduceIte, Nat.zero_add] at h1; obtain ⟨u, hu,
-                htu⟩ := izs h1; exact ⟨u, List.mem_cons_of_mem _ hu, htu⟩
-              · exact ⟨z, List.mem_cons_self, htz⟩
-          have hge2 : ∀ l : List Nat, l.Nodup → 2 ≤ (l.map fun x => if maskS.testBit x then 1 else
-            0).sum → ∃ u1 ∈ l, ∃ u2 ∈ l, u1 ≠ u2 ∧ maskS.testBit u1 = true ∧ maskS.testBit u2 = true
-            := fun l => by
-            induction l with | nil => intro _ h2; simp at h2 | cons y ys ihl =>
-              intro hnd' h2; rw [List.nodup_cons] at hnd'; simp only [List.map_cons, List.sum_cons]
-                at h2
-              cases hty : maskS.testBit y
-              · simp only [hty, Bool.false_eq_true, ↓reduceIte, Nat.zero_add] at h2
-                obtain ⟨u1, hu1, u2, hu2, hne, ht1, ht2⟩ := ihl hnd'.2 h2; exact ⟨u1,
-                  List.mem_cons_of_mem _ hu1, u2, List.mem_cons_of_mem _ hu2, hne, ht1, ht2⟩
-              · simp only [hty, ↓reduceIte] at h2
-                obtain ⟨u2, hu2, ht2⟩ := hge1 ys (by omega)
-                exact ⟨y, List.mem_cons_self, u2, List.mem_cons_of_mem _ hu2, fun he => hnd'.1 (he ▸
-                  hu2), hty, ht2⟩
-          obtain ⟨u1, hu1, u2, hu2, hne, ht1, ht2⟩ := hge2 f hfn' (by omega)
-          exact hne (hfdisj u1 hu1 u2 hu2 ht1 ht2)
-        have hstep_ih : ∀ a, ∃ rhs, checkFinalsDualGmpS7 1 yM yM yM rest a = some rhs ∧
-            rhs + (rest.map fun g => (S.map fun u => if u ∈ g then match g with | [_, _, _, _] =>
-              2058 | [_, _, _, _, _] => 4819 | [_, _, _, _, _, _] => 7120 | _ => 0 else 0).sum).sum
-              = a + faceSqSum rest :=
-          ih hval.2.2.2.2 (fun g hg => hnd g (List.mem_cons_of_mem _ hg)) (fun g hg => hfd g
-            (List.mem_cons_of_mem _ hg))
-        rcases f with _ | ⟨a, _ | ⟨b, _ | ⟨c, _ | ⟨d, _ | ⟨e, _ | ⟨g, _ | _⟩⟩⟩⟩⟩⟩ <;> (simp only
-          [List.length_nil, List.length_cons] at hf hf6; try omega)
-        · obtain ⟨rhs, hrhs, heq⟩ := hstep_ih acc
-          have hle1 : Nat.blt 1 (getDual16 yM a + getDual16 yM b + getDual16 yM c) = false := by
-            simp only [hyM_get] at *; simp only [List.map_cons, List.map_nil, List.sum_cons,
-              List.sum_nil, Nat.add_zero] at hcs_le1_aux
-            cases hb : Nat.blt 1 _; rfl; exfalso; have := Nat.blt_eq.mp hb; omega
-          refine ⟨rhs, by simp only [checkFinalsDualGmpS7, hle1, Bool.false_eq_true, ↓reduceIte];
-            exact hrhs, ?_⟩
-          rw [List.map_cons, List.sum_cons, show (S.map fun u => if u ∈ [a, b, c] then 0 else 0).sum
-            = 0 by induction S with | nil => simp | cons _ _ _ => simp,
-            faceSqSum_cons_eq, show squanderFaceFast ([a, b, c].length) = 0 from rfl]; omega
-        · have hle1' : (if maskS.testBit a then 1 else 0) + (if maskS.testBit b then 1 else 0) + (if
-          maskS.testBit c then 1 else 0) + (if maskS.testBit d then 1 else 0) ≤ 1 := by
-            simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, Nat.add_zero] at
-              hcs_le1_aux; omega
-          have hle1 : Nat.blt 1 (getDual16 yM a + getDual16 yM b + getDual16 yM c + getDual16 yM d)
-            = false := by
-            simp only [hyM_get]; cases hb : Nat.blt 1 _; rfl; exfalso; have := Nat.blt_eq.mp hb;
-              omega
-          obtain ⟨rhs, hrhs, heq⟩ := hstep_ih (acc + (1 - (getDual16 yM a + getDual16 yM b +
-            getDual16 yM c + getDual16 yM d)) * 2058)
-          refine ⟨rhs, by simp only [checkFinalsDualGmpS7, hle1, Bool.false_eq_true, ↓reduceIte];
-            exact hrhs, ?_⟩
-          have hsf := hsum_f 2058; simp only [List.map_cons, List.map_nil, List.sum_cons,
-            List.sum_nil, Nat.add_zero] at hsf
-          rw [List.map_cons, List.sum_cons, hsf, faceSqSum_cons_eq, show squanderFaceFast ([a, b, c,
-            d].length) = 2058 from rfl]
-          simp only [hyM_get] at heq ⊢; omega
-        · have hle1' : (if maskS.testBit a then 1 else 0) + (if maskS.testBit b then 1 else 0) + (if
-          maskS.testBit c then 1 else 0) + (if maskS.testBit d then 1 else 0) + (if maskS.testBit e
-          then 1 else 0) ≤ 1 := by
-            simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, Nat.add_zero] at
-              hcs_le1_aux; omega
-          have hle1 : Nat.blt 1 (getDual16 yM a + getDual16 yM b + getDual16 yM c + getDual16 yM d +
-            getDual16 yM e) = false := by
-            simp only [hyM_get]; cases hb : Nat.blt 1 _; rfl; exfalso; have := Nat.blt_eq.mp hb;
-              omega
-          obtain ⟨rhs, hrhs, heq⟩ := hstep_ih (acc + (1 - (getDual16 yM a + getDual16 yM b +
-            getDual16 yM c + getDual16 yM d + getDual16 yM e)) * 4819)
-          refine ⟨rhs, by simp only [checkFinalsDualGmpS7, hle1, Bool.false_eq_true, ↓reduceIte];
-            exact hrhs, ?_⟩
-          have hsf := hsum_f 4819; simp only [List.map_cons, List.map_nil, List.sum_cons,
-            List.sum_nil, Nat.add_zero] at hsf
-          rw [List.map_cons, List.sum_cons, hsf, faceSqSum_cons_eq, show squanderFaceFast ([a, b, c,
-            d, e].length) = 4819 from rfl]
-          simp only [hyM_get] at heq ⊢; omega
-        · have hle1' : (if maskS.testBit a then 1 else 0) + (if maskS.testBit b then 1 else 0) + (if
-          maskS.testBit c then 1 else 0) + (if maskS.testBit d then 1 else 0) + (if maskS.testBit e
-          then 1 else 0) + (if maskS.testBit g then 1 else 0) ≤ 1 := by
-            simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, Nat.add_zero] at
-              hcs_le1_aux; omega
-          have hle1 : Nat.blt 1 (getDual16 yM a + getDual16 yM b + getDual16 yM c + getDual16 yM d +
-            getDual16 yM e + getDual16 yM g) = false := by
-            simp only [hyM_get]; cases hb : Nat.blt 1 _; rfl; exfalso; have := Nat.blt_eq.mp hb;
-              omega
-          obtain ⟨rhs, hrhs, heq⟩ := hstep_ih (acc + (1 - (getDual16 yM a + getDual16 yM b +
-            getDual16 yM c + getDual16 yM d + getDual16 yM e + getDual16 yM g)) * 7120)
-          refine ⟨rhs, by simp only [checkFinalsDualGmpS7, hle1, Bool.false_eq_true, ↓reduceIte];
-            exact hrhs, ?_⟩
-          have hsf := hsum_f 7120; simp only [List.map_cons, List.map_nil, List.sum_cons,
-            List.sum_nil, Nat.add_zero] at hsf
-          rw [List.map_cons, List.sum_cons, hsf, faceSqSum_cons_eq, show squanderFaceFast ([a, b, c,
-            d, e, g].length) = 7120 from rfl]
-          simp only [hyM_get] at heq ⊢; omega
-    obtain ⟨rhs, hrhs, hbal⟩ := hcf_aux P.finals hinv.2.2.2.1 hfn hdisj_mem _
+    obtain ⟨rhs, hrhs, hbal⟩ := checkFinalsDualMask S maskS yM hS_nd hS_mem hyM_get
+      P.finals hinv.2.2.2.1 hfn hdisj_mem _
     rw [hrhs]; dsimp only
     -- 4. checkHolesDualS7
     have hholes : checkHolesDualS7 1 (S.map fun u => (0, u, 1)) P.holes = true := by
@@ -1299,62 +1333,151 @@ private theorem pruneMaskS7AK_imp {maxFace : Nat} {P : PeelState} {nf fsq vc adj
         induction hs with | nil => intro _; rfl | cons hole rest ih =>
           intro hhu; unfold checkHolesDualS7; rw [hds_h hole S 0, Nat.zero_add]
           have hle1 : (S.map fun u => if u ∈ hole then 1 else 0).sum ≤ 1 := by
-            by_contra hgt
-            have hge1 : ∀ ms : List Nat, 1 ≤ (ms.map fun u => if u ∈ hole then 1 else 0).sum → ∃ u ∈
-              ms, u ∈ hole := fun ms => by
-              induction ms with | nil => intro h1; simp at h1 | cons z zs izs =>
-                intro h1; simp only [List.map_cons, List.sum_cons] at h1; by_cases hz : z ∈ hole
-                · exact ⟨z, List.mem_cons_self, hz⟩
-                · simp only [hz, ↓reduceIte, Nat.zero_add] at h1; obtain ⟨u, hu, hm⟩ := izs h1;
-                  exact ⟨u, List.mem_cons_of_mem _ hu, hm⟩
-            have hge2 : ∀ l : List Nat, l.Nodup → 2 ≤ (l.map fun u => if u ∈ hole then 1 else 0).sum
-              → ∃ u1 ∈ l, ∃ u2 ∈ l, u1 ≠ u2 ∧ u1 ∈ hole ∧ u2 ∈ hole := fun l => by
-              induction l with | nil => intro _ h2; simp at h2 | cons y ys ihl =>
-                intro hnd' h2; rw [List.nodup_cons] at hnd'; simp only [List.map_cons,
-                  List.sum_cons] at h2
-                by_cases hy : y ∈ hole
-                · simp only [hy, ↓reduceIte] at h2
-                  obtain ⟨u2, hu2, hm2⟩ := hge1 ys (by omega)
-                  exact ⟨y, List.mem_cons_self, u2, List.mem_cons_of_mem _ hu2, fun he => hnd'.1 (he
-                    ▸ hu2), hy, hm2⟩
-                · simp only [hy, ↓reduceIte, Nat.zero_add] at h2; obtain ⟨u1, hu1, u2, hu2, hne,
-                  hm1, hm2⟩ := ihl hnd'.2 h2; exact ⟨u1, List.mem_cons_of_mem _ hu1, u2,
-                  List.mem_cons_of_mem _ hu2, hne, hm1, hm2⟩
-            obtain ⟨u1, hu1, u2, hu2, hne, hm1, hm2⟩ := hge2 S hS_nd (by omega)
-            exact hne (hhu hole List.mem_cons_self u1 hm1 u2 hm2 (hsub u1 ((hS_mem u1).mp hu1))
-              (hsub u2 ((hS_mem u2).mp hu2)))
-          have hblt : Nat.blt 1 (S.map fun u => if u ∈ hole then 1 else 0).sum = false := by
-            cases hb : Nat.blt 1 _; rfl; exfalso; have := Nat.blt_eq.mp hb; omega
+            have hsum := sumIndicator S (fun u => decide (u ∈ hole)) 1
+            simp only [decide_eq_true_eq, Nat.mul_one] at hsum
+            rw [hsum]
+            refine filteredLengthLeOne _ S hS_nd fun u hu v hv => ?_
+            have hu' := List.mem_filter.mp hu
+            have hv' := List.mem_filter.mp hv
+            exact hhu hole List.mem_cons_self u (of_decide_eq_true hu'.2)
+              v (of_decide_eq_true hv'.2) (hsub u ((hS_mem u).mp hu'.1))
+              (hsub v ((hS_mem v).mp hv'.1))
+          have hblt : Nat.blt 1 (S.map fun u => if u ∈ hole then 1 else 0).sum = false :=
+            Bool.eq_false_iff.mpr fun hb => Nat.not_lt_of_ge hle1 (Nat.blt_eq.mp hb)
           change (if Nat.blt 1 (S.map fun u => if u ∈ hole then 1 else 0).sum = true then false else
             checkHolesDualS7 1 (S.map fun u => (0, u, 1)) rest) = true
           rw [hblt]; exact ih (fun g hg => hhu g (List.mem_cons_of_mem _ hg))
       exact hgo P.holes hhuniq
     rw [hholes]
-    -- 5. Double sum swap + final Nat.ble
-    have hswap : ∀ (xs : List Nat) (fs : List (List Nat)),
-        (fs.map fun f => (xs.map fun u => if u ∈ f then match f with | [_, _, _, _] => 2058 | [_, _,
-          _, _, _] => 4819 | [_, _, _, _, _, _] => 7120 | _ => 0 else 0).sum).sum =
-        (xs.map fun u => (fs.map fun f => if u ∈ f then match f with | [_, _, _, _] => 2058 | [_, _,
-          _, _, _] => 4819 | [_, _, _, _, _, _] => 7120 | _ => 0 else 0).sum).sum := fun xs fs => by
-      induction fs with
-      | nil => simp
-      | cons f rest ihf =>
-        simp only [List.map_cons, List.sum_cons, ihf]
-        have hadd : ∀ (l : List Nat) (g1 g2 : Nat → Nat), (l.map g1).sum + (l.map g2).sum = (l.map
-          fun u => g1 u + g2 u).sum := fun l g1 g2 => by
-          induction l with | nil => simp | cons _ _ ihl => simp only [List.map_cons, List.sum_cons];
-            omega
-        exact hadd xs _ _
-    have hpfsq_eq : (P.finals.map fun f => (S.map fun u => if u ∈ f then match f with | [_, _, _, _]
-      => 2058 | [_, _, _, _, _] => 4819 | [_, _, _, _, _, _] => 7120 | _ => 0 else 0).sum).sum =
-        (S.map fun u => placedFaceSq (getVCGmp vc u)).sum := by
-      rw [hswap S P.finals]
+    have hpfsq_eq :
+        (P.finals.map fun f => (S.map fun u => maskedFaceSq f u).sum).sum =
+          (S.map fun u => placedFaceSq (getVCGmp vc u)).sum := by
+      rw [sumMaskedFaces S P.finals]
       refine congrArg List.sum (List.map_congr_left fun u _ => ?_)
       rw [hinv.2.2.2.2.2.2.2.1 u, placedFaceSq_vCount_eq_face_sum u P.finals hinv.2.2.2.1 hfn]
+      rfl
+    change rhs + (P.finals.map fun f => (S.map fun u => maskedFaceSq f u).sum).sum = _ at hbal
     rw [hpfsq_eq, hinv.2.2.2.2.1] at hbal
     rw [hinv.2.2.2.2.1] at hle
     dsimp only [S] at hbal
     exact Nat.ble_eq.mpr (by change 15410 * 1 ≤ rhs; omega)
+
+private theorem checkPackedPruneStep {maxFace archDepth body : Nat} {arch : ArchTree}
+    {P : PeelState} {nf fsq vc adj fmask : Nat} {continued : Bool}
+    (hinv : StateInv P nf fsq vc adj fmask)
+    (h : (let sub := Nat.mod body 4
+          let r := Nat.div body 4
+          Bool.rec
+            (Bool.rec
+              (Bool.rec
+                (Bool.rec false continued (pruneSingleVS7K maxFace P (Nat.land r 15)))
+                (Bool.rec false continued (Nat.ble 15410 fsq)) (Nat.beq sub 0))
+              (List.rec (Bool.rec (Bool.rec false continued (Nat.ble 16 P.nv)) continued
+                (Nat.ble P.nv 12)) (fun _ _ _ => false) P.holes) (Nat.beq sub 1))
+            (Bool.rec false continued
+              (prunePairVS7AFast maxFace P fsq vc fmask (Nat.land r 15)
+                (Nat.land (Nat.shiftRight r 4) 15))) (Nat.beq sub 3)) = true) :
+    checkPackedStaticStepS7 maxFace arch archDepth (2 + 8 * body) P [] .empty
+      (fun st' _ => st'.isEmpty) = true ∧ continued = true := by
+  have hsub_lt : Nat.mod body 4 < 4 := Nat.mod_lt body (by decide)
+  have hstep_head : checkPackedStaticStepS7 maxFace arch archDepth (2 + 8 * body) P []
+    .empty (fun st' _ => st'.isEmpty) =
+      (let sub := Nat.mod body 4; let r := Nat.div body 4;
+       if Nat.beq sub 0 then if Nat.ble squanderTarget (faceSqSum P.finals) then true else
+         false
+       else if Nat.beq sub 1 then
+         match P.holes with
+         | [] => if Nat.blt P.nv 13 || Nat.blt 15 P.nv then true else false
+         | _ => false
+       else if Nat.beq sub 2 then if pruneSingleVS7 maxFace P (Nat.mod r 16) then true
+         else false
+       else if prunePairVS7 maxFace P (Nat.mod r 16) (Nat.mod (Nat.div r 16) 16) then true
+         else false) := by
+    unfold checkPackedStaticStepS7; dsimp only
+    have hm8 : Nat.mod (2 + 8 * body) 8 = 2 := by change (2 + 8 * body) % 8 = 2; omega
+    have hd8 : Nat.div (2 + 8 * body) 8 = body := by
+      change (2 + 8 * body) / 8 = body
+      omega
+    rw [hm8, hd8]
+    simp only [show Nat.beq 2 0 = false from rfl, show Nat.beq 2 1 = false from rfl, show
+      Nat.beq 2 2 = true from rfl, Bool.false_or, Bool.false_eq_true, ↓reduceIte,
+      List.isEmpty_nil]
+    rfl
+  rw [hstep_head]; dsimp only
+  generalize Nat.mod body 4 = sub at h hsub_lt ⊢
+  match sub with
+  | 0 =>
+    simp only [show Nat.beq 0 0 = true from rfl, ↓reduceIte] at h ⊢
+    rw [hinv.2.2.2.2.1] at h
+    cases hle : Nat.ble 15410 (faceSqSum P.finals)
+    · rw [hle] at h
+      cases h
+    · rw [hle] at h
+      exact ⟨by simp only [show squanderTarget = 15410 from rfl, hle, ↓reduceIte], h⟩
+  | 1 =>
+    simp only [show Nat.beq 1 0 = false from rfl, show Nat.beq 1 1 = true from rfl,
+      Bool.false_eq_true, ↓reduceIte] at h ⊢
+    cases hholes : P.holes with | cons _ _ => rw [hholes] at h; cases h | nil =>
+      rw [hholes] at h
+      have h12 : Nat.ble P.nv 12 = Nat.blt P.nv 13 :=
+        Bool.eq_iff_iff.mpr (by rw [Nat.ble_eq, Nat.blt_eq]; omega)
+      rw [h12, nat_ble_succ_eq_blt 15 P.nv] at h
+      cases h1 : Nat.blt P.nv 13 <;> cases h2 : Nat.blt 15 P.nv <;> simp only [h1, h2,
+        Bool.or_true, Bool.or_false, ↓reduceIte] at h ⊢
+      · cases h
+      all_goals exact ⟨trivial, h⟩
+  | 2 =>
+    simp only [show Nat.beq 2 0 = false from rfl, show Nat.beq 2 1 = false from rfl, show
+      Nat.beq 2 2 = true from rfl, Bool.false_eq_true, ↓reduceIte] at h ⊢
+    rw [land_15_eq_mod16, pruneSingleVS7K_eq] at h
+    cases hp : pruneSingleVS7 maxFace P (Nat.mod (Nat.div body 4) 16)
+    · rw [hp] at h; cases h
+    · rw [hp] at h; exact ⟨rfl, h⟩
+  | 3 =>
+    simp only [show Nat.beq 3 0 = false from rfl, show Nat.beq 3 1 = false from rfl, show
+      Nat.beq 3 2 = false from rfl, Bool.false_eq_true, ↓reduceIte] at h ⊢
+    rw [land_15_eq_mod16, shiftRight_4_eq_div16, land_15_eq_mod16] at h
+    cases hp : prunePairVS7AFast maxFace P fsq vc fmask _ _
+    · rw [hp] at h; cases h
+    · rw [hp] at h; exact ⟨by simp only [prunePairVS7AFast_imp hinv hp, ↓reduceIte], h⟩
+  | _ + 4 => omega
+
+private theorem packedLeafCertified {maxFace archDepth w : Nat} {arch : ArchTree}
+    {P : PeelState}
+    (hstep : checkPackedStaticStepS7 maxFace arch archDepth w P [] .empty
+      (fun st' _ => st'.isEmpty) = true) :
+    CertifiedS7Azim maxFace (arch.toListAux []) P := by
+  apply certifiedS7_to_azim
+  exact (checkPackedStaticStepS7_sound (fun _ _ hq => by cases hq) (fun st' _ _ hst' => by
+    cases st' with
+    | nil => trivial
+    | cons _ _ => cases hst') hstep).1
+
+private theorem packedArchiveLeaf {maxFace archDepth body : Nat} {arch : ArchTree}
+    {P : PeelState}
+    (hleaf : checkArchLeafS7AFast arch archDepth P
+      (Nat.mod (Nat.div body 2) 16384) (Nat.mod (Nat.div body 32768) (pow4v P.nv))
+      (unpackBits5 (listLenAux P.finals 0) (Nat.div (Nat.div body 32768) (pow4v P.nv)))
+      (Nat.beq (Nat.mod body 2) 1) = true) :
+    checkPackedStaticStepS7 maxFace arch archDepth (7 + 8 * body) P [] .empty
+      (fun st' _ => st'.isEmpty) = true := by
+  unfold checkPackedStaticStepS7; dsimp only
+  have hm8 : Nat.mod (7 + 8 * body) 8 = 7 := by change (7 + 8 * body) % 8 = 7; omega
+  have hd8 : Nat.div (7 + 8 * body) 8 = body := by
+    change (7 + 8 * body) / 8 = body
+    omega
+  rw [hm8, hd8]
+  simp only [show Nat.beq 7 0 = false from rfl, show Nat.beq 7 1 = false from rfl, show
+    Nat.beq 7 2 = false from rfl,
+    show Nat.beq 7 3 = false from rfl, show Nat.beq 7 4 = false from rfl, show Nat.beq 7
+      5 = false from rfl,
+    show Nat.beq 7 6 = false from rfl, Bool.false_eq_true, ↓reduceIte]
+  have hpermBound : Nat.mod (Nat.div body 32768) (pow4v P.nv) < 2 ^ (4 * P.nv) := by
+    rw [pow4v_eq_shift, nat_shiftLeft_eq, Nat.one_mul]
+    exact Nat.mod_lt _ (Nat.two_pow_pos _)
+  have hleafSpec := checkArchLeafS7AFast_imp _ _ _ _ _ _ _ hpermBound hleaf
+  simp only [hleafSpec, ↓reduceIte]
+  rfl
 
 private theorem checkPackedStaticStepS7AFast_sound
     {maxFace : Nat} {arch : ArchTree} {archDepth w : Nat}
@@ -1381,8 +1504,8 @@ private theorem checkPackedStaticStepS7AFast_sound
         ⟨List.Nodup.of_map φ (hemb.holes_valid hole hh).2.1, fun x hx => Nat.lt_trans
           (hemb.holes_verts hole hh x hx) hinv.1⟩
       have hbnd : ∀ v < 16, vCountHolesAux v P.holes 0 < 16 := fun v _ => by
-        have := embeds_vCountHoles_lt_16 hUniq hGN hRest ht hmaxF hemb v; unfold vCountHoles at
-          this; exact this
+        have hv := embeds_vCountHoles_lt_16 hUniq hGN hRest ht hmaxF hemb v
+        exact hv
       obtain ⟨maskS, hpf⟩ := pruneMaskS7AK_imp hinv hhs hbnd hemb.finals_nodup hp
       have hstep : checkPackedStaticStepS7 maxFace arch archDepth (3 + 8 * maskS) P [] .empty (fun
         st' _ => st'.isEmpty) = true := by
@@ -1408,8 +1531,7 @@ private theorem checkPackedStaticStepS7AFast_sound
           ⟨List.Nodup.of_map φ (hemb.holes_valid hole hh).2.1, fun x hx => Nat.lt_trans
             (hemb.holes_verts hole hh x hx) hinv.1⟩
         have hbnd : ∀ v < 16, vCountHolesAux v P.holes 0 < 16 := fun v _ => by
-          have := embeds_vCountHoles_lt_16 hUniq hGN hRest ht hmaxF hemb v; unfold vCountHoles at
-            this; exact this
+          exact embeds_vCountHoles_lt_16 hUniq hGN hRest ht hmaxF hemb v
         have hpf := pruneFarkasSmallS7AK_imp hinv hhs hbnd hp
         have hstep : checkPackedStaticStepS7 maxFace arch archDepth w P [] .empty (fun st' _ =>
           st'.isEmpty) = true := by
@@ -1429,8 +1551,9 @@ private theorem checkPackedStaticStepS7AFast_sound
         | none => rw [hget] at h; cases h
         | some target =>
           rw [hget] at h; dsimp only at h
-          have hsh2 : ∀ v, Nat.shiftLeft v 2 = Nat.mul 4 v := fun v => by rw [nat_shiftLeft_eq];
-            change v * 4 = 4 * v; exact Nat.mul_comm v 4
+          have hsh2 : ∀ v, Nat.shiftLeft v 2 = Nat.mul 4 v := fun v => by
+            rw [nat_shiftLeft_eq]
+            exact Nat.mul_comm v 4
           rw [shiftRight_21_eq_div, hsh2, hsh2, land_shift_sub_one_eq_mod, shiftRight_eq_div_shift,
             listLenS7AK_eq, land_shift_sub_one_eq_mod, shiftRight_eq_div_shift, listLenS7AK_eq,
             unpackNibbles4K_eq, unpackBits5K_eq, ← pow4v_eq_shift P.nv, ← pow4v_eq_shift (listLenAux
@@ -1458,122 +1581,63 @@ private theorem checkPackedStaticStepS7AFast_sound
               exact ⟨a, ha_mem, iso_fgraph_reverse_left hiso_rev⟩
       · unfold checkPackedStaticStepS7AFast at h; dsimp only at h
         rw [land_7_eq_mod8, shiftRight_3_eq_div8] at h
-        have hsr8 : ∀ n, Nat.shiftRight n 8 = Nat.div (Nat.div n 16) 16 := fun n => by rw
-          [shiftRight_8_eq_div256]; exact (Nat.div_div_eq_div_mul n 16 16).symm
+        have hsr8 : ∀ n, Nat.shiftRight n 8 = Nat.div (Nat.div n 16) 16 := fun n => by
+          rw [shiftRight_8_eq_div256]
+          exact (Nat.div_div_eq_div_mul n 16 16).symm
         have htag_lt : Nat.mod w 8 < 8 := Nat.mod_lt w (by decide)
-        generalize Nat.mod w 8 = tag at h htag_lt htag3 htag4 htag6 ⊢; generalize Nat.div w 8 = body
-          at h ⊢
+        generalize Nat.mod w 8 = tag at h htag_lt htag3 htag4 htag6 ⊢
+        generalize Nat.div w 8 = body at h ⊢
         match tag with
         | 0 =>
-          simp only [show Nat.ble 0 1 = true from rfl, show Nat.beq 0 0 = true from rfl, ↓reduceIte]
-            at h
+          simp only [show Nat.ble 0 1 = true from rfl, show Nat.beq 0 0 = true from rfl] at h
           simp only [land_15_eq_mod16, shiftRight_4_eq_div16, hsr8, land_31_eq_mod32,
             shiftRight_13_eq, shiftRight_18_eq] at h
           cases hrs : runSplitS7AFast maxFace P nf fsq vc adj fmask _ _ _ _ _ rest
           · rw [hrs] at h; cases h
-          · rw [hrs] at h; obtain ⟨hres, hsp⟩ := runSplitS7AFast_imp _ _ _ _ _ _ _ _ _ _ _ _ _ _
-            hinv hrest hrs
+          · rw [hrs] at h
+            obtain ⟨hres, hsp⟩ := runSplitS7AFast_imp _ _ _ _ _ _ _ _ _ _ _ _ _ _ hinv hrest hrs
             exact runSplitS7A_sound hsp (hcont _ tbl hres htbl h)
         | 1 =>
-          simp only [show Nat.ble 1 1 = true from rfl, show Nat.beq 1 0 = false from rfl, show
-            Nat.beq 1 1 = true from rfl, Bool.false_eq_true, ↓reduceIte] at h
+          simp only [show Nat.ble 1 1 = true from rfl, show Nat.beq 1 0 = false from rfl] at h
           simp only [land_15_eq_mod16, shiftRight_4_eq_div16, hsr8, land_31_eq_mod32,
             shiftRight_13_eq, shiftRight_18_eq, shiftRight_23_eq] at h
           cases hrs : runSplitS7AFast maxFace P nf fsq vc adj fmask _ _ _ _ _ (.commit _ P :: rest)
           · rw [hrs] at h; cases h
-          · rw [hrs] at h; obtain ⟨hres, hsp⟩ := runSplitS7AFast_imp _ _ _ _ _ _ _ _ _ _ _ _ _ _
-            hinv
-              (fun f hm => by rcases List.mem_cons.mp hm with rfl | hm'; trivial; exact hrest f hm')
-                hrs
+          · rw [hrs] at h
+            have hframes (slot : Nat) : FramesInv (.commit slot P :: rest) := by
+              intro f hm
+              rcases List.mem_cons.mp hm with rfl | hm'
+              · trivial
+              · exact hrest f hm'
+            obtain ⟨hres, hsp⟩ := runSplitS7AFast_imp _ _ _ _ _ _ _ _ _ _ _ _ _ _
+              hinv (hframes _) hrs
             change runSplitS7A _ _ _ _ _ _ _ (.commit _ P :: mapFrameToSpec rest) = _ at hsp
             obtain ⟨hP, hcommit⟩ := runSplitS7A_sound hsp (hcont _ tbl hres htbl h)
             exact ⟨hP, hcommit hP⟩
         | 2 =>
           simp only [show Nat.ble 2 1 = false from rfl, show Nat.ble 2 3 = true from rfl, show
-            Nat.beq 2 2 = true from rfl, ↓reduceIte] at h
-          rw [land_3_eq_mod4, shiftRight_2_eq_div4] at h; have hsub_lt : Nat.mod body 4 < 4 :=
-            Nat.mod_lt body (by decide)
-          have hpair : checkPackedStaticStepS7 maxFace arch archDepth (2 + 8 * body) P [] .empty
-            (fun st' _ => st'.isEmpty) = true ∧ contK rest tbl = true := by
-            have hstep_head : checkPackedStaticStepS7 maxFace arch archDepth (2 + 8 * body) P []
-              .empty (fun st' _ => st'.isEmpty) =
-                (let sub := Nat.mod body 4; let r := Nat.div body 4;
-                 if Nat.beq sub 0 then if Nat.ble squanderTarget (faceSqSum P.finals) then true else
-                   false
-                 else if Nat.beq sub 1 then match P.holes with | [] => if Nat.blt P.nv 13 || Nat.blt
-                   15 P.nv then true else false | _ => false
-                 else if Nat.beq sub 2 then if pruneSingleVS7 maxFace P (Nat.mod r 16) then true
-                   else false
-                 else if prunePairVS7 maxFace P (Nat.mod r 16) (Nat.mod (Nat.div r 16) 16) then true
-                   else false) := by
-              unfold checkPackedStaticStepS7; dsimp only
-              have hm8 : Nat.mod (2 + 8 * body) 8 = 2 := by change (2 + 8 * body) % 8 = 2; omega
-              have hd8 : Nat.div (2 + 8 * body) 8 = body := by change (2 + 8 * body) / 8 = body;
-                omega
-              rw [hm8, hd8]
-              simp only [show Nat.beq 2 0 = false from rfl, show Nat.beq 2 1 = false from rfl, show
-                Nat.beq 2 2 = true from rfl, Bool.false_or, Bool.false_eq_true, ↓reduceIte,
-                List.isEmpty_nil]
-              rfl
-            rw [hstep_head]; dsimp only
-            generalize Nat.mod body 4 = sub at h hsub_lt ⊢
-            match sub with
-            | 0 =>
-              simp only [show Nat.beq 0 0 = true from rfl, ↓reduceIte] at h ⊢
-              rw [hinv.2.2.2.2.1] at h; cases hle : Nat.ble 15410 (faceSqSum P.finals); rw [hle] at
-                h; cases h
-              rw [hle] at h; exact ⟨by simp only [show squanderTarget = 15410 from rfl, hle,
-                ↓reduceIte], h⟩
-            | 1 =>
-              simp only [show Nat.beq 1 0 = false from rfl, show Nat.beq 1 1 = true from rfl,
-                Bool.false_eq_true, ↓reduceIte] at h ⊢
-              cases hholes : P.holes with | cons _ _ => rw [hholes] at h; cases h | nil =>
-                rw [hholes] at h
-                have h12 : Nat.ble P.nv 12 = Nat.blt P.nv 13 := by cases h1 : Nat.ble P.nv 12 <;>
-                  cases h2 : Nat.blt P.nv 13 <;> first | rfl | (exfalso; first | (have :=
-                  Nat.blt_eq.mp h2; have := Nat.ble_eq.mpr (by omega : P.nv ≤ 12); simp_all) | (have
-                  := Nat.ble_eq.mp h1; have := Nat.blt_eq.mpr (by omega : P.nv < 13); simp_all))
-                rw [h12, nat_ble_succ_eq_blt 15 P.nv] at h
-                cases h1 : Nat.blt P.nv 13 <;> cases h2 : Nat.blt 15 P.nv <;> simp only [h1, h2,
-                  Bool.or_true, Bool.or_false, ↓reduceIte] at h ⊢
-                · cases h
-                all_goals exact ⟨trivial, h⟩
-            | 2 =>
-              simp only [show Nat.beq 2 0 = false from rfl, show Nat.beq 2 1 = false from rfl, show
-                Nat.beq 2 2 = true from rfl, Bool.false_eq_true, ↓reduceIte] at h ⊢
-              rw [land_15_eq_mod16, pruneSingleVS7K_eq] at h
-              cases hp : pruneSingleVS7 maxFace P (Nat.mod (Nat.div body 4) 16)
-              · rw [hp] at h; cases h
-              · rw [hp] at h; exact ⟨rfl, h⟩
-            | 3 =>
-              simp only [show Nat.beq 3 0 = false from rfl, show Nat.beq 3 1 = false from rfl, show
-                Nat.beq 3 2 = false from rfl, Bool.false_eq_true, ↓reduceIte] at h ⊢
-              rw [land_15_eq_mod16, shiftRight_4_eq_div16, land_15_eq_mod16] at h
-              cases hp : prunePairVS7AFast maxFace P fsq vc fmask _ _
-              · rw [hp] at h; cases h
-              · rw [hp] at h; exact ⟨by simp only [prunePairVS7AFast_imp hinv hp, ↓reduceIte], h⟩
-            | _ + 4 => omega
-          exact ⟨certifiedS7_to_azim (checkPackedStaticStepS7_sound (fun _ _ hq => by cases hq) (fun
-            st' _ _ hst' => by cases st' with | nil => exact trivial | cons _ _ => cases hst')
-            hpair.1).1, hcont rest tbl hrest htbl hpair.2⟩
+            Nat.beq 2 2 = true from rfl] at h
+          rw [land_3_eq_mod4, shiftRight_2_eq_div4] at h
+          have hpair := checkPackedPruneStep (arch := arch) (archDepth := archDepth)
+            (body := body) (continued := contK rest tbl) hinv h
+          exact ⟨packedLeafCertified hpair.1, hcont rest tbl hrest htbl hpair.2⟩
         | 3 => exact False.elim (htag3 rfl)
         | 4 => exact False.elim (htag4 rfl)
         | 5 =>
           simp only [show Nat.ble 5 1 = false from rfl, show Nat.ble 5 3 = false from rfl, show
-            Nat.ble 5 5 = true from rfl, show Nat.beq 5 4 = false from rfl, Bool.false_eq_true,
-            ↓reduceIte] at h
+            Nat.ble 5 5 = true from rfl, show Nat.beq 5 4 = false from rfl] at h
           rw [land_4294967295_eq_mod, shiftRight_32_eq_div] at h
           by_cases hd0 : Nat.mod body 4294967296 = 0
-          · rw [hd0] at h; simp only [Nat.beq_refl, ↓reduceIte] at h
+          · rw [hd0] at h; simp only [Nat.beq_refl] at h
             cases hp : pruneAzimTauS7AFast maxFace P (Nat.div body 4294967296)
             · rw [hp] at h; cases h
             · rw [hp] at h
               exact ⟨fun _ _ hUniq hGN hRest ht hmaxF W _ hemb => False.elim (pruneAzimTauS7A_sound
                 (pruneAzimTauS7AFast_imp hp) hUniq hGN hRest ht hmaxF W hemb), hcont rest tbl hrest
                 htbl h⟩
-          · have hbeq0 : Nat.beq (Nat.mod body 4294967296) 0 = false := by cases hh : Nat.beq
-            (Nat.mod body 4294967296) 0; rfl; exact absurd (Nat.beq_eq.mp hh) hd0
-            rw [hbeq0] at h; simp only [Bool.false_eq_true, ↓reduceIte, unpackLargeDualsS7K_eq] at h
+          · have hbeq0 : Nat.beq (Nat.mod body 4294967296) 0 = false :=
+              Bool.eq_false_iff.mpr fun hh => hd0 (Nat.beq_eq.mp hh)
+            rw [hbeq0] at h; simp only [unpackLargeDualsS7K_eq] at h
             cases hp : pruneFarkasS7 maxFace P (Nat.mod body 4294967296) (unpackLargeDualsS7 32
               (Nat.div body 4294967296))
             · rw [hp] at h; cases h
@@ -1582,7 +1646,8 @@ private theorem checkPackedStaticStepS7AFast_sound
                 (fun st' _ => st'.isEmpty) = true := by
                 unfold checkPackedStaticStepS7; dsimp only
                 have hm8 : Nat.mod (5 + 8 * body) 8 = 5 := by change (5 + 8 * body) % 8 = 5; omega
-                have hd8 : Nat.div (5 + 8 * body) 8 = body := by change (5 + 8 * body) / 8 = body;
+                have hd8 : Nat.div (5 + 8 * body) 8 = body := by
+                  change (5 + 8 * body) / 8 = body
                   omega
                 rw [hm8, hd8]
                 simp only [show Nat.beq 5 0 = false from rfl, show Nat.beq 5 1 = false from rfl,
@@ -1597,10 +1662,10 @@ private theorem checkPackedStaticStepS7AFast_sound
         | 6 => exact False.elim (htag6 rfl)
         | 7 =>
           simp only [show Nat.ble 7 1 = false from rfl, show Nat.ble 7 3 = false from rfl, show
-            Nat.ble 7 5 = false from rfl, show Nat.beq 7 6 = false from rfl, Bool.false_eq_true,
-            ↓reduceIte] at h
-          have hsh2 : ∀ v, Nat.shiftLeft v 2 = Nat.mul 4 v := fun v => by rw [nat_shiftLeft_eq];
-            change v * 4 = 4 * v; exact Nat.mul_comm v 4
+            Nat.ble 7 5 = false from rfl, show Nat.beq 7 6 = false from rfl] at h
+          have hsh2 : ∀ v, Nat.shiftLeft v 2 = Nat.mul 4 v := fun v => by
+            rw [nat_shiftLeft_eq]
+            exact Nat.mul_comm v 4
           have hdiv32768 : Nat.shiftRight body 15 = Nat.div body 32768 := shiftRight_eq_div_shift
             body 15
           rw [land_1_eq_mod2, shiftRight_1_eq_div2, land_16383_eq_mod16384, hdiv32768, hsh2,
@@ -1609,24 +1674,8 @@ private theorem checkPackedStaticStepS7AFast_sound
           cases hleaf : checkArchLeafS7AFast arch archDepth P _ _ _ _
           · rw [hleaf] at h; cases h
           · rw [hleaf] at h
-            have hstep : checkPackedStaticStepS7 maxFace arch archDepth (7 + 8 * body) P [] .empty
-              (fun st' _ => st'.isEmpty) = true := by
-              unfold checkPackedStaticStepS7; dsimp only
-              have hm8 : Nat.mod (7 + 8 * body) 8 = 7 := by change (7 + 8 * body) % 8 = 7; omega
-              have hd8 : Nat.div (7 + 8 * body) 8 = body := by change (7 + 8 * body) / 8 = body;
-                omega
-              rw [hm8, hd8]
-              simp only [show Nat.beq 7 0 = false from rfl, show Nat.beq 7 1 = false from rfl, show
-                Nat.beq 7 2 = false from rfl,
-                show Nat.beq 7 3 = false from rfl, show Nat.beq 7 4 = false from rfl, show Nat.beq 7
-                  5 = false from rfl,
-                show Nat.beq 7 6 = false from rfl, Bool.false_eq_true, ↓reduceIte]
-              simp only [checkArchLeafS7AFast_imp _ _ _ _ _ _ _ (by rw [pow4v_eq_shift,
-                nat_shiftLeft_eq, Nat.one_mul]; exact Nat.mod_lt _ (Nat.two_pow_pos _)) hleaf,
-                ↓reduceIte]; rfl
-            exact ⟨certifiedS7_to_azim (checkPackedStaticStepS7_sound (fun _ _ hq => by cases hq)
-              (fun st' _ _ hst' => by cases st' with | nil => exact trivial | cons _ _ => cases
-              hst') hstep).1, hcont rest tbl hrest htbl h⟩
+            exact ⟨packedLeafCertified (packedArchiveLeaf (body := body) hleaf),
+              hcont rest tbl hrest htbl h⟩
         | _ + 8 => omega
 
 private theorem checkPackedStaticLoopS7AK_sound {maxFace : Nat} {arch : ArchTree} {archDepth : Nat}
@@ -1661,8 +1710,9 @@ private theorem checkPackedStaticLoopS7AK_sound {maxFace : Nat} {arch : ArchTree
         intro hP
         have htbl1 : AllCertTblS7A maxFace (arch.toListAux []) (tblS7ASet tbl slot P) := by
           refine ⟨tblS7ASet_wf htbl.1 slot P, fun s Q hq => ?_⟩
-          rcases tblS7AGet_tblS7ASet_mem htbl.1 slot s P Q hq with rfl | hq'; exact hP; exact htbl.2
-            s Q hq'
+          rcases tblS7AGet_tblS7ASet_mem htbl.1 slot s P Q hq with rfl | hq'
+          · exact hP
+          · exact htbl.2 s Q hq'
         refine drainCommitsS7A_sound rest (tblS7ASet tbl slot P) htbl1 fun htbl2 => ?_
         have hdr := drainCommitsS7A_eq rest (tblS7ASet tbl slot P) (fun f hm => hf f
           (List.mem_cons_of_mem _ hm)) htbl1.1; dsimp only at hdr
@@ -1687,7 +1737,10 @@ theorem forall_seedsS7Azim_cons {maxFace : ℕ} {arch : List (List (List ℕ))}
     (hP : CertifiedS7Azim maxFace arch P)
     (hrest : ∀ e ∈ rest, CertifiedS7Azim maxFace arch e.2) :
     ∀ e ∈ (s, P) :: rest, CertifiedS7Azim maxFace arch e.2 :=
-  fun _ h => by rcases List.mem_cons.mp h with rfl | hm; exact hP; exact hrest _ hm
+  fun _ h => by
+    rcases List.mem_cons.mp h with rfl | hm
+    · exact hP
+    · exact hrest _ hm
 
 /-- **Main Pure-Kernel S7A Certificate Soundness Theorem (`checkPackedStaticDagS7A_sound`)**:
 Works for ALL `maxFace ≤ 6` (`Tri`, `Quad`, `Pent`, `Hex`), including S2b `tag = 5, D = 0`
@@ -1704,17 +1757,27 @@ theorem checkPackedStaticDagS7A_sound {maxFace : ℕ} {arch : ArchTree} {archDep
       frameToSpec (checkFaceAndAddS7A f nf fsq vc adj fmask onOk (.todoSlow root)) =
         StaticDagFrame.todo root := by
     intro f nf fsq vc adj fmask onOk hOk; unfold checkFaceAndAddS7A; dsimp only
-    cases Nat.ble 31 nf; swap; rfl
+    cases Nat.ble 31 nf
+    swap
+    · rfl
     rcases f with _ | ⟨a, _ | ⟨b, _ | ⟨c, _ | ⟨d, _ | ⟨e, _ | ⟨g, _ | _⟩⟩⟩⟩⟩⟩ <;>
       first | rfl | (simp only [bool_rec_eq_ite]; repeat (first | rfl | exact hOk _ _ _ _ _ |
         split))
   have haux : ∀ (fs : List (List Nat)) (nf fsq vc adj fmask : Nat),
       frameToSpec (initRootAuxS7A fs root nf fsq vc adj fmask) = StaticDagFrame.todo root := by
-    intro fs; induction fs with | nil => intros; rfl | cons f _ ih => intro nf fsq vc adj fmask;
+    intro fs
+    induction fs with
+    | nil => intros; rfl
+    | cons f _ ih =>
+      intro nf fsq vc adj fmask
       exact hcf f nf fsq vc adj fmask _ fun _ _ _ _ _ => ih _ _ _ _ _
   have hrf : mapFrameToSpec [initRootFrameS7A root] = [StaticDagFrame.todo root] := by
-    unfold initRootFrameS7A mapFrameToSpec; simp only [List.map]; apply congrArg (· :: []); cases
-      Nat.ble 16 root.nv; exact haux _ _ _ _ _ _; rfl
+    unfold initRootFrameS7A mapFrameToSpec
+    simp only [List.map]
+    apply congrArg (· :: [])
+    cases Nat.ble 16 root.nv
+    · exact haux _ _ _ _ _ _
+    · rfl
   have hmem := tblS7AOfList_mem seeds
   have htbl : AllCertTblS7A maxFace (arch.toListAux []) (tblS7AOfList seeds) :=
     ⟨hmem.1, fun s Q hget => by obtain ⟨e, he, rfl⟩ := hmem.2 s Q hget; exact hseeds e he⟩

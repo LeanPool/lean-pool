@@ -839,7 +839,7 @@ end
 section
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 open scoped Matrix
 
 /-! ## GRKIBMP dispatcher and analytic proofs of `bank_GRKIBMPAV2` / `bank_GRKIBMPBV2` -/
@@ -872,8 +872,9 @@ private theorem p21_arccos_one_third_le_1231 : Real.arccos (1 / 3 : ℝ) ≤ 123
     rw [Real.cos_two_mul]; linarith [Real.sin_sq_add_cos_sq u]
   have hcwUB : Real.cos (2 * u) ≤ 1 - 2 * (u - u ^ 3 / 6) ^ 2 := by rw [hcw]; linarith
   have hsinle : Real.sin u ≤ u := (Real.sin_lt (by norm_num [u])).le
-  have hsin2 : Real.sin u ^ 2 ≤ u ^ 2 := pow_le_pow_left₀ (by linarith [show (0 : ℝ) ≤ u - u ^ 3 / 6
-    by norm_num [u]]) hsinle 2
+  have hsin2 : Real.sin u ^ 2 ≤ u ^ 2 := pow_le_pow_left₀ (by
+    have hlow : (0 : ℝ) ≤ u - u ^ 3 / 6 := by norm_num [u]
+    linarith) hsinle 2
   have hcwLB : (1 : ℝ) / 2 ≤ Real.cos (2 * u) := by
     have : Real.sin u ^ 2 ≤ 1 / 4 := hsin2.trans (by norm_num [u])
     rw [hcw]; linarith

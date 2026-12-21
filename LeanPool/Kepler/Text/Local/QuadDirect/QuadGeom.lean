@@ -37,7 +37,7 @@ Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 
 namespace Kepler.Text.Local.QuadDirect
 
-open Kepler.Geom Kepler.Text Kepler.Text.Fan Set Classical Complex
+open Kepler.Geom Kepler.Text Kepler.Text.Fan Set Complex
 
 
 /-! ## 1. Elementary `atn2`, `dihY`, `solY`, `dihV`, `tau3 = taum` Bridge -/
@@ -108,7 +108,7 @@ private theorem deltaX4_eq_four_proj_dot (a b c : V3) :
         (dist b c * dist b c) (dist a c * dist a c) (dist a b * dist a b) := by
   intro vap vbp
   have hdot : vap ⬝ᵥ vbp = (a ⬝ᵥ a) * ((a ⬝ᵥ a) * (b ⬝ᵥ c) - (a ⬝ᵥ b) * (a ⬝ᵥ c)) := by
-    show (((a ⬝ᵥ a) • (b : Fin 3 → ℝ) - (b ⬝ᵥ a) • (a : Fin 3 → ℝ)) ⬝ᵥ
+    change (((a ⬝ᵥ a) • (b : Fin 3 → ℝ) - (b ⬝ᵥ a) • (a : Fin 3 → ℝ)) ⬝ᵥ
           ((a ⬝ᵥ a) • (c : Fin 3 → ℝ) - (c ⬝ᵥ a) • (a : Fin 3 → ℝ))) = _
     simp only [sub_dotProduct, dotProduct_sub, smul_dotProduct, dotProduct_smul, smul_eq_mul,
       dotProduct_comm _ (a : Fin 3 → ℝ)]
@@ -149,15 +149,17 @@ theorem deltaY_nonneg_of_V3 (a b c : V3) (ha : a ≠ 0) :
   have hcs : (vap ⬝ᵥ vbp) ^ 2 ≤ (vap ⬝ᵥ vap) * (vbp ⬝ᵥ vbp) := by
     have h1 := abs_real_inner_le_norm vap vbp
     have h2 : (inner ℝ vap vbp) ^ 2 ≤ (‖vap‖ * ‖vbp‖) ^ 2 := by
-      rw [← sq_abs]; exact sq_le_sq' (by linarith [abs_nonneg (inner ℝ vap vbp), norm_nonneg vap,
-        norm_nonneg vbp]) h1
+      rw [← sq_abs]
+      exact sq_le_sq' (by
+        linarith [abs_nonneg (inner ℝ vap vbp), norm_nonneg vap, norm_nonneg vbp]) h1
     rwa [inner_eq_dot, mul_pow, norm_sq_eq_dot, norm_sq_eq_dot] at h2
   have hcm : 4 * (‖a‖ * ‖a‖) * deltaY ‖a‖ ‖b‖ ‖c‖ (dist b c) (dist a c) (dist a b) +
       deltaX4 (‖a‖ * ‖a‖) (‖b‖ * ‖b‖) (‖c‖ * ‖c‖)
         (dist b c * dist b c) (dist a c * dist a c) (dist a b * dist a b) ^ 2 =
       upsX (‖a‖ * ‖a‖) (‖b‖ * ‖b‖) (dist a b * dist a b) *
-      upsX (‖a‖ * ‖a‖) (‖c‖ * ‖c‖) (dist a c * dist a c) := by unfold deltaY deltaX deltaX4 upsX;
-        ring
+      upsX (‖a‖ * ‖a‖) (‖c‖ * ‖c‖) (dist a c * dist a c) := by
+    unfold deltaY deltaX deltaX4 upsX
+    ring
   have hmul : ‖a‖ ^ 4 * (4 * (‖a‖ * ‖a‖) * deltaY ‖a‖ ‖b‖ ‖c‖ (dist b c) (dist a c) (dist a b)) =
       16 * ((vap ⬝ᵥ vap) * (vbp ⬝ᵥ vbp) - (vap ⬝ᵥ vbp) ^ 2) := by
     have h1 : (4 * (vap ⬝ᵥ vap)) * (4 * (vbp ⬝ᵥ vbp)) - (4 * (vap ⬝ᵥ vbp)) ^ 2 =
@@ -203,7 +205,7 @@ theorem dihV_eq_dihY {a b c : V3} (ha : a ≠ 0)
   rw [hdihV]
   have hu1_sq : u1 = upsX (‖a‖ ^ 2) (‖b‖ ^ 2) (dist a b ^ 2) := by simp only [u1, x1, x2, x6, sq]
   have hu2_sq : u2 = upsX (‖a‖ ^ 2) (‖c‖ ^ 2) (dist a c ^ 2) := by simp only [u2, x1, x3, x5, sq]
-  show Real.arccos (d4 / Real.sqrt (u1 * u2)) = Real.pi / 2 + atn2 (Real.sqrt (4 * x1 * Δ)) (-d4)
+  change Real.arccos (d4 / Real.sqrt (u1 * u2)) = Real.pi / 2 + atn2 (Real.sqrt (4 * x1 * Δ)) (-d4)
   rcases eq_or_lt_of_le hΔnn with hΔ0 | hΔpos
   · have hd4sq : d4 ^ 2 = u1 * u2 := by rw [← hΔ0] at hcm; linarith
     have hsq0 : Real.sqrt (4 * x1 * Δ) = 0 := by rw [← hΔ0]; simp
@@ -221,8 +223,8 @@ theorem dihV_eq_dihY {a b c : V3} (ha : a ≠ 0)
     have hApos : 0 < A := Real.sqrt_pos.mpr (by positivity)
     rw [atn2_pos_eq_arctan hApos]
     apply Real.injOn_cos ⟨Real.arccos_nonneg _, Real.arccos_le_pi _⟩
-      ⟨by linarith [Real.neg_pi_div_two_lt_arctan (-d4 / A)], by linarith [Real.arctan_lt_pi_div_two
-        (-d4 / A)]⟩
+      ⟨by linarith [Real.neg_pi_div_two_lt_arctan (-d4 / A)],
+        by linarith [Real.arctan_lt_pi_div_two (-d4 / A)]⟩
     have hbd : |d4 / Real.sqrt (u1 * u2)| ≤ 1 := by
       rw [abs_div, abs_of_pos (Real.sqrt_pos.mpr (mul_pos hu1 hu2)), div_le_one (Real.sqrt_pos.mpr
         (mul_pos hu1 hu2)),
@@ -333,16 +335,19 @@ theorem not_collinear3_of_quad_edges {a b c : V3}
     have hbound : |‖a‖ - ‖c‖| ≤ 2 * h0 - 2 := abs_le.mpr ⟨by linarith, by linarith⟩
     unfold h0 at *; linarith
   · have hdot1 : 0 ≤ a ⬝ᵥ b := by
-      have hsq : dist a b ^ 2 ≤ 8 := by nlinarith [dist_nonneg (x := a) (y := b), Real.sqrt_nonneg
-        8, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 8)]
+      have hsq : dist a b ^ 2 ≤ 8 := by
+        nlinarith [dist_nonneg (x := a) (y := b), Real.sqrt_nonneg 8,
+          Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 8)]
       nlinarith [dot_eq_dist_sq a b]
     have hdot2 : 0 < b ⬝ᵥ c := by
-      have hsq : dist b c ^ 2 ≤ (2 * h0) ^ 2 := sq_le_sq' (by unfold h0; linarith [dist_nonneg (x :=
-        b) (y := c)]) hbc
+      have hsq : dist b c ^ 2 ≤ (2 * h0) ^ 2 := sq_le_sq' (by
+        unfold h0
+        linarith [dist_nonneg (x := b) (y := c)]) hbc
       unfold h0 at hsq; nlinarith [dot_eq_dist_sq b c]
     have hdot3 : b ⬝ᵥ c = t * (a ⬝ᵥ b) := by
-      rw [hc_eq]; show (b : Fin 3 → ℝ) ⬝ᵥ (t • (a : Fin 3 → ℝ)) = _; rw [dotProduct_smul,
-        smul_eq_mul, dotProduct_comm]
+      rw [hc_eq]
+      change (b : Fin 3 → ℝ) ⬝ᵥ (t • (a : Fin 3 → ℝ)) = _
+      rw [dotProduct_smul, smul_eq_mul, dotProduct_comm]
     nlinarith
 
 /-! ## 5. Cyclic 4-Vertex Extraction from `ConvexLocalFan V E FF` (`V.ncard = 4`) -/
@@ -366,9 +371,14 @@ private theorem sigmaFan_of_two {V : Set V3} {E : Set (Set V3)} (_hfan : FAN 0 V
     Set.mem_insert_of_mem u rfl)) hne.symm, ↓reduceIte]
   have hspec := Classical.epsilon_spec (p := fun z => z ∈ ({u, w} : Set V3) ∧ z ≠ u ∧
       ∀ z1 ∈ ({u, w} : Set V3), z1 ≠ u → azim 0 v u z ≤ azim 0 v u z1)
-    ⟨w, by simp, hne.symm, fun z1 hz1 hz1ne => by rcases hz1 with rfl | rfl; exact (hz1ne rfl).elim;
-      rfl⟩
-  rcases hspec.1 with hzu | hzw; exact (hspec.2.1 hzu).elim; exact hzw
+    ⟨w, by simp, hne.symm, fun z1 hz1 hz1ne => by
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hz1
+      rcases hz1 with rfl | rfl
+      · exact (hz1ne rfl).elim
+      · rfl⟩
+  rcases Set.mem_insert_iff.mp hspec.1 with hzu | hzw
+  · exact (hspec.2.1 hzu).elim
+  · exact Set.mem_singleton_iff.mp hzw
 
 private theorem dart1_ncard_eq_two_mul_V {V : Set V3} {E : Set (Set V3)}
     (hfan : FAN 0 V E) (hdeg : ∀ u ∈ V, (ee u E).ncard = 2) :
@@ -422,15 +432,21 @@ theorem convexLocalFan_card4_extract {V : Set V3} {E : Set (Set V3)} {FF : Set (
     rw [hFFeq] at hy; obtain ⟨n, rfl⟩ := hy
     induction n with
     | zero => simpa using hx0D
-    | succ k ih => rw [pow_succ', Equiv.Perm.mul_apply]; by_contra hnot; exact hnot (by rw
-      [f.injective (H.faceMap_permutes _ hnot)]; exact ih)
-  have hd_in_dart1 : ∀ n : ℕ, (f ^ n) x0 ∈ dart1OfFan V E := fun n => hD_coe ▸ hFF_sub_D (by rw
-    [hFFeq]; exact ⟨n, rfl⟩)
+    | succ k ih =>
+      rw [pow_succ', Equiv.Perm.mul_apply]
+      by_contra hnot
+      exact hnot (by rwa [f.injective (H.faceMap_permutes _ hnot)])
+  have hd_in_dart1 : ∀ n : ℕ, (f ^ n) x0 ∈ dart1OfFan V E := fun n => by
+    rw [← hD_coe]
+    apply hFF_sub_D
+    rw [hFFeq]
+    exact ⟨n, rfl⟩
   have hf_on_dart1 : ∀ d ∈ dart1OfFan V E, f d = fFanPair 0 V E d := fun d hd => by
-    dsimp [f, H, hypermapOfFan]; exact apply_extendPerm_of_mem (by rw [Set.Finite.coe_toFinset];
-      exact hd)
-  have hf_fst : ∀ n : ℕ, ((f ^ (n + 1)) x0).1 = ((f ^ n) x0).2 := fun n => by rw [pow_succ',
-    Equiv.Perm.mul_apply, hf_on_dart1 _ (hd_in_dart1 n)]; rfl
+    dsimp [f, H, hypermapOfFan]
+    exact apply_extendPerm_of_mem (by rwa [Set.Finite.coe_toFinset])
+  have hf_fst : ∀ n : ℕ, ((f ^ (n + 1)) x0).1 = ((f ^ n) x0).2 := fun n => by
+    rw [pow_succ', Equiv.Perm.mul_apply, hf_on_dart1 _ (hd_in_dart1 n)]
+    rfl
   have hf_mod : ∀ n : ℕ, (f ^ n) x0 = (f ^ (n % 4)) x0 := fun n => by
     conv_lhs => rw [← Nat.div_add_mod n 4, pow_add, Equiv.Perm.mul_apply, pow_mul, hord.2, one_pow,
       Equiv.Perm.one_apply]
@@ -451,8 +467,10 @@ theorem convexLocalFan_card4_extract {V : Set V3} {E : Set (Set V3)} {FF : Set (
     rcases (hcov ▸ (hD_coe ▸ hw : (u, w) ∈ (H.darts : Set (V3 × V3)))) with hmem | ⟨y, hy, hyEq⟩
     · rw [hFF_range] at hmem; obtain ⟨i, hi⟩ := hmem; exact ⟨i, congrArg Prod.fst hi⟩
     · have hn : H.nodeMap y = nFanPair 0 V E y := by
-        dsimp [H, hypermapOfFan]; exact apply_extendPerm_of_mem (by rw [Set.Finite.coe_toFinset];
-          exact hD_coe ▸ hFF_sub_D hy)
+        dsimp [H, hypermapOfFan]
+        apply apply_extendPerm_of_mem
+        rw [Set.Finite.coe_toFinset]
+        exact hD_coe ▸ hFF_sub_D hy
       rw [hn] at hyEq; rw [hFF_range] at hy; obtain ⟨i, rfl⟩ := hy; exact ⟨i, (Prod.mk.inj hyEq).1⟩
   have hrange_sub : Set.range v ⊆ V := by rintro _ ⟨i, rfl⟩; exact (mem_dart1_endpoints hfan
     (hd_mem_d1 i)).1
@@ -466,8 +484,10 @@ theorem convexLocalFan_card4_extract {V : Set V3} {E : Set (Set V3)} {FF : Set (
   have hee_eq : ∀ i : Fin 4, ee (v i) E = {v (i + 1), v (i + 3)} := fun i => by
     have hne13 : v (i + 1) ≠ v (i + 3) := fun h => absurd (hv_inj h) (by fin_cases i <;> decide)
     have hsub2 : ({v (i + 1), v (i + 3)} : Set V3) ⊆ ee (v i) E := fun z hz => by
-      rcases hz with rfl | rfl; exact he_mem i; have h := he_mem (i + 3); rwa [show i + 3 + 1 = i by
-        fin_cases i <;> decide, Set.pair_comm] at h
+      rcases hz with rfl | rfl
+      · exact he_mem i
+      · have h := he_mem (i + 3)
+        rwa [show i + 3 + 1 = i by fin_cases i <;> decide, Set.pair_comm] at h
     have hfin : (ee (v i) E).Finite := hfan.2.2.1.1.subset (fun w (hw : w ∈ ee (v i) E) => hfan.1
       (Set.mem_sUnion.mpr ⟨{v i, w}, hw, by simp⟩))
     have hc1 : ({v (i + 1), v (i + 3)} : Set V3).ncard = 2 := Set.ncard_pair hne13

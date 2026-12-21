@@ -30,7 +30,7 @@ public import Mathlib.Data.Set.SymmDiff
 section
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 open scoped Matrix
 
 /-! ## `atn2`, `dihXf`, `solY`, and `gamma3f` Bridge -/
@@ -72,14 +72,14 @@ private theorem mi_solX_cycle (x1 x2 x3 x4 x5 x6 : ℝ) :
 private theorem mi_solY_rot (a b c : ℝ) :
     solY a b (Real.sqrt 2) (Real.sqrt 2) (Real.sqrt 2) c =
       solX (b * b) 2 (a * a) 2 (c * c) 2 := by
-  show solX (a * a) (b * b) (Real.sqrt 2 * Real.sqrt 2) (Real.sqrt 2 * Real.sqrt 2)
+  change solX (a * a) (b * b) (Real.sqrt 2 * Real.sqrt 2) (Real.sqrt 2 * Real.sqrt 2)
     (Real.sqrt 2 * Real.sqrt 2) (c * c) = _
   rw [Real.mul_self_sqrt (by norm_num)]; exact mi_solX_cycle _ _ _ _ _ _
 
 private theorem mi_dihY_rot (a b c : ℝ) :
     dihY a b (Real.sqrt 2) (Real.sqrt 2) (Real.sqrt 2) c =
       dihXf (a * a) 2 (c * c) 2 (b * b) 2 := by
-  show dihXf (a * a) (b * b) (Real.sqrt 2 * Real.sqrt 2) (Real.sqrt 2 * Real.sqrt 2)
+  change dihXf (a * a) (b * b) (Real.sqrt 2 * Real.sqrt 2) (Real.sqrt 2 * Real.sqrt 2)
     (Real.sqrt 2 * Real.sqrt 2) (c * c) = _
   rw [Real.mul_self_sqrt (by norm_num)]; exact mi_dihXf_sym2 _ _ _ _ _ _
 
@@ -334,7 +334,7 @@ theorem mi_lindihpi_lt_y {a y1 y2 y3 y4 y5 y6 : ℝ} (hy1 : 0 < y1) (ha : 0 < a)
   have hA0 : 0 ≤ 4 * (y1 * y1) * deltaY y1 y2 y3 y4 y5 y6 := by positivity
   change -a * delta4Y y1 y2 y3 y4 y5 y6 < Real.sqrt (4 * (y1 * y1) * deltaY y1 y2 y3 y4 y5 y6) ↔ _
   rw [← sq_lt_sq₀ (by nlinarith) (Real.sqrt_nonneg _), Real.sq_sqrt hA0]
-  show (-a * delta4Y y1 y2 y3 y4 y5 y6) ^ 2 < 4 * (y1 * y1) * deltaY y1 y2 y3 y4 y5 y6 ↔
+  change (-a * delta4Y y1 y2 y3 y4 y5 y6) ^ 2 < 4 * (y1 * y1) * deltaY y1 y2 y3 y4 y5 y6 ↔
     a ^ 2 * delta4Y y1 y2 y3 y4 y5 y6 ^ 2 < 4 * (y1 * y1 * deltaY y1 y2 y3 y4 y5 y6)
   rw [show (-a * delta4Y y1 y2 y3 y4 y5 y6) ^ 2 = a ^ 2 * delta4Y y1 y2 y3 y4 y5 y6 ^ 2 by ring,
     mul_assoc]
@@ -352,7 +352,7 @@ theorem mi_lindihpi_gt_y {a y1 y2 y3 y4 y5 y6 : ℝ} (hy1 : 0 < y1) (ha : 0 < a)
   have hA0 : 0 ≤ 4 * (y1 * y1) * deltaY y1 y2 y3 y4 y5 y6 := by positivity
   change Real.sqrt (4 * (y1 * y1) * deltaY y1 y2 y3 y4 y5 y6) < -a * delta4Y y1 y2 y3 y4 y5 y6 ↔ _
   rw [← sq_lt_sq₀ (Real.sqrt_nonneg _) (by nlinarith), Real.sq_sqrt hA0]
-  show 4 * (y1 * y1) * deltaY y1 y2 y3 y4 y5 y6 < (-a * delta4Y y1 y2 y3 y4 y5 y6) ^ 2 ↔
+  change 4 * (y1 * y1) * deltaY y1 y2 y3 y4 y5 y6 < (-a * delta4Y y1 y2 y3 y4 y5 y6) ^ 2 ↔
     4 * (y1 * y1 * deltaY y1 y2 y3 y4 y5 y6) < a ^ 2 * delta4Y y1 y2 y3 y4 y5 y6 ^ 2
   rw [show (-a * delta4Y y1 y2 y3 y4 y5 y6) ^ 2 = a ^ 2 * delta4Y y1 y2 y3 y4 y5 y6 ^ 2 by ring,
     mul_assoc]
@@ -440,24 +440,33 @@ theorem proj_bank_ZTGIJCF4_1_0_0_0 (h : pack_nonlinear_non_ox3q1h) : bank_ZTGIJC
   h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 theorem proj_bank_ZTGIJCF4_0_1_1_1 (h : pack_nonlinear_non_ox3q1h) : bank_ZTGIJCF4_0_1_1_1 :=
   h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_ZTGIJCF4_0_1_1_0 (h : pack_nonlinear_non_ox3q1h) : bank_ZTGIJCF4_0_1_1_0 :=
-  h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_ZTGIJCF4_0_1_0_1 (h : pack_nonlinear_non_ox3q1h) : bank_ZTGIJCF4_0_1_0_1 :=
-  h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_ZTGIJCF4_0_1_0_0 (h : pack_nonlinear_non_ox3q1h) : bank_ZTGIJCF4_0_1_0_0 :=
-  h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_ZTGIJCF4_0_0_1_1 (h : pack_nonlinear_non_ox3q1h) : bank_ZTGIJCF4_0_0_1_1 :=
-  h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_ZTGIJCF4_0_0_1_0 (h : pack_nonlinear_non_ox3q1h) : bank_ZTGIJCF4_0_0_1_0 :=
-  h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_ZTGIJCF4_0_0_0_1 (h : pack_nonlinear_non_ox3q1h) : bank_ZTGIJCF4_0_0_0_1 :=
-  h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_ZTGIJCF4_0_0_0_0 (h : pack_nonlinear_non_ox3q1h) : bank_ZTGIJCF4_0_0_0_0 :=
-  h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_GCKBQEA (h : pack_nonlinear_non_ox3q1h) : bank_GCKBQEA :=
-  h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_RQWUDDU (h : pack_nonlinear_non_ox3q1h) : bank_RQWUDDU :=
-  h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+theorem proj_bank_ZTGIJCF4_0_1_1_0 (h : pack_nonlinear_non_ox3q1h) : bank_ZTGIJCF4_0_1_1_0 := by
+  have htail := h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  exact htail.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+theorem proj_bank_ZTGIJCF4_0_1_0_1 (h : pack_nonlinear_non_ox3q1h) : bank_ZTGIJCF4_0_1_0_1 := by
+  have htail := h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  exact htail.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+theorem proj_bank_ZTGIJCF4_0_1_0_0 (h : pack_nonlinear_non_ox3q1h) : bank_ZTGIJCF4_0_1_0_0 := by
+  have htail := h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  exact htail.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+theorem proj_bank_ZTGIJCF4_0_0_1_1 (h : pack_nonlinear_non_ox3q1h) : bank_ZTGIJCF4_0_0_1_1 := by
+  have htail := h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  exact htail.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+theorem proj_bank_ZTGIJCF4_0_0_1_0 (h : pack_nonlinear_non_ox3q1h) : bank_ZTGIJCF4_0_0_1_0 := by
+  have htail := h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  exact htail.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+theorem proj_bank_ZTGIJCF4_0_0_0_1 (h : pack_nonlinear_non_ox3q1h) : bank_ZTGIJCF4_0_0_0_1 := by
+  have htail := h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  exact htail.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+theorem proj_bank_ZTGIJCF4_0_0_0_0 (h : pack_nonlinear_non_ox3q1h) : bank_ZTGIJCF4_0_0_0_0 := by
+  have htail := h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  exact htail.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+theorem proj_bank_GCKBQEA (h : pack_nonlinear_non_ox3q1h) : bank_GCKBQEA := by
+  have htail := h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  exact htail.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+theorem proj_bank_RQWUDDU (h : pack_nonlinear_non_ox3q1h) : bank_RQWUDDU := by
+  have htail := h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  exact htail.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
 
 /-! ## `gamma3_x_gamma3f` and `cell3_from_ineq_thm` -/
 
@@ -480,7 +489,7 @@ theorem mi_gamma3_x_gamma3f (a b c y4 y5 y6 : ℝ)
     simp only [vol3f456, scalar6, uni, mk456, compose6, projX4, projX5, projX6,
       projY4, projY5, projY6, constant6, two6, rotate4, rotate5, rotate6,
       Pi.add_apply, Pi.mul_apply, Pi.sub_apply]; ring
-  show vol3r y4 y5 y6 (Real.sqrt 2) - vol3f y4 y5 y6 (Real.sqrt 2) lmfun =
+  change vol3r y4 y5 y6 (Real.sqrt 2) - vol3f y4 y5 y6 (Real.sqrt 2) lmfun =
     volXf 2 2 2 (y4 * y4) (y5 * y5) (y6 * y6) - vol3f456 (h0cut y4) a b c (y4 * y4) (y5 * y5) (y6 *
       y6)
   rw [hvol3f, Real.sqrt_mul_self (by linarith), Real.sqrt_mul_self (by linarith),
@@ -580,7 +589,7 @@ end
 section
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 open scoped Matrix
 
 /-! ## Dot-algebra bridges (`V3 = WithLp 2 (Fin 3 → ℝ)`) -/
@@ -642,6 +651,7 @@ theorem p21_dist_le_half2 (x a b : V3) :
 theorem GAMMAX_NULLSET (V : Set V3) (f : ℝ → ℝ) (X : Set V3) (ul : List V3) (k : ℕ)
     (_hs : saturated V) (_hp : Packing V) (_hb : barV V 3 ul) (_hX : X = mcell k V ul)
     (hnull : nullSet X) : gammaX V X f = 0 := by
+  classical
   have hVX : VX V X = ∅ := by rw [VX, ite_eq_left_iff.2 fun h => absurd hnull h]
   have hEdge : edgeX V X = ∅ := by ext e; simp [edgeX, hVX]
   rw [gammaX, Measure.real_def, hnull, totalSolid, hVX, hEdge]; simp [setSum]
@@ -742,6 +752,7 @@ theorem GAMMAX_MCELL2 (V X : Set V3) (ul : List V3) (_hs : saturated V)
       volume.real X - (2 * mm1 / Real.pi) * (sol (elV ul 0) X + sol (elV ul 1) X) +
         (8 * mm2 / Real.pi) * lmfun (hl [elV ul 0, elV ul 1]) *
           dihX V X (elV ul 0, elV ul 1) := by
+  classical
   obtain ⟨hvx, huv, hedg⟩ := MCELL2_VX_PROPS V X ul _hs _hp _hb _hX _hn
   have hTS : totalSolid V X = sol (elV ul 0) X + sol (elV ul 1) X := by
     have hfin : ({elV ul 0, elV ul 1} : Set V3).Finite := by simp
@@ -784,7 +795,8 @@ theorem BALL_DIFF_RCONE_GT_BISECTOR (u0 u1 p : V3) (r h : ℝ)
     dist p u0 ≤ dist p u1 := by
   have hh : 0 ≤ h := by linarith [dist_nonneg (x := u1) (y := u0)]
   have hkey := BALL_DIFF_RCONE_GT u0 u1 p (h / r) r hp (div_nonneg hh hr.le)
-  have hmul : r * (h / r) * dist u1 u0 = 2 * h * h := by rw [mul_div_cancel₀ _ hr.ne', ← hdist];
+  have hmul : r * (h / r) * dist u1 u0 = 2 * h * h := by
+    rw [mul_div_cancel₀ _ hr.ne', ← hdist]
     ring
   have hnorm : ‖u1 - u0‖ ^ 2 / 2 = 2 * h * h := by rw [← dist_eq_norm, ← hdist]; ring
   rw [p21_dist_le_half2, p21_sub_dot_whole]; linarith
@@ -880,8 +892,9 @@ private lemma p21_coeff_unique {w0 w1 w2 w3 : V3}
     have h0 : (t0 • w0 + t1 • w1 + t2 • w2 + t3 • w3) - (s0 • w0 + s1 • w1 + s2 • w2 + s3 • w3) = 0
       :=
       sub_eq_zero.2 hy
-    calc _ = (t0 • w0 + t1 • w1 + t2 • w2 + t3 • w3) - (s0 • w0 + s1 • w1 + s2 • w2 + s3 • w3) := by
-      module
+    calc
+      _ = (t0 • w0 + t1 • w1 + t2 • w2 + t3 • w3) -
+          (s0 • w0 + s1 • w1 + s2 • w2 + s3 • w3) := by module
       _ = 0 := h0
   have key : ∀ (e a b c : V3) (de da db dc : ℝ), de ≠ 0 → da + db + dc + de = 0 →
       da • a + db • b + dc • c + de • e = 0 → ({w0, w1, w2, w3} : Set V3) ⊆ {e, a, b, c} → False :=
@@ -903,11 +916,15 @@ private lemma p21_coeff_unique {w0 w1 w2 w3 : V3}
     h (by linarith) (by linear_combination (norm := module) hvec) le_rfl
   have h1 : t1 - s1 = 0 := by_contra fun h => key w1 w0 w2 w3 (t1 - s1) (t0 - s0) (t2 - s2) (t3 -
     s3)
-    h (by linarith) (by linear_combination (norm := module) hvec) (by intro z hz; simp at hz ⊢;
+    h (by linarith) (by linear_combination (norm := module) hvec) (by
+      intro z hz
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hz ⊢
       tauto)
   have h2 : t2 - s2 = 0 := by_contra fun h => key w2 w0 w1 w3 (t2 - s2) (t0 - s0) (t1 - s1) (t3 -
     s3)
-    h (by linarith) (by linear_combination (norm := module) hvec) (by intro z hz; simp at hz ⊢;
+    h (by linarith) (by linear_combination (norm := module) hvec) (by
+      intro z hz
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hz ⊢
       tauto)
   have h3 : t3 - s3 = 0 := by linarith
   exact ⟨sub_eq_zero.1 h0, sub_eq_zero.1 h1, sub_eq_zero.1 h2, sub_eq_zero.1 h3⟩

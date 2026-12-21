@@ -17,7 +17,7 @@ public import LeanPool.Kepler.Text.Packing.PA21.ConvexBisector
 section
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 open scoped Matrix
 
 /-! ## Cell Parameters & Dihedral Identities -/
@@ -55,7 +55,7 @@ theorem MCELL2_DIHX (V X : Set V3) (ul : List V3) (hs : saturated V) (hp : Packi
     omega)
   have hM := MCELL_ID_MXI_2 V 2 2 vl ul hp hs hbv hb hXe hd (by simp) (by simp)
   simp only [dihX, hn, ↓reduceIte, hq1, dihu2]
-  show dihV (elV vl 0) (elV vl 1) (mxi V vl) (omegaListN V vl 3) = _
+  change dihV (elV vl 0) (elV vl 1) (mxi V vl) (omegaListN V vl 3) = _
   rw [hpre.1, hpre.2, hM, hI]
 
 /-! ## Bisectors, Cones, and Trigonometric Identities -/
@@ -348,8 +348,8 @@ theorem p21_collinear3_coplanar4 (a b c d : V3) (h : Collinear3 a b c) :
     Coplanar ({a, b, c, d} : Set V3) := by
   by_cases hab : a = b
   · subst hab
-    exact ⟨a, c, d, fun z hz => by rcases hz with rfl | rfl | rfl | rfl <;> exact subset_affineSpan
-      ℝ _ (by simp)⟩
+    refine ⟨a, c, d, fun z hz => ?_⟩
+    rcases hz with rfl | rfl | rfl | rfl <;> exact subset_affineSpan ℝ _ (by simp)
   · refine ⟨a, b, d, fun z hz => ?_⟩
     rcases hz with rfl | rfl | rfl | rfl
     · exact subset_affineSpan ℝ _ (by simp)
@@ -378,8 +378,8 @@ private theorem p21_dihV_eq_pi_span {w0 w1 w2 w3 : V3} (hvc : w1 - w0 ≠ 0)
   have hRabs : |(vap ⬝ᵥ vbp : ℝ) / (‖vap‖ * ‖vbp‖)| ≤ 1 := by
     rcases eq_or_ne (‖vap‖ * ‖vbp‖) 0 with h0 | h0
     · simp [h0]
-    · have hpos : 0 < ‖vap‖ * ‖vbp‖ := lt_of_le_of_ne (mul_nonneg (norm_nonneg _) (norm_nonneg _))
-      h0.symm
+    · have hpos : 0 < ‖vap‖ * ‖vbp‖ :=
+        lt_of_le_of_ne (mul_nonneg (norm_nonneg _) (norm_nonneg _)) h0.symm
       rw [abs_div, abs_of_pos hpos, div_le_one hpos, ← inner_eq_dot]
       exact abs_real_inner_le_norm vap vbp
   have hrat : (vap ⬝ᵥ vbp : ℝ) / (‖vap‖ * ‖vbp‖) = -1 :=
@@ -498,7 +498,7 @@ theorem `pA_radial_of_mcell2` for `mcell2`.
 
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 open scoped Matrix
 
 section WedgeClosedForms
@@ -531,7 +531,7 @@ private theorem p21w_ray_null (a : ℂ) (ha : a ≠ 0) (θ : ℝ) :
       ⊆ (Submodule.span ℝ {a * Complex.exp (θ * I)} : Set ℂ) := fun z hz => by
     refine Submodule.mem_span_singleton.mpr ⟨‖a⁻¹ * z‖, ?_⟩
     have hw : (a⁻¹ * z : ℂ) = (‖a⁻¹ * z‖ : ℂ) * Complex.exp (θ * I) := hz ▸ ang_mul_exp _
-    show ((‖a⁻¹ * z‖ : ℝ) : ℂ) * (a * Complex.exp (θ * I)) = z
+    change ((‖a⁻¹ * z‖ : ℝ) : ℂ) * (a * Complex.exp (θ * I)) = z
     rw [mul_left_comm, ← hw, mul_inv_cancel_left₀ ha z]
   exact measure_mono_null hsub
     (Measure.addHaar_submodule (E := ℂ) volume _ (p21w_span_singleton_ne_top _))
@@ -816,7 +816,11 @@ private theorem p21w_cone_to_band {ζ1 ζ2 : ℂ} (h1 : ζ1 ≠ 0) (h2z : ζ2 �
         (by rw [hgim]; exact mul_pos (lt_of_le_of_ne hf2 (Ne.symm hf2z)) hwim)
       have hcw : g.re * w.im - g.im * w.re = f1 * w.im := by
         have h1r := congrArg Complex.re hgeq; have h2i := congrArg Complex.im hgeq
-        simp at h1r h2i; rw [h1r, h2i]; ring
+        simp only [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im,
+          Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero, zero_add, add_zero]
+          at h1r h2i
+        rw [h1r, h2i]
+        ring
       have hsin0 : 0 ≤ Real.sin (ang w - ang g) := by
         have hcs : ‖g‖ * ‖w‖ * Real.sin (ang w - ang g) = f1 * w.im := p21w_cross_sin.symm.trans hcw
         nlinarith only [hcs, mul_pos (norm_pos_iff.mpr hg0) (norm_pos_iff.mpr hw0), mul_nonneg hf1
@@ -982,12 +986,12 @@ theorem pA_vol_sdiff {X Y : Set V3} (h : nullSet (symmDiff X Y)) :
 theorem pA_ball_subset_bis_le (u v : V3) (r : ℝ) (hr : 2 * r ≤ dist u v) :
     Metric.ball u r ⊆ bisLe u v := fun x hx => by
   have := dist_triangle u x v; rw [dist_comm u x] at this
-  show dist x u ≤ dist x v; linarith [Metric.mem_ball.mp hx]
+  change dist x u ≤ dist x v; linarith [Metric.mem_ball.mp hx]
 
 theorem pA_ball_subset_bis_lt (u v : V3) (r : ℝ) (hr : 2 * r ≤ dist u v) :
     Metric.ball u r ⊆ {y : V3 | dist y u < dist y v} := fun x hx => by
   have := dist_triangle u x v; rw [dist_comm u x] at this
-  show dist x u < dist x v; linarith [Metric.mem_ball.mp hx]
+  change dist x u < dist x v; linarith [Metric.mem_ball.mp hx]
 
 theorem pA_radial_of_mcell2 {X : Set V3} (V : Set V3) (ul : List V3) (hs : saturated V)
     (hp : Packing V) (hb : barV V 3 ul) (hX : X = mcell2 V ul) (hn : ¬nullSet X) :
@@ -1045,8 +1049,10 @@ theorem pA_radial_of_mcell2 {X : Set V3} (V : Set V3) (ul : List V3) (hs : satur
         + e • (elV ul 1 - elV ul 0) := by
       have : elV ul 0 + p = elV ul 0 + (c • (mxi V ul - elV ul 0) + d • (omegaListN V ul 3 - elV ul
         0)
-          + e • (elV ul 1 - elV ul 0)) := by rw [hty]; simp only [sub_smul, one_smul, smul_sub];
-            abel
+          + e • (elV ul 1 - elV ul 0)) := by
+        rw [hty]
+        simp only [sub_smul, one_smul, smul_sub]
+        abel
       exact add_left_cancel this
     refine (p21w_affGe_2_2_char hd4 _).mpr ⟨t * c, t * d, t * e,
       mul_nonneg ht.le hcc, mul_nonneg ht.le hdd, ?_⟩

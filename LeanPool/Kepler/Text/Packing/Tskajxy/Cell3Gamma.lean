@@ -38,7 +38,7 @@ Girard's solid-angle formula `SOL_SOLID_TRIANGLE` (`TSKAJXY1.hl:111`).
 section
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 
 /-! ## Definitional payload: the sphere.hl nonlinear toolkit
 
@@ -472,7 +472,7 @@ the dihedral identity `DIHX_DIH_Y_lemma`, the 4-cell solid-angle formula
 
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 
 /-! ## `k = 4` cell utilities, `cellParamsD` uniqueness, and permutation witnesses -/
 
@@ -712,6 +712,7 @@ private theorem p20k_edge_term_eps {V X : Set V3} {u v : V3} (huv : u ≠ v) (f 
 private theorem p20k_setSum_quad {α : Type*} {a b c d : α} (f : α → ℝ)
     (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d) (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d) :
     setSum {a, b, c, d} f = f a + f b + f c + f d := by
+  classical
   unfold setSum
   simp only [Set.toFinite ({a, b, c, d} : Set α), ↓reduceDIte, Set.Finite.toFinset_insert,
     Set.Finite.toFinset_singleton, hab, hac, had, hbc, hbd, hcd, Finset.mem_insert,
@@ -724,6 +725,7 @@ private theorem p20k_setSum_sext {α : Type*} {a b c d e g : α} (f : α → ℝ
     (hcd : c ≠ d) (hce : c ≠ e) (hcg : c ≠ g)
     (hde : d ≠ e) (hdg : d ≠ g) (heg : e ≠ g) :
     setSum {a, b, c, d, e, g} f = f a + f b + f c + f d + f e + f g := by
+  classical
   unfold setSum
   simp only [Set.toFinite ({a, b, c, d, e, g} : Set α), ↓reduceDIte, Set.Finite.toFinset_insert,
     Set.Finite.toFinset_singleton, hab, hac, had, hae, hag, hbc, hbd, hbe, hbg, hcd, hce, hcg,
@@ -1059,7 +1061,7 @@ and the numeric 1-cell positivity seed `HJKDESR1a_1cell` (`TSKAJXY1.hl:5652`).
 
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 
 private theorem p20g_isClosed_voronoiList (V : Set V3) (wl : List V3) :
     IsClosed (voronoiList V wl) := by
@@ -1268,6 +1270,7 @@ private theorem p20g_edge_term_eps2 {V X : Set V3} {u v : V3} (huv : u ≠ v) (f
 private theorem p20g_setSum_triple {α : Type*} {a b c : α} (f : α → ℝ)
     (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) :
     setSum ({a, b, c} : Set α) f = f a + f b + f c := by
+  classical
   unfold setSum
   simp only [Set.toFinite, dite_true, Set.Finite.toFinset_insert, Set.Finite.toFinset_singleton]
   simp [hab, hac, hbc, add_assoc]
@@ -1287,16 +1290,20 @@ private theorem p20g_sol_tetra {X : Set V3} {p q r m : V3} {dpq dpr dqr : ℝ}
     p q r m hnc rfl rfl rfl
   rw [← hX] at s
   rw [DIHV_EQ_DIH_Y_4PT_B p q r m (hncf m hpq fun _ h => h)
-      (hncf r hpq fun _ h => by simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at h ⊢;
+      (hncf r hpq fun _ h => by
+        simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at h ⊢
         tauto),
     DIHV_EQ_DIH_Y_4PT_B p r m q
       (hncf q hpr fun _ h => by simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at h ⊢; tauto)
-      (hncf m hpr fun _ h => by simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at h ⊢;
+      (hncf m hpr fun _ h => by
+        simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at h ⊢
         tauto),
     DIHV_EQ_DIH_Y_4PT_B p m q r
-      (hncf r hpm' fun _ h => by simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at h ⊢;
+      (hncf r hpm' fun _ h => by
+        simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at h ⊢
         tauto)
-      (hncf q hpm' fun _ h => by simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at h ⊢;
+      (hncf q hpm' fun _ h => by
+        simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at h ⊢
         tauto),
     hdpq, hdpr, hpm, hqm, hrm, dist_comm m r, hrm, dist_comm m q, hqm, hdqr,
     dist_comm r q, hdqr] at s
