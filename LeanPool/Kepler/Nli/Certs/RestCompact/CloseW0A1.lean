@@ -247,6 +247,55 @@ private theorem qitnpea_dom : ∀ a1 a2 a3 a4 a5 a6 : ℝ, 2 * hminus ≤ a1 →
         | exact ⟨by assumption, le_trans (by assumption) two_hminus_le_sqrt8⟩)
 
 open Kepler.Nli.RestCompact.Shards.nliRestQITNPEA9939613598 in
+private theorem qitnpea_m1_base (a1 a4 : ℝ)
+    (ha1l : 2 * hminus ≤ a1) (ha1h : a1 ≤ 2 * h0)
+    (ha4l : 2 * hplus ≤ a4) (ha4h : a4 ≤ Real.sqrt 8) :
+    0 < restGamma4F (cfg9939 true) (vec6 a1 2 2 a4 2 2) + 0 ∨
+      (true = true ∧ yOfX rad2X a1 2 2 a4 2 2 > 2) := by
+  have ha1_hplus := le_trans ha1h (le_of_lt two_h0_lt_two_hplus)
+  have hev := restGamma4_tree_sound_analytic (cfg9939 true) [.rad2Gt2] [] .v4 m1_p2356_fbase_box
+    m1_p2356_fbase_tree
+    m1_p2356_fbase_ok
+    (fun _ => restBoxDom_of_rat (by simp [m1_p2356_fbase_box, vec6, qrToQ_toR]; norm_num)
+      (fun i => by fin_cases i <;> simp [m1_p2356_fbase_box, vec6, qrToQ_toR] <;> norm_num))
+    (tBox_pos_of_ge2 (fun i => by fin_cases i <;> simp [m1_p2356_fbase_box, vec6, qrToQ_toR] <;>
+      norm_num))
+    (tBox_del_of_wide8001 (by simp [m1_p2356_fbase_box, vec6, qrToQ_toR]; norm_num)
+      (by simp [m1_p2356_fbase_box, vec6, qrToQ_toR]; norm_num)
+      (fun i => by fin_cases i <;> simp [m1_p2356_fbase_box, vec6, qrToQ_toR] <;> norm_num)
+      (fun i => by fin_cases i <;> simp [m1_p2356_fbase_box, vec6, qrToQ_toR] <;> norm_num))
+    (fun x hx i => by
+      have hxi := hx i; fin_cases i <;> simp [tBox, m1_p2356_fbase_box, cfg9939, vec6,
+        qrToQ_toR] at hxi ⊢ <;>
+        linarith [two_h0_rat])
+    (by
+      have hp : ∀ p : Fin 6 → Fin 6, (p = cOxIdx1 ∨ p = cOxIdx2 ∨ p = cOxIdx3) →
+          ∀ z : Fin 6 → ℝ, RestTreeGoal [restGamma4F (cfg9939 true)] [.rad2Gt2] [] (permAct p z)
+            →
+            RestTreeGoal [restGamma4F (cfg9939 true)] [.rad2Gt2] [] z := fun p hp z hz => by
+        rcases hz with ⟨F, hF, hFp⟩ | ⟨cg, hcg, hcgp⟩ | ⟨_, ho, _⟩
+        · simp only [List.mem_singleton] at hF; subst hF
+          exact Or.inl ⟨restGamma4F (cfg9939 true), List.mem_singleton.mpr rfl,
+            by rwa [restGamma4F_perm_V4 (cfg9939 true) p hp z] at hFp⟩
+        · simp only [List.mem_singleton] at hcg; subst hcg
+          exact Or.inr (Or.inl ⟨.rad2Gt2, List.mem_singleton.mpr rfl,
+            by dsimp only [cornerGuardProp] at hcgp ⊢; rwa [(v4_perm_invariants p hp z).2.1] at
+              hcgp⟩)
+        · cases ho
+      exact ⟨hp cOxIdx1 (Or.inl rfl), hp cOxIdx2 (Or.inr (Or.inl rfl)), hp cOxIdx3 (Or.inr
+        (Or.inr rfl))⟩)
+    (vec6 a1 2 2 a4 2 2)
+    (fun i => by fin_cases i <;> simp [tBox, m1_p2356_fbase_box, vec6, qrToQ_toR] <;>
+      constructor <;> linarith [two_hminus_lo_rat, two_h0_rat, two_hplus_rat, sqrt8_le_rat])
+    (fun _ => qitnpea_dom a1 2 2 a4 2 2 ha1l ha1_hplus le_rfl two_le_two_hminus le_rfl
+      two_le_two_hminus
+      ha4l ha4h le_rfl two_le_two_hminus le_rfl two_le_two_hminus)
+  rcases hev with ⟨F, hF, hFp⟩ | ⟨cg, hcg, hcgp⟩ | ⟨_, ho, _⟩
+  · simp only [List.mem_singleton] at hF; subst hF; exact Or.inl (by linarith)
+  · simp only [List.mem_singleton] at hcg; subst hcg; exact Or.inr ⟨rfl, hcgp⟩
+  · cases ho
+
+open Kepler.Nli.RestCompact.Shards.nliRestQITNPEA9939613598 in
 private theorem qitnpea_m1 : ∀ a1 a2 a3 a4 a5 a6 : ℝ, 2 * hminus ≤ a1 → a1 ≤ 2 * h0 →
     2 ≤ a2 → a2 ≤ 2 * hminus → 2 ≤ a3 → a3 ≤ 2 * hminus →
     2 * hplus ≤ a4 → a4 ≤ Real.sqrt 8 → 2 ≤ a5 → a5 ≤ 2 * hminus → 2 ≤ a6 → a6 ≤ 2 * hminus →
@@ -274,49 +323,7 @@ private theorem qitnpea_m1 : ∀ a1 a2 a3 a4 a5 a6 : ℝ, 2 * hminus ≤ a1 → 
     · obtain ⟨_, _, hc⟩ := hs _ hm; cases hc
     · exact Or.inr (Or.inl hD)
     · exact Or.inr (Or.inr ⟨rfl, hR⟩)
-  have hbase : 0 < restGamma4F (cfg9939 true) (vec6 a1 2 2 a4 2 2) + 0 ∨
-      (true = true ∧ yOfX rad2X a1 2 2 a4 2 2 > 2) := by
-    have hev := restGamma4_tree_sound_analytic (cfg9939 true) [.rad2Gt2] [] .v4 m1_p2356_fbase_box
-      m1_p2356_fbase_tree
-      m1_p2356_fbase_ok
-      (fun _ => restBoxDom_of_rat (by simp [m1_p2356_fbase_box, vec6, qrToQ_toR]; norm_num)
-        (fun i => by fin_cases i <;> simp [m1_p2356_fbase_box, vec6, qrToQ_toR] <;> norm_num))
-      (tBox_pos_of_ge2 (fun i => by fin_cases i <;> simp [m1_p2356_fbase_box, vec6, qrToQ_toR] <;>
-        norm_num))
-      (tBox_del_of_wide8001 (by simp [m1_p2356_fbase_box, vec6, qrToQ_toR]; norm_num)
-        (by simp [m1_p2356_fbase_box, vec6, qrToQ_toR]; norm_num)
-        (fun i => by fin_cases i <;> simp [m1_p2356_fbase_box, vec6, qrToQ_toR] <;> norm_num)
-        (fun i => by fin_cases i <;> simp [m1_p2356_fbase_box, vec6, qrToQ_toR] <;> norm_num))
-      (fun x hx i => by
-        have hxi := hx i; fin_cases i <;> simp [tBox, m1_p2356_fbase_box, cfg9939, vec6,
-          qrToQ_toR] at hxi ⊢ <;>
-          linarith [two_h0_rat])
-      (by
-        have hp : ∀ p : Fin 6 → Fin 6, (p = cOxIdx1 ∨ p = cOxIdx2 ∨ p = cOxIdx3) →
-            ∀ z : Fin 6 → ℝ, RestTreeGoal [restGamma4F (cfg9939 true)] [.rad2Gt2] [] (permAct p z)
-              →
-              RestTreeGoal [restGamma4F (cfg9939 true)] [.rad2Gt2] [] z := fun p hp z hz => by
-          rcases hz with ⟨F, hF, hFp⟩ | ⟨cg, hcg, hcgp⟩ | ⟨_, ho, _⟩
-          · simp only [List.mem_singleton] at hF; subst hF
-            exact Or.inl ⟨restGamma4F (cfg9939 true), List.mem_singleton.mpr rfl,
-              by rwa [restGamma4F_perm_V4 (cfg9939 true) p hp z] at hFp⟩
-          · simp only [List.mem_singleton] at hcg; subst hcg
-            exact Or.inr (Or.inl ⟨.rad2Gt2, List.mem_singleton.mpr rfl,
-              by dsimp only [cornerGuardProp] at hcgp ⊢; rwa [(v4_perm_invariants p hp z).2.1] at
-                hcgp⟩)
-          · cases ho
-        exact ⟨hp cOxIdx1 (Or.inl rfl), hp cOxIdx2 (Or.inr (Or.inl rfl)), hp cOxIdx3 (Or.inr
-          (Or.inr rfl))⟩)
-      (vec6 a1 2 2 a4 2 2)
-      (fun i => by fin_cases i <;> simp [tBox, m1_p2356_fbase_box, vec6, qrToQ_toR] <;>
-        constructor <;> linarith [two_hminus_lo_rat, two_h0_rat, two_hplus_rat, sqrt8_le_rat])
-      (fun _ => qitnpea_dom a1 2 2 a4 2 2 ha1l ha1_hplus le_rfl two_le_two_hminus le_rfl
-        two_le_two_hminus
-        ha4l ha4h le_rfl two_le_two_hminus le_rfl two_le_two_hminus)
-    rcases hev with ⟨F, hF, hFp⟩ | ⟨cg, hcg, hcgp⟩ | ⟨_, ho, _⟩
-    · simp only [List.mem_singleton] at hF; subst hF; exact Or.inl (by linarith)
-    · simp only [List.mem_singleton] at hcg; subst hcg; exact Or.inr ⟨rfl, hcgp⟩
-    · cases ho
+  have hbase := qitnpea_m1_base a1 a4 ha1l ha1h ha4l ha4h
   have hcas := v4_fermat_cascade_4 (cfg9939 true) true (fun _ _ => 0) a1 a4
     (by linarith [nb17_two_hminus_bounds.1]) (by linarith [two_h0_eq])
     (by linarith [two_hplus_eq]) ha4h
@@ -350,7 +357,10 @@ private theorem qitnpea_m1 : ∀ a1 a2 a3 a4 a5 a6 : ℝ, 2 * hminus ≤ a1 → 
       · exact Or.inr (Or.inr hR))
     (fun b5 b6 hb5l hb5h hb6l hb6h => hrun {4, 5} [.deriv 4 (cfg9939 true)] m1_p23_f56_box
       m1_p23_f56_tree m1_p23_f56_ok
-      (by intro k hk; simp only [Finset.mem_insert, Finset.mem_singleton] at hk; rcases hk with rfl | rfl <;> simp)
+      (by
+        intro k hk
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+        rcases hk with rfl | rfl <;> simp)
       (by intro i hi hni; rcases hi with rfl | rfl | rfl | rfl <;> simp [m1_p23_f56_box, vec6,
         qrToQ_toR] at hni ⊢)
       (by
@@ -367,10 +377,16 @@ private theorem qitnpea_m1 : ∀ a1 a2 a3 a4 a5 a6 : ℝ, 2 * hminus ≤ a1 → 
           sqrt8_le_rat])
       (qitnpea_dom a1 2 2 a4 b5 b6 ha1l ha1_hplus le_rfl two_le_two_hminus le_rfl two_le_two_hminus
         ha4l ha4h (le_of_lt hb5l) hb5h (le_of_lt hb6l) hb6h)
-      (by intro k hk; simp only [Finset.mem_insert, Finset.mem_singleton] at hk; rcases hk with rfl | rfl <;> assumption))
+      (by
+        intro k hk
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+        rcases hk with rfl | rfl <;> assumption))
     (fun b3 b6 hb3l hb3h hb6l hb6h => hrun {2, 5} [.deriv 2 (cfg9939 true)] m1_p25_f36_box
       m1_p25_f36_tree m1_p25_f36_ok
-      (by intro k hk; simp only [Finset.mem_insert, Finset.mem_singleton] at hk; rcases hk with rfl | rfl <;> simp)
+      (by
+        intro k hk
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+        rcases hk with rfl | rfl <;> simp)
       (by intro i hi hni; rcases hi with rfl | rfl | rfl | rfl <;> simp [m1_p25_f36_box, vec6,
         qrToQ_toR] at hni ⊢)
       (by
@@ -387,10 +403,16 @@ private theorem qitnpea_m1 : ∀ a1 a2 a3 a4 a5 a6 : ℝ, 2 * hminus ≤ a1 → 
           sqrt8_le_rat])
       (qitnpea_dom a1 2 b3 a4 2 b6 ha1l ha1_hplus le_rfl two_le_two_hminus (le_of_lt hb3l) hb3h
         ha4l ha4h le_rfl two_le_two_hminus (le_of_lt hb6l) hb6h)
-      (by intro k hk; simp only [Finset.mem_insert, Finset.mem_singleton] at hk; rcases hk with rfl | rfl <;> assumption))
+      (by
+        intro k hk
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+        rcases hk with rfl | rfl <;> assumption))
     (fun b3 b5 hb3l hb3h hb5l hb5h => hrun {2, 4} [.deriv 2 (cfg9939 true)] m1_p26_f35_box
       m1_p26_f35_tree m1_p26_f35_ok
-      (by intro k hk; simp only [Finset.mem_insert, Finset.mem_singleton] at hk; rcases hk with rfl | rfl <;> simp)
+      (by
+        intro k hk
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+        rcases hk with rfl | rfl <;> simp)
       (by intro i hi hni; rcases hi with rfl | rfl | rfl | rfl <;> simp [m1_p26_f35_box, vec6,
         qrToQ_toR] at hni ⊢)
       (by
@@ -407,11 +429,17 @@ private theorem qitnpea_m1 : ∀ a1 a2 a3 a4 a5 a6 : ℝ, 2 * hminus ≤ a1 → 
           sqrt8_le_rat])
       (qitnpea_dom a1 2 b3 a4 b5 2 ha1l ha1_hplus le_rfl two_le_two_hminus (le_of_lt hb3l) hb3h
         ha4l ha4h (le_of_lt hb5l) hb5h le_rfl two_le_two_hminus)
-      (by intro k hk; simp only [Finset.mem_insert, Finset.mem_singleton] at hk; rcases hk with rfl | rfl <;> assumption))
+      (by
+        intro k hk
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+        rcases hk with rfl | rfl <;> assumption))
     (fun b3 b5 b6 hb3l hb3h hb5l hb5h hb6l hb6h =>
       hrun {2, 4, 5} [.deriv 2 (cfg9939 true), .deriv 4 (cfg9939 true)] m1_p2_f356_box
         m1_p2_f356_tree m1_p2_f356_ok
-      (by intro k hk; simp only [Finset.mem_insert, Finset.mem_singleton] at hk; rcases hk with rfl | rfl | rfl <;> simp)
+      (by
+        intro k hk
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+        rcases hk with rfl | rfl | rfl <;> simp)
       (by intro i hi hni; rcases hi with rfl | rfl | rfl | rfl <;> simp [m1_p2_f356_box, vec6,
         qrToQ_toR] at hni ⊢)
       (by
@@ -430,11 +458,17 @@ private theorem qitnpea_m1 : ∀ a1 a2 a3 a4 a5 a6 : ℝ, 2 * hminus ≤ a1 → 
           sqrt8_le_rat])
       (qitnpea_dom a1 2 b3 a4 b5 b6 ha1l ha1_hplus le_rfl two_le_two_hminus (le_of_lt hb3l) hb3h
         ha4l ha4h (le_of_lt hb5l) hb5h (le_of_lt hb6l) hb6h)
-      (by intro k hk; simp only [Finset.mem_insert, Finset.mem_singleton] at hk; rcases hk with rfl | rfl | rfl <;> assumption))
+      (by
+        intro k hk
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+        rcases hk with rfl | rfl | rfl <;> assumption))
     (fun b2 b3 b5 b6 hb2l hb2h hb3l hb3h hb5l hb5h hb6l hb6h =>
       hrun {1, 2, 4, 5} [.deriv 1 (cfg9939 true), .deriv 2 (cfg9939 true)] m1_pnone_f2356_box
         m1_pnone_f2356_tree m1_pnone_f2356_ok
-      (by intro k hk; simp only [Finset.mem_insert, Finset.mem_singleton] at hk; rcases hk with rfl | rfl | rfl | rfl <;> simp)
+      (by
+        intro k hk
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+        rcases hk with rfl | rfl | rfl | rfl <;> simp)
       (by intro i hi hni; rcases hi with rfl | rfl | rfl | rfl <;> simp at hni)
       (by
         intro s hs
@@ -452,7 +486,10 @@ private theorem qitnpea_m1 : ∀ a1 a2 a3 a4 a5 a6 : ℝ, 2 * hminus ≤ a1 → 
           sqrt8_le_rat])
       (qitnpea_dom a1 b2 b3 a4 b5 b6 ha1l ha1_hplus (le_of_lt hb2l) hb2h (le_of_lt hb3l) hb3h
         ha4l ha4h (le_of_lt hb5l) hb5h (le_of_lt hb6l) hb6h)
-      (by intro k hk; simp only [Finset.mem_insert, Finset.mem_singleton] at hk; rcases hk with rfl | rfl | rfl | rfl <;> assumption))
+      (by
+        intro k hk
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+        rcases hk with rfl | rfl | rfl | rfl <;> assumption))
     a2 a3 a5 a6 ha2l ha2h ha3l ha3h ha5l ha5h ha6l ha6h
   rcases hcas with hF | ⟨_, hR⟩
   · rw [add_zero, cfg9939_eq] at hF; exact Or.inl hF

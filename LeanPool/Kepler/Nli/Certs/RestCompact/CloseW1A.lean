@@ -267,9 +267,9 @@ private theorem v4_fermat_run (cfg : RestFormulaCfg) (y1 lo4 hiw : ℝ)
     (h1l : 2 ≤ y1) (h1h : y1 ≤ 22627417 / 8000000)
     (hlm0 : if cfg.lmMask 0 then y1 ≤ 2 * h0 else 2 * h0 ≤ y1)
     (hlm_w : cfg.lmMask 1 = true ∧ cfg.lmMask 2 = true ∧ cfg.lmMask 3 = true ∧
-      cfg.lmMask 4 = true ∧ cfg.lmMask 5 = true):
+      cfg.lmMask 4 = true ∧ cfg.lmMask 5 = true) :
     let loA : Fin 6 → ℝ := fun i => if i = 0 then y1 else if i = 3 then lo4 else 2
-     ∀ (S : Finset (Fin 6)), 0 ∉ S →
+    ∀ (S : Finset (Fin 6)), 0 ∉ S →
       (∀ k ∈ S, ∀ a2 a3 a4 a5 a6,
         (if (1 : Fin 6) ∈ S then 2 ≤ a2 ∧ a2 ≤ hiw else a2 = 2) →
         (if (2 : Fin 6) ∈ S then 2 ≤ a3 ∧ a3 ≤ hiw else a3 = 2) →
@@ -360,8 +360,10 @@ private theorem v4_fermat_run (cfg : RestFormulaCfg) (y1 lo4 hiw : ℝ)
         0).1)
       have hzeq : z = vec6 y1 (z 1) (z 2) (z 3) (z 4) (z 5) := by rw [← hz0]; exact hvec z
       rcases hbulk (z 1) (z 2) (z 3) (z 4) (z 5)
-        (by simpa [loA] using hcoord_gt hz hgt 1 (by decide)) (by simpa [loA] using hcoord_gt hz hgt 2 (by decide))
-        (by simpa [loA] using hcoord_gt hz hgt 3 (by decide)) (by simpa [loA] using hcoord_gt hz hgt 4 (by decide))
+        (by simpa [loA] using hcoord_gt hz hgt 1 (by decide))
+        (by simpa [loA] using hcoord_gt hz hgt 2 (by decide))
+        (by simpa [loA] using hcoord_gt hz hgt 3 (by decide))
+        (by simpa [loA] using hcoord_gt hz hgt 4 (by decide))
         (by simpa [loA] using hcoord_gt hz hgt 5 (by decide)) with hF | ⟨k, hkS, hD⟩
       · exact Or.inl (by rwa [hzeq])
       · have hlmk : cfg.lmMask k = true := by
@@ -411,7 +413,8 @@ private theorem v4_fermat_lower_face (cfg : RestFormulaCfg) (y1 lo4 hiw : ℝ)
     (hf2356 : ∀ y2 y3 y5 y6, 2 < y2 → y2 ≤ hiw → 2 < y3 → y3 ≤ hiw → 2 < y5 → y5 ≤ hiw → 2 < y6 → y6
       ≤ hiw →
       0 < restGamma4F cfg (vec6 y1 y2 y3 lo4 y5 y6) ∨ (∃ k ∈ ({1, 2, 4, 5} : Finset (Fin 6)), 0 <
-        restDerivTarget k cfg (vec6 y1 y2 y3 lo4 y5 y6))):
+        restDerivTarget k cfg (vec6 y1 y2 y3 lo4 y5 y6))) :
+    (∀ y6, 2 ≤ y6 → y6 ≤ hiw → 0 < restGamma4F cfg (vec6 y1 2 2 lo4 2 y6)) ∧
     (∀ y5 y6, 2 ≤ y5 → y5 ≤ hiw →
       2 ≤ y6 → y6 ≤ hiw →
       0 < restGamma4F cfg (vec6 y1 2 2 lo4 y5 y6)) ∧
@@ -426,7 +429,6 @@ private theorem v4_fermat_lower_face (cfg : RestFormulaCfg) (y1 lo4 hiw : ℝ)
     (∀ y2 y3 y5 y6, 2 ≤ y2 → y2 ≤ hiw → 2 ≤ y3 → y3 ≤ hiw → 2 ≤ y5 → y5 ≤ hiw →
       2 ≤ y6 → y6 ≤ hiw →
       0 < restGamma4F cfg (vec6 y1 y2 y3 lo4 y5 y6)) := by
-  let loA : Fin 6 → ℝ := fun i => if i = 0 then y1 else if i = 3 then lo4 else 2
   have hP_v4 : ∀ p, (p = cOxIdx1 ∨ p = cOxIdx2 ∨ p = cOxIdx3) → ∀ x, 0 < restGamma4F cfg (permAct p
     x) → 0 < restGamma4F cfg x :=
     fun p hp x h => by rwa [restGamma4F_perm_V4 cfg p hp x] at h
@@ -435,10 +437,14 @@ private theorem v4_fermat_lower_face (cfg : RestFormulaCfg) (y1 lo4 hiw : ℝ)
     =>
     hrun {5} (by decide)
       (fun k hk _ _ _ _ _ h1 h2 h3 h4 _ hzk => by
-        simp at hk; subst hk; simp [loA, vec6] at h1 h2 h3 h4 hzk; rw [h1, h2, h3, h4, hzk]; exact
-          hfbase)
+        simp only [Finset.mem_singleton] at hk
+        subst k
+        dsimp only [vec6] at hzk
+        rw [h1, h2, h3, h4, hzk]
+        exact hfbase)
       (fun _ _ _ _ a6 h1 h2 h3 h4 h5 => by
-        simp at h1 h2 h3 h4 h5; rw [h1, h2, h3, h4]; exact (hf6 a6 h5.1 h5.2).imp id fun hD => ⟨5,
+        simp only [Fin.isValue, Finset.mem_singleton] at h1 h2 h3 h4 h5
+        rw [h1, h2, h3, h4]; exact (hf6 a6 h5.1 h5.2).imp id fun hD => ⟨5,
           by simp, hD⟩)
       2 2 lo4 2 y6 (by simp) (by simp) (by simp) (by simp) (by simpa using ⟨h6l, h6h⟩)
   have c4 : ∀ y5, 2 ≤ y5 → y5 ≤ hiw → 0 < restGamma4F cfg (vec6 y1 2 2 lo4 y5 2) := fun y5 h5l h5h
@@ -451,12 +457,14 @@ private theorem v4_fermat_lower_face (cfg : RestFormulaCfg) (y1 lo4 hiw : ℝ)
     y5 y6) := fun y5 y6 h5l h5h h6l h6h =>
     hrun {4, 5} (by decide)
       (fun k hk _ _ _ a5 a6 h1 h2 h3 h4 h5 hzk => by
-        simp at hk h1 h2 h3 h4 h5; rw [h1, h2, h3]
-        rcases hk with rfl | rfl <;> simp [loA, vec6] at hzk <;> rw [hzk]
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+        simp only [Fin.isValue, Finset.mem_insert, Finset.mem_singleton] at h1 h2 h3 h4 h5
+        rw [h1, h2, h3]
+        rcases hk with rfl | rfl <;> dsimp only [vec6] at hzk <;> rw [hzk]
         · exact c5 a6 h5.1 h5.2
         · exact c4 a5 h4.1 h4.2)
       (fun _ _ _ a5 a6 h1 h2 h3 h4 h5 => by
-        simp at h1 h2 h3 h4 h5
+        simp only [Fin.isValue, Finset.mem_insert, Finset.mem_singleton] at h1 h2 h3 h4 h5
         rw [h1, h2, h3]
         exact hf56 a5
           a6 h4.1 h4.2 h5.1 h5.2)
@@ -466,12 +474,14 @@ private theorem v4_fermat_lower_face (cfg : RestFormulaCfg) (y1 lo4 hiw : ℝ)
     2 y6) := fun y3 y6 h3l h3h h6l h6h =>
     hrun {2, 5} (by decide)
       (fun k hk _ a3 _ _ a6 h1 h2 h3 h4 h5 hzk => by
-        simp at hk h1 h2 h3 h4 h5; rw [h1, h3, h4]
-        rcases hk with rfl | rfl <;> simp [loA, vec6] at hzk <;> rw [hzk]
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+        simp only [Fin.isValue, Finset.mem_insert, Finset.mem_singleton] at h1 h2 h3 h4 h5
+        rw [h1, h3, h4]
+        rcases hk with rfl | rfl <;> dsimp only [vec6] at hzk <;> rw [hzk]
         · exact c5 a6 h5.1 h5.2
         · exact c2 a3 h2.1 h2.2)
       (fun _ a3 _ _ a6 h1 h2 h3 h4 h5 => by
-        simp at h1 h2 h3 h4 h5
+        simp only [Fin.isValue, Finset.mem_insert, Finset.mem_singleton] at h1 h2 h3 h4 h5
         rw [h1, h3, h4]
         exact hf36 a3
           a6 h2.1 h2.2 h5.1 h5.2)
@@ -481,12 +491,14 @@ private theorem v4_fermat_lower_face (cfg : RestFormulaCfg) (y1 lo4 hiw : ℝ)
     y5 2) := fun y3 y5 h3l h3h h5l h5h =>
     hrun {2, 4} (by decide)
       (fun k hk _ a3 _ a5 _ h1 h2 h3 h4 h5 hzk => by
-        simp at hk h1 h2 h3 h4 h5; rw [h1, h3, h5]
-        rcases hk with rfl | rfl <;> simp [loA, vec6] at hzk <;> rw [hzk]
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+        simp only [Fin.isValue, Finset.mem_insert, Finset.mem_singleton] at h1 h2 h3 h4 h5
+        rw [h1, h3, h5]
+        rcases hk with rfl | rfl <;> dsimp only [vec6] at hzk <;> rw [hzk]
         · exact c4 a5 h4.1 h4.2
         · exact c2 a3 h2.1 h2.2)
       (fun _ a3 _ a5 _ h1 h2 h3 h4 h5 => by
-        simp at h1 h2 h3 h4 h5
+        simp only [Fin.isValue, Finset.mem_insert, Finset.mem_singleton] at h1 h2 h3 h4 h5
         rw [h1, h3, h5]
         exact hf35 a3
           a5 h2.1 h2.2 h4.1 h4.2)
@@ -497,13 +509,15 @@ private theorem v4_fermat_lower_face (cfg : RestFormulaCfg) (y1 lo4 hiw : ℝ)
     fun y3 y5 y6 h3l h3h h5l h5h h6l h6h =>
     hrun {2, 4, 5} (by decide)
       (fun k hk _ a3 _ a5 a6 h1 h2 h3 h4 h5 hzk => by
-        simp at hk h1 h2 h3 h4 h5; rw [h1, h3]
-        rcases hk with rfl | rfl | rfl <;> simp [loA, vec6] at hzk <;> rw [hzk]
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+        simp only [Fin.isValue, Finset.mem_insert, Finset.mem_singleton] at h1 h2 h3 h4 h5
+        rw [h1, h3]
+        rcases hk with rfl | rfl | rfl <;> dsimp only [vec6] at hzk <;> rw [hzk]
         · exact c45 a5 a6 h4.1 h4.2 h5.1 h5.2
         · exact c25 a3 a6 h2.1 h2.2 h5.1 h5.2
         · exact c24 a3 a5 h2.1 h2.2 h4.1 h4.2)
       (fun _ a3 _ a5 a6 h1 h2 h3 h4 h5 => by
-        simp at h1 h2 h3 h4 h5
+        simp only [Fin.isValue, Finset.mem_insert, Finset.mem_singleton] at h1 h2 h3 h4 h5
         rw [h1, h3]
         exact hf356 a3 a5
           a6 h2.1 h2.2 h4.1 h4.2 h5.1 h5.2)
@@ -515,8 +529,10 @@ private theorem v4_fermat_lower_face (cfg : RestFormulaCfg) (y1 lo4 hiw : ℝ)
         h6h =>
     hrun {1, 2, 4, 5} (by decide)
       (fun k hk a2 a3 _ a5 a6 h1 h2 h3 h4 h5 hzk => by
-        simp at hk h1 h2 h3 h4 h5; rw [h3]
-        rcases hk with rfl | rfl | rfl | rfl <;> simp [loA, vec6] at hzk <;> rw [hzk]
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+        simp only [Fin.isValue, Finset.mem_insert, Finset.mem_singleton] at h1 h2 h3 h4 h5
+        rw [h3]
+        rcases hk with rfl | rfl | rfl | rfl <;> dsimp only [vec6] at hzk <;> rw [hzk]
         · exact c245 a3 a5 a6 h2.1 h2.2 h4.1 h4.2 h5.1 h5.2
         · exact hP_v4 cOxIdx1 (Or.inl rfl) _ (by
             rw [permAct_cOxIdx1_vec6]
@@ -528,13 +544,13 @@ private theorem v4_fermat_lower_face (cfg : RestFormulaCfg) (y1 lo4 hiw : ℝ)
             rw [permAct_cOxIdx3_vec6]
             exact c245 a5 a3 a2 h4.1 h4.2 h2.1 h2.2 h1.1 h1.2))
       (fun a2 a3 _ a5 a6 h1 h2 h3 h4 h5 => by
-        simp at h1 h2 h3 h4 h5
+        simp only [Fin.isValue, Finset.mem_insert, Finset.mem_singleton] at h1 h2 h3 h4 h5
         rw [h3]
         exact hf2356 a2 a3 a5
           a6 h1.1 h1.2 h2.1 h2.2 h4.1 h4.2 h5.1 h5.2)
       y2 y3 lo4 y5 y6 (by simpa using ⟨h2l, h2h⟩) (by simpa using ⟨h3l, h3h⟩) (by simp) (by simpa
         using ⟨h5l, h5h⟩) (by simpa using ⟨h6l, h6h⟩)
-  exact ⟨c45, c25, c24, c245, hy4eq⟩
+  exact ⟨c5, c45, c25, c24, c245, hy4eq⟩
 
 /-- General 5-wing `{1,2,3,4,5}` `V4` downward-Fermat cascade with arbitrary lower bound `lo4 ≥ 2`
 on `y4` and arbitrary upper bound `hiw ≤ 2*hminus` on all 5 wings. -/
@@ -589,12 +605,11 @@ theorem v4_fermat_cascade_5_gen (cfg : RestFormulaCfg) (y1 lo4 hiw : ℝ)
       2 ≤ y2 → y2 ≤ hiw → 2 ≤ y3 → y3 ≤ hiw → lo4 ≤ y4 → y4 ≤ hiw →
       2 ≤ y5 → y5 ≤ hiw → 2 ≤ y6 → y6 ≤ hiw →
       0 < restGamma4F cfg (vec6 y1 y2 y3 y4 y5 y6) := by
-  let loA : Fin 6 → ℝ := fun i => if i = 0 then y1 else if i = 3 then lo4 else 2
   have hP_v4 : ∀ p, (p = cOxIdx1 ∨ p = cOxIdx2 ∨ p = cOxIdx3) → ∀ x, 0 < restGamma4F cfg (permAct p
     x) → 0 < restGamma4F cfg x :=
     fun p hp x h => by rwa [restGamma4F_perm_V4 cfg p hp x] at h
   have hrun := v4_fermat_run cfg y1 lo4 hiw hlo4 hhiw2 hlo4_hiw hhiw_hm h1l h1h hlm0 hlm_w
-  obtain ⟨c45, c25, c24, c245, hy4eq⟩ :=
+  obtain ⟨c5, c45, c25, c24, c245, hy4eq⟩ :=
     v4_fermat_lower_face cfg y1 lo4 hiw hlo4 hhiw2 hlo4_hiw hhiw_hm h1l h1h hlm0 hlm_w
       hfbase hf6 hf56 hf36 hf35 hf356 hf2356
   -- y4-free layer (7 canonical faces)
@@ -602,22 +617,28 @@ theorem v4_fermat_cascade_5_gen (cfg : RestFormulaCfg) (y1 lo4 hiw : ℝ)
     =>
     hrun {3} (by decide)
       (fun k hk _ _ _ _ _ h1 h2 _ h4 h5 hzk => by
-        simp at hk; subst hk; simp [loA, vec6] at h1 h2 h4 h5 hzk; rw [h1, h2, hzk, h4, h5]; exact
-          hfbase)
+        simp only [Finset.mem_singleton] at hk
+        subst k
+        dsimp only [vec6] at hzk
+        rw [h1, h2, hzk, h4, h5]
+        exact hfbase)
       (fun _ _ a4 _ _ h1 h2 h3 h4 h5 => by
-        simp at h1 h2 h3 h4 h5; rw [h1, h2, h4, h5]; exact (hf4 a4 h3.1 h3.2).imp id fun hD => ⟨3,
+        simp only [Fin.isValue, Finset.mem_singleton] at h1 h2 h3 h4 h5
+        rw [h1, h2, h4, h5]; exact (hf4 a4 h3.1 h3.2).imp id fun hD => ⟨3,
           by simp, hD⟩)
       2 2 y4 2 2 (by simp) (by simp) (by simpa using ⟨h4l, h4h⟩) (by simp) (by simp)
   have c35 : ∀ y4 y6, lo4 ≤ y4 → y4 ≤ hiw → 2 ≤ y6 → y6 ≤ hiw → 0 < restGamma4F cfg (vec6 y1 2 2 y4
     2 y6) := fun y4 y6 h4l h4h h6l h6h =>
     hrun {3, 5} (by decide)
       (fun k hk _ _ a4 _ a6 h1 h2 h3 h4 h5 hzk => by
-        simp at hk h1 h2 h3 h4 h5; rw [h1, h2, h4]
-        rcases hk with rfl | rfl <;> simp [loA, vec6] at hzk <;> rw [hzk]
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+        simp only [Fin.isValue, Finset.mem_insert, Finset.mem_singleton] at h1 h2 h3 h4 h5
+        rw [h1, h2, h4]
+        rcases hk with rfl | rfl <;> dsimp only [vec6] at hzk <;> rw [hzk]
         · exact c5 a6 h5.1 h5.2
         · exact c3 a4 h3.1 h3.2)
       (fun _ _ a4 _ a6 h1 h2 h3 h4 h5 => by
-        simp at h1 h2 h3 h4 h5
+        simp only [Fin.isValue, Finset.mem_insert, Finset.mem_singleton] at h1 h2 h3 h4 h5
         rw [h1, h2, h4]
         exact hf46 a4
           a6 h3.1 h3.2 h5.1 h5.2)
@@ -636,13 +657,15 @@ theorem v4_fermat_cascade_5_gen (cfg : RestFormulaCfg) (y1 lo4 hiw : ℝ)
     fun y4 y5 y6 h4l h4h h5l h5h h6l h6h =>
     hrun {3, 4, 5} (by decide)
       (fun k hk _ _ a4 a5 a6 h1 h2 h3 h4 h5 hzk => by
-        simp at hk h1 h2 h3 h4 h5; rw [h1, h2]
-        rcases hk with rfl | rfl | rfl <;> simp [loA, vec6] at hzk <;> rw [hzk]
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+        simp only [Fin.isValue, Finset.mem_insert, Finset.mem_singleton] at h1 h2 h3 h4 h5
+        rw [h1, h2]
+        rcases hk with rfl | rfl | rfl <;> dsimp only [vec6] at hzk <;> rw [hzk]
         · exact c45 a5 a6 h4.1 h4.2 h5.1 h5.2
         · exact c35 a4 a6 h3.1 h3.2 h5.1 h5.2
         · exact c34 a4 a5 h3.1 h3.2 h4.1 h4.2)
       (fun _ _ a4 a5 a6 h1 h2 h3 h4 h5 => by
-        simp at h1 h2 h3 h4 h5
+        simp only [Fin.isValue, Finset.mem_insert, Finset.mem_singleton] at h1 h2 h3 h4 h5
         rw [h1, h2]
         exact hf456 a4 a5
           a6 h3.1 h3.2 h4.1 h4.2 h5.1 h5.2)
@@ -653,13 +676,15 @@ theorem v4_fermat_cascade_5_gen (cfg : RestFormulaCfg) (y1 lo4 hiw : ℝ)
     fun y3 y4 y6 h3l h3h h4l h4h h6l h6h =>
     hrun {2, 3, 5} (by decide)
       (fun k hk _ a3 a4 _ a6 h1 h2 h3 h4 h5 hzk => by
-        simp at hk h1 h2 h3 h4 h5; rw [h1, h4]
-        rcases hk with rfl | rfl | rfl <;> simp [loA, vec6] at hzk <;> rw [hzk]
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+        simp only [Fin.isValue, Finset.mem_insert, Finset.mem_singleton] at h1 h2 h3 h4 h5
+        rw [h1, h4]
+        rcases hk with rfl | rfl | rfl <;> dsimp only [vec6] at hzk <;> rw [hzk]
         · exact c35 a4 a6 h3.1 h3.2 h5.1 h5.2
         · exact c25 a3 a6 h2.1 h2.2 h5.1 h5.2
         · exact c23 a3 a4 h2.1 h2.2 h3.1 h3.2)
       (fun _ a3 a4 _ a6 h1 h2 h3 h4 h5 => by
-        simp at h1 h2 h3 h4 h5
+        simp only [Fin.isValue, Finset.mem_insert, Finset.mem_singleton] at h1 h2 h3 h4 h5
         rw [h1, h4]
         exact hf346 a3 a4
           a6 h2.1 h2.2 h3.1 h3.2 h5.1 h5.2)
@@ -670,13 +695,15 @@ theorem v4_fermat_cascade_5_gen (cfg : RestFormulaCfg) (y1 lo4 hiw : ℝ)
     fun y3 y4 y5 h3l h3h h4l h4h h5l h5h =>
     hrun {2, 3, 4} (by decide)
       (fun k hk _ a3 a4 a5 _ h1 h2 h3 h4 h5 hzk => by
-        simp at hk h1 h2 h3 h4 h5; rw [h1, h5]
-        rcases hk with rfl | rfl | rfl <;> simp [loA, vec6] at hzk <;> rw [hzk]
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+        simp only [Fin.isValue, Finset.mem_insert, Finset.mem_singleton] at h1 h2 h3 h4 h5
+        rw [h1, h5]
+        rcases hk with rfl | rfl | rfl <;> dsimp only [vec6] at hzk <;> rw [hzk]
         · exact c34 a4 a5 h3.1 h3.2 h4.1 h4.2
         · exact c24 a3 a5 h2.1 h2.2 h4.1 h4.2
         · exact c23 a3 a4 h2.1 h2.2 h3.1 h3.2)
       (fun _ a3 a4 a5 _ h1 h2 h3 h4 h5 => by
-        simp at h1 h2 h3 h4 h5
+        simp only [Fin.isValue, Finset.mem_insert, Finset.mem_singleton] at h1 h2 h3 h4 h5
         rw [h1, h5]
         exact hf345 a3 a4
           a5 h2.1 h2.2 h3.1 h3.2 h4.1 h4.2)
@@ -688,14 +715,16 @@ theorem v4_fermat_cascade_5_gen (cfg : RestFormulaCfg) (y1 lo4 hiw : ℝ)
         =>
     hrun {2, 3, 4, 5} (by decide)
       (fun k hk _ a3 a4 a5 a6 h1 h2 h3 h4 h5 hzk => by
-        simp at hk h1 h2 h3 h4 h5; rw [h1]
-        rcases hk with rfl | rfl | rfl | rfl <;> simp [loA, vec6] at hzk <;> rw [hzk]
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+        simp only [Fin.isValue, Finset.mem_insert, Finset.mem_singleton] at h1 h2 h3 h4 h5
+        rw [h1]
+        rcases hk with rfl | rfl | rfl | rfl <;> dsimp only [vec6] at hzk <;> rw [hzk]
         · exact c345 a4 a5 a6 h3.1 h3.2 h4.1 h4.2 h5.1 h5.2
         · exact c245 a3 a5 a6 h2.1 h2.2 h4.1 h4.2 h5.1 h5.2
         · exact c235 a3 a4 a6 h2.1 h2.2 h3.1 h3.2 h5.1 h5.2
         · exact c234 a3 a4 a5 h2.1 h2.2 h3.1 h3.2 h4.1 h4.2)
       (fun _ a3 a4 a5 a6 h1 h2 h3 h4 h5 => by
-        simp at h1 h2 h3 h4 h5
+        simp only [Fin.isValue, Finset.mem_insert, Finset.mem_singleton] at h1 h2 h3 h4 h5
         rw [h1]
         exact hf3456 a3 a4 a5
           a6 h2.1 h2.2 h3.1 h3.2 h4.1 h4.2 h5.1 h5.2)
@@ -704,8 +733,9 @@ theorem v4_fermat_cascade_5_gen (cfg : RestFormulaCfg) (y1 lo4 hiw : ℝ)
   intro y2 y3 y4 y5 y6 h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
   exact hrun {1, 2, 3, 4, 5} (by decide)
     (fun k hk a2 a3 a4 a5 a6 h1 h2 h3 h4 h5 hzk => by
-      simp at hk h1 h2 h3 h4 h5
-      rcases hk with rfl | rfl | rfl | rfl | rfl <;> simp [loA, vec6] at hzk <;> rw [hzk]
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+      simp only [Fin.isValue, Finset.mem_insert, Finset.mem_singleton] at h1 h2 h3 h4 h5
+      rcases hk with rfl | rfl | rfl | rfl | rfl <;> dsimp only [vec6] at hzk <;> rw [hzk]
       · exact c2345 a3 a4 a5 a6 h2.1 h2.2 h3.1 h3.2 h4.1 h4.2 h5.1 h5.2
       · exact hP_v4 cOxIdx1 (Or.inl rfl) _ (by
           rw [permAct_cOxIdx1_vec6]
@@ -718,7 +748,7 @@ theorem v4_fermat_cascade_5_gen (cfg : RestFormulaCfg) (y1 lo4 hiw : ℝ)
           rw [permAct_cOxIdx3_vec6]
           exact c2345 a5 a4 a3 a2 h4.1 h4.2 h3.1 h3.2 h2.1 h2.2 h1.1 h1.2))
     (fun a2 a3 a4 a5 a6 h1 h2 h3 h4 h5 => by
-      simp at h1 h2 h3 h4 h5
+      simp only [Fin.isValue, Finset.mem_insert, Finset.mem_singleton] at h1 h2 h3 h4 h5
       exact hf23456 a2 a3 a4 a5 a6 h1.1 h1.2 h2.1 h2.2 h3.1 h3.2 h4.1 h4.2 h5.1 h5.2)
     y2 y3 y4 y5 y6 (by simpa using ⟨h2l, h2h⟩) (by simpa using ⟨h3l, h3h⟩) (by simpa using ⟨h4l,
       h4h⟩) (by simpa using ⟨h5l, h5h⟩) (by simpa using ⟨h6l, h6h⟩)

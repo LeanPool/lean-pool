@@ -56,8 +56,10 @@ private theorem boxOK_of_check (b : CBox6) (h : checkBoxOK b = true) : BoxOK b :
   simp only [checkBoxOK, Bool.and_eq_true, List.all_eq_true] at h
   refine ⟨by have := ratLeQr_sound (by norm_num) h.1.1; norm_num at this ⊢; exact this,
           by have := qrLeRat_sound (by norm_num) h.1.2; norm_num at this ⊢; exact this,
-    fun i => by have := ratLeQr_sound (by norm_num) (h.2 i (List.mem_finRange i)).1; norm_num at
-      this; exact this,
+    fun i => by
+      have hbound := ratLeQr_sound (by norm_num) (h.2 i (List.mem_finRange i)).1
+      norm_num at hbound
+      exact hbound,
     fun i => qrLeRat_sound (by norm_num) (h.2 i (List.mem_finRange i)).2⟩
 
 private def checkBoxLm (lm : Fin 6 → Bool) (b : CBox6) : Bool :=
@@ -97,7 +99,8 @@ private theorem two_hplus_le_sqrt8 : 2 * hplus ≤ Real.sqrt 8 := by linarith [t
 private theorem two_h0_le_sqrt8 : 2 * h0 ≤ Real.sqrt 8 := by linarith [two_h0_eq, sqrt8_bounds.1]
 
 theorem two_hminus_ge_t18 : (246350884418000923 : ℝ) / 100000000000000000 ≤ 2 * hminus := by
-  have hs_lo : (1.4142135623730950 : ℝ) < Real.sqrt 2 := by rw [Real.lt_sqrt (by norm_num)];
+  have hs_lo : (1.4142135623730950 : ℝ) < Real.sqrt 2 := by
+    rw [Real.lt_sqrt (by norm_num)]
     norm_num
   have hs_hi : Real.sqrt 2 < 1.4142135623730952 := by rw [Real.sqrt_lt' (by norm_num)]; norm_num
   obtain ⟨h12, _, hspec⟩ := mi_hminus_prop
@@ -170,8 +173,9 @@ private theorem restCornerDom_m1 {y1 a2 a3 a4 a5 a6 : ℝ}
     (ha2l : 2 ≤ a2) (ha2h : a2 ≤ 2 * hminus) (ha3l : 2 ≤ a3) (ha3h : a3 ≤ 2 * hminus)
     (ha4l : 2 ≤ a4) (ha4h : a4 ≤ 2 * hminus) (ha5l : 2 ≤ a5) (ha5h : a5 ≤ 2 * hminus)
     (ha6l : 2 ≤ a6) (ha6h : a6 ≤ 2 * hminus) : RestCornerDom (vec6 y1 a2 a3 a4 a5 a6) :=
-  restCornerDom_of_bounds (by simp only [vec6]; linarith [nb17_two_hminus_bounds.1]) (by simp only
-    [vec6]; linarith [two_h0_eq])
+  restCornerDom_of_bounds (by simp only [vec6]; linarith [nb17_two_hminus_bounds.1]) (by
+    simp only [vec6]
+    linarith [two_h0_eq])
     (fun i => by fin_cases i <;> simp only [vec6] <;> constructor <;> linarith [two_le_two_hminus,
       two_h0_le_sqrt8, two_hminus_le_sqrt8])
 
@@ -196,8 +200,9 @@ private theorem ball_step_mono (k : Fin 6) (hk0 : k ≠ 0) (cfg : RestFormulaCfg
     restGamma4BallTarget cfg cBall (Function.update x k lo) ≤ restGamma4BallTarget cfg cBall x := by
   rcases eq_or_lt_of_le hhi with rfl | _
   · rw [show Function.update x k lo = x by rw [← hxk]; simp]
-  · suffices hε : ∀ ε : ℝ, 0 < ε → 0 < restGamma4BallTarget cfg cBall x - restGamma4BallTarget cfg
-    cBall (Function.update x k lo) + ε by
+  · suffices hε : ∀ ε : ℝ, 0 < ε →
+        0 < restGamma4BallTarget cfg cBall x -
+          restGamma4BallTarget cfg cBall (Function.update x k lo) + ε by
       by_contra hlt'; push Not at hlt'; linarith [hε ((restGamma4BallTarget cfg cBall
         (Function.update x k lo) - restGamma4BallTarget cfg cBall x) / 2) (by linarith)]
     intro ε hε; let a := Function.update x k lo
@@ -340,8 +345,11 @@ private theorem partE1_inner_band (b0 : Bool)
       0 < restDerivBallTarget (p 1) cfg (qrToQ ⟨17, 19⟩ : ℝ) z := fun p hp z hz0 hzw => by
     have h := hdH2_box (permAct p z) (hmem_H2 _ (by rcases hp with rfl | rfl | rfl <;> simpa
       [permAct, cOxIdx1, cOxIdx2, cOxIdx3, vec6] using hz0)
-      (fun i hi => by rcases hp with rfl | rfl | rfl <;> fin_cases i <;> first | exact absurd rfl hi
-        | (simpa [permAct, cOxIdx1, cOxIdx2, cOxIdx3, vec6] using hzw _ (by decide))))
+      (fun i hi => by
+        rcases hp with rfl | rfl | rfl <;> fin_cases i <;>
+          first
+          | exact absurd rfl hi
+          | simpa [permAct, cOxIdx1, cOxIdx2, cOxIdx3, vec6] using hzw _ (by decide)))
     rwa [restDerivBallTarget_perm_V4 cfg _ p hp (hlm_p p hp) z] at h
   have hpos_mk : ∀ z : Fin 6 → ℝ, z 0 = y1 → (∀ i, i ≠ 0 → 2 ≤ z i ∧ z i ≤ 103 / 50) → ∀ i, 0 < z i
     := fun z hz0 hzw i =>
@@ -444,9 +452,8 @@ theorem partE1_inner (y1 y2 y3 y4 y5 y6 : ℝ) (h1l : 2 * hminus ≤ y1) (h1h : 
       y6 ≤ 103 / 50) :
     gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun > 0 ∨ norm2hh y1 y2 y3 y4 y5 y6 < (hplus - hminus) ^ 2 := by
   by_cases h1m : y1 ≤ 2 * h0
-  · exact partE1_inner_band true _ Shards.nliRestGLFVCVK4.partE1_m1_dH2_ok _
-    Shards.nliRestGLFVCVK4.partE1_m1_dH4_ok
-      _ Shards.nliRestGLFVCVK4.partE1_m1_1D_ok y1 y2 y3 y4 y5 y6 h1l h1h (by simpa using h1m) h2l
+  · exact partE1_inner_band true _ Shards.nliRestGLFVCVK4.partE1_m1_dH2_ok
+      _ Shards.nliRestGLFVCVK4.partE1_m1_dH4_ok _ Shards.nliRestGLFVCVK4.partE1_m1_1D_ok y1 y2 y3 y4 y5 y6 h1l h1h (by simpa using h1m) h2l
         h2h h3l h3h h4l h4h h5l h5h h6l h6h
   · push Not at h1m
     exact partE1_inner_band false _ Shards.nliRestGLFVCVK4.partE1_m0_dH2_ok _
@@ -464,8 +471,9 @@ private theorem fermat_v4_rad2_face_eval5 (cfg : RestFormulaCfg) (S : Finset (Fi
     (hpin : ∀ i : Fin 6, (i = 1 ∨ i = 2 ∨ i = 4 ∨ i = 5) → i ∉ S → (qrToQ (root.hi i) : ℝ) ≤ 2)
     (hlm_v4 : cfg.lmMask 1 = true ∧ cfg.lmMask 2 = true ∧ cfg.lmMask 4 = true ∧ cfg.lmMask 5 = true)
     (hspecs_ok : ∀ s ∈ specs, (∃ k ∈ S, s = .deriv k cfg) ∨ s = .gamma4 cfg)
-    (hb : BoxOK root) (hlm_root : ∀ s ∈ specs, match s with | .gamma4 cfg' => BoxLmOK cfg' root | _
-      => True) :
+    (hb : BoxOK root) (hlm_root : ∀ s ∈ specs, match s with
+      | .gamma4 cfg' => BoxLmOK cfg' root
+      | _ => True) :
     ∀ x : Fin 6 → ℝ, (tBox root).mem x → RestCornerDom x → (∀ k ∈ S, (if k = 3 then (103 / 50 : ℝ)
       else 2) < x k) →
       (0 < restGamma4F cfg x ∨ (∃ k ∈ S, 0 < restDerivTarget k cfg x) ∨ yOfX rad2X (x 0) (x 1) (x 2)
@@ -572,8 +580,10 @@ private theorem v4_to_canon (S : Finset (Fin 6)) (hS : ∀ k ∈ S, k ≠ 0) :
     by_cases h4 : (4 : Fin 6) ∈ S.erase 3 <;> by_cases h5 : (5 : Fin 6) ∈ S.erase 3 <;>
     ( simp only [h1, h2, h4, h5, ↓reduceIte, Finset.union_empty, Finset.empty_union] at hW
       first | exact Or.inl (by rw [hW]; unfold isCanonWing; decide)
-            | exact Or.inr ⟨cOxIdx1, Or.inl rfl, by rw [himg _ (Or.inl rfl), hW]; unfold
-              isCanonWing; decide⟩
+            | exact Or.inr ⟨cOxIdx1, Or.inl rfl, by
+                rw [himg _ (Or.inl rfl), hW]
+                unfold isCanonWing
+                decide⟩
             | exact Or.inr ⟨cOxIdx2, Or.inr (Or.inl rfl), by rw [himg _ (Or.inr (Or.inl rfl)), hW];
               unfold isCanonWing; decide⟩
             | exact Or.inr ⟨cOxIdx3, Or.inr (Or.inr rfl), by rw [himg _ (Or.inr (Or.inr rfl)), hW];
@@ -606,7 +616,8 @@ private theorem v4_fermat_cascade_5_rad2_y4 (cfg : RestFormulaCfg) (y1 : ℝ) (h
       two_le_two_hminus⟩
   have hdom_box : ∀ {S : Finset (Fin 6)} {z : Fin 6 → ℝ}, inBoxE2 y1 S z → RestCornerDom z := fun
     {S} {z} hz =>
-    restCornerDom_of_bounds (by rw [hz.1]; linarith [nb17_two_hminus_bounds.1]) (by rw [hz.1];
+    restCornerDom_of_bounds (by rw [hz.1]; linarith [nb17_two_hminus_bounds.1]) (by
+      rw [hz.1]
       linarith [two_h0_eq]) fun i => by
       by_cases hi : i = 0; · subst hi; rw [hz.1]; exact ⟨by linarith [two_le_two_hminus], by
         linarith [two_h0_le_sqrt8]⟩
@@ -736,8 +747,9 @@ private theorem partE2_m1_y4ge206 (y1 y2 y3 y4 y5 y6 : ℝ) (h1l : 2 * hminus �
       · simp only [tBox, e2FaceBox, vec6, hhml, hh0, hx.1]; exact ⟨by linarith [two_hminus_lo_rat],
         by linarith [two_h0_rat]⟩
       · have hxi := hx.2 1 (by decide); simp only [loE2, Fin.reduceEq, ↓reduceIte, hm1] at hxi
-        cases s1 <;> simp only [tBox, e2FaceBox, vec6, h2, hhmh, Bool.false_eq_true, ↓reduceIte] at
-          hxi ⊢ <;> exact ⟨hxi.1, by linarith [two_hminus_hi_rat]⟩
+        cases s1 <;>
+          simp only [tBox, e2FaceBox, vec6, h2, hhmh, Bool.false_eq_true, ↓reduceIte] at hxi ⊢ <;>
+          exact ⟨hxi.1, by linarith [two_hminus_hi_rat]⟩
       · have hxi := hx.2 2 (by decide); simp only [loE2, Fin.reduceEq, ↓reduceIte, hm2] at hxi
         cases s2 <;> simp only [tBox, e2FaceBox, vec6, h2, hhmh, Bool.false_eq_true, ↓reduceIte] at
           hxi ⊢ <;> exact ⟨hxi.1, by linarith [two_hminus_hi_rat]⟩
@@ -836,15 +848,21 @@ private theorem pin_axis_rad2 (k : Fin 6) (x : Fin 6 → ℝ) (lo : ℝ) (hlo : 
   let cfg := cfgG true true true true true true; let a := Function.update x k lo
   have hEq : ∀ z : Fin 6 → ℝ, (∀ i, a i ≤ z i ∧ z i ≤ x i) → z = Function.update x k (z k) ∧ lo ≤ z
     k ∧ z k ≤ x k := fun z hz =>
-    ⟨funext fun i => if h : i = k then by subst h; simp
-        else by have hi' := hz i; simp only [a, Function.update_of_ne h] at hi' ⊢; exact le_antisymm
-          hi'.2 hi'.1,
-     by simpa [a] using (hz k).1, (hz k).2⟩
+    ⟨funext fun i => by
+        by_cases h : i = k
+        · subst h
+          simp
+        · have hi' := hz i
+          simp only [a, Function.update_of_ne h] at hi' ⊢
+          exact le_antisymm hi'.2 hi'.1,
+      by simpa [a] using (hz k).1, (hz k).2⟩
   have hres := pos_of_downward_fermat_left (F := restGamma4F cfg) (G := fun z => yOfX rad2X (z 0) (z
     1) (z 2) (z 3) (z 4) (z 5) > 2) (a := a) (b := x) (S := {k})
     (restGamma4F_continuousOn cfg (S := Set.pi Set.univ fun i => Set.Icc (a i) (x i))
-      (fun z hz i => by obtain ⟨heq, h1, h2⟩ := hEq z fun j => hz j (Set.mem_univ j); have hdm :
-        RestCornerDom z := heq ▸ hdom (z k) h1 h2; linarith [(hdm.2.2.1 i).1])
+      (fun z hz i => by
+        obtain ⟨heq, h1, h2⟩ := hEq z fun j => hz j (Set.mem_univ j)
+        have hdm : RestCornerDom z := heq ▸ hdom (z k) h1 h2
+        linarith [(hdm.2.2.1 i).1])
       (fun z hz => let ⟨heq, h1, h2⟩ := hEq z fun j => hz j (Set.mem_univ j); heq ▸ (hdom (z k) h1
         h2).2.2.2))
     (fun y z hyz hyb _ hGz =>
@@ -884,7 +902,7 @@ private theorem deriv_rad2_of_box (k : Fin 6) (sym : SymGroupKind) (box : CBox6)
     (fun _ => restBoxDom_of_rat hb.1 hb.2.2.1) (tBox_pos_of_ge2 hb.2.2.1) (tBox_del_of_wide8001 hb.1
       hb.2.1 hb.2.2.1 hb.2.2.2) hsym z hz (fun _ => hdom)
   rcases h with ⟨F, hFm, hFp⟩ | ⟨cg, hcg, hcgp⟩ | ⟨_, ho, _⟩
-  · simp at hFm; subst hFm; exact Or.inl hFp
+  · simp only [List.mem_cons, List.not_mem_nil] at hFm; subst hFm; exact Or.inl hFp
   · simp at hcg; subst hcg; exact Or.inr hcgp
   · cases ho
 
@@ -903,10 +921,13 @@ private theorem partE2_m1_pin_y4_to_2 (y1 y2 y3 y4 y5 y6 : ℝ) (h1l : 2 * hminu
       have hlm_p : ∀ i, cfg.lmMask (p i) = cfg.lmMask i := fun i => by rcases hp with rfl | rfl |
         rfl <;> fin_cases i <;> rfl
       rcases hz with ⟨F, hFm, hFp⟩ | ⟨cg, hcg, hcgp⟩ | ⟨_, ho, _⟩
-      · simp at hFm; subst hFm; rw [restDerivTarget_perm_V4_all 3 cfg p hp hlm_p z, hp3] at hFp;
+      · simp only [List.mem_cons, List.not_mem_nil] at hFm; subst hFm; rw [restDerivTarget_perm_V4_all 3 cfg p hp hlm_p z, hp3] at hFp;
         exact Or.inl ⟨_, List.mem_singleton.mpr rfl, hFp⟩
-      · simp at hcg; subst hcg; exact Or.inr (Or.inl ⟨.rad2Gt2, List.mem_singleton.mpr rfl, by dsimp
-        only [cornerGuardProp] at hcgp ⊢; rwa [(v4_perm_invariants p hp z).2.1] at hcgp⟩)
+      · simp only [List.mem_singleton] at hcg
+        subst hcg
+        exact Or.inr (Or.inl ⟨.rad2Gt2, List.mem_singleton.mpr rfl, by
+          dsimp only [cornerGuardProp] at hcgp ⊢
+          rwa [(v4_perm_invariants p hp z).2.1] at hcgp⟩)
       · cases ho
     exact ⟨hp cOxIdx1 (Or.inl rfl), hp cOxIdx2 (Or.inr (Or.inl rfl)), hp cOxIdx3 (Or.inr (Or.inr
       rfl))⟩
@@ -916,8 +937,13 @@ private theorem partE2_m1_pin_y4_to_2 (y1 y2 y3 y4 y5 y6 : ℝ) (h1l : 2 * hminu
   simpa [vec6] using pin_axis_rad2 3 (vec6 y1 y2 y3 y4 y5 y6) 2 h4l h1h (by decide)
     (fun t htl hth => by simp only [vec6] at hth; rw [hupd t]; exact restCornerDom_m1 h1l h1h h2l
       h2h h3l h3h htl (by linarith [nb17_two_hminus_bounds.1]) h5l h5h h6l h6h)
-    (fun t _ hth i hi => by simp only [vec6] at hth; rw [hupd t]; fin_cases i <;> first | exact
-      absurd rfl hi | (simp only [vec6]; linarith [nb17_two_hminus_bounds.1]))
+    (fun t _ hth i hi => by
+      simp only [vec6] at hth
+      rw [hupd t]
+      fin_cases i <;>
+        first
+        | exact absurd rfl hi
+        | simp only [vec6]; linarith [nb17_two_hminus_bounds.1])
     (fun t htl hth => by
       simp only [vec6] at hth; rw [hupd t]
       exact deriv_rad2_of_box 3 .v4 _ _ Shards.nliRestGLFVCVK4.partE2_m1_d4_206_ok hb hsym _
@@ -948,11 +974,18 @@ private theorem partE2_m1_5D_pin_y2 (y1 lo2 y2 y3 y5 y6 : ℝ) (h1l : 2 * hminus
     funext fun i => by fin_cases i <;> simp [vec6, Function.update]
   have hb : BoxOK Shards.nliRestGLFVCVK4.partE2_m1_5D_d2_box := boxOK_of_check _ (by decide)
   simpa [vec6] using pin_axis_rad2 1 (vec6 y1 y2 y3 2 y5 y6) lo2 h2l h1h (by decide)
-    (fun t htl hth => by simp only [vec6] at hth; rw [hupd t]; exact restCornerDom_m1 h1l h1h (by
-      linarith) (by linarith [nb17_two_hminus_bounds.1]) h3l h3h le_rfl two_le_two_hminus h5l h5h
-      h6l h6h)
-    (fun t _ hth i hi => by simp only [vec6] at hth; rw [hupd t]; fin_cases i <;> first | exact
-      absurd rfl hi | (simp only [vec6]; linarith [nb17_two_hminus_bounds.1]))
+    (fun t htl hth => by
+      simp only [vec6] at hth
+      rw [hupd t]
+      exact restCornerDom_m1 h1l h1h (by linarith) (by linarith [nb17_two_hminus_bounds.1])
+        h3l h3h le_rfl two_le_two_hminus h5l h5h h6l h6h)
+    (fun t _ hth i hi => by
+      simp only [vec6] at hth
+      rw [hupd t]
+      fin_cases i <;>
+        first
+        | exact absurd rfl hi
+        | simp only [vec6]; linarith [nb17_two_hminus_bounds.1])
     (fun t htl hth => by
       simp only [vec6] at hth; rw [hupd t]
       exact deriv_rad2_of_box 1 .id _ _ Shards.nliRestGLFVCVK4.partE2_m1_5D_d2_ok hb trivial _
@@ -1037,7 +1070,7 @@ private theorem partE2_m1_y4eq2_all_le_228 (y1 y2 y3 y5 y6 : ℝ) (h1l : 2 * hmi
         norm_num; norm_num])
     (fun hc => absurd rfl hc)
   rcases h with ⟨F, hFm, hFp⟩ | ⟨_, hc, _⟩ | ⟨_, ho, _⟩
-  · simp at hFm; subst hFm; rw [cfgG_eq] at hFp; simpa [vec6] using hFp
+  · simp only [List.mem_cons, List.not_mem_nil] at hFm; subst hFm; rw [cfgG_eq] at hFp; simpa [vec6] using hFp
   · cases hc
   · cases ho
 
@@ -1080,7 +1113,7 @@ private theorem eval_e2ShardBox (s1 s2 s4 s5 : Bool) (sym : SymGroupKind) (t : R
   have hbnd : ∀ {s : Bool} {a : ℝ}, (if s then 57 / 25 ≤ a ∧ a ≤ 2 * hminus else a = 2) → 2 ≤ a ∧ a
     ≤ 2 * hminus := fun {s} {a} h => by
     cases s
-    · simp at h; subst h; exact ⟨le_rfl, two_le_two_hminus⟩
+    · simp only [List.mem_singleton] at h; subst h; exact ⟨le_rfl, two_le_two_hminus⟩
     · simp at h; exact ⟨by linarith, h.2⟩
   have h := eval_gamma4_sym_rad2_analytic (cfgG true true true true true true) sym (e2ShardBox s1 s2
     s4 s5) t hok hokB hlmB
@@ -1097,13 +1130,15 @@ private theorem partE2_m1_y4eq2_any_ge_228 (y1 y2 y3 y5 y6 : ℝ) (h1l : 2 * hmi
   let okA (a : ℝ) := a = 2 ∨ (57 / 25 ≤ a ∧ a ≤ 2 * hminus)
   suffices hred : ∀ a2 a3 a5 a6 : ℝ, okA a2 → okA a3 → okA a5 → okA a6 →
       (57 / 25 ≤ a2 ∨ 57 / 25 ≤ a3 ∨ 57 / 25 ≤ a5 ∨ 57 / 25 ≤ a6) → GoalE2 y1 a2 a3 2 a5 a6 by
-    have hbnd : ∀ {a : ℝ}, okA a → 2 ≤ a ∧ a ≤ 2 * hminus := fun {a} h => h.elim (fun e => by rw
-      [e]; exact ⟨le_rfl, two_le_two_hminus⟩) (fun h => ⟨by linarith, h.2⟩)
+    have hbnd : ∀ {a : ℝ}, okA a → 2 ≤ a ∧ a ≤ 2 * hminus := fun {a} h => h.elim (fun e => by
+      rw [e]
+      exact ⟨le_rfl, two_le_two_hminus⟩) (fun h => ⟨by linarith, h.2⟩)
     have step6 : ∀ a2 a3 a5, okA a2 → okA a3 → okA a5 → (57 / 25 ≤ a2 ∨ 57 / 25 ≤ a3 ∨ 57 / 25 ≤ a5
       ∨ 57 / 25 ≤ y6) → GoalE2 y1 a2 a3 2 a5 y6 := fun a2 a3 a5 ha2 ha3 ha5 hb => by
       by_cases h6 : 57 / 25 ≤ y6; · exact hred a2 a3 a5 y6 ha2 ha3 ha5 (Or.inr ⟨h6, h6h⟩) hb
-      · push Not at h6; exact partE2_m1_5D_pin_y6 y1 a2 a3 a5 y6 h1l h1h (hbnd ha2).1 (hbnd ha2).2
-        (hbnd ha3).1 (hbnd ha3).2 (hbnd ha5).1 (hbnd ha5).2 h6l (le_of_lt h6)
+      · push Not at h6
+        exact partE2_m1_5D_pin_y6 y1 a2 a3 a5 y6 h1l h1h (hbnd ha2).1 (hbnd ha2).2
+          (hbnd ha3).1 (hbnd ha3).2 (hbnd ha5).1 (hbnd ha5).2 h6l (le_of_lt h6)
           (hred a2 a3 a5 2 ha2 ha3 ha5 (Or.inl rfl) (by rcases hb with h | h | h | h; exact Or.inl
             h; exact Or.inr (Or.inl h); exact Or.inr (Or.inr (Or.inl h)); linarith))
     have step5 : ∀ a2 a3, okA a2 → okA a3 → (57 / 25 ≤ a2 ∨ 57 / 25 ≤ a3 ∨ 57 / 25 ≤ y5 ∨ 57 / 25 ≤
@@ -1183,9 +1218,10 @@ private theorem partE2_outer_m1 (y1 y2 y3 y4 y5 y6 : ℝ) (h1l : 2 * hminus ≤ 
       rcases hout with h2g | h3g | h4g | h5g | h6g
       · exact partE2_m1_y4eq2_all_le_228 y1 y2 y3 y5 y6 h1l h1h h2g (le_of_lt hbig.1) h3l (le_of_lt
         hbig.2.1) h5l (le_of_lt hbig.2.2.1) h6l (le_of_lt hbig.2.2.2)
-      · exact gamma4_rad2_V4_goal cOxIdx1 (Or.inl rfl) (vec6 y1 y2 y3 2 y5 y6) (by simpa [permAct,
-        cOxIdx1, vec6] using partE2_m1_y4eq2_all_le_228 y1 y3 y2 y6 y5 h1l h1h h3g (le_of_lt
-        hbig.2.1) h2l (le_of_lt hbig.1) h6l (le_of_lt hbig.2.2.2) h5l (le_of_lt hbig.2.2.1))
+      · exact gamma4_rad2_V4_goal cOxIdx1 (Or.inl rfl) (vec6 y1 y2 y3 2 y5 y6) (by
+          simpa [permAct, cOxIdx1, vec6] using
+            partE2_m1_y4eq2_all_le_228 y1 y3 y2 y6 y5 h1l h1h h3g (le_of_lt hbig.2.1)
+              h2l (le_of_lt hbig.1) h6l (le_of_lt hbig.2.2.2) h5l (le_of_lt hbig.2.2.1))
       · linarith
       · exact gamma4_rad2_V4_goal cOxIdx2 (Or.inr (Or.inl rfl)) (vec6 y1 y2 y3 2 y5 y6) (by simpa
         [permAct, cOxIdx2, vec6] using partE2_m1_y4eq2_all_le_228 y1 y5 y6 y2 y3 h1l h1h h5g
@@ -1211,8 +1247,9 @@ theorem partE2_outer (y1 y2 y3 y4 y5 y6 : ℝ) (h1l : 2 * hminus ≤ y1) (h1h : 
       h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h))
     · right; exact rad2Gt2_downward (y := vec6 y1 y2 y3 y4 y5 y6) (z := vec6 (2 * h0) y2 y3 y4 y5
       y6)
-        (restCornerDom_of_bounds (by simp only [vec6]; linarith [nb17_two_hminus_bounds.1]) (by simp
-          only [vec6]; linarith [two_hplus_eq])
+        (restCornerDom_of_bounds (by simp only [vec6]; linarith [nb17_two_hminus_bounds.1]) (by
+          simp only [vec6]
+          linarith [two_hplus_eq])
           (fun i => by fin_cases i <;> simp only [vec6] <;> constructor <;> linarith
             [two_le_two_hminus, two_hplus_le_sqrt8, two_hminus_le_sqrt8]))
         (restCornerDom_m1 (le_of_lt two_hminus_lt_two_h0) le_rfl h2l h2h h3l h3h h4l h4h h5l h5h h6l

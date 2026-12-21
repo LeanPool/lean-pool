@@ -65,8 +65,10 @@ private theorem checkBoxWide_sound {b : CBox6} {hiN : Int} {hiD : Nat} (hD : 0 <
   simp only [checkBoxWide, Bool.and_eq_true, List.all_eq_true] at h
   exact ⟨by have := ratLeQr_sound (by norm_num) h.1.1; norm_num at this; linarith,
          by have := qrLeRat_sound (by norm_num) h.1.2; norm_num at this; linarith,
-         fun i => by have := ratLeQr_sound (by norm_num) (h.2 i (List.mem_finRange i)).1; norm_num
-           at this; linarith,
+         fun i => by
+           have hbound := ratLeQr_sound (by norm_num) (h.2 i (List.mem_finRange i)).1
+           norm_num at hbound
+           linarith,
          fun i => qrLeRat_sound hD (h.2 i (List.mem_finRange i)).2⟩
 
 private def checkBoxLm (lm : Fin 6 → Bool) (b : CBox6) : Bool :=
@@ -102,8 +104,8 @@ private theorem vec6_eq_of_pin {k : Fin 6} {a b y : Fin 6 → ℝ}
     y = Function.update a k (y k) := by
   funext i; by_cases hik : i = k
   · subst hik; simp
-  · simp only [Function.update_of_ne hik]; exact le_antisymm ((hy i).2.trans_eq (hfix i hik).symm)
-    (hy i).1
+  · simp only [Function.update_of_ne hik]
+    exact le_antisymm ((hy i).2.trans_eq (hfix i hik).symm) (hy i).1
 
 /-! ## 6. `nliRestQITNPEA2134082733` -/
 
@@ -173,8 +175,10 @@ theorem nliRestQITNPEA2134082733 : bank_QITNPEA2134082733 := by
         have hc := hpinC i (List.mem_finRange i)
         have hbw' : ((i == 1 || i == 2 || i == 4 || i == 5) && !decide (i ∈ S)) = true := by
           rcases hi with rfl | rfl | rfl | rfl <;> simp [hni]
-        simp only [hbw', ↓reduceIte] at hc; have := qrLeRat_sound (by norm_num) hc; norm_num at
-          this; linarith
+        simp only [hbw', ↓reduceIte] at hc
+        have hbound := qrLeRat_sound (by norm_num) hc
+        norm_num at hbound
+        linarith
       have hbd : ∀ {v : ℝ} {i : Fin 6}, (if i ∈ S then 2 < v ∧ v ≤ 2 * hminus else v = 2) →
           2 ≤ v ∧ v ≤ 2 * hminus ∧ ((2 : Int) : ℝ) / (1 : Nat) ≤ v ∧
           v ≤ ((if i ∈ S then (15397 : Int) else 2 : Int) : ℝ) / ((if i ∈ S then (6250 : Nat) else 1
@@ -536,12 +540,14 @@ theorem nliRestBIXPCGW7274157868a : bank_BIXPCGW7274157868a := by
         5000000000000) (x := vec6 y1 y2 y3 y4 y5 y6)
         (by norm_num) (by linarith [Real.pi_gt_three]) cos_23_le_thr (by simp only [vec6]; linarith
           [nb17_two_hminus_bounds.1]) hdpos
-        (upsX_pos_of_tri (by simp only [vec6]; linarith [nb17_two_hminus_bounds.1]) (by simpa
-          [vec6]) (by simpa [vec6]) (by simp only [vec6]; linarith [two_h0_eq]) (by simp only
-          [vec6]; linarith [two_hminus_hi_rat]) (by simp only [vec6]; linarith [two_hminus_hi_rat]))
-        (upsX_pos_of_tri (by simp only [vec6]; linarith [nb17_two_hminus_bounds.1]) (by simpa
-          [vec6]) (by simpa [vec6]) (by simp only [vec6]; linarith [two_h0_eq]) (by simp only
-          [vec6]; linarith [two_hminus_hi_rat]) (by simp only [vec6]; linarith [two_hminus_hi_rat]))
+        (upsX_pos_of_tri (by simp only [vec6]; linarith [nb17_two_hminus_bounds.1]) (by simpa only [vec6]) (by simpa only [vec6])
+          (by simp only [vec6]; linarith [two_h0_eq])
+          (by simp only [vec6]; linarith [two_hminus_hi_rat])
+          (by simp only [vec6]; linarith [two_hminus_hi_rat]))
+        (upsX_pos_of_tri (by simp only [vec6]; linarith [nb17_two_hminus_bounds.1]) (by simpa only [vec6]) (by simpa only [vec6])
+          (by simp only [vec6]; linarith [two_h0_eq])
+          (by simp only [vec6]; linarith [two_hminus_hi_rat])
+          (by simp only [vec6]; linarith [two_hminus_hi_rat]))
           hFp'
       simpa only [vec6] using hres
     · cases hc
@@ -804,10 +810,10 @@ theorem nliRestZTGIJCF4_0_1_0_0 : bank_ZTGIJCF4_0_1_0_0 := by
     with hA | hrad
   · have hg4pos : gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun > 0 ∨ yOfX rad2X y1 y2 y3 y4 y5 y6 > 2 := by
       by_cases hy4 : y4 ≤ 2 * hplus
-      · rcases Kepler.Nli.Masters.RM2_RestHQB0.nliRestGLFVCVK4a8328676778_proved y1 y2 y3 y4 y5 y6
-        h1l h1h h2l h2h h3l h3h h4l hy4 h5l h5h h6l h6h with h1 | hr1
-        · rcases Kepler.Nli.Masters.RM2_RestHQB0.nliRestGLFVCVK4a8328676778_proved y4 y2 y6 y1 y5 y3
-          h4l hy4 h2l h2h h6l h6h h1l h1h h5l h5h h3l h3h with h2 | hr2
+      · rcases Kepler.Nli.Masters.RM2_RestHQB0.nliRestGLFVCVK4a8328676778_proved
+          y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l hy4 h5l h5h h6l h6h with h1 | hr1
+        · rcases Kepler.Nli.Masters.RM2_RestHQB0.nliRestGLFVCVK4a8328676778_proved
+            y4 y2 y6 y1 y5 y3 h4l hy4 h2l h2h h6l h6h h1l h1h h5l h5h h3l h3h with h2 | hr2
           · rw [gamma4fgcy_s4Swap14, betaBumpForceY_s4Swap14] at h2; exact Or.inl (by linarith)
           · rw [rad2X_s4Swap14] at hr2; exact Or.inr hr2
         · exact Or.inr hr1

@@ -528,7 +528,9 @@ theorem close_cube3_z2_band_a56 (cfg : RestFormulaCfg)
       2 ≤ x ax3 → x ax3 ≤ 2 * hminus →
       0 < restGamma4F cfg x ∨ yOfX rad2X (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) > 2 := by
   have hp_v4 : p = cOxIdx1 ∨ p = cOxIdx2 ∨ p = cOxIdx3 := by
-    rcases hp_sym with ⟨_, rfl⟩ | ⟨_, rfl⟩; exact Or.inl rfl; exact Or.inr (Or.inl rfl)
+    rcases hp_sym with ⟨_, rfl⟩ | ⟨_, rfl⟩
+    · exact Or.inl rfl
+    · exact Or.inr (Or.inl rfl)
   have hp_invol : ∀ i : Fin 6, p (p i) = i := fun i => by rcases hp_sym with ⟨_, rfl⟩ | ⟨_, rfl⟩ <;>
     fin_cases i <;> rfl
   have hp_ne_ax : ∀ i : Fin 6, i ≠ ax1 → i ≠ ax2 → i ≠ ax3 → p i ≠ ax1 ∧ p i ≠ ax2 ∧ p i ≠ ax3 :=
@@ -561,8 +563,10 @@ theorem close_cube3_z2_band_a56 (cfg : RestFormulaCfg)
       (cube3_dom_pt hdom_all hfix (by linarith) (by linarith [two_le_two_hminus]) (by linarith) (by
         linarith [two_le_two_hminus]) (by linarith) (by linarith [two_le_two_hminus])))
     (fun x hfix h1l h1h h2 h3 => by
-      have hr := hev {ax2} s010 b010 t010 ok010 (fun k hk _ => by simp only [Finset.mem_singleton] at hk; subst hk; rwa
-        [hp_ax.2.1]) hs010 hb010 hlm010
+      have hr := hev {ax2} s010 b010 t010 ok010 (fun k hk _ => by
+          simp only [Finset.mem_singleton] at hk
+          subst hk
+          rwa [hp_ax.2.1]) hs010 hb010 hlm010
         (permAct p x)
         (hsub010 (permAct p x) (fun i hi1 hi2 hi3 => Or.inr (by
           have hn := hp_ne_ax i hi1 hi2 hi3
@@ -573,7 +577,12 @@ theorem close_cube3_z2_band_a56 (cfg : RestFormulaCfg)
             h3))
         (v4_dom_perm hp_v4 (cube3_dom_pt hdom_all hfix h1l.le h1h (by linarith) (by linarith
           [two_le_two_hminus]) (by linarith) (by linarith [two_le_two_hminus])))
-        (fun k hk => by simp only [Finset.mem_singleton] at hk; subst hk; unfold permAct; rw [hp_ax.2.1]; exact h1l)
+        (fun k hk => by
+          simp only [Finset.mem_singleton] at hk
+          subst hk
+          unfold permAct
+          rw [hp_ax.2.1]
+          exact h1l)
       rcases hr with hF | ⟨k, hk, hD⟩ | hR
       · rw [restGamma4F_perm_V4 cfg p hp_v4 x] at hF; exact Or.inl hF
       · simp only [Finset.mem_singleton] at hk
@@ -582,13 +591,20 @@ theorem close_cube3_z2_band_a56 (cfg : RestFormulaCfg)
         exact Or.inr (Or.inl hD)
       · rw [(v4_perm_invariants p hp_v4 x).2.1] at hR; exact Or.inr (Or.inr hR))
     (fun x hfix h1 h2l h2h h3 => h1s <| hev {ax2} s010 b010 t010 ok010
-      (fun k hk _ => by simp only [Finset.mem_singleton] at hk; subst hk; rwa [hp_ax.2.1]) hs010 hb010 hlm010 x
+      (fun k hk _ => by
+        simp only [Finset.mem_singleton] at hk
+        subst hk
+        rwa [hp_ax.2.1]) hs010 hb010 hlm010 x
       (hsub010 x (fun i hi1 hi2 hi3 => Or.inl (hfix i hi1 hi2 hi3)) h1 h2l.le h2h h3)
       (cube3_dom_pt hdom_all hfix (by linarith) (by linarith [two_le_two_hminus]) h2l.le h2h (by
         linarith) (by linarith [two_le_two_hminus]))
       (fun k hk => by simp only [Finset.mem_singleton] at hk; subst hk; exact h2l))
     (fun x hfix h1 h2 h3l h3h => h1s <| hev {ax3} s001 b001 t001 ok001
-      (fun k hk hnk => by simp only [Finset.mem_singleton] at hk; subst hk; rw [hp_ax.2.2] at hnk; exact absurd (by simp) hnk)
+      (fun k hk hnk => by
+        simp only [Finset.mem_singleton] at hk
+        subst hk
+        rw [hp_ax.2.2] at hnk
+        exact absurd (by simp) hnk)
         hs001 hb001 hlm001 x
       (hsub001 x hfix h1 h2 h3l.le h3h)
       (cube3_dom_pt hdom_all hfix (by linarith) (by linarith [two_le_two_hminus]) (by linarith) (by
@@ -659,10 +675,12 @@ theorem close_cube3_z2_band_a56 (cfg : RestFormulaCfg)
         simp only [Finset.mem_insert, Finset.mem_singleton] at hk
         rcases hk with rfl | rfl <;> assumption))
     (fun x hfix h1l h1h h2l h2h h3l h3h => hev {ax1, ax2, ax3} s111 b111 t111 ok111
-      (fun k hk hnk => by simp only [Finset.mem_insert, Finset.mem_singleton] at hk; rcases hk with rfl | rfl | rfl
-                          · rw [hp_ax.1] at hnk; exact absurd (by simp) hnk
-                          · rw [hp_ax.2.1] at hnk; exact absurd (by simp) hnk
-                          · rw [hp_ax.2.2] at hnk; exact absurd (by simp) hnk)
+      (fun k hk hnk => by
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+        rcases hk with rfl | rfl | rfl
+        · rw [hp_ax.1] at hnk; exact absurd (by simp) hnk
+        · rw [hp_ax.2.1] at hnk; exact absurd (by simp) hnk
+        · rw [hp_ax.2.2] at hnk; exact absurd (by simp) hnk)
       hs111 hb111 hlm111 x (hsub111 x hfix h1l.le h1h h2l.le h2h h3l.le h3h)
       (cube3_dom_pt hdom_all hfix h1l.le h1h h2l.le h2h h3l.le h3h)
       (fun k hk => by
@@ -794,7 +812,8 @@ private theorem qitnpea_band : ∀ (b0 b2 b3 : Bool) (a1 a2 a3 a4 a5 a6 : ℝ),
       fin_cases i <;> simp only [vec6] <;> first | exact ha1_r | exact ha3_r | exact ha4_r |
         norm_num)
     (hdom_mk 2 2 2 le_rfl two_le_two_hminus le_rfl two_le_two_hminus le_rfl two_le_two_hminus)
-  have h6 := pin_one_id_a56 cfg 5 rfl [.deriv 5 cfg] b_d6 t_d6 ok6 (fun _ hs => Or.inl (List.mem_singleton.mp hs))
+  have h6 := pin_one_id_a56 cfg 5 rfl [.deriv 5 cfg] b_d6 t_d6 ok6
+    (fun _ hs => Or.inl (List.mem_singleton.mp hs))
     (boxOK_of_check hb6') (boxLmOK_of_check hlm6) (vec6 a1 2 a3 a4 2 a6) ⟨ha6l, ha6h⟩
     (fun v hvl hvh => by
       rw [upd_vec6_5]
@@ -810,7 +829,8 @@ private theorem qitnpea_band : ∀ (b0 b2 b3 : Bool) (a1 a2 a3 a4 a5 a6 : ℝ),
         fin_cases i <;> simp only [vec6] <;> first | exact ha1_r | exact ha3_r | exact ha4_r |
           exact ⟨by norm_num; linarith, by push_cast; linarith [two_hminus_hi_rat]⟩ | norm_num)
     (by rw [upd_vec6_5]; exact h3)
-  have h5 := pin_one_id_a56 cfg 4 rfl [.deriv 4 cfg] b_d5 t_d5 ok5 (fun _ hs => Or.inl (List.mem_singleton.mp hs))
+  have h5 := pin_one_id_a56 cfg 4 rfl [.deriv 4 cfg] b_d5 t_d5 ok5
+    (fun _ hs => Or.inl (List.mem_singleton.mp hs))
     (boxOK_of_check hb5') (boxLmOK_of_check hlm5) (vec6 a1 2 a3 a4 a5 a6) ⟨ha5l, ha5h⟩
     (fun v hvl hvh => by
       rw [upd_vec6_4]
@@ -855,7 +875,8 @@ theorem nliRestQITNPEA1_1_1 : bank_QITNPEA1_1_1 := by
       gamma4fgcy a1 a2 a3 a4 a5 a6 lmfun / (1 + 1 + 1) > 0.0057 ∨ yOfX rad2X a1 a2 a3 a4 a5 a6 > 2
         :=
     fun a1 a2 a3 a4 a5 a6 ha1l ha1h ha3l ha3h ha4l ha4h ha2l ha2h ha5l ha5h ha6l ha6h =>
-      qitnpea_band true true false a1 a2 a3 a4 a5 a6 ⟨ha1l, ha1h⟩ ⟨ha3l, ha3h⟩ ⟨ha4l, ha4h⟩ ha2l ha2h ha5l
+      qitnpea_band true true false a1 a2 a3 a4 a5 a6
+        ⟨ha1l, ha1h⟩ ⟨ha3l, ha3h⟩ ⟨ha4l, ha4h⟩ ha2l ha2h ha5l
         ha5h ha6l ha6h
         b110_d2F_box b110_d2F_tree b110_d5F_box b110_d5F_tree b110_d6F_box b110_d6F_tree
           b110_3D_F_box b110_3D_F_tree
@@ -869,7 +890,8 @@ theorem nliRestQITNPEA1_1_1 : bank_QITNPEA1_1_1 := by
       gamma4fgcy a1 a2 a3 a4 a5 a6 lmfun / (1 + 1 + 1) > 0.0057 ∨ yOfX rad2X a1 a2 a3 a4 a5 a6 > 2
         :=
     fun a1 a2 a3 a4 a5 a6 ha1l ha1h ha3l ha3h ha4l ha4h ha2l ha2h ha5l ha5h ha6l ha6h =>
-      qitnpea_band true false false a1 a2 a3 a4 a5 a6 ⟨ha1l, ha1h⟩ ⟨ha3l, ha3h⟩ ⟨ha4l, ha4h⟩ ha2l ha2h ha5l
+      qitnpea_band true false false a1 a2 a3 a4 a5 a6
+        ⟨ha1l, ha1h⟩ ⟨ha3l, ha3h⟩ ⟨ha4l, ha4h⟩ ha2l ha2h ha5l
         ha5h ha6l ha6h
         b100_d2F_box b100_d2F_tree b100_d5F_box b100_d5F_tree b100_d6F_box b100_d6F_tree
           b100_3D_F_box b100_3D_F_tree
@@ -890,8 +912,8 @@ theorem nliRestQITNPEA1_1_1 : bank_QITNPEA1_1_1 := by
           (by decide) (by decide) (by decide) (by decide)
       · exact hb110 y1 y2 y3 y4 y5 y6 h1l hy1 h3l hy3 (le_of_not_ge hy4) h4h h2l h2h h5l h5h h6l h6h
     · by_cases hy4 : y4 ≤ 2 * h0
-      · exact qitnpea_band true false true y1 y2 y3 y4 y5 y6 ⟨h1l, hy1⟩ ⟨le_of_not_ge hy3, h3h⟩ ⟨h4l, hy4⟩
-          h2l h2h h5l h5h h6l h6h
+      · exact qitnpea_band true false true y1 y2 y3 y4 y5 y6
+          ⟨h1l, hy1⟩ ⟨le_of_not_ge hy3, h3h⟩ ⟨h4l, hy4⟩ h2l h2h h5l h5h h6l h6h
           b101_d2F_box b101_d2F_tree b101_d5F_box b101_d5F_tree b101_d6F_box b101_d6F_tree
             b101_3D_F_box b101_3D_F_tree
           b101_d2F_ok b101_d5F_ok b101_d6F_ok b101_3D_F_ok
@@ -917,8 +939,9 @@ theorem nliRestQITNPEA1_1_1 : bank_QITNPEA1_1_1 := by
       · have hr := hb100 y4 y5 y3 y1 y2 y6 h4l hy4 (le_of_not_ge hy3) h3h (le_of_not_ge hy1) h1h h5l
             h5h h2l h2h h6l h6h
         rwa [gamma4fgcy_s4Swap14b, rad2X_s4Swap14b] at hr
-      · exact qitnpea_band false false false y1 y2 y3 y4 y5 y6 ⟨le_of_not_ge hy1, h1h⟩ ⟨le_of_not_ge hy3,
-          h3h⟩ ⟨le_of_not_ge hy4, h4h⟩ h2l h2h h5l h5h h6l h6h
+      · exact qitnpea_band false false false y1 y2 y3 y4 y5 y6
+          ⟨le_of_not_ge hy1, h1h⟩ ⟨le_of_not_ge hy3, h3h⟩ ⟨le_of_not_ge hy4, h4h⟩
+          h2l h2h h5l h5h h6l h6h
           b000_d2F_box b000_d2F_tree b000_d5F_box b000_d5F_tree b000_d6F_box b000_d6F_tree
             b000_3D_F_box b000_3D_F_tree
           b000_d2F_ok b000_d5F_ok b000_d6F_ok b000_3D_F_ok

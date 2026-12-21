@@ -46,7 +46,8 @@ private theorem uy2_54_slot1_y6le235 {y1 y2 y3 y4 y5 y6 : ℝ}
   have hcl : (qrToQ cLin_R3_7863_y4_3_5d_y6le235 : ℝ) = -(19 / 50 : ℝ) := by
     dsimp [cLin_R3_7863_y4_3_5d_y6le235]; simp only [qrToQ_def]; norm_num
   have hmem : (tBox box_R3_7863_y4_3_5d_y6le235).mem (vec6 y1 y2 y3 y4 y5 y6) := fun i => by
-    fin_cases i <;> dsimp [box_R3_7863_y4_3_5d_y6le235, tBox, vec6] <;> simp only [qrToQ_def] <;> norm_num
+    fin_cases i <;> dsimp [box_R3_7863_y4_3_5d_y6le235, tBox, vec6] <;>
+      simp only [qrToQ_def] <;> norm_num
     · exact hb1
     · exact hb2
     · exact hb3
@@ -68,7 +69,8 @@ private theorem uy2_54_slot1_y2ge222_y6ge235 {y1 y2 y3 y4 y5 y6 : ℝ}
   have hcl : (qrToQ cLin_R3_7863_y4_3_5d_y2ge222_y6ge235 : ℝ) = -(19 / 50 : ℝ) := by
     dsimp [cLin_R3_7863_y4_3_5d_y2ge222_y6ge235]; simp only [qrToQ_def]; norm_num
   have hmem : (tBox box_R3_7863_y4_3_5d_y2ge222_y6ge235).mem (vec6 y1 y2 y3 y4 y5 y6) := fun i => by
-    fin_cases i <;> dsimp [box_R3_7863_y4_3_5d_y2ge222_y6ge235, tBox, vec6] <;> simp only [qrToQ_def] <;> norm_num
+    fin_cases i <;> dsimp [box_R3_7863_y4_3_5d_y2ge222_y6ge235, tBox, vec6] <;>
+      simp only [qrToQ_def] <;> norm_num
     · exact hb1
     · exact hb2
     · exact hb3
@@ -111,7 +113,10 @@ private theorem s_54_corner5d {y1 y2 y3 y4 y5 y6 : ℝ}
     (h23 : y2 ≤ y3) : 0 < F54 y1 y2 y3 y4 y5 y6 := by
   refine f54_pos_of_lo12_tree (b := box_7863_y4_3_corner5d) (sp := [(1, 2)]) (t :=
     tree_7863_y4_3_corner5d)
-    (by decide +kernel) cert_7863_y4_3_corner5d ?_ (fun p hp => by simp only [List.mem_singleton] at hp; subst hp; exact h23)
+    (by decide +kernel) cert_7863_y4_3_corner5d ?_ (fun p hp => by
+      simp only [List.mem_singleton] at hp
+      subst hp
+      exact h23)
   intro i
   fin_cases i <;> (dsimp [box_7863_y4_3_corner5d, tBox, vec6]; simp only [qrToQ_def]; norm_num)
   · exact hb1
@@ -216,7 +221,8 @@ private theorem s_54_face_3d_LL {y1 y2 y3 y4 y5 y6 : ℝ}
       hea
     [(1, 2)] tree_7863_y4_3_face3d_LL cert_7863_y4_3_face3d_LL x
     (fun i => by
-      fin_cases i <;> dsimp [x, box_7863_y4_3_face3d_LL, tBox, vec6] <;> simp only [qrToQ_def] <;> norm_num
+      fin_cases i <;> dsimp [x, box_7863_y4_3_face3d_LL, tBox, vec6] <;>
+        simp only [qrToQ_def] <;> norm_num
       · exact hb1
       · exact hb2
       · exact hb3
@@ -252,7 +258,10 @@ private theorem s_54_face_3d_HH {y1 y2 y3 y4 y5 y6 : ℝ}
     (h23 : y2 ≤ y3) : 0 < F54 y1 y2 y3 y4 y5 y6 := by
   refine f54_pos_of_lo12_tree (b := box_7863_y4_3_face3d_HH) (sp := [(1, 2)]) (t :=
     tree_7863_y4_3_face3d_HH)
-    (by decide +kernel) cert_7863_y4_3_face3d_HH ?_ (fun p hp => by simp only [List.mem_singleton] at hp; subst hp; exact h23)
+    (by decide +kernel) cert_7863_y4_3_face3d_HH ?_ (fun p hp => by
+      simp only [List.mem_singleton] at hp
+      subst hp
+      exact h23)
   intro i
   fin_cases i <;> (dsimp [box_7863_y4_3_face3d_HH, tBox, vec6]; simp only [qrToQ_def]; norm_num)
   · exact hb1
@@ -316,26 +325,39 @@ theorem F54_pos_at_3 {y1 y2 y3 y5 y6 : ℝ}
     by_cases h23 : y2 ≤ y3
     · exact s_54_fermat_5d_y56 h1 h2 h3 ⟨le_rfl, le_rfl⟩
         (Set.Ioo_subset_Icc_self ht5) (Set.Ioo_subset_Icc_self ht6) h23
-    · have hsw := s_54_fermat_5d_y56 h1 h3 h2 ⟨le_rfl, le_rfl⟩ (Set.Ioo_subset_Icc_self ht6)
-      (Set.Ioo_subset_Icc_self ht5) (le_of_not_ge h23)
+    · have hsw :=
+        s_54_fermat_5d_y56 h1 h3 h2 ⟨le_rfl, le_rfl⟩
+          (Set.Ioo_subset_Icc_self ht6) (Set.Ioo_subset_Icc_self ht5) (le_of_not_ge h23)
       rcases hsw with hd1 | hd2 | hF
       · right; left
         rcases hd1 with h | h | h | h
         · left; convert h using 1; unfold cleanDerivLinCore mPolyCore deltaY deltaX deltaX4 upsX;
           simp only [show (-(19 / 50 : ℝ)) ≠ 0 by norm_num, ↓reduceIte]; ring
-        · right; left; convert h using 1; unfold cleanDerivLinCore mPolyCore deltaY deltaX deltaX4
-          upsX; simp only [show (-(19 / 50 : ℝ)) ≠ 0 by norm_num, ↓reduceIte]; ring
-        · right; right; left; convert h using 1; unfold muCore mPolyCore mpPolyCore deltaY deltaX
-          deltaX4; simp only [show (-(19 / 50 : ℝ)) ≠ 0 by norm_num, ↓reduceIte]; ring
+        · right; left; convert h using 1
+          unfold cleanDerivLinCore mPolyCore deltaY deltaX deltaX4
+              upsX
+          simp only [show (-(19 / 50 : ℝ)) ≠ 0 by norm_num, ↓reduceIte]
+          ring
+        · right; right; left; convert h using 1
+          unfold muCore mPolyCore mpPolyCore deltaY deltaX
+              deltaX4
+          simp only [show (-(19 / 50 : ℝ)) ≠ 0 by norm_num, ↓reduceIte]
+          ring
         · right; right; right; rwa [← uy2Core_swap2356]
       · left
         rcases hd2 with h | h | h | h
         · left; convert h using 1; unfold cleanDerivLinCore mPolyCore deltaY deltaX deltaX4 upsX;
           simp only [show (-(19 / 50 : ℝ)) ≠ 0 by norm_num, ↓reduceIte]; ring
-        · right; left; convert h using 1; unfold cleanDerivLinCore mPolyCore deltaY deltaX deltaX4
-          upsX; simp only [show (-(19 / 50 : ℝ)) ≠ 0 by norm_num, ↓reduceIte]; ring
-        · right; right; left; convert h using 1; unfold muCore mPolyCore mpPolyCore deltaY deltaX
-          deltaX4; simp only [show (-(19 / 50 : ℝ)) ≠ 0 by norm_num, ↓reduceIte]; ring
+        · right; left; convert h using 1
+          unfold cleanDerivLinCore mPolyCore deltaY deltaX deltaX4
+              upsX
+          simp only [show (-(19 / 50 : ℝ)) ≠ 0 by norm_num, ↓reduceIte]
+          ring
+        · right; right; left; convert h using 1
+          unfold muCore mPolyCore mpPolyCore deltaY deltaX
+              deltaX4
+          simp only [show (-(19 / 50 : ℝ)) ≠ 0 by norm_num, ↓reduceIte]
+          ring
         · right; right; right; rwa [← uy2Core_swap2356]
       · right; right; rwa [F54_sym] at hF
 

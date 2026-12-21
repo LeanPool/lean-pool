@@ -76,7 +76,8 @@ private theorem uy2_78_slot1_y2ge226_y6ge226 {y1 y2 y3 y4 y5 y6 : ℝ}
   have hcl : (qrToQ cLin_R3_7863_5d_y2ge226_y6ge226 : ℝ) = -(381 / 1000 : ℝ) := by
     dsimp [cLin_R3_7863_5d_y2ge226_y6ge226]; simp only [qrToQ_def]; norm_num
   have hmem : (tBox box_R3_7863_5d_y2ge226_y6ge226).mem (vec6 y1 y2 y3 y4 y5 y6) := fun i => by
-    fin_cases i <;> dsimp [box_R3_7863_5d_y2ge226_y6ge226, tBox, vec6] <;> simp only [qrToQ_def] <;> norm_num
+    fin_cases i <;> dsimp [box_R3_7863_5d_y2ge226_y6ge226, tBox, vec6] <;>
+      simp only [qrToQ_def] <;> norm_num
     · exact hb1
     · exact hb2
     · exact hb3
@@ -115,7 +116,7 @@ private theorem s_78_fermat_5d_y56 {y1 y2 y3 y4 y5 y6 : ℝ}
       exact uy2_78_slot1_y6le226 hb1 hb3 hb2 hb4 hb6 ⟨hb5.1, h5le⟩
     · by_cases h2le : y2 ≤ (113 / 50 : ℝ)
       · by_cases h3le : y3 ≤ (113 / 50 : ℝ)
-        · -- Residual low-(y2,y3), high-(y5,y6) corner: reuse ONLY existing `S3` (y1≤2.26) & `S11` (y1≥2.26)!
+        · -- The low-(y2,y3), high-(y5,y6) corner uses S3 and S11 on either side of y1 = 2.26.
           set x : Fin 6 → ℝ := vec6 y1 y2 y3 y4 y5 y6
           have hcl : (qrToQ ⟨(-381 : Int), 999⟩ : ℝ) = (-(381 / 1000 : ℝ)) := by
             norm_num [qrToQ_def]
@@ -155,19 +156,31 @@ private theorem s_78_fermat_5d_y56 {y1 y2 y3 y4 y5 y6 : ℝ}
             · right; right; unfold eulerTaumTarget at h; simp only [Fin.sum_univ_six, vec6, x,
               qrToQ_def] at h; unfold F78s8; norm_num at h ⊢; linarith
           by_cases h1le : y1 ≤ (113 / 50 : ℝ)
-          · exact hrun box_nliLp_7863247282_fermat_5d_y56_s3 tree_nliLp_7863247282_fermat_5d_y56_s3
-            (by decide +kernel) cert_nliLp_7863247282_fermat_5d_y56_s3 fun i => by
-              fin_cases i <;> (dsimp [x, box_nliLp_7863247282_fermat_5d_y56_s3, tBox, vec6]; simp
-                only [qrToQ_def]; norm_num); exact ⟨hb1.1, h1le⟩; exact ⟨hb2.1, h2le⟩; exact ⟨hb3.1,
-                h3le⟩; exact ⟨hb4.1, hb4.2⟩; exact ⟨le_of_not_ge h5le, hb5.2⟩; exact ⟨le_of_not_ge
-                h6le, hb6.2⟩
-          · exact hrun box_nliLp_7863247282_fermat_5d_y56_s11
-            tree_nliLp_7863247282_fermat_5d_y56_s11 (by decide +kernel)
-            cert_nliLp_7863247282_fermat_5d_y56_s11 fun i => by
-              fin_cases i <;> (dsimp [x, box_nliLp_7863247282_fermat_5d_y56_s11, tBox, vec6]; simp
-                only [qrToQ_def]; norm_num); exact ⟨le_of_not_ge h1le, hb1.2⟩; exact ⟨hb2.1, h2le⟩;
-                exact ⟨hb3.1, h3le⟩; exact ⟨hb4.1, hb4.2⟩; exact ⟨le_of_not_ge h5le, hb5.2⟩; exact
-                ⟨hb6.1, hb6.2⟩
+          · exact hrun
+              box_nliLp_7863247282_fermat_5d_y56_s3 tree_nliLp_7863247282_fermat_5d_y56_s3
+              (by decide +kernel) cert_nliLp_7863247282_fermat_5d_y56_s3
+              (fun i => by
+                fin_cases i <;> dsimp [x, box_nliLp_7863247282_fermat_5d_y56_s3, tBox, vec6] <;>
+                  simp only [qrToQ_def] <;> norm_num
+                · exact ⟨hb1.1, h1le⟩
+                · exact ⟨hb2.1, h2le⟩
+                · exact ⟨hb3.1, h3le⟩
+                · exact ⟨hb4.1, hb4.2⟩
+                · exact ⟨le_of_not_ge h5le, hb5.2⟩
+                · exact ⟨le_of_not_ge h6le, hb6.2⟩)
+          · exact hrun
+              box_nliLp_7863247282_fermat_5d_y56_s11
+              tree_nliLp_7863247282_fermat_5d_y56_s11 (by decide +kernel)
+              cert_nliLp_7863247282_fermat_5d_y56_s11
+              (fun i => by
+                fin_cases i <;> dsimp [x, box_nliLp_7863247282_fermat_5d_y56_s11, tBox, vec6] <;>
+                  simp only [qrToQ_def] <;> norm_num
+                · exact ⟨le_of_not_ge h1le, hb1.2⟩
+                · exact ⟨hb2.1, h2le⟩
+                · exact ⟨hb3.1, h3le⟩
+                · exact ⟨hb4.1, hb4.2⟩
+                · exact ⟨le_of_not_ge h5le, hb5.2⟩
+                · exact ⟨hb6.1, hb6.2⟩)
         · right; left; right; right; right
           rw [← uy2Core_swap2356]
           exact uy2_78_slot1_y2ge226_y6ge226 hb1 ⟨le_of_not_ge h3le, hb3.2⟩ hb2 hb4 hb6
@@ -230,36 +243,68 @@ private theorem s_78_fermat_4d_y5hi {y1 y2 y3 y4 y5 y6 : ℝ}
       qrToQ_def] at h; unfold F78s8; norm_num at h ⊢; linarith
   by_cases hc_0_4625 : y1 ≤ (113 / 50 : ℝ)
   · by_cases hc_1_5379 : y2 ≤ (113 / 50 : ℝ)
-    · exact hrun box_nliLp_7863247282_fermat_4d_y5hi_s0 tree_nliLp_7863247282_fermat_4d_y5hi_s0
-      (by decide +kernel) cert_nliLp_7863247282_fermat_4d_y5hi_s0 fun i => by
-        fin_cases i <;> (dsimp [x, box_nliLp_7863247282_fermat_4d_y5hi_s0, tBox, vec6]; simp only
-          [qrToQ_def]; norm_num); exact ⟨hb1.1, hc_0_4625⟩; exact ⟨hb2.1, hc_1_5379⟩; exact ⟨hb3.1,
-          hb3.2⟩; exact ⟨hb4.1, hb4.2⟩; exact ⟨hb5.1, hb5.2⟩; exact ⟨hb6.1, hb6.2⟩
-    · exact hrun box_nliLp_7863247282_fermat_4d_y5hi_s1 tree_nliLp_7863247282_fermat_4d_y5hi_s1
-      (by decide +kernel) cert_nliLp_7863247282_fermat_4d_y5hi_s1 fun i => by
-        fin_cases i <;> (dsimp [x, box_nliLp_7863247282_fermat_4d_y5hi_s1, tBox, vec6]; simp only
-          [qrToQ_def]; norm_num); exact ⟨hb1.1, hc_0_4625⟩; exact ⟨le_of_not_ge hc_1_5379, hb2.2⟩;
-          exact ⟨hb3.1, hb3.2⟩; exact ⟨hb4.1, hb4.2⟩; exact ⟨hb5.1, hb5.2⟩; exact ⟨hb6.1, hb6.2⟩
+    · exact hrun
+        box_nliLp_7863247282_fermat_4d_y5hi_s0 tree_nliLp_7863247282_fermat_4d_y5hi_s0
+        (by decide +kernel) cert_nliLp_7863247282_fermat_4d_y5hi_s0
+        (fun i => by
+          fin_cases i <;> dsimp [x, box_nliLp_7863247282_fermat_4d_y5hi_s0, tBox, vec6] <;>
+            simp only [qrToQ_def] <;> norm_num
+          · exact ⟨hb1.1, hc_0_4625⟩
+          · exact ⟨hb2.1, hc_1_5379⟩
+          · exact ⟨hb3.1, hb3.2⟩
+          · exact ⟨hb4.1, hb4.2⟩
+          · exact ⟨hb5.1, hb5.2⟩
+          · exact ⟨hb6.1, hb6.2⟩)
+    · exact hrun
+        box_nliLp_7863247282_fermat_4d_y5hi_s1 tree_nliLp_7863247282_fermat_4d_y5hi_s1
+        (by decide +kernel) cert_nliLp_7863247282_fermat_4d_y5hi_s1
+        (fun i => by
+          fin_cases i <;> dsimp [x, box_nliLp_7863247282_fermat_4d_y5hi_s1, tBox, vec6] <;>
+            simp only [qrToQ_def] <;> norm_num
+          · exact ⟨hb1.1, hc_0_4625⟩
+          · exact ⟨le_of_not_ge hc_1_5379, hb2.2⟩
+          · exact ⟨hb3.1, hb3.2⟩
+          · exact ⟨hb4.1, hb4.2⟩
+          · exact ⟨hb5.1, hb5.2⟩
+          · exact ⟨hb6.1, hb6.2⟩)
   · by_cases hc_1_5379 : y2 ≤ (113 / 50 : ℝ)
     · by_cases hc_5_3185 : y6 ≤ (113 / 50 : ℝ)
-      · exact hrun box_nliLp_7863247282_fermat_4d_y5hi_s2 tree_nliLp_7863247282_fermat_4d_y5hi_s2
-        (by decide +kernel) cert_nliLp_7863247282_fermat_4d_y5hi_s2 fun i => by
-          fin_cases i <;> (dsimp [x, box_nliLp_7863247282_fermat_4d_y5hi_s2, tBox, vec6]; simp only
-            [qrToQ_def]; norm_num); exact ⟨le_of_not_ge hc_0_4625, hb1.2⟩; exact ⟨hb2.1, hc_1_5379⟩;
-            exact ⟨hb3.1, hb3.2⟩; exact ⟨hb4.1, hb4.2⟩; exact ⟨hb5.1, hb5.2⟩; exact ⟨hb6.1,
-            hc_5_3185⟩
-      · exact hrun box_nliLp_7863247282_fermat_4d_y5hi_s3 tree_nliLp_7863247282_fermat_4d_y5hi_s3
-        (by decide +kernel) cert_nliLp_7863247282_fermat_4d_y5hi_s3 fun i => by
-          fin_cases i <;> (dsimp [x, box_nliLp_7863247282_fermat_4d_y5hi_s3, tBox, vec6]; simp only
-            [qrToQ_def]; norm_num); exact ⟨le_of_not_ge hc_0_4625, hb1.2⟩; exact ⟨hb2.1, hc_1_5379⟩;
-            exact ⟨hb3.1, hb3.2⟩; exact ⟨hb4.1, hb4.2⟩; exact ⟨hb5.1, hb5.2⟩; exact ⟨le_of_not_ge
-            hc_5_3185, hb6.2⟩
-    · exact hrun box_nliLp_7863247282_fermat_4d_y5hi_s4 tree_nliLp_7863247282_fermat_4d_y5hi_s4
-      (by decide +kernel) cert_nliLp_7863247282_fermat_4d_y5hi_s4 fun i => by
-        fin_cases i <;> (dsimp [x, box_nliLp_7863247282_fermat_4d_y5hi_s4, tBox, vec6]; simp only
-          [qrToQ_def]; norm_num); exact ⟨le_of_not_ge hc_0_4625, hb1.2⟩; exact ⟨le_of_not_ge
-          hc_1_5379, hb2.2⟩; exact ⟨hb3.1, hb3.2⟩; exact ⟨hb4.1, hb4.2⟩; exact ⟨hb5.1, hb5.2⟩; exact
-          ⟨hb6.1, hb6.2⟩
+      · exact hrun
+          box_nliLp_7863247282_fermat_4d_y5hi_s2 tree_nliLp_7863247282_fermat_4d_y5hi_s2
+          (by decide +kernel) cert_nliLp_7863247282_fermat_4d_y5hi_s2
+          (fun i => by
+            fin_cases i <;> dsimp [x, box_nliLp_7863247282_fermat_4d_y5hi_s2, tBox, vec6] <;>
+              simp only [qrToQ_def] <;> norm_num
+            · exact ⟨le_of_not_ge hc_0_4625, hb1.2⟩
+            · exact ⟨hb2.1, hc_1_5379⟩
+            · exact ⟨hb3.1, hb3.2⟩
+            · exact ⟨hb4.1, hb4.2⟩
+            · exact ⟨hb5.1, hb5.2⟩
+            · exact ⟨hb6.1, hc_5_3185⟩)
+      · exact hrun
+          box_nliLp_7863247282_fermat_4d_y5hi_s3 tree_nliLp_7863247282_fermat_4d_y5hi_s3
+          (by decide +kernel) cert_nliLp_7863247282_fermat_4d_y5hi_s3
+          (fun i => by
+            fin_cases i <;> dsimp [x, box_nliLp_7863247282_fermat_4d_y5hi_s3, tBox, vec6] <;>
+              simp only [qrToQ_def] <;> norm_num
+            · exact ⟨le_of_not_ge hc_0_4625, hb1.2⟩
+            · exact ⟨hb2.1, hc_1_5379⟩
+            · exact ⟨hb3.1, hb3.2⟩
+            · exact ⟨hb4.1, hb4.2⟩
+            · exact ⟨hb5.1, hb5.2⟩
+            · exact ⟨le_of_not_ge hc_5_3185, hb6.2⟩)
+    · exact hrun
+        box_nliLp_7863247282_fermat_4d_y5hi_s4 tree_nliLp_7863247282_fermat_4d_y5hi_s4
+        (by decide +kernel) cert_nliLp_7863247282_fermat_4d_y5hi_s4
+        (fun i => by
+          fin_cases i <;> dsimp [x, box_nliLp_7863247282_fermat_4d_y5hi_s4, tBox, vec6] <;>
+            simp only [qrToQ_def] <;> norm_num
+          · exact ⟨le_of_not_ge hc_0_4625, hb1.2⟩
+          · exact ⟨le_of_not_ge hc_1_5379, hb2.2⟩
+          · exact ⟨hb3.1, hb3.2⟩
+          · exact ⟨hb4.1, hb4.2⟩
+          · exact ⟨hb5.1, hb5.2⟩
+          · exact ⟨hb6.1, hb6.2⟩)
 
 private theorem s_78_face_3d_LL {y1 y2 y3 y4 y5 y6 : ℝ}
     (hb1 : (2 : ℝ) ≤ y1 ∧ y1 ≤ (63 / 25 : ℝ)) (hb2 : (2 : ℝ) ≤ y2 ∧ y2 ≤ (63 / 25 : ℝ)) (hb3 : (2 :
@@ -283,7 +328,8 @@ private theorem s_78_face_3d_LL {y1 y2 y3 y4 y5 y6 : ℝ}
     norm_num at hp ⊢; linarith
   exact hrun box_nliLp_7863247282_face_3d_LL tree_nliLp_7863247282_face_3d_LL (by decide +kernel)
     cert_nliLp_7863247282_face_3d_LL fun i => by
-    fin_cases i <;> dsimp [x, box_nliLp_7863247282_face_3d_LL, tBox, vec6] <;> simp only [qrToQ_def] <;> norm_num
+    fin_cases i <;> dsimp [x, box_nliLp_7863247282_face_3d_LL, tBox, vec6] <;>
+      simp only [qrToQ_def] <;> norm_num
     · exact hb1
     · exact hb2
     · exact hb3
@@ -313,7 +359,8 @@ private theorem s_78_face_3d_LH {y1 y2 y3 y4 y5 y6 : ℝ}
     norm_num at hp ⊢; linarith
   exact hrun box_nliLp_7863247282_face_3d_LH tree_nliLp_7863247282_face_3d_LH (by decide +kernel)
     cert_nliLp_7863247282_face_3d_LH fun i => by
-    fin_cases i <;> dsimp [x, box_nliLp_7863247282_face_3d_LH, tBox, vec6] <;> simp only [qrToQ_def] <;> norm_num
+    fin_cases i <;> dsimp [x, box_nliLp_7863247282_face_3d_LH, tBox, vec6] <;>
+      simp only [qrToQ_def] <;> norm_num
     · exact hb1
     · exact hb2
     · exact hb3
@@ -343,7 +390,8 @@ private theorem s_78_face_3d_HH {y1 y2 y3 y4 y5 y6 : ℝ}
     norm_num at hp ⊢; linarith
   exact hrun box_nliLp_7863247282_face_3d_HH tree_nliLp_7863247282_face_3d_HH (by decide +kernel)
     cert_nliLp_7863247282_face_3d_HH fun i => by
-    fin_cases i <;> dsimp [x, box_nliLp_7863247282_face_3d_HH, tBox, vec6] <;> simp only [qrToQ_def] <;> norm_num
+    fin_cases i <;> dsimp [x, box_nliLp_7863247282_face_3d_HH, tBox, vec6] <;>
+      simp only [qrToQ_def] <;> norm_num
     · exact hb1
     · exact hb2
     · exact hb3
@@ -372,8 +420,9 @@ theorem F78s8_pos_at_sqrt8 {y1 y2 y3 y5 y6 : ℝ}
     (63 / 25) (63 / 25) := fun a2 a3 ha2 ha3 => by
     by_cases h23 : a2 ≤ a3
     · exact s_78_face_3d_HH h1 ha2 ha3 hs8 ⟨le_rfl, le_rfl⟩ ⟨le_rfl, le_rfl⟩ h23
-    · rw [← F78s8_sym]; exact s_78_face_3d_HH h1 ha3 ha2 hs8 ⟨le_rfl, le_rfl⟩ ⟨le_rfl, le_rfl⟩
-      (le_of_not_ge h23)
+    · rw [← F78s8_sym]
+      exact s_78_face_3d_HH h1 ha3 ha2 hs8 ⟨le_rfl, le_rfl⟩ ⟨le_rfl, le_rfl⟩
+        (le_of_not_ge h23)
   have h_edge_lo : ∀ a2 a3 a6, (2 ≤ a2 ∧ a2 ≤ 63 / 25) → (2 ≤ a3 ∧ a3 ≤ 63 / 25) → (2 ≤ a6 ∧ a6 ≤ 63
     / 25) →
       0 < F78s8 y1 a2 a3 sqrt8 2 a6 := fun a2 a3 a6 ha2 ha3 ha6 =>
@@ -408,26 +457,39 @@ theorem F78s8_pos_at_sqrt8 {y1 y2 y3 y5 y6 : ℝ}
     by_cases h23 : y2 ≤ y3
     · exact s_78_fermat_5d_y56 h1 h2 h3 hs8 (Set.Ioo_subset_Icc_self ht5) (Set.Ioo_subset_Icc_self
       ht6) h23
-    · have hsw := s_78_fermat_5d_y56 h1 h3 h2 hs8 (Set.Ioo_subset_Icc_self ht6)
-      (Set.Ioo_subset_Icc_self ht5) (le_of_not_ge h23)
+    · have hsw :=
+        s_78_fermat_5d_y56 h1 h3 h2 hs8 (Set.Ioo_subset_Icc_self ht6)
+          (Set.Ioo_subset_Icc_self ht5) (le_of_not_ge h23)
       rcases hsw with hd1 | hd2 | hF
       · right; left
         rcases hd1 with h | h | h | h
         · left; convert h using 1; unfold cleanDerivLinCore mPolyCore deltaY deltaX deltaX4 upsX;
           simp only [show (-(381 / 1000 : ℝ)) ≠ 0 by norm_num, ↓reduceIte]; ring
-        · right; left; convert h using 1; unfold cleanDerivLinCore mPolyCore deltaY deltaX deltaX4
-          upsX; simp only [show (-(381 / 1000 : ℝ)) ≠ 0 by norm_num, ↓reduceIte]; ring
-        · right; right; left; convert h using 1; unfold muCore mPolyCore mpPolyCore deltaY deltaX
-          deltaX4; simp only [show (-(381 / 1000 : ℝ)) ≠ 0 by norm_num, ↓reduceIte]; ring
+        · right; left; convert h using 1
+          unfold cleanDerivLinCore mPolyCore deltaY deltaX deltaX4
+            upsX
+          simp only [show (-(381 / 1000 : ℝ)) ≠ 0 by norm_num, ↓reduceIte]
+          ring
+        · right; right; left; convert h using 1
+          unfold muCore mPolyCore mpPolyCore deltaY deltaX
+            deltaX4
+          simp only [show (-(381 / 1000 : ℝ)) ≠ 0 by norm_num, ↓reduceIte]
+          ring
         · right; right; right; rwa [← uy2Core_swap2356]
       · left
         rcases hd2 with h | h | h | h
         · left; convert h using 1; unfold cleanDerivLinCore mPolyCore deltaY deltaX deltaX4 upsX;
           simp only [show (-(381 / 1000 : ℝ)) ≠ 0 by norm_num, ↓reduceIte]; ring
-        · right; left; convert h using 1; unfold cleanDerivLinCore mPolyCore deltaY deltaX deltaX4
-          upsX; simp only [show (-(381 / 1000 : ℝ)) ≠ 0 by norm_num, ↓reduceIte]; ring
-        · right; right; left; convert h using 1; unfold muCore mPolyCore mpPolyCore deltaY deltaX
-          deltaX4; simp only [show (-(381 / 1000 : ℝ)) ≠ 0 by norm_num, ↓reduceIte]; ring
+        · right; left; convert h using 1
+          unfold cleanDerivLinCore mPolyCore deltaY deltaX deltaX4
+            upsX
+          simp only [show (-(381 / 1000 : ℝ)) ≠ 0 by norm_num, ↓reduceIte]
+          ring
+        · right; right; left; convert h using 1
+          unfold muCore mPolyCore mpPolyCore deltaY deltaX
+            deltaX4
+          simp only [show (-(381 / 1000 : ℝ)) ≠ 0 by norm_num, ↓reduceIte]
+          ring
         · right; right; right; rwa [← uy2Core_swap2356]
       · right; right; rwa [F78s8_sym] at hF
 

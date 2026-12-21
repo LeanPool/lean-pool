@@ -91,8 +91,8 @@ theorem e3Fan_cross_ux_ne_zero (hnc : ¬ Collinear3 x v u) :
   have hsq : ‖u - x‖ ^ 2 = ((u - x) ⬝ᵥ e3Fan x v u) ^ 2 := by
     have h1 : cross3 (e3Fan x v u) (u - x) ⬝ᵥ cross3 (e3Fan x v u) (u - x) = 0 := by
       rw [hzero]; exact zero_dot _
-    rw [cross3, dot_toLp, coe_toLp, cross_dot_cross, dot_coe, dot_coe, dot_coe, dot_coe,
-      he3, dot_comm (e3Fan x v u) (u - x), ← norm_sq_eq_dot] at h1
+    rw [cross3, dot_toLp, coe_toLp, cross_dot_cross, he3,
+      dot_comm (e3Fan x v u) (u - x), ← norm_sq_eq_dot] at h1
     linarith
   have hp : ‖(u - x) - ((u - x) ⬝ᵥ e3Fan x v u) • e3Fan x v u‖ ^ 2 = 0 := by
     rw [norm_sub_sq_real, real_inner_smul_right, inner_eq_dot, norm_smul,
@@ -111,8 +111,7 @@ theorem e2Fan_dot_e3 (_hnc : ¬ Collinear3 x v u) : e2Fan x v u ⬝ᵥ e3Fan x v
 
 theorem e1Fan_dot_self (hnc : ¬ Collinear3 x v u) : e1Fan x v u ⬝ᵥ e1Fan x v u = 1 := by
   have hvx : v ≠ x := fun he => hnc (collinear3_of_eq (v := x) (w := v) (w1 := u) he)
-  rw [e1Fan, cross3, dot_toLp, coe_toLp, cross_dot_cross, dot_coe, dot_coe, dot_coe,
-    dot_coe, e2Fan_dot_self hnc, e3Fan_dot_self hvx u,
+  rw [e1Fan, cross3, dot_toLp, coe_toLp, cross_dot_cross, e2Fan_dot_self hnc, e3Fan_dot_self hvx u,
     dot_comm (e3Fan x v u) (e2Fan x v u), e2Fan_dot_e3 hnc]
   ring
 
@@ -135,12 +134,11 @@ theorem udot_e1Fan (hnc : ¬ Collinear3 x v u) : 0 < (u - x) ⬝ᵥ e1Fan x v u 
     norm_pos_iff.mpr (e3Fan_cross_ux_ne_zero hnc)
   have he1eq : e1Fan x v u = ‖cross3 (e3Fan x v u) (u - x)‖⁻¹ •
       ((u - x) - ((u - x) ⬝ᵥ e3Fan x v u) • e3Fan x v u) := by
-    rw [e1Fan, e2Fan, cross3_smul_left, cross3_cross3, dot_coe, dot_coe,
-      e3Fan_dot_self hvx u, one_smul]
+    rw [e1Fan, e2Fan, cross3_smul_left, cross3_cross3, e3Fan_dot_self hvx u, one_smul]
   have hsq : ‖u - x‖ ^ 2 - ((u - x) ⬝ᵥ e3Fan x v u) * ((u - x) ⬝ᵥ e3Fan x v u) =
       ‖cross3 (e3Fan x v u) (u - x)‖ ^ 2 := by
-    rw [norm_sq_eq_dot (cross3 _ _), cross3, dot_toLp, coe_toLp, cross_dot_cross, dot_coe, dot_coe,
-      dot_coe, dot_coe, e3Fan_dot_self hvx u, dot_comm (e3Fan x v u) (u - x), ← norm_sq_eq_dot]
+    rw [norm_sq_eq_dot (cross3 _ _), cross3, dot_toLp, coe_toLp, cross_dot_cross,
+      e3Fan_dot_self hvx u, dot_comm (e3Fan x v u) (u - x), ← norm_sq_eq_dot]
     ring
   have h1 : (u - x) ⬝ᵥ e1Fan x v u = ‖cross3 (e3Fan x v u) (u - x)‖ := by
     rw [he1eq, ← inner_eq_dot, real_inner_smul_right, inner_sub_right, real_inner_smul_right,
@@ -745,7 +743,7 @@ theorem e1Fan_cross_e2Fan_dot (hnc : ¬ Collinear3 x v u) :
     0 < (cross3 (e1Fan x v u) (e2Fan x v u)) ⬝ᵥ (e3Fan x v u) := by
   have hvx : v ≠ x := fun he => hnc (collinear3_of_eq (v := x) (w := v) (w1 := u) he)
   have h : cross3 (e1Fan x v u) (e2Fan x v u) = e3Fan x v u := by
-    rw [e1Fan, cross3_cross3, dot_coe, dot_coe, e2Fan_dot_self hnc,
+    rw [e1Fan, cross3_cross3, e2Fan_dot_self hnc,
       dot_comm (e3Fan x v u) (e2Fan x v u), e2Fan_dot_e3 hnc]; module
   rw [h, e3Fan_dot_self hvx u]; norm_num
 
@@ -755,7 +753,7 @@ theorem orthonormal_e1Fan_e2Fan_e3Fan (hnc : ¬ Collinear3 x v u) :
   ⟨e1Fan_dot_self hnc, e2Fan_dot_self hnc,
    e3Fan_dot_self (fun he => hnc (collinear3_of_eq (v := x) (w := v) (w1 := u) he)) u,
    e1Fan_dot_e2 hnc, e1Fan_dot_e3 hnc, e2Fan_dot_e3 hnc,
-   by rw [← coe_cross3, dot_coe]; exact e1Fan_cross_e2Fan_dot hnc⟩
+   by rw [← coe_cross3]; exact e1Fan_cross_e2Fan_dot hnc⟩
 
 private theorem vxe3_dot (hvx : v ≠ x) : (v - x) ⬝ᵥ e3Fan x v u = ‖v - x‖ := by
   have hnv : ‖v - x‖ ≠ 0 := norm_ne_zero_iff.mpr (sub_ne_zero.mpr hvx)

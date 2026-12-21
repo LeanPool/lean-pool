@@ -73,8 +73,13 @@ private theorem eval_partA_rad2 (b : CBox6) (t : RestTree)
     (fun _ => restBoxDom_of_rat hb.1 hb.2.2.1) (tBox_pos_of_ge2 hb.2.2.1)
     (tBox_del_of_wide8001 hb.1 hb.2.1 hb.2.2.1 hb.2.2.2)
     (fun _ hs => by cases hs)
-    (fun _ _ htg => by rcases htg with ⟨_, hF, _⟩ | ⟨cg, hcg, hcgp⟩ | ⟨_, ho, _⟩; cases hF; simp
-      only [List.mem_singleton] at hcg; subst hcg; exact hcgp; cases ho)
+    (fun _ _ htg => by
+      rcases htg with ⟨_, hF, _⟩ | ⟨cg, hcg, hcgp⟩ | ⟨_, ho, _⟩
+      · cases hF
+      · simp only [List.mem_singleton] at hcg
+        subst hcg
+        exact hcgp
+      · cases ho)
     trivial (fun _ _ _ hFs => by cases hFs) x hx (fun _ => hdom)
   exact h
 
@@ -105,8 +110,10 @@ private theorem boxOK_of_check {b : CBox6} (h : checkBoxOK b = true) : BoxOK b :
   simp only [checkBoxOK, Bool.and_eq_true, List.all_eq_true] at h
   refine ⟨by have := ratLeQr_sound (by norm_num) h.1.1; norm_num at this; linarith,
           by have := qrLeRat_sound (by norm_num) h.1.2; norm_num at this; linarith,
-          fun i => by have := ratLeQr_sound (by norm_num) (h.2 i (List.mem_finRange i)).1; norm_num
-            at this; linarith,
+          fun i => by
+            have hbound := ratLeQr_sound (by norm_num) (h.2 i (List.mem_finRange i)).1
+            norm_num at hbound
+            linarith,
           fun i => qrLeRat_sound (by norm_num) (h.2 i (List.mem_finRange i)).2⟩
 
 private def checkBoxLm (lm : Fin 6 → Bool) (b : CBox6) : Bool :=
@@ -135,16 +142,31 @@ private noncomputable def bandHi : BandKind → ℝ
   | .h02_hp2 => 2 * hplus
   | .h02_s8 => Real.sqrt 8
 
-private def bandLoN : BandKind → Int | .two_2hm => 2 | .hm2_2h0 => 4927 | .h02_hp2 => 63 | .h02_s8
-  => 63
-private def bandLoD : BandKind → Nat | .two_2hm => 1 | .hm2_2h0 => 2000 | .h02_hp2 => 25 | .h02_s8
-  => 25
-private def bandHiN : BandKind → Int | .two_2hm => 15397 | .hm2_2h0 => 63 | .h02_hp2 => 6627 |
-  .h02_s8 => 22627417
-private def bandHiD : BandKind → Nat | .two_2hm => 6250 | .hm2_2h0 => 25 | .h02_hp2 => 2500 |
-  .h02_s8 => 8000000
-private def bandLm : BandKind → Bool | .two_2hm => true | .hm2_2h0 => true | .h02_hp2 => false |
-  .h02_s8 => false
+private def bandLoN : BandKind → Int
+  | .two_2hm => 2
+  | .hm2_2h0 => 4927
+  | .h02_hp2 => 63
+  | .h02_s8 => 63
+private def bandLoD : BandKind → Nat
+  | .two_2hm => 1
+  | .hm2_2h0 => 2000
+  | .h02_hp2 => 25
+  | .h02_s8 => 25
+private def bandHiN : BandKind → Int
+  | .two_2hm => 15397
+  | .hm2_2h0 => 63
+  | .h02_hp2 => 6627
+  | .h02_s8 => 22627417
+private def bandHiD : BandKind → Nat
+  | .two_2hm => 6250
+  | .hm2_2h0 => 25
+  | .h02_hp2 => 2500
+  | .h02_s8 => 8000000
+private def bandLm : BandKind → Bool
+  | .two_2hm => true
+  | .hm2_2h0 => true
+  | .h02_hp2 => false
+  | .h02_s8 => false
 
 private theorem band_props (k : BandKind) {v : ℝ} (hlo : bandLo k ≤ v) (hhi : v ≤ bandHi k) :
     ((bandLoN k : ℝ) / bandLoD k ≤ v ∧ v ≤ (bandHiN k : ℝ) / bandHiD k) ∧
@@ -228,13 +250,17 @@ private theorem hs_deriv2 {k1 k2 : Fin 6} {S : Finset (Fin 6)}
     ∀ s ∈ [RestDagSpec.deriv k1 cfg, RestDagSpec.deriv k2 cfg],
       (∃ j ∈ S, s = .deriv j cfg) ∨ s = .gamma4 cfg := by
   intro s hs; simp only [List.mem_cons, List.not_mem_nil, or_false] at hs
-  rcases hs with rfl | rfl; exact Or.inl ⟨k1, hk1, rfl⟩; exact Or.inl ⟨k2, hk2, rfl⟩
+  rcases hs with rfl | rfl
+  · exact Or.inl ⟨k1, hk1, rfl⟩
+  · exact Or.inl ⟨k2, hk2, rfl⟩
 
 private theorem hs_deriv_g4 {k : Fin 6} {S : Finset (Fin 6)} (hk : k ∈ S) (cfg : RestFormulaCfg) :
     ∀ s ∈ [RestDagSpec.deriv k cfg, RestDagSpec.gamma4 cfg],
       (∃ j ∈ S, s = .deriv j cfg) ∨ s = .gamma4 cfg := by
   intro s hs; simp only [List.mem_cons, List.not_mem_nil, or_false] at hs
-  rcases hs with rfl | rfl; exact Or.inl ⟨k, hk, rfl⟩; exact Or.inr rfl
+  rcases hs with rfl | rfl
+  · exact Or.inl ⟨k, hk, rfl⟩
+  · exact Or.inr rfl
 
 private theorem eval_gamma4_sym_rad2_analytic (cfg : RestFormulaCfg) (sym : SymGroupKind)
     (b : CBox6) (t : RestTree)
@@ -318,12 +344,15 @@ private theorem fermat_sym_rad2_face_eval_analytic (cfg : RestFormulaCfg) (S : F
   have hsymOn : SymInvariantOn symGrp (tBox root).mem Goal := by
     cases symGrp with
     | id => trivial
-    | z2_12_45 => have h := hpin cOxIdx1 (Or.inl ⟨rfl, rfl⟩); exact hsym_p cOxIdx1 (Or.inl rfl) h.1
-      h.2
-    | z2_14_25 => have h := hpin cOxIdx2 (Or.inr (Or.inl ⟨rfl, rfl⟩)); exact hsym_p cOxIdx2 (Or.inr
-      (Or.inl rfl)) h.1 h.2
-    | z2_15_24 => have h := hpin cOxIdx3 (Or.inr (Or.inr (Or.inl ⟨rfl, rfl⟩))); exact hsym_p cOxIdx3
-      (Or.inr (Or.inr rfl)) h.1 h.2
+    | z2_12_45 =>
+      have h := hpin cOxIdx1 (Or.inl ⟨rfl, rfl⟩)
+      exact hsym_p cOxIdx1 (Or.inl rfl) h.1 h.2
+    | z2_14_25 =>
+      have h := hpin cOxIdx2 (Or.inr (Or.inl ⟨rfl, rfl⟩))
+      exact hsym_p cOxIdx2 (Or.inr (Or.inl rfl)) h.1 h.2
+    | z2_15_24 =>
+      have h := hpin cOxIdx3 (Or.inr (Or.inr (Or.inl ⟨rfl, rfl⟩)))
+      exact hsym_p cOxIdx3 (Or.inr (Or.inr rfl)) h.1 h.2
     | v4 =>
       have h1 := hpin cOxIdx1 (Or.inr (Or.inr (Or.inr ⟨rfl, Or.inl rfl⟩)))
       have h2 := hpin cOxIdx2 (Or.inr (Or.inr (Or.inr ⟨rfl, Or.inr (Or.inl rfl)⟩)))
@@ -454,8 +483,10 @@ private theorem close_cube3_id_band_analytic (cfg : RestFormulaCfg) (ax1 ax2 ax3
       (hb : BoxOK b) (hlm : BoxLmOK cfg b) =>
     fermat_sym_rad2_face_eval_analytic cfg S .id specs b t hok
       (fun _ hp => by rcases hp with ⟨h, _⟩ | ⟨h, _⟩ | ⟨h, _⟩ | ⟨h, _⟩ <;> cases h)
-      hs hb.1 hb.2.1 hb.2.2.1 hb.2.2.2 (fun s hsm => by rcases hs s hsm with ⟨_, _, rfl⟩ | rfl;
-        trivial; exact hlm)
+      hs hb.1 hb.2.1 hb.2.2.1 hb.2.2.2 (fun s hsm => by
+        rcases hs s hsm with ⟨_, _, rfl⟩ | rfl
+        · trivial
+        · exact hlm)
   have h1s := fun {a : Fin 6} {x : Fin 6 → ℝ} (r : 0 < restGamma4F cfg x ∨ (∃ k ∈ ({a} : Finset (Fin
     6)), 0 < restDerivTarget k cfg x) ∨ yOfX rad2X (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) > 2) =>
     r.imp id (Or.imp (fun ⟨_, hk, hD⟩ => by rw [Finset.mem_singleton.mp hk] at hD; exact hD) id)
@@ -581,8 +612,10 @@ private theorem close_cube3_z2_band_analytic (cfg : RestFormulaCfg)
           rcases hp_sym with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
             rcases hq with ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, _⟩ <;> cases h1 <;> exact h2
         subst hqp; exact ⟨hlm_p, hpinS⟩)
-      hs hb.1 hb.2.1 hb.2.2.1 hb.2.2.2 (fun s hsm => by rcases hs s hsm with ⟨_, _, rfl⟩ | rfl;
-        trivial; exact hlm)
+      hs hb.1 hb.2.1 hb.2.2.1 hb.2.2.2 (fun s hsm => by
+        rcases hs s hsm with ⟨_, _, rfl⟩ | rfl
+        · trivial
+        · exact hlm)
   have h1s := fun {a : Fin 6} {x : Fin 6 → ℝ} (r : 0 < restGamma4F cfg x ∨ (∃ k ∈ ({a} : Finset (Fin
     6)), 0 < restDerivTarget k cfg x) ∨ yOfX rad2X (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) > 2) =>
     r.imp id (Or.imp (fun ⟨_, hk, hD⟩ => by rw [Finset.mem_singleton.mp hk] at hD; exact hD) id)
@@ -733,8 +766,11 @@ private theorem close_partC_z2 (cfg : RestFormulaCfg) (sym : SymGroupKind) (p : 
         hi
     · simp only [hc, ↓reduceIte] at hi; rw [le_antisymm hi.2 hi.1]; exact hbase i
   have hres := close_cube3_z2_band_analytic cfg sym p hp_sym ax1 ax2 ax3 h12 h13 h23 hp_ax
-    (fun i => by simp only [hcfg, hbk_p]) (by rw [hcfg]; dsimp only; rw [hbk_ax.1, hbk_ax.2.1,
-      hbk_ax.2.2]; exact ⟨rfl, rfl, rfl⟩) base
+    (fun i => by simp only [hcfg, hbk_p]) (by
+      rw [hcfg]
+      dsimp only
+      rw [hbk_ax.1, hbk_ax.2.1, hbk_ax.2.2]
+      exact ⟨rfl, rfl, rfl⟩) base
     (fun x hx => restCornerDom_of_bounds
       (by have hb0 := hcube_bnd x hx 0; rcases hbk0 with h | h <;> rw [h] at hb0 <;> simp only
         [bandLo] at hb0; linarith [nb17_two_hminus_bounds.1]; linarith [two_h0_eq])
@@ -745,64 +781,109 @@ private theorem close_partC_z2 (cfg : RestFormulaCfg) (sym : SymGroupKind) (p : 
       hx i).2).2.2)
     b000 t000 ok000 (checkFaceBox_ok hc000) (checkFaceBox_lm hc000)
     (fun x hfix h1 h2 h3 => hmem hc000 fun i => by
-      by_cases h1e : i = ax1; · subst h1e; simp only [beq_self_eq_true, Bool.true_or, ↓reduceIte,
-        h1]
-      by_cases h2e : i = ax2; · subst h2e; simp only [beq_self_eq_true, Bool.true_or, Bool.or_true,
-        ↓reduceIte, h2]
-      by_cases h3e : i = ax3; · subst h3e; simp only [beq_self_eq_true, Bool.or_true, ↓reduceIte,
-        h3]
+      by_cases h1e : i = ax1
+      · subst h1e
+        simp only [beq_self_eq_true, Bool.true_or, ↓reduceIte,
+          h1]
+      by_cases h2e : i = ax2
+      · subst h2e
+        simp only [beq_self_eq_true, Bool.true_or, Bool.or_true,
+          ↓reduceIte, h2]
+      by_cases h3e : i = ax3
+      · subst h3e
+        simp only [beq_self_eq_true, Bool.or_true, ↓reduceIte,
+          h3]
       simp only [Bool.or_eq_true, beq_iff_eq, h1e, h2e, h3e, or_self, ↓reduceIte]; rw [hfix i h1e
         h2e h3e]; exact hbase i)
     s010 b010 t010 ok010 hs010 (checkFaceBox_ok hc010) (checkFaceBox_lm hc010) (checkFaceBox_pin
       hc010)
     (fun x hfix h1 h2l h2h h3 => hmem hc010 fun i => by
-      by_cases h1e : i = ax1; · subst h1e; simp only [beq_self_eq_true, Bool.true_or, ↓reduceIte,
-        h1]
-      by_cases h3e : i = ax3; · subst h3e; simp only [beq_self_eq_true, Bool.or_true, ↓reduceIte,
-        h3]
-      by_cases h2e : i = ax2; · subst h2e; simp only [Bool.or_eq_true, beq_iff_eq, h1e, h3e,
-        or_self, ↓reduceIte, beq_self_eq_true]; exact ⟨h2l, h2h⟩
+      by_cases h1e : i = ax1
+      · subst h1e
+        simp only [beq_self_eq_true, Bool.true_or, ↓reduceIte,
+          h1]
+      by_cases h3e : i = ax3
+      · subst h3e
+        simp only [beq_self_eq_true, Bool.or_true, ↓reduceIte,
+          h3]
+      by_cases h2e : i = ax2
+      · subst h2e
+        simp only [Bool.or_eq_true, beq_iff_eq, h1e, h3e,
+          or_self, ↓reduceIte, beq_self_eq_true]
+        exact ⟨h2l, h2h⟩
       simp only [Bool.or_eq_true, beq_iff_eq, h1e, h3e, h2e, or_self, ↓reduceIte]
       rcases hfix i h1e h2e h3e with h | h <;> rw [h]; exact hbase i; rw [← hbk_p i]; exact hbase (p
         i))
     s001 b001 t001 ok001 hs001 (checkFaceBox_ok hc001) (checkFaceBox_lm hc001)
     (fun x hfix h1 h2 h3l h3h => hmem hc001 fun i => by
-      by_cases h1e : i = ax1; · subst h1e; simp only [beq_self_eq_true, Bool.true_or, ↓reduceIte,
-        h1]
-      by_cases h2e : i = ax2; · subst h2e; simp only [beq_self_eq_true, Bool.or_true, ↓reduceIte,
-        h2]
-      by_cases h3e : i = ax3; · subst h3e; simp only [Bool.or_eq_true, beq_iff_eq, h1e, h2e,
-        or_self, ↓reduceIte, beq_self_eq_true]; exact ⟨h3l, h3h⟩
+      by_cases h1e : i = ax1
+      · subst h1e
+        simp only [beq_self_eq_true, Bool.true_or, ↓reduceIte,
+          h1]
+      by_cases h2e : i = ax2
+      · subst h2e
+        simp only [beq_self_eq_true, Bool.or_true, ↓reduceIte,
+          h2]
+      by_cases h3e : i = ax3
+      · subst h3e
+        simp only [Bool.or_eq_true, beq_iff_eq, h1e, h2e,
+          or_self, ↓reduceIte, beq_self_eq_true]
+        exact ⟨h3l, h3h⟩
       simp only [Bool.or_eq_true, beq_iff_eq, h1e, h2e, h3e, or_self, ↓reduceIte]; rw [hfix i h1e
         h2e h3e]; exact hbase i)
     s110 b110 t110 ok110 hs110 (checkFaceBox_ok hc110) (checkFaceBox_lm hc110)
     (fun x hfix h1l h1h h2l h2h h3 => hmem hc110 fun i => by
-      by_cases h3e : i = ax3; · subst h3e; simp only [beq_self_eq_true, ↓reduceIte, h3]
-      by_cases h1e : i = ax1; · subst h1e; simp only [beq_iff_eq, h3e, ↓reduceIte, beq_self_eq_true,
-        Bool.true_or]; exact ⟨h1l, h1h⟩
-      by_cases h2e : i = ax2; · subst h2e; simp only [beq_iff_eq, h3e, ↓reduceIte, beq_self_eq_true,
-        Bool.or_true]; exact ⟨h2l, h2h⟩
+      by_cases h3e : i = ax3
+      · subst h3e
+        simp only [beq_self_eq_true, ↓reduceIte, h3]
+      by_cases h1e : i = ax1
+      · subst h1e
+        simp only [beq_iff_eq, h3e, ↓reduceIte, beq_self_eq_true,
+          Bool.true_or]
+        exact ⟨h1l, h1h⟩
+      by_cases h2e : i = ax2
+      · subst h2e
+        simp only [beq_iff_eq, h3e, ↓reduceIte, beq_self_eq_true,
+          Bool.or_true]
+        exact ⟨h2l, h2h⟩
       simp only [Bool.or_eq_true, beq_iff_eq, h3e, h1e, h2e, or_self, ↓reduceIte]; rw [hfix i h1e
         h2e h3e]; exact hbase i)
     s011 b011 t011 ok011 hs011 (checkFaceBox_ok hc011) (checkFaceBox_lm hc011) (checkFaceBox_pin
       hc011)
     (fun x hfix h1 h2l h2h h3l h3h => hmem hc011 fun i => by
-      by_cases h1e : i = ax1; · subst h1e; simp only [beq_self_eq_true, ↓reduceIte, h1]
-      by_cases h2e : i = ax2; · subst h2e; simp only [beq_iff_eq, h1e, ↓reduceIte, beq_self_eq_true,
-        Bool.true_or]; exact ⟨h2l, h2h⟩
-      by_cases h3e : i = ax3; · subst h3e; simp only [beq_iff_eq, h1e, ↓reduceIte, beq_self_eq_true,
-        Bool.or_true]; exact ⟨h3l, h3h⟩
+      by_cases h1e : i = ax1
+      · subst h1e
+        simp only [beq_self_eq_true, ↓reduceIte, h1]
+      by_cases h2e : i = ax2
+      · subst h2e
+        simp only [beq_iff_eq, h1e, ↓reduceIte, beq_self_eq_true,
+          Bool.true_or]
+        exact ⟨h2l, h2h⟩
+      by_cases h3e : i = ax3
+      · subst h3e
+        simp only [beq_iff_eq, h1e, ↓reduceIte, beq_self_eq_true,
+          Bool.or_true]
+        exact ⟨h3l, h3h⟩
       simp only [Bool.or_eq_true, beq_iff_eq, h1e, h2e, h3e, or_self, ↓reduceIte]
       rcases hfix i h1e h2e h3e with h | h <;> rw [h]; exact hbase i; rw [← hbk_p i]; exact hbase (p
         i))
     s111 b111 t111 ok111 hs111 (checkFaceBox_ok hc111) (checkFaceBox_lm hc111)
     (fun x hfix h1l h1h h2l h2h h3l h3h => hmem hc111 fun i => by
-      by_cases h1e : i = ax1; · subst h1e; simp only [Bool.false_eq_true, ↓reduceIte,
-        beq_self_eq_true, Bool.true_or]; exact ⟨h1l, h1h⟩
-      by_cases h2e : i = ax2; · subst h2e; simp only [Bool.false_eq_true, ↓reduceIte,
-        beq_self_eq_true, Bool.true_or, Bool.or_true]; exact ⟨h2l, h2h⟩
-      by_cases h3e : i = ax3; · subst h3e; simp only [Bool.false_eq_true, ↓reduceIte,
-        beq_self_eq_true, Bool.or_true]; exact ⟨h3l, h3h⟩
+      by_cases h1e : i = ax1
+      · subst h1e
+        simp only [Bool.false_eq_true, ↓reduceIte,
+          beq_self_eq_true, Bool.true_or]
+        exact ⟨h1l, h1h⟩
+      by_cases h2e : i = ax2
+      · subst h2e
+        simp only [Bool.false_eq_true, ↓reduceIte,
+          beq_self_eq_true, Bool.true_or, Bool.or_true]
+        exact ⟨h2l, h2h⟩
+      by_cases h3e : i = ax3
+      · subst h3e
+        simp only [Bool.false_eq_true, ↓reduceIte,
+          beq_self_eq_true, Bool.or_true]
+        exact ⟨h3l, h3h⟩
       simp only [Bool.false_eq_true, ↓reduceIte, Bool.or_eq_true, beq_iff_eq, h1e, h2e, h3e,
         or_self]; rw [hfix i h1e h2e h3e]; exact hbase i)
     base (fun _ _ _ _ => rfl)
@@ -896,79 +977,139 @@ private theorem close_partC_id (cfg : RestFormulaCfg)
       hx i).2).2.2)
     b000 t000 ok000 (checkFaceBox_ok hc000) (checkFaceBox_lm hc000)
     (fun x hfix h1 h2 h3 => hmem hc000 fun i => by
-      by_cases h1e : i = ax1; · subst h1e; simp only [beq_self_eq_true, Bool.true_or, ↓reduceIte,
-        h1]
-      by_cases h2e : i = ax2; · subst h2e; simp only [beq_self_eq_true, Bool.true_or, Bool.or_true,
-        ↓reduceIte, h2]
-      by_cases h3e : i = ax3; · subst h3e; simp only [beq_self_eq_true, Bool.or_true, ↓reduceIte,
-        h3]
+      by_cases h1e : i = ax1
+      · subst h1e
+        simp only [beq_self_eq_true, Bool.true_or, ↓reduceIte,
+          h1]
+      by_cases h2e : i = ax2
+      · subst h2e
+        simp only [beq_self_eq_true, Bool.true_or, Bool.or_true,
+          ↓reduceIte, h2]
+      by_cases h3e : i = ax3
+      · subst h3e
+        simp only [beq_self_eq_true, Bool.or_true, ↓reduceIte,
+          h3]
       simp only [Bool.or_eq_true, beq_iff_eq, h1e, h2e, h3e, or_self, ↓reduceIte]; rw [hfix i h1e
         h2e h3e]; exact hbase i)
     s100 b100 t100 ok100 hs100 (checkFaceBox_ok hc100) (checkFaceBox_lm hc100)
     (fun x hfix h1l h1h h2 h3 => hmem hc100 fun i => by
-      by_cases h2e : i = ax2; · subst h2e; simp only [beq_self_eq_true, Bool.true_or, ↓reduceIte,
-        h2]
-      by_cases h3e : i = ax3; · subst h3e; simp only [beq_self_eq_true, Bool.or_true, ↓reduceIte,
-        h3]
-      by_cases h1e : i = ax1; · subst h1e; simp only [Bool.or_eq_true, beq_iff_eq, h2e, h3e,
-        or_self, ↓reduceIte, beq_self_eq_true]; exact ⟨h1l, h1h⟩
+      by_cases h2e : i = ax2
+      · subst h2e
+        simp only [beq_self_eq_true, Bool.true_or, ↓reduceIte,
+          h2]
+      by_cases h3e : i = ax3
+      · subst h3e
+        simp only [beq_self_eq_true, Bool.or_true, ↓reduceIte,
+          h3]
+      by_cases h1e : i = ax1
+      · subst h1e
+        simp only [Bool.or_eq_true, beq_iff_eq, h2e, h3e,
+          or_self, ↓reduceIte, beq_self_eq_true]
+        exact ⟨h1l, h1h⟩
       simp only [Bool.or_eq_true, beq_iff_eq, h2e, h3e, h1e, or_self, ↓reduceIte]; rw [hfix i h1e
         h2e h3e]; exact hbase i)
     s010 b010 t010 ok010 hs010 (checkFaceBox_ok hc010) (checkFaceBox_lm hc010)
     (fun x hfix h1 h2l h2h h3 => hmem hc010 fun i => by
-      by_cases h1e : i = ax1; · subst h1e; simp only [beq_self_eq_true, Bool.true_or, ↓reduceIte,
-        h1]
-      by_cases h3e : i = ax3; · subst h3e; simp only [beq_self_eq_true, Bool.or_true, ↓reduceIte,
-        h3]
-      by_cases h2e : i = ax2; · subst h2e; simp only [Bool.or_eq_true, beq_iff_eq, h1e, h3e,
-        or_self, ↓reduceIte, beq_self_eq_true]; exact ⟨h2l, h2h⟩
+      by_cases h1e : i = ax1
+      · subst h1e
+        simp only [beq_self_eq_true, Bool.true_or, ↓reduceIte,
+          h1]
+      by_cases h3e : i = ax3
+      · subst h3e
+        simp only [beq_self_eq_true, Bool.or_true, ↓reduceIte,
+          h3]
+      by_cases h2e : i = ax2
+      · subst h2e
+        simp only [Bool.or_eq_true, beq_iff_eq, h1e, h3e,
+          or_self, ↓reduceIte, beq_self_eq_true]
+        exact ⟨h2l, h2h⟩
       simp only [Bool.or_eq_true, beq_iff_eq, h1e, h3e, h2e, or_self, ↓reduceIte]; rw [hfix i h1e
         h2e h3e]; exact hbase i)
     s001 b001 t001 ok001 hs001 (checkFaceBox_ok hc001) (checkFaceBox_lm hc001)
     (fun x hfix h1 h2 h3l h3h => hmem hc001 fun i => by
-      by_cases h1e : i = ax1; · subst h1e; simp only [beq_self_eq_true, Bool.true_or, ↓reduceIte,
-        h1]
-      by_cases h2e : i = ax2; · subst h2e; simp only [beq_self_eq_true, Bool.or_true, ↓reduceIte,
-        h2]
-      by_cases h3e : i = ax3; · subst h3e; simp only [Bool.or_eq_true, beq_iff_eq, h1e, h2e,
-        or_self, ↓reduceIte, beq_self_eq_true]; exact ⟨h3l, h3h⟩
+      by_cases h1e : i = ax1
+      · subst h1e
+        simp only [beq_self_eq_true, Bool.true_or, ↓reduceIte,
+          h1]
+      by_cases h2e : i = ax2
+      · subst h2e
+        simp only [beq_self_eq_true, Bool.or_true, ↓reduceIte,
+          h2]
+      by_cases h3e : i = ax3
+      · subst h3e
+        simp only [Bool.or_eq_true, beq_iff_eq, h1e, h2e,
+          or_self, ↓reduceIte, beq_self_eq_true]
+        exact ⟨h3l, h3h⟩
       simp only [Bool.or_eq_true, beq_iff_eq, h1e, h2e, h3e, or_self, ↓reduceIte]; rw [hfix i h1e
         h2e h3e]; exact hbase i)
     s110 b110 t110 ok110 hs110 (checkFaceBox_ok hc110) (checkFaceBox_lm hc110)
     (fun x hfix h1l h1h h2l h2h h3 => hmem hc110 fun i => by
-      by_cases h3e : i = ax3; · subst h3e; simp only [beq_self_eq_true, ↓reduceIte, h3]
-      by_cases h1e : i = ax1; · subst h1e; simp only [beq_iff_eq, h3e, ↓reduceIte, beq_self_eq_true,
-        Bool.true_or]; exact ⟨h1l, h1h⟩
-      by_cases h2e : i = ax2; · subst h2e; simp only [beq_iff_eq, h3e, ↓reduceIte, beq_self_eq_true,
-        Bool.or_true]; exact ⟨h2l, h2h⟩
+      by_cases h3e : i = ax3
+      · subst h3e
+        simp only [beq_self_eq_true, ↓reduceIte, h3]
+      by_cases h1e : i = ax1
+      · subst h1e
+        simp only [beq_iff_eq, h3e, ↓reduceIte, beq_self_eq_true,
+          Bool.true_or]
+        exact ⟨h1l, h1h⟩
+      by_cases h2e : i = ax2
+      · subst h2e
+        simp only [beq_iff_eq, h3e, ↓reduceIte, beq_self_eq_true,
+          Bool.or_true]
+        exact ⟨h2l, h2h⟩
       simp only [Bool.or_eq_true, beq_iff_eq, h3e, h1e, h2e, or_self, ↓reduceIte]; rw [hfix i h1e
         h2e h3e]; exact hbase i)
     s101 b101 t101 ok101 hs101 (checkFaceBox_ok hc101) (checkFaceBox_lm hc101)
     (fun x hfix h1l h1h h2 h3l h3h => hmem hc101 fun i => by
-      by_cases h2e : i = ax2; · subst h2e; simp only [beq_self_eq_true, ↓reduceIte, h2]
-      by_cases h1e : i = ax1; · subst h1e; simp only [beq_iff_eq, h2e, ↓reduceIte, beq_self_eq_true,
-        Bool.true_or]; exact ⟨h1l, h1h⟩
-      by_cases h3e : i = ax3; · subst h3e; simp only [beq_iff_eq, h2e, ↓reduceIte, beq_self_eq_true,
-        Bool.or_true]; exact ⟨h3l, h3h⟩
+      by_cases h2e : i = ax2
+      · subst h2e
+        simp only [beq_self_eq_true, ↓reduceIte, h2]
+      by_cases h1e : i = ax1
+      · subst h1e
+        simp only [beq_iff_eq, h2e, ↓reduceIte, beq_self_eq_true,
+          Bool.true_or]
+        exact ⟨h1l, h1h⟩
+      by_cases h3e : i = ax3
+      · subst h3e
+        simp only [beq_iff_eq, h2e, ↓reduceIte, beq_self_eq_true,
+          Bool.or_true]
+        exact ⟨h3l, h3h⟩
       simp only [Bool.or_eq_true, beq_iff_eq, h2e, h1e, h3e, or_self, ↓reduceIte]; rw [hfix i h1e
         h2e h3e]; exact hbase i)
     s011 b011 t011 ok011 hs011 (checkFaceBox_ok hc011) (checkFaceBox_lm hc011)
     (fun x hfix h1 h2l h2h h3l h3h => hmem hc011 fun i => by
-      by_cases h1e : i = ax1; · subst h1e; simp only [beq_self_eq_true, ↓reduceIte, h1]
-      by_cases h2e : i = ax2; · subst h2e; simp only [beq_iff_eq, h1e, ↓reduceIte, beq_self_eq_true,
-        Bool.true_or]; exact ⟨h2l, h2h⟩
-      by_cases h3e : i = ax3; · subst h3e; simp only [beq_iff_eq, h1e, ↓reduceIte, beq_self_eq_true,
-        Bool.or_true]; exact ⟨h3l, h3h⟩
+      by_cases h1e : i = ax1
+      · subst h1e
+        simp only [beq_self_eq_true, ↓reduceIte, h1]
+      by_cases h2e : i = ax2
+      · subst h2e
+        simp only [beq_iff_eq, h1e, ↓reduceIte, beq_self_eq_true,
+          Bool.true_or]
+        exact ⟨h2l, h2h⟩
+      by_cases h3e : i = ax3
+      · subst h3e
+        simp only [beq_iff_eq, h1e, ↓reduceIte, beq_self_eq_true,
+          Bool.or_true]
+        exact ⟨h3l, h3h⟩
       simp only [Bool.or_eq_true, beq_iff_eq, h1e, h2e, h3e, or_self, ↓reduceIte]; rw [hfix i h1e
         h2e h3e]; exact hbase i)
     s111 b111 t111 ok111 hs111 (checkFaceBox_ok hc111) (checkFaceBox_lm hc111)
     (fun x hfix h1l h1h h2l h2h h3l h3h => hmem hc111 fun i => by
-      by_cases h1e : i = ax1; · subst h1e; simp only [Bool.false_eq_true, ↓reduceIte,
-        beq_self_eq_true, Bool.true_or]; exact ⟨h1l, h1h⟩
-      by_cases h2e : i = ax2; · subst h2e; simp only [Bool.false_eq_true, ↓reduceIte,
-        beq_self_eq_true, Bool.true_or, Bool.or_true]; exact ⟨h2l, h2h⟩
-      by_cases h3e : i = ax3; · subst h3e; simp only [Bool.false_eq_true, ↓reduceIte,
-        beq_self_eq_true, Bool.or_true]; exact ⟨h3l, h3h⟩
+      by_cases h1e : i = ax1
+      · subst h1e
+        simp only [Bool.false_eq_true, ↓reduceIte,
+          beq_self_eq_true, Bool.true_or]
+        exact ⟨h1l, h1h⟩
+      by_cases h2e : i = ax2
+      · subst h2e
+        simp only [Bool.false_eq_true, ↓reduceIte,
+          beq_self_eq_true, Bool.true_or, Bool.or_true]
+        exact ⟨h2l, h2h⟩
+      by_cases h3e : i = ax3
+      · subst h3e
+        simp only [Bool.false_eq_true, ↓reduceIte,
+          beq_self_eq_true, Bool.or_true]
+        exact ⟨h3l, h3h⟩
       simp only [Bool.false_eq_true, ↓reduceIte, Bool.or_eq_true, beq_iff_eq, h1e, h2e, h3e]; rw
         [hfix i h1e h2e h3e]; exact hbase i)
     base (fun _ _ _ _ => rfl)
@@ -1176,8 +1317,8 @@ theorem partC_0011 (y1 y2 y3 y4 y5 y6 : ℝ)
   · by_cases h2m : y2 ≤ 2 * h0
     · by_cases h3m : y3 ≤ 2 * h0
       · exact partC_0011_m1_0 y1 y2 y3 y4 y5 y6 h1l h1m h2l h2m h3l h3m h4l h4h h5l h5h h6l h6h
-      · exact partC_0011_m1_1 y1 y2 y3 y4 y5 y6 h1l h1m h2l h2m (le_of_not_ge h3m) h3h h4l h4h h5l
-        h5h h6l h6h
+      · exact partC_0011_m1_1 y1 y2 y3 y4 y5 y6 h1l h1m h2l h2m
+          (le_of_not_ge h3m) h3h h4l h4h h5l h5h h6l h6h
     · by_cases h3m : y3 ≤ 2 * h0
       · exact gamma4_rad2_V4_goal cOxIdx1 (Or.inl rfl) (vec6 y1 y2 y3 y4 y5 y6) (by
           simpa [permAct, cOxIdx1, vec6] using partC_0011_m1_1 y1 y3 y2 y4 y6 y5 h1l h1m h3l h3m

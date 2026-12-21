@@ -66,9 +66,14 @@ theorem lpW1_8082208587 : lpIneqStatement_069 := by
               cert_nliLp_8082208587_s1_clean_y4
             (vec6 y1 a2 a3 q a5 a6) (fun i => by
               fin_cases i <;>
-                (dsimp [box_nliLp_8082208587_s1_clean_y4, tBox, vec6]; simp only [qrToQ_def]; norm_num;
-                  first | done | constructor <;> linarith [hy1.1, hy1.2, b2.1, b2.2, b3.1, b3.2, hq.1, hq.2,
-              hy4.2, b5.1, b5.2, b6.1, b6.2]))
+                (dsimp [box_nliLp_8082208587_s1_clean_y4, tBox, vec6]
+                 simp only [qrToQ_def]
+                 norm_num
+                 first
+                 | done
+                 | constructor <;> linarith
+                     [hy1.1, hy1.2, b2.1, b2.2, b3.1, b3.2, hq.1, hq.2,
+                       hy4.2, b5.1, b5.2, b6.1, b6.2]))
             (fun p hp => by
               simp only [List.mem_singleton] at hp
               subst hp
@@ -99,9 +104,14 @@ theorem lpW1_8082208587 : lpIneqStatement_069 := by
               cert_nliLp_8082208587_s2_clean_y5
             (vec6 y1 a2 a3 2 q a6) (fun i => by
               fin_cases i <;>
-                (dsimp [box_nliLp_8082208587_s2_clean_y5, tBox, vec6]; simp only [qrToQ_def]; norm_num;
-                  first | done | constructor <;> linarith [hy1.1, hy1.2, b2.1, b2.2, b3.1, b3.2, hq.1, hq.2,
-              b5.2, b6.1, b6.2])) (fun _ h => by cases h) trivial
+                (dsimp [box_nliLp_8082208587_s2_clean_y5, tBox, vec6]
+                 simp only [qrToQ_def]
+                 norm_num
+                 first
+                 | done
+                 | constructor <;> linarith
+                     [hy1.1, hy1.2, b2.1, b2.2, b3.1, b3.2, hq.1, hq.2,
+                       b5.2, b6.1, b6.2])) (fun _ h => by cases h) trivial
           simp only [cleanDerivTarget, Bool.false_eq_true, ↓reduceIte, Fin.val_one, vec6,
             V2Sound.qrToQ] at hp; norm_num at hp; simpa using hp)
     have := hstep y2 y3 y5 y6 hy2 hy3 hy5' hy6'
@@ -145,12 +155,21 @@ theorem lpW1_8082208587 : lpIneqStatement_069 := by
     linarith
   have hs4 : 0 < taum y1 2 2 2 (63 / 25) (63 / 25) - 2759 / 10000 := by
     have hp := eulerTaum_pos_on_sub252
-      (fun x hx i => by have hi := hx i; fin_cases i <;> (dsimp [box_nliLp_8082208587_s4_euler_1d,
-        tBox, vec6] at hi ⊢; simp only [qrToQ_def] at hi ⊢; norm_num at hi; exact ⟨by linarith
-        [hi.1], by linarith [hi.2]⟩))
+      (fun x hx i => by
+        have hi := hx i
+        fin_cases i <;>
+          (dsimp [box_nliLp_8082208587_s4_euler_1d, tBox, vec6] at hi ⊢
+           simp only [qrToQ_def] at hi ⊢
+           norm_num at hi
+           exact ⟨by linarith [hi.1], by linarith [hi.2]⟩))
       cert_nliLp_8082208587_s4_euler_1d (x := vec6 y1 2 2 2 (63 / 25) (63 / 25))
-      (fun i => by fin_cases i <;> (dsimp [box_nliLp_8082208587_s4_euler_1d, tBox, vec6]; simp only
-        [qrToQ_def]; norm_num; first | done | exact hy1)) (fun _ h => by cases h)
+      (fun i => by
+        fin_cases i <;>
+          (dsimp [box_nliLp_8082208587_s4_euler_1d, tBox, vec6]
+           simp only [qrToQ_def]
+           norm_num
+           first | done | exact hy1))
+      (fun _ h => by cases h)
     simp only [Fin.sum_univ_six, vec6, qrToQ_def] at hp; norm_num at hp; linarith
   linarith
 

@@ -549,32 +549,37 @@ theorem TreeOKGeo.splitQuad_mixed (hlpineq : LpIneqs)
     set b := st.ctx.P (.inl (.ye (v1, v3)))
     rcases split4_cases a b with ⟨hab, ha8⟩ | ⟨hba, hb8⟩ | ⟨hab, h8a, ha3⟩ | ⟨hba, h8b, hb3⟩ | ⟨h3a,
       h3b⟩
-    · exact ⟨0, by simp, st.stepQuad hlpineq h12' h4_12' e12_5 e12_6 e12_8 e12_9 (by rw [hy4_12];
-      exact le_trans ha8 hs8_le_3),
+    · exact ⟨0, by simp, st.stepQuad hlpineq h12' h4_12' e12_5 e12_6 e12_8 e12_9 (by
+          rw [hy4_12]
+          exact le_trans ha8 hs8_le_3),
         by
           change u2splitAt st.ctx.gdata (v1, v2) = cgU2 (quadSplitNode v0 v1 v2 v3) 0 g
           rw [hgd]
           rfl, ⟨hab, ha8, rfl, rfl, rfl⟩⟩
-    · exact ⟨1, by simp, st.stepQuad hlpineq h01' h4_01' e01_5 e01_6 e01_8 e01_9 (by rw [hy4_01];
-      exact le_trans hb8 hs8_le_3),
+    · exact ⟨1, by simp, st.stepQuad hlpineq h01' h4_01' e01_5 e01_6 e01_8 e01_9 (by
+          rw [hy4_01]
+          exact le_trans hb8 hs8_le_3),
         by
           change u2splitAt st.ctx.gdata (v0, v1) = cgU2 (quadSplitNode v0 v1 v2 v3) 1 g
           rw [hgd]
           rfl, ⟨hba, hb8, rfl, rfl, rfl⟩⟩
-    · exact ⟨2, by simp, st.stepQuad hlpineq h12' h4_12' e12_5 e12_6 e12_8 e12_9 (by rw [hy4_12];
-      exact ha3),
+    · exact ⟨2, by simp, st.stepQuad hlpineq h12' h4_12' e12_5 e12_6 e12_8 e12_9 (by
+          rw [hy4_12]
+          exact ha3),
         by
           change u2splitAt st.ctx.gdata (v1, v2) = cgU2 (quadSplitNode v0 v1 v2 v3) 2 g
           rw [hgd]
           rfl, ⟨hab, h8a, ha3, rfl, rfl, rfl⟩⟩
-    · exact ⟨3, by simp, st.stepQuad hlpineq h01' h4_01' e01_5 e01_6 e01_8 e01_9 (by rw [hy4_01];
-      exact hb3),
+    · exact ⟨3, by simp, st.stepQuad hlpineq h01' h4_01' e01_5 e01_6 e01_8 e01_9 (by
+          rw [hy4_01]
+          exact hb3),
         by
           change u2splitAt st.ctx.gdata (v0, v1) = cgU2 (quadSplitNode v0 v1 v2 v3) 3 g
           rw [hgd]
           rfl, ⟨hba, h8b, hb3, rfl, rfl, rfl⟩⟩
-    · exact ⟨4, by simp, st, by show st.ctx.gdata = cgU2 (quadSplitNode v0 v1 v2 v3) 4 g; rw [hgd];
-      rfl, ⟨h3a, h3b, rfl⟩⟩
+    · exact ⟨4, by simp, st, by
+        rw [hgd]
+        rfl, ⟨h3a, h3b, rfl⟩⟩
   · intro i hi
     match i with
     | 0 => exact hc0

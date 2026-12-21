@@ -124,8 +124,8 @@ theorem lpW1_1395142356 : lpIneqStatement_085 := by
       / 25 := by
       intro x hx i; have hi := hx i
       fin_cases i <;>
-        (dsimp [box_nliLp_1395142356_face_3d_LLH, tBox, vec6] at hi ⊢; simp only [qrToQ_def] at hi ⊢;
-          norm_num at hi; exact ⟨by linarith, by linarith⟩)
+        (dsimp [box_nliLp_1395142356_face_3d_LLH, tBox, vec6] at hi ⊢;
+          simp only [qrToQ_def] at hi ⊢; norm_num at hi; exact ⟨by linarith, by linarith⟩)
     by_cases h23 : a2 ≤ a3
     · exact heval hsub cert_nliLp_1395142356_face_3d_LLH (fun i => by
         fin_cases i <;>
@@ -156,8 +156,8 @@ theorem lpW1_1395142356 : lpIneqStatement_085 := by
       / 25 := by
       intro x hx i; have hi := hx i
       fin_cases i <;>
-        (dsimp [box_nliLp_1395142356_face_3d_LHH, tBox, vec6] at hi ⊢; simp only [qrToQ_def] at hi ⊢;
-          norm_num at hi; exact ⟨by linarith, by linarith⟩)
+        (dsimp [box_nliLp_1395142356_face_3d_LHH, tBox, vec6] at hi ⊢;
+          simp only [qrToQ_def] at hi ⊢; norm_num at hi; exact ⟨by linarith, by linarith⟩)
     by_cases h23 : a2 ≤ a3
     · exact heval hsub cert_nliLp_1395142356_face_3d_LHH (fun i => by
         fin_cases i <;>
@@ -190,8 +190,8 @@ theorem lpW1_1395142356 : lpIneqStatement_085 := by
       63 / 25 := by
         intro x hx i; have hi := hx i
         fin_cases i <;>
-          (dsimp [box_nliLp_1395142356_face_3d_LLL, tBox, vec6] at hi ⊢; simp only [qrToQ_def] at hi ⊢;
-            norm_num at hi; exact ⟨by linarith, by linarith⟩)
+          (dsimp [box_nliLp_1395142356_face_3d_LLL, tBox, vec6] at hi ⊢;
+            simp only [qrToQ_def] at hi ⊢; norm_num at hi; exact ⟨by linarith, by linarith⟩)
       exact s3_sort_taum (P := fun b1 b2 b3 b4 b5 b6 =>
           (2 ≤ b1 ∧ b1 ≤ 63 / 25) → (2 ≤ b2 ∧ b2 ≤ 63 / 25) → (2 ≤ b3 ∧ b3 ≤ 63 / 25) →
           b4 = 2 → b5 = 2 → b6 = 2 →

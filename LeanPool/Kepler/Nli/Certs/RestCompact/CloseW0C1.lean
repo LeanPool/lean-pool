@@ -62,8 +62,10 @@ private theorem boxOK_of_check {b : CBox6} (h : checkBoxOK b = true) : BoxOK b :
   simp only [checkBoxOK, Bool.and_eq_true, List.all_eq_true] at h
   refine ⟨by have := ratLeQr_sound (by norm_num) h.1.1; norm_num at this; linarith,
           by have := qrLeRat_sound (by norm_num) h.1.2; norm_num at this; linarith,
-          fun i => by have := ratLeQr_sound (by norm_num) (h.2 i (List.mem_finRange i)).1; norm_num
-            at this; linarith,
+          fun i => by
+            have hbound := ratLeQr_sound (by norm_num) (h.2 i (List.mem_finRange i)).1
+            norm_num at hbound
+            linarith,
           fun i => qrLeRat_sound (by norm_num) (h.2 i (List.mem_finRange i)).2⟩
 
 private def checkBoxLm (lm : Fin 6 → Bool) (b : CBox6) : Bool :=
@@ -250,8 +252,9 @@ private theorem close_ztg_branch (y1 y2 y3 y4 y5 y6 : ℝ) (b0 b2 b3 : Bool)
     refine restCornerDom_of_bounds (by linarith [nb17_two_hminus_bounds.1]) (by linarith
       [two_hplus_eq]) (fun i => ?_)
     rcases fin6_cases i with rfl | rfl | rfl | rfl | rfl | rfl
-    · exact ⟨by linarith [nb17_two_hminus_bounds.1], by rw [h0e]; exact le_trans h1h
-      two_hplus_le_sqrt8⟩
+    · exact ⟨by linarith [nb17_two_hminus_bounds.1], by
+        rw [h0e]
+        exact le_trans h1h two_hplus_le_sqrt8⟩
     · have h := hx 1; simp at h; exact ⟨h.1, le_trans h.2 two_hminus_le_sqrt8⟩
     · exact ⟨by linarith [nb17_two_hminus_bounds.1], by rw [h2e]; exact h3h⟩
     · exact ⟨by linarith [nb17_two_hminus_bounds.1], by rw [h3e]; exact h4h⟩
@@ -325,7 +328,7 @@ theorem nliRestZTGIJCF4_1_1_0_0 : bank_ZTGIJCF4_1_1_0_0 := by
   · by_cases hy3 : y3 ≤ 2 * h0
     · by_cases hy4 : y4 ≤ 2 * h0
       · exact close_ztg_branch y1 y2 y3 y4 y5 y6 true true true h1l h1h h2l h2h h3l h3h h4l h4h h5l
-        h5h h6l h6h hy1 hy3 hy4
+          h5h h6l h6h hy1 hy3 hy4
           b111_p256_fbase_box b111_p256_fbase_tree b111_p256_fbase_ok
           [1] b111_p56_f2_box b111_p56_f2_tree b111_p56_f2_ok
           [4] b111_p26_f5_box b111_p26_f5_tree b111_p26_f5_ok
@@ -336,7 +339,7 @@ theorem nliRestZTGIJCF4_1_1_0_0 : bank_ZTGIJCF4_1_1_0_0 := by
           [5, 1, 4] b111_pnone_f256_box b111_pnone_f256_tree b111_pnone_f256_ok
           (by decide)
       · exact close_ztg_branch y1 y2 y3 y4 y5 y6 true true false h1l h1h h2l h2h h3l h3h h4l h4h h5l
-        h5h h6l h6h hy1 hy3 (le_of_not_ge hy4)
+          h5h h6l h6h hy1 hy3 (le_of_not_ge hy4)
           b110_p256_fbase_box b110_p256_fbase_tree b110_p256_fbase_ok
           [1] b110_p56_f2_box b110_p56_f2_tree b110_p56_f2_ok
           [4] b110_p26_f5_box b110_p26_f5_tree b110_p26_f5_ok
@@ -348,7 +351,7 @@ theorem nliRestZTGIJCF4_1_1_0_0 : bank_ZTGIJCF4_1_1_0_0 := by
           (by decide)
     · by_cases hy4 : y4 ≤ 2 * h0
       · exact close_ztg_branch y1 y2 y3 y4 y5 y6 true false true h1l h1h h2l h2h h3l h3h h4l h4h h5l
-        h5h h6l h6h hy1 (le_of_not_ge hy3) hy4
+          h5h h6l h6h hy1 (le_of_not_ge hy3) hy4
           b101_p256_fbase_box b101_p256_fbase_tree b101_p256_fbase_ok
           [1] b101_p56_f2_box b101_p56_f2_tree b101_p56_f2_ok
           [4] b101_p26_f5_box b101_p26_f5_tree b101_p26_f5_ok
@@ -372,7 +375,7 @@ theorem nliRestZTGIJCF4_1_1_0_0 : bank_ZTGIJCF4_1_1_0_0 := by
   · by_cases hy3 : y3 ≤ 2 * h0
     · by_cases hy4 : y4 ≤ 2 * h0
       · exact close_ztg_branch y1 y2 y3 y4 y5 y6 false true true h1l h1h h2l h2h h3l h3h h4l h4h h5l
-        h5h h6l h6h (le_of_not_ge hy1) hy3 hy4
+          h5h h6l h6h (le_of_not_ge hy1) hy3 hy4
           b011_p256_fbase_box b011_p256_fbase_tree b011_p256_fbase_ok
           [1] b011_p56_f2_box b011_p56_f2_tree b011_p56_f2_ok
           [4] b011_p26_f5_box b011_p26_f5_tree b011_p26_f5_ok
@@ -431,7 +434,8 @@ theorem nliRestZTGIJCF4_0_0_0_1 : bank_ZTGIJCF4_0_0_0_1 := by
     (by simp [bank_ZTGIJCF4lo]; exact h3l) (by simp [bank_ZTGIJCF4hi]; exact h3h)
   simp only [bankGenMid, ↓reduceIte, show (0 : Nat) ≠ 1 by decide] at hr
   have hinv := v4_perm_invariants cOxIdx2 (Or.inr (Or.inl rfl)) (vec6 y1 y2 y3 y4 y5 y6)
-  have hp : permAct cOxIdx2 (vec6 y1 y2 y3 y4 y5 y6) = vec6 y1 y5 y6 y4 y2 y3 := by funext i;
+  have hp : permAct cOxIdx2 (vec6 y1 y2 y3 y4 y5 y6) = vec6 y1 y5 y6 y4 y2 y3 := by
+    funext i
     fin_cases i <;> rfl
   rw [hp] at hinv; simp only [vec6] at hinv
   rw [hinv.2.1, hinv.2.2.1, hinv.2.2.2.1] at hr
@@ -451,7 +455,8 @@ theorem nliRestZTGIJCF4_0_0_1_0 : bank_ZTGIJCF4_0_0_1_0 := by
     (by simp [bank_ZTGIJCF4lo]; exact h2l) (by simp [bank_ZTGIJCF4hi]; exact h2h)
   simp only [bankGenMid, ↓reduceIte, show (0 : Nat) ≠ 1 by decide] at hr
   have hinv := v4_perm_invariants cOxIdx3 (Or.inr (Or.inr rfl)) (vec6 y1 y2 y3 y4 y5 y6)
-  have hp : permAct cOxIdx3 (vec6 y1 y2 y3 y4 y5 y6) = vec6 y1 y6 y5 y4 y3 y2 := by funext i;
+  have hp : permAct cOxIdx3 (vec6 y1 y2 y3 y4 y5 y6) = vec6 y1 y6 y5 y4 y3 y2 := by
+    funext i
     fin_cases i <;> rfl
   rw [hp] at hinv; simp only [vec6] at hinv
   rw [hinv.2.1, hinv.2.2.1, hinv.2.2.2.1] at hr
@@ -471,7 +476,8 @@ theorem nliRestZTGIJCF4_0_1_0_1 : bank_ZTGIJCF4_0_1_0_1 := by
     (by simp [bank_ZTGIJCF4lo]; exact h3l) (by simp [bank_ZTGIJCF4hi]; exact h3h)
   simp only [bankGenMid, ↓reduceIte, show (0 : Nat) ≠ 1 by decide] at hr
   have hinv := v4_perm_invariants cOxIdx2 (Or.inr (Or.inl rfl)) (vec6 y1 y2 y3 y4 y5 y6)
-  have hp : permAct cOxIdx2 (vec6 y1 y2 y3 y4 y5 y6) = vec6 y1 y5 y6 y4 y2 y3 := by funext i;
+  have hp : permAct cOxIdx2 (vec6 y1 y2 y3 y4 y5 y6) = vec6 y1 y5 y6 y4 y2 y3 := by
+    funext i
     fin_cases i <;> rfl
   rw [hp] at hinv; simp only [vec6] at hinv
   rw [hinv.2.1, hinv.2.2.1, hinv.2.2.2.1] at hr
@@ -491,7 +497,8 @@ theorem nliRestZTGIJCF4_0_1_1_0 : bank_ZTGIJCF4_0_1_1_0 := by
     (by simp [bank_ZTGIJCF4lo]; exact h2l) (by simp [bank_ZTGIJCF4hi]; exact h2h)
   simp only [bankGenMid, ↓reduceIte, show (0 : Nat) ≠ 1 by decide] at hr
   have hinv := v4_perm_invariants cOxIdx3 (Or.inr (Or.inr rfl)) (vec6 y1 y2 y3 y4 y5 y6)
-  have hp : permAct cOxIdx3 (vec6 y1 y2 y3 y4 y5 y6) = vec6 y1 y6 y5 y4 y3 y2 := by funext i;
+  have hp : permAct cOxIdx3 (vec6 y1 y2 y3 y4 y5 y6) = vec6 y1 y6 y5 y4 y3 y2 := by
+    funext i
     fin_cases i <;> rfl
   rw [hp] at hinv; simp only [vec6] at hinv
   rw [hinv.2.1, hinv.2.2.1, hinv.2.2.2.1] at hr

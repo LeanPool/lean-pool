@@ -259,8 +259,8 @@ def fhbSkipProp (innerCut : Option OxI.QR) (x : Fin 6 → ℝ) : Prop :=
 private theorem checkRestLeafAnalytic56_as_tree (sp : RestAnalyticSpec)
     (cur : CBox6) (cert : RestTree) (h : checkRestLeafAnalytic56 sp cur cert = true) :
     checkRestTreeAnalytic56 [sp] [] [] .id cur cert = true ∧ restTreeNoMonoConcave cert = true := by
-  cases cert <;> simp [checkRestTreeAnalytic56, checkRestLeafAnalytic56, restTreeNoMonoConcave] at h
-    ⊢ <;> exact h
+  cases cert <;>
+    simp [checkRestTreeAnalytic56, restTreeNoMonoConcave] at h ⊢ <;> exact h
 
 /-- Universal soundness of `checkFhbM0TreeAnalytic56` reusing
 `restSpec_tree_sound_goal_noMC_analytic` on leaves! -/
@@ -436,8 +436,8 @@ theorem eval_fhbM0_tree_analytic (cfg : RestFormulaCfg) (S : Finset (Fin 6))
       · cases mode <;> simp [Z2SplitMode.allowedIn] at hallow
       · rfl
     have hmode_perm : mode.perm = cOxIdx3 := by
-      rw [hsym_z2] at hallow; cases mode <;> simp [Z2SplitMode.allowedIn, Z2SplitMode.perm] at
-        hallow ⊢
+      rw [hsym_z2] at hallow
+      cases mode <;> simp [Z2SplitMode.allowedIn, Z2SplitMode.perm] at hallow ⊢
     have hperm_invol : ∀ y, permAct mode.perm (permAct mode.perm y) = y := by
       intro y; funext i; cases mode <;> (fin_cases i <;> rfl)
     have hperm_a : mode.perm mode.pair.1 = mode.pair.2 := by cases mode <;> rfl
@@ -551,13 +551,16 @@ theorem pin_y1_m0_down (cfg : RestFormulaCfg)
         rw [hEqz z hz]; linarith [((hdom_t (z 0) (hz 0).1 (hz 0).2).2.2.1 i).1])
       (fun z hz => by rw [hEqz z hz]; exact (hdom_t (z 0) (hz 0).1 (hz 0).2).2.2.2)
       (fun z hz i => by
+        change (if cfg.lmMask i then z i ≤ 2 * h0 else 2 * h0 ≤ z i)
         rw [hEqz z hz]
         by_cases h0i : i = 0
         · subst h0i; simp [hlm0, vec6]; have hz0 := (hz 0).1; simp [vec6] at hz0; linarith
         · have hi := hlm_rest i h0i
           have heq : vec6 (z 0) y2 y3 y4 y5 y6 i = vec6 y1c y2 y3 y4 y5 y6 i := by
-            rcases fin6_cases i with rfl | rfl | rfl | rfl | rfl | rfl <;> first | exact absurd rfl
-              h0i | rfl
+            rcases fin6_cases i with rfl | rfl | rfl | rfl | rfl | rfl <;>
+              first
+              | exact absurd rfl h0i
+              | rfl
           simpa [heq] using hi)
       (fun z hz hlt _ => by have hz0 := (hz 0).1; simp [vec6] at hz0 hlt; linarith)
       (fun y z hzy hyb _ hGz =>
@@ -698,8 +701,9 @@ theorem close_z2_35_4_fhbM0 (cfg : RestFormulaCfg) (y1Hi : ℝ) (P : ℝ → ℝ
         [nb17_two_hminus_bounds.1]) ha6l ha6h)
       (fun z hz hlt hlm3 => hgt4 (z 3) hlt (hz 3).2 hlm3)
       (fun z hz hz3 => by rw [hEqz z hz, hz3]; exact hface4 a2 a6 ha2l ha2h ha6l ha6h hPa)
-      (fun z hz hlt => by rw [hEqz z hz]; exact hs3 a2 (z 3) a6 ha2l ha2h hlt (hz 3).2 ha6l ha6h
-        hPa)
+      (fun z hz hlt => by
+        rw [hEqz z hz]
+        exact hs3 a2 (z 3) a6 ha2l ha2h hlt (hz 3).2 ha6l ha6h hPa)
       (vec6 y1c a2 2 y4 2 a6) (fun i => by fin_cases i <;> simp [vec6, h4l])
   -- Step B: y3 = 2, arbitrary b5 ∈ [2, 2*hminus], any (a2, a6) satisfying P a2 a6
   have hB : ∀ a2 b5 a6 : ℝ, 2 ≤ a2 → a2 ≤ 2 * hminus → 2 ≤ b5 → b5 ≤ 2 * hminus → 2 ≤ a6 → a6 ≤ 2 *
@@ -720,8 +724,9 @@ theorem close_z2_35_4_fhbM0 (cfg : RestFormulaCfg) (y1Hi : ℝ) (P : ℝ → ℝ
         [nb17_two_hminus_bounds.1]) h4l le_rfl (hz 4).1 (le_trans (hz 4).2 hb5h) ha6l ha6h)
       (fun _ _ _ h => by rw [hlm4] at h; cases h)
       (fun z hz hz4 => by rw [hEqz z hz, hz4]; exact hA a2 a6 ha2l ha2h ha6l ha6h hPa)
-      (fun z hz hlt => by rw [hEqz z hz]; exact hs2 a2 (z 4) a6 ha2l ha2h hlt (le_trans (hz 4).2
-        hb5h) ha6l ha6h hPa)
+      (fun z hz hlt => by
+        rw [hEqz z hz]
+        exact hs2 a2 (z 4) a6 ha2l ha2h hlt (le_trans (hz 4).2 hb5h) ha6l ha6h hPa)
       (vec6 y1c a2 2 y4 b5 a6) (fun i => by fin_cases i <;> simp [vec6, hb5l])
   -- Step B': y5 = 2, arbitrary b3 ∈ [2, 2*hminus] by cOxIdx3 mirror of hB!
   have hB' : ∀ b3 : ℝ, 2 ≤ b3 → b3 ≤ 2 * hminus →
@@ -771,9 +776,11 @@ theorem close_z2_35_4_fhbM0 (cfg : RestFormulaCfg) (y1Hi : ℝ) (P : ℝ → ℝ
       · exact Or.inr (by rw [← heq 1 (by decide), ← heq 5 (by decide)]; exact hE))
     (fun k hk z hz hzk => by
       rw [hEqz z hz]
-      simp at hk; rcases hk with rfl | rfl
-      · simp [lo, vec6] at hzk; rw [hzk]; exact hB y2 (z 4) y6 h2l h2h (hz 4).1 (le_trans (hz 4).2
-        h5h) h6l h6h hPy
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+      rcases hk with rfl | rfl
+      · simp only [lo, vec6] at hzk
+        rw [hzk]
+        exact hB y2 (z 4) y6 h2l h2h (hz 4).1 (le_trans (hz 4).2 h5h) h6l h6h hPy
       · simp [lo, vec6] at hzk; rw [hzk]; exact hB' (z 2) (hz 2).1 (le_trans (hz 2).2 h3h))
     (fun z hz hgt => by
       rw [hEqz z hz]
@@ -783,8 +790,11 @@ theorem close_z2_35_4_fhbM0 (cfg : RestFormulaCfg) (y1Hi : ℝ) (P : ℝ → ℝ
         hD⟩ | hR | hE
       · exact Or.inl hF
       · right; right
-        have hlmk : cfg.lmMask k = true := by simp at hk; rcases hk with rfl | rfl; exact hlm2;
-          exact hlm4
+        have hlmk : cfg.lmMask k = true := by
+          simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+          rcases hk with rfl | rfl
+          · exact hlm2
+          · exact hlm4
         refine ⟨k, hk, restDerivTarget k cfg (vec6 y1c y2 (z 2) y4 (z 4) y6) / Real.sqrt (deltaXY
           (vec6 y1c y2 (z 2) y4 (z 4) y6)), ?_, ?_⟩
         · exact restGamma4F_hasDerivWithinAt_axis k cfg _ (fun i => by linarith [(hdomz.2.2.1 i).1])
