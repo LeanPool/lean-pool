@@ -558,6 +558,21 @@ theorem exists_decomposition_apply_add_apply_lt
   have hε_le_zero : ε ≤ 0 := hglb.2 hlower
   exact (not_lt_of_ge hε_le_zero) hε
 
+/-- Bound the value of a positive functional on a finite supremum by bounding every
+positive decomposition of that functional. -/
+theorem apply_finset_sup_le_of_decompositions {ι : Type*} {s : Finset ι}
+    (hs : s.Nonempty) {ψ : StrongDual ℝ X} (hψ : 0 ≤ ψ) (x : ι → X) {r : ℝ}
+    (bound : ∀ χ : ι → StrongDual ℝ X, (∀ i ∈ s, 0 ≤ χ i) →
+      (∑ i ∈ s, χ i) = ψ → (∑ i ∈ s, χ i (x i)) ≤ r) :
+    ψ (s.sup' hs x) ≤ r := by
+  let e := equivOrderDualSpace (X := X)
+  have hp : 0 ≤ e ψ := hψ
+  apply (OrderBoundedHom.isLUB_apply_finset_sup hs hp x).2
+  rintro _ ⟨θ, hθ, hsum, rfl⟩
+  refine bound (fun i => e.symm (θ i)) hθ ?_
+  rw [← map_sum, hsum]
+  exact e.symm_apply_apply ψ
+
 end BanachLattice
 
 end StrongDual

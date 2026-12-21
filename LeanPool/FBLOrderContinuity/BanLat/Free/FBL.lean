@@ -664,10 +664,10 @@ theorem of_injective : Function.Injective (of : E → FBL E) := by
 
 /-- The copy of the concrete free vector lattice from `FVLv.lean` inside `FBL E`. -/
 def ofFVLv : FVLv E →ₗ[ℝ] FBL E := by
-  exact (FVLv.lift (ofLinear (E := E))).toLinearMap
+  exact (FVLv.lift (E := E) (Y := FBL E) (ofLinear (E := E))).toLinearMap
 
 @[simp]
-theorem ofFVLv_of (x : E) : ofFVLv (FVLv.of x) = of x := by
+theorem ofFVLv_of (x : E) : ofFVLv (E := E) (FVLv.of x) = of x := by
   change FVLv.lift (E := E) (Y := FBL E) (ofLinear (E := E)) (FVLv.of x) = of x
   exact FVLv.lift_of (T := ofLinear (E := E)) x
 
@@ -700,7 +700,7 @@ theorem denseRange_ofFVLv : DenseRange (ofFVLv (E := E)) := by
     refine ⟨LLexpr.eval (fun i : Fin n => FVLv.of (x i)) e, ?_⟩
     apply Subtype.ext
     have hmap :
-        ofFVLv (LLexpr.eval (fun i : Fin n => FVLv.of (x i)) e) =
+        ofFVLv (E := E) (LLexpr.eval (fun i : Fin n => FVLv.of (x i)) e) =
           LLexpr.eval (fun i : Fin n => of (x i)) e := by
       have hof (f : FVLv E) :
           ofFVLv (E := E) f = FVLv.lift (E := E) (Y := FBL E) (ofLinear (E := E)) f := rfl
@@ -711,7 +711,7 @@ theorem denseRange_ofFVLv : DenseRange (ofFVLv (E := E)) := by
         LLexpr.map_eval (FVLv.lift (E := E) (Y := FBL E) (ofLinear (E := E)))
           (fun i : Fin n => FVLv.of (x i)) e
     calc
-      ((ofFVLv (LLexpr.eval (fun i : Fin n => FVLv.of (x i)) e) : FBL E) : FunctionSpace E)
+      ((ofFVLv (E := E) (LLexpr.eval (fun i : Fin n => FVLv.of (x i)) e) : FBL E) : FunctionSpace E)
           = ((LLexpr.eval (fun i : Fin n => of (x i)) e : FBL E) : FunctionSpace E) := by
             rw [hmap]
       _ = LLexpr.eval (fun i : Fin n => dualEval E (x i)) e := by
@@ -876,13 +876,13 @@ theorem liftFVLv_supSubLinearCombination {m p n : ℕ} (T : E →L[ℝ] X)
 
 theorem ofFVLv_linearCombination_apply {n : ℕ}
     (x : Fin n → E) (a : Fin n → ℝ) (φ : FVLv.dualUnitBall E) :
-    (ofFVLv (fvlvLinearCombination x a) : FBL E) φ =
+    (ofFVLv (E := E) (fvlvLinearCombination x a) : FBL E) φ =
       dualLinearCombination x a φ := by
   let ev : FBL E →ₗ[ℝ] ℝ :=
     { toFun := fun f => f φ
       map_add' := fun _ _ => rfl
       map_smul' := fun _ _ => rfl }
-  change ev (ofFVLv (fvlvLinearCombination x a)) = dualLinearCombination x a φ
+  change ev (ofFVLv (E := E) (fvlvLinearCombination x a)) = dualLinearCombination x a φ
   change
       ev
         (liftFVLv (T := (ofLinearIsometry (E := E)).toContinuousLinearMap)
@@ -904,7 +904,7 @@ def evalAtFBL (φ : FVLv.dualUnitBall E) : VecLatHom (FBL E) ℝ where
 theorem ofFVLv_supSubLinearCombination_apply {m p n : ℕ}
     (x : Fin n → E) (a : Fin (m + 1) → Fin n → ℝ)
     (b : Fin (p + 1) → Fin n → ℝ) (φ : FVLv.dualUnitBall E) :
-    (ofFVLv
+    (ofFVLv (E := E)
         (finiteSup (fun i : Fin (m + 1) => fvlvLinearCombination x (a i)) -
           finiteSup (fun j : Fin (p + 1) => fvlvLinearCombination x (b j))) :
         FBL E) φ =
@@ -1358,8 +1358,13 @@ theorem norm_liftFVLv_le (T : E →L[ℝ] X) (f : FVLv E) :
 
 theorem dist_liftFVLv_le (T : E →L[ℝ] X) (f g : FVLv E) :
     dist (liftFVLv T f) (liftFVLv T g) ≤ ‖T‖ * dist (ofFVLv (E := E) f) (ofFVLv (E := E) g) := by
-  rw [dist_eq_norm, dist_eq_norm, ← map_sub, ← LinearMap.map_sub]
-  exact norm_liftFVLv_le (T := T) (f - g)
+  calc
+    dist (liftFVLv T f) (liftFVLv T g) = ‖liftFVLv T (f - g)‖ :=
+      (dist_eq_norm _ _).trans (congrArg norm ((liftFVLv T).toLinearMap.map_sub f g)).symm
+    _ ≤ ‖T‖ * ‖ofFVLv (E := E) (f - g)‖ := norm_liftFVLv_le (T := T) (f - g)
+    _ = ‖T‖ * dist (ofFVLv (E := E) f) (ofFVLv (E := E) g) :=
+      congrArg (‖T‖ * ·) ((congrArg norm ((ofFVLv (E := E)).map_sub f g)).trans
+        (dist_eq_norm _ _).symm)
 
 /-- The continuous extension of the algebraic lift to the free Banach lattice. -/
 noncomputable def liftAux (T : E →L[ℝ] X) : FBL E →L[ℝ] X :=
@@ -1381,7 +1386,8 @@ def lift (T : E →L[ℝ] X) : VecLatHom (FBL E) X := by
       map_sup' := ?_
       map_inf' := ?_ }
   · intro y z
-    let e : FVLv E × FVLv E → FBL E × FBL E := fun p => (ofFVLv p.1, ofFVLv p.2)
+    let e : FVLv E × FVLv E → FBL E × FBL E :=
+      fun p => (ofFVLv (E := E) p.1, ofFVLv (E := E) p.2)
     have he : DenseRange e := (denseRange_ofFVLv (E := E)).prodMap (denseRange_ofFVLv (E := E))
     have hg : Continuous fun p : FBL E × FBL E => liftAux T (p.1 ⊔ p.2) :=
       (liftAux T).continuous.comp (continuous_fst.sup continuous_snd)
@@ -1394,16 +1400,19 @@ def lift (T : E →L[ℝ] X) : VecLatHom (FBL E) X := by
       he.equalizer hg hh (by
         funext p
         rcases p with ⟨f, g⟩
-        have hof_sup : ofFVLv (f ⊔ g) = ofFVLv f ⊔ ofFVLv g := by
+        have hof_sup : ofFVLv (E := E) (f ⊔ g) = ofFVLv (E := E) f ⊔ ofFVLv (E := E) g := by
           change liftFVLv (T := (ofLinearIsometry (E := E)).toContinuousLinearMap) (f ⊔ g) =
             liftFVLv (T := (ofLinearIsometry (E := E)).toContinuousLinearMap) f ⊔
               liftFVLv (T := (ofLinearIsometry (E := E)).toContinuousLinearMap) g
           exact map_sup _ _ _
-        change liftAux T (ofFVLv f ⊔ ofFVLv g) = liftAux T (ofFVLv f) ⊔ liftAux T (ofFVLv g)
-        rw [← hof_sup, liftAux_ofFVLv, liftAux_ofFVLv, liftAux_ofFVLv, map_sup])
+        change liftAux T (ofFVLv (E := E) f ⊔ ofFVLv (E := E) g) =
+          liftAux T (ofFVLv (E := E) f) ⊔ liftAux T (ofFVLv (E := E) g)
+        rw [← hof_sup, liftAux_ofFVLv, liftAux_ofFVLv, liftAux_ofFVLv]
+        exact (liftFVLv T).map_sup' f g)
     exact congrFun hEq (y, z)
   · intro y z
-    let e : FVLv E × FVLv E → FBL E × FBL E := fun p => (ofFVLv p.1, ofFVLv p.2)
+    let e : FVLv E × FVLv E → FBL E × FBL E :=
+      fun p => (ofFVLv (E := E) p.1, ofFVLv (E := E) p.2)
     have he : DenseRange e := (denseRange_ofFVLv (E := E)).prodMap (denseRange_ofFVLv (E := E))
     have hg : Continuous fun p : FBL E × FBL E => liftAux T (p.1 ⊓ p.2) :=
       (liftAux T).continuous.comp (continuous_fst.inf continuous_snd)
@@ -1416,13 +1425,15 @@ def lift (T : E →L[ℝ] X) : VecLatHom (FBL E) X := by
       he.equalizer hg hh (by
         funext p
         rcases p with ⟨f, g⟩
-        have hof_inf : ofFVLv (f ⊓ g) = ofFVLv f ⊓ ofFVLv g := by
+        have hof_inf : ofFVLv (E := E) (f ⊓ g) = ofFVLv (E := E) f ⊓ ofFVLv (E := E) g := by
           change liftFVLv (T := (ofLinearIsometry (E := E)).toContinuousLinearMap) (f ⊓ g) =
             liftFVLv (T := (ofLinearIsometry (E := E)).toContinuousLinearMap) f ⊓
               liftFVLv (T := (ofLinearIsometry (E := E)).toContinuousLinearMap) g
           exact map_inf _ _ _
-        change liftAux T (ofFVLv f ⊓ ofFVLv g) = liftAux T (ofFVLv f) ⊓ liftAux T (ofFVLv g)
-        rw [← hof_inf, liftAux_ofFVLv, liftAux_ofFVLv, liftAux_ofFVLv, map_inf])
+        change liftAux T (ofFVLv (E := E) f ⊓ ofFVLv (E := E) g) =
+          liftAux T (ofFVLv (E := E) f) ⊓ liftAux T (ofFVLv (E := E) g)
+        rw [← hof_inf, liftAux_ofFVLv, liftAux_ofFVLv, liftAux_ofFVLv]
+        exact (liftFVLv T).map_inf' f g)
     exact congrFun hEq (y, z)
 
 /-- The extension from `E` to `X`, bundled as a bounded linear operator. -/
@@ -1437,7 +1448,7 @@ theorem liftContinuousLinearMap_apply (T : E →L[ℝ] X) (f : FBL E) :
 @[simp]
 theorem lift_of (T : E →L[ℝ] X) (x : E) : lift T (of x) = T x := by
   rw [← ofFVLv_of]
-  change liftAux T (ofFVLv (FVLv.of x)) = T x
+  change liftAux T (ofFVLv (E := E) (FVLv.of x)) = T x
   rw [liftAux_ofFVLv]
   exact liftFVLv_of T x
 

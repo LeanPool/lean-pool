@@ -53,6 +53,21 @@ real supremum is conditional, so the seminorm and continuity statements require 
 be nonempty and bounded. Compact and p-compact sets provide these hypotheses below. -/
 def support (A : Set E) (φ : Dual E) : ℝ := compactSupport A φ
 
+/-- A support function of infinite free norm requires a nontrivial underlying space. -/
+theorem support_nontrivial_of_freeNormExt_eq_top (p : Exponent) (K : Set E)
+    (hK : K.Nonempty) (h : freeNormExt p (support K) = ⊤) : Nontrivial E := by
+  by_contra hE
+  let : Subsingleton E := not_nontrivial_iff_subsingleton.mp hE
+  have hzero : support K = (fun _ : Dual E => 0) := by
+    funext φ
+    have heval : (fun x : E => |φ x|) = fun _ => 0 := by
+      funext x
+      rw [Subsingleton.elim x 0, map_zero, abs_zero]
+    change sSup ((fun x : E => |φ x|) '' K) = 0
+    rw [heval, hK.image_const, csSup_singleton]
+  rw [hzero, freeNormExt_zero] at h
+  exact ENNReal.zero_ne_top h
+
 private theorem support_bddAbove (A : Set E) (hb : Bornology.IsBounded A) (φ : Dual E) :
     BddAbove ((fun x : E => |φ x|) '' A) := by
   obtain ⟨R, hR⟩ := hb.exists_norm_le
@@ -446,7 +461,8 @@ private theorem posHom_apply_bound {n : ℕ} (H : posHomFunctions n) (a : Fin n 
     calc
       _ ≤ ‖a‖ * ‖H‖ := mul_le_mul_of_nonneg_left
         (PosHomFunction.abs_apply_le_norm H b) (norm_nonneg _)
-      _ ≤ ‖H‖ * ∑ i, |a i| := by nlinarith [norm_nonneg H]
+      _ ≤ (∑ i, |a i|) * ‖H‖ := mul_le_mul_of_nonneg_right hnorm (norm_nonneg H)
+      _ = ‖H‖ * ∑ i, |a i| := mul_comm _ _
 
 /-- Evaluate a majorized function as a lattice homomorphism. -/
 def majorantEvaluation (p : Exponent) (hp : p.IsFinite) (φ : Dual E) :
@@ -1628,20 +1644,24 @@ private theorem disk_dominates_finite_families [CompleteSpace E]
   change (scalarPSum p (fun i => φ (x n i))) ^ p.1.toReal ≤
     support (diskOfSequence p z) φ ^ p.1.toReal
   rw [support_disk_rpow p hp z hz]
-  have hφ : Summable (fun a : I => |φ (y a)| ^ p.1.toReal) := by
-    apply e.summable_iff.mp
-    let b : lp (fun _ : ℕ => E) p.1 := ⟨z, (memℓp_gen_iff hp0).mpr hz⟩
-    have hh := (lp.memℓp (lpDualImage p b φ)).summable hp0
-    change Summable (fun k => ‖φ (z k)‖ ^ p.1.toReal) at hh
-    simpa only [Real.norm_eq_abs, z, Function.comp_def] using hh
-  change _ ≤ ∑' k, |φ (y (e k))| ^ p.1.toReal
-  rw [e.tsum_eq (fun a : I => |φ (y a)| ^ p.1.toReal), hφ.tsum_sigma]
-  have hrowφ (n : ℕ) : (∑' j : Fin (m n + 1), |φ (y ⟨n, j⟩)| ^ p.1.toReal) =
-      scalarPSum p (fun i => φ (x n i)) ^ p.1.toReal := by
-    rw [sum_padded (fun x => |φ x| ^ p.1.toReal)
-      (by rw [map_zero, abs_zero, Real.zero_rpow hp0.ne']) n, scalarPSum_rpow p hp]
-  rw [← hrowφ n]
-  exact hφ.sigma.le_tsum n (fun k _ => tsum_nonneg (fun j => by positivity))
+  let b : lp (fun _ : ℕ => E) p.1 := ⟨z, (memℓp_gen_iff hp0).mpr hz⟩
+  have hφ : Summable (fun k => |φ (z k)| ^ p.1.toReal) := by
+    have hsum := (lp.memℓp (lpDualImage p b φ)).summable hp0
+    change Summable (fun k => ‖φ (z k)‖ ^ p.1.toReal) at hsum
+    simpa only [Real.norm_eq_abs] using hsum
+  let row : Fin (m n) ↪ ℕ :=
+    Fin.castSuccEmb.trans ((Function.Embedding.sigmaMk n).trans e.symm.toEmbedding)
+  rw [scalarPSum_rpow p hp]
+  change _ ≤ ∑' k, |φ (z k)| ^ p.1.toReal
+  calc
+    _ = ∑ k ∈ Finset.univ.map row, |φ (z k)| ^ p.1.toReal := by
+      rw [Finset.sum_map]
+      apply Finset.sum_congr rfl
+      intro i _
+      change |φ (x n i)| ^ p.1.toReal = |φ (y (e (e.symm ⟨n, i.castSucc⟩)))| ^ p.1.toReal
+      rw [e.apply_symm_apply]
+      simp only [y, Fin.lastCases_castSucc]
+    _ ≤ _ := hφ.sum_le_tsum _ (fun _ _ => Real.rpow_nonneg (abs_nonneg _) _)
 
 /-- Every algebraic free-lattice element has a finite p-sum majorant when p is finite.
 Consequently the set of costs in `majorant_norm` is nonempty and its infimum is meaningful. -/
@@ -1675,9 +1695,8 @@ private theorem rapid_fvl_approximation (p : Exponent) (g : Free p E) :
     ∃ V : ℕ → FVL E, Tendsto (fun n => ofFVL p (E := E) (V n)) atTop (𝓝 g) ∧
       ∀ n, ‖ofFVL p (E := E) (V (n + 1) - V n)‖ < (1 / 4 : ℝ) ^ (n + 1) := by
   have hv (n : ℕ) : ∃ v : FVL E, ‖ofFVL p (E := E) v - g‖ < (1 / 16 : ℝ) * (1 / 4 : ℝ) ^ n := by
-    obtain ⟨_, ⟨v, rfl⟩, hv⟩ := Metric.mem_closure_iff.mp (denseRange_ofFVL p g)
-      ((1 / 16 : ℝ) * (1 / 4 : ℝ) ^ n) (by positivity)
-    exact ⟨v, by simpa only [dist_eq_norm, norm_sub_rev] using hv⟩
+    exact denseRange_exists_norm_sub_lt (denseRange_ofFVL p (E := E)) g
+      (show 0 < (1 / 16 : ℝ) * (1 / 4 : ℝ) ^ n by positivity)
   choose V hV using hv
   have hVlim : Tendsto (fun n => ofFVL p (E := E) (V n)) atTop (𝓝 g) := by
     apply tendsto_iff_norm_sub_tendsto_zero.mpr
@@ -1957,7 +1976,7 @@ theorem summable_approximation [CompleteSpace E] (p : Exponent) (hp : p.IsFinite
     have hGlim : Tendsto (fun n => (ofFVL p (E := E) (V n)).1) atTop (𝓝 G) := by
       apply tendsto_iff_norm_sub_tendsto_zero.mpr
       apply squeeze_zero (fun n => norm_nonneg _)
-        (fun n => by simpa only [norm_sub_rev] using hnorm n)
+        (fun n => (norm_sub_rev (ofFVL p (E := E) (V n)).1 G).trans_le (hnorm n))
       simpa only [zero_mul] using hlim.mul_const ‖h‖
     have hG : G ∈ freeSublattice p E :=
       (VectorSublattice.isClosed_topologicalClosure _).mem_of_tendsto hGlim
@@ -2190,8 +2209,9 @@ theorem finiteSupport_support (A : Finset E) (hA : A.Nonempty) (φ : Dual E) :
     exact Finset.le_sup' (fun a => |φ a|) ha
 
 private theorem ofFVL_map (p : Exponent) (T : F →L[ℝ] E) (v : FVL F) :
-    ofFVL p (E := E) (FVLv.map T.toLinearMap v) = induced p T (ofFVL p (E := F) v) := by
-  have heq : (ofFVL p (E := E)).comp (FVLv.map T.toLinearMap) =
+    ofFVL p (E := E) (FVLv.map (E := F) (F := E) T.toLinearMap v) =
+      induced p T (ofFVL p (E := F) v) := by
+  have heq : (ofFVL p (E := E)).comp (FVLv.map (E := F) (F := E) T.toLinearMap) =
       (induced p T).toVecLatHom.comp (ofFVL p (E := F)) := by
     apply FVLv.hom_ext
     intro x
@@ -2444,13 +2464,6 @@ theorem subsets_summable_disk [CompleteSpace E] (p : Exponent) (hp : p.IsFinite)
     change fvlFunction (finiteSupport (B n)) φ ≤ _
     rw [finiteSupport_apply _ (hBn n)]
     exact Finset.sup'_le _ _ (fun b hb => le_support A hbA φ (hBA n hb))
-  have hVm : Monotone V := by
-    intro n m hnm
-    apply (free_le_iff p _ _).mpr
-    intro φ
-    change fvlFunction (finiteSupport (B n)) φ ≤ fvlFunction (finiteSupport (B m)) φ
-    rw [finiteSupport_apply _ (hBn n), finiteSupport_apply _ (hBn m)]
-    exact Finset.sup'_le _ _ (fun b hb => Finset.le_sup' (fun b => |φ b|) (hBm hnm hb))
   have hnorm (n : ℕ) : ‖G - (V n).1‖ < ε n := by
     apply lt_of_le_of_lt (b := ‖W n‖) ?_ (hW n)
     apply HasSolidNorm.solid
@@ -2460,13 +2473,13 @@ theorem subsets_summable_disk [CompleteSpace E] (p : Exponent) (hp : p.IsFinite)
     have hCV : fvlFunction (finiteSupport (C n)) φ ≤ V n φ := by
       change fvlFunction (finiteSupport (C n)) φ ≤ fvlFunction (finiteSupport (B n)) φ
       rw [finiteSupport_apply _ (hC n), finiteSupport_apply _ (hBn n)]
-      exact Finset.sup'_le _ _ (fun c hc => Finset.le_sup' (fun c => |φ c|) (hCB n hc))
+      exact Finset.sup'_mono (f := fun c => |φ c|) (hCB n) (hC n)
     exact (sub_le_sub_left hCV _).trans ((le_abs_self _).trans
       ((happrox n φ).trans (le_abs_self _)))
   have hlim : Tendsto (fun n => (V n).1) atTop (𝓝 G) := by
     apply tendsto_iff_norm_sub_tendsto_zero.mpr
     apply squeeze_zero (fun n => norm_nonneg _) (fun n => ?_) hεlim
-    simpa only [norm_sub_rev] using (hnorm n).le
+    exact (norm_sub_rev (V n).1 G).trans_le (hnorm n).le
   have hG : G ∈ freeSublattice p E :=
     (VectorSublattice.isClosed_topologicalClosure _).mem_of_tendsto hlim
       (Eventually.of_forall (fun n => (V n).2))
@@ -2791,7 +2804,7 @@ theorem finite_support_majorant [CompleteSpace E] (p : Exponent) (hp : p.IsFinit
       ‖induced p M.subtypeL (ofFVL p (E := M) (finiteSupport A))‖ <
         ‖induced p M.subtypeL (ofFVL p (E := M) v)‖ + η := by
   classical
-  let w : FVL E := FVLv.map M.subtype v
+  let w : FVL E := FVLv.map (E := M) (F := E) M.subtype v
   let f : Free p E := (ofFVL p (E := E)).toFun w
   have hw : f = induced p M.subtypeL (ofFVL p (E := M) v) := ofFVL_map p M.subtypeL v
   obtain ⟨r, ⟨n, x, rfl, hmajor⟩, hcost⟩ := exists_lt_of_csInf_lt (b := ‖f‖ + η / 2)
@@ -2827,23 +2840,23 @@ theorem finite_support_majorant [CompleteSpace E] (p : Exponent) (hp : p.IsFinit
     obtain ⟨φ, hφ, hb⟩ := compact_support_extension_approx M hM K hKne hKa hKc ψ
       (support L ψ + ε) (lt_add_of_pos_right _ hε)
     have hv : fvlFunction w φ = fvlFunction v ψ := by
-      have hfφ : f φ = fvlFunction w φ := ofFVL_apply p w φ
+      have hfφ : f φ = fvlFunction w φ := ofFVL_apply p (E := E) w φ
       rw [← hfφ, hw, canonical_map_formulas, hφ, ofFVL_apply]
     rw [← hv]
     exact (hmajor φ).trans ((hsupport φ).symm.le.trans hb)
   let C := scalarPSum p (fun i => ‖x i‖)
   have hC : 0 ≤ C := scalarPSum_nonneg ..
   let θ := η / (2 * (C + 1))
-  have hθ : 0 < θ := div_pos hη (mul_pos (by norm_num) (by linarith))
-  have ht : 0 < 1 + θ := by linarith
+  have hC1 : 0 < C + 1 := add_pos_of_nonneg_of_pos hC zero_lt_one
+  have hθ : 0 < θ := div_pos hη (mul_pos zero_lt_two hC1)
+  have ht : 0 < 1 + θ := add_pos zero_lt_one hθ
   have hθC : θ * C < η / 2 := by
-    have hC1 : (C + 1) ≠ 0 := (add_pos_of_nonneg_of_pos hC zero_lt_one).ne'
     calc
       θ * C < θ * (C + 1) :=
         mul_lt_mul_of_pos_left (lt_add_of_pos_right C zero_lt_one) hθ
       _ = η / 2 := by
         dsimp only [θ]
-        rw [← div_div, div_mul_cancel₀ _ hC1]
+        rw [← div_div, div_mul_cancel₀ _ hC1.ne']
   have hscaled : (1 + θ) * C < ‖f‖ + η := by
     rw [add_mul, one_mul, ← add_halves η, ← add_assoc]
     exact add_lt_add hcost hθC
