@@ -16,3 +16,4 @@ public import LeanPool.C19LightDeflection.LaunchData
 public import LeanPool.C19LightDeflection.Persistence
 public import LeanPool.C19LightDeflection.Reflection
 public import LeanPool.C19LightDeflection.Submission
+public import LeanPool.C19LightDeflection.ObserverLensing

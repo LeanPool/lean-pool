@@ -7,6 +7,7 @@ Authors: Greg Partin
 module
 
 public import LeanPool.C19LightDeflection.Persistence
+public import LeanPool.C19LightDeflection.ObserverLensing
 
 /-!
 # Finite-time transverse energy transport in a nonlinear C19 lattice
