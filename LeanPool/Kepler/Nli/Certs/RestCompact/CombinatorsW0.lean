@@ -380,6 +380,24 @@ private theorem v4_fermat_box (cfg : RestFormulaCfg) (y1 : ℝ)
       · simpa [lo, hi, hi0] using hbox i hi0)
   exact hres.resolve_right id
 
+private theorem vec6_eta (z : Fin 6 → ℝ) :
+    z = vec6 (z 0) (z 1) (z 2) (z 3) (z 4) (z 5) := by
+  funext i
+  fin_cases i <;> rfl
+
+private theorem singletonWingBounds :
+    ∀ z : Fin 6 → ℝ, (∀ i, i ≠ 0 → 2 ≤ z i ∧ z i ≤ (if i ∈ ({3} : Finset (Fin 6)) then
+      2 * hminus else 2)) →
+      z 1 = 2 ∧ z 2 = 2 ∧ z 4 = 2 ∧ z 5 = 2 ∧ 2 ≤ z 3 ∧ z 3 ≤ 2 * hminus := by
+    intro z h
+    have h1 : 2 ≤ z 1 ∧ z 1 ≤ 2 := by simpa using h 1 (by decide)
+    have h2 : 2 ≤ z 2 ∧ z 2 ≤ 2 := by simpa using h 2 (by decide)
+    have h3 : 2 ≤ z 3 ∧ z 3 ≤ 2 * hminus := by simpa using h 3 (by decide)
+    have h4 : 2 ≤ z 4 ∧ z 4 ≤ 2 := by simpa using h 4 (by decide)
+    have h5 : 2 ≤ z 5 ∧ z 5 ≤ 2 := by simpa using h 5 (by decide)
+    exact ⟨le_antisymm h1.2 h1.1, le_antisymm h2.2 h2.1, le_antisymm h4.2 h4.1, le_antisymm h5.2
+      h5.1, h3.1, h3.2⟩
+
 theorem v4_fermat_cascade_5 (cfg : RestFormulaCfg) (y1 : ℝ)
     (h1l : (2.4635 : ℝ) ≤ y1) (h1h : y1 ≤ 2.6508)
     (hlm0 : if cfg.lmMask 0 then y1 ≤ 2 * h0 else 2 * h0 ≤ y1)
@@ -424,31 +442,20 @@ theorem v4_fermat_cascade_5 (cfg : RestFormulaCfg) (y1 : ℝ)
   have hP_v4 : ∀ p : Fin 6 → Fin 6, (p = cOxIdx1 ∨ p = cOxIdx2 ∨ p = cOxIdx3) →
       ∀ x, 0 < restGamma4F cfg (permAct p x) → 0 < restGamma4F cfg x := fun p hp x h => by
     rwa [restGamma4F_perm_V4 cfg p hp x] at h
-  have hvec (z : Fin 6 → ℝ) : z = vec6 (z 0) (z 1) (z 2) (z 3) (z 4) (z 5) := by
-    funext i
-    fin_cases i <;> rfl
   have hrun := v4_fermat_box cfg y1 h1l h1h hlm0 hlm_w
-  -- Helper: V4 symmetry transport of `0 < restGamma4F cfg (vec6 ...)`
-  have h1s : ∀ z : Fin 6 → ℝ, (∀ i, i ≠ 0 → 2 ≤ z i ∧ z i ≤ (if i ∈ ({3} : Finset (Fin 6)) then 2 *
-    hminus else 2)) →
-      z 1 = 2 ∧ z 2 = 2 ∧ z 4 = 2 ∧ z 5 = 2 ∧ 2 ≤ z 3 ∧ z 3 ≤ 2 * hminus := fun z h => by
-    have h1 : 2 ≤ z 1 ∧ z 1 ≤ 2 := by simpa using h 1 (by decide)
-    have h2 : 2 ≤ z 2 ∧ z 2 ≤ 2 := by simpa using h 2 (by decide)
-    have h3 : 2 ≤ z 3 ∧ z 3 ≤ 2 * hminus := by simpa using h 3 (by decide)
-    have h4 : 2 ≤ z 4 ∧ z 4 ≤ 2 := by simpa using h 4 (by decide)
-    have h5 : 2 ≤ z 5 ∧ z 5 ≤ 2 := by simpa using h 5 (by decide)
-    exact ⟨le_antisymm h1.2 h1.1, le_antisymm h2.2 h2.1, le_antisymm h4.2 h4.1, le_antisymm h5.2
-      h5.1, h3.1, h3.2⟩
   -- Layer 1: S = {3}
   have c3 : ∀ y4, 2 ≤ y4 → y4 ≤ 2 * hminus → 0 < restGamma4F cfg (vec6 y1 2 2 y4 2 2) := fun y4 h4l
     h4h =>
     hrun {3} (by decide)
       (fun k hk z hz0 hbz hzk => by
-        simp only [Finset.mem_singleton] at hk; subst hk; obtain ⟨e1, e2, e4, e5, _, _⟩ := h1s z hbz
-        rw [hvec z, hz0, e1, e2, hzk, e4, e5]; exact hy4eq2 2 2 2 2 le_rfl h2m le_rfl h2m le_rfl h2m
-          le_rfl h2m)
+        simp only [Finset.mem_singleton] at hk
+        subst hk
+        obtain ⟨e1, e2, e4, e5, _, _⟩ := singletonWingBounds z hbz
+        rw [vec6_eta z, hz0, e1, e2, hzk, e4, e5]
+        exact hy4eq2 2 2 2 2 le_rfl h2m le_rfl h2m le_rfl h2m le_rfl h2m)
       (fun z hz0 hbz hgt => by
-        obtain ⟨e1, e2, e4, e5, _, h3h⟩ := h1s z hbz; rw [hvec z, hz0, e1, e2, e4, e5]
+        obtain ⟨e1, e2, e4, e5, _, h3h⟩ := singletonWingBounds z hbz
+        rw [vec6_eta z, hz0, e1, e2, e4, e5]
         exact (hp2356 (z 3) (hgt 3 (by simp)) h3h).imp id fun hD => ⟨3, by simp, hD⟩)
       (vec6 y1 2 2 y4 2 2) rfl (fun i hi => by fin_cases i <;> simp [vec6, h4l, h4h] at hi ⊢)
   -- Layer 2: S = {3, 5} and V4 orbit
@@ -461,8 +468,9 @@ theorem v4_fermat_cascade_5 (cfg : RestFormulaCfg) (y1 : ℝ)
         have h3 : 2 ≤ z 3 ∧ z 3 ≤ 2 * hminus := by simpa using hbz 3 (by decide)
         have h4 : 2 ≤ z 4 ∧ z 4 ≤ 2 := by simpa using hbz 4 (by decide)
         have h5 : 2 ≤ z 5 ∧ z 5 ≤ 2 * hminus := by simpa using hbz 5 (by decide)
-        rw [hvec z, hz0, le_antisymm h1.2 h1.1, le_antisymm h2.2 h2.1, le_antisymm h4.2 h4.1]
-        simp only [Finset.mem_insert, Finset.mem_singleton] at hk; rcases hk with rfl | rfl
+        rw [vec6_eta z, hz0, le_antisymm h1.2 h1.1, le_antisymm h2.2 h2.1, le_antisymm h4.2 h4.1]
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+        rcases hk with rfl | rfl
         · rw [hzk]; exact hy4eq2 2 2 2 (z 5) le_rfl h2m le_rfl h2m le_rfl h2m h5.1 h5.2
         · rw [hzk]; exact c3 (z 3) h3.1 h3.2)
       (fun z hz0 hbz hgt => by
@@ -471,7 +479,7 @@ theorem v4_fermat_cascade_5 (cfg : RestFormulaCfg) (y1 : ℝ)
         have h3 : 2 ≤ z 3 ∧ z 3 ≤ 2 * hminus := by simpa using hbz 3 (by decide)
         have h4 : 2 ≤ z 4 ∧ z 4 ≤ 2 := by simpa using hbz 4 (by decide)
         have h5 : 2 ≤ z 5 ∧ z 5 ≤ 2 * hminus := by simpa using hbz 5 (by decide)
-        rw [hvec z, hz0, le_antisymm h1.2 h1.1, le_antisymm h2.2 h2.1, le_antisymm h4.2 h4.1]
+        rw [vec6_eta z, hz0, le_antisymm h1.2 h1.1, le_antisymm h2.2 h2.1, le_antisymm h4.2 h4.1]
         exact hp235 (z 3) (z 5) (hgt 3 (by simp)) h3.2 (hgt 5 (by simp)) h5.2)
       (vec6 y1 2 2 y4 2 y6) rfl (fun i hi => by
         fin_cases i <;> simp [vec6, h4l, h4h, h6l, h6h] at hi ⊢)
@@ -494,8 +502,9 @@ theorem v4_fermat_cascade_5 (cfg : RestFormulaCfg) (y1 : ℝ)
         have h3 : 2 ≤ z 3 ∧ z 3 ≤ 2 * hminus := by simpa using hbz 3 (by decide)
         have h4 : 2 ≤ z 4 ∧ z 4 ≤ 2 * hminus := by simpa using hbz 4 (by decide)
         have h5 : 2 ≤ z 5 ∧ z 5 ≤ 2 * hminus := by simpa using hbz 5 (by decide)
-        rw [hvec z, hz0, le_antisymm h1.2 h1.1, le_antisymm h2.2 h2.1]
-        simp only [Finset.mem_insert, Finset.mem_singleton] at hk; rcases hk with rfl | rfl | rfl
+        rw [vec6_eta z, hz0, le_antisymm h1.2 h1.1, le_antisymm h2.2 h2.1]
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+        rcases hk with rfl | rfl | rfl
         · rw [hzk]; exact hy4eq2 2 2 (z 4) (z 5) le_rfl h2m le_rfl h2m h4.1 h4.2 h5.1 h5.2
         · rw [hzk]; exact c35 (z 3) (z 5) h3.1 h3.2 h5.1 h5.2
         · rw [hzk]; exact c34 (z 3) (z 4) h3.1 h3.2 h4.1 h4.2)
@@ -505,7 +514,7 @@ theorem v4_fermat_cascade_5 (cfg : RestFormulaCfg) (y1 : ℝ)
         have h3 : 2 ≤ z 3 ∧ z 3 ≤ 2 * hminus := by simpa using hbz 3 (by decide)
         have h4 : 2 ≤ z 4 ∧ z 4 ≤ 2 * hminus := by simpa using hbz 4 (by decide)
         have h5 : 2 ≤ z 5 ∧ z 5 ≤ 2 * hminus := by simpa using hbz 5 (by decide)
-        rw [hvec z, hz0, le_antisymm h1.2 h1.1, le_antisymm h2.2 h2.1]
+        rw [vec6_eta z, hz0, le_antisymm h1.2 h1.1, le_antisymm h2.2 h2.1]
         exact hp23 (z 3) (z 4) (z 5) (hgt 3 (by simp)) h3.2 (hgt 4 (by simp)) h4.2 (hgt 5 (by simp))
           h5.2)
       (vec6 y1 2 2 y4 y5 y6) rfl (fun i hi => by fin_cases i <;> simp [vec6, h4l, h4h, h5l, h5h,
@@ -520,8 +529,9 @@ theorem v4_fermat_cascade_5 (cfg : RestFormulaCfg) (y1 : ℝ)
         have h3 : 2 ≤ z 3 ∧ z 3 ≤ 2 * hminus := by simpa using hbz 3 (by decide)
         have h4 : 2 ≤ z 4 ∧ z 4 ≤ 2 := by simpa using hbz 4 (by decide)
         have h5 : 2 ≤ z 5 ∧ z 5 ≤ 2 * hminus := by simpa using hbz 5 (by decide)
-        rw [hvec z, hz0, le_antisymm h1.2 h1.1, le_antisymm h4.2 h4.1]
-        simp only [Finset.mem_insert, Finset.mem_singleton] at hk; rcases hk with rfl | rfl | rfl
+        rw [vec6_eta z, hz0, le_antisymm h1.2 h1.1, le_antisymm h4.2 h4.1]
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+        rcases hk with rfl | rfl | rfl
         · rw [hzk]; exact c35 (z 3) (z 5) h3.1 h3.2 h5.1 h5.2
         · rw [hzk]; exact hy4eq2 2 (z 2) 2 (z 5) le_rfl h2m h2.1 h2.2 le_rfl h2m h5.1 h5.2
         · rw [hzk]; exact c23 (z 2) (z 3) h2.1 h2.2 h3.1 h3.2)
@@ -531,7 +541,7 @@ theorem v4_fermat_cascade_5 (cfg : RestFormulaCfg) (y1 : ℝ)
         have h3 : 2 ≤ z 3 ∧ z 3 ≤ 2 * hminus := by simpa using hbz 3 (by decide)
         have h4 : 2 ≤ z 4 ∧ z 4 ≤ 2 := by simpa using hbz 4 (by decide)
         have h5 : 2 ≤ z 5 ∧ z 5 ≤ 2 * hminus := by simpa using hbz 5 (by decide)
-        rw [hvec z, hz0, le_antisymm h1.2 h1.1, le_antisymm h4.2 h4.1]
+        rw [vec6_eta z, hz0, le_antisymm h1.2 h1.1, le_antisymm h4.2 h4.1]
         exact hp25 (z 2) (z 3) (z 5) (hgt 2 (by simp)) h2.2 (hgt 3 (by simp)) h3.2 (hgt 5 (by simp))
           h5.2)
       (vec6 y1 2 y3 y4 2 y6) rfl (fun i hi => by fin_cases i <;> simp [vec6, h3l, h3h, h4l, h4h,
@@ -546,8 +556,9 @@ theorem v4_fermat_cascade_5 (cfg : RestFormulaCfg) (y1 : ℝ)
         have h3 : 2 ≤ z 3 ∧ z 3 ≤ 2 * hminus := by simpa using hbz 3 (by decide)
         have h4 : 2 ≤ z 4 ∧ z 4 ≤ 2 * hminus := by simpa using hbz 4 (by decide)
         have h5 : 2 ≤ z 5 ∧ z 5 ≤ 2 := by simpa using hbz 5 (by decide)
-        rw [hvec z, hz0, le_antisymm h1.2 h1.1, le_antisymm h5.2 h5.1]
-        simp only [Finset.mem_insert, Finset.mem_singleton] at hk; rcases hk with rfl | rfl | rfl
+        rw [vec6_eta z, hz0, le_antisymm h1.2 h1.1, le_antisymm h5.2 h5.1]
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+        rcases hk with rfl | rfl | rfl
         · rw [hzk]; exact c34 (z 3) (z 4) h3.1 h3.2 h4.1 h4.2
         · rw [hzk]; exact hy4eq2 2 (z 2) (z 4) 2 le_rfl h2m h2.1 h2.2 h4.1 h4.2 le_rfl h2m
         · rw [hzk]; exact c23 (z 2) (z 3) h2.1 h2.2 h3.1 h3.2)
@@ -557,7 +568,7 @@ theorem v4_fermat_cascade_5 (cfg : RestFormulaCfg) (y1 : ℝ)
         have h3 : 2 ≤ z 3 ∧ z 3 ≤ 2 * hminus := by simpa using hbz 3 (by decide)
         have h4 : 2 ≤ z 4 ∧ z 4 ≤ 2 * hminus := by simpa using hbz 4 (by decide)
         have h5 : 2 ≤ z 5 ∧ z 5 ≤ 2 := by simpa using hbz 5 (by decide)
-        rw [hvec z, hz0, le_antisymm h1.2 h1.1, le_antisymm h5.2 h5.1]
+        rw [vec6_eta z, hz0, le_antisymm h1.2 h1.1, le_antisymm h5.2 h5.1]
         exact hp26 (z 2) (z 3) (z 4) (hgt 2 (by simp)) h2.2 (hgt 3 (by simp)) h3.2 (hgt 4 (by simp))
           h4.2)
       (vec6 y1 2 y3 y4 y5 2) rfl (fun i hi => by fin_cases i <;> simp [vec6, h3l, h3h, h4l, h4h,
@@ -574,8 +585,9 @@ theorem v4_fermat_cascade_5 (cfg : RestFormulaCfg) (y1 : ℝ)
         have h3 : 2 ≤ z 3 ∧ z 3 ≤ 2 * hminus := by simpa using hbz 3 (by decide)
         have h4 : 2 ≤ z 4 ∧ z 4 ≤ 2 * hminus := by simpa using hbz 4 (by decide)
         have h5 : 2 ≤ z 5 ∧ z 5 ≤ 2 * hminus := by simpa using hbz 5 (by decide)
-        rw [hvec z, hz0, le_antisymm h1.2 h1.1]
-        simp only [Finset.mem_insert, Finset.mem_singleton] at hk; rcases hk with rfl | rfl | rfl | rfl
+        rw [vec6_eta z, hz0, le_antisymm h1.2 h1.1]
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+        rcases hk with rfl | rfl | rfl | rfl
         · rw [hzk]; exact c345 (z 3) (z 4) (z 5) h3.1 h3.2 h4.1 h4.2 h5.1 h5.2
         · rw [hzk]; exact hy4eq2 2 (z 2) (z 4) (z 5) le_rfl h2m h2.1 h2.2 h4.1 h4.2 h5.1 h5.2
         · rw [hzk]; exact c235 (z 2) (z 3) (z 5) h2.1 h2.2 h3.1 h3.2 h5.1 h5.2
@@ -586,7 +598,7 @@ theorem v4_fermat_cascade_5 (cfg : RestFormulaCfg) (y1 : ℝ)
         have h3 : 2 ≤ z 3 ∧ z 3 ≤ 2 * hminus := by simpa using hbz 3 (by decide)
         have h4 : 2 ≤ z 4 ∧ z 4 ≤ 2 * hminus := by simpa using hbz 4 (by decide)
         have h5 : 2 ≤ z 5 ∧ z 5 ≤ 2 * hminus := by simpa using hbz 5 (by decide)
-        rw [hvec z, hz0, le_antisymm h1.2 h1.1]
+        rw [vec6_eta z, hz0, le_antisymm h1.2 h1.1]
         exact hp2 (z 2) (z 3) (z 4) (z 5) (hgt 2 (by simp)) h2.2 (hgt 3 (by simp)) h3.2 (hgt 4 (by
           simp)) h4.2 (hgt 5 (by simp)) h5.2)
       (vec6 y1 2 y3 y4 y5 y6) rfl (fun i hi => by fin_cases i <;> simp [vec6, h3l, h3h, h4l, h4h,
@@ -600,8 +612,9 @@ theorem v4_fermat_cascade_5 (cfg : RestFormulaCfg) (y1 : ℝ)
       have h3 : 2 ≤ z 3 ∧ z 3 ≤ 2 * hminus := by simpa using hbz 3 (by decide)
       have h4 : 2 ≤ z 4 ∧ z 4 ≤ 2 * hminus := by simpa using hbz 4 (by decide)
       have h5 : 2 ≤ z 5 ∧ z 5 ≤ 2 * hminus := by simpa using hbz 5 (by decide)
-      rw [hvec z, hz0]
-      simp only [Finset.mem_insert, Finset.mem_singleton] at hk; rcases hk with rfl | rfl | rfl | rfl | rfl
+      rw [vec6_eta z, hz0]
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+      rcases hk with rfl | rfl | rfl | rfl | rfl
       · rw [hzk]; exact c2345 (z 2) (z 3) (z 4) (z 5) h2.1 h2.2 h3.1 h3.2 h4.1 h4.2 h5.1 h5.2
       · rw [hzk]; exact hP_v4 cOxIdx1 (Or.inl rfl) _
           (by rw [show permAct cOxIdx1 (vec6 y1 (z 1) 2 (z 3) (z 4) (z 5)) = vec6 y1 2 (z 1) (z 3)
@@ -622,7 +635,7 @@ theorem v4_fermat_cascade_5 (cfg : RestFormulaCfg) (y1 : ℝ)
       have h3 : 2 ≤ z 3 ∧ z 3 ≤ 2 * hminus := by simpa using hbz 3 (by decide)
       have h4 : 2 ≤ z 4 ∧ z 4 ≤ 2 * hminus := by simpa using hbz 4 (by decide)
       have h5 : 2 ≤ z 5 ∧ z 5 ≤ 2 * hminus := by simpa using hbz 5 (by decide)
-      rw [hvec z, hz0]
+      rw [vec6_eta z, hz0]
       exact hpnone (z 1) (z 2) (z 3) (z 4) (z 5) (hgt 1 (by simp)) h1.2 (hgt 2 (by simp)) h2.2
         (hgt 3 (by simp)) h3.2 (hgt 4 (by simp)) h4.2 (hgt 5 (by simp)) h5.2)
     (vec6 y1 y2 y3 y4 y5 y6) rfl (fun i hi => by fin_cases i <;> simp [vec6, h2l, h2h, h3l, h3h,

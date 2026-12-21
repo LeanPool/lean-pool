@@ -3,9 +3,6 @@ Copyright (c) 2026 Zhang Zhuo. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zhang Zhuo
 -/
-/-
-Wave W1 Taum Closure Part A: `8282573160`, `7043724150_a_reduced_v2`, `1642527039`.
--/
 module
 
 public import LeanPool.Kepler.Nli.Certs.LpCompact.CloseW1TaumBase
@@ -13,6 +10,10 @@ public import LeanPool.Kepler.Nli.Engines.LpCompact.AnalyticLpSound
 public import LeanPool.Kepler.Nli.Certs.Tier1Diet.AnalyticExtSound
 public import LeanPool.Kepler.Nli.Certs.LpCompact.W1.CertW1TaumAB0
 public import LeanPool.Kepler.Nli.Certs.LpCompact.W1.CertNliLp1642527039S2DirtyY1
+
+/-!
+Wave W1 Taum Closure Part A: `8282573160`, `7043724150_a_reduced_v2`, `1642527039`.
+-/
 
 @[expose] public section
 
@@ -205,8 +206,8 @@ theorem lpW1_1642527039 : lpIneqStatement_059 := by
             norm_num at hp; exact hp)
     by_cases h23 : y2 ≤ y3
     · simpa [taumCombo] using hm y2 y3 hy2 hy3 h23
-    · rw [taum_swap23 2 y2 y3 y4 2 2, taum_swap23 y1 y2 y3 y4 2 2]; simpa [taumCombo] using hm y3 y2
-      hy3 hy2 (le_of_not_ge h23)
+    · rw [taum_swap23 2 y2 y3 y4 2 2, taum_swap23 y1 y2 y3 y4 2 2]
+      simpa [taumCombo] using hm y3 y2 hy3 hy2 (le_of_not_ge h23)
   have hs3 : taum 2 2 2 y4 2 2 ≤ taum 2 y2 y3 y4 2 2 := by
     have hbox : ∀ x, (tBox box_nliLp_1642527039_s3_dirty_y2).mem x →
         (2 ≤ x 0 ∧ x 0 ≤ 2) ∧ (2 ≤ x 1 ∧ x 1 ≤ 63 / 25) ∧ (2 ≤ x 2 ∧ x 2 ≤ 63 / 25) ∧
@@ -242,8 +243,9 @@ theorem lpW1_1642527039 : lpIneqStatement_059 := by
           simp only [dirtyDerivTarget, Bool.false_eq_true, ↓reduceIte, vec6, V2Sound.qrToQ] at hp;
             norm_num at hp; exact hp)
     have := hstep y2 y3 hy2 hy3
-    have : taum 2 2 2 y4 2 2 ≤ taum 2 2 y3 y4 2 2 := by rw [taum_swap23 2 2 2 y4 2 2, taum_swap23 2
-      2 y3 y4 2 2]; exact hstep y3 2 hy3 (by norm_num)
+    have : taum 2 2 2 y4 2 2 ≤ taum 2 2 y3 y4 2 2 := by
+      rw [taum_swap23 2 2 2 y4 2 2, taum_swap23 2 2 y3 y4 2 2]
+      exact hstep y3 2 hy3 (by norm_num)
     linarith
   have hs4 : 0 < taum 2 2 2 y4 2 2 + 583 / 8000 * y4 - 53 / 1000 * 2 - 53 / 1000 * 2 -
     976973013727501 / 8000000000000000 := by

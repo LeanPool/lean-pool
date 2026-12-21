@@ -240,8 +240,9 @@ theorem nliRestQITNPEA9939613598 : bank_QITNPEA9939613598 := by
       2 * hplus ≤ a4 → a4 ≤ Real.sqrt 8 → 2 ≤ a5 → a5 ≤ 2 * hminus → 2 ≤ a6 → a6 ≤ 2 * hminus →
       RestCornerDom (vec6 a1 a2 a3 a4 a5 a6) := fun a1 a2 a3 a4 a5 a6 ha1l ha1h ha2l ha2h ha3l ha3h
         ha4l ha4h ha5l ha5h ha6l ha6h =>
-    restCornerDom_of_bounds (by simp only [vec6]; linarith [nb17_two_hminus_bounds.1]) (by simp only
-      [vec6]; linarith [two_hplus_eq])
+    restCornerDom_of_bounds (by simp only [vec6]; linarith [nb17_two_hminus_bounds.1]) (by
+        simp only [vec6]
+        linarith [two_hplus_eq])
       (fun i => by fin_cases i <;> simp only [vec6] <;>
         first
         | exact ⟨by linarith [nb17_two_hminus_bounds.1], le_trans ha1h two_hplus_le_sqrt8⟩
@@ -465,8 +466,9 @@ theorem nliRestQITNPEA9939613598 : bank_QITNPEA9939613598 := by
         h4h h5l h5h h6l h6h
     have hbox0_l : (2.4635 : ℝ) ≤ (qrToQ (m0_y1pin_d1_box.lo 0) : ℝ) := by simp [m0_y1pin_d1_box,
       vec6, qrToQ_toR]; norm_num
-    have hbox0_h : (qrToQ (m0_y1pin_d1_box.hi 0) : ℝ) ≤ 2.6508 := by simp [m0_y1pin_d1_box, vec6,
-      qrToQ_toR]; norm_num
+    have hbox0_h : (qrToQ (m0_y1pin_d1_box.hi 0) : ℝ) ≤ 2.6508 := by
+      simp [m0_y1pin_d1_box, vec6, qrToQ_toR]
+      norm_num
     have hbox_lo : ∀ i : Fin 6, (2 : ℝ) ≤ (qrToQ (m0_y1pin_d1_box.lo i) : ℝ) := fun i => by
       fin_cases i <;> simp [m0_y1pin_d1_box, vec6, qrToQ_toR] <;> norm_num
     have hbox_hi : ∀ i : Fin 6, (qrToQ (m0_y1pin_d1_box.hi i) : ℝ) ≤ 22627417 / 8000000 := fun i =>

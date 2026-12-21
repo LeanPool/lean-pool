@@ -193,10 +193,12 @@ private theorem abs_t_lt_one_of_252 {y1 y2 y3 y4 y5 y6 : ℝ}
       [hx2.2, hx6.1]⟩
     have hb_le : b ≤ 23504 / 10000 := abs_le.mpr ⟨by linarith only [hx3.1, hx5.2], by linarith only
       [hx3.2, hx5.1]⟩
-    have ha_s : a ≤ s26 := abs_le.mpr ⟨by dsimp only [s26]; linarith only [hx2.1, hx6.2], by dsimp
-      only [s26]; linarith only [hx2.2, hx6.1]⟩
-    have hb_s : b ≤ s35 := abs_le.mpr ⟨by dsimp only [s35]; linarith only [hx3.1, hx5.2], by dsimp
-      only [s35]; linarith only [hx3.2, hx5.1]⟩
+    have ha_s : a ≤ s26 := abs_le.mpr
+      ⟨by dsimp only [s26]; linarith only [hx2.1, hx6.2],
+        by dsimp only [s26]; linarith only [hx2.2, hx6.1]⟩
+    have hb_s : b ≤ s35 := abs_le.mpr
+      ⟨by dsimp only [s35]; linarith only [hx3.1, hx5.2],
+        by dsimp only [s35]; linarith only [hx3.2, hx5.1]⟩
     have ha_sq : (x2 - x6) * (x2 - x6) ≤ (23504 / 10000 : ℝ) * a := by
       have : (x2 - x6) * (x2 - x6) = a * a := by rw [show a = |x2 - x6| from rfl, ← sq, ← sq,
         sq_abs]
@@ -309,14 +311,15 @@ private theorem lpDeltaCond_of_sub252 {root : CBox6}
     LpDeltaCond root := by
   refine ⟨fun x hx i => by linarith [(hsub x hx i).1], fun x hx => ?_, fun x hx k hk => ?_, fun x hx
     k hk => ?_⟩
-  · exact deltaY_pos_of_252 (hsub x hx 0) (hsub x hx 1) (hsub x hx 2) (hsub x hx 3) (hsub x hx 4)
-    (hsub x hx 5)
+  · exact deltaY_pos_of_252 (hsub x hx 0) (hsub x hx 1) (hsub x hx 2) (hsub x hx 3)
+      (hsub x hx 4) (hsub x hx 5)
   · have hb := hsub x hx
     have hd : 0 < deltaY (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) :=
       deltaY_pos_of_252 (hb 0) (hb 1) (hb 2) (hb 3) (hb 4) (hb 5)
     match k with
-    | 0 => simpa [cycPerm, deltaXY] using (abs_t_lt_one_of_252 (hb 0) (hb 1) (hb 2) (hb 3) (hb 4)
-      (hb 5) hd).2
+    | 0 =>
+      simpa [cycPerm, deltaXY] using (abs_t_lt_one_of_252 (hb 0) (hb 1) (hb 2) (hb 3) (hb 4)
+        (hb 5) hd).2
     | 1 =>
       have hd1 : deltaX (x 1 * x 1) (x 2 * x 2) (x 0 * x 0) (x 4 * x 4) (x 5 * x 5) (x 3 * x 3) =
         deltaXY x := by
@@ -400,8 +403,8 @@ private def checkSubBoxQR (b : CBox6) (lo hi : OxI.QR) : Bool :=
 private theorem checkSubBoxQR_sound {b : CBox6} {lo hi : OxI.QR}
     (hchk : checkSubBoxQR b lo hi = true) :
     ∀ x, (tBox b).mem x → ∀ i : Fin 6, (qrToQ lo : ℝ) ≤ x i ∧ x i ≤ (qrToQ hi : ℝ) := by
-  simp only [checkSubBoxQR, List.all_eq_true, Bool.and_eq_true, List.mem_finRange, true_implies] at
-    hchk
+  simp only [checkSubBoxQR, List.all_eq_true, Bool.and_eq_true, List.mem_finRange, true_implies]
+    at hchk
   intro x hx i
   have hi_ := hx i
   exact ⟨le_trans (qr_le_sound (hchk i).1) hi_.1, le_trans hi_.2 (qr_le_sound (hchk i).2)⟩
@@ -481,10 +484,12 @@ theorem lpW0Flat56_3862621143_side : lpIneqStatement_098 := by
     hy4
   have hy6q : (qrToQ qr2 : ℝ) ≤ y6 ∧ y6 ≤ (qrToQ qr252 : ℝ) := by simpa [qr2_val, qr252_val] using
     hy6
-  have h252q : (qrToQ qr252 : ℝ) ≤ (63 / 25 : ℝ) ∧ (63 / 25 : ℝ) ≤ (qrToQ qr252 : ℝ) := by rw
-    [qr252_val]; exact ⟨le_rfl, le_rfl⟩
-  have h2q : (qrToQ qr2 : ℝ) ≤ (2 : ℝ) ∧ (2 : ℝ) ≤ (qrToQ qr2 : ℝ) := by rw [qr2_val]; exact
-    ⟨le_rfl, le_rfl⟩
+  have h252q : (qrToQ qr252 : ℝ) ≤ (63 / 25 : ℝ) ∧ (63 / 25 : ℝ) ≤ (qrToQ qr252 : ℝ) := by
+    rw [qr252_val]
+    exact ⟨le_rfl, le_rfl⟩
+  have h2q : (qrToQ qr2 : ℝ) ≤ (2 : ℝ) ∧ (2 : ℝ) ≤ (qrToQ qr2 : ℝ) := by
+    rw [qr2_val]
+    exact ⟨le_rfl, le_rfl⟩
   have hs1 := cleanDeriv_pos_of_treeExt 1 false a98 box98_s1 [] tree98_s1 cert98_s1
   have hmono_y5 : MonotoneOn (fun c => taum y1 y2 y3 y4 c y6 + (-(453 / 1000 : ℝ)) * dihY y1 y2 y3
     y4 c y6)
@@ -580,8 +585,8 @@ theorem lpW0Flat56_3862621143_side : lpIneqStatement_098 := by
   have hpos5 := hs5 (vec6 y1 2 2 y4 (63 / 25) 2) hmem5
   have hcy0 : ∀ i : Fin 6, (qrToQ (cyZero i) : ℝ) = 0 := fun i => by
     fin_cases i <;> (dsimp [cyZero, vec6]; simp only [qrToQ_def]; norm_num)
-  simp only [eulerTaumTarget, vec6, ha98, hc98, hcy0, mul_zero, Finset.sum_const_zero, add_zero] at
-    hpos5
+  simp only [eulerTaumTarget, vec6, ha98, hc98, hcy0, mul_zero, Finset.sum_const_zero, add_zero]
+    at hpos5
   have hlit1 : (0.453 : ℝ) = 453 / 1000 := by norm_num
   have hlit2 : (0.777 : ℝ) / 2 = 777 / 2000 := by norm_num
   have hlit0 : (0.0 : ℝ) = 0 := by norm_num
@@ -604,10 +609,12 @@ theorem lpW0Flat56_4667071578 : lpIneqStatement_086 := by
     hy1
   have hy4q : (qrToQ qr2 : ℝ) ≤ y4 ∧ y4 ≤ (qrToQ qr252 : ℝ) := by simpa [qr2_val, qr252_val] using
     hy4
-  have h252q : (qrToQ qr252 : ℝ) ≤ (63 / 25 : ℝ) ∧ (63 / 25 : ℝ) ≤ (qrToQ qr252 : ℝ) := by rw
-    [qr252_val]; exact ⟨le_rfl, le_rfl⟩
-  have h2q : (qrToQ qr2 : ℝ) ≤ (2 : ℝ) ∧ (2 : ℝ) ≤ (qrToQ qr2 : ℝ) := by rw [qr2_val]; exact
-    ⟨le_rfl, le_rfl⟩
+  have h252q : (qrToQ qr252 : ℝ) ≤ (63 / 25 : ℝ) ∧ (63 / 25 : ℝ) ≤ (qrToQ qr252 : ℝ) := by
+    rw [qr252_val]
+    exact ⟨le_rfl, le_rfl⟩
+  have h2q : (qrToQ qr2 : ℝ) ≤ (2 : ℝ) ∧ (2 : ℝ) ≤ (qrToQ qr2 : ℝ) := by
+    rw [qr2_val]
+    exact ⟨le_rfl, le_rfl⟩
   have ha86 : (qrToQ a86 : ℝ) = -(507 / 1000 : ℝ) := by
     unfold a86; simp only [qrToQ_def]; norm_num [qrToQ_def]
   have hc86 : (qrToQ c86 : ℝ) = 181 / 250 := by
@@ -713,8 +720,8 @@ theorem lpW0Flat56_4667071578 : lpIneqStatement_086 := by
   have hpos4 := hs4 (vec6 y1 2 2 (63 / 25) 2 2) hmem4
   have hcy0 : ∀ i : Fin 6, (qrToQ (cyZero86 i) : ℝ) = 0 := fun i => by
     fin_cases i <;> (dsimp [cyZero86, vec6]; simp only [qrToQ_def]; norm_num)
-  simp only [eulerTaumTarget, vec6, ha86, hc86, hcy0, mul_zero, Finset.sum_const_zero, add_zero] at
-    hpos4
+  simp only [eulerTaumTarget, vec6, ha86, hc86, hcy0, mul_zero, Finset.sum_const_zero, add_zero]
+    at hpos4
   have hlit1 : (0.507 : ℝ) = 507 / 1000 := by norm_num
   have hlit2 : (0.724 : ℝ) = 181 / 250 := by norm_num
   have hlit0 : (0.0 : ℝ) = 0 := by norm_num
@@ -792,27 +799,28 @@ theorem lpW0Flat56_181212899_1 : lpIneqStatement_048 := by
             rw [qr2_val, qr113_val]; exact ⟨hy6.1, c5⟩
           by_cases c2 : y3 ≤ 113 / 50
           · exact hrun Lc0_48_s0 Ly_48_s0 rem_48_s0 box48_s0 tree48_s0 hLc_cast (hLy_cast _ rfl)
-            hRm_cast cert48_s0
-              (memVec6_of_checkQR box48_s0 y1 y2 y3 y4 y5 y6
-                qr2 qr2 qr2 qr252 qr252 qr2 qr113 qr113 qr113 qrS8Hi qrS8Hi qr113 (by decide)
-                hb1l hb2l (by rw [qr2_val, qr113_val]; exact ⟨hy3.1, c2⟩) hb4q hb5q hb6l)
+              hRm_cast cert48_s0
+                (memVec6_of_checkQR box48_s0 y1 y2 y3 y4 y5 y6
+                  qr2 qr2 qr2 qr252 qr252 qr2 qr113 qr113 qr113 qrS8Hi qrS8Hi qr113 (by decide)
+                  hb1l hb2l (by rw [qr2_val, qr113_val]; exact ⟨hy3.1, c2⟩) hb4q hb5q hb6l)
           · exact hrun Lc0_48_s1 Ly_48_s1 rem_48_s1 box48_s1 tree48_s1 hLc_cast (hLy_cast _ rfl)
-            hRm_cast cert48_s1
-              (memVec6_of_checkQR box48_s1 y1 y2 y3 y4 y5 y6
-                qr2 qr2 qr113 qr252 qr252 qr2 qr113 qr113 qr252 qrS8Hi qrS8Hi qr113 (by decide)
-                hb1l hb2l (by rw [qr113_val, qr252_val]; exact ⟨le_of_not_ge c2, hy3.2⟩) hb4q hb5q
-                  hb6l)
+              hRm_cast cert48_s1
+                (memVec6_of_checkQR box48_s1 y1 y2 y3 y4 y5 y6
+                  qr2 qr2 qr113 qr252 qr252 qr2 qr113 qr113 qr252 qrS8Hi qrS8Hi qr113 (by decide)
+                  hb1l hb2l (by rw [qr113_val, qr252_val]; exact ⟨le_of_not_ge c2, hy3.2⟩) hb4q hb5q
+                    hb6l)
         · exact hrun Lc0_48_s2 Ly_48_s2 rem_48_s2 box48_s2 tree48_s2 hLc_cast (hLy_cast _ rfl)
-          hRm_cast cert48_s2
-            (memVec6_of_checkQR box48_s2 y1 y2 y3 y4 y5 y6
-              qr2 qr2 qr2 qr252 qr252 qr113 qr113 qr113 qr252 qrS8Hi qrS8Hi qr252 (by decide)
-              hb1l hb2l hb3q hb4q hb5q (by rw [qr113_val, qr252_val]; exact ⟨le_of_not_ge c5,
-                hy6.2⟩))
+            hRm_cast cert48_s2
+              (memVec6_of_checkQR box48_s2 y1 y2 y3 y4 y5 y6
+                qr2 qr2 qr2 qr252 qr252 qr113 qr113 qr113 qr252 qrS8Hi qrS8Hi qr252 (by decide)
+                hb1l hb2l hb3q hb4q hb5q (by rw [qr113_val, qr252_val]; exact ⟨le_of_not_ge c5,
+                  hy6.2⟩))
       · exact hrun Lc0_48_s3 Ly_48_s3 rem_48_s3 box48_s3 tree48_s3 hLc_cast (hLy_cast _ rfl)
-        hRm_cast cert48_s3
-          (memVec6_of_checkQR box48_s3 y1 y2 y3 y4 y5 y6
-            qr2 qr113 qr2 qr252 qr252 qr2 qr113 qr252 qr252 qrS8Hi qrS8Hi qr252 (by decide)
-            hb1l (by rw [qr113_val, qr252_val]; exact ⟨le_of_not_ge c1, hy2.2⟩) hb3q hb4q hb5q hb6q)
+          hRm_cast cert48_s3
+            (memVec6_of_checkQR box48_s3 y1 y2 y3 y4 y5 y6
+              qr2 qr113 qr2 qr252 qr252 qr2 qr113 qr252 qr252 qrS8Hi qrS8Hi qr252 (by decide)
+              hb1l (by rw [qr113_val, qr252_val]; exact ⟨le_of_not_ge c1, hy2.2⟩)
+              hb3q hb4q hb5q hb6q)
     · have hb1u : (qrToQ qr113 : ℝ) ≤ y1 ∧ y1 ≤ (qrToQ qr252 : ℝ) := by
         rw [qr113_val, qr252_val]; exact ⟨le_of_not_ge c0, hy1.2⟩
       by_cases c1 : y2 ≤ 113 / 50
@@ -820,21 +828,22 @@ theorem lpW0Flat56_181212899_1 : lpIneqStatement_048 := by
           rw [qr2_val, qr113_val]; exact ⟨hy2.1, c1⟩
         by_cases c5 : y6 ≤ 113 / 50
         · exact hrun Lc0_48_s4 Ly_48_s4 rem_48_s4 box48_s4 tree48_s4 hLc_cast (hLy_cast _ rfl)
-          hRm_cast cert48_s4
-            (memVec6_of_checkQR box48_s4 y1 y2 y3 y4 y5 y6
-              qr113 qr2 qr2 qr252 qr252 qr2 qr252 qr113 qr252 qrS8Hi qrS8Hi qr113 (by decide)
-              hb1u hb2l hb3q hb4q hb5q (by rw [qr2_val, qr113_val]; exact ⟨hy6.1, c5⟩))
+            hRm_cast cert48_s4
+              (memVec6_of_checkQR box48_s4 y1 y2 y3 y4 y5 y6
+                qr113 qr2 qr2 qr252 qr252 qr2 qr252 qr113 qr252 qrS8Hi qrS8Hi qr113 (by decide)
+                hb1u hb2l hb3q hb4q hb5q (by rw [qr2_val, qr113_val]; exact ⟨hy6.1, c5⟩))
         · exact hrun Lc0_48_s5 Ly_48_s5 rem_48_s5 box48_s5 tree48_s5 hLc_cast (hLy_cast _ rfl)
-          hRm_cast cert48_s5
-            (memVec6_of_checkQR box48_s5 y1 y2 y3 y4 y5 y6
-              qr113 qr2 qr2 qr252 qr252 qr113 qr252 qr113 qr252 qrS8Hi qrS8Hi qr252 (by decide)
-              hb1u hb2l hb3q hb4q hb5q (by rw [qr113_val, qr252_val]; exact ⟨le_of_not_ge c5,
-                hy6.2⟩))
+            hRm_cast cert48_s5
+              (memVec6_of_checkQR box48_s5 y1 y2 y3 y4 y5 y6
+                qr113 qr2 qr2 qr252 qr252 qr113 qr252 qr113 qr252 qrS8Hi qrS8Hi qr252 (by decide)
+                hb1u hb2l hb3q hb4q hb5q (by rw [qr113_val, qr252_val]; exact ⟨le_of_not_ge c5,
+                  hy6.2⟩))
       · exact hrun Lc0_48_s6 Ly_48_s6 rem_48_s6 box48_s6 tree48_s6 hLc_cast (hLy_cast _ rfl)
-        hRm_cast cert48_s6
-          (memVec6_of_checkQR box48_s6 y1 y2 y3 y4 y5 y6
-            qr113 qr113 qr2 qr252 qr252 qr2 qr252 qr252 qr252 qrS8Hi qrS8Hi qr252 (by decide)
-            hb1u (by rw [qr113_val, qr252_val]; exact ⟨le_of_not_ge c1, hy2.2⟩) hb3q hb4q hb5q hb6q)
+          hRm_cast cert48_s6
+            (memVec6_of_checkQR box48_s6 y1 y2 y3 y4 y5 y6
+              qr113 qr113 qr2 qr252 qr252 qr2 qr252 qr252 qr252 qrS8Hi qrS8Hi qr252 (by decide)
+              hb1u (by rw [qr113_val, qr252_val]; exact ⟨le_of_not_ge c1, hy2.2⟩)
+              hb3q hb4q hb5q hb6q)
   have hpi_lo : (3.141592 : ℝ) < Real.pi := Real.pi_gt_d6
   have hpi_hi : Real.pi < (3.141593 : ℝ) := Real.pi_lt_d6
   have hL_lo : (74 / 100 : ℝ) ≤ L := by dsimp only [L]; linarith

@@ -11,6 +11,8 @@ module
 
 public import LeanPool.Kepler.LP.GeoCore.LpModelSatXd3
 
+/-! # General-edge nonlinear bounds for 35 M2.5 triangular dart families -/
+
 @[expose] public section
 
 namespace Kepler.Text.LP.M25.Fleet.M2D3Gen

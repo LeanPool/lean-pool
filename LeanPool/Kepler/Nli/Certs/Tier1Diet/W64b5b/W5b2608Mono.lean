@@ -75,8 +75,9 @@ theorem arctan_taylor_bound {x : ℝ} (hx : 0 ≤ x) :
     := fun f d hhd hd h0 => by
     have hm := monotoneOn_of_deriv_nonneg (convex_Ici 0) (fun t _ => (hhd
       t).continuousAt.continuousWithinAt)
-      (fun t _ => (hhd t).differentiableAt.differentiableWithinAt) (fun t _ => by rw [(hhd
-        t).deriv]; exact hd t)
+      (fun t _ => (hhd t).differentiableAt.differentiableWithinAt) (fun t _ => by
+        rw [(hhd t).deriv]
+        exact hd t)
     linarith [hm Set.self_mem_Ici hx hx]
   have hd3 : ∀ t : ℝ, HasDerivAt (fun u => u ^ 3 / 3) (t ^ 2) t := fun t =>
     ((hasDerivAt_pow 3 t).div_const 3).congr_deriv (by norm_num)
@@ -105,8 +106,9 @@ private theorem atan_ge_96_sub {t : ℝ} (ht : t ≤ 7 / 20) :
   set s := (Real.sqrt 24)⁻¹
   have hs24_pos : (0 : ℝ) < Real.sqrt 24 := Real.sqrt_pos.mpr (by norm_num)
   have hs_pos : 0 < s := inv_pos.mpr hs24_pos
-  have hs_sq : s ^ 2 = 1 / 24 := by simp only [s, inv_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤
-    24)]; ring
+  have hs_sq : s ^ 2 = 1 / 24 := by
+    simp only [s, inv_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 24)]
+    ring
   have hs24_gt : (489 / 100 : ℝ) < Real.sqrt 24 := by rw [Real.lt_sqrt (by norm_num)]; norm_num
   have hs_ub : s < 100 / 489 := by simp only [s]; rw [inv_lt_comm₀ hs24_pos (by norm_num)]; linarith
   have hneg_val : 0 ≤ h (-s) := by
@@ -163,8 +165,9 @@ theorem d1_pos_260 {y1 y2 y3 y5 y6 : ℝ}
     let x1 := x 0 * x 0; let x2 := x 1 * x 1; let x3 := x 2 * x 2
     let x4 := x 3 * x 3; let x5 := x 4 * x 4; let x6 := x 5 * x 5
     let u126 := upsX x1 x2 x6; let u135 := upsX x1 x3 x5
-    let d41 := deltaX4 x1 x2 x3 x4 x5 x6; let d42 := deltaX4 x2 x3 x1 x5 x6 x4; let d43 := deltaX4
-      x3 x1 x2 x6 x4 x5
+    let d41 := deltaX4 x1 x2 x3 x4 x5 x6
+    let d42 := deltaX4 x2 x3 x1 x5 x6 x4
+    let d43 := deltaX4 x3 x1 x2 x6 x4 x5
     let g1 := -(-2 * x1 + x2 + x3 - 2 * x4 + x5 + x6) + d41 * ((x2 + x6 - x1) * u126⁻¹ + (x3 + x5 -
       x1) * u135⁻¹)
     let g2 := (x 0 * (x 1)⁻¹) * (-(x2 - x3 + x4) + d42 * ((x2 + x6 - x1) * u126⁻¹))
@@ -209,8 +212,10 @@ theorem d1_pos_260 {y1 y2 y3 y5 y6 : ℝ}
   set t0 := (-d41) * (2 * y1 * Real.sqrt (deltaY y1 y2 y3 (63 / 25) y5 y6))⁻¹
   have hy1_pos : (0 : ℝ) < y1 := by linarith
   have hden_pos : 0 < 2 * y1 * Real.sqrt (deltaY y1 y2 y3 (63 / 25) y5 y6) := by positivity
-  have hatan := atan_ge_96_sub (t := t0) (by simp only [t0]; rw [← div_eq_mul_inv, div_le_iff₀
-    hden_pos]; exact hnd41_ub)
+  have hatan := atan_ge_96_sub (t := t0) (by
+    simp only [t0]
+    rw [← div_eq_mul_inv, div_le_iff₀ hden_pos]
+    exact hnd41_ub)
   have hdih : dihY y1 y2 y3 (63 / 25) y5 y6 = Real.pi / 2 + Real.arctan t0 := by
     have hsq : Real.sqrt (4 * (y1 * y1) * deltaX (y1 * y1) (y2 * y2) (y3 * y3) ((63 / 25) * (63 /
       25)) (y5 * y5) (y6 * y6)) =

@@ -104,13 +104,16 @@ private theorem checkBoxTsk_sound {b : CBox6} {lo0N hi0N : Int} {lo0D hi0D : Nat
     (∀ i : Fin 6, (2 : ℝ) ≤ (qrToQ (b.lo i) : ℝ)) ∧
     (∀ i : Fin 6, i ≠ 0 → (qrToQ (b.hi i) : ℝ) ≤ 15397 / 6250) := by
   simp only [checkBoxTsk, Bool.and_eq_true, List.all_eq_true] at h
-  refine ⟨ratLeQr_sound hloD h.1.1, qrLeRat_sound hhiD h.1.2,
-    fun i => by have := ratLeQr_sound (by norm_num) (h.2 i (List.mem_finRange i)).1; norm_num at
-      this; linarith,
-    fun i hi => by have hc := (h.2 i (List.mem_finRange i)).2; have hne : (i == 0) = false :=
-      beq_false_of_ne hi
-                   simp only [hne, Bool.false_eq_true, ↓reduceIte] at hc; exact qrLeRat_sound (by
-                     norm_num) hc⟩
+  refine ⟨ratLeQr_sound hloD h.1.1, qrLeRat_sound hhiD h.1.2, ?_, ?_⟩
+  · intro i
+    have hi := ratLeQr_sound (by norm_num) (h.2 i (List.mem_finRange i)).1
+    norm_num at hi
+    linarith
+  · intro i hi
+    have hc := (h.2 i (List.mem_finRange i)).2
+    have hne : (i == 0) = false := beq_false_of_ne hi
+    simp only [hne, Bool.false_eq_true, ↓reduceIte] at hc
+    exact qrLeRat_sound (by norm_num) hc
 
 private def checkBoxLm (lm : Fin 6 → Bool) (b : CBox6) : Bool :=
   (List.finRange 6).all fun i => if lm i then qrLeRat (b.hi i) 63 25 else ratLeQr 63 25 (b.lo i)
@@ -200,18 +203,24 @@ private theorem deltaX_pos_box_4_8001_607 (x1 x2 x3 x4 x5 x6 : ℝ)
   have c6 : ∀ a1 a2 a3 a4 a5, (a1 = 4 ∨ a1 = 8.001) → (a2 = 4 ∨ a2 = 6.07) → (a3 = 4 ∨ a3 = 6.07) →
       (a4 = 4 ∨ a4 = 6.07) → (a5 = 4 ∨ a5 = 6.07) → deltaX a1 a2 a3 a4 a5 x6 > 0 := fun a1 a2 a3 a4
         a5 h1 h2 h3 h4 h5 => by
-    rw [hs6]; exact lt_of_lt_of_le (lt_min (by rw [← hs6]; exact step a1 a2 a3 a4 a5 4 h1 h2 h3 h4
-      h5 (Or.inl rfl))
-      (by rw [← hs6]; exact step a1 a2 a3 a4 a5 6.07 h1 h2 h3 h4 h5 (Or.inr rfl)))
-      (deltaX_concave_1 _ _ _ _ _ 4 6.07 x6 (by rcases h3 with rfl | rfl <;> norm_num) h6l h6h (by
-        norm_num))
+    rw [hs6]
+    refine lt_of_lt_of_le (lt_min ?_ ?_)
+      (deltaX_concave_1 _ _ _ _ _ 4 6.07 x6 (by rcases h3 with rfl | rfl <;> norm_num) h6l h6h
+        (by norm_num))
+    · rw [← hs6]
+      exact step a1 a2 a3 a4 a5 4 h1 h2 h3 h4 h5 (Or.inl rfl)
+    · rw [← hs6]
+      exact step a1 a2 a3 a4 a5 6.07 h1 h2 h3 h4 h5 (Or.inr rfl)
   have c5 : ∀ a1 a2 a3 a4, (a1 = 4 ∨ a1 = 8.001) → (a2 = 4 ∨ a2 = 6.07) → (a3 = 4 ∨ a3 = 6.07) →
       (a4 = 4 ∨ a4 = 6.07) → deltaX a1 a2 a3 a4 x5 x6 > 0 := fun a1 a2 a3 a4 h1 h2 h3 h4 => by
-    rw [hs5]; exact lt_of_lt_of_le (lt_min (by rw [← hs5]; exact c6 a1 a2 a3 a4 4 h1 h2 h3 h4
-      (Or.inl rfl))
-      (by rw [← hs5]; exact c6 a1 a2 a3 a4 6.07 h1 h2 h3 h4 (Or.inr rfl)))
-      (deltaX_concave_1 _ _ _ _ _ 4 6.07 x5 (by rcases h2 with rfl | rfl <;> norm_num) h5l h5h (by
-        norm_num))
+    rw [hs5]
+    refine lt_of_lt_of_le (lt_min ?_ ?_)
+      (deltaX_concave_1 _ _ _ _ _ 4 6.07 x5 (by rcases h2 with rfl | rfl <;> norm_num) h5l h5h
+        (by norm_num))
+    · rw [← hs5]
+      exact c6 a1 a2 a3 a4 4 h1 h2 h3 h4 (Or.inl rfl)
+    · rw [← hs5]
+      exact c6 a1 a2 a3 a4 6.07 h1 h2 h3 h4 (Or.inr rfl)
   have c4 : ∀ a1 a2 a3, (a1 = 4 ∨ a1 = 8.001) → (a2 = 4 ∨ a2 = 6.07) → (a3 = 4 ∨ a3 = 6.07) →
       deltaX a1 a2 a3 x4 x5 x6 > 0 := fun a1 a2 a3 h1 h2 h3 => by
     rw [hs4]; exact lt_of_lt_of_le (lt_min (by rw [← hs4]; exact c5 a1 a2 a3 4 h1 h2 h3 (Or.inl
@@ -310,7 +319,8 @@ theorem v4_fermat_cascade_5_gen (cfg : RestFormulaCfg) (y1 lo4 hiw : ℝ)
   have hP_v4 : ∀ p, (p = cOxIdx1 ∨ p = cOxIdx2 ∨ p = cOxIdx3) → ∀ x, 0 < restGamma4F cfg (permAct p
     x) → 0 < restGamma4F cfg x :=
     fun p hp x h => by rwa [restGamma4F_perm_V4 cfg p hp x] at h
-  have hvec : ∀ z : Fin 6 → ℝ, z = vec6 (z 0) (z 1) (z 2) (z 3) (z 4) (z 5) := fun z => by funext i;
+  have hvec (z : Fin 6 → ℝ) : z = vec6 (z 0) (z 1) (z 2) (z 3) (z 4) (z 5) := by
+    funext i
     fin_cases i <;> rfl
   have hrun : ∀ (S : Finset (Fin 6)), 0 ∉ S →
       (∀ k ∈ S, ∀ a2 a3 a4 a5 a6,
@@ -358,8 +368,13 @@ theorem v4_fermat_cascade_5_gen (cfg : RestFormulaCfg) (y1 lo4 hiw : ℝ)
       by_cases hi0 : i = 0
       · subst hi0; rwa [hz0]
       · have hi_w : cfg.lmMask i = true := by
-          fin_cases i <;> first | exact absurd rfl hi0 | exact hlm_w.1 | exact hlm_w.2.1 | exact
-            hlm_w.2.2.1 | exact hlm_w.2.2.2.1 | exact hlm_w.2.2.2.2
+          fin_cases i
+          · exact absurd rfl hi0
+          · exact hlm_w.1
+          · exact hlm_w.2.1
+          · exact hlm_w.2.2.1
+          · exact hlm_w.2.2.2.1
+          · exact hlm_w.2.2.2.2
         simp only [loA, hi, ite_eq_right hi0] at hzi
         simp only [hi_w, ↓reduceIte]
         split_ifs at hzi <;> linarith [two_hminus_lt_two_h0]
@@ -394,10 +409,8 @@ theorem v4_fermat_cascade_5_gen (cfg : RestFormulaCfg) (y1 lo4 hiw : ℝ)
           0).1)
         have hzeq : z = vec6 y1 (z 1) (z 2) (z 3) (z 4) (z 5) := by rw [← hz0]; exact hvec z
         rcases hbulk (z 1) (z 2) (z 3) (z 4) (z 5)
-          (by simpa [loA] using hcoord_gt hz hgt 1 (by decide)) (by simpa [loA] using hcoord_gt hz
-            hgt 2 (by decide))
-          (by simpa [loA] using hcoord_gt hz hgt 3 (by decide)) (by simpa [loA] using hcoord_gt hz
-            hgt 4 (by decide))
+          (by simpa [loA] using hcoord_gt hz hgt 1 (by decide)) (by simpa [loA] using hcoord_gt hz hgt 2 (by decide))
+          (by simpa [loA] using hcoord_gt hz hgt 3 (by decide)) (by simpa [loA] using hcoord_gt hz hgt 4 (by decide))
           (by simpa [loA] using hcoord_gt hz hgt 5 (by decide)) with hF | ⟨k, hkS, hD⟩
         · exact Or.inl (by rwa [hzeq])
         · have hlmk : cfg.lmMask k = true := by
@@ -657,8 +670,7 @@ private theorem fermat_v4_norad2_face_eval_noMC_analytic (cfg : RestFormulaCfg) 
         fin_cases i <;> rfl
       have hpk_wing : p k = 1 ∨ p k = 2 ∨ p k = 4 ∨ p k = 5 := by
         rcases hS_sub k hkS with rfl | rfl | rfl | rfl | rfl <;> rcases hp with rfl | rfl | rfl <;>
-          simp [cOxIdx1, cOxIdx2, cOxIdx3, vec6] at hpk_not ⊢
-        all_goals exact absurd hkS hpk_not
+          first | (simp [cOxIdx1, cOxIdx2, cOxIdx3, vec6]; done) | exact absurd hkS hpk_not
       have hpx_pk := (hpx (p k)).2
       rw [show permAct p x (p k) = x k by unfold permAct; rw [hp_invol k]] at hpx_pk
       exact Or.inl ⟨k, hkS, le_trans hpx_pk (hpin (p k) hpk_wing hpk_not)⟩
@@ -782,10 +794,14 @@ private theorem concav_step_eq {gQ : QR} {lm : Fin 6 → Bool} {cB cC : QR} {ax 
     ∀ x, (tBox b).mem x → 0 < restGamma4Target ⟨gQ, lm, cB, cC, false⟩ x :=
   concav_step_of_ok hpos
     (d2Slot1_of_sub (fun i => by rw [← (hbp i).1, ← (hbp i).2]; exact ⟨le_rfl, le_rfl⟩) hd2)
-    (fun x hx => hlo x fun i => by simp only [tBox] at hx ⊢; rw [(hblo i).1, (hblo i).2]; exact hx
-      i)
-    (fun x hx => hhi x fun i => by simp only [tBox] at hx ⊢; rw [(hbhi i).1, (hbhi i).2]; exact hx
-      i)
+    (fun x hx => hlo x fun i => by
+      simp only [tBox] at hx ⊢
+      rw [(hblo i).1, (hblo i).2]
+      exact hx i)
+    (fun x hx => hhi x fun i => by
+      simp only [tBox] at hx ⊢
+      rw [(hbhi i).1, (hbhi i).2]
+      exact hx i)
 
 private theorem rib_sym_d2_ok : D2Slot1OK qG1 ribLm 1 q0 ribSymBox := by
   have hlm : ribLm 0 = ribLm 2 ∧ ribLm 0 = ribLm 3 ∧ ribLm 0 = ribLm 5 := ⟨rfl, rfl, rfl⟩
@@ -928,8 +944,7 @@ private theorem iyo_rLLH_ok : ∀ x, (tBox ⟨vec6 ⟨6627, 2499⟩ ⟨2001, 999
     CBox6).lo i) : ℝ) ≤ (qrVal ((⟨vec6 ⟨6627, 2499⟩ ⟨2001, 999⟩ ⟨15397, 6249⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨2, 0⟩,
     vec6 ⟨6627, 2499⟩ ⟨15397, 6249⟩ ⟨15397, 6249⟩ ⟨2, 0⟩ ⟨15397, 6249⟩ ⟨15397, 6249⟩⟩ : CBox6).hi i)
     : ℝ) := by intro i; fin_cases i <;> simp only [vec6, qrVal] <;> norm_num
-  exact
-  iyo_step_co (ax := 5) hco hpos hle rfl
+  exact iyo_step_co (ax := 5) hco hpos hle rfl
     (d2Slot1_of_tree ConcavCerts5.iyo_rLLH_a5) (by intro i; fin_cases i <;> exact ⟨rfl, rfl⟩)
     (fun hco hpos hle =>
     iyo_step_co (ax := 4) hco hpos hle rfl
@@ -1073,10 +1088,10 @@ private theorem iyo_rHLLL_ok : ∀ x, (tBox ⟨vec6 ⟨6627, 2499⟩ ⟨2001, 99
   have hle : ∀ i : Fin 6, (qrVal ((⟨vec6 ⟨6627, 2499⟩ ⟨2001, 999⟩ ⟨2, 0⟩ ⟨15397, 6249⟩ ⟨2, 0⟩ ⟨2,
     0⟩, vec6 ⟨6627, 2499⟩ ⟨15397, 6249⟩ ⟨2, 0⟩ ⟨15397, 6249⟩ ⟨2, 0⟩ ⟨15397, 6249⟩⟩ : CBox6).lo i) :
     ℝ) ≤ (qrVal ((⟨vec6 ⟨6627, 2499⟩ ⟨2001, 999⟩ ⟨2, 0⟩ ⟨15397, 6249⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨6627,
-    2499⟩ ⟨15397, 6249⟩ ⟨2, 0⟩ ⟨15397, 6249⟩ ⟨2, 0⟩ ⟨15397, 6249⟩⟩ : CBox6).hi i) : ℝ) := by intro
-    i; fin_cases i <;> simp only [vec6, qrVal] <;> norm_num
-  exact
-  iyo_step_co (ax := 5) hco hpos hle rfl
+    2499⟩ ⟨15397, 6249⟩ ⟨2, 0⟩ ⟨15397, 6249⟩ ⟨2, 0⟩ ⟨15397, 6249⟩⟩ : CBox6).hi i) : ℝ) := by
+    intro i
+    fin_cases i <;> simp only [vec6, qrVal] <;> norm_num
+  exact iyo_step_co (ax := 5) hco hpos hle rfl
     (d2Slot1_of_tree ConcavCerts5.iyo_rHLLL_a5) (by intro i; fin_cases i <;> exact ⟨rfl, rfl⟩)
     (fun hco hpos hle =>
     iyo_step_co (ax := 1) hco hpos hle rfl
@@ -1104,8 +1119,7 @@ private theorem iyo_rHLLH_ok : ∀ x, (tBox ⟨vec6 ⟨6627, 2499⟩ ⟨2001, 99
     CBox6).lo i) : ℝ) ≤ (qrVal ((⟨vec6 ⟨6627, 2499⟩ ⟨2001, 999⟩ ⟨2, 0⟩ ⟨15397, 6249⟩ ⟨15397, 6249⟩
     ⟨2, 0⟩, vec6 ⟨6627, 2499⟩ ⟨15397, 6249⟩ ⟨2, 0⟩ ⟨15397, 6249⟩ ⟨15397, 6249⟩ ⟨15397, 6249⟩⟩ :
     CBox6).hi i) : ℝ) := by intro i; fin_cases i <;> simp only [vec6, qrVal] <;> norm_num
-  exact
-  iyo_step_co (ax := 5) hco hpos hle rfl
+  exact iyo_step_co (ax := 5) hco hpos hle rfl
     (d2Slot1_of_tree ConcavCerts5.iyo_rHLLH_a5) (by intro i; fin_cases i <;> exact ⟨rfl, rfl⟩)
     (fun hco hpos hle =>
     iyo_step_co (ax := 1) hco hpos hle rfl
@@ -1182,8 +1196,7 @@ private theorem iyo_rHHLL_ok : ∀ x, (tBox ⟨vec6 ⟨22627417, 7999999⟩ ⟨2
     CBox6).lo i) : ℝ) ≤ (qrVal ((⟨vec6 ⟨22627417, 7999999⟩ ⟨2001, 999⟩ ⟨2, 0⟩ ⟨15397, 6249⟩ ⟨2, 0⟩
     ⟨2, 0⟩, vec6 ⟨22627417, 7999999⟩ ⟨15397, 6249⟩ ⟨2, 0⟩ ⟨15397, 6249⟩ ⟨2, 0⟩ ⟨15397, 6249⟩⟩ :
     CBox6).hi i) : ℝ) := by intro i; fin_cases i <;> simp only [vec6, qrVal] <;> norm_num
-  exact
-  iyo_step_co (ax := 5) hco hpos hle rfl
+  exact iyo_step_co (ax := 5) hco hpos hle rfl
     (d2Slot1_of_tree ConcavCerts5.iyo_rHHLL_a5) (by intro i; fin_cases i <;> exact ⟨rfl, rfl⟩)
     (fun hco hpos hle =>
     iyo_step_co (ax := 1) hco hpos hle rfl
@@ -1213,8 +1226,7 @@ private theorem iyo_rHHLH_ok : ∀ x, (tBox ⟨vec6 ⟨22627417, 7999999⟩ ⟨2
     ⟨15397, 6249⟩ ⟨15397, 6249⟩ ⟨2, 0⟩, vec6 ⟨22627417, 7999999⟩ ⟨15397, 6249⟩ ⟨2, 0⟩ ⟨15397, 6249⟩
     ⟨15397, 6249⟩ ⟨15397, 6249⟩⟩ : CBox6).hi i) : ℝ) := by intro i; fin_cases i <;> simp only [vec6,
     qrVal] <;> norm_num
-  exact
-  iyo_step_co (ax := 5) hco hpos hle rfl
+  exact iyo_step_co (ax := 5) hco hpos hle rfl
     (d2Slot1_of_tree ConcavCerts5.iyo_rHHLH_a5) (by intro i; fin_cases i <;> exact ⟨rfl, rfl⟩)
     (fun hco hpos hle =>
     iyo_step_co (ax := 1) hco hpos hle rfl
@@ -1341,8 +1353,9 @@ private theorem iyo_r_ok : ∀ x, (tBox ⟨vec6 ⟨6627, 2499⟩ ⟨2001, 999⟩
   vec6 ⟨22627417, 7999999⟩ ⟨15397, 6249⟩ ⟨15397, 6249⟩ ⟨15397, 6249⟩ ⟨15397, 6249⟩ ⟨15397,
   6249⟩⟩).mem x → 0 < restGamma4Target ⟨qG1, iyoLm, q0, q0, false⟩ x :=
   concav_step_eq (ax := 3) (by intro i; fin_cases i <;> simp only [vec6, qrVal] <;> norm_num)
-    iyo_r_d2_ok iyo_rL_ok iyo_rH_ok (by intro i; fin_cases i <;> exact ⟨rfl, rfl⟩) (by intro i;
-    fin_cases i <;> exact ⟨rfl, rfl⟩) (by intro i; fin_cases i <;> exact ⟨rfl, rfl⟩)
+    iyo_r_d2_ok iyo_rL_ok iyo_rH_ok (by intro i; fin_cases i <;> exact ⟨rfl, rfl⟩) (by
+      intro i
+      fin_cases i <;> exact ⟨rfl, rfl⟩) (by intro i; fin_cases i <;> exact ⟨rfl, rfl⟩)
 
 theorem nliTskRIBCYXUsym : bank_TSKAJXYRIBCYXUsym := by
   unfold bank_TSKAJXYRIBCYXUsym

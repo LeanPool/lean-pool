@@ -126,10 +126,7 @@ certificate over the root path condition `MainSatX` — but stated with the
 two frozen LP hypotheses in scope so M2.5's per-graph proofs (whose L-family
 row supply, `mSatRX_ineqNN_guarded` and friends, consumes them) can be
 handed to the bridge without a bespoke wrapper. -/
--- `hlpineq`/`hmain` in `LpArchiveCertifiedR2G` are consumed by the *proofs*
--- handed to the bridge, not by the tree predicate; keep the silent form.
-def LpArchiveCertifiedR2G (hlpineq : Kepler.Assembly.LpIneqs)
-    (hmain : lp_main_estimate) : Prop :=
+def LpArchiveCertifiedR2G (_ : Kepler.Assembly.LpIneqs) (_ : lp_main_estimate) : Prop :=
   ∀ L ∈ Kepler.Assembly.tameArchiveLists,
     ∃ (t : LpCaseTree) (bc : LpSplitNode → Nat → LpPointX → Prop)
       (cg : LpSplitNode → Nat → GraphData → GraphData),
@@ -506,7 +503,7 @@ theorem dartStd4Box_of_ctx (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
     dartStd4Box ctx.gdata ctx.P i := by
   have hd1 : ctx.g (dk ctx.gdata 4 i) ∈ dart1OfFan ctx.V ctx.E :=
     ctx.g_mem_dart1 (ctx.dk_mem_darts hi)
-  have hh0 : (2 : ℝ) * h0 = 2.52 := by show (2 : ℝ) * 1.26 = 2.52; norm_num
+  have hh0 : (2 : ℝ) * h0 = 2.52 := by change (2 : ℝ) * 1.26 = 2.52; norm_num
   have h5 : y5Fan ctx.V ctx.E (ctx.g (dk ctx.gdata 4 i)) ≤ (2.52 : ℝ) := by
     have := y5_hi_std2 ctx.hfan hE hd1; linarith
   have h6 : y6Fan (ctx.g (dk ctx.gdata 4 i)) ≤ (2.52 : ℝ) := by

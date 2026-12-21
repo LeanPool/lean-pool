@@ -38,7 +38,6 @@ Zero `sorry`, zero `admit`, zero `axiom`, zero `native_decide`.
 
 namespace Kepler.Text.Tame.Tight
 
-open Classical
 open Kepler.Geom Kepler.Text Kepler.Text.Fan Kepler.Text.TameLp
 open Kepler.Assembly (LpIneqs idsLpIneqs lpIneqProp)
 open Kepler.Text.LP.GeoCore.Body96 (dihY_sym23_local)
@@ -233,8 +232,8 @@ theorem deltaY_pos_sqrt8_pro {y1 y2 y3 y5 y6 : ℝ}
   unfold deltaY
   have hs8 : sqrt8 * sqrt8 = 8 := by unfold sqrt8; exact Real.mul_self_sqrt (by norm_num)
   rw [hs8]
-  have hx5 : 6.3504 ≤ y5 * y5 ∧ y5 * y5 ≤ 8 := ⟨by nlinarith, by nlinarith [hs8, Real.sqrt_nonneg
-    8]⟩
+  have hx5 : 6.3504 ≤ y5 * y5 ∧ y5 * y5 ≤ 8 := by
+    exact ⟨by nlinarith, by nlinarith [hs8, Real.sqrt_nonneg 8]⟩
   exact deltaX_pos_box5 (l5 := 6.3504) (u5 := 8)
     (sq_box_std h1) (sq_box_std h2) (sq_box_std h3) hx5 (sq_box_std h6)
     (by norm_num) corners_pro

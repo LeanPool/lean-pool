@@ -94,8 +94,10 @@ private theorem mkRho0AJ_encl_w {b : CBox6} (hv : boxValidB b.lo b.hi = true) (k
     change siMem (afgGet (afgSet k.val lRhoSlope) i) _
     rw [afgSet_get_w]
     by_cases h : i = k
-    · subst h; simp [coord]; exact lRhoSlope_mem
-    · simp [coord, h]; exact siMem_zero_w
+    · subst h
+      simpa [coord, sR] using lRhoSlope_mem
+    · simp only [h, ↓reduceIte]
+      simpa [coord, h] using siMem_zero_w
   · intro i j ξ _
     have hp1 : (fun y : Fin 6 → ℝ => partial1 i (fun z => rho (z k)) y) =
         fun _ => if i = k then sR else 0 := by
@@ -120,8 +122,8 @@ private theorem aMulExt_encl_w {b : CBox6} {f g : (Fin 6 → ℝ) → ℝ} {A B 
     (hA : AEncl b f A) (hB : AEncl b g B) :
     AEncl b (fun x => f x * g x) (aMulExt (mkSBox56 b) A B) :=
   aMulWithL_encl hA hB
-    (fun x hx => (aCalcVBPBL_mem hA hx).1) (fun i x hx => (aCalcVBPBL_mem hA hx).2 i)
-    (fun x hx => (aCalcVBPBL_mem hB hx).1) (fun i x hx => (aCalcVBPBL_mem hB hx).2 i)
+    (fun _ hx => (aCalcVBPBL_mem hA hx).1) (fun i _ hx => (aCalcVBPBL_mem hA hx).2 i)
+    (fun _ hx => (aCalcVBPBL_mem hB hx).1) (fun i _ hx => (aCalcVBPBL_mem hB hx).2 i)
 
 private theorem toBaseAEncl_w {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ}
     (h : AEncl b f A) : Kepler.Nli.Engines.AnalyticBase56.AEncl b f A :=
@@ -287,14 +289,17 @@ theorem evalScoutTaumAJ_encl (cTan cTau : QR) (sig : Nat) {b : CBox6} {sq : List
         (y 0 * y 0 + y 1 * y 1 - y 5 * y 5) *
           Real.sqrt (4 * (y 0 * y 0) * (y 2 * y 2) - (y 0 * y 0 + y 2 * y 2 - y 4 * y 4) * (y 0 * y
             0 + y 2 * y 2 - y 4 * y 4))) _ :=
-      aEncl_of_ev hnum2 (fun _ _ => Filter.Eventually.of_forall fun y => by dsimp only; rw [hnorm126
-        y, hnorm135 y])
+      aEncl_of_ev hnum2 (fun _ _ => Filter.Eventually.of_forall fun y => by
+        dsimp only
+        rw [hnorm126 y, hnorm135 y])
     have hden2' : AEncl b (fun y =>
         2 * Real.sqrt (qrToQ cTan : ℝ) * (y 0 * y 1) *
           Real.sqrt (4 * (y 0 * y 0) * (y 2 * y 2) - (y 0 * y 0 + y 2 * y 2 - y 4 * y 4) * (y 0 * y
             0 + y 2 * y 2 - y 4 * y 4))) _ :=
-      aEncl_of_ev hden2 (fun _ _ => Filter.Eventually.of_forall fun y => by dsimp only; rw [hnorm135
-        y]; ring)
+      aEncl_of_ev hden2 (fun _ _ => Filter.Eventually.of_forall fun y => by
+        dsimp only
+        rw [hnorm135 y]
+        ring)
     have hnum3' : AEncl b (fun y =>
         Real.sqrt (1 + (qrToQ cTan : ℝ)) * ((y 0 * y 0 + y 1 * y 1 - y 5 * y 5) *
           Real.sqrt (4 * (y 0 * y 0) * (y 2 * y 2) - (y 0 * y 0 + y 2 * y 2 - y 4 * y 4) * (y 0 * y
@@ -302,14 +307,17 @@ theorem evalScoutTaumAJ_encl (cTan cTau : QR) (sig : Nat) {b : CBox6} {sq : List
         (y 0 * y 0 + y 2 * y 2 - y 4 * y 4) *
           Real.sqrt (4 * (y 0 * y 0) * (y 1 * y 1) - (y 0 * y 0 + y 1 * y 1 - y 5 * y 5) * (y 0 * y
             0 + y 1 * y 1 - y 5 * y 5))) _ :=
-      aEncl_of_ev hnum3 (fun _ _ => Filter.Eventually.of_forall fun y => by dsimp only; rw [hnorm126
-        y, hnorm135 y])
+      aEncl_of_ev hnum3 (fun _ _ => Filter.Eventually.of_forall fun y => by
+        dsimp only
+        rw [hnorm126 y, hnorm135 y])
     have hden3' : AEncl b (fun y =>
         2 * Real.sqrt (qrToQ cTan : ℝ) * (y 0 * y 2) *
           Real.sqrt (4 * (y 0 * y 0) * (y 1 * y 1) - (y 0 * y 0 + y 1 * y 1 - y 5 * y 5) * (y 0 * y
             0 + y 1 * y 1 - y 5 * y 5))) _ :=
-      aEncl_of_ev hden3 (fun _ _ => Filter.Eventually.of_forall fun y => by dsimp only; rw [hnorm126
-        y]; ring)
+      aEncl_of_ev hden3 (fun _ _ => Filter.Eventually.of_forall fun y => by
+        dsimp only
+        rw [hnorm126 y]
+        ring)
     have hdih1 := aAtanL_encl hsc
     have hdih2 := ofBaseAEncl_w <| evalDihMobiusFromDen_encl lPi2_mem lPi4_mem (toBaseAEncl_w
       hden2') (toBaseAEncl_w hnum2')
@@ -468,26 +476,52 @@ private theorem checkLeafW5b_sound {sp : W5bSpec} {root cur : CBox6} {F : (Fin 6
   cases leaf with
   | k2t tags sqrts =>
     unfold checkLeafW5b at hchk
-    cases hv : boxValidB cur.lo cur.hi with | false => rw [hv] at hchk; cases hchk | true =>
-    rw [hv] at hchk; dsimp only at hchk
-    cases ho : sp.eval tags sqrts (mkSBox56 cur) with | none => rw [ho] at hchk; cases hchk | some
-      out =>
-    rw [ho] at hchk; exact sSlackOk56_pos (mkSBox56_ok hv) (hspec tags sqrts cur out hsub hv ho)
-      hchk
+    cases hv : boxValidB cur.lo cur.hi with
+    | false =>
+      rw [hv] at hchk
+      cases hchk
+    | true =>
+      rw [hv] at hchk
+      dsimp only at hchk
+      cases ho : sp.eval tags sqrts (mkSBox56 cur) with
+      | none =>
+        rw [ho] at hchk
+        cases hchk
+      | some out =>
+        rw [ho] at hchk
+        exact sSlackOk56_pos (mkSBox56_ok hv) (hspec tags sqrts cur out hsub hv ho) hchk
   | quad tags sqrts =>
     unfold checkLeafW5b at hchk
-    cases hv : boxValidB cur.lo cur.hi with | false => rw [hv] at hchk; cases hchk | true =>
-    rw [hv] at hchk; dsimp only at hchk
-    cases ho : sp.eval tags sqrts (mkSBox56 cur) with | none => rw [ho] at hchk; cases hchk | some
-      out =>
-    rw [ho] at hchk; exact sCheckQuadCert56_pos hv (hspec tags sqrts cur out hsub hv ho) hchk
+    cases hv : boxValidB cur.lo cur.hi with
+    | false =>
+      rw [hv] at hchk
+      cases hchk
+    | true =>
+      rw [hv] at hchk
+      dsimp only at hchk
+      cases ho : sp.eval tags sqrts (mkSBox56 cur) with
+      | none =>
+        rw [ho] at hchk
+        cases hchk
+      | some out =>
+        rw [ho] at hchk
+        exact sCheckQuadCert56_pos hv (hspec tags sqrts cur out hsub hv ho) hchk
   | dualChol tags sqrts lam =>
     unfold checkLeafW5b at hchk
-    cases hv : boxValidB cur.lo cur.hi with | false => rw [hv] at hchk; cases hchk | true =>
-    rw [hv] at hchk; dsimp only at hchk
-    cases ho : sp.eval tags sqrts (mkSBox56 cur) with | none => rw [ho] at hchk; cases hchk | some
-      out =>
-    rw [ho] at hchk; exact sCheckDualChol56_pos hv (hspec tags sqrts cur out hsub hv ho) lam hchk
+    cases hv : boxValidB cur.lo cur.hi with
+    | false =>
+      rw [hv] at hchk
+      cases hchk
+    | true =>
+      rw [hv] at hchk
+      dsimp only at hchk
+      cases ho : sp.eval tags sqrts (mkSBox56 cur) with
+      | none =>
+        rw [ho] at hchk
+        cases hchk
+      | some out =>
+        rw [ho] at hchk
+        exact sCheckDualChol56_pos hv (hspec tags sqrts cur out hsub hv ho) lam hchk
   | _ => unfold checkLeafW5b at hchk; cases hchk
 
 private theorem w5b_boxSplit_sub_l (cur : CBox6) (dim : Fin 6) (cut : QR)
@@ -569,15 +603,17 @@ private theorem checkSimMonoAllW5b_sound {root cur : CBox6}
     | nil =>
       cases Fs with
       | nil =>
-        exact ⟨hv, fun G hG x hx => by simp only [List.mem_singleton] at hG; subst hG; exact hhead x
-          hx⟩
+        exact ⟨hv, fun G hG x hx => by
+          simp only [List.mem_singleton] at hG
+          subst hG
+          exact hhead x hx⟩
       | cons _ _ => simp at hlen
     | cons _ _ =>
       cases Fs with
       | nil => simp at hlen
       | cons _ _ =>
-        have ⟨_, htail⟩ := checkSimMonoAllW5b_sound (_ :: _) (_ :: _) ts sqs (by simp at hlen ⊢;
-          exact hlen)
+        have ⟨_, htail⟩ := checkSimMonoAllW5b_sound (_ :: _) (_ :: _) ts sqs
+          (by simpa only [List.length_cons, Nat.add_right_cancel_iff] using hlen)
           (fun idx s g hs hg => hspec (idx + 1) s g hs hg) hsub (List.cons_ne_nil _ _) hchk.2
         refine ⟨hv, fun G hG x hx => ?_⟩
         cases List.mem_cons.mp hG with
@@ -761,8 +797,11 @@ theorem checkSimTreeW5b_2_sound (sp0 sp1 : W5bSpec) (F0 F1 : (Fin 6 → ℝ) →
   intro x hx
   obtain ⟨G, hGm, hGp⟩ := checkSimTreeW5b_sound_aux [sp0, sp1] [F0, F1] root (List.cons_ne_nil _ _)
     rfl
-    (fun idx s g hs hg => by match idx with | 0 => cases hs; cases hg; exact h0 | 1 => cases hs;
-      cases hg; exact h1 | _ + 2 => cases hs)
+    (fun idx s g hs hg => by
+      match idx with
+      | 0 => cases hs; cases hg; exact h0
+      | 1 => cases hs; cases hg; exact h1
+      | _ + 2 => cases hs)
     tree root (fun _ h => h) hchk x hx
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hGm
   rcases hGm with rfl | rfl <;> [exact Or.inl hGp; exact Or.inr hGp]

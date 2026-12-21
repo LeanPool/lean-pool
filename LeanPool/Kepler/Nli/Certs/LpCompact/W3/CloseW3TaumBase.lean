@@ -3,9 +3,6 @@ Copyright (c) 2026 Zhang Zhuo. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zhang Zhuo
 -/
-/-
-Shared helpers and C3_s8_30_y4 convexity for Wave W3 Taum closures.
--/
 module
 
 public import LeanPool.Kepler.LP.StaticBridge.LpIneqProps
@@ -15,6 +12,10 @@ public import LeanPool.Kepler.Nli.Certs.LpCompact.W3.CertC3S830Y4C3Mu0
 public import LeanPool.Kepler.Nli.Certs.LpCompact.CloseW1TaumBase
 public import LeanPool.Kepler.Nli.Engines.LpCompact.AnalyticLpSound
 public import LeanPool.Kepler.Nli.Certs.Tier1Diet.AnalyticExtSound
+
+/-!
+Shared helpers and C3_s8_30_y4 convexity for Wave W3 Taum closures.
+-/
 
 @[expose] public section
 
@@ -81,8 +82,8 @@ theorem deltaX4_pos_w3_k1 {y1 y2 y3 y4 y5 y6 : ℝ}
     0 < deltaX4 (y2 * y2) (y3 * y3) (y1 * y1) (y5 * y5) (y6 * y6) (y4 * y4) := by
   refine deltaX4_pos_of_cornersZ 10000 (by norm_num)
     40000 63504 40000 63504 40000 63504 40000 63504 40000 63504 79999 90000
-    (by decide) ?_ ?_ ?_ ?_ ?_ ?_ <;> constructor <;> (first | (norm_num; done) | (norm_num;
-      nlinarith))
+    (by decide) ?_ ?_ ?_ ?_ ?_ ?_ <;> constructor <;>
+      first | (norm_num; done) | (norm_num; nlinarith)
 
 theorem deltaX4_pos_w3_k2 {y1 y2 y3 y4 y5 y6 : ℝ}
     (h1 : 2 ≤ y1 ∧ y1 ≤ 63 / 25) (h2 : 2 ≤ y2 ∧ y2 ≤ 63 / 25)
@@ -91,8 +92,8 @@ theorem deltaX4_pos_w3_k2 {y1 y2 y3 y4 y5 y6 : ℝ}
     0 < deltaX4 (y3 * y3) (y1 * y1) (y2 * y2) (y6 * y6) (y4 * y4) (y5 * y5) := by
   refine deltaX4_pos_of_cornersZ 10000 (by norm_num)
     40000 63504 40000 63504 40000 63504 40000 63504 79999 90000 40000 63504
-    (by decide) ?_ ?_ ?_ ?_ ?_ ?_ <;> constructor <;> (first | (norm_num; done) | (norm_num;
-      nlinarith))
+    (by decide) ?_ ?_ ?_ ?_ ?_ ?_ <;> constructor <;>
+      first | (norm_num; done) | (norm_num; nlinarith)
 
 theorem boxW3_bounds {b : CBox6} (hb : boxW3_lo12_ok b = true) {x : Fin 6 → ℝ} (hx : (tBox b).mem x)
   :
@@ -262,19 +263,41 @@ theorem fermat5_slot2_taum_disj_of_tree (cLin c0 : QR) (cy : Fin 6 → QR) (hcne
     Fs none root rfl (by
       intro idx mk F hmk hF
       match idx with
-      | 0 => dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hmk hF; injection
-        hmk with hmk; injection hF with hF; subst hmk; subst hF; exact spec_cleanDerivLin 2 false
-        cLin ⟨0, 0⟩ hcne root
-      | 1 => dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hmk hF; injection
-        hmk with hmk; injection hF with hF; subst hmk; subst hF; exact spec_cleanDerivLin 2 true
-        cLin ⟨0, 0⟩ hcne root
-      | 2 => dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hmk hF; injection
-        hmk with hmk; injection hF with hF; subst hmk; subst hF; exact spec_mu 2 cLin hcne root
-      | 3 => dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hmk hF; injection
-        hmk with hmk; injection hF with hF; subst hmk; subst hF; exact spec_uy2 2 cLin hcne root
-      | 4 => dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hmk hF; injection
-        hmk with hmk; injection hF with hF; subst hmk; subst hF; exact spec_eulerTaum_tagged ⟨0, 0⟩
-        c0 cy ok allowLo allowHi root hcond hok hu1 hu2 hu3 hea
+      | 0 =>
+        dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hmk hF
+        injection hmk with hmk
+        injection hF with hF
+        subst hmk
+        subst hF
+        exact spec_cleanDerivLin 2 false cLin ⟨0, 0⟩ hcne root
+      | 1 =>
+        dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hmk hF
+        injection hmk with hmk
+        injection hF with hF
+        subst hmk
+        subst hF
+        exact spec_cleanDerivLin 2 true cLin ⟨0, 0⟩ hcne root
+      | 2 =>
+        dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hmk hF
+        injection hmk with hmk
+        injection hF with hF
+        subst hmk
+        subst hF
+        exact spec_mu 2 cLin hcne root
+      | 3 =>
+        dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hmk hF
+        injection hmk with hmk
+        injection hF with hF
+        subst hmk
+        subst hF
+        exact spec_uy2 2 cLin hcne root
+      | 4 =>
+        dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hmk hF
+        injection hmk with hmk
+        injection hF with hF
+        subst hmk
+        subst hF
+        exact spec_eulerTaum_tagged ⟨0, 0⟩ c0 cy ok allowLo allowHi root hcond hok hu1 hu2 hu3 hea
       | _ + 5 => simp only [List.getElem?_cons_succ, List.getElem?_nil] at hmk; cases hmk)
     tree symPairs root (fun _ h => h) hchk'
   intro x hx hsym
@@ -365,29 +388,69 @@ theorem fermat9_y56_taum_disj_of_tree (cLin c0 : QR) (cy : Fin 6 → QR) (hcne :
     Fs none root rfl (by
       intro idx mk F hmk hF
       match idx with
-      | 0 => dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hmk hF; injection
-        hmk with hmk; injection hF with hF; subst hmk; subst hF; exact spec_cleanDerivLin 1 false
-        cLin ⟨0, 0⟩ hcne root
-      | 1 => dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hmk hF; injection
-        hmk with hmk; injection hF with hF; subst hmk; subst hF; exact spec_cleanDerivLin 1 true
-        cLin ⟨0, 0⟩ hcne root
-      | 2 => dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hmk hF; injection
-        hmk with hmk; injection hF with hF; subst hmk; subst hF; exact spec_mu 1 cLin hcne root
-      | 3 => dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hmk hF; injection
-        hmk with hmk; injection hF with hF; subst hmk; subst hF; exact spec_uy2 1 cLin hcne root
-      | 4 => dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hmk hF; injection
-        hmk with hmk; injection hF with hF; subst hmk; subst hF; exact spec_cleanDerivLin 2 false
-        cLin ⟨0, 0⟩ hcne root
-      | 5 => dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hmk hF; injection
-        hmk with hmk; injection hF with hF; subst hmk; subst hF; exact spec_cleanDerivLin 2 true
-        cLin ⟨0, 0⟩ hcne root
-      | 6 => dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hmk hF; injection
-        hmk with hmk; injection hF with hF; subst hmk; subst hF; exact spec_mu 2 cLin hcne root
-      | 7 => dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hmk hF; injection
-        hmk with hmk; injection hF with hF; subst hmk; subst hF; exact spec_uy2 2 cLin hcne root
-      | 8 => dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hmk hF; injection
-        hmk with hmk; injection hF with hF; subst hmk; subst hF; exact spec_eulerTaum_tagged ⟨0, 0⟩
-        c0 cy ok allowLo allowHi root hcond hok hu1 hu2 hu3 hea
+      | 0 =>
+        dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hmk hF
+        injection hmk with hmk
+        injection hF with hF
+        subst hmk
+        subst hF
+        exact spec_cleanDerivLin 1 false cLin ⟨0, 0⟩ hcne root
+      | 1 =>
+        dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hmk hF
+        injection hmk with hmk
+        injection hF with hF
+        subst hmk
+        subst hF
+        exact spec_cleanDerivLin 1 true cLin ⟨0, 0⟩ hcne root
+      | 2 =>
+        dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hmk hF
+        injection hmk with hmk
+        injection hF with hF
+        subst hmk
+        subst hF
+        exact spec_mu 1 cLin hcne root
+      | 3 =>
+        dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hmk hF
+        injection hmk with hmk
+        injection hF with hF
+        subst hmk
+        subst hF
+        exact spec_uy2 1 cLin hcne root
+      | 4 =>
+        dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hmk hF
+        injection hmk with hmk
+        injection hF with hF
+        subst hmk
+        subst hF
+        exact spec_cleanDerivLin 2 false cLin ⟨0, 0⟩ hcne root
+      | 5 =>
+        dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hmk hF
+        injection hmk with hmk
+        injection hF with hF
+        subst hmk
+        subst hF
+        exact spec_cleanDerivLin 2 true cLin ⟨0, 0⟩ hcne root
+      | 6 =>
+        dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hmk hF
+        injection hmk with hmk
+        injection hF with hF
+        subst hmk
+        subst hF
+        exact spec_mu 2 cLin hcne root
+      | 7 =>
+        dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hmk hF
+        injection hmk with hmk
+        injection hF with hF
+        subst hmk
+        subst hF
+        exact spec_uy2 2 cLin hcne root
+      | 8 =>
+        dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hmk hF
+        injection hmk with hmk
+        injection hF with hF
+        subst hmk
+        subst hF
+        exact spec_eulerTaum_tagged ⟨0, 0⟩ c0 cy ok allowLo allowHi root hcond hok hu1 hu2 hu3 hea
       | _ + 9 => simp only [List.getElem?_cons_succ, List.getElem?_nil] at hmk; cases hmk)
     tree symPairs root (fun _ h => h) hchk'
   intro x hx hsym
@@ -432,21 +495,41 @@ theorem fermat5_slot2_taum_disj_of_analytic (cLin c0 : QR) (cy : Fin 6 → QR) (
     Fs none root rfl (by
       intro idx sp F hsp hF
       match idx with
-      | 0 => dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hsp hF; injection
-        hsp with hsp; injection hF with hF; subst hsp; subst hF; exact specAnalytic_cleanDerivLin 2
-        false cLin hcne root
-      | 1 => dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hsp hF; injection
-        hsp with hsp; injection hF with hF; subst hsp; subst hF; exact specAnalytic_cleanDerivLin 2
-        true cLin hcne root
-      | 2 => dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hsp hF; injection
-        hsp with hsp; injection hF with hF; subst hsp; subst hF; exact specAnalytic_mu 2 cLin hcne
-        root
-      | 3 => dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hsp hF; injection
-        hsp with hsp; injection hF with hF; subst hsp; subst hF; exact specAnalytic_uy2 2 cLin hcne
-        root
-      | 4 => dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hsp hF; injection
-        hsp with hsp; injection hF with hF; subst hsp; subst hF; exact specAnalytic_eulerTaum0 c0 cy
-        root hpos hu1 hu2 hu3 hea
+      | 0 =>
+        dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hsp hF
+        injection hsp with hsp
+        injection hF with hF
+        subst hsp
+        subst hF
+        exact specAnalytic_cleanDerivLin 2 false cLin hcne root
+      | 1 =>
+        dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hsp hF
+        injection hsp with hsp
+        injection hF with hF
+        subst hsp
+        subst hF
+        exact specAnalytic_cleanDerivLin 2 true cLin hcne root
+      | 2 =>
+        dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hsp hF
+        injection hsp with hsp
+        injection hF with hF
+        subst hsp
+        subst hF
+        exact specAnalytic_mu 2 cLin hcne root
+      | 3 =>
+        dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hsp hF
+        injection hsp with hsp
+        injection hF with hF
+        subst hsp
+        subst hF
+        exact specAnalytic_uy2 2 cLin hcne root
+      | 4 =>
+        dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hsp hF
+        injection hsp with hsp
+        injection hF with hF
+        subst hsp
+        subst hF
+        exact specAnalytic_eulerTaum0 c0 cy root hpos hu1 hu2 hu3 hea
       | _ + 5 => simp only [List.getElem?_cons_succ, List.getElem?_nil] at hsp; cases hsp)
     tree symPairs root (fun _ h => h) hchk
   intro x hx hsym
@@ -494,33 +577,69 @@ theorem fermat9_y56_taum_disj_of_analytic (cLin c0 : QR) (cy : Fin 6 → QR) (hc
     Fs none root rfl (by
       intro idx sp F hsp hF
       match idx with
-      | 0 => dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hsp hF; injection
-        hsp with hsp; injection hF with hF; subst hsp; subst hF; exact specAnalytic_cleanDerivLin 1
-        false cLin hcne root
-      | 1 => dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hsp hF; injection
-        hsp with hsp; injection hF with hF; subst hsp; subst hF; exact specAnalytic_cleanDerivLin 1
-        true cLin hcne root
-      | 2 => dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hsp hF; injection
-        hsp with hsp; injection hF with hF; subst hsp; subst hF; exact specAnalytic_mu 1 cLin hcne
-        root
-      | 3 => dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hsp hF; injection
-        hsp with hsp; injection hF with hF; subst hsp; subst hF; exact specAnalytic_uy2 1 cLin hcne
-        root
-      | 4 => dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hsp hF; injection
-        hsp with hsp; injection hF with hF; subst hsp; subst hF; exact specAnalytic_cleanDerivLin 2
-        false cLin hcne root
-      | 5 => dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hsp hF; injection
-        hsp with hsp; injection hF with hF; subst hsp; subst hF; exact specAnalytic_cleanDerivLin 2
-        true cLin hcne root
-      | 6 => dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hsp hF; injection
-        hsp with hsp; injection hF with hF; subst hsp; subst hF; exact specAnalytic_mu 2 cLin hcne
-        root
-      | 7 => dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hsp hF; injection
-        hsp with hsp; injection hF with hF; subst hsp; subst hF; exact specAnalytic_uy2 2 cLin hcne
-        root
-      | 8 => dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hsp hF; injection
-        hsp with hsp; injection hF with hF; subst hsp; subst hF; exact specAnalytic_eulerTaum0 c0 cy
-        root hpos hu1 hu2 hu3 hea
+      | 0 =>
+        dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hsp hF
+        injection hsp with hsp
+        injection hF with hF
+        subst hsp
+        subst hF
+        exact specAnalytic_cleanDerivLin 1 false cLin hcne root
+      | 1 =>
+        dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hsp hF
+        injection hsp with hsp
+        injection hF with hF
+        subst hsp
+        subst hF
+        exact specAnalytic_cleanDerivLin 1 true cLin hcne root
+      | 2 =>
+        dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hsp hF
+        injection hsp with hsp
+        injection hF with hF
+        subst hsp
+        subst hF
+        exact specAnalytic_mu 1 cLin hcne root
+      | 3 =>
+        dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hsp hF
+        injection hsp with hsp
+        injection hF with hF
+        subst hsp
+        subst hF
+        exact specAnalytic_uy2 1 cLin hcne root
+      | 4 =>
+        dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hsp hF
+        injection hsp with hsp
+        injection hF with hF
+        subst hsp
+        subst hF
+        exact specAnalytic_cleanDerivLin 2 false cLin hcne root
+      | 5 =>
+        dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hsp hF
+        injection hsp with hsp
+        injection hF with hF
+        subst hsp
+        subst hF
+        exact specAnalytic_cleanDerivLin 2 true cLin hcne root
+      | 6 =>
+        dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hsp hF
+        injection hsp with hsp
+        injection hF with hF
+        subst hsp
+        subst hF
+        exact specAnalytic_mu 2 cLin hcne root
+      | 7 =>
+        dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hsp hF
+        injection hsp with hsp
+        injection hF with hF
+        subst hsp
+        subst hF
+        exact specAnalytic_uy2 2 cLin hcne root
+      | 8 =>
+        dsimp only [Fs, List.getElem?_cons_zero, List.getElem?_cons_succ] at hsp hF
+        injection hsp with hsp
+        injection hF with hF
+        subst hsp
+        subst hF
+        exact specAnalytic_eulerTaum0 c0 cy root hpos hu1 hu2 hu3 hea
       | _ + 9 => simp only [List.getElem?_cons_succ, List.getElem?_nil] at hsp; cases hsp)
     tree symPairs root (fun _ h => h) hchk
   intro x hx hsym
@@ -548,9 +667,15 @@ theorem c3_mu0_pos {y1 y2 y3 y4 y5 y6 : ℝ}
   · have hp := checkLpTreeExt_1_sound (.mu0 0) _ none box_C3_s8_30_y4_c3_mu0
       (specExt_mu0 0 _) [(1, 2)] tree_C3_s8_30_y4_c3_mu0 cert_C3_s8_30_y4_c3_mu0
       (vec6 y1 y2 y3 y4 y5 y6) (fun i => by
-        fin_cases i <;> (dsimp [box_C3_s8_30_y4_c3_mu0, tBox, vec6]; simp only [qrToQ_def];
-          norm_num); exact h1; exact h2; exact h3; exact h4; exact h5; exact h6)
-      (fun p hp => by simp at hp; subst hp; exact h23) trivial
+        fin_cases i <;>
+          (dsimp [box_C3_s8_30_y4_c3_mu0, tBox, vec6]; simp only [qrToQ_def]; norm_num)
+        · exact h1
+        · exact h2
+        · exact h3
+        · exact h4
+        · exact h5
+        · exact h6)
+      (fun p hp => by simp only [List.mem_singleton] at hp; subst hp; exact h23) trivial
     simpa [muTarget, Fin.val_zero, vec6] using hp
   · have hp := checkLpTreeExt_1_sound (.mu0 0) _ none box_C3_s8_30_y4_c3_mu0
       (specExt_mu0 0 _) [(1, 2)] tree_C3_s8_30_y4_c3_mu0 cert_C3_s8_30_y4_c3_mu0
@@ -574,8 +699,14 @@ theorem c3_mu_nonneg_of_pos_c {c y1 y2 y3 y4 y5 y6 : ℝ} (hc : 0 < c)
     have h := Kepler.Nli.LpCompact.CloseW1.dmSlotCornersOkB_sound 0 box_C3_s8_30_y4_c3_mu0
       (by decide +kernel)
       (vec6 y1 y2 y3 y4 y5 y6) (fun i => by
-        fin_cases i <;> (dsimp [box_C3_s8_30_y4_c3_mu0, tBox, vec6]; simp only [qrToQ_def];
-          norm_num); exact h1; exact h2; exact h3; exact h4; exact h5; exact h6)
+        fin_cases i <;>
+          (dsimp [box_C3_s8_30_y4_c3_mu0, tBox, vec6]; simp only [qrToQ_def]; norm_num)
+        · exact h1
+        · exact h2
+        · exact h3
+        · exact h4
+        · exact h5
+        · exact h6)
     simpa [Kepler.Nli.LpCompact.CloseW1.dmPolySlot, vec6] using h
   have hD : 0 < deltaY y1 y2 y3 y4 y5 y6 := deltaY_pos_252_30_4 h1 h2 h3 ⟨by linarith [h4.1], h4.2⟩
     h5 h6
@@ -663,8 +794,10 @@ theorem face_pos_y6_edge {F : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → �
       have h1' : HasDerivAt (fun s => cLin * s + C) (cLin * 1 + 0) t6 := ((hasDerivAt_id
         t6).const_mul cLin).add (hasDerivAt_const t6 C); rwa [mul_one, add_zero] at h1'
     simp only [zero_mul, add_zero] at ht
-    exact (ht.add hl).congr_of_eventuallyEq (Filter.Eventually.of_forall fun s => by dsimp only
-      [Pi.add_apply]; rw [hFeq, taum_cyc2]; ring)
+    exact (ht.add hl).congr_of_eventuallyEq (Filter.Eventually.of_forall fun s => by
+      dsimp only [Pi.add_apply]
+      rw [hFeq, taum_cyc2]
+      ring)
   · intro t6 ht6
     rcases hdisj t6 ht6 with h | h | h | h | hF
     · have hD : 0 < deltaY y3 y1 y2 t6 y4 y5 := by
@@ -745,8 +878,10 @@ theorem face_pos_y56_square {F : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ →
         ((hasDerivAt_id t5).const_mul cLin).add (hasDerivAt_const t5 (cLin * t6 + C)); rwa [mul_one,
         add_zero] at h1'
     simp only [zero_mul, add_zero] at ht
-    exact (ht.add hl).congr_of_eventuallyEq (Filter.Eventually.of_forall fun s => by dsimp only
-      [Pi.add_apply]; rw [hFeq, taum_cyc]; ring)
+    exact (ht.add hl).congr_of_eventuallyEq (Filter.Eventually.of_forall fun s => by
+      dsimp only [Pi.add_apply]
+      rw [hFeq, taum_cyc]
+      ring)
   · intro t5 ht5 t6 ht6
     have hD : 0 < deltaY y3 y1 y2 t6 y4 t5 := by
       have : deltaY y3 y1 y2 t6 y4 t5 = deltaY y1 y2 y3 y4 t5 t6 := by unfold deltaY deltaX; ring
@@ -761,8 +896,10 @@ theorem face_pos_y56_square {F : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ →
         ((hasDerivAt_id t6).const_mul cLin).add (hasDerivAt_const t6 (cLin * t5 + C)); rwa [mul_one,
         add_zero] at h1'
     simp only [zero_mul, add_zero] at ht
-    exact (ht.add hl).congr_of_eventuallyEq (Filter.Eventually.of_forall fun s => by dsimp only
-      [Pi.add_apply]; rw [hFeq, taum_cyc2]; ring)
+    exact (ht.add hl).congr_of_eventuallyEq (Filter.Eventually.of_forall fun s => by
+      dsimp only [Pi.add_apply]
+      rw [hFeq, taum_cyc2]
+      ring)
   · intro t5 ht5 t6 ht6
     rcases hdisj t5 ht5 t6 ht6 with hd1 | hd2 | hF
     · have hD : 0 < deltaY y2 y3 y1 t5 t6 y4 := by

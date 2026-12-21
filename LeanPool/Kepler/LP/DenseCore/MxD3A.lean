@@ -11,8 +11,9 @@ module
 
 public import LeanPool.Kepler.LP.GeoCore.LpModelSatXd3
 
-@[expose] public section
+/-! # General-edge nonlinear bounds for Mixed16 triangular dart families, part A -/
 
+@[expose] public section
 
 namespace Kepler.Text.LP.DenseCore.MxD3Gen
 

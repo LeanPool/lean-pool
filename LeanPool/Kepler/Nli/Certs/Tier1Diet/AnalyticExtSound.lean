@@ -262,12 +262,12 @@ private theorem upsHessian_mem (i0 i1 i2 : Fin 6)
     (h01 : i0 ≠ i1) (h02 : i0 ≠ i2) (h12 : i1 ≠ i2)
     (i j : Fin 6) (ξ : Fin 6 → ℝ) :
   ∀ (d00 d11 d22 m10 m20 m21 : SI)
-      (hm00 : siMem d00 (4 * (ξ i1 * ξ i1 + ξ i2 * ξ i2 - (2 * (ξ i0 * ξ i0) + ξ i0 * ξ i0))))
-      (hm11 : siMem d11 (4 * (ξ i0 * ξ i0 + ξ i2 * ξ i2 - (2 * (ξ i1 * ξ i1) + ξ i1 * ξ i1))))
-      (hm22 : siMem d22 (4 * (ξ i0 * ξ i0 + ξ i1 * ξ i1 - (2 * (ξ i2 * ξ i2) + ξ i2 * ξ i2))))
-      (hm10 : siMem m10 (8 * (ξ i0 * ξ i1)))
-      (hm20 : siMem m20 (8 * (ξ i0 * ξ i2)))
-      (hm21 : siMem m21 (8 * (ξ i1 * ξ i2))),
+      (_ : siMem d00 (4 * (ξ i1 * ξ i1 + ξ i2 * ξ i2 - (2 * (ξ i0 * ξ i0) + ξ i0 * ξ i0))))
+      (_ : siMem d11 (4 * (ξ i0 * ξ i0 + ξ i2 * ξ i2 - (2 * (ξ i1 * ξ i1) + ξ i1 * ξ i1))))
+      (_ : siMem d22 (4 * (ξ i0 * ξ i0 + ξ i1 * ξ i1 - (2 * (ξ i2 * ξ i2) + ξ i2 * ξ i2))))
+      (_ : siMem m10 (8 * (ξ i0 * ξ i1)))
+      (_ : siMem m20 (8 * (ξ i0 * ξ i2)))
+      (_ : siMem m21 (8 * (ξ i1 * ξ i2))),
       siMem (if i.val == i0.val && j.val == i0.val then d00
         else if i.val == i1.val && j.val == i1.val then d11
         else if i.val == i2.val && j.val == i2.val then d22
@@ -571,6 +571,34 @@ theorem evalDeltaLtAJ_encl (thresh : QR) {b : CBox6} (hv : boxValidB b.lo b.hi =
     simp only [V2Sound.qrToQ, qrToQ_def]
     ring)
 
+private theorem partial1_delta234 (a0R : ℝ) (i : Fin 6) (x : Fin 6 → ℝ) :
+    partial1 i (fun y => deltaX a0R (y 1 * y 1) (y 2 * y 2) (y 3 * y 3) 4 4) x =
+      match i.val with
+    | 1 => 2 * x 1 * ((a0R - x 2 * x 2) * (x 3 * x 3) + 8 * (x 2 * x 2) + 4 * (x 3 * x 3) - 8 * (x 1
+      * x 1))
+    | 2 => 2 * x 2 * ((a0R - x 1 * x 1) * (x 3 * x 3) + 8 * (x 1 * x 1) + 4 * (x 3 * x 3) - 8 * (x 2
+      * x 2))
+    | 3 => 2 * x 3 * (a0R * (8 - a0R + x 1 * x 1 + x 2 * x 2 - 2 * (x 3 * x 3)) + 4 * (x 1 * x 1 + x
+      2 * x 2) - (x 1 * x 1) * (x 2 * x 2) - 16)
+    | _ => 0 := by
+  have s := hasFDerivAt_sq6
+  have h1 := ((s 1 x).mul (s 2 x)).const_mul (4 * a0R)
+  have h2 := ((((s 1 x).add (s 2 x)).sub (s 3 x)).pow 2).const_mul a0R
+  have h3 := (s 1 x).mul (((s 2 x).add_const (a0R - 4)).pow 2)
+  have h4 := (s 2 x).mul (((s 1 x).add_const (a0R - 4)).pow 2)
+  have h5 := ((((s 1 x).add (s 2 x)).sub (s 3 x)).mul ((s 2 x).add_const (a0R - 4))).mul ((s 1
+    x).add_const (a0R - 4))
+  have hd_raw := (((h1.sub h2).sub h3).sub h4).add h5
+  have hd : HasFDerivAt (fun y => deltaX a0R (y 1 * y 1) (y 2 * y 2) (y 3 * y 3) 4 4) _ x :=
+    hd_raw.congr_of_eventuallyEq
+    (Eventually.of_forall fun y => by
+      change deltaX a0R (y 1 * y 1) (y 2 * y 2) (y 3 * y 3) 4 4 =
+        (4 * a0R * ((y 1 * y 1) * (y 2 * y 2)) - a0R * (y 1 * y 1 + y 2 * y 2 - y 3 * y 3) ^ 2 -
+        (y 1 * y 1) * (y 2 * y 2 + (a0R - 4)) ^ 2 - (y 2 * y 2) * (y 1 * y 1 + (a0R - 4)) ^ 2 +
+        ((y 1 * y 1 + y 2 * y 2 - y 3 * y 3) * (y 2 * y 2 + (a0R - 4))) * (y 1 * y 1 + (a0R - 4)))
+      unfold deltaX; ring)
+  unfold partial1; rw [hd.fderiv]; fin_cases i <;> simp [coord] <;> ring
+
 theorem evalD234LtAJ_encl (thresh : QR) {b : CBox6} (hv : boxValidB b.lo b.hi = true) :
     AEncl b (fun x => (qrToQ thresh : ℝ) -
       yOfX (Kepler.Assembly.delta234X (((2 : ℝ) * h0) ^ (2 : ℕ)) 4 4) (x 0) (x 1) (x 2) (x 3) (x 4)
@@ -610,30 +638,7 @@ theorem evalD234LtAJ_encl (thresh : QR) {b : CBox6} (hv : boxValidB b.lo b.hi = 
     siMem_eq_ext (siMem_subK (siMem_subK (siMem_addK (siMem_mul56K e3969_625_mem (siMem_subK
       (siMem_subK (siMem_addK (siMem_addK eEight_mem h1) h2) e3969_625_mem) (siMem_dblK h3)))
       (siMem_dblK (siMem_dblK (siMem_addK h1 h2)))) (siMem_mul56K h1 h2)) eSixteen_mem) (by ring)
-  have hp1_f : ∀ i x, partial1 i fD x = match i.val with
-    | 1 => 2 * x 1 * ((a0R - x 2 * x 2) * (x 3 * x 3) + 8 * (x 2 * x 2) + 4 * (x 3 * x 3) - 8 * (x 1
-      * x 1))
-    | 2 => 2 * x 2 * ((a0R - x 1 * x 1) * (x 3 * x 3) + 8 * (x 1 * x 1) + 4 * (x 3 * x 3) - 8 * (x 2
-      * x 2))
-    | 3 => 2 * x 3 * (a0R * (8 - a0R + x 1 * x 1 + x 2 * x 2 - 2 * (x 3 * x 3)) + 4 * (x 1 * x 1 + x
-      2 * x 2) - (x 1 * x 1) * (x 2 * x 2) - 16)
-    | _ => 0 := fun i x => by
-    have s := hasFDerivAt_sq6
-    have h1 := ((s 1 x).mul (s 2 x)).const_mul (4 * a0R)
-    have h2 := ((((s 1 x).add (s 2 x)).sub (s 3 x)).pow 2).const_mul a0R
-    have h3 := (s 1 x).mul (((s 2 x).add_const (a0R - 4)).pow 2)
-    have h4 := (s 2 x).mul (((s 1 x).add_const (a0R - 4)).pow 2)
-    have h5 := ((((s 1 x).add (s 2 x)).sub (s 3 x)).mul ((s 2 x).add_const (a0R - 4))).mul ((s 1
-      x).add_const (a0R - 4))
-    have hd_raw := (((h1.sub h2).sub h3).sub h4).add h5
-    have hd : HasFDerivAt fD _ x := hd_raw.congr_of_eventuallyEq
-      (Eventually.of_forall fun y => by
-        change deltaX a0R (y 1 * y 1) (y 2 * y 2) (y 3 * y 3) 4 4 =
-          (4 * a0R * ((y 1 * y 1) * (y 2 * y 2)) - a0R * (y 1 * y 1 + y 2 * y 2 - y 3 * y 3) ^ 2 -
-          (y 1 * y 1) * (y 2 * y 2 + (a0R - 4)) ^ 2 - (y 2 * y 2) * (y 1 * y 1 + (a0R - 4)) ^ 2 +
-          ((y 1 * y 1 + y 2 * y 2 - y 3 * y 3) * (y 2 * y 2 + (a0R - 4))) * (y 1 * y 1 + (a0R - 4)))
-        unfold deltaX; ring)
-    unfold partial1; rw [hd.fderiv]; fin_cases i <;> simp [coord] <;> ring
+  have hp1_f := partial1_delta234 a0R
   let y1 := (mkSBox56 b).c.c1; let y2 := (mkSBox56 b).c.c2; let y3 := (mkSBox56 b).c.c3
   let w1 := (mkSBox56 b).w.w1; let w2 := (mkSBox56 b).w.w2; let w3 := (mkSBox56 b).w.w3
   let Y1 := ziInfL y1 w1; let Y2 := ziInfL y2 w2; let Y3 := ziInfL y3 w3
@@ -700,7 +705,7 @@ theorem evalD234LtAJ_encl (thresh : QR) {b : CBox6} (hv : boxValidB b.lo b.hi = 
       unfold partial2; rw [show (fun y => partial1 i fD y) = _ from funext (hp1_f i)]
       fin_cases i
       all_goals dsimp only
-      · simp only [fderiv_const_apply, Pi.zero_apply]; fin_cases j <;> exact siMem_zero_ext
+      · simp only [fderiv_const_apply]; fin_cases j <;> exact siMem_zero_ext
       · have hd := (((c 1 ξ).const_mul 2).mul ((((((hasFDerivAt_const a0R ξ).sub (s 2 ξ)).mul (s 3
         ξ)).add ((s 2 ξ).const_mul 8)).add ((s 3 ξ).const_mul 4)).sub ((s 1 ξ).const_mul
         8))).congr_of_eventuallyEq
@@ -791,8 +796,8 @@ theorem evalD234LtAJ_encl (thresh : QR) {b : CBox6} (hv : boxValidB b.lo b.hi = 
           simpa [coord] using siMem_zero_ext
         · change siMem .zero _
           simpa [coord] using siMem_zero_ext
-      · simp only [fderiv_const_apply, Pi.zero_apply]; fin_cases j <;> exact siMem_zero_ext
-      · simp only [fderiv_const_apply, Pi.zero_apply]; fin_cases j <;> exact siMem_zero_ext
+      · simp only [fderiv_const_apply]; fin_cases j <;> exact siMem_zero_ext
+      · simp only [fderiv_const_apply]; fin_cases j <;> exact siMem_zero_ext
   have htot := aAddConst_encl (aNegL_encl hD) (siMem_packQR56K thresh)
   exact aEncl_of_ev htot (fun _ _ => Eventually.of_forall fun x => by
     unfold fD yOfX Kepler.Assembly.delta234X a0R
@@ -877,7 +882,7 @@ theorem evalEulerTaumAJ_encl (aDih c0 : QR) (cy : Fin 6 → QR) (sig : Nat) (sq 
         (hasFDerivAt_const c0R x).add (HasFDerivAt.fun_sum (u := Finset.univ) fun j _ =>
           ((hasFDerivAt_coord6 j x).mul_const (kR j)))
       unfold partial1; rw [hf.fderiv]
-      fin_cases i <;> simp [Fin.sum_univ_six, coord, Pi.single_apply, smul_eq_mul, mul_comm]
+      fin_cases i <;> simp [Fin.sum_univ_six, coord, smul_eq_mul, mul_comm]
     have haff_p2 : ∀ j i x, partial2 j i (fun y : Fin 6 → ℝ => c0R + ∑ m : Fin 6, y m * kR m) x = 0
       := fun j i x => by
       unfold partial2; rw [show (fun y => partial1 i _ y) = fun _ => kR i from funext (haff_p1 i)];

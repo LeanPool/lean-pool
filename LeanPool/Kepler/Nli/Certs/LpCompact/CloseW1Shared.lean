@@ -404,8 +404,10 @@ private theorem close_s3_225_family {bhi c0_r ca_r cb_r : ℝ} {c0_q : QR} {cy_q
       (fun a1 a2 a3 _ _ _ h ha1 ha2 ha3 => by rw [taum_swap23]; have := h ha1 ha3 ha2; linarith)
       (fun a1 a2 a3 _ _ _ h12 h23 ha1 ha2 ha3 => heval hsubLLL hLLL (hmLLL a1 a2 a3 ha1 ha2 ha3) fun
         p hp => by
-        simp only [List.mem_cons, List.not_mem_nil, or_false] at hp; rcases hp with rfl | rfl; exact
-          h12; exact h23)
+        simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+        rcases hp with rfl | rfl
+        · exact h12
+        · exact h23)
     exact fun a1 a2 a3 => hs a1 a2 a3 2 2 2
   have fHHH : ∀ a1 a2 a3, (2 ≤ a1 ∧ a1 ≤ bhi) → (2 ≤ a2 ∧ a2 ≤ bhi) → (2 ≤ a3 ∧ a3 ≤ bhi) →
       0 < taum a1 a2 a3 (9 / 4) (9 / 4) (9 / 4) + c0_r + ca_r * (a1 + a2 + a3) + cb_r * (9 / 4 + 9 /
@@ -418,8 +420,10 @@ private theorem close_s3_225_family {bhi c0_r ca_r cb_r : ℝ} {c0_q : QR} {cy_q
       (fun a1 a2 a3 _ _ _ h ha1 ha2 ha3 => by rw [taum_swap23]; have := h ha1 ha3 ha2; linarith)
       (fun a1 a2 a3 _ _ _ h12 h23 ha1 ha2 ha3 => heval hsubHHH hHHH (hmHHH a1 a2 a3 ha1 ha2 ha3) fun
         p hp => by
-        simp only [List.mem_cons, List.not_mem_nil, or_false] at hp; rcases hp with rfl | rfl; exact
-          h12; exact h23)
+        simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+        rcases hp with rfl | rfl
+        · exact h12
+        · exact h23)
     exact fun a1 a2 a3 => hs a1 a2 a3 (9 / 4) (9 / 4) (9 / 4)
   have fLLH : ∀ a1 a2 a3, (2 ≤ a1 ∧ a1 ≤ bhi) → (2 ≤ a2 ∧ a2 ≤ bhi) → (2 ≤ a3 ∧ a3 ≤ bhi) →
       0 < taum a1 a2 a3 (9 / 4) 2 2 + c0_r + ca_r * (a1 + a2 + a3) + cb_r * (9 / 4 + 2 + 2) := by

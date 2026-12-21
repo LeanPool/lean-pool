@@ -430,54 +430,54 @@ theorem lpW3_4047599236 : lpIneqStatement_082 := by
       · by_cases hc_4_1691 : y5 ≤ (113 / 50 : ℝ)
         · by_cases hc_2_522 : y3 ≤ (113 / 50 : ℝ)
           · exact hrun box_nliLp_4047599236_cos_elim_s0 tree_nliLp_4047599236_cos_elim_s0
-            cert_nliLp_4047599236_cos_elim_s0 (by
-              have hm := memVec6_qr box_nliLp_4047599236_cos_elim_s0
-                y1 y2 y3 y4 y5 y6 qr2 qr2 qr2 qr2 qr2 qr2 qr113 qr113 qr113 qr252 qr113 qr252 (by
+              cert_nliLp_4047599236_cos_elim_s0 (by
+                have hm := memVec6_qr box_nliLp_4047599236_cos_elim_s0
+                  y1 y2 y3 y4 y5 y6 qr2 qr2 qr2 qr2 qr2 qr2 qr113 qr113 qr113 qr252 qr113 qr252 (by
+                  decide +kernel)
+                simp only [qr113_eq, qr252_eq, qr2_eq] at hm
+                exact hm ⟨hb1.1, hc_0_2244⟩ ⟨hb2.1, hc_1_5619⟩ ⟨hb3.1, hc_2_522⟩ ⟨hb4.1, hb4.2⟩
+                  ⟨hb5.1, hc_4_1691⟩ ⟨hb6.1, hb6.2⟩)
+          · exact hrun box_nliLp_4047599236_cos_elim_s1 tree_nliLp_4047599236_cos_elim_s1
+              cert_nliLp_4047599236_cos_elim_s1 (by
+                have hm := memVec6_qr box_nliLp_4047599236_cos_elim_s1
+                  y1 y2 y3 y4 y5 y6 qr2 qr2 qr113 qr2 qr2 qr2 qr113 qr113 qr252 qr252 qr113 qr252
+                  (by decide +kernel)
+                simp only [qr113_eq, qr252_eq, qr2_eq] at hm
+                exact hm ⟨hb1.1, hc_0_2244⟩ ⟨hb2.1, hc_1_5619⟩ ⟨le_of_not_ge hc_2_522, hb3.2⟩
+                  ⟨hb4.1, hb4.2⟩ ⟨hb5.1, hc_4_1691⟩ ⟨hb6.1, hb6.2⟩)
+        · exact hrun box_nliLp_4047599236_cos_elim_s2 tree_nliLp_4047599236_cos_elim_s2
+            cert_nliLp_4047599236_cos_elim_s2 (by
+              have hm := memVec6_qr box_nliLp_4047599236_cos_elim_s2
+                y1 y2 y3 y4 y5 y6 qr2 qr2 qr2 qr2 qr113 qr2 qr113 qr113 qr252 qr252 qr252 qr252 (by
                 decide +kernel)
               simp only [qr113_eq, qr252_eq, qr2_eq] at hm
-              exact hm ⟨hb1.1, hc_0_2244⟩ ⟨hb2.1, hc_1_5619⟩ ⟨hb3.1, hc_2_522⟩ ⟨hb4.1, hb4.2⟩
-                ⟨hb5.1, hc_4_1691⟩ ⟨hb6.1, hb6.2⟩)
-          · exact hrun box_nliLp_4047599236_cos_elim_s1 tree_nliLp_4047599236_cos_elim_s1
-            cert_nliLp_4047599236_cos_elim_s1 (by
-              have hm := memVec6_qr box_nliLp_4047599236_cos_elim_s1
-                y1 y2 y3 y4 y5 y6 qr2 qr2 qr113 qr2 qr2 qr2 qr113 qr113 qr252 qr252 qr113 qr252
-                (by decide +kernel)
-              simp only [qr113_eq, qr252_eq, qr2_eq] at hm
-              exact hm ⟨hb1.1, hc_0_2244⟩ ⟨hb2.1, hc_1_5619⟩ ⟨le_of_not_ge hc_2_522, hb3.2⟩
-                ⟨hb4.1, hb4.2⟩ ⟨hb5.1, hc_4_1691⟩ ⟨hb6.1, hb6.2⟩)
-        · exact hrun box_nliLp_4047599236_cos_elim_s2 tree_nliLp_4047599236_cos_elim_s2
-          cert_nliLp_4047599236_cos_elim_s2 (by
-            have hm := memVec6_qr box_nliLp_4047599236_cos_elim_s2
-              y1 y2 y3 y4 y5 y6 qr2 qr2 qr2 qr2 qr113 qr2 qr113 qr113 qr252 qr252 qr252 qr252 (by
+              exact hm ⟨hb1.1, hc_0_2244⟩ ⟨hb2.1, hc_1_5619⟩ ⟨hb3.1, hb3.2⟩ ⟨hb4.1, hb4.2⟩
+                ⟨le_of_not_ge hc_4_1691, hb5.2⟩ ⟨hb6.1, hb6.2⟩)
+      · exact hrun box_nliLp_4047599236_cos_elim_s3 tree_nliLp_4047599236_cos_elim_s3
+          cert_nliLp_4047599236_cos_elim_s3 (by
+            have hm := memVec6_qr box_nliLp_4047599236_cos_elim_s3
+              y1 y2 y3 y4 y5 y6 qr2 qr113 qr2 qr2 qr2 qr2 qr113 qr252 qr252 qr252 qr252 qr252 (by
               decide +kernel)
             simp only [qr113_eq, qr252_eq, qr2_eq] at hm
-            exact hm ⟨hb1.1, hc_0_2244⟩ ⟨hb2.1, hc_1_5619⟩ ⟨hb3.1, hb3.2⟩ ⟨hb4.1, hb4.2⟩
-              ⟨le_of_not_ge hc_4_1691, hb5.2⟩ ⟨hb6.1, hb6.2⟩)
-      · exact hrun box_nliLp_4047599236_cos_elim_s3 tree_nliLp_4047599236_cos_elim_s3
-        cert_nliLp_4047599236_cos_elim_s3 (by
-          have hm := memVec6_qr box_nliLp_4047599236_cos_elim_s3
-            y1 y2 y3 y4 y5 y6 qr2 qr113 qr2 qr2 qr2 qr2 qr113 qr252 qr252 qr252 qr252 qr252 (by
-            decide +kernel)
-          simp only [qr113_eq, qr252_eq, qr2_eq] at hm
-          exact hm ⟨hb1.1, hc_0_2244⟩ ⟨le_of_not_ge hc_1_5619, hb2.2⟩ ⟨hb3.1, hb3.2⟩
-            ⟨hb4.1, hb4.2⟩ ⟨hb5.1, hb5.2⟩ ⟨hb6.1, hb6.2⟩)
+            exact hm ⟨hb1.1, hc_0_2244⟩ ⟨le_of_not_ge hc_1_5619, hb2.2⟩ ⟨hb3.1, hb3.2⟩
+              ⟨hb4.1, hb4.2⟩ ⟨hb5.1, hb5.2⟩ ⟨hb6.1, hb6.2⟩)
     · by_cases hc_1_5619 : y2 ≤ (113 / 50 : ℝ)
       · exact hrun box_nliLp_4047599236_cos_elim_s4 tree_nliLp_4047599236_cos_elim_s4
-        cert_nliLp_4047599236_cos_elim_s4 (by
-          have hm := memVec6_qr box_nliLp_4047599236_cos_elim_s4
-            y1 y2 y3 y4 y5 y6 qr113 qr2 qr2 qr2 qr2 qr2 qr252 qr113 qr252 qr252 qr252 qr252 (by
-            decide +kernel)
-          simp only [qr113_eq, qr252_eq, qr2_eq] at hm
-          exact hm ⟨le_of_not_ge hc_0_2244, hb1.2⟩ ⟨hb2.1, hc_1_5619⟩ ⟨hb3.1, hb3.2⟩
-            ⟨hb4.1, hb4.2⟩ ⟨hb5.1, hb5.2⟩ ⟨hb6.1, hb6.2⟩)
+          cert_nliLp_4047599236_cos_elim_s4 (by
+            have hm := memVec6_qr box_nliLp_4047599236_cos_elim_s4
+              y1 y2 y3 y4 y5 y6 qr113 qr2 qr2 qr2 qr2 qr2 qr252 qr113 qr252 qr252 qr252 qr252 (by
+              decide +kernel)
+            simp only [qr113_eq, qr252_eq, qr2_eq] at hm
+            exact hm ⟨le_of_not_ge hc_0_2244, hb1.2⟩ ⟨hb2.1, hc_1_5619⟩ ⟨hb3.1, hb3.2⟩
+              ⟨hb4.1, hb4.2⟩ ⟨hb5.1, hb5.2⟩ ⟨hb6.1, hb6.2⟩)
       · exact hrun box_nliLp_4047599236_cos_elim_s5 tree_nliLp_4047599236_cos_elim_s5
-        cert_nliLp_4047599236_cos_elim_s5 (by
-          have hm := memVec6_qr box_nliLp_4047599236_cos_elim_s5
-            y1 y2 y3 y4 y5 y6 qr113 qr113 qr2 qr2 qr2 qr2 qr252 qr252 qr252 qr252 qr252 qr252 (by
-            decide +kernel)
-          simp only [qr113_eq, qr252_eq, qr2_eq] at hm
-          exact hm ⟨le_of_not_ge hc_0_2244, hb1.2⟩ ⟨le_of_not_ge hc_1_5619, hb2.2⟩ ⟨hb3.1, hb3.2⟩
-            ⟨hb4.1, hb4.2⟩ ⟨hb5.1, hb5.2⟩ ⟨hb6.1, hb6.2⟩)
+          cert_nliLp_4047599236_cos_elim_s5 (by
+            have hm := memVec6_qr box_nliLp_4047599236_cos_elim_s5
+              y1 y2 y3 y4 y5 y6 qr113 qr113 qr2 qr2 qr2 qr2 qr252 qr252 qr252 qr252 qr252 qr252 (by
+              decide +kernel)
+            simp only [qr113_eq, qr252_eq, qr2_eq] at hm
+            exact hm ⟨le_of_not_ge hc_0_2244, hb1.2⟩ ⟨le_of_not_ge hc_1_5619, hb2.2⟩ ⟨hb3.1, hb3.2⟩
+              ⟨hb4.1, hb4.2⟩ ⟨hb5.1, hb5.2⟩ ⟨hb6.1, hb6.2⟩)
   have hres := dihSlot_of_cosElim_box (M_up := (1097 / 1000 : ℝ)) 0 false
     ⟨by linarith only [hb1.1], by linarith only [hb1.2]⟩
     ⟨by linarith only [hb2.1], by linarith only [hb2.2]⟩
@@ -543,29 +543,29 @@ theorem lpW3_6725783616 : lpIneqStatement_008 := by
     by_cases hc_2_7849 : y3 ≤ (113 / 50 : ℝ)
     · by_cases hc_0_4361 : y1 ≤ (113 / 50 : ℝ)
       · exact hrun box_nliLp_6725783616_cos_elim_s0 tree_nliLp_6725783616_cos_elim_s0
-        cert_nliLp_6725783616_cos_elim_s0 (by
-          have hm := memVec6_qr box_nliLp_6725783616_cos_elim_s0
-            y1 y2 y3 y4 y5 y6 qr2 qr2 qr2 qr252 qr2 qr2 qr113 qr252 qr113 qrS8Hi qr252 qr252 (by
+          cert_nliLp_6725783616_cos_elim_s0 (by
+            have hm := memVec6_qr box_nliLp_6725783616_cos_elim_s0
+              y1 y2 y3 y4 y5 y6 qr2 qr2 qr2 qr252 qr2 qr2 qr113 qr252 qr113 qrS8Hi qr252 qr252 (by
+              decide +kernel)
+            simp only [qr113_eq, qr252_eq, qr2_eq, qrS8Hi_eq] at hm
+            exact hm ⟨hb1.1, hc_0_4361⟩ ⟨hb2.1, hb2.2⟩ ⟨hb3.1, hc_2_7849⟩ ⟨hb4.1, hb4.2⟩
+              ⟨hb5.1, hb5.2⟩ ⟨hb6.1, hb6.2⟩)
+      · exact hrun box_nliLp_6725783616_cos_elim_s1 tree_nliLp_6725783616_cos_elim_s1
+          cert_nliLp_6725783616_cos_elim_s1 (by
+            have hm := memVec6_qr box_nliLp_6725783616_cos_elim_s1
+              y1 y2 y3 y4 y5 y6 qr113 qr2 qr2 qr252 qr2 qr2 qr252 qr252 qr113 qrS8Hi qr252 qr252
+              (by decide +kernel)
+            simp only [qr113_eq, qr252_eq, qr2_eq, qrS8Hi_eq] at hm
+            exact hm ⟨le_of_not_ge hc_0_4361, hb1.2⟩ ⟨hb2.1, hb2.2⟩ ⟨hb3.1, hc_2_7849⟩
+              ⟨hb4.1, hb4.2⟩ ⟨hb5.1, hb5.2⟩ ⟨hb6.1, hb6.2⟩)
+    · exact hrun box_nliLp_6725783616_cos_elim_s2 tree_nliLp_6725783616_cos_elim_s2
+        cert_nliLp_6725783616_cos_elim_s2 (by
+          have hm := memVec6_qr box_nliLp_6725783616_cos_elim_s2
+            y1 y2 y3 y4 y5 y6 qr2 qr2 qr113 qr252 qr2 qr2 qr252 qr252 qr252 qrS8Hi qr252 qr252 (by
             decide +kernel)
           simp only [qr113_eq, qr252_eq, qr2_eq, qrS8Hi_eq] at hm
-          exact hm ⟨hb1.1, hc_0_4361⟩ ⟨hb2.1, hb2.2⟩ ⟨hb3.1, hc_2_7849⟩ ⟨hb4.1, hb4.2⟩
+          exact hm ⟨hb1.1, hb1.2⟩ ⟨hb2.1, hb2.2⟩ ⟨le_of_not_ge hc_2_7849, hb3.2⟩ ⟨hb4.1, hb4.2⟩
             ⟨hb5.1, hb5.2⟩ ⟨hb6.1, hb6.2⟩)
-      · exact hrun box_nliLp_6725783616_cos_elim_s1 tree_nliLp_6725783616_cos_elim_s1
-        cert_nliLp_6725783616_cos_elim_s1 (by
-          have hm := memVec6_qr box_nliLp_6725783616_cos_elim_s1
-            y1 y2 y3 y4 y5 y6 qr113 qr2 qr2 qr252 qr2 qr2 qr252 qr252 qr113 qrS8Hi qr252 qr252
-            (by decide +kernel)
-          simp only [qr113_eq, qr252_eq, qr2_eq, qrS8Hi_eq] at hm
-          exact hm ⟨le_of_not_ge hc_0_4361, hb1.2⟩ ⟨hb2.1, hb2.2⟩ ⟨hb3.1, hc_2_7849⟩
-            ⟨hb4.1, hb4.2⟩ ⟨hb5.1, hb5.2⟩ ⟨hb6.1, hb6.2⟩)
-    · exact hrun box_nliLp_6725783616_cos_elim_s2 tree_nliLp_6725783616_cos_elim_s2
-      cert_nliLp_6725783616_cos_elim_s2 (by
-        have hm := memVec6_qr box_nliLp_6725783616_cos_elim_s2
-          y1 y2 y3 y4 y5 y6 qr2 qr2 qr113 qr252 qr2 qr2 qr252 qr252 qr252 qrS8Hi qr252 qr252 (by
-          decide +kernel)
-        simp only [qr113_eq, qr252_eq, qr2_eq, qrS8Hi_eq] at hm
-        exact hm ⟨hb1.1, hb1.2⟩ ⟨hb2.1, hb2.2⟩ ⟨le_of_not_ge hc_2_7849, hb3.2⟩ ⟨hb4.1, hb4.2⟩
-          ⟨hb5.1, hb5.2⟩ ⟨hb6.1, hb6.2⟩)
   have hres := dihSlot_of_cosElim_box (M_up := (11443 / 10000 : ℝ)) 2 false
     ⟨by linarith only [hb1.1], by linarith only [hb1.2]⟩
     ⟨by linarith only [hb2.1], by linarith only [hb2.2]⟩
@@ -628,46 +628,46 @@ theorem lpW3_5000076558 : lpIneqStatement_072 := by
     · by_cases hc_0_4463 : y1 ≤ (113 / 50 : ℝ)
       · by_cases hc_2_4044 : y3 ≤ (113 / 50 : ℝ)
         · exact hrun box_nliLp_5000076558_cos_elim_s0 tree_nliLp_5000076558_cos_elim_s0
-          cert_nliLp_5000076558_cos_elim_s0 (by
-            have hm := memVec6_qr box_nliLp_5000076558_cos_elim_s0
-              y1 y2 y3 y4 y5 y6 qr2 qr2 qr2 qr252 qr2 qr2 qr113 qr113 qr113 qrS8Hi qr252 qr252
-              (by decide +kernel)
-            simp only [qr113_eq, qr252_eq, qr2_eq, qrS8Hi_eq] at hm
-            exact hm ⟨hb1.1, hc_0_4463⟩ ⟨hb2.1, hc_1_7665⟩ ⟨hb3.1, hc_2_4044⟩ ⟨hb4.1, hb4.2⟩
-              ⟨hb5.1, hb5.2⟩ ⟨hb6.1, hb6.2⟩)
+            cert_nliLp_5000076558_cos_elim_s0 (by
+              have hm := memVec6_qr box_nliLp_5000076558_cos_elim_s0
+                y1 y2 y3 y4 y5 y6 qr2 qr2 qr2 qr252 qr2 qr2 qr113 qr113 qr113 qrS8Hi qr252 qr252
+                (by decide +kernel)
+              simp only [qr113_eq, qr252_eq, qr2_eq, qrS8Hi_eq] at hm
+              exact hm ⟨hb1.1, hc_0_4463⟩ ⟨hb2.1, hc_1_7665⟩ ⟨hb3.1, hc_2_4044⟩ ⟨hb4.1, hb4.2⟩
+                ⟨hb5.1, hb5.2⟩ ⟨hb6.1, hb6.2⟩)
         · exact hrun box_nliLp_5000076558_cos_elim_s1 tree_nliLp_5000076558_cos_elim_s1
-          cert_nliLp_5000076558_cos_elim_s1 (by
-            have hm := memVec6_qr box_nliLp_5000076558_cos_elim_s1
-              y1 y2 y3 y4 y5 y6 qr2 qr2 qr113 qr252 qr2 qr2 qr113 qr113 qr252 qrS8Hi qr252 qr252
+            cert_nliLp_5000076558_cos_elim_s1 (by
+              have hm := memVec6_qr box_nliLp_5000076558_cos_elim_s1
+                y1 y2 y3 y4 y5 y6 qr2 qr2 qr113 qr252 qr2 qr2 qr113 qr113 qr252 qrS8Hi qr252 qr252
+                (by decide +kernel)
+              simp only [qr113_eq, qr252_eq, qr2_eq, qrS8Hi_eq] at hm
+              exact hm ⟨hb1.1, hc_0_4463⟩ ⟨hb2.1, hc_1_7665⟩ ⟨le_of_not_ge hc_2_4044, hb3.2⟩
+                ⟨hb4.1, hb4.2⟩ ⟨hb5.1, hb5.2⟩ ⟨hb6.1, hb6.2⟩)
+      · exact hrun box_nliLp_5000076558_cos_elim_s2 tree_nliLp_5000076558_cos_elim_s2
+          cert_nliLp_5000076558_cos_elim_s2 (by
+            have hm := memVec6_qr box_nliLp_5000076558_cos_elim_s2
+              y1 y2 y3 y4 y5 y6 qr113 qr2 qr2 qr252 qr2 qr2 qr252 qr113 qr252 qrS8Hi qr252 qr252
               (by decide +kernel)
             simp only [qr113_eq, qr252_eq, qr2_eq, qrS8Hi_eq] at hm
-            exact hm ⟨hb1.1, hc_0_4463⟩ ⟨hb2.1, hc_1_7665⟩ ⟨le_of_not_ge hc_2_4044, hb3.2⟩
+            exact hm ⟨le_of_not_ge hc_0_4463, hb1.2⟩ ⟨hb2.1, hc_1_7665⟩ ⟨hb3.1, hb3.2⟩
               ⟨hb4.1, hb4.2⟩ ⟨hb5.1, hb5.2⟩ ⟨hb6.1, hb6.2⟩)
-      · exact hrun box_nliLp_5000076558_cos_elim_s2 tree_nliLp_5000076558_cos_elim_s2
-        cert_nliLp_5000076558_cos_elim_s2 (by
-          have hm := memVec6_qr box_nliLp_5000076558_cos_elim_s2
-            y1 y2 y3 y4 y5 y6 qr113 qr2 qr2 qr252 qr2 qr2 qr252 qr113 qr252 qrS8Hi qr252 qr252
-            (by decide +kernel)
-          simp only [qr113_eq, qr252_eq, qr2_eq, qrS8Hi_eq] at hm
-          exact hm ⟨le_of_not_ge hc_0_4463, hb1.2⟩ ⟨hb2.1, hc_1_7665⟩ ⟨hb3.1, hb3.2⟩
-            ⟨hb4.1, hb4.2⟩ ⟨hb5.1, hb5.2⟩ ⟨hb6.1, hb6.2⟩)
     · by_cases hc_0_4463 : y1 ≤ (113 / 50 : ℝ)
       · exact hrun box_nliLp_5000076558_cos_elim_s3 tree_nliLp_5000076558_cos_elim_s3
-        cert_nliLp_5000076558_cos_elim_s3 (by
-          have hm := memVec6_qr box_nliLp_5000076558_cos_elim_s3
-            y1 y2 y3 y4 y5 y6 qr2 qr113 qr2 qr252 qr2 qr2 qr113 qr252 qr252 qrS8Hi qr252 qr252
-            (by decide +kernel)
-          simp only [qr113_eq, qr252_eq, qr2_eq, qrS8Hi_eq] at hm
-          exact hm ⟨hb1.1, hc_0_4463⟩ ⟨le_of_not_ge hc_1_7665, hb2.2⟩ ⟨hb3.1, hb3.2⟩
-            ⟨hb4.1, hb4.2⟩ ⟨hb5.1, hb5.2⟩ ⟨hb6.1, hb6.2⟩)
+          cert_nliLp_5000076558_cos_elim_s3 (by
+            have hm := memVec6_qr box_nliLp_5000076558_cos_elim_s3
+              y1 y2 y3 y4 y5 y6 qr2 qr113 qr2 qr252 qr2 qr2 qr113 qr252 qr252 qrS8Hi qr252 qr252
+              (by decide +kernel)
+            simp only [qr113_eq, qr252_eq, qr2_eq, qrS8Hi_eq] at hm
+            exact hm ⟨hb1.1, hc_0_4463⟩ ⟨le_of_not_ge hc_1_7665, hb2.2⟩ ⟨hb3.1, hb3.2⟩
+              ⟨hb4.1, hb4.2⟩ ⟨hb5.1, hb5.2⟩ ⟨hb6.1, hb6.2⟩)
       · exact hrun box_nliLp_5000076558_cos_elim_s4 tree_nliLp_5000076558_cos_elim_s4
-        cert_nliLp_5000076558_cos_elim_s4 (by
-          have hm := memVec6_qr box_nliLp_5000076558_cos_elim_s4
-            y1 y2 y3 y4 y5 y6 qr113 qr113 qr2 qr252 qr2 qr2 qr252 qr252 qr252 qrS8Hi qr252 qr252
-            (by decide +kernel)
-          simp only [qr113_eq, qr252_eq, qr2_eq, qrS8Hi_eq] at hm
-          exact hm ⟨le_of_not_ge hc_0_4463, hb1.2⟩ ⟨le_of_not_ge hc_1_7665, hb2.2⟩ ⟨hb3.1, hb3.2⟩
-            ⟨hb4.1, hb4.2⟩ ⟨hb5.1, hb5.2⟩ ⟨hb6.1, hb6.2⟩)
+          cert_nliLp_5000076558_cos_elim_s4 (by
+            have hm := memVec6_qr box_nliLp_5000076558_cos_elim_s4
+              y1 y2 y3 y4 y5 y6 qr113 qr113 qr2 qr252 qr2 qr2 qr252 qr252 qr252 qrS8Hi qr252 qr252
+              (by decide +kernel)
+            simp only [qr113_eq, qr252_eq, qr2_eq, qrS8Hi_eq] at hm
+            exact hm ⟨le_of_not_ge hc_0_4463, hb1.2⟩ ⟨le_of_not_ge hc_1_7665, hb2.2⟩ ⟨hb3.1, hb3.2⟩
+              ⟨hb4.1, hb4.2⟩ ⟨hb5.1, hb5.2⟩ ⟨hb6.1, hb6.2⟩)
   have hres := dihSlot_of_cosElim_box (M_up := (11671 / 10000 : ℝ)) 1 false
     ⟨by linarith only [hb1.1], by linarith only [hb1.2]⟩
     ⟨by linarith only [hb2.1], by linarith only [hb2.2]⟩
@@ -860,29 +860,29 @@ theorem lpW3_3526497018 : lpIneqStatement_081 := by
     by_cases hc_0_4193 : y1 ≤ (113 / 50 : ℝ)
     · by_cases hc_3_3578 : y4 ≤ (113 / 50 : ℝ)
       · exact hrun box_nliLp_3526497018_cos_elim_s0 tree_nliLp_3526497018_cos_elim_s0
-        cert_nliLp_3526497018_cos_elim_s0 (by
-          have hm := memVec6_qr box_nliLp_3526497018_cos_elim_s0
-            y1 y2 y3 y4 y5 y6 qr2 qr2 qr2 qr2 qr2 qr2 qr113 qr252 qr252 qr113 qr252 qr252 (by
-            decide +kernel)
-          simp only [qr113_eq, qr252_eq, qr2_eq] at hm
-          exact hm ⟨hb1.1, hc_0_4193⟩ ⟨hb2.1, hb2.2⟩ ⟨hb3.1, hb3.2⟩ ⟨hb4.1, hc_3_3578⟩
-            ⟨hb5.1, hb5.2⟩ ⟨hb6.1, hb6.2⟩)
+          cert_nliLp_3526497018_cos_elim_s0 (by
+            have hm := memVec6_qr box_nliLp_3526497018_cos_elim_s0
+              y1 y2 y3 y4 y5 y6 qr2 qr2 qr2 qr2 qr2 qr2 qr113 qr252 qr252 qr113 qr252 qr252 (by
+              decide +kernel)
+            simp only [qr113_eq, qr252_eq, qr2_eq] at hm
+            exact hm ⟨hb1.1, hc_0_4193⟩ ⟨hb2.1, hb2.2⟩ ⟨hb3.1, hb3.2⟩ ⟨hb4.1, hc_3_3578⟩
+              ⟨hb5.1, hb5.2⟩ ⟨hb6.1, hb6.2⟩)
       · exact hrun box_nliLp_3526497018_cos_elim_s1 tree_nliLp_3526497018_cos_elim_s1
-        cert_nliLp_3526497018_cos_elim_s1 (by
-          have hm := memVec6_qr box_nliLp_3526497018_cos_elim_s1
-            y1 y2 y3 y4 y5 y6 qr2 qr2 qr2 qr113 qr2 qr2 qr113 qr252 qr252 qr252 qr252 qr252 (by
+          cert_nliLp_3526497018_cos_elim_s1 (by
+            have hm := memVec6_qr box_nliLp_3526497018_cos_elim_s1
+              y1 y2 y3 y4 y5 y6 qr2 qr2 qr2 qr113 qr2 qr2 qr113 qr252 qr252 qr252 qr252 qr252 (by
+              decide +kernel)
+            simp only [qr113_eq, qr252_eq, qr2_eq] at hm
+            exact hm ⟨hb1.1, hc_0_4193⟩ ⟨hb2.1, hb2.2⟩ ⟨hb3.1, hb3.2⟩
+              ⟨le_of_not_ge hc_3_3578, hb4.2⟩ ⟨hb5.1, hb5.2⟩ ⟨hb6.1, hb6.2⟩)
+    · exact hrun box_nliLp_3526497018_cos_elim_s2 tree_nliLp_3526497018_cos_elim_s2
+        cert_nliLp_3526497018_cos_elim_s2 (by
+          have hm := memVec6_qr box_nliLp_3526497018_cos_elim_s2
+            y1 y2 y3 y4 y5 y6 qr113 qr2 qr2 qr2 qr2 qr2 qr252 qr252 qr252 qr252 qr252 qr252 (by
             decide +kernel)
           simp only [qr113_eq, qr252_eq, qr2_eq] at hm
-          exact hm ⟨hb1.1, hc_0_4193⟩ ⟨hb2.1, hb2.2⟩ ⟨hb3.1, hb3.2⟩
-            ⟨le_of_not_ge hc_3_3578, hb4.2⟩ ⟨hb5.1, hb5.2⟩ ⟨hb6.1, hb6.2⟩)
-    · exact hrun box_nliLp_3526497018_cos_elim_s2 tree_nliLp_3526497018_cos_elim_s2
-      cert_nliLp_3526497018_cos_elim_s2 (by
-        have hm := memVec6_qr box_nliLp_3526497018_cos_elim_s2
-          y1 y2 y3 y4 y5 y6 qr113 qr2 qr2 qr2 qr2 qr2 qr252 qr252 qr252 qr252 qr252 qr252 (by
-          decide +kernel)
-        simp only [qr113_eq, qr252_eq, qr2_eq] at hm
-        exact hm ⟨le_of_not_ge hc_0_4193, hb1.2⟩ ⟨hb2.1, hb2.2⟩ ⟨hb3.1, hb3.2⟩ ⟨hb4.1, hb4.2⟩
-          ⟨hb5.1, hb5.2⟩ ⟨hb6.1, hb6.2⟩)
+          exact hm ⟨le_of_not_ge hc_0_4193, hb1.2⟩ ⟨hb2.1, hb2.2⟩ ⟨hb3.1, hb3.2⟩ ⟨hb4.1, hb4.2⟩
+            ⟨hb5.1, hb5.2⟩ ⟨hb6.1, hb6.2⟩)
   have hres := dihSlot_of_cosElim_box (M_up := (82 / 125 : ℝ)) 0 true
     ⟨by linarith only [hb1.1], by linarith only [hb1.2]⟩
     ⟨by linarith only [hb2.1], by linarith only [hb2.2]⟩
@@ -931,8 +931,10 @@ private theorem dihSlot_of_cosElim_box_s8_56 {y1 y2 y3 y4 y5 y6 Lc0 rem M_up : �
         Lc0 + (y1 * Ly 0 + y2 * Ly 1 + y3 * Ly 2 + y4 * Ly 3 + y5 * Ly 4 + y6 * Ly 5)
     else
       Lc0 + (y1 * Ly 0 + y2 * Ly 1 + y3 * Ly 2 + y4 * Ly 3 + y5 * Ly 4 + y6 * Ly 5) <
-        (match slot.val with | 0 => dihY y1 y2 y3 y4 y5 y6 | 1 => dih2Y y1 y2 y3 y4 y5 y6 | _ =>
-          dih3Y y1 y2 y3 y4 y5 y6) := by
+        (match slot.val with
+         | 0 => dihY y1 y2 y3 y4 y5 y6
+         | 1 => dih2Y y1 y2 y3 y4 y5 y6
+         | _ => dih3Y y1 y2 y3 y4 y5 y6) := by
   have hsum : ∑ i : Fin 6, vec6 y1 y2 y3 y4 y5 y6 i * Ly i =
       y1 * Ly 0 + y2 * Ly 1 + y3 * Ly 2 + y4 * Ly 3 + y5 * Ly 4 + y6 * Ly 5 := by
     simp [Fin.sum_univ_six, vec6]
@@ -948,16 +950,17 @@ private theorem dihSlot_of_cosElim_box_s8_56 {y1 y2 y3 y4 y5 y6 Lc0 rem M_up : �
     linarith only [h3.1])
     (deltaY_pos_252_s8_56 h1 h2 h3 h4 h5 h6)
     (upsX_pos_tri (by linarith only [h1.1]) (by linarith only [h2.1]) (by linarith only [h6.1]) (by
-      linarith only [h1.1, h2.1, h6.2]) (by linarith only [h1.2, h2.1, h6.1]) (by linarith only
-      [h1.1, h2.2, h6.1]))
+      linarith only [h1.1, h2.1, h6.2]) (by linarith only [h1.2, h2.1, h6.1]) (by
+      linarith only [h1.1, h2.2, h6.1]))
     (upsX_pos_tri (by linarith only [h1.1]) (by linarith only [h3.1]) (by linarith only [h5.1]) (by
-      linarith only [h1.1, h3.1, h5.2]) (by linarith only [h1.2, h3.1, h5.1]) (by linarith only
-      [h1.1, h3.2, h5.1]))
+      linarith only [h1.1, h3.1, h5.2]) (by linarith only [h1.2, h3.1, h5.1]) (by
+      linarith only [h1.1, h3.2, h5.1]))
     (upsX_pos_tri (by linarith only [h2.1]) (by linarith only [h3.1]) (by linarith only [h4.1]) (by
-      linarith only [h2.1, h3.1, h4.2]) (by linarith only [h2.2, h3.1, h4.1]) (by linarith only
-      [h2.1, h3.2, h4.1]))
-    (by rw [hsum]; exact hL_lo) (by rw [hsum]; linarith only [hL_hi, hpi_lo]) (by linarith only
-      [hpow, hrem, div_le_div_of_nonneg_right hpow (by norm_num : (0 : ℝ) ≤ 6227020800)]) hpos
+      linarith only [h2.1, h3.1, h4.2]) (by linarith only [h2.2, h3.1, h4.1]) (by
+      linarith only [h2.1, h3.2, h4.1]))
+    (by rw [hsum]; exact hL_lo) (by rw [hsum]; linarith only [hL_hi, hpi_lo])
+    (by linarith only [hpow, hrem, div_le_div_of_nonneg_right hpow (by norm_num : (0 : ℝ) ≤ 6227020800)])
+    hpos
   cases neg <;> fin_cases slot <;> simpa only [hsum] using hres
 
 theorem lpW3_5760733457 : lpIneqStatement_068 := by
@@ -1014,34 +1017,38 @@ theorem lpW3_5760733457 : lpIneqStatement_068 := by
     ℝ) x := by
     by_cases hc_0_9487 : y1 ≤ (113 / 50 : ℝ)
     · exact hrun box_nliLp_5760733457_cos_elim_s0 tree_nliLp_5760733457_cos_elim_s0
-      cert_nliLp_5760733457_cos_elim_s0 (by
-        have hm := memVec6_qr box_nliLp_5760733457_cos_elim_s0
-          y1 y2 y3 y4 y5 y6 qr2 qr2 qr2 qr2 qr252 qr252 qr113 qr252 qr252 qr252 qrS8Hi qrS8Hi (by
-          decide +kernel)
-        simp only [qr113_eq, qr252_eq, qr2_eq, qrS8Hi_eq] at hm
-        exact hm ⟨hb1.1, hc_0_9487⟩ ⟨hb2.1, hb2.2⟩ ⟨hb3.1, hb3.2⟩ ⟨hb4.1, hb4.2⟩ ⟨hb5.1, hb5.2⟩
-          ⟨hb6.1, hb6.2⟩)
+        cert_nliLp_5760733457_cos_elim_s0 (by
+          have hm := memVec6_qr box_nliLp_5760733457_cos_elim_s0
+            y1 y2 y3 y4 y5 y6 qr2 qr2 qr2 qr2 qr252 qr252 qr113 qr252 qr252 qr252 qrS8Hi qrS8Hi (by
+            decide +kernel)
+          simp only [qr113_eq, qr252_eq, qr2_eq, qrS8Hi_eq] at hm
+          exact hm ⟨hb1.1, hc_0_9487⟩ ⟨hb2.1, hb2.2⟩ ⟨hb3.1, hb3.2⟩ ⟨hb4.1, hb4.2⟩ ⟨hb5.1, hb5.2⟩
+            ⟨hb6.1, hb6.2⟩)
     · exact hrun box_nliLp_5760733457_cos_elim_s1 tree_nliLp_5760733457_cos_elim_s1
-      cert_nliLp_5760733457_cos_elim_s1 (by
-        have hm := memVec6_qr box_nliLp_5760733457_cos_elim_s1
-          y1 y2 y3 y4 y5 y6 qr113 qr2 qr2 qr2 qr252 qr252 qr252 qr252 qr252 qr252 qrS8Hi qrS8Hi
-          (by decide +kernel)
-        simp only [qr113_eq, qr252_eq, qr2_eq, qrS8Hi_eq] at hm
-        exact hm ⟨le_of_not_ge hc_0_9487, hb1.2⟩ ⟨hb2.1, hb2.2⟩ ⟨hb3.1, hb3.2⟩ ⟨hb4.1, hb4.2⟩
-          ⟨hb5.1, hb5.2⟩ ⟨hb6.1, hb6.2⟩)
+        cert_nliLp_5760733457_cos_elim_s1 (by
+          have hm := memVec6_qr box_nliLp_5760733457_cos_elim_s1
+            y1 y2 y3 y4 y5 y6 qr113 qr2 qr2 qr2 qr252 qr252 qr252 qr252 qr252 qr252 qrS8Hi qrS8Hi
+            (by decide +kernel)
+          simp only [qr113_eq, qr252_eq, qr2_eq, qrS8Hi_eq] at hm
+          exact hm ⟨le_of_not_ge hc_0_9487, hb1.2⟩ ⟨hb2.1, hb2.2⟩ ⟨hb3.1, hb3.2⟩ ⟨hb4.1, hb4.2⟩
+            ⟨hb5.1, hb5.2⟩ ⟨hb6.1, hb6.2⟩)
   have hres := dihSlot_of_cosElim_box_s8_56 (M_up := (5089 / 5000 : ℝ)) 0 false ⟨by linarith only
     [hb1.1], by linarith only [hb1.2]⟩ ⟨by linarith only [hb2.1], by linarith only [hb2.2]⟩ ⟨by
     linarith only [hb3.1], by linarith only [hb3.2]⟩ ⟨by linarith only [hb4.1], by linarith only
     [hb4.2]⟩ ⟨by linarith only [hb5.1], by linarith only [hb5.2]⟩ ⟨by linarith only [hb6.1], by
     linarith only [hb6.2]⟩ (by
       dsimp only [vec6]
-      linarith only [hb1.1, hb1.2, hb2.1, hb2.2, hb3.1, hb3.2, hb4.1, hb4.2, hb5.1, hb5.2, hb6.1, hb6.2]) (by
+      linarith only [hb1.1, hb1.2, hb2.1, hb2.2, hb3.1, hb3.2, hb4.1, hb4.2,
+        hb5.1, hb5.2, hb6.1, hb6.2]) (by
       dsimp only [vec6]
-      linarith only [hb1.1, hb1.2, hb2.1, hb2.2, hb3.1, hb3.2, hb4.1, hb4.2, hb5.1, hb5.2, hb6.1, hb6.2]) (by
+      linarith only [hb1.1, hb1.2, hb2.1, hb2.2, hb3.1, hb3.2, hb4.1, hb4.2,
+        hb5.1, hb5.2, hb6.1, hb6.2]) (by
       dsimp only [vec6]
-      linarith only [hb1.1, hb1.2, hb2.1, hb2.2, hb3.1, hb3.2, hb4.1, hb4.2, hb5.1, hb5.2, hb6.1, hb6.2]) (by
+      linarith only [hb1.1, hb1.2, hb2.1, hb2.2, hb3.1, hb3.2, hb4.1, hb4.2,
+        hb5.1, hb5.2, hb6.1, hb6.2]) (by
       dsimp only [vec6]
-      linarith only [hb1.1, hb1.2, hb2.1, hb2.2, hb3.1, hb3.2, hb4.1, hb4.2, hb5.1, hb5.2, hb6.1, hb6.2]) (pow13_div_le 5089 5000 203 1000000000000) hpos
+      linarith only [hb1.1, hb1.2, hb2.1, hb2.2, hb3.1, hb3.2, hb4.1, hb4.2,
+        hb5.1, hb5.2, hb6.1, hb6.2]) (pow13_div_le 5089 5000 203 1000000000000) hpos
   simp only [Bool.false_eq_true, ↓reduceIte, vec6, Fin.val_zero] at hres; linarith only [hres]
 
 theorem lpW3_9641946727 : lpIneqStatement_020 := by

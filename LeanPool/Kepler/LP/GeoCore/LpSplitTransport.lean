@@ -460,8 +460,9 @@ noncomputable def lpCondTrans1 (ctx : LpGeoCtx) {d : ℕ × ℕ}
                 obtain ⟨L₁, f, L₂, w1', u, tail, hLeq, -, -, -, hfind, -, hperm_lp, -, -, hprev_d,
                   -, hprev_w1v⟩ :=
                   u2splitFacesAt_decomp ctx.hL hd h3
-                have hw1_eq : w1_nat = w1' := by change (prevEl (findFaceDarts ctx.L d) d).1 = w1'; rw
-                  [hprev_d]
+                have hw1_eq : w1_nat = w1' := by
+                  change (prevEl (findFaceDarts ctx.L d) d).1 = w1'
+                  rw [hprev_d]
                 have hdp2_in_f : d_prev2 ∈ listPairs f := by
                   change prevEl (findFaceDarts ctx.L d) (w1_nat, d.1) ∈ listPairs f
                   rw [hw1_eq, hfind]

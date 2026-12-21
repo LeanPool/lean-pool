@@ -79,7 +79,8 @@ private theorem cosElim_pos_of_treeFlat56 (dihSlot : Fin 3) (negSign : Bool) (Lc
         rcases h with
           rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|hlast
         all_goals (try simp)
-        cases negSign <;> simp only [Bool.false_eq_true, ↓reduceIte, List.mem_singleton] at hlast <;> subst hlast <;> simp
+        cases negSign <;> simp only [Bool.false_eq_true, ↓reduceIte] at hlast <;>
+          subst hlast <;> simp
       · exact vocab_ups _ _ _ _ nd h
       · exact vocab_ups _ _ _ _ nd h
       · simp only [mks, mk2, List.mem_cons, List.not_mem_nil, or_false] at h; rcases h with
@@ -90,7 +91,8 @@ private theorem cosElim_pos_of_treeFlat56 (dihSlot : Fin 3) (negSign : Bool) (Lc
       · simp only [mk2, List.mem_cons, List.not_mem_nil, or_false] at h
         rcases h with rfl | hlast
         · simp
-        · cases negSign <;> simp only [Bool.false_eq_true, ↓reduceIte, List.mem_singleton] at hlast <;> subst hlast <;> simp
+        · cases negSign <;> simp only [Bool.false_eq_true, ↓reduceIte] at hlast <;>
+            subst hlast <;> simp
     | [] | [_] | [_, _] | [_, _, _] | [_, _, _, _] | [_, _, _, _, _] | [_, _, _, _, _, _] | [_, _,
       _, _, _, _, _] | _ :: _ :: _ :: _ :: _ :: _ :: _ :: _ :: _ :: _ => simp at h
   · intro _ sqrts hne; unfold mkCosElimAdapter at hne ⊢
@@ -431,12 +433,18 @@ theorem lpW1_6988401556 : lpIneqStatement_076 := by
       corner6988_box
       (fun x hx => by obtain ⟨h0, h1, h2, _, _, _⟩ := hbox x hx; exact ⟨by linarith, by linarith, by
         linarith⟩)
-      (fun x hx => by obtain ⟨h0, h1, _, _, _, h5⟩ := hbox x hx; exact upsX_pos_tri (by linarith)
-        (by linarith) (by linarith) (by linarith) (by linarith) (by linarith))
-      (fun x hx => by obtain ⟨_, h1, h2, h3, _, _⟩ := hbox x hx; exact upsX_pos_tri (by linarith)
-        (by linarith) (by linarith) (by linarith) (by linarith) (by linarith))
-      (fun x hx => by obtain ⟨h0, _, h2, _, h4, _⟩ := hbox x hx; exact upsX_pos_tri (by linarith)
-        (by linarith) (by linarith) (by linarith) (by linarith) (by linarith))
+      (fun x hx => by
+        obtain ⟨h0, h1, _, _, _, h5⟩ := hbox x hx
+        exact upsX_pos_tri (by linarith) (by linarith) (by linarith) (by linarith) (by linarith)
+          (by linarith))
+      (fun x hx => by
+        obtain ⟨_, h1, h2, h3, _, _⟩ := hbox x hx
+        exact upsX_pos_tri (by linarith) (by linarith) (by linarith) (by linarith) (by linarith)
+          (by linarith))
+      (fun x hx => by
+        obtain ⟨h0, _, h2, _, h4, _⟩ := hbox x hx
+        exact upsX_pos_tri (by linarith) (by linarith) (by linarith) (by linarith) (by linarith)
+          (by linarith))
       (fun x hx => by
         obtain ⟨h0, h1, h2, h3, h4, h5⟩ := hbox x hx
         exact twoEulerAY_pos_wide ⟨h0.1, by linarith [h0.2]⟩ ⟨h1.1, by linarith [h1.2]⟩

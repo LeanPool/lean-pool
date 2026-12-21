@@ -61,25 +61,34 @@ theorem face_7761782916_HHH {y1 y2 y3 : ℝ}
   have hsub : ∀ x, (tBox box_nliLp_7761782916_face_3d_HHH).mem x → ∀ i : Fin 6, 2 ≤ x i ∧ x i ≤ 63 /
     25 := by
     intro x hx i; have hi := hx i
-    fin_cases i <;> (dsimp [box_nliLp_7761782916_face_3d_HHH, tBox, vec6] at hi ⊢; simp only
-      [qrToQ_def] at hi ⊢; norm_num at hi; exact ⟨by linarith, by linarith⟩)
+    fin_cases i <;>
+      (dsimp [box_nliLp_7761782916_face_3d_HHH, tBox, vec6] at hi ⊢; simp only [qrToQ_def] at hi ⊢;
+        norm_num at hi; exact ⟨by linarith, by linarith⟩)
   refine s3_sort_taum (P := fun a1 a2 a3 a4 a5 a6 =>
       (2 ≤ a1 ∧ a1 ≤ 63 / 25) → (2 ≤ a2 ∧ a2 ≤ 63 / 25) → (2 ≤ a3 ∧ a3 ≤ 63 / 25) →
       a4 = 63 / 25 → a5 = 63 / 25 → a6 = 63 / 25 →
       0 < taum a1 a2 a3 a4 a5 a6 + -(17 / 100 : ℝ) * a4 + -(17 / 100 : ℝ) * a5 + -(17 / 100 : ℝ) *
         a6 +
         (3669 / 2000 - 137 / 1000 * a1 - 137 / 1000 * a2 - 137 / 1000 * a3))
-    (fun a1 a2 a3 a4 a5 a6 h b1 b2 b3 e4 e5 e6 => by rw [taum_swap12]; have := h b2 b1 b3 e5 e4 e6;
+    (fun a1 a2 a3 a4 a5 a6 h b1 b2 b3 e4 e5 e6 => by
+      rw [taum_swap12]
+      have := h b2 b1 b3 e5 e4 e6
       linarith)
-    (fun a1 a2 a3 a4 a5 a6 h b1 b2 b3 e4 e5 e6 => by rw [taum_swap23]; have := h b1 b3 b2 e4 e6 e5;
+    (fun a1 a2 a3 a4 a5 a6 h b1 b2 b3 e4 e5 e6 => by
+      rw [taum_swap23]
+      have := h b1 b3 b2 e4 e6 e5
       linarith)
     (fun a1 a2 a3 a4 a5 a6 h12 h23 b1 b2 b3 e4 e5 e6 => by
       subst e4; subst e5; subst e6
       exact eval_7761782916_face hsub cert_nliLp_7761782916_face_3d_HHH (fun i => by
-        fin_cases i <;> (dsimp [box_nliLp_7761782916_face_3d_HHH, tBox, vec6]; simp only
-          [qrToQ_def]; norm_num; first | done | exact b1 | exact b2 | exact b3))
-        (fun p hp => by simp only [List.mem_cons, List.not_mem_nil, or_false] at hp; rcases hp with
-          rfl | rfl; exact h12; exact h23))
+        fin_cases i <;>
+          (dsimp [box_nliLp_7761782916_face_3d_HHH, tBox, vec6]; simp only [qrToQ_def]; norm_num;
+            first | done | exact b1 | exact b2 | exact b3))
+        (fun p hp => by
+          simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+          rcases hp with rfl | rfl
+          · exact h12
+          · exact h23))
     y1 y2 y3 (63 / 25) (63 / 25) (63 / 25) h1 h2 h3 rfl rfl rfl
 
 /-! ## 4. Closure of `nliLp_1395142356` (`lpIneqStatement_085`, 0-leaf Face-L0 `HHH`) -/
@@ -114,19 +123,28 @@ theorem lpW1_1395142356 : lpIneqStatement_085 := by
     have hsub : ∀ x, (tBox box_nliLp_1395142356_face_3d_LLH).mem x → ∀ i : Fin 6, 2 ≤ x i ∧ x i ≤ 63
       / 25 := by
       intro x hx i; have hi := hx i
-      fin_cases i <;> (dsimp [box_nliLp_1395142356_face_3d_LLH, tBox, vec6] at hi ⊢; simp only
-        [qrToQ_def] at hi ⊢; norm_num at hi; exact ⟨by linarith, by linarith⟩)
+      fin_cases i <;>
+        (dsimp [box_nliLp_1395142356_face_3d_LLH, tBox, vec6] at hi ⊢; simp only [qrToQ_def] at hi ⊢;
+          norm_num at hi; exact ⟨by linarith, by linarith⟩)
     by_cases h23 : a2 ≤ a3
     · exact heval hsub cert_nliLp_1395142356_face_3d_LLH (fun i => by
-        fin_cases i <;> (dsimp [box_nliLp_1395142356_face_3d_LLH, tBox, vec6]; simp only
-          [qrToQ_def]; norm_num; first | done | exact b1 | exact b2 | exact b3))
-        (fun p hp => by simp at hp; subst hp; exact h23)
+        fin_cases i <;>
+          (dsimp [box_nliLp_1395142356_face_3d_LLH, tBox, vec6]; simp only [qrToQ_def]; norm_num;
+            first | done | exact b1 | exact b2 | exact b3))
+        (fun p hp => by
+          simp only [List.mem_singleton] at hp
+          subst hp
+          exact h23)
     · rw [taum_swap23]
       have := heval (a1 := a1) (a2 := a3) (a3 := a2) (a4 := 63 / 25) (a5 := 2) (a6 := 2)
         hsub cert_nliLp_1395142356_face_3d_LLH (fun i => by
-        fin_cases i <;> (dsimp [box_nliLp_1395142356_face_3d_LLH, tBox, vec6]; simp only
-          [qrToQ_def]; norm_num; first | done | exact b1 | exact b3 | exact b2))
-        (fun p hp => by simp at hp; subst hp; exact le_of_not_ge h23)
+          fin_cases i <;>
+            (dsimp [box_nliLp_1395142356_face_3d_LLH, tBox, vec6]; simp only [qrToQ_def]; norm_num;
+              first | done | exact b1 | exact b3 | exact b2))
+        (fun p hp => by
+          simp only [List.mem_singleton] at hp
+          subst hp
+          exact le_of_not_ge h23)
       linarith
   have hLHH : ∀ a1 a2 a3 : ℝ, (2 ≤ a1 ∧ a1 ≤ 63 / 25) → (2 ≤ a2 ∧ a2 ≤ 63 / 25) → (2 ≤ a3 ∧ a3 ≤ 63
     / 25) →
@@ -137,19 +155,28 @@ theorem lpW1_1395142356 : lpIneqStatement_085 := by
     have hsub : ∀ x, (tBox box_nliLp_1395142356_face_3d_LHH).mem x → ∀ i : Fin 6, 2 ≤ x i ∧ x i ≤ 63
       / 25 := by
       intro x hx i; have hi := hx i
-      fin_cases i <;> (dsimp [box_nliLp_1395142356_face_3d_LHH, tBox, vec6] at hi ⊢; simp only
-        [qrToQ_def] at hi ⊢; norm_num at hi; exact ⟨by linarith, by linarith⟩)
+      fin_cases i <;>
+        (dsimp [box_nliLp_1395142356_face_3d_LHH, tBox, vec6] at hi ⊢; simp only [qrToQ_def] at hi ⊢;
+          norm_num at hi; exact ⟨by linarith, by linarith⟩)
     by_cases h23 : a2 ≤ a3
     · exact heval hsub cert_nliLp_1395142356_face_3d_LHH (fun i => by
-        fin_cases i <;> (dsimp [box_nliLp_1395142356_face_3d_LHH, tBox, vec6]; simp only
-          [qrToQ_def]; norm_num; first | done | exact b1 | exact b2 | exact b3))
-        (fun p hp => by simp at hp; subst hp; exact h23)
+        fin_cases i <;>
+          (dsimp [box_nliLp_1395142356_face_3d_LHH, tBox, vec6]; simp only [qrToQ_def]; norm_num;
+            first | done | exact b1 | exact b2 | exact b3))
+        (fun p hp => by
+          simp only [List.mem_singleton] at hp
+          subst hp
+          exact h23)
     · rw [taum_swap23]
       have := heval (a1 := a1) (a2 := a3) (a3 := a2) (a4 := 2) (a5 := 63 / 25) (a6 := 63 / 25)
         hsub cert_nliLp_1395142356_face_3d_LHH (fun i => by
-        fin_cases i <;> (dsimp [box_nliLp_1395142356_face_3d_LHH, tBox, vec6]; simp only
-          [qrToQ_def]; norm_num; first | done | exact b1 | exact b3 | exact b2))
-        (fun p hp => by simp at hp; subst hp; exact le_of_not_ge h23)
+          fin_cases i <;>
+            (dsimp [box_nliLp_1395142356_face_3d_LLH, tBox, vec6]; simp only [qrToQ_def]; norm_num;
+              first | done | exact b1 | exact b3 | exact b2))
+        (fun p hp => by
+          simp only [List.mem_singleton] at hp
+          subst hp
+          exact le_of_not_ge h23)
       linarith
   have hres := c1_std6_pos_of_corners
     (c4 := -(1 / 8 : ℝ)) (c5 := -(1 / 8 : ℝ)) (c6 := -(1 / 8 : ℝ))
@@ -162,8 +189,9 @@ theorem lpW1_1395142356 : lpIneqStatement_085 := by
     · have hsub : ∀ x, (tBox box_nliLp_1395142356_face_3d_LLL).mem x → ∀ i : Fin 6, 2 ≤ x i ∧ x i ≤
       63 / 25 := by
         intro x hx i; have hi := hx i
-        fin_cases i <;> (dsimp [box_nliLp_1395142356_face_3d_LLL, tBox, vec6] at hi ⊢; simp only
-          [qrToQ_def] at hi ⊢; norm_num at hi; exact ⟨by linarith, by linarith⟩)
+        fin_cases i <;>
+          (dsimp [box_nliLp_1395142356_face_3d_LLL, tBox, vec6] at hi ⊢; simp only [qrToQ_def] at hi ⊢;
+            norm_num at hi; exact ⟨by linarith, by linarith⟩)
       exact s3_sort_taum (P := fun b1 b2 b3 b4 b5 b6 =>
           (2 ≤ b1 ∧ b1 ≤ 63 / 25) → (2 ≤ b2 ∧ b2 ≤ 63 / 25) → (2 ≤ b3 ∧ b3 ≤ 63 / 25) →
           b4 = 2 → b5 = 2 → b6 = 2 →
@@ -176,8 +204,8 @@ theorem lpW1_1395142356 : lpIneqStatement_085 := by
         (fun b1 b2 b3 b4 b5 b6 h12 h23 c1 c2 c3 e4 e5 e6 => by
           subst e4; subst e5; subst e6
           exact heval hsub cert_nliLp_1395142356_face_3d_LLL (fun i => by
-            fin_cases i <;> (dsimp [box_nliLp_1395142356_face_3d_LLL, tBox, vec6]; simp only
-              [qrToQ_def]; norm_num; first | done | exact c1 | exact c2 | exact c3))
+            fin_cases i <;> (dsimp [box_nliLp_1395142356_face_3d_LLL, tBox, vec6];
+          simp only [qrToQ_def]; norm_num; first | done | exact c1 | exact c2 | exact c3))
             (fun p hp => by simp only [List.mem_cons, List.not_mem_nil, or_false] at hp; rcases hp
               with rfl | rfl; exact h12; exact h23))
         y1 y2 y3 2 2 2 hy1 hy2 hy3 rfl rfl rfl

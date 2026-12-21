@@ -245,13 +245,13 @@ theorem lpTau_split4 {V : Set V3} {E : Set (Set V3)} (hlpfan : LpFan V E)
   have hinv_d : Function.invFun (fFanPairExt 0 V E) (v, w) = (w1, v) := by
     rw [yk_invFunFFanPairExt_apply hfan (v, w), ite_eq_left hd1]
   have hy8_dist : y8Fan V E (v, w) = dist w1 u := by
-    show y5Fan V E (Function.invFun (fFanPairExt 0 V E) (v, w)) = dist w1 u
+    change y5Fan V E (Function.invFun (fFanPairExt 0 V E) (v, w)) = dist w1 u
     rw [hinv_d]
     have hw1v1 : (w1, v) ∈ dart1OfFan V E := by rw [hw1_eq_w']; exact hw'v1
     have h := (ys_eq_alt hfan hw1v1).2.2.2.2.1
     rw [hσw1v] at h; exact h
   have hy9_dist : y9Fan V E (v, w) = dist w u := by
-    show dist (fFanPairExt 0 V E (v, w)).1 (fFanPairExt 0 V E (v, w)).2 = dist w u
+    change dist (fFanPairExt 0 V E (v, w)).1 (fFanPairExt 0 V E (v, w)).2 = dist w u
     rw [hf1]
   -- Vertex norm bounds `[2, 2.52]`
   have hvw1E : ({v, w1} : Set V3) ∈ E :=
@@ -274,7 +274,7 @@ theorem lpTau_split4 {V : Set V3} {E : Set (Set V3)} (hlpfan : LpFan V E)
   have h6_lo : 2 ≤ dist v w := by rw [← hy6_dist]; exact y6_lo hfan hpack hd1
   have h8_lo : 2 ≤ dist w1 u := by
     rw [← hy8_dist]
-    show 2 ≤ y5Fan V E (Function.invFun (fFanPairExt 0 V E) (v, w))
+    change 2 ≤ y5Fan V E (Function.invFun (fFanPairExt 0 V E) (v, w))
     rw [hinv_d]; exact y5_lo hfan hpack (by rw [hw1_eq_w']; exact hw'v1)
   have h9_lo : 2 ≤ dist w u := by
     have h := y6_lo hfan hpack hwu1; exact h
@@ -316,7 +316,7 @@ theorem lpTau_split4 {V : Set V3} {E : Set (Set V3)} (hlpfan : LpFan V E)
       rw [h4] at hc
       exact (face_ncard_congr_E hadd hfan2 hfan2' (w1, w)).trans hc
     have hw1w2 : (w1, w) ∈ dart1OfFan V (addDiag V E (v, w)) := by
-      rw [hadd]; show ({w1, w} : Set V3) ∈ splitFanEdge V E v w
+      rw [hadd]; change ({w1, w} : Set V3) ∈ splitFanEdge V E v w
       rw [Set.pair_comm]; exact Set.mem_insert _ _
     have htaum := dart3_tauVEF_eq_taum hfan2 hfs2 hsub ⟨mem_dartsTl hw1w2, hcard2⟩
     rw [htaum]
@@ -372,13 +372,13 @@ theorem lpTau_split4_extra {V : Set V3} {E : Set (Set V3)} (hlpfan : LpFan V E)
   have hinv_d : Function.invFun (fFanPairExt 0 V E) (v, w) = (w1, v) := by
     rw [yk_invFunFFanPairExt_apply hfan (v, w), ite_eq_left hd1]
   have hy8_dist : y8Fan V E (v, w) = dist w1 u := by
-    show y5Fan V E (Function.invFun (fFanPairExt 0 V E) (v, w)) = dist w1 u
+    change y5Fan V E (Function.invFun (fFanPairExt 0 V E) (v, w)) = dist w1 u
     rw [hinv_d]
     have hw1v1 : (w1, v) ∈ dart1OfFan V E := by rw [hw1_eq_w']; exact hw'v1
     have h := (ys_eq_alt hfan hw1v1).2.2.2.2.1
     rw [hσw1v] at h; exact h
   have hy9_dist : y9Fan V E (v, w) = dist w u := by
-    show dist (fFanPairExt 0 V E (v, w)).1 (fFanPairExt 0 V E (v, w)).2 = dist w u
+    change dist (fFanPairExt 0 V E (v, w)).1 (fFanPairExt 0 V E (v, w)).2 = dist w u
     rw [hf1]
   have hvw1E : ({v, w1} : Set V3) ∈ E :=
     (properties_of_setOfEdge_fan 0 V E v w1 hfan).mpr
@@ -398,15 +398,15 @@ theorem lpTau_split4_extra {V : Set V3} {E : Set (Set V3)} (hlpfan : LpFan V E)
   have h5_lo : 2 ≤ dist v w1 := by rw [← hy5_dist]; exact y5_lo hfan hpack hd1
   have h8_lo : 2 ≤ dist w1 u := by
     rw [← hy8_dist]
-    show 2 ≤ y5Fan V E (Function.invFun (fFanPairExt 0 V E) (v, w))
+    change 2 ≤ y5Fan V E (Function.invFun (fFanPairExt 0 V E) (v, w))
     rw [hinv_d]; exact y5_lo hfan hpack (by rw [hw1_eq_w']; exact hw'v1)
   have h9_lo : 2 ≤ dist w u := by
-    show (2 : ℝ) ≤ y6Fan (w, u); exact y6_lo hfan hpack hwu1
+    change (2 : ℝ) ≤ y6Fan (w, u); exact y6_lo hfan hpack hwu1
   have h4_lo' : (2.52 : ℝ) ≤ dist w w1 := by rwa [← hy4_dist]
   have h4_hi' : dist w w1 ≤ sqrt8 := by rwa [← hy4_dist]
   have h5_hi' : dist v w1 ≤ 2.52 := by rwa [← hy5_dist]
-  have h6_lo' : (2.52 : ℝ) ≤ dist v w := by show (2.52 : ℝ) ≤ y6Fan (v, w); exact hb6.1
-  have h6_hi' : dist v w ≤ sqrt8 := by show y6Fan (v, w) ≤ sqrt8; exact hb6.2
+  have h6_lo' : (2.52 : ℝ) ≤ dist v w := by change (2.52 : ℝ) ≤ y6Fan (v, w); exact hb6.1
+  have h6_hi' : dist v w ≤ sqrt8 := by change y6Fan (v, w) ≤ sqrt8; exact hb6.2
   have h8_hi' : dist w1 u ≤ 2.52 := by rwa [← hy8_dist]
   have h9_hi' : dist w u ≤ 2.52 := by rwa [← hy9_dist]
   intro f hf
@@ -414,7 +414,8 @@ theorem lpTau_split4_extra {V : Set V3} {E : Set (Set V3)} (hlpfan : LpFan V E)
   dsimp only at hfaces
   rw [hfaces] at hf
   rcases hf with rfl | rfl | ⟨hf_old, hf_ne⟩
-  · -- Face 1: `(v, w)` has `y5 ≤ 2.52`, `y4 ∈ [2.52, √8]`, `y6 ∈ [2.52, √8]` → swap (1 2)(4 5) into `apex_A`!
+  · -- On the first face, `y5 ≤ 2.52` and both `y4` and `y6` lie in `[2.52, √8]`.
+    -- Swap (1 2)(4 5) to apply `apex_A`.
     have hfan2' : FAN 0 V (splitFanEdge V E v w) := hsplit.1
     have hexpl := face_split_fan_face_explicit hfan hfs hd_fan hfan2' h3
     have hcard1 : ((hypermapOfFanTl V (addDiag V E (v, w)) hfan2).face (v, w)).ncard = 3 :=
@@ -438,7 +439,7 @@ theorem lpTau_split4_extra {V : Set V3} {E : Set (Set V3)} (hlpfan : LpFan V E)
       rw [h4] at hc
       exact (face_ncard_congr_E hadd hfan2 hfan2' (w1, w)).trans hc
     have hw1w2 : (w1, w) ∈ dart1OfFan V (addDiag V E (v, w)) := by
-      rw [hadd]; show ({w1, w} : Set V3) ∈ splitFanEdge V E v w
+      rw [hadd]; change ({w1, w} : Set V3) ∈ splitFanEdge V E v w
       rw [Set.pair_comm]; exact Set.mem_insert _ _
     have htaum := dart3_tauVEF_eq_taum hfan2 hfs2 hsub ⟨mem_dartsTl hw1w2, hcard2⟩
     rw [htaum]

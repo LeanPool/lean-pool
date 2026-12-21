@@ -1020,7 +1020,7 @@ private theorem evalEulerTaumAAJ_encl (aDih c0 : QR) (cy : Fin 6 → QR) (sig : 
         (hasFDerivAt_const c0R x).add (HasFDerivAt.fun_sum (u := Finset.univ) fun j _ =>
           ((hasFDerivAt_coord6 j x).mul_const (kR j)))
       unfold partial1; rw [hf.fderiv]
-      simp [Fin.sum_univ_six, coord, Pi.single_apply, smul_eq_mul, mul_comm]; fin_cases i <;> simp
+      fin_cases i <;> simp [Fin.sum_univ_six, coord, smul_eq_mul, mul_comm]
     have haff_p2 : ∀ j i x, partial2 j i (fun y : Fin 6 → ℝ => c0R + ∑ m : Fin 6, y m * kR m) x = 0
       := fun j i x => by
       unfold partial2; rw [show (fun y => partial1 i _ y) = fun _ => kR i from funext (haff_p1 i)];
@@ -1097,9 +1097,13 @@ private theorem evalEulerTaumAAJ_encl (aDih c0 : QR) (cy : Fin 6 → QR) (sig : 
     change _ = taum (y 0) (y 1) (y 2) (y 3) (y 4) (y 5) + aR * dihY (y 0) (y 1) (y 2) (y 3) (y 4) (y
       5) + (qrToQ c0 : ℝ) + ∑ i : Fin 6, y i * kR i
     rw [ht]
-    dsimp [c0R, sR, aR, dihYPerm]
+    have hy0 : dihYPerm 0 y = dihY (y 0) (y 1) (y 2) (y 3) (y 4) (y 5) := rfl
+    have hy1 : dihYPerm 1 y = dihY (y 1) (y 2) (y 0) (y 4) (y 5) (y 3) := rfl
+    have hy2 : dihYPerm 2 y = dihY (y 2) (y 0) (y 1) (y 5) (y 3) (y 4) := rfl
+    rw [hy0, hy1, hy2]
+    dsimp [c0R, sR, aR]
     unfold deltaXY deltaY
-    ring_nf
+    ring
   | [] | [_] | [_, _] | [_, _, _] | _ :: _ :: _ :: _ :: _ :: _ => cases hok
 
 private theorem evalDirtyDeriv0AJ_encl (aDih : QR) (sig : Nat) (sq : List QR)

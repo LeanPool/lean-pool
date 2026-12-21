@@ -3,13 +3,12 @@ Copyright (c) 2026 Zhang Zhuo. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zhang Zhuo
 -/
-/-
-Shared helpers for Wave W1 Taum closure (`CloseW1TaumA`, `CloseW1TaumB`).
--/
 module
 
 public import LeanPool.Kepler.LP.StaticBridge.LpIneqProps
 public import LeanPool.Kepler.Nli.Certs.LpCompact.CloseW1Shared
+
+/-! # Shared helpers for Wave W1 Taum closure -/
 
 @[expose] public section
 
@@ -366,8 +365,14 @@ theorem tc_mono_y3 (a y1 y2 p q y4 y5 y6 : ℝ)
     (hpos : ∀ c ∈ Set.Icc p q, 0 < dirtyDerivSlot 2 a y1 y2 c y4 y5 y6) :
     taumCombo a y1 y2 p y4 y5 y6 ≤ taumCombo a y1 y2 q y4 y5 y6 :=
   taumCombo_monoOn_y3 a y1 y2 p q y4 y5 y6 hy1 hy2 hp
-    (fun c hc => ⟨hD c hc, by have := hU1 c hc; unfold upsX at this ⊢; linarith, by have := hU2 c
-      hc; unfold upsX at this ⊢; linarith⟩) hpos
+    (fun c hc => by
+      refine ⟨hD c hc, ?_, ?_⟩
+      · have h := hU1 c hc
+        unfold upsX at h ⊢
+        linarith
+      · have h := hU2 c hc
+        unfold upsX at h ⊢
+        linarith) hpos
     (Set.left_mem_Icc.mpr hpq) (Set.right_mem_Icc.mpr hpq) hpq
 
 theorem tl_mono_y5 (cLin y1 y2 y3 y4 p q y6 : ℝ)

@@ -64,17 +64,22 @@ theorem lpW1_8082208587 : lpIneqStatement_069 := by
             box_nliLp_8082208587_s1_clean_y4
             (specExt_cleanDeriv 0 false ⟨0, 0⟩ _) [(1, 2)] tree_nliLp_8082208587_s1_clean_y4
               cert_nliLp_8082208587_s1_clean_y4
-            (vec6 y1 a2 a3 q a5 a6) (fun i => by fin_cases i <;> (dsimp
-              [box_nliLp_8082208587_s1_clean_y4, tBox, vec6]; simp only [qrToQ_def]; norm_num; first
-              | done | constructor <;> linarith [hy1.1, hy1.2, b2.1, b2.2, b3.1, b3.2, hq.1, hq.2,
-              hy4.2, b5.1, b5.2, b6.1, b6.2])) (fun p hp => by simp at hp; subst hp; exact h23)
+            (vec6 y1 a2 a3 q a5 a6) (fun i => by
+              fin_cases i <;>
+                (dsimp [box_nliLp_8082208587_s1_clean_y4, tBox, vec6]; simp only [qrToQ_def]; norm_num;
+                  first | done | constructor <;> linarith [hy1.1, hy1.2, b2.1, b2.2, b3.1, b3.2, hq.1, hq.2,
+              hy4.2, b5.1, b5.2, b6.1, b6.2]))
+            (fun p hp => by
+              simp only [List.mem_singleton] at hp
+              subst hp
+              exact h23)
               trivial
           simp only [cleanDerivTarget, Bool.false_eq_true, ↓reduceIte, Fin.val_zero, vec6,
             V2Sound.qrToQ] at hp; norm_num at hp; simpa using hp)
     by_cases h23 : y2 ≤ y3
     · exact hm y2 y3 y5 y6 hy2 hy3 h23 hy5' hy6'
-    · rw [taum_swap23 y1 y2 y3 2 y5 y6, taum_swap23 y1 y2 y3 y4 y5 y6]; exact hm y3 y2 y6 y5 hy3 hy2
-      (le_of_not_ge h23) hy6' hy5'
+    · rw [taum_swap23 y1 y2 y3 2 y5 y6, taum_swap23 y1 y2 y3 y4 y5 y6]
+      exact hm y3 y2 y6 y5 hy3 hy2 (le_of_not_ge h23) hy6' hy5'
   have hs2 : taum y1 y2 y3 2 (63 / 25) (63 / 25) ≤ taum y1 y2 y3 2 y5 y6 := by
     have hstep : ∀ a2 a3 a5 a6, (2 ≤ a2 ∧ a2 ≤ 63 / 25) → (2 ≤ a3 ∧ a3 ≤ 63 / 25) →
         (63 / 25 ≤ a5 ∧ a5 ≤ 2828427124747 / 1000000000000) → (63 / 25 ≤ a6 ∧ a6 ≤ 2828427124747 /
@@ -92,9 +97,10 @@ theorem lpW1_8082208587 : lpIneqStatement_069 := by
             box_nliLp_8082208587_s2_clean_y5
             (specExt_cleanDeriv 1 false ⟨0, 0⟩ _) [] tree_nliLp_8082208587_s2_clean_y5
               cert_nliLp_8082208587_s2_clean_y5
-            (vec6 y1 a2 a3 2 q a6) (fun i => by fin_cases i <;> (dsimp
-              [box_nliLp_8082208587_s2_clean_y5, tBox, vec6]; simp only [qrToQ_def]; norm_num; first
-              | done | constructor <;> linarith [hy1.1, hy1.2, b2.1, b2.2, b3.1, b3.2, hq.1, hq.2,
+            (vec6 y1 a2 a3 2 q a6) (fun i => by
+              fin_cases i <;>
+                (dsimp [box_nliLp_8082208587_s2_clean_y5, tBox, vec6]; simp only [qrToQ_def]; norm_num;
+                  first | done | constructor <;> linarith [hy1.1, hy1.2, b2.1, b2.2, b3.1, b3.2, hq.1, hq.2,
               b5.2, b6.1, b6.2])) (fun _ h => by cases h) trivial
           simp only [cleanDerivTarget, Bool.false_eq_true, ↓reduceIte, Fin.val_one, vec6,
             V2Sound.qrToQ] at hp; norm_num at hp; simpa using hp)

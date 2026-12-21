@@ -141,7 +141,7 @@ theorem stdEdge_le_252 (st : LpGeoState) {p : ℕ × ℕ}
     rcases Set.pair_eq_pair_iff.mp he with ⟨h1, h2⟩ | ⟨h1, h2⟩
     · rw [h1, h2]; exact hle
     · rw [h1, h2, dist_comm]; exact hle
-  show dist (st.ctx.g p).1 (st.ctx.g p).2 ≤ 2.52
+  change dist (st.ctx.g p).1 (st.ctx.g p).2 ≤ 2.52
   rw [st.ctx.hgdec]
   exact hdist.trans_eq hh0
 
@@ -302,13 +302,13 @@ theorem quad_y4p_eq_ye (ctx : LpGeoCtx) {v0 v1 v2 v3 : ℕ}
     rw [hprev12] at hσ
     have hy := (ys_eq_alt ctx.hfan (ctx.g_mem_dart1 h12)).2.2.2.1
     rw [hy, ← hσ]
-    show dist (ctx.g (v1, v2)).2 (ctx.h v0) = dist (ctx.g (v0, v2)).1 (ctx.g (v0, v2)).2
+    change dist (ctx.g (v1, v2)).2 (ctx.h v0) = dist (ctx.g (v0, v2)).1 (ctx.g (v0, v2)).2
     rw [ctx.hgdec, ctx.hgdec, dist_comm]
   · have hσ := ctx_h_w1_eq_sigma ctx h01
     rw [hprev01] at hσ
     have hy := (ys_eq_alt ctx.hfan (ctx.g_mem_dart1 h01)).2.2.2.1
     rw [hy, ← hσ]
-    show dist (ctx.g (v0, v1)).2 (ctx.h v3) = dist (ctx.g (v1, v3)).1 (ctx.g (v1, v3)).2
+    change dist (ctx.g (v0, v1)).2 (ctx.h v3) = dist (ctx.g (v1, v3)).1 (ctx.g (v1, v3)).2
     rw [ctx.hgdec, ctx.hgdec]
 
 abbrev quadSplitNode (v0 v1 v2 v3 : ℕ) : LpSplitNode :=
@@ -380,28 +380,28 @@ theorem TreeOKGeo.splitQuad (hlpineq : LpIneqs)
       let st' := st.stepQuad hlpineq h12' h4_12' e12_5 e12_6 e12_8 e12_9
         (by rw [hy4_12]; exact le_trans ha8 hs8_le_3)
       refine ⟨0, by simp, st', ?_, ?_⟩
-      · show u2splitAt st.ctx.gdata (v1, v2) = cgU2 (quadSplitNode v0 v1 v2 v3) 0 g
+      · change u2splitAt st.ctx.gdata (v1, v2) = cgU2 (quadSplitNode v0 v1 v2 v3) 0 g
         rw [hgd]; rfl
       · exact ⟨hab, ha8, rfl, rfl, rfl⟩
     · -- Kid 1: `b ≤ a ∧ b ≤ √8` → split at `(v0, v1)`
       let st' := st.stepQuad hlpineq h01' h4_01' e01_5 e01_6 e01_8 e01_9
         (by rw [hy4_01]; exact le_trans hb8 hs8_le_3)
       refine ⟨1, by simp, st', ?_, ?_⟩
-      · show u2splitAt st.ctx.gdata (v0, v1) = cgU2 (quadSplitNode v0 v1 v2 v3) 1 g
+      · change u2splitAt st.ctx.gdata (v0, v1) = cgU2 (quadSplitNode v0 v1 v2 v3) 1 g
         rw [hgd]; rfl
       · exact ⟨hba, hb8, rfl, rfl, rfl⟩
     · -- Kid 2: `a ≤ b ∧ √8 ≤ a ∧ a ≤ 3` → split at `(v1, v2)`
       let st' := st.stepQuad hlpineq h12' h4_12' e12_5 e12_6 e12_8 e12_9
         (by rw [hy4_12]; exact ha3)
       refine ⟨2, by simp, st', ?_, ?_⟩
-      · show u2splitAt st.ctx.gdata (v1, v2) = cgU2 (quadSplitNode v0 v1 v2 v3) 2 g
+      · change u2splitAt st.ctx.gdata (v1, v2) = cgU2 (quadSplitNode v0 v1 v2 v3) 2 g
         rw [hgd]; rfl
       · exact ⟨hab, h8a, ha3, rfl, rfl, rfl⟩
     · -- Kid 3: `b ≤ a ∧ √8 ≤ b ∧ b ≤ 3` → split at `(v0, v1)`
       let st' := st.stepQuad hlpineq h01' h4_01' e01_5 e01_6 e01_8 e01_9
         (by rw [hy4_01]; exact hb3)
       refine ⟨3, by simp, st', ?_, ?_⟩
-      · show u2splitAt st.ctx.gdata (v0, v1) = cgU2 (quadSplitNode v0 v1 v2 v3) 3 g
+      · change u2splitAt st.ctx.gdata (v0, v1) = cgU2 (quadSplitNode v0 v1 v2 v3) 3 g
         rw [hgd]; rfl
       · exact ⟨hba, h8b, hb3, rfl, rfl, rfl⟩
     · -- Kid 4: `3 ≤ a ∧ 3 ≤ b` → identity (unsplit!)
@@ -503,23 +503,33 @@ theorem TreeOKGeo.splitPent
     ⟨h0, h2⟩ | ⟨h1, h3⟩ | ⟨h2, h4⟩ | ⟨h3, h0⟩ | ⟨h4, h1⟩
   · exact ⟨0, by omega, st, by rw [hgd]; rfl, ⟨h0, h1, h2, h3, h4, rfl⟩⟩
   · exact ⟨1, by omega, st.stepSplit (hL ▸ hd0) (hL ▸ h3_0) (t10 h0 h2 h3),
-      by change u2splitAt st.ctx.gdata (v1, v2) = cgU2 (pentSplitNode v0 v1 v2 v3 v4) 1 g; rw [hgd];
+      by
+        change u2splitAt st.ctx.gdata (v1, v2) = cgU2 (pentSplitNode v0 v1 v2 v3 v4) 1 g
+        rw [hgd]
         rfl,
       ⟨h0, h2, h3, rfl, rfl, rfl⟩⟩
   · exact ⟨2, by omega, st.stepSplit (hL ▸ hd1) (hL ▸ h3_1) (t11 h1 h3 h4),
-      by change u2splitAt st.ctx.gdata (v2, v3) = cgU2 (pentSplitNode v0 v1 v2 v3 v4) 2 g; rw [hgd];
+      by
+        change u2splitAt st.ctx.gdata (v2, v3) = cgU2 (pentSplitNode v0 v1 v2 v3 v4) 2 g
+        rw [hgd]
         rfl,
       ⟨h1, h3, h4, rfl, rfl, rfl⟩⟩
   · exact ⟨3, by omega, st.stepSplit (hL ▸ hd2) (hL ▸ h3_2) (t12 h2 h4 h0),
-      by change u2splitAt st.ctx.gdata (v3, v4) = cgU2 (pentSplitNode v0 v1 v2 v3 v4) 3 g; rw [hgd];
+      by
+        change u2splitAt st.ctx.gdata (v3, v4) = cgU2 (pentSplitNode v0 v1 v2 v3 v4) 3 g
+        rw [hgd]
         rfl,
       ⟨h2, h4, h0, rfl, rfl, rfl⟩⟩
   · exact ⟨4, by omega, st.stepSplit (hL ▸ hd3) (hL ▸ h3_3) (t13 h3 h0 h1),
-      by change u2splitAt st.ctx.gdata (v4, v0) = cgU2 (pentSplitNode v0 v1 v2 v3 v4) 4 g; rw [hgd];
+      by
+        change u2splitAt st.ctx.gdata (v4, v0) = cgU2 (pentSplitNode v0 v1 v2 v3 v4) 4 g
+        rw [hgd]
         rfl,
       ⟨h3, h0, h1, rfl, rfl, rfl⟩⟩
   · exact ⟨5, by omega, st.stepSplit (hL ▸ hd4) (hL ▸ h3_4) (t14 h4 h1 h2),
-      by change u2splitAt st.ctx.gdata (v0, v1) = cgU2 (pentSplitNode v0 v1 v2 v3 v4) 5 g; rw [hgd];
+      by
+        change u2splitAt st.ctx.gdata (v0, v1) = cgU2 (pentSplitNode v0 v1 v2 v3 v4) 5 g
+        rw [hgd]
         rfl,
       ⟨h4, h1, h2, rfl, rfl, rfl⟩⟩
   · exact ⟨6, by omega, mk2 (hL ▸ hd0) (hL ▸ h3_0) (hL ▸ hd02) (hL ▸ h3_02) (t20 h0 h2),
