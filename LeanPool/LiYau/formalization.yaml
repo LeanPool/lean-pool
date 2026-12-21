@@ -1,10 +1,14 @@
 version: v0.4
 project:
   name: Li–Yau inequalities on Dirichlet spaces
-  description: Formalizes Li–Yau inequalities for heat kernels of strongly local symmetric
-    Dirichlet forms. The kernel inequality gives conservation, volume growth, Gaussian
-    bounds, Poincaré inequalities, and gradient estimates. Local criteria are uniform
-    across families of spaces. The Lie-group application gives time-uniform gradient
+  description: The general Li–Yau theorems assume a regular strongly local symmetric Dirichlet
+    form on a complete, locally compact, second-countable intrinsic metric space with a
+    full-support, energy-dominant, sigma-finite Radon measure. They take a specified
+    symmetric heat kernel of the form semigroup that is strictly positive and jointly
+    continuous in the spatial variables at each positive time. The kernel inequality
+    gives conservation, volume growth, Gaussian bounds, Poincaré inequalities, and
+    gradient estimates. Local criteria are uniform across families of spaces with
+    these data. The Lie-group application gives time-uniform gradient
     estimates for bracket-generating sub-Laplacians on connected groups of polynomial
     volume growth and bounds depending only on homogeneous dimension for Carnot groups.
   authors:

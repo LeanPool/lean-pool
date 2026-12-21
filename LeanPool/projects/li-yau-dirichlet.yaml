@@ -1,9 +1,13 @@
 slug: li-yau-dirichlet
 title: Li–Yau inequalities on Dirichlet spaces
-summary: Formalizes Li–Yau inequalities for heat kernels of strongly local symmetric
-  Dirichlet forms. The kernel inequality gives conservation, volume growth, Gaussian
-  bounds, Poincaré inequalities, and gradient estimates. Local criteria are uniform
-  across families of spaces. The Lie-group application gives time-uniform gradient
+summary: The general Li–Yau theorems assume a regular strongly local symmetric Dirichlet
+  form on a complete, locally compact, second-countable intrinsic metric space with a
+  full-support, energy-dominant, sigma-finite Radon measure. They take a specified
+  symmetric heat kernel of the form semigroup that is strictly positive and jointly
+  continuous in the spatial variables at each positive time. The kernel inequality
+  gives conservation, volume growth, Gaussian bounds, Poincaré inequalities, and
+  gradient estimates. Local criteria are uniform across families of spaces with
+  these data. The Lie-group application gives time-uniform gradient
   estimates for bracket-generating sub-Laplacians on connected groups of polynomial
   volume growth and bounds depending only on homogeneous dimension for Carnot groups.
 branch: analysis of PDEs
@@ -42,16 +46,18 @@ main_results:
     bound for the heat average of a form-domain datum and shows both are locally in
     the form domain.
 - declaration: LiYau.Main.C
-  informal: Characterizes the uniform kernel inequality by elliptic, smoothing, and
-    gradient conditions, each paired with volume doubling at the relevant scales.
+  informal: For a supplied heat kernel under the standing Dirichlet-space hypotheses,
+    characterizes the uniform kernel inequality by elliptic, smoothing, and gradient
+    conditions, each paired with volume doubling at the relevant scales.
 - declaration: LiYau.Main.D
-  informal: Characterizes the uniform kernel inequality by three local criteria,
-    namely Harnack with Poisson estimates, Harnack with gradient estimates, and
-    local Li–Yau inequalities.
+  informal: For a supplied heat kernel under the standing Dirichlet-space hypotheses,
+    characterizes the uniform kernel inequality by three local criteria, namely Harnack
+    with Poisson estimates, Harnack with gradient estimates, and local Li–Yau inequalities.
 - declaration: LiYau.Main.CD_family
   informal: Proves the kernel, elliptic, gradient, and local equivalences with common
-    constants across the specified family of spaces and scales, including volume
-    doubling with the elliptic and gradient conditions.
+    constants across a family of spaces and scales. Each space has the standing
+    Dirichlet-form data and a specified heat kernel. The elliptic and gradient
+    conditions include volume doubling.
 - declaration: LiYau.Main.E
   informal: Gives time-uniform heat-semigroup gradient domination for left-invariant
     bracket-generating fields on a connected Lie group of polynomial volume growth
