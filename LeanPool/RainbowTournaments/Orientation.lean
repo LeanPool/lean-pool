@@ -3,6 +3,7 @@ Copyright (c) 2026 Linh V. H. Le. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Linh V. H. Le
 -/
+-- Lean Pool port: adapted the orientation proofs from RainbowBasics.lean.
 module
 
 public import LeanPool.RainbowTournaments.Basic
