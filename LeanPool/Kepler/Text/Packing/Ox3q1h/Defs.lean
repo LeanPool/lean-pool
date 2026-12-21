@@ -33,7 +33,7 @@ periodic indexing lemmas.
 section
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 open scoped Pointwise
 
 def ox3q1hP25 : Prop :=
@@ -1152,6 +1152,7 @@ noncomputable def rad2XP25 (x1 x2 x3 x4 x5 x6 : ℝ) : ℝ := rad2X x1 x2 x3 x4 
 noncomputable def rad2YP25 (y1 y2 y3 y4 y5 y6 : ℝ) : ℝ :=
   rad2XP25 (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6)
 
+open Classical in
 noncomputable def beta_bumpA_yP25 (y1 y2 y3 y4 y5 y6 : ℝ) : ℝ :=
   (if criticalEdgeY y1 then (1:ℝ) else 0) * (if y2 < 2 * hminus then (1:ℝ) else 0) *
   (if y3 < 2 * hminus then (1:ℝ) else 0) * (if criticalEdgeY y4 then (1:ℝ) else 0) *
@@ -1209,6 +1210,7 @@ def cc_4 (V : Set V3) (u0 u1 : V3) (f : ℕ → V3) (i : ℕ) : Prop :=
   ∃ ul, barV V 3 ul ∧ {u0, u1} ∈ edgeX V (mcell4 V ul) ∧
     mcell4 V ul ⊆ wedgeGe u0 u1 (f i) (f (i + 1))
 
+open Classical in
 theorem CARD_INSERT_INTER {α : Type*} (a : α) (A B : Set α) (hB : B.Finite) :
     Set.ncard ((insert a A) ∩ B) =
       if a ∈ B ∧ a ∉ A then Set.ncard (A ∩ B) + 1 else Set.ncard (A ∩ B) := by
@@ -1495,11 +1497,11 @@ private theorem p25_radv_etay_core (u0 u1 u2 : V3) (hnc : ¬ Collinear3 u0 u1 u2
 theorem RADV_ETAY (u0 u1 u2 : V3) (hnc : ¬ Collinear3 u0 u1 u2) :
     radV {u0, u1, u2} = eta_y (dist u0 u1) (dist u0 u2) (dist u1 u2) := by
   have h01 : u0 ≠ u1 := fun he => hnc (by
-    show Collinear ℝ ({u0, u1, u2} : Set V3)
+    change Collinear ℝ ({u0, u1, u2} : Set V3)
     rw [show ({u0, u1, u2} : Set V3) = {u0, u2} by rw [he]; ext q; simp]
     exact collinear_pair ℝ u0 u2)
   have h02 : u0 ≠ u2 := fun he => hnc (by
-    show Collinear ℝ ({u0, u1, u2} : Set V3)
+    change Collinear ℝ ({u0, u1, u2} : Set V3)
     rw [show ({u0, u1, u2} : Set V3) = {u0, u1} by rw [he]; ext q; simp [or_comm]]
     exact collinear_pair ℝ u0 u1)
   have haff : ¬ affineDependent ({u0, u1, u2} : Set V3) := fun haff => by
@@ -1593,7 +1595,7 @@ re-exports `Ox3q1h.CoreDefs`.
 
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 open scoped Pointwise
 
 private lemma gdrq_cramer (ga gb gc gab gac gbc : ℝ) :
@@ -1737,7 +1739,8 @@ theorem GDRQXLGv3 (v0 v1 v2 v3 : V3) (hnc : ¬ Coplanar ({v0, v1, v2, v3} : Set 
   have nfin : ‖q - v0‖ ^ 2 = (ga * n1 + gb * n2 + gc * n3) / (4 * dda) := by
     rw [real_inner_comm] at M1 M2 M3
     rw [← real_inner_self_eq_norm_sq, Xinner, M1, M2, M3]
-    dsimp only [t1, t2, t3]; ring
+    dsimp only [t1, t2, t3]
+    ring_nf
   rw [hR, dist_eq_norm, nfin]
   have hdelt' : deltaX ga gb gc (gb + gc - 2 * gbc) (ga + gc - 2 * gac) (ga + gb - 2 * gab) = 4 *
     dda := hdelt
@@ -1799,10 +1802,9 @@ theorem DIH_X_LT_PI {x1 x2 x3 x4 x5 x6 : ℝ} (h1 : 0 < x1)
         linarith
     · exact absurd hx (by
         have hy : -(deltaX4 x1 x2 x3 x4 x5 x6) = 0 := by linarith
-        rw [hy] at hb
-        simp at hb
+        rw [hy, abs_zero] at hb
         have hle : Real.sqrt (4 * x1 * deltaX x1 x2 x3 x4 x5 x6) = 0 :=
-          Real.sqrt_eq_zero_of_nonpos hb
+          le_antisymm (not_lt.mp hb) (Real.sqrt_nonneg _)
         linarith)
   linarith
 
@@ -1876,16 +1878,12 @@ theorem REUHADY (V : Set V3) (u0 u1 v1 v2 : V3) (hs : saturated V) (hp : Packing
     setSum {X | X ∈ mcellSet V ∧ {u0, u1} ∈ edgeX V X ∧ X ⊆ wedgeGe u0 u1 v1 v2}
         (fun t => dihX V t (u0, u1)) =
       azim u0 u1 v1 v2 := by
-
   have hbar1 : barV V 2 [u0, u1, v1] := hl1.1
   have hlt1 : hl [u0, u1, v1] < Real.sqrt 2 := hl1.2
   have hbar2 : barV V 2 [u0, u1, v2] := hl2.1
   have hlt2 : hl [u0, u1, v2] < Real.sqrt 2 := hl2.2
-
   have hd8 : dist u0 u1 < Real.sqrt 8 := p25w_dist_lt_sqrt8 hp hbar1 hlt1
-
   have hnz : azim u0 u1 v1 v2 ≠ 0 := p25w_azim_ne_of_leaves hp hs hl1 hl2 hv
-
   have htrL1 : truncateSimplex 1 [u0, u1, v1] = [u0, u1] := by
     rw [truncateSimplex1_pair [u0, u1, v1] (by simp)]
     rfl
@@ -1971,7 +1969,8 @@ theorem s_leaf_collinear (V : Set V3) (ul : List V3) (x : V3) (_hp : Packing V)
   intro hcol
   have vlist_eq : ∀ l1 l2 : List V3, (l1.toFinset : Set V3) = (l2.toFinset : Set V3) →
       voronoiList V l1 = voronoiList V l2 := fun l1 l2 h => by
-    show voronoiSet V (l1.toFinset : Set V3) = voronoiSet V (l2.toFinset : Set V3); rw [h]
+    change voronoiSet V (l1.toFinset : Set V3) = voronoiSet V (l2.toFinset : Set V3)
+    rw [h]
   by_cases hab : elV ul 0 = elV ul 1
   · rw [hab] at hdim2 hdim3
     rw [vlist_eq [elV ul 1, elV ul 1] [elV ul 1] (by ext q; simp)] at hdim2; omega

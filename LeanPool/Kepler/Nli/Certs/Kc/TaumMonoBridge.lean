@@ -121,11 +121,11 @@ theorem pi_mul_const1 : Real.pi * const1 = sol0 := by
     rw [hd, hsqrt2, hv, Real.arccos_eq_pi_div_two_sub_arcsin (1 / 3)]
     ring
   have hsol : solY 2 2 2 2 2 2 = 3 * Real.arccos (1 / 3) - Real.pi := by
-    show dihY 2 2 2 2 2 2 + dihY 2 2 2 2 2 2 + dihY 2 2 2 2 2 2 - Real.pi = _
+    change dihY 2 2 2 2 2 2 + dihY 2 2 2 2 2 2 + dihY 2 2 2 2 2 2 - Real.pi = _
     rw [hd222]
     ring
   have hs0 : sol0 = 3 * Real.arccos (1 / 3) - Real.pi := rfl
-  show Real.pi * (solY 2 2 2 2 2 2 / Real.pi) = sol0
+  change Real.pi * (solY 2 2 2 2 2 2 / Real.pi) = sol0
   rw [hsol, hs0]
   field_simp
 
@@ -224,13 +224,13 @@ theorem taumComboTarget_eq_add (a b cpi y1 y2 y3 y4 y5 y6 : ℝ)
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
     rw [hsq3, sqrt4mul_sq2 hy3 hd]
   -- dihY at squared lengths in terms of comboTArg1/2/3
-  have hD1 : (0:ℝ) < Real.sqrt ((4:ℝ) * y1 ^ 2 *
+  have hD1 : (0 : ℝ) < Real.sqrt ((4 : ℝ) * y1 ^ 2 *
       deltaX (y1 ^ 2) (y2 ^ 2) (y3 ^ 2) (y4 ^ 2) (y5 ^ 2) (y6 ^ 2)) :=
     Real.sqrt_pos.mpr (by positivity)
-  have hD2 : (0:ℝ) < Real.sqrt ((4:ℝ) * y2 ^ 2 *
+  have hD2 : (0 : ℝ) < Real.sqrt ((4 : ℝ) * y2 ^ 2 *
       deltaX (y2 ^ 2) (y3 ^ 2) (y1 ^ 2) (y5 ^ 2) (y6 ^ 2) (y4 ^ 2)) :=
     Real.sqrt_pos.mpr (by positivity)
-  have hD3 : (0:ℝ) < Real.sqrt ((4:ℝ) * y3 ^ 2 *
+  have hD3 : (0 : ℝ) < Real.sqrt ((4 : ℝ) * y3 ^ 2 *
       deltaX (y3 ^ 2) (y1 ^ 2) (y2 ^ 2) (y6 ^ 2) (y4 ^ 2) (y5 ^ 2)) :=
     Real.sqrt_pos.mpr (by positivity)
   have hd1 : dihY y1 y2 y3 y4 y5 y6 =
@@ -292,10 +292,10 @@ theorem taum_eq_rhoDih (y1 y2 y3 y4 y5 y6 : ℝ) :
   have hly : ∀ y : ℝ, ly y = 1 - (y - 2) / (2 * h0 - 2) := by
     intro y
     have h252 : (2.52 - 2 : ℝ) = 2 * h0 - 2 := by norm_num [h0]
-    show 1 + (y - 2) * (0 - 1) / (2.52 - 2) = 1 - (y - 2) / (2 * h0 - 2)
+    change 1 + (y - 2) * (0 - 1) / (2.52 - 2) = 1 - (y - 2) / (2 * h0 - 2)
     rw [h252]
     ring
-  show solY y1 y2 y3 y4 y5 y6 * (1 + const1) -
+  change solY y1 y2 y3 y4 y5 y6 * (1 + const1) -
     const1 * (lnazim y1 y2 y3 y4 y5 y6 +
       lnazim y2 y3 y1 y5 y6 y4 + lnazim y3 y1 y2 y6 y4 y5) = _
   simp only [solY, lnazim, hc, hly, rho]
@@ -322,7 +322,8 @@ private theorem atn2_smul_pos {c a b : ℝ} (hc : 0 < c) :
     · have hcbneg : c * b < 0 := by
         have ht := mul_lt_mul_of_pos_left h2 hc
         rwa [mul_zero] at ht
-      rw [ite_eq_right (by linarith : ¬ (0:ℝ) < c * b), ite_eq_right (by linarith : ¬ (0:ℝ) < b),
+      rw [ite_eq_right (by linarith : ¬ (0 : ℝ) < c * b),
+        ite_eq_right (by linarith : ¬ (0 : ℝ) < b),
         ite_eq_left hcbneg, ite_eq_left (by linarith : b < 0),
         show (c * a) / (c * b) = a / b from by field_simp [hcbne (ne_of_lt h2)]]
     · subst h2
@@ -423,13 +424,13 @@ theorem comboG_hasDerivAt (e1 e2 e3 x4 x5 x6 : ℝ)
   rw [hcyc2, hcyc3]
   have hsq : ∀ D : ℝ, Real.sqrt (4 * 4 * D) = 4 * Real.sqrt D := by
     intro D
-    rw [show (4:ℝ) * 4 * D = 4^2 * D by ring,
-        Real.sqrt_mul (x := (4:ℝ)^2) (by norm_num) D, Real.sqrt_sq (by norm_num)]
+    rw [show (4 : ℝ) * 4 * D = 4^2 * D by ring,
+        Real.sqrt_mul (x := (4 : ℝ)^2) (by norm_num) D, Real.sqrt_sq (by norm_num)]
   rw [hsq]
   have hu4 : upsX 4 4 x4 = x4 * (16 - x4) := by unfold upsX; ring
   rw [hu4]
-  have hU4 : (0:ℝ) < x4 * (16 - x4) := by nlinarith
-  have h16 : (16:ℝ) - x4 ≠ 0 := by nlinarith
+  have hU4 : (0 : ℝ) < x4 * (16 - x4) := by nlinarith
+  have h16 : (16 : ℝ) - x4 ≠ 0 := by nlinarith
   have hpoly : 4 * (e1 * (x4 * (16 - x4))
       - e2 * deltaX5 4 4 4 x5 x6 x4
       - e3 * g4dDX6 4 4 4 x6 x4 x5) = num1 e1 e2 e3 x4 x5 x6 := by
@@ -524,7 +525,7 @@ theorem taumCombo_deriv_pos_y4 (a y1 y2 y3 y4 y5 y6 : ℝ)
   have hΔ : 0 < deltaX 4 4 4 (xrr y2 y3 y4) (xrr y1 y3 y5) (xrr y1 y2 y6) := by
     rw [delta_x_xrr_p22 y1 y2 y3 y4 y5 y6 (ne_of_gt hy1) (ne_of_gt hy2) (ne_of_gt hy3)]
     positivity
-  have h16 : 0 < (16:ℝ) - xrr y2 y3 y4 := by linarith [hx4.2]
+  have h16 : 0 < (16 : ℝ) - xrr y2 y3 y4 := by linarith [hx4.2]
   have hsqrt : 0 < Real.sqrt (deltaX 4 4 4 (xrr y2 y3 y4) (xrr y1 y3 y5) (xrr y1 y2 y6)) :=
     Real.sqrt_pos.mpr hΔ
   have hden : 0 < 2 * xrr y2 y3 y4 * (16 - xrr y2 y3 y4)
@@ -545,7 +546,7 @@ theorem taumCombo_deriv_pos_y5 (a y1 y2 y3 y4 y5 y6 : ℝ)
   have hhd := (taumCombo_hasDerivAt_y5 a y1 y2 y3 y4 y5 y6 hy1 hy2 hy3 hy5 hd hu5).deriv
   rw [hhd]
   have hx5 := (xrr_bounds_2_p22 y1 y3 y5 hy1 hy3 hy5).mp hu5
-  have h16 : 0 < (16:ℝ) - xrr y1 y3 y5 := by linarith [hx5.2]
+  have h16 : 0 < (16 : ℝ) - xrr y1 y3 y5 := by linarith [hx5.2]
   have hsqrt : 0 < Real.sqrt (deltaX 4 4 4 (xrr y1 y3 y5) (xrr y1 y2 y6) (xrr y2 y3 y4)) := by
     have hcyc : deltaX 4 4 4 (xrr y1 y3 y5) (xrr y1 y2 y6) (xrr y2 y3 y4)
         = deltaX 4 4 4 (xrr y2 y3 y4) (xrr y1 y3 y5) (xrr y1 y2 y6) := by
@@ -572,7 +573,7 @@ theorem dihY_swap23 (a b c d e f : ℝ) :
   have hd4 : deltaX4 (a * a) (c * c) (b * b) (d * d) (f * f) (e * e)
       = deltaX4 (a * a) (b * b) (c * c) (d * d) (e * e) (f * f) := by
     unfold deltaX4; ring
-  show Real.pi / 2 + atn2 _ _ = Real.pi / 2 + atn2 _ _
+  change Real.pi / 2 + atn2 _ _ = Real.pi / 2 + atn2 _ _
   rw [hd, hd4]
 
 /-- `taum` cyclic rotation (from the landed `taum_sym_cases2_p19`). -/
@@ -611,11 +612,11 @@ theorem upsX_pos_box (a b c : ℝ) (ha : 2 ≤ a) (ha' : a ≤ 2.52)
     (hb : 2 ≤ b) (hb' : b ≤ 2.52) (hc : 2 ≤ c) (hc' : c ≤ 2.52) :
     0 < upsX (a * a) (b * b) (c * c) := by
   unfold upsX
-  have hA : (4:ℝ) ≤ a * a ∧ a * a ≤ (2.52 * 2.52 : ℝ) :=
+  have hA : (4 : ℝ) ≤ a * a ∧ a * a ≤ (2.52 * 2.52 : ℝ) :=
     ⟨by nlinarith only [ha], by nlinarith only [ha, ha']⟩
-  have hB : (4:ℝ) ≤ b * b ∧ b * b ≤ (2.52 * 2.52 : ℝ) :=
+  have hB : (4 : ℝ) ≤ b * b ∧ b * b ≤ (2.52 * 2.52 : ℝ) :=
     ⟨by nlinarith only [hb], by nlinarith only [hb, hb']⟩
-  have hC : (4:ℝ) ≤ c * c ∧ c * c ≤ (2.52 * 2.52 : ℝ) :=
+  have hC : (4 : ℝ) ≤ c * c ∧ c * c ≤ (2.52 * 2.52 : ℝ) :=
     ⟨by nlinarith only [hc], by nlinarith only [hc, hc']⟩
   obtain ⟨hA1, hA2⟩ := hA
   obtain ⟨hB1, hB2⟩ := hB
@@ -625,8 +626,8 @@ theorem upsX_pos_box (a b c : ℝ) (ha : 2 ≤ a) (ha' : a ≤ 2.52)
       = (c * c) * (2 * (a * a) + 2 * (b * b) - (c * c)) - (a * a - b * b) ^ 2 := by
     ring
   have hAB : (a * a - b * b) ^ 2 ≤ (2.3504 : ℝ) ^ 2 := by nlinarith only [hA1, hA2, hB1, hB2]
-  have hS : (0:ℝ) < 2 * (a * a) + 2 * (b * b) - (c * c) := by linarith only [hA1, hB1, hC2]
-  have hPle : (4:ℝ) * (2 * (a * a) + 2 * (b * b) - (c * c))
+  have hS : (0 : ℝ) < 2 * (a * a) + 2 * (b * b) - (c * c) := by linarith only [hA1, hB1, hC2]
+  have hPle : (4 : ℝ) * (2 * (a * a) + 2 * (b * b) - (c * c))
       ≤ (c * c) * (2 * (a * a) + 2 * (b * b) - (c * c)) :=
     mul_le_mul_of_nonneg_right hC1 hS.le
   rw [hex]
@@ -634,21 +635,21 @@ theorem upsX_pos_box (a b c : ℝ) (ha : 2 ≤ a) (ha' : a ≤ 2.52)
 
 /-- `deltaY > 0` on the y-box `[2, 2.52]^6` (via the landed `deltaX ≥ 128`). -/
 theorem deltaY_pos_box {y1 y2 y3 y4 y5 y6 : ℝ}
-    (b1 : (2:ℝ) ≤ y1 ∧ y1 ≤ 2.52) (b2 : (2:ℝ) ≤ y2 ∧ y2 ≤ 2.52)
-    (b3 : (2:ℝ) ≤ y3 ∧ y3 ≤ 2.52) (b4 : (2:ℝ) ≤ y4 ∧ y4 ≤ 2.52)
-    (b5 : (2:ℝ) ≤ y5 ∧ y5 ≤ 2.52) (b6 : (2:ℝ) ≤ y6 ∧ y6 ≤ 2.52) :
+    (b1 : (2 : ℝ) ≤ y1 ∧ y1 ≤ 2.52) (b2 : (2 : ℝ) ≤ y2 ∧ y2 ≤ 2.52)
+    (b3 : (2 : ℝ) ≤ y3 ∧ y3 ≤ 2.52) (b4 : (2 : ℝ) ≤ y4 ∧ y4 ≤ 2.52)
+    (b5 : (2 : ℝ) ≤ y5 ∧ y5 ≤ 2.52) (b6 : (2 : ℝ) ≤ y6 ∧ y6 ≤ 2.52) :
     0 < deltaY y1 y2 y3 y4 y5 y6 := by
-  have q1 : (4:ℝ) ≤ y1 * y1 ∧ y1 * y1 ≤ 6.3504 := ⟨by nlinarith only [b1.1], by nlinarith only
+  have q1 : (4 : ℝ) ≤ y1 * y1 ∧ y1 * y1 ≤ 6.3504 := ⟨by nlinarith only [b1.1], by nlinarith only
     [b1.1, b1.2]⟩
-  have q2 : (4:ℝ) ≤ y2 * y2 ∧ y2 * y2 ≤ 6.3504 := ⟨by nlinarith only [b2.1], by nlinarith only
+  have q2 : (4 : ℝ) ≤ y2 * y2 ∧ y2 * y2 ≤ 6.3504 := ⟨by nlinarith only [b2.1], by nlinarith only
     [b2.1, b2.2]⟩
-  have q3 : (4:ℝ) ≤ y3 * y3 ∧ y3 * y3 ≤ 6.3504 := ⟨by nlinarith only [b3.1], by nlinarith only
+  have q3 : (4 : ℝ) ≤ y3 * y3 ∧ y3 * y3 ≤ 6.3504 := ⟨by nlinarith only [b3.1], by nlinarith only
     [b3.1, b3.2]⟩
-  have q4 : (4:ℝ) ≤ y4 * y4 ∧ y4 * y4 ≤ 6.3504 := ⟨by nlinarith only [b4.1], by nlinarith only
+  have q4 : (4 : ℝ) ≤ y4 * y4 ∧ y4 * y4 ≤ 6.3504 := ⟨by nlinarith only [b4.1], by nlinarith only
     [b4.1, b4.2]⟩
-  have q5 : (4:ℝ) ≤ y5 * y5 ∧ y5 * y5 ≤ 6.3504 := ⟨by nlinarith only [b5.1], by nlinarith only
+  have q5 : (4 : ℝ) ≤ y5 * y5 ∧ y5 * y5 ≤ 6.3504 := ⟨by nlinarith only [b5.1], by nlinarith only
     [b5.1, b5.2]⟩
-  have q6 : (4:ℝ) ≤ y6 * y6 ∧ y6 * y6 ≤ 6.3504 := ⟨by nlinarith only [b6.1], by nlinarith only
+  have q6 : (4 : ℝ) ≤ y6 * y6 ∧ y6 * y6 ≤ 6.3504 := ⟨by nlinarith only [b6.1], by nlinarith only
     [b6.1, b6.2]⟩
   have hx := Kepler.Nli.Slim.C549Bridge.deltaX_ge_128
     (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6)

@@ -22,7 +22,7 @@ bound ported from Flyspeck `tame/arc_properties.hl`, `tame/HRXEFDM.hl`, and
 section
 namespace Kepler.Text.TameLp
 
-open Kepler.Geom Kepler.Text.Fan Classical
+open Kepler.Geom Kepler.Text.Fan
 
 /-! ## 1. Certified Taylor Cosine Bounds and `arcLen` Inequalities -/
 
@@ -319,7 +319,7 @@ private theorem setSum_mono_pt {α : Type*} {s : Set α} {g h : α → ℝ}
   simp only [setSum, hs, dite_true]
   exact Finset.sum_le_sum fun y hy => hle y (hs.mem_toFinset.mp hy)
 
-private theorem setSum_image_injOn {α β : Type*} [DecidableEq β] {s : Set α} (hs : s.Finite)
+private theorem setSum_image_injOn {α β : Type*} {s : Set α} (hs : s.Finite)
     {φ : α → β} (hφ : Set.InjOn φ s) (g : β → ℝ) :
     setSum (φ '' s) g = setSum s (fun x => g (φ x)) := by
   have hfin : (φ '' s).Finite := hs.image φ
@@ -352,7 +352,7 @@ private theorem face_sum_snd_eq_fst {V : Set V3} {E : Set (Set V3)} (hfan : FAN 
     obtain ⟨y, hy, hyz⟩ := Finset.mem_image.mp (himg.symm ▸ hz)
     exact ⟨y, hy, hyz⟩
   · have hd : y ∈ dart1OfFan V E := dartsTl_coe ▸ H.face_subset_darts hx (hffe.mem_toFinset.mp hy)
-    show g y.2 = g (H.faceMap y).1
+    change g y.2 = g (H.faceMap y).1
     rw [faceMapTl_apply hd]; rfl
 
 private theorem face_fst_injOn {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
@@ -510,7 +510,7 @@ Flyspeck `list_hypermap-compiled.hl`, `tame_defs2.hl`, `ELLLNYZ.hl`, and `tame_l
 
 namespace Kepler.Text.TameLp
 
-open Kepler.Geom Kepler.Text.Fan Classical
+open Kepler.Geom Kepler.Text.Fan
 
 /-! ## 1. `hypermapOfList` Construction (`list_hypermap-compiled.hl`:152–517) -/
 
@@ -776,7 +776,7 @@ theorem fList_mem_darts {L : fgraph ℕ} (hn : (listOfDarts L).Nodup) {d : ℕ �
 theorem fList_prev_inverse {L : fgraph ℕ} (hn : (listOfDarts L).Nodup) {d : ℕ × ℕ}
     (hd : d ∈ listOfDarts L) : fList L (prevEl (findFaceDarts L d) d) = d := by
   have hdn := (dart_in_face L d).mpr hd
-  show nextEl (findFaceDarts L (prevEl (findFaceDarts L d) d)) (prevEl (findFaceDarts L d) d) = d
+  change nextEl (findFaceDarts L (prevEl (findFaceDarts L d) d)) (prevEl (findFaceDarts L d) d) = d
   rw [findFaceDarts_congr_of_mem hn hd (prevEl_mem_of_mem hdn)]
   exact nextEl_prevEl (findFaceDarts_nodup hn d) hdn
 
@@ -929,12 +929,14 @@ theorem la7_listPairs_reverse (l : List α) :
     have hB1 : (l.reverse.drop 1).length ≤ l.length - 1 := by rw [List.length_drop,
       List.length_reverse]
     have hB2 : (l.drop 1).length ≤ l.length - 1 := by rw [List.length_drop]
+    have hleft : l.length - 1 - (l.reverse.drop 1).length = 0 := by
+      rw [List.length_drop, List.length_reverse]
+      omega
     simp only [listPairs, la7RotOne, hzlp, List.getElem_zip, List.getElem_rotate,
       show (l.length - 1 + 1) % l.length = 0 by rw [show l.length - 1 + 1 = l.length by omega,
         Nat.mod_self],
       List.getElem_append_right hB1, List.getElem_append_right hB2,
-      show l.length - 1 - (l.reverse.drop 1).length = 0 by rw [List.length_drop,
-        List.length_reverse]; omega,
+      hleft,
       show l.length - 1 - (l.drop 1).length = 0 by rw [List.length_drop]; omega,
       Nat.sub_self, List.getElem_reverse, Nat.sub_zero, List.length_reverse, List.length_map,
       List.getElem_take, List.getElem_map]
@@ -952,7 +954,8 @@ theorem la7_idxOf_rotOne {l : List α} (hn : l.Nodup) {x : α} (hx : x ∈ l) :
   | nil => cases hx
   | cons y t =>
     have hyt : la7RotOne (y :: t) = t ++ [y] := by
-      show (y :: t).rotate 1 = t ++ [y]; rw [List.rotate_cons_succ, List.rotate_zero]
+      change (y :: t).rotate 1 = t ++ [y]
+      rw [List.rotate_cons_succ, List.rotate_zero]
     have hnd : y ∉ t := (List.nodup_cons.mp hn).1
     rw [hyt]
     rcases List.mem_cons.mp hx with rfl | hxt
@@ -1104,7 +1107,7 @@ theorem la7_findFace_reverse (L : fgraph ℕ) (hgood : GoodList L) (p1 p2 : ℕ)
   rw [List.find?_map]
   have hfc : L.find? ((fun l => decide ((p1, p2) ∈ listPairs l)) ∘ List.reverse) =
       L.find? (fun l => decide ((p2, p1) ∈ listPairs l)) :=
-    List.find?_congr rfl fun l _ =>
+    List.find?_congr fun l _ =>
       Bool.decide_congr (la7_mem_listPairs_reverse (l := l) (d := (p1, p2)))
   rw [hfc]
   cases hf : L.find? (fun l => decide ((p2, p1) ∈ listPairs l)) with
@@ -1124,10 +1127,9 @@ theorem la7_goodList_reverse (L : fgraph ℕ) (hgood : GoodList L) :
     induction L with
     | nil => exact List.Forall₂.nil
     | cons a t ih =>
-      exact List.Forall₂.cons
-        (by rw [Function.comp_apply, la7_listPairs_reverse]; exact (List.rotate_perm _ 1).trans
-          (List.reverse_perm _))
-        ih
+      refine List.Forall₂.cons ?_ ih
+      rw [Function.comp_apply, la7_listPairs_reverse]
+      exact (List.rotate_perm _ 1).trans (List.reverse_perm _)
   obtain ⟨hnd, hne, hswap⟩ := hgood
   exact ⟨hperm.nodup_iff.mpr (hnd.map_on fun _ _ _ _ h => eList_inj h),
     fun _ hl => by
@@ -1152,8 +1154,8 @@ theorem la7_faceMap_reverse (L : fgraph ℕ) (hgood : GoodList L) (d : ℕ × �
     fun _ _ _ _ h => eList_inj h
   have hmapnd : ((findFaceDarts L (d.1, d.2)).map sw).Nodup :=
     (findFaceDarts_nodup hgood.1 _).map_on hinj
-  show nextEl (findFaceDarts (L.map List.reverse) (d.2, d.1)) (d.2, d.1) = sw (prevEl (findFaceDarts
-    L d) d)
+  change nextEl (findFaceDarts (L.map List.reverse) (d.2, d.1)) (d.2, d.1) =
+    sw (prevEl (findFaceDarts L d) d)
   rw [la7_findFace_reverse L hgood d.2 d.1 (hgood.2.2 d hd),
     la7_nextEl_rotOne (List.nodup_reverse.mpr hmapnd),
     la7_nextEl_reverse hmapnd hmem, la7_prevEl_map hinj hFd]
@@ -1168,7 +1170,7 @@ theorem la7_nodeMap_reverse (L : fgraph ℕ) (hgood : GoodList L) (d : ℕ × �
     fun _ _ _ _ h => eList_inj h
   have hmapnd : ((findFaceDarts L (d.1, d.2)).map sw).Nodup :=
     (findFaceDarts_nodup hgood.1 _).map_on hinj
-  show eList (prevEl (findFaceDarts (L.map List.reverse) (d.2, d.1)) (d.2, d.1)) = nextEl
+  change eList (prevEl (findFaceDarts (L.map List.reverse) (d.2, d.1)) (d.2, d.1)) = nextEl
     (findFaceDarts L d) d
   rw [la7_findFace_reverse L hgood d.2 d.1 (hgood.2.2 d hd),
     la7_prevEl_rotOne (List.nodup_reverse.mpr hmapnd) (List.mem_reverse.mpr hmem),
@@ -1203,8 +1205,9 @@ theorem mem_darts_hypermapOfList_reverse (L : fgraph ℕ) (hgood : GoodList L)
     {d : ℕ × ℕ} (hd : d ∈ (hypermapOfList L hgood).darts) :
     eList d ∈ (hypermapOfList (L.map List.reverse) (la7_goodList_reverse L hgood)).darts := by
   have hdL : d ∈ listOfDarts L := List.mem_toFinset.mp hd
-  exact Finset.mem_coe.mp (by rw [darts_hypermapOfList_reverse L hgood, darts_hypermapOfList]; exact
-    hgood.2.2 d hdL)
+  apply Finset.mem_coe.mp
+  rw [darts_hypermapOfList_reverse L hgood, darts_hypermapOfList]
+  exact hgood.2.2 d hdL
 
 theorem faceMap_hypermapOfList_reverse (L : fgraph ℕ) (hgood : GoodList L)
     {d : ℕ × ℕ} (hd : d ∈ (hypermapOfList L hgood).darts) :

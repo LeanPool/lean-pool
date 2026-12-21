@@ -20,7 +20,6 @@ public import LeanPool.Kepler.Graphs.StaticPeel.TameFgraphBridge
 section
 namespace Kepler.Text.Tame.Static
 
-open Classical
 open Kepler.Text
 open Kepler.Assembly
 open Kepler.Graphs
@@ -73,9 +72,10 @@ theorem tamePlanarS7_to_staticFgraph {α : Type*} [DecidableEq α]
   have htameL := tameTightS7_fgraph_of_hypermap_s7 htp hadm hUniq hGN hiso
   refine ⟨L, hL, hUniq, hGN, hiso, hresL, htameL, fun face hface => ?_⟩
   obtain ⟨f, hbij, hcomm⟩ := hiso
-  have hlp_ne : listPairs face ≠ [] :=
-    List.length_pos_iff_ne_nil.mp (by rw [listPairs_length]; exact List.length_pos_iff_ne_nil.mpr
-      (hL.2.1 face hface))
+  have hlp_ne : listPairs face ≠ [] := by
+    apply List.length_pos_iff_ne_nil.mp
+    rw [listPairs_length]
+    exact List.length_pos_iff_ne_nil.mpr (hL.2.1 face hface)
   obtain ⟨d, hdlp⟩ := List.exists_mem_of_ne_nil _ hlp_ne
   obtain ⟨x, hx, hfx⟩ := hbij.2.2 ((mem_darts_HL_iff hL).mpr (rxMemListDarts.mpr ⟨face, hface,
     hdlp⟩))
@@ -93,7 +93,6 @@ end
 section
 namespace Kepler.Text.Tame.Static
 
-open Classical
 open Kepler.Text
 open Kepler.Assembly
 open Kepler.Graphs
@@ -146,7 +145,6 @@ end
 section
 namespace Kepler.Text.Tame.Static
 
-open Classical
 open Kepler.Text
 open Kepler.Assembly
 open Kepler.Graphs
@@ -210,10 +208,9 @@ theorem static_tame_classification_tri_quad {α : Type*} [DecidableEq α]
     (hW : ∀ L hL, AllUniq L → GoodListNodesStatic L hL → H.Iso (HL L hL) → Nonempty (AzimTauWitness
       L)) :
     ∃ (L : fgraph ℕ) (hL : GoodList L),
-      H.Iso (HL L hL) ∧ inIso L {a | a ∈ Kepler.Graphs.StaticCert.TriArchTree.triArchTree.toListAux
-        [] ++
-                                          Kepler.Graphs.StaticCert.QuadArchTree.quadArchTree.toListAux
-                                            []} := by
+      H.Iso (HL L hL) ∧ inIso L {a | a ∈
+        Kepler.Graphs.StaticCert.TriArchTree.triArchTree.toListAux [] ++
+        Kepler.Graphs.StaticCert.QuadArchTree.quadArchTree.toListAux []} := by
   by_cases hex4 : ∃ x ∈ H.darts, (H.face x).ncard = 4
   · obtain ⟨L, hL, hiso, a, ha, hLa⟩ := static_tame_classification_quad H htp hmax4 hex4 hW
     exact ⟨L, hL, hiso, a, List.mem_append_right _ ha, hLa⟩
@@ -232,7 +229,6 @@ end
 section
 namespace Kepler.Text.Tame.Static
 
-open Classical
 open Kepler.Text
 open Kepler.Assembly
 open Kepler.Graphs
@@ -282,7 +278,6 @@ end
 section
 namespace Kepler.Text.Tame.Static
 
-open Classical
 open Kepler.Text
 open Kepler.Assembly
 open Kepler.Graphs
@@ -331,7 +326,6 @@ end
 section
 namespace Kepler.Text.Tame.Static
 
-open Classical
 open Kepler.Text
 open Kepler.Assembly
 open Kepler.Graphs
@@ -359,8 +353,8 @@ theorem static_tame_classification_all_fgraph
       have hne6 : F.length ≠ 6 := fun h => hex6 ⟨F, hF, h⟩
       omega
     by_cases hex5 : ∃ F ∈ L, F.length = 5
-    · obtain ⟨a, ha, hLa⟩ := static_tame_classification_pent_fgraph hUniq hGN hRest htame hmax5 hex5
-      W
+    · obtain ⟨a, ha, hLa⟩ :=
+        static_tame_classification_pent_fgraph hUniq hGN hRest htame hmax5 hex5 W
       exact ⟨a, List.mem_append_left _ (List.mem_append_right _ ha), hLa⟩
     · have hmax4 : ∀ F ∈ L, F.length ≤ 4 := by
         intro F hF
@@ -368,8 +362,8 @@ theorem static_tame_classification_all_fgraph
         have hne5 : F.length ≠ 5 := fun h => hex5 ⟨F, hF, h⟩
         omega
       by_cases hex4 : ∃ F ∈ L, F.length = 4
-      · obtain ⟨a, ha, hLa⟩ := static_tame_classification_quad_fgraph hUniq hGN hRest htame hmax4
-        hex4 W
+      · obtain ⟨a, ha, hLa⟩ :=
+          static_tame_classification_quad_fgraph hUniq hGN hRest htame hmax4 hex4 W
         exact ⟨a, List.mem_append_left _ (List.mem_append_left _ (List.mem_append_right _ ha)), hLa⟩
       · have hmax3 : ∀ F ∈ L, F.length ≤ 3 := by
           intro F hF

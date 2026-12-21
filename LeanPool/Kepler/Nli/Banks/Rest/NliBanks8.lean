@@ -113,7 +113,7 @@ theorem nb12_artanh_ge {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) :
       (Set.Icc 0 s) :=
     ((nb12_continuousOn_logRatio hs1).sub continuous_id.continuousOn).sub
       ((continuous_pow 3).div_const 3).continuousOn
-  have hdiff : ∀ u ∈ Set.Ioo (0:ℝ) s,
+  have hdiff : ∀ u ∈ Set.Ioo (0 : ℝ) s,
       HasDerivAt (fun u : ℝ => Real.log ((1 + u) / (1 - u)) / 2 - u - u ^ 3 / 3)
         (u ^ 4 / (1 - u ^ 2)) u := by
     intro u hu
@@ -121,7 +121,7 @@ theorem nb12_artanh_ge {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) :
     have h3 : HasDerivAt (fun y : ℝ => y ^ 3 / 3) (u ^ 2) u := by
       have := (hasDerivAt_pow 3 u).div_const 3
       simpa [pow_succ] using this
-    have := ((nb12_hasDerivAt_artanh (ne_of_lt hu1) (ne_of_gt (by linarith [hu.1] : (-1:ℝ) <
+    have := ((nb12_hasDerivAt_artanh (ne_of_lt hu1) (ne_of_gt (by linarith [hu.1] : (-1 : ℝ) <
       u))).sub
       (hasDerivAt_id u)).sub h3
     refine this.congr_deriv ?_
@@ -137,10 +137,10 @@ theorem nb12_artanh_ge {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) :
       exact (hdiff u hu).differentiableAt.differentiableWithinAt
     · intro u hu
       rw [interior_Icc] at hu
-      have hu0 : (0:ℝ) < u := hu.1
+      have hu0 : (0 : ℝ) < u := hu.1
       have hu1 : u < 1 := lt_trans hu.2 hs1
       rw [(hdiff u hu).deriv]
-      have hd : (0:ℝ) < 1 - u ^ 2 := by nlinarith
+      have hd : (0 : ℝ) < 1 - u ^ 2 := by nlinarith
       positivity
   have h0 : (fun u : ℝ => Real.log ((1 + u) / (1 - u)) / 2 - u - u ^ 3 / 3) 0 = 0 := by
     norm_num
@@ -160,7 +160,7 @@ theorem nb12_artanh_le {s : ℝ} (hs : 0 ≤ s) (hs2 : s ≤ 1 / 2) :
     ((continuous_id.continuousOn.add ((continuous_pow 3).div_const 3).continuousOn).add
       (((continuous_pow 5).const_mul 4).div_const 15).continuousOn).sub
       (nb12_continuousOn_logRatio hs1)
-  have hdiff : ∀ u ∈ Set.Ioo (0:ℝ) s,
+  have hdiff : ∀ u ∈ Set.Ioo (0 : ℝ) s,
       HasDerivAt
         (fun u : ℝ => u + u ^ 3 / 3 + 4 * u ^ 5 / 15 - Real.log ((1 + u) / (1 - u)) / 2)
         (u ^ 4 * (1 - 4 * u ^ 2) / (3 * (1 - u ^ 2))) u := by
@@ -175,7 +175,7 @@ theorem nb12_artanh_le {s : ℝ} (hs : 0 ≤ s) (hs2 : s ≤ 1 / 2) :
       push_cast
       ring
     have := ((hasDerivAt_id u).add h3).add h5 |>.sub
-      (nb12_hasDerivAt_artanh (ne_of_lt hu1) (ne_of_gt (by linarith [hu.1] : (-1:ℝ) < u)))
+      (nb12_hasDerivAt_artanh (ne_of_lt hu1) (ne_of_gt (by linarith [hu.1] : (-1 : ℝ) < u)))
     refine this.congr_deriv ?_
     have hu2 : (1 : ℝ) - u ^ 2 ≠ 0 := by
       intro hh; nlinarith [hu.1, hu1]
@@ -190,14 +190,14 @@ theorem nb12_artanh_le {s : ℝ} (hs : 0 ≤ s) (hs2 : s ≤ 1 / 2) :
       exact (hdiff u hu).differentiableAt.differentiableWithinAt
     · intro u hu
       rw [interior_Icc] at hu
-      have hu0 : (0:ℝ) < u := hu.1
+      have hu0 : (0 : ℝ) < u := hu.1
       have hu1 : u < 1 := lt_trans hu.2 hs1
       have hus : u ≤ 1 / 2 := le_trans (le_of_lt hu.2) hs2
       rw [(hdiff u hu).deriv]
-      have hd : (0:ℝ) < 1 - u ^ 2 := by nlinarith
-      have hnum : (0:ℝ) ≤ u ^ 4 * (1 - 4 * u ^ 2) := by
+      have hd : (0 : ℝ) < 1 - u ^ 2 := by nlinarith
+      have hnum : (0 : ℝ) ≤ u ^ 4 * (1 - 4 * u ^ 2) := by
         have h1 : 0 ≤ 1 - 4 * u ^ 2 := by nlinarith
-        have h2 : (0:ℝ) ≤ u ^ 4 := by positivity
+        have h2 : (0 : ℝ) ≤ u ^ 4 := by positivity
         exact mul_nonneg h2 h1
       exact div_nonneg hnum (by positivity)
   have h0 : (fun u : ℝ => u + u ^ 3 / 3 + 4 * u ^ 5 / 15 -
@@ -211,7 +211,7 @@ theorem nb12_artanh_le {s : ℝ} (hs : 0 ≤ s) (hs2 : s ≤ 1 / 2) :
 /-- `matan` on the positive branch, quadratic two-sided bracket. -/
 theorem nb12_matan_pos_bracket {t : ℝ} (ht : 0 < t) :
     1 - t / 3 ≤ matan t ∧ matan t ≤ 1 - t / 3 + t ^ 2 / 5 := by
-  have hs : (0:ℝ) < Real.sqrt t := Real.sqrt_pos.mpr ht
+  have hs : (0 : ℝ) < Real.sqrt t := Real.sqrt_pos.mpr ht
   have hs2 : Real.sqrt t ^ 2 = t := Real.sq_sqrt ht.le
   have hs5 : (Real.sqrt t) ^ 5 = Real.sqrt t * t ^ 2 := by
     calc (Real.sqrt t) ^ 5 = Real.sqrt t * (Real.sqrt t ^ 2) ^ 2 := by ring
@@ -237,8 +237,8 @@ theorem nb12_matan_pos_bracket {t : ℝ} (ht : 0 < t) :
 /-- `matan` on the negative branch, quadratic two-sided bracket (`|t| ≤ 1/4`). -/
 theorem nb12_matan_neg_bracket {t : ℝ} (ht : t < 0) (ht4 : -(1 / 4) ≤ t) :
     1 - t / 3 ≤ matan t ∧ matan t ≤ 1 - t / 3 + 4 * t ^ 2 / 15 := by
-  have hpos : (0:ℝ) < -t := by linarith
-  have hs : (0:ℝ) < Real.sqrt (-t) := Real.sqrt_pos.mpr hpos
+  have hpos : (0 : ℝ) < -t := by linarith
+  have hs : (0 : ℝ) < Real.sqrt (-t) := Real.sqrt_pos.mpr hpos
   have hs2 : Real.sqrt (-t) ^ 2 = -t := Real.sq_sqrt hpos.le
   have hsle : Real.sqrt (-t) ≤ 1 / 2 := by
     have h1 : -t ≤ (1 / 2 : ℝ) ^ 2 := by nlinarith
@@ -283,7 +283,7 @@ theorem nb12_matan_bracket {t : ℝ} (ht : -(1 / 4) ≤ t) (ht' : t ≤ 1 / 4) :
     |matan t - (1 - t / 3)| ≤ 4 * t ^ 2 / 15 := by
   rcases lt_trichotomy t 0 with h | h | h
   · obtain ⟨h1, h2⟩ := nb12_matan_neg_bracket h ht
-    have ht2 : (0:ℝ) < t ^ 2 := by nlinarith
+    have ht2 : (0 : ℝ) < t ^ 2 := by nlinarith
     rw [abs_le]
     constructor <;> nlinarith
   · subst h
@@ -291,7 +291,7 @@ theorem nb12_matan_bracket {t : ℝ} (ht : -(1 / 4) ≤ t) (ht' : t ≤ 1 / 4) :
     simp only [↓reduceIte]
     norm_num
   · obtain ⟨h1, h2⟩ := nb12_matan_pos_bracket h
-    have ht2 : (0:ℝ) < t ^ 2 := by nlinarith
+    have ht2 : (0 : ℝ) < t ^ 2 := by nlinarith
     have h5 : t ^ 2 / 5 ≤ 4 * t ^ 2 / 15 := by nlinarith
     rw [abs_le]
     constructor <;> nlinarith
@@ -329,7 +329,7 @@ theorem nb13_hasDerivAt_matan_zero : HasDerivAt matan (-(1 / 3)) 0 := by
   refine squeeze_zero' (g := fun y : ℝ => 4 * |y| / 15)
     (Filter.Eventually.of_forall (fun y => by positivity)) ?_ ?_
   · filter_upwards [self_mem_nhdsWithin,
-      nhdsWithin_le_nhds (Metric.ball_mem_nhds (0:ℝ) (by norm_num : (0:ℝ) < 1 / 4))]
+      nhdsWithin_le_nhds (Metric.ball_mem_nhds (0 : ℝ) (by norm_num : (0 : ℝ) < 1 / 4))]
       with y hyne hyball
     have hyabs : |y| < 1 / 4 := by
       have h := Metric.mem_ball.mp hyball
@@ -338,15 +338,15 @@ theorem nb13_hasDerivAt_matan_zero : HasDerivAt matan (-(1 / 3)) 0 := by
     have hb := nb12_matan_bracket h1.le h2.le
     rw [slope_def_field, hval, sub_zero]
     have hy' : y ≠ 0 := hyne
-    have hden : (0:ℝ) < |y| := abs_pos.mpr hy'
+    have hden : (0 : ℝ) < |y| := abs_pos.mpr hy'
     rw [show (matan y - 1) / y - (-(1 / 3)) = (matan y - (1 - y / 3)) / y by
       field_simp; ring]
     rw [Real.norm_eq_abs, abs_div, div_le_iff₀ hden]
     calc |matan y - (1 - y / 3)| ≤ 4 * y ^ 2 / 15 := hb
       _ = 4 * |y| / 15 * |y| := by rw [← sq_abs]; ring
   · have hc : Continuous fun y : ℝ => 4 * |y| / 15 := by fun_prop
-    have ht := hc.tendsto (0:ℝ)
-    have h0 : (4 * |(0:ℝ)| / 15) = 0 := by norm_num
+    have ht := hc.tendsto (0 : ℝ)
+    have h0 : (4 * |(0 : ℝ)| / 15) = 0 := by norm_num
     rw [h0] at ht
     exact ht.mono_left nhdsWithin_le_nhds
 
@@ -404,7 +404,7 @@ theorem nb13_neg_deriv_alg {s u : ℝ} (hs : s ≠ 0) (hs2 : s ^ 2 = -u) (hs1 : 
 pole at `t = -1`). -/
 theorem nb13_hasDerivAt_matan_neg {t : ℝ} (ht : t < 0) (ht1 : -1 < t) :
     HasDerivAt matan (matanDerivNeg t) t := by
-  have hpos : (0:ℝ) < -t := by linarith
+  have hpos : (0 : ℝ) < -t := by linarith
   have hs : Real.sqrt (-t) ≠ 0 := Real.sqrt_ne_zero'.mpr hpos
   have hs1 : Real.sqrt (-t) ≠ 1 := by
     intro h
@@ -415,7 +415,7 @@ theorem nb13_hasDerivAt_matan_neg {t : ℝ} (ht : t < 0) (ht1 : -1 < t) :
     have h := HasDerivAt.comp (h := fun u : ℝ => -u) (x := t)
       (Real.hasDerivAt_sqrt (ne_of_gt hpos)) (hasDerivAt_id t).neg
     refine h.congr_deriv ?_
-    show 1 / (2 * Real.sqrt (-t)) * (-1) = -(1 / (2 * Real.sqrt (-t)))
+    change 1 / (2 * Real.sqrt (-t)) * (-1) = -(1 / (2 * Real.sqrt (-t)))
     ring
   have hq : HasDerivAt (fun u : ℝ => (1 + Real.sqrt (-u)) / (1 - Real.sqrt (-u)))
       (-(1 / (Real.sqrt (-t) * (1 - Real.sqrt (-t)) ^ 2))) t := by
@@ -521,8 +521,8 @@ theorem nb13_continuousAt_matan {t : ℝ} (ht : -1 < t) : ContinuousAt matan t :
       refine ContinuousAt.div (f := fun u : ℝ => Real.log ((1 + Real.sqrt (-u)) / (1 - Real.sqrt
         (-u))))
         (g := fun u : ℝ => 2 * Real.sqrt (-u)) ?_ ?_ ?_
-      · refine ContinuousAt.log (f := fun u : ℝ => (1 + Real.sqrt (-u)) / (1 - Real.sqrt (-u))) ?_
-        ?_
+      · refine ContinuousAt.log
+          (f := fun u : ℝ => (1 + Real.sqrt (-u)) / (1 - Real.sqrt (-u))) ?_ ?_
         · refine ContinuousAt.div (f := fun u : ℝ => 1 + Real.sqrt (-u))
             (g := fun u : ℝ => 1 - Real.sqrt (-u)) ?_ ?_ ?_
           · exact hff.const_add 1
@@ -534,14 +534,14 @@ theorem nb13_continuousAt_matan {t : ℝ} (ht : -1 < t) : ContinuousAt matan t :
           · linarith [Real.sqrt_nonneg (-t)]
           · linarith [hs1]
       · exact hff.const_mul 2
-      · exact mul_ne_zero two_ne_zero (Real.sqrt_ne_zero'.mpr (by linarith : (0:ℝ) < -t))
+      · exact mul_ne_zero two_ne_zero (Real.sqrt_ne_zero'.mpr (by linarith : (0 : ℝ) < -t))
     exact ContinuousAt.congr hc hev.symm
   · subst h
     have hval : matan 0 = 1 := by unfold matan; simp only [↓reduceIte]
     rw [ContinuousAt, hval, tendsto_iff_norm_sub_tendsto_zero]
     refine squeeze_zero' (g := fun y : ℝ => |y|)
       (Filter.Eventually.of_forall (fun y => by positivity)) ?_ ?_
-    · filter_upwards [(Metric.ball_mem_nhds (0:ℝ) (by norm_num : (0:ℝ) < 1 / 4))] with y hyball
+    · filter_upwards [(Metric.ball_mem_nhds (0 : ℝ) (by norm_num : (0 : ℝ) < 1 / 4))] with y hyball
       have hyabs : |y| < 1 / 4 := by
         have h := Metric.mem_ball.mp hyball
         simpa [Real.dist_eq, sub_zero] using h
@@ -557,7 +557,7 @@ theorem nb13_continuousAt_matan {t : ℝ} (ht : -1 < t) : ContinuousAt matan t :
             have h4 : |y| ≤ 1 / 4 := le_of_lt hyabs
             nlinarith [abs_nonneg y]
     · have hc : Continuous fun y : ℝ => |y| := by fun_prop
-      have ht2 := hc.tendsto (0:ℝ)
+      have ht2 := hc.tendsto (0 : ℝ)
       simpa using ht2
   · have hev : matan =ᶠ[𝓝 t]
         (fun u : ℝ => Real.arctan (Real.sqrt u) / Real.sqrt u) := by
@@ -598,16 +598,16 @@ open Kepler.NliBanks7
 
 /-- `gckbP > 0` on `x1 ∈ [6.06883225, 7.02674064]`, `x2 … x6 ∈ [4, 8]`. -/
 theorem gckbP_pos (x1 x2 x3 x4 x5 x6 : ℝ)
-    (h1l : (6.06883225:ℝ) ≤ x1) (h1h : x1 ≤ 7.02674064)
-    (h2 : (4:ℝ) ≤ x2) (h2h : x2 ≤ 8) (h3 : (4:ℝ) ≤ x3) (h3h : x3 ≤ 8)
-    (h4 : (4:ℝ) ≤ x4) (h4h : x4 ≤ 8) (h5 : (4:ℝ) ≤ x5) (h5h : x5 ≤ 8)
-    (h6 : (4:ℝ) ≤ x6) (h6h : x6 ≤ 8) :
-    (0:ℝ) < gckbP x1 x2 x3 x4 x5 x6 := by
+    (h1l : (6.06883225 : ℝ) ≤ x1) (h1h : x1 ≤ 7.02674064)
+    (h2 : (4 : ℝ) ≤ x2) (h2h : x2 ≤ 8) (h3 : (4 : ℝ) ≤ x3) (h3h : x3 ≤ 8)
+    (h4 : (4 : ℝ) ≤ x4) (h4h : x4 ≤ 8) (h5 : (4 : ℝ) ≤ x5) (h5h : x5 ≤ 8)
+    (h6 : (4 : ℝ) ≤ x6) (h6h : x6 ≤ 8) :
+    (0 : ℝ) < gckbP x1 x2 x3 x4 x5 x6 := by
   let c (b : Bool) : ℝ := if b then 4 else 8
-  have hc_lo : ∀ b : Bool, (4:ℝ) ≤ c b := fun b => by cases b <;> norm_num [c]
-  have hc_hi : ∀ b : Bool, c b ≤ (8:ℝ) := fun b => by cases b <;> norm_num [c]
+  have hc_lo : ∀ b : Bool, (4 : ℝ) ≤ c b := fun b => by cases b <;> norm_num [c]
+  have hc_hi : ∀ b : Bool, c b ≤ (8 : ℝ) := fun b => by cases b <;> norm_num [c]
   have hlines : ∀ b2 b3 b4 b5 b6 : Bool,
-      (0:ℝ) < gckbP x1 (c b2) (c b3) (c b4) (c b5) (c b6) := by
+      (0 : ℝ) < gckbP x1 (c b2) (c b3) (c b4) (c b5) (c b6) := by
     intro b2 b3 b4 b5 b6
     cases b2 <;> cases b3 <;> cases b4 <;> cases b5 <;> cases b6 <;> dsimp only [c] <;>
       first
@@ -627,22 +627,22 @@ theorem gckbP_pos (x1 x2 x3 x4 x5 x6 : ℝ)
       | exact line_88484 x1 h1l h1h | exact line_88488 x1 h1l h1h
       | exact line_88844 x1 h1l h1h | exact line_88848 x1 h1l h1h
       | exact line_88884 x1 h1l h1h | exact line_88888 x1 h1l h1h
-  have p6 : ∀ b2 b3 b4 b5 : Bool, (0:ℝ) < gckbP x1 (c b2) (c b3) (c b4) (c b5) x6 :=
+  have p6 : ∀ b2 b3 b4 b5 : Bool, (0 : ℝ) < gckbP x1 (c b2) (c b3) (c b4) (c b5) x6 :=
     fun b2 b3 b4 b5 => lt_of_lt_of_le (lt_min (hlines b2 b3 b4 b5 true) (hlines b2 b3 b4 b5 false))
       (P_concave_6 x1 (c b2) (c b3) (c b4) (c b5) h1l h1h (hc_lo b2) (hc_hi b2)
         (hc_lo b3) (hc_hi b3) (hc_lo b4) (hc_hi b4) (hc_lo b5) (hc_hi b5)
         4 8 x6 (by norm_num) (by norm_num) (by norm_num) (by norm_num) h6 h6h)
-  have p5 : ∀ b2 b3 b4 : Bool, (0:ℝ) < gckbP x1 (c b2) (c b3) (c b4) x5 x6 :=
+  have p5 : ∀ b2 b3 b4 : Bool, (0 : ℝ) < gckbP x1 (c b2) (c b3) (c b4) x5 x6 :=
     fun b2 b3 b4 => lt_of_lt_of_le (lt_min (p6 b2 b3 b4 true) (p6 b2 b3 b4 false))
       (P_concave_5 x1 (c b2) (c b3) (c b4) x6 h1l h1h (hc_lo b2) (hc_hi b2)
         (hc_lo b3) (hc_hi b3) (hc_lo b4) (hc_hi b4) h6 h6h
         4 8 x5 (by norm_num) (by norm_num) (by norm_num) (by norm_num) h5 h5h)
-  have p4 : ∀ b2 b3 : Bool, (0:ℝ) < gckbP x1 (c b2) (c b3) x4 x5 x6 :=
+  have p4 : ∀ b2 b3 : Bool, (0 : ℝ) < gckbP x1 (c b2) (c b3) x4 x5 x6 :=
     fun b2 b3 => lt_of_lt_of_le (lt_min (p5 b2 b3 true) (p5 b2 b3 false))
       (P_concave_4 x1 (c b2) (c b3) x5 x6 h1l h1h (hc_lo b2) (hc_hi b2)
         (hc_lo b3) (hc_hi b3) h5 h5h h6 h6h
         4 8 x4 (by norm_num) (by norm_num) (by norm_num) (by norm_num) h4 h4h)
-  have p3 : ∀ b2 : Bool, (0:ℝ) < gckbP x1 (c b2) x3 x4 x5 x6 :=
+  have p3 : ∀ b2 : Bool, (0 : ℝ) < gckbP x1 (c b2) x3 x4 x5 x6 :=
     fun b2 => lt_of_lt_of_le (lt_min (p4 b2 true) (p4 b2 false))
       (P_concave_3 x1 (c b2) x4 x5 x6 h1l h1h (hc_lo b2) (hc_hi b2)
         h4 h4h h5 h5h h6 h6h
@@ -656,11 +656,11 @@ theorem gckbP_pos (x1 x2 x3 x4 x5 x6 : ℝ)
 theorem dihXf_gt_pi_div_two {x1 x2 x3 x4 x5 x6 : ℝ} (h1 : 0 < x1)
     (hd : 0 < deltaX x1 x2 x3 x4 x5 x6) (h4 : deltaX4 x1 x2 x3 x4 x5 x6 < 0) :
     Real.pi / 2 < dihXf x1 x2 x3 x4 x5 x6 := by
-  have hX : (0:ℝ) < Real.sqrt (4 * x1 * deltaX x1 x2 x3 x4 x5 x6) :=
+  have hX : (0 : ℝ) < Real.sqrt (4 * x1 * deltaX x1 x2 x3 x4 x5 x6) :=
     Real.sqrt_pos.mpr (by positivity)
-  have hY : (0:ℝ) < -(deltaX4 x1 x2 x3 x4 x5 x6) := by linarith
+  have hY : (0 : ℝ) < -(deltaX4 x1 x2 x3 x4 x5 x6) := by linarith
   unfold dihXf
-  have hpos : (0:ℝ) < atn2 (Real.sqrt (4 * x1 * deltaX x1 x2 x3 x4 x5 x6))
+  have hpos : (0 : ℝ) < atn2 (Real.sqrt (4 * x1 * deltaX x1 x2 x3 x4 x5 x6))
       (-(deltaX4 x1 x2 x3 x4 x5 x6)) := by
     rw [atn2]
     split_ifs with hc
@@ -674,14 +674,14 @@ theorem dihXf_ge_pi_div_four {x1 x2 x3 x4 x5 x6 : ℝ} (h1 : 0 < x1)
     (hd : 0 < deltaX x1 x2 x3 x4 x5 x6) (h4 : 0 ≤ deltaX4 x1 x2 x3 x4 x5 x6)
     (hle : deltaX4 x1 x2 x3 x4 x5 x6 ≤ Real.sqrt (4 * x1 * deltaX x1 x2 x3 x4 x5 x6)) :
     Real.pi / 4 ≤ dihXf x1 x2 x3 x4 x5 x6 := by
-  have hX : (0:ℝ) < Real.sqrt (4 * x1 * deltaX x1 x2 x3 x4 x5 x6) :=
+  have hX : (0 : ℝ) < Real.sqrt (4 * x1 * deltaX x1 x2 x3 x4 x5 x6) :=
     Real.sqrt_pos.mpr (by positivity)
   unfold dihXf
   have hlow : -(Real.pi / 4) ≤ atn2 (Real.sqrt (4 * x1 * deltaX x1 x2 x3 x4 x5 x6))
       (-(deltaX4 x1 x2 x3 x4 x5 x6)) := by
     rw [atn2]
     split_ifs with hc hY0 hYneg
-    · have harg : (-(1:ℝ)) ≤ (-(deltaX4 x1 x2 x3 x4 x5 x6)) /
+    · have harg : (-(1 : ℝ)) ≤ (-(deltaX4 x1 x2 x3 x4 x5 x6)) /
           Real.sqrt (4 * x1 * deltaX x1 x2 x3 x4 x5 x6) := by
         have h2 : deltaX4 x1 x2 x3 x4 x5 x6 /
             Real.sqrt (4 * x1 * deltaX x1 x2 x3 x4 x5 x6) ≤ 1 := by
@@ -709,9 +709,9 @@ theorem dihXf_eq_arctan {x1 x2 x3 x4 x5 x6 : ℝ} (h1 : 0 < x1)
     (hlt : Real.sqrt (4 * x1 * deltaX x1 x2 x3 x4 x5 x6) < deltaX4 x1 x2 x3 x4 x5 x6) :
     dihXf x1 x2 x3 x4 x5 x6 =
       Real.arctan (Real.sqrt (4 * x1 * deltaX x1 x2 x3 x4 x5 x6) / deltaX4 x1 x2 x3 x4 x5 x6) := by
-  have hX : (0:ℝ) < Real.sqrt (4 * x1 * deltaX x1 x2 x3 x4 x5 x6) :=
+  have hX : (0 : ℝ) < Real.sqrt (4 * x1 * deltaX x1 x2 x3 x4 x5 x6) :=
     Real.sqrt_pos.mpr (by positivity)
-  have hA : (0:ℝ) < deltaX4 x1 x2 x3 x4 x5 x6 := by linarith
+  have hA : (0 : ℝ) < deltaX4 x1 x2 x3 x4 x5 x6 := by linarith
   unfold dihXf
   rw [atn2]
   split_ifs with hc1 hc2 hc3
@@ -729,48 +729,48 @@ theorem dihXf_eq_arctan {x1 x2 x3 x4 x5 x6 : ℝ} (h1 : 0 < x1)
 /-- W3-3: `nliRestGCKBQEA` (`dihY > 0.606` on `[2hmin,2hplus]×[2,√8]⁵`). -/
 theorem nliRestGCKBQEA : bank_GCKBQEA := by
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
-  have hm : (1.23175:ℝ) ≤ hminus := hminus_ge_123175
-  have hx1l : (6.06883225:ℝ) ≤ y1*y1 := by
-    have h2 : (2*1.23175:ℝ) ≤ y1 := by linarith
+  have hm : (1.23175 : ℝ) ≤ hminus := hminus_ge_123175
+  have hx1l : (6.06883225 : ℝ) ≤ y1*y1 := by
+    have h2 : (2*1.23175 : ℝ) ≤ y1 := by linarith
     nlinarith [sq_nonneg (y1 - 2*1.23175)]
   have hx1h : y1*y1 ≤ 7.02674064 := sq_le_hplus y1 (by linarith [mi_hminus_prop.1, h1l]) h1h
-  have hx2l : (4:ℝ) ≤ y2*y2 := sq_ge_4 y2 h2l
+  have hx2l : (4 : ℝ) ≤ y2*y2 := sq_ge_4 y2 h2l
   have hx2h : y2*y2 ≤ 8 := sq_le_8 y2 (by linarith) h2h
-  have hx3l : (4:ℝ) ≤ y3*y3 := sq_ge_4 y3 h3l
+  have hx3l : (4 : ℝ) ≤ y3*y3 := sq_ge_4 y3 h3l
   have hx3h : y3*y3 ≤ 8 := sq_le_8 y3 (by linarith) h3h
-  have hx4l : (4:ℝ) ≤ y4*y4 := sq_ge_4 y4 h4l
+  have hx4l : (4 : ℝ) ≤ y4*y4 := sq_ge_4 y4 h4l
   have hx4h : y4*y4 ≤ 8 := sq_le_8 y4 (by linarith) h4h
-  have hx5l : (4:ℝ) ≤ y5*y5 := sq_ge_4 y5 h5l
+  have hx5l : (4 : ℝ) ≤ y5*y5 := sq_ge_4 y5 h5l
   have hx5h : y5*y5 ≤ 8 := sq_le_8 y5 (by linarith) h5h
-  have hx6l : (4:ℝ) ≤ y6*y6 := sq_ge_4 y6 h6l
+  have hx6l : (4 : ℝ) ≤ y6*y6 := sq_ge_4 y6 h6l
   have hx6h : y6*y6 ≤ 8 := sq_le_8 y6 (by linarith) h6h
-  have hΔ : (50:ℝ) ≤ deltaX (y1*y1) (y2*y2) (y3*y3) (y4*y4) (y5*y5) (y6*y6) :=
+  have hΔ : (50 : ℝ) ≤ deltaX (y1*y1) (y2*y2) (y3*y3) (y4*y4) (y5*y5) (y6*y6) :=
     Kepler.NliBanks5.dX_box_ge_wide _ _ _ _ _ _ (by linarith) hx1h hx2l hx2h hx3l hx3h
       hx4l hx4h hx5l hx5h hx6l hx6h
-  have hP : (0:ℝ) < gckbP (y1*y1) (y2*y2) (y3*y3) (y4*y4) (y5*y5) (y6*y6) :=
+  have hP : (0 : ℝ) < gckbP (y1*y1) (y2*y2) (y3*y3) (y4*y4) (y5*y5) (y6*y6) :=
     gckbP_pos _ _ _ _ _ _ hx1l hx1h hx2l hx2h hx3l hx3h hx4l hx4h hx5l hx5h hx6l hx6h
   set X := Real.sqrt (4 * (y1*y1) * deltaX (y1*y1) (y2*y2) (y3*y3) (y4*y4) (y5*y5) (y6*y6))
   have hXsq : X^2 = 4 * (y1*y1) * deltaX (y1*y1) (y2*y2) (y3*y3) (y4*y4) (y5*y5) (y6*y6) :=
     Real.sq_sqrt (by positivity)
-  have hXpos : (0:ℝ) < X := Real.sqrt_pos.mpr (by positivity)
-  have hP' : (0.6936:ℝ)^2 * (deltaX4 (y1*y1) (y2*y2) (y3*y3) (y4*y4) (y5*y5) (y6*y6))^2
+  have hXpos : (0 : ℝ) < X := Real.sqrt_pos.mpr (by positivity)
+  have hP' : (0.6936 : ℝ)^2 * (deltaX4 (y1*y1) (y2*y2) (y3*y3) (y4*y4) (y5*y5) (y6*y6))^2
       < 4 * (y1*y1) * deltaX (y1*y1) (y2*y2) (y3*y3) (y4*y4) (y5*y5) (y6*y6) := by
     have := hP
     unfold gckbP at this
     linarith
-  have hlt : (0.6936:ℝ) * |deltaX4 (y1*y1) (y2*y2) (y3*y3) (y4*y4) (y5*y5) (y6*y6)| < X := by
-    have hsq : ((0.6936:ℝ) * |deltaX4 (y1*y1) (y2*y2) (y3*y3) (y4*y4) (y5*y5) (y6*y6)|)^2 < X^2 :=
+  have hlt : (0.6936 : ℝ) * |deltaX4 (y1*y1) (y2*y2) (y3*y3) (y4*y4) (y5*y5) (y6*y6)| < X := by
+    have hsq : ((0.6936 : ℝ) * |deltaX4 (y1*y1) (y2*y2) (y3*y3) (y4*y4) (y5*y5) (y6*y6)|)^2 < X^2 :=
       by
       rw [hXsq]
-      have e : ((0.6936:ℝ) * |deltaX4 (y1*y1) (y2*y2) (y3*y3) (y4*y4) (y5*y5) (y6*y6)|)^2
-          = (0.6936:ℝ)^2 * (deltaX4 (y1*y1) (y2*y2) (y3*y3) (y4*y4) (y5*y5) (y6*y6))^2 := by
+      have e : ((0.6936 : ℝ) * |deltaX4 (y1*y1) (y2*y2) (y3*y3) (y4*y4) (y5*y5) (y6*y6)|)^2
+          = (0.6936 : ℝ)^2 * (deltaX4 (y1*y1) (y2*y2) (y3*y3) (y4*y4) (y5*y5) (y6*y6))^2 := by
         rw [mul_pow, sq_abs]
       rw [e]
       exact hP'
-    have hnn : (0:ℝ) ≤ (0.6936:ℝ) * |deltaX4 (y1*y1) (y2*y2) (y3*y3) (y4*y4) (y5*y5) (y6*y6)| :=
+    have hnn : (0 : ℝ) ≤ (0.6936 : ℝ) * |deltaX4 (y1*y1) (y2*y2) (y3*y3) (y4*y4) (y5*y5) (y6*y6)| :=
       mul_nonneg (by norm_num) (abs_nonneg _)
     nlinarith [hsq, hnn, hXpos]
-  have h1 : (0:ℝ) < y1*y1 := by linarith
+  have h1 : (0 : ℝ) < y1*y1 := by linarith
   by_cases hneg : deltaX4 (y1*y1) (y2*y2) (y3*y3) (y4*y4) (y5*y5) (y6*y6) < 0
   · have hb := dihXf_gt_pi_div_two h1 (by linarith) hneg
     unfold dihY
@@ -782,20 +782,20 @@ theorem nliRestGCKBQEA : bank_GCKBQEA := by
       linarith [Real.pi_gt_d2]
     · push Not at hle
       have heq := dihXf_eq_arctan h1 (by linarith) hle
-      have hApos : (0:ℝ) < deltaX4 (y1*y1) (y2*y2) (y3*y3) (y4*y4) (y5*y5) (y6*y6) := by
+      have hApos : (0 : ℝ) < deltaX4 (y1*y1) (y2*y2) (y3*y3) (y4*y4) (y5*y5) (y6*y6) := by
         linarith [hXpos]
-      have hratio : (0.6936:ℝ) < X / deltaX4 (y1*y1) (y2*y2) (y3*y3) (y4*y4) (y5*y5) (y6*y6) := by
+      have hratio : (0.6936 : ℝ) < X / deltaX4 (y1*y1) (y2*y2) (y3*y3) (y4*y4) (y5*y5) (y6*y6) := by
         rw [lt_div_iff₀ hApos]
         have habs : |deltaX4 (y1*y1) (y2*y2) (y3*y3) (y4*y4) (y5*y5) (y6*y6)|
             = deltaX4 (y1*y1) (y2*y2) (y3*y3) (y4*y4) (y5*y5) (y6*y6) := abs_of_pos hApos
         rw [habs] at hlt
         linarith
-      have hmem : (0.606:ℝ) ∈ Set.Ioo (-(Real.pi/2)) (Real.pi/2) :=
+      have hmem : (0.606 : ℝ) ∈ Set.Ioo (-(Real.pi/2)) (Real.pi/2) :=
         ⟨by linarith [Real.pi_gt_d2], by linarith [Real.pi_gt_d2]⟩
       have hmono := Real.strictMonoOn_tan.lt_iff_lt hmem
         (Real.arctan_mem_Ioo (X / deltaX4 (y1*y1) (y2*y2) (y3*y3) (y4*y4) (y5*y5) (y6*y6)))
       rw [Real.tan_arctan] at hmono
-      have harc : (0.606:ℝ) < Real.arctan (X / deltaX4 (y1*y1) (y2*y2) (y3*y3) (y4*y4) (y5*y5)
+      have harc : (0.606 : ℝ) < Real.arctan (X / deltaX4 (y1*y1) (y2*y2) (y3*y3) (y4*y4) (y5*y5)
         (y6*y6)) :=
         hmono.mp (by linarith [tan0606_lt, hratio])
       unfold dihY

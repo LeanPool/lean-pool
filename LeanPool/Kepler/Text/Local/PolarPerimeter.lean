@@ -22,7 +22,7 @@ Kepler/Text/Local/PolarPerimeter.lean — Direct S² polar-polygon proof of
 
 namespace Kepler.Text
 
-open Kepler.Geom Kepler.Text.Fan Set Classical
+open Kepler.Geom Kepler.Text.Fan Set
 
 /-! ## Section 0: Minimal Orbit & Perimeter Helpers -/
 
@@ -61,6 +61,7 @@ private theorem s5_orbit_cycle {α : Type*} {f : α → α} {V : Set α}
     ∃ p : ℕ, 0 < p ∧ f^[p] x = x ∧
       (∀ i j : ℕ, i < j → j < p → f^[i] x ≠ f^[j] x) ∧
       ({f^[n] x | n < p} : Set α) = V ∧ V.ncard = p := by
+  classical
   have hmem : ∀ n : ℕ, f^[n] x ∈ V := fun n => horb x hx ▸ ⟨n, rfl⟩
   have hex : ∃ n, 0 < n ∧ f^[n] x = x := by
     obtain ⟨n, hn⟩ := show x ∈ orbitF_p2 f (f x) by rw [horb (f x) (hmem 1)]; exact hx
@@ -225,7 +226,7 @@ end Kepler.Text
 
 namespace Kepler.Text.Local
 
-open Kepler.Geom Kepler.Text Kepler.Text.Fan Set Classical
+open Kepler.Geom Kepler.Text Kepler.Text.Fan Set
 
 /-! ## Section 1: 3D Vector Algebra (`dotV`, `crossV`, BAC-CAB, Lagrange) -/
 
@@ -247,20 +248,27 @@ private lemma crossV_apply0 (a b : V3) : crossV a b 0 = a 1 * b 2 - a 2 * b 1 :=
 private lemma crossV_apply1 (a b : V3) : crossV a b 1 = a 2 * b 0 - a 0 * b 2 := rfl
 private lemma crossV_apply2 (a b : V3) : crossV a b 2 = a 0 * b 1 - a 1 * b 0 := rfl
 private lemma dotV_comm (a b : V3) : dotV a b = dotV b a := by simp only [dotV]; ring
-private lemma dotV_add_left (a b c : V3) : dotV (a + b) c = dotV a c + dotV b c := by simp only
-  [dotV, PiLp.add_apply]; ring
-private lemma dotV_add_right (a b c : V3) : dotV a (b + c) = dotV a b + dotV a c := by simp only
-  [dotV, PiLp.add_apply]; ring
-private lemma dotV_sub_left (a b c : V3) : dotV (a - b) c = dotV a c - dotV b c := by simp only
-  [dotV, PiLp.sub_apply]; ring
-private lemma dotV_sub_right (a b c : V3) : dotV a (b - c) = dotV a b - dotV a c := by simp only
-  [dotV, PiLp.sub_apply]; ring
-private lemma dotV_smul_left (t : ℝ) (a b : V3) : dotV (t • a) b = t * dotV a b := by simp only
-  [dotV, PiLp.smul_apply, smul_eq_mul]; ring
-private lemma dotV_smul_right (a : V3) (t : ℝ) (b : V3) : dotV a (t • b) = t * dotV a b := by simp
-  only [dotV, PiLp.smul_apply, smul_eq_mul]; ring
-private lemma dotV_neg_left (a b : V3) : dotV (-a) b = -dotV a b := by simp only [dotV,
-  PiLp.neg_apply]; ring
+private lemma dotV_add_left (a b c : V3) : dotV (a + b) c = dotV a c + dotV b c := by
+  simp only [dotV, PiLp.add_apply]
+  ring
+private lemma dotV_add_right (a b c : V3) : dotV a (b + c) = dotV a b + dotV a c := by
+  simp only [dotV, PiLp.add_apply]
+  ring
+private lemma dotV_sub_left (a b c : V3) : dotV (a - b) c = dotV a c - dotV b c := by
+  simp only [dotV, PiLp.sub_apply]
+  ring
+private lemma dotV_sub_right (a b c : V3) : dotV a (b - c) = dotV a b - dotV a c := by
+  simp only [dotV, PiLp.sub_apply]
+  ring
+private lemma dotV_smul_left (t : ℝ) (a b : V3) : dotV (t • a) b = t * dotV a b := by
+  simp only [dotV, PiLp.smul_apply, smul_eq_mul]
+  ring
+private lemma dotV_smul_right (a : V3) (t : ℝ) (b : V3) : dotV a (t • b) = t * dotV a b := by
+  simp only [dotV, PiLp.smul_apply, smul_eq_mul]
+  ring
+private lemma dotV_neg_left (a b : V3) : dotV (-a) b = -dotV a b := by
+  simp only [dotV, PiLp.neg_apply]
+  ring
 private lemma dotV_zero_right (a : V3) : dotV a 0 = 0 := by simp only [dotV, PiLp.zero_apply]; ring
 private lemma dotV_self_eq_norm_sq (a : V3) : dotV a a = ‖a‖ ^ 2 := by
   rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_three, dotV]; simp only [Real.norm_eq_abs, sq_abs,
@@ -270,8 +278,8 @@ private lemma norm_eq_sqrt_dotV (a : V3) : ‖a‖ = Real.sqrt (dotV a a) := by
 private lemma dotV_self_pos {a : V3} (ha : a ≠ 0) : 0 < dotV a a := by
   rw [dotV_self_eq_norm_sq]; exact pow_pos (norm_pos_iff.mpr ha) 2
 private lemma norm_eq_one_iff_dotV (a : V3) : ‖a‖ = 1 ↔ dotV a a = 1 := by
-  rw [dotV_self_eq_norm_sq]; exact ⟨fun h => by rw [h]; norm_num, fun h => by nlinarith [norm_nonneg
-    a]⟩
+  rw [dotV_self_eq_norm_sq]
+  exact ⟨fun h => by rw [h]; norm_num, fun h => by nlinarith [norm_nonneg a]⟩
 private lemma norm_inv_smul_unit {a : V3} (ha : a ≠ 0) : ‖‖a‖⁻¹ • a‖ = 1 := by
   have hp := norm_pos_iff.mpr ha; rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hp),
     inv_mul_cancel₀ hp.ne']
@@ -280,21 +288,22 @@ private lemma smul_inv_cancel_eq {c : ℝ} {x y : V3} (hc : c ≠ 0) (h : c • 
   rw [← h, smul_smul, inv_mul_cancel₀ hc, one_smul]
 private lemma crossV_zero_left (a : V3) : crossV 0 a = 0 :=
   v3_ext (by simp [crossV_apply0]) (by simp [crossV_apply1]) (by simp [crossV_apply2])
-private lemma crossV_anticomm (a b : V3) : crossV a b = -crossV b a :=
-  v3_ext (by simp only [crossV_apply0, PiLp.neg_apply]; ring) (by simp only [crossV_apply1,
-    PiLp.neg_apply]; ring) (by simp only [crossV_apply2, PiLp.neg_apply]; ring)
-private lemma crossV_smul_left (t : ℝ) (a b : V3) : crossV (t • a) b = t • crossV a b :=
-  v3_ext (by simp only [crossV_apply0, PiLp.smul_apply, smul_eq_mul]; ring) (by simp only
-    [crossV_apply1, PiLp.smul_apply, smul_eq_mul]; ring)
-    (by simp only [crossV_apply2, PiLp.smul_apply, smul_eq_mul]; ring)
+private lemma crossV_anticomm (a b : V3) : crossV a b = -crossV b a := by
+  apply v3_ext <;> simp only [crossV_apply0, crossV_apply1, crossV_apply2, PiLp.neg_apply] <;> ring
+private lemma crossV_smul_left (t : ℝ) (a b : V3) : crossV (t • a) b = t • crossV a b := by
+  apply v3_ext <;>
+    simp only [crossV_apply0, crossV_apply1, crossV_apply2, PiLp.smul_apply, smul_eq_mul] <;> ring
 private lemma crossV_smul_right (a : V3) (t : ℝ) (b : V3) : crossV a (t • b) = t • crossV a b := by
   rw [crossV_anticomm, crossV_smul_left, crossV_anticomm b a, smul_neg, neg_neg]
-private lemma crossV_dot_self_left (a b : V3) : dotV (crossV a b) a = 0 := by simp only [dotV,
-  crossV_apply0, crossV_apply1, crossV_apply2]; ring
-private lemma crossV_dot_self_right (a b : V3) : dotV (crossV a b) b = 0 := by simp only [dotV,
-  crossV_apply0, crossV_apply1, crossV_apply2]; ring
-private lemma crossV_dot_cycle (a b c : V3) : dotV (crossV a b) c = dotV (crossV b c) a := by simp
-  only [dotV, crossV_apply0, crossV_apply1, crossV_apply2]; ring
+private lemma crossV_dot_self_left (a b : V3) : dotV (crossV a b) a = 0 := by
+  simp only [dotV, crossV_apply0, crossV_apply1, crossV_apply2]
+  ring
+private lemma crossV_dot_self_right (a b : V3) : dotV (crossV a b) b = 0 := by
+  simp only [dotV, crossV_apply0, crossV_apply1, crossV_apply2]
+  ring
+private lemma crossV_dot_cycle (a b c : V3) : dotV (crossV a b) c = dotV (crossV b c) a := by
+  simp only [dotV, crossV_apply0, crossV_apply1, crossV_apply2]
+  ring
 private lemma crossV_dot_lagrange (a b c d : V3) : dotV (crossV a b) (crossV c d) = dotV a c * dotV
   b d - dotV a d * dotV b c := by
   simp only [dotV, crossV_apply0, crossV_apply1, crossV_apply2]; ring
@@ -411,7 +420,8 @@ private lemma dihV_eq_arcV_crossV {u : V3} (hu : ‖u‖ = 1) (a b : V3) :
   simp only [dihV, sub_zero, hu1', one_smul, dotV_eq_dotProduct]
   rw [arcV_zero_eq, arcV_zero_eq, hdot a b, norm_eq_sqrt_dotV, norm_eq_sqrt_dotV, norm_eq_sqrt_dotV,
     norm_eq_sqrt_dotV, hdot a a, hdot b b]
-private lemma dihV_comm_last (u a b : V3) : dihV 0 u a b = dihV 0 u b a := by simp only [dihV];
+private lemma dihV_comm_last (u a b : V3) : dihV 0 u a b = dihV 0 u b a := by
+  simp only [dihV]
   exact arcV_comm _ _
 
 private lemma arcV_triangle_le {a b c : V3} (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) (hc : ‖c‖ = 1) :
@@ -458,8 +468,9 @@ private lemma arcV_add_of_pos_comb_unit {a b c : V3} (ha : ‖a‖ = 1) (hb : �
   have hcosθ : Real.cos θ = dotV a c := cos_arcV_unit ha hc; have hcosφ : Real.cos φ = dotV a b :=
     cos_arcV_unit ha hb
   have had := (norm_eq_one_iff_dotV a).mp ha; have hcd := (norm_eq_one_iff_dotV c).mp hc
-  have hba : Real.cos φ = l + m * Real.cos θ := by rw [hcosφ, hbeq, dotV_add_right, dotV_smul_right,
-    dotV_smul_right, had, hcosθ]; ring
+  have hba : Real.cos φ = l + m * Real.cos θ := by
+    rw [hcosφ, hbeq, dotV_add_right, dotV_smul_right, dotV_smul_right, had, hcosθ]
+    ring
   have hbnorm : l ^ 2 + 2 * l * m * Real.cos θ + m ^ 2 = 1 := by
     have h1 := (norm_eq_one_iff_dotV b).mp hb
     rw [hbeq, dotV_add_left, dotV_add_right, dotV_add_right, dotV_smul_left, dotV_smul_left,
@@ -468,8 +479,10 @@ private lemma arcV_add_of_pos_comb_unit {a b c : V3} (ha : ‖a‖ = 1) (hb : �
         hcosθ] at h1; linarith only [h1]
   have hsinθ_nn := Real.sin_nonneg_of_nonneg_of_le_pi hθ0 hθπ
   have hsinφ : Real.sin φ = m * Real.sin θ := by
-    have hsq : Real.sin φ ^ 2 = (m * Real.sin θ) ^ 2 := by have hsc := Real.sin_sq_add_cos_sq θ; rw
-      [Real.sin_sq, hba]; nlinarith only [hbnorm, hsc]
+    have hsq : Real.sin φ ^ 2 = (m * Real.sin θ) ^ 2 := by
+      have hsc := Real.sin_sq_add_cos_sq θ
+      rw [Real.sin_sq, hba]
+      nlinarith only [hbnorm, hsc]
     nlinarith only [hsq, Real.sin_nonneg_of_nonneg_of_le_pi hφ0 hφπ, mul_nonneg hm hsinθ_nn]
   have hsin_sub : Real.sin (θ - φ) = l * Real.sin θ := by rw [Real.sin_sub, hba, hsinφ]; ring
   have hcos_sub : Real.cos (θ - φ) = dotV b c := by
@@ -560,8 +573,10 @@ private lemma sum_range_shift {k : ℕ} (hk : 0 < k) (f : ℕ → ℝ) (hper : �
       + m from by omega])
 private lemma mod_add_ne_self {k i c : ℕ} (hc0 : 0 < c) (hck : c < k) : i % k ≠ (i + c) % k := fun h
   => by
-  have h1 : 0 ≡ c [MOD k] := Nat.ModEq.add_left_cancel' i (show i + 0 ≡ i + c [MOD k] from by change
-    (i + 0) % k = (i + c) % k; simpa using h)
+  have h1 : 0 ≡ c [MOD k] := by
+    apply Nat.ModEq.add_left_cancel' i
+    change (i + 0) % k = (i + c) % k
+    simpa using h
   rw [Nat.ModEq, Nat.zero_mod, Nat.mod_eq_of_lt hck] at h1; omega
 private lemma mod_ne_of_lt {k a b : ℕ} (ha : a < k) (hb : b < k) (hne : a ≠ b) : a % k ≠ b % k := by
   rwa [Nat.mod_eq_of_lt ha, Nat.mod_eq_of_lt hb]
@@ -599,6 +614,62 @@ private lemma ConvexSphPoly.shift {k : ℕ} {w : ℕ → V3} (P : ConvexSphPoly 
     rw [hsh a, hsh b, show a + k * (r + 1) - r + r + 1 = (a + 1) + k * (r + 1) from by omega,
       periodic_add_mul w P.per]; exact hab
 
+private theorem polar_angle_sum_tail {k : ℕ} (hk4 : 4 ≤ k) {u w : ℕ → V3}
+    (hu_per : ∀ i, u (i + k) = u i) (hw_per : ∀ i, w (i + k) = w i)
+    (hpolar_ang : ∀ i, dihV 0 (u i) (u (i + k - 1)) (u (i + 1)) =
+      Real.pi - arcV 0 (w i) (w (i + 1)))
+    (hadd_uj : ∀ j, 2 ≤ j → j ≤ k - 2 →
+      dihV 0 (u j) (u (j - 1)) (u 0) + dihV 0 (u j) (u 0) (u (j + 1)) =
+        Real.pi - arcV 0 (w j) (w (j + 1))) :
+    ∑ j ∈ Finset.Ico 1 (k - 1), (dihV 0 (u j) (u (j + 1)) (u 0) +
+      dihV 0 (u (j + 1)) (u 0) (u j)) =
+      ∑ i ∈ Finset.Ico 1 k, (Real.pi - arcV 0 (w i) (w (i + 1))) := by
+  have hS1 : ∑ j ∈ Finset.Ico 1 (k - 1), dihV 0 (u j) (u (j + 1)) (u 0) = dihV 0 (u 1) (u 2) (u 0)
+    + ∑ j ∈ Finset.Ico 2 (k - 1), dihV 0 (u j) (u 0) (u (j + 1)) := by
+    rw [Finset.sum_eq_sum_Ico_succ_bot (by omega : 1 < k - 1)]; exact congrArg _ (Finset.sum_congr
+      rfl fun _ _ => dihV_comm_last _ _ _)
+  have hshift : ∑ j ∈ Finset.Ico 1 (k - 1), dihV 0 (u (j + 1)) (u 0) (u j) =
+      ∑ i ∈ Finset.Ico 2 k, dihV 0 (u i) (u (i - 1)) (u 0) := by
+    refine Finset.sum_nbij' (· + 1) (· - 1) ?_ ?_ ?_ ?_ ?_
+    · intro j hj
+      have := Finset.mem_Ico.mp hj
+      exact Finset.mem_Ico.mpr (by omega)
+    · intro i hi
+      have := Finset.mem_Ico.mp hi
+      exact Finset.mem_Ico.mpr (by omega)
+    · intro j hj
+      omega
+    · intro i hi
+      have := Finset.mem_Ico.mp hi
+      omega
+    · intro j hj
+      rw [Nat.add_sub_cancel, dihV_comm_last]
+  have hS2 : ∑ j ∈ Finset.Ico 1 (k - 1), dihV 0 (u (j + 1)) (u 0) (u j) =
+      (∑ j ∈ Finset.Ico 2 (k - 1), dihV 0 (u j) (u (j - 1)) (u 0)) +
+        dihV 0 (u (k - 1)) (u (k - 2)) (u 0) := by
+    rw [hshift]
+    conv_lhs => rw [show k = (k - 1) + 1 from by omega]
+    rw [Finset.sum_Ico_succ_top (by omega : 2 ≤ k - 1), show k - 1 - 1 = k - 2 from by omega]
+  have hmid : (∑ j ∈ Finset.Ico 2 (k - 1), dihV 0 (u j) (u 0) (u (j + 1))) + (∑ j ∈ Finset.Ico 2
+    (k - 1), dihV 0 (u j) (u (j - 1)) (u 0)) =
+      ∑ j ∈ Finset.Ico 2 (k - 1), (Real.pi - arcV 0 (w j) (w (j + 1))) := by
+    rw [← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun j hj => ?_
+    rw [add_comm]
+    obtain ⟨hj1, hjk⟩ := Finset.mem_Ico.mp hj
+    exact hadd_uj j hj1 (by omega)
+  have hbot : dihV 0 (u 1) (u 2) (u 0) = Real.pi - arcV 0 (w 1) (w 2) := by
+    rw [dihV_comm_last]
+    simpa only [show 1 + k - 1 = 0 + k from by omega, hu_per] using hpolar_ang 1
+  have htop : dihV 0 (u (k - 1)) (u (k - 2)) (u 0) = Real.pi - arcV 0 (w (k - 1)) (w k) := by
+    have h := hpolar_ang (k - 1)
+    rw [show k - 1 + k - 1 = (k - 2) + k from by omega, hu_per, show k - 1 + 1 = 0 + k from by
+      omega, hu_per, hw_per] at h; rwa [show w k = w 0 from by simpa using hw_per 0]
+  rw [Finset.sum_add_distrib, hS1, hS2, Finset.sum_eq_sum_Ico_succ_bot (by omega : 1 < k)]
+  conv_rhs => rw [show k = (k - 1) + 1 from by omega]
+  rw [Finset.sum_Ico_succ_top (by omega : 2 ≤ k - 1), show k - 1 + 1 = k from by omega]
+  linarith only [hmid, hbot, htop]
+
 /-- Strict-convexity fan triangulation from `u 0`. -/
 private lemma polar_perim_strict_convex {k : ℕ} (hk4 : 4 ≤ k) {w : ℕ → V3}
     (P : ConvexSphPoly k w) (hnostr : ∀ i, edgeNormal w i ≠ edgeNormal w (i + 1)) :
@@ -611,31 +682,34 @@ private lemma polar_perim_strict_convex {k : ℕ} (hk4 : 4 ≤ k) {w : ℕ → V
     by_contra hall; push Not at hall
     have hzero : ∀ b, dotV (u i) (w b) = 0 := fun b => le_antisymm (hall b) (P.conv i b)
     obtain ⟨a, b, hab⟩ := P.ncop
-    rcases parallel_edgeNormal_eq_or_neg (P.cross i) (P.cross a) (hzero a) (hzero (a + 1)) with h |
-      h
-    · exact absurd (by have := hzero b; change dotV (edgeNormal w i) (w b) = 0 at this; rw [h] at
-      this; exact this) hab.ne'
-    · have := hzero b; change dotV (edgeNormal w i) (w b) = 0 at this; rw [h, dotV_neg_left] at
-      this; linarith only [this, hab]
+    have hz : dotV (edgeNormal w i) (w b) = 0 := hzero b
+    rcases parallel_edgeNormal_eq_or_neg (P.cross i) (P.cross a) (hzero a) (hzero (a + 1)) with
+      h | h
+    · rw [h] at hz
+      exact hab.ne' hz
+    · rw [h, dotV_neg_left] at hz
+      linarith only [hz, hab]
   have hu_ne_neg : ∀ r s, u r ≠ -u s := fun r s h => by
     obtain ⟨b, hb⟩ := hex_pos s; have h1 := P.conv r b; rw [show edgeNormal w r = -u s from h,
       dotV_neg_left] at h1; linarith only [h1, hb]
-  have hstrict : ∀ i j, i % k ≠ j % k → (i + 1) % k ≠ j % k → 0 < dotV (u i) (w j) := fun i j hji
-    hji1 =>
-    (P.conv i j).lt_or_eq.resolve_right fun heq => by
+  have hstrict : ∀ i j, i % k ≠ j % k → (i + 1) % k ≠ j % k → 0 < dotV (u i) (w j) := by
+    intro i j hji hji1
+    exact (P.conv i j).lt_or_eq.resolve_right fun heq => by
       set ip := i + k - 1
-      have h_ip_w0 : dotV (u ip) (w i) = 0 := by rw [← P.per i, show i + k = ip + 1 from by omega];
+      have h_ip_w0 : dotV (u ip) (w i) = 0 := by
+        rw [← P.per i, show i + k = ip + 1 from by omega]
         exact edgeNormal_dot_right w ip
-      have h_ip_w1 : 0 < dotV (u ip) (w (i + 1)) := (P.conv ip (i + 1)).lt_or_eq.resolve_right fun
-        h0 =>
-        (parallel_edgeNormal_eq_or_neg (P.cross ip) (P.cross i) h_ip_w0 h0.symm).elim
-          (fun h => by have := hnostr ip; rw [show ip + 1 = i + k from by omega, hu_per] at this;
-            exact this h) (hu_ne_neg ip i)
-      have h_in_w0 : 0 < dotV (u (i + 1)) (w i) := (P.conv (i + 1) i).lt_or_eq.resolve_right fun h0
-        =>
-        (parallel_edgeNormal_eq_or_neg (P.cross (i + 1)) (P.cross i) h0.symm (edgeNormal_dot_left w
-          (i + 1))).elim
-          (fun h => hnostr i h.symm) (hu_ne_neg (i + 1) i)
+      have h_ip_w1 : 0 < dotV (u ip) (w (i + 1)) := by
+        refine (P.conv ip (i + 1)).lt_or_eq.resolve_right fun h0 => ?_
+        rcases parallel_edgeNormal_eq_or_neg (P.cross ip) (P.cross i) h_ip_w0 h0.symm with h | h
+        · have hn := hnostr ip
+          rw [show ip + 1 = i + k from by omega, hu_per] at hn
+          exact hn h
+        · exact hu_ne_neg ip i h
+      have h_in_w0 : 0 < dotV (u (i + 1)) (w i) := by
+        refine (P.conv (i + 1) i).lt_or_eq.resolve_right fun h0 => ?_
+        exact (parallel_edgeNormal_eq_or_neg (P.cross (i + 1)) (P.cross i) h0.symm
+          (edgeNormal_dot_left w (i + 1))).elim (fun h => hnostr i h.symm) (hu_ne_neg (i + 1) i)
       have hcr := cramer_expand_3d (w i) (w (i + 1)) (w j)
       rw [show dotV (crossV (w i) (w (i + 1))) (w j) = 0 by rw [crossV_eq_smul_edgeNormal (P.cross
         i), dotV_smul_left, ← heq, mul_zero],
@@ -745,55 +819,23 @@ private lemma polar_perim_strict_convex {k : ℕ} (hk4 : 4 ≤ k) {w : ℕ → V
           exact arcV_add_of_pos_comb (hr_ne 1 (by omega) (by omega)) (hr_ne m (by omega) (by omega))
             (hr_ne (m + 1) (by omega) hmk)
             (div_nonneg hd23.le hd13.le) (div_nonneg hd12.le hd13.le)
-            (by simpa only [smul_add, smul_smul, div_eq_inv_mul] using smul_inv_cancel_eq hd13.ne'
-              hcomb)
+            (by
+              simpa only [smul_add, smul_smul, div_eq_inv_mul] using
+                smul_inv_cancel_eq hd13.ne' hcomb)
   have htri_sum : ((k - 2 : ℕ) : ℝ) * Real.pi ≤ ∑ j ∈ Finset.Ico 1 (k - 1),
       (dihV 0 (u 0) (u j) (u (j + 1)) + dihV 0 (u j) (u (j + 1)) (u 0) + dihV 0 (u (j + 1)) (u 0) (u
         j)) := by
-    calc ((k - 2 : ℕ) : ℝ) * Real.pi = ∑ _j ∈ Finset.Ico 1 (k - 1), Real.pi := by simp [show k - 1 -
-      1 = k - 2 from by omega]
+    have hcard : k - 1 - 1 = k - 2 := by omega
+    calc ((k - 2 : ℕ) : ℝ) * Real.pi = ∑ _j ∈ Finset.Ico 1 (k - 1), Real.pi := by simp [hcard]
       _ ≤ _ := Finset.sum_le_sum fun j hj => dihV_triangle_sum_ge_pi <| by
-          rw [crossV_dot_cycle]; exact (h_consec_pos j (Finset.mem_Ico.mp hj).1 (by have :=
-            (Finset.mem_Ico.mp hj).2; omega)).ne'
+        rw [crossV_dot_cycle]
+        obtain ⟨hj1, hjk⟩ := Finset.mem_Ico.mp hj
+        exact (h_consec_pos j hj1 (by omega)).ne'
   have hsum_A : ∑ j ∈ Finset.Ico 1 (k - 1), dihV 0 (u 0) (u j) (u (j + 1)) = Real.pi - arcV 0 (w 0)
     (w 1) := by
     rw [hadd_u0 (k - 1) (by omega) le_rfl, dihV_comm_last]; simpa only [show 0 + k - 1 = k - 1 from
       by omega] using hpolar_ang 0
-  have hsum_BC : ∑ j ∈ Finset.Ico 1 (k - 1), (dihV 0 (u j) (u (j + 1)) (u 0) + dihV 0 (u (j + 1)) (u
-    0) (u j)) =
-      ∑ i ∈ Finset.Ico 1 k, (Real.pi - arcV 0 (w i) (w (i + 1))) := by
-    have hS1 : ∑ j ∈ Finset.Ico 1 (k - 1), dihV 0 (u j) (u (j + 1)) (u 0) = dihV 0 (u 1) (u 2) (u 0)
-      + ∑ j ∈ Finset.Ico 2 (k - 1), dihV 0 (u j) (u 0) (u (j + 1)) := by
-      rw [Finset.sum_eq_sum_Ico_succ_bot (by omega : 1 < k - 1)]; exact congrArg _ (Finset.sum_congr
-        rfl fun _ _ => dihV_comm_last _ _ _)
-    have hS2 : ∑ j ∈ Finset.Ico 1 (k - 1), dihV 0 (u (j + 1)) (u 0) (u j) = (∑ j ∈ Finset.Ico 2 (k -
-      1), dihV 0 (u j) (u (j - 1)) (u 0)) + dihV 0 (u (k - 1)) (u (k - 2)) (u 0) := by
-      rw [show ∑ j ∈ Finset.Ico 1 (k - 1), dihV 0 (u (j + 1)) (u 0) (u j) = ∑ i ∈ Finset.Ico 2 k,
-        dihV 0 (u i) (u (i - 1)) (u 0) from
-        Finset.sum_nbij' (· + 1) (· - 1) (fun _ hj => Finset.mem_Ico.mpr (by have :=
-          Finset.mem_Ico.mp hj; omega))
-          (fun _ hi => Finset.mem_Ico.mpr (by have := Finset.mem_Ico.mp hi; omega)) (fun _ _ => by
-            omega)
-          (fun _ hi => by have := Finset.mem_Ico.mp hi; omega) (fun _ _ => by simp only
-            [Nat.add_sub_cancel]; exact dihV_comm_last _ _ _)]
-      conv_lhs => rw [show k = (k - 1) + 1 from by omega]
-      rw [Finset.sum_Ico_succ_top (by omega : 2 ≤ k - 1), show k - 1 - 1 = k - 2 from by omega]
-    have hmid : (∑ j ∈ Finset.Ico 2 (k - 1), dihV 0 (u j) (u 0) (u (j + 1))) + (∑ j ∈ Finset.Ico 2
-      (k - 1), dihV 0 (u j) (u (j - 1)) (u 0)) =
-        ∑ j ∈ Finset.Ico 2 (k - 1), (Real.pi - arcV 0 (w j) (w (j + 1))) := by
-      rw [← Finset.sum_add_distrib]; exact Finset.sum_congr rfl fun j hj => by rw [add_comm]; exact
-        hadd_uj j (Finset.mem_Ico.mp hj).1 (by have := (Finset.mem_Ico.mp hj).2; omega)
-    have hbot : dihV 0 (u 1) (u 2) (u 0) = Real.pi - arcV 0 (w 1) (w 2) := by
-      rw [dihV_comm_last]; simpa only [show 1 + k - 1 = 0 + k from by omega, hu_per] using
-        hpolar_ang 1
-    have htop : dihV 0 (u (k - 1)) (u (k - 2)) (u 0) = Real.pi - arcV 0 (w (k - 1)) (w k) := by
-      have h := hpolar_ang (k - 1)
-      rw [show k - 1 + k - 1 = (k - 2) + k from by omega, hu_per, show k - 1 + 1 = 0 + k from by
-        omega, hu_per, P.per] at h; rwa [show w k = w 0 from by simpa using P.per 0]
-    rw [Finset.sum_add_distrib, hS1, hS2, Finset.sum_eq_sum_Ico_succ_bot (by omega : 1 < k)]
-    conv_rhs => rw [show k = (k - 1) + 1 from by omega]
-    rw [Finset.sum_Ico_succ_top (by omega : 2 ≤ k - 1), show k - 1 + 1 = k from by omega]; linarith
-      only [hmid, hbot, htop]
+  have hsum_BC := polar_angle_sum_tail hk4 hu_per P.per hpolar_ang hadd_uj
   have hre : ∀ j, dihV 0 (u 0) (u j) (u (j + 1)) + dihV 0 (u j) (u (j + 1)) (u 0) + dihV 0 (u (j +
     1)) (u 0) (u j) =
       dihV 0 (u 0) (u j) (u (j + 1)) + (dihV 0 (u j) (u (j + 1)) (u 0) + dihV 0 (u (j + 1)) (u 0) (u
@@ -832,9 +874,11 @@ private lemma polar_delete_straight_vertex {k : ℕ} (hk4 : 4 ≤ k) {w : ℕ �
     by_contra hle; push Not at hle; rcases hle.eq_or_lt with hs30 | hs3neg
     · rw [hs30, zero_smul] at hlin
       have h1 : w 2 = (-(s2 / s1)) • w 0 := by
-        simpa only [smul_smul, neg_div, div_eq_inv_mul, mul_neg] using smul_inv_cancel_eq hs1.ne'
-          (show s1 • w 2 = (-s2) • w 0 by rw [neg_smul]; exact eq_neg_of_add_eq_zero_right
-          hlin.symm)
+        have heq : s1 • w 2 = (-s2) • w 0 := by
+          rw [neg_smul]
+          exact eq_neg_of_add_eq_zero_right hlin.symm
+        simpa only [smul_smul, neg_div, div_eq_inv_mul, mul_neg] using
+          smul_inv_cancel_eq hs1.ne' heq
       rcases unit_eq_or_neg_of_smul (P.unit 2) (P.unit 0) h1 with heq | hneg
       · rw [heq] at hlin; have h2 : (s2 + s1) • w 0 = 0 := by rw [add_smul]; exact hlin.symm
         exact ne_zero_of_norm_one (P.unit 0) ((smul_eq_zero.mp h2).resolve_left (by linarith only
@@ -860,13 +904,16 @@ private lemma polar_delete_straight_vertex {k : ℕ} (hk4 : 4 ≤ k) {w : ℕ �
       obtain ⟨a, b, hab⟩ := P.ncop; rcases hall_u a with h | h
       · rw [h, hall_p b] at hab; linarith only [hab]
       · rw [h, dotV_neg_left, hall_p b] at hab; linarith only [hab]
-  have hw1_eq : w 1 = (s2 / s3) • w 0 + (s1 / s3) • w 2 := by simpa only [smul_add, smul_smul,
-    div_eq_inv_mul] using smul_inv_cancel_eq hs3.ne' hlin
-  set idx : ℕ → ℕ := fun i => if i % k' = 0 then 0 else i % k' + 1; set wd : ℕ → V3 := fun i => w
-    (idx i)
-  have hidx_lt : ∀ i, idx i < k := fun i => by dsimp only [idx]; have := Nat.mod_lt i hk'0;
+  have hw1_eq : w 1 = (s2 / s3) • w 0 + (s1 / s3) • w 2 := by
+    simpa only [smul_add, smul_smul, div_eq_inv_mul] using smul_inv_cancel_eq hs3.ne' hlin
+  set idx : ℕ → ℕ := fun i => if i % k' = 0 then 0 else i % k' + 1
+  set wd : ℕ → V3 := fun i => w (idx i)
+  have hidx_lt : ∀ i, idx i < k := fun i => by
+    dsimp only [idx]
+    have := Nat.mod_lt i hk'0
     split_ifs <;> omega
-  have hidx_inj : ∀ i j, idx i = idx j → i % k' = j % k' := fun i j h => by dsimp only [idx] at h;
+  have hidx_inj : ∀ i j, idx i = idx j → i % k' = j % k' := fun i j h => by
+    dsimp only [idx] at h
     split_ifs at h <;> omega
   have hidx0 : idx 0 = 0 := (by simp [idx]); have hidx1 : idx 1 = 2 := (by simp [idx,
     Nat.mod_eq_of_lt (by omega : 1 < k')])
@@ -897,19 +944,29 @@ private lemma polar_delete_straight_vertex {k : ℕ} (hk4 : 4 ≤ k) {w : ℕ �
   have hwd_u : ∀ i, ∃ t, edgeNormal wd i = edgeNormal w t := fun i =>
     (hwd_edge_at i).elim (fun ⟨_, h1, h2⟩ => ⟨0, by simp only [edgeNormal, h1, h2, hnorm02, u0]⟩)
       (fun ⟨_, h1, h2⟩ => ⟨idx i, by simp only [edgeNormal, h1, h2]⟩)
+  have hwd_cross : ∀ i, crossV (wd i) (wd (i + 1)) ≠ 0 := by
+    intro i
+    rcases hwd_edge_at i with ⟨_, h1, h2⟩ | ⟨_, h1, h2⟩
+    · rw [h1, h2, hc02]
+      exact smul_ne_zero hs3.ne' (ne_zero_of_norm_one hu0_norm)
+    · rw [h1, h2]
+      exact P.cross (idx i)
+  have hwd_conv : ∀ i j, 0 ≤ dotV (edgeNormal wd i) (wd j) := by
+    intro i j
+    obtain ⟨t, ht⟩ := hwd_u i
+    rw [ht]
+    exact P.conv t (idx j)
   refine ⟨wd, ⟨fun i => by simp only [wd, idx, Nat.add_mod_right], fun i => P.unit (idx i),
-    fun i => (hwd_edge_at i).elim (fun ⟨_, h1, h2⟩ => by rw [h1, h2, hc02]; exact smul_ne_zero
-      hs3.ne' (ne_zero_of_norm_one hu0_norm))
-      (fun ⟨_, h1, h2⟩ => by rw [h1, h2]; exact P.cross (idx i)),
-    fun i j => P.noanti (idx i) (idx j), fun i j => let ⟨t, ht⟩ := hwd_u i; by rw [ht]; exact P.conv
-      t (idx j), ?_, ?_⟩, ?_⟩
+    hwd_cross, fun i j => P.noanti (idx i) (idx j), hwd_conv, ?_, ?_⟩, ?_⟩
   · intro i j h1 h2 ⟨α, β, hα, hβ, hcomb⟩; dsimp only [wd] at hcomb
     rcases hwd_edge_at i with ⟨hi0, hdi, hdi1⟩ | ⟨hi0, hdi, hdi1⟩
     · rw [show w (idx i) = w 0 from hdi, show w (idx (i + 1)) = w 2 from hdi1] at hcomb
       have hi1_mod : (i + 1) % k' = 1 := by rw [Nat.add_mod, hi0, zero_add, Nat.mod_eq_of_lt (by
         omega : 1 < k'), Nat.mod_eq_of_lt (by omega : 1 < k')]
-      have hsj_ge : 3 ≤ idx j := by dsimp only [idx]; simp only [show j % k' ≠ 0 from by omega,
-        ↓reduceIte]; omega
+      have hsj_ge : 3 ≤ idx j := by
+        dsimp only [idx]
+        simp only [show j % k' ≠ 0 from by omega, ↓reduceIte]
+        omega
       by_cases hcmp : β * s2 ≤ α * s1
       · refine P.noedge 0 (idx j) (mod_ne_of_lt hk0 (hidx_lt j) (by omega)) (mod_ne_of_lt (by omega)
         (hidx_lt j) (by omega))
@@ -919,14 +976,16 @@ private lemma polar_delete_straight_vertex {k : ℕ} (hk4 : 4 ≤ k) {w : ℕ �
           s1 by field_simp [hs1.ne', hs3.ne'],
           show β * s3 / s1 * (s1 / s3) = β by field_simp [hs1.ne', hs3.ne'], sub_smul]; abel
       · push Not at hcmp
+        have hb : 0 ≤ β - α * s1 / s2 := by
+          rw [sub_nonneg, div_le_iff₀ hs2]
+          linarith only [hcmp]
         refine P.noedge 1 (idx j) (mod_ne_of_lt (by omega) (hidx_lt j) (by omega)) (mod_ne_of_lt (by
           omega) (hidx_lt j) (by omega))
-          ⟨α * s3 / s2, β - α * s1 / s2, by positivity, by rw [sub_nonneg, div_le_iff₀ hs2];
-            linarith only [hcmp], ?_⟩
-        rw [hw1_eq, smul_add, smul_smul, smul_smul, hcomb, show α * s3 / s2 * (s2 / s3) = α by
-          field_simp [hs2.ne', hs3.ne'],
-          show α * s3 / s2 * (s1 / s3) = α * s1 / s2 by field_simp [hs2.ne', hs3.ne'], sub_smul];
-            abel
+          ⟨α * s3 / s2, β - α * s1 / s2, by positivity, hb, ?_⟩
+        rw [hw1_eq, smul_add, smul_smul, smul_smul, hcomb,
+          show α * s3 / s2 * (s2 / s3) = α by field_simp [hs2.ne', hs3.ne'],
+          show α * s3 / s2 * (s1 / s3) = α * s1 / s2 by field_simp [hs2.ne', hs3.ne'], sub_smul]
+        abel
     · rw [show w (idx (i + 1)) = w (idx i + 1) from hdi1] at hcomb
       exact P.noedge (idx i) (idx j) (mod_ne_of_lt (hidx_lt i) (hidx_lt j) fun h => h1 (hidx_inj i j
         h))
@@ -940,8 +999,11 @@ private lemma polar_delete_straight_vertex {k : ℕ} (hk4 : 4 ≤ k) {w : ℕ �
         Nat.add_mod a 1 k, Nat.add_mod (a % k) 1 k, Nat.mod_mod]
     have hex_a : ∃ a', edgeNormal wd a' = edgeNormal w a := by
       rw [hua]; by_cases h01 : am = 0 ∨ am = 1
-      · exact ⟨0, by rw [show edgeNormal wd 0 = u0 by simp only [edgeNormal, wd, hidx0, hidx1,
-        hnorm02]]; rcases h01 with h | h <;> simp [h, u0, hu01]⟩
+      · refine ⟨0, ?_⟩
+        have hu : edgeNormal wd 0 = u0 := by
+          simp only [edgeNormal, wd, hidx0, hidx1, hnorm02]
+        rw [hu]
+        rcases h01 with h | h <;> simp [h, u0, hu01]
       · rcases hwd_edge_at (am - 1) with ⟨h0, -, -⟩ | ⟨-, h2, h3⟩
         · have := Nat.mod_eq_of_lt (a := am - 1) (b := k') (by omega); omega
         · exact ⟨am - 1, by simp only [edgeNormal, h2, h3, hidx_pred am (by omega) ham_lt]⟩
@@ -950,8 +1012,10 @@ private lemma polar_delete_straight_vertex {k : ℕ} (hk4 : 4 ≤ k) {w : ℕ �
       hab
     by_cases hbm1 : bm = 1
     · rw [hbm1, hw1_eq, dotV_add_right, dotV_smul_right, dotV_smul_right] at hab'
-      by_cases h0 : 0 < dotV (edgeNormal w a) (w 0); · exact ⟨a', 0, by rw [ha']; simpa only [wd,
-        hidx0] using h0⟩
+      by_cases h0 : 0 < dotV (edgeNormal w a) (w 0)
+      · refine ⟨a', 0, ?_⟩
+        rw [ha']
+        simpa only [wd, hidx0] using h0
       · push Not at h0
         exact ⟨a', 1, by rw [ha']; simpa only [wd, hidx1] using (pos_of_mul_pos_right
           (by linarith only [hab', mul_nonpos_of_nonneg_of_nonpos (div_pos hs2 hs3).le h0]) (div_pos
@@ -966,16 +1030,25 @@ private lemma polar_delete_straight_vertex {k : ℕ} (hk4 : 4 ≤ k) {w : ℕ �
       omega : 1 < k),
       ← add_assoc, harc02, Finset.range_eq_Ico, Finset.sum_eq_sum_Ico_succ_bot hk'0]
     simp only [wd, hidx0, hidx1]
-    refine congrArg _ (Finset.sum_nbij' (· - 1) (· + 1) (fun _ hi => Finset.mem_Ico.mpr (by have :=
-      Finset.mem_Ico.mp hi; omega))
-      (fun _ hj => Finset.mem_Ico.mpr (by have := Finset.mem_Ico.mp hj; omega)) (fun _ hi => by have
-        := Finset.mem_Ico.mp hi; omega)
-      (fun _ _ => by omega) fun i hi => ?_)
-    have hi2 := (Finset.mem_Ico.mp hi).1; have hik := (Finset.mem_Ico.mp hi).2
-    rcases hwd_edge_at (i - 1) with ⟨h0', -, -⟩ | ⟨-, h2, h3⟩
-    · have := Nat.mod_eq_of_lt (a := i - 1) (b := k') (by omega); omega
-    · change arcV 0 (w i) (w (i + 1)) = arcV 0 (wd (i - 1)) (wd (i - 1 + 1)); rw [h2, h3, hidx_pred
-      i hi2 hik]
+    refine congrArg _ (Finset.sum_nbij' (· - 1) (· + 1) ?_ ?_ ?_ ?_ ?_)
+    · intro i hi
+      have := Finset.mem_Ico.mp hi
+      exact Finset.mem_Ico.mpr (by omega)
+    · intro j hj
+      have := Finset.mem_Ico.mp hj
+      exact Finset.mem_Ico.mpr (by omega)
+    · intro i hi
+      have := Finset.mem_Ico.mp hi
+      omega
+    · intro j hj
+      omega
+    · intro i hi
+      obtain ⟨hi2, hik⟩ := Finset.mem_Ico.mp hi
+      rcases hwd_edge_at (i - 1) with ⟨h0', -, -⟩ | ⟨-, h2, h3⟩
+      · have := Nat.mod_eq_of_lt (a := i - 1) (b := k') (by omega)
+        omega
+      · change arcV 0 (w i) (w (i + 1)) = arcV 0 (wd (i - 1)) (wd (i - 1 + 1))
+        rw [h2, h3, hidx_pred i hi2 hik]
 
 /-- **Main Pure S² Theorem**: any non-coplanar convex spherical `k`-gon (`k ≥ 3`)
 with no antipodal vertices and no vertex on another edge has perimeter `≤ 2π`. -/
@@ -1023,6 +1096,7 @@ theorem polar_polygon_perimeter_le_two_pi :
 private lemma mem_affGe_pair_zero {v w u : V3} (hv0 : v ≠ 0) (hw0 : w ≠ 0) (hvw : v ≠ w)
     {α β : ℝ} (hα : 0 ≤ α) (hβ : 0 ≤ β) (heq : u = α • v + β • w) : u ∈ affGe ({(0 : V3)} : Set V3)
       {v, w} := by
+  classical
   have hfin : (({(0 : V3)} : Set V3) ∪ {v, w}).Finite := (Set.finite_singleton 0).union
     ((Set.finite_singleton w).insert v)
   have htf : hfin.toFinset = ({(0 : V3), v, w} : Finset V3) := by ext z; simp; tauto
@@ -1036,17 +1110,24 @@ private lemma mem_affGe_pair_zero {v w u : V3} (hv0 : v ≠ 0) (hw0 : w ≠ 0) (
 
 private lemma mem_affSign_singleton_zero {sgn : ℝ → Prop} {u : V3} (hu0 : u ≠ 0)
     {c : ℝ} (hc : sgn c) : Affsign sgn ({(0 : V3)} : Set V3) {u} (c • u) := by
+  classical
   have hfin : (({(0 : V3)} : Set V3) ∪ {u}).Finite := (Set.finite_singleton 0).union
     (Set.finite_singleton u)
   have htf : hfin.toFinset = ({(0 : V3), u} : Finset V3) := by ext z; simp; tauto
-  refine ⟨fun z => if z = u then c else 1 - c, hfin, ?_, fun z hz => by rw [Set.mem_singleton_iff]
-    at hz; subst hz; simpa using hc, ?_⟩
+  refine ⟨fun z => if z = u then c else 1 - c, hfin, ?_, ?_, ?_⟩
   · rw [htf, Finset.sum_insert (by simp [hu0.symm]), Finset.sum_singleton]; simp [hu0.symm]
+  · intro z hz
+    rw [Set.mem_singleton_iff] at hz
+    subst z
+    simpa using hc
   · rw [htf, Finset.sum_insert (by simp [hu0.symm]), Finset.sum_singleton]; simp [hu0.symm]
 
 private lemma affGe_empty_zero_eq {x : V3} (hx : x ∈ affGe ({(0 : V3)} : Set V3) ∅) : x = 0 := by
-  obtain ⟨_, hfin, hsum, -, -⟩ := hx; rw [show hfin.toFinset = ({(0 : V3)} : Finset V3) by ext z;
-    simp, Finset.sum_singleton, smul_zero] at hsum; exact hsum
+  obtain ⟨_, hfin, hsum, -, -⟩ := hx
+  have htf : hfin.toFinset = ({(0 : V3)} : Finset V3) := by
+    ext z
+    simp
+  rwa [htf, Finset.sum_singleton, smul_zero] at hsum
 
 private lemma localFan_not_collinear_rhoNode {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)}
     (hlf : LocalFan V E FF) (hedge : ∀ v ∈ V, ∃ w, {v, w} ∈ E) {v : V3} (hv : v ∈ V) :
@@ -1097,10 +1178,17 @@ private lemma fan_no_vertex_on_edge {V : Set V3} {E : Set (Set V3)} (hfan : FAN 
   have hu0 : u ≠ 0 := fun h0 => hfan.2.2.2.1 (h0 ▸ hu)
   have hmem : u ∈ affGe ({(0 : V3)} : Set V3) ({v, w} ∩ {u}) := by
     rw [← hfan.2.2.2.2.2 {v, w} (Or.inl he) {u} (Or.inr ⟨u, hu, rfl⟩)]
-    exact ⟨mem_affGe_pair_zero hv0 hw0 hvw hα hβ heq, by change Affsign _ _ _ u; simpa only
-      [one_smul] using mem_affSign_singleton_zero (sgn := (0 ≤ ·)) hu0 zero_le_one⟩
-  exact hu0 (affGe_empty_zero_eq ((show ({v, w} : Set V3) ∩ {u} = ∅ by ext x; simp; rintro (rfl |
-    rfl) hx; exact huv hx.symm; exact huw hx.symm) ▸ hmem))
+    refine ⟨mem_affGe_pair_zero hv0 hw0 hvw hα hβ heq, ?_⟩
+    change Affsign _ _ _ u
+    simpa only [one_smul] using mem_affSign_singleton_zero (sgn := (0 ≤ ·)) hu0 zero_le_one
+  have hinter : ({v, w} : Set V3) ∩ {u} = ∅ := by
+    ext x
+    simp only [Set.mem_inter_iff, Set.mem_insert_iff, Set.mem_singleton_iff,
+      Set.mem_empty_iff_false, iff_false]
+    rintro ⟨rfl | rfl, hx⟩
+    · exact huv hx.symm
+    · exact huw hx.symm
+  exact hu0 (affGe_empty_zero_eq (hinter ▸ hmem))
 
 private lemma fan_no_same_ray {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E) {a b : V3}
     (ha : a ∈ V) (hb : b ∈ V) (hab : a ≠ b) {c : ℝ} (hc : 0 < c) (heq : a = c • b) : False := by
@@ -1108,12 +1196,15 @@ private lemma fan_no_same_ray {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
   have hb0 : b ≠ 0 := fun h0 => hfan.2.2.2.1 (h0 ▸ hb)
   have hmem : a ∈ affGe ({(0 : V3)} : Set V3) ({a} ∩ {b}) := by
     rw [← hfan.2.2.2.2.2 {a} (Or.inr ⟨a, ha, rfl⟩) {b} (Or.inr ⟨b, hb, rfl⟩)]
-    exact ⟨by change Affsign _ _ _ a; simpa only [one_smul] using mem_affSign_singleton_zero (sgn :=
-      (0 ≤ ·)) ha0 zero_le_one,
-      by change Affsign _ _ _ a; rw [heq]; exact mem_affSign_singleton_zero (sgn := (0 ≤ ·)) hb0
-        hc.le⟩
-  exact ha0 (affGe_empty_zero_eq ((show ({a} : Set V3) ∩ {b} = ∅ by ext x; simp; intro h1 h2; exact
-    hab (h1.symm.trans h2)) ▸ hmem))
+    constructor
+    · change Affsign _ _ _ a
+      simpa only [one_smul] using mem_affSign_singleton_zero (sgn := (0 ≤ ·)) ha0 zero_le_one
+    · change Affsign _ _ _ a
+      rw [heq]
+      exact mem_affSign_singleton_zero (sgn := (0 ≤ ·)) hb0 hc.le
+  have hinter : ({a} : Set V3) ∩ {b} = ∅ := by
+    exact Set.disjoint_iff_inter_eq_empty.mp (Set.disjoint_singleton.mpr hab)
+  exact ha0 (affGe_empty_zero_eq (hinter ▸ hmem))
 
 private lemma azim_eq_zero_pos_comb {v u1 u2 : V3}
     (h1 : ¬ Collinear3 (0 : V3) v u1) (h2 : ¬ Collinear3 (0 : V3) v u2)
@@ -1160,6 +1251,44 @@ private lemma plane_order_contra {xa ya xb yb : ℝ}
         [this]
     nlinarith only [h2, e1, e2, hsq, hxb, hxa0]
 
+private theorem normalized_edge_not_collinear {v w : ℕ → V3}
+    (hv_ne0 : ∀ i, v i ≠ 0) (hw_eq : ∀ i, w i = ‖v i‖⁻¹ • v i)
+    (hw_cross : ∀ i, crossV (w i) (w (i + 1)) ≠ 0) (m : ℕ) :
+    ¬ Collinear3 (0 : V3) (v m) (v (m + 1)) := by
+  intro hcol
+  rw [Collinear3, collinear_iff_of_mem (Set.mem_insert (0 : V3) {v m, v (m + 1)})] at hcol
+  obtain ⟨dir, hdir⟩ := hcol; obtain ⟨r1, hr1⟩ := hdir (v m) (by simp); obtain ⟨r2, hr2⟩ := hdir
+    (v (m + 1)) (by simp)
+  simp only [vadd_eq_add, add_zero] at hr1 hr2
+  have hr1ne : r1 ≠ 0 := fun h0 => hv_ne0 m (by rwa [h0, zero_smul] at hr1)
+  have hsm : w (m + 1) = (‖v (m + 1)‖⁻¹ * (r2 / r1) * ‖v m‖) • w m := by
+    rw [hw_eq (m + 1), hw_eq m, show v (m + 1) = (r2 / r1) • v m by rw [hr2, hr1, smul_smul,
+      div_mul_cancel₀ _ hr1ne], smul_smul, smul_smul]
+    congr 1; field_simp [norm_ne_zero_iff.mpr (hv_ne0 m)]
+  have hc0 : crossV (w m) (w (m + 1)) = 0 := by
+    have hself : crossV (w m) (w m) = 0 := by
+      apply v3_ext <;> simp [crossV_apply0, crossV_apply1, crossV_apply2, mul_comm]
+    rw [hsm, crossV_smul_right, hself, smul_zero]
+  exact hw_cross m hc0
+
+private theorem normalized_directions_not_collinear {v w : ℕ → V3}
+    (hv_ne0 : ∀ i, v i ≠ 0) (hw_eq : ∀ i, w i = ‖v i‖⁻¹ • v i)
+    (hw_unit : ∀ i, ‖w i‖ = 1) (m j : ℕ)
+    (hne : w m ≠ w j) (hneg : w m ≠ -w j) : ¬ Collinear3 (0 : V3) (v m) (v j) := by
+  intro hcol
+  rw [Collinear3, collinear_iff_of_mem (Set.mem_insert (0 : V3) {v m, v j})] at hcol
+  obtain ⟨dir, hdir⟩ := hcol; obtain ⟨r1, hr1⟩ := hdir (v m) (by simp); obtain ⟨r2, hr2⟩ := hdir
+    (v j) (by simp)
+  simp only [vadd_eq_add, add_zero] at hr1 hr2
+  have hr1ne : r1 ≠ 0 := fun h0 => hv_ne0 m (by rwa [h0, zero_smul] at hr1)
+  have hsm : w j = (‖v j‖⁻¹ * (r2 / r1) * ‖v m‖) • w m := by
+    rw [hw_eq j, hw_eq m, show v j = (r2 / r1) • v m by rw [hr2, hr1, smul_smul, div_mul_cancel₀ _
+      hr1ne], smul_smul, smul_smul]
+    congr 1; field_simp [norm_ne_zero_iff.mpr (hv_ne0 m)]
+  rcases unit_eq_or_neg_of_smul (hw_unit j) (hw_unit m) hsm with h | h
+  · exact hne h.symm
+  · exact hneg (by rw [h, neg_neg])
+
 /-- Pointed-cone bypass of `CIZMRRH` (`generic`, `circular`, `lunar`, and coplanar cases):
 a `ConvexLocalFan` of cardinality `k ≥ 3` whose face azimuths are all strictly `< π`
 automatically satisfies `noanti` and `ncop`. -/
@@ -1173,36 +1302,8 @@ private lemma fully_surrounded_face_generic_p3 {k : ℕ} (hk3 : 3 ≤ k) {v w : 
     (hw_conv : ∀ i j, 0 ≤ dotV (edgeNormal w i) (w j))
     (h_az_lt : ∀ m j, azim 0 (v m) (v (m + 1)) (v j) < Real.pi) :
     (∀ i j, w i ≠ -w j) ∧ (∃ a b, 0 < dotV (edgeNormal w a) (w b)) := by
-  have hnc_edge : ∀ m, ¬ Collinear3 (0 : V3) (v m) (v (m + 1)) := fun m hcol => by
-    rw [Collinear3, collinear_iff_of_mem (Set.mem_insert (0 : V3) {v m, v (m + 1)})] at hcol
-    obtain ⟨dir, hdir⟩ := hcol; obtain ⟨r1, hr1⟩ := hdir (v m) (by simp); obtain ⟨r2, hr2⟩ := hdir
-      (v (m + 1)) (by simp)
-    simp only [vadd_eq_add, add_zero] at hr1 hr2
-    have hr1ne : r1 ≠ 0 := fun h0 => hv_ne0 m (by rwa [h0, zero_smul] at hr1)
-    have hsm : w (m + 1) = (‖v (m + 1)‖⁻¹ * (r2 / r1) * ‖v m‖) • w m := by
-      rw [hw_eq (m + 1), hw_eq m, show v (m + 1) = (r2 / r1) • v m by rw [hr2, hr1, smul_smul,
-        div_mul_cancel₀ _ hr1ne], smul_smul, smul_smul]
-      congr 1; field_simp [norm_ne_zero_iff.mpr (hv_ne0 m)]
-    have hc0 : crossV (w m) (w (m + 1)) = 0 := by
-      rw [hsm, crossV_smul_right,
-        show crossV (w m) (w m) = 0 from v3_ext (by simp [crossV_apply0]; ring) (by simp
-          [crossV_apply1]; ring) (by simp [crossV_apply2]; ring),
-        smul_zero]
-    exact hw_cross m hc0
-  have h_nc_of_ne : ∀ m j, w m ≠ w j → w m ≠ -w j → ¬ Collinear3 (0 : V3) (v m) (v j) := fun m j hne
-    hneg hcol => by
-    rw [Collinear3, collinear_iff_of_mem (Set.mem_insert (0 : V3) {v m, v j})] at hcol
-    obtain ⟨dir, hdir⟩ := hcol; obtain ⟨r1, hr1⟩ := hdir (v m) (by simp); obtain ⟨r2, hr2⟩ := hdir
-      (v j) (by simp)
-    simp only [vadd_eq_add, add_zero] at hr1 hr2
-    have hr1ne : r1 ≠ 0 := fun h0 => hv_ne0 m (by rwa [h0, zero_smul] at hr1)
-    have hsm : w j = (‖v j‖⁻¹ * (r2 / r1) * ‖v m‖) • w m := by
-      rw [hw_eq j, hw_eq m, show v j = (r2 / r1) • v m by rw [hr2, hr1, smul_smul, div_mul_cancel₀ _
-        hr1ne], smul_smul, smul_smul]
-      congr 1; field_simp [norm_ne_zero_iff.mpr (hv_ne0 m)]
-    rcases unit_eq_or_neg_of_smul (hw_unit j) (hw_unit m) hsm with h | h
-    · exact hne h.symm
-    · exact hneg (by rw [h, neg_neg])
+  have hnc_edge := normalized_edge_not_collinear hv_ne0 hw_eq hw_cross
+  have h_nc_of_ne := normalized_directions_not_collinear hv_ne0 hw_eq hw_unit
   have h_az_zero_of_dot_zero : ∀ m j, ¬ Collinear3 (0 : V3) (v m) (v j) →
       dotV (edgeNormal w m) (w j) = 0 → ∃ a b : ℝ, 0 < b ∧ w j = a • w m + b • w (m + 1) := fun m j
         hnc hdot => by
@@ -1246,11 +1347,11 @@ private lemma fully_surrounded_face_generic_p3 {k : ℕ} (hk3 : 3 ≤ k) {v w : 
       exact ne_zero_of_norm_one (hw_unit j) ((smul_eq_zero.mp h2).resolve_left two_ne_zero)
     have hex_m : ∃ m : ℕ, m % k ≠ i % k ∧ m % k ≠ j % k := by
       by_cases h0 : 0 ≠ i % k ∧ 0 ≠ j % k
-      · exact ⟨0, by rw [Nat.mod_eq_of_lt (by omega)]; exact h0.1, by rw [Nat.mod_eq_of_lt (by
-        omega)]; exact h0.2⟩
+      · have hmod : 0 % k = 0 := Nat.zero_mod _
+        exact ⟨0, by simpa only [hmod] using h0.1, by simpa only [hmod] using h0.2⟩
       · by_cases h1 : 1 ≠ i % k ∧ 1 ≠ j % k
-        · exact ⟨1, by rw [Nat.mod_eq_of_lt (by omega)]; exact h1.1, by rw [Nat.mod_eq_of_lt (by
-          omega)]; exact h1.2⟩
+        · have hmod : 1 % k = 1 := Nat.mod_eq_of_lt (by omega)
+          exact ⟨1, by simpa only [hmod] using h1.1, by simpa only [hmod] using h1.2⟩
         · refine ⟨2, ?_, ?_⟩ <;> (rw [Nat.mod_eq_of_lt (by omega)]; omega)
     obtain ⟨m, hmi, hmj⟩ := hex_m
     have hnc_i : ¬ Collinear3 (0 : V3) (v m) (v i) :=
@@ -1268,7 +1369,8 @@ private lemma fully_surrounded_face_generic_p3 {k : ℕ} (hk3 : 3 ≤ k) {v w : 
     obtain ⟨aj, bj, hbj, hwj⟩ := h_az_zero_of_dot_zero m j hnc_j hdj0
     have hsum0 : (ai + aj) • w m + (bi + bj) • w (m + 1) = 0 := by
       calc (ai + aj) • w m + (bi + bj) • w (m + 1)
-          = (ai • w m + bi • w (m + 1)) + (aj • w m + bj • w (m + 1)) := by rw [add_smul, add_smul];
+          = (ai • w m + bi • w (m + 1)) + (aj • w m + bj • w (m + 1)) := by
+            rw [add_smul, add_smul]
             abel
         _ = w i + w j := by rw [← hwi, ← hwj]
         _ = 0 := by rw [hanti, neg_add_cancel]
@@ -1313,8 +1415,8 @@ private lemma fully_surrounded_face_generic_p3 {k : ℕ} (hk3 : 3 ≤ k) {v w : 
         rw [crossV_dot_cycle, crossV_anticomm e2 n, he2n, neg_neg, dotV_comm]
       have hc2 : dotV (crossV e1 (w j)) n = dotV (w j) e2 := by
         simp only [e2, dotV, crossV_apply0, crossV_apply1, crossV_apply2]; ring
-      rw [he1e2, (norm_eq_one_iff_dotV n).mp hn1, one_smul, hdn, zero_smul, zero_add, hc1, hc2] at
-        hcr
+      have hnn := (norm_eq_one_iff_dotV n).mp hn1
+      rw [he1e2, hnn, one_smul, hdn, zero_smul, zero_add, hc1, hc2] at hcr
       exact hcr
     have hnorm2 : ∀ j, dotV (w j) e1 ^ 2 + dotV (w j) e2 ^ 2 = 1 := fun j => by
       have h1 := (norm_eq_one_iff_dotV (w j)).mp (hw_unit j)
@@ -1418,15 +1520,20 @@ theorem FAN_PERIMETER_LE_2PI_of_fully_surrounded {V : Set V3} {E : Set (Set V3)}
   have hv_inj : ∀ a b, a % k ≠ b % k → v a ≠ v b := by
     let f : Fin k → {x // x ∈ hVfin.toFinset} := fun i => ⟨v i.1, hVfin.mem_toFinset.mpr (hv_mem
       i.1)⟩
-    have hinj := ((Fintype.bijective_iff_surjective_and_card f).mpr
-      ⟨fun ⟨x, hx⟩ => let ⟨i, hik, hxi⟩ := s5_orbit_map_explicit hcl.1 hedge d0.1 x hv0V
-        (hVfin.mem_toFinset.mp hx); ⟨⟨i, hik⟩, Subtype.ext hxi.symm⟩,
-       by rw [Fintype.card_fin, Fintype.card_coe]; exact Set.ncard_eq_toFinset_card V hVfin⟩).1
+    have hf : Function.Surjective f := by
+      rintro ⟨x, hx⟩
+      obtain ⟨i, hik, hxi⟩ :=
+        s5_orbit_map_explicit hcl.1 hedge d0.1 x hv0V (hVfin.mem_toFinset.mp hx)
+      exact ⟨⟨i, hik⟩, Subtype.ext hxi.symm⟩
+    have hinj := ((Fintype.bijective_iff_surjective_and_card f).mpr ⟨hf, by
+      rw [Fintype.card_fin, Fintype.card_coe]
+      exact Set.ncard_eq_toFinset_card V hVfin⟩).1
     intro a b hne heqv; rw [← periodic_mod v hv_per a, ← periodic_mod v hv_per b] at heqv
     exact hne (congrArg Fin.val (hinj (Subtype.ext heqv : f ⟨a % k, Nat.mod_lt a hk0⟩ = f ⟨b % k,
       Nat.mod_lt b hk0⟩)))
-  have hv_edge : ∀ i, {v i, v (i + 1)} ∈ E := fun i => by rw [hv_succ]; exact hsubFF
-    ((LOCAL_FAN_RHO_NODE_PROS h2).1 (v i) (hv_mem i))
+  have hv_edge : ∀ i, {v i, v (i + 1)} ∈ E := fun i => by
+    rw [hv_succ]
+    exact hsubFF ((LOCAL_FAN_RHO_NODE_PROS h2).1 (v i) (hv_mem i))
   set w : ℕ → V3 := fun i => ‖v i‖⁻¹ • v i
   have hw_inj : ∀ a b, a % k ≠ b % k → w a ≠ w b := fun a b hne heqw =>
     fan_no_same_ray hfan (hv_mem a) (hv_mem b) (hv_inj a b hne)
@@ -1441,15 +1548,18 @@ theorem FAN_PERIMETER_LE_2PI_of_fully_surrounded {V : Set V3} {E : Set (Set V3)}
         h0)).resolve_left
       (mul_ne_zero (inv_ne_zero (norm_ne_zero_iff.mpr (hv_ne0 i))) (inv_ne_zero
         (norm_ne_zero_iff.mpr (hv_ne0 (i + 1)))))
-    apply (show ¬ Collinear ℝ ({(0 : V3), v i, v (i + 1)} : Set V3) by rw [hv_succ]; exact
-      localFan_not_collinear_rhoNode hcl.1 hedge (hv_mem i))
+    have hnc : ¬ Collinear ℝ ({(0 : V3), v i, v (i + 1)} : Set V3) := by
+      rw [hv_succ]
+      exact localFan_not_collinear_rhoNode hcl.1 hedge (hv_mem i)
+    apply hnc
     rw [collinear_iff_of_mem (Set.mem_insert (0 : V3) {v i, v (i + 1)})]; refine ⟨v i, fun p hp =>
       ?_⟩
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hp; rcases hp with rfl | rfl | rfl
     · exact ⟨0, by simp⟩
     · exact ⟨1, by simp⟩
-    · exact ⟨dotV (v (i + 1)) (v i) / dotV (v i) (v i), by rw [vadd_eq_add, add_zero]; exact
-      parallel_of_cross_eq_zero (hv_ne0 i) hcv⟩
+    · refine ⟨dotV (v (i + 1)) (v i) / dotV (v i) (v i), ?_⟩
+      rw [vadd_eq_add, add_zero]
+      exact parallel_of_cross_eq_zero (hv_ne0 i) hcv
   have hw_conv : ∀ i j, 0 ≤ dotV (edgeNormal w i) (w j) := fun i j => by
     have h2' : dotV (crossV (w i) (w (i + 1))) (w j) = (‖v i‖⁻¹ * ‖v (i + 1)‖⁻¹ * ‖v j‖⁻¹) * dotV
       (crossV (v i) (v (i + 1))) (v j) := by
@@ -1470,16 +1580,17 @@ theorem FAN_PERIMETER_LE_2PI_of_fully_surrounded {V : Set V3} {E : Set (Set V3)}
       (hv_mem j) (hv_inj j i h1.symm) (hv_inj j (i + 1) h2.symm) (by positivity) (by positivity)
         heq_v
   have h_az_lt : ∀ m j, azim 0 (v m) (v (m + 1)) (v j) < Real.pi := fun m j => by
-    have hdFF : (v m, v (m + 1)) ∈ FF := by rw [hv_succ]; exact (LOCAL_FAN_RHO_NODE_PROS h2).1 (v m)
-      (hv_mem m)
+    have hdFF : (v m, v (m + 1)) ∈ FF := by
+      rw [hv_succ]
+      exact (LOCAL_FAN_RHO_NODE_PROS h2).1 (v m) (hv_mem m)
     obtain ⟨-, -, -, -, -, hee⟩ := hcl.1
     have hgt1 : 1 < (ee (v m) E).ncard := by have := hee (v m) (hv_mem m); omega
     have huw := (hcl.2 _ hdFF).2 (hv_mem j)
     have hlt' := hlt _ hdFF
     simp only [wedgeInFanGe, azimInFan, hgt1, ↓reduceIte] at huw hlt'
     exact lt_of_le_of_lt huw.2 hlt'
-  obtain ⟨hw_noanti, hncop⟩ := fully_surrounded_face_generic_p3 hk3 hv_ne0 (fun i => by simp
-    [hv_per]) (fun _ => rfl)
+  obtain ⟨hw_noanti, hncop⟩ := fully_surrounded_face_generic_p3 hk3 hv_ne0
+    (fun i => by simp [hv_per]) (fun _ => rfl)
     (fun i => norm_inv_smul_unit (hv_ne0 i)) hw_cross hw_inj hw_conv h_az_lt
   rw [FAN_PERIMETER_INVARIANT_CARD_V hcl.1 hedge d0.1 hv0V, show k - 1 + 1 = k from by omega,
     Finset.sum_congr rfl fun i _ => (arcV_smul_pos (inv_pos.mpr (norm_pos_iff.mpr (hv_ne0 i)))

@@ -318,7 +318,7 @@ theorem iys_deltaY_pos {y1 y2 y3 y4 y5 y6 : ℝ} (hb : iysInBox y1 y2 y3 y4 y5 y
     rw [hsub]
     have hc2 : (3136 : ℝ) - 1253.16 = 1882.84 := by norm_num
     linarith [huu, hd4sq, hcc, hc2]
-  show 0 < deltaX (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6)
+  change 0 < deltaX (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6)
   by_contra hnn
   push Not at hnn
   have h4pos : (0 : ℝ) ≤ 4 * (y1 * y1) := by positivity

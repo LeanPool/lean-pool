@@ -341,24 +341,41 @@ private theorem sin_le_toR_sinHi {x : Int} (hx0 : 0 ≤ x) (hxr : toR x ≤ Real
   set x9h := mulHi (mulHi x5h x2h) x2h
   have h2l : toR x2l ≤ toR x ^ 2 := by rw [sq]; exact toR_mulLo_le
   have h2h : toR x ^ 2 ≤ toR x2h := by rw [sq]; exact toR_le_mulHi
-  have h2lnn : 0 ≤ toR x2l := div_nonneg (by exact_mod_cast Int.ediv_nonneg (mul_nonneg hx0 hx0)
-    s_pos_I.le) s_pos_R.le
-  have h3l : toR x3l ≤ toR x ^ 3 := le_trans toR_mulLo_le (by rw [pow_succ]; exact
-    mul_le_mul_of_nonneg_right h2l hxR)
-  have h3h : toR x ^ 3 ≤ toR x3h := le_trans (by rw [pow_succ]; exact mul_le_mul_of_nonneg_right h2h
-    hxR) toR_le_mulHi
-  have h3lnn : 0 ≤ toR x3l := div_nonneg (by exact_mod_cast Int.ediv_nonneg (mul_nonneg
-    (Int.ediv_nonneg (mul_nonneg hx0 hx0) s_pos_I.le) hx0) s_pos_I.le) s_pos_R.le
-  have h5h : toR x ^ 5 ≤ toR x5h := le_trans (by rw [show (5:ℕ)=3+2 by rfl, pow_add]; exact
-    mul_le_mul h3h h2h (by positivity) (by linarith [pow_nonneg hxR 3])) toR_le_mulHi
-  have h5l : toR (mulLo x3l x2l) ≤ toR x ^ 5 := le_trans toR_mulLo_le (by rw [show (5:ℕ)=3+2 by rfl,
-    pow_add]; exact mul_le_mul h3l h2l h2lnn (by positivity))
-  have h7l : toR x7l ≤ toR x ^ 7 := le_trans toR_mulLo_le (by rw [show (7:ℕ)=5+2 by rfl, pow_add];
-    exact mul_le_mul h5l h2l h2lnn (by positivity))
-  have h7h : toR x ^ 7 ≤ toR (mulHi x5h x2h) := le_trans (by rw [show (7:ℕ)=5+2 by rfl, pow_add];
-    exact mul_le_mul h5h h2h (by positivity) (by linarith [pow_nonneg hxR 5])) toR_le_mulHi
-  have h9h : toR x ^ 9 ≤ toR x9h := le_trans (by rw [show (9:ℕ)=7+2 by rfl, pow_add]; exact
-    mul_le_mul h7h h2h (by positivity) (by linarith [pow_nonneg hxR 7])) toR_le_mulHi
+  have h2lnn : 0 ≤ toR x2l := by
+    apply div_nonneg _ s_pos_R.le
+    exact_mod_cast Int.ediv_nonneg (mul_nonneg hx0 hx0) s_pos_I.le
+  have h3l : toR x3l ≤ toR x ^ 3 := by
+    refine le_trans toR_mulLo_le ?_
+    rw [pow_succ]
+    exact mul_le_mul_of_nonneg_right h2l hxR
+  have h3h : toR x ^ 3 ≤ toR x3h := by
+    refine le_trans ?_ toR_le_mulHi
+    rw [pow_succ]
+    exact mul_le_mul_of_nonneg_right h2h hxR
+  have h3lnn : 0 ≤ toR x3l := by
+    apply div_nonneg _ s_pos_R.le
+    exact_mod_cast Int.ediv_nonneg
+      (mul_nonneg (Int.ediv_nonneg (mul_nonneg hx0 hx0) s_pos_I.le) hx0) s_pos_I.le
+  have h5h : toR x ^ 5 ≤ toR x5h := by
+    refine le_trans ?_ toR_le_mulHi
+    rw [show (5 : ℕ) = 3 + 2 by rfl, pow_add]
+    exact mul_le_mul h3h h2h (by positivity) (by linarith [pow_nonneg hxR 3])
+  have h5l : toR (mulLo x3l x2l) ≤ toR x ^ 5 := by
+    refine le_trans toR_mulLo_le ?_
+    rw [show (5 : ℕ) = 3 + 2 by rfl, pow_add]
+    exact mul_le_mul h3l h2l h2lnn (by positivity)
+  have h7l : toR x7l ≤ toR x ^ 7 := by
+    refine le_trans toR_mulLo_le ?_
+    rw [show (7 : ℕ) = 5 + 2 by rfl, pow_add]
+    exact mul_le_mul h5l h2l h2lnn (by positivity)
+  have h7h : toR x ^ 7 ≤ toR (mulHi x5h x2h) := by
+    refine le_trans ?_ toR_le_mulHi
+    rw [show (7 : ℕ) = 5 + 2 by rfl, pow_add]
+    exact mul_le_mul h5h h2h (by positivity) (by linarith [pow_nonneg hxR 5])
+  have h9h : toR x ^ 9 ≤ toR x9h := by
+    refine le_trans ?_ toR_le_mulHi
+    rw [show (9 : ℕ) = 7 + 2 by rfl, pow_add]
+    exact mul_le_mul h7h h2h (by positivity) (by linarith [pow_nonneg hxR 7])
   have hd6 : toR (x3l.ediv 6) ≤ toR x3l / 6 := by
     unfold toR; have h := ediv_le_div (a := x3l) (b := 6) (by decide)
     have h1 := div_le_div_of_nonneg_right h s_pos_R.le
@@ -416,27 +433,28 @@ private theorem toR_asinLo_le {u : Int} (hu0 : 0 ≤ u) (hu1 : u < S) :
   have hp17 : 0 ≤ p17 ∧ toR p17 ≤ toR u ^ 17 := hstep p15 15 hp15.1 hp15.2
   have hp19 : 0 ≤ p19 ∧ toR p19 ≤ toR u ^ 19 := hstep p17 17 hp17.1 hp17.2
   have hp21 : 0 ≤ p21 ∧ toR p21 ≤ toR u ^ 21 := hstep p19 19 hp19.1 hp19.2
-  have ht0 := hmul 1000000000000 u 1 (toR u ^ 1) (by decide) hp1.1 (by unfold toR S; norm_num) hp1.2
-  have ht1 := hmul 166666666666 p3 (1/6) (toR u ^ 3) (by decide) hp3.1 (by unfold toR S; norm_num)
+  have ht0 := hmul 1000000000000 u 1 (toR u ^ 1) (by decide) hp1.1
+    (by norm_num [toR, S]) hp1.2
+  have ht1 := hmul 166666666666 p3 (1 / 6) (toR u ^ 3) (by decide) hp3.1 (by norm_num [toR, S])
     hp3.2
-  have ht2 := hmul 75000000000 p5 (3/40) (toR u ^ 5) (by decide) hp5.1 (by unfold toR S; norm_num)
+  have ht2 := hmul 75000000000 p5 (3 / 40) (toR u ^ 5) (by decide) hp5.1 (by norm_num [toR, S])
     hp5.2
-  have ht3 := hmul 44642857142 p7 (5/112) (toR u ^ 7) (by decide) hp7.1 (by unfold toR S; norm_num)
+  have ht3 := hmul 44642857142 p7 (5 / 112) (toR u ^ 7) (by decide) hp7.1 (by norm_num [toR, S])
     hp7.2
-  have ht4 := hmul 30381944444 p9 (35/1152) (toR u ^ 9) (by decide) hp9.1 (by unfold toR S;
-    norm_num) hp9.2
-  have ht5 := hmul 22372159090 p11 (63/2816) (toR u ^ 11) (by decide) hp11.1 (by unfold toR S;
-    norm_num) hp11.2
-  have ht6 := hmul 17352764423 p13 (231/13312) (toR u ^ 13) (by decide) hp13.1 (by unfold toR S;
-    norm_num) hp13.2
-  have ht7 := hmul 13964843750 p15 (143/10240) (toR u ^ 15) (by decide) hp15.1 (by unfold toR S;
-    norm_num) hp15.2
-  have ht8 := hmul 11551800896 p17 (6435/557056) (toR u ^ 17) (by decide) hp17.1 (by unfold toR S;
-    norm_num) hp17.2
-  have ht9 := hmul 9761609529 p19 (12155/1245184) (toR u ^ 19) (by decide) hp19.1 (by unfold toR S;
-    norm_num) hp19.2
-  have ht10 := hmul 8390335809 p21 (46189/5505024) (toR u ^ 21) (by decide) hp21.1 (by unfold toR S;
-    norm_num) hp21.2
+  have ht4 := hmul 30381944444 p9 (35 / 1152) (toR u ^ 9) (by decide) hp9.1
+    (by norm_num [toR, S]) hp9.2
+  have ht5 := hmul 22372159090 p11 (63 / 2816) (toR u ^ 11) (by decide) hp11.1
+    (by norm_num [toR, S]) hp11.2
+  have ht6 := hmul 17352764423 p13 (231 / 13312) (toR u ^ 13) (by decide) hp13.1
+    (by norm_num [toR, S]) hp13.2
+  have ht7 := hmul 13964843750 p15 (143 / 10240) (toR u ^ 15) (by decide) hp15.1
+    (by norm_num [toR, S]) hp15.2
+  have ht8 := hmul 11551800896 p17 (6435 / 557056) (toR u ^ 17) (by decide) hp17.1
+    (by norm_num [toR, S]) hp17.2
+  have ht9 := hmul 9761609529 p19 (12155 / 1245184) (toR u ^ 19) (by decide) hp19.1
+    (by norm_num [toR, S]) hp19.2
+  have ht10 := hmul 8390335809 p21 (46189 / 5505024) (toR u ^ 21) (by decide) hp21.1
+    (by norm_num [toR, S]) hp21.2
   have hsum : toR (0 + mulLo 1000000000000 u + mulLo 166666666666 p3 + mulLo 75000000000 p5 +
       mulLo 44642857142 p7 + mulLo 30381944444 p9 + mulLo 22372159090 p11 + mulLo 17352764423 p13 +
       mulLo 13964843750 p15 + mulLo 11551800896 p17 + mulLo 9761609529 p19 + mulLo 8390335809 p21) ≤
@@ -484,30 +502,30 @@ private theorem arcsin_le_toR_asinHi {u : Int} (hu0 : 0 ≤ u) (hu1 : u < S) :
   have hp19 : toR u ^ 19 ≤ toR p19 := hstep p17 17 hp17
   have hp21 : toR u ^ 21 ≤ toR p21 := hstep p19 19 hp19
   have hp23 : toR u ^ 23 ≤ toR p23 := hstep p21 21 hp21
-  have ht0 := hmul 1000000000000 u 1 (toR u ^ 1) (by norm_num) (by positivity) (by unfold toR S;
-    norm_num) hp1
-  have ht1 := hmul 166666666667 p3 (1/6) (toR u ^ 3) (by norm_num) (by positivity) (by unfold toR S;
-    norm_num) hp3
-  have ht2 := hmul 75000000000 p5 (3/40) (toR u ^ 5) (by norm_num) (by positivity) (by unfold toR S;
-    norm_num) hp5
-  have ht3 := hmul 44642857143 p7 (5/112) (toR u ^ 7) (by norm_num) (by positivity) (by unfold toR
-    S; norm_num) hp7
-  have ht4 := hmul 30381944445 p9 (35/1152) (toR u ^ 9) (by norm_num) (by positivity) (by unfold toR
-    S; norm_num) hp9
-  have ht5 := hmul 22372159091 p11 (63/2816) (toR u ^ 11) (by norm_num) (by positivity) (by unfold
-    toR S; norm_num) hp11
-  have ht6 := hmul 17352764424 p13 (231/13312) (toR u ^ 13) (by norm_num) (by positivity) (by unfold
-    toR S; norm_num) hp13
-  have ht7 := hmul 13964843750 p15 (143/10240) (toR u ^ 15) (by norm_num) (by positivity) (by unfold
-    toR S; norm_num) hp15
-  have ht8 := hmul 11551800897 p17 (6435/557056) (toR u ^ 17) (by norm_num) (by positivity) (by
+  have ht0 := hmul 1000000000000 u 1 (toR u ^ 1) (by norm_num) (by positivity)
+    (by norm_num [toR, S]) hp1
+  have ht1 := hmul 166666666667 p3 (1 / 6) (toR u ^ 3) (by norm_num) (by positivity)
+    (by norm_num [toR, S]) hp3
+  have ht2 := hmul 75000000000 p5 (3 / 40) (toR u ^ 5) (by norm_num) (by positivity)
+    (by norm_num [toR, S]) hp5
+  have ht3 := hmul 44642857143 p7 (5 / 112) (toR u ^ 7) (by norm_num) (by positivity)
+    (by norm_num [toR, S]) hp7
+  have ht4 := hmul 30381944445 p9 (35 / 1152) (toR u ^ 9) (by norm_num) (by positivity)
+    (by norm_num [toR, S]) hp9
+  have ht5 := hmul 22372159091 p11 (63 / 2816) (toR u ^ 11) (by norm_num) (by positivity)
+    (by norm_num [toR, S]) hp11
+  have ht6 := hmul 17352764424 p13 (231 / 13312) (toR u ^ 13) (by norm_num) (by positivity)
+    (by norm_num [toR, S]) hp13
+  have ht7 := hmul 13964843750 p15 (143 / 10240) (toR u ^ 15) (by norm_num) (by positivity)
+    (by norm_num [toR, S]) hp15
+  have ht8 := hmul 11551800897 p17 (6435 / 557056) (toR u ^ 17) (by norm_num) (by positivity) (by
     unfold toR S; norm_num) hp17
-  have ht9 := hmul 9761609530 p19 (12155/1245184) (toR u ^ 19) (by norm_num) (by positivity) (by
+  have ht9 := hmul 9761609530 p19 (12155 / 1245184) (toR u ^ 19) (by norm_num) (by positivity) (by
     unfold toR S; norm_num) hp19
-  have ht10 := hmul 8390335810 p21 (46189/5505024) (toR u ^ 21) (by norm_num) (by positivity) (by
+  have ht10 := hmul 8390335810 p21 (46189 / 5505024) (toR u ^ 21) (by norm_num) (by positivity) (by
     unfold toR S; norm_num) hp21
-  have hnum11 := hmul 7312525874 p23 (88179/12058624) (toR u ^ 23) (by norm_num) (by positivity) (by
-    unfold toR S; norm_num) hp23
+  have hnum11 := hmul 7312525874 p23 (88179 / 12058624) (toR u ^ 23) (by norm_num) (by positivity)
+    (by norm_num [toR, S]) hp23
   have hden11 : 0 < toR (S - u2) ∧ toR (S - u2) ≤ 1 - toR u ^ 2 := by
     have h1 : toR (S - u2) = 1 - toR u2 := by unfold toR; push_cast; field_simp [s_pos_R.ne']
     have h2 : toR u ^ 2 ≤ toR u2 := by rw [sq]; exact toR_le_mulHi
@@ -826,7 +844,9 @@ theorem packIneqAWAZLDCD_proved : WAZLDCD_bank := by
   intro x1 x2 x3 x4 x5 x6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
   set y := Real.sqrt x1
   have hy_lo : (2 : ℝ) ≤ y := by rw [Real.le_sqrt (by norm_num) (by linarith)]; norm_num; linarith
-  have hy_hi : y ≤ 2.52 := by rw [Real.sqrt_le_iff]; constructor; norm_num; linarith
+  have hy_hi : y ≤ 2.52 := by
+    rw [Real.sqrt_le_iff]
+    exact ⟨by norm_num, by linarith⟩
   have hx2_eq : Real.sqrt x2 = 2 := by
     have : x2 = 4 := le_antisymm h2h h2l; rw [this, show (4 : ℝ) = 2 * 2 by norm_num,
       Real.sqrt_mul_self (by norm_num)]
@@ -885,8 +905,8 @@ theorem packIneqAWAZLDCD_proved : WAZLDCD_bank := by
       unfold toR S; push_cast; ring
     linarith
   exact checkChain_mem hmain wazPts (by decide) waz_chain_ok 2000000000000 2520000000000
-    (by decide) (by decide) y (by unfold toR S; norm_num; linarith) (by unfold toR S; norm_num;
-      linarith)
+    (by decide) (by decide) y (by norm_num [toR, S]; linarith)
+    (by norm_num [toR, S]; linarith)
 
 /-! ## 7. Target 2: `bank_6096597438b` (`IV_C6096597438b`, MVT [7,64] + 30 intervals) -/
 
@@ -924,8 +944,8 @@ theorem bank_6096597438b_proved : bank_6096597438b := by
       have hb_pos : 0 < b := by omega
       have hcos_pos : 0 < Real.cos 0.797 := Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos], by
         have := Real.pi_gt_d20; linarith⟩
-      have hcos_lt1 : Real.cos 0.797 < 1 := lt_of_le_of_lt cos797_le_hi (by unfold toR cos797Hi S;
-        norm_num)
+      have hcos_lt1 : Real.cos 0.797 < 1 :=
+        lt_of_le_of_lt cos797_le_hi (by norm_num [toR, cos797Hi, S])
       have hmono := mul_arcsin_sin_div_mono hcos_pos hcos_lt1 (by linarith) htb
       have harg_le_hi : Real.pi / toR b ≤ toR (divHi piHi b) :=
         le_trans (div_le_div_of_nonneg_right pi_lt_piHi.le (by linarith)) (toR_divHi_ge hb_pos)
@@ -934,14 +954,16 @@ theorem bank_6096597438b_proved : bank_6096597438b := by
           exact_mod_cast harg_le) s_pos_R.le
         have h2 : toR (piLo.ediv 2) ≤ Real.pi / 2 := by
           unfold toR; have hf := ediv_le_div (a := piLo) (b := 2) (by decide)
-          have h1' := div_le_div_of_nonneg_right hf s_pos_R.le; have hp := piLo_lt_pi; unfold toR at
-            hp
+          have h1' := div_le_div_of_nonneg_right hf s_pos_R.le
+          have hp := piLo_lt_pi
+          unfold toR at hp
           push_cast at h1' ⊢; linarith [show (piLo : ℝ) / 2 / (S : ℝ) = (piLo : ℝ) / (S : ℝ) / 2 by
             ring]
         linarith
-      have hsin_le : Real.sin (Real.pi / toR b) ≤ toR (sinHi (divHi piHi b)) :=
-        le_trans (Real.sin_le_sin_of_le_of_le_pi_div_two (by linarith [Real.pi_pos, show 0 < Real.pi
-          / toR b from div_pos Real.pi_pos (by linarith)]) harg_pi2 harg_le_hi)
+      have hsin_le : Real.sin (Real.pi / toR b) ≤ toR (sinHi (divHi piHi b)) := by
+        have harg : 0 ≤ Real.pi / toR b := div_nonneg Real.pi_pos.le (by linarith)
+        exact le_trans (Real.sin_le_sin_of_le_of_le_pi_div_two
+          (by linarith [Real.pi_pos]) harg_pi2 harg_le_hi)
           (sin_le_toR_sinHi harg0 harg_pi2)
       have hu_le : Real.cos 0.797 * Real.sin (Real.pi / toR b) ≤ toR (mulHi cos797Hi (sinHi (divHi
         piHi b))) :=
@@ -973,8 +995,8 @@ theorem bank_6096597438b_proved : bank_6096597438b := by
       have hpi := piLo_lt_pi
       linarith
     exact checkChain_mem hstep c6096Pts (by decide) c6096_chain_ok 3000000000000 7000000000000
-      (by decide) (by decide) k (by unfold toR S; norm_num; linarith) (by unfold toR S; norm_num;
-        linarith)
+      (by decide) (by decide) k (by norm_num [toR, S]; linarith)
+      (by norm_num [toR, S]; linarith)
 
 /-! ## 8. Target 3: `bank_1965189142a` (`IV_C1965189142a` BIEFJHU, 966 boxes) -/
 
@@ -989,7 +1011,8 @@ private theorem biefC_hasDerivAt {h : ℝ} (hh1 : 1 ≤ h) (hh2 : h ≤ 1.26) :
   have h1 : HasDerivAt (fun x => x * Real.sqrt 3 / 4) (Real.sqrt 3 / 4) h :=
     (((hasDerivAt_id h).mul_const (Real.sqrt 3)).div_const 4).congr_deriv (by ring)
   have h2 : HasDerivAt (fun x => 1 - (x / 2) ^ 2) (-h / 2) h :=
-    ((hasDerivAt_const h (1 : ℝ)).sub (((hasDerivAt_id h).div_const 2).pow 2)).congr_deriv (by simp;
+    ((hasDerivAt_const h (1 : ℝ)).sub (((hasDerivAt_id h).div_const 2).pow 2)).congr_deriv (by
+      simp
       ring)
   have h3 : HasDerivAt (fun x => Real.sqrt (1 - (x / 2) ^ 2) / 2)
       (-h / (8 * Real.sqrt (1 - (h / 2) ^ 2))) h :=
@@ -1256,14 +1279,17 @@ private theorem checkBiefLeaf_sound {hlo hhi klo khi rHi : Int}
         exact_mod_cast harg_le) s_pos_R.le
       have h2 : toR (piLo.ediv 2) ≤ Real.pi / 2 := by
         unfold toR; have hf := ediv_le_div (a := piLo) (b := 2) (by decide)
-        have h1' := div_le_div_of_nonneg_right hf s_pos_R.le; have hp := piLo_lt_pi; unfold toR at
-          hp
+        have h1' := div_le_div_of_nonneg_right hf s_pos_R.le
+        have hp := piLo_lt_pi
+        unfold toR at hp
         push_cast at h1' ⊢; linarith [show (piLo : ℝ) / 2 / (S : ℝ) = (piLo : ℝ) / (S : ℝ) / 2 by
           ring]
       linarith
-    have hsin_le : Real.sin (Real.pi / toR khi) ≤ toR (sinHi (divHi piHi khi)) :=
-      le_trans (Real.sin_le_sin_of_le_of_le_pi_div_two (by linarith [Real.pi_pos, show 0 < Real.pi /
-        toR khi from div_pos Real.pi_pos (by linarith [h3_klo, hk1, hk2])]) harg_pi2 harg_le_hi)
+    have hsin_le : Real.sin (Real.pi / toR khi) ≤ toR (sinHi (divHi piHi khi)) := by
+      have harg : 0 ≤ Real.pi / toR khi :=
+        div_nonneg Real.pi_pos.le (by linarith [h3_klo, hk1, hk2])
+      exact le_trans (Real.sin_le_sin_of_le_of_le_pi_div_two
+        (by linarith [Real.pi_pos]) harg_pi2 harg_le_hi)
         (sin_le_toR_sinHi harg0 harg_pi2)
     have hu_le : biefC h * Real.sin (Real.pi / toR khi) ≤ toR (mulHi cHi (sinHi (divHi piHi khi)))
       :=

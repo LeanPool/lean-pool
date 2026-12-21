@@ -33,7 +33,7 @@ from Flyspeck `tame_defs.hl`, `fan/hypermap_and_fan.hl`, and `formal_lp/hypermap
 section
 namespace Kepler.Text.TameLp
 
-open Kepler.Geom Kepler.Text.Fan Classical
+open Kepler.Geom Kepler.Text.Fan
 
 /-- HOL `hypermap_of_fan (vec 0, V, E)`, specialized at origin `0`. -/
 noncomputable def hypermapOfFanTl (V : Set V3) (E : Set (Set V3)) (hfan : FAN 0 V E) :
@@ -150,6 +150,7 @@ def ESTD (V : Set V3) : Set (Set V3) :=
   {e | ∃ v w : V3, e = {v, w} ∧ v ∈ V ∧ w ∈ V ∧ v ≠ w ∧ dist v w ≤ 2 * h0}
 def ECTC (V : Set V3) : Set (Set V3) :=
   {e | ∃ v w : V3, e = {v, w} ∧ v ∈ V ∧ w ∈ V ∧ v ≠ w ∧ dist v w = 2}
+open Classical in
 noncomputable def scriptL (V : Set V3) : ℝ :=
   if h : V.Finite then Finset.sum h.toFinset (fun v => lmfun (‖v‖ / 2)) else 0
 def Contravening (V : Set V3) : Prop :=
@@ -366,7 +367,7 @@ theorem contravening_lp_fan_of_fan (V : Set V3) (hfan : FAN 0 V (ESTD V))
   have h20 : (2 : ℝ) * h0 = 2.52 := by norm_num [h0]
   exact hne ⟨v, w, rfl, hv, hw, hvw, by linarith⟩
 
-private theorem setSum_image_injOn_aux {α β : Type*} [DecidableEq β] {s : Set α}
+private theorem setSum_image_injOn_aux {α β : Type*} {s : Set α}
     (hs : s.Finite) {φ : α → β} (hφ : Set.InjOn φ s) (g : β → ℝ) :
     setSum (φ '' s) g = setSum s (fun x => g (φ x)) := by
   have hfin : (φ '' s).Finite := hs.image φ
@@ -406,9 +407,10 @@ theorem perimSumFaceArc (V : Set V3) (E : Set (Set V3))
   conv_lhs => rw [perimFaceEqImageRhoNode1 V E f hloc hhedge]
   exact setSum_image_injOn_aux hfinV (fun _ _ _ _ h => congrArg Prod.fst h) _
 
-private theorem p6g_orbit_partition {α : Type*} [DecidableEq α] (D : Finset α)
+private theorem p6g_orbit_partition {α : Type*} (D : Finset α)
     (f : Equiv.Perm α) (hf : PermutesOn f D) (g : α → ℝ) :
     setSum (setOfOrbits D f) (fun o => setSum o g) = setSum (↑D : Set α) g := by
+  classical
   have hFO : (setOfOrbits D f).Finite := setOfOrbits_finite D f
   set S := hFO.toFinset
   let toF : Set α → Finset α := fun o => if h : o.Finite then h.toFinset else ∅
@@ -502,6 +504,7 @@ private theorem p6g_hrxefdm (V : Set V3) (E : Set (Set V3)) (hfan : FAN 0 V E)
     setSum (hypermapOfFanTl V E hfan).faceSet
         (fun o => setSum o (fun x => azimDart V E x * lmfun (hDart_p2 x)))
       = 2 * Real.pi * scriptL V := by
+  classical
   set H := hypermapOfFanTl V E hfan
   have hVfin : V.Finite := hfan.2.2.1.1
   have hex : ∀ v ∈ V, ∃ w, (v, w) ∈ dart1OfFan V E := fun v hv => by
@@ -516,7 +519,7 @@ private theorem p6g_hrxefdm (V : Set V3) (E : Set (Set V3)) (hfan : FAN 0 V E)
     · rintro ⟨d, hd, rfl⟩
       have hvV : d.1 ∈ V := (FAN_in_setOfEdge 0 V E d.1 d.2 hfan (dartsTl_mem hd)).1
       exact ⟨d.1, hvV, by
-        show H.node (dd d.1) = H.node d
+        change H.node (dd d.1) = H.node d
         rw [nodeTl_eq_image hfan (dartsTl_mem hd), nodeTl_eq_image hfan (hdd d.1 hvV),
           hddfst d.1 hvV]⟩
     · rintro ⟨v, hv, rfl⟩; exact ⟨dd v, mem_dartsTl (hdd v hv), rfl⟩
@@ -541,7 +544,7 @@ private theorem p6g_hrxefdm (V : Set V3) (E : Set (Set V3)) (hfan : FAN 0 V E)
         refine Finset.sum_congr rfl fun v hv => ?_
         have hvV := hVfin.mem_toFinset.mp hv
         rw [p6g_node_sum_azim_lmfun hfan (hdd v hvV)]
-        show 2 * Real.pi * lmfun (‖(dd v).1‖ / 2) = 2 * Real.pi * lmfun (‖v‖ / 2)
+        change 2 * Real.pi * lmfun (‖(dd v).1‖ / 2) = 2 * Real.pi * lmfun (‖v‖ / 2)
         rw [hddfst v hvV]
 
 private theorem p6g_sol0_pos : (0 : ℝ) < sol0 := by
@@ -580,7 +583,9 @@ private theorem p6g_face_tauVEF (V : Set V3) (E : Set (Set V3)) (hfan : FAN 0 V 
   obtain ⟨d, hd, hfd⟩ := hf
   have hfin : f.Finite := hfd ▸ H.face_finite d
   have hA : ∀ y ∈ f, azimDart V E y = azimFan 0 V E y.1 y.2 := fun y hy => by
-    have hyf : y ∈ H.face d := by show y ∈ orbitMap H.faceMap d; rwa [hfd]
+    have hyf : y ∈ H.face d := by
+      change y ∈ orbitMap H.faceMap d
+      rwa [hfd]
     have hy' : y ∈ dartOfFan V E := Set.mem_union_right _ (dartsTl_coe ▸ H.face_subset_darts hd hyf)
     have hlt : azimDart V E y < Real.pi := hsurr y hy'
     have hyne : y.1 ≠ y.2 := fun heq => by
@@ -659,7 +664,7 @@ General properties of contravening fan hypermaps ported from Flyspeck
 
 namespace Kepler.Text.TameLp
 
-open Kepler.Geom Kepler.Text.Fan Classical
+open Kepler.Geom Kepler.Text.Fan
 
 /-! ## 1. `setSum` Counting Helpers and Face-3 Closure Kit -/
 
@@ -681,12 +686,14 @@ theorem setSum_le_of_le {s : Set α} {f : α → ℝ} {c : ℝ}
 
 theorem setSum_insert {s : Set α} {a : α} (ha : a ∉ s) (hs : s.Finite)
     (f : α → ℝ) : setSum (insert a s) f = f a + setSum s f := by
+  classical
   simp only [setSum, hs.insert a, hs, dite_true, Set.Finite.toFinset_insert (hs.insert a)]
   exact Finset.sum_insert (by simpa using ha)
 
-theorem setSum_union_disjoint [DecidableEq α] {s t : Set α} {f : α → ℝ}
+theorem setSum_union_disjoint {s t : Set α} {f : α → ℝ}
     (hd : Disjoint s t) (hs : s.Finite) (ht : t.Finite) :
     setSum (s ∪ t) f = setSum s f + setSum t f := by
+  classical
   simp only [setSum, hs.union ht, hs, ht, dite_true, Set.Finite.toFinset_union hs ht]
   exact Finset.sum_union (Finset.disjoint_left.mpr fun _ ha hta =>
     Set.disjoint_left.mp hd (hs.mem_toFinset.mp ha) (ht.mem_toFinset.mp hta))
@@ -781,7 +788,7 @@ theorem wk_face_mem_faceSet {x : V3 × V3}
     (hypermapOfFanTl V E hfan).face x ∈ (hypermapOfFanTl V E hfan).faceSet :=
   ((hypermapOfFanTl V E hfan).mem_darts_iff_face_mem x).mp hx
 
-private theorem wk_orbit3 {α : Type*} [DecidableEq α] (f : Equiv.Perm α) (x : α)
+private theorem wk_orbit3 {α : Type*} (f : Equiv.Perm α) (x : α)
     (h3 : (orbitMap f x).ncard = 3) :
     orbitMap f x = {x, f x, (f ^ 2) x} ∧ (f ^ 3) x = x := by
   have hstep : ∀ m : ℕ, (f ^ (m + 1)) x = f ((f ^ m) x) := fun m => by

@@ -82,7 +82,7 @@ theorem dihY_sym23 (a b c d e g : ℝ) : dihY a b c d e g = dihY a c b d g e := 
   have hD4 : ∀ x1 x2 x3 x4 x5 x6 : ℝ,
       deltaX4 x1 x2 x3 x4 x5 x6 = deltaX4 x1 x3 x2 x4 x6 x5 := by
     intro x1 x2 x3 x4 x5 x6; unfold deltaX4; ring
-  show dihXf (a * a) (b * b) (c * c) (d * d) (e * e) (g * g)
+  change dihXf (a * a) (b * b) (c * c) (d * d) (e * e) (g * g)
       = dihXf (a * a) (c * c) (b * b) (d * d) (g * g) (e * e)
   unfold dihXf
   rw [hD2 (a * a) (b * b) (c * c) (d * d) (e * e) (g * g),
@@ -97,7 +97,7 @@ theorem dihY_sym26 (a b c d e g : ℝ) : dihY a b c d e g = dihY a g e d c b := 
   have hD3 : ∀ x1 x2 x3 x4 x5 x6 : ℝ,
       deltaX4 x1 x2 x3 x4 x5 x6 = deltaX4 x1 x6 x5 x4 x3 x2 := by
     intro x1 x2 x3 x4 x5 x6; unfold deltaX4; ring
-  show dihXf (a * a) (b * b) (c * c) (d * d) (e * e) (g * g)
+  change dihXf (a * a) (b * b) (c * c) (d * d) (e * e) (g * g)
       = dihXf (a * a) (g * g) (e * e) (d * d) (c * c) (b * b)
   unfold dihXf
   rw [hD1 (a * a) (b * b) (c * c) (d * d) (e * e) (g * g),
@@ -249,11 +249,11 @@ theorem xOxF_sq (y1 y2 y3 y4 y5 y6 : ℝ)
       = dihY y3 y1 y2 y6 y4 y5 := rfl
   have d4' : xDih4 (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6)
       = dihY y4 y3 y5 y1 y6 y2 := by
-    show dihY y4 y2 y6 y1 y5 y3 = dihY y4 y3 y5 y1 y6 y2
+    change dihY y4 y2 y6 y1 y5 y3 = dihY y4 y3 y5 y1 y6 y2
     exact dihY_sym26 y4 y2 y6 y1 y5 y3
   have d5' : xDih5 (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6)
       = dihY y5 y1 y6 y2 y4 y3 := by
-    show dihY y5 y3 y4 y2 y6 y1 = dihY y5 y1 y6 y2 y4 y3
+    change dihY y5 y3 y4 y2 y6 y1 = dihY y5 y1 y6 y2 y4 y3
     exact dihY_sym26 y5 y3 y4 y2 y6 y1
   have d6' : xDih6 (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6)
       = dihY y6 y1 y5 y3 y4 y2 := rfl

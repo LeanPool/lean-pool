@@ -73,23 +73,23 @@ private theorem marchal_gt_lmfun_123176 {h : ℝ} (h1 : (1.23176 : ℝ) ≤ h)
   have hs_hi : Real.sqrt 2 < 1.41421357 :=
     (Real.sqrt_lt' (by norm_num)).mpr (by norm_num)
   -- positivity / bracketing of the pieces
-  have hD : (0:ℝ) < (Real.sqrt 2 - 1) * 5 * (hplus - 1) := by
-    have a : (0:ℝ) < Real.sqrt 2 - 1 := by linarith
-    have b : (0:ℝ) < hplus - 1 := by rw [hplus]; norm_num
+  have hD : (0 : ℝ) < (Real.sqrt 2 - 1) * 5 * (hplus - 1) := by
+    have a : (0 : ℝ) < Real.sqrt 2 - 1 := by linarith
+    have b : (0 : ℝ) < hplus - 1 := by rw [hplus]; norm_num
     positivity
   have hDhi : (Real.sqrt 2 - 1) * 5 * (hplus - 1) ≤
       (1.41421357 - 1) * 5 * (hplus - 1) := by
-    have b : (0:ℝ) < 5 * (hplus - 1) := by rw [hplus]; norm_num
+    have b : (0 : ℝ) < 5 * (hplus - 1) := by rw [hplus]; norm_num
     nlinarith [hs_hi]
-  have hA : (0:ℝ) < Real.sqrt 2 - h := by linarith
-  have hB : (0:ℝ) < hplus - h := by rw [hplus]; linarith
-  have hC : (0:ℝ) < 17 * h - 9 * h ^ 2 - 3 := by
+  have hA : (0 : ℝ) < Real.sqrt 2 - h := by linarith
+  have hB : (0 : ℝ) < hplus - h := by rw [hplus]; linarith
+  have hC : (0 : ℝ) < 17 * h - 9 * h ^ 2 - 3 := by
     have hfac : 17 * h - 9 * h ^ 2 - 3 - 4.1316 = (h - 1.26) * (5.66 - 9 * h) := by ring
-    have hp : (0:ℝ) ≤ (h - 1.26) * (5.66 - 9 * h) :=
+    have hp : (0 : ℝ) ≤ (h - 1.26) * (5.66 - 9 * h) :=
       mul_nonneg_of_nonpos_of_nonpos (by linarith) (by linarith)
     nlinarith [hp]
-  have hE : (0:ℝ) ≤ h0 - h := by rw [h0]; linarith
-  have hE1 : (0:ℝ) < h0 - 1 := by rw [h0]; norm_num
+  have hE : (0 : ℝ) ≤ h0 - h := by rw [h0]; linarith
+  have hE1 : (0 : ℝ) < h0 - 1 := by rw [h0]; norm_num
   -- normal form with the quadratic factor expanded the useful way
   have hmq : marchalQuartic h =
       (Real.sqrt 2 - h) * (hplus - h) * (17 * h - 9 * h ^ 2 - 3) /
@@ -104,10 +104,10 @@ private theorem marchal_gt_lmfun_123176 {h : ℝ} (h1 : (1.23176 : ℝ) ≤ h)
     · rfl
     · rw [h0] at hlt; linarith
   -- the cleared certificate, positive on the whole `t`-interval
-  have hkey : (0:ℝ) < (1.41421356 - h) * (hplus - h) * (17 * h - 9 * h ^ 2 - 3) *
+  have hkey : (0 : ℝ) < (1.41421356 - h) * (hplus - h) * (17 * h - 9 * h ^ 2 - 3) *
         (h0 - 1) - (h0 - h) * ((1.41421357 - 1) * 5 * (hplus - 1)) := by
-    rw [show h0 = (1.26:ℝ) from rfl, show hplus = (1.3254:ℝ) from rfl]
-    have ht0 : (0:ℝ) ≤ h - 1.23176 := by linarith
+    rw [show h0 = (1.26 : ℝ) from rfl, show hplus = (1.3254 : ℝ) from rfl]
+    have ht0 : (0 : ℝ) ≤ h - 1.23176 := by linarith
     have htT : h - 1.23176 ≤ 0.02824 := by linarith
     have h2t : (h - 1.23176) ^ 2 ≤ 0.02824 * (h - 1.23176) := by nlinarith
     have h3t : (h - 1.23176) ^ 3 ≤ 0.02824 ^ 2 * (h - 1.23176) := by nlinarith
@@ -116,7 +116,7 @@ private theorem marchal_gt_lmfun_123176 {h : ℝ} (h1 : (1.23176 : ℝ) ≤ h)
   -- clear the denominators
   rw [hmq, hlm, div_lt_div_iff₀ hE1 hD]
   -- `(h0−h)·D < (√2−h)·(…)·(h0−1)`
-  have hBCE : (0:ℝ) < (hplus - h) * (17 * h - 9 * h ^ 2 - 3) * (h0 - 1) :=
+  have hBCE : (0 : ℝ) < (hplus - h) * (17 * h - 9 * h ^ 2 - 3) * (h0 - 1) :=
     mul_pos (mul_pos hB hC) hE1
   have hlo : (1.41421356 - h) * ((hplus - h) * (17 * h - 9 * h ^ 2 - 3) * (h0 - 1))
       < (Real.sqrt 2 - h) * ((hplus - h) * (17 * h - 9 * h ^ 2 - 3) * (h0 - 1)) :=
@@ -130,7 +130,7 @@ private theorem marchal_gt_lmfun_123176 {h : ℝ} (h1 : (1.23176 : ℝ) ≤ h)
 
 /-- `9h² − 17h + 3 < 0` on `[1.26, 1.3]` (convex quadratic: the maximum sits at
 an endpoint, and both endpoint values are negative). -/
-private theorem nine_h_sq_sub {h : ℝ} (h1 : (1.26:ℝ) ≤ h) (h2 : h ≤ 1.3) :
+private theorem nine_h_sq_sub {h : ℝ} (h1 : (1.26 : ℝ) ≤ h) (h2 : h ≤ 1.3) :
     9 * h ^ 2 - 17 * h + 3 < 0 := by
   have hp : (h - 1.26) * (h - 1.3) ≤ 0 :=
     mul_nonpos_of_nonneg_of_nonpos (by linarith) (by linarith)
@@ -140,26 +140,26 @@ private theorem nine_h_sq_sub {h : ℝ} (h1 : (1.26:ℝ) ≤ h) (h2 : h ≤ 1.3)
 
 /-- On `[1.26, 1.3)` the quartic is strictly positive (`lmfun` is already
 zero there, since `h ≥ h0 = 1.26`). -/
-private theorem marchal_gt_lmfun_h0 {h : ℝ} (h1 : (1.26:ℝ) ≤ h) (h2 : h < 1.3) :
+private theorem marchal_gt_lmfun_h0 {h : ℝ} (h1 : (1.26 : ℝ) ≤ h) (h2 : h < 1.3) :
     lmfun h < marchalQuartic h := by
   have hs_lo : (1.41421356 : ℝ) < Real.sqrt 2 :=
     (Real.lt_sqrt (by norm_num)).mpr (by norm_num)
-  have hA : (0:ℝ) < Real.sqrt 2 - h := by linarith
+  have hA : (0 : ℝ) < Real.sqrt 2 - h := by linarith
   have hB : h - hplus < 0 := by rw [hplus]; linarith
   have hC : 9 * h ^ 2 - 17 * h + 3 < 0 := nine_h_sq_sub h1 (le_of_lt h2)
-  have hD : (0:ℝ) < (Real.sqrt 2 - 1) * 5 * (hplus - 1) := by
-    have a : (0:ℝ) < Real.sqrt 2 - 1 := by linarith
-    have b : (0:ℝ) < hplus - 1 := by rw [hplus]; norm_num
+  have hD : (0 : ℝ) < (Real.sqrt 2 - 1) * 5 * (hplus - 1) := by
+    have a : (0 : ℝ) < Real.sqrt 2 - 1 := by linarith
+    have b : (0 : ℝ) < hplus - 1 := by rw [hplus]; norm_num
     positivity
   have hprod : 0 < (Real.sqrt 2 - h) * (h - hplus) * (9 * h ^ 2 - 17 * h + 3) := by
-    have hB' : (0:ℝ) < -(h - hplus) := by linarith
-    have hC' : (0:ℝ) < -(9 * h ^ 2 - 17 * h + 3) := by linarith
-    have h2 : (0:ℝ) < (-(h - hplus)) * (-(9 * h ^ 2 - 17 * h + 3)) := mul_pos hB' hC'
+    have hB' : (0 : ℝ) < -(h - hplus) := by linarith
+    have hC' : (0 : ℝ) < -(9 * h ^ 2 - 17 * h + 3) := by linarith
+    have h2 : (0 : ℝ) < (-(h - hplus)) * (-(9 * h ^ 2 - 17 * h + 3)) := mul_pos hB' hC'
     nlinarith [hA, h2]
   have hlm : lmfun h = 0 := by
     unfold lmfun
     split_ifs with hh
-    · rw [show h = h0 by linarith [show h0 = (1.26:ℝ) from rfl], sub_self, zero_div]
+    · rw [show h = h0 by linarith [show h0 = (1.26 : ℝ) from rfl], sub_self, zero_div]
     · rfl
   rw [hlm, marchalQuartic]
   exact div_pos hprod hD
@@ -201,7 +201,7 @@ theorem nb17_two_hminus_bounds :
 `2·h0 = 2.52`; no kink split is needed on `RIBCYXUsym`'s box. -/
 theorem nb17_two_hminus_lt_two_h0 : 2 * hminus < 2 * h0 := by
   have h : (2 * hminus : ℝ) ≤ 2 * 1.23176 := by linarith [nb17_hminus_le_123176]
-  have hh : 2 * h0 = 2.52 := by rw [show h0 = (1.26:ℝ) from rfl]; norm_num
+  have hh : 2 * h0 = 2.52 := by rw [show h0 = (1.26 : ℝ) from rfl]; norm_num
   linarith
 
 /-! ## Axiom audit (house style) -/
