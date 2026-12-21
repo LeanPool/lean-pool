@@ -315,10 +315,11 @@ private theorem fold_simplex_prefix :
   · rw [hpI 31 (by omega), hg31I]
   · rw [hpI 33 (by omega), hg33I]
   · rw [hpS 48 (by omega), idxGetG_append mS accD 48 (by omega), hg48D, hfDel_eq']
-  · rw [hpS 49 (by omega), show (49:Nat) = accD.length + [].length from by simp [hlD]]
-    have := get_in_m_lp [fS, s3, s2, s1, s0] [] accD fInvD
-    rw [show ([fS, s3, s2, s1, s0] ++ fInvD :: []) ++ accD = accS from rfl] at this
-    rw [this]; congr 1; funext x; simp only [fInvD, hfDel_eq', y4s]
+  · have h49 : 49 = accD.length + ([] : List ((Fin 6 → ℝ) → ℝ)).length := by simp [hlD]
+    rw [hpS 49 (by omega), h49]
+    have hget := get_in_m_lp [fS, s3, s2, s1, s0] [] accD fInvD
+    rw [show ([fS, s3, s2, s1, s0] ++ fInvD :: []) ++ accD = accS from rfl] at hget
+    rw [hget]; congr 1; funext x; simp only [fInvD, hfDel_eq', y4s]
   · have hm : accR3 = (((fun x => rho (x 2)) :: mr3) ++ ((fun x => rho (x 1)) :: mr2) ++ ((fun x =>
     rho (x 0)) :: mr1) ++
         (fd43 :: md43) ++ (fd42 :: md42)) ++ acc41 := by simp [accR3, accR2, accR1, acc43, acc42,
@@ -1077,8 +1078,9 @@ private theorem fold_simplex_block_155
     (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_
     (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_
     (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ rfl))))))))))))))))))))))
-  · simp only [evalLpFunI, evalLpFun, mk2]; rw [show acc = [] ++ acc from rfl, go91 [] 8 (by omega), hx_at hinv.toLpPreludeInv 2 8,
-    go91 [] 6 (by omega), hx_at hinv.toLpPreludeInv 0 6, h155]
+  · simp only [evalLpFunI, evalLpFun, mk2]
+    rw [show acc = [] ++ acc from rfl, go91 [] 8 (by omega), hx_at hinv.toLpPreludeInv 2 8,
+      go91 [] 6 (by omega), hx_at hinv.toLpPreludeInv 0 6, h155]
   · simp only [evalLpFunI, evalLpFun, mk2]; rw [go91 _ 16 (by omega), hinv.hc4, show (155:Nat) =
     155 + [].length from rfl, lp_hd acc hl n155 [], h156]
   · simp only [evalLpFunI, evalLpFun, mk2]; rw [go91 _ 31 (by omega), ha2, h157]

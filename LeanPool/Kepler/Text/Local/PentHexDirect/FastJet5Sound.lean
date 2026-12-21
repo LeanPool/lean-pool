@@ -1349,8 +1349,7 @@ private theorem j5_geom_sound {b : CBox6} (hb : V2Sound.SBoxOk (mkSBox56 b) b)
                     | (simp only [SBoxA.get] at hi hj
                        simp only [j5ToSJet, j5Sub, j5Const, sSubJet56K, negHK, SJet56.getE,
                          SHess6.get, Option.getD_some, hi, hj, Bool.true_and, Bool.and_true,
-                         fj_bool_casesOn_ite, hng, hneg_ite]
-                       try rfl)
+                         fj_bool_casesOn_ite, hng, hneg_ite])
               exact sActiveEncl_of_eqOn (j5ToSJet_isFull _ _) (j5ToSJet_hess_rows _ ha3 _) heqS (by
                 rw [sSubJet56K_eq]; exact hs)
             obtain ⟨Ri1, hRi1, hEqI1⟩ := j5_eqOn_invPos box ha3 haw h1m

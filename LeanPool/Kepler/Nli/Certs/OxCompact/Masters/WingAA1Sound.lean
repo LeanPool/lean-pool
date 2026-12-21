@@ -1156,7 +1156,7 @@ theorem aaMem_upsX_heron {u : Fin 6 → ℝ} (hu : ∀ i, |u i| ≤ 1)
       (aaMul (aaMul (aaAdd (aaAdd A B) C) (aaSub (aaAdd A B) C))
         (aaMul (aaSub (aaAdd A C) B) (aaSub (aaAdd B C) A)))
       (upsX (a * a) (b * b) (c * c)) := by
-  rw [upsX_sq_heron]
+  rw [← upsX_sq_heron]
   exact aaMem_mul hu (aaMem_mul hu (aaMem_add (aaMem_add ha hb) hc) (aaMem_sub (aaMem_add ha hb) hc))
     (aaMem_mul hu (aaMem_sub (aaMem_add ha hc) hb) (aaMem_sub (aaMem_add hb hc) ha))
 

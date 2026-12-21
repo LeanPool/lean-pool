@@ -69,9 +69,11 @@ private theorem iqMem_rat (num den : Int) (hden : (0 : Int) < den) :
   exact ⟨by rw [div_le_iff₀ hp]; calc (iFlDiv (num * pS32) den : ℝ) ≤ (num : ℝ) * (pS32 : ℝ) / (den
     : ℝ) := hfl
                 _ = (num : ℝ) / (den : ℝ) * (pS32 : ℝ) := by ring,
-         by rw [le_div_iff₀ hp]; calc (num : ℝ) / (den : ℝ) * (pS32 : ℝ) = (num : ℝ) * (pS32 : ℝ) /
-           (den : ℝ) := by ring
-                _ ≤ (iClDiv (num * pS32) den : ℝ) := hcl⟩
+          by
+            rw [le_div_iff₀ hp]
+            calc
+              (num : ℝ) / (den : ℝ) * (pS32 : ℝ) = (num : ℝ) * (pS32 : ℝ) / (den : ℝ) := by ring
+              _ ≤ (iClDiv (num * pS32) den : ℝ) := hcl⟩
 
 private theorem iqMem_qr (q : QR) : iqMem (iqQR q) (qrToQ q : ℝ) := by
   rw [qrToQ_eq_real]
@@ -184,10 +186,17 @@ private theorem iqMul_mem {a b : IQ} {x y : ℝ} (ha : iqMem a x) (hb : iqMem b 
       simpa [this] using iqMem_zero
   · have hb0' : (0 : ℝ) ≤ (b.lo : ℝ) := by exact_mod_cast hb0
     have ha0' : (0 : ℝ) ≤ (a.lo : ℝ) := by exact_mod_cast ha0
-    exact ⟨le_trans (pFl32_le _) (by rw [hXY]; push_cast; exact div_le_div_of_nonneg_right
-      (mul_le_mul ha'.1 hb'.1 hb0' (by linarith [ha'.1])) (le_of_lt hp2)),
-           le_trans (by rw [hXY]; push_cast; exact div_le_div_of_nonneg_right (mul_le_mul ha'.2
-             hb'.2 (by linarith [hb'.1]) (by linarith [ha'.1])) (le_of_lt hp2)) (le_pCl32 _)⟩
+    exact ⟨le_trans (pFl32_le _) (by
+      rw [hXY]
+      push_cast
+      exact div_le_div_of_nonneg_right
+        (mul_le_mul ha'.1 hb'.1 hb0' (by linarith [ha'.1])) (le_of_lt hp2)),
+      le_trans (by
+        rw [hXY]
+        push_cast
+        exact div_le_div_of_nonneg_right
+          (mul_le_mul ha'.2 hb'.2 (by linarith [hb'.1]) (by linarith [ha'.1])) (le_of_lt hp2))
+        (le_pCl32 _)⟩
   · have hb0' : (0 : ℝ) ≤ (b.lo : ℝ) := by exact_mod_cast hb0
     have ha1' : (a.hi : ℝ) ≤ 0 := by exact_mod_cast ha1
     exact ⟨le_trans (pFl32_le _) (by rw [hXY]; push_cast; exact div_le_div_of_nonneg_right (le_trans
@@ -278,10 +287,10 @@ private theorem iqMulNN_mem {a s : IQ} {x y : ℝ} (ha : iqMem a x) (hs : iqMem 
 private theorem iqAbs_mem {a : IQ} {x : ℝ} (ha : iqMem a x) :
     |x| ≤ (iqAbs a : ℝ) / (pS32 : ℝ) := by
   have hp := pS32_pos; unfold iqMem at ha; rw [abs_le]
-  have h1 : -(iqAbs a : ℝ) ≤ (a.lo : ℝ) := by exact_mod_cast (show -(iqAbs a) ≤ a.lo by unfold
-    iqAbs; split_ifs <;> omega)
-  have h2 : (a.hi : ℝ) ≤ (iqAbs a : ℝ) := by exact_mod_cast (show a.hi ≤ iqAbs a by unfold iqAbs;
-    split_ifs <;> omega)
+  have h1 : -(iqAbs a : ℝ) ≤ (a.lo : ℝ) := by
+    exact_mod_cast (show -(iqAbs a) ≤ a.lo by unfold iqAbs; split_ifs <;> omega)
+  have h2 : (a.hi : ℝ) ≤ (iqAbs a : ℝ) := by
+    exact_mod_cast (show a.hi ≤ iqAbs a by unfold iqAbs; split_ifs <;> omega)
   exact ⟨by calc -((iqAbs a : ℝ) / (pS32 : ℝ)) = (-(iqAbs a : ℝ)) / (pS32 : ℝ) := by ring
               _ ≤ (a.lo : ℝ) / (pS32 : ℝ) := div_le_div_of_nonneg_right h1 (le_of_lt hp)
               _ ≤ x := ha.1,
@@ -304,8 +313,11 @@ private theorem iqMid_rad_mem {a : IQ} {x : ℝ} (ha : iqMem a x) :
 /-! ## 2. Box Helpers, Algebraic Bridge & Unified `checkUy2Core_sound` -/
 
 private theorem qrDen_pos (q : QR) : (0 : Int) < qrDen q := by unfold qrDen; omega
-private theorem qrToQ_eq_div (q : QR) : (qrToQ q : ℝ) = (q.n : ℝ) / (qrDen q : ℝ) := by rw
-  [qrToQ_eq_real]; unfold qrDen; push_cast; rfl
+private theorem qrToQ_eq_div (q : QR) : (qrToQ q : ℝ) = (q.n : ℝ) / (qrDen q : ℝ) := by
+  rw [qrToQ_eq_real]
+  unfold qrDen
+  push_cast
+  rfl
 
 private theorem qrPosIccB_sound {a b : QR} (h : qrPosIccB a b = true) :
     (0 : Int) < a.n ∧ (0 : ℝ) < (qrToQ a : ℝ) ∧ (qrToQ a : ℝ) ≤ (qrToQ b : ℝ) := by
@@ -439,8 +451,10 @@ private theorem boxCW48_sound {a b : QR} (hab : qrPosIccB a b = true) {y : ℝ}
   have hb_sq : y * y ≤ (qrToQ b : ℝ) * (qrToQ b : ℝ) := mul_le_mul hyh hyh hy_nn (le_trans hy_nn
     hyh)
   have hxlo_le : (xlo : ℝ) / (pS48N : ℝ) ≤ y * y := by
-    refine le_trans ?_ ha_sq; rw [qrToQ_eq_div, div_le_iff₀ hp]; push_cast at hfl; rw [pS48I_eq] at
-      hfl
+    refine le_trans ?_ ha_sq
+    rw [qrToQ_eq_div, div_le_iff₀ hp]
+    push_cast at hfl
+    rw [pS48I_eq] at hfl
     calc (xlo : ℝ) ≤ (a.n : ℝ) * (a.n : ℝ) * (pS48N : ℝ) / ((qrDen a : ℝ) * (qrDen a : ℝ)) := hfl
       _ = (a.n : ℝ) / (qrDen a : ℝ) * ((a.n : ℝ) / (qrDen a : ℝ)) * (pS48N : ℝ) := by ring
   have hle_xhi : y * y ≤ (xhi : ℝ) / (pS48N : ℝ) := by
@@ -576,8 +590,10 @@ private theorem boxEYAdd_sound {aAdd a b : QR} (hab : qrPosIccB a b = true) {y :
   set cy : ℝ := y - (y * y) / ((qrToQ a : ℝ) + (qrToQ b : ℝ))
   have hcy_lo : (qrToQ a : ℝ) * (qrToQ b : ℝ) / ((qrToQ a : ℝ) + (qrToQ b : ℝ)) ≤ cy := by
     have hdiff : cy - (qrToQ a : ℝ) * (qrToQ b : ℝ) / ((qrToQ a : ℝ) + (qrToQ b : ℝ)) =
-        ((qrToQ b : ℝ) - y) * (y - (qrToQ a : ℝ)) / ((qrToQ a : ℝ) + (qrToQ b : ℝ)) := by dsimp
-          [cy]; field_simp [ne_of_gt hsum_r]; ring
+        ((qrToQ b : ℝ) - y) * (y - (qrToQ a : ℝ)) / ((qrToQ a : ℝ) + (qrToQ b : ℝ)) := by
+      dsimp [cy]
+      field_simp [ne_of_gt hsum_r]
+      ring
     linarith only [hdiff, div_nonneg (mul_nonneg (sub_nonneg.mpr hyh) (sub_nonneg.mpr hyl))
       (le_of_lt hsum_r)]
   have hcy_hi : cy ≤ ((qrToQ a : ℝ) + (qrToQ b : ℝ)) / 4 := by
@@ -843,10 +859,12 @@ private theorem htot_pos_of_chk_aux
       (err : ℝ) / (pS48N : ℝ) < evalS6 u1 u2 u3 u4 u5 u6Eff sh := fun err w6Eff sh u6Eff hu6Eff hts
         => by
     cases useQuad with
-    | false => simp only [Bool.false_eq_true, ↓reduceIte] at hts; exact checkBound0S6_sound hts
-      hu1_w hu2_w hu3_w hu4_w hu5_w hu6Eff
-    | true => simp only [↓reduceIte] at hts; exact checkQuadS6_sound hts hu1_w hu2_w hu3_w hu4_w
-      hu5_w hu6Eff
+    | false =>
+      simp only [Bool.false_eq_true, ↓reduceIte] at hts
+      exact checkBound0S6_sound hts hu1_w hu2_w hu3_w hu4_w hu5_w hu6Eff
+    | true =>
+      simp only [↓reduceIte] at hts
+      exact checkQuadS6_sound hts hu1_w hu2_w hu3_w hu4_w hu5_w hu6Eff
   have htot1_deg := hasDegS6_mapSh1_6 cw6.1 cw6.2 maxDeg tot htot_deg
   have hax5 := evalS6_mapSh1_6_err cw6.1 cw6.2 X maxDeg hx1X hx2X hx3X hx4X hx5X hu6_w hu6X (by rwa
     [← hx6_eq]) tot htot_deg
@@ -1004,8 +1022,10 @@ private theorem checkUy2Core_finish
     have hdiff_nn := diffSqNonnegB_sound hdsq hy2l hy2h hy3l hy3h hy4l ha2_pos ha3_pos ha4_pos
     have hq0_le : snVal q0s ≤ (qrToQ cLin : ℝ) * (qrToQ s0 : ℝ) / 2 := by
       rw [snVal_ofInt, div_le_iff₀ pS48_pos]
-      have hfl := iFlDiv_le (cLin.n * s0.n * pS48I) (2 * qrDen cLin * qrDen s0) (by have :=
-        qrDen_pos cLin; have := qrDen_pos s0; positivity)
+      have hfl := iFlDiv_le (cLin.n * s0.n * pS48I) (2 * qrDen cLin * qrDen s0) (by
+        have := qrDen_pos cLin
+        have := qrDen_pos s0
+        positivity)
       push_cast at hfl; rw [pS48I_eq] at hfl; rw [qrToQ_eq_div, qrToQ_eq_div]
       exact le_trans hfl (le_of_eq (by ring))
     have hq1_le : snVal q1s ≤ (qrToQ cLin : ℝ) / (2 * (qrToQ s0 : ℝ)) := by
@@ -1059,6 +1079,15 @@ private theorem checkUy2Core_finish
       rw [hQfac]; exact mul_nonpos_of_nonpos_of_nonneg hcoef (div_nonneg (add_nonneg (le_of_lt
         hs0_r) (div_nonneg (le_of_lt hD_pos) (le_of_lt hs0_r))) (by norm_num))
     exact pos_of_L4_and_amgm hL4_pos hL4_le_y4 hL4P_pos hQamgm_le_Qtrue hQamgm_nonpos
+
+private theorem abs_three_add_div_le {a b c aBound bBound cBound scale : ℝ}
+    (ha : |a| ≤ aBound / scale) (hb : |b| ≤ bBound / scale) (hc : |c| ≤ cBound / scale) :
+    |a + b + c| ≤ (aBound + bBound + cBound) / scale := by
+  calc
+    |a + b + c| ≤ |a + b| + |c| := abs_add_le _ _
+    _ ≤ |a| + |b| + |c| := add_le_add_right (abs_add_le _ _) _
+    _ ≤ aBound / scale + bBound / scale + cBound / scale := add_le_add (add_le_add ha hb) hc
+    _ = (aBound + bBound + cBound) / scale := by ring
 
 /-- Unified leaf soundness for `checkUy2Core`, backing both `checkUy2Leaf_sound` and
 `checkUy2LeafADih_sound`. -/
@@ -1143,8 +1172,8 @@ private theorem checkUy2Core_sound
   set u5 := x5 - (cw5.1 : ℝ) / (pS48N : ℝ); set u6 := x6 - (cw6.1 : ℝ) / (pS48N : ℝ)
   set X := max 1 (max (xBound48 cw1.1 cw1.2) (max (xBound48 cw2.1 cw2.2) (max (xBound48 cw3.1 cw3.2)
              (max (xBound48 cw4.1 cw4.2) (max (xBound48 cw5.1 cw5.2) (xBound48 cw6.1 cw6.2))))))
-  have hX1 : (xBound48 cw1.1 cw1.2 : ℝ) ≤ X := by exact_mod_cast le_trans (le_max_left _ _)
-    (le_max_right 1 _)
+  have hX1 : (xBound48 cw1.1 cw1.2 : ℝ) ≤ X := by
+    exact_mod_cast le_trans (le_max_left _ _) (le_max_right 1 _)
   have hX2 : (xBound48 cw2.1 cw2.2 : ℝ) ≤ X := by exact_mod_cast le_trans (le_trans (le_max_left _
     _) (le_max_right _ _)) (le_max_right 1 _)
   have hX3 : (xBound48 cw3.1 cw3.2 : ℝ) ≤ X := by exact_mod_cast le_trans (le_trans (le_trans
@@ -1216,25 +1245,9 @@ private theorem checkUy2Core_sound
           (pS32 : ℝ) * x2)) * rC2 x1 x2 x3 x4 x5 x6 +
         ((rho y3 + (qrToQ add3 : ℝ)) * y3 - ((iqMid ey3.1 : ℝ) / (pS32 : ℝ) + (iqMid ey3.2 : ℝ) /
           (pS32 : ℝ) * x3)) * rC3 x1 x2 x3 x4 x5 x6 := by
-      dsimp [Ptrue, Pmid]; ring
+      dsimp only [Ptrue, Pmid]; ring
     rw [hsub]
-    have htri1 := abs_add_le
-      (((rho y1 + (qrToQ add1 : ℝ)) * y1 - ((iqMid ey1.1 : ℝ) / (pS32 : ℝ) + (iqMid ey1.2 : ℝ) /
-        (pS32 : ℝ) * x1)) * rC1 x1 x2 x3 x4 x5 x6 +
-       ((rho y2 + (qrToQ add2 : ℝ)) * y2 - ((iqMid ey2.1 : ℝ) / (pS32 : ℝ) + (iqMid ey2.2 : ℝ) /
-         (pS32 : ℝ) * x2)) * rC2 x1 x2 x3 x4 x5 x6)
-      (((rho y3 + (qrToQ add3 : ℝ)) * y3 - ((iqMid ey3.1 : ℝ) / (pS32 : ℝ) + (iqMid ey3.2 : ℝ) /
-        (pS32 : ℝ) * x3)) * rC3 x1 x2 x3 x4 x5 x6)
-    have htri2 := abs_add_le
-      (((rho y1 + (qrToQ add1 : ℝ)) * y1 - ((iqMid ey1.1 : ℝ) / (pS32 : ℝ) + (iqMid ey1.2 : ℝ) /
-        (pS32 : ℝ) * x1)) * rC1 x1 x2 x3 x4 x5 x6)
-      (((rho y2 + (qrToQ add2 : ℝ)) * y2 - ((iqMid ey2.1 : ℝ) / (pS32 : ℝ) + (iqMid ey2.2 : ℝ) /
-        (pS32 : ℝ) * x2)) * rC2 x1 x2 x3 x4 x5 x6)
-    have hadd_div : ((pCl32 (d1 * ac.1) : ℝ) + (pCl32 (d2 * ac.2.1) : ℝ) + (pCl32 (d3 * ac.2.2) :
-      ℝ)) / (pS32 : ℝ) =
-        (pCl32 (d1 * ac.1) : ℝ) / (pS32 : ℝ) + (pCl32 (d2 * ac.2.1) : ℝ) / (pS32 : ℝ) + (pCl32 (d3 *
-          ac.2.2) : ℝ) / (pS32 : ℝ) := by ring
-    linarith
+    exact abs_three_add_div_le he1 he2 he3
   have hLPdiff : |L4 * (Ptrue - Pmid)| ≤ ((Nat.mul eps32.toNat pSh16N : Nat) : ℝ) / (pS48N : ℝ) :=
     by
     have h32 : |L4 * (Ptrue - Pmid)| ≤ (eps32 : ℝ) / (pS32 : ℝ) := by
@@ -1307,9 +1320,11 @@ private theorem snAddK_eq : snAddK = snAdd := by
 private theorem snMulCK_eq (c : Nat) : snMulCK c = snMulC c := by
   funext s
   cases s with
-  | pos m => change SN.pos (Nat.shiftRight (Nat.mul m c) 48) = SN.pos (Nat.div (Nat.mul m c) pS48N);
+  | pos m =>
+    change SN.pos (Nat.shiftRight (Nat.mul m c) 48) = SN.pos (Nat.div (Nat.mul m c) pS48N)
     rw [shift48_eq_div]
-  | neg m => change SN.neg (Nat.shiftRight (Nat.mul m c) 48) = SN.neg (Nat.div (Nat.mul m c) pS48N);
+  | neg m =>
+    change SN.neg (Nat.shiftRight (Nat.mul m c) 48) = SN.neg (Nat.div (Nat.mul m c) pS48N)
     rw [shift48_eq_div]
 
 private theorem snMulIntK_eq : snMulIntK = snMulInt := by
@@ -1411,7 +1426,8 @@ private theorem addSh1K_eq : addSh1K = addSh1 := by
       rw [ih]; rfl
   | cons x xs ih => cases ys with
     | nil => rfl
-    | cons y ys => change addS5K x ([] :: y) :: addSh1K xs ys = addS5 x ([] :: y) :: addSh1 xs ys;
+    | cons y ys =>
+      change addS5K x ([] :: y) :: addSh1K xs ys = addS5 x ([] :: y) :: addSh1 xs ys
       rw [addS5K_eq, ih]
 
 private theorem addSh2AuxK_eq : addSh2AuxK = addSh2Aux := by
@@ -1424,8 +1440,9 @@ private theorem addSh2AuxK_eq : addSh2AuxK = addSh2Aux := by
       rw [ih]; rfl
   | cons x xs ih => cases ys with
     | nil => rfl
-    | cons y ys => change addS4K x ([] :: y) :: addSh2AuxK xs ys = addS4 x ([] :: y) :: addSh2Aux xs
-      ys; rw [addS4K_eq, ih]
+    | cons y ys =>
+      change addS4K x ([] :: y) :: addSh2AuxK xs ys = addS4 x ([] :: y) :: addSh2Aux xs ys
+      rw [addS4K_eq, ih]
 
 private theorem addSh2K_eq : addSh2K = addSh2 := by
   funext xs ys; induction xs generalizing ys with
@@ -1435,7 +1452,10 @@ private theorem addSh2K_eq : addSh2K = addSh2 := by
     | cons p5 ps ih =>
       have hp5 : (List.rec [] (fun p4 _ ih4 => ([] :: p4) :: ih4) p5 : S5) = p5.map (fun p4 => [] ::
         p4) := by
-        induction p5 with | nil => rfl | cons p4 _ ih4 => change ([] :: p4) :: _ = ([] :: p4) :: _;
+        induction p5 with
+        | nil => rfl
+        | cons p4 _ ih4 =>
+          change ([] :: p4) :: _ = ([] :: p4) :: _
           rw [ih4]
       change (List.rec [] (fun p4 _ ih4 => ([] :: p4) :: ih4) p5) :: addSh2K [] ps =
         p5.map (fun p4 => [] :: p4) :: List.map (fun p5 => p5.map (fun p4 => [] :: p4)) ps
@@ -1473,8 +1493,9 @@ private theorem addSc1K_eq (c : Nat) : addSc1K c = addSc1 c := by
   | nil => exact congrFun (mapSc1K_eq c) ys
   | cons x xs ih => cases ys with
     | nil => rfl
-    | cons y ys => change snAddK x (snMulCK c y) :: addSc1K c xs ys = snAdd x (snMulC c y) :: addSc1
-      c xs ys; rw [snAddK_eq, snMulCK_eq, ih]
+    | cons y ys =>
+      change snAddK x (snMulCK c y) :: addSc1K c xs ys = snAdd x (snMulC c y) :: addSc1 c xs ys
+      rw [snAddK_eq, snMulCK_eq, ih]
 private theorem addSc2K_eq (c : Nat) : addSc2K c = addSc2 c := by
   funext xs ys; induction xs generalizing ys with
   | nil => exact congrFun (mapSc2K_eq c) ys
@@ -1740,7 +1761,9 @@ private theorem splitHT2K_eq (x4 w5 : Nat) (xs : S2) (xProd : Nat) :
   | nil => rfl
   | cons p ps ih =>
     cases ps with
-    | nil => change ([(splitHT1K w5 p xProd).1], (splitHT1K w5 p xProd).2) = _; rw [splitHT1K_eq];
+    | nil =>
+      change ([(splitHT1K w5 p xProd).1], (splitHT1K w5 p xProd).2) = _
+      rw [splitHT1K_eq]
       rfl
     | cons q qs =>
       change ((splitHT1K w5 p xProd).1 :: (splitHT2K x4 w5 (q :: qs) (mulCeil48K xProd x4)).1,
@@ -1798,8 +1821,10 @@ private theorem splitHT6K_eq (x0 x1 x2 x3 x4 w5 : Nat) (xs : S6) (xProd : Nat) :
   | nil => rfl
   | cons p ps ih =>
     cases ps with
-    | nil => change ([(splitHT5K x1 x2 x3 x4 w5 p xProd).1], (splitHT5K x1 x2 x3 x4 w5 p xProd).2) =
-      _; rw [splitHT5K_eq]; rfl
+    | nil =>
+      change ([(splitHT5K x1 x2 x3 x4 w5 p xProd).1], (splitHT5K x1 x2 x3 x4 w5 p xProd).2) = _
+      rw [splitHT5K_eq]
+      rfl
     | cons q qs =>
       change ((splitHT5K x1 x2 x3 x4 w5 p xProd).1 :: (splitHT6K x0 x1 x2 x3 x4 w5 (q :: qs)
         (mulCeil48K xProd x0)).1,
@@ -2065,8 +2090,9 @@ theorem checkFermatTree_sound (slot : Fin 3) (cLin : QR) (symPairs : List (Fin 6
       0 < deltaY (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) →
       0 < uy2Target slot (qrToQ cLin : ℝ) x := by
   induction tree generalizing root with
-  | leaf s0 useQuad => intro x hx _ hd; exact checkUy2Leaf_sound slot cLin s0 useQuad root hchk x hx
-    hd
+  | leaf s0 useQuad =>
+    intro x hx _ hd
+    exact checkUy2Leaf_sound slot cLin s0 useQuad root hchk x hx hd
   | bisect dim cut l r ihl ihr =>
       intro x hx hsym hd
       simp only [checkFermatTree, Bool.and_eq_true] at hchk
@@ -2148,8 +2174,9 @@ theorem checkFermatTreeADih_sound (slot : Fin 3) (aDih cLin : QR) (symPairs : Li
       0 < deltaY (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) →
       0 < uy2TargetADih slot (qrToQ aDih : ℝ) (qrToQ cLin : ℝ) x := by
   induction tree generalizing root with
-  | leaf s0 useQuad => intro x hx _ hd; exact checkUy2LeafADih_sound slot aDih cLin s0 useQuad root
-    hchk x hx hd
+  | leaf s0 useQuad =>
+    intro x hx _ hd
+    exact checkUy2LeafADih_sound slot aDih cLin s0 useQuad root hchk x hx hd
   | bisect dim cut l r ihl ihr =>
       intro x hx hsym hd
       simp only [checkFermatTreeADih, Bool.and_eq_true] at hchk

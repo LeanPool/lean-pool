@@ -1857,8 +1857,8 @@ private theorem j4TetraPreAxis3_delta_eqOn (box : SBox56)
       | exact Bool.noConfusion hi
       | exact Bool.noConfusion hj
       | (dsimp only [j4ToSJet, j4TetraPreAxis3, mkTetraPre56, SJet56.getE, SHess6.get]
-         simp only [Option.getD_some, hi, hj, h4, h5, Bool.true_and, Bool.and_true,
-           ↓reduceIte, Bool.false_eq_true, fj_bool_casesOn_ite]))
+         simp only [Option.getD_some, hi, hj, h4, h5, Bool.and_true,
+           fj_bool_casesOn_ite]))
 
 private theorem j4TetraPreAxis3_eulerA2_eqOn (box : SBox56)
     (h4 : box.a.a4 = false) (h5 : box.a.a5 = false) :
@@ -1879,8 +1879,8 @@ private theorem j4TetraPreAxis3_eulerA2_eqOn (box : SBox56)
       | exact Bool.noConfusion hi
       | exact Bool.noConfusion hj
       | (dsimp only [j4ToSJet, j4TetraPreAxis3, mkEulerA2Jet56, mkTetraPre56, SJet56.getE, SHess6.get]
-         simp only [Option.getD_some, hi, hj, h4, h5, Bool.true_and, Bool.and_true,
-           ↓reduceIte, Bool.false_eq_true, fj_bool_casesOn_ite]))
+         simp only [Option.getD_some, hi, hj, Bool.and_true,
+           fj_bool_casesOn_ite]))
 
 private theorem j4TetraPreAxis3_dih0_eqOn (box : SBox56)
     (h4 : box.a.a4 = false) (h5 : box.a.a5 = false) :
@@ -1901,8 +1901,8 @@ private theorem j4TetraPreAxis3_dih0_eqOn (box : SBox56)
       | exact Bool.noConfusion hi
       | exact Bool.noConfusion hj
       | (dsimp only [j4ToSJet, j4TetraPreAxis3, mkD4Jet0, mkTetraPre56, SJet56.getE, SHess6.get]
-         simp only [Option.getD_some, hi, hj, h4, h5, Bool.true_and, Bool.and_true,
-           ↓reduceIte, Bool.false_eq_true, fj_bool_casesOn_ite]))
+         simp only [Option.getD_some, hi, hj, h4, h5, Bool.and_true,
+           fj_bool_casesOn_ite]))
 
 private theorem j4TetraPreAxis3_dih1_eqOn (box : SBox56)
     (h4 : box.a.a4 = false) (h5 : box.a.a5 = false) :
@@ -1923,8 +1923,8 @@ private theorem j4TetraPreAxis3_dih1_eqOn (box : SBox56)
       | exact Bool.noConfusion hi
       | exact Bool.noConfusion hj
       | (dsimp only [j4ToSJet, j4TetraPreAxis3, mkD4Jet1, mkTetraPre56, SJet56.getE, SHess6.get]
-         simp only [Option.getD_some, hi, hj, h4, h5, Bool.true_and, Bool.and_true,
-           ↓reduceIte, Bool.false_eq_true, fj_bool_casesOn_ite]))
+         simp only [Option.getD_some, hi, hj, h4, h5, Bool.and_true,
+           fj_bool_casesOn_ite]))
 
 private theorem j4TetraPreAxis3_dih2_eqOn (box : SBox56)
     (h4 : box.a.a4 = false) (h5 : box.a.a5 = false) :
@@ -1945,8 +1945,8 @@ private theorem j4TetraPreAxis3_dih2_eqOn (box : SBox56)
       | exact Bool.noConfusion hi
       | exact Bool.noConfusion hj
       | (dsimp only [j4ToSJet, j4TetraPreAxis3, mkD4Jet2, mkTetraPre56, SJet56.getE, SHess6.get]
-         simp only [Option.getD_some, hi, hj, h4, h5, Bool.true_and, Bool.and_true,
-           ↓reduceIte, Bool.false_eq_true, fj_bool_casesOn_ite]))
+         simp only [Option.getD_some, hi, hj, h4, h5, Bool.and_true,
+           fj_bool_casesOn_ite]))
 
 private theorem j4TetraPreAxis5_delta_eqOn (box : SBox56)
     (h3 : box.a.a3 = false) (h4 : box.a.a4 = false) :
@@ -1967,8 +1967,8 @@ private theorem j4TetraPreAxis5_delta_eqOn (box : SBox56)
       | exact Bool.noConfusion hi
       | exact Bool.noConfusion hj
       | (dsimp only [j4ToSJet, j4TetraPreAxis5, mkTetraPre56, SJet56.getE, SHess6.get]
-         simp only [Option.getD_some, hi, hj, h3, h4, Bool.true_and, Bool.and_true,
-           ↓reduceIte, Bool.false_eq_true, fj_bool_casesOn_ite]))
+         simp only [Option.getD_some, hi, hj, h3, h4, Bool.and_true,
+           fj_bool_casesOn_ite]))
 
 private theorem j4TetraPreAxis5_eulerA2_eqOn (box : SBox56)
     (h3 : box.a.a3 = false) (h4 : box.a.a4 = false) :
@@ -1989,8 +1989,8 @@ private theorem j4TetraPreAxis5_eulerA2_eqOn (box : SBox56)
       | exact Bool.noConfusion hi
       | exact Bool.noConfusion hj
       | (dsimp only [j4ToSJet, j4TetraPreAxis5, mkEulerA2Jet56, mkTetraPre56, SJet56.getE, SHess6.get]
-         simp only [Option.getD_some, hi, hj, h3, h4, Bool.true_and, Bool.and_true,
-           ↓reduceIte, Bool.false_eq_true, fj_bool_casesOn_ite]))
+         simp only [Option.getD_some, hi, hj, Bool.and_true,
+           fj_bool_casesOn_ite]))
 
 private theorem j4TetraPreAxis5_dih0_eqOn (box : SBox56)
     (h3 : box.a.a3 = false) (h4 : box.a.a4 = false) :
@@ -2011,8 +2011,8 @@ private theorem j4TetraPreAxis5_dih0_eqOn (box : SBox56)
       | exact Bool.noConfusion hi
       | exact Bool.noConfusion hj
       | (dsimp only [j4ToSJet, j4TetraPreAxis5, mkD4Jet0, mkTetraPre56, SJet56.getE, SHess6.get]
-         simp only [Option.getD_some, hi, hj, h3, h4, Bool.true_and, Bool.and_true,
-           ↓reduceIte, Bool.false_eq_true, fj_bool_casesOn_ite]))
+         simp only [Option.getD_some, hi, hj, h3, h4, Bool.and_true,
+           fj_bool_casesOn_ite]))
 
 private theorem j4TetraPreAxis5_dih1_eqOn (box : SBox56)
     (h3 : box.a.a3 = false) (h4 : box.a.a4 = false) :
@@ -2033,8 +2033,8 @@ private theorem j4TetraPreAxis5_dih1_eqOn (box : SBox56)
       | exact Bool.noConfusion hi
       | exact Bool.noConfusion hj
       | (dsimp only [j4ToSJet, j4TetraPreAxis5, mkD4Jet1, mkTetraPre56, SJet56.getE, SHess6.get]
-         simp only [Option.getD_some, hi, hj, h3, h4, Bool.true_and, Bool.and_true,
-           ↓reduceIte, Bool.false_eq_true, fj_bool_casesOn_ite]))
+         simp only [Option.getD_some, hi, hj, h3, h4, Bool.and_true,
+           fj_bool_casesOn_ite]))
 
 private theorem j4TetraPreAxis5_dih2_eqOn (box : SBox56)
     (h3 : box.a.a3 = false) (h4 : box.a.a4 = false) :
@@ -2055,8 +2055,8 @@ private theorem j4TetraPreAxis5_dih2_eqOn (box : SBox56)
       | exact Bool.noConfusion hi
       | exact Bool.noConfusion hj
       | (dsimp only [j4ToSJet, j4TetraPreAxis5, mkD4Jet2, mkTetraPre56, SJet56.getE, SHess6.get]
-         simp only [Option.getD_some, hi, hj, h3, h4, Bool.true_and, Bool.and_true,
-           ↓reduceIte, Bool.false_eq_true, fj_bool_casesOn_ite]))
+         simp only [Option.getD_some, hi, hj, h3, h4, Bool.and_true,
+           fj_bool_casesOn_ite]))
 
 private theorem j4_geom_sound (pin5 : Bool) {b : CBox6} (hb : V2Sound.SBoxOk (mkSBox56 b) b)
     (hinact : if pin5 then (mkSBox56 b).a.a3 = false ∧ (mkSBox56 b).a.a4 = false
@@ -2188,8 +2188,8 @@ private theorem j4_geom_sound (pin5 : Bool) {b : CBox6} (hb : V2Sound.SBoxOk (mk
                 rw [sAddJet56K_eq]
                 exact V2Sound.sActiveEncl_add hb hNegT (V2Sound.sActiveEncl_const 1 V2Sound.siMem_one))
             obtain ⟨Ri1, hRi1, hEqI1⟩ := j4_eqOn_invPos pin5 box hinact haw h1m
-            obtain ⟨hpos1, hInv1_R⟩ := V2Sound.sActiveEncl_inv hb h1mt (by rwa [sInvJet56K_eq] at
-              hRi1)
+            obtain ⟨hpos1, hInv1_R⟩ :=
+              V2Sound.sActiveEncl_inv hb h1mt (by rwa [sInvJet56K_eq] at hRi1)
             have hInv1 := sActiveEncl_of_eqOn (j4ToSJet_isFull _ _ _) (j4ToSJet_hess_rows _ _ hinact
               _) hEqI1 hInv1_R
             have htp1 := sActiveEncl_of_eqOn (j4ToSJet_isFull _ _ _) (j4ToSJet_hess_rows _ _ hinact
@@ -2600,7 +2600,7 @@ theorem lagrange4_1BQCutSP_pos_j4 (cDih r1 c0 : OxI.QR) (cHalfSub cTwoDih cR1 c0
               | 2 => -(qrToQ r1 : ℝ)
               | _ => 0 := fun i x => by
           unfold OxCompact.Partial2.partial1; rw [(hfd x).fderiv]
-          fin_cases i <;> simp [OxCompact.Partial2.coord, Pi.single_apply]
+          fin_cases i <;> simp [OxCompact.Partial2.coord]
         have hp2 : ∀ (j i : Fin 6) (x : Fin 6 → ℝ), OxCompact.Partial2.partial2 j i f x = 0 := fun j
           i x => by
           unfold OxCompact.Partial2.partial2
