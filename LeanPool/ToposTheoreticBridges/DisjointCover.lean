@@ -5,7 +5,6 @@ Authors: Michel Hua
 -/
 module
 
-public import Mathlib.CategoryTheory.Balanced
 public import Mathlib.CategoryTheory.Extensive
 public import Mathlib.CategoryTheory.Subobject.Limits
 
@@ -14,7 +13,7 @@ public import Mathlib.CategoryTheory.Subobject.Limits
 
 In a finitary extensive category, a finite family of subobjects `S i` of `X` that are pairwise
 disjoint (`S i ⊓ S j = ⊥` for `i ≠ j`) gives a monomorphism `∐ S i ⟶ X`. If moreover their joint
-image is all of `X`, this morphism is an epimorphism, hence an isomorphism in a balanced category.
+image is `⊤`, this monomorphism represents the top subobject of `X` and is an isomorphism.
 A topos of sheaves of sets is such a category.
 
 ## Main results
@@ -92,18 +91,14 @@ theorem mono_sigmaDesc [FinitaryExtensive C] [HasPullbacks C] {ι : Type} [Finit
 
 /-- Pairwise disjoint subobjects whose joint image is `⊤` present their ambient object as their
 coproduct. -/
-theorem isIso_sigmaDesc [FinitaryExtensive C] [HasPullbacks C] [HasImages C] [HasEqualizers C]
-    [Balanced C] {ι : Type} [Finite ι] {X : C} (S : ι → Subobject X)
+theorem isIso_sigmaDesc [FinitaryExtensive C] [HasPullbacks C] [HasImages C]
+    {ι : Type} [Finite ι] {X : C} (S : ι → Subobject X)
     (hdisj : Pairwise fun i j => S i ⊓ S j = ⊥)
     (htop : imageSubobject (Sigma.desc fun i => (S i).arrow) = ⊤) :
     IsIso (Sigma.desc fun i => (S i).arrow) := by
   have := mono_sigmaDesc S hdisj
-  have : IsIso (imageSubobject (Sigma.desc fun i => (S i).arrow)).arrow :=
-    (Subobject.isIso_arrow_iff_eq_top _).2 htop
-  have : Epi (Sigma.desc fun i => (S i).arrow) := by
-    rw [← imageSubobject_arrow_comp (Sigma.desc fun i => (S i).arrow)]
-    infer_instance
-  exact isIso_of_mono_of_epi _
+  apply (Subobject.isIso_iff_mk_eq_top _).2
+  simpa only [imageSubobject_mono] using htop
 
 end DisjointCover
 
