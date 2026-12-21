@@ -208,12 +208,13 @@ private theorem diffC_core_encl (cfg : RestFormulaCfg) (axis k : Fin 6) {b : CBo
         rw [hk', ha', hbk, hba]
         simp only [Bool.false_eq_true, ↓reduceIte]
         first
-          | (convert hv0 using 1 <;> (try rfl); ring)
-          | (convert siMem_addK hv0 (siMem_mul56K hcB (hb.c_mem axis)) using 1 <;> (try rfl) <;>
-            ring)
-          | (convert siMem_subK hv0 (siMem_mul56K hcB (hb.c_mem k)) using 1 <;> (try rfl); ring)
+          | (convert hv0 using 1 <;> (first | rfl | ring))
+          | (convert siMem_addK hv0 (siMem_mul56K hcB (hb.c_mem axis)) using 1 <;>
+            (first | rfl | ring))
+          | (convert siMem_subK hv0 (siMem_mul56K hcB (hb.c_mem k)) using 1 <;>
+            (first | rfl | ring))
           | (convert siMem_subK (siMem_addK hv0 (siMem_mul56K hcB (hb.c_mem axis))) (siMem_mul56K
-            hcB (hb.c_mem k)) using 1 <;> (try rfl); ring)
+            hcB (hb.c_mem k)) using 1 <;> (first | rfl | ring))
     · have ha' : (if axis = 0 then cBR else 0) = if axis.val == 0 && cfg.cB.n != 0 then cBR else 0
       := by
         by_cases h0 : axis = 0
@@ -221,16 +222,18 @@ private theorem diffC_core_encl (cfg : RestFormulaCfg) (axis k : Fin 6) {b : CBo
         · simp [h0]
       cases hbk : (k.val == 0 && cfg.cB.n != 0) <;> cases hba : (axis.val == 0 && cfg.cB.n != 0) <;>
         (dsimp only [daB]; rw [ha', hba]; simp only [Bool.false_eq_true, ↓reduceIte]) <;>
-        first | (convert hgk0 using 1 <;> (try rfl); ring) | (convert siMem_subK hgk0 hcB using 1
-          <;> (try rfl); ring)
+        first
+        | convert hgk0 using 1 <;> (first | rfl | ring)
+        | convert siMem_subK hgk0 hcB using 1 <;> (first | rfl | ring)
     · have hk' : (if k = 0 then cBR else 0) = if k.val == 0 && cfg.cB.n != 0 then cBR else 0 := by
         by_cases h0 : k = 0
         · subst h0; by_cases hn : cfg.cB.n = 0 <;> simp [hn, hcB_zero]
         · simp [h0]
       cases hbk : (k.val == 0 && cfg.cB.n != 0) <;> cases hba : (axis.val == 0 && cfg.cB.n != 0) <;>
         (dsimp only [dkB]; rw [hk', hbk]; simp only [Bool.false_eq_true, ↓reduceIte]) <;>
-        first | (convert hga0 using 1 <;> (try rfl); ring) | (convert siMem_addK hga0 hcB using 1
-          <;> (try rfl); ring)
+        first
+        | convert hga0 using 1 <;> (first | rfl | ring)
+        | convert siMem_addK hga0 hcB using 1 <;> (first | rfl | ring)
     · intro x hx
       have ha' : (if axis = 0 then cBR else 0) = if axis.val == 0 && cfg.cB.n != 0 then cBR else 0
         := by
@@ -240,8 +243,8 @@ private theorem diffC_core_encl (cfg : RestFormulaCfg) (axis k : Fin 6) {b : CBo
       cases hbk : (k.val == 0 && cfg.cB.n != 0) <;> cases hba : (axis.val == 0 && cfg.cB.n != 0) <;>
         (dsimp only [daB]; rw [ha', hba]; simp only [Bool.false_eq_true, ↓reduceIte]) <;>
         first
-        | convert hpk0 x hx using 1 <;> (try rfl); ring
-        | convert siMem_subK (hpk0 x hx) hcB using 1 <;> (try rfl); ring
+        | convert hpk0 x hx using 1 <;> (first | rfl | ring)
+        | convert siMem_subK (hpk0 x hx) hcB using 1 <;> (first | rfl | ring)
     · intro x hx
       have hk' : (if k = 0 then cBR else 0) = if k.val == 0 && cfg.cB.n != 0 then cBR else 0 := by
         by_cases h0 : k = 0
@@ -250,8 +253,8 @@ private theorem diffC_core_encl (cfg : RestFormulaCfg) (axis k : Fin 6) {b : CBo
       cases hbk : (k.val == 0 && cfg.cB.n != 0) <;> cases hba : (axis.val == 0 && cfg.cB.n != 0) <;>
         (dsimp only [dkB]; rw [hk', hbk]; simp only [Bool.false_eq_true, ↓reduceIte]) <;>
         first
-        | convert hpa0 x hx using 1 <;> (try rfl); ring
-        | convert siMem_addK (hpa0 x hx) hcB using 1 <;> (try rfl); ring
+        | convert hpa0 x hx using 1 <;> (first | rfl | ring)
+        | convert siMem_addK (hpa0 x hx) hcB using 1 <;> (first | rfl | ring)
   cases hlk : cfg.lmMask k <;> cases hla : cfg.lmMask axis <;>
     simp only [Bool.true_and, Bool.false_and, Bool.not_true, Bool.not_false,
       Bool.false_eq_true, ↓reduceIte]
@@ -1215,7 +1218,6 @@ theorem evalRestDerivAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
     · exact hdx5.v_mem) hY
   have hbody := @finish_rest_deriv_encl b hv axis cfg sm sq R hpos hdel
   rcases fin6_s axis with rfl | rfl | rfl | rfl | rfl | rfl
-
   · -- axis 0
     have htV := aMulK_encl (mulByYk_encl 0 hdx0 (fun x hx => (aCalcVBPB_mem hdx0 hx).1) (fun x hx =>
       (aCalcVBPB_mem hdx0 hx).2)) hg12_mem
@@ -1634,7 +1636,10 @@ theorem evalRestGamma4AJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
   have hfeq : restGamma4Target cfg = fun x => (OxCompact.qrToQ cfg.cC : ℝ) + (baseG4F x + if
       cfg.hasBump then ((x 3 * (1/2) - 63/50)*(x 3 * (1/2) - 63/50) - (x 0 * (1/2) - 63/50)*(x 0 *
       (1/2) - 63/50)) * (125000/106929 : ℝ) else 0) := by
-    funext x; unfold restGamma4Target; dsimp only [baseG4F]; ring
+    funext x
+    unfold restGamma4Target
+    dsimp only [baseG4F, Fin.val_zero, Fin.val_one, Fin.val_two, val3_s, val4_s, val5_s]
+    ring
   rw [hfeq]
   cases hcc : (cfg.cC.n == 0)
   · simp only [Bool.false_eq_true, ↓reduceIte]

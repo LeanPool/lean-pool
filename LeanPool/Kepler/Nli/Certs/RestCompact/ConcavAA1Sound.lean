@@ -448,6 +448,33 @@ private theorem caaDeriv2_hasDerivAt_y1 (gQ : QR) (lm : Fin 6 → Bool) (bIdx : 
 
 /-! ## 3. Soundness of `evalD2Slot1AA1` & `checkD2AxisAA1` -/
 
+private theorem concav_hasB_false {gQ cB cC : QR} {lmG : Fin 6 → Bool}
+    (hb : (packConcavAA1Cfg gQ lmG cB cC).hasB = false) : (qrVal cB : ℝ) = 0 := by
+  dsimp only [packConcavAA1Cfg] at hb
+  cases hn : cB.n with
+  | negSucc _ => rw [hn] at hb; cases hb
+  | ofNat n =>
+    rw [hn] at hb
+    have hn0 : n = 0 := by
+      cases hq : Nat.beq n Nat.zero with
+      | false => simp [hq] at hb
+      | true => exact Nat.eq_of_beq_eq_true hq
+    unfold qrVal; simp [hn, hn0]
+
+private theorem aaMem_packQR_neg (u : Fin 6 → ℝ) (g : QR) :
+    aaMem u (aaPackQR ⟨-g.n, g.d⟩) (-(qrVal g : ℝ)) := by
+  have h := aaMem_packQR u ⟨-g.n, g.d⟩
+  have heq : (qrVal ⟨-g.n, g.d⟩ : ℝ) = -(qrVal g : ℝ) := by
+    unfold qrVal; push_cast; ring
+  rwa [heq] at h
+
+private theorem aaMem_packQR_div12 (u : Fin 6 → ℝ) (hu : ∀ i, |u i| ≤ 1) (g : QR) :
+    aaMem u (aaMul (aaPackQR g) (aaPackQR ⟨1, 11⟩)) ((qrVal g : ℝ) / 12) := by
+  have h := aaMem_mul hu (aaMem_packQR u g) (aaMem_packQR u ⟨1, 11⟩)
+  rwa [show (qrVal g : ℝ) * (qrVal ⟨1, 11⟩ : ℝ) = (qrVal g : ℝ) / 12 by
+    have : (qrVal ⟨1, 11⟩ : ℝ) = 1 / 12 := by unfold qrVal; norm_num
+    rw [this]; ring] at h
+
 private theorem evalD2Slot1AA1Flat_sound (gQ : QR) (lmG lm : Fin 6 → Bool) (bIdx : Fin 6) (cB cC :
   QR)
     (l0 l1 l2 l3 l4 l5 h0 h1 h2 h3 h4 h5 : QR) (r : AA6)
@@ -465,12 +492,7 @@ private theorem evalD2Slot1AA1Flat_sound (gQ : QR) (lmG lm : Fin 6 → Bool) (bI
   set u := boxU b x
   have hu : ∀ i : Fin 6, |u i| ≤ 1 := fun i => (boxU_spec hx i).1
   set p := packConcavAA1Cfg gQ lmG cB cC
-  have hgQ : aaMem u (aaPackQR gQ) (qrVal gQ : ℝ) := aaMem_packQR u gQ
-  have hnegG : aaMem u (aaPackQR ⟨-gQ.n, gQ.d⟩) (-(qrVal gQ : ℝ)) := by
-    have h := aaMem_packQR u ⟨-gQ.n, gQ.d⟩
-    have heq : (qrVal ⟨-gQ.n, gQ.d⟩ : ℝ) = -(qrVal gQ : ℝ) := by
-      unfold qrVal; push_cast; ring
-    rwa [heq] at h
+  have hnegG := aaMem_packQR_neg u gQ
   have hng0 : aaMem u p.ng0 (gchi0R * -(qrVal gQ : ℝ)) := aaMem_mul hu (aaMem_Gchi0 u) hnegG
   have hdc1 : aaMem u p.dc1 (gchi1R * -(qrVal gQ : ℝ)) := aaMem_mul hu (aaMem_Gchi1 u) hnegG
   have htwoDc1 : aaMem u p.twoDc1 (gchi1R * -(qrVal gQ : ℝ) + gchi1R * -(qrVal gQ : ℝ)) := aaMem_add
@@ -478,22 +500,8 @@ private theorem evalD2Slot1AA1Flat_sound (gQ : QR) (lmG lm : Fin 6 → Bool) (bI
   have hcm : aaMem u p.cm ((4 * mm1 / Real.pi) * -(qrVal gQ : ℝ)) := aaMem_mul hu (aaMem_4Mm1Pi u)
     hnegG
   have hcBa : aaMem u p.cBa (qrVal cB : ℝ) := aaMem_packQR u cB
-  have hcVol : aaMem u p.cVol ((qrVal gQ : ℝ) / 12) := by
-    have h := aaMem_mul hu hgQ (aaMem_packQR u ⟨1, 11⟩)
-    rwa [show (qrVal gQ : ℝ) * (qrVal ⟨1, 11⟩ : ℝ) = (qrVal gQ : ℝ) / 12 by
-      have : (qrVal ⟨1, 11⟩ : ℝ) = 1 / 12 := by unfold qrVal; norm_num
-      rw [this]; ring] at h
-  have hhasB_zero : p.hasB = false → (qrVal cB : ℝ) = 0 := fun hb => by
-    dsimp only [p, packConcavAA1Cfg] at hb
-    cases hn : cB.n with
-    | negSucc _ => rw [hn] at hb; cases hb
-    | ofNat n =>
-      rw [hn] at hb
-      have hn0 : n = 0 := by
-        cases hq : Nat.beq n Nat.zero with
-        | false => simp [hq] at hb
-        | true => exact Nat.eq_of_beq_eq_true hq
-      unfold qrVal; simp [hn, hn0]
+  have hcVol : aaMem u p.cVol ((qrVal gQ : ℝ) / 12) := aaMem_packQR_div12 u hu gQ
+  have hhasB_zero : p.hasB = false → (qrVal cB : ℝ) = 0 := concav_hasB_false
   have aaEq : ∀ {a : AA6} {v w : ℝ}, aaMem u a v → v = w → aaMem u a w := fun h e => e ▸ h
   have hy := aaMem_var hx; have hsq := aaMem_sqrVar hx
   let y1 := aaVar 1 l1 h1

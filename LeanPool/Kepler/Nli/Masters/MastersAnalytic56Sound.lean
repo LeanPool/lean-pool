@@ -230,33 +230,33 @@ theorem rhoSub8DeltaY_mono_axis (axis : Fin 6) (y : Fin 6 → ℝ) (t : ℝ)
         (hsq_b 4).1 (hsq_b 5).1
   · have hsym : ∀ a b c d e f : ℝ, rhoSub8Delta a b c d e f = rhoSub8Delta b c a e f d := by
       intros; unfold rhoSub8Delta rhoX deltaX; ring
-    simp [rhoSub8DeltaY, Function.update]
+    simp only [Fin.mk_one, Fin.isValue, ge_iff_le]
     rw [hsym (y 0 * y 0) (t * t), hsym (y 0 * y 0) (y 1 * y 1)]
     exact rhoSub8Delta_mono_0 htsq_le htsq_lo htsq_hi (hsq_b 2).1 (hsq_b 0).1 (hsq_b 4).1 (hsq_b
       4).2 (hsq_b 5).1 (hsq_b 3).1
   · have hsym : ∀ a b c d e f : ℝ, rhoSub8Delta a b c d e f = rhoSub8Delta c a b f d e := by
       intros; unfold rhoSub8Delta rhoX deltaX; ring
-    simp [rhoSub8DeltaY, Function.update]
+    simp only [Fin.reduceFinMk, Fin.isValue, ge_iff_le]
     rw [hsym (y 0 * y 0) (y 1 * y 1) (t * t), hsym (y 0 * y 0) (y 1 * y 1) (y 2 * y 2)]
     exact rhoSub8Delta_mono_0 htsq_le htsq_lo htsq_hi (hsq_b 0).1 (hsq_b 1).1 (hsq_b 5).1 (hsq_b
       5).2 (hsq_b 3).1 (hsq_b 4).1
   · have hsym : ∀ a b c d e f : ℝ, rhoSub8Delta a b c d e f = rhoSub8Delta d c e a f b := by
       intros; unfold rhoSub8Delta rhoX deltaX; ring
-    simp [rhoSub8DeltaY, Function.update]
+    simp only [Fin.reduceFinMk, Fin.isValue, ge_iff_le]
     rw [hsym (y 0 * y 0) (y 1 * y 1) (y 2 * y 2) (t * t), hsym (y 0 * y 0) (y 1 * y 1) (y 2 * y 2)
       (y 3 * y 3)]
     exact rhoSub8Delta_mono_0 htsq_le htsq_lo htsq_hi (hsq_b 2).1 (hsq_b 4).1 (hsq_b 0).1 (hsq_b
       0).2 (hsq_b 5).1 (hsq_b 1).1
   · have hsym : ∀ a b c d e f : ℝ, rhoSub8Delta a b c d e f = rhoSub8Delta e a f b d c := by
       intros; unfold rhoSub8Delta rhoX deltaX; ring
-    simp [rhoSub8DeltaY, Function.update]
+    simp only [Fin.reduceFinMk, Fin.isValue, ge_iff_le]
     rw [hsym (y 0 * y 0) (y 1 * y 1) (y 2 * y 2) (y 3 * y 3) (t * t),
         hsym (y 0 * y 0) (y 1 * y 1) (y 2 * y 2) (y 3 * y 3) (y 4 * y 4)]
     exact rhoSub8Delta_mono_0 htsq_le htsq_lo htsq_hi (hsq_b 0).1 (hsq_b 5).1 (hsq_b 1).1 (hsq_b
       1).2 (hsq_b 3).1 (hsq_b 2).1
   · have hsym : ∀ a b c d e f : ℝ, rhoSub8Delta a b c d e f = rhoSub8Delta f a e c d b := by
       intros; unfold rhoSub8Delta rhoX deltaX; ring
-    simp [rhoSub8DeltaY, Function.update]
+    simp only [Fin.reduceFinMk, Fin.isValue, ge_iff_le]
     rw [hsym (y 0 * y 0) (y 1 * y 1) (y 2 * y 2) (y 3 * y 3) (y 4 * y 4) (t * t),
         hsym (y 0 * y 0) (y 1 * y 1) (y 2 * y 2) (y 3 * y 3) (y 4 * y 4) (y 5 * y 5)]
     exact rhoSub8Delta_mono_0 htsq_le htsq_lo htsq_hi (hsq_b 0).1 (hsq_b 4).1 (hsq_b 2).1 (hsq_b
@@ -822,8 +822,9 @@ theorem gamma4Div2_hasDerivAt (axis : Fin 6) (lmMask : Fin 6 → Bool) (cC : ℝ
       exact h1.trans h2
     fin_cases axis
     · -- axis = 0: `p = restDihPerm 2` (`p 1 = 0`)
-      have hD' : deltaXY (fun i => x (restDihPerm 2 i)) = deltaXY x := by simp only [deltaXY,
-        deltaX, restDihPerm, vec6, Fin.isValue]; ring
+      have hD' : deltaXY (fun i => x (restDihPerm 2 i)) = deltaXY x := by
+        simp only [deltaXY, deltaX, restDihPerm, vec6, Fin.isValue]
+        ring
       refine (pull_y2_gen (restDihPerm 2) rfl (by decide) hlma hstrict (gamma4fgcy_tetPerm 2)
         hD').congr_deriv ?_
       congr 1; dsimp only at hlma ⊢; simp only [hf0] at hlma ⊢
@@ -947,8 +948,8 @@ theorem gamma4Div2_continuousOn (axis : Fin 6) (cC : ℝ) (x : Fin 6 → ℝ) (l
   have hcoord : ∀ i : Fin 6, ContinuousOn (fun t => Function.update x axis t i) (Set.Icc lo hi) :=
     fun i => by
     by_cases hi : i = axis
-    · subst hi; simp [Function.update]; exact continuousOn_id
-    · simp [Function.update, hi]; exact continuousOn_const
+    · subst hi; simp only [Function.update_self]; exact continuousOn_id
+    · simp only [Function.update_of_ne hi]; exact continuousOn_const
   have hdel : ContinuousOn (fun t => deltaXY (Function.update x axis t)) (Set.Icc lo hi) := by
     unfold deltaXY deltaX; fun_prop (disch := assumption)
   have hdih : ∀ k : Fin 6, ContinuousOn (fun t => dihYPerm k (Function.update x axis t)) (Set.Icc lo
@@ -1015,8 +1016,8 @@ theorem schlafliTarget_div_sqrt_continuousOn (axis : Fin 6) (lmMask : Fin 6 → 
   have hcoord : ∀ i : Fin 6, ContinuousOn (fun t => Function.update x axis t i) (Set.Icc lo hi) :=
     fun i => by
     by_cases hi' : i = axis
-    · subst hi'; simp [Function.update]; exact continuousOn_id
-    · simp [Function.update, hi']; exact continuousOn_const
+    · subst hi'; simp only [Function.update_self]; exact continuousOn_id
+    · simp only [Function.update_of_ne hi']; exact continuousOn_const
   have hdel : ContinuousOn (fun t => deltaXY (Function.update x axis t)) (Set.Icc lo hi) := by
     unfold deltaXY deltaX; fun_prop
   have hsdel : ContinuousOn (fun t => Real.sqrt (deltaXY (Function.update x axis t))) (Set.Icc lo
@@ -1234,7 +1235,8 @@ theorem deltaX_ge_var2 {a2 b2 x1 x2 x3 x4 x5 x6 M : ℝ}
     (hx5 : 0 ≤ x5) (h2l : a2 ≤ x2) (h2h : x2 ≤ b2)
     (hlo : M ≤ deltaX x1 a2 x3 x4 x5 x6) (hhi : M ≤ deltaX x1 b2 x3 x4 x5 x6) :
     M ≤ deltaX x1 x2 x3 x4 x5 x6 := by
-  have hs : ∀ t, deltaX x1 t x3 x4 x5 x6 = deltaX t x3 x1 x5 x6 x4 := fun t => by unfold deltaX;
+  have hs : ∀ t, deltaX x1 t x3 x4 x5 x6 = deltaX t x3 x1 x5 x6 x4 := fun t => by
+    unfold deltaX
     ring
   rw [hs] at hlo hhi ⊢; exact deltaX_ge_var1 hx5 h2l h2h hlo hhi
 
@@ -1242,7 +1244,8 @@ theorem deltaX_ge_var3 {a3 b3 x1 x2 x3 x4 x5 x6 M : ℝ}
     (hx6 : 0 ≤ x6) (h3l : a3 ≤ x3) (h3h : x3 ≤ b3)
     (hlo : M ≤ deltaX x1 x2 a3 x4 x5 x6) (hhi : M ≤ deltaX x1 x2 b3 x4 x5 x6) :
     M ≤ deltaX x1 x2 x3 x4 x5 x6 := by
-  have hs : ∀ t, deltaX x1 x2 t x4 x5 x6 = deltaX t x1 x2 x6 x4 x5 := fun t => by unfold deltaX;
+  have hs : ∀ t, deltaX x1 x2 t x4 x5 x6 = deltaX t x1 x2 x6 x4 x5 := fun t => by
+    unfold deltaX
     ring
   rw [hs] at hlo hhi ⊢; exact deltaX_ge_var1 hx6 h3l h3h hlo hhi
 
@@ -1250,7 +1253,8 @@ theorem deltaX_ge_var4 {a4 b4 x1 x2 x3 x4 x5 x6 M : ℝ}
     (hx1 : 0 ≤ x1) (h4l : a4 ≤ x4) (h4h : x4 ≤ b4)
     (hlo : M ≤ deltaX x1 x2 x3 a4 x5 x6) (hhi : M ≤ deltaX x1 x2 x3 b4 x5 x6) :
     M ≤ deltaX x1 x2 x3 x4 x5 x6 := by
-  have hs : ∀ t, deltaX x1 x2 x3 t x5 x6 = deltaX t x3 x5 x1 x6 x2 := fun t => by unfold deltaX;
+  have hs : ∀ t, deltaX x1 x2 x3 t x5 x6 = deltaX t x3 x5 x1 x6 x2 := fun t => by
+    unfold deltaX
     ring
   rw [hs] at hlo hhi ⊢; exact deltaX_ge_var1 hx1 h4l h4h hlo hhi
 
@@ -1258,7 +1262,8 @@ theorem deltaX_ge_var5 {a5 b5 x1 x2 x3 x4 x5 x6 M : ℝ}
     (hx2 : 0 ≤ x2) (h5l : a5 ≤ x5) (h5h : x5 ≤ b5)
     (hlo : M ≤ deltaX x1 x2 x3 x4 a5 x6) (hhi : M ≤ deltaX x1 x2 x3 x4 b5 x6) :
     M ≤ deltaX x1 x2 x3 x4 x5 x6 := by
-  have hs : ∀ t, deltaX x1 x2 x3 x4 t x6 = deltaX t x1 x6 x2 x4 x3 := fun t => by unfold deltaX;
+  have hs : ∀ t, deltaX x1 x2 x3 x4 t x6 = deltaX t x1 x6 x2 x4 x3 := fun t => by
+    unfold deltaX
     ring
   rw [hs] at hlo hhi ⊢; exact deltaX_ge_var1 hx2 h5l h5h hlo hhi
 
@@ -1266,7 +1271,8 @@ theorem deltaX_ge_var6 {a6 b6 x1 x2 x3 x4 x5 x6 M : ℝ}
     (hx3 : 0 ≤ x3) (h6l : a6 ≤ x6) (h6h : x6 ≤ b6)
     (hlo : M ≤ deltaX x1 x2 x3 x4 x5 a6) (hhi : M ≤ deltaX x1 x2 x3 x4 x5 b6) :
     M ≤ deltaX x1 x2 x3 x4 x5 x6 := by
-  have hs : ∀ t, deltaX x1 x2 x3 x4 x5 t = deltaX t x1 x5 x3 x4 x2 := fun t => by unfold deltaX;
+  have hs : ∀ t, deltaX x1 x2 x3 x4 x5 t = deltaX t x1 x5 x3 x4 x2 := fun t => by
+    unfold deltaX
     ring
   rw [hs] at hlo hhi ⊢; exact deltaX_ge_var1 hx3 h6l h6h hlo hhi
 
@@ -1714,7 +1720,7 @@ theorem rm5_delta_and_dih (x : Fin 6 → ℝ)
     exact Real.sqrt_lt_sqrt (by norm_num) (by linarith only [hD54])
   refine ⟨by linarith only [hD54], fun k => ?_⟩
   fin_cases k
-  · -- k = 0: need -1 < dihRatio 0 x, i.e., dx4_0 < 2 * x0 * sqrt(D); here 2 * 2.4635 * 7.34 > 35 > 30
+  · -- Bound the numerator by 30 and the denominator below by 35.
     simp only [vec6, ↓reduceIte]
     have hden : (35 : ℝ) < x 0 * (2 * Real.sqrt (deltaXY x)) := by
       have hmul : (24635 / 10000 : ℝ) * (2 * (734 / 100)) < x 0 * (2 * Real.sqrt (deltaXY x)) :=
@@ -1808,12 +1814,13 @@ private theorem box_shared_m {b : CBox6} (hv : boxValidB b.lo b.hi = true) :
     let y50 := siDblK (siDblK (siMul56K Y5 Y0)); let y51 := siDblK (siDblK (siMul56K Y5 Y1))
     let y52 := siDblK (siDblK (siMul56K Y5 Y2)); let y53 := siDblK (siDblK (siMul56K Y5 Y3))
     let y54 := siDblK (siDblK (siMul56K Y5 Y4))
-    (∀ i : Fin 6, siMem (match i.val with | 0 => y0 | 1 => y1 | 2 => y2 | 3 => y3 | 4 => y4 | _ =>
-      y5) (boxMidV2 b i)) ∧
-    (∀ i : Fin 6, siMem (match i.val with | 0 => x0 | 1 => x1 | 2 => x2 | 3 => x3 | 4 => x4 | _ =>
-      x5) (boxMidV2 b i * boxMidV2 b i)) ∧
-    (∀ ξ, boxMemV2 b ξ → ∀ i : Fin 6, siMem (match i.val with | 0 => X0 | 1 => X1 | 2 => X2 | 3 =>
-      X3 | 4 => X4 | _ => X5) (ξ i * ξ i)) ∧
+    (∀ i : Fin 6, siMem (match i.val with
+      | 0 => y0 | 1 => y1 | 2 => y2 | 3 => y3 | 4 => y4 | _ => y5) (boxMidV2 b i)) ∧
+    (∀ i : Fin 6, siMem (match i.val with
+      | 0 => x0 | 1 => x1 | 2 => x2 | 3 => x3 | 4 => x4 | _ => x5)
+      (boxMidV2 b i * boxMidV2 b i)) ∧
+    (∀ ξ, boxMemV2 b ξ → ∀ i : Fin 6, siMem (match i.val with
+      | 0 => X0 | 1 => X1 | 2 => X2 | 3 => X3 | 4 => X4 | _ => X5) (ξ i * ξ i)) ∧
     siMem S (boxMidV2 b 0 * boxMidV2 b 0 + boxMidV2 b 1 * boxMidV2 b 1 + boxMidV2 b 2 * boxMidV2 b 2
       +
       boxMidV2 b 3 * boxMidV2 b 3 + boxMidV2 b 4 * boxMidV2 b 4 + boxMidV2 b 5 * boxMidV2 b 5) ∧
@@ -2033,10 +2040,10 @@ theorem checkMastersTree_sound (specs : List MastersAnalyticSpec) (root : CBox6)
     intro cur hsub hbd hchk x hx hcdom; unfold checkMastersTree at hchk
     simp only [Bool.and_eq_true] at hchk
     obtain ⟨⟨hc, hl⟩, hr⟩ := hchk
-    have hlo_c : (qrToQ (cur.lo dim) : ℝ) ≤ (qrToQ cut : ℝ) := by exact_mod_cast (qrVal_le _ _).mp
-      hc.1
-    have hhi_c : (qrToQ cut : ℝ) ≤ (qrToQ (cur.hi dim) : ℝ) := by exact_mod_cast (qrVal_le _ _).mp
-      hc.2
+    have hlo_c : (qrToQ (cur.lo dim) : ℝ) ≤ (qrToQ cut : ℝ) := by
+      exact_mod_cast (qrVal_le _ _).mp hc.1
+    have hhi_c : (qrToQ cut : ℝ) ≤ (qrToQ (cur.hi dim) : ℝ) := by
+      exact_mod_cast (qrVal_le _ _).mp hc.2
     have hlo : ∀ b : CBox6, ∀ j : Fin 6, (((tBox b).lo j).toQ : ℝ) = (qrToQ (b.lo j) : ℝ) := fun b j
       => by simp [tBox, qrToQ_def]
     have hhi : ∀ b : CBox6, ∀ j : Fin 6, (((tBox b).hi j).toQ : ℝ) = (qrToQ (b.hi j) : ℝ) := fun b j

@@ -189,7 +189,7 @@ private lemma ph_dy4_cert_pos {box : CBox6} {l3 h3 : OxI.QR} {tree : LpTreeL2Plu
     (hb : box.lo 0 = ⟨2, 0⟩ ∧ box.hi 0 = ⟨63, 24⟩ ∧ box.lo 1 = ⟨2, 0⟩ ∧ box.hi 1 = ⟨63, 24⟩ ∧
       box.lo 2 = ⟨2, 0⟩ ∧ box.hi 2 = ⟨63, 24⟩ ∧ box.lo 3 = l3 ∧ box.hi 3 = h3 ∧
       box.lo 4 = ⟨63, 24⟩ ∧ box.hi 4 = ⟨301, 99⟩ ∧ box.lo 5 = ⟨63, 24⟩ ∧ box.hi 5 = ⟨301, 99⟩)
-    (hl3 : (qrToQ l3 : ℝ) = y4lo) (hh3 : (qrToQ h3 : ℝ) = y4hi) (hl3_pos : 0 < y4lo)
+    (hl3 : (qrToQ l3 : ℝ) = y4lo) (hh3 : (qrToQ h3 : ℝ) = y4hi) (_hl3_pos : 0 < y4lo)
     (hchk : checkPhTreeDirect [evPhDy4] [(1, 2)] box tree = true)
     (h1 : 2 ≤ y1 ∧ y1 ≤ 63 / 25) (h2 : 2 ≤ y2 ∧ y2 ≤ 63 / 25) (h3 : 2 ≤ y3 ∧ y3 ≤ 63 / 25)
     (h4 : y4lo ≤ y4 ∧ y4 ≤ y4hi) (h5 : 63 / 25 ≤ y5 ∧ y5 ≤ 301 / 100) (h6 : 63 / 25 ≤ y6 ∧ y6 ≤ 301
@@ -206,8 +206,10 @@ private lemma ph_dy4_cert_pos {box : CBox6} {l3 h3 : OxI.QR} {tree : LpTreeL2Plu
       0 < num1 (rho a1) (rho a2) (rho a3) (xrr a2 a3 a4) (xrr a1 a3 a5) (xrr a1 a2 a6) := fun a1 a2
         a3 a4 a5 a6 ha1 ha2 ha3 ha4 ha5 ha6 h23 => by
     have hres := cleanDerivDirect_pos_ph 0 box [(1, 2)] tree hchk
-      ![a1, a2, a3, a4, a5, a6] ((hbox _).mpr ⟨ha1, ha2, ha3, ha4, ha5, ha6⟩) (fun p hp => by simp
-        only [List.mem_singleton] at hp; subst hp; exact h23)
+      ![a1, a2, a3, a4, a5, a6] ((hbox _).mpr ⟨ha1, ha2, ha3, ha4, ha5, ha6⟩) (fun p hp => by
+        simp only [List.mem_singleton] at hp
+        subst hp
+        exact h23)
     simpa only [cleanDerivTarget, Bool.false_eq_true, ↓reduceIte, Fin.val_zero, add_zero,
       Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] using hres
   rcases le_total y2 y3 with h23 | h32
@@ -215,8 +217,9 @@ private lemma ph_dy4_cert_pos {box : CBox6} {l3 h3 : OxI.QR} {tree : LpTreeL2Plu
   · have hsw := hmain y1 y3 y2 y4 y6 y5 h1 h3 h2 h4 h6 h5 h32
     rw [show xrr y3 y2 y4 = xrr y2 y3 y4 by unfold xrr; ring] at hsw
     linarith [show num1 (rho y1) (rho y3) (rho y2) (xrr y2 y3 y4) (xrr y1 y2 y6) (xrr y1 y3 y5) =
-      num1 (rho y1) (rho y2) (rho y3) (xrr y2 y3 y4) (xrr y1 y3 y5) (xrr y1 y2 y6) by unfold num1;
-      ring]
+      num1 (rho y1) (rho y2) (rho y3) (xrr y2 y3 y4) (xrr y1 y3 y5) (xrr y1 y2 y6) by
+        unfold num1
+        ring]
 
 theorem ph_dy4_pos {y1 y2 y3 y4 y5 y6 : ℝ} (h1 : 2 ≤ y1 ∧ y1 ≤ 63 / 25) (h2 : 2 ≤ y2 ∧ y2 ≤ 63 / 25)
     (h3 : 2 ≤ y3 ∧ y3 ≤ 63 / 25) (h4 : 2 ≤ y4 ∧ y4 ≤ 63 / 25) (h5 : 63 / 25 ≤ y5 ∧ y5 ≤ 301 / 100)
@@ -248,12 +251,15 @@ private lemma ph_1A_cert_setup {box : CBox6} (h34 : ∀ z, (tBox box).mem z →
   euler1ADirect_pos_ph c0_qr c0Eff hc0Eff box [(1, 2)] tree
     (fun z hz i => by obtain ⟨a0, a1, a2, a3, a4, a5⟩ := h34 z hz; fin_cases i <;> dsimp <;>
       linarith)
-    (fun z hz => by obtain ⟨a0, a1, _, _, _, a5⟩ := h34 z hz; exact upsX_pos_of_pent_face a0 a1
-      ⟨a5.1, by linarith⟩)
-    (fun z hz => by obtain ⟨_, a1, a2, a3, _, _⟩ := h34 z hz; exact upsX_pos_of_pent_face a1 a2
-      ⟨a3.1, by linarith⟩)
-    (fun z hz => by obtain ⟨a0, _, a2, _, a4, _⟩ := h34 z hz; exact upsX_pos_of_pent_face a0 a2
-      ⟨a4.1, by linarith⟩)
+    (fun z hz => by
+      obtain ⟨a0, a1, _, _, _, a5⟩ := h34 z hz
+      exact upsX_pos_of_pent_face a0 a1 ⟨a5.1, by linarith⟩)
+    (fun z hz => by
+      obtain ⟨_, a1, a2, a3, _, _⟩ := h34 z hz
+      exact upsX_pos_of_pent_face a1 a2 ⟨a3.1, by linarith⟩)
+    (fun z hz => by
+      obtain ⟨a0, _, a2, _, a4, _⟩ := h34 z hz
+      exact upsX_pos_of_pent_face a0 a2 ⟨a4.1, by linarith⟩)
     hea hchk x hx (fun p hp => by simp only [List.mem_singleton] at hp; subst hp; exact h23)
 
 private lemma ph_ear_cert_ge {box : CBox6} {l3 c0_qr : OxI.QR} {c0Eff : SI} {tree : LpTreeL2Plus}
@@ -269,8 +275,9 @@ private lemma ph_ear_cert_ge {box : CBox6} {l3 c0_qr : OxI.QR} {c0Eff : SI} {tre
     (h4 : d4lo ≤ y4 ∧ y4 ≤ 301 / 100) (h5 : 2 ≤ y5 ∧ y5 ≤ 63 / 25) (h6 : 2 ≤ y6 ∧ y6 ≤ 63 / 25)
     (hc0 : (qrToQ c0_qr : ℝ) = -qval := by norm_num [mkQ, qrToQ,
       Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ])
-    (hc0Eff : V2Sound.siMem c0Eff ((qrToQ c0_qr : ℝ) - sol0) := by exact V2Sound.siMem_sub
-      (V2Sound.siMem_packQR56 _) ph_siMem_sol0) : qval ≤ taum y1 y2 y3 y4 y5 y6 := by
+    (hc0Eff : V2Sound.siMem c0Eff ((qrToQ c0_qr : ℝ) - sol0) := by
+      exact V2Sound.siMem_sub (V2Sound.siMem_packQR56 _) ph_siMem_sol0) :
+    qval ≤ taum y1 y2 y3 y4 y5 y6 := by
   rcases hb with ⟨l0, h0', l1, h1', l2, h2', rl3, rh3, l4, h4', l5, h5'⟩
   have hbox_eq := box_eq_bounds_ph box d4lo (301 / 100) 2 2 2 2 ⟨l0, h0', l1, h1', l2, h2'⟩
     ⟨rl3 ▸ hl3, rh3 ▸ qr_val_301_ph⟩ ⟨l4 ▸ qr_val_2_ph, h4' ▸ qr_val_2_ph⟩ ⟨l5 ▸ qr_val_2_ph, h5' ▸
@@ -295,18 +302,23 @@ private lemma ph_ear_cert_ge {box : CBox6} {l3 c0_qr : OxI.QR} {c0Eff : SI} {tre
       have hres := euler4_1AEar_pos_j4 c0_qr c0Eff hc0Eff box ha4 ha5 [(1, 2)] tree
         (fun z hz i => by obtain ⟨a0, a1, a2, a3, a4, a5⟩ := hbox z hz; fin_cases i <;> dsimp <;>
           linarith)
-        (fun z hz => by obtain ⟨a0, a1, _, _, _, a5⟩ := hbox z hz; exact upsX_pos_of_pent_face a0 a1
-          ⟨a5.1, by linarith⟩)
-        (fun z hz => by obtain ⟨_, a1, a2, a3, _, _⟩ := hbox z hz; exact upsX_pos_of_pent_face a1 a2
-          ⟨a3.1, by linarith⟩)
-        (fun z hz => by obtain ⟨a0, _, a2, _, a4, _⟩ := hbox z hz; exact upsX_pos_of_pent_face a0 a2
-          ⟨a4.1, by linarith⟩)
+        (fun z hz => by
+          obtain ⟨a0, a1, _, _, _, a5⟩ := hbox z hz
+          exact upsX_pos_of_pent_face a0 a1 ⟨a5.1, by linarith⟩)
+        (fun z hz => by
+          obtain ⟨_, a1, a2, a3, _, _⟩ := hbox z hz
+          exact upsX_pos_of_pent_face a1 a2 ⟨a3.1, by linarith⟩)
+        (fun z hz => by
+          obtain ⟨a0, _, a2, _, a4, _⟩ := hbox z hz
+          exact upsX_pos_of_pent_face a0 a2 ⟨a4.1, by linarith⟩)
         hea hchk ![y1, a2, a3, y4, 2, 2] ((hbox_eq _).mpr ⟨h1, ha2, ha3, h4, ⟨le_rfl, le_rfl⟩,
           ⟨le_rfl, le_rfl⟩⟩)
         (fun p hp => by simp only [List.mem_singleton] at hp; subst hp; exact h23)
       simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, hc0] at hres; linarith
-    rcases le_total y2 y3 with h23 | h32; exact go y2 y3 h2 h3 h23; rw [taum_swap23_5]; exact go y3
-      y2 h3 h2 h32
+    rcases le_total y2 y3 with h23 | h32
+    · exact go y2 y3 h2 h3 h23
+    · rw [taum_swap23_5]
+      exact go y3 y2 h3 h2 h32
   have h4' : 63 / 25 ≤ y4 ∧ y4 ≤ 301 / 100 := ⟨le_trans hd4_ge h4.1, h4.2⟩
   have hstep1 := taum_mono_y5_5 y1 y2 y3 y4 2 y5 2 (by linarith) (by linarith) (by linarith) (by
     norm_num) h5.1
@@ -348,8 +360,8 @@ private lemma ph_mid3d_base_ge {box : CBox6} {c4_qr d5_qr c0_qr : OxI.QR} {d3 d4
       / 25)
     (hc0 : (qrToQ c0_qr : ℝ) = -qval := by norm_num [mkQ, qrToQ,
       Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ])
-    (hc0Eff : V2Sound.siMem c0Eff ((qrToQ c0_qr : ℝ) - sol0) := by exact V2Sound.siMem_sub
-      (V2Sound.siMem_packQR56 _) ph_siMem_sol0) :
+    (hc0Eff : V2Sound.siMem c0Eff ((qrToQ c0_qr : ℝ) - sol0) := by
+      exact V2Sound.siMem_sub (V2Sound.siMem_packQR56 _) ph_siMem_sol0) :
     qval ≤ taum y1 y2 y3 c4 d5lo d5lo := by
   rcases hb with ⟨l0, h0', l1, h1', l2, h2', lc4, hc4', ld5, hd5a, ld5'', hd5''⟩
   have hbox_eq := box_eq_bounds_ph box c4 c4 d5lo d5lo d5lo d5lo ⟨l0, h0', l1, h1', l2, h2'⟩
@@ -370,12 +382,15 @@ private lemma ph_mid3d_base_ge {box : CBox6} {c4_qr d5_qr c0_qr : OxI.QR} {d3 d4
       have hres := evPh3Euler_pos_j3 d3 d4 d5 c0_qr c0Eff hc0Eff box ha hd3 hd4 hd5' [(1, 2)] tree
         (fun z hz i => by obtain ⟨a0, a1, a2, a3, a4, a5⟩ := hbox z hz; fin_cases i <;> dsimp <;>
           linarith)
-        (fun z hz => by obtain ⟨a0, a1, _, _, _, a5⟩ := hbox z hz; exact upsX_pos_of_pent_face a0 a1
-          ⟨a5.1, by linarith⟩)
-        (fun z hz => by obtain ⟨_, a1, a2, a3, _, _⟩ := hbox z hz; exact upsX_pos_of_pent_face a1 a2
-          ⟨a3.1, by linarith⟩)
-        (fun z hz => by obtain ⟨a0, _, a2, _, a4, _⟩ := hbox z hz; exact upsX_pos_of_pent_face a0 a2
-          ⟨a4.1, by linarith⟩)
+        (fun z hz => by
+          obtain ⟨a0, a1, _, _, _, a5⟩ := hbox z hz
+          exact upsX_pos_of_pent_face a0 a1 ⟨a5.1, by linarith⟩)
+        (fun z hz => by
+          obtain ⟨_, a1, a2, a3, _, _⟩ := hbox z hz
+          exact upsX_pos_of_pent_face a1 a2 ⟨a3.1, by linarith⟩)
+        (fun z hz => by
+          obtain ⟨a0, _, a2, _, a4, _⟩ := hbox z hz
+          exact upsX_pos_of_pent_face a0 a2 ⟨a4.1, by linarith⟩)
         hea hchk ![y1, a2, a3, c4, d5lo, d5lo] ((hbox_eq _).mpr ⟨h1, ha2, ha3, ⟨le_rfl, le_rfl⟩,
           ⟨le_rfl, le_rfl⟩, ⟨le_rfl, le_rfl⟩⟩)
         (fun p hp => by simp only [List.mem_singleton] at hp; subst hp; exact h23)
@@ -480,12 +495,15 @@ theorem ph_1AMid_ge {y1 y2 y3 y4 y5 y6 : ℝ} (h1 : 2 ≤ y1 ∧ y1 ≤ 63 / 25)
             treePh1AMidTail
           (fun z hz i => by obtain ⟨b0, b1, b2, b3, b4, b5⟩ := hbox z hz; fin_cases i <;> dsimp <;>
             linarith)
-          (fun z hz => by obtain ⟨b0, b1, _, _, _, b5⟩ := hbox z hz; exact upsX_pos_of_pent_face b0
-            b1 ⟨b5.1, by linarith⟩)
-          (fun z hz => by obtain ⟨_, b1, b2, b3, _, _⟩ := hbox z hz; exact upsX_pos_of_pent_face b1
-            b2 ⟨b3.1, by linarith⟩)
-          (fun z hz => by obtain ⟨b0, _, b2, _, b4, _⟩ := hbox z hz; exact upsX_pos_of_pent_face b0
-            b2 ⟨b4.1, by linarith⟩)
+           (fun z hz => by
+             obtain ⟨b0, b1, _, _, _, b5⟩ := hbox z hz
+             exact upsX_pos_of_pent_face b0 b1 ⟨b5.1, by linarith⟩)
+           (fun z hz => by
+             obtain ⟨_, b1, b2, b3, _, _⟩ := hbox z hz
+             exact upsX_pos_of_pent_face b1 b2 ⟨b3.1, by linarith⟩)
+           (fun z hz => by
+             obtain ⟨b0, _, b2, _, b4, _⟩ := hbox z hz
+             exact upsX_pos_of_pent_face b0 b2 ⟨b4.1, by linarith⟩)
           hea certPh1AMidTail ![y1, a2, a3, 2, 63 / 25, a6]
           ((hbox_eq _).mpr ⟨h1, ha2, ha3, ⟨le_rfl, le_rfl⟩, ⟨le_rfl, le_rfl⟩, ⟨hy6.le, ha6.2⟩⟩) (by
             simp)

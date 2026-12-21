@@ -102,12 +102,13 @@ private theorem box_shared_qp {b : CBox6} (hv : boxValidB b.lo b.hi = true) :
     let y50 := siDblK (siDblK (siMul56K Y5 Y0)); let y51 := siDblK (siDblK (siMul56K Y5 Y1))
     let y52 := siDblK (siDblK (siMul56K Y5 Y2)); let y53 := siDblK (siDblK (siMul56K Y5 Y3))
     let y54 := siDblK (siDblK (siMul56K Y5 Y4))
-    (∀ i : Fin 6, siMem (match i.val with | 0 => y0 | 1 => y1 | 2 => y2 | 3 => y3 | 4 => y4 | _ =>
-      y5) (boxMidV2 b i)) ∧
-    (∀ i : Fin 6, siMem (match i.val with | 0 => x0 | 1 => x1 | 2 => x2 | 3 => x3 | 4 => x4 | _ =>
-      x5) (boxMidV2 b i * boxMidV2 b i)) ∧
-    (∀ ξ, boxMemV2 b ξ → ∀ i : Fin 6, siMem (match i.val with | 0 => X0 | 1 => X1 | 2 => X2 | 3 =>
-      X3 | 4 => X4 | _ => X5) (ξ i * ξ i)) ∧
+    (∀ i : Fin 6, siMem (match i.val with
+      | 0 => y0 | 1 => y1 | 2 => y2 | 3 => y3 | 4 => y4 | _ => y5) (boxMidV2 b i)) ∧
+    (∀ i : Fin 6, siMem (match i.val with
+      | 0 => x0 | 1 => x1 | 2 => x2 | 3 => x3 | 4 => x4 | _ => x5)
+      (boxMidV2 b i * boxMidV2 b i)) ∧
+    (∀ ξ, boxMemV2 b ξ → ∀ i : Fin 6, siMem (match i.val with
+      | 0 => X0 | 1 => X1 | 2 => X2 | 3 => X3 | 4 => X4 | _ => X5) (ξ i * ξ i)) ∧
     siMem S (boxMidV2 b 0 * boxMidV2 b 0 + boxMidV2 b 1 * boxMidV2 b 1 + boxMidV2 b 2 * boxMidV2 b 2
       +
       boxMidV2 b 3 * boxMidV2 b 3 + boxMidV2 b 4 * boxMidV2 b 4 + boxMidV2 b 5 * boxMidV2 b 5) ∧
@@ -266,9 +267,11 @@ private theorem evalQPadeAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true) {
     (fun x hx => (hvp_mem hy1Dd5 x hx).2) (fun x hx => (hvp_mem hiP x hx).2)) qpC50_9_mem
   have hfin := aSub_encl halg (aMulK_encl (aAdd_encl hp1 hp2) aGchi1_mem)
   refine aEncl_congr hfin fun x => ?_
-  have huA : ups3Fun 0 1 5 x = upsX (x 1 * x 1) (x 0 * x 0) (x 5 * x 5) := by unfold ups3Fun upsX;
+  have huA : ups3Fun 0 1 5 x = upsX (x 1 * x 1) (x 0 * x 0) (x 5 * x 5) := by
+    unfold ups3Fun upsX
     ring
-  have huB : ups3Fun 1 2 3 x = upsX (x 1 * x 1) (x 2 * x 2) (x 3 * x 3) := by unfold ups3Fun upsX;
+  have huB : ups3Fun 1 2 3 x = upsX (x 1 * x 1) (x 2 * x 2) (x 3 * x 3) := by
+    unfold ups3Fun upsX
     ring
   unfold qPadeAnalyticTarget diffCFun; rw [huA, huB]; ring
 

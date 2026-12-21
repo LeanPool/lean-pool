@@ -163,7 +163,7 @@ private theorem cycPerm_props (k : Nat) (hk : k < 3) (x : Fin 6 → ℝ) :
   | 0 => refine ⟨by simp [sumX, fin6_2, fin6_3, fin6_4, fin6_5],
       by simp [deltaXY, fin6_2, fin6_3, fin6_4, fin6_5], rfl⟩
   | 1 | 2 => refine ⟨by simp [sumX, fin6_2, fin6_3, fin6_4, fin6_5]; ring,
-      by simp [deltaXY, fin6_2, fin6_3, fin6_4, fin6_5]; unfold deltaX; ring, rfl⟩
+       by norm_num [deltaXY, fin6_2, fin6_3, fin6_4, fin6_5]; unfold deltaX; ring, rfl⟩
   | _ + 3 => omega
 
 theorem fold_lpDihBlock_tagged {root : CBox6} {allowLo allowHi : Fin 3 → Prop}
@@ -206,8 +206,10 @@ theorem fold_lpDihBlock_tagged {root : CBox6} {allowLo allowHi : Fin 3 → Prop}
     have hS := (cycPerm_props k hk x).1; rw [hperm'] at hS; dsimp only at hS
     simp only [h1, h2, h3, h4, h5, h6, ↓reduceDIte] at hS; rw [zero_sub, ← hS, dX4_S_eq]
   obtain ⟨f12, m12, hcore, hm12, hf12⟩ := hcore_raw; simp only [List.nil_append] at hcore
-  set coreAcc := (f12 :: m12) ++ acc; have hlenC : coreAcc.length = base + 13 := by simp [coreAcc,
-    hm12, base]; omega
+  set coreAcc := (f12 :: m12) ++ acc
+  have hlenC : coreAcc.length = base + 13 := by
+    simp [coreAcc, hm12, base]
+    omega
   have hget12 : idxGetG coreAcc (base + 12) = some f12 := idxG_head_app f12 m12 acc (by omega)
   have hinvC : LpDeltaInv coreAcc := hinv.append (f12 :: m12)
   have hplain_eq : ∀ x, (tBox root).mem x → Real.pi / 2 + Real.arctan (f12 x) = cycDihY k x := fun x
@@ -216,8 +218,9 @@ theorem fold_lpDihBlock_tagged {root : CBox6} {allowLo allowHi : Fin 3 → Prop}
     have ⟨_, hsym, hdy⟩ := cycPerm_props k hk x; rw [hperm'] at hsym hdy; dsimp only at hsym hdy
     simp only [h1, h2, h3, h4, h5, h6, ↓reduceDIte] at hsym hdy
     have hypos := hcond.coord_pos x hx ⟨i1, h1⟩
-    rw [← hdy, Kepler.Nli.Engines.OxCompact.dihY_eq_atn hypos (by rw [hsym]; exact hcond.delta_pos x
-      hx),
+    rw [← hdy, Kepler.Nli.Engines.OxCompact.dihY_eq_atn hypos (by
+          rw [hsym]
+          exact hcond.delta_pos x hx),
         hsym, hf12 x, show Real.sqrt (4 * (x ⟨i1, h1⟩ * x ⟨i1, h1⟩) * deltaXY x) =
           x ⟨i1, h1⟩ * (Real.sqrt (deltaXY x) * 2) by
             rw [show 4 * (x ⟨i1, h1⟩ * x ⟨i1, h1⟩) * deltaXY x = (2 * x ⟨i1, h1⟩) ^ 2 * deltaXY x by
@@ -312,12 +315,16 @@ theorem fold_mkEulerTaumNodes_tagged {root : CBox6} {allowLo allowHi : Fin 3 →
   set b2 := b1 + (lpDihBlock 1 t1 b1).length; set b := b2 + (lpDihBlock 2 t2 b2).length
   obtain ⟨fd0, md0, hfd0, hld0, hfd0_eq⟩ := fold_lpDihBlock_tagged hcond 0 (by omega) t0 h0Lo h0Hi
     accS hinvS; rw [hlenS] at hfd0 hld0
-  set accD0 := (fd0 :: md0) ++ accS; have hlenD0 : accD0.length = b1 := by simp only [accD0,
-    List.length_append, hld0, hlenS, b1, b0]; omega
+  set accD0 := (fd0 :: md0) ++ accS
+  have hlenD0 : accD0.length = b1 := by
+    simp only [accD0, List.length_append, hld0, hlenS, b1, b0]
+    omega
   obtain ⟨fd1, md1, hfd1, hld1, hfd1_eq⟩ := fold_lpDihBlock_tagged hcond 1 (by omega) t1 h1Lo h1Hi
     accD0 (hinvS.append _); rw [hlenD0] at hfd1 hld1
-  set accD1 := (fd1 :: md1) ++ accD0; have hlenD1 : accD1.length = b2 := by simp only [accD1,
-    List.length_append, hld1, hlenD0, b2]; omega
+  set accD1 := (fd1 :: md1) ++ accD0
+  have hlenD1 : accD1.length = b2 := by
+    simp only [accD1, List.length_append, hld1, hlenD0, b2]
+    omega
   obtain ⟨fd2, md2, hfd2, hld2, hfd2_eq⟩ := fold_lpDihBlock_tagged hcond 2 (by omega) t2 h2Lo h2Hi
     accD1 ((hinvS.append _).append _); rw [hlenD1] at hfd2 hld2
   set accD2 := (fd2 :: md2) ++ accD1; have hinvD2 : LpDeltaInv accD2 := ((hinvS.append _).append
@@ -334,8 +341,10 @@ theorem fold_mkEulerTaumNodes_tagged {root : CBox6} {allowLo allowHi : Fin 3 →
     rw [idxGetG_append _ accD1 _ (by omega), idxGetG_append _ accD0 _ (by omega)]
     exact idxG_head_app fd0 md0 accS (by simp only [List.length_cons] at hld0; omega)
   have hget_d1 : idxGetG accD2 (b1 + (lpDihBlock 1 t1 b1).length - 1) = some fd1 := by
-    rw [idxGetG_append _ accD1 _ (by omega)]; exact idxG_head_app fd1 md1 accD0 (by simp only
-      [List.length_cons] at hld1; omega)
+    rw [idxGetG_append _ accD1 _ (by omega)]
+    exact idxG_head_app fd1 md1 accD0 (by
+      simp only [List.length_cons] at hld1
+      omega)
   have hget_d2 : idxGetG accD2 (b2 + (lpDihBlock 2 t2 b2).length - 1) = some fd2 :=
     idxG_head_app fd2 md2 accD1 (by simp only [List.length_cons] at hld2; omega)
   have hyD0 : idxGetG accD2 0 = some fun x => x 0 := hinvD2.hy 0
@@ -411,8 +420,8 @@ theorem eulerTaum_pos_of_treeL2Plus_tagged (aDih c0 : QR) (cy : Fin 6 → QR)
   · intro sig sqrts hne; unfold gatedAdapter at hne ⊢; split_ifs at hne ⊢ with hs
     · obtain ⟨h0l, h0h, h1l, h1h, h2l, h2h⟩ := hok sig hs; unfold mkEulerTaumAdapter at hne ⊢
       split at hne
-      · exact fold_mkEulerTaumNodes_tagged hcond hu1 hu2 hu3 hea aDih c0 cy sig _ _ _ _ h0l h0h h1l
-        h1h h2l h2h
+      · exact fold_mkEulerTaumNodes_tagged hcond hu1 hu2 hu3 hea aDih c0 cy sig _ _ _ _
+          h0l h0h h1l h1h h2l h2h
       · exact absurd rfl hne
     · exact absurd rfl hne
 
@@ -500,8 +509,8 @@ private theorem fold_dirtyFin {i1 i2 i3 : Fin 6} {b b4 b5 b6 b7 : Nat} {negate :
       some ((t7 :: mFin) ++ accA) ∧ mFin.length = 7 ∧
       (∀ x, t7 x = fAtan x + (fe1 x * g13 x + fe2 x * g21 x + fe3 x * g29 x) * (Real.sqrt (deltaXY
         x))⁻¹) := by
-    simp (discharger := first | exact hi1 | exact hi2 | exact hi3 | omega | (simp only
-      [List.length_cons, List.length_nil]; omega)) only
+    simp (discharger := first | exact hi1 | exact hi2 | exact hi3 | omega |
+      (simp only [List.length_cons, List.length_nil]; omega)) only
       [foldI_cons_app, foldI_nil_app, evalLpFunI, evalLpFun, mk2, idxG_app_lt' hlenA, idxG_app_off
           hlenA, idxG_app_base hlenA,
        nthOptG_zero, nthOptG_ofNat, List.length_cons, List.length_nil, Nat.zero_add, Nat.sub_self,
@@ -528,8 +537,8 @@ private theorem fold_3rho (i1 i2 i3 : Fin 6) (b5 : Nat) (accG : List ((Fin 6 →
   obtain ⟨mr1, hfr1, hlr1⟩ := fold_rhoBlock i1 accG hinvG.toLpPreludeInv; rw [hlenG] at hfr1
   set accR1 := ((fun x => rho (x i1)) :: mr1) ++ accG; have hlenR1 : accR1.length = b5 + 3 := by
     simp [accR1, hlr1, hlenG]; omega
-  obtain ⟨mr2, hfr2, hlr2⟩ := fold_rhoBlock i2 accR1 (hinvG.append _).toLpPreludeInv; rw [hlenR1] at
-    hfr2
+  obtain ⟨mr2, hfr2, hlr2⟩ := fold_rhoBlock i2 accR1 (hinvG.append _).toLpPreludeInv
+  rw [hlenR1] at hfr2
   set accR2 := ((fun x => rho (x i2)) :: mr2) ++ accR1; have hlenR2 : accR2.length = b5 + 6 := by
     simp [accR2, hlr2, hlenR1]; omega
   obtain ⟨mr3, hfr3, hlr3⟩ := fold_rhoBlock i3 accR2 ((hinvG.append _).append _).toLpPreludeInv; rw
@@ -586,8 +595,9 @@ private theorem fold_dirtyStepK (i1 i2 i3 i4 i5 i6 : Fin 6) (negate : Bool) (aDi
         let x1 := x i1 * x i1; let x2 := x i2 * x i2; let x3 := x i3 * x i3
         let x4 := x i4 * x i4; let x5 := x i5 * x i5; let x6 := x i6 * x i6
         let u126 := upsX x1 x2 x6; let u135 := upsX x1 x3 x5
-        let d41 := deltaX4 x1 x2 x3 x4 x5 x6; let d42 := deltaX4 x2 x3 x1 x5 x6 x4; let d43 :=
-          deltaX4 x3 x1 x2 x6 x4 x5
+        let d41 := deltaX4 x1 x2 x3 x4 x5 x6
+        let d42 := deltaX4 x2 x3 x1 x5 x6 x4
+        let d43 := deltaX4 x3 x1 x2 x6 x4 x5
         let g1 := -(-2*x1 + x2 + x3 - 2*x4 + x5 + x6) + d41 * ((x2 + x6 - x1) * u126⁻¹ + (x3 + x5 -
           x1) * u135⁻¹)
         let g2 := (x i1 * (x i2)⁻¹) * (-(x2 - x3 + x4) + d42 * ((x2 + x6 - x1) * u126⁻¹))
@@ -598,13 +608,17 @@ private theorem fold_dirtyStepK (i1 i2 i3 i4 i5 i6 : Fin 6) (negate : Bool) (aDi
   have hbase51 : 51 ≤ acc1.length := hinv1.hlen51
   obtain ⟨mu1, hfu1, hlu1⟩ := fold_upsBlock i1 i2 i6 acc1 hinv1.toLpPreludeInv; rw [hb1] at hfu1
   set fu1 : (Fin 6 → ℝ) → ℝ := fun x => upsX (x i1 * x i1) (x i2 * x i2) (x i6 * x i6)
-  set accU1 := (fu1 :: mu1) ++ acc1; have hlenU1 : accU1.length = b + 1 + 6 := by simp [accU1, hlu1,
-    hb1]; omega
-  obtain ⟨mu2, hfu2, hlu2⟩ := fold_upsBlock i1 i3 i5 accU1 (hinv1.append _).toLpPreludeInv; rw
-    [hlenU1] at hfu2
+  set accU1 := (fu1 :: mu1) ++ acc1
+  have hlenU1 : accU1.length = b + 1 + 6 := by
+    simp [accU1, hlu1, hb1]
+    omega
+  obtain ⟨mu2, hfu2, hlu2⟩ := fold_upsBlock i1 i3 i5 accU1 (hinv1.append _).toLpPreludeInv
+  rw [hlenU1] at hfu2
   set fu2 : (Fin 6 → ℝ) → ℝ := fun x => upsX (x i1 * x i1) (x i3 * x i3) (x i5 * x i5)
-  set accU2 := (fu2 :: mu2) ++ accU1; have hlenU2 : accU2.length = b + 1 + 12 := by simp [accU2,
-    hlu2, hlenU1]; omega
+  set accU2 := (fu2 :: mu2) ++ accU1
+  have hlenU2 : accU2.length = b + 1 + 12 := by
+    simp [accU2, hlu2, hlenU1]
+    omega
   set finv1 : (Fin 6 → ℝ) → ℝ := fun x => (fu1 x)⁻¹; set finv2 : (Fin 6 → ℝ) → ℝ := fun x => (fu2
     x)⁻¹
   have hgu1 : idxGetG accU2 (b + 1 + 5) = some fu1 := by rw [idxGetG_append _ accU1 _ (by omega)];
@@ -748,10 +762,12 @@ theorem fold_mkDirtyDerivNodes_tagged {root : CBox6} {allowLo allowHi : Fin 3 �
   set accDih := (fdih :: mdih) ++ acc0; have hinvDih : LpDeltaInv accDih := hinv0.append (fdih ::
     mdih)
   set b := 51 + (lpDihBlock kDirty.val tag 51).length
-  have hlenDihTot : accDih.length = b := by simp only [accDih, List.length_append, hlenDih, hlen0,
-    b]; omega
-  have hdih_get : idxGetG accDih (b - 1) = some fdih := idxG_head_app fdih mdih acc0 (by simp only
-    [List.length_cons] at hlenDih; omega)
+  have hlenDihTot : accDih.length = b := by
+    simp only [accDih, List.length_append, hlenDih, hlen0, b]
+    omega
+  have hdih_get : idxGetG accDih (b - 1) = some fdih := idxG_head_app fdih mdih acc0 (by
+    simp only [List.length_cons] at hlenDih
+    omega)
   set fAtan : (Fin 6 → ℝ) → ℝ := fun x => fdih x * ((25 / 13 : ℝ) * const1)
   have hpre : FoldI evalLpFunI (lpPreludeNodes ++ lpDeltaBlock s0 s1 s2 s3 24 ++ lpDihBlock
     kDirty.val tag 51 ++ [mk2 4 (b - 1) 22]) [] =
@@ -764,8 +780,9 @@ theorem fold_mkDirtyDerivNodes_tagged {root : CBox6} {allowLo allowHi : Fin 3 �
   have hAtan1 : idxGetG (fAtan :: accDih) b = some fAtan := hlenDihTot ▸ idxGetG_cons_top fAtan
     accDih
   fin_cases kDirty
-  · obtain ⟨ff, fs, htail, hff⟩ := fold_dirtyStepK 0 1 2 3 4 5 negate aDih b fdih (fAtan :: accDih)
-    hinv1 hb1 hAtan1 (fun _ => rfl)
+  · obtain ⟨ff, fs, htail, hff⟩ :=
+      fold_dirtyStepK 0 1 2 3 4 5 negate aDih b fdih (fAtan :: accDih)
+        hinv1 hb1 hAtan1 (fun _ => rfl)
     exact ⟨ff, fs, by
         unfold mkDirtyDerivNodes cycPerm; dsimp only; unfold dirtyGNodes at htail
         simpa only [List.append_assoc, Fin.val_zero, Fin.val_one, Fin.val_two,

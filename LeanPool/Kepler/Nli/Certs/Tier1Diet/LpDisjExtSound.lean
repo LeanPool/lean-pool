@@ -525,7 +525,12 @@ theorem fold_lpDihBlock_lax {root : CBox6} {P : (Fin 6 → ℝ) → Prop}
   set n11 : (Fin 6 → ℝ) → ℝ := fun x => (n10 x)⁻¹
   set n12 : (Fin 6 → ℝ) → ℝ := fun x => n9 x * n11 x
   set coreOut : List ((Fin 6 → ℝ) → ℝ) := [n12, n11, n10, n9, n8, n7, n6, n5, n4, n3, n2, n1, n0]
-  have hcore := fold_lp_dih_core acc hinv i1 i2 i3 i4 i5 i6 h1 h2 h3 h4 h5 h6
+  have hcore : FoldI evalLpFunI
+      [mk2 3 (6 + i5) (6 + i3), mk2 3 (6 + i2) (6 + i6), mk2 4 base (base + 1),
+       mk2 4 (6 + i4) 15, mk2 4 (6 + i1) 14, mk2 3 49 (base + 4), mk2 3 (base + 5) (base + 3),
+       mk2 4 (6 + i1) (base + 6), mk2 2 (base + 2) (base + 7), mk2 3 12 (base + 8),
+       mk2 4 i1 50, mk2 5 (base + 10) 0, mk2 4 (base + 9) (base + 11)] acc
+      = some (coreOut ++ acc) := fold_lp_dih_core acc hinv i1 i2 i3 i4 i5 i6 h1 h2 h3 h4 h5 h6
   have hn8_eq : ∀ x, n8 x = deltaX4 (X1 x) (X2 x) (X3 x) (X4 x) (X5 x) (X6 x) := by
     intro x
     have hS := cycPerm_sumX_lax k hk x; rw [hperm] at hS; dsimp only at hS
@@ -744,22 +749,26 @@ theorem fold_mkEulerTaumNodes_lax {root : CBox6} {P : (Fin 6 → ℝ) → Prop}
     have s1 : evalLpFunI ([n51] ++ acc0) (mk2 4 0 51) = some n52 := by
       simp only [evalLpFunI, evalLpFun, mk2]
       rw [go0 _ 0 (by omega), hy0, show (51 : Nat) = 51 + [].length from rfl, hd0 n51 [], h_n52]
-    have s2 : evalLpFunI ([n52, n51] ++ acc0) (mk2 4 52 14) = some n53 := by simp only [evalLpFunI,
-      evalLpFun, mk2]; rw [show (52 : Nat) = 51 + [n51].length from rfl, hd0 n52 _, go0 _ 14 (by
-      omega), hinv0.hc2]; rw [h_n53]
-    have s3 : evalLpFunI ([n53, n52, n51] ++ acc0) (mk2 4 0 25) = some n54 := by simp only
-      [evalLpFunI, evalLpFun, mk2]; rw [go0 _ 0 (by omega), hy0, go0 _ 25 (by omega), hinv0.ha1]; rw
-      [h_n54]
-    have s4 : evalLpFunI ([n54, n53, n52, n51] ++ acc0) (mk2 4 1 29) = some n55 := by simp only
-      [evalLpFunI, evalLpFun, mk2]; rw [go0 _ 1 (by omega), hy1, go0 _ 29 (by omega), hinv0.ha2]; rw
-      [h_n55]
+    have s2 : evalLpFunI ([n52, n51] ++ acc0) (mk2 4 52 14) = some n53 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [show (52 : Nat) = 51 + [n51].length from rfl, hd0 n52 _, go0 _ 14 (by omega), hinv0.hc2,
+        h_n53]
+    have s3 : evalLpFunI ([n53, n52, n51] ++ acc0) (mk2 4 0 25) = some n54 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [go0 _ 0 (by omega), hy0, go0 _ 25 (by omega), hinv0.ha1]
+      rw [h_n54]
+    have s4 : evalLpFunI ([n54, n53, n52, n51] ++ acc0) (mk2 4 1 29) = some n55 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [go0 _ 1 (by omega), hy1, go0 _ 29 (by omega), hinv0.ha2]
+      rw [h_n55]
     have s5 : evalLpFunI ([n55, n54, n53, n52, n51] ++ acc0) (mk2 2 54 55) = some n56 := by
-      simp only [evalLpFunI, evalLpFun, mk2]; rw [show (54 : Nat) = 51 + [n53, n52, n51].length from rfl,
-      st0 n54 [n55] _, show (55 : Nat) = 51 + [n54, n53, n52, n51].length from rfl, hd0 n55 _]; rw
-      [h_n56]
-    have s6 : evalLpFunI ([n56, n55, n54, n53, n52, n51] ++ acc0) (mk2 4 2 33) = some n57 := by simp
-      only [evalLpFunI, evalLpFun, mk2]; rw [go0 _ 2 (by omega), hy2, go0 _ 33 (by omega),
-      hinv0.ha3]; rw [h_n57]
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [show (54 : Nat) = 51 + [n53, n52, n51].length from rfl,
+      st0 n54 [n55] _, show (55 : Nat) = 51 + [n54, n53, n52, n51].length from rfl, hd0 n55 _]
+      rw [h_n56]
+    have s6 : evalLpFunI ([n56, n55, n54, n53, n52, n51] ++ acc0) (mk2 4 2 33) = some n57 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [go0 _ 2 (by omega), hy2, go0 _ 33 (by omega), hinv0.ha3, h_n57]
     have s7 : evalLpFunI ([n57, n56, n55, n54, n53, n52, n51] ++ acc0) (mk2 2 56 57) = some n58 :=
       by simp only [evalLpFunI, evalLpFun, mk2]; rw [show (56 : Nat) = 51 + [n55, n54, n53, n52,
       n51].length from rfl, st0 n56 [n57] _, show (57 : Nat) = 51 + [n56, n55, n54, n53, n52,
@@ -1698,19 +1707,22 @@ theorem deltaX_gt_of_allCorners (c D l1 h1 l2 h2 l3 h3 l4 h4 l5 h5 l6 h6 : ℤ)
       cases b3
       · exact div_nonneg (by exact_mod_cast hl3) hDR.le
       · exact le_trans hx3nn hx3.2)
-      (by simpa [cond] using hcornR b1 b2 b3 b4 b5 false) (by simpa [cond] using hcornR b1 b2 b3 b4
-        b5 true)
+      (hcornR b1 b2 b3 b4 b5 false) (hcornR b1 b2 b3 b4 b5 true)
   have s5 : ∀ b1 b2 b3 b4 : Bool,
       (c : ℝ) < deltaX ((cond b1 h1 l1 : ℤ) / D) ((cond b2 h2 l2 : ℤ) / D) ((cond b3 h3 l3 : ℤ) / D)
         ((cond b4 h4 l4 : ℤ) / D) x5 x6 := fun b1 b2 b3 b4 =>
-    step5 (by cases b2 <;> simp only [cond] <;> [exact div_nonneg (by exact_mod_cast hl2) hDR.le;
-      exact le_trans hx2nn hx2.2])
+    step5 (by
+      cases b2
+      · exact div_nonneg (by exact_mod_cast hl2) hDR.le
+      · exact le_trans hx2nn hx2.2)
       (by simpa [cond] using s6 b1 b2 b3 b4 false) (by simpa [cond] using s6 b1 b2 b3 b4 true)
   have s4 : ∀ b1 b2 b3 : Bool,
       (c : ℝ) < deltaX ((cond b1 h1 l1 : ℤ) / D) ((cond b2 h2 l2 : ℤ) / D) ((cond b3 h3 l3 : ℤ) / D)
         x4 x5 x6 := fun b1 b2 b3 =>
-    step4 (by cases b1 <;> simp only [cond] <;> [exact div_nonneg (by exact_mod_cast hl1) hDR.le;
-      exact le_trans hx1nn hx1.2])
+    step4 (by
+      cases b1
+      · exact div_nonneg (by exact_mod_cast hl1) hDR.le
+      · exact le_trans hx1nn hx1.2)
       (by simpa [cond] using s5 b1 b2 b3 false) (by simpa [cond] using s5 b1 b2 b3 true)
   have s3 : ∀ b1 b2 : Bool,
       (c : ℝ) < deltaX ((cond b1 h1 l1 : ℤ) / D) ((cond b2 h2 l2 : ℤ) / D) x3 x4 x5 x6 := fun b1 b2

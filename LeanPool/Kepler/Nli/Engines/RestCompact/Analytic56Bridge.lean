@@ -50,10 +50,10 @@ private theorem tBox_hi_eq (b : CBox6) (i : Fin 6) :
 private theorem qrEqB_toR' {a b : OxI.QR} (h : qrEqB a b = true) :
     (OxCompact.qrToQ a : ℝ) = (OxCompact.qrToQ b : ℝ) := by
   unfold qrEqB at h; rw [Bool.and_eq_true] at h
-  have h1 : (OxCompact.qrToQ a : ℝ) ≤ (OxCompact.qrToQ b : ℝ) := by exact_mod_cast
-    (OxCompact.qrVal_le _ _).mp h.1
-  have h2 : (OxCompact.qrToQ b : ℝ) ≤ (OxCompact.qrToQ a : ℝ) := by exact_mod_cast
-    (OxCompact.qrVal_le _ _).mp h.2
+  have h1 : (OxCompact.qrToQ a : ℝ) ≤ (OxCompact.qrToQ b : ℝ) := by
+    exact_mod_cast (OxCompact.qrVal_le _ _).mp h.1
+  have h2 : (OxCompact.qrToQ b : ℝ) ≤ (OxCompact.qrToQ a : ℝ) := by
+    exact_mod_cast (OxCompact.qrVal_le _ _).mp h.2
   linarith
 
 private theorem boxPermSymB_mem' {p : Fin 6 → Fin 6} {b : CBox6}
@@ -139,25 +139,43 @@ private theorem boxSplitV4_sub' {cur : CBox6} (hv : boxValidB cur.lo cur.hi = tr
     intro i; fin_cases i
     · exact le_rfl
     · cases b1 <;> [exact le_rfl; exact hm.1]
-    · cases b2 <;> [exact le_rfl; (show (OxCompact.qrToQ (cur.lo 2) : ℝ) ≤ OxCompact.qrToQ (qrMidRed
-      (cur.lo 1) (cur.hi 1)); rw [eq_lo 2 (by simp)]; exact hm.1)]
+    · cases b2
+      · exact le_rfl
+      · change (OxCompact.qrToQ (cur.lo 2) : ℝ) ≤ OxCompact.qrToQ (qrMidRed (cur.lo 1) (cur.hi 1))
+        rw [eq_lo 2 (by simp)]
+        exact hm.1
     · exact le_rfl
-    · cases b4 <;> [exact le_rfl; (show (OxCompact.qrToQ (cur.lo 4) : ℝ) ≤ OxCompact.qrToQ (qrMidRed
-      (cur.lo 1) (cur.hi 1)); rw [eq_lo 4 (by simp)]; exact hm.1)]
-    · cases b5 <;> [exact le_rfl; (show (OxCompact.qrToQ (cur.lo 5) : ℝ) ≤ OxCompact.qrToQ (qrMidRed
-      (cur.lo 1) (cur.hi 1)); rw [eq_lo 5 (by simp)]; exact hm.1)]
+    · cases b4
+      · exact le_rfl
+      · change (OxCompact.qrToQ (cur.lo 4) : ℝ) ≤ OxCompact.qrToQ (qrMidRed (cur.lo 1) (cur.hi 1))
+        rw [eq_lo 4 (by simp)]
+        exact hm.1
+    · cases b5
+      · exact le_rfl
+      · change (OxCompact.qrToQ (cur.lo 5) : ℝ) ≤ OxCompact.qrToQ (qrMidRed (cur.lo 1) (cur.hi 1))
+        rw [eq_lo 5 (by simp)]
+        exact hm.1
   have hhi : ∀ i, (OxCompact.qrToQ ((boxSplitV4 cur b1 b2 b4 b5).hi i) : ℝ) ≤ (OxCompact.qrToQ
     (cur.hi i) : ℝ) := by
     intro i; fin_cases i
     · exact le_rfl
     · cases b1 <;> [exact hm.2; exact le_rfl]
-    · cases b2 <;> [(show (OxCompact.qrToQ (qrMidRed (cur.lo 1) (cur.hi 1)) : ℝ) ≤ OxCompact.qrToQ
-      (cur.hi 2); rw [eq_hi 2 (by simp)]; exact hm.2); exact le_rfl]
+    · cases b2
+      · change (OxCompact.qrToQ (qrMidRed (cur.lo 1) (cur.hi 1)) : ℝ) ≤ OxCompact.qrToQ (cur.hi 2)
+        rw [eq_hi 2 (by simp)]
+        exact hm.2
+      · exact le_rfl
     · exact le_rfl
-    · cases b4 <;> [(show (OxCompact.qrToQ (qrMidRed (cur.lo 1) (cur.hi 1)) : ℝ) ≤ OxCompact.qrToQ
-      (cur.hi 4); rw [eq_hi 4 (by simp)]; exact hm.2); exact le_rfl]
-    · cases b5 <;> [(show (OxCompact.qrToQ (qrMidRed (cur.lo 1) (cur.hi 1)) : ℝ) ≤ OxCompact.qrToQ
-      (cur.hi 5); rw [eq_hi 5 (by simp)]; exact hm.2); exact le_rfl]
+    · cases b4
+      · change (OxCompact.qrToQ (qrMidRed (cur.lo 1) (cur.hi 1)) : ℝ) ≤ OxCompact.qrToQ (cur.hi 4)
+        rw [eq_hi 4 (by simp)]
+        exact hm.2
+      · exact le_rfl
+    · cases b5
+      · change (OxCompact.qrToQ (qrMidRed (cur.lo 1) (cur.hi 1)) : ℝ) ≤ OxCompact.qrToQ (cur.hi 5)
+        rw [eq_hi 5 (by simp)]
+        exact hm.2
+      · exact le_rfl
   exact ⟨fun x hx i => ⟨le_trans (hlo i) (hx i).1, le_trans (hx i).2 (hhi i)⟩, hlo⟩
 
 private theorem boxSplitPair_sub' {cur : CBox6} (hv : boxValidB cur.lo cur.hi = true)
@@ -240,18 +258,42 @@ private theorem oxLit7S56_sound_a {box : SBox56} {b : CBox6}
   rcases nd with ⟨op, a, nb, p0, p1, p2, p3⟩
   unfold oxLit7S56 at hR; unfold oxEvalLit7V2 at hF; dsimp only at hR hF
   match a with
-  | 0 => injection hR with hR; subst hR; injection hF with hF; subst hF; exact sActiveEncl_const _
-    (fqi2si Flat56SoundAux.fPi2_mem)
-  | 1 => injection hR with hR; subst hR; injection hF with hF; subst hF; exact sActiveEncl_const _
-    (fqi2si Flat56SoundAux.fPi4_mem)
-  | 2 => injection hR with hR; subst hR; injection hF with hF; subst hF; exact sActiveEncl_const _
-    (fqi2si Flat56SoundAux.f8Mm1_mem)
-  | 3 => injection hR with hR; subst hR; injection hF with hF; subst hF; exact sActiveEncl_const _
-    (fqi2si Flat56SoundAux.f4Mm1Pi_mem)
-  | 4 => injection hR with hR; subst hR; injection hF with hF; subst hF; exact sActiveEncl_const _
-    (fqi2si Flat56SoundAux.fGchi0_mem)
-  | 5 => injection hR with hR; subst hR; injection hF with hF; subst hF; exact sActiveEncl_const _
-    (fqi2si Flat56SoundAux.fGchi1_mem)
+  | 0 =>
+    injection hR with hR
+    subst hR
+    injection hF with hF
+    subst hF
+    exact sActiveEncl_const _ (fqi2si Flat56SoundAux.fPi2_mem)
+  | 1 =>
+    injection hR with hR
+    subst hR
+    injection hF with hF
+    subst hF
+    exact sActiveEncl_const _ (fqi2si Flat56SoundAux.fPi4_mem)
+  | 2 =>
+    injection hR with hR
+    subst hR
+    injection hF with hF
+    subst hF
+    exact sActiveEncl_const _ (fqi2si Flat56SoundAux.f8Mm1_mem)
+  | 3 =>
+    injection hR with hR
+    subst hR
+    injection hF with hF
+    subst hF
+    exact sActiveEncl_const _ (fqi2si Flat56SoundAux.f4Mm1Pi_mem)
+  | 4 =>
+    injection hR with hR
+    subst hR
+    injection hF with hF
+    subst hF
+    exact sActiveEncl_const _ (fqi2si Flat56SoundAux.fGchi0_mem)
+  | 5 =>
+    injection hR with hR
+    subst hR
+    injection hF with hF
+    subst hF
+    exact sActiveEncl_const _ (fqi2si Flat56SoundAux.fGchi1_mem)
   | _ + 6 => cases hR
 
 private theorem foldI_eq_foldV2_a :
@@ -263,8 +305,9 @@ private theorem foldI_eq_foldV2_a :
         rcases nd with ⟨op, a, nb, p0, p1, p2, p3⟩
         match op with | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 11 | 8 | 9 | 10 | _ + 12 => rfl
       simp only [OxCompact.FoldI, foldV2, hs]
-      cases evalV2Fun oxEvalLit7V2 acc nd with | none => rfl | some f => exact foldI_eq_foldV2_a
-        rest (f :: acc)
+      cases evalV2Fun oxEvalLit7V2 acc nd with
+      | none => rfl
+      | some f => exact foldI_eq_foldV2_a rest (f :: acc)
 
 private def RestAnalyticSpecOK (root : CBox6) (Active : (Fin 6 → ℝ) → Prop)
     (sp : RestAnalyticSpec) (F : (Fin 6 → ℝ) → ℝ) : Prop :=
@@ -504,10 +547,12 @@ private theorem checkRestTreeAnalytic56_sound_goal_ex
     exact Or.inr (Or.inr ⟨p, hp_mem, hlt⟩)
   | bisect dim cut l r ihl ihr =>
     intro hmc cur hsub hbdom hchk x hx hdom
-    have hmcL : allowMC = true ∨ restTreeNoMonoConcave l = true := hmc.imp id (fun h => by simp only
-      [restTreeNoMonoConcave, Bool.and_eq_true] at h; exact h.1)
-    have hmcR : allowMC = true ∨ restTreeNoMonoConcave r = true := hmc.imp id (fun h => by simp only
-      [restTreeNoMonoConcave, Bool.and_eq_true] at h; exact h.2)
+    have hmcL : allowMC = true ∨ restTreeNoMonoConcave l = true := hmc.imp id (fun h => by
+      simp only [restTreeNoMonoConcave, Bool.and_eq_true] at h
+      exact h.1)
+    have hmcR : allowMC = true ∨ restTreeNoMonoConcave r = true := hmc.imp id (fun h => by
+      simp only [restTreeNoMonoConcave, Bool.and_eq_true] at h
+      exact h.2)
     unfold checkRestTreeAnalytic56 at hchk; simp only [Bool.and_eq_true] at hchk
     obtain ⟨⟨⟨hlo_c, hc_hi⟩, hchkL⟩, hchkR⟩ := hchk
     have hlo_cR : (OxCompact.qrToQ (cur.lo dim) : ℝ) ≤ (OxCompact.qrToQ cut : ℝ) := by
@@ -539,9 +584,13 @@ private theorem checkRestTreeAnalytic56_sound_goal_ex
           ⟨hge, (hx i).2⟩
         · simp only [h, ↓reduceIte]; exact hx i
       exact ihr hmcR _ hsubR (fun hne => restBoxDom_mono' (hbdom hne) (fun i => by
-        unfold boxSplitRight; dsimp only; by_cases h : i = dim; · subst h; simp only [↓reduceIte];
-          exact hlo_cR
-        · simp only [h, ↓reduceIte]; exact le_rfl)) hchkR x hxR hdom
+        unfold boxSplitRight
+        dsimp only
+        by_cases h : i = dim
+        · subst h
+          simpa only [↓reduceIte] using hlo_cR
+        · simp only [h, ↓reduceIte]
+          exact le_rfl)) hchkR x hxR hdom
   | v4Split t0 t1 t2 t3 t4 t5 t6 ih0 ih1 ih2 ih3 ih4 ih5 ih6 =>
     intro hmc cur hsub hbdom hchk x hx hdom
     have hmc0 := hmc.imp id (fun h => by simp only [restTreeNoMonoConcave, Bool.and_eq_true] at h;
@@ -845,8 +894,11 @@ theorem restGamma4_tree_sound_analytic (cfg : RestFormulaCfg) (cgs : List Corner
       · cases ho)
     (fun idx sp F hsp hF => by
       cases idx with
-      | zero => simp only [List.getElem?_cons_zero, Option.some.injEq] at hsp hF; subst hsp; subst
-        hF; exact ⟨rfl, hpos, hdel, hlm⟩
+      | zero =>
+        simp only [List.getElem?_cons_zero, Option.some.injEq] at hsp hF
+        subst hsp
+        subst hF
+        exact ⟨rfl, hpos, hdel, hlm⟩
       | succ _ => simp at hsp)
     tree (Or.inl rfl) root (fun _ h => h) hbdom hchk x hx hdom
 
@@ -875,8 +927,11 @@ theorem restDeriv_tree_sound_analytic (axis : Fin 6) (cfg : RestFormulaCfg)
       · cases ho)
     (fun idx sp F hsp hF => by
       cases idx with
-      | zero => simp only [List.getElem?_cons_zero, Option.some.injEq] at hsp hF; subst hsp; subst
-        hF; exact ⟨rfl, hpos, hdel⟩
+      | zero =>
+        simp only [List.getElem?_cons_zero, Option.some.injEq] at hsp hF
+        subst hsp
+        subst hF
+        exact ⟨rfl, hpos, hdel⟩
       | succ _ => simp at hsp)
     tree (Or.inl rfl) root (fun _ h => h) hbdom hchk x hx hdom
 
@@ -905,8 +960,10 @@ theorem restSpec_tree_sound_goal_analytic (specs : List RestDagSpec)
       hmono) ?_
     tree (Or.inl rfl) root (fun _ h => h) hbdom hchk
   intro idx sp F hsp hF
-  have hlt : idx < specs.length := by by_contra hge; rw [List.getElem?_eq_none (by simp; omega)] at
-    hsp; cases hsp
+  have hlt : idx < specs.length := by
+    by_contra hge
+    rw [List.getElem?_eq_none (by simp; omega)] at hsp
+    cases hsp
   rw [List.getElem?_eq_getElem (by simp; exact hlt)] at hsp hF
   simp only [List.getElem_map, Option.some.injEq] at hsp hF; subst hsp; subst hF
   exact restDagSpec_toAnalytic_ok hpos hdel (hspecs specs[idx] (List.getElem_mem hlt))
@@ -935,8 +992,10 @@ theorem restSpec_tree_sound_goal_noMC_analytic (specs : List RestDagSpec)
       cases h) ?_
     tree (Or.inr hnoMC) root (fun _ h => h) hbdom hchk
   intro idx sp F hsp hF
-  have hlt : idx < specs.length := by by_contra hge; rw [List.getElem?_eq_none (by simp; omega)] at
-    hsp; cases hsp
+  have hlt : idx < specs.length := by
+    by_contra hge
+    rw [List.getElem?_eq_none (by simp; omega)] at hsp
+    cases hsp
   rw [List.getElem?_eq_getElem (by simp; exact hlt)] at hsp hF
   simp only [List.getElem_map, Option.some.injEq] at hsp hF; subst hsp; subst hF
   exact restDagSpec_toAnalytic_ok hpos hdel (hspecs specs[idx] (List.getElem_mem hlt))
@@ -966,8 +1025,11 @@ theorem ballGamma4_tree_sound_analytic (cfg : RestFormulaCfg) (cBall : OxI.QR)
         · cases ho)
       (fun idx sp F hsp hF => by
         cases idx with
-        | zero => simp only [List.getElem?_cons_zero, Option.some.injEq] at hsp hF; subst hsp; subst
-          hF; exact ⟨rfl, hpos, hdel, hlm⟩
+        | zero =>
+          simp only [List.getElem?_cons_zero, Option.some.injEq] at hsp hF
+          subst hsp
+          subst hF
+          exact ⟨rfl, hpos, hdel, hlm⟩
         | succ _ => simp at hsp)
       tree (Or.inl rfl) root (fun _ h => h) (fun h => absurd rfl h) hchk x hx (fun h => absurd rfl
         h)
@@ -1000,8 +1062,11 @@ theorem ballDeriv_tree_sound_analytic (axis : Fin 6) (cfg : RestFormulaCfg) (cBa
         · cases ho)
       (fun idx sp F hsp hF => by
         cases idx with
-        | zero => simp only [List.getElem?_cons_zero, Option.some.injEq] at hsp hF; subst hsp; subst
-          hF; exact ⟨rfl, hpos, hdel⟩
+        | zero =>
+          simp only [List.getElem?_cons_zero, Option.some.injEq] at hsp hF
+          subst hsp
+          subst hF
+          exact ⟨rfl, hpos, hdel⟩
         | succ _ => simp at hsp)
       tree (Or.inl rfl) root (fun _ h => h) (fun h => absurd rfl h) hchk x hx (fun h => absurd rfl
         h)

@@ -207,84 +207,91 @@ private theorem iqMul_mem {a b : IQ} {x y : ℝ} (ha : iqMem a x) (hb : iqMem b 
     exact ⟨hlower (by
       push_cast
       exact le_trans
-        (mul_le_mul_of_nonpos_left hb'.2 (by linarith [ha'.2])) (mul_le_mul_of_nonneg_right ha'.1 (by
-        linarith [hb'.1]))),
+          (mul_le_mul_of_nonpos_left hb'.2 (by linarith [ha'.2]))
+          (mul_le_mul_of_nonneg_right ha'.1 (by
+          linarith [hb'.1]))),
       hupper (by
         push_cast
         exact le_trans
-        (mul_le_mul_of_nonneg_right ha'.2 (by linarith [hb'.1])) (mul_le_mul_of_nonpos_left
-        hb'.1 ha1'))⟩
+          (mul_le_mul_of_nonneg_right ha'.2 (by linarith [hb'.1])) (mul_le_mul_of_nonpos_left
+          hb'.1 ha1'))⟩
   · have hb0' : (0 : ℝ) ≤ (b.lo : ℝ) := by exact_mod_cast hb0
     have ha0' : (a.lo : ℝ) ≤ 0 := by exact_mod_cast (le_of_not_ge ha0)
     have ha1' : (0 : ℝ) ≤ (a.hi : ℝ) := by exact_mod_cast (le_of_not_ge ha1)
     exact ⟨hlower (by
       push_cast
       exact le_trans
-        (mul_le_mul_of_nonpos_left hb'.2 ha0') (mul_le_mul_of_nonneg_right ha'.1 (by linarith [hb'.1]))),
+          (mul_le_mul_of_nonpos_left hb'.2 ha0')
+          (mul_le_mul_of_nonneg_right ha'.1 (by linarith [hb'.1]))),
       hupper (by
         push_cast
         exact le_trans
-        (mul_le_mul_of_nonneg_right ha'.2 (by linarith [hb'.1])) (mul_le_mul_of_nonneg_left
-        hb'.2 ha1'))⟩
+          (mul_le_mul_of_nonneg_right ha'.2 (by linarith [hb'.1])) (mul_le_mul_of_nonneg_left
+          hb'.2 ha1'))⟩
   · have hb1' : (b.hi : ℝ) ≤ 0 := by exact_mod_cast hb1
     have ha2' : (0 : ℝ) ≤ (a.lo : ℝ) := by exact_mod_cast ha2
     exact ⟨hlower (by
       push_cast
       exact le_trans
-        (mul_le_mul_of_nonneg_left hb'.1 (by linarith [ha'.1])) (mul_le_mul_of_nonpos_right ha'.2 (by
-        linarith [hb'.2]))),
+          (mul_le_mul_of_nonneg_left hb'.1 (by linarith [ha'.1]))
+          (mul_le_mul_of_nonpos_right ha'.2 (by
+          linarith [hb'.2]))),
       hupper (by
         push_cast
         exact le_trans
-        (mul_le_mul_of_nonpos_right ha'.1 (by linarith [hb'.2])) (mul_le_mul_of_nonneg_left
-        hb'.2 ha2'))⟩
+          (mul_le_mul_of_nonpos_right ha'.1 (by linarith [hb'.2])) (mul_le_mul_of_nonneg_left
+          hb'.2 ha2'))⟩
   · have hb1' : (b.hi : ℝ) ≤ 0 := by exact_mod_cast hb1
     have ha3' : (a.hi : ℝ) ≤ 0 := by exact_mod_cast ha3
     exact ⟨hlower (by
       push_cast
       exact le_trans
-        (mul_le_mul_of_nonpos_left hb'.2 ha3') (mul_le_mul_of_nonpos_right ha'.2 (by linarith [hb'.2]))),
+          (mul_le_mul_of_nonpos_left hb'.2 ha3')
+          (mul_le_mul_of_nonpos_right ha'.2 (by linarith [hb'.2]))),
       hupper (by
         push_cast
         exact le_trans
-        (mul_le_mul_of_nonpos_right ha'.1 (by linarith [hb'.2])) (mul_le_mul_of_nonpos_left
-        hb'.1 (by linarith [ha'.2])))⟩
+          (mul_le_mul_of_nonpos_right ha'.1 (by linarith [hb'.2])) (mul_le_mul_of_nonpos_left
+          hb'.1 (by linarith [ha'.2])))⟩
   · have hb1' : (b.hi : ℝ) ≤ 0 := by exact_mod_cast hb1
     have ha2' : (a.lo : ℝ) ≤ 0 := by exact_mod_cast (le_of_not_ge ha2)
     have ha3' : (0 : ℝ) ≤ (a.hi : ℝ) := by exact_mod_cast (le_of_not_ge ha3)
     exact ⟨hlower (by
       push_cast
       exact le_trans
-        (mul_le_mul_of_nonneg_left hb'.1 ha3') (mul_le_mul_of_nonpos_right ha'.2 (by linarith [hb'.2]))),
+          (mul_le_mul_of_nonneg_left hb'.1 ha3')
+          (mul_le_mul_of_nonpos_right ha'.2 (by linarith [hb'.2]))),
       hupper (by
         push_cast
         exact le_trans
-        (mul_le_mul_of_nonpos_right ha'.1 (by linarith [hb'.2])) (mul_le_mul_of_nonpos_left
-        hb'.1 ha2'))⟩
+          (mul_le_mul_of_nonpos_right ha'.1 (by linarith [hb'.2])) (mul_le_mul_of_nonpos_left
+          hb'.1 ha2'))⟩
   · have hb0' : (b.lo : ℝ) ≤ 0 := by exact_mod_cast (le_of_not_ge hb0)
     have hb1' : (0 : ℝ) ≤ (b.hi : ℝ) := by exact_mod_cast (le_of_not_ge hb1)
     have ha4' : (0 : ℝ) ≤ (a.lo : ℝ) := by exact_mod_cast ha4
     exact ⟨hlower (by
       push_cast
       exact le_trans
-        (mul_le_mul_of_nonpos_right ha'.2 hb0') (mul_le_mul_of_nonneg_left hb'.1 (by linarith [ha'.1]))),
+          (mul_le_mul_of_nonpos_right ha'.2 hb0')
+          (mul_le_mul_of_nonneg_left hb'.1 (by linarith [ha'.1]))),
       hupper (by
         push_cast
         exact le_trans
-        (mul_le_mul_of_nonneg_left hb'.2 (by linarith [ha'.1])) (mul_le_mul_of_nonneg_right
-        ha'.2 hb1'))⟩
+          (mul_le_mul_of_nonneg_left hb'.2 (by linarith [ha'.1])) (mul_le_mul_of_nonneg_right
+          ha'.2 hb1'))⟩
   · have hb0' : (b.lo : ℝ) ≤ 0 := by exact_mod_cast (le_of_not_ge hb0)
     have hb1' : (0 : ℝ) ≤ (b.hi : ℝ) := by exact_mod_cast (le_of_not_ge hb1)
     have ha5' : (a.hi : ℝ) ≤ 0 := by exact_mod_cast ha5
     exact ⟨hlower (by
       push_cast
       exact le_trans
-        (mul_le_mul_of_nonneg_right ha'.1 hb1') (mul_le_mul_of_nonpos_left hb'.2 (by linarith [ha'.2]))),
+          (mul_le_mul_of_nonneg_right ha'.1 hb1')
+          (mul_le_mul_of_nonpos_left hb'.2 (by linarith [ha'.2]))),
       hupper (by
         push_cast
         exact le_trans
-        (mul_le_mul_of_nonpos_left hb'.1 (by linarith [ha'.2])) (mul_le_mul_of_nonpos_right
-        ha'.1 hb0'))⟩
+          (mul_le_mul_of_nonpos_left hb'.1 (by linarith [ha'.2])) (mul_le_mul_of_nonpos_right
+          ha'.1 hb0'))⟩
   · have hcore := iqMul_core ha hb
     have hbl : (b.lo : ℝ) ≤ 0 := by exact_mod_cast (le_of_not_ge hb0)
     have hbh : (0 : ℝ) ≤ (b.hi : ℝ) := by exact_mod_cast (le_of_not_ge hb1)
