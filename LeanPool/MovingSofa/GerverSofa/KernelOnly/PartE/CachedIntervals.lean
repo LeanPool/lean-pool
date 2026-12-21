@@ -81,6 +81,15 @@ elab (name := gerverIntervalEq) "gerver_interval_eq" : tactic =>
 
 attribute [local instance 1100] decideCachedCosine decideCachedSine
 
+-- Compare the endpoint ratios without reducing each quotient to lowest terms.
+@[instance_reducible] private def decideRatioLE (a b c d : ℚ) : Decidable (a / b ≤ c / d) :=
+  if hb : 0 < b then
+    if hd : 0 < d then decidable_of_iff (a * d ≤ c * b) (div_le_div_iff₀ hb hd).symm
+    else inferInstance
+  else inferInstance
+
+attribute [local instance 1100] decideRatioLE
+
 /-- The common first-angle interval in cache entry 0. -/
 def input0 : IntervalRat :=
   ⟨(391 /

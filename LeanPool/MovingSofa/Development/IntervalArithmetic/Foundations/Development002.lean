@@ -5108,6 +5108,22 @@ def ratMulInterval {n : Nat} (Y : Matrix (Fin n) (Fin n) ℚ)
     (J : Matrix (Fin n) (Fin n) IntervalRat) : Matrix (Fin n) (Fin n) IntervalRat :=
   fun i j => ∑ k, IntervalRat.scale (Y i k) (J k j)
 
+/-- The lower endpoint of a matrix product is the sum of the lower endpoints. -/
+theorem ratMulInterval_lo {n : ℕ} (Y : Matrix (Fin n) (Fin n) ℚ)
+    (J : Matrix (Fin n) (Fin n) IntervalRat) (i j : Fin n) :
+    (ratMulInterval Y J i j).lo = ∑ k, (IntervalRat.scale (Y i k) (J k j)).lo := by
+  let projection : IntervalRat →+ ℚ :=
+    { toFun := IntervalRat.lo, map_zero' := rfl, map_add' := fun _ _ => rfl }
+  exact map_sum projection _ _
+
+/-- The upper endpoint of a matrix product is the sum of the upper endpoints. -/
+theorem ratMulInterval_hi {n : ℕ} (Y : Matrix (Fin n) (Fin n) ℚ)
+    (J : Matrix (Fin n) (Fin n) IntervalRat) (i j : Fin n) :
+    (ratMulInterval Y J i j).hi = ∑ k, (IntervalRat.scale (Y i k) (J k j)).hi := by
+  let projection : IntervalRat →+ ℚ :=
+    { toFun := IntervalRat.hi, map_zero' := rfl, map_add' := fun _ _ => rfl }
+  exact map_sum projection _ _
+
 /-- The interval matrix `I - Y J` enclosing the Newton-map derivative. -/
 def preconditionedJacobian {n : Nat} (Y : Matrix (Fin n) (Fin n) ℚ)
     (J : Matrix (Fin n) (Fin n) IntervalRat) : Matrix (Fin n) (Fin n) IntervalRat :=
