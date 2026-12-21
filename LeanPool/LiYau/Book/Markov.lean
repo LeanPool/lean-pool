@@ -51,36 +51,8 @@ theorem core_contract (a : Space N d) (m : a.val ∈ core N d) :
 theorem markov (a : Space N d) :
     ∃ b : Space N d, (∀ᵐ x ∂μ N d, (form N d).j b x = min 1 (max 0 ((form N d).j a x))) ∧
       (form N d).energy b b ≤ (form N d).energy a a := by
-  let D := (form N d)
-  let P (x : ℝ) := min 1 (max 0 x)
-  have p : LipschitzWith 1 P := (LipschitzWith.id.const_max 0).const_min 1
-  have m : MemLp (P ∘ (D.j a)) 2 (μ N d) :=
-    (Lp.memLp (D.j a)).norm.mono' (p.continuous.comp_aestronglyMeasurable
-      (Lp.memLp _).aestronglyMeasurable) (by
-        filter_upwards with x
-        simpa [P,Function.comp_apply] using p.dist_le_mul (D.j a x) 0)
-  let v := m.toLp _
-  have r : ⇑v =ᵐ[(μ N d)] P ∘ (D.j a) := m.coeFn_toLp
-  obtain ⟨u,e,t⟩ := seq a
-  choose w j h using fun n => core_contract (u n) (e n)
-  have l : Tendsto (fun n => D.j (w n)) atTop (𝓝 v) := by
-    rw [tendsto_iff_norm_sub_tendsto_zero]
-    have y := (D.j.continuous.tendsto a).comp t
-    rw [tendsto_iff_norm_sub_tendsto_zero] at y
-    apply squeeze_zero (fun _ => norm_nonneg _) _ y
-    intro n
-    apply Lp.norm_le_norm_of_ae_le
-    filter_upwards [Lp.coeFn_sub (D.j (w n)) v,Lp.coeFn_sub (D.j (u n)) (D.j a),
-      j n,r] with x hx hy hz hv
-    change D.j (w n) x = P (D.j (u n) x) at hz
-    change ‖(D.j (w n)-v) x‖ ≤ ‖(D.j (u n)-D.j a) x‖
-    rw [hx,hy,Pi.sub_apply,Pi.sub_apply,hz,hv,Function.comp_apply]
-    simpa only [dist_eq_norm,NNReal.coe_one,one_mul] using p.dist_le_mul (D.j (u n) x) (D.j a x)
-  have y := (D.energy.continuous.clm_apply continuous_id).tendsto a
-  obtain ⟨b,s,z⟩ := lower l h (y.comp t)
-  exact ⟨b,by rw [s]; exact r,z⟩
-
-
+  obtain ⟨u, inCore, tends⟩ := seq a
+  exact (form N d).markov_of_core graph_norm tends (fun n => core_contract (u n) (inCore n))
 
 end
 end LiYau.Book

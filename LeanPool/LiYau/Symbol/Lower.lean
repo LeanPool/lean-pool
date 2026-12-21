@@ -8,6 +8,7 @@ Authors: Fabrice Baudoin
 
 module
 
+public import LeanPool.LiYau.Form.GraphClosure
 public import LeanPool.LiYau.Symbol.Space
 
 /-! # Lower semicontinuity of the completed symbol form -/
@@ -31,34 +32,8 @@ open UniformSpace
 theorem lower {u : ℕ → A.Space μ} {v : Lp ℝ 2 μ} {C : ℕ → ℝ} {M : ℝ}
     (t : Tendsto (fun n => (A.form μ).j (u n)) atTop (𝓝 v))
     (b : ∀ n, (A.form μ).energy (u n) (u n) ≤ C n) (l : Tendsto C atTop (𝓝 M)) :
-    ∃ a : A.Space μ, (A.form μ).j a = v ∧ (A.form μ).energy a a ≤ M := by
-  let U := Ultrafilter.of (atTop : Filter ℕ)
-  have p : U.toFilter ≤ atTop := Ultrafilter.of_le _
-  have s := ((t.norm.pow 2).add l).mono_left p
-  have h (n) : ‖u n‖^2 ≤ ‖(A.form μ).j (u n)‖^2 + C n := by
-    rw [graph_norm]
-    exact add_le_add_right (b n) _
-  obtain ⟨a,q⟩ := weak_ultralimit (a:=u) (C:=√(‖v‖^2+M+1)) U (by
-    intro z
-    filter_upwards [s.eventually (gt_mem_nhds (lt_add_one _))] with n hn
-    rw [mul_comm]
-    exact (abs_real_inner_le_norm _ _).trans (mul_le_mul_of_nonneg_left
-      (Real.le_sqrt_of_sq_le ((h n).trans hn.le)) (norm_nonneg z)))
-  have e : (A.form μ).j a = v := by
-    apply ext_inner_left ℝ
-    intro z
-    have w := q ((A.form μ).j.adjoint z)
-    simp only [ContinuousLinearMap.adjoint_inner_left] at w
-    exact tendsto_nhds_unique w (tendsto_const_nhds.inner (t.mono_left p))
-  refine ⟨a,e,?_⟩
-  have y : 2 * inner ℝ a a ≤ ‖a‖^2 + (‖v‖^2+M) := by
-    apply le_of_tendsto_of_tendsto ((q a).const_mul 2) (s.const_add _)
-    filter_upwards with n
-    have i := sq_nonneg ‖a-u n‖
-    rw [norm_sub_sq_real] at i
-    linarith [h n]
-  rw [real_inner_self_eq_norm_sq,graph_norm,e] at y
-  linarith
+    ∃ a : A.Space μ, (A.form μ).j a = v ∧ (A.form μ).energy a a ≤ M :=
+  (A.form μ).lower_of_graph_norm graph_norm t b l
 
 end DiffusionSymbol
 end
