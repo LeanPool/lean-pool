@@ -40,13 +40,13 @@ private theorem capCore_eq_sum (Q : ℕ) (x : CapHilbert V Q) :
   by_cases hk : total k ≤ Q
   · let n := occupationToOcc Q k hk
     have he : occ n = k := occ_occupationToOcc Q k hk
-    rw [← he, capCore_same, Finsupp.finsetSum_apply, Finset.sum_eq_single n]
+    rw [← he, capCore_same, sum_apply, Finset.sum_eq_single n]
     · simp
     · intro j hj hjn
       have hne : occ j ≠ occ n := fun h => hjn (C143ActualFiniteFock.occ_injective Q h)
       simp [hne]
     · simp
-  · rw [capCore_other _ _ hk, Finsupp.finsetSum_apply]
+  · rw [capCore_other _ _ hk, sum_apply]
     symm
     exact Finset.sum_eq_zero fun n _ => Finsupp.single_eq_of_ne' fun h => hk (h ▸ total_occ_le n)
 
@@ -107,13 +107,13 @@ def physicalCapMatrix (Q : ℕ) (G : SimpleGraph (Option V)) (J U : ℝ) (β : �
 private theorem matrixQ_mulVec_capCore (Q : ℕ) (A : Op V) (x : CapHilbert V Q) (n : Occ V Q) :
     (encodePolynomial (A (decodePolynomial (capCore Q x)))) (occ n) =
       (matrixQ Q A *ᵥ x.ofLp) n := by
-  rw [capCore_eq_sum, map_sum, map_sum, map_sum, Finsupp.finsetSum_apply]
+  rw [capCore_eq_sum, map_sum, map_sum, map_sum, sum_apply]
   rw [Matrix.mulVec, dotProduct]
   apply Finset.sum_congr rfl
   intro k _
   rw [show decodePolynomial (Finsupp.single (occ k) (x k)) = x k • ket (occ k) by
       simp [decodePolynomial, Finsupp.linearCombination_single]]
-  simp only [map_smul, Finsupp.smul_apply, encodePolynomial_apply, matrixQ, encodeQ,
+  simp only [map_smul, smul_apply, encodePolynomial_apply, matrixQ, encodeQ,
     smul_eq_mul, mul_comm]
 
 private theorem capCreation_coeff (Q : ℕ) (i : Option V) (x : CapHilbert V Q) (n : Occ V Q) :
@@ -129,7 +129,7 @@ private theorem capCreation_coeff (Q : ℕ) (i : Option V) (x : CapHilbert V Q) 
             simp]
       conv_lhs => rw [hk, creation_raise, capCore_same]
       rw [hk]
-      simp only [Finsupp.add_apply, Finsupp.single_eq_same, Nat.cast_add, Nat.cast_one]
+      simp only [add_apply, Finsupp.single_eq_same, Nat.cast_add, Nat.cast_one]
     · intro j hj hjk
       have hne : occ n ≠ occ j + Finsupp.single i 1 := fun he =>
         hjk (C143ActualFiniteFock.occ_injective Q (add_right_cancel (he.symm.trans hk)))

@@ -52,7 +52,7 @@ lemma creationComm_coeff (s : ℕ) (i : Option V) (ψ : Core V) :
   by_cases hn : n ∈ Set.range (raiseEmb i)
   · obtain ⟨m, rfl⟩ := hn
     rw [Finsupp.embDomain_apply_self]
-    simp only [Finsupp.sub_apply, weightPower, diag_apply, raiseEmb_apply,
+    simp only [sub_apply, weightPower, diag_apply, raiseEmb_apply,
       creation_raise, invWeightPower, W_raise]
     simp only [div_pow]
     push_cast
@@ -69,7 +69,7 @@ lemma annihilationComm_coeff (s : ℕ) (i : Option V) (ψ : Core V) :
   unfold annihilationComm
   rw [weightPower_invWeightPower]
   ext n
-  simp only [Finsupp.sub_apply,
+  simp only [sub_apply,
     weightPower, diag_apply, annihilation_apply, invWeightPower, lower_raise, W_raise]
   push_cast
   simp only [div_eq_mul_inv]

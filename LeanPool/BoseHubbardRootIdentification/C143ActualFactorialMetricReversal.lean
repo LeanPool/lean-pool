@@ -88,7 +88,7 @@ theorem weight_succ (m : Option V →₀ ℕ) (i : Option V) :
   rw [← Finset.mul_prod_erase Finset.univ
     (fun j : Option V => (m j).factorial) (Finset.mem_univ i)]
   rw [hprod]
-  simp only [Finsupp.add_apply, Finsupp.single_eq_same, Nat.factorial_succ]
+  simp only [add_apply, Finsupp.single_eq_same, Nat.factorial_succ]
   ring
 
 /-- Conjugate-linear in the first argument, linear in the second. -/
@@ -115,7 +115,7 @@ theorem form_eq_sum_of_support_subset (p q : Poly V)
   simp [form, Finsupp.sum]
 
 theorem form_add_right (p q r : Poly V) : form p (q + r) = form p q + form p r := by
-  simp only [form_eq_sum, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, mul_add, add_mul,
+  simp only [form_eq_sum, AddMonoidAlgebra.coeff_add, add_apply, mul_add, add_mul,
     Finset.sum_add_distrib]
 
 theorem form_smul_right (z : ℂ) (p q : Poly V) :
@@ -123,7 +123,7 @@ theorem form_smul_right (z : ℂ) (p q : Poly V) :
   rw [form_eq_sum, form_eq_sum, Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro m _
-  simp only [MvPolynomial.coeff_smul, smul_eq_mul]
+  simp only [AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul]
   ring
 
 theorem form_hermitian (p q : Poly V) : form p q = conj (form q p) := by
@@ -263,13 +263,13 @@ theorem create_annihilate_monomial_pair (i : Option V)
   · have hne : n ≠ m + Finsupp.single i 1 := by
       intro he
       have hi := congrArg (fun k : Option V →₀ ℕ => k i) he
-      simp only [Finsupp.add_apply, Finsupp.single_eq_same] at hi
+      simp only [add_apply, Finsupp.single_eq_same] at hi
       omega
     simp [hne, hn]
   · by_cases he : n = m + Finsupp.single i 1
     · subst n
       rw [ite_eq_left rfl, add_tsub_cancel_right, ite_eq_left rfl, weight_succ]
-      simp only [Finsupp.add_apply, Finsupp.single_eq_same, Nat.cast_mul,
+      simp only [add_apply, Finsupp.single_eq_same, Nat.cast_mul,
         Nat.cast_add, Nat.cast_one]
       ring
     · have hs : n - Finsupp.single i 1 ≠ m := by

@@ -85,7 +85,7 @@ theorem hopExponent_root (m : Option V →₀ ℕ) (receiver donor : V) :
 
 theorem interiorTotal_add (m t : Option V →₀ ℕ) :
     interiorTotal (m + t) = interiorTotal m + interiorTotal t := by
-  simp only [interiorTotal, Finsupp.add_apply, Finset.sum_add_distrib]
+  simp only [interiorTotal, add_apply, Finset.sum_add_distrib]
 
 theorem interiorTotal_single (v : V) (k : ℕ) :
     interiorTotal (Finsupp.single (some v) k) = k := by

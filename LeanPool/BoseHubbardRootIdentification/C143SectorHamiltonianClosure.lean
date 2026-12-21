@@ -35,7 +35,7 @@ def finiteDomain : Submodule ℂ (SectorSum V) where
     simp only [Set.mem_union, Set.mem_ofPred_eq] at *
     by_contra h
     push Not at h
-    exact hm (by simp only [lp.coeFn_add, Pi.add_apply, h.1, h.2, add_zero]))
+    exact hm (by simp only [FunLike.coe_add, Pi.add_apply, h.1, h.2, add_zero]))
   smul_mem' c f hf := hf.subset (by
     intro m hm
     simp only [Set.mem_ofPred_eq] at *
@@ -52,11 +52,11 @@ def finiteAction (G : SimpleGraph (Option V)) (J U : ℝ) :
     intro m hm hzero
     exact hm (by simp [hzero])⟩
   map_add' f g := by
-    apply Subtype.ext
+    apply lp.ext
     funext m
     exact (blockOperator m G J U).map_add _ _
   map_smul' c f := by
-    apply Subtype.ext
+    apply lp.ext
     funext m
     exact (blockOperator m G J U).map_smul c _
 
