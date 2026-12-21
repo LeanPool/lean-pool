@@ -105,7 +105,8 @@ theorem dv_airy_actual_mesh_rank_tail :
       apply Finset.sum_le_sum
       intro j _
       exact htail P hrect (a + (j.val : ℝ) / (k.val : ℝ) ^ 2) k (2 * m / 3) hm'
-    _ = _ := by simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul];
+    _ = _ := by
+      simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
       ring_nf
 
 /-- The left mesh point in the unit-interval covering used in DV

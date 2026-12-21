@@ -46,13 +46,15 @@ private theorem singleton_boundary (m : ℕ) (i : Fin (m+2)) {U V L R : ℝ} (hL
     have hne : k.castSucc ≠ k.succ := by intro h; have := congrArg Fin.val h; simp at this
     rcases hk with hk | hk
     · have he : k.castSucc = i := Finset.mem_singleton.mp hk
-      have hn : k.succ ∉ ({i} : Finset (Fin (m+2))) := by simp only [Finset.mem_singleton];
-        rw [← he]; exact Ne.symm hne
+      have hn : k.succ ∉ ({i} : Finset (Fin (m+2))) := by
+        rw [Finset.mem_singleton, ← he]
+        exact Ne.symm hne
       have hh := ha ⟨k.succ, hn⟩ (by simp [← he]) t
       simpa [he, hn] using hh
     · have he : k.succ = i := Finset.mem_singleton.mp hk
-      have hn : k.castSucc ∉ ({i} : Finset (Fin (m+2))) := by simp only [Finset.mem_singleton];
-        rw [← he]; exact hne
+      have hn : k.castSucc ∉ ({i} : Finset (Fin (m+2))) := by
+        rw [Finset.mem_singleton, ← he]
+        exact hne
       have hh := hb ⟨k.castSucc, hn⟩ (by simp [← he]) t
       simpa [he, hn] using hh
 /-- The one-row Gibbs law used in Corwin–Hammond Lemma 5.2 has the full

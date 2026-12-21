@@ -520,7 +520,8 @@ theorem padded_top_block_gibbs_tests
         ((Measure.isProbabilityMeasure_map_iff r.measurable.aemeasurable).2 inferInstance)
     exact ⟨hL.1, hL.2 ▸ f.integrable _⟩
   · rw [← hleft]
-    exact (integrable_map_measure hJ.aestronglyMeasurable hOUX.aemeasurable).mp (by rw [hpush];
+    exact (integrable_map_measure hJ.aestronglyMeasurable hOUX.aemeasurable).mp (by
+      rw [hpush]
       exact hJi)
   · exact ((integrable_map_measure hj.aestronglyMeasurable hOX.aemeasurable).mp
       (by rw [hpushO]; exact hji)).congr hright

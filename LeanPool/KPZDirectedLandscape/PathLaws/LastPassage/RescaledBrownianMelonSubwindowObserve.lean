@@ -133,8 +133,10 @@ noncomputable def rescaledMelonSubwindowObservationEquiv (N : ℕ)
     positivity
   let e : S ≃ₜ V := rescaledMelonSubwindowExteriorTime A B L R c hAL hLR hRB hc
   let f : U ≃ₜ W := rescaledMelonWindowTime A B c hc
-  let g : C(S, ℝ) := ⟨fun y => u + v * y.1, by fun_prop⟩
-  let h : C(U, ℝ) := ⟨fun y => u + v * y.1, by fun_prop⟩
+  let g : C(S, ℝ) := ⟨fun y => u + v * y.1,
+    continuous_const.add (continuous_const.mul continuous_subtype_val)⟩
+  let h : C(U, ℝ) := ⟨fun y => u + v * y.1,
+    continuous_const.add (continuous_const.mul continuous_subtype_val)⟩
   exact rescaledMelonObservationEquiv S V U W e f
     (rescaledMelonScale n / Real.sqrt 2) hk g h
 

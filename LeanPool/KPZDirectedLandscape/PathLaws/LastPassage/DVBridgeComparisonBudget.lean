@@ -8,6 +8,7 @@ module
 
 /- Modified by Lean Pool contributors when importing this project. -/
 
+import Mathlib.Analysis.Complex.ExponentialBounds
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.DVBridgeComparisonScales
 
 /-! # DV bridge comparison budget -/
@@ -44,7 +45,7 @@ theorem dv_bridge_component_probability (C : ℝ) (hC : 1 ≤ C) :
   have hL : 1 < Real.log (k : ℝ) := by
     have h3 : 1 < Real.log (3 : ℝ) := by
       apply (Real.lt_log_iff_exp_lt (by norm_num)).2
-      exact lt_trans Real.exp_one_lt_d9 (by norm_num)
+      exact Real.exp_one_lt_three
     exact lt_of_lt_of_le h3 (Real.log_le_log (by norm_num) (by exact_mod_cast hk))
   have hll : 0 < Real.log (Real.log (k : ℝ)) := Real.log_pos hL
   have htransfer : ∀ a : ℝ, a ≤ c →
@@ -154,7 +155,7 @@ theorem dv_bridge_exact_probability_budget (C B D : ℝ) (β : ℝ) (hC : 1 ≤ 
   let L : ℝ := Real.log (k : ℝ)
   have hL : 1 < L := by
     have h3 : 1 < Real.log (3 : ℝ) :=
-      (Real.lt_log_iff_exp_lt (by norm_num)).2 (Real.exp_one_lt_d9.trans (by norm_num))
+      (Real.lt_log_iff_exp_lt (by norm_num)).2 Real.exp_one_lt_three
     exact h3.trans_le (Real.log_le_log (by norm_num) (by exact_mod_cast hk))
   have hLpos : 0 < L := zero_lt_one.trans hL
   -- A single cutoff supplies the Step 4 threshold and the estimates below.

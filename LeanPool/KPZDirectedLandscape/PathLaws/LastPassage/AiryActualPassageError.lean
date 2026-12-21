@@ -65,7 +65,8 @@ private theorem lift_grid_sample (k ℓ : ℕ) (x : ℝ) (hx : 0 < x) (hℓ : 0 
       Γ.real {p | topSlab x k p.1 ≠ bridgeTop p.2} = π.real {p | p.1 ≠ p.2} ∧
       ∀ᵐ p ∂Γ, MeshSupport hx hℓ δ p.2 := by
   let ν := legalObservationLaw k ℓ x P
-  have : IsProbabilityMeasure (ν.map Subtype.val) := by rw [map_legalObservationLaw k ℓ x P hlegal];
+  have : IsProbabilityMeasure (ν.map Subtype.val) := by
+    rw [map_legalObservationLaw k ℓ x P hlegal]
     infer_instance
   let : IsProbabilityMeasure ν := Measure.isProbabilityMeasure_of_map
     measurable_subtype_coe.aemeasurable
@@ -644,7 +645,8 @@ theorem airy_actual_passage_error_summable_of_deps
   apply measureReal_mono _ (measure_ne_top _ _); intro L hL
   have hscale := mul_le_mul_of_nonneg_left (hN n hn) hε.le
   rw [← mul_assoc, mul_inv_cancel₀ hε.ne', one_mul] at hscale
-  have hnext : rankScale n (D + 2) ≤ budget n (D + 2) := by dsimp only [budget, rankScale];
+  have hnext : rankScale n (D + 2) ≤ budget n (D + 2) := by
+    dsimp only [budget, rankScale]
     gcongr <;> omega
   refine (hscale.trans (mul_le_mul_of_nonneg_left hnext hε.le)).trans_lt ?_
   change ε * ((n + 1 : ℕ) : ℝ) ^ ((3 : ℝ) / 7) * Real.log ((n + 1 : ℕ) : ℝ) ^ (D + 2) <

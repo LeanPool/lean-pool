@@ -28,7 +28,8 @@ theorem rescaledMelonSubwindow_free_bridge (n : ℕ+) {A L R : ℝ}
     let a : ℝ≥0 := ⟨c * (L - A), mul_nonneg hc.le (sub_nonneg.mpr hAL)⟩
     let b : ℝ≥0 := ⟨c * (R - A), mul_nonneg hc.le (sub_nonneg.mpr (hAL.trans hLR.le))⟩
     let hab : (a : ℝ) < b := mul_lt_mul_of_pos_left (sub_lt_sub_right hLR A) hc
-    let hk : rescaledMelonScale n / Real.sqrt 2 ≠ 0 := by rw [rescaledMelon_normalized_scale n];
+    let hk : rescaledMelonScale n / Real.sqrt 2 ≠ 0 := by
+      rw [rescaledMelon_normalized_scale n]
       positivity
     (brownianBridgeLaw hab x z standardWienerPathLaw : Measure C(Set.Icc (a : ℝ) b, ℝ)).map
       (rescaledMelonPathEquiv _ _ (rescaledMelonSubwindowTime A L R c hc)

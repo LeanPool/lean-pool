@@ -138,8 +138,9 @@ private theorem interval_tight (Q : ℕ → ProbabilityMeasure (ℕ → C(ℝ, �
         := by
           -- Fixed-pair strict increment events are open, and their union is open.
           simp only [show {f : C(Icc a b, ℝ) | ∃ u v, dist u v ≤ min d d' ∧ ε < dist (f u) (f v)}
-            = ⋃ u, ⋃ v, {f | dist u v ≤ min d d' ∧ ε < dist (f u) (f v)} by ext f;
-            simp only [mem_ofPred_eq, mem_iUnion]]
+            = ⋃ u, ⋃ v, {f | dist u v ≤ min d d' ∧ ε < dist (f u) (f v)} by
+              ext f
+              simp only [mem_ofPred_eq, mem_iUnion]]
           apply isOpen_iUnion fun u => isOpen_iUnion fun v => ?_
           by_cases h : dist u v ≤ min d d'
           · simpa only [h, true_and] using isOpen_lt continuous_const ((continuous_eval_const

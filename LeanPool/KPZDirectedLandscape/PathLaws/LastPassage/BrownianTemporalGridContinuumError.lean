@@ -160,11 +160,11 @@ theorem brownian_floor_pair_distance (n x y t s : ℝ) (hn : 0 < n) :
 private theorem grid_readout_congr {Ω : Type*} (W : ℤ → Ω → C(ℝ, ℝ))
     (B n x y t s t' s' : ℝ) (ℓ k ℓ' k' : ℤ)
     (hb : 0 < B) (hn : 1 ≤ n)
-    (hg : 1/B ≤ s-t) (hu : s-t ≤ 2*B) (hx : |x| ≤ B) (hy : |y| ≤ B)
-    (hscale : 2 * n ^ (-(1 : ℝ)/3) * (2*B+1) ≤ 1/(2*B))
-    (hl : (ℓ : ℝ) = -n*t) (hk : (k : ℝ) = -n*s)
-    (hg' : 1/B ≤ s'-t') (hu' : s'-t' ≤ 2*B)
-    (hl' : (ℓ' : ℝ) = -n*t') (hk' : (k' : ℝ) = -n*s')
+    (hg : 1 / B ≤ s - t) (hu : s - t ≤ 2 * B) (hx : |x| ≤ B) (hy : |y| ≤ B)
+    (hscale : 2 * n ^ (-(1 : ℝ) / 3) * (2 * B + 1) ≤ 1 / (2 * B))
+    (hl : (ℓ : ℝ) = -n * t) (hk : (k : ℝ) = -n * s)
+    (hg' : 1 / B ≤ s' - t') (hu' : s' - t' ≤ 2 * B)
+    (hl' : (ℓ' : ℝ) = -n * t') (hk' : (k' : ℝ) = -n * s')
     (ht : t = t') (hs : s = s') (he : ℓ = ℓ') (hf : k = k') (ω : Ω) :
     brownianPublicGridReadout W B n x y t s ℓ k hb hn hg hu hx hy hscale hl hk ω =
       brownianPublicGridReadout W B n x y t' s' ℓ' k' hb hn hg' hu' hx hy hscale hl' hk' ω := by
@@ -179,15 +179,15 @@ theorem brownian_continuum_interpolant_error {Ω : Type*}
     (W : ℤ → Ω → C(ℝ, ℝ)) (a b c d R B n L α : ℝ)
     (hab : a ≤ b) (hcd : c ≤ d) (hR : 0 ≤ R) (hB : R + 1 ≤ B)
     (hn : 1 ≤ n) (hL : 0 ≤ L) (hα : 0 < α)
-    (hscale : 2 * n ^ (-(1 : ℝ)/3) * (2*B+1) ≤ 1/(2*B)) :
+    (hscale : 2 * n ^ (-(1 : ℝ) / 3) * (2 * B + 1) ≤ 1 / (2 * B)) :
     let N := (⌊n*b⌋ - ⌊n*a⌋).toNat
     let M := (⌊n*d⌋ - ⌊n*c⌋).toNat
     let t₀ := (⌊n*a⌋ : ℝ)/n
     let s₀ := (⌊n*c⌋ : ℝ)/n
     ∀ (hgap : ∀ i : Fin (N+2), ∀ j : Fin (M+2),
-        1/B ≤ (s₀ + (j.val : ℝ)/n) - (t₀ + (i.val : ℝ)/n))
+        1 / B ≤ (s₀ + (j.val : ℝ)/n) - (t₀ + (i.val : ℝ)/n))
       (hupper : ∀ i : Fin (N+2), ∀ j : Fin (M+2),
-        (s₀ + (j.val : ℝ)/n) - (t₀ + (i.val : ℝ)/n) ≤ 2*B)
+        (s₀ + (j.val : ℝ)/n) - (t₀ + (i.val : ℝ)/n) ≤ 2 * B)
       (ω : Ω),
     let hb : 0 < B := by linarith
     let hℓ := (brownian_floor_interval_mesh a b n hab (by linarith)).2.2
@@ -218,8 +218,8 @@ theorem brownian_continuum_interpolant_error {Ω : Type*}
   -- The actual supported vertices supply the floored gap and upper guard.
   have hg := hgap I J
   have hu := hupper I J
-  change 1/B ≤ ((⌊n*c⌋ : ℝ)/n + (j : ℝ)/n) - ((⌊n*a⌋ : ℝ)/n + (i : ℝ)/n) at hg
-  change ((⌊n*c⌋ : ℝ)/n + (j : ℝ)/n) - ((⌊n*a⌋ : ℝ)/n + (i : ℝ)/n) ≤ 2*B at hu
+  change 1 / B ≤ ((⌊n*c⌋ : ℝ)/n + (j : ℝ)/n) - ((⌊n*a⌋ : ℝ)/n + (i : ℝ)/n) at hg
+  change ((⌊n*c⌋ : ℝ)/n + (j : ℝ)/n) - ((⌊n*a⌋ : ℝ)/n + (i : ℝ)/n) ≤ 2 * B at hu
   rw [hit, hjs] at hg hu
   -- The spatial corrections stay in the larger field box.
   have hpow : n ^ (-(2 : ℝ)/3) ≤ 1 := Real.rpow_le_one_of_one_le_of_nonpos hn (by norm_num)
@@ -288,7 +288,7 @@ theorem brownian_continuum_interpolant_error {Ω : Type*}
       (-⌊n*a⌋) (-⌊n*c⌋) _ _ hb hn hscale hgap hupper
       (brownian_floor_interval_mesh a b n hab hn0).2.2
       (brownian_floor_interval_mesh c d n hcd hn0).2.2 ω) p)
-    (n ^ ((2 : ℝ)/3) * (((⌊n*s⌋ : ℝ)/n - (⌊n*t⌋ : ℝ)/n) - (s-t)))
+    (n ^ ((2 : ℝ)/3) * (((⌊n*s⌋ : ℝ)/n - (⌊n*t⌋ : ℝ)/n) - (s - t)))
   -- The triangle bound combines the Hölder displacement with the centering error.
   rw [abs_sub_comm] at hhbound
   dsimp only [p] at hhbound htriangle

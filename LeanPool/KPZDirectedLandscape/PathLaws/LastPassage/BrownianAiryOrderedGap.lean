@@ -232,7 +232,8 @@ theorem tendsto_brownian_edge_diagonal_integral (y R : ℝ) (hR : 0 ≤ R) :
     exact ((continuous_hermiteExtendedFiniteKernel n 0).comp (hφ.prodMk hφ)).const_mul _
   have hlim (u : ℝ) : Tendsto (fun n => F n u) atTop (𝓝 (G u)) :=
     tendsto_brownian_edge_equal_time_diagonal y u
-  have hmaj : Integrable (fun _ : ℝ => A) μ := integrableOn_const (by rw [Real.volume_Ioc];
+  have hmaj : Integrable (fun _ : ℝ => A) μ := integrableOn_const (by
+    rw [Real.volume_Ioc]
     exact ENNReal.ofReal_ne_top)
   have hmeas : AEStronglyMeasurable G μ :=
     aestronglyMeasurable_of_tendsto_ae _ (fun n => (hcont n).aestronglyMeasurable)

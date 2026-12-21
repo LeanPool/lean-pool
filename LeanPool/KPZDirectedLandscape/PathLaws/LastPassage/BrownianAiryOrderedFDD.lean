@@ -131,14 +131,20 @@ theorem brownianMelonLaw_interval_count_variance_le_mean (N : ℕ)
   obtain ⟨hD, hC₁, hC₂, hM₁, hM₂⟩ :=
     brownianMelonLaw_interval_count_moments_scaled N t ht center scale a b hscale
   -- Identify the set-valued column mask with the interval mask in the moment theorem.
-  let : DecidablePred (fun x : ℝ => x ∈ Set.Ioc a b) := Classical.decPred _
   let L (m : ℕ) (z : Fin m → X) := (Matrix.of fun i j =>
     (scale / Real.sqrt (t 0 : ℝ)) * hermiteExtendedFiniteKernel N 0 (φ (z i).2) (φ (z j).2) *
-      (if (z j).2 ∈ Set.Ioc a b then 1 else 0)).det
+      @ite ℝ ((z j).2 ∈ Set.Ioc a b) Set.decidableMemIoc 1 0).det
   have hDL (m : ℕ) : D m = L m := by
     funext z
     dsimp only [D, L]
     congr 1
+    ext i j
+    simp only [Matrix.of_apply, K]
+    by_cases hz : (z j).2 ∈ Set.Ioc a b
+    · have hz' : z j ∈ B := hz
+      rw [ite_eq_left hz', ite_eq_left hz]
+    · have hz' : z j ∉ B := hz
+      rw [ite_eq_right hz', ite_eq_right hz]
   have hDi (m : ℕ) : Integrable (D m) (Measure.pi fun _ => μ) := by
     rw [hDL]
     simpa only [L, μ, φ] using hD m

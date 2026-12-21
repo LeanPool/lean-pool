@@ -260,7 +260,7 @@ theorem brownian_temporal_grid_field_mixed_local_memLp (b : ℝ) (hb : 0 < b)
 `memLp_finsetSum` and `eLpNorm_sum_le`. -/
 theorem memLp_sub_telescope {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
     (q : ℝ≥0∞) (hq : 1 ≤ q) (F : ℕ → Ω → ℝ) (J : ℕ) (K : ℝ≥0∞)
-    (h : ∀ i < J, MemLp (F i - F (i+1)) q μ ∧ eLpNorm (F i - F (i+1)) q μ ≤ K) :
+    (h : ∀ i < J, MemLp (F i - F (i + 1)) q μ ∧ eLpNorm (F i - F (i + 1)) q μ ≤ K) :
     MemLp (F 0 - F J) q μ ∧ eLpNorm (F 0 - F J) q μ ≤ (J : ℝ≥0∞) * K := by
   -- The increments telescope pointwise along the chain.
   have heq : F 0 - F J = ∑ i ∈ Finset.range J, (F i - F (i+1)) := by
@@ -594,10 +594,12 @@ theorem brownian_temporal_grid_field_law_mixed_moment (b : ℝ) (hb : 0 < b)
   -- The product metric is the maximum of the four coordinate distances.
   have hd : d = max (max (max |(z.1 : ℝ)-z'.1| |(z.2 : ℝ)-z'.2|) |(t : ℝ)-t'|) |(s : ℝ)-s'| := by
     simp only [d, Prod.dist_eq, Subtype.dist_eq, Real.dist_eq]
-  have hx : |(z.1 : ℝ)-z'.1| ≤ d := by rw [hd]; exact le_trans (le_trans (le_max_left _ _)
-    (le_max_left _ _)) (le_max_left _ _)
-  have hy : |(z.2 : ℝ)-z'.2| ≤ d := by rw [hd]; exact le_trans (le_trans (le_max_right _ _)
-    (le_max_left _ _)) (le_max_left _ _)
+  have hx : |(z.1 : ℝ) - z'.1| ≤ d := by
+    rw [hd]
+    exact le_trans (le_trans (le_max_left _ _) (le_max_left _ _)) (le_max_left _ _)
+  have hy : |(z.2 : ℝ) - z'.2| ≤ d := by
+    rw [hd]
+    exact le_trans (le_trans (le_max_right _ _) (le_max_left _ _)) (le_max_left _ _)
   have ht' : |(t : ℝ)-t'| ≤ d := by rw [hd]; exact le_trans (le_max_right _ _) (le_max_left _ _)
   have hs' : |(s : ℝ)-s'| ≤ d := by rw [hd]; exact le_max_right _ _
   have hxb : |(z.1 : ℝ)-z'.1| ≤ 2*b := by
@@ -633,6 +635,7 @@ theorem brownian_temporal_grid_field_law_mixed_moment (b : ℝ) (hb : 0 < b)
   convert h using 1
   rw [Real.mul_rpow hK.le hdroot, ← Real.rpow_mul hd0]
   congr 2
-  all_goals (dsimp [d]; ring_nf)
+  dsimp [d]
+  ring_nf
 
 end PathLaws.DL

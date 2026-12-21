@@ -53,7 +53,7 @@ instance : Countable StrictTimeRectangleIndex := by
   infer_instance
 
 /-- The physical rectangle selected by a finite-cover index. -/
-def strictTimeRectangle (i : StrictTimeRectangleIndex) : Set (Fin 4 → ℝ) :=
+noncomputable def strictTimeRectangle (i : StrictTimeRectangleIndex) : Set (Fin 4 → ℝ) :=
   let f := strictTimeFiniteCover i.1
   DL.brownianPhysicalRectangle (f.R i.2.1) (f.a i.2.1) (f.b i.2.1)
     (f.c i.2.1) (f.d i.2.1)
@@ -79,7 +79,7 @@ theorem strictTimeRectangle_subset_domain (i : StrictTimeRectangleIndex) :
   exact lt_of_le_of_lt h2 (lt_of_lt_of_le hb.2.2.1 h3)
 
 /-- The lifted rectangle in the strict-time domain. -/
-def strictTimeLiftedRectangle (i : StrictTimeRectangleIndex) :
+noncomputable def strictTimeLiftedRectangle (i : StrictTimeRectangleIndex) :
     Set {z : Fin 4 → ℝ // z 2 < z 3} :=
   Subtype.val ⁻¹' strictTimeRectangle i
 

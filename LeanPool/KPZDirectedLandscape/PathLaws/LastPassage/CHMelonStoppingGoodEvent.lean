@@ -168,7 +168,8 @@ theorem rescaledMelon_stopping_good_event (k : ℕ) (_hk : 1 ≤ k)
   let D' : Set (Fin (m + 2) → C(Icc a b, ℝ)) := {X | X ⟨k, hi⟩ tr < -M}
   -- The compact-window maximum event is closed: it is an intersection of
   -- closed evaluation inequalities, and the image is bounded above.
-  have hne : K.Nonempty := ⟨⟨0, by dsimp [a, b]; constructor <;> linarith⟩, by dsimp [K];
+  have hne : K.Nonempty := ⟨⟨0, by dsimp [a, b]; constructor <;> linarith⟩, by
+    dsimp [K]
     constructor <;> linarith⟩
   have hT : MeasurableSet T := by
     have heq : T = ⋂ t : K, {X | X 0 t.1 ≤ M} := by

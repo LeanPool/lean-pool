@@ -8,6 +8,7 @@ module
 
 /- Modified by Lean Pool contributors when importing this project. -/
 
+import Mathlib.Analysis.Complex.ExponentialBounds
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.DVAiryActualGridLaw
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.DVBridgeComparisonRejection
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.DVBridgeSpliceComponentProjection
@@ -343,7 +344,7 @@ theorem parabolicAiry_top_gridMixture_totalVariation :
   refine ⟨ae_legal_grid k ℓ t μ hstrict, ?_⟩
   have hlog : 1 < Real.log (k : ℝ) := by
     have h3 : 1 < Real.log 3 := (Real.lt_log_iff_exp_lt (by norm_num)).2
-      (Real.exp_one_lt_d9.trans (by norm_num))
+      Real.exp_one_lt_three
     exact h3.trans_le (Real.log_le_log (by norm_num) (by exact_mod_cast hk))
   have htransfer {c' : ℝ} (hle : c' ≤ c) :
       c' * Real.log (Real.log (k : ℝ)) / Real.log (k : ℝ) < γ :=

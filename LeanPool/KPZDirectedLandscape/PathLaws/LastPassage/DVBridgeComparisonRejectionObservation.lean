@@ -8,6 +8,7 @@ module
 
 /- Modified by Lean Pool contributors when importing this project. -/
 
+import Mathlib.Analysis.Complex.ExponentialBounds
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.DVBridgeComparisonRejectionRows
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.DVBridgeComparisonBudget
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.DVAiryWallConfinement
@@ -407,7 +408,7 @@ theorem dv_bridge_good_exterior_probability :
   have hk1 : (1 : ℝ) < k := by exact_mod_cast (by omega : 1 < k)
   have hklog : 1 < Real.log (k : ℝ) := by
     have h3 : 1 < Real.log 3 := (Real.lt_log_iff_exp_lt (by norm_num)).2
-      (Real.exp_one_lt_d9.trans (by norm_num))
+      Real.exp_one_lt_three
     exact h3.trans_le (Real.log_le_log (by norm_num) (by exact_mod_cast hk))
   have htransfer {a : ℝ} (ha : a ≤ c) :
       a * Real.log (Real.log (k : ℝ)) / Real.log (k : ℝ) < γ :=

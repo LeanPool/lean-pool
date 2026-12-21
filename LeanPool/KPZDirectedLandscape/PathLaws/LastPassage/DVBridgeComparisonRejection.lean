@@ -8,6 +8,7 @@ module
 
 /- Modified by Lean Pool contributors when importing this project. -/
 
+import Mathlib.Analysis.Complex.ExponentialBounds
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.DVBridgeComparisonRejectionObservation
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.DVConditionedBridgeLogModulus
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.CHActualAiryPathLimit
@@ -348,7 +349,7 @@ theorem dv_bridge_splice_rejection :
   have hδ : 0 < δ := Real.rpow_pos_of_pos (by exact_mod_cast hk0) _
   have hlog : 1 < Real.log (k : ℝ) := by
     have h3 : 1 < Real.log 3 := (Real.lt_log_iff_exp_lt (by norm_num)).2
-      (Real.exp_one_lt_d9.trans (by norm_num))
+      Real.exp_one_lt_three
     exact h3.trans_le (Real.log_le_log (by norm_num) (by exact_mod_cast hk))
   have htransfer {a : ℝ} (ha : a ≤ c) :
       a * Real.log (Real.log (k : ℝ)) / Real.log (k : ℝ) < γ :=
@@ -434,7 +435,7 @@ theorem dv_bridge_comparison_rejection :
   intro Q hQ P hP hstrict hrect k hk t ht γ hcut hγ ℓ hmesh hℓ δ U S Good ν
   have hlog : 1 < Real.log (k : ℝ) := by
     have h3 : 1 < Real.log 3 := (Real.lt_log_iff_exp_lt (by norm_num)).2
-      (Real.exp_one_lt_d9.trans (by norm_num))
+      Real.exp_one_lt_three
     exact h3.trans_le (Real.log_le_log (by norm_num) (by exact_mod_cast hk))
   have htransfer {a : ℝ} (hle : a ≤ c) :
       a * Real.log (Real.log (k : ℝ)) / Real.log (k : ℝ) < γ :=

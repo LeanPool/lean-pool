@@ -295,7 +295,8 @@ private theorem subdivided_box_bound (B : CompactModulusDyadicBox)
         by_cases hi : i.val < 2
         · have hdξ : |v i - u i| ≤ ξ := by
             rw [hgap]
-            exact (div_le_self (abs_nonneg _) (by simp only [N, ite_eq_left hi, Nat.cast_ofNat];
+            exact (div_le_self (abs_nonneg _) (by
+              simp only [N, ite_eq_left hi, Nat.cast_ofNat]
               norm_num)).trans (hspace i hi)
           simpa only [W, compactEdgePower, hi, ite_true] using
             clipped_spatial_bound B K hscale hd hdξ hξ (by simpa [compactEdgePower, hi] using hdU)

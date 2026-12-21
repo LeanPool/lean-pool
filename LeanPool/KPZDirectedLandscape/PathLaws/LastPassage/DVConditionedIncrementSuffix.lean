@@ -324,7 +324,8 @@ private theorem coalesced_neg_top_eq_bottom {k : ℕ} (T : ℝ≥0) (hT : (0 : �
     (B : ProbabilityMeasure (Fin (k + 1) → BridgePath T))
     (hB : Tendsto (spacedBridge T hT) (Filter.comap Subtype.val (𝓝[>] (0 : ℝ))) (𝓝 B)) :
     B.map (fun X => -X (Fin.last k)) = B.map (fun X => X 0) := by
-  let ε : ℕ → Ioi (0 : ℝ) := fun j => ⟨1 / ((j : ℝ) + 1), by change 0 < 1 / ((j : ℝ) + 1);
+  let ε : ℕ → Ioi (0 : ℝ) := fun j => ⟨1 / ((j : ℝ) + 1), by
+    change 0 < 1 / ((j : ℝ) + 1)
     positivity⟩
   have hε0 : Tendsto (fun j => (ε j : ℝ)) atTop (𝓝 0) :=
     tendsto_one_div_add_atTop_nhds_zero_nat
