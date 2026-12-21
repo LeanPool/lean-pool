@@ -226,6 +226,93 @@ def azAddRangeP (base c : Nat) : Nat → Nat → Nat → (Nat → Nat → Bool) 
 
 /-! ## §3 Sparse Row Dispatch (Kinds `0..22`) -/
 
+/-- Apply a face-dart row once its face, dart and column indices have been resolved. -/
+def azApplyFaceRow (m : AzMeta) (kind k fi j off v vn vp mult : Nat)
+    (aP aN tP tN gp gn : Nat)
+    (cont : Nat → Nat → Nat → Nat → Nat → Nat → Bool) : Bool :=
+  let ac := Nat.add (Nat.add m.afBase off) j
+  let rc := Nat.add (Nat.add m.rfBase off) j
+  let e1 := Nat.add m.eBase (azEIdx v vn)
+  let e2 := Nat.add m.eBase (azEIdx v vp)
+  if Nat.beq kind 9 then
+    if Nat.beq k 3 then
+      let (aP, tP) := azAddSlot aP tP fi (Nat.mul mult azSC)
+      let (aP, tP) := azAddSlot aP tP ac (Nat.mul mult 626000)
+      cont aP aN tP tN (Nat.add gp (Nat.mul mult 770000000000)) gn
+    else false
+  else if Nat.beq kind 10 then
+    if Nat.beq k 3 then
+      let (aP, tP) := azAddSlot aP tP fi (Nat.mul mult azSC)
+      let (aN, tN) := azAddSlot aN tN ac (Nat.mul mult 259000)
+      cont aP aN tP tN gp (Nat.add gn (Nat.mul mult 320000000000))
+    else false
+  else if Nat.beq kind 11 then
+    if Nat.beq k 3 then
+      let (aP, tP) := azAddSlot aP tP fi (Nat.mul mult azSC)
+      let (aN, tN) := azAddSlot aN tN ac (Nat.mul mult 507000)
+      cont aP aN tP tN gp (Nat.add gn (Nat.mul mult 724000000000))
+    else false
+  else if Nat.beq kind 12 then
+    if Nat.beq k 3 then
+      let c180 := Nat.mul mult 180000
+      let c125 := Nat.mul mult 125000
+      let (aP, tP) := azAddSlot aP tP fi (Nat.mul mult azSC)
+      let (aN, tN) := azAddSlot aN tN (Nat.add m.yBase v) c180
+      let (aN, tN) := azAddSlot aN tN (Nat.add m.yBase vn) c180
+      let (aN, tN) := azAddSlot aN tN (Nat.add m.yBase vp) c180
+      let (aN, tN) := azAddSlot aN tN e1 c125
+      let (aN, tN) := azAddSlot aN tN e2 c125
+      cont aP aN tP tN gp (Nat.add gn (Nat.mul mult 1581000000000))
+    else false
+  else if Nat.beq kind 13 then
+    if Nat.beq k 3 then
+      let c3639 := Nat.mul mult 363900
+      let (aP, tP) := azAddSlot aP tP rc (Nat.mul mult azSC)
+      let (aP, tP) := azAddSlot aP tP (Nat.add m.yBase vn) c3639
+      let (aP, tP) := azAddSlot aP tP (Nat.add m.yBase vp) c3639
+      let (aP, tP) := azAddSlot aP tP e1 c3639
+      let (aP, tP) := azAddSlot aP tP e2 c3639
+      let (aN, tN) := azAddSlot aN tN (Nat.add m.yBase v) (Nat.mul mult 600000)
+      cont aP aN tP tN (Nat.add gp (Nat.mul mult 2942000000000)) gn
+    else false
+  else if Nat.beq kind 14 then
+    let clo := if Nat.beq k 3 then 287515 else 388079
+    let rhs := if Nat.beq k 3 then 575030000000 else 776158000000
+    let (aP, tP) := azAddSlot aP tP rc (Nat.mul mult azSC)
+    let (aN, tN) := azAddSlot aN tN ac (Nat.mul mult azSC)
+    let (aN, tN) := azAddSlot aN tN (Nat.add m.yBase v) (Nat.mul mult clo)
+    cont aP aN tP tN gp (Nat.add gn (Nat.mul mult rhs))
+  else if Nat.beq kind 15 then
+    let chi := if Nat.beq k 3 then 638816 else 1060169
+    let rhs := if Nat.beq k 3 then 1277632000000 else 2120338000000
+    let (aN, tN) := azAddSlot aN tN rc (Nat.mul mult azSC)
+    let (aP, tP) := azAddSlot aP tP ac (Nat.mul mult azSC)
+    let (aP, tP) := azAddSlot aP tP (Nat.add m.yBase v) (Nat.mul mult chi)
+    cont aP aN tP tN (Nat.add gp (Nat.mul mult rhs)) gn
+  else if Nat.beq kind 16 then
+    if Nat.beq k 4 then
+      let (aP, tP) := azAddSlot aP tP fi (Nat.mul mult azSC)
+      let (aP, tP) := azAddSlot aP tP ac (Nat.mul mult 757300)
+      cont aP aN tP tN (Nat.add gp (Nat.mul mult 1433000000000)) gn
+    else false
+  else if Nat.beq kind 17 then
+    if Nat.beq k 4 then
+      let (aP, tP) := azAddSlot aP tP fi (Nat.mul mult azSC)
+      let (aN, tN) := azAddSlot aN tN ac (Nat.mul mult 453000)
+      cont aP aN tP tN gp (Nat.add gn (Nat.mul mult 777000000000))
+    else false
+  else
+    if Nat.blt 3 k then
+      let c402 := Nat.mul mult 402000
+      let (aP, tP) := azAddSlot aP tP ac (Nat.mul mult azSC)
+      let (aP, tP) := azAddSlot aP tP (Nat.add m.yBase vn) c402
+      let (aP, tP) := azAddSlot aP tP (Nat.add m.yBase vp) c402
+      let (aP, tP) := azAddSlot aP tP e1 c402
+      let (aP, tP) := azAddSlot aP tP e2 c402
+      let (aN, tN) := azAddSlot aN tN (Nat.add m.yBase v) (Nat.mul mult 315000)
+      cont aP aN tP tN (Nat.add gp (Nat.mul mult 4215000000000)) gn
+    else false
+
 def azApplyRow (P : PeelState) (m : AzMeta) (kind arg mult : Nat)
     (aP aN tP tN gp gn : Nat)
     (cont : Nat → Nat → Nat → Nat → Nat → Nat → Bool) : Bool :=
@@ -321,88 +408,7 @@ def azApplyRow (P : PeelState) (m : AzMeta) (kind arg mult : Nat)
         let v := azGetNat f j
         let vn := azGetNat f (Nat.mod (Nat.add j 1) k)
         let vp := azGetNat f (Nat.mod (Nat.add j (Nat.sub k 1)) k)
-        let ac := Nat.add (Nat.add m.afBase off) j
-        let rc := Nat.add (Nat.add m.rfBase off) j
-        let e1 := Nat.add m.eBase (azEIdx v vn)
-        let e2 := Nat.add m.eBase (azEIdx v vp)
-        if Nat.beq kind 9 then
-          if Nat.beq k 3 then
-            let (aP, tP) := azAddSlot aP tP fi (Nat.mul mult azSC)
-            let (aP, tP) := azAddSlot aP tP ac (Nat.mul mult 626000)
-            cont aP aN tP tN (Nat.add gp (Nat.mul mult 770000000000)) gn
-          else false
-        else if Nat.beq kind 10 then
-          if Nat.beq k 3 then
-            let (aP, tP) := azAddSlot aP tP fi (Nat.mul mult azSC)
-            let (aN, tN) := azAddSlot aN tN ac (Nat.mul mult 259000)
-            cont aP aN tP tN gp (Nat.add gn (Nat.mul mult 320000000000))
-          else false
-        else if Nat.beq kind 11 then
-          if Nat.beq k 3 then
-            let (aP, tP) := azAddSlot aP tP fi (Nat.mul mult azSC)
-            let (aN, tN) := azAddSlot aN tN ac (Nat.mul mult 507000)
-            cont aP aN tP tN gp (Nat.add gn (Nat.mul mult 724000000000))
-          else false
-        else if Nat.beq kind 12 then
-          if Nat.beq k 3 then
-            let c180 := Nat.mul mult 180000
-            let c125 := Nat.mul mult 125000
-            let (aP, tP) := azAddSlot aP tP fi (Nat.mul mult azSC)
-            let (aN, tN) := azAddSlot aN tN (Nat.add m.yBase v) c180
-            let (aN, tN) := azAddSlot aN tN (Nat.add m.yBase vn) c180
-            let (aN, tN) := azAddSlot aN tN (Nat.add m.yBase vp) c180
-            let (aN, tN) := azAddSlot aN tN e1 c125
-            let (aN, tN) := azAddSlot aN tN e2 c125
-            cont aP aN tP tN gp (Nat.add gn (Nat.mul mult 1581000000000))
-          else false
-        else if Nat.beq kind 13 then
-          if Nat.beq k 3 then
-            let c3639 := Nat.mul mult 363900
-            let (aP, tP) := azAddSlot aP tP rc (Nat.mul mult azSC)
-            let (aP, tP) := azAddSlot aP tP (Nat.add m.yBase vn) c3639
-            let (aP, tP) := azAddSlot aP tP (Nat.add m.yBase vp) c3639
-            let (aP, tP) := azAddSlot aP tP e1 c3639
-            let (aP, tP) := azAddSlot aP tP e2 c3639
-            let (aN, tN) := azAddSlot aN tN (Nat.add m.yBase v) (Nat.mul mult 600000)
-            cont aP aN tP tN (Nat.add gp (Nat.mul mult 2942000000000)) gn
-          else false
-        else if Nat.beq kind 14 then
-          let clo := if Nat.beq k 3 then 287515 else 388079
-          let rhs := if Nat.beq k 3 then 575030000000 else 776158000000
-          let (aP, tP) := azAddSlot aP tP rc (Nat.mul mult azSC)
-          let (aN, tN) := azAddSlot aN tN ac (Nat.mul mult azSC)
-          let (aN, tN) := azAddSlot aN tN (Nat.add m.yBase v) (Nat.mul mult clo)
-          cont aP aN tP tN gp (Nat.add gn (Nat.mul mult rhs))
-        else if Nat.beq kind 15 then
-          let chi := if Nat.beq k 3 then 638816 else 1060169
-          let rhs := if Nat.beq k 3 then 1277632000000 else 2120338000000
-          let (aN, tN) := azAddSlot aN tN rc (Nat.mul mult azSC)
-          let (aP, tP) := azAddSlot aP tP ac (Nat.mul mult azSC)
-          let (aP, tP) := azAddSlot aP tP (Nat.add m.yBase v) (Nat.mul mult chi)
-          cont aP aN tP tN (Nat.add gp (Nat.mul mult rhs)) gn
-        else if Nat.beq kind 16 then
-          if Nat.beq k 4 then
-            let (aP, tP) := azAddSlot aP tP fi (Nat.mul mult azSC)
-            let (aP, tP) := azAddSlot aP tP ac (Nat.mul mult 757300)
-            cont aP aN tP tN (Nat.add gp (Nat.mul mult 1433000000000)) gn
-          else false
-        else if Nat.beq kind 17 then
-          if Nat.beq k 4 then
-            let (aP, tP) := azAddSlot aP tP fi (Nat.mul mult azSC)
-            let (aN, tN) := azAddSlot aN tN ac (Nat.mul mult 453000)
-            cont aP aN tP tN gp (Nat.add gn (Nat.mul mult 777000000000))
-          else false
-        else
-          if Nat.blt 3 k then
-            let c402 := Nat.mul mult 402000
-            let (aP, tP) := azAddSlot aP tP ac (Nat.mul mult azSC)
-            let (aP, tP) := azAddSlot aP tP (Nat.add m.yBase vn) c402
-            let (aP, tP) := azAddSlot aP tP (Nat.add m.yBase vp) c402
-            let (aP, tP) := azAddSlot aP tP e1 c402
-            let (aP, tP) := azAddSlot aP tP e2 c402
-            let (aN, tN) := azAddSlot aN tN (Nat.add m.yBase v) (Nat.mul mult 315000)
-            cont aP aN tP tN (Nat.add gp (Nat.mul mult 4215000000000)) gn
-          else false
+        azApplyFaceRow m kind k fi j off v vn vp mult aP aN tP tN gp gn cont
       else false
   else if Nat.beq kind 19 then
     match azGetOpt P.holes arg with

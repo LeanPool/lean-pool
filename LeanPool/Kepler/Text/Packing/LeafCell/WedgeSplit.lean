@@ -29,7 +29,7 @@ Flyspeck source: `packing/leaf_cell.hl` (lines 1529–2177) and `Collect_geom2`.
 section
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical ComplexConjugate
+open Kepler.Geom Set ComplexConjugate
 
 noncomputable section
 
@@ -220,12 +220,12 @@ private theorem pa18_vol4_hull_pos {a b c d : V3}
       (w := ![1 - (b0.equivFun t 0 + b0.equivFun t 1 + b0.equivFun t 2),
         b0.equivFun t 0, b0.equivFun t 1, b0.equivFun t 2]) (z := ![a, b, c, d]) ?_ ?_ ?_ ?_
     · intro i; fin_cases i
-      · show 0 ≤ 1 - (b0.equivFun t 0 + b0.equivFun t 1 + b0.equivFun t 2); linarith
+      · change 0 ≤ 1 - (b0.equivFun t 0 + b0.equivFun t 1 + b0.equivFun t 2); linarith
       · exact hnn 0
       · exact hnn 1
       · exact hnn 2
     · rw [Fin.sum_univ_four]
-      show (1 - (b0.equivFun t 0 + b0.equivFun t 1 + b0.equivFun t 2)) +
+      change (1 - (b0.equivFun t 0 + b0.equivFun t 1 + b0.equivFun t 2)) +
         b0.equivFun t 0 + b0.equivFun t 1 + b0.equivFun t 2 = 1; ring
     · intro i; fin_cases i <;> simp
     · change _ = a + f t
@@ -250,7 +250,8 @@ private theorem pa18_ncol3_affDep {a b c : V3} (h : ¬Collinear3 a b c) :
     ¬affineDependent ({a, b, c} : Set V3) := by
   have hdim := NOT_COLLINEAR_AFF_DIM2 a b c h
   have hfin : Module.finrank ℝ (vectorSpan ℝ ({a, b, c} : Set V3)) = 2 := by
-    simp [affDim] at hdim; exact_mod_cast hdim
+    rw [affDim_of_nonempty (⟨a, by simp⟩ : ({a, b, c} : Set V3).Nonempty)] at hdim
+    exact_mod_cast hdim
   have hcard : Nat.card ({a, b, c} : Set V3) = 3 := by
     change ({a, b, c} : Set V3).ncard = 3
     rw [Set.ncard_insert_of_notMem (by simp [ne₁₂_of_not_collinear h, ne₁₃_of_not_collinear h]),
@@ -423,8 +424,8 @@ theorem CONVEX_R3_INTER (a b c p q : V3) (hnc : ¬Coplanar ({a, b, c, p} : Set V
   obtain ⟨t1, t2, t3, t4, ht4, hsum4, hpoint⟩ := hq
   set D := 4 + 3 * |t1| + 3 * |t2| + 3 * |t3|
   have hDpos : 0 < D := by positivity
-  have hs1 : 1 / D ≤ 1 := (div_le_one hDpos).2 (by linarith [abs_nonneg t1, abs_nonneg t2,
-    abs_nonneg t3])
+  have hs1 : 1 / D ≤ 1 := (div_le_one hDpos).2 (by
+    linarith [abs_nonneg t1, abs_nonneg t2, abs_nonneg t3])
   have hw : ∀ t : ℝ, 3 * |t| ≤ D - 1 → 0 ≤ (1 - 1 / D) / 3 + 1 / D * t := fun t ht => by
     field_simp; linarith [neg_abs_le t]
   have hw1 := hw t1 (by linarith [abs_nonneg t2, abs_nonneg t3])
@@ -471,7 +472,7 @@ theorem MCELL_CONVEX {V : Set V3} {vl : List V3} {k : ℕ} (hs : saturated V)
   match k with
   | 2 => exact MCELL2_CONVEX hs hp hb
   | 3 =>
-    show Convex ℝ (mcell3 V vl)
+    change Convex ℝ (mcell3 V vl)
     unfold mcell3; split_ifs
     · exact convex_convexHull ℝ _
     · exact convex_empty
@@ -492,7 +493,8 @@ theorem CHI_MSB_AFF_GT_0 (a b c q q' : V3)
     rwa [show ({a, q, b, c} : Set V3) = {a, b, c, q} from by ext; simp; tauto]
   have hli := pa18_vol4_linInd hnc'
   have hspan : Submodule.span ℝ (Set.range ![q - a, b - a, c - a]) = ⊤ :=
-    Submodule.eq_top_of_finrank_eq (by rw [finrank_span_eq_card hli, finrank_euclideanSpace_fin];
+    Submodule.eq_top_of_finrank_eq (by
+      rw [finrank_span_eq_card hli, finrank_euclideanSpace_fin]
       simp)
   obtain ⟨f, hf⟩ := (Submodule.mem_span_range_iff_exists_fun (R := ℝ)).1
     (hspan.symm ▸ Submodule.mem_top : q' - a ∈ _)
@@ -574,7 +576,7 @@ Flyspeck source: `packing/leaf_cell.hl` (lines 2178–3103).
 
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical ComplexConjugate
+open Kepler.Geom Set ComplexConjugate
 
 noncomputable section
 
@@ -1169,7 +1171,7 @@ splitting (`WEDGE_GE_SPLIT`), open-segment midpoint and affine-wedge inclusions
 
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical
+open Kepler.Geom Set
 
 noncomputable section
 
@@ -1379,12 +1381,14 @@ theorem BDXKHTW_PREP_LEMMA {V : Set V3} {X : Set V3} {u0 u1 v1 v2 : V3}
   have hxX' : x ∈ (X \ s) \ wedgeGe u0 u1 v1 v2 := ⟨⟨hx.1, hxs⟩, hx.2⟩
   have hkey : ∀ z ∈ X, Collinear3 z u0 u1 → z ∈ s := fun z _ hcol => by
     have hcolz : Collinear3 u0 u1 z := by
-      show Collinear ℝ ({u0, u1, z} : Set V3)
+      change Collinear ℝ ({u0, u1, z} : Set V3)
       rwa [show ({u0, u1, z} : Set V3) = {z, u0, u1} from by ext w; simp; tauto]
     have haz0 : azim u0 u1 v1 z = 0 := by simp only [azim, hcolz, or_true, ↓reduceIte]
     exact Or.inl ((pa18_azim_zero_affGe hn1).1 haz0)
-  have hXsub : X ⊆ (X \ s) ∪ s := fun z hz => by by_cases hzs : z ∈ s <;> [exact Or.inr hzs; exact
-    Or.inl ⟨hz, hzs⟩]
+  have hXsub : X ⊆ (X \ s) ∪ s := fun z hz => by
+    by_cases hzs : z ∈ s
+    · exact Or.inr hzs
+    · exact Or.inl ⟨hz, hzs⟩
   have hsub : (X \ s) ⊆ ((X \ s) ∩ wedge u0 u1 v1 v2) ∪
       ((X \ s) \ wedgeGe u0 u1 v1 v2) ∪ ({u0, u1} : Set V3) := fun z hz => by
     by_cases hzw : z ∈ wedge u0 u1 v1 v2
@@ -1460,8 +1464,8 @@ theorem AFF_INTER_IMP_COPLANAR (a b c d : V3)
   have hfr2 : Module.finrank ℝ (Submodule.span ℝ ({b - a, d - c} : Set V3)) ≤ 2 := by
     have hle := finrank_span_finset_le_card (R := ℝ) ({b - a, d - c} : Finset V3)
     unfold Set.finrank at hle
-    rw [show (({b - a, d - c} : Finset V3) : Set V3) = ({b - a, d - c} : Set V3) from by simp] at
-      hle
+    have hcoe : (({b - a, d - c} : Finset V3) : Set V3) = {b - a, d - c} := by simp
+    rw [hcoe] at hle
     exact hle.trans (Finset.card_insert_le _ _ |>.trans (by simp))
   exact_mod_cast (Submodule.finrank_mono hkey).trans hfr2
 

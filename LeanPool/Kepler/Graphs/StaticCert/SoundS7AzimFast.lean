@@ -1106,7 +1106,7 @@ private theorem azOpen_k9_18_eq (P : PeelState) (m : AzMeta) (kind arg mult aP a
     dsimp only
     cases Nat.blt (Nat.land arg 7) (listLenAux f 0)
     · rfl
-    · simp only [↓reduceIte, azAddSlot, azSC]
+    · simp only [↓reduceIte, azApplyFaceRow, azAddSlot, azSC]
       have hkc : kind = 9 ∨ kind = 10 ∨ kind = 11 ∨ kind = 12 ∨ kind = 13 ∨
           kind = 14 ∨ kind = 15 ∨ kind = 16 ∨ kind = 17 ∨ kind = 18 := by omega
       rcases hkc with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
@@ -1619,7 +1619,8 @@ private theorem az_k9_15_eq (P : PeelState) (m : AzMeta) (fFn : Nat → Nat) (fT
       have hring := azFaceEntry_ring (P.finals[fi]'hlt) ((P.finals.take fi).map List.length).sum (Nat.land arg 7) hlen.1 hlen.2.1 hlen.2.2.1 hlen.2.2.2 hjlt
       have hv_eq := azFaceEntry_v (P.finals[fi]'hlt) ((P.finals.take fi).map List.length).sum (Nat.land arg 7) hlen.1 hlen.2.1 hlen.2.2.1 hlen.2.2.2 hjlt
       dsimp only at hring; simp only [List.map_take] at hring hv_eq ⊢
-      simp only [↓reduceIte, azAddSlot, azSC, az_shl_add_mul3, az_shl_add_mul, az_eIdx64_eq]
+      simp only [↓reduceIte, azApplyFaceRow, azAddSlot, azSC, az_shl_add_mul3, az_shl_add_mul,
+        az_eIdx64_eq]
       rcases hkc with rfl | rfl | rfl | rfl | rfl | rfl | rfl
       · simp only [Nat.beq_refl, ↓reduceIte]; cases Nat.beq (P.finals[fi]'hlt).length 3 <;> simp [← Nat.mul_add, Nat.add_assoc]
       · simp only [Nat.beq_refl, hne 10 9 (by omega), hne 10 14 (by omega), hne 10 12 (by omega), hne 10 13 (by omega), hne 10 15 (by omega), Bool.false_eq_true, ↓reduceIte]; cases Nat.beq (P.finals[fi]'hlt).length 3 <;> rfl
@@ -1663,7 +1664,8 @@ private theorem az_k16_18_eq (P : PeelState) (m : AzMeta) (fFn : Nat → Nat) (f
     · have hjlt : j < (P.finals[fi]'hlt).length := Nat.blt_eq.mp hj
       have hring := azFaceEntry_ring (P.finals[fi]'hlt) ((P.finals.take fi).map List.length).sum (Nat.land arg 7) hlen.1 hlen.2.1 hlen.2.2.1 hlen.2.2.2 hjlt
       dsimp only at hring; simp only [List.map_take] at hring ⊢
-      simp only [↓reduceIte, azAddSlot, azSC, az_shl_add_mul3, az_shl_add_mul, az_eIdx64_eq]
+      simp only [↓reduceIte, azApplyFaceRow, azAddSlot, azSC, az_shl_add_mul3, az_shl_add_mul,
+        az_eIdx64_eq]
       rcases hkc with rfl | rfl | rfl
       · simp only [Nat.beq_refl, hne 16 9 (by omega), hne 16 10 (by omega), hne 16 11 (by omega), hne 16 12 (by omega), hne 16 13 (by omega), hne 16 14 (by omega), hne 16 15 (by omega), Bool.false_eq_true, ↓reduceIte]
         cases Nat.beq (P.finals[fi]'hlt).length 4; · rfl

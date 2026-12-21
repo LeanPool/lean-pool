@@ -17,7 +17,7 @@ section
 
 namespace Kepler.Text.CountSpheres
 
-open Kepler.Geom Kepler.Text Kepler.Text.Fan.GaussBonnet Set Classical
+open Kepler.Geom Kepler.Text Kepler.Text.Fan.GaussBonnet Set
 open scoped BigOperators
 
 /-! ## Section 1: Polar Polytope Setup & Compactness -/
@@ -359,8 +359,8 @@ lemma active_card_ge_three {p : V3} (hp : p ∈ C.verts) : 3 ≤ (C.active p).ca
     intro z hz
     exact C.extreme_active_ker hp fun w hw => congrFun (LinearMap.mem_ker.mp hz) ⟨w, hw⟩
   have hrank := LinearMap.finrank_le_finrank_of_injective hinj
-  simp [Fintype.card_coe] at hrank
-  exact hrank
+  simpa only [finrank_euclideanSpace_fin, Module.finrank_fintype_fun_eq_card,
+    Fintype.card_coe] using hrank
 
 lemma verts_finite : C.verts.Finite := by
   have hinj : Set.InjOn C.active C.verts := by
@@ -451,7 +451,7 @@ section
 
 namespace Kepler.Text.CountSpheres
 
-open Kepler.Geom Kepler.Text Kepler.Text.Fan.GaussBonnet Set Classical
+open Kepler.Geom Kepler.Text Kepler.Text.Fan.GaussBonnet Set
 open scoped BigOperators
 
 namespace CapConfig

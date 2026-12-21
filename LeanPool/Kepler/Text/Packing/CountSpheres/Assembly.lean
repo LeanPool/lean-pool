@@ -17,7 +17,7 @@ section
 
 namespace Kepler.Text.CountSpheres
 
-open Kepler.Geom Kepler.Text Kepler.Text.Fan.GaussBonnet Set Classical
+open Kepler.Geom Kepler.Text Kepler.Text.Fan.GaussBonnet Set
 open scoped BigOperators
 
 namespace CapConfig
@@ -644,15 +644,16 @@ lemma wedge_eq (i : ℕ) :
     have hc1 : 0 < cross2 dnext dz := by
       have hge := S.hedge_nonneg i (S.p i + ε • z) hmem_face
       change 0 ≤ cross2 dnext (S.Φ (S.p i + ε • z) - S.Φ (S.p i)) at hge
-      rw [hΦ_eps, show cross2 dnext ((ε : ℂ) * dz) = ε * cross2 dnext dz by simp [cross2]; ring] at
-        hge
+      have hscale : cross2 dnext ((ε : ℂ) * dz) = ε * cross2 dnext dz := by
+        simp [cross2]
+        ring
+      rw [hΦ_eps, hscale] at hge
       refine lt_of_le_of_ne (nonneg_of_mul_nonneg_right hge hε) (Ne.symm fun h0 => ?_)
       have hd_ne : dnext ≠ 0 := fun hd => S.p_ne_next i (by
         rw [← S.Ψ_Φ (S.hmem (i + 1)).1.2, ← S.Ψ_Φ (S.hmem i).1.2, sub_eq_zero.mp hd])
       exact S.cross2_ray_off_edge (j := i) hmem_face hε_strict hd_ne
         (by change cross2 dnext (S.Φ (S.p i + ε • z) - S.Φ (S.p i)) = 0
-            rw [hΦ_eps, show cross2 dnext ((ε : ℂ) * dz) = ε * cross2 dnext dz by simp [cross2];
-              ring, h0, mul_zero])
+            rw [hΦ_eps, hscale, h0, mul_zero])
     have hc2 : 0 < cross2 dz dprev := by
       have hp_eq := S.p_prev_succ i
       have hge := S.hedge_nonneg (i + S.k - 1) (S.p i + ε • z) hmem_face
@@ -860,8 +861,9 @@ lemma notcop_full (i : ℕ) : ¬ Coplanar ({0, S.p i, S.p (i + S.k - 1), S.p (i 
         (S.Φ (S.p (i + S.k - 1)) - S.Φ (S.p i))) := by
     rw [S.triple_eq (S.hmem i).1.2 (S.hmem (i + S.k - 1)).1.2 (S.hmem (i + 1)).1.2]
     simp only [cross2]; ring
-  exact not_coplanar_of_triple_ne_zero (by rw [htri]; linarith [mul_pos (C.cos_pos S.hv)
-    (S.corner_pos i)])
+  exact not_coplanar_of_triple_ne_zero (by
+    rw [htri]
+    linarith [mul_pos (C.cos_pos S.hv) (S.corner_pos i)])
 
 end FaceSetup
 
@@ -885,7 +887,7 @@ section
 
 namespace Kepler.Text.CountSpheres
 
-open Kepler.Geom Kepler.Text Kepler.Text.Fan.GaussBonnet MeasureTheory Set Classical
+open Kepler.Geom Kepler.Text Kepler.Text.Fan.GaussBonnet MeasureTheory Set
 open scoped BigOperators
 
 namespace CapConfig
@@ -1193,6 +1195,7 @@ lemma sol_openCone_eq_girard (C : CapConfig) {v : V3} (hv : v ∈ C.V) (fp : C.F
 
 /-! ## Section 3: Vertex Angle Sum = `2π` & Euler Degree Bound `∑ k ≤ 6|V| - 12` -/
 
+open Classical in
 noncomputable def cornerAngle (C : CapConfig) (FP : ∀ v ∈ C.V, C.FacePoly v) (v p : V3) : ℝ :=
   if hv : v ∈ C.V then
     if hp : p ∈ C.faceVerts v then
@@ -1207,7 +1210,8 @@ noncomputable def cornerAngle (C : CapConfig) (FP : ∀ v ∈ C.V, C.FacePoly v)
 lemma vertex_angle_sum_two_pi (C : CapConfig)
     (FP : ∀ v ∈ C.V, C.FacePoly v) {p : V3} (hp : p ∈ C.verts) :
     ∑ v ∈ C.active p, C.cornerAngle FP v p = 2 * Real.pi := by
-  have hAne : (C.active p).Nonempty := Finset.card_pos.mp (by have := C.active_card_ge_three hp;
+  have hAne : (C.active p).Nonempty := Finset.card_pos.mp (by
+    have := C.active_card_ge_three hp
     omega)
   have hsum_vol : ∑ v ∈ C.active p, volume.real (Metric.ball (0 : V3) 1 ∩ C.maxCone (C.active p) v)
     =
@@ -1450,7 +1454,7 @@ section
 
 namespace Kepler.Text
 
-open Kepler.Geom Kepler.Text.CountSpheres Classical
+open Kepler.Geom Kepler.Text.CountSpheres
 open scoped BigOperators
 
 private lemma not_localAnnulus_to_lfun_sum {V : Set V3} (hfin : V.Finite)
@@ -1501,8 +1505,8 @@ theorem DLWCHEM_full (V : Set V3) (hP : Packing V) (hpa : packIneqDefAP22)
       Real.cos (θ v) = ‖v‖ / 2 * sqrt3 / 4 + Real.sqrt (1 - (‖v‖ / 2 / 2) ^ 2) / 2 := by
     intro v hv
     have hvn := (ckq_in_ball_annulus v).mp (hV'a (hV'fin.mem_toFinset.mp hv))
-    have h1 := cs_cosg (‖v‖ / 2) ⟨by linarith [hvn.1], by linarith [hvn.2.1, show (2 : ℝ) * h0 =
-      2.52 by norm_num [h0]]⟩
+    have hh0 : (2 : ℝ) * h0 = 2.52 := by norm_num [h0]
+    have h1 := cs_cosg (‖v‖ / 2) ⟨by linarith [hvn.1], by linarith [hvn.2.1, hh0]⟩
     simpa only [θ, show ‖v‖ / 2 / 2 = ‖v‖ / 4 by ring] using h1
   have hasum' : ∑ v ∈ Vfin, max 0 (regularSphericalPolygonAreaP22
       (‖v‖ / 2 * sqrt3 / 4 + Real.sqrt (1 - (‖v‖ / 2 / 2) ^ 2) / 2) (k v)) ≤ 4 * Real.pi := by
@@ -1573,8 +1577,8 @@ theorem XULJEPR_full (V : Set V3) (hP : Packing V) (hV : V ⊆ ballAnnulus)
     · simp only [ite_eq_left hvv0]
     · simp only [ite_eq_right hvv0]
       have hvn := (ckq_in_ball_annulus v).mp (hV'a (hV'fin.mem_toFinset.mp hv))
-      have h1 := cs_cosg (‖v‖ / 2) ⟨by linarith [hvn.1], by linarith [hvn.2.1, show (2 : ℝ) * h0 =
-        2.52 by norm_num [h0]]⟩
+      have hh0 : (2 : ℝ) * h0 = 2.52 := by norm_num [h0]
+      have h1 := cs_cosg (‖v‖ / 2) ⟨by linarith [hvn.1], by linarith [hvn.2.1, hh0]⟩
       simpa only [show ‖v‖ / 2 / 2 = ‖v‖ / 4 by ring] using h1
   have hasum' : ∑ v ∈ Vfin, max 0 (regularSphericalPolygonAreaP22
       (if v = v0 then Real.cos 0.797

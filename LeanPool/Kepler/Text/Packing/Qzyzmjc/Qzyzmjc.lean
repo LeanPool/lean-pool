@@ -31,7 +31,7 @@ HOL provenance: `packing/QZYZMJC.hl`.
 section
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 
 /-! ## Private support chain (QZYZMJC.hl:43-496) -/
 
@@ -315,7 +315,7 @@ private theorem mcellSetNotEmpty (V : Set V3) (v : V3) (hs : saturated V)
           exact ⟨ul, ⟨hb, htr⟩, hxr, hxb⟩
         · rintro ⟨ul, ⟨hb, htr⟩, hxr, hxb⟩
           exact ⟨(GLTVHUM V v x ⟨hp, hs⟩ hv).mpr ⟨ul, hb, hxr, htr⟩, hxb⟩
-      show volume (voronoiClosed V v ∩ Metric.ball v (Real.sqrt 2)) = 0
+      change volume (voronoiClosed V v ∩ Metric.ball v (Real.sqrt 2)) = 0
       rw [heq, MeasureTheory.measure_biUnion_null_iff hcore.countable]
       rintro ul ⟨hb, htr⟩
       exact hnullR ul hb htr
@@ -350,7 +350,6 @@ private theorem mcellSetNotEmpty (V : Set V3) (v : V3) (hs : saturated V)
       rw [hL]
       have h0mem : v ∈ ((truncateSimplex 0 ul).toFinset : Set V3) := by rw [htr]; simp
       exact TRUNCATE_SIMPLEX_SUBSET ul (i - 1) 0 (by omega) (by omega) h0mem
-
     exact Set.nonempty_iff_ne_empty.mp ⟨mcell i V ul, hcellset, hnull, hv1⟩
 
 /-! ## QZYZMJC (QZYZMJC.hl:36-39, 503-1108) -/
@@ -378,6 +377,7 @@ private theorem p16q_setSumCongr {α : Type*} {s : Set α} {f g : α → ℝ}
 private theorem p16q_setSum_superset_eq {α : Type*} {s t : Set α} (hs : s.Finite)
     (ht : t.Finite) (hsub : s ⊆ t) (f : α → ℝ)
     (hz : ∀ a ∈ t, a ∉ s → f a = 0) : setSum s f = setSum t f := by
+  classical
   have hsplit : ∑ x ∈ ht.toFinset \ hs.toFinset, f x + ∑ x ∈ hs.toFinset, f x
       = ∑ x ∈ ht.toFinset, f x := Finset.sum_sdiff
       fun a ha => ht.mem_toFinset.mpr (hsub (hs.mem_toFinset.mp ha))
@@ -394,7 +394,7 @@ private theorem p16q_setSum_lmull {α : Type*} {s : Set α} (hs : s.Finite) (c :
   simp only [setSum, hs, ↓reduceDIte, Finset.mul_sum]
 
 /-- The `volume.real` form of the a.e.-disjoint finite union identity. -/
-private theorem p16q_vol_biUnion_finset_real {ι : Type} [DecidableEq ι] (s : Finset ι)
+private theorem p16q_vol_biUnion_finset_real {ι : Type} (s : Finset ι)
     (f : ι → Set V3) (hm : ∀ i ∈ s, MeasurableSet (f i))
     (hpair : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → volume (f i ∩ f j) = 0)
     (htop : ∀ i ∈ s, volume (f i) ≠ ⊤) :
@@ -402,7 +402,7 @@ private theorem p16q_vol_biUnion_finset_real {ι : Type} [DecidableEq ι] (s : F
   have hd : Set.Pairwise (↑s) (Function.onFun (AEDisjoint volume) f) :=
     fun i hi j hj hij => hpair i hi j hj hij
   have hm' : ∀ i ∈ s, NullMeasurableSet (f i) volume := fun i hi => (hm i hi).nullMeasurableSet
-  show (volume (⋃ i ∈ s, f i)).toReal = ∑ i ∈ s, (volume (f i)).toReal
+  change (volume (⋃ i ∈ s, f i)).toReal = ∑ i ∈ s, (volume (f i)).toReal
   rw [MeasureTheory.measure_biUnion_finset₀ hd hm', ENNReal.toReal_sum htop]
 
 /-- A ball has finite volume (localized copy of the later
@@ -412,6 +412,44 @@ private theorem p16q_ball_lt_top {c : V3} {q : ℝ} :
   rw [EuclideanSpace.volume_ball_fin_three]
   exact ENNReal.mul_lt_top (ENNReal.pow_lt_top ENNReal.ofReal_lt_top)
     ENNReal.ofReal_lt_top
+
+private theorem cellsContainingFinite (V : Set V3) (v : V3)
+    (hs : saturated V) (hp : Packing V) :
+    {X : Set V3 | X ∈ mcellSet V ∧ v ∈ V ∩ X}.Finite := by
+  classical
+  have hs4 : (V ∩ Metric.ball v 4).Finite := KIUMVTC v 4 V hp
+  have hlistfin := p16q_finite_lists4 hs4
+  have hI4 : ({i : ℕ | i ≤ 4} : Set ℕ).Finite := Set.finite_Iic 4
+  have hpairs : ({p : ℕ × List V3 |
+      p.1 ≤ 4 ∧ barV V 3 p.2 ∧ v ∈ V ∩ mcell p.1 V p.2} : Set (ℕ × List V3)).Finite := by
+    refine Set.Finite.subset (hI4.prod hlistfin) ?_
+    rintro ⟨i, ul⟩ hp
+    simp only [Set.mem_ofPred_eq] at hp
+    obtain ⟨hi4, hb, hvcell⟩ := hp
+    have hlen4 : ul.length = 4 := hb.1
+    obtain ⟨u0, u1, u2, u3, hul⟩ := BARV_3_EXPLICIT V ul hb
+    have hvsl : v ∈ (ul.toFinset : Set V3) := by
+      rcases Nat.eq_zero_or_pos i with hi0 | hi1
+      · subst hi0
+        rw [LEPJBDJ_0 V ul hs hp hb] at hvcell
+        exact absurd hvcell (Set.notMem_empty v)
+      · rw [LEPJBDJ V ul i hs hp hb hi1 (by omega)
+          (Set.nonempty_iff_ne_empty.mp (Set.nonempty_of_mem hvcell.2))] at hvcell
+        exact (SET_OF_LIST_TRUNCATE_SIMPLEX_SUBSET ul (i - 1) (by omega)) hvcell
+    have hV := BARV_SUBSET V 3 ul hb
+    have hB := barV3ImpFinite2 hp hs hb hvsl
+    subst hul
+    exact ⟨hi4, u0, ⟨hV (by simp), hB (by simp)⟩,
+      u1, ⟨hV (by simp), hB (by simp)⟩,
+      u2, ⟨hV (by simp), hB (by simp)⟩,
+      u3, ⟨hV (by simp), hB (by simp)⟩, rfl⟩
+  refine Set.Finite.subset
+    (Set.Finite.image (fun p : ℕ × List V3 => mcell p.1 V p.2) hpairs) ?_
+  rintro X ⟨hm, hvX⟩
+  have hm' := hm
+  rw [mcellSet2 V] at hm'
+  obtain ⟨i, ul, rfl, hb, hi4⟩ := hm'
+  exact ⟨(i, ul), ⟨hi4, hb, hvX⟩, rfl⟩
 
 /-- DISCHARGED — HOL `QZYZMJC` (QZYZMJC.hl:503-1108, concl `QZYZMJC1_concl`
 HL:36-39): the solid angles of the non-null Marchal cells around a packing
@@ -433,12 +471,6 @@ radiality radius `f t` per cell, and the uniform small radius `r' ≤ f t`
 `ball v r' ⊆ voronoiClosed V v ⊆ ⋃ F` (`GLTVHUM` + `SLTSTLO1` + `LEPJBDJ`,
 the `mcell 0` branch killed by `hdV ul = v` and `r' < 1 < √2`) makes the
 union-meet-ball equal the ball, giving `(3/r'^3) * (4π/3 * r'^3) = 4π`.
-
-Consumed sorried-in-tree giants (existing cone members, no new sources):
-`URRPHBZ2`, `SLTSTLO1` (PackingAuto13), `LEPJBDJ`/`LEPJBDJ_0` internals
-(PackingAuto11), `AJRIPQN` internals (PackingAuto17), `VORONOI_LIST_3_
-SINGLETON_EXPLICIT` shim (PackingAuto12, via `mcellSetNotEmpty`'s port) —
-same flow the discharged `KIZHLTL1`/`KIZHLTL2`/`KIZHLTL4` already consume.
 
 DISCHARGES: PackingAuto2.QZYZMJC_concl (PackingAuto2.lean:803). -/
 theorem QZYZMJC : ∀ (V : Set V3) (v : V3), saturated V → Packing V → v ∈ V →
@@ -468,41 +500,7 @@ theorem QZYZMJC : ∀ (V : Set V3) (v : V3), saturated V → Packing V → v ∈
       rw [HDTFNFZ (V := V) (v := v) hs hp hb rflX hnn]
       exact ⟨hm, hmem⟩
   rw [hAS]
-  -- Step B: the ambient finite family F of cells containing v
-  have hFfin : {X : Set V3 | X ∈ mcellSet V ∧ v ∈ V ∩ X}.Finite := by
-    have hs4 : (V ∩ Metric.ball v 4).Finite := KIUMVTC v 4 V hp
-    have hlistfin := p16q_finite_lists4 hs4
-    have hI4 : ({i : ℕ | i ≤ 4} : Set ℕ).Finite := Set.finite_Iic 4
-    have hpairs : ({p : ℕ × List V3 |
-        p.1 ≤ 4 ∧ barV V 3 p.2 ∧ v ∈ V ∩ mcell p.1 V p.2} : Set (ℕ × List V3)).Finite := by
-      refine Set.Finite.subset (hI4.prod hlistfin) ?_
-      rintro ⟨i, ul⟩ hp
-      simp only [Set.mem_ofPred_eq] at hp
-      obtain ⟨hi4, hb, hvcell⟩ := hp
-      have hlen4 : ul.length = 4 := hb.1
-      obtain ⟨u0, u1, u2, u3, hul⟩ := BARV_3_EXPLICIT V ul hb
-      have hvsl : v ∈ (ul.toFinset : Set V3) := by
-        rcases Nat.eq_zero_or_pos i with hi0 | hi1
-        · subst hi0
-          rw [LEPJBDJ_0 V ul hs hp hb] at hvcell
-          exact absurd hvcell (Set.notMem_empty v)
-        · rw [LEPJBDJ V ul i hs hp hb hi1 (by omega)
-            (Set.nonempty_iff_ne_empty.mp (Set.nonempty_of_mem hvcell.2))] at hvcell
-          exact (SET_OF_LIST_TRUNCATE_SIMPLEX_SUBSET ul (i - 1) (by omega)) hvcell
-      have hV := BARV_SUBSET V 3 ul hb
-      have hB := barV3ImpFinite2 hp hs hb hvsl
-      subst hul
-      exact ⟨hi4, u0, ⟨hV (by simp), hB (by simp)⟩,
-        u1, ⟨hV (by simp), hB (by simp)⟩,
-        u2, ⟨hV (by simp), hB (by simp)⟩,
-        u3, ⟨hV (by simp), hB (by simp)⟩, rfl⟩
-    refine Set.Finite.subset
-      (Set.Finite.image (fun p : ℕ × List V3 => mcell p.1 V p.2) hpairs) ?_
-    rintro X ⟨hm, hvX⟩
-    have hm' := hm
-    rw [mcellSet2 V] at hm'
-    obtain ⟨i, ul, rfl, hb, hi4⟩ := hm'
-    exact ⟨(i, ul), ⟨hi4, hb, hvX⟩, rfl⟩
+  have hFfin := cellsContainingFinite V v hs hp
   have hSfin : {X : Set V3 | X ∈ mcellSet V ∧ ¬nullSet X ∧ v ∈ V ∩ X}.Finite :=
     hFfin.subset (fun X hX => ⟨hX.1, hX.2.2⟩)
   -- Step C: SKOLEM choice of a radiality radius per cell (URRPHBZ2)
@@ -692,7 +690,7 @@ HOL provenance: `packing/KIZHLTL.hl`.
 
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 
 /-! ## Open Voronoi Cell Kit -/
 
@@ -808,26 +806,14 @@ private theorem p16_measure_voronoi_closed_open (V : Set V3) (v : V3)
 
 /-! ## a.e.-disjoint finite unions & hyperplane nullity -/
 
-private theorem p16_ae_biUnion {ι : Type} [DecidableEq ι] (s : Finset ι) (f : ι → Set V3)
+private theorem p16_ae_biUnion {ι : Type} (s : Finset ι) (f : ι → Set V3)
     (hm : ∀ i ∈ s, MeasurableSet (f i))
     (hpair : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → volume (f i ∩ f j) = 0) :
     volume (⋃ i ∈ s, f i) = ∑ i ∈ s, volume (f i) := by
-  induction s using Finset.induction_on with
-  | empty => simp
-  | insert i s hi ih =>
-    have hms : MeasurableSet (⋃ j ∈ s, f j) :=
-      MeasurableSet.biUnion s.countable_toSet fun j hj => hm j (Finset.mem_insert_of_mem hj)
-    have hnull : volume (f i ∩ ⋃ j ∈ s, f j) = 0 := by
-      rw [Set.inter_iUnion₂, show (⋃ j ∈ s, f i ∩ f j) = ⋃ j ∈ (s : Set ι), (f i ∩ f j) from rfl,
-        measure_biUnion_null_iff s.countable_toSet]
-      exact fun j hj => hpair i (Finset.mem_insert_self _ _) j (Finset.mem_insert_of_mem hj)
-        (fun hc => hi (hc ▸ hj))
-    have hadd := measure_union_add_inter (μ := volume) (f i) hms
-    rw [hnull, add_zero] at hadd
-    rw [Finset.set_biUnion_insert, Finset.sum_insert hi, hadd,
-      ih (fun j hj => hm j (Finset.mem_insert_of_mem hj))
-        (fun j hj k hk hjk => hpair j (Finset.mem_insert_of_mem hj) k
-          (Finset.mem_insert_of_mem hk) hjk)]
+  have hd : Set.Pairwise (↑s) (Function.onFun (AEDisjoint volume) f) :=
+    fun i hi j hj hij => hpair i hi j hj hij
+  exact MeasureTheory.measure_biUnion_finset₀ hd (fun i hi => (hm i hi).nullMeasurableSet)
+
 
 private theorem p16_measure_setSum_image {α : Type} {S : Set α} (hS : S.Finite) (g : α → Set V3)
     (hm : ∀ t ∈ S, MeasurableSet (g t))
@@ -1183,6 +1169,7 @@ private theorem p16_epsilon_pair {e : Set V3} (h : ∃ p : V3 × V3, e = {p.1, p
       (Classical.epsilon fun w : V3 × V3 => e = {w.1, w.2}).2} = e :=
   (Classical.epsilon_spec_aux inferInstance (fun w : V3 × V3 => e = {w.1, w.2}) h).symm
 
+open Classical in
 private noncomputable def p16_gammaE (V X : Set V3) (f : ℝ → ℝ) (e : Set V3) : ℝ :=
   if e ∈ edgeX V X then
     dihX V X ((Classical.epsilon fun u : V3 × V3 => e = {u.1, u.2}).1,
@@ -1194,6 +1181,7 @@ private noncomputable def p16_gammaE (V X : Set V3) (f : ℝ → ℝ) (e : Set V
 private theorem p16_radV_pair (u v : V3) : radV {u, v} = hl [u, v] := by
   unfold hl; congr 1; ext; simp
 
+open Classical in
 /-- HOL `KIZHLTL4` (KIZHLTL.hl:533-1032). -/
 theorem KIZHLTL4 : ∀ V : Set V3, ∃ c : ℝ, ∀ r : ℝ, saturated V → Packing V →
     1 ≤ r →

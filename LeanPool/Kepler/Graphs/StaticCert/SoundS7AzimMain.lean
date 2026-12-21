@@ -22,7 +22,6 @@ Main Soundness Theorem for `CheckerS7Azim.pruneAzimTauS7A`
 
 namespace Kepler.Graphs.StaticCert
 
-open Classical
 open Kepler.Text
 open Kepler.Assembly
 open Kepler.Graphs
@@ -43,8 +42,10 @@ private theorem natContains_iff' (x : ℕ) (xs : List ℕ) : natContains x xs = 
     unfold natContains
     by_cases h : x = y
     · simp [h]
-    · have hb : Nat.beq x y = false := by cases hh : Nat.beq x y; rfl; exact absurd (Nat.beq_eq.mp
-      hh) h
+    · have hb : Nat.beq x y = false := by
+        cases hh : Nat.beq x y with
+        | false => rfl
+        | true => exact absurd (Nat.beq_eq.mp hh) h
       simp [hb, h, ih]
 
 private theorem azAddRangeP_mono_other {base c n a t tOther : ℕ} {cont : ℕ → ℕ → Bool}
@@ -61,24 +62,27 @@ private theorem getElem_eq_of_eq {α : Type*} {l₁ l₂ : List α} (he : l₁ =
 
 /-! ## §1 Column Bounds & `azFinish_sound` -/
 
-private theorem azFinish_sound {L : fgraph ℕ} (hL : GoodList L) (hUniq : AllUniq L)
-    (ht9 : tame9aF L) (W : AzimTauWitness L) {P : PeelState} {φ : ℕ → ℕ}
-    (hemb : Embeds P L hL φ) {H_faces : List (List (List ℕ))} {H_int : List (List ℕ)}
+private theorem azFinish_scalar_columns (maxFace : ℕ) {L : fgraph ℕ} {hL : GoodList L}
+    (W : AzimTauWitness L) {P : PeelState} {φ : ℕ → ℕ} (hemb : Embeds P L hL φ)
+    {H_faces : List (List (List ℕ))} (H_int : List (List ℕ))
     (hH_len : H_faces.length = P.holes.length)
-    (hI_len : H_int.length = P.holes.length)
     (hH_perm : (unplacedFaces P φ L).Perm H_faces.flatten)
-    (hH_cov : ∀ (j : ℕ) (hj : j < P.holes.length) (hj' : j < H_faces.length) (v : ℕ),
-      v ∈ P.holes[j]'hj → ∃ F ∈ H_faces[j]'hj', φ v ∈ F)
-    (hnd_H : (H_faces.flatten.flatMap listPairs).Nodup)
-    {maxFace D aP aN tP tN gp gn : ℕ}
-    (hD : 0 < D)
-    (hinv : AzInv ((azBuildMeta maxFace P).rhBase + (azBuildMeta maxFace P).nhv)
-      (azColVal P (azBuildMeta maxFace P) H_faces H_int W φ) aP aN tP tN gp gn)
-    (hrun : azFinish P (azBuildMeta maxFace P) D aP aN tP tN gp gn = true) :
-    False := by
-  set m := azBuildMeta maxFace P
-  set x := azColVal P m H_faces H_int W φ
-  set N := m.rhBase + m.nhv
+    (hUniq : AllUniq L) :
+    let m := azBuildMeta maxFace P
+    let x := azColVal P m H_faces H_int W φ
+    (∀ (j : ℕ) (hj : j < P.finals.length),
+      (azFaceLoSC (P.finals[j]'hj).length : ℝ) ≤ (1000000 : ℝ) * x j ∧
+      (1000000 : ℝ) * x j ≤ (azTgtSC : ℝ)) ∧
+    (∀ j < m.nh,
+      (0 : ℝ) ≤ (1000000 : ℝ) * x (m.nf + j) ∧
+      (true = true → (1000000 : ℝ) * x (m.nf + j) ≤ (azTgtSC : ℝ))) ∧
+    (∀ j < m.nh, (0 : ℝ) ≤ (1000000 : ℝ) * x (m.khBase + j) ∧ (false = true → (1000000 :
+    ℝ) * x (m.khBase + j) ≤ (0 : ℝ))) ∧
+    (∀ j < m.nv, (2000000 : ℝ) ≤ (1000000 : ℝ) * x (m.yBase + j) ∧ (true = true → (1000000
+    : ℝ) * x (m.yBase + j) ≤ (2520000 : ℝ))) ∧
+    (∀ j < m.ne, (2000000 : ℝ) ≤ (1000000 : ℝ) * x (m.eBase + j) ∧ (true = true → (1000000
+    : ℝ) * x (m.eBase + j) ≤ (2520000 : ℝ))) := by
+  intro m x
   have hm : m.nv = P.nv ∧ m.nf = P.finals.length ∧ m.nh = P.holes.length ∧ m.ne = P.nv * (P.nv - 1)
     / 2 ∧
       m.nd = (P.finals.map List.length).sum ∧ m.nhv = (P.holes.map List.length).sum ∧
@@ -86,16 +90,13 @@ private theorem azFinish_sound {L : fgraph ℕ} (hL : GoodList L) (hUniq : AllUn
       m.afBase = m.eBase + m.ne ∧ m.rfBase = m.afBase + m.nd ∧ m.ahBase = m.rfBase + m.nd ∧
       m.rhBase = m.ahBase + m.nhv ∧ m.effMaxF = effSplitMaxFaceS7 maxFace (faceSqSum P.finals) ∧
       m.fOff.length = P.finals.length ∧ m.hOff.length = P.holes.length ∧
-      (∀ i (hi : i < P.finals.length) (hi' : i < m.fOff.length), m.fOff[i]'hi' = ((P.finals.take
+      (∀ i (_ : i < P.finals.length) (hi' : i < m.fOff.length), m.fOff[i]'hi' = ((P.finals.take
         i).map List.length).sum) ∧
-      (∀ i (hi : i < P.holes.length) (hi' : i < m.hOff.length), m.hOff[i]'hi' = ((P.holes.take
+      (∀ i (_ : i < P.holes.length) (hi' : i < m.hOff.length), m.hOff[i]'hi' = ((P.holes.take
         i).map List.length).sum) :=
     azMeta_eqs (maxFace := maxFace) (P := P)
   obtain ⟨h_nv, h_nf, h_nh, h_ne, h_nd, h_nhv, h_khB, h_yB, h_eB, h_afB, h_rfB, h_ahB, h_rhB, _, _,
     _, _, _⟩ := hm
-  unfold azFinish at hrun
-  simp only [Bool.and_eq_true, Nat.ble_eq, azLim64_eq] at hrun
-  split_ifs at hrun with hlim
   have hperm_u : ∀ F ∈ H_faces.flatten, F ∈ L := fun F hF =>
     (mem_unplacedFaces_iff.mp (hH_perm.symm.subset hF)).1
   have hb_τf : ∀ (j : ℕ) (hj : j < P.finals.length),
@@ -113,24 +114,28 @@ private theorem azFinish_sound {L : fgraph ℕ} (hL : GoodList L) (hUniq : AllUn
       split
       · rename_i heq
         have h := W.hτ_quad _ hF_spec.1 (by omega)
-        have h' : (205800 : ℝ) / 1000000 ≤ W.τ (faceOfFinal P L φ (P.finals[j]'hj)) := by rw [show
-          (205800 : ℝ) / 1000000 = 0.2058 by norm_num]; exact h
+        have h' : (205800 : ℝ) / 1000000 ≤ W.τ (faceOfFinal P L φ (P.finals[j]'hj)) := by
+          rw [show (205800 : ℝ) / 1000000 = 0.2058 by norm_num]
+          exact h
         exact_mod_cast (div_le_iff₀' (by norm_num : (0 : ℝ) < 1000000)).mp h'
       · rename_i heq
         have h := W.hτ_pent _ hF_spec.1 (by omega)
-        have h' : (481900 : ℝ) / 1000000 ≤ W.τ (faceOfFinal P L φ (P.finals[j]'hj)) := by rw [show
-          (481900 : ℝ) / 1000000 = 0.4819 by norm_num]; exact h
+        have h' : (481900 : ℝ) / 1000000 ≤ W.τ (faceOfFinal P L φ (P.finals[j]'hj)) := by
+          rw [show (481900 : ℝ) / 1000000 = 0.4819 by norm_num]
+          exact h
         exact_mod_cast (div_le_iff₀' (by norm_num : (0 : ℝ) < 1000000)).mp h'
       · rename_i heq
         have h := W.hτ_hex _ hF_spec.1 (by omega)
-        have h' : (712000 : ℝ) / 1000000 ≤ W.τ (faceOfFinal P L φ (P.finals[j]'hj)) := by rw [show
-          (712000 : ℝ) / 1000000 = 0.712 by norm_num]; exact h
+        have h' : (712000 : ℝ) / 1000000 ≤ W.τ (faceOfFinal P L φ (P.finals[j]'hj)) := by
+          rw [show (712000 : ℝ) / 1000000 = 0.712 by norm_num]
+          exact h
         exact_mod_cast (div_le_iff₀' (by norm_num : (0 : ℝ) < 1000000)).mp h'
       · have h := W.hτ_nn _ hF_spec.1
         push_cast; exact mul_nonneg (by positivity) h
     · have h := az_τ_le_tgt W hF_spec.1
-      have h' : W.τ (faceOfFinal P L φ (P.finals[j]'hj)) ≤ (1540659 : ℝ) / 1000000 := by rw [show
-        (1540659 : ℝ) / 1000000 = 1.540659 by norm_num]; exact h
+      have h' : W.τ (faceOfFinal P L φ (P.finals[j]'hj)) ≤ (1540659 : ℝ) / 1000000 := by
+        rw [show (1540659 : ℝ) / 1000000 = 1.540659 by norm_num]
+        exact h
       simp only [azTgtSC]; exact_mod_cast (le_div_iff₀' (by norm_num : (0 : ℝ) < 1000000)).mp h'
   have hb_τh : ∀ j < m.nh,
       (0 : ℝ) ≤ (1000000 : ℝ) * x (m.nf + j) ∧
@@ -155,8 +160,9 @@ private theorem azFinish_sound {L : fgraph ℕ} (hL : GoodList L) (hUniq : AllUn
           have hdr := List.drop_eq_getElem_cons hjH
           rw [List.eraseIdx_eq_take_drop_succ, List.flatten_append]
           conv_lhs => rw [← hsp, hdr, List.flatten_append, List.flatten_cons]
-          exact List.perm_append_comm.trans (by rw [List.append_assoc]; exact List.Perm.append_left
-            _ List.perm_append_comm)
+          exact List.perm_append_comm.trans (by
+            rw [List.append_assoc]
+            exact List.Perm.append_left _ List.perm_append_comm)
         rw [(hfl_p.map W.τ).sum_eq, List.map_append, List.sum_append]
         have hnn : 0 ≤ (((H_faces.eraseIdx j).flatten).map W.τ).sum :=
           List.sum_nonneg fun r hr => by
@@ -172,8 +178,9 @@ private theorem azFinish_sound {L : fgraph ℕ} (hL : GoodList L) (hUniq : AllUn
             obtain ⟨f, hf, rfl⟩ := List.mem_map.mp hG
             exact W.hτ_nn _ (faceOfFinal_spec hemb hf).1
         linarith only [hnn]
-      have h' : ((H_faces[j]'hjH).map W.τ).sum ≤ (1540659 : ℝ) / 1000000 := by rw [show (1540659 :
-        ℝ) / 1000000 = 1.540659 by norm_num]; linarith only [hle_fl, hle_L, W.hsum_τ_lt]
+      have h' : ((H_faces[j]'hjH).map W.τ).sum ≤ (1540659 : ℝ) / 1000000 := by
+        rw [show (1540659 : ℝ) / 1000000 = 1.540659 by norm_num]
+        linarith only [hle_fl, hle_L, W.hsum_τ_lt]
       simp only [azTgtSC]; exact_mod_cast (le_div_iff₀' (by norm_num : (0 : ℝ) < 1000000)).mp h'
   have hb_kh : ∀ j < m.nh, (0 : ℝ) ≤ (1000000 : ℝ) * x (m.khBase + j) ∧ (false = true → (1000000 :
     ℝ) * x (m.khBase + j) ≤ (0 : ℝ)) := by
@@ -203,6 +210,49 @@ private theorem azFinish_sound {L : fgraph ℕ} (hL : GoodList L) (hUniq : AllUn
         show m.eBase + j < m.afBase by omega, ↓reduceIte, Nat.add_sub_cancel_left]
     rw [hxj]; obtain ⟨h1, h2⟩ := azEdgeVal_bounds W φ m.nv j; exact ⟨by linarith only [h1], fun _ =>
       by linarith only [h2]⟩
+  exact ⟨hb_τf, hb_τh, hb_kh, hb_y, hb_e⟩
+
+private theorem azFinish_dart_columns (maxFace : ℕ) {L : fgraph ℕ} {hL : GoodList L}
+    (W : AzimTauWitness L) {P : PeelState} {φ : ℕ → ℕ} (hemb : Embeds P L hL φ)
+    {H_faces : List (List (List ℕ))} (H_int : List (List ℕ))
+    (hH_len : H_faces.length = P.holes.length)
+    (hH_perm : (unplacedFaces P φ L).Perm H_faces.flatten)
+    (ht9 : tame9aF L)
+    (hH_cov : ∀ (j : ℕ) (hj : j < P.holes.length) (hj' : j < H_faces.length) (v : ℕ),
+      v ∈ P.holes[j]'hj → ∃ F ∈ H_faces[j]'hj', φ v ∈ F)
+    (hnd_H : (H_faces.flatten.flatMap listPairs).Nodup) :
+    let m := azBuildMeta maxFace P
+    let x := azColVal P m H_faces H_int W φ
+    (∀ (isR : Bool) (fi : ℕ) (hfi : fi < P.finals.length) (j : ℕ) (_ : j <
+    (P.finals[fi]'hfi).length),
+      let base := if isR then m.rfBase else m.afBase
+      let k := (P.finals[fi]'hfi).length
+      ((if k = 3 then 852000 else 1150000 : ℕ) : ℝ) ≤ (1000000 : ℝ) * x (base + ((P.finals.take
+        fi).map List.length).sum + j) ∧
+      (1000000 : ℝ) * x (base + ((P.finals.take fi).map List.length).sum + j) ≤
+        ((if isR = true then (if k = 3 then 2226000 else 3693000) else (if k = 3 then 1893000 else
+          3141593) : ℕ) : ℝ)) ∧
+    (∀ j < m.nhv, (852000 : ℝ) ≤ (1000000 : ℝ) * x (m.ahBase + j) ∧ (true = true →
+    (1000000 : ℝ) * x (m.ahBase + j) ≤ (azTwoPiHi : ℝ))) ∧
+    (∀ j < m.nhv, (852000 : ℝ) ≤ (1000000 : ℝ) * x (m.rhBase + j) ∧ (true = true →
+    (1000000 : ℝ) * x (m.rhBase + j) ≤ (7386000 : ℝ))) := by
+  intro m x
+  have hm : m.nv = P.nv ∧ m.nf = P.finals.length ∧ m.nh = P.holes.length ∧ m.ne = P.nv * (P.nv - 1)
+    / 2 ∧
+      m.nd = (P.finals.map List.length).sum ∧ m.nhv = (P.holes.map List.length).sum ∧
+      m.khBase = m.nf + m.nh ∧ m.yBase = m.khBase + m.nh ∧ m.eBase = m.yBase + m.nv ∧
+      m.afBase = m.eBase + m.ne ∧ m.rfBase = m.afBase + m.nd ∧ m.ahBase = m.rfBase + m.nd ∧
+      m.rhBase = m.ahBase + m.nhv ∧ m.effMaxF = effSplitMaxFaceS7 maxFace (faceSqSum P.finals) ∧
+      m.fOff.length = P.finals.length ∧ m.hOff.length = P.holes.length ∧
+      (∀ i (_ : i < P.finals.length) (hi' : i < m.fOff.length), m.fOff[i]'hi' = ((P.finals.take
+        i).map List.length).sum) ∧
+      (∀ i (_ : i < P.holes.length) (hi' : i < m.hOff.length), m.hOff[i]'hi' = ((P.holes.take
+        i).map List.length).sum) :=
+    azMeta_eqs (maxFace := maxFace) (P := P)
+  obtain ⟨h_nv, h_nf, h_nh, h_ne, h_nd, h_nhv, h_khB, h_yB, h_eB, h_afB, h_rfB, h_ahB, h_rhB, _, _,
+    _, _, _⟩ := hm
+  have hperm_u : ∀ F ∈ H_faces.flatten, F ∈ L := fun F hF =>
+    (mem_unplacedFaces_iff.mp (hH_perm.symm.subset hF)).1
   have hb_dart : ∀ (isR : Bool) (fi : ℕ) (hfi : fi < P.finals.length) (j : ℕ) (hj : j <
     (P.finals[fi]'hfi).length),
       let base := if isR then m.rfBase else m.afBase
@@ -308,8 +358,11 @@ private theorem azFinish_sound {L : fgraph ℕ} (hL : GoodList L) (hUniq : AllUn
       (List.getElem_mem hk))
     have hbd := azHoleDartSum_bounds_t9 ht9 W hperm_u hnd_H (by omega : hi < H_faces.length) hvL
       (hH_cov hi hhi (by omega) _ (List.getElem_mem hk))
-    rw [hxj]; simp only [azTwoPiHi]; exact ⟨by linarith only [hbd.1], fun _ => by push_cast;
-      linarith only [hbd.2.1]⟩
+    rw [hxj]
+    simp only [azTwoPiHi]
+    refine ⟨by linarith only [hbd.1], fun _ => ?_⟩
+    push_cast
+    linarith only [hbd.2.1]
   have hb_rh : ∀ j < m.nhv, (852000 : ℝ) ≤ (1000000 : ℝ) * x (m.rhBase + j) ∧ (true = true →
     (1000000 : ℝ) * x (m.rhBase + j) ≤ (7386000 : ℝ)) := by
     intro j hj
@@ -329,6 +382,47 @@ private theorem azFinish_sound {L : fgraph ℕ} (hL : GoodList L) (hUniq : AllUn
     have hbd := azHoleDartSum_bounds_t9 ht9 W hperm_u hnd_H (by omega : hi < H_faces.length) hvL
       (hH_cov hi hhi (by omega) _ (List.getElem_mem hk))
     rw [hxj]; exact ⟨by linarith only [hbd.2.2.1], fun _ => by linarith only [hbd.2.2.2.1]⟩
+  exact ⟨hb_dart, hb_ah, hb_rh⟩
+
+private theorem azFinish_sound {L : fgraph ℕ} (hL : GoodList L) (hUniq : AllUniq L)
+    (ht9 : tame9aF L) (W : AzimTauWitness L) {P : PeelState} {φ : ℕ → ℕ}
+    (hemb : Embeds P L hL φ) {H_faces : List (List (List ℕ))} {H_int : List (List ℕ)}
+    (hH_len : H_faces.length = P.holes.length)
+    (hI_len : H_int.length = P.holes.length)
+    (hH_perm : (unplacedFaces P φ L).Perm H_faces.flatten)
+    (hH_cov : ∀ (j : ℕ) (hj : j < P.holes.length) (hj' : j < H_faces.length) (v : ℕ),
+      v ∈ P.holes[j]'hj → ∃ F ∈ H_faces[j]'hj', φ v ∈ F)
+    (hnd_H : (H_faces.flatten.flatMap listPairs).Nodup)
+    {maxFace D aP aN tP tN gp gn : ℕ}
+    (hD : 0 < D)
+    (hinv : AzInv ((azBuildMeta maxFace P).rhBase + (azBuildMeta maxFace P).nhv)
+      (azColVal P (azBuildMeta maxFace P) H_faces H_int W φ) aP aN tP tN gp gn)
+    (hrun : azFinish P (azBuildMeta maxFace P) D aP aN tP tN gp gn = true) :
+    False := by
+  set m := azBuildMeta maxFace P
+  set x := azColVal P m H_faces H_int W φ
+  set N := m.rhBase + m.nhv
+  have hm : m.nv = P.nv ∧ m.nf = P.finals.length ∧ m.nh = P.holes.length ∧ m.ne = P.nv * (P.nv - 1)
+    / 2 ∧
+      m.nd = (P.finals.map List.length).sum ∧ m.nhv = (P.holes.map List.length).sum ∧
+      m.khBase = m.nf + m.nh ∧ m.yBase = m.khBase + m.nh ∧ m.eBase = m.yBase + m.nv ∧
+      m.afBase = m.eBase + m.ne ∧ m.rfBase = m.afBase + m.nd ∧ m.ahBase = m.rfBase + m.nd ∧
+      m.rhBase = m.ahBase + m.nhv ∧ m.effMaxF = effSplitMaxFaceS7 maxFace (faceSqSum P.finals) ∧
+      m.fOff.length = P.finals.length ∧ m.hOff.length = P.holes.length ∧
+      (∀ i (hi : i < P.finals.length) (hi' : i < m.fOff.length), m.fOff[i]'hi' = ((P.finals.take
+        i).map List.length).sum) ∧
+      (∀ i (hi : i < P.holes.length) (hi' : i < m.hOff.length), m.hOff[i]'hi' = ((P.holes.take
+        i).map List.length).sum) :=
+    azMeta_eqs (maxFace := maxFace) (P := P)
+  obtain ⟨h_nv, h_nf, h_nh, h_ne, h_nd, h_nhv, h_khB, h_yB, h_eB, h_afB, h_rfB, h_ahB, h_rhB, _, _,
+    _, _, _⟩ := hm
+  unfold azFinish at hrun
+  simp only [Bool.and_eq_true, Nat.ble_eq, azLim64_eq] at hrun
+  split_ifs at hrun with hlim
+  obtain ⟨hb_τf, hb_τh, hb_kh, hb_y, hb_e⟩ :=
+    azFinish_scalar_columns maxFace W hemb H_int hH_len hH_perm hUniq
+  obtain ⟨hb_dart, hb_ah, hb_rh⟩ :=
+    azFinish_dart_columns maxFace W hemb H_int hH_len hH_perm ht9 hH_cov hnd_H
   -- Chain the 9 close steps!
   have hsh : ∀ a n k, azGet64 (a / 2 ^ (64 * n)) k = azGet64 a (n + k) := fun a n k => by
     unfold azGet64; rw [Nat.div_div_eq_div_mul, ← Nat.pow_add]; congr 3; omega
@@ -337,10 +431,10 @@ private theorem azFinish_sound {L : fgraph ℕ} (hL : GoodList L) (hUniq : AllUn
   set dShift := D * azSC
   obtain ⟨gp1, gn1, hc1, hl1⟩ := azCloseTauF_sound (x := x) (dShift := dShift) P.finals 0
     (fun j hj => by simpa using hb_τf j hj) hrun
-  obtain ⟨gp2, gn2, hc2, hl2⟩ := azCloseConst_sound (x := x) m.nh m.nf (fun j hj => by simpa using
-    hb_τh j hj) hc1
-  obtain ⟨gp3, gn3, hc3, hl3⟩ := azCloseConst_sound (x := x) m.nh m.khBase (fun j hj => by simpa
-    using hb_kh j hj) hc2
+  obtain ⟨gp2, gn2, hc2, hl2⟩ := azCloseConst_sound (x := x) m.nh m.nf
+    (fun j hj => by simpa using hb_τh j hj) hc1
+  obtain ⟨gp3, gn3, hc3, hl3⟩ := azCloseConst_sound (x := x) m.nh m.khBase
+    (fun j hj => by simpa using hb_kh j hj) hc2
   obtain ⟨gp4, gn4, hc4, hl4⟩ := azCloseConst_sound (x := x) m.nv m.yBase hb_y hc3
   obtain ⟨gp5, gn5, hc5, hl5⟩ := azCloseConst_sound (x := x) m.ne m.eBase hb_e hc4
   obtain ⟨gp6, gn6, hc6, hl6⟩ := azCloseFaceDarts_sound (x := x) false P.finals m.afBase
@@ -466,13 +560,19 @@ private theorem azFinish_sound {L : fgraph ℕ} (hL : GoodList L) (hUniq : AllUn
     m.nd, ((azGet64 aN (m.afBase + j) : ℝ) - (azGet64 aP (m.afBase + j) : ℝ)) * x (m.afBase + j) :=
     by rw [← h6]; rw [show m.nf + m.nh + m.nh + m.nv + m.ne = m.afBase by omega] at hl6; exact hl6
   have hL7 : ((gp7 : ℝ) - (gn7 : ℝ)) - ((gp6 : ℝ) - (gn6 : ℝ)) ≤ (1000000 : ℝ) * ∑ j ∈ Finset.range
-    m.nd, ((azGet64 aN (m.rfBase + j) : ℝ) - (azGet64 aP (m.rfBase + j) : ℝ)) * x (m.rfBase + j) :=
-    by rw [← h7]; rw [show m.nf + m.nh + m.nh + m.nv + m.ne + m.nd = m.rfBase by omega] at hl7;
+    m.nd, ((azGet64 aN (m.rfBase + j) : ℝ) - (azGet64 aP (m.rfBase + j) : ℝ)) *
+      x (m.rfBase + j) := by
+    rw [← h7]
+    have hbase : m.nf + m.nh + m.nh + m.nv + m.ne + m.nd = m.rfBase := by omega
+    rw [hbase] at hl7
     exact hl7
   have hL8 : ((gp8 : ℝ) - (gn8 : ℝ)) - ((gp7 : ℝ) - (gn7 : ℝ)) ≤ (1000000 : ℝ) * ∑ j ∈ Finset.range
-    m.nhv, ((azGet64 aN (m.ahBase + j) : ℝ) - (azGet64 aP (m.ahBase + j) : ℝ)) * x (m.ahBase + j) :=
-    by rw [← h8]; rw [show m.nf + m.nh + m.nh + m.nv + m.ne + m.nd + m.nd = m.ahBase by omega] at
-    hl8; exact hl8
+    m.nhv, ((azGet64 aN (m.ahBase + j) : ℝ) - (azGet64 aP (m.ahBase + j) : ℝ)) *
+      x (m.ahBase + j) := by
+    rw [← h8]
+    have hbase : m.nf + m.nh + m.nh + m.nv + m.ne + m.nd + m.nd = m.ahBase := by omega
+    rw [hbase] at hl8
+    exact hl8
   have hL9 : ((gp9 : ℝ) - (gn9 : ℝ)) - ((gp8 : ℝ) - (gn8 : ℝ)) ≤ (1000000 : ℝ) * ∑ j ∈ Finset.range
     m.nhv, ((azGet64 aN (m.rhBase + j) : ℝ) - (azGet64 aP (m.rhBase + j) : ℝ)) * x (m.rhBase + j) :=
     by rw [← h9]; rw [show m.nf + m.nh + m.nh + m.nv + m.ne + m.nd + m.nd + m.nhv = m.rhBase by
@@ -512,7 +612,7 @@ private theorem azDartSum_finals_eq {L : fgraph ℕ} {hL : GoodList L} {P : Peel
           (P.finals[fi]'hfi).length]'(Nat.mod_lt _ (by omega)))))
     (hv : v < P.nv)
     (hoff_len : m.fOff.length = P.finals.length)
-    (hoff_eq : ∀ (i : ℕ) (hi : i < P.finals.length) (hi' : i < m.fOff.length),
+    (hoff_eq : ∀ (i : ℕ) (_ : i < P.finals.length) (hi' : i < m.fOff.length),
       m.fOff[i]'hi' = ((P.finals.take i).map List.length).sum) :
     (((P.finals.zip m.fOff).zipIdx 0).map fun ((f, off), _) =>
       (((f.zipIdx 0).filter (fun p => Nat.beq p.1 v)).map
@@ -568,10 +668,11 @@ private theorem azDartSum_finals_eq {L : fgraph ℕ} {hL : GoodList L} {P : Peel
         · exact ih offs (k + 1) (by simpa using hl) (by simp only [List.length_cons] at hk; omega)
             (fun i hi hki => by have := hfe (i + 1) (by simp; omega) (by omega); simpa [show k + (i
               + 1) = k + 1 + i by omega] using this)
-            (fun i hi => by have := hoe (i + 1) (by simp; omega); simpa [show k + (i + 1) = k + 1 +
-              i by omega] using this)
-  exact haux P.finals m.fOff 0 hoff_len (by simp) (fun i hi _ => by simp) (fun i hi => by simpa
-    using hoff_eq i (by omega) hi)
+            (fun i hi => by
+              have := hoe (i + 1) (by simp; omega)
+              simpa [show k + (i + 1) = k + 1 + i by omega] using this)
+  exact haux P.finals m.fOff 0 hoff_len (by simp) (fun _ _ _ => by simp) (fun i hi => by
+    simpa using hoff_eq i (by omega) hi)
 
 private theorem azDartSum_holes_eq {L : fgraph ℕ} {hL : GoodList L} {P : PeelState}
     {φ : ℕ → ℕ} (hemb : Embeds P L hL φ) {m : AzMeta} {H_faces : List (List (List ℕ))}
@@ -582,7 +683,7 @@ private theorem azDartSum_holes_eq {L : fgraph ℕ} {hL : GoodList L} {P : PeelS
         azHoleDartSum g (H_faces[hi]'(by omega)) (φ ((P.holes[hi]'hhi)[j]'hj)))
     (hv : v < P.nv)
     (hoff_len : m.hOff.length = P.holes.length)
-    (hoff_eq : ∀ (i : ℕ) (hi : i < P.holes.length) (hi' : i < m.hOff.length),
+    (hoff_eq : ∀ (i : ℕ) (_ : i < P.holes.length) (hi' : i < m.hOff.length),
       m.hOff[i]'hi' = ((P.holes.take i).map List.length).sum)
     (hown : ∀ (j : ℕ) (hj : j < P.holes.length) (hj' : j < H_faces.length) (F : List ℕ),
       F ∈ H_faces[j]'hj' → ∀ u < P.nv, φ u ∈ F → u ∈ P.holes[j]'hj) :
@@ -692,8 +793,9 @@ private theorem azDartSum_holes_eq {L : fgraph ℕ} {hL : GoodList L} {P : PeelS
               (by simp only [List.length_cons] at hk; omega)
               (fun i hi hki => by have := hhe (i + 1) (by simp; omega) (by omega); simpa [show k +
                 (i + 1) = k + 1 + i by omega] using this)
-              (fun i hi => by have := hoe (i + 1) (by simp; omega); simpa [show k + (i + 1) = k + 1
-                + i by omega] using this)
+              (fun i hi => by
+                have := hoe (i + 1) (by simp; omega)
+                simpa [show k + (i + 1) = k + 1 + i by omega] using this)
               (fun i hi hki => by have := hFe (i + 1) (by simp; omega) (by omega); simpa [show k +
                 (i + 1) = k + 1 + i by omega] using this)
   exact haux P.holes m.hOff H_faces 0 hoff_len hH_len (by simp)
@@ -730,9 +832,9 @@ private structure AzRowCtx (maxFace : ℕ) {L : fgraph ℕ} (hL : GoodList L) (W
   h_eff : m.effMaxF = effSplitMaxFaceS7 maxFace (faceSqSum P.finals)
   h_foL : m.fOff.length = P.finals.length
   h_hoL : m.hOff.length = P.holes.length
-  h_foE : ∀ i (hi : i < P.finals.length) (hi' : i < m.fOff.length), m.fOff[i]'hi' = ((P.finals.take
+  h_foE : ∀ i (_ : i < P.finals.length) (hi' : i < m.fOff.length), m.fOff[i]'hi' = ((P.finals.take
     i).map List.length).sum
-  h_hoE : ∀ i (hi : i < P.holes.length) (hi' : i < m.hOff.length), m.hOff[i]'hi' = ((P.holes.take
+  h_hoE : ∀ i (_ : i < P.holes.length) (hi' : i < m.hOff.length), m.hOff[i]'hi' = ((P.holes.take
     i).map List.length).sum
   hoff_lt_f : ∀ i (hi : i < P.finals.length) (hi' : i < m.fOff.length), m.fOff[i]'hi' +
     (P.finals[i]'hi).length ≤ m.nd
@@ -740,9 +842,9 @@ private structure AzRowCtx (maxFace : ℕ) {L : fgraph ℕ} (hL : GoodList L) (W
     (P.holes[i]'hi).length ≤ m.nhv
   hx_τf : ∀ i (hi : i < P.finals.length), azColVal P m H_faces H_int W φ i = W.τ (faceOfFinal P L φ
     (P.finals[i]'hi))
-  hx_τh : ∀ i (hi : i < P.holes.length) (hiH : i < H_faces.length), azColVal P m H_faces H_int W φ
+  hx_τh : ∀ i (_ : i < P.holes.length) (hiH : i < H_faces.length), azColVal P m H_faces H_int W φ
     (m.nf + i) = ((H_faces[i]'hiH).map W.τ).sum
-  hx_kh : ∀ i (hi : i < P.holes.length) (hiI : i < H_int.length), azColVal P m H_faces H_int W φ
+  hx_kh : ∀ i (_ : i < P.holes.length) (hiI : i < H_int.length), azColVal P m H_faces H_int W φ
     (m.khBase + i) = ((H_int[i]'hiI).length : ℝ)
   hx_y : ∀ v (_ : v < P.nv), azColVal P m H_faces H_int W φ (m.yBase + v) = W.y (φ v)
   hx_e : ∀ (F : List ℕ), F ∈ L → ∀ u v, u < P.nv → v < P.nv → u ≠ v → (φ u, φ v) ∈ listPairs F →
@@ -777,14 +879,54 @@ private structure AzRowCtx (maxFace : ℕ) {L : fgraph ℕ} (hL : GoodList L) (W
     f.length), f[j]'hj ≠ f[(j + 1) % f.length]'(Nat.mod_lt _ (by omega)))
   hvh_s : ∀ h ∈ P.holes, 2 ≤ h.length ∧ h.length ≤ 15 ∧ (∀ v ∈ h, v < P.nv)
 
-private theorem azRow_k0_3 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L} {W : AzimTauWitness L}
+private theorem azRow_vertex_column_ranges {maxFace : ℕ} {L : fgraph ℕ}
+    {hL : GoodList L} {W : AzimTauWitness L} {P : PeelState} {φ : ℕ → ℕ}
+    {H_faces : List (List (List ℕ))} {H_int : List (List ℕ)}
+    (C : AzRowCtx maxFace hL W P φ H_faces H_int) (mode : ℕ) (hm : mode ≤ 3) :
+    let m := C.m
+    let N := m.rhBase + m.nhv
+    ((mode = 0 ∨ mode = 1 → ∀ i (hi : i < P.finals.length) (hi' : i < m.fOff.length), m.afBase +
+        m.fOff[i]'hi' + (P.finals[i]'hi).length ≤ N) ∧
+      (mode = 2 ∨ mode = 3 → ∀ i (hi : i < P.finals.length) (hi' : i < m.fOff.length), m.rfBase +
+        m.fOff[i]'hi' + (P.finals[i]'hi).length ≤ N)) ∧
+    ((mode = 0 ∨ mode = 1 → ∀ i (hi : i < P.holes.length) (hi' : i < m.hOff.length), m.ahBase +
+        m.hOff[i]'hi' + (P.holes[i]'hi).length ≤ N) ∧
+      (mode = 2 ∨ mode = 3 → ∀ i (hi : i < P.holes.length) (hi' : i < m.hOff.length), m.rhBase +
+        m.hOff[i]'hi' + (P.holes[i]'hi).length ≤ N)) := by
+  intro m N
+  have h_rfB : m.rfBase = m.afBase + m.nd := C.h_rfB
+  have h_ahB : m.ahBase = m.rfBase + m.nd := C.h_ahB
+  have h_rhB : m.rhBase = m.ahBase + m.nhv := C.h_rhB
+  have hoff_lt_f : ∀ i (hi : i < P.finals.length) (hi' : i < m.fOff.length),
+      m.fOff[i]'hi' + (P.finals[i]'hi).length ≤ m.nd := C.hoff_lt_f
+  have hoff_lt_h : ∀ i (hi : i < P.holes.length) (hi' : i < m.hOff.length),
+      m.hOff[i]'hi' + (P.holes[i]'hi).length ≤ m.nhv := C.hoff_lt_h
+  have hfb : ∀ mode, mode ≤ 3 →
+      (mode = 0 ∨ mode = 1 → ∀ i (hi : i < P.finals.length) (hi' : i < m.fOff.length), m.afBase +
+        m.fOff[i]'hi' + (P.finals[i]'hi).length ≤ N) ∧
+      (mode = 2 ∨ mode = 3 → ∀ i (hi : i < P.finals.length) (hi' : i < m.fOff.length), m.rfBase +
+        m.fOff[i]'hi' + (P.finals[i]'hi).length ≤ N) :=
+    fun _ _ => ⟨fun _ i hi hi' => by have := hoff_lt_f i hi hi'; omega, fun _ i hi hi' => by
+        have := hoff_lt_f i hi hi'
+        omega⟩
+  have hhb : ∀ mode, mode ≤ 3 →
+      (mode = 0 ∨ mode = 1 → ∀ i (hi : i < P.holes.length) (hi' : i < m.hOff.length), m.ahBase +
+        m.hOff[i]'hi' + (P.holes[i]'hi).length ≤ N) ∧
+      (mode = 2 ∨ mode = 3 → ∀ i (hi : i < P.holes.length) (hi' : i < m.hOff.length), m.rhBase +
+        m.hOff[i]'hi' + (P.holes[i]'hi).length ≤ N) :=
+    fun _ _ => ⟨fun _ i hi hi' => by have := hoff_lt_h i hi hi'; omega, fun _ i hi hi' => by
+        have := hoff_lt_h i hi hi'
+        omega⟩
+  exact ⟨hfb mode hm, hhb mode hm⟩
+
+private theorem azRow_k0_1 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L} {W : AzimTauWitness L}
     {P : PeelState} {φ : ℕ → ℕ} {H_faces : List (List (List ℕ))} {H_int : List (List ℕ)}
     (hemb : Embeds P L hL φ) (hH_len : H_faces.length = P.holes.length)
     (hH_own : ∀ (j : ℕ) (hj : j < P.holes.length) (hj' : j < H_faces.length) (F : List ℕ),
       F ∈ H_faces[j]'hj' → ∀ v < P.nv, φ v ∈ F → v ∈ P.holes[j]'hj)
     (C : AzRowCtx maxFace hL W P φ H_faces H_int)
     {kind arg mult aP aN tP tN gp gn : ℕ} {cont : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Bool}
-    (hk : kind ≤ 3) (hm0 : Nat.beq mult 0 = false)
+    (hk : kind ≤ 1) (hm0 : Nat.beq mult 0 = false)
     (hinv : AzInv (C.m.rhBase + C.m.nhv) (azColVal P C.m H_faces H_int W φ) aP aN tP tN gp gn)
     (hlt_cont : ∀ aP' aN' tP' tN' gp' gn', cont aP' aN' tP' tN' gp' gn' = true → tP' < 2 ^ 64 ∧ tN'
       < 2 ^ 64)
@@ -811,22 +953,10 @@ private theorem azRow_k0_3 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L} {W
     (P.finals[i]'hi).length ≤ m.nd := C.hoff_lt_f
   have hoff_lt_h : ∀ i (hi : i < P.holes.length) (hi' : i < m.hOff.length), m.hOff[i]'hi' +
     (P.holes[i]'hi).length ≤ m.nhv := C.hoff_lt_h
-  have hfb : ∀ mode, mode ≤ 3 →
-      (mode = 0 ∨ mode = 1 → ∀ i (hi : i < P.finals.length) (hi' : i < m.fOff.length), m.afBase +
-        m.fOff[i]'hi' + (P.finals[i]'hi).length ≤ N) ∧
-      (mode = 2 ∨ mode = 3 → ∀ i (hi : i < P.finals.length) (hi' : i < m.fOff.length), m.rfBase +
-        m.fOff[i]'hi' + (P.finals[i]'hi).length ≤ N) :=
-    fun _ _ => ⟨fun _ i hi hi' => by have := hoff_lt_f i hi hi'; omega, fun _ i hi hi' => by have :=
-      hoff_lt_f i hi hi'; omega⟩
-  have hhb : ∀ mode, mode ≤ 3 →
-      (mode = 0 ∨ mode = 1 → ∀ i (hi : i < P.holes.length) (hi' : i < m.hOff.length), m.ahBase +
-        m.hOff[i]'hi' + (P.holes[i]'hi).length ≤ N) ∧
-      (mode = 2 ∨ mode = 3 → ∀ i (hi : i < P.holes.length) (hi' : i < m.hOff.length), m.rhBase +
-        m.hOff[i]'hi' + (P.holes[i]'hi).length ≤ N) :=
-    fun _ _ => ⟨fun _ i hi hi' => by have := hoff_lt_h i hi hi'; omega, fun _ i hi hi' => by have :=
-      hoff_lt_h i hi hi'; omega⟩
-  have hkc : kind = 0 ∨ kind = 1 ∨ kind = 2 ∨ kind = 3 := by omega
-  rcases hkc with rfl | rfl | rfl | rfl
+  have hfb := fun mode hm => (azRow_vertex_column_ranges C mode hm).1
+  have hhb := fun mode hm => (azRow_vertex_column_ranges C mode hm).2
+  have hkc : kind = 0 ∨ kind = 1 := by omega
+  rcases hkc with rfl | rfl
   · unfold azApplyRow at hrun; rw [hm0] at hrun; simp only [Nat.beq_refl, Bool.false_eq_true,
     ↓reduceIte, nat_add_eq', nat_mul_eq'] at hrun
     by_cases ha : arg < m.nv
@@ -836,16 +966,23 @@ private theorem azRow_k0_3 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L} {W
           (fun aP aN tP tN gp gn h2 => if h2 then cont aP aN tP tN (gp + mult * 6283185000000) gn
             else false) = true → tP' < 2 ^ 64 ∧ tN' < 2 ^ 64 :=
         fun _ _ _ _ _ _ _ hh => azAccumHolesV_mono m 0 arg mult P.holes m.hOff 0 _ _ _ _ _ _ _ _
-          (fun _ _ _ _ _ _ h2 hh2 => by cases h2; cases hh2; exact hlt_cont _ _ _ _ _ _ hh2) hh
+          (fun _ _ _ _ _ _ h2 hh2 => by
+            cases h2
+            · cases hh2
+            · exact hlt_cont _ _ _ _ _ _ hh2) hh
       refine azAccumFinalsV_spec (x := x) m 0 arg mult (by decide) P.finals m.fOff 0 aP aN tP tN gp
         gn false _ C.h_foL (hfb 0 (by decide)).1 (hfb 0 (by decide)).2 (by omega) hinv.sP hinv.sN
         hlt_h
         (fun a1 aN1 t1 tN1 gp1 gn1 h1 hh1 hP1 hN1 hgp1 hgn1 hd1 =>
           azAccumHolesV_spec (x := x) m 0 arg mult (by decide) P.holes m.hOff 0 a1 aN1 t1 tN1 gp1
             gn1 h1 _ C.h_hoL (hhb 0 (by decide)).1 (hhb 0 (by decide)).2 (by omega) hP1 hN1
-            (fun _ _ _ _ _ _ h2 hh2 => by cases h2; cases hh2; exact hlt_cont _ _ _ _ _ _ hh2)
+            (fun _ _ _ _ _ _ h2 hh2 => by
+            cases h2
+            · cases hh2
+            · exact hlt_cont _ _ _ _ _ _ hh2)
             (fun a2 aN2 t2 tN2 gp2 gn2 h2 hh2 hP2 hN2 hgp2 hgn2 hd2 => by
-              cases h2; cases hh2
+              cases h2
+              case false => cases hh2
               have hfS := azDartSum_finals_eq hemb W.a m.afBase arg C.hx_af hv C.h_foL C.h_foE
               have hhS := azDartSum_holes_eq hemb W.a m.ahBase arg hH_len (fun i hi j hj => C.hx_ah
                 i hi (by omega) j hj) hv C.h_hoL C.h_hoE hH_own
@@ -874,16 +1011,23 @@ private theorem azRow_k0_3 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L} {W
           (fun aP aN tP tN gp gn h2 => if h2 then cont aP aN tP tN gp (gn + mult * 6283186000000)
             else false) = true → tP' < 2 ^ 64 ∧ tN' < 2 ^ 64 :=
         fun _ _ _ _ _ _ _ hh => azAccumHolesV_mono m 1 arg mult P.holes m.hOff 0 _ _ _ _ _ _ _ _
-          (fun _ _ _ _ _ _ h2 hh2 => by cases h2; cases hh2; exact hlt_cont _ _ _ _ _ _ hh2) hh
+          (fun _ _ _ _ _ _ h2 hh2 => by
+            cases h2
+            · cases hh2
+            · exact hlt_cont _ _ _ _ _ _ hh2) hh
       refine azAccumFinalsV_spec (x := x) m 1 arg mult (by decide) P.finals m.fOff 0 aP aN tP tN gp
         gn false _ C.h_foL (hfb 1 (by decide)).1 (hfb 1 (by decide)).2 (by omega) hinv.sP hinv.sN
         hlt_h
         (fun a1 aN1 t1 tN1 gp1 gn1 h1 hh1 hP1 hN1 hgp1 hgn1 hd1 =>
           azAccumHolesV_spec (x := x) m 1 arg mult (by decide) P.holes m.hOff 0 a1 aN1 t1 tN1 gp1
             gn1 h1 _ C.h_hoL (hhb 1 (by decide)).1 (hhb 1 (by decide)).2 (by omega) hP1 hN1
-            (fun _ _ _ _ _ _ h2 hh2 => by cases h2; cases hh2; exact hlt_cont _ _ _ _ _ _ hh2)
+            (fun _ _ _ _ _ _ h2 hh2 => by
+            cases h2
+            · cases hh2
+            · exact hlt_cont _ _ _ _ _ _ hh2)
             (fun a2 aN2 t2 tN2 gp2 gn2 h2 hh2 hP2 hN2 hgp2 hgn2 hd2 => by
-              cases h2; cases hh2
+              cases h2
+              case false => cases hh2
               have hfS := azDartSum_finals_eq hemb W.a m.afBase arg C.hx_af hv C.h_foL C.h_foE
               have hhS := azDartSum_holes_eq hemb W.a m.ahBase arg hH_len (fun i hi j hj => C.hx_ah
                 i hi (by omega) j hj) hv C.h_hoL C.h_hoE hH_own
@@ -903,6 +1047,45 @@ private theorem azRow_k0_3 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L} {W
               linarith only [hinv.ineq, hcomb, mul_le_mul_of_nonneg_left hbd (mul_nonneg hmult_nn
                 (by positivity : (0 : ℝ) ≤ 1000000))]) hh1) hrun
     · rw [ite_eq_right (by simp [Nat.blt_eq, ha])] at hrun; cases hrun
+
+private theorem azRow_k2_3 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L} {W : AzimTauWitness L}
+    {P : PeelState} {φ : ℕ → ℕ} {H_faces : List (List (List ℕ))} {H_int : List (List ℕ)}
+    (hemb : Embeds P L hL φ) (hH_len : H_faces.length = P.holes.length)
+    (hH_own : ∀ (j : ℕ) (hj : j < P.holes.length) (hj' : j < H_faces.length) (F : List ℕ),
+      F ∈ H_faces[j]'hj' → ∀ v < P.nv, φ v ∈ F → v ∈ P.holes[j]'hj)
+    (C : AzRowCtx maxFace hL W P φ H_faces H_int)
+    {kind arg mult aP aN tP tN gp gn : ℕ} {cont : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Bool}
+    (hklo : 2 ≤ kind) (hk : kind ≤ 3) (hm0 : Nat.beq mult 0 = false)
+    (hinv : AzInv (C.m.rhBase + C.m.nhv) (azColVal P C.m H_faces H_int W φ) aP aN tP tN gp gn)
+    (hlt_cont : ∀ aP' aN' tP' tN' gp' gn', cont aP' aN' tP' tN' gp' gn' = true → tP' < 2 ^ 64 ∧ tN'
+      < 2 ^ 64)
+    (hcont : ∀ aP' aN' tP' tN' gp' gn', cont aP' aN' tP' tN' gp' gn' = true →
+      AzInv (C.m.rhBase + C.m.nhv) (azColVal P C.m H_faces H_int W φ) aP' aN' tP' tN' gp' gn' →
+        False)
+    (hrun : azApplyRow P C.m kind arg mult aP aN tP tN gp gn cont = true) : False := by
+  set m := C.m; set x := azColVal P m H_faces H_int W φ; set N := m.rhBase + m.nhv
+  have hc := pi_s0_bounds W.hs0_lo W.hs0_hi
+  have hmult_nn : (0 : ℝ) ≤ (mult : ℝ) := Nat.cast_nonneg _
+  have h_nv : m.nv = P.nv := C.h_nv; have h_nd : m.nd = (P.finals.map List.length).sum := C.h_nd
+  have h_nhv : m.nhv = (P.holes.map List.length).sum := C.h_nhv
+  have h_khB : m.khBase = m.nf + m.nh := C.h_khB; have h_yB : m.yBase = m.khBase + m.nh := C.h_yB
+  have h_eB : m.eBase = m.yBase + m.nv := C.h_eB; have h_afB : m.afBase = m.eBase + m.ne := C.h_afB
+  have h_rfB : m.rfBase = m.afBase + m.nd := C.h_rfB; have h_ahB : m.ahBase = m.rfBase + m.nd :=
+    C.h_ahB
+  have h_rhB : m.rhBase = m.ahBase + m.nhv := C.h_rhB
+  have hx_y : ∀ v (_ : v < P.nv), x (m.yBase + v) = W.y (φ v) := C.hx_y
+  have h_foL : m.fOff.length = P.finals.length := C.h_foL
+  have h_hoE : ∀ i (hi : i < P.holes.length) (hi' : i < m.hOff.length), m.hOff[i]'hi' =
+    ((P.holes.take i).map List.length).sum := C.h_hoE
+  have h_hoL : m.hOff.length = P.holes.length := C.h_hoL
+  have hoff_lt_f : ∀ i (hi : i < P.finals.length) (hi' : i < m.fOff.length), m.fOff[i]'hi' +
+    (P.finals[i]'hi).length ≤ m.nd := C.hoff_lt_f
+  have hoff_lt_h : ∀ i (hi : i < P.holes.length) (hi' : i < m.hOff.length), m.hOff[i]'hi' +
+    (P.holes[i]'hi).length ≤ m.nhv := C.hoff_lt_h
+  have hfb := fun mode hm => (azRow_vertex_column_ranges C mode hm).1
+  have hhb := fun mode hm => (azRow_vertex_column_ranges C mode hm).2
+  have hkc : kind = 2 ∨ kind = 3 := by omega
+  rcases hkc with rfl | rfl
   · unfold azApplyRow at hrun; rw [hm0] at hrun; simp only [show Nat.beq 2 0 = false from rfl, show
     Nat.beq 2 1 = false from rfl, Nat.beq_refl, Bool.false_eq_true, ↓reduceIte, nat_add_eq',
     nat_mul_eq'] at hrun
@@ -914,21 +1097,33 @@ private theorem azRow_k0_3 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L} {W
             2120329)).1 tP (azAddSlot aN tN (m.yBase + arg) (mult * 2120329)).2 (gp + mult *
             2042527000000) gn else false) = true → tP' < 2 ^ 64 ∧ tN' < 2 ^ 64 :=
         fun _ _ _ _ _ _ _ hh => azAccumHolesV_mono m 2 arg mult P.holes m.hOff 0 _ _ _ _ _ _ _ _
-          (fun _ _ _ _ _ _ h2 hh2 => by cases h2; cases hh2; have := hlt_cont _ _ _ _ _ _ hh2; rw
-          [azAddSlot_snd] at this; omega) hh
+          (fun _ _ _ _ _ _ h2 hh2 => by
+            cases h2
+            · cases hh2
+            · have hbound := hlt_cont _ _ _ _ _ _ hh2
+              rw [azAddSlot_snd] at hbound
+              omega) hh
       refine azAccumFinalsV_spec (x := x) m 2 arg mult (by decide) P.finals m.fOff 0 aP aN tP tN gp
         gn false _ C.h_foL (hfb 2 (by decide)).1 (hfb 2 (by decide)).2 (by omega) hinv.sP hinv.sN
         hlt_h
         (fun a1 aN1 t1 tN1 gp1 gn1 h1 hh1 hP1 hN1 hgp1 hgn1 hd1 =>
           azAccumHolesV_spec (x := x) m 2 arg mult (by decide) P.holes m.hOff 0 a1 aN1 t1 tN1 gp1
             gn1 h1 _ C.h_hoL (hhb 2 (by decide)).1 (hhb 2 (by decide)).2 (by omega) hP1 hN1
-            (fun _ _ _ _ _ _ h2 hh2 => by cases h2; cases hh2; have := hlt_cont _ _ _ _ _ _ hh2; rw
-              [azAddSlot_snd] at this; omega)
+            (fun _ _ _ _ _ _ h2 hh2 => by
+              cases h2
+              · cases hh2
+              · have hbound := hlt_cont _ _ _ _ _ _ hh2
+                rw [azAddSlot_snd] at hbound
+                omega)
             (fun a2 aN2 t2 tN2 gp2 gn2 h2 hh2 hP2 hN2 hgp2 hgn2 hd2 => by
-              cases h2; cases hh2
-              have hstep : tN2 + mult * 2120329 < 2 ^ 64 := by have := hlt_cont _ _ _ _ _ _ hh2; rw
-                [azAddSlot_snd] at this; exact this.2
-              obtain ⟨hN3, hd3⟩ := azSlots_add (col := m.yBase + arg) (x := x) hN2 (by omega) hstep
+              cases h2
+              case false => cases hh2
+              have hstep : tN2 + mult * 2120329 < 2 ^ 64 := by
+                have hbound := hlt_cont _ _ _ _ _ _ hh2
+                rw [azAddSlot_snd] at hbound
+                exact hbound.2
+              have hybound : m.yBase + arg < N := by omega
+              obtain ⟨hN3, hd3⟩ := azSlots_add (col := m.yBase + arg) (x := x) hN2 hybound hstep
               have hfS := azDartSum_finals_eq hemb W.r m.rfBase arg C.hx_rf hv C.h_foL C.h_foE
               have hhS := azDartSum_holes_eq hemb W.r m.rhBase arg hH_len (fun i hi j hj => C.hx_rh
                 i hi (by omega) j hj) hv C.h_hoL C.h_hoE hH_own
@@ -967,21 +1162,33 @@ private theorem azRow_k0_3 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L} {W
             2120330)).1 aN (azAddSlot aP tP (m.yBase + arg) (mult * 2120330)).2 tN gp (gn + mult *
             2042526000000) else false) = true → tP' < 2 ^ 64 ∧ tN' < 2 ^ 64 :=
         fun _ _ _ _ _ _ _ hh => azAccumHolesV_mono m 3 arg mult P.holes m.hOff 0 _ _ _ _ _ _ _ _
-          (fun _ _ _ _ _ _ h2 hh2 => by cases h2; cases hh2; have := hlt_cont _ _ _ _ _ _ hh2; rw
-          [azAddSlot_snd] at this; omega) hh
+          (fun _ _ _ _ _ _ h2 hh2 => by
+            cases h2
+            · cases hh2
+            · have hbound := hlt_cont _ _ _ _ _ _ hh2
+              rw [azAddSlot_snd] at hbound
+              omega) hh
       refine azAccumFinalsV_spec (x := x) m 3 arg mult (by decide) P.finals m.fOff 0 aP aN tP tN gp
         gn false _ C.h_foL (hfb 3 (by decide)).1 (hfb 3 (by decide)).2 (by omega) hinv.sP hinv.sN
         hlt_h
         (fun a1 aN1 t1 tN1 gp1 gn1 h1 hh1 hP1 hN1 hgp1 hgn1 hd1 =>
           azAccumHolesV_spec (x := x) m 3 arg mult (by decide) P.holes m.hOff 0 a1 aN1 t1 tN1 gp1
             gn1 h1 _ C.h_hoL (hhb 3 (by decide)).1 (hhb 3 (by decide)).2 (by omega) hP1 hN1
-            (fun _ _ _ _ _ _ h2 hh2 => by cases h2; cases hh2; have := hlt_cont _ _ _ _ _ _ hh2; rw
-              [azAddSlot_snd] at this; omega)
+            (fun _ _ _ _ _ _ h2 hh2 => by
+              cases h2
+              · cases hh2
+              · have hbound := hlt_cont _ _ _ _ _ _ hh2
+                rw [azAddSlot_snd] at hbound
+                omega)
             (fun a2 aN2 t2 tN2 gp2 gn2 h2 hh2 hP2 hN2 hgp2 hgn2 hd2 => by
-              cases h2; cases hh2
-              have hstep : t2 + mult * 2120330 < 2 ^ 64 := by have := hlt_cont _ _ _ _ _ _ hh2; rw
-                [azAddSlot_snd] at this; exact this.1
-              obtain ⟨hP3, hd3⟩ := azSlots_add (col := m.yBase + arg) (x := x) hP2 (by omega) hstep
+              cases h2
+              case false => cases hh2
+              have hstep : t2 + mult * 2120330 < 2 ^ 64 := by
+                have hbound := hlt_cont _ _ _ _ _ _ hh2
+                rw [azAddSlot_snd] at hbound
+                exact hbound.1
+              have hybound : m.yBase + arg < N := by omega
+              obtain ⟨hP3, hd3⟩ := azSlots_add (col := m.yBase + arg) (x := x) hP2 hybound hstep
               have hfS := azDartSum_finals_eq hemb W.r m.rfBase arg C.hx_rf hv C.h_foL C.h_foE
               have hhS := azDartSum_holes_eq hemb W.r m.rhBase arg hH_len (fun i hi j hj => C.hx_rh
                 i hi (by omega) j hj) hv C.h_hoL C.h_hoE hH_own
@@ -1008,6 +1215,25 @@ private theorem azRow_k0_3 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L} {W
               linarith only [hinv.ineq, hcomb, mul_le_mul_of_nonneg_left hbd (mul_nonneg hmult_nn
                 (by positivity : (0 : ℝ) ≤ 1000000))]) hh1) hrun
     · rw [ite_eq_right (by simp [Nat.blt_eq, ha])] at hrun; cases hrun
+
+private theorem azRow_k0_3 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L} {W : AzimTauWitness L}
+    {P : PeelState} {φ : ℕ → ℕ} {H_faces : List (List (List ℕ))} {H_int : List (List ℕ)}
+    (hemb : Embeds P L hL φ) (hH_len : H_faces.length = P.holes.length)
+    (hH_own : ∀ (j : ℕ) (hj : j < P.holes.length) (hj' : j < H_faces.length) (F : List ℕ),
+      F ∈ H_faces[j]'hj' → ∀ v < P.nv, φ v ∈ F → v ∈ P.holes[j]'hj)
+    (C : AzRowCtx maxFace hL W P φ H_faces H_int)
+    {kind arg mult aP aN tP tN gp gn : ℕ} {cont : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Bool}
+    (hk : kind ≤ 3) (hm0 : Nat.beq mult 0 = false)
+    (hinv : AzInv (C.m.rhBase + C.m.nhv) (azColVal P C.m H_faces H_int W φ) aP aN tP tN gp gn)
+    (hlt_cont : ∀ aP' aN' tP' tN' gp' gn', cont aP' aN' tP' tN' gp' gn' = true → tP' < 2 ^ 64 ∧ tN'
+      < 2 ^ 64)
+    (hcont : ∀ aP' aN' tP' tN' gp' gn', cont aP' aN' tP' tN' gp' gn' = true →
+      AzInv (C.m.rhBase + C.m.nhv) (azColVal P C.m H_faces H_int W φ) aP' aN' tP' tN' gp' gn' →
+        False)
+    (hrun : azApplyRow P C.m kind arg mult aP aN tP tN gp gn cont = true) : False := by
+  by_cases hk' : kind ≤ 1
+  · exact azRow_k0_1 hemb hH_len hH_own C hk' hm0 hinv hlt_cont hcont hrun
+  · exact azRow_k2_3 hemb hH_len hH_own C (by omega) hk hm0 hinv hlt_cont hcont hrun
 
 private theorem azRow_k4 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
     (hUniq : AllUniq L) (hGN : GoodListNodesStatic L hL) (hRest : StaticIsRestricted (HL L hL))
@@ -1078,24 +1304,30 @@ private theorem azRow_k4 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
                     then x idx else 0).sum =
                   (((fs.filter fun f => decide (arg ∈ f)).map (faceOfFinal P L φ)).map W.τ).sum :=
                     by
-                intro fs; induction fs with | nil => intro offs _ hl; cases offs <;> simp at hl ⊢ |
-                  cons f fs ih =>
-                  intro offs k hl hk hfe; cases offs with | nil => simp at hl | cons off offs =>
+                intro fs
+                induction fs with
+                | nil => intro offs _ hl; cases offs <;> simp at hl ⊢
+                | cons f fs ih =>
+                  intro offs k hl hk hfe
+                  cases offs with
+                  | nil => simp at hl
+                  | cons off offs =>
                     have hkl : k < P.finals.length := by simp only [List.length_cons] at hk; omega
                     have hfk : f = P.finals[k]'hkl := by have := hfe 0 (by simp) (by omega); simpa
                       only [List.getElem_cons_zero, Nat.add_zero] using this
                     simp only [List.zip_cons_cons, List.zipIdx_cons, List.map_cons, List.sum_cons,
                       List.filter_cons]
-                    rw [ih offs (k + 1) (by simpa using hl) (by simp only [List.length_cons] at hk;
-                      omega)
-                      (fun i hi hki => by have := hfe (i + 1) (by simp; omega) (by omega); simpa
-                        [show k + (i + 1) = k + 1 + i by omega] using this)]
+                    rw [ih offs (k + 1) (by simpa using hl)
+                      (by simp only [List.length_cons] at hk; omega) (fun i hi hki => by
+                        have := hfe (i + 1) (by simp; omega) (by omega)
+                        simpa [show k + (i + 1) = k + 1 + i by omega] using this)]
                     by_cases hm : arg ∈ f
                     · simp only [(natContains_iff' arg f).mpr hm, hm, decide_true, ↓reduceIte,
                       List.map_cons, List.sum_cons]
                       rw [hx_τf k hkl, hfk]
-                    · simp [(show natContains arg f = false by cases hh : natContains arg f; rfl;
-                      exact absurd ((natContains_iff' _ _).mp hh) hm), hm]
+                    · have hfalse : natContains arg f = false :=
+                        Bool.eq_false_iff.mpr (fun hh => hm ((natContains_iff' _ _).mp hh))
+                      simp [hfalse, hm]
               exact haux P.finals m.fOff 0 C.h_foL (by simp) (fun _ _ _ => by simp)
             have hhol_ge : (((unplacedFaces P φ L).filter fun F => F.contains (φ arg)).map W.τ).sum
               ≤
@@ -1111,16 +1343,26 @@ private theorem azRow_k4 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
                   (((HF.flatten).filter fun F => F.contains (φ arg)).map W.τ).sum ≤
                   (((hs.zip offs).zipIdx k).map fun ((h, _), idx) =>
                     if natContains arg h = true then x (m.nf + idx) else 0).sum := by
-                intro hs; induction hs with | nil => intro offs HF _ hl hfl; cases offs <;> cases HF
-                  <;> simp at hl hfl ⊢ | cons h hs ih =>
+                intro hs
+                induction hs with
+                | nil =>
+                  intro offs HF _ hl hfl
+                  cases offs <;> cases HF <;> simp at hl hfl ⊢
+                | cons h hs ih =>
                   intro offs HF k hl hfl hk hhe hFe
-                  cases offs with | nil => simp at hl | cons off offs =>
-                    cases HF with | nil => simp at hfl | cons Fs Fss =>
+                  cases offs with
+                  | nil => simp at hl
+                  | cons off offs =>
+                    cases HF with
+                    | nil => simp at hfl
+                    | cons Fs Fss =>
                       have hkl : k < P.holes.length := by simp only [List.length_cons] at hk; omega
-                      have hhk : h = P.holes[k]'hkl := by have := hhe 0 (by simp) (by omega); simpa
-                        only [List.getElem_cons_zero, Nat.add_zero] using this
-                      have hFk : Fs = H_faces[k]'(by omega) := by have := hFe 0 (by simp) (by
-                        omega); simpa only [List.getElem_cons_zero, Nat.add_zero] using this
+                      have hhk : h = P.holes[k]'hkl := by
+                        have := hhe 0 (by simp) (by omega)
+                        simpa only [List.getElem_cons_zero, Nat.add_zero] using this
+                      have hFk : Fs = H_faces[k]'(by omega) := by
+                        have := hFe 0 (by simp) (by omega)
+                        simpa only [List.getElem_cons_zero, Nat.add_zero] using this
                       simp only [List.flatten_cons, List.filter_append, List.map_append,
                         List.sum_append, List.zip_cons_cons, List.zipIdx_cons, List.map_cons,
                         List.sum_cons]
@@ -1139,17 +1381,20 @@ private theorem azRow_k4 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
                             Fs).map W.τ).sum_eq
                           rw [List.map_append, List.sum_append] at hp
                           have hnn : 0 ≤ ((Fs.filter fun F => !F.contains (φ arg)).map W.τ).sum :=
-                            List.sum_nonneg fun r hr => by obtain ⟨F, hF, rfl⟩ := List.mem_map.mp
-                              hr; exact W.hτ_nn F (C.hperm_u F (List.mem_flatten.mpr ⟨Fs, hFk ▸
-                              List.getElem_mem _, (List.mem_filter.mp hF).1⟩))
+                            List.sum_nonneg fun r hr => by
+                              obtain ⟨F, hF, rfl⟩ := List.mem_map.mp hr
+                              exact W.hτ_nn F (C.hperm_u F (List.mem_flatten.mpr
+                                ⟨Fs, hFk ▸ List.getElem_mem _, (List.mem_filter.mp hF).1⟩))
                           linarith only [hp, hnn]
                         exact add_le_add hsub hih
-                      · have hb : natContains arg h = false := by cases hh : natContains arg h; rfl;
-                        exact absurd ((natContains_iff' _ _).mp hh) hm
+                      · have hb : natContains arg h = false :=
+                          Bool.eq_false_iff.mpr (fun hh => hm ((natContains_iff' _ _).mp hh))
                         have hnil : Fs.filter (fun F => F.contains (φ arg)) = [] :=
-                          List.filter_eq_nil_iff.mpr fun F hF => by cases hcb : F.contains (φ arg);
-                            simp; exact absurd (hhk ▸ hH_own k hkl (by omega) F (hFk ▸ hF) arg hv
-                            (by simpa using hcb)) hm
+                          List.filter_eq_nil_iff.mpr fun F hF => by
+                            cases hcb : F.contains (φ arg)
+                            · simp
+                            · exact absurd (hhk ▸ hH_own k hkl (by omega) F (hFk ▸ hF) arg hv
+                                (by simpa using hcb)) hm
                         simp only [hb, hnil, List.map_nil, List.sum_nil, Bool.false_eq_true,
                           ↓reduceIte, zero_add]; exact hih
               rw [((hH_perm.filter _).map W.τ).sum_eq]
@@ -1227,8 +1472,8 @@ private theorem azRow_k5_6 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
         if kPred f.length = true ∧ natContains v f = true then x idx else 0).sum := by
     intro kPred v hv h0
     have hsplit := facesAtF_perm_split hUniq hemb hv
-    rw [(vCountHoles_le_unplaced hUniq hGN hRest ht.2.1 hmaxF hemb hv).2 h0, List.append_nil] at
-      hsplit
+    rw [(vCountHoles_le_unplaced hUniq hGN hRest ht.2.1 hmaxF hemb hv).2 h0,
+      List.append_nil] at hsplit
     rw [((hsplit.filter _).map W.w).sum_eq, List.filter_map, List.map_map]
     have haux : ∀ (fs : List (List ℕ)) (offs : List ℕ) (k : ℕ),
         offs.length = fs.length → k + fs.length = P.finals.length →
@@ -1237,9 +1482,16 @@ private theorem azRow_k5_6 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
           f).length)).map (W.w ∘ faceOfFinal P L φ)).sum : ℝ) ≤
         (10000 : ℝ) * (((fs.zip offs).zipIdx k).map fun ((f, _), idx) =>
           if kPred f.length = true ∧ natContains v f = true then x idx else 0).sum := by
-      intro fs; induction fs with | nil => intro offs _ hl; cases offs <;> simp at hl ⊢ | cons f fs
-        ih =>
-        intro offs k hl hk hfe; cases offs with | nil => simp at hl | cons off offs =>
+      intro fs
+      induction fs with
+      | nil =>
+        intro offs _ hl
+        cases offs <;> simp at hl ⊢
+      | cons f fs ih =>
+        intro offs k hl hk hfe
+        cases offs with
+        | nil => simp at hl
+        | cons off offs =>
           have hkl : k < P.finals.length := by simp only [List.length_cons] at hk; omega
           have hfk : f = P.finals[k]'hkl := by have := hfe 0 (by simp) (by omega); simpa only
             [List.getElem_cons_zero, Nat.add_zero] using this
@@ -1247,7 +1499,8 @@ private theorem azRow_k5_6 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
           have hlen_f := length_faceOfFinal hemb hfm
           simp only [List.zip_cons_cons, List.zipIdx_cons, List.map_cons, List.sum_cons,
             List.filter_cons]
-          have hih := ih offs (k + 1) (by simpa using hl) (by simp only [List.length_cons] at hk;
+          have hih := ih offs (k + 1) (by simpa using hl) (by
+            simp only [List.length_cons] at hk
             omega)
             (fun i hi hki => by have := hfe (i + 1) (by simp; omega) (by omega); simpa [show k + (i
               + 1) = k + 1 + i by omega] using this)
@@ -1257,13 +1510,16 @@ private theorem azRow_k5_6 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
               (natContains_iff' v f).mpr hv_f, List.map_cons, List.sum_cons, Nat.cast_add,
               Function.comp_apply, and_self]
               have h1 := W.hw_le _ (faceOfFinal_spec hemb hfm).1
-              rw [show x k = W.τ (faceOfFinal P L φ f) by exact (C.hx_τf k hkl).trans (by rw
-                [hfk])]; linarith only [h1, hih]
+              rw [show x k = W.τ (faceOfFinal P L φ f) by
+                exact (C.hx_τf k hkl).trans (by rw [hfk])]
+              linarith only [h1, hih]
             · simp only [hv_f, decide_true, ↓reduceIte, List.filter_cons, hlen_f,
               Bool.eq_false_iff.mpr hp, Bool.false_eq_true, false_and, zero_add]; exact hih
-          · simp only [hv_f, decide_false, Bool.false_eq_true, ↓reduceIte,
-              show natContains v f = false by cases hh : natContains v f; rfl; exact absurd
-                ((natContains_iff' _ _).mp hh) hv_f, and_false, zero_add]; exact hih
+          · have hfalse : natContains v f = false :=
+              Bool.eq_false_iff.mpr (fun hh => hv_f ((natContains_iff' _ _).mp hh))
+            simp only [hv_f, decide_false, Bool.false_eq_true, ↓reduceIte, hfalse, and_false,
+              zero_add]
+            exact hih
     exact haux P.finals m.fOff 0 C.h_foL (by simp) (fun _ _ _ => by simp)
   rcases hk with rfl | rfl
   · unfold azApplyRow at hrun; rw [hm0] at hrun
@@ -1293,9 +1549,14 @@ private theorem azRow_k5_6 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
       refine azAccumFinalsV_spec (x := x) m 5 arg mult (by decide) P.finals m.fOff 0 aP aN tP tN gp
         gn false _
         C.h_foL (by omega) (by omega) (fun _ => by omega) hinv.sP hinv.sN
-        (fun _ _ _ _ _ _ hit hh => by cases hit; cases hh; exact hlt_cont _ _ _ _ _ _ hh)
+        (fun _ _ _ _ _ _ hit hh => by
+          cases hit
+          · cases hh
+          · exact hlt_cont _ _ _ _ _ _ hh)
         (fun a1 aN1 t1 tN1 gp1 gn1 hit hh1 hP1 hN1 hgp1 hgn1 hd1 => by
-          cases hit; cases hh1; simp only [show ¬(5 = 1 ∨ 5 = 3) by decide, show ¬(5 = 4) by decide,
+          cases hit
+          case false => cases hh1
+          simp only [show ¬(5 = 1 ∨ 5 = 3) by decide, show ¬(5 = 4) by decide,
             ↓reduceIte] at hd1
           have hck := hclosed_k (fun n => Nat.beq n 3) arg hv hh0
           refine hcont a1 aN1 t1 tN1 (gp1 + mult * (te * 100000000)) gn1 hh1 ⟨hP1, hN1, ?_⟩
@@ -1341,9 +1602,14 @@ private theorem azRow_k5_6 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
       refine azAccumFinalsV_spec (x := x) m 6 arg mult (by decide) P.finals m.fOff 0 aP aN tP tN gp
         gn false _
         C.h_foL (by omega) (by omega) (fun _ => by omega) hinv.sP hinv.sN
-        (fun _ _ _ _ _ _ hit hh => by cases hit; cases hh; exact hlt_cont _ _ _ _ _ _ hh)
+        (fun _ _ _ _ _ _ hit hh => by
+          cases hit
+          · cases hh
+          · exact hlt_cont _ _ _ _ _ _ hh)
         (fun a1 aN1 t1 tN1 gp1 gn1 hit hh1 hP1 hN1 hgp1 hgn1 hd1 => by
-          cases hit; cases hh1; simp only [show ¬(6 = 1 ∨ 6 = 3) by decide, show ¬(6 = 4) by decide,
+          cases hit
+          case false => cases hh1
+          simp only [show ¬(6 = 1 ∨ 6 = 3) by decide, show ¬(6 = 4) by decide,
             show ¬(6 = 5) by decide, ↓reduceIte] at hd1
           have hck := hclosed_k (fun n => Nat.ble n 4) arg hv hh0
           refine hcont a1 aN1 t1 tN1 (gp1 + mult * (te * 100000000)) gn1 hh1 ⟨hP1, hN1, ?_⟩
@@ -1421,16 +1687,18 @@ private theorem azRow_k7_8 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
           => (hlt_cont _ _ _ _ _ _ hh).1) hrun
         rwa [azAddSlot_snd] at this
       obtain ⟨hP1, hdP1⟩ := azSlots_add (col := arg) (x := x) hinv.sP (by omega) hlt_P
-      have hbound : m.rfBase + m.fOff[arg]'(by omega) + f.length ≤ N := by have := hoff_lt_f arg hfi
-        (by omega); rw [hfeq] at this; omega
+      have hbound : m.rfBase + m.fOff[arg]'(by omega) + f.length ≤ N := by
+        have := hoff_lt_f arg hfi (by omega)
+        rw [hfeq] at this
+        omega
       refine azAddRangeP_spec (x := x) f.length _ _ _ hbound hinv.sN (fun _ _ hh => (hlt_cont _ _ _
         _ _ _ hh).2)
         (fun aN1 tN1 hh hN1 hdN1 => by
           obtain ⟨hFL, _⟩ := faceOfFinal_spec hemb (hfeq ▸ List.getElem_mem hfi)
           have hge2 : 2 ≤ f.length := by have := (ht.1 _ hFL).1; rw [length_faceOfFinal hemb (hfeq ▸
             List.getElem_mem hfi)] at this; omega
-          have hτeq := W.hτ_eq _ hFL; rw [length_faceOfFinal hemb (hfeq ▸ List.getElem_mem hfi)] at
-            hτeq
+          have hτeq := W.hτ_eq _ hFL
+          rw [length_faceOfFinal hemb (hfeq ▸ List.getElem_mem hfi)] at hτeq
           refine hcont _ aN1 _ tN1 gp (gn + mult * ((f.length - 2) * 3692879000000)) hh ⟨hP1, hN1,
             ?_⟩
           rw [hdP1, hdN1, hx_τf arg hfi, hfeq, hsum_rf f hfi hfeq, hτeq]; push_cast; rw
@@ -1459,16 +1727,18 @@ private theorem azRow_k7_8 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
           => (hlt_cont _ _ _ _ _ _ hh).2) hrun
         rwa [azAddSlot_snd] at this
       obtain ⟨hN1, hdN1⟩ := azSlots_add (col := arg) (x := x) hinv.sN (by omega) hlt_N
-      have hbound : m.rfBase + m.fOff[arg]'(by omega) + f.length ≤ N := by have := hoff_lt_f arg hfi
-        (by omega); rw [hfeq] at this; omega
+      have hbound : m.rfBase + m.fOff[arg]'(by omega) + f.length ≤ N := by
+        have := hoff_lt_f arg hfi (by omega)
+        rw [hfeq] at this
+        omega
       refine azAddRangeP_spec (x := x) f.length _ _ _ hbound hinv.sP (fun _ _ hh => (hlt_cont _ _ _
         _ _ _ hh).1)
         (fun aP1 tP1 hh hP1 hdP1 => by
           obtain ⟨hFL, _⟩ := faceOfFinal_spec hemb (hfeq ▸ List.getElem_mem hfi)
           have hge2 : 2 ≤ f.length := by have := (ht.1 _ hFL).1; rw [length_faceOfFinal hemb (hfeq ▸
             List.getElem_mem hfi)] at this; omega
-          have hτeq := W.hτ_eq _ hFL; rw [length_faceOfFinal hemb (hfeq ▸ List.getElem_mem hfi)] at
-            hτeq
+          have hτeq := W.hτ_eq _ hFL
+          rw [length_faceOfFinal hemb (hfeq ▸ List.getElem_mem hfi)] at hτeq
           refine hcont aP1 _ tP1 _ (gp + mult * ((f.length - 2) * 3692878000000)) gn hh ⟨hP1, hN1,
             ?_⟩
           rw [hdP1, hdN1, hx_τf arg hfi, hfeq, hsum_rf f hfi hfeq, hτeq]; push_cast; rw
@@ -1478,6 +1748,286 @@ private theorem azRow_k7_8 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
           have hstep := mul_le_mul_of_nonneg_left hc.2.2.1 (show 0 ≤ (↑mult : ℝ) * ((f.length : ℝ) -
             2) * 1000000000000 by positivity)
           simp only [azSC, Nat.cast_ofNat] at *; linarith only [hinv.ineq, hstep]) hrun
+
+private theorem azTriangleFaceRow {L : fgraph ℕ} {W : AzimTauWitness L} {φ : ℕ → ℕ}
+    {F : List ℕ} {m : AzMeta} {kind k fi j off v vn vp mult aP aN tP tN gp gn N : ℕ}
+    {x : ℕ → ℝ} {cont : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Bool}
+    (hFL : F ∈ L) (hsize : F.length = k) (hd_n : (φ v, φ vn) ∈ listPairs F)
+    (jF : ℕ) (hjF : jF < F.length) (hF0 : F[jF] = φ v)
+    (hF1 : F[(jF + 1) % F.length]'(Nat.mod_lt _ (by omega)) = φ vn)
+    (hF2 : F[(jF + F.length - 1) % F.length]'(Nat.mod_lt _ (by omega)) = φ vp)
+    (h_τf : x fi = W.τ F) (h_ac : x (m.afBase + off + j) = W.a (φ v, φ vn))
+    (h_rc : x (m.rfBase + off + j) = W.r (φ v, φ vn))
+    (hyv : x (m.yBase + v) = W.y (φ v)) (hyvn : x (m.yBase + vn) = W.y (φ vn))
+    (hyvp : x (m.yBase + vp) = W.y (φ vp))
+    (h_e1 : x (m.eBase + azEIdx v vn) = W.e (φ v, φ vn))
+    (h_e2 : x (m.eBase + azEIdx v vp) = W.e (φ v, φ vp))
+    (hfi : fi < N) (hac : m.afBase + off + j < N) (hrc : m.rfBase + off + j < N)
+    (hy0 : m.yBase + v < N) (hy1 : m.yBase + vn < N) (hy2 : m.yBase + vp < N)
+    (he1 : m.eBase + azEIdx v vn < N) (he2 : m.eBase + azEIdx v vp < N)
+    (hk1 : 9 ≤ kind) (hk2 : kind ≤ 13)
+    (hinv : AzInv N x aP aN tP tN gp gn)
+    (hlt_cont : ∀ aP' aN' tP' tN' gp' gn', cont aP' aN' tP' tN' gp' gn' = true →
+      tP' < 2 ^ 64 ∧ tN' < 2 ^ 64)
+    (hcont : ∀ aP' aN' tP' tN' gp' gn', cont aP' aN' tP' tN' gp' gn' = true →
+      AzInv N x aP' aN' tP' tN' gp' gn' → False)
+    (hrun : azApplyFaceRow m kind k fi j off v vn vp mult aP aN tP tN gp gn cont = true) :
+    False := by
+  have hmult_nn : (0 : ℝ) ≤ (mult : ℝ) * 1000000000000 := by positivity
+  simp only [azApplyFaceRow, azSC, nat_add_eq', nat_mul_eq'] at hrun
+  have hkc : kind = 9 ∨ kind = 10 ∨ kind = 11 ∨ kind = 12 ∨ kind = 13 := by omega
+  rcases hkc with rfl | rfl | rfl | rfl | rfl
+  · simp only [Nat.beq_refl, ↓reduceIte] at hrun
+    by_cases hk3 : k = 3
+    · rw [ite_eq_left (Nat.beq_eq.mpr hk3)] at hrun
+      obtain ⟨hP_lt, _⟩ := hlt_cont _ _ _ _ _ _ hrun
+      simp only [azAddSlot_snd] at hP_lt
+      obtain ⟨hP1, hdP1⟩ := azSlots_add (col := fi) (val := mult * 1000000) (x := x) hinv.sP (by
+        omega) (by omega)
+      obtain ⟨hP2, hdP2⟩ := azSlots_add (col := m.afBase + off + j) (val := mult * 626000) (x :=
+        x) hP1 (by omega) (by rw [azAddSlot_snd]; omega)
+      have hst := mul_le_mul_of_nonneg_left (W.htri_p1 F hFL (by omega) (φ v, φ vn) hd_n)
+        hmult_nn
+      refine hcont _ aN _ tN (gp + mult * 770000000000) gn hrun ⟨hP2, hinv.sN, ?_⟩
+      rw [hdP2, hdP1, h_τf, h_ac]; push_cast; linarith only [hinv.ineq, hst]
+    · rw [ite_eq_right (by simp [nat_beq_false hk3])] at hrun; cases hrun
+  · simp only [show Nat.beq 10 9 = false from rfl, Nat.beq_refl, Bool.false_eq_true, ↓reduceIte]
+    at hrun
+    by_cases hk3 : k = 3
+    · rw [ite_eq_left (Nat.beq_eq.mpr hk3)] at hrun
+      obtain ⟨hP_lt, hN_lt⟩ := hlt_cont _ _ _ _ _ _ hrun
+      simp only [azAddSlot_snd] at hP_lt hN_lt
+      obtain ⟨hP1, hdP1⟩ := azSlots_add (col := fi) (val := mult * 1000000) (x := x) hinv.sP (by
+        omega) (by omega)
+      obtain ⟨hN1, hdN1⟩ := azSlots_add (col := m.afBase + off + j) (val := mult * 259000) (x :=
+        x) hinv.sN (by omega) hN_lt
+      have hst := mul_le_mul_of_nonneg_left (W.htri_p2 F hFL (by omega) (φ v, φ vn) hd_n)
+        hmult_nn
+      refine hcont _ _ _ _ gp (gn + mult * 320000000000) hrun ⟨hP1, hN1, ?_⟩
+      rw [hdP1, hdN1, h_τf, h_ac]; push_cast; linarith only [hinv.ineq, hst]
+    · rw [ite_eq_right (by simp [nat_beq_false hk3])] at hrun; cases hrun
+  · simp only [show Nat.beq 11 9 = false from rfl, show Nat.beq 11 10 = false from rfl,
+    Nat.beq_refl, Bool.false_eq_true, ↓reduceIte] at hrun
+    by_cases hk3 : k = 3
+    · rw [ite_eq_left (Nat.beq_eq.mpr hk3)] at hrun
+      obtain ⟨hP_lt, hN_lt⟩ := hlt_cont _ _ _ _ _ _ hrun
+      simp only [azAddSlot_snd] at hP_lt hN_lt
+      obtain ⟨hP1, hdP1⟩ := azSlots_add (col := fi) (val := mult * 1000000) (x := x) hinv.sP (by
+        omega) (by omega)
+      obtain ⟨hN1, hdN1⟩ := azSlots_add (col := m.afBase + off + j) (val := mult * 507000) (x :=
+        x) hinv.sN (by omega) hN_lt
+      have hst := mul_le_mul_of_nonneg_left (W.htri_p3 F hFL (by omega) (φ v, φ vn) hd_n)
+        hmult_nn
+      refine hcont _ _ _ _ gp (gn + mult * 724000000000) hrun ⟨hP1, hN1, ?_⟩
+      rw [hdP1, hdN1, h_τf, h_ac]; push_cast; linarith only [hinv.ineq, hst]
+    · rw [ite_eq_right (by simp [nat_beq_false hk3])] at hrun; cases hrun
+  · simp only [show Nat.beq 12 9 = false from rfl, show Nat.beq 12 10 = false from rfl, show
+    Nat.beq 12 11 = false from rfl, Nat.beq_refl, Bool.false_eq_true, ↓reduceIte] at hrun
+    by_cases hk3 : k = 3
+    · rw [ite_eq_left (Nat.beq_eq.mpr hk3)] at hrun
+      obtain ⟨hP_lt, hN_lt⟩ := hlt_cont _ _ _ _ _ _ hrun
+      simp only [azAddSlot_snd] at hP_lt hN_lt
+      obtain ⟨hP1, hdP1⟩ := azSlots_add (col := fi) (val := mult * 1000000) (x := x) hinv.sP (by
+        omega) (by omega)
+      obtain ⟨hN1, hdN1⟩ := azSlots_add (col := m.yBase + v) (val := mult * 180000) (x := x)
+        hinv.sN (by omega) (by omega)
+      obtain ⟨hN2, hdN2⟩ := azSlots_add (col := m.yBase + vn) (val := mult * 180000) (x := x)
+        hN1 (by omega) (by rw [azAddSlot_snd]; omega)
+      obtain ⟨hN3, hdN3⟩ := azSlots_add (col := m.yBase + vp) (val := mult * 180000) (x := x)
+        hN2 (by omega) (by simp only [azAddSlot_snd]; omega)
+      obtain ⟨hN4, hdN4⟩ := azSlots_add (col := m.eBase + azEIdx v vn) (val := mult * 125000) (x
+        := x) hN3 (by omega) (by simp only [azAddSlot_snd]; omega)
+      obtain ⟨hN5, hdN5⟩ := azSlots_add (col := m.eBase + azEIdx v vp) (val := mult * 125000) (x
+        := x) hN4 (by omega) (by simp only [azAddSlot_snd]; omega)
+      have htr := W.htri_112 F hFL (by omega) jF hjF; dsimp only at htr; rw [hF0, hF1, hF2] at htr
+      have hst := mul_le_mul_of_nonneg_left htr hmult_nn
+      refine hcont _ _ _ _ gp (gn + mult * 1581000000000) hrun ⟨hP1, hN5, ?_⟩
+      rw [hdP1, hdN5, hdN4, hdN3, hdN2, hdN1, h_τf, hyv, hyvn, hyvp, h_e1, h_e2]
+      push_cast
+      linarith only [hinv.ineq, hst]
+    · rw [ite_eq_right (by simp [nat_beq_false hk3])] at hrun; cases hrun
+  · simp only [show Nat.beq 13 9 = false from rfl, show Nat.beq 13 10 = false from rfl, show
+    Nat.beq 13 11 = false from rfl, show Nat.beq 13 12 = false from rfl, Nat.beq_refl,
+    Bool.false_eq_true, ↓reduceIte] at hrun
+    by_cases hk3 : k = 3
+    · rw [ite_eq_left (Nat.beq_eq.mpr hk3)] at hrun
+      obtain ⟨hP_lt, hN_lt⟩ := hlt_cont _ _ _ _ _ _ hrun
+      simp only [azAddSlot_snd] at hP_lt hN_lt
+      obtain ⟨hP1, hdP1⟩ := azSlots_add (col := m.rfBase + off + j) (val := mult * 1000000) (x
+        := x) hinv.sP (by omega) (by omega)
+      obtain ⟨hP2, hdP2⟩ := azSlots_add (col := m.yBase + vn) (val := mult * 363900) (x := x)
+        hP1 (by omega) (by rw [azAddSlot_snd]; omega)
+      obtain ⟨hP3, hdP3⟩ := azSlots_add (col := m.yBase + vp) (val := mult * 363900) (x := x)
+        hP2 (by omega) (by simp only [azAddSlot_snd]; omega)
+      obtain ⟨hP4, hdP4⟩ := azSlots_add (col := m.eBase + azEIdx v vn) (val := mult * 363900) (x
+        := x) hP3 (by omega) (by simp only [azAddSlot_snd]; omega)
+      obtain ⟨hP5, hdP5⟩ := azSlots_add (col := m.eBase + azEIdx v vp) (val := mult * 363900) (x
+        := x) hP4 (by omega) (by simp only [azAddSlot_snd]; omega)
+      obtain ⟨hN1, hdN1⟩ := azSlots_add (col := m.yBase + v) (val := mult * 600000) (x := x)
+        hinv.sN (by omega) hN_lt
+      have htr := W.htri_107 F hFL (by omega) jF hjF; dsimp only at htr; rw [hF0, hF1, hF2] at htr
+      have hst := mul_le_mul_of_nonneg_left htr hmult_nn
+      refine hcont _ _ _ _ (gp + mult * 2942000000000) gn hrun ⟨hP5, hN1, ?_⟩
+      rw [hdP5, hdP4, hdP3, hdP2, hdP1, hdN1, h_rc, hyv, hyvn, hyvp, h_e1, h_e2]
+      push_cast
+      linarith only [hinv.ineq, hst]
+    · rw [ite_eq_right (by simp [nat_beq_false hk3])] at hrun; cases hrun
+
+private theorem azRemainingFaceRow {L : fgraph ℕ} {W : AzimTauWitness L} {φ : ℕ → ℕ}
+    {F : List ℕ} {m : AzMeta} {kind k fi j off v vn vp mult aP aN tP tN gp gn N : ℕ}
+    {x : ℕ → ℝ} {cont : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Bool}
+    (hFL : F ∈ L) (hsize : F.length = k) (hd_n : (φ v, φ vn) ∈ listPairs F)
+    (jF : ℕ) (hjF : jF < F.length) (hF0 : F[jF] = φ v)
+    (hF1 : F[(jF + 1) % F.length]'(Nat.mod_lt _ (by omega)) = φ vn)
+    (hF2 : F[(jF + F.length - 1) % F.length]'(Nat.mod_lt _ (by omega)) = φ vp)
+    (h_τf : x fi = W.τ F) (h_ac : x (m.afBase + off + j) = W.a (φ v, φ vn))
+    (h_rc : x (m.rfBase + off + j) = W.r (φ v, φ vn))
+    (hyv : x (m.yBase + v) = W.y (φ v)) (hyvn : x (m.yBase + vn) = W.y (φ vn))
+    (hyvp : x (m.yBase + vp) = W.y (φ vp))
+    (h_e1 : x (m.eBase + azEIdx v vn) = W.e (φ v, φ vn))
+    (h_e2 : x (m.eBase + azEIdx v vp) = W.e (φ v, φ vp))
+    (hfi : fi < N) (hac : m.afBase + off + j < N) (hrc : m.rfBase + off + j < N)
+    (hy0 : m.yBase + v < N) (hy1 : m.yBase + vn < N) (hy2 : m.yBase + vp < N)
+    (he1 : m.eBase + azEIdx v vn < N) (he2 : m.eBase + azEIdx v vp < N)
+    (ht : tameTightS7_fgraph L) (hk1 : 14 ≤ kind) (hk2 : kind ≤ 18)
+    (hinv : AzInv N x aP aN tP tN gp gn)
+    (hlt_cont : ∀ aP' aN' tP' tN' gp' gn', cont aP' aN' tP' tN' gp' gn' = true →
+      tP' < 2 ^ 64 ∧ tN' < 2 ^ 64)
+    (hcont : ∀ aP' aN' tP' tN' gp' gn', cont aP' aN' tP' tN' gp' gn' = true →
+      AzInv N x aP' aN' tP' tN' gp' gn' → False)
+    (hrun : azApplyFaceRow m kind k fi j off v vn vp mult aP aN tP tN gp gn cont = true) :
+    False := by
+  have hmult_nn : (0 : ℝ) ≤ (mult : ℝ) * 1000000000000 := by positivity
+  simp only [azApplyFaceRow, azSC, nat_add_eq', nat_mul_eq'] at hrun
+  have hkc : kind = 14 ∨ kind = 15 ∨ kind = 16 ∨ kind = 17 ∨ kind = 18 := by omega
+  rcases hkc with rfl | rfl | rfl | rfl | rfl
+  · simp only [show Nat.beq 14 9 = false from rfl, show Nat.beq 14 10 = false from rfl, show
+    Nat.beq 14 11 = false from rfl, show Nat.beq 14 12 = false from rfl, show Nat.beq 14 13 =
+    false from rfl, Nat.beq_refl, Bool.false_eq_true, ↓reduceIte] at hrun
+    have hmc := (az_mcc_f_bounds W hFL (ht.1 F hFL).1 hd_n).1; dsimp only at hmc; rw [hsize]
+      at hmc
+    by_cases hk3 : k = 3
+    · simp only [Nat.beq_eq.mpr hk3, ↓reduceIte] at hrun; simp only [hk3, ↓reduceIte] at hmc
+      obtain ⟨hP_lt, hN_lt⟩ := hlt_cont _ _ _ _ _ _ hrun
+      simp only [azAddSlot_snd] at hP_lt hN_lt
+      obtain ⟨hP1, hdP1⟩ := azSlots_add (col := m.rfBase + off + j) (val := mult * 1000000) (x
+        := x) hinv.sP (by omega) (by omega)
+      obtain ⟨hN1, hdN1⟩ := azSlots_add (col := m.afBase + off + j) (val := mult * 1000000) (x
+        := x) hinv.sN (by omega) (by omega)
+      obtain ⟨hN2, hdN2⟩ := azSlots_add (col := m.yBase + v) (val := mult * 287515) (x := x) hN1
+        (by omega) (by rw [azAddSlot_snd]; omega)
+      have hst := mul_le_mul_of_nonneg_left hmc hmult_nn
+      refine hcont _ _ _ _ gp (gn + mult * 575030000000) hrun ⟨hP1, hN2, ?_⟩
+      rw [hdP1, hdN2, hdN1, h_rc, h_ac, hyv]; push_cast; linarith only [hinv.ineq, hst]
+    · simp only [nat_beq_false hk3, Bool.false_eq_true, ↓reduceIte] at hrun
+      simp only [hk3, ↓reduceIte] at hmc
+      obtain ⟨hP_lt, hN_lt⟩ := hlt_cont _ _ _ _ _ _ hrun
+      simp only [azAddSlot_snd] at hP_lt hN_lt
+      obtain ⟨hP1, hdP1⟩ := azSlots_add (col := m.rfBase + off + j) (val := mult * 1000000) (x
+        := x) hinv.sP (by omega) (by omega)
+      obtain ⟨hN1, hdN1⟩ := azSlots_add (col := m.afBase + off + j) (val := mult * 1000000) (x
+        := x) hinv.sN (by omega) (by omega)
+      obtain ⟨hN2, hdN2⟩ := azSlots_add (col := m.yBase + v) (val := mult * 388079) (x := x) hN1
+        (by omega) (by rw [azAddSlot_snd]; omega)
+      have hst := mul_le_mul_of_nonneg_left hmc hmult_nn
+      refine hcont _ _ _ _ gp (gn + mult * 776158000000) hrun ⟨hP1, hN2, ?_⟩
+      rw [hdP1, hdN2, hdN1, h_rc, h_ac, hyv]; push_cast; linarith only [hinv.ineq, hst]
+  · simp only [show Nat.beq 15 9 = false from rfl, show Nat.beq 15 10 = false from rfl, show
+    Nat.beq 15 11 = false from rfl, show Nat.beq 15 12 = false from rfl, show Nat.beq 15 13 =
+    false from rfl, show Nat.beq 15 14 = false from rfl, Nat.beq_refl, Bool.false_eq_true,
+    ↓reduceIte] at hrun
+    have hmc := (az_mcc_f_bounds W hFL (ht.1 F hFL).1 hd_n).2; dsimp only at hmc; rw [hsize]
+      at hmc
+    by_cases hk3 : k = 3
+    · simp only [Nat.beq_eq.mpr hk3, ↓reduceIte] at hrun; simp only [hk3, ↓reduceIte] at hmc
+      obtain ⟨hP_lt, hN_lt⟩ := hlt_cont _ _ _ _ _ _ hrun
+      simp only [azAddSlot_snd] at hP_lt hN_lt
+      obtain ⟨hN1, hdN1⟩ := azSlots_add (col := m.rfBase + off + j) (val := mult * 1000000) (x
+        := x) hinv.sN (by omega) (by omega)
+      obtain ⟨hP1, hdP1⟩ := azSlots_add (col := m.afBase + off + j) (val := mult * 1000000) (x
+        := x) hinv.sP (by omega) (by omega)
+      obtain ⟨hP2, hdP2⟩ := azSlots_add (col := m.yBase + v) (val := mult * 638816) (x := x) hP1
+        (by omega) (by rw [azAddSlot_snd]; omega)
+      have hst := mul_le_mul_of_nonneg_left hmc hmult_nn
+      refine hcont _ _ _ _ (gp + mult * 1277632000000) gn hrun ⟨hP2, hN1, ?_⟩
+      rw [hdP2, hdP1, hdN1, h_rc, h_ac, hyv]; push_cast; linarith only [hinv.ineq, hst]
+    · simp only [nat_beq_false hk3, Bool.false_eq_true, ↓reduceIte] at hrun
+      simp only [hk3, ↓reduceIte] at hmc
+      obtain ⟨hP_lt, hN_lt⟩ := hlt_cont _ _ _ _ _ _ hrun
+      simp only [azAddSlot_snd] at hP_lt hN_lt
+      obtain ⟨hN1, hdN1⟩ := azSlots_add (col := m.rfBase + off + j) (val := mult * 1000000) (x
+        := x) hinv.sN (by omega) (by omega)
+      obtain ⟨hP1, hdP1⟩ := azSlots_add (col := m.afBase + off + j) (val := mult * 1000000) (x
+        := x) hinv.sP (by omega) (by omega)
+      obtain ⟨hP2, hdP2⟩ := azSlots_add (col := m.yBase + v) (val := mult * 1060169) (x := x)
+        hP1 (by omega) (by rw [azAddSlot_snd]; omega)
+      have hst := mul_le_mul_of_nonneg_left hmc hmult_nn
+      refine hcont _ _ _ _ (gp + mult * 2120338000000) gn hrun ⟨hP2, hN1, ?_⟩
+      rw [hdP2, hdP1, hdN1, h_rc, h_ac, hyv]; push_cast; linarith only [hinv.ineq, hst]
+  · simp only [show Nat.beq 16 9 = false from rfl, show Nat.beq 16 10 = false from rfl, show
+    Nat.beq 16 11 = false from rfl, show Nat.beq 16 12 = false from rfl, show Nat.beq 16 13 =
+    false from rfl, show Nat.beq 16 14 = false from rfl, show Nat.beq 16 15 = false from rfl,
+    Nat.beq_refl, Bool.false_eq_true, ↓reduceIte] at hrun
+    by_cases hk4 : k = 4
+    · rw [ite_eq_left (Nat.beq_eq.mpr hk4)] at hrun
+      obtain ⟨hP_lt, _⟩ := hlt_cont _ _ _ _ _ _ hrun
+      simp only [azAddSlot_snd] at hP_lt
+      obtain ⟨hP1, hdP1⟩ := azSlots_add (col := fi) (val := mult * 1000000) (x := x) hinv.sP (by
+        omega) (by omega)
+      obtain ⟨hP2, hdP2⟩ := azSlots_add (col := m.afBase + off + j) (val := mult * 757300) (x :=
+        x) hP1 (by omega) (by rw [azAddSlot_snd]; omega)
+      have hst := mul_le_mul_of_nonneg_left (W.hquad_q3 F hFL (by omega) (φ v, φ vn) hd_n)
+        hmult_nn
+      refine hcont _ aN _ tN (gp + mult * 1433000000000) gn hrun ⟨hP2, hinv.sN, ?_⟩
+      rw [hdP2, hdP1, h_τf, h_ac]; push_cast; linarith only [hinv.ineq, hst]
+    · rw [ite_eq_right (by simp [nat_beq_false hk4])] at hrun; cases hrun
+  · simp only [show Nat.beq 17 9 = false from rfl, show Nat.beq 17 10 = false from rfl, show
+    Nat.beq 17 11 = false from rfl, show Nat.beq 17 12 = false from rfl, show Nat.beq 17 13 =
+    false from rfl, show Nat.beq 17 14 = false from rfl, show Nat.beq 17 15 = false from rfl,
+    show Nat.beq 17 16 = false from rfl, Nat.beq_refl, Bool.false_eq_true, ↓reduceIte] at hrun
+    by_cases hk4 : k = 4
+    · rw [ite_eq_left (Nat.beq_eq.mpr hk4)] at hrun
+      obtain ⟨hP_lt, hN_lt⟩ := hlt_cont _ _ _ _ _ _ hrun
+      simp only [azAddSlot_snd] at hP_lt hN_lt
+      obtain ⟨hP1, hdP1⟩ := azSlots_add (col := fi) (val := mult * 1000000) (x := x) hinv.sP (by
+        omega) (by omega)
+      obtain ⟨hN1, hdN1⟩ := azSlots_add (col := m.afBase + off + j) (val := mult * 453000) (x :=
+        x) hinv.sN (by omega) hN_lt
+      have hst := mul_le_mul_of_nonneg_left (W.hquad_q4 F hFL (by omega) (φ v, φ vn) hd_n)
+        hmult_nn
+      refine hcont _ _ _ _ gp (gn + mult * 777000000000) hrun ⟨hP1, hN1, ?_⟩
+      rw [hdP1, hdN1, h_τf, h_ac]; push_cast; linarith only [hinv.ineq, hst]
+    · rw [ite_eq_right (by simp [nat_beq_false hk4])] at hrun; cases hrun
+  · simp only [show Nat.beq 18 9 = false from rfl, show Nat.beq 18 10 = false from rfl, show
+    Nat.beq 18 11 = false from rfl, show Nat.beq 18 12 = false from rfl, show Nat.beq 18 13 =
+    false from rfl, show Nat.beq 18 14 = false from rfl, show Nat.beq 18 15 = false from rfl,
+    show Nat.beq 18 16 = false from rfl, show Nat.beq 18 17 = false from rfl,
+    Bool.false_eq_true, ↓reduceIte] at hrun
+    by_cases hk4 : 3 < k
+    · rw [ite_eq_left (Nat.blt_eq.mpr hk4)] at hrun
+      obtain ⟨hP_lt, hN_lt⟩ := hlt_cont _ _ _ _ _ _ hrun
+      simp only [azAddSlot_snd] at hP_lt hN_lt
+      obtain ⟨hP1, hdP1⟩ := azSlots_add (col := m.afBase + off + j) (val := mult * 1000000) (x
+        := x) hinv.sP (by omega) (by omega)
+      obtain ⟨hP2, hdP2⟩ := azSlots_add (col := m.yBase + vn) (val := mult * 402000) (x := x)
+        hP1 (by omega) (by rw [azAddSlot_snd]; omega)
+      obtain ⟨hP3, hdP3⟩ := azSlots_add (col := m.yBase + vp) (val := mult * 402000) (x := x)
+        hP2 (by omega) (by simp only [azAddSlot_snd]; omega)
+      obtain ⟨hP4, hdP4⟩ := azSlots_add (col := m.eBase + azEIdx v vn) (val := mult * 402000) (x
+        := x) hP3 (by omega) (by simp only [azAddSlot_snd]; omega)
+      obtain ⟨hP5, hdP5⟩ := azSlots_add (col := m.eBase + azEIdx v vp) (val := mult * 402000) (x
+        := x) hP4 (by omega) (by simp only [azAddSlot_snd]; omega)
+      obtain ⟨hN1, hdN1⟩ := azSlots_add (col := m.yBase + v) (val := mult * 315000) (x := x)
+        hinv.sN (by omega) hN_lt
+      have hnt := W.hnontri_106 F hFL (by omega) jF hjF
+      dsimp only at hnt
+      rw [hF0, hF1, hF2] at hnt
+      have hst := mul_le_mul_of_nonneg_left hnt hmult_nn
+      refine hcont _ _ _ _ (gp + mult * 4215000000000) gn hrun ⟨hP5, hN1, ?_⟩
+      rw [hdP5, hdP4, hdP3, hdP2, hdP1, hdN1, h_ac, hyv, hyvn, hyvp, h_e1, h_e2]
+      push_cast
+      linarith only [hinv.ineq, hst]
+    · rw [ite_eq_right (by simp [Nat.blt_eq, hk4])] at hrun; cases hrun
 
 private theorem azRow_k9_18 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
     (ht : tameTightS7_fgraph L) {W : AzimTauWitness L} {P : PeelState} {φ : ℕ → ℕ}
@@ -1506,14 +2056,13 @@ private theorem azRow_k9_18 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
   have hx_τf : ∀ i (hi : i < P.finals.length), x i = W.τ (faceOfFinal P L φ (P.finals[i]'hi)) :=
     C.hx_τf
   have hx_y : ∀ v (_ : v < P.nv), x (m.yBase + v) = W.y (φ v) := C.hx_y
-  have hmult_nn : (0 : ℝ) ≤ (mult : ℝ) * 1000000000000 := by positivity
   unfold azApplyRow at hrun; rw [hm0] at hrun
   simp only [nat_beq_false (show kind ≠ 0 by omega), nat_beq_false (show kind ≠ 1 by omega),
     nat_beq_false (show kind ≠ 2 by omega), nat_beq_false (show kind ≠ 3 by omega),
     nat_beq_false (show kind ≠ 4 by omega), nat_beq_false (show kind ≠ 5 by omega),
     nat_beq_false (show kind ≠ 6 by omega), nat_beq_false (show kind ≠ 7 by omega),
     nat_beq_false (show kind ≠ 8 by omega), Nat.ble_eq.mpr hk1, Nat.ble_eq.mpr hk2,
-    Bool.and_self, Bool.false_eq_true, ↓reduceIte, nat_add_eq', nat_mul_eq', nat_sub_eq'] at hrun
+    Bool.and_self, Bool.false_eq_true, ↓reduceIte, nat_add_eq', nat_sub_eq'] at hrun
   set fi := Nat.shiftRight arg 3; set j := Nat.land arg 7
   cases hg : azGetOpt P.finals fi with
   | none => rw [hg] at hrun; cases hrun
@@ -1547,8 +2096,9 @@ private theorem azRow_k9_18 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
       obtain ⟨hFL, hcF⟩ := faceOfFinal_spec hemb hfm
       obtain ⟨jF, hjF, hlen_eq, hF0, hF1, hF2⟩ := cong_shift_getElem hcF hj
       set F := faceOfFinal P L φ f
-      have hd_n : (φ v, φ vn) ∈ listPairs F := by rw [← hF0, ← hF1, ← listPairs_getElem hjF]; exact
-        List.getElem_mem _
+      have hd_n : (φ v, φ vn) ∈ listPairs F := by
+        rw [← hF0, ← hF1, ← listPairs_getElem hjF]
+        exact List.getElem_mem _
       have hd_p : (φ vp, φ v) ∈ listPairs F := by
         have hjFp : (jF + F.length - 1) % F.length < F.length := Nat.mod_lt _ (by omega)
         have hnxt : ((jF + F.length - 1) % F.length + 1) % F.length = jF := by
@@ -1562,8 +2112,9 @@ private theorem azRow_k9_18 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
           hjFp) = (φ vp, φ v) := by
           rw [listPairs_getElem hjFp]
           refine Prod.ext ?_ ?_
-          · exact hF2.trans (congrArg φ (hf_idx _ _ (Nat.mod_lt _ (by omega)) hjp_lt (by change (j +
-            k - 1) % k = (j + (k - 1)) % k; rw [show j + k - 1 = j + (k - 1) by omega])))
+          · exact hF2.trans (congrArg φ (hf_idx _ _ (Nat.mod_lt _ (by omega)) hjp_lt (by
+              change (j + k - 1) % k = (j + (k - 1)) % k
+              rw [show j + k - 1 = j + (k - 1) by omega])))
           · exact (hF_idx _ jF (Nat.mod_lt _ (by omega)) hjF hnxt).trans hF0
         rw [← heq_d]; exact List.getElem_mem _
       have h_e1 : x (m.eBase + azEIdx v vn) = W.e (φ v, φ vn) := C.hx_e F hFL v vn hv_lt hvn_lt
@@ -1579,229 +2130,51 @@ private theorem azRow_k9_18 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
         have := C.hx_rf fi hfi j (by rwa [hfeq]); rw [← C.h_foE fi hfi h_fo_lt] at this; simpa
           [hfeq, v, vn] using this
       have h_τf : x fi = W.τ F := by rw [hx_τf fi hfi, hfeq]
-      have h_off_lt : off + j < m.nd := Nat.lt_of_lt_of_le (Nat.add_lt_add_left hj _) (by simpa
-        [hfeq] using C.hoff_lt_f fi hfi h_fo_lt)
+      have h_off_lt : off + j < m.nd := Nat.lt_of_lt_of_le (Nat.add_lt_add_left hj _) (by
+        simpa [hfeq] using C.hoff_lt_f fi hfi h_fo_lt)
       have h_e1_lt : azEIdx v vn < m.ne := by rw [h_ne]; exact azEIdx_lt hv_lt hvn_lt hne_n
       have h_e2_lt : azEIdx v vp < m.ne := by rw [h_ne]; exact azEIdx_lt hv_lt hvp_lt hne_p
-      have hkc : kind = 9 ∨ kind = 10 ∨ kind = 11 ∨ kind = 12 ∨ kind = 13 ∨ kind = 14 ∨ kind = 15 ∨
-        kind = 16 ∨ kind = 17 ∨ kind = 18 := by omega
-      simp only [azSC] at hrun
-      rcases hkc with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-      · simp only [Nat.beq_refl, ↓reduceIte] at hrun
-        by_cases hk3 : k = 3
-        · rw [ite_eq_left (Nat.beq_eq.mpr hk3)] at hrun; obtain ⟨hP_lt, _⟩ := hlt_cont _ _ _ _ _ _
-          hrun; simp only [azAddSlot_snd] at hP_lt
-          obtain ⟨hP1, hdP1⟩ := azSlots_add (col := fi) (val := mult * 1000000) (x := x) hinv.sP (by
-            omega) (by omega)
-          obtain ⟨hP2, hdP2⟩ := azSlots_add (col := m.afBase + off + j) (val := mult * 626000) (x :=
-            x) hP1 (by omega) (by rw [azAddSlot_snd]; omega)
-          have hst := mul_le_mul_of_nonneg_left (W.htri_p1 F hFL (by omega) (φ v, φ vn) hd_n)
-            hmult_nn
-          refine hcont _ aN _ tN (gp + mult * 770000000000) gn hrun ⟨hP2, hinv.sN, ?_⟩
-          rw [hdP2, hdP1, h_τf, h_ac]; push_cast; linarith only [hinv.ineq, hst]
-        · rw [ite_eq_right (by simp [nat_beq_false hk3])] at hrun; cases hrun
-      · simp only [show Nat.beq 10 9 = false from rfl, Nat.beq_refl, Bool.false_eq_true, ↓reduceIte]
-        at hrun
-        by_cases hk3 : k = 3
-        · rw [ite_eq_left (Nat.beq_eq.mpr hk3)] at hrun; obtain ⟨hP_lt, hN_lt⟩ := hlt_cont _ _ _ _ _
-          _ hrun; simp only [azAddSlot_snd] at hP_lt hN_lt
-          obtain ⟨hP1, hdP1⟩ := azSlots_add (col := fi) (val := mult * 1000000) (x := x) hinv.sP (by
-            omega) (by omega)
-          obtain ⟨hN1, hdN1⟩ := azSlots_add (col := m.afBase + off + j) (val := mult * 259000) (x :=
-            x) hinv.sN (by omega) hN_lt
-          have hst := mul_le_mul_of_nonneg_left (W.htri_p2 F hFL (by omega) (φ v, φ vn) hd_n)
-            hmult_nn
-          refine hcont _ _ _ _ gp (gn + mult * 320000000000) hrun ⟨hP1, hN1, ?_⟩
-          rw [hdP1, hdN1, h_τf, h_ac]; push_cast; linarith only [hinv.ineq, hst]
-        · rw [ite_eq_right (by simp [nat_beq_false hk3])] at hrun; cases hrun
-      · simp only [show Nat.beq 11 9 = false from rfl, show Nat.beq 11 10 = false from rfl,
-        Nat.beq_refl, Bool.false_eq_true, ↓reduceIte] at hrun
-        by_cases hk3 : k = 3
-        · rw [ite_eq_left (Nat.beq_eq.mpr hk3)] at hrun; obtain ⟨hP_lt, hN_lt⟩ := hlt_cont _ _ _ _ _
-          _ hrun; simp only [azAddSlot_snd] at hP_lt hN_lt
-          obtain ⟨hP1, hdP1⟩ := azSlots_add (col := fi) (val := mult * 1000000) (x := x) hinv.sP (by
-            omega) (by omega)
-          obtain ⟨hN1, hdN1⟩ := azSlots_add (col := m.afBase + off + j) (val := mult * 507000) (x :=
-            x) hinv.sN (by omega) hN_lt
-          have hst := mul_le_mul_of_nonneg_left (W.htri_p3 F hFL (by omega) (φ v, φ vn) hd_n)
-            hmult_nn
-          refine hcont _ _ _ _ gp (gn + mult * 724000000000) hrun ⟨hP1, hN1, ?_⟩
-          rw [hdP1, hdN1, h_τf, h_ac]; push_cast; linarith only [hinv.ineq, hst]
-        · rw [ite_eq_right (by simp [nat_beq_false hk3])] at hrun; cases hrun
-      · simp only [show Nat.beq 12 9 = false from rfl, show Nat.beq 12 10 = false from rfl, show
-        Nat.beq 12 11 = false from rfl, Nat.beq_refl, Bool.false_eq_true, ↓reduceIte] at hrun
-        by_cases hk3 : k = 3
-        · rw [ite_eq_left (Nat.beq_eq.mpr hk3)] at hrun; obtain ⟨hP_lt, hN_lt⟩ := hlt_cont _ _ _ _ _
-          _ hrun; simp only [azAddSlot_snd] at hP_lt hN_lt
-          obtain ⟨hP1, hdP1⟩ := azSlots_add (col := fi) (val := mult * 1000000) (x := x) hinv.sP (by
-            omega) (by omega)
-          obtain ⟨hN1, hdN1⟩ := azSlots_add (col := m.yBase + v) (val := mult * 180000) (x := x)
-            hinv.sN (by omega) (by omega)
-          obtain ⟨hN2, hdN2⟩ := azSlots_add (col := m.yBase + vn) (val := mult * 180000) (x := x)
-            hN1 (by omega) (by rw [azAddSlot_snd]; omega)
-          obtain ⟨hN3, hdN3⟩ := azSlots_add (col := m.yBase + vp) (val := mult * 180000) (x := x)
-            hN2 (by omega) (by simp only [azAddSlot_snd]; omega)
-          obtain ⟨hN4, hdN4⟩ := azSlots_add (col := m.eBase + azEIdx v vn) (val := mult * 125000) (x
-            := x) hN3 (by omega) (by simp only [azAddSlot_snd]; omega)
-          obtain ⟨hN5, hdN5⟩ := azSlots_add (col := m.eBase + azEIdx v vp) (val := mult * 125000) (x
-            := x) hN4 (by omega) (by simp only [azAddSlot_snd]; omega)
-          have htr := W.htri_112 F hFL (by omega) jF hjF; dsimp only at htr; rw [hF0, hF1, hF2, show
-            j + f.length - 1 = j + (k - 1) by omega] at htr
-          have hst := mul_le_mul_of_nonneg_left htr hmult_nn
-          refine hcont _ _ _ _ gp (gn + mult * 1581000000000) hrun ⟨hP1, hN5, ?_⟩
-          rw [hdP1, hdN5, hdN4, hdN3, hdN2, hdN1, h_τf, hx_y v hv_lt, hx_y vn hvn_lt, hx_y vp
-            hvp_lt, h_e1, h_e2]; push_cast; linarith only [hinv.ineq, hst]
-        · rw [ite_eq_right (by simp [nat_beq_false hk3])] at hrun; cases hrun
-      · simp only [show Nat.beq 13 9 = false from rfl, show Nat.beq 13 10 = false from rfl, show
-        Nat.beq 13 11 = false from rfl, show Nat.beq 13 12 = false from rfl, Nat.beq_refl,
-        Bool.false_eq_true, ↓reduceIte] at hrun
-        by_cases hk3 : k = 3
-        · rw [ite_eq_left (Nat.beq_eq.mpr hk3)] at hrun; obtain ⟨hP_lt, hN_lt⟩ := hlt_cont _ _ _ _ _
-          _ hrun; simp only [azAddSlot_snd] at hP_lt hN_lt
-          obtain ⟨hP1, hdP1⟩ := azSlots_add (col := m.rfBase + off + j) (val := mult * 1000000) (x
-            := x) hinv.sP (by omega) (by omega)
-          obtain ⟨hP2, hdP2⟩ := azSlots_add (col := m.yBase + vn) (val := mult * 363900) (x := x)
-            hP1 (by omega) (by rw [azAddSlot_snd]; omega)
-          obtain ⟨hP3, hdP3⟩ := azSlots_add (col := m.yBase + vp) (val := mult * 363900) (x := x)
-            hP2 (by omega) (by simp only [azAddSlot_snd]; omega)
-          obtain ⟨hP4, hdP4⟩ := azSlots_add (col := m.eBase + azEIdx v vn) (val := mult * 363900) (x
-            := x) hP3 (by omega) (by simp only [azAddSlot_snd]; omega)
-          obtain ⟨hP5, hdP5⟩ := azSlots_add (col := m.eBase + azEIdx v vp) (val := mult * 363900) (x
-            := x) hP4 (by omega) (by simp only [azAddSlot_snd]; omega)
-          obtain ⟨hN1, hdN1⟩ := azSlots_add (col := m.yBase + v) (val := mult * 600000) (x := x)
-            hinv.sN (by omega) hN_lt
-          have htr := W.htri_107 F hFL (by omega) jF hjF; dsimp only at htr; rw [hF0, hF1, hF2, show
-            j + f.length - 1 = j + (k - 1) by omega] at htr
-          have hst := mul_le_mul_of_nonneg_left htr hmult_nn
-          refine hcont _ _ _ _ (gp + mult * 2942000000000) gn hrun ⟨hP5, hN1, ?_⟩
-          rw [hdP5, hdP4, hdP3, hdP2, hdP1, hdN1, h_rc, hx_y v hv_lt, hx_y vn hvn_lt, hx_y vp
-            hvp_lt, h_e1, h_e2]; push_cast; linarith only [hinv.ineq, hst]
-        · rw [ite_eq_right (by simp [nat_beq_false hk3])] at hrun; cases hrun
-      · simp only [show Nat.beq 14 9 = false from rfl, show Nat.beq 14 10 = false from rfl, show
-        Nat.beq 14 11 = false from rfl, show Nat.beq 14 12 = false from rfl, show Nat.beq 14 13 =
-        false from rfl, Nat.beq_refl, Bool.false_eq_true, ↓reduceIte] at hrun
-        have hmc := (az_mcc_f_bounds W hFL (ht.1 F hFL).1 hd_n).1; dsimp only at hmc; rw [hlen_eq]
-          at hmc
-        by_cases hk3 : k = 3
-        · simp only [Nat.beq_eq.mpr hk3, ↓reduceIte] at hrun; simp only [show f.length = 3 from hk3,
-          ↓reduceIte] at hmc
-          obtain ⟨hP_lt, hN_lt⟩ := hlt_cont _ _ _ _ _ _ hrun; simp only [azAddSlot_snd] at hP_lt
-            hN_lt
-          obtain ⟨hP1, hdP1⟩ := azSlots_add (col := m.rfBase + off + j) (val := mult * 1000000) (x
-            := x) hinv.sP (by omega) (by omega)
-          obtain ⟨hN1, hdN1⟩ := azSlots_add (col := m.afBase + off + j) (val := mult * 1000000) (x
-            := x) hinv.sN (by omega) (by omega)
-          obtain ⟨hN2, hdN2⟩ := azSlots_add (col := m.yBase + v) (val := mult * 287515) (x := x) hN1
-            (by omega) (by rw [azAddSlot_snd]; omega)
-          have hst := mul_le_mul_of_nonneg_left hmc hmult_nn
-          refine hcont _ _ _ _ gp (gn + mult * 575030000000) hrun ⟨hP1, hN2, ?_⟩
-          rw [hdP1, hdN2, hdN1, h_rc, h_ac, hx_y v hv_lt]; push_cast; linarith only [hinv.ineq, hst]
-        · simp only [nat_beq_false hk3, Bool.false_eq_true, ↓reduceIte] at hrun; simp only [show
-          f.length ≠ 3 from hk3, ↓reduceIte] at hmc
-          obtain ⟨hP_lt, hN_lt⟩ := hlt_cont _ _ _ _ _ _ hrun; simp only [azAddSlot_snd] at hP_lt
-            hN_lt
-          obtain ⟨hP1, hdP1⟩ := azSlots_add (col := m.rfBase + off + j) (val := mult * 1000000) (x
-            := x) hinv.sP (by omega) (by omega)
-          obtain ⟨hN1, hdN1⟩ := azSlots_add (col := m.afBase + off + j) (val := mult * 1000000) (x
-            := x) hinv.sN (by omega) (by omega)
-          obtain ⟨hN2, hdN2⟩ := azSlots_add (col := m.yBase + v) (val := mult * 388079) (x := x) hN1
-            (by omega) (by rw [azAddSlot_snd]; omega)
-          have hst := mul_le_mul_of_nonneg_left hmc hmult_nn
-          refine hcont _ _ _ _ gp (gn + mult * 776158000000) hrun ⟨hP1, hN2, ?_⟩
-          rw [hdP1, hdN2, hdN1, h_rc, h_ac, hx_y v hv_lt]; push_cast; linarith only [hinv.ineq, hst]
-      · simp only [show Nat.beq 15 9 = false from rfl, show Nat.beq 15 10 = false from rfl, show
-        Nat.beq 15 11 = false from rfl, show Nat.beq 15 12 = false from rfl, show Nat.beq 15 13 =
-        false from rfl, show Nat.beq 15 14 = false from rfl, Nat.beq_refl, Bool.false_eq_true,
-        ↓reduceIte] at hrun
-        have hmc := (az_mcc_f_bounds W hFL (ht.1 F hFL).1 hd_n).2; dsimp only at hmc; rw [hlen_eq]
-          at hmc
-        by_cases hk3 : k = 3
-        · simp only [Nat.beq_eq.mpr hk3, ↓reduceIte] at hrun; simp only [show f.length = 3 from hk3,
-          ↓reduceIte] at hmc
-          obtain ⟨hP_lt, hN_lt⟩ := hlt_cont _ _ _ _ _ _ hrun; simp only [azAddSlot_snd] at hP_lt
-            hN_lt
-          obtain ⟨hN1, hdN1⟩ := azSlots_add (col := m.rfBase + off + j) (val := mult * 1000000) (x
-            := x) hinv.sN (by omega) (by omega)
-          obtain ⟨hP1, hdP1⟩ := azSlots_add (col := m.afBase + off + j) (val := mult * 1000000) (x
-            := x) hinv.sP (by omega) (by omega)
-          obtain ⟨hP2, hdP2⟩ := azSlots_add (col := m.yBase + v) (val := mult * 638816) (x := x) hP1
-            (by omega) (by rw [azAddSlot_snd]; omega)
-          have hst := mul_le_mul_of_nonneg_left hmc hmult_nn
-          refine hcont _ _ _ _ (gp + mult * 1277632000000) gn hrun ⟨hP2, hN1, ?_⟩
-          rw [hdP2, hdP1, hdN1, h_rc, h_ac, hx_y v hv_lt]; push_cast; linarith only [hinv.ineq, hst]
-        · simp only [nat_beq_false hk3, Bool.false_eq_true, ↓reduceIte] at hrun; simp only [show
-          f.length ≠ 3 from hk3, ↓reduceIte] at hmc
-          obtain ⟨hP_lt, hN_lt⟩ := hlt_cont _ _ _ _ _ _ hrun; simp only [azAddSlot_snd] at hP_lt
-            hN_lt
-          obtain ⟨hN1, hdN1⟩ := azSlots_add (col := m.rfBase + off + j) (val := mult * 1000000) (x
-            := x) hinv.sN (by omega) (by omega)
-          obtain ⟨hP1, hdP1⟩ := azSlots_add (col := m.afBase + off + j) (val := mult * 1000000) (x
-            := x) hinv.sP (by omega) (by omega)
-          obtain ⟨hP2, hdP2⟩ := azSlots_add (col := m.yBase + v) (val := mult * 1060169) (x := x)
-            hP1 (by omega) (by rw [azAddSlot_snd]; omega)
-          have hst := mul_le_mul_of_nonneg_left hmc hmult_nn
-          refine hcont _ _ _ _ (gp + mult * 2120338000000) gn hrun ⟨hP2, hN1, ?_⟩
-          rw [hdP2, hdP1, hdN1, h_rc, h_ac, hx_y v hv_lt]; push_cast; linarith only [hinv.ineq, hst]
-      · simp only [show Nat.beq 16 9 = false from rfl, show Nat.beq 16 10 = false from rfl, show
-        Nat.beq 16 11 = false from rfl, show Nat.beq 16 12 = false from rfl, show Nat.beq 16 13 =
-        false from rfl, show Nat.beq 16 14 = false from rfl, show Nat.beq 16 15 = false from rfl,
-        Nat.beq_refl, Bool.false_eq_true, ↓reduceIte] at hrun
-        by_cases hk4 : k = 4
-        · rw [ite_eq_left (Nat.beq_eq.mpr hk4)] at hrun; obtain ⟨hP_lt, _⟩ := hlt_cont _ _ _ _ _ _
-          hrun; simp only [azAddSlot_snd] at hP_lt
-          obtain ⟨hP1, hdP1⟩ := azSlots_add (col := fi) (val := mult * 1000000) (x := x) hinv.sP (by
-            omega) (by omega)
-          obtain ⟨hP2, hdP2⟩ := azSlots_add (col := m.afBase + off + j) (val := mult * 757300) (x :=
-            x) hP1 (by omega) (by rw [azAddSlot_snd]; omega)
-          have hst := mul_le_mul_of_nonneg_left (W.hquad_q3 F hFL (by omega) (φ v, φ vn) hd_n)
-            hmult_nn
-          refine hcont _ aN _ tN (gp + mult * 1433000000000) gn hrun ⟨hP2, hinv.sN, ?_⟩
-          rw [hdP2, hdP1, h_τf, h_ac]; push_cast; linarith only [hinv.ineq, hst]
-        · rw [ite_eq_right (by simp [nat_beq_false hk4])] at hrun; cases hrun
-      · simp only [show Nat.beq 17 9 = false from rfl, show Nat.beq 17 10 = false from rfl, show
-        Nat.beq 17 11 = false from rfl, show Nat.beq 17 12 = false from rfl, show Nat.beq 17 13 =
-        false from rfl, show Nat.beq 17 14 = false from rfl, show Nat.beq 17 15 = false from rfl,
-        show Nat.beq 17 16 = false from rfl, Nat.beq_refl, Bool.false_eq_true, ↓reduceIte] at hrun
-        by_cases hk4 : k = 4
-        · rw [ite_eq_left (Nat.beq_eq.mpr hk4)] at hrun; obtain ⟨hP_lt, hN_lt⟩ := hlt_cont _ _ _ _ _
-          _ hrun; simp only [azAddSlot_snd] at hP_lt hN_lt
-          obtain ⟨hP1, hdP1⟩ := azSlots_add (col := fi) (val := mult * 1000000) (x := x) hinv.sP (by
-            omega) (by omega)
-          obtain ⟨hN1, hdN1⟩ := azSlots_add (col := m.afBase + off + j) (val := mult * 453000) (x :=
-            x) hinv.sN (by omega) hN_lt
-          have hst := mul_le_mul_of_nonneg_left (W.hquad_q4 F hFL (by omega) (φ v, φ vn) hd_n)
-            hmult_nn
-          refine hcont _ _ _ _ gp (gn + mult * 777000000000) hrun ⟨hP1, hN1, ?_⟩
-          rw [hdP1, hdN1, h_τf, h_ac]; push_cast; linarith only [hinv.ineq, hst]
-        · rw [ite_eq_right (by simp [nat_beq_false hk4])] at hrun; cases hrun
-      · simp only [show Nat.beq 18 9 = false from rfl, show Nat.beq 18 10 = false from rfl, show
-        Nat.beq 18 11 = false from rfl, show Nat.beq 18 12 = false from rfl, show Nat.beq 18 13 =
-        false from rfl, show Nat.beq 18 14 = false from rfl, show Nat.beq 18 15 = false from rfl,
-        show Nat.beq 18 16 = false from rfl, show Nat.beq 18 17 = false from rfl,
-        Bool.false_eq_true, ↓reduceIte] at hrun
-        by_cases hk4 : 3 < k
-        · rw [ite_eq_left (Nat.blt_eq.mpr hk4)] at hrun; obtain ⟨hP_lt, hN_lt⟩ := hlt_cont _ _ _ _ _
-          _ hrun; simp only [azAddSlot_snd] at hP_lt hN_lt
-          obtain ⟨hP1, hdP1⟩ := azSlots_add (col := m.afBase + off + j) (val := mult * 1000000) (x
-            := x) hinv.sP (by omega) (by omega)
-          obtain ⟨hP2, hdP2⟩ := azSlots_add (col := m.yBase + vn) (val := mult * 402000) (x := x)
-            hP1 (by omega) (by rw [azAddSlot_snd]; omega)
-          obtain ⟨hP3, hdP3⟩ := azSlots_add (col := m.yBase + vp) (val := mult * 402000) (x := x)
-            hP2 (by omega) (by simp only [azAddSlot_snd]; omega)
-          obtain ⟨hP4, hdP4⟩ := azSlots_add (col := m.eBase + azEIdx v vn) (val := mult * 402000) (x
-            := x) hP3 (by omega) (by simp only [azAddSlot_snd]; omega)
-          obtain ⟨hP5, hdP5⟩ := azSlots_add (col := m.eBase + azEIdx v vp) (val := mult * 402000) (x
-            := x) hP4 (by omega) (by simp only [azAddSlot_snd]; omega)
-          obtain ⟨hN1, hdN1⟩ := azSlots_add (col := m.yBase + v) (val := mult * 315000) (x := x)
-            hinv.sN (by omega) hN_lt
-          have hnt := W.hnontri_106 F hFL (by omega) jF hjF; dsimp only at hnt; rw [hF0, hF1, hF2,
-            show j + f.length - 1 = j + (k - 1) by omega] at hnt
-          have hst := mul_le_mul_of_nonneg_left hnt hmult_nn
-          refine hcont _ _ _ _ (gp + mult * 4215000000000) gn hrun ⟨hP5, hN1, ?_⟩
-          rw [hdP5, hdP4, hdP3, hdP2, hdP1, hdN1, h_ac, hx_y v hv_lt, hx_y vn hvn_lt, hx_y vp
-            hvp_lt, h_e1, h_e2]; push_cast; linarith only [hinv.ineq, hst]
-        · rw [ite_eq_right (by simp [Nat.blt_eq, hk4])] at hrun; cases hrun
+      have hF2' : F[(jF + F.length - 1) % F.length]'(Nat.mod_lt _ (by omega)) = φ vp := by
+        have hprev : j + f.length - 1 = j + (k - 1) := by omega
+        simpa only [hprev, vp] using hF2
+      have hfiN : fi < N := by omega
+      have hacN : m.afBase + off + j < N := by omega
+      have hrcN : m.rfBase + off + j < N := by omega
+      have hyvN : m.yBase + v < N := by omega
+      have hyvnN : m.yBase + vn < N := by omega
+      have hyvpN : m.yBase + vp < N := by omega
+      have he1N : m.eBase + azEIdx v vn < N := by omega
+      have he2N : m.eBase + azEIdx v vp < N := by omega
+      by_cases hkind : kind ≤ 13
+      · exact azTriangleFaceRow hFL hlen_eq hd_n jF hjF hF0 hF1 hF2' h_τf h_ac h_rc (hx_y v hv_lt)
+          (hx_y vn hvn_lt) (hx_y vp hvp_lt) h_e1 h_e2 hfiN hacN hrcN hyvN hyvnN hyvpN he1N he2N
+          hk1 hkind hinv hlt_cont hcont hrun
+      · exact azRemainingFaceRow hFL hlen_eq hd_n jF hjF hF0 hF1 hF2' h_τf h_ac h_rc (hx_y v hv_lt)
+          (hx_y vn hvn_lt) (hx_y vp hvp_lt) h_e1 h_e2 hfiN hacN hrcN hyvN hyvnN hyvpN he1N he2N
+          ht (by omega) hk2 hinv hlt_cont hcont hrun
     · rw [ite_eq_right (by simp [Nat.blt_eq, hj])] at hrun; cases hrun
+
+private theorem azInteriorVertexCount {L : fgraph ℕ} {hL : GoodList L}
+    {P : PeelState} {φ : ℕ → ℕ} {H_int : List (List ℕ)}
+    (ht : tameTightS7_fgraph L) (hemb : Embeds P L hL φ)
+    (hI_nd : H_int.flatten.Nodup)
+    (hI_disj : ∀ x ∈ H_int.flatten, x ∈ vertsF L ∧ ∀ v < P.nv, φ v ≠ x) :
+    H_int.flatten.length ≤ 15 - P.nv := by
+  have hphi_sub : ((List.range P.nv).map φ).Nodup := List.nodup_range.map_on fun a ha b hb
+    hab => hemb.inj (List.mem_range.mp ha) (List.mem_range.mp hb) hab
+  have hboth_nd : (H_int.flatten ++ (List.range P.nv).map φ).Nodup := by
+    rw [List.nodup_append]
+    refine ⟨hI_nd, hphi_sub, fun a ha b hb hab => ?_⟩
+    obtain ⟨u, hu, rfl⟩ := List.mem_map.mp hb
+    exact (hI_disj a ha).2 u (List.mem_range.mp hu) hab.symm
+  have hsub : H_int.flatten ++ (List.range P.nv).map φ ⊆ vertsF L := fun y hy => by
+    rcases List.mem_append.mp hy with h1 | h2
+    · exact (hI_disj y h1).1
+    · obtain ⟨u, hu, rfl⟩ := List.mem_map.mp h2
+      exact mem_vertsF_of_lt_nv hemb (List.mem_range.mp hu)
+  have hle_v := (List.subperm_of_subset hboth_nd hsub).length_le
+  rw [List.length_append, List.length_map, List.length_range] at hle_v; have := ht.2.1.2;
+    omega
 
 private theorem azRow_k19_22 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
     (hUniq : AllUniq L) (ht : tameTightS7_fgraph L) {W : AzimTauWitness L} {P : PeelState} {φ : ℕ →
@@ -1857,7 +2230,10 @@ private theorem azRow_k19_22 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
   have hmult_nn : (0 : ℝ) ≤ (mult : ℝ) * 1000000000000 := by positivity
   unfold azApplyRow at hrun; rw [hm0] at hrun
   have hnb18 : (Nat.ble 9 kind && Nat.ble kind 18) = false := by
-    cases h : Nat.ble kind 18; simp; have := Nat.ble_eq.mp h; omega
+    cases h : Nat.ble kind 18
+    · simp
+    · have := Nat.ble_eq.mp h
+      omega
   simp only [nat_beq_false (show kind ≠ 0 by omega), nat_beq_false (show kind ≠ 1 by omega),
     nat_beq_false (show kind ≠ 2 by omega), nat_beq_false (show kind ≠ 3 by omega),
     nat_beq_false (show kind ≠ 4 by omega), nat_beq_false (show kind ≠ 5 by omega),
@@ -1882,8 +2258,10 @@ private theorem azRow_k19_22 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
         (by omega) (by omega)
       obtain ⟨hP2, hdP2⟩ := azSlots_add (col := m.khBase + arg) (val := mult * 1102572) (x := x) hP1
         (by omega) (by rw [azAddSlot_snd]; omega)
-      have hbound : m.rhBase + m.hOff[arg]'(by omega) + h.length ≤ N := by have := hoff_lt_h arg hhi
-        (by omega); rw [hheq] at this; omega
+      have hbound : m.rhBase + m.hOff[arg]'(by omega) + h.length ≤ N := by
+        have := hoff_lt_h arg hhi (by omega)
+        rw [hheq] at this
+        omega
       refine azAddRangeP_spec (x := x) h.length _ _ _ hbound hinv.sN (fun _ _ hh => (hlt_cont _ _ _
         _ _ _ hh).2)
         (fun aN1 tN1 hh hN1 hdN1 => by
@@ -1925,10 +2303,13 @@ private theorem azRow_k19_22 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
         set off := m.hOff[hi]'(by omega); set v := h[j]'hj
         have hv_lt : v < P.nv := (C.hvh_s h (hheq ▸ List.getElem_mem hhi)).2.2 v (List.getElem_mem
           hj)
-        have h_off_lt : off + j < m.nhv := by have := hoff_lt_h hi hhi (by omega); rw [hheq] at
-          this; omega
-        obtain ⟨hP_lt, hN_lt⟩ := hlt_cont _ _ _ _ _ _ hrun; simp only [azAddSlot_snd, azSC] at hP_lt
-          hN_lt; simp only [azSC] at hrun
+        have h_off_lt : off + j < m.nhv := by
+          have := hoff_lt_h hi hhi (by omega)
+          rw [hheq] at this
+          omega
+        obtain ⟨hP_lt, hN_lt⟩ := hlt_cont _ _ _ _ _ _ hrun
+        simp only [azAddSlot_snd, azSC] at hP_lt hN_lt
+        simp only [azSC] at hrun
         obtain ⟨hP1, hdP1⟩ := azSlots_add (col := m.rhBase + off + j) (val := mult * 1000000) (x :=
           x) hinv.sP (by omega) hP_lt
         obtain ⟨hN1, hdN1⟩ := azSlots_add (col := m.ahBase + off + j) (val := mult * 1000000) (x :=
@@ -1936,14 +2317,17 @@ private theorem azRow_k19_22 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
         obtain ⟨hN2, hdN2⟩ := azSlots_add (col := m.yBase + v) (val := mult * 287515) (x := x) hN1
           (by omega) (by rw [azAddSlot_snd]; omega)
         have hbd := (azHoleDartSum_bounds_t9 ht.1 W C.hperm_u C.hnd_H (by omega : hi <
-          H_faces.length) (mem_vertsF_of_lt_nv hemb hv_lt) (hH_cov hi hhi (by omega) v (by rw
-          [hheq]; exact List.getElem_mem hj))).2.2.2.2.1
+          H_faces.length) (mem_vertsF_of_lt_nv hemb hv_lt) (hH_cov hi hhi (by omega) v (by
+            rw [hheq]
+            exact List.getElem_mem hj))).2.2.2.2.1
         have h_ah : x (m.ahBase + off + j) = azHoleDartSum W.a (H_faces[hi]'(by omega)) (φ v) := by
-          have := hx_ah hi hhi (by omega) j (by rwa [hheq]); rw [← h_hoE hi hhi (by omega)] at this;
-            simpa [hheq, v] using this
+          have := hx_ah hi hhi (by omega) j (by rwa [hheq])
+          rw [← h_hoE hi hhi (by omega)] at this
+          simpa [hheq, v] using this
         have h_rh : x (m.rhBase + off + j) = azHoleDartSum W.r (H_faces[hi]'(by omega)) (φ v) := by
-          have := hx_rh hi hhi (by omega) j (by rwa [hheq]); rw [← h_hoE hi hhi (by omega)] at this;
-            simpa [hheq, v] using this
+          have := hx_rh hi hhi (by omega) j (by rwa [hheq])
+          rw [← h_hoE hi hhi (by omega)] at this
+          simpa [hheq, v] using this
         have hst := mul_le_mul_of_nonneg_left hbd hmult_nn
         refine hcont _ _ _ _ gp (gn + mult * 575030000000) hrun ⟨hP1, hN2, ?_⟩
         rw [hdP1, hdN2, hdN1, h_rh, h_ah, hx_y v hv_lt]; push_cast; linarith only [hinv.ineq, hst]
@@ -1963,10 +2347,13 @@ private theorem azRow_k19_22 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
         set off := m.hOff[hi]'(by omega); set v := h[j]'hj
         have hv_lt : v < P.nv := (C.hvh_s h (hheq ▸ List.getElem_mem hhi)).2.2 v (List.getElem_mem
           hj)
-        have h_off_lt : off + j < m.nhv := by have := hoff_lt_h hi hhi (by omega); rw [hheq] at
-          this; omega
-        obtain ⟨hP_lt, hN_lt⟩ := hlt_cont _ _ _ _ _ _ hrun; simp only [azAddSlot_snd, azSC] at hP_lt
-          hN_lt; simp only [azSC] at hrun
+        have h_off_lt : off + j < m.nhv := by
+          have := hoff_lt_h hi hhi (by omega)
+          rw [hheq] at this
+          omega
+        obtain ⟨hP_lt, hN_lt⟩ := hlt_cont _ _ _ _ _ _ hrun
+        simp only [azAddSlot_snd, azSC] at hP_lt hN_lt
+        simp only [azSC] at hrun
         obtain ⟨hN1, hdN1⟩ := azSlots_add (col := m.rhBase + off + j) (val := mult * 1000000) (x :=
           x) hinv.sN (by omega) hN_lt
         obtain ⟨hP1, hdP1⟩ := azSlots_add (col := m.ahBase + off + j) (val := mult * 1000000) (x :=
@@ -1974,22 +2361,25 @@ private theorem azRow_k19_22 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
         obtain ⟨hP2, hdP2⟩ := azSlots_add (col := m.yBase + v) (val := mult * 2120330) (x := x) hP1
           (by omega) (by rw [azAddSlot_snd]; omega)
         have hbd := (azHoleDartSum_bounds_t9 ht.1 W C.hperm_u C.hnd_H (by omega : hi <
-          H_faces.length) (mem_vertsF_of_lt_nv hemb hv_lt) (hH_cov hi hhi (by omega) v (by rw
-          [hheq]; exact List.getElem_mem hj))).2.2.2.2.2
+          H_faces.length) (mem_vertsF_of_lt_nv hemb hv_lt) (hH_cov hi hhi (by omega) v (by
+            rw [hheq]
+            exact List.getElem_mem hj))).2.2.2.2.2
         have h_ah : x (m.ahBase + off + j) = azHoleDartSum W.a (H_faces[hi]'(by omega)) (φ v) := by
-          have := hx_ah hi hhi (by omega) j (by rwa [hheq]); rw [← h_hoE hi hhi (by omega)] at this;
-            simpa [hheq, v] using this
+          have := hx_ah hi hhi (by omega) j (by rwa [hheq])
+          rw [← h_hoE hi hhi (by omega)] at this
+          simpa [hheq, v] using this
         have h_rh : x (m.rhBase + off + j) = azHoleDartSum W.r (H_faces[hi]'(by omega)) (φ v) := by
-          have := hx_rh hi hhi (by omega) j (by rwa [hheq]); rw [← h_hoE hi hhi (by omega)] at this;
-            simpa [hheq, v] using this
+          have := hx_rh hi hhi (by omega) j (by rwa [hheq])
+          rw [← h_hoE hi hhi (by omega)] at this
+          simpa [hheq, v] using this
         have hst := mul_le_mul_of_nonneg_left hbd hmult_nn
         refine hcont _ _ _ _ (gp + mult * 4240660000000) gn hrun ⟨hP2, hN1, ?_⟩
         rw [hdP2, hdP1, hdN1, h_rh, h_ah, hx_y v hv_lt]; push_cast; linarith only [hinv.ineq, hst]
       · rw [ite_eq_right (by simp [Nat.blt_eq, hj])] at hrun; cases hrun
   simp only [nat_beq_false hk21, Bool.false_eq_true, ↓reduceIte] at hrun
   by_cases hk22 : kind = 22
-  · subst hk22; simp only [Nat.beq_refl, ↓reduceIte, Bool.and_eq_true, Nat.blt_eq, Nat.ble_eq] at
-    hrun
+  · subst hk22
+    simp only [Nat.beq_refl, ↓reduceIte, Bool.and_eq_true, Nat.blt_eq, Nat.ble_eq] at hrun
     split_ifs at hrun
     refine azAddRangeP_spec (x := x) m.nh _ _ _ (by omega : m.khBase + m.nh ≤ N) hinv.sN
       (fun _ _ hh => (hlt_cont _ _ _ _ _ _ hh).2)
@@ -2003,18 +2393,7 @@ private theorem azRow_k19_22 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
                 List.flatten_append, List.flatten_singleton, List.length_append, Nat.cast_add, ih
                 (by omega), hx_kh k (by omega) (by omega)]
           simpa [List.take_of_length_le (le_refl _)] using haux H_int.length (le_refl _)
-        have hlen_le : H_int.flatten.length ≤ 15 - P.nv := by
-          have hphi_sub : ((List.range P.nv).map φ).Nodup := List.nodup_range.map_on fun a ha b hb
-            hab => hemb.inj (List.mem_range.mp ha) (List.mem_range.mp hb) hab
-          have hboth_nd : (H_int.flatten ++ (List.range P.nv).map φ).Nodup := by
-            rw [List.nodup_append]; exact ⟨hI_nd, hphi_sub, fun a ha b hb hab => by obtain ⟨u, hu,
-              rfl⟩ := List.mem_map.mp hb; exact (hI_disj a ha).2 u (List.mem_range.mp hu) hab.symm⟩
-          have hsub : H_int.flatten ++ (List.range P.nv).map φ ⊆ vertsF L := fun y hy => by
-            rcases List.mem_append.mp hy with h1 | h2; exact (hI_disj y h1).1; obtain ⟨u, hu, rfl⟩
-              := List.mem_map.mp h2; exact mem_vertsF_of_lt_nv hemb (List.mem_range.mp hu)
-          have hle_v := (List.subperm_of_subset hboth_nd hsub).length_le
-          rw [List.length_append, List.length_map, List.length_range] at hle_v; have := ht.2.1.2;
-            omega
+        have hlen_le := azInteriorVertexCount ht hemb hI_nd hI_disj
         refine hcont aP aN1 tP tN1 gp (gn + mult * ((15 - m.nv) * 1000000000000)) hh ⟨hinv.sP, hN1,
           ?_⟩
         rw [hdN1, hsum_k]; push_cast
@@ -2117,8 +2496,10 @@ private theorem azApplyRow_sound {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList
       exact azEdgeVal_eq W φ (by omega) (by omega) hne (W.he_bounds F hFL _ hd),
     hx_af := fun fi hfi j hj => by
       set off := ((P.finals.take fi).map List.length).sum
-      have hlt : off + j < m.nd := by have := hoff_lt_f fi hfi (by omega); rw [h_foE fi hfi (by
-        omega)] at this; omega
+      have hlt : off + j < m.nd := by
+        have := hoff_lt_f fi hfi (by omega)
+        rw [h_foE fi hfi (by omega)] at this
+        omega
       simp only [azColVal, show ¬(m.afBase + off + j < m.nf) by omega, show ¬(m.afBase + off + j <
         m.khBase) by omega, show ¬(m.afBase + off + j < m.yBase) by omega, show ¬(m.afBase + off + j
         < m.eBase) by omega, show ¬(m.afBase + off + j < m.afBase) by omega, show m.afBase + off + j
@@ -2127,8 +2508,10 @@ private theorem azApplyRow_sound {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList
         P.finals fi hfi j hj,
     hx_rf := fun fi hfi j hj => by
       set off := ((P.finals.take fi).map List.length).sum
-      have hlt : off + j < m.nd := by have := hoff_lt_f fi hfi (by omega); rw [h_foE fi hfi (by
-        omega)] at this; omega
+      have hlt : off + j < m.nd := by
+        have := hoff_lt_f fi hfi (by omega)
+        rw [h_foE fi hfi (by omega)] at this
+        omega
       simp only [azColVal, show ¬(m.rfBase + off + j < m.nf) by omega, show ¬(m.rfBase + off + j <
         m.khBase) by omega, show ¬(m.rfBase + off + j < m.yBase) by omega, show ¬(m.rfBase + off + j
         < m.eBase) by omega, show ¬(m.rfBase + off + j < m.afBase) by omega, show ¬(m.rfBase + off +
@@ -2137,8 +2520,10 @@ private theorem azApplyRow_sound {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList
         P.finals fi hfi j hj,
     hx_ah := fun hi hhi hiH j hj => by
       set off := ((P.holes.take hi).map List.length).sum
-      have hlt : off + j < m.nhv := by have := hoff_lt_h hi hhi (by omega); rw [h_hoE hi hhi (by
-        omega)] at this; omega
+      have hlt : off + j < m.nhv := by
+        have := hoff_lt_h hi hhi (by omega)
+        rw [h_hoE hi hhi (by omega)] at this
+        omega
       simp only [azColVal, show ¬(m.ahBase + off + j < m.nf) by omega, show ¬(m.ahBase + off + j <
         m.khBase) by omega, show ¬(m.ahBase + off + j < m.yBase) by omega, show ¬(m.ahBase + off + j
         < m.eBase) by omega, show ¬(m.ahBase + off + j < m.afBase) by omega, show ¬(m.ahBase + off +
@@ -2148,8 +2533,10 @@ private theorem azApplyRow_sound {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList
         P.holes H_faces hH_len hi hhi j hj,
     hx_rh := fun hi hhi hiH j hj => by
       set off := ((P.holes.take hi).map List.length).sum
-      have hlt : off + j < m.nhv := by have := hoff_lt_h hi hhi (by omega); rw [h_hoE hi hhi (by
-        omega)] at this; omega
+      have hlt : off + j < m.nhv := by
+        have := hoff_lt_h hi hhi (by omega)
+        rw [h_hoE hi hhi (by omega)] at this
+        omega
       simp only [azColVal, show ¬(m.rhBase + off + j < m.nf) by omega, show ¬(m.rhBase + off + j <
         m.khBase) by omega, show ¬(m.rhBase + off + j < m.yBase) by omega, show ¬(m.rhBase + off + j
         < m.eBase) by omega, show ¬(m.rhBase + off + j < m.afBase) by omega, show ¬(m.rhBase + off +
@@ -2165,18 +2552,18 @@ private theorem azApplyRow_sound {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList
         List.sum_append],
     hclosed_type := fun v hv h0 => by
       have hsplit := facesAtF_perm_split hUniq hemb hv
-      rw [(vCountHoles_le_unplaced hUniq hGN hRest ht.2.1 hmaxF hemb hv).2 h0, List.append_nil] at
-        hsplit
+      rw [(vCountHoles_le_unplaced hUniq hGN hRest ht.2.1 hmaxF hemb hv).2 h0,
+        List.append_nil] at hsplit
       have hc_eq : vCountFinals P v = ⟨(P.finals.filter fun f => decide (v ∈ f ∧ f.length =
         3)).length,
           (P.finals.filter fun f => decide (v ∈ f ∧ f.length = 4)).length,
           (P.finals.filter fun f => decide (v ∈ f ∧ f.length = 5)).length,
-          (P.finals.filter fun f => decide (v ∈ f ∧ f.length = 6)).length⟩ := by simpa
-            [vCountFinals] using vCountFinalsAux_eq v P.finals 0 0 0 0
+          (P.finals.filter fun f => decide (v ∈ f ∧ f.length = 6)).length⟩ := by
+        simpa [vCountFinals] using vCountFinalsAux_eq v P.finals 0 0 0 0
       have hfk : ∀ k, (((facesAtF L (φ v)).filter fun F => Nat.beq F.length k).length) =
         (P.finals.filter fun f => decide (v ∈ f ∧ f.length = k)).length := fun k => by
-        rw [(hsplit.filter _).length_eq, List.filter_map, List.length_map, List.filter_filter];
-          congr 1
+        rw [(hsplit.filter _).length_eq, List.filter_map, List.length_map, List.filter_filter]
+        congr 1
         have hcg : ∀ (l : List (List ℕ)), (∀ f ∈ l, f ∈ P.finals) → l.filter (fun a => ((fun F =>
           Nat.beq F.length k) ∘ faceOfFinal P L φ) a && decide (v ∈ a)) = l.filter (fun f => decide
           (v ∈ f ∧ f.length = k)) := by
@@ -2209,8 +2596,9 @@ private theorem azApplyRow_sound {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList
     by_cases h03 : kind ≤ 3
     · exact azRow_k0_3 hemb hH_len hH_own C h03 hm0 hinv hlt_cont hcont hrun
     · by_cases h4 : kind = 4
-      · subst h4; exact azRow_k4 hUniq hGN hRest ht hmaxF hemb hH_len hH_perm hH_own C hm0 hinv
-        hlt_cont hcont hrun
+      · subst h4
+        exact azRow_k4 hUniq hGN hRest ht hmaxF hemb hH_len hH_perm hH_own C hm0 hinv
+          hlt_cont hcont hrun
       · by_cases h56 : kind = 5 ∨ kind = 6
         · exact azRow_k5_6 hUniq hGN hRest ht hmaxF hemb C h56 hm0 hinv hlt_cont hcont hrun
         · by_cases h78 : kind = 7 ∨ kind = 8
@@ -2218,7 +2606,7 @@ private theorem azApplyRow_sound {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList
           · by_cases h918 : 9 ≤ kind ∧ kind ≤ 18
             · exact azRow_k9_18 ht hemb C h918.1 h918.2 hm0 hinv hlt_cont hcont hrun
             · exact azRow_k19_22 hUniq ht hemb hH_len hI_len hH_perm hI_nd hI_disj hI_eul hH_cov
-              hH_vert C (by omega) hm0 hinv hlt_cont hcont hrun
+                hH_vert C (by omega) hm0 hinv hlt_cont hcont hrun
 
 /-! ## §3 Stream Induction & Top-Level `pruneAzimTauS7A_sound` -/
 
@@ -2242,17 +2630,22 @@ private theorem azRunStream_mono {fuel : ℕ} {P : PeelState} {m : AzMeta} {D mb
       simp only [Bool.and_eq_true, Nat.ble_eq, azLim64_eq] at hrun
       split_ifs at hrun with hlim
       exact ⟨by omega, by omega⟩
-    · have hb : Nat.beq stream 0 = false := by cases hh : Nat.beq stream 0; rfl; exact absurd
-      (Nat.beq_eq.mp hh) hs
+    · have hb : Nat.beq stream 0 = false := nat_beq_false hs
       simp only [hb, Bool.false_eq_true, ↓reduceIte] at hrun
       exact azApplyRow_mono (fun _ _ _ _ _ _ hh => ih hh) hrun
 where
   bool_ite_imp {c t e : Bool} {P : Prop}
       (ht : c = true → t = true → P) (he : c = false → e = true → P)
-      (h : (if c = true then t else e) = true) : P := by cases c; exact he rfl h; exact ht rfl h
+      (h : (if c = true then t else e) = true) : P := by
+    cases c
+    · exact he rfl h
+    · exact ht rfl h
   bool_ite_f {c t : Bool} {P : Prop}
       (ht : c = true → t = true → P)
-      (h : (if c = true then t else false) = true) : P := by cases c; cases h; exact ht rfl h
+      (h : (if c = true then t else false) = true) : P := by
+    cases c
+    · cases h
+    · exact ht rfl h
   azApplyRow_mono {P : PeelState} {m : AzMeta} {kind arg mult aP aN tP tN gp gn : ℕ}
       {cont : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Bool}
       (hcont : ∀ aP' aN' tP' tN' gp' gn', cont aP' aN' tP' tN' gp' gn' = true → tP' < 2 ^ 64 ∧ tN' <
@@ -2266,31 +2659,35 @@ where
     refine bool_ite_imp (fun _ h => bool_ite_f (fun _ h =>
       azAccumFinalsV_mono m 0 arg mult P.finals m.fOff 0 _ _ _ _ _ _ _ _ (fun _ _ _ _ _ _ _ hh =>
         azAccumHolesV_mono m 0 arg mult P.holes m.hOff 0 _ _ _ _ _ _ _ _ (fun _ _ _ _ _ _ h2 hh2 =>
-          by cases h2; cases hh2; exact hcont _ _ _ _ _ _ hh2) hh) h) h) (fun _ h => ?_) h
+          by exact bool_ite_f (fun _ hh => hcont _ _ _ _ _ _ hh) hh2) hh) h) h) (fun _ h => ?_) h
     refine bool_ite_imp (fun _ h => bool_ite_f (fun _ h =>
       azAccumFinalsV_mono m 1 arg mult P.finals m.fOff 0 _ _ _ _ _ _ _ _ (fun _ _ _ _ _ _ _ hh =>
         azAccumHolesV_mono m 1 arg mult P.holes m.hOff 0 _ _ _ _ _ _ _ _ (fun _ _ _ _ _ _ h2 hh2 =>
-          by cases h2; cases hh2; exact hcont _ _ _ _ _ _ hh2) hh) h) h) (fun _ h => ?_) h
+          by exact bool_ite_f (fun _ hh => hcont _ _ _ _ _ _ hh) hh2) hh) h) h) (fun _ h => ?_) h
     refine bool_ite_imp (fun _ h => bool_ite_f (fun _ h =>
       azAccumFinalsV_mono m 2 arg mult P.finals m.fOff 0 _ _ _ _ _ _ _ _ (fun _ _ _ _ _ _ _ hh =>
         azAccumHolesV_mono m 2 arg mult P.holes m.hOff 0 _ _ _ _ _ _ _ _ (fun _ _ _ _ _ _ h2 hh2 =>
-          by cases h2; cases hh2; obtain ⟨hhP, hhN⟩ := hcont _ _ _ _ _ _ hh2; exact ⟨hhP,
-          Nat.lt_of_le_of_lt (Nat.le_add_right _ _) hhN⟩) hh) h) h) (fun _ h => ?_) h
+          bool_ite_f (fun _ hh => by
+            obtain ⟨hhP, hhN⟩ := hcont _ _ _ _ _ _ hh
+            exact ⟨hhP, Nat.lt_of_le_of_lt (Nat.le_add_right _ _) hhN⟩) hh2) hh) h) h)
+      (fun _ h => ?_) h
     refine bool_ite_imp (fun _ h => bool_ite_f (fun _ h =>
       azAccumFinalsV_mono m 3 arg mult P.finals m.fOff 0 _ _ _ _ _ _ _ _ (fun _ _ _ _ _ _ _ hh =>
         azAccumHolesV_mono m 3 arg mult P.holes m.hOff 0 _ _ _ _ _ _ _ _ (fun _ _ _ _ _ _ h2 hh2 =>
-          by cases h2; cases hh2; obtain ⟨hhP, hhN⟩ := hcont _ _ _ _ _ _ hh2; exact
-          ⟨Nat.lt_of_le_of_lt (Nat.le_add_right _ _) hhP, hhN⟩) hh) h) h) (fun _ h => ?_) h
+          bool_ite_f (fun _ hh => by
+            obtain ⟨hhP, hhN⟩ := hcont _ _ _ _ _ _ hh
+            exact ⟨Nat.lt_of_le_of_lt (Nat.le_add_right _ _) hhP, hhN⟩) hh2) hh) h) h)
+      (fun _ h => ?_) h
     refine bool_ite_imp (fun _ h => bool_ite_f (fun _ h => bool_ite_f (fun _ h =>
       azAccumFinalsV_mono m 4 arg mult P.finals m.fOff 0 _ _ _ _ _ _ _ _ (fun _ _ _ _ _ _ _ hh =>
         azAccumHolesV_mono m 4 arg mult P.holes m.hOff 0 _ _ _ _ _ _ _ _ (fun _ _ _ _ _ _ _ hh2 =>
           hcont _ _ _ _ _ _ hh2) hh) h) h) h) (fun _ h => ?_) h
     refine bool_ite_imp (fun _ h => bool_ite_f (fun _ h => bool_ite_f (fun _ h =>
       azAccumFinalsV_mono m 5 arg mult P.finals m.fOff 0 _ _ _ _ _ _ _ _ (fun _ _ _ _ _ _ h2 hh2 =>
-        by cases h2; cases hh2; exact hcont _ _ _ _ _ _ hh2) h) h) h) (fun _ h => ?_) h
+        by exact bool_ite_f (fun _ hh => hcont _ _ _ _ _ _ hh) hh2) h) h) h) (fun _ h => ?_) h
     refine bool_ite_imp (fun _ h => bool_ite_f (fun _ h => bool_ite_f (fun _ h =>
       azAccumFinalsV_mono m 6 arg mult P.finals m.fOff 0 _ _ _ _ _ _ _ _ (fun _ _ _ _ _ _ h2 hh2 =>
-        by cases h2; cases hh2; exact hcont _ _ _ _ _ _ hh2) h) h) h) (fun _ h => ?_) h
+        by exact bool_ite_f (fun _ hh => hcont _ _ _ _ _ _ hh) hh2) h) h) h) (fun _ h => ?_) h
     refine bool_ite_imp (fun _ h => ?_) (fun _ h => ?_) h
     · cases hg : azGetOpt P.finals arg with | none => rw [hg] at h; cases h | some f =>
         rw [hg] at h; dsimp only at h
@@ -2306,34 +2703,63 @@ where
         have h2 := azAddRangeP_mono (fun _ _ hh => (hcont _ _ _ _ _ _ hh).1) h
         exact ⟨h2.1, hsl h1⟩
     refine bool_ite_imp (fun _ h => ?_) (fun _ h => ?_) h
-    · dsimp only at h; cases hg : azGetOpt P.finals (Nat.shiftRight arg 3) with | none => rw [hg] at
-      h; cases h | some f =>
+    · dsimp only at h
+      cases hg : azGetOpt P.finals (Nat.shiftRight arg 3) with
+      | none => rw [hg] at h; cases h
+      | some f =>
         rw [hg] at h
         refine bool_ite_f (fun _ h => ?_) h
+        unfold azApplyFaceRow at h
         have hslot : ∀ {c : Bool} {t : Bool}, (if c = true then t else false) = true → t = true :=
-          fun {c t} hh => by cases c; cases hh; exact hh
-        refine bool_ite_imp (fun _ h => by obtain ⟨h1, h2⟩ := hcont _ _ _ _ _ _ (hslot h); exact
-          ⟨hsl (hsl h1), h2⟩) (fun _ h => ?_) h
-        refine bool_ite_imp (fun _ h => by obtain ⟨h1, h2⟩ := hcont _ _ _ _ _ _ (hslot h); exact
-          ⟨hsl h1, hsl h2⟩) (fun _ h => ?_) h
-        refine bool_ite_imp (fun _ h => by obtain ⟨h1, h2⟩ := hcont _ _ _ _ _ _ (hslot h); exact
-          ⟨hsl h1, hsl h2⟩) (fun _ h => ?_) h
-        refine bool_ite_imp (fun _ h => by obtain ⟨h1, h2⟩ := hcont _ _ _ _ _ _ (hslot h); exact
-          ⟨hsl h1, hsl (hsl (hsl (hsl (hsl h2))))⟩) (fun _ h => ?_) h
-        refine bool_ite_imp (fun _ h => by obtain ⟨h1, h2⟩ := hcont _ _ _ _ _ _ (hslot h); exact
-          ⟨hsl (hsl (hsl (hsl (hsl h1)))), hsl h2⟩) (fun _ h => ?_) h
-        refine bool_ite_imp (fun _ h => by cases hf : Nat.beq (listLenAux f 0) 3 <;> rw [hf] at h
-          <;> (obtain ⟨h1, h2⟩ := hcont _ _ _ _ _ _ h; exact ⟨hsl h1, hsl (hsl h2)⟩)) (fun _ h =>
-          ?_) h
-        refine bool_ite_imp (fun _ h => by cases hf : Nat.beq (listLenAux f 0) 3 <;> rw [hf] at h
-          <;> (obtain ⟨h1, h2⟩ := hcont _ _ _ _ _ _ h; exact ⟨hsl (hsl h1), hsl h2⟩)) (fun _ h =>
-          ?_) h
-        refine bool_ite_imp (fun _ h => by obtain ⟨h1, h2⟩ := hcont _ _ _ _ _ _ (hslot h); exact
-          ⟨hsl (hsl h1), h2⟩) (fun _ h => ?_) h
-        refine bool_ite_imp (fun _ h => by obtain ⟨h1, h2⟩ := hcont _ _ _ _ _ _ (hslot h); exact
-          ⟨hsl h1, hsl h2⟩) (fun _ h => ?_) h
-        obtain ⟨h1, h2⟩ := hcont _ _ _ _ _ _ (hslot h); exact ⟨hsl (hsl (hsl (hsl (hsl h1)))), hsl
-          h2⟩
+          fun {c _} hh => by
+            cases c
+            · cases hh
+            · exact hh
+        refine bool_ite_imp (fun _ h => by
+          obtain ⟨h1, h2⟩ := hcont _ _ _ _ _ _ (hslot h)
+          simp only [nat_add_eq'] at h1 h2
+          exact ⟨by omega, by omega⟩) (fun _ h => ?_) h
+        refine bool_ite_imp (fun _ h => by
+          obtain ⟨h1, h2⟩ := hcont _ _ _ _ _ _ (hslot h)
+          simp only [nat_add_eq'] at h1 h2
+          exact ⟨by omega, by omega⟩) (fun _ h => ?_) h
+        refine bool_ite_imp (fun _ h => by
+          obtain ⟨h1, h2⟩ := hcont _ _ _ _ _ _ (hslot h)
+          simp only [nat_add_eq'] at h1 h2
+          exact ⟨by omega, by omega⟩) (fun _ h => ?_) h
+        refine bool_ite_imp (fun _ h => by
+          obtain ⟨h1, h2⟩ := hcont _ _ _ _ _ _ (hslot h)
+          simp only [nat_add_eq'] at h1 h2
+          exact ⟨by omega, by omega⟩) (fun _ h => ?_) h
+        refine bool_ite_imp (fun _ h => by
+          obtain ⟨h1, h2⟩ := hcont _ _ _ _ _ _ (hslot h)
+          simp only [nat_add_eq'] at h1 h2
+          exact ⟨by omega, by omega⟩) (fun _ h => ?_) h
+        refine bool_ite_imp ?_ (fun _ h => ?_) h
+        · intro _ h
+          cases hf : Nat.beq (listLenAux f 0) 3 <;> rw [hf] at h
+          all_goals
+            obtain ⟨h1, h2⟩ := hcont _ _ _ _ _ _ h
+            simp only [nat_add_eq'] at h1 h2
+            exact ⟨by omega, by omega⟩
+        refine bool_ite_imp ?_ (fun _ h => ?_) h
+        · intro _ h
+          cases hf : Nat.beq (listLenAux f 0) 3 <;> rw [hf] at h
+          all_goals
+            obtain ⟨h1, h2⟩ := hcont _ _ _ _ _ _ h
+            simp only [nat_add_eq'] at h1 h2
+            exact ⟨by omega, by omega⟩
+        refine bool_ite_imp (fun _ h => by
+          obtain ⟨h1, h2⟩ := hcont _ _ _ _ _ _ (hslot h)
+          simp only [nat_add_eq'] at h1 h2
+          exact ⟨by omega, by omega⟩) (fun _ h => ?_) h
+        refine bool_ite_imp (fun _ h => by
+          obtain ⟨h1, h2⟩ := hcont _ _ _ _ _ _ (hslot h)
+          simp only [nat_add_eq'] at h1 h2
+          exact ⟨by omega, by omega⟩) (fun _ h => ?_) h
+        obtain ⟨h1, h2⟩ := hcont _ _ _ _ _ _ (hslot h)
+        simp only [nat_add_eq'] at h1 h2
+        exact ⟨by omega, by omega⟩
     refine bool_ite_imp (fun _ h => ?_) (fun _ h => ?_) h
     · cases hg : azGetOpt P.holes arg with | none => rw [hg] at h; cases h | some h' =>
         rw [hg] at h; dsimp only at h
@@ -2343,14 +2769,18 @@ where
         have h2 := azAddRangeP_mono (fun _ _ hh => (hcont _ _ _ _ _ _ hh).2) h
         exact ⟨hsl (hsl h1), h2.1⟩
     refine bool_ite_imp (fun _ h => ?_) (fun _ h => ?_) h
-    · dsimp only at h; cases hg : azGetOpt P.holes (Nat.shiftRight arg 4) with | none => rw [hg] at
-      h; cases h | some h' =>
+    · dsimp only at h
+      cases hg : azGetOpt P.holes (Nat.shiftRight arg 4) with
+      | none => rw [hg] at h; cases h
+      | some h' =>
         rw [hg] at h
         exact bool_ite_f (fun _ h => by obtain ⟨h1, h2⟩ := hcont _ _ _ _ _ _ h; exact ⟨hsl h1, hsl
           (hsl h2)⟩) h
     refine bool_ite_imp (fun _ h => ?_) (fun _ h => ?_) h
-    · dsimp only at h; cases hg : azGetOpt P.holes (Nat.shiftRight arg 4) with | none => rw [hg] at
-      h; cases h | some h' =>
+    · dsimp only at h
+      cases hg : azGetOpt P.holes (Nat.shiftRight arg 4) with
+      | none => rw [hg] at h; cases h
+      | some h' =>
         rw [hg] at h
         exact bool_ite_f (fun _ h => by obtain ⟨h1, h2⟩ := hcont _ _ _ _ _ _ h; exact ⟨hsl (hsl h1),
           hsl h2⟩) h
@@ -2396,8 +2826,7 @@ private theorem azRunStream_sound {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodLis
     by_cases hs : stream = 0
     · simp only [Nat.beq_eq.mpr hs, ↓reduceIte] at hrun
       exact azFinish_sound hL hUniq ht.1 W hemb hH_len hI_len hH_perm hH_cov hnd_H hD hinv hrun
-    · have hb : Nat.beq stream 0 = false := by cases hh : Nat.beq stream 0; rfl; exact absurd
-      (Nat.beq_eq.mp hh) hs
+    · have hb : Nat.beq stream 0 = false := nat_beq_false hs
       simp only [hb, Bool.false_eq_true, ↓reduceIte] at hrun
   | succ fuel ih =>
     intro stream aP aN tP tN gp gn hinv hrun
@@ -2405,8 +2834,7 @@ private theorem azRunStream_sound {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodLis
     by_cases hs : stream = 0
     · simp only [Nat.beq_eq.mpr hs, ↓reduceIte] at hrun
       exact azFinish_sound hL hUniq ht.1 W hemb hH_len hI_len hH_perm hH_cov hnd_H hD hinv hrun
-    · have hb : Nat.beq stream 0 = false := by cases hh : Nat.beq stream 0; rfl; exact absurd
-      (Nat.beq_eq.mp hh) hs
+    · have hb : Nat.beq stream 0 = false := nat_beq_false hs
       simp only [hb, Bool.false_eq_true, ↓reduceIte] at hrun
       exact azApplyRow_sound hUniq hGN hRest ht hmaxF W hemb hH_len hI_len hH_perm hI_nd hI_disj
         hI_eul hH_cov hH_own hH_vert hvf hvh hinv
