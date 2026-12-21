@@ -36,7 +36,7 @@ theorem brownian_edge_reciprocal_sqrt_scale (N : ℕ) (hN : 0 < N) :
 exactly bounded strict-count tests in the DOV edge normalization. Source:
 `brownianMelonLaw_reversed_ordered` and `ordered_row_upper_count_tests_iff`. -/
 theorem brownianMelonLaw_rescaled_rows_iff_counts {n : ℕ+} {ι : Type*}
-    [Fintype ι] (y : ι → ℝ) (rank : ι → Fin n) (u : ι → ℝ)
+    (y : ι → ℝ) (rank : ι → Fin n) (u : ι → ℝ)
     (ht : ∀ a, 0 < rescaledMelonTime n (y a)) :
     ∀ᵐ w ∂(brownianMelonLaw n : Measure (Fin n → NonnegativePath)),
       (∀ a, rescaledBrownianMelonRow n (w (rank a)) (y a) ≤ u a) ↔
@@ -79,7 +79,7 @@ theorem brownianMelonLaw_rescaled_rows_iff_counts {n : ℕ+} {ι : Type*}
 has the same probability as the bounded raw count event. Source:
 `brownianMelonLaw_rescaled_rows_iff_counts` and `rescaledBrownianMelonLaw`. -/
 theorem rescaledBrownianMelonLaw_rows_eq_counts {n : ℕ+} {ι : Type*}
-    [Fintype ι] (y : ι → ℝ) (rank : ι → Fin n) (u : ι → ℝ)
+    [Countable ι] (y : ι → ℝ) (rank : ι → Fin n) (u : ι → ℝ)
     (ht : ∀ a, 0 < rescaledMelonTime n (y a)) :
     (rescaledBrownianMelonLaw n : Measure (Fin n → C(ℝ, ℝ))).real
       {f | ∀ a, f (rank a) (y a) ≤ u a} =
@@ -103,11 +103,11 @@ theorem rescaledBrownianMelonLaw_rows_eq_counts {n : ℕ+} {ι : Type*}
   apply congrArg ENNReal.toReal
   apply measure_congr
   filter_upwards [brownianMelonLaw_rescaled_rows_iff_counts y rank u ht] with w hw
-  exact propext hw
+  exact hw
 
 /-- Every member of a finite family of DOV `T:airy-line` clocks is eventually
 positive and every selected rank exists. Source: `rescaledMelonTime_pos_on_compact`. -/
-theorem brownian_edge_finite_clocks_and_ranks {ι : Type*} [Fintype ι]
+theorem brownian_edge_finite_clocks_and_ranks {ι : Type*} [Finite ι]
     (y : ι → ℝ) (rank : ι → ℕ) :
     ∀ᶠ m : ℕ in atTop, ∀ a,
       0 < rescaledMelonTime ⟨m + 1, by omega⟩ (y a) ∧ rank a < m + 1 := by

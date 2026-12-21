@@ -129,7 +129,7 @@ theorem map_unit_topBlock_wall_to_physical {m : ℕ} {a b : ℝ} (hab : a < b)
   change (cond H B).map S = cond G A
   rw [← hmap, Measure.map_map hS hT, hinv, Measure.map_id]
 
- /-- Translation of the physical wall to duration `b - a`; its unit-clock
+/-- Translation of the physical wall to duration `b - a`; its unit-clock
 image is the wall used by `map_unit_topBlock_wall_to_physical`. -/
 theorem translated_scaled_wall {a b : ℝ} (hab : a < b) (wall : C(Set.Icc a b, ℝ)) :
     ∃ w : C(Set.Icc (0 : ℝ) (b-a), ℝ),
@@ -157,7 +157,7 @@ in order after translating and scaling the physical wall and pins. This is
 the comparison input used before the weak-pin limit and Gibbs integration in
 DV Lemma 6.1; those steps remain downstream. -/
 theorem normalized_physical_wall_coupling {m : ℕ} {a b : ℝ} (hab : a < b) (wall : C(Set.Icc a b, ℝ))
-    (x y X Y : Fin (m+1) → ℝ)
+    (x y X Y : Fin (m + 1) → ℝ)
     (hx : StrictAnti x) (hy : StrictAnti y) (hX : StrictAnti X) (hY : StrictAnti Y)
     (hXw : ∀ i, wall ⟨a, ⟨le_rfl, hab.le⟩⟩ < X i)
     (hYw : ∀ i, wall ⟨b, ⟨hab.le, le_rfl⟩⟩ < Y i)
@@ -216,7 +216,7 @@ case of DV Lemma 2.5 used in Lemma 6.1. Its arbitrary-row pathwise order is
 the finite-pin comparison supplied before the weak-pin limit and Gibbs
 integration, both of which remain downstream. -/
 theorem physical_wall_ordered_coupling {m : ℕ} {a b : ℝ} (hab : a < b) (wall : C(Set.Icc a b, ℝ))
-    (x y X Y : Fin (m+1) → ℝ)
+    (x y X Y : Fin (m + 1) → ℝ)
     (hx : StrictAnti x) (hy : StrictAnti y) (hX : StrictAnti X) (hY : StrictAnti Y)
     (hXw : ∀ i, wall ⟨a, ⟨le_rfl, hab.le⟩⟩ < X i)
     (hYw : ∀ i, wall ⟨b, ⟨hab.le, le_rfl⟩⟩ < Y i)
@@ -283,7 +283,7 @@ theorem physical_wall_ordered_coupling {m : ℕ} {a b : ℝ} (hab : a < b) (wall
 Lemma 6.1. The rank-k increment step and the subsequent weak-pin limit and
 Gibbs integration remain downstream. -/
 theorem physical_wall_top_readout_le {m : ℕ} {a b : ℝ} (hab : a < b) (wall : C(Set.Icc a b, ℝ))
-    (x y X Y : Fin (m+1) → ℝ)
+    (x y X Y : Fin (m + 1) → ℝ)
     (hx : StrictAnti x) (hy : StrictAnti y) (hX : StrictAnti X) (hY : StrictAnti Y)
     (hXw : ∀ i, wall ⟨a, ⟨le_rfl, hab.le⟩⟩ < X i)
     (hYw : ∀ i, wall ⟨b, ⟨hab.le, le_rfl⟩⟩ < Y i)

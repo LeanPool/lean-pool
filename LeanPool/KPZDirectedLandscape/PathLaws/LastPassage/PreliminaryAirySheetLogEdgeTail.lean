@@ -228,7 +228,6 @@ private theorem spatial_tail_of_short (R K c : ℝ)
   refine ⟨(N : ℝ) * K, c / s ^ ((3 : ℝ) / 2),
     mul_pos hNposR hK, div_pos hc (Real.rpow_pos_of_pos hs _), ?_⟩
   intro Ω _ μ _ F hshort x hx y hy m hm
-
   let z : ℕ → ℝ := fun i => x + ((i : ℝ) / (N : ℝ)) * (y - x)
   have hz0 : z 0 = x := by
     simp [z]
@@ -244,7 +243,6 @@ private theorem spatial_tail_of_short (R K c : ℝ)
       |z i - z (i + 1)| = |x - y| / (N : ℝ) := by
     rw [abs_sub_comm (z i) (z (i + 1)), hz_diff, abs_div,
       abs_of_pos hNposR, abs_sub_comm y x]
-
   have hz_mem (i : ℕ) (hi : i ≤ N) : z i ∈ Icc (-R) R := by
     have hiR : (i : ℝ) ≤ (N : ℝ) := by
       exact_mod_cast hi
@@ -273,7 +271,6 @@ private theorem spatial_tail_of_short (R K c : ℝ)
             (mul_le_mul_of_nonneg_left hx.2 (sub_nonneg.mpr ht1))
             (mul_le_mul_of_nonneg_left hy.2 ht0)
         _ = R := by ring
-
   have hd2R : |x - y| ≤ 2 * R := by
     apply abs_le.2
     constructor <;> linarith [hx.1, hx.2, hy.1, hy.2]
@@ -281,14 +278,12 @@ private theorem spatial_tail_of_short (R K c : ℝ)
       |z (i : ℕ) - z ((i : ℕ) + 1)| ≤ 1 := by
     rw [hz_dist]
     exact (div_le_one hNposR).2 (hd2R.trans hNR)
-
   have hinc (i : Fin N) :
       (m / s) * Real.sqrt |z (i : ℕ) - z ((i : ℕ) + 1)| =
         (m * Real.sqrt |x - y|) / (N : ℝ) := by
     dsimp [s]
     rw [hz_dist, Real.sqrt_div (abs_nonneg _), div_mul_div_comm,
       Real.mul_self_sqrt (Nat.cast_nonneg N)]
-
   have htel (ω : Ω) :
       (∑ i : Fin N,
         (F (z (i : ℕ)) ω - F (z ((i : ℕ) + 1)) ω)) =
@@ -296,11 +291,9 @@ private theorem spatial_tail_of_short (R K c : ℝ)
     rw [Fin.sum_univ_eq_sum_range (fun i : ℕ => F (z i) ω - F (z (i+1)) ω)]
     simpa [hz0, hzN] using
       (sum_range_sub' (fun i => F (z i) ω) N)
-
   let A : Fin N → Set Ω := fun i =>
     {ω | (m / s) * Real.sqrt |z (i : ℕ) - z ((i : ℕ) + 1)| <
       |F (z (i : ℕ)) ω - F (z ((i : ℕ) + 1)) ω|}
-
   have hsub :
       {ω | m * Real.sqrt |x - y| < |F x ω - F y ω|} ⊆ ⋃ i, A i := by
     intro ω hω
@@ -333,20 +326,17 @@ private theorem spatial_tail_of_short (R K c : ℝ)
             nsmul_eq_mul]
           field_simp [hNne]
     exact (not_lt_of_ge hbound) hω
-
   have hA (i : Fin N) :
       μ.real (A i) ≤ K * Real.exp (-c * (m / s) ^ ((3 : ℝ) / 2)) := by
     simpa [A] using
       hshort (z (i : ℕ)) (hz_mem _ (Nat.le_of_lt i.isLt))
         (z ((i : ℕ) + 1)) (hz_mem _ (Nat.succ_le_of_lt i.isLt))
         (hstep_le_one i) (m / s) (div_pos hm hs)
-
   have hexp :
       -c * (m / s) ^ ((3 : ℝ) / 2) =
         -(c / s ^ ((3 : ℝ) / 2)) * m ^ ((3 : ℝ) / 2) := by
     rw [Real.div_rpow hm.le hs.le]
     ring
-
   calc
     μ.real {ω | m * Real.sqrt |x - y| < |F x ω - F y ω|}
         ≤ μ.real (⋃ i, A i) :=

@@ -40,10 +40,10 @@ theorem ch_freeBridge_two_interior_heights_ne {s t : ℝ} (h : s < t) (x y : ℝ
   have hvar : Var[fun w => X w 1 - X w 0; P] =
       (v.1-u.1) * (1 - (v.1-u.1)/(t-s)) := by
     rw [variance_fun_sub hr hl, ← covariance_self, ← covariance_self, H.2.2, H.2.2, H.2.2]
-    simp only [τ, Matrix.cons_val_zero, Matrix.cons_val_one, min_self,
-      min_eq_right (show u.1 - s ≤ v.1 - s by linarith)]
-    field_simp
-    ring
+    · simp only [τ, Matrix.cons_val_zero, Matrix.cons_val_one, min_self,
+        min_eq_right (show u.1 - s ≤ v.1 - s by linarith)]
+      field_simp
+      ring
     · exact hl.aemeasurable
     · exact hr.aemeasurable
   -- The elapsed time lies strictly between zero and the bridge duration.
@@ -184,9 +184,9 @@ theorem ch_rescaledMelon_guarded_rank_one_pins_ne
     apply Measure.ae_compProd_of_ae_ae hE
     filter_upwards [hcond] with o ho
     rw [ho.2]
-    apply (measure_eq_zero_iff_ae_notMem).1
-    exact ch_conditionedBridge_two_interior_heights_ne _ _ _ (L o) (R o)
-      (hbounds o).1 (hbounds o).2.1 (hbounds o).2.2 _
+    exact measure_eq_zero_iff_ae_notMem.mp
+      (ch_conditionedBridge_two_interior_heights_ne _ _ _ (L o) (R o)
+        (hbounds o).1 (hbounds o).2.1 (hbounds o).2.2 _)
   -- Pull the joint-law statement back to the actual melon and its top row.
   have hb := (ae_map_iff (hO.prodMk hY).aemeasurable hE).1 ha
   filter_upwards [hb] with X hX

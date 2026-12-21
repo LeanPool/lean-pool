@@ -425,7 +425,6 @@ theorem padded_top_block_gibbs_tests
   -- Use the accepted subwindow Gibbs law under the normalized compact pushforward.
   obtain ⟨K, hK, hκ, hjoint, _⟩ := rescaledBrownianMelon_subwindow_block_gibbs n I ha hab hb hc
   let := hK
-
   erw [← hP] at hjoint hκ
   obtain ⟨g, hg, hfactor⟩ := padded_exterior_evaluations_factor F
     (fun p hp => hr p.val (Finset.mem_image_of_mem _ hp)) ht

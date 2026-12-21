@@ -116,7 +116,7 @@ private theorem strip_lowering_limit (T : ℝ) (hT : 0 < T) (n N : ℕ)
     rw [ProbabilityTheory.cond, integral_smul_measure, hmass, ENNReal.toReal_inv, smul_eq_mul,
       div_eq_inv_mul]
   simp_rw [hquot]
-  simp only [BoundedContinuousFunction.coe_one, Pi.one_apply] at hden
+  simp only [FunLike.coe_one, Pi.one_apply] at hden
   exact (htests F).div hden hne
 
 /-- The order-only strip law couples below the strip law above a fixed wall.
@@ -125,7 +125,7 @@ This Lean limit construction uses the finite-wall monotonicity of
 theorem brownian_strip_avoiding_bridge_ordered_coupling_no_wall_to_wall
     (T : ℝ) (hT : 0 < T) (n : ℕ) (a b : ℝ) (ha : 0 ≤ a)
     (g : ℝ → ℝ) (hg : ContinuousOn g (Icc 0 T))
-    (x y X Y : Fin (n+1) → ℝ)
+    (x y X Y : Fin (n + 1) → ℝ)
     (hx : StrictMono x) (hy : StrictMono y) (hX : StrictMono X) (hY : StrictMono Y)
     (hXg : ∀ i, g 0 < X i) (hYg : ∀ i, g T < Y i)
     (hxx : ∀ i, x i ≤ X i) (hyy : ∀ i, y i ≤ Y i) :

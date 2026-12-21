@@ -40,7 +40,9 @@ theorem ae_compatible_of_pointwise {ι : Type*} [Countable ι]
       (ae_ball_iff hD).2 (fun x _ => h i j x.1 x.2.1 x.2.2)
     filter_upwards [hc] with f hf x
     -- The closed equalizer contains the dense set.
-    exact closure_minimal hf (isClosed_eq
+    exact closure_minimal
+      (t := {y : ↥(S i ∩ S j) | f i ⟨y.1, y.2.1⟩ = f j ⟨y.1, y.2.2⟩})
+      (fun y hy => hf y hy) (isClosed_eq
       ((f i).continuous.comp (continuous_subtype_val.subtype_mk _))
       ((f j).continuous.comp (continuous_subtype_val.subtype_mk _))) (hdense x)
   -- Countability of the index set gives one event for all pairs.
@@ -118,7 +120,6 @@ theorem brownianJointField_overlap_tail {Ω : Type*} [MeasurableSpace Ω]
         ENNReal.ofReal (A 1 / (n : ℝ)) / ENNReal.ofReal ((ε/2)^6) := by
   classical
   -- Choose both radius-dependent constants before the original mesh index.
-
   let p : Fin 2 → ι := ![i, j]
   let B : Fin 2 → ℝ := fun k => radius[p k]
   have hB : ∀ k, 0 < B k := fun k => (brownianSequenceRadius_spec _ _ _ _ _

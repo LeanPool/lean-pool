@@ -108,9 +108,11 @@ theorem measurableSet_gridCellEvent {k ℓ : ℕ} (t : ℝ) (ht : 0 < t)
   have hc : IsClosed {q : (A × B) × U |
       (∃ i j, i < j ∧ q.1.2 i q.2 ≤ q.1.2 j q.2) ∨
       ∃ i, q.1.2 i q.2 ≤ q.1.1.2 ((cellHomeomorph t ht ℓ hℓ r).symm q.2).val} := by
+    change IsClosed ({q : (A × B) × U | ∃ i j, i < j ∧ q.1.2 i q.2 ≤ q.1.2 j q.2} ∪
+      {q : (A × B) × U | ∃ i,
+        q.1.2 i q.2 ≤ q.1.1.2 ((cellHomeomorph t ht ℓ hℓ r).symm q.2).val})
     apply IsClosed.union
-    · change IsClosed {q : (A × B) × U | ∃ i j, i < j ∧ q.1.2 i q.2 ≤ q.1.2 j q.2}
-      have hh : IsClosed (⋃ i : Fin (2 * k), ⋃ j : Fin (2 * k), ⋃ (_ : i < j),
+    · have hh : IsClosed (⋃ i : Fin (2 * k), ⋃ j : Fin (2 * k), ⋃ (_ : i < j),
         {q : (A × B) × U | q.1.2 i q.2 ≤ q.1.2 j q.2}) :=
         isClosed_iUnion_of_finite fun i => isClosed_iUnion_of_finite fun j =>
           isClosed_iUnion_of_finite fun _ => isClosed_le (by fun_prop) (by fun_prop)
@@ -120,9 +122,7 @@ theorem measurableSet_gridCellEvent {k ℓ : ℕ} (t : ℝ) (ht : 0 < t)
         ext q
         simp only [mem_iUnion, mem_ofPred_eq, exists_prop]
       exact heq.symm ▸ hh
-    · change IsClosed {q : (A × B) × U | ∃ i,
-        q.1.2 i q.2 ≤ q.1.1.2 ((cellHomeomorph t ht ℓ hℓ r).symm q.2).val}
-      have hh : IsClosed (⋃ i : Fin (2 * k), {q : (A × B) × U |
+    · have hh : IsClosed (⋃ i : Fin (2 * k), {q : (A × B) × U |
         q.1.2 i q.2 ≤ q.1.1.2 ((cellHomeomorph t ht ℓ hℓ r).symm q.2).val}) :=
         isClosed_iUnion_of_finite fun i => isClosed_le (by fun_prop) (by
           dsimp only [A]

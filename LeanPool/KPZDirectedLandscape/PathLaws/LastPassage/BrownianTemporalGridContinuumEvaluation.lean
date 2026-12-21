@@ -69,7 +69,7 @@ its signed center correction, by `brownian_continuum_floor_identity` and
 theorem brownian_continuum_eq_shifted_floor_field {Ω : Type*}
     (W : ℤ → Ω → C(ℝ, ℝ)) (a b c d B n x y t s : ℝ)
     (hab : a ≤ b) (hcd : c ≤ d) (hB : 0 < B) (hn : 1 ≤ n)
-    (hscale : 2 * n ^ (-(1 : ℝ)/3) * (2*B+1) ≤ 1/(2*B))
+    (hscale : 2 * n ^ (-(1 : ℝ) / 3) * (2 * B + 1) ≤ 1 / (2 * B))
     (hgap : ∀ i : Fin ((⌊n*b⌋ - ⌊n*a⌋).toNat+2), ∀ j : Fin ((⌊n*d⌋ - ⌊n*c⌋).toNat+2),
       1/B ≤ ((⌊n*c⌋ : ℝ)/n + (j.val : ℝ)/n) - ((⌊n*a⌋ : ℝ)/n + (i.val : ℝ)/n))
     (hupper : ∀ i : Fin ((⌊n*b⌋ - ⌊n*a⌋).toNat+2), ∀ j : Fin ((⌊n*d⌋ - ⌊n*c⌋).toNat+2),
@@ -103,8 +103,8 @@ theorem brownian_continuum_eq_shifted_floor_field {Ω : Type*}
 literal continuum readout, by `brownian_floor_interval_vertex` and
 `grid_physical_endpoints_ordered` (DOV §11). -/
 theorem brownian_continuum_floor_guards (a b c d R B n x y t s : ℝ)
-    (hR : 0 ≤ R) (hB : R+1 ≤ B) (hn : 1 ≤ n)
-    (hscale : 2 * n ^ (-(1 : ℝ)/3) * (2*B+1) ≤ 1/(2*B))
+    (hR : 0 ≤ R) (hB : R + 1 ≤ B) (hn : 1 ≤ n)
+    (hscale : 2 * n ^ (-(1 : ℝ) / 3) * (2 * B + 1) ≤ 1 / (2 * B))
     (hgap : ∀ i : Fin ((⌊n*b⌋ - ⌊n*a⌋).toNat+2), ∀ j : Fin ((⌊n*d⌋ - ⌊n*c⌋).toNat+2),
       1/B ≤ ((⌊n*c⌋ : ℝ)/n + (j.val : ℝ)/n) - ((⌊n*a⌋ : ℝ)/n + (i.val : ℝ)/n))
     (hupper : ∀ i : Fin ((⌊n*b⌋ - ⌊n*a⌋).toNat+2), ∀ j : Fin ((⌊n*d⌋ - ⌊n*c⌋).toNat+2),
