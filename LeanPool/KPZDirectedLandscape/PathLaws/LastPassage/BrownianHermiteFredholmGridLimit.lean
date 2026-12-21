@@ -541,8 +541,8 @@ theorem compact_propagation_fredholm_expansion {X : Type*} [MeasurableSpace X]
         if x.1 < y.1 then Rn n (y.1.val - x.1.val - 1) x.1.val x.2 y.2 else 0 := by
     by_cases h : x.1 < y.1 <;> simp [Kn, timeColumn, timeRow, timeMatrix, Matrix.mul_apply, h]
   let D := ∑ h ∈ Finset.range (k + 1), c h
-  have hc (h : ℕ) : 0 ≤ c h := by exact mul_nonneg (pow_nonneg (mul_nonneg (mul_nonneg hC hW)
-    ENNReal.toReal_nonneg) _) hC
+  have hc (h : ℕ) : 0 ≤ c h := by
+    exact mul_nonneg (pow_nonneg (mul_nonneg (mul_nonneg hC hW) ENNReal.toReal_nonneg) _) hC
   have hD (h : ℕ) (hh : h ≤ k) : c h ≤ D :=
     Finset.single_le_sum (fun j _ => hc j) (Finset.mem_range.mpr (by omega))
   have hD₀ : 0 ≤ D := Finset.sum_nonneg (fun h _ => hc h)
