@@ -34,8 +34,8 @@ at least 3 outcomes.
 **Theorem A.** For two parties with 3 settings and 3 outcomes each, no set `C` of tables with
 `Cq ⊆ C ⊆ Cqc` is semialgebraic (`theorem_A`), and neither is `Cqa` (`theorem_A_closure`).
 
-**Theorem B.** Take at least two parties, of which two have at least 3 settings and at least 3
-outcomes each; the other parties have any nonempty finite sets of settings and outcomes. Then no
+**Theorem B.** Each of finitely many parties has nonempty finite setting and outcome alphabets.
+Suppose two distinct parties each have at least 3 settings and at least 3 outcomes. Then no
 set `C` of tables with `Cq ⊆ C ⊆ Cqc` is semialgebraic (`theorem_B`), and neither is `Cqa`
 (`theorem_B_closure`).
 

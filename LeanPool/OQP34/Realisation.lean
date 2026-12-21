@@ -105,7 +105,11 @@ theorem isCompletePVMSystem_conjHom
     IsCompletePVMSystem (EuclideanSpace ℂ (Fin n)) (fun x a => conjHom (E x a)) :=
   ⟨fun x a => isStarProjection_conjHom (hE.1 x a),
    fun x a b h => by rw [← map_mul, hE.2.1 x a b h, map_zero],
-   fun x => by rw [← map_sum, hE.2.2 x, map_one]⟩
+   fun x => by
+     have hsum := map_sum (conjHom (n := n)).toAddMonoidHom (E x) Finset.univ
+     change (∑ a, (conjHom (n := n)).toAddMonoidHom (E x a)) = 1
+     rw [← hsum, hE.2.2 x]
+     exact map_one (conjHom (n := n))⟩
 
 end Conj
 

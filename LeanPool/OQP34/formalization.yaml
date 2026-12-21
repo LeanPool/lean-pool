@@ -10,9 +10,9 @@ project:
     C_qa its closure, and C_qc the set from commuting-operator strategies, here with projective
     measurements and unit vectors. Theorem A: for two parties with 3 settings and 3 outcomes
     each, no set C with C_q contained in C and C contained in C_qc is semialgebraic, and C_qa is
-    not semialgebraic. Theorem B: the same for any number of parties, at least two, when two of
-    them have at least 3 settings and at least 3 outcomes each and the others have any nonempty
-    finite sets of settings and outcomes. Open Quantum Problem 34 of the IQOQI Vienna list asks
+    not semialgebraic. Theorem B covers finitely many parties with nonempty finite setting
+    and outcome alphabets at each party, when two distinct parties each have at least 3
+    settings and at least 3 outcomes. Open Quantum Problem 34 of the IQOQI Vienna list asks
     whether the closure of the quantum set is semialgebraic in every scenario. The general
     answer was already known to be no: Gao, Ji and Liu (arXiv:2609.18865) prove it for two
     parties with at least 4 settings and at least 2 outcomes each. The two-party cases here that
@@ -156,9 +156,10 @@ status:
     - declaration: QuantumCorrelations.theorem_B
     - declaration: QuantumCorrelations.theorem_B_closure
   scope: >-
-    Two or more parties, of which two have at least 3 settings and at least 3 outcomes each, the
-    others having any nonempty finite sets of settings and outcomes: no set of tables between
-    C_q and C_qc is semialgebraic, and C_qa is not semialgebraic. The sets are defined with
+    For finitely many parties with nonempty finite setting and outcome alphabets at each
+    party and with two distinct parties each having at least 3 settings and at least 3 outcomes,
+    no set of tables between C_q and C_qc is semialgebraic and C_qa is not semialgebraic.
+    The sets are defined with
     projective measurements and unit vectors. Not covered: the standard arguments that general
     measurements and density operators give the same closure (cited, not formalised); closedness
     of C_qc; 3 settings with 2 outcomes; and 2 settings with 3 or more outcomes.
@@ -175,10 +176,9 @@ automation:
       models: ["Claude Opus 5.5"]
       framework: "Claude Code"
   notes: >-
-    A Claude Code agent (Claude Opus 5.5) sketched this case in a survey of the open problems on
-    the IQOQI list on 12 December 2026, and I chose it the next day. The written proof (13
-    December) and the Lean (16, 17 and 20 December) were done with Claude Code (Claude Opus
-    5.5). I approved the statements.
+    Zayn Blore selected this case from a survey produced with Claude Code (Claude Opus 5.5).
+    Upstream credits the same model for the written proof on 13 December 2026 and the Lean
+    development on 16, 17 and 20 December.
 
 fidelity:
   divergences: >-

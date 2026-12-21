@@ -5,8 +5,8 @@ summary: >-
   correlation tables between the finite-dimensional tensor-product and
   commuting-operator models is semialgebraic with three settings and three
   outcomes per party. The results include the closure of the finite-dimensional
-  model and extend to any number of parties with two parties meeting those
-  bounds.
+  model and extend to finitely many parties with nonempty finite setting and
+  outcome alphabets at every party, when two distinct parties meet both bounds.
 branch: quantum information
 entry_module: LeanPool.OQP34
 authors:
@@ -21,7 +21,7 @@ source:
 license: Apache-2.0
 status: verified
 provenance: AI
-provenance_evidence: Zayn Blore selected the problem and approved the statements. Upstream credits Claude Opus 5.5 with the written and Lean proofs.
+provenance_evidence: Zayn Blore directed the project. Upstream credits Claude Opus 5.5 with the written and Lean proofs.
 main_declarations:
   - QuantumCorrelations.theorem_A
   - QuantumCorrelations.theorem_A_closure
@@ -35,10 +35,16 @@ main_results:
     informal: The closure of the finite-dimensional tensor-product model for two parties with three settings and three outcomes per party is not semialgebraic.
     source_ref: 'Blore, PROOF.md, Theorem A and the closure consequence.'
   - declaration: QuantumCorrelations.theorem_B
-    informal: The same nonsemialgebraicity holds for any finite number of parties when two distinct parties have at least three settings and outcomes and the others have finite nonempty settings and outcomes.
+    informal: >-
+      The same nonsemialgebraicity holds for finitely many parties with nonempty finite settings
+      and outcomes at every party, when each of two distinct parties has at least three settings
+      and at least three outcomes.
     source_ref: 'Blore, PROOF.md, Theorem B.'
   - declaration: QuantumCorrelations.theorem_B_closure
-    informal: Under the hypotheses on parties, settings and outcomes of Theorem B, the closure of the finite-dimensional tensor-product model is not semialgebraic.
+    informal: >-
+      The closure of the finite-dimensional tensor-product model is not semialgebraic for
+      finitely many parties with nonempty finite settings and outcomes at every party, when
+      each of two distinct parties has at least three settings and at least three outcomes.
     source_ref: 'Blore, PROOF.md, Theorem B and the closure consequence.'
 msc:
   - '81P40'

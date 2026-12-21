@@ -683,9 +683,9 @@ end DropCq
 
 /-! ### Theorem B -/
 
-/-- **Theorem B, parties 0 and 1.** Take `m + 2` parties. Suppose parties `0` and `1` each have
-at least 3 settings and at least 3 outcomes; the other parties have any nonempty finite sets of
-settings and outcomes. Then every set `C` with `C_q ⊆ C ⊆ C_qc` is not semialgebraic. -/
+/-- **Theorem B, parties 0 and 1.** Take `m + 2` parties with nonempty finite setting and outcome
+alphabets at each party. Suppose parties `0` and `1` each have at least 3 settings and at least 3
+outcomes. Then every set `C` with `C_q ⊆ C ⊆ C_qc` is not semialgebraic. -/
 theorem not_isSemialgebraic_multi {m : ℕ} {X A : Fin (m + 2) → Type*} [∀ i, Fintype (X i)]
     [∀ i, Fintype (A i)] [∀ i, Nonempty (X i)] [∀ i, Nonempty (A i)]
     (hX₀ : 3 ≤ Fintype.card (X 0)) (hX₁ : 3 ≤ Fintype.card (X 1))
@@ -715,9 +715,9 @@ theorem not_isSemialgebraic_multi_cqc {m : ℕ} {X A : Fin (m + 2) → Type*} [�
     ¬IsSemialgebraicMultiSet (MultiCommutingOperatorCorrelations X A) :=
   not_isSemialgebraic_multi hX₀ hX₁ hA₀ hA₁ _ (multiFiniteTensorCorrelations_subset X A) subset_rfl
 
-/-- **Theorem B, any pair.** Take `m + 2` parties. Suppose two distinct parties `i` and `j` each
-have at least 3 settings and at least 3 outcomes; the other parties have any nonempty finite sets
-of settings and outcomes. Then every set `C` with `C_q ⊆ C ⊆ C_qc` is not semialgebraic. -/
+/-- **Theorem B, any pair.** Take `m + 2` parties with nonempty finite setting and outcome
+alphabets at each party. Suppose two distinct parties `i` and `j` each have at least 3 settings
+and at least 3 outcomes. Then every set `C` with `C_q ⊆ C ⊆ C_qc` is not semialgebraic. -/
 theorem not_isSemialgebraic_multi_pair {m : ℕ} {X A : Fin (m + 2) → Type*}
     [∀ i, Fintype (X i)] [∀ i, Fintype (A i)] [∀ i, Nonempty (X i)] [∀ i, Nonempty (A i)]
     {i j : Fin (m + 2)} (hij : i ≠ j)

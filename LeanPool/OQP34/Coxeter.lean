@@ -314,8 +314,13 @@ theorem isSelfAdjoint_suppOp (x : Setting) : IsSelfAdjoint (suppOp E x) :=
   isSelfAdjoint_comb h.pvm x _ _
 
 theorem adjoint_Wop : ContinuousLinearMap.adjoint (Wop E a b) = Wd E a b := by
-  rw [Wop, map_sum, Wd]
+  let adjointAdd : (K →L[ℂ] Sum3 K) →+ (Sum3 K →L[ℂ] K) :=
+    (ContinuousLinearMap.adjoint (𝕜 := ℂ) (E := K) (F := Sum3 K)).toLinearEquiv.toAddEquiv
+      |>.toAddMonoidHom
+  change adjointAdd (Wop E a b) = Wd E a b
+  rw [Wop, map_sum adjointAdd, Wd]
   refine Finset.sum_congr rfl fun x _ => ?_
+  change ContinuousLinearMap.adjoint (inj x ∘L sqOp E a b x) = _
   rw [adjoint_comp, adjoint_inj, (isSelfAdjoint_sqOp h x).adjoint_eq]
 
 theorem isSelfAdjoint_Qm : IsSelfAdjoint (Qm E) := by
@@ -330,7 +335,10 @@ theorem isSelfAdjoint_Pop : IsSelfAdjoint (Pop E a b γ) := by
       adjoint_adjoint]
   have hr : IsSelfAdjoint (((γ⁻¹ : ℝ) : ℂ)) := by
     rw [IsSelfAdjoint, Complex.star_def, Complex.conj_ofReal]
-  exact (isSelfAdjoint_Qm h).sub (hr.smul hWW)
+  have hscaled : IsSelfAdjoint (((γ⁻¹ : ℝ) : ℂ) • (Wop E a b ∘L Wd E a b)) := by
+    rw [IsSelfAdjoint, star_smul, hr.star_eq, hWW.star_eq]
+  rw [Pop, IsSelfAdjoint, star_sub (Qm E) (((γ⁻¹ : ℝ) : ℂ) • (Wop E a b ∘L Wd E a b)),
+    (isSelfAdjoint_Qm h).star_eq, hscaled.star_eq]
 
 omit h [CompleteSpace K] in
 theorem prj_comp_Qm_comp_inj (x : Setting) : prj x ∘L Qm E ∘L inj x = suppOp E x := by
@@ -466,8 +474,11 @@ theorem Bres_cubic (x : Setting) :
       ((γ : ℂ) • D - ((γ - a x : ℝ) : ℂ) • 1) = 0 := by
     rw [hsub, hsub]
     simp only [smul_mul_assoc, mul_smul_comm]
-    rw [mul_assoc, comm_sub_sub, ← mul_assoc, Dop_cubic h x hγ]
-    simp
+    have hD : D * (D - ((1 - a x / γ : ℝ) : ℂ) • 1) *
+        (D - ((1 - b x / γ : ℝ) : ℂ) • 1) = 0 := Dop_cubic h x hγ
+    rw [mul_assoc, comm_sub_sub, ← mul_assoc]
+    have hzero := smul_zero (A := Sum3 K →L[ℂ] Sum3 K) (γ : ℂ)
+    rw [hD, hzero, hzero, hzero]
   ext1 w
   apply Subtype.ext
   rw [restrict_cubic_apply (Hsub E a b γ) (G := (γ : ℂ) • Dop E a b γ x)
