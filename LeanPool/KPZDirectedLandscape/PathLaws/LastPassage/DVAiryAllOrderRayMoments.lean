@@ -43,9 +43,12 @@ theorem brownianChamberEntranceHistoryLaw_interval_count_all_factorial_moments (
   -- The count is measurable and bounded by the number of particles.
   have hC : Measurable C := by
     have hi (i : Fin N) : MeasurableSet {Y : Fin 1 → BrownianChamber N |
-        (Y 0).1 i / Real.sqrt (t 0 : ℝ) ∈ B} :=
-      (((measurable_pi_apply i).comp (measurable_subtype_coe.comp
-        (measurable_pi_apply (0 : Fin 1)))).div_const _) hB
+        (Y 0).1 i / Real.sqrt (t 0 : ℝ) ∈ B} := by
+      have hm : Measurable (fun Y : Fin 1 → BrownianChamber N =>
+          (Y 0).1 i / Real.sqrt (t 0 : ℝ)) :=
+        ((measurable_pi_apply i).comp (measurable_subtype_coe.comp
+          (measurable_pi_apply (0 : Fin 1)))).div_const _
+      exact hm hB
     have he : C = fun Y => ∑ i : Fin N, if (Y 0).1 i / Real.sqrt (t 0 : ℝ) ∈ B then 1 else 0 := by
       funext Y
       simp only [C, Finset.card_filter]
@@ -132,9 +135,10 @@ theorem brownianMelonLaw_ray_count_all_factorial_moments_normalized (N : ℕ)
   -- The ray count is a finite sum of measurable indicators on the common carrier.
   have hQ : Measurable Q := by
     have hi (i : Fin N) : MeasurableSet {v : Fin 1 → Fin N → ℝ |
-        v 0 i / Real.sqrt (t 0 : ℝ) ∈ B} :=
-      (((measurable_pi_apply i).comp (measurable_pi_apply (0 : Fin 1))).div_const _)
-        measurableSet_Ioi
+        v 0 i / Real.sqrt (t 0 : ℝ) ∈ B} := by
+      have hm : Measurable (fun v : Fin 1 → Fin N → ℝ => v 0 i / Real.sqrt (t 0 : ℝ)) :=
+        ((measurable_pi_apply i).comp (measurable_pi_apply (0 : Fin 1))).div_const _
+      exact hm measurableSet_Ioi
     have he : Q = fun v => ∑ i : Fin N,
         if v 0 i / Real.sqrt (t 0 : ℝ) ∈ B then 1 else 0 := by
       funext v
@@ -179,8 +183,8 @@ theorem brownianMelonLaw_ray_count_all_factorial_moments_normalized (N : ℕ)
       have hw : ∀ w, Q (E w) = C w := congrFun hcount
       simp only [Function.comp_def, hw] at h
       exact h
-    · have he := integral_map (μ := (brownianMelonLaw N : Measure _)) hE.aemeasurable
-      hu.aestronglyMeasurable
+    · have he := integral_map (μ := (brownianMelonLaw N : Measure _))
+        hE.aemeasurable hu.aestronglyMeasurable
       have hv := integral_map (μ := brownianChamberEntranceHistoryLaw N t 1) hV.aemeasurable
         hu.aestronglyMeasurable
       rw [hobs] at he

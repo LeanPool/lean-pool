@@ -453,8 +453,8 @@ theorem physical_airy_positive_integral_tail_fixed :
         physicalAiryProfile (y + u) ^ 2 ≤ (A * Real.exp (-(2 / 3 : ℝ) * (y + u) ^ (3 / 2 : ℝ))) ^ 2
           := hsquare
         _ = A ^ 2 * Real.exp (-(2 / 3 : ℝ) * (y + u) ^ (3 / 2 : ℝ)) ^ 2 := by ring
-        _ ≤ B * Real.exp (-d * u) := by dsimp [B]; nlinarith [mul_nonneg (sq_nonneg A)
-          (Real.exp_nonneg (-d * x ^ (3 / 2 : ℝ)))]
+        _ ≤ B * Real.exp (-d * u) := by
+          simpa only [B, ← mul_assoc] using mul_le_mul_of_nonneg_left he (sq_nonneg A)
     -- Integrate the square in the spectral variable using its accepted integrability.
     have hint := (physical_airy_kernel_diagonal y).1
     have hcomp := integral_mono_ae hint ((hexp 0).const_mul B) (by

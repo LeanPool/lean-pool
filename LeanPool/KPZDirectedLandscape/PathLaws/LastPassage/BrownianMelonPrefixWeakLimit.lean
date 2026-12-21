@@ -28,9 +28,9 @@ and translation symmetries of `airy_rowProfiles_time_symmetries_of_ordered_grid_
 theorem actual_top_rows_time_symmetries
     (P : ProbabilityMeasure (ℕ → C(ℝ, ℝ))) (k : ℕ)
     (hrect : ∀ (d r N : ℕ) (y : Fin d → ℝ) (_hy : StrictMono y)
-      (rank : Fin d → Fin r → ℕ) (hN : ∀ i j, rank i j < N+1),
+      (rank : Fin d → Fin r → ℕ) (hN : ∀ i j, rank i j < N + 1),
       Tendsto (orderedRectangleLaw y rank hN) atTop
-        (𝓝 (P.map (fun f (i : Fin (d*r)) =>
+        (𝓝 (P.map (fun f (i : Fin (d * r)) =>
           f (rank (finProdFinEquiv.symm i).1 (finProdFinEquiv.symm i).2)
             (y (finProdFinEquiv.symm i).1))))) :
     let S : ProbabilityMeasure (RowProfiles k) := P.map (fun f i => f i.val)
