@@ -94,7 +94,8 @@ follows the same pattern.
 * `spec_nil`, `spec_step`: the chaining lemmas used by `exec_block`.
 * `spec_seq`, `spec_skip`, `spec_instr`, `spec_ifLtN_true/false`, `spec_ifLtR_true/false`,
   `spec_use`, `spec_imp`, `spec_seq_of`: structural decomposition of spec goals.
-* `exec_block`: the tactic (built from `exec_block_step`, `config_flatten_at`, `spec_flatten`).
+* `exec_block`: symbolic execution by instruction-rule search.
+* `exec_known_block`: direct dispatch for known instructions, with rule search as a fallback.
 * `config_simp`: the projection/`upd` simp set (also `config_simp at h`).
 * `exec_block_example`: a worked example (also a regression test for the tactic).
 -/
@@ -267,86 +268,70 @@ It needs a hypothesis `WordsBounded W c` for the starting configuration in the l
 (found by `assumption`); the word bound of every later configuration is supplied by
 `spec_step`.  Each step tries the per-instruction rules in turn, then flattens the new
 configuration (in the goal and in the new word-bound hypothesis); rules with a side
-condition (`constN`, `inputSize`, `addN`, `divR`) leave it as a goal, moved behind the main
-goal by `rotate_left` so the chain continues.  After the block is exhausted the goals are
-the side conditions in program order, then the postcondition `Q c_final k_final` (with
-`c_final` flat and `k_final` a sum of literals). -/
+condition leave it as a goal, moved behind the main goal by `rotate_left` so the chain continues.
+After the block is exhausted the goals are the side conditions in program order, then the
+postcondition `Q c_final k_final` (with `c_final` flat and `k_final` a sum of literals). -/
+
+open Lean in
+private meta structure BlockRule where
+  opcode : Name
+  executionLemma : Name
+  operandCount : Nat
+  hasSideCondition : Bool
+
+open Lean in
+/-- Instruction rules in fallback search order, with the explicit operands and side conditions
+needed to apply their execution lemmas. -/
+private meta def blockRules : Array BlockRule := #[
+  ⟨``Instr.copyN, ``Exec.copyN, 2, false⟩,
+  ⟨``Instr.subN, ``Exec.subN, 3, false⟩,
+  ⟨``Instr.loadN, ``Exec.loadN, 2, false⟩,
+  ⟨``Instr.storeN, ``Exec.storeN, 2, false⟩,
+  ⟨``Instr.constR, ``Exec.constR, 2, false⟩,
+  ⟨``Instr.copyR, ``Exec.copyR, 2, false⟩,
+  ⟨``Instr.addR, ``Exec.addR, 3, false⟩,
+  ⟨``Instr.subR, ``Exec.subR, 3, false⟩,
+  ⟨``Instr.mulR, ``Exec.mulR, 3, false⟩,
+  ⟨``Instr.loadR, ``Exec.loadR, 2, false⟩,
+  ⟨``Instr.storeR, ``Exec.storeR, 2, false⟩,
+  ⟨``Instr.outN, ``Exec.outN, 1, false⟩,
+  ⟨``Instr.divN, ``Exec.divN, 3, false⟩,
+  ⟨``Instr.modN, ``Exec.modN, 3, false⟩,
+  ⟨``Instr.constN, ``Exec.constN, 2, true⟩,
+  ⟨``Instr.inputSize, ``Exec.inputSize, 1, true⟩,
+  ⟨``Instr.addN, ``Exec.addN, 3, true⟩,
+  ⟨``Instr.mulN, ``Exec.mulN, 3, true⟩,
+  ⟨``Instr.readIn, ``Exec.readIn, 2, true⟩,
+  ⟨``Instr.rand, ``Exec.rand, 2, true⟩,
+  ⟨``Instr.divR, ``Exec.divR, 3, true⟩
+]
+
+open Lean in
+private meta def blockRuleStep (rule : BlockRule) : MacroM (TSyntax `tactic) := do
+  let ruleIdentifier := mkCIdent rule.executionLemma
+  let operands := Array.replicate rule.operandCount (← `(term| _))
+  let arguments ← if rule.hasSideCondition then
+    pure (operands.push (← `(term| ?_)))
+  else
+    pure operands
+  let step ← `(tactic|
+    refine spec_step ($ruleIdentifier ‹WordsBounded _ _› $arguments*) (fun _hw => ?_))
+  if rule.hasSideCondition then
+    `(tactic| ($step:tactic; rotate_left; config_flatten_at _hw; spec_flatten))
+  else
+    `(tactic| ($step:tactic; config_flatten_at _hw; spec_flatten))
 
 /-- One step of `exec_block`: try every instruction rule on the head of the block. -/
-macro (name := executeBlockStep) "exec_block_step" : tactic =>
+macro (name := executeBlockStep) "exec_block_step" : tactic => do
+  let steps ← blockRules.mapM blockRuleStep
   `(tactic| first
     | refine spec_nil ‹WordsBounded _ _› ?_
-    | (refine spec_step (Machine.Exec.copyN ‹WordsBounded _ _› _ _) (fun _hw => ?_)
-       config_flatten_at _hw; spec_flatten)
-    | (refine spec_step (Machine.Exec.subN ‹WordsBounded _ _› _ _ _) (fun _hw => ?_)
-       config_flatten_at _hw; spec_flatten)
-    | (refine spec_step (Machine.Exec.loadN ‹WordsBounded _ _› _ _) (fun _hw => ?_)
-       config_flatten_at _hw; spec_flatten)
-    | (refine spec_step (Machine.Exec.storeN ‹WordsBounded _ _› _ _) (fun _hw => ?_)
-       config_flatten_at _hw; spec_flatten)
-    | (refine spec_step (Machine.Exec.constR ‹WordsBounded _ _› _ _) (fun _hw => ?_)
-       config_flatten_at _hw; spec_flatten)
-    | (refine spec_step (Machine.Exec.copyR ‹WordsBounded _ _› _ _) (fun _hw => ?_)
-       config_flatten_at _hw; spec_flatten)
-    | (refine spec_step (Machine.Exec.addR ‹WordsBounded _ _› _ _ _) (fun _hw => ?_)
-       config_flatten_at _hw; spec_flatten)
-    | (refine spec_step (Machine.Exec.subR ‹WordsBounded _ _› _ _ _) (fun _hw => ?_)
-       config_flatten_at _hw; spec_flatten)
-    | (refine spec_step (Machine.Exec.mulR ‹WordsBounded _ _› _ _ _) (fun _hw => ?_)
-       config_flatten_at _hw; spec_flatten)
-    | (refine spec_step (Machine.Exec.loadR ‹WordsBounded _ _› _ _) (fun _hw => ?_)
-       config_flatten_at _hw; spec_flatten)
-    | (refine spec_step (Machine.Exec.storeR ‹WordsBounded _ _› _ _) (fun _hw => ?_)
-       config_flatten_at _hw; spec_flatten)
-    | (refine spec_step (Machine.Exec.outN ‹WordsBounded _ _› _) (fun _hw => ?_)
-       config_flatten_at _hw; spec_flatten)
-    | (refine spec_step (Machine.Exec.divN ‹WordsBounded _ _› _ _ _) (fun _hw => ?_)
-       config_flatten_at _hw; spec_flatten)
-    | (refine spec_step (Machine.Exec.modN ‹WordsBounded _ _› _ _ _) (fun _hw => ?_)
-       config_flatten_at _hw; spec_flatten)
-    | (refine spec_step (Machine.Exec.constN ‹WordsBounded _ _› _ _ ?_) (fun _hw => ?_)
-       rotate_left; config_flatten_at _hw; spec_flatten)
-    | (refine spec_step (Machine.Exec.inputSize ‹WordsBounded _ _› _ ?_) (fun _hw => ?_)
-       rotate_left; config_flatten_at _hw; spec_flatten)
-    | (refine spec_step (Machine.Exec.addN ‹WordsBounded _ _› _ _ _ ?_) (fun _hw => ?_)
-       rotate_left; config_flatten_at _hw; spec_flatten)
-    | (refine spec_step (Machine.Exec.mulN ‹WordsBounded _ _› _ _ _ ?_) (fun _hw => ?_)
-       rotate_left; config_flatten_at _hw; spec_flatten)
-    | (refine spec_step (Machine.Exec.readIn ‹WordsBounded _ _› _ _ ?_) (fun _hw => ?_)
-       rotate_left; config_flatten_at _hw; spec_flatten)
-    | (refine spec_step (Machine.Exec.rand ‹WordsBounded _ _› _ _ ?_) (fun _hw => ?_)
-       rotate_left; config_flatten_at _hw; spec_flatten)
-    | (refine spec_step (Machine.Exec.divR ‹WordsBounded _ _› _ _ _ ?_) (fun _hw => ?_)
-       rotate_left; config_flatten_at _hw; spec_flatten))
+    $[| $steps:tactic]*)
 
 /-- Symbolic execution of a straight-line block on a spec goal; see the module docstring.
 Leaves the side conditions (in program order) and then the postcondition goal. -/
 macro (name := executeBlock) "exec_block" : tactic =>
   `(tactic| focus ((exec_block_step; repeat exec_block_step); rotate_left))
-
-/-! ### Worked example
-
-The block `nreg 0 := n; nreg 1 := 1; nreg 3 := input[nreg 1]; nreg 2 := nreg 0 + nreg 1`,
-executed from any word-bounded `c` whose input words are at most `W`, with `n + 1 ≤ W`. -/
-
-/-- Worked example of the recommended pattern (and a regression test of `exec_block`). -/
-theorem exec_block_example (P : Input) (W : ℕ) (hW : P.data.length + 1 ≤ W)
-    (hP : ∀ i, P.data.getD i 0 ≤ W) (c : Config) (hc : WordsBounded W c) :
-    ∃ c' k, Exec P W
-      (block [.inputSize 0, .constN 1 1, .readIn 3 1, .addN 2 0 1]) c c' k ∧
-      k = 4 ∧ c'.nreg 0 = P.data.length ∧ c'.nreg 1 = 1 ∧ c'.nreg 2 = P.data.length + 1 ∧
-      c'.nreg 3 = P.data.getD 1 0 ∧
-      (∀ r, 4 ≤ r → c'.nreg r = c.nreg r) ∧ c'.rreg = c.rreg ∧
-      c'.nmem = c.nmem ∧ c'.rmem = c.rmem ∧ c'.output = c.output := by
-  exec_block
-  · omega
-  · omega
-  · config_simp; exact hP 1
-  · config_simp; omega
-  · refine ⟨rfl, by config_simp, by config_simp, by config_simp, by config_simp, ?_, rfl, rfl,
-      rfl, rfl⟩
-    intro r hr
-    simp [show r ≠ 0 by omega, show r ≠ 1 by omega, show r ≠ 2 by omega, show r ≠ 3 by omega]
 
 end
 
@@ -370,25 +355,40 @@ elab (name := executeKnownBlockStep) "exec_known_block_step" : tactic => withMai
   else
     let (``List.cons, #[_, instruction, _]) := (listHead, listArgs)
       | throwError "expected a known head instruction"
-    let (opcode, operands) := instruction.getAppFnArgs
-    let rule := mkIdent (opcode.replacePrefix ``Instr ``Exec)
-    let hole ← `(term| _)
-    let arguments := operands.map fun _ => hole
-    if #[``Instr.constN, ``Instr.inputSize, ``Instr.addN, ``Instr.mulN, ``Instr.readIn,
-        ``Instr.rand, ``Instr.divR].contains opcode then
-      evalTactic (← `(tactic|
-        (refine spec_step ($rule ‹WordsBounded _ _› $arguments* ?_) (fun _hw => ?_)
-         rotate_left; config_flatten_at _hw; spec_flatten)))
-    else
-      evalTactic (← `(tactic|
-        (refine spec_step ($rule ‹WordsBounded _ _› $arguments*) (fun _hw => ?_)
-         config_flatten_at _hw; spec_flatten)))
+    let opcode := instruction.getAppFn.constName?
+    let some rule := blockRules.find? (fun rule => some rule.opcode == opcode)
+      | throwError "expected a supported head instruction"
+    evalTactic (← liftMacroM (blockRuleStep rule))
 
-/-- Execute a known straight-line block without trying unrelated instruction rules. -/
+/-- Execute a straight-line block, using rule search when direct dispatch fails. -/
 macro (name := executeKnownBlock) "exec_known_block" : tactic =>
   `(tactic| focus
     (((first | exec_known_block_step | exec_block_step);
        repeat (first | exec_known_block_step | exec_block_step)); rotate_left))
+
+/-! ### Worked example
+
+The block `nreg 0 := n; nreg 1 := 1; nreg 3 := input[nreg 1]; nreg 2 := nreg 0 + nreg 1`,
+executed from any word-bounded `c` whose input words are at most `W`, with `n + 1 ≤ W`. -/
+
+/-- Worked example of the block tactic, using only the direct steps to cover dispatch. -/
+public theorem exec_block_example (P : Input) (W : ℕ) (hW : P.data.length + 1 ≤ W)
+    (hP : ∀ i, P.data.getD i 0 ≤ W) (c : Config) (hc : WordsBounded W c) :
+    ∃ c' k, Exec P W
+      (block [.inputSize 0, .constN 1 1, .readIn 3 1, .addN 2 0 1]) c c' k ∧
+      k = 4 ∧ c'.nreg 0 = P.data.length ∧ c'.nreg 1 = 1 ∧ c'.nreg 2 = P.data.length + 1 ∧
+      c'.nreg 3 = P.data.getD 1 0 ∧
+      (∀ r, 4 ≤ r → c'.nreg r = c.nreg r) ∧ c'.rreg = c.rreg ∧
+      c'.nmem = c.nmem ∧ c'.rmem = c.rmem ∧ c'.output = c.output := by
+  focus ((exec_known_block_step; repeat exec_known_block_step); rotate_left)
+  · omega
+  · omega
+  · config_simp; exact hP 1
+  · config_simp; omega
+  · refine ⟨rfl, by config_simp, by config_simp, by config_simp, by config_simp, ?_, rfl, rfl,
+      rfl, rfl⟩
+    intro r hr
+    simp [show r ≠ 0 by omega, show r ≠ 1 by omega, show r ≠ 2 by omega, show r ≠ 3 by omega]
 
 end Programs
 
