@@ -51,12 +51,12 @@ variable [NormedAddCommGroup F] [NormedSpace ℝ F]
 invertible maps. -/
 theorem continuous_clm_inverse_isInvertible :
     Continuous fun T : {T : E →L[ℝ] F // T.IsInvertible} =>
-      ContinuousLinearMap.inverse T.1 := by
+      ContinuousLinearMap.inverse T.val := by
   rw [continuous_iff_continuousAt]
   intro T
   exact
-    (T.2.contDiffAt_map_inverse (𝕜 := ℝ) (n := 0)).continuousAt.comp
-      continuous_subtype_val.continuousAt
+    (T.property.contDiffAt_map_inverse (𝕜 := ℝ) (n := 0)).continuousAt.comp
+      continuous_subtypeVal.continuousAt
 
 /-- A measurable family of invertible continuous linear maps has a measurable
 family of inverses. -/
@@ -472,7 +472,7 @@ theorem _root_.HCPolySupport.Measurable.affineMinimizerMap_apply
   have hCorr : Measurable fun ω => correctionMap K (B ω) (hB ω) (x ω) :=
     HCPolySupport.Measurable.correctionMap_apply K hSharp hRhs
   have hCorrV : Measurable fun ω => (correctionMap K (B ω) (hB ω) (x ω) : V) :=
-    measurable_subtype_coe.comp hCorr
+    measurable_subtypeVal.comp hCorr
   simpa [affineMinimizerMap] using! hx.add hCorrV
 
 /-- Measurability of the parameterized affine Hilbert minimizer. -/

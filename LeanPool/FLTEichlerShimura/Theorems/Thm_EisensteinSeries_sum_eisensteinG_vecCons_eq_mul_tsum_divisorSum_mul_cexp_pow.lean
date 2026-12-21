@@ -145,7 +145,7 @@ private theorem eisSummand_row_sum_eq_qExpansion
   have hqm : Complex.exp
       (2 * π * Complex.I * (((⟨((m : ℕ) : ℂ) * z, hz'⟩ : ℍ) : ℂ))) =
         q ^ (m : ℕ) := by
-    rw [UpperHalfPlane.coe_mk, ← Complex.exp_nat_mul]
+    rw [UpperHalfPlane.coe_mk, ← Complex.exp_natCast_mul]
     grind
   simp_rw [hqm, ← pow_mul]
   refine tsum_nat_eq_tsum_pnat_of_zero

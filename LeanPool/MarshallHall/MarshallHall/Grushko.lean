@@ -195,38 +195,38 @@ theorem rank_freeGroup_finite (α : Type u) [Fintype α] :
     apply top_unique
     intro x hx
     clear hx
-    induction x using FreeAbelianGroup.induction_on with
+    induction x using FreeAddCommGroup.induction_on with
     | zero =>
         rw [← abelianizedValue_one]
-        exact (Submodule.span ℤ (T : Set (FreeAbelianGroup α))).zero_mem
+        exact (Submodule.span ℤ (T : Set (FreeAddCommGroup α))).zero_mem
     | of a =>
         have ha : FreeGroup.of a ∈ Subgroup.closure (S : Set (FreeGroup α)) := by
           rw [hS]
           trivial
         have hp : abelianizedValue (FreeGroup.of a) ∈
-            Submodule.span ℤ (T : Set (FreeAbelianGroup α)) := by
+            Submodule.span ℤ (T : Set (FreeAddCommGroup α)) := by
           refine Subgroup.closure_induction (p := fun y _ =>
-            abelianizedValue y ∈ Submodule.span ℤ (T : Set (FreeAbelianGroup α))) ?_ ?_ ?_ ?_ ha
+            abelianizedValue y ∈ Submodule.span ℤ (T : Set (FreeAddCommGroup α))) ?_ ?_ ?_ ?_ ha
           · intro y hy
             exact Submodule.subset_span (Finset.mem_image.mpr ⟨y, hy, rfl⟩)
           · rw [abelianizedValue_one]
-            exact (Submodule.span ℤ (T : Set (FreeAbelianGroup α))).zero_mem
+            exact (Submodule.span ℤ (T : Set (FreeAddCommGroup α))).zero_mem
           · intro y z _ _ hy hz
             rw [abelianizedValue_mul]
-            exact (Submodule.span ℤ (T : Set (FreeAbelianGroup α))).add_mem hy hz
+            exact (Submodule.span ℤ (T : Set (FreeAddCommGroup α))).add_mem hy hz
           · intro y _ hy
             rw [abelianizedValue_inv]
-            exact (Submodule.span ℤ (T : Set (FreeAbelianGroup α))).neg_mem hy
+            exact (Submodule.span ℤ (T : Set (FreeAddCommGroup α))).neg_mem hy
         simpa only [abelianizedValue_of] using hp
     | neg x ih =>
-        exact (Submodule.span ℤ (T : Set (FreeAbelianGroup α))).neg_mem ih
+        exact (Submodule.span ℤ (T : Set (FreeAddCommGroup α))).neg_mem ih
     | add x y ihx ihy =>
-        exact (Submodule.span ℤ (T : Set (FreeAbelianGroup α))).add_mem ihx ihy
+        exact (Submodule.span ℤ (T : Set (FreeAddCommGroup α))).add_mem ihx ihy
   have hlow : Fintype.card α ≤ S.card := by
     have hfin := finrank_span_finset_le_card (R := ℤ)
-      (M := FreeAbelianGroup α) T
-    have hfin' : Module.finrank ℤ (FreeAbelianGroup α) ≤ T.card := by
-      change Module.finrank ℤ (Submodule.span ℤ (T : Set (FreeAbelianGroup α))) ≤ T.card at hfin
+      (M := FreeAddCommGroup α) T
+    have hfin' : Module.finrank ℤ (FreeAddCommGroup α) ≤ T.card := by
+      change Module.finrank ℤ (Submodule.span ℤ (T : Set (FreeAddCommGroup α))) ≤ T.card at hfin
       rw [hspan] at hfin
       simpa only [finrank_top] using hfin
     rw [Module.finrank_eq_card_basis (FreeAbelianGroup.basis α)] at hfin'

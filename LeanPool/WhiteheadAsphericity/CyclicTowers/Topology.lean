@@ -51,12 +51,12 @@ private lemma stretch_start (y : I) : stretch 0 y = y := by
 private lemma stretch_zero (t : I) : stretch t 0 = 0 := by
   apply projIcc_eq_zero.mpr
   simp only [Set.Icc.coe_zero, mul_zero]
-  linarith [t.2.1]
+  linarith [t.property.1]
 
 private lemma stretch_one (t : I) : stretch t 1 = 1 := by
   apply projIcc_eq_one.mpr
   simp only [Set.Icc.coe_one, mul_one]
-  linarith [t.2.1]
+  linarith [t.property.1]
 
 private def resize (t : I) (y : I^N) : I^N := fun i => stretch t (y i)
 
@@ -113,7 +113,7 @@ private def cutoff (y : I^N) : ℝ := ∏ i, (ramp (y i) : ℝ)
 private lemma cutoff_continuous : Continuous (@cutoff N _) := by
   apply continuous_finsetProd
   intro i _
-  exact continuous_subtype_val.comp (continuous_projIcc.comp (by fun_prop))
+  exact continuous_subtypeVal.comp (continuous_projIcc.comp (by fun_prop))
 
 private lemma cutoff_boundary {y : I^N} (hy : y ∈ Cube.boundary N) : cutoff y = 0 := by
   classical
@@ -140,7 +140,7 @@ private lemma clock_boundary (t : I) {y : I^N} (hy : y ∈ Cube.boundary N) :
     clock t y = 0 := by simp [clock, cutoff_boundary hy]
 
 private lemma clock_continuous : Continuous (fun p : I × I^N => clock p.1 p.2) :=
-  continuous_projIcc.comp ((continuous_subtype_val.comp continuous_fst).mul
+  continuous_projIcc.comp ((continuous_subtypeVal.comp continuous_fst).mul
     (cutoff_continuous.comp continuous_snd))
 
 
@@ -149,14 +149,14 @@ omit [Fintype N] in
 are homotopic relative to the boundary. All changes of basepoint are absorbed by the collar. -/
 theorem post_nullhomotopic [Finite N] {y : Y} (u v : Ω^ N Y y) {F : C(Y, X)} (hF :
   F.Nullhomotopic) :
-    (F.comp u.1).HomotopicRel (F.comp v.1) (Cube.boundary N) := by
+    (F.comp u.val).HomotopicRel (F.comp v.val) (Cube.boundary N) := by
   let := Fintype.ofFinite N
   obtain ⟨x, ⟨H⟩⟩ := hF
   let endpoint : C(I^N, X) :=
     ⟨fun z => H (clock 1 z, y), H.continuous.comp
       ((clock_continuous.comp (continuous_const.prodMk continuous_id)).prodMk continuous_const)⟩
-  have move (w : Ω^ N Y y) : (F.comp w.1).HomotopicRel endpoint (Cube.boundary N) := by
-    refine ((show w.1.HomotopicRel (resized w).1 _ from homotopic_resize
+  have move (w : Ω^ N Y y) : (F.comp w.val).HomotopicRel endpoint (Cube.boundary N) := by
+    refine ((show w.val.HomotopicRel (resized w).val _ from homotopic_resize
       w).comp_continuousMap F).trans ?_
     refine ⟨{ toFun := fun p => H (clock p.1 p.2, resized w p.2)
               continuous_toFun := H.continuous.comp
@@ -190,7 +190,7 @@ theorem loop_null_of_descend [Finite N] [Nonempty N] {x : X} (f : Ω^ N X x)
   have h := post_nullhomotopic q GenLoop.const hf
   have hc : (descend f).comp (ContinuousMap.const (I^N) (quotientPoint pt)) =
       ContinuousMap.const (I^N) x := ContinuousMap.ext fun _ => GenLoop.boundary f _ hpt
-  change (descend f).comp q.1 |>.HomotopicRel
+  change (descend f).comp q.val |>.HomotopicRel
     ((descend f).comp (ContinuousMap.const (I^N) (quotientPoint pt))) (Cube.boundary N) at h
   rw [hc] at h
   exact h
@@ -215,7 +215,7 @@ section Mapping
 
 /-- Postcompose a generalized loop, keeping track of the new basepoint. -/
 def mapLoop (p : C(E, X)) {e : E} (g : Ω^ N E e) : Ω^ N X (p e) :=
-  ⟨p.comp g.1, fun _ hy => congrArg p (GenLoop.boundary g _ hy)⟩
+  ⟨p.comp g.val, fun _ hy => congrArg p (GenLoop.boundary g _ hy)⟩
 
 lemma mapLoop_homotopic (p : C(E, X)) {e : E} {g h : Ω^ N E e}
     (hh : GenLoop.Homotopic g h) : GenLoop.Homotopic (mapLoop p g) (mapLoop p h) :=
@@ -309,7 +309,7 @@ theorem injective_homotopyGroup [DecidableEq N] [Nonempty N] (e : E) :
   have hb : (fun _ : N => (0 : I)) ∈ Cube.boundary N :=
     ⟨Classical.arbitrary N, Or.inl rfl⟩
   apply Quotient.sound
-  exact (hp.homotopicRel_iff_comp (f₀ := f.1) (f₁ := g.1) (S := Cube.boundary N)
+  exact (hp.homotopicRel_iff_comp (f₀ := f.val) (f₁ := g.val) (S := Cube.boundary N)
     ⟨_, hb, (GenLoop.boundary f _ hb).trans (GenLoop.boundary g _ hb).symm⟩).mpr hm
 
 theorem surjective_homotopyGroup [DecidableEq N] [Nontrivial N] (e : E) :
@@ -331,7 +331,7 @@ section Kernel
 variable {p : E → X} (hp : IsCoveringMap p) (S : Set X)
 
 /-- The inclusion of a subspace. -/
-def incl (S : Set X) : C(S, X) := ⟨Subtype.val, continuous_subtype_val⟩
+def incl (S : Set X) : C(S, X) := ⟨Subtype.val, continuous_subtypeVal⟩
 
 /-- The pullback of a cover along a subspace inclusion. -/
 def projection (hp : IsCoveringMap p) (S : Set X) : C(↑(p ⁻¹' S), S) :=
@@ -351,15 +351,15 @@ theorem ker_le_projection_range (a : p ⁻¹' S) :
     (FundamentalGroup.map (incl S) (projection hp S a)).ker ≤
       (FundamentalGroup.map (projection hp S) a).range := by
   rintro ⟨⟨γ⟩⟩ hγ
-  let δ : Path (p a.1) (p a.1) := γ.map (incl S).continuous
-  have hd : δ.Homotopic (Path.refl (p a.1)) :=
+  let δ : Path (p a.val) (p a.val) := γ.map (incl S).continuous
+  have hd : δ.Homotopic (Path.refl (p a.val)) :=
     Path.Homotopic.Quotient.eq.mp (congrArg FundamentalGroup.toPath (MonoidHom.mem_ker.mp hγ))
-  let L := hp.liftPath δ a.1 δ.source
-  have hL : p ∘ L = δ := hp.liftPath_lifts δ a.1 δ.source
-  have h0 : L 0 = a.1 := hp.liftPath_zero δ a.1 δ.source
-  have h1 : L 1 = a.1 :=
-    (hp.liftPath_apply_one_eq_of_homotopicRel hd a.1 δ.source rfl).trans
-      (DFunLike.congr_fun (hp.liftPath_const (e := a.1) rfl) 1)
+  let L := hp.liftPath δ a.val δ.source
+  have hL : p ∘ L = δ := hp.liftPath_lifts δ a.val δ.source
+  have h0 : L 0 = a.val := hp.liftPath_zero δ a.val δ.source
+  have h1 : L 1 = a.val :=
+    (hp.liftPath_apply_one_eq_of_homotopicRel hd a.val δ.source rfl).trans
+      (DFunLike.congr_fun (hp.liftPath_const (e := a.val) rfl) 1)
   have hmem (t : I) : L t ∈ p ⁻¹' S := by
     change p (L t) ∈ S
     rw [show p (L t) = (γ t).val from congr_fun hL t]

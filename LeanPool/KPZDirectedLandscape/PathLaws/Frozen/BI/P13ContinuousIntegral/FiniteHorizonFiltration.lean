@@ -24,9 +24,9 @@ def finiteHorizonFiltration
     {Ω : Type*} {mΩ : MeasurableSpace Ω}
     (ℱ : Filtration ℝ≥0 mΩ) (T : ℝ≥0) :
     Filtration (Set.Iic T) mΩ where
-  seq := fun u => ℱ u.1
+  seq := fun u => ℱ u.val
   mono' := fun _ _ h => ℱ.mono h
-  le' := fun u => ℱ.le u.1
+  le' := fun u => ℱ.le u.val
 
 end PathLaws
 

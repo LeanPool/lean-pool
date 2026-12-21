@@ -113,11 +113,11 @@ lemma presentable_aeval {ω ω₁ θ : ℂ} (hθ : Presentable ω ω₁ θ)
   induction p using Polynomial.induction_on with
   | C a =>
     rw [aeval_C]
-    exact presentable_of_mem a.2
+    exact presentable_of_mem a.property
   | add p q hp hq => rw [map_add (aeval θ)]; exact presentable_add hp hq
   | monomial n a _ =>
     rw [map_mul (aeval θ), map_pow (aeval θ), aeval_C, aeval_X]
-    exact presentable_mul (presentable_of_mem a.2) (presentable_pow hθ (n + 1))
+    exact presentable_mul (presentable_of_mem a.property) (presentable_pow hθ (n + 1))
 
 /-- Finitely many elements algebraic over `F` lie in `F[θ]` for one integral `θ`. -/
 lemma exists_primitive (F : IntermediateField ℚ ℂ) (S : Finset ℂ) (hS : ∀ z ∈ S, IsAlgebraic F z) :

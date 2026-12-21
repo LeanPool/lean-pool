@@ -252,18 +252,18 @@ theorem measurableSet_hit_of_continuous_provider
     exact hS.measurableSet.preimage (hAdapted 0)
   let : Nonempty (Icc (0 : ℝ≥0) v) := ⟨⟨0, zero_le, zero_le⟩⟩
   let q := TopologicalSpace.denseSeq (Icc (0 : ℝ≥0) v)
-  let d (u : Icc (0 : ℝ≥0) v) (ω : Ω) := Metric.infDist (X u.1 ω) S
+  let d (u : Icc (0 : ℝ≥0) v) (ω : Ω) := Metric.infDist (X u.val ω) S
   let m (ω : Ω) := ⨅ n : ℕ, d (q n) ω
   -- The distance minimum is computed using countably many observed times.
   have hm : Measurable[ℱ v] m := by
     apply Measurable.iInf
     intro n
     exact (Metric.continuous_infDist_pt S).measurable.comp
-      ((hAdapted (q n).1).mono (ℱ.mono (q n).2.2) le_rfl)
+      ((hAdapted (q n).val).mono (ℱ.mono (q n).property.2) le_rfl)
   have hmin (ω : Ω) : ∃ u : Icc (0 : ℝ≥0) v,
       d u ω = m ω ∧ ∀ r, m ω ≤ d r ω := by
     have hc : Continuous (fun u => d u ω) :=
-      (Metric.continuous_infDist_pt S).comp ((hX ω).comp continuous_subtype_val)
+      (Metric.continuous_infDist_pt S).comp ((hX ω).comp continuous_subtypeVal)
     obtain ⟨u, _, hu⟩ := isCompact_univ.exists_isMinOn
       (Set.univ_nonempty : (univ : Set (Icc (0 : ℝ≥0) v)).Nonempty) hc.continuousOn
     have hb : BddBelow (range (fun n => d (q n) ω)) :=
@@ -287,7 +287,7 @@ theorem measurableSet_hit_of_continuous_provider
         (Metric.infDist_zero_of_mem hmem))
         (hu ▸ Metric.infDist_nonneg)
     · intro hzero
-      exact ⟨u.1, u.2.2, (hS.mem_iff_infDist_zero hSne).mpr (hu.trans hzero)⟩
+      exact ⟨u.val, u.property.2, (hS.mem_iff_infDist_zero hSne).mpr (hu.trans hzero)⟩
   rw [he]
   exact (measurableSet_singleton (0 : ℝ)).preimage hm
 

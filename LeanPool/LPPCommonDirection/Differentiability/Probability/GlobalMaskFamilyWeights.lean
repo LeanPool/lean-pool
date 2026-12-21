@@ -44,11 +44,11 @@ private theorem glue_of_not_mem {α : Type*} (Q : Finset Lattice) (x : Q → α)
 
 /-- The environment restricted to `Q`. -/
 private abbrev regionPart (Q : Finset Lattice) (ω : Environment) : Q → ℝ :=
-  fun z => ω z.1
+  fun z => ω z.val
 
 /-- The environment restricted off `Q`. -/
 private abbrev outsidePart (Q : Finset Lattice) (ω : Environment) :
-    {z : Lattice // z ∉ Q} → ℝ := fun z => ω z.1
+    {z : Lattice // z ∉ Q} → ℝ := fun z => ω z.val
 
 private theorem glue_restrict (Q : Finset Lattice) (ω : Environment) :
     glue Q (regionPart Q ω) (outsidePart Q ω) = ω := by
@@ -75,12 +75,12 @@ private theorem measurable_glue {α : Type*} [MeasurableSpace α] (Q : Finset La
 /-- Sites of a finite set inside `Q`, enumerated by `Fin`, are summed over the set. -/
 private theorem sum_equivFin_eq_sum_glue (Q : Finset Lattice) (s : Finset Lattice) (hs : s ⊆ Q)
     (x : Q → ℝ) (u : {z : Lattice // z ∉ Q} → ℝ) :
-    ∑ k : Fin s.card, x ⟨(s.equivFin.symm k).1, hs (s.equivFin.symm k).2⟩ =
+    ∑ k : Fin s.card, x ⟨(s.equivFin.symm k).val, hs (s.equivFin.symm k).property⟩ =
       ∑ z ∈ s, glue Q x u z := by
-  calc ∑ k : Fin s.card, x ⟨(s.equivFin.symm k).1, hs (s.equivFin.symm k).2⟩
-      = ∑ k : Fin s.card, glue Q x u (s.equivFin.symm k).1 :=
-        Finset.sum_congr rfl fun k _ => (glue_of_mem Q x u (hs (s.equivFin.symm k).2)).symm
-    _ = ∑ w : s, glue Q x u w.1 :=
+  calc ∑ k : Fin s.card, x ⟨(s.equivFin.symm k).val, hs (s.equivFin.symm k).property⟩
+      = ∑ k : Fin s.card, glue Q x u (s.equivFin.symm k).val :=
+        Finset.sum_congr rfl fun k _ => (glue_of_mem Q x u (hs (s.equivFin.symm k).property)).symm
+    _ = ∑ w : s, glue Q x u w.val :=
         Fintype.sum_equiv s.equivFin.symm _ _ fun k => rfl
     _ = ∑ z ∈ s, glue Q x u z := Finset.sum_coe_sort s (fun z => glue Q x u z)
 
@@ -109,12 +109,12 @@ private theorem environmentLaw_real_le_of_sections
     · rw [MeasurableSpace.comap_le_iff_le_map]
       refine iSup_le fun z => ?_
       rw [← MeasurableSpace.comap_le_iff_le_map, MeasurableSpace.comap_comp]
-      exact le_iSup₂ (f := fun (w : Lattice) (_ : w ∈ (↑Q : Set Lattice)) => m w) z.1
-        (Finset.mem_coe.mpr z.2)
+      exact le_iSup₂ (f := fun (w : Lattice) (_ : w ∈ (↑Q : Set Lattice)) => m w) z.val
+        (Finset.mem_coe.mpr z.property)
     · rw [MeasurableSpace.comap_le_iff_le_map]
       refine iSup_le fun z => ?_
       rw [← MeasurableSpace.comap_le_iff_le_map, MeasurableSpace.comap_comp]
-      exact le_iSup₂ (f := fun (w : Lattice) (_ : w ∈ (↑Q : Set Lattice)ᶜ) => m w) z.1
+      exact le_iSup₂ (f := fun (w : Lattice) (_ : w ∈ (↑Q : Set Lattice)ᶜ) => m w) z.val
         (by simp)
   have hX : (environmentLaw μ).map (regionPart Q) = Measure.pi (fun _ : Q => μ) :=
     environmentLaw_map_finite_coordinates μ Subtype.val Subtype.val_injective
@@ -209,25 +209,25 @@ theorem global_mask_family_weight_failure_le
   have hfinite := finite_mask_family_weight_failure_le μ T p b t hp hT hthreshold hb ht hmoment
     n N K hK hJ (fun a j => active (glue Q a bb) j)
     (fun a j => (sites (glue Q a bb) j).card)
-    (fun a j h k => ⟨((sites (glue Q a bb) j).equivFin.symm k).1,
-      hmem _ _ h ((sites (glue Q a bb) j).equivFin.symm k).2⟩)
+    (fun a j h k => ⟨((sites (glue Q a bb) j).equivFin.symm k).val,
+      hmem _ _ h ((sites (glue Q a bb) j).equivFin.symm k).property⟩)
     (fun a j h => hlen _ _ h)
     (fun a j h k k' hkk =>
       (sites (glue Q a bb) j).equivFin.symm.injective
-        (Subtype.ext (congrArg (fun z : Q => z.1) hkk)))
+        (Subtype.ext (congrArg (fun z : Q => z.val) hkk)))
     (fun a j h k => by
-      have hz := hgood (glue Q a bb) j h _ ((sites (glue Q a bb) j).equivFin.symm k).2
-      rwa [glue_of_mem Q a bb (hmem _ _ h ((sites (glue Q a bb) j).equivFin.symm k).2)] at hz)
+      have hz := hgood (glue Q a bb) j h _ ((sites (glue Q a bb) j).equivFin.symm k).property
+      rwa [glue_of_mem Q a bb (hmem _ _ h ((sites (glue Q a bb) j).equivFin.symm k).property)] at hz)
   have hfin : (Measure.pi fun _ : Q => μ).real {x : Q → ℝ | ∃ j : J,
       if h : active (A x) j = true then
-        ∑ k, x ⟨((sites (A x) j).equivFin.symm k).1,
-          hmem _ _ h ((sites (A x) j).equivFin.symm k).2⟩ <
+        ∑ k, x ⟨((sites (A x) j).equivFin.symm k).val,
+          hmem _ _ h ((sites (A x) j).equivFin.symm k).property⟩ <
           -2 * (∫ y, max (-y) 0 ∂μ) * ((sites (A x) j).card : ℝ) - (K - 1 : ℕ) * T - t
       else False} ≤ _ := hfinite.2
   have hS : {x : Q → ℝ | glue Q x u ∈ E} = {x : Q → ℝ | ∃ j : J,
       if h : active (A x) j = true then
-        ∑ k, x ⟨((sites (A x) j).equivFin.symm k).1,
-          hmem _ _ h ((sites (A x) j).equivFin.symm k).2⟩ <
+        ∑ k, x ⟨((sites (A x) j).equivFin.symm k).val,
+          hmem _ _ h ((sites (A x) j).equivFin.symm k).property⟩ <
           -2 * (∫ y, max (-y) 0 ∂μ) * ((sites (A x) j).card : ℝ) - (K - 1 : ℕ) * T - t
       else False} := by
     ext x

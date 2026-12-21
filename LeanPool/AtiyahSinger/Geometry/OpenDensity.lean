@@ -50,7 +50,7 @@ theorem isSmoothPositiveMeasure_comap_opens (μ : Measure M)
       (Measure.map e (μ.restrict e.source)).restrict d.target := by
     apply Measure.ext
     intro t ht
-    have hcomap := (MeasurableEmbedding.subtype_coe
+    have hcomap := (MeasurableEmbedding.subtypeVal
       (s := (U : Set M)) U.isOpen.measurableSet).comap_apply μ (d ⁻¹' t ∩ d.source)
     rw [Measure.map_apply_of_aemeasurable
       (d.continuousOn.aemeasurable d.open_source.measurableSet) ht,

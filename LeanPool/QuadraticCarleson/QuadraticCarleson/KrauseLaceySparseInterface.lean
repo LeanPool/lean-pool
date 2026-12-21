@@ -70,7 +70,7 @@ theorem IsSparse.mono_parameter {η η' : ℝ} {S : Set RealInterval}
   rcases hS with ⟨hη, hη1, E, hEmeas, hEsub, hEdisj, hEmass⟩
   refine ⟨hη', hη'η.trans_lt hη1, E, hEmeas, hEsub, hEdisj, ?_⟩
   intro I
-  exact (mul_le_mul_of_nonneg_right hη'η I.1.length_pos.le).trans (hEmass I)
+  exact (mul_le_mul_of_nonneg_right hη'η I.val.length_pos.le).trans (hEmass I)
 
 /-- The Krause--Lacey convention and the project's approved sparse-family
 convention are definitionally identical. -/

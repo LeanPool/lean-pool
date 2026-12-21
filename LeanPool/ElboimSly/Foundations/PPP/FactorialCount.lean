@@ -37,7 +37,7 @@ theorem ncard_injTuples (F : Finset S) (n : ℕ) :
     · rintro ⟨h1, h2⟩
       exact ⟨⟨fun i => ⟨x i, by simpa using h1 i⟩, fun i j hij => h2 (by simpa using hij)⟩, rfl⟩
     · rintro ⟨e, rfl⟩
-      exact ⟨fun i => Finset.mem_coe.1 (e i).2, fun i j hij => e.injective (Subtype.ext hij)⟩
+      exact ⟨fun i => Finset.mem_coe.1 (e i).property, fun i j hij => e.injective (Subtype.ext hij)⟩
   rw [hrange, ← Nat.card_coe_set_eq, Nat.card_range_of_injective hg, Nat.card_eq_fintype_card,
     Fintype.card_embedding_eq]
   simp

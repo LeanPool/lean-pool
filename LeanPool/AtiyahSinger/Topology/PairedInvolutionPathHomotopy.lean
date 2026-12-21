@@ -139,12 +139,12 @@ private theorem exists_pairedPath_join {U W : Type*}
   have hhc : JointlyContinuous h := by
     constructor
     · have hc := continuous_if_le
-        (continuous_subtype_val.comp continuous_fst.fst) continuous_const
+        (continuous_subtypeVal.comp continuous_fst.fst) continuous_const
         hfc.1.continuousOn hgc.1.continuousOn
         (fun z hz ↦ congrArg (fun j : L ↦ j z.2) (hseam z.1.1 z.1.2 hz))
       exact hc.congr (fun z ↦ by dsimp [h]; split_ifs <;> rfl)
     · have hc := continuous_if_le
-        (continuous_subtype_val.comp continuous_fst.fst) continuous_const
+        (continuous_subtypeVal.comp continuous_fst.fst) continuous_const
         hfc.2.continuousOn hgc.2.continuousOn
         (fun z hz ↦ congrArg (fun j : L ↦ j.symm z.2) (hseam z.1.1 z.1.2 hz))
       exact hc.congr (fun z ↦ by dsimp [h]; split_ifs <;> rfl)
@@ -234,10 +234,10 @@ private theorem rotationSquare_bottom {r q : ℕ}
 
 private def intervalBlend (s x y : I) : I := ⟨(1 - (s : ℝ)) * x + (s : ℝ) * y, by
   constructor
-  · exact add_nonneg (mul_nonneg (sub_nonneg.mpr s.2.2) x.2.1)
-      (mul_nonneg s.2.1 y.2.1)
-  · nlinarith [mul_nonneg (sub_nonneg.mpr s.2.2) (sub_nonneg.mpr x.2.2),
-      mul_nonneg s.2.1 (sub_nonneg.mpr y.2.2)]⟩
+  · exact add_nonneg (mul_nonneg (sub_nonneg.mpr s.property.2) x.property.1)
+      (mul_nonneg s.property.1 y.property.1)
+  · nlinarith [mul_nonneg (sub_nonneg.mpr s.property.2) (sub_nonneg.mpr x.property.2),
+      mul_nonneg s.property.1 (sub_nonneg.mpr y.property.2)]⟩
 
 private theorem continuous_intervalBlend :
     Continuous (fun z : I × I × I ↦ intervalBlend z.1 z.2.1 z.2.2) := by

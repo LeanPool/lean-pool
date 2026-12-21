@@ -36,7 +36,7 @@ theorem real_window_coveringNumber_le (I : Set ℝ) (hI : IsClosed I)
         ENNReal.ofReal (4 * R * (η : ℝ) ^ (-1 : ℝ)) := by
   classical
   let W := {u : I // abs (u : ℝ) ≤ R}
-  let f : W → ℝ := fun u => u.1.1
+  let f : W → ℝ := fun u => u.val.val
   have hf : Isometry f := by
     intro u v
     rfl
@@ -45,7 +45,7 @@ theorem real_window_coveringNumber_le (I : Set ℝ) (hI : IsClosed I)
     simp only [mem_image, mem_univ, true_and, mem_inter_iff, mem_Icc]
     constructor
     · rintro ⟨u, rfl⟩
-      exact ⟨u.1.2, abs_le.mp u.2⟩
+      exact ⟨u.val.property, abs_le.mp u.property⟩
     · rintro ⟨hx, hb⟩
       exact ⟨⟨⟨x, hx⟩, abs_le.mpr hb⟩, rfl⟩
   -- Closed bounded windows are compact, hence totally bounded.
@@ -61,8 +61,8 @@ theorem real_window_coveringNumber_le (I : Set ℝ) (hI : IsClosed I)
     apply Metric.diam_le_of_forall_dist_le (by positivity)
     intro u _ v _
     change abs (f u - f v) ≤ 2 * R
-    have hu := abs_le.mp u.2
-    have hv := abs_le.mp v.2
+    have hu := abs_le.mp u.property
+    have hv := abs_le.mp v.property
     exact abs_le.mpr ⟨by dsimp [f]; linarith, by dsimp [f]; linarith⟩
   have heR : (η : ℝ) ≤ 2 * R := hdiam.trans hd
   by_cases hW : Nonempty W
@@ -72,12 +72,12 @@ theorem real_window_coveringNumber_le (I : Set ℝ) (hI : IsClosed I)
     let bin : W → Fin (N + 1) := fun u =>
       ⟨⌊(f u + R) / (η : ℝ)⌋₊, Nat.lt_succ_of_le (Nat.floor_mono (by
         apply (div_le_div_iff_of_pos_right he).mpr
-        have hu := (abs_le.mp u.2).2
+        have hu := (abs_le.mp u.property).2
         dsimp [f]
         linarith))⟩
     have hbin (u : W) : 0 ≤ (f u + R) / (η : ℝ) := by
       apply div_nonneg _ he.le
-      have hu := (abs_le.mp u.2).1
+      have hu := (abs_le.mp u.property).1
       dsimp [f]
       linarith
     have hrep (i : Fin (N + 1)) : ∃ v : W, (∃ u, bin u = i) → bin v = i := by

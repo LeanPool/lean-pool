@@ -136,7 +136,7 @@ theorem turningArc_preconnected_boundary (s : ℕ) (hs : 2 ≤ s) :
   let g : ℝ → ℝ × ℝ := fun x ↦ (x, inv (1 - q s x))
   have hqcont : Continuous (q s) := by unfold q f; fun_prop
   have hinvcont : Continuous inv :=
-    continuous_subtype_val.comp (eH.symm.continuous.comp continuous_projIcc)
+    continuous_subtypeVal.comp (eH.symm.continuous.comp continuous_projIcc)
   have hgcont : Continuous g := continuous_id.prodMk
     (hinvcont.comp (continuous_const.sub hqcont))
   have hinvbound (u : ℝ) : inv u ∈ Icc bottomLevel 1 := (eH.symm _).property

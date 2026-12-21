@@ -36,7 +36,7 @@ theorem ennreal_mul_le_add_sq (a b : ℝ≥0∞) : a * b ≤ a ^ 2 + b ^ 2 := by
   lift a to ℝ≥0 using ha
   lift b to ℝ≥0 using hb
   exact_mod_cast (show (a : ℝ) * (b : ℝ) ≤ (a : ℝ) ^ 2 + (b : ℝ) ^ 2 by
-    nlinarith only [sq_nonneg ((a : ℝ) - (b : ℝ)), mul_nonneg a.2 b.2])
+    nlinarith only [sq_nonneg ((a : ℝ) - (b : ℝ)), mul_nonneg a.val_nonneg b.val_nonneg])
 
 /-- The finite centered maximal operator controls its quadratic pairing with
 the input. The nonoptimal numerical constant avoids square roots. -/

@@ -51,15 +51,15 @@ private theorem exists_upper_dyadic_stops_Icc {A : Type*} [MeasurableSpace A]
     · have hall : {X | (σ n X : WithTop (Icc a b)) ≤ t} = univ := by
         ext X
         simp only [mem_ofPred_eq, mem_univ, iff_true, WithTop.coe_le_coe]
-        exact (σ n X).2.2.trans hbt
+        exact (σ n X).property.2.trans hbt
       rw [hall]
       exact MeasurableSet.univ
     · have hfloor : (⌊((t : ℝ) - a) * d n⌋₊ : ℝ) / d n ≤ (t : ℝ) - a :=
-        (div_le_iff₀ (hd n)).2 (Nat.floor_le (mul_nonneg (sub_nonneg.mpr t.2.1) (hd n).le))
+        (div_le_iff₀ (hd n)).2 (Nat.floor_le (mul_nonneg (sub_nonneg.mpr t.property.1) (hd n).le))
       let r : Icc a b :=
         ⟨a + (⌊((t : ℝ) - a) * d n⌋₊ : ℝ) / d n,
           le_add_of_nonneg_right (div_nonneg (Nat.cast_nonneg _) (hd n).le), by
-            linarith only [hfloor, t.2.2]⟩
+            linarith only [hfloor, t.property.2]⟩
       have hrt : r ≤ t := by
         change a + (⌊((t : ℝ) - a) * d n⌋₊ : ℝ) / d n ≤ (t : ℝ)
         linarith only [hfloor]
@@ -70,7 +70,7 @@ private theorem exists_upper_dyadic_stops_Icc {A : Type*} [MeasurableSpace A]
         change min b (a + (⌈((τ X : ℝ) - a) * d n⌉₊ : ℝ) / d n) ≤ (t : ℝ) ↔
           (τ X : ℝ) ≤ a + (⌊((t : ℝ) - a) * d n⌋₊ : ℝ) / d n
         rw [min_le_iff, or_iff_right hbt, ← le_sub_iff_add_le', div_le_iff₀ (hd n),
-          ← Nat.le_floor_iff (mul_nonneg (sub_nonneg.mpr t.2.1) (hd n).le),
+          ← Nat.le_floor_iff (mul_nonneg (sub_nonneg.mpr t.property.1) (hd n).le),
           Nat.ceil_le, ← le_div_iff₀ (hd n), sub_le_iff_le_add']
       rw [hevent]
       exact ℱ.mono hrt _ (hτ r)
@@ -83,10 +83,10 @@ private theorem exists_upper_dyadic_stops_Icc {A : Type*} [MeasurableSpace A]
   refine ⟨σ, hstop, hcount, fun X => tendsto_subtype_rng.mpr ?_⟩
   have hround : Tendsto (fun n => (⌈((τ X : ℝ) - a) * d n⌉₊ : ℝ) / d n)
       atTop (𝓝 ((τ X : ℝ) - a)) :=
-    (tendsto_nat_ceil_mul_div_atTop (sub_nonneg.mpr (τ X).2.1)).comp
+    (tendsto_nat_ceil_mul_div_atTop (sub_nonneg.mpr (τ X).property.1)).comp
       (tendsto_pow_atTop_atTop_of_one_lt (by norm_num : (1 : ℝ) < 2))
   have hshift : a + ((τ X : ℝ) - a) = (τ X : ℝ) := by ring
-  simpa only [σ, grid, hshift, min_eq_right (τ X).2.2] using
+  simpa only [σ, grid, hshift, min_eq_right (τ X).property.2] using
     (tendsto_const_nhds (x := b)).min ((tendsto_const_nhds (x := a)).add hround)
 
 /-- A bounded martingale with continuous trajectories has the same expectation at
@@ -114,7 +114,7 @@ theorem integral_at_bounded_stop {A : Type*} [MeasurableSpace A]
       rw [range_comp]
       exact (hcount n).image _
     have hs := hM.stoppedValue_ae_eq_condExp_of_le_const_of_countable_range
-      (hstop n) (n := hi) (fun X => WithTop.coe_le_coe.mpr (σ n X).2.2) hcount_top
+      (hstop n) (n := hi) (fun X => WithTop.coe_le_coe.mpr (σ n X).property.2) hcount_top
     exact hs
   have hint (n : ℕ) : Integrable (fun X => M (σ n X) X) ν :=
     integrable_condExp.congr (hce n).symm

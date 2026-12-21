@@ -107,7 +107,7 @@ theorem classify {E : Set (GPt K d0 d1)} (hE : IsSubgroupG E)
     ext i
     have hμ : ∀ g ∈ E, (φ.comp L) g.1 = 0 := fun g hg =>
       hφker (Submodule.subset_span ⟨g, hg, rfl⟩)
-    have := (bV i).2 (φ.comp L) hμ
+    have := (bV i).property (φ.comp L) hμ
     simp only [LinearMap.comp_apply] at this
     have hLbi : L (bV i : Fin d0 → K) = Pi.single i 1 := by
       funext j; rw [hLb]; simp [Pi.single_apply, eq_comm]

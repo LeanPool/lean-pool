@@ -1926,7 +1926,7 @@ private theorem momentHolomorphicRepresentative_latticeMonomialBasis
       normalizedHolomorphicMonomial K hk
         (momentNormalizedPotential F) u := by
   classical
-  simp only [momentHolomorphicRepresentative, LinearMap.coe_comp, LinearEquiv.coe_coe, comp_apply,
+  simp only [momentHolomorphicRepresentative, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, comp_apply,
     Basis.repr_self, Finsupp.linearCombination_single, one_smul]
 
 private theorem differentiable_momentHolomorphicRepresentative
@@ -3261,7 +3261,7 @@ private theorem momentJointJetDiagonal_realTime
   rw [Complex.normSq_mul, map_pow, Complex.normSq_ofReal,
     ← Real.exp_add]
   have hhalf : t / 2 + t / 2 = t := by ring
-  rw [hhalf, ← Real.exp_nat_mul]
+  rw [hhalf, ← Real.exp_natCast_mul]
   congr 2
   ring
 
@@ -5282,7 +5282,7 @@ private def coverRepresentative {n : ℕ}
     (θ : TorusCharacters.AngularTorus n) : ℂ :=
   F (fun i => (x i : ℂ) / 2 +
     (2 * (Real.pi : ℂ) * Complex.I) *
-      ((AddCircle.equivIoc 1 0 (θ i)).1 : ℂ))
+      ((AddCircle.equivIoc 1 0 (θ i)).val : ℂ))
 
 private theorem coverRepresentative_coe {n : ℕ}
     (F : TorusCharacters.LogSpace n → ℂ)
@@ -5656,7 +5656,7 @@ private theorem mFourier_neg_coe_eq_exp {n : ℕ}
     logarithmicPoint
   simp only [ContinuousMap.coe_mk, Pi.neg_apply,
     Pi.zero_apply, Complex.ofReal_zero, zero_div, zero_add]
-  simp_rw [fourier_coe_apply]
+  simp_rw [AddCircle.fourier_coe_apply]
   rw [← Complex.exp_sum, ← Finset.sum_neg_distrib]
   congr 1
   apply Finset.sum_congr rfl
@@ -8195,7 +8195,7 @@ private def sourceTorusCoverPoint {n : ℕ}
     (q : WeightedTorusHilbert.LogTorus n) :
     TorusCharacters.LogSpace n :=
   JointHolomorphicLaurentFourierCompatibility.logarithmicPoint
-    q.1 (fun i => (AddCircle.equivIoc 1 0 (q.2 i)).1)
+    q.1 (fun i => (AddCircle.equivIoc 1 0 (q.2 i)).val)
 
 private theorem realLogCoordinate_sourceTorusCoverPoint {n : ℕ}
     (q : WeightedTorusHilbert.LogTorus n) :
@@ -8212,7 +8212,7 @@ private theorem realLogCoordinate_sourceTorusCoverPoint {n : ℕ}
 private theorem sourceTorusFundamentalAngularRepresentative {n : ℕ}
     (q : WeightedTorusHilbert.LogTorus n) :
     (fun i : Fin n =>
-      (((AddCircle.equivIoc 1 0 (q.2 i)).1 : ℝ) : UnitAddCircle)) =
+      (((AddCircle.equivIoc 1 0 (q.2 i)).val : ℝ) : UnitAddCircle)) =
       q.2 := by
   funext i
   exact (AddCircle.equivIoc 1 0).symm_apply_apply (q.2 i)
@@ -8224,7 +8224,7 @@ private theorem torusCharacter_sourceTorusCoverPoint {n : ℕ}
         (sourceTorusCoverPoint q) =
       WeightedTorusHilbert.torusMonomial m q := by
   let t : Space n :=
-    fun i => (AddCircle.equivIoc 1 0 (q.2 i)).1
+    fun i => (AddCircle.equivIoc 1 0 (q.2 i)).val
   have ht : (fun i : Fin n => (t i : UnitAddCircle)) = q.2 :=
     sourceTorusFundamentalAngularRepresentative q
   have hneg :
@@ -8301,15 +8301,15 @@ private theorem measurable_sourceTorusCoverPoint {n : ℕ} :
   have hangle :
       Measurable
         (fun q : WeightedTorusHilbert.LogTorus n =>
-          ((AddCircle.equivIoc 1 0 (q.2 i)).1 : ℝ)) :=
-    measurable_subtype_coe.comp
+          ((AddCircle.equivIoc 1 0 (q.2 i)).val : ℝ)) :=
+    measurable_subtypeVal.comp
       ((AddCircle.measurableEquivIoc 1 0).measurable.comp
         ((measurable_pi_apply i).comp measurable_snd))
   change Measurable
     (fun q : WeightedTorusHilbert.LogTorus n =>
       (q.1 i : ℂ) / 2 +
         (2 * (Real.pi : ℂ) * Complex.I) *
-          (((AddCircle.equivIoc 1 0 (q.2 i)).1 : ℝ)) )
+          (((AddCircle.equivIoc 1 0 (q.2 i)).val : ℝ)) )
   fun_prop
 
 end JetEnvelopeRightDerivative
@@ -8377,7 +8377,7 @@ private theorem sourceLocalSchwarzRatio_sq_mul_exp_le_one
       (d / R) ^ 2 ≤ Real.exp (-t / 2) ^ 2 :=
         (sq_le_sq₀ hq (Real.exp_pos _).le).mpr hratio.le
       _ = Real.exp (-t) := by
-        rw [← Real.exp_nat_mul]
+        rw [← Real.exp_natCast_mul]
         congr 1
         ring
   calc
@@ -8456,14 +8456,14 @@ private theorem sourceUnitAngularHaar_eq_volume :
     (AddCircle.volume_eq_smul_haarAddCircle (T := 1)).symm
 
 private def sourcePositiveAngularArc (δ : ℝ) : Set UnitAddCircle :=
-  {θ | ((AddCircle.equivIoc 1 0 θ).1 : ℝ) < δ}
+  {θ | ((AddCircle.equivIoc 1 0 θ).val : ℝ) < δ}
 
 private theorem measurableSet_sourcePositiveAngularArc (δ : ℝ) :
     MeasurableSet (sourcePositiveAngularArc δ) := by
   have hrepr : Measurable
       (fun θ : UnitAddCircle =>
-        ((AddCircle.equivIoc 1 0 θ).1 : ℝ)) :=
-    measurable_subtype_coe.comp
+        ((AddCircle.equivIoc 1 0 θ).val : ℝ)) :=
+    measurable_subtypeVal.comp
       (AddCircle.measurableEquivIoc 1 0).measurable
   exact hrepr measurableSet_Iio
 
@@ -8483,7 +8483,7 @@ private theorem sourcePositiveAngularArc_haarMeasure
       rcases hx with ⟨harc, hinter⟩
       have hrepr := AddCircle.equivIoc_coe_eq hinter
       change
-        ((AddCircle.equivIoc 1 0 (x : UnitAddCircle)).1 : ℝ) < δ
+        ((AddCircle.equivIoc 1 0 (x : UnitAddCircle)).val : ℝ) < δ
         at harc
       rw [hrepr] at harc
       exact ⟨hinter.1, harc⟩
@@ -8494,7 +8494,7 @@ private theorem sourcePositiveAngularArc_haarMeasure
         · linarith [hx.2]
       refine ⟨?_, hinter⟩
       change
-        ((AddCircle.equivIoc 1 0 (x : UnitAddCircle)).1 : ℝ) < δ
+        ((AddCircle.equivIoc 1 0 (x : UnitAddCircle)).val : ℝ) < δ
       rw [AddCircle.equivIoc_coe_eq hinter]
       exact hx.2
   rw [hset, Real.volume_Ioo]
@@ -8606,11 +8606,11 @@ private theorem sourceTorusCoverPoint_mem_shrinkingBall_of_mem_box
         q.1 i < sourceLocalBoxRadius R t :=
     hq.1 i (Set.mem_univ i)
   have hangle :
-      ((AddCircle.equivIoc 1 0 (q.2 i)).1 : ℝ) <
+      ((AddCircle.equivIoc 1 0 (q.2 i)).val : ℝ) <
         sourceLocalBoxRadius R t :=
     hq.2 i (Set.mem_univ i)
   have hanglepos :
-      0 < ((AddCircle.equivIoc 1 0 (q.2 i)).1 : ℝ) :=
+      0 < ((AddCircle.equivIoc 1 0 (q.2 i)).val : ℝ) :=
     (AddCircle.equivIoc 1 0 (q.2 i)).property.1
   have habsx : |q.1 i| < sourceLocalBoxRadius R t :=
     abs_lt.mpr hx
@@ -8618,27 +8618,27 @@ private theorem sourceTorusCoverPoint_mem_shrinkingBall_of_mem_box
   have htriangle :
       ‖((q.1 i : ℂ) / 2 +
         (2 * (Real.pi : ℂ) * Complex.I) *
-          (((AddCircle.equivIoc 1 0 (q.2 i)).1 : ℝ) : ℂ))‖ ≤
+          (((AddCircle.equivIoc 1 0 (q.2 i)).val : ℝ) : ℂ))‖ ≤
         |q.1 i| / 2 +
           (2 * Real.pi) *
-            ((AddCircle.equivIoc 1 0 (q.2 i)).1 : ℝ) := by
+            ((AddCircle.equivIoc 1 0 (q.2 i)).val : ℝ) := by
     calc
       ‖((q.1 i : ℂ) / 2 +
         (2 * (Real.pi : ℂ) * Complex.I) *
-          (((AddCircle.equivIoc 1 0 (q.2 i)).1 : ℝ) : ℂ))‖ ≤
+          (((AddCircle.equivIoc 1 0 (q.2 i)).val : ℝ) : ℂ))‖ ≤
         ‖(q.1 i : ℂ) / 2‖ +
           ‖(2 * (Real.pi : ℂ) * Complex.I) *
-            (((AddCircle.equivIoc 1 0 (q.2 i)).1 : ℝ) : ℂ)‖ :=
+            (((AddCircle.equivIoc 1 0 (q.2 i)).val : ℝ) : ℂ)‖ :=
         norm_add_le _ _
       _ = |q.1 i| / 2 +
           (2 * Real.pi) *
-            ((AddCircle.equivIoc 1 0 (q.2 i)).1 : ℝ) := by
+            ((AddCircle.equivIoc 1 0 (q.2 i)).val : ℝ) := by
         simp only [Complex.norm_div, Complex.norm_real, Real.norm_eq_abs, Complex.norm_ofNat,
           Complex.norm_mul, abs_of_pos Real.pi_pos, Complex.norm_I, mul_one, abs_of_pos hanglepos]
   have hstrict :
       |q.1 i| / 2 +
           (2 * Real.pi) *
-            ((AddCircle.equivIoc 1 0 (q.2 i)).1 : ℝ) <
+            ((AddCircle.equivIoc 1 0 (q.2 i)).val : ℝ) <
         sourceLocalBoxRadius R t / 2 +
           (2 * Real.pi) * sourceLocalBoxRadius R t :=
     add_lt_add
@@ -8704,7 +8704,7 @@ private theorem sourceLocalTorusBox_realVolume_at_time
   have hexp :
       Real.exp (-t / 2) ^ (2 * n) =
         Real.exp (-(n : ℝ) * t) := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     push_cast
     ring
@@ -8820,7 +8820,7 @@ private theorem normSq_sourceJointCoverExp
         Real.exp q.2.re ^ 2 := by
       rw [Complex.normSq_eq_norm_sq, Complex.norm_exp]
     _ = Real.exp (2 * q.2.re) := by
-      simpa only [Nat.cast_ofNat] using (Real.exp_nat_mul q.2.re 2).symm
+      simpa only [Nat.cast_ofNat] using (Real.exp_natCast_mul q.2.re 2).symm
 
 private def sourceJointExpPositiveLift {n : ℕ}
     (q : SourceJointComplexCover n)
@@ -8987,7 +8987,7 @@ private theorem momentHolomorphicRepresentative_spatial_periodic
       (imaginaryShift m) := by
   classical
   intro z
-  simp only [momentHolomorphicRepresentative, LinearMap.coe_comp, LinearEquiv.coe_coe, comp_apply,
+  simp only [momentHolomorphicRepresentative, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, comp_apply,
     Finsupp.linearCombination_apply, Finsupp.sum, Finset.sum_apply, Pi.smul_apply,
     normalizedHolomorphicMonomial, torusCharacter_imaginaryShift, smul_eq_mul]
 

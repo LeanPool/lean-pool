@@ -104,7 +104,7 @@ theorem anc_subset_of_walk (hT : T.IsTree) (s : N) {a b : N} (p : T.Walk a b) :
   intro u hu
   have hq : (((p.append (treePath hT b s)).toPath : T.Path a s) : T.Walk a s)
       = treePath hT a s :=
-    eq_treePath hT _ (p.append (treePath hT b s)).toPath.2
+    eq_treePath hT _ (p.append (treePath hT b s)).toPath.property
   have hsub : (treePath hT a s).support ⊆ (p.append (treePath hT b s)).support := by
     rw [← hq]
     exact SimpleGraph.Walk.support_toPath_subset_support _
@@ -133,7 +133,7 @@ theorem mem_of_connected_cross (hT : T.IsTree) {s t : N} {S : Set N}
     intro u v r x hx
     rw [SimpleGraph.Walk.support_map, List.mem_map] at hx
     obtain ⟨y, _, rfl⟩ := hx
-    exact y.2
+    exact y.property
   rcases anc_subset_of_walk hT s
       (q.map (SimpleGraph.Embedding.induce S).toHom) hta with h | h
   · exact key _ _ q _ h

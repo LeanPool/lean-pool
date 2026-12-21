@@ -38,13 +38,13 @@ theorem infra_11_10_li_match {α β : Type u} {μ : Cardinal.{u}} (hμ : ℵ₀ 
     ∃ e : A ≃ B, ∀ i, (e ⟨a i, ha i⟩ : β) = b i := by
   classical
   -- the matched points of `A` and of `B`, each in bijection with `ι`
-  let pA : A → Prop := fun x => ∃ i, a i = x.1
-  let pB : B → Prop := fun y => ∃ i, b i = y.1
+  let pA : A → Prop := fun x => ∃ i, a i = x.val
+  let pB : B → Prop := fun y => ∃ i, b i = y.val
   let eA : ι ≃ {x : A // pA x} := Equiv.ofBijective (fun i => ⟨⟨a i, ha i⟩, i, rfl⟩)
-    ⟨fun i j h => hai (congrArg (fun x : {x : A // pA x} => x.1.1) h),
+    ⟨fun i j h => hai (congrArg (fun x : {x : A // pA x} => x.val.val) h),
       fun ⟨x, i, hi⟩ => ⟨i, Subtype.ext (Subtype.ext hi)⟩⟩
   let eB : ι ≃ {y : B // pB y} := Equiv.ofBijective (fun i => ⟨⟨b i, hb i⟩, i, rfl⟩)
-    ⟨fun i j h => hbi (congrArg (fun y : {y : B // pB y} => y.1.1) h),
+    ⟨fun i j h => hbi (congrArg (fun y : {y : B // pB y} => y.val.val) h),
       fun ⟨y, i, hi⟩ => ⟨i, Subtype.ext (Subtype.ext hi)⟩⟩
   -- "Both full ... have size µ, and the prescribed match uses fewer than µ coordinates": the
   -- unmatched remainders both have size µ.

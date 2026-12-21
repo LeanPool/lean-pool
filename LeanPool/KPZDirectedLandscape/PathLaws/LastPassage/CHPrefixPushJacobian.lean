@@ -106,7 +106,7 @@ theorem ch_prefix_push_lintegral {n : ℕ} (j : Fin n)
   -- The determinant is positive, so the linear part and its translate are injective.
   have hdet : L.det = 1 + δ⁻¹ := by
     change LinearMap.det (Matrix.toLin' M) = _
-    rw [LinearMap.det_toLin']
+    rw [Matrix.det_mulVecLin]
     exact prefix_shift_det j δ
   have hpos : 0 < 1 + δ⁻¹ := by positivity
   have hinj : Function.Injective F := by

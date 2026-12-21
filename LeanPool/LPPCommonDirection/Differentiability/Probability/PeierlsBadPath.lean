@@ -111,7 +111,7 @@ theorem measure_exists_start_path_bad_collected_sites_ge_ceil_le
         field_simp [hφ.ne']
   have hμpower : μ A ^ m ≤ ENNReal.ofReal (Real.rpow 16 (-(n : ℝ))) := by
     calc
-      μ A ^ m ≤ (ENNReal.ofReal β) ^ m := pow_le_pow_left' hμleβ m
+      μ A ^ m ≤ (ENNReal.ofReal β) ^ m := pow_le_pow_left hμleβ m
       _ = ENNReal.ofReal (β ^ m) := (ENNReal.ofReal_pow hβpos.le m).symm
       _ ≤ ENNReal.ofReal (Real.rpow 16 (-(n : ℝ))) :=
         ENNReal.ofReal_le_ofReal hβpower

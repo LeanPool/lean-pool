@@ -644,7 +644,7 @@ theorem hasSum_wpQCoeff {N a₁ a₂ : ℕ} (ha₁ : a₁ < N) {τ : ℂ} (hτ :
     HasSum (fun n ↦ wpQCoeff N a₁ a₂ n * qN N τ ^ n) (wpNormSeries N a₁ a₂ τ) := by
   refine ((hasSum_wpMon (a₂ := a₂) ha₁ hτ).tsum_fiberwise (wpMonExp N a₁)).congr_fun fun n ↦ ?_
   rw [wpQCoeff, ← tsum_mul_right]
-  exact tsum_congr fun i ↦ by rw [show wpMonExp N a₁ i = n from i.2]
+  exact tsum_congr fun i ↦ by rw [show wpMonExp N a₁ i = n from i.property]
 
 theorem qExpansion_wpNorm_coeff {N a₁ a₂ : ℕ} (ha₁ : a₁ < N) (ha₂ : a₂ < N)
     (h0 : a₁ ≠ 0 ∨ a₂ ≠ 0) (n : ℕ) :
@@ -673,7 +673,7 @@ lemma qParam_one_eq_pow {N : ℕ} (hN : N ≠ 0) (τ : ℂ) :
     Function.Periodic.qParam 1 τ = Function.Periodic.qParam N τ ^ N := by
   have : (N : ℂ) ≠ 0 := by exact_mod_cast hN
   simp only [Function.Periodic.qParam, Complex.ofReal_one, div_one, Complex.ofReal_natCast]
-  rw [← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul]
   congr 1
   field_simp
 

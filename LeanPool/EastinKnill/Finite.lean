@@ -43,7 +43,7 @@ lemma isOpen_phaseGroup {P : Matrix ((i : ι) → X i) ((i : ι) → X i) ℂ} (
     IsOpen (phaseGroup hP : Set (logicalGroup hP.isSelfAdjoint)) := by
   refine Subgroup.isOpen_of_mem_nhds _ (g := 1) ?_
   have hcont : ∀ i, Continuous fun g : logicalGroup hP.isSelfAdjoint => ((g : Gates X) i) :=
-    fun i => (continuous_apply i).comp continuous_subtype_val
+    fun i => (continuous_apply i).comp continuous_subtypeVal
   -- the arguments of the single-site factors tend to `0` at the identity
   have harg : Tendsto
       (fun g : logicalGroup hP.isSelfAdjoint => ∑ i, ‖argSelfAdjoint ((g : Gates X) i)‖)
@@ -59,7 +59,7 @@ lemma isOpen_phaseGroup {P : Matrix ((i : ι) → X i) ((i : ι) → X i) ℂ} (
     intro i
     have hc : Continuous fun g : logicalGroup hP.isSelfAdjoint =>
         ‖(((g : Gates X) i : Matrix (X i) (X i) ℂ) - 1)‖ :=
-      ((continuous_subtype_val.comp (hcont i)).sub
+      ((continuous_subtypeVal.comp (hcont i)).sub
         (continuous_const (y := (1 : Matrix (X i) (X i) ℂ)))).norm
     simpa using hc.tendsto 1
   have hev : ∀ᶠ g : logicalGroup hP.isSelfAdjoint in 𝓝 1,
@@ -68,7 +68,7 @@ lemma isOpen_phaseGroup {P : Matrix ((i : ι) → X i) ((i : ι) → X i) ℂ} (
     (eventually_all.mpr fun i => (hsub i).eventually (gt_mem_nhds two_pos)).and
       (harg.eventually (gt_mem_nhds Real.pi_pos))
   refine Filter.mem_of_superset hev fun g ⟨h2, hsum⟩ => ?_
-  exact exists_transversal_mul_eq_smul hP hdet g.2 h2 hsum
+  exact exists_transversal_mul_eq_smul hP hdet g.property h2 hsum
 
 /-- **Finitely many logical transversal gates, up to phase.** For a code that detects every
 error on a single site, there is a finite set `S` of logical transversal gates such that every
@@ -82,7 +82,7 @@ theorem finitely_many_logical_gates (P : Matrix ((i : ι) → X i) ((i : ι) →
   let representatives (q : logicalGroup hP.isSelfAdjoint ⧸ phaseGroup hP) : Gates X := q.out.val
   refine ⟨Set.range representatives, Set.finite_range _, ?_, ?_⟩
   · rintro _ ⟨q, rfl⟩
-    exact q.out.2
+    exact q.out.property
   · intro g hg
     set q : logicalGroup hP.isSelfAdjoint ⧸ phaseGroup hP :=
       QuotientGroup.mk (⟨g, hg⟩ : logicalGroup hP.isSelfAdjoint)

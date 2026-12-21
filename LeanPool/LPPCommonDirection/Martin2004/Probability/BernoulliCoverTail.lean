@@ -65,8 +65,8 @@ theorem measureReal_finset_sum_ge_le_exp_card_bound {Ω V : Type*}
     ring
   have htail := measureReal_finset_sum_ge_le_exp μ U X p t
     (iIndepFun.precomp Subtype.val_injective hInd)
-    (fun v => hX v.1) (fun v => h01 v.1) (fun v => hp v.1) ht
-  have hEvent : {ω | t ≤ ∑ v : {x // x ∈ U}, X v.1 ω} =
+    (fun v => hX v.val) (fun v => h01 v.val) (fun v => hp v.val) ht
+  have hEvent : {ω | t ≤ ∑ v : {x // x ∈ U}, X v.val ω} =
       {ω | t ≤ ∑ v ∈ U, X v ω} := by
     ext ω
     exact (congrArg (fun z : ℝ => t ≤ z)
@@ -81,7 +81,7 @@ theorem measureReal_finset_sum_ge_le_exp_card_bound {Ω V : Type*}
       mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (le_trans (by norm_num) hbase) hmoment K)
         (Real.exp_nonneg _)
     _ = Real.exp (-t + p * (Real.exp 1 - 1) * (K : ℝ)) := by
-      rw [← Real.exp_nat_mul, ← Real.exp_add]
+      rw [← Real.exp_natCast_mul, ← Real.exp_add]
       congr 1
       ring
 
@@ -104,7 +104,7 @@ theorem measureReal_exists_animal_sum_ge_le {Ω : Type*} [MeasurableSpace Ω]
   let K := (r + 1) * (4 * l + 1) ^ 2
   let U : centerSequenceFamily r → Finset Lattice := fun u =>
     (Finset.univ : Finset (Fin (r + 1))).biUnion
-      (fun i => integerBox ((l : ℤ) * (u.1 i).1, (l : ℤ) * (u.1 i).2) (2 * l))
+      (fun i => integerBox ((l : ℤ) * (u.val i).1, (l : ℤ) * (u.val i).2) (2 * l))
   let E : centerSequenceFamily r → Set Ω := fun u => {ω | t ≤ ∑ v ∈ U u, X v ω}
   let : Finite (centerSequenceFamily r) := finite_centerSequenceFamily r
   let : Fintype (centerSequenceFamily r) := Fintype.ofFinite _
@@ -113,7 +113,7 @@ theorem measureReal_exists_animal_sum_ge_le {Ω : Type*} [MeasurableSpace Ω]
   have hUcard : ∀ u, (U u).card ≤ K := by
     intro u
     exact integerBox_scaledCover_union_card_le r l
-      (fun i => ((l : ℤ) * (u.1 i).1, (l : ℤ) * (u.1 i).2))
+      (fun i => ((l : ℤ) * (u.val i).1, (l : ℤ) * (u.val i).2))
   have hsub : {ω | ∃ s : Finset Lattice, IsConnectedAnimal s ∧
       (0 : Lattice) ∈ s ∧ s.card = n ∧ t ≤ ∑ v ∈ s, X v ω} ≤ᵐ[μ] ⋃ u, E u := by
     filter_upwards [ae_all_iff.2 h01] with ω hω

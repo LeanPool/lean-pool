@@ -117,9 +117,9 @@ theorem mem_denseOrbitSetExp_iff_visit_countableBasis {z : ℂ} :
     rw [mem_iInter]
     intro U
     obtain ⟨w, hwRange, hwU⟩ := hz.exists_mem_open
-      (TopologicalSpace.isOpen_of_mem_countableBasis U.2)
-      (Set.nonempty_iff_ne_empty.mpr fun hU =>
-        TopologicalSpace.empty_notMem_countableBasis ℂ (hU ▸ U.2))
+      (TopologicalSpace.isOpen_of_mem_countableBasis U.property)
+      (Set.ne_empty_iff_nonempty.mpr fun hU =>
+        TopologicalSpace.empty_notMem_countableBasis ℂ (hU ▸ U.property))
     obtain ⟨n, rfl⟩ := hwRange
     exact mem_iUnion.2 ⟨n.val, hwU⟩
   · intro hz
@@ -137,13 +137,13 @@ theorem dense_denseOrbitSet_exp : Dense denseOrbitSetExp := by
     (TopologicalSpace.countable_countableBasis ℂ).to_subtype
   apply (dense_iInter_of_isOpen (fun U : TopologicalSpace.countableBasis ℂ =>
     (isOpen_dense_orbitVisitSet
-    (TopologicalSpace.isOpen_of_mem_countableBasis U.2)
-    (Set.nonempty_iff_ne_empty.mpr fun hU =>
-      TopologicalSpace.empty_notMem_countableBasis ℂ (hU ▸ U.2))).1) fun U =>
+    (TopologicalSpace.isOpen_of_mem_countableBasis U.property)
+    (Set.ne_empty_iff_nonempty.mpr fun hU =>
+      TopologicalSpace.empty_notMem_countableBasis ℂ (hU ▸ U.property))).1) fun U =>
         (isOpen_dense_orbitVisitSet
-          (TopologicalSpace.isOpen_of_mem_countableBasis U.2)
-          (Set.nonempty_iff_ne_empty.mpr fun hU =>
-            TopologicalSpace.empty_notMem_countableBasis ℂ (hU ▸ U.2))).2).mono
+          (TopologicalSpace.isOpen_of_mem_countableBasis U.property)
+          (Set.ne_empty_iff_nonempty.mpr fun hU =>
+            TopologicalSpace.empty_notMem_countableBasis ℂ (hU ▸ U.property))).2).mono
   intro z hz
   exact mem_denseOrbitSetExp_iff_visit_countableBasis.mpr hz
 
@@ -160,16 +160,16 @@ theorem dense_denseOrbitSet_exp_diff_countable {C : Set ℂ} (hC : C.Countable) 
   have hGopen : ∀ a, IsOpen (G a) := by
     rintro (U | z)
     · exact (isOpen_dense_orbitVisitSet
-        (TopologicalSpace.isOpen_of_mem_countableBasis U.2)
-        (Set.nonempty_iff_ne_empty.mpr fun hU =>
-          TopologicalSpace.empty_notMem_countableBasis ℂ (hU ▸ U.2))).1
+        (TopologicalSpace.isOpen_of_mem_countableBasis U.property)
+        (Set.ne_empty_iff_nonempty.mpr fun hU =>
+          TopologicalSpace.empty_notMem_countableBasis ℂ (hU ▸ U.property))).1
     · exact isOpen_compl_singleton
   have hGdense : ∀ a, Dense (G a) := by
     rintro (U | z)
     · exact (isOpen_dense_orbitVisitSet
-        (TopologicalSpace.isOpen_of_mem_countableBasis U.2)
-        (Set.nonempty_iff_ne_empty.mpr fun hU =>
-          TopologicalSpace.empty_notMem_countableBasis ℂ (hU ▸ U.2))).2
+        (TopologicalSpace.isOpen_of_mem_countableBasis U.property)
+        (Set.ne_empty_iff_nonempty.mpr fun hU =>
+          TopologicalSpace.empty_notMem_countableBasis ℂ (hU ▸ U.property))).2
     · change Dense ({(z : ℂ)}ᶜ : Set ℂ)
       exact dense_compl_singleton (z : ℂ)
   apply (dense_iInter_of_isOpen hGopen hGdense).mono

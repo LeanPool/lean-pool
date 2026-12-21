@@ -77,7 +77,7 @@ theorem realPolynomialMass_add_le {I : Type*} (p q : MvPolynomial I ℝ) :
     realPolynomialMass_eq_sum_of_support_subset q (p.support ∪ q.support) Finset.subset_union_right,
     ← Finset.sum_add_distrib]
   exact Finset.sum_le_sum (fun monomial _ => by
-    simpa only [AddMonoidAlgebra.coeff_add, Finsupp.add_apply] using
+    simpa only [AddMonoidAlgebra.coeff_add, add_apply] using
       abs_add_le (p.coeff monomial) (q.coeff monomial))
 
 theorem realPolynomialMass_sum_le {I J : Type*} (s : Finset J) (p : J → MvPolynomial I ℝ) :

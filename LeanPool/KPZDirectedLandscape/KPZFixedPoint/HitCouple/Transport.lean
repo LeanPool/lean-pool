@@ -164,8 +164,8 @@ theorem hitCouple_transport_cell (μ ν : Measure X) [IsFiniteMeasure μ] [IsFin
       (ht hz).mono fun _ hy => ⟨hx, hy⟩
     exact this.mono fun p hp => ⟨hn p, hf' _ hp.1 _ hp.2⟩
   have hP := bounds (σ := L) (τ := R) hU' hV' hw
-    (fun hz => hitLift_ae (fun h => hz (le_zero_iff.mp (hwa.trans_eq h))) hU hμ)
-    (fun hz => hitLift_ae (fun h => hz (le_zero_iff.mp (hwb.trans_eq h))) hV hν)
+    (fun hz => hitLift_ae (fun h => hz (nonpos_iff_eq_zero.mp (hwa.trans_eq h))) hU hμ)
+    (fun hz => hitLift_ae (fun h => hz (nonpos_iff_eq_zero.mp (hwb.trans_eq h))) hV hν)
     (by rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩; exact hm x hx y hy)
   have hQ := bounds (σ := L) (τ := D) hU' hsingleton hqa
     (fun hz => hitLift_ae (μ := μ) (fun h => hz (show a - w = 0 by rw [show a = 0 from h,

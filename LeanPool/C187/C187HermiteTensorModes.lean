@@ -150,7 +150,7 @@ private theorem memLp_sq_mul_hermiteOrbital (frequency : ℝ) (hω : 0 < frequen
         ((algebraMap ℤ ℝ c) ^ 2 * (a ^ m) ^ 2)
     convert hi using 1
     funext x
-    simp only [aeval_monomial, gauss, mul_pow, ← Real.exp_nat_mul,
+    simp only [aeval_monomial, gauss, mul_pow, ← Real.exp_natCast_mul,
       Real.rpow_natCast, pow_mul, pow_add, Nat.cast_ofNat]
     rw [show (2 : ℝ) * (-frequency / 2 * x ^ 2) = -frequency * x ^ 2 by ring]
     ring

@@ -99,7 +99,7 @@ private lemma uhp_norm_one_re_zero_eq_i (p : ℍ) (hn : ‖(p : ℂ)‖ = 1) (hr
     have h_prod : ((p : ℂ).im - 1) * ((p : ℂ).im + 1) = 0 := by nlinarith only [h_nsq]
     rcases mul_eq_zero.mp h_prod with h | h
     · linarith only [h]
-    · exact absurd h (ne_of_gt (add_pos p.2 one_pos))
+    · exact absurd h (ne_of_gt (add_pos p.coe_im_pos one_pos))
   exact Complex.ext (hr.trans Complex.I_re.symm) (h_im.trans Complex.I_im.symm)
 
 private lemma case_right_vertical_via_tInv (q : NonEllOrbit) (p0 : ℍ)
@@ -150,7 +150,7 @@ theorem exists_repCanon_of_nonEllOrbit :
       ordOrbit f q.val ≠ 0 →
       ∃ p ∈ repCanon f hf, orb p = q.val := by
   intro q hord
-  obtain ⟨hq_ne_i, hq_ne_rho⟩ := q.2
+  obtain ⟨hq_ne_i, hq_ne_rho⟩ := q.property
   obtain ⟨p0, hp0_orb, hp0_fd⟩ := orbit_has_fd_rep q.val
   have hp0_ord : orderOfVanishingAt' (⇑f) p0 ≠ 0 := by rw [← ordOrbit_mk f p0, hp0_orb]; exact hord
   have hp0_s₀ : p0 ∈ s₀ f hf := s₀_complete f hf p0 hp0_fd hp0_ord

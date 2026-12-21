@@ -104,7 +104,7 @@ theorem measurableEmbedding_dualEvaluationCode {E : Type*} [AddCommGroup E] [Mod
     rw [hk]
     exact (hC x).trans (mul_le_mul_of_nonneg_right hn.le (apply_nonneg _ x))
   have hc : Continuous (dualEvaluationCode E) :=
-    continuous_pi fun n => WeakDual.eval_continuous (denseSeq E n)
+    continuous_pi fun n => WeakDual.continuous_eval (denseSeq E n)
   have hi : Function.Injective (dualEvaluationCode E) := by
     intro f g h
     apply DFunLike.ext'

@@ -593,7 +593,7 @@ lemma toLinear_symm_ofLinearEquiv_mulVec (e : (ι → K) ≃ₗ[K] (ι → K)) (
     apply (Pi.basisFun K ι).ext
     intro i
     simp only [Pi.basisFun_apply, Matrix.mulVecBilin_apply, Matrix.mulVec_single,
-      MulOpposite.op_one, one_smul, LinearEquiv.coe_coe]
+      MulOpposite.op_one, one_smul, LinearEquiv.coe_toLinearMap]
     ext j
     simp
   change Matrix.mulVecLin _ x = e x

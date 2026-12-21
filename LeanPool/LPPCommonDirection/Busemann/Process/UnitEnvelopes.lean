@@ -121,22 +121,22 @@ This is the deterministic one-sided construction after (4.18) in JR1810.03580v3.
 theorem countable_unit_envelopes_measurable_finite_and_cofinal
     (g : Quadrant → ℝ) (D : ℕ → SupportTilt g)
     (happrox : ∀ h : SupportTilt g, ∃ a b : ℕ → ℕ,
-      StrictMono (fun n => (D (a n)).1.1) ∧
-      StrictAnti (fun n => (D (b n)).1.1) ∧
-      (∀ n, (D (a n)).1.1 < h.1.1 ∧ h.1.1 < (D (b n)).1.1) ∧
-      Tendsto (fun n => (D (a n)).1) atTop (𝓝 h.1) ∧
-      Tendsto (fun n => (D (b n)).1) atTop (𝓝 h.1)) :
+      StrictMono (fun n => (D (a n)).val.1) ∧
+      StrictAnti (fun n => (D (b n)).val.1) ∧
+      (∀ n, (D (a n)).val.1 < h.val.1 ∧ h.val.1 < (D (b n)).val.1) ∧
+      Tendsto (fun n => (D (a n)).val) atTop (𝓝 h.val) ∧
+      Tendsto (fun n => (D (b n)).val) atTop (𝓝 h.val)) :
     let X : ℕ → Lattice → Fin 2 → ProcessSample → ℝ := fun j x i s => s.2 j x i
     let Q : Set ProcessSample := {s | ∀ j k x,
-      (D j).1.1 ≤ (D k).1.1 → X k x 0 s ≤ X j x 0 s ∧ X j x 1 s ≤ X k x 1 s}
+      (D j).val.1 ≤ (D k).val.1 → X k x 0 s ≤ X j x 0 s ∧ X j x 1 s ≤ X k x 1 s}
     let Eminus : SupportTilt g → Lattice → Fin 2 → ProcessSample → EReal :=
       fun h x i s => if i = 0 then
-        ⨅ j, if (D j).1.1 < h.1.1 then (X j x i s : EReal) else ⊤
-      else ⨆ j, if (D j).1.1 < h.1.1 then (X j x i s : EReal) else ⊥
+        ⨅ j, if (D j).val.1 < h.val.1 then (X j x i s : EReal) else ⊤
+      else ⨆ j, if (D j).val.1 < h.val.1 then (X j x i s : EReal) else ⊥
     let Eplus : SupportTilt g → Lattice → Fin 2 → ProcessSample → EReal :=
       fun h x i s => if i = 0 then
-        ⨆ j, if h.1.1 < (D j).1.1 then (X j x i s : EReal) else ⊥
-      else ⨅ j, if h.1.1 < (D j).1.1 then (X j x i s : EReal) else ⊤
+        ⨆ j, if h.val.1 < (D j).val.1 then (X j x i s : EReal) else ⊥
+      else ⨅ j, if h.val.1 < (D j).val.1 then (X j x i s : EReal) else ⊤
     let eMinus := fun h x i s => (Eminus h x i s).toReal
     let ePlus := fun h x i s => (Eplus h x i s).toReal
     MeasurableSet Q ∧
@@ -154,30 +154,30 @@ theorem countable_unit_envelopes_measurable_finite_and_cofinal
       Eplus h x i s ≠ ⊤ ∧ Eplus h x i s ≠ ⊥) ∧
     (∀ s ∈ Q, ∀ h x,
       ePlus h x 0 s ≤ eMinus h x 0 s ∧ eMinus h x 1 s ≤ ePlus h x 1 s) ∧
-    (∀ s ∈ Q, ∀ h k : SupportTilt g, h.1.1 < k.1.1 → ∀ x,
+    (∀ s ∈ Q, ∀ h k : SupportTilt g, h.val.1 < k.val.1 → ∀ x,
       eMinus k x 0 s ≤ ePlus h x 0 s ∧ ePlus h x 1 s ≤ eMinus k x 1 s) ∧
     (∀ s ∈ Q, ∀ h : SupportTilt g, ∀ a : ℕ → ℕ,
-      StrictMono (fun n => (D (a n)).1.1) →
-      (∀ n, (D (a n)).1.1 < h.1.1) →
-      Tendsto (fun n => (D (a n)).1) atTop (𝓝 h.1) →
+      StrictMono (fun n => (D (a n)).val.1) →
+      (∀ n, (D (a n)).val.1 < h.val.1) →
+      Tendsto (fun n => (D (a n)).val) atTop (𝓝 h.val) →
       ∀ x i, Tendsto (fun n => X (a n) x i s) atTop (𝓝 (eMinus h x i s))) ∧
     (∀ s ∈ Q, ∀ h : SupportTilt g, ∀ b : ℕ → ℕ,
-      StrictAnti (fun n => (D (b n)).1.1) →
-      (∀ n, h.1.1 < (D (b n)).1.1) →
-      Tendsto (fun n => (D (b n)).1) atTop (𝓝 h.1) →
+      StrictAnti (fun n => (D (b n)).val.1) →
+      (∀ n, h.val.1 < (D (b n)).val.1) →
+      Tendsto (fun n => (D (b n)).val) atTop (𝓝 h.val) →
       ∀ x i, Tendsto (fun n => X (b n) x i s) atTop (𝓝 (ePlus h x i s))) := by
   classical
   let X : ℕ → Lattice → Fin 2 → ProcessSample → ℝ := fun j x i s => s.2 j x i
   let Q : Set ProcessSample := {s | ∀ j k x,
-      (D j).1.1 ≤ (D k).1.1 → X k x 0 s ≤ X j x 0 s ∧ X j x 1 s ≤ X k x 1 s}
+      (D j).val.1 ≤ (D k).val.1 → X k x 0 s ≤ X j x 0 s ∧ X j x 1 s ≤ X k x 1 s}
   let Eminus : SupportTilt g → Lattice → Fin 2 → ProcessSample → EReal :=
       fun h x i s => if i = 0 then
-        ⨅ j, if (D j).1.1 < h.1.1 then (X j x i s : EReal) else ⊤
-      else ⨆ j, if (D j).1.1 < h.1.1 then (X j x i s : EReal) else ⊥
+        ⨅ j, if (D j).val.1 < h.val.1 then (X j x i s : EReal) else ⊤
+      else ⨆ j, if (D j).val.1 < h.val.1 then (X j x i s : EReal) else ⊥
   let Eplus : SupportTilt g → Lattice → Fin 2 → ProcessSample → EReal :=
       fun h x i s => if i = 0 then
-        ⨆ j, if h.1.1 < (D j).1.1 then (X j x i s : EReal) else ⊥
-      else ⨅ j, if h.1.1 < (D j).1.1 then (X j x i s : EReal) else ⊤
+        ⨆ j, if h.val.1 < (D j).val.1 then (X j x i s : EReal) else ⊥
+      else ⨅ j, if h.val.1 < (D j).val.1 then (X j x i s : EReal) else ⊤
   let eMinus := fun h x i s => (Eminus h x i s).toReal
   let ePlus := fun h x i s => (Eplus h x i s).toReal
   change MeasurableSet Q ∧
@@ -195,25 +195,25 @@ theorem countable_unit_envelopes_measurable_finite_and_cofinal
       Eplus h x i s ≠ ⊤ ∧ Eplus h x i s ≠ ⊥) ∧
     (∀ s ∈ Q, ∀ h x,
       ePlus h x 0 s ≤ eMinus h x 0 s ∧ eMinus h x 1 s ≤ ePlus h x 1 s) ∧
-    (∀ s ∈ Q, ∀ h k : SupportTilt g, h.1.1 < k.1.1 → ∀ x,
+    (∀ s ∈ Q, ∀ h k : SupportTilt g, h.val.1 < k.val.1 → ∀ x,
       eMinus k x 0 s ≤ ePlus h x 0 s ∧ ePlus h x 1 s ≤ eMinus k x 1 s) ∧
     (∀ s ∈ Q, ∀ h : SupportTilt g, ∀ a : ℕ → ℕ,
-      StrictMono (fun n => (D (a n)).1.1) →
-      (∀ n, (D (a n)).1.1 < h.1.1) →
-      Tendsto (fun n => (D (a n)).1) atTop (𝓝 h.1) →
+      StrictMono (fun n => (D (a n)).val.1) →
+      (∀ n, (D (a n)).val.1 < h.val.1) →
+      Tendsto (fun n => (D (a n)).val) atTop (𝓝 h.val) →
       ∀ x i, Tendsto (fun n => X (a n) x i s) atTop (𝓝 (eMinus h x i s))) ∧
     (∀ s ∈ Q, ∀ h : SupportTilt g, ∀ b : ℕ → ℕ,
-      StrictAnti (fun n => (D (b n)).1.1) →
-      (∀ n, h.1.1 < (D (b n)).1.1) →
-      Tendsto (fun n => (D (b n)).1) atTop (𝓝 h.1) →
+      StrictAnti (fun n => (D (b n)).val.1) →
+      (∀ n, h.val.1 < (D (b n)).val.1) →
+      Tendsto (fun n => (D (b n)).val) atTop (𝓝 h.val) →
       ∀ x i, Tendsto (fun n => X (b n) x i s) atTop (𝓝 (ePlus h x i s)))
-  let t : ℕ → ℝ := fun j => (D j).1.1
+  let t : ℕ → ℝ := fun j => (D j).val.1
   have hraw (j : ℕ) (x : Lattice) (i : Fin 2) : Measurable (X j x i) :=
     (measurable_pi_apply i).comp
       ((measurable_pi_apply x).comp ((measurable_pi_apply j).comp measurable_snd))
   -- The raw event is countable, and shifts only reindex its sites.
   have hQ : MeasurableSet Q := by
-    change MeasurableSet {s | ∀ j k x, (D j).1.1 ≤ (D k).1.1 →
+    change MeasurableSet {s | ∀ j k x, (D j).val.1 ≤ (D k).val.1 →
       X k x 0 s ≤ X j x 0 s ∧ X j x 1 s ≤ X k x 1 s}
     simp only [Set.ofPred_forall]
     apply MeasurableSet.iInter
@@ -242,7 +242,7 @@ theorem countable_unit_envelopes_measurable_finite_and_cofinal
         (X j q.2.1 q.2.2.1 q.2.2.2 : EReal)) :=
     ((measurable_raw_site j).comp measurable_snd).coe_real_ereal
   have hh : Measurable
-      (fun q : SupportTilt g × Lattice × Fin 2 × ProcessSample => q.1.1.1) := by
+      (fun q : SupportTilt g × Lattice × Fin 2 × ProcessSample => q.1.val.1) := by
     fun_prop
   have hi : MeasurableSet
       {q : SupportTilt g × Lattice × Fin 2 × ProcessSample | q.2.2.1 = 0} :=
@@ -276,9 +276,9 @@ theorem countable_unit_envelopes_measurable_finite_and_cofinal
         Eplus h x i s ≠ ⊤ ∧ Eplus h x i s ≠ ⊥ := by
     obtain ⟨a, b, _, _, hab, _, _⟩ := happrox h
     have he := envelope_bounds t (fun j => (X j x 0 s : EReal))
-      (horder0 s hs x) h.1.1 (a 0) (b 0) (hab 0).1 (hab 0).2
+      (horder0 s hs x) h.val.1 (a 0) (b 0) (hab 0).1 (hab 0).2
     have hn := envelope_bounds t (fun j => (OrderDual.toDual (X j x 1 s : EReal)))
-      (horder1 s hs x) h.1.1 (a 0) (b 0) (hab 0).1 (hab 0).2
+      (horder1 s hs x) h.val.1 (a 0) (b 0) (hab 0).1 (hab 0).2
     fin_cases i
     · have hme := finite_of_real_bounds (Eminus h x 0 s)
         (X (b 0) x 0 s) (X (a 0) x 0 s) he.1.1 he.1.2
@@ -293,31 +293,31 @@ theorem countable_unit_envelopes_measurable_finite_and_cofinal
   have hwithin (s : ProcessSample) (hs : s ∈ Q) (h : SupportTilt g) (x : Lattice) :
       ePlus h x 0 s ≤ eMinus h x 0 s ∧ eMinus h x 1 s ≤ ePlus h x 1 s := by
     have he : Eplus h x 0 s ≤ Eminus h x 0 s :=
-      upper_envelope_le_lower t _ (horder0 s hs x) h.1.1
+      upper_envelope_le_lower t _ (horder0 s hs x) h.val.1
     have hn : Eminus h x 1 s ≤ Eplus h x 1 s :=
-      upper_envelope_le_lower t _ (horder1 s hs x) h.1.1
+      upper_envelope_le_lower t _ (horder1 s hs x) h.val.1
     exact ⟨EReal.toReal_le_toReal he (hfinite s hs h x 0).2.2.2
         (hfinite s hs h x 0).1,
       EReal.toReal_le_toReal hn (hfinite s hs h x 1).2.1
         (hfinite s hs h x 1).2.2.1⟩
   have hcross (s : ProcessSample) (hs : s ∈ Q) (h k : SupportTilt g)
-      (hhk : h.1.1 < k.1.1) (x : Lattice) :
+      (hhk : h.val.1 < k.val.1) (x : Lattice) :
       eMinus k x 0 s ≤ ePlus h x 0 s ∧ ePlus h x 1 s ≤ eMinus k x 1 s := by
     obtain ⟨a, b, _, _, hab, _, hb⟩ := happrox h
-    have ht : Tendsto (fun n => t (b n)) atTop (𝓝 h.1.1) :=
-      (continuous_fst.tendsto h.1).comp hb
+    have ht : Tendsto (fun n => t (b n)) atTop (𝓝 h.val.1) :=
+      (continuous_fst.tendsto h.val).comp hb
     obtain ⟨n, hn⟩ := (Filter.Tendsto.eventually_lt_const hhk ht).exists
     have heL : Eminus k x 0 s ≤ (X (b n) x 0 s : EReal) := by
-      change (⨅ j, if t j < k.1.1 then (X j x 0 s : EReal) else ⊤) ≤ _
+      change (⨅ j, if t j < k.val.1 then (X j x 0 s : EReal) else ⊤) ≤ _
       exact iInf_le_of_le (b n) (by rw [ite_eq_left hn])
     have heR : (X (b n) x 0 s : EReal) ≤ Eplus h x 0 s := by
-      change _ ≤ ⨆ j, if h.1.1 < t j then (X j x 0 s : EReal) else ⊥
+      change _ ≤ ⨆ j, if h.val.1 < t j then (X j x 0 s : EReal) else ⊥
       exact le_iSup_of_le (b n) (by rw [ite_eq_left (hab n).2])
     have hvL : Eplus h x 1 s ≤ (X (b n) x 1 s : EReal) := by
-      change (⨅ j, if h.1.1 < t j then (X j x 1 s : EReal) else ⊤) ≤ _
+      change (⨅ j, if h.val.1 < t j then (X j x 1 s : EReal) else ⊤) ≤ _
       exact iInf_le_of_le (b n) (by rw [ite_eq_left (hab n).2])
     have hvR : (X (b n) x 1 s : EReal) ≤ Eminus k x 1 s := by
-      change _ ≤ ⨆ j, if t j < k.1.1 then (X j x 1 s : EReal) else ⊥
+      change _ ≤ ⨆ j, if t j < k.val.1 then (X j x 1 s : EReal) else ⊥
       exact le_iSup_of_le (b n) (by rw [ite_eq_left hn])
     have he : Eminus k x 0 s ≤ Eplus h x 0 s := heL.trans heR
     have hv : Eplus h x 1 s ≤ Eminus k x 1 s := hvL.trans hvR
@@ -326,32 +326,32 @@ theorem countable_unit_envelopes_measurable_finite_and_cofinal
       EReal.toReal_le_toReal hv (hfinite s hs h x 1).2.2.2
         (hfinite s hs k x 1).1⟩
   have hlower (s : ProcessSample) (hs : s ∈ Q) (h : SupportTilt g) (a : ℕ → ℕ)
-      (hm : StrictMono (fun n => (D (a n)).1.1))
-      (ha : ∀ n, (D (a n)).1.1 < h.1.1)
-      (ht : Tendsto (fun n => (D (a n)).1) atTop (𝓝 h.1)) (x : Lattice) (i : Fin 2) :
+      (hm : StrictMono (fun n => (D (a n)).val.1))
+      (ha : ∀ n, (D (a n)).val.1 < h.val.1)
+      (ht : Tendsto (fun n => (D (a n)).val) atTop (𝓝 h.val)) (x : Lattice) (i : Fin 2) :
       Tendsto (fun n => X (a n) x i s) atTop (𝓝 (eMinus h x i s)) := by
-    have ht' : Tendsto (fun n => t (a n)) atTop (𝓝 h.1.1) :=
-      (continuous_fst.tendsto h.1).comp ht
+    have ht' : Tendsto (fun n => t (a n)) atTop (𝓝 h.val.1) :=
+      (continuous_fst.tendsto h.val).comp ht
     have hE : Tendsto (fun n => (X (a n) x i s : EReal)) atTop
         (𝓝 (Eminus h x i s)) := by
       fin_cases i
-      · exact lower_envelope_cofinal t _ (horder0 s hs x) h.1.1 a hm ha ht'
-      · exact lower_envelope_cofinal t _ (horder1 s hs x) h.1.1 a hm ha ht'
+      · exact lower_envelope_cofinal t _ (horder0 s hs x) h.val.1 a hm ha ht'
+      · exact lower_envelope_cofinal t _ (horder1 s hs x) h.val.1 a hm ha ht'
     have hf := hfinite s hs h x i
     simpa only [Function.comp_def, EReal.toReal_coe] using (EReal.tendsto_toReal hf.1 hf.2.1).comp
       hE
   have hupper (s : ProcessSample) (hs : s ∈ Q) (h : SupportTilt g) (b : ℕ → ℕ)
-      (hm : StrictAnti (fun n => (D (b n)).1.1))
-      (hb : ∀ n, h.1.1 < (D (b n)).1.1)
-      (ht : Tendsto (fun n => (D (b n)).1) atTop (𝓝 h.1)) (x : Lattice) (i : Fin 2) :
+      (hm : StrictAnti (fun n => (D (b n)).val.1))
+      (hb : ∀ n, h.val.1 < (D (b n)).val.1)
+      (ht : Tendsto (fun n => (D (b n)).val) atTop (𝓝 h.val)) (x : Lattice) (i : Fin 2) :
       Tendsto (fun n => X (b n) x i s) atTop (𝓝 (ePlus h x i s)) := by
-    have ht' : Tendsto (fun n => t (b n)) atTop (𝓝 h.1.1) :=
-      (continuous_fst.tendsto h.1).comp ht
+    have ht' : Tendsto (fun n => t (b n)) atTop (𝓝 h.val.1) :=
+      (continuous_fst.tendsto h.val).comp ht
     have hE : Tendsto (fun n => (X (b n) x i s : EReal)) atTop
         (𝓝 (Eplus h x i s)) := by
       fin_cases i
-      · exact upper_envelope_cofinal t _ (horder0 s hs x) h.1.1 b hm hb ht'
-      · exact upper_envelope_cofinal t _ (horder1 s hs x) h.1.1 b hm hb ht'
+      · exact upper_envelope_cofinal t _ (horder0 s hs x) h.val.1 b hm hb ht'
+      · exact upper_envelope_cofinal t _ (horder1 s hs x) h.val.1 b hm hb ht'
     have hf := hfinite s hs h x i
     simpa only [Function.comp_def, EReal.toReal_coe] using (EReal.tendsto_toReal hf.2.2.1
       hf.2.2.2).comp hE

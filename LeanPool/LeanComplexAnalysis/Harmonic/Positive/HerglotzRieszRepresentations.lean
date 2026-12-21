@@ -99,7 +99,7 @@ lemma herglotz_integrable (μ : ProbabilityMeasure (sphere (0 : ℂ) 1))
   · exact integrable_const h_bounded.choose
   · have h_measurable : Measurable (fun x : ℂ => (x + w) / (x - w)) := by
       exact Measurable.mul (measurable_id.add_const _) (Measurable.inv (measurable_id.sub_const _))
-    exact h_measurable.aestronglyMeasurable.comp_measurable measurable_subtype_coe
+    exact h_measurable.aestronglyMeasurable.comp_measurable measurable_subtypeVal
   · filter_upwards [MeasureTheory.measure_eq_zero_iff_ae_notMem.1 (
       show μ.toMeasure (μ.toMeasure.supportᶜ) = 0 by simp)] with x hx using
         h_bounded.choose_spec x <| by simpa using hx
@@ -123,7 +123,7 @@ lemma herglotz_hasDerivAt (μ : ProbabilityMeasure (sphere (0 : ℂ) 1))
       · have h_bound : ∀ x ∈ μ.toMeasure.support, ∀ n, ‖n - w₀‖ < (1 - ‖w₀‖) / 2 →
           ‖((x + n) / (x - n) - (x + w₀) / (x - w₀)) / (n - w₀)‖ ≤ 8 / (1 - ‖w₀‖)^2 := by
           intros x hx n hn
-          have h_norm : ‖(x : ℂ)‖ = 1 := by exact mem_sphere_zero_iff_norm.mp x.2
+          have h_norm : ‖(x : ℂ)‖ = 1 := by exact mem_sphere_zero_iff_norm.mp x.property
           have h_bound : ‖((x + n) / (x - n) - (x + w₀) / (x - w₀)) / (n - w₀)‖ ≤
             8 / (1 - ‖w₀‖)^2 := by
             have h_denom : ‖x - n‖ ≥ (1 - ‖w₀‖) / 2 ∧ ‖x - w₀‖ ≥ (1 - ‖w₀‖) := by
@@ -164,7 +164,7 @@ lemma herglotz_hasDerivAt (μ : ProbabilityMeasure (sphere (0 : ℂ) 1))
           Filter.Tendsto (fun n => ((x + n) / (x - n) - (x + w₀) / (x - w₀)) / (n - w₀))
             (nhdsWithin w₀ {w₀}ᶜ) (nhds (2 * x / (x - w₀) ^ 2)) := by
           intro x hx
-          have h_norm : ‖(x : ℂ)‖ = 1 := by exact mem_sphere_zero_iff_norm.mp x.2
+          have h_norm : ‖(x : ℂ)‖ = 1 := by exact mem_sphere_zero_iff_norm.mp x.property
           have h_lim : HasDerivAt (fun n : ℂ => (x + n) / (x - n))
             (2 * x / (x - w₀) ^ 2) w₀ := by
             have h_ne : (x : ℂ) - w₀ ≠ 0 := sub_ne_zero_of_ne <| by
@@ -249,15 +249,15 @@ theorem HerglotzRiesz_realPos (μ : ProbabilityMeasure (sphere (0 : ℂ) 1)) :
           simp_all
         · filter_upwards
           intro x
-          have h_norm : ‖(x : ℂ)‖ = 1 := mem_sphere_zero_iff_norm.mp x.2
+          have h_norm : ‖(x : ℂ)‖ = 1 := mem_sphere_zero_iff_norm.mp x.property
           apply le_of_lt (h_real_part x h_norm)
         · refine Integrable.mono' (g:= fun x => ‖(x + z) / (x - z)‖) ?_ ?_ ?_
           · exact Integrable.norm (herglotz_integrable μ z hz)
           · apply Continuous.aestronglyMeasurable
             apply continuous_re.comp
             apply Continuous.div
-            · exact continuous_subtype_val.add continuous_const
-            · exact continuous_subtype_val.sub continuous_const
+            · exact continuous_subtypeVal.add continuous_const
+            · exact continuous_subtypeVal.sub continuous_const
             · intro x h
               have : x = z := sub_eq_zero.mp h
               have hx : ‖(x : ℂ)‖ = 1 := by simp
@@ -291,11 +291,11 @@ noncomputable def poissonKernelFunc (z : ℂ) (hz : z ∈ ball 0 1) : CUnitCircl
     have h_denom_ne_zero : ∀ w : sphere (0 : ℂ) 1, w - z ≠ 0 := by
       intro w hw; simp_all [sub_eq_zero]
       rw [← hw] at hz
-      have hw_norm : ‖(w : ℂ)‖ = 1 := by exact mem_sphere_zero_iff_norm.mp w.2
+      have hw_norm : ‖(w : ℂ)‖ = 1 := by exact mem_sphere_zero_iff_norm.mp w.property
       linarith [hw_norm, hz]
     exact Complex.continuous_re.comp (Continuous.div (
-      continuous_subtype_val.add continuous_const) (
-        continuous_subtype_val.sub continuous_const) fun w => h_denom_ne_zero w)⟩
+      continuous_subtypeVal.add continuous_const) (
+        continuous_subtypeVal.sub continuous_const) fun w => h_denom_ne_zero w)⟩
 
 /-- `circleMap` takes values on the unit circle. -/
 lemma circleMap_mem_unit_circle (t : ℝ) : circleMap 0 1 t ∈ sphere (0 : ℂ) 1 := by
@@ -312,7 +312,7 @@ noncomputable def ΛNLinear (p : ℂ → ℂ) (r : ℕ → ℝ) (n : ℕ)
   toFun f := ΛNVal p r n f
   map_add' f g := by
     unfold ΛNVal
-    simp only [one_div, mul_inv_rev, ContinuousMap.add_apply, add_mul]
+    simp only [one_div, mul_inv_rev, add_apply, add_mul]
     rw [← mul_add, intervalIntegral.integral_add]
     · apply_rules [Continuous.intervalIntegrable]
       exact Continuous.mul (f.continuous.comp <| by continuity) h
@@ -562,7 +562,7 @@ noncomputable def denseSeq : ℕ → CUnitCircle := TopologicalSpace.denseSeq CU
 noncomputable def embed (Λ : WeakDual ℝ CUnitCircle) : ℕ → ℝ := fun n => Λ (denseSeq n)
 
 lemma embed_continuous : Continuous embed :=
-  continuous_pi fun n => WeakBilin.eval_continuous (topDualPairing ℝ CUnitCircle) (denseSeq n)
+  continuous_pi fun n => LinearMap.IsWeak.continuous_eval (topDualPairing ℝ CUnitCircle) (denseSeq n)
 
 lemma embed_injective : Function.Injective embed := by
   intro Λ Λ' h_eq
@@ -593,7 +593,7 @@ lemma embed_injective : Function.Injective embed := by
 /-- The metrizability of the space `KWeak`. -/
 lemma K_weak_metrizable : TopologicalSpace.MetrizableSpace (↥KWeak) := by
   let embed_K : KWeak → (ℕ → ℝ) := fun Λ => embed Λ.val
-  have h_cont : Continuous embed_K := embed_continuous.comp continuous_subtype_val
+  have h_cont : Continuous embed_K := embed_continuous.comp continuous_subtypeVal
   have h_inj : Function.Injective embed_K := fun Λ₁ Λ₂ h => Subtype.ext (embed_injective h)
   have h_compact : CompactSpace KWeak := K_weak_compact
   exact (Continuous.isClosedEmbedding h_cont h_inj).isEmbedding.metrizableSpace
@@ -676,7 +676,7 @@ lemma Λ_seq_converging_subsequence (p : ℂ → ℂ) (r : ℕ → ℝ)
     obtain ⟨Λ, hΛ⟩ : ∃ Λ : ↥KWeak, ∃ phi : ℕ → ℕ, StrictMono phi ∧
       Filter.Tendsto (fun k => ⟨ΛSeq p r hp_analytic hr (phi k), h_seq_in_K (phi k)⟩ : ℕ →
         ↥KWeak) Filter.atTop (nhds Λ) := by
-      have := this.1
+      have := this.isSeqCompact_univ
       have := this (fun n => Set.mem_univ (
         ⟨ΛSeq p r hp_analytic hr n, h_seq_in_K n⟩ : ↥KWeak));
       simp_all only [mem_univ, true_and, Subtype.exists]
@@ -687,7 +687,7 @@ lemma Λ_seq_converging_subsequence (p : ℂ → ℂ) (r : ℕ → ℝ)
   obtain ⟨Λ, hΛ⟩ := hphi.2
   refine ⟨phi, Λ, hphi.1, ?_⟩
   intro f
-  exact (WeakDual.eval_continuous f).continuousAt.tendsto.comp hΛ
+  exact (WeakDual.continuous_eval f).continuousAt.tendsto.comp hΛ
 
 /-- Each ΛN is a positive functional. -/
 lemma Λ_n_nonneg (p : ℂ → ℂ) (r : ℕ → ℝ) (n : ℕ)
@@ -773,7 +773,7 @@ lemma convergence_sub_seq_functionals (p : ℂ → ℂ) (r : ℕ → ℝ)
       exact congr_arg₂ _ (congr_arg₂ _ rfl (by norm_num)) rfl
     have h : μ Set.univ = 1 := by
       rw [← ENNReal.toReal_eq_one_iff]
-      simp_all only [ContinuousMap.one_apply, integral_const, smul_eq_mul, mul_one]
+      simp_all only [one_apply, integral_const, smul_eq_mul, mul_one]
       obtain ⟨left, right⟩ := hμ
       exact h_const
     exact ⟨by simpa using h⟩
@@ -1041,7 +1041,7 @@ theorem HerglotzRiesz_representation_harmonic
       · have hz' : ‖z‖ < 1 := by rw [mem_ball_zero_iff] at hz; exact hz
         simp only [Complex.norm_div]
         refine Filter.Eventually.of_forall fun x => ?_
-        have hx : ‖(x : ℂ)‖ = 1 := by exact mem_sphere_zero_iff_norm.mp x.2
+        have hx : ‖(x : ℂ)‖ = 1 := by exact mem_sphere_zero_iff_norm.mp x.property
         have h_num : ‖(x : ℂ) + z‖ ≤ 2 :=
           le_trans (norm_add_le _ _) (by linarith [hx])
         have h_denom : 1 - ‖z‖ ≤ ‖(x : ℂ) - z‖ := by
@@ -1056,7 +1056,7 @@ theorem HerglotzRiesz_representation_harmonic
     have h_real_part_eq : ∀ z ∈ unitDisc, ∀ x : unitCircle,
       ((x + z) / (x - z)).re = (1 - ‖z‖^2) / ‖(x : ℂ) - z‖^2 := by
       intros z hz x;
-      have hx : ‖(x : ℂ)‖ = 1 := by exact mem_sphere_zero_iff_norm.mp x.2
+      have hx : ‖(x : ℂ)‖ = 1 := by exact mem_sphere_zero_iff_norm.mp x.property
       exact realPart_herglotz_kernel_eq_poisson_kernel x z hx
     simp_all
   refine ExistsUnique.intro ?μ ?hμ ?uniq
@@ -1082,7 +1082,7 @@ theorem HerglotzRiesz_representation_harmonic
                 fun_prop
               · filter_upwards with x
                 rw [norm_div]
-                have hx : ‖(x : ℂ)‖ = 1 := by exact mem_sphere_zero_iff_norm.mp x.2
+                have hx : ‖(x : ℂ)‖ = 1 := by exact mem_sphere_zero_iff_norm.mp x.property
                 gcongr
                 · exact le_trans (norm_add_le _ _) (by linarith [hz', hx])
                 · simpa [hx] using norm_sub_norm_le (x : ℂ) z
@@ -1090,7 +1090,7 @@ theorem HerglotzRiesz_representation_harmonic
           rw [hg_real_part']
           refine integral_congr_ae ?_
           filter_upwards with x
-          have hx : ‖(x : ℂ)‖ = 1 := by exact mem_sphere_zero_iff_norm.mp x.2
+          have hx : ‖(x : ℂ)‖ = 1 := by exact mem_sphere_zero_iff_norm.mp x.property
           exact realPart_herglotz_kernel_eq_poisson_kernel x z hx
         rw [hF_re.1 z hz, hg_real_part, hν z hz]
       · rw [hF_re.2, h_u_zero]; exact hg0.symm

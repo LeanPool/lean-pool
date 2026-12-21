@@ -28,21 +28,21 @@ theorem norm_fourierCoeffOn_le_of_intervalIntegrable
   rw [AddCircle.fourierCoeffOn_eq_integral f n hab]
   calc
     ‖(1 / (b - a) : ℝ) • ∫ x in a..b,
-        fourier (-n) (x : AddCircle (b - a)) • f x‖ =
+        AddCircle.fourier (-n) (x : AddCircle (b - a)) • f x‖ =
         (b - a)⁻¹ * ‖∫ x in a..b,
-          fourier (-n) (x : AddCircle (b - a)) • f x‖ := by
+          AddCircle.fourier (-n) (x : AddCircle (b - a)) • f x‖ := by
             rw [norm_smul, Real.norm_eq_abs,
               abs_of_pos (one_div_pos.mpr (sub_pos.mpr hab)), one_div]
     _ ≤ (b - a)⁻¹ * ∫ x in a..b, ‖f x‖ := by
       have hnorm : ∀ x : ℝ,
-          ‖fourier (-n) (x : AddCircle (b - a)) • f x‖ = ‖f x‖ := by
+          ‖AddCircle.fourier (-n) (x : AddCircle (b - a)) • f x‖ = ‖f x‖ := by
         intro x
-        rw [norm_smul, fourier_apply, Circle.norm_coe, one_mul]
+        rw [norm_smul, AddCircle.fourier_apply, Circle.norm_coe, one_mul]
       calc
         (b - a)⁻¹ * ‖∫ x in a..b,
-            fourier (-n) (x : AddCircle (b - a)) • f x‖ ≤
+            AddCircle.fourier (-n) (x : AddCircle (b - a)) • f x‖ ≤
             (b - a)⁻¹ * ∫ x in a..b,
-              ‖fourier (-n) (x : AddCircle (b - a)) • f x‖ := by
+              ‖AddCircle.fourier (-n) (x : AddCircle (b - a)) • f x‖ := by
                 gcongr
                 exact intervalIntegral.norm_integral_le_integral_norm
                   (μ := volume) hab.le

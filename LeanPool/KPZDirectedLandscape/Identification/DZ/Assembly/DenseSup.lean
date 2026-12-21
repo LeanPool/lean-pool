@@ -63,7 +63,7 @@ theorem denseRange_ratClip (x : ℝ) :
   obtain ⟨q, hq1, hq2⟩ := exists_rat_btwn (show (y : ℝ) - r < y + r by linarith)
   refine ⟨q, ?_⟩
   change dist (y : ℝ) (min (q : ℝ) x) < r
-  have hy : min (y : ℝ) x = y := min_eq_left y.2
+  have hy : min (y : ℝ) x = y := min_eq_left y.property
   rw [Real.dist_eq, abs_sub_comm, ← hy]
   calc |min (q : ℝ) x - min (y : ℝ) x| ≤ max |(q : ℝ) - y| |x - x| := abs_min_sub_min_le_max _ _ _ _
     _ < r := by
@@ -75,7 +75,7 @@ theorem denseRange_ratClip (x : ℝ) :
 
 theorem runSup_eq_rat {g : ℝ → ℝ} (hg : Continuous g) (x : ℝ) :
     runSup g x = ⨆ q : ℚ, g (min (q : ℝ) x) :=
-  (iSup_comp_eq_of_denseRange (φ := fun y : Iic x => g y) (hg.comp continuous_subtype_val)
+  (iSup_comp_eq_of_denseRange (φ := fun y : Iic x => g y) (hg.comp continuous_subtypeVal)
     (denseRange_ratClip x)).symm
 
 theorem bddAbove_runSup_iff {g : ℝ → ℝ} (hg : Continuous g) (x x' : ℝ) :

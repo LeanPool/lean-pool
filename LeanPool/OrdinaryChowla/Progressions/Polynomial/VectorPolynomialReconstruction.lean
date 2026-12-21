@@ -210,7 +210,7 @@ theorem coefficients_multiplyVariable [DecidableEq σ] (i : σ)
     rw [multiplyVariable_tmul, coefficients_tmul, MvPolynomial.coeff_X_mul', coefficients_tmul]
     split_ifs <;> simp
   | add P Q hP hQ =>
-    simp only [map_add, Finsupp.add_apply, hP, hQ]
+    simp only [map_add, add_apply, hP, hQ]
     split_ifs <;> simp
 
 /-- Euler operator summing each partial derivative multiplied by its variable. -/
@@ -272,7 +272,7 @@ theorem coefficients_reconstructDerivatives [Fintype σ] [DecidableEq σ] (d : �
       (d : ℚ)⁻¹ • ∑ i, if i ∈ β.support then coefficients (P i) (β - Finsupp.single i 1) else
         0 := by
   rw [reconstructDerivatives_apply]
-  simp only [map_smul, Finsupp.smul_apply, map_sum, Finsupp.finsetSum_apply,
+  simp only [map_smul, smul_apply, map_sum, sum_apply,
     coefficients_multiplyVariable]
 
 theorem reconstructDerivatives_mem [Fintype σ] (W : Submodule ℚ V) (d : ℕ)
@@ -350,11 +350,11 @@ theorem coefficientTensorBasis_repr (b : Basis ι R V) (p : VectorPolynomial σ 
   induction p using TensorProduct.inductionOn with
   | tmul q v =>
       simp only [coefficientTensorBasis, Basis.tensorProduct_repr_tmul_apply, coefficients_tmul,
-        map_smul, Finsupp.smul_apply, smul_eq_mul]
+        map_smul, smul_apply, smul_eq_mul]
       change b.repr v i * q.coeff α = q.coeff α * b.repr v i
       exact mul_comm _ _
   | add p q hp hq =>
-      simp only [map_add, Finsupp.add_apply, hp, hq]
+      simp only [map_add, add_apply, hp, hq]
 
 end Erdos3.VectorPolynomial
 
@@ -390,7 +390,7 @@ noncomputable def coordinate (f : V →+ S) (p : VectorPolynomial σ R V) : MvPo
     (p : κ → VectorPolynomial σ R V) :
     coordinate f (∑ i ∈ u, p i) = ∑ i ∈ u, coordinate f (p i) := by
   ext α
-  simp only [coeff_coordinate, map_sum, Finsupp.finsetSum_apply, MvPolynomial.coeff_sum]
+  simp only [coeff_coordinate, map_sum, sum_apply, MvPolynomial.coeff_sum]
 
 theorem scalar_weightedDegree_le_iff (w : σ → ℕ) (d : ℕ) (p : MvPolynomial σ S) :
     p.weightedTotalDegree w ≤ d ↔
@@ -421,7 +421,7 @@ theorem degreeLE_iff_basis_coordinates [Module S V]
   apply e.repr.injective
   ext i
   have hi : (e.coord i) v = 0 := hv i
-  simpa only [map_zero, Finsupp.zero_apply, Module.Basis.coord_apply] using hi
+  simpa only [map_zero, zero_apply, Module.Basis.coord_apply] using hi
 
 theorem degreeLE_one_iff_basis_totalDegree [Module S V]
     (e : Module.Basis ι S V) (d : ℕ) (p : VectorPolynomial σ R V) :
@@ -499,10 +499,10 @@ def coefficientSupport (S : Set (σ →₀ ℕ)) : Submodule R (VectorPolynomial
   zero_mem' := by simp
   add_mem' hp hq := by
     intro a ha
-    simp only [map_add, Finsupp.add_apply, hp a ha, hq a ha, add_zero]
+    simp only [map_add, add_apply, hp a ha, hq a ha, add_zero]
   smul_mem' c p hp := by
     intro a ha
-    simp only [map_smul, Finsupp.smul_apply, hp a ha, smul_zero]
+    simp only [map_smul, smul_apply, hp a ha, smul_zero]
 
 @[simp] theorem mem_coefficientSupport (S : Set (σ →₀ ℕ)) (p : VectorPolynomial σ R V) :
     p ∈ coefficientSupport S ↔ ∀ a, a ∉ S → coefficients p a = 0 := Iff.rfl

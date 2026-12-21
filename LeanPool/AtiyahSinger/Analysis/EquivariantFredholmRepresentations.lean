@@ -127,7 +127,7 @@ theorem continuous_equivariantKernelRepresentation
   is needed for this particular restriction theorem. -/
   -- The kernel has the induced topology; use the original joint action after inclusion.
   apply Continuous.subtype_mk
-  exact hρ.comp (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
+  exact hρ.comp (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))
 
 /-- A jointly continuous target action descends jointly continuously to the cokernel. -/
 theorem continuous_equivariantCokernelRepresentation

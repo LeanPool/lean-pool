@@ -52,10 +52,10 @@ abbrev GKrel (K L : IntermediateField ℚ ℂ) : Subgroup (GK K) :=
 lemma mem_GKrel {g : GK K} : g ∈ GKrel K L ↔ (g : GQ) ∈ GK L := Iff.rfl
 
 lemma isClosed_GKrel : IsClosed (GKrel K L : Set (GK K)) :=
-  (isClosed_GK L).preimage continuous_subtype_val
+  (isClosed_GK L).preimage continuous_subtypeVal
 
 lemma isOpen_GKrel [NumberField L] : IsOpen (GKrel K L : Set (GK K)) :=
-  (isOpen_GK L).preimage continuous_subtype_val
+  (isOpen_GK L).preimage continuous_subtypeVal
 
 lemma map_subtype_GKrel (h : K ≤ L) : (GKrel K L).map (GK K).subtype = GK L :=
   (Subgroup.subgroupOf_map_subtype _ _).trans (inf_eq_left.mpr (GK_antitone h))
@@ -188,7 +188,7 @@ lemma inclAlg_restrictRel (g : GK K) (x : L) :
   rw [continuous_krull_iff]
   intro x hx g
   have hx' : IsAlgebraic ℚ (inclAlg L x) := Algebra.IsAlgebraic.isAlgebraic _
-  filter_upwards [(continuous_subtype_val.tendsto g).eventually
+  filter_upwards [(continuous_subtypeVal.tendsto g).eventually
       (eventually_krull_apply_eq hx' (g : GQ))] with i hi
   apply (inclAlg L).injective
   rwa [inclAlg_restrictRel, inclAlg_restrictRel]

@@ -88,7 +88,7 @@ theorem raw_threshold {X : Type*} {n : ℕ} (w : Fin n → X → ℝ≥0∞)
           apply sum_le_sum; intro v _
           by_cases h : s ≤ nflags v
           · simp only [g, ite_eq_left h]
-            exact (pattern_upper w wn b p hb v).trans (pow_le_pow_right_of_le_one' hp h)
+            exact (pattern_upper w wn b p hb v).trans (pow_le_pow_right_of_le_one hp h)
           · simp [g, h]
        _ = _ := by simp
 

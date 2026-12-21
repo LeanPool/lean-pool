@@ -87,7 +87,7 @@ theorem exists_short_chord {R : ℕ} (hR : 0 < R) :
     have h : Complex.I * (η : ℂ) = (q : ℂ) * ((θ : ℂ) * Complex.I) - (j : ℂ) * (2 * Real.pi *
       Complex.I) := by
       dsimp [η]; push_cast; ring
-    rw [h, Complex.exp_sub, Complex.exp_int_mul_two_pi_mul_I, div_one, Complex.exp_nat_mul, er]
+    rw [h, Complex.exp_sub, Complex.exp_int_mul_two_pi_mul_I, div_one, Complex.exp_natCast_mul, er]
   refine ⟨q, hq, hqr, ?_⟩
   unfold chord
   rw [← ee, norm_sub_rev]

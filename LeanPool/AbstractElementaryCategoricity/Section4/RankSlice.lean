@@ -64,11 +64,11 @@ def Slice (C : Type u) (holds : (C → Ordinal.{u}) → Prop) (β : Ordinal.{u})
 /-- Choose an ordinal assignment represented by the given slice of assignments. -/
 noncomputable def Slice.decode {C : Type u} {holds : (C → Ordinal.{u}) → Prop}
     {β : Ordinal.{u}} (f : Slice C holds β) : C → Ordinal.{u} :=
-  BoundVec.decode f.1
+  BoundVec.decode f.val
 
 theorem Slice.decode_holds {C : Type u} {holds : (C → Ordinal.{u}) → Prop}
     {β : Ordinal.{u}} (f : Slice C holds β) : holds (Slice.decode f) :=
-  f.2
+  f.property
 
 
 /-- The slice generates every `holds`-vector upward. -/
@@ -131,14 +131,14 @@ noncomputable def boundLadder {C : Type u} (holds : (C → Ordinal.{u}) → Prop
     {ι : Type u} [LinearOrder ι] [WellFoundedLT ι] : ι → Ordinal.{u} :=
   wellFounded_lt.fix fun i (IH : ∀ j, j < i → Ordinal.{u}) =>
     sSup (Set.range fun j : { j : ι // j < i } =>
-      Order.succ (escapeBound holds hnone (IH j.1 j.2)))
+      Order.succ (escapeBound holds hnone (IH j.val j.property)))
 
 theorem boundLadder_eq {C : Type u} (holds : (C → Ordinal.{u}) → Prop)
     (hnone : ∀ β, ¬ GeneratesFromSlice holds β)
     {ι : Type u} [LinearOrder ι] [WellFoundedLT ι] (i : ι) :
     boundLadder holds hnone i =
       sSup (Set.range fun j : { j : ι // j < i } =>
-        Order.succ (escapeBound holds hnone (boundLadder holds hnone j.1))) :=
+        Order.succ (escapeBound holds hnone (boundLadder holds hnone j.val))) :=
   wellFounded_lt.fix_eq _ i
 
 theorem escapeBound_lt_boundLadder_of_lt {C : Type u}
@@ -150,7 +150,7 @@ theorem escapeBound_lt_boundLadder_of_lt {C : Type u}
   have hmem :
       Order.succ (escapeBound holds hnone (boundLadder holds hnone i)) ∈
         Set.range fun k : { k : ι // k < j } =>
-          Order.succ (escapeBound holds hnone (boundLadder holds hnone k.1)) :=
+          Order.succ (escapeBound holds hnone (boundLadder holds hnone k.val)) :=
     ⟨⟨i, hij⟩, rfl⟩
   exact (Order.lt_succ _).trans_le (le_csSup bddAbove_of_small hmem)
 

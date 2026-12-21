@@ -44,13 +44,13 @@ theorem polynomial_denominator_le_exp {W p d : ℝ}
       d ^ 3 ≤ (2 + d) ^ 3 := pow_le_pow_left₀ hd0 (by linarith) 3
       _ = Real.exp (3 * Real.log (2 + d)) := by
         simpa only [Nat.cast_ofNat, Real.exp_log (by positivity : 0 < 2 + d)] using
-          (Real.exp_nat_mul (Real.log (2 + d)) 3).symm
+          (Real.exp_natCast_mul (Real.log (2 + d)) 3).symm
   have hppow : (p + 1) ^ 4 ≤ Real.exp (4 * p) := by
     calc
       (p + 1) ^ 4 ≤ Real.exp p ^ 4 :=
         pow_le_pow_left₀ (by positivity) (Real.add_one_le_exp p) 4
       _ = Real.exp (4 * p) := by
-        simpa only [Nat.cast_ofNat] using (Real.exp_nat_mul p 4).symm
+        simpa only [Nat.cast_ofNat] using (Real.exp_natCast_mul p 4).symm
   have hlog : 0 ≤ Real.log (2 + d) := Real.log_nonneg (by linarith)
   calc
     Real.exp p * W * d ^ 3 * (p + 1) ^ 4 ≤

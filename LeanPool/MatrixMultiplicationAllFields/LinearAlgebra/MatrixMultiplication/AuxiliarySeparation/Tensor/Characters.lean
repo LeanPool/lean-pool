@@ -187,9 +187,9 @@ def ofTensorClassHom (φ : (TensorClass K) →+* ℝ) (hφ : Monotone φ) : Char
 /-- Concrete characters are exactly monotone real-valued tensor semiring homomorphisms. -/
 def tensorClassHomEquiv : Character K ≃ {φ : (TensorClass K) →+* ℝ // Monotone φ} where
   toFun χ := ⟨χ.toTensorClassHom, χ.toTensorClassHom_monotone⟩
-  invFun φ := ofTensorClassHom φ.1 φ.2
+  invFun φ := ofTensorClassHom φ.val φ.property
   left_inv := ofTensorClassHom_toTensorClassHom
-  right_inv φ := Subtype.ext (toTensorClassHom_ofTensorClassHom φ.1 φ.2)
+  right_inv φ := Subtype.ext (toTensorClassHom_ofTensorClassHom φ.val φ.property)
 
 end Character
 

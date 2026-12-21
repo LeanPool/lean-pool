@@ -49,7 +49,7 @@ lemma annB_sigma {x : ℝ} (hx : x ≠ 0) (σ : ℝ) :
   have hax : 0 < |x| := abs_pos.2 hx
   have h1 : |x| ≤ Real.exp σ ↔ Real.log |x| ≤ σ := (Real.log_le_iff_le_exp hax).symm
   have h2 : Real.exp σ ^ 2 ≤ 1 + x ^ 2 ↔ σ ≤ Real.log (1 + x ^ 2) / 2 := by
-    rw [← Real.exp_nat_mul, le_div_iff₀ (by norm_num : (0:ℝ) < 2),
+    rw [← Real.exp_natCast_mul, le_div_iff₀ (by norm_num : (0:ℝ) < 2),
       Real.le_log_iff_exp_le (by positivity)]
     norm_num [mul_comm]
   unfold annB
@@ -64,7 +64,7 @@ lemma annB_sigma {x : ℝ} (hx : x ≠ 0) (σ : ℝ) :
 lemma annB_zero (σ : ℝ) : annB σ 0 = (Iic 0).indicator 1 σ := by
   unfold annB
   have : Real.exp σ ^ 2 ≤ 1 + 0 ^ 2 ↔ σ ≤ 0 := by
-    rw [← Real.exp_nat_mul]; simp only [Nat.cast_ofNat, ne_eq, OfNat.ofNat_ne_zero,
+    rw [← Real.exp_natCast_mul]; simp only [Nat.cast_ofNat, ne_eq, OfNat.ofNat_ne_zero,
       not_false_eq_true, zero_pow, add_zero, Real.exp_le_one_iff]
     constructor <;> intro <;> linarith
   by_cases h : σ ≤ 0
@@ -508,7 +508,7 @@ lemma F_dT_le {T : ℝ} (hT : 0 < T) : F (dT T) ≤ 2 * T * dT T + 2 * dT T := b
 lemma dT_le {T : ℝ} (hT : 1 ≤ T) : 4 * dT T ≤ 5 * Real.exp (-T) := by
   have hu : 2 ≤ Real.exp T := by have := Real.add_one_le_exp T; linarith
   have hE : Real.exp (2 * T) = Real.exp T ^ 2 := by
-    rw [← Real.exp_nat_mul]; norm_num
+    rw [← Real.exp_natCast_mul]; norm_num
   have h1 : dT T ≤ 5 / 4 * Real.exp (-T) := by
     unfold dT
     rw [Real.sqrt_le_left (by positivity), hE, Real.exp_neg]

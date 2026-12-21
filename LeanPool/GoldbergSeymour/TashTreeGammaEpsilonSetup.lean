@@ -123,7 +123,7 @@ theorem TashTreeGammaEpsilonSetup {V E : Type*}
   let c2 : Fin k := (phi (T.edge r2)).getD gamma
   let remaining := ((TreeFreeColors phi P).erase gamma).erase c1 |>.erase c2
   have hremaining : remaining.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]
+    rw [Finset.ne_empty_iff_nonempty]
     intro hempty
     have hcard0 : remaining.card = 0 := by simp [hempty]
     have herase1 : (TreeFreeColors phi P).card - 1 ≤

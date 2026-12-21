@@ -77,7 +77,7 @@ private theorem indep_initial_past_increment {Ω E H D : Type*} [MeasurableSpace
 original coordinates at times up through that date, including the endpoint. -/
 def nativeDriverPastRead {Ω E ι I : Type*} [Preorder I] (Y : Ω → E) (W : ι → I → Ω → ℝ)
     (s : I) (ω : Ω) : E × (ι → Iic s → ℝ) :=
-  (Y ω, fun i r => W i r.1 ω)
+  (Y ω, fun i r => W i r.val ω)
 
 /-- Sigma-field of the original initial variable and stopped coordinate
 history, without augmentation by any future values. -/
@@ -113,7 +113,7 @@ theorem native_driver_past_mono {Ω E ι I : Type*} [MeasurableSpace E] [Preorde
   have p : Measurable (nativeDriverPastRead Y W s) :=
     (native_driver_past_initial_measurable Y W t).prodMk
       (Measurable.of_eval fun i =>
-        Measurable.of_eval fun r => native_driver_past_eval_measurable Y W i (r.2.trans st))
+        Measurable.of_eval fun r => native_driver_past_eval_measurable Y W i (r.property.trans st))
   exact p.comap_le
 
 /-- The true original initial and full stopped-coordinate history are fresh
@@ -130,17 +130,17 @@ theorem native_driver_enlarged_fresh {Ω E ι I : Type*} [MeasurableSpace Ω] [M
         ((inferInstance : MeasurableSpace (ι → ℝ)).comap (fun ω i => W i t ω - W i s ω)) P ∧
       iIndepFun (fun i ω => W i t ω - W i s ω) P := by
   let := Fintype.ofFinite ι
-  let X (ω : Ω) (i : ι) (r : Iic s) := W i r.1 ω
+  let X (ω : Ω) (i : ι) (r : Iic s) := W i r.val ω
   let Z (ω : Ω) (i : ι) := W i t ω - W i s ω
   let z (w : I → ℝ) := w t - w s
-  let x (w : I → ℝ) (r : Iic s) := w r.1
+  let x (w : I → ℝ) (r : Iic s) := w r.val
   have zm : Measurable z := (measurable_pi_apply t).sub (measurable_pi_apply s)
-  have xm : Measurable x := Measurable.of_eval (fun r => measurable_pi_apply r.1)
-  have XM : Measurable X := Measurable.of_eval fun i => Measurable.of_eval fun r => Wm i r.1
+  have xm : Measurable x := Measurable.of_eval (fun r => measurable_pi_apply r.val)
+  have XM : Measurable X := Measurable.of_eval fun i => Measurable.of_eval fun r => Wm i r.val
   have ZM : Measurable Z := Measurable.of_eval fun i => (Wm i t).sub (Wm i s)
   have iXZ : IndepFun X Z P :=
     coordinate_joint_fresh P (fun i ω => X ω i) (fun i ω => Z ω i)
-      (fun i => Measurable.of_eval fun r => Wm i r.1) (fun i => (Wm i t).sub (Wm i s))
+      (fun i => Measurable.of_eval fun r => Wm i r.val) (fun i => (Wm i t).sub (Wm i s))
       (paths.comp (fun _ w => (x w, z w)) (fun _ => xm.prodMk zm)) scalar
   have seat : Measurable (fun w : ι → I → ℝ => ((fun i => x (w i)), fun i => z (w i))) :=
     (Measurable.of_eval fun i => xm.comp (measurable_pi_apply i)).prodMk

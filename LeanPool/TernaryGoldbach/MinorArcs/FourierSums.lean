@@ -54,10 +54,10 @@ theorem fourierCoeffOn_e_mul {s : ℝ} (n : ℤ) (hs : s ≠ n) :
       rw [sub_ne_zero]; exact_mod_cast hs
     simp [Real.pi_ne_zero, I_ne_zero, this]
   rw [AddCircle.fourierCoeffOn_eq_integral]
-  have : ∀ x : ℝ, fourier (-n) (x : AddCircle ((1 : ℝ) - 0)) • e (s * x) =
+  have : ∀ x : ℝ, AddCircle.fourier (-n) (x : AddCircle ((1 : ℝ) - 0)) • e (s * x) =
       cexp (2 * π * I * (s - n) * x) := by
     intro x
-    rw [fourier_coe_apply, e, smul_eq_mul, ← Complex.exp_add]
+    rw [AddCircle.fourier_coe_apply, e, smul_eq_mul, ← Complex.exp_add]
     congr 1; push_cast; ring
   simp_rw [this]
   rw [integral_exp_mul_complex hc]

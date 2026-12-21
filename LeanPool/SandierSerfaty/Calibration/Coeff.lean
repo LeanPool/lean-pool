@@ -73,11 +73,11 @@ theorem triPair_ω₂ : triPair.ω₂ = (a : ℂ) * ClosedForm.rho := by
 lattice (`Λ_△ = a (ℤ + ℤρ)`). -/
 noncomputable def hexToTri : ClosedForm.hexPair.lattice ≃ triPair.lattice where
   toFun x := ⟨(a : ℂ) * x, by
-    obtain ⟨m, n, hx⟩ := ClosedForm.mem_hexPair_lattice.1 x.2
+    obtain ⟨m, n, hx⟩ := ClosedForm.mem_hexPair_lattice.1 x.property
     refine PeriodPair.mem_lattice.2 ⟨n, m, ?_⟩
     rw [triPair_ω₁, triPair_ω₂, ← hx]; ring⟩
   invFun y := ⟨(a : ℂ)⁻¹ * y, by
-    obtain ⟨m, n, hy⟩ := PeriodPair.mem_lattice.1 y.2
+    obtain ⟨m, n, hy⟩ := PeriodPair.mem_lattice.1 y.property
     have ha : (a : ℂ) ≠ 0 := by exact_mod_cast a_pos.ne'
     refine ClosedForm.mem_hexPair_lattice.2 ⟨n, m, ?_⟩
     rw [triPair_ω₁, triPair_ω₂] at hy

@@ -597,7 +597,7 @@ theorem reducePoint_add_int_int [DecidableEq K] [DecidableEq (ResidueField R)]
               (mul_one _).symm
           _ < valuation K (maximalIdeal R) (W.toAffine.slope x₁ x₂ y₁ y₂)
               * valuation K (maximalIdeal R) (W.toAffine.slope x₁ x₂ y₁ y₂) :=
-              mul_lt_mul_of_pos_left hℓ (zero_lt_iff.2 hℓ0)
+              mul_lt_mul_of_pos_left hℓ (pos_iff_ne_zero.2 hℓ0)
       have h1lt2 : (1 : Multiplicative ℤ) = 1 := rfl
       have hone : (1 : WithZero (Multiplicative ℤ))
           < valuation K (maximalIdeal R) ((W.toAffine.slope x₁ x₂ y₁ y₂) ^ 2) :=

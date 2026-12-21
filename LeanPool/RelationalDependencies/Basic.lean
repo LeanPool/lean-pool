@@ -60,10 +60,10 @@ theorem exists_normalization_iff_holds (X : R → A) (Y : R → B) :
     rw [← hv, ← hv, hinj ((hd r).trans (h.trans (hd s).symm))]
   · intro h
     refine ⟨Set.range X, fun r ↦ ⟨X r, r, rfl⟩, Subtype.val,
-      fun m ↦ Y (Classical.choose m.2), Subtype.val_injective, ?_, fun _ ↦ rfl, fun r ↦ ?_⟩
+      fun m ↦ Y (Classical.choose m.property), Subtype.val_injective, ?_, fun _ ↦ rfl, fun r ↦ ?_⟩
     · rintro ⟨_, r, rfl⟩
       exact ⟨r, rfl⟩
-    · exact h _ _ (Classical.choose_spec (⟨X r, r, rfl⟩ : Set.range X).2)
+    · exact h _ _ (Classical.choose_spec (⟨X r, r, rfl⟩ : Set.range X).property)
 
 /-- **The separate table is unique.** With an injective `desig` and every entry used, the
 entries are in bijection with the values of the key that occur. -/

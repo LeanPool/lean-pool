@@ -1196,15 +1196,15 @@ private lemma symplecticLine_eq_of_points
     {p q : SymplecticPoint K} (hpq : p ≠ q)
     {L M : SymplecticLine K}
     (hpL : p.val ≤ L.val) (hqL : q.val ≤ L.val)
-    (hpM : p.1 ≤ M.1) (hqM : q.1 ≤ M.1) : L = M := by
-  have hsupL : p.1 ⊔ q.1 ≤ L.1 := sup_le hpL hqL
-  have hsupM : p.1 ⊔ q.1 ≤ M.1 := sup_le hpM hqM
-  have hL : p.1 ⊔ q.1 = L.1 :=
+    (hpM : p.val ≤ M.val) (hqM : q.val ≤ M.val) : L = M := by
+  have hsupL : p.val ⊔ q.val ≤ L.val := sup_le hpL hqL
+  have hsupM : p.val ⊔ q.val ≤ M.val := sup_le hpM hqM
+  have hL : p.val ⊔ q.val = L.val :=
     Submodule.eq_of_le_of_finrank_eq hsupL
-      ((symplecticPoint_sup_finrank K hpq).trans L.2.1.symm)
-  have hM : p.1 ⊔ q.1 = M.1 :=
+      ((symplecticPoint_sup_finrank K hpq).trans L.property.1.symm)
+  have hM : p.val ⊔ q.val = M.val :=
     Submodule.eq_of_le_of_finrank_eq hsupM
-      ((symplecticPoint_sup_finrank K hpq).trans M.2.1.symm)
+      ((symplecticPoint_sup_finrank K hpq).trans M.property.1.symm)
   exact Subtype.ext (hL.symm.trans hM)
 
 private lemma symplectic_isotropic_finrank_le_two
@@ -1228,12 +1228,12 @@ private lemma symplectic_isotropic_finrank_le_two
 private lemma symplectic_triangle_points_collinear
     {p q r : SymplecticPoint K} (hpq : p ≠ q)
     {Lpq Lpr Lqr : SymplecticLine K}
-    (hpLpq : p.1 ≤ Lpq.1) (hqLpq : q.1 ≤ Lpq.1)
-    (hpLpr : p.1 ≤ Lpr.1) (hrLpr : r.1 ≤ Lpr.1)
-    (hqLqr : q.1 ≤ Lqr.1) (hrLqr : r.1 ≤ Lqr.1) :
-    r.1 ≤ Lpq.1 := by
+    (hpLpq : p.val ≤ Lpq.val) (hqLpq : q.val ≤ Lpq.val)
+    (hpLpr : p.val ≤ Lpr.val) (hrLpr : r.val ≤ Lpr.val)
+    (hqLqr : q.val ≤ Lqr.val) (hrLqr : r.val ≤ Lqr.val) :
+    r.val ≤ Lpq.val := by
   let T : Submodule K (SymplecticVector K) :=
-    (p.1 ⊔ q.1) ⊔ r.1
+    (p.val ⊔ q.val) ⊔ r.val
   have hiso : ∀ u ∈ T, ∀ v ∈ T,
       standardSymplecticForm K u v = 0 := by
     intro u hu v hv
@@ -1241,35 +1241,35 @@ private lemma symplectic_triangle_points_collinear
     obtain ⟨a, ha, b, hb, rfl⟩ := Submodule.mem_sup.mp hab
     obtain ⟨de, hde, f, hf, rfl⟩ := Submodule.mem_sup.mp hv
     obtain ⟨d, hd, e, he, rfl⟩ := Submodule.mem_sup.mp hde
-    have had := Lpq.2.2 a (hpLpq ha) d (hpLpq hd)
-    have hae := Lpq.2.2 a (hpLpq ha) e (hqLpq he)
-    have haf := Lpr.2.2 a (hpLpr ha) f (hrLpr hf)
-    have hbd := Lpq.2.2 b (hqLpq hb) d (hpLpq hd)
-    have hbe := Lpq.2.2 b (hqLpq hb) e (hqLpq he)
-    have hbf := Lqr.2.2 b (hqLqr hb) f (hrLqr hf)
-    have hcd := Lpr.2.2 c (hrLpr hc) d (hpLpr hd)
-    have hce := Lqr.2.2 c (hrLqr hc) e (hqLqr he)
-    have hcf := Lpr.2.2 c (hrLpr hc) f (hrLpr hf)
+    have had := Lpq.property.2 a (hpLpq ha) d (hpLpq hd)
+    have hae := Lpq.property.2 a (hpLpq ha) e (hqLpq he)
+    have haf := Lpr.property.2 a (hpLpr ha) f (hrLpr hf)
+    have hbd := Lpq.property.2 b (hqLpq hb) d (hpLpq hd)
+    have hbe := Lpq.property.2 b (hqLpq hb) e (hqLpq he)
+    have hbf := Lqr.property.2 b (hqLqr hb) f (hrLqr hf)
+    have hcd := Lpr.property.2 c (hrLpr hc) d (hpLpr hd)
+    have hce := Lqr.property.2 c (hrLqr hc) e (hqLqr he)
+    have hcf := Lpr.property.2 c (hrLpr hc) f (hrLpr hf)
     simp only [standardSymplecticForm_add_right, standardSymplecticForm_add_left, had, hbd,
         add_zero, hcd, hae,
       hbe, hce, haf, hbf, hcf]
   have hbound : Module.finrank K T ≤ 2 :=
     symplectic_isotropic_finrank_le_two K T hiso
-  have hspan : p.1 ⊔ q.1 = T :=
+  have hspan : p.val ⊔ q.val = T :=
     Submodule.eq_of_le_of_finrank_le le_sup_left
       (by simpa only [symplecticPoint_sup_finrank K hpq] using hbound)
-  exact (show r.1 ≤ T from le_sup_right).trans
+  exact (show r.val ≤ T from le_sup_right).trans
     (hspan.symm ▸ sup_le hpLpq hqLpq)
 
 private lemma symplectic_triangle_lines_eq
     {p q r : SymplecticPoint K}
     (hpq : p ≠ q) (hqr : q ≠ r)
     {Lpq Lpr Lqr : SymplecticLine K}
-    (hpLpq : p.1 ≤ Lpq.1) (hqLpq : q.1 ≤ Lpq.1)
-    (hpLpr : p.1 ≤ Lpr.1) (hrLpr : r.1 ≤ Lpr.1)
-    (hqLqr : q.1 ≤ Lqr.1) (hrLqr : r.1 ≤ Lqr.1) :
+    (hpLpq : p.val ≤ Lpq.val) (hqLpq : q.val ≤ Lpq.val)
+    (hpLpr : p.val ≤ Lpr.val) (hrLpr : r.val ≤ Lpr.val)
+    (hqLqr : q.val ≤ Lqr.val) (hrLqr : r.val ≤ Lqr.val) :
     Lpq = Lqr := by
-  have hrLpq : r.1 ≤ Lpq.1 := symplectic_triangle_points_collinear K hpq
+  have hrLpq : r.val ≤ Lpq.val := symplectic_triangle_points_collinear K hpq
     hpLpq hqLpq hpLpr hrLpr hqLqr hrLqr
   exact symplecticLine_eq_of_points K hqr hqLpq hrLpq hqLqr hrLqr
 
@@ -1278,7 +1278,7 @@ private abbrev QuadrangleVertex :=
 
 private def quadrangleIncidence :
     QuadrangleVertex K → QuadrangleVertex K → Prop
-  | .inl point, .inr line => (point.1 : Submodule K _) ≤ line.1
+  | .inl point, .inr line => (point.val : Submodule K _) ≤ line.val
   | _, _ => False
 
 private def symplecticQuadrangle : SimpleGraph (QuadrangleVertex K) :=
@@ -1286,7 +1286,7 @@ private def symplecticQuadrangle : SimpleGraph (QuadrangleVertex K) :=
 
 private theorem symplecticQuadrangle_incidence_adj
     (p : SymplecticPoint K) (L : SymplecticLine K) :
-    (symplecticQuadrangle K).Adj (.inl p) (.inr L) ↔ p.1 ≤ L.1 := by
+    (symplecticQuadrangle K).Adj (.inl p) (.inr L) ↔ p.val ≤ L.val := by
   simp only [symplecticQuadrangle, fromRel_adj, ne_eq, reduceCtorEq, not_false_eq_true,
       quadrangleIncidence,
     or_false, true_and]
@@ -1294,7 +1294,7 @@ private theorem symplecticQuadrangle_incidence_adj
 private theorem symplecticQuadrangle_adjacent_to_point
     {p : SymplecticPoint K} {v : QuadrangleVertex K}
     (h : (symplecticQuadrangle K).Adj (.inl p) v) :
-    ∃ L : SymplecticLine K, v = .inr L ∧ p.1 ≤ L.1 := by
+    ∃ L : SymplecticLine K, v = .inr L ∧ p.val ≤ L.val := by
   rcases v with q | L
   · simp only [symplecticQuadrangle, fromRel_adj, ne_eq, Sum.inl.injEq, quadrangleIncidence,
       or_self,
@@ -1304,7 +1304,7 @@ private theorem symplecticQuadrangle_adjacent_to_point
 private theorem symplecticQuadrangle_adjacent_to_line
     {L : SymplecticLine K} {v : QuadrangleVertex K}
     (h : (symplecticQuadrangle K).Adj (.inr L) v) :
-    ∃ p : SymplecticPoint K, v = .inl p ∧ p.1 ≤ L.1 := by
+    ∃ p : SymplecticPoint K, v = .inl p ∧ p.val ≤ L.val := by
   rcases v with p | M
   · exact ⟨p, rfl,
       (symplecticQuadrangle_incidence_adj K p L).mp h.symm⟩
@@ -1396,7 +1396,7 @@ private theorem symplecticQuadrangle_six_cycle_free :
       obtain ⟨N, h5, hrN⟩ :=
         symplecticQuadrangle_adjacent_to_point K h45
       rw [h5] at h50
-      have hpN : p.1 ≤ N.1 :=
+      have hpN : p.val ≤ N.val :=
         (symplecticQuadrangle_incidence_adj K p N).mp h50.symm
       have hpq : p ≠ q := by
         intro heq
@@ -1433,7 +1433,7 @@ private theorem symplecticQuadrangle_six_cycle_free :
       obtain ⟨r, h5, hrN⟩ :=
         symplecticQuadrangle_adjacent_to_line K h45
       rw [h5] at h50
-      have hrL : r.1 ≤ L.1 :=
+      have hrL : r.val ≤ L.val :=
         (symplecticQuadrangle_incidence_adj K r L).mp h50
       have hpq : p ≠ q := by
         intro heq
@@ -1470,13 +1470,13 @@ private lemma symplecticPoint_card [Finite K] :
       ring
 
 private abbrev SymplecticIncidence :=
-  {x : SymplecticPoint K × SymplecticLine K // x.1.1 ≤ x.2.1}
+  {x : SymplecticPoint K × SymplecticLine K // x.1.val ≤ x.2.val}
 
 private def symplecticIncidenceEquivSigmaPoints :
     SymplecticIncidence K ≃
       (Σ p : SymplecticPoint K, SymplecticLinesOnPoint K p) where
-  toFun i := ⟨i.1.1, ⟨i.1.2, i.2⟩⟩
-  invFun s := ⟨(s.1, s.2.1), s.2.2⟩
+  toFun i := ⟨i.val.1, ⟨i.val.2, i.property⟩⟩
+  invFun s := ⟨(s.1, s.2.val), s.2.property⟩
   left_inv i := by
     rcases i with ⟨⟨p, L⟩, h⟩
     rfl
@@ -1487,8 +1487,8 @@ private def symplecticIncidenceEquivSigmaPoints :
 private def symplecticIncidenceEquivSigmaLines :
     SymplecticIncidence K ≃
       (Σ L : SymplecticLine K, SymplecticPointsOnLine K L) where
-  toFun i := ⟨i.1.2, ⟨i.1.1, i.2⟩⟩
-  invFun s := ⟨(s.2.1, s.1), s.2.2⟩
+  toFun i := ⟨i.val.2, ⟨i.val.1, i.property⟩⟩
+  invFun s := ⟨(s.2.val, s.1), s.2.property⟩
   left_inv i := by
     rcases i with ⟨⟨p, L⟩, h⟩
     rfl
@@ -1562,15 +1562,15 @@ private theorem symplecticQuadrangle_vertex_card [Finite K] :
 private def symplecticIncidenceToEdge :
     SymplecticIncidence K → (symplecticQuadrangle K).edgeSet :=
   fun i =>
-    ⟨s(Sum.inl i.1.1, Sum.inr i.1.2),
-      (symplecticQuadrangle_incidence_adj K i.1.1 i.1.2).mpr i.2⟩
+    ⟨s(Sum.inl i.val.1, Sum.inr i.val.2),
+      (symplecticQuadrangle_incidence_adj K i.val.1 i.val.2).mpr i.property⟩
 
 private lemma symplecticIncidenceToEdge_injective :
     Function.Injective (symplecticIncidenceToEdge K) := by
   intro i j h
   have hedges := congrArg Subtype.val h
-  change s(Sum.inl i.1.1, Sum.inr i.1.2) =
-    s(Sum.inl j.1.1, Sum.inr j.1.2) at hedges
+  change s(Sum.inl i.val.1, Sum.inr i.val.2) =
+    s(Sum.inl j.val.1, Sum.inr j.val.2) at hedges
   rcases Sym2.eq_iff.mp hedges with ⟨hp, hL⟩ | ⟨hbad, _⟩
   · apply Subtype.ext
     apply Prod.ext
@@ -1581,12 +1581,12 @@ private lemma symplecticIncidenceToEdge_injective :
 private lemma symplecticIncidenceToEdge_surjective :
     Function.Surjective (symplecticIncidenceToEdge K) := by
   intro e
-  obtain ⟨⟨u, v⟩, huv⟩ := Sym2.mk_surjective e.1
-  change s(u, v) = e.1 at huv
+  obtain ⟨⟨u, v⟩, huv⟩ := Sym2.mk_surjective e.val
+  change s(u, v) = e.val at huv
   have hadj : (symplecticQuadrangle K).Adj u v := by
     apply (symplecticQuadrangle K).mem_edgeSet.mp
     rw [huv]
-    exact e.2
+    exact e.property
   rcases u with p | L <;> rcases v with q | M
   · simp only [symplecticQuadrangle, fromRel_adj, ne_eq, Sum.inl.injEq, quadrangleIncidence,
       or_self,
@@ -1901,7 +1901,7 @@ section PointClass
 variable (K : Type*) [Field K]
 
 private def SymplecticPointRelated (p q : SymplecticPoint K) : Prop :=
-  p ≠ q ∧ ∃ L : SymplecticLine K, p.1 ≤ L.1 ∧ q.1 ≤ L.1
+  p ≠ q ∧ ∃ L : SymplecticLine K, p.val ≤ L.1 ∧ q.1 ≤ L.1
 
 private lemma symplecticPointRelated_symm
     {p q : SymplecticPoint K}

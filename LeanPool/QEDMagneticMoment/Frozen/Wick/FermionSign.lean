@@ -28,7 +28,7 @@ Lagrangian. Rewriting each `Ψ_bar_t Ψ_t` as `-Ψ_t Ψ_bar_t` gives `(-1)^{#ver
 times
 `∏_i Ψ_i Ψ_bar_i`, whose complete contraction with pairing `σ` carries `sign σ`. -/
 def fermionSign {N : ℕ} {κ : Fin N → VertexKind} (C : Contraction κ) : ℤ :=
-  (-1) ^ Fintype.card (FermionVertex κ) * (Equiv.Perm.sign C.1.1 : ℤ)
+  (-1) ^ Fintype.card (FermionVertex κ) * (Equiv.Perm.sign C.val.1 : ℤ)
 
 end QED.Wick
 

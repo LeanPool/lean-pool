@@ -101,8 +101,8 @@ theorem countable_coordinate_future_indep_past
       let U : ProcessSample →
           (Sum {x : Lattice // x ∈ I} (ℕ × {x : Lattice // x ∈ J} × Fin 2) → ℝ) :=
         fun s a => match a with
-          | .inl x => s.1 x.1
-          | .inr (j, x, i) => s.2 j x.1 i
+          | .inl x => s.1 x.val
+          | .inr (j, x, i) => s.2 j x.val i
       IndepFun U (pastVariables I) P) :
     ∀ I : Set Lattice,
       let S : (ℤ → ℝ) → ℤ → ℤ → ℝ := fun f a b =>
@@ -114,8 +114,8 @@ theorem countable_coordinate_future_indep_past
           (Sum {x : Lattice // x ∈ I}
             (ℕ × {p : Lattice × Lattice // p.1 ∈ I ∧ p.1 ≤ p.2}) → ℝ) :=
         fun s a => match a with
-          | .inl x => s.1 x.1
-          | .inr (j, p) => R j p.1.1 p.1.2 s
+          | .inl x => s.1 x.val
+          | .inr (j, p) => R j p.val.1 p.val.2 s
       IndepFun W (pastVariables I) P := by
   classical
   intro I
@@ -129,8 +129,8 @@ theorem countable_coordinate_future_indep_past
       (Sum {x : Lattice // x ∈ I}
         (ℕ × {p : Lattice × Lattice // p.1 ∈ I ∧ p.1 ≤ p.2}) → ℝ) :=
     fun s a => match a with
-      | .inl x => s.1 x.1
-      | .inr (j, p) => R j p.1.1 p.1.2 s
+      | .inl x => s.1 x.val
+      | .inr (j, p) => R j p.val.1 p.val.2 s
   let RawIndex := Sum {x : Lattice // x ∈ I}
     (ℕ × {x : Lattice // x ∈ J} × Fin 2)
   let RawVector := RawIndex → ℝ
@@ -138,8 +138,8 @@ theorem countable_coordinate_future_indep_past
     (ℕ × {p : Lattice × Lattice // p.1 ∈ I ∧ p.1 ≤ p.2})
   let CocycleVector := CocycleIndex → ℝ
   let U : ProcessSample → RawVector := fun s a => match a with
-    | .inl x => s.1 x.1
-    | .inr (j, x, i) => s.2 j x.1 i
+    | .inl x => s.1 x.val
+    | .inr (j, x, i) => s.2 j x.val i
   -- The regularity result uses this same actual law and integrability input.
   have hRJoint : Measurable
       (fun q : ℕ × Lattice × Lattice × ProcessSample =>
@@ -151,7 +151,7 @@ theorem countable_coordinate_future_indep_past
   -- The measurable map reads the path-sum vector from a filled raw vector.
   let F : RawVector → CocycleVector := fun u a => match a with
     | .inl x => u (.inl x)
-    | .inr (j, p) => R j p.1.1 p.1.2 (fill u)
+    | .inr (j, p) => R j p.val.1 p.val.2 (fill u)
   have hF : Measurable F := by
     apply measurable_pi_iff.mpr
     intro a
@@ -162,15 +162,15 @@ theorem countable_coordinate_future_indep_past
       exact measurable_pi_apply rawIndex
     | inr q =>
       rcases q with ⟨j, p⟩
-      change Measurable (fun u : RawVector => R j p.1.1 p.1.2 (fill u))
+      change Measurable (fun u : RawVector => R j p.val.1 p.val.2 (fill u))
       have hTuple : Measurable
-          (fun u : RawVector => (j, p.1.1, p.1.2, fill u)) :=
+          (fun u : RawVector => (j, p.val.1, p.val.2, fill u)) :=
         measurable_const.prodMk
           (measurable_const.prodMk (measurable_const.prodMk hFill))
       change Measurable
         ((fun q : ℕ × Lattice × Lattice × ProcessSample =>
           R q.1 q.2.1 q.2.2.1 q.2.2.2) ∘
-          fun u : RawVector => (j, p.1.1, p.1.2, fill u))
+          fun u : RawVector => (j, p.val.1, p.val.2, fill u))
       exact hRJoint.comp hTuple
   -- Match the fill to the original sample on the entire cone used by each ordered path.
   have hFactor : W = F ∘ U := by
@@ -179,15 +179,15 @@ theorem countable_coordinate_future_indep_past
     | inl x => rfl
     | inr q =>
       rcases q with ⟨j, p⟩
-      have hAgree : ∀ u ∈ Set.Ici p.1.1, ∀ i,
+      have hAgree : ∀ u ∈ Set.Ici p.val.1, ∀ i,
           (s.2 j u i) = (fill (U s)).2 j u i := by
         intro u hu i
-        have huJ : u ∈ J := ⟨p.1.1, p.2.1, Set.mem_Ici.mp hu⟩
+        have huJ : u ∈ J := ⟨p.val.1, p.property.1, Set.mem_Ici.mp hu⟩
         simpa only [U] using (hFillEdges (U s) j u i huJ).symm
       have hLocal := lattice_edge_coordinate_path_sum_eq_of_agree_on_future_cone
         (fun u i => s.2 j u i) (fun u i => (fill (U s)).2 j u i)
-        p.1.1 p.1.2 p.2.2 hAgree
-      change R j p.1.1 p.1.2 s = R j p.1.1 p.1.2 (fill (U s))
+        p.val.1 p.val.2 p.property.2 hAgree
+      change R j p.val.1 p.val.2 s = R j p.val.1 p.val.2 (fill (U s))
       exact hLocal
   -- The raw independence premise is exactly the local observation U.
   have hRawI : IndepFun U (pastVariables I) P := by

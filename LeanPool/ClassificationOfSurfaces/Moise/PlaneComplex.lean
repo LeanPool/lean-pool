@@ -60,7 +60,7 @@ theorem affineIndependent_finset_coe {ι : Type*} {f : ι → Plane}
     (hf : AffineIndependent ℝ f) {S : Finset Plane} (hS : ∀ a ∈ S, a ∈ Set.range f) :
     AffineIndependent ℝ ((↑) : S → Plane) := by
   classical
-  choose g hg using fun a : S => hS a.1 a.2
+  choose g hg using fun a : S => hS a.val a.property
   have hinj : Function.Injective g := by
     intro a b hab
     apply Subtype.ext
@@ -460,7 +460,7 @@ noncomputable def reindex {V' : Type} [Fintype V'] [DecidableEq V']
     intro t ht
     obtain ⟨s, hs, rfl⟩ := Finset.mem_image.mp ht
     let es : s ≃ s.map e := Equiv.ofBijective
-      (fun v => ⟨e v, Finset.mem_map.mpr ⟨v, v.2, rfl⟩⟩)
+      (fun v => ⟨e v, Finset.mem_map.mpr ⟨v, v.property, rfl⟩⟩)
       ⟨fun u v huv => Subtype.ext (e.injective (congrArg Subtype.val huv)), by
         rintro ⟨v', hv'⟩
         obtain ⟨v, hv, rfl⟩ := Finset.mem_map.mp hv'
@@ -539,10 +539,10 @@ noncomputable abbrev toPlaneComplex : PlaneComplex where
     intro s hs
     obtain ⟨-, t, ht, hst⟩ := M.mem_faces_iff.mp hs
     exact (M.affineIndependent_triangle t ht).comp_embedding
-      ⟨fun v : s => (⟨v.1, hst v.2⟩ : t), by
+      ⟨fun v : s => (⟨v.val, hst v.property⟩ : t), by
         intro a b h
         apply Subtype.ext
-        exact congrArg (fun q : t => q.1) h⟩
+        exact congrArg (fun q : t => q.val) h⟩
   face_inter := by
     intro s hs t ht
     obtain ⟨-, S, hS, hsS⟩ := M.mem_faces_iff.mp hs
@@ -1143,12 +1143,12 @@ theorem continuousOn {K : PlaneComplex} {f : Plane → Plane} (hf : IsPLOn K f) 
     ContinuousOn f K.support := by
   obtain ⟨K', hsubdivision, haffine⟩ := hf
   rw [← hsubdivision.1]
-  let carriers : K'.simplexes → Set Plane := fun s => K'.cellCarrier s.1
+  let carriers : K'.simplexes → Set Plane := fun s => K'.cellCarrier s.val
   have hlocal : LocallyFinite carriers := locallyFinite_of_finite carriers
   have hclosed : ∀ s, IsClosed (carriers s) := fun s =>
-    (K'.isCompact_cellCarrier s.1).isClosed
+    (K'.isCompact_cellCarrier s.val).isClosed
   have hcontinuous : ∀ s, ContinuousOn f (carriers s) := fun s =>
-    (haffine s.1 s.2).continuousOn
+    (haffine s.val s.property).continuousOn
   have hglued := hlocal.continuousOn_iUnion hclosed hcontinuous
   simpa only [PlaneComplex.support, carriers, Set.iUnion_subtype] using hglued
 
@@ -1256,18 +1256,18 @@ theorem baryEval_injOn_face {t : Finset K.Vertex} (ht : t ∈ K.simplexes)
     (heq : K.baryEval x = K.baryEval y) : x = y := by
   classical
   have hAI := K.affineIndependent t ht
-  have hx1' : ∑ v : ↥t, x v.1 = 1 := by
+  have hx1' : ∑ v : ↥t, x v.val = 1 := by
     rw [Finset.sum_coe_sort t (fun v => x v), ← K.sum_eq_sum_of_support hx]
     exact hx1
-  have hy1' : ∑ v : ↥t, y v.1 = 1 := by
+  have hy1' : ∑ v : ↥t, y v.val = 1 := by
     rw [Finset.sum_coe_sort t (fun v => y v), ← K.sum_eq_sum_of_support hy]
     exact hy1
   have hxcomb : Finset.univ.affineCombination ℝ (fun v : ↥t => K.position v)
-      (fun v : ↥t => x v.1) = K.baryEval x := by
+      (fun v : ↥t => x v.val) = K.baryEval x := by
     rw [Finset.univ.affineCombination_eq_linear_combination _ _ hx1',
       K.baryEval_eq_sum_of_support hx, ← Finset.sum_coe_sort t (fun v => x v • K.position v)]
   have hycomb : Finset.univ.affineCombination ℝ (fun v : ↥t => K.position v)
-      (fun v : ↥t => y v.1) = K.baryEval y := by
+      (fun v : ↥t => y v.val) = K.baryEval y := by
     rw [Finset.univ.affineCombination_eq_linear_combination _ _ hy1',
       K.baryEval_eq_sum_of_support hy, ← Finset.sum_coe_sort t (fun v => y v • K.position v)]
   have hind := hAI.indicator_eq_of_affineCombination_eq Finset.univ Finset.univ _ _ hx1' hy1'
@@ -1286,14 +1286,14 @@ complex to its geometric support. -/
 noncomputable def PlaneComplex.realizationHomeomorph (K : PlaneComplex) (hpure : K.IsPure2) :
     GeometricRealization K.Vertex K.cells ≃ₜ K.support := by
   classical
-  have hmem : ∀ x : GeometricRealization K.Vertex K.cells, K.baryEval x.1 ∈ K.support := by
+  have hmem : ∀ x : GeometricRealization K.Vertex K.cells, K.baryEval x.val ∈ K.support := by
     rintro ⟨x, ⟨h0, h1⟩, t, ht, hsupp⟩
     exact Set.mem_biUnion (K.mem_simplexes_of_mem_cells ht)
       (K.baryEval_mem_cellCarrier hsupp h0 h1)
   let φ : GeometricRealization K.Vertex K.cells → K.support :=
-    fun x => ⟨K.baryEval x.1, hmem x⟩
+    fun x => ⟨K.baryEval x.val, hmem x⟩
   have hcont : Continuous φ :=
-    Continuous.subtype_mk (K.continuous_baryEval.comp continuous_subtype_val) _
+    Continuous.subtype_mk (K.continuous_baryEval.comp continuous_subtypeVal) _
   have hinj : Function.Injective φ := by
     rintro ⟨x, ⟨hx0, hx1⟩, t, ht, hxsupp⟩ ⟨y, ⟨hy0, hy1⟩, u, hu, hysupp⟩ heqφ
     have heval : K.baryEval x = K.baryEval y := congrArg Subtype.val heqφ
@@ -1333,7 +1333,7 @@ noncomputable def PlaneComplex.realizationHomeomorph (K : PlaneComplex) (hpure :
 
 @[simp] theorem PlaneComplex.realizationHomeomorph_apply (K : PlaneComplex)
     (hpure : K.IsPure2) (x : GeometricRealization K.Vertex K.cells) :
-    ((K.realizationHomeomorph hpure) x).1 = K.baryEval x.1 := rfl
+    ((K.realizationHomeomorph hpure) x).val = K.baryEval x.val := rfl
 
 /-- **Realization bridge** (elementary): a purely two-dimensional plane complex induces a
 geometric triangulation of its support, by barycentric coordinates in the face containing each

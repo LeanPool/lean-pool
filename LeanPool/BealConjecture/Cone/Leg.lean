@@ -167,7 +167,7 @@ def tapSpace (L : PriceModel) (v : X → Y) : Submodule L.int (X → L.K) where
   zero_mem' := ⟨fun _ => L.int.zero_mem, fun _ _ _ => rfl⟩
   add_mem' hf hg := ⟨fun x => L.int.add_mem (hf.1 x) (hg.1 x),
     fun x x' h => congrArg₂ (· + ·) (hf.2 x x' h) (hg.2 x x' h)⟩
-  smul_mem' a _ hf := ⟨fun x => L.int.mul_mem a.2 (hf.1 x),
+  smul_mem' a _ hf := ⟨fun x => L.int.mul_mem a.property (hf.1 x),
     fun x x' h => congrArg (a • ·) (hf.2 x x' h)⟩
 
 open scoped Classical in

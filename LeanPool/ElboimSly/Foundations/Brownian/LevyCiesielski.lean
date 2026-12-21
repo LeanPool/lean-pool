@@ -85,7 +85,7 @@ lemma levyCiesielski_nat (ξ : Idx d → Ω → ℝ) (j : ℕ) (ω : Ω) (i : Fi
     intro n ω'
     unfold levelSum
     refine Finset.sum_eq_zero fun k _ => ?_
-    rw [schauder_of_one_le k.2 h1, mul_zero]
+    rw [schauder_of_one_le k.isLt h1, mul_zero]
   unfold lcTerm
   simp only [NNReal.coe_natCast]
   simp [hz, clamp_of_one_le h1]

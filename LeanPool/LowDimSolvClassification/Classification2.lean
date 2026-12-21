@@ -82,7 +82,7 @@ theorem classification (h : finrank K L = 2) :
       map_lie' := by
         intro x y
         simp only [trivial_lie_zero, AddHom.toFun_eq_coe, LinearMap.coe_toAddHom,
-          LinearEquiv.coe_coe, Basis.equivFun_apply, map_zero]
+          LinearEquiv.coe_toLinearMap, Basis.equivFun_apply, map_zero]
     })
   · right
     constructor
@@ -104,7 +104,7 @@ theorem classification (h : finrank K L = 2) :
           rw [Basis.repr_fin_two  B x, Basis.repr_fin_two B y]
           simp only [lie_add, lie_smul, add_lie, smul_lie, lie_self, smul_zero,
             zero_add, add_zero, map_add, map_smul, Basis.repr_self, Finsupp.smul_single,
-            smul_eq_mul, mul_one, Finsupp.coe_add, Pi.add_apply, Finsupp.single_eq_same, ne_eq,
+            smul_eq_mul, mul_one, FunLike.coe_add, Pi.add_apply, Finsupp.single_eq_same, ne_eq,
             one_ne_zero, not_false_eq_true, Finsupp.single_eq_of_ne, zero_ne_one]
           rw [pfB, ← lie_skew, pfB]
           module
@@ -117,7 +117,7 @@ theorem classification (h : finrank K L = 2) :
       right_inv := by
         intro α
         simp only [Affine, Fin.isValue, map_add, map_smul, Basis.repr_self,
-          Finsupp.smul_single, smul_eq_mul, mul_one, Finsupp.coe_add, Pi.add_apply,
+          Finsupp.smul_single, smul_eq_mul, mul_one, FunLike.coe_add, Pi.add_apply,
           Finsupp.single_eq_same, ne_eq, zero_ne_one, not_false_eq_true,
           Finsupp.single_eq_of_ne, add_zero, one_ne_zero, zero_add]
         exact List.ofFn_inj.mp rfl

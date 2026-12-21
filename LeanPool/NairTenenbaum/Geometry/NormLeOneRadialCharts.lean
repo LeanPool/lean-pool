@@ -82,14 +82,14 @@ theorem contDiff_normRegionRadialChart (σ : {w : InfinitePlace K // IsReal w} �
       if σ w then (v (Sum.inl w₀) • expMapBasis (normRegionUnitCoordinates K v)) w
       else -(v (Sum.inl w₀) • expMapBasis (normRegionUnitCoordinates K v)) w)
     cases hσ : σ w <;> simp only [Bool.false_eq_true, ↓reduceIte]
-    · exact ((hprojection w.1).comp hr).neg
-    · exact (hprojection w.1).comp hr
+    · exact ((hprojection w.val).comp hr).neg
+    · exact (hprojection w.val).comp hr
   · apply contDiff_pi.mpr
     intro w
     change ContDiff ℝ ⊤ (fun v : NormRegionParameter K → ℝ =>
       (((v (Sum.inl w₀) • expMapBasis (normRegionUnitCoordinates K v)) w : ℝ) : ℂ) *
         Complex.exp (((2 * v (Sum.inr w) - 1) * Real.pi : ℝ) * Complex.I))
-    have hcoord := (hprojection w.1).comp hr
+    have hcoord := (hprojection w.val).comp hr
     have hangle : ContDiff ℝ ⊤ (fun v : NormRegionParameter K → ℝ =>
         (2 * v (Sum.inr w) - 1) * Real.pi) := by fun_prop
     exact (Complex.ofRealCLM.contDiff.comp hcoord).mul

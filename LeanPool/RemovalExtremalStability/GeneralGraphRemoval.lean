@@ -51,7 +51,7 @@ private theorem finite_constrained_copies {α β : Type*} [Finite β] (L : Simpl
   classical
   have : Fintype β := Fintype.ofFinite β
   refine Finite.of_injective (β := ↥(Fintype.piFinset s))
-    (fun p => ⟨⇑p.1, Fintype.mem_piFinset.2 p.2.1⟩) ?_
+    (fun p => ⟨⇑p.val, Fintype.mem_piFinset.2 p.property.1⟩) ?_
   intro p q h
   exact Subtype.ext (DFunLike.coe_injective (congrArg Subtype.val h))
 
@@ -243,9 +243,9 @@ theorem card_copies_ge {α β : Type*} [Fintype β] (L : SimpleGraph β)
   have hle : Nat.card ↥(Good univ) ≤
       Nat.card {f : β ↪ α // (∀ x, f x ∈ s x) ∧ ∀ x y, L.Adj x y → G.Adj (f x) (f y)} := by
     refine Nat.card_le_card_of_injective
-      (fun p => ⟨⟨p.1, (hgood p.1 p.2).1⟩, (hgood p.1 p.2).2⟩) ?_
+      (fun p => ⟨⟨p.val, (hgood p.val p.property).1⟩, (hgood p.val p.property).2⟩) ?_
     intro p q h
-    have := congrArg (fun r => (r.1 : β → α)) h
+    have := congrArg (fun r => (r.val : β → α)) h
     exact Subtype.ext this
   rw [Nat.card_eq_fintype_card, Fintype.card_coe] at hle
   exact_mod_cast hle
@@ -355,7 +355,7 @@ theorem le_labelledCopyCount_of_deleteFar {β : Type} [Fintype β] (H : SimpleGr
         ≤ G.labelledCopyCount H := by
       rw [labelledCopyCount, Fintype.card_eq_nat_card]
       refine Nat.card_le_card_of_injective
-        (fun p => Hom.toCopy ⟨p.1, fun h => p.2.2 _ _ h⟩ p.1.injective) ?_
+        (fun p => Hom.toCopy ⟨p.val, fun h => p.property.2 _ _ h⟩ p.val.injective) ?_
       intro p q h
       have := congrArg (fun c : H.Copy G => (c : β → α)) h
       exact Subtype.ext (DFunLike.coe_injective this)

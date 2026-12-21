@@ -19,8 +19,8 @@ namespace PathLaws.Polymer.OCY
 /-- The canonical sequence of adjacent row indices for the O’Connell–Yor transform. -/
 def transformWord (N : ℕ) : List (Fin N) :=
   (List.finRange N).flatMap fun k =>
-    ((List.finRange (k.1 + 1)).reverse).map fun i =>
-      ⟨i.1, lt_of_lt_of_le i.2 (Nat.succ_le_of_lt k.2)⟩
+    ((List.finRange (k.val + 1)).reverse).map fun i =>
+      ⟨i.val, lt_of_lt_of_le i.isLt (Nat.succ_le_of_lt k.isLt)⟩
 
 end PathLaws.Polymer.OCY
 

@@ -89,7 +89,7 @@ theorem bijective_and_energy_bound_of_tensor_orthogonal_sum
   have hconj : A = t.toLinearMap.comp (T.comp s.symm.toLinearMap) := by
     ext u
     obtain ⟨v, rfl⟩ := s.surjective u
-    simpa only [LinearMap.comp_apply, LinearEquiv.coe_coe, s.symm_apply_apply] using
+    simpa only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, s.symm_apply_apply] using
       (show A (s v) = t (T v) by
         change A (ePlus (e₀₀ v.1, e₁₁ v.2)) =
           eMinus (e₁₀ (T v).1, e₀₁ (T v).2)

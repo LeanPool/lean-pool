@@ -52,14 +52,14 @@ theorem Internal.factorCentralInjective {ι : Type v} (G : ι → Type u)
     Internal.rightAppendLastIdx G i' w' a' ha'] at hlast
   have hii : i = i' := by injection hlast
   subst i'
-  have hp : w.1.prod * Monoid.CoprodI.of a =
-      w'.1.prod * Monoid.CoprodI.of a' := by
+  have hp : w.val.prod * Monoid.CoprodI.of a =
+      w'.val.prod * Monoid.CoprodI.of a' := by
     have hp' := congrArg Word.prod h
-    change (rightAppend i w.1 a ha w.2).prod =
-      (rightAppend i w'.1 a' ha' w'.2).prod at hp'
+    change (rightAppend i w.val a ha w.property).prod =
+      (rightAppend i w'.val a' ha' w'.property).prod at hp'
     rw [rightAppend_prod, rightAppend_prod] at hp'
     exact hp'
-  have hww : w.1 = w'.1 :=
+  have hww : w.val = w'.val :=
     rightTail_eq_of_prod_eq_mul_factor i w w' a a' hp
   have hw : w = w' := Subtype.ext hww
   subst w'
@@ -211,8 +211,8 @@ theorem Internal.bassRootOrArrow {ι : Type v} (G : ι → Type u)
       ∃ a, Nonempty (a ⟶ b) := by
   cases b with
   | factor i w =>
-      exact Or.inr ⟨BassSerreVertex.central w.1,
-        ⟨BassSerreEdge.centralFactor w.1 i w.2⟩⟩
+      exact Or.inr ⟨BassSerreVertex.central w.val,
+        ⟨BassSerreEdge.centralFactor w.val i w.property⟩⟩
   | central w =>
       by_cases hroot : w = Word.empty
       · exact Or.inl (congrArg BassSerreVertex.central hroot)
@@ -235,7 +235,7 @@ theorem Internal.bassRootOrArrow {ι : Type v} (G : ι → Type u)
 def Internal.bassHeight {ι : Type v} (G : ι → Type u) [∀ i, Group (G i)] :
     BassSerreVertex G → ℕ
   | BassSerreVertex.central w => 2 * w.toList.length
-  | BassSerreVertex.factor _ w => 2 * w.1.toList.length + 1
+  | BassSerreVertex.factor _ w => 2 * w.val.toList.length + 1
 
 theorem Internal.bassHeight_lt {ι : Type v} (G : ι → Type u)
     [∀ i, Group (G i)] {a b : BassSerreVertex G} (e : a ⟶ b) :
@@ -255,7 +255,7 @@ theorem Internal.bassHeight_lt {ι : Type v} (G : ι → Type u)
     (BassSerreVertex.central Word.empty)
     (fun b => match b with
       | BassSerreVertex.central w => 2 * w.toList.length
-      | BassSerreVertex.factor _ w => 2 * w.1.toList.length + 1)
+      | BassSerreVertex.factor _ w => 2 * w.val.toList.length + 1)
     (by
       intro a b e
       exact Internal.bassHeight_lt G e)
@@ -502,12 +502,12 @@ theorem Internal.rightTailCanonical_factorCoset_eq {ι : Type v} (G : ι → Typ
     change Monoid.CoprodI.of a = (k : FreeProduct G) at ha
     rw [← ha] at hk
     exact hk
-  have hg : g = (rightTailCanonical i (Word.equiv g)).1.prod *
+  have hg : g = (rightTailCanonical i (Word.equiv g)).val.prod *
       Monoid.CoprodI.of (rightHead i (Word.equiv g)) := by
     simpa [rightTailCanonical] using
       (right_syllable_decomposition i (Word.equiv g)).symm.trans
         ((Word.equiv).symm_apply_apply g) |>.symm
-  have hh : h = (rightTailCanonical i (Word.equiv h)).1.prod *
+  have hh : h = (rightTailCanonical i (Word.equiv h)).val.prod *
       Monoid.CoprodI.of (rightHead i (Word.equiv h)) := by
     simpa [rightTailCanonical] using
       (right_syllable_decomposition i (Word.equiv h)).symm.trans
@@ -519,16 +519,16 @@ theorem Internal.rightTailCanonical_factorCoset_eq {ι : Type v} (G : ι → Typ
     (rightHead i (Word.equiv g) * a)
     (rightHead i (Word.equiv h))
   calc
-    (rightTailCanonical i (Word.equiv g)).1.prod *
+    (rightTailCanonical i (Word.equiv g)).val.prod *
         Monoid.CoprodI.of (rightHead i (Word.equiv g) * a) =
-      ((rightTailCanonical i (Word.equiv g)).1.prod *
+      ((rightTailCanonical i (Word.equiv g)).val.prod *
         Monoid.CoprodI.of (rightHead i (Word.equiv g))) *
           Monoid.CoprodI.of a := by
             rw [map_mul, mul_assoc]
     _ = g * Monoid.CoprodI.of a :=
       congrArg (fun z : FreeProduct G => z * Monoid.CoprodI.of a) hg.symm
     _ = h := hga
-    _ = (rightTailCanonical i (Word.equiv h)).1.prod *
+    _ = (rightTailCanonical i (Word.equiv h)).val.prod *
         Monoid.CoprodI.of (rightHead i (Word.equiv h)) := hh
 
 /-- Choose the canonical reduced-word representative of a factor coset. -/
@@ -549,15 +549,15 @@ def Internal.bassToRawVertex {ι : Type v} (G : ι → Type u)
     [∀ i, Group (G i)] : BassSerreVertex G → RawBassSerreVertex G
   | BassSerreVertex.central w => RawBassSerreVertex.central w.prod
   | BassSerreVertex.factor i w =>
-      RawBassSerreVertex.factor i (factorCosetMk G i w.1.prod)
+      RawBassSerreVertex.factor i (factorCosetMk G i w.val.prod)
 
 theorem Internal.rawCanonicalFactor_coset {ι : Type v} (G : ι → Type u)
     [∀ i, Group (G i)] (i : ι) (c : FactorCoset G i) :
-    factorCosetMk G i (Internal.rawCanonicalFactor G i c).1.prod = c := by
+    factorCosetMk G i (Internal.rawCanonicalFactor G i c).val.prod = c := by
   let g : FreeProduct G := Quotient.out c
   have hc : factorCosetMk G i g = c := by
     simp [g, factorCosetMk, rightCosetMk]
-  have hdec : g = (Internal.rawCanonicalFactor G i c).1.prod *
+  have hdec : g = (Internal.rawCanonicalFactor G i c).val.prod *
       Monoid.CoprodI.of (rightHead i (Word.equiv g)) := by
     change g = (rightTail i (Word.equiv g)).prod *
       Monoid.CoprodI.of (rightHead i (Word.equiv g))
@@ -567,9 +567,9 @@ theorem Internal.rawCanonicalFactor_coset {ι : Type v} (G : ι → Type u)
           Monoid.CoprodI.of (rightHead i (Word.equiv g)) :=
         right_syllable_decomposition i (Word.equiv g)
   calc
-    factorCosetMk G i (Internal.rawCanonicalFactor G i c).1.prod =
+    factorCosetMk G i (Internal.rawCanonicalFactor G i c).val.prod =
         factorCosetMk G i
-          ((Internal.rawCanonicalFactor G i c).1.prod *
+          ((Internal.rawCanonicalFactor G i c).val.prod *
             Monoid.CoprodI.of (rightHead i (Word.equiv g))) := by
               symm
               exact factorCoset_mul_factor G i _ _
@@ -587,7 +587,7 @@ theorem Internal.bassToRawVertex_rawCanonicalVertex {ι : Type v}
       rw [hg]
   | factor i c =>
       change RawBassSerreVertex.factor i
-        (factorCosetMk G i (Internal.rawCanonicalFactor G i c).1.prod) = _
+        (factorCosetMk G i (Internal.rawCanonicalFactor G i c).val.prod) = _
       rw [Internal.rawCanonicalFactor_coset]
 
 theorem Internal.rawCanonicalVertex_bassToRawVertex {ι : Type v}
@@ -599,18 +599,18 @@ theorem Internal.rawCanonicalVertex_bassToRawVertex {ι : Type v}
       have hw : Word.equiv w.prod = w := (Word.equiv).apply_symm_apply w
       rw [hw]
   | factor i w =>
-      let c := factorCosetMk G i w.1.prod
+      let c := factorCosetMk G i w.val.prod
       have hc : factorCosetMk G i (Quotient.out c) =
-          factorCosetMk G i w.1.prod := by
+          factorCosetMk G i w.val.prod := by
         simp [c, factorCosetMk, rightCosetMk]
       have ht := Internal.rightTailCanonical_factorCoset_eq G i
-        (Quotient.out c) w.1.prod hc
-      have hw : rightTailCanonical i (Word.equiv w.1.prod) = w := by
+        (Quotient.out c) w.val.prod hc
+      have hw : rightTailCanonical i (Word.equiv w.val.prod) = w := by
         apply Subtype.ext
-        have hw' : Word.equiv w.1.prod = w.1 :=
-          (Word.equiv).apply_symm_apply w.1
+        have hw' : Word.equiv w.val.prod = w.val :=
+          (Word.equiv).apply_symm_apply w.val
         rw [hw']
-        exact rightTail_of_lastIdx_ne i w.1 w.2
+        exact rightTail_of_lastIdx_ne i w.val w.property
       change BassSerreVertex.factor i
         (Internal.rawCanonicalFactor G i c) = BassSerreVertex.factor i w
       apply congrArg (BassSerreVertex.factor i)
@@ -657,7 +657,7 @@ def Internal.bassTreePathMap {ι : Type v} (G : ι → Type u)
       x y z p e =>
       @Quiver.Path.cons (Quiver.Symmetrify (BassSerreVertex G))
         (Quiver.symmetrifyQuiver (BassSerreVertex G)) x y z
-        (Internal.bassTreePathMap G p) e.1
+        (Internal.bassTreePathMap G p) e.val
 
 theorem Internal.bassTreePathMap_cons {ι : Type v} (G : ι → Type u)
     [∀ i, Group (G i)] {x y z : BassSerreVertex G}
@@ -667,7 +667,7 @@ theorem Internal.bassTreePathMap_cons {ι : Type v} (G : ι → Type u)
       (Internal.bassTreeQuiver G) x y z p e) =
       @Quiver.Path.cons (Quiver.Symmetrify (BassSerreVertex G))
         (Quiver.symmetrifyQuiver (BassSerreVertex G)) x y z
-        (Internal.bassTreePathMap G p) e.1 := by
+        (Internal.bassTreePathMap G p) e.val := by
   rfl
 
 theorem Internal.bassTreePathMap_edge_pos {ι : Type v} (G : ι → Type u)
@@ -979,10 +979,10 @@ theorem Internal.bass_factorCoset_append {ι : Type v} (G : ι → Type u)
     [∀ i, Group (G i)] (i : ι) (w : RightFactorWord (G := G) i)
     (a : G i) (ha : a ≠ 1) :
     factorCosetMk G i (rightAppendCanonical i w a ha).prod =
-      factorCosetMk G i w.1.prod := by
+      factorCosetMk G i w.val.prod := by
   unfold rightAppendCanonical
   rw [rightAppend_prod]
-  exact factorCoset_mul_factor G i w.1.prod a
+  exact factorCoset_mul_factor G i w.val.prod a
 
 theorem Internal.rawCanonicalVertex_factorCosetMk {ι : Type v} (G : ι → Type u)
     [∀ i, Group (G i)] (i : ι) (g : FreeProduct G) :
@@ -1011,12 +1011,12 @@ noncomputable def Internal.bassToRawPrefunctor {ι : Type v} (G : ι → Type u)
           (RawBassSerreEdge.centralFactor w.prod i)
     | factorCentral i w a ha =>
         let q : Word G := rightAppendCanonical i w a ha
-        have hc : factorCosetMk G i q.prod = factorCosetMk G i w.1.prod := by
+        have hc : factorCosetMk G i q.prod = factorCosetMk G i w.val.prod := by
           exact Internal.bass_factorCoset_append G i w a ha
         have hv : RawBassSerreVertex.factor i (factorCosetMk G i q.prod) =
             Internal.bassToRawVertex G (BassSerreVertex.factor i w) := by
           change RawBassSerreVertex.factor i (factorCosetMk G i q.prod) =
-            RawBassSerreVertex.factor i (factorCosetMk G i w.1.prod)
+            RawBassSerreVertex.factor i (factorCosetMk G i w.val.prod)
           exact congrArg (RawBassSerreVertex.factor i) hc
         have hv' := congrArg
           (Quiver.FreeGroupoid.of (RawBassSerreVertex G)).obj hv
@@ -1348,7 +1348,7 @@ private theorem rawBassRaw_map_last_eq {ι : Type v} (G : ι → Type u)
         Internal.bassToRawVertex G (BassSerreVertex.factor i wt) := by
     change RawBassSerreVertex.factor i
           (factorCosetMk G i (rightAppendCanonical i wt aa haa).prod) =
-        RawBassSerreVertex.factor i (factorCosetMk G i wt.1.prod)
+        RawBassSerreVertex.factor i (factorCosetMk G i wt.val.prod)
     exact congrArg (RawBassSerreVertex.factor i)
       (Internal.bass_factorCoset_append G i wt aa haa)
   have hQ := Internal.bassToRawPrefunctor_map_factorCentral G i wt aa haa hv
@@ -1695,7 +1695,7 @@ theorem Internal.rawEdgeMap_dataOf {ι : Type v} (G : ι → Type u)
     {a b : RawBassSerreVertex G}
     (e : @Quiver.Hom (RawBassSerreVertex G) (rawBassSerreQuiver G) a b) :
     rawBassSerreOrbitEdgeMk G H (rawBassSerreEdgeDataOf G e) =
-      (rawBassSerreOrbitEdgeMap G H e).1 := by
+      (rawBassSerreOrbitEdgeMap G H e).val := by
   cases e using RawBassSerreEdge.casesOn
   rfl
 
@@ -1778,7 +1778,7 @@ theorem Internal.positive_step {ι : Type v} (G : ι → Type u)
     {a b : RawBassSerreVertex G}
     (e : @Quiver.Hom (RawBassSerreVertex G) (rawBassSerreQuiver G) a b)
     (u : H)
-    (hu : u.1 • rawTreeRepresentative G H
+    (hu : u.val • rawTreeRepresentative G H
       (actionOrbitMk H (RawBassSerreVertex G) a) = a) :
     ∃ v : treeVertexStabilizer G H
         (actionOrbitMk H (RawBassSerreVertex G) a),
@@ -1786,7 +1786,7 @@ theorem Internal.positive_step {ι : Type v} (G : ι → Type u)
           u * v * quotientEdgeCoherentSourceAlign G H
             (rawBassSerreOrbitEdgeMap G H e) ∧
         b = (u * v * (quotientEdgeLabel G H
-          (rawBassSerreOrbitEdgeMap G H e))⁻¹).1 •
+          (rawBassSerreOrbitEdgeMap G H e))⁻¹).val •
           rawTreeRepresentative G H
             (actionOrbitMk H (RawBassSerreVertex G) b) := by
   let q := rawBassSerreOrbitEdgeMap G H e
@@ -1796,42 +1796,42 @@ theorem Internal.positive_step {ι : Type v} (G : ι → Type u)
   let l := quotientEdgeLabel G H q
   have hr : r • d = rawBassSerreEdgeDataOf G e :=
     Internal.rawEdgeOrbitAlign_spec G H e
-  have hsrc : r.1 • rawBassSerreEdgeDataSource G d = a := by
+  have hsrc : r.val • rawBassSerreEdgeDataSource G d = a := by
     calc
-      r.1 • rawBassSerreEdgeDataSource G d =
+      r.val • rawBassSerreEdgeDataSource G d =
           rawBassSerreEdgeDataSource G (r • d) := by
             symm
-            exact rawBassSerreEdgeData_source_action G r.1 d
+            exact rawBassSerreEdgeData_source_action G r.val d
       _ = rawBassSerreEdgeDataSource G (rawBassSerreEdgeDataOf G e) :=
         congrArg (rawBassSerreEdgeDataSource G) hr
       _ = a := rawBassSerreEdgeDataOf_source G e
-  have htarget : r.1 • rawBassSerreEdgeDataTarget G d = b := by
+  have htarget : r.val • rawBassSerreEdgeDataTarget G d = b := by
     calc
-      r.1 • rawBassSerreEdgeDataTarget G d =
+      r.val • rawBassSerreEdgeDataTarget G d =
           rawBassSerreEdgeDataTarget G (r • d) := by
             symm
-            exact rawBassSerreEdgeData_target_action G r.1 d
+            exact rawBassSerreEdgeData_target_action G r.val d
       _ = rawBassSerreEdgeDataTarget G (rawBassSerreEdgeDataOf G e) :=
         congrArg (rawBassSerreEdgeDataTarget G) hr
       _ = b := rawBassSerreEdgeDataOf_target G e
-  have hs : s.1 • rawBassSerreEdgeDataSource G d =
+  have hs : s.val • rawBassSerreEdgeDataSource G d =
       rawTreeRepresentative G H
         (actionOrbitMk H (RawBassSerreVertex G) a) := by
     exact quotientEdgeCoherentSourceAlign_spec G H q
-  have hsl : l.1 • (s.1 • rawBassSerreEdgeDataTarget G d) =
+  have hsl : l.val • (s.val • rawBassSerreEdgeDataTarget G d) =
       rawTreeRepresentative G H
         (actionOrbitMk H (RawBassSerreVertex G) b) := by
     exact quotientEdgeLabel_transport_coherent G H q
   let k : H := (u * s)⁻¹ * r
-  have hks : k.1 • rawBassSerreEdgeDataSource G d =
+  have hks : k.val • rawBassSerreEdgeDataSource G d =
       rawBassSerreEdgeDataSource G d := by
     calc
-      k.1 • rawBassSerreEdgeDataSource G d =
-          (u * s)⁻¹.1 • (r.1 • rawBassSerreEdgeDataSource G d) := by
+      k.val • rawBassSerreEdgeDataSource G d =
+          (u * s)⁻¹.val • (r.val • rawBassSerreEdgeDataSource G d) := by
             apply (smul_smul ((u * s)⁻¹ : H) r
               (rawBassSerreEdgeDataSource G d)).symm
-      _ = (u * s)⁻¹.1 • a := by rw [hsrc]
-      _ = (u * s)⁻¹.1 • (u.1 •
+      _ = (u * s)⁻¹.val • a := by rw [hsrc]
+      _ = (u * s)⁻¹.val • (u.val •
           rawTreeRepresentative G H
             (actionOrbitMk H (RawBassSerreVertex G) a)) := by
         rw [hu]
@@ -1840,41 +1840,41 @@ theorem Internal.positive_step {ι : Type v} (G : ι → Type u)
         rw [smul_smul]
         simp
   let vH : H :=
-    ⟨s.1 * k.1 * s.1⁻¹,
+    ⟨s.val * k.val * s.val⁻¹,
       H.mul_mem (H.mul_mem s.property k.property) (H.inv_mem s.property)⟩
   let v : treeVertexStabilizer G H
       (actionOrbitMk H (RawBassSerreVertex G) a) :=
     ⟨vH, by
-      change vH.1 • rawTreeRepresentative G H
+      change vH.val • rawTreeRepresentative G H
         (actionOrbitMk H (RawBassSerreVertex G) a) = _
       rw [← hs]
       exact Internal.conjugate_mem_stabilizer
-        (rawBassSerreEdgeDataSource G d) s.1 k.1 hks⟩
+        (rawBassSerreEdgeDataSource G d) s.val k.val hks⟩
   have hcoef : r = u * v * s := by
     apply Subtype.ext
     calc
-      r.1 = u.1 * (s.1 * k.1 * s.1⁻¹) * s.1 := by
-        exact (Internal.stabilizer_conjugate_eq s.1 k.1 u.1 r.1).2 rfl |>.symm
-      _ = (u * v * s).1 := by
+      r.val = u.val * (s.val * k.val * s.val⁻¹) * s.val := by
+        exact (Internal.stabilizer_conjugate_eq s.val k.val u.val r.val).2 rfl |>.symm
+      _ = (u * v * s).val := by
         simp [v, vH, mul_assoc]
   refine ⟨v, ?_, ?_⟩
   · apply Subtype.ext
     exact congrArg Subtype.val hcoef
   · calc
-      b = r.1 • rawBassSerreEdgeDataTarget G d := htarget.symm
-      _ = (u * v * s).1 • rawBassSerreEdgeDataTarget G d := by
+      b = r.val • rawBassSerreEdgeDataTarget G d := htarget.symm
+      _ = (u * v * s).val • rawBassSerreEdgeDataTarget G d := by
         rw [← hcoef]
-      _ = (u * v).1 • (s.1 • rawBassSerreEdgeDataTarget G d) := by
+      _ = (u * v).val • (s.val • rawBassSerreEdgeDataTarget G d) := by
         simp only [Subgroup.coe_mul]
         rw [smul_smul]
-      _ = (u * v).1 • (l.1⁻¹ •
+      _ = (u * v).val • (l.val⁻¹ •
           rawTreeRepresentative G H
             (actionOrbitMk H (RawBassSerreVertex G) b)) := by
         congr 1
-        apply smul_left_cancel l.1
+        apply smul_left_cancel l.val
         rw [hsl]
         simp [smul_smul]
-      _ = (u * v * l⁻¹).1 •
+      _ = (u * v * l⁻¹).val •
           rawTreeRepresentative G H
             (actionOrbitMk H (RawBassSerreVertex G) b) := by
         simp only [Subgroup.coe_mul, Subgroup.coe_inv]
@@ -1885,7 +1885,7 @@ theorem Internal.negative_step {ι : Type v} (G : ι → Type u)
     {a b : RawBassSerreVertex G}
     (e : @Quiver.Hom (RawBassSerreVertex G) (rawBassSerreQuiver G) a b)
     (u : H)
-    (hu : u.1 • rawTreeRepresentative G H
+    (hu : u.val • rawTreeRepresentative G H
       (actionOrbitMk H (RawBassSerreVertex G) b) = b) :
     ∃ v : treeVertexStabilizer G H
         (actionOrbitMk H (RawBassSerreVertex G) b),
@@ -1895,7 +1895,7 @@ theorem Internal.negative_step {ι : Type v} (G : ι → Type u)
             quotientEdgeCoherentSourceAlign G H
               (rawBassSerreOrbitEdgeMap G H e)) ∧
         a = (u * v * quotientEdgeLabel G H
-          (rawBassSerreOrbitEdgeMap G H e)).1 •
+          (rawBassSerreOrbitEdgeMap G H e)).val •
           rawTreeRepresentative G H
             (actionOrbitMk H (RawBassSerreVertex G) a) := by
   let q := rawBassSerreOrbitEdgeMap G H e
@@ -1906,37 +1906,37 @@ theorem Internal.negative_step {ι : Type v} (G : ι → Type u)
   let t := l * s
   have hr : r • d = rawBassSerreEdgeDataOf G e :=
     Internal.rawEdgeOrbitAlign_spec G H e
-  have hsource : r.1 • rawBassSerreEdgeDataSource G d = a := by
+  have hsource : r.val • rawBassSerreEdgeDataSource G d = a := by
     calc
-      r.1 • rawBassSerreEdgeDataSource G d =
+      r.val • rawBassSerreEdgeDataSource G d =
           rawBassSerreEdgeDataSource G (r • d) := by
             symm
-            exact rawBassSerreEdgeData_source_action G r.1 d
+            exact rawBassSerreEdgeData_source_action G r.val d
       _ = rawBassSerreEdgeDataSource G (rawBassSerreEdgeDataOf G e) :=
         congrArg (rawBassSerreEdgeDataSource G) hr
       _ = a := rawBassSerreEdgeDataOf_source G e
-  have htarget : r.1 • rawBassSerreEdgeDataTarget G d = b := by
+  have htarget : r.val • rawBassSerreEdgeDataTarget G d = b := by
     calc
-      r.1 • rawBassSerreEdgeDataTarget G d =
+      r.val • rawBassSerreEdgeDataTarget G d =
           rawBassSerreEdgeDataTarget G (r • d) := by
             symm
-            exact rawBassSerreEdgeData_target_action G r.1 d
+            exact rawBassSerreEdgeData_target_action G r.val d
       _ = rawBassSerreEdgeDataTarget G (rawBassSerreEdgeDataOf G e) :=
         congrArg (rawBassSerreEdgeDataTarget G) hr
       _ = b := rawBassSerreEdgeDataOf_target G e
-  have hsd : s.1 • rawBassSerreEdgeDataTarget G d =
-      l.1⁻¹ • rawTreeRepresentative G H
+  have hsd : s.val • rawBassSerreEdgeDataTarget G d =
+      l.val⁻¹ • rawTreeRepresentative G H
         (actionOrbitMk H (RawBassSerreVertex G) b) := by
-    apply smul_left_cancel l.1
+    apply smul_left_cancel l.val
     rw [quotientEdgeLabel_transport_coherent G H q]
     simp [smul_smul]
-  have htd : t.1 • rawBassSerreEdgeDataTarget G d =
+  have htd : t.val • rawBassSerreEdgeDataTarget G d =
       rawTreeRepresentative G H
         (actionOrbitMk H (RawBassSerreVertex G) b) := by
-    change (l * s).1 • rawBassSerreEdgeDataTarget G d = _
+    change (l * s).val • rawBassSerreEdgeDataTarget G d = _
     calc
-      (l * s).1 • rawBassSerreEdgeDataTarget G d =
-          l.1 • (s.1 • rawBassSerreEdgeDataTarget G d) :=
+      (l * s).val • rawBassSerreEdgeDataTarget G d =
+          l.val • (s.val • rawBassSerreEdgeDataTarget G d) :=
         (smul_smul l s (rawBassSerreEdgeDataTarget G d)).symm
       _ = rawTreeRepresentative G H
           (actionOrbitMk H (RawBassSerreVertex G) b) :=

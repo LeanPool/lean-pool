@@ -228,7 +228,7 @@ private lemma pg3_pair_linear_combo {u v : PG3Pt p} (huv : u ≠ v) {a b : ZMod 
     simp only [zero_smul, add_zero] at h
     rcases smul_eq_zero.mp h with ha | hu0
     · exact ⟨ha, rfl⟩
-    · exact absurd hu0 (isNorm_ne_zero u.2)
+    · exact absurd hu0 (isNorm_ne_zero u.property)
   · exfalso
     have hv : v.val = (-(b⁻¹ * a)) • u.val := by
       have h1 : b • v.val = -(a • u.val) := eq_neg_of_add_eq_zero_right h
@@ -236,7 +236,7 @@ private lemma pg3_pair_linear_combo {u v : PG3Pt p} (huv : u ≠ v) {a b : ZMod 
         v.val = b⁻¹ • (b • v.val) := by rw [smul_smul, inv_mul_cancel₀ hb, one_smul]
         _ = b⁻¹ • (-(a • u.val)) := by rw [h1]
         _ = (-(b⁻¹ * a)) • u.val := by rw [smul_neg, smul_smul, neg_smul]
-    have heq := (isNorm_eq_of_smul u.2 v.2 hv).2
+    have heq := (isNorm_eq_of_smul u.property v.property hv).2
     exact huv (Subtype.ext heq.symm)
 
 private lemma pg3_linearIndepOn_finrank_eq_card {I : Finset (PG3Pt p)}
@@ -345,7 +345,7 @@ private lemma pg3_eRank : (pg3 p).eRank = 4 := by
 
 private lemma pg3_indep_singleton (e : PG3Pt p) : (pg3 p).Indep {e} := by
   rw [pg3_indep_set]
-  exact LinearIndepOn.singleton (isNorm_ne_zero e.2)
+  exact LinearIndepOn.singleton (isNorm_ne_zero e.property)
 
 private lemma pg3_indep_pair {e f : PG3Pt p} (hne : e ≠ f) : (pg3 p).Indep {e, f} := by
   rw [pg3_indep_set, LinearIndepOn.pair_iff _ hne]
@@ -388,7 +388,7 @@ private lemma pg3_rank0_flat_iff (F : Finset (PG3Pt p)) :
   constructor
   · rintro ⟨_, hrk⟩
     by_contra hne
-    obtain ⟨x, hx⟩ := Finset.nonempty_iff_ne_empty.mpr hne
+    obtain ⟨x, hx⟩ := Finset.ne_empty_iff_nonempty.mpr hne
     have h1 : (1 : ℕ∞) ≤ (pg3 p).eRk (F : Set (PG3Pt p)) := by
       have hsing := (pg3_indep_singleton x).eRk_eq_encard
       rw [Set.encard_singleton] at hsing
@@ -401,7 +401,7 @@ private lemma pg3_rank0_flat_iff (F : Finset (PG3Pt p)) :
     rw [pg3_isFlat_iff]
     intro x hx
     simp only [Finset.coe_empty, Set.image_empty, Submodule.span_empty, Submodule.mem_bot] at hx
-    exact absurd hx (isNorm_ne_zero x.2)
+    exact absurd hx (isNorm_ne_zero x.property)
 
 private lemma pg3_rank1_flat_iff (F : Finset (PG3Pt p)) :
     ((pg3 p).IsFlat (F : Set (PG3Pt p)) ∧ (pg3 p).eRk (F : Set (PG3Pt p)) = 1) ↔
@@ -429,7 +429,7 @@ private lemma pg3_rank1_flat_iff (F : Finset (PG3Pt p)) :
       intro y hy
       simp only [Finset.coe_singleton, Set.image_singleton, Submodule.mem_span_singleton] at hy
       obtain ⟨c, hc⟩ := hy
-      have heq := (isNorm_eq_of_smul x.2 y.2 hc.symm).2
+      have heq := (isNorm_eq_of_smul x.property y.property hc.symm).2
       exact Finset.mem_singleton.mpr (Subtype.ext heq)
     · rw [Finset.coe_singleton, (pg3_indep_singleton x).eRk_eq_encard, Set.encard_singleton]
 
@@ -546,7 +546,7 @@ private lemma pg3_rank2_flat_card {F : Finset (PG3Pt p)}
       by_cases ha : a = 0
       · subst ha
         simp only [zero_smul, zero_add] at hab
-        have heq := (isNorm_eq_of_smul v.2 w.2 hab.symm).2
+        have heq := (isNorm_eq_of_smul v.property w.property hab.symm).2
         exact ⟨none, Subtype.ext heq.symm⟩
       · refine ⟨some (a⁻¹ * b), ?_⟩
         simp only [f]
@@ -559,7 +559,7 @@ private lemma pg3_rank2_flat_card {F : Finset (PG3Pt p)}
             _ = a • (u.val + (a⁻¹ * b) • v.val) := by rw [h1]
             _ = a • (c • (g (a⁻¹ * b)).val) := by rw [hct]
             _ = (a * c) • (g (a⁻¹ * b)).val := by rw [smul_smul]
-        exact Subtype.ext (isNorm_eq_of_smul (g (a⁻¹ * b)).2 w.2 h2).2.symm
+        exact Subtype.ext (isNorm_eq_of_smul (g (a⁻¹ * b)).property w.property h2).2.symm
     · rintro ⟨x, rfl⟩
       cases x with
       | none =>
@@ -1010,7 +1010,7 @@ private lemma avgLineLength_sum_le_three (p : ℕ) [Fact p.Prime]
     obtain ⟨F₁, _, rfl⟩ := Finset.mem_image.mp hL1
     obtain ⟨⟨x, y⟩, _, hxy⟩ := Finset.mem_image.mp hL2
     have h2 := (hpack_inj hxy).2
-    exact Finset.singleton_ne_empty y h2
+    exact Finset.singleton_nonempty y h2
   have hDisj_20_02 : Disjoint L20 L02 := by
     rw [Finset.disjoint_left]
     intro L hL1 hL2
@@ -1026,7 +1026,7 @@ private lemma avgLineLength_sum_le_three (p : ℕ) [Fact p.Prime]
     obtain ⟨⟨x, y⟩, _, rfl⟩ := Finset.mem_image.mp hL1
     have hxy := Finset.mem_singleton.mp hL2
     have h1 := (hpack_inj hxy).1
-    exact Finset.singleton_ne_empty x h1
+    exact Finset.singleton_nonempty x h1
   have hLines_eq : rankFlats M 2 = L20 ∪ L11 ∪ L02 := by
     ext L
     constructor

@@ -22,7 +22,7 @@ The flavour of the fermion fields `Ψ_bar Ψ` of each vertex that has them; the 
 gauge vertex `e Ψ_bar_f slash(A) Ψ_f` for every flavour `f`, and the counterterm vertices act on the
 open-line flavour. -/
 abbrev Flavoring {F : Type} (Φ : Flavors F) {N : ℕ} (κ : Fin N → Wick.VertexKind) : Type :=
-  {φ : Wick.FermionVertex κ → F // ∀ t, κ t.1 ≠ .gauge → φ t = Φ.openLine}
+  {φ : Wick.FermionVertex κ → F // ∀ t, κ t.val ≠ .gauge → φ t = Φ.openLine}
 
 end QED.Lepton
 

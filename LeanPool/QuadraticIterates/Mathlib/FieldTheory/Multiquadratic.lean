@@ -210,13 +210,13 @@ theorem extendByZeroLM_injective (s : Finset E) :
     Function.Injective (extendByZeroLM (E := E) s) := by
   intro a b hab
   funext x
-  simpa [extendByZeroLM, Finset.mem_coe.mp x.2] using congrFun hab x.1
+  simpa [extendByZeroLM, Finset.mem_coe.mp x.property] using congrFun hab x.val
 
 /-- The `𝔽₂`-relation submodule of a multiquadratic extension: the extension by zero of the
 relation submodule of the family `c|_s` (see `mem_multiquadraticRelations`). -/
 noncomputable def multiquadraticRelations (s : Finset E) (c : E → L) :
     Submodule (ZMod 2) (E → ZMod 2) :=
-  Submodule.map (extendByZeroLM s) (rootRelations fun x : ↥(s : Set E) ↦ c x.1)
+  Submodule.map (extendByZeroLM s) (rootRelations fun x : ↥(s : Set E) ↦ c x.val)
 
 /-- `ε ∈ multiquadraticRelations s c` iff `ε` is supported on `s` and
 `∏_{x ∈ s, ε x = 1} c x` is a square in `L`. -/
@@ -226,25 +226,25 @@ theorem mem_multiquadraticRelations {s : Finset E} {c : E → L} (hc : ∀ x ∈
       ↔ (∀ x ∉ s, ε x = 0) ∧ IsSquare (∏ x ∈ s.filter (fun x ↦ ε x = 1), c x) := by
   have hprodeq (ε : E → ZMod 2) :
       (∏ x ∈ s.filter (fun x ↦ ε x = 1), c x)
-        = ∏ x ∈ Finset.univ.filter (fun x : ↥(s : Set E) ↦ ε x.1 = 1), c x.1 := by
+        = ∏ x ∈ Finset.univ.filter (fun x : ↥(s : Set E) ↦ ε x.val = 1), c x.val := by
     rw [Finset.prod_filter, Finset.prod_filter,
       ← Finset.prod_attach s (fun x ↦ if ε x = 1 then c x else 1)]
     exact Finset.prod_bij'
-      (fun x _ ↦ (⟨x.1, by rw [Finset.mem_coe]; exact x.2⟩ : ↥(s : Set E)))
-      (fun x _ ↦ (⟨x.1, by rw [← Finset.mem_coe]; exact x.2⟩ : {x // x ∈ s}))
+      (fun x _ ↦ (⟨x.val, by rw [Finset.mem_coe]; exact x.property⟩ : ↥(s : Set E)))
+      (fun x _ ↦ (⟨x.val, by rw [← Finset.mem_coe]; exact x.property⟩ : {x // x ∈ s}))
       (fun x _ ↦ Finset.mem_univ _) (fun x _ ↦ Finset.mem_attach _ _)
       (fun x _ ↦ rfl) (fun x _ ↦ rfl) (fun x _ ↦ rfl)
-  have hrne (x : ↥(s : Set E)) : c x.1 ≠ 0 := hc x.1 (Finset.mem_coe.mp x.2)
+  have hrne (x : ↥(s : Set E)) : c x.val ≠ 0 := hc x.val (Finset.mem_coe.mp x.property)
   constructor
   · rintro ⟨v, hv, rfl⟩
     refine ⟨fun x hx ↦ by simp [extendByZeroLM, hx], ?_⟩
-    have hfilter : Finset.univ.filter (fun x : ↥(s : Set E) ↦ extendByZeroLM s v x.1 = 1)
+    have hfilter : Finset.univ.filter (fun x : ↥(s : Set E) ↦ extendByZeroLM s v x.val = 1)
         = Finset.univ.filter (fun x : ↥(s : Set E) ↦ v x = 1) :=
-      Finset.filter_congr fun x _ ↦ by simp [extendByZeroLM, Finset.mem_coe.mp x.2]
+      Finset.filter_congr fun x _ ↦ by simp [extendByZeroLM, Finset.mem_coe.mp x.property]
     rw [hprodeq, hfilter]
     exact (mem_rootRelations hrne).mp hv
   · rintro ⟨hsupp, hsq⟩
-    refine ⟨fun x : ↥(s : Set E) ↦ ε x.1, ?_, ?_⟩
+    refine ⟨fun x : ↥(s : Set E) ↦ ε x.val, ?_, ?_⟩
     · rw [SetLike.mem_coe, mem_rootRelations hrne]
       rwa [hprodeq ε] at hsq
     · funext x
@@ -333,7 +333,7 @@ theorem isSquare_algebraMap_iff {L : Type*} [Field L] {E : Type*} [Field E] [Alg
     IsSquare (algebraMap L ↥K e) ↔ ∃ z ∈ K, z ^ 2 = algebraMap L E e := by
   constructor
   · rintro ⟨w, hw⟩
-    refine ⟨(w : E), w.2, ?_⟩
+    refine ⟨(w : E), w.property, ?_⟩
     rw [IsScalarTower.algebraMap_apply L ↥K E, hw, map_mul, IntermediateField.algebraMap_apply]
     ring
   · rintro ⟨z, hz, hz2⟩
@@ -456,7 +456,7 @@ private theorem square_descent_insert_of_notMem {L : Type*} [Field L] [NeZero (2
   have hcyK : y ^ 2 = algebraMap (↥K) E (algebraMap L (↥K) (c y)) := by
     rw [hy, ← IsScalarTower.algebraMap_apply L (↥K) E]
   have hynotbot : y ∉ (⊥ : IntermediateField (↥K) E) := by
-    rw [IntermediateField.mem_bot]; rintro ⟨w, hw⟩; exact hyK (hw ▸ w.2)
+    rw [IntermediateField.mem_bot]; rintro ⟨w, hw⟩; exact hyK (hw ▸ w.property)
   have hstep := square_descent_step (L := ↥K) (E := E) hcyK hynotbot (algebraMap L (↥K) d)
   have hLbridge : (∃ u v : ↥K, algebraMap (↥K) E (algebraMap L (↥K) d)
         = (algebraMap (↥K) E u + algebraMap (↥K) E v * y) ^ 2)
@@ -544,12 +544,12 @@ theorem multiquadraticRelations_finrank_le {L : Type*} [Field L] {E : Type*} [De
     (s : Finset E) (c : E → L) :
     Module.finrank (ZMod 2) (multiquadraticRelations s c) ≤ s.card := by
   have hbr := (Submodule.equivMapOfInjective _ (extendByZeroLM_injective s)
-    (rootRelations fun x : ↥(s : Set E) ↦ c x.1)).symm.finrank_eq
+    (rootRelations fun x : ↥(s : Set E) ↦ c x.val)).symm.finrank_eq
   have hcard : Fintype.card ↥(s : Set E) = s.card :=
     (Fintype.card_congr (Equiv.subtypeEquivRight fun x ↦ Finset.mem_coe)).trans
       (Fintype.card_coe s)
   rw [multiquadraticRelations, hbr, ← hcard]
-  exact rootRelations_finrank_le (fun x : ↥(s : Set E) ↦ c x.1)
+  exact rootRelations_finrank_le (fun x : ↥(s : Set E) ↦ c x.val)
 
 /-- `multiquadraticRelations s c` is finite-dimensional over `𝔽₂`. -/
 theorem multiquadraticRelations_finite {L : Type*} [Field L] {E : Type*} [DecidableEq E]
@@ -657,7 +657,7 @@ theorem multiquadraticRelations_insert_finrank {L : Type*} [Field L] [NeZero (2 
     simp only [Submodule.mem_map, Submodule.mem_inf, LinearMap.mem_ker]
     constructor
     · rintro ⟨v, hv, rfl⟩
-      exact ⟨v.2, by simpa [evy] using hv⟩
+      exact ⟨v.property, by simpa [evy] using hv⟩
     · rintro ⟨heW, hey⟩
       exact ⟨⟨e, heW⟩, by simpa [evy] using hey, rfl⟩
   have hker : Module.finrank (ZMod 2) (LinearMap.ker evy) = Module.finrank (ZMod 2) V0 := by
@@ -682,7 +682,7 @@ theorem multiquadraticRelations_insert_finrank {L : Type*} [Field L] [NeZero (2 
         intro z hz
         obtain ⟨v, hv⟩ := hz
         by_contra hzne
-        refine hsq (hyiff.mp ⟨(v : E → ZMod 2), v.2, ?_⟩)
+        refine hsq (hyiff.mp ⟨(v : E → ZMod 2), v.property, ?_⟩)
         have hz1 : z = 1 := by fin_cases z; exacts [absurd rfl hzne, rfl]
         simpa [hz1, evy] using hv
       rw [hrangebot, finrank_bot]
@@ -823,7 +823,7 @@ theorem rootRelations_finrank_reindex {ι : Type*} [Fintype ι] {κ : Type*} [Fi
     · rintro ⟨ε, hε, rfl⟩
       rw [mem_rootRelations hr']
       rw [mem_rootRelations hr] at hε
-      simp only [LinearEquiv.coe_coe]
+      simp only [LinearEquiv.coe_toLinearMap]
       rwa [hprod ε]
     · intro hη
       refine ⟨φ.symm η, ?_, by simp⟩
@@ -837,7 +837,7 @@ restricted family `c|_s`. -/
 theorem multiquadraticRelations_finrank_eq_rootRelations {L : Type*} [Field L] {E : Type*}
     [DecidableEq E] (s : Finset E) (c : E → L) :
     Module.finrank (ZMod 2) (multiquadraticRelations s c)
-      = Module.finrank (ZMod 2) (rootRelations fun x : ↥(s : Set E) ↦ c x.1) :=
+      = Module.finrank (ZMod 2) (rootRelations fun x : ↥(s : Set E) ↦ c x.val) :=
   (Submodule.equivMapOfInjective _ (extendByZeroLM_injective s) _).symm.finrank_eq
 
 /-- Family form of `multiquadratic_degree`: for an injective family `x : ι → E` of square roots
@@ -866,8 +866,8 @@ theorem multiquadratic_degree_family {ι : Type*} [Fintype ι] {L : Type*} [Fiel
   have hdim : Module.finrank (ZMod 2) (multiquadraticRelations s cf)
       = Module.finrank (ZMod 2) (rootRelations r) :=
     (multiquadraticRelations_finrank_eq_rootRelations s cf).trans
-      (rootRelations_finrank_reindex (fun y : ↥(s : Set E) ↦ cf y.1)
-        (fun y ↦ hs_ne y.1 (Finset.mem_coe.mp y.2)) hr e
+      (rootRelations_finrank_reindex (fun y : ↥(s : Set E) ↦ cf y.val)
+        (fun y ↦ hs_ne y.val (Finset.mem_coe.mp y.property)) hr e
         fun y ↦ by rw [← hcf_x (e y), hxe y])
   rw [← hrange, multiquadratic_degree hs_sq hs_ne, hscard, hdim]
 

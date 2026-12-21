@@ -48,7 +48,7 @@ theorem pivots_ne_zero_of_posDef {n : ℕ} {A : Matrix (Fin n) (Fin n) K} (hA : 
 /-- Elimination of a positive definite matrix meets only positive pivots. -/
 theorem pivots_pos_of_posDef {n : ℕ} {A : Matrix (Fin n) (Fin n) K} (hA : A.PosDef)
     (j : Fin n) : 0 < pivots A j := by
-  have hle : (j : ℕ) + 1 ≤ n := j.2
+  have hle : (j : ℕ) + 1 ≤ n := j.isLt
   have h1 := det_leading_pos_of_posDef hA _ hle
   have h0 := det_leading_pos_of_posDef hA _ (Nat.le_of_succ_le hle)
   have hp : ∀ i : Fin n, (i : ℕ) + 1 < (j : ℕ) + 1 → pivots A i ≠ 0 :=

@@ -97,7 +97,7 @@ private lemma exists_norm_ψ_bound_on_diffSet (hK : IsCompact K) (hψc : Continu
     rcases hdiff.exists_isMaxOn hne (hcont.continuousOn) with ⟨z0, hz0, hzmax⟩
     refine ⟨‖ψ z0‖, norm_nonneg _, ?_⟩
     intro x t ht
-    have hx : (x : E) ∈ Kψ (K := K) (ψ := ψ) := x.2
+    have hx : (x : E) ∈ Kψ (K := K) (ψ := ψ) := x.property
     have hx_t : (x : E) - t ∈ diffSet := by
       refine ⟨((x : E), t), ?_, rfl⟩
       exact ⟨hx, ht⟩
@@ -106,7 +106,7 @@ private lemma exists_norm_ψ_bound_on_diffSet (hK : IsCompact K) (hψc : Continu
     refine ⟨0, le_rfl, ?_⟩
     intro x t ht
     exfalso
-    have hx : (x : E) ∈ Kψ (K := K) (ψ := ψ) := x.2
+    have hx : (x : E) ∈ Kψ (K := K) (ψ := ψ) := x.property
     have : (x : E) - t ∈ diffSet := by
       refine ⟨((x : E), t), ?_, rfl⟩
       exact ⟨hx, ht⟩

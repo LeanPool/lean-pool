@@ -546,7 +546,7 @@ private theorem relativeSingularChainsProjection_generator_eq_zero
   let σA : (TopCat.toSSet.obj (TopCat.of A)).obj (op ⦋k⦌) :=
     (TopCat.toSSetObjEquiv (TopCat.of A) (op ⦋k⦌)).symm
       ⟨fun z ↦ ⟨σmap z, hmap z⟩, σmap.continuous.subtype_mk _⟩
-  let inc : C(A, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let inc : C(A, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   have hσ : (TopCat.toSSet.map (TopCat.ofHom inc)).app (op ⦋k⦌) σA = σ := by
     apply (TopCat.toSSetObjEquiv (TopCat.of X) (op ⦋k⦌)).injective
     ext z

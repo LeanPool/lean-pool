@@ -160,7 +160,7 @@ theorem finite_element_of_isFinite {α : Type*} {D : NeighborhoodSystem α} (h :
     Finite D.Element := by
   have : Finite {X : Set α // D.mem X} := h
   apply Finite.of_injective
-    (β := Set {X : Set α // D.mem X}) (fun x => {p | x.mem p.1})
+    (β := Set {X : Set α // D.mem X}) (fun x => {p | x.mem p.val})
   intro x y hxy
   apply Element.ext
   intro X

@@ -123,7 +123,7 @@ theorem approxTensorCorrelations_subset_commutingOperatorCorrelations
   have hlp_sum {ι : Type} (s : Finset ι) (g : ι → Hsum) (n : ℕ) :
       (∑ i ∈ s, g i) n = ∑ i ∈ s, g i n :=
     Finset.induction_on s (by simp) fun a t hat ih ↦ by
-      rw [Finset.sum_insert hat, Finset.sum_insert hat, lp.coeFn_add, Pi.add_apply, ih]
+      rw [Finset.sum_insert hat, Finset.sum_insert hat, FunLike.coe_add, Pi.add_apply, ih]
   have hmap_pvm {Z C : Type} [Fintype C] (P : (n : ℕ) → Z → C → H n →L[ℂ] H n)
       (hP : ∀ n, IsCompletePVMSystem (H n) (P n)) (hPn : ∀ z c n, ‖P n z c‖ ≤ 1) :
       IsCompletePVMSystem Hsum (fun z c ↦ lp.mapCLM 2 (fun n ↦ P n z c) zero_le_one (hPn z c)) := by

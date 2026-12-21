@@ -244,7 +244,7 @@ theorem exists_invariant_complement (ρ : ContRepresentation ℂ G E)
   let σ := continuousSubmoduleRepresentation ρ N hN
   have hσ : Continuous (fun p : G × N ↦ σ p.1 p.2) :=
     (hρ.comp (continuous_fst.prodMk
-      (continuous_subtype_val.comp continuous_snd))).subtype_mk _
+      (continuous_subtypeVal.comp continuous_snd))).subtype_mk _
   obtain ⟨p, hp, heq⟩ := exists_intertwining_leftInverse μ ρ σ hρ hσ N.subtypeL
     Subtype.val_injective (fun _ _ ↦ rfl)
   have hfix (v : N) : p.toLinearMap v = v := hp v

@@ -75,10 +75,10 @@ theorem IsStrongDeformationRetract.diff [AlexandrovDiscrete X] {Y O : Set X}
 theorem IsStrongDeformationRetract.exists_retraction {Y : Set X}
     (hY : IsStrongDeformationRetract Y) :
     ∃ r : C(X, Y), (∀ y : Y, r y = y) ∧
-      ((⟨Subtype.val, continuous_subtype_val⟩ : C(Y, X)).comp r).HomotopicRel
+      ((⟨Subtype.val, continuous_subtypeVal⟩ : C(Y, X)).comp r).HomotopicRel
         (ContinuousMap.id X) Y := by
   obtain ⟨r, hrY, hrfix, hr⟩ := hY
-  exact ⟨⟨fun z => ⟨r z, hrY z⟩, r.continuous.subtype_mk _⟩, fun y => Subtype.ext (hrfix y y.2), hr⟩
+  exact ⟨⟨fun z => ⟨r z, hrY z⟩, r.continuous.subtype_mk _⟩, fun y => Subtype.ext (hrfix y y.property), hr⟩
 
 /-- Specialization, read in the order of `Specialization X`. -/
 theorem specializes_iff_toEquiv_le {a b : X} :
@@ -136,7 +136,7 @@ homotopic to the identity relative to that complement. -/
 theorem exists_retraction_of_isBeatPoint [Finite X] (x : X)
     (hx : IsBeatPoint (Specialization.toEquiv x)) :
     ∃ r : C(X, {y : X // y ≠ x}), (∀ y : {y : X // y ≠ x}, r y = y) ∧
-      ((⟨Subtype.val, continuous_subtype_val⟩ : C({y : X // y ≠ x}, X)).comp r).HomotopicRel
+      ((⟨Subtype.val, continuous_subtypeVal⟩ : C({y : X // y ≠ x}, X)).comp r).HomotopicRel
         (ContinuousMap.id X) {y | y ≠ x} := by
   have h : IsStrongDeformationRetract ({y | y ≠ x} : Set X) := by
     have hset : ({y | y ≠ x} : Set X) = Set.univ \ {x} := by ext; simp

@@ -25,7 +25,7 @@ namespace Complex
 theorem ClosedUnitDisc.norm_bdyPtOfReal (r : ℝ) :
     ‖(ClosedUnitDisc.bdyPtOfReal r : ℂ)‖ = 1 := by
   apply mem_sphere_zero_iff_norm.mp
-  exact r.fourierChar.2
+  exact r.fourierChar.property
 
 end Complex
 

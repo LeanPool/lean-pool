@@ -86,42 +86,42 @@ its outermost shape (the per-index rules use `idx`; the branching/witness rules 
 classically). -/
 noncomputable def processDecompose (S : SetIn P) (t : U) (idx : ℕ) : SetIn P := by
   classical
-  exact if hs : (t : L[[ℕ]].Sentenceω) ∈ S.1 then
+  exact if hs : (t : L[[ℕ]].Sentenceω) ∈ S.val then
     match heq : (t : L[[ℕ]].Sentenceω) with
     | .imp (.imp φ ψ) .falsum =>
       -- C1' (also subsumes C2 double-negation when `ψ = falsum`): add `φ` or `ψ.not`.
-      have hmem : ((BoundedFormulaInf.imp φ ψ).imp BoundedFormulaInf.falsum) ∈ S.1 := heq ▸ hs
-      if idx = 0 then ⟨S.1 ∪ {φ}, (P.C1_neg_imp S.1 S.2 φ ψ hmem).1⟩
-      else ⟨S.1 ∪ {ψ.not}, (P.C1_neg_imp S.1 S.2 φ ψ hmem).2⟩
+      have hmem : ((BoundedFormulaInf.imp φ ψ).imp BoundedFormulaInf.falsum) ∈ S.val := heq ▸ hs
+      if idx = 0 then ⟨S.val ∪ {φ}, (P.C1_neg_imp S.val S.property φ ψ hmem).1⟩
+      else ⟨S.val ∪ {ψ.not}, (P.C1_neg_imp S.val S.property φ ψ hmem).2⟩
     | .imp (.iInf φs) .falsum =>
       -- C3': choose a component whose negation stays consistent.
-      have hmem : ((BoundedFormulaInf.iInf φs).imp BoundedFormulaInf.falsum) ∈ S.1 := heq ▸ hs
-      let h := P.C3_neg_iInf S.1 S.2 φs hmem
-      ⟨S.1 ∪ {(φs (Classical.choose h)).not}, Classical.choose_spec h⟩
+      have hmem : ((BoundedFormulaInf.iInf φs).imp BoundedFormulaInf.falsum) ∈ S.val := heq ▸ hs
+      let h := P.C3_neg_iInf S.val S.property φs hmem
+      ⟨S.val ∪ {(φs (Classical.choose h)).not}, Classical.choose_spec h⟩
     | .imp (.iSup φs) .falsum =>
       -- C4': every component's negation is consistent; add the `idx`-th.
-      have hmem : ((BoundedFormulaInf.iSup φs).imp BoundedFormulaInf.falsum) ∈ S.1 := heq ▸ hs
-      ⟨S.1 ∪ {(φs idx).not}, P.C4_neg_iSup S.1 S.2 φs hmem idx⟩
+      have hmem : ((BoundedFormulaInf.iSup φs).imp BoundedFormulaInf.falsum) ∈ S.val := heq ▸ hs
+      ⟨S.val ∪ {(φs idx).not}, P.C4_neg_iSup S.val S.property φs hmem idx⟩
     | .imp (.all φ) .falsum =>
       -- negated universal: choose a witness.
-      have hmem : ((BoundedFormulaInf.all φ).imp BoundedFormulaInf.falsum) ∈ S.1 := heq ▸ hs
-      let h := P.neg_all_witness S.1 S.2 φ hmem
-      ⟨S.1 ∪ {(instConst (Classical.choose h) φ).not}, Classical.choose_spec h⟩
+      have hmem : ((BoundedFormulaInf.all φ).imp BoundedFormulaInf.falsum) ∈ S.val := heq ▸ hs
+      let h := P.neg_all_witness S.val S.property φ hmem
+      ⟨S.val ∪ {(instConst (Classical.choose h) φ).not}, Classical.choose_spec h⟩
     | .imp φ ψ =>
       -- C1: add whichever branch is consistent.
-      have hmem : (BoundedFormulaInf.imp φ ψ) ∈ S.1 := heq ▸ hs
-      if hb : S.1 ∪ {φ.not} ∈ P.sets then ⟨S.1 ∪ {φ.not}, hb⟩
-      else ⟨S.1 ∪ {ψ}, (P.C1_imp S.1 S.2 φ ψ hmem).resolve_left hb⟩
+      have hmem : (BoundedFormulaInf.imp φ ψ) ∈ S.val := heq ▸ hs
+      if hb : S.val ∪ {φ.not} ∈ P.sets then ⟨S.val ∪ {φ.not}, hb⟩
+      else ⟨S.val ∪ {ψ}, (P.C1_imp S.val S.property φ ψ hmem).resolve_left hb⟩
     | .iInf φs =>
-      have hmem : (BoundedFormulaInf.iInf φs) ∈ S.1 := heq ▸ hs
-      ⟨S.1 ∪ {φs idx}, P.C3_iInf S.1 S.2 φs hmem idx⟩
+      have hmem : (BoundedFormulaInf.iInf φs) ∈ S.val := heq ▸ hs
+      ⟨S.val ∪ {φs idx}, P.C3_iInf S.val S.property φs hmem idx⟩
     | .iSup φs =>
-      have hmem : (BoundedFormulaInf.iSup φs) ∈ S.1 := heq ▸ hs
-      let h := P.C4_iSup S.1 S.2 φs hmem
-      ⟨S.1 ∪ {φs (Classical.choose h)}, Classical.choose_spec h⟩
+      have hmem : (BoundedFormulaInf.iSup φs) ∈ S.val := heq ▸ hs
+      let h := P.C4_iSup S.val S.property φs hmem
+      ⟨S.val ∪ {φs (Classical.choose h)}, Classical.choose_spec h⟩
     | .all φ =>
-      have hmem : (BoundedFormulaInf.all φ) ∈ S.1 := heq ▸ hs
-      ⟨S.1 ∪ {instConst idx φ}, P.all_inst S.1 S.2 φ hmem idx⟩
+      have hmem : (BoundedFormulaInf.all φ) ∈ S.val := heq ▸ hs
+      ⟨S.val ∪ {instConst idx φ}, P.all_inst S.val S.property φ hmem idx⟩
     | _ => S
   else S
 
@@ -130,12 +130,12 @@ noncomputable def processDecompose (S : SetIn P) (t : U) (idx : ℕ) : SetIn P :
 that a shape-dispatching `decompose` leaves stuck). -/
 noncomputable def processImpC1 (S : SetIn P) (t : U) : SetIn P := by
   classical
-  exact if hs : (t : L[[ℕ]].Sentenceω) ∈ S.1 then
+  exact if hs : (t : L[[ℕ]].Sentenceω) ∈ S.val then
     match heq : (t : L[[ℕ]].Sentenceω) with
     | .imp φ ψ =>
-      have hmem : (BoundedFormulaInf.imp φ ψ) ∈ S.1 := heq ▸ hs
-      if hb : S.1 ∪ {φ.not} ∈ P.sets then ⟨S.1 ∪ {φ.not}, hb⟩
-      else ⟨S.1 ∪ {ψ}, (P.C1_imp S.1 S.2 φ ψ hmem).resolve_left hb⟩
+      have hmem : (BoundedFormulaInf.imp φ ψ) ∈ S.val := heq ▸ hs
+      if hb : S.val ∪ {φ.not} ∈ P.sets then ⟨S.val ∪ {φ.not}, hb⟩
+      else ⟨S.val ∪ {ψ}, (P.C1_imp S.val S.property φ ψ hmem).resolve_left hb⟩
     | _ => S
   else S
 
@@ -146,38 +146,38 @@ noncomputable def process (S : SetIn P) : Request U → SetIn P := by
   exact match request with
     | .decompose t idx => processDecompose S t idx
     | .impC1 t => processImpC1 S t
-    | .eqRefl c => ⟨S.1 ∪ {constEq c c}, P.eq_refl S.1 S.2 c⟩
+    | .eqRefl c => ⟨S.val ∪ {constEq c c}, P.eq_refl S.val S.property c⟩
     | .eqSymm a b =>
-      if h : constEq a b ∈ S.1 then
-        ⟨S.1 ∪ {constEq b a}, P.eq_symm S.1 S.2 a b h⟩
+      if h : constEq a b ∈ S.val then
+        ⟨S.val ∪ {constEq b a}, P.eq_symm S.val S.property a b h⟩
       else S
     | .eqTrans a b d =>
-      if h : constEq a b ∈ S.1 ∧ constEq b d ∈ S.1 then
-        ⟨S.1 ∪ {constEq a d}, P.eq_trans S.1 S.2 a b d h.1 h.2⟩
+      if h : constEq a b ∈ S.val ∧ constEq b d ∈ S.val then
+        ⟨S.val ∪ {constEq a d}, P.eq_trans S.val S.property a b d h.1 h.2⟩
       else S
     | .relCongr l R g i b =>
-      if h : relInst R g ∈ S.1 ∧ constEq (g i) b ∈ S.1 then
-        ⟨S.1 ∪ {relInst R (Function.update g i b)},
-          P.rel_congr S.1 S.2 l R g i b h.1 h.2⟩
+      if h : relInst R g ∈ S.val ∧ constEq (g i) b ∈ S.val then
+        ⟨S.val ∪ {relInst R (Function.update g i b)},
+          P.rel_congr S.val S.property l R g i b h.1 h.2⟩
       else S
 
 /-- Processing only grows the set (`processDecompose`). -/
 private theorem subset_processDecompose (S : SetIn P) (t : U) (idx : ℕ) :
-    S.1 ⊆ (processDecompose S t idx).1 := by
+    S.val ⊆ (processDecompose S t idx).val := by
   unfold processDecompose
   split
   · split <;> (try split) <;>
       first | exact Set.subset_union_left | exact subset_rfl
   · exact subset_rfl
 
-private theorem subset_processImpC1 (S : SetIn P) (t : U) : S.1 ⊆ (processImpC1 S t).1 := by
+private theorem subset_processImpC1 (S : SetIn P) (t : U) : S.val ⊆ (processImpC1 S t).val := by
   unfold processImpC1
   split
   · split <;> (try split) <;> first | exact Set.subset_union_left | exact subset_rfl
   · exact subset_rfl
 
 /-- Processing only grows the set. -/
-private theorem subset_process (S : SetIn P) (r : Request U) : S.1 ⊆ (process S r).1 := by
+private theorem subset_process (S : SetIn P) (r : Request U) : S.val ⊆ (process S r).val := by
   cases r with
   | decompose t idx => exact subset_processDecompose S t idx
   | impC1 t => exact subset_processImpC1 S t
@@ -203,19 +203,19 @@ noncomputable def stage (S₀ : SetIn P) : ℕ → SetIn P
   | 0 => S₀
   | (n + 1) => sweep e (stage S₀ n) n
 
-private theorem subset_sweep (S : SetIn P) (n : ℕ) : S.1 ⊆ (sweep e S n).1 := by
+private theorem subset_sweep (S : SetIn P) (n : ℕ) : S.val ⊆ (sweep e S n).val := by
   induction n with
   | zero => exact subset_process S (e 0)
   | succ n ih => exact ih.trans (subset_process (sweep e S n) (e (n + 1)))
 
 /-- **Stage monotonicity** (one step). -/
 private theorem stage_subset_succ (S₀ : SetIn P) (n : ℕ) :
-    (stage e S₀ n).1 ⊆ (stage e S₀ (n + 1)).1 :=
+    (stage e S₀ n).val ⊆ (stage e S₀ (n + 1)).val :=
   subset_sweep e (stage e S₀ n) n
 
 /-- **Stage monotonicity**. -/
 private theorem stage_mono (S₀ : SetIn P) {m n : ℕ} (h : m ≤ n) :
-    (stage e S₀ m).1 ⊆ (stage e S₀ n).1 := by
+    (stage e S₀ m).val ⊆ (stage e S₀ n).val := by
   induction n with
   | zero => rw [Nat.le_zero.mp h]
   | succ n ih =>
@@ -223,20 +223,20 @@ private theorem stage_mono (S₀ : SetIn P) {m n : ℕ} (h : m ≤ n) :
     · exact (ih (Nat.lt_succ_iff.mp h')).trans (stage_subset_succ e S₀ n)
     · exact subset_rfl
 /-- **Each stage lies in `U`**. -/
-private theorem stage_subset_U (S₀ : SetIn P) (n : ℕ) : (stage e S₀ n).1 ⊆ U :=
-  P.subset_U _ (stage e S₀ n).2
+private theorem stage_subset_U (S₀ : SetIn P) (n : ℕ) : (stage e S₀ n).val ⊆ U :=
+  P.subset_U _ (stage e S₀ n).property
 
 /-- **The limit** of the enumeration. -/
-noncomputable def Sstar (S₀ : SetIn P) : Set L[[ℕ]].Sentenceω := ⋃ n, (stage e S₀ n).1
+noncomputable def Sstar (S₀ : SetIn P) : Set L[[ℕ]].Sentenceω := ⋃ n, (stage e S₀ n).val
 
-private theorem subset_Sstar (S₀ : SetIn P) : S₀.1 ⊆ Sstar e S₀ :=
+private theorem subset_Sstar (S₀ : SetIn P) : S₀.val ⊆ Sstar e S₀ :=
   fun _ hx => Set.mem_iUnion.mpr ⟨0, hx⟩
 
 private theorem Sstar_subset_U (S₀ : SetIn P) : Sstar e S₀ ⊆ U :=
   Set.iUnion_subset fun n => stage_subset_U e S₀ n
 
 private theorem mem_Sstar_iff (S₀ : SetIn P) {x : L[[ℕ]].Sentenceω} :
-    x ∈ Sstar e S₀ ↔ ∃ n, x ∈ (stage e S₀ n).1 := Set.mem_iUnion
+    x ∈ Sstar e S₀ ↔ ∃ n, x ∈ (stage e S₀ n).val := Set.mem_iUnion
 
 /-! ## The firing API -/
 
@@ -245,7 +245,7 @@ private noncomputable def beforeRequest (S : SetIn P) : ℕ → SetIn P
   | 0 => S
   | (k + 1) => sweep e S k
 
-private theorem subset_beforeRequest (S : SetIn P) (k : ℕ) : S.1 ⊆ (beforeRequest e S k).1 := by
+private theorem subset_beforeRequest (S : SetIn P) (k : ℕ) : S.val ⊆ (beforeRequest e S k).val := by
   cases k with
   | zero => exact subset_rfl
   | succ k => exact subset_sweep e S k
@@ -257,7 +257,7 @@ private theorem process_beforeRequest_eq_sweep (S : SetIn P) (k : ℕ) :
 
 /-- Sweeps are monotone in the number of requests processed. -/
 private theorem sweep_mono (S : SetIn P) {k n : ℕ} (h : k ≤ n) :
-    (sweep e S k).1 ⊆ (sweep e S n).1 := by
+    (sweep e S k).val ⊆ (sweep e S n).val := by
   induction n with
   | zero => rw [Nat.le_zero.mp h]
   | succ n ih =>
@@ -271,7 +271,7 @@ output at the firing lands inside `stage (n+1)`. -/
 private theorem request_fires_after
     (he : Function.Surjective e) (S₀ : SetIn P) (r : Request U) (m : ℕ) :
     ∃ n, m ≤ n ∧ ∃ acc : SetIn P,
-      (stage e S₀ m).1 ⊆ acc.1 ∧ (process acc r).1 ⊆ (stage e S₀ (n + 1)).1 := by
+      (stage e S₀ m).val ⊆ acc.val ∧ (process acc r).val ⊆ (stage e S₀ (n + 1)).val := by
   obtain ⟨k, rfl⟩ := he r
   refine ⟨max m k, le_max_left m k, beforeRequest e (stage e S₀ (max m k)) k,
     (stage_mono e S₀ (le_max_left m k)).trans (subset_beforeRequest e _ k), ?_⟩
@@ -281,18 +281,18 @@ private theorem request_fires_after
 /-! ## What each firing adds (process specs) -/
 
 private theorem spec_impC1 (acc : SetIn P) (φ ψ : L[[ℕ]].Sentenceω) (hU : (φ.imp ψ) ∈ U)
-    (hmem : φ.imp ψ ∈ acc.1) :
-    φ.not ∈ (process acc (.impC1 ⟨φ.imp ψ, hU⟩)).1 ∨
-      ψ ∈ (process acc (.impC1 ⟨φ.imp ψ, hU⟩)).1 := by
-  change φ.not ∈ (processImpC1 acc ⟨φ.imp ψ, hU⟩).1 ∨
-    ψ ∈ (processImpC1 acc ⟨φ.imp ψ, hU⟩).1
+    (hmem : φ.imp ψ ∈ acc.val) :
+    φ.not ∈ (process acc (.impC1 ⟨φ.imp ψ, hU⟩)).val ∨
+      ψ ∈ (process acc (.impC1 ⟨φ.imp ψ, hU⟩)).val := by
+  change φ.not ∈ (processImpC1 acc ⟨φ.imp ψ, hU⟩).val ∨
+    ψ ∈ (processImpC1 acc ⟨φ.imp ψ, hU⟩).val
   simp only [processImpC1, dite_eq_left hmem]
   split_ifs <;> [left; right] <;> exact Set.mem_union_right _ rfl
 
 private theorem spec_negImp (acc : SetIn P) (φ ψ : L[[ℕ]].Sentenceω) (hU : ((φ.imp ψ).not) ∈ U)
-    (hmem : (φ.imp ψ).not ∈ acc.1) (idx : ℕ) :
-    (idx = 0 → φ ∈ (process acc (.decompose ⟨(φ.imp ψ).not, hU⟩ idx)).1) ∧
-    (idx ≠ 0 → ψ.not ∈ (process acc (.decompose ⟨(φ.imp ψ).not, hU⟩ idx)).1) := by
+    (hmem : (φ.imp ψ).not ∈ acc.val) (idx : ℕ) :
+    (idx = 0 → φ ∈ (process acc (.decompose ⟨(φ.imp ψ).not, hU⟩ idx)).val) ∧
+    (idx ≠ 0 → ψ.not ∈ (process acc (.decompose ⟨(φ.imp ψ).not, hU⟩ idx)).val) := by
   simp only [process, processDecompose, dite_eq_left hmem]
   by_cases hidx : idx = 0
   · rw [ite_eq_left hidx]
@@ -301,16 +301,16 @@ private theorem spec_negImp (acc : SetIn P) (φ ψ : L[[ℕ]].Sentenceω) (hU : 
     exact ⟨fun h => absurd h hidx, fun _ => Set.mem_union_right _ rfl⟩
 
 private theorem spec_iInf (acc : SetIn P) (φs : ℕ → L[[ℕ]].Sentenceω)
-    (hU : (BoundedFormulaω.iInf φs) ∈ U) (idx : ℕ) (hmem : BoundedFormulaω.iInf φs ∈ acc.1) :
-    φs idx ∈ (process acc (.decompose ⟨BoundedFormulaω.iInf φs, hU⟩ idx)).1 := by
-  change φs idx ∈ (processDecompose acc ⟨BoundedFormulaω.iInf φs, hU⟩ idx).1
+    (hU : (BoundedFormulaω.iInf φs) ∈ U) (idx : ℕ) (hmem : BoundedFormulaω.iInf φs ∈ acc.val) :
+    φs idx ∈ (process acc (.decompose ⟨BoundedFormulaω.iInf φs, hU⟩ idx)).val := by
+  change φs idx ∈ (processDecompose acc ⟨BoundedFormulaω.iInf φs, hU⟩ idx).val
   simp only [processDecompose, dite_eq_left hmem]
   exact Set.mem_union_right _ rfl
 
 private theorem spec_negIInf (acc : SetIn P) (φs : ℕ → L[[ℕ]].Sentenceω)
     (hU : ((BoundedFormulaω.iInf φs).not) ∈ U) (idx : ℕ)
-    (hmem : (BoundedFormulaω.iInf φs).not ∈ acc.1) :
-    ∃ k, (φs k).not ∈ (process acc (.decompose ⟨(BoundedFormulaω.iInf φs).not, hU⟩ idx)).1 := by
+    (hmem : (BoundedFormulaω.iInf φs).not ∈ acc.val) :
+    ∃ k, (φs k).not ∈ (process acc (.decompose ⟨(BoundedFormulaω.iInf φs).not, hU⟩ idx)).val := by
   change ∃ k, (φs k).not ∈ (processDecompose acc ⟨(BoundedFormulaω.iInf φs).not, hU⟩ idx).1
   simp only [processDecompose, dite_eq_left hmem]
   exact ⟨_, Set.mem_union_right _ rfl⟩

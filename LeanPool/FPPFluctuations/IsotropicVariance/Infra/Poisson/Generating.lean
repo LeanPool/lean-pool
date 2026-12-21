@@ -43,7 +43,7 @@ theorem map_real_counts_of_generating {Ω : Type*} [MeasurableSpace Ω]
   have heq (w : Ω) (i : Fin k) :
       Complex.exp (((N i w : ℝ) : ℂ) * ((t i : ℝ) : ℂ) * I) =
         Complex.exp (((t i : ℝ) : ℂ) * I) ^ N i w := by
-    rw [← Complex.exp_nat_mul]
+    rw [← Complex.exp_natCast_mul]
     congr 1
     push_cast
     ring

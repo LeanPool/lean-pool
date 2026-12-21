@@ -97,9 +97,9 @@ lemma vecMul_mem_congrSet {a : Fin 2 → ZMod N} {v : Fin 2 → ℤ} (hv : v ∈
   rfl
 
 def congrSetEquiv (a : Fin 2 → ZMod N) (γ : SL(2, ℤ)) : congrSet N a ≃ congrSet N (a ᵥ* γ) where
-  toFun v := ⟨v.1 ᵥ* (γ : Matrix (Fin 2) (Fin 2) ℤ), vecMul_mem_congrSet v.2 γ⟩
-  invFun v := ⟨v.1 ᵥ* ((γ⁻¹ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ), by
-      have := vecMul_mem_congrSet v.2 γ⁻¹
+  toFun v := ⟨v.val ᵥ* (γ : Matrix (Fin 2) (Fin 2) ℤ), vecMul_mem_congrSet v.property γ⟩
+  invFun v := ⟨v.val ᵥ* ((γ⁻¹ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ), by
+      have := vecMul_mem_congrSet v.property γ⁻¹
       rw [Matrix.vecMul_vecMul, ← Matrix.SpecialLinearGroup.coe_mul] at this
       simpa only [map_inv, mul_inv_cancel, Matrix.SpecialLinearGroup.coe_one, Matrix.vecMul_one]
         using this⟩
@@ -155,11 +155,11 @@ lemma eisensteinG_tendstoLocallyUniformlyOn (hk : 3 ≤ k) (a : Fin 2 → ZMod N
 theorem eisensteinGSIF_mdifferentiable (hk : 3 ≤ k) (a : Fin 2 → ZMod N) :
     MDiff (eisensteinGSIF N k a) := by
   intro τ
-  suffices DifferentiableAt ℂ (↑ₕeisensteinGSIF N k a) τ.1 by
+  suffices DifferentiableAt ℂ (↑ₕeisensteinGSIF N k a) τ.coe by
     convert!
       MDifferentiableAt.comp τ (DifferentiableAt.mdifferentiableAt this) τ.mdifferentiable_coe
     exact funext fun z => (comp_ofComplex (eisensteinGSIF N k a) z).symm
-  refine DifferentiableOn.differentiableAt ?_ (isOpen_upperHalfPlaneSet.mem_nhds τ.2)
+  refine DifferentiableOn.differentiableAt ?_ (isOpen_upperHalfPlaneSet.mem_nhds τ.coe_im_pos)
   exact (eisensteinG_tendstoLocallyUniformlyOn hk a).differentiableOn
     (Eventually.of_forall fun s => DifferentiableOn.fun_sum
     fun _ _ => eisSummand_extension_differentiableOn _ _) isOpen_upperHalfPlaneSet
@@ -239,12 +239,12 @@ variable [NeZero N] {k : ℕ}
 abbrev cls (N : ℕ) (b : ZMod N) : Type := {d : ℤ // (d : ZMod N) = b}
 
 def congrSetEquivSigma (a : Fin 2 → ZMod N) : congrSet N a ≃ (Σ _ : cls N (a 0), cls N (a 1)) where
-  toFun v := ⟨⟨v.1 0, congr_fun v.2 0⟩, ⟨v.1 1, congr_fun v.2 1⟩⟩
-  invFun p := ⟨![p.1.1, p.2.1], by
-    change ((↑) : ℤ → ZMod N) ∘ ![p.1.1, p.2.1] = a
+  toFun v := ⟨⟨v.val 0, congr_fun v.property 0⟩, ⟨v.val 1, congr_fun v.property 1⟩⟩
+  invFun p := ⟨![p.1.val, p.2.val], by
+    change ((↑) : ℤ → ZMod N) ∘ ![p.1.val, p.2.val] = a
     funext i; fin_cases i
-    · simpa using p.1.2
-    · simpa using p.2.2⟩
+    · simpa using p.1.property
+    · simpa using p.2.property⟩
   left_inv v := by
     apply Subtype.ext
     funext i; fin_cases i <;> rfl
@@ -260,13 +260,13 @@ lemma eisSummand_natCast (v : Fin 2 → ℤ) (z : ℍ) :
 omit [NeZero N] in
 lemma eisensteinG_eq_tsum_tsum (hk : 3 ≤ k) (a : Fin 2 → ZMod N) (τ : ℍ) :
     EisensteinSeries.eisensteinG N k a τ =
-      ∑' c : cls N (a 0), ∑' d : cls N (a 1), ((((c.1 : ℂ)) * τ + d.1) ^ k)⁻¹ := by
+      ∑' c : cls N (a 0), ∑' d : cls N (a 1), ((((c.val : ℂ)) * τ + d.val) ^ k)⁻¹ := by
   have hk' : 3 ≤ ((k : ℕ) : ℤ) := by exact_mod_cast hk
   rw [eisensteinG_eq]
   dsimp only
   rw [← (congrSetEquivSigma a).symm.tsum_eq]
   have hs : Summable (fun p : Σ _ : cls N (a 0), cls N (a 1) =>
-      eisSummand (k : ℤ) ((congrSetEquivSigma a).symm p).1 τ) :=
+      eisSummand (k : ℤ) ((congrSetEquivSigma a).symm p).val τ) :=
     (congrSetEquivSigma a).symm.summable_iff.mpr ((summable_norm_eisSummand hk' τ).of_norm.subtype
       _)
   rw [hs.tsum_sigma]
@@ -276,17 +276,17 @@ lemma eisensteinG_eq_tsum_tsum (hk : 3 ≤ k) (a : Fin 2 → ZMod N) (τ : ℍ) 
 
 def clsEquiv (b : ZMod N) : ℤ ≃ cls N b where
   toFun j := ⟨(b.val : ℤ) + N * j, by simp⟩
-  invFun d := (d.1 - b.val) / N
+  invFun d := (d.val - b.val) / N
   left_inv j := by
     have hN : (N : ℤ) ≠ 0 := by exact_mod_cast NeZero.ne N
     simp only [add_sub_cancel_left]
     exact Int.mul_ediv_cancel_left _ hN
   right_inv d := by
     apply Subtype.ext
-    have hdvd : (N : ℤ) ∣ d.1 - b.val := by
+    have hdvd : (N : ℤ) ∣ d.val - b.val := by
       rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
       push_cast
-      rw [d.2, ZMod.natCast_zmod_val, sub_self]
+      rw [d.property, ZMod.natCast_zmod_val, sub_self]
     simp only
     rw [Int.mul_ediv_cancel' hdvd]
     ring
@@ -298,7 +298,7 @@ def wpt (c : ℕ) (hc : 0 < c) (bv : ℕ) (τ : ℍ) : ℍ :=
     apply div_pos _ hN
     simp only [Complex.add_im, Complex.mul_im, Complex.natCast_re, Complex.natCast_im, zero_mul,
       add_zero, UpperHalfPlane.coe_im, UpperHalfPlane.coe_re]
-    exact mul_pos (Nat.cast_pos.mpr hc) τ.2⟩
+    exact mul_pos (Nat.cast_pos.mpr hc) τ.coe_im_pos⟩
 
 lemma stdAddChar_mul_natCast (b : ZMod N) (bv : ℕ) (hbv : (bv : ZMod N) = b) (m : ℕ) :
     ZMod.stdAddChar (b * (m : ZMod N)) = cexp (2 * π * I * (((bv * m : ℕ) : ℤ) : ℂ) / N) := by
@@ -332,8 +332,8 @@ lemma tsum_int_eq (hk : 2 ≤ k) (b : ZMod N) (bv : ℕ) (hbv : (bv : ZMod N) = 
   congr 1
   refine tsum_congr fun m => ?_
   congr 1
-  rw [stdAddChar_mul_natCast b bv hbv, Function.Periodic.qParam, ← Complex.exp_nat_mul,
-    ← Complex.exp_nat_mul, ← Complex.exp_add]
+  rw [stdAddChar_mul_natCast b bv hbv, Function.Periodic.qParam, ← Complex.exp_natCast_mul,
+    ← Complex.exp_natCast_mul, ← Complex.exp_add]
   congr 1
   simp only [wpt, UpperHalfPlane.coe_mk]
   push_cast
@@ -341,13 +341,13 @@ lemma tsum_int_eq (hk : 2 ≤ k) (b : ZMod N) (bv : ℕ) (hbv : (bv : ZMod N) = 
   ring
 
 lemma tsum_cls_eq (hk : 2 ≤ k) (b : ZMod N) (c : ℕ) (hc : 0 < c) (τ : ℍ) :
-    ∑' d : cls N b, ((((c : ℂ)) * τ + d.1) ^ k)⁻¹ =
+    ∑' d : cls N b, ((((c : ℂ)) * τ + d.val) ^ k)⁻¹ =
       ((N : ℂ) ^ k)⁻¹ * ((-2 * π * I) ^ k / (k - 1)!) *
         ∑' m : ℕ+, ((m : ℕ) : ℂ) ^ (k - 1) *
           (ZMod.stdAddChar (b * ((m : ℕ) : ZMod N)) * Function.Periodic.qParam N τ ^ ((m : ℕ) * c))
             := by
   rw [← (clsEquiv b).tsum_eq]
-  have : ∀ j : ℤ, ((((c : ℂ)) * τ + ((clsEquiv b j).1 : ℂ)) ^ k)⁻¹ =
+  have : ∀ j : ℤ, ((((c : ℂ)) * τ + ((clsEquiv b j).val : ℂ)) ^ k)⁻¹ =
       ((((c : ℂ)) * τ + (((b.val : ℕ) : ℂ) + (N : ℂ) * j)) ^ k)⁻¹ := by
     intro j
     simp only [clsEquiv, Equiv.coe_fn_mk, Int.cast_add, Int.cast_mul, Int.cast_natCast]
@@ -355,24 +355,24 @@ lemma tsum_cls_eq (hk : 2 ≤ k) (b : ZMod N) (c : ℕ) (hc : 0 < c) (τ : ℍ) 
   exact tsum_int_eq hk b b.val (ZMod.natCast_zmod_val b) c hc τ
 
 def clsNegEquiv (b : ZMod N) : cls N b ≃ cls N (-b) where
-  toFun d := ⟨-d.1, by simp [d.2]⟩
-  invFun d := ⟨-d.1, by simp [d.2]⟩
+  toFun d := ⟨-d.val, by simp [d.property]⟩
+  invFun d := ⟨-d.val, by simp [d.property]⟩
   left_inv d := by apply Subtype.ext; simp
   right_inv d := by apply Subtype.ext; simp
 
 omit [NeZero N] in
 lemma tsum_cls_neg_eq (b : ZMod N) (c : ℕ) (τ : ℍ) :
-    ∑' d : cls N b, (((((-(c : ℤ) : ℤ) : ℂ)) * τ + d.1) ^ k)⁻¹ =
-      (-1) ^ k * ∑' d : cls N (-b), ((((c : ℂ)) * τ + d.1) ^ k)⁻¹ := by
+    ∑' d : cls N b, (((((-(c : ℤ) : ℤ) : ℂ)) * τ + d.val) ^ k)⁻¹ =
+      (-1) ^ k * ∑' d : cls N (-b), ((((c : ℂ)) * τ + d.val) ^ k)⁻¹ := by
   rw [← (clsNegEquiv b).symm.tsum_eq, ← tsum_mul_left]
   refine tsum_congr fun d => ?_
   simp only [clsNegEquiv, Equiv.coe_fn_symm_mk, Int.cast_neg, Int.cast_natCast]
-  rw [show (-(c : ℂ)) * τ + -((d.1 : ℤ) : ℂ) = (-1) * ((c : ℂ) * τ + d.1) by ring, mul_pow, mul_inv,
+  rw [show (-(c : ℂ)) * τ + -((d.val : ℤ) : ℂ) = (-1) * ((c : ℂ) * τ + d.val) by ring, mul_pow, mul_inv,
     ← inv_pow, inv_neg, inv_one]
 
 omit [NeZero N] in
 lemma tsum_cls_split (b : ZMod N) (F : ℤ → ℂ) (hF : Summable F) :
-    ∑' c : cls N b, F c.1 =
+    ∑' c : cls N b, F c.val =
       (if (0 : ZMod N) = b then F 0 else 0) +
         ∑' c : ℕ+, (if ((c : ℕ) : ZMod N) = b then F c else 0) +
         ∑' c : ℕ+, (if ((-((c : ℕ) : ℤ) : ℤ) : ZMod N) = b then F (-((c : ℕ) : ℤ)) else 0) := by
@@ -380,8 +380,8 @@ lemma tsum_cls_split (b : ZMod N) (F : ℤ → ℂ) (hF : Summable F) :
   have hG' : Summable G := by
     refine Summable.of_norm_bounded hF.norm fun c => ?_
     simp only [hG]; split_ifs <;> simp
-  have h1 : ∑' c : cls N b, F c.1 = ∑' c : ℤ, G c := by
-    rw [show (∑' c : cls N b, F c.1) = ∑' c : ({c : ℤ | (c : ZMod N) = b} : Set ℤ), F c from rfl,
+  have h1 : ∑' c : cls N b, F c.val = ∑' c : ℤ, G c := by
+    rw [show (∑' c : cls N b, F c.val) = ∑' c : ({c : ℤ | (c : ZMod N) = b} : Set ℤ), F c from rfl,
       tsum_subtype]
     refine tsum_congr fun c => ?_
     simp only [Set.indicator_apply, Set.mem_ofPred_eq, hG]
@@ -413,10 +413,10 @@ lemma tsum_prod_eq_tsum_antidiagonal {F G : ℕ → ℂ} {r : ℂ} (e : ℕ) (h 
   rw [tsum_fintype, Finset.sum_mul, Finset.univ_eq_attach,
     ← Finset.sum_attach ((n : ℕ)).divisorsAntidiagonal]
   refine Finset.sum_congr rfl fun x _ => ?_
-  have hx : x.1.1 * x.1.2 = n := (Nat.mem_divisorsAntidiagonal.mp x.2).1
-  have e1 : ((sigmaAntidiagonalEquivProd ⟨n, x⟩).1 : ℕ) = x.1.1 := rfl
-  have e2 : ((sigmaAntidiagonalEquivProd ⟨n, x⟩).2 : ℕ) = x.1.2 := rfl
-  rw [hh, e1, e2, mul_comm x.1.2 x.1.1, hx]
+  have hx : x.val.1 * x.val.2 = n := (Nat.mem_divisorsAntidiagonal.mp x.property).1
+  have e1 : ((sigmaAntidiagonalEquivProd ⟨n, x⟩).1 : ℕ) = x.val.1 := rfl
+  have e2 : ((sigmaAntidiagonalEquivProd ⟨n, x⟩).2 : ℕ) = x.val.2 := rfl
+  rw [hh, e1, e2, mul_comm x.val.2 x.val.1, hx]
   ring
 
 lemma tsum_tsum_eq_tsum_antidiagonal {F G : ℕ → ℂ} (hF : ∀ c, ‖F c‖ ≤ 1) (hG : ∀ m, ‖G m‖ ≤ 1)
@@ -440,7 +440,7 @@ lemma tsum_tsum_eq_tsum_antidiagonal {F G : ℕ → ℂ} (hF : ∀ c, ‖F c‖ 
 
 omit [NeZero N] in
 lemma summable_inner (hk : 3 ≤ k) (b : ZMod N) (τ : ℍ) :
-    Summable fun c : ℤ => ∑' d : cls N b, ((((c : ℂ)) * τ + d.1) ^ k)⁻¹ := by
+    Summable fun c : ℤ => ∑' d : cls N b, ((((c : ℂ)) * τ + d.val) ^ k)⁻¹ := by
   have hk' : 3 ≤ ((k : ℕ) : ℤ) := by exact_mod_cast hk
   have hfull : Summable fun p : ℤ × ℤ => ‖eisSummand (k : ℤ) ![p.1, p.2] τ‖ := by
     have := (summable_norm_eisSummand hk' τ)
@@ -448,7 +448,7 @@ lemma summable_inner (hk : 3 ≤ k) (b : ZMod N) (τ : ℍ) :
     refine this.congr fun p => ?_
     simp only [Function.comp_apply, finTwoArrowEquiv_symm_apply]
   refine Summable.of_norm_bounded hfull.prod fun c => ?_
-  have hsub : Summable fun d : cls N b => ‖((((c : ℂ)) * τ + d.1) ^ k)⁻¹‖ := by
+  have hsub : Summable fun d : cls N b => ‖((((c : ℂ)) * τ + d.val) ^ k)⁻¹‖ := by
     have := (hfull.prod_factor c)
     refine (this.subtype (fun d : ℤ => (d : ZMod N) = b)).congr fun d => ?_
     simp [eisSummand_natCast]
@@ -474,7 +474,7 @@ def Sminus (N k : ℕ) [NeZero N] (a : Fin 2 → ZMod N) (n : ℕ+) : ℂ :=
       ((x.2 : ℕ) : ℂ) ^ (k - 1)
 
 def coefFun (N k : ℕ) [NeZero N] (a : Fin 2 → ZMod N) (n : ℕ) : ℂ :=
-  if h : n = 0 then (if a 0 = 0 then ∑' d : cls N (a 1), (((d.1 : ℂ)) ^ k)⁻¹ else 0)
+  if h : n = 0 then (if a 0 = 0 then ∑' d : cls N (a 1), (((d.val : ℂ)) ^ k)⁻¹ else 0)
   else kappa N k * (Splus N k a ⟨n, Nat.pos_of_ne_zero h⟩ + (-1) ^ k * Sminus N k a ⟨n,
     Nat.pos_of_ne_zero h⟩)
 
@@ -531,35 +531,35 @@ lemma summable_divisorSum_mul_pow (hk : 1 ≤ k) (b b' : ZMod N) {r : ℂ} (hr :
 
 theorem eisensteinG_eq_expansion (hk : 3 ≤ k) (a : Fin 2 → ZMod N) (τ : ℍ) :
     EisensteinSeries.eisensteinG N k a τ =
-      (if a 0 = 0 then ∑' d : cls N (a 1), (((d.1 : ℂ)) ^ k)⁻¹ else 0) +
+      (if a 0 = 0 then ∑' d : cls N (a 1), (((d.val : ℂ)) ^ k)⁻¹ else 0) +
         ∑' n : ℕ+, kappa N k * (Splus N k a n + (-1) ^ k * Sminus N k a n) *
           Function.Periodic.qParam N τ ^ (n : ℕ) := by
   set q := Function.Periodic.qParam N τ with hq
   have hqn : ‖q‖ < 1 := norm_qParam_lt_one τ
   rw [eisensteinG_eq_tsum_tsum hk a τ,
-    tsum_cls_split (a 0) (fun c : ℤ => ∑' d : cls N (a 1), ((((c : ℂ)) * τ + d.1) ^ k)⁻¹)
+    tsum_cls_split (a 0) (fun c : ℤ => ∑' d : cls N (a 1), ((((c : ℂ)) * τ + d.val) ^ k)⁻¹)
       (summable_inner hk (a 1) τ)]
-  have hpos : ∀ c : ℕ+, (∑' d : cls N (a 1), (((((c : ℕ) : ℤ) : ℂ) * τ + d.1) ^ k)⁻¹) =
+  have hpos : ∀ c : ℕ+, (∑' d : cls N (a 1), (((((c : ℕ) : ℤ) : ℂ) * τ + d.val) ^ k)⁻¹) =
       kappa N k * ∑' m : ℕ+, ((m : ℕ) : ℂ) ^ (k - 1) *
         (ZMod.stdAddChar (a 1 * ((m : ℕ) : ZMod N)) * q ^ ((m : ℕ) * (c : ℕ))) := by
     intro c
-    have := tsum_cls_eq (show 2 ≤ k by omega) (a 1) (c : ℕ) c.2 τ
+    have := tsum_cls_eq (show 2 ≤ k by omega) (a 1) (c : ℕ) c.property τ
     simpa [kappa] using this
-  have hneg : ∀ c : ℕ+, (∑' d : cls N (a 1), ((((-((c : ℕ) : ℤ) : ℤ) : ℂ) * τ + d.1) ^ k)⁻¹) =
+  have hneg : ∀ c : ℕ+, (∑' d : cls N (a 1), ((((-((c : ℕ) : ℤ) : ℤ) : ℂ) * τ + d.val) ^ k)⁻¹) =
       (-1) ^ k * (kappa N k * ∑' m : ℕ+, ((m : ℕ) : ℂ) ^ (k - 1) *
         (ZMod.stdAddChar (-a 1 * ((m : ℕ) : ZMod N)) * q ^ ((m : ℕ) * (c : ℕ)))) := by
     intro c
     rw [tsum_cls_neg_eq (a 1) (c : ℕ) τ, tsum_cls_eq (show 2 ≤ k by
-      omega) (-a 1) (c : ℕ) c.2 τ, kappa]
+      omega) (-a 1) (c : ℕ) c.property τ, kappa]
   simp only [Int.cast_zero, zero_mul, zero_add]
-  have e0 : (if (0 : ZMod N) = a 0 then ∑' d : cls N (a 1), (((d.1 : ℂ)) ^ k)⁻¹ else 0) =
-      (if a 0 = 0 then ∑' d : cls N (a 1), (((d.1 : ℂ)) ^ k)⁻¹ else 0) := by
+  have e0 : (if (0 : ZMod N) = a 0 then ∑' d : cls N (a 1), (((d.val : ℂ)) ^ k)⁻¹ else 0) =
+      (if a 0 = 0 then ∑' d : cls N (a 1), (((d.val : ℂ)) ^ k)⁻¹ else 0) := by
     simp only [eq_comm]
   have epos : (∑' c : ℕ+, if (((c : ℕ)) : ZMod N) = a 0 then
-      ∑' d : cls N (a 1), (((((c : ℕ) : ℤ) : ℂ) * τ + d.1) ^ k)⁻¹ else 0) =
+      ∑' d : cls N (a 1), (((((c : ℕ) : ℤ) : ℂ) * τ + d.val) ^ k)⁻¹ else 0) =
       kappa N k * ∑' n : ℕ+, Splus N k a n * q ^ (n : ℕ) := by
     have h1 : ∀ c : ℕ+, (if (((c : ℕ)) : ZMod N) = a 0 then
-        ∑' d : cls N (a 1), (((((c : ℕ) : ℤ) : ℂ) * τ + d.1) ^ k)⁻¹ else 0) =
+        ∑' d : cls N (a 1), (((((c : ℕ) : ℤ) : ℂ) * τ + d.val) ^ k)⁻¹ else 0) =
         kappa N k * ((if (((c : ℕ) : ℕ) : ZMod N) = a 0 then (1 : ℂ) else 0) *
           ∑' m : ℕ+, ((m : ℕ) : ℂ) ^ (k - 1) *
             (ZMod.stdAddChar (a 1 * ((m : ℕ) : ZMod N)) * q ^ ((m : ℕ) * (c : ℕ)))) := by
@@ -574,10 +574,10 @@ theorem eisensteinG_eq_expansion (hk : 3 ≤ k) (a : Fin 2 → ZMod N) (τ : ℍ
       (G := fun m : ℕ => ZMod.stdAddChar (a 1 * ((m : ℕ) : ZMod N)))
       (fun c => by split_ifs <;> simp) (fun m => (norm_stdAddChar _).le) hqn (k - 1)
   have eneg : (∑' c : ℕ+, if ((-((c : ℕ) : ℤ) : ℤ) : ZMod N) = a 0 then
-      ∑' d : cls N (a 1), ((((-((c : ℕ) : ℤ) : ℤ) : ℂ) * τ + d.1) ^ k)⁻¹ else 0) =
+      ∑' d : cls N (a 1), ((((-((c : ℕ) : ℤ) : ℤ) : ℂ) * τ + d.val) ^ k)⁻¹ else 0) =
       (-1) ^ k * (kappa N k * ∑' n : ℕ+, Sminus N k a n * q ^ (n : ℕ)) := by
     have h1 : ∀ c : ℕ+, (if ((-((c : ℕ) : ℤ) : ℤ) : ZMod N) = a 0 then
-        ∑' d : cls N (a 1), ((((-((c : ℕ) : ℤ) : ℤ) : ℂ) * τ + d.1) ^ k)⁻¹ else 0) =
+        ∑' d : cls N (a 1), ((((-((c : ℕ) : ℤ) : ℤ) : ℂ) * τ + d.val) ^ k)⁻¹ else 0) =
         (-1) ^ k * (kappa N k * ((if (((c : ℕ) : ℕ) : ZMod N) = -a 0 then (1 : ℂ) else 0) *
           ∑' m : ℕ+, ((m : ℕ) : ℂ) ^ (k - 1) *
             (ZMod.stdAddChar (-a 1 * ((m : ℕ) : ZMod N)) * q ^ ((m : ℕ) * (c : ℕ))))) := by

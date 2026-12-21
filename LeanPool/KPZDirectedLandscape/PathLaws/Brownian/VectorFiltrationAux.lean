@@ -104,7 +104,7 @@ theorem map_gaussian_pi {ι : Type*} [Fintype ι] [DecidableEq ι] (v : ℝ≥0)
   apply Measure.ext_of_charFun (E := EuclideanSpace ℝ ι)
   funext x
   have hv : ((v : ℝ) • (1 : Matrix ι ι ℝ)).PosSemidef :=
-    Matrix.PosSemidef.one.smul v.2
+    Matrix.PosSemidef.one.smul v.val_nonneg
   rw [charFun_pi, charFun_multivariateGaussian hv]
   simp only [charFun_gaussianReal, Complex.ofReal_zero, mul_zero]
   rw [← Complex.exp_sum]
@@ -161,7 +161,7 @@ theorem scalar_hasLaw_sub {Ω : Type*} [MeasurableSpace Ω]
     HasLaw (fun ω => X t ω - X s ω) (gaussianReal 0 (t - s)) P := by
   have hv : nndist (t : ℝ) (s : ℝ) = t - s := by
     apply NNReal.eq
-    rw [coe_nndist, Real.dist_eq, abs_of_nonneg (sub_nonneg.mpr (by exact_mod_cast hst)),
+    rw [coe_nnDist, Real.dist_eq, abs_of_nonneg (sub_nonneg.mpr (by exact_mod_cast hst)),
       NNReal.coe_sub hst]
   convert! h.hasLaw_sub t s using 1
   exact congrArg (gaussianReal 0) hv.symm

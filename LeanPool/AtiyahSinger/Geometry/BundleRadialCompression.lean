@@ -41,14 +41,14 @@ variable {B F : Type*} [TopologicalSpace B]
 /-- Radial compression associated to the supplied real-valued fiber function. -/
 def bundleRadialCompression (q : TotalSpace F V → ℝ)
     (p : ℝ × TotalSpace F V) : TotalSpace F V :=
-  ⟨p.2.proj, (Real.sqrt (1 + p.1 * q p.2))⁻¹ • p.2.2⟩
+  ⟨p.2.proj, (Real.sqrt (1 + p.1 * q p.2))⁻¹ • p.2.snd⟩
 
 variable [∀ x, TopologicalSpace (V x)] [TopologicalSpace (TotalSpace F V)]
   [FiberBundle F V] [VectorBundle ℝ F V]
 
 /-- The radial formula and its inverse form one parameter-preserving open cylinder. -/
 def bundleRadialCompressionCylinder (q : TotalSpace F V → ℝ) (hq : Continuous q)
-    (hquad : ∀ (a : ℝ) (z : TotalSpace F V), q ⟨z.proj, a • z.2⟩ = a ^ 2 * q z) :
+    (hquad : ∀ (a : ℝ) (z : TotalSpace F V), q ⟨z.proj, a • z.snd⟩ = a ^ 2 * q z) :
     OpenPartialHomeomorph (ℝ × TotalSpace F V) (ℝ × TotalSpace F V) := by
   let R := bundleRadialCompression q
   let D (p : ℝ × TotalSpace F V) : ℝ := 1 + p.1 * q p.2
@@ -58,7 +58,7 @@ def bundleRadialCompressionCylinder (q : TotalSpace F V → ℝ) (hq : Continuou
       1 - p.1 * q (R p) = (D p)⁻¹ ∧ R (-p.1, R p) = p.2 := by
     have hs : 0 < Real.sqrt (D p) := Real.sqrt_pos.mpr hp
     have hqR : q (R p) = (D p)⁻¹ * q p.2 := by
-      rw [show R p = ⟨p.2.proj, (Real.sqrt (D p))⁻¹ • p.2.2⟩ from rfl, hquad]
+      rw [show R p = ⟨p.2.proj, (Real.sqrt (D p))⁻¹ • p.2.snd⟩ from rfl, hquad]
       rw [inv_pow, Real.sq_sqrt hp.le]
     have hden : 1 - p.1 * q (R p) = (D p)⁻¹ := by
       rw [hqR]
@@ -70,7 +70,7 @@ def bundleRadialCompressionCylinder (q : TotalSpace F V → ℝ) (hq : Continuou
       simpa only [neg_mul, sub_eq_add_neg] using hden
     change (⟨p.2.proj,
       (Real.sqrt (1 + -p.1 * q (R p)))⁻¹ •
-        ((Real.sqrt (D p))⁻¹ • p.2.2)⟩ : TotalSpace F V) = p.2
+        ((Real.sqrt (D p))⁻¹ • p.2.snd)⟩ : TotalSpace F V) = p.2
     rw [hden', Real.sqrt_inv, inv_inv, smul_inv_smul₀ hs.ne']
   -- Continuity is checked in the same bundle frame; scalar multiplication is fiberwise.
   have hR : ContinuousOn R {p | 0 < D p} := by
@@ -88,10 +88,10 @@ def bundleRadialCompressionCylinder (q : TotalSpace F V → ℝ) (hq : Continuou
     · apply Filter.Eventually.filter_mono inf_le_left
       filter_upwards [hb.continuousAt
         (e.open_baseSet.mem_nhds (mem_baseSet_trivializationAt F V p.2.proj))] with z hz
-      change (e ⟨z.2.proj, (Real.sqrt (D z))⁻¹ • z.2.2⟩).2 =
+      change (e ⟨z.2.proj, (Real.sqrt (D z))⁻¹ • z.2.snd⟩).2 =
         (Real.sqrt (D z))⁻¹ • (e z.2).2
       simp only [← e.continuousLinearMapAt_apply_of_mem ℝ hz, map_smul]
-    · change (e ⟨p.2.proj, (Real.sqrt (D p))⁻¹ • p.2.2⟩).2 =
+    · change (e ⟨p.2.proj, (Real.sqrt (D p))⁻¹ • p.2.snd⟩).2 =
         (Real.sqrt (D p))⁻¹ • (e p.2).2
       simp only [← e.continuousLinearMapAt_apply_of_mem ℝ
         (mem_baseSet_trivializationAt F V p.2.proj), map_smul]
@@ -163,10 +163,10 @@ theorem contMDiffOn_bundleRadialCompression (q : TotalSpace F V → ℝ)
   · apply Filter.Eventually.filter_mono inf_le_left
     filter_upwards [hb.continuous.continuousAt
       (e.open_baseSet.mem_nhds (mem_baseSet_trivializationAt F V p.2.proj))] with z hz
-    change (e ⟨z.2.proj, (Real.sqrt (D z))⁻¹ • z.2.2⟩).2 =
+    change (e ⟨z.2.proj, (Real.sqrt (D z))⁻¹ • z.2.snd⟩).2 =
       (Real.sqrt (D z))⁻¹ • (e z.2).2
     simp only [← e.continuousLinearMapAt_apply_of_mem ℝ hz, map_smul]
-  · change (e ⟨p.2.proj, (Real.sqrt (D p))⁻¹ • p.2.2⟩).2 =
+  · change (e ⟨p.2.proj, (Real.sqrt (D p))⁻¹ • p.2.snd⟩).2 =
       (Real.sqrt (D p))⁻¹ • (e p.2).2
     simp only [← e.continuousLinearMapAt_apply_of_mem ℝ
       (mem_baseSet_trivializationAt F V p.2.proj), map_smul]

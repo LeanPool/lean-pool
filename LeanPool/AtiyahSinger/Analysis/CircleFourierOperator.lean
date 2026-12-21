@@ -56,7 +56,7 @@ abbrev CircleFourierL2 : Type :=
 
 /-- Orthogonal projection onto the modes with nonnegative integer frequency. -/
 def circleNonnegativeFourierProjection : CircleFourierL2 →L[ℂ] CircleFourierL2 :=
-  let e := (fourierBasis (T := 2 * Real.pi)).repr.toContinuousLinearEquiv
+  let e := (AddCircle.fourierBasis (T := 2 * Real.pi)).repr.toContinuousLinearEquiv
   let cutoff : ℓ²(ℤ, ℂ) →L[ℂ] ℓ²(ℤ, ℂ) :=
     lp.mapCLM 2 (fun n : ℤ ↦ if 0 ≤ n then ContinuousLinearMap.id ℂ ℂ else 0)
       (K := 1) zero_le_one (by
@@ -68,7 +68,7 @@ def circleNonnegativeFourierProjection : CircleFourierL2 →L[ℂ] CircleFourier
 def circleFourierModeMultiplication : CircleFourierL2 →L[ℂ] CircleFourierL2 :=
   (ContinuousLinearMap.mul ℂ ℂ).holderL
     (@AddCircle.haarAddCircle (2 * Real.pi) circlePeriodPositive) ∞ 2 2
-    (fourierLp (T := 2 * Real.pi) ∞ 1)
+    (AddCircle.fourierLp (T := 2 * Real.pi) ∞ 1)
 
 /-- ASI's circle operator shifts the nonnegative modes and keeps the negative modes fixed. -/
 def circleFourierIndexOperator : CircleFourierL2 →L[ℂ] CircleFourierL2 :=
@@ -77,10 +77,10 @@ def circleFourierIndexOperator : CircleFourierL2 →L[ℂ] CircleFourierL2 :=
 
 /-- The nonnegative-frequency projection has the specified original Fourier coefficients. -/
 theorem circleNonnegativeFourierProjection_fourierCoeff (f : CircleFourierL2) (n : ℤ) :
-    fourierCoeff (circleNonnegativeFourierProjection f) n =
-      if 0 ≤ n then fourierCoeff f n else 0 := by
+    AddCircle.fourierCoeff (circleNonnegativeFourierProjection f) n =
+      if 0 ≤ n then AddCircle.fourierCoeff f n else 0 := by
   -- Use the original Fourier isometry and its exact identity-or-zero coefficient map.
-  rw [← fourierBasis_repr, ← fourierBasis_repr]
+  rw [← AddCircle.fourierBasis_repr, ← fourierBasis_repr]
   change ((fourierBasis (T := 2 * Real.pi)).repr
     ((fourierBasis (T := 2 * Real.pi)).repr.symm
       ((lp.mapCLM 2 (fun n : ℤ ↦ if 0 ≤ n then ContinuousLinearMap.id ℂ ℂ else 0)
@@ -93,20 +93,20 @@ theorem circleNonnegativeFourierProjection_fourierCoeff (f : CircleFourierL2) (n
 
 /-- The original ASI operator has the displayed action on every Fourier basis vector. -/
 theorem circleFourierIndexOperator_fourierLp (n : ℤ) :
-    circleFourierIndexOperator (fourierLp (T := 2 * Real.pi) 2 n) =
-      if 0 ≤ n then fourierLp (T := 2 * Real.pi) 2 (n + 1)
-      else fourierLp (T := 2 * Real.pi) 2 n := by
+    circleFourierIndexOperator (AddCircle.fourierLp (T := 2 * Real.pi) 2 n) =
+      if 0 ≤ n then AddCircle.fourierLp (T := 2 * Real.pi) 2 (n + 1)
+      else AddCircle.fourierLp (T := 2 * Real.pi) 2 n := by
   -- The coefficient isometry detects the original Fourier modes and their cutoff.
-  have hcoeff (j k : ℤ) : fourierCoeff (fourierLp (T := 2 * Real.pi) 2 j) k =
+  have hcoeff (j k : ℤ) : AddCircle.fourierCoeff (AddCircle.fourierLp (T := 2 * Real.pi) 2 j) k =
       if k = j then 1 else 0 := by
-    rw [fourierCoeff_congr_ae (coeFn_fourierLp 2 j), fourierCoeff_fourier]
+    rw [AddCircle.fourierCoeff_congr_ae (AddCircle.coeFn_fourierLp 2 j), fourierCoeff_fourier]
     simp [Pi.single_apply]
-  have hproj : circleNonnegativeFourierProjection (fourierLp (T := 2 * Real.pi) 2 n) =
-      if 0 ≤ n then fourierLp (T := 2 * Real.pi) 2 n else 0 := by
-    apply (fourierBasis (T := 2 * Real.pi)).repr.injective
+  have hproj : circleNonnegativeFourierProjection (AddCircle.fourierLp (T := 2 * Real.pi) 2 n) =
+      if 0 ≤ n then AddCircle.fourierLp (T := 2 * Real.pi) 2 n else 0 := by
+    apply (AddCircle.fourierBasis (T := 2 * Real.pi)).repr.injective
     apply lp.ext
     funext k
-    simp only [fourierBasis_repr]
+    simp only [AddCircle.fourierBasis_repr]
     rw [circleNonnegativeFourierProjection_fourierCoeff]
     by_cases hn : 0 ≤ n
     · rw [ite_eq_left hn]
@@ -124,23 +124,23 @@ theorem circleFourierIndexOperator_fourierLp (n : ℤ) :
         simp only [hn, ite_false]
       · simp only [hk, ite_false, ite_self]
   -- The actual Hölder extension multiplies these modes almost everywhere.
-  have hmul : circleFourierModeMultiplication (fourierLp (T := 2 * Real.pi) 2 n) =
-      fourierLp (T := 2 * Real.pi) 2 (n + 1) := by
+  have hmul : circleFourierModeMultiplication (AddCircle.fourierLp (T := 2 * Real.pi) 2 n) =
+      AddCircle.fourierLp (T := 2 * Real.pi) 2 (n + 1) := by
     apply Lp.ext
     have hh := ContinuousLinearMap.coeFn_holder (ContinuousLinearMap.mul ℂ ℂ)
-      (fourierLp (T := 2 * Real.pi) ∞ 1) (fourierLp (T := 2 * Real.pi) 2 n) (r := 2)
-    filter_upwards [hh, coeFn_fourierLp (T := 2 * Real.pi) ∞ 1,
-      coeFn_fourierLp (T := 2 * Real.pi) 2 n,
-      coeFn_fourierLp (T := 2 * Real.pi) 2 (n + 1)] with x hx h1 hn hnext
+      (AddCircle.fourierLp (T := 2 * Real.pi) ∞ 1) (AddCircle.fourierLp (T := 2 * Real.pi) 2 n) (r := 2)
+    filter_upwards [hh, AddCircle.coeFn_fourierLp (T := 2 * Real.pi) ∞ 1,
+      AddCircle.coeFn_fourierLp (T := 2 * Real.pi) 2 n,
+      AddCircle.coeFn_fourierLp (T := 2 * Real.pi) 2 (n + 1)] with x hx h1 hn hnext
     refine hx.trans ?_
-    change (fourierLp (T := 2 * Real.pi) ∞ 1 x) * (fourierLp (T := 2 * Real.pi) 2 n x) = _
+    change (AddCircle.fourierLp (T := 2 * Real.pi) ∞ 1 x) * (AddCircle.fourierLp (T := 2 * Real.pi) 2 n x) = _
     rw [h1, hn, hnext]
-    rw [← fourier_add, add_comm 1 n]
+    rw [← AddCircle.fourier_add, add_comm 1 n]
   -- Substitute the same projection and multiplication into the specified ASI operator.
   change circleFourierModeMultiplication
-      (circleNonnegativeFourierProjection (fourierLp (T := 2 * Real.pi) 2 n)) +
-    (fourierLp (T := 2 * Real.pi) 2 n -
-      circleNonnegativeFourierProjection (fourierLp (T := 2 * Real.pi) 2 n)) = _
+      (circleNonnegativeFourierProjection (AddCircle.fourierLp (T := 2 * Real.pi) 2 n)) +
+    (AddCircle.fourierLp (T := 2 * Real.pi) 2 n -
+      circleNonnegativeFourierProjection (AddCircle.fourierLp (T := 2 * Real.pi) 2 n)) = _
   rw [hproj]
   by_cases hn : 0 ≤ n
   · simp only [ite_eq_left hn, hmul, sub_self, add_zero]
@@ -148,33 +148,33 @@ theorem circleFourierIndexOperator_fourierLp (n : ℤ) :
 
 /-- On arbitrary L² inputs, the operator inserts a zero constant Fourier coefficient. -/
 theorem circleFourierIndexOperator_fourierCoeff (f : CircleFourierL2) (n : ℤ) :
-    fourierCoeff (circleFourierIndexOperator f) n =
-      if n < 0 then fourierCoeff f n
-      else if n = 0 then 0 else fourierCoeff f (n - 1) := by
+    AddCircle.fourierCoeff (circleFourierIndexOperator f) n =
+      if n < 0 then AddCircle.fourierCoeff f n
+      else if n = 0 then 0 else AddCircle.fourierCoeff f (n - 1) := by
   -- Multiplication by the first character shifts the integral coefficient by one.
   have multiplication_coeff (f : CircleFourierL2) (n : ℤ) :
-      fourierCoeff (circleFourierModeMultiplication f) n = fourierCoeff f (n - 1) := by
+      AddCircle.fourierCoeff (circleFourierModeMultiplication f) n = AddCircle.fourierCoeff f (n - 1) := by
     have hmul : (circleFourierModeMultiplication f : AddCircle (2 * Real.pi) → ℂ) =ᵐ[
-        AddCircle.haarAddCircle] fun x ↦ fourier (T := 2 * Real.pi) 1 x * f x := by
+        AddCircle.haarAddCircle] fun x ↦ AddCircle.fourier (T := 2 * Real.pi) 1 x * f x := by
       have hh := ContinuousLinearMap.coeFn_holder (ContinuousLinearMap.mul ℂ ℂ)
-        (fourierLp (T := 2 * Real.pi) ∞ 1) f (r := 2)
-      filter_upwards [hh, coeFn_fourierLp (T := 2 * Real.pi) ∞ 1] with x hx hchar
+        (AddCircle.fourierLp (T := 2 * Real.pi) ∞ 1) f (r := 2)
+      filter_upwards [hh, AddCircle.coeFn_fourierLp (T := 2 * Real.pi) ∞ 1] with x hx hchar
       exact hx.trans (congrArg (· * f x) hchar)
     rw [fourierCoeff]
-    trans ∫ x : AddCircle (2 * Real.pi), fourier (-(n - 1)) x • f x
+    trans ∫ x : AddCircle (2 * Real.pi), AddCircle.fourier (-(n - 1)) x • f x
         ∂AddCircle.haarAddCircle
     · apply integral_congr_ae
       filter_upwards [hmul] with x hx
-      rw [hx, smul_eq_mul, smul_eq_mul, ← mul_assoc, ← fourier_add]
+      rw [hx, smul_eq_mul, smul_eq_mul, ← mul_assoc, ← AddCircle.fourier_add]
       have hfreq : -n + 1 = -(n - 1) := by omega
       rw [hfreq]
     · rfl
   -- Fourier coordinates are linear on the original L² space, independently of representatives.
-  have hlinear (g h k : CircleFourierL2) : fourierCoeff (g + (h - k)) n =
-      fourierCoeff g n + (fourierCoeff h n - fourierCoeff k n) := by
-    simp only [← fourierBasis_repr, map_add, map_sub, lp.coeFn_add, lp.coeFn_sub,
+  have hlinear (g h k : CircleFourierL2) : AddCircle.fourierCoeff (g + (h - k)) n =
+      AddCircle.fourierCoeff g n + (AddCircle.fourierCoeff h n - AddCircle.fourierCoeff k n) := by
+    simp only [← AddCircle.fourierBasis_repr, map_add, map_sub, FunLike.coe_add, FunLike.coe_sub,
       Pi.add_apply, Pi.sub_apply]
-  change fourierCoeff (circleFourierModeMultiplication (circleNonnegativeFourierProjection f) +
+  change AddCircle.fourierCoeff (circleFourierModeMultiplication (circleNonnegativeFourierProjection f) +
     (f - circleNonnegativeFourierProjection f)) n = _
   rw [hlinear, multiplication_coeff, circleNonnegativeFourierProjection_fourierCoeff,
     circleNonnegativeFourierProjection_fourierCoeff]

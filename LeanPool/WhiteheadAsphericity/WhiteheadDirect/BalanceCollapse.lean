@@ -127,7 +127,7 @@ theorem injective_of_coordinates (s : I → FreeGroup U)
     rw [MonoidHom.comp_apply,chain_of,weight_of]
     change Multiplicative.ofAdd (f (Finsupp.single x 1)) = _
     simp [f]
-  have he : f.comp (boundary ℤ s) = Finsupp.lapply j := by
+  have he : f.comp (boundary ℤ s) = FunLike.evalLinearMap j := by
     apply Finsupp.lhom_ext
     intro i x
     have hi : f (chain ℤ (s i)).toAdd = if i = j then 1 else 0 :=

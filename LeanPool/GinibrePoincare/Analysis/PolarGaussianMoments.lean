@@ -71,7 +71,7 @@ theorem mixedMonomial_polar (a b : ℕ) (r θ : ℝ) :
     congr 1
     simp]
   unfold angularMode
-  rw [← Complex.exp_nat_mul, ← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul, ← Complex.exp_natCast_mul]
   calc
     _ = (r ^ (a + b) : ℂ) *
         (Complex.exp ((a : ℂ) * (θ * Complex.I)) *

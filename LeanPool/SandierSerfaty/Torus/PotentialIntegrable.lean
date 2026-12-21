@@ -169,7 +169,7 @@ theorem IsTorusPotential.integrableOn_torusDomain {Γ : Submodule ℤ ℂ} [Disc
     (hP.locallyIntegrable.integrableOn_isCompact hbd.isCompact_closure).mono_set subset_closure
   have hper : ∀ (g : Γ) (x : ℂ), h (g +ᵥ x) = h x := fun g x => by
     have : g +ᵥ x = (g : ℂ) + x := rfl
-    rw [this, add_comm]; exact hP.1 g g.2 x
+    rw [this, add_comm]; exact hP.1 g g.property x
   exact (hfdD.integrableOn_iff (torusDomain_spec Γ).1 hper).1 hDint
 
 end SandierSerfaty

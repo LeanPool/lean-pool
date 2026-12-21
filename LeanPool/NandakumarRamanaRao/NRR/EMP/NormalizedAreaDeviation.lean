@@ -60,15 +60,15 @@ noncomputable def normalizedAreaDeviation
     (K : Geometry.ConvexBody Plane) (s : Fin n → Plane)
     (hn : 0 < n) (hs : Function.Injective s)
     (w : EMP.NormalizedWeightSpace n) : EMP.NormalizedWeightSpace n :=
-  ⟨EMP.areaDeviation K s w.1,
-    EMP.sum_areaDeviation_eq_zero K s w.1 hn hs⟩
+  ⟨EMP.areaDeviation K s w.val,
+    EMP.sum_areaDeviation_eq_zero K s w.val hn hs⟩
 
 @[simp] theorem normalizedAreaDeviation_coe
     (K : Geometry.ConvexBody Plane) (s : Fin n → Plane)
     (hn : 0 < n) (hs : Function.Injective s)
     (w : EMP.NormalizedWeightSpace n) :
     ((EMP.normalizedAreaDeviation K s hn hs w : EMP.NormalizedWeightSpace n) : Fin n → ℝ) =
-      EMP.areaDeviation K s w.1 :=
+      EMP.areaDeviation K s w.val :=
   rfl
 
 /-- The normalized deviation map is continuous. -/
@@ -77,7 +77,7 @@ theorem continuous_normalizedAreaDeviation
     (hn : 0 < n) (hs : Function.Injective s) :
     Continuous (EMP.normalizedAreaDeviation K s hn hs) := by
   exact Continuous.subtype_mk
-    ((EMP.continuous_areaDeviation_weights K s hs).comp continuous_subtype_val) _
+    ((EMP.continuous_areaDeviation_weights K s hs).comp continuous_subtypeVal) _
 
 /-- A zero of the normalized deviation map is exactly a normalized equal-area weight. -/
 theorem normalizedAreaDeviation_eq_zero_iff
@@ -85,7 +85,7 @@ theorem normalizedAreaDeviation_eq_zero_iff
     (hn : 0 < n) (hs : Function.Injective s)
     (w : EMP.NormalizedWeightSpace n) :
     ((EMP.normalizedAreaDeviation K s hn hs w : EMP.NormalizedWeightSpace n) : Fin n → ℝ) = 0 ↔
-      EMP.IsEqualAreaWeight K s w.1 := by
+      EMP.IsEqualAreaWeight K s w.val := by
   rw [EMP.normalizedAreaDeviation_coe]
   constructor
   · intro h i
@@ -105,7 +105,7 @@ theorem exists_equalArea_weights_of_normalizedDeviation_zero
       ((EMP.normalizedAreaDeviation K s hn hs w : EMP.NormalizedWeightSpace n) : Fin n → ℝ) = 0) :
     ∃ w : Fin n → ℝ, EMP.IsEqualAreaWeight K s w := by
   obtain ⟨w, hw⟩ := hzero
-  exact ⟨w.1, (EMP.normalizedAreaDeviation_eq_zero_iff K s hn hs w).mp hw⟩
+  exact ⟨w.val, (EMP.normalizedAreaDeviation_eq_zero_iff K s hn hs w).mp hw⟩
 
 end EMP
 

@@ -72,7 +72,7 @@ theorem tus_m0 {m : ℕ} (hm : 2000000000 ≤ m) :
     have hsq : √A ≤ 44722 := by
       rw [Real.sqrt_le_left (by norm_num)]; norm_num [hA]
     have : (2.7 : ℝ) ^ 16 ≤ Real.exp 16 := by
-      have e1 : Real.exp 16 = Real.exp 1 ^ 16 := by rw [← Real.exp_nat_mul]; norm_num
+      have e1 : Real.exp 16 = Real.exp 1 ^ 16 := by rw [← Real.exp_natCast_mul]; norm_num
       rw [e1]
       have := Real.exp_one_gt_d9
       gcongr

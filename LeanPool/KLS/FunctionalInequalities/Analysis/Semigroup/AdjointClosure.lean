@@ -71,7 +71,7 @@ theorem exists_mem_domain_apply_eq_of_tendsto {S : H₀ →ₗ.[ℝ] H₁} (hS :
   obtain ⟨y, hy1, hy2⟩ := S.mem_graph_iff.mp hgraph
   have hy1' : (y : H₀) = a := hy1
   have hy2' : S y = b := hy2
-  have hmem : a ∈ S.domain := by rw [← hy1']; exact y.2
+  have hmem : a ∈ S.domain := by rw [← hy1']; exact y.property
   refine ⟨hmem, ?_⟩
   rw [show (⟨a, hmem⟩ : S.domain) = y from Subtype.ext hy1'.symm]
   exact hy2'

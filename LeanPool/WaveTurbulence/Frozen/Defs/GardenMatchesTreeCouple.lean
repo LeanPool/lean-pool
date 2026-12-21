@@ -41,8 +41,8 @@ def Garden.MatchesTreeCouple (G : Garden 1) (R : RawCpl) : Prop :=
   let s : Fin 2 := if G.sig 0 = 1 then 0 else 1
   R.tree s = G.tree 0 ∧ R.tree (1 - s) = .leaf ∧
     ∀ ℓ : GLeaf G.tree,
-      let z : Fin 2 × Path := (s, ℓ.1.2)
-      let y : Fin 2 × Path := if G.IsLone ℓ then (1 - s, []) else (s, (G.pair ℓ).1.2)
+      let z : Fin 2 × Path := (s, ℓ.val.2)
+      let y : Fin 2 × Path := if G.IsLone ℓ then (1 - s, []) else (s, (G.pair ℓ).val.2)
       (z, y) ∈ symmPairs R.2
 
 end WaveTurbulence

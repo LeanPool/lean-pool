@@ -37,7 +37,7 @@ theorem rooted_rows_detect (B : Basis J F K) (root : F →+* K) (w : ι → K) (
     change (∑ i ∈ s, root (B.coord j (w i))) = 0 at h'
     rw [← map_sum, ← map_sum, ← map_zero root] at h'
     have hc := root.injective h'
-    simpa only [Basis.coord_apply, map_zero, Finsupp.zero_apply] using hc
+    simpa only [Basis.coord_apply, map_zero, zero_apply] using hc
 
 /-- In a square-times-residue decomposition each derived row is a high root times
 a coefficient depending only on its low residue, not on the large exponents. -/

@@ -221,7 +221,7 @@ theorem card_le_abs_walkPosition_div_le {m : ℕ} (hm : 1 ≤ m) {r : ℝ} (hr :
       calc (Real.exp θ + Real.exp (-θ)) ^ m ≤ (2 * Real.exp (θ ^ 2 / 2)) ^ m :=
             pow_le_pow_left₀ (by positivity) h1 m
         _ = 2 ^ m * Real.exp (r ^ 2 / (2 * m)) := by
-            rw [mul_pow, ← Real.exp_nat_mul, h2]
+            rw [mul_pow, ← Real.exp_natCast_mul, h2]
     have hall := hcard.trans hcosh
     rw [div_le_iff₀ h2m]
     have hexp : Real.exp (-(r ^ 2) / (2 * m)) * 2 ^ m * Real.exp (r ^ 2 / m) =

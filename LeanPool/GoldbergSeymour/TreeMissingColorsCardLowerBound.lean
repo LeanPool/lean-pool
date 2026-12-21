@@ -152,36 +152,36 @@ private theorem helper_hinj_211.{u_1, u_2} :
       extraMem domain color p q hpq
   let _ := Fintype.ofFinite V
   rcases p with p | p <;> rcases q with q | q
-  · have hu : p.1 = q.1 := by
+  · have hu : p.val = q.val := by
       by_contra hn
-      have hd := hdisj p.2 q.2 hn
-      have hpq' : firstColor p.1 p.2 = firstColor q.1 q.2 := by simpa [color] using hpq
-      exact (Finset.disjoint_left.mp hd) (firstMem p.1 p.2)
-        (by simpa only [hpq'] using firstMem q.1 q.2)
+      have hd := hdisj p.property q.property hn
+      have hpq' : firstColor p.val p.property = firstColor q.val q.property := by simpa [color] using hpq
+      exact (Finset.disjoint_left.mp hd) (firstMem p.val p.property)
+        (by simpa only [hpq'] using firstMem q.val q.property)
     cases Subtype.ext hu
     rfl
-  · have hu : p.1 = q.1 := by
+  · have hu : p.val = q.val := by
       by_contra hn
-      have hd := hdisj p.2 (hDsub q.2) hn
-      have hpq' : firstColor p.1 p.2 = extraColor q.1 q.2 := by simpa [color] using hpq
-      exact (Finset.disjoint_left.mp hd) (firstMem p.1 p.2)
-        (by simpa only [hpq'] using (Finset.mem_erase.mp (extraMem q.1 q.2)).2)
-    have he := Finset.mem_erase.mp (extraMem q.1 q.2)
+      have hd := hdisj p.property (hDsub q.property) hn
+      have hpq' : firstColor p.val p.property = extraColor q.val q.property := by simpa [color] using hpq
+      exact (Finset.disjoint_left.mp hd) (firstMem p.val p.property)
+        (by simpa only [hpq'] using (Finset.mem_erase.mp (extraMem q.val q.property)).2)
+    have he := Finset.mem_erase.mp (extraMem q.val q.property)
     exact False.elim (he.1 (by simpa [color, hu] using hpq.symm))
-  · have hu : p.1 = q.1 := by
+  · have hu : p.val = q.val := by
       by_contra hn
-      have hd := hdisj (hDsub p.2) q.2 hn
-      have hpq' : extraColor p.1 p.2 = firstColor q.1 q.2 := by simpa [color] using hpq
-      exact (Finset.disjoint_left.mp hd) (Finset.mem_erase.mp (extraMem p.1 p.2)).2
-        (by simpa only [hpq'] using firstMem q.1 q.2)
-    have he := Finset.mem_erase.mp (extraMem p.1 p.2)
+      have hd := hdisj (hDsub p.property) q.property hn
+      have hpq' : extraColor p.val p.property = firstColor q.val q.property := by simpa [color] using hpq
+      exact (Finset.disjoint_left.mp hd) (Finset.mem_erase.mp (extraMem p.val p.property)).2
+        (by simpa only [hpq'] using firstMem q.val q.property)
+    have he := Finset.mem_erase.mp (extraMem p.val p.property)
     exact False.elim (he.1 (by simpa [color, hu] using hpq))
-  · have hu : p.1 = q.1 := by
+  · have hu : p.val = q.val := by
       by_contra hn
-      have hd := hdisj (hDsub p.2) (hDsub q.2) hn
-      have hpq' : extraColor p.1 p.2 = extraColor q.1 q.2 := by simpa [color] using hpq
-      exact (Finset.disjoint_left.mp hd) (Finset.mem_erase.mp (extraMem p.1 p.2)).2
-        (by simpa only [hpq'] using (Finset.mem_erase.mp (extraMem q.1 q.2)).2)
+      have hd := hdisj (hDsub p.property) (hDsub q.property) hn
+      have hpq' : extraColor p.val p.property = extraColor q.val q.property := by simpa [color] using hpq
+      exact (Finset.disjoint_left.mp hd) (Finset.mem_erase.mp (extraMem p.val p.property)).2
+        (by simpa only [hpq'] using (Finset.mem_erase.mp (extraMem q.val q.property)).2)
     cases Subtype.ext hu
     rfl
 
@@ -258,15 +258,15 @@ theorem TreeMissingColorsCardLowerBound {V E : Type*}
     exact Classical.choose_spec (hsecond v hv)
   let domain := Sum {v : V // v ∈ X} {v : V // v ∈ D}
   let color : domain → Fin k := fun p => match p with
-    | Sum.inl v => firstColor v.1 v.2
-    | Sum.inr v => extraColor v.1 v.2
+    | Sum.inl v => firstColor v.val v.property
+    | Sum.inr v => extraColor v.val v.property
   have hmap : ∀ p : domain, color p ∈ TreeMissingColors phi T := by
     intro p
     rcases p with p | p
     · apply Finset.mem_biUnion.mpr
-      exact ⟨p.1, p.2, firstMem p.1 p.2⟩
+      exact ⟨p.val, p.property, firstMem p.val p.property⟩
     · apply Finset.mem_biUnion.mpr
-      exact ⟨p.1, hDsub p.2, (Finset.mem_erase.mp (extraMem p.1 p.2)).2⟩
+      exact ⟨p.val, hDsub p.property, (Finset.mem_erase.mp (extraMem p.val p.property)).2⟩
   have hinj := @helper_hinj_211 (@V) (@E) inferInstance inferInstance (@G) (@k) (@e0) (@phi) (@T)
       (@hDsub) (@hdisj) (@hnonempty) (@firstMem) (@hsecond) (@extraMem)
   let A : Finset domain :=

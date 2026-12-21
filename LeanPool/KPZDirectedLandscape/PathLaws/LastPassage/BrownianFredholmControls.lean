@@ -139,7 +139,7 @@ theorem summable_fredholm_hadamard (C : ℝ) (hC : 0 ≤ C) :
         _ ≤ (Real.exp (n : ℝ)⁻¹)^n := by
           apply pow_le_pow_left₀ (by positivity)
           simpa [add_comm] using Real.add_one_le_exp (n : ℝ)⁻¹
-        _ = _ := by rw [← Real.exp_nat_mul, mul_inv_cancel₀ hn0.ne']
+        _ = _ := by rw [← Real.exp_natCast_mul, mul_inv_cancel₀ hn0.ne']
     have he' : (n + 1 : ℝ)^n ≤ Real.exp 1 * (n : ℝ)^n := by
       calc
         _ = (1 + (n : ℝ)⁻¹)^n * (n : ℝ)^n := by
@@ -151,7 +151,7 @@ theorem summable_fredholm_hadamard (C : ℝ) (hC : 0 ≤ C) :
       rw [← pow_mul, mul_comm n 2, pow_mul, Real.sq_sqrt (by positivity)]
     have hright : (Real.exp (1 / 2) * (Real.sqrt n)^n)^2 =
         Real.exp 1 * (n : ℝ)^n := by
-      rw [mul_pow, ← Real.exp_nat_mul, ← pow_mul, mul_comm n 2, pow_mul,
+      rw [mul_pow, ← Real.exp_natCast_mul, ← pow_mul, mul_comm n 2, pow_mul,
         Real.sq_sqrt (by positivity)]
       norm_num
     apply le_of_not_gt

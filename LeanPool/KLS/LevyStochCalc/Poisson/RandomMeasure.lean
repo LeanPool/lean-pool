@@ -225,21 +225,21 @@ theorem PoissonRandomMeasure.exists_of_sigmaFinite
     exact ENNReal.ofReal_ne_top
   -- the cells of positive intensity, with their normalised intensities
   let ι := {q : ℕ × ℕ // Λ (A q) ≠ 0}
-  let r : ι → ℝ≥0 := fun p => (Λ (A p.1)).toNNReal
-  let ρ : ι → Measure (ℝ × E) := fun p => (Λ (A p.1))⁻¹ • Λ.restrict (A p.1)
+  let r : ι → ℝ≥0 := fun p => (Λ (A p.val)).toNNReal
+  let ρ : ι → Measure (ℝ × E) := fun p => (Λ (A p.val))⁻¹ • Λ.restrict (A p.val)
   have : ∀ p, IsProbabilityMeasure (ρ p) := fun p => ⟨by
-    change ((Λ (A p.1))⁻¹ • Λ.restrict (A p.1)) Set.univ = 1
+    change ((Λ (A p.val))⁻¹ • Λ.restrict (A p.val)) Set.univ = 1
     rw [smul_apply, Measure.restrict_apply MeasurableSet.univ, Set.univ_inter,
-      smul_eq_mul, ENNReal.inv_mul_cancel p.2 (hA_fin p.1)]⟩
+      smul_eq_mul, ENNReal.inv_mul_cancel p.property (hA_fin p.val)]⟩
   -- the superposition has intensity `Λ`
-  have hcell : ∀ p : ι, (r p : ℝ≥0∞) • ρ p = Λ.restrict (A p.1) := by
+  have hcell : ∀ p : ι, (r p : ℝ≥0∞) • ρ p = Λ.restrict (A p.val) := by
     intro p
-    change ((Λ (A p.1)).toNNReal : ℝ≥0∞) • ((Λ (A p.1))⁻¹ • Λ.restrict (A p.1)) = _
-    rw [ENNReal.coe_toNNReal (hA_fin p.1), smul_smul, ENNReal.mul_inv_cancel p.2 (hA_fin p.1),
+    change ((Λ (A p.val)).toNNReal : ℝ≥0∞) • ((Λ (A p.val))⁻¹ • Λ.restrict (A p.val)) = _
+    rw [ENNReal.coe_toNNReal (hA_fin p.val), smul_smul, ENNReal.mul_inv_cancel p.property (hA_fin p.val),
       one_smul]
-  have hnull : Λ (⋃ p : ι, A p.1)ᶜ = 0 := by
-    have hsub : (⋃ p : ι, A p.1)ᶜ
-        ⊆ (Set.Ici (0 : ℝ) ×ˢ Set.univ)ᶜ ∪ ⋃ q : {q : ℕ × ℕ // Λ (A q) = 0}, A q.1 := by
+  have hnull : Λ (⋃ p : ι, A p.val)ᶜ = 0 := by
+    have hsub : (⋃ p : ι, A p.val)ᶜ
+        ⊆ (Set.Ici (0 : ℝ) ×ˢ Set.univ)ᶜ ∪ ⋃ q : {q : ℕ × ℕ // Λ (A q) = 0}, A q.val := by
       intro x hx
       by_cases hx0 : x ∈ Set.Ici (0 : ℝ) ×ˢ Set.univ
       · right
@@ -253,7 +253,7 @@ theorem PoissonRandomMeasure.exists_of_sigmaFinite
         · exact Set.mem_iUnion.2 ⟨⟨_, h0⟩, hxA⟩
         · exact absurd (Set.mem_iUnion.2 ⟨⟨_, h0⟩, hxA⟩) hx
       · exact Or.inl hx0
-    refine measure_mono_null hsub (measure_union_null ?_ (measure_iUnion_null fun q => q.2))
+    refine measure_mono_null hsub (measure_union_null ?_ (measure_iUnion_null fun q => q.property))
     rw [hΛ, referenceIntensity, Measure.restrict_prod_eq_prod_univ,
       Measure.restrict_apply (measurableSet_Ici.prod MeasurableSet.univ).compl,
       Set.compl_inter_self, measure_empty]
@@ -261,7 +261,7 @@ theorem PoissonRandomMeasure.exists_of_sigmaFinite
     unfold superIntensity
     simp_rw [hcell]
     rw [← Measure.restrict_iUnion (fun p q hpq => hA_disj (Subtype.val_injective.ne hpq))
-      fun p => hA_meas p.1]
+      fun p => hA_meas p.val]
     exact Measure.restrict_eq_self_of_ae_mem (ae_iff.2 hnull)
   -- assembly
   refine ⟨ι → PieceSpace (ℝ × E), inferInstance, superLaw r ρ, inferInstance, ⟨?_⟩⟩

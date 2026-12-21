@@ -194,7 +194,7 @@ def gluePath (S τ : ℝ) (hτ0 : 0 ≤ τ) (hτS : τ ≤ S)
       simpa only [Function.comp_def, projIcc_of_mem hτ0 ⟨hτ0,le_rfl⟩,
         projIcc_of_mem hτS ⟨le_rfl,hτS⟩] using matching_values S τ hτ0 hτS u)
       (u.val.1.continuous.comp continuous_projIcc)
-      (u.val.2.continuous.comp continuous_projIcc)).comp continuous_subtype_val⟩
+      (u.val.2.continuous.comp continuous_projIcc)).comp continuous_subtypeVal⟩
 
 theorem gluePath_norm_le (S τ : ℝ) (hτ0 : 0 ≤ τ) (hτS : τ ≤ S)
     (u : Matching (E := E) S τ hτ0 hτS) : ‖gluePath S τ hτ0 hτS u‖ ≤ ‖u‖ := by
@@ -216,12 +216,12 @@ def glueOperator (S τ : ℝ) (hτ0 : 0 ≤ τ) (hτS : τ ≤ S) :
        intro u v
        ext t
        by_cases ht : (t : ℝ) ≤ τ <;> simp only [gluePath, glue, Submodule.coe_add, Prod.fst_add,
-           ContinuousMap.add_apply, Prod.snd_add, ContinuousMap.coe_mk, ht, ↓reduceIte]
+           add_apply, Prod.snd_add, ContinuousMap.coe_mk, ht, ↓reduceIte]
      map_smul' := by
        intro c u
        ext t
        by_cases ht : (t : ℝ) ≤ τ <;> simp only [gluePath, glue, SetLike.val_smul, Prod.smul_fst,
-           ContinuousMap.coe_smul, Pi.smul_apply, Prod.smul_snd, ContinuousMap.coe_mk, ht,
+           FunLike.coe_smul, Pi.smul_apply, Prod.smul_snd, ContinuousMap.coe_mk, ht,
            ↓reduceIte, RingHom.id_apply] } :
       Matching (E := E) S τ hτ0 hτS →ₗ[ℝ] C(Icc (0 : ℝ) S,E)).mkContinuous
     1 (fun u => by
@@ -464,7 +464,7 @@ attribute [local instance] compactInterval
 /-- Elapsed time as an element of `C(Icc τ S, Icc (0 : ℝ) (S-τ))`. -/
 def elapsedTime (S τ : ℝ) : C(Icc τ S, Icc (0 : ℝ) (S-τ)) :=
   ⟨fun t => ⟨(t:ℝ)-τ, sub_nonneg.mpr t.property.1, sub_le_sub_right t.property.2 τ⟩,
-    (continuous_subtype_val.sub continuous_const).subtype_mk _⟩
+    (continuous_subtypeVal.sub continuous_const).subtype_mk _⟩
 
 /-- Shift path, given by `ContinuousMap.compCLM ℝ E (elapsedTime S τ)`. -/
 def shiftPath (S τ : ℝ) : C(Icc (0 : ℝ) (S-τ), E) →L[ℝ] C(Icc τ S,E) :=

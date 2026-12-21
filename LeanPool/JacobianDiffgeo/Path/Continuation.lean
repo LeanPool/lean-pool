@@ -253,7 +253,7 @@ theorem pathIntegral_reparam (γ : Path x y) {f : I → I} (hf : Continuous f)
     pathIntegral (γ.reparam f hf h₀ h₁) η = pathIntegral γ η := by
   obtain ⟨F, hF, hF0⟩ := exists_isPrimitiveAlong γ η
   set φ : ℝ → ℝ := fun u => (f (projIcc 0 1 zero_le_one u) : ℝ) with hφ_def
-  have hcont : Continuous φ := (continuous_subtype_val.comp hf).comp continuous_projIcc
+  have hcont : Continuous φ := (continuous_subtypeVal.comp hf).comp continuous_projIcc
   have heq : γ.extend ∘ φ = (γ.reparam f hf h₀ h₁).extend := by
     funext u
     by_cases h0 : u ≤ 0
@@ -265,7 +265,7 @@ theorem pathIntegral_reparam (γ : Path x y) {f : I → I} (hf : Continuous f)
       · have hp : projIcc (0:ℝ) 1 zero_le_one u = ⟨u, ⟨h0.le, h1⟩⟩ :=
           projIcc_of_mem zero_le_one ⟨h0.le, h1⟩
         change γ.extend (f (projIcc 0 1 zero_le_one u) : ℝ) = _
-        rw [hp, γ.extend_apply (f ⟨u, ⟨h0.le, h1⟩⟩).2,
+        rw [hp, γ.extend_apply (f ⟨u, ⟨h0.le, h1⟩⟩).property,
           (γ.reparam f hf h₀ h₁).extend_apply ⟨h0.le, h1⟩]
         rfl
       · replace h1 := not_le.mp h1

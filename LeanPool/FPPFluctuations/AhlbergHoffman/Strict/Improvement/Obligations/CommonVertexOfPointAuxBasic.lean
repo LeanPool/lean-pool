@@ -108,14 +108,14 @@ theorem vertex_norm_le (g : RoadGeometry f) {a b : ℤ × ℤ} (h : grid.Adj a b
 + 1`.
 -/
 theorem walkPoint_mem_segment (p : ParametrizedWalk) (u : ℝ) :
-    walkPoint p u ∈ segment ℝ (toPlane (p.1.1 ⌊u⌋)) (toPlane (p.1.1 (⌊u⌋ + 1))) := by
+    walkPoint p u ∈ segment ℝ (toPlane (p.val.1 ⌊u⌋)) (toPlane (p.val.1 (⌊u⌋ + 1))) := by
   refine ⟨1 - (u - ⌊u⌋), u - ⌊u⌋, ?_, ?_, by ring, rfl⟩
   · rw [Int.self_sub_floor]; linarith [Int.fract_lt_one u]
   · rw [Int.self_sub_floor]; exact Int.fract_nonneg u
 
 /-- At an integer occurrence the walk is at the corresponding vertex. -/
 theorem walkPoint_intCast (p : ParametrizedWalk) (k : ℤ) :
-    walkPoint p (k : ℝ) = toPlane (p.1.1 k) := by
+    walkPoint p (k : ℝ) = toPlane (p.val.1 k) := by
   simp [walkPoint]
 
 end AhlbergHoffman.Strict.Improvement

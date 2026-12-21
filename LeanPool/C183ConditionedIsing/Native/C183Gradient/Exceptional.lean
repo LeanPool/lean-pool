@@ -196,7 +196,7 @@ theorem original_exceptional_gradient_bound (p : Site L → I) (Q : (Site L → 
       linarith
     _ = _ := by
       rw [show -5*Real.log (L:ℝ)= -(5*Real.log (L:ℝ)) by ring,Real.exp_neg,
-        show (5:ℝ)=(5:ℕ) by norm_num,Real.exp_nat_mul,Real.exp_log l0]
+        show (5:ℝ)=(5:ℕ) by norm_num,Real.exp_natCast_mul,Real.exp_log l0]
       field_simp
 
 end C183Gradient

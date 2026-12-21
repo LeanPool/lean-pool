@@ -29,15 +29,15 @@ open CurvatureVariance FPPLattice
 /-- The midpoint of an edge (pl:3376, pl:4643: membership by midpoints). -/
 noncomputable def edgeMidpoint (e : Edge 1) : ℝ × ℝ :=
   Sym2.lift ⟨fun x y : Vertex 1 => (((x.1 + y.1 : ℤ) : ℝ) / 2, ((x.2 0 + y.2 0 : ℤ) : ℝ) / 2),
-    fun _ _ => by simp only [add_comm]⟩ e.1
+    fun _ _ => by simp only [add_comm]⟩ e.val
 
 /-- The column of an edge: the smaller first coordinate of its endpoints. -/
 def edgeColumn (e : Edge 1) : ℤ :=
-  Sym2.lift ⟨fun x y : Vertex 1 => min x.1 y.1, fun _ _ => min_comm _ _⟩ e.1
+  Sym2.lift ⟨fun x y : Vertex 1 => min x.1 y.1, fun _ _ => min_comm _ _⟩ e.val
 
 /-- A vertical edge: both endpoints in one column. -/
 def IsVerticalEdge (e : Edge 1) : Prop :=
-  Sym2.lift ⟨fun x y : Vertex 1 => x.1 = y.1, fun _ _ => propext eq_comm⟩ e.1
+  Sym2.lift ⟨fun x y : Vertex 1 => x.1 = y.1, fun _ _ => propext eq_comm⟩ e.val
 
 /-- A vertical edge on a joining column `x₁ ∈ Lℤ` (omitted in the layered field, pl:3006). -/
 def IsJoiningVertical (L : ℕ) (e : Edge 1) : Prop :=

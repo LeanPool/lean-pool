@@ -28,7 +28,7 @@ open KPZDirectedLandscape PathLaws.DL.Draft
 /-- The coordinate change from the field space's `(x, s, y, t)` (start `x` at time `s`, end `y`
 at time `t`) to the Dauvergne–Ortmann–Virág domain's `![x, y, s, t]`. -/
 @[expose] def r4upToDOV : C(R4up, DirectedLandscapeDomain) where
-  toFun p := ⟨![p.1.1, p.1.2.2.1, p.1.2.1, p.1.2.2.2], by simpa using p.2⟩
+  toFun p := ⟨![p.val.1, p.val.2.2.1, p.val.2.1, p.val.2.2.2], by simpa using p.property⟩
   continuous_toFun := by
     refine Continuous.subtype_mk (continuous_pi fun i => ?_) _
     fin_cases i

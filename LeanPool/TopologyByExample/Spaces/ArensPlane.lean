@@ -310,7 +310,7 @@ theorem hasBasis_nhds_sub (z : A) :
 
 /-- The height is continuous on a subspace. -/
 theorem continuous_y_sub : Continuous fun z : A ↦ z.val.y :=
-  continuous_y.comp continuous_subtype_val
+  continuous_y.comp continuous_subtypeVal
 
 variable (hA : IsArensSet A)
 include hA
@@ -405,8 +405,8 @@ theorem t2Space : T2Space A := by
       have hwx : w.val.x ≠ 1 / 2 := fun hwx ↦ hA.y_ne z.val z.property w.val w.property hzx hwx hy
       have hw0 : w.val.y ≠ 0 := hy ▸ h0
       have hr : 0 < |z.val.x - w.val.x| / 2 := half_pos (abs_pos.2 (sub_ne_zero.2 hx))
-      refine ⟨_, _, (isOpen_basic z.val hr).preimage continuous_subtype_val,
-        (isOpen_basic w.val hr).preimage continuous_subtype_val, mem_basic_self z.val hr,
+      refine ⟨_, _, (isOpen_basic z.val hr).preimage continuous_subtypeVal,
+        (isOpen_basic w.val hr).preimage continuous_subtypeVal, mem_basic_self z.val hr,
         mem_basic_self w.val hr, disjoint_left.2 fun q hq hq' ↦ ?_⟩
       rw [mem_preimage, basic_ord h0 hzx] at hq
       rw [mem_preimage, basic_ord hw0 hwx] at hq'
@@ -469,7 +469,7 @@ theorem totallyDisconnectedSpace (hc : A.Countable) : TotallyDisconnectedSpace A
       hA.y_ne z.val z.property q.val q.property hzx hqx (hyt q hq).symm
     have hcont : ContinuousOn (fun q : A ↦ q.val.x) t := fun q hq ↦
       ((continuousAt_x (by rw [hyt q hq]; exact h0) (htx q hq)).comp
-        continuous_subtype_val.continuousAt).continuousWithinAt
+        continuous_subtypeVal.continuousAt).continuousWithinAt
     have hsub : (fun q : A ↦ q.val.x) '' t ⊆ x '' A := by
       rintro _ ⟨q, -, rfl⟩
       exact ⟨q.val, q.property, rfl⟩
@@ -840,7 +840,7 @@ theorem semiregularSpace : SemiregularSpace A := by
   refine ⟨interior (closure (Subtype.val ⁻¹' basic z.val (ε / 2))),
     isRegularOpen_interior_closure _, ?_, ?_⟩
   · exact ((isOpen_basic z.val (half_pos hε)).preimage
-      continuous_subtype_val).subset_interior_closure (mem_basic_self z.val (half_pos hε))
+      continuous_subtypeVal).subset_interior_closure (mem_basic_self z.val (half_pos hε))
   · exact (hA.interior_closure_basic_subset z hε h8 hord).trans
       ((preimage_mono (basic_mono _ hεε₀)).trans hsub)
 

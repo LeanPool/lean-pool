@@ -143,7 +143,7 @@ lemma partial_list_packing_two_mul {n : ℕ} (G : SimpleGraph (Fin n))
     have heq : ∀ v, Fintype.card (L v) = 2 * n := fun v ↦ by
       rw [Fintype.card_coe, hL v]
     let e : ∀ v, L v ≃ Fin (2 * n) := fun v ↦ Fintype.equivFinOfCardEq (heq v)
-    refine ⟨fun i v ↦ ((e v).symm i).1, fun i v ↦ ((e v).symm i).2, ?_, ?_⟩
+    refine ⟨fun i v ↦ ((e v).symm i).val, fun i v ↦ ((e v).symm i).property, ?_, ?_⟩
     · intro i j hij v hval
       apply hij
       exact (e v).symm.injective (Subtype.ext hval)
@@ -155,7 +155,7 @@ lemma partial_list_packing_two_mul {n : ℕ} (G : SimpleGraph (Fin n))
     let U : Finset (Fin n) := Finset.univ.filter (fun u ↦ u.val < m ∧ G.Adj u w)
     have hU_card : U.card ≤ m := by
       have hinj : Function.Injective
-          (fun u : U ↦ (⟨u.1.val, (Finset.mem_filter.mp u.2).2.1⟩ : Fin m)) := by
+          (fun u : U ↦ (⟨u.val.val, (Finset.mem_filter.mp u.property).2.1⟩ : Fin m)) := by
         intro a b hab
         dsimp only at hab
         exact Subtype.ext (Fin.ext (congrArg (fun z : Fin m ↦ z.val) hab))

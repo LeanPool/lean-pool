@@ -147,9 +147,9 @@ private theorem bw_false (r : unitInterval) : bw r false = 1 - r := by simp [bw]
 private theorem bw_nonneg (r : unitInterval) (b : Bool) : 0 ≤ bw r b := by
   cases b
   · rw [bw_false]
-    exact sub_nonneg.2 r.2.2
+    exact sub_nonneg.2 r.property.2
   · rw [bw_true]
-    exact r.2.1
+    exact r.property.1
 
 private theorem mass_ber (r : unitInterval) (b : Bool) :
     bernoulliMeasure true false r {b} = ENNReal.ofReal (bw r b) := by
@@ -163,7 +163,7 @@ private theorem mass_ber (r : unitInterval) (b : Bool) :
     exact (ofReal_unitInterval _).symm
 
 private theorem geom_nonneg (θ : unitInterval) (k : ℕ) : 0 ≤ (θ : ℝ) ^ k * (1 - θ) :=
-  mul_nonneg (pow_nonneg θ.2.1 k) (sub_nonneg.2 θ.2.2)
+  mul_nonneg (pow_nonneg θ.property.1 k) (sub_nonneg.2 θ.property.2)
 
 private theorem mass_geom {θ : unitInterval} (hθ : (θ : ℝ) < 1) (k : ℕ) :
     geometricMeasure (σ θ) {k} = ENNReal.ofReal ((θ : ℝ) ^ k * (1 - θ)) := by

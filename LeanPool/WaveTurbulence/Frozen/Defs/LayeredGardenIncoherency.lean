@@ -36,6 +36,6 @@ number of links `(𝔫, 𝔫')` with `𝔏_𝔫 ≠ 𝔏_𝔫'`. Coherent: index
 def LayeredGarden.incoherency {w : ℕ} (LG : LayeredGarden w)
     (links : List ((Fin w × Path) × (Fin w × Path))) : ℕ :=
   ((Finset.univ : Finset (GBranch LG.garden.tree × GBranch LG.garden.tree)).filter fun bb =>
-    (bb.1.1, bb.2.1) ∈ links ∧ LG.layer bb.1.toNode ≠ LG.layer bb.2.toNode).card
+    (bb.1.val, bb.2.val) ∈ links ∧ LG.layer bb.1.toNode ≠ LG.layer bb.2.toNode).card
 
 end WaveTurbulence

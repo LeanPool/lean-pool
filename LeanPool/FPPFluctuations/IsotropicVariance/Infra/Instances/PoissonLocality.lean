@@ -79,7 +79,7 @@ theorem measurable_poisson_density_joint {m : ℕ} {lam : ℝ≥0}
   have hmap : Measurable[(Paper.Noise.info (Paper.Noise.poisson lam) U).prod inferInstance]
       (fun p : Measure (Pt m) × {x : Pt m // Metric.closedBall x 1 ⊆ U} =>
         (p.1.restrict U, p.2.val)) :=
-    (measurable_poisson_restrict (lam := lam) hU.measurableSet).prodMap measurable_subtype_coe
+    (measurable_poisson_restrict (lam := lam) hU.measurableSet).prodMap measurable_subtypeVal
   have hm : Measurable[(Paper.Noise.info (Paper.Noise.poisson lam) U).prod inferInstance]
       (fun p : Measure (Pt m) × {x : Pt m // Metric.closedBall x 1 ⊆ U} => ρ (p.1.restrict U)
       p.2.val) :=

@@ -72,7 +72,7 @@ theorem edge_product (a : ℝ) :
     (∑ E : Finset (Bond L),Real.exp (-a*(E.card:ℝ)))=(1+Real.exp (-a))^(2*(L*L)) := by
   have p := Fintype.prod_add (fun _ : Bond L=>Real.exp (-a)) (fun _=>1)
   simp only [Finset.prod_const, card_univ, Fintype.card_prod,Fintype.card_bool,ZMod.card,
-    one_pow,mul_one,←Real.exp_nat_mul] at p
+    one_pow,mul_one,←Real.exp_natCast_mul] at p
   simpa only [add_comm (Real.exp (-a)) 1,mul_comm (-a)] using p.symm
 
 open Classical Finset C183Cold C183X C183Dipole in
@@ -98,7 +98,7 @@ theorem native_perimeter_tail {β J t P : ℝ} (β0 : 0 ≤ β) (t0 : 0 ≤ t) (
   have exp_count : (1+Real.exp (-k))^(2*(L*L))≤Real.exp (2*(L:ℝ)^2*Real.exp (-k)) := by
     have r := pow_le_pow_left₀ (by positivity : 0≤1+Real.exp (-k))
       (Real.add_one_le_exp (Real.exp (-k)) |>.trans' (by rw [add_comm])) (2*(L*L))
-    rw [←Real.exp_nat_mul] at r
+    rw [←Real.exp_natCast_mul] at r
     convert r using 2
     push_cast
     ring
@@ -154,7 +154,7 @@ theorem constant_is_empty (sign : Bool) {R : ℕ} (r : R ≤ L) :
     unfold s flux horizontal vertical bits constantThermal
     split <;> exact sub_self _
   have no (w : Wall s) : False :=
-    Quotient.inductionOn w (fun e=>e.2 (all e.1))
+    Quotient.inductionOn w (fun e=>e.property (all e.val))
   let _ : IsEmpty (Wall s) := ⟨no⟩
   have h : shortOnly R s := fun w=>(no w).elim
   refine ⟨h,?_⟩

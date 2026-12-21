@@ -95,7 +95,7 @@ def tileOf (d : TiledOrders J₀ σ) (p : d.Pos) : Option (SlotLabel σ) :=
 /-- The positions retained in vertex `s` (aec.tex 4388 "In vertex s retain the initial order, all
 buffers, and just the tiles with labels t ⊆ s"). -/
 def Retained (d : TiledOrders J₀ σ) (s : Finset (Fin n)) (p : d.Pos) : Prop :=
-  ∀ i, d.tileOf p = some i → i.1 ⊆ s
+  ∀ i, d.tileOf p = some i → i.val ⊆ s
 
 omit [LinearOrder J₀] in
 theorem Retained.mono {d : TiledOrders J₀ σ} {s t : Finset (Fin n)} (h : s ⊆ t) {p : d.Pos}
@@ -112,7 +112,7 @@ instance (d : TiledOrders J₀ σ) [Nonempty J₀] (s : Finset (Fin n)) : Nonemp
 
 /-- The inclusion `I_s ⊆ I_t` for `s ⊆ t`. -/
 def incl (d : TiledOrders J₀ σ) {s t : Finset (Fin n)} (h : s ⊆ t) : d.Vertex s ↪o d.Vertex t where
-  toFun p := ⟨p.1, p.2.mono h⟩
+  toFun p := ⟨p.val, p.property.mono h⟩
   inj' p q hpq := Subtype.ext (by simpa using congrArg Subtype.val hpq)
   map_rel_iff' := Iff.rfl
 
@@ -120,7 +120,7 @@ def incl (d : TiledOrders J₀ σ) {s t : Finset (Fin n)} (h : s ⊆ t) : d.Vert
 def initIncl (d : TiledOrders J₀ σ) (s : Finset (Fin n)) : J₀ ↪o d.Vertex s where
   toFun j := ⟨Pos.init j, fun i hi => by simp [tileOf, Pos.init] at hi⟩
   inj' j k hjk := by
-    have := congrArg (fun p : d.Vertex s => ofLex p.1) hjk
+    have := congrArg (fun p : d.Vertex s => ofLex p.val) hjk
     simpa [Pos.init] using this
   map_rel_iff' := by
     intro j k

@@ -74,7 +74,7 @@ lemma sum_exp_le (hp : ∀ p ∈ S, Nat.Prime p) (ht : |t| ≤ 1 / 3)
       prod_le_prod₀ (fun p _ => sum_nonneg fun r _ => (Real.exp_pos _).le)
         (fun p h => sum_exp_centered ht (h0 p h) fun r _ => hb p h r)
     _ = _ := by
-      rw [prod_mul_distrib, prod_const, ← Real.exp_nat_mul, modulus, Nat.cast_prod]
+      rw [prod_mul_distrib, prod_const, ← Real.exp_natCast_mul, modulus, Nat.cast_prod]
 
 /-- A two-sided exponential moment. -/
 def twoSided (t x : ℝ) := exp (t * x) + exp (-t * x)

@@ -65,7 +65,7 @@ theorem IsNormalSequenceOn.mono {α β : Type*} [TopologicalSpace α] [UniformSp
     IsNormalSequenceOn F V := by
   intro φ hφ
   let i : V → U := fun z => ⟨z, hVU z.property⟩
-  have hi : Continuous i := continuous_subtype_val.subtype_mk _
+  have hi : Continuous i := continuous_subtypeVal.subtype_mk _
   obtain ⟨ψ, hψ, g, hg⟩ := h φ hφ
   exact ⟨ψ, hψ, g ∘ i, hg.comp i hi⟩
 

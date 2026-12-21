@@ -194,7 +194,7 @@ structure PreProof {𝕏 : Split.Proof} (x : 𝕏.X) (τ : 𝕏.X → SplitSeque
         (p α x).map (fun x ↦ f (r α x)) = [(fₙ (r α x)).D ∪ {Sum.inr A}]
   path :
     ∀ x, ∀ f : {f : ℕ → X // f 0 = x ∧ ∀ (n : ℕ), edge α (f n) (f (n + 1))},
-      ∀ n, ∃ m, (r α (f.1 (n + m))).isBox
+      ∀ n, ∃ m, (r α (f.val (n + m))).isBox
 
 /-- Auxiliary declaration used in the GL coalgebra development. -/
 def Proves {𝕏 : Split.Proof} (x : 𝕏.X) {σ} (𝕐 : PreProof x σ)
@@ -552,7 +552,7 @@ private def proofTransformationPathType {𝕏 : Proof} {σ}
   let α := proofTransformationMap partialProof
   ∀ x, ∀ f : {f : ℕ → ((y : 𝕏.X) × (partialProof y).X) //
       f 0 = x ∧ ∀ n, ExtSkip.edge α (f n) (f (n + 1))},
-    ∀ n, ∃ m, (ExtSkip.r α (f.1 (n + m))).isBox
+    ∀ n, ∃ m, (ExtSkip.r α (f.val (n + m))).isBox
 
 open Classical in
 /-- Step proof for `proofTransformation`. -/

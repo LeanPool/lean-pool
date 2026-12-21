@@ -83,7 +83,7 @@ theorem smul_divideExponents_eq
     {m : σ →₀ ℕ} (hm : m ∈ f.support) :
     p • divideExponents p m = m := by
   ext i
-  simp only [Finsupp.smul_apply, nsmul_eq_mul, divideExponents,
+  simp only [smul_apply, nsmul_eq_mul, divideExponents,
     Finsupp.mapRange_apply]
   exact Nat.mul_div_cancel' (dvd_exponent_of_pderiv_eq_zero p (hderiv i) hm)
 

@@ -150,7 +150,7 @@ theorem exists_joint_l2_representative
   let U (n : ℕ) (z : A × Ω) : F := (u n z.1 : Ω → F) z.2
   have hU (n : ℕ) : StronglyMeasurable (U n) := by
     have heval := stronglyMeasurable_countable_eval
-      (fun q : S => (q.1 : Ω → F)) (fun q => Lp.stronglyMeasurable q.1)
+      (fun q : S => (q.val : Ω → F)) (fun q => Lp.stronglyMeasurable q.val)
     have hm : Measurable (fun z : A × Ω => ((⟨u n z.1, huS n z.1⟩ : S), z.2)) :=
       (((hu n).comp measurable_fst).subtype_mk).prodMk measurable_snd
     exact heval.comp_measurable hm

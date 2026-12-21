@@ -143,7 +143,7 @@ theorem hasSliceBound_closedBall [NormedAddCommGroup E] [NormedSpace ℝ E]
   set d : ℝ≥0∞ := W {r : Ioi (0 : ℝ) | (r : ℝ) ≤ ρ} with hddef
   have hnorm : ∀ (u : sphere (0 : E) 1) (r : Ioi (0 : ℝ)), ‖(r : ℝ) • (u : E)‖ = (r : ℝ) := by
     intro u r
-    rw [norm_smul, mem_sphere_zero_iff_norm.mp u.2, mul_one, Real.norm_eq_abs, abs_of_pos r.2]
+    rw [norm_smul, mem_sphere_zero_iff_norm.mp u.property, mul_one, Real.norm_eq_abs, abs_of_pos r.property]
   have hgsmul : ∀ (u : sphere (0 : E) 1) (r : Ioi (0 : ℝ)),
       gaussDensity ((r : ℝ) • (u : E)) = ENNReal.ofReal (Real.exp (-π * (r : ℝ) ^ 2)) := by
     intro u r; rw [gaussDensity_def, hnorm]
@@ -152,7 +152,7 @@ theorem hasSliceBound_closedBall [NormedAddCommGroup E] [NormedSpace ℝ E]
     exact Measure.toSphere_ne_zero μ
   have hStop : μ.toSphere univ ≠ ⊤ := measure_ne_top _ _
   have hdmeas : MeasurableSet {r : Ioi (0 : ℝ) | (r : ℝ) ≤ ρ} :=
-    measurable_subtype_coe measurableSet_Iic
+    measurable_subtypeVal measurableSet_Iic
   have claim1 : μ.toSphere univ * c = 1 := by
     rw [← hgauss, lintegral_eq_lintegral_sphere' μ (f := gaussDensity) (by fun_prop),
       show (fun u : sphere (0 : E) 1 => ∫⁻ r : Ioi (0 : ℝ), gaussDensity ((r : ℝ) • (u : E)) ∂W)
@@ -208,11 +208,11 @@ theorem hasSliceBound_closedBall [NormedAddCommGroup E] [NormedSpace ℝ E]
       by_cases hr : (r : ℝ) ≤ ρ
       · rw [Set.indicator_of_mem (show r ∈ {r : Ioi (0 : ℝ) | (r : ℝ) ≤ ρ} from hr),
           Set.indicator_of_mem (show ((r : ℝ) • (u : E)) ∈ A ∩ closedBall (0 : E) ρ from
-            ⟨hsub r r.2 hr, (hcbmem u r).mpr hr⟩)]
+            ⟨hsub r r.property hr, (hcbmem u r).mpr hr⟩)]
       · rw [Set.indicator_of_notMem (show r ∉ {r : Ioi (0 : ℝ) | (r : ℝ) ≤ ρ} from hr)]
         exact zero_le
     · refine lintegral_mono fun r => ?_
-      have hr0 : (0 : ℝ) < (r : ℝ) := r.2
+      have hr0 : (0 : ℝ) < (r : ℝ) := r.property
       by_cases hmem : ((r : ℝ) • (u : E)) ∈ A
       · have hr : (r : ℝ) ≤ ρ := by
           by_contra hgt

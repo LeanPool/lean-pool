@@ -43,14 +43,14 @@ def BallPath (p : V) (r : ℝ) := closedBall (ContinuousMap.const T p) r
 
 omit [NormedSpace ℝ V] [CompleteSpace V] in
 theorem path_mem_ball {p : V} {r : ℝ} (y : BallPath (T := T) p r) (t : T) :
-    y.1 t ∈ closedBall p r := by
-  exact (ContinuousMap.dist_apply_le_dist t).trans y.2
+    y.val t ∈ closedBall p r := by
+  exact (ContinuousMap.dist_apply_le_dist t).trans y.property
 
 /-- Composition is continuous because the path stays in the region where
 its vector field is Lipschitz. -/
 def composeBallPath {p : V} {r : ℝ} {F : V → W} {L : ℝ≥0}
     (hF : LipschitzOnWith L F (closedBall p r)) (y : BallPath (T := T) p r) : C(T, W) :=
-  ⟨F ∘ y.1, hF.continuousOn.comp_continuous y.1.continuous (path_mem_ball y)⟩
+  ⟨F ∘ y.val, hF.continuousOn.comp_continuous y.val.continuous (path_mem_ball y)⟩
 
 omit [NormedSpace ℝ W] [NormedSpace ℝ V] [CompleteSpace V] in
 private theorem composeBallPath_dist {p : V} {r : ℝ} {F : V → W} {L : ℝ≥0}
@@ -58,7 +58,7 @@ private theorem composeBallPath_dist {p : V} {r : ℝ} {F : V → W} {L : ℝ≥
     dist (composeBallPath hF y) (composeBallPath hF z) ≤ L * dist y z := by
   apply (ContinuousMap.dist_le (mul_nonneg L.coe_nonneg (dist_nonneg))).mpr
   intro t
-  exact (hF.dist_le_mul (y.1 t) (path_mem_ball y t) (z.1 t) (path_mem_ball z t)).trans
+  exact (hF.dist_le_mul (y.val t) (path_mem_ball y t) (z.val t) (path_mem_ball z t)).trans
     (mul_le_mul_of_nonneg_left (ContinuousMap.dist_apply_le_dist t) L.coe_nonneg)
 
 omit [NormedSpace ℝ W] [NormedSpace ℝ V] [CompleteSpace V] in
@@ -67,8 +67,8 @@ private theorem composeBallPath_norm {p : V} {r : ℝ} (hr : 0 ≤ r)
     (y : BallPath (T := T) p r) : ‖composeBallPath hF y‖ ≤ L * r := by
   apply (ContinuousMap.norm_le _ (mul_nonneg L.coe_nonneg hr)).mpr
   intro t
-  have h := hF.dist_le_mul (y.1 t) (path_mem_ball y t) p (mem_closedBall_self hr)
-  have h' : ‖F (y.1 t)‖ ≤ L * dist (y.1 t) p := by simpa [hFp] using h
+  have h := hF.dist_le_mul (y.val t) (path_mem_ball y t) p (mem_closedBall_self hr)
+  have h' : ‖F (y.val t)‖ ≤ L * dist (y.val t) p := by simpa [hFp] using h
   exact h'.trans (mul_le_mul_of_nonneg_left (path_mem_ball y t) L.coe_nonneg)
 
 /-- Banach's theorem for the nonlinear Dirichlet equation in phase-path space. -/
@@ -77,7 +77,7 @@ theorem exists_unique_green_path
     (F : V → W) (L : ℝ≥0) (hF : LipschitzOnWith L F (closedBall p r))
     (hFp : F p = 0) (hsmall : ‖G‖ * (L : ℝ) ≤ 1 / 2)
     (a : C(T, V)) (ha : dist a (ContinuousMap.const T p) ≤ r / 2) :
-    ∃! y : BallPath (T := T) p r, y.1 = a + G (composeBallPath hF y) := by
+    ∃! y : BallPath (T := T) p r, y.val = a + G (composeBallPath hF y) := by
   have hmaps (y : BallPath (T := T) p r) :
       a + G (composeBallPath hF y) ∈ closedBall (ContinuousMap.const T p) r := by
     have hb := G.le_opNorm (composeBallPath hF y)
@@ -180,15 +180,15 @@ theorem fixed_green_isGeodesic (C : E → Coeff) (σ : ℝ) (p P Q : E) (r : ℝ
     (hF : LipschitzOnWith L (fun z : Phase => -σ • K (C z.1) z.2 z.2)
       (closedBall (p, (0 : E)) r))
     (y : BallPath (T := UnitInterval) (p, (0 : E)) r)
-    (hy : y.1 = affinePhase P Q + greenOperator (composeBallPath hF y)) :
+    (hy : y.val = affinePhase P Q + greenOperator (composeBallPath hF y)) :
     IsGeodesicSegment C σ (bvpPosition P Q (composeBallPath hF y))
       (bvpVelocity P Q (composeBallPath hF y)) ∧
     ∀ t (ht : t ∈ UnitInterval),
       (bvpPosition P Q (composeBallPath hF y) t,
-        bvpVelocity P Q (composeBallPath hF y) t) = y.1 ⟨t, ht⟩ := by
+        bvpVelocity P Q (composeBallPath hF y) t) = y.val ⟨t, ht⟩ := by
   have hpath (t : ℝ) (ht : t ∈ UnitInterval) :
       (bvpPosition P Q (composeBallPath hF y) t,
-        bvpVelocity P Q (composeBallPath hF y) t) = y.1 ⟨t, ht⟩ := by
+        bvpVelocity P Q (composeBallPath hF y) t) = y.val ⟨t, ht⟩ := by
     simpa [affinePhase, bvpPosition, bvpVelocity, greenOperator_apply] using
       (congrArg (fun z : PhasePath => z ⟨t, ht⟩) hy).symm
   refine ⟨⟨fun t _ => hasDerivAt_bvpPosition P Q _ t, ?_⟩, hpath⟩
@@ -198,7 +198,7 @@ theorem fixed_green_isGeodesic (C : E → Coeff) (σ : ℝ) (p P Q : E) (r : ℝ
         (bvpVelocity P Q (composeBallPath hF y) t)
         (bvpVelocity P Q (composeBallPath hF y) t) := by
     rw [pathExtend_mem _ t ht]
-    change - σ • K (C (y.1 ⟨t, ht⟩).1) (y.1 ⟨t, ht⟩).2 (y.1 ⟨t, ht⟩).2 = _
+    change - σ • K (C (y.val ⟨t, ht⟩).1) (y.val ⟨t, ht⟩).2 (y.val ⟨t, ht⟩).2 = _
     rw [← hpath t ht]
   simpa only [hacc] using hasDerivAt_bvpVelocity P Q (composeBallPath hF y) t
 
@@ -231,7 +231,7 @@ theorem actual_geodesic_is_fixed {C : E → Coeff} {σ : ℝ} {p P Q : E} {r : �
     {γ v : ℝ → E} (h : IsShortGeodesic C σ p r P Q γ v) :
     let y : BallPath (T := UnitInterval) (p, (0 : E)) r :=
       ⟨segmentPhasePath h.1, short_path_mem hr h⟩
-    y.1 = affinePhase P Q + greenOperator (composeBallPath hF y) := by
+    y.val = affinePhase P Q + greenOperator (composeBallPath hF y) := by
   let y : BallPath (T := UnitInterval) (p, (0 : E)) r :=
     ⟨segmentPhasePath h.1, short_path_mem hr h⟩
   let a := composeBallPath hF y
@@ -253,7 +253,7 @@ theorem actual_geodesic_is_fixed {C : E → Coeff} {σ : ℝ} {p P Q : E} {r : �
     have hb := dirichlet_velocity_bound xdiff vdiff (fun _ => (0 : E)) 0
       hx hv (by simp) h0 h1 t ht
     exact sub_eq_zero.mp (norm_eq_zero.mp (le_antisymm hb (norm_nonneg _)))
-  change y.1 = _
+  change y.val = _
   ext t : 1
   apply Prod.ext
   · change γ t = bvpPosition P Q a t
@@ -303,7 +303,7 @@ theorem exists_unique_short_geodesic {C : E → Coeff} {p : E}
     change ‖greenPath a‖ ≤ r / 4
     norm_num at hn
     exact hg.trans (by simpa [a, div_eq_mul_inv, mul_comm] using hn)
-  have hnear : dist y.1 (ContinuousMap.const UnitInterval (p, (0 : E))) ≤ r / 2 := by
+  have hnear : dist y.val (ContinuousMap.const UnitInterval (p, (0 : E))) ≤ r / 2 := by
     rw [hy]
     calc
       dist (affinePhase P Q + greenOperator a) (ContinuousMap.const UnitInterval (p, (0 : E)))
@@ -315,7 +315,7 @@ theorem exists_unique_short_geodesic {C : E → Coeff} {p : E}
   have hshort : IsShortGeodesic C σ p r P Q γ v := by
     refine ⟨hgeom, bvpPosition_zero P Q a, bvpPosition_one P Q a, ?_⟩
     intro t ht
-    have hb := (ContinuousMap.dist_apply_le_dist (f := y.1)
+    have hb := (ContinuousMap.dist_apply_le_dist (f := y.val)
       (g := ContinuousMap.const UnitInterval (p, (0 : E))) ⟨t, ht⟩).trans hnear
     rw [← hpath t ht] at hb
     change max (dist (γ t) p) (dist (v t) 0) ≤ r / 2 at hb
@@ -330,11 +330,11 @@ theorem exists_unique_short_geodesic {C : E → Coeff} {p : E}
   intro γ' v' hg' t ht
   let y' : BallPath (T := UnitInterval) (p, (0 : E)) r :=
     ⟨segmentPhasePath hg'.1, short_path_mem hr.le hg'⟩
-  have hfix : y'.1 = affinePhase P Q + greenOperator (composeBallPath hFr y') :=
+  have hfix : y'.val = affinePhase P Q + greenOperator (composeBallPath hFr y') :=
     actual_geodesic_is_fixed hr.le hFr hg'
   have he : y' = y := huniq y' hfix
-  have heval := congrArg (fun z : BallPath (T := UnitInterval) (p, (0 : E)) r => z.1 ⟨t, ht⟩) he
-  change (γ' t, v' t) = y.1 ⟨t, ht⟩ at heval
+  have heval := congrArg (fun z : BallPath (T := UnitInterval) (p, (0 : E)) r => z.val ⟨t, ht⟩) he
+  change (γ' t, v' t) = y.val ⟨t, ht⟩ at heval
   rw [← hpath t ht] at heval
   exact ⟨congrArg Prod.fst heval, congrArg Prod.snd heval⟩
 

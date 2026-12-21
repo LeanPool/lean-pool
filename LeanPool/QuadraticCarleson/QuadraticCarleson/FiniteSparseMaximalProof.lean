@@ -200,10 +200,10 @@ theorem sparseForm_le_lintegral_on_of_majorSubsets
     (f g : ℝ → ℂ) (D : Set ℝ) (hD : MeasurableSet D)
     (E : {I : RealInterval // I ∈ S} → Set ℝ)
     (hEmeas : ∀ I, MeasurableSet (E I))
-    (hEsub : ∀ I, E I ⊆ I.1.carrier)
+    (hEsub : ∀ I, E I ⊆ I.val.carrier)
     (hEdisj : Pairwise fun I J ↦ Disjoint (E I) (E J))
-    (hElarge : ∀ I, localAverage p g I.1 ≠ 0 →
-      η * I.1.length ≤ (volume (E I)).toReal)
+    (hElarge : ∀ I, localAverage p g I.val ≠ 0 →
+      η * I.val.length ≤ (volume (E I)).toReal)
     (hED : ∀ I, E I ⊆ D) :
     sparseForm p f g S ≤ ENNReal.ofReal η⁻¹ *
       ∫⁻ x in D, intervalMaximalAverage 1 f x * intervalMaximalAverage p g x := by
@@ -213,24 +213,24 @@ theorem sparseForm_le_lintegral_on_of_majorSubsets
     intervalMaximalAverage 1 f x * intervalMaximalAverage p g x
   have hterm : ∀ I : {I : RealInterval // I ∈ S},
       ENNReal.ofReal
-          (I.1.length * localAverage 1 f I.1 * localAverage p g I.1) ≤
+          (I.val.length * localAverage 1 f I.val * localAverage p g I.val) ≤
         ENNReal.ofReal η⁻¹ * ∫⁻ x in E I, M x := by
     intro I
-    by_cases havg : localAverage p g I.1 = 0
+    by_cases havg : localAverage p g I.val = 0
     · simp only [havg, mul_zero, ENNReal.ofReal_zero, zero_le]
-    have hIfinite : volume I.1.carrier ≠ ∞ := by simp
+    have hIfinite : volume I.val.carrier ≠ ∞ := by simp
     have hEfinite : volume (E I) ≠ ∞ :=
       ne_top_of_le_ne_top hIfinite (measure_mono (hEsub I))
-    have hlengthReal : I.1.length ≤ η⁻¹ * (volume (E I)).toReal := by
+    have hlengthReal : I.val.length ≤ η⁻¹ * (volume (E I)).toReal := by
       calc
-        I.1.length = η⁻¹ * (η * I.1.length) := by
+        I.val.length = η⁻¹ * (η * I.val.length) := by
           rw [← mul_assoc, inv_mul_cancel₀ hη.ne', one_mul]
         _ ≤ η⁻¹ * (volume (E I)).toReal :=
           mul_le_mul_of_nonneg_left (hElarge I havg) (inv_nonneg.mpr hη.le)
-    have hlength : ENNReal.ofReal I.1.length ≤
+    have hlength : ENNReal.ofReal I.val.length ≤
         ENNReal.ofReal η⁻¹ * volume (E I) := by
       calc
-        ENNReal.ofReal I.1.length ≤
+        ENNReal.ofReal I.val.length ≤
             ENNReal.ofReal (η⁻¹ * (volume (E I)).toReal) :=
           ENNReal.ofReal_le_ofReal hlengthReal
         _ = ENNReal.ofReal η⁻¹ * ENNReal.ofReal (volume (E I)).toReal := by
@@ -238,28 +238,28 @@ theorem sparseForm_le_lintegral_on_of_majorSubsets
         _ = ENNReal.ofReal η⁻¹ * volume (E I) := by
           rw [ENNReal.ofReal_toReal hEfinite]
     have hintegral :
-        ENNReal.ofReal (localAverage 1 f I.1) *
-            ENNReal.ofReal (localAverage p g I.1) * volume (E I) ≤
+        ENNReal.ofReal (localAverage 1 f I.val) *
+            ENNReal.ofReal (localAverage p g I.val) * volume (E I) ≤
           ∫⁻ x in E I, M x := by
       rw [← setLIntegral_const]
       apply setLIntegral_mono' (hEmeas I)
       intro x hx
       exact mul_le_mul'
-        (ofReal_localAverage_le_intervalMaximalAverage 1 f I.1 (hEsub I hx))
-        (ofReal_localAverage_le_intervalMaximalAverage p g I.1 (hEsub I hx))
+        (ofReal_localAverage_le_intervalMaximalAverage 1 f I.val (hEsub I hx))
+        (ofReal_localAverage_le_intervalMaximalAverage p g I.val (hEsub I hx))
     rw [ENNReal.ofReal_mul
-      (mul_nonneg I.1.length_pos.le (localAverage_nonneg 1 f I.1)),
-      ENNReal.ofReal_mul I.1.length_pos.le]
+      (mul_nonneg I.val.length_pos.le (localAverage_nonneg 1 f I.val)),
+      ENNReal.ofReal_mul I.val.length_pos.le]
     calc
-      ENNReal.ofReal I.1.length * ENNReal.ofReal (localAverage 1 f I.1) *
-          ENNReal.ofReal (localAverage p g I.1) ≤
+      ENNReal.ofReal I.val.length * ENNReal.ofReal (localAverage 1 f I.val) *
+          ENNReal.ofReal (localAverage p g I.val) ≤
         (ENNReal.ofReal η⁻¹ * volume (E I)) *
-          ENNReal.ofReal (localAverage 1 f I.1) *
-            ENNReal.ofReal (localAverage p g I.1) :=
+          ENNReal.ofReal (localAverage 1 f I.val) *
+            ENNReal.ofReal (localAverage p g I.val) :=
         mul_le_mul' (mul_le_mul' hlength le_rfl) le_rfl
       _ = ENNReal.ofReal η⁻¹ *
-          (ENNReal.ofReal (localAverage 1 f I.1) *
-            ENNReal.ofReal (localAverage p g I.1) * volume (E I)) := by
+          (ENNReal.ofReal (localAverage 1 f I.val) *
+            ENNReal.ofReal (localAverage p g I.val) * volume (E I)) := by
         ac_rfl
       _ ≤ ENNReal.ofReal η⁻¹ * ∫⁻ x in E I, M x :=
         mul_le_mul' le_rfl hintegral
@@ -267,7 +267,7 @@ theorem sparseForm_le_lintegral_on_of_majorSubsets
   calc
     ∑' I : {I : RealInterval // I ∈ S},
         ENNReal.ofReal
-          (I.1.length * localAverage 1 f I.1 * localAverage p g I.1) ≤
+          (I.val.length * localAverage 1 f I.val * localAverage p g I.val) ≤
       ∑' I : {I : RealInterval // I ∈ S},
         ENNReal.ofReal η⁻¹ * ∫⁻ x in E I, M x := tsum_le_tsum hterm
     _ = ENNReal.ofReal η⁻¹ * ∫⁻ x in ⋃ I, E I, M x := by
@@ -374,7 +374,7 @@ theorem sparseForm_le_eight_lintegral_off_exceptional
     {p : ℝ} {S : Set RealInterval} (hS : IsSparse (1 / 4) S)
     (f g : ℝ → ℂ) (H : Set ℝ) (hH : MeasurableSet H)
     (hactive : ∀ I : {I : RealInterval // I ∈ S},
-      localAverage p g I.1 ≠ 0 → ∃ x ∈ I.1.carrier,
+      localAverage p g I.val ≠ 0 → ∃ x ∈ I.val.carrier,
         centeredHardyLittlewoodMaximal (H.indicator 1) x ≤ (1 : ℝ≥0∞) / 32) :
     sparseForm p f g S ≤ 8 *
       ∫⁻ x in Hᶜ, intervalMaximalAverage 1 f x * intervalMaximalAverage p g x := by
@@ -384,26 +384,26 @@ theorem sparseForm_le_eight_lintegral_off_exceptional
   let E' : {I : RealInterval // I ∈ S} → Set ℝ := fun I ↦ E I \ H
   have hE'meas (I : {I : RealInterval // I ∈ S}) : MeasurableSet (E' I) :=
     (hEmeas I).diff hH
-  have hE'sub (I : {I : RealInterval // I ∈ S}) : E' I ⊆ I.1.carrier :=
+  have hE'sub (I : {I : RealInterval // I ∈ S}) : E' I ⊆ I.val.carrier :=
     fun _ hx ↦ hEsub I hx.1
   have hE'disj : Pairwise fun I J ↦ Disjoint (E' I) (E' J) := by
     intro I J hIJ
     exact (hEdisj hIJ).mono (fun _ hx ↦ hx.1) (fun _ hx ↦ hx.1)
   have hE'large (I : {I : RealInterval // I ∈ S})
-      (havg : localAverage p g I.1 ≠ 0) :
-      (1 / 8 : ℝ) * I.1.length ≤ (volume (E' I)).toReal := by
+      (havg : localAverage p g I.val ≠ 0) :
+      (1 / 8 : ℝ) * I.val.length ≤ (volume (E' I)).toReal := by
     obtain ⟨x, hxI, hxM⟩ := hactive I havg
     have hdensity := interval_indicator_density_le_eighth_of_maximal_le
-      H hH I.1 hxI hxM
-    have hinter : (volume (E I ∩ H)).toReal ≤ I.1.length / 8 := by
+      H hH I.val hxI hxM
+    have hinter : (volume (E I ∩ H)).toReal ≤ I.val.length / 8 := by
       apply (MeasureTheory.measureReal_mono ?_
-        (ne_top_of_le_ne_top (by simp : volume I.1.carrier ≠ ∞)
+        (ne_top_of_le_ne_top (by simp : volume I.val.carrier ≠ ∞)
           (measure_mono inter_subset_right))).trans
         hdensity
       intro y hy
       exact ⟨hy.2, hEsub I hy.1⟩
     have hEfinite : volume (E I) ≠ ∞ :=
-      ne_top_of_le_ne_top (by simp : volume I.1.carrier ≠ ∞)
+      ne_top_of_le_ne_top (by simp : volume I.val.carrier ≠ ∞)
         (measure_mono (hEsub I))
     have hdiff : (volume (E' I)).toReal =
         (volume (E I)).toReal - (volume (E I ∩ H)).toReal := by
@@ -546,7 +546,7 @@ theorem sparseForm_foliation_leaf_le
     {S : Set RealInterval} (hS : IsSparse (1 / 4) S)
     (f g : L0Infinity)
     (hactive : ∀ I : {I : RealInterval // I ∈ S},
-      localAverage p g I.1 ≠ 0 → ∃ x ∈ I.1.carrier,
+      localAverage p g I.val ≠ 0 → ∃ x ∈ I.val.carrier,
         centeredHardyLittlewoodMaximal
           ({y | ENNReal.ofReal b < centeredHardyLittlewoodMaximal
             (fun z ↦ ‖f z‖ₑ) y}.indicator 1) x ≤ (1 : ℝ≥0∞) / 32) :
@@ -752,8 +752,8 @@ theorem sparseForm_indicator_leaf_le_factored
     (f : L0Infinity) (G K : Set ℝ) (hG : MeasurableSet G)
     (hK : IsCompact K) (hGK : G ⊆ K)
     (hactive : ∀ I : {I : RealInterval // I ∈ S},
-      localAverage p (setIndicatorL0Infinity G K hG hK hGK) I.1 ≠ 0 →
-        ∃ x ∈ I.1.carrier,
+      localAverage p (setIndicatorL0Infinity G K hG hK hGK) I.val ≠ 0 →
+        ∃ x ∈ I.val.carrier,
           centeredHardyLittlewoodMaximal
             ({y | ENNReal.ofReal b < centeredHardyLittlewoodMaximal
               (fun z ↦ ‖f z‖ₑ) y}.indicator 1) x ≤ (1 : ℝ≥0∞) / 32) :
@@ -909,13 +909,13 @@ theorem finiteMaxRep_compact_level_bound
       exact hpair
     apply hpair'.trans
     have hactive : ∀ I : {I : RealInterval // I ∈ S},
-        localAverage p gj I.1 ≠ 0 → ∃ x ∈ I.1.carrier,
+        localAverage p gj I.val ≠ 0 → ∃ x ∈ I.val.carrier,
           centeredHardyLittlewoodMaximal (H.indicator 1) x ≤ (1 : ℝ≥0∞) / 32 := by
       intro I havg
       obtain ⟨x, hxI, hxGj⟩ :=
         exists_mem_carrier_inter_of_localAverage_indicator_ne_zero
-          (zero_lt_one.trans hp) (Gj j) I.1 (by
-            change localAverage p ((Gj j).indicator fun _ ↦ (1 : ℂ)) I.1 ≠ 0 at havg
+          (zero_lt_one.trans hp) (Gj j) I.val (by
+            change localAverage p ((Gj j).indicator fun _ ↦ (1 : ℂ)) I.val ≠ 0 at havg
             exact havg)
       refine ⟨x, hxI, le_of_not_gt ?_⟩
       exact (not_or.mp hxGj.1.2).2
@@ -1416,7 +1416,7 @@ theorem sparseForm_eq_zero_of_ae_eq_zero
   unfold sparseForm
   rw [tsum_eq_zero_iff]
   intro I
-  simp only [localAverage_one_eq_zero_of_ae_eq_zero hf I.1, mul_zero, zero_mul, ENNReal.ofReal_zero]
+  simp only [localAverage_one_eq_zero_of_ae_eq_zero hf I.val, mul_zero, zero_mul, ENNReal.ofReal_zero]
 
 /-- Zero input mass forces every member of a finite sparse-bounded family to
 vanish almost everywhere. This treats the normalization-degenerate case

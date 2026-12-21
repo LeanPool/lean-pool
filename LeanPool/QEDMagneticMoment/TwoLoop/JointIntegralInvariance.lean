@@ -142,7 +142,7 @@ theorem det_matrixAct_real {L : ℕ} (M : Matrix (Fin L) (Fin L) ℤ) :
   have h : matrixAct ℝ M = Matrix.toLin' (M.map (Int.cast : ℤ → ℝ)) := by
     refine LinearMap.ext fun t => funext fun s => ?_
     simp [matrixAct_apply, Matrix.mulVec, dotProduct, zsmul_eq_mul]
-  rw [h, LinearMap.det_toLin', ← Int.cast_det]
+  rw [h, Matrix.det_mulVecLin, ← Int.cast_det]
 
 /-- Exchanging the two indices of a family of families, as a linear equivalence. -/
 def piSwap (n L : ℕ) : (Fin n → Fin L → ℝ) ≃ₗ[ℝ] (Fin L → Fin n → ℝ) where

@@ -32,7 +32,7 @@ private theorem morreyBallNorm_le_of_cell_bound
     morreyBallNorm P τ g ≤ K := by
   unfold morreyBallNorm
   refine iSup_le fun z => iSup_le fun r => ?_
-  exact hcell z r.1 r.2
+  exact hcell z r.val r.property
 
 private theorem morreyBallNorm_lt_top_of_cell_bound
     {P τ : ℝ} {g : ParabolicPoint → ℝ} {K : ℝ≥0∞}

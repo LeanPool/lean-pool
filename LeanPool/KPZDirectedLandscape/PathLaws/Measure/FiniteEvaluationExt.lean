@@ -36,10 +36,10 @@ theorem eq_of_finset_eval_map_eq_on_dense
     [MeasurableSpace S] [BorelSpace S]
     (μ ν : Measure C(I, S)) [IsFiniteMeasure μ] (D : Set I)
     (hD : Dense D)
-    (h : ∀ F : Finset ↥D, μ.map (fun f (u : F) => f u.1.1) =
-      ν.map (fun f (u : F) => f u.1.1)) : μ = ν := by
-  let e : C(I, S) → (D → S) := fun f u => f u.1
-  have he : Measurable e := .of_eval fun u => ContinuousMap.measurable_eval u.1
+    (h : ∀ F : Finset ↥D, μ.map (fun f (u : F) => f u.val.val) =
+      ν.map (fun f (u : F) => f u.val.val)) : μ = ν := by
+  let e : C(I, S) → (D → S) := fun f u => f u.val
+  have he : Measurable e := .of_eval fun u => ContinuousMap.measurable_eval u.val
   -- Recover every evaluation as a sequential limit of evaluations on D.
   have hcomap : (MeasurableSpace.pi : MeasurableSpace (D → S)).comap e =
       (inferInstance : MeasurableSpace C(I, S)) := by
@@ -56,7 +56,7 @@ theorem eq_of_finset_eval_map_eq_on_dense
     · exact tendsto_pi_nhds.mpr fun f => f.continuous.continuousAt.tendsto.comp hu
   -- Projective uniqueness includes the empty marginal and hence the total mass.
   let P : (F : Finset D) → Measure (F → S) :=
-    fun F => μ.map (fun f (u : F) => f u.1.1)
+    fun F => μ.map (fun f (u : F) => f u.val.val)
   have hμ : IsProjectiveLimit (μ.map e) P := by
     intro F
     rw [Measure.map_map (Finset.measurable_restrict F) he]
@@ -92,10 +92,10 @@ theorem identDistrib_continuous_of_fin_eval
   intro F
   -- Reindex the finite marginal by Fin n, without discarding the empty case.
   let e := Fintype.equivFin F
-  have hlaw := hfin (Fintype.card F) (fun i => (e.symm i).1.1)
+  have hlaw := hfin (Fintype.card F) (fun i => (e.symm i).val.val)
   have hr := hlaw.comp (Measurable.of_eval fun i => measurable_pi_apply (e i))
-  have hm : Measurable (fun f : C(I, S) => fun u : F => f u.1.1) :=
-    Measurable.of_eval fun u => ContinuousMap.measurable_eval u.1.1
+  have hm : Measurable (fun f : C(I, S) => fun u : F => f u.val.val) :=
+    Measurable.of_eval fun u => ContinuousMap.measurable_eval u.val.val
   -- Transport evaluations through the two path laws, then use measure uniqueness.
   rw [AEMeasurable.map_map_of_aemeasurable hm.aemeasurable hU,
     AEMeasurable.map_map_of_aemeasurable hm.aemeasurable hV]
@@ -109,15 +109,15 @@ theorem aemeasurable_continuousMap_of_eval_on_dense
     [TopologicalSpace S] [PolishSpace S] [MeasurableSpace S] [BorelSpace S]
     {P : Measure Ω} {U : Ω → C(I, S)}
     (D : Set I) [Countable D] (hD : Dense D)
-    (hU : ∀ x : D, AEMeasurable (fun ω => U ω x.1) P) : AEMeasurable U P := by
+    (hU : ∀ x : D, AEMeasurable (fun ω => U ω x.val) P) : AEMeasurable U P := by
   let m := TopologicalSpace.upgradeIsCompletelyMetrizable S
   let : MetricSpace S := m.toMetricSpace
   let : CompleteSpace S := m.toCompleteSpace
-  let e : C(I, S) → D → S := fun f x => f x.1
+  let e : C(I, S) → D → S := fun f x => f x.val
   -- Dense evaluations separate continuous paths and give a measurable embedding.
   have he : MeasurableEmbedding e := by
     apply Continuous.measurableEmbedding
-    · exact continuous_pi fun x => continuous_eval_const x.1
+    · exact continuous_pi fun x => continuous_eval_const x.val
     · intro f g h
       apply ContinuousMap.ext
       intro x
@@ -137,6 +137,6 @@ theorem aemeasurable_continuousMap_of_eval
     (hU : ∀ x, AEMeasurable (fun ω => U ω x) P) : AEMeasurable U P := by
   obtain ⟨D, hDc, hD⟩ := TopologicalSpace.exists_countable_dense I
   let := hDc.to_subtype
-  exact aemeasurable_continuousMap_of_eval_on_dense D hD (fun x => hU x.1)
+  exact aemeasurable_continuousMap_of_eval_on_dense D hD (fun x => hU x.val)
 
 end PathLaws

@@ -868,9 +868,9 @@ def mergeSort {A : Type*} (le : A → A → Bool) (xs : List A) : List A × ℕ 
   | a :: b :: l =>
     let split := List.MergeSort.Internal.splitInTwo ⟨a :: b :: l, rfl⟩
     have _leftShort : split.1.val.length < (a :: b :: l).length :=
-      Eq.mpr (congrArg (fun len => len < l.length + 2) split.1.2) (splitLeftShort l.length)
+      Eq.mpr (congrArg (fun len => len < l.length + 2) split.1.property) (splitLeftShort l.length)
     have _rightShort : split.2.val.length < (a :: b :: l).length :=
-      Eq.mpr (congrArg (fun len => len < l.length + 2) split.2.2)
+      Eq.mpr (congrArg (fun len => len < l.length + 2) split.2.property)
         (Nat.div_lt_self (Nat.zero_lt_succ (l.length + 1)) (Nat.lt_succ_self 1))
     let left := mergeSort le split.1;
     let right := mergeSort le split.2

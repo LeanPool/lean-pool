@@ -252,7 +252,7 @@ theorem detectsClosedSetOnIcc_iff
 /-- Restrict an ordinary continuous path to a compact initial time interval. -/
 def restrictIic (t : NNReal) (omega : ContinuousPath alpha) : C(Set.Iic t, alpha) where
   toFun s := omega s
-  continuous_toFun := omega.continuous.comp continuous_subtype_val
+  continuous_toFun := omega.continuous.comp continuous_subtypeVal
 
 /-- The event that a continuous path meets `F` at or before time `t`. -/
 def hitsSetBy (t : NNReal) (F : Set alpha) : Set (ContinuousPath alpha) :=

@@ -82,7 +82,7 @@ lemma InGeneralPosition.comp_injective {ι κ : Type*} {v : ι → E}
   have hind : AffineIndependent ℝ (fun i : ((s.image f : Finset ι) : Set ι) => v i) :=
     hv (s.image f) hcard
   let emb : (s : Set κ) ↪ ((s.image f : Finset ι) : Set ι) :=
-    ⟨fun x => ⟨f x.1, Finset.mem_coe.mpr (Finset.mem_image_of_mem f (Finset.mem_coe.mp x.2))⟩,
+    ⟨fun x => ⟨f x.val, Finset.mem_coe.mpr (Finset.mem_image_of_mem f (Finset.mem_coe.mp x.property))⟩,
       fun a b hab => Subtype.ext (hf (congrArg Subtype.val hab))⟩
   exact hind.comp_embedding emb
 
@@ -350,12 +350,12 @@ theorem exists_generalPosition_polytope_dist_lt (K : ConvexBody E) {ε : ℝ} (h
   have hm : 0 < m := Finset.card_pos.mpr hT_ne
   have _ : Nonempty (Fin m) := Fin.pos_iff_nonempty.mp hm
   let e : T ≃ Fin m := T.equivFin
-  let v : Fin m → E := fun i => (e.symm i).1
+  let v : Fin m → E := fun i => (e.symm i).val
   have hrange_v : Set.range v = (T : Set E) := by
     ext x
     simp only [Set.mem_range, v, Finset.mem_coe]
     constructor
-    · rintro ⟨i, rfl⟩; exact (e.symm i).2
+    · rintro ⟨i, rfl⟩; exact (e.symm i).property
     · intro hx; exact ⟨e ⟨x, hx⟩, by simp⟩
   obtain ⟨w, hw_gp, hw_dist⟩ := exists_generalPosition_dist_lt v (half_pos hε)
   let S : Finset E := Finset.univ.image w
@@ -469,10 +469,10 @@ theorem exists_inscribed_generalPosition_polytope_dist_lt (K : ConvexBody E)
   have _ : Nonempty (Fin m) := Fin.pos_iff_nonempty.mp hm_pos
   let e : T ≃ Fin T.card := T.equivFin
   let u : Fin m → E := fun i =>
-    if hi : i.1 < T.card then (e.symm ⟨i.1, hi⟩).1 else x₀
+    if hi : i.val < T.card then (e.symm ⟨i.val, hi⟩).val else x₀
   have hu_mem : ∀ i, u i ∈ T := fun i => by
     dsimp only [u]; split_ifs with hi
-    · exact (e.symm ⟨i.1, hi⟩).2
+    · exact (e.symm ⟨i.val, hi⟩).property
     · exact Finset.mem_insert_self x₀ T₀
   have hrange_u : Set.range u = (T : Set E) := by
     ext y
@@ -481,7 +481,7 @@ theorem exists_inscribed_generalPosition_polytope_dist_lt (K : ConvexBody E)
     · rintro ⟨i, rfl⟩; exact hu_mem i
     · intro hy
       let j : Fin T.card := e ⟨y, hy⟩
-      refine ⟨⟨j.1, Nat.lt_of_lt_of_le j.2 (Nat.le_add_right _ _)⟩, ?_⟩
+      refine ⟨⟨j.val, Nat.lt_of_lt_of_le j.isLt (Nat.le_add_right _ _)⟩, ?_⟩
       simp [u, j]
   let v : Fin m → E := fun i => shrink (u i)
   -- Step 4: Perturb `v` by `δ = min (α * r) (ε / 3)` into general position `w`.

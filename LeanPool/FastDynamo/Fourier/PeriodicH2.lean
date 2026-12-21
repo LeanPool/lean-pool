@@ -453,14 +453,14 @@ The `H²`-to-`L²` embedding is the first projection: it returns the physical fi
 graph element.
 -/
 @[simp] theorem transverseH2Embedding_apply (b : TransverseVecH2 ι) :
-    transverseH2Embedding b = b.1.1 :=
+    transverseH2Embedding b = b.val.1 :=
   rfl
 
 /-- The physical `L²` field uniquely determines its weighted coefficient certificate. -/
 theorem transverseH2Embedding_injective :
     Function.Injective (transverseH2Embedding (ι := ι)) := by
   intro x y hxy
-  change x.1.1 = y.1.1 at hxy
+  change x.val.1 = y.val.1 at hxy
   apply Subtype.ext
   apply Prod.ext
   · exact hxy
@@ -468,23 +468,23 @@ theorem transverseH2Embedding_injective :
     intro i
     apply lp.ext
     funext n
-    have hxker : x.1 ∈ (transverseH2Constraint n i).ker :=
+    have hxker : x.val ∈ (transverseH2Constraint n i).ker :=
       (Submodule.mem_iInf _).mp
-        ((Submodule.mem_iInf _).mp x.2 n) i
-    have hyker : y.1 ∈ (transverseH2Constraint n i).ker :=
+        ((Submodule.mem_iInf _).mp x.property n) i
+    have hyker : y.val ∈ (transverseH2Constraint n i).ker :=
       (Submodule.mem_iInf _).mp
-        ((Submodule.mem_iInf _).mp y.2 n) i
-    change (x.1.2 i) n -
-      (transverseH2Weight n : ℂ) * transverseCoeffCLM n i x.1.1 = 0 at hxker
-    change (y.1.2 i) n -
-      (transverseH2Weight n : ℂ) * transverseCoeffCLM n i y.1.1 = 0 at hyker
+        ((Submodule.mem_iInf _).mp y.property n) i
+    change (x.val.2 i) n -
+      (transverseH2Weight n : ℂ) * transverseCoeffCLM n i x.val.1 = 0 at hxker
+    change (y.val.2 i) n -
+      (transverseH2Weight n : ℂ) * transverseCoeffCLM n i y.val.1 = 0 at hyker
     calc
-      (x.1.2 i) n =
-          (transverseH2Weight n : ℂ) * transverseCoeffCLM n i x.1.1 :=
+      (x.val.2 i) n =
+          (transverseH2Weight n : ℂ) * transverseCoeffCLM n i x.val.1 :=
         sub_eq_zero.mp hxker
-      _ = (transverseH2Weight n : ℂ) * transverseCoeffCLM n i y.1.1 := by
+      _ = (transverseH2Weight n : ℂ) * transverseCoeffCLM n i y.val.1 := by
         rw [hxy]
-      _ = (y.1.2 i) n := (sub_eq_zero.mp hyker).symm
+      _ = (y.val.2 i) n := (sub_eq_zero.mp hyker).symm
 
 /-! ## Fourier derivative candidates by bounded multipliers -/
 
@@ -642,7 +642,7 @@ theorem transverseH2WeightedCoeffs_apply
     (transverseH2WeightedCoeffs b i) n =
       (transverseH2Weight n : ℂ) *
         transverseCoeffCLM n i (transverseH2Embedding b) := by
-  exact (mem_transverseH2Submodule_iff b.1.1 b.1.2).mp b.2 n i
+  exact (mem_transverseH2Submodule_iff b.val.1 b.val.2).mp b.property n i
 
 /-- One Fourier-characterized transverse derivative candidate as a bounded map `H² → L²`. -/
 def transverseVecDerivFromH2 (ι : Type*) [Fintype ι] [DecidableEq ι] (j : Fin 2) :

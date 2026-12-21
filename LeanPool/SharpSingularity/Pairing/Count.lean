@@ -58,21 +58,21 @@ theorem not_p_apply {τ : Equiv.Perm {x // p x}} {σ : Equiv.Perm α}
   intro hp
   have h1 := hσ.2 (σ x) hp
   rw [(hσ.1 x).1] at h1
-  exact hx (h1 ▸ (τ ⟨σ x, hp⟩).2)
+  exact hx (h1 ▸ (τ ⟨σ x, hp⟩).property)
 
 /-- Restriction of an extension of `τ` to the complement. -/
 def restrictFun {τ : Equiv.Perm {x // p x}} (σ : {σ : Equiv.Perm α //
     IsFPFInv σ ∧ ∀ x (hx : p x), σ x = τ ⟨x, hx⟩}) (x : {x // ¬ p x}) : {x // ¬ p x} :=
-  ⟨σ.1 x.1, not_p_apply p σ.2 x.2⟩
+  ⟨σ.val x.val, not_p_apply p σ.property x.property⟩
 
 omit [DecidablePred p] in
 theorem restrictFun_involutive {τ : Equiv.Perm {x // p x}} (σ : {σ : Equiv.Perm α //
     IsFPFInv σ ∧ ∀ x (hx : p x), σ x = τ ⟨x, hx⟩}) : Function.Involutive (restrictFun p σ) :=
-  fun x => Subtype.ext (σ.2.1 x.1).1
+  fun x => Subtype.ext (σ.property.1 x.val).1
 
 /-- Gluing `τ` on `{p}` with a pairing `ρ` of `{¬p}`. -/
 def glueFun (τ : Equiv.Perm {x // p x}) (ρ : Equiv.Perm {x // ¬ p x}) (x : α) : α :=
-  if hx : p x then (τ ⟨x, hx⟩).1 else (ρ ⟨x, hx⟩).1
+  if hx : p x then (τ ⟨x, hx⟩).val else (ρ ⟨x, hx⟩).val
 
 variable {p}
 
@@ -81,10 +81,10 @@ theorem glueFun_involutive {τ : Equiv.Perm {x // p x}} (hτ : IsFPFInv τ)
   intro x
   unfold glueFun
   by_cases hx : p x
-  · rw [dite_eq_left hx, dite_eq_left (τ ⟨x, hx⟩).2]
+  · rw [dite_eq_left hx, dite_eq_left (τ ⟨x, hx⟩).property]
     simp only [Subtype.coe_eta]
     rw [(hτ _).1]
-  · rw [dite_eq_right hx, dite_eq_right (ρ ⟨x, hx⟩).2]
+  · rw [dite_eq_right hx, dite_eq_right (ρ ⟨x, hx⟩).property]
     simp only [Subtype.coe_eta]
     rw [(hρ _).1]
 
@@ -105,28 +105,28 @@ def extensionEquiv (τ : Equiv.Perm {x // p x}) (hτ : IsFPFInv τ) :
     {σ : Equiv.Perm α // IsFPFInv σ ∧ ∀ x (hx : p x), σ x = τ ⟨x, hx⟩} ≃
       {ρ : Equiv.Perm {x // ¬ p x} // IsFPFInv ρ} where
   toFun σ := ⟨(restrictFun_involutive p σ).toPerm,
-    fun x => ⟨restrictFun_involutive p σ x, fun h => (σ.2.1 x.1).2 (congrArg Subtype.val h)⟩⟩
-  invFun ρ := ⟨(glueFun_involutive hτ ρ.2).toPerm,
-    fun x => ⟨glueFun_involutive hτ ρ.2 x, glueFun_ne hτ ρ.2 x⟩,
+    fun x => ⟨restrictFun_involutive p σ x, fun h => (σ.property.1 x.val).2 (congrArg Subtype.val h)⟩⟩
+  invFun ρ := ⟨(glueFun_involutive hτ ρ.property).toPerm,
+    fun x => ⟨glueFun_involutive hτ ρ.property x, glueFun_ne hτ ρ.property x⟩,
     fun x hx => by
-      change glueFun p τ ρ.1 x = _
+      change glueFun p τ ρ.val x = _
       unfold glueFun
       rw [dite_eq_left hx]⟩
   left_inv σ := by
     apply Subtype.ext
     ext x
-    change glueFun p τ _ x = σ.1 x
+    change glueFun p τ _ x = σ.val x
     unfold glueFun
     by_cases hx : p x
-    · rw [dite_eq_left hx, σ.2.2 x hx]
+    · rw [dite_eq_left hx, σ.property.2 x hx]
     · rw [dite_eq_right hx]
       rfl
   right_inv ρ := by
     apply Subtype.ext
     ext x
-    change (glueFun p τ ρ.1 x.1) = (ρ.1 x).1
+    change (glueFun p τ ρ.val x.val) = (ρ.val x).val
     unfold glueFun
-    rw [dite_eq_right x.2]
+    rw [dite_eq_right x.property]
 
 end Extension
 
@@ -173,18 +173,18 @@ def fixPairEquiv {a b : α} (hab : a ≠ b) :
 open Classical in
 theorem card_fpfInv_eq_sum (a : α) :
     Fintype.card {σ : Equiv.Perm α // IsFPFInv σ} =
-      ∑ b : {b // b ≠ a}, Fintype.card {ρ : Equiv.Perm {x // ¬ (x = a ∨ x = b.1)} // IsFPFInv ρ}
+      ∑ b : {b // b ≠ a}, Fintype.card {ρ : Equiv.Perm {x // ¬ (x = a ∨ x = b.val)} // IsFPFInv ρ}
         := by
   classical
   rw [← Fintype.card_sigma]
   refine Fintype.card_congr ?_
   refine (Equiv.sigmaFiberEquiv (fun σ : {σ : Equiv.Perm α // IsFPFInv σ} =>
-    (⟨σ.1 a, (σ.2 a).2⟩ : {b // b ≠ a}))).symm.trans ?_
+    (⟨σ.val a, (σ.property a).2⟩ : {b // b ≠ a}))).symm.trans ?_
   refine Equiv.sigmaCongrRight fun b => ?_
-  refine Equiv.trans ?_ (fixPairEquiv b.2.symm)
+  refine Equiv.trans ?_ (fixPairEquiv b.property.symm)
   exact {
-    toFun := fun σ => ⟨σ.1.1, σ.1.2, congrArg Subtype.val σ.2⟩
-    invFun := fun σ => ⟨⟨σ.1, σ.2.1⟩, Subtype.ext σ.2.2⟩
+    toFun := fun σ => ⟨σ.val.val, σ.val.property, congrArg Subtype.val σ.property⟩
+    invFun := fun σ => ⟨⟨σ.val, σ.property.1⟩, Subtype.ext σ.property.2⟩
     left_inv := fun _ => rfl
     right_inv := fun _ => rfl }
 

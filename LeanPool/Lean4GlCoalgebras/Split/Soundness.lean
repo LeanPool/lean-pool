@@ -527,9 +527,9 @@ lemma chain_model_prop {𝕏 : Proof}
   (w_prop : ¬evaluateSSeq (M, w) Γ)
   : ∀ n,
       (¬ (r 𝕏.α (chain prop w_prop n).1).isBox →
-        (chain prop w_prop n).2.1 = (chain prop w_prop (n + 1)).2.1) ∧
+        (chain prop w_prop n).2.val = (chain prop w_prop (n + 1)).2.val) ∧
       ((r 𝕏.α (chain prop w_prop n).1).isBox →
-        M.R (chain prop w_prop n).2.1 (chain prop w_prop (n + 1)).2.1)
+        M.R (chain prop w_prop n).2.val (chain prop w_prop (n + 1)).2.val)
   := by
   intro n
   constructor
@@ -566,11 +566,11 @@ lemma has_children_of_chain_model {𝕏 : Proof}
   {M : Model W}
   {w : W}
   (w_prop : ¬evaluateSSeq (M, w) Γ) :
-  ∀ n, ∃ m, M.R (chain prop w_prop n).2.1 (chain prop w_prop (n + m)).2.1 := by
+  ∀ n, ∃ m, M.R (chain prop w_prop n).2.val (chain prop w_prop (n + m)).2.val := by
   intro n
   by_contra h
   have h := by simpa using h
-  have g1 : ∀ m, (chain prop w_prop n).2.1 = (chain prop w_prop (n + m)).2.1 := by
+  have g1 : ∀ m, (chain prop w_prop n).2.val = (chain prop w_prop (n + m)).2.val := by
     intro m
     induction m
     · rfl
@@ -616,8 +616,8 @@ noncomputable def incChainEventualIncChain {β}
 lemma inc_chain_eventual_inc_chain_prop {β}
   {Q : β → β → Prop} {g : ℕ → β}
   (Q_prop : ∀ n, ∃ m, Q (g n) (g m)) :
-  ∀ n, Q (incChainEventualIncChain Q_prop n).1
-         (incChainEventualIncChain Q_prop (n + 1)).1
+  ∀ n, Q (incChainEventualIncChain Q_prop n).val
+         (incChainEventualIncChain Q_prop (n + 1)).val
    := by
     intro n
     conv =>
@@ -638,12 +638,12 @@ lemma soundness (Γ : SplitSequent) : SplitSequent.isTrue Γ → ⊨ Γ := by
   simp only [SplitSequent.isValid, not_forall] at h
   have ⟨W, M, w, w_prop⟩ := h
   apply (wellFounded_iff_isEmpty_descending_chain.1 M.con_wf).false
-  use fun k ↦ (@incChainEventualIncChain _ M.R (fun n ↦ (chain prop w_prop n).2.1)
+  use fun k ↦ (@incChainEventualIncChain _ M.R (fun n ↦ (chain prop w_prop n).2.val)
     (by
       intro n
       have ⟨m, m_prop⟩ := has_children_of_chain_model prop w_prop n
-      use n + m) k).1
-  exact fun k ↦ @inc_chain_eventual_inc_chain_prop _ M.R (fun n ↦ (chain prop w_prop n).2.1)
+      use n + m) k).val
+  exact fun k ↦ @inc_chain_eventual_inc_chain_prop _ M.R (fun n ↦ (chain prop w_prop n).2.val)
     (by
       intro n
       have ⟨m, m_prop⟩ := has_children_of_chain_model prop w_prop n

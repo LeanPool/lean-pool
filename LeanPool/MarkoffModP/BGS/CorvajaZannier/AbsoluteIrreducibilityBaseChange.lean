@@ -122,8 +122,8 @@ theorem irreducible_map_of_irreducible_map_isAlgClosed
       if hm : m ∈ h.support then Sum.inl (Sum.inr ⟨m, hm⟩) else invH
     let val : V → F := fun v =>
       match v with
-      | Sum.inl (Sum.inl m) => g.coeff m.1
-      | Sum.inl (Sum.inr m) => h.coeff m.1
+      | Sum.inl (Sum.inl m) => g.coeff m.val
+      | Sum.inl (Sum.inr m) => h.coeff m.val
       | Sum.inr j => if j = 0 then (g.coeff mg)⁻¹ else (h.coeff mh)⁻¹
     let ψ : MvPolynomial V K →+* F := MvPolynomial.eval₂Hom iF val
     let G : MvPolynomial σ (MvPolynomial V K) :=
@@ -183,7 +183,7 @@ theorem irreducible_map_of_irreducible_map_isAlgClosed
       have hDzero : MvPolynomial.map θ D = 0 := by
         ext m
         rw [MvPolynomial.coeff_map]
-        simp only [AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply]
+        simp only [AddMonoidAlgebra.coeff_zero, FunLike.coe_zero, Pi.zero_apply]
         exact hker_specialize (hcoeffD m)
       simp only [D, map_sub, map_mul] at hDzero
       have hmapfAE : MvPolynomial.map θ fA =

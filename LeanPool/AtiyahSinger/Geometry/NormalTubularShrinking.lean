@@ -50,7 +50,7 @@ theorem exists_isOpen_superset_injOn_of_isClosedEmbedding
         ∀ b : s, f b ∈ closure v → (b : X) ∈ u := by
     intro a
     obtain ⟨u, hu, hau, hfu⟩ := hloc a a.property
-    obtain ⟨w, hw, hwu⟩ := he.isInducing.isOpen_iff.mp (hu.preimage continuous_subtype_val)
+    obtain ⟨w, hw, hwu⟩ := he.isInducing.isOpen_iff.mp (hu.preimage continuous_subtypeVal)
     have haw : f a ∈ w := by
       have ha : a ∈ (Subtype.val : s → X) ⁻¹' u := hau
       rwa [← hwu] at ha

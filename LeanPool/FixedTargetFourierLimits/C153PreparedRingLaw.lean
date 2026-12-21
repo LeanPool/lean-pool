@@ -47,7 +47,7 @@ private theorem pmfFourier_ext {p r : PMF ℤ}
     rw [charFun_apply_real, integral_map hf.aemeasurable (by fun_prop), pmfFourier]
     congr 1
     funext x
-    rw [← Complex.exp_int_mul]
+    rw [← Complex.exp_intCast_mul]
     congr 1
     simp only [f, Complex.ofReal_intCast]
     ring

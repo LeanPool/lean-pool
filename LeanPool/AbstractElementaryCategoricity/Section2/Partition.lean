@@ -93,12 +93,12 @@ lemma card_ksubset {β : Type u} [LinearOrder β] {μ : Cardinal.{u}}
     (hμ : #β ≤ μ) (hinf : aleph0 ≤ μ) {n : ℕ} (hn : 0 < n) :
     # {s : Finset β // s.card = n} ≤ μ := by
   let f : {s : Finset β // s.card = n} → (Fin n → β) :=
-    fun s i => s.1.orderEmbOfFin s.2 i
+    fun s i => s.val.orderEmbOfFin s.property i
   have hinj : Function.Injective f := by
     intro s t hst
     apply Subtype.ext
     apply Finset.coe_injective
-    rw [← Finset.range_orderEmbOfFin s.1 s.2, ← Finset.range_orderEmbOfFin t.1 t.2]
+    rw [← Finset.range_orderEmbOfFin s.val s.property, ← Finset.range_orderEmbOfFin t.val t.property]
     exact congrArg Set.range (funext (congrFun hst))
   have hfun : #(Fin n → β) = #β ^ n := by
     have hequiv : #(Fin n → β) = #(ULift.{u} (Fin n) → β) :=
@@ -202,13 +202,13 @@ lemma homogeneous_of_end {k : ℕ} {ξ ν : Cardinal.{u}}
       ∃ c : ξ.ord.ToType, ∀ (s : Finset α) (hs : s.card = k + 2),
         (∀ x ∈ s, x ∈ t) → color ⟨s, hs⟩ = c := by
   let colorH : {s : Finset (↥H) // s.card = k + 1} → ξ.ord.ToType := fun s =>
-    let mapped : Finset α := s.1.map (Function.Embedding.subtype (fun x => x ∈ H))
+    let mapped : Finset α := s.val.map (Function.Embedding.subtype (fun x => x ∈ H))
     have hcardS : mapped.card = k + 1 := by
-      rw [Finset.card_map, s.2]
+      rw [Finset.card_map, s.property]
     have hsub : ∀ x ∈ mapped, x ∈ H := by
       intro x hx
       obtain ⟨z, _, hz⟩ := Finset.mem_map.mp hx
-      exact hz ▸ z.2
+      exact hz ▸ z.property
     endColor e color hlim mapped hcardS hsub
   obtain ⟨t0, ht0, c, hc⟩ := ih (↥H) (by
     simpa using hcard) colorH
@@ -216,7 +216,7 @@ lemma homogeneous_of_end {k : ℕ} {ξ ν : Cardinal.{u}}
   have htH : t ⊆ H := by
     intro x hx
     obtain ⟨z, _, rfl⟩ := hx
-    exact z.2
+    exact z.property
   have htcard : ν ≤ #t :=
     ht0.trans_eq (Cardinal.mk_image_eq Subtype.val_injective).symm
   refine ⟨t, htH, htcard, c, ?_⟩
@@ -273,7 +273,7 @@ lemma homogeneous_of_end {k : ℕ} {ξ ν : Cardinal.{u}}
     have hsubMap : ∀ x ∈ s0.map (Function.Embedding.subtype (fun x => x ∈ H)), x ∈ H := by
       intro x hx
       obtain ⟨z, _, hz⟩ := Finset.mem_map.mp hx
-      exact hz ▸ z.2
+      exact hz ▸ z.property
     have hcolorH : colorH ⟨s0, hs0⟩ =
         endColor e color hlim (s0.map (Function.Embedding.subtype (fun x => x ∈ H)))
           (by rw [Finset.card_map, hs0]) hsubMap := by
@@ -377,13 +377,13 @@ noncomputable def subsetColor {m : ℕ} {idx α C : Type u} [LinearOrder idx]
     (color : {s : Finset α // s.card = m + 1} → C) (default : C)
     {i : idx} (g : {j : idx // j ≤ i} → α) (u : α)
     (s : {t : Finset idx // t.card = m}) : C :=
-  if hsub : ∀ x ∈ s.1, x ≤ i then
-    let gS : {x // x ∈ s.1} → α := fun z => g ⟨z.1, hsub z.1 z.2⟩
+  if hsub : ∀ x ∈ s.val, x ≤ i then
+    let gS : {x // x ∈ s.val} → α := fun z => g ⟨z.val, hsub z.val z.property⟩
     if hinj : Function.Injective gS then
-      let image := (s.1.attach).map ⟨gS, hinj⟩
+      let image := (s.val.attach).map ⟨gS, hinj⟩
       if hnot : u ∉ image then
         color ⟨insert u image, by
-          rw [Finset.card_insert_of_notMem hnot, Finset.card_map, Finset.card_attach, s.2]⟩
+          rw [Finset.card_insert_of_notMem hnot, Finset.card_map, Finset.card_attach, s.property]⟩
       else
         default
     else
@@ -399,8 +399,8 @@ noncomputable def nodePrefix {idx α : Type u} [LinearOrder idx]
   let incoming : Set α := {x | ∀ j (hj : j < i), x ∈ rec j hj}
   let x := leastOf e incoming h
   fun z =>
-    if hz : z.1 < i then
-      leastOf e {y | ∀ t (ht : t < z.1), y ∈ rec t (lt_trans ht hz)}
+    if hz : z.val < i then
+      leastOf e {y | ∀ t (ht : t < z.val), y ∈ rec t (lt_trans ht hz)}
         ⟨Classical.choose h, fun t ht => (Classical.choose_spec h) t (lt_trans ht hz)⟩
     else
       x
@@ -496,11 +496,11 @@ lemma named_le {m : ℕ} {idx α : Type u} [LinearOrder idx] [WellFoundedLT idx]
     namedAt e color default p.1 p.2 = some x}
   let pick : ↥Removed →
       (idx → ({t : Finset idx // t.card = m} → ξ.ord.ToType)) × idx :=
-    fun z => Classical.choose z.2
+    fun z => Classical.choose z.property
   have hinj : Function.Injective pick := by
     intro a b hab
-    have ha := Classical.choose_spec a.2
-    have hb := Classical.choose_spec b.2
+    have ha := Classical.choose_spec a.property
+    have hb := Classical.choose_spec b.property
     dsimp [pick] at hab
     rw [hab] at ha
     have : some (a : α) = some (b : α) := ha.symm.trans hb
@@ -613,10 +613,10 @@ lemma nodePrefix_congr {idx α : Type u} [LinearOrder idx]
       exact hx j hj
   funext z
   unfold nodePrefix
-  by_cases hz : z.1 < i
+  by_cases hz : z.val < i
   · simp only [hz, dite_true]
-    have hsub : ({y | ∀ t (ht : t < z.1), y ∈ rec1 t (lt_trans ht hz)} : Set α) =
-        {y | ∀ t (ht : t < z.1), y ∈ rec2 t (lt_trans ht hz)} := by
+    have hsub : ({y | ∀ t (ht : t < z.val), y ∈ rec1 t (lt_trans ht hz)} : Set α) =
+        {y | ∀ t (ht : t < z.val), y ∈ rec2 t (lt_trans ht hz)} := by
       ext y
       constructor
       · intro hy t ht
@@ -796,12 +796,12 @@ lemma subsetColor_apply {m : ℕ} {idx α C : Type u} [LinearOrder idx]
     (color : {s : Finset α // s.card = m + 1} → C) (default : C)
     {i : idx} (g : {j : idx // j ≤ i} → α)
     (s : {t : Finset idx // t.card = m})
-    (hsub : ∀ x ∈ s.1, x ≤ i)
-    (hinj : Function.Injective (fun z : {x // x ∈ s.1} => g ⟨z.1, hsub z.1 z.2⟩))
-    {v : α} (hnot : v ∉ (s.1.attach).map ⟨fun z => g ⟨z.1, hsub z.1 z.2⟩, hinj⟩) :
+    (hsub : ∀ x ∈ s.val, x ≤ i)
+    (hinj : Function.Injective (fun z : {x // x ∈ s.val} => g ⟨z.val, hsub z.val z.property⟩))
+    {v : α} (hnot : v ∉ (s.val.attach).map ⟨fun z => g ⟨z.val, hsub z.val z.property⟩, hinj⟩) :
     subsetColor color default g v s =
-      color ⟨insert v ((s.1.attach).map ⟨fun z => g ⟨z.1, hsub z.1 z.2⟩, hinj⟩), by
-        rw [Finset.card_insert_of_notMem hnot, Finset.card_map, Finset.card_attach, s.2]⟩ := by
+      color ⟨insert v ((s.val.attach).map ⟨fun z => g ⟨z.val, hsub z.val z.property⟩, hinj⟩), by
+        rw [Finset.card_insert_of_notMem hnot, Finset.card_map, Finset.card_attach, s.property]⟩ := by
   unfold subsetColor
   rw [dite_eq_left hsub, dite_eq_left hinj, dite_eq_left hnot]
 
@@ -852,11 +852,11 @@ lemma branch_end {m : ℕ} {idx α : Type u} [LinearOrder idx] [WellFoundedLT id
     let idxOf : (p : α) → p ∈ H → idx := fun p hp => Classical.choose (Set.mem_range.mp hp)
     have hidxOf : ∀ p (hp : p ∈ H), point (idxOf p hp) = p :=
       fun p hp => Classical.choose_spec (Set.mem_range.mp hp)
-    let heights : Finset idx := s.attach.map ⟨fun z => idxOf z.1 (hH z.1 z.2), by
+    let heights : Finset idx := s.attach.map ⟨fun z => idxOf z.val (hH z.val z.property), by
       intro a b hab
       apply Subtype.ext
       have hpoints := congrArg point hab
-      rw [hidxOf a.1 (hH a.1 a.2), hidxOf b.1 (hH b.1 b.2)] at hpoints
+      rw [hidxOf a.val (hH a.val a.property), hidxOf b.val (hH b.val b.property)] at hpoints
       exact hpoints⟩
     have hcardHeights : heights.card = m := by
       rw [Finset.card_map, Finset.card_attach, hs]
@@ -864,7 +864,7 @@ lemma branch_end {m : ℕ} {idx α : Type u} [LinearOrder idx] [WellFoundedLT id
     let i : idx := heights.max' hneHeights
     have hi : i ∈ heights := Finset.max'_mem heights hneHeights
     obtain ⟨z0, hz0, hz0i⟩ := Finset.mem_map.mp hi
-    have hz0i' : idxOf z0.1 (hH z0.1 z0.2) = i := hz0i
+    have hz0i' : idxOf z0.val (hH z0.val z0.property) = i := hz0i
     have hinc : ({p | ∀ t (ht : t < i), p ∈ follow e color default u t} : Set α).Nonempty :=
       ⟨u, fun t _ht => survivor_in_follow e color default hu t⟩
     let g := nodePrefix e i (fun t _ht => follow e color default u t) hinc
@@ -878,8 +878,8 @@ lemma branch_end {m : ℕ} {idx α : Type u} [LinearOrder idx] [WellFoundedLT id
             exact (branchPoint_lt e color default hu hlt).le
           · have heqi : idxOf x hx = i := le_antisymm hle' (le_of_not_gt hlt)
             rw [← hidxOf x hx, heqi]
-        have hzE : e (z0.1) < e x := haboveX z0.1 z0.2
-        rw [← hidxOf z0.1 (hH z0.1 z0.2), hz0i'] at hzE
+        have hzE : e (z0.val) < e x := haboveX z0.val z0.property
+        rw [← hidxOf z0.val (hH z0.val z0.property), hz0i'] at hzE
         exact (not_le_of_gt hzE) hleE
       · by_contra hle
         have hle' : idxOf y hy ≤ i := le_of_not_gt hle
@@ -889,8 +889,8 @@ lemma branch_end {m : ℕ} {idx α : Type u} [LinearOrder idx] [WellFoundedLT id
             exact (branchPoint_lt e color default hu hlt).le
           · have heqi : idxOf y hy = i := le_antisymm hle' (le_of_not_gt hlt)
             rw [← hidxOf y hy, heqi]
-        have hzE : e (z0.1) < e y := haboveY z0.1 z0.2
-        rw [← hidxOf z0.1 (hH z0.1 z0.2), hz0i'] at hzE
+        have hzE : e (z0.val) < e y := haboveY z0.val z0.property
+        rw [← hidxOf z0.val (hH z0.val z0.property), hz0i'] at hzE
         exact (not_le_of_gt hzE) hleE
     have hxFollow : x ∈ follow e color default u i := by
       rw [← hidxOf x hx]
@@ -904,25 +904,25 @@ lemma branch_end {m : ℕ} {idx α : Type u} [LinearOrder idx] [WellFoundedLT id
     have hsubIdx : ∀ j ∈ heights, j ≤ i := fun j hj => Finset.le_max' heights j hj
     have hprefix : ∀ j (hj : j ∈ heights), g ⟨j, hsubIdx j hj⟩ = point j :=
       fun j hj => nodePrefix_point e color default hu (hsubIdx j hj) hinc
-    have hinjG : Function.Injective (fun z : {j // j ∈ heights} => g ⟨z.1, hsubIdx z.1 z.2⟩) := by
+    have hinjG : Function.Injective (fun z : {j // j ∈ heights} => g ⟨z.val, hsubIdx z.val z.property⟩) := by
       intro a b hab
-      have hpts : point a.1 = point b.1 := by
-        rw [← hprefix a.1 a.2, ← hprefix b.1 b.2]
+      have hpts : point a.val = point b.val := by
+        rw [← hprefix a.val a.property, ← hprefix b.val b.property]
         exact hab
       exact Subtype.ext (branchPoint_injective e color default hu hpts)
-    let image := (heights.attach).map ⟨fun z => g ⟨z.1, hsubIdx z.1 z.2⟩, hinjG⟩
+    let image := (heights.attach).map ⟨fun z => g ⟨z.val, hsubIdx z.val z.property⟩, hinjG⟩
     have himage : image = s := by
       ext p
       constructor
       · intro hp
         obtain ⟨z, hz, hpz⟩ := Finset.mem_map.mp hp
-        have hpz' : g ⟨z.1, hsubIdx z.1 z.2⟩ = p := hpz
-        have hpPoint : p = point z.1 := by rw [← hpz', hprefix z.1 z.2]
-        obtain ⟨w, hw, hwz⟩ := Finset.mem_map.mp z.2
-        have hwz' : idxOf w.1 (hH w.1 w.2) = z.1 := hwz
-        have : p = w.1 := by
-          rw [hpPoint, ← hwz', hidxOf w.1 (hH w.1 w.2)]
-        exact this ▸ w.2
+        have hpz' : g ⟨z.val, hsubIdx z.val z.property⟩ = p := hpz
+        have hpPoint : p = point z.val := by rw [← hpz', hprefix z.val z.property]
+        obtain ⟨w, hw, hwz⟩ := Finset.mem_map.mp z.property
+        have hwz' : idxOf w.val (hH w.val w.property) = z.val := hwz
+        have : p = w.val := by
+          rw [hpPoint, ← hwz', hidxOf w.val (hH w.val w.property)]
+        exact this ▸ w.property
       · intro hp
         have hmem : idxOf p (hH p hp) ∈ heights :=
           Finset.mem_map.mpr ⟨⟨p, hp⟩, Finset.mem_attach _ _, rfl⟩
@@ -1040,15 +1040,15 @@ lemma joint_partition {ξ : Cardinal.{u}} (hξ : aleph0 ≤ ξ) (n : ℕ) {μ : 
       fun i s => color i.castSucc s
     obtain ⟨H0, hH0, hfront⟩ := htail ι hι Ctail (fun i => hC i.castSucc) colorTail
     let colorLast : {s : Finset (↥H0) // s.card = last} → C (Fin.last n) := fun s =>
-      color (Fin.last n) ⟨s.1.map (Function.Embedding.subtype (fun x => x ∈ H0)), by
-        rw [Finset.card_map, s.2]⟩
+      color (Fin.last n) ⟨s.val.map (Function.Embedding.subtype (fun x => x ∈ H0)), by
+        rw [Finset.card_map, s.property]⟩
     obtain ⟨t0, ht0, cLast, hcLast⟩ :=
       erdos_color hξ hμ (hpos (Fin.last n)) (by simpa using hH0) (hC (Fin.last n)) colorLast
     let H : Set ι := (Subtype.val : ↥H0 → ι) '' t0
     have hHH0 : H ⊆ H0 := by
       intro x hx
       obtain ⟨z, _, rfl⟩ := hx
-      exact z.2
+      exact z.property
     refine ⟨H, ?_, ?_⟩
     · exact ht0.trans_eq (Cardinal.mk_image_eq Subtype.val_injective).symm
     · intro i

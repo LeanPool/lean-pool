@@ -45,7 +45,7 @@ theorem stretch_eval {v : ℝ → E} {a b : ℝ} (hv : ContinuousOn v (uIcc a b)
     simp only [AffineMap.lineMap_apply_ring']
     fun_prop
   exact toContinuousMap_eval ((continuous_const (y := b - a)).smul <|
-    hv.comp_continuous hc (fun t => line_mem _ _ t.2)) t
+    hv.comp_continuous hc (fun t => line_mem _ _ t.property)) t
 
 theorem solve_segment [CompleteSpace E] {w : E → E →L[ℝ] E}
     (hw : ContDiff ℝ ∞ w) (h₀ : w 0 = ContinuousLinearMap.id ℝ E) :
@@ -89,7 +89,7 @@ theorem stretch_continuousOn {s : Set ℝ} (hs : Convex ℝ s)
     fun_prop
   exact continuousOn_toContinuousMap ((continuous_fst.snd.sub continuous_fst.fst).continuousOn.smul
     (hv.comp hc.continuousOn (fun p hp =>
-      hs.ordConnected.uIcc_subset hp.1.1 hp.1.2 (line_mem _ _ p.2.2))))
+      hs.ordConnected.uIcc_subset hp.1.1 hp.1.2 (line_mem _ _ p.2.property))))
 
 private theorem cover_point {s : Set ℝ} {x} (hx : x ∈ s) :
     ∃ a ∈ s, ∃ b ∈ s, uIcc a b ∈ 𝓝[s] x := by

@@ -79,7 +79,7 @@ theorem realIntegral_hasDerivAt (f : C(Icc (0 : ℝ) T, E)) (t : ℝ) :
 def integralLinear : C(Icc (0 : ℝ) T,E) →ₗ[ℝ] C(Icc (0 : ℝ) T,E) where
   toFun f := ⟨fun t => realIntegral T hT f t,
     ((show Differentiable ℝ (realIntegral T hT f) from fun t =>
-      (realIntegral_hasDerivAt T hT f t).differentiableAt).continuous).comp continuous_subtype_val⟩
+      (realIntegral_hasDerivAt T hT f t).differentiableAt).continuous).comp continuous_subtypeVal⟩
   map_add' f g := by
     ext t
     exact intervalIntegral.integral_add ((extendPath_continuous T hT f).intervalIntegrable 0 t)

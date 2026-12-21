@@ -232,9 +232,9 @@ theorem baireSpace_of_isOpen_of_dense {Y : Type*} [TopologicalSpace Y] {U : Set 
     (hd : Dense U) [BaireSpace U] : BaireSpace Y := by
   refine ⟨fun f hfo hfd ↦ ?_⟩
   have hint : Dense (⋂ n, ((↑) : U → Y) ⁻¹' f n) :=
-    dense_iInter_of_isOpen (fun n ↦ (hfo n).preimage continuous_subtype_val)
+    dense_iInter_of_isOpen (fun n ↦ (hfo n).preimage continuous_subtypeVal)
       fun n ↦ (hfd n).preimage hU.isOpenMap_subtype_val
-  refine (hd.denseRange_val.dense_image continuous_subtype_val hint).mono ?_
+  refine (hd.denseRange_val.dense_image continuous_subtypeVal hint).mono ?_
   rintro _ ⟨y, hy, rfl⟩
   exact mem_iInter.2 fun n ↦ mem_iInter.1 hy n
 

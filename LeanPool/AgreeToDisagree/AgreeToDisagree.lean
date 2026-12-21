@@ -44,16 +44,16 @@ a set in `Q`. -/
 lemma Partition.le_iff {P Q : Partition α} : P ≤ Q ↔ ∀ s ∈ P, ∃ t ∈ Q, s ⊆ t := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
   · intro s hs
-    have ⟨a, ha⟩ := Setoid.nonempty_of_mem_partition P.2 hs
-    refine ⟨{b | Setoid.mkClasses _ Q.2.2 b a}, ?_, ?_⟩
-    · have := Setoid.mem_classes (Setoid.mkClasses _ Q.2.2) a
-      rwa [Setoid.classes_mkClasses Q.1 Q.2] at this
+    have ⟨a, ha⟩ := Setoid.nonempty_of_mem_partition P.property hs
+    refine ⟨{b | Setoid.mkClasses _ Q.property.2 b a}, ?_, ?_⟩
+    · have := Setoid.mem_classes (Setoid.mkClasses _ Q.property.2) a
+      rwa [Setoid.classes_mkClasses Q.val Q.property] at this
     · refine fun b hb ↦ h fun s' hs' hbs' ↦ ?_
-      rwa [← P.2.pairwiseDisjoint.elim hs hs' <| not_disjoint_iff.2 ⟨b, hb, hbs'⟩]
+      rwa [← P.property.pairwiseDisjoint.elim hs hs' <| not_disjoint_iff.2 ⟨b, hb, hbs'⟩]
   · intro a b hab s hs has
-    have ⟨t, ⟨ht, hat⟩, _⟩ := P.2.2 a
+    have ⟨t, ⟨ht, hat⟩, _⟩ := P.property.2 a
     have ⟨s', hs'⟩ := h t ht
-    rw [Q.2.pairwiseDisjoint.elim hs hs'.1 <| not_disjoint_iff.2 ⟨a, has, hs'.2 hat⟩]
+    rw [Q.property.pairwiseDisjoint.elim hs hs'.1 <| not_disjoint_iff.2 ⟨a, has, hs'.2 hat⟩]
     exact hs'.2 <| hab t ht hat
 
 /-- We call a partition of a measurable space measurable if it consists of measurable sets. -/
@@ -66,13 +66,13 @@ usually measurable but refines all other partitions, even nonmeasurable ones. -/
 lemma Partition.Measurable.mono [MeasurableSpace Ω] {P Q : Partition Ω}
     (hP : P.Measurable) (hP' : P.val.Countable) (hQ : P ≤ Q) : Q.Measurable := by
   intro s hs
-  rw [← inter_univ s, ← P.2.sUnion_eq_univ, sUnion_eq_iUnion, inter_iUnion]
+  rw [← inter_univ s, ← P.property.sUnion_eq_univ, sUnion_eq_iUnion, inter_iUnion]
   have := hP'.to_subtype
   refine MeasurableSet.iUnion fun t ↦ ?_
-  have ⟨s', hs'⟩ := le_iff.1 hQ _ t.2
-  obtain h | h := Q.2.pairwiseDisjoint.eq_or_disjoint hs hs'.1
+  have ⟨s', hs'⟩ := le_iff.1 hQ _ t.property
+  obtain h | h := Q.property.pairwiseDisjoint.eq_or_disjoint hs hs'.1
   · rw [h, inter_eq_right.2 hs'.2]
-    exact hP _ t.2
+    exact hP _ t.property
   · suffices s ∩ t ⊆ ∅ by simp_all
     exact (inter_subset_inter_right s hs'.2).trans <| Set.disjoint_iff.1 h
 
@@ -87,13 +87,13 @@ lemma Partition.Measurable.sup [MeasurableSpace Ω] {P Q : Partition Ω}
 
 /-- `P.class a` is the element of a partition `P : Partition α` that contains `a : α`. -/
 protected def Partition.class (P : Partition α) (a : α) : Set α :=
-  {b | Setoid.mkClasses P.1 P.2.2 b a}
+  {b | Setoid.mkClasses P.val P.property.2 b a}
 
 lemma Partition.mem_class (P : Partition α) (a : α) : a ∈ P.class a :=
-  (Setoid.mkClasses P.1 P.2.2).2.refl _
+  (Setoid.mkClasses P.val P.property.2).iseqv.refl _
 
 lemma Partition.class_mem (P : Partition α) (a : α) : P.class a ∈ P :=
-  (Setoid.classes_mkClasses P.1 P.2 ▸ (Setoid.mkClasses P.1 P.2.2).mem_classes a:)
+  (Setoid.classes_mkClasses P.val P.property ▸ (Setoid.mkClasses P.val P.property.2).mem_classes a:)
 
 lemma Partition.Measurable.measurableSet_class [MeasurableSpace Ω] {P : Partition Ω}
     (hP : P.Measurable) (ω : Ω) : MeasurableSet (P.class ω) :=
@@ -105,11 +105,11 @@ lemma Partition.class_mono {P Q : Partition α} (h : P ≤ Q) (a : α) :
 
 lemma Partition.class_eq_class_of_mem {P : Partition α} {a a' : α} (h : a' ∈ P.class a) :
     P.class a' = P.class a :=
-  (Setoid.eq_eqv_class_of_mem P.2.2 (P.class_mem a) h).symm
+  (Setoid.eq_eqv_class_of_mem P.property.2 (P.class_mem a) h).symm
 
 lemma Partition.class_eq_of_mem {P : Partition α} {s : Set α} {a : α}
     (hs : s ∈ P) (ha : a ∈ s) : P.class a = s :=
-  (Setoid.eq_eqv_class_of_mem P.2.2 hs ha).symm
+  (Setoid.eq_eqv_class_of_mem P.property.2 hs ha).symm
 
 lemma Partition.class_eq_biUnion_of_le {P Q : Partition α} (h : P ≤ Q) (a : α) :
     Q.class a = ⋃ s ∈ {s ∈ P | s ⊆ Q.class a}, s := by
@@ -150,10 +150,10 @@ lemma Partition.countable_of_measure_pos {μ : Measure Ω} [IsProbabilityMeasure
     {P : Partition Ω} (hP : P.Measurable) (hP' : ∀ s ∈ P, μ s > 0) :
     P.val.Countable := by
   rw [← Set.countable_coe_iff, ← Set.countable_univ_iff]
-  convert μ.countable_meas_pos_of_disjoint_iUnion (fun s : P.1 ↦ hP s.1 s.2) ?_ using 1
+  convert μ.countable_meas_pos_of_disjoint_iUnion (fun s : P.val ↦ hP s.val s.property) ?_ using 1
   · ext ⟨s, hs⟩; simp [hP' s hs]
   · intro s t hst
-    exact P.2.pairwiseDisjoint s.2 t.2 (fun h ↦ hst (Subtype.ext h))
+    exact P.property.pairwiseDisjoint s.property t.property (fun h ↦ hst (Subtype.ext h))
 
 lemma Partition.countable_of_pos_measure {μ : Measure Ω} [IsProbabilityMeasure μ]
     (P : Partition Ω) (hP : P.Measurable) (hP' : ∀ s ∈ P, μ s > 0) :
@@ -166,7 +166,7 @@ lemma measure_inter_eq_mul_of_probabilityAt_eq
     (hs : s ∈ P) (hsS : s ⊆ S)
     (hconst : ∀ ω' ∈ S, P.probabilityAt μ E ω' = p) :
     μ (E ∩ s) = p * μ s := by
-  obtain ⟨ω, hω⟩ := Setoid.nonempty_of_mem_partition P.2 hs
+  obtain ⟨ω, hω⟩ := Setoid.nonempty_of_mem_partition P.property hs
   have hprob : μ (E ∩ s) / μ s = p := by
     simpa only [Partition.probabilityAt, Partition.class_eq_of_mem_part hs hω]
       using hconst ω (hsS hω)
@@ -183,7 +183,7 @@ lemma measure_inter_sup_class_eq_mul
   set T := {s ∈ P | s ⊆ S}
   have hT_ctbl : T.Countable := hctbl.mono fun _ hs => hs.1
   have hT_disj : T.PairwiseDisjoint id := fun s hs t ht hne =>
-    P.2.pairwiseDisjoint hs.1 ht.1 (fun heq => hne (heq ▸ rfl))
+    P.property.pairwiseDisjoint hs.1 ht.1 (fun heq => hne (heq ▸ rfl))
   have hT_meas : ∀ s ∈ T, MeasurableSet s := fun s hs => hPm s hs.1
   rw [show μ (E ∩ S) = ∑' (t : T), μ (E ∩ ↑t) by
       conv_lhs => rw [hS, inter_iUnion₂]
@@ -194,7 +194,7 @@ lemma measure_inter_sup_class_eq_mul
       conv_lhs => rw [hS]
       exact measure_biUnion hT_ctbl hT_disj hT_meas]
   simp_rw [show ∀ t : T, μ (E ∩ (t : Set Ω)) = p * μ (t : Set Ω) from
-    fun t => measure_inter_eq_mul_of_probabilityAt_eq P hP' t.2.1 t.2.2 hconst]
+    fun t => measure_inter_eq_mul_of_probabilityAt_eq P hP' t.property.1 t.property.2 hconst]
   exact ENNReal.tsum_mul_left
 
 /-- Let `P` be a partition of `Ω` into measurable non-null sets, `Q` a coarser partition and
@@ -212,13 +212,13 @@ lemma Partition.probabilityAt_eq_of_le {P Q : Partition Ω} (hP : P.Measurable)
     measure_biUnion hP'' ?_ (fun s hs ↦ hP s hs.1), ← ENNReal.tsum_mul_right,
     measure_biUnion hP'' ?_ (fun s hs ↦ hE.inter (hP s hs.1))]
   · congr; ext s
-    have ⟨ω', hω'⟩ := Setoid.nonempty_of_mem_partition P.2 s.2.1
-    rw [← P.class_eq_of_mem s.2.1 hω',
+    have ⟨ω', hω'⟩ := Setoid.nonempty_of_mem_partition P.property s.property.1
+    rw [← P.class_eq_of_mem s.property.1 hω',
       ← ENNReal.eq_div_iff (hP' _ (P.class_mem ω')).ne' (measure_ne_top _ _), eq_comm]
-    exact h _ (s.2.2 hω')
+    exact h _ (s.property.2 hω')
   · exact fun s hs t ht hst ↦
-      (P.2.pairwiseDisjoint hs.1 ht.1 hst).mono inter_subset_right inter_subset_right
-  · exact fun s hs t ht hst ↦ P.2.pairwiseDisjoint hs.1 ht.1 hst
+      (P.property.pairwiseDisjoint hs.1 ht.1 hst).mono inter_subset_right inter_subset_right
+  · exact fun s hs t ht hst ↦ P.property.pairwiseDisjoint hs.1 ht.1 hst
 
 /-- Let `Ω` be a probability measure space, `P₁` and `P₂` two measurable partitions representing
 the information partitions of two agents, `E` a measurable set and `ω` an event. Then if it is

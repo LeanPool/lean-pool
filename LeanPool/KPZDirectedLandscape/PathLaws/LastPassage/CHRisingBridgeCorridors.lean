@@ -32,7 +32,7 @@ noncomputable def chCorridorCenters (T : ℝ) (n : ℕ) (K lWall rWall : ℝ) :
     have hc : Continuous (chCorridorCenterline T n K lWall rWall) := by
       unfold chCorridorCenterline
       fun_prop
-    exact (hc.comp continuous_subtype_val).add continuous_const⟩
+    exact (hc.comp continuous_subtypeVal).add continuous_const⟩
 
 /-- Corwin–Hammond Lemma 5.13, Figure 6 and (47): the explicit centers give the corridor inclusion.
 -/

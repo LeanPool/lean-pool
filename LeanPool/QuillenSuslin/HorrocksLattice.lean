@@ -68,7 +68,7 @@ theorem exists_coord {n : ℕ} {F : (Fin n → A[X]) →ₗ[A[X]] P} (hF : Funct
   let G := (LinearEquiv.ofInjective F hF).symm.toLinearMap ∘ₗ
     LinearMap.codRestrict (LinearMap.range F) (s • LinearMap.id) hsF
   have hG : ∀ p, F (G p) = s • p := fun p => by
-    simp only [G, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+    simp only [G, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
       LinearEquiv.ofInjective_symm_apply, LinearMap.codRestrict_apply, LinearMap.smul_apply,
       LinearMap.id_apply]
   exact ⟨G, hG, fun c => hF (by rw [hG, map_smul])⟩
@@ -276,7 +276,7 @@ theorem free_of_lattice_of_unimodular [Module.Finite A[X] P] [Module.Projective 
     (fun p => LinearMap.mem_ker.mpr (by simp [hφ]))
   have hρ : ∀ p, (ρ p : P) = p - φ p • z := fun _ => rfl
   have hρK : ∀ k : K, ρ k = k := fun k =>
-    Subtype.ext (by rw [hρ, LinearMap.mem_ker.mp k.2, zero_smul, sub_zero])
+    Subtype.ext (by rw [hρ, LinearMap.mem_ker.mp k.property, zero_smul, sub_zero])
   have : Module.Projective A[X] K := Module.Projective.of_split K.subtype ρ (LinearMap.ext hρK)
   have : Module.Finite A[X] K := Module.Finite.of_surjective ρ fun k => ⟨k, hρK k⟩
   let ι : (Fin (m + 1) → A[X]) →ₗ[A[X]] (Fin (m + 2) → A[X]) :=
@@ -309,7 +309,7 @@ theorem free_of_lattice_of_unimodular [Module.Finite A[X] P] [Module.Projective 
     have hdec : δ = δ 0 • Pi.single 0 1 + ι (Fin.tail δ) := by
       ext i
       refine Fin.cases ?_ (fun j => ?_) i <;> simp [hι, Fin.tail]
-    have hφk : φ (F δ) = 0 := by rw [hδ, map_smul, LinearMap.mem_ker.mp k.2, smul_zero]
+    have hφk : φ (F δ) = 0 := by rw [hδ, map_smul, LinearMap.mem_ker.mp k.property, smul_zero]
     rw [hdec, map_add, map_smul, map_add, map_smul, hφ, smul_eq_mul, mul_one] at hφk
     rw [hF'', SetLike.val_smul, ← hδ]
     conv_rhs => rw [hdec, map_add, map_smul]
@@ -324,7 +324,7 @@ theorem free_of_lattice_of_unimodular [Module.Finite A[X] P] [Module.Projective 
         · simp [hφ]
         · simp [hρ, hφ]
       · refine Prod.ext ?_ (Subtype.ext ?_)
-        · simp [LinearMap.mem_ker.mp k.2]
+        · simp [LinearMap.mem_ker.mp k.property]
         · simp [hρK])
     (LinearMap.ext fun p => by simp [hρ])
   exact Module.Free.of_equiv e.symm

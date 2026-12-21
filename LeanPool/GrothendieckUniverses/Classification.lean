@@ -45,10 +45,10 @@ universe u
 /-- The von Neumann stage `V_ (rank y)` is the union of the power sets `𝒫 (V_ (rank z))` over
 the elements `z ∈ y`. -/
 theorem vonNeumann_rank_eq_iUnion (y : ZFSet.{u}) :
-    V_ (rank y) = ⋃ z : y, powerset (V_ (rank z.1)) := by
+    V_ (rank y) = ⋃ z : y, powerset (V_ (rank z.val)) := by
   ext x
   simp only [mem_vonNeumann, mem_iUnion, mem_powerset, subset_vonNeumann, lt_rank_iff]
-  exact ⟨fun ⟨z, hz, h⟩ => ⟨⟨z, hz⟩, h⟩, fun ⟨z, h⟩ => ⟨z.1, z.2, h⟩⟩
+  exact ⟨fun ⟨z, hz, h⟩ => ⟨⟨z, hz⟩, h⟩, fun ⟨z, h⟩ => ⟨z.val, z.property, h⟩⟩
 
 namespace IsGrothendieckUniverse
 
@@ -62,7 +62,7 @@ theorem vonNeumann_rank_mem (hU : IsGrothendieckUniverse U) (hy : y ∈ U) : V_ 
   induction y using ZFSet.inductionOn with | h y ih
   rw [vonNeumann_rank_eq_iUnion]
   exact hU.iUnion_mem y hy _ fun z =>
-    hU.powerset_mem _ (ih z.1 z.2 (hU.mem_of_mem hy z.2))
+    hU.powerset_mem _ (ih z.val z.property (hU.mem_of_mem hy z.property))
 
 /-- **A universe is the stage of its rank**: `U = V_ (rank U)`. -/
 theorem eq_vonNeumann_rank : U = V_ (rank U) := by
@@ -114,7 +114,7 @@ theorem card_lt_card_rank (hx : x ∈ U) : card x < (rank U).card := by
   have hβ : #(Set.Iio (rank U)) ≤ #x := by
     rw [cardinalMk_Iio, cardinalMk_coe_sort]
     exact Cardinal.lift_le.2 h
-  obtain ⟨s, hs, hs'⟩ := hU.exists_lt_rank_forall_le hx hβ Subtype.val fun b => b.2
+  obtain ⟨s, hs, hs'⟩ := hU.exists_lt_rank_forall_le hx hβ Subtype.val fun b => b.property
   have := hs' ⟨s + 1, hU.isSuccLimit_rank.add_one_lt hs⟩
   exact (lt_add_one s).not_ge this
 
@@ -147,7 +147,7 @@ theorem isRegular_card_rank : (rank U).card.IsRegular := by
   obtain ⟨s, hs, hs'⟩ := exists_cof_eq (Set.Iio (rank U))
   have hβ : #s ≤ #((rank U).cof.ord.toZFSet) := by
     rw [hs', cof_Iio, ← lift_cof, cardinalMk_coe_sort, card_toZFSet, card_ord]
-  obtain ⟨t, ht, ht'⟩ := hU.exists_lt_rank_forall_le hmem hβ (fun b => b.1.1) fun b => b.1.2
+  obtain ⟨t, ht, ht'⟩ := hU.exists_lt_rank_forall_le hmem hβ (fun b => b.val.val) fun b => b.val.property
   obtain ⟨b, hb, hb'⟩ := hs ⟨t + 1, hU.isSuccLimit_rank.add_one_lt ht⟩
   exact (lt_add_one t).not_ge ((Subtype.mk_le_mk.1 hb').trans (ht' ⟨b, hb⟩))
 
@@ -188,14 +188,14 @@ cardinality smaller than `card U` (Kruse 1965, Theorem 1). -/
 theorem mem_iff_subset_and_card_lt : x ∈ U ↔ x ⊆ U ∧ card x < card U := by
   refine ⟨fun hx => ⟨hU.subset_of_mem hx, hU.card_lt_card hx⟩, fun ⟨hsub, hcard⟩ => ?_⟩
   rw [hU.mem_iff_rank_lt]
-  have hlt : ⨆ z : x, rank z.1 + 1 < rank U := by
+  have hlt : ⨆ z : x, rank z.val + 1 < rank U := by
     apply lift_iSup_lt_of_lt_cof
     · rw [cardinalMk_coe_sort, ← lift_cof, ← hU.ord_card, hU.isRegular_card.cof_ord,
         Cardinal.lift_lift, Cardinal.lift_lt]
       exact hcard
-    · exact fun z => hU.isSuccLimit_rank.add_one_lt (hU.mem_iff_rank_lt.1 (hsub z.2))
+    · exact fun z => hU.isSuccLimit_rank.add_one_lt (hU.mem_iff_rank_lt.1 (hsub z.property))
   refine lt_of_le_of_lt (rank_le_iff.2 fun z hz => ?_) hlt
-  exact (lt_add_one _).trans_le (Ordinal.le_iSup (fun z : x => rank z.1 + 1) ⟨z, hz⟩)
+  exact (lt_add_one _).trans_le (Ordinal.le_iSup (fun z : x => rank z.val + 1) ⟨z, hz⟩)
 
 /-- A universe contains `ω` exactly when it has an infinite element. -/
 theorem omega_mem_iff_exists_aleph0_le_card :

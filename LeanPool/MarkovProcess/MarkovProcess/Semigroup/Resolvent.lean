@@ -153,13 +153,13 @@ def resolvent (μ : PositiveShift) : E →L[ℝ] E :=
       map_add' := fun x y ↦ by
         rw [laplaceIntegrand_add]
         change ∫ t in Ioi (0 : ℝ), (S.laplaceIntegrand μ x t + S.laplaceIntegrand μ y t) = _
-        exact integral_add (S.integrableOn_laplaceIntegrand μ.2 x)
-          (S.integrableOn_laplaceIntegrand μ.2 y)
+        exact integral_add (S.integrableOn_laplaceIntegrand μ.property x)
+          (S.integrableOn_laplaceIntegrand μ.property y)
       map_smul' := fun c x ↦ by
         rw [laplaceIntegrand_smul, RingHom.id_apply]
         change ∫ t in Ioi (0 : ℝ), c • S.laplaceIntegrand μ x t = _
         exact integral_smul c _ }
-    (μ : ℝ)⁻¹ (fun x ↦ S.norm_integral_laplaceIntegrand_le μ.2 x)
+    (μ : ℝ)⁻¹ (fun x ↦ S.norm_integral_laplaceIntegrand_le μ.property x)
 
 omit [CompleteSpace E] in
 /-- The resolvent, unfolded as the Laplace transform of the orbit. -/
@@ -170,19 +170,19 @@ theorem resolvent_apply (μ : PositiveShift) (x : E) :
 omit [CompleteSpace E] in
 /-- The Hille–Yosida bound `‖R_μ‖ ≤ μ⁻¹`. -/
 theorem opNorm_resolvent_le (μ : PositiveShift) : ‖S.resolvent μ‖ ≤ (μ : ℝ)⁻¹ :=
-  LinearMap.mkContinuous_norm_le _ (inv_nonneg.mpr μ.2.le) _
+  LinearMap.mkContinuous_norm_le _ (inv_nonneg.mpr μ.property.le) _
 
 /-- The semigroup commutes with its resolvent. -/
 theorem operator_resolvent (μ : PositiveShift) (h : NNReal) (x : E) :
     S h (S.resolvent μ x) = S.resolvent μ (S h x) := by
   rw [resolvent_apply, resolvent_apply,
-    ← ContinuousLinearMap.integral_comp_comm (S h) (S.integrableOn_laplaceIntegrand μ.2 x)]
+    ← ContinuousLinearMap.integral_comp_comm (S h) (S.integrableOn_laplaceIntegrand μ.property x)]
   exact setIntegral_congr_fun measurableSet_Ioi fun t _ ↦ S.laplaceIntegrand_operator μ h x t
 
 /-- **The resolvent inverts `μ − L` on the domain**: `R_μ (μ f − L f) = f`. -/
 theorem resolvent_smul_sub_generator (μ : PositiveShift) (f : S.generatorDomain) :
     S.resolvent μ ((μ : ℝ) • (f : E) - S.generator f) = f := by
-  have hμ : (0 : ℝ) < μ := μ.2
+  have hμ : (0 : ℝ) < μ := μ.property
   have hderiv : ∀ t ∈ Ioi (0 : ℝ), HasDerivAt (S.laplaceIntegrand μ f)
       (S.laplaceIntegrand μ (S.generator f) t - (μ : ℝ) • S.laplaceIntegrand μ f t) t := by
     intro t ht

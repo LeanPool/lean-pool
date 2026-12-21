@@ -101,9 +101,9 @@ theorem no_section (s : Base → Total) (hc : Continuous s)
     (hs : ∀ j, project (s j) = j) : False := by
   let r (z : ℂ) := (s (project (filling z))).val⁻¹ * (filling z).val
   have cr : Continuous r :=
-    ((continuous_subtype_val.comp (hc.comp (continuous_project.comp filling_cont))).inv₀
+    ((continuous_subtypeVal.comp (hc.comp (continuous_project.comp filling_cont))).inv₀
       (fun z => (s (project (filling z))).property.ne)).mul
-        (continuous_subtype_val.comp filling_cont)
+        (continuous_subtypeVal.comp filling_cont)
   have ph (z : ℂ) : Phase (r z) :=
     (hopf_fiber (s _).property (filling z).property).mp
       (congrArg Subtype.val (hs (project (filling z))))

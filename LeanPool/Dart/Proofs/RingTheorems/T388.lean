@@ -73,9 +73,9 @@ theorem relVec_sum_apply (c : ℕ →₀ R) (j : ℕ) :
       = (∑ i ∈ c.support, if i = j then c i else 0)
         - ∑ i ∈ c.support, if i + 1 = j then c i * f i else 0 := by
   change (∑ i ∈ c.support, c i • relVec f i) j = _
-  rw [Finset.sum_apply', ← Finset.sum_sub_distrib]
+  rw [sum_apply, ← Finset.sum_sub_distrib]
   refine Finset.sum_congr rfl fun i _ => ?_
-  simp only [relVec, Finsupp.smul_apply, Finsupp.sub_apply, Finsupp.single_apply, smul_eq_mul,
+  simp only [relVec, smul_apply, sub_apply, Finsupp.single_apply, smul_eq_mul,
     mul_sub, mul_ite, mul_one, mul_zero]
 
 /-- If all the "initial products" `f₀ f₁ ⋯ fₙ` are nonzero, then `e₀` is not a relation: the

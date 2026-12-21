@@ -64,7 +64,7 @@ theorem continuous_circle_eq_zero_of_fourierCoeff_zero
   have hv : v = 0 := by
     apply AddCircle.fourierBasis.repr.injective
     ext k
-    rw [AddCircle.fourierBasis_repr, fourierCoeff_toLp]
+    rw [AddCircle.fourierBasis_repr, AddCircle.fourierCoeff_toLp]
     simp [h]
   have hae : (fun t => f t) =ᵐ[(@AddCircle.haarAddCircle T _)] (fun _ => (0 : ℂ)) := by
     have he := ContinuousMap.coeFn_toAEEqFun (@AddCircle.haarAddCircle T _) f

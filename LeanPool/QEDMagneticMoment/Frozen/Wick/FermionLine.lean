@@ -25,7 +25,7 @@ namespace QED.Wick
 /-- (V₇) The internal fermion lines of a contraction, indexed by the vertex `t` whose `Ψ` is
 contracted with the `Ψ_bar` of a vertex (the propagator `⟨Ψ_t Ψ_bar_s⟩`). -/
 abbrev FermionLine {N : ℕ} {κ : Fin N → VertexKind} (C : Contraction κ) : Type :=
-  {t : FermionVertex κ // C.1.1 (some t) ≠ none}
+  {t : FermionVertex κ // C.val.1 (some t) ≠ none}
 
 end QED.Wick
 

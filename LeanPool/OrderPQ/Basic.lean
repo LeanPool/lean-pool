@@ -95,7 +95,7 @@ open scoped Pointwise in
 lemma Subgroup.card_prod_mul_card_meet [Finite G] (H K : Subgroup G) :
     Nat.card H * Nat.card K = Nat.card (H * K : Set G) * Nat.card (H ⊓ K : Subgroup G) := by
   rw [← Nat.card_prod]
-  let f : H × K → (H * K : Set G) := fun (h, k) => ⟨h.1 * k.1, Set.mul_mem_mul h.2 k.2⟩
+  let f : H × K → (H * K : Set G) := fun (h, k) => ⟨h.val * k.val, Set.mul_mem_mul h.property k.property⟩
   refine Nat.card_eq_mul_card_fiber f ?_ ?_
   · exact Nat.ne_zero_iff_zero_lt.mpr Nat.card_pos
   · intro ⟨x, hx⟩

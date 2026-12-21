@@ -36,7 +36,7 @@ variable {d : ℕ} {β : ℝ}
 
 /-- Translation of an edge by `z ∈ ℤᵈ` (underlying function). -/
 def edgeShiftFun (z : Fin d → ℤ) (e : Edge d) : Edge d :=
-  ⟨e.1.map (· + z), by
+  ⟨e.val.map (· + z), by
     obtain ⟨e, u, v, rfl, h⟩ := e
     refine ⟨u + z, v + z, by simp, ?_⟩
     simpa [LatticeAdj] using h⟩
@@ -208,8 +208,8 @@ theorem measurableSet_locSigma_preimage_thetaShift (z : Fin d → ℤ) {F : Set 
 disjoint. -/
 theorem exists_disjoint_edgeShift {F : Set (Edge d)} (hF : F.Finite) :
     ∃ R : ℝ, ∀ z : Fin d → ℤ, R < ‖z‖ → Disjoint F (edgeShift z ⁻¹' F) := by
-  have hfin : {u : Fin d → ℤ | ∃ e ∈ F, u ∈ e.1}.Finite := by
-    have : {u : Fin d → ℤ | ∃ e ∈ F, u ∈ e.1} = ⋃ e ∈ F, {u | u ∈ e.1} := by
+  have hfin : {u : Fin d → ℤ | ∃ e ∈ F, u ∈ e.val}.Finite := by
+    have : {u : Fin d → ℤ | ∃ e ∈ F, u ∈ e.val} = ⋃ e ∈ F, {u | u ∈ e.val} := by
       ext; simp
     rw [this]
     refine hF.biUnion fun e _ => ?_
@@ -223,7 +223,7 @@ theorem exists_disjoint_edgeShift {F : Set (Edge d)} (hF : F.Finite) :
   have hex : ∀ s : Sym2 (Fin d → ℤ), ∃ u, u ∈ s := fun s => by
     induction s using Sym2.ind with
     | h a b => exact ⟨a, Sym2.mem_mk_left a b⟩
-  obtain ⟨u, hu⟩ := hex e.1
+  obtain ⟨u, hu⟩ := hex e.val
   have h1 : ‖u‖ ≤ M := hM ⟨u, ⟨e, he, hu⟩, rfl⟩
   have h2 : ‖u + z‖ ≤ M :=
     hM ⟨u + z, ⟨edgeShift z e, he', Sym2.mem_map.2 ⟨u, hu, rfl⟩⟩, rfl⟩

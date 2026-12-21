@@ -366,7 +366,7 @@ lemma abs_arg_sub_lt_of_argBin_eq {m : ℕ} (hm : 0 < m) {z w : ℂ}
 /-- Record the argument bin of every defining character at `x`. -/
 noncomputable def argumentCode (B : Set N) (m : ℕ) (x : ZMod N) :
     (r : ↥B.frequencies) → Fin (m + 1) :=
-  fun r ↦ argBin m (character r.1 x)
+  fun r ↦ argBin m (character r.val x)
 
 lemma card_argumentCodeSpace (B : Set N) (m : ℕ) :
     Fintype.card ((r : ↥B.frequencies) → Fin (m + 1)) =
@@ -477,9 +477,9 @@ lemma localScaledArg_le_eight (B : Set N) {x r : ZMod N}
 /-- One of nine local argument bins for the character at frequency `r`. -/
 noncomputable def localArgBin (B : Set N) (hB : 0 < B.radius)
     (x : ↥B.carrier) (r : ↥B.frequencies) : Fin 9 :=
-  ⟨⌊localScaledArg B (character r.1 x.1)⌋₊, by
+  ⟨⌊localScaledArg B (character r.val x.val)⌋₊, by
     rw [Nat.floor_lt' (by norm_num : (9 : ℕ) ≠ 0)]
-    exact (localScaledArg_le_eight B hB x.2 r.2).trans_lt (by norm_num)⟩
+    exact (localScaledArg_le_eight B hB x.property r.property).trans_lt (by norm_num)⟩
 
 /-- Vector of local argument bins for an element of the Bohr set. -/
 noncomputable def localArgumentCode (B : Set N) (hB : 0 < B.radius)
@@ -494,28 +494,28 @@ lemma abs_localScaledArg_sub_lt_one_of_localArgBin_eq
     (B : Set N) (hB : 0 < B.radius) {x y : ↥B.carrier}
     {r : ↥B.frequencies}
     (hbin : localArgBin B hB x r = localArgBin B hB y r) :
-    |localScaledArg B (character r.1 x.1) -
-      localScaledArg B (character r.1 y.1)| < 1 := by
+    |localScaledArg B (character r.val x.val) -
+      localScaledArg B (character r.val y.val)| < 1 := by
   have hfloor :
-      ⌊localScaledArg B (character r.1 x.1)⌋₊ =
-        ⌊localScaledArg B (character r.1 y.1)⌋₊ :=
+      ⌊localScaledArg B (character r.val x.val)⌋₊ =
+        ⌊localScaledArg B (character r.val y.val)⌋₊ :=
     congrArg Fin.val hbin
   have hfloorR :
-      (⌊localScaledArg B (character r.1 x.1)⌋₊ : ℝ) =
-        ⌊localScaledArg B (character r.1 y.1)⌋₊ := by
+      (⌊localScaledArg B (character r.val x.val)⌋₊ : ℝ) =
+        ⌊localScaledArg B (character r.val y.val)⌋₊ := by
     exact_mod_cast hfloor
   have hxlow :
-      (⌊localScaledArg B (character r.1 x.1)⌋₊ : ℝ) ≤
-        localScaledArg B (character r.1 x.1) :=
-    Nat.floor_le (localScaledArg_nonneg B hB x.2 r.2)
+      (⌊localScaledArg B (character r.val x.val)⌋₊ : ℝ) ≤
+        localScaledArg B (character r.val x.val) :=
+    Nat.floor_le (localScaledArg_nonneg B hB x.property r.property)
   have hylow :
-      (⌊localScaledArg B (character r.1 y.1)⌋₊ : ℝ) ≤
-        localScaledArg B (character r.1 y.1) :=
-    Nat.floor_le (localScaledArg_nonneg B hB y.2 r.2)
+      (⌊localScaledArg B (character r.val y.val)⌋₊ : ℝ) ≤
+        localScaledArg B (character r.val y.val) :=
+    Nat.floor_le (localScaledArg_nonneg B hB y.property r.property)
   have hxup := Nat.lt_floor_add_one
-    (localScaledArg B (character r.1 x.1))
+    (localScaledArg B (character r.val x.val))
   have hyup := Nat.lt_floor_add_one
-    (localScaledArg B (character r.1 y.1))
+    (localScaledArg B (character r.val y.val))
   rw [abs_lt]
   constructor <;> nlinarith
 
@@ -523,16 +523,16 @@ lemma abs_arg_sub_lt_half_radius_of_localArgBin_eq
     (B : Set N) (hB : 0 < B.radius) {x y : ↥B.carrier}
     {r : ↥B.frequencies}
     (hbin : localArgBin B hB x r = localArgBin B hB y r) :
-    |(character r.1 x.1).arg - (character r.1 y.1).arg| < B.radius / 2 := by
+    |(character r.val x.val).arg - (character r.val y.val).arg| < B.radius / 2 := by
   have h := abs_localScaledArg_sub_lt_one_of_localArgBin_eq B hB hbin
   have hscale :
-      |localScaledArg B (character r.1 x.1) -
-        localScaledArg B (character r.1 y.1)| =
-      2 * |(character r.1 x.1).arg - (character r.1 y.1).arg| / B.radius := by
+      |localScaledArg B (character r.val x.val) -
+        localScaledArg B (character r.val y.val)| =
+      2 * |(character r.val x.val).arg - (character r.val y.val).arg| / B.radius := by
     have heq :
-        localScaledArg B (character r.1 x.1) -
-          localScaledArg B (character r.1 y.1) =
-        2 * ((character r.1 x.1).arg - (character r.1 y.1).arg) /
+        localScaledArg B (character r.val x.val) -
+          localScaledArg B (character r.val y.val) =
+        2 * ((character r.val x.val).arg - (character r.val y.val).arg) /
           B.radius := by
       unfold localScaledArg
       ring
@@ -545,18 +545,18 @@ lemma abs_arg_sub_lt_half_radius_of_localArgBin_eq
 lemma sub_mem_half_dilate_of_localArgumentCode_eq
     (B : Set N) (hB : 0 < B.radius) {x y : ↥B.carrier}
     (hcode : localArgumentCode B hB x = localArgumentCode B hB y) :
-    x.1 - y.1 ∈ B.dilate (1 / 2 : ℝ) := by
+    x.val - y.val ∈ B.dilate (1 / 2 : ℝ) := by
   rw [Set.mem_iff]
   intro r hr
   have hbin : localArgBin B hB x ⟨r, hr⟩ =
       localArgBin B hB y ⟨r, hr⟩ := congrFun hcode ⟨r, hr⟩
   calc
-    ‖1 - character r (x.1 - y.1)‖ =
-        ‖character r x.1 - character r y.1‖ :=
-      norm_one_sub_character_sub r x.1 y.1
-    _ ≤ |(character r x.1).arg - (character r y.1).arg| :=
+    ‖1 - character r (x.val - y.val)‖ =
+        ‖character r x.val - character r y.val‖ :=
+      norm_one_sub_character_sub r x.val y.val
+    _ ≤ |(character r x.val).arg - (character r y.val).arg| :=
       norm_sub_le_abs_arg_sub_of_norm_eq_one
-        (norm_character r x.1) (norm_character r y.1)
+        (norm_character r x.val) (norm_character r y.val)
     _ ≤ B.radius / 2 :=
       (abs_arg_sub_lt_half_radius_of_localArgBin_eq B hB hbin).le
     _ = (B.dilate (1 / 2 : ℝ)).radius := by
@@ -582,10 +582,10 @@ theorem card_carrier_le_nine_pow_rank_mul_card_half
       (lt_of_le_of_lt (Nat.zero_le _) hScard)
     obtain ⟨x₀, hx₀⟩ := hSnonempty
     let e : ↥B.carrier ↪ ZMod N :=
-      ⟨fun x ↦ x.1 - x₀.1, by
+      ⟨fun x ↦ x.val - x₀.val, by
         intro x y hxy
         apply Subtype.ext
-        exact (Equiv.subRight x₀.1).injective hxy⟩
+        exact (Equiv.subRight x₀.val).injective hxy⟩
     have hmap : S.map e ⊆ (B.dilate (1 / 2 : ℝ)).carrier := by
       intro z hz
       rw [Finset.mem_map] at hz
@@ -911,7 +911,7 @@ theorem card_lower_bound_of_quartic_rank {N : ℕ} [NeZero N]
           Real.exp ((B.rank : ℝ) * (-((C + 10) * u))) := by
         apply Real.exp_le_exp.mpr
         nlinarith
-      _ = Real.exp (-((C + 10) * u)) ^ B.rank := Real.exp_nat_mul _ _
+      _ = Real.exp (-((C + 10) * u)) ^ B.rank := Real.exp_natCast_mul _ _
       _ ≤ (B.radius / 10) ^ B.rank := pow_le_pow_left₀ (by positivity) hbase _
   exact (mul_le_mul_of_nonneg_right hpower (Nat.cast_nonneg N)).trans
     (CyclicBohr.card_lower_bound B hB hB1)

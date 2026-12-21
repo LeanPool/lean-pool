@@ -31,7 +31,7 @@ lemma tube_mono : Monotone tube :=
 lemma tube_isOpen (c : ℝ) : IsOpen (tube c) :=
   isOpen_lt channels.continuous.fst.norm continuous_const
 
-lemma clip_val (z : ℂ) (hz : ‖z‖ ≤ 1) : (clip z).1 = z := by
+lemma clip_val (z : ℂ) (hz : ‖z‖ ≤ 1) : (clip z).val = z := by
   simp [clip, hz]
 
 lemma coreRaw_val (w : ℂ × ℝ × ℝ) (hw : ‖w.1‖ ≤ 1) :

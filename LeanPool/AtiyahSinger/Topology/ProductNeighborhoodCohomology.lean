@@ -63,9 +63,9 @@ private theorem isIso_leftCylinderSection (U : Set X) [ContractibleSpace U] (a :
   let Z := ↥(Prod.fst ⁻¹' U : Set (X × Y))
   let j : C(Y, Z) := ⟨fun y ↦ ⟨(a.val, y), a.property⟩,
     (continuous_const.prodMk continuous_id).subtype_mk _⟩
-  let r : C(Z, Y) := ⟨fun z ↦ z.val.2, continuous_snd.comp continuous_subtype_val⟩
+  let r : C(Z, Y) := ⟨fun z ↦ z.val.2, continuous_snd.comp continuous_subtypeVal⟩
   let first : C(Z, U) := ⟨fun z ↦ ⟨z.val.1, z.property⟩,
-    (continuous_fst.comp continuous_subtype_val).subtype_mk _⟩
+    (continuous_fst.comp continuous_subtypeVal).subtype_mk _⟩
   obtain ⟨p, ⟨H₀⟩⟩ := id_nullhomotopic U
   let H : (ContinuousMap.id U).Homotopy (ContinuousMap.const U a) :=
     H₀.trans (H₀.symm.compContinuousMap (ContinuousMap.const U a))
@@ -76,7 +76,7 @@ private theorem isIso_leftCylinderSection (U : Set X) [ContractibleSpace U] (a :
       continuous_toFun := ?_
       map_zero_left := ?_
       map_one_left := ?_ }⟩
-    · exact ((continuous_subtype_val.comp (H.symm.continuous.comp
+    · exact ((continuous_subtypeVal.comp (H.symm.continuous.comp
         (continuous_fst.prodMk (first.continuous.comp continuous_snd)))).prodMk
           (r.continuous.comp continuous_snd)).subtype_mk _
     · intro z
@@ -103,11 +103,11 @@ private theorem isIso_leftCylinderRelativeSection
   · exact fun k ↦ isIso_leftCylinderSection R U a k
   · intro k
     let jV : C(V, C) := ⟨fun y ↦ ⟨⟨(a.val, y.val), a.property⟩, y.property⟩,
-      ((continuous_const.prodMk continuous_subtype_val).subtype_mk _).subtype_mk _⟩
+      ((continuous_const.prodMk continuous_subtypeVal).subtype_mk _).subtype_mk _⟩
     let r : C(C, V) := ⟨fun z ↦ ⟨z.val.val.2, z.property⟩,
-      (continuous_snd.comp (continuous_subtype_val.comp continuous_subtype_val)).subtype_mk _⟩
+      (continuous_snd.comp (continuous_subtypeVal.comp continuous_subtypeVal)).subtype_mk _⟩
     let first : C(C, U) := ⟨fun z ↦ ⟨z.val.val.1, z.val.property⟩,
-      (continuous_fst.comp (continuous_subtype_val.comp continuous_subtype_val)).subtype_mk _⟩
+      (continuous_fst.comp (continuous_subtypeVal.comp continuous_subtypeVal)).subtype_mk _⟩
     obtain ⟨p, ⟨H₀⟩⟩ := id_nullhomotopic U
     let H : (ContinuousMap.id U).Homotopy (ContinuousMap.const U a) :=
       H₀.trans (H₀.symm.compContinuousMap (ContinuousMap.const U a))
@@ -121,9 +121,9 @@ private theorem isIso_leftCylinderRelativeSection
         map_zero_left := ?_
         map_one_left := ?_ }⟩
       · apply Continuous.subtype_mk
-        exact ((continuous_subtype_val.comp (H.symm.continuous.comp
+        exact ((continuous_subtypeVal.comp (H.symm.continuous.comp
           (continuous_fst.prodMk (first.continuous.comp continuous_snd)))).prodMk
-            (continuous_subtype_val.comp (r.continuous.comp continuous_snd))).subtype_mk _
+            (continuous_subtypeVal.comp (r.continuous.comp continuous_snd))).subtype_mk _
       · intro z
         apply Subtype.ext
         apply Subtype.ext
@@ -179,15 +179,15 @@ private theorem epi_rightCylinderRestriction
   let r : C(X × Y, A) := ⟨fun z ↦ ⟨(z.1, b.val), b.property⟩,
     (continuous_fst.prodMk continuous_const).subtype_mk _⟩
   let second : C(A, V) := ⟨fun z ↦ ⟨z.val.2, z.property⟩,
-    (continuous_snd.comp continuous_subtype_val).subtype_mk _⟩
+    (continuous_snd.comp continuous_subtypeVal).subtype_mk _⟩
   obtain ⟨p, ⟨H₀⟩⟩ := id_nullhomotopic V
   let H : (ContinuousMap.id V).Homotopy (ContinuousMap.const V b) :=
     H₀.trans (H₀.symm.compContinuousMap (ContinuousMap.const V b))
   have H' : (r.comp i).Homotopy (ContinuousMap.id A) :=
     { toFun := fun z ↦ ⟨(z.2.val.1, (H.symm (z.1, second z.2)).val), (H.symm _).property⟩
       continuous_toFun :=
-        ((continuous_fst.comp (continuous_subtype_val.comp continuous_snd)).prodMk
-          (continuous_subtype_val.comp (H.symm.continuous.comp
+        ((continuous_fst.comp (continuous_subtypeVal.comp continuous_snd)).prodMk
+          (continuous_subtypeVal.comp (H.symm.continuous.comp
             (continuous_fst.prodMk (second.continuous.comp continuous_snd))))).subtype_mk _
       map_zero_left := by
         intro z

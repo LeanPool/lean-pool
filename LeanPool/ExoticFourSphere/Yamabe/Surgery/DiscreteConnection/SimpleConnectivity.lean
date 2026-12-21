@@ -89,7 +89,7 @@ private theorem wt_local {s : Set X} (hs : IsSimplyConnected s) :
   obtain ⟨a,ha⟩ := hs.nonempty
   let q (x : X) (hx : x ∈ s) : Path (⟨a,ha⟩ : s) ⟨x,hx⟩ :=
     PathConnectedSpace.somePath _ _
-  let i : C(s,X) := ⟨_,continuous_subtype_val⟩
+  let i : C(s,X) := ⟨_,continuous_subtypeVal⟩
   refine ⟨fun x => if hx : x ∈ s then wt b ((q x hx).map i.continuous) else 1, ?_⟩
   intro x y p hp
   have hx : x ∈ s := hp ⟨0,p.source⟩

@@ -33,7 +33,7 @@ namespace QED.WickModel
 from a vertex `Ψ_t` to the `Ψ_bar_s` it is contracted with, then to `Ψ_s`, and so on, traverses a
 fermion line against its arrow; the line is closed when it never reaches an external field. -/
 abbrev ClosedLoop {nf nA N : ℕ} {κ : Fin N → Wick.VertexKind} (C : Contraction nf nA κ) : Type :=
-  {q : Quotient (Equiv.Perm.SameCycle.setoid C.1.1) //
+  {q : Quotient (Equiv.Perm.SameCycle.setoid C.val.1) //
     ∀ i : Fin nf, Quotient.mk _ (Sum.inl i) ≠ q}
 
 end QED.WickModel

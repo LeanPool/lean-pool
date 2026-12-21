@@ -32,7 +32,7 @@ theorem cpow_prod_of_nonneg {ι : Type*} (t : Finset ι) (a : ι → ℝ)
   | empty => simp
   | @insert i t hi ih =>
       rw [Finset.prod_insert hi, Complex.ofReal_mul,
-        Complex.mul_cpow_ofReal_nonneg (ha i (Finset.mem_insert_self i t))
+        Complex.ofReal_mul_cpow (ha i (Finset.mem_insert_self i t))
           (Finset.prod_nonneg fun j hj ↦ ha j (Finset.mem_insert_of_mem hj)),
         Finset.prod_insert hi]
       simp_all
@@ -102,7 +102,7 @@ theorem integral_complexPlaceGaussian
   rw [hinv (mul_pos (mul_pos (by norm_num) Real.pi_pos) ha)]
   rw [show ((2 * Real.pi * a : ℝ) : ℂ) =
       ((2 * Real.pi : ℝ) : ℂ) * (a : ℂ) by simp]
-  rw [Complex.mul_cpow_ofReal_nonneg
+  rw [Complex.ofReal_mul_cpow
     (mul_nonneg (by norm_num) Real.pi_pos.le) ha.le (-s)]
   rw [complexPlaceGammaFactor_eq]
   rw [show ((2 * Real.pi : ℝ) : ℂ) =
@@ -298,7 +298,7 @@ theorem complexPlaceMellinGaussian_unit_mul
                 (q w : ℂ) ^ 2))) := by
       apply Finset.prod_congr rfl
       intro w _
-      rw [Complex.ofReal_mul, Complex.mul_cpow_ofReal_nonneg
+      rw [Complex.ofReal_mul, Complex.ofReal_mul_cpow
         (apply_nonneg _ _) (hq w)]
       rw [mul_assoc, map_mul]
       push_cast

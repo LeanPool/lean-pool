@@ -182,7 +182,7 @@ all diagonal matrices with entries of the form `ϖ ^ n` with descending `n`, are
 disjoint. -/
 lemma disjoint_doset_cartanDiag_of_ne :
     Pairwise (Disjoint on fun f : { f : Fin k → ℤ | Antitone f } ↦
-      DoubleCoset.doubleCoset (cartanDiag ϖ hϖ f.1) (Set.range <| GL.map R.subtype)
+      DoubleCoset.doubleCoset (cartanDiag ϖ hϖ f.val) (Set.range <| GL.map R.subtype)
         (Set.range <| GL.map R.subtype)) := by
   intro ⟨f, hf⟩ ⟨g, hg⟩ hfg
   simp only [Function.onFun, Set.disjoint_left]

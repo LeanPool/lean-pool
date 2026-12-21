@@ -58,9 +58,9 @@ def mulPair (x y : ℚInterval) : ℚInterval :=
 /-- Multiplication of intervals by a ℚ. TODO: Should generalize to any LinearOrderedField -/
 def mulQ (x : ℚInterval) (y : ℚ) : ℚInterval :=
   if h : y ≥ 0 then
-    ⟨⟨x.fst * y, x.snd * y⟩, by dsimp; nlinarith [x.2]⟩
+    ⟨⟨x.fst * y, x.snd * y⟩, by dsimp; nlinarith [x.fst_le_snd]⟩
   else
-    ⟨⟨x.snd * y, x.fst * y⟩, by dsimp; nlinarith [x.2]⟩
+    ⟨⟨x.snd * y, x.fst * y⟩, by dsimp; nlinarith [x.fst_le_snd]⟩
 
 /-- Interval multiplication on `ℚInterval`. -/
 scoped instance instMulQInterval : Mul (ℚInterval) :=
@@ -286,14 +286,14 @@ def mulUb (x : ComputableℝSeq) (y : ComputableℝSeq) : CauSeq ℚ abs :=
   ((x.lb * y.lb) ⊔ (x.ub * y.lb)) ⊔ ((x.lb * y.ub) ⊔ (x.ub * y.ub))
 
 /-- The lower bounds from `mul'` are precisely the same sequence as `mulLb`. -/
-theorem fst_mul'_eq_mulLb : (fun i ↦ i.fst) ∘ mul' x y = (mulLb x y).1 := by
+theorem fst_mul'_eq_mulLb : (fun i ↦ i.fst) ∘ mul' x y = (mulLb x y).val := by
   ext n
   dsimp
   rw [mul', mulLb]
   congr
 
 /-- The upper bounds from `mul'` are precisely the same sequence as `mulUb`. -/
-theorem snd_mul'_eq_mulUb : (fun i ↦ i.snd) ∘ mul' x y = (mulUb x y).1 := by
+theorem snd_mul'_eq_mulUb : (fun i ↦ i.snd) ∘ mul' x y = (mulUb x y).val := by
   ext n
   dsimp
   rw [mul', mulUb]
@@ -322,11 +322,11 @@ theorem lb_ub_mul_equiv (x : ComputableℝSeq) (y : ComputableℝSeq) :
   exact Setoid.trans hl (Setoid.symm hu)
 
 theorem mulLb_is_lb (x : ComputableℝSeq) (y : ComputableℝSeq) (n : ℕ) :
-    (mulLb x y).1 n ≤ x.val * y.val :=
+    (mulLb x y).val n ≤ x.val * y.val :=
   QInterval.mulPair_lb_is_lb _ (x.val_mem_interval n) _ (y.val_mem_interval n)
 
 theorem mulUb_is_ub (x : ComputableℝSeq) (y : ComputableℝSeq) (n : ℕ) :
-    (mulUb x y).1 n ≥ x.val * y.val :=
+    (mulUb x y).val n ≥ x.val * y.val :=
   QInterval.mulPair_ub_is_ub _ (x.val_mem_interval n) _ (y.val_mem_interval n)
 /-- Multiplication of computable real sequences. -/
 def mul (x : ComputableℝSeq) (y : ComputableℝSeq) : ComputableℝSeq where

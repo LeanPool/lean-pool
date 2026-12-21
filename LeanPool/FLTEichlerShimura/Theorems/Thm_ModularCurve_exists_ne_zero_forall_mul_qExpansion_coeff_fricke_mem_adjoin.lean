@@ -166,7 +166,7 @@ theorem norm_coef_le (i : Idx) : ‖coef N a₂ i‖ ≤ 2 * (i.1.2 : ℕ) := by
 variable {N a₁} in
 theorem mul_le_expo (ha : a₁ < N) (i : Idx) : (i.1.1 : ℕ) * (i.1.2 : ℕ) ≤ expo N a₁ i := by
   rcases i with ⟨⟨c, k⟩, j⟩
-  have hc : 1 ≤ (c : ℕ) := c.2
+  have hc : 1 ≤ (c : ℕ) := c.property
   have hcN : (c : ℕ) ≤ (c : ℕ) * N - a₁ := by
     have : (c : ℕ) * N ≥ (c : ℕ) + a₁ := by
       have h1 : (c : ℕ) * N = (c : ℕ) * (N - 1) + c := by
@@ -185,19 +185,19 @@ theorem mul_le_expo (ha : a₁ < N) (i : Idx) : (i.1.1 : ℕ) * (i.1.2 : ℕ) �
 
 variable {N a₁} in
 theorem fst_le_expo (ha : a₁ < N) (i : Idx) : (i.1.1 : ℕ) ≤ expo N a₁ i :=
-  le_trans (Nat.le_mul_of_pos_right _ i.1.2.2) (mul_le_expo ha i)
+  le_trans (Nat.le_mul_of_pos_right _ i.1.2.property) (mul_le_expo ha i)
 
 variable {N a₁} in
 theorem snd_le_expo (ha : a₁ < N) (i : Idx) : (i.1.2 : ℕ) ≤ expo N a₁ i :=
-  le_trans (Nat.le_mul_of_pos_left _ i.1.1.2) (mul_le_expo ha i)
+  le_trans (Nat.le_mul_of_pos_left _ i.1.1.property) (mul_le_expo ha i)
 
 variable [Fact (a₁ < N)]
 
 def fibreMap (n : ℕ) :
     {i : Idx // expo N a₁ i = n} → (Fin (n + 1) × Fin (n + 1)) × Fin 3 := fun i =>
-  ((⟨(i.1.1.1 : ℕ), Nat.lt_succ_of_le (le_trans (fst_le_expo (Fact.out : a₁ < N) i.1) i.2.le)⟩,
-    ⟨(i.1.1.2 : ℕ), Nat.lt_succ_of_le (le_trans (snd_le_expo (Fact.out : a₁ < N) i.1) i.2.le)⟩),
-      i.1.2)
+  ((⟨(i.val.1.1 : ℕ), Nat.lt_succ_of_le (le_trans (fst_le_expo (Fact.out : a₁ < N) i.val) i.property.le)⟩,
+    ⟨(i.val.1.2 : ℕ), Nat.lt_succ_of_le (le_trans (snd_le_expo (Fact.out : a₁ < N) i.val) i.property.le)⟩),
+      i.val.2)
 
 theorem fibreMap_injective (n : ℕ) : Function.Injective (fibreMap N a₁ n) := by
   rintro ⟨⟨⟨c, k⟩, j⟩, hi⟩ ⟨⟨⟨c', k'⟩, j'⟩, hi'⟩ h
@@ -212,10 +212,10 @@ scoped instance fintypeFibre (n : ℕ) : Fintype {i : Idx // expo N a₁ i = n} 
   @Fintype.ofFinite _ (Finite.of_injective _ (fibreMap_injective N a₁ n))
 
 def cT (n : ℕ) : ℂ :=
-  ∑ i : {i : Idx // expo N a₁ i = n}, coef N a₂ i.1
+  ∑ i : {i : Idx // expo N a₁ i = n}, coef N a₂ i.val
 
 theorem cT_mem (n : ℕ) : cT N a₁ a₂ n ∈ AZ N :=
-  sum_mem fun i _ => coef_mem N a₂ i.1
+  sum_mem fun i _ => coef_mem N a₂ i.val
 
 theorem card_fibre_le (n : ℕ) :
     Fintype.card {i : Idx // expo N a₁ i = n} ≤ (n + 1) * (n + 1) * 3 := by
@@ -224,13 +224,13 @@ theorem card_fibre_le (n : ℕ) :
 
 theorem norm_cT_le (n : ℕ) : ‖cT N a₁ a₂ n‖ ≤ (n + 1) * (n + 1) * 3 * (2 * n) := by
   unfold cT
-  calc ‖∑ i : {i : Idx // expo N a₁ i = n}, coef N a₂ i.1‖
-      ≤ ∑ i : {i : Idx // expo N a₁ i = n}, ‖coef N a₂ i.1‖ := norm_sum_le _ _
+  calc ‖∑ i : {i : Idx // expo N a₁ i = n}, coef N a₂ i.val‖
+      ≤ ∑ i : {i : Idx // expo N a₁ i = n}, ‖coef N a₂ i.val‖ := norm_sum_le _ _
     _ ≤ ∑ _i : {i : Idx // expo N a₁ i = n}, (2 * n : ℝ) := by
-        refine Finset.sum_le_sum fun i _ => le_trans (norm_coef_le N a₂ i.1) ?_
-        have h1 := snd_le_expo (Fact.out : a₁ < N) i.1
-        rw [i.2] at h1
-        have h2 : ((i.1.1.2 : ℕ) : ℝ) ≤ n := by exact_mod_cast h1
+        refine Finset.sum_le_sum fun i _ => le_trans (norm_coef_le N a₂ i.val) ?_
+        have h1 := snd_le_expo (Fact.out : a₁ < N) i.val
+        rw [i.property] at h1
+        have h2 : ((i.val.1.2 : ℕ) : ℝ) ≤ n := by exact_mod_cast h1
         linarith
     _ = Fintype.card {i : Idx // expo N a₁ i = n} * (2 * n : ℝ) := by
       rw [Finset.sum_const, nsmul_eq_mul]; rfl
@@ -387,8 +387,8 @@ theorem norm_Gt_le (ha : a₁ < N) (τ : ℍ) (i : Idx) :
   set r : ℝ := ‖qq N τ‖ with hr
   have hr0 : 0 ≤ r := norm_nonneg _
   have hr1 : r ≤ 1 := (norm_qq_lt_one N τ).le
-  have hc : 1 ≤ (i.1.1 : ℕ) := i.1.1.2
-  have hk : 1 ≤ (i.1.2 : ℕ) := i.1.2.2
+  have hc : 1 ≤ (i.1.1 : ℕ) := i.1.1.property
+  have hk : 1 ≤ (i.1.2 : ℕ) := i.1.2.property
   have hexp : (i.1.2 : ℕ) + ((i.1.1 : ℕ) - 1) ≤ expo N a₁ i := by
     refine le_trans ?_ (mul_le_expo ha i)
     have : ((i.1.1 : ℕ) - 1) * ((i.1.2 : ℕ) - 1) + ((i.1.2 : ℕ) + ((i.1.1 : ℕ) - 1)) = (i.1.1 : ℕ) *
@@ -436,12 +436,12 @@ theorem hasSum_cT (τ : ℍ) : HasSum (fun n => cT N a₁ a₂ n * qq N τ ^ n) 
   refine h1.sigma fun n => ?_
   have h2 : (fun c : {i : Idx // expo N a₁ i = n} => (Gt N a₁ a₂ τ ∘ Equiv.sigmaFiberEquiv (expo N
     a₁)) ⟨n, c⟩)
-      = fun c => coef N a₂ c.1 * qq N τ ^ n := by
+      = fun c => coef N a₂ c.val * qq N τ ^ n := by
     funext c
     simp only [comp_apply, Equiv.sigmaFiberEquiv, Equiv.coe_fn_mk, Gt]
-    rw [c.2]
+    rw [c.property]
   rw [h2]
-  have h3 : cT N a₁ a₂ n * qq N τ ^ n = ∑ c : {i : Idx // expo N a₁ i = n}, coef N a₂ c.1 * qq N τ ^
+  have h3 : cT N a₁ a₂ n * qq N τ ^ n = ∑ c : {i : Idx // expo N a₁ i = n}, coef N a₂ c.val * qq N τ ^
     n :=
     by
     rw [cT, Finset.sum_mul]
@@ -613,7 +613,7 @@ theorem periodic_ofComplex_natCast {g : ℍ → ℂ} (h : Periodic (g ∘ ofComp
 
 theorem qParam_one_eq_pow (τ : ℍ) : Periodic.qParam 1 τ = Periodic.qParam N τ ^ N := by
   simp only [Periodic.qParam]
-  rw [← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul]
   congr 1
   have : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne N)
   push_cast

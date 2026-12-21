@@ -42,7 +42,7 @@ theorem relativeSingularHomologyInclusion_compactConvex_bijective
   let B := ({x}ᶜ : Set E)
   have hAB : A ⊆ B := Set.compl_subset_compl.mpr (Set.singleton_subset_iff.mpr hx)
   let f : C(A, B) := ⟨fun y ↦ ⟨y.val, hAB y.property⟩,
-    continuous_subtype_val.subtype_mk _⟩
+    continuous_subtypeVal.subtype_mk _⟩
   -- A common radius bounds all translated vectors in the compact control.
   obtain ⟨ρ, hρ, hbound⟩ :=
     (hK.image (continuous_id.sub continuous_const)).isBounded.exists_pos_norm_lt
@@ -51,7 +51,7 @@ theorem relativeSingularHomologyInclusion_compactConvex_bijective
   let q (y : B) : ℝ := max 1 (ρ / ‖y.val - x‖)
   have hq (y : B) : 1 ≤ q y := le_max_left _ _
   have hqCont : Continuous q := continuous_const.max
-    (continuous_const.div ((continuous_subtype_val.sub continuous_const).norm)
+    (continuous_const.div ((continuous_subtypeVal.sub continuous_const).norm)
       (fun y ↦ norm_ne_zero_iff.mpr (hne y)))
   have hout (y : E) (hy : y ∉ K) (t : ℝ) (ht : 1 ≤ t) :
       x + t • (y - x) ∉ K := by
@@ -75,7 +75,7 @@ theorem relativeSingularHomologyInclusion_compactConvex_bijective
     rw [hnorm] at hsmall
     exact (not_lt_of_ge hlarge) hsmall
   let g : C(B, A) := ⟨fun y ↦ ⟨x + q y • (y.val - x), hfar y⟩,
-    (continuous_const.add (hqCont.smul (continuous_subtype_val.sub continuous_const))).subtype_mk _⟩
+    (continuous_const.add (hqCont.smul (continuous_subtypeVal.sub continuous_const))).subtype_mk _⟩
   -- Both composites are connected to the identity by the same outward radial homotopy.
   let scale (t : unitInterval) (y : B) : ℝ :=
     1 + (1 - (t : ℝ)) * (q y - 1)

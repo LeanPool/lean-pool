@@ -49,9 +49,9 @@ theorem emptySubgraph_isGrouping (V : Set α) : IsGrouping V (emptySubgraph V) :
 theorem emptySubgraph_isPairing (V : Set α) : IsPairing V (emptySubgraph V) := by
   refine ⟨emptySubgraph_isGrouping V, ?_⟩
   rintro D ⟨x, rfl⟩
-  have hsub : (component (emptySubgraph V) x).verts ⊆ {x.1} := by
+  have hsub : (component (emptySubgraph V) x).verts ⊆ {x.val} := by
     rintro w ⟨hw, hr⟩
-    suffices ∀ y : (emptySubgraph V).verts, (emptySubgraph V).coe.Reachable x y → y.1 = x.1 from
+    suffices ∀ y : (emptySubgraph V).verts, (emptySubgraph V).coe.Reachable x y → y.val = x.val from
       this ⟨w, hw⟩ hr
     intro y hy
     rw [reachable_iff_reflTransGen] at hy
@@ -72,16 +72,16 @@ theorem emptySubgraph_pairs_empty (V : Set α) : Pairs V (emptySubgraph V) ∅ �
   exfalso
   have hle1 : D.verts.ncard ≤ 1 := by
     rcases hD with ⟨x, rfl⟩
-    have hsub : (component (emptySubgraph V) x).verts ⊆ {x.1} := by
+    have hsub : (component (emptySubgraph V) x).verts ⊆ {x.val} := by
       rintro w ⟨hw, hr⟩
-      suffices ∀ y : (emptySubgraph V).verts, (emptySubgraph V).coe.Reachable x y → y.1 = x.1 from
+      suffices ∀ y : (emptySubgraph V).verts, (emptySubgraph V).coe.Reachable x y → y.val = x.val from
         this ⟨w, hw⟩ hr
       intro y hy
       rw [reachable_iff_reflTransGen] at hy
       induction hy with
       | refl => rfl
       | @tail z u _ hzu => exact False.elim hzu
-    exact (Set.ncard_le_ncard hsub (Set.toFinite {x.1})).trans (by simp)
+    exact (Set.ncard_le_ncard hsub (Set.toFinite {x.val})).trans (by simp)
   omega
 
 /-- Given disjoint subsets `X, Y` of a finite set `V` with `|X| = |Y|`, there is a pairing in `V`
@@ -102,19 +102,19 @@ theorem exists_pairing_pairs {V X Y : Set α} (hV : V.Finite) (hX : X ⊆ V) (hY
   let δ : (⊤ : SimpleGraph α).Subgraph :=
     { verts := V
       Adj := fun u v ↦
-        (∃ (hu : u ∈ X), (e ⟨u, hu⟩).1 = v) ∨ (∃ (hv : v ∈ X), (e ⟨v, hv⟩).1 = u)
+        (∃ (hu : u ∈ X), (e ⟨u, hu⟩).val = v) ∨ (∃ (hv : v ∈ X), (e ⟨v, hv⟩).val = u)
       adj_sub := by
         rintro u v (⟨hu, rfl⟩ | ⟨hv, rfl⟩)
         · simp only [top_adj]
           intro hEq
-          exact Set.disjoint_left.mp hdisj hu (hEq ▸ (e ⟨u, hu⟩).2)
+          exact Set.disjoint_left.mp hdisj hu (hEq ▸ (e ⟨u, hu⟩).property)
         · simp only [top_adj]
           intro hEq
-          exact Set.disjoint_left.mp hdisj hv (hEq.symm ▸ (e ⟨v, hv⟩).2)
+          exact Set.disjoint_left.mp hdisj hv (hEq.symm ▸ (e ⟨v, hv⟩).property)
       edge_vert := by
         rintro u v (⟨hu, _⟩ | ⟨_, rfl⟩)
         · exact hX hu
-        · exact hY (e _).2
+        · exact hY (e _).property
       symm := ⟨fun _ _ h ↦ h.symm⟩ }
   have hpair : IsPairing V δ := by
     rw [isPairing_iff hV]
@@ -122,20 +122,20 @@ theorem exists_pairing_pairs {V X Y : Set α} (hV : V.Finite) (hX : X ⊆ V) (hY
     rcases hab with ⟨ha, rfl⟩ | ⟨hb, hab⟩ <;> rcases hac with ⟨ha', rfl⟩ | ⟨hc, hac⟩
     · rfl
     · exfalso
-      exact Set.disjoint_left.mp hdisj ha (hac ▸ (e ⟨c, hc⟩).2)
+      exact Set.disjoint_left.mp hdisj ha (hac ▸ (e ⟨c, hc⟩).property)
     · exfalso
-      exact Set.disjoint_left.mp hdisj ha' (hab ▸ (e ⟨b, hb⟩).2)
+      exact Set.disjoint_left.mp hdisj ha' (hab ▸ (e ⟨b, hb⟩).property)
     · have hbc : (⟨b, hb⟩ : X) = ⟨c, hc⟩ := e.injective (Subtype.ext (hab.trans hac.symm))
       exact congrArg Subtype.val hbc
   refine ⟨δ, rfl, hpair, ?_⟩
   rw [pairs_iff_of_isPairing hV hpair]
   refine ⟨hX, hY, hdisj, fun u v huv ↦ ?_, fun v hv ↦ ?_⟩
   · rcases huv with ⟨hu, rfl⟩ | ⟨hv, rfl⟩
-    · exact Or.inl ⟨hu, (e ⟨u, hu⟩).2⟩
-    · exact Or.inr ⟨(e ⟨v, hv⟩).2, hv⟩
+    · exact Or.inl ⟨hu, (e ⟨u, hu⟩).property⟩
+    · exact Or.inr ⟨(e ⟨v, hv⟩).property, hv⟩
   · rcases hv with hvX | hvY
-    · exact ⟨(e ⟨v, hvX⟩).1, Or.inl ⟨hvX, rfl⟩⟩
-    · exact ⟨(e.symm ⟨v, hvY⟩).1, Or.inr ⟨(e.symm ⟨v, hvY⟩).2, by simp⟩⟩
+    · exact ⟨(e ⟨v, hvX⟩).val, Or.inl ⟨hvX, rfl⟩⟩
+    · exact ⟨(e.symm ⟨v, hvY⟩).val, Or.inr ⟨(e.symm ⟨v, hvY⟩).property, by simp⟩⟩
 
 /-- Every free patch on a finite vertex set is robust (Graph Minors IV, Section 6, page 241:
 "free patches are robust"). -/
@@ -265,20 +265,20 @@ theorem theorem_6_1_iii_imp_ii {P : Patchwork Ω α β} {X₁ X₂ : Set α} {k 
 private theorem walk_coe_to_skeleton {P : Patchwork Ω α β} {H : (⊤ : SimpleGraph α).Subgraph}
     (hH : P.IsRealization H) {x u v : H.verts} (hx : H.coe.Reachable x u)
     (w : H.coe.Walk u v) :
-    ∃ w' : P.G.toHypergraph.skeleton.Walk u.1 v.1,
+    ∃ w' : P.G.toHypergraph.skeleton.Walk u.val v.val,
       ∀ z ∈ w'.support, z ∈ (component H x).verts := by
   induction w with
   | @nil a =>
     exact ⟨Walk.nil, fun z hz ↦ by
       rw [Walk.mem_support_nil_iff] at hz
       subst hz
-      exact ⟨a.2, hx⟩⟩
+      exact ⟨a.property, hx⟩⟩
   | @cons a b c hab w ih =>
     obtain ⟨w', hw'⟩ := ih (hx.trans (Adj.reachable hab))
     refine ⟨Walk.cons (hH.adj_imp_skeleton_adj hab) w', fun z hz ↦ ?_⟩
     rw [Walk.support_cons, List.mem_cons] at hz
     rcases hz with rfl | hz
-    · exact ⟨a.2, hx⟩
+    · exact ⟨a.property, hx⟩
     · exact hw' z hz
 
 /-- Condition (ii) of (6.1) implies `(i)'` (Graph Minors IV, page 242: "and (ii) implies (i)'"). -/
@@ -296,7 +296,7 @@ theorem theorem_6_1_ii_imp_disjointPaths {P : Patchwork Ω α β} {X₁ X₂ : S
     obtain ⟨hvH, hxv⟩ := hv'
     obtain ⟨w₀⟩ := hxu.symm.trans hxv
     obtain ⟨w₁, hw₁⟩ := walk_coe_to_skeleton hH hxu w₀
-    refine ⟨⟨u, v, w₁.toPath, w₁.toPath.2, huX₁, hvX₂⟩, fun z hz ↦ ?_⟩
+    refine ⟨⟨u, v, w₁.toPath, w₁.toPath.property, huX₁, hvX₂⟩, fun z hz ↦ ?_⟩
     rw [hDeq]
     exact hw₁ z (w₁.support_toPath_subset_support hz)
   choose P' hP' using hpath
@@ -421,7 +421,7 @@ private theorem min_family_consecutive_of_adj {K : SimpleGraph α} {X₁ X₂ : 
   have hab1 : a + 1 < b := Nat.lt_of_le_of_ne hab (Ne.symm hne)
   let w₀ := ((Q i).walk.take a).append (Walk.cons hadj ((Q i).walk.drop b))
   let p' : PathFromTo K X₁ X₂ :=
-    ⟨(Q i).first, (Q i).last, w₀.toPath, w₀.toPath.2, (Q i).first_mem, (Q i).last_mem⟩
+    ⟨(Q i).first, (Q i).last, w₀.toPath, w₀.toPath.property, (Q i).first_mem, (Q i).last_mem⟩
   have hsub₀ : ∀ z ∈ w₀.support, z ∈ (Q i).walk.support := by
     intro z hz
     rw [Walk.mem_support_append_iff] at hz
@@ -451,11 +451,11 @@ private abbrev DartIdx {K : SimpleGraph α} {X₁ X₂ : Set α} {k : ℕ}
 
 private def dartMinus {K : SimpleGraph α} {X₁ X₂ : Set α} {k : ℕ}
     (Q : Fin k → PathFromTo K X₁ X₂) (d : DartIdx Q) : α :=
-  (Q d.1).walk.getVert d.2.1
+  (Q d.1).walk.getVert d.2.val
 
 private def dartPlus {K : SimpleGraph α} {X₁ X₂ : Set α} {k : ℕ}
     (Q : Fin k → PathFromTo K X₁ X₂) (d : DartIdx Q) : α :=
-  (Q d.1).walk.getVert (d.2.1 + 1)
+  (Q d.1).walk.getVert (d.2.val + 1)
 
 private theorem dartMinus_mem_support {K : SimpleGraph α} {X₁ X₂ : Set α} {k : ℕ}
     (Q : Fin k → PathFromTo K X₁ X₂) (d : DartIdx Q) :
@@ -482,8 +482,8 @@ private theorem dartMinus_injective {K : SimpleGraph α} {X₁ X₂ : Set α} {k
     eq_of_mem_support_of_disjoint hQ (dartMinus_mem_support Q ⟨i₁, m₁⟩)
       (h ▸ dartMinus_mem_support Q ⟨i₂, m₂⟩)
   subst hi
-  have hm : m₁.1 = m₂.1 :=
-    (Q i₁).isPath.getVert_injOn (by simp [m₁.2.le]) (by simp [m₂.2.le]) h
+  have hm : m₁.val = m₂.val :=
+    (Q i₁).isPath.getVert_injOn (by simp [m₁.isLt.le]) (by simp [m₂.isLt.le]) h
   exact Sigma.ext rfl (heq_of_eq (Fin.ext hm))
 
 private theorem dartPlus_injective {K : SimpleGraph α} {X₁ X₂ : Set α} {k : ℕ}
@@ -494,9 +494,9 @@ private theorem dartPlus_injective {K : SimpleGraph α} {X₁ X₂ : Set α} {k 
     eq_of_mem_support_of_disjoint hQ (dartPlus_mem_support Q ⟨i₁, m₁⟩)
       (h ▸ dartPlus_mem_support Q ⟨i₂, m₂⟩)
   subst hi
-  have hm1 : m₁.1 + 1 = m₂.1 + 1 :=
-    (Q i₁).isPath.getVert_injOn (by simp [Nat.succ_le_of_lt m₁.2])
-      (by simp [Nat.succ_le_of_lt m₂.2]) h
+  have hm1 : m₁.val + 1 = m₂.val + 1 :=
+    (Q i₁).isPath.getVert_injOn (by simp [Nat.succ_le_of_lt m₁.isLt])
+      (by simp [Nat.succ_le_of_lt m₂.isLt]) h
   exact Sigma.ext rfl (heq_of_eq (Fin.ext (Nat.succ.inj hm1)))
 
 private theorem dartMinus_ne_last {K : SimpleGraph α} {X₁ X₂ : Set α} {k : ℕ}
@@ -510,10 +510,10 @@ private theorem dartMinus_ne_last {K : SimpleGraph α} {X₁ X₂ : Set α} {k :
     eq_of_mem_support_of_disjoint hQ (dartMinus_mem_support Q d) hmem
   rcases d with ⟨j, m⟩
   subst hi
-  have hlen : (Q j).walk.getVert m.1 = (Q j).walk.getVert (Q j).walk.length := by
+  have hlen : (Q j).walk.getVert m.val = (Q j).walk.getVert (Q j).walk.length := by
     simpa [dartMinus] using h
-  have hm := (Q j).isPath.getVert_injOn (by simp [m.2.le]) (by simp) hlen
-  exact m.2.ne hm
+  have hm := (Q j).isPath.getVert_injOn (by simp [m.isLt.le]) (by simp) hlen
+  exact m.isLt.ne hm
 
 private theorem dartPlus_ne_first {K : SimpleGraph α} {X₁ X₂ : Set α} {k : ℕ}
     {Q : Fin k → PathFromTo K X₁ X₂} (hQ : IsDisjointPathFamily K X₁ X₂ Q)
@@ -526,15 +526,15 @@ private theorem dartPlus_ne_first {K : SimpleGraph α} {X₁ X₂ : Set α} {k :
     eq_of_mem_support_of_disjoint hQ (dartPlus_mem_support Q d) hmem
   rcases d with ⟨j, m⟩
   subst hi
-  have hzero : (Q j).walk.getVert (m.1 + 1) = (Q j).walk.getVert 0 := by
+  have hzero : (Q j).walk.getVert (m.val + 1) = (Q j).walk.getVert 0 := by
     simpa [dartPlus] using h
-  have hm := (Q j).isPath.getVert_injOn (by simp [Nat.succ_le_of_lt m.2]) (by simp) hzero
-  exact Nat.succ_ne_zero m.1 hm
+  have hm := (Q j).isPath.getVert_injOn (by simp [Nat.succ_le_of_lt m.isLt]) (by simp) hzero
+  exact Nat.succ_ne_zero m.val hm
 
 private theorem dart_adj {K : SimpleGraph α} {X₁ X₂ : Set α} {k : ℕ}
     (Q : Fin k → PathFromTo K X₁ X₂) (d : DartIdx Q) :
     K.Adj (dartMinus Q d) (dartPlus Q d) :=
-  Walk.adj_getVert_succ _ d.2.2
+  Walk.adj_getVert_succ _ d.2.isLt
 
 private noncomputable def dartEdge {G : Hypergraph α β} {X₁ X₂ : Set α} {k : ℕ}
     (Q : Fin k → PathFromTo G.skeleton X₁ X₂) (d : DartIdx Q) : β :=
@@ -595,17 +595,17 @@ private theorem disjoint_dartSetA_dartSetB {G : Hypergraph α β} {X₁ X₂ : S
   rcases d₁ with ⟨i, m₁⟩
   rcases d₂ with ⟨j, m₂⟩
   subst hi
-  have hm : m₁.1 = m₂.1 + 1 :=
-    (Q i).isPath.getVert_injOn (by simp [m₁.2.le]) (by simp [Nat.succ_le_of_lt m₂.2]) hEq.symm
-  have hx : G.Inc e ((Q i).walk.getVert m₂.1) := hd₂ ▸ dartEdge_inc_minus Q ⟨i, m₂⟩
-  have hy : G.Inc e ((Q i).walk.getVert (m₁.1 + 1)) := hd₁ ▸ dartEdge_inc_plus Q ⟨i, m₁⟩
-  have hlt : m₂.1 < m₁.1 + 1 := by omega
-  have hle : m₁.1 + 1 ≤ (Q i).walk.length := Nat.succ_le_of_lt m₁.2
-  have hne : (Q i).walk.getVert m₂.1 ≠ (Q i).walk.getVert (m₁.1 + 1) := by
+  have hm : m₁.val = m₂.val + 1 :=
+    (Q i).isPath.getVert_injOn (by simp [m₁.isLt.le]) (by simp [Nat.succ_le_of_lt m₂.isLt]) hEq.symm
+  have hx : G.Inc e ((Q i).walk.getVert m₂.val) := hd₂ ▸ dartEdge_inc_minus Q ⟨i, m₂⟩
+  have hy : G.Inc e ((Q i).walk.getVert (m₁.val + 1)) := hd₁ ▸ dartEdge_inc_plus Q ⟨i, m₁⟩
+  have hlt : m₂.val < m₁.val + 1 := by omega
+  have hle : m₁.val + 1 ≤ (Q i).walk.length := Nat.succ_le_of_lt m₁.isLt
+  have hne : (Q i).walk.getVert m₂.val ≠ (Q i).walk.getVert (m₁.val + 1) := by
     intro hxy
-    have hEqIdx := (Q i).isPath.getVert_injOn (by simp [m₂.2.le]) (by simp [hle]) hxy
+    have hEqIdx := (Q i).isPath.getVert_injOn (by simp [m₂.isLt.le]) (by simp [hle]) hxy
     omega
-  have hadj : G.skeleton.Adj ((Q i).walk.getVert m₂.1) ((Q i).walk.getVert (m₁.1 + 1)) :=
+  have hadj : G.skeleton.Adj ((Q i).walk.getVert m₂.val) ((Q i).walk.getVert (m₁.val + 1)) :=
     ⟨hne, e, hx, hy⟩
   have hcons := min_family_consecutive_of_adj hQ hmin i hlt hle hadj
   omega
@@ -941,15 +941,15 @@ theorem theorem_6_1_disjointPaths_imp_iii {P : Patchwork Ω α β} (hrob : P.IsR
     fun i ↦ (reroute Q π hstep n (Q i).first).2
   let StepIdx := Σ i : Fin k, Fin (W i).length
   have hstep_ex : ∀ s : StepIdx, ∃ d : DartIdx Q,
-      (W s.1).getVert s.2.1 = dartMinus Q d ∧
-      (W s.1).getVert (s.2.1 + 1) = dartPlus Q (π d) :=
-    fun s ↦ reroute_getVert_step Q π hstep n (Q s.1).first s.2.2
+      (W s.1).getVert s.2.val = dartMinus Q d ∧
+      (W s.1).getVert (s.2.val + 1) = dartPlus Q (π d) :=
+    fun s ↦ reroute_getVert_step Q π hstep n (Q s.1).first s.2.isLt
   choose stepDart hstep_minus hstep_plus using hstep_ex
   have hstepDart_inj : Function.Injective stepDart := by
     rintro ⟨i₁, m₁⟩ ⟨i₂, m₂⟩ hEq
-    have hvert : (W i₁).getVert m₁.1 = (W i₂).getVert m₂.1 := by
+    have hvert : (W i₁).getVert m₁.val = (W i₂).getVert m₂.val := by
       rw [hstep_minus ⟨i₁, m₁⟩, hstep_minus ⟨i₂, m₂⟩, hEq]
-    obtain ⟨hi, hm⟩ := reroute_getVert_inj hQ hπ_inj hstep n m₁.2.le m₂.2.le hvert
+    obtain ⟨hi, hm⟩ := reroute_getVert_inj hQ hπ_inj hstep n m₁.isLt.le m₂.isLt.le hvert
     subst hi
     exact Sigma.ext rfl (heq_of_eq (Fin.ext hm))
   have hsum_le : ∑ i : Fin k, (W i).length ≤ familyLength K X₁ X₂ Q := by
@@ -1006,11 +1006,11 @@ theorem theorem_6_1_disjointPaths_imp_iii {P : Patchwork Ω α β} (hrob : P.IsR
       · obtain ⟨⟨i, m⟩, rfl⟩ := hstepDart_bij.2 d
         refine ⟨i, ?_⟩
         rw [← hstep_minus ⟨i, m⟩, ← hstep_plus ⟨i, m⟩]
-        exact walk_toSubgraph_adj_getVert_succ (W i) m.2
+        exact walk_toSubgraph_adj_getVert_succ (W i) m.isLt
       · obtain ⟨⟨i, m⟩, rfl⟩ := hstepDart_bij.2 d
         refine ⟨i, ?_⟩
         rw [← hstep_minus ⟨i, m⟩, ← hstep_plus ⟨i, m⟩]
-        exact (walk_toSubgraph_adj_getVert_succ (W i) m.2).symm
+        exact (walk_toSubgraph_adj_getVert_succ (W i) m.isLt).symm
     · rintro ⟨i, hxy⟩
       exact (W i).toSubgraph.adj_sub hxy
   have hW_mem_X₁ : ∀ (i : Fin k), ∀ v ∈ (W i).support, v ∈ X₁ → v = (Q i).first := by
@@ -1047,7 +1047,7 @@ theorem theorem_6_1_disjointPaths_imp_iii {P : Patchwork Ω α β} (hrob : P.IsR
       · intro hz
         exact walk_spanningCoe_reachable_coe (hfirst_H i) (W i) hz
       · rintro ⟨hzH, hreach⟩
-        suffices ∀ y : H.verts, H.coe.Reachable ⟨(Q i).first, hfirst_H i⟩ y → y.1 ∈
+        suffices ∀ y : H.verts, H.coe.Reachable ⟨(Q i).first, hfirst_H i⟩ y → y.val ∈
           (W i).support from
           this ⟨z, hzH⟩ hreach
         intro y hy
@@ -1055,10 +1055,10 @@ theorem theorem_6_1_disjointPaths_imp_iii {P : Patchwork Ω α β} (hrob : P.IsR
         induction hy with
         | refl => exact (W i).start_mem_support
         | @tail a b _ hab ih =>
-          obtain ⟨j, hj⟩ := (hadj_W a.1 b.1).mp hab
-          have ha_j : a.1 ∈ (W j).support :=
+          obtain ⟨j, hj⟩ := (hadj_W a.val b.val).mp hab
+          have ha_j : a.val ∈ (W j).support :=
             (Walk.mem_verts_toSubgraph (W j)).mp ((W j).toSubgraph.edge_vert hj)
-          have hb_j : b.1 ∈ (W j).support :=
+          have hb_j : b.val ∈ (W j).support :=
             (Walk.mem_verts_toSubgraph (W j)).mp ((W j).toSubgraph.edge_vert hj.symm)
           by_cases hij : i = j
           · subst hij
@@ -1094,23 +1094,23 @@ theorem theorem_6_1_disjointPaths_imp_iii {P : Patchwork Ω α β} (hrob : P.IsR
   refine ⟨H, D, hH, hD_inj, fun i ↦ ⟨hD_comp i, hD_clean i⟩, ?_⟩
   intro C hC hC_ne
   obtain ⟨x, rfl⟩ := hC
-  have hx_not_W : ∀ i : Fin k, x.1 ∉ (W i).support := by
+  have hx_not_W : ∀ i : Fin k, x.val ∉ (W i).support := by
     intro i hxi
     exact hC_ne i (IsComponent.eq_of_mem ⟨x, rfl⟩ (hD_comp i)
       (self_mem_componentVerts H x) hxi)
-  have hcomp_eq : (component H x).verts = {x.1} := by
+  have hcomp_eq : (component H x).verts = {x.val} := by
     ext z
     simp only [component_verts, mem_componentVerts_iff, Set.mem_singleton_iff]
-    refine ⟨?_, fun hEq ↦ hEq ▸ ⟨x.2, Reachable.refl x⟩⟩
+    refine ⟨?_, fun hEq ↦ hEq ▸ ⟨x.property, Reachable.refl x⟩⟩
     rintro ⟨hzH, hreach⟩
-    suffices ∀ y : H.verts, H.coe.Reachable x y → y.1 = x.1 from this ⟨z, hzH⟩ hreach
+    suffices ∀ y : H.verts, H.coe.Reachable x y → y.val = x.val from this ⟨z, hzH⟩ hreach
     intro y hy
     rw [reachable_iff_reflTransGen] at hy
     induction hy with
     | refl => rfl
     | @tail a b _ hab ih =>
-      obtain ⟨i, hi⟩ := (hadj_W a.1 b.1).mp hab
-      have ha_i : a.1 ∈ (W i).support :=
+      obtain ⟨i, hi⟩ := (hadj_W a.val b.val).mp hab
+      have ha_i : a.val ∈ (W i).support :=
         (Walk.mem_verts_toSubgraph (W i)).mp ((W i).toSubgraph.edge_vert hi)
       rw [ih] at ha_i
       exact False.elim (hx_not_W i ha_i)

@@ -24,12 +24,12 @@ namespace GoldbergSeymour
 theorem ProperColoringRestricts {V E : Type*} [Finite V] [Finite E]
     (G : LooplessMultigraph V E) (F : Finset E) {k : ℕ}
     (φ : PartialEdgeColoring E k) (hφ : IsProperEdgeColoring G φ) :
-    IsProperEdgeColoring (RestrictEdges G F) (fun e => φ e.1) := by
+    IsProperEdgeColoring (RestrictEdges G F) (fun e => φ e.val) := by
   classical
   let _ := Fintype.ofFinite V
   let _ := Fintype.ofFinite E
   intro e f c hne hadj he hf
-  apply hφ (e := e.1) (f := f.1) ?_
+  apply hφ (e := e.val) (f := f.val) ?_
       (by simpa [AdjacentEdges, Incident, RestrictEdges] using hadj) he hf
   intro hef
   apply hne

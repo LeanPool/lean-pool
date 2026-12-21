@@ -315,7 +315,7 @@ theorem exists_equivariant_smooth_model_of_rank_with_atlasMaps
       apply congrArg output
       have hpoint := TotalSpace.mk_cast (F := Unit) (E := E)
         ((A.chart i).proj_symm_apply' (x := Pi.single k 1) hx.1)
-        ((A.chart i).toOpenPartialHomeomorph.symm (x, Pi.single k 1)).2
+        ((A.chart i).toOpenPartialHomeomorph.symm (x, Pi.single k 1)).snd
       exact congrArg (fun z : TotalSpace Unit E ↦ (A.chart (idx j) z).2) hpoint
     · -- Inverse coordinates expand the same constant model vector in the original chart basis.
       refine ⟨contMDiff_id, ?_⟩
@@ -359,7 +359,7 @@ theorem exists_equivariant_smooth_model_of_rank_with_atlasMaps
             (A.chart j ((A.chart (idx i)).toPartialEquiv.symm (x, Pi.single a 1))).2 := by
         have hpoint := TotalSpace.mk_cast (F := Unit) (E := E)
           ((A.chart (idx i)).proj_symm_apply' (x := Pi.single a 1) hx.1)
-          ((A.chart (idx i)).toOpenPartialHomeomorph.symm (x, Pi.single a 1)).2
+          ((A.chart (idx i)).toOpenPartialHomeomorph.symm (x, Pi.single a 1)).snd
         exact congrArg (fun z : TotalSpace Unit E ↦ (A.chart j z).2) hpoint
       change L v = _
       simpa only [map_sum, map_smul, Pi.basisFun_repr, Pi.basisFun_apply, hcolumn] using he.symm

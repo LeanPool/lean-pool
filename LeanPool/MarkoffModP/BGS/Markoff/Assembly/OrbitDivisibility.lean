@@ -44,7 +44,7 @@ noncomputable def pennerWeights {F : Type u} [Field F] (x : Point F) : Point F :
 /-- Penner weights restricted to the punctured Markoff surface. -/
 noncomputable def puncturedPennerWeights {F : Type u} [Field F]
     (x : PuncturedMarkoffSurface F) : Point F :=
-  pennerWeights x.1.1
+  pennerWeights x.val.val
 
 private theorem half_add_half_eq_one {F : Type u} [Field F] (htwo : (2 : F) ≠ 0) :
     (1 / 2 : F) + 1 / 2 = 1 := by
@@ -53,83 +53,83 @@ private theorem half_add_half_eq_one {F : Type u} [Field F] (htwo : (2 : F) ≠ 
 
 private theorem first_ne_zero_of_second_eq_zero
     {F : Type u} [Field F] (x : PuncturedMarkoffSurface F)
-    (hx2 : x.1.1.x2 = 0) : x.1.1.x1 ≠ 0 := by
+    (hx2 : x.val.val.x2 = 0) : x.val.val.x1 ≠ 0 := by
   intro hx1
-  have hx3 : x.1.1.x3 = 0 := by
-    have hmark := x.1.2
+  have hx3 : x.val.val.x3 = 0 := by
+    have hmark := x.val.property
     simp only [IsMarkoff, markoffPolynomial, ne_eq, hx1, OfNat.ofNat_ne_zero,
       not_false_eq_true, zero_pow, hx2, add_zero, zero_add, mul_zero, zero_mul, sub_zero,
       pow_eq_zero_iff] at hmark
     exact hmark
-  apply x.2
+  apply x.property
   apply Subtype.ext
   ext <;> simp [surfaceOrigin, origin, hx1, hx2, hx3]
 
 private theorem first_ne_zero_of_third_eq_zero
     {F : Type u} [Field F] (x : PuncturedMarkoffSurface F)
-    (hx3 : x.1.1.x3 = 0) : x.1.1.x1 ≠ 0 := by
+    (hx3 : x.val.val.x3 = 0) : x.val.val.x1 ≠ 0 := by
   intro hx1
-  have hx2 : x.1.1.x2 = 0 := by
-    have hmark := x.1.2
+  have hx2 : x.val.val.x2 = 0 := by
+    have hmark := x.val.property
     simp only [IsMarkoff, markoffPolynomial, ne_eq, hx1, OfNat.ofNat_ne_zero,
       not_false_eq_true, zero_pow, zero_add, hx3, add_zero, mul_zero, zero_mul, sub_zero,
       pow_eq_zero_iff] at hmark
     exact hmark
-  apply x.2
+  apply x.property
   apply Subtype.ext
   ext <;> simp [surfaceOrigin, origin, hx1, hx2, hx3]
 
 private theorem second_ne_zero_of_first_eq_zero
     {F : Type u} [Field F] (x : PuncturedMarkoffSurface F)
-    (hx1 : x.1.1.x1 = 0) : x.1.1.x2 ≠ 0 := by
+    (hx1 : x.val.val.x1 = 0) : x.val.val.x2 ≠ 0 := by
   intro hx2
-  have hx3 : x.1.1.x3 = 0 := by
-    have hmark := x.1.2
+  have hx3 : x.val.val.x3 = 0 := by
+    have hmark := x.val.property
     simp only [IsMarkoff, markoffPolynomial, ne_eq, hx1, OfNat.ofNat_ne_zero,
       not_false_eq_true, zero_pow, hx2, add_zero, zero_add, mul_zero, zero_mul, sub_zero,
       pow_eq_zero_iff] at hmark
     exact hmark
-  apply x.2
+  apply x.property
   apply Subtype.ext
   ext <;> simp [surfaceOrigin, origin, hx1, hx2, hx3]
 
 private theorem second_ne_zero_of_third_eq_zero
     {F : Type u} [Field F] (x : PuncturedMarkoffSurface F)
-    (hx3 : x.1.1.x3 = 0) : x.1.1.x2 ≠ 0 := by
+    (hx3 : x.val.val.x3 = 0) : x.val.val.x2 ≠ 0 := by
   intro hx2
-  have hx1 : x.1.1.x1 = 0 := by
-    have hmark := x.1.2
+  have hx1 : x.val.val.x1 = 0 := by
+    have hmark := x.val.property
     simp only [IsMarkoff, markoffPolynomial, ne_eq, hx2, OfNat.ofNat_ne_zero,
       not_false_eq_true, zero_pow, add_zero, hx3, mul_zero, sub_zero, pow_eq_zero_iff] at hmark
     exact hmark
-  apply x.2
+  apply x.property
   apply Subtype.ext
   ext <;> simp [surfaceOrigin, origin, hx1, hx2, hx3]
 
 private theorem third_ne_zero_of_first_eq_zero
     {F : Type u} [Field F] (x : PuncturedMarkoffSurface F)
-    (hx1 : x.1.1.x1 = 0) : x.1.1.x3 ≠ 0 := by
+    (hx1 : x.val.val.x1 = 0) : x.val.val.x3 ≠ 0 := by
   intro hx3
-  have hx2 : x.1.1.x2 = 0 := by
-    have hmark := x.1.2
+  have hx2 : x.val.val.x2 = 0 := by
+    have hmark := x.val.property
     simp only [IsMarkoff, markoffPolynomial, ne_eq, hx1, OfNat.ofNat_ne_zero,
       not_false_eq_true, zero_pow, zero_add, hx3, add_zero, mul_zero, zero_mul, sub_zero,
       pow_eq_zero_iff] at hmark
     exact hmark
-  apply x.2
+  apply x.property
   apply Subtype.ext
   ext <;> simp [surfaceOrigin, origin, hx1, hx2, hx3]
 
 private theorem third_ne_zero_of_second_eq_zero
     {F : Type u} [Field F] (x : PuncturedMarkoffSurface F)
-    (hx2 : x.1.1.x2 = 0) : x.1.1.x3 ≠ 0 := by
+    (hx2 : x.val.val.x2 = 0) : x.val.val.x3 ≠ 0 := by
   intro hx3
-  have hx1 : x.1.1.x1 = 0 := by
-    have hmark := x.1.2
+  have hx1 : x.val.val.x1 = 0 := by
+    have hmark := x.val.property
     simp only [IsMarkoff, markoffPolynomial, ne_eq, hx2, OfNat.ofNat_ne_zero,
       not_false_eq_true, zero_pow, add_zero, hx3, mul_zero, sub_zero, pow_eq_zero_iff] at hmark
     exact hmark
-  apply x.2
+  apply x.property
   apply Subtype.ext
   ext <;> simp [surfaceOrigin, origin, hx1, hx2, hx3]
 
@@ -160,23 +160,23 @@ theorem puncturedPennerWeights_sum_eq_one
     (x : PuncturedMarkoffSurface F) :
     (puncturedPennerWeights x).x1 + (puncturedPennerWeights x).x2 +
         (puncturedPennerWeights x).x3 = 1 := by
-  by_cases hx1 : x.1.1.x1 = 0
+  by_cases hx1 : x.val.val.x1 = 0
   · simpa [puncturedPennerWeights, pennerWeights, hx1] using half_add_half_eq_one htwo
-  by_cases hx2 : x.1.1.x2 = 0
+  by_cases hx2 : x.val.val.x2 = 0
   · simpa [puncturedPennerWeights, pennerWeights, hx1, hx2] using half_add_half_eq_one htwo
-  by_cases hx3 : x.1.1.x3 = 0
+  by_cases hx3 : x.val.val.x3 = 0
   · simpa [puncturedPennerWeights, pennerWeights, hx1, hx2, hx3] using
       half_add_half_eq_one htwo
-  have hmark := x.1.2
-  change x.1.1.x1 ^ 2 + x.1.1.x2 ^ 2 + x.1.1.x3 ^ 2 -
-      3 * x.1.1.x1 * x.1.1.x2 * x.1.1.x3 = 0 at hmark
+  have hmark := x.val.property
+  change x.val.val.x1 ^ 2 + x.val.val.x2 ^ 2 + x.val.val.x3 ^ 2 -
+      3 * x.val.val.x1 * x.val.val.x2 * x.val.val.x3 = 0 at hmark
   rw [sub_eq_zero] at hmark
   simp only [puncturedPennerWeights, pennerWeights, hx1, hx2, hx3, ↓reduceDIte]
   calc
-    x.1.1.x1 / (3 * x.1.1.x2 * x.1.1.x3) +
-          x.1.1.x2 / (3 * x.1.1.x1 * x.1.1.x3) +
-          x.1.1.x3 / (3 * x.1.1.x1 * x.1.1.x2) =
-        (x.1.1.x1 ^ 2 + x.1.1.x2 ^ 2 + x.1.1.x3 ^ 2) /
+    x.val.val.x1 / (3 * x.val.val.x2 * x.val.val.x3) +
+          x.val.val.x2 / (3 * x.val.val.x1 * x.val.val.x3) +
+          x.val.val.x3 / (3 * x.val.val.x1 * x.val.val.x2) =
+        (x.val.val.x1 ^ 2 + x.val.val.x2 ^ 2 + x.val.val.x3 ^ 2) /
           (3 * x.1.1.x1 * x.1.1.x2 * x.1.1.x3) := by
             field_simp [hx1, hx2, hx3, hthree]
     _ = 1 := by rw [hmark]; field_simp [hx1, hx2, hx3, hthree]

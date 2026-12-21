@@ -69,7 +69,7 @@ theorem exists_zero_of_boundary_close {c : ℂ} {R : ℝ} (hR : 0 < R) (F : ℂ 
   have hcZ : Continuous Z := by
     exact
       (hcV.comp continuous_snd).add
-        ((continuous_subtype_val.comp continuous_fst).smul
+        ((continuous_subtypeVal.comp continuous_fst).smul
           ((hcB.comp continuous_snd).sub (hcV.comp continuous_snd)))
   have hnZ (q : unitInterval × Circle) : Z q ≠ 0 := by
     have herror : ‖F (b q.2) - v q.2‖ < R := by
@@ -77,8 +77,8 @@ theorem exists_zero_of_boundary_close {c : ℂ} {R : ℝ} (hR : 0 < R) (F : ℂ 
       simpa only [add_sub_cancel_left] using hboundary _ (hs q.2)
     have hdist : ‖Z q - v q.2‖ < R := by
       dsimp only [Z]
-      rw [add_sub_cancel_left, norm_smul, Real.norm_eq_abs, abs_of_nonneg q.1.2.1]
-      exact (mul_le_of_le_one_left (norm_nonneg _) q.1.2.2).trans_lt herror
+      rw [add_sub_cancel_left, norm_smul, Real.norm_eq_abs, abs_of_nonneg q.1.property.1]
+      exact (mul_le_of_le_one_left (norm_nonneg _) q.1.property.2).trans_lt herror
     intro hz
     simp only [hz, zero_sub, norm_neg, hv, lt_self_iff_false] at hdist
   let H : (ContinuousMap.id Circle).Homotopy (f.comp b) :=

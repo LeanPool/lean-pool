@@ -129,12 +129,12 @@ theorem isOpenEmbedding_homotopy_trans {f g h : C(X, Y)}
   have hL : IsOpenEmbedding L := by
     exact isOpenEmbedding_parameter_comp_of_isOpenEmbedding F hF
       (fun t : I ↦ Set.projIcc 0 1 zero_le_one (2 * (t : ℝ)))
-      (continuous_projIcc.comp (continuous_const.mul continuous_subtype_val))
+      (continuous_projIcc.comp (continuous_const.mul continuous_subtypeVal))
   have hR : IsOpenEmbedding R := by
     exact isOpenEmbedding_parameter_comp_of_isOpenEmbedding G hG
       (fun t : I ↦ Set.projIcc 0 1 zero_le_one (2 * (t : ℝ) - 1))
       (continuous_projIcc.comp
-        ((continuous_const.mul continuous_subtype_val).sub continuous_const))
+        ((continuous_const.mul continuous_subtypeVal).sub continuous_const))
   have hleft (p : I × X) (hp : (p.1 : ℝ) ≤ 1 / 2) : K p = L p := by
     change (p.1, if (p.1 : ℝ) ≤ 1 / 2 then
       F.extend (2 * p.1) p.2 else G.extend (2 * p.1 - 1) p.2) = _
@@ -162,7 +162,7 @@ theorem isOpenEmbedding_homotopy_trans {f g h : C(X, Y)}
   have hKopen : IsOpenMap K := by
     intro W hW
     have htime : Continuous (fun p : I × Y ↦ (p.1 : ℝ)) :=
-      continuous_subtype_val.comp continuous_fst
+      continuous_subtypeVal.comp continuous_fst
     -- At the seam both open images contain the same point; their intersection is a neighborhood.
     have himage : K '' W =
         ((L '' W) ∩ {p : I × Y | (p.1 : ℝ) < 1 / 2}) ∪

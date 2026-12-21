@@ -73,7 +73,7 @@ theorem product_exponential_budget {ι : Type*} (s : Finset ι) (f : ι → ℝ)
   calc
     _ ≤ ∏ _i ∈ s, Real.exp ((p + 2) ^ a) := Finset.prod_le_prod₀ hf0 hf
     _ = Real.exp ((s.card : ℝ) * (p + 2) ^ a) := by
-      rw [Finset.prod_const, ← Real.exp_nat_mul]
+      rw [Finset.prod_const, ← Real.exp_natCast_mul]
     _ ≤ Real.exp ((p + 2) ^ (a + c)) := by
       apply Real.exp_le_exp.mpr
       rw [pow_add]
@@ -120,7 +120,7 @@ theorem candidateFrontFamilyBounds (cap native : ℝ) (layers variableCount : �
   have hpower : ((variableCount + 1 : ℕ) : ℝ) ^ layers ≤ Real.exp (cap ^ 2) := by
     calc
       _ ≤ (Real.exp cap) ^ layers := pow_le_pow_left₀ (Nat.cast_nonneg _) hVariableExp layers
-      _ = Real.exp ((layers : ℝ) * cap) := (Real.exp_nat_mul cap layers).symm
+      _ = Real.exp ((layers : ℝ) * cap) := (Real.exp_natCast_mul cap layers).symm
       _ ≤ Real.exp (cap ^ 2) := Real.exp_le_exp.mpr (by nlinarith)
   have hproduct : (layers : ℝ) * (((layers + 1 : ℕ) : ℝ) *
       ((variableCount + 1 : ℕ) : ℝ) ^ layers) ≤ Real.exp (2 * cap + cap ^ 2) := by
@@ -208,7 +208,7 @@ theorem powerCover_index_allowance_le_exp (l m d : ℕ) {p : ℝ} (hp : 0 ≤ p)
   rw [Nat.cast_pow, Nat.cast_mul]
   calc
     _ ≤ (Real.exp (2 * p)) ^ d := pow_le_pow_left₀ (by positivity) hprod d
-    _ = Real.exp ((d : ℝ) * (2 * p)) := (Real.exp_nat_mul _ _).symm
+    _ = Real.exp ((d : ℝ) * (2 * p)) := (Real.exp_natCast_mul _ _).symm
     _ ≤ Real.exp (2 * p ^ 2) := Real.exp_le_exp.mpr (by nlinarith)
 
 theorem powerCover_grid_allowance_le_exp (l m : ℕ) {p : ℝ} (hp : 0 ≤ p)

@@ -38,9 +38,9 @@ theorem eventually_reaches_of_approachesFaceInterval
   rcases hv with ⟨htotal_raw, hliminf_raw, hlimsup_raw⟩
   have htotal : Tendsto s atTop atTop := by
     simpa [s] using htotal_raw
-  have hliminf : (left.1.1 : ℝ) ≤ liminf r atTop := by
+  have hliminf : (left.val.1 : ℝ) ≤ liminf r atTop := by
     simpa [s, r] using hliminf_raw
-  have hlimsup : limsup r atTop ≤ (right.1.1 : ℝ) := by
+  have hlimsup : limsup r atTop ≤ (right.val.1 : ℝ) := by
     simpa [s, r] using hlimsup_raw
   -- The ratio is bounded on its whole domain, including a zero total.
   have hr_nonneg (n : ℕ) : 0 ≤ r n := by
@@ -69,22 +69,22 @@ theorem eventually_reaches_of_approachesFaceInterval
   have hr_bdd_above : IsBoundedUnder (· ≤ ·) atTop r :=
     isBoundedUnder_of_eventually_le (Eventually.of_forall hr_le_one)
   -- Positive endpoint coordinates leave strict room on both sides of the ratios.
-  let a : ℝ := left.1.1 / 2
-  let b : ℝ := (1 + right.1.1) / 2
-  have hleft_first_pos : (0 : ℝ) < (left.1.1 : ℝ) := by
-    exact_mod_cast left.2.1
-  have hright_second_pos : (0 : ℝ) < (right.1.2 : ℝ) := by
-    exact_mod_cast right.2.2.1
-  have hright_sum : (right.1.1 : ℝ) + (right.1.2 : ℝ) = 1 := right.2.2.2
+  let a : ℝ := left.val.1 / 2
+  let b : ℝ := (1 + right.val.1) / 2
+  have hleft_first_pos : (0 : ℝ) < (left.val.1 : ℝ) := by
+    exact_mod_cast left.property.1
+  have hright_second_pos : (0 : ℝ) < (right.val.2 : ℝ) := by
+    exact_mod_cast right.property.2.1
+  have hright_sum : (right.val.1 : ℝ) + (right.val.2 : ℝ) = 1 := right.property.2.2
   have ha : 0 < a := by
     dsimp [a]
     linarith [hleft_first_pos]
-  have hleft_a : a < left.1.1 := by
+  have hleft_a : a < left.val.1 := by
     dsimp [a]
     linarith [hleft_first_pos]
-  have hright_lt_one : (right.1.1 : ℝ) < 1 := by
+  have hright_lt_one : (right.val.1 : ℝ) < 1 := by
     linarith [hright_second_pos, hright_sum]
-  have hright_b : (right.1.1 : ℝ) < b := by
+  have hright_b : (right.val.1 : ℝ) < b := by
     dsimp [b]
     linarith [hright_lt_one]
   have hb : b < 1 := by

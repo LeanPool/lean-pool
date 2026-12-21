@@ -59,12 +59,12 @@ namespace Nivat.Algebra
 /-- Auxiliary construction for Lemma 3.2 (`lem:ann-exists`): identify a coefficient vector on a
 finite window with its supported Laurent polynomial. -/
 noncomputable def windowPolynomial (D : Finset Lattice) (a : D → ℚ) : Laurent :=
-  ∑ z : D, AddMonoidAlgebra.single z.1 (a z)
+  ∑ z : D, AddMonoidAlgebra.single z.val (a z)
 
 /-- Auxiliary construction for Lemma 3.2 (`lem:ann-exists`): the supported polynomial recovers each
 input coefficient on the window. -/
 theorem windowPolynomial_coeff (D : Finset Lattice) (a : D → ℚ) (z : D) :
-    (windowPolynomial D a).coeff z.1 = a z := by
+    (windowPolynomial D a).coeff z.val = a z := by
   classical
   simp [windowPolynomial, AddMonoidAlgebra.coeff_sum, Finsupp.single_apply]
 
@@ -74,7 +74,7 @@ theorem windowPolynomial_injective (D : Finset Lattice) :
     Function.Injective (windowPolynomial D) := by
   intro a b hab
   funext z
-  simpa only [windowPolynomial_coeff] using congrArg (fun f : Laurent => f.coeff z.1) hab
+  simpa only [windowPolynomial_coeff] using congrArg (fun f : Laurent => f.coeff z.val) hab
 
 /-- Auxiliary construction for Lemma 3.2 (`lem:ann-exists`): the polynomial associated with a window
 vector is supported inside that window. -/
@@ -85,21 +85,21 @@ theorem windowPolynomial_support (D : Finset Lattice) (a : D → ℚ) :
   by_contra hzD
   have hzero : (windowPolynomial D a).coeff z = 0 := by
     simp [windowPolynomial, AddMonoidAlgebra.coeff_sum,
-      show ∀ w : D, w.1 ≠ z from fun w hw => hzD (hw ▸ w.2)]
+      show ∀ w : D, w.val ≠ z from fun w hw => hzD (hw ▸ w.property)]
   exact (Finsupp.mem_support_iff.mp hz) hzero
 
 /-- Auxiliary construction for Lemma 3.2 (`lem:ann-exists`): the associated Laurent action is the
 coefficient pairing with a translated restriction. -/
 theorem act_windowPolynomial (D : Finset Lattice) (a : D → ℚ)
     (c : Configuration ℚ) (u : Lattice) :
-    act (windowPolynomial D a) c u = ∑ z : D, a z * c (u + z.1) := by
+    act (windowPolynomial D a) c u = ∑ z : D, a z * c (u + z.val) := by
   simp [windowPolynomial, act, map_sum, actionHom, AddMonoidAlgebra.lift_single,
     shiftRepresentation, shiftLinear, shift, Finset.sum_apply]
 
 /-- Auxiliary construction for Lemma 3.2 (`lem:ann-exists`): restriction of a supported polynomial
 followed by reconstruction returns that polynomial. -/
 theorem windowPolynomial_reconstruct (D : Finset Lattice) (f : Laurent)
-    (hf : f.coeff.support ⊆ D) : windowPolynomial D (fun z => f.coeff z.1) = f := by
+    (hf : f.coeff.support ⊆ D) : windowPolynomial D (fun z => f.coeff z.val) = f := by
   classical
   ext z
   by_cases hz : z ∈ D
@@ -127,7 +127,7 @@ theorem exists_affine_annihilator (c : Configuration ℚ) (hc : FiniteRange c)
   classical
   let : Fintype (patterns c D) := (patterns_finite hc D).fintype
   let F : (Option D → ℚ) →ₗ[ℚ] (patterns c D → ℚ) :=
-    { toFun := fun a p => a none + ∑ z : D, a (some z) * p.1 z
+    { toFun := fun a p => a none + ∑ z : D, a (some z) * p.val z
       map_add' := by
         intro a b
         funext p
@@ -144,7 +144,7 @@ theorem exists_affine_annihilator (c : Configuration ℚ) (hc : FiniteRange c)
     omega
   have hker : LinearMap.ker F ≠ ⊥ := LinearMap.ker_ne_bot_of_finrank_lt hdim
   obtain ⟨a, ha, hane⟩ := (LinearMap.ker F).ne_bot_iff.mp hker
-  have hrel (u : Lattice) : a none + ∑ z : D, a (some z) * c (z.1 + u) = 0 := by
+  have hrel (u : Lattice) : a none + ∑ z : D, a (some z) * c (z.val + u) = 0 := by
     exact congrFun (LinearMap.mem_ker.mp ha) ⟨patternAt c D u, ⟨u, rfl⟩⟩
   let b : D → ℚ := fun z => a (some z)
   have hb : b ≠ 0 := by
@@ -166,12 +166,12 @@ theorem exists_affine_annihilator (c : Configuration ℚ) (hc : FiniteRange c)
   · funext u
     rw [act_windowPolynomial]
     have h := hrel u
-    change (∑ z : D, a (some z) * c (u + z.1)) = -a none
-    have hsum : (∑ z : D, a (some z) * c (u + z.1)) =
-        ∑ z : D, a (some z) * c (z.1 + u) := by
+    change (∑ z : D, a (some z) * c (u + z.val)) = -a none
+    have hsum : (∑ z : D, a (some z) * c (u + z.val)) =
+        ∑ z : D, a (some z) * c (z.val + u) := by
       apply Finset.sum_congr rfl
       intro z _
-      rw [add_comm u z.1]
+      rw [add_comm u z.val]
     rw [hsum]
     exact eq_neg_of_add_eq_zero_right h
 

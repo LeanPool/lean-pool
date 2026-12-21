@@ -170,7 +170,7 @@ theorem not_isUnit_of_orderTop_pos {z : puiseuxVal K}
   have h2 := congrArg HahnSeries.orderTop h1
   rw [HahnSeries.orderTop_mul, HahnSeries.orderTop_one] at h2
   have h3 : 0 ≤ (((u⁻¹ : (puiseuxVal K)ˣ) : puiseuxVal K) : HahnSeries ℚ K).orderTop :=
-    mem_puiseuxVal_iff.mp ((u⁻¹ : (puiseuxVal K)ˣ) : puiseuxVal K).2
+    mem_puiseuxVal_iff.mp ((u⁻¹ : (puiseuxVal K)ˣ) : puiseuxVal K).property
   exact absurd h2 (ne_of_gt (add_pos_of_pos_of_nonneg hz h3))
 
 theorem mem_maximalIdeal_of_orderTop_pos {z : puiseuxVal K}
@@ -238,7 +238,7 @@ theorem algebraMap_rat_comm (q : ℚ) :
     (algebraMap ℚ (HahnSeries ℚ K))) q
 
 noncomputable def toRatAlgEquiv : HahnSeries ℚ K ≃ₐ[ℚ] HahnSeries ℚ K :=
-  AlgEquiv.ofRingEquiv (f := σr) (algebraMap_rat_comm σr)
+  AlgEquiv.ofCommutes (f := σr) (algebraMap_rat_comm σr)
 
 @[scoped simp] theorem toRatAlgEquiv_apply (z : HahnSeries ℚ K) : toRatAlgEquiv σr z = σr z := rfl
 

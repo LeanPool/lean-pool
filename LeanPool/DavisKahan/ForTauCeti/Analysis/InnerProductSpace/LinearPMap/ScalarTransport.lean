@@ -69,12 +69,12 @@ theorem invariantSubspace_pmap_iff {A : E →ₗ.[𝕜] E} (S : Submodule 𝕜 E
   constructor
   · intro h x hx
     have hd : (of (e := e) (x : E)) ∈ (pmap (e := e) A).domain :=
-      (mem_pmap_domain_iff (e := e) (A := A) _).mpr x.2
+      (mem_pmap_domain_iff (e := e) (A := A) _).mpr x.property
     exact (mem_submodule (e := e)).mp
       (h ⟨of (e := e) (x : E), hd⟩ ((mem_submodule (e := e)).mpr hx))
   · intro h x hx
     have hd : out (e := e) (x : ScalarTransport e E) ∈ A.domain :=
-      (mem_pmap_domain_iff (e := e) (A := A) _).mp x.2
+      (mem_pmap_domain_iff (e := e) (A := A) _).mp x.property
     exact (mem_submodule (e := e)).mpr
       (h ⟨out (e := e) (x : ScalarTransport e E), hd⟩ ((mem_submodule (e := e)).mp hx))
 
@@ -97,12 +97,12 @@ theorem reducesSubspace_pmap_iff {A : E →ₗ.[𝕜] E} (S : Submodule 𝕜 E)
     refine LinearPMap.ReducesSubspace.of_components (fun x => ?_) (fun x => ?_)
       (hinvS.mp h.invariant) (hinvSc.mp (hortho.mpr h.orthogonal_invariant))
     · have hd : (of (e := e) (x : E)) ∈ (pmap (e := e) A).domain :=
-        (mem_pmap_domain_iff (e := e) (A := A) _).mpr x.2
+        (mem_pmap_domain_iff (e := e) (A := A) _).mpr x.property
       have hx := h.projection_mem_domain ⟨of (e := e) (x : E), hd⟩
       rw [starProjection_of] at hx
       exact (mem_pmap_domain_iff (e := e) (A := A) _).mp hx
     · have hd : (of (e := e) (x : E)) ∈ (pmap (e := e) A).domain :=
-        (mem_pmap_domain_iff (e := e) (A := A) _).mpr x.2
+        (mem_pmap_domain_iff (e := e) (A := A) _).mpr x.property
       have hx := h.orthogonalProjection_mem_domain ⟨of (e := e) (x : E), hd⟩
       rw [starProjection_orthogonal_of] at hx
       exact (mem_pmap_domain_iff (e := e) (A := A) _).mp hx
@@ -110,7 +110,7 @@ theorem reducesSubspace_pmap_iff {A : E →ₗ.[𝕜] E} (S : Submodule 𝕜 E)
     refine LinearPMap.ReducesSubspace.of_components (fun x => ?_) (fun x => ?_)
       (hinvS.mpr h.invariant) (hortho.mp (hinvSc.mpr h.orthogonal_invariant))
     · have hd : out (e := e) (x : ScalarTransport e E) ∈ A.domain :=
-        (mem_pmap_domain_iff (e := e) (A := A) _).mp x.2
+        (mem_pmap_domain_iff (e := e) (A := A) _).mp x.property
       have hx := h.projection_mem_domain ⟨out (e := e) (x : ScalarTransport e E), hd⟩
       refine (mem_pmap_domain_iff (e := e) (A := A) _).mpr ?_
       rw [show (submodule (e := e) S).starProjection (x : ScalarTransport e E)
@@ -118,7 +118,7 @@ theorem reducesSubspace_pmap_iff {A : E →ₗ.[𝕜] E} (S : Submodule 𝕜 E)
         from starProjection_of (e := e) S _]
       exact hx
     · have hd : out (e := e) (x : ScalarTransport e E) ∈ A.domain :=
-        (mem_pmap_domain_iff (e := e) (A := A) _).mp x.2
+        (mem_pmap_domain_iff (e := e) (A := A) _).mp x.property
       have hx := h.orthogonalProjection_mem_domain
         ⟨out (e := e) (x : ScalarTransport e E), hd⟩
       refine (mem_pmap_domain_iff (e := e) (A := A) _).mpr ?_

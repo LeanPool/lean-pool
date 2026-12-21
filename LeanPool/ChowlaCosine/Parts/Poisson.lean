@@ -94,7 +94,7 @@ lemma poisson_core (h : ℝ → ℂ) (hc : Continuous h) (hcs : HasCompactSuppor
   have := Real.tsum_eq_tsum_fourier_of_rpow_decay_of_summable hc hb hO hF x
   rw [this]
   refine tsum_congr fun k => ?_
-  rw [fourier_coe_apply]
+  rw [AddCircle.fourier_coe_apply]
   have he : 2 * (π : ℂ) * Complex.I * (k : ℂ) * (x : ℂ) / ((1 : ℝ) : ℂ) =
       2 * π * Complex.I * (((k : ℝ) * x : ℝ) : ℂ) := by
     push_cast; ring

@@ -1148,16 +1148,16 @@ private theorem span_ordered_gramSchmidtNormed_initial
       rw [Finset.mem_filter, hs, Finset.mem_filter] at hi
       exact hi.1.2
     set ι : {x : Fin n // x ∈ T} → {i : Fin n // gn i ≠ 0} :=
-      fun x => ⟨x.1, hTsub x.1 x.2⟩ with hι
+      fun x => ⟨x.val, hTsub x.val x.property⟩ with hι
     have hιinj : Function.Injective ι := by
       intro a b hab
       apply Subtype.ext
       simpa [hι] using hab
-    have honT : Orthonormal ℂ (fun x : {x : Fin n // x ∈ T} => gn x.1) := by
+    have honT : Orthonormal ℂ (fun x : {x : Fin n // x ∈ T} => gn x.val) := by
       exact hon.comp ι hιinj
-    have hliT : LinearIndependent ℂ (fun x : {x : Fin n // x ∈ T} => gn x.1) :=
+    have hliT : LinearIndependent ℂ (fun x : {x : Fin n // x ∈ T} => gn x.val) :=
       honT.linearIndependent
-    have hrangeT : Set.range (fun x : {x : Fin n // x ∈ T} => gn x.1) =
+    have hrangeT : Set.range (fun x : {x : Fin n // x ∈ T} => gn x.val) =
         gn '' (T : Set (Fin n)) := by
       ext y
       constructor
@@ -1190,7 +1190,7 @@ private theorem span_ordered_gramSchmidtNormed_initial
     calc
       T.card = Fintype.card {x : Fin n // x ∈ T} := (Fintype.card_coe T).symm
       _ = finrank ℂ (Submodule.span ℂ
-          (Set.range (fun x : {x : Fin n // x ∈ T} => gn x.1))) :=
+          (Set.range (fun x : {x : Fin n // x ∈ T} => gn x.val))) :=
         (finrank_span_eq_card hliT).symm
       _ = finrank ℂ (Submodule.span ℂ (gn '' (T : Set (Fin n)))) := by rw [hrangeT]
       _ = finrank ℂ (Submodule.span ℂ (v '' A)) := by rw [hspanT]
@@ -1389,7 +1389,7 @@ theorem range_finset_enum {E : Type*} (s : Finset E) :
   ext x
   constructor
   · rintro ⟨i, rfl⟩
-    exact (s.equivFin.symm i).2
+    exact (s.equivFin.symm i).property
   · intro hx
     exact ⟨s.equivFin ⟨x, hx⟩, by simp⟩
 

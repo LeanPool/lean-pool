@@ -696,8 +696,8 @@ theorem exists_cotangentSplit_cylinder
       (fun p : I × X ↦ p.2.proj)
       (fun p ↦ a S₀.lift p.2.proj p.2.snd) (fun p ↦ a S₁.lift p.2.proj p.2.snd)
       (fun p ↦ 1 - (p.1 : ℝ)) (fun p ↦ (p.1 : ℝ)) hc₀ hc₁
-      (continuous_const.sub (continuous_subtype_val.comp continuous_fst))
-      (continuous_subtype_val.comp continuous_fst)).congr
+      (continuous_const.sub (continuous_subtypeVal.comp continuous_fst))
+      (continuous_subtypeVal.comp continuous_fst)).congr
         (fun p ↦ congrArg (fun v ↦ (⟨p.2.proj, v⟩ : Y)) (ha p.1 p.2.proj p.2.snd).symm)
   have hcQ : Continuous Q := by
     have hc₀ : Continuous (fun p : I × Y ↦
@@ -711,8 +711,8 @@ theorem exists_cotangentSplit_cylinder
       (fun p ↦ b S₀.lift S₀.right_inv p.2.proj p.2.snd)
       (fun p ↦ b S₁.lift S₁.right_inv p.2.proj p.2.snd)
       (fun p ↦ 1 - (p.1 : ℝ)) (fun p ↦ (p.1 : ℝ)) hc₀ hc₁
-      (continuous_const.sub (continuous_subtype_val.comp continuous_fst))
-      (continuous_subtype_val.comp continuous_fst)).congr
+      (continuous_const.sub (continuous_subtypeVal.comp continuous_fst))
+      (continuous_subtypeVal.comp continuous_fst)).congr
         (fun p ↦ congrArg (fun v ↦ (⟨p.2.proj, v⟩ : X)) (hb p.1 p.2.proj p.2.snd).symm)
   -- Stage 3: retain time to obtain a homeomorphism of the entire cylinders.
   let e : (I × Y) ≃ₜ (I × X) :=

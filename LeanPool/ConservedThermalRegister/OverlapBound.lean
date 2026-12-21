@@ -76,7 +76,7 @@ theorem integer_origin_overlap_converse (w : ℤ → ℝ≥0∞) (hw : ∑' n, w
   have le : latticeOverlap w ≤ 1 := by
     rw [← hw]
     exact tsum_le_tsum (fun n => min_le_left (w n) _)
-  have powle := pow_le_pow_left' le K
+  have powle := pow_le_pow_left le K
   rw [one_pow] at powle
   have sub : latticeOverlap w ^ K / 2 ≤ 1 := ENNReal.half_le_self.trans powle
   have h := matching_converse w hw d K (productEdge w K) (productEdge_feasible w K) D hn

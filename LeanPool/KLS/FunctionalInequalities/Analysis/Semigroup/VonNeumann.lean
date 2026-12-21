@@ -94,7 +94,7 @@ completeness of `H₁` is used.  The membership of `y` is taken as a hypothesis 
 packaged into a subtype, so that the lemma rewrites against goals mentioning a bare `y : H₀`. -/
 theorem inner_adjointComp {T : H₀ →ₗ.[ℝ] H₁} (hd : Dense (T.domain : Set H₀))
     (x : (adjointComp T).domain) {y : H₀} (hy : y ∈ T.domain) :
-    ⟪adjointComp T x, y⟫ = ⟪T ⟨(x : H₀), x.2.2⟩, T ⟨y, hy⟩⟫ := by
+    ⟪adjointComp T x, y⟫ = ⟪T ⟨(x : H₀), x.property.2⟩, T ⟨y, hy⟩⟫ := by
   rw [adjointComp_apply]
   exact LinearPMap.adjoint_isFormalAdjoint hd _ ⟨y, hy⟩
 
@@ -102,8 +102,8 @@ theorem inner_adjointComp {T : H₀ →ₗ.[ℝ] H₁} (hd : Dense (T.domain : S
 `inner_adjointComp` with `y` presented as an element of `T.domain`. -/
 theorem inner_adjointComp_apply (T : H₀ →ₗ.[ℝ] H₁) (hd : Dense (T.domain : Set H₀))
     (x : (adjointComp T).domain) (y : T.domain) :
-    ⟪adjointComp T x, (y : H₀)⟫ = ⟪T ⟨(x : H₀), x.2.2⟩, T y⟫ :=
-  inner_adjointComp hd x y.2
+    ⟪adjointComp T x, (y : H₀)⟫ = ⟪T ⟨(x : H₀), x.property.2⟩, T y⟫ :=
+  inner_adjointComp hd x y.property
 
 /-- The Dirichlet form of `T†T`: for `x ∈ D(T†T)`, `⟪T†T x, x⟫ = ‖T x‖ ^ 2`.
 
@@ -113,8 +113,8 @@ semigroup contracts; `FunctionalInequalities.KLS.LogConcave.inner_adjointComp_se
 specialization to the closed weighted gradient.  Neither `T.IsClosed` nor completeness of `H₁`
 is used. -/
 theorem inner_adjointComp_self {T : H₀ →ₗ.[ℝ] H₁} (hd : Dense (T.domain : Set H₀))
-    (x : (adjointComp T).domain) : ⟪adjointComp T x, (x : H₀)⟫ = ‖T ⟨(x : H₀), x.2.2⟩‖ ^ 2 := by
-  rw [inner_adjointComp hd x x.2.2, real_inner_self_eq_norm_sq]
+    (x : (adjointComp T).domain) : ⟪adjointComp T x, (x : H₀)⟫ = ‖T ⟨(x : H₀), x.property.2⟩‖ ^ 2 := by
+  rw [inner_adjointComp hd x x.property.2, real_inner_self_eq_norm_sq]
 
 /-- `T†T` is symmetric: it is a formal adjoint of itself.
 
@@ -125,8 +125,8 @@ into `T†T ≤ (T†T)†` once `D(T†T)` is known to be dense. -/
 theorem adjointComp_isFormalAdjoint {T : H₀ →ₗ.[ℝ] H₁} (hd : Dense (T.domain : Set H₀)) :
     (adjointComp T).IsFormalAdjoint (adjointComp T) := by
   intro x y
-  rw [inner_adjointComp hd x y.2.2, ← real_inner_comm ((x : H₀)) (adjointComp T y),
-    inner_adjointComp hd y x.2.2]
+  rw [inner_adjointComp hd x y.property.2, ← real_inner_comm ((x : H₀)) (adjointComp T y),
+    inner_adjointComp hd y x.property.2]
   exact real_inner_comm _ _
 
 /-- **The graph norm of `(I + T†T) e`.** For `e ∈ D(T†T)` with `T†T e ∈ D(T)`,
@@ -137,12 +137,12 @@ Only
 density of `D(T)` is used. -/
 theorem norm_add_adjointComp_sq_add_norm_sq {T : H₀ →ₗ.[ℝ] H₁} (hd : Dense (T.domain : Set H₀))
     (e : (adjointComp T).domain) (he : (adjointComp T e : H₀) ∈ T.domain) :
-    ‖(e : H₀) + adjointComp T e‖ ^ 2 + ‖T ⟨(e : H₀), e.2.2⟩ + T ⟨_, he⟩‖ ^ 2 =
-      ‖(e : H₀)‖ ^ 2 + 3 * ‖T ⟨(e : H₀), e.2.2⟩‖ ^ 2 + 3 * ‖adjointComp T e‖ ^ 2 +
+    ‖(e : H₀) + adjointComp T e‖ ^ 2 + ‖T ⟨(e : H₀), e.property.2⟩ + T ⟨_, he⟩‖ ^ 2 =
+      ‖(e : H₀)‖ ^ 2 + 3 * ‖T ⟨(e : H₀), e.property.2⟩‖ ^ 2 + 3 * ‖adjointComp T e‖ ^ 2 +
         ‖T ⟨_, he⟩‖ ^ 2 := by
-  have h₁ : ⟪(e : H₀), adjointComp T e⟫ = ‖T ⟨(e : H₀), e.2.2⟩‖ ^ 2 := by
+  have h₁ : ⟪(e : H₀), adjointComp T e⟫ = ‖T ⟨(e : H₀), e.property.2⟩‖ ^ 2 := by
     rw [real_inner_comm, inner_adjointComp_self hd]
-  have h₂ : ⟪T ⟨(e : H₀), e.2.2⟩, T ⟨_, he⟩⟫ = ‖adjointComp T e‖ ^ 2 := by
+  have h₂ : ⟪T ⟨(e : H₀), e.property.2⟩, T ⟨_, he⟩⟫ = ‖adjointComp T e‖ ^ 2 := by
     rw [← inner_adjointComp hd e he, real_inner_self_eq_norm_sq]
   rw [norm_add_sq_real, norm_add_sq_real, h₁, h₂]
   ring
@@ -158,18 +158,18 @@ theorem tendsto_of_tendsto_add_adjointComp {T : H₀ →ₗ.[ℝ] H₁} (hd : De
     (F : (adjointComp T).domain) (hF : (adjointComp T F : H₀) ∈ T.domain)
     (h₁ : Tendsto (fun n => (x n : H₀) + adjointComp T (x n)) atTop
       (𝓝 ((F : H₀) + adjointComp T F)))
-    (h₂ : Tendsto (fun n => T ⟨(x n : H₀), (x n).2.2⟩ + T ⟨_, hx n⟩) atTop
-      (𝓝 (T ⟨(F : H₀), F.2.2⟩ + T ⟨_, hF⟩))) :
+    (h₂ : Tendsto (fun n => T ⟨(x n : H₀), (x n).property.2⟩ + T ⟨_, hx n⟩) atTop
+      (𝓝 (T ⟨(F : H₀), F.property.2⟩ + T ⟨_, hF⟩))) :
     Tendsto (fun n => (x n : H₀)) atTop (𝓝 (F : H₀)) ∧
-      Tendsto (fun n => T ⟨(x n : H₀), (x n).2.2⟩) atTop (𝓝 (T ⟨(F : H₀), F.2.2⟩)) ∧
+      Tendsto (fun n => T ⟨(x n : H₀), (x n).property.2⟩) atTop (𝓝 (T ⟨(F : H₀), F.property.2⟩)) ∧
       Tendsto (fun n => adjointComp T (x n)) atTop (𝓝 (adjointComp T F)) ∧
       Tendsto (fun n => T ⟨_, hx n⟩) atTop (𝓝 (T ⟨_, hF⟩)) := by
   have hAe (n : ℕ) : adjointComp T (x n - F) = adjointComp T (x n) - adjointComp T F :=
     LinearPMap.map_sub _ _ _
   have he (n : ℕ) : (adjointComp T (x n - F) : H₀) ∈ T.domain := by
     rw [hAe]; exact T.domain.sub_mem (hx n) hF
-  have hTe (n : ℕ) : T ⟨((x n - F : (adjointComp T).domain) : H₀), (x n - F).2.2⟩ =
-      T ⟨(x n : H₀), (x n).2.2⟩ - T ⟨(F : H₀), F.2.2⟩ := by
+  have hTe (n : ℕ) : T ⟨((x n - F : (adjointComp T).domain) : H₀), (x n - F).property.2⟩ =
+      T ⟨(x n : H₀), (x n).property.2⟩ - T ⟨(F : H₀), F.property.2⟩ := by
     rw [← LinearPMap.map_sub]; rfl
   have hTAe (n : ℕ) : T ⟨_, he n⟩ = T ⟨_, hx n⟩ - T ⟨_, hF⟩ := by
     rw [← LinearPMap.map_sub]
@@ -177,13 +177,13 @@ theorem tendsto_of_tendsto_add_adjointComp {T : H₀ →ₗ.[ℝ] H₁} (hd : De
     exact Subtype.ext (by simp only [hAe, Submodule.coe_sub])
   set S : ℕ → ℝ := fun n =>
     ‖((x n - F : (adjointComp T).domain) : H₀) + adjointComp T (x n - F)‖ ^ 2 +
-      ‖T ⟨_, (x n - F).2.2⟩ + T ⟨_, he n⟩‖ ^ 2 with hSdef
+      ‖T ⟨_, (x n - F).property.2⟩ + T ⟨_, he n⟩‖ ^ 2 with hSdef
   have hS : Tendsto S atTop (𝓝 0) := by
     have ha (n : ℕ) : ((x n - F : (adjointComp T).domain) : H₀) + adjointComp T (x n - F) =
         ((x n : H₀) + adjointComp T (x n)) - ((F : H₀) + adjointComp T F) := by
       rw [hAe, Submodule.coe_sub]; abel
-    have hb (n : ℕ) : T ⟨_, (x n - F).2.2⟩ + T ⟨_, he n⟩ =
-        (T ⟨(x n : H₀), (x n).2.2⟩ + T ⟨_, hx n⟩) - (T ⟨(F : H₀), F.2.2⟩ + T ⟨_, hF⟩) := by
+    have hb (n : ℕ) : T ⟨_, (x n - F).property.2⟩ + T ⟨_, he n⟩ =
+        (T ⟨(x n : H₀), (x n).property.2⟩ + T ⟨_, hx n⟩) - (T ⟨(F : H₀), F.property.2⟩ + T ⟨_, hF⟩) := by
       rw [hTe, hTAe]; abel
     have h₁' := (tendsto_iff_norm_sub_tendsto_zero.mp h₁).pow 2
     have h₂' := (tendsto_iff_norm_sub_tendsto_zero.mp h₂).pow 2
@@ -202,7 +202,7 @@ theorem tendsto_of_tendsto_add_adjointComp {T : H₀ →ₗ.[ℝ] H₁} (hd : De
   refine ⟨?_, ?_, ?_, ?_⟩
   · refine tendsto_iff_norm_sub_tendsto_zero.mpr (hsq (fun n => norm_nonneg _) fun n => ?_)
     rw [← Submodule.coe_sub]
-    nlinarith [hkey n, sq_nonneg ‖T ⟨_, (x n - F).2.2⟩‖, sq_nonneg ‖adjointComp T (x n - F)‖,
+    nlinarith [hkey n, sq_nonneg ‖T ⟨_, (x n - F).property.2⟩‖, sq_nonneg ‖adjointComp T (x n - F)‖,
       sq_nonneg ‖T ⟨_, he n⟩‖]
   · refine tendsto_iff_norm_sub_tendsto_zero.mpr (hsq (fun n => norm_nonneg _) fun n => ?_)
     rw [← hTe]
@@ -211,11 +211,11 @@ theorem tendsto_of_tendsto_add_adjointComp {T : H₀ →ₗ.[ℝ] H₁} (hd : De
   · refine tendsto_iff_norm_sub_tendsto_zero.mpr (hsq (fun n => norm_nonneg _) fun n => ?_)
     rw [← hAe]
     nlinarith [hkey n, sq_nonneg ‖((x n - F : (adjointComp T).domain) : H₀)‖,
-      sq_nonneg ‖T ⟨_, (x n - F).2.2⟩‖, sq_nonneg ‖T ⟨_, he n⟩‖]
+      sq_nonneg ‖T ⟨_, (x n - F).property.2⟩‖, sq_nonneg ‖T ⟨_, he n⟩‖]
   · refine tendsto_iff_norm_sub_tendsto_zero.mpr (hsq (fun n => norm_nonneg _) fun n => ?_)
     rw [← hTAe]
     nlinarith [hkey n, sq_nonneg ‖((x n - F : (adjointComp T).domain) : H₀)‖,
-      sq_nonneg ‖T ⟨_, (x n - F).2.2⟩‖, sq_nonneg ‖adjointComp T (x n - F)‖]
+      sq_nonneg ‖T ⟨_, (x n - F).property.2⟩‖, sq_nonneg ‖adjointComp T (x n - F)‖]
 
 open Filter Topology in
 /-- Graph convergence for `T†T` gives convergence of `T`: if `xₙ → y` and `T†T xₙ → T†T y`, then
@@ -224,12 +224,12 @@ theorem tendsto_apply_of_tendsto_adjointComp {T : H₀ →ₗ.[ℝ] H₁}
     (hd : Dense (T.domain : Set H₀)) {x : ℕ → (adjointComp T).domain}
     {y : (adjointComp T).domain} (h0 : Tendsto (fun n => (x n : H₀)) atTop (𝓝 (y : H₀)))
     (h1 : Tendsto (fun n => adjointComp T (x n)) atTop (𝓝 (adjointComp T y))) :
-    Tendsto (fun n => T ⟨(x n : H₀), (x n).2.2⟩) atTop (𝓝 (T ⟨(y : H₀), y.2.2⟩)) := by
+    Tendsto (fun n => T ⟨(x n : H₀), (x n).property.2⟩) atTop (𝓝 (T ⟨(y : H₀), y.property.2⟩)) := by
   rw [tendsto_iff_norm_sub_tendsto_zero]
-  have key (n : ℕ) : ‖T ⟨(x n : H₀), (x n).2.2⟩ - T ⟨(y : H₀), y.2.2⟩‖ ^ 2 ≤
+  have key (n : ℕ) : ‖T ⟨(x n : H₀), (x n).property.2⟩ - T ⟨(y : H₀), y.property.2⟩‖ ^ 2 ≤
       ‖adjointComp T (x n) - adjointComp T y‖ * ‖(x n : H₀) - y‖ := by
-    have hTe : T ⟨((x n - y : (adjointComp T).domain) : H₀), (x n - y).2.2⟩ =
-        T ⟨(x n : H₀), (x n).2.2⟩ - T ⟨(y : H₀), y.2.2⟩ := by
+    have hTe : T ⟨((x n - y : (adjointComp T).domain) : H₀), (x n - y).property.2⟩ =
+        T ⟨(x n : H₀), (x n).property.2⟩ - T ⟨(y : H₀), y.property.2⟩ := by
       rw [← LinearPMap.map_sub]; rfl
     have hAe : adjointComp T (x n - y) = adjointComp T (x n) - adjointComp T y :=
       LinearPMap.map_sub _ _ _
@@ -256,8 +256,8 @@ theorem mem_adjointComp_domain_resolventDomain (T : H₀ →ₗ.[ℝ] H₁) (hT 
     {s : ℝ} (hs : 0 < s) (f : H₀) :
     ((resolventDomain T hT hs f : H₀)) ∈ (adjointComp T).domain := by
   set u := resolventDomain T hT hs f with hu
-  refine ⟨mem_adjointCompDomain.mpr ⟨u.2, ?_⟩, u.2⟩
-  have hue : (⟨(u : H₀), u.2⟩ : T.domain) = u := rfl
+  refine ⟨mem_adjointCompDomain.mpr ⟨u.property, ?_⟩, u.property⟩
+  have hue : (⟨(u : H₀), u.property⟩ : T.domain) = u := rfl
   rw [hue]
   refine LinearPMap.mem_adjoint_domain_of_exists _ ⟨s⁻¹ • (f - (u : H₀)), ?_⟩
   intro v
@@ -334,13 +334,13 @@ theorem dense_adjointComp_domain (T : H₀ →ₗ.[ℝ] H₁) (hT : T.IsClosed)
     Submodule.eq_bot_iff]
   intro g hg
   obtain ⟨x, hx⟩ := exists_add_adjointComp T hT hd g
-  have hzero : ⟪(x : H₀), g⟫ = 0 := hg (x : H₀) x.2
+  have hzero : ⟪(x : H₀), g⟫ = 0 := hg (x : H₀) x.property
   rw [← hx, inner_add_right, ← real_inner_comm ((x : H₀)) (adjointComp T x),
-    inner_adjointComp hd x x.2.2, real_inner_self_eq_norm_sq,
+    inner_adjointComp hd x x.property.2, real_inner_self_eq_norm_sq,
     real_inner_self_eq_norm_sq] at hzero
   have hxz : (x : H₀) = 0 := by
     have : ‖(x : H₀)‖ = 0 := by
-      nlinarith [norm_nonneg (x : H₀), sq_nonneg ‖T ⟨(x : H₀), x.2.2⟩‖]
+      nlinarith [norm_nonneg (x : H₀), sq_nonneg ‖T ⟨(x : H₀), x.property.2⟩‖]
     simpa using this
   have hx0 : x = 0 := Subtype.ext hxz
   rw [← hx, hx0]
@@ -380,8 +380,8 @@ theorem isSelfAdjoint_adjointComp (T : H₀ →ₗ.[ℝ] H₁) (hT : T.IsClosed)
       rw [← hxeq, inner_sub_right, ea, eb, sub_self]
     have hyu : (y : H₀) = (u : H₀) :=
       sub_eq_zero.mp (inner_self_eq_zero.mp (hperp ((y : H₀) - (u : H₀))))
-    refine ⟨hyu ▸ u.2, ?_⟩
-    have hAu : adjointComp T ⟨(y : H₀), hyu ▸ u.2⟩ = adjointComp T u := by
+    refine ⟨hyu ▸ u.property, ?_⟩
+    have hAu : adjointComp T ⟨(y : H₀), hyu ▸ u.property⟩ = adjointComp T u := by
       congr 1
       exact Subtype.ext hyu
     rw [hAu]
@@ -407,9 +407,9 @@ separates the two terms. -/
 theorem sub_resolvent_eq_smul (T : H₀ →ₗ.[ℝ] H₁) (hT : T.IsClosed)
     (hd : Dense (T.domain : Set H₀)) {s : ℝ} (hs : 0 < s) (f : (adjointComp T).domain) :
     (f : H₀) - resolventCLM T hT hs f = s • resolventCLM T hT hs (adjointComp T f) := by
-  have hweak : WeakResolvent T s ((f : H₀) + s • adjointComp T f) ⟨(f : H₀), f.2.2⟩ := by
+  have hweak : WeakResolvent T s ((f : H₀) + s • adjointComp T f) ⟨(f : H₀), f.property.2⟩ := by
     intro v
-    have h := inner_adjointComp hd f v.2
+    have h := inner_adjointComp hd f v.property
     rw [inner_add_left, real_inner_smul_left, h]
   have heq := eq_resolventDomain T hT hs hweak
   have h2 : resolventCLM T hT hs ((f : H₀) + s • adjointComp T f) = (f : H₀) := by

@@ -102,7 +102,7 @@ private theorem untranslated_trial_measurable_local
     exact hw
   refine ⟨?_, fun ω ω' h => ⟨hloc ω ω' h, hloc ω' ω fun z hz => (h z hz).symm⟩⟩
   have hEq : E0 = ⋃ u : {u : Lattice // u ∈ K0 ∧ u.1 + u.2 = 0},
-      {ω : Environment | ∃ q : Σ i : Fin (n + 1), Path u.1 (i.val, n - i.val),
+      {ω : Environment | ∃ q : Σ i : Fin (n + 1), Path u.val (i.val, n - i.val),
         (∀ j : Fin (q.1.val + (n - q.1.val) + 1), q.2.vertex j ∈ K0) ∧
           pathWeight ω q.2 > G0 * (n : ℝ) - K * w} := by
     ext ω
@@ -129,7 +129,7 @@ private theorem untranslated_trial_measurable_local
       exact ((hK0 _).mp (hq k)).2.2
   rw [hEq]
   exact MeasurableSet.iUnion fun u =>
-    measurableSet_exists_path_in_region_weight_gt u.1 n K0 _
+    measurableSet_exists_path_in_region_weight_gt u.val n K0 _
 
 /-- Each trial is the preimage of the untranslated event under translation by its centre. -/
 private theorem trial_eq_translate_preimage
@@ -306,7 +306,7 @@ theorem coarse_crossing_trials
     calc (1 - (environmentLaw μ).real E0) ^ N ≤ Real.exp (-q0) ^ N :=
           pow_le_pow_left₀ (by linarith) h1 N
       _ = Real.exp (-(q0 * (N : ℝ))) := by
-          rw [← Real.exp_nat_mul]
+          rw [← Real.exp_natCast_mul]
           congr 1
           ring
 

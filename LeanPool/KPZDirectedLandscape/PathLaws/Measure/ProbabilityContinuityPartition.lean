@@ -93,11 +93,11 @@ theorem exists_finite_continuity_labeling
   -- Tightness gives finitely many small continuity balls.
   obtain ⟨s, r, hr, hmass⟩ := exists_finite_null_frontier_ball_cover (μ : Measure X) hε hη
   let e : Fin s.card ≃ s := (s.equivFin).symm
-  let B : Fin s.card → Set X := fun i => Metric.ball (e i).1 (r (e i).1)
+  let B : Fin s.card → Set X := fun i => Metric.ball (e i).val (r (e i).val)
   let f : X → (Fin s.card → Bool) := fun x i => decide (x ∈ B i)
   let bad : Fin s.card → Bool := fun _ => false
   have hB : ∀ i, (μ : Measure X) (frontier (B i)) = 0 :=
-    fun i => (hr (e i).1 (e i).2).2.2
+    fun i => (hr (e i).val (e i).property).2.2
   -- Each fiber is a finite intersection of ball and complement tests.
   let A : (Fin s.card → Bool) → Fin s.card → Set X :=
     fun a i => if a i then B i else (B i)ᶜ
@@ -156,11 +156,11 @@ theorem exists_finite_continuity_labeling
     have hy' : y ∈ B i := by
       have := congrFun hy i
       simpa [f, hi] using this
-    have hx'' : dist x (e i).1 < r (e i).1 := hx'
-    have hy'' : dist y (e i).1 < r (e i).1 := hy'
-    have hr' := (hr (e i).1 (e i).2).2.1
-    have ht := dist_triangle x (e i).1 y
-    rw [dist_comm (e i).1 y] at ht
+    have hx'' : dist x (e i).val < r (e i).val := hx'
+    have hy'' : dist y (e i).val < r (e i).val := hy'
+    have hr' := (hr (e i).val (e i).property).2.1
+    have ht := dist_triangle x (e i).val y
+    rw [dist_comm (e i).val y] at ht
     linarith
   · -- Portmanteau applies to every continuity fiber.
     intro a

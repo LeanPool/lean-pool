@@ -39,7 +39,7 @@ variable (R : Type) [CommRing R] {X : Type u} [TopologicalSpace X] (A : Set X)
 def relativeSingularReversal : relativeSingularChains R A ⟶ relativeSingularChains R A :=
   cokernel.map (singularSubspaceChains R A) (singularSubspaceChains R A)
     (singularReversal R A) (singularReversal R X)
-    (singularReversal_naturality R (⟨Subtype.val, continuous_subtype_val⟩ : C(A, X)))
+    (singularReversal_naturality R (⟨Subtype.val, continuous_subtypeVal⟩ : C(A, X)))
 
 /-- Projection to the relative quotient commutes with the same signed reversal. -/
 theorem relativeSingularChainsProjection_reversal :
@@ -58,7 +58,7 @@ def relativeSingularReversalHomotopyComponent (n m : ℕ) :
     (by
       -- Naturality keeps the very same subspace chain inside the same subspace after homotopy.
       have hnat := singularReversalHomotopy_naturality R
-        (⟨Subtype.val, continuous_subtype_val⟩ : C(A, X)) n m
+        (⟨Subtype.val, continuous_subtypeVal⟩ : C(A, X)) n m
       change (singularSubspaceChains R A).f n ≫
         ((singularReversalHomotopy R X).hom n m ≫
           (relativeSingularChainsProjection R A).f m) = 0

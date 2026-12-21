@@ -116,17 +116,17 @@ def Ob := {p : RSub M.d0 M.d1 × RSub M.d0 M.d1 // p.1 ≤ p.2}
 
 /-- The admissible system of subquotients. -/
 def sys : AdmSys M.Ob where
-  Ker A B := A.1.1 = B.1.1 ∧ A.1.2 ≤ B.1.2
-  Cok B C := B.1.2 = C.1.2 ∧ B.1.1 ≤ C.1.1
-  Ex A B C := A.1.1 = B.1.1 ∧ A.1.2 = C.1.1 ∧ B.1.2 = C.1.2
+  Ker A B := A.val.1 = B.val.1 ∧ A.val.2 ≤ B.val.2
+  Cok B C := B.val.2 = C.val.2 ∧ B.val.1 ≤ C.val.1
+  Ex A B C := A.val.1 = B.val.1 ∧ A.val.2 = C.val.1 ∧ B.val.2 = C.val.2
   ker_refl X := ⟨rfl, RSub.le_refl' _⟩
   cok_refl X := ⟨rfl, RSub.le_refl' _⟩
   ker_trans h1 h2 := ⟨h1.1.trans h2.1, RSub.le_trans' h1.2 h2.2⟩
   cok_trans h1 h2 := ⟨h1.1.trans h2.1, RSub.le_trans' h1.2 h2.2⟩
-  ex_ker {A B C} h := ⟨h.1, by rw [h.2.1, h.2.2]; exact C.2⟩
-  ex_cok {A B C} h := ⟨h.2.2, by rw [← h.1, ← h.2.1]; exact A.2⟩
-  ker_ex {A B} h := ⟨⟨(A.1.2, B.1.2), h.2⟩, h.1, rfl, rfl⟩
-  cok_ex {B C} h := ⟨⟨(B.1.1, C.1.1), h.2⟩, rfl, rfl, h.1⟩
+  ex_ker {A B C} h := ⟨h.1, by rw [h.2.1, h.2.2]; exact C.property⟩
+  ex_cok {A B C} h := ⟨h.2.2, by rw [← h.1, ← h.2.1]; exact A.property⟩
+  ker_ex {A B} h := ⟨⟨(A.val.2, B.val.2), h.2⟩, h.1, rfl, rfl⟩
+  cok_ex {B C} h := ⟨⟨(B.val.1, C.val.1), h.2⟩, rfl, rfl, h.1⟩
 
 variable {M}
 
@@ -136,87 +136,87 @@ variable {M}
 abbrev subQ (S : RSub M.d0 M.d1) : Submodule ℚ (E M.d0 M.d1) := S.sub.restrictScalars ℚ
 
 /-- The complex dimension of the ambient subquotient `T / S`. -/
-def r (X : M.Ob) : ℕ := finrank ℂ X.1.2.sub - finrank ℂ X.1.1.sub
+def r (X : M.Ob) : ℕ := finrank ℂ X.val.2.sub - finrank ℂ X.val.1.sub
 /-- The dimension of the multiplicative coordinate subquotient. -/
-def d1f (X : M.Ob) : ℕ := finrank ℂ X.1.2.S1 - finrank ℂ X.1.1.S1
+def d1f (X : M.Ob) : ℕ := finrank ℂ X.val.2.S1 - finrank ℂ X.val.1.S1
 /-- The dimension of the subquotient induced by `V`. -/
-def vd (X : M.Ob) : ℕ := finrank ℂ ↥(M.V ⊓ X.1.2.sub) - finrank ℂ ↥(M.V ⊓ X.1.1.sub)
+def vd (X : M.Ob) : ℕ := finrank ℂ ↥(M.V ⊓ X.val.2.sub) - finrank ℂ ↥(M.V ⊓ X.val.1.sub)
 /-- The dimension of the subquotient induced by `W`. -/
-def wd (X : M.Ob) : ℕ := finrank ℂ ↥(M.W ⊓ X.1.2.sub) - finrank ℂ ↥(M.W ⊓ X.1.1.sub)
+def wd (X : M.Ob) : ℕ := finrank ℂ ↥(M.W ⊓ X.val.2.sub) - finrank ℂ ↥(M.W ⊓ X.val.1.sub)
 /-- The codimension of the subspace induced by `V` in the ambient subquotient. -/
 def b (X : M.Ob) : ℕ := r X - vd X
 /-- The dimension remaining in the induced `V` subquotient after removing `W`. -/
 def d (X : M.Ob) : ℕ := vd X - wd X
 /-- The rational dimension of the subquotient induced by the point space `Y`. -/
-def c (X : M.Ob) : ℕ := finrank ℚ ↥(M.Y ⊓ subQ X.1.2) - finrank ℚ ↥(M.Y ⊓ subQ X.1.1)
+def c (X : M.Ob) : ℕ := finrank ℚ ↥(M.Y ⊓ subQ X.val.2) - finrank ℚ ↥(M.Y ⊓ subQ X.val.1)
 
 /-- `G(S, T) = Y ∩ T ∩ (Ω ∩ T + S)`. -/
 def G (X : M.Ob) : Submodule ℚ (E M.d0 M.d1) :=
-  M.Y ⊓ subQ X.1.2 ⊓ (Omega M.d0 M.d1 ⊓ subQ X.1.2 ⊔ subQ X.1.1)
+  M.Y ⊓ subQ X.val.2 ⊓ (Omega M.d0 M.d1 ⊓ subQ X.val.2 ⊔ subQ X.val.1)
 
 /-- The rational dimension contributed by point data lying in periods modulo `S`. -/
-def e (X : M.Ob) : ℕ := finrank ℚ (G X) - finrank ℚ ↥(M.Y ⊓ subQ X.1.1)
+def e (X : M.Ob) : ℕ := finrank ℚ (G X) - finrank ℚ ↥(M.Y ⊓ subQ X.val.1)
 /-- The multiplicative dimension after subtracting the period contribution. -/
 def a (X : M.Ob) : ℕ := d1f X - e X
 
 /-! ### Monotonicity facts -/
 
-instance (X : M.Ob) : FiniteDimensional ℚ ↥(M.Y ⊓ subQ X.1.2) := by
+instance (X : M.Ob) : FiniteDimensional ℚ ↥(M.Y ⊓ subQ X.val.2) := by
   have := M.hYfin
   exact Submodule.finiteDimensional_of_le inf_le_left
 
-theorem finrank_sub_le (X : M.Ob) : finrank ℂ X.1.1.sub ≤ finrank ℂ X.1.2.sub :=
-  Submodule.finrank_mono (RSub.sub_mono X.2)
+theorem finrank_sub_le (X : M.Ob) : finrank ℂ X.val.1.sub ≤ finrank ℂ X.val.2.sub :=
+  Submodule.finrank_mono (RSub.sub_mono X.property)
 
-theorem finrank_S1_le (X : M.Ob) : finrank ℂ X.1.1.S1 ≤ finrank ℂ X.1.2.S1 :=
-  Submodule.finrank_mono X.2.2
+theorem finrank_S1_le (X : M.Ob) : finrank ℂ X.val.1.S1 ≤ finrank ℂ X.val.2.S1 :=
+  Submodule.finrank_mono X.property.2
 
 theorem finrank_V_le (X : M.Ob) :
-    finrank ℂ ↥(M.V ⊓ X.1.1.sub) ≤ finrank ℂ ↥(M.V ⊓ X.1.2.sub) :=
-  Submodule.finrank_mono (inf_le_inf_left _ (RSub.sub_mono X.2))
+    finrank ℂ ↥(M.V ⊓ X.val.1.sub) ≤ finrank ℂ ↥(M.V ⊓ X.val.2.sub) :=
+  Submodule.finrank_mono (inf_le_inf_left _ (RSub.sub_mono X.property))
 
 theorem finrank_W_le (X : M.Ob) :
-    finrank ℂ ↥(M.W ⊓ X.1.1.sub) ≤ finrank ℂ ↥(M.W ⊓ X.1.2.sub) :=
-  Submodule.finrank_mono (inf_le_inf_left _ (RSub.sub_mono X.2))
+    finrank ℂ ↥(M.W ⊓ X.val.1.sub) ≤ finrank ℂ ↥(M.W ⊓ X.val.2.sub) :=
+  Submodule.finrank_mono (inf_le_inf_left _ (RSub.sub_mono X.property))
 
 theorem finrank_Y_le (X : M.Ob) :
-    finrank ℚ ↥(M.Y ⊓ subQ X.1.1) ≤ finrank ℚ ↥(M.Y ⊓ subQ X.1.2) :=
-  Submodule.finrank_mono (inf_le_inf_left _ (fun _ hx => RSub.sub_mono X.2 hx))
+    finrank ℚ ↥(M.Y ⊓ subQ X.val.1) ≤ finrank ℚ ↥(M.Y ⊓ subQ X.val.2) :=
+  Submodule.finrank_mono (inf_le_inf_left _ (fun _ hx => RSub.sub_mono X.property hx))
 
 /-- `dim(V ∩ T) - dim(V ∩ S) ≤ dim T - dim S`. -/
 theorem vd_le_aux (X : M.Ob) :
-    finrank ℂ ↥(M.V ⊓ X.1.2.sub) + finrank ℂ X.1.1.sub ≤
-      finrank ℂ X.1.2.sub + finrank ℂ ↥(M.V ⊓ X.1.1.sub) := by
-  have hST := RSub.sub_mono X.2
-  have h1 := Submodule.finrank_sup_add_finrank_inf_eq (M.V ⊓ X.1.2.sub) X.1.1.sub
-  have h2 : (M.V ⊓ X.1.2.sub) ⊓ X.1.1.sub = M.V ⊓ X.1.1.sub := by
+    finrank ℂ ↥(M.V ⊓ X.val.2.sub) + finrank ℂ X.val.1.sub ≤
+      finrank ℂ X.val.2.sub + finrank ℂ ↥(M.V ⊓ X.val.1.sub) := by
+  have hST := RSub.sub_mono X.property
+  have h1 := Submodule.finrank_sup_add_finrank_inf_eq (M.V ⊓ X.val.2.sub) X.val.1.sub
+  have h2 : (M.V ⊓ X.val.2.sub) ⊓ X.val.1.sub = M.V ⊓ X.val.1.sub := by
     rw [inf_assoc, inf_eq_right.mpr hST]
-  have h3 : finrank ℂ ↥((M.V ⊓ X.1.2.sub) ⊔ X.1.1.sub) ≤ finrank ℂ X.1.2.sub :=
+  have h3 : finrank ℂ ↥((M.V ⊓ X.val.2.sub) ⊔ X.val.1.sub) ≤ finrank ℂ X.val.2.sub :=
     Submodule.finrank_mono (sup_le inf_le_right hST)
   rw [h2] at h1
   omega
 
 /-- `dim(W ∩ T) - dim(W ∩ S) ≤ dim(V ∩ T) - dim(V ∩ S)`. -/
 theorem wd_le_aux (X : M.Ob) :
-    finrank ℂ ↥(M.W ⊓ X.1.2.sub) + finrank ℂ ↥(M.V ⊓ X.1.1.sub) ≤
-      finrank ℂ ↥(M.V ⊓ X.1.2.sub) + finrank ℂ ↥(M.W ⊓ X.1.1.sub) := by
-  have hST := RSub.sub_mono X.2
-  have h1 := Submodule.finrank_sup_add_finrank_inf_eq (M.W ⊓ X.1.2.sub) (M.V ⊓ X.1.1.sub)
-  have h2 : (M.W ⊓ X.1.2.sub) ⊓ (M.V ⊓ X.1.1.sub) = M.W ⊓ X.1.1.sub := by
+    finrank ℂ ↥(M.W ⊓ X.val.2.sub) + finrank ℂ ↥(M.V ⊓ X.val.1.sub) ≤
+      finrank ℂ ↥(M.V ⊓ X.val.2.sub) + finrank ℂ ↥(M.W ⊓ X.val.1.sub) := by
+  have hST := RSub.sub_mono X.property
+  have h1 := Submodule.finrank_sup_add_finrank_inf_eq (M.W ⊓ X.val.2.sub) (M.V ⊓ X.val.1.sub)
+  have h2 : (M.W ⊓ X.val.2.sub) ⊓ (M.V ⊓ X.val.1.sub) = M.W ⊓ X.val.1.sub := by
     apply le_antisymm
     · exact le_inf (inf_le_left.trans inf_le_left) (inf_le_right.trans inf_le_right)
     · exact le_inf (inf_le_inf_left _ hST) (inf_le_inf_right _ M.hWV)
-  have h3 : finrank ℂ ↥((M.W ⊓ X.1.2.sub) ⊔ (M.V ⊓ X.1.1.sub)) ≤ finrank ℂ ↥(M.V ⊓ X.1.2.sub) :=
+  have h3 : finrank ℂ ↥((M.W ⊓ X.val.2.sub) ⊔ (M.V ⊓ X.val.1.sub)) ≤ finrank ℂ ↥(M.V ⊓ X.val.2.sub) :=
     Submodule.finrank_mono (sup_le (inf_le_inf_right _ M.hWV) (inf_le_inf_left _ hST))
   rw [h2] at h1
   omega
 
-theorem Y_le_G (X : M.Ob) : M.Y ⊓ subQ X.1.1 ≤ G X := by
+theorem Y_le_G (X : M.Ob) : M.Y ⊓ subQ X.val.1 ≤ G X := by
   intro y hy
-  refine ⟨⟨hy.1, RSub.sub_mono X.2 hy.2⟩, ?_⟩
+  refine ⟨⟨hy.1, RSub.sub_mono X.property hy.2⟩, ?_⟩
   exact Submodule.mem_sup_right hy.2
 
-theorem G_le (X : M.Ob) : G X ≤ M.Y ⊓ subQ X.1.2 := inf_le_left
+theorem G_le (X : M.Ob) : G X ≤ M.Y ⊓ subQ X.val.2 := inf_le_left
 
 instance (X : M.Ob) : FiniteDimensional ℚ (G X) :=
   Submodule.finiteDimensional_of_le (G_le X)
@@ -281,7 +281,7 @@ variable {M : Amb}
 
 /-- `R(S, T) = {q ∈ ℚ^{d₁} : (0, q) ∈ V ∩ T + S}`. -/
 def R (X : M.Ob) : Submodule ℚ (Fin M.d1 → ℂ) :=
-  Fpts ℚ (Fin M.d1) ⊓ ((M.V ⊓ X.1.2.sub ⊔ X.1.1.sub).restrictScalars ℚ).comap (ι₂ M.d0 M.d1)
+  Fpts ℚ (Fin M.d1) ⊓ ((M.V ⊓ X.val.2.sub ⊔ X.val.1.sub).restrictScalars ℚ).comap (ι₂ M.d0 M.d1)
 
 theorem R_le_Fpts (X : M.Ob) : R X ≤ Fpts ℚ (Fin M.d1) := inf_le_left
 
@@ -289,41 +289,41 @@ instance (X : M.Ob) : FiniteDimensional ℚ (R X) :=
   Submodule.finiteDimensional_of_le (R_le_Fpts X)
 
 theorem inr_mem_of_mem_R {X : M.Ob} {q : Fin M.d1 → ℂ} (hq : q ∈ R X) :
-    ((0 : Fin M.d0 → ℂ), q) ∈ M.V ⊓ X.1.2.sub ⊔ X.1.1.sub := hq.2
+    ((0 : Fin M.d0 → ℂ), q) ∈ M.V ⊓ X.val.2.sub ⊔ X.val.1.sub := hq.2
 
 theorem span_R_le (X : M.Ob) :
     (span ℂ ((R X : Submodule ℚ (Fin M.d1 → ℂ)) : Set (Fin M.d1 → ℂ))).map
-        (LinearMap.inr ℂ (Fin M.d0 → ℂ) (Fin M.d1 → ℂ)) ≤ M.V ⊓ X.1.2.sub ⊔ X.1.1.sub := by
+        (LinearMap.inr ℂ (Fin M.d0 → ℂ) (Fin M.d1 → ℂ)) ≤ M.V ⊓ X.val.2.sub ⊔ X.val.1.sub := by
   rw [Submodule.map_span, span_le]
   rintro _ ⟨q, hq, rfl⟩
   exact inr_mem_of_mem_R hq
 
 theorem span_R_le_T1 (X : M.Ob) :
-    span ℂ ((R X : Submodule ℚ (Fin M.d1 → ℂ)) : Set (Fin M.d1 → ℂ)) ≤ X.1.2.S1 := by
+    span ℂ ((R X : Submodule ℚ (Fin M.d1 → ℂ)) : Set (Fin M.d1 → ℂ)) ≤ X.val.2.S1 := by
   intro z hz
   have h := span_R_le X ⟨z, hz, rfl⟩
-  have hT : M.V ⊓ X.1.2.sub ⊔ X.1.1.sub ≤ X.1.2.sub :=
-    sup_le inf_le_right (RSub.sub_mono X.2)
+  have hT : M.V ⊓ X.val.2.sub ⊔ X.val.1.sub ≤ X.val.2.sub :=
+    sup_le inf_le_right (RSub.sub_mono X.property)
   exact (hT h).2
 
 /-- The new rational product subspace `S' = S₀ × (S₁ + span R)`. -/
 def S' (X : M.Ob) : RSub M.d0 M.d1 where
-  S0 := X.1.1.S0
-  S1 := X.1.1.S1 ⊔ span ℂ ((R X : Submodule ℚ (Fin M.d1 → ℂ)) : Set (Fin M.d1 → ℂ))
-  h0 := X.1.1.h0
+  S0 := X.val.1.S0
+  S1 := X.val.1.S1 ⊔ span ℂ ((R X : Submodule ℚ (Fin M.d1 → ℂ)) : Set (Fin M.d1 → ℂ))
+  h0 := X.val.1.h0
   h1 := by
-    obtain ⟨A1, hA1, hS1⟩ := X.1.1.h1
+    obtain ⟨A1, hA1, hS1⟩ := X.val.1.h1
     refine ⟨A1 ⊔ R X, sup_le hA1 (R_le_Fpts X), ?_⟩
     rw [hS1, span_coe_sup]
 
 /-- The cokernel object of Proposition 3. -/
 def prop3Ob (X : M.Ob) : M.Ob :=
-  ⟨(S' X, X.1.2), ⟨X.2.1, sup_le X.2.2 (span_R_le_T1 X)⟩⟩
+  ⟨(S' X, X.val.2), ⟨X.property.1, sup_le X.property.2 (span_R_le_T1 X)⟩⟩
 
-theorem S_le_S' (X : M.Ob) : X.1.1 ≤ S' X := ⟨le_rfl, le_sup_left⟩
+theorem S_le_S' (X : M.Ob) : X.val.1 ≤ S' X := ⟨le_rfl, le_sup_left⟩
 
 /-- `S' + V = S + V`. -/
-theorem S'_sup_V (X : M.Ob) : (S' X).sub ⊔ M.V = X.1.1.sub ⊔ M.V := by
+theorem S'_sup_V (X : M.Ob) : (S' X).sub ⊔ M.V = X.val.1.sub ⊔ M.V := by
   apply le_antisymm
   · rw [sup_le_iff]
     refine ⟨?_, le_sup_right⟩
@@ -333,7 +333,7 @@ theorem S'_sup_V (X : M.Ob) : (S' X).sub ⊔ M.V = X.1.1.sub ⊔ M.V := by
     rw [e]
     refine add_mem (mem_sup_left ⟨hx0, hs1⟩) ?_
     have h := span_R_le X ⟨z, hz, rfl⟩
-    have hle : M.V ⊓ X.1.2.sub ⊔ X.1.1.sub ≤ X.1.1.sub ⊔ M.V :=
+    have hle : M.V ⊓ X.val.2.sub ⊔ X.1.1.sub ≤ X.1.1.sub ⊔ M.V :=
       sup_le (inf_le_left.trans le_sup_right) le_sup_left
     exact hle h
   · exact sup_le_sup_right (RSub.sub_mono (S_le_S' X)) _

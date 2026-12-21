@@ -165,7 +165,7 @@ noncomputable def operatorAbsRestrict (A : E →ₗ[𝕜] E) : ↥((ker A)ᗮ) �
       have hker : (↑y - ↑z : E) ∈ ker (operatorAbs A) := by
         rw [LinearMap.mem_ker, map_sub, habs, sub_self]
       rw [ker_operatorAbs A] at hker
-      have hmem : (↑y - ↑z : E) ∈ (ker A)ᗮ := Submodule.sub_mem _ y.2 z.2
+      have hmem : (↑y - ↑z : E) ∈ (ker A)ᗮ := Submodule.sub_mem _ y.property z.property
       exact Subtype.ext <| sub_eq_zero.mp <|
         Submodule.disjoint_def.mp (Submodule.orthogonal_disjoint (ker A)) _ hker hmem
     exact ⟨hinj, LinearMap.injective_iff_surjective.mp hinj⟩
@@ -215,7 +215,7 @@ theorem ker_polarFactor (A : E →ₗ[𝕜] E) : ker (polarFactor A) = ker A := 
       LinearMap.mem_ker.mpr hUx
     have hy0 : ((operatorAbsRestrict A).symm (((ker A)ᗮ).orthogonalProjectionOnto x)) = 0 :=
       Subtype.ext <| Submodule.disjoint_def.mp (Submodule.orthogonal_disjoint (ker A)) _
-        hyker ((operatorAbsRestrict A).symm _).2
+        hyker ((operatorAbsRestrict A).symm _).property
     have hproj : ((ker A)ᗮ).orthogonalProjectionOnto x = 0 := by
       have := congrArg (operatorAbsRestrict A) hy0
       rwa [LinearEquiv.apply_symm_apply, map_zero] at this
@@ -311,7 +311,7 @@ genuine linear isometry. -/
 noncomputable def polarIsometryOnOrthogonal (A : E →ₗ[𝕜] E) :
     ↥((ker A)ᗮ) →ₗᵢ[𝕜] E where
   toLinearMap := (polarFactor A) ∘ₗ ((ker A)ᗮ).subtype
-  norm_map' x := norm_polarFactor_apply_of_mem x.2
+  norm_map' x := norm_polarFactor_apply_of_mem x.property
 
 /-- **A selected polar unitary (general square case).** A kernel-completed
 unitary extending `polarFactor A`; unitary for every `A`, singular or not.
@@ -418,7 +418,7 @@ theorem polarFactor_adjoint_of_isUnit {A : E →ₗ[𝕜] E} (hA : IsUnit A) :
   set R := polarUnitaryEquiv hA with hRdef
   have hpos : (R.toLinearMap ∘ₗ operatorAbs A ∘ₗ R.symm.toLinearMap).IsPositive := by
     refine ⟨fun x y => ?_, fun x => ?_⟩
-    · simp only [LinearMap.comp_apply, LinearEquiv.coe_coe,
+    · simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
         LinearIsometryEquiv.coe_toLinearEquiv]
       calc ⟪R (operatorAbs A (R.symm x)), y⟫_𝕜
           = ⟪R (operatorAbs A (R.symm x)), R (R.symm y)⟫_𝕜 := by
@@ -429,7 +429,7 @@ theorem polarFactor_adjoint_of_isUnit {A : E →ₗ[𝕜] E} (hA : IsUnit A) :
         _ = ⟪R (R.symm x), R (operatorAbs A (R.symm y))⟫_𝕜 :=
             (R.inner_map_map _ _).symm
         _ = ⟪x, R (operatorAbs A (R.symm y))⟫_𝕜 := by rw [R.apply_symm_apply]
-    · simp only [LinearMap.comp_apply, LinearEquiv.coe_coe,
+    · simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
         LinearIsometryEquiv.coe_toLinearEquiv]
       calc (0 : ℝ)
           ≤ RCLike.re ⟪operatorAbs A (R.symm x), R.symm x⟫_𝕜 :=
@@ -444,7 +444,7 @@ theorem polarFactor_adjoint_of_isUnit {A : E →ₗ[𝕜] E} (hA : IsUnit A) :
     rw [LinearMap.adjoint_comp, (isPositive_operatorAbs A).adjoint_eq]
     apply LinearMap.ext
     intro x
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe,
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
       LinearIsometryEquiv.coe_toLinearEquiv]
     rw [show LinearMap.adjoint ((polarUnitaryEquiv hA : E →ₗ[𝕜] E)) x
         = R.symm x from LinearMap.congr_fun R.adjoint_toLinearMap_eq_symm x,

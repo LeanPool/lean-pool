@@ -75,7 +75,7 @@ theorem exists_smooth_euclideanFormPrimitive (p : ℕ)
         (ContinuousAlternatingMap.alternatizeUncurryFin L).curryLeft x = L x := by
     apply ContinuousAlternatingMap.ext
     intro v
-    simp only [ContinuousAlternatingMap.add_apply,
+    simp only [add_apply,
       ContinuousAlternatingMap.alternatizeUncurryFin_apply,
       ContinuousAlternatingMap.curryLeft_apply_apply]
     change (∑ i : Fin (p + 1), (-1 : ℤ) ^ (i : ℕ) •
@@ -123,9 +123,9 @@ theorem exists_smooth_euclideanFormPrimitive (p : ℕ)
   -- The compact parameter gives a uniform bound on every small spatial ball.
   have hderivη (x : V) : fderiv ℝ η x = ∫ t : unitInterval, D t x := by
     have hFc : Continuous (fun z : unitInterval × V ↦ F z.1 z.2) :=
-      hF.continuous.comp (continuous_subtype_val.prodMap continuous_id)
+      hF.continuous.comp (continuous_subtypeVal.prodMap continuous_id)
     have hDc : Continuous (fun z : unitInterval × V ↦ D z.1 z.2) :=
-      hD.continuous.comp (continuous_subtype_val.prodMap continuous_id)
+      hD.continuous.comp (continuous_subtypeVal.prodMap continuous_id)
     have hFi (y : V) : Integrable (fun t : unitInterval ↦ F t y) :=
       (hFc.comp (continuous_id.prodMk continuous_const)).integrable_of_hasCompactSupport
         (HasCompactSupport.of_compactSpace _)
@@ -151,7 +151,7 @@ theorem exists_smooth_euclideanFormPrimitive (p : ℕ)
   refine ⟨η, hη, ?_⟩
   intro x
   have hDc : Continuous (fun t : unitInterval ↦ D t x) :=
-    hD.continuous.comp (continuous_subtype_val.prodMk continuous_const)
+    hD.continuous.comp (continuous_subtypeVal.prodMk continuous_const)
   have hDi : Integrable (fun t : unitInterval ↦ D t x) :=
     hDc.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   have hcomm := (ContinuousAlternatingMap.alternatizeUncurryFinCLM ℝ V ℂ).integral_comp_comm hDi
@@ -181,8 +181,8 @@ theorem exists_smooth_euclideanFormPrimitive (p : ℕ)
     (hExt.intervalIntegrable 0 1)
   have hInterval : (∫ t : unitInterval, extDeriv (F t) x) =
       ∫ t in (0 : ℝ)..1, extDeriv (F t) x := by
-    have h := unitInterval.measurePreserving_coe.integral_comp
-      (MeasurableEmbedding.subtype_coe measurableSet_Icc) (fun t : ℝ ↦ extDeriv (F t) x)
+    have h := unitInterval.measurePreserving_subtypeVal.integral_comp
+      (MeasurableEmbedding.subtypeVal measurableSet_Icc) (fun t : ℝ ↦ extDeriv (F t) x)
     rw [integral_Icc_eq_integral_Ioc] at h
     rw [intervalIntegral.integral_of_le zero_le_one]
     exact h

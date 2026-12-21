@@ -72,7 +72,7 @@ theorem GoodHierarchyRestrictedEndpointMinusClosed {V E : Type*}
   by_contra hboundary
   have hnonempty :
       (BoundaryColorEdges G sigma (TreeSequenceVertexSet U) c).Nonempty :=
-    Finset.nonempty_iff_ne_empty.mpr hboundary
+    Finset.ne_empty_iff_nonempty.mpr hboundary
   obtain ⟨f, hf⟩ := hnonempty
   obtain ⟨W, hAdjoin, hAugment, _⟩ :=
     BoundaryMissingColorAugmentation G k e0 sigma U c f hf hcMissing

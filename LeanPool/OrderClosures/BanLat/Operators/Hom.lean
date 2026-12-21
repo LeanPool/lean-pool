@@ -323,13 +323,13 @@ def symm (e : VecLatEquiv X Y) : VecLatEquiv Y X :=
   { e.toLinearEquiv.symm with
     map_sup' := fun a b => by
       have h := e.map_sup' (e.toLinearEquiv.symm a) (e.toLinearEquiv.symm b)
-      simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, LinearEquiv.coe_coe,
+      simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, LinearEquiv.coe_toLinearMap,
         LinearEquiv.apply_symm_apply] at h
       change e.toLinearEquiv.symm (a ⊔ b) = e.toLinearEquiv.symm a ⊔ e.toLinearEquiv.symm b
       exact e.toLinearEquiv.injective (by rw [LinearEquiv.apply_symm_apply]; exact h.symm)
     map_inf' := fun a b => by
       have h := e.map_inf' (e.toLinearEquiv.symm a) (e.toLinearEquiv.symm b)
-      simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, LinearEquiv.coe_coe,
+      simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, LinearEquiv.coe_toLinearMap,
         LinearEquiv.apply_symm_apply] at h
       change e.toLinearEquiv.symm (a ⊓ b) = e.toLinearEquiv.symm a ⊓ e.toLinearEquiv.symm b
       exact e.toLinearEquiv.injective (by rw [LinearEquiv.apply_symm_apply]; exact h.symm) }

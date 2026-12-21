@@ -96,7 +96,7 @@ lemma omegaEnum_strictMono (s : Set β.ToType) (hs : s.Infinite) :
 
 /-- The open interval of `β` immediately below an element of `R`. -/
 def gapBelow (R : Set β.ToType) (r : ↥R) : Set β.ToType :=
-  {x | x < r.1 ∧ ∀ y ∈ R, y < r.1 → y < x}
+  {x | x < r.val ∧ ∀ y ∈ R, y < r.val → y < x}
 
 /-- The final open ray of `β` above every element of `R`. -/
 def gapAbove (R : Set β.ToType) : Set β.ToType :=
@@ -116,7 +116,7 @@ noncomputable def leastAbove (R : Set β.ToType) (x : β.ToType) : Option (↥R)
   else none
 
 lemma leastAbove_min {R : Set β.ToType} {x : β.ToType} {r : ↥R}
-    (h : leastAbove R x = some r) {y : β.ToType} (hy : y ∈ R) (hxy : x < y) : r.1 ≤ y := by
+    (h : leastAbove R x = some r) {y : β.ToType} (hy : y ∈ R) (hxy : x < y) : r.val ≤ y := by
   have hne : ({z | z ∈ R ∧ x < z} : Set β.ToType).Nonempty := ⟨y, hy, hxy⟩
   unfold leastAbove at h
   simp only [hne] at h
@@ -167,8 +167,8 @@ lemma gap_rel (R : Set β.ToType) {c : Option (↥R)} {x z : β.ToType}
     (r < x ↔ r < z) ∧ r ≠ x ∧ r ≠ z := by
   cases c with
   | some s =>
-    have hx1 : x < s.1 := hx.1
-    have hz1 : z < s.1 := hz.1
+    have hx1 : x < s.val := hx.1
+    have hz1 : z < s.val := hz.1
     constructor
     · constructor
       · intro hrx
@@ -199,37 +199,37 @@ lemma gap_separated (R : Set β.ToType) {x y : β.ToType}
       have hxabove : ∀ z ∈ R, z < x := by
         rw [hcx, gapSet, gapAbove, Set.mem_ofPred_eq] at hxgap
         exact hxgap
-      have hy_lt : y < r.1 := by
+      have hy_lt : y < r.val := by
         have : y ∈ gapBelow R r := by simpa [hcy, gapSet] using hygap
         exact this.1
-      exact not_lt_of_ge (le_of_lt (hxabove r.1 r.2)) (hxy.trans hy_lt)
+      exact not_lt_of_ge (le_of_lt (hxabove r.val r.property)) (hxy.trans hy_lt)
   | some r =>
     cases hcy : leastAbove R y with
     | none =>
-      have ha_lt : a < r.1 := by
+      have ha_lt : a < r.val := by
         have : a ∈ gapBelow R r := by simpa [hcx, gapSet] using ha
         exact this.1
-      have hb_gt : r.1 < b := by
+      have hb_gt : r.val < b := by
         have : b ∈ gapAbove R := by simpa [hcy, gapSet] using hb
-        exact this r.1 r.2
+        exact this r.val r.property
       exact ha_lt.trans hb_gt
     | some s =>
-      have hrlt : r.1 < s.1 := by
+      have hrlt : r.val < s.val := by
         by_contra hle
-        have hsle : s.1 ≤ r.1 := le_of_not_gt hle
-        have hys : y < s.1 := by
+        have hsle : s.val ≤ r.val := le_of_not_gt hle
+        have hys : y < s.val := by
           have : y ∈ gapBelow R s := by simpa [hcy, gapSet] using hygap
           exact this.1
-        have hxs : x < s.1 := hxy.trans hys
-        have hmin : r.1 ≤ s.1 := leastAbove_min (by rw [hcx]) s.2 hxs
-        have heq : r.1 = s.1 := le_antisymm hmin hsle
+        have hxs : x < s.val := hxy.trans hys
+        have hmin : r.val ≤ s.val := leastAbove_min (by rw [hcx]) s.property hxs
+        have heq : r.val = s.val := le_antisymm hmin hsle
         exact hne (by rw [hcx, hcy, Subtype.ext heq])
-      have ha_lt : a < r.1 := by
+      have ha_lt : a < r.val := by
         have : a ∈ gapBelow R r := by simpa [hcx, gapSet] using ha
         exact this.1
-      have hb_gt : r.1 < b := by
+      have hb_gt : r.val < b := by
         have : b ∈ gapBelow R s := by simpa [hcy, gapSet] using hb
-        exact this.2 r.1 r.2 hrlt
+        exact this.2 r.val r.property hrlt
       exact ha_lt.trans hb_gt
 
 /-- A finite slot is copied entirely; an infinite slot contributes its first countably many points.
@@ -246,7 +246,7 @@ lemma addedSlot_card (R : Set β.ToType) (c : Option (↥R)) : #(addedSlot R c) 
   unfold addedSlot
   split
   · rename_i h
-    exact (Set.Finite.lt_aleph0 h).le
+    exact (Set.Finite.mk_lt_aleph0 h).le
   · rename_i h
     let f : ULift.{u} ℕ → β.ToType := fun n => omegaEnum (gapSet R c) h n.down
     have hsub : Set.range (omegaEnum (gapSet R c) h) ⊆ Set.range f := by
@@ -279,10 +279,10 @@ lemma enrich_card {a : Cardinal.{u}} (ha : ℵ₀ ≤ a) {R : Set β.ToType} (hR
 /-- Stages of the closure, indexed by the initial ordinal of `θ⁺`. -/
 noncomputable def stage (θ : Cardinal.{u}) (S : Set β.ToType)
     (i : (Order.succ θ).ord.ToType) : Set β.ToType :=
-  enrich (S ∪ ⋃ j : {j : (Order.succ θ).ord.ToType // j < i}, stage θ S j.1)
+  enrich (S ∪ ⋃ j : {j : (Order.succ θ).ord.ToType // j < i}, stage θ S j.val)
 termination_by i
 decreasing_by
-  exact j.2
+  exact j.property
 
 lemma stage_card {θ a : Cardinal.{u}} (ha : ℵ₀ ≤ a) (hsucc : Order.succ θ ≤ a)
     {S : Set β.ToType} (hS : #S ≤ a) (i : (Order.succ θ).ord.ToType) :
@@ -291,12 +291,12 @@ lemma stage_card {θ a : Cardinal.{u}} (ha : ℵ₀ ≤ a) (hsucc : Order.succ �
   intro i ih
   rw [stage.eq_def]
   exact enrich_card ha (by
-    have hprev : #(⋃ j : {j : (Order.succ θ).ord.ToType // j < i}, stage θ S j.1) ≤ a := by
+    have hprev : #(⋃ j : {j : (Order.succ θ).ord.ToType // j < i}, stage θ S j.val) ≤ a := by
       refine (mk_iUnion_le _).trans ?_
       refine (mul_le_mul'
         ((Cardinal.mk_le_of_injective Subtype.val_injective).trans (by
           rw [Cardinal.mk_ord_toType]))
-        (ciSup_le' (fun j : {j : (Order.succ θ).ord.ToType // j < i} => ih j.1 j.2))).trans ?_
+        (ciSup_le' (fun j : {j : (Order.succ θ).ord.ToType // j < i} => ih j.val j.property))).trans ?_
       exact (mul_le_mul' hsucc le_rfl).trans (by rw [Cardinal.mul_eq_self ha])
     refine (mk_union_le _ _).trans ((add_le_add hS hprev).trans ?_)
     rw [Cardinal.add_eq_self ha])
@@ -310,7 +310,7 @@ noncomputable def gapRank {n : ℕ} (R : Set β.ToType) (q : Fin n → β.ToType
 noncomputable def matched {n : ℕ} (R : Set β.ToType) (q : Fin n → β.ToType)
     (k : Fin n) : β.ToType :=
   match locate R (q k) with
-  | Sum.inr r => r.1
+  | Sum.inr r => r.val
   | Sum.inl c =>
     if h : (gapSet R c).Finite then q k
     else omegaEnum (gapSet R c) h (gapRank R q c k)
@@ -320,7 +320,7 @@ lemma matched_mem {n : ℕ} (R : Set β.ToType) (q : Fin n → β.ToType) (k : F
   unfold matched
   split
   · rename_i r h
-    exact Or.inl r.2
+    exact Or.inl r.property
   · rename_i c h
     refine Or.inr ?_
     refine mem_iUnion.mpr ⟨c, ?_⟩
@@ -333,7 +333,7 @@ lemma matched_mem {n : ℕ} (R : Set β.ToType) (q : Fin n → β.ToType) (k : F
       exact ⟨gapRank R q c k, rfl⟩
 
 lemma locate_inr_eq {R : Set β.ToType} {x : β.ToType} {r : ↥R}
-    (h : locate R x = Sum.inr r) : x = r.1 := by
+    (h : locate R x = Sum.inr r) : x = r.val := by
   unfold locate at h
   by_cases hx : x ∈ R
   · simp only [hx, ↓reduceDIte, Sum.inr.injEq] at h
@@ -350,7 +350,7 @@ lemma locate_inl_eq {R : Set β.ToType} {x : β.ToType} {c : Option (↥R)}
     exact ⟨h, hx⟩
 
 lemma matched_of_inr {n : ℕ} (R : Set β.ToType) (q : Fin n → β.ToType) (k : Fin n) {r : ↥R}
-    (h : locate R (q k) = Sum.inr r) : matched R q k = r.1 := by
+    (h : locate R (q k) = Sum.inr r) : matched R q k = r.val := by
   simp [matched, h]
 
 lemma matched_mem_gap {n : ℕ} (R : Set β.ToType) (q : Fin n → β.ToType) (k : Fin n)
@@ -385,18 +385,18 @@ lemma matched_lt {n : ℕ} (R : Set β.ToType) (q : Fin n → β.ToType) {k m : 
   | inr rk =>
     cases hm : locate R (q m) with
     | inr rm =>
-      have hkq : q k = rk.1 := locate_inr_eq hk
-      have hmq : q m = rm.1 := locate_inr_eq hm
+      have hkq : q k = rk.val := locate_inr_eq hk
+      have hmq : q m = rm.val := locate_inr_eq hm
       simpa [matched_of_inr R q k hk, matched_of_inr R q m hm, hkq, hmq] using hkm
     | inl c =>
       have hkq : matched R q k = q k := by
         rw [matched_of_inr R q k hk, locate_inr_eq hk]
-      have hmR : q k ∈ R := by rw [locate_inr_eq hk]; exact rk.2
+      have hmR : q k ∈ R := by rw [locate_inr_eq hk]; exact rk.property
       have hmg := matched_mem_gap R q m hm
       rw [hkq]
       cases c with
       | some s =>
-        have hmlt : q m < s.1 := (locate_gap R hm).1
+        have hmlt : q m < s.val := (locate_gap R hm).1
         exact hmg.2 (q k) hmR (hkm.trans hmlt)
       | none =>
         exact hmg (q k) hmR
@@ -405,13 +405,13 @@ lemma matched_lt {n : ℕ} (R : Set β.ToType) (q : Fin n → β.ToType) {k m : 
     | inr rm =>
       have hmq : matched R q m = q m := by
         rw [matched_of_inr R q m hm, locate_inr_eq hm]
-      have hmR : q m ∈ R := by rw [locate_inr_eq hm]; exact rm.2
+      have hmR : q m ∈ R := by rw [locate_inr_eq hm]; exact rm.property
       have hkg := matched_mem_gap R q k hk
       rw [hmq]
       cases c with
       | some s =>
-        have hklt : matched R q k < s.1 := (matched_mem_gap R q k hk).1
-        have hsle : s.1 ≤ q m :=
+        have hklt : matched R q k < s.val := (matched_mem_gap R q k hk).1
+        have hsle : s.val ≤ q m :=
           leastAbove_min (locate_inl_eq hk).1 hmR hkm
         exact hklt.trans_le hsle
       | none =>
@@ -540,13 +540,13 @@ lemma matched_diagram {n : ℕ} {ι : Type u} (R : Set β.ToType) (p : ι → β
 
 /-- Compare an element of `o.ToType` with the point named by a larger ordinal. -/
 lemma toType_lt_of_ordinal_lt {o : _root_.Ordinal.{u}} {x : o.ToType} {a : _root_.Ordinal.{u}}
-    (ha : a < o) (hx : (Ordinal.ToType.toOrd x).1 < a) : x < Ordinal.ToType.mk ⟨a, ha⟩ := by
+    (ha : a < o) (hx : (Ordinal.ToType.toOrd x).val < a) : x < Ordinal.ToType.mk ⟨a, ha⟩ := by
   have hsub : Ordinal.ToType.toOrd x < ⟨a, ha⟩ := Subtype.mk_lt_mk.mpr hx
   have hmap := (Ordinal.ToType.mk.lt_iff_lt).mpr hsub
   simpa [Ordinal.ToType.mk.apply_symm_apply] using hmap
 
 lemma ordinal_lt_toType {o : _root_.Ordinal.{u}} {x y : o.ToType}
-    (h : (Ordinal.ToType.toOrd x).1 < (Ordinal.ToType.toOrd y).1) : x < y := by
+    (h : (Ordinal.ToType.toOrd x).val < (Ordinal.ToType.toOrd y).val) : x < y := by
   have hsub : Ordinal.ToType.toOrd x < Ordinal.ToType.toOrd y := Subtype.mk_lt_mk.mpr h
   have hmap := (Ordinal.ToType.mk.lt_iff_lt).mpr hsub
   simpa [Ordinal.ToType.mk.apply_symm_apply] using hmap
@@ -555,15 +555,15 @@ lemma ordinal_lt_toType {o : _root_.Ordinal.{u}} {x y : o.ToType}
 lemma prior_card {θ a : Cardinal.{u}} (ha : ℵ₀ ≤ a) (hsucc : Order.succ θ ≤ a)
     {S : Set β.ToType} (hS : #S ≤ a) (i : (Order.succ θ).ord.ToType) :
     Cardinal.mk (↥(S ∪ Set.iUnion (fun j : {j : (Order.succ θ).ord.ToType // j < i} =>
-      stage θ S j.1))) ≤ a := by
+      stage θ S j.val))) ≤ a := by
   have hprev : Cardinal.mk (↥(Set.iUnion (fun j : {j : (Order.succ θ).ord.ToType // j < i} =>
-      stage θ S j.1))) ≤ a := by
+      stage θ S j.val))) ≤ a := by
     refine (mk_iUnion_le _).trans ?_
     refine (mul_le_mul'
       ((Cardinal.mk_le_of_injective Subtype.val_injective).trans (by
         rw [Cardinal.mk_ord_toType]))
       (ciSup_le' (fun j : {j : (Order.succ θ).ord.ToType // j < i} =>
-        stage_card ha hsucc hS j.1))).trans ?_
+        stage_card ha hsucc hS j.val))).trans ?_
     exact (mul_le_mul' hsucc le_rfl).trans (by rw [Cardinal.mul_eq_self ha])
   refine (mk_union_le _ _).trans ((add_le_add hS hprev).trans ?_)
   rw [Cardinal.add_eq_self ha]
@@ -580,9 +580,9 @@ lemma closureSet_card {θ a : Cardinal.{u}} (ha : ℵ₀ ≤ a) (hsucc : Order.s
 lemma gapAbove_infinite (hlim : Order.IsSuccLimit β) {R : Set β.ToType}
     (hR : #R < Ordinal.cof β) :
     (gapAbove R).Infinite := by
-  let fOrd : ↥R → _root_.Ordinal.{u} := fun x => (Ordinal.ToType.toOrd x.1).1
+  let fOrd : ↥R → _root_.Ordinal.{u} := fun x => (Ordinal.ToType.toOrd x.val).val
   have hsup : (⨆ x, fOrd x) < β :=
-    Ordinal.iSup_lt_of_lt_cof hR (fun x => (Ordinal.ToType.toOrd x.1).2)
+    Ordinal.iSup_lt_of_lt_cof hR (fun x => (Ordinal.ToType.toOrd x.val).property)
   have hnat : ∀ n : ℕ, (⨆ x, fOrd x) + n < β := by
     intro n
     induction n with
@@ -601,15 +601,15 @@ lemma gapAbove_infinite (hlim : Order.IsSuccLimit β) {R : Set β.ToType}
           simp
         exact lt_add_of_pos_right _ hpos)
     exact ordinal_lt_toType (by
-      have hcoe : (Ordinal.ToType.toOrd (f n)).1 = (⨆ y, fOrd y) + (n + 1) := by
+      have hcoe : (Ordinal.ToType.toOrd (f n)).val = (⨆ y, fOrd y) + (n + 1) := by
         have happ := Ordinal.ToType.mk.symm_apply_apply
           (⟨(⨆ y, fOrd y) + (n + 1), hnat (n + 1)⟩ : Set.Iio β)
         simp [f, happ]
       simpa [fOrd, hcoe] using hxlt)
   have hinj : Function.Injective f := by
     intro n m h
-    have hord := congrArg (fun z : β.ToType => (Ordinal.ToType.toOrd z).1) h
-    have hcoe (k : ℕ) : (Ordinal.ToType.toOrd (f k)).1 = (⨆ y, fOrd y) + (k + 1) := by
+    have hord := congrArg (fun z : β.ToType => (Ordinal.ToType.toOrd z).val) h
+    have hcoe (k : ℕ) : (Ordinal.ToType.toOrd (f k)).val = (⨆ y, fOrd y) + (k + 1) := by
       have happ := Ordinal.ToType.mk.symm_apply_apply
         (⟨(⨆ y, fOrd y) + (k + 1), hnat (k + 1)⟩ : Set.Iio β)
       simp [f, happ]
@@ -658,9 +658,9 @@ theorem support_closure (θ a : Cardinal.{u}) (hθ : ℵ₀ ≤ θ) (ha : Order.
   have hreg : Ordinal.cof (Order.succ θ).ord = Order.succ θ :=
     (isRegular_succ hθ).cof_ord
   have hbound : ∃ b : β.ToType, ∀ x ∈ T0, x ≤ b := by
-    let fOrd : ↥T0 → _root_.Ordinal.{u} := fun x => (Ordinal.ToType.toOrd x.1).1
+    let fOrd : ↥T0 → _root_.Ordinal.{u} := fun x => (Ordinal.ToType.toOrd x.val).val
     have hsup : (⨆ x, fOrd x) < β :=
-      Ordinal.iSup_lt_of_lt_cof (lt_of_le_of_lt hcard hcof) (fun x => (Ordinal.ToType.toOrd x.1).2)
+      Ordinal.iSup_lt_of_lt_cof (lt_of_le_of_lt hcard hcof) (fun x => (Ordinal.ToType.toOrd x.val).property)
     have h1 : (⨆ x, fOrd x) + 1 < β := hlim.succ_lt hsup
     refine ⟨Ordinal.ToType.mk ⟨(⨆ x, fOrd x) + 1, h1⟩, ?_⟩
     intro x hx
@@ -670,25 +670,25 @@ theorem support_closure (θ a : Cardinal.{u}) (hθ : ℵ₀ ≤ θ) (ha : Order.
   have habove : ∀ t : Set β.ToType, t ⊆ T0 → #t ≤ θ → ∃ z ∈ T0, ∀ y ∈ t, y < z := by
     intro t ht htcard
     let j : ↥t → (Order.succ θ).ord.ToType :=
-      fun x => Classical.choose (mem_iUnion.mp (ht x.2))
-    have hj : ∀ x : ↥t, x.1 ∈ stage θ S (j x) :=
-      fun x => Classical.choose_spec (mem_iUnion.mp (ht x.2))
+      fun x => Classical.choose (mem_iUnion.mp (ht x.property))
+    have hj : ∀ x : ↥t, x.val ∈ stage θ S (j x) :=
+      fun x => Classical.choose_spec (mem_iUnion.mp (ht x.property))
     have hidx : #↥t < Ordinal.cof (Order.succ θ).ord := by
       rw [hreg]
       exact htcard.trans_lt (Order.lt_succ θ)
-    have hsup : (⨆ x : ↥t, (Ordinal.ToType.toOrd (j x)).1) < (Order.succ θ).ord :=
-      Ordinal.iSup_lt_of_lt_cof hidx (fun x => (Ordinal.ToType.toOrd (j x)).2)
-    have h1 : (⨆ x : ↥t, (Ordinal.ToType.toOrd (j x)).1) + 1 < (Order.succ θ).ord :=
+    have hsup : (⨆ x : ↥t, (Ordinal.ToType.toOrd (j x)).val) < (Order.succ θ).ord :=
+      Ordinal.iSup_lt_of_lt_cof hidx (fun x => (Ordinal.ToType.toOrd (j x)).property)
+    have h1 : (⨆ x : ↥t, (Ordinal.ToType.toOrd (j x)).val) + 1 < (Order.succ θ).ord :=
       (isSuccLimit_ord (hθ.trans (Order.le_succ θ))).succ_lt hsup
     let i1 : (Order.succ θ).ord.ToType :=
-      Ordinal.ToType.mk ⟨(⨆ x : ↥t, (Ordinal.ToType.toOrd (j x)).1) + 1, h1⟩
+      Ordinal.ToType.mk ⟨(⨆ x : ↥t, (Ordinal.ToType.toOrd (j x)).val) + 1, h1⟩
     have hjlt : ∀ x : ↥t, j x < i1 := by
       intro x
       refine toType_lt_of_ordinal_lt h1 ?_
-      exact lt_of_le_of_lt (Ordinal.le_iSup (fun y : ↥t => (Ordinal.ToType.toOrd (j y)).1) x)
+      exact lt_of_le_of_lt (Ordinal.le_iSup (fun y : ↥t => (Ordinal.ToType.toOrd (j y)).val) x)
         (lt_add_of_pos_right _ zero_lt_one)
     let R0 : Set β.ToType :=
-      S ∪ ⋃ k : {k : (Order.succ θ).ord.ToType // k < i1}, stage θ S k.1
+      S ∪ ⋃ k : {k : (Order.succ θ).ord.ToType // k < i1}, stage θ S k.val
     have htR : t ⊆ R0 := by
       intro y hy
       exact Or.inr (mem_iUnion.mpr ⟨⟨j ⟨y, hy⟩, hjlt ⟨y, hy⟩⟩, hj ⟨y, hy⟩⟩)
@@ -724,19 +724,19 @@ theorem support_closure (θ a : Cardinal.{u}) (hθ : ℵ₀ ≤ θ) (ha : Order.
   have hidx : #ι < Ordinal.cof (Order.succ θ).ord := by
     rw [hreg]
     exact hι.trans_lt (Order.lt_succ θ)
-  have hsup : (⨆ i, (Ordinal.ToType.toOrd (j i)).1) < (Order.succ θ).ord :=
-    Ordinal.iSup_lt_of_lt_cof hidx (fun i => (Ordinal.ToType.toOrd (j i)).2)
-  have h1 : (⨆ i, (Ordinal.ToType.toOrd (j i)).1) + 1 < (Order.succ θ).ord :=
+  have hsup : (⨆ i, (Ordinal.ToType.toOrd (j i)).val) < (Order.succ θ).ord :=
+    Ordinal.iSup_lt_of_lt_cof hidx (fun i => (Ordinal.ToType.toOrd (j i)).property)
+  have h1 : (⨆ i, (Ordinal.ToType.toOrd (j i)).val) + 1 < (Order.succ θ).ord :=
     (isSuccLimit_ord (hθ.trans (Order.le_succ θ))).succ_lt hsup
   let i1 : (Order.succ θ).ord.ToType :=
-    Ordinal.ToType.mk ⟨(⨆ i, (Ordinal.ToType.toOrd (j i)).1) + 1, h1⟩
+    Ordinal.ToType.mk ⟨(⨆ i, (Ordinal.ToType.toOrd (j i)).val) + 1, h1⟩
   have hjlt : ∀ i, j i < i1 := by
     intro i
     refine toType_lt_of_ordinal_lt h1 ?_
-    exact lt_of_le_of_lt (Ordinal.le_iSup (fun k => (Ordinal.ToType.toOrd (j k)).1) i)
+    exact lt_of_le_of_lt (Ordinal.le_iSup (fun k => (Ordinal.ToType.toOrd (j k)).val) i)
       (lt_add_of_pos_right _ zero_lt_one)
   let R0 : Set β.ToType :=
-    S ∪ ⋃ k : {k : (Order.succ θ).ord.ToType // k < i1}, stage θ S k.1
+    S ∪ ⋃ k : {k : (Order.succ θ).ord.ToType // k < i1}, stage θ S k.val
   have hpR : ∀ i, p i ∈ R0 := by
     intro i
     exact Or.inr (mem_iUnion.mpr ⟨⟨j i, hjlt i⟩, hj i⟩)

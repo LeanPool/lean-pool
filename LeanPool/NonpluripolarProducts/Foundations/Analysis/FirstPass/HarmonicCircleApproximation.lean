@@ -82,14 +82,14 @@ theorem globalHarmonicFourierMode_param (c : ℂ) {R : ℝ} (hR : R ≠ 0)
   · have hcoord : (circleMap c R t - c) / (R : ℂ) = Complex.exp (t * Complex.I) := by
       rw [circleMap_sub_center]
       simp [circleMap_zero, hR]
-    rw [hcoord, ← Complex.exp_nat_mul, hfourierExponent]
+    rw [hcoord, ← Complex.exp_natCast_mul, hfourierExponent]
     have hcast : (n.toNat : ℂ) = (n : ℂ) := by
       exact_mod_cast Int.toNat_of_nonneg hn
     rw [hcast]
   · have hcoord : (circleMap c R t - c) / (R : ℂ) = Complex.exp (t * Complex.I) := by
       rw [circleMap_sub_center]
       simp [circleMap_zero, hR]
-    rw [hcoord, ← Complex.exp_nat_mul, ← Complex.exp_conj]
+    rw [hcoord, ← Complex.exp_natCast_mul, ← Complex.exp_conj]
     rw [map_mul, map_natCast, map_mul, Complex.conj_ofReal, Complex.conj_I]
     rw [hfourierExponent]
     congr 1

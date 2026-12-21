@@ -514,24 +514,24 @@ lemma cornerCompressionExpand_invFun
     (hPdiag_std : Matrix.reindexLinearEquiv ℂ ℂ eST eST Pdiag = P0)
     (_hU'U : Umatᴴ * Umat = 1) (hUU : Umat * Umatᴴ = 1)
     (X : cornerSubmodule P) :
-    cornerCompressionExpand Umat eST eS (cornerCompressionInvFun Umat eST eS X.1) = X.1 := by
+    cornerCompressionExpand Umat eST eS (cornerCompressionInvFun Umat eST eS X.val) = X.val := by
   classical
   let := Fintype.ofFinite S
   let := Fintype.ofFinite T
-  set Y : MatrixAlg D := Umatᴴ * X.1 * Umat
+  set Y : MatrixAlg D := Umatᴴ * X.val * Umat
   set Y_ST : Matrix (S ⊕ T) (S ⊕ T) ℂ :=
     Matrix.reindexLinearEquiv ℂ ℂ eST eST Y
-  have hPXP : P * X.1 * P = X.1 := X.2
+  have hPXP : P * X.val * P = X.val := X.property
   have hPdiagY : Pdiag * Y * Pdiag = Y := by
     rw [hPdiag_UPU]
-    change (Umatᴴ * P * Umat) * (Umatᴴ * X.1 * Umat) * (Umatᴴ * P * Umat) =
-      Umatᴴ * X.1 * Umat
+    change (Umatᴴ * P * Umat) * (Umatᴴ * X.val * Umat) * (Umatᴴ * P * Umat) =
+      Umatᴴ * X.val * Umat
     calc
-      (Umatᴴ * P * Umat) * (Umatᴴ * X.1 * Umat) * (Umatᴴ * P * Umat)
-          = Umatᴴ * (P * (Umat * Umatᴴ) * X.1 * (Umat * Umatᴴ) * P) * Umat := by
+      (Umatᴴ * P * Umat) * (Umatᴴ * X.val * Umat) * (Umatᴴ * P * Umat)
+          = Umatᴴ * (P * (Umat * Umatᴴ) * X.val * (Umat * Umatᴴ) * P) * Umat := by
               simp [Matrix.mul_assoc]
-      _ = Umatᴴ * (P * X.1 * P) * Umat := by rw [hUU]; simp
-      _ = Umatᴴ * X.1 * Umat := by rw [hPXP]
+      _ = Umatᴴ * (P * X.val * P) * Umat := by rw [hUU]; simp
+      _ = Umatᴴ * X.val * Umat := by rw [hPXP]
   have hP0_YST : P0 * Y_ST * P0 = Y_ST := by
     have hp0_eq : P0 = Matrix.reindexLinearEquiv ℂ ℂ eST eST Pdiag := hPdiag_std.symm
     rw [hp0_eq]
@@ -568,11 +568,11 @@ lemma cornerCompressionExpand_invFun
       Matrix.reindexLinearEquiv ℂ ℂ eST.symm eST.symm Y_ST = Y :=
     (Matrix.reindexLinearEquiv ℂ ℂ eST eST).symm_apply_apply Y
   rw [hround₂]
-  change Umat * (Umatᴴ * X.1 * Umat) * Umatᴴ = X.1
+  change Umat * (Umatᴴ * X.val * Umat) * Umatᴴ = X.val
   calc
-    Umat * (Umatᴴ * X.1 * Umat) * Umatᴴ
-        = (Umat * Umatᴴ) * X.1 * (Umat * Umatᴴ) := by simp [Matrix.mul_assoc]
-    _ = X.1 := by rw [hUU]; simp
+    Umat * (Umatᴴ * X.val * Umat) * Umatᴴ
+        = (Umat * Umatᴴ) * X.val * (Umat * Umatᴴ) := by simp [Matrix.mul_assoc]
+    _ = X.val := by rw [hUU]; simp
 
 /-- Shared corner-compression **linear equivalence**, promoting
 `cornerCompressionLinearMap` to `Matrix (Fin n) (Fin n) ℂ ≃ₗ[ℂ] cornerSubmodule P`
@@ -595,7 +595,7 @@ noncomputable def cornerCompressionLinearEquiv
     cornerCompressionLinearMap (P := P) (Pdiag := Pdiag) Umat eST eS P0 hP0
       hP_decomp hPdiag_back hU'U
   { toLM with
-    invFun := fun X => cornerCompressionInvFun Umat eST eS X.1
+    invFun := fun X => cornerCompressionInvFun Umat eST eS X.val
     left_inv := fun M => by
       change cornerCompressionInvFun Umat eST eS
         (cornerCompressionExpand Umat eST eS M) = M
@@ -603,7 +603,7 @@ noncomputable def cornerCompressionLinearEquiv
     right_inv := fun X => by
       apply Subtype.ext
       change cornerCompressionExpand Umat eST eS
-        (cornerCompressionInvFun Umat eST eS X.1) = X.1
+        (cornerCompressionInvFun Umat eST eS X.val) = X.val
       exact cornerCompressionExpand_invFun (P := P) (Pdiag := Pdiag) Umat eST eS P0
         hP0 hPdiag_UPU hPdiag_std hU'U hUU X }
 
@@ -704,7 +704,7 @@ noncomputable def ProjectionSpectralSplit.ofOrthogonalProjection {D : ℕ}
   let S := { j : Fin D // p j }
   let T := { j : Fin D // ¬ p j }
   let n := Fintype.card S
-  have hfT : ∀ t : T, f t.1 = 0 := fun t => (hf01 t.1).resolve_right t.2
+  have hfT : ∀ t : T, f t.val = 0 := fun t => (hf01 t.val).resolve_right t.property
   let eST : Fin D ≃ (S ⊕ T) := (Equiv.sumCompl p).symm
   let eS : S ≃ Fin n := Fintype.equivFin S
   -- Trace identity `(n : ℂ) = tr P`.
@@ -743,7 +743,7 @@ noncomputable def ProjectionSpectralSplit.ofOrthogonalProjection {D : ℕ}
                   (Sum.inl s) (Sum.inl s)
               rw [Matrix.fromBlocks_apply₁₁]
               rw [Equiv.sumCompl_apply_inl]
-              simpa using s.2
+              simpa using s.property
             · simp [P0, Matrix.fromBlocks_apply₁₁, h]
         | inr t => simp [P0, Matrix.fromBlocks_apply₁₂]
     | inr t =>

@@ -24,10 +24,10 @@ namespace Erdos3
 
 theorem exists_divisible_character_extension
     {A G Q : Type} [AddCommGroup A] [AddCommGroup G] [AddCommGroup Q]
-    [DivisibleBy Q ℤ] (η : A →+ G) (φ : A →+ Q)
+    [IsDivisibleBy Q ℤ] (η : A →+ G) (φ : A →+ Q)
     (hker : ∀ x, η x = 0 → φ x = 0) :
     ∃ θ : G →+ Q, ∀ x, θ (η x) = φ x := by
-  let : Module.Injective ℤ Q := (Module.Baer.of_divisible Q).injective
+  let : Module.Injective ℤ Q := (Module.Baer.of_isDivisibleBy Q).injective
   let f := (QuotientAddGroup.kerLift η).toIntLinearMap
   let g := (QuotientAddGroup.lift η.ker φ (fun x hx => hker x hx)).toIntLinearMap
   obtain ⟨θ, hθ⟩ := Module.Injective.out f (QuotientAddGroup.kerLift_injective η) g

@@ -19,8 +19,8 @@ namespace PathLaws.Polymer.OCY
 
 /-- Restrict all continuous input paths to strictly positive times. -/
 def positiveRestriction (N : ℕ) (w : InputPaths N) : EnsemblePaths N :=
-  fun i => ⟨fun t => w i ⟨t.1, t.2.le⟩,
-    (w i).continuous.comp (continuous_subtype_val.subtype_mk _)⟩
+  fun i => ⟨fun t => w i ⟨t.val, t.property.le⟩,
+    (w i).continuous.comp (continuous_subtypeVal.subtype_mk _)⟩
 
 end PathLaws.Polymer.OCY
 

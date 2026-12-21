@@ -99,7 +99,7 @@ theorem mem_cantorBendixson_iff (s : Closeds X) (hs : (s : Set X).IsPWO)
         (s.cantorBendixsonRank_le_of_notMem hs x hn)
     | limit o hlo ih =>
       rw [cantorBendixson_limit _ _ hlo]
-      exact mem_iInf.mpr fun i ↦ ih i.1 i.2 (i.2.le.trans ho)
+      exact mem_iInf.mpr fun i ↦ ih i.val i.property (i.property.le.trans ho)
 
 /-- A support point has rank `o` exactly when it survives stage `o` but not its successor. -/
 theorem cantorBendixsonRank_eq_iff (s : Closeds X) (hs : (s : Set X).IsPWO)

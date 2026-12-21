@@ -389,7 +389,7 @@ theorem quotientLinearCharacter_continuous [TopologicalSpace E]
     Continuous (quotientLinearCharacter Γ L hint) := by
   apply (QuotientAddGroup.isQuotientMap_mk Γ).continuous_iff.mpr
   change Continuous (fun x : E => character (L x : CircleFourier.Circle))
-  exact (continuous_subtype_val.comp AddCircle.continuous_toCircle).comp
+  exact (continuous_subtypeVal.comp AddCircle.continuous_toCircle).comp
     ((AddCircle.continuous_mk' (1 : ℝ)).comp hL)
 
 end Erdos3

@@ -35,7 +35,7 @@ theorem mem_Gamma0R_iff {N : ℕ} {g : SL(2, ℝ)} :
       simp [Matrix.SpecialLinearGroup.map_apply_coe]
   · rintro ⟨M, hM, hg⟩
     have hdet : M.det = 1 := by
-      have h1 := g.2
+      have h1 := g.property
       rw [hg, det_fin_two] at h1
       rw [det_fin_two]
       simp only [castM, map_apply] at h1
@@ -61,7 +61,7 @@ theorem exists_entries_of_mem_Gamma0R {N : ℕ} {g : SL(2, ℝ)} (hg : g ∈ Gam
       (g : Matrix (Fin 2) (Fin 2) ℝ) = !![(a : ℝ), b; c, d] := by
   obtain ⟨M, hM, hgM⟩ := mem_Gamma0R_iff.1 hg
   refine ⟨M 0 0, M 0 1, M 1 0, M 1 1, ?_, hM, ?_⟩
-  · have h1 := g.2
+  · have h1 := g.property
     rw [hgM, det_fin_two] at h1
     simp only [castM, map_apply] at h1
     exact_mod_cast h1

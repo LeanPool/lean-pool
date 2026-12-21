@@ -178,7 +178,7 @@ theorem mem_denote {n : ℕ} {w : WinData} {u : Fin n} : u ∈ w.denote n ↔ u.
 
 theorem mem_eq_true_iff {n : ℕ} {w : WinData} (hw : Valid n w) (u : Fin n) :
     w.mem u = true ↔ u ∈ w.denote n :=
-  hw.mask_iff u u.2
+  hw.mask_iff u u.isLt
 
 theorem mem_eq_true_iff_of_lt {n : ℕ} {w : WinData} (hw : Valid n w) {i : ℕ} (hi : i < n) :
     w.mem i = true ↔ i ∈ w.1 :=

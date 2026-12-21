@@ -88,7 +88,7 @@ private lemma idx4_ne_remIndex (k : Fin 5) (i : Fin 4) : idx4 k i ≠ remIndex k
   intro h
   have hcast : (i.castAdd 1 : Fin 5) = 4 := by
     simpa [idx4, remIndex] using congrArg (fun x : Fin 5 => x - k) h
-  have hne : ((i.castAdd 1 : Fin 5) : Nat) ≠ 4 := Nat.ne_of_lt i.2
+  have hne : ((i.castAdd 1 : Fin 5) : Nat) ≠ 4 := Nat.ne_of_lt i.isLt
   exact hne (by simpa using congrArg Fin.val hcast)
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
@@ -166,7 +166,7 @@ noncomputable instance (f : Coloring9) : Fintype (CycleMonoPairs f) := by
   infer_instance
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
-noncomputable def edgeEmb (e : Edge n) : Emb4 := ⟨e.1, e.2⟩
+noncomputable def edgeEmb (e : Edge n) : Emb4 := ⟨e.val, e.property⟩
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 noncomputable abbrev Extra (e : Edge n) : Set Sym9 := (Set.range (edgeEmb e))ᶜ
@@ -211,10 +211,10 @@ noncomputable def cyclePairToEdgeExtraK : CyclePairs → EdgeExtraK
 
 /-- The five explicit partial choices used in the nine-symbol lower bound. -/
 def choice (k : Fin 5) : Fin 5 → Option (Fin 4) :=
-  match k.1 with
+  match k.val with
   | 0 =>
       fun i =>
-        match i.1 with
+        match i.val with
         | 0 => some 0
         | 1 => some 1
         | 2 => some 2
@@ -222,7 +222,7 @@ def choice (k : Fin 5) : Fin 5 → Option (Fin 4) :=
         | _ => none
   | 1 =>
       fun i =>
-        match i.1 with
+        match i.val with
         | 0 => none
         | 1 => some 0
         | 2 => some 1
@@ -230,7 +230,7 @@ def choice (k : Fin 5) : Fin 5 → Option (Fin 4) :=
         | _ => some 3
   | 2 =>
       fun i =>
-        match i.1 with
+        match i.val with
         | 0 => some 3
         | 1 => none
         | 2 => some 0
@@ -238,7 +238,7 @@ def choice (k : Fin 5) : Fin 5 → Option (Fin 4) :=
         | _ => some 2
   | 3 =>
       fun i =>
-        match i.1 with
+        match i.val with
         | 0 => some 2
         | 1 => some 3
         | 2 => none
@@ -246,7 +246,7 @@ def choice (k : Fin 5) : Fin 5 → Option (Fin 4) :=
         | _ => some 1
   | _ =>
       fun i =>
-        match i.1 with
+        match i.val with
         | 0 => some 1
         | 1 => some 2
         | 2 => some 3
@@ -263,10 +263,10 @@ noncomputable def edgeExtraKToCyclePair : EdgeExtraK → CyclePairs
       let tFun : Fin 5 → Sym9 := fun i =>
         match choice k i with
         | none => r
-        | some j => e.1 j
+        | some j => e.val j
       have ht : Function.Injective tFun := by
         classical
-        have hrne : ∀ j : Fin 4, r ≠ e.1 j := by
+        have hrne : ∀ j : Fin 4, r ≠ e.val j := by
           intro j hj
           have : r ∈ Set.range (edgeEmb e) := ⟨j, by simpa [edgeEmb] using hj.symm⟩
           exact hr this
@@ -277,15 +277,15 @@ noncomputable def edgeExtraKToCyclePair : EdgeExtraK → CyclePairs
             | none =>
                 exact choice_injective k (by simp [hci, hcj])
             | some j' =>
-                have : r = e.1 j' := by simpa [tFun, hci, hcj] using hij
+                have : r = e.val j' := by simpa [tFun, hci, hcj] using hij
                 exact False.elim (hrne j' this)
         | some i' =>
             cases hcj : choice k j with
             | none =>
-                have : e.1 i' = r := by simpa [tFun, hci, hcj] using hij
+                have : e.val i' = r := by simpa [tFun, hci, hcj] using hij
                 exact False.elim (hrne i' this.symm)
             | some j' =>
-                have hij' : i' = j' := e.2 (by simpa [tFun, hci, hcj] using hij)
+                have hij' : i' = j' := e.property (by simpa [tFun, hci, hcj] using hij)
                 exact choice_injective k (by simp [hci, hcj, hij'])
       (⟨tFun, ht⟩, k)
 
@@ -324,39 +324,39 @@ noncomputable def cyclePairEquiv : CyclePairs ≃ EdgeExtraK where
 private lemma card_cycleMonoPairs_eq (f : Coloring9) :
     Fintype.card (CycleMonoPairs f) = 25 * monoCount f := by
   classical
-  let P : EdgeExtraK → Prop := fun q => Edge.monochromatic f q.1.1
+  let P : EdgeExtraK → Prop := fun q => Edge.monochromatic f q.val.1
   have hcongr :
       Fintype.card (CycleMonoPairs f) = Fintype.card {q : EdgeExtraK // P q} := by
     refine Fintype.card_congr ?_
     refine
-      { toFun := fun p => ⟨cyclePairEquiv p.1, by
-          simpa [CycleMonoPairs, P, cyclePairEquiv, cyclePairToEdgeExtraK] using p.2⟩
-        invFun := fun q => ⟨cyclePairEquiv.symm q.1, by
+      { toFun := fun p => ⟨cyclePairEquiv p.val, by
+          simpa [CycleMonoPairs, P, cyclePairEquiv, cyclePairToEdgeExtraK] using p.property⟩
+        invFun := fun q => ⟨cyclePairEquiv.symm q.val, by
           have hEdge :
-              edgeAt (cyclePairEquiv.symm q.1).1 (cyclePairEquiv.symm q.1).2 = q.1.1.1 := by
+              edgeAt (cyclePairEquiv.symm q.val).1 (cyclePairEquiv.symm q.val).2 = q.val.val.1 := by
             -- Extract the edge component from `cyclePairEquiv (cyclePairEquiv.symm q.1) = q.1`.
             have h :=
-              congrArg (fun z : EdgeExtraK => z.1.1) (cyclePairEquiv.apply_symm_apply q.1)
+              congrArg (fun z : EdgeExtraK => z.val.1) (cyclePairEquiv.apply_symm_apply q.val)
             simpa [cyclePairEquiv, cyclePairToEdgeExtraK] using h
           -- Rewrite the goal with `hEdge` and use `q.2`.
-          simpa [CycleMonoPairs, P] using (hEdge ▸ q.2)⟩
+          simpa [CycleMonoPairs, P] using (hEdge ▸ q.property)⟩
         left_inv := by
           intro p
           apply Subtype.ext
-          exact cyclePairEquiv.symm_apply_apply p.1
+          exact cyclePairEquiv.symm_apply_apply p.val
         right_inv := by
           intro q
           apply Subtype.ext
-          exact cyclePairEquiv.apply_symm_apply q.1 }
+          exact cyclePairEquiv.apply_symm_apply q.val }
   have hreassoc :
       Fintype.card {q : EdgeExtraK // P q}
-        = Fintype.card (Σ e : {e : Edge n // Edge.monochromatic f e}, Extra e.1 × Fin 5) := by
+        = Fintype.card (Σ e : {e : Edge n // Edge.monochromatic f e}, Extra e.val × Fin 5) := by
     refine Fintype.card_congr ?_
     refine
       { toFun := fun q =>
-          ⟨⟨q.1.1.1, q.2⟩, (⟨q.1.1.2.1, q.1.2⟩, q.1.1.2.2)⟩
+          ⟨⟨q.val.val.1, q.property⟩, (⟨q.val.val.2.1, q.val.property⟩, q.val.val.2.2)⟩
         invFun := fun x =>
-          ⟨⟨(x.1.1, (x.2.1.1, x.2.2)), x.2.1.2⟩, x.1.2⟩
+          ⟨⟨(x.1.val, (x.2.1.val, x.2.2)), x.2.1.property⟩, x.1.property⟩
         left_inv := by intro q; cases q; rfl
         right_inv := by intro x; cases x; rfl }
   have hmono :
@@ -366,13 +366,13 @@ private lemma card_cycleMonoPairs_eq (f : Coloring9) :
   calc
     Fintype.card (CycleMonoPairs f)
         = Fintype.card {q : EdgeExtraK // P q} := hcongr
-    _ = Fintype.card (Σ e : {e : Edge n // Edge.monochromatic f e}, Extra e.1 × Fin 5) := hreassoc
-    _ = ∑ e : {e : Edge n // Edge.monochromatic f e}, Fintype.card (Extra e.1 × Fin 5) := by
+    _ = Fintype.card (Σ e : {e : Edge n // Edge.monochromatic f e}, Extra e.val × Fin 5) := hreassoc
+    _ = ∑ e : {e : Edge n // Edge.monochromatic f e}, Fintype.card (Extra e.val × Fin 5) := by
           simp [Fintype.card_sigma]
     _ = ∑ _e : {e : Edge n // Edge.monochromatic f e}, 25 := by
           refine Finset.sum_congr rfl ?_
           intro e _
-          have hE : Fintype.card (Extra e.1) = 5 := card_extra e.1
+          have hE : Fintype.card (Extra e.val) = 5 := card_extra e.val
           simp [Fintype.card_prod, hE, Fintype.card_fin]
     _ = (Fintype.card {e : Edge n // Edge.monochromatic f e}) * 25 := by
           simp [Finset.sum_const, mul_comm]
@@ -420,16 +420,16 @@ private lemma monoIndicator_zmod2 (f : Coloring9) (e : Edge n) :
 private abbrev rotIndex : Equiv.Perm (Fin 4) := finRotate 4
 
 private noncomputable def rotEdge : Edge n ≃ Edge n where
-  toFun := fun e => ⟨fun i => e.1 (rotIndex i), by
+  toFun := fun e => ⟨fun i => e.val (rotIndex i), by
     intro i j hij
     have : rotIndex i = rotIndex j := by
-      apply e.2
+      apply e.property
       simpa using hij
     exact rotIndex.injective this⟩
-  invFun := fun e => ⟨fun i => e.1 (rotIndex⁻¹ i), by
+  invFun := fun e => ⟨fun i => e.val (rotIndex⁻¹ i), by
     intro i j hij
     have : rotIndex⁻¹ i = rotIndex⁻¹ j := by
-      apply e.2
+      apply e.property
       simpa using hij
     exact (Equiv.injective rotIndex⁻¹) this⟩
   left_inv := by
@@ -511,7 +511,7 @@ private lemma edgeCount_9 : edgeCount n = 3024 := by
   have : edgeCount n = (9 : Nat).descFactorial 4 := by
     have : Fintype.card (Edge n) = Fintype.card (Fin 4 ↪ Sym n) :=
       Fintype.card_congr
-        { toFun := fun e => ⟨e.1, e.2⟩
+        { toFun := fun e => ⟨e.val, e.property⟩
           invFun := fun x => ⟨x, x.injective⟩
           left_inv := by intro e; apply Subtype.ext; funext i; rfl
           right_inv := by intro x; ext i; rfl }

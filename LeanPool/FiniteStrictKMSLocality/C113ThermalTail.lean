@@ -26,7 +26,7 @@ noncomputable section
 theorem factorial_lower (R : ℕ) : ((R : ℝ) / Real.exp 1) ^ R ≤ (R.factorial : ℝ) := by
   have h := Real.pow_div_factorial_le_exp (R : ℝ) (Nat.cast_nonneg R) R
   have he : Real.exp (R : ℝ) = Real.exp 1 ^ R := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     simp
   rw [he] at h
   have hf : (0 : ℝ) < (R.factorial : ℝ) := by positivity

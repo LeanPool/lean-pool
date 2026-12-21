@@ -37,9 +37,9 @@ private theorem measurableSet_level_hit (t : ℝ≥0) (a : ℝ) :
     let : MeasurableSpace C(ℝ≥0, ℝ) := brownianNaturalFiltration t
     refine ContinuousMap.measurable_iff_eval.mpr fun u => ?_
     apply measurable_iff_comap_le.mpr
-    change MeasurableSpace.comap (fun w : C(ℝ≥0, ℝ) => w u.1) _ ≤
+    change MeasurableSpace.comap (fun w : C(ℝ≥0, ℝ) => w u.val) _ ≤
       ⨆ j ≤ t, MeasurableSpace.comap (fun w : C(ℝ≥0, ℝ) => w j) _
-    exact le_iSup₂_of_le u.1 u.2.2 le_rfl
+    exact le_iSup₂_of_le u.val u.property.2 le_rfl
   -- A level hit on a compact interval is a closed event on its continuous path space.
   have hclosed : IsClosed {f : C(Icc 0 t, ℝ) | ∃ u, a ≤ f u} := by
     have hproj := isClosedMap_fst_of_compactSpace
@@ -56,7 +56,7 @@ private theorem measurableSet_level_hit (t : ℝ≥0) (a : ℝ) :
   convert hmeas using 1
   ext w
   exact ⟨fun ⟨u, hu, ha⟩ => ⟨⟨u, zero_le, hu⟩, ha⟩,
-    fun ⟨u, ha⟩ => ⟨u.1, u.2.2, ha⟩⟩
+    fun ⟨u, ha⟩ => ⟨u.val, u.property.2, ha⟩⟩
 
 private theorem hittingBtwn_level_mem (T : ℝ≥0) (a : ℝ) (w : C(ℝ≥0, ℝ))
     (hw : ∃ u ≤ T, a ≤ w u) :

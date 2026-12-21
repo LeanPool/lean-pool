@@ -79,7 +79,7 @@ def FrameSpec.bonus (spec : FrameSpec) : ℕ :=
 
 /-- Decide whether a support pattern contributes to the frame inequality for `T` and `I`. -/
 def frameWitnesses {t : ℕ} (T I : Finset (Fin t)) (S : SupportPattern t) : Bool :=
-  decide (S.1 ⊆ T ∧ ((S.1 ∩ I).card = 1))
+  decide (S.val ⊆ T ∧ ((S.val ∩ I).card = 1))
 
 /-- The computable count of support occurrences contributing to the frame inequality. -/
 def FrameSpec.countWitnesses (spec : FrameSpec)
@@ -1344,27 +1344,27 @@ lemma card_filter_univ_get_eq_countP_prop {α : Type*} (l : List α)
 lemma card_filter_univ_multiset_toList_eq_countP_prop {α : Type*}
     (m : Multiset α) (p : α → Prop) [DecidablePred p] :
     ((Finset.univ : Finset (Fin m.card)).filter fun i =>
-      p (m.toList.get ⟨i.1, by rw [Multiset.length_toList]; exact i.2⟩)).card =
+      p (m.toList.get ⟨i.val, by rw [Multiset.length_toList]; exact i.isLt⟩)).card =
         m.toList.countP (fun a => decide (p a)) := by
   have hcard :
       ((Finset.univ : Finset (Fin m.card)).filter fun i =>
-        p (m.toList.get ⟨i.1, by rw [Multiset.length_toList]; exact i.2⟩)).card =
+        p (m.toList.get ⟨i.val, by rw [Multiset.length_toList]; exact i.isLt⟩)).card =
       ((Finset.univ : Finset (Fin m.toList.length)).filter fun i =>
         p (m.toList.get i)).card := by
     apply Finset.card_bij
-      (fun i _ => (⟨i.1, by rw [Multiset.length_toList]; exact i.2⟩ :
+      (fun i _ => (⟨i.val, by rw [Multiset.length_toList]; exact i.isLt⟩ :
         Fin m.toList.length))
     · simp_all
     · intro i _ j _ hij
       apply Fin.ext
-      exact congrArg (fun x : Fin m.toList.length => x.1) hij
+      exact congrArg (fun x : Fin m.toList.length => x.val) hij
     · intro j hj
-      refine ⟨(⟨j.1, by rw [← Multiset.length_toList]; exact j.2⟩ : Fin m.card), ?_, ?_⟩
+      refine ⟨(⟨j.val, by rw [← Multiset.length_toList]; exact j.isLt⟩ : Fin m.card), ?_, ?_⟩
       · simpa using hj
       · rfl
   calc
     ((Finset.univ : Finset (Fin m.card)).filter fun i =>
-      p (m.toList.get ⟨i.1, by rw [Multiset.length_toList]; exact i.2⟩)).card
+      p (m.toList.get ⟨i.val, by rw [Multiset.length_toList]; exact i.isLt⟩)).card
         = ((Finset.univ : Finset (Fin m.toList.length)).filter fun i =>
             p (m.toList.get i)).card := hcard
     _ = m.toList.countP (fun a => decide (p a)) :=
@@ -1373,7 +1373,7 @@ lemma card_filter_univ_multiset_toList_eq_countP_prop {α : Type*}
 private lemma card_filter_univ_get_eq_countP_cast {α : Type*} (l : List α)
     {n : ℕ} (h : n = l.length) (p : α → Bool) :
     ((Finset.univ : Finset (Fin n)).filter fun i =>
-      p (l.get ⟨i.1, by simpa [h] using i.2⟩)).card = l.countP p := by
+      p (l.get ⟨i.val, by simpa [h] using i.isLt⟩)).card = l.countP p := by
   subst h
   simpa using card_filter_univ_get_eq_countP l p
 
@@ -1388,17 +1388,17 @@ lemma omegaCount_coe_eq_countP {t : ℕ} (l : List (SupportPattern t))
   calc
     omegaCount (l : Multiset (SupportPattern t)) T I =
         m.toList.countP
-          (fun S : SupportPattern t => decide (S.1 ⊆ T ∧ ((S.1 ∩ I).card = 1))) := by
+          (fun S : SupportPattern t => decide (S.val ⊆ T ∧ ((S.val ∩ I).card = 1))) := by
       unfold omegaCount supportSetAt
       unfold supportPatternAt
       change ((Finset.univ : Finset (Fin m.card)).filter fun i =>
-        (m.toList.get ⟨i.1, by rw [Multiset.length_toList]; exact i.2⟩).1 ⊆ T ∧
+        (m.toList.get ⟨i.val, by rw [Multiset.length_toList]; exact i.isLt⟩).val ⊆ T ∧
           (((m.toList.get
-            ⟨i.1, by rw [Multiset.length_toList]; exact i.2⟩).1 ∩ I).card = 1)).card =
+            ⟨i.val, by rw [Multiset.length_toList]; exact i.isLt⟩).val ∩ I).card = 1)).card =
         m.toList.countP
-          (fun S : SupportPattern t => decide (S.1 ⊆ T ∧ ((S.1 ∩ I).card = 1)))
+          (fun S : SupportPattern t => decide (S.val ⊆ T ∧ ((S.val ∩ I).card = 1)))
       exact card_filter_univ_multiset_toList_eq_countP_prop m
-        (fun S : SupportPattern t => S.1 ⊆ T ∧ ((S.1 ∩ I).card = 1))
+        (fun S : SupportPattern t => S.val ⊆ T ∧ ((S.val ∩ I).card = 1))
     _ = m.toList.countP (frameWitnesses T I) := by
       unfold frameWitnesses
       simp
@@ -1433,14 +1433,14 @@ private theorem FrameSpec.isValid_of_complement_checks (spec : FrameSpec)
       unfold FrameSpec.countWitnesses
       apply List.countP_mono_left
       intro S _ hS
-      have hWitness : S.1 ⊆ T ∧ (S.1 ∩ I).card = 1 := by
+      have hWitness : S.val ⊆ T ∧ (S.val ∩ I).card = 1 := by
         simpa [frameWitnesses] using of_decide_eq_true hS
       apply decide_eq_true
       constructor
-      · exact Finset.subset_univ S.1
-      · rw [show S.1 ∩ Uᶜ = S.1 ∩ I by
+      · exact Finset.subset_univ S.val
+      · rw [show S.val ∩ Uᶜ = S.val ∩ I by
           ext i
-          by_cases hi : i ∈ S.1
+          by_cases hi : i ∈ S.val
           · simp [hi, U, hWitness.1 hi]
           · simp [hi]]
         exact hWitness.2
@@ -1467,7 +1467,7 @@ private theorem bit_testBit_gt {n i : Nat} (hi : n < i) :
 
 /-- The frame coordinates selected by a natural-number bit mask. -/
 def maskFinset (spec : FrameSpec) (mask : Nat) : Finset (Fin spec.t) :=
-  Finset.univ.filter fun i => mask.testBit i.1
+  Finset.univ.filter fun i => mask.testBit i.val
 
 /-- Recursively check the maximal witness set for each right-hand side support mask. -/
 def checkComplementMasksDown (spec : FrameSpec) : Nat → Nat → Bool
@@ -1483,7 +1483,7 @@ private theorem checkComplementMasksDown_sound (spec : FrameSpec) :
       (∀ i < n, mask.testBit i = false) →
       checkComplementMasksDown spec n mask = true →
       ∀ U : Finset (Fin spec.t),
-        (∀ i : Fin spec.t, n ≤ i.1 → mask.testBit i.1 = decide (i ∈ U)) →
+        (∀ i : Fin spec.t, n ≤ i.val → mask.testBit i.val = decide (i ∈ U)) →
         spec.countWitnesses Finset.univ Uᶜ ≤ U.sum spec.cap := by
   intro n
   induction n with
@@ -1510,14 +1510,14 @@ private theorem checkComplementMasksDown_sound (spec : FrameSpec) :
           simp
         · exact hcases.2
         · intro j hj
-          by_cases hEq : j.1 = n
+          by_cases hEq : j.val = n
           · have hj0 : j = i0 := by
               apply Fin.ext
               simpa using hEq
             subst hj0
             rw [Nat.testBit_lor, hzero n (Nat.lt_succ_self n), bit_testBit_self]
             simp [hi]
-          · have hgt : n < j.1 := by omega
+          · have hgt : n < j.val := by omega
             rw [Nat.testBit_lor, hrep j (by omega), bit_testBit_gt hgt]
             simp
       · apply ih mask hn'
@@ -1525,7 +1525,7 @@ private theorem checkComplementMasksDown_sound (spec : FrameSpec) :
           exact hzero i (Nat.lt_trans hil (Nat.lt_succ_self n))
         · exact hcases.1
         · intro j hj
-          by_cases hEq : j.1 = n
+          by_cases hEq : j.val = n
           · have hj0 : j = i0 := by
               apply Fin.ext
               simpa using hEq

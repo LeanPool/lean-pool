@@ -642,13 +642,13 @@ theorem isWellDistributedModOne_iff_iSup_pos (s : ℕ → ℝ) :
           (fun N : ℕ ↦
             ⨆ m : {m : ℕ // 1 ≤ m},
               |(((Finset.Icc 1 N).filter fun n ↦
-                  a ≤ Int.fract (s (n + m.1)) ∧ Int.fract (s (n + m.1)) ≤ b).card : ℝ) /
+                  a ≤ Int.fract (s (n + m.val)) ∧ Int.fract (s (n + m.val)) ≤ b).card : ℝ) /
                 (N : ℝ) - (b - a)|)
           Filter.atTop (nhds 0) := by
   rw [← isWellDistributedModOne_shift_iff 1, isWellDistributedModOne_iff]
   let e : ℕ ≃ {m : ℕ // 1 ≤ m} :=
     { toFun := fun k ↦ ⟨k + 1, Nat.le_add_left 1 k⟩
-      invFun := fun m ↦ m.1 - 1
+      invFun := fun m ↦ m.val - 1
       left_inv := fun k ↦ rfl
       right_inv := fun ⟨m, hm⟩ ↦ Subtype.ext (Nat.sub_add_cancel hm) }
   have heq : ∀ (a b : ℝ) (N : ℕ),
@@ -658,12 +658,12 @@ theorem isWellDistributedModOne_iff_iSup_pos (s : ℕ → ℝ) :
           (N : ℝ) - (b - a)|) =
       ⨆ m : {m : ℕ // 1 ≤ m},
         |(((Finset.Icc 1 N).filter fun n ↦
-            a ≤ Int.fract (s (n + m.1)) ∧ Int.fract (s (n + m.1)) ≤ b).card : ℝ) /
+            a ≤ Int.fract (s (n + m.val)) ∧ Int.fract (s (n + m.val)) ≤ b).card : ℝ) /
           (N : ℝ) - (b - a)| := by
     intro a b N
     rw [← e.iSup_comp]
     refine iSup_congr fun k ↦ ?_
-    have hk : ∀ n : ℕ, n + k + 1 = n + (e k).1 := fun n ↦ Nat.add_assoc n k 1
+    have hk : ∀ n : ℕ, n + k + 1 = n + (e k).val := fun n ↦ Nat.add_assoc n k 1
     simp_rw [hk]
   simp_rw [heq]
 
@@ -806,8 +806,8 @@ theorem not_isEquidistributedModOne_of_finite_range_fract {s : ℕ → ℝ}
   let k : ℕ := F.card
   let D : ℝ := 2 * (k : ℝ) + 1
   have hD_pos : 0 < D := by positivity
-  let a : Fin (k + 1) → ℝ := fun j ↦ 2 * (j.1 : ℝ) / D
-  let b : Fin (k + 1) → ℝ := fun j ↦ (2 * (j.1 : ℝ) + 1) / D
+  let a : Fin (k + 1) → ℝ := fun j ↦ 2 * (j.val : ℝ) / D
+  let b : Fin (k + 1) → ℝ := fun j ↦ (2 * (j.val : ℝ) + 1) / D
   have hex : ∃ j : Fin (k + 1), ∀ x ∈ F, ¬ (a j ≤ x ∧ x ≤ b j) := by
     by_contra! hall
     choose g hg_mem hg_ab using hall
@@ -815,13 +815,13 @@ theorem not_isEquidistributedModOne_of_finite_range_fract {s : ℕ → ℝ}
     have hφ_inj : Function.Injective φ := by
       intro j₁ j₂ hφ
       have hgeq : g j₁ = g j₂ := congrArg Subtype.val hφ
-      rcases lt_trichotomy j₁.1 j₂.1 with hlt | heq | hgt
-      · have hj12 : (j₁.1 : ℝ) + 1 ≤ (j₂.1 : ℝ) := by
+      rcases lt_trichotomy j₁.val j₂.val with hlt | heq | hgt
+      · have hj12 : (j₁.val : ℝ) + 1 ≤ (j₂.val : ℝ) := by
           exact_mod_cast Nat.add_one_le_iff.mpr hlt
         have hba : b j₁ < a j₂ := div_lt_div_of_pos_right (by linarith) hD_pos
         linarith [(hg_ab j₁).2, (hg_ab j₂).1]
       · exact Fin.ext heq
-      · have hj21 : (j₂.1 : ℝ) + 1 ≤ (j₁.1 : ℝ) := by
+      · have hj21 : (j₂.val : ℝ) + 1 ≤ (j₁.val : ℝ) := by
           exact_mod_cast Nat.add_one_le_iff.mpr hgt
         have hba : b j₂ < a j₁ := div_lt_div_of_pos_right (by linarith) hD_pos
         linarith [(hg_ab j₂).2, (hg_ab j₁).1]
@@ -833,7 +833,7 @@ theorem not_isEquidistributedModOne_of_finite_range_fract {s : ℕ → ℝ}
   have hab : a j < b j := div_lt_div_of_pos_right (by linarith) hD_pos
   have hb1 : b j ≤ 1 := by
     rw [div_le_one hD_pos]
-    have hjk : (j.1 : ℝ) ≤ (k : ℝ) := by exact_mod_cast Nat.lt_succ_iff.mp j.2
+    have hjk : (j.val : ℝ) ≤ (k : ℝ) := by exact_mod_cast Nat.lt_succ_iff.mp j.isLt
     linarith
   have hlim := hs (a j) (b j) ha0 hab hb1
   have hempty : ∀ N : ℕ,

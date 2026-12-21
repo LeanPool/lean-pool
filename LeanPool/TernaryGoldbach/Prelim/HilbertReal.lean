@@ -220,8 +220,8 @@ theorem between_set (S : Finset ℝ) {l m : ℝ} (hl : l ∈ S) (hm : m ∈ S) (
     rw [← B.image_orderEmbOfFin_univ hN.symm, sum_image fun i _ j _ h => e.injective h,
       ← Fin.sum_univ_eq_sum_range (fun n => δ (pos n) / δ l / Shan.lam a n) N]
     refine sum_congr rfl fun i _ => ?_
-    rw [hlam i i.2.le]
-    have hp : pos i = e i := by simp only [pos, dite_eq_left i.2]
+    rw [hlam i i.isLt.le]
+    have hp : pos i = e i := by simp only [pos, dite_eq_left i.isLt]
     rw [hp]
     have : e i - l ≠ 0 := by linarith [hel i]
     field_simp
@@ -624,7 +624,7 @@ theorem hform_le_of_eig (S : Finset ℝ) (c : ℝ → ℝ) (hc : ∀ x ∈ S, 0 
     have h := hbound b (-Complex.I * μ) (by simp) hb hnorm
     simpa [norm_mul] using h
   have hq := quad_form_le hA hev (fun n => w n / (c n : ℂ))
-  have hc' : ∀ n : S, (c n : ℂ) ≠ 0 := fun n => by exact_mod_cast (hc n n.2).ne'
+  have hc' : ∀ n : S, (c n : ℂ) ≠ 0 := fun n => by exact_mod_cast (hc n n.property).ne'
   have hlhs : star (fun n : S => w n / (c n : ℂ)) ⬝ᵥ (A *ᵥ fun n => w n / (c n : ℂ)) =
       Complex.I * hform S w := by
     simp only [dotProduct, Matrix.mulVec, A, Pi.star_apply, hform, mul_sum]
@@ -660,7 +660,7 @@ theorem sum_extS (S : Finset ℝ) (g : ℝ → ℝ → ℝ) (f : S → ℝ) :
     ∑ n : S, g n (f n) = ∑ n ∈ S, g n (extS S f n) := by
   rw [← sum_coe_sort S]
   refine sum_congr rfl fun n _ => ?_
-  simp [extS, n.2]
+  simp [extS, n.property]
 
 /-- **The weighted Hilbert inequality on ℝ** (Montgomery–Vaughan, constant `4.66 < 3π/2`):
 `|∑_{n≠m} wBar_n w_m/(n − m)| ≤ 4.66 ∑ |w_n|²/δ_n`. -/
@@ -678,17 +678,17 @@ theorem hilbert_weighted (S : Finset ℝ) (δ : ℝ → ℝ) (hδ : ∀ y ∈ S,
   rw [hnorm, mul_one] at hid
   -- the two parts
   set t : S → ℝ := fun n => ‖b n‖
-  have hsq : ∀ n : S, √(δ n) ^ 2 = δ n := fun n => Real.sq_sqrt (hδ n n.2).le
+  have hsq : ∀ n : S, √(δ n) ^ 2 = δ n := fun n => Real.sq_sqrt (hδ n n.property).le
   have hT1 : ∑ l : S, ∑ n : S, √(δ l) ^ 2 * √(δ n) ^ 2 * hk (fun i : S => (i : ℝ)) n l ^ 2 *
       ‖b l‖ ^ 2 ≤ Real.pi ^ 2 / 3 := by
     calc _ ≤ ∑ l : S, ‖b l‖ ^ 2 * (Real.pi ^ 2 / 3) := by
           refine sum_le_sum fun l _ => ?_
-          have hsp := Shan.spacing_two S l.2 δ hδ hsep
-          have hδl := hδ l l.2
+          have hsp := Shan.spacing_two S l.property δ hδ hsep
+          have hδl := hδ l l.property
           have : ∑ n : S, √(δ l) ^ 2 * √(δ n) ^ 2 * hk (fun i : S => (i : ℝ)) n l ^ 2 * ‖b l‖ ^ 2 =
               ‖b l‖ ^ 2 * δ l * ∑ k ∈ S.erase l, δ k / (k - l) ^ 2 := by
             have e1 : ∑ k ∈ S.erase l, δ k / (k - l) ^ 2 = ∑ k ∈ S, δ k * qq k l := by
-              rw [← sum_erase_add _ _ l.2]
+              rw [← sum_erase_add _ _ l.property]
               have hz : δ l * qq (l : ℝ) l = 0 := by simp [qq]
               rw [hz, add_zero]
               refine sum_congr rfl fun k hk => ?_
@@ -716,7 +716,7 @@ theorem hilbert_weighted (S : Finset ℝ) (δ : ℝ → ℝ) (hδ : ∀ y ∈ S,
     have hV : ∑ n ∈ S, extS S t n ^ 2 = 1 := by
       rw [← hnorm, ← sum_coe_sort S]
       refine sum_congr rfl fun n _ => ?_
-      simp [extS, n.2, t]
+      simp [extS, n.property, t]
     rw [hV, mul_one] at hU
     have hle : ∀ l m : S, √(δ l) * √(δ m) * hk (fun i : S => (i : ℝ)) l m ^ 2 *
         (√(δ l) ^ 2 + √(δ m) ^ 2) * (starRingEnd ℂ (b l) * b m).re ≤
@@ -732,7 +732,7 @@ theorem hilbert_weighted (S : Finset ℝ) (δ : ℝ → ℝ) (hδ : ∀ y ∈ S,
         · rw [ite_eq_right h, ite_eq_right (fun h' => h (Subtype.ext h'))]; field_simp
       rw [hkq, hsq, hsq]
       have hpos : 0 ≤ √(δ l) * √(δ m) * qq l m * (δ l + δ m) := by
-        have := hδ l l.2; have := hδ m m.2; have := qq_nonneg l m; positivity
+        have := hδ l l.property; have := hδ m m.property; have := qq_nonneg l m; positivity
       calc √(δ l) * √(δ m) * qq l m * (δ l + δ m) * (starRingEnd ℂ (b l) * b m).re
           ≤ √(δ l) * √(δ m) * qq l m * (δ l + δ m) * (t l * t m) :=
             mul_le_mul_of_nonneg_left hre hpos
@@ -747,7 +747,7 @@ theorem hilbert_weighted (S : Finset ℝ) (δ : ℝ → ℝ) (hδ : ∀ y ∈ S,
             refine sum_congr rfl fun l _ => ?_
             rw [← sum_coe_sort S]
             refine sum_congr rfl fun m _ => ?_
-            simp [extS, l.2, m.2, t]
+            simp [extS, l.property, m.property, t]
           rw [e1]
           simp only [Uform, add_mul, sum_add_distrib]
           have e2 : ∑ l ∈ S, ∑ m ∈ S, δ l * √(δ l) * √(δ m) * extS S t l * extS S t m * qq l m =
@@ -770,7 +770,7 @@ theorem hilbert_weighted (S : Finset ℝ) (δ : ℝ → ℝ) (hδ : ∀ y ∈ S,
 theorem sum_hk_sq (S : Finset ℝ) (l : S) (f : ℝ → ℝ) :
     ∑ n : S, f n * hk (fun i : S => (i : ℝ)) n l ^ 2 = ∑ k ∈ S.erase l, f k / (k - l) ^ 2 := by
   have e1 : ∑ k ∈ S.erase l, f k / (k - l) ^ 2 = ∑ k ∈ S, f k * qq k l := by
-    rw [← sum_erase_add _ _ l.2]
+    rw [← sum_erase_add _ _ l.property]
     have hz : f l * qq (l : ℝ) l = 0 := by simp [qq]
     rw [hz, add_zero]
     refine sum_congr rfl fun k hk => ?_
@@ -803,7 +803,7 @@ theorem hilbert_uniform (S : Finset ℝ) {δ₀ : ℝ} (hδ₀ : 0 < δ₀)
     have h1 := sum_hk_sq S l (fun _ => 1)
     simp only [one_mul] at h1
     rw [h1]
-    have hsp := Shan.spacing_two S l.2 (fun _ => δ₀) (fun _ _ => hδ₀) hsep
+    have hsp := Shan.spacing_two S l.property (fun _ => δ₀) (fun _ _ => hδ₀) hsep
     have : ∑ k ∈ S.erase l, δ₀ / (k - l) ^ 2 = δ₀ * ∑ k ∈ S.erase l, 1 / (k - l) ^ 2 := by
       rw [mul_sum]; refine sum_congr rfl fun k _ => by ring
     rw [this] at hsp

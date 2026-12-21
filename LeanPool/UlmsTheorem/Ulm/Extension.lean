@@ -374,7 +374,7 @@ theorem relativeUlmQuotient_nontrivial_iff_proper
   · intro hroom
     rw [Submodule.Quotient.nontrivial_iff] at hroom
     obtain ⟨v, _, hv⟩ :=
-      IsConcreteLE.exists_of_lt (lt_top_iff_ne_top.mpr hroom)
+      exists_mem_notMem_of_lt (lt_top_iff_ne_top.mpr hroom)
     have hv' : (v : G) ∉
         pSocleAt p α ⊓ (S ⊔ ulmSubgroup p (Order.succ α)) := by
       exact hv
@@ -835,7 +835,7 @@ lemma dvd_of_zsmul_mem_of_not_mem
     rw [addOrderOf_dvd_iff_nsmul_eq_zero]
     simpa using hpq
   have horder_eq : addOrderOf qg = p := by
-    rw [Nat.dvd_prime hp.1] at horder_dvd
+    rw [Nat.dvd_prime hp.out] at horder_dvd
     rcases horder_dvd with horder_one | horder_eq
     · exfalso
       apply hq_ne

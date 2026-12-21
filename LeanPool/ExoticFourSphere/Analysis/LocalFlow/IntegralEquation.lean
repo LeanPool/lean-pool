@@ -31,7 +31,7 @@ abbrev InitialData (E K : Type u) := K × ℝ × E
 abbrev TimedData (E K : Type u) := InitialData E K × ℝ
 
 /-- Time curve defined by `⟨fun t => (t : ℝ), continuous_subtype_val⟩`. -/
-def timeCurve : Curve ℝ := ⟨fun t => (t : ℝ), continuous_subtype_val⟩
+def timeCurve : Curve ℝ := ⟨fun t => (t : ℝ), continuous_subtypeVal⟩
 
 namespace IntegralEquation
 

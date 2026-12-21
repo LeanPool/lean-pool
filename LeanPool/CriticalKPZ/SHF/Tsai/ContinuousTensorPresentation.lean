@@ -46,7 +46,7 @@ theorem exists_sum_continuousTensorTest_of_mem_span {f : C(Plane × Plane, ℝ)}
     apply Finset.sum_congr rfl
     intro i _
     ext p
-    simp only [continuousTensorTest, ContinuousMap.coe_mk, ContinuousMap.smul_apply, smul_eq_mul]
+    simp only [continuousTensorTest, ContinuousMap.coe_mk, smul_apply, smul_eq_mul]
     ring
 
 /-- Compact-window approximation by explicit finite sums of continuous endpoint tests. -/
@@ -56,7 +56,7 @@ theorem exists_continuousTensorSum_approx (f : C(Plane × Plane, ℝ))
       ∀ p ∈ K, |(∑ b, g b p.1 * g' b p.2) - f p| < ε := by
   obtain ⟨a, ha, happrox⟩ := exists_continuousTensorSpan_approx f hK hε
   obtain ⟨r, g, g', rfl⟩ := exists_sum_continuousTensorTest_of_mem_span ha
-  exact ⟨r, g, g', by simpa only [ContinuousMap.sum_apply, continuousTensorTest,
+  exact ⟨r, g, g', by simpa only [sum_apply, continuousTensorTest,
     ContinuousMap.coe_mk] using happrox⟩
 
 end Critical2DKPZ.SHF.Tsai

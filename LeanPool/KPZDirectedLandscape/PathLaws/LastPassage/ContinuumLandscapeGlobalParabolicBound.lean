@@ -53,7 +53,7 @@ private theorem dyadic_box_excursion_bound {Ω : Type*} [MeasurableSpace Ω]
   have hpow : ((Real.log b) ^ ((2 : ℝ) / 3)) ^ ((3 : ℝ) / 2) = Real.log b := by
     rw [← Real.rpow_mul hlpos.le, show (2 : ℝ) / 3 * (3 / 2) = 1 by norm_num, Real.rpow_one]
   have hpoly : b ^ (12 : ℕ) = Real.exp (12 * Real.log b) := by
-    rw [show (12 : ℝ) = ((12 : ℕ) : ℝ) by norm_num, Real.exp_nat_mul, Real.exp_log hbpos]
+    rw [show (12 : ℝ) = ((12 : ℕ) : ℝ) by norm_num, Real.exp_natCast_mul, Real.exp_log hbpos]
   have hgeom : Real.exp (-Real.log b) = ((1 : ℝ) / 2) ^ (n + 1) := by
     rw [Real.exp_neg, Real.exp_log hbpos]
     change ((2 : ℝ) ^ (n + 1))⁻¹ = _
@@ -268,34 +268,34 @@ private theorem boxLogFactor_pos : 0 < boxLogFactor := by
   positivity
 
 -- Both time coordinates lie in the box, so the duration is at most twice its radius.
-private theorem box_duration_log_nonneg (p : X) (b : ℝ) (hb : 0 ≤ b) (hbox : ‖p.1‖ ≤ b) :
-    0 ≤ Real.log (4 * b / (p.1 3 - p.1 2)) := by
-  have ht (i : Fin 4) : |p.1 i| ≤ b := by
+private theorem box_duration_log_nonneg (p : X) (b : ℝ) (hb : 0 ≤ b) (hbox : ‖p.val‖ ≤ b) :
+    0 ≤ Real.log (4 * b / (p.val 3 - p.val 2)) := by
+  have ht (i : Fin 4) : |p.val i| ≤ b := by
     rw [← Real.norm_eq_abs]
-    exact (norm_le_pi_norm p.1 i).trans hbox
+    exact (norm_le_pi_norm p.val i).trans hbox
   apply Real.log_nonneg
-  apply (le_div_iff₀ (sub_pos.mpr p.2)).2
-  linarith only [ht 2, ht 3, neg_abs_le (p.1 2), le_abs_self (p.1 3), hb]
+  apply (le_div_iff₀ (sub_pos.mpr p.property)).2
+  linarith only [ht 2, ht 3, neg_abs_le (p.val 2), le_abs_self (p.val 3), hb]
 
 -- Compare the two box logarithms to the Euclidean logarithms in the global estimate.
-private theorem box_log_weight_le (p : X) (b : ℝ) (hb : 2 ≤ b) (hbox : ‖p.1‖ ≤ b)
-    (hupper : b ≤ 2 * max 2 ‖p.1‖) :
-    let d := p.1 3 - p.1 2
-    let N := 2 + Real.sqrt (∑ j, (p.1 j)^2)
+private theorem box_log_weight_le (p : X) (b : ℝ) (hb : 2 ≤ b) (hbox : ‖p.val‖ ≤ b)
+    (hupper : b ≤ 2 * max 2 ‖p.val‖) :
+    let d := p.val 3 - p.val 2
+    let N := 2 + Real.sqrt (∑ j, (p.val j)^2)
     (Real.log b) ^ ((2 : ℝ) / 3) * (Real.log (4 * b / d)) ^ ((4 : ℝ) / 3) ≤
       boxLogFactor * (Real.log (2 * N / d)) ^ ((4 : ℝ) / 3) *
         (Real.log N) ^ ((2 : ℝ) / 3) := by
-  let d := p.1 3 - p.1 2
-  let N := 2 + Real.sqrt (∑ j, (p.1 j)^2)
+  let d := p.val 3 - p.val 2
+  let N := 2 + Real.sqrt (∑ j, (p.val j)^2)
   change (Real.log b) ^ ((2 : ℝ) / 3) * (Real.log (4 * b / d)) ^ ((4 : ℝ) / 3) ≤ _
-  have hd : 0 < d := sub_pos.mpr p.2
+  have hd : 0 < d := sub_pos.mpr p.property
   have hN : 2 ≤ N := le_add_of_nonneg_right (Real.sqrt_nonneg _)
   have hNpos : 0 < N := lt_of_lt_of_le (by norm_num) hN
   have hbpos : 0 < b := lt_of_lt_of_le (by norm_num) hb
   have hbN : b ≤ 2 * N := by
     apply hupper.trans
     apply mul_le_mul_of_nonneg_left _ (by norm_num)
-    exact max_le hN ((sup_norm_le_euclidean p.1).trans (by dsimp [N]; linarith))
+    exact max_le hN ((sup_norm_le_euclidean p.val).trans (by dsimp [N]; linarith))
   have hlogBox := box_duration_log_nonneg p b hbpos.le hbox
   have hlogN : 0 ≤ Real.log N := Real.log_nonneg (by linarith only [hN])
   have hlogb : Real.log b ≤ 2 * Real.log N := by
@@ -305,7 +305,7 @@ private theorem box_log_weight_le (p : X) (b : ℝ) (hb : 2 ≤ b) (hbox : ‖p.
       _ ≤ _ := by linarith only [Real.log_le_log (by norm_num : (0 : ℝ) < 2) hN]
   -- The positive lower bound absorbs the fixed additive log 4.
   have hlow : Real.log (Real.sqrt 2) ≤ Real.log (2 * N / d) :=
-    continuum_landscape_euclidean_log_lower_bound p.1 p.2
+    continuum_landscape_euclidean_log_lower_bound p.val p.property
   have hsqrt : 1 < Real.sqrt 2 := by
     rw [← Real.sqrt_one]
     exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
@@ -346,16 +346,16 @@ theorem continuum_landscape_global_parabolic_bound (A a : ℝ) (hA : 0 < A) (ha 
         (∀ b : ℝ, 2 ≤ b → ∃ H : Ω → ℝ, Measurable H ∧ (∀ ω, 0 ≤ H ω) ∧
           (∀ m : ℝ, 0 < m → μ.real {ω | m < H ω} ≤
             A * b^12 * Real.exp (-a * m ^ ((3 : ℝ) / 2))) ∧
-          (∀ᵐ ω ∂μ, ∀ p : X, ‖p.1‖ ≤ b →
-            let d := p.1 3 - p.1 2
-            |g ω p + (p.1 0 - p.1 1)^2 / d| ≤
+          (∀ᵐ ω ∂μ, ∀ p : X, ‖p.val‖ ≤ b →
+            let d := p.val 3 - p.val 2
+            |g ω p + (p.val 0 - p.val 1)^2 / d| ≤
               H ω * d ^ ((1 : ℝ) / 3) * (Real.log (4 * b / d)) ^ ((4 : ℝ) / 3))) →
         ∃ C : Ω → ℝ, Measurable C ∧ (∀ ω, 0 ≤ C ω) ∧
           (∀ m : ℝ, 0 < m → μ.real {ω | m < C ω} ≤ c * Real.exp (-δ * m ^ ((3 : ℝ) / 2))) ∧
           ∀ᵐ ω ∂μ, ∀ p : X,
-            let d := p.1 3 - p.1 2
-            let N := 2 + Real.sqrt (∑ j, (p.1 j)^2)
-            |g ω p + (p.1 0 - p.1 1)^2 / d| ≤
+            let d := p.val 3 - p.val 2
+            let N := 2 + Real.sqrt (∑ j, (p.val j)^2)
+            |g ω p + (p.val 0 - p.val 1)^2 / d| ≤
               C ω * d ^ ((1 : ℝ) / 3) * (Real.log (2 * N / d)) ^ ((4 : ℝ) / 3) *
                 (Real.log N) ^ ((2 : ℝ) / 3) := by
   obtain ⟨c, δ, hc, hδ, hconstant⟩ := dyadic_box_random_constant A a hA.le ha
@@ -382,15 +382,15 @@ theorem continuum_landscape_global_parabolic_bound (A a : ℝ) (hA : 0 < A) (ha 
   · -- Intersect the box events once, before choosing any space-time point.
     filter_upwards [ae_all_iff.mpr hHbox, hBbox] with ω hω hBω
     intro p
-    obtain ⟨n, hn, hnupper⟩ := exists_dyadicRadius ‖p.1‖
+    obtain ⟨n, hn, hnupper⟩ := exists_dyadicRadius ‖p.val‖
     let b := dyadicRadius n
-    let d := p.1 3 - p.1 2
-    let N := 2 + Real.sqrt (∑ j, (p.1 j)^2)
+    let d := p.val 3 - p.val 2
+    let N := 2 + Real.sqrt (∑ j, (p.val j)^2)
     have hb : 2 ≤ b := two_le_dyadicRadius n
     have hweight := box_log_weight_le p b hb hn hnupper
-    have hd : 0 < d := sub_pos.mpr p.2
+    have hd : 0 < d := sub_pos.mpr p.property
     have hlog := box_duration_log_nonneg p b (by linarith only [hb]) hn
-    change |g ω p + (p.1 0 - p.1 1)^2 / d| ≤ _
+    change |g ω p + (p.val 0 - p.val 1)^2 / d| ≤ _
     calc
       _ ≤ H n ω * d ^ ((1 : ℝ) / 3) * (Real.log (4 * b / d)) ^ ((4 : ℝ) / 3) :=
         hω n p hn
@@ -412,9 +412,9 @@ most linear on each bounded time band, and the negative parabola dominates. -/
 theorem continuum_landscape_global_parabolic_bound_distant_seam
     (g : C(X, ℝ)) (C : ℝ) (hC : 0 ≤ C)
     (hg : ∀ p : X,
-      let d := p.1 3 - p.1 2
-      let N := 2 + Real.sqrt (∑ j, (p.1 j)^2)
-      |g p + (p.1 0 - p.1 1)^2 / d| ≤
+      let d := p.val 3 - p.val 2
+      let N := 2 + Real.sqrt (∑ j, (p.val j)^2)
+      |g p + (p.val 0 - p.val 1)^2 / d| ≤
         C * d ^ ((1 : ℝ) / 3) * (Real.log (2 * N / d)) ^ ((4 : ℝ) / 3) *
           (Real.log N) ^ ((2 : ℝ) / 3)) :
     ∀ R a b A : ℝ, ∃ Z : ℝ, ∀ x z t u : ℝ,
@@ -467,18 +467,18 @@ theorem continuum_landscape_global_parabolic_bound_distant_seam
   have hpar : (|z| - R)^2 / D ≤ (x - z)^2 / (u - t) :=
     (div_le_div_of_nonneg_right hsq hD.le).trans
       (div_le_div_of_nonneg_left (sq_nonneg _) (sub_pos.mpr htu) hdD)
-  have hsingle (p : X) (htime : p.1 3 - p.1 2 = u - t) (hn : ‖p.1‖ ≤ M + |z|)
-      (hp : (|z| - R)^2 / D ≤ (p.1 0 - p.1 1)^2 / (p.1 3 - p.1 2)) : g p ≤ A := by
-    let d := p.1 3 - p.1 2
-    let N := 2 + Real.sqrt (∑ j, (p.1 j)^2)
-    have hd : 0 < d := sub_pos.mpr p.2
-    have hN : 1 ≤ N := by dsimp [N]; linarith [Real.sqrt_nonneg (∑ j, (p.1 j)^2)]
+  have hsingle (p : X) (htime : p.val 3 - p.val 2 = u - t) (hn : ‖p.val‖ ≤ M + |z|)
+      (hp : (|z| - R)^2 / D ≤ (p.val 0 - p.val 1)^2 / (p.val 3 - p.val 2)) : g p ≤ A := by
+    let d := p.val 3 - p.val 2
+    let N := 2 + Real.sqrt (∑ j, (p.val j)^2)
+    have hd : 0 < d := sub_pos.mpr p.property
+    have hN : 1 ≤ N := by dsimp [N]; linarith [Real.sqrt_nonneg (∑ j, (p.val j)^2)]
     have hdN : d ≤ 2 * N := by
       have hs : Real.sqrt 2 ≤ 2 := (Real.sqrt_le_left (by norm_num)).2 (by norm_num)
       calc
-        _ ≤ Real.sqrt 2 * Real.sqrt (∑ j, (p.1 j)^2) :=
-          continuum_landscape_duration_euclidean_bound p.1
-        _ ≤ 2 * Real.sqrt (∑ j, (p.1 j)^2) :=
+        _ ≤ Real.sqrt 2 * Real.sqrt (∑ j, (p.val j)^2) :=
+          continuum_landscape_duration_euclidean_bound p.val
+        _ ≤ 2 * Real.sqrt (∑ j, (p.val j)^2) :=
           mul_le_mul_of_nonneg_right hs (Real.sqrt_nonneg _)
         _ ≤ _ := by dsimp [N]; linarith
     -- The accepted logarithmic bound reduces the error to powers of size and duration.
@@ -487,7 +487,7 @@ theorem continuum_landscape_global_parabolic_bound_distant_seam
         _ ≤ N := Real.rpow_le_self_of_one_le hN (by norm_num)
         _ ≤ 2 + 2 * (M + |z|) := by
           dsimp [N]
-          linarith only [continuum_landscape_euclidean_norm_le p.1, hn]
+          linarith only [continuum_landscape_euclidean_norm_le p.val, hn]
         _ ≤ _ := by nlinarith only [mul_nonneg hM (abs_nonneg z)]
     have hdlin : d ^ ((1 : ℝ) / 6) ≤ D ^ ((1 : ℝ) / 6) :=
       Real.rpow_le_rpow hd.le (htime.trans_le hdD) (by norm_num)
@@ -505,7 +505,7 @@ theorem continuum_landscape_global_parabolic_bound_distant_seam
         mul_le_mul_of_nonneg_left hmul (mul_nonneg hC hE)
       _ = _ := by dsimp [K]; ring
     -- The same threshold makes the upper bound at most A in either order.
-    have hcenter : g p + (p.1 0 - p.1 1)^2 / d ≤ K * (1 + |z|) :=
+    have hcenter : g p + (p.val 0 - p.val 1)^2 / d ≤ K * (1 + |z|) :=
       ((le_abs_self _).trans (hg p)).trans hlin
     exact le_trans (by linarith only [hcenter, hp]) (hZ |z| hzZ)
   constructor

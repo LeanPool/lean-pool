@@ -41,8 +41,8 @@ lemma intervalIntegrable_saw_mul_ee (α c : ℝ) :
   · exact Filter.Eventually.of_forall fun t => by simp [norm_saw, norm_ee]
 
 lemma sawCoeff_eq_fourierCoeffOn (α : ℝ) (k : ℤ) :
-    sawCoeff α k = fourierCoeffOn zero_lt_one (saw α) k := by
-  rw [fourierCoeffOn_eq_integral, show (1 : ℝ) / (1 - 0) = 1 by norm_num, one_smul]
+    sawCoeff α k = AddCircle.fourierCoeffOn zero_lt_one (saw α) k := by
+  rw [AddCircle.fourierCoeffOn_eq_integral, show (1 : ℝ) / (1 - 0) = 1 by norm_num, one_smul]
   unfold sawCoeff
   refine intervalIntegral.integral_congr fun x _ => ?_
   simp only [smul_eq_mul]
@@ -57,7 +57,7 @@ lemma hasSum_sq_sawCoeff (α : ℝ) : HasSum (fun k : ℤ => ‖sawCoeff α k‖
   have hL2 : MemLp (saw α) 2 (volume.restrict (Set.Ioc 0 1)) :=
     MemLp.of_bound (measurable_saw α).aestronglyMeasurable 1
       (ae_of_all _ fun t => (norm_saw α t).le)
-  have h := hasSum_sq_fourierCoeffOn zero_lt_one hL2
+  have h := AddCircle.hasSum_sq_fourierCoeffOn zero_lt_one hL2
   simp_rw [← sawCoeff_eq_fourierCoeffOn] at h
   convert h using 1
   simp [norm_saw]

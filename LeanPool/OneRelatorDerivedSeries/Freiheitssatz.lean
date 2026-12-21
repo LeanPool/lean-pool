@@ -290,7 +290,7 @@ def liftListToSub {P : S → Prop} :
 
 omit [DecidableEq S] in
 lemma liftListToSub_map {P : S → Prop} (L : List (S × Bool)) (hP : ∀ p ∈ L, P p.1) :
-    (liftListToSub L hP).map (fun p => (p.1.1, p.2)) = L := by
+    (liftListToSub L hP).map (fun p => (p.1.val, p.2)) = L := by
   induction L with
   | nil => rfl
   | cons hd rest ih =>
@@ -313,10 +313,10 @@ lemma liftListToSub_reduced {P : S → Prop} {L : List (S × Bool)} (hP : ∀ p 
     FreeGroup.reduce (liftListToSub L hP) = liftListToSub L hP := by
   rw [reduced_iff_no_adj] at hred ⊢
   intro L₁ L₂ s b heq
-  have hm := congrArg (List.map (fun p : {s : S // P s} × Bool => (p.1.1, p.2))) heq
+  have hm := congrArg (List.map (fun p : {s : S // P s} × Bool => (p.1.val, p.2))) heq
   rw [liftListToSub_map] at hm
   simp only [List.map_append, List.map_cons] at hm
-  exact hred _ _ s.1 b hm
+  exact hred _ _ s.val b hm
 
 lemma liftListToSub_cyclicallyReduced {P : S → Prop} {L : List (S × Bool)} (hP : ∀ p ∈ L, P p.1)
     (hred : FreeGroup.reduce L = L)
@@ -324,18 +324,18 @@ lemma liftListToSub_cyclicallyReduced {P : S → Prop} {L : List (S × Bool)} (h
     IsCyclicallyReduced (FreeGroup.mk (liftListToSub L hP)) := by
   intro s b m heq
   rw [FreeGroup.toWord_mk, liftListToSub_reduced hP hred] at heq
-  have hm := congrArg (List.map (fun p : {s : S // P s} × Bool => (p.1.1, p.2))) heq
+  have hm := congrArg (List.map (fun p : {s : S // P s} × Bool => (p.1.val, p.2))) heq
   rw [liftListToSub_map] at hm
   simp only [List.map_cons, List.map_append, List.map_nil] at hm
-  exact hcr s.1 b (m.map (fun p => (p.1.1, p.2))) (by rw [FreeGroup.toWord_mk, hred]; exact hm)
+  exact hcr s.val b (m.map (fun p => (p.1.val, p.2))) (by rw [FreeGroup.toWord_mk, hred]; exact hm)
 
 omit [DecidableEq S] in
 lemma mem_liftListToSub_iff {P : S → Prop} {L : List (S × Bool)} (hP : ∀ p ∈ L, P p.1)
     {s : {s : S // P s}} {b : Bool} :
-    (s, b) ∈ liftListToSub L hP ↔ (s.1, b) ∈ L := by
+    (s, b) ∈ liftListToSub L hP ↔ (s.val, b) ∈ L := by
   constructor
   · intro h
-    have := List.mem_map_of_mem (f := fun p : {s : S // P s} × Bool => (p.1.1, p.2)) h
+    have := List.mem_map_of_mem (f := fun p : {s : S // P s} × Bool => (p.1.val, p.2)) h
     rwa [liftListToSub_map] at this
   · intro h
     rw [← liftListToSub_map L hP, List.mem_map] at h
@@ -471,7 +471,7 @@ lemma reduced_all_eq_neg {x : S} {L : List (S × Bool)}
 
 /-- Schreier embedding `F({s ≠ x} × ℤ) →* F(S)` sending `(s, i) ↦ x^i s x^(-i)`. -/
 def schreierEmbed (x : S) : FreeGroup ({s : S // s ≠ x} × ℤ) →* FreeGroup S :=
-  FreeGroup.lift (fun p => FreeGroup.of x ^ p.2 * FreeGroup.of p.1.1 * FreeGroup.of x ^ (-p.2))
+  FreeGroup.lift (fun p => FreeGroup.of x ^ p.2 * FreeGroup.of p.1.val * FreeGroup.of x ^ (-p.2))
 
 /-- Rewrite a word `L` over `S` starting at `x`-exponent `k` into a word over `{s ≠ x} × ℤ`. -/
 def rewriteList (x : S) : ℤ → List (S × Bool) → List (({s : S // s ≠ x} × ℤ) × Bool)
@@ -582,7 +582,7 @@ lemma mem_rewriteList_of_mem {x s : S} (hs : s ≠ x) {b : Bool} {k : ℤ} {L : 
         exact ⟨j, List.mem_cons_of_mem _ hj⟩
 
 lemma mem_of_mem_rewriteList {x : S} {p : ({s : S // s ≠ x} × ℤ) × Bool} {k : ℤ}
-    {L : List (S × Bool)} (hmem : p ∈ rewriteList x k L) : (p.1.1.1, p.2) ∈ L := by
+    {L : List (S × Bool)} (hmem : p ∈ rewriteList x k L) : (p.1.1.val, p.2) ∈ L := by
   induction L generalizing k with
   | nil => simp [rewriteList] at hmem
   | cons hd rest ih =>
@@ -610,7 +610,7 @@ lemma rewriteList_eq_nil_iff {x : S} {k : ℤ} {L : List (S × Bool)} :
 lemma rewriteList_eq_cons {x : S} {k : ℤ} {L : List (S × Bool)}
     {s : {s : S // s ≠ x}} {j : ℤ} {b : Bool} {M' : List (({s : S // s ≠ x} × ℤ) × Bool)}
     (h : rewriteList x k L = ((s, j), b) :: M') :
-    ∃ X L', L = X ++ (s.1, b) :: L' ∧ (∀ p ∈ X, p.1 = x) ∧
+    ∃ X L', L = X ++ (s.val, b) :: L' ∧ (∀ p ∈ X, p.1 = x) ∧
       k + listExpSum x X = j ∧ rewriteList x j L' = M' := by
   induction L generalizing k with
   | nil => simp [rewriteList] at h
@@ -648,13 +648,13 @@ lemma rewriteList_eq_append {x : S} {k : ℤ} {L : List (S × Bool)}
     simp only [List.cons_append] at h
     obtain ⟨X, L', hL, hX, hsum, hM⟩ := rewriteList_eq_cons h
     obtain ⟨L₁', L₂, hL', hM₁', hM₂⟩ := ih hM
-    refine ⟨X ++ (s.1, b) :: L₁', L₂, ?_, ?_, ?_⟩
+    refine ⟨X ++ (s.val, b) :: L₁', L₂, ?_, ?_, ?_⟩
     · rw [hL, hL']; simp [List.append_assoc]
     · rw [rewriteList_append, rewriteList_eq_nil_iff.2 hX, List.nil_append, hsum]
-      simp only [rewriteList, s.2, ↓reduceDIte, hM₁']
-    · have hexp : listExpSum x (X ++ (s.1, b) :: L₁') = listExpSum x X + listExpSum x L₁' := by
+      simp only [rewriteList, s.property, ↓reduceDIte, hM₁']
+    · have hexp : listExpSum x (X ++ (s.val, b) :: L₁') = listExpSum x X + listExpSum x L₁' := by
         rw [listExpSum_append]
-        simp [listExpSum, s.2]
+        simp [listExpSum, s.property]
       rw [hexp, ← add_assoc, hsum]
       exact hM₂
 
@@ -668,15 +668,15 @@ lemma rewriteList_reduced {x : S} {k : ℤ} {L : List (S × Bool)}
   obtain ⟨X₁, L₂', hL₂, _, hsum₁, hM₂'⟩ := rewriteList_eq_cons hM₂
   obtain ⟨X₂, L₃, hL₂', hX₂, hsum₂, _⟩ := rewriteList_eq_cons hM₂'
   have hsumX₂ : listExpSum x X₂ = 0 := by linarith
-  have hL_full : L = (L₁ ++ X₁ ++ [(s.1, b)]) ++ X₂ ++ ((s.1, !b) :: L₃) := by
+  have hL_full : L = (L₁ ++ X₁ ++ [(s.val, b)]) ++ X₂ ++ ((s.val, !b) :: L₃) := by
     rw [hL, hL₂, hL₂']; simp [List.append_assoc]
   have hX₂_red : FreeGroup.reduce X₂ = X₂ := reduced_sublist_mid (hL_full ▸ hred)
   have hX₂_nil : X₂ = [] := reduced_all_eq_nil_of_expSum_zero hX₂_red hX₂ hsumX₂
   subst hX₂_nil
   rw [List.append_nil] at hL_full
-  have hbad : L = (L₁ ++ X₁) ++ (s.1, b) :: (s.1, !b) :: L₃ := by
+  have hbad : L = (L₁ ++ X₁) ++ (s.val, b) :: (s.val, !b) :: L₃ := by
     simpa [List.append_assoc] using hL_full
-  exact (reduced_iff_no_adj L).1 hred (L₁ ++ X₁) L₃ s.1 b hbad
+  exact (reduced_iff_no_adj L).1 hred (L₁ ++ X₁) L₃ s.val b hbad
 
 lemma rewriteList_cyclicallyReduced {x : S} {r : FreeGroup S}
     (hcr : IsCyclicallyReduced r) (hsum : expSumInt x r = 0) :
@@ -692,43 +692,43 @@ lemma rewriteList_cyclicallyReduced {x : S} {r : FreeGroup S}
   obtain ⟨Lmid, L₂, hL', _, hMlast⟩ := rewriteList_eq_append hM'
   obtain ⟨X₂, X₃, hL₂, _, hj₂, hX₃nil⟩ := rewriteList_eq_cons hMlast
   have hX₃ : ∀ q ∈ X₃, q.1 = x := rewriteList_eq_nil_iff.1 hX₃nil
-  have hL_split : r.toWord = X₁ ++ [(s.1, b)] ++ Lmid ++ X₂ ++ [(s.1, !b)] ++ X₃ := by
+  have hL_split : r.toWord = X₁ ++ [(s.val, b)] ++ Lmid ++ X₂ ++ [(s.val, !b)] ++ X₃ := by
     rw [hL, hL', hL₂]; simp [List.append_assoc]
   have hsumX₁ : listExpSum x X₁ = j := by linarith
   have hsumX₃ : listExpSum x X₃ = -j := by
     have htot := congrArg (listExpSum x) hL_split
     rw [hsumL] at htot
-    simp only [listExpSum_append, listExpSum, s.2, ↓reduceIte, zero_add] at htot
+    simp only [listExpSum_append, listExpSum, s.property, ↓reduceIte, zero_add] at htot
     have hmid_eq : j + listExpSum x Lmid + listExpSum x X₂ = j := by linarith
     linarith
   have hX₁_red : FreeGroup.reduce X₁ = X₁ := by
-    have hred' : FreeGroup.reduce ([] ++ X₁ ++ ([(s.1, b)] ++ Lmid ++ X₂ ++ [(s.1, !b)] ++ X₃)) =
-        [] ++ X₁ ++ ([(s.1, b)] ++ Lmid ++ X₂ ++ [(s.1, !b)] ++ X₃) := by
-      have heq' : [] ++ X₁ ++ ([(s.1, b)] ++ Lmid ++ X₂ ++ [(s.1, !b)] ++ X₃) = r.toWord := by
+    have hred' : FreeGroup.reduce ([] ++ X₁ ++ ([(s.val, b)] ++ Lmid ++ X₂ ++ [(s.val, !b)] ++ X₃)) =
+        [] ++ X₁ ++ ([(s.val, b)] ++ Lmid ++ X₂ ++ [(s.val, !b)] ++ X₃) := by
+      have heq' : [] ++ X₁ ++ ([(s.val, b)] ++ Lmid ++ X₂ ++ [(s.val, !b)] ++ X₃) = r.toWord := by
         rw [hL_split]; simp [List.append_assoc]
       rw [heq']; exact hredL
     exact reduced_sublist_mid hred'
   have hX₃_red : FreeGroup.reduce X₃ = X₃ := by
-    have hred' : FreeGroup.reduce ((X₁ ++ [(s.1, b)] ++ Lmid ++ X₂ ++ [(s.1, !b)]) ++ X₃ ++ []) =
-        (X₁ ++ [(s.1, b)] ++ Lmid ++ X₂ ++ [(s.1, !b)]) ++ X₃ ++ [] := by
-      have heq' : (X₁ ++ [(s.1, b)] ++ Lmid ++ X₂ ++ [(s.1, !b)]) ++ X₃ ++ [] = r.toWord := by
+    have hred' : FreeGroup.reduce ((X₁ ++ [(s.val, b)] ++ Lmid ++ X₂ ++ [(s.val, !b)]) ++ X₃ ++ []) =
+        (X₁ ++ [(s.val, b)] ++ Lmid ++ X₂ ++ [(s.val, !b)]) ++ X₃ ++ [] := by
+      have heq' : (X₁ ++ [(s.val, b)] ++ Lmid ++ X₂ ++ [(s.val, !b)]) ++ X₃ ++ [] = r.toWord := by
         rw [hL_split]; simp [List.append_assoc]
       rw [heq']; exact hredL
     exact reduced_sublist_mid hred'
   rcases lt_trichotomy j 0 with hj_neg | rfl | hj_pos
   · obtain ⟨rest₁, hX₁_hd⟩ := (reduced_all_eq_neg hX₁_red hX₁ (by linarith)).1
     obtain ⟨init₃, hX₃_last⟩ := (reduced_all_eq_pos hX₃_red hX₃ (by linarith)).2
-    apply hcr x false (rest₁ ++ [(s.1, b)] ++ Lmid ++ X₂ ++ [(s.1, !b)] ++ init₃)
+    apply hcr x false (rest₁ ++ [(s.val, b)] ++ Lmid ++ X₂ ++ [(s.val, !b)] ++ init₃)
     rw [hL_split, hX₁_hd, hX₃_last]
     simp [List.append_assoc]
   · have h1 : X₁ = [] := reduced_all_eq_nil_of_expSum_zero hX₁_red hX₁ (by linarith)
     have h3 : X₃ = [] := reduced_all_eq_nil_of_expSum_zero hX₃_red hX₃ (by linarith)
-    apply hcr s.1 b (Lmid ++ X₂)
+    apply hcr s.val b (Lmid ++ X₂)
     rw [hL_split, h1, h3]
     simp [List.append_assoc]
   · obtain ⟨rest₁, hX₁_hd⟩ := (reduced_all_eq_pos hX₁_red hX₁ (by linarith)).1
     obtain ⟨init₃, hX₃_last⟩ := (reduced_all_eq_neg hX₃_red hX₃ (by linarith)).2
-    apply hcr x true (rest₁ ++ [(s.1, b)] ++ Lmid ++ X₂ ++ [(s.1, !b)] ++ init₃)
+    apply hcr x true (rest₁ ++ [(s.val, b)] ++ Lmid ++ X₂ ++ [(s.val, !b)] ++ init₃)
     rw [hL_split, hX₁_hd, hX₃_last]
     simp [List.append_assoc]
 
@@ -748,21 +748,21 @@ lemma no_mem_of_rewriteList_all_zero {x : S} :
     subst hj
     obtain ⟨X, L', hL, hX, hsumX, hM'⟩ := rewriteList_eq_cons hM
     have hX_red : FreeGroup.reduce X = X :=
-      reduced_sublist_mid (A := []) (B := X) (C := (s.1, b) :: L') (by simpa [← hL] using hred)
+      reduced_sublist_mid (A := []) (B := X) (C := (s.val, b) :: L') (by simpa [← hL] using hred)
     have hX_nil : X = [] := reduced_all_eq_nil_of_expSum_zero hX_red hX (by linarith)
     subst hX_nil
     simp only [List.nil_append] at hL
     subst hL
     have hL'_red : FreeGroup.reduce L' = L' :=
-      reduced_sublist_mid (A := [(s.1, b)]) (B := L') (C := []) (by simpa using hred)
+      reduced_sublist_mid (A := [(s.val, b)]) (B := L') (C := []) (by simpa using hred)
     have hL'_sum : listExpSum x L' = 0 := by
-      simp only [listExpSum, s.2, ↓reduceIte, zero_add] at hsum
+      simp only [listExpSum, s.property, ↓reduceIte, zero_add] at hsum
       exact hsum
     have hrest := no_mem_of_rewriteList_all_zero M' L' hL'_red hL'_sum hM'
       (fun q hq => hall0 q (by simp [hq]))
     intro p hp
     rcases List.mem_cons.1 hp with rfl | hp'
-    · exact s.2
+    · exact s.property
     · exact hrest p hp'
 
 /-- In Subcase B (`exp_t(r) = 0`, `r` cyclically reduced, involving `t` and some non-`t` letter),
@@ -798,35 +798,35 @@ lemma exists_distinct_indices_of_subcaseB {t : S} {r : FreeGroup S}
       have hsumX₃ : listExpSum t X₃ = -m := by
         have htot := congrArg (listExpSum t) (hL2.trans (by rw [hLtail]))
         rw [hsumL] at htot
-        simp only [listExpSum_append, listExpSum, s₂.2, ↓reduceIte, zero_add] at htot
+        simp only [listExpSum_append, listExpSum, s₂.property, ↓reduceIte, zero_add] at htot
         linarith
       have hX₁_red : FreeGroup.reduce X₁ = X₁ := by
-        have hred' : FreeGroup.reduce ([] ++ X₁ ++ ((s₁.1, b₁) :: L')) =
-            [] ++ X₁ ++ ((s₁.1, b₁) :: L') := by
-          have heq' : [] ++ X₁ ++ ((s₁.1, b₁) :: L') = r.toWord := by rw [hL]; rfl
+        have hred' : FreeGroup.reduce ([] ++ X₁ ++ ((s₁.val, b₁) :: L')) =
+            [] ++ X₁ ++ ((s₁.val, b₁) :: L') := by
+          have heq' : [] ++ X₁ ++ ((s₁.val, b₁) :: L') = r.toWord := by rw [hL]; rfl
           rw [heq']; exact hredL
         exact reduced_sublist_mid hred'
       have hX₃_red : FreeGroup.reduce X₃ = X₃ := by
-        have hred' : FreeGroup.reduce ((Linit ++ X₂ ++ [(s₂.1, b₂)]) ++ X₃ ++ []) =
-            (Linit ++ X₂ ++ [(s₂.1, b₂)]) ++ X₃ ++ [] := by
-          have heq' : (Linit ++ X₂ ++ [(s₂.1, b₂)]) ++ X₃ ++ [] = r.toWord := by
+        have hred' : FreeGroup.reduce ((Linit ++ X₂ ++ [(s₂.val, b₂)]) ++ X₃ ++ []) =
+            (Linit ++ X₂ ++ [(s₂.val, b₂)]) ++ X₃ ++ [] := by
+          have heq' : (Linit ++ X₂ ++ [(s₂.val, b₂)]) ++ X₃ ++ [] = r.toWord := by
             rw [hL2, hLtail]; simp [List.append_assoc]
           rw [heq']; exact hredL
         exact reduced_sublist_mid hred'
       obtain ⟨rest₁, hX₁_hd⟩ := (reduced_all_eq_neg hX₁_red hX₁ (by linarith)).1
       obtain ⟨init₃, hX₃_last⟩ := (reduced_all_eq_pos hX₃_red hX₃ (by linarith)).2
-      have hhd_eq : r.toWord = (t, false) :: (rest₁ ++ (s₁.1, b₁) :: L') := by
+      have hhd_eq : r.toWord = (t, false) :: (rest₁ ++ (s₁.val, b₁) :: L') := by
         rw [hL, hX₁_hd]; rfl
-      have hlast_eq : r.toWord = (Linit ++ X₂ ++ [(s₂.1, b₂)] ++ init₃) ++ [(t, true)] := by
+      have hlast_eq : r.toWord = (Linit ++ X₂ ++ [(s₂.val, b₂)] ++ init₃) ++ [(t, true)] := by
         rw [hL2, hLtail, hX₃_last]; simp [List.append_assoc]
       have hlen_ge : 2 ≤ r.toWord.length := by
-        cases hrest : rest₁ ++ (s₁.1, b₁) :: L' with
+        cases hrest : rest₁ ++ (s₁.val, b₁) :: L' with
         | nil =>
-          have : (s₁.1, b₁) ∈ ([] : List (S × Bool)) := hrest ▸ by simp
+          have : (s₁.val, b₁) ∈ ([] : List (S × Bool)) := hrest ▸ by simp
           cases this
         | cons _ _ => rw [hhd_eq, hrest]; simp
       obtain ⟨mid, hmid⟩ : ∃ mid, r.toWord = (t, false) :: mid ++ [(t, true)] := by
-        cases htail : rest₁ ++ (s₁.1, b₁) :: L' with
+        cases htail : rest₁ ++ (s₁.val, b₁) :: L' with
         | nil =>
           rw [hhd_eq, htail] at hlen_ge; simp at hlen_ge
         | cons y ys =>
@@ -857,35 +857,35 @@ lemma exists_distinct_indices_of_subcaseB {t : S} {r : FreeGroup S}
       have hsumX₃ : listExpSum t X₃ = -m := by
         have htot := congrArg (listExpSum t) (hL2.trans (by rw [hLtail]))
         rw [hsumL] at htot
-        simp only [listExpSum_append, listExpSum, s₂.2, ↓reduceIte, zero_add] at htot
+        simp only [listExpSum_append, listExpSum, s₂.property, ↓reduceIte, zero_add] at htot
         linarith
       have hX₁_red : FreeGroup.reduce X₁ = X₁ := by
-        have hred' : FreeGroup.reduce ([] ++ X₁ ++ ((s₁.1, b₁) :: L')) =
-            [] ++ X₁ ++ ((s₁.1, b₁) :: L') := by
-          have heq' : [] ++ X₁ ++ ((s₁.1, b₁) :: L') = r.toWord := by rw [hL]; rfl
+        have hred' : FreeGroup.reduce ([] ++ X₁ ++ ((s₁.val, b₁) :: L')) =
+            [] ++ X₁ ++ ((s₁.val, b₁) :: L') := by
+          have heq' : [] ++ X₁ ++ ((s₁.val, b₁) :: L') = r.toWord := by rw [hL]; rfl
           rw [heq']; exact hredL
         exact reduced_sublist_mid hred'
       have hX₃_red : FreeGroup.reduce X₃ = X₃ := by
-        have hred' : FreeGroup.reduce ((Linit ++ X₂ ++ [(s₂.1, b₂)]) ++ X₃ ++ []) =
-            (Linit ++ X₂ ++ [(s₂.1, b₂)]) ++ X₃ ++ [] := by
-          have heq' : (Linit ++ X₂ ++ [(s₂.1, b₂)]) ++ X₃ ++ [] = r.toWord := by
+        have hred' : FreeGroup.reduce ((Linit ++ X₂ ++ [(s₂.val, b₂)]) ++ X₃ ++ []) =
+            (Linit ++ X₂ ++ [(s₂.val, b₂)]) ++ X₃ ++ [] := by
+          have heq' : (Linit ++ X₂ ++ [(s₂.val, b₂)]) ++ X₃ ++ [] = r.toWord := by
             rw [hL2, hLtail]; simp [List.append_assoc]
           rw [heq']; exact hredL
         exact reduced_sublist_mid hred'
       obtain ⟨rest₁, hX₁_hd⟩ := (reduced_all_eq_pos hX₁_red hX₁ (by linarith)).1
       obtain ⟨init₃, hX₃_last⟩ := (reduced_all_eq_neg hX₃_red hX₃ (by linarith)).2
-      have hhd_eq : r.toWord = (t, true) :: (rest₁ ++ (s₁.1, b₁) :: L') := by
+      have hhd_eq : r.toWord = (t, true) :: (rest₁ ++ (s₁.val, b₁) :: L') := by
         rw [hL, hX₁_hd]; rfl
-      have hlast_eq : r.toWord = (Linit ++ X₂ ++ [(s₂.1, b₂)] ++ init₃) ++ [(t, false)] := by
+      have hlast_eq : r.toWord = (Linit ++ X₂ ++ [(s₂.val, b₂)] ++ init₃) ++ [(t, false)] := by
         rw [hL2, hLtail, hX₃_last]; simp [List.append_assoc]
       have hlen_ge : 2 ≤ r.toWord.length := by
-        cases hrest : rest₁ ++ (s₁.1, b₁) :: L' with
+        cases hrest : rest₁ ++ (s₁.val, b₁) :: L' with
         | nil =>
-          have : (s₁.1, b₁) ∈ ([] : List (S × Bool)) := hrest ▸ by simp
+          have : (s₁.val, b₁) ∈ ([] : List (S × Bool)) := hrest ▸ by simp
           cases this
         | cons _ _ => rw [hhd_eq, hrest]; simp
       obtain ⟨mid, hmid⟩ : ∃ mid, r.toWord = (t, true) :: mid ++ [(t, false)] := by
-        cases htail : rest₁ ++ (s₁.1, b₁) :: L' with
+        cases htail : rest₁ ++ (s₁.val, b₁) :: L' with
         | nil =>
           rw [hhd_eq, htail] at hlen_ge; simp at hlen_ge
         | cons y ys =>
@@ -970,41 +970,41 @@ lemma freiheitssatz_degenerate {S : Type} [DecidableEq S] (r : FreeGroup S) (t :
       apply FreeGroup.ext_hom
       intro s
       simp only [MonoidHom.comp_apply, MonoidHom.id_apply, FreeGroup.map.of]
-      change retr (PresentedGroup.of s.1) = FreeGroup.of s
-      simp [retr, f, s.2]
+      change retr (PresentedGroup.of s.val) = FreeGroup.of s
+      simp [retr, f, s.property]
     exact fun u => DFunLike.congr_fun hcomp u
   exact Function.LeftInverse.injective hleft
 
 private abbrev BoundedLetter {S : Type} (t x : S) (m M : ℤ) :=
-  {p : {s : S // s ≠ x} × ℤ // p.1.1 = t → m ≤ p.2 ∧ p.2 ≤ M}
+  {p : {s : S // s ≠ x} × ℤ // p.1.val = t → m ≤ p.2 ∧ p.2 ≤ M}
 
 private abbrev LowerLetter {S : Type} (t x : S) (m M : ℤ) :=
-  {p : BoundedLetter t x m M // p.1.1.1 = t → p.1.2 < M}
+  {p : BoundedLetter t x m M // p.val.1.val = t → p.val.2 < M}
 
 private abbrev UpperLetter {S : Type} (t x : S) (m M : ℤ) :=
-  {p : BoundedLetter t x m M // p.1.1.1 = t → m < p.1.2}
+  {p : BoundedLetter t x m M // p.val.1.val = t → m < p.val.2}
 
 private def shiftLetter {S : Type} (t x : S) (m M : ℤ) :
     LowerLetter t x m M ≃ UpperLetter t x m M :=
   { toFun := fun p =>
-      ⟨⟨(p.1.1.1, p.1.1.2 + 1), fun hpt => by
+      ⟨⟨(p.val.val.1, p.val.val.2 + 1), fun hpt => by
         dsimp only at hpt ⊢
-        have ⟨hlo, _⟩ := p.1.2 hpt
-        have hhi := p.2 hpt
+        have ⟨hlo, _⟩ := p.val.property hpt
+        have hhi := p.property hpt
         omega⟩,
        fun hpt => by
         dsimp only at hpt ⊢
-        have ⟨hlo, _⟩ := p.1.2 hpt
+        have ⟨hlo, _⟩ := p.val.property hpt
         omega⟩
     invFun := fun q =>
-      ⟨⟨(q.1.1.1, q.1.1.2 - 1), fun hqt => by
+      ⟨⟨(q.val.val.1, q.val.val.2 - 1), fun hqt => by
         dsimp only at hqt ⊢
-        have ⟨_, hhi⟩ := q.1.2 hqt
-        have hlo := q.2 hqt
+        have ⟨_, hhi⟩ := q.val.property hqt
+        have hlo := q.property hqt
         omega⟩,
        fun hqt => by
         dsimp only at hqt ⊢
-        have ⟨_, hhi⟩ := q.1.2 hqt
+        have ⟨_, hhi⟩ := q.val.property hqt
         omega⟩
     left_inv := fun p => by apply Subtype.ext; apply Subtype.ext; ext <;> simp
     right_inv := fun q => by apply Subtype.ext; apply Subtype.ext; ext <;> simp }
@@ -1024,11 +1024,11 @@ private lemma schreierRepresentation_on_letters {S : Type} [DecidableEq S] {t x 
     {r0 : FreeGroup (BoundedLetter t x m M)} {G : Type*} [Group G]
     (ρ : PresentedGroup {r0} →* G) (τ : G)
     (hτ_gen : ∀ p : LowerLetter t x m M,
-      τ * ρ (PresentedGroup.of p.1) * τ⁻¹ = ρ (PresentedGroup.of (shiftLetter t x m M p).1))
+      τ * ρ (PresentedGroup.of p.val) * τ⁻¹ = ρ (PresentedGroup.of (shiftLetter t x m M p).val))
     (hτ_inv_gen : ∀ p : LowerLetter t x m M,
-      τ⁻¹ * ρ (PresentedGroup.of (shiftLetter t x m M p).1) * τ = ρ (PresentedGroup.of p.1)) :
+      τ⁻¹ * ρ (PresentedGroup.of (shiftLetter t x m M p).val) * τ = ρ (PresentedGroup.of p.val)) :
     ∀ p : BoundedLetter t x m M,
-      schreierRepresentation ht_ne hm_le_M ρ τ (schreierEmbed x (FreeGroup.of p.1)) =
+      schreierRepresentation ht_ne hm_le_M ρ τ (schreierEmbed x (FreeGroup.of p.val)) =
         ρ (PresentedGroup.of p) := by
   let S0 := BoundedLetter t x m M
   let A0 := LowerLetter t x m M

@@ -113,7 +113,7 @@ open scoped Classical in
 lemma ext {p q : Price K S} (h : ∀ x, p x = q x) : p = q := Subtype.ext (funext h)
 
 open scoped Classical in
-lemma spec : IsPrice (p : Obj K S → ℝ) := p.2
+lemma spec : IsPrice (p : Obj K S → ℝ) := p.property
 
 open scoped Classical in
 @[simp] lemma zero : p 0 = 0 := p.spec.zero
@@ -324,7 +324,7 @@ instance : Nonempty (Price K S) := ⟨0⟩
 
 open scoped Classical in
 lemma continuous_val : Continuous (fun p : Price K S => (p : Obj K S → ℝ)) :=
-  continuous_subtype_val
+  continuous_subtypeVal
 
 open scoped Classical in
 lemma continuous_eval (x) : Continuous (fun p : Price K S => p x) :=

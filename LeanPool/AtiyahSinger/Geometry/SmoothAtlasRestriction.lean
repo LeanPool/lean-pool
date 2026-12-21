@@ -59,7 +59,7 @@ theorem exists_restrictOpenChart (i : A.Index) :
   no choice of a fiber basis or of a new total topology is made. -/
   classical
   let e := A.chart i
-  let f : C(U, M) := ⟨Subtype.val, continuous_subtype_val⟩
+  let f : C(U, M) := ⟨Subtype.val, continuous_subtypeVal⟩
   -- Keep the original total-space point when transporting the inverse fiber vector.
   let g : U × (Fin (A.rank i) → ℂ) → TotalSpace Unit (ComplexBundle.Restrict E U) :=
     fun y ↦ if hy : f y.1 ∈ e.baseSet then
@@ -194,7 +194,7 @@ theorem restrictOpenChart_properties :
     · intro i j a
       -- Smooth transition columns restrict by composition with the inherited open inclusion.
       have hs := (A.contMDiffOn_coordChange i j a).comp
-        (contMDiff_subtype_val (U := U)).contMDiffOn (fun x hx ↦ hx)
+        (contMDiff_subtypeVal (U := U)).contMDiffOn (fun x hx ↦ hx)
       rw [hbase i, hbase j]
       apply hs.congr
       intro x hx
@@ -222,7 +222,7 @@ def restrictOpen : SmoothComplexBundleAtlas (n := n) (M := U)
 theorem isSmoothHermitianMetric_restrictOpen (h : ComplexBundle.ContinuousHermitianMetric E)
     (hh : A.IsSmoothHermitianMetric h) :
     (A.restrictOpen U).IsSmoothHermitianMetric
-      (h.pullback ⟨(Subtype.val : U → M), continuous_subtype_val⟩) := by
+      (h.pullback ⟨(Subtype.val : U → M), continuous_subtypeVal⟩) := by
   /- The selected restricted chart has the original forward fiber coordinates,
   hence its inverse frame vectors are the same original inverse frame vectors
   on the restricted domain. Each Gram entry is therefore the original Gram
@@ -246,7 +246,7 @@ theorem isSmoothHermitianMetric_restrictOpen (h : ComplexBundle.ContinuousHermit
     rw [← hcoords i ⟨x, ((A.restrictOpen U).frameLinearEquiv i x hx).symm v⟩]
     exact ((A.restrictOpen U).frameLinearEquiv i x hx).apply_symm_apply v
   intro i a b
-  have hs := (hh i a b).comp (contMDiff_subtype_val (U := U)).contMDiffOn (fun x hx ↦ hx)
+  have hs := (hh i a b).comp (contMDiff_subtypeVal (U := U)).contMDiffOn (fun x hx ↦ hx)
   have hdomain : ((A.restrictOpen U).chart i).baseSet =
       (Subtype.val : U → M) ⁻¹' (A.chart i).baseSet := hbase i
   apply (hs.mono hdomain.subset).congr

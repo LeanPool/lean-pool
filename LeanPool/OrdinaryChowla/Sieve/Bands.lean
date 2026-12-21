@@ -248,7 +248,7 @@ theorem inv_density_prefix {R : ℕ} (hR : 0 < R) :
       apply Real.exp_le_exp.mpr
       push_cast
       linarith [harmonic_le_one_add_log R]
-    _ = _ := by rw [Real.exp_add, Real.exp_nat_mul, Real.exp_log (by positivity)]
+    _ = _ := by rw [Real.exp_add, Real.exp_natCast_mul, Real.exp_log (by positivity)]
 
 end Chowla.Sieve
 

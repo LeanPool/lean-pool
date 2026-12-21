@@ -116,7 +116,7 @@ theorem eventual_exp_bound_of_negative_log_rate (G : NonnegativeGambler (Fin b) 
     have hnR : 0 < (n : ℝ) := by exact_mod_cast hn1
     have he := Real.exp_lt_exp.mpr ((div_lt_iff₀ hnR).mp (hN n hnN))
     have hpow : Real.exp (-ρ * (n : ℝ)) = (Real.exp (-ρ)) ^ n := by
-      rw [mul_comm, Real.exp_nat_mul]
+      rw [mul_comm, Real.exp_natCast_mul]
     rw [Real.exp_log (hcap n), hpow] at he
     exact le_of_lt he
 

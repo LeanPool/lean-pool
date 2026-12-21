@@ -704,7 +704,7 @@ theorem exists_live_node_ge (hlam : Cardinal.aleph0 ≤ lam)
   have hlower : Order.succ ((2 : Cardinal.{0}) ^ lam) ≤
       Cardinal.mk (Σ b : (Order.succ lam).ord.ToType,
         { h : NodeAt C n (Ordinal.typein (· < ·) b) // nodeLive G h }) := by
-    apply ehmr_partitionTree_card_lower (R := fun nd => nodeR G nd.2.1)
+    apply ehmr_partitionTree_card_lower (R := fun nd => nodeR G nd.2.val)
     · intro y
       obtain ⟨β_y, h_y, hy⟩ := exists_node_choosing_source G y
       have hlive_y : nodeLive G h_y := by
@@ -725,7 +725,7 @@ theorem exists_live_node_ge (hlam : Cardinal.aleph0 ≤ lam)
       obtain ⟨h', hl', hy'⟩ := key
       exact ⟨⟨b_y, h', hl'⟩, hy'⟩
     · intro nd
-      exact nodeR_subsingleton G nd.2.1
+      exact nodeR_subsingleton G nd.2.val
   have hupper : Cardinal.mk (Σ b : (Order.succ lam).ord.ToType,
       { h : NodeAt C n (Ordinal.typein (· < ·) b) // nodeLive G h }) ≤
       (2 : Cardinal.{0}) ^ lam := by

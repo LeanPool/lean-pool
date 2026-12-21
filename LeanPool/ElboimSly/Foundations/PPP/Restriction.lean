@@ -117,17 +117,17 @@ theorem iIndepFun_restrict (h : IsPoissonPointProcess N μ P) {κ : Type*} {A : 
       rfl
     have key := h.measure_inter_count_events (κ := J) (A := fun k => A k) (fun k => hA k)
       (fun i j hij => hd (fun e => hij (Subtype.ext e))) (fun k => l k) (fun k => B k)
-      (fun k i => hB k k.2 i) (fun k => C k) (fun k => hC k k.2)
+      (fun k i => hB k k.property i) (fun k => C k) (fun k => hC k k.property)
     have e1 : (⋂ k ∈ J, f k) = ⋂ k : J, {ω | (fun i => (N ω).restrict (A k) (B k i)) ∈ C k} := by
       ext ω
       simp only [Set.mem_iInter]
       constructor
       · intro hω k
-        rw [← hfk k k.2]; exact hω k k.2
+        rw [← hfk k k.property]; exact hω k k.property
       · intro hω k hk
         rw [hfk k hk]; exact hω ⟨k, hk⟩
     rw [e1, key, ← Finset.prod_coe_sort J (fun k => P (f k))]
-    exact Finset.prod_congr rfl fun k _ => by rw [hfk k k.2]
+    exact Finset.prod_congr rfl fun k _ => by rw [hfk k k.property]
 
 /-- Restriction (b), two-set form. -/
 theorem indepFun_restrict (h : IsPoissonPointProcess N μ P) {A B : Set S}

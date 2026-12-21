@@ -166,7 +166,7 @@ variable {G K : Type*} [Group G] [NormedField K] [IsUltrametricDist K]
 
 /-- Restrict the isometric action to the valuation ring. -/
 scoped instance : MulSemiringAction G (integers K) where
-  smul g x := ⟨g • x.1,
+  smul g x := ⟨g • x.val,
     ((isometry_smul K g).norm_map_of_map_zero (smul_zero g) x.val).le.trans (norm_coe_le_one x)⟩
   one_smul x := Subtype.ext (one_smul G x.val)
   mul_smul g h x := Subtype.ext (mul_smul g h x.val)
@@ -315,12 +315,12 @@ instance : CompleteSpace (completed F) :=
 /-- Normed algebra structure from the embedding into the completed intermediate field. -/
 scoped instance : NormedAlgebra F (completed F) where
   algebraMap := (algebraMap F ℂ_[p]).codRestrict (completed F) (algebraMap_mem_completed F)
-  smul x y := ⟨x • y.1, by
+  smul x y := ⟨x • y.val, by
     rw [Algebra.smul_def]
     exact mul_mem (algebraMap_mem_completed F x) y.prop⟩
-  smul_def' x y := Subtype.ext (Algebra.smul_def x y.1)
+  smul_def' x y := Subtype.ext (Algebra.smul_def x y.val)
   commutes' _ _ := mul_comm ..
-  norm_smul_le x y := norm_smul_le x y.1
+  norm_smul_le x y := norm_smul_le x y.val
 
 scoped instance : IsScalarTower F (completed F) ℂ_[p] :=
   IsScalarTower.of_algebraMap_eq fun _ => rfl
@@ -351,17 +351,17 @@ scoped instance : MulSemiringAction (GQp p) F :=
 theorem coe_smul_gqp (g : GQp p) (x : F) : (↑(g • x) : L) = g • (x : L) := rfl
 
 scoped instance [IsIsometricSMul (GQp p) L] : IsIsometricSMul (GQp p) F :=
-  ⟨fun g x y => isometry_smul L g x.1 y.1⟩
+  ⟨fun g x y => isometry_smul L g x.val y.val⟩
 
 scoped instance [ContinuousSMul (GQp p) L] : ContinuousSMul (GQp p) F :=
   Topology.IsInducing.subtypeVal.continuousSMul (Y := F) continuous_id (fun {_ _} => rfl)
 
 scoped instance [SMulCommClass (GQp p) ℚ_[p] L] : SMulCommClass (GQp p) ℚ_[p] F :=
-  ⟨fun g r x => Subtype.ext (smul_comm g r x.1)⟩
+  ⟨fun g r x => Subtype.ext (smul_comm g r x.val)⟩
 
 scoped instance [Algebra ℤ_[p] L] [IsScalarTower ℤ_[p] ℚ_[p] L]
     [SMulCommClass (GQp p) ℤ_[p] L] : SMulCommClass (GQp p) ℤ_[p] F :=
-  ⟨fun g r x => Subtype.ext (smul_comm g r x.1)⟩
+  ⟨fun g r x => Subtype.ext (smul_comm g r x.val)⟩
 
 end Action
 

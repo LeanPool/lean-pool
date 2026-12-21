@@ -169,24 +169,24 @@ theorem mem_face_of_pos {d : ℕ} {P : RationalPolytope d}
     (hv : v ∈ P.vertexFinset) (hpos : 0 < W.weight v) :
     v ∈ F.carrier := by
   classical
-  let points : {x // x ∈ P.vertexFinset} → RealCoord d := fun x ↦ x.1
-  let weight : {x // x ∈ P.vertexFinset} → ℝ := fun x ↦ W.weight x.1
+  let points : {x // x ∈ P.vertexFinset} → RealCoord d := fun x ↦ x.val
+  let weight : {x // x ∈ P.vertexFinset} → ℝ := fun x ↦ W.weight x.val
   apply F.mem_of_pos_of_eq_convexCombination points weight q
       (i := ⟨v, hv⟩)
   · intro i
-    exact P.vertexFinset_subset_carrier i.2
+    exact P.vertexFinset_subset_carrier i.property
   · intro i
-    exact W.nonnegative i.1 i.2
-  · change (∑ i : {x // x ∈ P.vertexFinset}, W.weight i.1) = 1
+    exact W.nonnegative i.val i.property
+  · change (∑ i : {x // x ∈ P.vertexFinset}, W.weight i.val) = 1
     calc
-      (∑ i : {x // x ∈ P.vertexFinset}, W.weight i.1) =
+      (∑ i : {x // x ∈ P.vertexFinset}, W.weight i.val) =
           ∑ x ∈ P.vertexFinset, W.weight x := by
             rw [← Finset.attach_eq_univ, Finset.sum_attach]
       _ = 1 := W.sum_eq_one
-  · change q = ∑ i : {x // x ∈ P.vertexFinset}, W.weight i.1 • i.1
+  · change q = ∑ i : {x // x ∈ P.vertexFinset}, W.weight i.val • i.val
     symm
     calc
-      (∑ i : {x // x ∈ P.vertexFinset}, W.weight i.1 • i.1) =
+      (∑ i : {x // x ∈ P.vertexFinset}, W.weight i.val • i.val) =
           ∑ x ∈ P.vertexFinset, W.weight x • x := by
             rw [← Finset.attach_eq_univ]
             exact Finset.sum_attach P.vertexFinset

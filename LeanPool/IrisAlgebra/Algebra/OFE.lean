@@ -51,10 +51,10 @@ theorem Dist.lt [OFE α] {m n} {x y : α} : x ≡{n}≡ y → m < n → x ≡{m}
 theorem Dist.le [OFE α] {m n} {x y : α} (h : x ≡{n}≡ y) (h' : m ≤ n) : x ≡{m}≡ y :=
   if hm : m = n then hm ▸ h else h.lt (Nat.lt_of_le_of_ne h' hm)
 
-@[refl] theorem Dist.rfl [OFE α] {n} {x : α} : x ≡{n}≡ x := dist_eqv.1 _
-@[simp, refl] theorem Dist.refl [OFE α] {n} (x : α) : x ≡{n}≡ x := dist_eqv.1 _
-@[symm] theorem Dist.symm [OFE α] {n} {x : α} : x ≡{n}≡ y → y ≡{n}≡ x := dist_eqv.2
-theorem Dist.trans [OFE α] {n} {x : α} : x ≡{n}≡ y → y ≡{n}≡ z → x ≡{n}≡ z := dist_eqv.3
+@[refl] theorem Dist.rfl [OFE α] {n} {x : α} : x ≡{n}≡ x := dist_eqv.refl _
+@[simp, refl] theorem Dist.refl [OFE α] {n} (x : α) : x ≡{n}≡ x := dist_eqv.refl _
+@[symm] theorem Dist.symm [OFE α] {n} {x : α} : x ≡{n}≡ y → y ≡{n}≡ x := dist_eqv.symm
+theorem Dist.trans [OFE α] {n} {x : α} : x ≡{n}≡ y → y ≡{n}≡ z → x ≡{n}≡ z := dist_eqv.trans
 theorem Dist.of_eq [OFE α] {x y : α} : x = y → x ≡{n}≡ y := (· ▸ .rfl)
 
 theorem _root_.Eq.dist [OFE α] {x y : α} (h : x = y) : x ≡{n}≡ y := h ▸ .rfl
@@ -260,7 +260,7 @@ protected def Hom.id [OFE α] : α -n> α where
 /-- The composition of two morphisms between OFEs. -/
 protected def Hom.comp [OFE α] [OFE β] [OFE γ] (g : β -n> γ) (f : α -n> β) : α -n> γ where
   f := g.f ∘ f.f
-  ne.1 _ _ _ h := g.ne.1 (f.ne.1 h)
+  ne.1 _ _ _ h := g.ne.ne (f.ne.ne h)
 
 @[simp] theorem Hom.id_apply [OFE α] {x} : (Hom.id : α -n> α) x = x := rfl
 @[simp] theorem Hom.comp_apply [OFE α] [OFE β] [OFE γ] {g : β -n> γ} {f : α -n> β} {x} :
@@ -490,13 +490,13 @@ def applyNe [OFE α] [OFE β] (x : α) : (α -n> β) -n> β where
   ne.1 _ _ _ H := H x
 
 instance [OFE α] [OFE β] : NonExpansive (applyNe (α := α) (β := β)) where
-  ne _ _ _ H f := f.ne.1 H
+  ne _ _ _ H f := f.ne.ne H
 
 /-- Apply a family of non-expansive maps pointwise to dependent functions. -/
 def mapCodHom [OFEFun (β₁ : α → _)] [OFEFun β₂]
     (F : ∀ x, β₁ x -n> β₂ x) : ((x : α) → β₁ x) -n> ((x : α) → β₂ x) where
   f f x := F x (f x)
-  ne.1 _ _ _ H x := (F x).ne.1 (H x)
+  ne.1 _ _ _ H x := (F x).ne.ne (H x)
 
 theorem mapCodHom_id [OFEFun (β : α → _)] (g : (x : α) → β x) :
     mapCodHom (fun _ => Hom.id) g = g := rfl
@@ -851,7 +851,7 @@ def const [OFE α] (a : α) : Chain α where
 /-- Mapping a chain through a non-expansive function. -/
 def map [OFE α] [OFE β] (f : α -n> β) (c : Chain α) : Chain β where
   chain n := f (c n)
-  cauchy h := f.ne.1 (c.cauchy h)
+  cauchy h := f.ne.ne (c.cauchy h)
 
 @[simp] theorem map_apply [OFE α] [OFE β] {f : α -n> β} {c : Chain α} {n} :
     map f c n = f (c n) := rfl
@@ -1091,7 +1091,7 @@ theorem COFE.OFunctorContractive.map_distLater {F : (∀ (α : Type _) (β : Typ
     [COFE α₁] [COFE α₂] [COFE β₁] [COFE β₂] {n} {f₁ f₂ : α₂ -n> α₁} {g₁ g₂ : β₁ -n> β₂}
     (hf : DistLater n f₁ f₂) (hg : DistLater n g₁ g₂) (x : F α₁ β₁) :
     OFunctor.map f₁ g₁ x ≡{n}≡ OFunctor.map f₂ g₂ x :=
-  map_contractive.1 (x := (f₁, g₁)) (y := (f₂, g₂)) (fun m hm => ⟨hf m hm, hg m hm⟩) x
+  map_contractive.distLater_dist (x := (f₁, g₁)) (y := (f₂, g₂)) (fun m hm => ⟨hf m hm, hg m hm⟩) x
 
 variable {F₁ F₂ : (∀ (α : Type _) (β : Type _), [Iris.COFE α] → [Iris.COFE β] → Type _)} [OFunctor
     F₂] [∀ α β, [COFE α] → [COFE β] → IsCOFE (F₂ α β)]
@@ -1314,7 +1314,7 @@ open OFunctorContractive in
 instance instOFunctorContractiveProdOF [OFunctorContractive F1] [OFunctorContractive F2] :
     OFunctorContractive (ProdOF F1 F2) where
   map_contractive.1 H _ :=
-   Prod.map_ne (fun _ => map_contractive.1 H _) (fun _ => map_contractive.1 H _)
+   Prod.map_ne (fun _ => map_contractive.distLater_dist H _) (fun _ => map_contractive.distLater_dist H _)
 
 end ProdOF
 
@@ -1375,7 +1375,7 @@ open OFunctorContractive in
 instance instOFunctorContractiveSumOF [OFunctorContractive F1] [OFunctorContractive F2] :
     OFunctorContractive (SumOF F1 F2) where
   map_contractive.1 H _ :=
-    Sum.map_ne (fun _ => map_contractive.1 H _) (fun _ => map_contractive.1 H _)
+    Sum.map_ne (fun _ => map_contractive.distLater_dist H _) (fun _ => map_contractive.distLater_dist H _)
 
 end SumOF
 
@@ -1409,7 +1409,7 @@ instance instOFunctorSigmaOF {F : A → (∀ (α : Type _) (β : Type _), [Iris.
 open OFunctorContractive in
 instance instOFunctorContractiveSigmaOF [∀ a, OFunctorContractive (F a)] :
     OFunctorContractive (SigmaOF F) where
-  map_contractive.1 H := Sigma.mapO.ne.ne (fun _ => map_contractive.1 H)
+  map_contractive.1 H := Sigma.mapO.ne.ne (fun _ => map_contractive.distLater_dist H)
 
 end SigmaOF
 
@@ -1491,8 +1491,8 @@ instance instOFunctorContractiveHomOF [OFunctorContractive F1] [OFunctorContract
       have h' : DistLater n (b, a) (b', a') :=
         fun m hm => ⟨(h m hm).right, (h m hm).left⟩
       refine NonExpansive₂.ne ?_ ?_
-      · exact (map_contractive (F := F1)).1 h'
-      · exact (map_contractive (F := F2)).1 h
+      · exact (map_contractive (F := F1)).distLater_dist h'
+      · exact (map_contractive (F := F2)).distLater_dist h
 
 end HomOF
 

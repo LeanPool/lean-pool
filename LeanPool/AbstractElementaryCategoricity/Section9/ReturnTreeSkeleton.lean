@@ -39,7 +39,7 @@ theorem returnTree_skeleton {N : Type u} (le : N → N → Prop)
     (E : Type u) [LinearOrder E] [WellFoundedLT E] (hE : #(WithBot E) ≤ κ) :
     ∃ (node : ∀ i : E, (Set.Iio i → Bool) → N) (leaf : (E → Bool) → N),
       (∀ i p, Valid (node i p)) ∧ (∀ η, Valid (leaf η)) ∧
-      ∀ η i, le (child (node i (fun j => η j.1)) (η i)) (leaf η) := by
+      ∀ η i, le (child (node i (fun j => η j.val)) (η i)) (leaf η) := by
   classical
   have ex : ∀ (I : Type u) (_ : LinearOrder I) (_ : Nonempty I) (nd : I → N), ∃ U,
       #I ≤ κ → (∀ i, Valid (nd i)) → (∀ i j, i ≤ j → le (nd i) (nd j)) →
@@ -53,7 +53,7 @@ theorem returnTree_skeleton {N : Type u} (le : N → N → Prop)
   let fam (i : E) (rec : ∀ j, j < i → (Set.Iio j → Bool) → N) (p : Set.Iio i → Bool) :
       WithBot (Set.Iio i) → N :=
     fun k => WithBot.recBotCoe root
-      (fun j => child (rec j.1 j.2 (fun m => p ⟨m.1, lt_trans m.2 j.2⟩)) (p j)) k
+      (fun j => child (rec j.val j.property (fun m => p ⟨m.val, lt_trans m.property j.property⟩)) (p j)) k
   let step (i : E) (rec : ∀ j, j < i → (Set.Iio j → Bool) → N) (p : Set.Iio i → Bool) : N :=
     lim (WithBot (Set.Iio i)) inferInstance inferInstance (fam i rec p)
   let node : ∀ i : E, (Set.Iio i → Bool) → N := (wellFounded_lt (α := E)).fix step
@@ -66,7 +66,7 @@ theorem returnTree_skeleton {N : Type u} (le : N → N → Prop)
   have key : ∀ i : E, ∀ p : Set.Iio i → Bool,
       Valid (node i p) ∧ le root (node i p) ∧
         ∀ (j : E) (hj : j < i),
-          le (child (node j (fun m => p ⟨m.1, lt_trans m.2 hj⟩)) (p ⟨j, hj⟩)) (node i p) := by
+          le (child (node j (fun m => p ⟨m.val, lt_trans m.property hj⟩)) (p ⟨j, hj⟩)) (node i p) := by
     intro i
     induction i using (wellFounded_lt (α := E)).induction with
     | _ i ih =>
@@ -76,7 +76,7 @@ theorem returnTree_skeleton {N : Type u} (le : N → N → Prop)
         intro k
         induction k using WithBot.recBotCoe with
         | bot => exact hroot
-        | coe j => exact (hchild _ _ (ih j.1 j.2 _).1).1
+        | coe j => exact (hchild _ _ (ih j.val j.property _).1).1
       have hmono : ∀ k k', k ≤ k' →
           le (fam i (fun j _ => node j) p k) (fam i (fun j _ => node j) p k') := by
         intro k k' hkk
@@ -84,7 +84,7 @@ theorem returnTree_skeleton {N : Type u} (le : N → N → Prop)
         | bot =>
           induction k' using WithBot.recBotCoe with
           | bot => exact hrefl _
-          | coe j => exact htrans _ _ _ (ih j.1 j.2 _).2.1 (hchild _ _ (ih j.1 j.2 _).1).2
+          | coe j => exact htrans _ _ _ (ih j.val j.property _).2.1 (hchild _ _ (ih j.val j.property _).1).2
         | coe j =>
           induction k' using WithBot.recBotCoe with
           | bot => exact absurd hkk (WithBot.not_coe_le_bot j)
@@ -93,12 +93,12 @@ theorem returnTree_skeleton {N : Type u} (le : N → N → Prop)
             rcases eq_or_lt_of_le hjj with rfl | hlt
             · exact hrefl _
             · exact htrans _ _ _
-                ((ih j'.1 j'.2 (fun m => p ⟨m.1, lt_trans m.2 j'.2⟩)).2.2 j.1 hlt)
-                (hchild _ _ (ih j'.1 j'.2 _).1).2
+                ((ih j'.val j'.property (fun m => p ⟨m.val, lt_trans m.property j'.property⟩)).2.2 j.val hlt)
+                (hchild _ _ (ih j'.val j'.property _).1).2
       obtain ⟨hU, hle⟩ := hlim _ inferInstance inferInstance _ (hcard i) hv hmono
       exact ⟨hU, hle ⊥, fun j hj => hle ((⟨j, hj⟩ : Set.Iio i) : WithBot (Set.Iio i))⟩
   let lfam (η : E → Bool) : WithBot E → N :=
-    fun k => WithBot.recBotCoe root (fun j => child (node j (fun m => η m.1)) (η j)) k
+    fun k => WithBot.recBotCoe root (fun j => child (node j (fun m => η m.val)) (η j)) k
   let leaf (η : E → Bool) : N := lim (WithBot E) inferInstance inferInstance (lfam η)
   have hleaf (η : E → Bool) : Valid (leaf η) ∧ ∀ k, le (lfam η k) (leaf η) := by
     apply hlim _ inferInstance inferInstance _ hE
@@ -119,7 +119,7 @@ theorem returnTree_skeleton {N : Type u} (le : N → N → Prop)
           have hjj : j ≤ j' := WithBot.coe_le_coe.mp hkk
           rcases eq_or_lt_of_le hjj with rfl | hlt
           · exact hrefl _
-          · exact htrans _ _ _ ((key j' (fun m => η m.1)).2.2 j hlt)
+          · exact htrans _ _ _ ((key j' (fun m => η m.val)).2.2 j hlt)
               (hchild _ _ (key j' _).1).2
   exact ⟨node, leaf, fun i p => (key i p).1, fun η => (hleaf η).1,
     fun η i => (hleaf η).2 (i : WithBot E)⟩

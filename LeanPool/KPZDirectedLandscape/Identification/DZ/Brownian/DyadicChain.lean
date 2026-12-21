@@ -51,7 +51,7 @@ private theorem chain_step [IsProbabilityMeasure P] (hB : IsPreBrownianReal B P)
   obtain ⟨hγ, hρ, hstep⟩ := hstep
   set τ : ℝ≥0 := S.sup id with hτ_def
   have hτle : τ ≤ T := le_trans (le_mul_of_one_le_left zero_le (by norm_num)) hτT
-  have hτ0 : (0 : ℝ) ≤ τ := τ.2
+  have hτ0 : (0 : ℝ) ≤ τ := τ.val_nonneg
   have hT0 : (0 : ℝ) < T := by exact_mod_cast hT
   have hsT : 0 < √(T : ℝ) := Real.sqrt_pos.2 (by exact_mod_cast hT)
   -- The past and the increment.
@@ -125,7 +125,7 @@ private theorem chain_step [IsProbabilityMeasure P] (hB : IsPreBrownianReal B P)
     rw [gaussianReal_map_const_mul, mul_zero]
     congr 1
     ext
-    simp only [NNReal.coe_mul, NNReal.coe_mk, hσ2, hrsq, coe_nndist, NNReal.dist_eq,
+    simp only [NNReal.coe_mul, NNReal.coe_mk, hσ2, hrsq, coe_nnDist, NNReal.dist_eq,
       abs_of_nonneg (sub_nonneg.2 (show (τ : ℝ) ≤ T by exact_mod_cast hτle)),
       sq_sqrt (show (0 : ℝ) ≤ T by positivity)]
     field_simp

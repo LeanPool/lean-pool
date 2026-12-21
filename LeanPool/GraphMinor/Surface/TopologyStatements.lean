@@ -67,7 +67,7 @@ homeomorphism from the closed unit disc onto it. This is the invariance of the b
 makes `discBd` the boundary that the papers mean. -/
 def DiscBoundaryStatement : Prop :=
   ∀ {S : Type u} [TopologicalSpace S] (Δ : Set S) (φ : ClosedUnitDisc ≃ₜ Δ),
-    discBd Δ = (fun x => (φ x).1) '' {x | x.1 ∈ UnitCircle}
+    discBd Δ = (fun x => (φ x).val) '' {x | x.val ∈ UnitCircle}
 
 /-- A surface has finitely many cuffs, and each of them is an `O`-arc.
 Graph Minors VI, Section 1 (page 116); Graph Minors VII, Section 2 (page 213): "Every cuff is
@@ -97,7 +97,7 @@ def JordanCurveStatement : Prop :=
 extends to a homeomorphism of the plane. -/
 def SchoenfliesStatement : Prop :=
   ∀ (F : Set EuclideanPlane) (f : UnitCircle ≃ₜ F),
-    ∃ g : EuclideanPlane ≃ₜ EuclideanPlane, ∀ x : UnitCircle, g x.1 = (f x).1
+    ∃ g : EuclideanPlane ≃ₜ EuclideanPlane, ∀ x : UnitCircle, g x.val = (f x).val
 
 /-- An `O`-arc `F` in a sphere is the common boundary of exactly two closed discs. They cover the
 sphere, they meet exactly in `F`, and the complement of `F` has the two components `Δ₁ \ F` and
@@ -220,12 +220,12 @@ circles around centres `2i` and `2i + 1` with `i < a` are pasted to each other b
 circle around centre `2a + i` with `i < b` are pasted to each other (this is a cross-cap). -/
 inductive ModelGlue (a b n : ℕ) : modelBase n → modelBase n → Prop
   | handle (i : ℕ) (hi : i < a) (u : EuclideanPlane) (hu : ‖u‖ = 1) (p q : modelBase n)
-      (hp : p.1 = ((modelCentre (2 * i) + u : EuclideanPlane) : OnePoint EuclideanPlane))
-      (hq : q.1 = ((modelCentre (2 * i + 1) + modelMirror u : EuclideanPlane) :
+      (hp : p.val = ((modelCentre (2 * i) + u : EuclideanPlane) : OnePoint EuclideanPlane))
+      (hq : q.val = ((modelCentre (2 * i + 1) + modelMirror u : EuclideanPlane) :
         OnePoint EuclideanPlane)) : ModelGlue a b n p q
   | crosscap (i : ℕ) (hi : i < b) (u : EuclideanPlane) (hu : ‖u‖ = 1) (p q : modelBase n)
-      (hp : p.1 = ((modelCentre (2 * a + i) + u : EuclideanPlane) : OnePoint EuclideanPlane))
-      (hq : q.1 = ((modelCentre (2 * a + i) - u : EuclideanPlane) : OnePoint EuclideanPlane)) :
+      (hp : p.val = ((modelCentre (2 * a + i) + u : EuclideanPlane) : OnePoint EuclideanPlane))
+      (hq : q.val = ((modelCentre (2 * a + i) - u : EuclideanPlane) : OnePoint EuclideanPlane)) :
       ModelGlue a b n p q
 
 /-- $\Sigma(a, b, c)$: the surface obtained from a 2-sphere by adding `a` handles and `b`
@@ -413,13 +413,13 @@ Graph Minors VII, Section 3 (pages 218–221); Graph Minors XIX, Section 3 (page
 def MoveCuffStatement : Prop :=
   ∀ (S : Type u) [TopologicalSpace S] (C U : Set S) (φ : Circle ≃ₜ C) (h : Circle ≃ₜ Circle),
     IsSurface S → IsCuff C → IsOpen U → C ⊆ U → PreservesCircleOrientation h →
-    ∃ α : S ≃ₜ S, (∀ x : Circle, α (φ x).1 = (φ (h x)).1) ∧ ∀ x ∉ U, α x = x
+    ∃ α : S ≃ₜ S, (∀ x : Circle, α (φ x).val = (φ (h x)).val) ∧ ∀ x ∉ U, α x = x
 
 /-- `α` maps every cuff to itself, preserving its orientation. This is the "null signature" of
 Graph Minors VII, (3.2) (page 219). -/
 def HasNullSignature {S : Type u} [TopologicalSpace S] (α : S ≃ₜ S) : Prop :=
   ∀ (C : Set S) (φ : Circle ≃ₜ C), C ∈ cuffs S →
-    ∃ h : Circle ≃ₜ Circle, PreservesCircleOrientation h ∧ ∀ x, α (φ x).1 = (φ (h x)).1
+    ∃ h : Circle ≃ₜ Circle, PreservesCircleOrientation h ∧ ∀ x, α (φ x).val = (φ (h x)).val
 
 /-- Graph Minors VII, (3.2), claim (1) (page 219): if `F, F'` are proper `I`-arcs with the same
 ends `s, t`, and a homeomorphism `α` with null signature maps `F` to `F'` and fixes `s` and `t`,

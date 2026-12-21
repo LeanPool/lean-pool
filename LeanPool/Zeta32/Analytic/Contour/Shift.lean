@@ -72,7 +72,7 @@ lemma norm_Kc_le (z : ℂ) (hz : 1 ≤ |z.im|) :
   rw [norm_div, norm_pow, norm_pow, Complex.norm_real, Real.norm_eq_abs,
     abs_of_pos Real.pi_pos]
   have hexp : Real.exp (-(2 * Real.pi) * |z.im|) * Real.exp (Real.pi * |z.im|) ^ 2 = 1 := by
-    rw [← Real.exp_nat_mul, ← Real.exp_add]; push_cast; ring_nf; exact Real.exp_zero
+    rw [← Real.exp_natCast_mul, ← Real.exp_add]; push_cast; ring_nf; exact Real.exp_zero
   rw [div_le_iff₀ (by positivity)]
   have h2 : (Real.exp (Real.pi * |z.im|) / 4) ^ 2 ≤ ‖Complex.sin ((Real.pi : ℂ) * z)‖ ^ 2 :=
     pow_le_pow_left₀ (by positivity) h 2

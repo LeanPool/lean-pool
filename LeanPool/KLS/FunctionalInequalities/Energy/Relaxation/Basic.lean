@@ -59,7 +59,7 @@ def ApproximatingSequence (x : X) : Type max u v :=
 
 /-- The energy `liminf` of an approximating sequence. -/
 def sequenceEnergy {x : X} (f : P.ApproximatingSequence x) : ENNReal :=
-  liminf (fun n ↦ (P.energy (f.1 n) : ENNReal)) atTop
+  liminf (fun n ↦ (P.energy (f.val n) : ENNReal)) atTop
 
 /-- The sequential relaxation functional associated with the pre-energy.
 
@@ -109,9 +109,9 @@ theorem sequentialRelaxation_comp_le {Y : Type*} [TopologicalSpace Y]
     Q.sequentialRelaxation (T x) ≤ P.sequentialRelaxation x := by
   rw [P.sequentialRelaxation_apply]
   refine le_iInf fun s ↦ ?_
-  choose g hreal henergy using fun n ↦ h (s.1 n)
+  choose g hreal henergy using fun n ↦ h (s.val n)
   have hconv : Tendsto (fun n ↦ Q.toAmbient (g n)) atTop (𝓝 (T x)) := by
-    simpa only [hreal, Function.comp_def] using (hT.tendsto x).comp s.2
+    simpa only [hreal, Function.comp_def] using (hT.tendsto x).comp s.property
   exact (Q.sequentialRelaxation_le_sequenceEnergy ⟨g, hconv⟩).trans
     (liminf_le_liminf (Eventually.of_forall fun n ↦ ENNReal.coe_le_coe.mpr (henergy n)))
 
@@ -135,13 +135,13 @@ theorem sequentialRelaxation_comp_le_mul {Y : Type*} [TopologicalSpace Y]
   rw [P.sequentialRelaxation_apply,
     ENNReal.mul_iInf' (fun htop ↦ absurd htop ENNReal.coe_ne_top) (fun _ ↦ hne)]
   refine le_iInf fun s ↦ ?_
-  choose g hreal henergy using fun n ↦ h (s.1 n)
+  choose g hreal henergy using fun n ↦ h (s.val n)
   have hconv : Tendsto (fun n ↦ Q.toAmbient (g n)) atTop (𝓝 (T x)) := by
-    simpa only [hreal, Function.comp_def] using (hT.tendsto x).comp s.2
+    simpa only [hreal, Function.comp_def] using (hT.tendsto x).comp s.property
   refine (Q.sequentialRelaxation_le_sequenceEnergy ⟨g, hconv⟩).trans ?_
   refine (liminf_le_liminf (Eventually.of_forall fun n ↦ henergy n)).trans_eq ?_
   have hmono : Monotone fun a : ENNReal ↦ (κ : ENNReal) * a := fun _ _ hab ↦ mul_le_mul' le_rfl hab
-  exact (hmono.map_liminf_of_continuousAt (fun n ↦ (P.energy (s.1 n) : ENNReal))
+  exact (hmono.map_liminf_of_continuousAt (fun n ↦ (P.energy (s.val n) : ENNReal))
     ((ENNReal.continuous_const_mul ENNReal.coe_ne_top).continuousAt)).symm
 
 /-- The concrete realization is contained in the finite domain of its relaxation. -/

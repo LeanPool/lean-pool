@@ -606,9 +606,9 @@ theorem logDeriv_weierstrassSigma (z : ℂ) (hz : z ∉ L.lattice) :
       logDeriv (fun z ↦ ∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (l.val : ℂ)) z
         = ∑' l : {l : L.lattice // l ≠ 0}, weierstrassZetaTerm z (l.val : ℂ) := by
     have hkey := logDeriv_tprod_eq_tsum
-      (f := fun (l : {l : L.lattice // l ≠ 0}) (z : ℂ) ↦ weierstrassSigmaTerm z (l.1 : ℂ))
+      (f := fun (l : {l : L.lattice // l ≠ 0}) (z : ℂ) ↦ weierstrassSigmaTerm z (l.val : ℂ))
       hopen (show z ∈ (↑L.lattice : Set ℂ)ᶜ from hz) hfacne
-      (fun l ↦ (differentiable_weierstrassSigmaTerm (l.1 : ℂ)).differentiableOn)
+      (fun l ↦ (differentiable_weierstrassSigmaTerm (l.val : ℂ)).differentiableOn)
       ((L.summable_weierstrassZetaTerm z hz).congr fun l ↦ (hlogterm l).symm)
       (L.hasProdLocallyUniformly_weierstrassSigmaTerm.hasProdLocallyUniformlyOn
         |>.multipliableLocallyUniformlyOn)
@@ -617,22 +617,22 @@ theorem logDeriv_weierstrassSigma (z : ℂ) (hz : z ∉ L.lattice) :
     exact tsum_congr hlogterm
   have hmul : logDeriv L.weierstrassSigma z
       = logDeriv (fun z : ℂ ↦ z) z
-        + logDeriv (fun z ↦ ∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (l.1 : ℂ)) z :=
+        + logDeriv (fun z ↦ ∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (l.val : ℂ)) z :=
     logDeriv_mul (f := fun z : ℂ ↦ z)
-      (g := fun z ↦ ∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (l.1 : ℂ)) z hz0 hprodne
+      (g := fun z ↦ ∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (l.val : ℂ)) z hz0 hprodne
       differentiableAt_id (L.differentiable_tprod_weierstrassSigmaTerm z)
   rw [hmul, hlogP, logDeriv_id', weierstrassZeta]
 
 /-- Each ζ-summand is holomorphic away from the lattice. -/
 private lemma differentiableOn_weierstrassZetaTerm (l : {l : L.lattice // l ≠ 0}) :
-    DifferentiableOn ℂ (fun z ↦ weierstrassZetaTerm z (l.1 : ℂ)) (↑L.lattice)ᶜ := by
+    DifferentiableOn ℂ (fun z ↦ weierstrassZetaTerm z (l.val : ℂ)) (↑L.lattice)ᶜ := by
   intro r hr
-  have hrne : r ≠ (l.1 : ℂ) := by rintro rfl; exact hr l.1.2
-  have hw : (l.1 : ℂ) ≠ 0 := by simpa only [ne_eq, ZeroMemClass.coe_eq_zero] using l.2
-  have hrw : r - (l.1 : ℂ) ≠ 0 := sub_ne_zero.mpr hrne
+  have hrne : r ≠ (l.val : ℂ) := by rintro rfl; exact hr l.val.property
+  have hw : (l.val : ℂ) ≠ 0 := by simpa only [ne_eq, ZeroMemClass.coe_eq_zero] using l.property
+  have hrw : r - (l.val : ℂ) ≠ 0 := sub_ne_zero.mpr hrne
   unfold weierstrassZetaTerm
   refine DifferentiableAt.differentiableWithinAt (((?_ : DifferentiableAt ℂ
-    (fun z : ℂ ↦ 1 / (z - (l.1 : ℂ))) r).add (differentiableAt_const _)).add
+    (fun z : ℂ ↦ 1 / (z - (l.val : ℂ))) r).add (differentiableAt_const _)).add
     (differentiableAt_id.div_const _))
   exact (differentiableAt_const _).div (differentiableAt_id.sub_const _) hrw
 
@@ -640,8 +640,8 @@ private lemma differentiableOn_weierstrassZetaTerm (l : {l : L.lattice // l ≠ 
 private lemma tendstoLocallyUniformlyOn_zetaSum :
     TendstoLocallyUniformlyOn
       (fun (t : Finset {l : L.lattice // l ≠ 0}) (z : ℂ) ↦
-        ∑ l ∈ t, weierstrassZetaTerm z (l.1 : ℂ))
-      (fun z ↦ ∑' l : {l : L.lattice // l ≠ 0}, weierstrassZetaTerm z (l.1 : ℂ))
+        ∑ l ∈ t, weierstrassZetaTerm z (l.val : ℂ))
+      (fun z ↦ ∑' l : {l : L.lattice // l ≠ 0}, weierstrassZetaTerm z (l.val : ℂ))
       atTop (↑L.lattice)ᶜ :=
   hasSumLocallyUniformlyOn_iff_tendstoLocallyUniformlyOn.mp
     L.hasSumLocallyUniformlyOn_weierstrassZetaTerm
@@ -649,7 +649,7 @@ private lemma tendstoLocallyUniformlyOn_zetaSum :
 /-- The ζ-sum is holomorphic away from the lattice. -/
 private lemma differentiableAt_tsum_weierstrassZetaTerm {z : ℂ} (hz : z ∉ L.lattice) :
     DifferentiableAt ℂ
-      (fun z ↦ ∑' l : {l : L.lattice // l ≠ 0}, weierstrassZetaTerm z (l.1 : ℂ)) z := by
+      (fun z ↦ ∑' l : {l : L.lattice // l ≠ 0}, weierstrassZetaTerm z (l.val : ℂ)) z := by
   have hopen : IsOpen ((↑L.lattice : Set ℂ)ᶜ) := L.isClosed_lattice.isOpen_compl
   exact (L.tendstoLocallyUniformlyOn_zetaSum.differentiableOn
     (Eventually.of_forall fun t ↦ DifferentiableOn.fun_sum fun i _ ↦
@@ -657,17 +657,17 @@ private lemma differentiableAt_tsum_weierstrassZetaTerm {z : ℂ} (hz : z ∉ L.
 
 /-- The term-by-term derivative of the ζ-sum has sum `ζ'`. -/
 private lemma hasSum_deriv_zetaTerm {z : ℂ} (hz : z ∉ L.lattice) :
-    HasSum (fun l : {l : L.lattice // l ≠ 0} ↦ 1 / (l.1 : ℂ) ^ 2 - 1 / (z - l.1) ^ 2)
-      (deriv (fun z ↦ ∑' l : {l : L.lattice // l ≠ 0}, weierstrassZetaTerm z (l.1 : ℂ)) z) := by
+    HasSum (fun l : {l : L.lattice // l ≠ 0} ↦ 1 / (l.val : ℂ) ^ 2 - 1 / (z - l.val) ^ 2)
+      (deriv (fun z ↦ ∑' l : {l : L.lattice // l ≠ 0}, weierstrassZetaTerm z (l.val : ℂ)) z) := by
   have hopen : IsOpen ((↑L.lattice : Set ℂ)ᶜ) := L.isClosed_lattice.isOpen_compl
   have hzc : z ∈ (↑L.lattice : Set ℂ)ᶜ := hz
-  have hzne : ∀ l : {l : L.lattice // l ≠ 0}, z ≠ (l.1 : ℂ) := by
-    intro l; rintro rfl; exact hz l.1.2
-  have hwne : ∀ l : {l : L.lattice // l ≠ 0}, (l.1 : ℂ) ≠ 0 := fun l ↦ by simpa only [ne_eq,
-    ZeroMemClass.coe_eq_zero] using l.2
+  have hzne : ∀ l : {l : L.lattice // l ≠ 0}, z ≠ (l.val : ℂ) := by
+    intro l; rintro rfl; exact hz l.val.property
+  have hwne : ∀ l : {l : L.lattice // l ≠ 0}, (l.val : ℂ) ≠ 0 := fun l ↦ by simpa only [ne_eq,
+    ZeroMemClass.coe_eq_zero] using l.property
   have hderivS : HasSum
-      (fun l : {l : L.lattice // l ≠ 0} ↦ deriv (fun z ↦ weierstrassZetaTerm z (l.1 : ℂ)) z)
-      (deriv (fun z ↦ ∑' l : {l : L.lattice // l ≠ 0}, weierstrassZetaTerm z (l.1 : ℂ)) z) := by
+      (fun l : {l : L.lattice // l ≠ 0} ↦ deriv (fun z ↦ weierstrassZetaTerm z (l.val : ℂ)) z)
+      (deriv (fun z ↦ ∑' l : {l : L.lattice // l ≠ 0}, weierstrassZetaTerm z (l.val : ℂ)) z) := by
     rw [HasSum]
     convert! (L.tendstoLocallyUniformlyOn_zetaSum.deriv
       (Eventually.of_forall fun t ↦ DifferentiableOn.fun_sum fun i _ ↦
@@ -679,7 +679,7 @@ private lemma hasSum_deriv_zetaTerm {z : ℂ} (hz : z ∉ L.lattice) :
 
 /-- The value of the term-by-term derivative sum: `-℘ + 1/z²`. -/
 private lemma hasSum_val_zetaTerm {z : ℂ} (hz : z ∉ L.lattice) :
-    HasSum (fun l : {l : L.lattice // l ≠ 0} ↦ 1 / (l.1 : ℂ) ^ 2 - 1 / (z - l.1) ^ 2)
+    HasSum (fun l : {l : L.lattice // l ≠ 0} ↦ 1 / (l.val : ℂ) ^ 2 - 1 / (z - l.val) ^ 2)
       (-L.weierstrassP z + 1 / z ^ 2) := by
   have hz0 : z ≠ 0 := by rintro rfl; exact hz L.lattice.zero_mem
   have hPg : HasSum (fun l : L.lattice ↦ 1 / (l : ℂ) ^ 2 - 1 / (z - l) ^ 2) (-L.weierstrassP z) :=
@@ -703,15 +703,15 @@ private lemma hasSum_val_zetaTerm {z : ℂ} (hz : z ∉ L.lattice) :
       (-L.weierstrassP z - (1 / ((0 : L.lattice) : ℂ) ^ 2 - 1 / (z - ((0 : L.lattice) : ℂ)) ^ 2))
       = -L.weierstrassP z + 1 / z ^ 2 := by simp
   have hfun : (fun l : {l : L.lattice // l ≠ 0} ↦
-        if (l.1 : L.lattice) = 0 then (0 : ℂ) else 1 / (l.1 : ℂ) ^ 2 - 1 / (z - l.1) ^ 2)
-      = fun l : {l : L.lattice // l ≠ 0} ↦ 1 / (l.1 : ℂ) ^ 2 - 1 / (z - l.1) ^ 2 := by
-    ext l; rw [ite_eq_right l.2]
+        if (l.val : L.lattice) = 0 then (0 : ℂ) else 1 / (l.val : ℂ) ^ 2 - 1 / (z - l.val) ^ 2)
+      = fun l : {l : L.lattice // l ≠ 0} ↦ 1 / (l.val : ℂ) ^ 2 - 1 / (z - l.val) ^ 2 := by
+    ext l; rw [ite_eq_right l.property]
   rw [← hval, ← hfun]
   exact (Subtype.val_injective.hasSum_iff hrange).mpr hmod
 
 /-- The derivative of the ζ-sum, computed term by term. -/
 private lemma deriv_tsum_weierstrassZetaTerm {z : ℂ} (hz : z ∉ L.lattice) :
-    deriv (fun z ↦ ∑' l : {l : L.lattice // l ≠ 0}, weierstrassZetaTerm z (l.1 : ℂ)) z
+    deriv (fun z ↦ ∑' l : {l : L.lattice // l ≠ 0}, weierstrassZetaTerm z (l.val : ℂ)) z
       = -L.weierstrassP z + 1 / z ^ 2 :=
   (L.hasSum_deriv_zetaTerm hz).unique (L.hasSum_val_zetaTerm hz)
 
@@ -721,7 +721,7 @@ theorem deriv_weierstrassZeta (z : ℂ) (hz : z ∉ L.lattice) :
   have hz0 : z ≠ 0 := by rintro rfl; exact hz L.lattice.zero_mem
   have h : HasDerivAt (fun z : ℂ ↦ 1 / z) (-1 / z ^ 2) z := by
     simp only [one_div]; exact (hasDerivAt_id z).inv hz0
-  change deriv (fun z ↦ 1 / z + ∑' l : {l : L.lattice // l ≠ 0}, weierstrassZetaTerm z (l.1 : ℂ)) z
+  change deriv (fun z ↦ 1 / z + ∑' l : {l : L.lattice // l ≠ 0}, weierstrassZetaTerm z (l.val : ℂ)) z
     = -L.weierstrassP z
   rw [deriv_fun_add h.differentiableAt (L.differentiableAt_tsum_weierstrassZetaTerm hz), h.deriv,
     L.deriv_tsum_weierstrassZetaTerm hz]

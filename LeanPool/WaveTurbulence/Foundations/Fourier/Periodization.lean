@@ -32,7 +32,7 @@ namespace WaveTurbulence.Fourier
 /-- The compact-open sum agrees with the pointwise lattice sum. -/
 theorem schwartzPeriodization_apply {d : ℕ} (f : 𝓢((Fin d → ℝ), ℂ)) (x : Fin d → ℝ) :
     schwartzPeriodization f x = ∑' n : Fin d → ℤ, f (x + fun i => (n i : ℝ)) := by
-  exact (ContinuousMap.tsum_apply
+  exact (tsum_apply
     (ContinuousMap.summable_of_locally_summable_norm (schwartz_translates_locally_summable f))
       x).symm
 

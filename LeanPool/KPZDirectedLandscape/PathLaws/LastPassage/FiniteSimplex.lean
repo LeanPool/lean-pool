@@ -46,7 +46,7 @@ theorem continuous_jumpCoordinate {k : ℕ} (xy : TimeInterval) (j : Fin (k + 2)
         (continuous_const : Continuous (fun _ : jumpSimplex k xy => xy.val.2))
     · simpa only [PathLaws.Simplex.withEndpoints, Fin.cons_succ, Fin.snoc_castSucc,
       Function.comp_def] using
-        (continuous_apply i).comp (continuous_subtype_val : Continuous (fun t : jumpSimplex k xy
+        (continuous_apply i).comp (continuous_subtypeVal : Continuous (fun t : jumpSimplex k xy
           => t.val))
 
 /-- The length in DOV §2.1 is a finite sum of continuous row increments. -/
@@ -66,8 +66,8 @@ theorem continuous_gapSum_ordinary {k : ℕ} (f : RowProfiles k) (xy : TimeInter
     Continuous (gapSum f (xy := xy)) := by
   -- Each gap is the difference of two fixed continuous row profiles.
   have hgap (j : Fin k) : Continuous (fun t : jumpSimplex k xy => gap f j (t.val j)) :=
-    ((f j.succ).continuous.comp ((continuous_apply j).comp continuous_subtype_val)).sub
-      ((f j.castSucc).continuous.comp ((continuous_apply j).comp continuous_subtype_val))
+    ((f j.succ).continuous.comp ((continuous_apply j).comp continuous_subtypeVal)).sub
+      ((f j.castSucc).continuous.comp ((continuous_apply j).comp continuous_subtypeVal))
   -- The empty sum is covered by the same finite-sum theorem.
   exact continuous_finsetSum _ (fun j _ => hgap j)
 

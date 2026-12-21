@@ -50,7 +50,7 @@ theorem puncturedNormalizationEquiv_coe
     {R : Type u} [CommRing R] [Invertible (3 : R)]
     (x : PuncturedMarkoffSurface R) :
     ((puncturedNormalizationEquiv R x : ↑(normalizedPuncturedSurface R)) :
-      NormalizedPoint R) = toNormalized x.1.1 :=
+      NormalizedPoint R) = toNormalized x.val.val :=
   rfl
 
 /-- Pull a finite set of normalized punctured points back to original punctured coordinates. -/

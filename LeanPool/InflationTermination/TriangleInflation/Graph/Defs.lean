@@ -100,7 +100,7 @@ abbrev PairGraph.Edge (Γ : PairGraph) := {e : Sym2 Γ.V // e ∈ Γ.G.edgeFinse
 
 /-- The sources incident to a vertex. -/
 def PairGraph.inc (Γ : PairGraph) (v : Γ.V) : Finset Γ.Edge :=
-  Finset.univ.filter (fun e => v ∈ (e.1 : Sym2 Γ.V))
+  Finset.univ.filter (fun e => v ∈ (e.val : Sym2 Γ.V))
 
 /-- A target law: a weight function on the binary observed vertices. -/
 abbrev GTarget (Γ : PairGraph) := (Γ.V → Bool) → ℝ
@@ -121,7 +121,7 @@ variable {Γ : PairGraph} {t : ℕ}
 
 /-- The action of a per-source permutation of copy indices on copied observations. -/
 def gPerm (π : Γ.Edge → Equiv.Perm (Fin t)) (o : GObs Γ t) : GObs Γ t :=
-  ⟨o.1, fun e => π e.1 (o.2 e)⟩
+  ⟨o.1, fun e => π e.val (o.2 e)⟩
 
 /-- The induced action on assignments. -/
 def gRelabel (π : Γ.Edge → Equiv.Perm (Fin t)) (ω : GAssign Γ t) : GAssign Γ t :=
@@ -136,7 +136,7 @@ def GSymmetric (t : ℕ) (Δ : GAssign Γ t → ℝ) : Prop :=
 
 /-- The copied observation of the vertex `v` in the copy of the original scenario selected by
 the index vector `ι`. -/
-def copyObs (ι : Γ.Edge → Fin t) (v : Γ.V) : GObs Γ t := ⟨v, fun e => ι e.1⟩
+def copyObs (ι : Γ.Edge → Fin t) (v : Γ.V) : GObs Γ t := ⟨v, fun e => ι e.val⟩
 
 /-- The copied original scenario selected by `ι`: one copied observation per vertex. -/
 def copySet (ι : Γ.Edge → Fin t) : Finset (GObs Γ t) := Finset.univ.image (copyObs ι)
@@ -157,7 +157,7 @@ def gTensorPow (t : ℕ) (P : GTarget Γ) : (Fin t → (Γ.V → Bool)) → ℝ 
 /-- The copied latent ancestors of a copied observation: for each incident source, the copy
 selected by that observation. -/
 def gAncestors (o : GObs Γ t) : Finset (GLatent Γ t) :=
-  (Finset.univ : Finset (Γ.inc o.1)).image (fun e => (e.1, o.2 e))
+  (Finset.univ : Finset (Γ.inc o.1)).image (fun e => (e.val, o.2 e))
 
 /-- The copied latent ancestors of a set of copied observations. -/
 def gAncestorsOf (S : Finset (GObs Γ t)) : Finset (GLatent Γ t) := S.biUnion gAncestors
@@ -190,21 +190,21 @@ def GInjectableRaw (S : Finset (GObs Γ t)) : Prop :=
   (∀ o ∈ S, ∀ p ∈ S, o.1 = p.1 → o = p) ∧ (∀ o ∈ S, ∀ p ∈ S, GSharedAgree o p)
 
 /-- The restriction of an assignment to a set of copied observations. -/
-def gRestrict (S : Finset (GObs Γ t)) (ω : GAssign Γ t) : S → Bool := fun o => ω o.1
+def gRestrict (S : Finset (GObs Γ t)) (ω : GAssign Γ t) : S → Bool := fun o => ω o.val
 
 /-- The outcome pattern that a target law prescribes on a set of copied observations: each
 member reads the bit of the vertex it is a copy of. -/
-def gPartyRead (S : Finset (GObs Γ t)) (w : Γ.V → Bool) : S → Bool := fun o => w o.1.1
+def gPartyRead (S : Finset (GObs Γ t)) (w : Γ.V → Bool) : S → Bool := fun o => w o.val.1
 
 /-- The restriction map between laws on nested sets of copied observations. -/
 def subRestrict {S T : Finset (GObs Γ t)} (h : S ⊆ T) (φ : T → Bool) : S → Bool :=
-  fun o => φ ⟨o.1, h o.2⟩
+  fun o => φ ⟨o.val, h o.property⟩
 
 /-- Reading a block inside an ambient set. When `B ⊆ S` this is `subRestrict`; the `else`
 branch is unreachable and is present only so that the block may be given as a bare `Finset`,
 without carrying the inclusion proof. -/
 def readOnBlock (B S : Finset (GObs Γ t)) (φ : S → Bool) : B → Bool :=
-  fun o => if h : o.1 ∈ S then φ ⟨o.1, h⟩ else false
+  fun o => if h : o.val ∈ S then φ ⟨o.val, h⟩ else false
 
 /-! ## The finite inflation tests -/
 
@@ -329,7 +329,7 @@ identifies these with the recursively expressible ones. -/
 
 /-- Connectivity in the shared-parent graph on a set of copied observations. -/
 def sharedComponent (S : Finset (GObs Γ t)) : S → S → Prop :=
-  Relation.ReflTransGen (fun a b : S => SharesParent a.1 b.1)
+  Relation.ReflTransGen (fun a b : S => SharesParent a.val b.val)
 
 /-- An AI set: every connected component of the shared-parent graph on `S` is injectable
 (AUDIT-NOTES A2). The component of `o` is described by its membership predicate rather than
@@ -367,7 +367,7 @@ structure GModel (Γ : PairGraph) where
   /-- The law of each source. -/
   μ : ∀ e, L e → ℝ
   /-- `resp v c = Pr(outcome at v is 0 | incident sources take the values c)`. -/
-  resp : ∀ v : Γ.V, ((e : Γ.inc v) → L e.1) → ℝ
+  resp : ∀ v : Γ.V, ((e : Γ.inc v) → L e.val) → ℝ
 
 attribute [instance] GModel.fintypeL
 
@@ -380,7 +380,7 @@ def GModel.Valid (M : GModel Γ) : Prop :=
 conditionally independent given the sources. -/
 def GModel.law (M : GModel Γ) : GTarget Γ := fun w =>
   ∑ x : (∀ e : Γ.Edge, M.L e),
-    (∏ e : Γ.Edge, M.μ e (x e)) * ∏ v : Γ.V, respMass (M.resp v (fun e => x e.1)) (w v)
+    (∏ e : Γ.Edge, M.μ e (x e)) * ∏ v : Γ.V, respMass (M.resp v (fun e => x e.val)) (w v)
 
 /-- The compatible set `C_G` of a pair-source scenario, with the finite-latent-alphabet
 boundary described in the file header (AUDIT-NOTES D1). -/

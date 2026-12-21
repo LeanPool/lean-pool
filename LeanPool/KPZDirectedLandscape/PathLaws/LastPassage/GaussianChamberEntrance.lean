@@ -76,7 +76,7 @@ theorem gaussian_det_eq_exp_vandermonde {n : ℕ} (y : Fin n → ℝ)
         (ProbabilityTheory.gaussianPDFReal 0 t (y j) *
           Real.exp (ε * y j / (t : ℝ)) ^ (i : ℕ)) := by
     simp only [ProbabilityTheory.gaussianPDFReal_def, sub_zero]
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     have he : -(y j - ε * (i : ℝ)) ^ 2 / (2 * (t : ℝ)) =
         -(ε * (i : ℝ)) ^ 2 / (2 * (t : ℝ)) +
           (-y j ^ 2 / (2 * (t : ℝ)) + (i : ℝ) * (ε * y j / (t : ℝ))) := by ring

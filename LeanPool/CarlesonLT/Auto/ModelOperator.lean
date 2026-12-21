@@ -124,7 +124,7 @@ def rhoNN (α : Fin n → ℕ) (x : Rn n) : ℝ≥0 :=
 /-- The anisotropic norm `ρ(x) = max_i |x_i|^{1/α_i}` (paper, §1). -/
 def rho (α : Fin n → ℕ) (x : Rn n) : ℝ := rhoNN α x
 
-theorem rho_nonneg (α : Fin n → ℕ) (x : Rn n) : 0 ≤ rho α x := (rhoNN α x).2
+theorem rho_nonneg (α : Fin n → ℕ) (x : Rn n) : 0 ≤ rho α x := (rhoNN α x).val_nonneg
 
 theorem coord_rpow_le_rhoNN (α : Fin n → ℕ) (x : Rn n) (i : Fin n) :
     ‖x i‖₊ ^ ((α i : ℝ)⁻¹) ≤ rhoNN α x :=
@@ -1715,7 +1715,7 @@ theorem normM_lt_top (α : Fin n → ℕ) (hα : ∀ i, 1 ≤ α i) {ν : ℕ} {
   have hB : ∀ k : Fin (ν + 1), ∀ i : Fin k → Fin n, ∃ B : ℝ, ∀ ξ ∈ {ξ : Rn n | rho α ξ = 1},
       ‖iterPartial k m i ξ‖ ≤ B := fun k i =>
     hS.exists_bound_of_continuousOn
-      ((continuousOn_iterPartial α hm (Nat.lt_succ_iff.mp k.2) i).mono hsub)
+      ((continuousOn_iterPartial α hm (Nat.lt_succ_iff.mp k.isLt) i).mono hsub)
   choose B hB using hB
   set Btot : ℝ := ∑ k : Fin (ν + 1), ∑ i : Fin k → Fin n, |B k i|
   refine lt_of_le_of_lt ?_ (ENNReal.ofReal_lt_top (r := Btot))
@@ -2159,7 +2159,7 @@ theorem exists_eq_one_of_ne_zero {r : Fin n → Fin 2} (hr : r ≠ 0) : ∃ j, r
   apply hr
   funext j
   apply Fin.ext
-  have h1 := (r j).2
+  have h1 := (r j).isLt
   have h2 : (r j).val ≠ 1 := fun e => h j (Fin.ext e)
   simp only [Pi.zero_apply, Fin.val_zero]
   omega
@@ -2224,7 +2224,7 @@ theorem rho_sub_bounds_of_mem_suppBox (α : Fin n → ℕ) (hα : ∀ i, 1 ≤ �
     have hξi := hξ i
     simp only [Tile.cω0, PiLp.toLp_apply] at hξi
     rw [abs_lt] at hξi
-    have hri : ((r i : ℕ) : ℝ) ≤ 1 := by exact_mod_cast Nat.lt_succ_iff.mp (r i).2
+    have hri : ((r i : ℕ) : ℝ) ≤ 1 := by exact_mod_cast Nat.lt_succ_iff.mp (r i).isLt
     have hri0 : (0 : ℝ) ≤ ((r i : ℕ) : ℝ) := Nat.cast_nonneg _
     have h1 : |(ξ - N) i| ≤ side α (-P.k) i := by
       simp only [PiLp.sub_apply]
@@ -2944,8 +2944,8 @@ theorem thm_3_2_of_key (α : Fin n → ℕ) (hα : ∀ i, 1 ≤ α i) {r : Fin n
     obtain ⟨N, hNF, hN⟩ := Finset.exists_mem_eq_sup' hF (fun N => ‖modelOpHO α r m N g x‖)
     have hNl : N ∈ l := Finset.mem_toList.mpr hNF
     obtain ⟨k, hk⟩ := List.mem_iff_get.mp hNl
-    refine ⟨k, k.2, ?_⟩
-    simp only [e, List.getD_eq_getElem _ _ k.2]
+    refine ⟨k, k.isLt, ?_⟩
+    simp only [e, List.getD_eq_getElem _ _ k.isLt]
     rw [show l[(k : ℕ)] = N from hk]
     exact hN.symm
   have hpm : ∀ k, MeasurableSet {x | p x k} := by
@@ -5472,7 +5472,7 @@ theorem lintegral_eq_tsum_jSet (α : Fin n → ℕ) (hα : ∀ i, 1 ≤ α i) (h
     obtain ⟨J, hJ, hx⟩ := exists_mem_jSet α hα hn T hT x
     exact Set.mem_iUnion.mpr ⟨⟨J, hJ⟩, hx⟩
   rw [← lintegral_iUnion (fun J => DCube.measurableSet_toSet α _)
-    (fun J J' hne => jSet_disjoint α T J.2 J'.2 (fun h => hne (Subtype.ext h))), hU,
+    (fun J J' hne => jSet_disjoint α T J.property J'.property (fun h => hne (Subtype.ext h))), hU,
     Measure.restrict_univ]
 
 /-! ### Auxiliary weight estimates for the tree estimate -/
@@ -5908,7 +5908,7 @@ theorem K1_le (α : Fin n → ℕ) (hα : ∀ i, 1 ≤ α i) (hn : 0 < n) {r : F
               (1 + ((2 : ℝ) ^ P.k)⁻¹ * rho α (x₀ - P.cI α)) ^ (-a))) := by
             refine Finset.sum_le_sum fun P hP => ?_
             obtain ⟨hPT, hPk⟩ := Finset.mem_filter.mp hP
-            have := K1_term_le α hα hr ν hν1 hm hE hN T J.2.1 hPT hPk hε (hc P hPT)
+            have := K1_term_le α hα hr ν hν1 hm hE hN T J.property.1 hPT hPk hε (hc P hPT)
               (hmass P hPT) hx₀
             refine this.trans (le_of_eq ?_)
             congr 1
@@ -6203,13 +6203,13 @@ theorem tsum_volume_relevant_le (α : Fin n → ℕ) (hα : ∀ i, 1 ≤ α i) (
     intro J J' hne
     simp only [Function.onFun, S]
     split_ifs
-    · exact jSet_disjoint α T J.2 J'.2 (fun h => hne (Subtype.ext h))
+    · exact jSet_disjoint α T J.property J'.property (fun h => hne (Subtype.ext h))
     all_goals simp
   rw [← measure_iUnion hdisj hmeas, ← Tile.volume_bigBox]
   refine measure_mono (Set.iUnion_subset fun J => ?_)
   simp only [S]
   split_ifs with h
-  · exact J_subset_bigBox α hα hn hT J.2 h
+  · exact J_subset_bigBox α hα hn hT J.property h
   · exact Set.empty_subset _
 
 /-! ### The case of `1`-trees (paper, §7.1, texline~672–690) -/
@@ -6361,7 +6361,7 @@ theorem K2_oneTree_le (α : Fin n → ℕ) (hα : ∀ i, 1 ≤ α i) (hn : 0 < n
         _ ≤ ENNReal.ofReal K * ENNReal.ofReal (C2 * μ * (2 : ℝ) ^ ((J : DCube n).k * (absA α :
             ℤ))) := by
             gcongr
-            exact hGJ E hE N hN top T hT μ hμ hmass J J.2
+            exact hGJ E hE N hN top T hT μ hμ hmass J J.property
         _ = ENNReal.ofReal (K * C2 * μ) * volume ((J : DCube n).toSet α) := by
             rw [DCube.volume_toSet, ← ENNReal.ofReal_mul hK, ← ENNReal.ofReal_mul (by positivity)]
             congr 1; ring
@@ -7704,7 +7704,7 @@ theorem tsum_indicator_setLIntegral_jSet (α : Fin n → ℕ) (hα : ∀ i, 1 �
       refine Set.eq_empty_of_forall_notMem fun x hx => ?_
       obtain ⟨J', hJ', hx'⟩ := Set.mem_iUnion₂.mp hx.1
       have hne : (J : DCube n) ≠ (J' : DCube n) := fun h => hJ (h ▸ hJ')
-      exact Set.disjoint_left.mp (jSet_disjoint α T J.2 J'.2 hne) hx.2 hx'
+      exact Set.disjoint_left.mp (jSet_disjoint α T J.property J'.property hne) hx.2 hx'
     rw [this, Measure.restrict_empty, lintegral_zero_measure]
 
 /-- Cauchy–Schwarz on a set: `∫_U g ≤ |U|^{1/2} ‖g‖₂`. -/
@@ -7883,7 +7883,7 @@ theorem K2_twoTree_le (α : Fin n → ℕ) (hα : ∀ i, 1 ≤ α i) (hn : 0 < n
         _ = (a + ENNReal.ofReal K1 * bJ) * volume GJ := lintegral_indicator_const hGm _
         _ ≤ (a + ENNReal.ofReal K1 * bJ) *
               ENNReal.ofReal (C2 * μ * (2 : ℝ) ^ ((J : DCube n).k * (absA α : ℤ))) :=
-            mul_le_mul' le_rfl (hGJ E hE N hN top T hT μ hμ hmass J J.2)
+            mul_le_mul' le_rfl (hGJ E hE N hN top T hT μ hμ hmass J J.property)
         _ = ENNReal.ofReal (C2 * μ) * ((a + ENNReal.ofReal K1 * bJ) *
               volume ((J : DCube n).toSet α)) := by
             rw [DCube.volume_toSet, ENNReal.ofReal_mul (by positivity)]

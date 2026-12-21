@@ -33,21 +33,21 @@ def matA : SL2Z := ⟨!![1, 2; 0, 1], by simp [Matrix.det_fin_two]⟩
 /-- Sanov's lower unipotent generator, with off-diagonal entry two. -/
 def matB : SL2Z := ⟨!![1, 0; 2, 1], by simp [Matrix.det_fin_two]⟩
 
-lemma matA_npow_val (n : ℕ) : (matA ^ n : SL2Z).1 = !![1, 2 * (n : ℤ); 0, 1] := by
+lemma matA_npow_val (n : ℕ) : (matA ^ n : SL2Z).val = !![1, 2 * (n : ℤ); 0, 1] := by
   induction n with
   | zero => ext i j; fin_cases i <;> fin_cases j <;> simp
   | succ n ih =>
     rw [pow_succ, SpecialLinearGroup.coe_mul, ih]
     ext i j; fin_cases i <;> fin_cases j <;> simp [matA, Matrix.mul_apply]; ring
 
-lemma matB_npow_val (n : ℕ) : (matB ^ n : SL2Z).1 = !![1, 0; 2 * (n : ℤ), 1] := by
+lemma matB_npow_val (n : ℕ) : (matB ^ n : SL2Z).val = !![1, 0; 2 * (n : ℤ), 1] := by
   induction n with
   | zero => ext i j; fin_cases i <;> fin_cases j <;> simp
   | succ n ih =>
     rw [pow_succ, SpecialLinearGroup.coe_mul, ih]
     ext i j; fin_cases i <;> fin_cases j <;> simp [matB, Matrix.mul_apply]; ring
 
-lemma matA_zpow_val (k : ℤ) : (matA ^ k : SL2Z).1 = !![1, 2 * k; 0, 1] := by
+lemma matA_zpow_val (k : ℤ) : (matA ^ k : SL2Z).val = !![1, 2 * k; 0, 1] := by
   cases k with
   | ofNat n => simpa using matA_npow_val n
   | negSucc n =>
@@ -55,7 +55,7 @@ lemma matA_zpow_val (k : ℤ) : (matA ^ k : SL2Z).1 = !![1, 2 * k; 0, 1] := by
     simp [Int.negSucc_eq]
     omega
 
-lemma matB_zpow_val (k : ℤ) : (matB ^ k : SL2Z).1 = !![1, 0; 2 * k, 1] := by
+lemma matB_zpow_val (k : ℤ) : (matB ^ k : SL2Z).val = !![1, 0; 2 * k, 1] := by
   cases k with
   | ofNat n => simpa using matB_npow_val n
   | negSucc n =>
@@ -69,7 +69,7 @@ def sanovHom : FreeGroup (Fin 2) →* SL2Z :=
 
 /-- Action of `SL₂(ℤ)` on `ℤ × ℤ`. -/
 def actSL (M : SL2Z) (v : ℤ × ℤ) : ℤ × ℤ :=
-  (M.1 0 0 * v.1 + M.1 0 1 * v.2, M.1 1 0 * v.1 + M.1 1 1 * v.2)
+  (M.val 0 0 * v.1 + M.val 0 1 * v.2, M.val 1 0 * v.1 + M.val 1 1 * v.2)
 
 lemma actSL_one (v : ℤ × ℤ) : actSL 1 v = v := by
   rcases v with ⟨p, q⟩
@@ -336,10 +336,10 @@ lemma sanovHom_injective : Function.Injective sanovHom := by
 
 /-- Every entry of the difference from the identity is divisible by `m`. -/
 def CongMod (m : ℤ) (M : SL2Z) : Prop :=
-  m ∣ (M.1 0 0 - 1) ∧ m ∣ M.1 0 1 ∧ m ∣ M.1 1 0 ∧ m ∣ (M.1 1 1 - 1)
+  m ∣ (M.val 0 0 - 1) ∧ m ∣ M.val 0 1 ∧ m ∣ M.val 1 0 ∧ m ∣ (M.val 1 1 - 1)
 
 lemma sl2z_inv_entries (M : SL2Z) :
-    (M⁻¹ : SL2Z).1 = !![M.1 1 1, -M.1 0 1; -M.1 1 0, M.1 0 0] := by
+    (M⁻¹ : SL2Z).val = !![M.val 1 1, -M.val 0 1; -M.val 1 0, M.val 0 0] := by
   rw [SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]
 
 /-- The principal congruence subgroup of level `m` in `SL₂(ℤ)`. -/
@@ -349,10 +349,10 @@ def congSubgroup (m : ℤ) : Subgroup SL2Z where
     refine ⟨?_, ?_, ?_, ?_⟩ <;> simp
   mul_mem' := by
     rintro M N ⟨⟨a, ha⟩, ⟨b, hb⟩, ⟨c, hc⟩, ⟨d, hd⟩⟩ ⟨⟨e, he⟩, ⟨f, hf⟩, ⟨g, hg⟩, ⟨h, hh⟩⟩
-    have hM00 : M.1 0 0 = 1 + m * a := by linarith
-    have hM11 : M.1 1 1 = 1 + m * d := by linarith
-    have hN00 : N.1 0 0 = 1 + m * e := by linarith
-    have hN11 : N.1 1 1 = 1 + m * h := by linarith
+    have hM00 : M.val 0 0 = 1 + m * a := by linarith
+    have hM11 : M.val 1 1 = 1 + m * d := by linarith
+    have hN00 : N.val 0 0 = 1 + m * e := by linarith
+    have hN11 : N.val 1 1 = 1 + m * h := by linarith
     refine ⟨?_, ?_, ?_, ?_⟩
     · refine ⟨a + e + m * (a * e + b * g), ?_⟩
       simp only [SpecialLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two]
@@ -375,21 +375,21 @@ lemma commutator_mem_congSubgroup_sq {m : ℤ} {M N : SL2Z}
     ⁅M, N⁆ ∈ congSubgroup (m ^ 2) := by
   rcases hM with ⟨⟨a, ha⟩, ⟨b, hb⟩, ⟨c, hc⟩, ⟨d, hd⟩⟩
   rcases hN with ⟨⟨e, he⟩, ⟨f, hf⟩, ⟨g, hg⟩, ⟨h, hh⟩⟩
-  have hM00 : M.1 0 0 = 1 + m * a := by linarith
-  have hM11 : M.1 1 1 = 1 + m * d := by linarith
-  have hN00 : N.1 0 0 = 1 + m * e := by linarith
-  have hN11 : N.1 1 1 = 1 + m * h := by linarith
+  have hM00 : M.val 0 0 = 1 + m * a := by linarith
+  have hM11 : M.val 1 1 = 1 + m * d := by linarith
+  have hN00 : N.val 0 0 = 1 + m * e := by linarith
+  have hN11 : N.val 1 1 = 1 + m * h := by linarith
   set P : SL2Z := M⁻¹ * N⁻¹
-  have hcomm_eq : (⁅M, N⁆ : SL2Z).1 - 1 = (M.1 * N.1 - N.1 * M.1) * P.1 := by
+  have hcomm_eq : (⁅M, N⁆ : SL2Z).val - 1 = (M.val * N.val - N.val * M.val) * P.val := by
     have hMN : (⁅M, N⁆ : SL2Z) = (M * N) * P := by
       simp [P, commutatorElement_def, mul_assoc]
     have hNM : (N * M) * P = 1 := by
       simp [P, mul_assoc]
-    have hNM1 : N.1 * M.1 * P.1 = 1 := by
+    have hNM1 : N.val * M.val * P.val = 1 := by
       have := congrArg Subtype.val hNM
       simpa [SpecialLinearGroup.coe_mul] using this
     rw [hMN, SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_mul, sub_mul, hNM1]
-  have hdiff : ∀ i j : Fin 2, m ^ 2 ∣ (M.1 * N.1 - N.1 * M.1) i j := by
+  have hdiff : ∀ i j : Fin 2, m ^ 2 ∣ (M.val * N.val - N.val * M.val) i j := by
     intro i j
     have hi : i = 0 ∨ i = 1 := by omega
     have hj : j = 0 ∨ j = 1 := by omega
@@ -406,7 +406,7 @@ lemma commutator_mem_congSubgroup_sq {m : ℤ} {M N : SL2Z}
     · refine ⟨c * f - g * b, ?_⟩
       simp only [Matrix.sub_apply, Matrix.mul_apply, Fin.sum_univ_two]
       rw [hb, hc, hM11, hf, hg, hN11]; ring
-  have hprod : ∀ i j : Fin 2, m ^ 2 ∣ ((⁅M, N⁆ : SL2Z).1 - 1) i j := by
+  have hprod : ∀ i j : Fin 2, m ^ 2 ∣ ((⁅M, N⁆ : SL2Z).val - 1) i j := by
     intro i j
     rw [hcomm_eq, Matrix.mul_apply, Fin.sum_univ_two]
     exact dvd_add (dvd_mul_of_dvd_left (hdiff i 0) _) (dvd_mul_of_dvd_left (hdiff i 1) _)
@@ -466,13 +466,13 @@ theorem derivedOmega_freeGroup_fin2 : derivedOmega (FreeGroup (Fin 2)) = ⊥ := 
   rw [Subgroup.mem_bot]
   have hcong : ∀ n : ℕ, CongMod ((2 : ℤ) ^ (2 ^ n)) (sanovHom w) := fun n =>
     derivedSeries_F2_le_cong n (Subgroup.mem_iInf.1 hw n)
-  have h00 : (sanovHom w).1 0 0 = 1 :=
+  have h00 : (sanovHom w).val 0 0 = 1 :=
     sub_eq_zero.1 (eq_zero_of_forall_pow_two_dvd fun n => (hcong n).1)
-  have h01 : (sanovHom w).1 0 1 = 0 :=
+  have h01 : (sanovHom w).val 0 1 = 0 :=
     eq_zero_of_forall_pow_two_dvd fun n => (hcong n).2.1
-  have h10 : (sanovHom w).1 1 0 = 0 :=
+  have h10 : (sanovHom w).val 1 0 = 0 :=
     eq_zero_of_forall_pow_two_dvd fun n => (hcong n).2.2.1
-  have h11 : (sanovHom w).1 1 1 = 1 :=
+  have h11 : (sanovHom w).val 1 1 = 1 :=
     sub_eq_zero.1 (eq_zero_of_forall_pow_two_dvd fun n => (hcong n).2.2.2)
   have hone : sanovHom w = 1 := by
     ext i j
@@ -527,8 +527,8 @@ lemma act_xor (b₁ b₂ : Bool) (u : FreeGroup (Fin 2)) :
 
 instance : Group F2Semi where
   one := ⟨1, false⟩
-  mul x y := ⟨x.1 * act x.2 y.1, xor x.2 y.2⟩
-  inv x := ⟨act x.2 x.1⁻¹, x.2⟩
+  mul x y := ⟨x.fst * act x.snd y.fst, xor x.snd y.snd⟩
+  inv x := ⟨act x.snd x.fst⁻¹, x.snd⟩
   mul_assoc x y z := by
     rcases x with ⟨u, bx⟩; rcases y with ⟨v, by_⟩; rcases z with ⟨w, bz⟩
     change (⟨(u * act bx v) * act (xor bx by_) w, xor (xor bx by_) bz⟩ : F2Semi) =
@@ -552,44 +552,44 @@ instance : Group F2Semi where
     · exact Bool.xor_self b
 
 lemma derivedSeries_le (n : ℕ) :
-    ∀ x ∈ Subgroup.derivedSeries F2Semi (n + 1), x.2 = false ∧
-      x.1 ∈ Subgroup.derivedSeries (FreeGroup (Fin 2)) n := by
+    ∀ x ∈ Subgroup.derivedSeries F2Semi (n + 1), x.snd = false ∧
+      x.fst ∈ Subgroup.derivedSeries (FreeGroup (Fin 2)) n := by
   induction n with
   | zero =>
     intro x hx
     let K0 : Subgroup F2Semi :=
-      { carrier := {y : F2Semi | y.2 = false}
+      { carrier := {y : F2Semi | y.snd = false}
         one_mem' := rfl
         mul_mem' := fun {a b} ha hb => by
-          change xor a.2 b.2 = false
+          change xor a.snd b.snd = false
           rw [ha, hb]; rfl
         inv_mem' := fun {a} ha => ha }
     have hle : Subgroup.derivedSeries F2Semi 1 ≤ K0 := by
       rw [Subgroup.derivedSeries_one, _root_.commutator_def, Subgroup.commutator_le]
       intro a _ b _
-      change xor (xor (xor a.2 b.2) a.2) b.2 = false
-      cases a.2 <;> cases b.2 <;> rfl
+      change xor (xor (xor a.snd b.snd) a.snd) b.snd = false
+      cases a.snd <;> cases b.snd <;> rfl
     exact ⟨hle hx, Subgroup.mem_top _⟩
   | succ n ih =>
     let K : Subgroup F2Semi :=
-      { carrier := {y : F2Semi | y.2 = false ∧
-          y.1 ∈ Subgroup.derivedSeries (FreeGroup (Fin 2)) (n + 1)}
+      { carrier := {y : F2Semi | y.snd = false ∧
+          y.fst ∈ Subgroup.derivedSeries (FreeGroup (Fin 2)) (n + 1)}
         one_mem' := ⟨rfl, Subgroup.one_mem _⟩
         mul_mem' := fun {a b} ha hb => by
           refine ⟨?_, ?_⟩
-          · change xor a.2 b.2 = false; rw [ha.1, hb.1]; rfl
-          · change a.1 * act a.2 b.1 ∈ _; rw [ha.1, act_false]; exact Subgroup.mul_mem _ ha.2 hb.2
+          · change xor a.snd b.snd = false; rw [ha.1, hb.1]; rfl
+          · change a.fst * act a.snd b.fst ∈ _; rw [ha.1, act_false]; exact Subgroup.mul_mem _ ha.2 hb.2
         inv_mem' := fun {a} ha => by
           refine ⟨ha.1, ?_⟩
-          change act a.2 a.1⁻¹ ∈ _; rw [ha.1, act_false]; exact Subgroup.inv_mem _ ha.2 }
+          change act a.snd a.fst⁻¹ ∈ _; rw [ha.1, act_false]; exact Subgroup.inv_mem _ ha.2 }
     have hle : Subgroup.derivedSeries F2Semi (n + 2) ≤ K := by
       rw [Subgroup.derivedSeries_succ, Subgroup.commutator_le]
       intro a ha b hb
       obtain ⟨ha2, ha1⟩ := ih a ha
       obtain ⟨hb2, hb1⟩ := ih b hb
       refine ⟨?_, ?_⟩
-      · change xor (xor (xor a.2 b.2) a.2) b.2 = false; rw [ha2, hb2]; rfl
-      · have hcomm : (⁅a, b⁆ : F2Semi).1 = ⁅a.1, b.1⁆ := by
+      · change xor (xor (xor a.snd b.snd) a.snd) b.snd = false; rw [ha2, hb2]; rfl
+      · have hcomm : (⁅a, b⁆ : F2Semi).fst = ⁅a.fst, b.fst⁆ := by
           rcases a with ⟨au, ab⟩
           rcases b with ⟨bu, bb⟩
           simp only at ha2 hb2
@@ -605,8 +605,8 @@ lemma derivedOmega_eq_bot : derivedOmega F2Semi = ⊥ := by
   rw [eq_bot_iff]
   intro x hx
   rw [Subgroup.mem_bot]
-  have h1 : x.2 = false := (derivedSeries_le 0 x (Subgroup.mem_iInf.1 hx 1)).1
-  have h2 : x.1 ∈ derivedOmega (FreeGroup (Fin 2)) :=
+  have h1 : x.snd = false := (derivedSeries_le 0 x (Subgroup.mem_iInf.1 hx 1)).1
+  have h2 : x.fst ∈ derivedOmega (FreeGroup (Fin 2)) :=
     Subgroup.mem_iInf.2 fun n => (derivedSeries_le n x (Subgroup.mem_iInf.1 hx (n + 1))).2
   rw [derivedOmega_freeGroup_fin2, Subgroup.mem_bot] at h2
   rcases x with ⟨u, b⟩
@@ -664,7 +664,7 @@ lemma etaF2_conj (u : FreeGroup (Fin 2)) :
 
 /-- Left inverse `F₂ ⋊ C₂ → Q`. -/
 def fromF2Semi : F2Semi →* OneRelatorGroup aSqRelator where
-  toFun x := etaF2 x.1 * (if x.2 then PresentedGroup.of 0 else 1)
+  toFun x := etaF2 x.fst * (if x.snd then PresentedGroup.of 0 else 1)
   map_one' := by
     change etaF2 1 * (if false then PresentedGroup.of 0 else 1) = 1
     simp

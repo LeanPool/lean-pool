@@ -46,8 +46,8 @@ theorem image_starConvex_isSimplyConnected
   let κ : Circle × unitInterval → ℂ := fun z =>
     z.2.val • q + (1 - z.2.val) • j (φ z.1)
   have hκc : Continuous κ := by
-    exact ((continuous_subtype_val.comp continuous_snd).smul continuous_const).add
-      ((continuous_const.sub (continuous_subtype_val.comp continuous_snd)).smul
+    exact ((continuous_subtypeVal.comp continuous_snd).smul continuous_const).add
+      ((continuous_const.sub (continuous_subtypeVal.comp continuous_snd)).smul
         (hθ.comp continuous_fst))
   have hκA : ∀ z, κ z ∈ A := fun z => hstar (hθA z.1)
     z.2.property.1 (sub_nonneg.mpr z.2.property.2) (by ring)

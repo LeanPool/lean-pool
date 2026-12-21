@@ -47,14 +47,14 @@ theorem card_prefix {i h : ℕ} (hi : i ≤ h) (c : Cell i) :
   obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le hi
   rw [Nat.add_sub_cancel_left, ← card_cell]
   let suffix (x : {x : Cell (i + j) // ancestor hi x = c}) : Cell j :=
-    fun a => x.1 (Fin.natAdd i a)
+    fun a => x.val (Fin.natAdd i a)
   apply Fintype.card_congr (Equiv.ofBijective suffix ?_)
   constructor
   · intro x y e
     apply Subtype.ext
     funext a
     induction a using Fin.addCases with
-    | left a => exact (congrFun x.2 a).trans (congrFun y.2 a).symm
+    | left a => exact (congrFun x.property a).trans (congrFun y.property a).symm
     | right a => exact congrFun e a
   · intro z
     exact ⟨⟨Fin.append c z, funext (Fin.append_left' c z)⟩, funext (Fin.append_right c z)⟩

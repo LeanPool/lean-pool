@@ -224,7 +224,7 @@ theorem integrable_slice_dom (hK : DeltaKernel F A b M) {ℓ : Mom d} (hℓ : �
 
 theorem continuous_slice (hK : DeltaKernel F A b M) (ℓ : Mom d) (t : ℝ) :
     Continuous (fun w : ↥(ℝ ∙ ℓ)ᗮ => F ℓ (t • unitVec ℓ + w)) :=
-  (hK.continuous_right ℓ).comp (continuous_const.add continuous_subtype_val)
+  (hK.continuous_right ℓ).comp (continuous_const.add continuous_subtypeVal)
 
 theorem integrable_slice (hK : DeltaKernel F A b M) {ℓ : Mom d} (hℓ : ℓ ≠ 0) (t : ℝ) :
     Integrable (fun w : ↥(ℝ ∙ ℓ)ᗮ => F ℓ (t • unitVec ℓ + w)) :=

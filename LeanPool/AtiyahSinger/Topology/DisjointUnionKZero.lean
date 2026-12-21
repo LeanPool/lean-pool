@@ -160,12 +160,12 @@ private theorem finiteRank (A : ∀ i, FiniteBundle (X i)) : IsFiniteRank (fiber
       proj_toFun := by
         rintro z ⟨⟨w, hw, rfl⟩, _⟩
         change Sigma.mk i (h (j w)).1 = Sigma.mk i w.proj
-        rw [OpenPartialHomeomorph.lift_openEmbedding_apply]
+        rw [OpenPartialHomeomorph.liftOpenEmbedding_apply]
         exact congrArg (Sigma.mk i) (e.proj_toFun w hw) }
   refine ⟨r, t, ⟨x, hx, rfl⟩, ?_⟩
   rintro y ⟨w, hw, rfl⟩
   change IsLinearMap ℂ (fun v ↦ (h (j ⟨w, v⟩)).2)
-  simp only [h, OpenPartialHomeomorph.lift_openEmbedding_apply]
+  simp only [h, OpenPartialHomeomorph.liftOpenEmbedding_apply]
   exact hlinear w hw
 
 private abbrev glued (A : ∀ i, FiniteBundle (X i)) : FiniteBundle (Σ i, X i) :=

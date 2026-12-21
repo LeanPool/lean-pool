@@ -33,8 +33,8 @@ local infix:50 " ⊢ " => enables es
 /-- A rollback of event `e` on configuration `c` is a maximal configuration `m`
     with `m ⊆ c` and `e ∉ m`. -/
 def isRollback (c : Conf es) (e : es.Event) (m : Conf es) : Prop :=
-  m.1 ⊆ c.1 ∧ e ∉ m.1 ∧
-  ∀ m' : Conf es, m'.1 ⊆ c.1 → e ∉ m'.1 → m.1 ⊆ m'.1 → m'.1 ⊆ m.1
+  m.val ⊆ c.val ∧ e ∉ m.val ∧
+  ∀ m' : Conf es, m'.val ⊆ c.val → e ∉ m'.val → m.val ⊆ m'.val → m'.val ⊆ m.val
 
 /-- The set of all rollbacks of event `e` on configuration `c`. -/
 def Rollbacks (c : Conf es) (e : es.Event) : Set (Conf es) :=
@@ -42,24 +42,24 @@ def Rollbacks (c : Conf es) (e : es.Event) : Set (Conf es) :=
 
 /-- Candidate configurations for rollback. -/
 def RollbackCandidates (c : Conf es) (e : es.Event) : Set (Conf es) :=
-  {m | m.1 ⊆ c.1 ∧ e ∉ m.1}
+  {m | m.val ⊆ c.val ∧ e ∉ m.val}
 
 @[simp] lemma rollback_subset {c : Conf es} {e : es.Event} {m : Conf es}
-    (h : isRollback es c e m) : m.1 ⊆ c.1 :=
+    (h : isRollback es c e m) : m.val ⊆ c.val :=
   h.1
 
 @[simp] lemma rollback_not_mem {c : Conf es} {e : es.Event} {m : Conf es}
-    (h : isRollback es c e m) : e ∉ m.1 :=
+    (h : isRollback es c e m) : e ∉ m.val :=
   h.2.1
 
 lemma rollback_maximal {c : Conf es} {e : es.Event} {m : Conf es}
     (h : isRollback es c e m) :
-    ∀ m' : Conf es, m'.1 ⊆ c.1 → e ∉ m'.1 → m.1 ⊆ m'.1 → m'.1 ⊆ m.1 :=
+    ∀ m' : Conf es, m'.val ⊆ c.val → e ∉ m'.val → m.val ⊆ m'.val → m'.val ⊆ m.val :=
   h.2.2
 
 lemma isRollback_iff_maximal {c : Conf es} {e : es.Event} {m : Conf es} :
     isRollback es c e m ↔ m ∈ RollbackCandidates es c e ∧
-      ∀ m' : Conf es, m' ∈ RollbackCandidates es c e → m.1 ⊆ m'.1 → m'.1 ⊆ m.1 := by
+      ∀ m' : Conf es, m' ∈ RollbackCandidates es c e → m.val ⊆ m'.val → m'.val ⊆ m.val := by
   constructor
   · intro h
     exact ⟨⟨h.1, h.2.1⟩, fun m' ⟨hm'sub, hm'not⟩ hsubset => h.2.2 m' hm'sub hm'not hsubset⟩
@@ -68,42 +68,42 @@ lemma isRollback_iff_maximal {c : Conf es} {e : es.Event} {m : Conf es} :
       hmax m' ⟨hm'sub, hm'not⟩ hsubset⟩
 
 lemma rollback_subset_future {c : Conf es} {e : es.Event} {m : Conf es}
-    (h : isRollback es c e m) : m.1 ⊆ c.1 \ es.future e := by
+    (h : isRollback es c e m) : m.val ⊆ c.val \ es.future e := by
   intro x hx
-  exact ⟨h.1 hx, fun hxFuture => h.2.1 ((m.2).2 hx hxFuture)⟩
+  exact ⟨h.1 hx, fun hxFuture => h.2.1 ((m.property).2 hx hxFuture)⟩
 
 /-- Removing the future of `e` from a configuration keeps it a configuration. -/
 lemma rollback_future_isConf {c : Conf es} {e : es.Event} :
-    isConf es (c.1 \ es.future e) := by
-  refine ⟨fun ⟨h₁c, _⟩ ⟨h₂c, _⟩ => c.2.1 h₁c h₂c, ?_⟩
+    isConf es (c.val \ es.future e) := by
+  refine ⟨fun ⟨h₁c, _⟩ ⟨h₂c, _⟩ => c.property.1 h₁c h₂c, ?_⟩
   intro x y ⟨hxc, hxf⟩ hy
-  exact ⟨c.2.2 hxc hy, fun hyf => hxf (le_trans hyf hy)⟩
+  exact ⟨c.property.2 hxc hy, fun hyf => hxf (le_trans hyf hy)⟩
 
 /-- The canonical rollback configuration: remove all events causally after `e`. -/
 def rollbackFuture (c : Conf es) (e : es.Event) : Conf es :=
-  ⟨c.1 \ es.future e, rollback_future_isConf (es := es) (c := c)⟩
+  ⟨c.val \ es.future e, rollback_future_isConf (es := es) (c := c)⟩
 
 @[simp] lemma rollbackFuture_val (c : Conf es) (e : es.Event) :
-    (@rollbackFuture es c e).1 = c.1 \ es.future e :=
+    (@rollbackFuture es c e).val = c.val \ es.future e :=
   rfl
 
 lemma rollbackFuture_mem {c : Conf es} {e : es.Event} {x : es.Event} :
-    x ∈ (@rollbackFuture es c e).1 ↔ x ∈ c.1 ∧ x ∉ es.future e :=
+    x ∈ (@rollbackFuture es c e).val ↔ x ∈ c.val ∧ x ∉ es.future e :=
   Iff.rfl
 
 /-- Redoability: `e` is enabled in `rollback(c,e)` when `e ∈ c`. -/
-lemma rollback_redoable {c : Conf es} {e : es.Event} (he : e ∈ c.1) :
-    (@rollbackFuture es c e).1 ⊢ e := by
+lemma rollback_redoable {c : Conf es} {e : es.Event} (he : e ∈ c.val) :
+    (@rollbackFuture es c e).val ⊢ e := by
   refine ⟨rollback_future_isConf (es := es) (c := c), fun hmem => hmem.2 le_rfl,
-    fun e' he' => c.2.1 he he'.1, ?_⟩
+    fun e' he' => c.property.1 he he'.1, ?_⟩
   -- The strict past of e is contained in rollback
   intro x hx
-  exact ⟨c.2.2 he (le_of_lt hx), fun h => not_le_of_gt hx h⟩
+  exact ⟨c.property.2 he (le_of_lt hx), fun h => not_le_of_gt hx h⟩
 
 /-- Causal safety: every event that survives the rollback of `e` lies outside the causal
 future of `e`, which contains `e` itself. The exact membership is `rollbackFuture_mem`. -/
 lemma rollback_causal_safety {c : Conf es} {e : es.Event} {x : es.Event} :
-    x ∈ (@rollbackFuture es c e).1 → x ∉ es.future e :=
+    x ∈ (@rollbackFuture es c e).val → x ∉ es.future e :=
   fun hx => hx.2
 
 /-- The canonical rollback is a rollback for `c` and `e`. -/
@@ -112,11 +112,11 @@ lemma rollback_future {c : Conf es} {e : es.Event} :
   -- Subset of c, e not in rollback, and maximality.
   refine ⟨fun _ hx => hx.1, fun he => he.2 le_rfl, ?_⟩
   intro m' hm'sub hm'not _ _ hx
-  exact ⟨hm'sub hx, fun h => hm'not (m'.2.2 hx h)⟩
+  exact ⟨hm'sub hx, fun h => hm'not (m'.property.2 hx h)⟩
 
 /-- Any rollback coincides with the canonical rollback. -/
 @[simp] lemma rollback_eq_future {c : Conf es} {e : es.Event} {m : Conf es}
-    (h : isRollback es c e m) : m.1 = c.1 \ es.future e := by
+    (h : isRollback es c e m) : m.val = c.val \ es.future e := by
   refine Set.Subset.antisymm (rollback_subset_future (es := es) h) ?_
   -- The canonical rollback is also a candidate, so m must contain it by maximality.
   exact h.2.2 (@rollbackFuture es c e) (fun x hx => hx.1) (fun he => he.2 le_rfl)
@@ -132,26 +132,26 @@ lemma rollback_unique {c : Conf es} {e : es.Event}
 /-- The rollback is the maximum element among rollback candidates. -/
 lemma rollback_maximum {c : Conf es} {e : es.Event} {m : Conf es}
     (h : isRollback es c e m) :
-    ∀ m' : Conf es, m' ∈ RollbackCandidates es c e → m'.1 ⊆ m.1 := by
+    ∀ m' : Conf es, m' ∈ RollbackCandidates es c e → m'.val ⊆ m.val := by
   -- By uniqueness, m equals the canonical rollback; any candidate is a subset of it.
   cases rollback_unique (es := es) h (rollback_future (es := es))
   intro m' ⟨hm'sub, hm'not⟩ x hx
-  exact ⟨hm'sub hx, fun hxFuture => hm'not (m'.2.2 hx hxFuture)⟩
+  exact ⟨hm'sub hx, fun hxFuture => hm'not (m'.property.2 hx hxFuture)⟩
 
 /-- Helper: An event in the future that is not yet in a partial configuration is
     enabled there, provided the partial configuration contains its strict past
     and is consistent. -/
 lemma event_enabled_when_past_present {c : Conf es} {e x : es.Event}
-    (hx : x ∈ c.1 ∩ es.future e) (c' : Conf es)
-    (hxnot : x ∉ c'.1)
-    (hpast : ∀ y, y < x → y ∈ c.1 ∩ es.future e → y ∈ c'.1)
-    (hbase : (@rollbackFuture es c e).1 ⊆ c'.1)
-    (hconf : c'.1 ⊆ c.1) :
-    c'.1 ⊢ x := by
-  refine ⟨c'.2, hxnot, fun y hy => c.2.1 hx.1 (hconf hy), ?_⟩
+    (hx : x ∈ c.val ∩ es.future e) (c' : Conf es)
+    (hxnot : x ∉ c'.val)
+    (hpast : ∀ y, y < x → y ∈ c.val ∩ es.future e → y ∈ c'.val)
+    (hbase : (@rollbackFuture es c e).val ⊆ c'.val)
+    (hconf : c'.val ⊆ c.val) :
+    c'.val ⊢ x := by
+  refine ⟨c'.property, hxnot, fun y hy => c.property.1 hx.1 (hconf hy), ?_⟩
   -- Past: the strict past of x is in c'
   intro y hy
-  have hyc : y ∈ c.1 := c.2.2 hx.1 (le_of_lt hy)
+  have hyc : y ∈ c.val := c.property.2 hx.1 (le_of_lt hy)
   by_cases hyf : y ∈ es.future e
   · -- y is in the future of e, so it was added before x
     exact hpast y hy ⟨hyc, hyf⟩
@@ -162,14 +162,14 @@ lemma event_enabled_when_past_present {c : Conf es} {e x : es.Event}
     there is an executable list from the rollback configuration to `c`.
     Uses decidable equality and decidable strict order on events. -/
 theorem execList_exists_finite [DecidableEventStructure es] {c : Conf es} {e : es.Event}
-    (cF : Finset es.Event) (hcF : ∀ x, x ∈ cF ↔ x ∈ c.1) :
+    (cF : Finset es.Event) (hcF : ∀ x, x ∈ cF ↔ x ∈ c.val) :
     Nonempty (Σ t : List es.Event, Path.ExecList es (@rollbackFuture es c e) t c) := by
   suffices H : ∀ (n : Nat) (c' : Conf es) (cF' : Finset es.Event),
-      (∀ x, x ∈ cF' ↔ x ∈ c'.1) → cF' ⊆ cF →
+      (∀ x, x ∈ cF' ↔ x ∈ c'.val) → cF' ⊆ cF →
       (cF \ cF').card = n →
       Nonempty (Σ t : List es.Event, Path.ExecList es c' t c) by
     let cR : Finset es.Event := cF.filter (fun x => ¬ e ≤ x)
-    have hcR : ∀ x, x ∈ cR ↔ x ∈ (@rollbackFuture es c e).1 := by
+    have hcR : ∀ x, x ∈ cR ↔ x ∈ (@rollbackFuture es c e).val := by
       intro x
       simp only [cR, Finset.mem_filter, hcF, rollbackFuture_mem,
         EventStructure.future, Set.mem_ofPred_eq]
@@ -184,7 +184,7 @@ theorem execList_exists_finite [DecidableEventStructure es] {c : Conf es} {e : e
       have heq_finset : cF = cF' := by
         apply Finset.Subset.antisymm _ hcF'sub
         simp_all
-      have hc_eq : c.1 = c'.1 := by
+      have hc_eq : c.val = c'.val := by
         ext x; rw [← hcF, heq_finset, hcF']
       have heq : c' = c := Subtype.ext hc_eq.symm
       subst heq
@@ -193,22 +193,22 @@ theorem execList_exists_finite [DecidableEventStructure es] {c : Conf es} {e : e
       have hsdiff_ne : (cF \ cF').Nonempty := Finset.card_pos.mp (hcard ▸ hpos)
       obtain ⟨x, hxsdiff, hxMin⟩ := Finset.exists_minimal_dec (cF \ cF') hsdiff_ne
       obtain ⟨hxcF, hxnotcF'⟩ := Finset.mem_sdiff.mp hxsdiff
-      have hxc : x ∈ c.1 := (hcF x).mp hxcF
-      have hxnotc' : x ∉ c'.1 := fun h => hxnotcF' ((hcF' x).mpr h)
-      have henab : c'.1 ⊢ x := by
-        refine ⟨c'.2, hxnotc', ?_, ?_⟩
+      have hxc : x ∈ c.val := (hcF x).mp hxcF
+      have hxnotc' : x ∉ c'.val := fun h => hxnotcF' ((hcF' x).mpr h)
+      have henab : c'.val ⊢ x := by
+        refine ⟨c'.property, hxnotc', ?_, ?_⟩
         · intro y hy
-          have hyc : y ∈ c.1 := (hcF y).mp (hcF'sub ((hcF' y).mpr hy))
-          exact c.2.1 hxc hyc
+          have hyc : y ∈ c.val := (hcF y).mp (hcF'sub ((hcF' y).mpr hy))
+          exact c.property.1 hxc hyc
         · intro y hyx
-          have hyc : y ∈ c.1 := c.2.2 hxc (le_of_lt hyx)
+          have hyc : y ∈ c.val := c.property.2 hxc (le_of_lt hyx)
           have hycF : y ∈ cF := (hcF y).mpr hyc
           by_cases hycF' : y ∈ cF'
           · exact (hcF' y).mp hycF'
           · exact absurd hyx (hxMin y (Finset.mem_sdiff.mpr ⟨hycF, hycF'⟩))
       let c'' : Conf es := Path.nextConf es c' x henab
       let cF'' : Finset es.Event := insert x cF'
-      have hcF'' : ∀ y, y ∈ cF'' ↔ y ∈ c''.1 := by
+      have hcF'' : ∀ y, y ∈ cF'' ↔ y ∈ c''.val := by
         intro y
         simp only [cF'', Finset.mem_insert, c'', Path.nextConf, Set.mem_union,
           Set.mem_singleton_iff]
@@ -231,7 +231,7 @@ theorem execList_exists_finite [DecidableEventStructure es] {c : Conf es} {e : e
 /-- Correctness: the original configuration `c` is reachable from `rollback(c,e)`
     when `c.1` admits a `Finset` representation. -/
 lemma rollback_correctness_finite [DecidableEventStructure es] {c : Conf es} {e : es.Event}
-    (cF : Finset es.Event) (hcF : ∀ x, x ∈ cF ↔ x ∈ c.1) :
+    (cF : Finset es.Event) (hcF : ∀ x, x ∈ cF ↔ x ∈ c.val) :
     Nonempty (Path es (@rollbackFuture es c e) c) := by
   obtain ⟨⟨t, hExec⟩⟩ := execList_exists_finite (es := es) cF hcF
   exact ⟨Path.execListToPath (es := es) hExec⟩
@@ -239,23 +239,23 @@ lemma rollback_correctness_finite [DecidableEventStructure es] {c : Conf es} {e 
 /-- Minimality of Rollback - Any path from a redo-candidate configuration `c'` to `c` is at
     least as long as the number of events in `c` causally after `e`. -/
 lemma rollback_minimality {c : Conf es} {e : es.Event}
-    {c' : Conf es} (_hredo : c'.1 ⊢ e) (hsafe : ∀ x ∈ c'.1, x ∉ es.future e)
+    {c' : Conf es} (_hredo : c'.val ⊢ e) (hsafe : ∀ x ∈ c'.val, x ∉ es.future e)
     (p' : Path es c' c) :
-    (c.1 ∩ es.future e).ncard ≤ Path.length es p' := by
+    (c.val ∩ es.future e).ncard ≤ Path.length es p' := by
   classical
   have hexec : Path.ExecList es c' (Path.trace es p') c :=
     Path.execListOfPath es p'
-  have htgt : c.1 = c'.1 ∪ {x | x ∈ Path.trace es p'} :=
+  have htgt : c.val = c'.val ∪ {x | x ∈ Path.trace es p'} :=
     Path.execList_target_eq_union es hexec
-  have hsub_set : c.1 ∩ es.future e ⊆ ↑(Path.trace es p').toFinset := by
+  have hsub_set : c.val ∩ es.future e ⊆ ↑(Path.trace es p').toFinset := by
     intro x ⟨hxc, hxfut⟩
-    have hx_target : x ∈ c'.1 ∪ {y | y ∈ Path.trace es p'} := htgt ▸ hxc
+    have hx_target : x ∈ c'.val ∪ {y | y ∈ Path.trace es p'} := htgt ▸ hxc
     rcases hx_target with hxc' | hxt
     · exact absurd hxfut (hsafe x hxc')
     · exact List.mem_toFinset.mpr hxt
   have hFsetFin : ((Path.trace es p').toFinset : Set es.Event).Finite :=
     (Path.trace es p').toFinset.finite_toSet
-  calc (c.1 ∩ es.future e).ncard
+  calc (c.val ∩ es.future e).ncard
       ≤ (↑(Path.trace es p').toFinset : Set es.Event).ncard :=
         Set.ncard_le_ncard hsub_set hFsetFin
     _ = (Path.trace es p').toFinset.card := Set.ncard_coe_finset _

@@ -124,10 +124,10 @@ variable {n : ℕ}
 abbrev Triple (n : ℕ) := {t : Fin n × Fin n × Fin n // t.1 < t.2.1 ∧ t.2.1 < t.2.2}
 
 theorem minTriangleArea_def (P : Fin n → Point) :
-    minTriangleArea P = ⨅ t : Triple n, triangleArea (P t.1.1) (P t.1.2.1) (P t.1.2.2) := rfl
+    minTriangleArea P = ⨅ t : Triple n, triangleArea (P t.val.1) (P t.val.2.1) (P t.val.2.2) := rfl
 
 theorem bddBelow_triangleAreas (P : Fin n → Point) :
-    BddBelow (Set.range fun t : Triple n => triangleArea (P t.1.1) (P t.1.2.1) (P t.1.2.2)) :=
+    BddBelow (Set.range fun t : Triple n => triangleArea (P t.val.1) (P t.val.2.1) (P t.val.2.2)) :=
   ⟨0, by rintro _ ⟨t, rfl⟩; exact triangleArea_nonneg _ _ _⟩
 
 theorem minTriangleArea_le_of_lt (P : Fin n → Point) {i j k : Fin n} (hij : i < j)
@@ -165,7 +165,7 @@ theorem le_minTriangleArea (hn : 3 ≤ n) (P : Fin n → Point) {t : ℝ}
     (h : ∀ i j k : Fin n, i < j → j < k → t ≤ triangleArea (P i) (P j) (P k)) :
     t ≤ minTriangleArea P := by
   have := nonempty_triple hn
-  exact le_ciInf fun s => h _ _ _ s.2.1 s.2.2
+  exact le_ciInf fun s => h _ _ _ s.property.1 s.property.2
 
 theorem le_minTriangleArea_iff (hn : 3 ≤ n) (P : Fin n → Point) (t : ℝ) :
     t ≤ minTriangleArea P ↔
@@ -177,7 +177,7 @@ theorem le_minTriangleArea_iff (hn : 3 ≤ n) (P : Fin n → Point) (t : ℝ) :
 theorem minTriangleArea_comp_perm (P : Fin n → Point) (σ : Equiv.Perm (Fin n)) :
     minTriangleArea (P ∘ σ) = minTriangleArea P := by
   rcases lt_or_ge n 3 with hn | hn
-  · have : IsEmpty (Triple n) := ⟨fun t => by have := t.1.2.2.2; omega⟩
+  · have : IsEmpty (Triple n) := ⟨fun t => by have := t.val.2.2.isLt; omega⟩
     rw [minTriangleArea_def, minTriangleArea_def, Real.iInf_of_isEmpty, Real.iInf_of_isEmpty]
   apply le_antisymm
   · refine le_minTriangleArea hn P fun i j k hij hjk => ?_
@@ -198,18 +198,18 @@ theorem minTriangleArea_comp_of_area (P : Fin n → Point) (f : Point → Point)
 theorem minTriangleArea_eq_inf' (hn : 3 ≤ n) (P : Fin n → Point) :
     minTriangleArea P = (Finset.univ : Finset (Triple n)).inf'
       (@Finset.univ_nonempty _ _ (nonempty_triple hn))
-      (fun t => triangleArea (P t.1.1) (P t.1.2.1) (P t.1.2.2)) := by
+      (fun t => triangleArea (P t.val.1) (P t.val.2.1) (P t.val.2.2)) := by
   have := nonempty_triple hn
   apply le_antisymm
-  · exact Finset.le_inf' _ _ fun s _ => minTriangleArea_le_of_lt P s.2.1 s.2.2
+  · exact Finset.le_inf' _ _ fun s _ => minTriangleArea_le_of_lt P s.property.1 s.property.2
   · exact le_ciInf fun s => Finset.inf'_le _ (Finset.mem_univ s)
 
 /-- The least triangle area is the area of one of the triangles. -/
 theorem exists_minTriangleArea_eq (hn : 3 ≤ n) (P : Fin n → Point) :
     ∃ i j k : Fin n, i < j ∧ j < k ∧ minTriangleArea P = triangleArea (P i) (P j) (P k) := by
   obtain ⟨s, -, hs⟩ := Finset.exists_mem_eq_inf' (@Finset.univ_nonempty _ _ (nonempty_triple hn))
-    (fun t : Triple n => triangleArea (P t.1.1) (P t.1.2.1) (P t.1.2.2))
-  exact ⟨_, _, _, s.2.1, s.2.2, (minTriangleArea_eq_inf' hn P).trans hs⟩
+    (fun t : Triple n => triangleArea (P t.val.1) (P t.val.2.1) (P t.val.2.2))
+  exact ⟨_, _, _, s.property.1, s.property.2, (minTriangleArea_eq_inf' hn P).trans hs⟩
 
 theorem continuous_triangleArea (i j k : Fin n) :
     Continuous fun P : Fin n → Point => triangleArea (P i) (P j) (P k) := by

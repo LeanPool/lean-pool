@@ -33,24 +33,24 @@ private def divisorExponentLayerConsEquiv
         DivisorExponentLayer factors (rank - exponent) where
   toFun exponentVector := by
     have hexponentLeRank :
-        (exponentVector.1.2 : ℕ) ≤ rank := by
-      have hrank := exponentVector.2
+        (exponentVector.val.2 : ℕ) ≤ rank := by
+      have hrank := exponentVector.property
       simp only [divisorExponentRank] at hrank
       omega
     have hexponentLeFactor :
-        (exponentVector.1.2 : ℕ) ≤ factor.exponent :=
-      Nat.le_of_lt_succ exponentVector.1.2.isLt
+        (exponentVector.val.2 : ℕ) ≤ factor.exponent :=
+      Nat.le_of_lt_succ exponentVector.val.2.isLt
     let exponent : Fin (min factor.exponent rank + 1) :=
-      ⟨exponentVector.1.2, Nat.lt_succ_iff.mpr
+      ⟨exponentVector.val.2, Nat.lt_succ_iff.mpr
         (le_min hexponentLeFactor hexponentLeRank)⟩
     have htail :
-        divisorExponentRank factors exponentVector.1.1 =
+        divisorExponentRank factors exponentVector.val.1 =
           rank - exponent := by
-      have hrank := exponentVector.2
+      have hrank := exponentVector.property
       simp only [divisorExponentRank] at hrank
       dsimp [exponent]
       omega
-    exact ⟨exponent, ⟨exponentVector.1.1, htail⟩⟩
+    exact ⟨exponent, ⟨exponentVector.val.1, htail⟩⟩
   invFun point := by
     have hexponentLeRank :
         (point.1 : ℕ) ≤ rank :=
@@ -60,11 +60,11 @@ private def divisorExponentLayerConsEquiv
         ((Nat.le_of_lt_succ point.1.isLt).trans
           (min_le_left _ _))⟩
     have hrank :
-        divisorExponentRank factors point.2.1 + exponent = rank := by
-      have htail := point.2.2
+        divisorExponentRank factors point.2.val + exponent = rank := by
+      have htail := point.2.property
       dsimp [exponent]
       omega
-    exact ⟨(point.2.1, exponent), by
+    exact ⟨(point.2.val, exponent), by
       simp only [divisorExponentRank]
       exact hrank⟩
   left_inv := by

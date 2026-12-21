@@ -38,7 +38,7 @@ intrinsic `L²` variance and the functional's finite value. -/
 def ofL2Energy (μ : ProbabilityMeasure α)
     (energy : Energy.Functional (Lp ℝ 2 (μ : Measure α))) : TestFamily where
   Test := energy.domain
-  variance f := L2.variance μ f.1
+  variance f := L2.variance μ f.val
   energy f := energy.finiteValue f
 
 /-- Variance in the induced test family is intrinsic `L²` variance. -/
@@ -46,7 +46,7 @@ def ofL2Energy (μ : ProbabilityMeasure α)
 theorem ofL2Energy_variance (μ : ProbabilityMeasure α)
     (energy : Energy.Functional (Lp ℝ 2 (μ : Measure α)))
     (f : energy.domain) :
-    (ofL2Energy μ energy).variance f = L2.variance μ f.1 :=
+    (ofL2Energy μ energy).variance f = L2.variance μ f.val :=
   rfl
 
 /-- Energy in the induced test family is the finite value certified by the domain subtype. -/
@@ -75,7 +75,7 @@ def Holds (μ : ProbabilityMeasure α)
 theorem holds_iff (μ : ProbabilityMeasure α)
     (energy : Energy.Functional (Lp ℝ 2 (μ : Measure α))) (C : NNReal) :
     Holds μ energy C ↔
-      ∀ f : energy.domain, L2.variance μ f.1 ≤ C * energy.finiteValue f :=
+      ∀ f : energy.domain, L2.variance μ f.val ≤ C * energy.finiteValue f :=
   Iff.rfl
 
 /-- A finite `L²` Poincaré constant is valid exactly when it bounds the optimal one. -/
@@ -91,7 +91,7 @@ theorem constant_eq_zero_of_subsingleton [Subsingleton α] (μ : ProbabilityMeas
     (energy : Energy.Functional (Lp ℝ 2 (μ : Measure α))) : optimalConstant μ energy = 0 := by
   apply TestFamily.constant_eq_zero_of_variance_zero
   intro f
-  exact L2.variance_eq_zero_of_subsingleton μ f.1
+  exact L2.variance_eq_zero_of_subsingleton μ f.val
 
 /-- Optimal constants agree along a linear isometric equivalence of `L²` spaces that preserves
 variance and intertwines the two energies. -/
@@ -108,22 +108,22 @@ theorem constant_eq_of_linearIsometryEquiv {β : Type*} [MeasurableSpace β]
     rw [holds_iff, holds_iff]
     constructor
     · intro h f
-      have hmem : e.symm f.1 ∈ energy'.domain := by
-        change energy' (e.symm f.1) ≠ ⊤
+      have hmem : e.symm f.val ∈ energy'.domain := by
+        change energy' (e.symm f.val) ≠ ⊤
         rw [henergy, e.apply_symm_apply]
-        exact f.2
-      have := h ⟨e.symm f.1, hmem⟩
+        exact f.property
+      have := h ⟨e.symm f.val, hmem⟩
       rw [← hvar, e.apply_symm_apply] at this
       refine this.trans (le_of_eq ?_)
       congr 1
       apply NNReal.eq
       simp only [Energy.Functional.finiteValue, henergy, e.apply_symm_apply]
     · intro h f
-      have hmem : e f.1 ∈ energy.domain := by
-        change energy (e f.1) ≠ ⊤
+      have hmem : e f.val ∈ energy.domain := by
+        change energy (e f.val) ≠ ⊤
         rw [← henergy]
-        exact f.2
-      have := h ⟨e f.1, hmem⟩
+        exact f.property
+      have := h ⟨e f.val, hmem⟩
       rw [hvar] at this
       refine this.trans (le_of_eq ?_)
       congr 1

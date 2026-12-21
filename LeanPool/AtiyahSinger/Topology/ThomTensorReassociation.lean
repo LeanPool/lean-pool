@@ -380,7 +380,7 @@ theorem reciprocalTensorSymbol_assoc (A B P Q R S : Type*)
   all_goals
     simp only [gradedTensorAssocEquiv, reciprocalTensorSymbol, reciprocalTensorSymbolReverse,
       LinearMap.coe_comp, LinearMap.coe_inl, Function.comp_apply, LinearMap.compr₂ₛₗ_apply,
-      TensorProduct.mk_apply, LinearEquiv.coe_coe, LinearMap.prod_apply, Function.prod_apply,
+      TensorProduct.mk_apply, LinearEquiv.coe_toLinearMap, LinearMap.prod_apply, Function.prod_apply,
       LinearMap.coprod_apply, TensorProduct.map_tmul, LinearMap.id_coe, id_eq,
       LinearMap.neg_apply, map_zero, neg_zero, add_comm, zero_add, LinearEquiv.trans_apply,
       LinearEquiv.prodCongr_apply, TensorProduct.prodLeft_tmul, TensorProduct.zero_tmul,

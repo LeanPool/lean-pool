@@ -61,7 +61,7 @@ def halfRayZeroSectionHomeomorph : X ≃ₜ halfRayZeroSection X where
     apply Subtype.ext
     exact Prod.ext rfl p.property.symm
   continuous_toFun := (continuous_id.prodMk continuous_const).subtype_mk _
-  continuous_invFun := continuous_subtype_val.fst
+  continuous_invFun := continuous_subtypeVal.fst
 
 /-- The open complement uses the actual logarithm of the positive radial coordinate.
 Its inverse uses the positive exponential, so this comparison does not reverse the real axis. -/
@@ -82,8 +82,8 @@ def halfRayComplementHomeomorph :
   right_inv p := by
     -- The inverse keeps the base point and log after exp recovers the real parameter.
     exact Prod.ext rfl (Real.log_exp p.2)
-  continuous_toFun := continuous_subtype_val.fst.prodMk
-    ((NNReal.continuous_coe.comp continuous_subtype_val.snd).log
+  continuous_toFun := continuous_subtypeVal.fst.prodMk
+    ((NNReal.continuous_coe.comp continuous_subtypeVal.snd).log
       (fun p ↦ by
         change (p.val.2 : ℝ) ≠ 0
         exact NNReal.coe_ne_zero.mpr p.property))
@@ -131,7 +131,7 @@ theorem halfRayCompactificationContraction_properties [LocallyCompactSpace X] [T
   let e : T × (X × ℝ≥0) → I × OnePoint (X × ℝ≥0) :=
     Prod.map Subtype.val OnePoint.some
   have he : IsOpenMap e :=
-    (isOpen_lt continuous_subtype_val continuous_const).isOpenMap_subtype_val.prodMap
+    (isOpen_lt continuous_subtypeVal continuous_const).isOpenMap_subtype_val.prodMap
       OnePoint.isOpenMap_coe
   have hF : Continuous (fun p : T × (X × ℝ≥0) ↦ F p.1.val p.2) := by
     apply Continuous.prodMk continuous_snd.fst
@@ -145,9 +145,9 @@ theorem halfRayCompactificationContraction_properties [LocallyCompactSpace X] [T
   let rad (q : I × (X × ℝ≥0)) : ℝ :=
     (1 - (q.1 : ℝ)) * (q.2.2 : ℝ) - (q.1 : ℝ)
   have hrad : Continuous rad :=
-    ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).mul
+    ((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).mul
       (NNReal.continuous_coe.comp continuous_snd.snd)).sub
-      (continuous_subtype_val.comp continuous_fst)
+      (continuous_subtypeVal.comp continuous_fst)
   let B (q : I × (X × ℝ≥0)) : I × OnePoint (X × ℝ≥0) :=
     (q.1, ((q.2.1, Real.toNNReal (rad q)) : X × ℝ≥0))
   have hB : Continuous B :=

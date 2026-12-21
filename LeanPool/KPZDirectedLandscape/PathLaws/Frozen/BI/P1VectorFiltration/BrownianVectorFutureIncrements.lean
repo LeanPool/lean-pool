@@ -22,8 +22,8 @@ namespace PathLaws
 /-- The vector of future increments read relative to the observation time `s`. -/
 def brownianVectorFutureIncrements {Ω : Type*} {ι : Type*} {T : ℝ≥0}
     (B : Set.Iic T → Ω → EuclideanSpace ℝ ι) (s : Set.Iic T) :
-    Ω → Set.Icc s.1 T → EuclideanSpace ℝ ι :=
-  fun ω u => B ⟨u.1, u.2.2⟩ ω - B s ω
+    Ω → Set.Icc s.val T → EuclideanSpace ℝ ι :=
+  fun ω u => B ⟨u.val, u.property.2⟩ ω - B s ω
 
 end PathLaws
 

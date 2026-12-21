@@ -53,7 +53,7 @@ theorem compA_subset_union_core {A : Type*} [Group A] [Finite A] (L : Subgroup A
   · rw [compA_eq_of_mulEquiv (subgroupOfEquivOfLe hJL)]
     exact compA_subset_of_isSubnormal (Normal.isSubnormal inferInstance)
   · set f : L →* L.map (QuotientGroup.mk' J) :=
-      ((QuotientGroup.mk' J).comp L.subtype).codRestrict _ fun l => mem_map_of_mem _ l.2
+      ((QuotientGroup.mk' J).comp L.subtype).codRestrict _ fun l => mem_map_of_mem _ l.property
     have hker : f.ker = J.subgroupOf L := by
       ext l
       rw [MonoidHom.mem_ker, mem_subgroupOf]
@@ -119,7 +119,7 @@ theorem exists_ncard_compA_le (F : ℕ → ℕ) {n : ℕ}
     have hKH : K ⊔ H = M := sup_eq_of_covBy hcov M.normalCore_le hc hK
     -- `H` maps onto the image of `M` in `G ⧸ K`
     set f : H →* M.map (QuotientGroup.mk' K) :=
-      ((QuotientGroup.mk' K).comp H.subtype).codRestrict _ fun h => mem_map_of_mem _ (hcov.le h.2)
+      ((QuotientGroup.mk' K).comp H.subtype).codRestrict _ fun h => mem_map_of_mem _ (hcov.le h.property)
     have hsurj : Function.Surjective f := by
       rintro ⟨q, hq⟩
       obtain ⟨m, hm, rfl⟩ := mem_map.mp hq

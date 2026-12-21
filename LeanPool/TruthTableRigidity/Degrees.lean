@@ -170,15 +170,15 @@ theorem uniformization_on {B : Type*} [TopologicalSpace B] [BaireSpace B] {E U :
     ∃ V ⊆ U, IsOpen V ∧ V.Nonempty ∧
       ∃ Φ, IsTTFunctional Φ ∧ ∀ x ∈ E, x ∈ V → φ x = Φ (ψ x) := by
   let S : {Φ : Oracle → Oracle // IsTTFunctional Φ} → Set B :=
-    fun Φ => {x | x ∈ E ∧ x ∈ U ∧ φ x = Φ.1 (ψ x)}
+    fun Φ => {x | x ∈ E ∧ x ∈ U ∧ φ x = Φ.val (ψ x)}
   have hcover : ∀ x ∈ E, x ∈ U → ∃ Φ, x ∈ closure (S Φ) := by
     intro x hxE hx
     obtain ⟨Φ, hΦ, hx'⟩ := h x hxE hx
     exact ⟨⟨Φ, hΦ⟩, subset_closure ⟨hxE, hx, hx'.symm⟩⟩
   obtain ⟨Φ, V, hVU, hV, hVne, hVsub⟩ :=
     exists_open_subset_of_closed_cover hEG hEd hU hne (fun _ => isClosed_closure) hcover
-  have hc : ContinuousOn (fun z => Φ.1 (ψ z)) E := Φ.2.continuous.comp_continuousOn hψ
-  exact ⟨V, hVU, hV, hVne, Φ.1, Φ.2, fun y hyE hy =>
+  have hc : ContinuousOn (fun z => Φ.val (ψ z)) E := Φ.property.continuous.comp_continuousOn hψ
+  exact ⟨V, hVU, hV, hVne, Φ.val, Φ.property, fun y hyE hy =>
     eq_of_mem_closure hφ hc (· ∈ U) hyE (hVsub hy)⟩
 
 theorem uniformization {B : Type*} [TopologicalSpace B] [BaireSpace B] {U : Set B}
@@ -197,11 +197,11 @@ abbrev InverseWitness :=
 
 /-- Both truth-table reductions identifying the image of the chosen preimage. -/
 def InverseWitness.valid (w : InverseWitness) (F : Oracle → Oracle) (Z : Oracle) : Prop :=
-  w.2.1.1 (F (w.1.1 Z)) = Z ∧ w.2.2.1 Z = F (w.1.1 Z)
+  w.2.1.val (F (w.1.val Z)) = Z ∧ w.2.2.val Z = F (w.1.val Z)
 
 theorem InverseWitness.degree_eq {w : InverseWitness} {F : Oracle → Oracle}
-    {Z : Oracle} (h : w.valid F Z) : ttDegree (F (w.1.1 Z)) = ttDegree Z :=
-  ttDegree_eq_iff.mpr ⟨⟨w.2.2.1, w.2.2.2, h.2⟩, ⟨w.2.1.1, w.2.1.2, h.1⟩⟩
+    {Z : Oracle} (h : w.valid F Z) : ttDegree (F (w.1.val Z)) = ttDegree Z :=
+  ttDegree_eq_iff.mpr ⟨⟨w.2.2.val, w.2.2.property, h.2⟩, ⟨w.2.1.val, w.2.1.property, h.1⟩⟩
 
 /-- Given `X ≤tt F(X)`, every `Z` has a preimage up to truth-table equivalence of the
 form `Φ Z`, together with functional witnesses for both reductions. -/

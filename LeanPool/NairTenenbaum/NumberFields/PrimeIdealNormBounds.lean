@@ -67,7 +67,7 @@ theorem card_primesOver_nat_le_degree {p : ℕ} (hp : p.Prime) :
         Fintype.card_eq_sum_ones]
   apply sum_le_sum
   intro P _
-  exact Nat.mul_pos (Ideal.ramificationIdx_pos ℤ P.1) (Ideal.inertiaDeg_pos P.1 ℤ)
+  exact Nat.mul_pos (Ideal.ramificationIdx_pos ℤ P.val) (Ideal.inertiaDeg_pos P.val ℤ)
 
 theorem primeIdeals_fiber_card_le (S : Finset (Ideal (𝓞 K))) (hS : ∀ P ∈ S, Prime P)
     {p : ℕ} (hp : p.Prime) :
@@ -75,18 +75,18 @@ theorem primeIdeals_fiber_card_le (S : Finset (Ideal (𝓞 K))) (hS : ∀ P ∈ 
   classical
   let T := S.filter (fun P => rationalPrimeBelow P = p)
   let f : T → (Ideal.span {(p : ℤ)}).primesOver (𝓞 K) := fun P => by
-    have hP := hS P.1 (mem_filter.mp P.2).1
-    let : P.1.IsPrime := Ideal.isPrime_of_prime hP
-    refine ⟨P.1, inferInstance, ?_⟩
-    have HE : P.1.under ℤ = Ideal.span {(p : ℤ)} := by
-      have H := Int.ideal_span_absNorm_eq_self (P.1.under ℤ)
-      change Ideal.span {((rationalPrimeBelow P.1 : ℕ) : ℤ)} = _ at H
-      rw [(mem_filter.mp P.2).2] at H
+    have hP := hS P.val (mem_filter.mp P.property).1
+    let : P.val.IsPrime := Ideal.isPrime_of_prime hP
+    refine ⟨P.val, inferInstance, ?_⟩
+    have HE : P.val.under ℤ = Ideal.span {(p : ℤ)} := by
+      have H := Int.ideal_span_absNorm_eq_self (P.val.under ℤ)
+      change Ideal.span {((rationalPrimeBelow P.val : ℕ) : ℤ)} = _ at H
+      rw [(mem_filter.mp P.property).2] at H
       exact H.symm
     rw [← HE]
     infer_instance
-  have hf : Function.Injective f := fun P Q h => Subtype.ext (show P.1 = Q.1 from congrArg (fun J
-      => J.1) h)
+  have hf : Function.Injective f := fun P Q h => Subtype.ext (show P.val = Q.val from congrArg (fun J
+      => J.val) h)
   let : Finite ((Ideal.span {(p : ℤ)}).primesOver (𝓞 K)) :=
     (Algebra.QuasiFinite.finite_primesOver (Ideal.span {(p : ℤ)})).to_subtype
   have H := Nat.card_le_card_of_injective f hf

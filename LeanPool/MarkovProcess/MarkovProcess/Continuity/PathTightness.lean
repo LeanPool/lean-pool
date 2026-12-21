@@ -179,7 +179,7 @@ theorem equicontinuous_moduliFunSet {K0 : Set alpha} {delta rho : ℕ → ℝ≥
       rw [edist_comm, edist_dist, ← ENNReal.ofReal_toReal hdtop]
       exact (ENNReal.ofReal_lt_ofReal_iff hdreal).mpr hs
     exact hlt.le.trans (min_le_left _ _)
-  have hmod := Set.mem_iInter.mp f.2.2 n (t0 : ℝ≥0) s ht0n hsn hedist
+  have hmod := Set.mem_iInter.mp f.property.2 n (t0 : ℝ≥0) s ht0n hsn hedist
   have hkey : ENNReal.ofReal (dist ((f : ℝ≥0 → alpha) t0) ((f : ℝ≥0 → alpha) s)) <
       ENNReal.ofReal eps := by
     rw [← edist_dist]
@@ -261,7 +261,7 @@ theorem isCompact_moduliSet_of_forall_isCompact {K0 : Set alpha} (hK0 : IsClosed
     exact hfun
   · exact hequi.comp fun w : moduliSet K0 delta rho ↦
       (⟨((w : ContinuousPath alpha) : ℝ≥0 → alpha),
-        ⟨w.2.1, Set.mem_iInter.mpr fun n ↦ Set.mem_iInter.mp w.2.2 n⟩⟩ :
+        ⟨w.property.1, Set.mem_iInter.mpr fun n ↦ Set.mem_iInter.mp w.property.2 n⟩⟩ :
           moduliFunSet K0 delta rho)
 
 /-- **Compactness of a modulus class over a proper state space.**  Over a metric state space whose

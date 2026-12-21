@@ -353,7 +353,7 @@ lemma invCount_add_invCount_swap {p q : ℕ} (u : Shuffle p q) :
       simp_rw [Nat.cast_sub (hf _)]
       exact h_telescope_int n (fun i => (f i : ℤ))
     convert h_telescope ( p + q ) ( fun i => ( u.val i ).1.val * ( u.val i ).2.val ) _ using 1;
-    exact fun i => mul_le_mul' ( u.val.monotone ( Nat.le_succ _ ) |>.1 ) ( u.1.monotone ( Nat.le_succ
+    exact fun i => mul_le_mul' ( u.val.monotone ( Nat.le_succ _ ) |>.1 ) ( u.val.monotone ( Nat.le_succ
         _ ) |>.2 );
   convert h_telescope using 1;
   · rw [ Shuffle.invCount_eq_sum_mul_diff, Shuffle.swap_invCount_eq_sum_mul_diff,
@@ -378,10 +378,10 @@ theorem sign_eq_negOnePow_mul_swap_sign {p q : ℕ} (u : Shuffle p q) :
 /-- For `Shuffle 0 0`, the domain and codomain are both `Fin 1`, so every shuffle
 has the same underlying map: the unique monotone injection to `(0, 0)`. -/
 lemma unique_0_0 (μ : Shuffle 0 0) :
-    μ.1 = ⟨fun _ => (0, 0), fun _ _ _ => le_refl _⟩ := by
+    μ.val = ⟨fun _ => (0, 0), fun _ _ _ => le_refl _⟩ := by
   ext x
-  · simp [Fin.eq_zero (μ.1 x).1]
-  · simp [Fin.eq_zero (μ.1 x).2]
+  · simp [Fin.eq_zero (μ.val x).1]
+  · simp [Fin.eq_zero (μ.val x).2]
 
 /-- There is exactly one `(0,0)`-shuffle. -/
 instance subsingleton_0_0 : Subsingleton (Shuffle 0 0) :=
@@ -406,7 +406,7 @@ def trivialShuffle (r m : ℕ) : Shuffle r m :=
 
 /-- The coordinates of the staircase shuffle: `fst = min(·, r)`, `snd = · - r`. -/
 @[simp] lemma trivialShuffle_apply (r m : ℕ) (k : Index (r + m)) :
-    (trivialShuffle r m).1 k = (⟨min k.val r, by omega⟩, ⟨k.val - r, by have := k.isLt; omega⟩) :=
+    (trivialShuffle r m).val k = (⟨min k.val r, by omega⟩, ⟨k.val - r, by have := k.isLt; omega⟩) :=
   rfl
 
 /-- The staircase shuffle has no inversions, hence sign `1`. -/
@@ -449,7 +449,7 @@ The proof of `universalSimplexCrossProduct_boundary` then proceeds:
 
 /-- Whether step `r` of shuffle `μ` is a "left step" (first coordinate increments). -/
 def isLeftStep {p q : ℕ} (μ : Shuffle p q) (r : Fin (p + q)) : Prop :=
-  (μ.1 r.castSucc).1.val < (μ.1 r.succ).1.val
+  (μ.val r.castSucc).1.val < (μ.val r.succ).1.val
 
 instance decidableIsLeftStep {p q : ℕ} (μ : Shuffle p q) (r : Fin (p + q)) :
     Decidable (isLeftStep μ r) :=
@@ -462,14 +462,14 @@ was inserted. Removing this vertex via `δ` recovers the original shuffle.
 Equals the number of vertices of `ν` whose first coordinate is `< j`. -/
 def insertLeftIndex {p q : ℕ} (ν : Shuffle p q) (j : Fin (p + 2)) :
     Fin (p + q + 2) :=
-  ⟨(Finset.univ.filter fun r : Fin (p + q + 1) => (ν.1 r).1.val < j.val).card, by
+  ⟨(Finset.univ.filter fun r : Fin (p + q + 1) => (ν.val r).1.val < j.val).card, by
     exact Nat.lt_of_le_of_lt (Finset.card_filter_le _ _) (by simp)⟩
 
 /-- The vertex index where the new right step was inserted.
 Equals the number of vertices of `ν` whose second coordinate is `< k`. -/
 def insertRightIndex {p q : ℕ} (ν : Shuffle p q) (k : Fin (q + 2)) :
     Fin (p + q + 2) :=
-  ⟨(Finset.univ.filter fun r : Fin (p + q + 1) => (ν.1 r).2.val < k.val).card, by
+  ⟨(Finset.univ.filter fun r : Fin (p + q + 1) => (ν.val r).2.val < k.val).card, by
     exact Nat.lt_of_le_of_lt (Finset.card_filter_le _ _) (by simp)⟩
 
 /-! ##### Insertion helpers -/
@@ -480,30 +480,30 @@ lemma insertLeftIndex_le {p q : ℕ} (ν : Shuffle p q) (j : Fin (p + 2)) :
     (insertLeftIndex ν j).val ≤ j.val + q := by
   simp only [insertLeftIndex]
   -- Inject the filter into Finset.range (j+q) via Fin.val
-  calc (Finset.univ.filter fun r : Fin (p + q + 1) => (ν.1 r).1.val < j.val).card
-      = ((Finset.univ.filter fun r : Fin (p + q + 1) => (ν.1 r).1.val < j.val).image
+  calc (Finset.univ.filter fun r : Fin (p + q + 1) => (ν.val r).1.val < j.val).card
+      = ((Finset.univ.filter fun r : Fin (p + q + 1) => (ν.val r).1.val < j.val).image
           Fin.val).card := (Finset.card_image_of_injective _ Fin.val_injective).symm
     _ ≤ (Finset.range (j.val + q)).card := by
           apply Finset.card_le_card; intro x hx
           simp only [Finset.mem_image, Finset.mem_filter, Finset.mem_univ, true_and,
             Finset.mem_range] at hx ⊢
           obtain ⟨r, hr, rfl⟩ := hx
-          have := coordSum_eq ν r; have := (ν.1 r).2.isLt; omega
+          have := coordSum_eq ν r; have := (ν.val r).2.isLt; omega
     _ = j.val + q := Finset.card_range _
 
 /-- Symmetric bound: the right insertion index satisfies `t ≤ p + k`. -/
 private lemma insertRightIndex_le {p q : ℕ} (ν : Shuffle p q) (k : Fin (q + 2)) :
     (insertRightIndex ν k).val ≤ p + k.val := by
   simp only [insertRightIndex]
-  calc (Finset.univ.filter fun r : Fin (p + q + 1) => (ν.1 r).2.val < k.val).card
-      = ((Finset.univ.filter fun r : Fin (p + q + 1) => (ν.1 r).2.val < k.val).image
+  calc (Finset.univ.filter fun r : Fin (p + q + 1) => (ν.val r).2.val < k.val).card
+      = ((Finset.univ.filter fun r : Fin (p + q + 1) => (ν.val r).2.val < k.val).image
           Fin.val).card := (Finset.card_image_of_injective _ Fin.val_injective).symm
     _ ≤ (Finset.range (p + k.val)).card := by
           apply Finset.card_le_card; intro x hx
           simp only [Finset.mem_image, Finset.mem_filter, Finset.mem_univ, true_and,
             Finset.mem_range] at hx ⊢
           obtain ⟨r, hr, rfl⟩ := hx
-          have := coordSum_eq ν r; have := (ν.1 r).1.isLt; omega
+          have := coordSum_eq ν r; have := (ν.val r).1.isLt; omega
     _ = p + k.val := Finset.card_range _
 
 /-- Lower bound: the left insertion index satisfies `j ≤ t`.
@@ -512,7 +512,7 @@ private lemma insertLeftIndex_ge {p q : ℕ} (ν : Shuffle p q) (j : Fin (p + 2)
     j.val ≤ (insertLeftIndex ν j).val := by
   -- The set of indices where the first coordinate is less than $j$ contains at least the indices
   -- $0, 1, ..., j-1$.
-  have h_filter : Finset.filter (fun r : Fin (p + q + 1) => (ν.1 r).1.val <
+  have h_filter : Finset.filter (fun r : Fin (p + q + 1) => (ν.val r).1.val <
       j.val) Finset.univ ⊇ Finset.univ.filter (fun r : Fin (p + q + 1) => r.val < j.val) := by
     intro r hr;
     have := coordSum_eq ν r;
@@ -528,7 +528,7 @@ private lemma insertLeftIndex_ge {p q : ℕ} (ν : Shuffle p q) (j : Fin (p + 2)
 private lemma insertRightIndex_ge {p q : ℕ} (ν : Shuffle p q) (k : Fin (q + 2)) :
     k.val ≤ (insertRightIndex ν k).val := by
   change k.val ≤ (Finset.univ.filter fun r : Fin (p + q + 1) =>
-    (ν.1 r).2.val < k.val).card
+    (ν.val r).2.val < k.val).card
   calc
     k.val = (Finset.univ.filter fun r : Fin (p + q + 1) =>
         r.val < k.val).card := by
@@ -543,15 +543,15 @@ private lemma insertRightIndex_ge {p q : ℕ} (ν : Shuffle p q) (k : Fin (q + 2
 `fst(ν r) < j ↔ r.val < t` where `t = insertLeftIndex`. -/
 private lemma insertLeftIndex_iff {p q : ℕ} (ν : Shuffle p q) (j : Fin (p + 2))
     (r : Fin (p + q + 1)) :
-    (ν.1 r).1.val < j.val ↔ r.val < (insertLeftIndex ν j).val := by
+    (ν.val r).1.val < j.val ↔ r.val < (insertLeftIndex ν j).val := by
   constructor <;> intro h;
   · -- Since ν is monotone, the set {x | x.val < t} is exactly the set of elements in the filter.
     -- Therefore, if r is in the filter, then r < t.
-    have h_filter : {x : Fin (p + q + 1) | (ν.1 x).1.val < j.val} ⊇ Finset.Iio r := by
+    have h_filter : {x : Fin (p + q + 1) | (ν.val x).1.val < j.val} ⊇ Finset.Iio r := by
       intro x hx;
-      exact lt_of_le_of_lt ( Nat.cast_le.mpr <| ν.1.monotone ( le_of_lt <| by aesop ) |> fun h =>
+      exact lt_of_le_of_lt ( Nat.cast_le.mpr <| ν.val.monotone ( le_of_lt <| by aesop ) |> fun h =>
           h.1 ) h;
-    have h_filter_card : Finset.card (Finset.filter (fun x => (ν.1 x).1.val < j.val)
+    have h_filter_card : Finset.card (Finset.filter (fun x => (ν.val x).1.val < j.val)
         Finset.univ) ≥ Finset.card (Finset.Iio r) + 1 := by
       refine Finset.card_lt_card ?_
       simp_all +decide only [Finset.coe_Iio, ge_iff_le, Finset.ssubset_def, Finset.subset_iff,
@@ -559,24 +559,24 @@ private lemma insertLeftIndex_iff {p q : ℕ} (ν : Shuffle p q) (j : Fin (p + 2
       exact ⟨ fun x hx => h_filter hx, r, h, le_rfl ⟩;
     aesop;
   · contrapose! h;
-    exact le_trans ( Finset.card_le_card <| show Finset.filter ( fun x : Fin ( p + q + 1 ) => ( ν.1
+    exact le_trans ( Finset.card_le_card <| show Finset.filter ( fun x : Fin ( p + q + 1 ) => ( ν.val
         x |>.1 : ℕ ) < j ) Finset.univ ⊆ Finset.Iio r from fun x hx => Finset.mem_Iio.mpr <|
         lt_of_not_ge fun hx' => by linarith [ Finset.mem_filter.mp hx,
-                                    show ( ν.1 x |>.1 : ℕ ) ≥ ( ν.1 r |>.1 : ℕ )
-                                    by exact ν.1.monotone hx' |>.1 ] ) <| by simp +decide [];
+                                    show ( ν.val x |>.1 : ℕ ) ≥ ( ν.val r |>.1 : ℕ )
+                                    by exact ν.val.monotone hx' |>.1 ] ) <| by simp +decide [];
 
 /-- Symmetric: `snd(ν r) < k ↔ r.val < insertRightIndex`. -/
 private lemma insertRightIndex_iff {p q : ℕ} (ν : Shuffle p q) (k : Fin (q + 2))
     (r : Fin (p + q + 1)) :
-    (ν.1 r).2.val < k.val ↔ r.val < (insertRightIndex ν k).val := by
+    (ν.val r).2.val < k.val ↔ r.val < (insertRightIndex ν k).val := by
   constructor <;> intro h
   · have h_filter :
-        {x : Fin (p + q + 1) | (ν.1 x).2.val < k.val} ⊇ Finset.Iio r := by
+        {x : Fin (p + q + 1) | (ν.val x).2.val < k.val} ⊇ Finset.Iio r := by
       intro x hx
       exact lt_of_le_of_lt
-        (Nat.cast_le.mpr ((ν.1.monotone (le_of_lt (by aesop))).2)) h
+        (Nat.cast_le.mpr ((ν.val.monotone (le_of_lt (by aesop))).2)) h
     have h_filter_card :
-        Finset.card (Finset.filter (fun x => (ν.1 x).2.val < k.val) Finset.univ) ≥
+        Finset.card (Finset.filter (fun x => (ν.val x).2.val < k.val) Finset.univ) ≥
           Finset.card (Finset.Iio r) + 1 := by
       refine Finset.card_lt_card ?_
       simp_all +decide only [Finset.coe_Iio, ge_iff_le, Finset.ssubset_def, Finset.subset_iff,
@@ -586,9 +586,9 @@ private lemma insertRightIndex_iff {p q : ℕ} (ν : Shuffle p q) (k : Fin (q + 
   · contrapose! h
     exact le_trans
       (Finset.card_le_card (show
-        Finset.filter (fun x : Fin (p + q + 1) => (ν.1 x).2.val < k.val) Finset.univ ⊆
+        Finset.filter (fun x : Fin (p + q + 1) => (ν.val x).2.val < k.val) Finset.univ ⊆
           Finset.Iio r from fun x hx => Finset.mem_Iio.mpr (lt_of_not_ge fun hx' => by
-            have hmono : (ν.1 r).2.val ≤ (ν.1 x).2.val := (ν.1.monotone hx').2
+            have hmono : (ν.val r).2.val ≤ (ν.val x).2.val := (ν.val.monotone hx').2
             linarith [Finset.mem_filter.mp hx])))
       (by simp +decide [])
 
@@ -605,13 +605,13 @@ noncomputable def insertLeftStepFun {p q : ℕ} (ν : Shuffle p q) (j : Fin (p +
   fun r =>
     -- Before insertion: embed original vertex via succAbove j (preserves value since fst < j)
     if h : r.val < t then
-      (j.succAbove (ν.1 ⟨r, by omega⟩).1, (ν.1 ⟨r, by omega⟩).2)
+      (j.succAbove (ν.val ⟨r, by omega⟩).1, (ν.val ⟨r, by omega⟩).2)
     -- At insertion point: new left step with fst = j, snd = t - j
     else if h2 : r.val = t then
       (j, ⟨r.val - j.val, by omega⟩)
     -- After insertion: embed shifted-back vertex via succAbove j (adds 1 since fst ≥ j)
     else
-      (j.succAbove (ν.1 ⟨r - 1, by omega⟩).1, (ν.1 ⟨r - 1, by omega⟩).2)
+      (j.succAbove (ν.val ⟨r - 1, by omega⟩).1, (ν.val ⟨r - 1, by omega⟩).2)
 
 /-- Coordinate sum of the piecewise map equals the position index. -/
 private lemma insertLeftStepFun_coordSum {p q : ℕ} (ν : Shuffle p q) (j : Fin (p + 2))
@@ -634,7 +634,7 @@ private lemma insertLeftStepFun_coordSum {p q : ℕ} (ν : Shuffle p q) (j : Fin
     have hge := insertLeftIndex_ge ν j
     simp; omega
   · -- r > t: succAbove adds 1 since fst ≥ j, then use coordSum_eq
-    have hfst : ¬ (ν.1 ⟨r.val - 1, by omega⟩).1.val < j.val := by
+    have hfst : ¬ (ν.val ⟨r.val - 1, by omega⟩).1.val < j.val := by
       rw [insertLeftIndex_iff]; simp; omega
     simp only [Fin.succAbove]
     split
@@ -662,7 +662,7 @@ noncomputable def insertLeftStep {p q : ℕ} (ν : Shuffle p q) (j : Fin (p + 2)
       intro r
       simp only [insertLeftStepFun]
       split_ifs with h1 h2 h3 h4 h5
-      · exact (Fin.succAbove_le_succAbove_iff.mpr (ν.1.monotone (Fin.castSucc_le_succ
+      · exact (Fin.succAbove_le_succAbove_iff.mpr (ν.val.monotone (Fin.castSucc_le_succ
             r)).1) -- cs < t, succ < t
       · -- cs < t, succ = t: succAbove(fst) ≤ j since fst < j
         have hfst := (insertLeftIndex_iff ν j ⟨r.val, by omega⟩).mpr h1
@@ -674,7 +674,7 @@ noncomputable def insertLeftStep {p q : ℕ} (ν : Shuffle p q) (j : Fin (p + 2)
       · have := Fin.val_succ r; have := Fin.val_castSucc r; omega -- cs = t, succ < t (impossible)
       · have := Fin.val_succ r; have := Fin.val_castSucc r; omega -- cs = t, succ = t (impossible)
       · -- cs = t, succ > t: j ≤ succAbove(fst) since fst ≥ j
-        have hfst : ¬ (ν.1 ⟨r.val, by omega⟩).1.val < j.val := by
+        have hfst : ¬ (ν.val ⟨r.val, by omega⟩).1.val < j.val := by
           rw [insertLeftIndex_iff]; simp at h4; simp; omega
         push Not at hfst
         have heq : (⟨r.succ.val - 1, by omega⟩ : Fin (p + q + 1)) = ⟨r.val, by omega⟩ := by
@@ -687,7 +687,7 @@ noncomputable def insertLeftStep {p q : ℕ} (ν : Shuffle p q) (j : Fin (p + 2)
       · have := Fin.val_succ r; have := Fin.val_castSucc r; omega -- cs > t, succ < t (impossible)
       · have := Fin.val_succ r; have := Fin.val_castSucc r; omega -- cs > t, succ = t (impossible)
       · exact (Fin.succAbove_le_succAbove_iff.mpr -- cs > t, succ > t
-          (ν.1.monotone (by simp [Fin.le_def, Fin.val_succ])).1)
+          (ν.val.monotone (by simp [Fin.le_def, Fin.val_succ])).1)
     · -- Second coordinate monotone
       suffices hsuc : ∀ r : Fin (p + 1 + q),
           (insertLeftStepFun ν j r.castSucc).2 ≤ (insertLeftStepFun ν j r.succ).2 by
@@ -695,28 +695,28 @@ noncomputable def insertLeftStep {p q : ℕ} (ν : Shuffle p q) (j : Fin (p + 2)
       intro r
       simp only [insertLeftStepFun]
       split_ifs with h1 h2 h3 h4 h5
-      · exact (ν.1.monotone (Fin.castSucc_le_succ r)).2 -- castSucc < t, succ < t
+      · exact (ν.val.monotone (Fin.castSucc_le_succ r)).2 -- castSucc < t, succ < t
       · -- castSucc < t, succ = t: snd(ν r) ≤ r+1-j
         -- Reduce to j ≤ ν(r).1 + 1 using coordSum_eq
         simp only [Fin.val_castSucc, Fin.val_succ]
         have hge := insertLeftIndex_ge ν j
         have hsv := Fin.val_succ r
         have hsum := coordSum_eq ν ⟨r.val, by omega⟩
-        suffices h : j.val ≤ (ν.1 ⟨r.val, by omega⟩).1.val + 1 by
+        suffices h : j.val ≤ (ν.val ⟨r.val, by omega⟩).1.val + 1 by
           simp only [Fin.le_def] at hsum ⊢; omega
         by_cases hr : r.val + 1 = p + 1 + q
         · -- r is the last vertex: ν(r) = (p, q), so fst = p and j ≤ p + 1
-          have hlast : ν.1 ⟨r.val, by omega⟩ = (Fin.last p, Fin.last q) := by
+          have hlast : ν.val ⟨r.val, by omega⟩ = (Fin.last p, Fin.last q) := by
             have : (⟨r.val, by omega⟩ : Fin (p + q + 1)) = Fin.last (p + q) :=
               Fin.ext (by simp [Fin.last]; omega)
             rw [this]; exact Shuffle.apply_last ν
-          have hfst : (ν.1 ⟨r.val, by omega⟩).1.val = p := by
+          have hfst : (ν.val ⟨r.val, by omega⟩).1.val = p := by
             rw [hlast]; simp [Fin.last]
           rw [hfst]; omega
         · -- r is not the last vertex: ν(r+1).1 ≥ j (by insertLeftIndex_iff)
           -- and ν(r+1).1 ≤ ν(r).1 + 1 (by shuffle step), so j ≤ ν(r).1 + 1
           let r' : Fin (p + q + 1) := ⟨r.val + 1, by omega⟩
-          have hge_j : j.val ≤ (ν.1 r').1.val := by
+          have hge_j : j.val ≤ (ν.val r').1.val := by
             by_contra hlt
             push Not at hlt
             have h_iff := (insertLeftIndex_iff ν j r').mp hlt
@@ -739,7 +739,7 @@ noncomputable def insertLeftStep {p q : ℕ} (ν : Shuffle p q) (j : Fin (p + 2)
         simp only [Fin.val_castSucc, Fin.val_succ, add_tsub_cancel_right]
         simp only [Fin.le_def]
         have hcs := coordSum_eq ν ⟨r.val, by omega⟩
-        suffices h : (ν.1 ⟨r.val, by omega⟩).1.val ≤ j.val by
+        suffices h : (ν.val ⟨r.val, by omega⟩).1.val ≤ j.val by
           have : (⟨r.val, by omega⟩ : Fin (p + q + 1)).val = r.val := rfl
           omega
         by_cases hr : r.val = 0
@@ -748,7 +748,7 @@ noncomputable def insertLeftStep {p q : ℕ} (ν : Shuffle p q) (j : Fin (p + 2)
         · let r' : Fin (p + q + 1) := ⟨r.val - 1, by omega⟩
           have hr'lt : r'.val < (insertLeftIndex ν j).val := by
             simp [r'] at h4 ⊢; omega
-          have hfst_lt : (ν.1 r').1.val < j.val :=
+          have hfst_lt : (ν.val r').1.val < j.val :=
             (insertLeftIndex_iff ν j r').mpr hr'lt
           have hstep := shuffle_step ν ⟨r.val - 1, by omega⟩
           have hcs2 : (⟨r.val - 1, by omega⟩ : Fin (p + q)).castSucc = r' :=
@@ -759,7 +759,7 @@ noncomputable def insertLeftStep {p q : ℕ} (ν : Shuffle p q) (j : Fin (p + 2)
           rcases hstep with ⟨h1, _⟩ | ⟨h1, _⟩ <;> omega
       · have := Fin.val_succ r; have := Fin.val_castSucc r; omega -- cs > t, succ < t (impossible)
       · have := Fin.val_succ r; have := Fin.val_castSucc r; omega -- cs > t, succ = t (impossible)
-      · exact (ν.1.monotone (by simp [Fin.le_def, Fin.val_succ])).2 -- cs > t, succ > t
+      · exact (ν.val.monotone (by simp [Fin.le_def, Fin.val_succ])).2 -- cs > t, succ > t
       ⟩, by
     -- Injectivity: f(a) = f(b) → coordSum(f(a)) = coordSum(f(b)) → a = b
     intro a b hab
@@ -779,12 +779,12 @@ noncomputable def insertRightStepFun {p q : ℕ} (ν : Shuffle p q) (k : Fin (q 
   let t := (insertRightIndex ν k).val
   fun r =>
     if h : r.val < t then
-      ((ν.1 ⟨r, by omega⟩).1, k.succAbove (ν.1 ⟨r, by omega⟩).2)
+      ((ν.val ⟨r, by omega⟩).1, k.succAbove (ν.val ⟨r, by omega⟩).2)
     else if h2 : r.val = t then
       (⟨r.val - k.val, by
         have := insertRightIndex_le ν k; omega⟩, k)
     else
-      ((ν.1 ⟨r - 1, by omega⟩).1, k.succAbove (ν.1 ⟨r - 1, by omega⟩).2)
+      ((ν.val ⟨r - 1, by omega⟩).1, k.succAbove (ν.val ⟨r - 1, by omega⟩).2)
 
 /-- Coordinate sum of the right-insertion piecewise map equals the position index. -/
 private lemma insertRightStepFun_coordSum {p q : ℕ} (ν : Shuffle p q) (k : Fin (q + 2))
@@ -804,7 +804,7 @@ private lemma insertRightStepFun_coordSum {p q : ℕ} (ν : Shuffle p q) (k : Fi
       omega
   · have hge := insertRightIndex_ge ν k
     simp; omega
-  · have hsnd : ¬ (ν.1 ⟨r.val - 1, by omega⟩).2.val < k.val := by
+  · have hsnd : ¬ (ν.val ⟨r.val - 1, by omega⟩).2.val < k.val := by
       rw [insertRightIndex_iff]; simp; omega
     simp only [Fin.succAbove]
     split
@@ -829,24 +829,24 @@ noncomputable def insertRightStep {p q : ℕ} (ν : Shuffle p q) (k : Fin (q + 2
       intro r
       simp only [insertRightStepFun]
       split_ifs with h1 h2 h3 h4 h5
-      · exact (ν.1.monotone (Fin.castSucc_le_succ r)).1 -- cs < t, succ < t
+      · exact (ν.val.monotone (Fin.castSucc_le_succ r)).1 -- cs < t, succ < t
       · -- cs < t, succ = t: fst(ν r) ≤ r+1-k
         simp only [Fin.val_castSucc, Fin.val_succ]
         have hge := insertRightIndex_ge ν k
         have hsv := Fin.val_succ r
         have hsum := coordSum_eq ν ⟨r.val, by omega⟩
-        suffices h : k.val ≤ (ν.1 ⟨r.val, by omega⟩).2.val + 1 by
+        suffices h : k.val ≤ (ν.val ⟨r.val, by omega⟩).2.val + 1 by
           simp only [Fin.le_def] at hsum ⊢; omega
         by_cases hr : r.val + 1 = p + q + 1
-        · have hlast : ν.1 ⟨r.val, by omega⟩ = (Fin.last p, Fin.last q) := by
+        · have hlast : ν.val ⟨r.val, by omega⟩ = (Fin.last p, Fin.last q) := by
             have : (⟨r.val, by omega⟩ : Fin (p + q + 1)) = Fin.last (p + q) :=
               Fin.ext (by simp [Fin.last]; omega)
             rw [this]; exact Shuffle.apply_last ν
-          have hsnd : (ν.1 ⟨r.val, by omega⟩).2.val = q := by
+          have hsnd : (ν.val ⟨r.val, by omega⟩).2.val = q := by
             rw [hlast]; simp [Fin.last]
           rw [hsnd]; omega
         · let r' : Fin (p + q + 1) := ⟨r.val + 1, by omega⟩
-          have hge_k : k.val ≤ (ν.1 r').2.val := by
+          have hge_k : k.val ≤ (ν.val r').2.val := by
             by_contra hlt
             push Not at hlt
             have h_iff := (insertRightIndex_iff ν k r').mp hlt
@@ -869,8 +869,8 @@ noncomputable def insertRightStep {p q : ℕ} (ν : Shuffle p q) (k : Fin (q + 2
         simp only [Fin.val_castSucc, Fin.val_succ, add_tsub_cancel_right, Fin.eta]
         have hcs := coordSum_eq ν ⟨r.val, by omega⟩
         have hcsv : (⟨r.val, by omega⟩ : Fin (p + q + 1)).val = r.val := rfl
-        suffices h : (ν.1 ⟨r.val, by omega⟩).2.val ≤ k.val by
-          have hre : (ν.1 r).1.val = (ν.1 ⟨r.val, by omega⟩).1.val := by congr 3
+        suffices h : (ν.val ⟨r.val, by omega⟩).2.val ≤ k.val by
+          have hre : (ν.val r).1.val = (ν.val ⟨r.val, by omega⟩).1.val := by congr 3
           simp only [Fin.le_def] at hcs ⊢; omega
         by_cases hr : r.val = 0
         · have : (⟨r.val, by omega⟩ : Fin (p + q + 1)) = 0 := Fin.ext (by simp [hr])
@@ -878,7 +878,7 @@ noncomputable def insertRightStep {p q : ℕ} (ν : Shuffle p q) (k : Fin (q + 2
         · let r' : Fin (p + q + 1) := ⟨r.val - 1, by omega⟩
           have hr'lt : r'.val < (insertRightIndex ν k).val := by
             simp [r'] at h4 ⊢; omega
-          have hsnd_lt : (ν.1 r').2.val < k.val :=
+          have hsnd_lt : (ν.val r').2.val < k.val :=
             (insertRightIndex_iff ν k r').mpr hr'lt
           have hstep := shuffle_step ν ⟨r.val - 1, by omega⟩
           have hcs2 : (⟨r.val - 1, by omega⟩ : Fin (p + q)).castSucc = r' :=
@@ -889,7 +889,7 @@ noncomputable def insertRightStep {p q : ℕ} (ν : Shuffle p q) (k : Fin (q + 2
           rcases hstep with ⟨_, h1⟩ | ⟨_, h1⟩ <;> omega
       · have := Fin.val_succ r; have := Fin.val_castSucc r; omega
       · have := Fin.val_succ r; have := Fin.val_castSucc r; omega
-      · exact (ν.1.monotone (by simp [Fin.le_def, Fin.val_succ])).1
+      · exact (ν.val.monotone (by simp [Fin.le_def, Fin.val_succ])).1
     · -- Second coordinate monotone
       suffices hsuc : ∀ r : Fin (p + (q + 1)),
           (insertRightStepFun ν k r.castSucc).2 ≤ (insertRightStepFun ν k r.succ).2 by
@@ -897,7 +897,7 @@ noncomputable def insertRightStep {p q : ℕ} (ν : Shuffle p q) (k : Fin (q + 2
       intro r
       simp only [insertRightStepFun]
       split_ifs with h1 h2 h3 h4 h5
-      · exact (Fin.succAbove_le_succAbove_iff.mpr (ν.1.monotone (Fin.castSucc_le_succ
+      · exact (Fin.succAbove_le_succAbove_iff.mpr (ν.val.monotone (Fin.castSucc_le_succ
             r)).2) -- cs < t, succ < t
       · -- cs < t, succ = t: succAbove(snd) ≤ k since snd < k
         have hrcs : (⟨r.castSucc.val, by simp; omega⟩ : Fin (p + q + 1)) =
@@ -905,19 +905,19 @@ noncomputable def insertRightStep {p q : ℕ} (ν : Shuffle p q) (k : Fin (q + 2
         have hsnd := (insertRightIndex_iff ν k ⟨r.val, by omega⟩).mpr h1
         simp only [Fin.succAbove]; split
         · simp only [Fin.le_def, Fin.val_castSucc]
-          have : (ν.1 ⟨r.castSucc.val, by simp; omega⟩).2.val =
-              (ν.1 ⟨r.val, by omega⟩).2.val := by rw [hrcs]
+          have : (ν.val ⟨r.castSucc.val, by simp; omega⟩).2.val =
+              (ν.val ⟨r.val, by omega⟩).2.val := by rw [hrcs]
           omega
         · rename_i hn; exfalso
           simp only [not_lt, Fin.le_def, Fin.val_castSucc] at hn
-          have : (ν.1 ⟨r.castSucc.val, by simp; omega⟩).2.val =
-              (ν.1 ⟨r.val, by omega⟩).2.val := by rw [hrcs]
+          have : (ν.val ⟨r.castSucc.val, by simp; omega⟩).2.val =
+              (ν.val ⟨r.val, by omega⟩).2.val := by rw [hrcs]
           omega
       · have := Fin.val_succ r; have := Fin.val_castSucc r; omega
       · have := Fin.val_succ r; have := Fin.val_castSucc r; omega
       · have := Fin.val_succ r; have := Fin.val_castSucc r; omega
       · -- cs = t, succ > t: k ≤ succAbove(snd) since snd ≥ k
-        have hsnd : ¬ (ν.1 ⟨r.val, by omega⟩).2.val < k.val := by
+        have hsnd : ¬ (ν.val ⟨r.val, by omega⟩).2.val < k.val := by
           rw [insertRightIndex_iff]; simp at h4; simp; omega
         push Not at hsnd
         have heq : (⟨r.succ.val - 1, by omega⟩ : Fin (p + q + 1)) = ⟨r.val, by omega⟩ := by
@@ -932,7 +932,7 @@ noncomputable def insertRightStep {p q : ℕ} (ν : Shuffle p q) (k : Fin (q + 2
       · have := Fin.val_succ r; have := Fin.val_castSucc r; omega
       · have := Fin.val_succ r; have := Fin.val_castSucc r; omega
       · exact (Fin.succAbove_le_succAbove_iff.mpr
-          (ν.1.monotone (by simp [Fin.le_def, Fin.val_succ])).2)
+          (ν.val.monotone (by simp [Fin.le_def, Fin.val_succ])).2)
     ⟩, by
     -- Injectivity: f(a) = f(b) → coordSum(f(a)) = coordSum(f(b)) → a = b
     intro a b hab
@@ -948,10 +948,10 @@ shuffle with `Fin.succAbove j` applied to the first coordinate.
 (Purely combinatorial: no `SimplexCategory` or topology needed.) -/
 lemma insertLeftStep_face {p q : ℕ} (ν : Shuffle p q) (j : Fin (p + 2)) :
     ∀ (k : Index (p + q)),
-      (insertLeftStep ν j).1 (Fin.succAbove
+      (insertLeftStep ν j).val (Fin.succAbove
         (⟨(insertLeftIndex ν j).val, by omega⟩ : Fin ((p + 1) + q + 1))
         (k.cast (by omega))) =
-      (j.succAbove (ν.1 k).1, (ν.1 k).2) := by
+      (j.succAbove (ν.val k).1, (ν.val k).2) := by
   unfold LeanPool.EilenbergZilber.Shuffle.insertLeftStep;
   intro k
   unfold LeanPool.EilenbergZilber.Shuffle.insertLeftStepFun
@@ -971,10 +971,10 @@ lemma insertLeftStep_face {p q : ℕ} (ν : Shuffle p q) (j : Fin (p + 2)) :
 shuffle with `Fin.succAbove k` applied to the second coordinate. -/
 lemma insertRightStep_face {p q : ℕ} (ν : Shuffle p q) (k : Fin (q + 2)) :
     ∀ (i : Index (p + q)),
-      (insertRightStep ν k).1 (Fin.succAbove
+      (insertRightStep ν k).val (Fin.succAbove
         (⟨(insertRightIndex ν k).val, by omega⟩ : Fin (p + (q + 1) + 1))
         (i.cast (by omega))) =
-      ((ν.1 i).1, k.succAbove (ν.1 i).2) := by
+      ((ν.val i).1, k.succAbove (ν.val i).2) := by
   intro i
   generalize_proofs at *;
   unfold LeanPool.EilenbergZilber.Shuffle.insertRightStep; simp +decide only [Fin.succAbove,
@@ -1001,7 +1001,7 @@ lemma insertLeftStep_injective {p q : ℕ}
     j₁ = j₂ ∧ ν₁ = ν₂ := by
   have hj : j₁ = j₂ := by
     have hcoordinate := congrArg (fun μ : Shuffle (p + 1) q =>
-      (μ.1 ((insertLeftIndex ν₁ j₁).cast (by omega))).1) hμ
+      (μ.val ((insertLeftIndex ν₁ j₁).cast (by omega))).1) hμ
     simpa only [insertLeftStep, OrderHom.coe_mk, insertLeftStepFun, Fin.val_cast,
       hr, lt_self_iff_false, ↓reduceDIte] using hcoordinate
   subst j₂
@@ -1049,7 +1049,7 @@ private lemma insertLeftStep_isLeftStep_at {p q : ℕ}
   unfold isLeftStep; simp +decide only [insertLeftStep, insertLeftStepFun, Fin.castSucc_mk,
       OrderHom.coe_mk, lt_self_iff_false, ↓reduceDIte, Fin.succ_mk, add_lt_iff_neg_left,
       Nat.add_eq_left, add_tsub_cancel_right, Fin.val_fin_lt]
-  have hfst : ¬ (ν.1 ⟨(insertLeftIndex ν j).val, by omega⟩).1.val < j.val := by
+  have hfst : ¬ (ν.val ⟨(insertLeftIndex ν j).val, by omega⟩).1.val < j.val := by
     intro h
     have := (insertLeftIndex_iff ν j ⟨(insertLeftIndex ν j).val, by omega⟩).mp h
     simp at this
@@ -1062,7 +1062,7 @@ private lemma insertLeftStep_isLeftStep_at {p q : ℕ}
 /-- The second coordinate at the insertion point equals `t - j`. -/
 private lemma insertLeftStep_snd_at {p q : ℕ}
     (ν : Shuffle p q) (j : Fin (p + 2)) :
-    ((insertLeftStep ν j).1 ⟨(insertLeftIndex ν j).val, by omega⟩).2.val =
+    ((insertLeftStep ν j).val ⟨(insertLeftIndex ν j).val, by omega⟩).2.val =
     (insertLeftIndex ν j).val - j.val := by
   simp +decide [insertLeftStep, insertLeftStepFun]
 
@@ -1071,9 +1071,9 @@ private lemma insertLeftStep_snd_at {p q : ℕ}
 private lemma insertLeftStep_invCount_term_at {p q : ℕ}
     (ν : Shuffle p q) (j : Fin (p + 2))
     (ht : (insertLeftIndex ν j).val < p + 1 + q) :
-    (if ((insertLeftStep ν j).1 (Fin.castSucc ⟨(insertLeftIndex ν j).val, ht⟩)).1 <
-        ((insertLeftStep ν j).1 (Fin.succ ⟨(insertLeftIndex ν j).val, ht⟩)).1
-     then ((insertLeftStep ν j).1 (Fin.castSucc ⟨(insertLeftIndex ν j).val, ht⟩)).2.val
+    (if ((insertLeftStep ν j).val (Fin.castSucc ⟨(insertLeftIndex ν j).val, ht⟩)).1 <
+        ((insertLeftStep ν j).val (Fin.succ ⟨(insertLeftIndex ν j).val, ht⟩)).1
+     then ((insertLeftStep ν j).val (Fin.castSucc ⟨(insertLeftIndex ν j).val, ht⟩)).2.val
      else 0) =
     (insertLeftIndex ν j).val - j.val := by
   split_ifs with h
@@ -1109,12 +1109,12 @@ private lemma insertLeftStep_invCount_term_skip {p q : ℕ}
     let t := (insertLeftIndex ν j).val
     let r : Fin (p + 1 + q) :=
       if i.val < t then ⟨i.val, by omega⟩ else ⟨i.val + 1, by omega⟩
-    (if ((insertLeftStep ν j).1 r.castSucc).1 <
-        ((insertLeftStep ν j).1 r.succ).1
-     then ((insertLeftStep ν j).1 r.castSucc).2.val
+    (if ((insertLeftStep ν j).val r.castSucc).1 <
+        ((insertLeftStep ν j).val r.succ).1
+     then ((insertLeftStep ν j).val r.castSucc).2.val
      else 0) =
-    (if (ν.1 (Fin.castSucc i)).1 < (ν.1 (Fin.succ i)).1
-     then (ν.1 (Fin.castSucc i)).2.val
+    (if (ν.val (Fin.castSucc i)).1 < (ν.val (Fin.succ i)).1
+     then (ν.val (Fin.castSucc i)).2.val
      else 0) := by
   set t := (insertLeftIndex ν j).val
   by_cases h1 : i.val + 1 < t
@@ -1232,9 +1232,9 @@ private lemma invCount_insertLeftStep_add {p q : ℕ}
     -- Biject remaining terms with invCount(ν) via skip map
     have hskip := insertLeftStep_invCount_term_skip ν j
     suffices h : ∑ x ∈ Finset.univ.erase t,
-        (if (μ.1 x.castSucc).1 < (μ.1 x.succ).1 then (μ.1 x.castSucc).2.val else 0) =
+        (if (μ.val x.castSucc).1 < (μ.val x.succ).1 then (μ.val x.castSucc).2.val else 0) =
       ∑ r : Fin (p + q),
-        (if (ν.1 r.castSucc).1 < (ν.1 r.succ).1 then (ν.1 r.castSucc).2.val else 0) by omega
+        (if (ν.val r.castSucc).1 < (ν.val r.succ).1 then (ν.val r.castSucc).2.val else 0) by omega
     -- φ(i) = if i.val < t then ⟨i, _⟩ else ⟨i+1, _⟩
     let φ : Fin (p + q) → Fin (p + 1 + q) :=
       fun i => if h : i.val < (insertLeftIndex ν j).val
@@ -1269,13 +1269,13 @@ private lemma invCount_insertLeftStep_add {p q : ℕ}
     · -- pointwise equality: fν(i) = fμ(φ(i))
       intro i _; exact (hskip i).symm
   · -- Boundary case: t = p + 1 + q (insertion at the very end, j = p+1)
-    have hfmu : (if (μ.1 (Fin.castSucc ⟨p + q, by omega⟩)).1 < (μ.1 (Fin.succ ⟨p + q, by omega⟩)).1
-      then (μ.1 (Fin.castSucc ⟨p + q, by omega⟩)).2.val else 0) = q := by
+    have hfmu : (if (μ.val (Fin.castSucc ⟨p + q, by omega⟩)).1 < (μ.val (Fin.succ ⟨p + q, by omega⟩)).1
+      then (μ.val (Fin.castSucc ⟨p + q, by omega⟩)).2.val else 0) = q := by
       have ht_eq : (insertLeftIndex ν j).val = p + 1 + q := by omega
       simp only [μ, insertLeftStep, insertLeftStepFun, OrderHom.coe_mk]
       split_ifs with h1 h2 h3 h4 h5 h6 <;> simp_all <;> try omega
       -- Remaining: "before" branch for castSucc, "at" branch for succ
-      · have hlast : ν.1 ⟨p + q, by omega⟩ = (Fin.last p, Fin.last q) := by
+      · have hlast : ν.val ⟨p + q, by omega⟩ = (Fin.last p, Fin.last q) := by
           have : (⟨p + q, (by omega : p + q < p + q + 1)⟩ : Fin (p + q + 1)) = Fin.last (p + q) :=
             Fin.ext (by simp [Fin.last])
           rw [this]; exact Shuffle.apply_last ν

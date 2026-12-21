@@ -176,7 +176,7 @@ theorem realize (AS AT : Submodule F (Fin n → ℂ)) (hST : AS ≤ AT) (hT : AT
     · rintro _ ⟨x, hx, rfl⟩; exact hpres x (hT hx)
     · rw [Fpts_eq_span, span_le]
       rintro _ ⟨j, rfl⟩
-      exact ⟨v1 j, hC1T (b1 j).2, hψ1 j⟩
+      exact ⟨v1 j, hC1T (b1 j).property, hψ1 j⟩
   -- the kernel on `span AT`
   set P : Submodule ℂ (Fin n → ℂ) := span ℂ (AT : Set (Fin n → ℂ)) with hP
   have hle : span ℂ (AS : Set (Fin n → ℂ)) ≤ LinearMap.ker ψ ⊓ P := by
@@ -198,7 +198,7 @@ theorem realize (AS AT : Submodule F (Fin n → ℂ)) (hST : AS ≤ AT) (hT : AT
     have hkermap : (LinearMap.ker ψP).map P.subtype = LinearMap.ker ψ ⊓ P := by
       ext x
       constructor
-      · rintro ⟨y, hy, rfl⟩; exact ⟨hy, y.2⟩
+      · rintro ⟨y, hy, rfl⟩; exact ⟨hy, y.property⟩
       · rintro ⟨hx1, hx2⟩; exact ⟨⟨x, hx2⟩, hx1, rfl⟩
     have rn := LinearMap.finrank_range_add_finrank_ker ψP
     rw [hrange, finrank_top, Module.finrank_fintype_fun_eq_card, Fintype.card_fin,

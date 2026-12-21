@@ -39,7 +39,7 @@ lemma fej_eq (L : ℕ) (s : ℝ) :
 
 lemma ee_natMul (x : ℝ) (i : ℕ) : ee ((i : ℝ) * x) = ee x ^ i := by
   unfold ee
-  rw [← Complex.exp_nat_mul]; congr 1; push_cast; ring
+  rw [← Complex.exp_natCast_mul]; congr 1; push_cast; ring
 
 lemma sum_ee_int (M : ℕ) (hM : 0 < M) (m : ℤ) (hm : |m| < M) :
     ∑ i ∈ range M, ee ((m : ℝ) * i / M) = if m = 0 then (M : ℂ) else 0 := by

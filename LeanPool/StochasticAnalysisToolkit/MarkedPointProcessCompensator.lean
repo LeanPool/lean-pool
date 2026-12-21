@@ -783,7 +783,7 @@ theorem map_mpp_eq_of_markedHazard_eq [StandardBorelSpace E] [Nonempty E]
     (fun I => rfl) fun I => ?_
   set N := I.sup id
   have hI : ∀ i : I, (i : ℕ) < N + 1 := fun i =>
-    Nat.lt_succ_of_le (Finset.le_sup (f := id) i.2)
+    Nat.lt_succ_of_le (Finset.le_sup (f := id) i.property)
   set g : (Fin (N + 1) → ℝ≥0∞ × E) → (I → ℝ≥0∞ × E) := fun y i => y ⟨i, hI i⟩
   have hg : Measurable g := Measurable.of_eval fun i => measurable_pi_apply _
   have key : ∀ M : Measure Ω, (M.map fun ω n => (T n ω, Z n ω)).map I.restrict =

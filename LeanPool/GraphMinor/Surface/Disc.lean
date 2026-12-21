@@ -96,7 +96,7 @@ theorem curvesHomotopicIn_of_convex {Z : Set EuclideanPlane} (hZ : Convex ℝ Z)
     ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro p
     exact hZ (hφ₀ (mem_range_self p.1)) (hφ₁ (mem_range_self p.1))
-      (sub_nonneg.mpr p.2.2.2) p.2.2.1 (sub_add_cancel 1 (p.2 : ℝ))
+      (sub_nonneg.mpr p.2.property.2) p.2.property.1 (sub_add_cancel 1 (p.2 : ℝ))
   · intro x
     simp
   · intro x
@@ -140,52 +140,52 @@ theorem IsClosedDisc.curvesHomotopicIn {S : Type u} [TopologicalSpace S] {Δ : S
   let lift1 : C(unitInterval, ClosedUnitDisc) :=
     ⟨fun x => e.symm ⟨φ₁ x, hφ₁ (mem_range_self x)⟩,
       e.symm.continuous.comp ( φ₁.continuous.subtype_mk _ )⟩
-  let c0 : Curve EuclideanPlane := ⟨fun x => (lift0 x).1, continuous_subtype_val.comp
+  let c0 : Curve EuclideanPlane := ⟨fun x => (lift0 x).val, continuous_subtypeVal.comp
     lift0.continuous⟩
-  let c1 : Curve EuclideanPlane := ⟨fun x => (lift1 x).1, continuous_subtype_val.comp
+  let c1 : Curve EuclideanPlane := ⟨fun x => (lift1 x).val, continuous_subtypeVal.comp
     lift1.continuous⟩
-  have hc0 : range c0 ⊆ ClosedUnitDisc := by rintro _ ⟨x, rfl⟩; exact (lift0 x).2
-  have hc1 : range c1 ⊆ ClosedUnitDisc := by rintro _ ⟨x, rfl⟩; exact (lift1 x).2
+  have hc0 : range c0 ⊆ ClosedUnitDisc := by rintro _ ⟨x, rfl⟩; exact (lift0 x).property
+  have hc1 : range c1 ⊆ ClosedUnitDisc := by rintro _ ⟨x, rfl⟩; exact (lift1 x).property
   have hc01_0 : c0 0 = c1 0 := by
-    change (e.symm ⟨φ₀ 0, _⟩).1 = (e.symm ⟨φ₁ 0, _⟩).1
+    change (e.symm ⟨φ₀ 0, _⟩).val = (e.symm ⟨φ₁ 0, _⟩).val
     congr 1; exact congrArg e.symm (Subtype.ext h0)
   have hc01_1 : c0 1 = c1 1 := by
-    change (e.symm ⟨φ₀ 1, _⟩).1 = (e.symm ⟨φ₁ 1, _⟩).1
+    change (e.symm ⟨φ₀ 1, _⟩).val = (e.symm ⟨φ₁ 1, _⟩).val
     congr 1; exact congrArg e.symm (Subtype.ext h1)
   rcases curvesHomotopicIn_of_convex convex_closedUnitDisc hc0 hc1 hc01_0 hc01_1 with
     ⟨ψ, hψZ, hψ0, hψ1, hψy0, hψy0', hψy1, hψy1'⟩
   let Ψ : C(unitInterval × unitInterval, S) :=
-    ⟨fun p => (e ⟨ψ p, hψZ p⟩).1,
-      continuous_subtype_val.comp (e.continuous.comp (ψ.continuous.subtype_mk hψZ))⟩
-  refine ⟨Ψ, fun p => (e ⟨ψ p, hψZ p⟩).2, ?_, ?_, ?_, ?_, ?_, ?_⟩
+    ⟨fun p => (e ⟨ψ p, hψZ p⟩).val,
+      continuous_subtypeVal.comp (e.continuous.comp (ψ.continuous.subtype_mk hψZ))⟩
+  refine ⟨Ψ, fun p => (e ⟨ψ p, hψZ p⟩).property, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro x
     have hx : (⟨ψ (x, 0), hψZ (x, 0)⟩ : ClosedUnitDisc) = lift0 x := Subtype.ext (hψ0 x)
-    change (e ⟨ψ (x, 0), hψZ (x, 0)⟩).1 = φ₀ x
+    change (e ⟨ψ (x, 0), hψZ (x, 0)⟩).val = φ₀ x
     rw [hx]
     exact congrArg Subtype.val (e.apply_symm_apply _)
   · intro x
     have hx : (⟨ψ (x, 1), hψZ (x, 1)⟩ : ClosedUnitDisc) = lift1 x := Subtype.ext (hψ1 x)
-    change (e ⟨ψ (x, 1), hψZ (x, 1)⟩).1 = φ₁ x
+    change (e ⟨ψ (x, 1), hψZ (x, 1)⟩).val = φ₁ x
     rw [hx]
     exact congrArg Subtype.val (e.apply_symm_apply _)
   · intro y
     have hy : (⟨ψ (0, y), hψZ (0, y)⟩ : ClosedUnitDisc) = lift0 0 := Subtype.ext (hψy0 y)
-    change (e ⟨ψ (0, y), hψZ (0, y)⟩).1 = φ₀ 0
+    change (e ⟨ψ (0, y), hψZ (0, y)⟩).val = φ₀ 0
     rw [hy]
     exact congrArg Subtype.val (e.apply_symm_apply _)
   · intro y
     have hy : (⟨ψ (0, y), hψZ (0, y)⟩ : ClosedUnitDisc) = lift1 0 := Subtype.ext (hψy0' y)
-    change (e ⟨ψ (0, y), hψZ (0, y)⟩).1 = φ₁ 0
+    change (e ⟨ψ (0, y), hψZ (0, y)⟩).val = φ₁ 0
     rw [hy]
     exact congrArg Subtype.val (e.apply_symm_apply _)
   · intro y
     have hy : (⟨ψ (1, y), hψZ (1, y)⟩ : ClosedUnitDisc) = lift0 1 := Subtype.ext (hψy1 y)
-    change (e ⟨ψ (1, y), hψZ (1, y)⟩).1 = φ₀ 1
+    change (e ⟨ψ (1, y), hψZ (1, y)⟩).val = φ₀ 1
     rw [hy]
     exact congrArg Subtype.val (e.apply_symm_apply _)
   · intro y
     have hy : (⟨ψ (1, y), hψZ (1, y)⟩ : ClosedUnitDisc) = lift1 1 := Subtype.ext (hψy1' y)
-    change (e ⟨ψ (1, y), hψZ (1, y)⟩).1 = φ₁ 1
+    change (e ⟨ψ (1, y), hψZ (1, y)⟩).val = φ₁ 1
     rw [hy]
     exact congrArg Subtype.val (e.apply_symm_apply _)
 
@@ -197,37 +197,37 @@ theorem IsClosedDisc.isSimplyConnectedSet {S : Type u} [TopologicalSpace S] {Δ 
   refine ⟨hΔ.isPathConnected, fun φ hφ => ?_⟩
   rcases hΔ with ⟨e⟩
   let c0 : ClosedUnitDisc := ⟨0, zero_mem_closedUnitDisc⟩
-  refine ⟨(e c0).1, (e c0).2, ?_⟩
+  refine ⟨(e c0).val, (e c0).property, ?_⟩
   let lift : C(Circle, ClosedUnitDisc) :=
     ⟨fun x => e.symm ⟨φ x, hφ (mem_range_self x)⟩,
       e.symm.continuous.comp (φ.continuous.subtype_mk _)⟩
   have hmem : ∀ p : Circle × unitInterval,
-      (1 - (p.2 : ℝ)) • (lift p.1).1 + (p.2 : ℝ) • (0 : EuclideanPlane) ∈ ClosedUnitDisc := by
+      (1 - (p.2 : ℝ)) • (lift p.1).val + (p.2 : ℝ) • (0 : EuclideanPlane) ∈ ClosedUnitDisc := by
     intro p
-    exact convex_closedUnitDisc (lift p.1).2 zero_mem_closedUnitDisc
-      (sub_nonneg.mpr p.2.2.2) p.2.2.1 (sub_add_cancel 1 (p.2 : ℝ))
+    exact convex_closedUnitDisc (lift p.1).property zero_mem_closedUnitDisc
+      (sub_nonneg.mpr p.2.property.2) p.2.property.1 (sub_add_cancel 1 (p.2 : ℝ))
   let Ψ : C(Circle × unitInterval, S) :=
-    ⟨fun p => (e ⟨(1 - (p.2 : ℝ)) • (lift p.1).1 + (p.2 : ℝ) • 0, hmem p⟩).1,
-      continuous_subtype_val.comp (e.continuous.comp
+    ⟨fun p => (e ⟨(1 - (p.2 : ℝ)) • (lift p.1).val + (p.2 : ℝ) • 0, hmem p⟩).val,
+      continuous_subtypeVal.comp (e.continuous.comp
         ((Continuous.add
-          (Continuous.smul (continuous_const.sub (continuous_subtype_val.comp continuous_snd))
-            (continuous_subtype_val.comp (lift.continuous.comp continuous_fst)))
-          (Continuous.smul (continuous_subtype_val.comp continuous_snd)
+          (Continuous.smul (continuous_const.sub (continuous_subtypeVal.comp continuous_snd))
+            (continuous_subtypeVal.comp (lift.continuous.comp continuous_fst)))
+          (Continuous.smul (continuous_subtypeVal.comp continuous_snd)
             continuous_const)).subtype_mk
           hmem))⟩
-  refine ⟨Ψ, fun p => (e ⟨_, hmem p⟩).2, ?_, ?_⟩
+  refine ⟨Ψ, fun p => (e ⟨_, hmem p⟩).property, ?_, ?_⟩
   · intro x
-    have hx : (⟨(1 - ((x, (0 : unitInterval)).2 : ℝ)) • (lift (x, (0 : unitInterval)).1).1 +
+    have hx : (⟨(1 - ((x, (0 : unitInterval)).2 : ℝ)) • (lift (x, (0 : unitInterval)).1).val +
         ((x, (0 : unitInterval)).2 : ℝ) • 0, hmem (x, 0)⟩ : ClosedUnitDisc) = lift x := by
       ext; simp
-    change (e ⟨_, hmem (x, 0)⟩).1 = φ x
+    change (e ⟨_, hmem (x, 0)⟩).val = φ x
     rw [hx]
     exact congrArg Subtype.val (e.apply_symm_apply _)
   · intro x
-    have hx : (⟨(1 - ((x, (1 : unitInterval)).2 : ℝ)) • (lift (x, (1 : unitInterval)).1).1 +
+    have hx : (⟨(1 - ((x, (1 : unitInterval)).2 : ℝ)) • (lift (x, (1 : unitInterval)).1).val +
         ((x, (1 : unitInterval)).2 : ℝ) • 0, hmem (x, 1)⟩ : ClosedUnitDisc) = c0 := by
       ext; simp [c0]
-    change (e ⟨_, hmem (x, 1)⟩).1 = (e c0).1
+    change (e ⟨_, hmem (x, 1)⟩).val = (e c0).val
     rw [hx]
 
 /-- Every open disc $\Lambda \subseteq S$ is simply connected (`IsSimplyConnectedSet`).
@@ -238,37 +238,37 @@ theorem IsOpenDisc.isSimplyConnectedSet {S : Type u} [TopologicalSpace S] {Λ : 
   refine ⟨hΛ.isPathConnected, fun φ hφ => ?_⟩
   rcases hΛ with ⟨_, ⟨e⟩⟩
   let c0 : OpenUnitDisc := ⟨0, zero_mem_openUnitDisc⟩
-  refine ⟨(e c0).1, (e c0).2, ?_⟩
+  refine ⟨(e c0).val, (e c0).property, ?_⟩
   let lift : C(Circle, OpenUnitDisc) :=
     ⟨fun x => e.symm ⟨φ x, hφ (mem_range_self x)⟩,
       e.symm.continuous.comp (φ.continuous.subtype_mk _)⟩
   have hmem : ∀ p : Circle × unitInterval,
-      (1 - (p.2 : ℝ)) • (lift p.1).1 + (p.2 : ℝ) • (0 : EuclideanPlane) ∈ OpenUnitDisc := by
+      (1 - (p.2 : ℝ)) • (lift p.1).val + (p.2 : ℝ) • (0 : EuclideanPlane) ∈ OpenUnitDisc := by
     intro p
-    exact convex_openUnitDisc (lift p.1).2 zero_mem_openUnitDisc
-      (sub_nonneg.mpr p.2.2.2) p.2.2.1 (sub_add_cancel 1 (p.2 : ℝ))
+    exact convex_openUnitDisc (lift p.1).property zero_mem_openUnitDisc
+      (sub_nonneg.mpr p.2.property.2) p.2.property.1 (sub_add_cancel 1 (p.2 : ℝ))
   let Ψ : C(Circle × unitInterval, S) :=
-    ⟨fun p => (e ⟨(1 - (p.2 : ℝ)) • (lift p.1).1 + (p.2 : ℝ) • 0, hmem p⟩).1,
-      continuous_subtype_val.comp (e.continuous.comp
+    ⟨fun p => (e ⟨(1 - (p.2 : ℝ)) • (lift p.1).val + (p.2 : ℝ) • 0, hmem p⟩).val,
+      continuous_subtypeVal.comp (e.continuous.comp
         ((Continuous.add
-          (Continuous.smul (continuous_const.sub (continuous_subtype_val.comp continuous_snd))
-            (continuous_subtype_val.comp (lift.continuous.comp continuous_fst)))
-          (Continuous.smul (continuous_subtype_val.comp continuous_snd)
+          (Continuous.smul (continuous_const.sub (continuous_subtypeVal.comp continuous_snd))
+            (continuous_subtypeVal.comp (lift.continuous.comp continuous_fst)))
+          (Continuous.smul (continuous_subtypeVal.comp continuous_snd)
             continuous_const)).subtype_mk
           hmem))⟩
-  refine ⟨Ψ, fun p => (e ⟨_, hmem p⟩).2, ?_, ?_⟩
+  refine ⟨Ψ, fun p => (e ⟨_, hmem p⟩).property, ?_, ?_⟩
   · intro x
-    have hx : (⟨(1 - ((x, (0 : unitInterval)).2 : ℝ)) • (lift (x, (0 : unitInterval)).1).1 +
+    have hx : (⟨(1 - ((x, (0 : unitInterval)).2 : ℝ)) • (lift (x, (0 : unitInterval)).1).val +
         ((x, (0 : unitInterval)).2 : ℝ) • 0, hmem (x, 0)⟩ : OpenUnitDisc) = lift x := by
       ext; simp
-    change (e ⟨_, hmem (x, 0)⟩).1 = φ x
+    change (e ⟨_, hmem (x, 0)⟩).val = φ x
     rw [hx]
     exact congrArg Subtype.val (e.apply_symm_apply _)
   · intro x
-    have hx : (⟨(1 - ((x, (1 : unitInterval)).2 : ℝ)) • (lift (x, (1 : unitInterval)).1).1 +
+    have hx : (⟨(1 - ((x, (1 : unitInterval)).2 : ℝ)) • (lift (x, (1 : unitInterval)).1).val +
         ((x, (1 : unitInterval)).2 : ℝ) • 0, hmem (x, 1)⟩ : OpenUnitDisc) = c0 := by
       ext; simp [c0]
-    change (e ⟨_, hmem (x, 1)⟩).1 = (e c0).1
+    change (e ⟨_, hmem (x, 1)⟩).val = (e c0).val
     rw [hx]
 
 end GraphMinor.Surface

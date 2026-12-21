@@ -258,7 +258,7 @@ theorem unitSphereMeasure_cap {t : ℝ} (ht : 0 < t) (ht1 : t < 1) :
       ENNReal.ofReal ((1 - t) / 2) := by
   have hm : MeasurableSet {ω : sphere (0 : Position) 1 | t < (ω : Position) 2} := by
     exact isOpen_lt continuous_const
-      ((PiLp.continuous_apply 2 (fun _ : Fin 3 => ℝ) 2).comp continuous_subtype_val)
+      ((PiLp.continuous_apply 2 (fun _ : Fin 3 => ℝ) 2).comp continuous_subtypeVal)
         |>.measurableSet
   rw [unitSphereMeasure, smul_apply, smul_eq_mul, sphere_area,
     Measure.toSphere_apply' _ hm, cap_cone_eq, volume_sphereCone ht ht1]
@@ -273,7 +273,7 @@ theorem unitSphereMeasure_cap {t : ℝ} (ht : 0 < t) (ht1 : t < 1) :
   ring
 theorem measurable_sphereHeight :
     Measurable (fun ω : sphere (0 : Position) 1 => (ω : Position) 2) :=
-  ((PiLp.continuous_apply 2 (fun _ : Fin 3 => ℝ) 2).comp continuous_subtype_val).measurable
+  ((PiLp.continuous_apply 2 (fun _ : Fin 3 => ℝ) 2).comp continuous_subtypeVal).measurable
 
 theorem sphereHeight_Ioi {t : ℝ} (ht : 0 < t) :
     (unitSphereMeasure.map (fun ω : sphere (0 : Position) 1 => (ω : Position) 2)) (Ioi t) =

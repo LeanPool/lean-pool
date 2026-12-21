@@ -51,7 +51,7 @@ theorem exists_stripRoof (s : ℕ) (hs : 2 ≤ s) (c : AlgebraicCorners s) :
   have h01 : H s bottomLevel ≤ H s 1 := by linarith
   let k : ℝ → ℝ := fun u ↦ (e.symm (projIcc _ _ h01 u) : ℝ)
   have hkcont : Continuous k :=
-    continuous_subtype_val.comp (e.symm.continuous.comp continuous_projIcc)
+    continuous_subtypeVal.comp (e.symm.continuous.comp continuous_projIcc)
   have hkbound (u : ℝ) : k u ∈ Icc bottomLevel 1 := (e.symm _).property
   have hk (u : ℝ) (hu : u ∈ Icc (H s bottomLevel) (H s 1)) : H s (k u) = u := by
     have h := hinv (projIcc _ _ h01 u)

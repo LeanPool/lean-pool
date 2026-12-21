@@ -45,14 +45,14 @@ abbrev PrincipalBundlePullback (f : C(X, Y)) (projection : P → Y) : Type _ :=
 /-- The pullback projection is the first coordinate, with the original subtype topology. -/
 def principalBundlePullbackProjection (f : C(X, Y)) (projection : P → Y) :
     C(PrincipalBundlePullback f projection, X) where
-  toFun z := z.1.1
-  continuous_toFun := continuous_subtype_val.fst
+  toFun z := z.val.1
+  continuous_toFun := continuous_subtypeVal.fst
 
 /-- The canonical map to the original principal total space is the second coordinate. -/
 def principalBundlePullbackLift (f : C(X, Y)) (projection : P → Y) :
     C(PrincipalBundlePullback f projection, P) where
-  toFun z := z.1.2
-  continuous_toFun := continuous_subtype_val.snd
+  toFun z := z.val.2
+  continuous_toFun := continuous_subtypeVal.snd
 
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [MulAction Gᵐᵒᵖ P] [ContinuousSMul Gᵐᵒᵖ P]
@@ -62,14 +62,14 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 instance principalBundlePullbackMulAction (f : C(X, Y)) :
     MulAction Gᵐᵒᵖ (PrincipalBundlePullback f projection) where
   smul g z :=
-    ⟨(z.1.1, g • z.1.2),
-      z.2.trans (hP.projection_smul (MulOpposite.unop g) z.1.2).symm⟩
+    ⟨(z.val.1, g • z.val.2),
+      z.property.trans (hP.projection_smul (MulOpposite.unop g) z.val.2).symm⟩
   one_smul z := by
     apply Subtype.ext
-    exact Prod.ext rfl (one_smul Gᵐᵒᵖ z.1.2)
+    exact Prod.ext rfl (one_smul Gᵐᵒᵖ z.val.2)
   mul_smul g h z := by
     apply Subtype.ext
-    exact Prod.ext rfl (mul_smul g h z.1.2)
+    exact Prod.ext rfl (mul_smul g h z.val.2)
 
 /-- The pullback right action is jointly continuous for the unchanged subtype topology. -/
 instance principalBundlePullbackContinuousSMul (f : C(X, Y)) :
@@ -182,7 +182,7 @@ def associatedBundlePullbackMap (f : C(X, Y)) :
       AssociatedBundlePullback (G := G) (F := F) (projection := projection) f) where
   toFun := Quotient.lift
     (fun z : PrincipalBundlePullback f projection × F ↦
-      ⟨(z.1.1.1, associatedBundleMk G P F z.1.1.2 z.2), z.1.2⟩) (by
+      ⟨(z.1.val.1, associatedBundleMk G P F z.1.val.2 z.2), z.1.property⟩) (by
         intro x y hxy
         rcases hxy with ⟨g, rfl⟩
         apply Subtype.ext
@@ -198,7 +198,7 @@ def associatedBundlePullbackMap (f : C(X, Y)) :
 theorem associatedBundlePullbackMap_properties (f : C(X, Y)) :
     IsHomeomorph (associatedBundlePullbackMap (G := G) (F := F) (projection := projection) f) ∧
       ∀ q : AssociatedBundle G (PrincipalBundlePullback f projection) F,
-        (associatedBundlePullbackMap (G := G) (F := F) (projection := projection) f q).1.1 =
+        (associatedBundlePullbackMap (G := G) (F := F) (projection := projection) f q).val.1 =
           associatedBundleProjection (F := F) (isPrincipalBundle_pullback (G := G) f) q := by
   /- Stage 1: surjectivity chooses a representative (p,v) of the given
   associated class; the target subtype equation places (x,p) in the original
@@ -258,7 +258,7 @@ theorem associatedBundlePullbackMap_properties (f : C(X, Y)) :
     let W : Set (AssociatedBundlePullback (G := G) (F := F)
         (projection := projection) f) := {z | f z.val.1 ∈ e.baseSet}
     have hW : IsOpen W := e.open_baseSet.preimage
-      (f.continuous.comp continuous_subtype_val.fst)
+      (f.continuous.comp continuous_subtypeVal.fst)
     -- Stage 2: over this open set, the original principal chart gives an explicit inverse.
     let localInv (z : W) : AssociatedBundle G (PrincipalBundlePullback f projection) F :=
       associatedBundleMk G (PrincipalBundlePullback f projection) F
@@ -272,14 +272,14 @@ theorem associatedBundlePullbackMap_properties (f : C(X, Y)) :
       have hp : Continuous (fun z : W ↦
           (⟨(z.val.val.1, e.toOpenPartialHomeomorph.symm (f z.val.val.1, 1)),
             (e.proj_symm_apply' z.property).symm⟩ : PrincipalBundlePullback f projection)) :=
-        (continuous_subtype_val.subtype_val.fst.prodMk
+        (continuous_subtypeVal.subtype_val.fst.prodMk
           (e.toOpenPartialHomeomorph.continuousOn_symm.comp_continuous
-            ((f.continuous.comp continuous_subtype_val.subtype_val.fst).prodMk
+            ((f.continuous.comp continuous_subtypeVal.subtype_val.fst).prodMk
               (continuous_const (y := (1 : G))))
             (fun z : W ↦ e.mem_target.mpr z.property))).subtype_mk _
       have hv : Continuous (fun z : W ↦ (eA z.val.val.2).2) :=
         continuous_snd.comp (eA.toOpenPartialHomeomorph.continuousOn.comp_continuous
-          continuous_subtype_val.subtype_val.snd hsource)
+          continuous_subtypeVal.subtype_val.snd hsource)
       exact continuous_quot_mk.comp (hp.prodMk hv)
     have hlocalInverse (z : W) : m (localInv z) = z.val := by
       apply Subtype.ext

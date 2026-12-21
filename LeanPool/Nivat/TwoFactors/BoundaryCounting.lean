@@ -120,9 +120,9 @@ theorem boundaryRule_of_small_cost {A : Type*} (c : Configuration A)
   intro u v hC hmem
   have hsmall : patternAt c (prefixWindow C k) u = patternAt c (prefixWindow C k) v := by
     funext z
-    rcases Finset.mem_union.mp z.2 with hz | hz
-    · exact hC z.1 hz
-    · obtain ⟨i, hi, hiz⟩ := (mem_rowPrefix z.1 k).mp hz
+    rcases Finset.mem_union.mp z.property with hz | hz
+    · exact hC z.val hz
+    · obtain ⟨i, hi, hiz⟩ := (mem_rowPrefix z.val k).mp hz
       simpa [patternAt, hiz, add_comm] using hmem ⟨i, hi⟩
   have hlarge := equal_complexity_unique_extension hc
     (prefixWindow_mono C (show k ≤ k + 1 by omega)) heq.symm hsmall

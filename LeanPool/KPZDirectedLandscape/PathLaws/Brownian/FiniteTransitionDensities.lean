@@ -191,9 +191,9 @@ theorem exists_finite_grid_refinement {ι : Type*} [Finite ι] (a : ℝ≥0)
   let n := S.card - 1
   have hn : S.card = n + 1 := (Nat.sub_add_cancel hPos).symm
   let e := S.orderIsoOfFin hn
-  let t := fun i : Fin (n + 1) => (e i).1
+  let t := fun i : Fin (n + 1) => (e i).val
   have hBound (j : S) : (j : ℝ≥0) ≤ a := by
-    rcases Finset.mem_insert.mp j.2 with hj | hj
+    rcases Finset.mem_insert.mp j.property with hj | hj
     · exact hj ▸ zero_le
     rcases Finset.mem_insert.mp hj with hj | hj
     · exact hj.le
@@ -202,11 +202,11 @@ theorem exists_finite_grid_refinement {ι : Type*} [Finite ι] (a : ℝ≥0)
   refine ⟨n, t, e.strictMono, ?_, ?_, (fun i => e.symm ⟨τ i, ?_⟩), ?_⟩
   · apply le_antisymm ?_ zero_le
     have h := e.monotone (Fin.zero_le (e.symm ⟨0, hS0⟩))
-    change (e 0).1 ≤ (e (e.symm ⟨0, hS0⟩)).1 at h
+    change (e 0).val ≤ (e (e.symm ⟨0, hS0⟩)).val at h
     simpa only [e.apply_symm_apply] using h
   · apply le_antisymm (hBound _) ?_
     have h := e.monotone (Fin.le_last (e.symm ⟨a, hSa⟩))
-    change (e (e.symm ⟨a, hSa⟩)).1 ≤ (e (Fin.last n)).1 at h
+    change (e (e.symm ⟨a, hSa⟩)).val ≤ (e (Fin.last n)).val at h
     simpa only [e.apply_symm_apply] using h
   · exact Finset.mem_insert_of_mem (Finset.mem_insert_of_mem (Finset.mem_image_of_mem τ
     (Finset.mem_univ i)))

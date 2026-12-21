@@ -130,7 +130,7 @@ theorem exists_minimumOverlapEnergy_measure {A T : Set E} (hA : IsCompact A) (hA
     simp [ha]
   obtain ⟨μ, hμ, hmin⟩ := hP.exists_isMinOn hPne (continuous_overlapEnergy hT).continuousOn
   refine ⟨μ, hμ, le_antisymm ?_ (minimumOverlapEnergy_le hμ)⟩
-  exact le_iInf fun ν => hmin ν.2
+  exact le_iInf fun ν => hmin ν.property
 
 private theorem overlapEnergy_smul_measure {T : Set E} (μ : Measure E) (c : ℝ≥0∞)
     (hc : c ≠ ⊤) : overlapEnergy T (c • μ) = (c * c) * overlapEnergy T μ := by

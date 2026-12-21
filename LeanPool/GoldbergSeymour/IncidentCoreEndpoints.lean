@@ -21,7 +21,7 @@ namespace GoldbergSeymour
 
 theorem IncidentCoreEndpoints {V E : Type*} (G : LooplessMultigraph V E)
     (e : E) :
-    Sym2.map (fun x : IncidentVertex G => x.1) ((IncidentCore G).ends e) =
+    Sym2.map (fun x : IncidentVertex G => x.val) ((IncidentCore G).ends e) =
       G.ends e := by
   classical
   simp only [IncidentCore]

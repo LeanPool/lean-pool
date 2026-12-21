@@ -88,19 +88,19 @@ theorem two_mul_sq_le_sum_sq_sub_perm {n : ℕ} (w : Fin n → ℝ)
   -- The full sum collapses to the sum over the support (off-support terms vanish).
   have hsupp_sum : ∑ i, (w (π i) - w i) ^ 2 = ∑ i ∈ π.support, (w (π i) - w i) ^ 2 :=
     (Finset.sum_subset (Finset.subset_univ _)
-      (fun i _ hi => by rw [not_not.mp (Equiv.Perm.mem_support.not.mp hi)]; ring)).symm
+      (fun i _ hi => by rw [not_not.mp (Equiv.Perm.mem_supportFinset_iff.not.mp hi)]; ring)).symm
   rw [hsupp_sum]
   -- Each support term is at least γ².
   have hterm : ∀ i ∈ π.support, γ ^ 2 ≤ (w (π i) - w i) ^ 2 := fun i hi => by
-    have hne : π i ≠ i := Equiv.Perm.mem_support.mp hi
+    have hne : π i ≠ i := Equiv.Perm.mem_supportFinset_iff.mp hi
     calc γ ^ 2 ≤ |w (π i) - w i| ^ 2 := by
             gcongr; exact hgap (π i) i hne
       _ = (w (π i) - w i) ^ 2 := sq_abs _
   -- A non-identity permutation moves at least two points.
   have hcard : 2 ≤ π.support.card := by
-    have hne_empty : π.support ≠ ∅ := fun h => hπ (Equiv.Perm.support_eq_empty_iff.mp h)
-    have h0 := Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr hne_empty)
-    have h1 := Equiv.Perm.card_support_ne_one π
+    have hne_empty : π.support ≠ ∅ := fun h => hπ (Equiv.Perm.supportFinset_eq_empty_iff.mp h)
+    have h0 := Finset.card_pos.mpr (Finset.ne_empty_iff_nonempty.mpr hne_empty)
+    have h1 := Equiv.Perm.card_supportFinset_ne_one π
     omega
   calc 2 * γ ^ 2 ≤ (π.support.card : ℝ) * γ ^ 2 := by
           gcongr; exact_mod_cast hcard

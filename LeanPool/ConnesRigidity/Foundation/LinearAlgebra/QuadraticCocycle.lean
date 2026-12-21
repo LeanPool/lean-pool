@@ -52,9 +52,9 @@ The `reducedSymplecticHom` construction used in the Connes rigidity formalizatio
 def reducedSymplecticHom :
     IntegralSymplecticGroup →* ModTwoSymplecticGroup where
   toFun g :=
-    ⟨(g.1 : Matrix SymplecticIndex SymplecticIndex ℤ).map
+    ⟨(g.val : Matrix SymplecticIndex SymplecticIndex ℤ).map
         (Int.castRingHom (ZMod 2)),
-      SymplecticGroup.map_mem g.2 (Int.castRingHom (ZMod 2))⟩
+      SymplecticGroup.map_mem g.property (Int.castRingHom (ZMod 2))⟩
   map_one' := by
     apply Subtype.ext
     exact Matrix.map_one (Int.castRingHom (ZMod 2)) (map_zero _) (map_one _)
@@ -102,12 +102,12 @@ theorem modTwoSymplecticForm_smul
     (g : ModTwoSymplecticGroup) (x y : ModTwoSpace) :
     modTwoSymplecticForm (g • x) (g • y) = modTwoSymplecticForm x y := by
   rw [modTwoSymplecticForm_eq_dotProduct, modTwoSymplecticForm_eq_dotProduct]
-  change dotProduct (g.1.mulVec x)
-      ((Matrix.J (Fin 2) (ZMod 2)).mulVec (g.1.mulVec y)) =
+  change dotProduct (g.val.mulVec x)
+      ((Matrix.J (Fin 2) (ZMod 2)).mulVec (g.val.mulVec y)) =
     dotProduct x ((Matrix.J (Fin 2) (ZMod 2)).mulVec y)
   rw [Matrix.dotProduct_mulVec, Matrix.vecMul_mulVec]
   rw [Matrix.dotProduct_mulVec, Matrix.vecMul_vecMul]
-  rw [SymplecticGroup.mem_iff'.mp g.2]
+  rw [SymplecticGroup.mem_iff'.mp g.property]
   rw [← Matrix.dotProduct_mulVec]
 
 /- Additivity in the second argument. Paper: §2. -/
@@ -127,33 +127,33 @@ def quadraticDefectLinear (g : ModTwoSymplecticGroup) :
   toFun w := standardQuadraticForm (g⁻¹ • w) + standardQuadraticForm w
   map_add' x y := by
     change
-      standardQuadraticForm ((g⁻¹).1.mulVec (x + y)) +
+      standardQuadraticForm ((g⁻¹).val.mulVec (x + y)) +
           standardQuadraticForm (x + y) =
-        standardQuadraticForm ((g⁻¹).1.mulVec x) + standardQuadraticForm x +
-          (standardQuadraticForm ((g⁻¹).1.mulVec y) + standardQuadraticForm y)
+        standardQuadraticForm ((g⁻¹).val.mulVec x) + standardQuadraticForm x +
+          (standardQuadraticForm ((g⁻¹).val.mulVec y) + standardQuadraticForm y)
     rw [Matrix.mulVec_add, standardQuadraticForm_add, standardQuadraticForm_add]
     have hinv := modTwoSymplecticForm_smul g⁻¹ x y
-    change modTwoSymplecticForm ((g⁻¹).1.mulVec x) ((g⁻¹).1.mulVec y) =
+    change modTwoSymplecticForm ((g⁻¹).val.mulVec x) ((g⁻¹).val.mulVec y) =
       modTwoSymplecticForm x y at hinv
     rw [hinv]
     have hcancel :
         modTwoSymplecticForm x y + modTwoSymplecticForm x y = 0 :=
       CharTwo.add_self_eq_zero _
     calc
-      standardQuadraticForm ((g⁻¹).1.mulVec x) +
-            standardQuadraticForm ((g⁻¹).1.mulVec y) +
+      standardQuadraticForm ((g⁻¹).val.mulVec x) +
+            standardQuadraticForm ((g⁻¹).val.mulVec y) +
             modTwoSymplecticForm x y +
           (standardQuadraticForm x + standardQuadraticForm y +
             modTwoSymplecticForm x y) =
-          (standardQuadraticForm ((g⁻¹).1.mulVec x) + standardQuadraticForm x) +
-            (standardQuadraticForm ((g⁻¹).1.mulVec y) + standardQuadraticForm y) +
+          (standardQuadraticForm ((g⁻¹).val.mulVec x) + standardQuadraticForm x) +
+            (standardQuadraticForm ((g⁻¹).val.mulVec y) + standardQuadraticForm y) +
               (modTwoSymplecticForm x y + modTwoSymplecticForm x y) := by abel
       _ = _ := by rw [hcancel]; simp
   map_smul' c x := by
     change
-      standardQuadraticForm ((g⁻¹).1.mulVec (c • x)) +
+      standardQuadraticForm ((g⁻¹).val.mulVec (c • x)) +
           standardQuadraticForm (c • x) =
-        c * (standardQuadraticForm ((g⁻¹).1.mulVec x) + standardQuadraticForm x)
+        c * (standardQuadraticForm ((g⁻¹).val.mulVec x) + standardQuadraticForm x)
     rw [Matrix.mulVec_smul]
     have hc : c ^ 2 = c := by
       revert c

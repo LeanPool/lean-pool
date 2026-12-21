@@ -317,7 +317,7 @@ private lemma sum_sq_apply_linearMap_le (v : InfinitePlace K) (A : ι' × ι →
   calc v (∑ i, A (j, i) * x i) ^ 2
       ≤ (∑ i, v (A (j, i)) * v (x i)) ^ 2 := by
         gcongr ?_ ^ 2
-        refine (v.1.sum_le _ _).trans_eq (Finset.sum_congr rfl fun i _ ↦ ?_)
+        refine (v.val.sum_le _ _).trans_eq (Finset.sum_congr rfl fun i _ ↦ ?_)
         exact map_mul ..
     _ ≤ (∑ i, v (A (j, i)) ^ 2) * ∑ i, v (x i) ^ 2 := Finset.sum_mul_sq_le_sq_mul_sq _ _ _
 
@@ -351,7 +351,7 @@ theorem arakelovMulHeight_linearMap_apply_le (A : ι' × ι → K) (x : ι → K
     Height.hasFiniteMulSupport_iSup_nonarchAbsVal h0
   have hnonarch (v : FinitePlace K) :
       ⨆ j, v (∑ i, A (j, i) * x i) ≤ (⨆ p, v (A p)) * ⨆ i, v (x i) :=
-    IsNonarchimedean.iSup_abv_linearMap_apply_le (v := v.1) (FinitePlace.add_le v) A x
+    IsNonarchimedean.iSup_abv_linearMap_apply_le (v := v.val) (FinitePlace.add_le v) A x
   rw [arakelovMulHeight_eq h0, arakelovMulHeight_eq hA, arakelovMulHeight_eq hx, mul_mul_mul_comm]
   refine mul_le_mul ?_ ?_ ?_ ?_
   · rw [← Finset.prod_mul_distrib]

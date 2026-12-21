@@ -225,7 +225,7 @@ theorem exists_interval_slide {a b : unitInterval} {X Y : Set unitInterval} (hXf
     rw [Finset.card_image_of_injective _ Subtype.val_injective, ncard_eq_toFinset_card _ hXf]
   have hYc : Y'.card = Y.ncard := by
     rw [Finset.card_image_of_injective _ Subtype.val_injective, ncard_eq_toFinset_card _ hYf]
-  obtain ⟨σ, hm, hf, hmap⟩ := exists_slide_finset (X := X') (Y := Y') (a := a.1) (b := b.1)
+  obtain ⟨σ, hm, hf, hmap⟩ := exists_slide_finset (X := X') (Y := Y') (a := a.val) (b := b.val)
     (by
       intro r hr
       obtain ⟨x, hx, rfl⟩ := Finset.mem_image.mp hr
@@ -235,8 +235,8 @@ theorem exists_interval_slide {a b : unitInterval} {X Y : Set unitInterval} (hXf
       obtain ⟨x, hx, rfl⟩ := Finset.mem_image.mp hr
       exact hY (hYf.mem_toFinset.mp hx))
     (by omega)
-  have h0 : σ 0 = 0 := hf 0 (fun h => not_lt_of_ge a.2.1 h.1)
-  have h1 : σ 1 = 1 := hf 1 (fun h => not_lt_of_ge b.2.2 h.2)
+  have h0 : σ 0 = 0 := hf 0 (fun h => not_lt_of_ge a.property.1 h.1)
+  have h1 : σ 1 = 1 := hf 1 (fun h => not_lt_of_ge b.property.2 h.2)
   have hiff : ∀ r : ℝ, r ∈ Icc (0 : ℝ) 1 ↔ σ r ∈ Icc (0 : ℝ) 1 := by
     intro r
     rw [mem_Icc, mem_Icc, ← h0, ← h1, hm.le_iff_le, hm.le_iff_le, h0, h1]
@@ -244,7 +244,7 @@ theorem exists_interval_slide {a b : unitInterval} {X Y : Set unitInterval} (hXf
   refine ⟨τ, ?_, ?_⟩
   · intro r hr
     apply Subtype.ext
-    exact hf r.1 (fun h => hr ⟨h.1, h.2⟩)
+    exact hf r.val (fun h => hr ⟨h.1, h.2⟩)
   · intro x hx
     have hmem : (x : ℝ) ∈ X' := Finset.mem_image.mpr ⟨x, hXf.mem_toFinset.mpr hx, rfl⟩
     obtain ⟨y, hy, hyeq⟩ := Finset.mem_image.mp (hmap _ hmem)

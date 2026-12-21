@@ -108,8 +108,8 @@ theorem spinGroup_isTopologicalGroup (m : ℕ) :
   refine { continuous_mul := ?_, continuous_inv := ?_ }
   · apply Continuous.subtype_mk
     exact hproduct.comp
-      ((continuous_subtype_val.comp continuous_fst).prodMk
-        (continuous_subtype_val.comp continuous_snd))
+      ((continuous_subtypeVal.comp continuous_fst).prodMk
+        (continuous_subtypeVal.comp continuous_snd))
   · -- Native inversion is the same real-linear Clifford conjugation restricted to the group.
     apply Continuous.subtype_mk
     change Continuous (fun g : spinGroup (realSpinorQuadraticForm m) ↦
@@ -117,7 +117,7 @@ theorem spinGroup_isTopologicalGroup (m : ℕ) :
         CliffordAlgebra (realSpinorQuadraticForm m))))
     exact CliffordAlgebra.reverse.continuous_of_finiteDimensional.comp
       (CliffordAlgebra.involute.toLinearMap.continuous_of_finiteDimensional.comp
-        continuous_subtype_val)
+        continuous_subtypeVal)
 
 attribute [local instance] spinGroup_isTopologicalGroup
 
@@ -147,7 +147,7 @@ theorem continuous_realSpinVectorRepresentation (m : ℕ) :
     (product.continuous_of_finiteDimensional.comp continuous_fst).clm_apply continuous_snd
   have hg : Continuous (fun p : spinGroup (realSpinorQuadraticForm m) ×
       EuclideanSpace ℂ (Fin m) ↦ (p.1 : CliffordAlgebra (realSpinorQuadraticForm m))) :=
-    continuous_subtype_val.comp continuous_fst
+    continuous_subtypeVal.comp continuous_fst
   have hv : Continuous (fun p : spinGroup (realSpinorQuadraticForm m) ×
       EuclideanSpace ℂ (Fin m) ↦ CliffordAlgebra.ι (realSpinorQuadraticForm m) p.2) :=
     (CliffordAlgebra.ι (realSpinorQuadraticForm m)).continuous_of_finiteDimensional.comp
@@ -155,7 +155,7 @@ theorem continuous_realSpinVectorRepresentation (m : ℕ) :
   have hinv : Continuous (fun p : spinGroup (realSpinorQuadraticForm m) ×
       EuclideanSpace ℂ (Fin m) ↦ ((p.1⁻¹ : spinGroup (realSpinorQuadraticForm m)) :
         CliffordAlgebra (realSpinorQuadraticForm m))) :=
-    continuous_subtype_val.comp (continuous_inv.comp continuous_fst)
+    continuous_subtypeVal.comp (continuous_inv.comp continuous_fst)
   -- The specified injective linear vector map is an embedding for these exact topologies.
   have hinjective : Function.Injective (CliffordAlgebra.ι (realSpinorQuadraticForm m)) := by
     intro v w hvw
@@ -196,7 +196,7 @@ theorem continuous_complexSpinRepresentation (m : ℕ) :
   have haction : Continuous (fun p : spinGroup (realSpinorQuadraticForm m) × ComplexSpinor m ↦
       action p.1.val p.2) :=
     (action.continuous_of_finiteDimensional.comp
-      (continuous_subtype_val.comp continuous_fst)).clm_apply continuous_snd
+      (continuous_subtypeVal.comp continuous_fst)).clm_apply continuous_snd
   -- The units wrapper evaluates by this same endomorphism on every original spinor.
   exact haction
 
@@ -218,7 +218,7 @@ theorem continuous_complexSpinParityRepresentation (m : ℕ) (i : ZMod 2) :
       CliffordAlgebra.evenOdd (0 : QuadraticForm ℂ (EuclideanSpace ℂ (Fin m))) i ↦
     complexSpinRepresentation m p.1 p.2.val)
   exact (continuous_complexSpinRepresentation m).comp
-    (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
+    (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))
 
 /-- The original full spin action, with continuity of each operator explicitly attached. -/
 def complexSpinContRepresentation (m : ℕ) :

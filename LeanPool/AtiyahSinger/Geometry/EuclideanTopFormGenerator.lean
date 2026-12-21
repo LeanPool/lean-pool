@@ -56,7 +56,7 @@ theorem exists_smooth_compactlySupported_topForm_integral_one (n : ℕ) :
     (hφc.comp_homeomorph E.toHomeomorph).comp_left (g := fun t : ℝ ↦ t • δ) (zero_smul ℝ δ)
   refine ⟨α, hα, hαc, ?_⟩
   change (∫ x : P, (φ (E (E.symm x)) • δ) b) = 1
-  simp only [E.apply_symm_apply, ContinuousAlternatingMap.smul_apply, hδ]
+  simp only [E.apply_symm_apply, smul_apply, hδ]
   change (∫ x : P, (φ x : ℂ) * 1) = 1
   simp only [mul_one, integral_complex_ofReal, hφi, Complex.ofReal_one]
 

@@ -70,7 +70,7 @@ theorem observation_fiber_uniform {k : ℕ} (S A : Finset ℤ) (hA : A.card < 2 
       rw [Finset.sum_eq_single (∅ : Finset ℤ)]
       · simp
       · intro R hR hn
-        have can := stencil_fiber_cancellation R A (Finset.nonempty_iff_ne_empty.mpr hn) hA D
+        have can := stencil_fiber_cancellation R A (Finset.ne_empty_iff_nonempty.mpr hn) hA D
           (fun a j he => by
             obtain ⟨r,hr⟩ := he; obtain ⟨hr,hh⟩ := Finset.mem_filter.mp hr
             have h := hd r ((Finset.mem_powerset.mp hR) hr) j

@@ -89,7 +89,7 @@ private theorem lift_coeff (F : (A.baseChange L).Hom (B.baseChange L)) :
     (equivFinsuppOfBasisLeft b).toLinearMap ∘ₗ F'.restrictScalars k ∘ₗ
       TensorProduct.mk k L A.V 1
   let y (i : ι) : A.Hom B :=
-    ⟨Finsupp.lapply i ∘ₗ u, fun g => LinearMap.ext fun v => by
+    ⟨FunLike.evalLinearMap i ∘ₗ u, fun g => LinearMap.ext fun v => by
       change equivFinsuppOfBasisLeft b (F (1 ⊗ₜ A.ρ g v)) i = _
       have : (1 : L) ⊗ₜ[k] A.ρ g v = (A.baseChange L).ρ g (1 ⊗ₜ v) := by
         rw [baseChange_ρ, LinearMap.baseChange_tmul]

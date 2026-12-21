@@ -150,7 +150,7 @@ theorem exists_constant_finitePlaceOrder_sub_mul_eq_zero_or_lt
       (algebraMap R L a) ((algebraMap R L π) ^ nx)
       haMap (zpow_ne_zero nx hπMap)
     have hprodOrder := congrArg (fun D ↦ D v) hprod
-    simp only [finitePrincipalDivisor_apply, Finsupp.add_apply] at hprodOrder
+    simp only [finitePrincipalDivisor_apply, add_apply] at hprodOrder
     rw [finitePlaceOrder_uniformizer_zpow v π hπ hπIdeal nx] at hprodOrder
     have haOrder : (1 : ℤ) ≤ finitePlaceOrder v (algebraMap R L a) :=
       one_le_finitePlaceOrder_algebraMap_of_mem v a haMem ha

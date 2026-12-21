@@ -59,7 +59,7 @@ private lemma morreyCell_bounded_support {p q q' : ℝ} (hp : 0 < p)
   have hnorm : morreyCell p q f z₀ R ≤ morreyNorm p q f := by
     unfold morreyNorm
     exact le_iSup_of_le z₀
-      (le_iSup (fun s : {s : ℝ // 0 < s} => morreyCell p q f z₀ s.1) ⟨R, hR⟩)
+      (le_iSup (fun s : {s : ℝ // 0 < s} => morreyCell p q f z₀ s.val) ⟨R, hR⟩)
   by_cases hsmall : r ≤ R
   · have hArB : A ≤ B := ENNReal.ofReal_le_ofReal hsmall
     have hpow : A ^ δ ≤ B ^ δ := ENNReal.rpow_le_rpow hArB hδ
@@ -74,7 +74,7 @@ private lemma morreyCell_bounded_support {p q q' : ℝ} (hp : 0 < p)
     have hnormz : morreyCell p q f z r ≤ morreyNorm p q f := by
       unfold morreyNorm
       exact le_iSup_of_le z
-        (le_iSup (fun s : {s : ℝ // 0 < s} => morreyCell p q f z s.1) ⟨r, hr⟩)
+        (le_iSup (fun s : {s : ℝ // 0 < s} => morreyCell p q f z s.val) ⟨r, hr⟩)
     rw [hcell]
     exact (mul_le_mul_right hnormz _).trans
       (mul_le_mul_left hpow _)
@@ -145,6 +145,6 @@ theorem morreyNorm_bounded_support {p q q' : ℝ} (hp : 1 ≤ p)
   have hp0 : 0 < p := lt_of_lt_of_le zero_lt_one hp
   unfold morreyNorm
   refine iSup_le fun z => iSup_le fun r => ?_
-  exact morreyCell_bounded_support hp0 hpq hpq' hq'q hR hsupp z r.2
+  exact morreyCell_bounded_support hp0 hpq hpq' hq'q hR hsupp z r.property
 
 end CKN.Foundation.Parabolic.Morrey

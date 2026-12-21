@@ -135,14 +135,14 @@ noncomputable def binaryFormRepSL : Representation K SL(2, ℤ) (BinaryForm K n)
     fun F hF => binarySubst_mem K _ hF
   map_one' := by
     refine LinearMap.ext fun F => Subtype.ext ?_
-    change binarySubst K ((1 : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) F.1 = F.1
+    change binarySubst K ((1 : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) F.val = F.val
     rw [Matrix.SpecialLinearGroup.coe_one, binarySubst_one]
     rfl
   map_mul' g h := by
     refine LinearMap.ext fun F => Subtype.ext ?_
-    change binarySubst K ((g * h : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) F.1
+    change binarySubst K ((g * h : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) F.val
       = binarySubst K (g : Matrix (Fin 2) (Fin 2) ℤ) (binarySubst K (h : Matrix (Fin 2) (Fin 2) ℤ)
-        F.1)
+        F.val)
     rw [Matrix.SpecialLinearGroup.coe_mul, binarySubst_mul]
     rfl
 
@@ -171,17 +171,17 @@ variable (p : ℕ) [Fact p.Prime] (K : Type*) [CommRing K] [CharP K p]
 /-- Evaluation of a binary polynomial at a unimodular row modulo `p`, with coordinates cast into
 `K`. -/
 noncomputable def evalRow (F : MvPolynomial (Fin 2) K) (v : UnimodularRow (ZMod p)) : K :=
-  MvPolynomial.eval ![ZMod.castHom (dvd_refl p) K v.1.1, ZMod.castHom (dvd_refl p) K v.1.2] F
+  MvPolynomial.eval ![ZMod.castHom (dvd_refl p) K v.val.1, ZMod.castHom (dvd_refl p) K v.val.2] F
 
 theorem evalRow_eq_of_unit_mul {F : MvPolynomial (Fin 2) K} (hF : F ∈ BinaryForm K (p - 1))
     (u : (ZMod p)ˣ) (v w : UnimodularRow (ZMod p))
-    (h1 : (u : ZMod p) * v.1.1 = w.1.1) (h2 : (u : ZMod p) * v.1.2 = w.1.2) :
+    (h1 : (u : ZMod p) * v.val.1 = w.val.1) (h2 : (u : ZMod p) * v.val.2 = w.val.2) :
     evalRow p K F w = evalRow p K F v := by
   have hu : (ZMod.castHom (dvd_refl p) K (u : ZMod p)) ^ (p - 1) = 1 := by
     rw [← map_pow, ZMod.pow_card_sub_one_eq_one (Units.ne_zero u), map_one]
-  have hvec : (![ZMod.castHom (dvd_refl p) K w.1.1, ZMod.castHom (dvd_refl p) K w.1.2] : Fin 2 → K)
+  have hvec : (![ZMod.castHom (dvd_refl p) K w.val.1, ZMod.castHom (dvd_refl p) K w.val.2] : Fin 2 → K)
       = (ZMod.castHom (dvd_refl p) K (u : ZMod p)) •
-          ![ZMod.castHom (dvd_refl p) K v.1.1, ZMod.castHom (dvd_refl p) K v.1.2] := by
+          ![ZMod.castHom (dvd_refl p) K v.val.1, ZMod.castHom (dvd_refl p) K v.val.2] := by
     funext i
     fin_cases i <;> simp [← h1, ← h2, map_mul]
   unfold evalRow
@@ -192,7 +192,7 @@ theorem evalRow_eq_of_unit_mul {F : MvPolynomial (Fin 2) K} (hF : F ∈ BinaryFo
 noncomputable def binaryFormEval : BinaryForm K (p - 1) →ₗ[K] (ProjectiveLine (ZMod p) → K) where
   toFun F := Quotient.lift (evalRow p K (F : MvPolynomial (Fin 2) K)) fun v w hvw => by
     obtain ⟨u, h1, h2⟩ := hvw
-    exact (evalRow_eq_of_unit_mul p K F.2 u v w h1 h2).symm
+    exact (evalRow_eq_of_unit_mul p K F.property u v w h1 h2).symm
   map_add' F G := by
     funext P
     induction P using Quotient.inductionOn with

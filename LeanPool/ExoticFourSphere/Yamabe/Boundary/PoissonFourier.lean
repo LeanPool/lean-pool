@@ -86,7 +86,7 @@ lemma Cut.coeff_sq (hf : Cut f) :
   simp_rw [AddCircle.fourierCoeff_liftIoc_eq]
   change HasSum _ (∫ t in a..(1/2), f t ^ 2)
   rw [← a_add]
-  have h := hasSum_sq_fourierCoeffOn (by linarith : a < a + 1) hm
+  have h := AddCircle.hasSum_sq_fourierCoeffOn (by linarith : a < a + 1) hm
   simpa [g, sq_abs] using h
 
 lemma Cut.coeff_der (hf : Cut f) (n) :

@@ -239,17 +239,17 @@ theorem exists_inverse {θ : ℝ → ℝ} {T : ℝ} (hT : 0 ≤ T) (hθ0 : θ 0 
   have hmem : ∀ t ∈ Icc 0 T, θ t ∈ Icc 0 (θ T) := fun t ht ↦
     ⟨hθ0 ▸ hθsmono.monotoneOn h0 ht ht.1, hθsmono.monotoneOn ht hTT ht.2⟩
   have hθT : 0 ≤ θ T := (hmem T hTT).1
-  let e : Icc 0 T → Icc 0 (θ T) := fun t ↦ ⟨θ t, hmem t t.2⟩
-  have he : StrictMono e := fun a b hab ↦ hθsmono a.2 b.2 hab
+  let e : Icc 0 T → Icc 0 (θ T) := fun t ↦ ⟨θ t, hmem t t.property⟩
+  have he : StrictMono e := fun a b hab ↦ hθsmono a.property b.property hab
   have hes : Function.Surjective e := fun s ↦ by
-    have hs : (s : ℝ) ∈ Icc (θ 0) (θ T) := by rw [hθ0]; exact s.2
+    have hs : (s : ℝ) ∈ Icc (θ 0) (θ T) := by rw [hθ0]; exact s.property
     obtain ⟨t, ht, hts⟩ := intermediate_value_Icc hT hθc hs
     exact ⟨⟨t, ht⟩, Subtype.ext hts⟩
   let iso := StrictMono.orderIsoOfSurjective e he hes
   refine ⟨fun s ↦ (iso.symm (projIcc 0 (θ T) hθT s) : ℝ),
-    continuous_subtype_val.comp (iso.symm.continuous.comp continuous_projIcc),
-    fun a b hab ↦ Subtype.mono_coe _ (iso.symm.monotone (monotone_projIcc _ hab)),
-    fun s ↦ (iso.symm _).2, fun t ht ↦ ?_, fun s hs ↦ ?_⟩
+    continuous_subtypeVal.comp (iso.symm.continuous.comp continuous_projIcc),
+    fun a b hab ↦ Subtype.val_monotone _ (iso.symm.monotone (monotone_projIcc _ hab)),
+    fun s ↦ (iso.symm _).property, fun t ht ↦ ?_, fun s hs ↦ ?_⟩
   · have : projIcc 0 (θ T) hθT (θ t) = e ⟨t, ht⟩ := projIcc_of_mem _ (hmem t ht)
     simp only [this, iso, StrictMono.orderIsoOfSurjective_symm_apply_self]
   · have := iso.apply_symm_apply (projIcc 0 (θ T) hθT s)

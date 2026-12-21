@@ -57,7 +57,7 @@ theorem odd_relabel_component_ne {f : Configuration N M → ℝ} (hf : Continuou
     rw [ha odd, hodd, neg_one_mul]
   have hcont : ContinuousOn (fun x : {x : Configuration N M // f x ≠ 0} ↦ f x.val)
       (connectedComponent base) :=
-    (hf.comp continuous_subtype_val).continuousOn
+    (hf.comp continuous_subtypeVal).continuousOn
   have hpre := isPreconnected_connectedComponent (x := base)
   have hzero : (0 : ℝ) ∈ (fun x : {x : Configuration N M // f x ≠ 0} ↦ f x.val) ''
       connectedComponent base := by
