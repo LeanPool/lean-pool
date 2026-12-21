@@ -5,12 +5,17 @@ project:
   description: >-
     Derives finite-spacing Lorentz comparison bounds for prepared free light and massive
     matter packets with the native centered C19 update. It bounds directional discrepancies
-    across equal-wavelength modes, constructs a nonnegative principal-frequency chart for an
-    axial boost under a whole-packet momentum-band condition, and retains an exact
-    finite-spacing obstruction. The massive refinement certifies the remainder of
-    a signed frequency correction and carries it through the two-frame phase comparison.
-    Two branches measured against one rest clock give an exact calibration error
-    and separate fixed-wavelength and joint refinement limits.
+    across equal-wavelength modes, constructs a nonnegative principal-frequency chart for
+    an axial boost under a whole-packet momentum-band condition, and retains an exact
+    finite-spacing obstruction. The signed massive-wave estimate compares leading phase
+    corrections across charts before taking their difference in absolute value. For
+    admitted axial and face-diagonal light modes, it bounds a positive directional
+    difference in squared optical frequency measured against a common matter rest clock. On
+    a shared clock it separates temporal and spatial errors for matched light and matter
+    modes and determines the exact least error of a common calibration.
+    In a two-tone vacuum tangent, the measured turn of a moving fringe identifies the
+    signed quarter-turn wave number under an explicit error margin. Other bounds
+    separate aperture and pickup errors.
   authors:
   - G. D. Partin
   license: MIT
@@ -20,10 +25,13 @@ classification:
   - 35L05
   - 65M06
 sources:
-- title: LeanLorentzInvariance
-  id: https://github.com/gpartin/LeanLorentzInvariance/tree/63307b2a2c82d27e4cebdbd56b67887a3b00070f
+- title: LeanLorentzInvariance (extension)
+  id: https://github.com/gpartin/LeanLorentzInvariance/tree/94c3efda9308da76dadab1518737b65802139dff
   relationship: other
-  note: Rotation and earlier results. The paired calibration is new here.
+- title: LeanLorentzInvariance
+  id: https://github.com/gpartin/LeanLorentzInvariance/tree/30e72d0c6faf72ab2dbebbf6e42c11bc5113acc3
+  relationship: other
+  note: The upstream port includes the reviewed extensions originally proved here.
 - title: LeanLorentzInvariance packet windows and fixed boosts
   id: https://github.com/gpartin/LeanLorentzInvariance/tree/6d9b2df936716af6407c46f2270d62a21c46fede
   relationship: other
@@ -61,6 +69,7 @@ status:
   - declaration: LeanLorentz.rotation_pair_calibration
   - declaration: LeanLorentz.rotation_pair_fixed_wavelength
   - declaration: LeanLorentz.rotation_pair_joint_limit
+  - declaration: LeanLorentz.MovingFringe.signed_record
 automation:
   methods:
   - method: other

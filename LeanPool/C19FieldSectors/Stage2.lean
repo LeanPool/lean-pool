@@ -114,8 +114,9 @@ private theorem ray_norm : density haloDirection = 1 := by simp [density,haloDir
 private theorem scaled_ray_norm (z : ℂ) (x : ℝ) :
     density (c3ScaleComplex z (c3ScaleReal x haloDirection)) = Complex.normSq z * x^2 := by
   have he : c3ScaleComplex z (c3ScaleReal x haloDirection) =
-      c3ScaleComplex (z*(x:ℂ)) haloDirection := by funext j; simp [c3ScaleComplex,c3ScaleReal,
-        mul_assoc]
+      c3ScaleComplex (z*(x:ℂ)) haloDirection := by
+    funext j
+    simp [c3ScaleComplex,LeanDirac.c3ScaleReal,mul_assoc]
   rw [he,density_aligned_complex_scale _ _ ray_norm,Complex.normSq_mul,Complex.normSq_ofReal]
   ring
 
@@ -135,8 +136,9 @@ theorem orbit_readout_at_rate (rate : ℝ) (ok : 0 ≤ V2.centeredPhaseRateSq (1
     (density_aligned_complex_scale _ _ ray_norm).trans (infinite_clock_density _ _ _ _ (occ j)
       (band j))
   have area j : wedge ((q n).chi j) ((q n).psi j)=c3Zero := by
-    funext k; fin_cases k <;> simp [q,rotatingLayers,c3ScaleComplex,c3ScaleReal,haloDirection,
-      basis,wedge,c3Zero]
+    funext k
+    fin_cases k <;> simp [q,rotatingLayers,c3ScaleComplex,LeanDirac.c3ScaleReal,
+      haloDirection,basis,wedge,LeanDirac.c3Zero]
   have zd : Complex.normSq (z (n+1)-z n) = (1/19:ℝ)^2*rate := by
     have t := clock_endpoint_density 1 (1/19) rate n (by norm_num) ok haloDirection ray_norm
     have he : difference (c3ScaleComplex (z n) haloDirection) (c3ScaleComplex (z (n+1))
@@ -150,7 +152,8 @@ theorem orbit_readout_at_rate (rate : ℝ) (ok : 0 ≤ V2.centeredPhaseRateSq (1
     funext j; simp [q,z,rotatingLayers,difference,c3ScaleComplex,sub_mul]
   have kb j : difference ((q n).chi i) ((q n).chi j) =
       c3ScaleComplex (z n) (c3ScaleReal (r j-r i) haloDirection) := by
-    funext a; simp [q,z,rotatingLayers,difference,c3ScaleComplex,c3ScaleReal,sub_mul,mul_sub]
+    funext a
+    simp [q,z,rotatingLayers,difference,c3ScaleComplex,LeanDirac.c3ScaleReal,sub_mul,mul_sub]
   constructor
   · change Real.sqrt (density ((q n).chi i))/19 = _
     rw [cd,Real.sqrt_sq (pos i).le]
@@ -165,7 +168,7 @@ theorem orbit_readout_at_rate (rate : ℝ) (ok : 0 ≤ V2.centeredPhaseRateSq (1
     · apply Finset.sum_congr rfl
       intro d _
       simp only [Stage1.bond,area,kb,scaled_ray_norm,zn,one_mul]
-      simp [difference,c3Zero,density]
+      simp [difference,LeanDirac.c3Zero,density]
 
 theorem orbit_readout (r p : FlatClock.Site → ℝ) (pos : ∀ i, 0 < r i) (occ : ∀ i, 0 ≤ p i)
     (band : ∀ i, 0 ≤ V2.centeredPhaseRateSq (1 / 19) (r i ^ 2 + p i)) (n : ℕ) (i : FlatClock.Site) :

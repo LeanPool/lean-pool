@@ -24,34 +24,6 @@ This signed cycle is used in the local homology generator calculation.
 
 @[expose] public noncomputable section
 
-
-local syntax "legacy_instance_names " "[" str,* "]" " in " command : command
-local macro_rules
-  | `(legacy_instance_names [$names:str,*] in $cmd:command) => do
-    let names := names.getElems
-    let (cmd, i) ← (cmd.raw.replaceM (m := StateT Nat Lean.MacroM) fun stx => do
-      let i ← get
-      if stx.isOfKind ``Lean.Parser.Command.declValSimple then
-        return some stx
-      else if stx.isOfKind ``Lean.Parser.Term.instBinder then
-        if stx[1].getNumArgs != 0 then
-          liftM (Lean.Macro.throwErrorAt stx "expected an anonymous instance binder")
-        if i ≥ names.size then
-          liftM (Lean.Macro.throwErrorAt stx "too many instance binders")
-        let name := names[i]!.getString.splitOn "." |>.foldl (fun name part =>
-          match part.toNat? with
-          | some k => Lean.Name.num name k
-          | none => Lean.Name.str name part) Lean.Name.anonymous
-        let id := Lean.mkIdent name
-        set (i + 1)
-        let type : Lean.TSyntax `term := ⟨stx[2]⟩
-        return some (← `(bracketedBinder| [$id:ident : $type:term])).raw
-      else
-        return none).run 0
-    if i != names.size then
-      Lean.Macro.throwError "unused instance names"
-    return cmd
-
 namespace AtiyahSinger
 
 open CategoryTheory Convexity Opposite
@@ -59,9 +31,6 @@ open scoped Simplicial
 
 universe u
 
-legacy_instance_names
-  ["inst._@.AtiyahSinger.Topology.RealOrientationClass.1118800971._hygCtx._hyg.6",
-    "inst._@.AtiyahSinger.Topology.RealOrientationClass.1118800971._hygCtx._hyg.9"] in
 /-- The affine simplex centered on zero with positively ordered edge vectors in b. -/
 def realOrientationSimplex {r : ℕ} {V : Type u}
     [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -71,9 +40,6 @@ def realOrientationSimplex {r : ℕ} {V : Type u}
     ⟨fun t ↦ ∑ i : Fin r, ((t.weights i.succ : ℝ) - (t.weights 0 : ℝ)) • b i,
       by fun_prop⟩
 
-legacy_instance_names
-  ["inst._@.AtiyahSinger.Topology.RealOrientationClass.1421001044._hygCtx._hyg.6",
-    "inst._@.AtiyahSinger.Topology.RealOrientationClass.1421001044._hygCtx._hyg.9"] in
 /-- The relative simplex chain with the sign prescribed by the native orientation. -/
 def realOrientationRelativeChain {r : ℕ} {V : Type u}
     [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -85,9 +51,6 @@ def realOrientationRelativeChain {r : ℕ} {V : Type u}
       (R := singularCoefficient ℤ) (realOrientationSimplex b)
       (ULift.up (if b.orientation = o then 1 else -1)))
 
-legacy_instance_names
-  ["inst._@.AtiyahSinger.Topology.RealOrientationClass.3983851465._hygCtx._hyg.6",
-    "inst._@.AtiyahSinger.Topology.RealOrientationClass.3983851465._hygCtx._hyg.9"] in
 /-- The signed simplex has boundary entirely in the complement of zero. -/
 theorem realOrientationRelativeChain_mem_cycles {r : ℕ} {V : Type u}
     [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -169,9 +132,6 @@ theorem realOrientationRelativeChain_mem_cycles {r : ℕ} {V : Type u}
     rw [hd]
     exact map_zero _
 
-legacy_instance_names
-  ["inst._@.AtiyahSinger.Topology.RealOrientationClass.3134052895._hygCtx._hyg.6",
-    "inst._@.AtiyahSinger.Topology.RealOrientationClass.3134052895._hygCtx._hyg.9"] in
 /-- The local relative homology class selected by the signed actual affine simplex. -/
 def realOrientationCycle {r : ℕ} {V : Type u}
     [NormedAddCommGroup V] [NormedSpace ℝ V]

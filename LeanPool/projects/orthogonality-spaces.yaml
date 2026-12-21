@@ -1,0 +1,112 @@
+slug: orthogonality-spaces
+title: Orthogonality spaces and orthomodular lattices
+summary: An orthogonality space is a set with a symmetric relation in which a self-orthogonal
+  point is orthogonal to every point. Its closed sets, the parts equal to their double
+  orthogonal, form a complete ortholattice for inclusion and the orthogonal. Conversely every
+  complete ortholattice is isomorphic, as a complete ortholattice, to the closed sets of an
+  orthogonality space, its canonical one, and a map from an orthogonality space into a
+  complete ortholattice extends to such an isomorphism exactly when it preserves and reflects
+  orthogonality and its image is join-dense. For a pair b ≤ c in a nontrivial complete
+  ortholattice, generating a Boolean subalgebra, generating one with 2, 4 or 8 elements, the
+  orthomodular identity for b ≤ c and for the orthocomplements, and three complementation
+  relations between b, c ⊓ b⊥ and c⊥ are equivalent. The orthomodular law is equivalent to
+  distributivity of the closure under join, meet and orthocomplement of each pair b ≤ c, each
+  orthogonal pair, or each finite orthogonal family. A family of pairwise orthogonal elements
+  lies in a complete Boolean subalgebra exactly when its partial suprema commute with the
+  orthocomplement once the family is completed to supremum ⊤. Transposes of correspondences
+  between orthogonality spaces are characterised in five equivalent ways. The path on four
+  points gives the hexagon O6, which is not orthomodular, and two orthogonal pairs give MO2,
+  which is orthomodular but not distributive.
+branch: order theory
+entry_module: LeanPool.OrthogonalitySpaces
+authors:
+- Michel Hua
+source:
+  title: 'GrothendieckArchivesProofs, formalisation of A. Grothendieck, Vers une géométrie des
+    formes (1986), folder 156-9'
+  url: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d72dc00b231711925be8a8656ef09a6d5c705a70/Grothendieck/Order/Folder156_9Spatios.lean
+  github_repo: Commutator-IO/GrothendieckArchivesProofs
+license: Apache-2.0
+status: verified
+provenance: AI
+main_declarations:
+- LeanPool.OrthogonalitySpaces.exists_orderIso_closedSet
+- LeanPool.OrthogonalitySpaces.exists_orderIso_iff
+- LeanPool.OrthogonalitySpaces.generatesBoolean_pair_tfae
+- LeanPool.OrthogonalitySpaces.isOrthomodular_tfae
+- LeanPool.OrthogonalitySpaces.commensurable_range_iff
+- LeanPool.OrthogonalitySpaces.OrthogonalitySpace.exists_transposes_tfae
+- LeanPool.OrthogonalitySpaces.OrthogonalitySpace.not_isOrthomodular_pathSpace
+- LeanPool.OrthogonalitySpaces.OrthogonalitySpace.isOrthomodular_pairsSpace
+- LeanPool.OrthogonalitySpaces.OrthogonalitySpace.not_distrib_pairsSpace
+main_results:
+- declaration: LeanPool.OrthogonalitySpaces.exists_orderIso_closedSet
+  informal: Every complete ortholattice is isomorphic, by an order isomorphism commuting with
+    the orthocomplements, to the lattice of closed sets A = A⊥⊥ of an orthogonality space.
+- declaration: LeanPool.OrthogonalitySpaces.exists_orderIso_iff
+  informal: For an orthogonality space E, a complete ortholattice L and a map f from E to L,
+    there is an isomorphism of complete ortholattices Φ from the closed sets of E onto L with
+    Φ({x}⊥⊥) = f(x) for all x if and only if x ⊥ y ⟺ f(x) ≤ f(y)⊥ for all x, y and every
+    element of L is the supremum of the f(x) below it.
+- declaration: LeanPool.OrthogonalitySpaces.generatesBoolean_pair_tfae
+  informal: For b ≤ c in a non-trivial complete ortholattice, the following are equivalent - b
+    and c generate a Boolean subalgebra; they generate a finite one with 2^n elements, n in
+    {1, 2, 3}; b ∨ (b⊥ ∧ c) = c and c⊥ ∨ (c ∧ b⊥) = b⊥; the elements b, c ∧ b⊥, c⊥ satisfy
+    (b ∨ (c ∧ b⊥))⊥ = c⊥, ((c ∧ b⊥) ∨ c⊥)⊥ = b and (c⊥ ∨ b)⊥ = c ∧ b⊥.
+- declaration: LeanPool.OrthogonalitySpaces.isOrthomodular_tfae
+  informal: For a complete ortholattice the following are equivalent - the orthomodular law
+    b ≤ c ⟹ b ∨ (b⊥ ∧ c) = c; every pair b ≤ c generates a Boolean subalgebra; every pair of
+    orthogonal elements does; the closure of every finite pairwise orthogonal family under
+    join, meet and orthocomplement is distributive. The empty family imposes no condition.
+- declaration: LeanPool.OrthogonalitySpaces.commensurable_range_iff
+  informal: A family (e_i) of pairwise orthogonal elements of a complete ortholattice with
+    supremum ⊤ lies in a complete Boolean subalgebra if and only if, for every set J of
+    indices, the orthocomplement of the supremum of the e_i, i in J, is the supremum of the
+    e_i, i not in J.
+  source_ref: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d72dc00b231711925be8a8656ef09a6d5c705a70/Grothendieck/Order/Folder156_9Transposes.lean
+- declaration: LeanPool.OrthogonalitySpaces.OrthogonalitySpace.exists_transposes_tfae
+  informal: For a correspondence f from an orthogonality space E to the parts of an
+    orthogonality space E', the following are equivalent - f has a transpose g, i.e.
+    {x} ⊥ g(x') ⟺ f(x) ⊥ {x'}; the closure of f(A⊥⊥) equals the closure of f(A) for every
+    part A; {x | f(x) ⊆ C} is closed for every closed C; {x | f(x) ⊥ {x'}} is closed for every
+    x'; the induced map on closed sets preserves arbitrary suprema and sends {x}⊥⊥ to
+    f(x)⊥⊥.
+  source_ref: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d72dc00b231711925be8a8656ef09a6d5c705a70/Grothendieck/Order/Folder156_9Transposes.lean
+- declaration: LeanPool.OrthogonalitySpaces.OrthogonalitySpace.not_isOrthomodular_pathSpace
+  informal: The closed sets of the path 0 - 1 - 2 - 3, with neighbours orthogonal, form the
+    hexagon O6, which is not orthomodular.
+- declaration: LeanPool.OrthogonalitySpaces.OrthogonalitySpace.isOrthomodular_pairsSpace
+  informal: The closed sets of the orthogonality space on four points with 0 ⊥ 1 and 2 ⊥ 3
+    form the lattice MO2, which is orthomodular.
+- declaration: LeanPool.OrthogonalitySpaces.OrthogonalitySpace.not_distrib_pairsSpace
+  informal: The orthomodular lattice MO2 of closed sets of two orthogonal pairs is not
+    distributive, hence not a Boolean algebra.
+  source_ref: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d72dc00b231711925be8a8656ef09a6d5c705a70/Grothendieck/Order/Folder156_9.lean
+- declaration: LeanPool.OrthogonalitySpaces.OrthogonalitySpace.instCompleteOrtholattice
+  informal: The closed sets of an orthogonality space, ordered by inclusion, form a complete
+    lattice in which A ↦ A⊥ is an order-reversing involution with A ∧ A⊥ = ⊥.
+- declaration: LeanPool.OrthogonalitySpaces.orderIsoClosedSet_orth
+  informal: For a complete ortholattice L, the map x ↦ {y | y ≤ x} onto the closed sets of
+    the canonical orthogonality space (x ⊥ y iff x ≤ y⊥) commutes with orthocomplements.
+- declaration: LeanPool.OrthogonalitySpaces.isJoinDense_iff
+  informal: If f reflects orthogonality exactly, its image is join-dense if and only if every
+    set {x | f(x) ≤ s} is closed and s ↦ {x | f(x) ≤ s} is injective.
+- declaration: LeanPool.OrthogonalitySpaces.commensurable_range_extendTop_iff
+  informal: A family of pairwise orthogonal elements, completed by the orthocomplement of its
+    supremum, is commensurable if and only if (e_J)⊥ = e_(J^c) ∨ (sup e)⊥ for all J, if and
+    only if e_J = (sup e) ∧ (e_(J^c))⊥ for all J.
+- declaration: LeanPool.OrthogonalitySpaces.OrthogonalitySpace.Transposes.closure_eq
+  informal: Two transposes of the same correspondence agree up to closure.
+- declaration: LeanPool.OrthogonalitySpaces.CompleteBooleanAlgebra.isOrthomodular
+  informal: A complete Boolean algebra with its complement is an orthomodular complete
+    ortholattice.
+tags:
+- ortholattices
+- orthomodular-lattices
+- orthogonality-spaces
+- quantum-logic
+- closure-operators
+msc:
+- 06C15
+- 06C20
+- 81P10

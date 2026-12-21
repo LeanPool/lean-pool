@@ -198,6 +198,53 @@ theorem ur_zero_neg {x be al u p : ℝ} (hx : 13 / 6 ≤ x) (hx2 : x ≤ 12 / 5)
     mul_neg_of_pos_of_neg hp0 hF1'
   linarith only [e2, hlog, h1, h2]
 
+/-- Shift the endpoint quartic to `h = S - 19/6`. Bound the negative higher coefficients
+in the quadratic factor of `h²` at the width of the interval. -/
+private theorem ur_shifted_quartic_pos (a b c d e : ℝ) {S : ℝ}
+    (hS : 19 / 6 ≤ S) (hS2 : S ≤ 17 / 5)
+    (constant_pos : 0 < a * (19 / 6) ^ 4 + b * (19 / 6) ^ 3 + c * (19 / 6) ^ 2 + d * (19 / 6) + e)
+    (linear_nonneg : 0 ≤ 4 * a * (19 / 6) ^ 3 + 3 * b * (19 / 6) ^ 2 + 2 * c * (19 / 6) + d)
+    (quadratic_bound : 0 ≤ min a 0 * (7 / 30) ^ 2 + min (4 * a * (19 / 6) + b) 0 * (7 / 30) +
+      (6 * a * (19 / 6) ^ 2 + 3 * b * (19 / 6) + c)) :
+    0 < a * S ^ 4 + b * S ^ 3 + c * S ^ 2 + d * S + e := by
+  let h := S - 19 / 6
+  have hh : 0 ≤ h := sub_nonneg.mpr hS
+  have hh' : h ≤ 7 / 30 := by
+    dsimp only [h]
+    linarith only [hS2]
+  have square := (mul_le_mul_of_nonpos_left (pow_le_pow_left₀ hh hh' 2) (min_le_right a 0)).trans
+    (mul_le_mul_of_nonneg_right (min_le_left a 0) (sq_nonneg h))
+  have linear := (mul_le_mul_of_nonpos_left hh' (min_le_right (4 * a * (19 / 6) + b) 0)).trans
+    (mul_le_mul_of_nonneg_right (min_le_left (4 * a * (19 / 6) + b) 0) hh)
+  have quadratic_nonneg : 0 ≤ a * h ^ 2 + (4 * a * (19 / 6) + b) * h +
+      (6 * a * (19 / 6) ^ 2 + 3 * b * (19 / 6) + c) := by
+    linarith only [quadratic_bound, square, linear]
+  have expand : a * S ^ 4 + b * S ^ 3 + c * S ^ 2 + d * S + e =
+      (a * h ^ 2 + (4 * a * (19 / 6) + b) * h +
+        (6 * a * (19 / 6) ^ 2 + 3 * b * (19 / 6) + c)) * h ^ 2 +
+      (4 * a * (19 / 6) ^ 3 + 3 * b * (19 / 6) ^ 2 + 2 * c * (19 / 6) + d) * h +
+      (a * (19 / 6) ^ 4 + b * (19 / 6) ^ 3 + c * (19 / 6) ^ 2 + d * (19 / 6) + e) := by
+    dsimp only [h]
+    ring
+  rw [expand]
+  exact add_pos_of_nonneg_of_pos (add_nonneg (mul_nonneg quadratic_nonneg (sq_nonneg h))
+    (mul_nonneg linear_nonneg hh)) constant_pos
+
+private theorem ur_positive_interpolation {u left right curvature : ℝ}
+    (hu : 3 / 4 ≤ u) (hu' : u ≤ 61 / 80) (hleft : 0 < left) (hright : 0 < right)
+    (hcurvature : 0 ≤ curvature) :
+    0 < (1 - 80 * (u - 3 / 4)) * left + 80 * (u - 3 / 4) * right +
+      curvature * ((u - 3 / 4) * (61 / 80 - u)) := by
+  have left_nonneg : 0 ≤ 1 - 80 * (u - 3 / 4) := by linarith only [hu']
+  have right_nonneg : 0 ≤ 80 * (u - 3 / 4) := by linarith only [hu]
+  have interpolation_pos : 0 < (1 - 80 * (u - 3 / 4)) * left + 80 * (u - 3 / 4) * right := by
+    rcases lt_or_eq_of_le left_nonneg with h | h
+    · exact add_pos_of_pos_of_nonneg (mul_pos h hleft) (mul_nonneg right_nonneg hright.le)
+    · have : 0 < 80 * (u - 3 / 4) := by linarith only [h]
+      exact add_pos_of_nonneg_of_pos (mul_nonneg left_nonneg hleft.le) (mul_pos this hright)
+  exact add_pos_of_pos_of_nonneg interpolation_pos
+    (mul_nonneg hcurvature (mul_nonneg (sub_nonneg.mpr hu) (sub_nonneg.mpr hu')))
+
 /-- `384uS²F_2` at `a = 0` is positive: convex in `P` with `∂_P ≤ 0` at `P = 3/7`, concave in `u`,
 positive quartic endpoints. -/
 private theorem ur_G20 {S u P : ℝ} (hS : 19 / 6 ≤ S) (hS2 : S ≤ 17 / 5) (hu : 3 / 4 ≤ u)
@@ -219,29 +266,16 @@ private theorem ur_G20 {S u P : ℝ} (hS : 19 / 6 ≤ S) (hS2 : S ≤ 17 / 5) (h
     nlinarith [mul_nonneg (sub_nonneg.2 hS) (sub_nonneg.2 hS2),
       mul_nonneg (sub_nonneg.2 hu) (sub_nonneg.2 hu')]
   have hg0 : 0 < -1521 * S ^ 4 / 784 + 27 * S ^ 3 - 15 * S ^ 2 / 2 - 108 * S - 1521 / 49 := by
-    obtain ⟨h, rfl⟩ : ∃ h, S = h + 19 / 6 := ⟨S - 19 / 6, by ring⟩
-    have hh : 0 ≤ h := by linarith
-    have hh' : h ≤ 7 / 30 := by linarith
-    have e : -1521 * (h + 19 / 6) ^ 4 / 784 + 27 * (h + 19 / 6) ^ 3 - 15 * (h + 19 / 6) ^ 2
-      / 2 - 108 * (h
-        + 19 / 6) - 1521 / 49 = -1521 * h ^ 4 / 784 + 951 * h ^ 3 / 392 + 207405 * h ^ 2
-          / 1568 + 1930181 * h / 4704
-        + 24164423 / 112896 := by ring
-    rw [e]
-    nlinarith [mul_nonneg hh (sub_nonneg.2 hh'), mul_nonneg (mul_nonneg hh hh) (sub_nonneg.2 hh'),
-      mul_nonneg (mul_nonneg (mul_nonneg hh hh) hh) (sub_nonneg.2 hh')]
+    simpa only [div_mul_eq_mul_div, sub_eq_add_neg, neg_mul, neg_div] using
+      (ur_shifted_quartic_pos (-1521 / 784) 27 (-15 / 2) (-108) (-1521 / 49)
+        hS hS2
+        (by norm_num) (by norm_num) (by norm_num [min_def]))
   have hg1 : 0 < -549081 * S ^ 4 / 313600 + 10431 * S ^ 3 / 400 - 90843 * S ^ 2 / 9800 - 549
     * S / 5 - 1521 / 49 := by
-    obtain ⟨h, rfl⟩ : ∃ h, S = h + 19 / 6 := ⟨S - 19 / 6, by ring⟩
-    have hh : 0 ≤ h := by linarith
-    have hh' : h ≤ 7 / 30 := by linarith
-    have e : -549081 * (h + 19 / 6) ^ 4 / 313600 + 10431 * (h + 19 / 6) ^ 3 / 400 - 90843
-      * (h + 19 / 6) ^ 2 / 9800
-        - 549 * (h + 19 / 6) / 5 - 1521 / 49 = -549081 * h ^ 4 / 313600 + 611439 * h ^ 3 / 156800
-        + 83493477 * h ^ 2 / 627200 + 740586173 * h / 1881600 + 1163296073 / 6451200 := by ring
-    rw [e]
-    nlinarith [mul_nonneg hh (sub_nonneg.2 hh'), mul_nonneg (mul_nonneg hh hh) (sub_nonneg.2 hh'),
-      mul_nonneg (mul_nonneg (mul_nonneg hh hh) hh) (sub_nonneg.2 hh')]
+    simpa only [div_mul_eq_mul_div, sub_eq_add_neg, neg_mul, neg_div] using
+      (ur_shifted_quartic_pos (-549081 / 313600) (10431 / 400) (-90843 / 9800)
+        (-549 / 5) (-1521 / 49) hS hS2
+        (by norm_num) (by norm_num) (by norm_num [min_def]))
   have hcu : 0 ≤ S ^ 2 * (1521 * S ^ 2 + 7056 * S + 3136) / 49 := by positivity
   have hg : 0 < (1 - 80 * (u - 3 / 4)) * (-1521 * S ^ 4 / 784 + 27 * S ^ 3 - 15 * S ^ 2 / 2
     - 108 * S - 1521 / 49)
@@ -249,12 +283,7 @@ private theorem ur_G20 {S u P : ℝ} (hS : 19 / 6 ≤ S) (hS2 : S ≤ 17 / 5) (h
         / 9800 - 549 * S / 5
       - 1521 / 49) +
       S ^ 2 * (1521 * S ^ 2 + 7056 * S + 3136) / 49 * ((u - 3 / 4) * (61 / 80 - u)) := by
-    have k1 := mul_nonneg (by linarith : (0 : ℝ) ≤ 1 - 80 * (u - 3 / 4)) hg0.le
-    have k2 := mul_nonneg (by linarith : (0 : ℝ) ≤ 80 * (u - 3 / 4)) hg1.le
-    have k3 := mul_nonneg hcu (mul_nonneg (sub_nonneg.2 hu) (sub_nonneg.2 hu'))
-    rcases le_total u (121 / 160) with h | h
-    · have := mul_pos (by linarith : (0 : ℝ) < 1 - 80 * (u - 3 / 4)) hg0; linarith
-    · have := mul_pos (by linarith : (0 : ℝ) < 80 * (u - 3 / 4)) hg1; linarith
+    exact ur_positive_interpolation hu hu' hg0 hg1 hcu
   have e : -64 * P ^ 2 * S ^ 4 * u ^ 2 + 128 * P ^ 2 * S ^ 4 * u - 64 * P ^ 2 * S ^ 4 + 128
     * P ^ 2 * S ^ 2 * u + 128 * P ^ 2 * S ^ 2 - 64 * P ^ 2
       + 144 * P * S ^ 4 * u ^ 2 - 288 * P * S ^ 4 * u + 144 * P * S ^ 4 - 416 * P * S ^ 2 * u
@@ -273,9 +302,9 @@ private theorem ur_G20 {S u P : ℝ} (hS : 19 / 6 ≤ S) (hS2 : S ≤ 17 / 5) (h
         / 7) ^ 2 := by
         ring
   rw [e]
-  have := mul_nonneg_of_nonpos_of_nonpos hd (by linarith : P - 3 / 7 ≤ 0)
-  have := mul_nonneg hc2 (sq_nonneg (P - 3 / 7))
-  linarith
+  exact add_pos_of_pos_of_nonneg (add_pos_of_pos_of_nonneg hg
+    (mul_nonneg_of_nonpos_of_nonpos hd (sub_nonpos.mpr hP)))
+    (mul_nonneg hc2 (sq_nonneg (P - 3 / 7)))
 
 /-- `384uS²F_2` at `a = 1` is positive: convex in `P` with `∂_P ≤ 0` at `P = 3/7`, concave in `u`,
 positive quartic endpoints. -/
@@ -296,29 +325,16 @@ private theorem ur_G21 {S u P : ℝ} (hS : 19 / 6 ≤ S) (hS2 : S ≤ 17 / 5) (h
       mul_nonneg (sub_nonneg.2 hu) (sub_nonneg.2 hu')]
   have hg0 : 0 < 11007 * S ^ 4 / 784 - 1665 * S ^ 3 / 49 + 3153 * S ^ 2 / 98 - 324 * S / 7
     - 81 := by
-    obtain ⟨h, rfl⟩ : ∃ h, S = h + 19 / 6 := ⟨S - 19 / 6, by ring⟩
-    have hh : 0 ≤ h := by linarith
-    have hh' : h ≤ 7 / 30 := by linarith
-    have e : 11007 * (h + 19 / 6) ^ 4 / 784 - 1665 * (h + 19 / 6) ^ 3 / 49 + 3153 * (h + 19
-      / 6) ^ 2 / 98 - 324 * (h
-        + 19 / 6) / 7 - 81 = 11007 * h ^ 4 / 784 + 56391 * h ^ 3 / 392 + 868797 * h ^ 2
-          / 1568 + 4320821 * h / 4704
-        + 48298295 / 112896 := by ring
-    rw [e]
-    nlinarith [mul_nonneg hh (sub_nonneg.2 hh'), mul_nonneg (mul_nonneg hh hh) (sub_nonneg.2 hh'),
-      mul_nonneg (mul_nonneg (mul_nonneg hh hh) hh) (sub_nonneg.2 hh')]
+    simpa only [div_mul_eq_mul_div, sub_eq_add_neg, neg_mul, neg_div] using
+      (ur_shifted_quartic_pos (11007 / 784) (-1665 / 49) (3153 / 98) (-324 / 7) (-81)
+        hS hS2
+        (by norm_num) (by norm_num) (by norm_num [min_def]))
   have hg1 : 0 < 4258071 * S ^ 4 / 313600 - 699201 * S ^ 3 / 19600 + 310197 * S ^ 2 / 9800
     - 1683 * S / 35 - 81 := by
-    obtain ⟨h, rfl⟩ : ∃ h, S = h + 19 / 6 := ⟨S - 19 / 6, by ring⟩
-    have hh : 0 ≤ h := by linarith
-    have hh' : h ≤ 7 / 30 := by linarith
-    have e : 4258071 * (h + 19 / 6) ^ 4 / 313600 - 699201 * (h + 19 / 6) ^ 3 / 19600 + 310197 * (h
-        + 19 / 6) ^ 2 / 9800 - 1683 * (h + 19 / 6) / 35 - 81 = 4258071 * h ^ 4 / 313600
-          + 854967 * h ^ 3 / 6272
-        + 319683381 * h ^ 2 / 627200 + 302510441 * h / 376320 + 14301349999 / 45158400 := by ring
-    rw [e]
-    nlinarith [mul_nonneg hh (sub_nonneg.2 hh'), mul_nonneg (mul_nonneg hh hh) (sub_nonneg.2 hh'),
-      mul_nonneg (mul_nonneg (mul_nonneg hh hh) hh) (sub_nonneg.2 hh')]
+    simpa only [div_mul_eq_mul_div, sub_eq_add_neg, neg_mul, neg_div] using
+      (ur_shifted_quartic_pos (4258071 / 313600) (-699201 / 19600) (310197 / 9800)
+        (-1683 / 35) (-81) hS hS2
+        (by norm_num) (by norm_num) (by norm_num [min_def]))
   have hcu : 0 ≤ S ^ 2 * (9 * S + 8) ^ 2 := by positivity
   have hg : 0 < (1 - 80 * (u - 3 / 4)) * (11007 * S ^ 4 / 784 - 1665 * S ^ 3 / 49 + 3153
     * S ^ 2 / 98 - 324 * S / 7
@@ -326,12 +342,7 @@ private theorem ur_G21 {S u P : ℝ} (hS : 19 / 6 ≤ S) (hS2 : S ≤ 17 / 5) (h
         * S ^ 2 / 9800
       - 1683 * S / 35 - 81) +
       S ^ 2 * (9 * S + 8) ^ 2 * ((u - 3 / 4) * (61 / 80 - u)) := by
-    have k1 := mul_nonneg (by linarith : (0 : ℝ) ≤ 1 - 80 * (u - 3 / 4)) hg0.le
-    have k2 := mul_nonneg (by linarith : (0 : ℝ) ≤ 80 * (u - 3 / 4)) hg1.le
-    have k3 := mul_nonneg hcu (mul_nonneg (sub_nonneg.2 hu) (sub_nonneg.2 hu'))
-    rcases le_total u (121 / 160) with h | h
-    · have := mul_pos (by linarith : (0 : ℝ) < 1 - 80 * (u - 3 / 4)) hg0; linarith
-    · have := mul_pos (by linarith : (0 : ℝ) < 80 * (u - 3 / 4)) hg1; linarith
+    exact ur_positive_interpolation hu hu' hg0 hg1 hcu
   have e : 256 * P ^ 2 * S ^ 4 * u - 256 * P ^ 2 * S ^ 4 + 256 * P ^ 2 * S ^ 3 - 64 * P ^ 2
     * S ^ 2 - 288 * P * S ^ 4 * u + 288 * P * S ^ 4
       - 144 * P * S ^ 3 * u - 144 * P * S ^ 3 - 128 * P * S ^ 2 * u - 288 * P * S ^ 2 + 144
@@ -347,9 +358,9 @@ private theorem ur_G21 {S u P : ℝ} (hS : 19 / 6 ≤ S) (hS2 : S ≤ 17 / 5) (h
           - 33 * S ^ 2 + 56 * S * u + 150 * S - 63) / 7) * (P - 3 / 7) +
       (64 * S ^ 2 * (4 * S ^ 2 * u - 4 * S ^ 2 + 4 * S - 1)) * (P - 3 / 7) ^ 2 := by ring
   rw [e]
-  have := mul_nonneg_of_nonpos_of_nonpos hd (by linarith : P - 3 / 7 ≤ 0)
-  have := mul_nonneg hc2 (sq_nonneg (P - 3 / 7))
-  linarith
+  exact add_pos_of_pos_of_nonneg (add_pos_of_pos_of_nonneg hg
+    (mul_nonneg_of_nonpos_of_nonpos hd (sub_nonpos.mpr hP)))
+    (mul_nonneg hc2 (sq_nonneg (P - 3 / 7)))
 
 /-- `704uS²F_3` at `a = 0` is positive: convex in `P` with `∂_P ≤ 0` at `P = 3/7`, concave in `u`,
 positive quartic endpoints. -/
@@ -375,42 +386,23 @@ private theorem ur_G30 {S u P : ℝ} (hS : 19 / 6 ≤ S) (hS2 : S ≤ 17 / 5) (h
         5 * S ^ 4 * (u - 1) ^ 2 + S ^ 2 * (102 * u - 10) + 5 := by ring
     rw [e]; linarith
   have hg0 : 0 < -25 * S ^ 4 / 784 + 24 * S ^ 3 - 89 * S ^ 2 / 14 - 96 * S - 25 / 49 := by
-    obtain ⟨h, rfl⟩ : ∃ h, S = h + 19 / 6 := ⟨S - 19 / 6, by ring⟩
-    have hh : 0 ≤ h := by linarith
-    have hh' : h ≤ 7 / 30 := by linarith
-    have e : -25 * (h + 19 / 6) ^ 4 / 784 + 24 * (h + 19 / 6) ^ 3 - 89 * (h + 19 / 6) ^ 2
-      / 14 - 96 * (h + 19 / 6)
-        - 25 / 49 = -25 * h ^ 4 / 784 + 27749 * h ^ 3 / 1176 + 1033583 * h ^ 2 / 4704
-          + 24626333 * h / 42336
-        + 396921719 / 1016064 := by ring
-    rw [e]
-    nlinarith [mul_nonneg hh (sub_nonneg.2 hh'), mul_nonneg (mul_nonneg hh hh) (sub_nonneg.2 hh'),
-      mul_nonneg (mul_nonneg (mul_nonneg hh hh) hh) (sub_nonneg.2 hh')]
+    simpa only [div_mul_eq_mul_div, sub_eq_add_neg, neg_mul, neg_div] using
+      (ur_shifted_quartic_pos (-25 / 784) 24 (-89 / 14) (-96) (-25 / 49)
+        hS hS2
+        (by norm_num) (by norm_num) (by norm_num [min_def]))
   have hg1 : 0 < -361 * S ^ 4 / 12544 + 1159 * S ^ 3 / 50 - 87417 * S ^ 2 / 9800 - 488 * S
     / 5 - 25 / 49 := by
-    obtain ⟨h, rfl⟩ : ∃ h, S = h + 19 / 6 := ⟨S - 19 / 6, by ring⟩
-    have hh : 0 ≤ h := by linarith
-    have hh' : h ≤ 7 / 30 := by linarith
-    have e : -361 * (h + 19 / 6) ^ 4 / 12544 + 1159 * (h + 19 / 6) ^ 3 / 50 - 87417 * (h + 19
-      / 6) ^ 2 / 9800
-        - 488 * (h + 19 / 6) / 5 - 25 / 49 = -361 * h ^ 4 / 12544 + 10732397 * h ^ 3 / 470400
-        + 394305047 * h ^ 2 / 1881600 + 9137501813 * h / 16934400 + 19401176729 / 58060800 := by
-          ring
-    rw [e]
-    nlinarith [mul_nonneg hh (sub_nonneg.2 hh'), mul_nonneg (mul_nonneg hh hh) (sub_nonneg.2 hh'),
-      mul_nonneg (mul_nonneg (mul_nonneg hh hh) hh) (sub_nonneg.2 hh')]
+    simpa only [div_mul_eq_mul_div, sub_eq_add_neg, neg_mul, neg_div] using
+      (ur_shifted_quartic_pos (-361 / 12544) (1159 / 50) (-87417 / 9800) (-488 / 5) (-25 / 49)
+        hS hS2
+        (by norm_num) (by norm_num) (by norm_num [min_def]))
   have hcu : 0 ≤ S ^ 2 * (25 * S ^ 2 + 6272 * S + 12544) / 49 := by positivity
   have hg : 0 < (1 - 80 * (u - 3 / 4)) * (-25 * S ^ 4 / 784 + 24 * S ^ 3 - 89 * S ^ 2 / 14
     - 96 * S - 25 / 49)
       + 80 * (u - 3 / 4) * (-361 * S ^ 4 / 12544 + 1159 * S ^ 3 / 50 - 87417 * S ^ 2 / 9800
         - 488 * S / 5 - 25 / 49) +
       S ^ 2 * (25 * S ^ 2 + 6272 * S + 12544) / 49 * ((u - 3 / 4) * (61 / 80 - u)) := by
-    have k1 := mul_nonneg (by linarith : (0 : ℝ) ≤ 1 - 80 * (u - 3 / 4)) hg0.le
-    have k2 := mul_nonneg (by linarith : (0 : ℝ) ≤ 80 * (u - 3 / 4)) hg1.le
-    have k3 := mul_nonneg hcu (mul_nonneg (sub_nonneg.2 hu) (sub_nonneg.2 hu'))
-    rcases le_total u (121 / 160) with h | h
-    · have := mul_pos (by linarith : (0 : ℝ) < 1 - 80 * (u - 3 / 4)) hg0; linarith
-    · have := mul_pos (by linarith : (0 : ℝ) < 80 * (u - 3 / 4)) hg1; linarith
+    exact ur_positive_interpolation hu hu' hg0 hg1 hcu
   have e : -121 * P ^ 2 * S ^ 4 * u ^ 2 + 242 * P ^ 2 * S ^ 4 * u - 121 * P ^ 2 * S ^ 4 + 242
     * P ^ 2 * S ^ 2 * u + 242 * P ^ 2 * S ^ 2 - 121 * P ^ 2
       + 88 * P * S ^ 4 * u ^ 2 - 176 * P * S ^ 4 * u + 88 * P * S ^ 4 - 528 * P * S ^ 2 * u
@@ -428,9 +420,9 @@ private theorem ur_G30 {S u P : ℝ} (hS : 19 / 6 ≤ S) (hS2 : S ≤ 17 / 5) (h
         / 7) ^ 2 := by
         ring
   rw [e]
-  have := mul_nonneg_of_nonpos_of_nonpos hd (by linarith : P - 3 / 7 ≤ 0)
-  have := mul_nonneg hc2 (sq_nonneg (P - 3 / 7))
-  linarith
+  exact add_pos_of_pos_of_nonneg (add_pos_of_pos_of_nonneg hg
+    (mul_nonneg_of_nonpos_of_nonpos hd (sub_nonpos.mpr hP)))
+    (mul_nonneg hc2 (sq_nonneg (P - 3 / 7)))
 
 /-- `704uS²F_3` at `a = 1` is positive: convex in `P` with `∂_P ≤ 0` at `P = 3/7`, concave in `u`,
 positive quartic endpoints. -/
@@ -462,42 +454,23 @@ private theorem ur_G31 {S u P : ℝ} (hS : 19 / 6 ≤ S) (hS2 : S ≤ 17 / 5) (h
       mul_nonpos_of_nonneg_of_nonpos (by positivity) this.le
     linarith
   have hg0 : 0 < -214 * S ^ 4 / 49 + 2298 * S ^ 3 / 49 - 2440 * S ^ 2 / 49 - 408 * S / 7 - 16 := by
-    obtain ⟨h, rfl⟩ : ∃ h, S = h + 19 / 6 := ⟨S - 19 / 6, by ring⟩
-    have hh : 0 ≤ h := by linarith
-    have hh' : h ≤ 7 / 30 := by linarith
-    have e : -214 * (h + 19 / 6) ^ 4 / 49 + 2298 * (h + 19 / 6) ^ 3 / 49 - 2440 * (h + 19
-      / 6) ^ 2 / 49 - 408 * (h
-        + 19 / 6) / 7 - 16 = -214 * h ^ 4 / 49 - 1238 * h ^ 3 / 147 + 19546 * h ^ 2 / 147
-          + 1276571 * h / 2646
-        + 11117935 / 31752 := by ring
-    rw [e]
-    nlinarith [mul_nonneg hh (sub_nonneg.2 hh'), mul_nonneg (mul_nonneg hh hh) (sub_nonneg.2 hh'),
-      mul_nonneg (mul_nonneg (mul_nonneg hh hh) hh) (sub_nonneg.2 hh')]
+    simpa only [div_mul_eq_mul_div, sub_eq_add_neg, neg_mul, neg_div] using
+      (ur_shifted_quartic_pos (-214 / 49) (2298 / 49) (-2440 / 49) (-408 / 7) (-16)
+        hS hS2
+        (by norm_num) (by norm_num) (by norm_num [min_def]))
   have hg1 : 0 < -80389 * S ^ 4 / 19600 + 55868 * S ^ 3 / 1225 - 254661 * S ^ 2 / 4900 - 2096
     * S / 35 - 16 := by
-    obtain ⟨h, rfl⟩ : ∃ h, S = h + 19 / 6 := ⟨S - 19 / 6, by ring⟩
-    have hh : 0 ≤ h := by linarith
-    have hh' : h ≤ 7 / 30 := by linarith
-    have e : -80389 * (h + 19 / 6) ^ 4 / 19600 + 55868 * (h + 19 / 6) ^ 3 / 1225 - 254661
-      * (h + 19 / 6) ^ 2 / 4900
-        - 2096 * (h + 19 / 6) / 35 - 16 = -80389 * h ^ 4 / 19600 - 186559 * h ^ 3 / 29400
-          + 15819323 * h ^ 2 / 117600
-        + 488973617 * h / 1058400 + 7848857819 / 25401600 := by ring
-    rw [e]
-    nlinarith [mul_nonneg hh (sub_nonneg.2 hh'), mul_nonneg (mul_nonneg hh hh) (sub_nonneg.2 hh'),
-      mul_nonneg (mul_nonneg (mul_nonneg hh hh) hh) (sub_nonneg.2 hh')]
+    simpa only [div_mul_eq_mul_div, sub_eq_add_neg, neg_mul, neg_div] using
+      (ur_shifted_quartic_pos (-80389 / 19600) (55868 / 1225) (-254661 / 4900) (-2096 / 35) (-16)
+        hS hS2
+        (by norm_num) (by norm_num) (by norm_num [min_def]))
   have hcu : 0 ≤ 16 * S ^ 2 * (S + 4) ^ 2 := by positivity
   have hg : 0 < (1 - 80 * (u - 3 / 4)) * (-214 * S ^ 4 / 49 + 2298 * S ^ 3 / 49 - 2440
     * S ^ 2 / 49 - 408 * S / 7 - 16)
       + 80 * (u - 3 / 4) * (-80389 * S ^ 4 / 19600 + 55868 * S ^ 3 / 1225 - 254661 * S ^ 2
         / 4900 - 2096 * S / 35 - 16) +
       16 * S ^ 2 * (S + 4) ^ 2 * ((u - 3 / 4) * (61 / 80 - u)) := by
-    have k1 := mul_nonneg (by linarith : (0 : ℝ) ≤ 1 - 80 * (u - 3 / 4)) hg0.le
-    have k2 := mul_nonneg (by linarith : (0 : ℝ) ≤ 80 * (u - 3 / 4)) hg1.le
-    have k3 := mul_nonneg hcu (mul_nonneg (sub_nonneg.2 hu) (sub_nonneg.2 hu'))
-    rcases le_total u (121 / 160) with h | h
-    · have := mul_pos (by linarith : (0 : ℝ) < 1 - 80 * (u - 3 / 4)) hg0; linarith
-    · have := mul_pos (by linarith : (0 : ℝ) < 80 * (u - 3 / 4)) hg1; linarith
+    exact ur_positive_interpolation hu hu' hg0 hg1 hcu
   have e : 484 * P ^ 2 * S ^ 4 * u - 484 * P ^ 2 * S ^ 4 + 484 * P ^ 2 * S ^ 3 - 121 * P ^ 2
     * S ^ 2 - 176 * P * S ^ 4 * u + 176 * P * S ^ 4
       - 88 * P * S ^ 3 * u - 88 * P * S ^ 3 - 352 * P * S ^ 2 * u - 176 * P * S ^ 2 + 88 * P
@@ -513,9 +486,9 @@ private theorem ur_G31 {S u P : ℝ} (hS : 19 / 6 ≤ S) (hS2 : S ≤ 17 / 5) (h
           + 104 * S ^ 2 - 112 * S * u - 89 * S + 28) / 7) * (P - 3 / 7) +
       (121 * S ^ 2 * (4 * S ^ 2 * u - 4 * S ^ 2 + 4 * S - 1)) * (P - 3 / 7) ^ 2 := by ring
   rw [e]
-  have := mul_nonneg_of_nonpos_of_nonpos hd (by linarith : P - 3 / 7 ≤ 0)
-  have := mul_nonneg hc2 (sq_nonneg (P - 3 / 7))
-  linarith
+  exact add_pos_of_pos_of_nonneg (add_pos_of_pos_of_nonneg hg
+    (mul_nonneg_of_nonpos_of_nonpos hd (sub_nonpos.mpr hP)))
+    (mul_nonneg hc2 (sq_nonneg (P - 3 / 7)))
 
 /-- `F_2 > 0` (concave in `a`). -/
 private theorem ur_F2 {S u P a H : ℝ} (hS : 19 / 6 ≤ S) (hS2 : S ≤ 17 / 5) (hu : 3 / 4 ≤ u)

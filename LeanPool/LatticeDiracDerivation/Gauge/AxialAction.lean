@@ -13,6 +13,7 @@ the permission granted by that license.
 
 module
 
+public import LeanPool.LatticeDiracDerivation.NativeVariation
 public import LeanPool.LatticeDiracDerivation.Gauge.NativeConnection
 
 /-! # Axial reduction of the reciprocal C19 action -/

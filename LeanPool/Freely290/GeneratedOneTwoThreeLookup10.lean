@@ -9,6 +9,7 @@ Authors: Chang Su
 module
 
 public import LeanPool.Freely290.OneTwoThreeEscalationRepresentatives
+import LeanPool.Freely290.OneTwoThreeBasisReplay
 
 /-! # Generated one two three lookup 10
 
@@ -19,6 +20,8 @@ Integer data and soundness lemmas for the quadratic-form representation checks.
 @[expose] public section
 
 namespace Freely290
+
+open scoped OneTwoThreeBasisReplay
 
 /-- The one two three upgrade lookup 10 00 table for finite certificate replay. -/
 def oneTwoThreeUpgradeLookup10At00 : Fin 21 → (Fin 415 × Fin 8) :=

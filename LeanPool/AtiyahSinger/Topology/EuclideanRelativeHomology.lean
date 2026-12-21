@@ -27,35 +27,6 @@ version follows by the zero-universe specialization and the original homology ma
 
 @[expose] public noncomputable section
 
-/- The header macro names anonymous instance binders while leaving theorem bodies unchanged. -/
-local syntax "legacy_instance_names " "[" str,* "]" " in " command : command
-local macro_rules
-  | `(legacy_instance_names [$names:str,*] in $cmd:command) => do
-    let names := names.getElems
-    let (cmd, i) ← (cmd.raw.replaceM (m := StateT Nat Lean.MacroM) fun stx => do
-      let i ← get
-      if stx.isOfKind ``Lean.Parser.Command.declValSimple then
-        return some stx
-      else if stx.isOfKind ``Lean.Parser.Term.instBinder then
-        if stx[1].getNumArgs != 0 then
-          liftM (Lean.Macro.throwErrorAt stx "expected an anonymous instance binder")
-        if i ≥ names.size then
-          liftM (Lean.Macro.throwErrorAt stx "too many instance binders")
-        let name := names[i]!.getString.splitOn "." |>.foldl (fun name part =>
-          match part.toNat? with
-          | some k => Lean.Name.num name k
-          | none => Lean.Name.str name part) Lean.Name.anonymous
-        let id := Lean.mkIdent name
-        set (i + 1)
-        let type : Lean.TSyntax `term := ⟨stx[2]⟩
-        return some (← `(bracketedBinder| [$id:ident : $type:term])).raw
-      else
-        return none).run 0
-    if i != names.size then
-      Lean.Macro.throwError "unused instance names"
-    return cmd
-
-
 namespace AtiyahSinger
 
 open scoped unitInterval
@@ -157,8 +128,6 @@ theorem subsingleton_singularHomology_punctured_prod
   exact singularHomology_subsingleton_of_openCover R (U 1) (U (-1))
     (hOpen 1) (hOpen (-1)) hcover j
 
-legacy_instance_names
-  ["inst._@.AtiyahSinger.Topology.EuclideanHomologyULift.812749332._hygCtx._hyg.3"] in
 /-- Punctured coordinate space has no singular homology in or above its dimension. -/
 theorem subsingleton_singularHomology_punctured_pi_ulift (R : Type) [CommRing R]
     (n k : ℕ) (hk : n ≤ k) :

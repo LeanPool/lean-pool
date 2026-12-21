@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Eventual categoricity for abstract elementary classes
+  description: Lean 4 formalization of the uniform and qualitative eventual categoricity
+    theorems for abstract elementary classes, stated in an arbitrary Lean universe.
+  authors:
+  - Lars Warren Ericson
+  license: Apache-2.0
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.LO
+  msc2020:
+  - 03C48
+  - 03C35
+sources:
+- title: Eventual categoricity for abstract elementary classes
+  authors:
+  - OpenAI
+  relationship: formalizes
+  id: https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Eventual-Categoricity-for-Abstract-Elementary-Classes-September-24-2026/paper.pdf
+  author_endorsement: not-contacted
+related_formalizations:
+- name: catskillsresearch/aec
+  id: https://github.com/catskillsresearch/aec/tree/08d67128459d707043be5746c969c61cee90a3e9
+  relationship: adapts
+status:
+  scope: Theorems 1.2 and 1.3 and their proof dependencies. Each theorem is stated
+    for an arbitrary single universe of carriers, cardinals and ordinal chain lengths.
+  main_results:
+  - declaration: AEC.theorem_1_2
+    file: LeanPool/AbstractElementaryCategoricity/Section1/Results.lean
+  - declaration: AEC.theorem_1_3
+    file: LeanPool/AbstractElementaryCategoricity/Section1/Results.lean
+automation:
+  methods:
+  - method: agent
+  notes: The upstream maintainer selected the formalization route, directed and
+    reviewed the work, and used several AI platforms to write and repair Lean proofs.
+review:
+  status: 'Lean Pool import'
+  notes: Verification and review decisions are recorded in the import pull request.

@@ -77,11 +77,16 @@ public import LeanPool.LatticeDiracDerivation.Gauge.SquareEnergy
 public import LeanPool.LatticeDiracDerivation.Gauge.TimeCharge
 public import LeanPool.LatticeDiracDerivation.Metric.OpticalBridge
 public import LeanPool.LatticeDiracDerivation.RealToComplexSpinor
+public import LeanPool.LatticeDiracDerivation.FieldBridge
+public import LeanPool.LatticeDiracDerivation.SpectralTails
+public import LeanPool.LatticeDiracDerivation.Metric.PacketReadout
+public import LeanPool.LatticeDiracDerivation.Metric.Echo
+public import LeanPool.LatticeDiracDerivation.Metric.Synchronization
 
 /-!
 # Free linearized Dirac sector from a reciprocal C19 lattice action
 
-Source: url:https://github.com/gpartin/LeanDiracDerivation/tree/6d625e07be36489b870455d68f3496227b8eb442
+Source: url:https://github.com/gpartin/LeanDiracDerivation/tree/3dea633b9ffa47e35a7635211b951ea493977ada
 Authors: G. D. Partin
 Status: verified
 Main declarations: `LeanDirac.complete_dirac_derivation`,
@@ -106,9 +111,36 @@ Main declarations: `LeanDirac.complete_dirac_derivation`,
   `LeanGauge.Matter.neutral_mismatch`, `LeanGauge.Matter.mismatch_exists`,
   `LeanGauge.Matter.paired_obstruction`, `LeanMetric.LocalTensor.opticalMetric`,
   `LeanMetric.LocalTensor.rotatingBackground`, `LeanMetric.LocalTensor.realized`,
-  `LeanMetric.LocalTensor.speedLimit`, `LeanMetric.LocalTensor.vacuumLimit`
+  `LeanMetric.LocalTensor.speedLimit`, `LeanMetric.LocalTensor.vacuumLimit`,
+  `LeanDirac.positive_packet_convergence`, `LeanMetric.Timing.c19_radar`
 Tags: mathematical-physics, dirac-operator, clifford-algebra, lattice, fourier-analysis
 MSC: 81Q05, 15A66, 65M06, 81R20
+-/
+
+/-
+Upstream license for the imported material
+
+MIT License
+
+Copyright (c) 2026 Greg Partin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 -/
 
 @[expose] public section

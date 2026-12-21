@@ -13,8 +13,9 @@ the permission granted by that license.
 
 module
 
+public import LeanPool.LatticeDiracDerivation.NativeVariation
 public import LeanPool.LatticeDiracDerivation.Gauge.Coupling
-public import LeanPool.LatticeDiracDerivation.SubstrateActionVariation
+public import LeanPool.LatticeDiracDerivation.Core.SubstrateActionVariation
 
 /-! # Exact phase defect on the full directed C19 lattice -/
 

@@ -104,6 +104,23 @@ theorem one_le_side_of_fan {Q : EquilateralTriangle} (hq : 0 < Q.side)
 theorem support_of_sq {u p₀ p₁ p₂ : Point} (hN : 0 ≤ supportNum u p₀ p₁ p₂)
     (hD : normSq u ≤ (supportNum u p₀ p₁ p₂) ^ 2) :
     len u ≤ supportNum u p₀ p₁ p₂ := by
-  nlinarith [len_sq u, len_nonneg u]
+  exact le_of_sq_le_sq ((len_sq u).symm ▸ hD) hN
+
+/-- Evaluate the support numerator as a linear form in the direction coordinates. -/
+theorem supportNum_coordinates (u p₀ p₁ p₂ : Point) :
+    supportNum u p₀ p₁ p₂ =
+      u.1 * (p₀.2 - p₁.2 - p₁.1 + p₂.1) + u.2 * (-p₀.1 - p₁.2 + p₂.2 + p₂.1) := by
+  simp only [supportNum, cross, rot]
+  ring
+
+/-- Use a normalized numerator in both the sign and the squared gap check. -/
+theorem support_of_numerator_and_gap {u p₀ p₁ p₂ : Point} {numerator gap : ℝ}
+    (numerator_nonneg : 0 ≤ numerator) (gap_nonneg : 0 ≤ gap)
+    (numerator_eq : supportNum u p₀ p₁ p₂ = numerator)
+    (gap_eq : numerator ^ 2 - normSq u = gap) : len u ≤ supportNum u p₀ p₁ p₂ := by
+  have gap_bound : 0 ≤ numerator ^ 2 - normSq u := gap_eq.symm ▸ gap_nonneg
+  refine support_of_sq ?_ ?_
+  · simpa only [numerator_eq] using numerator_nonneg
+  · simpa only [numerator_eq] using sub_nonneg.mp gap_bound
 
 end ConwaySoifer.Simplified

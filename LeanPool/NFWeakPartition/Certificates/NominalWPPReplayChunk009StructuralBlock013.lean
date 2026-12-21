@@ -476,6 +476,14 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins3k];
       exact freshnessCertificate0019)
+  -- Release these certificates after their last replay use.
+  clear fresh_x_ne_y fresh_n_ne_a fresh_n_ne_t fresh_n_ne_b fresh_n_ne_c fresh_n_ne_y fresh_a_ne_y
+    fresh_b_ne_c fresh_b_ne_y freshnessCertificate0002 freshnessCertificate0003
+    freshnessCertificate0004 freshnessCertificate0005 freshnessCertificate0006
+    freshnessCertificate0008 freshnessCertificate0009 freshnessCertificate0010
+    freshnessCertificate0011 freshnessCertificate0012 freshnessCertificate0014
+    freshnessCertificate0015 freshnessCertificate0016 freshnessCertificate0017
+    freshnessCertificate0018 freshnessCertificate0019
   have freshnessCertificate0021 : n ∉ ((synCsik (synCssetk))).fv :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csik];
@@ -618,6 +626,15 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
       exact freshnessCertificate0048)
+  clear freshnessCertificate0007 freshnessCertificate0020 freshnessCertificate0021
+    freshnessCertificate0022 freshnessCertificate0023 freshnessCertificate0025
+    freshnessCertificate0026 freshnessCertificate0027 freshnessCertificate0028
+    freshnessCertificate0030 freshnessCertificate0031 freshnessCertificate0032
+    freshnessCertificate0033 freshnessCertificate0034 freshnessCertificate0035
+    freshnessCertificate0038 freshnessCertificate0039 freshnessCertificate0041
+    freshnessCertificate0042 freshnessCertificate0043 freshnessCertificate0044
+    freshnessCertificate0045 freshnessCertificate0046 freshnessCertificate0047
+    freshnessCertificate0048
   have freshnessCertificate0050 :
     n ∉ ((syntaxClass0015).fv) ∪ (((synCpw1 (synCpw1 (synC1c)))).fv) :=
     (by
@@ -719,6 +736,15 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_ccompl];
       exact freshnessCertificate0070)
+  clear freshnessCertificate0000 freshnessCertificate0024 freshnessCertificate0029
+    freshnessCertificate0040 freshnessCertificate0049 freshnessCertificate0050
+    freshnessCertificate0051 freshnessCertificate0052 freshnessCertificate0053
+    freshnessCertificate0054 freshnessCertificate0055 freshnessCertificate0056
+    freshnessCertificate0057 freshnessCertificate0058 freshnessCertificate0059
+    freshnessCertificate0060 freshnessCertificate0062 freshnessCertificate0063
+    freshnessCertificate0064 freshnessCertificate0065 freshnessCertificate0066
+    freshnessCertificate0067 freshnessCertificate0068 freshnessCertificate0069
+    freshnessCertificate0070
   have freshnessCertificate0072 : n ∉ ((syntaxClass0020).fv) ∪ ((syntaxClass0024).fv) :=
     (by
       with_reducible
@@ -829,6 +855,14 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
       with_reducible
         exact
           (not_mem_support_union _ _ _ freshnessCertificate0088 freshnessCertificate0091))
+  clear fresh_n_ne_x freshnessCertificate0001 freshnessCertificate0013 freshnessCertificate0036
+    freshnessCertificate0037 freshnessCertificate0061 freshnessCertificate0071
+    freshnessCertificate0072 freshnessCertificate0073 freshnessCertificate0074
+    freshnessCertificate0075 freshnessCertificate0076 freshnessCertificate0077
+    freshnessCertificate0078 freshnessCertificate0079 freshnessCertificate0080
+    freshnessCertificate0081 freshnessCertificate0082 freshnessCertificate0083
+    freshnessCertificate0084 freshnessCertificate0085 freshnessCertificate0088
+    freshnessCertificate0089 freshnessCertificate0090 freshnessCertificate0091
   have freshnessCertificate0093 : t ∉ (syntaxClass0000).fv :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
@@ -987,6 +1021,15 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
       exact freshnessCertificate0124)
+  clear freshnessCertificate0092 freshnessCertificate0094 freshnessCertificate0095
+    freshnessCertificate0096 freshnessCertificate0097 freshnessCertificate0098
+    freshnessCertificate0100 freshnessCertificate0101 freshnessCertificate0102
+    freshnessCertificate0103 freshnessCertificate0104 freshnessCertificate0105
+    freshnessCertificate0107 freshnessCertificate0108 freshnessCertificate0109
+    freshnessCertificate0111 freshnessCertificate0112 freshnessCertificate0113
+    freshnessCertificate0114 freshnessCertificate0116 freshnessCertificate0117
+    freshnessCertificate0118 freshnessCertificate0119 freshnessCertificate0120
+    freshnessCertificate0124
   have freshnessCertificate0126 : t ∉ (syntaxClass0010).fv :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
@@ -1106,6 +1149,15 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
       with_reducible
         exact
           (not_mem_support_union _ _ _ freshnessCertificate0115 freshnessCertificate0150))
+  clear freshnessCertificate0086 freshnessCertificate0093 freshnessCertificate0106
+    freshnessCertificate0115 freshnessCertificate0125 freshnessCertificate0127
+    freshnessCertificate0128 freshnessCertificate0129 freshnessCertificate0130
+    freshnessCertificate0131 freshnessCertificate0132 freshnessCertificate0134
+    freshnessCertificate0136 freshnessCertificate0137 freshnessCertificate0138
+    freshnessCertificate0139 freshnessCertificate0140 freshnessCertificate0141
+    freshnessCertificate0142 freshnessCertificate0143 freshnessCertificate0144
+    freshnessCertificate0145 freshnessCertificate0146 freshnessCertificate0148
+    freshnessCertificate0149 freshnessCertificate0150
   have freshnessCertificate0152 : t ∉ (syntaxClass0021).fv :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cun];
@@ -1127,56 +1179,6 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
       with_reducible
         exact
           (not_mem_support_union _ _ _ freshnessCertificate0154 freshnessCertificate0126))
-  -- Drop certificates after their last use to keep the replay context small.
-  clear freshnessCertificate0000 freshnessCertificate0001 freshnessCertificate0002
-    freshnessCertificate0003 freshnessCertificate0004 freshnessCertificate0005
-    freshnessCertificate0006 freshnessCertificate0007 freshnessCertificate0008
-    freshnessCertificate0009 freshnessCertificate0010 freshnessCertificate0011
-    freshnessCertificate0012 freshnessCertificate0013 freshnessCertificate0014
-    freshnessCertificate0015 freshnessCertificate0016 freshnessCertificate0017
-    freshnessCertificate0018 freshnessCertificate0019 freshnessCertificate0020
-    freshnessCertificate0021 freshnessCertificate0022 freshnessCertificate0023
-    freshnessCertificate0024 freshnessCertificate0025 freshnessCertificate0026
-    freshnessCertificate0027 freshnessCertificate0028 freshnessCertificate0029
-    freshnessCertificate0030 freshnessCertificate0031 freshnessCertificate0032
-    freshnessCertificate0033 freshnessCertificate0034 freshnessCertificate0035
-    freshnessCertificate0036 freshnessCertificate0037 freshnessCertificate0038
-    freshnessCertificate0039 freshnessCertificate0040 freshnessCertificate0041
-    freshnessCertificate0042 freshnessCertificate0043 freshnessCertificate0044
-    freshnessCertificate0045 freshnessCertificate0046 freshnessCertificate0047
-    freshnessCertificate0048 freshnessCertificate0049 freshnessCertificate0050
-    freshnessCertificate0051 freshnessCertificate0052 freshnessCertificate0053
-    freshnessCertificate0054 freshnessCertificate0055 freshnessCertificate0056
-    freshnessCertificate0057 freshnessCertificate0058 freshnessCertificate0059
-    freshnessCertificate0060 freshnessCertificate0061 freshnessCertificate0062
-    freshnessCertificate0063 freshnessCertificate0064 freshnessCertificate0065
-    freshnessCertificate0066 freshnessCertificate0067 freshnessCertificate0068
-    freshnessCertificate0069 freshnessCertificate0070 freshnessCertificate0071
-    freshnessCertificate0072 freshnessCertificate0073 freshnessCertificate0074
-    freshnessCertificate0075 freshnessCertificate0076 freshnessCertificate0077
-    freshnessCertificate0078 freshnessCertificate0079 freshnessCertificate0080
-    freshnessCertificate0081 freshnessCertificate0082 freshnessCertificate0083
-    freshnessCertificate0084 freshnessCertificate0085 freshnessCertificate0086
-    freshnessCertificate0088 freshnessCertificate0089 freshnessCertificate0090
-    freshnessCertificate0091 freshnessCertificate0092 freshnessCertificate0093
-    freshnessCertificate0094 freshnessCertificate0095 freshnessCertificate0096
-    freshnessCertificate0097 freshnessCertificate0098 freshnessCertificate0100
-    freshnessCertificate0101 freshnessCertificate0102 freshnessCertificate0103
-    freshnessCertificate0104 freshnessCertificate0105 freshnessCertificate0106
-    freshnessCertificate0107 freshnessCertificate0108 freshnessCertificate0109
-    freshnessCertificate0110 freshnessCertificate0111 freshnessCertificate0112
-    freshnessCertificate0113 freshnessCertificate0114 freshnessCertificate0115
-    freshnessCertificate0116 freshnessCertificate0117 freshnessCertificate0118
-    freshnessCertificate0119 freshnessCertificate0120 freshnessCertificate0124
-    freshnessCertificate0125 freshnessCertificate0127 freshnessCertificate0128
-    freshnessCertificate0129 freshnessCertificate0130 freshnessCertificate0131
-    freshnessCertificate0132 freshnessCertificate0134 freshnessCertificate0136
-    freshnessCertificate0137 freshnessCertificate0138 freshnessCertificate0139
-    freshnessCertificate0140 freshnessCertificate0141 freshnessCertificate0142
-    freshnessCertificate0143 freshnessCertificate0144 freshnessCertificate0145
-    freshnessCertificate0146 freshnessCertificate0148 freshnessCertificate0149
-    freshnessCertificate0150 freshnessCertificate0151 freshnessCertificate0152
-    freshnessCertificate0153
   have freshnessCertificate0156 : t ∉ (syntaxClass0023).fv :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
@@ -1308,6 +1310,13 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
       exact freshnessCertificate0176)
+  clear fresh_a_ne_x fresh_t_ne_x fresh_a_ne_n fresh_t_ne_n fresh_a_ne_t freshnessCertificate0087
+    freshnessCertificate0110 freshnessCertificate0147 freshnessCertificate0151
+    freshnessCertificate0152 freshnessCertificate0153 freshnessCertificate0155
+    freshnessCertificate0156 freshnessCertificate0157 freshnessCertificate0158
+    freshnessCertificate0160 freshnessCertificate0162 freshnessCertificate0163
+    freshnessCertificate0164 freshnessCertificate0165 freshnessCertificate0169 p0006
+    freshnessCertificate0174 freshnessCertificate0175 freshnessCertificate0176
   have freshnessCertificate0178 : a ∉ ((synCssetk)).fv :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cssetk];
@@ -1469,6 +1478,15 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cun];
       exact freshnessCertificate0210)
+  clear freshnessCertificate0180 freshnessCertificate0181 freshnessCertificate0182
+    freshnessCertificate0183 freshnessCertificate0184 freshnessCertificate0186
+    freshnessCertificate0187 freshnessCertificate0188 freshnessCertificate0190
+    freshnessCertificate0192 freshnessCertificate0193 freshnessCertificate0194
+    freshnessCertificate0195 freshnessCertificate0196 freshnessCertificate0197
+    freshnessCertificate0199 freshnessCertificate0200 freshnessCertificate0201
+    freshnessCertificate0203 freshnessCertificate0204 freshnessCertificate0205
+    freshnessCertificate0206 freshnessCertificate0208 freshnessCertificate0209
+    freshnessCertificate0210
   have freshnessCertificate0212 :
     a ∉
       (((synCins2k (synCins2k (synCins3k (synCsik (synCssetk)))))).fv) ∪
@@ -1593,6 +1611,15 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins3k];
       exact freshnessCertificate0236)
+  clear freshnessCertificate0178 freshnessCertificate0185 freshnessCertificate0191
+    freshnessCertificate0198 freshnessCertificate0211 freshnessCertificate0212
+    freshnessCertificate0213 freshnessCertificate0216 freshnessCertificate0217
+    freshnessCertificate0219 freshnessCertificate0220 freshnessCertificate0221
+    freshnessCertificate0222 freshnessCertificate0223 freshnessCertificate0224
+    freshnessCertificate0226 freshnessCertificate0227 freshnessCertificate0228
+    freshnessCertificate0229 freshnessCertificate0230 freshnessCertificate0232
+    freshnessCertificate0233 freshnessCertificate0234 freshnessCertificate0235
+    freshnessCertificate0236
   have freshnessCertificate0238 : a ∉ ((syntaxClass0018).fv) ∪ ((syntaxClass0019).fv) :=
     (by
       with_reducible
@@ -1684,6 +1711,15 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins3k];
       exact freshnessCertificate0255)
+  clear freshnessCertificate0202 freshnessCertificate0207 freshnessCertificate0214
+    freshnessCertificate0215 freshnessCertificate0218 freshnessCertificate0231
+    freshnessCertificate0237 freshnessCertificate0238 freshnessCertificate0239
+    freshnessCertificate0240 freshnessCertificate0241 freshnessCertificate0242
+    freshnessCertificate0243 freshnessCertificate0244 freshnessCertificate0245
+    freshnessCertificate0246 freshnessCertificate0247 freshnessCertificate0248
+    freshnessCertificate0249 freshnessCertificate0250 freshnessCertificate0251
+    freshnessCertificate0252 freshnessCertificate0253 freshnessCertificate0254
+    freshnessCertificate0255
   have freshnessCertificate0257 :
     a ∉ (((synCins2k (synCssetk))).fv) ∪ ((syntaxClass0028).fv) :=
     (by
@@ -1804,6 +1840,12 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
           · exact Nominal.RecanonTransportDev.TRecanonWff.classMem_objMem _ _
           · exact Nominal.RecanonTransportDev.TRecanonWff.same _)
       p0023
+  clear fresh_t_ne_a freshnessCertificate0166 freshnessCertificate0170 p0007
+    freshnessCertificate0177 freshnessCertificate0179 freshnessCertificate0256
+    freshnessCertificate0257 freshnessCertificate0258 freshnessCertificate0259
+    freshnessCertificate0260 p0008 p0009 p0010 p0011 p0012 p0015 p0016 freshnessCertificate0261
+    freshnessCertificate0263 freshnessCertificate0265 freshnessCertificate0266
+    freshnessCertificate0267 freshnessCertificate0268 p0023
   have p0024 :=
     @gBitri syntaxFormula0041
       (.classMem (synCopk (synCsn (.cv a)) (.cv x)) (synCssetk)) (.objMem a x) p0021
@@ -1966,6 +2008,13 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csik];
       exact freshnessCertificate0296)
+  clear fresh_x_ne_n fresh_x_ne_a fresh_x_ne_t freshnessCertificate0122 freshnessCertificate0262
+    p0021 freshnessCertificate0269 p0028 freshnessCertificate0275 freshnessCertificate0276
+    freshnessCertificate0277 freshnessCertificate0281 freshnessCertificate0282
+    freshnessCertificate0283 freshnessCertificate0284 freshnessCertificate0285
+    freshnessCertificate0287 freshnessCertificate0288 freshnessCertificate0289
+    freshnessCertificate0290 freshnessCertificate0291 freshnessCertificate0293
+    freshnessCertificate0294 freshnessCertificate0295 freshnessCertificate0296
   have freshnessCertificate0298 : x ∉ (syntaxClass0005).fv :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csik];
@@ -2020,51 +2069,6 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cins3k];
       exact freshnessCertificate0305)
-  clear freshnessCertificate0087 freshnessCertificate0122 freshnessCertificate0147
-    freshnessCertificate0155 freshnessCertificate0156 freshnessCertificate0157
-    freshnessCertificate0158 freshnessCertificate0160 freshnessCertificate0162
-    freshnessCertificate0163 freshnessCertificate0164 freshnessCertificate0165
-    freshnessCertificate0166 freshnessCertificate0169 freshnessCertificate0170 p0006 p0007
-    freshnessCertificate0174 freshnessCertificate0175 freshnessCertificate0176
-    freshnessCertificate0177 freshnessCertificate0178 freshnessCertificate0179
-    freshnessCertificate0180 freshnessCertificate0181 freshnessCertificate0182
-    freshnessCertificate0183 freshnessCertificate0184 freshnessCertificate0185
-    freshnessCertificate0186 freshnessCertificate0187 freshnessCertificate0188
-    freshnessCertificate0190 freshnessCertificate0191 freshnessCertificate0192
-    freshnessCertificate0193 freshnessCertificate0194 freshnessCertificate0195
-    freshnessCertificate0196 freshnessCertificate0197 freshnessCertificate0198
-    freshnessCertificate0199 freshnessCertificate0200 freshnessCertificate0201
-    freshnessCertificate0202 freshnessCertificate0203 freshnessCertificate0204
-    freshnessCertificate0205 freshnessCertificate0206 freshnessCertificate0207
-    freshnessCertificate0208 freshnessCertificate0209 freshnessCertificate0210
-    freshnessCertificate0211 freshnessCertificate0212 freshnessCertificate0213
-    freshnessCertificate0214 freshnessCertificate0215 freshnessCertificate0216
-    freshnessCertificate0217 freshnessCertificate0218 freshnessCertificate0219
-    freshnessCertificate0220 freshnessCertificate0221 freshnessCertificate0222
-    freshnessCertificate0223 freshnessCertificate0224 freshnessCertificate0226
-    freshnessCertificate0227 freshnessCertificate0228 freshnessCertificate0229
-    freshnessCertificate0230 freshnessCertificate0231 freshnessCertificate0232
-    freshnessCertificate0233 freshnessCertificate0234 freshnessCertificate0235
-    freshnessCertificate0236 freshnessCertificate0237 freshnessCertificate0238
-    freshnessCertificate0239 freshnessCertificate0240 freshnessCertificate0241
-    freshnessCertificate0242 freshnessCertificate0243 freshnessCertificate0244
-    freshnessCertificate0245 freshnessCertificate0246 freshnessCertificate0247
-    freshnessCertificate0248 freshnessCertificate0249 freshnessCertificate0250
-    freshnessCertificate0251 freshnessCertificate0252 freshnessCertificate0253
-    freshnessCertificate0254 freshnessCertificate0255 freshnessCertificate0256
-    freshnessCertificate0257 freshnessCertificate0258 freshnessCertificate0259
-    freshnessCertificate0260 p0008 p0009 p0010 p0011 p0012 p0015 p0016 freshnessCertificate0261
-    freshnessCertificate0262 freshnessCertificate0263 freshnessCertificate0265
-    freshnessCertificate0266 freshnessCertificate0267 freshnessCertificate0268 p0021 p0023
-    freshnessCertificate0269 p0028 freshnessCertificate0275 freshnessCertificate0276
-    freshnessCertificate0277 freshnessCertificate0281 freshnessCertificate0282
-    freshnessCertificate0283 freshnessCertificate0284 freshnessCertificate0285
-    freshnessCertificate0287 freshnessCertificate0288 freshnessCertificate0289
-    freshnessCertificate0290 freshnessCertificate0291 freshnessCertificate0293
-    freshnessCertificate0294 freshnessCertificate0295 freshnessCertificate0296
-    freshnessCertificate0297 freshnessCertificate0298 freshnessCertificate0300
-    freshnessCertificate0301 freshnessCertificate0302 freshnessCertificate0304
-    freshnessCertificate0305 freshnessCertificate0306 freshnessCertificate0307
   have freshnessCertificate0310 :
     x ∉ ((synCins2k (synCins3k (synCsik (synCsik (synCsik (synCssetk))))))).fv :=
     (by
@@ -2157,6 +2161,15 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
       with_reducible
         exact
           (not_mem_support_union _ _ _ freshnessCertificate0326 freshnessCertificate0316))
+  clear freshnessCertificate0286 freshnessCertificate0297 freshnessCertificate0298
+    freshnessCertificate0299 freshnessCertificate0300 freshnessCertificate0301
+    freshnessCertificate0302 freshnessCertificate0304 freshnessCertificate0305
+    freshnessCertificate0306 freshnessCertificate0307 freshnessCertificate0309
+    freshnessCertificate0310 freshnessCertificate0311 freshnessCertificate0312
+    freshnessCertificate0313 freshnessCertificate0317 freshnessCertificate0318
+    freshnessCertificate0320 freshnessCertificate0321 freshnessCertificate0322
+    freshnessCertificate0323 freshnessCertificate0324 freshnessCertificate0325
+    freshnessCertificate0326
   have freshnessCertificate0328 : x ∉ (syntaxClass0015).fv :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
@@ -2258,6 +2271,15 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cimak];
       exact freshnessCertificate0348)
+  clear freshnessCertificate0279 freshnessCertificate0303 freshnessCertificate0308
+    freshnessCertificate0319 freshnessCertificate0327 freshnessCertificate0328
+    freshnessCertificate0329 freshnessCertificate0330 freshnessCertificate0331
+    freshnessCertificate0332 freshnessCertificate0333 freshnessCertificate0334
+    freshnessCertificate0335 freshnessCertificate0336 freshnessCertificate0337
+    freshnessCertificate0338 freshnessCertificate0339 freshnessCertificate0341
+    freshnessCertificate0342 freshnessCertificate0343 freshnessCertificate0344
+    freshnessCertificate0345 freshnessCertificate0346 freshnessCertificate0347
+    freshnessCertificate0348
   have freshnessCertificate0350 : x ∉ (syntaxClass0024).fv :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_ccompl];
@@ -2354,6 +2376,13 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
   have freshnessCertificate0364 :
     t ∉ ((Wff.classMem syntaxClass0049 syntaxClass0026)).fv :=
     (by rw [NFChoice.Compiler.CoreFVSimp.fv_wff_classMem]; exact freshnessCertificate0363)
+  clear freshnessCertificate0161 freshnessCertificate0168 freshnessCertificate0270 p0027 p0029
+    freshnessCertificate0278 freshnessCertificate0316 freshnessCertificate0340
+    freshnessCertificate0349 freshnessCertificate0350 freshnessCertificate0351
+    freshnessCertificate0352 freshnessCertificate0353 freshnessCertificate0355
+    freshnessCertificate0356 p0030 p0031 p0032 p0033 p0036 freshnessCertificate0357
+    freshnessCertificate0358 freshnessCertificate0359 freshnessCertificate0361
+    freshnessCertificate0363
   have p0038 :=
     @gCeqsexv syntaxFormula0042 syntaxFormula0050 t
       (synCsn (synCsn (synCsn (synCsn (.cv x))))) freshnessCertificate0360
@@ -2503,6 +2532,14 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
       with_reducible
         exact
           (not_mem_support_union _ _ _ freshnessCertificate0388 freshnessCertificate0381))
+  clear fresh_b_ne_n fresh_b_ne_a fresh_b_ne_t p0037 freshnessCertificate0364
+    freshnessCertificate0365 p0042 freshnessCertificate0366 freshnessCertificate0367
+    freshnessCertificate0368 freshnessCertificate0369 freshnessCertificate0370
+    freshnessCertificate0372 freshnessCertificate0374 freshnessCertificate0375
+    freshnessCertificate0376 freshnessCertificate0377 freshnessCertificate0378
+    freshnessCertificate0381 freshnessCertificate0382 freshnessCertificate0383
+    freshnessCertificate0384 freshnessCertificate0385 freshnessCertificate0386
+    freshnessCertificate0388
   have freshnessCertificate0390 :
     b ∉ ((synCin (synCins3k (synCssetk)) (synCins2k (synCssetk)))).fv :=
     (by
@@ -2651,6 +2688,15 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cpw1];
       exact freshnessCertificate0419)
+  clear freshnessCertificate0389 freshnessCertificate0390 freshnessCertificate0391
+    freshnessCertificate0392 freshnessCertificate0394 freshnessCertificate0395
+    freshnessCertificate0396 freshnessCertificate0397 freshnessCertificate0398
+    freshnessCertificate0399 freshnessCertificate0401 freshnessCertificate0402
+    freshnessCertificate0403 freshnessCertificate0405 freshnessCertificate0406
+    freshnessCertificate0407 freshnessCertificate0408 freshnessCertificate0410
+    freshnessCertificate0411 freshnessCertificate0412 freshnessCertificate0413
+    freshnessCertificate0414 freshnessCertificate0416 freshnessCertificate0418
+    freshnessCertificate0419
   have freshnessCertificate0421 : b ∉ ((syntaxClass0009).fv) ∪ ((syntaxClass0010).fv) :=
     (by
       with_reducible
@@ -2744,6 +2790,15 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
       with_reducible
         exact
           (not_mem_support_union _ _ _ freshnessCertificate0433 freshnessCertificate0439))
+  clear freshnessCertificate0380 freshnessCertificate0387 freshnessCertificate0393
+    freshnessCertificate0400 freshnessCertificate0415 freshnessCertificate0417
+    freshnessCertificate0421 freshnessCertificate0422 freshnessCertificate0423
+    freshnessCertificate0424 freshnessCertificate0425 freshnessCertificate0426
+    freshnessCertificate0427 freshnessCertificate0428 freshnessCertificate0429
+    freshnessCertificate0430 freshnessCertificate0431 freshnessCertificate0432
+    freshnessCertificate0433 freshnessCertificate0434 freshnessCertificate0435
+    freshnessCertificate0436 freshnessCertificate0437 freshnessCertificate0438
+    freshnessCertificate0439
   have freshnessCertificate0441 : b ∉ (syntaxClass0020).fv :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
@@ -2827,6 +2882,13 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
   have p0048 :=
     @gBitr4i syntaxFormula0057 (synWex t syntaxFormula0056) syntaxFormula0059 p0046
       p0047
+  clear p0043 freshnessCertificate0379 freshnessCertificate0404 freshnessCertificate0409
+    freshnessCertificate0420 freshnessCertificate0440 freshnessCertificate0441
+    freshnessCertificate0442 freshnessCertificate0443 freshnessCertificate0444
+    freshnessCertificate0445 freshnessCertificate0446 freshnessCertificate0447
+    freshnessCertificate0448 freshnessCertificate0449 freshnessCertificate0450
+    freshnessCertificate0451 freshnessCertificate0452 freshnessCertificate0453
+    freshnessCertificate0454 freshnessCertificate0455 p0044 p0045 p0046 p0047
   have p0049 :=
     @gN3bitri syntaxFormula0050 syntaxFormula0053 syntaxFormula0057 syntaxFormula0059
       p0040 p0041 p0048
@@ -2891,60 +2953,6 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     @gCeqsexv syntaxFormula0052 syntaxFormula0061 t
       (synCsn (synCsn (synCsn (synCsn (synCsn (.cv b))))))
       freshnessCertificate0461 freshnessCertificate0465 p0050 p0052
-  clear freshnessCertificate0159 freshnessCertificate0161 freshnessCertificate0168
-    freshnessCertificate0270 p0027 p0029 freshnessCertificate0278 freshnessCertificate0279
-    freshnessCertificate0286 freshnessCertificate0299 freshnessCertificate0303
-    freshnessCertificate0308 freshnessCertificate0309 freshnessCertificate0310
-    freshnessCertificate0311 freshnessCertificate0312 freshnessCertificate0313
-    freshnessCertificate0316 freshnessCertificate0317 freshnessCertificate0318
-    freshnessCertificate0319 freshnessCertificate0320 freshnessCertificate0321
-    freshnessCertificate0322 freshnessCertificate0323 freshnessCertificate0324
-    freshnessCertificate0325 freshnessCertificate0326 freshnessCertificate0327
-    freshnessCertificate0328 freshnessCertificate0329 freshnessCertificate0330
-    freshnessCertificate0331 freshnessCertificate0332 freshnessCertificate0333
-    freshnessCertificate0334 freshnessCertificate0335 freshnessCertificate0336
-    freshnessCertificate0337 freshnessCertificate0338 freshnessCertificate0339
-    freshnessCertificate0340 freshnessCertificate0341 freshnessCertificate0342
-    freshnessCertificate0343 freshnessCertificate0344 freshnessCertificate0345
-    freshnessCertificate0346 freshnessCertificate0347 freshnessCertificate0348
-    freshnessCertificate0349 freshnessCertificate0350 freshnessCertificate0351
-    freshnessCertificate0352 freshnessCertificate0353 freshnessCertificate0355
-    freshnessCertificate0356 p0030 p0031 p0032 p0033 p0036 p0037 freshnessCertificate0357
-    freshnessCertificate0358 freshnessCertificate0359 freshnessCertificate0361
-    freshnessCertificate0362 freshnessCertificate0363 freshnessCertificate0364 p0040 p0041
-    freshnessCertificate0365 p0042 p0043 freshnessCertificate0366 freshnessCertificate0367
-    freshnessCertificate0368 freshnessCertificate0369 freshnessCertificate0370
-    freshnessCertificate0372 freshnessCertificate0374 freshnessCertificate0375
-    freshnessCertificate0376 freshnessCertificate0377 freshnessCertificate0378
-    freshnessCertificate0379 freshnessCertificate0380 freshnessCertificate0381
-    freshnessCertificate0382 freshnessCertificate0383 freshnessCertificate0384
-    freshnessCertificate0385 freshnessCertificate0386 freshnessCertificate0387
-    freshnessCertificate0388 freshnessCertificate0389 freshnessCertificate0390
-    freshnessCertificate0391 freshnessCertificate0392 freshnessCertificate0393
-    freshnessCertificate0394 freshnessCertificate0395 freshnessCertificate0396
-    freshnessCertificate0397 freshnessCertificate0398 freshnessCertificate0399
-    freshnessCertificate0400 freshnessCertificate0401 freshnessCertificate0402
-    freshnessCertificate0403 freshnessCertificate0404 freshnessCertificate0405
-    freshnessCertificate0406 freshnessCertificate0407 freshnessCertificate0408
-    freshnessCertificate0409 freshnessCertificate0410 freshnessCertificate0411
-    freshnessCertificate0412 freshnessCertificate0413 freshnessCertificate0414
-    freshnessCertificate0415 freshnessCertificate0416 freshnessCertificate0417
-    freshnessCertificate0418 freshnessCertificate0419 freshnessCertificate0420
-    freshnessCertificate0421 freshnessCertificate0422 freshnessCertificate0423
-    freshnessCertificate0424 freshnessCertificate0425 freshnessCertificate0426
-    freshnessCertificate0427 freshnessCertificate0428 freshnessCertificate0429
-    freshnessCertificate0430 freshnessCertificate0431 freshnessCertificate0432
-    freshnessCertificate0433 freshnessCertificate0434 freshnessCertificate0435
-    freshnessCertificate0436 freshnessCertificate0437 freshnessCertificate0438
-    freshnessCertificate0439 freshnessCertificate0440 freshnessCertificate0441
-    freshnessCertificate0442 freshnessCertificate0443 freshnessCertificate0444
-    freshnessCertificate0445 freshnessCertificate0446 freshnessCertificate0447
-    freshnessCertificate0448 freshnessCertificate0449 freshnessCertificate0450
-    freshnessCertificate0451 freshnessCertificate0452 freshnessCertificate0453
-    freshnessCertificate0454 freshnessCertificate0455 p0044 p0045 p0046 p0047 p0048 p0051 p0052
-    freshnessCertificate0456 freshnessCertificate0458 freshnessCertificate0459
-    freshnessCertificate0460 freshnessCertificate0461 freshnessCertificate0462
-    freshnessCertificate0464 freshnessCertificate0465
   have p0054 := @gElin syntaxClass0060 syntaxClass0020 syntaxClass0024
   have p0055 := @gElin syntaxClass0060 syntaxClass0018 syntaxClass0019
   have p0056 := @gSnex (synCsn (synCsn (.cv b)))
@@ -3008,6 +3016,12 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
       with_reducible
         exact
           (not_mem_support_union _ _ _ freshnessCertificate0470 freshnessCertificate0471))
+  clear fresh_c_ne_n fresh_t_ne_b fresh_c_ne_t fresh_c_ne_b freshnessCertificate0099
+    freshnessCertificate0159 freshnessCertificate0167 freshnessCertificate0362 p0040 p0041 p0048
+    p0051 p0052 freshnessCertificate0456 freshnessCertificate0457 freshnessCertificate0458
+    freshnessCertificate0459 freshnessCertificate0460 freshnessCertificate0461
+    freshnessCertificate0462 freshnessCertificate0464 freshnessCertificate0465
+    freshnessCertificate0466 p0062 freshnessCertificate0470
   have freshnessCertificate0473 : c ∉ ((synCopk (synCsn (.cv b)) (.cv n))).fv :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
@@ -3143,6 +3157,15 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_csik];
       exact freshnessCertificate0497)
+  clear freshnessCertificate0468 freshnessCertificate0472 freshnessCertificate0473
+    freshnessCertificate0474 freshnessCertificate0476 freshnessCertificate0477
+    freshnessCertificate0478 freshnessCertificate0479 freshnessCertificate0480
+    freshnessCertificate0481 freshnessCertificate0482 freshnessCertificate0484
+    freshnessCertificate0485 freshnessCertificate0486 freshnessCertificate0487
+    freshnessCertificate0488 freshnessCertificate0490 freshnessCertificate0491
+    freshnessCertificate0492 freshnessCertificate0493 freshnessCertificate0494
+    freshnessCertificate0495 freshnessCertificate0497 freshnessCertificate0498
+    freshnessCertificate0499
   have freshnessCertificate0502 :
     c ∉ ((synCsik (synCsik (synCsik (synCssetk))))).fv :=
     (by
@@ -3251,6 +3274,15 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cin];
       exact freshnessCertificate0522)
+  clear freshnessCertificate0483 freshnessCertificate0489 freshnessCertificate0496
+    freshnessCertificate0500 freshnessCertificate0501 freshnessCertificate0502
+    freshnessCertificate0503 freshnessCertificate0504 freshnessCertificate0505
+    freshnessCertificate0506 freshnessCertificate0507 freshnessCertificate0508
+    freshnessCertificate0509 freshnessCertificate0510 freshnessCertificate0511
+    freshnessCertificate0512 freshnessCertificate0514 freshnessCertificate0515
+    freshnessCertificate0516 freshnessCertificate0517 freshnessCertificate0518
+    freshnessCertificate0519 freshnessCertificate0520 freshnessCertificate0521
+    freshnessCertificate0522
   have freshnessCertificate0524 :
     c ∉
       ((syntaxClass0014).fv) ∪
@@ -3341,6 +3373,12 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
   have p0073 :=
     @gCeqsexv syntaxFormula0062 syntaxFormula0070 t (synCsn (synCsn (synCsn (.cv c))))
       freshnessCertificate0531 freshnessCertificate0535 p0070 p0072
+  clear fresh_t_ne_c freshnessCertificate0135 freshnessCertificate0467 p0063
+    freshnessCertificate0475 freshnessCertificate0513 freshnessCertificate0523
+    freshnessCertificate0524 freshnessCertificate0525 freshnessCertificate0526
+    freshnessCertificate0527 p0064 p0065 p0066 p0067 p0068 p0071 p0072 freshnessCertificate0528
+    freshnessCertificate0529 freshnessCertificate0530 freshnessCertificate0531
+    freshnessCertificate0532 freshnessCertificate0534 freshnessCertificate0535
   have p0074 :=
     @gOpkex (synCsn (synCsn (synCsn (.cv c)))) (synCopk (synCsn (.cv b)) (.cv n))
   have p0075 :=
@@ -3441,6 +3479,12 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
   have p0084 :=
     @gN3bitri syntaxFormula0070 syntaxFormula0073 syntaxFormula0077 syntaxFormula0079
       p0075 p0076 p0083
+  clear fresh_a_ne_b freshnessCertificate0123 freshnessCertificate0171 freshnessCertificate0225
+    p0075 p0076 p0077 p0078 freshnessCertificate0536 freshnessCertificate0537
+    freshnessCertificate0538 freshnessCertificate0539 freshnessCertificate0541
+    freshnessCertificate0542 freshnessCertificate0543 freshnessCertificate0544
+    freshnessCertificate0545 freshnessCertificate0546 freshnessCertificate0547
+    freshnessCertificate0548 freshnessCertificate0549 p0079 p0080 p0081 p0082 p0083
   have p0085 := @gSnex (synCsn (synCsn (synCsn (synCsn (.cv a)))))
   have p0086 :=
     @gOpkeq1 (.cv t) (synCsn (synCsn (synCsn (synCsn (synCsn (.cv a))))))
@@ -3588,6 +3632,10 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
       (.neg (synWne (synCin (.cv a) (.cv c)) (synC0)))
       (.classMem (synCopk (.cv a) (.cv c)) syntaxClass0002)
       (.classEq (synCin (.cv a) (.cv c)) (synC0)) p0112 p0114 p0116
+  clear freshnessCertificate0133 freshnessCertificate0264 freshnessCertificate0533 p0086 p0087
+    freshnessCertificate0550 freshnessCertificate0551 freshnessCertificate0552
+    freshnessCertificate0554 freshnessCertificate0555 p0090 p0091 p0092 p0093 p0094 p0095 p0096
+    p0098 p0100 p0101 p0102 p0111 p0112 p0113 p0114 p0115 p0116
   have p0118 :=
     @gN3bitri syntaxFormula0085
       (.classMem (synCopk (synCsn (.cv a)) (synCsn (.cv c))) syntaxClass0003)
@@ -3695,50 +3743,16 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
       with_reducible
         exact
           (not_mem_support_union _ _ _ freshnessCertificate0271 freshnessCertificate0571))
+  clear fresh_x_ne_b fresh_x_ne_c freshnessCertificate0271 freshnessCertificate0273 p0105 p0108
+    p0109 p0110 p0117 p0118 p0122 freshnessCertificate0556 freshnessCertificate0557
+    freshnessCertificate0558 freshnessCertificate0559 freshnessCertificate0561
+    freshnessCertificate0562 freshnessCertificate0563 freshnessCertificate0565
+    freshnessCertificate0566 freshnessCertificate0567 freshnessCertificate0568
+    freshnessCertificate0569 freshnessCertificate0570 freshnessCertificate0571
   have freshnessCertificate0573 : x ∉ (syntaxClass0090).fv :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
       exact freshnessCertificate0572)
-  clear freshnessCertificate0099 freshnessCertificate0123 freshnessCertificate0133
-    freshnessCertificate0135 freshnessCertificate0167 freshnessCertificate0171
-    freshnessCertificate0225 freshnessCertificate0264 freshnessCertificate0271
-    freshnessCertificate0273 freshnessCertificate0457 freshnessCertificate0466
-    freshnessCertificate0467 freshnessCertificate0468 p0062 p0063 freshnessCertificate0470
-    freshnessCertificate0472 freshnessCertificate0473 freshnessCertificate0474
-    freshnessCertificate0475 freshnessCertificate0476 freshnessCertificate0477
-    freshnessCertificate0478 freshnessCertificate0479 freshnessCertificate0480
-    freshnessCertificate0481 freshnessCertificate0482 freshnessCertificate0483
-    freshnessCertificate0484 freshnessCertificate0485 freshnessCertificate0486
-    freshnessCertificate0487 freshnessCertificate0488 freshnessCertificate0489
-    freshnessCertificate0490 freshnessCertificate0491 freshnessCertificate0492
-    freshnessCertificate0493 freshnessCertificate0494 freshnessCertificate0495
-    freshnessCertificate0496 freshnessCertificate0497 freshnessCertificate0498
-    freshnessCertificate0499 freshnessCertificate0500 freshnessCertificate0501
-    freshnessCertificate0502 freshnessCertificate0503 freshnessCertificate0504
-    freshnessCertificate0505 freshnessCertificate0506 freshnessCertificate0507
-    freshnessCertificate0508 freshnessCertificate0509 freshnessCertificate0510
-    freshnessCertificate0511 freshnessCertificate0512 freshnessCertificate0513
-    freshnessCertificate0514 freshnessCertificate0515 freshnessCertificate0516
-    freshnessCertificate0517 freshnessCertificate0518 freshnessCertificate0519
-    freshnessCertificate0520 freshnessCertificate0521 freshnessCertificate0522
-    freshnessCertificate0523 freshnessCertificate0524 freshnessCertificate0525
-    freshnessCertificate0526 freshnessCertificate0527 p0064 p0065 p0066 p0067 p0068 p0071 p0072
-    freshnessCertificate0528 freshnessCertificate0529 freshnessCertificate0530
-    freshnessCertificate0531 freshnessCertificate0532 freshnessCertificate0533
-    freshnessCertificate0534 freshnessCertificate0535 p0075 p0076 p0077 p0078
-    freshnessCertificate0536 freshnessCertificate0537 freshnessCertificate0538
-    freshnessCertificate0539 freshnessCertificate0541 freshnessCertificate0542
-    freshnessCertificate0543 freshnessCertificate0544 freshnessCertificate0545
-    freshnessCertificate0546 freshnessCertificate0547 freshnessCertificate0548
-    freshnessCertificate0549 p0079 p0080 p0081 p0082 p0083 p0086 p0087 freshnessCertificate0550
-    freshnessCertificate0551 freshnessCertificate0552 freshnessCertificate0554
-    freshnessCertificate0555 p0090 p0091 p0092 p0093 p0094 p0095 p0096 p0098 p0100 p0101 p0102 p0105
-    p0108 p0109 p0110 p0111 p0112 p0113 p0114 p0115 p0116 p0117 p0118 p0122 freshnessCertificate0556
-    freshnessCertificate0557 freshnessCertificate0558 freshnessCertificate0559
-    freshnessCertificate0561 freshnessCertificate0562 freshnessCertificate0563
-    freshnessCertificate0565 freshnessCertificate0566 freshnessCertificate0567
-    freshnessCertificate0568 freshnessCertificate0569 freshnessCertificate0570
-    freshnessCertificate0571 freshnessCertificate0572
   have freshnessCertificate0574 : x ∉ ((syntaxClass0090).fv) ∪ ((syntaxClass0009).fv) :=
     (by
       with_reducible
@@ -3803,6 +3817,12 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
   have p0133 :=
     @gCeqsexv syntaxFormula0091 syntaxFormula0099 t syntaxClass0088
       freshnessCertificate0579 freshnessCertificate0583 p0130 p0132
+  clear freshnessCertificate0121 freshnessCertificate0314 freshnessCertificate0360
+    freshnessCertificate0553 p0123 freshnessCertificate0572 freshnessCertificate0573
+    freshnessCertificate0574 freshnessCertificate0575 p0124 p0125 p0126 p0127 p0128 p0130 p0131
+    p0132 freshnessCertificate0576 freshnessCertificate0577 freshnessCertificate0578
+    freshnessCertificate0579 freshnessCertificate0580 freshnessCertificate0581
+    freshnessCertificate0582 freshnessCertificate0583
   have p0134 :=
     @gElsymdif syntaxClass0098
       (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0008
@@ -3935,6 +3955,8 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
   have p0162 :=
     @gOpksnelsik (synCsn (synCsn (.cv x))) (synCsn (.cv c)) (synCsik (synCssetk))
       p0138 p0097
+  clear p0014 p0060 p0070 p0074 p0085 p0097 p0106 p0107 p0135 p0136 p0137 p0139 p0142 p0144 p0146
+    p0147 p0148 p0149 p0150 p0152 p0153 p0154 p0155 p0156 p0157
   have p0163 := @gOpksnelsik (synCsn (.cv x)) (.cv c) (synCssetk) p0140 p0099
   have p0164 := @gElssetk (.cv x) (.cv c) p0002 p0099
   have p0165_e01_recanon :
@@ -4034,6 +4056,8 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     @gNotbii syntaxFormula0106
       (synWex x (.neg (synWb (.objMem x b) (.classMem (.cv x) (synCun (.cv a) (.cv c))))))
       p0176
+  clear p0099 p0121 p0129 p0133 p0134 p0145 p0158 p0159 p0160 p0161 p0162 p0163 p0164 p0165 p0166
+    p0167 p0168 p0169 p0170 p0171 p0172 p0173 p0174 p0175 p0176
   have p0178 := @gElcompl syntaxClass0080 syntaxClass0011 p0120
   have freshnessCertificate0584 : x ∉ (((Class.cv a)).fv) ∪ (((Class.cv c)).fv) :=
     (by
@@ -4124,6 +4148,9 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     @gN3bitri syntaxFormula0110 syntaxFormula0066 syntaxFormula0068
       (synWex c (synWex a (synWa (synWa (.objMem a n) (.objMem c n)) syntaxFormula0109)))
       p0061 p0069 p0189
+  clear p0061 p0069 p0073 p0084 p0088 p0089 p0103 p0104 p0119 p0120 freshnessCertificate0560
+    freshnessCertificate0564 p0177 p0178 freshnessCertificate0584 freshnessCertificate0585 p0179
+    p0180 p0181 p0182 p0183 p0184 p0185 p0186 p0187 p0188 p0189
   have p0191 :=
     @gEladdc (.cv b) (.cv n) (.cv n) a c freshnessCertificate0540
       freshnessCertificate0469 freshnessCertificate0172
@@ -4272,6 +4299,9 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
       (.classMem (synCopk (synCsn (synCsn (.cv x))) (synCsn (.cv b)))
         (synCsik (synCcompl (synCssetk))))
       (.classMem (.cv x) (synCcompl (.cv b))) p0200 p0201 p0208
+  clear fresh_a_ne_c p0057 p0059 freshnessCertificate0469 freshnessCertificate0471
+    freshnessCertificate0540 p0138 p0140 p0143 p0151 p0190 p0191 p0192 p0193 p0194 p0195 p0200
+    p0201 p0202 p0203 p0204 p0205 p0206 p0207 p0208
   have p0210 :=
     @gN3bitri syntaxFormula0113
       (.classMem (synCopk (synCsn (synCsn (synCsn (.cv b))))
@@ -4393,6 +4423,12 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
       with_reducible
         exact
           (not_mem_support_union _ _ _ freshnessCertificate0597 freshnessCertificate0602))
+  clear fresh_y_ne_x fresh_y_ne_n fresh_y_ne_a fresh_y_ne_t fresh_y_ne_b freshnessCertificate0126
+    p0055 p0196 p0197 p0198 p0209 p0210 p0211 p0215 freshnessCertificate0588
+    freshnessCertificate0589 freshnessCertificate0590 freshnessCertificate0591
+    freshnessCertificate0593 freshnessCertificate0595 freshnessCertificate0596
+    freshnessCertificate0597 freshnessCertificate0599 freshnessCertificate0600
+    freshnessCertificate0601 freshnessCertificate0602
   have freshnessCertificate0604 : y ∉ (syntaxClass0049).fv :=
     (by
       with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_copk];
@@ -4502,6 +4538,15 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
       with_reducible
         exact
           (not_mem_support_union _ _ _ freshnessCertificate0608 freshnessCertificate0625))
+  clear freshnessCertificate0586 freshnessCertificate0592 freshnessCertificate0603
+    freshnessCertificate0604 freshnessCertificate0605 freshnessCertificate0606
+    freshnessCertificate0607 freshnessCertificate0608 freshnessCertificate0609
+    freshnessCertificate0610 freshnessCertificate0611 freshnessCertificate0612
+    freshnessCertificate0613 freshnessCertificate0614 freshnessCertificate0615
+    freshnessCertificate0616 freshnessCertificate0617 freshnessCertificate0618
+    freshnessCertificate0619 freshnessCertificate0620 freshnessCertificate0621
+    freshnessCertificate0622 freshnessCertificate0623 freshnessCertificate0624
+    freshnessCertificate0625
   have freshnessCertificate0627 :
     y ∉ ((Wff.classMem syntaxClass0118 syntaxClass0022)).fv :=
     (by rw [NFChoice.Compiler.CoreFVSimp.fv_wff_classMem]; exact freshnessCertificate0626)
@@ -4586,43 +4631,17 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
   have p0226 :=
     @gCeqsexv syntaxFormula0119 syntaxFormula0127 t syntaxClass0116
       freshnessCertificate0636 freshnessCertificate0640 p0223 p0225
-  have p0227 :=
-    @gElsymdif syntaxClass0126
-      (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0021
-  have p0228 := @gSnex (synCsn (synCsn (synCsn (synCsn (synCsn (.cv y))))))
-  clear freshnessCertificate0121 freshnessCertificate0126 freshnessCertificate0154 p0014
-    freshnessCertificate0314 freshnessCertificate0360 freshnessCertificate0463 p0055 p0057 p0059
-    p0060 p0061 freshnessCertificate0469 freshnessCertificate0471 p0069 p0070 p0073 p0074
-    freshnessCertificate0540 p0084 p0085 freshnessCertificate0553 p0088 p0089 p0097 p0099 p0103
-    p0104 p0106 p0107 p0119 p0120 p0121 p0123 freshnessCertificate0560 freshnessCertificate0564
-    freshnessCertificate0573 freshnessCertificate0574 freshnessCertificate0575 p0124 p0125 p0126
-    p0127 p0128 p0129 p0130 p0131 p0132 freshnessCertificate0576 freshnessCertificate0577
-    freshnessCertificate0578 freshnessCertificate0579 freshnessCertificate0580
-    freshnessCertificate0581 freshnessCertificate0582 freshnessCertificate0583 p0133 p0134 p0135
-    p0136 p0137 p0138 p0139 p0140 p0142 p0143 p0144 p0145 p0146 p0147 p0148 p0149 p0150 p0151 p0152
-    p0153 p0154 p0155 p0156 p0157 p0158 p0159 p0160 p0161 p0162 p0163 p0164 p0165 p0166 p0167 p0168
-    p0169 p0170 p0171 p0172 p0173 p0174 p0175 p0176 p0177 p0178 freshnessCertificate0584
-    freshnessCertificate0585 p0179 p0180 p0181 p0182 p0183 p0184 p0185 p0186 p0187 p0188 p0189 p0190
-    p0191 p0192 p0193 p0194 p0195 p0196 p0197 p0198 p0200 p0201 p0202 p0203 p0204 p0205 p0206 p0207
-    p0208 p0209 p0210 p0211 freshnessCertificate0586 p0215 p0216 freshnessCertificate0588
-    freshnessCertificate0589 freshnessCertificate0590 freshnessCertificate0591
-    freshnessCertificate0592 freshnessCertificate0593 freshnessCertificate0595
-    freshnessCertificate0596 freshnessCertificate0597 freshnessCertificate0599
-    freshnessCertificate0600 freshnessCertificate0601 freshnessCertificate0602
-    freshnessCertificate0603 freshnessCertificate0604 freshnessCertificate0605
-    freshnessCertificate0606 freshnessCertificate0607 freshnessCertificate0608
-    freshnessCertificate0609 freshnessCertificate0610 freshnessCertificate0611
-    freshnessCertificate0612 freshnessCertificate0613 freshnessCertificate0614
-    freshnessCertificate0615 freshnessCertificate0616 freshnessCertificate0617
-    freshnessCertificate0618 freshnessCertificate0619 freshnessCertificate0620
-    freshnessCertificate0621 freshnessCertificate0622 freshnessCertificate0623
-    freshnessCertificate0624 freshnessCertificate0625 freshnessCertificate0626
-    freshnessCertificate0627 p0217 p0218 p0219 p0220 p0221 p0223 p0224 p0225
-    freshnessCertificate0628 freshnessCertificate0629 freshnessCertificate0630
+  clear fresh_t_ne_y freshnessCertificate0154 freshnessCertificate0463 p0216
+    freshnessCertificate0626 freshnessCertificate0627 p0217 p0218 p0219 p0220 p0221 p0223 p0224
+    p0225 freshnessCertificate0628 freshnessCertificate0629 freshnessCertificate0630
     freshnessCertificate0631 freshnessCertificate0632 freshnessCertificate0633
     freshnessCertificate0634 freshnessCertificate0635 freshnessCertificate0636
     freshnessCertificate0637 freshnessCertificate0638 freshnessCertificate0639
     freshnessCertificate0640
+  have p0227 :=
+    @gElsymdif syntaxClass0126
+      (synCins2k (synCins2k (synCins3k (synCsik (synCssetk))))) syntaxClass0021
+  have p0228 := @gSnex (synCsn (synCsn (synCsn (synCsn (synCsn (.cv y))))))
   have p0229 :=
     @gOtkelins2k (synCsn (synCsn (synCsn (synCsn (synCsn (synCsn (.cv y)))))))
       (synCsn (synCsn (synCsn (synCsn (synCsn (.cv b)))))) syntaxClass0049
@@ -4741,6 +4760,8 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     @gOtkelins2k (synCsn (synCsn (synCsn (synCsn (synCsn (synCsn (.cv y)))))))
       (synCsn (synCsn (synCsn (synCsn (synCsn (.cv b)))))) syntaxClass0049
       (synCins3k (synCidk)) p0228 p0050 p0039
+  clear p0022 p0039 p0050 p0056 p0058 p0141 p0199 p0228 p0229 p0231 p0233 p0235 p0237 p0238 p0240
+    p0241 p0242 p0243 p0244 p0246 p0247 p0248 p0249 p0250 p0251
   have p0254 :=
     @gOtkelins3k (synCsn (synCsn (synCsn (synCsn (.cv y)))))
       (synCsn (synCsn (synCsn (synCsn (.cv x))))) (synCopk (synCsn (.cv a)) (.cv n))
@@ -4847,6 +4868,8 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
   have p0270 :=
     @gBibi12i syntaxFormula0128 (.objMem y a) syntaxFormula0136
       (.classMem (.cv y) (synCun (.cv b) (synCsn (.cv x)))) p0239 p0269
+  clear p0025 p0035 p0230 p0232 p0234 p0236 p0239 p0245 p0252 p0253 p0254 p0255 p0256 p0257 p0258
+    p0259 p0260 p0261 p0262 p0263 p0264 p0265 p0266 p0267 p0268 p0269
   have p0271 :=
     @gNotbii syntaxFormula0137
       (synWb (.objMem y a) (.classMem (.cv y) (synCun (.cv b) (synCsn (.cv x))))) p0270
@@ -4939,6 +4962,9 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
   have p0282 :=
     @gN3bitri syntaxFormula0058 syntaxFormula0061
       (synWa syntaxFormula0114 syntaxFormula0139) syntaxFormula0140 p0053 p0054 p0281
+  clear p0053 p0054 p0212 p0213 p0214 freshnessCertificate0587 freshnessCertificate0594
+    freshnessCertificate0598 p0222 p0226 p0227 p0270 p0271 p0272 p0273 p0274 p0275 p0276
+    freshnessCertificate0641 freshnessCertificate0642 p0277 p0278 p0279 p0280 p0281
   have p0283 := @gExbii syntaxFormula0058 syntaxFormula0140 b p0282
   have p0284 :=
     @gN3bitri syntaxFormula0047 syntaxFormula0050 syntaxFormula0059 syntaxFormula0141
@@ -4985,6 +5011,10 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     @gN3bitr4i syntaxFormula0142 syntaxFormula0143 syntaxFormula0144
       (.classMem (.cv a) (synCplc (synCplc (.cv n) (.cv n)) (synC1c))) p0286 p0287
       p0291
+  clear fresh_b_ne_x p0002 p0019 p0020 p0026 freshnessCertificate0272 freshnessCertificate0274
+    p0034 p0038 freshnessCertificate0371 freshnessCertificate0373 p0049 p0282 p0283 p0284 p0285
+    p0286 p0287 freshnessCertificate0643 freshnessCertificate0644 p0288 freshnessCertificate0645
+    freshnessCertificate0646 p0289 p0290 p0291
   have p0293 :=
     @gBibi12i syntaxFormula0041 (.objMem a x) syntaxFormula0144
       (.classMem (.cv a) (synCplc (synCplc (.cv n) (.cv n)) (synC1c))) p0024 p0292
@@ -5095,6 +5125,10 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
     @gRexbii syntaxFormula0147
       (.classEq (.cv x) (synCplc (synCplc (.cv n) (.cv n)) (synC1c))) n (synCnnc)
       p0303
+  clear p0004 p0005 freshnessCertificate0172 freshnessCertificate0173 freshnessCertificate0189
+    p0013 p0017 p0018 p0024 p0292 p0293 p0294 p0295 p0296 p0297 p0298 p0299
+    freshnessCertificate0647 freshnessCertificate0648 freshnessCertificate0649
+    freshnessCertificate0650 p0300 p0301 p0302 p0303
   have p0305 :=
     @gBitri syntaxFormula0148 (synWrex n (synCnnc) syntaxFormula0147) syntaxFormula0149
       p0003 p0304
@@ -5174,6 +5208,13 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
       exact freshnessCertificate0664)
   have p0308 :=
     @gEqabi syntaxFormula0151 x syntaxClass0150 freshnessCertificate0665 p0307
+  clear p0001 p0003 freshnessCertificate0280 freshnessCertificate0292 freshnessCertificate0315
+    freshnessCertificate0354 p0304 p0305 p0306 p0307 freshnessCertificate0651
+    freshnessCertificate0652 freshnessCertificate0653 freshnessCertificate0654
+    freshnessCertificate0655 freshnessCertificate0656 freshnessCertificate0657
+    freshnessCertificate0658 freshnessCertificate0659 freshnessCertificate0660
+    freshnessCertificate0661 freshnessCertificate0662 freshnessCertificate0663
+    freshnessCertificate0664 freshnessCertificate0665
   have p0309 :=
     @gEqtr4i (synCoddfin) (.cab x syntaxFormula0151) syntaxClass0150 p0000 p0308
   have p0310 := @gSsetkex
@@ -5221,6 +5262,8 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
   have p0344 := @gPw1ex (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))) p0343
   have p0345 :=
     @gPw1ex (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c)))))) p0344
+  clear p0000 p0308 p0312 p0313 p0314 p0317 p0318 p0319 p0320 p0322 p0323 p0324 p0325 p0326 p0329
+    p0330 p0331 p0333 p0334 p0335 p0336 p0338 p0339 p0340 p0344
   have p0346 :=
     @gPw1ex (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c)))))))
       p0345
@@ -5250,6 +5293,8 @@ noncomputable def gOddfinex : Nominal.NPrf (.classMem (synCoddfin) (synCvv)) :=
   have p0367 :=
     @gSymdifex (synCins2k (synCins2k (synCins3k (synCsik (synCssetk)))))
       syntaxClass0021 p0332 p0366
+  clear p0310 p0315 p0327 p0332 p0337 p0341 p0345 p0347 p0348 p0349 p0350 p0351 p0352 p0353 p0354
+    p0356 p0357 p0358 p0359 p0360 p0361 p0363 p0364 p0365 p0366
   have p0368 := @gImakex syntaxClass0022 syntaxClass0010 p0367 p0346
   have p0369 := @gComplex syntaxClass0023 p0368
   have p0370 := @gInex syntaxClass0020 syntaxClass0024 p0362 p0369
@@ -5322,13 +5367,13 @@ noncomputable def gN0ceven : Nominal.NPrf (.classMem (synC0c) (synCevenfin)) :=
         exact
           (show n ∉ ((synC0c)).fv from
             (by
-              rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_c0c];
+              with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_c0c];
               exact (show n ∉ (∅ : Finset Var) from (fun hmem => by cases hmem)))))
       (by
         exact
           (show n ∉ ((synCnnc)).fv from
             (by
-              rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cnnc];
+              with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_cnnc];
               exact (show n ∉ (∅ : Finset Var) from (fun hmem => by cases hmem)))))
       freeVariableCertificate0 p0005
   have p0007 :=
@@ -5362,7 +5407,7 @@ noncomputable def gN0ceven : Nominal.NPrf (.classMem (synC0c) (synCevenfin)) :=
       (synWne (.cv x) (synC0)) (synWne (synC0c) (synC0)) p0016 p0017
   have p0019 :=
     NFChoice.DirectNominalPrf.NominalAlphaWrappersRepaired.nominalDfEvenfin x n
-      (show n ≠ x from (by exact fresh_n_ne_x))
+      (show n ≠ x from fresh_n_ne_x)
   have freeVariableCertificate2 :
     x ∉
       ((synWa (synWrex n (synCnnc) (.classEq (synC0c) (synCplc (.cv n) (.cv n))))
@@ -5390,7 +5435,7 @@ noncomputable def gN0ceven : Nominal.NPrf (.classMem (synC0c) (synCevenfin)) :=
         exact
           (show x ∉ ((synC0c)).fv from
             (by
-              rw [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_c0c];
+              with_reducible rewrite [NFChoice.Compiler.CompactSyntaxFVExplicit.fv_syn_c0c];
               exact (show x ∉ (∅ : Finset Var) from (fun hmem => by cases hmem)))))
       freeVariableCertificate2 p0014 p0018 p0019
   have p0021 :=
@@ -5442,7 +5487,7 @@ noncomputable def gEvennn (A : Class) :
       (synWne (.cv x) (synC0)) (synWne A (synC0)) p0001 p0002
   have p0004 :=
     NFChoice.DirectNominalPrf.NominalAlphaWrappersRepaired.nominalDfEvenfin x n
-      (show n ≠ x from (by exact fresh_n_ne_x))
+      (show n ≠ x from fresh_n_ne_x)
   have freeVariableCertificate1 :
     x ∉
       ((synWa (synWrex n (synCnnc) (.classEq A (synCplc (.cv n) (.cv n))))
@@ -5465,7 +5510,7 @@ noncomputable def gEvennn (A : Class) :
       (synWa (synWrex n (synCnnc) (.classEq A (synCplc (.cv n) (.cv n))))
         (synWne A (synC0)))
       x A (synCevenfin) (synCevenfin)
-      (by exact (show x ∉ (A).fv from (by exact fresh_x_not_A))) freeVariableCertificate1
+      (by exact (show x ∉ (A).fv from fresh_x_not_A)) freeVariableCertificate1
       p0003 p0004
   have p0006 :=
     @gIbi (.classMem A (synCevenfin))

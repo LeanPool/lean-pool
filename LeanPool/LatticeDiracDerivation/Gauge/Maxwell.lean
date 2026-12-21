@@ -13,7 +13,7 @@ the permission granted by that license.
 
 module
 
-public import LeanPool.LatticeDiracDerivation.Foundation
+public import LeanPool.LatticeDiracDerivation.Core.Foundation
 
 /-! # Noncompact plaquette action, local variation and conditional Maxwell limit -/
 

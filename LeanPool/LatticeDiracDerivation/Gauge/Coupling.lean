@@ -13,6 +13,7 @@ the permission granted by that license.
 
 module
 
+public import LeanPool.LatticeDiracDerivation.NativeAction
 public import LeanPool.LatticeDiracDerivation.Gauge.Obstruction
 public import LeanPool.LatticeDiracDerivation.CubicalClifford
 

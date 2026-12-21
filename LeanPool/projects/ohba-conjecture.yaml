@@ -1,0 +1,74 @@
+slug: ohba-conjecture
+title: Ohba's theorem on list colouring
+summary: >-
+  Proves the Noel–Reed–Wu theorem that a finite graph on at most 2χ(G)+1 vertices
+  has list chromatic number χ(G). The development formalizes the reduction to
+  complete multipartite graphs, the minimal counterexample, and the construction
+  of near-acceptable colourings. The graph K₃,₃ shows that the bound is sharp.
+branch: graph theory
+entry_module: LeanPool.OhbaNRW
+authors:
+  - Juan Pablo Traverso Gianini
+source:
+  title: A proof of a conjecture of Ohba
+  authors:
+    - Jonathan A. Noel
+    - Bruce A. Reed
+    - Hehui Wu
+  doi: 10.1002/jgt.21819
+  arxiv: '1211.1999v2'
+  url: https://github.com/jtraverso/ohba-conjecture-noel-reed-wu/tree/98dcae82a3cb294cfcf131118dbba1af7701e6de
+  github_repo: jtraverso/ohba-conjecture-noel-reed-wu
+  commit: 98dcae82a3cb294cfcf131118dbba1af7701e6de
+  announcement_date: '2026-12-12T03:50:51Z'
+  announcement_url: https://github.com/jtraverso/ohba-conjecture-noel-reed-wu/commit/066e79e329bcfbd0bb4681e8e5934490a8e35c28
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  The upstream formalization metadata credits Claude Code with Claude Opus 5.5 for
+  writing the proofs under Juan Pablo Traverso Gianini's direction.
+main_declarations:
+  - OhbaNRW.ohba
+  - OhbaNRW.ohba_chromatic_choosable
+  - OhbaNRW.ohba_core
+  - OhbaNRW.K33_not_two_choosable
+  - OhbaNRW.cocktailParty_choosable
+  - OhbaNRW.K222_three_choosable
+main_results:
+  - declaration: OhbaNRW.ohba
+    informal: Every k-colourable finite graph on at most 2k+1 vertices is k-choosable over any colour type.
+    source_ref: Noel–Reed–Wu, arXiv:1211.1999v2, The proof of Conjecture 1.1.
+  - declaration: OhbaNRW.ohba_chromatic_choosable
+    informal: At most 2χ(G)+1 vertices guarantee equality of chromatic and list chromatic number.
+    source_ref: Noel–Reed–Wu, arXiv:1211.1999v2, The proof of Conjecture 1.1 in chromatic-number form.
+  - declaration: OhbaNRW.ohba_core
+    informal: >-
+      For a nonempty colour type, a complete multipartite graph with at most k parts
+      and at most 2k+1 vertices is k-choosable.
+    source_ref: >-
+      Noel–Reed–Wu, arXiv:1211.1999v2, Section 1, the complete multipartite
+      restatement of Conjecture 1.1. The Lean version refines to k parts or
+      applies a direct colouring when there are fewer than k vertices.
+  - declaration: OhbaNRW.K33_not_two_choosable
+    informal: The complete bipartite graph K₃,₃ is not 2-choosable.
+    source_ref: >-
+      Erdős, Rubin and Taylor, Choosability in graphs (1980), p. 127, with k = 2.
+      The pinned upstream OhbaNRW/Sanity.lean implements the three two-element lists.
+  - declaration: OhbaNRW.cocktailParty_choosable
+    informal: The complete k-partite graph with two vertices in each part is k-choosable.
+    source_ref: >-
+      Erdős, Rubin and Taylor, Choosability in graphs (1980), pp. 152–153,
+      the complete multipartite graph with two vertices per part.
+      Noel–Reed–Wu cite this result as reference [4] in Section 1.
+  - declaration: OhbaNRW.K222_three_choosable
+    informal: The complete tripartite graph K₂,₂,₂ is 3-choosable for lists of natural numbers.
+    source_ref: >-
+      Erdős, Rubin and Taylor, Choosability in graphs (1980), pp. 152–153,
+      specialized to three parts and lists of natural numbers.
+msc:
+  - '05C15'
+tags:
+  - graph theory
+  - list colouring
+  - complete multipartite graphs

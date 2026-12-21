@@ -32,6 +32,8 @@ public import LeanPool.LatticeDiracDerivation.SubstrateAction
 public import LeanPool.LatticeDiracDerivation.SubstrateActionFreeDirac
 public import LeanPool.LatticeDiracDerivation.SubstrateActionVariation
 public import LeanPool.LatticeDiracDerivation.TransverseActionCompatibility
+public import LeanPool.LatticeDiracDerivation.SpectralTails
+public import LeanPool.LatticeDiracDerivation.Metric.Synchronization
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
@@ -382,3 +384,37 @@ public theorem problem_LocalTensor_vacuumLimit :
           (v 0) (v 1) (v 2) (v 3))
           Filter.atTop (nhds (-(v 0) ^ 2 + ((v 1) ^ 2 + (v 2) ^ 2 + (v 3) ^ 2))) :=
   _root_.LeanMetric.LocalTensor.vacuumLimit
+
+open LeanDirac Filter Topology
+
+public theorem problem_positive_packet_convergence :
+    ∀ {ι : Type} (k : ℕ → ι → LatticeMomentum)
+    (q : ι → UniformCell2) (j : Fin 4) (x : ℕ → ι → ℝ) (t : ℕ → ℝ) (T : ℝ)
+    (_ht : ∀ n, |t n| ≤ T) (M : ι → ℝ) (_hm : Summable M)
+    (_ha : ∀ n i, ‖branchComponent (q i) j
+      (freeFermionExactC19PositiveEnergy 19 (k n i), k n i)‖ ≤ M i)
+    (_hb : ∀ n i, ‖branchComponent (q i) j (tangentEnergy (k n i), k n i)‖ ≤ M i)
+    (r : ℕ → ι → ℝ) (_hr : ∀ i, Tendsto (fun n => r n i) atTop (𝓝 0))
+    (_band : ∀ n i d, |k n i d| ≤ r n i),
+    Tendsto (fun n =>
+      (∑' i, let E := freeFermionExactC19PositiveEnergy 19 (k n i)
+             oscillation (canonicalSpectralMomentumReadout 19 E (k n i)
+               (uniformPositiveFrequencyPhase E (q i)) j) (x n i) E (t n)) -
+      (∑' i, oscillation (branchComponent (q i) j (tangentEnergy (k n i), k n i))
+        (x n i) (tangentEnergy (k n i)) (t n))) atTop (𝓝 0) :=
+  _root_.LeanDirac.positive_packet_convergence
+
+open LeanMetric.Timing LeanMetric.Interval LeanMetric.LocalTensor LeanDirac LeanGauge Filter
+open Topology
+
+public theorem problem_c19_radar :
+    ∀ {x z d i j k : ℝ} (_hx : 0 < x) (_hz : 0 < z) (_hd : 0 < d)
+    {a e T y out back : ℕ → ℝ} (_dir : i ^ 2 + j ^ 2 + k ^ 2 = 1)
+    (_ha : Tendsto a atTop (𝓝 0))
+    (_nz : ∀ᶠ n in atTop, a n ≠ 0 ∧ e n ≠ 0 ∧ T n ≠ 0)
+    (_branch : Tendsto (fun n => y n ^ 2) atTop (𝓝 (fast x z)))
+    (_legs : ∀ᶠ n in atTop, out n + back n = 2 * d / Real.sqrt
+      ((T n * y n / (T n * e n) / (a n / pitch (a n) (e n) i j k)) ^ 2)),
+    Tendsto (fun n => LeanMetric.rangeRatio (Real.sqrt x * (out n + back n) / 2) d)
+      atTop (𝓝 (spatial x z)) :=
+  _root_.LeanMetric.Timing.c19_radar

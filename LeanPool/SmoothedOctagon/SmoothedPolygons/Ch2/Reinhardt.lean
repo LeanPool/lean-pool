@@ -263,34 +263,34 @@ private lemma rein_inHex_mem_triangle {a b c x : Fin 2 → ℝ}
     · refine ⟨0, ?_⟩
       change x ∈ reinTri (reinHex3 a b c 0) (reinHex3 a b c 1)
       simp only [reinTri, det2, mem_ofPred_eq, rein_hex3_zero, rein_hex3_one] at hax hbx ⊢
-      refine ⟨?_, ?_, ?_⟩ <;> linarith
+      refine ⟨?_, ?_, ?_⟩ <;> linarith only [hax, hbx, e0]
     rcases le_or_gt (det2 c x) 0 with hcx | hcx
     · refine ⟨1, ?_⟩
       change x ∈ reinTri (reinHex3 a b c 1) (reinHex3 a b c 2)
       simp only [reinTri, det2, mem_ofPred_eq, rein_hex3_one, rein_hex3_two] at hax hbx hcx ⊢
-      refine ⟨?_, ?_, ?_⟩ <;> linarith
+      refine ⟨?_, ?_, ?_⟩ <;> linarith only [hbx, hcx, e1]
     · refine ⟨2, ?_⟩
       change x ∈ reinTri (reinHex3 a b c 2) (reinHex3 a b c 3)
       simp only [reinTri, det2, mem_ofPred_eq, rein_hex3_two, rein_hex3_three,
         Pi.neg_apply] at hax hbx hcx ⊢
-      refine ⟨?_, ?_, ?_⟩ <;> linarith
+      refine ⟨?_, ?_, ?_⟩ <;> linarith only [hax, hcx, e2]
   · rcases le_or_gt 0 (det2 b x) with hbx | hbx
     · refine ⟨3, ?_⟩
       change x ∈ reinTri (reinHex3 a b c 3) (reinHex3 a b c 4)
       simp only [reinTri, det2, mem_ofPred_eq, rein_hex3_three, rein_hex3_four,
         Pi.neg_apply] at hax hbx ⊢
-      refine ⟨?_, ?_, ?_⟩ <;> linarith
+      refine ⟨?_, ?_, ?_⟩ <;> linarith only [hax, hbx, e3]
     rcases le_or_gt 0 (det2 c x) with hcx | hcx
     · refine ⟨4, ?_⟩
       change x ∈ reinTri (reinHex3 a b c 4) (reinHex3 a b c 5)
       simp only [reinTri, det2, mem_ofPred_eq, rein_hex3_four, rein_hex3_five,
         Pi.neg_apply] at hax hbx hcx ⊢
-      refine ⟨?_, ?_, ?_⟩ <;> linarith
+      refine ⟨?_, ?_, ?_⟩ <;> linarith only [hbx, hcx, e4]
     · refine ⟨5, ?_⟩
       change x ∈ reinTri (reinHex3 a b c 5) (reinHex3 a b c 0)
       simp only [reinTri, det2, mem_ofPred_eq, rein_hex3_five, rein_hex3_zero,
         Pi.neg_apply] at hax hbx hcx ⊢
-      refine ⟨?_, ?_, ?_⟩ <;> linarith
+      refine ⟨?_, ?_, ?_⟩ <;> linarith only [hax, hcx, e5]
 
 private lemma rein_triangle_subset_hex3 {a b c : Fin 2 → ℝ}
     (h : IsCSHexagon (reinHex3 a b c)) (i : ZMod 6) :
@@ -316,7 +316,7 @@ lemma rein_mem_hexagonOf_hex3 {a b c : Fin 2 → ℝ} (h : IsCSHexagon (reinHex3
     rcases rein_zmod6_cases k with rfl | rfl | rfl | rfl | rfl | rfl <;>
     simp only [rein_hex3_zero, rein_hex3_one, rein_hex3_two, rein_hex3_three,
       rein_hex3_four, rein_hex3_five, neg_neg, Pi.sub_apply, Pi.neg_apply] <;>
-    refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> linarith
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> linarith only [h1, h2, h3, h4, h5, h6]
   · intro hx
     obtain ⟨i, hi⟩ := rein_inHex_mem_triangle h hx
     exact rein_triangle_subset_hex3 h i hi
@@ -439,7 +439,8 @@ lemma rein_volume_tri {p q : Fin 2 → ℝ} (hpq : 0 < det2 p q) :
       have e2 : det2 p (y 0 • p + y 1 • q) = y 1 * det2 p q := by simp [det2]; ring
       rw [e1, e2]
       refine ⟨mul_nonneg h1 hpq.le, mul_nonneg h2 hpq.le, ?_⟩
-      nlinarith
+      rw [← add_mul]
+      exact mul_le_of_le_one_left hpq.le h3
   rw [himage, Measure.addHaar_image_linearMap, LinearMap.det_toLin', rein_volume_stdTri]
   simp only [M, Matrix.det_fin_two_of]
   rw [← ENNReal.ofReal_mul (abs_nonneg _)]
@@ -460,7 +461,10 @@ lemma rein_plucker_contra {p q r x : Fin 2 → ℝ} (hpq : 0 < det2 p q) (hqr : 
     (hpr : 0 < det2 p r) (h1 : 0 < det2 p x) (h2 : det2 q x < 0) (h3 : 0 < det2 r x) : False := by
   have e := rein_plucker p q r x
   rw [rein_det2_swap q r] at e
-  nlinarith [mul_pos hpq h3, mul_pos hqr h1, mul_pos hpr (neg_pos.2 h2)]
+  have left_pos := mul_pos hpq h3
+  have first_neg := mul_neg_of_neg_of_pos (neg_neg_of_pos hqr) h1
+  have second_neg := mul_neg_of_pos_of_neg hpr h2
+  exact (add_neg first_neg second_neg).not_gt (e ▸ left_pos)
 
 
 lemma rein_continuous_det2_left (p : Fin 2 → ℝ) : Continuous (det2 p) := by
@@ -606,12 +610,14 @@ def reinStrips (a b c x : Fin 2 → ℝ) : Prop :=
 lemma rein_mem_hexagonOf_iff_strips {a b c x : Fin 2 → ℝ} (h : rein_HexCond a b c) :
     x ∈ hexagonOf (reinHex3 a b c) ↔ reinStrips a b c x := by
   rw [rein_mem_hexagonOf_hex3 (rein_isCSHexagon_iff_hexCond.2 h)]
-  simp only [reinInHex, reinStrips, abs_le, det2, Pi.sub_apply, Pi.neg_apply, Pi.add_apply]
+  simp only [reinInHex, reinStrips, abs_le, rein_det2_sub_left, rein_det2_sub_right,
+    rein_det2_add_left, rein_det2_neg_left, rein_det2_neg_right, rein_det2_self,
+    rein_det2_swap a b, rein_det2_swap b c]
   constructor
   · rintro ⟨e0, e1, e2, e3, e4, e5⟩
-    refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> nlinarith
+    refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> linarith only [e0, e1, e2, e3, e4, e5]
   · rintro ⟨⟨e0, e1⟩, ⟨e2, e3⟩, ⟨e4, e5⟩⟩
-    refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> nlinarith
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> linarith only [e0, e1, e2, e3, e4, e5]
 
 lemma rein_volume_hexagonOf_hex3' {a b c : Fin 2 → ℝ} (h : rein_HexCond a b c) :
     volume (hexagonOf (reinHex3 a b c)) = ENNReal.ofReal (det2 a b + det2 b c + det2 a c) :=
@@ -797,20 +803,21 @@ lemma rein_midpoint_mem_of_least {K : Set (Fin 2 → ℝ)} (hK : IsCCSDisk K) {a
   have hE_nonneg : ∀ x ∈ K, 0 ≤ f x + τ * G x + τ ^ 2 * (p * q * γ) := by
     intro x hx
     have hRb : -(τ ^ 2 * R) ≤ τ ^ 2 * (p * q * γ) := by
-      have := mul_nonneg (sq_nonneg τ)
-        (show 0 ≤ p * q * γ + R by rw [hR]; linarith [neg_abs_le (p * q * γ)])
-      nlinarith
+      rw [hR, ← mul_neg]
+      exact mul_le_mul_of_nonneg_left (neg_abs_le _) (sq_nonneg _)
     rcases le_or_gt (G x) (η / 2) with hGx | hGx
     · have hfx := hδK₁ x ⟨hx, hGx⟩
       have hGM : |G x| ≤ M := by simpa [Real.norm_eq_abs] using hM x hx
-      have : -(τ * M) ≤ τ * G x := by
-        have := neg_abs_le (G x)
-        nlinarith
-      linarith
+      have hG_lower : -(τ * M) ≤ τ * G x := by
+        rw [← mul_neg]
+        exact mul_le_mul_of_nonneg_left ((neg_le_neg hGM).trans (neg_abs_le _)) hτ0.le
+      linarith only [hfx, hG_lower, hRb, h1]
     · have hfx := hf_nonneg x hx
       have e1 : τ * (η / 2) ≤ τ * G x := mul_le_mul_of_nonneg_left hGx.le hτ0.le
-      have e2 : τ ^ 2 * R ≤ τ * (η / 2) := by nlinarith
-      linarith
+      have e2 : τ ^ 2 * R ≤ τ * (η / 2) := by
+        rw [pow_two, mul_assoc]
+        exact mul_le_mul_of_nonneg_left h2.le hτ0.le
+      linarith only [hfx, e1, e2, hRb]
   have hKsub : K ⊆ hexagonOf (reinHex3 (a + (τ * p) • (a + c)) (b + (τ * q) • (c - b)) c) := by
     intro x hx
     rw [rein_mem_hexagonOf_iff_strips hhex]
@@ -828,16 +835,12 @@ lemma rein_midpoint_mem_of_least {K : Set (Fin 2 → ℝ)} (hK : IsCCSDisk K) {a
     have hq1 : 0 < 1 - τ * q := by
       have := hhex.hB
       rw [hdb] at this
-      by_contra hh
-      push Not at hh
-      nlinarith [h.hB]
+      exact pos_of_mul_pos_left this h.hB.le
     have hp1 : 0 < 1 + τ * p := by
       have := hhex.hC
       rw [hda] at this
-      by_contra hh
-      push Not at hh
-      nlinarith [h.hC]
-    refine ⟨abs_le.2 ⟨by linarith, by linarith⟩, ?_, ?_⟩
+      exact pos_of_mul_pos_left this h.hC.le
+    refine ⟨abs_le.2 ⟨by linarith only [hE2], by linarith only [hE1]⟩, ?_, ?_⟩
     · rw [hb', rein_det2_smul_left, abs_mul, abs_of_pos hq1, hdb]
       exact mul_le_mul_of_nonneg_left s1 hq1.le
     · rw [hca', rein_det2_smul_left, abs_mul, abs_of_pos hp1, hda]
@@ -849,7 +852,7 @@ lemma rein_midpoint_mem_of_least {K : Set (Fin 2 → ℝ)} (hK : IsCCSDisk K) {a
       -(τ * (c₀ ^ 2 - τ * (p * q * γ))) := by
     rw [hpα, hqβ, hc₀def]
     ring
-  linarith [mul_pos hτ0 (sub_pos.2 h3)]
+  linarith only [hle, ha, key, mul_pos hτ0 (sub_pos.2 h3)]
 
 open Filter Topology in
 /-- The midpoint of the edge `[a, b]` of a least-area hexagon `reinHex3 a b c` circumscribing `K`
@@ -941,8 +944,8 @@ lemma rein_clip {K : Set (Fin 2 → ℝ)} (hK : IsCCSDisk K) {p q : Fin 2 → �
       simp only [hD, det2, Pi.sub_apply, Pi.neg_apply]; ring
     rw [e1] at h1
     rw [e2] at h2
-    refine ⟨by linarith, fun h ↦ ?_⟩
-    have hs : det2 x q = 0 := by linarith
+    refine ⟨by linarith only [h1, h2], fun h ↦ ?_⟩
+    have hs : det2 x q = 0 := by linarith only [h1, h2, h]
     have hcr := rein_cramer p q x
     rw [hs, h, zero_smul, zero_add] at hcr
     exact smul_right_injective _ hpq.ne' hcr
@@ -959,9 +962,11 @@ lemma rein_clip {K : Set (Fin 2 → ℝ)} (hK : IsCCSDisk K) {p q : Fin 2 → �
     exact this
   have hKM : ∀ x ∈ K, det2 p x ≤ M := fun x hx ↦ hxs hx
   set ε := (D - M) / (2 * D) with hε
-  have hε0 : 0 < ε := div_pos (by linarith) (by linarith)
+  have twiceD : 0 < 2 * D := mul_pos two_pos hpq
+  have hε0 : 0 < ε := div_pos (sub_pos.mpr hMD) twiceD
   have hε1 : ε ≤ 1 / 2 := by
-    rw [hε, div_le_iff₀ (by linarith)]; linarith
+    rw [hε, div_le_iff₀ twiceD]
+    linarith only [hM0]
   have hεD : (1 - ε) * D = (D + M) / 2 := by rw [hε]; field_simp; ring
   set q1 := q + ε • (p - q) with hq1
   set q2 := q - ε • (p + q) with hq2
@@ -971,14 +976,15 @@ lemma rein_clip {K : Set (Fin 2 → ℝ)} (hK : IsCCSDisk K) {p q : Fin 2 → �
     simp only [hq1, hq2, hD, det2, Pi.add_apply, Pi.smul_apply, Pi.sub_apply, smul_eq_mul]; ring
   have d3 : det2 p q2 = (1 - ε) * D := by
     simp only [hq2, hD, det2, Pi.add_apply, Pi.smul_apply, Pi.sub_apply, smul_eq_mul]; ring
-  have hpos1 : 0 < (1 - ε) * D := mul_pos (by linarith) hpq
-  have hpos2 : 0 < 2 * ε * (1 - ε) * D := by
-    have := mul_pos (mul_pos (mul_pos two_pos hε0) (show 0 < 1 - ε by linarith)) hpq
-    linarith
+  have one_minus : 0 < 1 - ε := by linarith only [hε1]
+  have hpos1 : 0 < (1 - ε) * D := mul_pos one_minus hpq
+  have twice_epsilon : 0 < 2 * ε := mul_pos two_pos hε0
+  have hpos2 : 0 < 2 * ε * (1 - ε) * D := mul_pos (mul_pos twice_epsilon one_minus) hpq
   have hhex : IsCSHexagon (reinHex3 p q1 q2) := by
     rw [rein_isCSHexagon_hex3_iff, d1, d2, d3]
-    refine ⟨hpos1, hpos2, hpos1, by linarith, by linarith, ?_⟩
-    nlinarith
+    refine ⟨hpos1, hpos2, hpos1, by linarith only [hpos2], by linarith only [hpos2], ?_⟩
+    have bound := mul_le_mul_of_nonneg_right (show 2 * ε ≤ 1 by linarith only [hε1]) hpos1.le
+    nlinarith only [bound, hpos1]
   refine ⟨_, hhex, fun x hx ↦ ?_, ?_⟩
   · rw [rein_mem_hexagonOf_hex3 hhex]
     have hx' := hK.2.2.2 x hx
@@ -994,16 +1000,19 @@ lemma rein_clip {K : Set (Fin 2 → ℝ)} (hK : IsCCSDisk K) {p q : Fin 2 → �
     have f2 : ∀ y, det2 (-p - q2) (y - q2) = (1 - ε) * det2 (-p - q) (y - q) := by
       intro y; simp only [hq2, det2, Pi.add_apply, Pi.smul_apply, Pi.sub_apply, Pi.neg_apply,
         smul_eq_mul]; ring
-    have hε' : 0 ≤ 1 - ε := by linarith
+    have hε' : 0 ≤ 1 - ε := one_minus.le
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
     · rw [f0]; exact mul_nonneg hε' a1
-    · rw [f1]; exact mul_nonneg (by linarith) (by linarith)
+    · rw [f1]
+      exact mul_nonneg twice_epsilon.le (by linarith only [hεD, hMD, m1])
     · rw [f2]; exact mul_nonneg hε' a2
     · rw [f0]; exact mul_nonneg hε' b1
-    · rw [f1]; exact mul_nonneg (by linarith) (by linarith)
+    · rw [f1]
+      exact mul_nonneg twice_epsilon.le (by linarith only [hεD, hMD, m2])
     · rw [f2]; exact mul_nonneg hε' b2
   · rw [rein_volume_real_hexagonOf_hex3 hhex, d1, d2, d3]
-    nlinarith
+    have removed := mul_pos (mul_pos two_pos (sq_pos_of_pos hε0)) hpq
+    nlinarith only [removed]
 
 /-- Clipping, for a parallelogram one of whose vertices `p, q` is not in `K`. -/
 lemma rein_clip' {K : Set (Fin 2 → ℝ)} (hK : IsCCSDisk K) {p q : Fin 2 → ℝ}
@@ -1057,8 +1066,11 @@ lemma rein_hex_bound {K : Set (Fin 2 → ℝ)} {r : ℝ} (hr : 0 < r)
   obtain ⟨d1, d2, d3, -, -, -⟩ := q4
   simp only [det2]
   rw [← abs_of_pos hr, ← abs_mul, ← abs_mul, ← abs_mul, abs_le, abs_le, abs_le]
-  fin_cases i <;> simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one] <;>
-  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> linarith
+  fin_cases i <;> simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one]
+  · refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;>
+      linarith only [h1, h2, h3, c1, c2, c3, d1, d2, d3]
+  · refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;>
+      linarith only [h1, h2, h3, a1, a2, a3, b1, b2, b3]
 
 
 lemma rein_volume_real_pos {K : Set (Fin 2 → ℝ)} (hK : IsCCSDisk K) : 0 < volume.real K := by
@@ -1312,7 +1324,7 @@ lemma rein_exists_hex_superset {K : Set (Fin 2 → ℝ)} (hK : IsCompact K) :
   have hw : IsCSHexagon (reinHex3 a b c) := by
     rw [rein_isCSHexagon_hex3_iff]
     simp only [a, b, c, det2, Matrix.cons_val_zero, Matrix.cons_val_one]
-    refine ⟨by nlinarith, by nlinarith, by nlinarith, by nlinarith, by nlinarith, by nlinarith⟩
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> nlinarith only [sq_pos_of_pos hR']
   refine ⟨_, hw, fun x hx ↦ ?_⟩
   have hx' := hR hx
   rw [mem_closedBall_zero_iff, pi_norm_le_iff_of_nonneg (le_trans (norm_nonneg _) hx')] at hx'
@@ -1322,7 +1334,7 @@ lemma rein_exists_hex_superset {K : Set (Fin 2 → ℝ)} (hK : IsCompact K) :
   rw [rein_mem_hexagonOf_hex3 hw]
   simp only [reinInHex, a, b, c, det2, Pi.sub_apply, Pi.neg_apply, Matrix.cons_val_zero,
     Matrix.cons_val_one]
-  refine ⟨by nlinarith, by nlinarith, by nlinarith, by nlinarith, by nlinarith, by nlinarith⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> nlinarith only [hR', h0.1, h0.2, h1.1, h1.2]
 
 /-- **Existence of a least-area circumscribed hexagon**, for a centrally symmetric convex disk that
 is not a parallelogram (by compactness, `rein_limit_hex`). -/
@@ -1423,32 +1435,57 @@ lemma rein_lattice_arith {D1 D2 D3 : ℝ} (h1 : 0 < D1) (h2 : 0 < D2) (h3 : 0 < 
   rw [abs_lt] at g0 g1 g2
   have hp : p ≤ -1 ∨ p = 0 ∨ 1 ≤ p := by omega
   have hq : q ≤ -1 ∨ q = 0 ∨ 1 ≤ q := by omega
+  have a : D1 - D2 - D3 ≤ 0 := by linarith only [h5]
+  have b : 0 ≤ D1 + D3 - D2 := by linarith only [h6]
+  have width0 : 0 ≤ 2 * D1 := by positivity
+  have width1 : 0 ≤ 2 * D2 := by positivity
+  have width2 := mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) h3.le
   rcases hp with hp | hp | hp <;> rcases hq with hq | hq | hq
   · have hp' : (p : ℝ) ≤ -1 := by exact_mod_cast hp
     have hq' : (q : ℝ) ≤ -1 := by exact_mod_cast hq
-    nlinarith
+    have left := mul_le_mul_of_nonneg_right hp' width0
+    have right := mul_nonpos_of_nonpos_of_nonneg (hq'.trans (by norm_num)) b
+    nlinarith only [g0.1, left, right]
   · have hp' : (p : ℝ) ≤ -1 := by exact_mod_cast hp
     rw [hq] at g0 g1 g2; push_cast at g0 g1 g2
-    nlinarith
+    have left := mul_le_mul_of_nonneg_right hp' width0
+    nlinarith only [g0.1, left]
   · have hp' : (p : ℝ) ≤ -1 := by exact_mod_cast hp
     have hq' : (1 : ℝ) ≤ q := by exact_mod_cast hq
-    nlinarith
+    have left := mul_le_mul_of_nonpos_right hp' a
+    have right := mul_le_mul_of_nonneg_right hq' b
+    have lower : 2 * D3 ≤ p * (D1 - D2 - D3) + q * (D1 + D3 - D2) := by
+      nlinarith only [left, right]
+    have bound := abs_lt.mpr g2
+    rw [abs_of_nonneg (width2.trans lower)] at bound
+    exact bound.not_ge lower
   · rw [hp] at g0 g1 g2; push_cast at g0 g1 g2
     have hq' : (q : ℝ) ≤ -1 := by exact_mod_cast hq
-    nlinarith
+    have right := mul_le_mul_of_nonneg_right hq' width1
+    nlinarith only [g1.1, right]
   · exact hpq ⟨hp, hq⟩
   · rw [hp] at g0 g1 g2; push_cast at g0 g1 g2
     have hq' : (1 : ℝ) ≤ q := by exact_mod_cast hq
-    nlinarith
+    have right := mul_le_mul_of_nonneg_right hq' width1
+    nlinarith only [g1.2, right]
   · have hp' : (1 : ℝ) ≤ p := by exact_mod_cast hp
     have hq' : (q : ℝ) ≤ -1 := by exact_mod_cast hq
-    nlinarith
+    have left := mul_le_mul_of_nonpos_right hp' a
+    have right := mul_le_mul_of_nonneg_right hq' b
+    have upper : p * (D1 - D2 - D3) + q * (D1 + D3 - D2) ≤ -(2 * D3) := by
+      nlinarith only [left, right]
+    have bound := abs_lt.mpr g2
+    rw [abs_of_nonpos (upper.trans (neg_nonpos.mpr width2))] at bound
+    linarith only [bound, upper]
   · have hp' : (1 : ℝ) ≤ p := by exact_mod_cast hp
     rw [hq] at g0 g1 g2; push_cast at g0 g1 g2
-    nlinarith
+    have left := mul_le_mul_of_nonneg_right hp' width0
+    nlinarith only [g0.2, left]
   · have hp' : (1 : ℝ) ≤ p := by exact_mod_cast hp
     have hq' : (1 : ℝ) ≤ q := by exact_mod_cast hq
-    nlinarith
+    have left := mul_le_mul_of_nonneg_right hp' width0
+    have right := mul_nonneg ((by norm_num : (0 : ℝ) ≤ 1).trans hq') b
+    nlinarith only [g0.2, left, right]
 
 /-- Interior points of a centrally symmetric hexagon lie strictly inside its three strips. -/
 lemma rein_interior_strips {a b c x : Fin 2 → ℝ} (h : IsCSHexagon (reinHex3 a b c))
@@ -1473,6 +1510,15 @@ lemma rein_interior_strips {a b c x : Fin 2 → ℝ} (h : IsCSHexagon (reinHex3 
   · rw [rein_det2_sub_left, rein_det2_self, zero_sub, rein_det2_swap, neg_neg]; exact hc.hA
   · rw [rein_det2_sub_left, rein_det2_self, zero_sub, rein_det2_swap, neg_neg]; exact hc.hB
   · rw [rein_det2_add_left, rein_det2_self, zero_add]; exact hc.hC
+
+/-- The displacement between two points of a strip is smaller than the strip width. -/
+private lemma rein_strip_difference {coordinate displacement width : ℝ}
+    (first : |coordinate| < width) (second : |coordinate - displacement| < width) :
+    |displacement| < 2 * width := by
+  obtain ⟨first_lower, first_upper⟩ := abs_lt.mp first
+  obtain ⟨second_lower, second_upper⟩ := abs_lt.mp second
+  exact abs_lt.mpr ⟨by linarith only [first_lower, second_upper],
+    by linarith only [first_upper, second_lower]⟩
 
 /-- **Every centrally symmetric hexagon packs** (§2.2: "every centrally symmetric hexagon tiles"):
 the translates of the hexagon by the lattice generated by twice two consecutive edge midpoints
@@ -1570,15 +1616,13 @@ lemma rein_hex_lattice {v : ZMod 6 → Fin 2 → ℝ} (hv : IsCSHexagon v) :
         rein_det2_swap b c]
       ring
     rw [v0a, v0b, v1a, v1b, v2a, v2b] at hs2
-    obtain ⟨s1, s2, s3⟩ := hs1
-    obtain ⟨t1, t2, t3⟩ := hs2
-    rw [abs_lt] at s1 s2 s3 t1 t2 t3
     refine rein_lattice_arith h1 h2 h3 h5 h6 (p := p) (q := q) ?_ ?_ ?_ ?_
     · rintro ⟨rfl, rfl⟩
       simp only [Int.cast_zero, zero_smul, add_zero] at hpq
       exact hne (sub_eq_zero.1 hpq.symm).symm
-    all_goals rw [abs_lt]; constructor <;> linarith only [s1.1, s1.2, s2.1, s2.2, s3.1, s3.2,
-      t1.1, t1.2, t2.1, t2.2, t3.1, t3.2]
+    · simpa only [← mul_assoc, mul_comm (p : ℝ) 2] using rein_strip_difference hs1.1 hs2.1
+    · simpa only [← mul_assoc, mul_comm (q : ℝ) 2] using rein_strip_difference hs1.2.1 hs2.2.1
+    · exact rein_strip_difference hs1.2.2 hs2.2.2
 
 /-- A parallelogram with center `0` and half-sides `u, v` (`det(u, v) > 0`) is the image of the
 square `[-1, 1]²`; its area is `4 det(u, v)`. -/
@@ -1707,11 +1751,11 @@ lemma tile_hex_core {u v : Fin 2 → ℝ} {k k' : ℝ} (hD : 0 < det2 u v) (h1 :
     · rw [eBC]; exact mul_pos (sub_pos.2 h3) hD
     · rw [eAC]; exact mul_pos h2 hD
     · rw [eAC, eAB, eBC]
-      nlinarith [mul_pos (by linarith : (0 : ℝ) < 1 - (k' - k + k * k')) hD]
+      nlinarith only [mul_pos (by linarith : (0 : ℝ) < 1 - (k' - k + k * k')) hD]
     · rw [eAB, eBC, eAC]
-      nlinarith [mul_pos (by linarith : (0 : ℝ) < 1 - (k - k' + k * k')) hD]
+      nlinarith only [mul_pos (by linarith : (0 : ℝ) < 1 - (k - k' + k * k')) hD]
     · rw [eBC, eAB, eAC]
-      nlinarith [mul_pos (mul_pos h1 h2) hD]
+      nlinarith only [mul_pos (mul_pos h1 h2) hD]
   refine ⟨rein_isCSHexagon_iff_hexCond.2 hc, fun x ↦ ?_⟩
   rw [rein_mem_hexagonOf_iff_strips hc, reinStrips, eAB, eBC, eAC]
   have e1 : det2 (u - v - (u + k • v)) x = (1 + k) * det2 x v := by
@@ -1736,27 +1780,30 @@ lemma tile_hex_of_pos {a b : Fin 2 → ℝ} (hD : 0 < a 0 * b 1 - a 1 * b 0) {α
   have hk : k * β = 1 - α := div_mul_cancel₀ _ hβ.ne'
   have hk' : k' * α = 1 - β := div_mul_cancel₀ _ hα.ne'
   have g1 : 0 < 1 + k := by
-    have : (1 + k) * β = β + 1 - α := by rw [add_mul, hk]; ring
-    nlinarith
+    apply (mul_lt_mul_iff_of_pos_right hβ).mp
+    rw [zero_mul, add_mul, hk]
+    linarith only [h2]
   have g2 : 0 < 1 + k' := by
-    have : (1 + k') * α = α + 1 - β := by rw [add_mul, hk']; ring
-    nlinarith
+    apply (mul_lt_mul_iff_of_pos_right hα).mp
+    rw [zero_mul, add_mul, hk']
+    linarith only [h3]
   have hkk : (k * k') * (α * β) = (1 - α) * (1 - β) := by
     rw [show k * k' * (α * β) = (k * β) * (k' * α) by ring, hk, hk']
   have hab : 0 < α * β := mul_pos hα hβ
-  have g3 : k * k' < 1 := by nlinarith
+  have g3 : k * k' < 1 := by
+    apply (mul_lt_mul_iff_of_pos_right hab).mp
+    rw [hkk, one_mul]
+    nlinarith only [h1]
   have g4 : k' - k + k * k' < 1 := by
-    have : (k' - k + k * k') * (α * β) = β * (1 - β) - α * (1 - α) + (1 - α) * (1 - β) := by
-      rw [show (k' - k + k * k') * (α * β) = (k' * α) * β - (k * β) * α + k * k' * (α * β) by
-        ring, hk, hk', hkk]
-      ring
-    nlinarith
+    apply (mul_lt_mul_iff_of_pos_right hab).mp
+    rw [one_mul, show (k' - k + k * k') * (α * β) =
+      (k' * α) * β - (k * β) * α + k * k' * (α * β) by ring, hk, hk', hkk]
+    nlinarith only [mul_pos (sub_pos.mpr h1) (sub_pos.mpr h2)]
   have g5 : k - k' + k * k' < 1 := by
-    have : (k - k' + k * k') * (α * β) = α * (1 - α) - β * (1 - β) + (1 - α) * (1 - β) := by
-      rw [show (k - k' + k * k') * (α * β) = (k * β) * α - (k' * α) * β + k * k' * (α * β) by
-        ring, hk, hk', hkk]
-      ring
-    nlinarith
+    apply (mul_lt_mul_iff_of_pos_right hab).mp
+    rw [one_mul, show (k - k' + k * k') * (α * β) =
+      (k * β) * α - (k' * α) * β + k * k' * (α * β) by ring, hk, hk', hkk]
+    nlinarith only [mul_pos (sub_pos.mpr h1) (sub_pos.mpr h3)]
   have hDuv : 0 < det2 u v := by rw [huv]; exact inv_pos.2 hD
   obtain ⟨hhex, hmem⟩ := tile_hex_core hDuv g1 g2 g3 g4 g5
   refine ⟨_, hhex, ?_⟩
@@ -2356,9 +2403,9 @@ lemma rein_rmk_newHex {K : Set (Fin 2 → ℝ)} (hK : IsCCSDisk K)
       x * y ≤ y * (det2 (c - b) (z - b) / A2) + x * (det2 (a + c) (z - a) / A1))
     (h0side : x * y < y * (det2 b c / A2) + x * (det2 a c / A1)) : x * y ≤ 1 := by
   obtain ⟨h1, h2, h3, h4, h5, h6⟩ := (rein_isCSHexagon_hex3_iff a b c).1 hv.1
-  have hD : 0 < D := by rw [eD]; linarith
-  have hA1 : 0 < A1 := by rw [eA1]; linarith
-  have hA2 : 0 < A2 := by rw [eA2]; linarith
+  have hD : 0 < D := by rw [eD]; exact sub_pos.mpr h5
+  have hA1 : 0 < A1 := by rw [eA1]; linarith only [h6]
+  have hA2 : 0 < A2 := by rw [eA2]; exact sub_pos.mpr h4
   have hA12 := mul_pos hA1 hA2
   have posD : ∀ t, 0 < t * D → 0 < t := fun _ ht ↦ (mul_pos_iff_of_pos_right hD).1 ht
   have nnD : ∀ t, 0 ≤ t * D → 0 ≤ t := fun _ ht ↦ (mul_nonneg_iff_of_pos_right hD).1 ht
@@ -2369,15 +2416,19 @@ lemma rein_rmk_newHex {K : Set (Fin 2 → ℝ)} (hK : IsCCSDisk K)
   have e3 := rein_rmk_e3 (a := a) (b := b) (c := c) x hD.ne' eD eA2
   have earea : D * (det2 a b + det2 b c + det2 a c) = 4 * det2 b c * det2 a c - A1 * A2 := by
     rw [eD, eA1, eA2]; ring
-  have hq1 : 0 < 2 * det2 a c - y * A1 := by rw [eA1] at hyγ ⊢; linarith
-  have hq2 : 0 < 2 * det2 b c - x * A2 := by rw [eA2] at hxδ ⊢; linarith
+  have hq1 : 0 < 2 * det2 a c - y * A1 := by
+    rw [eA1] at hyγ ⊢
+    linarith only [hyγ, h5]
+  have hq2 : 0 < 2 * det2 b c - x * A2 := by
+    rw [eA2] at hxδ ⊢
+    linarith only [hxδ, h5]
   have hd1 : 0 < det2 a' b' := by
     refine posD _ ?_
     rw [e1]
     have h := mul_lt_mul_of_pos_left h0side hA12
     have e' : A1 * A2 * (y * (det2 b c / A2) + x * (det2 a c / A1)) =
         x * det2 a c * A2 + y * det2 b c * A1 := by field_simp; ring
-    linarith
+    linarith only [h, e']
   have hd2 : 0 < det2 b' c := posD _ (by rw [e2]; exact mul_pos h2 hq1)
   have hd3 : 0 < det2 a' c := posD _ (by rw [e3]; exact mul_pos h3 hq2)
   have hhex : IsCSHexagon (reinHex3 a' b' c) := by
@@ -2387,18 +2438,18 @@ lemma rein_rmk_newHex {K : Set (Fin 2 → ℝ)} (hK : IsCCSDisk K)
         rw [show (det2 a' b' + det2 b' c - det2 a' c) * D = x * A2 * (2 * det2 a c - y * A1) by
           linear_combination e1 + e2 - e3]
         exact mul_pos (mul_pos hx hA2) hq1)
-      linarith
+      linarith only [this]
     · have := posD (det2 b' c + det2 a' c - det2 a' b') (by
         rw [show (det2 b' c + det2 a' c - det2 a' b') * D =
             (2 * det2 b c - x * A2) * (2 * det2 a c - y * A1) by
           linear_combination e2 + e3 - e1]
         exact mul_pos hq2 hq1)
-      linarith
+      linarith only [this]
     · have := posD (det2 a' b' + det2 a' c - det2 b' c) (by
         rw [show (det2 a' b' + det2 a' c - det2 b' c) * D = y * A1 * (2 * det2 b c - x * A2) by
           linear_combination e1 + e3 - e2]
         exact mul_pos (mul_pos hy hA1) hq2)
-      linarith
+      linarith only [this]
   -- the new hexagon contains `K`
   have hKsub : K ⊆ hexagonOf (reinHex3 a' b' c) := by
     intro z hz
@@ -2411,18 +2462,18 @@ lemma rein_rmk_newHex {K : Set (Fin 2 → ℝ)} (hK : IsCCSDisk K)
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
     · exact nnD _ (by
         rw [rein_rmk_eE0 x y z hD.ne' hA1.ne' hA2.ne' eD eA1 eA2]
-        exact mul_nonneg hA12.le (by linarith))
+        exact mul_nonneg hA12.le (sub_nonneg.mpr k1))
     · exact nnD _ (by rw [rein_rmk_eE1 y z hD.ne' eD eA1]; exact mul_nonneg hq1.le o1)
     · exact nnD _ (by rw [rein_rmk_eE2 x z hD.ne' eD eA2]; exact mul_nonneg hq2.le o2)
     · exact nnD _ (by
         rw [rein_rmk_eE0 x y (-z) hD.ne' hA1.ne' hA2.ne' eD eA1 eA2]
-        exact mul_nonneg hA12.le (by linarith))
+        exact mul_nonneg hA12.le (sub_nonneg.mpr k2))
     · exact nnD _ (by rw [rein_rmk_eE1 y (-z) hD.ne' eD eA1]; exact mul_nonneg hq1.le p1)
     · exact nnD _ (by rw [rein_rmk_eE2 x (-z) hD.ne' eD eA2]; exact mul_nonneg hq2.le p2)
   -- and has area `area(H) - (x y - 1) A₁ A₂ / D`
   have hle := hv.2.2 _ hhex hKsub
   rw [rein_volume_hexagonOf_hex3 hv.1, rein_volume_hexagonOf_hex3 hhex,
-    ENNReal.ofReal_le_ofReal_iff (by linarith)] at hle
+    ENNReal.ofReal_le_ofReal_iff (add_nonneg (add_nonneg hd1.le hd2.le) hd3.le)] at hle
   have key : (det2 a' b' + det2 b' c + det2 a' c) * D =
       4 * det2 b c * det2 a c - x * y * A1 * A2 := by
     linear_combination e1 + e2 + e3
@@ -2432,8 +2483,7 @@ lemma rein_rmk_newHex {K : Set (Fin 2 → ℝ)} (hK : IsCCSDisk K)
     rw [key, mul_comm _ D, earea]
     have scaled := mul_lt_mul_of_pos_right (mul_lt_mul_of_pos_right hxy hA1) hA2
     simpa only [one_mul] using sub_lt_sub_left scaled (4 * det2 b c * det2 a c)
-  have := lt_of_mul_lt_mul_right this hD.le
-  linarith
+  exact (lt_of_mul_lt_mul_right this hD.le).not_ge hle
 
 lemma rein_rmk_amgm {ξ η x y : ℝ} (hξη : ξ * η = 1 / 4) (hξ : 0 < ξ) (hη : 0 < η) (hx : 0 < x)
     (hy : 0 < y) (h : y * ξ + x * η < x * y) : 1 < x * y := by
@@ -2501,6 +2551,12 @@ lemma rein_rmk_γ (hv : IsCSHexagon (reinHex3 a b c)) (hA1 : 0 < A1)
     field_simp; rw [eA1]; ring
   rw [this]; apply div_pos (by linarith) (by linarith)
 
+private lemma rein_half_add_div_gt_one {denominator numerator : ℝ} (hdenominator : 0 < denominator)
+    (hnumerator : denominator < 2 * numerator) : 1 < 1 / 2 + numerator / denominator := by
+  have half_lt : 1 / 2 < numerator / denominator :=
+    (lt_div_iff₀ hdenominator).mpr (by linarith only [hnumerator])
+  linarith only [half_lt]
+
 /-- The contradiction in Remark 2.2.4, in the coordinates `ξ, η`: an affine function
 `g = g(O) + ξ α + η β` with `g ≥ c₀` on `K`, `g(p) < c₀` and `g(0) > c₀`, for a point `p` of the
 hyperbola `ξ η = 1/4` near the midpoint. -/
@@ -2524,15 +2580,11 @@ lemma rein_rmk_final {K : Set (Fin 2 → ℝ)} (hK : IsCCSDisk K)
   obtain ⟨γ1, hγ1⟩ : ∃ γ1 : ℝ, γ1 = 1 / 2 + det2 a c / A1 := ⟨_, rfl⟩
   rw [← hδ5, ← hγ1] at hw
   have hδ5' : 1 < δ5 := by
-    rw [hδ5, ← sub_pos]
-    have : 1 / 2 + det2 b c / A2 - 1 = (det2 b c + det2 a c - det2 a b) / (2 * A2) := by
-      field_simp; rw [eA2]; ring
-    rw [this]; apply div_pos (by linarith) (by linarith)
+    rw [hδ5]
+    exact rein_half_add_div_gt_one hA2 (by linarith only [hD, eD, eA2])
   have hγ1' : 1 < γ1 := by
-    rw [hγ1, ← sub_pos]
-    have : 1 / 2 + det2 a c / A1 - 1 = (det2 b c + det2 a c - det2 a b) / (2 * A1) := by
-      field_simp; rw [eA1]; ring
-    rw [this]; apply div_pos (by linarith) (by linarith)
+    rw [hγ1]
+    exact rein_half_add_div_gt_one hA1 (by linarith only [hD, eD, eA1])
   -- the midpoints `m₅, m₁` of the adjacent edges are in `K`
   have hm5K : midpoint ℝ (-c) a ∈ K := by
     have := rein_frontier_subset hK (rein_hexMidpoint_mem_frontier hK hv 5)
@@ -2547,23 +2599,25 @@ lemma rein_rmk_final {K : Set (Fin 2 → ℝ)} (hK : IsCCSDisk K)
   -- the apex `O` lies on the side of `p`
   have hOc : gO < c0 := rein_rmk_apex hδ5' hγ1' hξp hηp hw hm5g hm1g hpg
   have hαpos : 0 < α := by
-    by_contra h; push Not at h
-    have : δ5 * α ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (by linarith) h
-    linarith
+    have product_pos : 0 < δ5 * α := by linarith only [hOc, hm5g]
+    exact pos_of_mul_pos_right product_pos (zero_le_one.trans hδ5'.le)
   have hβpos : 0 < β := by
-    by_contra h; push Not at h
-    have : γ1 * β ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (by linarith) h
-    linarith
+    have product_pos : 0 < γ1 * β := by linarith only [hOc, hm1g]
+    exact pos_of_mul_pos_right product_pos (zero_le_one.trans hγ1'.le)
   obtain ⟨κ, hκ⟩ : ∃ κ, κ = c0 - gO := ⟨_, rfl⟩
-  have hκpos : 0 < κ := by linarith
+  have hκpos : 0 < κ := hκ ▸ sub_pos.mpr hOc
   obtain ⟨x, hx⟩ : ∃ x, x = κ / α := ⟨_, rfl⟩
   obtain ⟨y, hy⟩ : ∃ y, y = κ / β := ⟨_, rfl⟩
   have hxpos : 0 < x := by rw [hx]; exact div_pos hκpos hαpos
   have hypos : 0 < y := by rw [hy]; exact div_pos hκpos hβpos
-  have hαx : α * x = κ := by rw [hx]; field_simp
-  have hβy : β * y = κ := by rw [hy]; field_simp
-  have hxδ : x ≤ δ5 := by rw [hx, div_le_iff₀ hαpos]; linarith
-  have hyγ : y ≤ γ1 := by rw [hy, div_le_iff₀ hβpos]; linarith
+  have hαx : α * x = κ := by rw [hx, ← mul_div_assoc, mul_div_cancel_left₀ _ hαpos.ne']
+  have hβy : β * y = κ := by rw [hy, ← mul_div_assoc, mul_div_cancel_left₀ _ hβpos.ne']
+  have hxδ : x ≤ δ5 := by
+    rw [hx, div_le_iff₀ hαpos]
+    linarith only [hκ, hm5g]
+  have hyγ : y ≤ γ1 := by
+    rw [hy, div_le_iff₀ hβpos]
+    linarith only [hκ, hm1g]
   -- the side of the new support line `{g = c₀}` in the coordinates `ξ, η`
   have hgz : ∀ s t : ℝ, (gO + s * α + t * β - c0) * (x * y) = κ * (y * s + x * t - x * y) := by
     intro s t
@@ -2573,38 +2627,33 @@ lemma rein_rmk_final {K : Set (Fin 2 → ℝ)} (hK : IsCCSDisk K)
     intro s t h
     have h' := mul_nonneg (sub_nonneg.2 h) hxy0.le
     rw [hgz] at h'
-    have := (mul_nonneg_iff_of_pos_left hκpos).1 h'
-    linarith
+    exact sub_nonneg.1 ((mul_nonneg_iff_of_pos_left hκpos).1 h')
   have hKside : ∀ z ∈ K,
       x * y ≤ y * (det2 (c - b) (z - b) / A2) + x * (det2 (a + c) (z - a) / A1) :=
     fun z hz ↦ hside _ _ (hc0 z hz)
   have hpside : y * ξp + x * ηp < x * y := by
     have h := mul_neg_of_neg_of_pos (sub_neg.2 hpg) hxy0
     rw [hgz] at h
-    by_contra hc
-    push Not at hc
-    have := mul_nonneg hκpos.le (by linarith : 0 ≤ y * ξp + x * ηp - x * y)
-    linarith
+    exact sub_neg.1 (neg_of_mul_neg_right h hκpos.le)
   -- the new support line cuts off a larger triangle: `x y > 1` (AM-GM)
   have hxy : 1 < x * y := rein_rmk_amgm hξη hξp hηp hxpos hypos hpside
   -- the origin is on the far side of the new support line
   have h0side : x * y < y * (det2 b c / A2) + x * (det2 a c / A1) := by
     have h := mul_pos (sub_pos.2 h0) hxy0
     rw [hgz] at h
-    by_contra hc
-    push Not at hc
-    have := mul_nonpos_of_nonneg_of_nonpos hκpos.le (by linarith :
-      y * (det2 b c / A2) + x * (det2 a c / A1) - x * y ≤ 0)
-    linarith
+    exact sub_pos.1 (pos_of_mul_pos_right h hκpos.le)
   -- the moving-edge step gives `x y ≤ 1`
   have hxA : x * A2 ≤ A2 / 2 + det2 b c := by
     calc x * A2 ≤ δ5 * A2 := mul_le_mul_of_nonneg_right hxδ hA2.le
-      _ = A2 / 2 + det2 b c := by rw [hδ5]; field_simp
+      _ = A2 / 2 + det2 b c := by
+        rw [hδ5, add_mul, div_mul_cancel₀ _ hA2.ne']
+        ring
   have hyA : y * A1 ≤ A1 / 2 + det2 a c := by
     calc y * A1 ≤ γ1 * A1 := mul_le_mul_of_nonneg_right hyγ hA1.le
-      _ = A1 / 2 + det2 a c := by rw [hγ1]; field_simp
-  have := rein_rmk_newHex hK hv eD eA1 eA2 hxpos hypos hxA hyA hKside h0side
-  linarith
+      _ = A1 / 2 + det2 a c := by
+        rw [hγ1, add_mul, div_mul_cancel₀ _ hA1.ne']
+        ring
+  exact hxy.not_ge (rein_rmk_newHex hK hv eD eA1 eA2 hxpos hypos hxA hyA hKside h0side)
 
 /-- The contradiction in Remark 2.2.4: a point `p` of the hyperbola near `m` outside `K` is
 separated from `K` by a support line (the reviewer's argument). -/
@@ -4491,7 +4540,7 @@ lemma rein_step {K : Set (Fin 2 → ℝ)} (hG : reinGood K) (hS : reinStd K)
   set B1 := reinCB (hexMidpoint v 1)
   obtain ⟨n1, n2, n3⟩ := h1T
   by_contra hB
-  have hB1 : B1 = 1 := by nlinarith
+  have hB1 : B1 = 1 := by nlinarith only [hB, n3]
   have hdet := rein_det2_coord_eq (rein_det2_hexMidpoint_std hS hv 0)
   rw [zero_add] at hdet
   change A0 * B1 - B0 * A1 = 1 at hdet
@@ -4501,7 +4550,7 @@ lemma rein_step {K : Set (Fin 2 → ℝ)} (hG : reinGood K) (hS : reinStd K)
     · -- `s₁` in the relative interior of `(s₁*, s₂*)`
       apply rein_claimE_at hG hS hv 1
       rw [rein_mem_openSegment_sixthRoot, show (1 : ZMod 6) + 1 = 2 from rfl, a1, b1, a2, b2]
-      refine ⟨?_, ?_, ?_⟩ <;> simp only [A1, B1] at * <;> nlinarith
+      refine ⟨?_, ?_, ?_⟩ <;> simp only [A1, B1] at * <;> nlinarith only [hA, hA', hB1]
     · -- `s₁ = s₁*`: then `s₀ = s₀* + B₀ s₁*` and `s₅ = s₀ - s₁*`
       have hA0 : A0 = 1 := by rw [hA'] at hdet; linarith
       have hm5 : hexMidpoint v 5 = hexMidpoint v 0 - hexMidpoint v 1 := by
@@ -4514,7 +4563,8 @@ lemma rein_step {K : Set (Fin 2 → ℝ)} (hG : reinGood K) (hS : reinStd K)
       · apply rein_claimE_at hG hS hv 5
         rw [rein_mem_openSegment_sixthRoot, show (5 : ZMod 6) + 1 = 0 from rfl, a5, b5, a0, b0,
           hm5, rein_cA_sub, rein_cB_sub]
-        refine ⟨?_, ?_, ?_⟩ <;> simp only [A0, B0, A1, B1] at * <;> nlinarith
+        refine ⟨?_, ?_, ?_⟩ <;> simp only [A0, B0, A1, B1] at * <;>
+          nlinarith only [hA', hB0, h0c, hA0, hB1]
       · apply rein_tip_not_mem_frontier hG hS
         have : hexMidpoint v 0 = sixthRoot 0 + sixthRoot 1 := by
           apply rein_coord_ext

@@ -9,6 +9,7 @@ Authors: Chang Su
 module
 
 public import LeanPool.Freely290.Candidate23PrimeRational534CyclicOption1UnitNormalizationCore
+import LeanPool.Freely290.DiagonalResidueReplay
 
 /-! # Generated candidate 23 prime rational 534 cyclic option 1 unit selectors 00
 
@@ -19,6 +20,8 @@ Integer data and soundness lemmas for the quadratic-form representation checks.
 @[expose] public section
 
 namespace Freely290
+
+open scoped DiagonalResidueReplay
 
 /-- The finite choice of a certified representation in the candidate 23 prime rational 534 cyclic
 option 1 unit selector 1 a 00 table.

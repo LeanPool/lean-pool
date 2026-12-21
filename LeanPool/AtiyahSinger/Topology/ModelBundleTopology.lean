@@ -44,6 +44,21 @@ def unitTotalEquiv : TotalSpace Unit E ≃ TotalSpace V E :=
 def modelTopology : TopologicalSpace (TotalSpace Unit E) :=
   TopologicalSpace.induced (unitTotalEquiv V E) inferInstance
 
+open TopologicalSpace in
+/-- Retyping the fiber model to Unit commutes with the canonical pullback topology. -/
+theorem modelTopology_pullback_eq {B X H : Type*} [TopologicalSpace X]
+    (D : B → Type*) [TopologicalSpace (TotalSpace H D)] (f : X → B) :
+    modelTopology H (f *ᵖ D) =
+      @Pullback.TotalSpace.topologicalSpace B Unit D X f _ (modelTopology H D) := by
+  have hH := (inducing_pullbackTotalSpaceEmbedding H D f).eq_induced
+  let unitTopology := modelTopology H D
+  let := unitTopology
+  have hUnit := (inducing_pullbackTotalSpaceEmbedding Unit D f).eq_induced
+  simp only [modelTopology, hH, hUnit, instTopologicalSpaceProd, induced_inf, induced_compose]
+  change _ = _ ⊓ induced _ unitTopology
+  simp only [unitTopology, modelTopology, induced_compose]
+  rfl
+
 omit [TopologicalSpace X] [NormedAddCommGroup V] [NormedSpace ℂ V] [(x : X) → NormedSpace ℂ (E x)]
   in
 omit [(x : X) → NormedAddCommGroup (E x)] in

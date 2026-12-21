@@ -13,6 +13,7 @@ the permission granted by that license.
 
 module
 
+public import LeanPool.LatticeDiracDerivation.NativeVariation
 public import LeanPool.LatticeDiracDerivation.Metric.GapTest
 public import LeanPool.LatticeDiracDerivation.Metric.Dispersion
 

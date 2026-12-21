@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Counting unlabeled graphs below the partition barrier
+  description: A formal modular dynamic program for counting unlabeled simple graphs.
+    The development derives the Redfield–Pólya formula from Mathlib's SimpleGraph
+    isomorphism classes and groups cycle lengths by rough part through divisor counts.
+    It proves the modular output and uniqueness of reconstruction of n! times the
+    graph count from the residues at the constructed primes. It proves Rankin's
+    smooth-number bound and bounds the defined logarithmic-cost RAM charge and
+    storage formulas by exp(O(√n / log n)). The storage formula assumes streamed
+    enumeration.
+  authors:
+  - danil179
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05C30
+  - 05A15
+  - 68W40
+  - 11N25
+sources:
+- title: Counting Unlabeled Graphs in 2^{o(√n)} Time via Spectral GCD Diagonalization
+    and Rough-Part Decoupling
+  relationship: formalizes
+  id: https://github.com/danil179/GraphCounting/raw/5ea1c401356856b13e14e1dbeb9d4240126af375/paper/unlabeled_graphs_2_o_sqrt_n.pdf
+related_formalizations:
+- name: danil179/GraphCounting
+  id: https://github.com/danil179/GraphCounting
+  relationship: adapts
+  note: 'Source revision recorded on import: 5ea1c401356856b13e14e1dbeb9d4240126af375.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: GraphProof.numGraphs_fin_eq_sum_partitions
+  - declaration: GraphProof.AlgParams.crt_correct_of_crtPrimes
+  - declaration: GraphProof.totalBitCost_r2
+  - declaration: GraphProof.spaceBits_r2
+  - declaration: GraphProof.psi_polylog_upper
+automation:
+  methods:
+  - method: agent
+  notes: Lean Pool records the proofs as predominantly AI-generated. Gemini generated
+    the algorithm and initial paper drafts. Claude (Anthropic) performed the Lean
+    formalization, verification, and later paper revisions at danil179's direction.
+    The paper has no human author.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

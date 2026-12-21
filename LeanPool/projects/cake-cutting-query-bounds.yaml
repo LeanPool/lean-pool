@@ -1,0 +1,53 @@
+slug: cake-cutting-query-bounds
+title: Query lower bounds for envy-free cake cutting
+summary: >-
+  Every successful run of a correct deterministic Robertson–Webb interval-query
+  protocol on uniform valuations uses at least six queries for three agents.
+  The development models arbitrary measurable pieces, proves a lower bound of
+  two queries per agent for three or more agents, and formalizes the
+  Selfridge–Conway and Dubins–Spanier existence results.
+branch: game theory
+entry_module: LeanPool.CakeCutting
+authors:
+  - Lorenzo Coacci
+source:
+  title: "Three Agents Need Six Queries: A Machine-Checked Lower Bound for Envy-Free Cake Cutting"
+  url: https://hexagonmath.org/2612.02773v1
+  paper_url: https://hexagonmath.org/pdf/2612.02773v1
+  github_repo: lollococce/lean-envy-free-cake-cutting
+  commit: fa71822dfe0b6d3df6096e31ae36388138dd1975
+  announcement_url: https://hexagonmath.org/2612.02773v1
+  announcement_date: '2026-12-16'
+license: MIT
+status: verified
+provenance: AI
+provenance_note: The acknowledgments credit AI agents with writing the Lean code at Lorenzo Coacci's direction.
+main_declarations:
+  - Cake.three_agents_six
+  - Cake.combined_lower_bound
+  - Cake.selfridge_conway
+  - Cake.dubins_spanier
+main_results:
+  - declaration: Cake.three_agents_six
+    informal: Every completed uniform-profile run of a correct three-agent interval-query protocol uses at least six queries.
+    source_ref: Section 7 and Lean artifact declaration Cake.three_agents_six
+  - declaration: Cake.combined_lower_bound
+    informal: For n at least three, every such uniform-profile run uses at least n times the maximum of two and the floor of n divided by two.
+    source_ref: >-
+      Coacci, Sections 6–7. The boundary count uses Aziz et al., Lemmas 4.2–4.3 and Proposition 4.4.
+  - declaration: Cake.selfridge_conway
+    informal: Every three-agent valuation profile admits an envy-free allocation by the Selfridge–Conway construction.
+    source_ref: >-
+      Coacci, Theorem 6 for existence. The pinned Lean artifact's Cake.stage_one and Cake.stage_two
+      give the construction. Stage one compares both pieces in agent 0's valuation, including all
+      the trimmings in the trimmed recipient's piece.
+  - declaration: Cake.dubins_spanier
+    informal: Every positive finite number of agents admits a proportional allocation for any profile of atomless valuations.
+    source_ref: Section 3 and Dubins and Spanier, How to cut a cake fairly (1961).
+tags:
+  - cake-cutting
+  - fair-division
+  - query-complexity
+msc:
+  - 91B32
+  - 68Q17

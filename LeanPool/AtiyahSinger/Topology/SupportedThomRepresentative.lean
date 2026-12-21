@@ -51,24 +51,14 @@ local notation "Control" =>
 local notation "d" => a.datum.cutoffLinearMap ρ
 local notation "d'" => a.datum.inverse.cutoffLinearMap ρ
 
-/-- The prescribed graded tensor symbol on the complement of the zero control. -/
-def supportedThomBoundary : RelativeTriple PullSource PullTarget Controlᶜ where
-  linearEquiv z := thomTensorSymbolEquiv (d z.val.proj) (d' z.val.proj)
-    (ρ z.val.proj : ℝ) z.val.snd
-    (a.datum.cutoffHom_inverse_comp ρ U hU hcontrol hzero z.val.proj).1
-    (a.datum.cutoffHom_inverse_comp ρ U hU hcontrol hzero z.val.proj).2
-    ((supportedThom_symbol_properties E hinner a ρ U hU hcontrol hzero L hone).1 z)
-  continuous_total :=
-    (supportedThom_symbol_properties E hinner a ρ U hU hcontrol hzero L hone).2.1
-  continuous_symm :=
-    (supportedThom_symbol_properties E hinner a ρ U hU hcontrol hzero L hone).2.2
-
-/-- The supported Thom product has exactly the zero section over the enlarged base control. -/
-def supportedThomTriple : CompactSupportTriple PullSource PullTarget where
-  control := Control
-  isCompact_control := by
-    -- Compactness comes from the image of L under the original zero section.
-    convert hL.image (continuous_zero_section E) using 1
+/-- The zero section over a compact base set is compact. -/
+theorem isCompact_zeroSection_over_compact
+    {B : Type*} [TopologicalSpace B] {F : B → Type*} [∀ x, Zero (F x)]
+    [TopologicalSpace (TotalSpace Unit F)] {K : Set B} (hK : IsCompact K)
+    (hzero : Continuous (fun x ↦ (⟨x, 0⟩ : TotalSpace Unit F))) :
+    IsCompact {z : TotalSpace Unit F | z.proj ∈ K ∧ z.snd = 0} := by
+  have h : {z : TotalSpace Unit F | z.proj ∈ K ∧ z.snd = 0} =
+      (fun x ↦ (⟨x, 0⟩ : TotalSpace Unit F)) '' K := by
     ext z
     constructor
     · rintro ⟨hx, hv⟩
@@ -79,7 +69,33 @@ def supportedThomTriple : CompactSupportTriple PullSource PullTarget where
       rfl
     · rintro ⟨x, hx, rfl⟩
       exact ⟨hx, rfl⟩
+  rw [h]
+  exact hK.image hzero
+
+/-- The prescribed graded tensor symbol on the complement of the zero control. -/
+def supportedThomBoundary : RelativeTriple PullSource PullTarget Controlᶜ :=
+  have h := supportedThom_symbol_properties E hinner a ρ U hU hcontrol hzero L hone
+  { linearEquiv z := thomTensorSymbolEquiv (d z.val.proj) (d' z.val.proj)
+      (ρ z.val.proj : ℝ) z.val.snd
+      (a.datum.cutoffHom_inverse_comp ρ U hU hcontrol hzero z.val.proj).1
+      (a.datum.cutoffHom_inverse_comp ρ U hU hcontrol hzero z.val.proj).2 (h.1 z)
+    continuous_total := h.2.1
+    continuous_symm := h.2.2 }
+
+/-- The supported Thom product has exactly the zero section over the enlarged base control. -/
+def supportedThomTriple : CompactSupportTriple PullSource PullTarget where
+  control := Control
+  isCompact_control := isCompact_zeroSection_over_compact hL (continuous_zero_section E)
   boundary := supportedThomBoundary E hinner a ρ U hU hcontrol hzero L hone
+
+omit [LocallyCompactSpace X] in
+/-- The bundle symbol is the linear map underlying the supported boundary equivalence. -/
+theorem supportedThomTriple_boundary_toLinearMap
+    (z : ((supportedThomTriple E hinner a ρ U hU hcontrol hzero L hL hone).controlᶜ :
+      Set (TotalSpace Unit E))) :
+    ((supportedThomTriple E hinner a ρ U hU hcontrol hzero L hL hone).boundary.linearEquiv
+      z).toLinearMap = thomTensorSymbol (d z.val.proj) (d' z.val.proj) z.val.snd :=
+  rfl
 
 /-- The actual compact-support class of the tensor triple, with the original total-space target. -/
 def supportedThomProductClass : CompactSupportKZero (TotalSpace Unit E) :=
@@ -94,13 +110,9 @@ def supportedThomTripleData :
       T.control = Control ∧
       ∀ (z : (T.controlᶜ : Set (TotalSpace Unit E))) (w : PullSource z.val),
         T.boundary.linearEquiv z w =
-          thomTensorSymbol (d z.val.proj) (d' z.val.proj) z.val.snd w } := by
-  let T := supportedThomTriple E hinner a ρ U hU hcontrol hzero L hL hone
-  have hcontrolT : T.control = Control := rfl
-  have hboundary (z : (T.controlᶜ : Set (TotalSpace Unit E))) (w : PullSource z.val) :
-      T.boundary.linearEquiv z w =
-        thomTensorSymbol (d z.val.proj) (d' z.val.proj) z.val.snd w := rfl
-  clear_value T
-  exact ⟨T, hcontrolT, hboundary⟩
+          thomTensorSymbol (d z.val.proj) (d' z.val.proj) z.val.snd w } :=
+  ⟨supportedThomTriple E hinner a ρ U hU hcontrol hzero L hL hone, rfl,
+    fun z w ↦ LinearMap.congr_fun
+      (supportedThomTriple_boundary_toLinearMap E hinner a ρ U hU hcontrol hzero L hL hone z) w⟩
 
 end AtiyahSinger.ComplexBundle

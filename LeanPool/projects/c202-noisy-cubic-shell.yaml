@@ -1,0 +1,97 @@
+slug: c202-noisy-cubic-shell
+title: Predicting a central spin from a noisy cubic shell
+entry_module: LeanPool.NoisyCubicShell
+authors:
+- Mark Gladden
+- AbPh contributors
+source:
+  title: Predicting a central spin from a noisy cubic shell, v1
+  url: https://github.com/VanGogh7777/c202-lean/blob/c2e815f3429d40d5737dc614f6ca45284005a123/paper/C202_noisy_cubic_shell_v1.pdf
+  github_repo: VanGogh7777/c202-lean
+  commit: c2e815f3429d40d5737dc614f6ca45284005a123
+  paper: https://github.com/VanGogh7777/c202-lean/blob/c2e815f3429d40d5737dc614f6ca45284005a123/paper/C202_noisy_cubic_shell_v1.pdf
+status: verified
+provenance: AI
+provenance_note: Mark Gladden (VanGogh7777) authored and directed the research. Phaedrus assisted with research
+  and the original finite sources. DOT and OpenAI Codex contributed native and portable Lean proofs, checking
+  and review. Most Lean proof development was AI-assisted.
+main_declarations:
+- C202.selectedPhysicalLaw
+- C202.weakPrediction
+- C202.weakLimits
+- C202.conditionalPatternIndependence
+- C202.strongPrediction
+- C202.inverseRadiusThreshold
+- C202.oppositePanelProfileLaw
+tags:
+- mathematical-physics
+- bayes-risk
+- information-theory
+- p-adic-analysis
+summary: For the original cubic-shell spin experiment, the weak and strong prediction bounds give an attained
+  inverse-radius threshold for squared detector bias at sufficiently low activity. A decoder reads the strictly
+  open negative-y face in the strong regime. At fixed strict detector bias, the actual opposite z-panel risk
+  has a continuous two-adic profile, a singular empirical limit and an arithmetic characterization of convergence
+  to the thermal floor.
+branch: Mathematical physics and information theory
+main_results:
+- declaration: C202.selectedPhysicalLaw
+  informal: For the actual two-interaction Hamiltonian with activity u = exp(−2βJ) and 629856u < 1, the finite
+    contour heat cylinders converge to the selected heat law. Along the specified periods, the unconditioned
+    periodic Gibbs cylinders have the selected limit with independent uniform ground labels and the coupled
+    thermal field. The result holds on each finite packet.
+  source_ref: '[v1 §§1 and 6](https://github.com/VanGogh7777/c202-lean/blob/c2e815f3429d40d5737dc614f6ca45284005a123/paper/C202_noisy_cubic_shell_v1.pdf#page=1)
+    · [Lean statement](https://github.com/VanGogh7777/c202-lean/blob/c2e815f3429d40d5737dc614f6ca45284005a123/src/C202PhysicalBinding.lean#L37)
+    · [Native coverage](https://github.com/VanGogh7777/c202-lean/blob/c2e815f3429d40d5737dc614f6ca45284005a123/paper/NATIVE_COVERAGE_20261210.md)'
+- declaration: C202.weakPrediction
+  informal: For activity u ≥ 0 with 629856u < 1, detector bias δ in [0,1] and radius r+1, the shell-only Bayes
+    advantage is nonnegative and at most half the square root of (16 / sideLength r) · a₀ / (1−a₀)² when biasScale
+    r (δ²) ≤ a₀ < 1.
+  source_ref: '[v1 Theorem 1(1)](https://github.com/VanGogh7777/c202-lean/blob/c2e815f3429d40d5737dc614f6ca45284005a123/paper/C202_noisy_cubic_shell_v1.pdf#page=2)
+    · [Lean statement](https://github.com/VanGogh7777/c202-lean/blob/c2e815f3429d40d5737dc614f6ca45284005a123/src/C202InverseRadius.lean#L18)
+    · [Native coverage](https://github.com/VanGogh7777/c202-lean/blob/c2e815f3429d40d5737dc614f6ca45284005a123/paper/NATIVE_COVERAGE_20261210.md)'
+- declaration: C202.weakLimits
+  informal: At the same low activity, any radius-dependent detector bias in [0,1] eventually in a uniform
+    weak band with 0 ≤ a₀ < 1 has shell-only risk tending to chance. The Pearson divergence of the joint law
+    retaining the heat field tends to zero.
+  source_ref: '[v1 Theorem 1(1)](https://github.com/VanGogh7777/c202-lean/blob/c2e815f3429d40d5737dc614f6ca45284005a123/paper/C202_noisy_cubic_shell_v1.pdf#page=2)
+    · [Lean statement](https://github.com/VanGogh7777/c202-lean/blob/c2e815f3429d40d5737dc614f6ca45284005a123/src/C202InverseRadius.lean#L26)
+    · [Native coverage](https://github.com/VanGogh7777/c202-lean/blob/c2e815f3429d40d5737dc614f6ca45284005a123/paper/NATIVE_COVERAGE_20261210.md)'
+- declaration: C202.conditionalPatternIndependence
+  informal: For any r, bias with |δ| ≤ 1 and any two heat patterns on the actual center-and-shell packet,
+    the conditional target-and-shell Pearson divergences are equal.
+  source_ref: '[v1 Theorem 1(1)](https://github.com/VanGogh7777/c202-lean/blob/c2e815f3429d40d5737dc614f6ca45284005a123/paper/C202_noisy_cubic_shell_v1.pdf#page=2)
+    · [Lean statement](https://github.com/VanGogh7777/c202-lean/blob/c2e815f3429d40d5737dc614f6ca45284005a123/src/C202InverseRadius.lean#L41)
+    · [Native coverage](https://github.com/VanGogh7777/c202-lean/blob/c2e815f3429d40d5737dc614f6ca45284005a123/paper/NATIVE_COVERAGE_20261210.md)'
+- declaration: C202.strongPrediction
+  informal: At u ≥ 0, 629856u < 1, B ≥ 131072 and 157464u exp(24B) ≤ 1/9, any bias sequence in [0,1] with
+    δ(R)²R eventually at least 52428800 gives full-shell Bayes risk tending to (1−m(u))/2. A sequence of decisions
+    on the strictly open negative-y face obtains the same thermal floor.
+  source_ref: '[v1 Theorem 1(2) and §7](https://github.com/VanGogh7777/c202-lean/blob/c2e815f3429d40d5737dc614f6ca45284005a123/paper/C202_noisy_cubic_shell_v1.pdf#page=2)
+    · [Lean statement](https://github.com/VanGogh7777/c202-lean/blob/c2e815f3429d40d5737dc614f6ca45284005a123/src/C202InverseRadius.lean#L47)
+    · [Native coverage](https://github.com/VanGogh7777/c202-lean/blob/c2e815f3429d40d5737dc614f6ca45284005a123/paper/NATIVE_COVERAGE_20261210.md)'
+- declaration: C202.inverseRadiusThreshold
+  informal: Under the strong-regime activity and coefficient hypotheses, for each error strictly between the
+    thermal floor and chance, the least admissible squared bias exists for every sufficiently large radius
+    r+1. Its lower and upper bounds are 1/[1152 exp(1) (r+1)] and 52428800/(r+1), and the infimum is asymptotically
+    of inverse-radius order.
+  source_ref: '[v1 Theorem 1(2)](https://github.com/VanGogh7777/c202-lean/blob/c2e815f3429d40d5737dc614f6ca45284005a123/paper/C202_noisy_cubic_shell_v1.pdf#page=2)
+    · [Lean statement](https://github.com/VanGogh7777/c202-lean/blob/c2e815f3429d40d5737dc614f6ca45284005a123/src/C202InverseRadius.lean#L61)
+    · [Native coverage](https://github.com/VanGogh7777/c202-lean/blob/c2e815f3429d40d5737dc614f6ca45284005a123/paper/NATIVE_COVERAGE_20261210.md)'
+- declaration: C202.oppositePanelProfileLaw
+  informal: For u ≥ 0, 629856u < 1 and fixed 0 < δ < 1, the difference between the actual opposite z-panel
+    risk and one continuous two-adic profile evaluated at the radius tends to zero as the radius tends to
+    infinity. The same profile has superpolynomial oscillation bounds
+    on congruence classes and its normalized additive Haar pushforward is the weak limit of the empirical
+    laws over positive radii. Its range equals the limiting support and is infinite, with upper box dimension
+    and Lebesgue measure zero. The limit is singular and has no atom at the thermal floor, which is attained
+    by the profile only at zero. For each divergent radius sequence, risk tends to that floor exactly when
+    the largest power of two dividing the radius diverges.
+  source_ref: '[v1 pp. 11–12](https://github.com/VanGogh7777/c202-lean/blob/c2e815f3429d40d5737dc614f6ca45284005a123/paper/C202_noisy_cubic_shell_v1.pdf#page=11)
+    · [Lean statement](https://github.com/VanGogh7777/c202-lean/blob/c2e815f3429d40d5737dc614f6ca45284005a123/src/C202OppositePanelLaw.lean#L41)
+    · [Native coverage](https://github.com/VanGogh7777/c202-lean/blob/c2e815f3429d40d5737dc614f6ca45284005a123/paper/NATIVE_COVERAGE_20261210.md)'
+msc:
+- 82B20
+- 62C10
+- 28C10
+license: Apache-2.0

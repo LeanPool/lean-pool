@@ -95,8 +95,11 @@ private theorem continuous_exteriorPullbackLift (f : C(X, Y)) :
   exact hwedge.comp htuple
 
 private def exteriorParityPullbackIso (f : C(X, Y)) (i : ZMod 2) :
-    Iso (fun x : X ↦ CliffordAlgebra.evenOdd (0 : QuadraticForm ℂ ((f *ᵖ E) x)) i)
-      (f *ᵖ fun y ↦ CliffordAlgebra.evenOdd (0 : QuadraticForm ℂ (E y)) i) := by
+    @Iso X (fun x : X ↦ CliffordAlgebra.evenOdd (0 : QuadraticForm ℂ ((f *ᵖ E) x)) i)
+      (f *ᵖ fun y ↦ CliffordAlgebra.evenOdd (0 : QuadraticForm ℂ (E y)) i) _ _ _ _
+      (exteriorParityTopology (E := f *ᵖ E) i)
+      (Pullback.TotalSpace.topologicalSpace Unit
+        (fun y ↦ CliffordAlgebra.evenOdd (0 : QuadraticForm ℂ (E y)) i) f) := by
   let W := fun y ↦ ExteriorAlgebra ℂ (E y)
   let V := fun x ↦ ExteriorAlgebra ℂ ((f *ᵖ E) x)
   have hlift := continuous_exteriorPullbackLift E f
@@ -138,6 +141,25 @@ theorem exteriorParity_pullback_comparison (f : C(X, Y)) (i : ZMod 2) :
         (f *ᵖ fun y ↦ CliffordAlgebra.evenOdd (0 : QuadraticForm ℂ (E y)) i),
       ∀ x w, e.linearEquiv x w = w := by
   exact ⟨exteriorParityPullbackIso E f i, fun _ _ ↦ rfl⟩
+
+private theorem topology_eq_of_identityHomeomorph {W : Type*}
+    (a b : TopologicalSpace W) (e : @Homeomorph W W a b) (identity : ∀ w, e w = w) :
+    a = b := by
+  let inverse := @Homeomorph.symm W W a b e
+  have forward : @Continuous W W a b id :=
+    @Continuous.congr W W a b _ _ (@Homeomorph.continuous W W a b e) identity
+  have backward : @Continuous W W b a id :=
+    @Continuous.congr W W b a _ _ (@Homeomorph.continuous W W b a inverse) fun w ↦
+      (congrArg inverse (identity w).symm).trans (@Homeomorph.symm_apply_apply W W a b e w)
+  exact le_antisymm (continuous_id_iff_le.mp forward) (continuous_id_iff_le.mp backward)
+
+/-- The native exterior-parity pullback uses the same topology on the same fibers. -/
+theorem exteriorParityTopology_pullback_eq (f : C(X, Y)) (i : ZMod 2) :
+    exteriorParityTopology (E := f *ᵖ E) i =
+      Pullback.TotalSpace.topologicalSpace Unit
+        (fun y ↦ CliffordAlgebra.evenOdd (0 : QuadraticForm ℂ (E y)) i) f := by
+  let e := (exteriorParityPullbackIso E f i).totalHomeomorph
+  exact topology_eq_of_identityHomeomorph _ _ e (fun _ ↦ rfl)
 
 private def sumPullbackIso {G H : Y → Type _}
     [∀ y, AddCommGroup (G y)] [∀ y, Module ℂ (G y)]

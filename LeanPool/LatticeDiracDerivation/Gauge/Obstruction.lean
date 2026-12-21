@@ -13,7 +13,8 @@ the permission granted by that license.
 
 module
 
-public import LeanPool.LatticeDiracDerivation.SubstrateAction
+public import LeanPool.LatticeDiracDerivation.NativeAction
+public import LeanPool.LatticeDiracDerivation.Core.SubstrateAction
 
 /-! # A two-site test of the actual substrate potential -/
 

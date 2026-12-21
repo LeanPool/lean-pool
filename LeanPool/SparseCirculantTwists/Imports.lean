@@ -1,0 +1,96 @@
+/-
+Copyright (c) 2026 Lean Pool contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Lean Pool contributors
+-/
+module  -- shake: keep-all --deprecated_module: ignore
+
+-- Generated project imports; run `lake exe mk_all`.
+public import LeanPool.SparseCirculantTwists
+public import LeanPool.SparseCirculantTwists.Additive
+public import LeanPool.SparseCirculantTwists.Base101
+public import LeanPool.SparseCirculantTwists.Base101Graph
+public import LeanPool.SparseCirculantTwists.Base101Trig
+public import LeanPool.SparseCirculantTwists.Budget
+public import LeanPool.SparseCirculantTwists.CertBounds
+public import LeanPool.SparseCirculantTwists.CertTable
+public import LeanPool.SparseCirculantTwists.Certificate1019
+public import LeanPool.SparseCirculantTwists.Checks
+public import LeanPool.SparseCirculantTwists.Correspondence
+public import LeanPool.SparseCirculantTwists.CubeDouble
+public import LeanPool.SparseCirculantTwists.CubeEndpoint
+public import LeanPool.SparseCirculantTwists.CubeEquality
+public import LeanPool.SparseCirculantTwists.CubeGrid
+public import LeanPool.SparseCirculantTwists.CubeSlice
+public import LeanPool.SparseCirculantTwists.CubeSpectral
+public import LeanPool.SparseCirculantTwists.CubeStrict
+public import LeanPool.SparseCirculantTwists.CubeUnit
+public import LeanPool.SparseCirculantTwists.Decimal
+public import LeanPool.SparseCirculantTwists.Degree
+public import LeanPool.SparseCirculantTwists.Dyadic
+public import LeanPool.SparseCirculantTwists.Energy
+public import LeanPool.SparseCirculantTwists.Exact1019
+public import LeanPool.SparseCirculantTwists.Fourier
+public import LeanPool.SparseCirculantTwists.Gadget
+public import LeanPool.SparseCirculantTwists.GadgetExamples
+public import LeanPool.SparseCirculantTwists.GadgetGraph
+public import LeanPool.SparseCirculantTwists.GadgetLimit
+public import LeanPool.SparseCirculantTwists.GadgetTail
+public import LeanPool.SparseCirculantTwists.GapLimit
+public import LeanPool.SparseCirculantTwists.General
+public import LeanPool.SparseCirculantTwists.GeneralCount
+public import LeanPool.SparseCirculantTwists.GeneralDual
+public import LeanPool.SparseCirculantTwists.GeneralPacking
+public import LeanPool.SparseCirculantTwists.GeneralQuotient
+public import LeanPool.SparseCirculantTwists.Global
+public import LeanPool.SparseCirculantTwists.Jacobian
+public import LeanPool.SparseCirculantTwists.LowerAsymptotic
+public import LeanPool.SparseCirculantTwists.LowerChoice
+public import LeanPool.SparseCirculantTwists.LowerDefs
+public import LeanPool.SparseCirculantTwists.LowerInterval
+public import LeanPool.SparseCirculantTwists.LowerKernel
+public import LeanPool.SparseCirculantTwists.LowerMass
+public import LeanPool.SparseCirculantTwists.LowerProbability
+public import LeanPool.SparseCirculantTwists.LowerSeries
+public import LeanPool.SparseCirculantTwists.LowerSupport
+public import LeanPool.SparseCirculantTwists.LowerUnion
+public import LeanPool.SparseCirculantTwists.Main
+public import LeanPool.SparseCirculantTwists.Minimum
+public import LeanPool.SparseCirculantTwists.ModePacking
+public import LeanPool.SparseCirculantTwists.Model
+public import LeanPool.SparseCirculantTwists.Original
+public import LeanPool.SparseCirculantTwists.Paired
+public import LeanPool.SparseCirculantTwists.Seed1019
+public import LeanPool.SparseCirculantTwists.SharpBinary
+public import LeanPool.SparseCirculantTwists.SharpEquality
+public import LeanPool.SparseCirculantTwists.SharpGenerators
+public import LeanPool.SparseCirculantTwists.SharpGraph
+public import LeanPool.SparseCirculantTwists.SharpHamming
+public import LeanPool.SparseCirculantTwists.SharpModes
+public import LeanPool.SparseCirculantTwists.SharpPacking
+public import LeanPool.SparseCirculantTwists.SharpPackingExample
+public import LeanPool.SparseCirculantTwists.SharpPackingPhase
+public import LeanPool.SparseCirculantTwists.SharpPackingStable
+public import LeanPool.SparseCirculantTwists.SharpPolynomial
+public import LeanPool.SparseCirculantTwists.SharpPrime
+public import LeanPool.SparseCirculantTwists.SharpThreshold
+public import LeanPool.SparseCirculantTwists.SharpTorsion
+public import LeanPool.SparseCirculantTwists.SqrtCount
+public import LeanPool.SparseCirculantTwists.SqrtCountDefs
+public import LeanPool.SparseCirculantTwists.SqrtCountSmall
+public import LeanPool.SparseCirculantTwists.SqrtEndpoint
+public import LeanPool.SparseCirculantTwists.SqrtGap
+public import LeanPool.SparseCirculantTwists.SqrtLoss
+public import LeanPool.SparseCirculantTwists.SqrtMin
+public import LeanPool.SparseCirculantTwists.SqrtMix
+public import LeanPool.SparseCirculantTwists.SqrtMixBlocks
+public import LeanPool.SparseCirculantTwists.SqrtMixBound
+public import LeanPool.SparseCirculantTwists.SqrtMixDraw
+public import LeanPool.SparseCirculantTwists.SqrtMixGrid
+public import LeanPool.SparseCirculantTwists.SqrtProb
+public import LeanPool.SparseCirculantTwists.SqrtScale
+public import LeanPool.SparseCirculantTwists.SqrtSum
+public import LeanPool.SparseCirculantTwists.SqrtUniform
+public import LeanPool.SparseCirculantTwists.Stability
+public import LeanPool.SparseCirculantTwists.Submission
+public import LeanPool.SparseCirculantTwists.Ternary
