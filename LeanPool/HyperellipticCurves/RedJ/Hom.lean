@@ -6,6 +6,7 @@ Authors: Michael Stoll
 module
 
 -- Import paths adapted for Lean Pool; local option overrides removed.
+-- Lean Pool also streamlined proof elaboration in this file.
 
 public import LeanPool.HyperellipticCurves.RedJ.Def
 public import LeanPool.HyperellipticCurves.RedJ.Stability
@@ -49,6 +50,11 @@ theorem mk0_eq_mk0_of_isPrincipal_mul_eq {R : Type*} [CommRing R] [IsDedekindDom
   rw [← mk0_mul_left_of_isPrincipal hX₁ hY₁ hp₁, ← mk0_mul_left_of_isPrincipal hX₂ hY₂ hp₂]
   congr 1
   exact Subtype.ext heq
+
+private theorem map_span_singleton_mul {R S : Type*} [CommRing R] [CommRing S]
+    (φ : R →+* S) (x : R) (I : Ideal R) :
+    (Ideal.span {x} * I).map φ = Ideal.span {φ x} * I.map φ := by
+  rw [Ideal.map_mul, Ideal.map_span, Set.image_singleton]
 
 section RedJExtend
 
@@ -338,11 +344,12 @@ theorem isRedJPair_unique (hf : f.Monic) (hdeg : 0 < f.natDegree)
   have : IsScalarTower L₁ L₃ L₄ := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
   have : IsScalarTower L₂ L₃ L₄ := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
   -- extend the connecting equation to L₄
-  have hspan₄ := congrArg
-    (Ideal.map (HypRing.baseChangeTo _ (map_map_algebraMap_eq f L₃ L₄))) hspan
-  rw [Ideal.map_mul, Ideal.map_mul, Ideal.map_span, Set.image_singleton, Ideal.map_span,
-    Set.image_singleton, extendNZ_map_baseChangeTo L₁ L₃ L₄ I₁,
-    extendNZ_map_baseChangeTo L₂ L₃ L₄ I₂] at hspan₄
+  let baseChange := HypRing.baseChangeTo _ (map_map_algebraMap_eq f L₃ L₄)
+  have mapLeft := (map_span_singleton_mul baseChange h (extendNZ (f := f) L₁ L₃ I₁).1).trans
+    (congrArg (Ideal.span {baseChange h} * ·) (extendNZ_map_baseChangeTo L₁ L₃ L₄ I₁))
+  have mapRight := (map_span_singleton_mul baseChange k (extendNZ (f := f) L₂ L₃ I₂).1).trans
+    (congrArg (Ideal.span {baseChange k} * ·) (extendNZ_map_baseChangeTo L₂ L₃ L₄ I₂))
+  have hspan₄ := mapLeft.symm.trans ((congrArg (Ideal.map baseChange) hspan).trans mapRight)
   -- the principal parts have principal reductions
   have hkh := isPrincipal_redIdealBar_span_baseChangeTo L₃ L₄ hf hdeg hN0 hsplitN hsqN h
     hh0 (dvd_mul_right _ _)
@@ -382,13 +389,15 @@ theorem redJ_mul (hf : f.Monic) (hdeg : 0 < f.natDegree)
     hs₁.map_baseChangeTo _
   have hs₂' : SplitSupported (extendNZ (f := f) L₂ L₃ I₂).1 :=
     hs₂.map_baseChangeTo _
-  refine (IsRedJPair.redJ_eq hf hdeg ⟨L₃, inferInstance,
-    extendNZ L₁ L₃ I₁ * extendNZ L₂ L₃ I₂, ?_, ?_, ?_⟩)
-  · exact hs₁'.mul hs₂'
-  · rw [map_mul, hypJacMap_eq_mk0_extendNZ (L' := L₃) hc₁,
-      hypJacMap_eq_mk0_extendNZ (L' := L₃) hc₂, ← MonoidHom.map_mul ClassGroup.mk0]
-  · rw [hr₁, hr₂]
-    exact (mk0_redIdealBar_extendNZ_mul L₁ L₂ L₃ I₁ I₂ hs₁ hs₂).symm
+  have hpair : IsRedJPair (c₁ * c₂) (redJ c₁ * redJ c₂) := by
+    refine ⟨L₃, inferInstance, extendNZ L₁ L₃ I₁ * extendNZ L₂ L₃ I₂, hs₁'.mul hs₂', ?_, ?_⟩
+    · exact (map_mul (HypJac.map (K' := L₃) (f.map (algebraMap O K))) c₁ c₂).trans
+        ((congrArg₂ (· * ·) (hypJacMap_eq_mk0_extendNZ (L' := L₃) hc₁)
+          (hypJacMap_eq_mk0_extendNZ (L' := L₃) hc₂)).trans
+            (MonoidHom.map_mul ClassGroup.mk0 (extendNZ L₁ L₃ I₁) (extendNZ L₂ L₃ I₂)).symm)
+    · exact (congrArg₂ (· * ·) hr₁ hr₂).trans
+        (mk0_redIdealBar_extendNZ_mul L₁ L₂ L₃ I₁ I₂ hs₁ hs₂).symm
+  exact hpair.redJ_eq hf hdeg
 
 /-- **The reduction homomorphism on the Jacobian** (`def:redJ`, `thm:redJ-hom`). -/
 noncomputable def redJHom (hf : f.Monic) (hdeg : 0 < f.natDegree) :
