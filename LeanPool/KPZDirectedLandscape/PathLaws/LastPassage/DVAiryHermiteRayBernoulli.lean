@@ -147,8 +147,8 @@ theorem brownianMelonLaw_normalized_ray_count_pgf (n : ℕ)
   · have h := (integrable_map_measure hG.aestronglyMeasurable hE.aemeasurable).1
       (hobs.symm ▸ hmap)
     simpa only [Function.comp_def, hcount] using h
-  · have he := integral_map (μ := (brownianMelonLaw n : Measure _)) hE.aemeasurable
-    hG.aestronglyMeasurable
+  · have he := integral_map (μ := (brownianMelonLaw n : Measure _))
+      hE.aemeasurable hG.aestronglyMeasurable
     have hv := integral_map (μ := brownianChamberEntranceHistoryLaw n t 1) hV.aemeasurable
       hG.aestronglyMeasurable
     rw [hobs] at he
@@ -405,7 +405,7 @@ private theorem map_eq_of_bounded_count_pgfs {α β : Type*} [MeasurableSpace α
   intro k
   by_cases hk : k ∈ Finset.range (n + 1)
   · have hc := congrArg (fun q : Polynomial ℝ => q.coeff k) he
-    simp only [P, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial,
+    simp only [P, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial, Finsupp.single_apply,
       Finset.sum_ite_eq', hk, ite_true] at hc
     exact (ENNReal.toReal_eq_toReal_iff' (measure_ne_top _ _) (measure_ne_top _ _)).mp hc
   · rw [Measure.map_apply hC (measurableSet_singleton k),

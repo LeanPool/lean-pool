@@ -89,8 +89,11 @@ theorem brownian_melon_jump_fixed_rank_tight_of_deps
     (fun n k B => realJump(n, B, k, x, y, hx)) ?_ j y ?_ ?_
   · intro n k
     split_ifs
-    · exact (measurable_sheetMelonJumpAt _ (by unfold airySheetPhysicalStart; positivity) _).comp
-      (continuous_sheetBrownianMelon n).measurable
+    · have hstart : 0 ≤ airySheetPhysicalStart ⟨n + 1, Nat.succ_pos n⟩ x := by
+        unfold airySheetPhysicalStart
+        positivity
+      exact (measurable_sheetMelonJumpAt _ hstart _).comp
+        (continuous_sheetBrownianMelon n).measurable
     · exact measurable_const
     · exact measurable_const
   -- The reversed optimizer coordinates are ordered and bounded by the endpoint.

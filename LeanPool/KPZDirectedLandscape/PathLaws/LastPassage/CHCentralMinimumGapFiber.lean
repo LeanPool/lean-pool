@@ -8,6 +8,7 @@ module
 
 /- Modified by Lean Pool contributors when importing this project. -/
 
+import Mathlib.Analysis.Real.Pi.Bounds
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.CHExteriorCentralActualTilt
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.CHPairFirstHitNearContact
 public import LeanPool.KPZDirectedLandscape.PathLaws.BrownianBridgeGibbs.AffineRescaling
@@ -409,7 +410,7 @@ noncomputable def chCentralReconstructed {s t T : ℝ} (hs : 0 < s) (hst : s < t
     ((q.1 i).2 ⟨t, le_rfl, htT.le⟩) (ContinuousMap.const NNReal 0)
 
 /-- The reconstructed literal adjacent small-gap event in (56). -/
-def chCentralReconstructedSmallGap {s t T : ℝ} (hs : 0 < s) (hst : s < t)
+noncomputable def chCentralReconstructedSmallGap {s t T : ℝ} (hs : 0 < s) (hst : s < t)
     (htT : t < T) (n : ℕ) (δ : ℝ) : Set (CHExteriorCentralCoordinates n s t T) :=
   chCentralReconstructed hs hst htT ⁻¹' chCentralSmallGap n δ
 

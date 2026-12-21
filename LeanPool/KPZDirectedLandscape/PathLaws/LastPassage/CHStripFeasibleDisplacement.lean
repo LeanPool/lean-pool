@@ -94,8 +94,8 @@ theorem leftCutRow_pieces {T : ℝ≥0} (h : (1 : ℝ≥0) < T) (x y : ℝ)
 /-- The Borel representative of the actual-height graph at the left cut of
 Corwin–Hammond Lemma 5.10 uses one positive bottom margin on both strips,
 as in `ch_bridge_product_measurable_wall_conditioning`. -/
-def leftCutGraph {n : ℕ} {T : ℝ} (h : 1 < T) (x y : Fin (n+1) → ℝ)
-    (f : Interval T → ℝ) : Set ((Fin (n+1) → Pieces T h.le) × (Fin (n+1) → ℝ)) :=
+def leftCutGraph {n : ℕ} {T : ℝ} (h : 1 < T) (x y : Fin (n + 1) → ℝ)
+    (f : Interval T → ℝ) : Set ((Fin (n + 1) → Pieces T h.le) × (Fin (n + 1) → ℝ)) :=
   {q | (∀ t ∈ stripTimes T, StrictAnti (fun i => leftCutRow h (x i) (y i) (q.1 i) (q.2 i) t)) ∧
     ∃ δ : ℝ, 0 < δ ∧ ∀ t ∈ stripTimes T,
       f t + δ ≤ leftCutRow h (x (Fin.last n)) (y (Fin.last n)) (q.1 (Fin.last n)) (q.2 (Fin.last n))
@@ -103,23 +103,23 @@ def leftCutGraph {n : ℕ} {T : ℝ} (h : 1 < T) (x y : Fin (n+1) → ℝ)
 
 /-- The literal feasible-height graph from the pointwise strip tests in
 Corwin–Hammond Lemma 5.10. -/
-def leftCutLiteralGraph {n : ℕ} {T : ℝ} (h : 1 < T) (x y : Fin (n+1) → ℝ)
-    (f : Interval T → ℝ) : Set ((Fin (n+1) → Pieces T h.le) × (Fin (n+1) → ℝ)) :=
+def leftCutLiteralGraph {n : ℕ} {T : ℝ} (h : 1 < T) (x y : Fin (n + 1) → ℝ)
+    (f : Interval T → ℝ) : Set ((Fin (n + 1) → Pieces T h.le) × (Fin (n + 1) → ℝ)) :=
   {q | (∀ t ∈ stripTimes T, StrictAnti (fun i => leftCutRow h (x i) (y i) (q.1 i) (q.2 i) t)) ∧
     ∀ t ∈ stripTimes T,
       f t < leftCutRow h (x (Fin.last n)) (y (Fin.last n)) (q.1 (Fin.last n)) (q.2 (Fin.last n)) t}
 
 private theorem leftCut_chamber_at_cut {n : ℕ} {T : ℝ} (h : 1 < T)
-    (x y z : Fin (n+1) → ℝ) (p : Fin (n+1) → Pieces T h.le)
+    (x y z : Fin (n + 1) → ℝ) (p : Fin (n + 1) → Pieces T h.le)
     (ho : ∀ t ∈ stripTimes T, StrictAnti (fun i => leftCutRow h (x i) (y i) (p i) (z i) t)) :
     StrictAnti z := by
   have hs : leftCut h.le ∈ stripTimes T := Or.inl le_rfl
-  have hc (i : Fin (n+1)) : leftCutRow h (x i) (y i) (p i) (z i) (leftCut h.le) = z i := by
+  have hc (i : Fin (n + 1)) : leftCutRow h (x i) (y i) (p i) (z i) (leftCut h.le) = z i := by
     simp [leftCutRow, leftCut, glue_midpoint, div_self (sub_pos.mpr h).ne']
   simpa only [hc] using ho _ hs
 
 private theorem leftCut_displace_rows {n : ℕ} {T : ℝ} (h : 1 < T)
-    (x y z d : Fin (n+1) → ℝ) (p : Fin (n+1) → Pieces T h.le)
+    (x y z d : Fin (n + 1) → ℝ) (p : Fin (n + 1) → Pieces T h.le)
     (hdec : Antitone d) (hnonneg : ∀ i, 0 ≤ d i)
     (ho : ∀ t ∈ stripTimes T, StrictAnti (fun i => leftCutRow h (x i) (y i) (p i) (z i) t)) :
     (∀ t ∈ stripTimes T, StrictAnti (fun i => leftCutRow h (x i) (y i) (p i) ((z + d) i) t)) ∧
@@ -128,7 +128,7 @@ private theorem leftCut_displace_rows {n : ℕ} {T : ℝ} (h : 1 < T)
   let w (t : Interval T) := min (t : ℝ) ((T - (t : ℝ)) / (T - 1))
   have hw (t : Interval T) : 0 ≤ w t :=
     le_min t.2.1 (div_nonneg (sub_nonneg.mpr t.2.2) (sub_pos.mpr h).le)
-  have hadd (i : Fin (n+1)) (t : Interval T) :
+  have hadd (i : Fin (n + 1)) (t : Interval T) :
       leftCutRow h (x i) (y i) (p i) ((z + d) i) t =
         leftCutRow h (x i) (y i) (p i) (z i) t + w t * d i := by
     simp only [leftCutRow, ContinuousMap.add_apply, ContinuousMap.coe_mk, Pi.add_apply, w]
@@ -145,14 +145,14 @@ private theorem leftCut_displace_rows {n : ℕ} {T : ℝ} (h : 1 < T)
 /-- The actual-height sections of the Borel representative are decreasing and
 stable under Definition 5.11 displacements. Equation (43) gives the translated
 preimage in centered coordinates. -/
-theorem leftCutGraph_sections {n : ℕ} {T : ℝ} (h : 1 < T) (x y : Fin (n+1) → ℝ)
-    (f : Interval T → ℝ) (p : Fin (n+1) → Pieces T h.le) :
-    let a : Fin (n+1) → ℝ := fun i => x i + (y i - x i) / T
+theorem leftCutGraph_sections {n : ℕ} {T : ℝ} (h : 1 < T) (x y : Fin (n + 1) → ℝ)
+    (f : Interval T → ℝ) (p : Fin (n + 1) → Pieces T h.le) :
+    let a : Fin (n + 1) → ℝ := fun i => x i + (y i - x i) / T
     let Q := {z | (p, z) ∈ leftCutGraph h x y f}
     (∀ z ∈ Q, StrictAnti z) ∧
       (∀ z ∈ Q, ∀ d, Antitone d → (∀ i, 0 ≤ d i) → z + d ∈ Q) ∧
       {N | (p, fun i => a i + N i) ∈ leftCutGraph h x y f} =
-        (fun N : Fin (n+1) → ℝ => a + N) ⁻¹' Q := by
+        (fun N : Fin (n + 1) → ℝ => a + N) ⁻¹' Q := by
   refine ⟨fun z hz => leftCut_chamber_at_cut h x y z p hz.1, ?_, rfl⟩
   intro z hz d hdec hnonneg
   obtain ⟨horder, hraise⟩ := leftCut_displace_rows h x y z d p hdec hnonneg hz.1
@@ -163,22 +163,22 @@ theorem leftCutGraph_sections {n : ℕ} {T : ℝ} (h : 1 < T) (x y : Fin (n+1) �
 actual-height chamber. The common nonnegative tent preserves pointwise strict
 clearance under every Definition 5.11 displacement. Equation (43) translates
 the entire section into centered coordinates. -/
-theorem leftCutLiteralGraph_sections {n : ℕ} {T : ℝ} (h : 1 < T) (x y : Fin (n+1) → ℝ)
-    (f : Interval T → ℝ) (p : Fin (n+1) → Pieces T h.le) :
-    let a : Fin (n+1) → ℝ := fun i => x i + (y i - x i) / T
+theorem leftCutLiteralGraph_sections {n : ℕ} {T : ℝ} (h : 1 < T) (x y : Fin (n + 1) → ℝ)
+    (f : Interval T → ℝ) (p : Fin (n + 1) → Pieces T h.le) :
+    let a : Fin (n + 1) → ℝ := fun i => x i + (y i - x i) / T
     let Q := {z | (p, z) ∈ leftCutLiteralGraph h x y f}
     (∀ z ∈ Q, StrictAnti z) ∧
       (∀ z ∈ Q, ∀ d, StrictAnti d → (∀ i, 0 < d i) → z + d ∈ Q) ∧
       {N | (p, fun i => a i + N i) ∈ leftCutLiteralGraph h x y f} =
-        (fun N : Fin (n+1) → ℝ => a + N) ⁻¹' Q := by
+        (fun N : Fin (n + 1) → ℝ => a + N) ⁻¹' Q := by
   refine ⟨fun z hz => leftCut_chamber_at_cut h x y z p hz.1, ?_, rfl⟩
   intro z hz d hdec hpos
   obtain ⟨horder, hraise⟩ := leftCut_displace_rows h x y z d p hdec.antitone
     (fun i => (hpos i).le) hz.1
   exact ⟨horder, fun t ht => (hz.2 t ht).trans_le (hraise _ _)⟩
 
-private theorem strictMono_rev_iff {n : ℕ} (v : Fin (n+1) → ℝ) :
-    StrictMono (fun i : Fin (n+1) => v i.rev) ↔ StrictAnti v := by
+private theorem strictMono_rev_iff {n : ℕ} (v : Fin (n + 1) → ℝ) :
+    StrictMono (fun i : Fin (n + 1) => v i.rev) ↔ StrictAnti v := by
   rw [← adjacent_order_iff_reversed_strictMono, Fin.strictAnti_iff_succ_lt]
 
 /-- At the physical left cut of Corwin–Hammond Lemma 5.10, condition the literal
@@ -189,7 +189,7 @@ observed pieces and actual heights using `ch_brownian_bridge_vector_split_law`.
 The uniform-margin graph is Borel in those coordinates. The literal graph
 is measurable in the completion of the same law by measurable reconstruction. -/
 theorem left_cut_measurable_floor {n : ℕ} {T : ℝ≥0} (hT : 2 < (T : ℝ))
-    (x y : Fin (n+1) → ℝ) (hx : StrictAnti x) (hy : StrictAnti y)
+    (x y : Fin (n + 1) → ℝ) (hx : StrictAnti x) (hy : StrictAnti y)
     (f : Interval T → ℝ) (g : C(Interval T, ℝ)) (hfg : ∀ t, f t ≤ g t)
     (hxg : g ⟨0, le_rfl, T.coe_nonneg⟩ < x (Fin.last n))
     (hyg : g ⟨T, T.coe_nonneg, le_rfl⟩ < y (Fin.last n)) :
@@ -198,13 +198,13 @@ theorem left_cut_measurable_floor {n : ℕ} {T : ℝ≥0} (hT : 2 < (T : ℝ))
     let h₀ : (0 : ℝ) < T := zero_lt_one.trans h
     let μ := Measure.pi fun i => (brownianBridgeLaw h₀ (x i.rev) (y i.rev)
       standardWienerPathLaw : Measure C(Interval T, ℝ))
-    let A := {p : Fin (n+1) → C(Interval T, ℝ) |
+    let A := {p : Fin (n + 1) → C(Interval T, ℝ) |
       (∀ t ∈ stripTimes T, StrictMono (fun i => p i t)) ∧ ∀ t ∈ stripTimes T, f t < p 0 t}
-    let B := {p : Fin (n+1) → C(Interval T, ℝ) |
+    let B := {p : Fin (n + 1) → C(Interval T, ℝ) |
       (∀ t ∈ stripTimes T, StrictMono (fun i => p i t)) ∧
         ∃ δ : ℝ, 0 < δ ∧ ∀ t ∈ stripTimes T, f t + δ ≤ p 0 t}
-    let obs := fun (p : Fin (n+1) → C(Interval T, ℝ)) i => leftCutPieces h (x i) (y i) (p i.rev)
-    let raw := fun q : (Fin (n+1) → Pieces T h₁.le) × (Fin (n+1) → ℝ) =>
+    let obs := fun (p : Fin (n + 1) → C(Interval T, ℝ)) i => leftCutPieces h (x i) (y i) (p i.rev)
+    let raw := fun q : (Fin (n + 1) → Pieces T h₁.le) × (Fin (n + 1) → ℝ) =>
       (fun i => (q.1 i).1, q.2)
     let F := fun p => raw (obs p, fun i => p i.rev (leftCut h₁.le))
     let G := raw '' leftCutGraph h₁ x y f
@@ -213,7 +213,7 @@ theorem left_cut_measurable_floor {n : ℕ} {T : ℝ≥0} (hT : 2 < (T : ℝ))
     let μ₂ := (brownianBridgeLaw (s := (1 : ℝ)) (t := (T : ℝ)) h 0 0
       standardWienerPathLaw : Measure C(RightInterval T, ℝ))
     let v := Real.toNNReal (((T : ℝ) - 1) / T)
-    let ν := (Measure.pi fun _ : Fin (n+1) => μ₁.prod μ₂).prod
+    let ν := (Measure.pi fun _ : Fin (n + 1) => μ₁.prod μ₂).prod
       (Measure.pi fun i => gaussianReal (x i + (y i - x i) / T) v)
     0 < v ∧ 0 < μ A ∧ cond μ A = cond μ B ∧ MeasurableSet (leftCutGraph h₁ x y f) ∧
       MeasurableSet G ∧
@@ -227,15 +227,15 @@ theorem left_cut_measurable_floor {n : ℕ} {T : ℝ≥0} (hT : 2 < (T : ℝ))
     (fun i => x i.rev) (fun i => y i.rev) ((strictMono_rev_iff x).2 hx)
     ((strictMono_rev_iff y).2 hy) _ hS f g hfg (by simpa only [Fin.rev_zero] using hxg)
     (by simpa only [Fin.rev_zero] using hyg)
-  let R := fun q : (Fin (n+1) → Pieces T h₁.le) × (Fin (n+1) → ℝ) =>
-    fun i : Fin (n+1) => leftCutRow h₁ (x i.rev) (y i.rev) (q.1 i.rev) (q.2 i.rev)
+  let R := fun q : (Fin (n + 1) → Pieces T h₁.le) × (Fin (n + 1) → ℝ) =>
+    fun i : Fin (n + 1) => leftCutRow h₁ (x i.rev) (y i.rev) (q.1 i.rev) (q.2 i.rev)
   -- Reconstruct the paths measurably, in the increasing order of the product event.
   have hmR : Measurable R := by
     apply Measurable.of_eval
     intro i
     apply ContinuousMap.measurable_iff_eval.mpr
     intro t
-    have hm : Measurable (fun q : (Fin (n+1) → Pieces T h₁.le) × (Fin (n+1) → ℝ) =>
+    have hm : Measurable (fun q : (Fin (n + 1) → Pieces T h₁.le) × (Fin (n + 1) → ℝ) =>
         glue T h₁.le (q.1 i.rev) t) :=
       (ContinuousMap.measurable_eval t).comp ((measurable_glue T h₁.le).comp
         ((measurable_pi_apply i.rev).comp measurable_fst))
@@ -251,23 +251,28 @@ theorem left_cut_measurable_floor {n : ℕ} {T : ℝ≥0} (hT : 2 < (T : ℝ))
     hgraph.symm ▸ hB.preimage hmR
   -- Forgetting the cut compatibility proofs embeds the graph in the raw split coordinates.
   have he : MeasurableEmbedding raw := by
-    change MeasurableEmbedding (Prod.map (fun p : Fin (n+1) → Pieces T h₁.le => fun i => (p i).1)
+    change MeasurableEmbedding (Prod.map (fun p : Fin (n + 1) → Pieces T h₁.le => fun i => (p i).1)
       id)
     refine MeasurableEmbedding.prodMap ?_ MeasurableEmbedding.id
-    refine (MeasurableEmbedding.subtype_coe (MeasurableSet.univ_pi' fun _ => ?_)).comp
+    let S : Set (C(LeftInterval, ℝ) × C(RightInterval T, ℝ)) :=
+      {p | p.1 ⟨1, ⟨by norm_num, le_rfl⟩⟩ = 0 ∧ p.2 ⟨1, ⟨le_rfl, h₁.le⟩⟩ = 0}
+    have hS : MeasurableSet S :=
+      (measurableSet_eq_fun ((ContinuousMap.measurable_eval _).comp measurable_fst)
+        measurable_const).inter
+        (measurableSet_eq_fun ((ContinuousMap.measurable_eval _).comp measurable_snd)
+          measurable_const)
+    have hpieces : MeasurableSet {p : Fin (n + 1) → C(LeftInterval, ℝ) × C(RightInterval T, ℝ) |
+        ∀ i, p i ∈ S} := MeasurableSet.univ_pi' fun _ => hS
+    exact (MeasurableEmbedding.subtype_coe hpieces).comp
       MeasurableEquiv.subtypePiEquivPi.symm.measurableEmbedding
-    exact (measurableSet_eq_fun ((ContinuousMap.measurable_eval _).comp measurable_fst)
-      measurable_const).inter
-      (measurableSet_eq_fun ((ContinuousMap.measurable_eval _).comp measurable_snd)
-        measurable_const)
   have hG : MeasurableSet G := he.measurableSet_image.mpr hgraphMeas
   -- Rank reversal transports the physical product to the source product with endpoints x and y.
-  let rev := MeasurableEquiv.piCongrLeft (fun _ : Fin (n+1) => C(Interval T, ℝ)) Fin.revPerm
-  have hrev (p : Fin (n+1) → C(Interval T, ℝ)) (i : Fin (n+1)) : rev p i = p i.rev := by
+  let rev := MeasurableEquiv.piCongrLeft (fun _ : Fin (n + 1) => C(Interval T, ℝ)) Fin.revPerm
+  have hrev (p : Fin (n + 1) → C(Interval T, ℝ)) (i : Fin (n + 1)) : rev p i = p i.rev := by
     simpa only [Fin.revPerm_apply, Fin.rev_rev] using
-      (MeasurableEquiv.piCongrLeft_apply_apply (β := fun _ : Fin (n+1) => C(Interval T, ℝ))
+      (MeasurableEquiv.piCongrLeft_apply_apply (β := fun _ : Fin (n + 1) => C(Interval T, ℝ))
         Fin.revPerm p i.rev)
-  let split := fun (p : Fin (n+1) → C(Interval T, ℝ)) =>
+  let split := fun (p : Fin (n + 1) → C(Interval T, ℝ)) =>
     (fun i => (leftCutPieces h (x i) (y i) (p i)).1, fun i => p i (leftCut h₁.le))
   have hsplit : Measurable split := by
     refine (Measurable.of_eval fun i => ?_).prodMk
@@ -289,7 +294,7 @@ theorem left_cut_measurable_floor {n : ℕ} {T : ℝ≥0} (hT : 2 < (T : ℝ))
   -- The split law gives exactly the two independent residuals and the Gaussian height product.
   have hlaw : μ.map F = ν := by
     rw [hF, ← Measure.map_map hsplit rev.measurable]
-    rw [show μ.map rev = _ from Measure.pi_map_piCongrLeft Fin.revPerm (fun i : Fin (n+1) =>
+    rw [show μ.map rev = _ from Measure.pi_map_piCongrLeft Fin.revPerm (fun i : Fin (n + 1) =>
       (brownianBridgeLaw h₀ (x i) (y i) standardWienerPathLaw : Measure C(Interval T, ℝ)))]
     simpa only [split, leftCutPieces, leftCut, ν, μ₁, μ₂, v, NNReal.coe_one, one_mul,
       one_div_mul_eq_div] using! ch_brownian_bridge_vector_split_law h₀
@@ -332,13 +337,13 @@ theorem left_cut_measurable_floor {n : ℕ} {T : ℝ≥0} (hT : 2 < (T : ℝ))
     rw [← hlaw, ae_map_iff hFmeas.aemeasurable (show MeasurableSet {q | q ∈ range raw} from
       he.measurableSet_range)]
     exact Filter.Eventually.of_forall fun p => ⟨_, rfl⟩
-  have hagree : ∀ᵐ q ∂ν, (R' q ∈ A) = (R' q ∈ B₀) := by
-    apply ae_of_ae_map (μ := ν) (p := fun p => (p ∈ A) = (p ∈ B₀)) hRm.aemeasurable
+  have hagree : ∀ᵐ q ∂ν, R' q ∈ A ↔ R' q ∈ B₀ := by
+    apply ae_of_ae_map (μ := ν) (p := fun p => p ∈ A ↔ p ∈ B₀) hRm.aemeasurable
     rw [hRlaw]
     exact hAB₀
   filter_upwards [hq, hagree] with q hq hq'
   obtain ⟨q₀, rfl⟩ := hq
-  change (raw q₀ ∈ G₀) = (R' (raw q₀) ∈ B₀)
+  change raw q₀ ∈ G₀ ↔ R' (raw q₀) ∈ B₀
   rw [← mem_preimage, hLiteralPre, mem_preimage, ← congrFun hR q₀]
   exact hq'
 

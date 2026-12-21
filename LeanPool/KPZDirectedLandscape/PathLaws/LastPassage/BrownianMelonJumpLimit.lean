@@ -42,8 +42,11 @@ private theorem measurable_realJump (n j : ℕ) (x : ℝ) (hx : 0 < x) (y : ℝ)
     Measurable (fun B : SheetBrownianEnvironment => realJump(n, B, j, x, y, hx)) := by
   -- The guards are deterministic, and the actual melon map is continuous.
   split_ifs
-  · exact (measurable_sheetMelonJumpAt _ (by unfold airySheetPhysicalStart; positivity) _).comp
-    (continuous_sheetBrownianMelon n).measurable
+  · have hstart : 0 ≤ airySheetPhysicalStart ⟨n + 1, Nat.succ_pos n⟩ x := by
+      unfold airySheetPhysicalStart
+      positivity
+    exact (measurable_sheetMelonJumpAt _ hstart _).comp
+      (continuous_sheetBrownianMelon n).measurable
   · exact measurable_const
   · exact measurable_const
 
@@ -125,11 +128,10 @@ theorem ae_melon_jump_limit_asymptotic_of_deps
     change (μ.map (f j ∘ U n j) : Measure ℝ) {z | ε < |z|} = _
     rw [hmap]
     convert hm using 1
-    all_goals
-      congr 1 <;>
-      ext z <;>
-      simp only [Set.mem_preimage, Set.mem_ofPred_eq, f, abs_div, abs_of_pos (hs j),
-        lt_div_iff₀ (hs j)]
+    all_goals congr 1
+    ext z
+    simp only [Set.mem_preimage, Set.mem_ofPred_eq, f, abs_div, abs_of_pos (hs j),
+      lt_div_iff₀ (hs j)]
   -- Borel–Cantelli yields decay of the centered limit coordinates.
   have hz := ae_tendsto_zero_of_weak_marginals_summable_limsup μ X hXm Q hweak hsum
   filter_upwards [hz] with ω hω

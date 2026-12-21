@@ -24,8 +24,10 @@ bridge restriction, by `rescaledMelonRestrictedBridges`. -/
 theorem rescaledMelonOrderMass (N : ℕ) (I : Finset (Fin (N + 1)))
     (n : ℕ+) {L R : ℝ} (hLR : L < R) (u v : ℝ) :
     let q : ℝ≥0 := ⟨2 * (n : ℝ) ^ (-(1 / 3 : ℝ)) * (R - L), by positivity⟩
-    let hq : 0 < q := by exact_mod_cast (show 0 < (q : ℝ) by change 0 < 2 * (n : ℝ) ^ (-(1 / 3 : ℝ))
-      * (R - L); positivity)
+    let hq : 0 < q := by
+      apply NNReal.coe_pos.mp
+      change 0 < 2 * (n : ℝ) ^ (-(1 / 3 : ℝ)) * (R - L)
+      positivity
     ∀ o : Polymer.OCY.InteriorBlockObservation I q 0 q,
     let e := rescaledMelonWindowObservationEquiv N I n hLR u v
     let F := Measure.pi fun i =>
@@ -54,8 +56,10 @@ spatial restriction, using `rescaledMelonRestrictedBridges` and
 theorem rescaledMelonNormalizedRestrictedBridges (N : ℕ) (I : Finset (Fin (N + 1)))
     (n : ℕ+) {L R : ℝ} (hLR : L < R) (u v : ℝ) :
     let q : ℝ≥0 := ⟨2 * (n : ℝ) ^ (-(1 / 3 : ℝ)) * (R - L), by positivity⟩
-    let hq : 0 < q := by exact_mod_cast (show 0 < (q : ℝ) by change 0 < 2 * (n : ℝ) ^ (-(1 / 3 : ℝ))
-      * (R - L); positivity)
+    let hq : 0 < q := by
+      apply NNReal.coe_pos.mp
+      change 0 < 2 * (n : ℝ) ^ (-(1 / 3 : ℝ)) * (R - L)
+      positivity
     ∀ o : Polymer.OCY.InteriorBlockObservation I q 0 q,
     let e := rescaledMelonWindowObservationEquiv N I n hLR u v
     let f := rescaledMelonWindowSelectedEquiv N I n L R u v hLR
@@ -126,8 +130,10 @@ theorem rescaledBrownianMelon_block_gibbs (N : ℕ) (I : Finset (Fin (N + 1)))
     (measurable_rescaledMelonNormalizedWindow L R).aemeasurable).2
         (rescaledBrownianMelonLaw ⟨N + 1, by omega⟩).prop
   let q : ℝ≥0 := ⟨2 * (n : ℝ) ^ (-(1 / 3 : ℝ)) * (R - L), by positivity⟩
-  let hq : 0 < q := by exact_mod_cast (show 0 < (q : ℝ) by change 0 < 2 * (n : ℝ) ^ (-(1 / 3 : ℝ)) *
-    (R - L); positivity)
+  let hq : 0 < q := by
+    apply NNReal.coe_pos.mp
+    change 0 < 2 * (n : ℝ) ^ (-(1 / 3 : ℝ)) * (R - L)
+    positivity
   let s : ℝ≥0 := ⟨rescaledMelonTime n L, hL.le⟩
   let hs : 0 < s := by exact_mod_cast hL
   let u := -(rescaledMelonScale n * (2 * Real.sqrt (n : ℝ))) / Real.sqrt 2

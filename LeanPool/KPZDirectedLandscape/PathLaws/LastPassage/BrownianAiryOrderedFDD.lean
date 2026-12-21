@@ -131,6 +131,7 @@ theorem brownianMelonLaw_interval_count_variance_le_mean (N : ℕ)
   obtain ⟨hD, hC₁, hC₂, hM₁, hM₂⟩ :=
     brownianMelonLaw_interval_count_moments_scaled N t ht center scale a b hscale
   -- Identify the set-valued column mask with the interval mask in the moment theorem.
+  let : DecidablePred (fun x : ℝ => x ∈ Set.Ioc a b) := Classical.decPred _
   let L (m : ℕ) (z : Fin m → X) := (Matrix.of fun i j =>
     (scale / Real.sqrt (t 0 : ℝ)) * hermiteExtendedFiniteKernel N 0 (φ (z i).2) (φ (z j).2) *
       (if (z j).2 ∈ Set.Ioc a b then 1 else 0)).det
@@ -138,19 +139,16 @@ theorem brownianMelonLaw_interval_count_variance_le_mean (N : ℕ)
     funext z
     dsimp only [D, L]
     congr 1
-    ext i j
-    dsimp only [Matrix.of_apply, K, B, Set.mem_ofPred_eq]
-    split_ifs <;> rfl
   have hDi (m : ℕ) : Integrable (D m) (Measure.pi fun _ => μ) := by
     rw [hDL]
-    exact hD m
+    simpa only [L, μ, φ] using hD m
   have h1 : (∫ w, (C w : ℝ) ∂P) = ∫ z : Fin 1 → X, D 1 z ∂(Measure.pi fun _ => μ) := by
     rw [hDL]
-    exact hM₁
+    simpa only [L, μ, φ, P, C] using hM₁
   have h2 : (∫ w, (C w : ℝ) * ((C w : ℝ) - 1) ∂P) =
       ∫ z : Fin 2 → X, D 2 z ∂(Measure.pi fun _ => μ) := by
     rw [hDL]
-    exact hM₂
+    simpa only [L, μ, φ, P, C] using hM₂
   -- The one-point product measure is the original measure, and its determinant is the diagonal.
   let e : (Fin 1 → X) ≃ᵐ X := MeasurableEquiv.funUnique (Fin 1) X
   have he : MeasurePreserving e (Measure.pi fun _ => μ) μ := measurePreserving_funUnique μ (Fin 1)

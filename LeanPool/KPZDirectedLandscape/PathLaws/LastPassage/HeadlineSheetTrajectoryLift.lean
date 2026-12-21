@@ -66,7 +66,7 @@ theorem airySheet_lift_size_trajectory
       apply Measurable.of_eval
       intro j
       cases j with
-      | zero => fun_prop
+      | zero => exact measurable_fst
       | succ n =>
         change Measurable (fun w : AirySheetCouplingSpace => preliminaryAirySheet (w.2 n))
         exact (show Measurable (preliminaryAirySheet : RowProfiles n → Sheet) from

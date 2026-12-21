@@ -95,9 +95,9 @@ theorem squareDyadic_edge_count (k : ℕ) :
 /-- Finite subadditivity and the square edge count, in DOV `L:levy-est`. -/
 theorem square_log_level_union {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ] (k : ℕ)
-    (E : Fin 2 → Fin (2^k) → Fin (2^k+1) → Set Ω) (β : ℝ) (hβ : 0 ≤ β)
+    (E : Fin 2 → Fin (2 ^ k) → Fin (2 ^ k+1) → Set Ω) (β : ℝ) (hβ : 0 ≤ β)
     (hedges : ∀ d i j, μ.real (E d i j) ≤ β)
-    (hcard : 2 * 2^k * (2^k+1) ≤ 4 * 4^k) :
+    (hcard : 2 * 2^k * (2 ^ k+1) ≤ 4 * 4 ^ k) :
     μ.real (⋃ d, ⋃ i, ⋃ j, E d i j) ≤ 4 * (4 : ℝ)^k * β := by
   -- Package all three edge indices into a single finite type.
   let F : Fin 2 × (Fin (2 ^ k) × Fin (2 ^ k + 1)) → Set Ω :=

@@ -606,13 +606,14 @@ theorem dvCoalescedBridge_eval_map (n : ℕ) (T : ℝ≥0) (hT : (0 : ℝ) < T)
       ℝ))) = (P : Measure (Fin n → C(ℝ≥0, ℝ))) at hB
     rw [hclock, ← Measure.map_map hS (he.comp hF), ← Measure.map_map he hF, hB, heP,
       Measure.map_map hS measurable_subtype_coe, ← brownianChamberEntranceMeasure_sqrt_scale n τ hτ,
-      Measure.map_map (hS.comp measurable_subtype_coe) (by apply Measurable.subtype_mk;
+      Measure.map_map (hS.comp measurable_subtype_coe) (by
+        apply Measurable.subtype_mk
         exact Measurable.of_eval (fun i =>
           measurable_const.mul ((measurable_pi_apply i).comp measurable_subtype_coe)))]
     have hs : Real.sqrt ((u : ℝ) * (T - u) / T) =
         ((T - u : ℝ) / Real.sqrt T) * Real.sqrt τ := by
-      rw [Real.sqrt_eq_iff_eq_sq (by positivity) (by positivity), mul_pow, Real.sq_sqrt
-        τ.coe_nonneg]
+      rw [Real.sqrt_eq_iff_eq_sq (by positivity) (by positivity), mul_pow,
+        Real.sq_sqrt τ.coe_nonneg]
       exact (coalesced_bridge_clock_variance hT huT).symm
     simp only [Function.comp_def, S, hs, mul_assoc]
   · exact Measurable.of_eval fun i => (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i)

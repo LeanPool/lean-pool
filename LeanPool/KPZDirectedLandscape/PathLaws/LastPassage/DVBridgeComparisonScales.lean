@@ -8,6 +8,7 @@ module
 
 /- Modified by Lean Pool contributors when importing this project. -/
 
+import Mathlib.Analysis.Complex.ExponentialBounds
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.DVGoodExteriorClearance
 
 /-! # DV bridge comparison scales -/
@@ -342,7 +343,9 @@ theorem dv_bridge_conditional_log_absorption (B D : ℝ) (hB : 0 ≤ B) (hD : 0 
       Real.log (4 * (k : ℝ)) + B * U - D * U ^ 6 ≤ -d * γ * U := by
   let R : ℝ := 1024 + (B + 2) / D
   have hR : 0 < R := by dsimp [R]; positivity
-  have hR1024 : 1024 ≤ R := by dsimp [R]; have h := div_nonneg (show 0 ≤ B + 2 by linarith) hD.le;
+  have hR1024 : 1024 ≤ R := by
+    dsimp [R]
+    have h := div_nonneg (show 0 ≤ B + 2 by linarith) hD.le
     linarith
   have hRD : B + 2 ≤ D * R := by
     dsimp [R]

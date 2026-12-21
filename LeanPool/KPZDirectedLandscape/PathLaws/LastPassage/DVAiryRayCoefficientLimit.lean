@@ -21,7 +21,7 @@ open scoped Topology BigOperators NNReal
 namespace PathLaws.DL
 
 
-private theorem measurable_edge_hermite_entry {I : Type*} [Fintype I]
+private theorem measurable_edge_hermite_entry {I : Type*} [Countable I]
     [MeasurableSpace I] [MeasurableSingletonClass I] (n : ℕ)
     (s a : I → ℝ) (φ : I → ℝ → ℝ) (hφ : ∀ i, Continuous (φ i)) :
     Measurable (fun p : (I × ℝ) × (I × ℝ) =>
@@ -199,9 +199,10 @@ theorem brownianMelonLaw_ray_count_moments_normalized (N : ℕ)
   -- The ray count is a finite sum of measurable indicators on the common carrier.
   have hQ : Measurable Q := by
     have hi (i : Fin N) : MeasurableSet {v : Fin 1 → Fin N → ℝ |
-        v 0 i / Real.sqrt (t 0 : ℝ) ∈ B} :=
-      (((measurable_pi_apply i).comp (measurable_pi_apply (0 : Fin 1))).div_const _)
-        measurableSet_Ioi
+        v 0 i / Real.sqrt (t 0 : ℝ) ∈ B} := by
+      have hm : Measurable (fun v : Fin 1 → Fin N → ℝ => v 0 i / Real.sqrt (t 0 : ℝ)) :=
+        ((measurable_pi_apply i).comp (measurable_pi_apply (0 : Fin 1))).div_const _
+      exact measurableSet_Ioi.preimage hm
     have he : Q = fun v => ∑ i : Fin N,
         if v 0 i / Real.sqrt (t 0 : ℝ) ∈ B then 1 else 0 := by
       funext v
@@ -249,8 +250,8 @@ theorem brownianMelonLaw_ray_count_moments_normalized (N : ℕ)
       have hw : ∀ w, Q (E w) = C w := congrFun hcount
       simp only [Function.comp_def, hw] at h
       exact h
-    · have he := integral_map (μ := (brownianMelonLaw N : Measure _)) hE.aemeasurable
-      hu.aestronglyMeasurable
+    · have he := integral_map (μ := (brownianMelonLaw N : Measure _))
+        hE.aemeasurable hu.aestronglyMeasurable
       have hv := integral_map (μ := brownianChamberEntranceHistoryLaw N t 1) hV.aemeasurable
         hu.aestronglyMeasurable
       rw [hobs] at he

@@ -100,7 +100,7 @@ private theorem map_physLine (v : ℝ≥0) (hv : 0 < v) (hab : a < b) (x y : ℝ
     (continuous_const_smul c).measurable.comp (measurable_physOfUnit hab)
   rw [hfac, ← Measure.map_map mP (MeasurableEquiv.measurable _)]
   erw [hpi]
-  rw [← map_bridgeTimeChange_brownianBridgeLaw,
+  rw [← map_bridgeTimeChange_brownianBridgeLaw standardWienerPathLaw hab (x / c) (y / c),
     Measure.map_map mP (continuous_bridgeTimeChange hab).measurable]
   have hcomp : ((fun p => c • physOfUnit hab p) ∘ bridgeTimeChange hab) = fun p => c • p := by
     funext p
