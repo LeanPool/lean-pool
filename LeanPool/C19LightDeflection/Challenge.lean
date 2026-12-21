@@ -7,6 +7,7 @@ Authors: Greg Partin
 module
 
 public import LeanPool.C19LightDeflection.Persistence
+public import LeanPool.C19LightDeflection.ObserverLensing
 meta import LeanPoolLinters.Challenge
 
 /-! # Finite transfer and criteria for persistence -/
@@ -14,6 +15,7 @@ meta import LeanPoolLinters.Challenge
 challenge_pair
 
 open LeanEinstein Stage1Native Stage1Native.SharedAction Filter Topology LightDeflection.Dynamic
+open LightDeflection
 
 public theorem problem_behindTip :
     ∀ (a : Launch) (e : ℝ) {A : Patch} {j : CubicSite} (_h : isolated A j) (_hj : 2 ≤ lateral j),
@@ -58,4 +60,33 @@ public theorem problem_weakPassage :
     (_cost : ∀ᶠ s : ℝ in 𝓝[>] 0, ∀ N, penalty a e j s N ≤ C*s^2)
     (_small : 2 * Real.sqrt (C*R) < margin a j),
     ∀ᶠ s : ℝ in 𝓝[>] 0, persistentSide (along a e j s) j :=
+  sorry
+
+public theorem problem_observerBridge_closes :
+    ∀ {mass impact : ℝ}, 0 < mass → 0 < impact →
+    inferredBendingCoefficient = 4 ∧
+      signedWeakDeflection mass impact = -4 * mass / impact ∧
+      0 < inwardWeakDeflectionMagnitude mass impact :=
+  sorry
+
+public theorem problem_chiIndexSq_response : HasDerivAt chiIndexSq 4 0 :=
+  sorry
+
+public theorem problem_radarRuler_response : HasDerivAt radarRulerSq 2 0 :=
+  sorry
+
+public theorem problem_chiObserverMetric_null_iff :
+    ∀ {x : ℝ}, 0 < x → ∀ (t u v w : ℝ),
+    metricForm (chiObserverMetric x) t u v w = 0 ↔
+      u^2 + v^2 + w^2 = x^2 * t^2 :=
+  sorry
+
+public theorem problem_signedWeakDeflection_law :
+    ∀ {mass impact : ℝ}, 0 < impact →
+    signedWeakDeflection mass impact = -4 * mass / impact :=
+  sorry
+
+public theorem problem_unchangedAction_no_einstein :
+    ∀ {eta : ℝ}, eta < 0 →
+    ¬ HasDerivAt (unchangedActionIndex eta) 4 0 :=
   sorry
