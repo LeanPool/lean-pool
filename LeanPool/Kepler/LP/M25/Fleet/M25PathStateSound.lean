@@ -34,8 +34,8 @@ def listPairs (f : List Nat) : List (Nat × Nat) := f.zip (rot1 f)
 
 structure DartInfo where
   d     : Nat × Nat
-  fi    : Nat
-  flen  : Nat
+  fi : Nat
+  flen : Nat
   nextD : Nat × Nat
   prevD : Nat × Nat
 
@@ -123,13 +123,13 @@ def splitOldFlagsCore : List (List Nat) → List Bool → Nat × Nat → List Bo
   | _, [], _ => []
 
 structure PathState where
-  faces     : List (List Nat)
-  oldFlags  : List Bool
+  faces : List (List Nat)
+  oldFlags : List Bool
   flatEdges : List (Nat × Nat)
-  supEdges  : List (Nat × Nat)
-  ge3Pairs  : List (Nat × Nat)
+  supEdges : List (Nat × Nat)
+  ge3Pairs : List (Nat × Nat)
   geS8Pairs : List (Nat × Nat)
-  quad23s   : List (Nat × Nat × Nat × Nat)
+  quad23s : List (Nat × Nat × Nat × Nat)
 
 def PathState.root (faces : List (List Nat)) : PathState :=
   ⟨faces, faces.map (fun _ => true), [], [], [], [], []⟩
@@ -409,7 +409,7 @@ theorem findFaceDartsCore_eq (L : List (List Nat)) (d : Nat × Nat) :
   unfold findFaceDartsCore findFaceDarts
   rw [listPairsCore_eq_asm]
   congr 2
-  refine List.find?_congr rfl (fun l _ => ?_)
+  refine List.find?_congr (fun l _ => ?_)
   rw [listPairsCore_eq_asm, Bool.eq_iff_iff, inDarts_iff, decide_eq_true_iff]
 
 private theorem idxOfDartAux_eq (d : Nat × Nat) (s : List (Nat × Nat)) :
@@ -718,8 +718,9 @@ theorem sigmaFan_split_not_in_face {V : Set V3} {E : Set (Set V3)}
   have hn := n_split_fan_face hfan hfs hd h3
   dsimp only at hn
   have hne1 : d ≠ (sigmaFan 0 V E v w, v) := fun h => hface (h ▸ face_last_point hfan hd1)
-  have hne2 : d ≠ fFanPair 0 V E (v, w) := fun h => hface (by rw [h, ← faceMapTl_apply hd1]; exact
-    apply_mem_orbitMap _ _)
+  have hne2 : d ≠ fFanPair 0 V E (v, w) := fun h => hface (by
+    rw [h, ← faceMapTl_apply hd1]
+    exact apply_mem_orbitMap _ _)
   have hneq_a : d ≠ (sigmaFan 0 V E v w, w) := by
     intro h; have hh : ({sigmaFan 0 V E v w, w} : Set V3) ∈ E := by simpa [dart1OfFan, h] using hdE1
     exact hwv_notin (by rwa [Set.pair_comm] at hh)
@@ -1123,8 +1124,9 @@ private theorem diag_ge_252_of_split (st : LpGeoState) {a b c : Nat}
     have h := ctx_h_w1_eq_sigma st.ctx hbc; rw [hpb, st.ctx.hgdec] at h; exact h.symm
   have hnot : ({st.ctx.h a, st.ctx.h c} : Set V3) ∉ ESTD st.ctx.V := fun hc => by
     apply hnotE; rw [hσ]
-    exact Or.inr (by show ({st.ctx.h c, st.ctx.h a} : Set V3) ∈ st.ctx.E; rw [Set.pair_comm]; exact
-      st.hE_sub hc)
+    exact Or.inr (by
+      rw [Set.pair_comm]
+      exact st.hE_sub hc)
   have haV : st.ctx.h a ∈ st.ctx.V := (FAN_in_setOfEdge 0 _ _ _ _ st.ctx.hfan hab1').1
   have hbV : st.ctx.h b ∈ st.ctx.V := (FAN_in_setOfEdge 0 _ _ _ _ st.ctx.hfan hbc1').1
   have hcV : st.ctx.h c ∈ st.ctx.V := (FAN_in_setOfEdge 0 _ _ _ _ st.ctx.hfan hbc1').2.1
@@ -1177,8 +1179,9 @@ private theorem quad_split_tri_facts {L : fgraph ℕ} (hL : GoodList L) {v0 v1 v
     have hnd_f : [(a, b), (b, c), (c, e), (e, a)].Nodup :=
       nodup_of_mem_flatten hL.1 (List.mem_map_of_mem (f := Kepler.Assembly.listPairs) hf)
     rw [hff_f] at hp12
-    have h01_f : (v0, v1) ∈ Kepler.Assembly.listPairs [a, b, c, e] := by rw [← hp12]; exact
-      prevEl_mem_of_mem h12_f
+    have h01_f : (v0, v1) ∈ Kepler.Assembly.listPairs [a, b, c, e] := by
+      rw [← hp12]
+      exact prevEl_mem_of_mem h12_f
     rw [Kepler.Text.TameLp.findFaceDarts_eq_of_mem hL.1 hf h01_f] at hp01
     have hlp4 : Kepler.Assembly.listPairs [a, b, c, e] = [(a, b), (b, c), (c, e), (e, a)] := rfl
     rw [hlp4] at h12_f hp12 hp01
@@ -1281,8 +1284,10 @@ theorem pathStateValid_stepQuad {st0 : LpGeoState} {ps : PathState} {st st' : Lp
   have hb_eq : st.ctx.P (.inl (.ye (v1, v3))) = dist (st.ctx.h v1) (st.ctx.h v3) := by
     simp [LpGeoCtx.P, lpGeoPoint, lpyeFan, st.ctx.hgdec]
   have hs8_le3 : sqrt8 ≤ (3 : ℝ) := by unfold sqrt8; rw [Real.sqrt_le_left (by norm_num)]; norm_num
-  have h252_le_s8 : (2.52 : ℝ) ≤ sqrt8 := by unfold sqrt8; rw [Real.le_sqrt (by norm_num) (by
-    norm_num)]; norm_num
+  have h252_le_s8 : (2.52 : ℝ) ≤ sqrt8 := by
+    unfold sqrt8
+    rw [Real.le_sqrt (by norm_num) (by norm_num)]
+    norm_num
   have hdiag_ge_252_02 : 2.52 ≤ dist (st.ctx.h v0) (st.ctx.h v2) :=
     diag_ge_252_of_split st (hL_eq ▸ h01) (hL_eq ▸ h12) (by rw [hL_eq, h4_12]; omega) (hL_eq ▸ hp12)
   have hdiag_ge_252_13 : 2.52 ≤ dist (st.ctx.h v1) (st.ctx.h v3) := by
@@ -1657,8 +1662,9 @@ theorem pathStateValid_stepPent {st0 : LpGeoState} {ps : PathState} {st st' : Lp
       prevElCore_eq, u2splitFacesAtCore_eq, pairEq_iff, Nat.beq_eq] at hcut2
     rcases hcut2 with ⟨⟨⟨⟨hbc2_L1, h4_2⟩, hpb2_L1⟩, _hp2b⟩, _hp2c⟩
     have h3_1 : 3 < (findFaceDarts st.ctx.L (b1, c1)).length := by rw [hL_eq, h5_1']; omega
-    have h3_2 : 3 < (findFaceDarts (u2splitFacesAt st.ctx.L (b1, c1)) (b2, c2)).length := by rw
-      [hL_eq, h4_2]; omega
+    have h3_2 : 3 < (findFaceDarts (u2splitFacesAt st.ctx.L (b1, c1)) (b2, c2)).length := by
+      rw [hL_eq, h4_2]
+      omega
     let ctx1 := lpCondTrans1 st.ctx (hL_eq ▸ hbc1) h3_1
     -- Construct a dummy intermediate LpGeoState? No, just use `step1_untouched_and_quad23` on a
     -- helper LpGeoState with `hlptau`?

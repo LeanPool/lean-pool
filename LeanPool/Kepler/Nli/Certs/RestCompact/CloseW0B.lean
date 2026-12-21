@@ -325,8 +325,11 @@ private theorem pin_one_id_a56 (cfg : RestFormulaCfg) (k : Fin 6) (hlmk : cfg.lm
       · exact Or.inl (by simpa only [add_zero] using hF)
       · exact Or.inr (Or.inr (by rw [Finset.mem_singleton.mp hj] at hD; exact hD))
       · exact Or.inr (Or.inl hR))
-    x (fun i => by by_cases hik : i = k; subst hik; simpa [a, hi] using hxk; simp [a, hi,
-      Function.update_of_ne hik])
+    x (fun i => by
+      by_cases hik : i = k
+      · subst hik
+        simpa [a, hi] using hxk
+      · simp [a, hi, Function.update_of_ne hik])
   simpa only [add_zero] using hres
 
 /-- Universal 3-axis `.id` cube band closer (8 trees, `cgs = [.rad2Gt2]`, `sym = .id`). -/
@@ -435,23 +438,27 @@ theorem close_cube3_id_band_a56 (cfg : RestFormulaCfg) (ax1 ax2 ax3 : Fin 6)
     (fun x hfix h1l h1h h2l h2h h3 => hev {ax1, ax2} s110 b110 t110 ok110 hs110 hb110 hlm110 x
       (hsub110 x hfix h1l.le h1h h2l.le h2h h3) (cube3_dom_pt hdom_all hfix h1l.le h1h h2l.le h2h
         (by linarith) (by linarith [two_le_two_hminus]))
-      (fun k hk => by simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+      (fun k hk => by
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
         rcases hk with rfl | rfl <;> assumption))
     (fun x hfix h1l h1h h2 h3l h3h => hev {ax1, ax3} s101 b101 t101 ok101 hs101 hb101 hlm101 x
       (hsub101 x hfix h1l.le h1h h2 h3l.le h3h) (cube3_dom_pt hdom_all hfix h1l.le h1h (by linarith)
         (by linarith [two_le_two_hminus]) h3l.le h3h)
-      (fun k hk => by simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+      (fun k hk => by
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
         rcases hk with rfl | rfl <;> assumption))
     (fun x hfix h1 h2l h2h h3l h3h => hev {ax2, ax3} s011 b011 t011 ok011 hs011 hb011 hlm011 x
       (hsub011 x hfix h1 h2l.le h2h h3l.le h3h) (cube3_dom_pt hdom_all hfix (by linarith) (by
         linarith [two_le_two_hminus]) h2l.le h2h h3l.le h3h)
-      (fun k hk => by simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+      (fun k hk => by
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
         rcases hk with rfl | rfl <;> assumption))
     (fun x hfix h1l h1h h2l h2h h3l h3h => hev {ax1, ax2, ax3} s111 b111 t111 ok111 hs111 hb111
       hlm111 x
       (hsub111 x hfix h1l.le h1h h2l.le h2h h3l.le h3h) (cube3_dom_pt hdom_all hfix h1l.le h1h
         h2l.le h2h h3l.le h3h)
-      (fun k hk => by simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+      (fun k hk => by
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
         rcases hk with rfl | rfl | rfl <;> assumption))
 
 /-- Universal 3-axis `Z2`-symmetric cube band closer (6 trees, `cgs = [.rad2Gt2]`). -/
@@ -569,8 +576,10 @@ theorem close_cube3_z2_band_a56 (cfg : RestFormulaCfg)
         (fun k hk => by simp only [Finset.mem_singleton] at hk; subst hk; unfold permAct; rw [hp_ax.2.1]; exact h1l)
       rcases hr with hF | ⟨k, hk, hD⟩ | hR
       · rw [restGamma4F_perm_V4 cfg p hp_v4 x] at hF; exact Or.inl hF
-      · simp at hk; subst k; rw [restDerivTarget_perm_V4_all ax2 cfg p hp_v4 hlm_p x, hp_ax.2.1] at
-        hD; exact Or.inr (Or.inl hD)
+      · simp only [Finset.mem_singleton] at hk
+        subst k
+        rw [restDerivTarget_perm_V4_all ax2 cfg p hp_v4 hlm_p x, hp_ax.2.1] at hD
+        exact Or.inr (Or.inl hD)
       · rw [(v4_perm_invariants p hp_v4 x).2.1] at hR; exact Or.inr (Or.inr hR))
     (fun x hfix h1 h2l h2h h3 => h1s <| hev {ax2} s010 b010 t010 ok010
       (fun k hk _ => by simp only [Finset.mem_singleton] at hk; subst hk; rwa [hp_ax.2.1]) hs010 hb010 hlm010 x
@@ -586,17 +595,27 @@ theorem close_cube3_z2_band_a56 (cfg : RestFormulaCfg)
         linarith [two_le_two_hminus]) h3l.le h3h)
       (fun k hk => by simp only [Finset.mem_singleton] at hk; subst hk; exact h3l))
     (fun x hfix h1l h1h h2l h2h h3 => hev {ax1, ax2} s110 b110 t110 ok110
-      (fun k hk hnk => by simp only [Finset.mem_insert, Finset.mem_singleton] at hk; rcases hk with rfl | rfl; rw [hp_ax.1] at hnk; exact absurd
-        (by simp) hnk; rw [hp_ax.2.1] at hnk; exact absurd (by simp) hnk)
+      (fun k hk hnk => by
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+        rcases hk with rfl | rfl
+        · rw [hp_ax.1] at hnk
+          exact absurd (by simp) hnk
+        · rw [hp_ax.2.1] at hnk
+          exact absurd (by simp) hnk)
       hs110 hb110 hlm110 x (hsub110 x hfix h1l.le h1h h2l.le h2h h3)
       (cube3_dom_pt hdom_all hfix h1l.le h1h h2l.le h2h (by linarith) (by linarith
         [two_le_two_hminus]))
-      (fun k hk => by simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+      (fun k hk => by
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
         rcases hk with rfl | rfl <;> assumption))
     (fun x hfix h1l h1h h2 h3l h3h => by
       have hr := hev {ax2, ax3} s011 b011 t011 ok011
-        (fun k hk hnk => by simp only [Finset.mem_insert, Finset.mem_singleton] at hk; rcases hk with rfl | rfl; rwa [hp_ax.2.1]; rw [hp_ax.2.2] at
-          hnk; exact absurd (by simp) hnk)
+        (fun k hk hnk => by
+          simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+          rcases hk with rfl | rfl
+          · rwa [hp_ax.2.1]
+          · rw [hp_ax.2.2] at hnk
+            exact absurd (by simp) hnk)
         hs011 hb011 hlm011 (permAct p x)
         (hsub011 (permAct p x) (fun i hi1 hi2 hi3 => Or.inr (by
           have hn := hp_ne_ax i hi1 hi2 hi3
@@ -608,8 +627,15 @@ theorem close_cube3_z2_band_a56 (cfg : RestFormulaCfg)
           (by unfold permAct; rw [hp_ax.2.2]; exact h3h))
         (v4_dom_perm hp_v4 (cube3_dom_pt hdom_all hfix h1l.le h1h (by linarith) (by linarith
           [two_le_two_hminus]) h3l.le h3h))
-        (fun k hk => by simp only [Finset.mem_insert, Finset.mem_singleton] at hk; rcases hk with rfl | rfl; unfold permAct; rw [hp_ax.2.1]; exact
-          h1l; unfold permAct; rw [hp_ax.2.2]; exact h3l)
+        (fun k hk => by
+          simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+          rcases hk with rfl | rfl
+          · unfold permAct
+            rw [hp_ax.2.1]
+            exact h1l
+          · unfold permAct
+            rw [hp_ax.2.2]
+            exact h3l)
       rcases hr with hF | ⟨k, hk, hD⟩ | hR
       · rw [restGamma4F_perm_V4 cfg p hp_v4 x] at hF; exact Or.inl hF
       · simp only [Finset.mem_insert, Finset.mem_singleton] at hk; rcases hk with hk | hk
@@ -619,13 +645,18 @@ theorem close_cube3_z2_band_a56 (cfg : RestFormulaCfg)
           exact Or.inr (Or.inl ⟨ax3, by simp, hD⟩)
       · rw [(v4_perm_invariants p hp_v4 x).2.1] at hR; exact Or.inr (Or.inr hR))
     (fun x hfix h1 h2l h2h h3l h3h => hev {ax2, ax3} s011 b011 t011 ok011
-      (fun k hk hnk => by simp only [Finset.mem_insert, Finset.mem_singleton] at hk; rcases hk with rfl | rfl; rwa [hp_ax.2.1]; rw [hp_ax.2.2] at
-        hnk; exact absurd (by simp) hnk)
+      (fun k hk hnk => by
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+        rcases hk with rfl | rfl
+        · rwa [hp_ax.2.1]
+        · rw [hp_ax.2.2] at hnk
+          exact absurd (by simp) hnk)
       hs011 hb011 hlm011 x (hsub011 x (fun i hi1 hi2 hi3 => Or.inl (hfix i hi1 hi2 hi3)) h1 h2l.le
         h2h h3l.le h3h)
       (cube3_dom_pt hdom_all hfix (by linarith) (by linarith [two_le_two_hminus]) h2l.le h2h h3l.le
         h3h)
-      (fun k hk => by simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+      (fun k hk => by
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
         rcases hk with rfl | rfl <;> assumption))
     (fun x hfix h1l h1h h2l h2h h3l h3h => hev {ax1, ax2, ax3} s111 b111 t111 ok111
       (fun k hk hnk => by simp only [Finset.mem_insert, Finset.mem_singleton] at hk; rcases hk with rfl | rfl | rfl
@@ -634,7 +665,8 @@ theorem close_cube3_z2_band_a56 (cfg : RestFormulaCfg)
                           · rw [hp_ax.2.2] at hnk; exact absurd (by simp) hnk)
       hs111 hb111 hlm111 x (hsub111 x hfix h1l.le h1h h2l.le h2h h3l.le h3h)
       (cube3_dom_pt hdom_all hfix h1l.le h1h h2l.le h2h h3l.le h3h)
-      (fun k hk => by simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+      (fun k hk => by
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
         rcases hk with rfl | rfl | rfl <;> assumption))
 
 /-! ## 1. `nliRestQITNPEA1_1_1` (6 bands × 3 sequential 1D pins + `s4Swap14b`) -/
@@ -674,13 +706,7 @@ private theorem rng_bounds (s8 b : Bool) {a : ℝ}
     exact ⟨by linarith [two_hminus_lo_rat, two_h0_rat], by linarith [two_h0_rat, two_hplus_rat,
       sqrt8_le_rat]⟩
 
-theorem nliRestQITNPEA1_1_1 : bank_QITNPEA1_1_1 := by
-  open Kepler.Nli.RestCompact.Shards.nliRestQITNPEA1_1_1 in
-  unfold bank_QITNPEA1_1_1 bank_QITNPEA1tmpl
-  intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
-  simp only [bank_QITNPEA1lo, bank_QITNPEA1hi, bankGenMid, ↓reduceIte, show (1 : Nat) ≠ 0 by decide]
-    at h3l h3h h4l h4h ⊢
-  have hband : ∀ (b0 b2 b3 : Bool) (a1 a2 a3 a4 a5 a6 : ℝ),
+private theorem qitnpea_band : ∀ (b0 b2 b3 : Bool) (a1 a2 a3 a4 a5 a6 : ℝ),
       (if b0 then 2 * hminus ≤ a1 ∧ a1 ≤ 2 * h0 else 2 * h0 ≤ a1 ∧ a1 ≤ 2 * hplus) →
       (if b2 then 2 * hminus ≤ a3 ∧ a3 ≤ 2 * h0 else 2 * h0 ≤ a3 ∧ a3 ≤ 2 * hplus) →
       (if b3 then 2 * hminus ≤ a4 ∧ a4 ≤ 2 * h0 else 2 * h0 ≤ a4 ∧ a4 ≤ 2 * hplus) →
@@ -717,111 +743,119 @@ theorem nliRestQITNPEA1_1_1 : bank_QITNPEA1_1_1 := by
           (rngHiD false b2) (rngHiD false b3) 1 1) = true →
       gamma4fgcy a1 a2 a3 a4 a5 a6 lmfun / (1 + 1 + 1) > 0.0057 ∨ yOfX rad2X a1 a2 a3 a4 a5 a6 > 2
         := by
-    intro b0 b2 b3 a1 a2 a3 a4 a5 a6 hb0 hb2 hb3 ha2l ha2h ha5l ha5h ha6l ha6h
-      b_d2 t_d2 b_d5 t_d5 b_d6 t_d6 b_3d t_3d cfg ok2 ok5 ok6 ok3
-      hb2' hlm2 hb5' hlm5 hb6' hlm6 hb3' hlm3 hsub2 hsub5 hsub6 hsub3
-    have ha1_r := rng_bounds false b0 (by simpa using hb0)
-    have ha3_r := rng_bounds false b2 (by simpa using hb2)
-    have ha4_r := rng_bounds false b3 (by simpa using hb3)
-    have ha1_rng : 2 * hminus ≤ a1 ∧ a1 ≤ 2 * hplus := by cases b0 <;> simp at hb0 <;> exact ⟨by
-      linarith [two_hminus_lt_two_h0], by linarith [two_h0_lt_two_hplus]⟩
-    have ha3_rng : 2 * hminus ≤ a3 ∧ a3 ≤ 2 * hplus := by cases b2 <;> simp at hb2 <;> exact ⟨by
-      linarith [two_hminus_lt_two_h0], by linarith [two_h0_lt_two_hplus]⟩
-    have ha4_rng : 2 * hminus ≤ a4 ∧ a4 ≤ 2 * hplus := by cases b3 <;> simp at hb3 <;> exact ⟨by
-      linarith [two_hminus_lt_two_h0], by linarith [two_h0_lt_two_hplus]⟩
-    have hdom_mk : ∀ c2 c5 c6, 2 ≤ c2 → c2 ≤ 2 * hminus → 2 ≤ c5 → c5 ≤ 2 * hminus → 2 ≤ c6 → c6 ≤ 2
-      * hminus →
-        RestCornerDom (vec6 a1 c2 a3 a4 c5 c6) := fun c2 c5 c6 hc2l hc2h hc5l hc5h hc6l hc6h =>
-      restCornerDom_of_bounds (by simp only [vec6]; linarith [nb17_two_hminus_bounds.1]) (by
-        simp only [vec6]
-        linarith [two_hplus_eq]) fun i => by
-        fin_cases i <;> simp only [vec6] <;>
-          first | exact ⟨by linarith [nb17_two_hminus_bounds.1], le_trans ha1_rng.2
-            two_hplus_le_sqrt8⟩
-                | exact ⟨by linarith [nb17_two_hminus_bounds.1], le_trans ha3_rng.2
-                  two_hplus_le_sqrt8⟩
-                | exact ⟨by linarith [nb17_two_hminus_bounds.1], le_trans ha4_rng.2
-                  two_hplus_le_sqrt8⟩
-                | exact ⟨by assumption, le_trans (by assumption) two_hminus_le_sqrt8⟩
-    have hlm_mk : ∀ c2 c5 c6, 2 ≤ c2 → c2 ≤ 2 * hminus → 2 ≤ c5 → c5 ≤ 2 * hminus → 2 ≤ c6 → c6 ≤ 2
-      * hminus →
-        ∀ i, if cfg.lmMask i then vec6 a1 c2 a3 a4 c5 c6 i ≤ 2 * h0 else 2 * h0 ≤ vec6 a1 c2 a3 a4
-          c5 c6 i :=
-      fun c2 c5 c6 hc2l hc2h hc5l hc5h hc6l hc6h i => by
-        fin_cases i <;> simp [cfg, cfgQ1, vec6]
-        · cases b0 <;> simp at hb0 ⊢ <;> linarith
-        · linarith [two_hminus_lt_two_h0]
-        · cases b2 <;> simp at hb2 ⊢ <;> linarith
-        · cases b3 <;> simp at hb3 ⊢ <;> linarith
-        · linarith [two_hminus_lt_two_h0]
-        · linarith [two_hminus_lt_two_h0]
-    have hD_pos : ∀ {d2 d5 d6 : Nat}, 0 < d2 → 0 < d5 → 0 < d6 →
-        ∀ i : Fin 6, 0 < vec6 (rngLoD b0) 1 (rngLoD b2) (rngLoD b3) 1 1 i ∧
-          0 < vec6 (rngHiD false b0) d2 (rngHiD false b2) (rngHiD false b3) d5 d6 i := fun h2 h5 h6
-            i => by
+  intro b0 b2 b3 a1 a2 a3 a4 a5 a6 hb0 hb2 hb3 ha2l ha2h ha5l ha5h ha6l ha6h
+    b_d2 t_d2 b_d5 t_d5 b_d6 t_d6 b_3d t_3d cfg ok2 ok5 ok6 ok3
+    hb2' hlm2 hb5' hlm5 hb6' hlm6 hb3' hlm3 hsub2 hsub5 hsub6 hsub3
+  have ha1_r := rng_bounds false b0 (by simpa using hb0)
+  have ha3_r := rng_bounds false b2 (by simpa using hb2)
+  have ha4_r := rng_bounds false b3 (by simpa using hb3)
+  have ha1_rng : 2 * hminus ≤ a1 ∧ a1 ≤ 2 * hplus := by cases b0 <;> simp at hb0 <;> exact ⟨by
+    linarith [two_hminus_lt_two_h0], by linarith [two_h0_lt_two_hplus]⟩
+  have ha3_rng : 2 * hminus ≤ a3 ∧ a3 ≤ 2 * hplus := by cases b2 <;> simp at hb2 <;> exact ⟨by
+    linarith [two_hminus_lt_two_h0], by linarith [two_h0_lt_two_hplus]⟩
+  have ha4_rng : 2 * hminus ≤ a4 ∧ a4 ≤ 2 * hplus := by cases b3 <;> simp at hb3 <;> exact ⟨by
+    linarith [two_hminus_lt_two_h0], by linarith [two_h0_lt_two_hplus]⟩
+  have hdom_mk : ∀ c2 c5 c6, 2 ≤ c2 → c2 ≤ 2 * hminus → 2 ≤ c5 → c5 ≤ 2 * hminus → 2 ≤ c6 → c6 ≤ 2
+    * hminus →
+      RestCornerDom (vec6 a1 c2 a3 a4 c5 c6) := fun c2 c5 c6 hc2l hc2h hc5l hc5h hc6l hc6h =>
+    restCornerDom_of_bounds (by simp only [vec6]; linarith [nb17_two_hminus_bounds.1]) (by
+      simp only [vec6]
+      linarith [two_hplus_eq]) fun i => by
       fin_cases i <;> simp only [vec6] <;>
-        first | exact ⟨rngLoD_pos _, rngHiD_pos _ _⟩ | exact ⟨by norm_num, by omega⟩
-    have h3 := eval_gamma4_sym_rad2_a56 cfg .id b_3d t_3d ok3 (boxOK_of_check hb3')
-      (boxLmOK_of_check hlm3)
-      (vec6 a1 2 a3 a4 2 2)
-      (tBox_mem_of_check (hD_pos (by norm_num) (by norm_num) (by norm_num)) hsub3 fun i => by
+        first | exact ⟨by linarith [nb17_two_hminus_bounds.1], le_trans ha1_rng.2
+          two_hplus_le_sqrt8⟩
+              | exact ⟨by linarith [nb17_two_hminus_bounds.1], le_trans ha3_rng.2
+                two_hplus_le_sqrt8⟩
+              | exact ⟨by linarith [nb17_two_hminus_bounds.1], le_trans ha4_rng.2
+                two_hplus_le_sqrt8⟩
+              | exact ⟨by assumption, le_trans (by assumption) two_hminus_le_sqrt8⟩
+  have hlm_mk : ∀ c2 c5 c6, 2 ≤ c2 → c2 ≤ 2 * hminus → 2 ≤ c5 → c5 ≤ 2 * hminus → 2 ≤ c6 → c6 ≤ 2
+    * hminus →
+      ∀ i, if cfg.lmMask i then vec6 a1 c2 a3 a4 c5 c6 i ≤ 2 * h0 else 2 * h0 ≤ vec6 a1 c2 a3 a4
+        c5 c6 i :=
+    fun c2 c5 c6 hc2l hc2h hc5l hc5h hc6l hc6h i => by
+      fin_cases i <;> simp [cfg, cfgQ1, vec6]
+      · cases b0 <;> simp at hb0 ⊢ <;> linarith
+      · linarith [two_hminus_lt_two_h0]
+      · cases b2 <;> simp at hb2 ⊢ <;> linarith
+      · cases b3 <;> simp at hb3 ⊢ <;> linarith
+      · linarith [two_hminus_lt_two_h0]
+      · linarith [two_hminus_lt_two_h0]
+  have hD_pos : ∀ {d2 d5 d6 : Nat}, 0 < d2 → 0 < d5 → 0 < d6 →
+      ∀ i : Fin 6, 0 < vec6 (rngLoD b0) 1 (rngLoD b2) (rngLoD b3) 1 1 i ∧
+        0 < vec6 (rngHiD false b0) d2 (rngHiD false b2) (rngHiD false b3) d5 d6 i := fun h2 h5 h6
+          i => by
+    fin_cases i <;> simp only [vec6] <;>
+      first | exact ⟨rngLoD_pos _, rngHiD_pos _ _⟩ | exact ⟨by norm_num, by omega⟩
+  have h3 := eval_gamma4_sym_rad2_a56 cfg .id b_3d t_3d ok3 (boxOK_of_check hb3')
+    (boxLmOK_of_check hlm3)
+    (vec6 a1 2 a3 a4 2 2)
+    (tBox_mem_of_check (hD_pos (by norm_num) (by norm_num) (by norm_num)) hsub3 fun i => by
+      fin_cases i <;> simp only [vec6] <;> first | exact ha1_r | exact ha3_r | exact ha4_r |
+        norm_num)
+    (hdom_mk 2 2 2 le_rfl two_le_two_hminus le_rfl two_le_two_hminus le_rfl two_le_two_hminus)
+  have h6 := pin_one_id_a56 cfg 5 rfl [.deriv 5 cfg] b_d6 t_d6 ok6 (fun _ hs => Or.inl (List.mem_singleton.mp hs))
+    (boxOK_of_check hb6') (boxLmOK_of_check hlm6) (vec6 a1 2 a3 a4 2 a6) ⟨ha6l, ha6h⟩
+    (fun v hvl hvh => by
+      rw [upd_vec6_5]
+      exact hdom_mk 2 2 v le_rfl two_le_two_hminus le_rfl
+        two_le_two_hminus hvl hvh)
+    (fun v hvl hvh => by
+      rw [upd_vec6_5]
+      exact hlm_mk 2 2 v le_rfl two_le_two_hminus le_rfl
+        two_le_two_hminus hvl hvh)
+    (fun v hvl hvh => by
+      rw [upd_vec6_5]
+      exact tBox_mem_of_check (hD_pos (by norm_num) (by norm_num) (by norm_num)) hsub6 fun i => by
         fin_cases i <;> simp only [vec6] <;> first | exact ha1_r | exact ha3_r | exact ha4_r |
-          norm_num)
-      (hdom_mk 2 2 2 le_rfl two_le_two_hminus le_rfl two_le_two_hminus le_rfl two_le_two_hminus)
-    have h6 := pin_one_id_a56 cfg 5 rfl [.deriv 5 cfg] b_d6 t_d6 ok6 (fun _ hs => Or.inl (List.mem_singleton.mp hs))
-      (boxOK_of_check hb6') (boxLmOK_of_check hlm6) (vec6 a1 2 a3 a4 2 a6) ⟨ha6l, ha6h⟩
-      (fun v hvl hvh => by
-        rw [upd_vec6_5]
-        exact hdom_mk 2 2 v le_rfl two_le_two_hminus le_rfl
-          two_le_two_hminus hvl hvh)
-      (fun v hvl hvh => by
-        rw [upd_vec6_5]
-        exact hlm_mk 2 2 v le_rfl two_le_two_hminus le_rfl
-          two_le_two_hminus hvl hvh)
-      (fun v hvl hvh => by
-        rw [upd_vec6_5]
-        exact tBox_mem_of_check (hD_pos (by norm_num) (by norm_num) (by norm_num)) hsub6 fun i => by
-          fin_cases i <;> simp only [vec6] <;> first | exact ha1_r | exact ha3_r | exact ha4_r |
-            exact ⟨by norm_num; linarith, by push_cast; linarith [two_hminus_hi_rat]⟩ | norm_num)
-      (by rw [upd_vec6_5]; exact h3)
-    have h5 := pin_one_id_a56 cfg 4 rfl [.deriv 4 cfg] b_d5 t_d5 ok5 (fun _ hs => Or.inl (List.mem_singleton.mp hs))
-      (boxOK_of_check hb5') (boxLmOK_of_check hlm5) (vec6 a1 2 a3 a4 a5 a6) ⟨ha5l, ha5h⟩
-      (fun v hvl hvh => by
-        rw [upd_vec6_4]
-        exact hdom_mk 2 v a6 le_rfl two_le_two_hminus hvl hvh
-          ha6l ha6h)
-      (fun v hvl hvh => by
-        rw [upd_vec6_4]
-        exact hlm_mk 2 v a6 le_rfl two_le_two_hminus hvl hvh
-          ha6l ha6h)
-      (fun v hvl hvh => by
-        rw [upd_vec6_4]
-        exact tBox_mem_of_check (hD_pos (by norm_num) (by norm_num) (by norm_num)) hsub5 fun i => by
-          fin_cases i <;> simp only [vec6] <;> first | exact ha1_r | exact ha3_r | exact ha4_r |
-            exact ⟨by norm_num; linarith, by push_cast; linarith [two_hminus_hi_rat]⟩ | norm_num)
-      (by rw [upd_vec6_4]; exact h6)
-    have h2 := pin_one_id_a56 cfg 1 rfl [.deriv 1 cfg] b_d2 t_d2 ok2 (fun _ hs => Or.inl (List.mem_singleton.mp hs))
-      (boxOK_of_check hb2') (boxLmOK_of_check hlm2) (vec6 a1 a2 a3 a4 a5 a6) ⟨ha2l, ha2h⟩
-      (fun v hvl hvh => by
-        rw [upd_vec6_1]
-        exact hdom_mk v a5 a6 hvl hvh ha5l ha5h ha6l ha6h)
-          (fun v hvl hvh => by rw [upd_vec6_1]; exact hlm_mk v a5 a6 hvl hvh ha5l ha5h ha6l ha6h)
-      (fun v hvl hvh => by
-        rw [upd_vec6_1]
-        exact tBox_mem_of_check (hD_pos (by norm_num) (by norm_num) (by norm_num)) hsub2 fun i => by
-          fin_cases i <;> simp only [vec6] <;> first | exact ha1_r | exact ha3_r | exact ha4_r |
-            exact ⟨by norm_num; linarith, by push_cast; linarith [two_hminus_hi_rat]⟩)
-      (by rw [upd_vec6_1]; exact h5)
-    rcases h2 with hF | hR
-    · rw [cfgQ1_eq] at hF; left; norm_num at hF ⊢; linarith
-    · exact Or.inr hR
+          exact ⟨by norm_num; linarith, by push_cast; linarith [two_hminus_hi_rat]⟩ | norm_num)
+    (by rw [upd_vec6_5]; exact h3)
+  have h5 := pin_one_id_a56 cfg 4 rfl [.deriv 4 cfg] b_d5 t_d5 ok5 (fun _ hs => Or.inl (List.mem_singleton.mp hs))
+    (boxOK_of_check hb5') (boxLmOK_of_check hlm5) (vec6 a1 2 a3 a4 a5 a6) ⟨ha5l, ha5h⟩
+    (fun v hvl hvh => by
+      rw [upd_vec6_4]
+      exact hdom_mk 2 v a6 le_rfl two_le_two_hminus hvl hvh
+        ha6l ha6h)
+    (fun v hvl hvh => by
+      rw [upd_vec6_4]
+      exact hlm_mk 2 v a6 le_rfl two_le_two_hminus hvl hvh
+        ha6l ha6h)
+    (fun v hvl hvh => by
+      rw [upd_vec6_4]
+      exact tBox_mem_of_check (hD_pos (by norm_num) (by norm_num) (by norm_num)) hsub5 fun i => by
+        fin_cases i <;> simp only [vec6] <;> first | exact ha1_r | exact ha3_r | exact ha4_r |
+          exact ⟨by norm_num; linarith, by push_cast; linarith [two_hminus_hi_rat]⟩ | norm_num)
+    (by rw [upd_vec6_4]; exact h6)
+  have h2 := pin_one_id_a56 cfg 1 rfl [.deriv 1 cfg] b_d2 t_d2 ok2
+    (fun _ hs => Or.inl (List.mem_singleton.mp hs))
+    (boxOK_of_check hb2') (boxLmOK_of_check hlm2) (vec6 a1 a2 a3 a4 a5 a6) ⟨ha2l, ha2h⟩
+    (fun v hvl hvh => by
+      rw [upd_vec6_1]
+      exact hdom_mk v a5 a6 hvl hvh ha5l ha5h ha6l ha6h)
+        (fun v hvl hvh => by rw [upd_vec6_1]; exact hlm_mk v a5 a6 hvl hvh ha5l ha5h ha6l ha6h)
+    (fun v hvl hvh => by
+      rw [upd_vec6_1]
+      exact tBox_mem_of_check (hD_pos (by norm_num) (by norm_num) (by norm_num)) hsub2 fun i => by
+        fin_cases i <;> simp only [vec6] <;> first | exact ha1_r | exact ha3_r | exact ha4_r |
+          exact ⟨by norm_num; linarith, by push_cast; linarith [two_hminus_hi_rat]⟩)
+    (by rw [upd_vec6_1]; exact h5)
+  rcases h2 with hF | hR
+  · rw [cfgQ1_eq] at hF; left; norm_num at hF ⊢; linarith
+  · exact Or.inr hR
+
+theorem nliRestQITNPEA1_1_1 : bank_QITNPEA1_1_1 := by
+  open Kepler.Nli.RestCompact.Shards.nliRestQITNPEA1_1_1 in
+  unfold bank_QITNPEA1_1_1 bank_QITNPEA1tmpl
+  intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
+  simp only [bank_QITNPEA1lo, bank_QITNPEA1hi, bankGenMid, ↓reduceIte, show (1 : Nat) ≠ 0 by decide]
+    at h3l h3h h4l h4h ⊢
   have hb110 : ∀ a1 a2 a3 a4 a5 a6, 2 * hminus ≤ a1 → a1 ≤ 2 * h0 → 2 * hminus ≤ a3 → a3 ≤ 2 * h0 →
       2 * h0 ≤ a4 → a4 ≤ 2 * hplus → 2 ≤ a2 → a2 ≤ 2 * hminus → 2 ≤ a5 → a5 ≤ 2 * hminus → 2 ≤ a6 →
         a6 ≤ 2 * hminus →
       gamma4fgcy a1 a2 a3 a4 a5 a6 lmfun / (1 + 1 + 1) > 0.0057 ∨ yOfX rad2X a1 a2 a3 a4 a5 a6 > 2
         :=
     fun a1 a2 a3 a4 a5 a6 ha1l ha1h ha3l ha3h ha4l ha4h ha2l ha2h ha5l ha5h ha6l ha6h =>
-      hband true true false a1 a2 a3 a4 a5 a6 ⟨ha1l, ha1h⟩ ⟨ha3l, ha3h⟩ ⟨ha4l, ha4h⟩ ha2l ha2h ha5l
+      qitnpea_band true true false a1 a2 a3 a4 a5 a6 ⟨ha1l, ha1h⟩ ⟨ha3l, ha3h⟩ ⟨ha4l, ha4h⟩ ha2l ha2h ha5l
         ha5h ha6l ha6h
         b110_d2F_box b110_d2F_tree b110_d5F_box b110_d5F_tree b110_d6F_box b110_d6F_tree
           b110_3D_F_box b110_3D_F_tree
@@ -835,7 +869,7 @@ theorem nliRestQITNPEA1_1_1 : bank_QITNPEA1_1_1 := by
       gamma4fgcy a1 a2 a3 a4 a5 a6 lmfun / (1 + 1 + 1) > 0.0057 ∨ yOfX rad2X a1 a2 a3 a4 a5 a6 > 2
         :=
     fun a1 a2 a3 a4 a5 a6 ha1l ha1h ha3l ha3h ha4l ha4h ha2l ha2h ha5l ha5h ha6l ha6h =>
-      hband true false false a1 a2 a3 a4 a5 a6 ⟨ha1l, ha1h⟩ ⟨ha3l, ha3h⟩ ⟨ha4l, ha4h⟩ ha2l ha2h ha5l
+      qitnpea_band true false false a1 a2 a3 a4 a5 a6 ⟨ha1l, ha1h⟩ ⟨ha3l, ha3h⟩ ⟨ha4l, ha4h⟩ ha2l ha2h ha5l
         ha5h ha6l ha6h
         b100_d2F_box b100_d2F_tree b100_d5F_box b100_d5F_tree b100_d6F_box b100_d6F_tree
           b100_3D_F_box b100_3D_F_tree
@@ -846,8 +880,8 @@ theorem nliRestQITNPEA1_1_1 : bank_QITNPEA1_1_1 := by
   by_cases hy1 : y1 ≤ 2 * h0
   · by_cases hy3 : y3 ≤ 2 * h0
     · by_cases hy4 : y4 ≤ 2 * h0
-      · exact hband true true true y1 y2 y3 y4 y5 y6 ⟨h1l, hy1⟩ ⟨h3l, hy3⟩ ⟨h4l, hy4⟩ h2l h2h h5l
-          h5h h6l h6h
+      · exact qitnpea_band true true true y1 y2 y3 y4 y5 y6 ⟨h1l, hy1⟩ ⟨h3l, hy3⟩ ⟨h4l, hy4⟩ h2l h2h
+          h5l h5h h6l h6h
           b111_d2F_box b111_d2F_tree b111_d5F_box b111_d5F_tree b111_d6F_box b111_d6F_tree
             b111_3D_F_box b111_3D_F_tree
           b111_d2F_ok b111_d5F_ok b111_d6F_ok b111_3D_F_ok
@@ -856,7 +890,7 @@ theorem nliRestQITNPEA1_1_1 : bank_QITNPEA1_1_1 := by
           (by decide) (by decide) (by decide) (by decide)
       · exact hb110 y1 y2 y3 y4 y5 y6 h1l hy1 h3l hy3 (le_of_not_ge hy4) h4h h2l h2h h5l h5h h6l h6h
     · by_cases hy4 : y4 ≤ 2 * h0
-      · exact hband true false true y1 y2 y3 y4 y5 y6 ⟨h1l, hy1⟩ ⟨le_of_not_ge hy3, h3h⟩ ⟨h4l, hy4⟩
+      · exact qitnpea_band true false true y1 y2 y3 y4 y5 y6 ⟨h1l, hy1⟩ ⟨le_of_not_ge hy3, h3h⟩ ⟨h4l, hy4⟩
           h2l h2h h5l h5h h6l h6h
           b101_d2F_box b101_d2F_tree b101_d5F_box b101_d5F_tree b101_d6F_box b101_d6F_tree
             b101_3D_F_box b101_3D_F_tree
@@ -865,13 +899,13 @@ theorem nliRestQITNPEA1_1_1 : bank_QITNPEA1_1_1 := by
             decide)
           (by decide) (by decide) (by decide) (by decide)
       · exact hb100 y1 y2 y3 y4 y5 y6 h1l hy1 (le_of_not_ge hy3) h3h (le_of_not_ge hy4) h4h h2l h2h
-        h5l h5h h6l h6h
+          h5l h5h h6l h6h
   · by_cases hy3 : y3 ≤ 2 * h0
     · by_cases hy4 : y4 ≤ 2 * h0
       · have hr := hb110 y4 y5 y3 y1 y2 y6 h4l hy4 h3l hy3 (le_of_not_ge hy1) h1h h5l h5h h2l h2h
-        h6l h6h
+            h6l h6h
         rwa [gamma4fgcy_s4Swap14b, rad2X_s4Swap14b] at hr
-      · exact hband false true false y1 y2 y3 y4 y5 y6 ⟨le_of_not_ge hy1, h1h⟩ ⟨h3l, hy3⟩
+      · exact qitnpea_band false true false y1 y2 y3 y4 y5 y6 ⟨le_of_not_ge hy1, h1h⟩ ⟨h3l, hy3⟩
           ⟨le_of_not_ge hy4, h4h⟩ h2l h2h h5l h5h h6l h6h
           b010_d2F_box b010_d2F_tree b010_d5F_box b010_d5F_tree b010_d6F_box b010_d6F_tree
             b010_3D_F_box b010_3D_F_tree
@@ -881,9 +915,9 @@ theorem nliRestQITNPEA1_1_1 : bank_QITNPEA1_1_1 := by
           (by decide) (by decide) (by decide) (by decide)
     · by_cases hy4 : y4 ≤ 2 * h0
       · have hr := hb100 y4 y5 y3 y1 y2 y6 h4l hy4 (le_of_not_ge hy3) h3h (le_of_not_ge hy1) h1h h5l
-        h5h h2l h2h h6l h6h
+            h5h h2l h2h h6l h6h
         rwa [gamma4fgcy_s4Swap14b, rad2X_s4Swap14b] at hr
-      · exact hband false false false y1 y2 y3 y4 y5 y6 ⟨le_of_not_ge hy1, h1h⟩ ⟨le_of_not_ge hy3,
+      · exact qitnpea_band false false false y1 y2 y3 y4 y5 y6 ⟨le_of_not_ge hy1, h1h⟩ ⟨le_of_not_ge hy3,
           h3h⟩ ⟨le_of_not_ge hy4, h4h⟩ h2l h2h h5l h5h h6l h6h
           b000_d2F_box b000_d2F_tree b000_d5F_box b000_d5F_tree b000_d6F_box b000_d6F_tree
             b000_3D_F_box b000_3D_F_tree
@@ -991,7 +1025,7 @@ theorem nliRestZTGIJCF4_1_0_0_0 : bank_ZTGIJCF4_1_0_0_0 := by
       (hdom_mk 2 2 2 2 le_rfl two_le_two_hminus le_rfl two_le_two_hminus le_rfl two_le_two_hminus
         le_rfl two_le_two_hminus)
     have h6 := pin_one_id_a56 cfg 5 rfl [.deriv 5 cfg, .gamma4 cfg] b_d6 t_d6 ok6 (fun _ hs => by
-      simp at hs; exact hs)
+      simpa only [List.mem_cons, List.not_mem_nil, or_false] using hs)
       (boxOK_of_check hb6) (boxLmOK_of_check hlm6) (vec6 y1 2 y3 2 2 y6) ⟨h6l, h6h⟩
       (fun v hvl hvh => by
         rw [upd_vec6_5]
@@ -1009,7 +1043,7 @@ theorem nliRestZTGIJCF4_1_0_0_0 : bank_ZTGIJCF4_1_0_0_0 := by
             norm_num; linarith, by push_cast; linarith [two_hminus_hi_rat]⟩ | norm_num)
       (by rw [upd_vec6_5]; exact hf)
     have h5 := pin_one_id_a56 cfg 4 rfl [.deriv 4 cfg, .gamma4 cfg] b_d5 t_d5 ok5 (fun _ hs => by
-      simp at hs; exact hs)
+      simpa only [List.mem_cons, List.not_mem_nil, or_false] using hs)
       (boxOK_of_check hb5) (boxLmOK_of_check hlm5) (vec6 y1 2 y3 2 y5 y6) ⟨h5l, h5h⟩
       (fun v hvl hvh => by
         rw [upd_vec6_4]
@@ -1026,7 +1060,8 @@ theorem nliRestZTGIJCF4_1_0_0_0 : bank_ZTGIJCF4_1_0_0_0 := by
           fin_cases i <;> simp only [vec6] <;> first | exact hy1_r | exact hy3_r | exact ⟨by
             norm_num; linarith, by push_cast; linarith [two_hminus_hi_rat]⟩ | norm_num)
       (by rw [upd_vec6_4]; exact h6)
-    have h2 := pin_one_id_a56 cfg 1 rfl [.deriv 1 cfg] b_d2 t_d2 ok2 (fun _ hs => Or.inl (List.mem_singleton.mp hs))
+    have h2 := pin_one_id_a56 cfg 1 rfl [.deriv 1 cfg] b_d2 t_d2 ok2
+      (fun _ hs => Or.inl (List.mem_singleton.mp hs))
       (boxOK_of_check hb2') (boxLmOK_of_check hlm2) (vec6 y1 y2 y3 2 y5 y6) ⟨h2l, h2h⟩
       (fun v hvl hvh => by
         rw [upd_vec6_1]
@@ -1043,7 +1078,8 @@ theorem nliRestZTGIJCF4_1_0_0_0 : bank_ZTGIJCF4_1_0_0_0 := by
           fin_cases i <;> simp only [vec6] <;> first | exact hy1_r | exact hy3_r | exact ⟨by
             norm_num; linarith, by push_cast; linarith [two_hminus_hi_rat]⟩ | norm_num)
       (by rw [upd_vec6_1]; exact h5)
-    have h4 := pin_one_id_a56 cfg 3 rfl [.deriv 3 cfg] b_d4 t_d4 ok4 (fun _ hs => Or.inl (List.mem_singleton.mp hs))
+    have h4 := pin_one_id_a56 cfg 3 rfl [.deriv 3 cfg] b_d4 t_d4 ok4
+      (fun _ hs => Or.inl (List.mem_singleton.mp hs))
       (boxOK_of_check hb4) (boxLmOK_of_check hlm4) (vec6 y1 y2 y3 y4 y5 y6) ⟨h4l, h4h⟩
       (fun v hvl hvh => by
         rw [upd_vec6_3]

@@ -879,6 +879,8 @@ private structure AzRowCtx (maxFace : ℕ) {L : fgraph ℕ} (hL : GoodList L) (W
     f.length), f[j]'hj ≠ f[(j + 1) % f.length]'(Nat.mod_lt _ (by omega)))
   hvh_s : ∀ h ∈ P.holes, 2 ≤ h.length ∧ h.length ≤ 15 ∧ (∀ v ∈ h, v < P.nv)
 
+attribute [-simp] AzRowCtx.mk.injEq
+
 private theorem azRow_vertex_column_ranges {maxFace : ℕ} {L : fgraph ℕ}
     {hL : GoodList L} {W : AzimTauWitness L} {P : PeelState} {φ : ℕ → ℕ}
     {H_faces : List (List (List ℕ))} {H_int : List (List ℕ)}

@@ -207,19 +207,19 @@ theorem evalX4StarLtAJ_encl (inv1pCtan ubSq : QR) {b : CBox6} {sq : List QR} {R 
 theorem evalScoutTaumAJ_encl (cTan cTau : QR) (sig : Nat) {b : CBox6} {sq : List QR} {R : AJ}
     (hv : boxValidB b.lo b.hi = true)
     (hden2_pos : ∀ x, (tBox b).mem x →
-      let x1 := x 0 * x 0; let x2 := x 1 * x 1; let x3 := x 2 * x 2
+      let x1 := x 0 * x 0; let x3 := x 2 * x 2
       let x5 := x 4 * x 4; let p135 := x1 + x3 - x5
       0 < 2 * Real.sqrt (qrToQ cTan : ℝ) * (x 0 * x 1) * Real.sqrt (4 * x1 * x3 - p135 * p135))
     (hden3_pos : ∀ x, (tBox b).mem x →
-      let x1 := x 0 * x 0; let x2 := x 1 * x 1; let x3 := x 2 * x 2
+      let x1 := x 0 * x 0; let x2 := x 1 * x 1
       let x6 := x 5 * x 5; let p126 := x1 + x2 - x6
       0 < 2 * Real.sqrt (qrToQ cTan : ℝ) * (x 0 * x 2) * Real.sqrt (4 * x1 * x2 - p126 * p126))
     (hopen_d2 : ∀ x, boxMemV2 b x → ∀ᶠ y in 𝓝 x,
-      let x1 := y 0 * y 0; let x2 := y 1 * y 1; let x3 := y 2 * y 2
+      let x1 := y 0 * y 0; let x3 := y 2 * y 2
       let x5 := y 4 * y 4; let p135 := x1 + x3 - x5
       0 < 2 * Real.sqrt (qrToQ cTan : ℝ) * (y 0 * y 1) * Real.sqrt (4 * x1 * x3 - p135 * p135))
     (hopen_d3 : ∀ x, boxMemV2 b x → ∀ᶠ y in 𝓝 x,
-      let x1 := y 0 * y 0; let x2 := y 1 * y 1; let x3 := y 2 * y 2
+      let x1 := y 0 * y 0; let x2 := y 1 * y 1
       let x6 := y 5 * y 5; let p126 := x1 + x2 - x6
       0 < 2 * Real.sqrt (qrToQ cTan : ℝ) * (y 0 * y 2) * Real.sqrt (4 * x1 * x2 - p126 * p126))
     (hok : evalScoutTaumAJ cTan cTau sig sq (mkSBox56 b) = some R) :

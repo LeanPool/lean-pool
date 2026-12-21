@@ -959,7 +959,9 @@ private theorem dihSlot_of_cosElim_box_s8_56 {y1 y2 y3 y4 y5 y6 Lc0 rem M_up : �
       linarith only [h2.1, h3.1, h4.2]) (by linarith only [h2.2, h3.1, h4.1]) (by
       linarith only [h2.1, h3.2, h4.1]))
     (by rw [hsum]; exact hL_lo) (by rw [hsum]; linarith only [hL_hi, hpi_lo])
-    (by linarith only [hpow, hrem, div_le_div_of_nonneg_right hpow (by norm_num : (0 : ℝ) ≤ 6227020800)])
+    (by
+      have bound := div_le_div_of_nonneg_right hpow (by norm_num : (0 : ℝ) ≤ 6227020800)
+      linarith only [hpow, hrem, bound])
     hpos
   cases neg <;> fin_cases slot <;> simpa only [hsum] using hres
 

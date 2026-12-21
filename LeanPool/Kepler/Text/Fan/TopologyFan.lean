@@ -43,9 +43,6 @@ noncomputable def e1Fan (x v u : V3) : V3 := cross3 (e2Fan x v u) (e3Fan x v u)
 theorem TopologyInternal.coe_cross3 (a b : V3) :
     ((cross3 a b : V3) : Fin 3 → ℝ) = crossProduct (a : Fin 3 → ℝ) (b : Fin 3 → ℝ) := coe_toLp _
 
-theorem TopologyInternal.dot_coe (a b : V3) :
-    (a : Fin 3 → ℝ) ⬝ᵥ (b : Fin 3 → ℝ) = a ⬝ᵥ b := by rw [← dot_toLp, WithLp.toLp_ofLp]
-
 theorem TopologyInternal.coe_smul (t : ℝ) (a : V3) :
     ((t • a : V3) : Fin 3 → ℝ) = t • (a : Fin 3 → ℝ) := rfl
 

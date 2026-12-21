@@ -262,6 +262,280 @@ theorem tBox_del_of_tsk {b : CBox6}
   dX_box_pos_tsk (le_trans h0l (hx 0).1) (le_trans (hx 0).2 h0h)
     (fun i hi => ⟨le_trans (hlo i hi) (hx i).1, le_trans (hx i).2 (hhi i hi)⟩)
 
+private theorem v4_fermat_run (cfg : RestFormulaCfg) (y1 lo4 hiw : ℝ)
+    (hlo4 : 2 ≤ lo4) (hhiw2 : 2 ≤ hiw) (hlo4_hiw : lo4 ≤ hiw) (hhiw_hm : hiw ≤ 2 * hminus)
+    (h1l : 2 ≤ y1) (h1h : y1 ≤ 22627417 / 8000000)
+    (hlm0 : if cfg.lmMask 0 then y1 ≤ 2 * h0 else 2 * h0 ≤ y1)
+    (hlm_w : cfg.lmMask 1 = true ∧ cfg.lmMask 2 = true ∧ cfg.lmMask 3 = true ∧
+      cfg.lmMask 4 = true ∧ cfg.lmMask 5 = true):
+    let loA : Fin 6 → ℝ := fun i => if i = 0 then y1 else if i = 3 then lo4 else 2
+     ∀ (S : Finset (Fin 6)), 0 ∉ S →
+      (∀ k ∈ S, ∀ a2 a3 a4 a5 a6,
+        (if (1 : Fin 6) ∈ S then 2 ≤ a2 ∧ a2 ≤ hiw else a2 = 2) →
+        (if (2 : Fin 6) ∈ S then 2 ≤ a3 ∧ a3 ≤ hiw else a3 = 2) →
+        (if (3 : Fin 6) ∈ S then lo4 ≤ a4 ∧ a4 ≤ hiw else a4 = lo4) →
+        (if (4 : Fin 6) ∈ S then 2 ≤ a5 ∧ a5 ≤ hiw else a5 = 2) →
+        (if (5 : Fin 6) ∈ S then 2 ≤ a6 ∧ a6 ≤ hiw else a6 = 2) →
+        vec6 y1 a2 a3 a4 a5 a6 k = loA k → 0 < restGamma4F cfg (vec6 y1 a2 a3 a4 a5 a6)) →
+      (∀ a2 a3 a4 a5 a6,
+        (if (1 : Fin 6) ∈ S then 2 < a2 ∧ a2 ≤ hiw else a2 = 2) →
+        (if (2 : Fin 6) ∈ S then 2 < a3 ∧ a3 ≤ hiw else a3 = 2) →
+        (if (3 : Fin 6) ∈ S then lo4 < a4 ∧ a4 ≤ hiw else a4 = lo4) →
+        (if (4 : Fin 6) ∈ S then 2 < a5 ∧ a5 ≤ hiw else a5 = 2) →
+        (if (5 : Fin 6) ∈ S then 2 < a6 ∧ a6 ≤ hiw else a6 = 2) →
+        0 < restGamma4F cfg (vec6 y1 a2 a3 a4 a5 a6) ∨ (∃ k ∈ S, 0 < restDerivTarget k cfg (vec6 y1
+          a2 a3 a4 a5 a6))) →
+      ∀ a2 a3 a4 a5 a6,
+        (if (1 : Fin 6) ∈ S then 2 ≤ a2 ∧ a2 ≤ hiw else a2 = 2) →
+        (if (2 : Fin 6) ∈ S then 2 ≤ a3 ∧ a3 ≤ hiw else a3 = 2) →
+        (if (3 : Fin 6) ∈ S then lo4 ≤ a4 ∧ a4 ≤ hiw else a4 = lo4) →
+        (if (4 : Fin 6) ∈ S then 2 ≤ a5 ∧ a5 ≤ hiw else a5 = 2) →
+        (if (5 : Fin 6) ∈ S then 2 ≤ a6 ∧ a6 ≤ hiw else a6 = 2) →
+        0 < restGamma4F cfg (vec6 y1 a2 a3 a4 a5 a6) := by
+  intro loA
+  have hvec (z : Fin 6 → ℝ) : z = vec6 (z 0) (z 1) (z 2) (z 3) (z 4) (z 5) := by
+    funext i
+    fin_cases i <;> rfl
+  intro S h0S hfaces hbulk a2 a3 a4 a5 a6 ha2 ha3 ha4 ha5 ha6
+  let hi : Fin 6 → ℝ := fun i => if i = 0 then y1 else if i ∈ S then hiw else loA i
+  have hdel_z : ∀ z : Fin 6 → ℝ, (∀ i, loA i ≤ z i ∧ z i ≤ hi i) → 0 < deltaXY z := fun z hz => by
+    have hz0 : z 0 = y1 := le_antisymm (by simpa [hi] using (hz 0).2) (by simpa [loA] using (hz
+      0).1)
+    exact dX_box_pos_tsk (by linarith) (by linarith) fun i hi0 => by
+      have hzi := hz i; by_cases hi0' : i = 0
+      · exact absurd hi0' hi0
+      · simp only [loA, hi, ite_eq_right hi0'] at hzi
+        exact ⟨by split_ifs at hzi <;> linarith, by split_ifs at hzi <;> linarith
+          [two_hminus_hi_rat]⟩
+  have hpos_z : ∀ z : Fin 6 → ℝ, (∀ i, loA i ≤ z i ∧ z i ≤ hi i) → ∀ i, 0 < z i := fun z hz i =>
+    by
+    have hzi := (hz i).1; rcases fin6_cases i with rfl | rfl | rfl | rfl | rfl | rfl <;> simp only
+      [loA, Fin.reduceEq, ↓reduceIte] at hzi <;> linarith
+  have hlm_z : ∀ z : Fin 6 → ℝ, (∀ i, loA i ≤ z i ∧ z i ≤ hi i) → ∀ i, if cfg.lmMask i then z i ≤
+    2 * h0 else 2 * h0 ≤ z i := fun z hz i => by
+    have hz0 : z 0 = y1 := le_antisymm (by simpa [hi] using (hz 0).2) (by simpa [loA] using (hz
+      0).1)
+    have hzi := (hz i).2
+    by_cases hi0 : i = 0
+    · subst hi0; rwa [hz0]
+    · have hi_w : cfg.lmMask i = true := by
+        fin_cases i
+        · exact absurd rfl hi0
+        · exact hlm_w.1
+        · exact hlm_w.2.1
+        · exact hlm_w.2.2.1
+        · exact hlm_w.2.2.2.1
+        · exact hlm_w.2.2.2.2
+      simp only [loA, hi, ite_eq_right hi0] at hzi
+      simp only [hi_w, ↓reduceIte]
+      split_ifs at hzi <;> linarith [two_hminus_lt_two_h0]
+  have hcoord : ∀ {z : Fin 6 → ℝ} (hz : ∀ i, loA i ≤ z i ∧ z i ≤ hi i) (i : Fin 6), i ≠ 0 →
+      if i ∈ S then loA i ≤ z i ∧ z i ≤ hiw else z i = loA i := fun hz i hi0 => by
+    have hzi := hz i; by_cases hS : i ∈ S <;> simp only [hi, hi0, hS, ↓reduceIte] at hzi ⊢
+    · exact hzi
+    · exact le_antisymm hzi.2 hzi.1
+  have hcoord_gt : ∀ {z : Fin 6 → ℝ} (hz : ∀ i, loA i ≤ z i ∧ z i ≤ hi i) (hgt : ∀ k ∈ S, loA k <
+    z k) (i : Fin 6), i ≠ 0 →
+      if i ∈ S then loA i < z i ∧ z i ≤ hiw else z i = loA i := fun hz hgt i hi0 => by
+    have hzi := hz i; by_cases hS : i ∈ S <;> simp only [hi, hi0, hS, ↓reduceIte] at hzi ⊢
+    · exact ⟨hgt i hS, hzi.2⟩
+    · exact le_antisymm hzi.2 hzi.1
+  have hres := pos_of_downward_fermat_left (S := S) (a := loA) (b := hi) (G := fun _ => False)
+    (restGamma4F_continuousOn cfg (fun z hz i => hpos_z z (fun j => hz j (Set.mem_univ j)) i)
+      (fun z hz => hdel_z z (fun j => hz j (Set.mem_univ j))))
+    (fun _ _ _ _ _ h => False.elim h)
+    (fun k hkS z hz hzk => by
+      have hz0 : z 0 = y1 := le_antisymm (by simpa [hi] using (hz 0).2) (by simpa [loA] using (hz
+        0).1)
+      have hzeq : z = vec6 y1 (z 1) (z 2) (z 3) (z 4) (z 5) := by rw [← hz0]; exact hvec z
+      rw [hzeq] at hzk ⊢
+      exact Or.inl (hfaces k hkS (z 1) (z 2) (z 3) (z 4) (z 5)
+        (by simpa [loA] using hcoord hz 1 (by decide)) (by simpa [loA] using hcoord hz 2 (by
+          decide))
+        (by simpa [loA] using hcoord hz 3 (by decide)) (by simpa [loA] using hcoord hz 4 (by
+          decide))
+        (by simpa [loA] using hcoord hz 5 (by decide)) hzk))
+    (fun z hz hgt => by
+      have hz0 : z 0 = y1 := le_antisymm (by simpa [hi] using (hz 0).2) (by simpa [loA] using (hz
+        0).1)
+      have hzeq : z = vec6 y1 (z 1) (z 2) (z 3) (z 4) (z 5) := by rw [← hz0]; exact hvec z
+      rcases hbulk (z 1) (z 2) (z 3) (z 4) (z 5)
+        (by simpa [loA] using hcoord_gt hz hgt 1 (by decide)) (by simpa [loA] using hcoord_gt hz hgt 2 (by decide))
+        (by simpa [loA] using hcoord_gt hz hgt 3 (by decide)) (by simpa [loA] using hcoord_gt hz hgt 4 (by decide))
+        (by simpa [loA] using hcoord_gt hz hgt 5 (by decide)) with hF | ⟨k, hkS, hD⟩
+      · exact Or.inl (by rwa [hzeq])
+      · have hlmk : cfg.lmMask k = true := by
+          rcases fin6_cases k with rfl | rfl | rfl | rfl | rfl | rfl
+          · exact absurd hkS h0S
+          · exact hlm_w.1
+          · exact hlm_w.2.1
+          · exact hlm_w.2.2.1
+          · exact hlm_w.2.2.2.1
+          · exact hlm_w.2.2.2.2
+        exact Or.inr (Or.inr ⟨k, hkS, restDerivTarget k cfg z / Real.sqrt (deltaXY z),
+          restGamma4F_hasDerivWithinAt_axis k cfg z (hpos_z z hz) (hdel_z z hz) (hlm_z z hz) (fun
+            h => by rw [hlmk] at h; cases h),
+          div_pos (by rwa [hzeq]) (Real.sqrt_pos.mpr (hdel_z z hz))⟩))
+    (vec6 y1 a2 a3 a4 a5 a6) (fun i => by
+      rcases fin6_cases i with rfl | rfl | rfl | rfl | rfl | rfl
+      · simp [loA, hi, vec6]
+      · by_cases hS : (1 : Fin 6) ∈ S <;> simp [loA, hi, vec6, hS] at ha2 ⊢ <;> simp [ha2]
+      · by_cases hS : (2 : Fin 6) ∈ S <;> simp [loA, hi, vec6, hS] at ha3 ⊢ <;> simp [ha3]
+      · by_cases hS : (3 : Fin 6) ∈ S <;> simp [loA, hi, vec6, hS] at ha4 ⊢ <;> simp [ha4]
+      · by_cases hS : (4 : Fin 6) ∈ S <;> simp [loA, hi, vec6, hS] at ha5 ⊢ <;> simp [ha5]
+      · by_cases hS : (5 : Fin 6) ∈ S <;> simp [loA, hi, vec6, hS] at ha6 ⊢ <;> simp [ha6])
+  exact hres.resolve_right False.elim
+-- y4 = lo4 layer (4-wing cascade)
+
+private theorem v4_fermat_lower_face (cfg : RestFormulaCfg) (y1 lo4 hiw : ℝ)
+    (hlo4 : 2 ≤ lo4) (hhiw2 : 2 ≤ hiw) (hlo4_hiw : lo4 ≤ hiw) (hhiw_hm : hiw ≤ 2 * hminus)
+    (h1l : 2 ≤ y1) (h1h : y1 ≤ 22627417 / 8000000)
+    (hlm0 : if cfg.lmMask 0 then y1 ≤ 2 * h0 else 2 * h0 ≤ y1)
+    (hlm_w : cfg.lmMask 1 = true ∧ cfg.lmMask 2 = true ∧ cfg.lmMask 3 = true ∧
+      cfg.lmMask 4 = true ∧ cfg.lmMask 5 = true)
+    (hfbase : 0 < restGamma4F cfg (vec6 y1 2 2 lo4 2 2))
+    (hf6 : ∀ y6, 2 < y6 → y6 ≤ hiw →
+      0 < restGamma4F cfg (vec6 y1 2 2 lo4 2 y6) ∨ 0 < restDerivTarget 5 cfg (vec6 y1 2 2 lo4 2 y6))
+    (hf56 : ∀ y5 y6, 2 < y5 → y5 ≤ hiw → 2 < y6 → y6 ≤ hiw →
+      0 < restGamma4F cfg (vec6 y1 2 2 lo4 y5 y6) ∨ (∃ k ∈ ({4, 5} : Finset (Fin 6)), 0 <
+        restDerivTarget k cfg (vec6 y1 2 2 lo4 y5 y6)))
+    (hf36 : ∀ y3 y6, 2 < y3 → y3 ≤ hiw → 2 < y6 → y6 ≤ hiw →
+      0 < restGamma4F cfg (vec6 y1 2 y3 lo4 2 y6) ∨ (∃ k ∈ ({2, 5} : Finset (Fin 6)), 0 <
+        restDerivTarget k cfg (vec6 y1 2 y3 lo4 2 y6)))
+    (hf35 : ∀ y3 y5, 2 < y3 → y3 ≤ hiw → 2 < y5 → y5 ≤ hiw →
+      0 < restGamma4F cfg (vec6 y1 2 y3 lo4 y5 2) ∨ (∃ k ∈ ({2, 4} : Finset (Fin 6)), 0 <
+        restDerivTarget k cfg (vec6 y1 2 y3 lo4 y5 2)))
+    (hf356 : ∀ y3 y5 y6, 2 < y3 → y3 ≤ hiw → 2 < y5 → y5 ≤ hiw → 2 < y6 → y6 ≤ hiw →
+      0 < restGamma4F cfg (vec6 y1 2 y3 lo4 y5 y6) ∨ (∃ k ∈ ({2, 4, 5} : Finset (Fin 6)), 0 <
+        restDerivTarget k cfg (vec6 y1 2 y3 lo4 y5 y6)))
+    (hf2356 : ∀ y2 y3 y5 y6, 2 < y2 → y2 ≤ hiw → 2 < y3 → y3 ≤ hiw → 2 < y5 → y5 ≤ hiw → 2 < y6 → y6
+      ≤ hiw →
+      0 < restGamma4F cfg (vec6 y1 y2 y3 lo4 y5 y6) ∨ (∃ k ∈ ({1, 2, 4, 5} : Finset (Fin 6)), 0 <
+        restDerivTarget k cfg (vec6 y1 y2 y3 lo4 y5 y6))):
+    (∀ y5 y6, 2 ≤ y5 → y5 ≤ hiw →
+      2 ≤ y6 → y6 ≤ hiw →
+      0 < restGamma4F cfg (vec6 y1 2 2 lo4 y5 y6)) ∧
+    (∀ y3 y6, 2 ≤ y3 → y3 ≤ hiw →
+      2 ≤ y6 → y6 ≤ hiw →
+      0 < restGamma4F cfg (vec6 y1 2 y3 lo4 2 y6)) ∧
+    (∀ y3 y5, 2 ≤ y3 → y3 ≤ hiw → 2 ≤ y5 → y5 ≤ hiw →
+      0 < restGamma4F cfg (vec6 y1 2 y3 lo4 y5 2)) ∧
+    (∀ y3 y5 y6, 2 ≤ y3 → y3 ≤ hiw → 2 ≤ y5 → y5 ≤ hiw →
+      2 ≤ y6 → y6 ≤ hiw →
+      0 < restGamma4F cfg (vec6 y1 2 y3 lo4 y5 y6)) ∧
+    (∀ y2 y3 y5 y6, 2 ≤ y2 → y2 ≤ hiw → 2 ≤ y3 → y3 ≤ hiw → 2 ≤ y5 → y5 ≤ hiw →
+      2 ≤ y6 → y6 ≤ hiw →
+      0 < restGamma4F cfg (vec6 y1 y2 y3 lo4 y5 y6)) := by
+  let loA : Fin 6 → ℝ := fun i => if i = 0 then y1 else if i = 3 then lo4 else 2
+  have hP_v4 : ∀ p, (p = cOxIdx1 ∨ p = cOxIdx2 ∨ p = cOxIdx3) → ∀ x, 0 < restGamma4F cfg (permAct p
+    x) → 0 < restGamma4F cfg x :=
+    fun p hp x h => by rwa [restGamma4F_perm_V4 cfg p hp x] at h
+  have hrun := v4_fermat_run cfg y1 lo4 hiw hlo4 hhiw2 hlo4_hiw hhiw_hm h1l h1h hlm0 hlm_w
+  have c5 : ∀ y6, 2 ≤ y6 → y6 ≤ hiw → 0 < restGamma4F cfg (vec6 y1 2 2 lo4 2 y6) := fun y6 h6l h6h
+    =>
+    hrun {5} (by decide)
+      (fun k hk _ _ _ _ _ h1 h2 h3 h4 _ hzk => by
+        simp at hk; subst hk; simp [loA, vec6] at h1 h2 h3 h4 hzk; rw [h1, h2, h3, h4, hzk]; exact
+          hfbase)
+      (fun _ _ _ _ a6 h1 h2 h3 h4 h5 => by
+        simp at h1 h2 h3 h4 h5; rw [h1, h2, h3, h4]; exact (hf6 a6 h5.1 h5.2).imp id fun hD => ⟨5,
+          by simp, hD⟩)
+      2 2 lo4 2 y6 (by simp) (by simp) (by simp) (by simp) (by simpa using ⟨h6l, h6h⟩)
+  have c4 : ∀ y5, 2 ≤ y5 → y5 ≤ hiw → 0 < restGamma4F cfg (vec6 y1 2 2 lo4 y5 2) := fun y5 h5l h5h
+    =>
+    hP_v4 cOxIdx1 (Or.inl rfl) _ (by rw [permAct_cOxIdx1_vec6]; exact c5 y5 h5l h5h)
+  have c2 : ∀ y3, 2 ≤ y3 → y3 ≤ hiw → 0 < restGamma4F cfg (vec6 y1 2 y3 lo4 2 2) := fun y3 h3l h3h
+    =>
+    hP_v4 cOxIdx2 (Or.inr (Or.inl rfl)) _ (by rw [permAct_cOxIdx2_vec6]; exact c5 y3 h3l h3h)
+  have c45 : ∀ y5 y6, 2 ≤ y5 → y5 ≤ hiw → 2 ≤ y6 → y6 ≤ hiw → 0 < restGamma4F cfg (vec6 y1 2 2 lo4
+    y5 y6) := fun y5 y6 h5l h5h h6l h6h =>
+    hrun {4, 5} (by decide)
+      (fun k hk _ _ _ a5 a6 h1 h2 h3 h4 h5 hzk => by
+        simp at hk h1 h2 h3 h4 h5; rw [h1, h2, h3]
+        rcases hk with rfl | rfl <;> simp [loA, vec6] at hzk <;> rw [hzk]
+        · exact c5 a6 h5.1 h5.2
+        · exact c4 a5 h4.1 h4.2)
+      (fun _ _ _ a5 a6 h1 h2 h3 h4 h5 => by
+        simp at h1 h2 h3 h4 h5
+        rw [h1, h2, h3]
+        exact hf56 a5
+          a6 h4.1 h4.2 h5.1 h5.2)
+      2 2 lo4 y5 y6 (by simp) (by simp) (by simp) (by simpa using ⟨h5l, h5h⟩) (by simpa using ⟨h6l,
+        h6h⟩)
+  have c25 : ∀ y3 y6, 2 ≤ y3 → y3 ≤ hiw → 2 ≤ y6 → y6 ≤ hiw → 0 < restGamma4F cfg (vec6 y1 2 y3 lo4
+    2 y6) := fun y3 y6 h3l h3h h6l h6h =>
+    hrun {2, 5} (by decide)
+      (fun k hk _ a3 _ _ a6 h1 h2 h3 h4 h5 hzk => by
+        simp at hk h1 h2 h3 h4 h5; rw [h1, h3, h4]
+        rcases hk with rfl | rfl <;> simp [loA, vec6] at hzk <;> rw [hzk]
+        · exact c5 a6 h5.1 h5.2
+        · exact c2 a3 h2.1 h2.2)
+      (fun _ a3 _ _ a6 h1 h2 h3 h4 h5 => by
+        simp at h1 h2 h3 h4 h5
+        rw [h1, h3, h4]
+        exact hf36 a3
+          a6 h2.1 h2.2 h5.1 h5.2)
+      2 y3 lo4 2 y6 (by simp) (by simpa using ⟨h3l, h3h⟩) (by simp) (by simp) (by simpa using ⟨h6l,
+        h6h⟩)
+  have c24 : ∀ y3 y5, 2 ≤ y3 → y3 ≤ hiw → 2 ≤ y5 → y5 ≤ hiw → 0 < restGamma4F cfg (vec6 y1 2 y3 lo4
+    y5 2) := fun y3 y5 h3l h3h h5l h5h =>
+    hrun {2, 4} (by decide)
+      (fun k hk _ a3 _ a5 _ h1 h2 h3 h4 h5 hzk => by
+        simp at hk h1 h2 h3 h4 h5; rw [h1, h3, h5]
+        rcases hk with rfl | rfl <;> simp [loA, vec6] at hzk <;> rw [hzk]
+        · exact c4 a5 h4.1 h4.2
+        · exact c2 a3 h2.1 h2.2)
+      (fun _ a3 _ a5 _ h1 h2 h3 h4 h5 => by
+        simp at h1 h2 h3 h4 h5
+        rw [h1, h3, h5]
+        exact hf35 a3
+          a5 h2.1 h2.2 h4.1 h4.2)
+      2 y3 lo4 y5 2 (by simp) (by simpa using ⟨h3l, h3h⟩) (by simp) (by simpa using ⟨h5l, h5h⟩) (by
+        simp)
+  have c245 : ∀ y3 y5 y6, 2 ≤ y3 → y3 ≤ hiw → 2 ≤ y5 → y5 ≤ hiw → 2 ≤ y6 → y6 ≤ hiw → 0 <
+    restGamma4F cfg (vec6 y1 2 y3 lo4 y5 y6) :=
+    fun y3 y5 y6 h3l h3h h5l h5h h6l h6h =>
+    hrun {2, 4, 5} (by decide)
+      (fun k hk _ a3 _ a5 a6 h1 h2 h3 h4 h5 hzk => by
+        simp at hk h1 h2 h3 h4 h5; rw [h1, h3]
+        rcases hk with rfl | rfl | rfl <;> simp [loA, vec6] at hzk <;> rw [hzk]
+        · exact c45 a5 a6 h4.1 h4.2 h5.1 h5.2
+        · exact c25 a3 a6 h2.1 h2.2 h5.1 h5.2
+        · exact c24 a3 a5 h2.1 h2.2 h4.1 h4.2)
+      (fun _ a3 _ a5 a6 h1 h2 h3 h4 h5 => by
+        simp at h1 h2 h3 h4 h5
+        rw [h1, h3]
+        exact hf356 a3 a5
+          a6 h2.1 h2.2 h4.1 h4.2 h5.1 h5.2)
+      2 y3 lo4 y5 y6 (by simp) (by simpa using ⟨h3l, h3h⟩) (by simp) (by simpa using ⟨h5l, h5h⟩) (by
+        simpa using ⟨h6l, h6h⟩)
+  have hy4eq : ∀ y2 y3 y5 y6, 2 ≤ y2 → y2 ≤ hiw → 2 ≤ y3 → y3 ≤ hiw → 2 ≤ y5 → y5 ≤ hiw → 2 ≤ y6 →
+    y6 ≤ hiw →
+      0 < restGamma4F cfg (vec6 y1 y2 y3 lo4 y5 y6) := fun y2 y3 y5 y6 h2l h2h h3l h3h h5l h5h h6l
+        h6h =>
+    hrun {1, 2, 4, 5} (by decide)
+      (fun k hk a2 a3 _ a5 a6 h1 h2 h3 h4 h5 hzk => by
+        simp at hk h1 h2 h3 h4 h5; rw [h3]
+        rcases hk with rfl | rfl | rfl | rfl <;> simp [loA, vec6] at hzk <;> rw [hzk]
+        · exact c245 a3 a5 a6 h2.1 h2.2 h4.1 h4.2 h5.1 h5.2
+        · exact hP_v4 cOxIdx1 (Or.inl rfl) _ (by
+            rw [permAct_cOxIdx1_vec6]
+            exact c245 a2 a6 a5 h1.1 h1.2 h5.1 h5.2 h4.1 h4.2)
+        · exact hP_v4 cOxIdx2 (Or.inr (Or.inl rfl)) _ (by
+            rw [permAct_cOxIdx2_vec6]
+            exact c245 a6 a2 a3 h5.1 h5.2 h1.1 h1.2 h2.1 h2.2)
+        · exact hP_v4 cOxIdx3 (Or.inr (Or.inr rfl)) _ (by
+            rw [permAct_cOxIdx3_vec6]
+            exact c245 a5 a3 a2 h4.1 h4.2 h2.1 h2.2 h1.1 h1.2))
+      (fun a2 a3 _ a5 a6 h1 h2 h3 h4 h5 => by
+        simp at h1 h2 h3 h4 h5
+        rw [h3]
+        exact hf2356 a2 a3 a5
+          a6 h1.1 h1.2 h2.1 h2.2 h4.1 h4.2 h5.1 h5.2)
+      y2 y3 lo4 y5 y6 (by simpa using ⟨h2l, h2h⟩) (by simpa using ⟨h3l, h3h⟩) (by simp) (by simpa
+        using ⟨h5l, h5h⟩) (by simpa using ⟨h6l, h6h⟩)
+  exact ⟨c45, c25, c24, c245, hy4eq⟩
+
 /-- General 5-wing `{1,2,3,4,5}` `V4` downward-Fermat cascade with arbitrary lower bound `lo4 ≥ 2`
 on `y4` and arbitrary upper bound `hiw ≤ 2*hminus` on all 5 wings. -/
 theorem v4_fermat_cascade_5_gen (cfg : RestFormulaCfg) (y1 lo4 hiw : ℝ)
@@ -319,207 +593,10 @@ theorem v4_fermat_cascade_5_gen (cfg : RestFormulaCfg) (y1 lo4 hiw : ℝ)
   have hP_v4 : ∀ p, (p = cOxIdx1 ∨ p = cOxIdx2 ∨ p = cOxIdx3) → ∀ x, 0 < restGamma4F cfg (permAct p
     x) → 0 < restGamma4F cfg x :=
     fun p hp x h => by rwa [restGamma4F_perm_V4 cfg p hp x] at h
-  have hvec (z : Fin 6 → ℝ) : z = vec6 (z 0) (z 1) (z 2) (z 3) (z 4) (z 5) := by
-    funext i
-    fin_cases i <;> rfl
-  have hrun : ∀ (S : Finset (Fin 6)), 0 ∉ S →
-      (∀ k ∈ S, ∀ a2 a3 a4 a5 a6,
-        (if (1 : Fin 6) ∈ S then 2 ≤ a2 ∧ a2 ≤ hiw else a2 = 2) →
-        (if (2 : Fin 6) ∈ S then 2 ≤ a3 ∧ a3 ≤ hiw else a3 = 2) →
-        (if (3 : Fin 6) ∈ S then lo4 ≤ a4 ∧ a4 ≤ hiw else a4 = lo4) →
-        (if (4 : Fin 6) ∈ S then 2 ≤ a5 ∧ a5 ≤ hiw else a5 = 2) →
-        (if (5 : Fin 6) ∈ S then 2 ≤ a6 ∧ a6 ≤ hiw else a6 = 2) →
-        vec6 y1 a2 a3 a4 a5 a6 k = loA k → 0 < restGamma4F cfg (vec6 y1 a2 a3 a4 a5 a6)) →
-      (∀ a2 a3 a4 a5 a6,
-        (if (1 : Fin 6) ∈ S then 2 < a2 ∧ a2 ≤ hiw else a2 = 2) →
-        (if (2 : Fin 6) ∈ S then 2 < a3 ∧ a3 ≤ hiw else a3 = 2) →
-        (if (3 : Fin 6) ∈ S then lo4 < a4 ∧ a4 ≤ hiw else a4 = lo4) →
-        (if (4 : Fin 6) ∈ S then 2 < a5 ∧ a5 ≤ hiw else a5 = 2) →
-        (if (5 : Fin 6) ∈ S then 2 < a6 ∧ a6 ≤ hiw else a6 = 2) →
-        0 < restGamma4F cfg (vec6 y1 a2 a3 a4 a5 a6) ∨ (∃ k ∈ S, 0 < restDerivTarget k cfg (vec6 y1
-          a2 a3 a4 a5 a6))) →
-      ∀ a2 a3 a4 a5 a6,
-        (if (1 : Fin 6) ∈ S then 2 ≤ a2 ∧ a2 ≤ hiw else a2 = 2) →
-        (if (2 : Fin 6) ∈ S then 2 ≤ a3 ∧ a3 ≤ hiw else a3 = 2) →
-        (if (3 : Fin 6) ∈ S then lo4 ≤ a4 ∧ a4 ≤ hiw else a4 = lo4) →
-        (if (4 : Fin 6) ∈ S then 2 ≤ a5 ∧ a5 ≤ hiw else a5 = 2) →
-        (if (5 : Fin 6) ∈ S then 2 ≤ a6 ∧ a6 ≤ hiw else a6 = 2) →
-        0 < restGamma4F cfg (vec6 y1 a2 a3 a4 a5 a6) := by
-    intro S h0S hfaces hbulk a2 a3 a4 a5 a6 ha2 ha3 ha4 ha5 ha6
-    let hi : Fin 6 → ℝ := fun i => if i = 0 then y1 else if i ∈ S then hiw else loA i
-    have hdel_z : ∀ z : Fin 6 → ℝ, (∀ i, loA i ≤ z i ∧ z i ≤ hi i) → 0 < deltaXY z := fun z hz => by
-      have hz0 : z 0 = y1 := le_antisymm (by simpa [hi] using (hz 0).2) (by simpa [loA] using (hz
-        0).1)
-      exact dX_box_pos_tsk (by linarith) (by linarith) fun i hi0 => by
-        have hzi := hz i; by_cases hi0' : i = 0
-        · exact absurd hi0' hi0
-        · simp only [loA, hi, ite_eq_right hi0'] at hzi
-          exact ⟨by split_ifs at hzi <;> linarith, by split_ifs at hzi <;> linarith
-            [two_hminus_hi_rat]⟩
-    have hpos_z : ∀ z : Fin 6 → ℝ, (∀ i, loA i ≤ z i ∧ z i ≤ hi i) → ∀ i, 0 < z i := fun z hz i =>
-      by
-      have hzi := (hz i).1; rcases fin6_cases i with rfl | rfl | rfl | rfl | rfl | rfl <;> simp only
-        [loA, Fin.reduceEq, ↓reduceIte] at hzi <;> linarith
-    have hlm_z : ∀ z : Fin 6 → ℝ, (∀ i, loA i ≤ z i ∧ z i ≤ hi i) → ∀ i, if cfg.lmMask i then z i ≤
-      2 * h0 else 2 * h0 ≤ z i := fun z hz i => by
-      have hz0 : z 0 = y1 := le_antisymm (by simpa [hi] using (hz 0).2) (by simpa [loA] using (hz
-        0).1)
-      have hzi := (hz i).2
-      by_cases hi0 : i = 0
-      · subst hi0; rwa [hz0]
-      · have hi_w : cfg.lmMask i = true := by
-          fin_cases i
-          · exact absurd rfl hi0
-          · exact hlm_w.1
-          · exact hlm_w.2.1
-          · exact hlm_w.2.2.1
-          · exact hlm_w.2.2.2.1
-          · exact hlm_w.2.2.2.2
-        simp only [loA, hi, ite_eq_right hi0] at hzi
-        simp only [hi_w, ↓reduceIte]
-        split_ifs at hzi <;> linarith [two_hminus_lt_two_h0]
-    have hcoord : ∀ {z : Fin 6 → ℝ} (hz : ∀ i, loA i ≤ z i ∧ z i ≤ hi i) (i : Fin 6), i ≠ 0 →
-        if i ∈ S then loA i ≤ z i ∧ z i ≤ hiw else z i = loA i := fun hz i hi0 => by
-      have hzi := hz i; by_cases hS : i ∈ S <;> simp only [hi, hi0, hS, ↓reduceIte] at hzi ⊢
-      · exact hzi
-      · exact le_antisymm hzi.2 hzi.1
-    have hcoord_gt : ∀ {z : Fin 6 → ℝ} (hz : ∀ i, loA i ≤ z i ∧ z i ≤ hi i) (hgt : ∀ k ∈ S, loA k <
-      z k) (i : Fin 6), i ≠ 0 →
-        if i ∈ S then loA i < z i ∧ z i ≤ hiw else z i = loA i := fun hz hgt i hi0 => by
-      have hzi := hz i; by_cases hS : i ∈ S <;> simp only [hi, hi0, hS, ↓reduceIte] at hzi ⊢
-      · exact ⟨hgt i hS, hzi.2⟩
-      · exact le_antisymm hzi.2 hzi.1
-    have hres := pos_of_downward_fermat_left (S := S) (a := loA) (b := hi) (G := fun _ => False)
-      (restGamma4F_continuousOn cfg (fun z hz i => hpos_z z (fun j => hz j (Set.mem_univ j)) i)
-        (fun z hz => hdel_z z (fun j => hz j (Set.mem_univ j))))
-      (fun _ _ _ _ _ h => False.elim h)
-      (fun k hkS z hz hzk => by
-        have hz0 : z 0 = y1 := le_antisymm (by simpa [hi] using (hz 0).2) (by simpa [loA] using (hz
-          0).1)
-        have hzeq : z = vec6 y1 (z 1) (z 2) (z 3) (z 4) (z 5) := by rw [← hz0]; exact hvec z
-        rw [hzeq] at hzk ⊢
-        exact Or.inl (hfaces k hkS (z 1) (z 2) (z 3) (z 4) (z 5)
-          (by simpa [loA] using hcoord hz 1 (by decide)) (by simpa [loA] using hcoord hz 2 (by
-            decide))
-          (by simpa [loA] using hcoord hz 3 (by decide)) (by simpa [loA] using hcoord hz 4 (by
-            decide))
-          (by simpa [loA] using hcoord hz 5 (by decide)) hzk))
-      (fun z hz hgt => by
-        have hz0 : z 0 = y1 := le_antisymm (by simpa [hi] using (hz 0).2) (by simpa [loA] using (hz
-          0).1)
-        have hzeq : z = vec6 y1 (z 1) (z 2) (z 3) (z 4) (z 5) := by rw [← hz0]; exact hvec z
-        rcases hbulk (z 1) (z 2) (z 3) (z 4) (z 5)
-          (by simpa [loA] using hcoord_gt hz hgt 1 (by decide)) (by simpa [loA] using hcoord_gt hz hgt 2 (by decide))
-          (by simpa [loA] using hcoord_gt hz hgt 3 (by decide)) (by simpa [loA] using hcoord_gt hz hgt 4 (by decide))
-          (by simpa [loA] using hcoord_gt hz hgt 5 (by decide)) with hF | ⟨k, hkS, hD⟩
-        · exact Or.inl (by rwa [hzeq])
-        · have hlmk : cfg.lmMask k = true := by
-            rcases fin6_cases k with rfl | rfl | rfl | rfl | rfl | rfl
-            · exact absurd hkS h0S
-            · exact hlm_w.1
-            · exact hlm_w.2.1
-            · exact hlm_w.2.2.1
-            · exact hlm_w.2.2.2.1
-            · exact hlm_w.2.2.2.2
-          exact Or.inr (Or.inr ⟨k, hkS, restDerivTarget k cfg z / Real.sqrt (deltaXY z),
-            restGamma4F_hasDerivWithinAt_axis k cfg z (hpos_z z hz) (hdel_z z hz) (hlm_z z hz) (fun
-              h => by rw [hlmk] at h; cases h),
-            div_pos (by rwa [hzeq]) (Real.sqrt_pos.mpr (hdel_z z hz))⟩))
-      (vec6 y1 a2 a3 a4 a5 a6) (fun i => by
-        rcases fin6_cases i with rfl | rfl | rfl | rfl | rfl | rfl
-        · simp [loA, hi, vec6]
-        · by_cases hS : (1 : Fin 6) ∈ S <;> simp [loA, hi, vec6, hS] at ha2 ⊢ <;> simp [ha2]
-        · by_cases hS : (2 : Fin 6) ∈ S <;> simp [loA, hi, vec6, hS] at ha3 ⊢ <;> simp [ha3]
-        · by_cases hS : (3 : Fin 6) ∈ S <;> simp [loA, hi, vec6, hS] at ha4 ⊢ <;> simp [ha4]
-        · by_cases hS : (4 : Fin 6) ∈ S <;> simp [loA, hi, vec6, hS] at ha5 ⊢ <;> simp [ha5]
-        · by_cases hS : (5 : Fin 6) ∈ S <;> simp [loA, hi, vec6, hS] at ha6 ⊢ <;> simp [ha6])
-    exact hres.resolve_right False.elim
-  -- y4 = lo4 layer (4-wing cascade)
-  have c5 : ∀ y6, 2 ≤ y6 → y6 ≤ hiw → 0 < restGamma4F cfg (vec6 y1 2 2 lo4 2 y6) := fun y6 h6l h6h
-    =>
-    hrun {5} (by decide)
-      (fun k hk _ _ _ _ _ h1 h2 h3 h4 _ hzk => by
-        simp at hk; subst hk; simp [loA, vec6] at h1 h2 h3 h4 hzk; rw [h1, h2, h3, h4, hzk]; exact
-          hfbase)
-      (fun _ _ _ _ a6 h1 h2 h3 h4 h5 => by
-        simp at h1 h2 h3 h4 h5; rw [h1, h2, h3, h4]; exact (hf6 a6 h5.1 h5.2).imp id fun hD => ⟨5,
-          by simp, hD⟩)
-      2 2 lo4 2 y6 (by simp) (by simp) (by simp) (by simp) (by simpa using ⟨h6l, h6h⟩)
-  have c4 : ∀ y5, 2 ≤ y5 → y5 ≤ hiw → 0 < restGamma4F cfg (vec6 y1 2 2 lo4 y5 2) := fun y5 h5l h5h
-    =>
-    hP_v4 cOxIdx1 (Or.inl rfl) _ (by rw [permAct_cOxIdx1_vec6]; exact c5 y5 h5l h5h)
-  have c2 : ∀ y3, 2 ≤ y3 → y3 ≤ hiw → 0 < restGamma4F cfg (vec6 y1 2 y3 lo4 2 2) := fun y3 h3l h3h
-    =>
-    hP_v4 cOxIdx2 (Or.inr (Or.inl rfl)) _ (by rw [permAct_cOxIdx2_vec6]; exact c5 y3 h3l h3h)
-  have c45 : ∀ y5 y6, 2 ≤ y5 → y5 ≤ hiw → 2 ≤ y6 → y6 ≤ hiw → 0 < restGamma4F cfg (vec6 y1 2 2 lo4
-    y5 y6) := fun y5 y6 h5l h5h h6l h6h =>
-    hrun {4, 5} (by decide)
-      (fun k hk _ _ _ a5 a6 h1 h2 h3 h4 h5 hzk => by
-        simp at hk h1 h2 h3 h4 h5; rw [h1, h2, h3]
-        rcases hk with rfl | rfl <;> simp [loA, vec6] at hzk <;> rw [hzk]
-        · exact c5 a6 h5.1 h5.2
-        · exact c4 a5 h4.1 h4.2)
-      (fun _ _ _ a5 a6 h1 h2 h3 h4 h5 => by simp at h1 h2 h3 h4 h5; rw [h1, h2, h3]; exact hf56 a5
-        a6 h4.1 h4.2 h5.1 h5.2)
-      2 2 lo4 y5 y6 (by simp) (by simp) (by simp) (by simpa using ⟨h5l, h5h⟩) (by simpa using ⟨h6l,
-        h6h⟩)
-  have c25 : ∀ y3 y6, 2 ≤ y3 → y3 ≤ hiw → 2 ≤ y6 → y6 ≤ hiw → 0 < restGamma4F cfg (vec6 y1 2 y3 lo4
-    2 y6) := fun y3 y6 h3l h3h h6l h6h =>
-    hrun {2, 5} (by decide)
-      (fun k hk _ a3 _ _ a6 h1 h2 h3 h4 h5 hzk => by
-        simp at hk h1 h2 h3 h4 h5; rw [h1, h3, h4]
-        rcases hk with rfl | rfl <;> simp [loA, vec6] at hzk <;> rw [hzk]
-        · exact c5 a6 h5.1 h5.2
-        · exact c2 a3 h2.1 h2.2)
-      (fun _ a3 _ _ a6 h1 h2 h3 h4 h5 => by simp at h1 h2 h3 h4 h5; rw [h1, h3, h4]; exact hf36 a3
-        a6 h2.1 h2.2 h5.1 h5.2)
-      2 y3 lo4 2 y6 (by simp) (by simpa using ⟨h3l, h3h⟩) (by simp) (by simp) (by simpa using ⟨h6l,
-        h6h⟩)
-  have c24 : ∀ y3 y5, 2 ≤ y3 → y3 ≤ hiw → 2 ≤ y5 → y5 ≤ hiw → 0 < restGamma4F cfg (vec6 y1 2 y3 lo4
-    y5 2) := fun y3 y5 h3l h3h h5l h5h =>
-    hrun {2, 4} (by decide)
-      (fun k hk _ a3 _ a5 _ h1 h2 h3 h4 h5 hzk => by
-        simp at hk h1 h2 h3 h4 h5; rw [h1, h3, h5]
-        rcases hk with rfl | rfl <;> simp [loA, vec6] at hzk <;> rw [hzk]
-        · exact c4 a5 h4.1 h4.2
-        · exact c2 a3 h2.1 h2.2)
-      (fun _ a3 _ a5 _ h1 h2 h3 h4 h5 => by simp at h1 h2 h3 h4 h5; rw [h1, h3, h5]; exact hf35 a3
-        a5 h2.1 h2.2 h4.1 h4.2)
-      2 y3 lo4 y5 2 (by simp) (by simpa using ⟨h3l, h3h⟩) (by simp) (by simpa using ⟨h5l, h5h⟩) (by
-        simp)
-  have c245 : ∀ y3 y5 y6, 2 ≤ y3 → y3 ≤ hiw → 2 ≤ y5 → y5 ≤ hiw → 2 ≤ y6 → y6 ≤ hiw → 0 <
-    restGamma4F cfg (vec6 y1 2 y3 lo4 y5 y6) :=
-    fun y3 y5 y6 h3l h3h h5l h5h h6l h6h =>
-    hrun {2, 4, 5} (by decide)
-      (fun k hk _ a3 _ a5 a6 h1 h2 h3 h4 h5 hzk => by
-        simp at hk h1 h2 h3 h4 h5; rw [h1, h3]
-        rcases hk with rfl | rfl | rfl <;> simp [loA, vec6] at hzk <;> rw [hzk]
-        · exact c45 a5 a6 h4.1 h4.2 h5.1 h5.2
-        · exact c25 a3 a6 h2.1 h2.2 h5.1 h5.2
-        · exact c24 a3 a5 h2.1 h2.2 h4.1 h4.2)
-      (fun _ a3 _ a5 a6 h1 h2 h3 h4 h5 => by simp at h1 h2 h3 h4 h5; rw [h1, h3]; exact hf356 a3 a5
-        a6 h2.1 h2.2 h4.1 h4.2 h5.1 h5.2)
-      2 y3 lo4 y5 y6 (by simp) (by simpa using ⟨h3l, h3h⟩) (by simp) (by simpa using ⟨h5l, h5h⟩) (by
-        simpa using ⟨h6l, h6h⟩)
-  have hy4eq : ∀ y2 y3 y5 y6, 2 ≤ y2 → y2 ≤ hiw → 2 ≤ y3 → y3 ≤ hiw → 2 ≤ y5 → y5 ≤ hiw → 2 ≤ y6 →
-    y6 ≤ hiw →
-      0 < restGamma4F cfg (vec6 y1 y2 y3 lo4 y5 y6) := fun y2 y3 y5 y6 h2l h2h h3l h3h h5l h5h h6l
-        h6h =>
-    hrun {1, 2, 4, 5} (by decide)
-      (fun k hk a2 a3 _ a5 a6 h1 h2 h3 h4 h5 hzk => by
-        simp at hk h1 h2 h3 h4 h5; rw [h3]
-        rcases hk with rfl | rfl | rfl | rfl <;> simp [loA, vec6] at hzk <;> rw [hzk]
-        · exact c245 a3 a5 a6 h2.1 h2.2 h4.1 h4.2 h5.1 h5.2
-        · exact hP_v4 cOxIdx1 (Or.inl rfl) _ (by rw [permAct_cOxIdx1_vec6]; exact c245 a2 a6 a5 h1.1
-          h1.2 h5.1 h5.2 h4.1 h4.2)
-        · exact hP_v4 cOxIdx2 (Or.inr (Or.inl rfl)) _ (by rw [permAct_cOxIdx2_vec6]; exact c245 a6
-          a2 a3 h5.1 h5.2 h1.1 h1.2 h2.1 h2.2)
-        · exact hP_v4 cOxIdx3 (Or.inr (Or.inr rfl)) _ (by rw [permAct_cOxIdx3_vec6]; exact c245 a5
-          a3 a2 h4.1 h4.2 h2.1 h2.2 h1.1 h1.2))
-      (fun a2 a3 _ a5 a6 h1 h2 h3 h4 h5 => by simp at h1 h2 h3 h4 h5; rw [h3]; exact hf2356 a2 a3 a5
-        a6 h1.1 h1.2 h2.1 h2.2 h4.1 h4.2 h5.1 h5.2)
-      y2 y3 lo4 y5 y6 (by simpa using ⟨h2l, h2h⟩) (by simpa using ⟨h3l, h3h⟩) (by simp) (by simpa
-        using ⟨h5l, h5h⟩) (by simpa using ⟨h6l, h6h⟩)
+  have hrun := v4_fermat_run cfg y1 lo4 hiw hlo4 hhiw2 hlo4_hiw hhiw_hm h1l h1h hlm0 hlm_w
+  obtain ⟨c45, c25, c24, c245, hy4eq⟩ :=
+    v4_fermat_lower_face cfg y1 lo4 hiw hlo4 hhiw2 hlo4_hiw hhiw_hm h1l h1h hlm0 hlm_w
+      hfbase hf6 hf56 hf36 hf35 hf356 hf2356
   -- y4-free layer (7 canonical faces)
   have c3 : ∀ y4, lo4 ≤ y4 → y4 ≤ hiw → 0 < restGamma4F cfg (vec6 y1 2 2 y4 2 2) := fun y4 h4l h4h
     =>
@@ -539,8 +616,11 @@ theorem v4_fermat_cascade_5_gen (cfg : RestFormulaCfg) (y1 lo4 hiw : ℝ)
         rcases hk with rfl | rfl <;> simp [loA, vec6] at hzk <;> rw [hzk]
         · exact c5 a6 h5.1 h5.2
         · exact c3 a4 h3.1 h3.2)
-      (fun _ _ a4 _ a6 h1 h2 h3 h4 h5 => by simp at h1 h2 h3 h4 h5; rw [h1, h2, h4]; exact hf46 a4
-        a6 h3.1 h3.2 h5.1 h5.2)
+      (fun _ _ a4 _ a6 h1 h2 h3 h4 h5 => by
+        simp at h1 h2 h3 h4 h5
+        rw [h1, h2, h4]
+        exact hf46 a4
+          a6 h3.1 h3.2 h5.1 h5.2)
       2 2 y4 2 y6 (by simp) (by simp) (by simpa using ⟨h4l, h4h⟩) (by simp) (by simpa using ⟨h6l,
         h6h⟩)
   have c34 : ∀ y4 y5, lo4 ≤ y4 → y4 ≤ hiw → 2 ≤ y5 → y5 ≤ hiw → 0 < restGamma4F cfg (vec6 y1 2 2 y4
@@ -548,8 +628,9 @@ theorem v4_fermat_cascade_5_gen (cfg : RestFormulaCfg) (y1 lo4 hiw : ℝ)
     hP_v4 cOxIdx1 (Or.inl rfl) _ (by rw [permAct_cOxIdx1_vec6]; exact c35 y4 y5 h4l h4h h5l h5h)
   have c23 : ∀ y3 y4, 2 ≤ y3 → y3 ≤ hiw → lo4 ≤ y4 → y4 ≤ hiw → 0 < restGamma4F cfg (vec6 y1 2 y3 y4
     2 2) := fun y3 y4 h3l h3h h4l h4h =>
-    hP_v4 cOxIdx2 (Or.inr (Or.inl rfl)) _ (by rw [permAct_cOxIdx2_vec6]; exact c35 y4 y3 h4l h4h h3l
-      h3h)
+    hP_v4 cOxIdx2 (Or.inr (Or.inl rfl)) _ (by
+      rw [permAct_cOxIdx2_vec6]
+      exact c35 y4 y3 h4l h4h h3l h3h)
   have c345 : ∀ y4 y5 y6, lo4 ≤ y4 → y4 ≤ hiw → 2 ≤ y5 → y5 ≤ hiw → 2 ≤ y6 → y6 ≤ hiw → 0 <
     restGamma4F cfg (vec6 y1 2 2 y4 y5 y6) :=
     fun y4 y5 y6 h4l h4h h5l h5h h6l h6h =>
@@ -560,8 +641,11 @@ theorem v4_fermat_cascade_5_gen (cfg : RestFormulaCfg) (y1 lo4 hiw : ℝ)
         · exact c45 a5 a6 h4.1 h4.2 h5.1 h5.2
         · exact c35 a4 a6 h3.1 h3.2 h5.1 h5.2
         · exact c34 a4 a5 h3.1 h3.2 h4.1 h4.2)
-      (fun _ _ a4 a5 a6 h1 h2 h3 h4 h5 => by simp at h1 h2 h3 h4 h5; rw [h1, h2]; exact hf456 a4 a5
-        a6 h3.1 h3.2 h4.1 h4.2 h5.1 h5.2)
+      (fun _ _ a4 a5 a6 h1 h2 h3 h4 h5 => by
+        simp at h1 h2 h3 h4 h5
+        rw [h1, h2]
+        exact hf456 a4 a5
+          a6 h3.1 h3.2 h4.1 h4.2 h5.1 h5.2)
       2 2 y4 y5 y6 (by simp) (by simp) (by simpa using ⟨h4l, h4h⟩) (by simpa using ⟨h5l, h5h⟩) (by
         simpa using ⟨h6l, h6h⟩)
   have c235 : ∀ y3 y4 y6, 2 ≤ y3 → y3 ≤ hiw → lo4 ≤ y4 → y4 ≤ hiw → 2 ≤ y6 → y6 ≤ hiw → 0 <
@@ -574,8 +658,11 @@ theorem v4_fermat_cascade_5_gen (cfg : RestFormulaCfg) (y1 lo4 hiw : ℝ)
         · exact c35 a4 a6 h3.1 h3.2 h5.1 h5.2
         · exact c25 a3 a6 h2.1 h2.2 h5.1 h5.2
         · exact c23 a3 a4 h2.1 h2.2 h3.1 h3.2)
-      (fun _ a3 a4 _ a6 h1 h2 h3 h4 h5 => by simp at h1 h2 h3 h4 h5; rw [h1, h4]; exact hf346 a3 a4
-        a6 h2.1 h2.2 h3.1 h3.2 h5.1 h5.2)
+      (fun _ a3 a4 _ a6 h1 h2 h3 h4 h5 => by
+        simp at h1 h2 h3 h4 h5
+        rw [h1, h4]
+        exact hf346 a3 a4
+          a6 h2.1 h2.2 h3.1 h3.2 h5.1 h5.2)
       2 y3 y4 2 y6 (by simp) (by simpa using ⟨h3l, h3h⟩) (by simpa using ⟨h4l, h4h⟩) (by simp) (by
         simpa using ⟨h6l, h6h⟩)
   have c234 : ∀ y3 y4 y5, 2 ≤ y3 → y3 ≤ hiw → lo4 ≤ y4 → y4 ≤ hiw → 2 ≤ y5 → y5 ≤ hiw → 0 <
@@ -588,8 +675,11 @@ theorem v4_fermat_cascade_5_gen (cfg : RestFormulaCfg) (y1 lo4 hiw : ℝ)
         · exact c34 a4 a5 h3.1 h3.2 h4.1 h4.2
         · exact c24 a3 a5 h2.1 h2.2 h4.1 h4.2
         · exact c23 a3 a4 h2.1 h2.2 h3.1 h3.2)
-      (fun _ a3 a4 a5 _ h1 h2 h3 h4 h5 => by simp at h1 h2 h3 h4 h5; rw [h1, h5]; exact hf345 a3 a4
-        a5 h2.1 h2.2 h3.1 h3.2 h4.1 h4.2)
+      (fun _ a3 a4 a5 _ h1 h2 h3 h4 h5 => by
+        simp at h1 h2 h3 h4 h5
+        rw [h1, h5]
+        exact hf345 a3 a4
+          a5 h2.1 h2.2 h3.1 h3.2 h4.1 h4.2)
       2 y3 y4 y5 2 (by simp) (by simpa using ⟨h3l, h3h⟩) (by simpa using ⟨h4l, h4h⟩) (by simpa using
         ⟨h5l, h5h⟩) (by simp)
   have c2345 : ∀ y3 y4 y5 y6, 2 ≤ y3 → y3 ≤ hiw → lo4 ≤ y4 → y4 ≤ hiw → 2 ≤ y5 → y5 ≤ hiw → 2 ≤ y6 →
@@ -604,8 +694,11 @@ theorem v4_fermat_cascade_5_gen (cfg : RestFormulaCfg) (y1 lo4 hiw : ℝ)
         · exact c245 a3 a5 a6 h2.1 h2.2 h4.1 h4.2 h5.1 h5.2
         · exact c235 a3 a4 a6 h2.1 h2.2 h3.1 h3.2 h5.1 h5.2
         · exact c234 a3 a4 a5 h2.1 h2.2 h3.1 h3.2 h4.1 h4.2)
-      (fun _ a3 a4 a5 a6 h1 h2 h3 h4 h5 => by simp at h1 h2 h3 h4 h5; rw [h1]; exact hf3456 a3 a4 a5
-        a6 h2.1 h2.2 h3.1 h3.2 h4.1 h4.2 h5.1 h5.2)
+      (fun _ a3 a4 a5 a6 h1 h2 h3 h4 h5 => by
+        simp at h1 h2 h3 h4 h5
+        rw [h1]
+        exact hf3456 a3 a4 a5
+          a6 h2.1 h2.2 h3.1 h3.2 h4.1 h4.2 h5.1 h5.2)
       2 y3 y4 y5 y6 (by simp) (by simpa using ⟨h3l, h3h⟩) (by simpa using ⟨h4l, h4h⟩) (by simpa
         using ⟨h5l, h5h⟩) (by simpa using ⟨h6l, h6h⟩)
   intro y2 y3 y4 y5 y6 h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
@@ -614,15 +707,19 @@ theorem v4_fermat_cascade_5_gen (cfg : RestFormulaCfg) (y1 lo4 hiw : ℝ)
       simp at hk h1 h2 h3 h4 h5
       rcases hk with rfl | rfl | rfl | rfl | rfl <;> simp [loA, vec6] at hzk <;> rw [hzk]
       · exact c2345 a3 a4 a5 a6 h2.1 h2.2 h3.1 h3.2 h4.1 h4.2 h5.1 h5.2
-      · exact hP_v4 cOxIdx1 (Or.inl rfl) _ (by rw [permAct_cOxIdx1_vec6]; exact c2345 a2 a4 a6 a5
-        h1.1 h1.2 h3.1 h3.2 h5.1 h5.2 h4.1 h4.2)
+      · exact hP_v4 cOxIdx1 (Or.inl rfl) _ (by
+          rw [permAct_cOxIdx1_vec6]
+          exact c2345 a2 a4 a6 a5 h1.1 h1.2 h3.1 h3.2 h5.1 h5.2 h4.1 h4.2)
       · exact hy4eq a2 a3 a5 a6 h1.1 h1.2 h2.1 h2.2 h4.1 h4.2 h5.1 h5.2
-      · exact hP_v4 cOxIdx2 (Or.inr (Or.inl rfl)) _ (by rw [permAct_cOxIdx2_vec6]; exact c2345 a6 a4
-        a2 a3 h5.1 h5.2 h3.1 h3.2 h1.1 h1.2 h2.1 h2.2)
-      · exact hP_v4 cOxIdx3 (Or.inr (Or.inr rfl)) _ (by rw [permAct_cOxIdx3_vec6]; exact c2345 a5 a4
-        a3 a2 h4.1 h4.2 h3.1 h3.2 h2.1 h2.2 h1.1 h1.2))
-    (fun a2 a3 a4 a5 a6 h1 h2 h3 h4 h5 => by simp at h1 h2 h3 h4 h5; exact hf23456 a2 a3 a4 a5 a6
-      h1.1 h1.2 h2.1 h2.2 h3.1 h3.2 h4.1 h4.2 h5.1 h5.2)
+      · exact hP_v4 cOxIdx2 (Or.inr (Or.inl rfl)) _ (by
+          rw [permAct_cOxIdx2_vec6]
+          exact c2345 a6 a4 a2 a3 h5.1 h5.2 h3.1 h3.2 h1.1 h1.2 h2.1 h2.2)
+      · exact hP_v4 cOxIdx3 (Or.inr (Or.inr rfl)) _ (by
+          rw [permAct_cOxIdx3_vec6]
+          exact c2345 a5 a4 a3 a2 h4.1 h4.2 h3.1 h3.2 h2.1 h2.2 h1.1 h1.2))
+    (fun a2 a3 a4 a5 a6 h1 h2 h3 h4 h5 => by
+      simp at h1 h2 h3 h4 h5
+      exact hf23456 a2 a3 a4 a5 a6 h1.1 h1.2 h2.1 h2.2 h3.1 h3.2 h4.1 h4.2 h5.1 h5.2)
     y2 y3 y4 y5 y6 (by simpa using ⟨h2l, h2h⟩) (by simpa using ⟨h3l, h3h⟩) (by simpa using ⟨h4l,
       h4h⟩) (by simpa using ⟨h5l, h5h⟩) (by simpa using ⟨h6l, h6h⟩)
 

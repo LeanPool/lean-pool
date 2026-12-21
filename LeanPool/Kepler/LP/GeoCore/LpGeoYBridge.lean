@@ -89,7 +89,8 @@ noncomputable def isStdExactHeadFam : FamX → Bool
   | .y8_hi | .y9_hi | .inl .tau_hi => true
   | _ => false
 
-macro "unpack_row" : tactic =>
+/-- Expand a real linear-programming row and normalize its rational coefficients. -/
+macro (name := unpackRow) "unpack_row" : tactic =>
   `(tactic| (
     simp only [mSatRX, modelOfReal, modelOfXR, modelOfX, castModelXR, liftModel, modelOf,
       LpGeoCtx.P, lpGeoPoint, List.map_cons, List.map_nil, lsumR, add_zero,

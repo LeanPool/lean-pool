@@ -160,8 +160,11 @@ private theorem deltaX_concave_seg {x1 x2 x3 a b t x5 x6 : ℝ}
 private theorem scout_hr2_hr3 {cTan : ℝ} (hc : 833 / 1000 ≤ cTan) {x : Fin 6 → ℝ}
     (h1 : 2 ≤ x 0 ∧ x 0 ≤ 63 / 25) (h2 : 2 ≤ x 1 ∧ x 1 ≤ 63 / 25) (h3 : 2 ≤ x 2 ∧ x 2 ≤ 63 / 25)
     (h5 : 301 / 100 ≤ x 4 ∧ x 4 ≤ 39 / 10) (h6 : 2 ≤ x 5 ∧ x 5 ≤ 63 / 25) :
-    let x1 := x 0 * x 0; let x2 := x 1 * x 1; let x3 := x 2 * x 2; let x5 := x 4 * x 4; let x6 := x
-      5 * x 5
+    let x1 := x 0 * x 0
+    let x2 := x 1 * x 1
+    let x3 := x 2 * x 2
+    let x5 := x 4 * x 4
+    let x6 := x 5 * x 5
     let p135 := x1 + x3 - x5; let p126 := x1 + x2 - x6
     let s126 := Real.sqrt (4 * x1 * x2 - p126 * p126); let s135 := Real.sqrt (4 * x1 * x3 - p135 *
       p135)
@@ -177,12 +180,16 @@ private theorem scout_hr2_hr3 {cTan : ℝ} (hc : 833 / 1000 ≤ cTan) {x : Fin 6
   have hx2p : 0 < x 2 := by linarith
   have hu126 : 0 < 4 * x1 * x2 - p126 * p126 := by
     have := upsX_pos_tri h1 h2 (c := x 5) ⟨by linarith, by linarith⟩
-    linarith [show 4 * x1 * x2 - p126 * p126 = upsX (x 0 * x 0) (x 1 * x 1) (x 5 * x 5) by simp only
-      [x1, x2, x6, p126, upsX]; ring]
+    have heq : 4 * x1 * x2 - p126 * p126 = upsX (x 0 * x 0) (x 1 * x 1) (x 5 * x 5) := by
+      simp only [x1, x2, x6, p126, upsX]
+      ring
+    rwa [heq]
   have hu135 : 0 < 4 * x1 * x3 - p135 * p135 := by
     have := upsX_pos_tri h1 h3 (c := x 4) ⟨by linarith, h5.2⟩
-    linarith [show 4 * x1 * x3 - p135 * p135 = upsX (x 0 * x 0) (x 2 * x 2) (x 4 * x 4) by simp only
-      [x1, x3, x5, p135, upsX]; ring]
+    have heq : 4 * x1 * x3 - p135 * p135 = upsX (x 0 * x 0) (x 2 * x 2) (x 4 * x 4) := by
+      simp only [x1, x3, x5, p135, upsX]
+      ring
+    rwa [heq]
   have hs126 : 0 < s126 := Real.sqrt_pos.mpr hu126; have hs135 : 0 < s135 := Real.sqrt_pos.mpr hu135
   have hsc : 0 < Real.sqrt cTan := Real.sqrt_pos.mpr (by linarith)
   have hscp1 : 0 < Real.sqrt (1 + cTan) := Real.sqrt_pos.mpr (by linarith)
@@ -256,10 +263,14 @@ private theorem taum_at_x4s_eq_scout {cTan cTau y1 y2 y3 y4s y5 y6 : ℝ} (hc : 
   have hs135 : 0 < s135 := Real.sqrt_pos.mpr hu135; have hsc : 0 < sc := Real.sqrt_pos.mpr hc
   have hscp1 : 0 < scp1 := Real.sqrt_pos.mpr (by linarith); have hd4s : 0 < d4s := Real.sqrt_pos.mpr
     (by positivity)
-  have h2x1x4s : 2 * x1 * x4s = deltaX4 x1 x2 x3 0 x5 x6 - d4s := by rw [hx4s_eq]; field_simp
-    [ne_of_gt hx1]
-  have hd4_at : deltaX4 x1 x2 x3 x4s x5 x6 = d4s := by linarith [show deltaX4 x1 x2 x3 x4s x5 x6 =
-    deltaX4 x1 x2 x3 0 x5 x6 - 2 * x1 * x4s by unfold deltaX4; ring]
+  have h2x1x4s : 2 * x1 * x4s = deltaX4 x1 x2 x3 0 x5 x6 - d4s := by
+    rw [hx4s_eq]
+    field_simp [ne_of_gt hx1]
+  have hd4_at : deltaX4 x1 x2 x3 x4s x5 x6 = d4s := by
+    have heq : deltaX4 x1 x2 x3 x4s x5 x6 = deltaX4 x1 x2 x3 0 x5 x6 - 2 * x1 * x4s := by
+      unfold deltaX4
+      ring
+    linarith [heq]
   have hd4s_sq : d4s ^ 2 = u126 * u135 / (cTan + 1) := Real.sq_sqrt (by positivity)
   have hd4s_split : d4s = s126 * s135 / scp1 := by
     show Real.sqrt (u126 * u135 / (cTan + 1)) = s126 * s135 / scp1
@@ -394,8 +405,9 @@ private theorem close_lp829_core {cTan cTau : ℝ} (hc833 : 833 / 1000 ≤ cTan)
   have hd4s_sq : d4s ^ 2 = U / (cTan + 1) := Real.sq_sqrt (by positivity)
   have hd4_x4 : 0 < deltaX4 x1 x2 x3 x4 x5 x6 := deltaX4_pos_829 hx1b hx2b hx3b ⟨by linarith,
     hx4b.2⟩ hx5b hx6b
-  have hdisc_x4 : 4 * x1 * deltaX x1 x2 x3 x4 x5 x6 + deltaX4 x1 x2 x3 x4 x5 x6 ^ 2 = U := by simp
-    only [U, deltaX, deltaX4, upsX]; ring
+  have hdisc_x4 : 4 * x1 * deltaX x1 x2 x3 x4 x5 x6 + deltaX4 x1 x2 x3 x4 x5 x6 ^ 2 = U := by
+    simp only [U, deltaX, deltaX4, upsX]
+    ring
   have hbranch' : cTan * deltaX4 x1 x2 x3 x4 x5 x6 ^ 2 ≤ 4 * x1 * deltaX x1 x2 x3 x4 x5 x6 := by
     unfold x1DeltaY delta4SquaredY yOfX x1DeltaX delta4SquaredX at hbranch
     simpa only [x1, x2, x3, x4, x5, x6, pow_two, mul_assoc] using hbranch
@@ -407,8 +419,10 @@ private theorem close_lp829_core {cTan cTau : ℝ} (hc833 : 833 / 1000 ≤ cTan)
     have hd4le : deltaX4 x1 x2 x3 x4 x5 x6 ≤ d4s := le_of_sq_le_sq hle_sq hd4s.le
     rw [show x4s = (deltaX4 x1 x2 x3 0 x5 x6 - d4s) / (2 * x1) from rfl, div_le_iff₀ (by
       positivity)]
-    linarith [show deltaX4 x1 x2 x3 x4 x5 x6 = deltaX4 x1 x2 x3 0 x5 x6 - 2 * x1 * x4 by unfold
-      deltaX4; ring]
+    have heq : deltaX4 x1 x2 x3 x4 x5 x6 = deltaX4 x1 x2 x3 0 x5 x6 - 2 * x1 * x4 := by
+      unfold deltaX4
+      ring
+    linarith [heq]
   have hx4_delta_pos : 0 < deltaX x1 x2 x3 x4 x5 x6 := by
     have h1' : 0 < cTan * deltaX4 x1 x2 x3 x4 x5 x6 ^ 2 := mul_pos (by linarith) (sq_pos_of_pos
       hd4_x4)
@@ -576,11 +590,14 @@ private theorem lp829_shared_x4lb {cTan y1 y2 y3 y5 y6 : ℝ} (hc : 833 / 1000 �
   have hpos := checkSimTreeW5b_1_sound (.x4StarGt ⟨1000, 1832⟩ ⟨5041, 2499⟩) _ _
     (specW5b_x4StarGt ⟨1000, 1832⟩ ⟨5041, 2499⟩ _) _ Shards.cert_W5b_8293089898_x4StarLb (vec6 y1 y2
       y3 2 y5 y6)
-    (mem_b829_box hb1 hb2 hb3 ⟨hb5.1, by rw [qr39_val]; exact hb5.2⟩ ⟨hb6.1, by rw [qr252_val];
+    (mem_b829_box hb1 hb2 hb3 ⟨hb5.1, by rw [qr39_val]; exact hb5.2⟩ ⟨hb6.1, by
+      rw [qr252_val]
       exact hb6.2⟩ rfl)
-  have h1 : (V2Sound.qrToQ (⟨1000, 1832⟩ : OxI.QR) : ℝ) = 1 / (1 + 833 / 1000) := by rw
-    [v2_qrToQ_eq]; norm_num [qrToQ_def]
-  have h2 : (V2Sound.qrToQ (⟨5041, 2499⟩ : OxI.QR) : ℝ) = 5041 / 2500 := by rw [v2_qrToQ_eq];
+  have h1 : (V2Sound.qrToQ (⟨1000, 1832⟩ : OxI.QR) : ℝ) = 1 / (1 + 833 / 1000) := by
+    rw [v2_qrToQ_eq]
+    norm_num [qrToQ_def]
+  have h2 : (V2Sound.qrToQ (⟨5041, 2499⟩ : OxI.QR) : ℝ) = 5041 / 2500 := by
+    rw [v2_qrToQ_eq]
     norm_num [qrToQ_def]
   rw [h1, h2] at hpos
   exact x4StarGtVal_mono_cTan (by norm_num) hc hpos
@@ -673,8 +690,8 @@ private theorem lp6404_y42_euler_spec :
         rfl x hx
       exact upsX_pos_tri hx1 hx3 ⟨by linarith only [hx5.1], hx5.2⟩)
     (fun x hx => by
-      have ⟨hx1, hx2, hx3, hx5, hx6⟩ := b829_box_bounds (by rw [qr39_val]) (by rw [qr2_val];
-        norm_num) rfl x hx
+      have ⟨hx1, hx2, hx3, hx5, hx6⟩ := b829_box_bounds (by rw [qr39_val]) (by rw [qr2_val]; norm_num)
+        rfl x hx
       have hx4 : x 3 = 2 := by
         have h3' := hx 3; simp only [tBox, Shards.box_W5b_6404645741_y42_4d, vec6, qr2_val] at h3';
           exact le_antisymm h3'.2 h3'.1
@@ -709,8 +726,9 @@ private theorem lp6404_y42_euler_spec :
         norm_num [qrToQ_def]]
       have hsum : (∑ i : Fin 6, x i * (V2Sound.qrToQ (vec6 (⟨0, 0⟩ : OxI.QR) ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩
         ⟨0, 0⟩ ⟨0, 0⟩ i) : ℝ)) = 0 :=
-        Finset.sum_eq_zero fun i _ => by rw [v2_qrToQ_eq]; match i with | 0 | 1 | 2 | 3 | 4 | 5 =>
-          simp only [vec6, qr0_val, mul_zero]
+        Finset.sum_eq_zero fun i _ => by
+          rw [v2_qrToQ_eq]
+          fin_cases i <;> simp only [vec6, qr0_val, mul_zero]
       rw [hsum, zero_mul, add_zero]; simp only [mul_zero, Finset.sum_const_zero, add_zero]
     · simp only [hd, ↓reduceIte]
   have hspec' : ExtSpecSound (.eulerTaum ⟨0, 0⟩ ⟨-31, 199⟩ (vec6 ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩
@@ -726,8 +744,8 @@ private theorem lp6404_d6y42_spec :
   have hspec := specExt_cleanDeriv 2 false ⟨0, 0⟩ Shards.box_W5b_6404645741_d6y42
   rw [v2_qrToQ_eq, qr0_val] at hspec; exact specW5b_ext hspec
 
-theorem lpStmt_6404645741 : Kepler.Assembly.lpIneqStatement_101 := fun y1 y2 y3 y4 y5 y6 h1 h2 h3 h4
-  h5 h6 => by
+theorem lpStmt_6404645741 : Kepler.Assembly.lpIneqStatement_101 := by
+  intro y1 y2 y3 y4 y5 y6 h1 h2 h3 h4 h5 h6
   have h2h0 : (2 : ℝ) * h0 = 63 / 25 := by norm_num [h0]
   have hb1 : 2 ≤ y1 ∧ y1 ≤ 63 / 25 := ⟨h1.1, by linarith [h1.2, h2h0]⟩
   have hb2 : 2 ≤ y2 ∧ y2 ≤ 63 / 25 := ⟨h2.1, by linarith [h2.2, h2h0]⟩
@@ -748,10 +766,12 @@ theorem lpStmt_6404645741 : Kepler.Assembly.lpIneqStatement_101 := fun y1 y2 y3 
           (b829_box_bounds (by rw [qr301_val]; norm_num) (by rw [qr2_val]; norm_num) rfl))
         _ Shards.cert_W5b_6404645741_scout3d (vec6 y1 y2 y3 2 (301 / 100) 2)
         (mem_b829_box hb1 hb2 hb3 ⟨le_rfl, by rw [qr301_val]⟩ ⟨le_rfl, by rw [qr2_val]⟩ rfl)
-      have hc1 : (V2Sound.qrToQ (⟨500, 1456⟩ : OxI.QR) : ℝ) = 1 / (1 + 957 / 500) := by rw
-        [v2_qrToQ_eq]; norm_num [qrToQ_def]
-      have hc2 : (V2Sound.qrToQ (⟨4, 0⟩ : OxI.QR) : ℝ) = 4 := by rw [v2_qrToQ_eq]; norm_num
-        [qrToQ_def]
+      have hc1 : (V2Sound.qrToQ (⟨500, 1456⟩ : OxI.QR) : ℝ) = 1 / (1 + 957 / 500) := by
+        rw [v2_qrToQ_eq]
+        norm_num [qrToQ_def]
+      have hc2 : (V2Sound.qrToQ (⟨4, 0⟩ : OxI.QR) : ℝ) = 4 := by
+        rw [v2_qrToQ_eq]
+        norm_num [qrToQ_def]
       rwa [hc1, hc2] at h
     have hy42_4d : ∀ t5, (301 / 100 ≤ t5 ∧ t5 ≤ 39 / 10) →
         0 < x4StarGtVal (1 / (1 + 957 / 500)) 4 (vec6 y1 y2 y3 2 t5 2) ∨
@@ -767,8 +787,9 @@ theorem lpStmt_6404645741 : Kepler.Assembly.lpIneqStatement_101 := fun y1 y2 y3 
           rfl) with h | h
       · have hc1 : (V2Sound.qrToQ (⟨500, 1456⟩ : OxI.QR) : ℝ) = 1 / (1 + 957 / 500) := by rw
         [v2_qrToQ_eq]; norm_num [qrToQ_def]
-        have hc2 : (V2Sound.qrToQ (⟨4, 0⟩ : OxI.QR) : ℝ) = 4 := by rw [v2_qrToQ_eq]; norm_num
-          [qrToQ_def]
+        have hc2 : (V2Sound.qrToQ (⟨4, 0⟩ : OxI.QR) : ℝ) = 4 := by
+          rw [v2_qrToQ_eq]
+          norm_num [qrToQ_def]
         rw [hc1, hc2] at h; exact Or.inl h
       · right; by_cases hd : 0 < deltaXY (vec6 y1 y2 y3 2 t5 2)
         · simp only [hd, ↓reduceIte, eulerTaumTarget, vec6, zero_mul, add_zero, mul_zero,
@@ -836,15 +857,18 @@ private theorem upsX_gt30_252 {a b e : ℝ}
   rw [upsX_heron]
   have h1 : (96 / 10 : ℝ) < (a + b + e) * (a + b - e) := by
     rw [show (a + b + e) * (a + b - e) = (a + b) ^ 2 - e ^ 2 by ring]
-    have hlo : (4 : ℝ) ^ 2 ≤ (a + b) ^ 2 := by rw [pow_two, pow_two]; exact mul_self_le_mul_self (by
-      norm_num) (by linarith)
-    have hhi : e ^ 2 ≤ (63 / 25 : ℝ) ^ 2 := by rw [pow_two, pow_two]; exact mul_self_le_mul_self (by
-      linarith) he.2
+    have hlo : (4 : ℝ) ^ 2 ≤ (a + b) ^ 2 := by
+      rw [pow_two, pow_two]
+      exact mul_self_le_mul_self (by norm_num) (by linarith)
+    have hhi : e ^ 2 ≤ (63 / 25 : ℝ) ^ 2 := by
+      rw [pow_two, pow_two]
+      exact mul_self_le_mul_self (by linarith) he.2
     linarith
   have h2 : (37 / 10 : ℝ) < (a - b + e) * (-a + b + e) := by
     rw [show (a - b + e) * (-a + b + e) = e ^ 2 - (a - b) ^ 2 by ring]
-    have hlo : (2 : ℝ) ^ 2 ≤ e ^ 2 := by rw [pow_two, pow_two]; exact mul_self_le_mul_self (by
-      norm_num) he.1
+    have hlo : (2 : ℝ) ^ 2 ≤ e ^ 2 := by
+      rw [pow_two, pow_two]
+      exact mul_self_le_mul_self (by norm_num) he.1
     have hab : |a - b| ≤ 13 / 25 := abs_le.mpr ⟨by linarith, by linarith⟩
     have hhi : (a - b) ^ 2 ≤ (13 / 25 : ℝ) ^ 2 := by
       rw [← sq_abs (a - b), pow_two, pow_two]; exact mul_self_le_mul_self (abs_nonneg _) hab
@@ -858,8 +882,8 @@ private theorem deltaY_pos_260 {y1 y2 y3 y4 y5 y6 : ℝ}
   have hx1 := sq_mem_252 h1; have hx2 := sq_mem_252 h2; have hx3 := sq_mem_252 h3
   have hx4 := sq_mem_252_301 h4; have hx5 := sq_mem_252 h5; have hx6 := sq_mem_252 h6
   have hc : Kepler.Nli.Slim.DeltaXCorners.allCornersDeltaXZ
-      40000 63504 40000 63504 40000 63504 63504 90601 40000 63504 40000 63504 = true := by decide
-        +kernel
+      40000 63504 40000 63504 40000 63504 63504 90601 40000 63504 40000 63504 = true := by
+    decide +kernel
   exact deltaX_pos_of_allCornersDeltaXZ 10000 40000 63504 40000 63504 40000 63504 63504 90601 40000
     63504 40000 63504
     (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) hc
@@ -884,18 +908,20 @@ private theorem lp2608_main4d_euler_spec :
   have hcoords : ∀ x, (tBox Shards.box_W5b_2608321088x_main4d).mem x →
       (2 ≤ x 0 ∧ x 0 ≤ 63 / 25) ∧ (2 ≤ x 1 ∧ x 1 ≤ 63 / 25) ∧ (2 ≤ x 2 ∧ x 2 ≤ 63 / 25) ∧
       x 3 = 63 / 25 ∧ (2 ≤ x 4 ∧ x 4 ≤ 63 / 25) ∧ (2 ≤ x 5 ∧ x 5 ≤ 63 / 25) := fun x hxr => by
-    have h0 := hxr 0; have h1' := hxr 1; have h2' := hxr 2; have h3' := hxr 3; have h4' := hxr 4;
-      have h5' := hxr 5
-    simp only [tBox, Shards.box_W5b_2608321088x_main4d, vec6, qr2_val, qr252_val] at h0 h1' h2' h3'
-      h4' h5'
+    have h0 := hxr 0; have h1' := hxr 1; have h2' := hxr 2
+    have h3' := hxr 3; have h4' := hxr 4; have h5' := hxr 5
+    simp only [tBox, Shards.box_W5b_2608321088x_main4d, vec6, qr2_val, qr252_val]
+      at h0 h1' h2' h3' h4' h5'
     exact ⟨⟨h0.1, le_trans h0.2 (by norm_num)⟩, h1', h2', le_antisymm h3'.2 h3'.1, h4', h5'⟩
   exact specExt_eulerTaum ⟨7573, 9999⟩ ⟨-18341, 9999⟩ cy260 Shards.box_W5b_2608321088x_main4d
     (fun x hx => by obtain ⟨h0b, h1', h2', _, _, _⟩ := hcoords x hx; exact ⟨by linarith only
       [h0b.1], by linarith only [h1'.1], by linarith only [h2'.1]⟩)
     (fun x hx => by obtain ⟨h0b, h1', _, _, _, h5'⟩ := hcoords x hx; exact upsX_pos_tri h0b h1' ⟨by
       linarith only [h5'.1], by linarith only [h5'.2]⟩)
-    (fun x hx => by obtain ⟨_, h1', h2', h3eq, _, _⟩ := hcoords x hx; rw [h3eq]; exact upsX_pos_tri
-      h1' h2' ⟨by norm_num, by norm_num⟩)
+    (fun x hx => by
+      obtain ⟨_, h1', h2', h3eq, _, _⟩ := hcoords x hx
+      rw [h3eq]
+      exact upsX_pos_tri h1' h2' ⟨by norm_num, by norm_num⟩)
     (fun x hx => by obtain ⟨h0b, _, h2', _, h4', _⟩ := hcoords x hx; exact upsX_pos_tri h0b h2' ⟨by
       linarith only [h4'.1], by linarith only [h4'.2]⟩)
     (fun x hx => by
@@ -965,8 +991,9 @@ theorem lpStmt_2608321088x : Kepler.Assembly.lpIneqStatement_108 := fun y1 y2 y3
         (by simp only [Shards.box_W5b_2608321088x_main4d, vec6, qr2_val, qr252_val]; exact hb5)
         (by simp only [Shards.box_W5b_2608321088x_main4d, vec6, qr2_val, qr252_val]; exact hb6))
       (fun p hp => by simp only [List.mem_singleton] at hp; subst hp; exact h32) trivial
-    unfold eulerTaumTarget at hpos; rw [Fin.sum_univ_six] at hpos; simp only [vec6, qrToQ_def] at
-      hpos
+    unfold eulerTaumTarget at hpos
+    rw [Fin.sum_univ_six] at hpos
+    simp only [vec6, qrToQ_def] at hpos
     norm_num at hpos ⊢; linarith [hstep1, hstep2]
 
 theorem nliLp_2608321088x : Kepler.Assembly.lpIneqProp "2608321088x" := by
@@ -1021,12 +1048,12 @@ private theorem sqrt_ge_quad_98_622 {t : ℝ} (hlo : 98 ≤ t) (hhi : t ≤ 622)
         (c4 := 4144411417639 / 390625000000) (by ring)
     · by_cases h2 : t ≤ 447
       · exact bern4_nonneg (le_of_not_ge h1) h2 (by norm_num) pos_rat_nn pos_rat_nn pos_rat_nn
-        pos_rat_nn pos_rat_nn
+          pos_rat_nn pos_rat_nn
           (c0 := 4144411417639 / 390625000000) (c1 := 1622527593307 / 195312500000)
           (c2 := 5649656905517 / 1171875000000) (c3 := 465618756657 / 195312500000)
           (c4 := 1021345571039 / 390625000000) (by ring)
       · exact bern4_nonneg (le_of_not_ge h2) hhi (by norm_num) pos_rat_nn pos_rat_nn pos_rat_nn
-        pos_rat_nn pos_rat_nn
+          pos_rat_nn pos_rat_nn
           (c0 := 1021345571039 / 390625000000) (c1 := 277863407191 / 97656250000)
           (c2 := 6730953598217 / 1171875000000) (c3 := 1262543258241 / 97656250000)
           (c4 := 9923153879439 / 390625000000) (by ring)
@@ -1174,8 +1201,9 @@ private theorem d1_pos_3508 {y1 y2 y3 y5 y6 : ℝ}
     let x1 := x 0 * x 0; let x2 := x 1 * x 1; let x3 := x 2 * x 2
     let x4 := x 3 * x 3; let x5 := x 4 * x 4; let x6 := x 5 * x 5
     let u126 := upsX x1 x2 x6; let u135 := upsX x1 x3 x5
-    let d41 := deltaX4 x1 x2 x3 x4 x5 x6; let d42 := deltaX4 x2 x3 x1 x5 x6 x4; let d43 := deltaX4
-      x3 x1 x2 x6 x4 x5
+    let d41 := deltaX4 x1 x2 x3 x4 x5 x6
+    let d42 := deltaX4 x2 x3 x1 x5 x6 x4
+    let d43 := deltaX4 x3 x1 x2 x6 x4 x5
     let g1 := -(-2 * x1 + x2 + x3 - 2 * x4 + x5 + x6) + d41 * ((x2 + x6 - x1) * u126⁻¹ + (x3 + x5 -
       x1) * u135⁻¹)
     let g2 := (x 0 * (x 1)⁻¹) * (-(x2 - x3 + x4) + d42 * ((x2 + x6 - x1) * u126⁻¹))
@@ -1386,10 +1414,10 @@ private theorem lp3508_main4d_euler_spec :
   have hcoords : ∀ x, (tBox Shards.box_W5b_3508342905_main4d).mem x →
       x 0 = 2 ∧ (2 ≤ x 1 ∧ x 1 ≤ 63 / 25) ∧ (2 ≤ x 2 ∧ x 2 ≤ 63 / 25) ∧
       x 3 = 301 / 100 ∧ (2 ≤ x 4 ∧ x 4 ≤ 63 / 25) ∧ (2 ≤ x 5 ∧ x 5 ≤ 63 / 25) := fun x hxr => by
-    have h0 := hxr 0; have h1' := hxr 1; have h2' := hxr 2; have h3' := hxr 3; have h4' := hxr 4;
-      have h5' := hxr 5
-    simp only [tBox, Shards.box_W5b_3508342905_main4d, vec6, qr2_val, qr252_val, qr301_val] at h0
-      h1' h2' h3' h4' h5'
+    have h0 := hxr 0; have h1' := hxr 1; have h2' := hxr 2
+    have h3' := hxr 3; have h4' := hxr 4; have h5' := hxr 5
+    simp only [tBox, Shards.box_W5b_3508342905_main4d, vec6, qr2_val, qr252_val, qr301_val]
+      at h0 h1' h2' h3' h4' h5'
     exact ⟨le_antisymm h0.2 h0.1, h1', h2', le_antisymm h3'.2 h3'.1, h4', h5'⟩
   exact specExt_eulerTaum ⟨7573, 9999⟩ ⟨-1503, 999⟩ (vec6 ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩)
     Shards.box_W5b_3508342905_main4d
@@ -1397,8 +1425,10 @@ private theorem lp3508_main4d_euler_spec :
       by linarith only [h1'.1], by linarith only [h2'.1]⟩)
     (fun x hx => by obtain ⟨hx0, h1', _, _, _, h5'⟩ := hcoords x hx; exact upsX_pos_tri ⟨by linarith
       only [hx0], by linarith only [hx0]⟩ h1' ⟨by linarith only [h5'.1], by linarith only [h5'.2]⟩)
-    (fun x hx => by obtain ⟨_, h1', h2', hx3, _, _⟩ := hcoords x hx; rw [hx3]; exact upsX_pos_tri
-      h1' h2' ⟨by norm_num, by norm_num⟩)
+    (fun x hx => by
+      obtain ⟨_, h1', h2', hx3, _, _⟩ := hcoords x hx
+      rw [hx3]
+      exact upsX_pos_tri h1' h2' ⟨by norm_num, by norm_num⟩)
     (fun x hx => by obtain ⟨hx0, _, h2', _, h4', _⟩ := hcoords x hx; exact upsX_pos_tri ⟨by linarith
       only [hx0], by linarith only [hx0]⟩ h2' ⟨by linarith only [h4'.1], by linarith only [h4'.2]⟩)
     (fun x hx => by
@@ -1431,8 +1461,10 @@ private theorem lpStmt_3508342905_wing (y1 y2 y3 y4 y5 y6 : ℝ)
   have hb5 : 2 ≤ y5 ∧ y5 ≤ 63 / 25 := ⟨h5.1, by linarith [h5.2, h2h0]⟩
   have hb6 : 2 ≤ y6 ∧ y6 ≤ 63 / 25 := ⟨h6.1, by linarith [h6.2, h2h0]⟩
   have hPeq : yOfX (Kepler.Assembly.delta234X (((2 : ℝ) * h0) ^ (2 : ℕ)) 4 4) y1 y2 y3 y4 y5 y6 =
-      deltaX (3969 / 625) (y2 * y2) (y3 * y3) (y4 * y4) 4 4 := by unfold yOfX
-        Kepler.Assembly.delta234X; rw [h2h0]; norm_num
+      deltaX (3969 / 625) (y2 * y2) (y3 * y3) (y4 * y4) 4 4 := by
+    unfold yOfX Kepler.Assembly.delta234X
+    rw [h2h0]
+    norm_num
   by_cases hPlt : deltaX (3969 / 625) (y2 * y2) (y3 * y3) (y4 * y4) 4 4 < 98
   · exact Or.inr (by rwa [hPeq])
   · left
@@ -1464,9 +1496,10 @@ private theorem lpStmt_3508342905_wing (y1 y2 y3 y4 y5 y6 : ℝ)
       · exact h
     have hstep1 := (taumCombo_monoOn_y4 (7573 / 10000) y1 y2 y3 (301 / 100) y4 y5 y6 (by linarith)
       (by linarith) (by linarith) (by norm_num) hb4.1
-      (fun c hc => ⟨by linarith [lp232_deltaY_ge_98 hb1 hb2 hb3 ⟨hc.1, le_trans hc.2 hb4.2⟩ hb5 hb6
-          (hP_seg c hc.1 hc.2)],
-        upsX_pos_tri hb2 hb3 ⟨by linarith [hc.1], by linarith [hc.2, hb4.2]⟩⟩)
+      (fun c hc => by
+        have lower := lp232_deltaY_ge_98 hb1 hb2 hb3 ⟨hc.1, le_trans hc.2 hb4.2⟩ hb5 hb6
+          (hP_seg c hc.1 hc.2)
+        exact ⟨by linarith, upsX_pos_tri hb2 hb3 ⟨by linarith [hc.1], by linarith [hc.2, hb4.2]⟩⟩)
       (fun c hc => by simpa [cleanDerivTarget, vec6] using hd4Pin c hc.1.le hc.2.le)) ⟨le_rfl,
         hb4.1⟩ ⟨hb4.1, le_rfl⟩ hb4.1
     have hd1Pin : ∀ c, 2 ≤ c → c ≤ 63 / 25 → 0 < dirtyDerivSlot 0 (7573 / 10000) c y2 y3 (301 / 100)
@@ -1508,8 +1541,9 @@ theorem lpStmt_3508342905 : Kepler.Assembly.lpIneqStatement_111 := fun y1 y2 y3 
     · left; have := taumCombo_wing (7573 / 10000) y1 y2 y3 y4 y5 y6; norm_num at hL ⊢; linarith
     · right; rwa [show yOfX (Kepler.Assembly.delta234X (((2 : ℝ) * h0) ^ (2 : ℕ)) 4 4) y1 y3 y2 y4
       y6 y5 =
-        yOfX (Kepler.Assembly.delta234X (((2 : ℝ) * h0) ^ (2 : ℕ)) 4 4) y1 y2 y3 y4 y5 y6 by unfold
-          yOfX Kepler.Assembly.delta234X deltaX; ring] at hR
+        yOfX (Kepler.Assembly.delta234X (((2 : ℝ) * h0) ^ (2 : ℕ)) 4 4) y1 y2 y3 y4 y5 y6 by
+          unfold yOfX Kepler.Assembly.delta234X deltaX
+          ring] at hR
 
 theorem nliLp_3508342905 : Kepler.Assembly.lpIneqProp "3508342905" := by
   unfold Kepler.Assembly.lpIneqProp; simp only [show "3508342905" ∈ Kepler.Assembly.lpIneqIds by

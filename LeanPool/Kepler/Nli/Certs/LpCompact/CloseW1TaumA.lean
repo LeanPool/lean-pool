@@ -200,8 +200,10 @@ theorem lpW1_1642527039 : lpIneqStatement_059 := by
               qr2 qr2 qr2 qrS8Lo qr2 qr2 qr252 qr252 qr252 qr3 qr2 qr2 (by decide +kernel)
             simp only [qr2_eq, qr252_eq, qr3_eq, qrS8Lo_eq] at hm'
             exact hm' ⟨hq.1, le_trans hq.2 hy1.2⟩ b2 b3 hy4' ⟨le_rfl, le_rfl⟩ ⟨le_rfl, le_rfl⟩
-          have hp := hev (vec6 q a2 a3 y4 2 2) hmem (fun p hp => by simp at hp; subst hp; exact h23)
-            trivial
+          have hp := hev (vec6 q a2 a3 y4 2 2) hmem (fun p hp => by
+            simp only [List.mem_singleton] at hp
+            subst hp
+            exact h23) trivial
           simp only [dirtyDerivTarget, Bool.false_eq_true, ↓reduceIte, vec6, V2Sound.qrToQ] at hp;
             norm_num at hp; exact hp)
     by_cases h23 : y2 ≤ y3

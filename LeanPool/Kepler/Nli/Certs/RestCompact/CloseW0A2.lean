@@ -529,7 +529,7 @@ theorem nliRestBIXPCGW7274157868a : bank_BIXPCGW7274157868a := by
         (fun i => by fin_cases i <;> simp only [vec6] <;> exact ⟨by linarith
           [nb17_two_hminus_bounds.1, two_hplus_eq], by linarith [two_h0_eq, two_hminus_hi_rat,
           sqrt8_le_rat]⟩)
-      dsimp only [RestDagSpec.target] at hFp; rw [tQR_toQ_toR] at hFp
+      dsimp only [RestDagSpec.target] at hFp; rw [SharedW0.qrToQ_toR] at hFp
       have hFp' : 0 < cosDihCmpTarget ((-3331380106399 : ℝ) / 5000000000000) false (vec6 y1 y2 y3 y4
         y5 y6) := by convert hFp using 2; norm_num
       have hres := dihY_lt_of_cosDihCmp_pos (c := (2.3 : ℝ)) (cCos := (-3331380106399 : ℝ) /

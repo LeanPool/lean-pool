@@ -403,12 +403,14 @@ private theorem ox_n0_close {l1 u1 y1 y12 y23 y34 y41 cPi cA c12 c23 c34 c41 cC 
   rw [hpi_eq]
   linarith only [hpi, hy1, hy12, hy23, hy34, hy41, hsum]
 
-macro "ox_qr" : tactic =>
+/-- Prove the sign of an exact rational coefficient by kernel computation. -/
+macro (name := oxRationalSign) "ox_qr" : tactic =>
   `(tactic| (
     first
     | (with_reducible apply qrToQ_pos_sci; decide)
     | (with_reducible apply qrToQ_neg_sci; decide)))
-macro "ox_bnd_lo" : tactic =>
+/-- Check a rational lower endpoint for the Ox3q1h edge bounds. -/
+macro (name := oxLowerEndpoint) "ox_bnd_lo" : tactic =>
   `(tactic| (
     first
     | (with_reducible apply ox_pt_2_lo; decide)
@@ -423,7 +425,8 @@ macro "ox_bnd_lo" : tactic =>
     | (with_reducible apply ox_pt_7h0_1hp_lo; decide)
     | (with_reducible apply ox_pt_hm4_lo; decide)
     | (with_reducible apply ox_pt_2hp_lo; decide)))
-macro "ox_bnd_hi" : tactic =>
+/-- Check a rational upper endpoint for the Ox3q1h edge bounds. -/
+macro (name := oxUpperEndpoint) "ox_bnd_hi" : tactic =>
   `(tactic| (
     first
     | (with_reducible apply ox_pt_2hm_hi; decide)
@@ -438,7 +441,8 @@ macro "ox_bnd_hi" : tactic =>
     | (with_reducible apply ox_pt_7h0_1hp_hi; decide)
     | (with_reducible apply ox_pt_hm4_hi; decide)
     | (with_reducible apply ox_pt_2_hi; decide)))
-macro "ox_n0" : tactic =>
+/-- Introduce the edge bounds and apply the zero-cell closure theorem. -/
+macro (name := oxTrivialCell) "ox_n0" : tactic =>
   `(tactic| (
     intro y1 y12 y23 y34 y41 h1l h1h h12l h12h h23l h23h h34l h34h h41l h41h
     try simp only [ox_lin_env.1, ox_lin_env.2.1] at h1l h1h
@@ -448,19 +452,22 @@ macro "ox_n0" : tactic =>
     | exact ox_n0_close h1l (le_trans h1h ox_2hm_hi) h12l h12h h23l h23h h34l h34h h41l h41h (by
       norm_num [max_def])
     | exact ox_n0_close h1l h1h h12l h12h h23l h23h h34l h34h h41l h41h (by norm_num [max_def])))
-macro "ox_c " fn:ident b:ident : tactic =>
+/-- Instantiate the supplied cell closure theorem with its certificate and box data. -/
+macro (name := oxCloseCell) "ox_c " fn:ident b:ident : tactic =>
   `(tactic| (intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
              exact $fn $b (by decide) (by decide) (by decide) (by decide)
                (by ox_qr) (by ox_qr) (by ox_qr) (by ox_qr)
                (by ox_bnd_lo) (by ox_bnd_hi) (by ox_bnd_lo) (by ox_bnd_hi)
                h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h))
-macro "ox_c252L " b:ident : tactic =>
+/-- Close the lower-edge wing cell using its 2.52 interval certificate. -/
+macro (name := oxCloseLow252) "ox_c252L " b:ident : tactic =>
   `(tactic| (intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
              exact close_H_pos_252_L $b (by decide) (by decide)
                (by ox_qr) (by ox_qr) (by ox_qr) (by ox_qr)
                (by ox_bnd_lo) (by ox_bnd_hi) (by ox_bnd_lo) (by ox_bnd_hi)
                h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h))
-macro "ox_c252H " b:ident : tactic =>
+/-- Close the upper-edge wing cell using its 2.52 interval certificate. -/
+macro (name := oxCloseHigh252) "ox_c252H " b:ident : tactic =>
   `(tactic| (intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
              exact close_H_pos_252_H $b (by decide) (by decide) (by decide)
                (by ox_qr) (by ox_qr) (by ox_qr) (by ox_qr)

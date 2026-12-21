@@ -166,7 +166,7 @@ private theorem pem_g3_ge208 (y1 y2 y6 : ℝ)
         norm_num)
       (fun y hy => by
         have h := (hy 0).2
-        simp only [tBox, pem_g3_ge208_m1_box, vec6, tQR_toQ_toR] at h
+        simp only [tBox, pem_g3_ge208_m1_box, vec6, SharedW0.qrToQ_toR] at h
         norm_num at h
         simp only [↓reduceIte]
         linarith [two_h0_eq])
@@ -190,7 +190,7 @@ private theorem pem_g3_ge208 (y1 y2 y6 : ℝ)
         norm_num)
       (fun y hy => by
         have h := (hy 0).1
-        simp only [tBox, pem_g3_ge208_m0_box, vec6, tQR_toQ_toR] at h
+        simp only [tBox, pem_g3_ge208_m0_box, vec6, SharedW0.qrToQ_toR] at h
         norm_num at h
         simp only [Bool.false_eq_true, ↓reduceIte]
         linarith [two_h0_eq])
@@ -223,7 +223,7 @@ private theorem pem_g3_ge215 (y1 y2 y6 : ℝ)
         norm_num)
       (fun y hy => by
         have h := (hy 0).2
-        simp only [tBox, pem_g3_ge215_m1_box, vec6, tQR_toQ_toR] at h
+        simp only [tBox, pem_g3_ge215_m1_box, vec6, SharedW0.qrToQ_toR] at h
         norm_num at h
         simp only [↓reduceIte]
         linarith [two_h0_eq])
@@ -247,7 +247,7 @@ private theorem pem_g3_ge215 (y1 y2 y6 : ℝ)
         norm_num)
       (fun y hy => by
         have h := (hy 0).1
-        simp only [tBox, pem_g3_ge215_m0_box, vec6, tQR_toQ_toR] at h
+        simp only [tBox, pem_g3_ge215_m0_box, vec6, SharedW0.qrToQ_toR] at h
         norm_num at h
         simp only [Bool.false_eq_true, ↓reduceIte]
         linarith [two_h0_eq])

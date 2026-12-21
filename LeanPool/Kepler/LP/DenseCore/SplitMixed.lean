@@ -149,7 +149,10 @@ private theorem elements_go_nodup : ∀ xs : List Nat, (GraphData.elements.go xs
           by_cases ha : a ∈ rest
           · rw [ite_eq_left ha, ih]; constructor
             · intro hz; exact List.mem_cons_of_mem a hz
-            · intro hz; rcases List.mem_cons.mp hz with rfl | hr; exact ha; exact hr
+            · intro hz
+              rcases List.mem_cons.mp hz with rfl | hr
+              · exact ha
+              · exact hr
           · rw [ite_eq_right ha, List.mem_cons, List.mem_cons, ih]
       exact hx ((hmem t x).mp hm)
 
@@ -165,7 +168,10 @@ private theorem mem_elements_go (ys : List Nat) (z : Nat) :
     by_cases ha : a ∈ rest
     · rw [ite_eq_left ha, ih]; constructor
       · intro hz; exact List.mem_cons_of_mem a hz
-      · intro hz; rcases List.mem_cons.mp hz with rfl | hr; exact ha; exact hr
+      · intro hz
+        rcases List.mem_cons.mp hz with rfl | hr
+        · exact ha
+        · exact hr
     · rw [ite_eq_right ha, List.mem_cons, List.mem_cons, ih]
 
 private theorem norm_bounds_of_mem_elements (st : LpGeoState) {x : Nat}
@@ -184,7 +190,7 @@ private theorem excess_eq_of_mem_elements (st : LpGeoState) {x : Nat}
   have hlin : lplnFan (st.ctx.h x) = ((lndefM : ℚ) : ℝ) - ((inv052M : ℚ) : ℝ) * lpynFan (st.ctx.h x)
     :=
     lplnFan_eq_linear hv
-  show (0.52 : ℝ) * (1 - lplnFan (st.ctx.h x)) = ‖st.ctx.h x‖ - 2
+  change (0.52 : ℝ) * (1 - lplnFan (st.ctx.h x)) = ‖st.ctx.h x‖ - 2
   rw [hlin]
   unfold lndefM inv052M lpynFan
   norm_num; ring
@@ -535,7 +541,9 @@ theorem TreeOKGeo.splitQuad_mixed (hlpineq : LpIneqs)
     obtain ⟨hy4_12, hy4_01⟩ := quad_y4p_eq_ye st.ctx h12' h01' hprev12' hprev01'
     obtain ⟨e12_5, e12_6, e12_8, e12_9⟩ := hedges12 st hgd hA
     obtain ⟨e01_5, e01_6, e01_8, e01_9⟩ := hedges01 st hgd hA
-    have hs8_le_3 : sqrt8 ≤ (3 : ℝ) := by unfold sqrt8; rw [Real.sqrt_le_left (by norm_num)];
+    have hs8_le_3 : sqrt8 ≤ (3 : ℝ) := by
+      unfold sqrt8
+      rw [Real.sqrt_le_left (by norm_num)]
       norm_num
     set a := st.ctx.P (.inl (.ye (v0, v2)))
     set b := st.ctx.P (.inl (.ye (v1, v3)))
@@ -543,19 +551,27 @@ theorem TreeOKGeo.splitQuad_mixed (hlpineq : LpIneqs)
       h3b⟩
     · exact ⟨0, by simp, st.stepQuad hlpineq h12' h4_12' e12_5 e12_6 e12_8 e12_9 (by rw [hy4_12];
       exact le_trans ha8 hs8_le_3),
-        by show u2splitAt st.ctx.gdata (v1, v2) = cgU2 (quadSplitNode v0 v1 v2 v3) 0 g; rw [hgd];
+        by
+          change u2splitAt st.ctx.gdata (v1, v2) = cgU2 (quadSplitNode v0 v1 v2 v3) 0 g
+          rw [hgd]
           rfl, ⟨hab, ha8, rfl, rfl, rfl⟩⟩
     · exact ⟨1, by simp, st.stepQuad hlpineq h01' h4_01' e01_5 e01_6 e01_8 e01_9 (by rw [hy4_01];
       exact le_trans hb8 hs8_le_3),
-        by show u2splitAt st.ctx.gdata (v0, v1) = cgU2 (quadSplitNode v0 v1 v2 v3) 1 g; rw [hgd];
+        by
+          change u2splitAt st.ctx.gdata (v0, v1) = cgU2 (quadSplitNode v0 v1 v2 v3) 1 g
+          rw [hgd]
           rfl, ⟨hba, hb8, rfl, rfl, rfl⟩⟩
     · exact ⟨2, by simp, st.stepQuad hlpineq h12' h4_12' e12_5 e12_6 e12_8 e12_9 (by rw [hy4_12];
       exact ha3),
-        by show u2splitAt st.ctx.gdata (v1, v2) = cgU2 (quadSplitNode v0 v1 v2 v3) 2 g; rw [hgd];
+        by
+          change u2splitAt st.ctx.gdata (v1, v2) = cgU2 (quadSplitNode v0 v1 v2 v3) 2 g
+          rw [hgd]
           rfl, ⟨hab, h8a, ha3, rfl, rfl, rfl⟩⟩
     · exact ⟨3, by simp, st.stepQuad hlpineq h01' h4_01' e01_5 e01_6 e01_8 e01_9 (by rw [hy4_01];
       exact hb3),
-        by show u2splitAt st.ctx.gdata (v0, v1) = cgU2 (quadSplitNode v0 v1 v2 v3) 3 g; rw [hgd];
+        by
+          change u2splitAt st.ctx.gdata (v0, v1) = cgU2 (quadSplitNode v0 v1 v2 v3) 3 g
+          rw [hgd]
           rfl, ⟨hba, h8b, hb3, rfl, rfl, rfl⟩⟩
     · exact ⟨4, by simp, st, by show st.ctx.gdata = cgU2 (quadSplitNode v0 v1 v2 v3) 4 g; rw [hgd];
       rfl, ⟨h3a, h3b, rfl⟩⟩
@@ -655,7 +671,9 @@ theorem TreeOKGeo.splitPentUncond_mixed (hlpineq : LpIneqs) (hmain : lp_main_est
           ▸ h40)
           (hL ▸ h5_0) (hL ▸ hp12) (hL ▸ hp01) (hL ▸ hp40) (hL ▸ hp34) (hL ▸ hp23) e01 e12 e23 e34
               e40 h0 h2 h3),
-      by change u2splitAt st.ctx.gdata (v1, v2) = cgU2 (pentSplitNode v0 v1 v2 v3 v4) 1 g; rw [hgd];
+      by
+        change u2splitAt st.ctx.gdata (v1, v2) = cgU2 (pentSplitNode v0 v1 v2 v3 v4) 1 g
+        rw [hgd]
         rfl,
       ⟨h0, h2, h3, rfl, rfl, rfl⟩⟩
   · exact ⟨2, by omega,
@@ -664,7 +682,9 @@ theorem TreeOKGeo.splitPentUncond_mixed (hlpineq : LpIneqs) (hmain : lp_main_est
           ▸ h01)
           (hL ▸ h5_1) (hL ▸ hp23) (hL ▸ hp12) (hL ▸ hp01) (hL ▸ hp40) (hL ▸ hp34) e12 e23 e34 e40
               e01 h1 h3 h4),
-      by change u2splitAt st.ctx.gdata (v2, v3) = cgU2 (pentSplitNode v0 v1 v2 v3 v4) 2 g; rw [hgd];
+      by
+        change u2splitAt st.ctx.gdata (v2, v3) = cgU2 (pentSplitNode v0 v1 v2 v3 v4) 2 g
+        rw [hgd]
         rfl,
       ⟨h1, h3, h4, rfl, rfl, rfl⟩⟩
   · exact ⟨3, by omega,
@@ -673,7 +693,9 @@ theorem TreeOKGeo.splitPentUncond_mixed (hlpineq : LpIneqs) (hmain : lp_main_est
           ▸ h12)
           (hL ▸ h5_2) (hL ▸ hp34) (hL ▸ hp23) (hL ▸ hp12) (hL ▸ hp01) (hL ▸ hp40) e23 e34 e40 e01
               e12 h2 h4 h0),
-      by change u2splitAt st.ctx.gdata (v3, v4) = cgU2 (pentSplitNode v0 v1 v2 v3 v4) 3 g; rw [hgd];
+      by
+        change u2splitAt st.ctx.gdata (v3, v4) = cgU2 (pentSplitNode v0 v1 v2 v3 v4) 3 g
+        rw [hgd]
         rfl,
       ⟨h2, h4, h0, rfl, rfl, rfl⟩⟩
   · exact ⟨4, by omega,
@@ -682,7 +704,9 @@ theorem TreeOKGeo.splitPentUncond_mixed (hlpineq : LpIneqs) (hmain : lp_main_est
           ▸ h23)
           (hL ▸ h5_3) (hL ▸ hp40) (hL ▸ hp34) (hL ▸ hp23) (hL ▸ hp12) (hL ▸ hp01) e34 e40 e01 e12
               e23 h3 h0 h1),
-      by change u2splitAt st.ctx.gdata (v4, v0) = cgU2 (pentSplitNode v0 v1 v2 v3 v4) 4 g; rw [hgd];
+      by
+        change u2splitAt st.ctx.gdata (v4, v0) = cgU2 (pentSplitNode v0 v1 v2 v3 v4) 4 g
+        rw [hgd]
         rfl,
       ⟨h3, h0, h1, rfl, rfl, rfl⟩⟩
   · exact ⟨5, by omega,
@@ -691,7 +715,9 @@ theorem TreeOKGeo.splitPentUncond_mixed (hlpineq : LpIneqs) (hmain : lp_main_est
           ▸ h34)
           (hL ▸ h5_4) (hL ▸ hp01) (hL ▸ hp40) (hL ▸ hp34) (hL ▸ hp23) (hL ▸ hp12) e40 e01 e12 e23
               e34 h4 h1 h2),
-      by change u2splitAt st.ctx.gdata (v0, v1) = cgU2 (pentSplitNode v0 v1 v2 v3 v4) 5 g; rw [hgd];
+      by
+        change u2splitAt st.ctx.gdata (v0, v1) = cgU2 (pentSplitNode v0 v1 v2 v3 v4) 5 g
+        rw [hgd]
         rfl,
       ⟨h4, h1, h2, rfl, rfl, rfl⟩⟩
   · exact ⟨6, by omega,

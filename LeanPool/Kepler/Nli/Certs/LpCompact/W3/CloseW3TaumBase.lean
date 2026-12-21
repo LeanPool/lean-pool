@@ -680,9 +680,18 @@ theorem c3_mu0_pos {y1 y2 y3 y4 y5 y6 : ℝ}
   · have hp := checkLpTreeExt_1_sound (.mu0 0) _ none box_C3_s8_30_y4_c3_mu0
       (specExt_mu0 0 _) [(1, 2)] tree_C3_s8_30_y4_c3_mu0 cert_C3_s8_30_y4_c3_mu0
       (vec6 y1 y3 y2 y4 y6 y5) (fun i => by
-        fin_cases i <;> (dsimp [box_C3_s8_30_y4_c3_mu0, tBox, vec6]; simp only [qrToQ_def];
-          norm_num); exact h1; exact h3; exact h2; exact h4; exact h6; exact h5)
-      (fun p hp => by simp at hp; subst hp; exact le_of_not_ge h23) trivial
+        fin_cases i <;>
+          (dsimp [box_C3_s8_30_y4_c3_mu0, tBox, vec6]; simp only [qrToQ_def]; norm_num)
+        · exact h1
+        · exact h3
+        · exact h2
+        · exact h4
+        · exact h6
+        · exact h5)
+      (fun p hp => by
+        simp only [List.mem_singleton] at hp
+        subst hp
+        exact le_of_not_ge h23) trivial
     simp only [muTarget, Fin.val_zero, vec6] at hp
     have heq : muCore 0 y1 y3 y2 y4 y6 y5 = muCore 0 y1 y2 y3 y4 y5 y6 := by
       unfold muCore mPolyCore mpPolyCore deltaX4; simp only [↓reduceIte]; ring

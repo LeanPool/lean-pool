@@ -39,12 +39,7 @@ theorem wt0QR_toQ_toR (n : Int) (d : Nat) :
     (qrToQ { n := n, d := d } : ℝ) = (n : ℝ) / ((d + 1 : Nat) : ℝ) := by
   simp only [qrToQ_def]; push_cast; rfl
 
-theorem tQR_toQ_eq_qrToQ (q : OxI.QR) : qrToQ q = qrToQ q := rfl
-
 @[simp] theorem qrToQ_toR (n : Int) (d : Nat) :
-    (qrToQ ⟨n, d⟩ : ℝ) = (n : ℝ) / ((d + 1 : Nat) : ℝ) := wt0QR_toQ_toR n d
-
-@[simp] theorem tQR_toQ_toR (n : Int) (d : Nat) :
     (qrToQ ⟨n, d⟩ : ℝ) = (n : ℝ) / ((d + 1 : Nat) : ℝ) := wt0QR_toQ_toR n d
 
 theorem permAct_cOxIdx1_vec6 (a b c d e f : ℝ) :

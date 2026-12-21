@@ -404,7 +404,7 @@ private theorem lp1611_face_eval (box : CBox6) (tree : LpTreeL2Plus)
         [hd.2]⟩)
   have hsym : ∀ p ∈ ([(2, 1)] : List (Fin 6 × Fin 6)), vec6 y1 y2 y3 y4 2 2 p.1 ≤ vec6 y1 y2 y3 y4 2
     2 p.2 := by
-    intro p hp; simp at hp; subst hp; simpa [vec6] using h32
+    intro p hp; simp only [List.mem_singleton] at hp; subst hp; simpa [vec6] using h32
   have hpos := checkLpTreeExt_1_sound _ _ none box hspec [(2, 1)] tree hcert (vec6 y1 y2 y3 y4 2 2)
     hmem hsym trivial
   have hq0 : (qrToQ ⟨(0 : Int), 0⟩ : ℝ) = 0 := by
@@ -599,8 +599,9 @@ private theorem taumCombo_hasDerivAt_y5_M (a y1 y2 y3 y4 y5 y6 : ℝ)
       (8 / (y1 * y2 * y3)) * Real.sqrt (deltaY y2 y3 y1 y5 y6 y4) := by
     rw [hdx, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (by positivity)]
   have hups_ne : upsX (y3 * y3) (y1 * y1) (y5 * y5) ≠ 0 := by
-    have : upsX (y3 * y3) (y1 * y1) (y5 * y5) = upsX (y1 * y1) (y3 * y3) (y5 * y5) := by unfold
-      upsX; ring
+    have : upsX (y3 * y3) (y1 * y1) (y5 * y5) = upsX (y1 * y1) (y3 * y3) (y5 * y5) := by
+      unfold upsX
+      ring
     rw [this]; exact ne_of_gt hu5
   have hd_cyc : deltaY y2 y3 y1 y5 y6 y4 = deltaY y1 y2 y3 y4 y5 y6 := by unfold deltaY deltaX; ring
   have hsd_ne : Real.sqrt (deltaY y2 y3 y1 y5 y6 y4) ≠ 0 :=
@@ -704,7 +705,8 @@ private theorem lp3296_corner_eval (box : CBox6) (sp : List (Fin 6 × Fin 6)) (t
     (fun x hx => by
       have hb := hsub x hx
       exact twoEulerAY_pos_of_252 (hb 0) (hb 1) (hb 2) (hb 3) (hb 4) (hb 5))
-  have hpos := checkLpTreeExt_1_sound _ _ none box hspec sp tree hcert (vec6 y1 a b 2 e f) hmem hsym trivial
+  have hpos := checkLpTreeExt_1_sound _ _ none box hspec sp tree hcert (vec6 y1 a b 2 e f)
+    hmem hsym trivial
   have hq0 : (qrToQ ⟨(0 : Int), 0⟩ : ℝ) = 0 := by
     simp only [qrToQ_def]; norm_num [qrToQ_def]
   have hqc : (qrToQ ⟨(-77 : Int), 99⟩ : ℝ) = -(77 / 100 : ℝ) := by
@@ -902,7 +904,9 @@ private theorem lp5429_G_nonneg_5d {c1 numA denA : Int}
          (numA : ℝ) * (deltaX (3969 / 625) b c d 4 4 - 98)) := fun f => by
            simp only [G, deltaX]
            ring
-    rw [hq x6]; exact lp5429_quad_concave_min (by nlinarith only [hden, hc'.1]) hx6.1 hx6.2 (by rwa [← hq 4]) (by rwa [← hq (3969 / 625)])
+    rw [hq x6]
+    exact lp5429_quad_concave_min (by nlinarith only [hden, hc'.1]) hx6.1 hx6.2
+      (by rwa [← hq 4]) (by rwa [← hq (3969 / 625)])
   have hstep5 : ∀ b c d f, (4 ≤ b ∧ b ≤ 3969 / 625) → (4 ≤ c ∧ c ≤ 3969 / 625) →
       (90601 / 10000 ≤ d ∧ d ≤ 7056 / 625) → (4 ≤ f ∧ f ≤ 3969 / 625) →
       0 ≤ G b c d 4 f → 0 ≤ G b c d (3969 / 625) f → 0 ≤ G b c d x5 f := by
@@ -915,7 +919,9 @@ private theorem lp5429_G_nonneg_5d {c1 numA denA : Int}
          (numA : ℝ) * (deltaX (3969 / 625) b c d 4 4 - 98)) := fun e => by
            simp only [G, deltaX]
            ring
-    rw [hq x5]; exact lp5429_quad_concave_min (by nlinarith only [hden, hb'.1]) hx5.1 hx5.2 (by rwa [← hq 4]) (by rwa [← hq (3969 / 625)])
+    rw [hq x5]
+    exact lp5429_quad_concave_min (by nlinarith only [hden, hb'.1]) hx5.1 hx5.2
+      (by rwa [← hq 4]) (by rwa [← hq (3969 / 625)])
   have hstep4 : ∀ b c e f, (4 ≤ b ∧ b ≤ 3969 / 625) → (4 ≤ c ∧ c ≤ 3969 / 625) →
       (4 ≤ e ∧ e ≤ 3969 / 625) → (4 ≤ f ∧ f ≤ 3969 / 625) →
       0 ≤ G b c (90601 / 10000) e f → 0 ≤ G b c (7056 / 625) e f → 0 ≤ G b c x4 e f := by
@@ -946,8 +952,9 @@ private theorem lp5429_G_nonneg_5d {c1 numA denA : Int}
         ((denA : ℝ) * (((c1 : ℝ) / 10000) * d * (-((c1 : ℝ) / 10000) + b - d + e + f) + b * e * ((c1
           : ℝ) / 10000 - b + d - e + f) - ((c1 : ℝ) / 10000) * b * f - d * e * f - 98) -
          (numA : ℝ) * ((3969 / 625) * d * (-(3969 / 625) + b - d + 4 + 4) + b * 4 * (3969 / 625 - b
-           + d - 4 + 4) - (3969 / 625) * b * 4 - d * 4 * 4 - 98)) := fun c => by simp only [G,
-           deltaX]; ring
+           + d - 4 + 4) - (3969 / 625) * b * 4 - d * 4 * 4 - 98)) := fun c => by
+             simp only [G, deltaX]
+             ring
     rw [hq x3]; exact lp5429_quad_concave_min (by nlinarith only [hden, ha23, hf'.1]) hx3.1 hx3.2
       (by rwa [← hq 4]) (by rwa [← hq (3969 / 625)])
   have hstep2 : ∀ c d e f, (4 ≤ c ∧ c ≤ 3969 / 625) → (90601 / 10000 ≤ d ∧ d ≤ 7056 / 625) →
@@ -962,8 +969,9 @@ private theorem lp5429_G_nonneg_5d {c1 numA denA : Int}
         ((denA : ℝ) * (((c1 : ℝ) / 10000) * d * (-((c1 : ℝ) / 10000) + c - d + e + f) + c * f * ((c1
           : ℝ) / 10000 - c + d + e - f) - ((c1 : ℝ) / 10000) * c * e - d * e * f - 98) -
          (numA : ℝ) * ((3969 / 625) * d * (-(3969 / 625) + c - d + 4 + 4) + c * 4 * (3969 / 625 - c
-           + d + 4 - 4) - (3969 / 625) * c * 4 - d * 4 * 4 - 98)) := fun b => by simp only [G,
-           deltaX]; ring
+           + d + 4 - 4) - (3969 / 625) * c * 4 - d * 4 * 4 - 98)) := fun b => by
+             simp only [G, deltaX]
+             ring
     rw [hq x2]; exact lp5429_quad_concave_min (by nlinarith only [hden, ha23, he'.1]) hx2.1 hx2.2
       (by rwa [← hq 4]) (by rwa [← hq (3969 / 625)])
   have hcor : ∀ b ∈ ([40000, 63504] : List Int), ∀ c ∈ ([40000, 63504] : List Int),
@@ -1229,7 +1237,8 @@ private theorem fold_mkD1NoDelta5429Nodes :
   have hfS : FoldI evalLpFunI [mk2 2 6 7, mk2 2 24 8, mk2 2 9 10, mk2 2 26 11, mk2 2 25 27] acc0 =
       some ([s4, s3, s2, s1, s0] ++ acc0) := by
     have c0 : evalLpFunI acc0 (mk2 2 6 7) = some s0 := by
-      simp only [evalLpFunI, evalLpFun, mk2]; rw [hx0_at 0 6 rfl, hx0_at 1 7 rfl, hs0]
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [hx0_at 0 6 rfl, hx0_at 1 7 rfl, hs0]
     have c1 : evalLpFunI ([s0] ++ acc0) (mk2 2 24 8) = some s1 := by
       simp only [evalLpFunI, evalLpFun, mk2]
       rw [show (24 : Nat) = acc0.length + [].length from by rw [hlen0]; rfl, get_head_lp s0 [] acc0,
@@ -1305,10 +1314,10 @@ private theorem fold_mkD1NoDelta5429Nodes :
   have hinvD41 : LpPreludeInv accD41 := hinvInv.append (fd41 :: md41)
   have hlenD41 : accD41.length = 52 := by simp [accD41, hld41, hlenInv]
   have hgetS_d41 : idxGetG accD41 28 = some sumX := by
-    rw [show accD41 = (fd41 :: md41) ++ accInv from rfl, idxGetG_append _ accInv 28 (by rw
-      [hlenInv]; omega), hgetS_inv]
-  obtain ⟨md42, hfd42, hld42⟩ := fold_d4Block 1 2 0 4 5 3 28 accD41 hinvD41 hgetS_d41 (by rw
-    [hlenD41]; omega) (fun x => by unfold sumX; ring)
+    rw [show accD41 = (fd41 :: md41) ++ accInv from rfl,
+      idxGetG_append _ accInv 28 (by rw [hlenInv]; omega), hgetS_inv]
+  obtain ⟨md42, hfd42, hld42⟩ := fold_d4Block 1 2 0 4 5 3 28 accD41 hinvD41 hgetS_d41
+    (by rw [hlenD41]; omega) (fun x => by unfold sumX; ring)
   rw [hlenD41] at hfd42
   set fd42 : (Fin 6 → ℝ) → ℝ := fun x => deltaX4 (x 1 * x 1) (x 2 * x 2) (x 0 * x 0) (x 4 * x 4) (x
     5 * x 5) (x 3 * x 3)
@@ -1316,10 +1325,10 @@ private theorem fold_mkD1NoDelta5429Nodes :
   have hinvD42 : LpPreludeInv accD42 := hinvD41.append (fd42 :: md42)
   have hlenD42 : accD42.length = 61 := by simp [accD42, hld42, hlenD41]
   have hgetS_d42 : idxGetG accD42 28 = some sumX := by
-    rw [show accD42 = (fd42 :: md42) ++ accD41 from rfl, idxGetG_append _ accD41 28 (by rw
-      [hlenD41]; omega), hgetS_d41]
-  obtain ⟨md43, hfd43, hld43⟩ := fold_d4Block 2 0 1 5 3 4 28 accD42 hinvD42 hgetS_d42 (by rw
-    [hlenD42]; omega) (fun x => by unfold sumX; ring)
+    rw [show accD42 = (fd42 :: md42) ++ accD41 from rfl,
+      idxGetG_append _ accD41 28 (by rw [hlenD41]; omega), hgetS_d41]
+  obtain ⟨md43, hfd43, hld43⟩ := fold_d4Block 2 0 1 5 3 4 28 accD42 hinvD42 hgetS_d42
+    (by rw [hlenD42]; omega) (fun x => by unfold sumX; ring)
   rw [hlenD42] at hfd43
   set fd43 : (Fin 6 → ℝ) → ℝ := fun x => deltaX4 (x 2 * x 2) (x 0 * x 0) (x 1 * x 1) (x 5 * x 5) (x
     3 * x 3) (x 4 * x 4)
@@ -1327,8 +1336,8 @@ private theorem fold_mkD1NoDelta5429Nodes :
   have hinvD43 : LpPreludeInv accD43 := hinvD42.append (fd43 :: md43)
   have hlenD43 : accD43.length = 70 := by simp [accD43, hld43, hlenD42]
   have hgetS_d43 : idxGetG accD43 28 = some sumX := by
-    rw [show accD43 = (fd43 :: md43) ++ accD42 from rfl, idxGetG_append _ accD42 28 (by rw
-      [hlenD42]; omega), hgetS_d42]
+    rw [show accD43 = (fd43 :: md43) ++ accD42 from rfl,
+      idxGetG_append _ accD42 28 (by rw [hlenD42]; omega), hgetS_d42]
   have hget_inv1 : idxGetG accD43 41 = some finv1 := by
     have hm : accD43 = ((fd43 :: md43) ++ (fd42 :: md42) ++ (fd41 :: md41)) ++ accInv := by
       simp [accD43, accD42, accD41, List.append_assoc]
@@ -1421,59 +1430,85 @@ private theorem fold_mkD1NoDelta5429Nodes :
         (hm : m = f :: q := by rfl) →
         idxGetG (m ++ accD43) (70 + q.length) = some f := fun f q _ hm => by
       rw [← hlenD43]; exact get_head_lp f q accD43 hm
-    have c0 : evalLpFunI accD43 (mk2 4 6 15) = some g0 := by simp only [evalLpFunI, evalLpFun, mk2];
+    have c0 : evalLpFunI accD43 (mk2 4 6 15) = some g0 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
       rw [show idxGetG accD43 6 = some X1 from hinvD43.hx 0, hinvD43.hc3, h_g0]
-    have c1 : evalLpFunI ([g0] ++ accD43) (mk2 4 9 15) = some g1 := by simp only [evalLpFunI,
-      evalLpFun, mk2]; rw [hgx _ 3 9 rfl, hgo _ 15 (by omega), hinvD43.hc3, h_g1]
-    have c2 : evalLpFunI ([g1, g0] ++ accD43) (mk2 3 28 70) = some g2 := by simp only [evalLpFunI,
-      evalLpFun, mk2]; rw [hgo _ 28 (by omega), hgetS_d43, show (70 : Nat) = 70 + [].length from
+    have c1 : evalLpFunI ([g0] ++ accD43) (mk2 4 9 15) = some g1 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [hgx _ 3 9 rfl, hgo _ 15 (by omega), hinvD43.hc3, h_g1]
+    have c2 : evalLpFunI ([g1, g0] ++ accD43) (mk2 3 28 70) = some g2 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [hgo _ 28 (by omega), hgetS_d43, show (70 : Nat) = 70 + [].length from
       rfl, step g0 [g1] [], h_g2]
-    have c3 : evalLpFunI ([g2, g1, g0] ++ accD43) (mk2 3 72 71) = some g3 := by simp only
-      [evalLpFunI, evalLpFun, mk2]; rw [show (72 : Nat) = 70 + [g1, g0].length from rfl, hd g2 _,
+    have c3 : evalLpFunI ([g2, g1, g0] ++ accD43) (mk2 3 72 71) = some g3 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [show (72 : Nat) = 70 + [g1, g0].length from rfl, hd g2 _,
       show (71 : Nat) = 70 + [g0].length from rfl, step g1 [g2] [g0], h_g3]
-    have c4 : evalLpFunI ([g3, g2, g1, g0] ++ accD43) (mk2 3 12 73) = some g4 := by simp only
-      [evalLpFunI, evalLpFun, mk2]; rw [hgo _ 12 (by omega), hinvD43.hc0, show (73 : Nat) = 70 +
+    have c4 : evalLpFunI ([g3, g2, g1, g0] ++ accD43) (mk2 3 12 73) = some g4 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [hgo _ 12 (by omega), hinvD43.hc0, show (73 : Nat) = 70 +
       [g2, g1, g0].length from rfl, hd g3 _, h_g4]
-    have c5 : evalLpFunI ([g4, g3, g2, g1, g0] ++ accD43) (mk2 2 7 11) = some g5 := by simp only
-      [evalLpFunI, evalLpFun, mk2]; rw [hgx _ 1 7 rfl, hgx _ 5 11 rfl, h_g5]
-    have c6 : evalLpFunI ([g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 3 75 6) = some g6 := by simp only
-      [evalLpFunI, evalLpFun, mk2]; rw [show (75 : Nat) = 70 + [g4, g3, g2, g1, g0].length from rfl,
+    have c5 : evalLpFunI ([g4, g3, g2, g1, g0] ++ accD43) (mk2 2 7 11) = some g5 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [hgx _ 1 7 rfl, hgx _ 5 11 rfl, h_g5]
+    have c6 : evalLpFunI ([g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 3 75 6) = some g6 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [show (75 : Nat) = 70 + [g4, g3, g2, g1, g0].length from rfl,
       hd g5 _, hgx _ 0 6 rfl, h_g6]
-    have c7 : evalLpFunI ([g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 4 76 41) = some g7 := by simp
-      only [evalLpFunI, evalLpFun, mk2]; rw [show (76 : Nat) = 70 + [g5, g4, g3, g2, g1, g0].length
+    have c7 : evalLpFunI ([g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 4 76 41) = some g7 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [show (76 : Nat) = 70 + [g5, g4, g3, g2, g1, g0].length
       from rfl, hd g6 _, hgo _ 41 (by omega), hget_inv1, h_g7]
     have c8 : evalLpFunI ([g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 2 8 10) = some g8 := by
-      simp only [evalLpFunI, evalLpFun, mk2]; rw [hgx _ 2 8 rfl, hgx _ 4 10 rfl, h_g8]
-    have c9 : evalLpFunI ([g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 3 78 6) = some g9 :=
-      by simp only [evalLpFunI, evalLpFun, mk2]; rw [show (78 : Nat) = 70 + [g7, g6, g5, g4, g3, g2,
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [hgx _ 2 8 rfl, hgx _ 4 10 rfl, h_g8]
+    have c9 : evalLpFunI ([g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 3 78 6) = some g9 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [show (78 : Nat) = 70 + [g7, g6, g5, g4, g3, g2,
       g1, g0].length from rfl, hd g8 _, hgx _ 0 6 rfl, h_g9]
     have c10 : evalLpFunI ([g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 4 79 42) = some
-      g10 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [show (79 : Nat) = 70 + [g8, g7, g6, g5,
+      g10 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [show (79 : Nat) = 70 + [g8, g7, g6, g5,
       g4, g3, g2, g1, g0].length from rfl, hd g9 _, hgo _ 42 (by omega), hget_inv2, h_g10]
     have c11 : evalLpFunI ([g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 2 77 80) =
-      some g11 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [show (77 : Nat) = 70 + [g6, g5, g4,
+      some g11 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [show (77 : Nat) = 70 + [g6, g5, g4,
       g3, g2, g1, g0].length from rfl, step g7 [g10, g9, g8] _, show (80 : Nat) = 70 + [g9, g8, g7,
       g6, g5, g4, g3, g2, g1, g0].length from rfl, hd g10 _, h_g11]
     have c12 : evalLpFunI ([g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 4 51
-      81) = some g12 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [hgo _ 51 (by omega),
+      81) = some g12 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [hgo _ 51 (by omega),
       hget_d41, show (81 : Nat) = 70 + [g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0].length from
       rfl, hd g11 _, h_g12]
     have c13 : evalLpFunI ([g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 2
-      74 82) = some g13 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [show (74 : Nat) = 70 +
+      74 82) = some g13 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [show (74 : Nat) = 70 +
       [g3, g2, g1, g0].length from rfl, step g4 [g12, g11, g10, g9, g8, g7, g6, g5] _, show (82 :
       Nat) = 70 + [g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0].length from rfl, hd g12 _,
       h_g13]
     have c14 : evalLpFunI ([g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43)
-      (mk2 5 1 0) = some g14 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [hgy _ 1 1 rfl, h_g14]
+      (mk2 5 1 0) = some g14 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [hgy _ 1 1 rfl, h_g14]
     have c15 : evalLpFunI ([g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++
-      accD43) (mk2 4 0 84) = some g15 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [hgy _ 0 0
+      accD43) (mk2 4 0 84) = some g15 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [hgy _ 0 0
       rfl, show (84 : Nat) = 70 + [g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1,
       g0].length from rfl, hd g14 _, h_g15]
     have c16 : evalLpFunI ([g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++
-      accD43) (mk2 3 7 8) = some g16 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [hgx _ 1 7
+      accD43) (mk2 3 7 8) = some g16 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [hgx _ 1 7
       rfl, hgx _ 2 8 rfl, h_g16]
     have c17 : evalLpFunI ([g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1,
-      g0] ++ accD43) (mk2 2 86 9) = some g17 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [show
+      g0] ++ accD43) (mk2 2 86 9) = some g17 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [show
       (86 : Nat) = 70 + [g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1,
       g0].length from rfl, hd g16 _, hgx _ 3 9 rfl, h_g17]
     have c18 : evalLpFunI ([g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2,
@@ -1481,57 +1516,70 @@ private theorem fold_mkD1NoDelta5429Nodes :
       [hgo _ 12 (by omega), hinvD43.hc0, show (87 : Nat) = 70 + [g16, g15, g14, g13, g12, g11, g10,
       g9, g8, g7, g6, g5, g4, g3, g2, g1, g0].length from rfl, hd g17 _, h_g18]
     have c19 : evalLpFunI ([g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3,
-      g2, g1, g0] ++ accD43) (mk2 4 60 77) = some g19 := by simp only [evalLpFunI, evalLpFun, mk2];
+      g2, g1, g0] ++ accD43) (mk2 4 60 77) = some g19 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
       rw [hgo _ 60 (by omega), hget_d42, show (77 : Nat) = 70 + [g6, g5, g4, g3, g2, g1, g0].length
       from rfl, step g7 [g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8] _, h_g19]
     have c20 : evalLpFunI ([g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5,
-      g4, g3, g2, g1, g0] ++ accD43) (mk2 2 88 89) = some g20 := by simp only [evalLpFunI,
-      evalLpFun, mk2]; rw [show (88 : Nat) = 70 + [g17, g16, g15, g14, g13, g12, g11, g10, g9, g8,
+      g4, g3, g2, g1, g0] ++ accD43) (mk2 2 88 89) = some g20 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [show (88 : Nat) = 70 + [g17, g16, g15, g14, g13, g12, g11, g10, g9, g8,
       g7, g6, g5, g4, g3, g2, g1, g0].length from rfl, step g18 [g19] _, show (89 : Nat) = 70 +
       [g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0].length
       from rfl, hd g19 _, h_g20]
     have c21 : evalLpFunI ([g20, g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6,
-      g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 4 85 90) = some g21 := by simp only [evalLpFunI,
-      evalLpFun, mk2]; rw [show (85 : Nat) = 70 + [g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4,
+      g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 4 85 90) = some g21 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [show (85 : Nat) = 70 + [g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4,
       g3, g2, g1, g0].length from rfl, step g15 [g20, g19, g18, g17, g16] _, show (90 : Nat) = 70 +
       [g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1,
       g0].length from rfl, hd g20 _, h_g21]
     have c22 : evalLpFunI ([g21, g20, g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7,
-      g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 5 2 0) = some g22 := by simp only [evalLpFunI,
-      evalLpFun, mk2]; rw [hgy _ 2 2 rfl, h_g22]
+      g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 5 2 0) = some g22 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [hgy _ 2 2 rfl, h_g22]
     have c23 : evalLpFunI ([g22, g21, g20, g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8,
-      g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 4 0 92) = some g23 := by simp only
-      [evalLpFunI, evalLpFun, mk2]; rw [hgy _ 0 0 rfl, show (92 : Nat) = 70 + [g21, g20, g19, g18,
+      g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 4 0 92) = some g23 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [hgy _ 0 0 rfl, show (92 : Nat) = 70 + [g21, g20, g19, g18,
       g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0].length from
       rfl, hd g22 _, h_g23]
     have c24 : evalLpFunI ([g23, g22, g21, g20, g19, g18, g17, g16, g15, g14, g13, g12, g11, g10,
-      g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 3 8 7) = some g24 := by simp only
-      [evalLpFunI, evalLpFun, mk2]; rw [hgx _ 2 8 rfl, hgx _ 1 7 rfl, h_g24]
+      g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 3 8 7) = some g24 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [hgx _ 2 8 rfl, hgx _ 1 7 rfl, h_g24]
     have c25 : evalLpFunI ([g24, g23, g22, g21, g20, g19, g18, g17, g16, g15, g14, g13, g12, g11,
-      g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 2 94 9) = some g25 := by simp
-      only [evalLpFunI, evalLpFun, mk2]; rw [show (94 : Nat) = 70 + [g23, g22, g21, g20, g19, g18,
+      g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 2 94 9) = some g25 := by
+        simp only [evalLpFunI, evalLpFun, mk2]
+        rw [show (94 : Nat) = 70 + [g23, g22, g21, g20, g19, g18,
       g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0].length from
       rfl, hd g24 _, hgx _ 3 9 rfl, h_g25]
     have c26 : evalLpFunI ([g25, g24, g23, g22, g21, g20, g19, g18, g17, g16, g15, g14, g13, g12,
       g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 3 12 95) = some g26 := by
-      simp only [evalLpFunI, evalLpFun, mk2]; rw [hgo _ 12 (by omega), hinvD43.hc0, show (95 : Nat)
+        simp only [evalLpFunI, evalLpFun, mk2]
+        rw [hgo _ 12 (by omega), hinvD43.hc0, show (95 : Nat)
       = 70 + [g24, g23, g22, g21, g20, g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7,
       g6, g5, g4, g3, g2, g1, g0].length from rfl, hd g25 _, h_g26]
     have c27 : evalLpFunI ([g26, g25, g24, g23, g22, g21, g20, g19, g18, g17, g16, g15, g14, g13,
-      g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 4 69 80) = some g27 :=
-      by simp only [evalLpFunI, evalLpFun, mk2]; rw [hgo _ 69 (by omega), hget_d43, show (80 : Nat)
+      g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 4 69 80) = some g27 := by
+        simp only [evalLpFunI, evalLpFun, mk2]
+        rw [hgo _ 69 (by omega), hget_d43, show (80 : Nat)
       = 70 + [g9, g8, g7, g6, g5, g4, g3, g2, g1, g0].length from rfl, step g10 [g26, g25, g24, g23,
       g22, g21, g20, g19, g18, g17, g16, g15, g14, g13, g12, g11] _, h_g27]
     have c28 : evalLpFunI ([g27, g26, g25, g24, g23, g22, g21, g20, g19, g18, g17, g16, g15, g14,
       g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 2 96 97) = some
-      g28 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [show (96 : Nat) = 70 + [g25, g24, g23,
+      g28 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [show (96 : Nat) = 70 + [g25, g24, g23,
       g22, g21, g20, g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3,
       g2, g1, g0].length from rfl, step g26 [g27] _, show (97 : Nat) = 70 + [g26, g25, g24, g23,
       g22, g21, g20, g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3,
       g2, g1, g0].length from rfl, hd g27 _, h_g28]
     have c29 : evalLpFunI ([g28, g27, g26, g25, g24, g23, g22, g21, g20, g19, g18, g17, g16, g15,
       g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 4 93 98) =
-      some g29 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [show (93 : Nat) = 70 + [g22, g21,
+      some g29 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [show (93 : Nat) = 70 + [g22, g21,
       g20, g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1,
       g0].length from rfl, step g23 [g28, g27, g26, g25, g24] _, show (98 : Nat) = 70 + [g27, g26,
       g25, g24, g23, g22, g21, g20, g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7,
@@ -1635,44 +1683,59 @@ private theorem fold_mkD1NoDelta5429Nodes :
       rw [← hlenR3]; exact get_head_lp f q accR3 hm
     have d0 : evalLpFunI accR3 (mk2 4 102 83) = some f0 := by simp only [evalLpFunI, evalLpFun,
       mk2]; rw [hget_r1, hget_g13, h_f0]
-    have d1 : evalLpFunI ([f0] ++ accR3) (mk2 4 105 91) = some f1 := by simp only [evalLpFunI,
-      evalLpFun, mk2]; rw [hR3o _ 105 (by omega), hget_r2, hR3o _ 91 (by omega), hget_g21, h_f1]
-    have d2 : evalLpFunI ([f1, f0] ++ accR3) (mk2 2 109 110) = some f2 := by simp only [evalLpFunI,
-      evalLpFun, mk2]; rw [show (109 : Nat) = 109 + [].length from rfl, step f0 [f1] [], show (110 :
+    have d1 : evalLpFunI ([f0] ++ accR3) (mk2 4 105 91) = some f1 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [hR3o _ 105 (by omega), hget_r2, hR3o _ 91 (by omega), hget_g21, h_f1]
+    have d2 : evalLpFunI ([f1, f0] ++ accR3) (mk2 2 109 110) = some f2 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [show (109 : Nat) = 109 + [].length from rfl, step f0 [f1] [], show (110 :
       Nat) = 109 + [f0].length from rfl, hd f1 _, h_f2]
-    have d3 : evalLpFunI ([f2, f1, f0] ++ accR3) (mk2 4 108 99) = some f3 := by simp only
-      [evalLpFunI, evalLpFun, mk2]; rw [hR3o _ 108 (by omega), hget_r3, hR3o _ 99 (by omega),
+    have d3 : evalLpFunI ([f2, f1, f0] ++ accR3) (mk2 4 108 99) = some f3 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [hR3o _ 108 (by omega), hget_r3, hR3o _ 99 (by omega),
       hget_g29, h_f3]
-    have d4 : evalLpFunI ([f3, f2, f1, f0] ++ accR3) (mk2 2 111 112) = some f4 := by simp only
-      [evalLpFunI, evalLpFun, mk2]; rw [show (111 : Nat) = 109 + [f1, f0].length from rfl, step f2
+    have d4 : evalLpFunI ([f3, f2, f1, f0] ++ accR3) (mk2 2 111 112) = some f4 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [show (111 : Nat) = 109 + [f1, f0].length from rfl, step f2
       [f3] _, show (112 : Nat) = 109 + [f2, f1, f0].length from rfl, hd f3 _, h_f4]
     have d5 : evalLpFunI ([f4, f3, f2, f1, f0] ++ accR3) (mkc ⟨(131 : Int), 24⟩) = some f5 := by
       simp only [evalLpFunI, evalLpFun, mkc, qrToQ_def] at h_f5 ⊢; rw [h_f5]
-    have d6 : evalLpFunI ([f5, f4, f3, f2, f1, f0] ++ accR3) (mk2 2 113 114) = some f6 := by simp
-      only [evalLpFunI, evalLpFun, mk2]; rw [show (113 : Nat) = 109 + [f3, f2, f1, f0].length from
+    have d6 : evalLpFunI ([f5, f4, f3, f2, f1, f0] ++ accR3) (mk2 2 113 114) = some f6 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [show (113 : Nat) = 109 + [f3, f2, f1, f0].length from
       rfl, step f4 [f5] _, show (114 : Nat) = 109 + [f4, f3, f2, f1, f0].length from rfl, hd f5 _,
       h_f6]
-    have d7 : evalLpFunI ([f6, f5, f4, f3, f2, f1, f0] ++ accR3) (mk2 4 0 14) = some f7 := by simp
-      only [evalLpFunI, evalLpFun, mk2]; rw [hR3o _ 0 (by omega), show idxGetG accR3 0 = some (fun x
+    have d7 : evalLpFunI ([f6, f5, f4, f3, f2, f1, f0] ++ accR3) (mk2 4 0 14) = some f7 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [hR3o _ 0 (by omega), show idxGetG accR3 0 = some (fun x
       => x 0) from hinvR3.hy 0, hR3o _ 14 (by omega), hinvR3.hc2, h_f7]
     have d8 : evalLpFunI ([f7, f6, f5, f4, f3, f2, f1, f0] ++ accR3) (mk2 5 116 0) = some f8 := by
-      simp only [evalLpFunI, evalLpFun, mk2]; rw [show (116 : Nat) = 109 + [f6, f5, f4, f3, f2, f1,
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [show (116 : Nat) = 109 + [f6, f5, f4, f3, f2, f1,
       f0].length from rfl, hd f7 _, h_f8]
     have d9 : evalLpFunI ([f8, f7, f6, f5, f4, f3, f2, f1, f0] ++ accR3) (mkc ⟨(113 : Int), 499⟩) =
       some f9 := by simp only [evalLpFunI, evalLpFun, mkc, qrToQ_def] at h_f9 ⊢; rw [h_f9]
     have d10 : evalLpFunI ([f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ++ accR3) (mk2 3 12 51) = some
-      f10 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [hR3o _ 12 (by omega), hinvR3.hc0, hR3o _
+      f10 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [hR3o _ 12 (by omega), hinvR3.hc0, hR3o _
       51 (by omega), hget_d41_R3, h_f10]
     have d11 : evalLpFunI ([f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ++ accR3) (mk2 4 119 118) =
-      some f11 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [show (119 : Nat) = 109 + [f9, f8,
+      some f11 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [show (119 : Nat) = 109 + [f9, f8,
       f7, f6, f5, f4, f3, f2, f1, f0].length from rfl, hd f10 _, show (118 : Nat) = 109 + [f8, f7,
       f6, f5, f4, f3, f2, f1, f0].length from rfl, step f9 [f10] _, h_f11]
     have d12 : evalLpFunI ([f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ++ accR3) (mk2 4 120
-      117) = some f12 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [show (120 : Nat) = 109 +
+      117) = some f12 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [show (120 : Nat) = 109 +
       [f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0].length from rfl, hd f11 _, show (117 : Nat) =
       109 + [f7, f6, f5, f4, f3, f2, f1, f0].length from rfl, step f8 [f11, f10, f9] _, h_f12]
     have d13 : evalLpFunI ([f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ++ accR3) (mk2 2
-      115 121) = some f13 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [show (115 : Nat) = 109 +
+      115 121) = some f13 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
+      rw [show (115 : Nat) = 109 +
       [f5, f4, f3, f2, f1, f0].length from rfl, step f6 [f12, f11, f10, f9, f8, f7] _, show (121 :
       Nat) = 109 + [f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0].length from rfl, hd f12 _,
       h_f13]
@@ -2026,12 +2089,16 @@ theorem LP5429228381_proved : lpIneqStatement_112 := by
         L2Lp_5429.box_MainCert
         (fun x hx => by obtain ⟨ha, hb, hc, _, _, _⟩ := lp5429_main_coords hx; exact ⟨by linarith,
           by linarith, by linarith⟩)
-        (fun x hx => by obtain ⟨ha, hb, hc, hd, he, hf⟩ := lp5429_main_coords hx; rw [hf]; exact
-          upsX_pos_252 ha hb mem_252_lo)
+        (fun x hx => by
+          obtain ⟨ha, hb, hc, hd, he, hf⟩ := lp5429_main_coords hx
+          rw [hf]
+          exact upsX_pos_252 ha hb mem_252_lo)
         (fun x hx => by obtain ⟨ha, hb, hc, hd, he, hf⟩ := lp5429_main_coords hx; exact
           upsX_pos_252_336 hb hc ⟨by linarith [hd.1], hd.2⟩)
-        (fun x hx => by obtain ⟨ha, hb, hc, hd, he, hf⟩ := lp5429_main_coords hx; rw [he]; exact
-          upsX_pos_252 ha hc mem_252_lo)
+        (fun x hx => by
+          obtain ⟨ha, hb, hc, hd, he, hf⟩ := lp5429_main_coords hx
+          rw [he]
+          exact upsX_pos_252 ha hc mem_252_lo)
         (fun x hx => by
           obtain ⟨ha, hb, hc, hd, he, hf⟩ := lp5429_main_coords hx
           rw [he, hf]; exact twoEulerAY_pos_of_252_le336 ha hb hc ⟨by linarith [hd.1], hd.2⟩))
@@ -2282,8 +2349,9 @@ theorem LP4652969746_1_proved : lpIneqStatement_125 := by
     by_cases h23 : y2 ≤ y3
     · exact hrun h2 h3 h23
     · have hsw : taum y1 y3 y2 (21771 / 10000) 2 2 = taum y1 y2 y3 (21771 / 10000) 2 2 := by
-        have h := taumCombo_wing 0 y1 y2 y3 (21771 / 10000) 2 2; simp only [zero_mul, add_zero] at
-          h; exact h.symm
+        have h := taumCombo_wing 0 y1 y2 y3 (21771 / 10000) 2 2
+        simp only [zero_mul, add_zero] at h
+        exact h.symm
       rw [← hsw]; exact hrun h3 h2 (le_of_lt (not_le.mp h23))
   norm_num; linarith
 

@@ -171,7 +171,7 @@ theorem lpW1_1395142356 : lpIneqStatement_085 := by
       have := heval (a1 := a1) (a2 := a3) (a3 := a2) (a4 := 2) (a5 := 63 / 25) (a6 := 63 / 25)
         hsub cert_nliLp_1395142356_face_3d_LHH (fun i => by
           fin_cases i <;>
-            (dsimp [box_nliLp_1395142356_face_3d_LLH, tBox, vec6]; simp only [qrToQ_def]; norm_num;
+            (dsimp [box_nliLp_1395142356_face_3d_LHH, tBox, vec6]; simp only [qrToQ_def]; norm_num;
               first | done | exact b1 | exact b3 | exact b2))
         (fun p hp => by
           simp only [List.mem_singleton] at hp
@@ -197,17 +197,25 @@ theorem lpW1_1395142356 : lpIneqStatement_085 := by
           b4 = 2 → b5 = 2 → b6 = 2 →
           0 < taum b1 b2 b3 b4 b5 b6 + -(1 / 8 : ℝ) * b4 + -(1 / 8 : ℝ) * b5 + -(1 / 8 : ℝ) * b6 +
             (1831 / 1000 - 9 / 50 * b1 - 9 / 50 * b2 - 9 / 50 * b3))
-        (fun b1 b2 b3 b4 b5 b6 h c1 c2 c3 e4 e5 e6 => by rw [taum_swap12]; have := h c2 c1 c3 e5 e4
-          e6; linarith)
-        (fun b1 b2 b3 b4 b5 b6 h c1 c2 c3 e4 e5 e6 => by rw [taum_swap23]; have := h c1 c3 c2 e4 e6
-          e5; linarith)
+        (fun b1 b2 b3 b4 b5 b6 h c1 c2 c3 e4 e5 e6 => by
+          rw [taum_swap12]
+          have := h c2 c1 c3 e5 e4 e6
+          linarith)
+        (fun b1 b2 b3 b4 b5 b6 h c1 c2 c3 e4 e5 e6 => by
+          rw [taum_swap23]
+          have := h c1 c3 c2 e4 e6 e5
+          linarith)
         (fun b1 b2 b3 b4 b5 b6 h12 h23 c1 c2 c3 e4 e5 e6 => by
           subst e4; subst e5; subst e6
           exact heval hsub cert_nliLp_1395142356_face_3d_LLL (fun i => by
-            fin_cases i <;> (dsimp [box_nliLp_1395142356_face_3d_LLL, tBox, vec6];
-          simp only [qrToQ_def]; norm_num; first | done | exact c1 | exact c2 | exact c3))
-            (fun p hp => by simp only [List.mem_cons, List.not_mem_nil, or_false] at hp; rcases hp
-              with rfl | rfl; exact h12; exact h23))
+            fin_cases i <;> dsimp [box_nliLp_1395142356_face_3d_LLL, tBox, vec6] <;>
+              simp only [qrToQ_def] <;> norm_num <;>
+              first | done | exact c1 | exact c2 | exact c3)
+            (fun p hp => by
+              simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+              rcases hp with rfl | rfl
+              · exact h12
+              · exact h23))
         y1 y2 y3 2 2 2 hy1 hy2 hy3 rfl rfl rfl
     · rw [taum_cyc2]; have := hLLH y3 y1 y2 hy3 hy1 hy2; linarith
     · rw [taum_cyc]; have := hLLH y2 y3 y1 hy2 hy3 hy1; linarith

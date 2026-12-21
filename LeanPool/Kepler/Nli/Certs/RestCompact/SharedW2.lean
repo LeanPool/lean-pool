@@ -361,7 +361,7 @@ theorem sh_g3fun_lo_202 (y1 y2 y6 : ℝ)
       norm_num)
     (fun y hy => by
       have hb := (hy 0).2
-      simp only [tBox, g3fun_m1_lo_202_box, vec6, tQR_toQ_toR] at hb
+      simp only [tBox, g3fun_m1_lo_202_box, vec6, SharedW0.qrToQ_toR] at hb
       norm_num at hb
       simp only [↓reduceIte]; linarith [two_h0_eq])
     (by unfold g3fun_m1_lo_202_box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
@@ -394,7 +394,7 @@ theorem sh_g3fun_md_202 (y1 y2 y6 : ℝ)
         norm_num)
       (fun y hy => by
         have hb := (hy 0).2
-        simp only [tBox, g3fun_m1_md_202_box, vec6, tQR_toQ_toR] at hb
+        simp only [tBox, g3fun_m1_md_202_box, vec6, SharedW0.qrToQ_toR] at hb
         norm_num at hb
         simp only [↓reduceIte]; linarith [two_h0_eq])
       (by unfold g3fun_m1_md_202_box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
@@ -417,7 +417,7 @@ theorem sh_g3fun_md_202 (y1 y2 y6 : ℝ)
         norm_num)
       (fun y hy => by
         have h := (hy 0).1
-        simp only [tBox, g3fun_m0_md_202_box, vec6, tQR_toQ_toR] at h
+        simp only [tBox, g3fun_m0_md_202_box, vec6, SharedW0.qrToQ_toR] at h
         norm_num at h
         simp only [Bool.false_eq_true, ↓reduceIte]
         linarith [two_h0_eq])
@@ -448,7 +448,7 @@ theorem sh_g3fun_hi_202 (y1 y2 y6 : ℝ)
       norm_num)
     (fun y hy => by
       have h := (hy 0).1
-      simp only [tBox, g3fun_m0_hi_202_box, vec6, tQR_toQ_toR] at h
+      simp only [tBox, g3fun_m0_hi_202_box, vec6, SharedW0.qrToQ_toR] at h
       norm_num at h
       simp only [Bool.false_eq_true, ↓reduceIte]
       linarith [two_h0_eq])
@@ -482,7 +482,7 @@ theorem sh_g3fun_md2008 (y1 y2 y6 : ℝ)
         norm_num)
       (fun y hy => by
         have hb := (hy 0).2
-        simp only [tBox, g3fun_m1_md2008_box, vec6, tQR_toQ_toR] at hb
+        simp only [tBox, g3fun_m1_md2008_box, vec6, SharedW0.qrToQ_toR] at hb
         norm_num at hb
         simp only [↓reduceIte]; linarith [two_h0_eq])
       (by unfold g3fun_m1_md2008_box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
@@ -505,7 +505,7 @@ theorem sh_g3fun_md2008 (y1 y2 y6 : ℝ)
         norm_num)
       (fun y hy => by
         have h := (hy 0).1
-        simp only [tBox, g3fun_m0_md2008_box, vec6, tQR_toQ_toR] at h
+        simp only [tBox, g3fun_m0_md2008_box, vec6, SharedW0.qrToQ_toR] at h
         norm_num at h
         simp only [Bool.false_eq_true, ↓reduceIte]
         linarith [two_h0_eq])
@@ -537,7 +537,7 @@ theorem sh_g3fun_ge202 (y1 y2 y6 : ℝ)
         norm_num)
       (fun y hy => by
         have hb := (hy 0).2
-        simp only [tBox, g3fun_m1_ge202_box, vec6, tQR_toQ_toR] at hb
+        simp only [tBox, g3fun_m1_ge202_box, vec6, SharedW0.qrToQ_toR] at hb
         norm_num at hb
         simp only [↓reduceIte]; linarith [two_h0_eq])
       (by unfold g3fun_m1_ge202_box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
@@ -560,7 +560,7 @@ theorem sh_g3fun_ge202 (y1 y2 y6 : ℝ)
         norm_num)
       (fun y hy => by
         have h := (hy 0).1
-        simp only [tBox, g3fun_m0_ge202_box, vec6, tQR_toQ_toR] at h
+        simp only [tBox, g3fun_m0_ge202_box, vec6, SharedW0.qrToQ_toR] at h
         norm_num at h
         simp only [Bool.false_eq_true, ↓reduceIte]
         linarith [two_h0_eq])
