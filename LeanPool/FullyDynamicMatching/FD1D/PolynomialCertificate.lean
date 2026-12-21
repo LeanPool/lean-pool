@@ -1101,33 +1101,53 @@ example :
       true := by
   checkStagedBellmanChart
 
+-- Transport the Boolean check after the chart has been reduced to explicit coefficients.
+private theorem allNonnegative3_of_eq {p q : Poly3} (h : p = q)
+    (hq : allNonnegative3 q = true) : allNonnegative3 p = true :=
+  h.symm ▸ hq
+
 -- Preserve the auxiliary lemma names of the public chart checks.
 private theorem chartPlus_normalized_check : allNonnegative3 chartPlus = true := by
-  checkBellmanChart
+  refine allNonnegative3_of_eq (q := ?coefficients) ?reduction ?checked
+  case reduction =>
+    conv_lhs => reduceBellmanPolynomial
+  case checked => rfl
 
 theorem chartPlus_check : allNonnegative3 chartPlus = true := by
   as_aux_lemma => exact chartPlus_normalized_check
 
 private theorem chartOne_normalized_check : allNonnegative3 chartOne = true := by
-  checkBellmanChart
+  refine allNonnegative3_of_eq (q := ?coefficients) ?reduction ?checked
+  case reduction =>
+    conv_lhs => reduceBellmanPolynomial
+  case checked => rfl
 
 theorem chartOne_check : allNonnegative3 chartOne = true := by
   as_aux_lemma => exact chartOne_normalized_check
 
 private theorem chartTwo_normalized_check : allNonnegative3 chartTwo = true := by
-  checkBellmanChart
+  refine allNonnegative3_of_eq (q := ?coefficients) ?reduction ?checked
+  case reduction =>
+    conv_lhs => reduceBellmanPolynomial
+  case checked => rfl
 
 theorem chartTwo_check : allNonnegative3 chartTwo = true := by
   as_aux_lemma => exact chartTwo_normalized_check
 
 private theorem chartThree_normalized_check : allNonnegative3 chartThree = true := by
-  checkBellmanChart
+  refine allNonnegative3_of_eq (q := ?coefficients) ?reduction ?checked
+  case reduction =>
+    conv_lhs => reduceBellmanPolynomial
+  case checked => rfl
 
 theorem chartThree_check : allNonnegative3 chartThree = true := by
   as_aux_lemma => exact chartThree_normalized_check
 
 private theorem chartEndpoint_normalized_check : allNonnegative3 chartEndpoint = true := by
-  checkBellmanChart
+  refine allNonnegative3_of_eq (q := ?coefficients) ?reduction ?checked
+  case reduction =>
+    conv_lhs => reduceBellmanPolynomial
+  case checked => rfl
 
 theorem chartEndpoint_check : allNonnegative3 chartEndpoint = true := by
   as_aux_lemma => exact chartEndpoint_normalized_check
