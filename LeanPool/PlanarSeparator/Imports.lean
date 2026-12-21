@@ -60,6 +60,7 @@ public import LeanPool.PlanarSeparator.WordRAM
 public import LeanPool.PlanarSeparator.WordRAM.Algebraic
 public import LeanPool.PlanarSeparator.WordRAM.AlgebraicSpec
 public import LeanPool.PlanarSeparator.WordRAM.Machine.Basic
+public import LeanPool.PlanarSeparator.WordRAM.Machine.IsWord
 public import LeanPool.PlanarSeparator.WordRAM.Machine.KernelRfl
 public import LeanPool.PlanarSeparator.WordRAM.Machine.Relocate
 public import LeanPool.PlanarSeparator.WordRAM.Machine.Structured
