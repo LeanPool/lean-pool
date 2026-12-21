@@ -110,7 +110,7 @@ theorem brownian_edge_coordinates (x y u v : ℝ) :
 /-- Uniform Brownian observation-time and threshold bounds on a bounded time
 window, using the direct rationalized lower bound for the threshold (DOV §2). -/
 theorem brownian_edge_threshold_uniform (T M h : ℝ) (hM : 0 ≤ M)
-    (hh : 0 ≤ h) (hsmall : 2*T*h ≤ 1 / 2) :
+    (hh : 0 ≤ h) (hsmall : 2 * T*h ≤ 1 / 2) :
     ∀ x u : ℝ, |x| ≤ T → -M ≤ u →
       1/2 ≤ 1 + 2*x*h ∧
       1/2 ≤ Real.sqrt (1 + 2*x*h) ∧ Real.sqrt (1 + 2*x*h) ≤ 2 ∧
@@ -219,7 +219,7 @@ theorem brownian_same_time_uniform_bound (T M : ℝ) (hM : 0 ≤ M) :
 comparable to the positive time separation, by `brownian_log_clock_bounds`
 (DOV §2). -/
 theorem brownian_edge_clock_uniform (T h x y : ℝ) (hh : 0 < h)
-    (hsmall : 2*T*h ≤ 1 / 2) (hx : |x| ≤ T) (hy : |y| ≤ T) (hxy : x ≤ y) :
+    (hsmall : 2 * T*h ≤ 1 / 2) (hx : |x| ≤ T) (hy : |y| ≤ T) (hxy : x ≤ y) :
     (y-x)/2 ≤ (Real.log (1+2*y*h) - Real.log (1+2*x*h))/(2*h) ∧
     (Real.log (1+2*y*h) - Real.log (1+2*x*h))/(2*h) ≤ 2*(y-x) := by
   -- Both times lie between one half and two.
@@ -248,7 +248,7 @@ theorem brownian_edge_clock_uniform (T h x y : ℝ) (hh : 0 < h)
 
 /-- Exponential transfer through `brownian_edge_threshold_uniform` (DOV §2). -/
 theorem brownian_edge_exp_bound (c δ M w W : ℝ) (hc : 0 < c) (hδ : 0 < δ)
-  (hw : w / 2-2*M ≤ W) :
+  (hw : w / 2 - 2*M ≤ W) :
     Real.exp (-c*W) + Real.exp (-((δ/2)/4)*W) ≤
       (Real.exp (2*c*M) + Real.exp (δ*M/4)) * (Real.exp (-(c/2)*w) + Real.exp (-(δ/16)*w)) := by
   -- Transfer each rate through the common affine lower bound.

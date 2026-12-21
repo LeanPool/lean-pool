@@ -78,7 +78,7 @@ theorem component_jammed_rigidity_window {n ℓ m k : ℕ} {δ b : ℝ}
     (hcard : m ≤ (PathLaws.LastPassage.AiryBridgeRepresentationLaw.componentRows a v).card)
     (hb : 0 ≤ b)
     (hconf : ∀ (q : Fin n) (r : Fin (ℓ + 1)),
-      |x.1 q r + (clock r)^2 +
+      |x.1 q r + (clock r) ^ 2 +
         (3 * Real.pi / 2) ^ ((2 : ℝ) / 3) * ((q.val + 1 : ℕ) : ℝ) ^ ((2 : ℝ) / 3)| ≤
         b * ((q.val + 1 : ℕ) : ℝ) ^ (-(1 : ℝ) / 3) * Real.log (k + 1)) :
     ∃ (s : ℕ) (hs : s + m ≤ n) (r : Fin (ℓ + 1)),
@@ -92,9 +92,9 @@ theorem component_jammed_rigidity_window {n ℓ m k : ℕ} {δ b : ℝ}
           b * i ^ (-(1 : ℝ) / 3) * Real.log (k + 1)
         let L := (3 * Real.pi / 2) ^ ((2 : ℝ) / 3) * m * i ^ (-(1 : ℝ) / 3) +
           2 * b * j ^ (-(1 : ℝ) / 3) * Real.log (k + 1)
-        x.1 ⟨s + q.val, by omega⟩ r + (clock r)^2 ∈ Set.Icc (-A) (-A + L)) ∧
+        x.1 ⟨s + q.val, by omega⟩ r + (clock r) ^ 2 ∈ Set.Icc (-A) (-A + L)) ∧
       m ≤ 2 * coordinateJammed
-        (fun q : Fin m => x.1 ⟨s + q.val, by omega⟩ r + (clock r)^2) δ := by
+        (fun q : Fin m => x.1 ⟨s + q.val, by omega⟩ r + (clock r) ^ 2) δ := by
   -- Select the actual consecutive component rows and one of the cell clocks.
   obtain ⟨s, hs, r, hr, hrows, hjam⟩ := component_has_jammed_block_exact a x v hm hcard
   refine ⟨s, hs, r, hr, hrows, ?_, ?_⟩
@@ -147,8 +147,8 @@ theorem component_jammed_rigidity_window {n ℓ m k : ℕ} {δ b : ℝ}
       dsimp [first, mid]
       omega
     change - (K * i ^ ((2 : ℝ) / 3) + b * i ^ (-(1 : ℝ) / 3) * Real.log (k + 1)) ≤
-      x.1 mid r + (clock r)^2 ∧
-      x.1 mid r + (clock r)^2 ≤
+      x.1 mid r + (clock r) ^ 2 ∧
+      x.1 mid r + (clock r) ^ 2 ≤
       -(K * i ^ ((2 : ℝ) / 3) + b * i ^ (-(1 : ℝ) / 3) * Real.log (k + 1)) +
         (K * m * i ^ (-(1 : ℝ) / 3) + 2 * b * j ^ (-(1 : ℝ) / 3) * Real.log (k + 1))
     dsimp [K, B] at hwidth herr
@@ -214,7 +214,7 @@ theorem component_event_subset_rigidity_windows {Ω : Type*} {ℓ m k : ℕ} {δ
     (centered : Ω → (r : Fin (ℓ + 1)) → AiryIntervalSource (clock r))
     (hread : ∀ ω (q : Fin k) r, (x ω).1 q r = physical ω q.val (clock r))
     (hcenter : ∀ ω r (j : ℕ),
-      (centered ω r).1 j (clock r) = physical ω j (clock r) + (clock r)^2)
+      (centered ω r).1 j (clock r) = physical ω j (clock r) + (clock r) ^ 2)
     (hm : 6 ≤ m) (hb : 0 ≤ b) :
     let κ : ℝ := (3 * Real.pi / 2) ^ ((2 : ℝ) / 3)
     let A (i : ℕ) := κ * (i : ℝ) ^ ((2 : ℝ) / 3) +
@@ -223,7 +223,7 @@ theorem component_event_subset_rigidity_windows {Ω : Type*} {ℓ m k : ℕ} {δ
       2 * b * (j : ℝ) ^ (-(1 : ℝ) / 3) * Real.log (k + 1)
     {ω | ∃ v : Vertex k ℓ, m ≤ (componentRows (a ω) v).card} ⊆
     {ω | ∀ (q : Fin k) (r : Fin (ℓ + 1)),
-      |(x ω).1 q r + (clock r)^2 + κ * ((q.val + 1 : ℕ) : ℝ) ^ ((2 : ℝ) / 3)| <
+      |(x ω).1 q r + (clock r) ^ 2 + κ * ((q.val + 1 : ℕ) : ℝ) ^ ((2 : ℝ) / 3)| <
         b * ((q.val + 1 : ℕ) : ℝ) ^ (-(1 : ℝ) / 3) * Real.log (k + 1)}ᶜ ∪
       ⋃ (q : {q : Fin k // m ≤ q.val + 1}) (r : Fin (ℓ + 1)),
         let i := q.1.val + 1
@@ -239,7 +239,7 @@ theorem component_event_subset_rigidity_windows {Ω : Type*} {ℓ m k : ℕ} {δ
   obtain ⟨v, hcard⟩ := hcomponent
   -- Keep the strict confinement event for the split and weaken only for localization.
   by_cases hconf : ∀ (q : Fin k) (r : Fin (ℓ + 1)),
-      |(x ω).1 q r + (clock r)^2 +
+      |(x ω).1 q r + (clock r) ^ 2 +
         (3 * Real.pi / 2) ^ ((2 : ℝ) / 3) * ((q.val + 1 : ℕ) : ℝ) ^ ((2 : ℝ) / 3)| <
         b * ((q.val + 1 : ℕ) : ℝ) ^ (-(1 : ℝ) / 3) * Real.log (k + 1)
   · apply Or.inr
@@ -257,7 +257,7 @@ theorem component_event_subset_rigidity_windows {Ω : Type*} {ℓ m k : ℕ} {δ
     -- Read the selected coordinates as labels of the full centered ensemble.
     have hheight (q : Fin m) :
         (centered ω r).1 (s + q.val) (clock r) =
-          (x ω).1 ⟨s + q.val, by omega⟩ r + (clock r)^2 := by
+          (x ω).1 ⟨s + q.val, by omega⟩ r + (clock r) ^ 2 := by
       rw [hcenter, hread]
     have hmem (q : Fin m) :
         (centered ω r).1 (s + q.val) (clock r) ∈ Icc (-A i) (-A i + L i j) := by

@@ -43,22 +43,22 @@ theorem complementary_finite_kernel_eq_series
   rw [hermiteExtendedFiniteKernel_eq_neg_tail n (clock n*h) _ _ (mul_pos hcpos hh)]
   -- The rank exponential cancels the degree-n part of each Mehler term.
   rw [← tsum_neg, ← Summable.tsum_mul_left]
-  apply tsum_congr
-  intro j
-  have he : Real.exp (clock n * ((n : ℝ)*h)) *
-      Real.exp (-((j+n : ℕ) : ℝ) * (clock n*h)) =
-      Real.exp (-clock n * ((j : ℝ)*h)) := by
-    have hg := hermite_clock_gauge n (j+n) 0 (clock n*h)
-    simp only [sub_zero, zero_sub, Nat.cast_add] at hg
-    rw [show clock n * ((n : ℝ)*h) = (n : ℝ) * (clock n*h) by ring]
-    rw [show ((j+n : ℕ) : ℝ) = (j : ℝ) + (n : ℝ) by push_cast; ring, hg]
-    congr 1
+  · apply tsum_congr
+    intro j
+    have he : Real.exp (clock n * ((n : ℝ)*h)) *
+        Real.exp (-((j+n : ℕ) : ℝ) * (clock n*h)) =
+        Real.exp (-clock n * ((j : ℝ)*h)) := by
+      have hg := hermite_clock_gauge n (j+n) 0 (clock n*h)
+      simp only [sub_zero, zero_sub, Nat.cast_add] at hg
+      rw [show clock n * ((n : ℝ)*h) = (n : ℝ) * (clock n*h) by ring]
+      rw [show ((j+n : ℕ) : ℝ) = (j : ℝ) + (n : ℝ) by push_cast; ring, hg]
+      congr 1
+      ring
+    rw [Nat.add_comm j n] at he
+    dsimp only [h] at he
+    rw [← he]
+    rw [Nat.add_comm j n]
     ring
-  rw [Nat.add_comm j n] at he
-  dsimp only [h] at he
-  rw [← he]
-  rw [Nat.add_comm j n]
-  ring
   · exact ((summable_nat_add_iff n).mpr
       (hasSum_hermiteMode_mehler (clock n*h) _ _ (mul_pos hcpos hh)).2.summable).neg
 

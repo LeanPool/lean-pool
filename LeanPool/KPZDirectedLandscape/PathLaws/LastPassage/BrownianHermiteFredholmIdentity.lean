@@ -367,8 +367,9 @@ theorem brownianChamberEntranceHistoryLaw_compact_hermite_signed_overlap_limit (
         rw [abs_mul]
         calc
           _ ≤ (J ^ (k - x.1.val) * W x.2) * ((J ^ y.1.val * D m) * W y.2) :=
-            mul_le_mul ha (by simpa only [hJfalse] using (hbprop false m y.1.val (by omega)).1 n y.2
-              hy) (abs_nonneg _)
+            mul_le_mul ha (by
+              simpa only [hJfalse] using (hbprop false m y.1.val (by omega)).1 n y.2 hy)
+              (abs_nonneg _)
               (mul_nonneg (pow_nonneg hJ _) (hWp _).le)
           _ = _ := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_right

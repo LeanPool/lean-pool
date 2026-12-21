@@ -112,6 +112,60 @@ namespace PathLaws.StationaryOCY.BF
 
 open Filter CornerGaussian Gamma
 
+private theorem corner_gamma_empty_of_one {β : PositiveReal} {n : ℕ+}
+    (P : Measure (Model β n.val)) [IsProbabilityMeasure P]
+    (x : DownRightPath n) {p q : ℕ} (k : Fin p → Fin (n.val + 1))
+    (s t : (r : Fin p) → horizontalInterval x (k r)) (ℓ : Fin q → Fin n.val)
+    (a : Fin 1 → ℝ) (f : FullCornerTest p q 0)
+    (hone : ∀ (b : Fin 2 → ℝ), StrictMono b → b 0 = x.val 0 → ∀ F : FullCornerTest p q 1,
+      Integrable (fun M => G M (x.val 0) 0 * verticalPartial F (C M x k s t ℓ b) +
+        (β.val⁻¹ - G M (x.val 0) 0 / β.val ^ 2) * F.val (C M x k s t ℓ b)) P ∧
+      (∫ M, G M (x.val 0) 0 * verticalPartial F (C M x k s t ℓ b) +
+        (β.val⁻¹ - G M (x.val 0) 0 / β.val ^ 2) * F.val (C M x k s t ℓ b) ∂P) = 0) :
+    Integrable (fun M => G M (x.val 0) 0 * verticalPartial f (C M x k s t ℓ a) +
+      (β.val⁻¹ - G M (x.val 0) 0 / β.val ^ 2) * f.val (C M x k s t ℓ a)) P ∧
+    (∫ M, G M (x.val 0) 0 * verticalPartial f (C M x k s t ℓ a) +
+      (β.val⁻¹ - G M (x.val 0) 0 / β.val ^ 2) * f.val (C M x k s t ℓ a) ∂P) = 0 := by
+  -- Introduce one horizontal increment and remove its compact cutoff.
+  obtain ⟨χ, hχ, hsχ, _, hbχ, hχone⟩ := exists_compact_c1_cutoff
+    (isCompact_closedBall (0 : ℝ) 1) isOpen_univ (subset_univ _)
+  let χn := fun n : ℕ => fun z : ℝ => χ ((1 / ((n : ℝ) + 1)) * z)
+  have hχn n : ContDiff ℝ 1 (χn n) := hχ.comp (contDiff_const.mul contDiff_id)
+  have hsχn n : HasCompactSupport (χn n) := hsχ.comp_homeomorph
+    (Homeomorph.mulLeft₀ (1 / ((n : ℝ) + 1)) (by positivity))
+  let fn := fun n => liftEmpty f (χn n) (hχn n) (hsχn n)
+  let b : Fin 2 → ℝ := ![x.val 0, x.val 0 + 1]
+  have hb : StrictMono b := Fin.strictMono_iff_lt_succ.mpr (fun i => by fin_cases i; simp [b])
+  have hn n := hone b hb rfl (fn n)
+  let g := fun M : Model β n.val => G M (x.val 0) 0 * verticalPartial f (C M x k s t ℓ a) +
+    (β.val⁻¹ - G M (x.val 0) 0 / β.val ^ 2) * f.val (C M x k s t ℓ a)
+  have hi : Integrable g P := integrable_corner_gamma P x k s t ℓ a f
+  have he N (M : Model β n.val) :
+      G M (x.val 0) 0 * verticalPartial (fn N) (C M x k s t ℓ b) +
+      (β.val⁻¹ - G M (x.val 0) 0 / β.val ^ 2) * (fn N).val (C M x k s t ℓ b) =
+      g M * χn N (X M b 0) := by
+    rw [liftEmpty_vertical]
+    have hzero : X M a = 0 := Subsingleton.elim _ _
+    simp only [fn, liftEmpty, C, hzero, g]
+    ring
+  have hlim M : Tendsto (fun n => g M * χn n (X M b 0)) atTop (𝓝 (g M)) := by
+    have ht := (tendsto_one_div_add_atTop_nhds_zero_nat : Tendsto
+      (fun n : ℕ => 1 / ((n : ℝ) + 1)) atTop (𝓝 0))
+    have hz := hχ.continuous.continuousAt.tendsto.comp (ht.mul_const (X M b 0))
+    have hzero : χ 0 = 1 := hχone 0 (by simp)
+    simpa only [χn, Function.comp_def, zero_mul, hzero, mul_one] using hz.const_mul (g M)
+  have ht := tendsto_integral_filter_of_dominated_convergence (fun M => ‖g M‖)
+    (Eventually.of_forall fun n => ((hn n).1.congr (Eventually.of_forall (he
+      n))).aestronglyMeasurable)
+    (Eventually.of_forall fun n => Eventually.of_forall fun M => by
+      rw [norm_mul, Real.norm_eq_abs (χn n _), abs_of_nonneg (hbχ _).1]
+      exact (mul_le_mul_of_nonneg_left (hbχ _).2 (norm_nonneg _)).trans_eq (mul_one _))
+    hi.norm (Eventually.of_forall hlim)
+  have hz n : (∫ M, g M * χn n (X M b 0) ∂P) = 0 :=
+    (integral_congr_ae (Eventually.of_forall (he n))).symm.trans (hn n).2
+  exact ⟨hi, tendsto_nhds_unique ht (tendsto_const_nhds.congr'
+    (Eventually.of_forall fun n => (hz n).symm))⟩
+
 /-- The full corner Gamma identity follows by adding the diagonal and noise
 contractions before removing mollification; Z, `eq:corner-diagonal-identity`
 through `eq:first-jump-derivative`, and the empty-mesh cutoff in
@@ -379,45 +433,7 @@ theorem corner_gamma_stein_of_deps
     exact ⟨hiP, hemap.trans heν⟩
   cases m with
   | succ r => exact hpos a ha ha0 f
-  | zero =>
-    -- Introduce one horizontal increment and remove its compact cutoff.
-    obtain ⟨χ, hχ, hsχ, _, hbχ, hχone⟩ := exists_compact_c1_cutoff
-      (isCompact_closedBall (0 : ℝ) 1) isOpen_univ (subset_univ _)
-    let χn := fun n : ℕ => fun z : ℝ => χ ((1 / ((n : ℝ) + 1)) * z)
-    have hχn n : ContDiff ℝ 1 (χn n) := hχ.comp (contDiff_const.mul contDiff_id)
-    have hsχn n : HasCompactSupport (χn n) := hsχ.comp_homeomorph
-      (Homeomorph.mulLeft₀ (1 / ((n : ℝ) + 1)) (by positivity))
-    let fn := fun n => liftEmpty f (χn n) (hχn n) (hsχn n)
-    let b : Fin 2 → ℝ := ![x.val 0, x.val 0 + 1]
-    have hb : StrictMono b := Fin.strictMono_iff_lt_succ.mpr (fun i => by fin_cases i; simp [b])
-    have hn n := hpos b hb rfl (fn n)
-    let g := fun M : Model β n.val => G M (x.val 0) 0 * verticalPartial f (C M x k s t ℓ a) +
-      (β.val⁻¹ - G M (x.val 0) 0 / β.val ^ 2) * f.val (C M x k s t ℓ a)
-    have hi : Integrable g P := integrable_corner_gamma P x k s t ℓ a f
-    have he N (M : Model β n.val) :
-        G M (x.val 0) 0 * verticalPartial (fn N) (C M x k s t ℓ b) +
-        (β.val⁻¹ - G M (x.val 0) 0 / β.val ^ 2) * (fn N).val (C M x k s t ℓ b) =
-        g M * χn N (X M b 0) := by
-      rw [liftEmpty_vertical]
-      have hzero : X M a = 0 := Subsingleton.elim _ _
-      simp only [fn, liftEmpty, C, hzero, g]
-      ring
-    have hlim M : Tendsto (fun n => g M * χn n (X M b 0)) atTop (𝓝 (g M)) := by
-      have ht := (tendsto_one_div_add_atTop_nhds_zero_nat : Tendsto
-        (fun n : ℕ => 1 / ((n : ℝ) + 1)) atTop (𝓝 0))
-      have hz := hχ.continuous.continuousAt.tendsto.comp (ht.mul_const (X M b 0))
-      have hzero : χ 0 = 1 := hχone 0 (by simp)
-      simpa only [χn, Function.comp_def, zero_mul, hzero, mul_one] using hz.const_mul (g M)
-    have ht := tendsto_integral_filter_of_dominated_convergence (fun M => ‖g M‖)
-      (Eventually.of_forall fun n => ((hn n).1.congr (Eventually.of_forall (he
-        n))).aestronglyMeasurable)
-      (Eventually.of_forall fun n => Eventually.of_forall fun M => by
-        rw [norm_mul, Real.norm_eq_abs (χn n _), abs_of_nonneg (hbχ _).1]
-        exact (mul_le_mul_of_nonneg_left (hbχ _).2 (norm_nonneg _)).trans_eq (mul_one _))
-      hi.norm (Eventually.of_forall hlim)
-    have hz n : (∫ M, g M * χn n (X M b 0) ∂P) = 0 :=
-      (integral_congr_ae (Eventually.of_forall (he n))).symm.trans (hn n).2
-    exact ⟨hi, tendsto_nhds_unique ht (tendsto_const_nhds.congr'
-      (Eventually.of_forall fun n => (hz n).symm))⟩
+  | zero => exact corner_gamma_empty_of_one P x k s t ℓ a f (fun b hb hb0 F =>
+      hpos b hb hb0 F)
 
 end PathLaws.StationaryOCY.BF

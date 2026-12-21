@@ -47,7 +47,7 @@ theorem chamberBlockRestrictedBridge_apply {N : ℕ} (I : Finset (Fin (N + 1)))
     (W : ProbabilityMeasure C(ℝ≥0, ℝ)) {T a b : ℝ≥0} (hab : a < b) (hbt : b ≤ T)
     (o : InteriorBlockObservation I T a b) :
     chamberBlockRestrictedBridge I W hab hbt o =
-      (Measure.pi fun i =>
+      (Measure.pi fun i : {i : Fin (N + 1) // i ∈ I} =>
         (brownianBridgeLaw (show (a : ℝ) < b from hab) (interiorBlockEndpoints hab hbt o i).1
           (interiorBlockEndpoints hab hbt o i).2 W : Measure (InteriorBlockWindow a b))).restrict
             {z | chamberBlockInteriorOrder hbt o z} := by
@@ -60,9 +60,17 @@ theorem chamberBlockRestrictedBridge_apply {N : ℕ} (I : Finset (Fin (N + 1)))
     exact measurable_const.indicator hE
   have hsection : MeasurableSet {z | chamberBlockInteriorOrder hbt o z} :=
     hE.preimage (measurable_const.prodMk measurable_id)
-  unfold chamberBlockRestrictedBridge
-  rw [Kernel.withDensity_apply _ hd, Kernel.comap_apply, blockBridgeKernel_apply]
-  exact withDensity_indicator_one hsection
+  let κ₀ := blockBridgeKernel (J := {i : Fin (N + 1) // i ∈ I})
+    (show (a : ℝ) < b from hab) W
+  let κ := κ₀.comap (interiorBlockEndpoints hab hbt) (measurable_endpoints hab hbt)
+  change κ.withDensity (chamberBlockOrderIndicator hbt) o = _
+  calc
+    _ = (κ o).withDensity (chamberBlockOrderIndicator hbt o) :=
+      Kernel.withDensity_apply κ hd o
+    _ = (κ o).restrict {z | chamberBlockInteriorOrder hbt o z} :=
+      withDensity_indicator_one hsection
+    _ = _ := congrArg (fun μ => μ.restrict {z | chamberBlockInteriorOrder hbt o z})
+      (blockBridgeKernel_apply (show (a : ℝ) < b from hab) W (interiorBlockEndpoints hab hbt o))
 
 /-- Normalize a bounded kernel weight on positive-mass fibers. Use the original
 Markov kernel on zero-mass fibers, which do not occur under the weighted exterior marginal.
