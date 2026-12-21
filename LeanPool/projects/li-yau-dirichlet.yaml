@@ -1,0 +1,62 @@
+slug: li-yau-dirichlet
+title: Li–Yau inequalities on Dirichlet spaces
+summary: Formalizes Li–Yau inequalities for heat kernels of strongly local symmetric
+  Dirichlet forms. The kernel inequality gives conservation, volume growth, Gaussian
+  bounds, Poincaré inequalities, and gradient estimates. Local criteria are uniform
+  across families of spaces. The Lie-group application gives time-uniform gradient
+  estimates on connected groups of polynomial growth and bounds depending only on
+  homogeneous dimension for Carnot groups.
+branch: analysis of PDEs
+entry_module: LeanPool.LiYau
+authors:
+- Fabrice Baudoin
+source:
+  title: Li–Yau inequalities on Dirichlet spaces
+  doi: 10.5281/zenodo.25274134
+  arxiv: '2612.09973'
+  url: https://github.com/fbaudoin/li-yau-lean/tree/e780995c60101e9290ed83f9fd6253e7fdc8e753
+  github_repo: fbaudoin/li-yau-lean
+  commit: e780995c60101e9290ed83f9fd6253e7fdc8e753
+  announcement_url: https://github.com/fbaudoin/li-yau-lean/releases/tag/v1.0.0
+  announcement_date: '2026-12-15T17:35:19Z'
+status: verified
+license: Apache-2.0
+provenance: AI
+provenance_evidence: Fabrice Baudoin supervised the Lean formalization produced by
+  Fable 5.2 and Astra 6.3. The resolvent and normal-contraction adapter uses Yuka
+  Ota's Apache-2.0 DirichletForms at 1af15f2b531d92aedd656300658bf097bbc2c473.
+main_declarations:
+- LiYau.Main.A_gaussian
+- LiYau.Main.B_semigroup_with_domain
+- LiYau.Main.C
+- LiYau.Main.D
+- LiYau.Main.CD_family
+- LiYau.Main.E
+- LiYau.Main.E_carnot
+main_results:
+- declaration: LiYau.Main.A_gaussian
+  informal: Derives two-sided Gaussian bounds for the heat kernel.
+- declaration: LiYau.Main.B_semigroup_with_domain
+  informal: Gives a gradient bound and local domain membership of the heat average.
+- declaration: LiYau.Main.C
+  informal: Characterizes the kernel inequality by elliptic, smoothing, and gradient
+    conditions.
+- declaration: LiYau.Main.D
+  informal: Characterizes the kernel inequality by local Harnack, gradient, and Li–Yau
+    criteria.
+- declaration: LiYau.Main.CD_family
+  informal: Gives constants uniform across spaces and scales.
+- declaration: LiYau.Main.E
+  informal: Gives a time-uniform gradient estimate on connected Lie groups of polynomial
+    growth.
+- declaration: LiYau.Main.E_carnot
+  informal: Bounds Carnot-group gradient costs in terms of homogeneous dimension.
+tags:
+- Dirichlet forms
+- heat kernels
+- Li–Yau inequalities
+- Lie groups
+msc:
+- 35K08
+- 31C25
+- 58J35
