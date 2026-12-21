@@ -112,7 +112,7 @@ theorem feynmanKac_congr {ι : Type*} [Fintype ι]
 namespace FeynmanKacRegularityInternal
 
 /-- Brownian vector evaluation is jointly continuous in time and path; [BI-4.5]. -/
-theorem continuous_vector_eval {ι : Type*} [Fintype ι] :
+theorem continuous_vector_eval {ι : Type*} :
     Continuous (fun p : ℝ≥0 × (ι → C(ℝ≥0, ℝ)) => brownianVectorEval p.1 p.2) := by
   exact continuous_brownianVectorEval
 

@@ -515,7 +515,7 @@ theorem brownianChamberDoobPathLaw_prefix_suffix_lintegral {n : ℕ} (s q : ℝ�
     intro X
     by_cases h : StrictMono (brownianChamberEndpoint s X)
     · simp only [K, h, dite_true]
-    · simp only [K, h, dite_false, Measure.coe_zero, Pi.zero_apply]
+    · simp only [K, h, dite_false, FunLike.coe_zero, Pi.zero_apply]
   -- Integrate the test against the identified suffix measure.
   rw [← lintegral_map hf hs, hmap, Measure.lintegral_bind hK.aemeasurable hf.aemeasurable]
   apply lintegral_congr

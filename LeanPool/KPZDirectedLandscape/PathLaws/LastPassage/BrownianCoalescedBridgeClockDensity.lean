@@ -225,7 +225,7 @@ private theorem bridge_variance_pair_factors {n : ℕ} {T u : ℝ} (hT : 0 < T)
     _ = _ := hscale
     _ = _ := coalesced_bridge_clock_pair_factors hT hu huT z
 
- /-- The scaled Doob entrance density is the product of the literal limiting
+/-- The scaled Doob entrance density is the product of the literal limiting
 determinant factors divided by their normalization in `coalescing_bridge_interior_limit`. -/
 theorem coalesced_bridge_clock_entrance_density {n : ℕ} {T u : ℝ} (hT : 0 < T)
     (hu : 0 < u) (huT : u < T) (z : Fin n → ℝ) :
@@ -260,7 +260,7 @@ theorem coalesced_bridge_clock_entrance_density {n : ℕ} {T u : ℝ} (hT : 0 < 
           (z j-z i) / ((u * (T-u) / T) * ((j : ℝ)-(i : ℝ))))) := by ring
     _ = _ := by rw [hg, hp]; simp only [div_eq_mul_inv, mul_inv_rev]; ring
 
- /-- The endpoint factor in `gaussian_doob_bridge_motion_density` differs from
+/-- The endpoint factor in `gaussian_doob_bridge_motion_density` differs from
 the limiting determinant factor of `coalescing_bridge_interior_limit` by a
 constant depending only on the rank and terminal time. -/
 theorem coalesced_bridge_endpoint_factor {n : ℕ} {T t : ℝ} (hT : 0 < T)
@@ -305,7 +305,7 @@ theorem coalesced_bridge_endpoint_factor {n : ℕ} {T t : ℝ} (hT : 0 < T)
   simp_rw [hsym]
   ring
 
- /-- The DOV §2 transformed Doob transition is the killed determinant times
+/-- The DOV §2 transformed Doob transition is the killed determinant times
 the ratio of the literal limiting endpoint factors, by
 `gaussian_doob_bridge_motion_density` and `coalesced_bridge_endpoint_factor`. -/
 theorem coalesced_bridge_clock_transition_density {n : ℕ} {T u v : ℝ} (hT : 0 < T)
@@ -335,11 +335,11 @@ theorem coalesced_bridge_clock_transition_density {n : ℕ} {T u v : ℝ} (hT : 
   rw [PathLaws.gaussian_doob_bridge_motion_density hT hu huv hv x y hx, hxA, hyA]
   rw [mul_div_mul_right _ _ hC]
 
- /-- Finite endpoint ratios telescope, including an empty transition product,
+/-- Finite endpoint ratios telescope, including an empty transition product,
 as required by the density factorization in `gaussian_doob_bridge_motion_density`. -/
 theorem coalesced_bridge_endpoint_ratios_telescope (k : ℕ) (w d : ℕ → ℝ)
     (hw : ∀ i ≤ k, w i ≠ 0) :
-    w 0 * (∏ i ∈ Finset.range k, (d i * (w (i+1) / w i))) =
+    w 0 * (∏ i ∈ Finset.range k, (d i * (w (i + 1) / w i))) =
       (∏ i ∈ Finset.range k, d i) * w k := by
   -- Cancel one positive-time endpoint weight at each successive transition.
   induction k with
@@ -349,20 +349,20 @@ theorem coalesced_bridge_endpoint_ratios_telescope (k : ℕ) (w d : ℕ → ℝ)
     have hprev := ih (fun i hi => hw i (Nat.le_trans hi (Nat.le_succ k)))
     have hk := hw k (Nat.le_succ k)
     calc
-      _ = (w 0 * (∏ i ∈ Finset.range k, d i * (w (i+1) / w i))) *
+      _ = (w 0 * (∏ i ∈ Finset.range k, d i * (w (i + 1) / w i))) *
           (d k * (w (k+1) / w k)) := by ring
       _ = ((∏ i ∈ Finset.range k, d i) * w k) *
           (d k * (w (k+1) / w k)) := by rw [hprev]
       _ = _ := by field_simp
 
- /-- At any nonempty ordered list of interior times, the scaled entrance and
+/-- At any nonempty ordered list of interior times, the scaled entrance and
 Doob transition densities telescope to the finite-density identity derived from the DOV §2 clock,
 using `coalesced_bridge_clock_entrance_density` and
 `coalesced_bridge_clock_transition_density`. -/
 theorem coalesced_bridge_clock_finite_density {n : ℕ} (k : ℕ) {T : ℝ} (hT : 0 < T)
     (t : ℕ → ℝ) (z : ℕ → Fin n → ℝ)
     (ht : ∀ i ≤ k, 0 < t i ∧ t i < T)
-    (hord : ∀ i < k, t i < t (i+1))
+    (hord : ∀ i < k, t i < t (i + 1))
     (hz : ∀ i ≤ k, StrictMono (z i)) :
     let A : ℝ → (Fin n → ℝ) → ℝ := fun s x =>
       (∏ j : Fin n, gaussianPDFReal 0 s.toNNReal (x j)) *

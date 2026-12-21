@@ -112,7 +112,7 @@ theorem exists_seq_error_tendsto {Ω : Type*} [MeasurableSpace Ω]
     apply lintegral_mono
     intro ω
     change ‖(e a ω).toReal‖ₑ ≤ _
-    rw [Real.enorm_eq_ofReal ENNReal.toReal_nonneg]
+    rw [Real.eNorm_eq_ofReal ENNReal.toReal_nonneg]
     exact ENNReal.ofReal_toReal_le
   obtain ⟨ns, hns, hconv⟩ := ht.exists_seq_tendsto_ae
   refine ⟨ns, hns, ?_⟩
@@ -226,7 +226,7 @@ theorem horizontal_error_le {n : ℕ+} (x : DownRightPath n)
   have hsub (a b c d : ℝ) : edist (a - b) (c - d) ≤ edist a c + edist b d := by
     simp only [eDist_eq_eNorm_sub]
     rw [show a - b - (c - d) = (a - c) - (b - d) by ring]
-    exact enorm_sub_le
+    exact eNorm_sub_le
   unfold horizontalAlong
   split_ifs with hk htop
   · subst k
@@ -256,7 +256,7 @@ theorem ae_transfer_subtype {E : Type*} [MeasurableSpace E] (s t : Set E)
     (hq : ∀ᵐ z ∂ν, q (T z)) : ∀ᵐ z ∂P, q z := by
   let μ := P.map (Subtype.val : t → E)
   have hsn : NullMeasurableSet s μ := nullMeasurableSet_univ.congr
-    (by filter_upwards [hs] with z hz; exact propext (iff_of_true trivial hz))
+    (by filter_upwards [hs] with z hz; exact iff_of_true (mem_univ z) hz)
   have hc : ν = μ.comap (Subtype.val : s → E) := by
     ext A hA
     obtain ⟨B, hB, rfl⟩ := hA
@@ -270,13 +270,13 @@ theorem ae_transfer_subtype {E : Type*} [MeasurableSpace E] (s t : Set E)
   have hg : {z : s | q (T z)} =ᵐ[μ.comap (Subtype.val : s → E)] univ := by
     rw [← hc]
     filter_upwards [hq] with z hz
-    exact propext (iff_of_true hz trivial)
+    exact iff_of_true hz (mem_univ z)
   have himg := Measure.ae_eq_image_of_ae_eq_comap (Subtype.val : s → E) μ
     Subtype.val_injective
     (fun _ => Measure.MeasurableSet.nullMeasurableSet_subtype_coe hsn) hg
   have hraw : ∀ᵐ z ∂μ, z ∈ (Subtype.val : s → E) '' {z : s | q (T z)} := by
     filter_upwards [himg, hs] with z hz hzs
-    exact (Iff.of_eq hz).mpr ⟨⟨z, hzs⟩, mem_univ _, rfl⟩
+    exact hz.mpr ⟨⟨z, hzs⟩, mem_univ _, rfl⟩
   filter_upwards [ae_of_ae_map measurable_subtype_coe.aemeasurable hraw] with z hz
   obtain ⟨w, hw, heq⟩ := hz
   have hval : T w = z := Subtype.ext ((hT w).trans heq)

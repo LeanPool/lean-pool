@@ -52,7 +52,7 @@ theorem hermite_generating_iteratedDeriv (n : ℕ) (x z : ℂ) :
       convert (((hasDerivAt_const z x).mul (hasDerivAt_id z)).sub
         (((hasDerivAt_id z).pow 2).div_const 2)).cexp using 1
       all_goals simp only [Pi.sub_apply, Pi.mul_apply, Pi.pow_apply, id_eq]
-      all_goals ring
+      ring
     change deriv ((fun t : ℂ => aeval (x - t) (hermite n)) * (fun t => Complex.exp (x * t - t ^ 2 /
       2))) z = _
     rw [(hp.mul he).deriv, hermite_succ, map_sub, map_mul, aeval_X]
@@ -379,7 +379,7 @@ theorem hermiteMode_scaled_circle (n : ℕ) (x r h c : ℝ) (hr : 0 < r) (hh : 0
 /-- Evaluate the scaled Hermite prefactor using
 `Stirling.log_stirlingSeq_formula` and the unit-variance Gaussian density. -/
 theorem hermiteCircle_stirling_prefactor (n : ℕ) (b h u : ℝ) (hn : 0 < n)
-    (hh : 0 < h) (hh₁ : h < 1) (hlog : Real.log h = -(1/3) * Real.log (n : ℝ)) :
+    (hh : 0 < h) (hh₁ : h < 1) (hlog : Real.log h = -(1 / 3) * Real.log (n : ℝ)) :
     let a := Real.sqrt (n : ℝ)
     let x := 2*a+b*u
     let r := a*(1-h)

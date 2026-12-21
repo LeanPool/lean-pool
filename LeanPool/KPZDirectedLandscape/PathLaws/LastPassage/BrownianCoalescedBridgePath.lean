@@ -377,7 +377,6 @@ theorem exists_brownianCoalescedBridgePathLaw (n : ℕ) {T : ℝ} (hT : 0 < T) :
   obtain ⟨E, hEm, hEt, hEe⟩ := exists_measurable_bridgeInversePath hT S
     (fun X hX => (hS X hX).2.2)
   -- Zero start transfers through the inverse clock at zero.
-
   have hEzero (X : S) (i : Fin n) : E X i ⟨0, le_rfl, hT.le⟩ = 0 := by
     have hz := hEe X i ⟨0, le_rfl, hT.le⟩ hT
     have hc : bridgeInverseTime ⟨⟨0, le_rfl, hT.le⟩, hT⟩ = 0 := by
@@ -387,7 +386,6 @@ theorem exists_brownianCoalescedBridgePathLaw (n : ℕ) {T : ℝ} (hT : 0 < T) :
     rw [hc, (hS X.1 X.2).1 i, mul_zero] at hz
     exact hz
   -- Positive-time ordering transfers through the forward clock.
-
   have hEorder (X : S) : ∀ i j, i < j → ∀ s : Set.Icc (0 : ℝ) T,
       0 < (s : ℝ) → (s : ℝ) < T → E X i s < E X j s := by
     apply (bridgeToMotion_family_order_iff hT (E X)).2

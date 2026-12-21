@@ -455,8 +455,8 @@ theorem tendsto_spaced_doob_test {n : ℕ} (s : ℝ≥0) (hs : 0 < s)
       _ ≤ ∫ X, ‖f X - F X‖ ∂μ := norm_integral_le_integral_norm _
       _ ≤ ∫ X, (L : ℝ) * dist X (brownianChamberPathFreeze a q X) ∂μ :=
         integral_mono ((hi.sub hF).norm) (hd.const_mul L)
-          (fun X => by simpa only [dist_eq_norm, F] using hf.dist_le_mul X
-            (brownianChamberPathFreeze a q X))
+          (fun X => by
+            simpa only [dist_eq_norm, F] using hf.dist_le_mul X (brownianChamberPathFreeze a q X))
       _ ≤ (L : ℝ) * (2 * C) * Real.sqrt (a : ℝ) := by
         rw [integral_const_mul, mul_assoc]
         exact mul_le_mul_of_nonneg_left hdmean L.2

@@ -362,7 +362,7 @@ theorem compact_uniform_mollification {n : ℕ} (B : Environment n)
   · intro ε t
     constructor
     · have hc : Continuous (fun r : ℝ => φ r * (B i (t.val - ε.val * r) - B i (-(ε.val * r)))) := by
-      fun_prop
+        fun_prop
       exact hc.integrable_of_hasCompactSupport hφ.2.2.1.mul_right
     · exact ContinuousMap.integral_apply (hi ε) t
   · apply continuousOn_univ.mp
