@@ -81,7 +81,7 @@ theorem map_centerPrefix_scaled_segment (v s : ℝ≥0) (x : ℝ) :
   apply Measure.map_congr
   filter_upwards [hz] with w hw
   ext u
-  simp [centerPrefix, brownianSegment]
+  simp only [Function.comp_apply]
   exact hw
 
 
@@ -125,8 +125,7 @@ theorem gibbs_bridge_centered_prefix_ac {n : ℕ} (v T s : ℝ≥0)
   · change ((P A)⁻¹ • P.restrict A) A = 1
     rw [smul_apply, Measure.restrict_apply hA, Set.inter_self, smul_eq_mul]
     exact ENNReal.inv_mul_cancel hpos.ne' (measure_ne_top P A)
-  ·
-    -- Restriction and normalization preserve absolute continuity under the bridge law.
+  · -- Restriction and normalization preserve absolute continuity under the bridge law.
     have hrestrict : (P A)⁻¹ • P.restrict A ≪ P :=
       (Measure.restrict_le_self.absolutelyContinuous).smul_left _
     have hpref : P.map F ≪ Q := by

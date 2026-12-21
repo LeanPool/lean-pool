@@ -187,7 +187,7 @@ theorem pi_brownianLaw_lemma43_le {v : ℝ≥0} (hv : 0 < v) (a : Fin 3 → ℝ)
       ∀ x ∈ Icc (0 : ℝ) 1, f 2 x - f 1 x < ε} ⊆ J ⁻¹' (e ⁻¹' (A2 ×ˢ A3)) := by
     rintro f ⟨h1, h2⟩
     refine ⟨?_, ?_⟩
-    · show ∀ t : ℝ≥0, t ≤ 1 → StrictMono (fun i : Fin 2 =>
+    · change ∀ t : ℝ≥0, t ≤ 1 → StrictMono (fun i : Fin 2 =>
         ε / s * ((i : ℕ) : ℝ) + lemma43Row v a (Sum.inl i) f t +
           ![-(a 0) / s, a 1 / s] i * (t : ℝ))
       intro t ht
@@ -201,7 +201,7 @@ theorem pi_brownianLaw_lemma43_le {v : ℝ≥0} (hv : 0 < v) (a : Fin 3 → ℝ)
         Matrix.cons_val_one, Fin.val_zero, Fin.val_one, Nat.cast_zero, Nat.cast_one,
         div_eq_mul_inv, ← hs_def]
       linarith
-    · show ∀ t : ℝ≥0, t ≤ 1 → StrictMono (fun i : Fin 3 =>
+    · change ∀ t : ℝ≥0, t ≤ 1 → StrictMono (fun i : Fin 3 =>
         ε / s * ((i : ℕ) : ℝ) + lemma43Row v a (Sum.inr i) f t +
           ![a 2 / s, a 1 / s, -(a 0) / s] i * (t : ℝ))
       intro t ht

@@ -138,12 +138,15 @@ noncomputable def brownianPotentialProjection {ι : Type*} [Fintype ι] : Euclid
 identification in [BI-4.5]. -/
 theorem brownianPotentialProjection_apply {ι : Type*} [Fintype ι] (z : EuclideanSpace ℝ (Option ι))
   (i : ι) : brownianPotentialProjection z i = z (some i) := rfl
+private theorem contDiff_exp_eval {ι : Type*} [Fintype ι] (i : ι) :
+    ContDiff ℝ 2 (fun z : EuclideanSpace ℝ ι => Real.exp (z i)) :=
+  Real.contDiff_exp.comp (PiLp.proj 2 (fun _ : ι => ℝ) i).contDiff
+
 /-- Multiply a smooth time-dependent test by the exponential of an extra finite-variation
 coordinate. This is the density test of [BI-4.5]. -/
 noncomputable def C12Function.withPotentialCoordinate {ι : Type*} [Fintype ι] {T : ℝ≥0} (F :
   C12Function ι T) : C12Function (Option ι) T := (F.compLinear brownianPotentialProjection).mul
-    (C12Function.ofSpatial T (fun z : EuclideanSpace ℝ (Option ι) => Real.exp (z none)) (by
-      fun_prop))
+    (C12Function.ofSpatial T _ (by exact contDiff_exp_eval (none : Option ι)))
 /-- The lifted test is the literal potential exponential times the partition test, as used in
 [BI-4.5]. -/
 theorem C12Function.withPotentialCoordinate_apply {ι : Type*} [Fintype ι] {T : ℝ≥0} (F : C12Function
@@ -222,8 +225,7 @@ theorem C12Function.withPotentialCoordinate_gradient {ι : Type*} [Fintype ι] {
   have he : fderiv ℝ (fun y : EuclideanSpace ℝ (Option ι) => Real.exp (y none)) z = Real.exp (z
     none) • PiLp.proj 2 (fun _ : Option ι => ℝ) none :=
     (PiLp.proj 2 (fun _ : Option ι => ℝ) none).hasFDerivAt.exp.fderiv
-  change ((F.compLinear brownianPotentialProjection).mul (C12Function.ofSpatial T (fun y :
-    EuclideanSpace ℝ (Option ι) => Real.exp (y none)) (by fun_prop))).gradient u z v = _
+  unfold C12Function.withPotentialCoordinate
   rw [C12Function.mul_gradient]
   simp only [C12Function.productGradient, add_apply, smul_apply, smul_eq_mul]
   rw [C12Function.compLinear_gradient]
@@ -267,10 +269,11 @@ theorem C12Function.compLinear_hessian {ι κ : Type*} [Fintype ι] [Fintype κ]
     (P z)).hasFDerivAt.comp z P.hasFDerivAt
   exact congrArg (fun A : EuclideanSpace ℝ κ →L[ℝ] EuclideanSpace ℝ κ →L[ℝ] ℝ => A v w)
     (M.hasFDerivAt.comp z hd).fderiv
-private theorem exp_coordinate_hessian {ι : Type*} [Fintype ι] (z : EuclideanSpace ℝ (Option ι)) :
+private theorem exp_coordinate_hessian {ι : Type*} [Finite ι] (z : EuclideanSpace ℝ (Option ι)) :
   fderiv ℝ (fderiv ℝ (fun y : EuclideanSpace ℝ (Option ι) => Real.exp (y none))) z =
       (Real.exp (z none) • PiLp.proj 2 (fun _ : Option ι => ℝ) none).smulRight (PiLp.proj 2 (fun _ :
         Option ι => ℝ) none) := by
+  let _ := Fintype.ofFinite ι
   let l : EuclideanSpace ℝ (Option ι) →L[ℝ] ℝ := PiLp.proj 2 (fun _ : Option ι => ℝ) none
   have he : fderiv ℝ (fun y : EuclideanSpace ℝ (Option ι) => Real.exp (y none)) = fun y => Real.exp
     (y none) • l :=
@@ -291,7 +294,7 @@ theorem C12Function.withPotentialCoordinate_hessian_some {ι : Type*} [Fintype �
     := (PiLp.proj 2 (fun _ : Option ι => ℝ) none).hasFDerivAt.exp.fderiv
   have hee : fderiv ℝ (fderiv ℝ E) z = (Real.exp (z none) • PiLp.proj 2 (fun _ : Option ι => ℝ)
     none).smulRight (PiLp.proj 2 (fun _ : Option ι => ℝ) none) := exp_coordinate_hessian z
-  have hc : ContDiff ℝ 2 E := by dsimp only [E]; fun_prop
+  have hc : ContDiff ℝ 2 E := contDiff_exp_eval (none : Option ι)
   change fderiv ℝ (fderiv ℝ (fun y => G.toFun (u.1 : ℝ) y * E y)) z _ _ = _
   rw [hessian_mul (G.spatialC2.1 u) hc z]
   simp only [add_apply, smul_apply, smul_eq_mul, ContinuousLinearMap.smulRight_apply, he, hee,
@@ -338,7 +341,7 @@ theorem C12Function.withPotentialCoordinate_gradient_none {ι : Type*} [Fintype 
   simp only [PiLp.single_apply, ite_true, map_zero, mul_zero, add_zero, mul_one,
     C12Function.withPotentialCoordinate_apply]
 
-private theorem hessian_translate {ι : Type*} [Fintype ι] (f : EuclideanSpace ℝ ι → ℝ) (x z :
+private theorem hessian_translate {ι : Type*} (f : EuclideanSpace ℝ ι → ℝ) (x z :
   EuclideanSpace ℝ ι) :
     fderiv ℝ (fderiv ℝ (fun y => f (x + y))) z = fderiv ℝ (fderiv ℝ f) (x + z) := by
   have he : fderiv ℝ (fun y => f (x + y)) = fun y => fderiv ℝ f (x + y) :=
@@ -387,8 +390,9 @@ theorem integratedPotential_finiteVariation {Ω ι : Type*} {mΩ : MeasurableSpa
     ?_, ?_⟩
   · exact Filter.Eventually.of_forall fun w => continuous_time_cumulative_of_integrable (U w) ((U
     w).continuous.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _))
-  · exact Filter.Eventually.of_forall fun w => boundedVariation_time_cumulative_of_integrable (U w)
-    ((U w).continuous.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _))
+  · exact Filter.Eventually.of_forall fun w =>
+      boundedVariation_time_cumulative_of_integrable (U w)
+        ((U w).continuous.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _))
 /-- A continuous Brownian integral driven by a zero-variance coordinate vanishes at every time on
 one event. This removes the dummy stochastic
 coordinate in the density construction of [BI-4.5]. -/
@@ -463,7 +467,7 @@ open scoped NNReal ENNReal
 
 /-- Bounded potential gives a uniform bound on its exponential running weight,
 with the literal time integrability on every continuous path; [BI-4.5]. -/
-theorem exp_potential_integral_le {ι : Type*} [Fintype ι]
+theorem exp_potential_integral_le {ι : Type*} [Finite ι]
     (V : C(EuclideanSpace ℝ ι, ℝ)) (b : ℝ) (hb : 0 ≤ b)
     (hV : ∀ z, |V z| ≤ b) (T q : ℝ≥0) (hq : q ≤ T)
     (x : EuclideanSpace ℝ ι) (w : ι → C(ℝ≥0, ℝ)) :
@@ -471,6 +475,7 @@ theorem exp_potential_integral_le {ι : Type*} [Fintype ι]
       (occupationTimeMeasure q) ∧
     Real.exp (∫ u : Iic q, V (x + brownianVectorEval u.1 w) ∂occupationTimeMeasure q) ≤
       Real.exp ((T : ℝ) * b) := by
+  let _ := Fintype.ofFinite ι
   have hc : Continuous (fun u : Iic q => V (x + brownianVectorEval u.1 w)) :=
     V.continuous.comp (continuous_const.add
       (continuous_brownianVectorEval.comp (continuous_subtype_val.prodMk continuous_const)))
@@ -484,7 +489,7 @@ theorem exp_potential_integral_le {ι : Type*} [Fintype ι]
 
 /-- The running potential is integrable on each continuous path and jointly
 continuous in its upper time, spatial start and path, as used in [BI-4.5]. -/
-theorem continuous_potential_integral {ι : Type*} [Fintype ι]
+theorem continuous_potential_integral {ι : Type*} [Finite ι]
     (V : C(EuclideanSpace ℝ ι, ℝ)) :
     (∀ (q : ℝ≥0) (x : EuclideanSpace ℝ ι) (w : ι → C(ℝ≥0, ℝ)),
       Integrable (fun u : Iic q => V (x + brownianVectorEval u.1 w))
@@ -492,6 +497,7 @@ theorem continuous_potential_integral {ι : Type*} [Fintype ι]
     Continuous (fun p : ℝ≥0 × (EuclideanSpace ℝ ι × (ι → C(ℝ≥0, ℝ))) =>
       ∫ u : Iic p.1, V (p.2.1 + brownianVectorEval u.1 p.2.2)
         ∂occupationTimeMeasure p.1) := by
+  let _ := Fintype.ofFinite ι
   let X : (EuclideanSpace ℝ ι × (ι → C(ℝ≥0, ℝ))) → C(ℝ≥0, EuclideanSpace ℝ ι) :=
     fun p => ⟨fun u => p.1 + brownianVectorEval u p.2,
       continuous_const.add (continuous_brownianVectorEval.comp (continuous_id.prodMk

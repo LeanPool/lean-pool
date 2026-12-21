@@ -151,8 +151,9 @@ theorem IsContinuousBrownianIntegral.tendsto_covariation_bounded {Ω ι : Type*}
   let Q := fun n ω => ∑ k, A n k ω * V n k ω
   have hQ' : TendstoInMeasure P Q atTop
       (fun ω => ∫ u, a i j * (H u ω * K u ω) ∂occupationTimeMeasure T) :=
-    hQ.2.congr (fun _ => Eventually.of_forall (fun _ => Finset.sum_congr rfl (fun _ _ => by dsimp
-      only [A, V]; ring))) EventuallyEq.rfl
+    hQ.2.congr (fun _ => Eventually.of_forall (fun _ => Finset.sum_congr rfl (fun _ _ => by
+      dsimp only [A, V]
+      ring))) EventuallyEq.rfl
   have hmQ n : Measurable (Q n) := Finset.measurable_sum _ (fun k _ => (hmA n k).mul (hmV n k))
   have hadd := tendstoInMeasure_real_binary (fun n ω => (E₁ n ω + E₂ n ω) + E₃ n ω) Q
     (fun _ => 0) (fun ω => ∫ u, a i j * (H u ω * K u ω) ∂occupationTimeMeasure T)
@@ -229,9 +230,8 @@ theorem IsContinuousBrownianIntegral.tendsto_weighted_leftEndpointSum {Ω ι : T
   filter_upwards [hAb, hi n, hj n] with ω ha hiω hjω hn
   have hsum u : |H u ω| + |F u ω| ≤ (n + 1 : ℝ) := by
     have hh := ha n hn u
-    rw [Real.norm_eq_abs, abs_of_nonneg (add_nonneg (abs_nonneg (H u ω)) (abs_nonneg (F u ω)))] at
-      hh
-    exact hh
+    have hnonneg := add_nonneg (abs_nonneg (H u ω)) (abs_nonneg (F u ω))
+    rwa [Real.norm_eq_abs, abs_of_nonneg hnonneg] at hh
   have hclipH u : Hn n u ω = H u ω := by
     have hb : |H u ω| ≤ (n + 1 : ℝ) := (le_add_of_nonneg_right (abs_nonneg _)).trans (hsum u)
     dsimp only [Hn, clip]

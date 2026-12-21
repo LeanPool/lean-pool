@@ -224,7 +224,9 @@ theorem brownianChamberEntranceMeasure_comp {n : ℕ} (s q : ℝ≥0) (hs : 0 < 
   let : IsProbabilityMeasure (brownianChamberEntranceMeasure n (s + q)) :=
     brownianChamberEntranceMeasure_isProbabilityMeasure n (s + q) (add_pos_of_pos_of_nonneg hs q.2)
   let : Filter.NeBot (Filter.comap (Subtype.val : {ε : ℝ // 0 < ε} → ℝ)
-      (nhdsWithin 0 (Set.Ioi 0))) := Filter.comap_coe_neBot_of_le_principal inf_le_right
+      (nhdsWithin 0 (Set.Ioi 0))) :=
+    Filter.comap_coe_neBot_of_le_principal (s := Set.Ioi (0 : ℝ))
+      (l := nhdsWithin 0 (Set.Ioi 0)) inf_le_right
   -- Compare the two probability measures on every measurable chamber set.
   ext A hA
   let f : BrownianChamber n → ℝ := fun y => (brownianChamberDoobKernel q y A).toReal
@@ -258,12 +260,12 @@ theorem brownianChamberEntranceMeasure_comp {n : ℕ} (s q : ℝ≥0) (hs : 0 < 
   have hlim := tendsto_nhds_unique (hf_lim.congr' (Filter.Eventually.of_forall heq)) hg_lim
   -- Convert the two limiting real integrals back to finite set probabilities.
   rw [integral_indicator_one hA, measureReal_def] at hlim
-  rw [show (∫ y, f y ∂brownianChamberEntranceMeasure n s) =
-      (((brownianChamberDoobKernel q) ∘ₘ (brownianChamberEntranceMeasure n s)) A).toReal by
-        rw [Measure.bind_apply hA (Kernel.aemeasurable _)]
-        exact integral_toReal (Kernel.measurable_coe (brownianChamberDoobKernel q) hA).aemeasurable
-          (Filter.Eventually.of_forall (fun y => lt_top_iff_ne_top.mpr (measure_ne_top _ _)))] at
-            hlim
+  have hreal : (∫ y, f y ∂brownianChamberEntranceMeasure n s) =
+      (((brownianChamberDoobKernel q) ∘ₘ (brownianChamberEntranceMeasure n s)) A).toReal := by
+    rw [Measure.bind_apply hA (Kernel.aemeasurable _)]
+    exact integral_toReal (Kernel.measurable_coe (brownianChamberDoobKernel q) hA).aemeasurable
+      (Filter.Eventually.of_forall (fun y => lt_top_iff_ne_top.mpr (measure_ne_top _ _)))
+  rw [hreal] at hlim
   apply (ENNReal.toReal_eq_toReal_iff' ?_ (measure_ne_top _ _)).mp hlim
   rw [Measure.bind_apply hA (Kernel.aemeasurable _)]
   exact ne_of_lt (lt_of_le_of_lt (lintegral_mono (fun y => by

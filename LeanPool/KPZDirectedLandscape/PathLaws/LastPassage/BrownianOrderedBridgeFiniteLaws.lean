@@ -286,7 +286,7 @@ theorem orderedBrownianBridgeKernel_empty_lintegral {n : ℕ} (T : ℝ≥0) (hT 
 /-- The ascending-chamber restriction separates at the first observation by
 `volume_preserving_piFinSuccAbove` and `lintegral_prod`, via
 `lintegral_observation_volume_cons`. -/
-theorem lintegral_ascending_observation_volume_cons {n k : ℕ} (F : (Fin (k+1) → Fin n → ℝ) → ℝ≥0∞)
+theorem lintegral_ascending_observation_volume_cons {n k : ℕ} (F : (Fin (k + 1) → Fin n → ℝ) → ℝ≥0∞)
   (hF : Measurable F) :
     (∫⁻ z in {z : Fin (k+1) → Fin n → ℝ | ∀ j, StrictMono (z j)}, F z ∂volume) =
     ∫⁻ a in {a : Fin n → ℝ | StrictMono a},
@@ -434,8 +434,8 @@ private theorem measurable_orderedBridge_history_density {n k : ℕ} (T : ℝ≥
     · intro j
       simp only [Fin.snoc_castSucc]
       refine Fin.cases ?_ ?_ j
-      · simpa only [Fin.cons_zero, Function.comp_def] using (measurable_pi_apply a).comp
-        measurable_fst
+      · simp only [Fin.cons_zero]
+        exact (measurable_pi_apply a).comp measurable_fst
       · intro l
         simpa only [Fin.cons_succ, Function.comp_def] using
           (measurable_pi_apply a).comp ((measurable_pi_apply l).comp measurable_snd)

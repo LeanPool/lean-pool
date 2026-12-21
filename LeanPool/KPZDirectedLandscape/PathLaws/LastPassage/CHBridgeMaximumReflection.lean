@@ -215,8 +215,8 @@ theorem ch_centered_bridge_strict_crossing_eq (T : ℝ≥0) (hT : (0 : ℝ) < T)
     simp only [Set.ofPred_exists]
     exact isOpen_iUnion fun t => isOpen_lt (continuous_eval_const t) continuous_const
   have hm : MeasurableSet {p : C(Set.Icc (0 : ℝ) (T : ℝ), ℝ) | ¬ ∀ t, -a < p t} := by
+    change MeasurableSet {p : C(Set.Icc (0 : ℝ) (T : ℝ), ℝ) | ∀ t, -a < p t}ᶜ
     apply MeasurableSet.compl
-    change MeasurableSet {p : C(Set.Icc (0 : ℝ) (T : ℝ), ℝ) | ∀ t, -a < p t}
     apply IsOpen.measurableSet
     simpa [Set.range_subset_iff] using
       (ContinuousMap.isOpen_setOfPred_range_subset (X := Set.Icc (0 : ℝ) (T : ℝ))
@@ -233,7 +233,6 @@ theorem ch_centered_bridge_strict_crossing_eq (T : ℝ≥0) (hT : (0 : ℝ) < T)
     simpa only [W, B, ContinuousMap.const_apply, one_mul, not_not] using hn
   filter_upwards [hne, standardWienerPathLaw_isBrownian.eval_zero_ae_eq_zero] with w hw hw0
   simp only [Set.mem_preimage, Set.mem_ofPred_eq]
-  apply propext
   constructor
   · rintro ⟨t, ht⟩ h
     exact (not_lt_of_ge (le_of_lt (h t))) ht

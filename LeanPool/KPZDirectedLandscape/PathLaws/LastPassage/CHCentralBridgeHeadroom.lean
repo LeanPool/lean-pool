@@ -76,10 +76,14 @@ theorem ch_central_midpoint_corridor_mass_uniform
     rw [he2, abs_of_nonneg (mul_nonneg hK hT.le)]
     exact mul_le_mul_of_nonneg_left hThi hK
   · simp only [NNReal.coe_div, NNReal.coe_ofNat]
-    have he : (T : ℝ) / 2 * ((T : ℝ) - T / 2) / T = T / 4 := by field_simp; all_goals ring
+    have he : (T : ℝ) / 2 * ((T : ℝ) - T / 2) / T = T / 4 := by
+      field_simp
+      ring
     rw [he]; linarith
   · simp only [NNReal.coe_div, NNReal.coe_ofNat]
-    have he : (T : ℝ) / 2 * ((T : ℝ) - T / 2) / T = T / 4 := by field_simp; all_goals ring
+    have he : (T : ℝ) / 2 * ((T : ℝ) - T / 2) / T = T / 4 := by
+      field_simp
+      ring
     rw [he]; linarith
 
 
@@ -114,7 +118,7 @@ private theorem midpoint_tube_pointwise {T : NNReal} (hT : (0 : ℝ) < T)
       dsimp [u]
       rw [hsval]
       field_simp
-      all_goals ring
+      ring
     rw [he, Real.norm_eq_abs] at hb
     exact hb
   · have ht' : (s : ℝ) ≤ t := le_of_not_ge ht
@@ -131,7 +135,7 @@ private theorem midpoint_tube_pointwise {T : NNReal} (hT : (0 : ℝ) < T)
       dsimp [u]
       rw [hsval]
       field_simp
-      all_goals ring
+      ring
     rw [he, Real.norm_eq_abs] at hb
     exact hb
 

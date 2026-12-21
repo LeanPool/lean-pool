@@ -59,7 +59,6 @@ theorem ch_bridge_compact_wall_clearance_ae (T : ℝ≥0) (hT : (0 : ℝ) < T)
   have hAC : {p : C(Set.Icc (0 : ℝ) (T : ℝ), ℝ) | ∀ t ∈ S, f t ≤ p t} =ᵐ[μ]
       {p | ∃ δ : ℝ, 0 < δ ∧ ∀ t ∈ S, f t + δ ≤ p t} := by
     filter_upwards [ht, hend] with p hp he
-    apply propext
     constructor
     · intro ha
       -- Continuity of the path minus the majorant gives endpoint margins.
@@ -124,7 +123,6 @@ theorem ch_bridge_compact_wall_clearance_ae (T : ℝ≥0) (hT : (0 : ℝ) < T)
   constructor
   · exact hAC
   · filter_upwards [hAC] with p hp
-    apply propext
     constructor
     · intro hb
       exact hp.mp (fun t ht => (hb t ht).le)

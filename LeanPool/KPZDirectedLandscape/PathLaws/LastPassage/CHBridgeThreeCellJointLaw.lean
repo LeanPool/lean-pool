@@ -185,7 +185,6 @@ theorem ch_brownian_bridge_three_cell_joint_law
   have mPhys : Measurable phys := mMid.prodMap (measurable_id.prodMap mLast)
   have mSuffix : Measurable suffix := mPhys.comp (mSecond.comp mElapsed)
   have mAssemble : Measurable assemble := measurable_id.prodMap (mCenter.prodMap mSuffix)
-
   -- Split the independent centered suffix on the clock starting at zero.
   have hElapsed : (law s T hsT 0 0).map elapsed = law 0 (T - s) (hδ.trans hδD) 0 0 :=
     map_shiftBridgeTime _ _ _ _ _
@@ -193,7 +192,6 @@ theorem ch_brownian_bridge_three_cell_joint_law
       (law 0 (t - s) hδ 0 0).prod (g₂.prod (law (t - s) (T - s) hδD 0 0)) := by
     have hd : T - s - (t - s) = T - t := by ring
     simpa only [sub_self, mul_zero, add_zero, hd, g₂] using map_splitBridgeCells hδ hδD 0 0
-
   -- Reindex each independent zero-endpoint bridge by its physical cell clock.
   have hMid : (law 0 (t - s) hδ 0 0).map mid = law s t hst 0 0 :=
     map_shiftBridgeTime _ _ _ _ _
@@ -209,7 +207,6 @@ theorem ch_brownian_bridge_three_cell_joint_law
         (Prod.map mid (Prod.map id last)) = _
     rw [← Measure.map_prod_map _ _ mMid (measurable_id.prodMap mLast),
       ← Measure.map_prod_map _ _ measurable_id mLast, Measure.map_id, hMid, hLast]
-
   -- Center the first split value and push the two independent factors through their maps.
   let g := gaussianReal (x + s / T * (y - x)) (Real.toNNReal (s * (T - s) / T))
   have hCenter : g.map center = g₁ := by
@@ -227,7 +224,6 @@ theorem ch_brownian_bridge_three_cell_joint_law
       (Prod.map id (Prod.map center suffix)) = _
     rw [← Measure.map_prod_map _ _ measurable_id (mCenter.prodMap mSuffix),
       ← Measure.map_prod_map _ _ mCenter mSuffix, Measure.map_id, hCenter, hSuffix]
-
   -- The elapsed suffix is the original path with the first suffix chord removed.
   let Q := fun p => elapsed (first p).2.2
   have hEval (p : C(Icc (0 : ℝ) T, ℝ)) (u : Icc (0 : ℝ) (T - s))
@@ -247,7 +243,6 @@ theorem ch_brownian_bridge_three_cell_joint_law
       chord s T hsT (p cs) y v + n p = p ct := by
     dsimp only [n]
     ring
-
   -- Adding the restriction of the first suffix chord gives the actual middle chord.
   have hMiddle (p : C(Icc (0 : ℝ) T, ℝ)) :
       mid (second (Q p)).1 = cut s t hs.le htT.le p - chord s t hst (p cs) (p ct) := by
@@ -264,7 +259,6 @@ theorem ch_brownian_bridge_three_cell_joint_law
     change _ + _ = bridgeChord hst (p cs) (chord s T hsT (p cs) y v + n p) u at hChord
     rw [hCutHeight p] at hChord
     rw [sub_sub, hChord]
-
   -- The same restriction and addition identify the chord on the last physical cell.
   have hRight (p : C(Icc (0 : ℝ) T, ℝ)) :
       last (second (Q p)).2.2 = cut t T (hs.trans hst).le le_rfl p - chord t T htT (p ct) y := by
@@ -282,14 +276,12 @@ theorem ch_brownian_bridge_three_cell_joint_law
     change _ + _ = bridgeChord htT (chord s T hsT (p cs) y v + n p) y u at hChord
     rw [hCutHeight p] at hChord
     rw [sub_sub, hChord]
-
   -- The translated cut value is the second innovation in the stated coordinates.
   have hValue (p : C(Icc (0 : ℝ) T, ℝ)) :
       (second (Q p)).2.1 = p ct - (p cs + (t - s) / (T - s) * (y - p cs)) := by
     change Q p c = _
     rw [hInnovation]
     exact congrArg (p ct - ·) (bridgeChord_apply hsT (p cs) y v)
-
   -- Identify the measurable composition with the tuple of physical observables.
   refine (congrArg (fun f => (law 0 T hT x y).map f) ?_).trans hProduct
   funext p

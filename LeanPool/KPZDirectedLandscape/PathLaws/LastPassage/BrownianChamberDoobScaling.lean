@@ -49,7 +49,7 @@ noncomputable def brownianChamberCompactScale {n : ℕ} (a : ℝ≥0) (ha : 0 < 
 `brownianChamberCompactScale`. -/
 theorem brownianChamberCompactScale_apply {n : ℕ} (a : ℝ≥0) (ha : 0 < a)
     (T : ℝ≥0) (X : Fin n → C(Set.Icc (0 : ℝ) T, ℝ)) (i : Fin n)
-    (u : Set.Icc (0 : ℝ) ( ((a ^ 2 * T : ℝ≥0) : ℝ))) :
+    (u : Set.Icc (0 : ℝ) (((a ^ 2 * T : ℝ≥0) : ℝ))) :
     brownianChamberCompactScale a ha T X i u =
       (a : ℝ) * X i ⟨u.1 / (a : ℝ) ^ 2, by
         have hp : 0 < (a : ℝ) ^ 2 := pow_pos (by exact_mod_cast ha) _

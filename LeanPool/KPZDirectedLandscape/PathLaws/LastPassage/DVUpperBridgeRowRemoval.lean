@@ -243,7 +243,7 @@ theorem tendsto_upper_bridge_block_normalized_test {k m : ℕ} (T : ℝ≥0)
   have hfactor := (upper_bridge_block_test_factor T P Q F).2.2.2
   have hfactor1 := (upper_bridge_block_test_factor T P Q (1 : BoundedContinuousFunction _ ℝ)).2.2.2
   dsimp only at hnum hfactor
-  simp only [BoundedContinuousFunction.coe_one, Pi.one_apply] at hden hfactor1
+  simp only [FunLike.coe_one, Pi.one_apply] at hden hfactor1
   rw [hfactor] at hnum
   rw [hfactor1] at hden
   -- Positive finite masses give nonzero real normalizers.
@@ -278,11 +278,11 @@ theorem map_append_pi_product {k m : ℕ} {α : Type*} [MeasurableSpace α]
       ((Measure.pi fun i : Fin k => μ (Fin.castAdd m i)).prod
       (Measure.pi fun j : Fin m => μ (Fin.natAdd k j))) (Measure.pi μ) := by
     convert h₂.comp h₁ using 1
-    funext p i
-    obtain ⟨j, rfl⟩ := e.surjective i
-    simp only [Function.comp_apply, MeasurableEquiv.piCongrLeft_apply_apply]
-    cases j <;> simp [e, MeasurableEquiv.coe_sumPiEquivProdPi_symm, Fin.append_left,
-      Fin.append_right]
+    · funext p i
+      obtain ⟨j, rfl⟩ := e.surjective i
+      simp only [Function.comp_apply, MeasurableEquiv.piCongrLeft_apply_apply]
+      cases j <;> simp [e, MeasurableEquiv.coe_sumPiEquivProdPi_symm, Fin.append_left,
+        Fin.append_right]
     · rfl
   exact h.map_eq
 

@@ -24,7 +24,7 @@ endpoints and time scale. The scalar law is `ch_brownian_bridge_split_joint_law`
 `map_pi_split_triples` performs the product-law rearrangement. -/
 theorem ch_brownian_bridge_vector_split_law
     {n : ℕ} {T s : NNReal} (hT : (0 : ℝ) < T) (hs : (0 : ℝ) < s) (hst : s < T)
-    (x y : Fin (n+1) → ℝ) :
+    (x y : Fin (n + 1) → ℝ) :
     let cut : Icc (0 : ℝ) (T : ℝ) := ⟨s, s.coe_nonneg, hst.le⟩
     let F := C(Icc (0 : ℝ) (T : ℝ), ℝ)
     let «prefix» := fun (i : Fin (n+1)) (p : F) =>

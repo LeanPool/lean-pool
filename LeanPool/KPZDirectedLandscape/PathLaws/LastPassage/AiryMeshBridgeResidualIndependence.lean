@@ -194,7 +194,7 @@ theorem mesh_cellResidual_joint_law {ι : Type*} [Fintype ι] [DecidableEq ι]
 /-- The free vector path residual has independent variance-two bridge
 coordinates, by `cellResidual_vectorPathOn`, `Measure.pi_map_pi`, and
 `map_smul_brownianBridgeLaw_variance_two`. -/
-theorem cellResidual_free_law {ι : Type*} [Fintype ι] [DecidableEq ι]
+theorem cellResidual_free_law {ι : Type*} [Fintype ι]
     (W : ι → ProbabilityMeasure C(ℝ≥0, ℝ)) (q : ℝ≥0) (hq : 0 < (q : ℝ)) :
     ((Measure.pi fun j => (W j : Measure C(ℝ≥0, ℝ))).map
       (vectorPathOn q)).map (cellResidual q) =
@@ -237,7 +237,7 @@ theorem cellResidual_increment_apply {ι : Type*} [Fintype ι]
 the product of variance-two centered bridge laws. This combines
 `mesh_cellResidual_joint_law`, `cellResidual_free_law`, and
 `isBrownianVectorOn_pi_provider` [BI-4.5]. -/
-theorem mesh_residual_product_law {ι : Type*} [Fintype ι] [DecidableEq ι]
+theorem mesh_residual_product_law {ι : Type*} [Fintype ι]
     (W : ι → ProbabilityMeasure C(ℝ≥0, ℝ))
     (hW : ∀ j, IsBrownianReal (fun t w => w t) (W j).toMeasure)
     {n : ℕ} (s : Fin (n + 1) → ℝ≥0) (hs : StrictMono s) :
@@ -250,6 +250,7 @@ theorem mesh_residual_product_law {ι : Type*} [Fintype ι] [DecidableEq ι]
           Fin.castSucc_lt_succ)))) 0 0
         (scaledPathLaw 2 (W j)) : Measure C(Icc (0 : ℝ)
           ((s i.succ - s i.castSucc : ℝ≥0) : ℝ), ℝ)))) := by
+  classical
   dsimp only
   -- The product of Brownian row laws supplies the vector Brownian instance.
   have hB := isBrownianVectorOn_pi_provider W hW (s (Fin.last n))

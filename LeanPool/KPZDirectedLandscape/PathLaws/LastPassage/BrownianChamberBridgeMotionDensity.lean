@@ -100,14 +100,17 @@ theorem gaussian_bridge_motion_density {T u v : ℝ} (hT : 0 < T) (hu : 0 ≤ u)
     apply gaussianPDFReal_pos
     exact ne_of_gt (Real.toNNReal_pos.mpr hf)
   have hsym1 : gaussianPDFReal 0 (v-u).toNNReal (x-y) =
-      gaussianPDFReal x (v-u).toNNReal y := by rw [gaussianPDFReal_def, gaussianPDFReal_def];
-        ring_nf
+      gaussianPDFReal x (v-u).toNNReal y := by
+    rw [gaussianPDFReal_def, gaussianPDFReal_def]
+    ring_nf
   have hsym2 : gaussianPDFReal 0 (T-v).toNNReal y =
-      gaussianPDFReal y (T-v).toNNReal 0 := by rw [gaussianPDFReal_def, gaussianPDFReal_def];
-        ring_nf
+      gaussianPDFReal y (T-v).toNNReal 0 := by
+    rw [gaussianPDFReal_def, gaussianPDFReal_def]
+    ring_nf
   have hsym3 : gaussianPDFReal 0 (T-u).toNNReal x =
-      gaussianPDFReal x (T-u).toNNReal 0 := by rw [gaussianPDFReal_def, gaussianPDFReal_def];
-        ring_nf
+      gaussianPDFReal x (T-u).toNNReal 0 := by
+    rw [gaussianPDFReal_def, gaussianPDFReal_def]
+    ring_nf
   rw [hsym2, hsym1, hsym3] at hprod
   change gaussianPDFReal (x / b) r.toNNReal (y / a) / a = _
   rw [div_eq_inv_mul y a, hscale]

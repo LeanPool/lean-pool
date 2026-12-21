@@ -309,17 +309,18 @@ theorem uniform_log_Z_bound (β : PositiveReal) {n : ℕ} (k : Fin (n + 1))
   let N := normalization β (n - k.val)
   have hN : 0 < N := inv_pos.mpr (pow_pos β.property _)
   let U : Set (JumpTimes (n - k.val)) := {γ | jump γ (Fin.last (n - k.val)) < 1}
-  have hU : MeasurableSet U := by unfold U jump; split <;> exact measurableSet_lt (by fun_prop)
-    measurable_const
+  have hU : MeasurableSet U := by
+    unfold U jump
+    split <;> exact measurableSet_lt (by fun_prop) measurable_const
   have hu := reference_subunit_pos β (n - k.val)
   have hu' : 0 < (reference β (n - k.val)).real U := ENNReal.toReal_pos hu.ne' (measure_ne_top _ _)
   let B : Environment n := fun _ => 0
   have hb (i : Fin (n + 1)) (t : ℝ) : |B i t| ≤ 0 * (1 + |t| ^ (3 / 4 : ℝ)) := by simp [B]
   have hi : Integrable (fun γ => Real.exp (δ * jump γ (Fin.last (n - k.val)))) (reference β (n -
     k.val)) := by
+    have hδβ : δ < β.val := half_lt_self β.property
     simpa only [zero_mul, add_zero] using
-      integrable_exp_tilted_H_of_polynomial β B 0 le_rfl hb 0 k 0 δ le_rfl (by dsimp only [δ];
-        linarith only [β.property])
+      integrable_exp_tilted_H_of_polynomial β B 0 le_rfl hb 0 k 0 δ le_rfl hδβ
   let J := N * ∫ γ, Real.exp (δ * jump γ (Fin.last (n - k.val))) ∂reference β (n - k.val)
   have hJ : 0 < J := by
     apply mul_pos hN
@@ -478,8 +479,8 @@ theorem compact_uniform_weight_convergence (β : PositiveReal) {n : ℕ}
         (n - k.val))) := by
     apply tendsto_integral_of_dominated_convergence (fun γ => 2 * |g γ|) hmeas (hg.abs.const_mul 2)
     · intro r
-      exact (hdom r).mono fun γ hγ => by rw [Real.norm_eq_abs, abs_of_nonneg (norm_nonneg _)];
-        exact hγ
+      exact (hdom r).mono fun γ hγ => by
+        rwa [Real.norm_eq_abs, abs_of_nonneg (norm_nonneg _)]
     · exact Filter.Eventually.of_forall fun γ => by
         have hh : Filter.Tendsto (fun r => expHOn K q (B r) k γ) Filter.atTop (𝓝 (expHOn K q B₀ k
           γ)) :=
@@ -557,8 +558,9 @@ theorem uniform_log_Z_cutoff_bound (β : PositiveReal) {n : ℕ} (k : Fin (n + 1
   let U : Set (JumpTimes (n - k.val)) := {γ | jump γ (Fin.last (n - k.val)) < 1}
   let N := normalization β (n - k.val)
   have hN : 0 < N := inv_pos.mpr (pow_pos β.property _)
-  have hU : MeasurableSet U := by unfold U jump; split <;> exact measurableSet_lt (by fun_prop)
-    measurable_const
+  have hU : MeasurableSet U := by
+    unfold U jump
+    split <;> exact measurableSet_lt (by fun_prop) measurable_const
   have hu : 0 < μ U := reference_subunit_pos β (n - k.val)
   let c := N * μ.real U
   have hc : 0 < c := mul_pos hN (ENNReal.toReal_pos hu.ne' (measure_ne_top _ _))
