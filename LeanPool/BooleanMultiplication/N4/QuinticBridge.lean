@@ -263,7 +263,7 @@ private theorem one_tangent_product (eps : F₂) :
       Finset.sum_const_zero, add_zero, placeB, Finset.sum_singleton, zero_add, mul_add,
       add_mul, monomial_mul, Finset.singleton_union, Nat.reduceMul, mul_target_one_anf,
       Finset.union_insert, Finset.insert_union, Finset.insert_eq_of_mem, Finset.insert_comm,
-      anf_mul_self, Finset.union_idempotent, oneTangentProductANF, oneTangentLowList,
+      anf_mul_self, Finset.union_self, oneTangentProductANF, oneTangentLowList,
       ↓reduceIte, anfMonomialList, oneTangentQuarticList]
     simp only [show ({0, 6, 5} : Finset (Fin 8)) = {0, 5, 6} by decide, show ({0, 3, 6, 5} :
       Finset (Fin 8)) = {0, 3, 5, 6} by decide, show ({0, 7, 5} : Finset (Fin 8)) = {0, 5, 7}
@@ -284,7 +284,7 @@ private theorem one_tangent_product (eps : F₂) :
     apply MonoidAlgebra.coeff_injective
     ext u
     rcases u with ⟨u⟩
-    simp only [MonoidAlgebra.coeff_add, Finsupp.add_apply, coeff_monomial]
+    simp only [MonoidAlgebra.coeff_add, add_apply, coeff_monomial]
     ring_nf
     simp [N3Certificate.two_eq_zero_f2]
   · rw [rationalPlaceANF_direct, targetANF_zero_tangent,
@@ -295,7 +295,7 @@ private theorem one_tangent_product (eps : F₂) :
       Fin.succ_one_eq_two, Fin.reduceSucc, zero_smul, Finset.univ_unique, Fin.default_eq_zero,
       Finset.sum_const_zero, add_zero, placeB, Finset.sum_singleton, zero_add, mul_add,
       add_mul, monomial_mul, Finset.singleton_union, Nat.reduceMul, anf_mul_self,
-      Finset.union_insert, Finset.insert_union, Finset.union_idempotent, Finset.insert_comm,
+      Finset.union_insert, Finset.insert_union, Finset.union_self, Finset.insert_comm,
       Finset.insert_eq_of_mem, oneTangentProductANF, oneTangentLowList, one_ne_zero,
       ↓reduceIte, anfMonomialList, oneTangentQuarticList]
     simp only [show ({1, 0, 4} : Finset (Fin 8)) = {0, 1, 4} by decide, show ({2, 0, 4} :
@@ -326,7 +326,7 @@ private theorem one_tangent_product (eps : F₂) :
     apply MonoidAlgebra.coeff_injective
     ext u
     rcases u with ⟨u⟩
-    simp only [MonoidAlgebra.coeff_add, Finsupp.add_apply, coeff_monomial]
+    simp only [MonoidAlgebra.coeff_add, add_apply, coeff_monomial]
     ring_nf
     simp [N3Certificate.two_eq_zero_f2, N3Certificate.three_eq_one_f2]
 

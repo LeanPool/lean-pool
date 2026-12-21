@@ -121,7 +121,8 @@ theorem triplePolarMap_eq_tripleCoeffMap
       c * (if s.vars ⊆ {j, k} then 1 else 0) +
       c * (if s.vars ⊆ {i, j, k} then 1 else 0) =
         (MonoidAlgebra.single s c : ANF 8).coeff ⟨{i, j, k}⟩
-  rw [MonoidAlgebra.coeff_single, Finsupp.single_apply]
+  simp only [MonoidAlgebra.coeff_single, Finsupp.single_apply,
+    eq_comm (a := Monomial.mk {i, j, k}) (b := s)]
   have hid := subset_triple_polar_identity s.vars i j k hij hik hjk
   have heq : s = ⟨{i, j, k}⟩ ↔ s.vars = {i, j, k} := by
     constructor

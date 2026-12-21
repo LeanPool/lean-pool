@@ -90,9 +90,9 @@ private theorem anfSexticProbe_rationalPlaces_012 :
     Nat.add_eq_zero_iff, Fin.val_eq_zero_iff, and_false, Matrix.cons_val_succ,
     Nat.reduceEqDiff, zero_smul, zero_ne_one, OfNat.zero_ne_ofNat, Fin.succ_ne_zero,
     Nat.add_eq_right, Matrix.cons_val_one, mul_add, anf_mul_self, Finset.union_insert,
-    Finset.insert_union, Finset.insert_eq_of_mem, Finset.union_idempotent, Matrix.cons_val,
-    add_mul, LinearMap.coe_mk, AddHom.coe_mk, MonoidAlgebra.coeff_add, Finsupp.coe_add,
-    Pi.add_apply, coeff_monomial]; decide
+    Finset.insert_union, Finset.insert_eq_of_mem, Finset.union_self, Matrix.cons_val,
+    add_mul, LinearMap.coe_mk, AddHom.coe_mk, MonoidAlgebra.coeff_add, add_apply,
+    coeff_monomial]; decide
 
 private theorem fin_three_pairwise_distinct
     (i j k : Fin 3) (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k) :

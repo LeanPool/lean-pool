@@ -195,7 +195,7 @@ theorem eight_gate_all_nonredundant
     omega
   intro i hred
   let Other := {k : Fin 8 // k ≠ i}
-  let otherGate : Other → ANF 8 := fun k => C.gate k.1
+  let otherGate : Other → ANF 8 := fun k => C.gate k.val
   let otherOutputs : Finset (ANF 8) := Finset.univ.image otherGate
   let W : Submodule F₂ (ANF 8) :=
     affine 8 ⊔ Submodule.span F₂ (↑otherOutputs : Set (ANF 8))
