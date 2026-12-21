@@ -108,8 +108,10 @@ theorem fold_mkRhazimCosNodes (rhSlot : Fin 3) (negSign : Bool) (Lc0 : OxI.QR) (
   set idxL := 24 + (appendAffineTerms Ly 0 24 25).length
   set b0 := 25 + (appendAffineTerms Ly 0 24 25).length
   have hgetL : idxGetG accL idxL = some fL := by
-    have heq : idxL = mL.length := by have : (fL :: mL).length = b0 := hlL_eq; simp only
-      [List.length_cons] at this; omega
+    have heq : idxL = mL.length := by
+      have : (fL :: mL).length = b0 := hlL_eq
+      simp only [List.length_cons] at this
+      omega
     rw [heq]; exact idxGetG_cons_top fL mL
   have hfL_clean : ∀ x, fL x = (qrToQ Lc0 : ℝ) + ∑ i : Fin 6, x i * (qrToQ (Ly i) : ℝ) := by
     intro x; rw [hfL_eq x]
@@ -164,8 +166,8 @@ theorem fold_mkRhazimCosNodes (rhSlot : Fin 3) (negSign : Bool) (Lc0 : OxI.QR) (
     have hgRho : idxGetG accR (b0 + 2) = some (fun x => rho (x i1)) := by
       rw [show b0 + 2 = accL.length + mRho.length from by simp [hlL_eq, hlRho, b0]]; exact
         get_head_lp _ mRho accL
-    have hgLR : idxGetG accR idxL = some fL := by rw [idxGetG_append _ accL idxL (by rw [hlL_eq];
-      omega), hgetL]
+    have hgLR : idxGetG accR idxL = some fL := by
+      rw [idxGetG_append _ accL idxL (by rw [hlL_eq]; omega), hgetL]
     set fInv : (Fin 6 → ℝ) → ℝ := fun x => (rho (x i1))⁻¹
     set fDiv : (Fin 6 → ℝ) → ℝ := fun x => fL x * fInv x
     set fT   : (Fin 6 → ℝ) → ℝ := fun x => fDiv x - Real.pi / 2
@@ -377,7 +379,8 @@ theorem rhazimCos_pos_of_treeL2Plus (rhSlot : Fin 3) (negSign : Bool) (Lc0 : OxI
       · simp only [mkc, mk2, List.mem_cons, List.not_mem_nil, or_false] at h
         rcases h with rfl | hlast
         · simp
-        · cases negSign <;> simp at hlast <;> subst hlast <;> simp
+        · cases negSign <;> simp only [Bool.false_eq_true, ↓reduceIte] at hlast <;>
+            subst hlast <;> simp
       · exact vocab_ups _ _ _ _ nd h
       · exact vocab_ups _ _ _ _ nd h
       · simp only [mks, mk2, List.mem_cons, List.not_mem_nil, or_false] at h; rcases h with
@@ -388,7 +391,8 @@ theorem rhazimCos_pos_of_treeL2Plus (rhSlot : Fin 3) (negSign : Bool) (Lc0 : OxI
       · simp only [mk2, List.mem_cons, List.not_mem_nil, or_false] at h
         rcases h with rfl | hlast
         · simp
-        · cases negSign <;> simp at hlast <;> subst hlast <;> simp
+        · cases negSign <;> simp only [Bool.false_eq_true, ↓reduceIte] at hlast <;>
+            subst hlast <;> simp
     | [] | [_] | [_, _] | [_, _, _] | [_, _, _, _] | [_, _, _, _, _] | [_, _, _, _, _, _] | [_, _,
       _, _, _, _, _] |
       _ :: _ :: _ :: _ :: _ :: _ :: _ :: _ :: _ :: _ => simp at h
@@ -446,8 +450,10 @@ theorem fold_mkSolTanNodes (negSign useSq : Bool) (uc0 : OxI.QR) (uy : Fin 6 →
   set uIdx := 24 + (appendAffineTerms uy 0 24 25).length
   set b := 25 + (appendAffineTerms uy 0 24 25).length
   have hgetU : idxGetG accU uIdx = some fU := by
-    have heq : uIdx = mU.length := by have : (fU :: mU).length = b := hlU_eq; simp only
-      [List.length_cons] at this; omega
+    have heq : uIdx = mU.length := by
+      have : (fU :: mU).length = b := hlU_eq
+      simp only [List.length_cons] at this
+      omega
     rw [heq]; exact idxGetG_cons_top fU mU
   have hfU_clean : ∀ x, fU x = (qrToQ uc0 : ℝ) + ∑ i : Fin 6, x i * (qrToQ (uy i) : ℝ) := by
     intro x; rw [hfU_eq x]
@@ -476,7 +482,8 @@ theorem fold_mkSolTanNodes (negSign useSq : Bool) (uc0 : OxI.QR) (uy : Fin 6 →
     have gx : ∀ m (j : Fin 6) (k : Nat), k = 6 + j.val → idxGetG (m ++ accCS) k = some (fun x => x j
       * x j) := fun m j k hk => by
       subst hk; rw [idxGetG_append m accCS (6 + j.val) (by omega)]; exact hinvCS.hx j
-    have k0 : evalLpFunI accCS (mk2 2 7 8) = some a1_0 := by simp only [evalLpFunI, evalLpFun, mk2];
+    have k0 : evalLpFunI accCS (mk2 2 7 8) = some a1_0 := by
+      simp only [evalLpFunI, evalLpFun, mk2]
       rw [hx_at hinvCS 1 7, hx_at hinvCS 2 8]
     have k1 : evalLpFunI ([a1_0] ++ accCS) (mk2 3 b1 9) = some a1_1 := by
       simp only [evalLpFunI, evalLpFun, mk2]; rw [show b1 = accCS.length + [].length from by simp
@@ -836,7 +843,8 @@ theorem cosElim_pos_of_treeL2Plus (dihSlot : Fin 3) (negSign : Bool) (Lc0 : OxI.
         · simp
         · simp
         · simp
-        · cases negSign <;> simp at hlast <;> subst hlast <;> simp
+        · cases negSign <;> simp only [Bool.false_eq_true, ↓reduceIte] at hlast <;>
+            subst hlast <;> simp
       · exact vocab_ups _ _ _ _ nd h
       · exact vocab_ups _ _ _ _ nd h
       · simp only [mks, mk2, List.mem_cons, List.not_mem_nil, or_false] at h; rcases h with
@@ -847,7 +855,8 @@ theorem cosElim_pos_of_treeL2Plus (dihSlot : Fin 3) (negSign : Bool) (Lc0 : OxI.
       · simp only [mk2, List.mem_cons, List.not_mem_nil, or_false] at h
         rcases h with rfl | hlast
         · simp
-        · cases negSign <;> simp at hlast <;> subst hlast <;> simp
+        · cases negSign <;> simp only [Bool.false_eq_true, ↓reduceIte] at hlast <;>
+            subst hlast <;> simp
     | [] | [_] | [_, _] | [_, _, _] | [_, _, _, _] | [_, _, _, _, _] | [_, _, _, _, _, _] | [_, _,
       _, _, _, _, _] |
       _ :: _ :: _ :: _ :: _ :: _ :: _ :: _ :: _ :: _ => simp at h
@@ -932,8 +941,8 @@ theorem dirtyDeriv_pos_of_treeL2Plus (kDirty : Fin 3) (negate : Bool) (aDih : Ox
     match sqrts with
     | [s0, s1, s2, s3] =>
       exact fold_mkDirtyDerivNodes hcond kDirty negate aDih tag s0 s1 s2 s3
-    | [] | [_] | [_, _] | [_, _, _] | _ :: _ :: _ :: _ :: _ :: _ => simp [mkDirtyDerivAdapter] at
-      hne
+    | [] | [_] | [_, _] | [_, _, _] | _ :: _ :: _ :: _ :: _ :: _ =>
+      simp [mkDirtyDerivAdapter] at hne
 
 theorem eulerTaum_pos_of_treeL2Plus (aDih c0 : OxI.QR) (cy : Fin 6 → OxI.QR)
     (guard : Option LpGuard) (root : CBox6) (symPairs : List (Fin 6 × Fin 6)) (tree : LpTreeL2Plus)

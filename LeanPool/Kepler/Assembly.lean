@@ -41,7 +41,7 @@ linear programming bounds, and nonlinear inequality certificates.
 
 @[expose] public section
 
-open Classical Metric Set
+open Metric Set
 open Kepler.Geom Kepler.Text Kepler.Text.Fan Kepler.Graphs
 
 namespace Kepler.Assembly

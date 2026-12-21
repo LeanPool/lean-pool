@@ -71,8 +71,13 @@ theorem evalDihMobius_encl {b : CBox6} (k : Fin 6)
     (hsD_vb : ∀ x, boxMemV2 b x → siMem sD_vb (Real.sqrt (deltaXY x)))
     (hsD_pb : ∀ x, boxMemV2 b x → ∀ i : Fin 6, siMem (fgGet sD_pb i) (partial1 i (fun y => Real.sqrt
       (deltaXY y)) x))
-    (hdx : AEncl b (dXPartY (match k.val with | 0 => 3 | 1 => 4 | 2 => 5 | 3 => 0 | 4 => 1 | _ =>
-      2)) dxOpp)
+    (hdx : AEncl b (dXPartY (match k.val with
+      | 0 => 3
+      | 1 => 4
+      | 2 => 5
+      | 3 => 0
+      | 4 => 1
+      | _ => 2)) dxOpp)
     (hres : evalDihMobius (mkSBox56 b) k.val ((mkSBox56 b).c.get k)
       (ziInfA ((mkSBox56 b).c.get k) ((mkSBox56 b).w.get k)) sD sD_vb sD_pb dxOpp sm = some R) :
     AEncl b (fun x => dihYPerm k.val x) R := by
@@ -148,9 +153,11 @@ private theorem diffC_core_encl (cfg : RestFormulaCfg) (axis k : Fin 6) {b : CBo
   have hYk : ∀ x, boxMemV2 b x → siMem (ziInfA ((mkSBox56 b).c.get k) ((mkSBox56 b).w.get k)) (x k)
     :=
     fun x hx => siMem_ziInfA (hb.c_mem k) (sBoxOk_delta_bound hb hx k)
-  have hgchi_rel : gchi0R + (63 / 25 : ℝ) * gchi1R = 4 * mm1 / Real.pi := by unfold gchi0R gchi1R;
+  have hgchi_rel : gchi0R + (63 / 25 : ℝ) * gchi1R = 4 * mm1 / Real.pi := by
+    unfold gchi0R gchi1R
     ring
-  have hcB_zero : cfg.cB.n = 0 → (OxCompact.qrToQ cfg.cB : ℝ) = 0 := fun h => by rw [qrToQ_cast_r];
+  have hcB_zero : cfg.cB.n = 0 → (OxCompact.qrToQ cfg.cB : ℝ) = 0 := fun h => by
+    rw [qrToQ_cast_r]
     simp [h]
   set gR : ℝ := (OxCompact.qrToQ cfg.gQ : ℝ)
   set cBR : ℝ := (OxCompact.qrToQ cfg.cB : ℝ)
@@ -232,8 +239,9 @@ private theorem diffC_core_encl (cfg : RestFormulaCfg) (axis k : Fin 6) {b : CBo
         · simp [h0, beq_false_of_ne (fun he => h0 (Fin.ext he))]
       cases hbk : (k.val == 0 && cfg.cB.n != 0) <;> cases hba : (axis.val == 0 && cfg.cB.n != 0) <;>
         (dsimp only [daB]; rw [ha', hba]; simp only [Bool.false_eq_true, ↓reduceIte]) <;>
-        first | (convert hpk0 x hx using 1 <;> (try rfl) <;> ring) | (convert siMem_subK (hpk0 x hx)
-          hcB using 1 <;> (try rfl) <;> ring)
+        first
+        | convert hpk0 x hx using 1 <;> (try rfl) <;> ring
+        | convert siMem_subK (hpk0 x hx) hcB using 1 <;> (try rfl) <;> ring
     · intro x hx
       have hk' : (if k = 0 then cBR else 0) = if k.val == 0 && cfg.cB.n != 0 then cBR else 0 := by
         by_cases h0 : k = 0
@@ -241,8 +249,9 @@ private theorem diffC_core_encl (cfg : RestFormulaCfg) (axis k : Fin 6) {b : CBo
         · simp [h0, beq_false_of_ne (fun he => h0 (Fin.ext he))]
       cases hbk : (k.val == 0 && cfg.cB.n != 0) <;> cases hba : (axis.val == 0 && cfg.cB.n != 0) <;>
         (dsimp only [dkB]; rw [hk', hbk]; simp only [Bool.false_eq_true, ↓reduceIte]) <;>
-        first | (convert hpa0 x hx using 1 <;> (try rfl) <;> ring) | (convert siMem_addK (hpa0 x hx)
-          hcB using 1 <;> (try rfl) <;> ring)
+        first
+        | convert hpa0 x hx using 1 <;> (try rfl) <;> ring
+        | convert siMem_addK (hpa0 x hx) hcB using 1 <;> (try rfl) <;> ring
   cases hlk : cfg.lmMask k <;> cases hla : cfg.lmMask axis <;>
     simp only [hlk, hla, Bool.true_and, Bool.false_and, Bool.not_true, Bool.not_false,
       Bool.false_eq_true, ↓reduceIte]
@@ -257,9 +266,11 @@ private theorem diffC_core_encl (cfg : RestFormulaCfg) (axis k : Fin 6) {b : CBo
     gR))) (cKA := gchi1R * gR)
       (fun x => by unfold diffCFun restDerivCoef; simp only [hlk, hla, Bool.false_eq_true,
         ↓reduceIte, dkB, daB, gR, cBR]; rw [← hgchi_rel]; split_ifs <;> ring)
-      (by convert siMem_addK (siMem_mul56K hg0 (siMem_subK (hb.c_mem k) (hb.c_mem axis)))
-        (siMem_mul56K (siMem_mul56K hg1 (hb.c_mem axis)) (siMem_subK (hb.c_mem k) aC63_25_mem))
-        using 1; ring)
+      (by
+        convert siMem_addK (siMem_mul56K hg0 (siMem_subK (hb.c_mem k) (hb.c_mem axis)))
+          (siMem_mul56K (siMem_mul56K hg1 (hb.c_mem axis)) (siMem_subK (hb.c_mem k) aC63_25_mem))
+          using 1
+        ring)
       (by convert siMem_addK hg0 (siMem_mul56K hg1 (hb.c_mem axis)) using 1)
       (by convert siMem_addK (siMem_negK hg0) (siMem_mul56K hg1 (siMem_subK (hb.c_mem k)
         aC63_25_mem)) using 1; ring)
@@ -343,9 +354,9 @@ private theorem yk_diffC_derivs (axis k : Fin 6) (hak : axis ≠ k) (c0 cK cA cK
       have hd := ((hasDerivAt_const (x j) cA).add (hyk.const_mul cKA)).mul hyk
       refine hd.congr_deriv ?_
       by_cases hjk : j = k
-      · subst hjk; simp [hak]
+      · subst hjk; simp
       · simp [hjk, Ne.symm hjk]
-    · simp only [hik, hia, ↓reduceIte, partial1]; simp
+    · simp only [hik, hia, ↓reduceIte]; simp
 
 theorem mulDxBy2Term_encl {b : CBox6} (cfg : RestFormulaCfg) (axis k : Fin 6) (hno : axis.val % 3 ≠
   k.val % 3)
@@ -499,212 +510,91 @@ theorem mulDxBy2Term_encl {b : CBox6} (cfg : RestFormulaCfg) (axis k : Fin 6) (h
       have hpk_alt := siMem_addK (siMem_mul56K (hdpK x hx) (hYk x hx)) (siMem_ziInfA hdV (hsub_dv
         (hdpK x hx) (hdpA _ hdx.mid_mem)))
       exact h2_bd siMem_zero hpk_alt (hbpa _ hdx.mid_mem) x hx)
-    rcases fin6_s axis with rfl | rfl | rfl | rfl | rfl | rfl <;> rcases fin6_s k with rfl | rfl |
-      rfl | rfl | rfl | rfl
-
+    let g (x : Fin 6 → ℝ) := (c0 + cK * x k + cA * x axis + cKA * x k * x axis) * x k
+    have hak : axis ≠ k := fun h => hno (by rw [h])
+    have hmida : siMem (siMul56K dgA (box.c.get k)) (partial1 axis g (boxMidV2 b)) := by
+      simpa only [g, hgp1, hak, ↓reduceIte] using hbga
+    have hmidk : siMem (siAddK (siMul56K dgK (box.c.get k)) dV) (partial1 k g (boxMidV2 b)) := by
+      simpa only [g, hgp1, ↓reduceIte] using hbgk
+    have hvala x (hx : boxMemV2 b x) : siMem (siMul56K dpA (ziInfA (box.c.get k) (box.w.get k)))
+        (partial1 axis g x) := by
+      simpa only [g, hgp1, hak, ↓reduceIte] using hbpa x hx
+    have hvalk x (hx : boxMemV2 b x) : siMem (siAddK (siMul56K dpK (ziInfA (box.c.get k) (box.w.get k)))
+        (ziInfA dV (Nat.add (ztMulA (ziAbsA dpK) (box.w.get k))
+          (ztMulA (ziAbsA dpA) (box.w.get axis))))) (partial1 k g x) := by
+      simpa only [g, hgp1, ↓reduceIte] using hbpk x hx
+    have hdiagA ξ (_ : boxMemV2 b ξ) : siMem .zero (partial2 axis axis g ξ) := by
+      simpa only [g, hgp2, hak, ↓reduceIte] using siMem_zero
+    have hdiagK ξ (hξ : boxMemV2 b ξ) : siMem (siDblK dpK) (partial2 k k g ξ) := by
+      simpa only [g, hgp2, ↓reduceIte] using hbhkk ξ hξ
+    have hcrossKA ξ (hξ : boxMemV2 b ξ) : siMem (siAddK (siMul56K dhKA (ziInfA (box.c.get k) (box.w.get k))) dpA)
+        (partial2 k axis g ξ) := by
+      simpa only [g, hgp2, hak, ↓reduceIte] using hbhka ξ hξ
+    have hcrossAK ξ (hξ : boxMemV2 b ξ) : siMem (siAddK (siMul56K dhKA (ziInfA (box.c.get k) (box.w.get k))) dpA)
+        (partial2 axis k g ξ) := by
+      simpa only [g, hgp2, hak, ↓reduceIte] using hbhka ξ hξ
+    have hcd (x : Fin 6 → ℝ) (_ : boxMemV2 b x) : ContDiffAt ℝ 2 g x := hgC2.contDiffAt
+    rcases fin6_s axis with rfl | rfl | rfl | rfl | rfl | rfl <;>
+      rcases fin6_s k with rfl | rfl | rfl | rfl | rfl | rfl
     · exact absurd rfl hno
-    · exact mulAJ2_01_encl hdx (fun x _ => hgC2.contDiffAt) hdep1 hdep2 hdvb hdpb hbv (by rw [hgp1];
-      simp only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbga) (by rw [hgp1]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbgk) hbvb (fun x hx => by rw [hgp1]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpa x hx) (fun x hx => by rw [hgp1]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpk x hx) (fun _ _ => by rw [hgp2]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact siMem_zero) (fun ξ hξ => by rw [partial2_comm
-      hgC2.contDiffAt, hgp2]; simp only [Fin.isValue, ↓reduceIte, Fin.reduceEq]; exact hbhka ξ hξ)
-      (fun ξ hξ => by rw [hgp2]; simp only [Fin.isValue, ↓reduceIte]; exact hbhkk ξ hξ)
-    · exact mulAJ2_02_encl hdx (fun x _ => hgC2.contDiffAt) hdep1 hdep2 hdvb hdpb hbv (by rw [hgp1];
-      simp only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbga) (by rw [hgp1]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbgk) hbvb (fun x hx => by rw [hgp1]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpa x hx) (fun x hx => by rw [hgp1]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpk x hx) (fun _ _ => by rw [hgp2]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact siMem_zero) (fun ξ hξ => by rw [partial2_comm
-      hgC2.contDiffAt, hgp2]; simp only [Fin.isValue, ↓reduceIte, Fin.reduceEq]; exact hbhka ξ hξ)
-      (fun ξ hξ => by rw [hgp2]; simp only [Fin.isValue, ↓reduceIte]; exact hbhkk ξ hξ)
+    · exact mulAJ2_01_encl hdx hcd hdep1 hdep2 hdvb hdpb hbv
+        hmida hmidk hbvb hvala hvalk hdiagA hcrossKA hdiagK
+    · exact mulAJ2_02_encl hdx hcd hdep1 hdep2 hdvb hdpb hbv
+        hmida hmidk hbvb hvala hvalk hdiagA hcrossKA hdiagK
     · exact absurd rfl hno
-    · exact mulAJ2_04_encl hdx (fun x _ => hgC2.contDiffAt) hdep1 hdep2 hdvb hdpb hbv (by rw [hgp1];
-      simp only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbga) (by rw [hgp1]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbgk) hbvb (fun x hx => by rw [hgp1]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpa x hx) (fun x hx => by rw [hgp1]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpk x hx) (fun _ _ => by rw [hgp2]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact siMem_zero) (fun ξ hξ => by rw [partial2_comm
-      hgC2.contDiffAt, hgp2]; simp only [Fin.isValue, ↓reduceIte, Fin.reduceEq]; exact hbhka ξ hξ)
-      (fun ξ hξ => by rw [hgp2]; simp only [Fin.isValue, ↓reduceIte]; exact hbhkk ξ hξ)
-    · exact mulAJ2_05_encl hdx (fun x _ => hgC2.contDiffAt) hdep1 hdep2 hdvb hdpb hbv (by rw [hgp1];
-      simp only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbga) (by rw [hgp1]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbgk) hbvb (fun x hx => by rw [hgp1]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpa x hx) (fun x hx => by rw [hgp1]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpk x hx) (fun _ _ => by rw [hgp2]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact siMem_zero) (fun ξ hξ => by rw [partial2_comm
-      hgC2.contDiffAt, hgp2]; simp only [Fin.isValue, ↓reduceIte, Fin.reduceEq]; exact hbhka ξ hξ)
-      (fun ξ hξ => by rw [hgp2]; simp only [Fin.isValue, ↓reduceIte]; exact hbhkk ξ hξ)
-    · exact mulAJ2_01_encl hdx (fun x _ => hgC2.contDiffAt) hdep1_s hdep2_s hdvb hdpb hbv (by rw
-      [hgp1]; simp only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbgk) (by rw [hgp1]; simp
-      only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbga) hbvb (fun x hx => by rw [hgp1]; simp
-      only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpk x hx) (fun x hx => by rw [hgp1]; simp
-      only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpa x hx) (fun ξ hξ => by rw [hgp2]; simp
-      only [Fin.isValue, ↓reduceIte]; exact hbhkk ξ hξ) (fun ξ hξ => by rw [hgp2]; simp only
-      [Fin.isValue, ↓reduceIte, Fin.reduceEq]; exact hbhka ξ hξ) (fun _ _ => by rw [hgp2]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact siMem_zero)
+    · exact mulAJ2_04_encl hdx hcd hdep1 hdep2 hdvb hdpb hbv
+        hmida hmidk hbvb hvala hvalk hdiagA hcrossKA hdiagK
+    · exact mulAJ2_05_encl hdx hcd hdep1 hdep2 hdvb hdpb hbv
+        hmida hmidk hbvb hvala hvalk hdiagA hcrossKA hdiagK
+    · exact mulAJ2_01_encl hdx hcd hdep1_s hdep2_s hdvb hdpb hbv
+        hmidk hmida hbvb hvalk hvala hdiagK hcrossAK hdiagA
     · exact absurd rfl hno
-    · exact mulAJ2_12_encl hdx (fun x _ => hgC2.contDiffAt) hdep1 hdep2 hdvb hdpb hbv (by rw [hgp1];
-      simp only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbga) (by rw [hgp1]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbgk) hbvb (fun x hx => by rw [hgp1]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpa x hx) (fun x hx => by rw [hgp1]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpk x hx) (fun _ _ => by rw [hgp2]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact siMem_zero) (fun ξ hξ => by rw [partial2_comm
-      hgC2.contDiffAt, hgp2]; simp only [Fin.isValue, ↓reduceIte, Fin.reduceEq]; exact hbhka ξ hξ)
-      (fun ξ hξ => by rw [hgp2]; simp only [Fin.isValue, ↓reduceIte]; exact hbhkk ξ hξ)
-    · exact mulAJ2_13_encl hdx (fun x _ => hgC2.contDiffAt) hdep1 hdep2 hdvb hdpb hbv (by rw [hgp1];
-      simp only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbga) (by rw [hgp1]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbgk) hbvb (fun x hx => by rw [hgp1]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpa x hx) (fun x hx => by rw [hgp1]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpk x hx) (fun _ _ => by rw [hgp2]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact siMem_zero) (fun ξ hξ => by rw [partial2_comm
-      hgC2.contDiffAt, hgp2]; simp only [Fin.isValue, ↓reduceIte, Fin.reduceEq]; exact hbhka ξ hξ)
-      (fun ξ hξ => by rw [hgp2]; simp only [Fin.isValue, ↓reduceIte]; exact hbhkk ξ hξ)
+    · exact mulAJ2_12_encl hdx hcd hdep1 hdep2 hdvb hdpb hbv
+        hmida hmidk hbvb hvala hvalk hdiagA hcrossKA hdiagK
+    · exact mulAJ2_13_encl hdx hcd hdep1 hdep2 hdvb hdpb hbv
+        hmida hmidk hbvb hvala hvalk hdiagA hcrossKA hdiagK
     · exact absurd rfl hno
-    · exact mulAJ2_15_encl hdx (fun x _ => hgC2.contDiffAt) hdep1 hdep2 hdvb hdpb hbv (by rw [hgp1];
-      simp only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbga) (by rw [hgp1]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbgk) hbvb (fun x hx => by rw [hgp1]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpa x hx) (fun x hx => by rw [hgp1]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpk x hx) (fun _ _ => by rw [hgp2]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact siMem_zero) (fun ξ hξ => by rw [partial2_comm
-      hgC2.contDiffAt, hgp2]; simp only [Fin.isValue, ↓reduceIte, Fin.reduceEq]; exact hbhka ξ hξ)
-      (fun ξ hξ => by rw [hgp2]; simp only [Fin.isValue, ↓reduceIte]; exact hbhkk ξ hξ)
-    · exact mulAJ2_02_encl hdx (fun x _ => hgC2.contDiffAt) hdep1_s hdep2_s hdvb hdpb hbv (by rw
-      [hgp1]; simp only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbgk) (by rw [hgp1]; simp
-      only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbga) hbvb (fun x hx => by rw [hgp1]; simp
-      only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpk x hx) (fun x hx => by rw [hgp1]; simp
-      only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpa x hx) (fun ξ hξ => by rw [hgp2]; simp
-      only [Fin.isValue, ↓reduceIte]; exact hbhkk ξ hξ) (fun ξ hξ => by rw [hgp2]; simp only
-      [Fin.isValue, ↓reduceIte, Fin.reduceEq]; exact hbhka ξ hξ) (fun _ _ => by rw [hgp2]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact siMem_zero)
-    · exact mulAJ2_12_encl hdx (fun x _ => hgC2.contDiffAt) hdep1_s hdep2_s hdvb hdpb hbv (by rw
-      [hgp1]; simp only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbgk) (by rw [hgp1]; simp
-      only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbga) hbvb (fun x hx => by rw [hgp1]; simp
-      only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpk x hx) (fun x hx => by rw [hgp1]; simp
-      only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpa x hx) (fun ξ hξ => by rw [hgp2]; simp
-      only [Fin.isValue, ↓reduceIte]; exact hbhkk ξ hξ) (fun ξ hξ => by rw [hgp2]; simp only
-      [Fin.isValue, ↓reduceIte, Fin.reduceEq]; exact hbhka ξ hξ) (fun _ _ => by rw [hgp2]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact siMem_zero)
+    · exact mulAJ2_15_encl hdx hcd hdep1 hdep2 hdvb hdpb hbv
+        hmida hmidk hbvb hvala hvalk hdiagA hcrossKA hdiagK
+    · exact mulAJ2_02_encl hdx hcd hdep1_s hdep2_s hdvb hdpb hbv
+        hmidk hmida hbvb hvalk hvala hdiagK hcrossAK hdiagA
+    · exact mulAJ2_12_encl hdx hcd hdep1_s hdep2_s hdvb hdpb hbv
+        hmidk hmida hbvb hvalk hvala hdiagK hcrossAK hdiagA
     · exact absurd rfl hno
-    · exact mulAJ2_23_encl hdx (fun x _ => hgC2.contDiffAt) hdep1 hdep2 hdvb hdpb hbv (by rw [hgp1];
-      simp only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbga) (by rw [hgp1]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbgk) hbvb (fun x hx => by rw [hgp1]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpa x hx) (fun x hx => by rw [hgp1]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpk x hx) (fun _ _ => by rw [hgp2]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact siMem_zero) (fun ξ hξ => by rw [partial2_comm
-      hgC2.contDiffAt, hgp2]; simp only [Fin.isValue, ↓reduceIte, Fin.reduceEq]; exact hbhka ξ hξ)
-      (fun ξ hξ => by rw [hgp2]; simp only [Fin.isValue, ↓reduceIte]; exact hbhkk ξ hξ)
-    · exact mulAJ2_24_encl hdx (fun x _ => hgC2.contDiffAt) hdep1 hdep2 hdvb hdpb hbv (by rw [hgp1];
-      simp only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbga) (by rw [hgp1]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbgk) hbvb (fun x hx => by rw [hgp1]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpa x hx) (fun x hx => by rw [hgp1]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpk x hx) (fun _ _ => by rw [hgp2]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact siMem_zero) (fun ξ hξ => by rw [partial2_comm
-      hgC2.contDiffAt, hgp2]; simp only [Fin.isValue, ↓reduceIte, Fin.reduceEq]; exact hbhka ξ hξ)
-      (fun ξ hξ => by rw [hgp2]; simp only [Fin.isValue, ↓reduceIte]; exact hbhkk ξ hξ)
+    · exact mulAJ2_23_encl hdx hcd hdep1 hdep2 hdvb hdpb hbv
+        hmida hmidk hbvb hvala hvalk hdiagA hcrossKA hdiagK
+    · exact mulAJ2_24_encl hdx hcd hdep1 hdep2 hdvb hdpb hbv
+        hmida hmidk hbvb hvala hvalk hdiagA hcrossKA hdiagK
     · exact absurd rfl hno
     · exact absurd rfl hno
-    · exact mulAJ2_13_encl hdx (fun x _ => hgC2.contDiffAt) hdep1_s hdep2_s hdvb hdpb hbv (by rw
-      [hgp1]; simp only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbgk) (by rw [hgp1]; simp
-      only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbga) hbvb (fun x hx => by rw [hgp1]; simp
-      only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpk x hx) (fun x hx => by rw [hgp1]; simp
-      only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpa x hx) (fun ξ hξ => by rw [hgp2]; simp
-      only [Fin.isValue, ↓reduceIte]; exact hbhkk ξ hξ) (fun ξ hξ => by rw [hgp2]; simp only
-      [Fin.isValue, ↓reduceIte, Fin.reduceEq]; exact hbhka ξ hξ) (fun _ _ => by rw [hgp2]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact siMem_zero)
-    · exact mulAJ2_23_encl hdx (fun x _ => hgC2.contDiffAt) hdep1_s hdep2_s hdvb hdpb hbv (by rw
-      [hgp1]; simp only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbgk) (by rw [hgp1]; simp
-      only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbga) hbvb (fun x hx => by rw [hgp1]; simp
-      only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpk x hx) (fun x hx => by rw [hgp1]; simp
-      only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpa x hx) (fun ξ hξ => by rw [hgp2]; simp
-      only [Fin.isValue, ↓reduceIte]; exact hbhkk ξ hξ) (fun ξ hξ => by rw [hgp2]; simp only
-      [Fin.isValue, ↓reduceIte, Fin.reduceEq]; exact hbhka ξ hξ) (fun _ _ => by rw [hgp2]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact siMem_zero)
+    · exact mulAJ2_13_encl hdx hcd hdep1_s hdep2_s hdvb hdpb hbv
+        hmidk hmida hbvb hvalk hvala hdiagK hcrossAK hdiagA
+    · exact mulAJ2_23_encl hdx hcd hdep1_s hdep2_s hdvb hdpb hbv
+        hmidk hmida hbvb hvalk hvala hdiagK hcrossAK hdiagA
     · exact absurd rfl hno
-    · exact mulAJ2_34_encl hdx (fun x _ => hgC2.contDiffAt) hdep1 hdep2 hdvb hdpb hbv (by rw [hgp1];
-      simp only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbga) (by rw [hgp1]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbgk) hbvb (fun x hx => by rw [hgp1]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpa x hx) (fun x hx => by rw [hgp1]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpk x hx) (fun _ _ => by rw [hgp2]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact siMem_zero) (fun ξ hξ => by rw [partial2_comm
-      hgC2.contDiffAt, hgp2]; simp only [Fin.isValue, ↓reduceIte, Fin.reduceEq]; exact hbhka ξ hξ)
-      (fun ξ hξ => by rw [hgp2]; simp only [Fin.isValue, ↓reduceIte]; exact hbhkk ξ hξ)
-    · exact mulAJ2_35_encl hdx (fun x _ => hgC2.contDiffAt) hdep1 hdep2 hdvb hdpb hbv (by rw [hgp1];
-      simp only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbga) (by rw [hgp1]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbgk) hbvb (fun x hx => by rw [hgp1]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpa x hx) (fun x hx => by rw [hgp1]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpk x hx) (fun _ _ => by rw [hgp2]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact siMem_zero) (fun ξ hξ => by rw [partial2_comm
-      hgC2.contDiffAt, hgp2]; simp only [Fin.isValue, ↓reduceIte, Fin.reduceEq]; exact hbhka ξ hξ)
-      (fun ξ hξ => by rw [hgp2]; simp only [Fin.isValue, ↓reduceIte]; exact hbhkk ξ hξ)
-    · exact mulAJ2_04_encl hdx (fun x _ => hgC2.contDiffAt) hdep1_s hdep2_s hdvb hdpb hbv (by rw
-      [hgp1]; simp only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbgk) (by rw [hgp1]; simp
-      only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbga) hbvb (fun x hx => by rw [hgp1]; simp
-      only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpk x hx) (fun x hx => by rw [hgp1]; simp
-      only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpa x hx) (fun ξ hξ => by rw [hgp2]; simp
-      only [Fin.isValue, ↓reduceIte]; exact hbhkk ξ hξ) (fun ξ hξ => by rw [hgp2]; simp only
-      [Fin.isValue, ↓reduceIte, Fin.reduceEq]; exact hbhka ξ hξ) (fun _ _ => by rw [hgp2]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact siMem_zero)
+    · exact mulAJ2_34_encl hdx hcd hdep1 hdep2 hdvb hdpb hbv
+        hmida hmidk hbvb hvala hvalk hdiagA hcrossKA hdiagK
+    · exact mulAJ2_35_encl hdx hcd hdep1 hdep2 hdvb hdpb hbv
+        hmida hmidk hbvb hvala hvalk hdiagA hcrossKA hdiagK
+    · exact mulAJ2_04_encl hdx hcd hdep1_s hdep2_s hdvb hdpb hbv
+        hmidk hmida hbvb hvalk hvala hdiagK hcrossAK hdiagA
     · exact absurd rfl hno
-    · exact mulAJ2_24_encl hdx (fun x _ => hgC2.contDiffAt) hdep1_s hdep2_s hdvb hdpb hbv (by rw
-      [hgp1]; simp only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbgk) (by rw [hgp1]; simp
-      only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbga) hbvb (fun x hx => by rw [hgp1]; simp
-      only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpk x hx) (fun x hx => by rw [hgp1]; simp
-      only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpa x hx) (fun ξ hξ => by rw [hgp2]; simp
-      only [Fin.isValue, ↓reduceIte]; exact hbhkk ξ hξ) (fun ξ hξ => by rw [hgp2]; simp only
-      [Fin.isValue, ↓reduceIte, Fin.reduceEq]; exact hbhka ξ hξ) (fun _ _ => by rw [hgp2]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact siMem_zero)
-    · exact mulAJ2_34_encl hdx (fun x _ => hgC2.contDiffAt) hdep1_s hdep2_s hdvb hdpb hbv (by rw
-      [hgp1]; simp only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbgk) (by rw [hgp1]; simp
-      only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbga) hbvb (fun x hx => by rw [hgp1]; simp
-      only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpk x hx) (fun x hx => by rw [hgp1]; simp
-      only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpa x hx) (fun ξ hξ => by rw [hgp2]; simp
-      only [Fin.isValue, ↓reduceIte]; exact hbhkk ξ hξ) (fun ξ hξ => by rw [hgp2]; simp only
-      [Fin.isValue, ↓reduceIte, Fin.reduceEq]; exact hbhka ξ hξ) (fun _ _ => by rw [hgp2]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact siMem_zero)
+    · exact mulAJ2_24_encl hdx hcd hdep1_s hdep2_s hdvb hdpb hbv
+        hmidk hmida hbvb hvalk hvala hdiagK hcrossAK hdiagA
+    · exact mulAJ2_34_encl hdx hcd hdep1_s hdep2_s hdvb hdpb hbv
+        hmidk hmida hbvb hvalk hvala hdiagK hcrossAK hdiagA
     · exact absurd rfl hno
-    · exact mulAJ2_45_encl hdx (fun x _ => hgC2.contDiffAt) hdep1 hdep2 hdvb hdpb hbv (by rw [hgp1];
-      simp only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbga) (by rw [hgp1]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbgk) hbvb (fun x hx => by rw [hgp1]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpa x hx) (fun x hx => by rw [hgp1]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpk x hx) (fun _ _ => by rw [hgp2]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact siMem_zero) (fun ξ hξ => by rw [partial2_comm
-      hgC2.contDiffAt, hgp2]; simp only [Fin.isValue, ↓reduceIte, Fin.reduceEq]; exact hbhka ξ hξ)
-      (fun ξ hξ => by rw [hgp2]; simp only [Fin.isValue, ↓reduceIte]; exact hbhkk ξ hξ)
-    · exact mulAJ2_05_encl hdx (fun x _ => hgC2.contDiffAt) hdep1_s hdep2_s hdvb hdpb hbv (by rw
-      [hgp1]; simp only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbgk) (by rw [hgp1]; simp
-      only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbga) hbvb (fun x hx => by rw [hgp1]; simp
-      only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpk x hx) (fun x hx => by rw [hgp1]; simp
-      only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpa x hx) (fun ξ hξ => by rw [hgp2]; simp
-      only [Fin.isValue, ↓reduceIte]; exact hbhkk ξ hξ) (fun ξ hξ => by rw [hgp2]; simp only
-      [Fin.isValue, ↓reduceIte, Fin.reduceEq]; exact hbhka ξ hξ) (fun _ _ => by rw [hgp2]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact siMem_zero)
-    · exact mulAJ2_15_encl hdx (fun x _ => hgC2.contDiffAt) hdep1_s hdep2_s hdvb hdpb hbv (by rw
-      [hgp1]; simp only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbgk) (by rw [hgp1]; simp
-      only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbga) hbvb (fun x hx => by rw [hgp1]; simp
-      only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpk x hx) (fun x hx => by rw [hgp1]; simp
-      only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpa x hx) (fun ξ hξ => by rw [hgp2]; simp
-      only [Fin.isValue, ↓reduceIte]; exact hbhkk ξ hξ) (fun ξ hξ => by rw [hgp2]; simp only
-      [Fin.isValue, ↓reduceIte, Fin.reduceEq]; exact hbhka ξ hξ) (fun _ _ => by rw [hgp2]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact siMem_zero)
+    · exact mulAJ2_45_encl hdx hcd hdep1 hdep2 hdvb hdpb hbv
+        hmida hmidk hbvb hvala hvalk hdiagA hcrossKA hdiagK
+    · exact mulAJ2_05_encl hdx hcd hdep1_s hdep2_s hdvb hdpb hbv
+        hmidk hmida hbvb hvalk hvala hdiagK hcrossAK hdiagA
+    · exact mulAJ2_15_encl hdx hcd hdep1_s hdep2_s hdvb hdpb hbv
+        hmidk hmida hbvb hvalk hvala hdiagK hcrossAK hdiagA
     · exact absurd rfl hno
-    · exact mulAJ2_35_encl hdx (fun x _ => hgC2.contDiffAt) hdep1_s hdep2_s hdvb hdpb hbv (by rw
-      [hgp1]; simp only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbgk) (by rw [hgp1]; simp
-      only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbga) hbvb (fun x hx => by rw [hgp1]; simp
-      only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpk x hx) (fun x hx => by rw [hgp1]; simp
-      only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpa x hx) (fun ξ hξ => by rw [hgp2]; simp
-      only [Fin.isValue, ↓reduceIte]; exact hbhkk ξ hξ) (fun ξ hξ => by rw [hgp2]; simp only
-      [Fin.isValue, ↓reduceIte, Fin.reduceEq]; exact hbhka ξ hξ) (fun _ _ => by rw [hgp2]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact siMem_zero)
-    · exact mulAJ2_45_encl hdx (fun x _ => hgC2.contDiffAt) hdep1_s hdep2_s hdvb hdpb hbv (by rw
-      [hgp1]; simp only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbgk) (by rw [hgp1]; simp
-      only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbga) hbvb (fun x hx => by rw [hgp1]; simp
-      only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpk x hx) (fun x hx => by rw [hgp1]; simp
-      only [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact hbpa x hx) (fun ξ hξ => by rw [hgp2]; simp
-      only [Fin.isValue, ↓reduceIte]; exact hbhkk ξ hξ) (fun ξ hξ => by rw [hgp2]; simp only
-      [Fin.isValue, ↓reduceIte, Fin.reduceEq]; exact hbhka ξ hξ) (fun _ _ => by rw [hgp2]; simp only
-      [Fin.isValue, Fin.reduceEq, ↓reduceIte]; exact siMem_zero)
+    · exact mulAJ2_35_encl hdx hcd hdep1_s hdep2_s hdvb hdpb hbv
+        hmidk hmida hbvb hvalk hvala hdiagK hcrossAK hdiagA
+    · exact mulAJ2_45_encl hdx hcd hdep1_s hdep2_s hdvb hdpb hbv
+        hmidk hmida hbvb hvalk hvala hdiagK hcrossAK hdiagA
     · exact absurd rfl hno
   unfold mulDxBy2Term
   generalize cfg.lmMask k = b1 at hdV0 hdgK0 hdgA0 hdhKA0 hdpK0 hdpA0 ⊢
@@ -790,8 +680,8 @@ theorem mkOppTermAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
            (⟨n, hn⟩ : Fin 6) = opp) then hka
          else .zero) := fun m n hm hn => by
       simp only [Fin.ext_iff, Bool.and_eq_true, Bool.or_eq_true, beq_iff_eq, and_comm, or_comm]
-    fin_cases i <;> fin_cases j <;> first | exact hval _ _ (by decide) (by decide) | exact hsym _ _
-      (by decide) (by decide)
+    fin_cases i <;> fin_cases j <;>
+      first | exact hval _ _ (by decide) (by decide) | exact hsym _ _ (by decide) (by decide)
   refine ⟨hv, fun x _ => hgC2.contDiffAt.add hgC2.contDiffAt,
     siMem_dblK (siMem_mul56K hdV (hb.c_mem opp)), ?_, ?_⟩
   · intro i; have hm := sBoxOk_mid_mem hb
@@ -812,17 +702,13 @@ theorem mkOppTermAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
     have hkk := siMem_dblK (siMem_dblK (hdpK ξ hξ))
     have hka := siMem_dblK (siMem_addK (siMem_mul56K hdhKA (hYk ξ hξ)) (hdpA ξ hξ))
     by_cases hi1 : i = opp <;> by_cases hj1 : j = opp
-    · subst i; subst j; simp only [and_self, ↓reduceIte]; convert hkk using 1 <;> (try rfl) <;> ring
+    · subst i; subst j; simp only [and_self, ↓reduceIte]; convert hkk using 1; ring
     · subst i; by_cases hj2 : j = axis
-      · subst j; simp only [hj1, and_false, ↓reduceIte, true_and, true_or]; convert hka using 1 <;>
-        (try rfl) <;> ring
-      · simp only [hj1, hj2, hao, and_false, false_and, or_self, ↓reduceIte, add_zero]; exact
-        siMem_zero
+      · subst j; simp only [hj1, and_false, ↓reduceIte, true_and, true_or]; exact hka
+      · simpa [hj1, hj2] using siMem_zero
     · subst j; by_cases hi2 : i = axis
-      · subst i; simp only [hi1, false_and, ↓reduceIte, and_true, or_true]; convert hka using 1 <;>
-        (try rfl) <;> ring
-      · simp only [hi1, hi2, hao, and_false, false_and, or_self, ↓reduceIte, add_zero]; exact
-        siMem_zero
+      · subst i; simp only [hi1, false_and, ↓reduceIte, and_true, or_true]; exact hka
+      · simpa [hi1, hi2] using siMem_zero
     · simp only [hi1, hj1, false_and, and_false, or_self, ↓reduceIte, ite_self, add_zero]; exact
       siMem_zero
 
@@ -830,30 +716,61 @@ theorem mkOppTermAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
 
 private theorem box_shared_mems {b : CBox6} (hv : boxValidB b.lo b.hi = true) :
     let box := mkSBox56 b
-    let y0 := box.c.c0; let y1 := box.c.c1; let y2 := box.c.c2; let y3 := box.c.c3; let y4 :=
-      box.c.c4; let y5 := box.c.c5
-    let Y0 := ziInfA y0 box.w.w0; let Y1 := ziInfA y1 box.w.w1; let Y2 := ziInfA y2 box.w.w2
-    let Y3 := ziInfA y3 box.w.w3; let Y4 := ziInfA y4 box.w.w4; let Y5 := ziInfA y5 box.w.w5
+    let y0 := box.c.c0
+    let y1 := box.c.c1
+    let y2 := box.c.c2
+    let y3 := box.c.c3
+    let y4 :=
+      box.c.c4
+    let y5 := box.c.c5
+    let Y0 := ziInfA y0 box.w.w0
+    let Y1 := ziInfA y1 box.w.w1
+    let Y2 := ziInfA y2 box.w.w2
+    let Y3 := ziInfA y3 box.w.w3
+    let Y4 := ziInfA y4 box.w.w4
+    let Y5 := ziInfA y5 box.w.w5
     let x0 := siMul56K y0 y0; let x1 := siMul56K y1 y1; let x2 := siMul56K y2 y2
     let x3 := siMul56K y3 y3; let x4 := siMul56K y4 y4; let x5 := siMul56K y5 y5
     let X0 := siMul56K Y0 Y0; let X1 := siMul56K Y1 Y1; let X2 := siMul56K Y2 Y2
     let X3 := siMul56K Y3 Y3; let X4 := siMul56K Y4 Y4; let X5 := siMul56K Y5 Y5
     let S := siAddK (siAddK (siAddK x0 x1) x2) (siAddK (siAddK x3 x4) x5)
     let y10 := siDblK (siDblK (siMul56K Y1 Y0))
-    let y20 := siDblK (siDblK (siMul56K Y2 Y0)); let y21 := siDblK (siDblK (siMul56K Y2 Y1))
-    let y30 := siDblK (siDblK (siMul56K Y3 Y0)); let y31 := siDblK (siDblK (siMul56K Y3 Y1)); let
-      y32 := siDblK (siDblK (siMul56K Y3 Y2))
-    let y40 := siDblK (siDblK (siMul56K Y4 Y0)); let y41 := siDblK (siDblK (siMul56K Y4 Y1)); let
-      y42 := siDblK (siDblK (siMul56K Y4 Y2)); let y43 := siDblK (siDblK (siMul56K Y4 Y3))
-    let y50 := siDblK (siDblK (siMul56K Y5 Y0)); let y51 := siDblK (siDblK (siMul56K Y5 Y1)); let
-      y52 := siDblK (siDblK (siMul56K Y5 Y2)); let y53 := siDblK (siDblK (siMul56K Y5 Y3)); let y54
+    let y20 := siDblK (siDblK (siMul56K Y2 Y0))
+    let y21 := siDblK (siDblK (siMul56K Y2 Y1))
+    let y30 := siDblK (siDblK (siMul56K Y3 Y0))
+    let y31 := siDblK (siDblK (siMul56K Y3 Y1))
+    let y32 := siDblK (siDblK (siMul56K Y3 Y2))
+    let y40 := siDblK (siDblK (siMul56K Y4 Y0))
+    let y41 := siDblK (siDblK (siMul56K Y4 Y1))
+    let y42 := siDblK (siDblK (siMul56K Y4 Y2))
+    let y43 := siDblK (siDblK (siMul56K Y4 Y3))
+    let y50 := siDblK (siDblK (siMul56K Y5 Y0))
+    let y51 := siDblK (siDblK (siMul56K Y5 Y1))
+    let y52 := siDblK (siDblK (siMul56K Y5 Y2))
+    let y53 := siDblK (siDblK (siMul56K Y5 Y3))
+    let y54
       := siDblK (siDblK (siMul56K Y5 Y4))
-    (∀ i : Fin 6, siMem (match i.val with | 0 => y0 | 1 => y1 | 2 => y2 | 3 => y3 | 4 => y4 | _ =>
-      y5) (boxMidV2 b i)) ∧
-    (∀ i : Fin 6, siMem (match i.val with | 0 => x0 | 1 => x1 | 2 => x2 | 3 => x3 | 4 => x4 | _ =>
-      x5) (boxMidV2 b i * boxMidV2 b i)) ∧
-    (∀ ξ, boxMemV2 b ξ → ∀ i : Fin 6, siMem (match i.val with | 0 => X0 | 1 => X1 | 2 => X2 | 3 =>
-      X3 | 4 => X4 | _ => X5) (ξ i * ξ i)) ∧
+    (∀ i : Fin 6, siMem (match i.val with
+       | 0 => y0
+       | 1 => y1
+       | 2 => y2
+       | 3 => y3
+       | 4 => y4
+       | _ => y5) (boxMidV2 b i)) ∧
+    (∀ i : Fin 6, siMem (match i.val with
+       | 0 => x0
+       | 1 => x1
+       | 2 => x2
+       | 3 => x3
+       | 4 => x4
+       | _ => x5) (boxMidV2 b i * boxMidV2 b i)) ∧
+    (∀ ξ, boxMemV2 b ξ → ∀ i : Fin 6, siMem (match i.val with
+       | 0 => X0
+       | 1 => X1
+       | 2 => X2
+       | 3 => X3
+       | 4 => X4
+       | _ => X5) (ξ i * ξ i)) ∧
     siMem S (boxMidV2 b 0 * boxMidV2 b 0 + boxMidV2 b 1 * boxMidV2 b 1 + boxMidV2 b 2 * boxMidV2 b 2
       + boxMidV2 b 3 * boxMidV2 b 3 + boxMidV2 b 4 * boxMidV2 b 4 + boxMidV2 b 5 * boxMidV2 b 5) ∧
     (∀ ξ, boxMemV2 b ξ → ∀ i j : Fin 6, j.val < i.val → siMem (match i.val, j.val with
@@ -948,10 +865,12 @@ theorem evalRestDerivAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
          if axis.val < k1 then if k1 < k2 then (axis.val, k1, k2) else (axis.val, k2, k1)
          else if k2 < k1 then (k2, k1, axis.val)
          else if axis.val < k2 then (k1, axis.val, k2) else (k1, k2, axis.val)
-       let gw (j : Nat) := match j with | 0 => box.w.w0 | 1 => box.w.w1 | 2 => box.w.w2 | 3 =>
-         box.w.w3 | 4 => box.w.w4 | _ => box.w.w5
-       let gy (j : Nat) := match j with | 0 => box.c.c0 | 1 => box.c.c1 | 2 => box.c.c2 | 3 =>
-         box.c.c3 | 4 => box.c.c4 | _ => box.c.c5
+       let gw (j : Nat) := match j with
+         | 0 => box.w.w0 | 1 => box.w.w1 | 2 => box.w.w2
+         | 3 => box.w.w3 | 4 => box.w.w4 | _ => box.w.w5
+       let gy (j : Nat) := match j with
+         | 0 => box.c.c0 | 1 => box.c.c1 | 2 => box.c.c2
+         | 3 => box.c.c3 | 4 => box.c.c4 | _ => box.c.c5
        let gY (j : Nat) := ziInfA (gy j) (gw j)
        let gx (j : Nat) := siMul56K (gy j) (gy j)
        let gX (j : Nat) := siMul56K (gY j) (gY j)
@@ -986,16 +905,19 @@ theorem evalRestDerivAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
         by_cases c1 : axis.val < k1
         · rw [ite_eq_left c1] at ht
           by_cases c2 : k1 < k2
-          · rw [ite_eq_left c2] at ht; obtain ⟨e0, hr⟩ := Prod.mk.inj ht; obtain ⟨e1, e2⟩ := Prod.mk.inj
-            hr
+          · rw [ite_eq_left c2] at ht
+            obtain ⟨e0, hr⟩ := Prod.mk.inj ht
+            obtain ⟨e1, e2⟩ := Prod.mk.inj hr
             exact Or.inl ⟨Fin.ext e0, Fin.ext (hfk1.trans e1), Fin.ext (hfk2.trans e2)⟩
-          · rw [ite_eq_right c2] at ht; obtain ⟨e0, hr⟩ := Prod.mk.inj ht; obtain ⟨e1, e2⟩ := Prod.mk.inj
-            hr
+          · rw [ite_eq_right c2] at ht
+            obtain ⟨e0, hr⟩ := Prod.mk.inj ht
+            obtain ⟨e1, e2⟩ := Prod.mk.inj hr
             exact Or.inr (Or.inl ⟨Fin.ext e0, Fin.ext (hfk1.trans e2), Fin.ext (hfk2.trans e1)⟩)
         · rw [ite_eq_right c1] at ht
           by_cases c3 : k2 < k1
-          · rw [ite_eq_left c3] at ht; obtain ⟨e0, hr⟩ := Prod.mk.inj ht; obtain ⟨e1, e2⟩ := Prod.mk.inj
-            hr
+          · rw [ite_eq_left c3] at ht
+            obtain ⟨e0, hr⟩ := Prod.mk.inj ht
+            obtain ⟨e1, e2⟩ := Prod.mk.inj hr
             exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨Fin.ext e2, Fin.ext (hfk1.trans e1),
               Fin.ext (hfk2.trans e0)⟩))))
           · rw [ite_eq_right c3] at ht
@@ -1056,9 +978,14 @@ theorem evalRestDerivAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
       exact (funext fun x => congrArg (fun u => sf x * u⁻¹) (hidx_eq 3 4 5 h3 x).symm) ▸ hres'
   have hcongr : ∀ {f g : (Fin 6 → ℝ) → ℝ} {A : AJ}, f = g → AEncl b f A → AEncl b g A :=
     fun h hA => h ▸ hA
-  have hD_encl := mkDeltaA_encl hv hy hx hX (fun i => by rcases fin6_s i with rfl | rfl | rfl | rfl
-    | rfl | rfl <;> first | exact hdx0.v_mem | exact hdx1.v_mem | exact hdx2.v_mem | exact
-    hdx3.v_mem | exact hdx4.v_mem | exact hdx5.v_mem) hY
+  have hD_encl := mkDeltaA_encl hv hy hx hX (fun i => by
+    rcases fin6_s i with rfl | rfl | rfl | rfl | rfl | rfl
+    · exact hdx0.v_mem
+    · exact hdx1.v_mem
+    · exact hdx2.v_mem
+    · exact hdx3.v_mem
+    · exact hdx4.v_mem
+    · exact hdx5.v_mem) hY
   have hbody : ∀ {alg dxOpp D : AJ},
       AEncl b (fun x =>
         let gR : ℝ := (OxCompact.qrToQ cfg.gQ : ℝ)
@@ -1160,8 +1087,11 @@ theorem evalRestDerivAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
       · simp only [hbp, ↓reduceIte] at htail
         have h03 : axis = 0 ∨ axis = 3 := by
           have hb2 := (Bool.and_eq_true _ _).mp hbp |>.2
-          rcases fin6_s axis with rfl | rfl | rfl | rfl | rfl | rfl <;> first | exact Or.inl rfl |
-            exact Or.inr rfl | (exfalso; revert hb2; decide)
+          rcases fin6_s axis with rfl | rfl | rfl | rfl | rfl | rfl <;>
+            first
+            | exact Or.inl rfl
+            | exact Or.inr rfl
+            | exfalso; revert hb2; decide
         rcases h03 with rfl | rfl
         · simp only [Fin.val_zero, beq_self_eq_true, ↓reduceIte] at htail
           have hR := Option.some.inj htail; subst hR
@@ -1385,9 +1315,14 @@ theorem evalRestGamma4AJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
   have hdx3 := mkDx3A_encl hv hy hx hX hS hY
   have hdx4 := mkDx4A_encl hv hy hx hX hS hY
   have hdx5 := mkDx5A_encl hv hy hx hX hS hY
-  have hD_encl := mkDeltaA_encl hv hy hx hX (fun i => by rcases fin6_s i with rfl | rfl | rfl | rfl
-    | rfl | rfl <;> first | exact hdx0.v_mem | exact hdx1.v_mem | exact hdx2.v_mem | exact
-    hdx3.v_mem | exact hdx4.v_mem | exact hdx5.v_mem) hY
+  have hD_encl := mkDeltaA_encl hv hy hx hX (fun i => by
+    rcases fin6_s i with rfl | rfl | rfl | rfl | rfl | rfl
+    · exact hdx0.v_mem
+    · exact hdx1.v_mem
+    · exact hdx2.v_mem
+    · exact hdx3.v_mem
+    · exact hdx4.v_mem
+    · exact hdx5.v_mem) hY
   have hgQ := siMem_packQR56K cfg.gQ
   have hnegG := siMem_negK hgQ
   have hcB := siMem_packQR56K cfg.cB
@@ -1396,9 +1331,11 @@ theorem evalRestGamma4AJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
     have h := siMem_packQR56K (cfg.gQ.mul ⟨1, 11⟩)
     convert h using 1; rw [qrToQ_cast_r, qrToQ_cast_r]; unfold OxI.QR.mul; dsimp only; rw [show
       (cfg.gQ.d + 1) * (11 + 1) - 1 + 1 = (cfg.gQ.d + 1) * 12 by omega]; push_cast; field_simp
-  have hcB_zero : cfg.cB.n = 0 → (OxCompact.qrToQ cfg.cB : ℝ) = 0 := fun h => by rw [qrToQ_cast_r];
+  have hcB_zero : cfg.cB.n = 0 → (OxCompact.qrToQ cfg.cB : ℝ) = 0 := fun h => by
+    rw [qrToQ_cast_r]
     simp [h]
-  have hcC_zero : cfg.cC.n = 0 → (OxCompact.qrToQ cfg.cC : ℝ) = 0 := fun h => by rw [qrToQ_cast_r];
+  have hcC_zero : cfg.cC.n = 0 → (OxCompact.qrToQ cfg.cC : ℝ) = 0 := fun h => by
+    rw [qrToQ_cast_r]
     simp [h]
   unfold evalRestGamma4AJ at hres; dsimp only at hres
   obtain ⟨sD, hsD_eq, hres⟩ := opt_some_s hres
@@ -1442,10 +1379,13 @@ theorem evalRestGamma4AJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
                let cB' := if k.val == 0 && cfg.cB.n != 0 then siAddK c0B (siPackQR56K cfg.cB) else
                  c0B
                let (dv, dp) := aCalcVBPB (mkSBox56 b) dih
-               match k.val with | 0 => mulAJ1_0 dih dv dp c cg cB' cg .zero | 1 => mulAJ1_1 dih dv
-                 dp c cg cB' cg .zero | 2 => mulAJ1_2 dih dv dp c cg cB' cg .zero | 3 => mulAJ1_3
-                 dih dv dp c cg cB' cg .zero | 4 => mulAJ1_4 dih dv dp c cg cB' cg .zero | _ =>
-                 mulAJ1_5 dih dv dp c cg cB' cg .zero))) = some outA →
+               match k.val with
+               | 0 => mulAJ1_0 dih dv dp c cg cB' cg .zero
+               | 1 => mulAJ1_1 dih dv dp c cg cB' cg .zero
+               | 2 => mulAJ1_2 dih dv dp c cg cB' cg .zero
+               | 3 => mulAJ1_3 dih dv dp c cg cB' cg .zero
+               | 4 => mulAJ1_4 dih dv dp c cg cB' cg .zero
+               | _ => mulAJ1_5 dih dv dp c cg cB' cg .zero))) = some outA →
       AEncl b (fun x => accF x + dihYPerm k.val x * restDerivCoef cfg k x) outA := by
     intro k dxOpp accA outA accF hdxOpp hacc hstep
     obtain ⟨dih, hdih_eq, hstep⟩ := opt_some_s hstep
@@ -1717,6 +1657,44 @@ theorem evalRestGamma4BallAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
     have hd := (hd0.sub ((((hd1.add hd2).add hd3).add hd4).add hd5)).const_mul cb
     refine hd.congr_deriv ?_
     rcases fin6_s i with rfl | rfl | rfl | rfl | rfl | rfl <;> simp <;> ring
+  have hpen_p2 (i j : Fin 6) (ξ : Fin 6 → ℝ) :
+      partial2 j i penF ξ = if j = i then -(cb + cb) else 0 := by
+    have hcd0 : ContDiff ℝ 1 (fun y : Fin 6 → ℝ => ((6627 / 2500 + 15397 / 6250) - (y 0 + y 0)) *
+      cb) := by
+      have := contDiff_coord6 0; fun_prop
+    have hcdk : ∀ j1 : Fin 6, ContDiff ℝ 1 (fun y : Fin 6 → ℝ => (y j1 - 2) * -(cb + cb)) := fun
+      j1 => by
+      have := contDiff_coord6 j1; fun_prop
+    have hd_0 : ∀ j2 : Fin 6, partial1 j2 (fun y : Fin 6 → ℝ => ((6627 / 2500 + 15397 / 6250) - (y
+      0 + y 0)) * cb) ξ =
+        if j2 = 0 then -(cb + cb) else 0 := fun j2 => by
+      apply partial1_eq_of_hd hcd0.contDiffAt j2
+      refine (((hasDerivAt_const _ (6627 / 2500 + 15397 / 6250 : ℝ)).sub ((hd_upd_y ξ j2 0).add
+        (hd_upd_y ξ j2 0))).mul_const cb).congr_deriv ?_
+      by_cases h : j2 = 0
+      · subst h; simp; ring
+      · simp [h, Ne.symm h]
+    have hd_k : ∀ j1 j2 : Fin 6, partial1 j2 (fun y : Fin 6 → ℝ => (y j1 - 2) * -(cb + cb)) ξ =
+        if j2 = j1 then -(cb + cb) else 0 := fun j1 j2 => by
+      apply partial1_eq_of_hd (hcdk j1).contDiffAt j2
+      refine (((hd_upd_y ξ j2 j1).sub_const 2).mul_const (-(cb + cb))).congr_deriv ?_
+      by_cases h : j2 = j1
+      · subst h; simp
+      · simp [h, Ne.symm h]
+    change partial1 j (fun y => partial1 i penF y) ξ = _
+    rcases fin6_s i with rfl | rfl | rfl | rfl | rfl | rfl
+    · rw [show (fun y => partial1 0 penF y) = (fun y => ((6627 / 2500 + 15397 / 6250) - (y 0 + y
+      0)) * cb) from funext fun y => hp1 y 0, hd_0 j]
+    · rw [show (fun y => partial1 1 penF y) = (fun y => (y 1 - 2) * -(cb + cb)) from funext fun
+      y => hp1 y 1, hd_k 1 j]
+    · rw [show (fun y => partial1 2 penF y) = (fun y => (y 2 - 2) * -(cb + cb)) from funext fun
+      y => hp1 y 2, hd_k 2 j]
+    · rw [show (fun y => partial1 3 penF y) = (fun y => (y 3 - 2) * -(cb + cb)) from funext fun
+      y => hp1 y 3, hd_k 3 j]
+    · rw [show (fun y => partial1 4 penF y) = (fun y => (y 4 - 2) * -(cb + cb)) from funext fun
+      y => hp1 y 4, hd_k 4 j]
+    · rw [show (fun y => partial1 5 penF y) = (fun y => (y 5 - 2) * -(cb + cb)) from funext fun
+      y => hp1 y 5, hd_k 5 j]
   have hcb := siMem_packQR56K cBall
   have hn2cb := siMem_negK (siMem_dblK hcb)
   have hd_mem : ∀ k : Fin 6, k ≠ 0 → siMem (siSubK ((mkSBox56 b).c.get k) aCTwo) (boxMidV2 b k - 2)
@@ -1762,54 +1740,15 @@ theorem evalRestGamma4BallAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
       · dsimp only [penF, cb]; ring
     · intro i; rw [hp1]
       rcases fin6_s i with rfl | rfl | rfl | rfl | rfl | rfl
-      · exact siMem_mul56K (siMem_subK (siMem_addK aC2hP_mem aC2hMHi_mem) (siMem_dblK (hb.c_mem 0)))
-        hcb
+      · exact siMem_mul56K
+          (siMem_subK (siMem_addK aC2hP_mem aC2hMHi_mem) (siMem_dblK (hb.c_mem 0))) hcb
       · exact siMem_mul56K (hd_mem 1 (by decide)) hn2cb
       · exact siMem_mul56K (hd_mem 2 (by decide)) hn2cb
       · exact siMem_mul56K (hd_mem 3 (by decide)) hn2cb
       · exact siMem_mul56K (hd_mem 4 (by decide)) hn2cb
       · exact siMem_mul56K (hd_mem 5 (by decide)) hn2cb
     · intro i j ξ _
-      have hp2e : partial2 j i penF ξ = partial1 j (fun y => partial1 i penF y) ξ := rfl
-      rw [hp2e]
-      have hcd0 : ContDiff ℝ 1 (fun y : Fin 6 → ℝ => ((6627 / 2500 + 15397 / 6250) - (y 0 + y 0)) *
-        cb) := by
-        have := contDiff_coord6 0; fun_prop
-      have hcdk : ∀ j1 : Fin 6, ContDiff ℝ 1 (fun y : Fin 6 → ℝ => (y j1 - 2) * -(cb + cb)) := fun
-        j1 => by
-        have := contDiff_coord6 j1; fun_prop
-      have hd_0 : ∀ j2 : Fin 6, partial1 j2 (fun y : Fin 6 → ℝ => ((6627 / 2500 + 15397 / 6250) - (y
-        0 + y 0)) * cb) ξ =
-          if j2 = 0 then -(cb + cb) else 0 := fun j2 => by
-        apply partial1_eq_of_hd hcd0.contDiffAt j2
-        refine (((hasDerivAt_const _ (6627 / 2500 + 15397 / 6250 : ℝ)).sub ((hd_upd_y ξ j2 0).add
-          (hd_upd_y ξ j2 0))).mul_const cb).congr_deriv ?_
-        by_cases h : j2 = 0
-        · subst h; simp; ring
-        · simp [h, Ne.symm h]
-      have hd_k : ∀ j1 j2 : Fin 6, partial1 j2 (fun y : Fin 6 → ℝ => (y j1 - 2) * -(cb + cb)) ξ =
-          if j2 = j1 then -(cb + cb) else 0 := fun j1 j2 => by
-        apply partial1_eq_of_hd (hcdk j1).contDiffAt j2
-        refine (((hd_upd_y ξ j2 j1).sub_const 2).mul_const (-(cb + cb))).congr_deriv ?_
-        by_cases h : j2 = j1
-        · subst h; simp
-        · simp [h, Ne.symm h]
-      have hpen_p2 : partial1 j (fun y => partial1 i penF y) ξ = if j = i then -(cb + cb) else 0 :=
-        by
-        rcases fin6_s i with rfl | rfl | rfl | rfl | rfl | rfl
-        · rw [show (fun y => partial1 0 penF y) = (fun y => ((6627 / 2500 + 15397 / 6250) - (y 0 + y
-          0)) * cb) from funext fun y => hp1 y 0, hd_0 j]
-        · rw [show (fun y => partial1 1 penF y) = (fun y => (y 1 - 2) * -(cb + cb)) from funext fun
-          y => hp1 y 1, hd_k 1 j]
-        · rw [show (fun y => partial1 2 penF y) = (fun y => (y 2 - 2) * -(cb + cb)) from funext fun
-          y => hp1 y 2, hd_k 2 j]
-        · rw [show (fun y => partial1 3 penF y) = (fun y => (y 3 - 2) * -(cb + cb)) from funext fun
-          y => hp1 y 3, hd_k 3 j]
-        · rw [show (fun y => partial1 4 penF y) = (fun y => (y 4 - 2) * -(cb + cb)) from funext fun
-          y => hp1 y 4, hd_k 4 j]
-        · rw [show (fun y => partial1 5 penF y) = (fun y => (y 5 - 2) * -(cb + cb)) from funext fun
-          y => hp1 y 5, hd_k 5 j]
-      rw [hpen_p2]
+      rw [hpen_p2 i j ξ]
       by_cases hij : j = i
       · rw [ite_eq_left hij, hij]
         rcases fin6_s i with rfl | rfl | rfl | rfl | rfl | rfl <;> exact hn2cb
@@ -1829,35 +1768,6 @@ theorem evalRestGamma4BallAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
     · exact siMem_addK (hg4.g_mem 4) (hpen_encl.g_mem 4)
     · exact siMem_addK (hg4.g_mem 5) (hpen_encl.g_mem 5)
   · intro i j ξ hξ; rw [partial2_add (hg4.diff2 ξ hξ) hpenC2.contDiffAt j i]
-    have hp2_off : i ≠ j → partial2 j i penF ξ = 0 := fun hne => by
-      have hp2e : partial2 j i penF ξ = partial1 j (fun y => partial1 i penF y) ξ := rfl
-      rw [hp2e]
-      have hcd0 : ContDiff ℝ 1 (fun y : Fin 6 → ℝ => ((6627 / 2500 + 15397 / 6250) - (y 0 + y 0)) *
-        cb) := by
-        have := contDiff_coord6 0; fun_prop
-      have hcdk : ∀ j1 : Fin 6, ContDiff ℝ 1 (fun y : Fin 6 → ℝ => (y j1 - 2) * -(cb + cb)) := fun
-        j1 => by
-        have := contDiff_coord6 j1; fun_prop
-      rcases fin6_s i with rfl | rfl | rfl | rfl | rfl | rfl
-      · rw [show (fun y => partial1 0 penF y) = (fun y => ((6627 / 2500 + 15397 / 6250) - (y 0 + y
-        0)) * cb) from funext fun y => hp1 y 0]; apply partial1_eq_of_hd hcd0.contDiffAt j
-        exact (((hasDerivAt_const _ (6627 / 2500 + 15397 / 6250 : ℝ)).sub ((hd_upd_y ξ j 0).add
-          (hd_upd_y ξ j 0))).mul_const cb).congr_deriv (by simp [hne])
-      · rw [show (fun y => partial1 1 penF y) = (fun y => (y 1 - 2) * -(cb + cb)) from funext fun y
-        => hp1 y 1]; apply partial1_eq_of_hd (hcdk 1).contDiffAt j; exact (((hd_upd_y ξ j
-        1).sub_const 2).mul_const (-(cb + cb))).congr_deriv (by simp [hne])
-      · rw [show (fun y => partial1 2 penF y) = (fun y => (y 2 - 2) * -(cb + cb)) from funext fun y
-        => hp1 y 2]; apply partial1_eq_of_hd (hcdk 2).contDiffAt j; exact (((hd_upd_y ξ j
-        2).sub_const 2).mul_const (-(cb + cb))).congr_deriv (by simp [hne])
-      · rw [show (fun y => partial1 3 penF y) = (fun y => (y 3 - 2) * -(cb + cb)) from funext fun y
-        => hp1 y 3]; apply partial1_eq_of_hd (hcdk 3).contDiffAt j; exact (((hd_upd_y ξ j
-        3).sub_const 2).mul_const (-(cb + cb))).congr_deriv (by simp [hne])
-      · rw [show (fun y => partial1 4 penF y) = (fun y => (y 4 - 2) * -(cb + cb)) from funext fun y
-        => hp1 y 4]; apply partial1_eq_of_hd (hcdk 4).contDiffAt j; exact (((hd_upd_y ξ j
-        4).sub_const 2).mul_const (-(cb + cb))).congr_deriv (by simp [hne])
-      · rw [show (fun y => partial1 5 penF y) = (fun y => (y 5 - 2) * -(cb + cb)) from funext fun y
-        => hp1 y 5]; apply partial1_eq_of_hd (hcdk 5).contDiffAt j; exact (((hd_upd_y ξ j
-        5).sub_const 2).mul_const (-(cb + cb))).congr_deriv (by simp [hne])
     by_cases hij : i = j
     · subst j; rcases fin6_s i with rfl | rfl | rfl | rfl | rfl | rfl
       · exact siMem_addK (hg4.e_mem 0 0 ξ hξ) (hpen_encl.e_mem 0 0 ξ hξ)
@@ -1866,7 +1776,7 @@ theorem evalRestGamma4BallAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
       · exact siMem_addK (hg4.e_mem 3 3 ξ hξ) (hpen_encl.e_mem 3 3 ξ hξ)
       · exact siMem_addK (hg4.e_mem 4 4 ξ hξ) (hpen_encl.e_mem 4 4 ξ hξ)
       · exact siMem_addK (hg4.e_mem 5 5 ξ hξ) (hpen_encl.e_mem 5 5 ξ hξ)
-    · rw [hp2_off hij, add_zero]
+    · rw [hpen_p2 i j ξ, ite_eq_right (Ne.symm hij), add_zero]
       rcases fin6_s i with rfl | rfl | rfl | rfl | rfl | rfl <;>
       rcases fin6_s j with rfl | rfl | rfl | rfl | rfl | rfl
       · exact absurd rfl hij
@@ -1920,9 +1830,14 @@ theorem evalRestDerivBallAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
   have hdx3 := mkDx3A_encl hv hy hx hX hS hY
   have hdx4 := mkDx4A_encl hv hy hx hX hS hY
   have hdx5 := mkDx5A_encl hv hy hx hX hS hY
-  have hD_encl := mkDeltaA_encl hv hy hx hX (fun i => by rcases fin6_s i with rfl | rfl | rfl | rfl
-    | rfl | rfl <;> first | exact hdx0.v_mem | exact hdx1.v_mem | exact hdx2.v_mem | exact
-    hdx3.v_mem | exact hdx4.v_mem | exact hdx5.v_mem) hY
+  have hD_encl := mkDeltaA_encl hv hy hx hX (fun i => by
+    rcases fin6_s i with rfl | rfl | rfl | rfl | rfl | rfl
+    · exact hdx0.v_mem
+    · exact hdx1.v_mem
+    · exact hdx2.v_mem
+    · exact hdx3.v_mem
+    · exact hdx4.v_mem
+    · exact hdx5.v_mem) hY
   have h2c : (OxCompact.qrToQ (cBall.mul ⟨2, 0⟩) : ℝ) = 2 * (OxCompact.qrToQ cBall : ℝ) := by
     unfold OxI.QR.mul; simp only [OxCompact.qrToQ_def, Int.cast_mul, Int.cast_ofNat]
     push_cast; rw [show (cBall.d + 1) * 1 - 1 = cBall.d from by omega]; ring
@@ -1964,22 +1879,23 @@ theorem evalRestDerivBallAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
        | _ => mulAJ1_5 sD svb spb pv c2b pvb c2b .zero) := by
     rcases fin6_s axis with rfl | rfl | rfl | rfl | rfl | rfl
     · exact mulAJ1_0_encl hsD _ _ (fun x hx => (hsD_vp x hx).1) (fun x hx => (hsD_vp x hx).2) hbv
-      hc2b hbvb hc2b siMem_zero
+        hc2b hbvb hc2b siMem_zero
     · exact mulAJ1_1_encl hsD _ _ (fun x hx => (hsD_vp x hx).1) (fun x hx => (hsD_vp x hx).2) hbv
-      hc2b hbvb hc2b siMem_zero
+        hc2b hbvb hc2b siMem_zero
     · exact mulAJ1_2_encl hsD _ _ (fun x hx => (hsD_vp x hx).1) (fun x hx => (hsD_vp x hx).2) hbv
-      hc2b hbvb hc2b siMem_zero
+        hc2b hbvb hc2b siMem_zero
     · exact mulAJ1_3_encl hsD _ _ (fun x hx => (hsD_vp x hx).1) (fun x hx => (hsD_vp x hx).2) hbv
-      hc2b hbvb hc2b siMem_zero
+        hc2b hbvb hc2b siMem_zero
     · exact mulAJ1_4_encl hsD _ _ (fun x hx => (hsD_vp x hx).1) (fun x hx => (hsD_vp x hx).2) hbv
-      hc2b hbvb hc2b siMem_zero
+        hc2b hbvb hc2b siMem_zero
     · exact mulAJ1_5_encl hsD _ _ (fun x hx => (hsD_vp x hx).1) (fun x hx => (hsD_vp x hx).2) hbv
-      hc2b hbvb hc2b siMem_zero
+        hc2b hbvb hc2b siMem_zero
   have hsub := aSub_encl hdrv hpen
   have hfeq : (fun x => restDerivTarget axis cfg x - Real.sqrt (deltaXY x) * (-(2 * (2 *
     (OxCompact.qrToQ cBall : ℝ))) + (2 * (OxCompact.qrToQ cBall : ℝ)) * x axis)) =
-      restDerivBallTarget axis cfg (OxCompact.qrToQ cBall : ℝ) := funext fun x => by unfold
-        restDerivBallTarget; ring
+      restDerivBallTarget axis cfg (OxCompact.qrToQ cBall : ℝ) := funext fun x => by
+    unfold restDerivBallTarget
+    ring
   rw [hfeq] at hsub
   rcases fin6_s axis with rfl | rfl | rfl | rfl | rfl | rfl <;> exact hsub
 

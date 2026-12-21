@@ -277,9 +277,9 @@ private theorem const1_eq_sol0_div_pi : const1 = sol0 / Real.pi := by
   have hd222 : dihY 2 2 2 2 2 2 = Real.arccos (1 / 3) := by
     rw [hd, hsqrt2, hv, Real.arccos_eq_pi_div_two_sub_arcsin (1 / 3)]; ring
   have hsol : solY 2 2 2 2 2 2 = 3 * Real.arccos (1 / 3) - Real.pi := by
-    show dihY 2 2 2 2 2 2 + dihY 2 2 2 2 2 2 + dihY 2 2 2 2 2 2 - Real.pi = _
+    change dihY 2 2 2 2 2 2 + dihY 2 2 2 2 2 2 + dihY 2 2 2 2 2 2 - Real.pi = _
     rw [hd222]; ring
-  show solY 2 2 2 2 2 2 / Real.pi = sol0 / Real.pi
+  change solY 2 2 2 2 2 2 / Real.pi = sol0 / Real.pi
   rw [hsol]; rfl
 
 theorem mem_qPi : qPi.toQI.mem Real.pi := by
@@ -381,15 +381,35 @@ theorem lit7Sound_lpLit7P : Lit7Sound lpLit7P lpLit7R := by
   have h0e : ∀ (v : OxI.PQI) (i j : Fin 6), pqiMem ((pCst6 v).eL i j) 0 := fun _ _ _ => by
     unfold OxI.PJet.eL pCst6; split_ifs <;> exact pqiMem_zero
   match h : nd.a with
-  | 0 => simp [h] at hR; subst hR; exact ⟨Real.pi / 2, rfl, pqiMem_pPi2, h0g _, h0e _⟩
-  | 1 => simp [h] at hR; subst hR; exact ⟨Real.pi / 4, rfl, pqiMem_pPi4, h0g _, h0e _⟩
-  | 2 => simp [h] at hR; subst hR; exact ⟨Real.pi, rfl, pqiMem_pPi, h0g _, h0e _⟩
-  | 3 => simp [h] at hR; subst hR; exact ⟨sol0, rfl, pqiMem_pSol0, h0g _, h0e _⟩
-  | 4 => simp [h] at hR; subst hR; exact ⟨const1, rfl, pqiMem_pConst1, h0g _, h0e _⟩
-  | 5 => simp [h] at hR; subst hR; exact ⟨(25 / 13 : ℝ) * const1, rfl, pqiMem_pRhoSlope, h0g _, h0e
-    _⟩
-  | 6 => simp [h] at hR; subst hR; exact ⟨Real.sqrt 8, rfl, pqiMem_pSqrt8, h0g _, h0e _⟩
-  | _ + 7 => simp [h] at hR
+  | 0 =>
+    simp only [h, Option.some.injEq] at hR
+    subst hR
+    exact ⟨Real.pi / 2, rfl, pqiMem_pPi2, h0g _, h0e _⟩
+  | 1 =>
+    simp only [h, Option.some.injEq] at hR
+    subst hR
+    exact ⟨Real.pi / 4, rfl, pqiMem_pPi4, h0g _, h0e _⟩
+  | 2 =>
+    simp only [h, Option.some.injEq] at hR
+    subst hR
+    exact ⟨Real.pi, rfl, pqiMem_pPi, h0g _, h0e _⟩
+  | 3 =>
+    simp only [h, Option.some.injEq] at hR
+    subst hR
+    exact ⟨sol0, rfl, pqiMem_pSol0, h0g _, h0e _⟩
+  | 4 =>
+    simp only [h, Option.some.injEq] at hR
+    subst hR
+    exact ⟨const1, rfl, pqiMem_pConst1, h0g _, h0e _⟩
+  | 5 =>
+    simp only [h, Option.some.injEq] at hR
+    subst hR
+    exact ⟨(25 / 13 : ℝ) * const1, rfl, pqiMem_pRhoSlope, h0g _, h0e _⟩
+  | 6 =>
+    simp only [h, Option.some.injEq] at hR
+    subst hR
+    exact ⟨Real.sqrt 8, rfl, pqiMem_pSqrt8, h0g _, h0e _⟩
+  | _ + 7 => simp only [h, reduceCtorEq] at hR
 
 /-- Real-function evaluator for LP DAGs on tags `{0..7, 11}`. -/
 noncomputable def evalLpFun (prev : List ((Fin 6 → ℝ) → ℝ)) (nd : OxI.NNode 6) :
@@ -457,7 +477,7 @@ theorem boxRadR_nonneg {b : CBox6} (hv : boxValidB b.lo b.hi = true) (i : Fin 6)
     0 ≤ boxRadR b i := by
   have hle : qrVal (b.lo i) ≤ qrVal (b.hi i) :=
     (qrVal_le _ _).mp (List.all_eq_true.mp hv i (List.mem_finRange i))
-  show (0 : ℝ) ≤ (qrVal (qrRad (b.lo i) (b.hi i)) : ℝ)
+  change (0 : ℝ) ≤ (qrVal (qrRad (b.lo i) (b.hi i)) : ℝ)
   rw [qrRad_val]; push_cast
   have hR : (qrVal (b.lo i) : ℝ) ≤ (qrVal (b.hi i) : ℝ) := by exact_mod_cast hle
   linarith
@@ -478,7 +498,7 @@ theorem inBox_iff_tBox_mem {b : CBox6} {x : Fin 6 → ℝ} :
     exact ⟨by linarith, by linarith⟩
   · intro hx i
     have h := hx i
-    show |x i - (qrVal (qrMid (b.lo i) (b.hi i)) : ℝ)| ≤ (qrVal (qrRad (b.lo i) (b.hi i)) : ℝ)
+    change |x i - (qrVal (qrMid (b.lo i) (b.hi i)) : ℝ)| ≤ (qrVal (qrRad (b.lo i) (b.hi i)) : ℝ)
     rw [qrMid_val, qrRad_val]; push_cast; rw [abs_le]
     exact ⟨by linarith [h.1, h.2], by linarith [h.1, h.2]⟩
 
@@ -511,7 +531,7 @@ theorem pEvalRoot_sound {b : CBox6} {nodes : List (OxI.NNode 6)} {root : OxI.PJe
       rw [← evalLpFunI_eq_evalNodeFunI, hfoldF] at hfold'
       cases hfold'
       have hlen : fs.length = restP.length := by
-        have := hSout.1; simp at this; exact this
+        exact Nat.succ.inj hSout.1
       have htopF : OxI.idxGetG (ff :: fs) fs.length = some ff := idxGetG_cons_top ff fs
       have htopP : OxI.idxGetG (r0 :: restP) fs.length = some r0 := by
         rw [hlen]; exact idxGetG_cons_top r0 restP
@@ -586,6 +606,169 @@ private theorem pSymE_eq_eL (root : OxI.PJet 6) (i j : Fin 6) :
     pSymE root i j = root.eL i j := by
   unfold pSymE OxI.PJet.eL; rfl
 
+private noncomputable def quadOffDiagonal (wp : Fin 6 → OxI.PInt) (root : OxI.PJet 6)
+    (i : Fin 6) : ℝ :=
+  if (wp i).n ≤ 0 then 0 else
+    ∑ j : Fin 6, if j = i then (0 : ℝ) else
+      if (wp j).n ≤ 0 then (0 : ℝ) else
+        ((pIabsN (pSymE root i j) : ℝ) / (OxI.pS : ℝ)) * (((wp j).n : ℝ) / ((wp i).n : ℝ))
+
+private theorem pQuadCostCoord_lower {b : CBox6} {root : OxI.PJet 6} {ff : (Fin 6 → ℝ) → ℝ}
+    (hE : JetEncl96 (boxMidR b) (boxRadR b) ff root) {δ : Fin 6 → ℝ}
+    (hδ0 : ∀ i : Fin 6, ((wpOfBox b) i).n ≤ 0 → δ i = 0)
+    (hwp_bound : ∀ i : Fin 6, |δ i| ≤ (((wpOfBox b) i).n : ℝ) / (OxI.pS : ℝ)) :
+    let wp := wpOfBox b
+    let offR := quadOffDiagonal wp root
+    ∀ i : Fin 6,
+      -((pQuadCostCoord wp root i : ℝ) / (OxI.pS : ℝ)) ≤
+        δ i * hE.g (boxMidR b) i +
+        (1 / 2 : ℝ) * ((((root.e i i).lo.n : ℝ) / (OxI.pS : ℝ)) - offR i) * (δ i) ^ 2 := by
+  intro wp offR
+  have hpS_pos_I : (0 : Int) < (OxI.pS : Int) := pS_pos_I
+  have hpS_pos : (0 : ℝ) < (OxI.pS : ℝ) := pS_pos_R
+  intro i
+  unfold pQuadCostCoord
+  by_cases hi : (wp i).n ≤ 0
+  · simp only [hi, ↓reduceIte, Int.cast_zero, zero_div, neg_zero, hδ0 i hi, zero_mul,
+      show (0 : ℝ) ^ 2 = 0 by norm_num, mul_zero, add_zero, le_refl]
+  · simp only [hi, ↓reduceIte]
+    have hwi_pos_I : (0 : Int) < (wp i).n := lt_of_not_ge hi
+    set Gi := pIabsN (root.g i)
+    set offI := (List.finRange 6).foldl (fun acc j =>
+      if j = i then acc
+      else
+        let wj := (wp j).n
+        if wj ≤ 0 then acc
+        else
+          let Mij := pIabsN (pSymE root i j)
+          acc + pCeilDiv (Mij * wj) (wp i).n) 0
+    set diI := (root.e i i).lo.n - offI
+    have hoff_le : offR i ≤ (offI : ℝ) / (OxI.pS : ℝ) := by
+      have hoff_eq : offI = ∑ j : Fin 6,
+          (if j = i then (0 : Int) else if (wp j).n ≤ 0 then 0 else
+            pCeilDiv (pIabsN (pSymE root i j) * (wp j).n) (wp i).n) := by
+        have h1 := foldl_int_add_eq_sum (fun j : Fin 6 =>
+          if j = i then (0 : Int) else if (wp j).n ≤ 0 then 0 else
+            pCeilDiv (pIabsN (pSymE root i j) * (wp j).n) (wp i).n)
+        rw [← h1]
+        dsimp only [offI]
+        congr 1; funext acc j
+        by_cases hji : j = i
+        · simp [hji]
+        · by_cases hj : (wp j).n ≤ 0 <;> simp [hji, hj]
+      rw [hoff_eq, Int.cast_sum, Finset.sum_div]
+      simp only [offR, quadOffDiagonal, hi, ↓reduceIte]
+      refine Finset.sum_le_sum fun j _ => ?_
+      by_cases hji : j = i
+      · simp [hji]
+      · by_cases hj : (wp j).n ≤ 0
+        · simp [hji, hj]
+        · simp only [hji, hj, ↓reduceIte]
+          have hc := div_le_pCeilDiv (pIabsN (pSymE root i j) * (wp j).n) (wp i).n hwi_pos_I
+          push_cast at hc
+          have hdiv := div_le_div_of_nonneg_right hc (le_of_lt hpS_pos)
+          have hrw : ((pIabsN (pSymE root i j) : ℝ) * ((wp j).n : ℝ) / ((wp i).n : ℝ)) / (OxI.pS :
+            ℝ) =
+              ((pIabsN (pSymE root i j) : ℝ) / (OxI.pS : ℝ)) * (((wp j).n : ℝ) / ((wp i).n : ℝ))
+                := by ring
+          linarith
+    have hdi_le : (diI : ℝ) / (OxI.pS : ℝ) ≤ (((root.e i i).lo.n : ℝ) / (OxI.pS : ℝ)) - offR i :=
+      by
+      have : (diI : ℝ) / (OxI.pS : ℝ) = ((root.e i i).lo.n : ℝ) / (OxI.pS : ℝ) - (offI : ℝ) /
+        (OxI.pS : ℝ) := by
+        simp only [diI, Int.cast_sub, sub_div]
+      linarith
+    have hg_bound : |hE.g (boxMidR b) i| ≤ (Gi : ℝ) / (OxI.pS : ℝ) :=
+      pIabsN_bound (hE.hgc i)
+    have hlin_i : -((Gi : ℝ) / (OxI.pS : ℝ)) * |δ i| ≤ δ i * hE.g (boxMidR b) i := by
+      have habs : |δ i * hE.g (boxMidR b) i| ≤ |δ i| * ((Gi : ℝ) / (OxI.pS : ℝ)) := by
+        rw [abs_mul]; exact mul_le_mul_of_nonneg_left hg_bound (abs_nonneg _)
+      have := (abs_le.mp habs).1; linarith
+    set u : ℝ := |δ i|
+    have hu_nn : 0 ≤ u := abs_nonneg _
+    have hu_le : u ≤ ((wp i).n : ℝ) / (OxI.pS : ℝ) := hwp_bound i
+    have hu_sq : u ^ 2 = (δ i) ^ 2 := sq_abs _
+    have hphi_le : -((Gi : ℝ) / (OxI.pS : ℝ)) * u + (1 / 2 : ℝ) * ((diI : ℝ) / (OxI.pS : ℝ)) * u ^
+      2 ≤
+        δ i * hE.g (boxMidR b) i +
+        (1 / 2 : ℝ) * ((((root.e i i).lo.n : ℝ) / (OxI.pS : ℝ)) - offR i) * (δ i) ^ 2 := by
+      rw [hu_sq]; nlinarith [sq_nonneg (δ i)]
+    split
+    · rename_i hbr
+      simp only [Bool.and_eq_true, decide_eq_true_eq] at hbr
+      obtain ⟨hdi_pos_I, _⟩ := hbr
+      have hdi_pos : (0 : ℝ) < (diI : ℝ) := by exact_mod_cast hdi_pos_I
+      have h2di_pos_I : (0 : Int) < 2 * diI := by omega
+      have hceil := div_le_pCeilDiv (Gi * Gi) (2 * diI) h2di_pos_I
+      push_cast at hceil
+      have hsq : 0 ≤ (1 / 2 : ℝ) * ((diI : ℝ) / (OxI.pS : ℝ)) * (u - (Gi : ℝ) / (diI : ℝ)) ^ 2 :=
+        by
+        have : (0 : ℝ) < (diI : ℝ) / (OxI.pS : ℝ) := div_pos hdi_pos hpS_pos
+        positivity
+      have hcomp : -((Gi : ℝ) / (OxI.pS : ℝ)) * u + (1 / 2 : ℝ) * ((diI : ℝ) / (OxI.pS : ℝ)) * u ^
+        2 =
+          (1 / 2 : ℝ) * ((diI : ℝ) / (OxI.pS : ℝ)) * (u - (Gi : ℝ) / (diI : ℝ)) ^ 2 -
+          ((Gi : ℝ) * (Gi : ℝ) / (2 * (diI : ℝ))) / (OxI.pS : ℝ) := by
+        field_simp [ne_of_gt hdi_pos, ne_of_gt hpS_pos]; ring
+      have hdiv := div_le_div_of_nonneg_right hceil (le_of_lt hpS_pos)
+      linarith
+    · rename_i hbr
+      have h2pS2_pos_I : (0 : Int) < 2 * (OxI.pS : Int) * (OxI.pS : Int) := by positivity
+      have hc1 := div_le_pCeilDiv (Gi * (wp i).n) (OxI.pS : Int) hpS_pos_I
+      have hf1 := pFloorDiv_le_div (diI * (wp i).n * (wp i).n) (2 * (OxI.pS : Int) * (OxI.pS :
+        Int)) h2pS2_pos_I
+      push_cast at hc1 hf1
+      set wR : ℝ := ((wp i).n : ℝ) / (OxI.pS : ℝ)
+      have hphi_w : -((Gi : ℝ) / (OxI.pS : ℝ)) * wR + (1 / 2 : ℝ) * ((diI : ℝ) / (OxI.pS : ℝ)) *
+        wR ^ 2 ≤
+          -((Gi : ℝ) / (OxI.pS : ℝ)) * u + (1 / 2 : ℝ) * ((diI : ℝ) / (OxI.pS : ℝ)) * u ^ 2 := by
+        by_cases hdp : (0 : Int) < diI
+        · have hnot : ¬ (Gi * (OxI.pS : Int) ≤ diI * (wp i).n) := by
+            intro hle; apply hbr; simp [hdp, hle]
+          have hgtI : diI * (wp i).n < Gi * (OxI.pS : Int) := lt_of_not_ge hnot
+          have hgtR : (diI : ℝ) * ((wp i).n : ℝ) < (Gi : ℝ) * (OxI.pS : ℝ) := by exact_mod_cast
+            hgtI
+          have hdw : ((diI : ℝ) / (OxI.pS : ℝ)) * wR < (Gi : ℝ) / (OxI.pS : ℝ) := by
+            simp only [wR]
+            rw [div_mul_div_comm, div_lt_div_iff₀ (mul_pos hpS_pos hpS_pos) hpS_pos]
+            nlinarith
+          have hdiR : (0 : ℝ) < (diI : ℝ) / (OxI.pS : ℝ) := div_pos (by exact_mod_cast hdp)
+            hpS_pos
+          have hfac : (-((Gi : ℝ) / (OxI.pS : ℝ)) * u + (1 / 2 : ℝ) * ((diI : ℝ) / (OxI.pS : ℝ)) *
+            u ^ 2) -
+              (-((Gi : ℝ) / (OxI.pS : ℝ)) * wR + (1 / 2 : ℝ) * ((diI : ℝ) / (OxI.pS : ℝ)) * wR ^
+                2) =
+              (wR - u) * ((Gi : ℝ) / (OxI.pS : ℝ) - (1 / 2 : ℝ) * ((diI : ℝ) / (OxI.pS : ℝ)) * (wR
+                + u)) := by ring
+          have hpos1 : 0 ≤ wR - u := by linarith
+          have hpos2 : 0 ≤ (Gi : ℝ) / (OxI.pS : ℝ) - (1 / 2 : ℝ) * ((diI : ℝ) / (OxI.pS : ℝ)) *
+            (wR + u) := by
+            nlinarith
+          have := mul_nonneg hpos1 hpos2; linarith
+        · have hdi_np : (diI : ℝ) / (OxI.pS : ℝ) ≤ 0 :=
+            div_nonpos_of_nonpos_of_nonneg (by exact_mod_cast le_of_not_gt hdp) (le_of_lt hpS_pos)
+          have hGi_nn : (0 : ℝ) ≤ (Gi : ℝ) / (OxI.pS : ℝ) := le_trans (abs_nonneg _) hg_bound
+          have hu2_le : u ^ 2 ≤ wR ^ 2 := by nlinarith
+          nlinarith
+      have hcost_eq :
+          (((pCeilDiv (Gi * (wp i).n) (OxI.pS : Int) -
+             pFloorDiv (diI * (wp i).n * (wp i).n) (2 * (OxI.pS : Int) * (OxI.pS : Int)) : Int) :
+               ℝ) / (OxI.pS : ℝ))
+          ≥ ((Gi : ℝ) / (OxI.pS : ℝ)) * wR - (1 / 2 : ℝ) * ((diI : ℝ) / (OxI.pS : ℝ)) * wR ^ 2 :=
+            by
+        have hr1 : ((Gi : ℝ) / (OxI.pS : ℝ)) * wR = ((Gi : ℝ) * ((wp i).n : ℝ) / (OxI.pS : ℝ)) /
+          (OxI.pS : ℝ) := by
+          simp only [wR]; ring
+        have hr2 : (1 / 2 : ℝ) * ((diI : ℝ) / (OxI.pS : ℝ)) * wR ^ 2 =
+            ((diI : ℝ) * ((wp i).n : ℝ) * ((wp i).n : ℝ) / (2 * (OxI.pS : ℝ) * (OxI.pS : ℝ))) /
+              (OxI.pS : ℝ) := by
+          simp only [wR]; ring
+        rw [hr1, hr2, Int.cast_sub, sub_div]
+        have hd1 := div_le_div_of_nonneg_right hc1 (le_of_lt hpS_pos)
+        have hd2 := div_le_div_of_nonneg_right hf1 (le_of_lt hpS_pos)
+        linarith
+      linarith
+
 /-- Soundness of Evaluator 2: pure-`Int` completing-the-square `pCheckQuadCert`. -/
 theorem pCheckQuadCert_pos {b : CBox6} {root : OxI.PJet 6} {ff : (Fin 6 → ℝ) → ℝ}
     (_hv : boxValidB b.lo b.hi = true)
@@ -593,7 +776,6 @@ theorem pCheckQuadCert_pos {b : CBox6} {root : OxI.PJet 6} {ff : (Fin 6 → ℝ)
     (hok : pCheckQuadCert (wpOfBox b) root = true) :
     ∀ x, (tBox b).mem x → 0 < ff x := by
   set wp := wpOfBox b
-  have hpS_pos_I : (0 : Int) < (OxI.pS : Int) := pS_pos_I
   have hpS_pos : (0 : ℝ) < (OxI.pS : ℝ) := pS_pos_R
   have hwp_bound : ∀ x, InBox (boxMidR b) (boxRadR b) x → ∀ i : Fin 6,
       |x i - boxMidR b i| ≤ ((wp i).n : ℝ) / (OxI.pS : ℝ) := fun x hx i =>
@@ -670,11 +852,7 @@ theorem pCheckQuadCert_pos {b : CBox6} {root : OxI.PJet 6} {ff : (Fin 6 → ℝ)
           linarith
         have hneg := (abs_le.mp habs).1
         nlinarith
-  set offR : Fin 6 → ℝ := fun i =>
-    if (wp i).n ≤ 0 then 0 else
-      ∑ j : Fin 6, if j = i then (0 : ℝ) else
-        if (wp j).n ≤ 0 then (0 : ℝ) else
-          ((pIabsN (pSymE root i j) : ℝ) / (OxI.pS : ℝ)) * (((wp j).n : ℝ) / ((wp i).n : ℝ))
+  set offR := quadOffDiagonal wp root
   have hquad_lb :
       ∑ i : Fin 6, ((((root.e i i).lo.n : ℝ) / (OxI.pS : ℝ)) - offR i) * (δ i) ^ 2
         ≤ ∑ i : Fin 6, ∑ j : Fin 6, δ i * δ j * hE.h ξ i j := by
@@ -705,7 +883,7 @@ theorem pCheckQuadCert_pos {b : CBox6} {root : OxI.PJet 6} {ff : (Fin 6 → ℝ)
             ^ 2
       have hsym_eq : ∑ i : Fin 6, ∑ j : Fin 6, A i j = ∑ i : Fin 6, offR i * (δ i) ^ 2 := by
         refine Finset.sum_congr rfl fun i _ => ?_
-        unfold offR A
+        unfold offR quadOffDiagonal A
         by_cases hi : (wp i).n ≤ 0
         · simp [hi]
         · simp only [hi, ↓reduceIte, Finset.sum_mul]
@@ -753,152 +931,7 @@ theorem pCheckQuadCert_pos {b : CBox6} {root : OxI.PJet 6} {ff : (Fin 6 → ℝ)
       rw [← Finset.sum_sub_distrib]
       refine Finset.sum_congr rfl fun i _ => by ring
     linarith
-  have hcoord : ∀ i : Fin 6,
-      -((pQuadCostCoord wp root i : ℝ) / (OxI.pS : ℝ)) ≤
-        δ i * hE.g (boxMidR b) i +
-        (1 / 2 : ℝ) * ((((root.e i i).lo.n : ℝ) / (OxI.pS : ℝ)) - offR i) * (δ i) ^ 2 := by
-    intro i
-    unfold pQuadCostCoord
-    by_cases hi : (wp i).n ≤ 0
-    · simp only [hi, ↓reduceIte, Int.cast_zero, zero_div, neg_zero, hδ0 i hi, zero_mul,
-        show (0 : ℝ) ^ 2 = 0 by norm_num, mul_zero, add_zero, le_refl]
-    · simp only [hi, ↓reduceIte]
-      have hwi_pos_I : (0 : Int) < (wp i).n := lt_of_not_ge hi
-      set Gi := pIabsN (root.g i)
-      set offI := (List.finRange 6).foldl (fun acc j =>
-        if j = i then acc
-        else
-          let wj := (wp j).n
-          if wj ≤ 0 then acc
-          else
-            let Mij := pIabsN (pSymE root i j)
-            acc + pCeilDiv (Mij * wj) (wp i).n) 0
-      set diI := (root.e i i).lo.n - offI
-      have hoff_le : offR i ≤ (offI : ℝ) / (OxI.pS : ℝ) := by
-        have hoff_eq : offI = ∑ j : Fin 6,
-            (if j = i then (0 : Int) else if (wp j).n ≤ 0 then 0 else
-              pCeilDiv (pIabsN (pSymE root i j) * (wp j).n) (wp i).n) := by
-          have h1 := foldl_int_add_eq_sum (fun j : Fin 6 =>
-            if j = i then (0 : Int) else if (wp j).n ≤ 0 then 0 else
-              pCeilDiv (pIabsN (pSymE root i j) * (wp j).n) (wp i).n)
-          rw [← h1]
-          dsimp only [offI]
-          congr 1; funext acc j
-          by_cases hji : j = i
-          · simp [hji]
-          · by_cases hj : (wp j).n ≤ 0 <;> simp [hji, hj]
-        rw [hoff_eq, Int.cast_sum, Finset.sum_div]
-        unfold offR; simp only [hi, ↓reduceIte]
-        refine Finset.sum_le_sum fun j _ => ?_
-        by_cases hji : j = i
-        · simp [hji]
-        · by_cases hj : (wp j).n ≤ 0
-          · simp [hji, hj]
-          · simp only [hji, hj, ↓reduceIte]
-            have hc := div_le_pCeilDiv (pIabsN (pSymE root i j) * (wp j).n) (wp i).n hwi_pos_I
-            push_cast at hc
-            have hdiv := div_le_div_of_nonneg_right hc (le_of_lt hpS_pos)
-            have hrw : ((pIabsN (pSymE root i j) : ℝ) * ((wp j).n : ℝ) / ((wp i).n : ℝ)) / (OxI.pS :
-              ℝ) =
-                ((pIabsN (pSymE root i j) : ℝ) / (OxI.pS : ℝ)) * (((wp j).n : ℝ) / ((wp i).n : ℝ))
-                  := by ring
-            linarith
-      have hdi_le : (diI : ℝ) / (OxI.pS : ℝ) ≤ (((root.e i i).lo.n : ℝ) / (OxI.pS : ℝ)) - offR i :=
-        by
-        have : (diI : ℝ) / (OxI.pS : ℝ) = ((root.e i i).lo.n : ℝ) / (OxI.pS : ℝ) - (offI : ℝ) /
-          (OxI.pS : ℝ) := by
-          simp only [diI, Int.cast_sub, sub_div]
-        linarith
-      have hg_bound : |hE.g (boxMidR b) i| ≤ (Gi : ℝ) / (OxI.pS : ℝ) :=
-        pIabsN_bound (hE.hgc i)
-      have hlin_i : -((Gi : ℝ) / (OxI.pS : ℝ)) * |δ i| ≤ δ i * hE.g (boxMidR b) i := by
-        have habs : |δ i * hE.g (boxMidR b) i| ≤ |δ i| * ((Gi : ℝ) / (OxI.pS : ℝ)) := by
-          rw [abs_mul]; exact mul_le_mul_of_nonneg_left hg_bound (abs_nonneg _)
-        have := (abs_le.mp habs).1; linarith
-      set u : ℝ := |δ i|
-      have hu_nn : 0 ≤ u := abs_nonneg _
-      have hu_le : u ≤ ((wp i).n : ℝ) / (OxI.pS : ℝ) := hwp_bound x hx i
-      have hu_sq : u ^ 2 = (δ i) ^ 2 := sq_abs _
-      have hphi_le : -((Gi : ℝ) / (OxI.pS : ℝ)) * u + (1 / 2 : ℝ) * ((diI : ℝ) / (OxI.pS : ℝ)) * u ^
-        2 ≤
-          δ i * hE.g (boxMidR b) i +
-          (1 / 2 : ℝ) * ((((root.e i i).lo.n : ℝ) / (OxI.pS : ℝ)) - offR i) * (δ i) ^ 2 := by
-        rw [hu_sq]; nlinarith [sq_nonneg (δ i)]
-      split
-      · rename_i hbr
-        simp only [Bool.and_eq_true, decide_eq_true_eq] at hbr
-        obtain ⟨hdi_pos_I, _⟩ := hbr
-        have hdi_pos : (0 : ℝ) < (diI : ℝ) := by exact_mod_cast hdi_pos_I
-        have h2di_pos_I : (0 : Int) < 2 * diI := by omega
-        have hceil := div_le_pCeilDiv (Gi * Gi) (2 * diI) h2di_pos_I
-        push_cast at hceil
-        have hsq : 0 ≤ (1 / 2 : ℝ) * ((diI : ℝ) / (OxI.pS : ℝ)) * (u - (Gi : ℝ) / (diI : ℝ)) ^ 2 :=
-          by
-          have : (0 : ℝ) < (diI : ℝ) / (OxI.pS : ℝ) := div_pos hdi_pos hpS_pos
-          positivity
-        have hcomp : -((Gi : ℝ) / (OxI.pS : ℝ)) * u + (1 / 2 : ℝ) * ((diI : ℝ) / (OxI.pS : ℝ)) * u ^
-          2 =
-            (1 / 2 : ℝ) * ((diI : ℝ) / (OxI.pS : ℝ)) * (u - (Gi : ℝ) / (diI : ℝ)) ^ 2 -
-            ((Gi : ℝ) * (Gi : ℝ) / (2 * (diI : ℝ))) / (OxI.pS : ℝ) := by
-          field_simp [ne_of_gt hdi_pos, ne_of_gt hpS_pos]; ring
-        have hdiv := div_le_div_of_nonneg_right hceil (le_of_lt hpS_pos)
-        linarith
-      · rename_i hbr
-        have h2pS2_pos_I : (0 : Int) < 2 * (OxI.pS : Int) * (OxI.pS : Int) := by positivity
-        have hc1 := div_le_pCeilDiv (Gi * (wp i).n) (OxI.pS : Int) hpS_pos_I
-        have hf1 := pFloorDiv_le_div (diI * (wp i).n * (wp i).n) (2 * (OxI.pS : Int) * (OxI.pS :
-          Int)) h2pS2_pos_I
-        push_cast at hc1 hf1
-        set wR : ℝ := ((wp i).n : ℝ) / (OxI.pS : ℝ)
-        have hphi_w : -((Gi : ℝ) / (OxI.pS : ℝ)) * wR + (1 / 2 : ℝ) * ((diI : ℝ) / (OxI.pS : ℝ)) *
-          wR ^ 2 ≤
-            -((Gi : ℝ) / (OxI.pS : ℝ)) * u + (1 / 2 : ℝ) * ((diI : ℝ) / (OxI.pS : ℝ)) * u ^ 2 := by
-          by_cases hdp : (0 : Int) < diI
-          · have hnot : ¬ (Gi * (OxI.pS : Int) ≤ diI * (wp i).n) := by
-              intro hle; apply hbr; simp [hdp, hle]
-            have hgtI : diI * (wp i).n < Gi * (OxI.pS : Int) := lt_of_not_ge hnot
-            have hgtR : (diI : ℝ) * ((wp i).n : ℝ) < (Gi : ℝ) * (OxI.pS : ℝ) := by exact_mod_cast
-              hgtI
-            have hdw : ((diI : ℝ) / (OxI.pS : ℝ)) * wR < (Gi : ℝ) / (OxI.pS : ℝ) := by
-              simp only [wR]
-              rw [div_mul_div_comm, div_lt_div_iff₀ (mul_pos hpS_pos hpS_pos) hpS_pos]
-              nlinarith
-            have hdiR : (0 : ℝ) < (diI : ℝ) / (OxI.pS : ℝ) := div_pos (by exact_mod_cast hdp)
-              hpS_pos
-            have hfac : (-((Gi : ℝ) / (OxI.pS : ℝ)) * u + (1 / 2 : ℝ) * ((diI : ℝ) / (OxI.pS : ℝ)) *
-              u ^ 2) -
-                (-((Gi : ℝ) / (OxI.pS : ℝ)) * wR + (1 / 2 : ℝ) * ((diI : ℝ) / (OxI.pS : ℝ)) * wR ^
-                  2) =
-                (wR - u) * ((Gi : ℝ) / (OxI.pS : ℝ) - (1 / 2 : ℝ) * ((diI : ℝ) / (OxI.pS : ℝ)) * (wR
-                  + u)) := by ring
-            have hpos1 : 0 ≤ wR - u := by linarith
-            have hpos2 : 0 ≤ (Gi : ℝ) / (OxI.pS : ℝ) - (1 / 2 : ℝ) * ((diI : ℝ) / (OxI.pS : ℝ)) *
-              (wR + u) := by
-              nlinarith
-            have := mul_nonneg hpos1 hpos2; linarith
-          · have hdi_np : (diI : ℝ) / (OxI.pS : ℝ) ≤ 0 :=
-              div_nonpos_of_nonpos_of_nonneg (by exact_mod_cast le_of_not_gt hdp) (le_of_lt hpS_pos)
-            have hGi_nn : (0 : ℝ) ≤ (Gi : ℝ) / (OxI.pS : ℝ) := le_trans (abs_nonneg _) hg_bound
-            have hu2_le : u ^ 2 ≤ wR ^ 2 := by nlinarith
-            nlinarith
-        have hcost_eq :
-            (((pCeilDiv (Gi * (wp i).n) (OxI.pS : Int) -
-               pFloorDiv (diI * (wp i).n * (wp i).n) (2 * (OxI.pS : Int) * (OxI.pS : Int)) : Int) :
-                 ℝ) / (OxI.pS : ℝ))
-            ≥ ((Gi : ℝ) / (OxI.pS : ℝ)) * wR - (1 / 2 : ℝ) * ((diI : ℝ) / (OxI.pS : ℝ)) * wR ^ 2 :=
-              by
-          have hr1 : ((Gi : ℝ) / (OxI.pS : ℝ)) * wR = ((Gi : ℝ) * ((wp i).n : ℝ) / (OxI.pS : ℝ)) /
-            (OxI.pS : ℝ) := by
-            simp only [wR]; ring
-          have hr2 : (1 / 2 : ℝ) * ((diI : ℝ) / (OxI.pS : ℝ)) * wR ^ 2 =
-              ((diI : ℝ) * ((wp i).n : ℝ) * ((wp i).n : ℝ) / (2 * (OxI.pS : ℝ) * (OxI.pS : ℝ))) /
-                (OxI.pS : ℝ) := by
-            simp only [wR]; ring
-          rw [hr1, hr2, Int.cast_sub, sub_div]
-          have hd1 := div_le_div_of_nonneg_right hc1 (le_of_lt hpS_pos)
-          have hd2 := div_le_div_of_nonneg_right hf1 (le_of_lt hpS_pos)
-          linarith
-        linarith
+  have hcoord := pQuadCostCoord_lower hE hδ0 (hwp_bound x hx)
   unfold pCheckQuadCert at hok
   simp only [decide_eq_true_eq] at hok
   rw [foldl_int_add_eq_sum] at hok

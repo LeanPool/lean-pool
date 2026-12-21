@@ -142,12 +142,14 @@ private theorem j5VBPB_eq_sFullSums (box : SBox56) (ha3 : box.a.a3 = false)
         + wAbsK box.w.w5 z5 else 0 :=
     fun a _ _ _ _ _ => by cases a <;> simp
   have hc4 : ∀ (a : Bool) (f : SRow4 → SI) (z : SRow4),
-      wAbsK box.w.w4 (match (if a = true then some z else none) with | none => .zero | some r => f
-        r) =
+      wAbsK box.w.w4 (match (if a = true then some z else none) with
+        | none => .zero
+        | some r => f r) =
         wAbsK box.w.w4 (if a = true then f z else .zero) := fun a _ _ => by cases a <;> rfl
   have hc5 : ∀ (a : Bool) (f : SRow5 → SI) (z : SRow5),
-      wAbsK box.w.w5 (match (if a = true then some z else none) with | none => .zero | some r => f
-        r) =
+      wAbsK box.w.w5 (match (if a = true then some z else none) with
+        | none => .zero
+        | some r => f r) =
         wAbsK box.w.w5 (if a = true then f z else .zero) := fun a _ _ => by cases a <;> rfl
   have hf : ∀ (b : Bool) (w : Nat) (hw : b = false → w = 0) (y : SI), wAbsK w (if b = true then y
     else .zero) = wAbsK w y :=
@@ -160,99 +162,94 @@ private theorem j5VBPB_eq_sFullSums (box : SBox56) (ha3 : box.a.a3 = false)
     fun b w hw k => by cases h : b <;> simp [hw, h]
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
   · cases h4 : box.a.a4 <;> cases h5 : box.a.a5
-    · simp only [j5VBPB, j5E, j5G, sFullSumsK, row5SumK, gradSum56K, ha3, h3z, h4, h5, hw4, hw5,
-        fj_wAbsK_zero_w, fj_natCeilShift56K_zero, fj_bool_casesOn_ite, fj_option_casesOn_match,
-        Bool.false_eq_true, ↓reduceIte, Nat.add_eq, Nat.mul_eq, Nat.add_zero, Nat.zero_add,
-          Nat.zero_mul, Nat.mul_zero, Nat.add_assoc,
-        hf _ _ hw0, hf _ _ hw1, hf _ _ hw2, hf _ _ hw4, hf _ _ hw5, hmb' _ _ hw0, hmb' _ _ hw1, hmb'
-          _ _ hw2, hmb1 _ _ hw0, hmb1 _ _ hw1, hmb1 _ _ hw2]
+    · simp only [j5VBPB, j5E, j5G, sFullSumsK, row5SumK, gradSum56K, h3z, h4, h5, hw4, hw5,
+        fj_wAbsK_zero_w, fj_bool_casesOn_ite,
+        Nat.add_eq, Nat.mul_eq, Nat.add_zero,
+          Nat.zero_mul, Nat.add_assoc,
+        hf _ _ hw0, hf _ _ hw1, hf _ _ hw2, hmb' _ _ hw0, hmb' _ _ hw1, hmb'
+          _ _ hw2]
       congr 3
       refine congrArg₂ (fun a b : Nat => a + b) ?_ (congrArg₂ (fun a b : Nat => a + b) ?_ rfl)
       · cases h : box.a.a0
         · rw [hw0 h, Nat.zero_mul, Nat.zero_mul]
-        · simp only [h, ↓reduceIte]
+        · simp only [↓reduceIte]
       · cases h : box.a.a1
         · rw [hw1 h, Nat.zero_mul, Nat.zero_mul]
-        · simp only [h, ↓reduceIte]
-    · simp only [j5VBPB, j5E, j5G, sFullSumsK, row5SumK, gradSum56K, ha3, h3z, h4, h5, hw4, hw5,
-        fj_wAbsK_zero_w, fj_natCeilShift56K_zero, fj_bool_casesOn_ite, fj_option_casesOn_match,
-        Bool.false_eq_true, ↓reduceIte, Nat.add_eq, Nat.mul_eq, Nat.add_zero, Nat.zero_add,
-          Nat.zero_mul, Nat.mul_zero, Nat.add_assoc,
-        hf _ _ hw0, hf _ _ hw1, hf _ _ hw2, hf _ _ hw4, hf _ _ hw5, hmb' _ _ hw0, hmb' _ _ hw1, hmb'
-          _ _ hw2, hmb1 _ _ hw0, hmb1 _ _ hw1, hmb1 _ _ hw2]
+        · simp only [↓reduceIte]
+    · simp only [j5VBPB, j5E, j5G, sFullSumsK, row5SumK, gradSum56K, h3z, h4, h5, hw4,
+        fj_wAbsK_zero_w, fj_bool_casesOn_ite,
+        Nat.add_eq, Nat.mul_eq, Nat.add_zero,
+          Nat.zero_mul, Nat.add_assoc,
+        hf _ _ hw0, hf _ _ hw1, hf _ _ hw2, hmb' _ _ hw0, hmb' _ _ hw1, hmb'
+          _ _ hw2]
       congr 3
       refine congrArg₂ (fun a b : Nat => a + b) ?_ (congrArg₂ (fun a b : Nat => a + b) ?_ (congrArg₂
         (fun a b : Nat => a + b) ?_ rfl))
       · cases h : box.a.a0
         · rw [hw0 h, Nat.zero_mul, Nat.zero_mul]
-        · simp only [h, ↓reduceIte]
+        · simp only [↓reduceIte]
       · cases h : box.a.a1
         · rw [hw1 h, Nat.zero_mul, Nat.zero_mul]
-        · simp only [h, ↓reduceIte]
+        · simp only [↓reduceIte]
       · cases h : box.a.a2
         · rw [hw2 h, Nat.zero_mul, Nat.zero_mul]
-        · simp only [h, ↓reduceIte]
-    · simp only [j5VBPB, j5E, j5G, sFullSumsK, row5SumK, gradSum56K, ha3, h3z, h4, h5, hw4, hw5,
-        fj_wAbsK_zero_w, fj_natCeilShift56K_zero, fj_bool_casesOn_ite, fj_option_casesOn_match,
-        Bool.false_eq_true, ↓reduceIte, Nat.add_eq, Nat.mul_eq, Nat.add_zero, Nat.zero_add,
-          Nat.zero_mul, Nat.mul_zero, Nat.add_assoc,
-        hf _ _ hw0, hf _ _ hw1, hf _ _ hw2, hf _ _ hw4, hf _ _ hw5, hmb' _ _ hw0, hmb' _ _ hw1, hmb'
-          _ _ hw2, hmb1 _ _ hw0, hmb1 _ _ hw1, hmb1 _ _ hw2]
+        · simp only [↓reduceIte]
+    · simp only [j5VBPB, j5E, j5G, sFullSumsK, row5SumK, gradSum56K, h3z, h4, h5, hw5,
+        fj_wAbsK_zero_w, fj_bool_casesOn_ite,
+        Nat.add_eq, Nat.mul_eq, Nat.add_zero,
+          Nat.zero_mul, Nat.add_assoc,
+        hf _ _ hw0, hf _ _ hw1, hf _ _ hw2, hmb' _ _ hw0, hmb' _ _ hw1, hmb'
+          _ _ hw2]
       congr 3
       refine congrArg₂ (fun a b : Nat => a + b) ?_ (congrArg₂ (fun a b : Nat => a + b) ?_ (congrArg₂
         (fun a b : Nat => a + b) ?_ rfl))
       · cases h : box.a.a0
         · rw [hw0 h, Nat.zero_mul, Nat.zero_mul]
-        · simp only [h, ↓reduceIte]
+        · simp only [↓reduceIte]
       · cases h : box.a.a1
         · rw [hw1 h, Nat.zero_mul, Nat.zero_mul]
-        · simp only [h, ↓reduceIte]
+        · simp only [↓reduceIte]
       · cases h : box.a.a2
         · rw [hw2 h, Nat.zero_mul, Nat.zero_mul]
-        · simp only [h, ↓reduceIte]
-    · simp only [j5VBPB, j5E, j5G, sFullSumsK, row5SumK, gradSum56K, ha3, h3z, h4, h5, hw4, hw5,
-        fj_wAbsK_zero_w, fj_natCeilShift56K_zero, fj_bool_casesOn_ite, fj_option_casesOn_match,
-        Bool.false_eq_true, ↓reduceIte, Nat.add_eq, Nat.mul_eq, Nat.add_zero, Nat.zero_add,
-          Nat.zero_mul, Nat.mul_zero, Nat.add_assoc,
-        hf _ _ hw0, hf _ _ hw1, hf _ _ hw2, hf _ _ hw4, hf _ _ hw5, hmb' _ _ hw0, hmb' _ _ hw1, hmb'
-          _ _ hw2, hmb1 _ _ hw0, hmb1 _ _ hw1, hmb1 _ _ hw2]
+        · simp only [↓reduceIte]
+    · simp only [j5VBPB, j5E, j5G, sFullSumsK, row5SumK, gradSum56K, h3z, h4, h5,
+        fj_wAbsK_zero_w, fj_bool_casesOn_ite,
+        Nat.add_eq, Nat.mul_eq, Nat.add_zero,
+          Nat.zero_mul, Nat.add_assoc,
+        hf _ _ hw0, hf _ _ hw1, hf _ _ hw2, hmb' _ _ hw0, hmb' _ _ hw1, hmb'
+          _ _ hw2]
       congr 3
       refine congrArg₂ (fun a b : Nat => a + b) ?_ (congrArg₂ (fun a b : Nat => a + b) ?_ (congrArg₂
         (fun a b : Nat => a + b) ?_ (congrArg₂ (fun a b : Nat => a + b) ?_ rfl)))
       · cases h : box.a.a0
         · rw [hw0 h, Nat.zero_mul, Nat.zero_mul]
-        · simp only [h, ↓reduceIte]
+        · simp only [↓reduceIte]
       · cases h : box.a.a1
         · rw [hw1 h, Nat.zero_mul, Nat.zero_mul]
-        · simp only [h, ↓reduceIte]
+        · simp only [↓reduceIte]
       · cases h : box.a.a2
         · rw [hw2 h, Nat.zero_mul, Nat.zero_mul]
-        · simp only [h, ↓reduceIte]
+        · simp only [↓reduceIte]
       · rfl
-  · intro h0; simp only [j5VBPB, j5E, sFullSumsK, ha3, h3z, h0, fj_bool_casesOn_ite,
-    fj_option_casesOn_match, Bool.false_eq_true, ↓reduceIte, fj_wAbsK_zero_w, hf _ _ hw4, hf _ _
-    hw5, h4eq, h5eq, hc4, hc5, Nat.add_eq, Nat.add_zero, Nat.zero_add, Nat.add_assoc]
-    cases h4 : box.a.a4 <;> cases h5 : box.a.a5 <;> simp [hw4, hw5, h4, h5, fj_wAbsK_zero_w,
-      Nat.add_assoc]
-  · intro h1; simp only [j5VBPB, j5E, sFullSumsK, ha3, h3z, h1, fj_bool_casesOn_ite,
-    fj_option_casesOn_match, Bool.false_eq_true, ↓reduceIte, fj_wAbsK_zero_w, hf _ _ hw0, hf _ _
-    hw4, hf _ _ hw5, h4eq, h5eq, hc4, hc5, Nat.add_eq, Nat.add_zero, Nat.zero_add, Nat.add_assoc]
-    cases h4 : box.a.a4 <;> cases h5 : box.a.a5 <;> simp [hw4, hw5, h4, h5, fj_wAbsK_zero_w,
-      Nat.add_assoc]
-  · intro h2; simp only [j5VBPB, j5E, sFullSumsK, ha3, h3z, h2, fj_bool_casesOn_ite,
-    fj_option_casesOn_match, Bool.false_eq_true, ↓reduceIte, fj_wAbsK_zero_w, hf _ _ hw0, hf _ _
-    hw1, hf _ _ hw4, hf _ _ hw5, h4eq, h5eq, hc4, hc5, Nat.add_eq, Nat.add_zero, Nat.zero_add,
+  · intro h0; simp only [j5VBPB, j5E, sFullSumsK, h3z, h0, fj_bool_casesOn_ite,
+    fj_option_casesOn_match, fj_wAbsK_zero_w, Nat.add_eq, Nat.add_zero, Nat.add_assoc]
+    cases h4 : box.a.a4 <;> cases h5 : box.a.a5 <;> simp [hw4, hw5, h4, h5, fj_wAbsK_zero_w]
+  · intro h1; simp only [j5VBPB, j5E, sFullSumsK, h3z, h1, fj_bool_casesOn_ite,
+    fj_option_casesOn_match, fj_wAbsK_zero_w, hf _ _ hw0, Nat.add_eq, Nat.add_zero, Nat.add_assoc]
+    cases h4 : box.a.a4 <;> cases h5 : box.a.a5 <;> simp [hw4, hw5, h4, h5, fj_wAbsK_zero_w]
+  · intro h2; simp only [j5VBPB, j5E, sFullSumsK, h3z, h2, fj_bool_casesOn_ite,
+    fj_option_casesOn_match, fj_wAbsK_zero_w, hf _ _ hw0, hf _ _
+    hw1, Nat.add_eq, Nat.add_zero,
     Nat.add_assoc]
-    cases h4 : box.a.a4 <;> cases h5 : box.a.a5 <;> simp [hw4, hw5, h4, h5, fj_wAbsK_zero_w,
-      Nat.add_assoc]
-  · intro h4; simp only [j5VBPB, j5E, sFullSumsK, row5SumK, ha3, h3z, h4, fj_bool_casesOn_ite,
-    fj_option_casesOn_match, Bool.false_eq_true, ↓reduceIte, fj_wAbsK_zero_w, hf _ _ hw0, hf _ _
-    hw1, hf _ _ hw2, hf _ _ hw5, h5eq, hc5, Nat.add_eq, Nat.add_zero, Nat.zero_add, Nat.add_assoc]
-    cases h5 : box.a.a5 <;> simp [hw5, h5, fj_wAbsK_zero_w, Nat.add_assoc]
-  · intro h5; simp only [j5VBPB, j5E, sFullSumsK, row5SumK, ha3, h3z, h5, fj_bool_casesOn_ite,
-    fj_option_casesOn_match, Bool.false_eq_true, ↓reduceIte, fj_wAbsK_zero_w, hf _ _ hw0, hf _ _
-    hw1, hf _ _ hw2, hf _ _ hw4, h4eq, hc4, Nat.add_eq, Nat.add_zero, Nat.zero_add, Nat.add_assoc]
-    cases h4 : box.a.a4 <;> simp [hw4, h4, fj_wAbsK_zero_w, Nat.add_assoc]
+    cases h4 : box.a.a4 <;> cases h5 : box.a.a5 <;> simp [hw4, hw5, h4, h5, fj_wAbsK_zero_w]
+  · intro h4; simp only [j5VBPB, j5E, sFullSumsK, row5SumK, h3z, h4, fj_bool_casesOn_ite,
+    fj_option_casesOn_match, fj_wAbsK_zero_w, hf _ _ hw0, hf _ _
+    hw1, hf _ _ hw2, Nat.add_eq, Nat.add_zero, Nat.add_assoc]
+    cases h5 : box.a.a5 <;> simp [hw5, h5, fj_wAbsK_zero_w]
+  · intro h5; simp only [j5VBPB, j5E, sFullSumsK, row5SumK, h3z, h5, fj_bool_casesOn_ite,
+    fj_option_casesOn_match, fj_wAbsK_zero_w, hf _ _ hw0, hf _ _
+    hw1, hf _ _ hw2, hf _ _ hw4, Nat.add_eq, Nat.add_zero, Nat.add_assoc]
+    cases h4 : box.a.a4 <;> simp [hw4, h4, fj_wAbsK_zero_w]
 
 private theorem j5PB_eq_sFullSums (box : SBox56) (ha3 : box.a.a3 = false)
     (haw : ∀ i : Fin 6, box.a.get i = false → box.w.get i = 0) (x : J5) :
@@ -302,12 +299,14 @@ private theorem j5_sVBPB_toSJet (box : SBox56) (ha3 : box.a.a3 = false)
       if a = true then wAbsK box.w.w0 z0 + wAbsK box.w.w1 z1 + wAbsK box.w.w2 z2 + wAbsK box.w.w4 z4
         + wAbsK box.w.w5 z5 else 0 := fun a _ _ _ _ _ => by cases a <;> simp
   have hc4 : ∀ (a : Bool) (f : SRow4 → SI) (z : SRow4),
-      wAbsK box.w.w4 (match (if a = true then some z else none) with | none => .zero | some r => f
-        r) =
+      wAbsK box.w.w4 (match (if a = true then some z else none) with
+        | none => .zero
+        | some r => f r) =
         wAbsK box.w.w4 (if a = true then f z else .zero) := fun a _ _ => by cases a <;> rfl
   have hc5 : ∀ (a : Bool) (f : SRow5 → SI) (z : SRow5),
-      wAbsK box.w.w5 (match (if a = true then some z else none) with | none => .zero | some r => f
-        r) =
+      wAbsK box.w.w5 (match (if a = true then some z else none) with
+        | none => .zero
+        | some r => f r) =
         wAbsK box.w.w5 (if a = true then f z else .zero) := fun a _ _ => by cases a <;> rfl
   have hfs : sFullSumsK box.w box.a
       ⟨⟨Bool.casesOn box.a.a0 .zero x.e00, Bool.casesOn (box.a.a1 && box.a.a0) .zero x.e10,
@@ -322,48 +321,44 @@ private theorem j5_sVBPB_toSJet (box : SBox56) (ha3 : box.a.a3 = false)
       sFullSumsK box.w box.a (j5E box.a x) := by
     cases h1' : box.a.a1 <;> cases h2' : box.a.a2 <;> cases h4' : box.a.a4 <;> cases h5' : box.a.a5
       <;>
-      simp only [j5E, sFullSumsK, row5SumK, h1', h2', h4', h5', ha3, h3z,
-        hw1, hw2, hw4, hw5, fj_wAbsK_zero_w, fj_natCeilShift56K_zero,
-        fj_bool_casesOn_ite, fj_option_casesOn_match,
-        Bool.false_eq_true, Bool.and_true, Bool.and_false, Bool.true_and, Bool.false_and,
-          ↓reduceIte,
-        Nat.add_eq, Nat.mul_eq, Nat.add_zero, Nat.zero_add, Nat.zero_mul, Nat.mul_zero,
+      simp only [j5E, sFullSumsK, row5SumK, h1', h2', h4', h5', h3z,
+        hw1, hw2, hw4, hw5, fj_wAbsK_zero_w,
+        fj_bool_casesOn_ite,
+        Bool.and_true, Bool.and_false, Bool.true_and, Bool.false_and,
+        Nat.add_eq, Nat.mul_eq, Nat.add_zero, Nat.zero_mul, Nat.mul_zero,
         hf _ _ hw0]
   obtain ⟨hv, h0, h1, h2, h4, h5⟩ := j5VBPB_eq_sFullSums box ha3 haw x
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · simpa only [sVBPB56K, j5ToSJet, j5G, hfs] using hv.symm
   · simpa only [sVB56K, j5ToSJet, j5G, hfs] using hv.symm
   · intro ha0; refine ⟨by dsimp only [sVBPB56K, j5ToSJet]; rw [hfs, ha0]; exact (h0 ha0).symm, ?_⟩
-    simp only [sPB56K, row0SumK, j5ToSJet, j5VBPB, ha3, h3z, ha0, fj_wAbsK_zero_w,
-      fj_bool_casesOn_ite, fj_option_casesOn_match, Bool.false_eq_true, ↓reduceIte, Bool.and_true,
-      h4eq, h5eq, hc4, hc5, hf _ _ hw1, hf _ _ hw2, hf _ _ hw4, hf _ _ hw5, Nat.add_eq,
-      Nat.add_zero, Nat.zero_add, Nat.add_assoc]
-    cases h4' : box.a.a4 <;> cases h5' : box.a.a5 <;> simp [hw4, hw5, h4', h5', fj_wAbsK_zero_w,
-      Nat.add_assoc]
+    simp only [sPB56K, row0SumK, j5ToSJet, j5VBPB, h3z, ha0, fj_wAbsK_zero_w,
+      fj_bool_casesOn_ite, fj_option_casesOn_match, Bool.and_true,
+      hf _ _ hw1, hf _ _ hw2, Nat.add_eq,
+      Nat.zero_add, Nat.add_assoc]
+    cases h4' : box.a.a4 <;> cases h5' : box.a.a5 <;> simp [hw4, hw5, h4', h5', fj_wAbsK_zero_w]
   · intro ha1; refine ⟨by dsimp only [sVBPB56K, j5ToSJet]; rw [hfs, ha1]; exact (h1 ha1).symm, ?_⟩
-    simp only [sPB56K, row1SumK, j5ToSJet, j5VBPB, ha3, h3z, ha1, fj_wAbsK_zero_w,
-      fj_bool_casesOn_ite, fj_option_casesOn_match, Bool.false_eq_true, ↓reduceIte, Bool.true_and,
-      Bool.and_true, h4eq, h5eq, hc4, hc5, hf _ _ hw0, hf _ _ hw1, hf _ _ hw2, hf _ _ hw4, hf _ _
-      hw5, Nat.add_eq, Nat.add_zero, Nat.zero_add, Nat.add_assoc]
-    cases h4' : box.a.a4 <;> cases h5' : box.a.a5 <;> simp [hw4, hw5, h4', h5', hf _ _ hw2,
-      fj_wAbsK_zero_w, Nat.add_assoc]
+    simp only [sPB56K, row1SumK, j5ToSJet, j5VBPB, h3z, ha1, fj_wAbsK_zero_w,
+      fj_bool_casesOn_ite, fj_option_casesOn_match, Bool.true_and,
+      Bool.and_true, hf _ _ hw0, hf _ _ hw2, Nat.add_eq, Nat.zero_add, Nat.add_assoc]
+    cases h4' : box.a.a4 <;> cases h5' : box.a.a5 <;> simp [hw4, hw5, h4', h5',
+      fj_wAbsK_zero_w]
   · intro ha2; refine ⟨by dsimp only [sVBPB56K, j5ToSJet]; rw [hfs, ha2]; exact (h2 ha2).symm, ?_⟩
-    simp only [sPB56K, row2SumK, j5ToSJet, j5VBPB, ha3, h3z, ha2, fj_wAbsK_zero_w,
-      fj_bool_casesOn_ite, fj_option_casesOn_match, Bool.false_eq_true, ↓reduceIte, Bool.true_and,
-      h4eq, h5eq, hc4, hc5, hf _ _ hw0, hf _ _ hw1, hf _ _ hw2, hf _ _ hw4, hf _ _ hw5, Nat.add_eq,
-      Nat.add_zero, Nat.zero_add, Nat.add_assoc]
-    cases h4' : box.a.a4 <;> cases h5' : box.a.a5 <;> simp [hw4, hw5, h4', h5', fj_wAbsK_zero_w,
-      Nat.add_assoc]
+    simp only [sPB56K, row2SumK, j5ToSJet, j5VBPB, h3z, ha2, fj_wAbsK_zero_w,
+      fj_bool_casesOn_ite, fj_option_casesOn_match, Bool.true_and,
+      hf _ _ hw0, hf _ _ hw1, Nat.add_eq,
+      Nat.zero_add, Nat.add_assoc]
+    cases h4' : box.a.a4 <;> cases h5' : box.a.a5 <;> simp [hw4, hw5, h4', h5', fj_wAbsK_zero_w]
   · intro ha4; refine ⟨by dsimp only [sVBPB56K, j5ToSJet]; rw [hfs, ha4]; exact (h4 ha4).symm, ?_⟩
-    simp only [sPB56K, row4SumK, j5ToSJet, j5VBPB, ha3, h3z, ha4, fj_wAbsK_zero_w,
-      fj_bool_casesOn_ite, fj_option_casesOn_match, Bool.false_eq_true, ↓reduceIte, h5eq, hc5, hf _
-      _ hw0, hf _ _ hw1, hf _ _ hw2, hf _ _ hw5, Nat.add_eq, Nat.add_zero, Nat.zero_add,
+    simp only [sPB56K, row4SumK, j5ToSJet, j5VBPB, h3z, ha4, fj_wAbsK_zero_w,
+      fj_bool_casesOn_ite, fj_option_casesOn_match, hf _
+      _ hw0, hf _ _ hw1, hf _ _ hw2, Nat.add_eq, Nat.add_zero,
       Nat.add_assoc]
-    cases h5' : box.a.a5 <;> simp [hw5, h5', fj_wAbsK_zero_w, Nat.add_assoc]
+    cases h5' : box.a.a5 <;> simp [hw5, h5', fj_wAbsK_zero_w]
   · intro ha5; refine ⟨by dsimp only [sVBPB56K, j5ToSJet]; rw [hfs, ha5]; exact (h5 ha5).symm, ?_⟩
-    simp only [sPB56K, row5SumK, j5ToSJet, j5VBPB, ha3, h3z, ha5, fj_wAbsK_zero_w,
-      fj_bool_casesOn_ite, fj_option_casesOn_match, Bool.false_eq_true, ↓reduceIte, hf _ _ hw0, hf _
-      _ hw1, hf _ _ hw2, hf _ _ hw4, Nat.add_eq, Nat.add_zero, Nat.zero_add, Nat.add_assoc]
+    simp only [sPB56K, row5SumK, j5ToSJet, j5VBPB, h3z, ha5, fj_wAbsK_zero_w,
+      fj_bool_casesOn_ite, fj_option_casesOn_match, hf _ _ hw0, hf _
+      _ hw1, hf _ _ hw2, hf _ _ hw4, Nat.add_eq, Nat.add_zero, Nat.add_assoc]
 
 /-! ## Jet Operation Homomorphisms (`SJetEqOn` onto `SJet56` Kernel Ops) -/
 
@@ -380,45 +375,54 @@ private theorem j5_eqOn_neg (a : SBoxA) (ha3 : a.a3 = false) (x : J5) :
   have hneg : ∀ I : SI, siSub .zero I = siNeg I := fun I => by cases I <;> rfl
   refine ⟨by simp [j5ToSJet, j5Neg, sSubJet56K, SJet56.val, siSubK_eq, siNegK_eq, hneg], ?_, ?_⟩
   · intro i hi; fin_cases i <;> simp_all [j5ToSJet, j5Neg, sSubJet56K, negGK, SJet56.getG,
-    SVec6.get, SBoxA.get, siSubK_eq, siNegK_eq, hneg]
+    SVec6.get, SBoxA.get, siSubK_eq, siNegK_eq]
   · intro i j hi hj; fin_cases i <;> fin_cases j <;> simp_all [j5ToSJet, j5Neg, sSubJet56K, negHK,
-    SJet56.getE, SHess6.get, SBoxA.get, siSubK_eq, siNegK_eq, hneg]
+    SJet56.getE, SHess6.get, SBoxA.get, siSubK_eq, siNegK_eq]
 
 private theorem j5_eqOn_addK (a : SBoxA) (ha3 : a.a3 = false) (x : J5) (c : SI) :
     SJetEqOn a (j5ToSJet a (j5AddK x c)) (sAddJet56K (j5ToSJet a x) (.const c)) := by
   refine ⟨rfl, ?_, ?_⟩
   · intro i hi; fin_cases i <;> simp_all [j5ToSJet, j5AddK, sAddJet56K, SJet56.getG, SVec6.get,
-    SBoxA.get, siAddK_eq, fj_siAdd_zero_r]
+    SBoxA.get, siAddK_eq]
   · intro i j hi hj; fin_cases i <;> fin_cases j <;> simp_all [j5ToSJet, j5AddK, sAddJet56K,
-    SJet56.getE, SHess6.get, SBoxA.get, siAddK_eq, fj_siAdd_zero_r]
+    SJet56.getE, SHess6.get, SBoxA.get, siAddK_eq]
 
-private theorem j5_eqOn_mulK (a : SBoxA) (ha3 : a.a3 = false) (x : J5) (c : SI) :
+private theorem j5_mulKBody_full (a : SBoxA) (x : J5) (c : SI) :
+    j5ToSJet a (j5MulKBody x c) =
+      match j5ToSJet a x with
+      | .full v g h => .full (siMul56K v c) (mulKGK g c) (mulKHK h c)
+      | other => other := by
+  rcases a with ⟨a0, a1, a2, _, a4, a5⟩
+  cases a0 <;> cases a1 <;> cases a2 <;>
+    cases a4 <;> cases a5 <;> rfl
+
+private theorem j5_eqOn_mulK (a : SBoxA)
+    (x : J5) (c : SI) :
     SJetEqOn a (j5ToSJet a (j5MulK x c)) (sMulJetK56K (j5ToSJet a x) c) := by
+  have hzero (b : Bool) : Bool.casesOn b SI.zero SI.zero = SI.zero := by cases b <;> rfl
   cases c with
   | zero =>
     refine ⟨rfl, ?_, ?_⟩
-    · intro i hi; fin_cases i <;> simp_all [j5ToSJet, j5MulK, j5Const, sMulJetK56K, SJet56.getG,
-      SVec6.get, SBoxA.get]
-    · intro i j hi hj; fin_cases i <;> fin_cases j <;> simp_all [j5ToSJet, j5MulK, j5Const,
-      sMulJetK56K, SJet56.getE, SHess6.get, SBoxA.get]
-  | pos _ _ =>
-    refine ⟨rfl, ?_, ?_⟩
-    · intro i hi; fin_cases i <;> simp_all [j5ToSJet, j5MulK, j5MulKBody, sMulJetK56K, mulKGK,
-      SJet56.getG, SVec6.get, SBoxA.get]
-    · intro i j hi hj; fin_cases i <;> fin_cases j <;> simp_all [j5ToSJet, j5MulK, j5MulKBody,
-      sMulJetK56K, mulKHK, SJet56.getE, SHess6.get, SBoxA.get]
-  | neg _ _ =>
-    refine ⟨rfl, ?_, ?_⟩
-    · intro i hi; fin_cases i <;> simp_all [j5ToSJet, j5MulK, j5MulKBody, sMulJetK56K, mulKGK,
-      SJet56.getG, SVec6.get, SBoxA.get]
-    · intro i j hi hj; fin_cases i <;> fin_cases j <;> simp_all [j5ToSJet, j5MulK, j5MulKBody,
-      sMulJetK56K, mulKHK, SJet56.getE, SHess6.get, SBoxA.get]
-  | mix _ _ =>
-    refine ⟨rfl, ?_, ?_⟩
-    · intro i hi; fin_cases i <;> simp_all [j5ToSJet, j5MulK, j5MulKBody, sMulJetK56K, mulKGK,
-      SJet56.getG, SVec6.get, SBoxA.get]
-    · intro i j hi hj; fin_cases i <;> fin_cases j <;> simp_all [j5ToSJet, j5MulK, j5MulKBody,
-      sMulJetK56K, mulKHK, SJet56.getE, SHess6.get, SBoxA.get]
+    · intro i _
+      fin_cases i <;>
+        simp only [j5ToSJet, j5MulK, j5Const, sMulJetK56K, SJet56.getG, SVec6.get, hzero] <;> rfl
+    · intro i k hi hk
+      fin_cases i <;> fin_cases k <;> (
+        simp only [SBoxA.get] at hi hk
+        simp only [j5ToSJet, j5MulK, j5Const, sMulJetK56K, SJet56.getE, SHess6.get, hzero,
+          hi, hk, fj_bool_casesOn_ite, Option.getD_some] <;> rfl)
+  | pos lo hi =>
+    change SJetEqOn a (j5ToSJet a (j5MulKBody x (.pos lo hi))) _
+    rw [j5_mulKBody_full]
+    exact ⟨rfl, fun _ _ => rfl, fun _ _ _ _ => rfl⟩
+  | neg lo hi =>
+    change SJetEqOn a (j5ToSJet a (j5MulKBody x (.neg lo hi))) _
+    rw [j5_mulKBody_full]
+    exact ⟨rfl, fun _ _ => rfl, fun _ _ _ _ => rfl⟩
+  | mix lo hi =>
+    change SJetEqOn a (j5ToSJet a (j5MulKBody x (.mix lo hi))) _
+    rw [j5_mulKBody_full]
+    exact ⟨rfl, fun _ _ => rfl, fun _ _ _ _ => rfl⟩
 
 private theorem j5_eqOn_mul (box : SBox56) (ha3 : box.a.a3 = false)
     (haw : ∀ i : Fin 6, box.a.get i = false → box.w.get i = 0) (x y : J5) :
@@ -457,17 +461,16 @@ private theorem j5_eqOn_mul (box : SBox56) (ha3 : box.a.a3 = false)
             (match j5ToSJet box.a x with | .full _ _ e => e | _ => sHessZero)
             (match j5ToSJet box.a y with | .full _ _ e => e | _ => sHessZero)) := rfl
     rw [hmul_eq, hvA, hvB]
+    simp only [SJet56.getE]
+    rw [sMulFullHK_get_active _ _ _ _ _ _ _ hi hj]
+    generalize (sVBPB56K box (j5ToSJet box.a x)).2 = PA at hAp0 hAp1 hAp2 hAp4 hAp5 ⊢
+    generalize (sVBPB56K box (j5ToSJet box.a y)).2 = PB at hBp0 hBp1 hBp2 hBp4 hBp5 ⊢
     fin_cases i <;> fin_cases j <;>
-      first
-      | (simp only [SBoxA.get, ha3, Bool.false_eq_true] at hi hj; done)
-      | (simp only [SBoxA.get, ha3] at hi hj
-         simp only [sMulFullHK, SJet56.getE, SHess6.get, Option.getD_some, hi, hj,
-           Bool.true_and, Bool.and_true, fj_bool_casesOn_ite, fj_option_casesOn_match, ↓reduceIte,
-             Bool.false_eq_true,
-           hAp0, hBp0, hAp1, hBp1, hAp2, hBp2, hAp4, hBp4, hAp5, hBp5, forall_true_left]
-         simp only [j5ToSJet, j5Mul, SJet56.getE, SHess6.get, Option.getD_some, hi, hj,
-           Bool.true_and, Bool.and_true, fj_bool_casesOn_ite, fj_option_casesOn_match, ↓reduceIte,
-             Bool.false_eq_true])
+      simp only [SBoxA.get, ha3, Bool.false_eq_true] at hi hj <;>
+      simp only [j5ToSJet, j5Mul, SHess6.get, SVec6.get,
+        fj_bool_casesOn_ite, Bool.true_and, Bool.and_true, hi, hj,
+        Option.getD_some, hAp0, hAp1, hAp2, hAp4, hAp5, hBp0, hBp1, hBp2, hBp4, hBp5] <;> rfl
+
 
 private theorem j5_eqOn_unary_of_pb (box : SBox56) (ha3 : box.a.a3 = false)
     (x : J5) (PA : SVec6)
@@ -484,18 +487,14 @@ private theorem j5_eqOn_unary_of_pb (box : SBox56) (ha3 : box.a.a3 = false)
   · intro i hi; fin_cases i <;> simp_all [j5ToSJet, j5Unary, sUnaryJetWithPB56K, mulKGK,
     SJet56.getG, SVec6.get, SBoxA.get]
   · intro i j hi hj
+    simp only [sUnaryJetWithPB56K, j5ToSJet, SJet56.getE]
+    rw [sUnaryFullHK_get_active _ _ _ _ _ hi hj]
     fin_cases i <;> fin_cases j <;>
-      first
-      | (simp only [SBoxA.get, ha3, Bool.false_eq_true] at hi hj; done)
-      | (simp only [SBoxA.get, ha3] at hi hj
-         simp only [sUnaryJetWithPB56K, sUnaryFullHK, mulKGK, SJet56.getE, SHess6.get,
-           Option.getD_some, hi, hj,
-           Bool.true_and, Bool.and_true, fj_bool_casesOn_ite, fj_option_casesOn_match, ↓reduceIte,
-             Bool.false_eq_true,
-           h0, h1, h2, h4, h5, forall_true_left]
-         simp only [j5ToSJet, j5Unary, SJet56.getE, SHess6.get, Option.getD_some, hi, hj,
-           Bool.true_and, Bool.and_true, fj_bool_casesOn_ite, fj_option_casesOn_match, ↓reduceIte,
-             Bool.false_eq_true])
+      simp only [SBoxA.get, ha3, Bool.false_eq_true] at hi hj <;>
+      simp only [j5Unary, SHess6.get, SVec6.get, mulKGK,
+        fj_bool_casesOn_ite, Bool.and_true, hi, hj,
+        Option.getD_some, h0, h1, h2, h4, h5] <;> rfl
+
 
 private theorem j5_eqOn_invPos (box : SBox56) (ha3 : box.a.a3 = false)
     (haw : ∀ i : Fin 6, box.a.get i = false → box.w.get i = 0)
@@ -504,13 +503,13 @@ private theorem j5_eqOn_invPos (box : SBox56) (ha3 : box.a.a3 = false)
   obtain ⟨hv, _, h0, h1, h2, h4, h5⟩ := j5_sVBPB_toSJet box ha3 haw x
   unfold j5InvPos at h
   cases hi1 : siInvPos56K x.v with
-  | none => simp [hi1] at h
+  | none => simp only [hi1, fj_option_casesOn_match, reduceCtorEq] at h
   | some invV =>
-    simp [hi1] at h
+    simp only [hi1, fj_option_casesOn_match] at h
     cases hi2 : siInvPos56K (j5VBPB box.w x).vb with
     | none => simp [hi2] at h
     | some invB =>
-      simp [hi2] at h; subst h
+      simp only [hi2, Option.some.injEq] at h; subst h
       have hs : sInvJet56K true box (j5ToSJet box.a x) =
           some (sUnaryJetWithPB56K box.a (j5ToSJet box.a x) (sVBPB56K box (j5ToSJet box.a x)).2
             invV (siNegK (siMul56K invV invV))
@@ -537,11 +536,22 @@ private theorem j5_eqOn_sqrt (box : SBox56) (ha3 : box.a.a3 = false)
       R := by
   obtain ⟨hv, _, h0, h1, h2, h4, h5⟩ := j5_sVBPB_toSJet box ha3 haw x
   unfold j5Sqrt at h
-  cases h1' : siSqrtBr56K x.v p0 p1 <;> simp [h1'] at h; rename_i uV
-  cases h2' : siSqrtBr56K (j5VBPB box.w x).vb p2 p3 <;> simp [h2'] at h; rename_i uB
-  cases h3' : siInvPos56K (siDblK uV) <;> simp [h3'] at h; rename_i uFv
-  cases h4' : siInvPos56K (siDblK uB) <;> simp [h4'] at h; rename_i uFb
-  cases h5' : siInvPos56K (siDblK (j5VBPB box.w x).vb) <;> simp [h5'] at h; rename_i inv2VB; subst h
+  cases h1' : siSqrtBr56K x.v p0 p1
+    <;> simp only [h1', fj_option_casesOn_match, reduceCtorEq] at h
+  rename_i uV
+  cases h2' : siSqrtBr56K (j5VBPB box.w x).vb p2 p3
+    <;> simp only [h2', reduceCtorEq] at h
+  rename_i uB
+  cases h3' : siInvPos56K (siDblK uV)
+    <;> simp only [h3', reduceCtorEq] at h
+  rename_i uFv
+  cases h4' : siInvPos56K (siDblK uB)
+    <;> simp only [h4', reduceCtorEq] at h
+  rename_i uFb
+  cases h5' : siInvPos56K (siDblK (j5VBPB box.w x).vb)
+    <;> simp only [h5', reduceCtorEq, Option.some.injEq] at h
+  rename_i inv2VB
+  subst h
   have hs : sSqrtJet56K box p0 p1 p2 p3 (j5ToSJet box.a x) =
       some (sUnaryJetWithPB56K box.a (j5ToSJet box.a x) (sVBPB56K box (j5ToSJet box.a x)).2
         uV uFv uFb (siNegK (siMul56K uFb inv2VB))) := by
@@ -607,19 +617,17 @@ private theorem j5_eqOn_mulAff0 (box : SBox56) (ha3 : box.a.a3 = false)
     fin_cases i <;> fin_cases j <;>
       first
       | (simp only [SBoxA.get, ha3, Bool.false_eq_true] at hi hj; done)
-      | (simp only [SBoxA.get, ha3] at hi hj
+      | (simp only [SBoxA.get] at hi hj
          dsimp only [tetraMulAff0K, j5ToSJet]
          simp only [fj_bool_casesOn_ite]
-         simp only [hi, hj, Bool.true_and, Bool.and_true, ↓reduceIte, forall_true_left] at hp0 hp1
-           hp2 hp4 hp5 ⊢
+         simp only [hi, hj, Bool.true_and, Bool.and_true, ↓reduceIte,
+           forall_true_left] at hp0 hp1 hp2 hp4 hp5 ⊢
          try simp only [hp0]
          try simp only [hp1]
          try simp only [hp2]
          try simp only [hp4]
          try simp only [hp5]
-         simp only [j5MulAff0, j5ToSJet, SJet56.getE, SHess6.get, Option.getD_some, hi, hj, id_eq,
-           Bool.true_and, Bool.and_true, fj_bool_casesOn_ite, fj_option_casesOn_match, ↓reduceIte,
-             Bool.false_eq_true])
+         simp only [j5MulAff0, SJet56.getE, SHess6.get, Option.getD_some, id_eq])
 
 private theorem j5_eqOn_mulAff1 (box : SBox56) (ha3 : box.a.a3 = false)
     (haw : ∀ i : Fin 6, box.a.get i = false → box.w.get i = 0) (av s : SI) (x : J5) :
@@ -645,19 +653,17 @@ private theorem j5_eqOn_mulAff1 (box : SBox56) (ha3 : box.a.a3 = false)
     fin_cases i <;> fin_cases j <;>
       first
       | (simp only [SBoxA.get, ha3, Bool.false_eq_true] at hi hj; done)
-      | (simp only [SBoxA.get, ha3] at hi hj
+      | (simp only [SBoxA.get] at hi hj
          dsimp only [tetraMulAff1K, j5ToSJet]
          simp only [fj_bool_casesOn_ite]
-         simp only [hi, hj, Bool.true_and, Bool.and_true, ↓reduceIte, forall_true_left] at hp0 hp1
-           hp2 hp4 hp5 ⊢
+         simp only [hi, hj, Bool.true_and, Bool.and_true, ↓reduceIte,
+           forall_true_left] at hp0 hp1 hp2 hp4 hp5 ⊢
          try simp only [hp0]
          try simp only [hp1]
          try simp only [hp2]
          try simp only [hp4]
          try simp only [hp5]
-         simp only [j5MulAff1, j5ToSJet, SJet56.getE, SHess6.get, Option.getD_some, hi, hj, id_eq,
-           Bool.true_and, Bool.and_true, fj_bool_casesOn_ite, fj_option_casesOn_match, ↓reduceIte,
-             Bool.false_eq_true])
+         simp only [j5MulAff1, SJet56.getE, SHess6.get, Option.getD_some, id_eq])
 
 private theorem j5_eqOn_mulAff2 (box : SBox56) (ha3 : box.a.a3 = false)
     (haw : ∀ i : Fin 6, box.a.get i = false → box.w.get i = 0) (av s : SI) (x : J5) :
@@ -683,19 +689,17 @@ private theorem j5_eqOn_mulAff2 (box : SBox56) (ha3 : box.a.a3 = false)
     fin_cases i <;> fin_cases j <;>
       first
       | (simp only [SBoxA.get, ha3, Bool.false_eq_true] at hi hj; done)
-      | (simp only [SBoxA.get, ha3] at hi hj
+      | (simp only [SBoxA.get] at hi hj
          dsimp only [tetraMulAff2K, j5ToSJet]
          simp only [fj_bool_casesOn_ite]
-         simp only [hi, hj, Bool.true_and, Bool.and_true, ↓reduceIte, forall_true_left] at hp0 hp1
-           hp2 hp4 hp5 ⊢
+         simp only [hi, hj, Bool.true_and, Bool.and_true, ↓reduceIte,
+           forall_true_left] at hp0 hp1 hp2 hp4 hp5 ⊢
          try simp only [hp0]
          try simp only [hp1]
          try simp only [hp2]
          try simp only [hp4]
          try simp only [hp5]
-         simp only [j5MulAff2, j5ToSJet, SJet56.getE, SHess6.get, Option.getD_some, hi, hj, id_eq,
-           Bool.true_and, Bool.and_true, fj_bool_casesOn_ite, fj_option_casesOn_match, ↓reduceIte,
-             Bool.false_eq_true])
+         simp only [j5MulAff2, SJet56.getE, SHess6.get, Option.getD_some, id_eq])
 
 /-! ## Closed-Form `J5Pre` Exact Match to `AnalyticTetra56` (`a3 = false`) -/
 
@@ -801,27 +805,25 @@ theorem j5SlackOk_eq (box : SBox56) (ha3 : box.a.a3 = false)
           r.e42 + wAbsK box.w.w4 r.e44 + wAbsK box.w.w5 r.e54) +
         box.w.w5 * natCeilShift56K (wAbsK box.w.w0 r.e50 + wAbsK box.w.w1 r.e51 + wAbsK box.w.w2
           r.e52 + wAbsK box.w.w4 r.e54 + wAbsK box.w.w5 r.e55)) := by
-    simp only [gradSum56K, j5G, j5E, sFullSumsK, row5SumK, ha3, h3z,
-      fj_wAbsK_zero_w, fj_natCeilShift56K_zero, fj_bool_casesOn_ite, fj_option_casesOn_match,
-      Bool.false_eq_true, ↓reduceIte, h4eq, h5eq,
+    simp only [gradSum56K, j5G, j5E, sFullSumsK, row5SumK, h3z,
+      fj_wAbsK_zero_w, fj_bool_casesOn_ite, fj_option_casesOn_match,
       hf _ _ hw0, hf _ _ hw1, hf _ _ hw2, hf _ _ hw4, hf _ _ hw5,
-      hmb2 _ _ _ hw0, hmb2 _ _ _ hw1, hmb2 _ _ _ hw2, hmb2 _ _ _ hw4, hmb2 _ _ _ hw5,
-      hmb _ _ _ hw0, hmb _ _ _ hw1, hmb _ _ _ hw2, hmb _ _ _ hw4, hmb _ _ _ hw5,
-      Nat.add_eq, Nat.mul_eq, Nat.add_zero, Nat.zero_add, Nat.zero_mul, Nat.mul_zero, Nat.add_assoc]
+      hmb _ _ _ hw0, hmb _ _ _ hw1, hmb _ _ _ hw2,
+      Nat.add_eq, Nat.mul_eq, Nat.add_zero, Nat.zero_mul, Nat.add_assoc]
     cases h0' : box.a.a0 <;> cases h1' : box.a.a1 <;> cases h2' : box.a.a2 <;> cases h4' : box.a.a4
       <;> cases h5' : box.a.a5 <;>
-      simp [hw0, hw1, hw2, hw4, hw5, h0', h1', h2', h4', h5', fj_wAbsK_zero_w, Nat.add_assoc]
-  have hfs : sFullSumsK box.w box.a (match j5ToSJet box.a r with | .full _ _ e => e | _ =>
-    sHessZero) =
+      simp [hw0, hw1, hw2, hw4, hw5, h0', h1', h2', h4', h5', fj_wAbsK_zero_w]
+  have hfs : sFullSumsK box.w box.a (match j5ToSJet box.a r with
+      | .full _ _ e => e
+      | _ => sHessZero) =
       sFullSumsK box.w box.a (j5E box.a r) := by
     cases h1' : box.a.a1 <;> cases h2' : box.a.a2 <;> cases h4' : box.a.a4 <;> cases h5' : box.a.a5
       <;>
-      simp only [j5ToSJet, j5E, sFullSumsK, row5SumK, h1', h2', h4', h5', ha3, h3z,
-        hw1, hw2, hw4, hw5, fj_wAbsK_zero_w, fj_natCeilShift56K_zero,
-        fj_bool_casesOn_ite, fj_option_casesOn_match,
-        Bool.false_eq_true, Bool.and_true, Bool.and_false, Bool.true_and, Bool.false_and,
-          ↓reduceIte,
-        Nat.add_eq, Nat.mul_eq, Nat.add_zero, Nat.zero_add, Nat.zero_mul, Nat.mul_zero,
+      simp only [j5ToSJet, j5E, sFullSumsK, row5SumK, h1', h2', h4', h5', h3z,
+        hw1, hw2, hw4, hw5, fj_wAbsK_zero_w,
+        fj_bool_casesOn_ite,
+        Bool.and_true, Bool.and_false, Bool.true_and, Bool.false_and,
+        Nat.add_eq, Nat.mul_eq, Nat.add_zero, Nat.zero_mul, Nat.mul_zero,
         hf _ _ hw0]
   cases hv : r.v with
   | zero => simp [j5SlackOk, sSlackOk56K, j5ToSJet, SJet56.val, hv]
@@ -830,13 +832,15 @@ theorem j5SlackOk_eq (box : SBox56) (ha3 : box.a.a3 = false)
   | pos lo hi =>
     dsimp only [j5SlackOk, sSlackOk56K, j5ToSJet, SJet56.val]
     rw [hv]
-    have hfs' : (sFullSumsK box.w box.a (match j5ToSJet box.a r with | .full _ _ e => e | _ =>
-      sHessZero)).herr =
+    have hfs' : (sFullSumsK box.w box.a (match j5ToSJet box.a r with
+      | .full _ _ e => e
+      | _ => sHessZero)).herr =
         (sFullSumsK box.w box.a (j5E box.a r)).herr := congrArg SFullSums.herr hfs
     change Nat.ble (Nat.add (Nat.add _ _) 1) lo =
       Nat.ble (Nat.add (Nat.add (gradSum56K box.w (j5G box.a r))
-        (sFullSumsK box.w box.a (match j5ToSJet box.a r with | .full _ _ e => e | _ =>
-          sHessZero)).herr) 1) lo
+        (sFullSumsK box.w box.a (match j5ToSJet box.a r with
+          | .full _ _ e => e
+          | _ => sHessZero)).herr) 1) lo
     rw [hfs']
     refine congrArg (fun n => Nat.ble (Nat.add n 1) lo) ?_
     rw [show (gradSum56K box.w (j5G box.a r)).add (sFullSumsK box.w box.a (j5E box.a r)).herr =
@@ -872,10 +876,9 @@ theorem j5CheckQuadCert_eq (box : SBox56) (ha3 : box.a.a3 = false) (r : J5) :
     dsimp only [j5CheckQuadCert, sCheckQuadCert56, j5ToSJet, SJet56.val]
     rw [hv, ha3]
     cases h4' : box.a.a4 <;> cases h5' : box.a.a5 <;>
-      (simp only [h4', h5', hQ0, hQg, habs, hsi, fj_bool_casesOn_ite, fj_option_casesOn_match,
+      (simp only [hQ0, hQg, habs, hsi, fj_bool_casesOn_ite,
           fj_natCeilDiv_zero,
-         Bool.false_eq_true, ↓reduceIte, hadd0r, hadd0l, hmul0l, Nat.add_zero, Nat.zero_add,
-           Nat.zero_mul, Nat.mul_zero];
+         hadd0r, hmul0l];
        exact hlhs _ _ _ _ _)
 
 private theorem j5_chol_eq_aux (vLo : Nat) (a0 a1 a2 a4 a5 : Bool) (w0 w1 w2 w3 w4 w5 : Nat)
@@ -923,59 +926,76 @@ private theorem j5_chol_eq_aux (vLo : Nat) (a0 a1 a2 a4 a5 : Bool) (w0 w1 w2 w3 
           p.2))
         let r20 := Bool.casesOn a2 0 (Bool.casesOn a0 0 (let p := fcL l20 d0; snBracketRes p20 p.1
           p.2))
-        let r21 := Bool.casesOn a2 0 (Bool.casesOn a1 0 (let p0 : SN × SN := Bool.casesOn a0
-          (snZero, snZero) (fcT l20 l10 d0); let p1 := fcL l21 d1; snBracketRes p21 (snAdd p0.1
-          p1.1) (snAdd p0.2 p1.2)))
+        let r21 := Bool.casesOn a2 0 (Bool.casesOn a1 0 (
+          let p0 : SN × SN := Bool.casesOn a0 (snZero, snZero) (fcT l20 l10 d0)
+          let p1 := fcL l21 d1
+          snBracketRes p21 (snAdd p0.1 p1.1) (snAdd p0.2 p1.2)))
         let r40 := Bool.casesOn a4 0 (Bool.casesOn a0 0 (let p := fcL l40 d0; snBracketRes p40 p.1
           p.2))
-        let r41 := Bool.casesOn a4 0 (Bool.casesOn a1 0 (let p0 : SN × SN := Bool.casesOn a0
-          (snZero, snZero) (fcT l40 l10 d0); let p1 := fcL l41 d1; snBracketRes p41 (snAdd p0.1
-          p1.1) (snAdd p0.2 p1.2)))
-        let r42 := Bool.casesOn a4 0 (Bool.casesOn a2 0 (let p0 : SN × SN := Bool.casesOn a0
-          (snZero, snZero) (fcT l40 l20 d0); let p1 : SN × SN := Bool.casesOn a1 (snZero, snZero)
-          (fcT l41 l21 d1); let p2 := fcL l42 d2; snBracketRes p42 (snAdd (snAdd p0.1 p1.1) p2.1)
-          (snAdd (snAdd p0.2 p1.2) p2.2)))
+        let r41 := Bool.casesOn a4 0 (Bool.casesOn a1 0 (
+          let p0 : SN × SN := Bool.casesOn a0 (snZero, snZero) (fcT l40 l10 d0)
+          let p1 := fcL l41 d1
+          snBracketRes p41 (snAdd p0.1 p1.1) (snAdd p0.2 p1.2)))
+        let r42 := Bool.casesOn a4 0 (Bool.casesOn a2 0 (
+          let p0 : SN × SN := Bool.casesOn a0 (snZero, snZero) (fcT l40 l20 d0)
+          let p1 : SN × SN := Bool.casesOn a1 (snZero, snZero) (fcT l41 l21 d1)
+          let p2 := fcL l42 d2
+          snBracketRes p42 (snAdd (snAdd p0.1 p1.1) p2.1) (snAdd (snAdd p0.2 p1.2) p2.2)))
         let r50 := Bool.casesOn a5 0 (Bool.casesOn a0 0 (let p := fcL l50 d0; snBracketRes p50 p.1
           p.2))
-        let r51 := Bool.casesOn a5 0 (Bool.casesOn a1 0 (let p0 : SN × SN := Bool.casesOn a0
-          (snZero, snZero) (fcT l50 l10 d0); let p1 := fcL l51 d1; snBracketRes p51 (snAdd p0.1
-          p1.1) (snAdd p0.2 p1.2)))
-        let r52 := Bool.casesOn a5 0 (Bool.casesOn a2 0 (let p0 : SN × SN := Bool.casesOn a0
-          (snZero, snZero) (fcT l50 l20 d0); let p1 : SN × SN := Bool.casesOn a1 (snZero, snZero)
-          (fcT l51 l21 d1); let p2 := fcL l52 d2; snBracketRes p52 (snAdd (snAdd p0.1 p1.1) p2.1)
-          (snAdd (snAdd p0.2 p1.2) p2.2)))
-        let r54 := Bool.casesOn a5 0 (Bool.casesOn a4 0 (let p0 : SN × SN := Bool.casesOn a0
-          (snZero, snZero) (fcT l50 l40 d0); let p1 : SN × SN := Bool.casesOn a1 (snZero, snZero)
-          (fcT l51 l41 d1); let p2 : SN × SN := Bool.casesOn a2 (snZero, snZero) (fcT l52 l42 d2);
-          let p4 := fcL l54 d4; snBracketRes p54 (snAdd (snAdd (snAdd p0.1 p1.1) p2.1) p4.1) (snAdd
-          (snAdd (snAdd p0.2 p1.2) p2.2) p4.2)))
+        let r51 := Bool.casesOn a5 0 (Bool.casesOn a1 0 (
+          let p0 : SN × SN := Bool.casesOn a0 (snZero, snZero) (fcT l50 l10 d0)
+          let p1 := fcL l51 d1
+          snBracketRes p51 (snAdd p0.1 p1.1) (snAdd p0.2 p1.2)))
+        let r52 := Bool.casesOn a5 0 (Bool.casesOn a2 0 (
+          let p0 : SN × SN := Bool.casesOn a0 (snZero, snZero) (fcT l50 l20 d0)
+          let p1 : SN × SN := Bool.casesOn a1 (snZero, snZero) (fcT l51 l21 d1)
+          let p2 := fcL l52 d2
+          snBracketRes p52 (snAdd (snAdd p0.1 p1.1) p2.1) (snAdd (snAdd p0.2 p1.2) p2.2)))
+        let r54 := Bool.casesOn a5 0 (Bool.casesOn a4 0 (
+          let p0 : SN × SN := Bool.casesOn a0 (snZero, snZero) (fcT l50 l40 d0)
+          let p1 : SN × SN := Bool.casesOn a1 (snZero, snZero) (fcT l51 l41 d1)
+          let p2 : SN × SN := Bool.casesOn a2 (snZero, snZero) (fcT l52 l42 d2)
+          let p4 := fcL l54 d4
+          snBracketRes p54 (snAdd (snAdd (snAdd p0.1 p1.1) p2.1) p4.1)
+            (snAdd (snAdd (snAdd p0.2 p1.2) p2.2) p4.2)))
         let sqC (l : SN) (d : Nat) := let a := snAbs l; snNatCeilShift56 (Nat.mul (Nat.mul a a) d)
-        let sh0 := Bool.casesOn a0 0 (let mo := Nat.add (Nat.add (Nat.add (snNatCeilDiv (Nat.mul r10
-          w1) w0) (snNatCeilDiv (Nat.mul r20 w2) w0)) (snNatCeilDiv (Nat.mul r40 w4) w0))
-          (snNatCeilDiv (Nat.mul r50 w5) w0); snNatCeilShift113 (Nat.mul (Nat.mul (Nat.add lam0
+        let sh0 := Bool.casesOn a0 0 (
+          let mo := Nat.add (Nat.add (Nat.add (snNatCeilDiv (Nat.mul r10 w1) w0) (snNatCeilDiv (Nat.mul r20 w2) w0)) (snNatCeilDiv (Nat.mul r40 w4) w0)) (snNatCeilDiv (Nat.mul r50 w5) w0)
+          snNatCeilShift113 (Nat.mul (Nat.mul (Nat.add lam0
           (snSubPos (.pos (Nat.add d0 mo)) a00)) w0) w0))
-        let sh1 := Bool.casesOn a1 0 (let md := Nat.add (Bool.casesOn a0 0 (sqC l10 d0)) d1; let mo
-          := Nat.add (Nat.add (Nat.add (snNatCeilDiv (Nat.mul r10 w0) w1) (snNatCeilDiv (Nat.mul r21
-          w2) w1)) (snNatCeilDiv (Nat.mul r41 w4) w1)) (snNatCeilDiv (Nat.mul r51 w5) w1);
+        let sh1 := Bool.casesOn a1 0 (
+          let md := Nat.add (Bool.casesOn a0 0 (sqC l10 d0)) d1
+          let mo := Nat.add (Nat.add (Nat.add (snNatCeilDiv (Nat.mul r10 w0) w1) (snNatCeilDiv
+            (Nat.mul r21 w2) w1)) (snNatCeilDiv (Nat.mul r41 w4) w1)) (snNatCeilDiv (Nat.mul r51 w5)
+            w1)
           snNatCeilShift113 (Nat.mul (Nat.mul (Nat.add lam1 (snSubPos (.pos (Nat.add md mo)) a11))
-          w1) w1))
-        let sh2 := Bool.casesOn a2 0 (let md := Nat.add (Nat.add (Bool.casesOn a0 0 (sqC l20 d0))
-          (Bool.casesOn a1 0 (sqC l21 d1))) d2; let mo := Nat.add (Nat.add (Nat.add (snNatCeilDiv
-          (Nat.mul r20 w0) w2) (snNatCeilDiv (Nat.mul r21 w1) w2)) (snNatCeilDiv (Nat.mul r42 w4)
-          w2)) (snNatCeilDiv (Nat.mul r52 w5) w2); snNatCeilShift113 (Nat.mul (Nat.mul (Nat.add lam2
-          (snSubPos (.pos (Nat.add md mo)) a22)) w2) w2))
-        let sh4 := Bool.casesOn a4 0 (let md := Nat.add (Nat.add (Nat.add (Bool.casesOn a0 0 (sqC
-          l40 d0)) (Bool.casesOn a1 0 (sqC l41 d1))) (Bool.casesOn a2 0 (sqC l42 d2))) d4; let mo :=
-          Nat.add (Nat.add (Nat.add (snNatCeilDiv (Nat.mul r40 w0) w4) (snNatCeilDiv (Nat.mul r41
-          w1) w4)) (snNatCeilDiv (Nat.mul r42 w2) w4)) (snNatCeilDiv (Nat.mul r54 w5) w4);
+            w1) w1))
+        let sh2 := Bool.casesOn a2 0 (
+          let md := Nat.add (Nat.add (Bool.casesOn a0 0 (sqC l20 d0)) (Bool.casesOn a1 0 (sqC l21
+            d1))) d2
+          let mo := Nat.add (Nat.add (Nat.add (snNatCeilDiv (Nat.mul r20 w0) w2) (snNatCeilDiv
+            (Nat.mul r21 w1) w2)) (snNatCeilDiv (Nat.mul r42 w4) w2)) (snNatCeilDiv (Nat.mul r52 w5)
+            w2)
+          snNatCeilShift113 (Nat.mul (Nat.mul (Nat.add lam2 (snSubPos (.pos (Nat.add md mo)) a22))
+            w2) w2))
+        let sh4 := Bool.casesOn a4 0 (
+          let md := Nat.add (Nat.add (Nat.add (Bool.casesOn a0 0 (sqC l40 d0)) (Bool.casesOn a1 0
+            (sqC l41 d1))) (Bool.casesOn a2 0 (sqC l42 d2))) d4
+          let mo := Nat.add (Nat.add (Nat.add (snNatCeilDiv (Nat.mul r40 w0) w4) (snNatCeilDiv
+            (Nat.mul r41 w1) w4)) (snNatCeilDiv (Nat.mul r42 w2) w4)) (snNatCeilDiv (Nat.mul r54 w5)
+            w4)
           snNatCeilShift113 (Nat.mul (Nat.mul (Nat.add lam4 (snSubPos (.pos (Nat.add md mo)) a44))
-          w4) w4))
-        let sh5 := Bool.casesOn a5 0 (let md := Nat.add (Nat.add (Nat.add (Nat.add (Bool.casesOn a0
-          0 (sqC l50 d0)) (Bool.casesOn a1 0 (sqC l51 d1))) (Bool.casesOn a2 0 (sqC l52 d2)))
-          (Bool.casesOn a4 0 (sqC l54 d4))) d5; let mo := Nat.add (Nat.add (Nat.add (snNatCeilDiv
-          (Nat.mul r50 w0) w5) (snNatCeilDiv (Nat.mul r51 w1) w5)) (snNatCeilDiv (Nat.mul r52 w2)
-          w5)) (snNatCeilDiv (Nat.mul r54 w4) w5); snNatCeilShift113 (Nat.mul (Nat.mul (Nat.add lam5
-          (snSubPos (.pos (Nat.add md mo)) a55)) w5) w5))
+            w4) w4))
+        let sh5 := Bool.casesOn a5 0 (
+          let md := Nat.add (Nat.add (Nat.add (Nat.add (Bool.casesOn a0 0 (sqC l50 d0))
+            (Bool.casesOn a1 0 (sqC l51 d1))) (Bool.casesOn a2 0 (sqC l52 d2))) (Bool.casesOn a4 0
+            (sqC l54 d4))) d5
+          let mo := Nat.add (Nat.add (Nat.add (snNatCeilDiv (Nat.mul r50 w0) w5) (snNatCeilDiv
+            (Nat.mul r51 w1) w5)) (snNatCeilDiv (Nat.mul r52 w2) w5)) (snNatCeilDiv (Nat.mul r54 w4)
+            w5)
+          snNatCeilShift113 (Nat.mul (Nat.mul (Nat.add lam5 (snSubPos (.pos (Nat.add md mo)) a55))
+            w5) w5))
         let totSh := Nat.add (Nat.add (Nat.add sh0 sh1) sh2) (Nat.add sh4 sh5)
         Nat.ble (Nat.add (Nat.add (Nat.add totLin totSh) totQ) (Nat.succ Nat.zero)) vLo)
        false) := by
@@ -1088,8 +1108,9 @@ theorem j5CheckDualChol_eq (box : SBox56) (ha3 : box.a.a3 = false) (r : J5) (lam
                   (if b = true then snToPosNat? y else some (Nat.succ Nat.zero)) := by
         cases b with | false => rfl | true => rw [hxy rfl]
       rw [hopt]
-      cases (if b = true then snToPosNat? y else some (Nat.succ Nat.zero)) with | none => rfl | some
-        d => exact hfg d
+      cases (if b = true then snToPosNat? y else some (Nat.succ Nat.zero)) with
+      | none => rfl
+      | some d => exact hfg d
     have stepSome : ∀ (x y : SN) (f g : Nat → Bool),
         x = y → (∀ d, f d = g d) →
         Option.casesOn (motive := fun _ => Bool) (snToPosNat? x) false f =
@@ -1097,94 +1118,78 @@ theorem j5CheckDualChol_eq (box : SBox56) (ha3 : box.a.a3 = false) (r : J5) (lam
       intro x y f g hxy hfg; subst hxy
       cases snToPosNat? x with | none => rfl | some d => exact hfg d
     cases ha4 : box.a.a4 <;> cases ha5 : box.a.a5
-    · simp only [ha4, ha5, hbr0, hbr0', hite_same, hpair_congr, hgr_congr, hlo_congr, hmid_eq,
-      hrad_eq, hrad_p, hlo_id, hlo_pos,
+    · simp only [hite_same, hpair_congr, hgr_congr,
+      hlo_id,
         fj_bool_casesOn_ite, fj_option_casesOn_match,
-        Bool.false_eq_true, ↓reduceIte, fj_natCeilDiv_zero, Nat.add_zero, Nat.zero_add,
-          Nat.zero_mul, Nat.mul_zero, hadd0r, hmul0l, hsub0r, hsubT0r]
+        fj_natCeilDiv_zero,
+          hadd0r, hmul0l]
       simp only [← fj_option_casesOn_match]
-      apply stepIte; · intro h0; simp only [h0, ↓reduceIte, hrad_p, hadd0r, hmul0l,
-        fj_natCeilDiv_zero, Nat.add_zero, Nat.zero_add, Nat.zero_mul, Nat.mul_zero, hsub0r, hsubT0r]
+      apply stepIte; · intro h0; simp only [h0, ↓reduceIte]
       intro d0
-      apply stepIte; · intro h1; simp only [h1, ↓reduceIte, hrad_p, hadd0r, hmul0l,
-        fj_natCeilDiv_zero, Nat.add_zero, Nat.zero_add, Nat.zero_mul, Nat.mul_zero, hsub0r, hsubT0r]
+      apply stepIte; · intro h1; simp only [h1, ↓reduceIte]
       intro d1
-      apply stepIte; · intro h2; simp only [h2, ↓reduceIte, hrad_p, hadd0r, hmul0l,
-        fj_natCeilDiv_zero, Nat.add_zero, Nat.zero_add, Nat.zero_mul, Nat.mul_zero, hsub0r, hsubT0r]
+      apply stepIte; · intro h2; simp only [h2, ↓reduceIte]
       intro d2
-      simp only [hsub0r, hsubT0r, ← fj_bool_casesOn_ite, hbrZ, hbrZZ]
+      simp only [← fj_bool_casesOn_ite]
       symm; rw [j5_chol_eq_aux]
       dsimp only
       simp only [hbr0, hbr0', hadd0r, hmul0l, fj_natCeilDiv_zero, Nat.add_zero, Nat.zero_add,
         Nat.zero_mul, Nat.mul_zero]
-    · simp only [ha4, ha5, hbr0, hbr0', hite_same, hpair_congr, hgr_congr, hlo_congr, hmid_eq,
-      hrad_eq, hrad_p, hlo_id, hlo_pos,
+    · simp only [hite_same, hpair_congr, hgr_congr,
+      hlo_id,
         fj_bool_casesOn_ite, fj_option_casesOn_match,
-        Bool.false_eq_true, ↓reduceIte, fj_natCeilDiv_zero, Nat.add_zero, Nat.zero_add,
-          Nat.zero_mul, Nat.mul_zero, hadd0r, hmul0l, hsub0r, hsubT0r]
+        fj_natCeilDiv_zero,
+          hadd0r, hmul0l, hsub0r]
       simp only [← fj_option_casesOn_match]
-      apply stepIte; · intro h0; simp only [h0, ↓reduceIte, hrad_p, hadd0r, hmul0l,
-        fj_natCeilDiv_zero, Nat.add_zero, Nat.zero_add, Nat.zero_mul, Nat.mul_zero, hsub0r, hsubT0r]
+      apply stepIte; · intro h0; simp only [h0, ↓reduceIte]
       intro d0
-      apply stepIte; · intro h1; simp only [h1, ↓reduceIte, hrad_p, hadd0r, hmul0l,
-        fj_natCeilDiv_zero, Nat.add_zero, Nat.zero_add, Nat.zero_mul, Nat.mul_zero, hsub0r, hsubT0r]
+      apply stepIte; · intro h1; simp only [h1, ↓reduceIte]
       intro d1
-      apply stepIte; · intro h2; simp only [h2, ↓reduceIte, hrad_p, hadd0r, hmul0l,
-        fj_natCeilDiv_zero, Nat.add_zero, Nat.zero_add, Nat.zero_mul, Nat.mul_zero, hsub0r, hsubT0r]
+      apply stepIte; · intro h2; simp only [h2, ↓reduceIte]
       intro d2
-      apply stepSome; · simp only [hrad_p, hadd0r, hmul0l, fj_natCeilDiv_zero, Nat.add_zero,
-        Nat.zero_add, Nat.zero_mul, Nat.mul_zero, hsub0r, hsubT0r]
+      apply stepSome; · simp only []
       intro d5
-      simp only [hsub0r, hsubT0r, ← fj_bool_casesOn_ite, hbrZ, hbrZZ]
+      simp only [← fj_bool_casesOn_ite]
       symm; rw [j5_chol_eq_aux]
       dsimp only
       simp only [hbr0, hbr0', hadd0r, hmul0l, fj_natCeilDiv_zero, Nat.add_zero, Nat.zero_add,
         Nat.zero_mul, Nat.mul_zero]
-    · simp only [ha4, ha5, hbr0, hbr0', hite_same, hpair_congr, hgr_congr, hlo_congr, hmid_eq,
-      hrad_eq, hrad_p, hlo_id, hlo_pos,
+    · simp only [hite_same, hpair_congr, hgr_congr,
+      hlo_id,
         fj_bool_casesOn_ite, fj_option_casesOn_match,
-        Bool.false_eq_true, ↓reduceIte, fj_natCeilDiv_zero, Nat.add_zero, Nat.zero_add,
-          Nat.zero_mul, Nat.mul_zero, hadd0r, hmul0l, hsub0r, hsubT0r]
+        fj_natCeilDiv_zero,
+          hadd0r, hmul0l, hsub0r]
       simp only [← fj_option_casesOn_match]
-      apply stepIte; · intro h0; simp only [h0, ↓reduceIte, hrad_p, hadd0r, hmul0l,
-        fj_natCeilDiv_zero, Nat.add_zero, Nat.zero_add, Nat.zero_mul, Nat.mul_zero, hsub0r, hsubT0r]
+      apply stepIte; · intro h0; simp only [h0, ↓reduceIte]
       intro d0
-      apply stepIte; · intro h1; simp only [h1, ↓reduceIte, hrad_p, hadd0r, hmul0l,
-        fj_natCeilDiv_zero, Nat.add_zero, Nat.zero_add, Nat.zero_mul, Nat.mul_zero, hsub0r, hsubT0r]
+      apply stepIte; · intro h1; simp only [h1, ↓reduceIte]
       intro d1
-      apply stepIte; · intro h2; simp only [h2, ↓reduceIte, hrad_p, hadd0r, hmul0l,
-        fj_natCeilDiv_zero, Nat.add_zero, Nat.zero_add, Nat.zero_mul, Nat.mul_zero, hsub0r, hsubT0r]
+      apply stepIte; · intro h2; simp only [h2, ↓reduceIte]
       intro d2
-      apply stepSome; · simp only [hrad_p, hadd0r, hmul0l, fj_natCeilDiv_zero, Nat.add_zero,
-        Nat.zero_add, Nat.zero_mul, Nat.mul_zero, hsub0r, hsubT0r]
+      apply stepSome; · simp only []
       intro d4
-      simp only [hsub0r, hsubT0r, ← fj_bool_casesOn_ite, hbrZ, hbrZZ]
+      simp only [← fj_bool_casesOn_ite]
       symm; rw [j5_chol_eq_aux]
       dsimp only
       simp only [hbr0, hbr0', hadd0r, hmul0l, fj_natCeilDiv_zero, Nat.add_zero, Nat.zero_add,
         Nat.zero_mul, Nat.mul_zero]
-    · simp only [ha4, ha5, hbr0, hbr0', hite_same, hpair_congr, hgr_congr, hlo_congr, hmid_eq,
-      hrad_eq, hrad_p, hlo_id, hlo_pos,
+    · simp only [hite_same, hpair_congr, hgr_congr,
+      hlo_id,
         fj_bool_casesOn_ite, fj_option_casesOn_match,
-        Bool.false_eq_true, ↓reduceIte, fj_natCeilDiv_zero, Nat.add_zero, Nat.zero_add,
-          Nat.zero_mul, Nat.mul_zero, hadd0r, hmul0l, hsub0r, hsubT0r]
+        fj_natCeilDiv_zero,
+          hadd0r, hmul0l, hsub0r]
       simp only [← fj_option_casesOn_match]
-      apply stepIte; · intro h0; simp only [h0, ↓reduceIte, hrad_p, hadd0r, hmul0l,
-        fj_natCeilDiv_zero, Nat.add_zero, Nat.zero_add, Nat.zero_mul, Nat.mul_zero, hsub0r, hsubT0r]
+      apply stepIte; · intro h0; simp only [h0, ↓reduceIte]
       intro d0
-      apply stepIte; · intro h1; simp only [h1, ↓reduceIte, hrad_p, hadd0r, hmul0l,
-        fj_natCeilDiv_zero, Nat.add_zero, Nat.zero_add, Nat.zero_mul, Nat.mul_zero, hsub0r, hsubT0r]
+      apply stepIte; · intro h1; simp only [h1, ↓reduceIte]
       intro d1
-      apply stepIte; · intro h2; simp only [h2, ↓reduceIte, hrad_p, hadd0r, hmul0l,
-        fj_natCeilDiv_zero, Nat.add_zero, Nat.zero_add, Nat.zero_mul, Nat.mul_zero, hsub0r, hsubT0r]
+      apply stepIte; · intro h2; simp only [h2, ↓reduceIte]
       intro d2
-      apply stepSome; · simp only [hrad_p, hadd0r, hmul0l, fj_natCeilDiv_zero, Nat.add_zero,
-        Nat.zero_add, Nat.zero_mul, Nat.mul_zero, hsub0r, hsubT0r]
+      apply stepSome; · simp only []
       intro d4
-      apply stepSome; · simp only [hrad_p, hadd0r, hmul0l, fj_natCeilDiv_zero, Nat.add_zero,
-        Nat.zero_add, Nat.zero_mul, Nat.mul_zero, hsub0r, hsubT0r]
+      apply stepSome; · simp only []
       intro d5
-      simp only [hsub0r, hsubT0r, ← fj_bool_casesOn_ite, hbrZ, hbrZZ]
+      simp only [← fj_bool_casesOn_ite]
       symm; rw [j5_chol_eq_aux]
 
 theorem j5CheckMonoDir_eq (box : SBox56) (ha3 : box.a.a3 = false)
@@ -1204,17 +1209,17 @@ theorem j5CheckMonoDir_eq (box : SBox56) (ha3 : box.a.a3 = false)
     (h5 h).2
   unfold j5CheckMonoDir sCheckMonoDir56
   fin_cases dim
-  · cases h : box.a.a0 <;> simp only [h, hp0, Nat.ble, Nat.beq, forall_true_left,
-    fj_bool_casesOn_ite, Bool.false_eq_true, ↓reduceIte] <;> rfl
-  · cases h : box.a.a1 <;> simp only [h, hp1, Nat.ble, Nat.beq, forall_true_left,
-    fj_bool_casesOn_ite, Bool.false_eq_true, ↓reduceIte] <;> rfl
-  · cases h : box.a.a2 <;> simp only [h, hp2, Nat.ble, Nat.beq, forall_true_left,
-    fj_bool_casesOn_ite, Bool.false_eq_true, ↓reduceIte] <;> rfl
+  · cases h : box.a.a0 <;> simp only [h, hp0, Nat.ble, Nat.beq,
+    fj_bool_casesOn_ite]; rfl
+  · cases h : box.a.a1 <;> simp only [h, hp1, Nat.ble, Nat.beq,
+    fj_bool_casesOn_ite]; rfl
+  · cases h : box.a.a2 <;> simp only [h, hp2, Nat.ble, Nat.beq,
+    fj_bool_casesOn_ite]; rfl
   · simp [Nat.ble, Nat.beq, ha3]
-  · cases h : box.a.a4 <;> simp only [h, hp4, Nat.ble, Nat.beq, forall_true_left,
-    fj_bool_casesOn_ite, Bool.false_eq_true, ↓reduceIte] <;> rfl
-  · cases h : box.a.a5 <;> simp only [h, hp5, Nat.ble, Nat.beq, forall_true_left,
-    fj_bool_casesOn_ite, Bool.false_eq_true, ↓reduceIte] <;> rfl
+  · cases h : box.a.a4 <;> simp only [h, hp4, Nat.ble, Nat.beq,
+    fj_bool_casesOn_ite]; rfl
+  · cases h : box.a.a5 <;> simp only [h, hp5, Nat.ble, Nat.beq,
+    fj_bool_casesOn_ite]; rfl
 
 theorem j5CheckConcave_eq (box : SBox56) (ha3 : box.a.a3 = false) (r : J5) (dim : Fin 6) :
     j5CheckConcave box r dim = sCheckConcave56K box (j5ToSJet box.a r) dim := by
@@ -1265,7 +1270,7 @@ private theorem j5_geom_sound {b : CBox6} (hb : V2Sound.SBoxOk (mkSBox56 b) b)
   have hSD := sActiveEncl_of_eqOn (j5ToSJet_isFull _ _) (j5ToSJet_hess_rows _ ha3 _) hEqSq hSD_R
   have h2SD_R := V2Sound.sActiveEncl_mulK hb hSD (V2Sound.sActiveEncl_const 2 fj_siMem_two)
   have h2SD := sActiveEncl_of_eqOn (j5ToSJet_isFull _ _) (j5ToSJet_hess_rows _ ha3 _)
-    (j5_eqOn_mulK box.a ha3 sqrtD phSiTwo) (by rw [sMulJetK56K_eq]; exact h2SD_R)
+    (j5_eqOn_mulK box.a sqrtD phSiTwo) (by rw [sMulJetK56K_eq]; exact h2SD_R)
   have hEA2J : V2Sound.SActiveEncl box b AnalyticTetra56Sound.tEulerA2Y (j5ToSJet box.a (mkJ5EulerA2
     (mkJ5Pre box))) := by
     rw [j5ToSJet_mkJ5EulerA2 box ha3]; exact AnalyticTetra56Sound.mkEulerA2Jet56_encl hb
@@ -1280,7 +1285,7 @@ private theorem j5_geom_sound {b : CBox6} (hb : V2Sound.SBoxOk (mkSBox56 b) b)
   have hAt := sActiveEncl_of_eqOn (j5ToSJet_isFull _ _) (j5ToSJet_hess_rows _ ha3 _) hEqAt hAt_R
   have hSol_R := V2Sound.sActiveEncl_mulK hb hAt (V2Sound.sActiveEncl_const 2 fj_siMem_two)
   have hSol := sActiveEncl_of_eqOn (j5ToSJet_isFull _ _) (j5ToSJet_hess_rows _ ha3 _)
-    (j5_eqOn_mulK box.a ha3 _ phSiTwo) (by rw [sMulJetK56K_eq]; exact hSol_R)
+    (j5_eqOn_mulK box.a _ phSiTwo) (by rw [sMulJetK56K_eq]; exact hSol_R)
   have hDih_sound : ∀ (tag : Nat) {fd4 fDen : (Fin 6 → ℝ) → ℝ} {d4 den res : J5},
       V2Sound.SActiveEncl box b fd4 (j5ToSJet box.a d4) →
       V2Sound.SActiveEncl box b fDen (j5ToSJet box.a den) →
@@ -1297,12 +1302,14 @@ private theorem j5_geom_sound {b : CBox6} (hb : V2Sound.SBoxOk (mkSBox56 b) b)
       have hInvD := sActiveEncl_of_eqOn (j5ToSJet_isFull _ _) (j5ToSJet_hess_rows _ ha3 _) hEqI
         (V2Sound.sActiveEncl_inv hb hDen (by rwa [sInvJet56K_eq] at hRi)).2
       have hNegD := sActiveEncl_of_eqOn (j5ToSJet_isFull _ _) (j5ToSJet_hess_rows _ ha3 _)
-        (j5_eqOn_neg box.a ha3 d4) (by rw [sSubJet56K_eq]; exact V2Sound.sActiveEncl_sub hb
-          (V2Sound.sActiveEncl_const 0 V2Sound.siMem_zero) hD4)
+        (j5_eqOn_neg box.a ha3 d4) (by
+          rw [sSubJet56K_eq]
+          exact V2Sound.sActiveEncl_sub hb (V2Sound.sActiveEncl_const 0 V2Sound.siMem_zero) hD4)
       set t := j5Mul box.w (j5Neg d4) invDen
       have hT := sActiveEncl_of_eqOn (j5ToSJet_isFull _ _) (j5ToSJet_hess_rows _ ha3 _)
-        (j5_eqOn_mul box ha3 haw (j5Neg d4) invDen) (by rw [sMulJetS56K_eq]; exact
-          V2Sound.sActiveEncl_mulS hb hNegD hInvD)
+        (j5_eqOn_mul box ha3 haw (j5Neg d4) invDen) (by
+          rw [sMulJetS56K_eq]
+          exact V2Sound.sActiveEncl_mulS hb hNegD hInvD)
       have hTeq : ∀ x, (0 - fd4 x) * (fDen x)⁻¹ = -(fd4 x) * (fDen x)⁻¹ := fun x => by ring
       by_cases ht0 : Nat.beq tag 0 = true
       · simp [ht0] at hdih; subst hdih
@@ -1310,11 +1317,13 @@ private theorem j5_geom_sound {b : CBox6} (hb : V2Sound.SBoxOk (mkSBox56 b) b)
         have hA := sActiveEncl_of_eqOn (j5ToSJet_isFull _ _) (j5ToSJet_hess_rows _ ha3 _) hEqA
           (V2Sound.sActiveEncl_atan hb hT (by rwa [sAtanJet56K_eq] at hRa))
         have hAdd := sActiveEncl_of_eqOn (j5ToSJet_isFull _ _) (j5ToSJet_hess_rows _ ha3 _)
-          (j5_eqOn_addK box.a ha3 _ phSiPi2) (by rw [sAddJet56K_eq]; exact V2Sound.sActiveEncl_add
-            hb hA (V2Sound.sActiveEncl_const _ ph_siMem_pi2))
+          (j5_eqOn_addK box.a ha3 _ phSiPi2) (by
+            rw [sAddJet56K_eq]
+            exact V2Sound.sActiveEncl_add
+              hb hA (V2Sound.sActiveEncl_const _ ph_siMem_pi2))
         exact ⟨_, hAdd, fun x _ => by rw [hTeq]; ring⟩
       · have ht0f : Nat.beq tag 0 = false := Bool.eq_false_iff.mpr ht0
-        simp only [ht0f, fj_bool_casesOn_ite, Bool.false_eq_true, ↓reduceIte] at hdih
+        simp only [ht0f, fj_bool_casesOn_ite] at hdih
         by_cases ht1 : Nat.beq tag 1 = true
         · simp only [ht1, ↓reduceIte] at hdih
           cases h1m : j5InvPos box.w (j5Sub (j5Const siOne56) t) with
@@ -1332,15 +1341,15 @@ private theorem j5_geom_sound {b : CBox6} (hb : V2Sound.SBoxOk (mkSBox56 b) b)
                 (.const siOne56) (j5ToSJet box.a t)) := by
                 refine ⟨rfl, ?_, ?_⟩
                 · intro i hi; fin_cases i <;> (simp only [j5ToSJet, j5Sub, j5Const, sSubJet56K,
-                  negGK, SJet56.getG, SVec6.get, SBoxA.get, hi, ha3, ↓reduceIte, Bool.false_eq_true,
+                  negGK, SJet56.getG, SVec6.get,
                   fj_bool_casesOn_ite, hng, hneg_ite]; try rfl)
                 · intro i j hi hj; fin_cases i <;> fin_cases j <;>
                     first
-                    | (simp only [SBoxA.get, ha3, Bool.false_eq_true] at hi hj; done)
-                    | (simp only [SBoxA.get, ha3] at hi hj
+                    | (simp only [SBoxA.get] at hi hj; done)
+                    | (simp only [SBoxA.get] at hi hj
                        simp only [j5ToSJet, j5Sub, j5Const, sSubJet56K, negHK, SJet56.getE,
-                         SHess6.get, Option.getD_some, hi, hj, ha3, Bool.true_and, Bool.and_true,
-                         ↓reduceIte, Bool.false_eq_true, fj_bool_casesOn_ite, hng, hneg_ite]
+                         SHess6.get, Option.getD_some, hi, hj, Bool.true_and, Bool.and_true,
+                         fj_bool_casesOn_ite, hng, hneg_ite]
                        try rfl)
               exact sActiveEncl_of_eqOn (j5ToSJet_isFull _ _) (j5ToSJet_hess_rows _ ha3 _) heqS (by
                 rw [sSubJet56K_eq]; exact hs)
@@ -1350,17 +1359,20 @@ private theorem j5_geom_sound {b : CBox6} (hb : V2Sound.SBoxOk (mkSBox56 b) b)
             have hInv1 := sActiveEncl_of_eqOn (j5ToSJet_isFull _ _) (j5ToSJet_hess_rows _ ha3 _)
               hEqI1 hInv1_R
             have htp1 := sActiveEncl_of_eqOn (j5ToSJet_isFull _ _) (j5ToSJet_hess_rows _ ha3 _)
-              (j5_eqOn_addK box.a ha3 t siOne56) (by rw [sAddJet56K_eq]; exact
-                V2Sound.sActiveEncl_add hb hT (V2Sound.sActiveEncl_const 1 V2Sound.siMem_one))
+              (j5_eqOn_addK box.a ha3 t siOne56) (by
+                rw [sAddJet56K_eq]
+                exact V2Sound.sActiveEncl_add hb hT (V2Sound.sActiveEncl_const 1 V2Sound.siMem_one))
             have hArg := sActiveEncl_of_eqOn (j5ToSJet_isFull _ _) (j5ToSJet_hess_rows _ ha3 _)
-              (j5_eqOn_mul box ha3 haw _ inv1mt) (by rw [sMulJetS56K_eq]; exact
-                V2Sound.sActiveEncl_mulS hb htp1 hInv1)
+              (j5_eqOn_mul box ha3 haw _ inv1mt) (by
+          rw [sMulJetS56K_eq]
+          exact V2Sound.sActiveEncl_mulS hb htp1 hInv1)
             obtain ⟨Ra, hRa, hEqA⟩ := j5_eqOn_atan box ha3 haw _
             have hA := sActiveEncl_of_eqOn (j5ToSJet_isFull _ _) (j5ToSJet_hess_rows _ ha3 _) hEqA
               (V2Sound.sActiveEncl_atan hb hArg (by rwa [sAtanJet56K_eq] at hRa))
             have hAdd := sActiveEncl_of_eqOn (j5ToSJet_isFull _ _) (j5ToSJet_hess_rows _ ha3 _)
-              (j5_eqOn_addK box.a ha3 _ phSiPi4) (by rw [sAddJet56K_eq]; exact
-                V2Sound.sActiveEncl_add hb hA (V2Sound.sActiveEncl_const _ ph_siMem_pi4))
+              (j5_eqOn_addK box.a ha3 _ phSiPi4) (by
+                rw [sAddJet56K_eq]
+                exact V2Sound.sActiveEncl_add hb hA (V2Sound.sActiveEncl_const _ ph_siMem_pi4))
             refine ⟨_, hAdd, fun x hx => ?_⟩
             have hp : (0 - fd4 x) * (fDen x)⁻¹ < 1 := by have := hpos1 rfl x hx; linarith
             rw [add_comm (Real.arctan _), fj_arctan_shift_lo hp, hTeq]
@@ -1371,8 +1383,9 @@ private theorem j5_geom_sound {b : CBox6} (hb : V2Sound.SBoxOk (mkSBox56 b) b)
           | some invtp1 =>
             simp [h1p] at hdih; subst hdih
             have htp1 := sActiveEncl_of_eqOn (j5ToSJet_isFull _ _) (j5ToSJet_hess_rows _ ha3 _)
-              (j5_eqOn_addK box.a ha3 t siOne56) (by rw [sAddJet56K_eq]; exact
-                V2Sound.sActiveEncl_add hb hT (V2Sound.sActiveEncl_const 1 V2Sound.siMem_one))
+              (j5_eqOn_addK box.a ha3 t siOne56) (by
+                rw [sAddJet56K_eq]
+                exact V2Sound.sActiveEncl_add hb hT (V2Sound.sActiveEncl_const 1 V2Sound.siMem_one))
             obtain ⟨Ri1, hRi1, hEqI1⟩ := j5_eqOn_invPos box ha3 haw h1p
             obtain ⟨hpos1, hInv1_R⟩ := V2Sound.sActiveEncl_inv hb htp1 (by rwa [sInvJet56K_eq] at
               hRi1)
@@ -1380,33 +1393,43 @@ private theorem j5_geom_sound {b : CBox6} (hb : V2Sound.SBoxOk (mkSBox56 b) b)
               hEqI1 hInv1_R
             have htm1 := sActiveEncl_of_eqOn (j5ToSJet_isFull _ _) (j5ToSJet_hess_rows _ ha3 _)
               (j5_eqOn_addK box.a ha3 t (siNegK siOne56))
-              (by rw [sAddJet56K_eq]; exact V2Sound.sActiveEncl_add hb hT (V2Sound.sActiveEncl_const
-                (-1) (by rw [siNegK_eq]; exact V2Sound.siMem_neg V2Sound.siMem_one)))
+              (by
+                rw [sAddJet56K_eq]
+                exact V2Sound.sActiveEncl_add hb hT (V2Sound.sActiveEncl_const
+                  (-1) (by rw [siNegK_eq]; exact V2Sound.siMem_neg V2Sound.siMem_one)))
             have hArg := sActiveEncl_of_eqOn (j5ToSJet_isFull _ _) (j5ToSJet_hess_rows _ ha3 _)
-              (j5_eqOn_mul box ha3 haw _ invtp1) (by rw [sMulJetS56K_eq]; exact
-                V2Sound.sActiveEncl_mulS hb htm1 hInv1)
+              (j5_eqOn_mul box ha3 haw _ invtp1) (by
+          rw [sMulJetS56K_eq]
+          exact V2Sound.sActiveEncl_mulS hb htm1 hInv1)
             obtain ⟨Ra, hRa, hEqA⟩ := j5_eqOn_atan box ha3 haw _
             have hA := sActiveEncl_of_eqOn (j5ToSJet_isFull _ _) (j5ToSJet_hess_rows _ ha3 _) hEqA
               (V2Sound.sActiveEncl_atan hb hArg (by rwa [sAtanJet56K_eq] at hRa))
             have hAdd := sActiveEncl_of_eqOn (j5ToSJet_isFull _ _) (j5ToSJet_hess_rows _ ha3 _)
-              (j5_eqOn_addK box.a ha3 _ phSiThreePi4) (by rw [sAddJet56K_eq]; exact
-                V2Sound.sActiveEncl_add hb hA (V2Sound.sActiveEncl_const _ ph_siMem_threePi4))
+              (j5_eqOn_addK box.a ha3 _ phSiThreePi4) (by
+                rw [sAddJet56K_eq]
+                exact V2Sound.sActiveEncl_add hb hA (V2Sound.sActiveEncl_const _ ph_siMem_threePi4))
             refine ⟨_, hAdd, fun x hx => ?_⟩
             have hp : -1 < (0 - fd4 x) * (fDen x)⁻¹ := by have := hpos1 rfl x hx; linarith
             rw [show (0 - fd4 x) * (fDen x)⁻¹ + -1 = (0 - fd4 x) * (fDen x)⁻¹ - 1 by ring,
               add_comm (Real.arctan _), fj_arctan_shift_hi hp, hTeq]
   have hDen0 := sActiveEncl_of_eqOn (j5ToSJet_isFull _ _) (j5ToSJet_hess_rows _ ha3 _)
     (j5_eqOn_mulAff0 box ha3 haw box.c.c0 siOne56 (j5MulK sqrtD phSiTwo))
-    (by rw [AnalyticTetra56Sound.tetraMulAff0K_eq]; exact V2Sound.sActiveEncl_mulS hb
-      (fj_linCoord_encl hb 0) h2SD)
+    (by
+      rw [AnalyticTetra56Sound.tetraMulAff0K_eq]
+      exact V2Sound.sActiveEncl_mulS hb
+        (fj_linCoord_encl hb 0) h2SD)
   have hDen1 := sActiveEncl_of_eqOn (j5ToSJet_isFull _ _) (j5ToSJet_hess_rows _ ha3 _)
     (j5_eqOn_mulAff1 box ha3 haw box.c.c1 siOne56 (j5MulK sqrtD phSiTwo))
-    (by rw [AnalyticTetra56Sound.tetraMulAff1K_eq]; exact V2Sound.sActiveEncl_mulS hb
-      (fj_linCoord_encl hb 1) h2SD)
+    (by
+      rw [AnalyticTetra56Sound.tetraMulAff1K_eq]
+      exact V2Sound.sActiveEncl_mulS hb
+        (fj_linCoord_encl hb 1) h2SD)
   have hDen2 := sActiveEncl_of_eqOn (j5ToSJet_isFull _ _) (j5ToSJet_hess_rows _ ha3 _)
     (j5_eqOn_mulAff2 box ha3 haw box.c.c2 siOne56 (j5MulK sqrtD phSiTwo))
-    (by rw [AnalyticTetra56Sound.tetraMulAff2K_eq]; exact V2Sound.sActiveEncl_mulS hb
-      (fj_linCoord_encl hb 2) h2SD)
+    (by
+      rw [AnalyticTetra56Sound.tetraMulAff2K_eq]
+      exact V2Sound.sActiveEncl_mulS hb
+        (fj_linCoord_encl hb 2) h2SD)
   have hD4_0 : V2Sound.SActiveEncl box b AnalyticTetra56Sound.tD4_0Y (j5ToSJet box.a (mkJ5D4_0
     (mkJ5Pre box))) := by
     rw [j5ToSJet_mkJ5D4_0 box ha3]; exact AnalyticTetra56Sound.mkD4Jet0_encl hb
@@ -1434,18 +1457,19 @@ theorem checkPhTree5_eq_direct
   induction tree generalizing symPairs cur with
   | k2t tags sqrts =>
     simp only [checkPhTree5, checkPhTreeDirect, checkPhLeaf5, checkPhLeafDirect, hv,
-      fj_bool_casesOn_ite, ↓reduceIte, List.getElem?_map]
+      List.getElem?_map]
     cases evs[0]? with
     | none => rfl
     | some ev =>
       simp only [Option.map_some]
       cases ev (mkSBox56 cur) tags sqrts with
       | none => rfl
-      | some r => simp only [Option.map_some]; exact j5SlackOk_eq (mkSBox56 cur) ha3
-        (fj_w_zero_of_a_false cur) r
+      | some r =>
+        simp only [Option.map_some]
+        exact j5SlackOk_eq (mkSBox56 cur) ha3 (fj_w_zero_of_a_false cur) r
   | quad tags sqrts =>
     simp only [checkPhTree5, checkPhTreeDirect, checkPhLeaf5, checkPhLeafDirect, hv,
-      fj_bool_casesOn_ite, ↓reduceIte, List.getElem?_map]
+      List.getElem?_map]
     cases evs[0]? with
     | none => rfl
     | some ev =>
@@ -1455,7 +1479,7 @@ theorem checkPhTree5_eq_direct
       | some r => simp only [Option.map_some]; exact j5CheckQuadCert_eq (mkSBox56 cur) ha3 r
   | dualChol tags sqrts lam =>
     simp only [checkPhTree5, checkPhTreeDirect, checkPhLeaf5, checkPhLeafDirect, hv,
-      fj_bool_casesOn_ite, ↓reduceIte, List.getElem?_map]
+      List.getElem?_map]
     cases evs[0]? with
     | none => rfl
     | some ev =>
@@ -1467,27 +1491,40 @@ theorem checkPhTree5_eq_direct
     cases leaf with
     | k2t tags sqrts =>
       simp only [checkPhTree5, checkPhTreeDirect, checkPhLeaf5, checkPhLeafDirect, hv,
-        fj_bool_casesOn_ite, ↓reduceIte, List.getElem?_map]
+        List.getElem?_map]
       cases evs[idx]? with
       | none => rfl
-      | some ev => simp only [Option.map_some]; cases ev (mkSBox56 cur) tags sqrts with | none =>
-        rfl | some r => simp only [Option.map_some]; exact j5SlackOk_eq (mkSBox56 cur) ha3
-        (fj_w_zero_of_a_false cur) r
+      | some ev =>
+        simp only [Option.map_some]
+        cases ev (mkSBox56 cur) tags sqrts with
+        | none => rfl
+        | some r =>
+          simp only [Option.map_some]
+          exact j5SlackOk_eq (mkSBox56 cur) ha3 (fj_w_zero_of_a_false cur) r
     | quad tags sqrts =>
       simp only [checkPhTree5, checkPhTreeDirect, checkPhLeaf5, checkPhLeafDirect, hv,
-        fj_bool_casesOn_ite, ↓reduceIte, List.getElem?_map]
+        List.getElem?_map]
       cases evs[idx]? with
       | none => rfl
-      | some ev => simp only [Option.map_some]; cases ev (mkSBox56 cur) tags sqrts with | none =>
-        rfl | some r => simp only [Option.map_some]; exact j5CheckQuadCert_eq (mkSBox56 cur) ha3 r
+      | some ev =>
+        simp only [Option.map_some]
+        cases ev (mkSBox56 cur) tags sqrts with
+        | none => rfl
+        | some r =>
+          simp only [Option.map_some]
+          exact j5CheckQuadCert_eq (mkSBox56 cur) ha3 r
     | dualChol tags sqrts lam =>
       simp only [checkPhTree5, checkPhTreeDirect, checkPhLeaf5, checkPhLeafDirect, hv,
-        fj_bool_casesOn_ite, ↓reduceIte, List.getElem?_map]
+        List.getElem?_map]
       cases evs[idx]? with
       | none => rfl
-      | some ev => simp only [Option.map_some]; cases ev (mkSBox56 cur) tags sqrts with | none =>
-        rfl | some r => simp only [Option.map_some]; exact j5CheckDualChol_eq (mkSBox56 cur) ha3 r
-        lam
+      | some ev =>
+        simp only [Option.map_some]
+        cases ev (mkSBox56 cur) tags sqrts with
+        | none => rfl
+        | some r =>
+          simp only [Option.map_some]
+          exact j5CheckDualChol_eq (mkSBox56 cur) ha3 r lam
     | _ => simp [checkPhTree5, checkPhTreeDirect, checkPhLeaf5, checkPhLeafDirect]
   | bisect dim cut l r ihl ihr =>
     simp only [checkPhTree5, checkPhTreeDirect]
@@ -1579,7 +1616,7 @@ private theorem j5_eqOn_addLin (a : SBoxA) (ha3 : a.a3 = false) (x : J5) (c0 g0 
   · intro i hi; fin_cases i <;> simp_all [j5ToSJet, j5AddLin, sAddJet56K, addGK, SJet56.getG,
     SVec6.get, SBoxA.get]
   · intro i j hi hj; fin_cases i <;> fin_cases j <;> simp_all [j5ToSJet, j5AddLin, sAddJet56K,
-    addHK, SJet56.getE, SHess6.get, SBoxA.get]
+    SJet56.getE, SHess6.get, SBoxA.get]
 
 private theorem j5_eqOn_lin (a : SBoxA) (ha3 : a.a3 = false) (v g0 g1 g2 g4 g5 : SI) :
     SJetEqOn a (j5ToSJet a (j5Lin v g0 g1 g2 g4 g5)) (.lin v ⟨g0, g1, g2, .zero, g4, g5⟩) := by
@@ -1588,7 +1625,7 @@ private theorem j5_eqOn_lin (a : SBoxA) (ha3 : a.a3 = false) (v g0 g1 g2 g4 g5 :
   · intro i j hi hj; fin_cases i <;> fin_cases j <;> simp_all [j5ToSJet, j5Lin, SJet56.getE,
     SHess6.get, SBoxA.get]
 
-private theorem j5_lin5_full_encl {b : CBox6} (hb : V2Sound.SBoxOk (mkSBox56 b) b)
+private theorem j5_lin5_full_encl {b : CBox6} (_hb : V2Sound.SBoxOk (mkSBox56 b) b)
     (c0 c1 c2 c3 c5 c6 : ℝ) {vS c1S c2S c3S c5S c6S : SI}
     (hv : V2Sound.siMem vS (((c0 + c1 * V2Sound.boxMidV2 b 0) +
       (c2 * V2Sound.boxMidV2 b 1 + c3 * V2Sound.boxMidV2 b 2)) +
@@ -1613,15 +1650,26 @@ private theorem j5_lin5_full_encl {b : CBox6} (hb : V2Sound.SBoxOk (mkSBox56 b) 
       dsimp only [f, Pi.add_apply, ContinuousLinearMap.proj_apply])
     simpa only [zero_add] using h1
   have hp1 : ∀ (i : Fin 6) (x : Fin 6 → ℝ),
-      OxCompact.Partial2.partial1 i f x = match i.val with | 0 => c1 | 1 => c2 | 2 => c3 | 3 => 0 |
-        4 => c5 | _ => c6 := fun i x => by
+      OxCompact.Partial2.partial1 i f x = match i.val with
+      | 0 => c1
+      | 1 => c2
+      | 2 => c3
+      | 3 => 0
+      | 4 => c5
+      | _ => c6 := fun i x => by
     unfold OxCompact.Partial2.partial1; rw [(hfd x).fderiv]
-    fin_cases i <;> simp [OxCompact.Partial2.coord, Pi.single_apply]
-  have hp2 : ∀ (j i : Fin 6) (x : Fin 6 → ℝ), OxCompact.Partial2.partial2 j i f x = 0 := fun j i x
-    => by
+    fin_cases i <;> simp [OxCompact.Partial2.coord]
+  have hp2 : ∀ (j i : Fin 6) (x : Fin 6 → ℝ), OxCompact.Partial2.partial2 j i f x = 0 :=
+    fun j i x => by
     unfold OxCompact.Partial2.partial2
-    rw [show (fun y => OxCompact.Partial2.partial1 i f y) = fun _ => match i.val with | 0 => c1 | 1
-      => c2 | 2 => c3 | 3 => 0 | 4 => c5 | _ => c6 from funext (hp1 i)]
+    rw [show (fun y => OxCompact.Partial2.partial1 i f y) = fun _ =>
+      match i.val with
+      | 0 => c1
+      | 1 => c2
+      | 2 => c3
+      | 3 => 0
+      | 4 => c5
+      | _ => c6 from funext (hp1 i)]
     simp
   refine {
     diff2 := fun x _ => by
@@ -1699,33 +1747,44 @@ theorem evPh5Lagrange_spec (cDih r1 c0 : OxI.QR)
               ph_siMem_halfRhoSlope) hTwo)
     have hw1 := fj_linAff1_encl (b := cur) ((1 / 2 : ℝ) * ((25 / 13 : ℝ) * const1)) 0
       ph_siMem_halfRhoSlope
-      (by simpa [zero_add] using V2Sound.siMem_mul56 (V2Sound.siMem_sub (hb.c_mem 1) fj_siMem_two)
-        ph_siMem_halfRhoSlope)
+      (by
+        simpa [zero_add] using V2Sound.siMem_mul56 (V2Sound.siMem_sub (hb.c_mem 1) fj_siMem_two) ph_siMem_halfRhoSlope)
     have hw2 := fj_linAff2_encl (b := cur) ((1 / 2 : ℝ) * ((25 / 13 : ℝ) * const1)) 0
       ph_siMem_halfRhoSlope
-      (by simpa [zero_add] using V2Sound.siMem_mul56 (V2Sound.siMem_sub (hb.c_mem 2) fj_siMem_two)
-        ph_siMem_halfRhoSlope)
+      (by
+        simpa [zero_add] using V2Sound.siMem_mul56 (V2Sound.siMem_sub (hb.c_mem 2) fj_siMem_two) ph_siMem_halfRhoSlope)
     have hwd0 := sActiveEncl_of_eqOn (j5ToSJet_isFull _ _) (j5ToSJet_hess_rows _ ha3c _)
-      (j5_eqOn_mulAff0 box ha3c haw _ _ _) (by rw [AnalyticTetra56Sound.tetraMulAff0K_eq]; exact
-        V2Sound.sActiveEncl_mulS hb hw0 hD0)
+      (j5_eqOn_mulAff0 box ha3c haw _ _ _) (by
+        rw [AnalyticTetra56Sound.tetraMulAff0K_eq]
+        exact V2Sound.sActiveEncl_mulS hb hw0 hD0)
     have hwd1 := sActiveEncl_of_eqOn (j5ToSJet_isFull _ _) (j5ToSJet_hess_rows _ ha3c _)
-      (j5_eqOn_mulAff1 box ha3c haw _ _ _) (by rw [AnalyticTetra56Sound.tetraMulAff1K_eq]; exact
-        V2Sound.sActiveEncl_mulS hb hw1 hD1)
+      (j5_eqOn_mulAff1 box ha3c haw _ _ _) (by
+        rw [AnalyticTetra56Sound.tetraMulAff1K_eq]
+        exact V2Sound.sActiveEncl_mulS hb hw1 hD1)
     have hwd2 := sActiveEncl_of_eqOn (j5ToSJet_isFull _ _) (j5ToSJet_hess_rows _ ha3c _)
-      (j5_eqOn_mulAff2 box ha3c haw _ _ _) (by rw [AnalyticTetra56Sound.tetraMulAff2K_eq]; exact
-        V2Sound.sActiveEncl_mulS hb hw2 hD2)
+      (j5_eqOn_mulAff2 box ha3c haw _ _ _) (by
+        rw [AnalyticTetra56Sound.tetraMulAff2K_eq]
+        exact V2Sound.sActiveEncl_mulS hb hw2 hD2)
     have hsK := sActiveEncl_of_eqOn (j5ToSJet_isFull _ _) (j5ToSJet_hess_rows _ ha3c _)
-      (j5_eqOn_mulK box.a ha3c _ cHalfSub) (by rw [sMulJetK56K_eq]; exact V2Sound.sActiveEncl_mulK
-        hb hSol (V2Sound.sActiveEncl_const _ hHalf))
+      (j5_eqOn_mulK box.a _ cHalfSub) (by
+        rw [sMulJetK56K_eq]
+        exact V2Sound.sActiveEncl_mulK
+          hb hSol (V2Sound.sActiveEncl_const _ hHalf))
     have h12 := sActiveEncl_of_eqOn (j5ToSJet_isFull _ _) (j5ToSJet_hess_rows _ ha3c _)
-      (j5_eqOn_add box.a ha3c _ _) (by rw [sAddJet56K_eq]; exact V2Sound.sActiveEncl_add hb hwd0
-        hwd1)
+      (j5_eqOn_add box.a ha3c _ _) (by
+        rw [sAddJet56K_eq]
+        exact V2Sound.sActiveEncl_add hb hwd0
+          hwd1)
     have h123 := sActiveEncl_of_eqOn (j5ToSJet_isFull _ _) (j5ToSJet_hess_rows _ ha3c _)
-      (j5_eqOn_add box.a ha3c _ _) (by rw [sAddJet56K_eq]; exact V2Sound.sActiveEncl_add hb h12
-        hwd2)
+      (j5_eqOn_add box.a ha3c _ _) (by
+        rw [sAddJet56K_eq]
+        exact V2Sound.sActiveEncl_add hb h12
+          hwd2)
     have hmain := sActiveEncl_of_eqOn (j5ToSJet_isFull _ _) (j5ToSJet_hess_rows _ ha3c _)
-      (j5_eqOn_add box.a ha3c _ _) (by rw [sAddJet56K_eq]; exact V2Sound.sActiveEncl_add hb hsK
-        h123)
+      (j5_eqOn_add box.a ha3c _ _) (by
+        rw [sAddJet56K_eq]
+        exact V2Sound.sActiveEncl_add hb hsK
+          h123)
     have hlinM : V2Sound.siMem (siAddK c0Eff (siMul56K cR1 (siSubK (siDblK box.c.c0) (siAddK
       box.c.c1 box.c.c2))))
         (((-(sol0 * (1 / 2 : ℝ)) - Real.pi * (qrToQ cDih : ℝ) + (qrToQ c0 : ℝ)) +
@@ -1758,8 +1817,9 @@ theorem evPh5Lagrange_spec (cDih r1 c0 : OxI.QR)
       (by rw [siNegK_eq]; exact V2Sound.siMem_neg hR1)
       V2Sound.siMem_zero V2Sound.siMem_zero
     have hfin := sActiveEncl_of_eqOn (j5ToSJet_isFull _ _) (j5ToSJet_hess_rows _ ha3c _)
-      (j5_eqOn_addLin box.a ha3c _ _ _ _ _ _ _) (by rw [sAddJet56K_eq]; exact
-        V2Sound.sActiveEncl_add hb hmain hlin)
+      (j5_eqOn_addLin box.a ha3c _ _ _ _ _ _ _) (by
+        rw [sAddJet56K_eq]
+        exact V2Sound.sActiveEncl_add hb hmain hlin)
     refine ⟨_, by simpa only [← siAddK_eq, ← siMul56K_eq, ← siSubK_eq, show box.c.get 0 = box.c.c0
       from rfl, show box.c.get 1 = box.c.c1 from rfl, show box.c.get 2 = box.c.c2 from rfl] using
       hfin, fun y hy => ?_⟩
@@ -1772,12 +1832,15 @@ theorem evPh5Lagrange_spec (cDih r1 c0 : OxI.QR)
         dihY (y 1) (y 2) (y 0) (y 4) (y 5) (y 3) +
         dihY (y 2) (y 0) (y 1) (y 5) (y 3) (y 4) - Real.pi := by unfold solY; ring
     have htau := taum_eq_rho_dihY (y 0) (y 1) (y 2) (y 3) (y 4) (y 5)
-    have hrho0 : rho (y 0) = 1 + (y 0 - 2) * ((25 / 13 : ℝ) * const1) := by rw
-      [Kepler.Nli.Kc.rho_eq]; ring
-    have hrho1 : rho (y 1) = 1 + (y 1 - 2) * ((25 / 13 : ℝ) * const1) := by rw
-      [Kepler.Nli.Kc.rho_eq]; ring
-    have hrho2 : rho (y 2) = 1 + (y 2 - 2) * ((25 / 13 : ℝ) * const1) := by rw
-      [Kepler.Nli.Kc.rho_eq]; ring
+    have hrho0 : rho (y 0) = 1 + (y 0 - 2) * ((25 / 13 : ℝ) * const1) := by
+      rw [Kepler.Nli.Kc.rho_eq]
+      ring
+    have hrho1 : rho (y 1) = 1 + (y 1 - 2) * ((25 / 13 : ℝ) * const1) := by
+      rw [Kepler.Nli.Kc.rho_eq]
+      ring
+    have hrho2 : rho (y 2) = 1 + (y 2 - 2) * ((25 / 13 : ℝ) * const1) := by
+      rw [Kepler.Nli.Kc.rho_eq]
+      ring
     simp only [hSolEq y hy, hD0Eq y hy, hD1Eq y hy, hD2Eq y hy, hs', hd0', hd1', hd2',
       hsol_def, lagrangeFGen5, htau, hrho0, hrho1, hrho2]
     ring
@@ -1822,32 +1885,44 @@ theorem evPh5Euler_spec (c0 cy0 cy1 cy2 cy4 cy5 : ℝ)
     obtain ⟨fSol, fD0, fD1, fD2, hSol, hD0, hD1, hD2, hDelPos, hSolEq, hD0Eq, hD1Eq, hD2Eq⟩ :=
       j5_geom_sound hb ha3c hsq hinv hd0 hd1 hd2
     have hw0 := fj_linAff0_encl (b := cur) ((25 / 13 : ℝ) * const1) 0 ph_siMem_rhoSlope
-      (by simpa [zero_add] using V2Sound.siMem_mul56 (V2Sound.siMem_sub (hb.c_mem 0) fj_siMem_two)
-        ph_siMem_rhoSlope)
+      (by
+        simpa [zero_add] using V2Sound.siMem_mul56
+          (V2Sound.siMem_sub (hb.c_mem 0) fj_siMem_two) ph_siMem_rhoSlope)
     have hw1 := fj_linAff1_encl (b := cur) ((25 / 13 : ℝ) * const1) 0 ph_siMem_rhoSlope
-      (by simpa [zero_add] using V2Sound.siMem_mul56 (V2Sound.siMem_sub (hb.c_mem 1) fj_siMem_two)
-        ph_siMem_rhoSlope)
+      (by
+        simpa [zero_add] using V2Sound.siMem_mul56
+          (V2Sound.siMem_sub (hb.c_mem 1) fj_siMem_two) ph_siMem_rhoSlope)
     have hw2 := fj_linAff2_encl (b := cur) ((25 / 13 : ℝ) * const1) 0 ph_siMem_rhoSlope
-      (by simpa [zero_add] using V2Sound.siMem_mul56 (V2Sound.siMem_sub (hb.c_mem 2) fj_siMem_two)
-        ph_siMem_rhoSlope)
+      (by
+        simpa [zero_add] using V2Sound.siMem_mul56
+          (V2Sound.siMem_sub (hb.c_mem 2) fj_siMem_two) ph_siMem_rhoSlope)
     have hwd0 := sActiveEncl_of_eqOn (j5ToSJet_isFull _ _) (j5ToSJet_hess_rows _ ha3c _)
-      (j5_eqOn_mulAff0 box ha3c haw _ _ _) (by rw [AnalyticTetra56Sound.tetraMulAff0K_eq]; exact
-        V2Sound.sActiveEncl_mulS hb hw0 hD0)
+      (j5_eqOn_mulAff0 box ha3c haw _ _ _) (by
+        rw [AnalyticTetra56Sound.tetraMulAff0K_eq]
+        exact V2Sound.sActiveEncl_mulS hb hw0 hD0)
     have hwd1 := sActiveEncl_of_eqOn (j5ToSJet_isFull _ _) (j5ToSJet_hess_rows _ ha3c _)
-      (j5_eqOn_mulAff1 box ha3c haw _ _ _) (by rw [AnalyticTetra56Sound.tetraMulAff1K_eq]; exact
-        V2Sound.sActiveEncl_mulS hb hw1 hD1)
+      (j5_eqOn_mulAff1 box ha3c haw _ _ _) (by
+        rw [AnalyticTetra56Sound.tetraMulAff1K_eq]
+        exact V2Sound.sActiveEncl_mulS hb hw1 hD1)
     have hwd2 := sActiveEncl_of_eqOn (j5ToSJet_isFull _ _) (j5ToSJet_hess_rows _ ha3c _)
-      (j5_eqOn_mulAff2 box ha3c haw _ _ _) (by rw [AnalyticTetra56Sound.tetraMulAff2K_eq]; exact
-        V2Sound.sActiveEncl_mulS hb hw2 hD2)
+      (j5_eqOn_mulAff2 box ha3c haw _ _ _) (by
+        rw [AnalyticTetra56Sound.tetraMulAff2K_eq]
+        exact V2Sound.sActiveEncl_mulS hb hw2 hD2)
     have h12 := sActiveEncl_of_eqOn (j5ToSJet_isFull _ _) (j5ToSJet_hess_rows _ ha3c _)
-      (j5_eqOn_add box.a ha3c _ _) (by rw [sAddJet56K_eq]; exact V2Sound.sActiveEncl_add hb hwd0
-        hwd1)
+      (j5_eqOn_add box.a ha3c _ _) (by
+        rw [sAddJet56K_eq]
+        exact V2Sound.sActiveEncl_add hb hwd0
+          hwd1)
     have h123 := sActiveEncl_of_eqOn (j5ToSJet_isFull _ _) (j5ToSJet_hess_rows _ ha3c _)
-      (j5_eqOn_add box.a ha3c _ _) (by rw [sAddJet56K_eq]; exact V2Sound.sActiveEncl_add hb h12
-        hwd2)
+      (j5_eqOn_add box.a ha3c _ _) (by
+        rw [sAddJet56K_eq]
+        exact V2Sound.sActiveEncl_add hb h12
+          hwd2)
     have hmain := sActiveEncl_of_eqOn (j5ToSJet_isFull _ _) (j5ToSJet_hess_rows _ ha3c _)
-      (j5_eqOn_add box.a ha3c _ _) (by rw [sAddJet56K_eq]; exact V2Sound.sActiveEncl_add hb hSol
-        h123)
+      (j5_eqOn_add box.a ha3c _ _) (by
+        rw [sAddJet56K_eq]
+        exact V2Sound.sActiveEncl_add hb hSol
+          h123)
     have hlinM : V2Sound.siMem
         (siAddK (siAddK (siAddK c0Eff (siMul56K cy0S box.c.c0))
           (siAddK (siMul56K cy1S box.c.c1) (siMul56K cy2S box.c.c2)))
@@ -1864,8 +1939,9 @@ theorem evPh5Euler_spec (c0 cy0 cy1 cy2 cy4 cy5 : ℝ)
           (hb.c_mem 5)))
     have hlin := j5_lin5_full_encl hb (c0 - sol0) cy0 cy1 cy2 cy4 cy5 hlinM hcy0 hcy1 hcy2 hcy4 hcy5
     have hfin := sActiveEncl_of_eqOn (j5ToSJet_isFull _ _) (j5ToSJet_hess_rows _ ha3c _)
-      (j5_eqOn_addLin box.a ha3c _ _ _ _ _ _ _) (by rw [sAddJet56K_eq]; exact
-        V2Sound.sActiveEncl_add hb hmain hlin)
+      (j5_eqOn_addLin box.a ha3c _ _ _ _ _ _ _) (by
+        rw [sAddJet56K_eq]
+        exact V2Sound.sActiveEncl_add hb hmain hlin)
     refine ⟨_, by simpa only [← siAddK_eq, ← siMul56K_eq, ← siSubK_eq, show box.c.get 0 = box.c.c0
       from rfl, show box.c.get 1 = box.c.c1 from rfl, show box.c.get 2 = box.c.c2 from rfl] using
       hfin, fun y hy => ?_⟩
@@ -1878,12 +1954,15 @@ theorem evPh5Euler_spec (c0 cy0 cy1 cy2 cy4 cy5 : ℝ)
         dihY (y 1) (y 2) (y 0) (y 4) (y 5) (y 3) +
         dihY (y 2) (y 0) (y 1) (y 5) (y 3) (y 4) - Real.pi := by unfold solY; ring
     have htau := taum_eq_rho_dihY (y 0) (y 1) (y 2) (y 3) (y 4) (y 5)
-    have hrho0 : rho (y 0) = 1 + (y 0 - 2) * ((25 / 13 : ℝ) * const1) := by rw
-      [Kepler.Nli.Kc.rho_eq]; ring
-    have hrho1 : rho (y 1) = 1 + (y 1 - 2) * ((25 / 13 : ℝ) * const1) := by rw
-      [Kepler.Nli.Kc.rho_eq]; ring
-    have hrho2 : rho (y 2) = 1 + (y 2 - 2) * ((25 / 13 : ℝ) * const1) := by rw
-      [Kepler.Nli.Kc.rho_eq]; ring
+    have hrho0 : rho (y 0) = 1 + (y 0 - 2) * ((25 / 13 : ℝ) * const1) := by
+      rw [Kepler.Nli.Kc.rho_eq]
+      ring
+    have hrho1 : rho (y 1) = 1 + (y 1 - 2) * ((25 / 13 : ℝ) * const1) := by
+      rw [Kepler.Nli.Kc.rho_eq]
+      ring
+    have hrho2 : rho (y 2) = 1 + (y 2 - 2) * ((25 / 13 : ℝ) * const1) := by
+      rw [Kepler.Nli.Kc.rho_eq]
+      ring
     simp only [hSolEq y hy, hD0Eq y hy, hD1Eq y hy, hD2Eq y hy, hs', hd0', hd1', hd2',
       hsol_def, htau, hrho0, hrho1, hrho2]
     ring
@@ -1925,8 +2004,14 @@ theorem checkPhTree5_single_sound {root : CBox6}
     ∀ x, (tBox root).mem x → (∀ p ∈ symPairs, x p.1 ≤ x p.2) → 0 < F x := by
   intro x hx hsym
   obtain ⟨G, hG, hpos⟩ := fj_checkPhTree_sound_of_eq (evs := [ev]) (Fs := [F]) rfl
-    (fun idx e he => by cases idx with | zero => simp at he; subst he; exact ⟨F, rfl, hsp⟩ | succ _
-      => simp at he)
+    (fun idx e he => by
+      cases idx with
+      | zero =>
+        change some _ = some e at he
+        injection he with he
+        subst e
+        exact ⟨F, rfl, hsp⟩
+      | succ _ => cases he)
     symPairs tree hchk (checkPhTree5_eq_direct [ev] symPairs root tree (fj_boxValidB_of_mem hx) ha3)
       x hx hsym
   simp only [List.mem_singleton] at hG; subst hG; exact hpos
@@ -1946,10 +2031,22 @@ theorem disj3_j5_sound {root : CBox6}
     rfl
     (fun idx e he => by
       match idx with
-      | 0 => simp at he; subst he; exact ⟨F0, rfl, h0⟩
-      | 1 => simp at he; subst he; exact ⟨F1, rfl, h1⟩
-      | 2 => simp at he; subst he; exact ⟨F2, rfl, h2⟩
-      | _ + 3 => simp at he)
+      | 0 =>
+        change some _ = some e at he
+        injection he with he
+        subst e
+        exact ⟨F0, rfl, h0⟩
+      | 1 =>
+        change some _ = some e at he
+        injection he with he
+        subst e
+        exact ⟨F1, rfl, h1⟩
+      | 2 =>
+        change some _ = some e at he
+        injection he with he
+        subst e
+        exact ⟨F2, rfl, h2⟩
+      | _ + 3 => cases he)
     symPairs tree hchk (checkPhTree5_eq_direct [ev0, ev1, ev2] symPairs root tree
       (fj_boxValidB_of_mem hx) ha3) x hx hsym
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hG

@@ -597,11 +597,13 @@ theorem oxGenFCfg_hasDerivAt_y4 (cfg : OxDebtCfg) (x : Fin 6 → ℝ)
   have hv := (volY_hasDerivAt_y4 (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) hdY).const_mul gR
   have hd0 := (dihY_hasDerivAt_y4 (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) (hpos 0) hdY).const_mul
     (-gR * (4 * mm1 / Real.pi - (8 * mm2 / Real.pi) * lmfun (x 0 / 2)) + (qrVal cfg.cB : ℝ))
-  have hd1 := (dihY_hasDerivAt_y6 (x 1) (x 2) (x 0) (x 4) (x 5) (x 3) (hpos 1) (by rw
-    [g4d_deltaY_p231564]; exact hdY)).const_mul
+  have hd1 := (dihY_hasDerivAt_y6 (x 1) (x 2) (x 0) (x 4) (x 5) (x 3) (hpos 1) (by
+      rw [g4d_deltaY_p231564]
+      exact hdY)).const_mul
     (-gR * (4 * mm1 / Real.pi - (8 * mm2 / Real.pi) * lmfun (x 1 / 2)))
-  have hd2 := (dihY_hasDerivAt_y5 (x 2) (x 0) (x 1) (x 5) (x 3) (x 4) (hpos 2) (by rw
-    [g4d_deltaY_p312645]; exact hdY)).const_mul
+  have hd2 := (dihY_hasDerivAt_y5 (x 2) (x 0) (x 1) (x 5) (x 3) (x 4) (hpos 2) (by
+      rw [g4d_deltaY_p312645]
+      exact hdY)).const_mul
     (-gR * (4 * mm1 / Real.pi - (8 * mm2 / Real.pi) * lmfun (x 2 / 2)))
   have hlm3 : HasDerivAt (fun t => lmfun (t / 2)) 0 (x 3) := by
     have h := g4d_hasDerivAt_lmfun_div2 (x := x 3) (g4d_lmfun_hasDerivAt_of_gt (x := x 3 / 2) (by
@@ -612,13 +614,16 @@ theorem oxGenFCfg_hasDerivAt_y4 (cfg : OxDebtCfg) (x : Fin 6 → ℝ)
     have h := ((hasDerivAt_const (x 3) (4 * mm1 / Real.pi)).sub (hlm3.const_mul (8 * mm2 /
       Real.pi))).const_mul (-gR)
     simpa using h
-  have hd3 := hw3.mul (dihY_hasDerivAt_y1 (x 3) (x 2) (x 4) (x 0) (x 5) (x 1) (hpos 3) (by rw
-    [g4d_deltaY_p435162]; exact hdY))
-  have hd4 := (dihY_hasDerivAt_y5 (x 4) (x 0) (x 5) (x 1) (x 3) (x 2) (hpos 4) (by rw
-    [g4d_deltaY_p516243]; exact hdY)).const_mul
+  have hd3 := hw3.mul (dihY_hasDerivAt_y1 (x 3) (x 2) (x 4) (x 0) (x 5) (x 1) (hpos 3) (by
+      rw [g4d_deltaY_p435162]
+      exact hdY))
+  have hd4 := (dihY_hasDerivAt_y5 (x 4) (x 0) (x 5) (x 1) (x 3) (x 2) (hpos 4) (by
+      rw [g4d_deltaY_p516243]
+      exact hdY)).const_mul
     (-gR * (4 * mm1 / Real.pi - (8 * mm2 / Real.pi) * lmfun (x 4 / 2)))
-  have hd5 := (dihY_hasDerivAt_y5 (x 5) (x 0) (x 4) (x 2) (x 3) (x 1) (hpos 5) (by rw
-    [g4d_deltaY_p615342]; exact hdY)).const_mul
+  have hd5 := (dihY_hasDerivAt_y5 (x 5) (x 0) (x 4) (x 2) (x 3) (x 1) (hpos 5) (by
+      rw [g4d_deltaY_p615342]
+      exact hdY)).const_mul
     (-gR * (4 * mm1 / Real.pi - (8 * mm2 / Real.pi) * lmfun (x 5 / 2)))
   have hbmp : HasDerivAt (fun t => if cfg.hasBump then bump (x 0 / 2) - bump (t / 2) else 0)
       (if cfg.hasBump then (x 3 * (1 / 2) - 63 / 50) * (125000 / 106929 : ℝ) else 0) (x 3) := by
@@ -796,20 +801,25 @@ theorem oxGenFCfg_hasDerivAt_y1 (cfg : OxDebtCfg) (x : Fin 6 → ℝ)
       Real.pi))).const_mul (-gR)).add_const (qrVal cfg.cB : ℝ)
     simpa using h
   have hd0 := hw0.mul (dihY_hasDerivAt_y1 (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) (hpos 0) hdY)
-  have hd1 := (dihY_hasDerivAt_y3 (x 1) (x 2) (x 0) (x 4) (x 5) (x 3) (hpos 1) (by rw
-    [g4d_deltaY_p231564]; exact hdY)).const_mul
+  have hd1 := (dihY_hasDerivAt_y3 (x 1) (x 2) (x 0) (x 4) (x 5) (x 3) (hpos 1) (by
+      rw [g4d_deltaY_p231564]
+      exact hdY)).const_mul
     (-gR * (4 * mm1 / Real.pi - (8 * mm2 / Real.pi) * lmfun (x 1 / 2)))
-  have hd2 := (dihY_hasDerivAt_y2 (x 2) (x 0) (x 1) (x 5) (x 3) (x 4) (hpos 2) (by rw
-    [g4d_deltaY_p312645]; exact hdY)).const_mul
+  have hd2 := (dihY_hasDerivAt_y2 (x 2) (x 0) (x 1) (x 5) (x 3) (x 4) (hpos 2) (by
+      rw [g4d_deltaY_p312645]
+      exact hdY)).const_mul
     (-gR * (4 * mm1 / Real.pi - (8 * mm2 / Real.pi) * lmfun (x 2 / 2)))
-  have hd3 := (dihY_hasDerivAt_y4 (x 3) (x 2) (x 4) (x 0) (x 5) (x 1) (hpos 3) (by rw
-    [g4d_deltaY_p435162]; exact hdY)).const_mul
+  have hd3 := (dihY_hasDerivAt_y4 (x 3) (x 2) (x 4) (x 0) (x 5) (x 1) (hpos 3) (by
+      rw [g4d_deltaY_p435162]
+      exact hdY)).const_mul
     (-gR * (4 * mm1 / Real.pi - (8 * mm2 / Real.pi) * lmfun (x 3 / 2)))
-  have hd4 := (dihY_hasDerivAt_y2 (x 4) (x 0) (x 5) (x 1) (x 3) (x 2) (hpos 4) (by rw
-    [g4d_deltaY_p516243]; exact hdY)).const_mul
+  have hd4 := (dihY_hasDerivAt_y2 (x 4) (x 0) (x 5) (x 1) (x 3) (x 2) (hpos 4) (by
+      rw [g4d_deltaY_p516243]
+      exact hdY)).const_mul
     (-gR * (4 * mm1 / Real.pi - (8 * mm2 / Real.pi) * lmfun (x 4 / 2)))
-  have hd5 := (dihY_hasDerivAt_y2 (x 5) (x 0) (x 4) (x 2) (x 3) (x 1) (hpos 5) (by rw
-    [g4d_deltaY_p615342]; exact hdY)).const_mul
+  have hd5 := (dihY_hasDerivAt_y2 (x 5) (x 0) (x 4) (x 2) (x 3) (x 1) (hpos 5) (by
+      rw [g4d_deltaY_p615342]
+      exact hdY)).const_mul
     (-gR * (4 * mm1 / Real.pi - (8 * mm2 / Real.pi) * lmfun (x 5 / 2)))
   have hbmp : HasDerivAt (fun t => if cfg.hasBump then bump (t / 2) - bump (x 3 / 2) else 0)
       (if cfg.hasBump then -((x 0 * (1 / 2) - 63 / 50) * (125000 / 106929 : ℝ)) else 0) (x 0) := by
@@ -977,19 +987,24 @@ theorem oxGenFCfg_hasDerivAt_y2 (cfg : OxDebtCfg) (x : Fin 6 → ℝ)
       Real.pi))).const_mul (-gR)
     refine h.congr_deriv ?_
     unfold gchi1R h0; ring
-  have hd1 := hw1.mul (dihY_hasDerivAt_y1 (x 1) (x 2) (x 0) (x 4) (x 5) (x 3) (hpos 1) (by rw
-    [g4d_deltaY_p231564]; exact hdY))
-  have hd2 := (dihY_hasDerivAt_y3 (x 2) (x 0) (x 1) (x 5) (x 3) (x 4) (hpos 2) (by rw
-    [g4d_deltaY_p312645]; exact hdY)).const_mul
+  have hd1 := hw1.mul (dihY_hasDerivAt_y1 (x 1) (x 2) (x 0) (x 4) (x 5) (x 3) (hpos 1) (by
+      rw [g4d_deltaY_p231564]
+      exact hdY))
+  have hd2 := (dihY_hasDerivAt_y3 (x 2) (x 0) (x 1) (x 5) (x 3) (x 4) (hpos 2) (by
+      rw [g4d_deltaY_p312645]
+      exact hdY)).const_mul
     (-gR * (4 * mm1 / Real.pi - (8 * mm2 / Real.pi) * lmfun (x 2 / 2)))
-  have hd3 := (dihY_hasDerivAt_y6 (x 3) (x 2) (x 4) (x 0) (x 5) (x 1) (hpos 3) (by rw
-    [g4d_deltaY_p435162]; exact hdY)).const_mul
+  have hd3 := (dihY_hasDerivAt_y6 (x 3) (x 2) (x 4) (x 0) (x 5) (x 1) (hpos 3) (by
+      rw [g4d_deltaY_p435162]
+      exact hdY)).const_mul
     (-gR * (4 * mm1 / Real.pi - (8 * mm2 / Real.pi) * lmfun (x 3 / 2)))
-  have hd4 := (dihY_hasDerivAt_y4 (x 4) (x 0) (x 5) (x 1) (x 3) (x 2) (hpos 4) (by rw
-    [g4d_deltaY_p516243]; exact hdY)).const_mul
+  have hd4 := (dihY_hasDerivAt_y4 (x 4) (x 0) (x 5) (x 1) (x 3) (x 2) (hpos 4) (by
+      rw [g4d_deltaY_p516243]
+      exact hdY)).const_mul
     (-gR * (4 * mm1 / Real.pi - (8 * mm2 / Real.pi) * lmfun (x 4 / 2)))
-  have hd5 := (dihY_hasDerivAt_y6 (x 5) (x 0) (x 4) (x 2) (x 3) (x 1) (hpos 5) (by rw
-    [g4d_deltaY_p615342]; exact hdY)).const_mul
+  have hd5 := (dihY_hasDerivAt_y6 (x 5) (x 0) (x 4) (x 2) (x 3) (x 1) (hpos 5) (by
+      rw [g4d_deltaY_p615342]
+      exact hdY)).const_mul
     (-gR * (4 * mm1 / Real.pi - (8 * mm2 / Real.pi) * lmfun (x 5 / 2)))
   have hlinB : HasDerivAt (fun t => (qrVal cfg.cA : ℝ) * x 0 + (qrVal cfg.cBb : ℝ) * (t + x 2 + x 4
     + x 5) + (qrVal cfg.cC : ℝ))
@@ -1182,16 +1197,20 @@ theorem fold_derivPrelude (needSqrt : Bool) (s0 s1 s2 s3 : OxI.QR) :
     · simp [OxI.idxGetG, OxI.nthOptG, hq2]
     · simp [OxI.idxGetG, OxI.nthOptG, hq3]
     · refine some_eq_some_of_fun fun x => ?_; simp only [hq4]; exact euler_deltaX_eq _ _ _ _ _ _
-    · refine some_eq_some_of_fun fun x => ?_; simp only [hq4]; congr 1; exact euler_deltaX_eq _ _ _
-      _ _ _
+    · refine some_eq_some_of_fun fun x => ?_
+      simp only [hq4]
+      congr 1
+      exact euler_deltaX_eq _ _ _ _ _ _
     · refine some_eq_some_of_fun fun x => ?_; unfold sumX
       simp only [fin6_mk0, fin6_mk1, fin6_mk2, fin6_mk3, fin6_mk4, fin6_mk5]; ring
     · rfl
     · rfl
     · rfl
     · rfl
-    · refine some_eq_some_of_fun fun x => ?_; simp only [hq2, hq4]; congr 2; exact euler_deltaX_eq _
-      _ _ _ _ _
+    · refine some_eq_some_of_fun fun x => ?_
+      simp only [hq2, hq4]
+      congr 2
+      exact euler_deltaX_eq _ _ _ _ _ _
 
 /-- Generic lookup inside a pushed prefix `m ++ acc`: if `m` has length `L` and `k < L`,
 then `OxI.idxGetG (m ++ acc) (acc.length + k) = OxI.nthOptG m (L - 1 - k)`. -/
@@ -1497,6 +1516,128 @@ theorem Y4MonoAux.fold_derivCoefBlock {ns : Bool} {acc : List ((Fin 6 → ℝ) �
         refine some_eq_some_of_fun fun x => ?_
         unfold oxDerivCoef; simp [hm, hk0, w0, t1, t0, gR]
 
+private theorem fold_derivAlgInitial (acc acc2 : List ((Fin 6 → ℝ) → ℝ))
+    (j opp a1 a2 b1 b2 : Fin 6) (cOpp cJ cA1 cA2 da1 da2 : ℕ)
+    (fCOpp fCJ fCA1 fCA2 fDa1 fDa2 : (Fin 6 → ℝ) → ℝ)
+    (hr : acc.length + 20 = acc2.length)
+    (hgetUa : OxI.idxGetG acc2 (acc.length + 9) =
+      some (fun x => upsX (x j * x j) (x a1 * x a1) (x a2 * x a2)))
+    (hgetUb : OxI.idxGetG acc2 (acc.length + 19) =
+      some (fun x => upsX (x j * x j) (x b1 * x b1) (x b2 * x b2)))
+    (get_acc : ∀ (m : List ((Fin 6 → ℝ) → ℝ)) (idx : ℕ) (f : (Fin 6 → ℝ) → ℝ),
+      idx < acc.length ∧ OxI.idxGetG acc idx = some f → OxI.idxGetG (m ++ acc2) idx = some f)
+    (get_y : ∀ (m : List ((Fin 6 → ℝ) → ℝ)) (i : Fin 6),
+      OxI.idxGetG (m ++ acc2) i.val = some (fun x => x i))
+    (hCOpp : cOpp < acc.length ∧ OxI.idxGetG acc cOpp = some fCOpp)
+    (hCJ : cJ < acc.length ∧ OxI.idxGetG acc cJ = some fCJ)
+    (hCA1 : cA1 < acc.length ∧ OxI.idxGetG acc cA1 = some fCA1)
+    (hCA2 : cA2 < acc.length ∧ OxI.idxGetG acc cA2 = some fCA2)
+    (hDa1 : da1 < acc.length ∧ OxI.idxGetG acc da1 = some fDa1)
+    (hDa2 : da2 < acc.length ∧ OxI.idxGetG acc da2 = some fDa2) :
+    let r := acc.length + 20
+    let Ua : (Fin 6 → ℝ) → ℝ := fun x => upsX (x j * x j) (x a1 * x a1) (x a2 * x a2)
+    let Ub : (Fin 6 → ℝ) → ℝ := fun x => upsX (x j * x j) (x b1 * x b1) (x b2 * x b2)
+    let t0 : (Fin 6 → ℝ) → ℝ := fun x => (Ua x)⁻¹
+    let t1 : (Fin 6 → ℝ) → ℝ := fun x => (Ub x)⁻¹
+    let t2 : (Fin 6 → ℝ) → ℝ := fun x => fCOpp x * x j
+    let t3 : (Fin 6 → ℝ) → ℝ := fun x => fCJ x * x opp
+    let t4 : (Fin 6 → ℝ) → ℝ := fun x => t2 x - t3 x
+    let t5 : (Fin 6 → ℝ) → ℝ := fun x => t4 x * x opp
+    let t6 : (Fin 6 → ℝ) → ℝ := fun x => fCA1 x * x j
+    let t7 : (Fin 6 → ℝ) → ℝ := fun x => fCJ x * x a1
+    let t8 : (Fin 6 → ℝ) → ℝ := fun x => t6 x - t7 x
+    let t9 : (Fin 6 → ℝ) → ℝ := fun x => t8 x * x a1
+    let t10 : (Fin 6 → ℝ) → ℝ := fun x => t9 x * fDa1 x
+    let t11 : (Fin 6 → ℝ) → ℝ := fun x => fCA2 x * x j
+    let t12 : (Fin 6 → ℝ) → ℝ := fun x => fCJ x * x a2
+    let t13 : (Fin 6 → ℝ) → ℝ := fun x => t11 x - t12 x
+    let t14 : (Fin 6 → ℝ) → ℝ := fun x => t13 x * x a2
+    let t15 : (Fin 6 → ℝ) → ℝ := fun x => t14 x * fDa2 x
+    let t16 : (Fin 6 → ℝ) → ℝ := fun x => t10 x + t15 x
+    let t17 : (Fin 6 → ℝ) → ℝ := fun x => t16 x * t0 x
+    let t18 : (Fin 6 → ℝ) → ℝ := fun x => t5 x - t17 x
+    FoldI evalOxFun6I [
+        mk2 5 (acc.length + 9) 0, mk2 5 (acc.length + 19) 0,
+        mk2 4 cOpp j.val, mk2 4 cJ opp.val, mk2 3 (r+2) (r+3), mk2 4 (r+4) opp.val,
+        mk2 4 cA1 j.val, mk2 4 cJ a1.val, mk2 3 (r+6) (r+7), mk2 4 (r+8) a1.val, mk2 4 (r+9) da1,
+        mk2 4 cA2 j.val, mk2 4 cJ a2.val, mk2 3 (r+11) (r+12), mk2 4 (r+13) a2.val, mk2 4 (r+14)
+          da2,
+        mk2 2 (r+10) (r+15), mk2 4 (r+16) r, mk2 3 (r+5) (r+17)] acc2 =
+      some ([t18, t17, t16, t15, t14, t13, t12, t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0]
+        ++ acc2) := by
+  intro r Ua Ub t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18
+  change r = acc2.length at hr
+  have s0 : evalOxFun6I acc2 (mk2 5 (acc.length + 9) 0) = some t0 := by
+    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]; rw [hgetUa]; rfl
+  have s1 : evalOxFun6I ([t0] ++ acc2) (mk2 5 (acc.length + 19) 0) = some t1 := by
+    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]
+    rw [idxGetI_append [t0] acc2 (acc.length + 19) (by omega), hgetUb]; rfl
+  have s2 : evalOxFun6I ([t1, t0] ++ acc2) (mk2 4 cOpp j.val) = some t2 := by
+    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]; rw [get_acc _ cOpp fCOpp hCOpp, get_y _
+      j]; rfl
+  have s3 : evalOxFun6I ([t2, t1, t0] ++ acc2) (mk2 4 cJ opp.val) = some t3 := by
+    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]; rw [get_acc _ cJ fCJ hCJ, get_y _ opp];
+      rfl
+  have s4 : evalOxFun6I ([t3, t2, t1, t0] ++ acc2) (mk2 3 (r + 2) (r + 3)) = some t4 := by
+    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]
+    rw [hr, idxGetI_of_prefix _ acc2 2 (by simp), idxGetI_of_prefix _ acc2 3 (by simp)]; rfl
+  have s5 : evalOxFun6I ([t4, t3, t2, t1, t0] ++ acc2) (mk2 4 (r + 4) opp.val) = some t5 := by
+    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]
+    rw [hr, idxGetI_of_prefix _ acc2 4 (by simp), get_y _ opp]; rfl
+  have s6 : evalOxFun6I ([t5, t4, t3, t2, t1, t0] ++ acc2) (mk2 4 cA1 j.val) = some t6 := by
+    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]; rw [get_acc _ cA1 fCA1 hCA1, get_y _ j];
+      rfl
+  have s7 : evalOxFun6I ([t6, t5, t4, t3, t2, t1, t0] ++ acc2) (mk2 4 cJ a1.val) = some t7 := by
+    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]; rw [get_acc _ cJ fCJ hCJ, get_y _ a1]; rfl
+  have s8 : evalOxFun6I ([t7, t6, t5, t4, t3, t2, t1, t0] ++ acc2) (mk2 3 (r + 6) (r + 7)) = some t8
+    := by
+    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]
+    rw [hr, idxGetI_of_prefix _ acc2 6 (by simp), idxGetI_of_prefix _ acc2 7 (by simp)]; rfl
+  have s9 : evalOxFun6I ([t8, t7, t6, t5, t4, t3, t2, t1, t0] ++ acc2) (mk2 4 (r + 8) a1.val) = some
+    t9 := by
+    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]
+    rw [hr, idxGetI_of_prefix _ acc2 8 (by simp), get_y _ a1]; rfl
+  have s10 : evalOxFun6I ([t9, t8, t7, t6, t5, t4, t3, t2, t1, t0] ++ acc2) (mk2 4 (r + 9) da1) =
+    some t10 := by
+    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]
+    rw [hr, idxGetI_of_prefix _ acc2 9 (by simp), get_acc _ da1 fDa1 hDa1]; rfl
+  have s11 : evalOxFun6I ([t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0] ++ acc2) (mk2 4 cA2 j.val) =
+    some t11 := by
+    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]; rw [get_acc _ cA2 fCA2 hCA2, get_y _ j];
+      rfl
+  have s12 : evalOxFun6I ([t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0] ++ acc2) (mk2 4 cJ
+    a2.val) = some t12 := by
+    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]; rw [get_acc _ cJ fCJ hCJ, get_y _ a2]; rfl
+  have s13 : evalOxFun6I ([t12, t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0] ++ acc2) (mk2 3 (r
+    + 11) (r + 12)) = some t13 := by
+    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]
+    rw [hr, idxGetI_of_prefix _ acc2 11 (by simp), idxGetI_of_prefix _ acc2 12 (by simp)]; rfl
+  have s14 : evalOxFun6I ([t13, t12, t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0] ++ acc2) (mk2
+    4 (r + 13) a2.val) = some t14 := by
+    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]
+    rw [hr, idxGetI_of_prefix _ acc2 13 (by simp), get_y _ a2]; rfl
+  have s15 : evalOxFun6I ([t14, t13, t12, t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0] ++ acc2)
+    (mk2 4 (r + 14) da2) = some t15 := by
+    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]
+    rw [hr, idxGetI_of_prefix _ acc2 14 (by simp), get_acc _ da2 fDa2 hDa2]; rfl
+  have s16 : evalOxFun6I ([t15, t14, t13, t12, t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0] ++
+    acc2) (mk2 2 (r + 10) (r + 15)) = some t16 := by
+    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]
+    rw [hr, idxGetI_of_prefix _ acc2 10 (by simp), idxGetI_of_prefix _ acc2 15 (by simp)]; rfl
+  have s17 : evalOxFun6I ([t16, t15, t14, t13, t12, t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1,
+    t0] ++ acc2) (mk2 4 (r + 16) r) = some t17 := by
+    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]
+    rw [hr, idxGetI_of_prefix _ acc2 16 (by simp), show acc2.length = acc2.length + 0 from rfl,
+        idxGetI_of_prefix _ acc2 0 (by simp)]; rfl
+  have s18 : evalOxFun6I ([t17, t16, t15, t14, t13, t12, t11, t10, t9, t8, t7, t6, t5, t4, t3, t2,
+    t1, t0] ++ acc2) (mk2 3 (r + 5) (r + 17)) = some t18 := by
+    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]
+    rw [hr, idxGetI_of_prefix _ acc2 5 (by simp), idxGetI_of_prefix _ acc2 17 (by simp)]; rfl
+  exact fold_cons_eq s0 (fold_cons_eq s1 (fold_cons_eq s2 (fold_cons_eq s3 (fold_cons_eq s4
+    (fold_cons_eq s5 (fold_cons_eq s6 (fold_cons_eq s7 (fold_cons_eq s8 (fold_cons_eq s9
+    (fold_cons_eq s10 (fold_cons_eq s11 (fold_cons_eq s12 (fold_cons_eq s13 (fold_cons_eq s14
+    (fold_cons_eq s15 (fold_cons_eq s16 (fold_cons_eq s17 (fold_cons_eq s18 rfl))))))))))))))))))
+
 /-- Generic compositional fold of Euclidean Schläfli `derivAlgBody`: proves ONE theorem
 covering ALL THREE algebraic cores (`oxDerivAlg4`, `oxDerivAlg1`, `oxDerivAlg2`)! -/
 theorem Y4MonoAux.fold_derivAlgBody {ns : Bool} {acc : List ((Fin 6 → ℝ) → ℝ)}
@@ -1564,8 +1705,8 @@ theorem Y4MonoAux.fold_derivAlgBody {ns : Bool} {acc : List ((Fin 6 → ℝ) →
   let Ub : (Fin 6 → ℝ) → ℝ := fun x => upsX (x j * x j) (x b1 * x b1) (x b2 * x b2)
   let gR : ℝ := if cfg.gHalf then (1 : ℝ) / 2 else 1
   have hcVol : (qrVal (if cfg.gHalf then (⟨1, 23⟩ : OxI.QR) else ⟨1, 11⟩) : ℝ) = gR / 12 := by
-    cases hg : cfg.gHalf <;> (dsimp only [gR]; simp only [hg, Bool.false_eq_true, ite_false,
-      ite_true]; norm_num [qrVal])
+    cases hg : cfg.gHalf <;>
+      (dsimp only [gR]; simp only [hg, Bool.false_eq_true, ite_false, ite_true]; norm_num [qrVal])
   let t0 : (Fin 6 → ℝ) → ℝ := fun x => (Ua x)⁻¹
   let t1 : (Fin 6 → ℝ) → ℝ := fun x => (Ub x)⁻¹
   let t2 : (Fin 6 → ℝ) → ℝ := fun x => fCOpp x * x j
@@ -1603,72 +1744,8 @@ theorem Y4MonoAux.fold_derivAlgBody {ns : Bool} {acc : List ((Fin 6 → ℝ) →
   let t34 : (Fin 6 → ℝ) → ℝ := fun x => x j * fDxJ x
   let t35 : (Fin 6 → ℝ) → ℝ := fun x => t34 x * t33 x
   let t36 : (Fin 6 → ℝ) → ℝ := fun x => t35 x + t32 x
-  have s0 : evalOxFun6I acc2 (mk2 5 (acc.length + 9) 0) = some t0 := by
-    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]; rw [hgetUa]; rfl
-  have s1 : evalOxFun6I ([t0] ++ acc2) (mk2 5 (acc.length + 19) 0) = some t1 := by
-    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]
-    rw [idxGetI_append [t0] acc2 (acc.length + 19) (by omega), hgetUb]; rfl
-  have s2 : evalOxFun6I ([t1, t0] ++ acc2) (mk2 4 cOpp j.val) = some t2 := by
-    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]; rw [get_acc _ cOpp fCOpp hCOpp, get_y _
-      j]; rfl
-  have s3 : evalOxFun6I ([t2, t1, t0] ++ acc2) (mk2 4 cJ opp.val) = some t3 := by
-    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]; rw [get_acc _ cJ fCJ hCJ, get_y _ opp];
-      rfl
-  have s4 : evalOxFun6I ([t3, t2, t1, t0] ++ acc2) (mk2 3 (r + 2) (r + 3)) = some t4 := by
-    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]
-    rw [hr, idxGetI_of_prefix _ acc2 2 (by simp), idxGetI_of_prefix _ acc2 3 (by simp)]; rfl
-  have s5 : evalOxFun6I ([t4, t3, t2, t1, t0] ++ acc2) (mk2 4 (r + 4) opp.val) = some t5 := by
-    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]
-    rw [hr, idxGetI_of_prefix _ acc2 4 (by simp), get_y _ opp]; rfl
-  have s6 : evalOxFun6I ([t5, t4, t3, t2, t1, t0] ++ acc2) (mk2 4 cA1 j.val) = some t6 := by
-    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]; rw [get_acc _ cA1 fCA1 hCA1, get_y _ j];
-      rfl
-  have s7 : evalOxFun6I ([t6, t5, t4, t3, t2, t1, t0] ++ acc2) (mk2 4 cJ a1.val) = some t7 := by
-    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]; rw [get_acc _ cJ fCJ hCJ, get_y _ a1]; rfl
-  have s8 : evalOxFun6I ([t7, t6, t5, t4, t3, t2, t1, t0] ++ acc2) (mk2 3 (r + 6) (r + 7)) = some t8
-    := by
-    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]
-    rw [hr, idxGetI_of_prefix _ acc2 6 (by simp), idxGetI_of_prefix _ acc2 7 (by simp)]; rfl
-  have s9 : evalOxFun6I ([t8, t7, t6, t5, t4, t3, t2, t1, t0] ++ acc2) (mk2 4 (r + 8) a1.val) = some
-    t9 := by
-    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]
-    rw [hr, idxGetI_of_prefix _ acc2 8 (by simp), get_y _ a1]; rfl
-  have s10 : evalOxFun6I ([t9, t8, t7, t6, t5, t4, t3, t2, t1, t0] ++ acc2) (mk2 4 (r + 9) da1) =
-    some t10 := by
-    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]
-    rw [hr, idxGetI_of_prefix _ acc2 9 (by simp), get_acc _ da1 fDa1 hDa1]; rfl
-  have s11 : evalOxFun6I ([t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0] ++ acc2) (mk2 4 cA2 j.val) =
-    some t11 := by
-    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]; rw [get_acc _ cA2 fCA2 hCA2, get_y _ j];
-      rfl
-  have s12 : evalOxFun6I ([t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0] ++ acc2) (mk2 4 cJ
-    a2.val) = some t12 := by
-    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]; rw [get_acc _ cJ fCJ hCJ, get_y _ a2]; rfl
-  have s13 : evalOxFun6I ([t12, t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0] ++ acc2) (mk2 3 (r
-    + 11) (r + 12)) = some t13 := by
-    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]
-    rw [hr, idxGetI_of_prefix _ acc2 11 (by simp), idxGetI_of_prefix _ acc2 12 (by simp)]; rfl
-  have s14 : evalOxFun6I ([t13, t12, t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0] ++ acc2) (mk2
-    4 (r + 13) a2.val) = some t14 := by
-    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]
-    rw [hr, idxGetI_of_prefix _ acc2 13 (by simp), get_y _ a2]; rfl
-  have s15 : evalOxFun6I ([t14, t13, t12, t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0] ++ acc2)
-    (mk2 4 (r + 14) da2) = some t15 := by
-    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]
-    rw [hr, idxGetI_of_prefix _ acc2 14 (by simp), get_acc _ da2 fDa2 hDa2]; rfl
-  have s16 : evalOxFun6I ([t15, t14, t13, t12, t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0] ++
-    acc2) (mk2 2 (r + 10) (r + 15)) = some t16 := by
-    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]
-    rw [hr, idxGetI_of_prefix _ acc2 10 (by simp), idxGetI_of_prefix _ acc2 15 (by simp)]; rfl
-  have s17 : evalOxFun6I ([t16, t15, t14, t13, t12, t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1,
-    t0] ++ acc2) (mk2 4 (r + 16) r) = some t17 := by
-    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]
-    rw [hr, idxGetI_of_prefix _ acc2 16 (by simp), show acc2.length = acc2.length + 0 from rfl,
-        idxGetI_of_prefix _ acc2 0 (by simp)]; rfl
-  have s18 : evalOxFun6I ([t17, t16, t15, t14, t13, t12, t11, t10, t9, t8, t7, t6, t5, t4, t3, t2,
-    t1, t0] ++ acc2) (mk2 3 (r + 5) (r + 17)) = some t18 := by
-    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]
-    rw [hr, idxGetI_of_prefix _ acc2 5 (by simp), idxGetI_of_prefix _ acc2 17 (by simp)]; rfl
+  have hInitial := fold_derivAlgInitial acc acc2 j opp a1 a2 b1 b2 cOpp cJ cA1 cA2 da1 da2
+    fCOpp fCJ fCA1 fCA2 fDa1 fDa2 hr hgetUa hgetUb get_acc get_y hCOpp hCJ hCA1 hCA2 hDa1 hDa2
   have s19 : evalOxFun6I ([t18, t17, t16, t15, t14, t13, t12, t11, t10, t9, t8, t7, t6, t5, t4, t3,
     t2, t1, t0] ++ acc2) (mk2 4 cB1 j.val) = some t19 := by
     dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]; rw [get_acc _ cB1 fCB1 hCB1, get_y _ j];
@@ -1774,14 +1851,11 @@ theorem Y4MonoAux.fold_derivAlgBody {ns : Bool} {acc : List ((Fin 6 → ℝ) →
         mk2 4 (r+31) 14, mkc (if cfg.gHalf then ⟨1, 23⟩ else ⟨1, 11⟩),
         mk2 4 j.val dxJ, mk2 4 (r+34) (r+33), mk2 2 (r+35) (r+32)] acc2 =
         some (t36 :: tailList ++ acc2) :=
-      fold_cons_eq s0 (fold_cons_eq s1 (fold_cons_eq s2 (fold_cons_eq s3 (fold_cons_eq s4
-      (fold_cons_eq s5 (fold_cons_eq s6 (fold_cons_eq s7 (fold_cons_eq s8 (fold_cons_eq s9
-      (fold_cons_eq s10 (fold_cons_eq s11 (fold_cons_eq s12 (fold_cons_eq s13 (fold_cons_eq s14
-      (fold_cons_eq s15 (fold_cons_eq s16 (fold_cons_eq s17 (fold_cons_eq s18 (fold_cons_eq s19
-      (fold_cons_eq s20 (fold_cons_eq s21 (fold_cons_eq s22 (fold_cons_eq s23 (fold_cons_eq s24
-      (fold_cons_eq s25 (fold_cons_eq s26 (fold_cons_eq s27 (fold_cons_eq s28 (fold_cons_eq s29
-      (fold_cons_eq s30 (fold_cons_eq s31 (fold_cons_eq s32 (fold_cons_eq s33 (fold_cons_eq s34
-      (fold_cons_eq s35 (fold_cons_eq s36 rfl))))))))))))))))))))))))))))))))))))
+      fold_append_chain hInitial (fold_cons_eq s19 (fold_cons_eq s20 (fold_cons_eq s21
+        (fold_cons_eq s22 (fold_cons_eq s23
+        (fold_cons_eq s24 (fold_cons_eq s25 (fold_cons_eq s26 (fold_cons_eq s27 (fold_cons_eq s28
+        (fold_cons_eq s29 (fold_cons_eq s30 (fold_cons_eq s31 (fold_cons_eq s32 (fold_cons_eq s33
+        (fold_cons_eq s34 (fold_cons_eq s35 (fold_cons_eq s36 rfl))))))))))))))))))
     have hc := fold_append_chain h12 ht
     simpa only [List.append_assoc, List.cons_append, acc2, r] using hc
   refine ⟨tailList ++ mUb ++ mUa, ?_, by simp [tailList, hlUa, hlUb]⟩

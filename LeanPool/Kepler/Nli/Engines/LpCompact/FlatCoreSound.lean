@@ -200,7 +200,9 @@ private theorem f56_foldl_int_add_eq_sum {n : Nat} (f : Fin n → Int) :
       l.foldl (fun acc i => acc + f i) init = init + (l.map f).sum := by
     intro l; induction l with
     | nil => intro init; simp
-    | cons a rest ih => intro init; simp only [List.foldl_cons, List.map_cons, List.sum_cons, ih];
+    | cons a rest ih =>
+      intro init
+      simp only [List.foldl_cons, List.map_cons, List.sum_cons, ih]
       omega
   rw [hgen, zero_add, Fin.sum_univ_def]
 
@@ -334,8 +336,12 @@ theorem pCheckQuadCert56_pos {b : CBox6} {root : FlatJet6} {ff : (Fin 6 → ℝ)
       (δ i) ^ 2 else 0) =
         (∑ i : Fin 6, if box.getA i then ((root.getE i i).lo : ℝ) / (pS56 : ℝ) * (δ i) ^ 2 else 0) -
         (∑ i : Fin 6, if box.getA i then offR i * (δ i) ^ 2 else 0) := by
-      rw [← Finset.sum_sub_distrib]; refine Finset.sum_congr rfl fun i _ => by cases box.getA i <;>
-        simp; ring
+      rw [← Finset.sum_sub_distrib]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      cases box.getA i
+      · simp
+      · simp
+        ring
     have hoff_eq : ∑ i : Fin 6, (if box.getA i then offR i * (δ i) ^ 2 else 0) =
         ∑ i : Fin 6, (if box.getA i then
           (∑ j : Fin 6, if j = i then (0 : ℝ) else if box.getA j then R i j * ((box.getW j : ℝ) /
@@ -424,8 +430,8 @@ theorem pCheckQuadCert56_pos {b : CBox6} {root : FlatJet6} {ff : (Fin 6 → ℝ)
             -((Gi : ℝ) / (pS56 : ℝ)) * u + (1 / 2 : ℝ) * ((diI : ℝ) / (pS56 : ℝ)) * u ^ 2 := by
           by_cases hdp : (0 : Int) < diI
           · have hnot : ¬ (Gi * pS56 ≤ diI * box.getW i) := fun hle => hbr (by simp [hdp, hle])
-            have hgtR : (diI : ℝ) * (box.getW i : ℝ) < (Gi : ℝ) * (pS56 : ℝ) := by exact_mod_cast
-              lt_of_not_ge hnot
+            have hgtR : (diI : ℝ) * (box.getW i : ℝ) < (Gi : ℝ) * (pS56 : ℝ) := by
+              exact_mod_cast lt_of_not_ge hnot
             have hdw : ((diI : ℝ) / (pS56 : ℝ)) * wR < (Gi : ℝ) / (pS56 : ℝ) := by
               simp only [wR]; rw [div_mul_div_comm, div_lt_div_iff₀ (mul_pos hpS hpS) hpS];
                 nlinarith
@@ -471,10 +477,10 @@ private theorem f56_abs_mid_bound {lo hi m : Int} {v : ℝ}
     (hlo : (lo : ℝ) / (pS56 : ℝ) ≤ v) (hhi : v ≤ (hi : ℝ) / (pS56 : ℝ)) :
     |v - (m : ℝ) / (pS56 : ℝ)| ≤ ((max (m - lo) (hi - m) : Int) : ℝ) / (pS56 : ℝ) := by
   have hpS := f56_pS_pos_R
-  have h1 : ((m - lo : Int) : ℝ) ≤ ((max (m - lo) (hi - m) : Int) : ℝ) := by exact_mod_cast
-    le_max_left _ _
-  have h2 : ((hi - m : Int) : ℝ) ≤ ((max (m - lo) (hi - m) : Int) : ℝ) := by exact_mod_cast
-    le_max_right _ _
+  have h1 : ((m - lo : Int) : ℝ) ≤ ((max (m - lo) (hi - m) : Int) : ℝ) := by
+    exact_mod_cast le_max_left _ _
+  have h2 : ((hi - m : Int) : ℝ) ≤ ((max (m - lo) (hi - m) : Int) : ℝ) := by
+    exact_mod_cast le_max_right _ _
   rw [Int.cast_sub] at h1 h2
   have hd1 := div_le_div_of_nonneg_right h1 (le_of_lt hpS)
   have hd2 := div_le_div_of_nonneg_right h2 (le_of_lt hpS)
@@ -595,6 +601,167 @@ private theorem f56_chol_stepA (box : FlatBox56) (root : FlatJet6)
         δ i * (g i - ∑ k : Fin 6, cholLR56 box L i k * cholYR56 box y k) := by ring
     linarith
 
+private def flatCholEntryResidual (box : FlatBox56) (root : FlatJet6)
+    (L : Fin 6 → Fin 6 → Int) (D : Fin 6 → Int) (i j : Fin 6) : Int :=
+  let kmax := min i.val j.val
+  let sLo := (List.finRange 6).foldl (fun a k =>
+    if k.val ≤ kmax && box.getA k then a + pFloorDiv (L i k * L j k * D k) pS56 else a) 0
+  let sHi := (List.finRange 6).foldl (fun a k =>
+    if k.val ≤ kmax && box.getA k then a + fCeilDiv (L i k * L j k * D k) pS56 else a) 0
+  let aij := cholHMid_56 root i j
+  max 0 (max (aij - sLo) (sHi - aij))
+
+private noncomputable def flatCholEntryRadius (box : FlatBox56) (root : FlatJet6)
+    (L : Fin 6 → Fin 6 → Int) (D : Fin 6 → Int) (i j : Fin 6) : ℝ :=
+  (cholHRad_56 root i j : ℝ) / (pS56 : ℝ) +
+    (flatCholEntryResidual box root L D i j : ℝ) / (pS56 : ℝ)
+
+private theorem f56_chol_coordLower (box : FlatBox56) (root : FlatJet6)
+    (lam1024 : Fin 6 → Nat) (L : Fin 6 → Fin 6 → Int) (D : Fin 6 → Int)
+    (δ : Fin 6 → ℝ) (H : Fin 6 → Fin 6 → ℝ)
+    (hactW : ∀ i, box.getA i = true → 0 < box.getW i)
+    (hδ_bd : ∀ i, |δ i| ≤ (box.getW i : ℝ) / (pS56 : ℝ))
+    (hδ0 : ∀ i, box.getA i = false → δ i = 0)
+    (hH_mem : ∀ i j, box.getA i = true → box.getA j = true →
+      fqiMem (root.getE i j) (H i j)) :
+    let R_tot := flatCholEntryRadius box root L D
+    ∀ i : Fin 6,
+      -((cholCostShCoord56 box root lam1024 L D i : ℝ) / (pS56 : ℝ)) ≤
+        (1 / 2 : ℝ) * ((H i i - cholMR56 box L D i i) * (δ i) ^ 2 -
+          (if box.getA i then
+            (∑ j : Fin 6, if j = i then (0 : ℝ) else if box.getA j then R_tot i j * ((box.getW j :
+              ℝ) / (box.getW i : ℝ)) else 0)
+            * (δ i) ^ 2 else 0)) := by
+  intro R_tot
+  let rM := flatCholEntryResidual box root L D
+  have hpS := f56_pS_pos_R
+  intro i; unfold cholCostShCoord56
+  cases hi : box.getA i
+  · simp [hδ0 i hi]
+  · simp only [Bool.not_true, Bool.false_eq_true, ↓reduceIte]
+    have hwi_pos_I := hactW i hi
+    have heii_lo : ((root.getE i i).lo : ℝ) / (pS56 : ℝ) ≤ H i i := (hH_mem i i hi hi).1
+    set pi : Fin 6 → Bool := fun k => decide (k.val ≤ i.val) && box.getA k
+    set mHiDiag := (List.finRange 6).foldl (fun acc k => if pi k then acc + fCeilDiv (L i k * L i
+      k * D k) pS56 else acc) 0
+    have hMii_hi : cholMR56 box L D i i ≤ (mHiDiag : ℝ) / (pS56 : ℝ) := by
+      dsimp only [mHiDiag, cholMR56]; rw [f56_foldl_int_ite, Int.cast_sum, Finset.sum_div]
+      refine Finset.sum_le_sum fun k _ => ?_
+      cases hpk : pi k
+      · have hpk' : (decide (k.val ≤ i.val) && box.getA k) = false := hpk
+        simp only [cholLR56, hpk', Bool.false_eq_true, ↓reduceIte, zero_mul, Int.cast_zero,
+          zero_div, le_refl]
+      · have hpk' : (decide (k.val ≤ i.val) && box.getA k) = true := hpk
+        have hactk : box.getA k = true := by simp only [Bool.and_eq_true] at hpk'; exact hpk'.2
+        unfold cholLR56 cholDR56
+        rw [hpk', hactk]
+        simp only [↓reduceIte]
+        have hc := f56_div_le_fCeilDiv (L i k * L i k * D k) pS56 f56_pS_pos_I; push_cast at hc
+        have hd := div_le_div_of_nonneg_right hc (le_of_lt hpS)
+        have hrw : ((L i k : ℝ) * (L i k : ℝ) * (D k : ℝ) / (pS56 : ℝ)) / (pS56 : ℝ) =
+            ((L i k : ℝ) / (cholSL56 : ℝ)) * ((L i k : ℝ) / (cholSL56 : ℝ)) * ((D k : ℝ) / (pS56 :
+              ℝ)) := by
+          rw [← f56_cholSL_sq]; ring
+        linarith
+    set mOff := (List.finRange 6).foldl (fun acc j =>
+      if j == i || !box.getA j then acc else acc + fCeilDiv (rM i j * box.getW j) (box.getW i)) 0
+    have hoff_rad_eq : cholOffRad_56 box root i = ∑ j : Fin 6,
+        if j = i then (0 : Int) else if box.getA j then fCeilDiv (cholHRad_56 root i j * box.getW
+          j) (box.getW i) else 0 := by
+      rw [← f56_foldl_int_add_eq_sum]; unfold cholOffRad_56; congr 1; funext a j
+      by_cases hji : j = i
+      · simp [hji]
+      · cases hj : box.getA j <;> simp [hji]
+    have hmOff_eq : mOff = ∑ j : Fin 6,
+        if j = i then (0 : Int) else if box.getA j then fCeilDiv (rM i j * box.getW j) (box.getW
+          i) else 0 := by
+      rw [← f56_foldl_int_add_eq_sum]; dsimp only [mOff]; congr 1; funext a j
+      by_cases hji : j = i
+      · simp [hji]
+      · cases hj : box.getA j <;> simp [hji]
+    have hR_sum_le : (∑ j : Fin 6, if j = i then (0 : ℝ) else if box.getA j then R_tot i j *
+      ((box.getW j : ℝ) / (box.getW i : ℝ)) else 0) ≤
+        ((cholOffRad_56 box root i : ℝ) + (mOff : ℝ)) / (pS56 : ℝ) := by
+      rw [add_div, hoff_rad_eq, hmOff_eq, Int.cast_sum, Int.cast_sum, Finset.sum_div,
+        Finset.sum_div, ← Finset.sum_add_distrib]
+      refine Finset.sum_le_sum fun j _ => ?_
+      by_cases hji : j = i
+      · simp [hji]
+      · cases hj : box.getA j
+        · simp [hji]
+        · simp only [hji, ↓reduceIte, R_tot, flatCholEntryRadius]
+          have hc1 := f56_div_le_fCeilDiv (cholHRad_56 root i j * box.getW j) (box.getW i)
+            hwi_pos_I
+          have hc2 := f56_div_le_fCeilDiv (rM i j * box.getW j) (box.getW i) hwi_pos_I
+          push_cast at hc1 hc2
+          have hd1 := div_le_div_of_nonneg_right hc1 (le_of_lt hpS)
+          have hd2 := div_le_div_of_nonneg_right hc2 (le_of_lt hpS)
+          have hrw1 : ((cholHRad_56 root i j : ℝ) * (box.getW j : ℝ) / (box.getW i : ℝ)) / (pS56 :
+            ℝ) =
+              ((cholHRad_56 root i j : ℝ) / (pS56 : ℝ)) * ((box.getW j : ℝ) / (box.getW i : ℝ)) :=
+                by ring
+          have hrw2 : ((rM i j : ℝ) * (box.getW j : ℝ) / (box.getW i : ℝ)) / (pS56 : ℝ) =
+              ((rM i j : ℝ) / (pS56 : ℝ)) * ((box.getW j : ℝ) / (box.getW i : ℝ)) := by ring
+          linarith
+    set defI := cholDeficitCoord56 box root lam1024 L D i
+    have hdeq : defI = max 0 (mHiDiag + mOff - cholA_56 box root lam1024 i i) := by
+      dsimp only [defI, cholDeficitCoord56]; simp only [hi, Bool.not_true, Bool.false_eq_true,
+        ↓reduceIte]; rfl
+    have hdef_ge : (mHiDiag : ℝ) + (mOff : ℝ) - (cholA_56 box root lam1024 i i : ℝ) ≤ (defI : ℝ)
+      := by
+      rw [hdeq]; exact_mod_cast le_max_right (0 : Int) _
+    have hdef_nn : (0 : ℝ) ≤ (defI : ℝ) := by rw [hdeq]; exact_mod_cast le_max_left (0 : Int) _
+    have hAii : cholA_56 box root lam1024 i i = (root.getE i i).lo - cholOffRad_56 box root i +
+      (lam1024 i : Int) * cholLamScale56 := by
+      unfold cholA_56; simp [hi]
+    have hAiiR : (cholA_56 box root lam1024 i i : ℝ) =
+        ((root.getE i i).lo : ℝ) - (cholOffRad_56 box root i : ℝ) + (lam1024 i : ℝ) *
+          (cholLamScale56 : ℝ) := by
+      rw [hAii]; push_cast; ring
+    have hcoeff_ge : -((((lam1024 i : Int) * cholLamScale56 + defI : Int) : ℝ) / (pS56 : ℝ)) ≤
+        (H i i - cholMR56 box L D i i) -
+        (∑ j : Fin 6, if j = i then (0 : ℝ) else if box.getA j then R_tot i j * ((box.getW j : ℝ)
+          / (box.getW i : ℝ)) else 0) := by
+      have hlin_num : ((mHiDiag : ℝ) + (mOff : ℝ) + (cholOffRad_56 box root i : ℝ) - ((root.getE i
+        i).lo : ℝ)) ≤
+          (((lam1024 i : Int) * cholLamScale56 + defI : Int) : ℝ) := by push_cast; linarith
+      have hd := div_le_div_of_nonneg_right hlin_num (le_of_lt hpS)
+      have hsp : ((mHiDiag : ℝ) + (mOff : ℝ) + (cholOffRad_56 box root i : ℝ) - ((root.getE i
+        i).lo : ℝ)) / (pS56 : ℝ) =
+          (mHiDiag : ℝ) / (pS56 : ℝ) + ((cholOffRad_56 box root i : ℝ) + (mOff : ℝ)) / (pS56 : ℝ)
+            - ((root.getE i i).lo : ℝ) / (pS56 : ℝ) := by ring
+      linarith
+    have hlam_nn : (0 : ℝ) ≤ (((lam1024 i : Int) * cholLamScale56 + defI : Int) : ℝ) := by
+      push_cast
+      have h1 : (0 : ℝ) ≤ (lam1024 i : ℝ) := Nat.cast_nonneg _
+      have h2 : (0 : ℝ) ≤ (cholLamScale56 : ℝ) := by norm_num [cholLamScale56]
+      nlinarith
+    have hδ2_le : (δ i) ^ 2 ≤ ((box.getW i : ℝ) / (pS56 : ℝ)) ^ 2 := by
+      have hb := hδ_bd i
+      have h1 : |δ i| ^ 2 ≤ ((box.getW i : ℝ) / (pS56 : ℝ)) ^ 2 := by nlinarith [abs_nonneg (δ i)]
+      rwa [sq_abs] at h1
+    have hc := f56_div_le_fCeilDiv (((lam1024 i : Int) * cholLamScale56 + defI) * box.getW i *
+      box.getW i) cholTwoPS2_56 f56_cholTwoPS2_pos_I
+    push_cast at hc; rw [f56_cholTwoPS2_R] at hc
+    have hd := div_le_div_of_nonneg_right hc (le_of_lt hpS)
+    have hrw : (1 / 2 : ℝ) * ((((lam1024 i : Int) * cholLamScale56 + defI : Int) : ℝ) / (pS56 :
+      ℝ)) * ((box.getW i : ℝ) / (pS56 : ℝ)) ^ 2 =
+        ((((lam1024 i : ℝ) * (cholLamScale56 : ℝ) + (defI : ℝ)) * (box.getW i : ℝ) * (box.getW i :
+          ℝ)) / (2 * (pS56 : ℝ) * (pS56 : ℝ))) / (pS56 : ℝ) := by
+      push_cast; ring
+    have hmul1 : -((1 / 2 : ℝ) * ((((lam1024 i : Int) * cholLamScale56 + defI : Int) : ℝ) / (pS56
+      : ℝ)) * (δ i) ^ 2) ≤
+        (1 / 2 : ℝ) * ((H i i - cholMR56 box L D i i) * (δ i) ^ 2 -
+          (∑ j : Fin 6, if j = i then (0 : ℝ) else if box.getA j then R_tot i j * ((box.getW j :
+            ℝ) / (box.getW i : ℝ)) else 0) * (δ i) ^ 2) := by
+      nlinarith [sq_nonneg (δ i)]
+    have hmul2 : (1 / 2 : ℝ) * ((((lam1024 i : Int) * cholLamScale56 + defI : Int) : ℝ) / (pS56 :
+      ℝ)) * (δ i) ^ 2 ≤
+        (1 / 2 : ℝ) * ((((lam1024 i : Int) * cholLamScale56 + defI : Int) : ℝ) / (pS56 : ℝ)) *
+          ((box.getW i : ℝ) / (pS56 : ℝ)) ^ 2 := by
+      have := div_nonneg hlam_nn (le_of_lt hpS); nlinarith
+    linarith
+
 private theorem f56_chol_stepB (box : FlatBox56) (root : FlatJet6)
     (lam1024 : Fin 6 → Nat) (L : Fin 6 → Fin 6 → Int) (D : Fin 6 → Int)
     (δ : Fin 6 → ℝ) (H : Fin 6 → Fin 6 → ℝ)
@@ -623,16 +790,9 @@ private theorem f56_chol_stepB (box : FlatBox56) (root : FlatJet6)
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [← Finset.sum_sub_distrib]; refine Finset.sum_congr rfl fun j _ => by ring
   rw [hdiff_dbl, hsplit]
-  set rM : Fin 6 → Fin 6 → Int := fun i j =>
-    let kmax := min i.val j.val
-    let sLo := (List.finRange 6).foldl (fun a k =>
-      if k.val ≤ kmax && box.getA k then a + pFloorDiv (L i k * L j k * D k) pS56 else a) 0
-    let sHi := (List.finRange 6).foldl (fun a k =>
-      if k.val ≤ kmax && box.getA k then a + fCeilDiv (L i k * L j k * D k) pS56 else a) 0
-    let aij := cholHMid_56 root i j
-    max 0 (max (aij - sLo) (sHi - aij))
+  set rM := flatCholEntryResidual box root L D
   have hrM_sym : ∀ i j : Fin 6, rM j i = rM i j := by
-    intro i j; dsimp only [rM]
+    intro i j; dsimp only [rM, flatCholEntryResidual]
     have hmin : min j.val i.val = min i.val j.val := Nat.min_comm _ _
     have hm1 : (List.finRange 6).foldl (fun a k =>
         if k.val ≤ min j.val i.val && box.getA k then a + pFloorDiv (L j k * L i k * D k) pS56 else
@@ -651,12 +811,13 @@ private theorem f56_chol_stepB (box : FlatBox56) (root : FlatJet6)
     have hmid : cholHMid_56 root j i = cholHMid_56 root i j := by unfold cholHMid_56; rw
       [flatJet_getE_comm]
     rw [hm1, hm2, hmid]
-  set R_tot : Fin 6 → Fin 6 → ℝ := fun i j =>
-    (cholHRad_56 root i j : ℝ) / (pS56 : ℝ) + (rM i j : ℝ) / (pS56 : ℝ)
+  set R_tot := flatCholEntryRadius box root L D
   have hR_sym : ∀ i j, R_tot j i = R_tot i j := fun i j => by
     have hrad : cholHRad_56 root j i = cholHRad_56 root i j := by unfold cholHRad_56; rw
       [flatJet_getE_comm]
-    simp only [R_tot, hrad, hrM_sym]
+    change (cholHRad_56 root j i : ℝ) / (pS56 : ℝ) + (rM j i : ℝ) / (pS56 : ℝ) =
+      (cholHRad_56 root i j : ℝ) / (pS56 : ℝ) + (rM i j : ℝ) / (pS56 : ℝ)
+    rw [hrad, hrM_sym]
   have hE_bd : ∀ i j, i ≠ j → box.getA i = true → box.getA j = true → |H i j - cholMR56 box L D i j|
     ≤ R_tot i j := by
     intro i j _ hi hj
@@ -727,149 +888,19 @@ private theorem f56_chol_stepB (box : FlatBox56) (root : FlatJet6)
               ℝ)) := by
           rw [← f56_cholSL_sq]; ring
         linarith
-    have hrM_bd := f56_abs_mid_bound0 (lo := sLo) (hi := sHi) (m := cholHMid_56 root i j) hM_lo
-      hM_hi
+    have hrM_bd :
+        |(cholHMid_56 root i j : ℝ) / (pS56 : ℝ) - cholMR56 box L D i j| ≤
+          (flatCholEntryResidual box root L D i j : ℝ) / (pS56 : ℝ) :=
+      f56_abs_mid_bound0 hM_lo hM_hi
     have htri := abs_add_le (H i j - (cholHMid_56 root i j : ℝ) / (pS56 : ℝ))
       ((cholHMid_56 root i j : ℝ) / (pS56 : ℝ) - cholMR56 box L D i j)
     have heq : (H i j - (cholHMid_56 root i j : ℝ) / (pS56 : ℝ)) +
         ((cholHMid_56 root i j : ℝ) / (pS56 : ℝ) - cholMR56 box L D i j) = H i j - cholMR56 box L D
           i j := by ring
-    rw [heq] at htri; dsimp only [R_tot]; linarith
+    rw [heq] at htri; dsimp only [R_tot, flatCholEntryRadius]; linarith
   have hoff := f56_offdiag_sym_lb box δ (fun i j => H i j - cholMR56 box L D i j) R_tot hactW hδ0
     hR_sym hE_bd
-  have hcoordSh : ∀ i : Fin 6,
-      -((cholCostShCoord56 box root lam1024 L D i : ℝ) / (pS56 : ℝ)) ≤
-        (1 / 2 : ℝ) * ((H i i - cholMR56 box L D i i) * (δ i) ^ 2 -
-          (if box.getA i then
-            (∑ j : Fin 6, if j = i then (0 : ℝ) else if box.getA j then R_tot i j * ((box.getW j :
-              ℝ) / (box.getW i : ℝ)) else 0)
-            * (δ i) ^ 2 else 0)) := by
-    intro i; unfold cholCostShCoord56
-    cases hi : box.getA i
-    · simp [hδ0 i hi]
-    · simp only [Bool.not_true, Bool.false_eq_true, ↓reduceIte]
-      have hwi_pos_I := hactW i hi
-      have heii_lo : ((root.getE i i).lo : ℝ) / (pS56 : ℝ) ≤ H i i := (hH_mem i i hi hi).1
-      set pi : Fin 6 → Bool := fun k => decide (k.val ≤ i.val) && box.getA k
-      set mHiDiag := (List.finRange 6).foldl (fun acc k => if pi k then acc + fCeilDiv (L i k * L i
-        k * D k) pS56 else acc) 0
-      have hMii_hi : cholMR56 box L D i i ≤ (mHiDiag : ℝ) / (pS56 : ℝ) := by
-        dsimp only [mHiDiag, cholMR56]; rw [f56_foldl_int_ite, Int.cast_sum, Finset.sum_div]
-        refine Finset.sum_le_sum fun k _ => ?_
-        cases hpk : pi k
-        · have hpk' : (decide (k.val ≤ i.val) && box.getA k) = false := hpk
-          simp only [cholLR56, hpk', Bool.false_eq_true, ↓reduceIte, zero_mul, Int.cast_zero,
-            zero_div, le_refl]
-        · have hpk' : (decide (k.val ≤ i.val) && box.getA k) = true := hpk
-          have hactk : box.getA k = true := by simp only [Bool.and_eq_true] at hpk'; exact hpk'.2
-          unfold cholLR56 cholDR56
-          rw [hpk', hactk]
-          simp only [↓reduceIte]
-          have hc := f56_div_le_fCeilDiv (L i k * L i k * D k) pS56 f56_pS_pos_I; push_cast at hc
-          have hd := div_le_div_of_nonneg_right hc (le_of_lt hpS)
-          have hrw : ((L i k : ℝ) * (L i k : ℝ) * (D k : ℝ) / (pS56 : ℝ)) / (pS56 : ℝ) =
-              ((L i k : ℝ) / (cholSL56 : ℝ)) * ((L i k : ℝ) / (cholSL56 : ℝ)) * ((D k : ℝ) / (pS56 :
-                ℝ)) := by
-            rw [← f56_cholSL_sq]; ring
-          linarith
-      set mOff := (List.finRange 6).foldl (fun acc j =>
-        if j == i || !box.getA j then acc else acc + fCeilDiv (rM i j * box.getW j) (box.getW i)) 0
-      have hoff_rad_eq : cholOffRad_56 box root i = ∑ j : Fin 6,
-          if j = i then (0 : Int) else if box.getA j then fCeilDiv (cholHRad_56 root i j * box.getW
-            j) (box.getW i) else 0 := by
-        rw [← f56_foldl_int_add_eq_sum]; unfold cholOffRad_56; congr 1; funext a j
-        by_cases hji : j = i
-        · simp [hji]
-        · cases hj : box.getA j <;> simp [hji]
-      have hmOff_eq : mOff = ∑ j : Fin 6,
-          if j = i then (0 : Int) else if box.getA j then fCeilDiv (rM i j * box.getW j) (box.getW
-            i) else 0 := by
-        rw [← f56_foldl_int_add_eq_sum]; dsimp only [mOff]; congr 1; funext a j
-        by_cases hji : j = i
-        · simp [hji]
-        · cases hj : box.getA j <;> simp [hji]
-      have hR_sum_le : (∑ j : Fin 6, if j = i then (0 : ℝ) else if box.getA j then R_tot i j *
-        ((box.getW j : ℝ) / (box.getW i : ℝ)) else 0) ≤
-          ((cholOffRad_56 box root i : ℝ) + (mOff : ℝ)) / (pS56 : ℝ) := by
-        rw [add_div, hoff_rad_eq, hmOff_eq, Int.cast_sum, Int.cast_sum, Finset.sum_div,
-          Finset.sum_div, ← Finset.sum_add_distrib]
-        refine Finset.sum_le_sum fun j _ => ?_
-        by_cases hji : j = i
-        · simp [hji]
-        · cases hj : box.getA j
-          · simp [hji]
-          · simp only [hji, ↓reduceIte, R_tot]
-            have hc1 := f56_div_le_fCeilDiv (cholHRad_56 root i j * box.getW j) (box.getW i)
-              hwi_pos_I
-            have hc2 := f56_div_le_fCeilDiv (rM i j * box.getW j) (box.getW i) hwi_pos_I
-            push_cast at hc1 hc2
-            have hd1 := div_le_div_of_nonneg_right hc1 (le_of_lt hpS)
-            have hd2 := div_le_div_of_nonneg_right hc2 (le_of_lt hpS)
-            have hrw1 : ((cholHRad_56 root i j : ℝ) * (box.getW j : ℝ) / (box.getW i : ℝ)) / (pS56 :
-              ℝ) =
-                ((cholHRad_56 root i j : ℝ) / (pS56 : ℝ)) * ((box.getW j : ℝ) / (box.getW i : ℝ)) :=
-                  by ring
-            have hrw2 : ((rM i j : ℝ) * (box.getW j : ℝ) / (box.getW i : ℝ)) / (pS56 : ℝ) =
-                ((rM i j : ℝ) / (pS56 : ℝ)) * ((box.getW j : ℝ) / (box.getW i : ℝ)) := by ring
-            linarith
-      set defI := cholDeficitCoord56 box root lam1024 L D i
-      have hdeq : defI = max 0 (mHiDiag + mOff - cholA_56 box root lam1024 i i) := by
-        dsimp only [defI, cholDeficitCoord56]; simp only [hi, Bool.not_true, Bool.false_eq_true,
-          ↓reduceIte]; rfl
-      have hdef_ge : (mHiDiag : ℝ) + (mOff : ℝ) - (cholA_56 box root lam1024 i i : ℝ) ≤ (defI : ℝ)
-        := by
-        rw [hdeq]; exact_mod_cast le_max_right (0 : Int) _
-      have hdef_nn : (0 : ℝ) ≤ (defI : ℝ) := by rw [hdeq]; exact_mod_cast le_max_left (0 : Int) _
-      have hAii : cholA_56 box root lam1024 i i = (root.getE i i).lo - cholOffRad_56 box root i +
-        (lam1024 i : Int) * cholLamScale56 := by
-        unfold cholA_56; simp [hi]
-      have hAiiR : (cholA_56 box root lam1024 i i : ℝ) =
-          ((root.getE i i).lo : ℝ) - (cholOffRad_56 box root i : ℝ) + (lam1024 i : ℝ) *
-            (cholLamScale56 : ℝ) := by
-        rw [hAii]; push_cast; ring
-      have hcoeff_ge : -((((lam1024 i : Int) * cholLamScale56 + defI : Int) : ℝ) / (pS56 : ℝ)) ≤
-          (H i i - cholMR56 box L D i i) -
-          (∑ j : Fin 6, if j = i then (0 : ℝ) else if box.getA j then R_tot i j * ((box.getW j : ℝ)
-            / (box.getW i : ℝ)) else 0) := by
-        have hlin_num : ((mHiDiag : ℝ) + (mOff : ℝ) + (cholOffRad_56 box root i : ℝ) - ((root.getE i
-          i).lo : ℝ)) ≤
-            (((lam1024 i : Int) * cholLamScale56 + defI : Int) : ℝ) := by push_cast; linarith
-        have hd := div_le_div_of_nonneg_right hlin_num (le_of_lt hpS)
-        have hsp : ((mHiDiag : ℝ) + (mOff : ℝ) + (cholOffRad_56 box root i : ℝ) - ((root.getE i
-          i).lo : ℝ)) / (pS56 : ℝ) =
-            (mHiDiag : ℝ) / (pS56 : ℝ) + ((cholOffRad_56 box root i : ℝ) + (mOff : ℝ)) / (pS56 : ℝ)
-              - ((root.getE i i).lo : ℝ) / (pS56 : ℝ) := by ring
-        linarith
-      have hlam_nn : (0 : ℝ) ≤ (((lam1024 i : Int) * cholLamScale56 + defI : Int) : ℝ) := by
-        push_cast
-        have h1 : (0 : ℝ) ≤ (lam1024 i : ℝ) := Nat.cast_nonneg _
-        have h2 : (0 : ℝ) ≤ (cholLamScale56 : ℝ) := by norm_num [cholLamScale56]
-        nlinarith
-      have hδ2_le : (δ i) ^ 2 ≤ ((box.getW i : ℝ) / (pS56 : ℝ)) ^ 2 := by
-        have hb := hδ_bd i
-        have h1 : |δ i| ^ 2 ≤ ((box.getW i : ℝ) / (pS56 : ℝ)) ^ 2 := by nlinarith [abs_nonneg (δ i)]
-        rwa [sq_abs] at h1
-      have hc := f56_div_le_fCeilDiv (((lam1024 i : Int) * cholLamScale56 + defI) * box.getW i *
-        box.getW i) cholTwoPS2_56 f56_cholTwoPS2_pos_I
-      push_cast at hc; rw [f56_cholTwoPS2_R] at hc
-      have hd := div_le_div_of_nonneg_right hc (le_of_lt hpS)
-      have hrw : (1 / 2 : ℝ) * ((((lam1024 i : Int) * cholLamScale56 + defI : Int) : ℝ) / (pS56 :
-        ℝ)) * ((box.getW i : ℝ) / (pS56 : ℝ)) ^ 2 =
-          ((((lam1024 i : ℝ) * (cholLamScale56 : ℝ) + (defI : ℝ)) * (box.getW i : ℝ) * (box.getW i :
-            ℝ)) / (2 * (pS56 : ℝ) * (pS56 : ℝ))) / (pS56 : ℝ) := by
-        push_cast; ring
-      have hmul1 : -((1 / 2 : ℝ) * ((((lam1024 i : Int) * cholLamScale56 + defI : Int) : ℝ) / (pS56
-        : ℝ)) * (δ i) ^ 2) ≤
-          (1 / 2 : ℝ) * ((H i i - cholMR56 box L D i i) * (δ i) ^ 2 -
-            (∑ j : Fin 6, if j = i then (0 : ℝ) else if box.getA j then R_tot i j * ((box.getW j :
-              ℝ) / (box.getW i : ℝ)) else 0) * (δ i) ^ 2) := by
-        nlinarith [sq_nonneg (δ i)]
-      have hmul2 : (1 / 2 : ℝ) * ((((lam1024 i : Int) * cholLamScale56 + defI : Int) : ℝ) / (pS56 :
-        ℝ)) * (δ i) ^ 2 ≤
-          (1 / 2 : ℝ) * ((((lam1024 i : Int) * cholLamScale56 + defI : Int) : ℝ) / (pS56 : ℝ)) *
-            ((box.getW i : ℝ) / (pS56 : ℝ)) ^ 2 := by
-        have := div_nonneg hlam_nn (le_of_lt hpS); nlinarith
-      linarith
+  have hcoordSh := f56_chol_coordLower box root lam1024 L D δ H hactW hδ_bd hδ0 hH_mem
   have hsumSh := Finset.sum_le_sum (s := Finset.univ) (fun i _ => hcoordSh i)
   rw [Finset.sum_neg_distrib, ← Finset.mul_sum, Finset.sum_sub_distrib] at hsumSh
   linarith
@@ -981,8 +1012,9 @@ theorem pCheckDualChol56_pos {b : CBox6} {root : FlatJet6} {ff : (Fin 6 → ℝ)
   unfold pCheckDualChol56 at hok
   cases hw : computeDualCholWitness56 (mkFlatBox56 b) root lam1024 with
   | none => rw [hw] at hok; cases hok
-  | some w => rw [hw] at hok; exact verifyDualCholWitness56_pos hv h lam1024 w.getL56 w.getD w.getY
-    hok
+  | some w =>
+    rw [hw] at hok
+    exact verifyDualCholWitness56_pos hv h lam1024 w.getL56 w.getD w.getY hok
 
 /-! ## 6. Soundness of `MonoPin` & `ConcaveSplit` Evaluators at `2^56` -/
 
@@ -1360,6 +1392,101 @@ private theorem f56_symPairs_update_hi {symPairs : List (Fin 6 × Fin 6)} {x : F
   · subst h2; simp only [Function.update_self]; linarith
   · rw [Function.update_of_ne h2]; exact hbase
 
+private theorem checkLpFlat56ConcaveSplit_sound
+    (mkDags : List (Nat → List OxI.QR → List (OxI.NNode 6)))
+    (Fs : List ((Fin 6 → ℝ) → ℝ))
+    (guard : Option LpGuard)
+    (root : CBox6)
+    (hlen : mkDags.length = Fs.length)
+    (hspec : ∀ (idx : Nat) (mk : Nat → List OxI.QR → List (OxI.NNode 6)) (F : (Fin 6 → ℝ) → ℝ),
+      mkDags[idx]? = some mk → Fs[idx]? = some F →
+      (∀ tags sqrts nd, nd ∈ mk tags sqrts → nd.op ≤ 7 ∨ nd.op = 11) ∧
+      (∀ tags sqrts, mk tags sqrts ≠ [] →
+        ∃ ff fs, FoldI evalLpFunI (mk tags sqrts) [] = some (ff :: fs) ∧
+          (∀ x, (tBox root).mem x → ff x = F x)))
+    {dim : Fin 6} {tags : ℕ} {sqrts : List OxI.QR} {loChild hiChild : LpTreeL2Plus}
+    (ihLo : ∀ (symPairs : List (Fin 6 × Fin 6)) (cur : CBox6),
+      (∀ x, (tBox cur).mem x → (tBox root).mem x) →
+      checkLpTreeFlat56 mkDags guard symPairs cur loChild = true →
+      ∀ x, (tBox cur).mem x → (∀ p ∈ symPairs, x p.1 ≤ x p.2) → guardActive guard x →
+        ∃ F ∈ Fs, 0 < F x)
+    (ihHi : ∀ (symPairs : List (Fin 6 × Fin 6)) (cur : CBox6),
+      (∀ x, (tBox cur).mem x → (tBox root).mem x) →
+      checkLpTreeFlat56 mkDags guard symPairs cur hiChild = true →
+      ∀ x, (tBox cur).mem x → (∀ p ∈ symPairs, x p.1 ≤ x p.2) → guardActive guard x →
+        ∃ F ∈ Fs, 0 < F x) :
+    ∀ (symPairs : List (Fin 6 × Fin 6)) (cur : CBox6),
+      (∀ x, (tBox cur).mem x → (tBox root).mem x) →
+      checkLpTreeFlat56 mkDags guard symPairs cur
+        (.concaveSplit dim tags sqrts loChild hiChild) = true →
+      ∀ x, (tBox cur).mem x → (∀ p ∈ symPairs, x p.1 ≤ x p.2) → guardActive guard x →
+        ∃ F ∈ Fs, 0 < F x := by
+  intro symPairs cur hsub hchk x hx hsym hact
+  unfold checkLpTreeFlat56 at hchk
+  cases mkDags with
+  | nil => cases hchk
+  | cons mk rest =>
+    cases rest with
+    | cons _ _ => cases hchk
+    | nil =>
+      dsimp only at hchk
+      split at hchk
+      · rename_i hstep
+        rw [Bool.and_eq_true] at hstep hchk
+        obtain ⟨hgsafe, hcstep⟩ := hstep
+        obtain ⟨hchkLo, hchkHi⟩ := hchk
+        cases Fs with
+        | nil => simp at hlen
+        | cons F restF =>
+          cases restF with
+          | cons _ _ => simp at hlen
+          | nil =>
+            obtain ⟨_, hev⟩ := hspec 0 mk F rfl rfl
+            unfold checkConcaveStepFlat56 at hcstep
+            cases hv : boxValidB cur.lo cur.hi with
+            | false => simp [hv] at hcstep
+            | true =>
+              simp only [hv, ↓reduceIte] at hcstep
+              cases hr : sEvalRoot56 false lpLit7S56 (mkSBox56 cur) (mk tags sqrts) with
+              | none => rw [hr] at hcstep; cases hcstep
+              | some r =>
+                rw [hr] at hcstep
+                have hne : mk tags sqrts ≠ [] := V2Sound.sEvalRoot56_ne_nil hr
+                obtain ⟨ff, fs, hfold, hff⟩ := hev tags sqrts hne
+                rw [foldI_evalLpFunI_eq_foldV2] at hfold
+                have hAE := V2Sound.sEvalRoot56_sound (V2Sound.mkSBox56_ok hv) lpLit7S56_sound
+                  hfold hr
+                have hmin := V2Sound.sCheckConcave56_sound hAE dim hcstep x hx
+                have hqr : V2Sound.qrToQ = qrToQ := funext fun q => by rw [qrToQ_def]; rfl
+                rw [hqr] at hmin
+                set xLo := Function.update x dim (qrToQ (cur.lo dim) : ℝ)
+                set xHi := Function.update x dim (qrToQ (cur.hi dim) : ℝ)
+                have hxLo : (tBox (boxPinFace cur dim false)).mem xLo := f56_boxPinFace_mem hx dim
+                  false
+                have hxHi : (tBox (boxPinFace cur dim true)).mem xHi := f56_boxPinFace_mem hx dim
+                  true
+                have hsubLo : ∀ y, (tBox (boxPinFace cur dim false)).mem y → (tBox root).mem y :=
+                  fun y hy => hsub y (f56_boxPinFace_sub hv dim false y hy)
+                have hsubHi : ∀ y, (tBox (boxPinFace cur dim true)).mem y → (tBox root).mem y :=
+                  fun y hy => hsub y (f56_boxPinFace_sub hv dim true y hy)
+                have hactLo : guardActive guard xLo := guardConcSafeB_sound guard cur dim false x
+                  hx hact hgsafe
+                have hactHi : guardActive guard xHi := guardConcSafeB_sound guard cur dim true x
+                  hx hact hgsafe
+                obtain ⟨FLo, hFLoMem, hFLoPos⟩ := ihLo (symPairs.filter (fun p => p.2 != dim))
+                  (boxPinFace cur dim false) hsubLo hchkLo xLo hxLo (f56_symPairs_update_lo hsym
+                    dim (hx dim).1) hactLo
+                obtain ⟨FHi, hFHiMem, hFHiPos⟩ := ihHi (symPairs.filter (fun p => p.1 != dim))
+                  (boxPinFace cur dim true) hsubHi hchkHi xHi hxHi (f56_symPairs_update_hi hsym
+                    dim (hx dim).2) hactHi
+                simp only [List.mem_singleton] at hFLoMem hFHiMem
+                subst hFLoMem; subst hFHiMem
+                have h1 := hff xLo (hsubLo xLo hxLo); have h2 := hff xHi (hsubHi xHi hxHi); have
+                  h3 := hff x (hsub x hx)
+                have hltmin : 0 < min (ff xLo) (ff xHi) := lt_min (by linarith) (by linarith)
+                exact ⟨FHi, List.mem_singleton.mpr rfl, by linarith⟩
+      · cases hchk
+
 /-- **Master Multi-DAG `Flat56` Cover Tree Soundness** (EXACT 1-word drop-in swap for
 `checkLpTreeL2Plus_sound`!). -/
 theorem checkLpTreeFlat56_sound
@@ -1520,71 +1647,7 @@ theorem checkLpTreeFlat56_sound
                   exact ⟨F', List.mem_singleton.mpr rfl, by linarith⟩
         · cases hchk
   | concaveSplit dim tags sqrts loChild hiChild ihLo ihHi =>
-    intro symPairs cur hsub hchk x hx hsym hact
-    unfold checkLpTreeFlat56 at hchk
-    cases mkDags with
-    | nil => cases hchk
-    | cons mk rest =>
-      cases rest with
-      | cons _ _ => cases hchk
-      | nil =>
-        dsimp only at hchk
-        split at hchk
-        · rename_i hstep
-          rw [Bool.and_eq_true] at hstep hchk
-          obtain ⟨hgsafe, hcstep⟩ := hstep
-          obtain ⟨hchkLo, hchkHi⟩ := hchk
-          cases Fs with
-          | nil => simp at hlen
-          | cons F restF =>
-            cases restF with
-            | cons _ _ => simp at hlen
-            | nil =>
-              obtain ⟨_, hev⟩ := hspec 0 mk F rfl rfl
-              unfold checkConcaveStepFlat56 at hcstep
-              cases hv : boxValidB cur.lo cur.hi with
-              | false => simp [hv] at hcstep
-              | true =>
-                simp only [hv, ↓reduceIte] at hcstep
-                cases hr : sEvalRoot56 false lpLit7S56 (mkSBox56 cur) (mk tags sqrts) with
-                | none => rw [hr] at hcstep; cases hcstep
-                | some r =>
-                  rw [hr] at hcstep
-                  have hne : mk tags sqrts ≠ [] := V2Sound.sEvalRoot56_ne_nil hr
-                  obtain ⟨ff, fs, hfold, hff⟩ := hev tags sqrts hne
-                  rw [foldI_evalLpFunI_eq_foldV2] at hfold
-                  have hAE := V2Sound.sEvalRoot56_sound (V2Sound.mkSBox56_ok hv) lpLit7S56_sound
-                    hfold hr
-                  have hmin := V2Sound.sCheckConcave56_sound hAE dim hcstep x hx
-                  rw [show V2Sound.qrToQ = qrToQ from funext fun q => by rw [qrToQ_def]; rfl] at
-                    hmin
-                  set xLo := Function.update x dim (qrToQ (cur.lo dim) : ℝ)
-                  set xHi := Function.update x dim (qrToQ (cur.hi dim) : ℝ)
-                  have hxLo : (tBox (boxPinFace cur dim false)).mem xLo := f56_boxPinFace_mem hx dim
-                    false
-                  have hxHi : (tBox (boxPinFace cur dim true)).mem xHi := f56_boxPinFace_mem hx dim
-                    true
-                  have hsubLo : ∀ y, (tBox (boxPinFace cur dim false)).mem y → (tBox root).mem y :=
-                    fun y hy => hsub y (f56_boxPinFace_sub hv dim false y hy)
-                  have hsubHi : ∀ y, (tBox (boxPinFace cur dim true)).mem y → (tBox root).mem y :=
-                    fun y hy => hsub y (f56_boxPinFace_sub hv dim true y hy)
-                  have hactLo : guardActive guard xLo := guardConcSafeB_sound guard cur dim false x
-                    hx hact hgsafe
-                  have hactHi : guardActive guard xHi := guardConcSafeB_sound guard cur dim true x
-                    hx hact hgsafe
-                  obtain ⟨FLo, hFLoMem, hFLoPos⟩ := ihLo (symPairs.filter (fun p => p.2 != dim))
-                    (boxPinFace cur dim false) hsubLo hchkLo xLo hxLo (f56_symPairs_update_lo hsym
-                      dim (hx dim).1) hactLo
-                  obtain ⟨FHi, hFHiMem, hFHiPos⟩ := ihHi (symPairs.filter (fun p => p.1 != dim))
-                    (boxPinFace cur dim true) hsubHi hchkHi xHi hxHi (f56_symPairs_update_hi hsym
-                      dim (hx dim).2) hactHi
-                  simp only [List.mem_singleton] at hFLoMem hFHiMem
-                  subst hFLoMem; subst hFHiMem
-                  have h1 := hff xLo (hsubLo xLo hxLo); have h2 := hff xHi (hsubHi xHi hxHi); have
-                    h3 := hff x (hsub x hx)
-                  have hltmin : 0 < min (ff xLo) (ff xHi) := lt_min (by linarith) (by linarith)
-                  exact ⟨FHi, List.mem_singleton.mpr rfl, by linarith⟩
-        · cases hchk
+    exact checkLpFlat56ConcaveSplit_sound mkDags Fs guard root hlen hspec ihLo ihHi
   | symPrune a b =>
     intro symPairs cur _ hchk x hx hsym _
     unfold checkLpTreeFlat56 at hchk
@@ -1633,7 +1696,11 @@ theorem checkLpTreeFlat56_single_sound
           (∀ y, (tBox root).mem y → ff y = G y)) := by
     intro idx mk G h1 h2
     cases idx with
-    | zero => simp at h1 h2; subst h1; subst h2; exact ⟨hvocab, heval⟩
+    | zero =>
+      simp only [List.getElem?_cons_zero, Option.some.injEq] at h1 h2
+      subst h1
+      subst h2
+      exact ⟨hvocab, heval⟩
     | succ k => simp at h1
   obtain ⟨G, hGmem, hGpos⟩ :=
     checkLpTreeFlat56_sound [mkNodes] [F] guard root rfl hspec tree symPairs root (fun _ h => h)

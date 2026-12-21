@@ -79,7 +79,7 @@ and `Kepler.the_kepler_conjecture_e2e` satisfy True Standard Three:
 `[propext, Classical.choice, Quot.sound]` (zero `sorryAx`, zero `native_decide`).
 -/
 
-open Classical Metric Set
+open Metric Set
 open Kepler.Geom Kepler.Text Kepler.Text.Fan Kepler.Graphs
 
 namespace Kepler.Assembly

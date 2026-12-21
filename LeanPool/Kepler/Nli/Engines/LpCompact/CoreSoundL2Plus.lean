@@ -333,6 +333,170 @@ private theorem l2_chol_stepA (wp : Fin 6 → OxI.PInt) (root : OxI.PJet 6)
         δ i * (g i - ∑ k : Fin 6, cholLR wp L i k * cholYR wp y k) := by ring
     linarith
 
+private def cholEntryResidual (wp : Fin 6 → OxI.PInt) (root : OxI.PJet 6)
+    (L : Fin 6 → Fin 6 → Int) (D : Fin 6 → Int) (i j : Fin 6) : Int :=
+  let kmax := min i.val j.val
+  let sLo := (List.finRange 6).foldl (fun a k =>
+    if k.val ≤ kmax && cholActive wp k then a + pFloorDiv (L i k * L j k * D k) (OxI.pS : Int)
+      else a) 0
+  let sHi := (List.finRange 6).foldl (fun a k =>
+    if k.val ≤ kmax && cholActive wp k then a + pCeilDiv (L i k * L j k * D k) (OxI.pS : Int) else
+      a) 0
+  let aij := cholHMid root i j
+  max 0 (max (aij - sLo) (sHi - aij))
+
+private noncomputable def cholEntryRadius (wp : Fin 6 → OxI.PInt) (root : OxI.PJet 6)
+    (L : Fin 6 → Fin 6 → Int) (D : Fin 6 → Int) (i j : Fin 6) : ℝ :=
+  (cholHRad root i j : ℝ) / (OxI.pS : ℝ) + (cholEntryResidual wp root L D i j : ℝ) / (OxI.pS : ℝ)
+
+private theorem l2_chol_coordLower (wp : Fin 6 → OxI.PInt) (root : OxI.PJet 6)
+    (lam1024 : Fin 6 → Nat) (L : Fin 6 → Fin 6 → Int) (D : Fin 6 → Int)
+    (δ : Fin 6 → ℝ) (H : Fin 6 → Fin 6 → ℝ)
+    (hδ_bd : ∀ i, |δ i| ≤ ((wp i).n : ℝ) / (OxI.pS : ℝ))
+    (hδ0 : ∀ i, cholActive wp i = false → δ i = 0)
+    (hH_mem : ∀ i j, pqiMem (pSymE root i j) (H i j)) :
+    let R_tot := cholEntryRadius wp root L D
+    ∀ i : Fin 6,
+      -((cholCostShCoord wp root lam1024 L D i : ℝ) / (OxI.pS : ℝ)) ≤
+        (1 / 2 : ℝ) * ((H i i - cholMR wp L D i i) * (δ i) ^ 2 -
+          (if cholActive wp i then
+            (∑ j : Fin 6, if j = i then (0 : ℝ) else if cholActive wp j then R_tot i j * (((wp j).n
+              : ℝ) / ((wp i).n : ℝ)) else 0)
+            * (δ i) ^ 2 else 0)) := by
+  intro R_tot
+  let rM := cholEntryResidual wp root L D
+  have hpS : (0 : ℝ) < (OxI.pS : ℝ) := l2_pS_pos_R
+  intro i
+  unfold cholCostShCoord
+  cases hi : cholActive wp i
+  · simp [hδ0 i hi]
+  · simp only [Bool.not_true, Bool.false_eq_true, ↓reduceIte]
+    have hwi_pos_I : (0 : Int) < (wp i).n := by
+      unfold cholActive at hi; simpa only [decide_eq_true_eq] using hi
+    have heii_lo : ((root.e i i).lo.n : ℝ) / (OxI.pS : ℝ) ≤ H i i := by
+      have hm := (hH_mem i i).1; simpa [pSymE] using hm
+    set pi : Fin 6 → Bool := fun k => decide (k.val ≤ i.val) && cholActive wp k
+    set mHiDiag := (List.finRange 6).foldl (fun acc k => if pi k then acc + pCeilDiv (L i k * L i
+      k * D k) (OxI.pS : Int) else acc) 0
+    have hMii_hi : cholMR wp L D i i ≤ (mHiDiag : ℝ) / (OxI.pS : ℝ) := by
+      dsimp only [mHiDiag, cholMR]; rw [l2_foldl_int_ite, Int.cast_sum, Finset.sum_div]
+      refine Finset.sum_le_sum fun k _ => ?_
+      cases hpk : pi k
+      · simp [cholLR_eq_zero hpk]
+      · have hactk : cholActive wp k = true := by simp only [pi, Bool.and_eq_true] at hpk; exact
+        hpk.2
+        simp only [cholLR_eq_val hpk, cholDR, hactk, ↓reduceIte]
+        have hc := l2_div_le_pCeilDiv (L i k * L i k * D k) (OxI.pS : Int) l2_pS_pos_I
+        push_cast at hc
+        have hdiv := div_le_div_of_nonneg_right hc (le_of_lt hpS)
+        have hrw : ((L i k : ℝ) * (L i k : ℝ) * (D k : ℝ) / (OxI.pS : ℝ)) / (OxI.pS : ℝ) =
+            ((L i k : ℝ) / (cholSL : ℝ)) * ((L i k : ℝ) / (cholSL : ℝ)) * ((D k : ℝ) / (OxI.pS :
+              ℝ)) := by
+          rw [← l2_cholSL_sq]; ring
+        linarith
+    set qj : Fin 6 → Bool := fun j => !(j == i) && cholActive wp j
+    set mOff := (List.finRange 6).foldl (fun acc j =>
+      if j == i || !cholActive wp j then acc else acc + pCeilDiv (rM i j * (wp j).n) (wp i).n) 0
+    have hoff_rad_eq : cholOffRad wp root i = ∑ j : Fin 6,
+        if j = i then (0 : Int) else if cholActive wp j then pCeilDiv (cholHRad root i j * (wp
+          j).n) (wp i).n else 0 := by
+      rw [← l2_foldl_int_add_eq_sum]; unfold cholOffRad; congr 1; funext a j
+      by_cases hji : j = i
+      · simp [hji]
+      · cases hj : cholActive wp j <;> simp [hji]
+    have hmOff_eq : mOff = ∑ j : Fin 6,
+        if j = i then (0 : Int) else if cholActive wp j then pCeilDiv (rM i j * (wp j).n) (wp i).n
+          else 0 := by
+      rw [← l2_foldl_int_add_eq_sum]; dsimp only [mOff]; congr 1; funext a j
+      by_cases hji : j = i
+      · simp [hji]
+      · cases hj : cholActive wp j <;> simp [hji]
+    have hR_sum_le : (∑ j : Fin 6, if j = i then (0 : ℝ) else if cholActive wp j then R_tot i j *
+      (((wp j).n : ℝ) / ((wp i).n : ℝ)) else 0) ≤
+        ((cholOffRad wp root i : ℝ) + (mOff : ℝ)) / (OxI.pS : ℝ) := by
+      rw [add_div, hoff_rad_eq, hmOff_eq, Int.cast_sum, Int.cast_sum, Finset.sum_div,
+        Finset.sum_div, ← Finset.sum_add_distrib]
+      refine Finset.sum_le_sum fun j _ => ?_
+      by_cases hji : j = i
+      · simp [hji]
+      · cases hj : cholActive wp j
+        · simp [hji]
+        · simp only [hji, ↓reduceIte, R_tot, cholEntryRadius]
+          have hc1 := l2_div_le_pCeilDiv (cholHRad root i j * (wp j).n) (wp i).n hwi_pos_I
+          have hc2 := l2_div_le_pCeilDiv (rM i j * (wp j).n) (wp i).n hwi_pos_I
+          push_cast at hc1 hc2
+          have hd1 := div_le_div_of_nonneg_right hc1 (le_of_lt hpS)
+          have hd2 := div_le_div_of_nonneg_right hc2 (le_of_lt hpS)
+          have hrw1 : ((cholHRad root i j : ℝ) * ((wp j).n : ℝ) / ((wp i).n : ℝ)) / (OxI.pS : ℝ) =
+              ((cholHRad root i j : ℝ) / (OxI.pS : ℝ)) * (((wp j).n : ℝ) / ((wp i).n : ℝ)) := by
+                ring
+          have hrw2 : ((rM i j : ℝ) * ((wp j).n : ℝ) / ((wp i).n : ℝ)) / (OxI.pS : ℝ) =
+              ((rM i j : ℝ) / (OxI.pS : ℝ)) * (((wp j).n : ℝ) / ((wp i).n : ℝ)) := by ring
+          linarith
+    set defI := cholDeficitCoord wp root lam1024 L D i
+    have hdeq : defI = max 0 (mHiDiag + mOff - cholA wp root lam1024 i i) := by
+      dsimp only [defI, cholDeficitCoord]; simp only [hi, Bool.not_true, Bool.false_eq_true,
+        ↓reduceIte]; rfl
+    have hdef_ge : (mHiDiag : ℝ) + (mOff : ℝ) - (cholA wp root lam1024 i i : ℝ) ≤ (defI : ℝ) := by
+      rw [hdeq]; have h := le_max_right (0 : Int) (mHiDiag + mOff - cholA wp root lam1024 i i)
+      exact_mod_cast h
+    have hdef_nn : (0 : ℝ) ≤ (defI : ℝ) := by
+      rw [hdeq]; exact_mod_cast le_max_left (0 : Int) (mHiDiag + mOff - cholA wp root lam1024 i i)
+    have hAii : cholA wp root lam1024 i i = (root.e i i).lo.n - cholOffRad wp root i + (lam1024 i
+      : Int) * cholLamScale := by
+      unfold cholA; simp [hi]
+    have hAiiR : (cholA wp root lam1024 i i : ℝ) =
+        ((root.e i i).lo.n : ℝ) - (cholOffRad wp root i : ℝ) + (lam1024 i : ℝ) * (cholLamScale :
+          ℝ) := by
+      rw [hAii]; push_cast; ring
+    have hcoeff_ge : -((((lam1024 i : Int) * cholLamScale + defI : Int) : ℝ) / (OxI.pS : ℝ)) ≤
+        (H i i - cholMR wp L D i i) -
+        (∑ j : Fin 6, if j = i then (0 : ℝ) else if cholActive wp j then R_tot i j * (((wp j).n :
+          ℝ) / ((wp i).n : ℝ)) else 0) := by
+      have hlin_num : ((mHiDiag : ℝ) + (mOff : ℝ) + (cholOffRad wp root i : ℝ) - ((root.e i
+        i).lo.n : ℝ)) ≤
+          (((lam1024 i : Int) * cholLamScale + defI : Int) : ℝ) := by push_cast; linarith
+      have hdiv := div_le_div_of_nonneg_right hlin_num (le_of_lt hpS)
+      have hsplit_div : ((mHiDiag : ℝ) + (mOff : ℝ) + (cholOffRad wp root i : ℝ) - ((root.e i
+        i).lo.n : ℝ)) / (OxI.pS : ℝ) =
+          (mHiDiag : ℝ) / (OxI.pS : ℝ) + ((cholOffRad wp root i : ℝ) + (mOff : ℝ)) / (OxI.pS : ℝ)
+            - ((root.e i i).lo.n : ℝ) / (OxI.pS : ℝ) := by ring
+      linarith
+    have hlam_nn : (0 : ℝ) ≤ (((lam1024 i : Int) * cholLamScale + defI : Int) : ℝ) := by
+      push_cast
+      have h1 : (0 : ℝ) ≤ (lam1024 i : ℝ) := Nat.cast_nonneg _
+      have h2 : (0 : ℝ) ≤ (cholLamScale : ℝ) := by norm_num [cholLamScale]
+      nlinarith
+    have hδ2_le : (δ i) ^ 2 ≤ (((wp i).n : ℝ) / (OxI.pS : ℝ)) ^ 2 := by
+      have hb := hδ_bd i
+      have h1 : |δ i| ^ 2 ≤ (((wp i).n : ℝ) / (OxI.pS : ℝ)) ^ 2 := by nlinarith [abs_nonneg (δ i)]
+      rwa [sq_abs] at h1
+    have hceil := l2_div_le_pCeilDiv (((lam1024 i : Int) * cholLamScale + defI) * (wp i).n * (wp
+      i).n) cholTwoPS2 l2_cholTwoPS2_pos_I
+    push_cast at hceil
+    rw [l2_cholTwoPS2_R] at hceil
+    have hdiv := div_le_div_of_nonneg_right hceil (le_of_lt hpS)
+    have hrw : (1 / 2 : ℝ) * ((((lam1024 i : Int) * cholLamScale + defI : Int) : ℝ) / (OxI.pS :
+      ℝ)) * (((wp i).n : ℝ) / (OxI.pS : ℝ)) ^ 2 =
+        ((((lam1024 i : ℝ) * (cholLamScale : ℝ) + (defI : ℝ)) * ((wp i).n : ℝ) * ((wp i).n : ℝ)) /
+          (2 * (OxI.pS : ℝ) * (OxI.pS : ℝ))) / (OxI.pS : ℝ) := by
+      push_cast; ring
+    have hmul1 : -((1 / 2 : ℝ) * ((((lam1024 i : Int) * cholLamScale + defI : Int) : ℝ) / (OxI.pS
+      : ℝ)) * (δ i) ^ 2) ≤
+        (1 / 2 : ℝ) * ((H i i - cholMR wp L D i i) * (δ i) ^ 2 -
+          (∑ j : Fin 6, if j = i then (0 : ℝ) else if cholActive wp j then R_tot i j * (((wp j).n
+            : ℝ) / ((wp i).n : ℝ)) else 0) * (δ i) ^ 2) := by
+      nlinarith [sq_nonneg (δ i)]
+    have hmul2 : (1 / 2 : ℝ) * ((((lam1024 i : Int) * cholLamScale + defI : Int) : ℝ) / (OxI.pS :
+      ℝ)) * (δ i) ^ 2 ≤
+        (1 / 2 : ℝ) * ((((lam1024 i : Int) * cholLamScale + defI : Int) : ℝ) / (OxI.pS : ℝ)) *
+          (((wp i).n : ℝ) / (OxI.pS : ℝ)) ^ 2 := by
+      have : (0 : ℝ) ≤ (1 / 2 : ℝ) * ((((lam1024 i : Int) * cholLamScale + defI : Int) : ℝ) /
+        (OxI.pS : ℝ)) := by
+        have := div_nonneg hlam_nn (le_of_lt hpS); linarith
+      nlinarith
+    linarith
+
 private theorem l2_chol_stepB (wp : Fin 6 → OxI.PInt) (root : OxI.PJet 6)
     (lam1024 : Fin 6 → Nat) (L : Fin 6 → Fin 6 → Int) (D : Fin 6 → Int)
     (δ : Fin 6 → ℝ) (H : Fin 6 → Fin 6 → ℝ)
@@ -364,19 +528,9 @@ private theorem l2_chol_stepB (wp : Fin 6 → OxI.PInt) (root : OxI.PJet 6)
     rw [← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl fun j _ => by ring
   rw [hdiff_dbl, hsplit]
-  -- Define `rM i j` matching `cholDeficitCoord` verbatim
-  set rM : Fin 6 → Fin 6 → Int := fun i j =>
-    let kmax := min i.val j.val
-    let sLo := (List.finRange 6).foldl (fun a k =>
-      if k.val ≤ kmax && cholActive wp k then a + pFloorDiv (L i k * L j k * D k) (OxI.pS : Int)
-        else a) 0
-    let sHi := (List.finRange 6).foldl (fun a k =>
-      if k.val ≤ kmax && cholActive wp k then a + pCeilDiv (L i k * L j k * D k) (OxI.pS : Int) else
-        a) 0
-    let aij := cholHMid root i j
-    max 0 (max (aij - sLo) (sHi - aij))
+  set rM := cholEntryResidual wp root L D
   have hrM_sym : ∀ i j : Fin 6, rM j i = rM i j := by
-    intro i j; dsimp only [rM]
+    intro i j; dsimp only [rM, cholEntryResidual]
     have hmin : min j.val i.val = min i.val j.val := Nat.min_comm _ _
     have hm1 : (List.finRange 6).foldl (fun a k =>
         if k.val ≤ min j.val i.val && cholActive wp k then a + pFloorDiv (L j k * L i k * D k)
@@ -393,10 +547,11 @@ private theorem l2_chol_stepB (wp : Fin 6 → OxI.PInt) (root : OxI.PJet 6)
           (OxI.pS : Int) else a) 0 := by
       congr 1; funext a k; rw [hmin, Int.mul_comm (L j k) (L i k)]
     rw [hm1, hm2, l2_cholHMid_comm]
-  set R_tot : Fin 6 → Fin 6 → ℝ := fun i j =>
-    (cholHRad root i j : ℝ) / (OxI.pS : ℝ) + (rM i j : ℝ) / (OxI.pS : ℝ)
+  set R_tot := cholEntryRadius wp root L D
   have hR_sym : ∀ i j, R_tot j i = R_tot i j := fun i j => by
-    simp only [R_tot, l2_cholHRad_comm, hrM_sym]
+    change (cholHRad root j i : ℝ) / (OxI.pS : ℝ) + (rM j i : ℝ) / (OxI.pS : ℝ) =
+      (cholHRad root i j : ℝ) / (OxI.pS : ℝ) + (rM i j : ℝ) / (OxI.pS : ℝ)
+    rw [l2_cholHRad_comm, hrM_sym]
   have hE_bd : ∀ i j, i ≠ j → cholActive wp i = true → cholActive wp j = true →
       |H i j - cholMR wp L D i j| ≤ R_tot i j := by
     intro i j _ _ _
@@ -474,145 +629,9 @@ private theorem l2_chol_stepB (wp : Fin 6 → OxI.PInt) (root : OxI.PJet 6)
         ((cholHMid root i j : ℝ) / (OxI.pS : ℝ) - cholMR wp L D i j) = H i j - cholMR wp L D i j :=
           by ring
     rw [heq] at htri
-    dsimp only [R_tot]; linarith
+    dsimp only [R_tot, cholEntryRadius]; linarith
   have hoff := l2_offdiag_sym_lb wp δ (fun i j => H i j - cholMR wp L D i j) R_tot hδ0 hR_sym hE_bd
-  have hcoordSh : ∀ i : Fin 6,
-      -((cholCostShCoord wp root lam1024 L D i : ℝ) / (OxI.pS : ℝ)) ≤
-        (1 / 2 : ℝ) * ((H i i - cholMR wp L D i i) * (δ i) ^ 2 -
-          (if cholActive wp i then
-            (∑ j : Fin 6, if j = i then (0 : ℝ) else if cholActive wp j then R_tot i j * (((wp j).n
-              : ℝ) / ((wp i).n : ℝ)) else 0)
-            * (δ i) ^ 2 else 0)) := by
-    intro i
-    unfold cholCostShCoord
-    cases hi : cholActive wp i
-    · simp [hδ0 i hi]
-    · simp only [Bool.not_true, Bool.false_eq_true, ↓reduceIte]
-      have hwi_pos_I : (0 : Int) < (wp i).n := by
-        unfold cholActive at hi; simpa only [decide_eq_true_eq] using hi
-      have heii_lo : ((root.e i i).lo.n : ℝ) / (OxI.pS : ℝ) ≤ H i i := by
-        have hm := (hH_mem i i).1; simpa [pSymE] using hm
-      set pi : Fin 6 → Bool := fun k => decide (k.val ≤ i.val) && cholActive wp k
-      set mHiDiag := (List.finRange 6).foldl (fun acc k => if pi k then acc + pCeilDiv (L i k * L i
-        k * D k) (OxI.pS : Int) else acc) 0
-      have hMii_hi : cholMR wp L D i i ≤ (mHiDiag : ℝ) / (OxI.pS : ℝ) := by
-        dsimp only [mHiDiag, cholMR]; rw [l2_foldl_int_ite, Int.cast_sum, Finset.sum_div]
-        refine Finset.sum_le_sum fun k _ => ?_
-        cases hpk : pi k
-        · simp [cholLR_eq_zero hpk]
-        · have hactk : cholActive wp k = true := by simp only [pi, Bool.and_eq_true] at hpk; exact
-          hpk.2
-          simp only [cholLR_eq_val hpk, cholDR, hactk, ↓reduceIte]
-          have hc := l2_div_le_pCeilDiv (L i k * L i k * D k) (OxI.pS : Int) l2_pS_pos_I
-          push_cast at hc
-          have hdiv := div_le_div_of_nonneg_right hc (le_of_lt hpS)
-          have hrw : ((L i k : ℝ) * (L i k : ℝ) * (D k : ℝ) / (OxI.pS : ℝ)) / (OxI.pS : ℝ) =
-              ((L i k : ℝ) / (cholSL : ℝ)) * ((L i k : ℝ) / (cholSL : ℝ)) * ((D k : ℝ) / (OxI.pS :
-                ℝ)) := by
-            rw [← l2_cholSL_sq]; ring
-          linarith
-      set qj : Fin 6 → Bool := fun j => !(j == i) && cholActive wp j
-      set mOff := (List.finRange 6).foldl (fun acc j =>
-        if j == i || !cholActive wp j then acc else acc + pCeilDiv (rM i j * (wp j).n) (wp i).n) 0
-      have hoff_rad_eq : cholOffRad wp root i = ∑ j : Fin 6,
-          if j = i then (0 : Int) else if cholActive wp j then pCeilDiv (cholHRad root i j * (wp
-            j).n) (wp i).n else 0 := by
-        rw [← l2_foldl_int_add_eq_sum]; unfold cholOffRad; congr 1; funext a j
-        by_cases hji : j = i
-        · simp [hji]
-        · cases hj : cholActive wp j <;> simp [hji]
-      have hmOff_eq : mOff = ∑ j : Fin 6,
-          if j = i then (0 : Int) else if cholActive wp j then pCeilDiv (rM i j * (wp j).n) (wp i).n
-            else 0 := by
-        rw [← l2_foldl_int_add_eq_sum]; dsimp only [mOff]; congr 1; funext a j
-        by_cases hji : j = i
-        · simp [hji]
-        · cases hj : cholActive wp j <;> simp [hji]
-      have hR_sum_le : (∑ j : Fin 6, if j = i then (0 : ℝ) else if cholActive wp j then R_tot i j *
-        (((wp j).n : ℝ) / ((wp i).n : ℝ)) else 0) ≤
-          ((cholOffRad wp root i : ℝ) + (mOff : ℝ)) / (OxI.pS : ℝ) := by
-        rw [add_div, hoff_rad_eq, hmOff_eq, Int.cast_sum, Int.cast_sum, Finset.sum_div,
-          Finset.sum_div, ← Finset.sum_add_distrib]
-        refine Finset.sum_le_sum fun j _ => ?_
-        by_cases hji : j = i
-        · simp [hji]
-        · cases hj : cholActive wp j
-          · simp [hji]
-          · simp only [hji, ↓reduceIte, R_tot]
-            have hc1 := l2_div_le_pCeilDiv (cholHRad root i j * (wp j).n) (wp i).n hwi_pos_I
-            have hc2 := l2_div_le_pCeilDiv (rM i j * (wp j).n) (wp i).n hwi_pos_I
-            push_cast at hc1 hc2
-            have hd1 := div_le_div_of_nonneg_right hc1 (le_of_lt hpS)
-            have hd2 := div_le_div_of_nonneg_right hc2 (le_of_lt hpS)
-            have hrw1 : ((cholHRad root i j : ℝ) * ((wp j).n : ℝ) / ((wp i).n : ℝ)) / (OxI.pS : ℝ) =
-                ((cholHRad root i j : ℝ) / (OxI.pS : ℝ)) * (((wp j).n : ℝ) / ((wp i).n : ℝ)) := by
-                  ring
-            have hrw2 : ((rM i j : ℝ) * ((wp j).n : ℝ) / ((wp i).n : ℝ)) / (OxI.pS : ℝ) =
-                ((rM i j : ℝ) / (OxI.pS : ℝ)) * (((wp j).n : ℝ) / ((wp i).n : ℝ)) := by ring
-            linarith
-      set defI := cholDeficitCoord wp root lam1024 L D i
-      have hdeq : defI = max 0 (mHiDiag + mOff - cholA wp root lam1024 i i) := by
-        dsimp only [defI, cholDeficitCoord]; simp only [hi, Bool.not_true, Bool.false_eq_true,
-          ↓reduceIte]; rfl
-      have hdef_ge : (mHiDiag : ℝ) + (mOff : ℝ) - (cholA wp root lam1024 i i : ℝ) ≤ (defI : ℝ) := by
-        rw [hdeq]; have h := le_max_right (0 : Int) (mHiDiag + mOff - cholA wp root lam1024 i i)
-        exact_mod_cast h
-      have hdef_nn : (0 : ℝ) ≤ (defI : ℝ) := by
-        rw [hdeq]; exact_mod_cast le_max_left (0 : Int) (mHiDiag + mOff - cholA wp root lam1024 i i)
-      have hAii : cholA wp root lam1024 i i = (root.e i i).lo.n - cholOffRad wp root i + (lam1024 i
-        : Int) * cholLamScale := by
-        unfold cholA; simp [hi]
-      have hAiiR : (cholA wp root lam1024 i i : ℝ) =
-          ((root.e i i).lo.n : ℝ) - (cholOffRad wp root i : ℝ) + (lam1024 i : ℝ) * (cholLamScale :
-            ℝ) := by
-        rw [hAii]; push_cast; ring
-      have hcoeff_ge : -((((lam1024 i : Int) * cholLamScale + defI : Int) : ℝ) / (OxI.pS : ℝ)) ≤
-          (H i i - cholMR wp L D i i) -
-          (∑ j : Fin 6, if j = i then (0 : ℝ) else if cholActive wp j then R_tot i j * (((wp j).n :
-            ℝ) / ((wp i).n : ℝ)) else 0) := by
-        have hlin_num : ((mHiDiag : ℝ) + (mOff : ℝ) + (cholOffRad wp root i : ℝ) - ((root.e i
-          i).lo.n : ℝ)) ≤
-            (((lam1024 i : Int) * cholLamScale + defI : Int) : ℝ) := by push_cast; linarith
-        have hdiv := div_le_div_of_nonneg_right hlin_num (le_of_lt hpS)
-        have hsplit_div : ((mHiDiag : ℝ) + (mOff : ℝ) + (cholOffRad wp root i : ℝ) - ((root.e i
-          i).lo.n : ℝ)) / (OxI.pS : ℝ) =
-            (mHiDiag : ℝ) / (OxI.pS : ℝ) + ((cholOffRad wp root i : ℝ) + (mOff : ℝ)) / (OxI.pS : ℝ)
-              - ((root.e i i).lo.n : ℝ) / (OxI.pS : ℝ) := by ring
-        linarith
-      have hlam_nn : (0 : ℝ) ≤ (((lam1024 i : Int) * cholLamScale + defI : Int) : ℝ) := by
-        push_cast
-        have h1 : (0 : ℝ) ≤ (lam1024 i : ℝ) := Nat.cast_nonneg _
-        have h2 : (0 : ℝ) ≤ (cholLamScale : ℝ) := by norm_num [cholLamScale]
-        nlinarith
-      have hδ2_le : (δ i) ^ 2 ≤ (((wp i).n : ℝ) / (OxI.pS : ℝ)) ^ 2 := by
-        have hb := hδ_bd i
-        have h1 : |δ i| ^ 2 ≤ (((wp i).n : ℝ) / (OxI.pS : ℝ)) ^ 2 := by nlinarith [abs_nonneg (δ i)]
-        rwa [sq_abs] at h1
-      have hceil := l2_div_le_pCeilDiv (((lam1024 i : Int) * cholLamScale + defI) * (wp i).n * (wp
-        i).n) cholTwoPS2 l2_cholTwoPS2_pos_I
-      push_cast at hceil
-      rw [l2_cholTwoPS2_R] at hceil
-      have hdiv := div_le_div_of_nonneg_right hceil (le_of_lt hpS)
-      have hrw : (1 / 2 : ℝ) * ((((lam1024 i : Int) * cholLamScale + defI : Int) : ℝ) / (OxI.pS :
-        ℝ)) * (((wp i).n : ℝ) / (OxI.pS : ℝ)) ^ 2 =
-          ((((lam1024 i : ℝ) * (cholLamScale : ℝ) + (defI : ℝ)) * ((wp i).n : ℝ) * ((wp i).n : ℝ)) /
-            (2 * (OxI.pS : ℝ) * (OxI.pS : ℝ))) / (OxI.pS : ℝ) := by
-        push_cast; ring
-      have hmul1 : -((1 / 2 : ℝ) * ((((lam1024 i : Int) * cholLamScale + defI : Int) : ℝ) / (OxI.pS
-        : ℝ)) * (δ i) ^ 2) ≤
-          (1 / 2 : ℝ) * ((H i i - cholMR wp L D i i) * (δ i) ^ 2 -
-            (∑ j : Fin 6, if j = i then (0 : ℝ) else if cholActive wp j then R_tot i j * (((wp j).n
-              : ℝ) / ((wp i).n : ℝ)) else 0) * (δ i) ^ 2) := by
-        nlinarith [sq_nonneg (δ i)]
-      have hmul2 : (1 / 2 : ℝ) * ((((lam1024 i : Int) * cholLamScale + defI : Int) : ℝ) / (OxI.pS :
-        ℝ)) * (δ i) ^ 2 ≤
-          (1 / 2 : ℝ) * ((((lam1024 i : Int) * cholLamScale + defI : Int) : ℝ) / (OxI.pS : ℝ)) *
-            (((wp i).n : ℝ) / (OxI.pS : ℝ)) ^ 2 := by
-        have : (0 : ℝ) ≤ (1 / 2 : ℝ) * ((((lam1024 i : Int) * cholLamScale + defI : Int) : ℝ) /
-          (OxI.pS : ℝ)) := by
-          have := div_nonneg hlam_nn (le_of_lt hpS); linarith
-        nlinarith
-      linarith
+  have hcoordSh := l2_chol_coordLower wp root lam1024 L D δ H hδ_bd hδ0 hH_mem
   have hsumSh := Finset.sum_le_sum (s := Finset.univ) (fun i _ => hcoordSh i)
   rw [Finset.sum_neg_distrib, ← Finset.mul_sum, Finset.sum_sub_distrib] at hsumSh
   linarith
@@ -1026,6 +1045,98 @@ private theorem l2_symPairs_update_hi {symPairs : List (Fin 6 × Fin 6)} {x : Fi
   · subst h2; simp only [Function.update_self]; linarith
   · rw [Function.update_of_ne h2]; exact hbase
 
+private theorem checkLpConcaveSplit_sound
+    (mkDags : List (Nat → List OxI.QR → List (OxI.NNode 6)))
+    (Fs : List ((Fin 6 → ℝ) → ℝ))
+    (guard : Option LpGuard)
+    (root : CBox6)
+    (hlen : mkDags.length = Fs.length)
+    (hspec : ∀ (idx : Nat) (mk : Nat → List OxI.QR → List (OxI.NNode 6)) (F : (Fin 6 → ℝ) → ℝ),
+      mkDags[idx]? = some mk → Fs[idx]? = some F →
+      (∀ tags sqrts nd, nd ∈ mk tags sqrts → nd.op ≤ 7 ∨ nd.op = 11) ∧
+      (∀ tags sqrts, mk tags sqrts ≠ [] →
+        ∃ ff fs, FoldI evalLpFunI (mk tags sqrts) [] = some (ff :: fs) ∧
+          (∀ x, (tBox root).mem x → ff x = F x)))
+    {dim : Fin 6} {tags : ℕ} {sqrts : List OxI.QR} {loChild hiChild : LpTreeL2Plus}
+    (ihLo : ∀ (symPairs : List (Fin 6 × Fin 6)) (cur : CBox6),
+      (∀ x, (tBox cur).mem x → (tBox root).mem x) →
+      checkLpTreeL2Plus mkDags guard symPairs cur loChild = true →
+      ∀ x, (tBox cur).mem x → (∀ p ∈ symPairs, x p.1 ≤ x p.2) → guardActive guard x →
+        ∃ F ∈ Fs, 0 < F x)
+    (ihHi : ∀ (symPairs : List (Fin 6 × Fin 6)) (cur : CBox6),
+      (∀ x, (tBox cur).mem x → (tBox root).mem x) →
+      checkLpTreeL2Plus mkDags guard symPairs cur hiChild = true →
+      ∀ x, (tBox cur).mem x → (∀ p ∈ symPairs, x p.1 ≤ x p.2) → guardActive guard x →
+        ∃ F ∈ Fs, 0 < F x) :
+    ∀ (symPairs : List (Fin 6 × Fin 6)) (cur : CBox6),
+      (∀ x, (tBox cur).mem x → (tBox root).mem x) →
+      checkLpTreeL2Plus mkDags guard symPairs cur
+        (.concaveSplit dim tags sqrts loChild hiChild) = true →
+      ∀ x, (tBox cur).mem x → (∀ p ∈ symPairs, x p.1 ≤ x p.2) → guardActive guard x →
+        ∃ F ∈ Fs, 0 < F x := by
+  intro symPairs cur hsub hchk x hx hsym hact
+  unfold checkLpTreeL2Plus at hchk
+  cases mkDags with
+  | nil => cases hchk
+  | cons mk rest =>
+    cases rest with
+    | cons _ _ => cases hchk
+    | nil =>
+      dsimp only at hchk
+      split at hchk
+      · rename_i hstep
+        rw [Bool.and_eq_true] at hstep hchk
+        obtain ⟨hgsafe, hcstep⟩ := hstep
+        obtain ⟨hchkLo, hchkHi⟩ := hchk
+        cases Fs with
+        | nil => simp at hlen
+        | cons F restF =>
+          cases restF with
+          | cons _ _ => simp at hlen
+          | nil =>
+            obtain ⟨hvoc, hev⟩ := hspec 0 mk F rfl rfl
+            unfold checkConcaveStep at hcstep
+            split at hcstep
+            · rename_i hv
+              cases hr : pEvalRoot (wpOfBox cur) (mkLpCert cur (mk tags sqrts)) with
+              | none => simp [hr] at hcstep
+              | some r =>
+                simp only [hr] at hcstep
+                have hne : mk tags sqrts ≠ [] := by
+                  intro hemp; unfold pEvalRoot at hr; simp [mkLpCert, hemp,
+                    OxCompact.SymK2.pFuseNodesSymK2S] at hr
+                obtain ⟨ff, fs, hfold, hff⟩ := hev tags sqrts hne
+                obtain ⟨hE⟩ := pEvalRoot_sound hv (hvoc tags sqrts) hfold hr
+                have hmin := pCheckConcave_sound hv hE dim hcstep x hx
+                set xLo := Function.update x dim (qrToQ (cur.lo dim) : ℝ)
+                set xHi := Function.update x dim (qrToQ (cur.hi dim) : ℝ)
+                have hxLo : (tBox (boxPinFace cur dim false)).mem xLo := l2_boxPinFace_mem hx dim
+                  false
+                have hxHi : (tBox (boxPinFace cur dim true)).mem xHi := l2_boxPinFace_mem hx dim
+                  true
+                have hsubLo : ∀ y, (tBox (boxPinFace cur dim false)).mem y → (tBox root).mem y :=
+                  fun y hy => hsub y (l2_boxPinFace_sub hv dim false y hy)
+                have hsubHi : ∀ y, (tBox (boxPinFace cur dim true)).mem y → (tBox root).mem y :=
+                  fun y hy => hsub y (l2_boxPinFace_sub hv dim true y hy)
+                have hactLo : guardActive guard xLo := guardConcSafeB_sound guard cur dim false x
+                  hx hact hgsafe
+                have hactHi : guardActive guard xHi := guardConcSafeB_sound guard cur dim true x
+                  hx hact hgsafe
+                obtain ⟨FLo, hFLoMem, hFLoPos⟩ := ihLo (symPairs.filter (fun p => p.2 != dim))
+                  (boxPinFace cur dim false) hsubLo hchkLo xLo hxLo (l2_symPairs_update_lo hsym
+                    dim (hx dim).1) hactLo
+                obtain ⟨FHi, hFHiMem, hFHiPos⟩ := ihHi (symPairs.filter (fun p => p.1 != dim))
+                  (boxPinFace cur dim true) hsubHi hchkHi xHi hxHi (l2_symPairs_update_hi hsym dim
+                    (hx dim).2) hactHi
+                simp only [List.mem_singleton] at hFLoMem hFHiMem
+                subst hFLoMem; subst hFHiMem
+                have h1 := hff xLo (hsubLo xLo hxLo); have h2 := hff xHi (hsubHi xHi hxHi); have
+                  h3 := hff x (hsub x hx)
+                have hltmin : 0 < min (ff xLo) (ff xHi) := lt_min (by linarith) (by linarith)
+                exact ⟨FHi, List.mem_singleton.mpr rfl, by linarith⟩
+            · cases hcstep
+      · cases hchk
+
 /-- **Master Multi-DAG L2+ Cover Tree Soundness**:
 If `checkLpTreeL2Plus mkDags guard symPairs cur tree = true`, then for EVERY `x ∈ cur`
 satisfying `symPairs` and `guardActive guard x`, at least one `F ∈ Fs` satisfies `0 < F x`. -/
@@ -1186,68 +1297,7 @@ theorem checkLpTreeL2Plus_sound
               · cases hmstep
         · cases hchk
   | concaveSplit dim tags sqrts loChild hiChild ihLo ihHi =>
-    intro symPairs cur hsub hchk x hx hsym hact
-    unfold checkLpTreeL2Plus at hchk
-    cases mkDags with
-    | nil => cases hchk
-    | cons mk rest =>
-      cases rest with
-      | cons _ _ => cases hchk
-      | nil =>
-        dsimp only at hchk
-        split at hchk
-        · rename_i hstep
-          rw [Bool.and_eq_true] at hstep hchk
-          obtain ⟨hgsafe, hcstep⟩ := hstep
-          obtain ⟨hchkLo, hchkHi⟩ := hchk
-          cases Fs with
-          | nil => simp at hlen
-          | cons F restF =>
-            cases restF with
-            | cons _ _ => simp at hlen
-            | nil =>
-              obtain ⟨hvoc, hev⟩ := hspec 0 mk F rfl rfl
-              unfold checkConcaveStep at hcstep
-              split at hcstep
-              · rename_i hv
-                cases hr : pEvalRoot (wpOfBox cur) (mkLpCert cur (mk tags sqrts)) with
-                | none => simp [hr] at hcstep
-                | some r =>
-                  simp only [hr] at hcstep
-                  have hne : mk tags sqrts ≠ [] := by
-                    intro hemp; unfold pEvalRoot at hr; simp [mkLpCert, hemp,
-                      OxCompact.SymK2.pFuseNodesSymK2S] at hr
-                  obtain ⟨ff, fs, hfold, hff⟩ := hev tags sqrts hne
-                  obtain ⟨hE⟩ := pEvalRoot_sound hv (hvoc tags sqrts) hfold hr
-                  have hmin := pCheckConcave_sound hv hE dim hcstep x hx
-                  set xLo := Function.update x dim (qrToQ (cur.lo dim) : ℝ)
-                  set xHi := Function.update x dim (qrToQ (cur.hi dim) : ℝ)
-                  have hxLo : (tBox (boxPinFace cur dim false)).mem xLo := l2_boxPinFace_mem hx dim
-                    false
-                  have hxHi : (tBox (boxPinFace cur dim true)).mem xHi := l2_boxPinFace_mem hx dim
-                    true
-                  have hsubLo : ∀ y, (tBox (boxPinFace cur dim false)).mem y → (tBox root).mem y :=
-                    fun y hy => hsub y (l2_boxPinFace_sub hv dim false y hy)
-                  have hsubHi : ∀ y, (tBox (boxPinFace cur dim true)).mem y → (tBox root).mem y :=
-                    fun y hy => hsub y (l2_boxPinFace_sub hv dim true y hy)
-                  have hactLo : guardActive guard xLo := guardConcSafeB_sound guard cur dim false x
-                    hx hact hgsafe
-                  have hactHi : guardActive guard xHi := guardConcSafeB_sound guard cur dim true x
-                    hx hact hgsafe
-                  obtain ⟨FLo, hFLoMem, hFLoPos⟩ := ihLo (symPairs.filter (fun p => p.2 != dim))
-                    (boxPinFace cur dim false) hsubLo hchkLo xLo hxLo (l2_symPairs_update_lo hsym
-                      dim (hx dim).1) hactLo
-                  obtain ⟨FHi, hFHiMem, hFHiPos⟩ := ihHi (symPairs.filter (fun p => p.1 != dim))
-                    (boxPinFace cur dim true) hsubHi hchkHi xHi hxHi (l2_symPairs_update_hi hsym dim
-                      (hx dim).2) hactHi
-                  simp only [List.mem_singleton] at hFLoMem hFHiMem
-                  subst hFLoMem; subst hFHiMem
-                  have h1 := hff xLo (hsubLo xLo hxLo); have h2 := hff xHi (hsubHi xHi hxHi); have
-                    h3 := hff x (hsub x hx)
-                  have hltmin : 0 < min (ff xLo) (ff xHi) := lt_min (by linarith) (by linarith)
-                  exact ⟨FHi, List.mem_singleton.mpr rfl, by linarith⟩
-              · cases hcstep
-        · cases hchk
+    exact checkLpConcaveSplit_sound mkDags Fs guard root hlen hspec ihLo ihHi
   | symPrune a b =>
     intro symPairs cur _ hchk x hx hsym _
     unfold checkLpTreeL2Plus at hchk
@@ -1295,7 +1345,11 @@ theorem checkLpTreeL2Plus_single_sound
           (∀ y, (tBox root).mem y → ff y = G y)) := by
     intro idx mk G h1 h2
     cases idx with
-    | zero => simp at h1 h2; subst h1; subst h2; exact ⟨hvocab, heval⟩
+    | zero =>
+      simp only [List.getElem?_cons_zero, Option.some.injEq] at h1 h2
+      subst h1
+      subst h2
+      exact ⟨hvocab, heval⟩
     | succ k => simp at h1
   obtain ⟨G, hGmem, hGpos⟩ :=
     checkLpTreeL2Plus_sound [mkNodes] [F] guard root rfl hspec tree symPairs root (fun _ h => h)

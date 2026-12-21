@@ -31,7 +31,7 @@ public import LeanPool.Kepler.Text.Packing.PA21.Tsk034Capstone
 @[expose] public section
 
 section
-open Classical Metric Set
+open Metric Set
 open Kepler.Geom Kepler.Text Kepler.Text.Fan
 
 namespace Kepler.Assembly
@@ -1303,7 +1303,7 @@ end
 
 /-! ### Section: `NliLp` -/
 section
-open Classical Metric Set
+open Metric Set
 open Kepler.Geom Kepler.Text Kepler.Text.Fan
 
 namespace Kepler.Assembly
@@ -2000,7 +2000,7 @@ end
 
 /-! ### Section: `Nli` -/
 section
-open Classical Metric Set
+open Metric Set
 open Kepler.Geom Kepler.Text Kepler.Text.Fan
 
 namespace Kepler.Assembly

@@ -121,7 +121,9 @@ private theorem fold_simplex_prefix :
   set mInit := [n33, n32, n31, n30, n29, n28, x4s, y4s, n25, n24]
   have hfInit : FoldI evalLpFunI bInit acc0 = some (mInit ++ acc0) := by
     have gx : ∀ m (j : Fin 6) (k : Nat), k = 6 + j.val → idxGetG (m ++ acc0) k = some (fun x => x j
-      * x j) := fun m j k hk => by subst hk; rw [idxGetG_append m acc0 (6 + j.val) (by omega)];
+      * x j) := fun m j k hk => by
+      subst hk
+      rw [idxGetG_append m acc0 (6 + j.val) (by omega)]
       exact hinv0.hx j
     have gy : ∀ m (j : Fin 6) (k : Nat), k = j.val → idxGetG (m ++ acc0) k = some (fun x => x j) :=
       fun m j k hk => by subst hk; rw [idxGetG_append m acc0 j.val (by omega)]; exact hinv0.hy j
@@ -149,16 +151,26 @@ private theorem fold_simplex_prefix :
   set accI := mInit ++ acc0
   have hinvI : LpPreludeInv accI := hinv0.append mInit
   have hlI : accI.length = 34 := by simp [accI, mInit, hl0]
-  have hg26I : idxGetG accI 26 = some y4s := by rw [show (26:Nat) = acc0.length + [n25, n24].length
-    from by simp [hl0]]; exact get_in_m_lp [n33, n32, n31, n30, n29, n28, x4s] _ acc0 y4s
-  have hg27I : idxGetG accI 27 = some x4s := by rw [show (27:Nat) = acc0.length + [y4s, n25,
-    n24].length from by simp [hl0]]; exact get_in_m_lp [n33, n32, n31, n30, n29, n28] _ acc0 x4s
-  have hg29I : idxGetG accI 29 = some n29 := by rw [show (29:Nat) = acc0.length + [n28, x4s, y4s,
-    n25, n24].length from by simp [hl0]]; exact get_in_m_lp [n33, n32, n31, n30] _ acc0 n29
-  have hg31I : idxGetG accI 31 = some n31 := by rw [show (31:Nat) = acc0.length + [n30, n29, n28,
-    x4s, y4s, n25, n24].length from by simp [hl0]]; exact get_in_m_lp [n33, n32] _ acc0 n31
-  have hg33I : idxGetG accI 33 = some n33 := by rw [show (33:Nat) = acc0.length + [n32, n31, n30,
-    n29, n28, x4s, y4s, n25, n24].length from by simp [hl0]]; exact get_head_lp n33 _ acc0
+  have hg26I : idxGetG accI 26 = some y4s := by
+    rw [show (26:Nat) = acc0.length + [n25, n24].length
+      from by simp [hl0]]
+    exact get_in_m_lp [n33, n32, n31, n30, n29, n28, x4s] _ acc0 y4s
+  have hg27I : idxGetG accI 27 = some x4s := by
+    rw [show (27:Nat) = acc0.length + [y4s, n25,
+      n24].length from by simp [hl0]]
+    exact get_in_m_lp [n33, n32, n31, n30, n29, n28] _ acc0 x4s
+  have hg29I : idxGetG accI 29 = some n29 := by
+    rw [show (29:Nat) = acc0.length + [n28, x4s, y4s,
+      n25, n24].length from by simp [hl0]]
+    exact get_in_m_lp [n33, n32, n31, n30] _ acc0 n29
+  have hg31I : idxGetG accI 31 = some n31 := by
+    rw [show (31:Nat) = acc0.length + [n30, n29, n28,
+      x4s, y4s, n25, n24].length from by simp [hl0]]
+    exact get_in_m_lp [n33, n32] _ acc0 n31
+  have hg33I : idxGetG accI 33 = some n33 := by
+    rw [show (33:Nat) = acc0.length + [n32, n31, n30,
+      n29, n28, x4s, y4s, n25, n24].length from by simp [hl0]]
+    exact get_head_lp n33 _ acc0
   obtain ⟨fDel, mDel, hfDel, hlDel, hfDel_eq⟩ := fold_deltaFromABlock 6 7 8 29 31 33 accI
     (fun x => x 0 * x 0) (fun x => x 1 * x 1) (fun x => x 2 * x 2) n29 n31 n33 hinvI
     (hinvI.hx 0) (by omega) (hinvI.hx 1) (by omega) (hinvI.hx 2) (by omega)
@@ -465,28 +477,40 @@ private theorem fold_simplex_part4 (acc : List ((Fin 6 → ℝ) → ℝ)) (hinv 
       from rfl, lp_hd acc hl91 n112 _, h113]
   set accA := mA ++ acc
   have hlA : accA.length = 114 := by simp [accA, mA, hl91]
-  have goA : ∀ m idx, idx < 91 → idxGetG (m ++ accA) idx = idxGetG acc idx := fun m idx h => by rw
-    [show m ++ accA = (m ++ mA) ++ acc by simp [accA, List.append_assoc]]; exact go0 _ idx h
-  have g94 : ∀ m, idxGetG (m ++ accA) 94 = some n94 := fun m => by rw [idxGetG_append m accA 94 (by
-    omega), show (94:Nat) = 91 + [n93, n92, n91].length from rfl]; exact lp_st acc hl91 n94 [n113,
-    n112, n111, n110, n109, n108, n107, n106, n105, n104, n103, n102, n101, n100, n99, n98, n97,
-    n96, n95] _
-  have g95 : ∀ m, idxGetG (m ++ accA) 95 = some n95 := fun m => by rw [idxGetG_append m accA 95 (by
-    omega), show (95:Nat) = 91 + [n94, n93, n92, n91].length from rfl]; exact lp_st acc hl91 n95
-    [n113, n112, n111, n110, n109, n108, n107, n106, n105, n104, n103, n102, n101, n100, n99, n98,
-    n97, n96] _
-  have g96 : ∀ m, idxGetG (m ++ accA) 96 = some n96 := fun m => by rw [idxGetG_append m accA 96 (by
-    omega), show (96:Nat) = 91 + [n95, n94, n93, n92, n91].length from rfl]; exact lp_st acc hl91
-    n96 [n113, n112, n111, n110, n109, n108, n107, n106, n105, n104, n103, n102, n101, n100, n99,
-    n98, n97] _
-  have g100 : ∀ m, idxGetG (m ++ accA) 100 = some n100 := fun m => by rw [idxGetG_append m accA 100
-    (by omega), show (100:Nat) = 91 + [n99, n98, n97, n96, n95, n94, n93, n92, n91].length from
-    rfl]; exact lp_st acc hl91 n100 [n113, n112, n111, n110, n109, n108, n107, n106, n105, n104,
-    n103, n102, n101] _
-  have g113 : ∀ m, idxGetG (m ++ accA) 113 = some n113 := fun m => by rw [idxGetG_append m accA 113
-    (by omega), show (113:Nat) = 91 + [n112, n111, n110, n109, n108, n107, n106, n105, n104, n103,
-    n102, n101, n100, n99, n98, n97, n96, n95, n94, n93, n92, n91].length from rfl]; exact lp_hd acc
-    hl91 n113 _
+  have goA : ∀ m idx, idx < 91 → idxGetG (m ++ accA) idx = idxGetG acc idx := fun m idx h => by
+    rw
+      [show m ++ accA = (m ++ mA) ++ acc by simp [accA, List.append_assoc]]
+    exact go0 _ idx h
+  have g94 : ∀ m, idxGetG (m ++ accA) 94 = some n94 := fun m => by
+    rw [idxGetG_append m accA 94 (by
+      omega), show (94:Nat) = 91 + [n93, n92, n91].length from rfl]
+    exact lp_st acc hl91 n94 [n113,
+      n112, n111, n110, n109, n108, n107, n106, n105, n104, n103, n102, n101, n100, n99, n98, n97,
+      n96, n95] _
+  have g95 : ∀ m, idxGetG (m ++ accA) 95 = some n95 := fun m => by
+    rw [idxGetG_append m accA 95 (by
+      omega), show (95:Nat) = 91 + [n94, n93, n92, n91].length from rfl]
+    exact lp_st acc hl91 n95
+      [n113, n112, n111, n110, n109, n108, n107, n106, n105, n104, n103, n102, n101, n100, n99, n98,
+      n97, n96] _
+  have g96 : ∀ m, idxGetG (m ++ accA) 96 = some n96 := fun m => by
+    rw [idxGetG_append m accA 96 (by
+      omega), show (96:Nat) = 91 + [n95, n94, n93, n92, n91].length from rfl]
+    exact lp_st acc hl91
+      n96 [n113, n112, n111, n110, n109, n108, n107, n106, n105, n104, n103, n102, n101, n100, n99,
+      n98, n97] _
+  have g100 : ∀ m, idxGetG (m ++ accA) 100 = some n100 := fun m => by
+    rw [idxGetG_append m accA 100
+      (by omega), show (100:Nat) = 91 + [n99, n98, n97, n96, n95, n94, n93, n92, n91].length from
+      rfl]
+    exact lp_st acc hl91 n100 [n113, n112, n111, n110, n109, n108, n107, n106, n105, n104,
+      n103, n102, n101] _
+  have g113 : ∀ m, idxGetG (m ++ accA) 113 = some n113 := fun m => by
+    rw [idxGetG_append m accA 113
+      (by omega), show (113:Nat) = 91 + [n112, n111, n110, n109, n108, n107, n106, n105, n104, n103,
+      n102, n101, n100, n99, n98, n97, n96, n95, n94, n93, n92, n91].length from rfl]
+    exact lp_hd acc
+      hl91 n113 _
   -- Chunk B: nodes 114..132 (19 nodes -> Mp4=124, dM4_dx5=132)
   obtain ⟨n114, h114⟩ := opaque_fn (fun x => n100 x * n95 x)
   obtain ⟨n115, h115⟩ := opaque_fn (fun x => rho (x 1) * x 2)
@@ -698,6 +722,133 @@ private theorem fold_simplex_part4 (acc : List ((Fin 6 → ℝ) → ℝ)) (hinv 
       h107, h106, h105, h104, h103, h102, h101, h100, h99, h98, h97, h96, h95, h94, h93, h92, h91,
       A1, A2, A3, D, InvD, D41, D42, D43, x4s, y4s]
 
+private theorem fold_simplex_final_block
+    (accD acc91 : List ((Fin 6 → ℝ) → ℝ)) (hinv : SimplexPreInv acc91)
+    (hlD : accD.length = 178)
+    (go91D : ∀ m idx, idx < 91 → idxGetG (m ++ accD) idx = idxGetG acc91 idx)
+    (A1 A2 A3 D41 D42 D43 InvD f44_45 n158 n159 n160 n164 n177 : (Fin 6 → ℝ) → ℝ)
+    (g154D : ∀ m, idxGetG (m ++ accD) 154 = some f44_45)
+    (g158D : ∀ m, idxGetG (m ++ accD) 158 = some n158)
+    (g159D : ∀ m, idxGetG (m ++ accD) 159 = some n159)
+    (g160D : ∀ m, idxGetG (m ++ accD) 160 = some n160)
+    (g164D : ∀ m, idxGetG (m ++ accD) 164 = some n164)
+    (g177D : ∀ m, idxGetG (m ++ accD) 177 = some n177)
+    (n178 n179 n180 n181 n182 n183 n184 n185 n186 n187 n188 n189 n190 : (Fin 6 → ℝ) → ℝ)
+    (n191 n192 n193 n194 n195 n196 n197 n198 n199 n200 n201 n202 : (Fin 6 → ℝ) → ℝ)
+    (h178 : n178 = fun x => n164 x * n159 x)
+    (h179 : n179 = fun x => rho (x 2) * x 0)
+    (h180 : n180 = fun x => A1 x * A2 x)
+    (h181 : n181 = fun x => n180 x + D43 x)
+    (h182 : n182 = fun x => n179 x * n181 x)
+    (h183 : n183 = fun x => n178 x - n182 x)
+    (h184 : n184 = fun x => rho (x 0) * x 2)
+    (h185 : n185 = fun x => A3 x * A2 x)
+    (h186 : n186 = fun x => n185 x + D41 x)
+    (h187 : n187 = fun x => n184 x * n186 x)
+    (h188 : n188 = fun x => n183 x - n187 x)
+    (h189 : n189 = fun x => 2 * n159 x)
+    (h190 : n190 = fun x => n189 x * n160 x)
+    (h191 : n191 = fun x => D42 x * InvD x)
+    (h192 : n192 = fun x => n190 x + n191 x)
+    (h193 : n193 = fun x => (x 4 * x 4) * n192 x)
+    (h194 : n194 = fun x => n193 x - 1)
+    (h195 : n195 = fun x => n177 x * n194 x)
+    (h196 : n196 = fun x => 2 * (x 4 * x 4))
+    (h197 : n197 = fun x => n196 x * n188 x)
+    (h198 : n198 = fun x => n195 x - n197 x)
+    (h199 : n199 = fun x => x 0 * n158 x)
+    (h200 : n200 = fun x => (n199 x)⁻¹)
+    (h201 : n201 = fun x => n198 x * n200 x)
+    (h202 : n202 = fun x => f44_45 x + n201 x) :
+    FoldI evalLpFunI
+      [mk2 4 164 159, mk2 4 90 0, mk2 4 29 31, mk2 2 180 81, mk2 4 179 181, mk2 3 178 182,
+       mk2 4 84 2, mk2 4 33 31, mk2 2 185 63, mk2 4 184 186, mk2 3 183 187,
+       mk2 4 14 159, mk2 4 189 160, mk2 4 72 49, mk2 2 190 191, mk2 4 10 192, mk2 3 193 13,
+       mk2 4 177 194, mk2 4 14 10, mk2 4 196 188, mk2 3 195 197, mk2 4 0 158, mk2 5 199 0,
+       mk2 4 198 200, mk2 2 154 201] accD = some
+        (n202 :: [n201, n200, n199, n198, n197, n196, n195, n194, n193, n192, n191,
+      n190, n189, n188, n187, n186, n185, n184, n183, n182, n181, n180,
+      n179, n178] ++ accD) := by
+  refine fold_cons_start ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app
+    ?_
+    (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_
+    (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_
+    (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_
+    (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_
+      rfl))))))))))))))))))))))))
+  · simp only [evalLpFunI, evalLpFun, mk2]; rw [show accD = [] ++ accD from rfl, g164D [], g159D
+    [], h178]
+  · simp only [evalLpFunI, evalLpFun, mk2]; rw [go91D _ 90 (by omega), hinv.he3, go91D _ 0 (by
+    omega), hy_at hinv.toLpPreludeInv 0 0, h179]
+  · simp only [evalLpFunI, evalLpFun, mk2]; rw [go91D _ 29 (by omega), hinv.ha1, go91D _ 31 (by
+    omega), hinv.ha2, h180]
+  · simp only [evalLpFunI, evalLpFun, mk2]; rw [show (180:Nat) = 178 + [n179, n178].length from
+    rfl, lp_hd accD hlD n180 _, go91D _ 81 (by omega), hinv.hd43, h181]
+  · simp only [evalLpFunI, evalLpFun, mk2]; rw [show (179:Nat) = 178 + [n178].length from rfl,
+    lp_st accD hlD n179 [n181, n180] _, show (181:Nat) = 178 + [n180, n179, n178].length from rfl,
+    lp_hd accD hlD n181 _, h182]
+  · simp only [evalLpFunI, evalLpFun, mk2]; rw [show (178:Nat) = 178 + [].length from rfl, lp_st
+    accD hlD n178 [n182, n181, n180, n179] [], show (182:Nat) = 178 + [n181, n180, n179,
+    n178].length from rfl, lp_hd accD hlD n182 _, h183]
+  · simp only [evalLpFunI, evalLpFun, mk2]; rw [go91D _ 84 (by omega), hinv.he1, go91D _ 2 (by
+    omega), hy_at hinv.toLpPreludeInv 2 2, h184]
+  · simp only [evalLpFunI, evalLpFun, mk2]; rw [go91D _ 33 (by omega), hinv.ha3, go91D _ 31 (by
+    omega), hinv.ha2, h185]
+  · simp only [evalLpFunI, evalLpFun, mk2]; rw [show (185:Nat) = 178 + [n184, n183, n182, n181,
+    n180, n179, n178].length from rfl, lp_hd accD hlD n185 _, go91D _ 63 (by omega), hinv.hd41,
+    h186]
+  · simp only [evalLpFunI, evalLpFun, mk2]; rw [show (184:Nat) = 178 + [n183, n182, n181, n180,
+    n179, n178].length from rfl, lp_st accD hlD n184 [n186, n185] _, show (186:Nat) = 178 + [n185,
+    n184, n183, n182, n181, n180, n179, n178].length from rfl, lp_hd accD hlD n186 _, h187]
+  · simp only [evalLpFunI, evalLpFun, mk2]; rw [show (183:Nat) = 178 + [n182, n181, n180, n179,
+    n178].length from rfl, lp_st accD hlD n183 [n187, n186, n185, n184] _, show (187:Nat) = 178 +
+    [n186, n185, n184, n183, n182, n181, n180, n179, n178].length from rfl, lp_hd accD hlD n187 _,
+    h188]
+  · simp only [evalLpFunI, evalLpFun, mk2]; rw [go91D _ 14 (by omega), hinv.hc2, g159D _, h189]
+  · simp only [evalLpFunI, evalLpFun, mk2]; rw [show (189:Nat) = 178 + [n188, n187, n186, n185,
+    n184, n183, n182, n181, n180, n179, n178].length from rfl, lp_hd accD hlD n189 _, g160D _,
+    h190]
+  · simp only [evalLpFunI, evalLpFun, mk2]; rw [go91D _ 72 (by omega), hinv.hd42, go91D _ 49 (by
+    omega), hinv.hInvD, h191]
+  · simp only [evalLpFunI, evalLpFun, mk2]; rw [show (190:Nat) = 178 + [n189, n188, n187, n186,
+    n185, n184, n183, n182, n181, n180, n179, n178].length from rfl, lp_st accD hlD n190 [n191] _,
+    show (191:Nat) = 178 + [n190, n189, n188, n187, n186, n185, n184, n183, n182, n181, n180,
+    n179, n178].length from rfl, lp_hd accD hlD n191 _, h192]
+  · simp only [evalLpFunI, evalLpFun, mk2]; rw [go91D _ 10 (by omega), hx_at hinv.toLpPreludeInv 4
+    10, show (192:Nat) = 178 + [n191, n190, n189, n188, n187, n186, n185, n184, n183, n182, n181,
+    n180, n179, n178].length from rfl, lp_hd accD hlD n192 _, h193]
+  · simp only [evalLpFunI, evalLpFun, mk2]; rw [show (193:Nat) = 178 + [n192, n191, n190, n189,
+    n188, n187, n186, n185, n184, n183, n182, n181, n180, n179, n178].length from rfl, lp_hd accD
+    hlD n193 _, go91D _ 13 (by omega), hinv.hc1, h194]
+  · simp only [evalLpFunI, evalLpFun, mk2]; rw [g177D _, show (194:Nat) = 178 + [n193, n192, n191,
+    n190, n189, n188, n187, n186, n185, n184, n183, n182, n181, n180, n179, n178].length from rfl,
+    lp_hd accD hlD n194 _, h195]
+  · simp only [evalLpFunI, evalLpFun, mk2]; rw [go91D _ 14 (by omega), hinv.hc2, go91D _ 10 (by
+    omega), hx_at hinv.toLpPreludeInv 4 10, h196]
+  · simp only [evalLpFunI, evalLpFun, mk2]; rw [show (196:Nat) = 178 + [n195, n194, n193, n192,
+    n191, n190, n189, n188, n187, n186, n185, n184, n183, n182, n181, n180, n179, n178].length
+    from rfl, lp_hd accD hlD n196 _, show (188:Nat) = 178 + [n187, n186, n185, n184, n183, n182,
+    n181, n180, n179, n178].length from rfl, lp_st accD hlD n188 [n196, n195, n194, n193, n192,
+    n191, n190, n189] _, h197]
+  · simp only [evalLpFunI, evalLpFun, mk2]; rw [show (195:Nat) = 178 + [n194, n193, n192, n191,
+    n190, n189, n188, n187, n186, n185, n184, n183, n182, n181, n180, n179, n178].length from rfl,
+    lp_st accD hlD n195 [n197, n196] _, show (197:Nat) = 178 + [n196, n195, n194, n193, n192,
+    n191, n190, n189, n188, n187, n186, n185, n184, n183, n182, n181, n180, n179, n178].length
+    from rfl, lp_hd accD hlD n197 _, h198]
+  · simp only [evalLpFunI, evalLpFun, mk2]; rw [go91D _ 0 (by omega), hy_at hinv.toLpPreludeInv 0
+    0, g158D _, h199]
+  · simp only [evalLpFunI, evalLpFun, mk2]; rw [show (199:Nat) = 178 + [n198, n197, n196, n195,
+    n194, n193, n192, n191, n190, n189, n188, n187, n186, n185, n184, n183, n182, n181, n180,
+    n179, n178].length from rfl, lp_hd accD hlD n199 _, h200]
+  · simp only [evalLpFunI, evalLpFun, mk2]; rw [show (198:Nat) = 178 + [n197, n196, n195, n194,
+    n193, n192, n191, n190, n189, n188, n187, n186, n185, n184, n183, n182, n181, n180, n179,
+    n178].length from rfl, lp_st accD hlD n198 [n200, n199] _, show (200:Nat) = 178 + [n199, n198,
+    n197, n196, n195, n194, n193, n192, n191, n190, n189, n188, n187, n186, n185, n184, n183,
+    n182, n181, n180, n179, n178].length from rfl, lp_hd accD hlD n200 _, h201]
+  · simp only [evalLpFunI, evalLpFun, mk2]; rw [g154D _, show (201:Nat) = 178 + [n200, n199, n198,
+    n197, n196, n195, n194, n193, n192, n191, n190, n189, n188, n187, n186, n185, n184, n183,
+    n182, n181, n180, n179, n178].length from rfl, lp_hd accD hlD n201 _, h202]
+
 private theorem fold_simplex_part5 (acc : List ((Fin 6 → ℝ) → ℝ)) (acc91 : List ((Fin 6 → ℝ) → ℝ))
     (f44_45 : (Fin 6 → ℝ) → ℝ) (hinv : SimplexPreInv acc91) (hl : acc.length = 155)
     (hsuf : ∀ idx, idx < 91 → idxGetG acc idx = idxGetG acc91 idx)
@@ -845,28 +996,39 @@ private theorem fold_simplex_part5 (acc : List ((Fin 6 → ℝ) → ℝ)) (acc91
   have hlD : accD.length = 178 := by simp [accD, mD, hl]
   have go91D : ∀ m idx, idx < 91 → idxGetG (m ++ accD) idx = idxGetG acc91 idx := fun m idx h => by
     rw [show m ++ accD = (m ++ mD) ++ acc by simp [accD, List.append_assoc]]; exact go91 _ idx h
-  have g154D : ∀ m, idxGetG (m ++ accD) 154 = some f44_45 := fun m => by rw [show m ++ accD = (m ++
-    mD) ++ acc by simp [accD, List.append_assoc], idxGetG_append _ acc 154 (by omega), hg154]
-  have g158D : ∀ m, idxGetG (m ++ accD) 158 = some n158 := fun m => by rw [idxGetG_append m accD 158
-    (by omega), show (158:Nat) = 155 + [n157, n156, n155].length from rfl]; exact lp_st acc hl n158
-    [n177, n176, n175, n174, n173, n172, n171, n170, n169, n168, n167, n166, n165, n164, n163, n162,
-    n161, n160, n159] _
-  have g159D : ∀ m, idxGetG (m ++ accD) 159 = some n159 := fun m => by rw [idxGetG_append m accD 159
-    (by omega), show (159:Nat) = 155 + [n158, n157, n156, n155].length from rfl]; exact lp_st acc hl
-    n159 [n177, n176, n175, n174, n173, n172, n171, n170, n169, n168, n167, n166, n165, n164, n163,
-    n162, n161, n160] _
-  have g160D : ∀ m, idxGetG (m ++ accD) 160 = some n160 := fun m => by rw [idxGetG_append m accD 160
-    (by omega), show (160:Nat) = 155 + [n159, n158, n157, n156, n155].length from rfl]; exact lp_st
-    acc hl n160 [n177, n176, n175, n174, n173, n172, n171, n170, n169, n168, n167, n166, n165, n164,
-    n163, n162, n161] _
-  have g164D : ∀ m, idxGetG (m ++ accD) 164 = some n164 := fun m => by rw [idxGetG_append m accD 164
-    (by omega), show (164:Nat) = 155 + [n163, n162, n161, n160, n159, n158, n157, n156, n155].length
-    from rfl]; exact lp_st acc hl n164 [n177, n176, n175, n174, n173, n172, n171, n170, n169, n168,
-    n167, n166, n165] _
-  have g177D : ∀ m, idxGetG (m ++ accD) 177 = some n177 := fun m => by rw [idxGetG_append m accD 177
-    (by omega), show (177:Nat) = 155 + [n176, n175, n174, n173, n172, n171, n170, n169, n168, n167,
-    n166, n165, n164, n163, n162, n161, n160, n159, n158, n157, n156, n155].length from rfl]; exact
-    lp_hd acc hl n177 _
+  have g154D : ∀ m, idxGetG (m ++ accD) 154 = some f44_45 := fun m => by
+    rw [show m ++ accD = (m ++
+      mD) ++ acc by simp [accD, List.append_assoc], idxGetG_append _ acc 154 (by omega), hg154]
+  have g158D : ∀ m, idxGetG (m ++ accD) 158 = some n158 := fun m => by
+    rw [idxGetG_append m accD 158
+      (by omega), show (158:Nat) = 155 + [n157, n156, n155].length from rfl]
+    exact lp_st acc hl n158
+      [n177, n176, n175, n174, n173, n172, n171, n170, n169, n168, n167, n166, n165, n164, n163, n162,
+      n161, n160, n159] _
+  have g159D : ∀ m, idxGetG (m ++ accD) 159 = some n159 := fun m => by
+    rw [idxGetG_append m accD 159
+      (by omega), show (159:Nat) = 155 + [n158, n157, n156, n155].length from rfl]
+    exact lp_st acc hl
+      n159 [n177, n176, n175, n174, n173, n172, n171, n170, n169, n168, n167, n166, n165, n164, n163,
+      n162, n161, n160] _
+  have g160D : ∀ m, idxGetG (m ++ accD) 160 = some n160 := fun m => by
+    rw [idxGetG_append m accD 160
+      (by omega), show (160:Nat) = 155 + [n159, n158, n157, n156, n155].length from rfl]
+    exact lp_st
+      acc hl n160 [n177, n176, n175, n174, n173, n172, n171, n170, n169, n168, n167, n166, n165, n164,
+      n163, n162, n161] _
+  have g164D : ∀ m, idxGetG (m ++ accD) 164 = some n164 := fun m => by
+    rw [idxGetG_append m accD 164
+      (by omega), show (164:Nat) = 155 + [n163, n162, n161, n160, n159, n158, n157, n156, n155].length
+      from rfl]
+    exact lp_st acc hl n164 [n177, n176, n175, n174, n173, n172, n171, n170, n169, n168,
+      n167, n166, n165] _
+  have g177D : ∀ m, idxGetG (m ++ accD) 177 = some n177 := fun m => by
+    rw [idxGetG_append m accD 177
+      (by omega), show (177:Nat) = 155 + [n176, n175, n174, n173, n172, n171, n170, n169, n168, n167,
+      n166, n165, n164, n163, n162, n161, n160, n159, n158, n157, n156, n155].length from rfl]
+    exact
+      lp_hd acc hl n177 _
   -- Chunk E: nodes 178..202 (25 nodes -> Mp5=188, t55=201, root=202)
   obtain ⟨n178, h178⟩ := opaque_fn (fun x => n164 x * n159 x)
   obtain ⟨n179, h179⟩ := opaque_fn (fun x => rho (x 2) * x 0)
@@ -895,91 +1057,12 @@ private theorem fold_simplex_part5 (acc : List ((Fin 6 → ℝ) → ℝ)) (acc91
   obtain ⟨n202, h202⟩ := opaque_fn (fun x => f44_45 x + n201 x)
   set mE := [n201, n200, n199, n198, n197, n196, n195, n194, n193, n192, n191, n190, n189, n188,
     n187, n186, n185, n184, n183, n182, n181, n180, n179, n178]
-  have hfE : FoldI evalLpFunI
-      [mk2 4 164 159, mk2 4 90 0, mk2 4 29 31, mk2 2 180 81, mk2 4 179 181, mk2 3 178 182,
-       mk2 4 84 2, mk2 4 33 31, mk2 2 185 63, mk2 4 184 186, mk2 3 183 187,
-       mk2 4 14 159, mk2 4 189 160, mk2 4 72 49, mk2 2 190 191, mk2 4 10 192, mk2 3 193 13,
-       mk2 4 177 194, mk2 4 14 10, mk2 4 196 188, mk2 3 195 197, mk2 4 0 158, mk2 5 199 0,
-       mk2 4 198 200, mk2 2 154 201] accD = some (n202 :: mE ++ accD) := by
-    refine fold_cons_start ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app
-      ?_
-      (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_
-      (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_
-      (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_
-      (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_
-        rfl))))))))))))))))))))))))
-    · simp only [evalLpFunI, evalLpFun, mk2]; rw [show accD = [] ++ accD from rfl, g164D [], g159D
-      [], h178]
-    · simp only [evalLpFunI, evalLpFun, mk2]; rw [go91D _ 90 (by omega), hinv.he3, go91D _ 0 (by
-      omega), hy_at hinv.toLpPreludeInv 0 0, h179]
-    · simp only [evalLpFunI, evalLpFun, mk2]; rw [go91D _ 29 (by omega), hinv.ha1, go91D _ 31 (by
-      omega), hinv.ha2, h180]
-    · simp only [evalLpFunI, evalLpFun, mk2]; rw [show (180:Nat) = 178 + [n179, n178].length from
-      rfl, lp_hd accD hlD n180 _, go91D _ 81 (by omega), hinv.hd43, h181]
-    · simp only [evalLpFunI, evalLpFun, mk2]; rw [show (179:Nat) = 178 + [n178].length from rfl,
-      lp_st accD hlD n179 [n181, n180] _, show (181:Nat) = 178 + [n180, n179, n178].length from rfl,
-      lp_hd accD hlD n181 _, h182]
-    · simp only [evalLpFunI, evalLpFun, mk2]; rw [show (178:Nat) = 178 + [].length from rfl, lp_st
-      accD hlD n178 [n182, n181, n180, n179] [], show (182:Nat) = 178 + [n181, n180, n179,
-      n178].length from rfl, lp_hd accD hlD n182 _, h183]
-    · simp only [evalLpFunI, evalLpFun, mk2]; rw [go91D _ 84 (by omega), hinv.he1, go91D _ 2 (by
-      omega), hy_at hinv.toLpPreludeInv 2 2, h184]
-    · simp only [evalLpFunI, evalLpFun, mk2]; rw [go91D _ 33 (by omega), hinv.ha3, go91D _ 31 (by
-      omega), hinv.ha2, h185]
-    · simp only [evalLpFunI, evalLpFun, mk2]; rw [show (185:Nat) = 178 + [n184, n183, n182, n181,
-      n180, n179, n178].length from rfl, lp_hd accD hlD n185 _, go91D _ 63 (by omega), hinv.hd41,
-      h186]
-    · simp only [evalLpFunI, evalLpFun, mk2]; rw [show (184:Nat) = 178 + [n183, n182, n181, n180,
-      n179, n178].length from rfl, lp_st accD hlD n184 [n186, n185] _, show (186:Nat) = 178 + [n185,
-      n184, n183, n182, n181, n180, n179, n178].length from rfl, lp_hd accD hlD n186 _, h187]
-    · simp only [evalLpFunI, evalLpFun, mk2]; rw [show (183:Nat) = 178 + [n182, n181, n180, n179,
-      n178].length from rfl, lp_st accD hlD n183 [n187, n186, n185, n184] _, show (187:Nat) = 178 +
-      [n186, n185, n184, n183, n182, n181, n180, n179, n178].length from rfl, lp_hd accD hlD n187 _,
-      h188]
-    · simp only [evalLpFunI, evalLpFun, mk2]; rw [go91D _ 14 (by omega), hinv.hc2, g159D _, h189]
-    · simp only [evalLpFunI, evalLpFun, mk2]; rw [show (189:Nat) = 178 + [n188, n187, n186, n185,
-      n184, n183, n182, n181, n180, n179, n178].length from rfl, lp_hd accD hlD n189 _, g160D _,
-      h190]
-    · simp only [evalLpFunI, evalLpFun, mk2]; rw [go91D _ 72 (by omega), hinv.hd42, go91D _ 49 (by
-      omega), hinv.hInvD, h191]
-    · simp only [evalLpFunI, evalLpFun, mk2]; rw [show (190:Nat) = 178 + [n189, n188, n187, n186,
-      n185, n184, n183, n182, n181, n180, n179, n178].length from rfl, lp_st accD hlD n190 [n191] _,
-      show (191:Nat) = 178 + [n190, n189, n188, n187, n186, n185, n184, n183, n182, n181, n180,
-      n179, n178].length from rfl, lp_hd accD hlD n191 _, h192]
-    · simp only [evalLpFunI, evalLpFun, mk2]; rw [go91D _ 10 (by omega), hx_at hinv.toLpPreludeInv 4
-      10, show (192:Nat) = 178 + [n191, n190, n189, n188, n187, n186, n185, n184, n183, n182, n181,
-      n180, n179, n178].length from rfl, lp_hd accD hlD n192 _, h193]
-    · simp only [evalLpFunI, evalLpFun, mk2]; rw [show (193:Nat) = 178 + [n192, n191, n190, n189,
-      n188, n187, n186, n185, n184, n183, n182, n181, n180, n179, n178].length from rfl, lp_hd accD
-      hlD n193 _, go91D _ 13 (by omega), hinv.hc1, h194]
-    · simp only [evalLpFunI, evalLpFun, mk2]; rw [g177D _, show (194:Nat) = 178 + [n193, n192, n191,
-      n190, n189, n188, n187, n186, n185, n184, n183, n182, n181, n180, n179, n178].length from rfl,
-      lp_hd accD hlD n194 _, h195]
-    · simp only [evalLpFunI, evalLpFun, mk2]; rw [go91D _ 14 (by omega), hinv.hc2, go91D _ 10 (by
-      omega), hx_at hinv.toLpPreludeInv 4 10, h196]
-    · simp only [evalLpFunI, evalLpFun, mk2]; rw [show (196:Nat) = 178 + [n195, n194, n193, n192,
-      n191, n190, n189, n188, n187, n186, n185, n184, n183, n182, n181, n180, n179, n178].length
-      from rfl, lp_hd accD hlD n196 _, show (188:Nat) = 178 + [n187, n186, n185, n184, n183, n182,
-      n181, n180, n179, n178].length from rfl, lp_st accD hlD n188 [n196, n195, n194, n193, n192,
-      n191, n190, n189] _, h197]
-    · simp only [evalLpFunI, evalLpFun, mk2]; rw [show (195:Nat) = 178 + [n194, n193, n192, n191,
-      n190, n189, n188, n187, n186, n185, n184, n183, n182, n181, n180, n179, n178].length from rfl,
-      lp_st accD hlD n195 [n197, n196] _, show (197:Nat) = 178 + [n196, n195, n194, n193, n192,
-      n191, n190, n189, n188, n187, n186, n185, n184, n183, n182, n181, n180, n179, n178].length
-      from rfl, lp_hd accD hlD n197 _, h198]
-    · simp only [evalLpFunI, evalLpFun, mk2]; rw [go91D _ 0 (by omega), hy_at hinv.toLpPreludeInv 0
-      0, g158D _, h199]
-    · simp only [evalLpFunI, evalLpFun, mk2]; rw [show (199:Nat) = 178 + [n198, n197, n196, n195,
-      n194, n193, n192, n191, n190, n189, n188, n187, n186, n185, n184, n183, n182, n181, n180,
-      n179, n178].length from rfl, lp_hd accD hlD n199 _, h200]
-    · simp only [evalLpFunI, evalLpFun, mk2]; rw [show (198:Nat) = 178 + [n197, n196, n195, n194,
-      n193, n192, n191, n190, n189, n188, n187, n186, n185, n184, n183, n182, n181, n180, n179,
-      n178].length from rfl, lp_st accD hlD n198 [n200, n199] _, show (200:Nat) = 178 + [n199, n198,
-      n197, n196, n195, n194, n193, n192, n191, n190, n189, n188, n187, n186, n185, n184, n183,
-      n182, n181, n180, n179, n178].length from rfl, lp_hd accD hlD n200 _, h201]
-    · simp only [evalLpFunI, evalLpFun, mk2]; rw [g154D _, show (201:Nat) = 178 + [n200, n199, n198,
-      n197, n196, n195, n194, n193, n192, n191, n190, n189, n188, n187, n186, n185, n184, n183,
-      n182, n181, n180, n179, n178].length from rfl, lp_hd accD hlD n201 _, h202]
+  have hfE := fold_simplex_final_block accD acc91 hinv hlD go91D
+    A1 A2 A3 D41 D42 D43 InvD f44_45 n158 n159 n160 n164 n177 g154D g158D g159D g160D g164D g177D
+    n178 n179 n180 n181 n182 n183 n184 n185 n186 n187 n188 n189 n190
+    n191 n192 n193 n194 n195 n196 n197 n198 n199 n200 n201 n202
+    h178 h179 h180 h181 h182 h183 h184 h185 h186 h187 h188 h189 h190 h191
+    h192 h193 h194 h195 h196 h197 h198 h199 h200 h201 h202
   refine ⟨n202, mE ++ accD, ?_, fun x => ?_⟩
   · have hall := fold_append_chain hfD hfE
     dsimp only [bPart5]; simpa [accD, List.append_assoc] using hall

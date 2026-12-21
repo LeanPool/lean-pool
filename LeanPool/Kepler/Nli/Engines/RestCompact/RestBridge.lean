@@ -310,7 +310,7 @@ theorem restCornerDom_of_bounds {x : Fin 6 → ℝ}
     (by nlinarith) (by nlinarith)
     (hsq 1).1 (hsq 1).2 (hsq 2).1 (hsq 2).2 (hsq 3).1 (hsq 3).2 (hsq 4).1 (hsq 4).2 (hsq 5).1 (hsq
       5).2
-  exact ⟨h0l, h0h, hrng, by show 0 < deltaX _ _ _ _ _ _; linarith⟩
+  exact ⟨h0l, h0h, hrng, by change 0 < deltaX _ _ _ _ _ _; linarith⟩
 
 theorem restCornerDom_of_hminus {x : Fin 6 → ℝ}
     (h0l : 2 * hminus ≤ x 0) (h0h : x 0 ≤ 2 * hplus)
@@ -402,7 +402,7 @@ theorem dX_box_pos_wide8001 {x : Fin 6 → ℝ}
     rw [deltaX_sym_26_35 (x 0 * x 0) (x 1 * x 1) (x 2 * x 2) (x 3 * x 3) (x 4 * x 4) (a 5),
         deltaX_sym_26_35 (x 0 * x 0) (x 1 * x 1) (x 2 * x 2) (x 3 * x 3) (x 4 * x 4) (x 5 * x 5)]
     exact h
-  show 0 < deltaX (x 0 * x 0) (x 1 * x 1) (x 2 * x 2) (x 3 * x 3) (x 4 * x 4) (x 5 * x 5)
+  change 0 < deltaX (x 0 * x 0) (x 1 * x 1) (x 2 * x 2) (x 3 * x 3) (x 4 * x 4) (x 5 * x 5)
   linarith [(hd_rng 1).2, (hd_rng 2).2, (hd_rng 3).2, (hd_rng 4).2, (hd_rng 5).2]
 
 /-! ## 2. `restGamma4F`, Equality to `restGamma4Target`, and Continuity -/
@@ -593,24 +593,39 @@ theorem restGamma4F_continuousOn (cfg : RestFormulaCfg) {S : Set (Fin 6 → ℝ)
     (fun x hx => hpos x hx 0) (fun x hx => hdel x hx)
   have hd1 : ContinuousOn (dihYPerm 1) S := dihY_continuousOn_set _ _ _ _ _ _ (hpi 1) (hpi 2) (hpi
     0) (hpi 4) (hpi 5) (hpi 3)
-    (fun x hx => hpos x hx 1) (fun x hx => by have := hdel x hx; unfold deltaXY at this; unfold
-      deltaX at this ⊢; linarith)
+    (fun x hx => hpos x hx 1) (fun x hx => by
+      have := hdel x hx
+      unfold deltaXY at this
+      unfold deltaX at this ⊢
+      linarith)
   have hd2 : ContinuousOn (dihYPerm 2) S := dihY_continuousOn_set _ _ _ _ _ _ (hpi 2) (hpi 0) (hpi
     1) (hpi 5) (hpi 3) (hpi 4)
-    (fun x hx => hpos x hx 2) (fun x hx => by have := hdel x hx; unfold deltaXY at this; unfold
-      deltaX at this ⊢; linarith)
+    (fun x hx => hpos x hx 2) (fun x hx => by
+      have := hdel x hx
+      unfold deltaXY at this
+      unfold deltaX at this ⊢
+      linarith)
   have hd3 : ContinuousOn (dihYPerm 3) S := dihY_continuousOn_set _ _ _ _ _ _ (hpi 3) (hpi 2) (hpi
     4) (hpi 0) (hpi 5) (hpi 1)
-    (fun x hx => hpos x hx 3) (fun x hx => by have := hdel x hx; unfold deltaXY at this; unfold
-      deltaX at this ⊢; linarith)
+    (fun x hx => hpos x hx 3) (fun x hx => by
+      have := hdel x hx
+      unfold deltaXY at this
+      unfold deltaX at this ⊢
+      linarith)
   have hd4 : ContinuousOn (dihYPerm 4) S := dihY_continuousOn_set _ _ _ _ _ _ (hpi 4) (hpi 0) (hpi
     5) (hpi 1) (hpi 3) (hpi 2)
-    (fun x hx => hpos x hx 4) (fun x hx => by have := hdel x hx; unfold deltaXY at this; unfold
-      deltaX at this ⊢; linarith)
+    (fun x hx => hpos x hx 4) (fun x hx => by
+      have := hdel x hx
+      unfold deltaXY at this
+      unfold deltaX at this ⊢
+      linarith)
   have hd5 : ContinuousOn (dihYPerm 5) S := dihY_continuousOn_set _ _ _ _ _ _ (hpi 5) (hpi 0) (hpi
     4) (hpi 2) (hpi 3) (hpi 1)
-    (fun x hx => hpos x hx 5) (fun x hx => by have := hdel x hx; unfold deltaXY at this; unfold
-      deltaX at this ⊢; linarith)
+    (fun x hx => hpos x hx 5) (fun x hx => by
+      have := hdel x hx
+      unfold deltaXY at this
+      unfold deltaX at this ⊢
+      linarith)
   have hdelC : ContinuousOn deltaXY S := by
     unfold deltaXY deltaX
     have hs : ∀ i : Fin 6, ContinuousOn (fun x : Fin 6 → ℝ => x i * x i) S := fun i => (hpi i).mul
@@ -700,16 +715,21 @@ private theorem weightedTetraF_hasDerivWithinAt_0 (gR : ℝ) (w : Fin 6 → ℝ 
     gR).hasDerivWithinAt (s := Set.Iic (x 0))
   have hd0 := hw0.mul ((dihY_hasDerivAt_y1 (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) (hpos 0)
     hdY).hasDerivWithinAt (s := Set.Iic (x 0)))
-  have hd1 := ((dihY_hasDerivAt_y3 (x 1) (x 2) (x 0) (x 4) (x 5) (x 3) (hpos 1) (by rw
-    [g4d_deltaY_p231564]; exact hdY)).const_mul (w 1 (x 1))).hasDerivWithinAt (s := Set.Iic (x 0))
-  have hd2 := ((dihY_hasDerivAt_y2 (x 2) (x 0) (x 1) (x 5) (x 3) (x 4) (hpos 2) (by rw
-    [g4d_deltaY_p312645]; exact hdY)).const_mul (w 2 (x 2))).hasDerivWithinAt (s := Set.Iic (x 0))
-  have hd3 := ((dihY_hasDerivAt_y4 (x 3) (x 2) (x 4) (x 0) (x 5) (x 1) (hpos 3) (by rw
-    [g4d_deltaY_p435162]; exact hdY)).const_mul (w 3 (x 3))).hasDerivWithinAt (s := Set.Iic (x 0))
-  have hd4 := ((dihY_hasDerivAt_y2 (x 4) (x 0) (x 5) (x 1) (x 3) (x 2) (hpos 4) (by rw
-    [g4d_deltaY_p516243]; exact hdY)).const_mul (w 4 (x 4))).hasDerivWithinAt (s := Set.Iic (x 0))
-  have hd5 := ((dihY_hasDerivAt_y2 (x 5) (x 0) (x 4) (x 2) (x 3) (x 1) (hpos 5) (by rw
-    [g4d_deltaY_p615342]; exact hdY)).const_mul (w 5 (x 5))).hasDerivWithinAt (s := Set.Iic (x 0))
+  have hd1 := ((dihY_hasDerivAt_y3 (x 1) (x 2) (x 0) (x 4) (x 5) (x 3) (hpos 1) (by
+    rw [g4d_deltaY_p231564]
+    exact hdY)).const_mul (w 1 (x 1))).hasDerivWithinAt (s := Set.Iic (x 0))
+  have hd2 := ((dihY_hasDerivAt_y2 (x 2) (x 0) (x 1) (x 5) (x 3) (x 4) (hpos 2) (by
+    rw [g4d_deltaY_p312645]
+    exact hdY)).const_mul (w 2 (x 2))).hasDerivWithinAt (s := Set.Iic (x 0))
+  have hd3 := ((dihY_hasDerivAt_y4 (x 3) (x 2) (x 4) (x 0) (x 5) (x 1) (hpos 3) (by
+    rw [g4d_deltaY_p435162]
+    exact hdY)).const_mul (w 3 (x 3))).hasDerivWithinAt (s := Set.Iic (x 0))
+  have hd4 := ((dihY_hasDerivAt_y2 (x 4) (x 0) (x 5) (x 1) (x 3) (x 2) (hpos 4) (by
+    rw [g4d_deltaY_p516243]
+    exact hdY)).const_mul (w 4 (x 4))).hasDerivWithinAt (s := Set.Iic (x 0))
+  have hd5 := ((dihY_hasDerivAt_y2 (x 5) (x 0) (x 4) (x 2) (x 3) (x 1) (hpos 5) (by
+    rw [g4d_deltaY_p615342]
+    exact hdY)).const_mul (w 5 (x 5))).hasDerivWithinAt (s := Set.Iic (x 0))
   have htot := ((((((hv.add_const ((8 * mm1) * gR)).add hd0).add hd1).add hd2).add hd3).add hd4).add
     hd5
   refine htot.congr_deriv ?_
@@ -871,13 +891,97 @@ private theorem weightedTetraF_axisPerm (axis : Fin 6) (gR : ℝ) (w : Fin 6 →
 private theorem lmfun_div2_hasDerivWithinAt_le {y : ℝ} (hy : y ≤ 2 * h0) :
     HasDerivWithinAt (fun t => lmfun (t / 2)) (-(1 / (h0 - 1)) / 2) (Set.Iic y) y := by
   have heq : Set.EqOn (fun t => lmfun (t / 2)) (fun t => (h0 - t / 2) / (h0 - 1)) (Set.Iic y) := by
-    intro t ht; dsimp only; unfold lmfun; simp only [show t / 2 ≤ h0 by linarith [Set.mem_Iic.mp
-      ht], ↓reduceIte]
+    intro t ht
+    dsimp only
+    unfold lmfun
+    simp only [show t / 2 ≤ h0 by linarith [Set.mem_Iic.mp ht], ↓reduceIte]
   have hd : HasDerivAt (fun t : ℝ => (h0 - t / 2) / (h0 - 1)) (-(1 / (h0 - 1)) / 2) y := by
     have h1 : HasDerivAt (fun t : ℝ => h0 - t / 2) (-(1 / 2 : ℝ)) y :=
       ((hasDerivAt_const y h0).sub ((hasDerivAt_id y).div_const 2)).congr_deriv (by ring)
     exact (h1.div_const (h0 - 1)).congr_deriv (by ring)
   exact hd.hasDerivWithinAt.congr heq (heq Set.self_mem_Iic)
+
+private theorem betaBumpForceY_hasDerivWithinAt_axis (axis : Fin 6)
+    (cfg : RestFormulaCfg) (x : Fin 6 → ℝ) :
+    HasDerivWithinAt
+      (fun t => if cfg.hasBump then betaBumpForceY ((Function.update x axis t) 0) 0 0
+        ((Function.update x axis t) 3) 0 0 else 0)
+      (if cfg.hasBump && (axis.val == 0 || axis.val == 3) then
+        (x axis * (1 / 2) - 63 / 50) * (if axis.val == 0 then -(125000 / 106929 : ℝ) else (125000 /
+          106929 : ℝ))
+      else 0) (Set.Iic (x axis)) (x axis) := by
+  cases hhb : cfg.hasBump
+  · simp only [Bool.false_eq_true, Bool.false_and, ↓reduceIte]; exact hasDerivWithinAt_const _ _ _
+  · simp only [↓reduceIte, Bool.true_and]
+    fin_cases axis
+    · have hfn : (fun t : ℝ => betaBumpForceY (Function.update x 0 t 0) 0 0 (Function.update x 0 t
+      3) 0 0) =
+          fun t => ((x 3 * (1 / 2) - 63 / 50) * (x 3 * (1 / 2) - 63 / 50) -
+                    (t * (1 / 2) - 63 / 50) * (t * (1 / 2) - 63 / 50)) * (125000 / 106929 : ℝ) :=
+                      by
+        funext t
+        simp only [Function.update_self, Function.update_of_ne (by decide : (3 : Fin 6) ≠ 0)]
+        unfold betaBumpForceY bump h0 hplus
+        ring
+      change HasDerivWithinAt (fun t => betaBumpForceY (Function.update x 0 t 0) 0 0
+        (Function.update x 0 t 3) 0 0)
+        ((x 0 * (1 / 2) - 63 / 50) * -(125000 / 106929 : ℝ)) (Set.Iic (x 0)) (x 0)
+      rw [hfn]
+      have hlin : HasDerivAt (fun t : ℝ => t * (1 / 2) - 63 / 50) (1 / 2) (x 0) :=
+        (((hasDerivAt_id (x 0)).mul_const (1 / 2 : ℝ)).sub_const (63 / 50 : ℝ)).congr_deriv (by
+          ring)
+      exact (((hasDerivAt_const (x 0) _).sub (hlin.mul hlin)).mul_const (125000 / 106929 : ℝ)
+        |>.congr_deriv (by ring)).hasDerivWithinAt
+    · have hfn : (fun t : ℝ => betaBumpForceY (Function.update x 1 t 0) 0 0 (Function.update x 1 t
+      3) 0 0) =
+          fun _ => betaBumpForceY (x 0) 0 0 (x 3) 0 0 := by
+        funext t; simp [Function.update]
+      change HasDerivWithinAt (fun t => betaBumpForceY (Function.update x 1 t 0) 0 0
+        (Function.update x 1 t 3) 0 0)
+        0 (Set.Iic (x 1)) (x 1)
+      rw [hfn]; exact hasDerivWithinAt_const _ _ _
+    · have hfn : (fun t : ℝ => betaBumpForceY (Function.update x 2 t 0) 0 0 (Function.update x 2 t
+      3) 0 0) =
+          fun _ => betaBumpForceY (x 0) 0 0 (x 3) 0 0 := by
+        funext t; simp [Function.update]
+      change HasDerivWithinAt (fun t => betaBumpForceY (Function.update x 2 t 0) 0 0
+        (Function.update x 2 t 3) 0 0)
+        0 (Set.Iic (x 2)) (x 2)
+      rw [hfn]; exact hasDerivWithinAt_const _ _ _
+    · have hfn : (fun t : ℝ => betaBumpForceY (Function.update x 3 t 0) 0 0 (Function.update x 3 t
+      3) 0 0) =
+          fun t => ((t * (1 / 2) - 63 / 50) * (t * (1 / 2) - 63 / 50) -
+                    (x 0 * (1 / 2) - 63 / 50) * (x 0 * (1 / 2) - 63 / 50)) * (125000 / 106929 : ℝ)
+                      := by
+        funext t
+        simp only [Function.update_self, Function.update_of_ne (by decide : (0 : Fin 6) ≠ 3)]
+        unfold betaBumpForceY bump h0 hplus
+        ring
+      change HasDerivWithinAt (fun t => betaBumpForceY (Function.update x 3 t 0) 0 0
+        (Function.update x 3 t 3) 0 0)
+        ((x 3 * (1 / 2) - 63 / 50) * (125000 / 106929 : ℝ)) (Set.Iic (x 3)) (x 3)
+      rw [hfn]
+      have hlin : HasDerivAt (fun t : ℝ => t * (1 / 2) - 63 / 50) (1 / 2) (x 3) :=
+        (((hasDerivAt_id (x 3)).mul_const (1 / 2 : ℝ)).sub_const (63 / 50 : ℝ)).congr_deriv (by
+          ring)
+      exact (((hlin.mul hlin).sub_const _).mul_const (125000 / 106929 : ℝ)
+        |>.congr_deriv (by ring)).hasDerivWithinAt
+    · have hfn : (fun t : ℝ => betaBumpForceY (Function.update x 4 t 0) 0 0 (Function.update x 4 t
+      3) 0 0) =
+          fun _ => betaBumpForceY (x 0) 0 0 (x 3) 0 0 := by
+        funext t; simp [Function.update]
+      change HasDerivWithinAt (fun t => betaBumpForceY (Function.update x 4 t 0) 0 0
+        (Function.update x 4 t 3) 0 0)
+        0 (Set.Iic (x 4)) (x 4)
+      rw [hfn]; exact hasDerivWithinAt_const _ _ _
+    · have hfn : (fun t : ℝ => betaBumpForceY (Function.update x 5 t 0) 0 0 (Function.update x 5 t
+      3) 0 0) =
+          fun _ => betaBumpForceY (x 0) 0 0 (x 3) 0 0 := by
+        funext t; simp [Function.update]
+      change HasDerivWithinAt (fun t => betaBumpForceY (Function.update x 5 t 0) 0 0
+        (Function.update x 5 t 3) 0 0)
+        0 (Set.Iic (x 5)) (x 5)
+      rw [hfn]; exact hasDerivWithinAt_const _ _ _
 
 /-- **Universal 6-Axis Left Derivative of `restGamma4F`**:
 Works for EVERY `axis : Fin 6`, arbitrary `cfg : RestFormulaCfg`, and BOTH `lmMask axis = true`
@@ -962,79 +1066,7 @@ theorem restGamma4F_hasDerivWithinAt_axis (axis : Fin 6) (cfg : RestFormulaCfg) 
     (by rwa [hxp0, axisPerm_0])
   rw [hxp0, ← hwt_eq] at hwt_d
   -- Bump term derivative:
-  have hbmp_d : HasDerivWithinAt
-      (fun t => if cfg.hasBump then betaBumpForceY ((Function.update x axis t) 0) 0 0
-        ((Function.update x axis t) 3) 0 0 else 0)
-      (if cfg.hasBump && (axis.val == 0 || axis.val == 3) then
-        (x axis * (1 / 2) - 63 / 50) * (if axis.val == 0 then -(125000 / 106929 : ℝ) else (125000 /
-          106929 : ℝ))
-      else 0) (Set.Iic (x axis)) (x axis) := by
-    cases hhb : cfg.hasBump
-    · simp only [Bool.false_eq_true, Bool.false_and, ↓reduceIte]; exact hasDerivWithinAt_const _ _ _
-    · simp only [↓reduceIte, Bool.true_and]
-      fin_cases axis
-      · have hfn : (fun t : ℝ => betaBumpForceY (Function.update x 0 t 0) 0 0 (Function.update x 0 t
-        3) 0 0) =
-            fun t => ((x 3 * (1 / 2) - 63 / 50) * (x 3 * (1 / 2) - 63 / 50) -
-                      (t * (1 / 2) - 63 / 50) * (t * (1 / 2) - 63 / 50)) * (125000 / 106929 : ℝ) :=
-                        by
-          funext t; simp [Function.update]; unfold betaBumpForceY bump h0 hplus; ring
-        change HasDerivWithinAt (fun t => betaBumpForceY (Function.update x 0 t 0) 0 0
-          (Function.update x 0 t 3) 0 0)
-          ((x 0 * (1 / 2) - 63 / 50) * -(125000 / 106929 : ℝ)) (Set.Iic (x 0)) (x 0)
-        rw [hfn]
-        have hlin : HasDerivAt (fun t : ℝ => t * (1 / 2) - 63 / 50) (1 / 2) (x 0) :=
-          (((hasDerivAt_id (x 0)).mul_const (1 / 2 : ℝ)).sub_const (63 / 50 : ℝ)).congr_deriv (by
-            ring)
-        exact (((hasDerivAt_const (x 0) _).sub (hlin.mul hlin)).mul_const (125000 / 106929 : ℝ)
-          |>.congr_deriv (by ring)).hasDerivWithinAt
-      · have hfn : (fun t : ℝ => betaBumpForceY (Function.update x 1 t 0) 0 0 (Function.update x 1 t
-        3) 0 0) =
-            fun _ => betaBumpForceY (x 0) 0 0 (x 3) 0 0 := by
-          funext t; simp [Function.update]
-        change HasDerivWithinAt (fun t => betaBumpForceY (Function.update x 1 t 0) 0 0
-          (Function.update x 1 t 3) 0 0)
-          0 (Set.Iic (x 1)) (x 1)
-        rw [hfn]; exact hasDerivWithinAt_const _ _ _
-      · have hfn : (fun t : ℝ => betaBumpForceY (Function.update x 2 t 0) 0 0 (Function.update x 2 t
-        3) 0 0) =
-            fun _ => betaBumpForceY (x 0) 0 0 (x 3) 0 0 := by
-          funext t; simp [Function.update]
-        change HasDerivWithinAt (fun t => betaBumpForceY (Function.update x 2 t 0) 0 0
-          (Function.update x 2 t 3) 0 0)
-          0 (Set.Iic (x 2)) (x 2)
-        rw [hfn]; exact hasDerivWithinAt_const _ _ _
-      · have hfn : (fun t : ℝ => betaBumpForceY (Function.update x 3 t 0) 0 0 (Function.update x 3 t
-        3) 0 0) =
-            fun t => ((t * (1 / 2) - 63 / 50) * (t * (1 / 2) - 63 / 50) -
-                      (x 0 * (1 / 2) - 63 / 50) * (x 0 * (1 / 2) - 63 / 50)) * (125000 / 106929 : ℝ)
-                        := by
-          funext t; simp [Function.update]; unfold betaBumpForceY bump h0 hplus; ring
-        change HasDerivWithinAt (fun t => betaBumpForceY (Function.update x 3 t 0) 0 0
-          (Function.update x 3 t 3) 0 0)
-          ((x 3 * (1 / 2) - 63 / 50) * (125000 / 106929 : ℝ)) (Set.Iic (x 3)) (x 3)
-        rw [hfn]
-        have hlin : HasDerivAt (fun t : ℝ => t * (1 / 2) - 63 / 50) (1 / 2) (x 3) :=
-          (((hasDerivAt_id (x 3)).mul_const (1 / 2 : ℝ)).sub_const (63 / 50 : ℝ)).congr_deriv (by
-            ring)
-        exact (((hlin.mul hlin).sub_const _).mul_const (125000 / 106929 : ℝ)
-          |>.congr_deriv (by ring)).hasDerivWithinAt
-      · have hfn : (fun t : ℝ => betaBumpForceY (Function.update x 4 t 0) 0 0 (Function.update x 4 t
-        3) 0 0) =
-            fun _ => betaBumpForceY (x 0) 0 0 (x 3) 0 0 := by
-          funext t; simp [Function.update]
-        change HasDerivWithinAt (fun t => betaBumpForceY (Function.update x 4 t 0) 0 0
-          (Function.update x 4 t 3) 0 0)
-          0 (Set.Iic (x 4)) (x 4)
-        rw [hfn]; exact hasDerivWithinAt_const _ _ _
-      · have hfn : (fun t : ℝ => betaBumpForceY (Function.update x 5 t 0) 0 0 (Function.update x 5 t
-        3) 0 0) =
-            fun _ => betaBumpForceY (x 0) 0 0 (x 3) 0 0 := by
-          funext t; simp [Function.update]
-        change HasDerivWithinAt (fun t => betaBumpForceY (Function.update x 5 t 0) 0 0
-          (Function.update x 5 t 3) 0 0)
-          0 (Set.Iic (x 5)) (x 5)
-        rw [hfn]; exact hasDerivWithinAt_const _ _ _
+  have hbmp_d := betaBumpForceY_hasDerivWithinAt_axis axis cfg x
   have htot := (hwt_d.add hbmp_d).add_const (qrToQ cfg.cC : ℝ)
   refine htot.congr_deriv ?_
   have hsD_ne : Real.sqrt (deltaXY x) ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr hd)
@@ -1330,26 +1362,33 @@ theorem restCornerDom_perm_V4 (p : Fin 6 → Fin 6)
 
 theorem restCornerDom_symInv_all (symGrp : SymGroupKind) :
     SymInvariant symGrp RestCornerDom := by
-  have hinv1 : ∀ x : Fin 6 → ℝ, permAct cOxIdx1 (permAct cOxIdx1 x) = x := fun x => by funext i;
+  have hinv1 : ∀ x : Fin 6 → ℝ, permAct cOxIdx1 (permAct cOxIdx1 x) = x := fun x => by
+    funext i
     fin_cases i <;> rfl
-  have hinv2 : ∀ x : Fin 6 → ℝ, permAct cOxIdx2 (permAct cOxIdx2 x) = x := fun x => by funext i;
+  have hinv2 : ∀ x : Fin 6 → ℝ, permAct cOxIdx2 (permAct cOxIdx2 x) = x := fun x => by
+    funext i
     fin_cases i <;> rfl
-  have hinv3 : ∀ x : Fin 6 → ℝ, permAct cOxIdx3 (permAct cOxIdx3 x) = x := fun x => by funext i;
+  have hinv3 : ∀ x : Fin 6 → ℝ, permAct cOxIdx3 (permAct cOxIdx3 x) = x := fun x => by
+    funext i
     fin_cases i <;> rfl
   cases symGrp with
   | id => trivial
   | v4 =>
     exact ⟨fun x h => by rw [← hinv1 x]; exact restCornerDom_perm_V4 cOxIdx1 (Or.inl rfl) h,
-           fun x h => by rw [← hinv2 x]; exact restCornerDom_perm_V4 cOxIdx2 (Or.inr (Or.inl rfl))
-             h,
-           fun x h => by rw [← hinv3 x]; exact restCornerDom_perm_V4 cOxIdx3 (Or.inr (Or.inr rfl))
-             h⟩
-  | z2_12_45 => exact fun x h => by rw [← hinv1 x]; exact restCornerDom_perm_V4 cOxIdx1 (Or.inl rfl)
-    h
-  | z2_14_25 => exact fun x h => by rw [← hinv2 x]; exact restCornerDom_perm_V4 cOxIdx2 (Or.inr
-    (Or.inl rfl)) h
-  | z2_15_24 => exact fun x h => by rw [← hinv3 x]; exact restCornerDom_perm_V4 cOxIdx3 (Or.inr
-    (Or.inr rfl)) h
+      fun x h => by rw [← hinv2 x]; exact restCornerDom_perm_V4 cOxIdx2 (Or.inr (Or.inl rfl)) h,
+      fun x h => by rw [← hinv3 x]; exact restCornerDom_perm_V4 cOxIdx3 (Or.inr (Or.inr rfl)) h⟩
+  | z2_12_45 =>
+    exact fun x h => by
+      rw [← hinv1 x]
+      exact restCornerDom_perm_V4 cOxIdx1 (Or.inl rfl) h
+  | z2_14_25 =>
+    exact fun x h => by
+      rw [← hinv2 x]
+      exact restCornerDom_perm_V4 cOxIdx2 (Or.inr (Or.inl rfl)) h
+  | z2_15_24 =>
+    exact fun x h => by
+      rw [← hinv3 x]
+      exact restCornerDom_perm_V4 cOxIdx3 (Or.inr (Or.inr rfl)) h
 
 private theorem restDerivCoef_perm_V4 (cfg : RestFormulaCfg) (p : Fin 6 → Fin 6)
     (hp : p = cOxIdx1 ∨ p = cOxIdx2 ∨ p = cOxIdx3)
@@ -1423,18 +1462,21 @@ theorem restDerivTarget_perm_V4_all (axis : Fin 6) (cfg : RestFormulaCfg)
   have hax_cases : axis = 0 ∨ axis = 1 ∨ axis = 2 ∨ axis = 3 ∨ axis = 4 ∨ axis = 5 := by
     fin_cases axis <;> simp
   rcases hp with rfl | rfl | rfl <;> rcases hax_cases with rfl | rfl | rfl | rfl | rfl | rfl <;> (
-    have hc0 := hc 0; have hc1 := hc 1; have hc2 := hc 2; have hc3 := hc 3; have hc4 := hc 4; have
-      hc5 := hc 5
-    have hdx0 := hdx 0; have hdx1 := hdx 1; have hdx2 := hdx 2; have hdx3 := hdx 3; have hdx4 := hdx
-      4; have hdx5 := hdx 5
-    have hdih0 := hdih 0; have hdih1 := hdih 1; have hdih2 := hdih 2; have hdih3 := hdih 3; have
-      hdih4 := hdih 4; have hdih5 := hdih 5
-    dsimp only [cOxIdx1, cOxIdx2, cOxIdx3, vec6] at hc0 hc1 hc2 hc3 hc4 hc5 hdx0 hdx1 hdx2 hdx3 hdx4
-      hdx5 hdih0 hdih1 hdih2 hdih3 hdih4 hdih5 hlm_ax hdel
+    have hc0 := hc 0; have hc1 := hc 1; have hc2 := hc 2
+    have hc3 := hc 3; have hc4 := hc 4; have hc5 := hc 5
+    have hdx0 := hdx 0; have hdx1 := hdx 1; have hdx2 := hdx 2
+    have hdx3 := hdx 3; have hdx4 := hdx 4; have hdx5 := hdx 5
+    have hdih0 := hdih 0; have hdih1 := hdih 1; have hdih2 := hdih 2
+    have hdih3 := hdih 3; have hdih4 := hdih 4; have hdih5 := hdih 5
+    dsimp only [cOxIdx1, cOxIdx2, cOxIdx3, vec6] at hc0 hc1 hc2 hc3 hc4 hc5
+    dsimp only [cOxIdx1, cOxIdx2, cOxIdx3, vec6] at hdx0 hdx1 hdx2 hdx3 hdx4 hdx5
+    dsimp only [cOxIdx1, cOxIdx2, cOxIdx3, vec6] at hdih0 hdih1 hdih2 hdih3 hdih4 hdih5 hlm_ax hdel
     simp only [Fin.val_zero, show (1 : Fin 6).val = 1 from rfl, show (2 : Fin 6).val = 2 from rfl,
       show (3 : Fin 6).val = 3 from rfl, show (4 : Fin 6).val = 4 from rfl,
-      show (5 : Fin 6).val = 5 from rfl] at hdx0 hdx1 hdx2 hdx3 hdx4 hdx5 hdih0 hdih1 hdih2 hdih3
-        hdih4 hdih5
+      show (5 : Fin 6).val = 5 from rfl] at hdx0 hdx1 hdx2 hdx3 hdx4 hdx5
+    simp only [Fin.val_zero, show (1 : Fin 6).val = 1 from rfl, show (2 : Fin 6).val = 2 from rfl,
+      show (3 : Fin 6).val = 3 from rfl, show (4 : Fin 6).val = 4 from rfl,
+      show (5 : Fin 6).val = 5 from rfl] at hdih0 hdih1 hdih2 hdih3 hdih4 hdih5
     unfold restDerivTarget schlafliAxisTable
     simp only [cOxIdx1, cOxIdx2, cOxIdx3, vec6, Fin.val_zero,
       show (1 : Fin 6).val = 1 from rfl, show (2 : Fin 6).val = 2 from rfl,

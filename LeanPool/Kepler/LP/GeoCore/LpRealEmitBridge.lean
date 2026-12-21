@@ -326,7 +326,7 @@ theorem nodup_elements (gdata : GraphData) : gdata.elements.Nodup :=
   go_nodup gdata.faces.flatten
 
 /--
-List <unk> Gather members to translate the `BijOn` move.
+Convert the bijection on sets to a bijection on the corresponding finite sets.
 -/
 theorem bijOn_toFinset_transport {α β : Type} [DecidableEq α] {F : α → β}
     {l : List α} {s₁ : Set α} {s₂ : Set β}
@@ -343,7 +343,7 @@ theorem bijOn_toFinset_transport {α β : Type} [DecidableEq α] {F : α → β}
     exact ⟨x, List.mem_toFinset.mpr ((hl _).mpr hx), hfx⟩
 
 /--
-`lsumR` double-fired assembly and handling (no duplicate list <unk> limited assembly image).
+Reindex `lsumR` along an injective map on a duplicate-free list.
 -/
 theorem lsumR_bijOn {α β : Type} [DecidableEq α] [DecidableEq β]
     (F : β → ℝ) (f : α → β) (l : List α) (hl : l.Nodup) (s : Set β)
@@ -377,13 +377,11 @@ theorem sum_elements_bijOn {V : Set V3} (h : ℕ → V3) {L : fgraph ℕ}
     (hVfin : V.Finite) :
     ∑ x ∈ (GraphData.elements ⟨L⟩).toFinset, lmfun (‖h x‖ / 2)
       = ∑ v ∈ hVfin.toFinset, lmfun (‖v‖ / 2) := by
-  -- Members' collection of translations: elements <unk>flatten (<unk>.faces) = flatten L
-  -- <unk>listOfElements L
+  -- Both vertex lists have the same members as the flattened face list.
   have hl : ∀ x : Nat,
       x ∈ GraphData.elements ⟨L⟩ ↔ x ∈ Kepler.Text.TameLp.elementsOfList L := by
     intro x
     show x ∈ GraphData.elements ⟨L⟩ ↔ x ∈ L.flatten.eraseDups
-    -- <unk>L<unk>.faces=FlattenL(L<unk>L<unk>.faces=L)
     have h1 : x ∈ GraphData.elements ⟨L⟩ ↔ x ∈ ((⟨L⟩ : GraphData).faces.flatten) :=
       mem_elements
     rw [h1]
@@ -418,8 +416,7 @@ theorem lnSumX_geo_eq_scriptL {V : Set V3} {E : Set (Set V3)} {hfan : FAN 0 V E}
 
 /--
 Flyspeck references: `lnsum_ineq`, `Contravening`.
-The `scriptL V > 12` co-ordinates the main line through the main package transport <unk> witness
-point.
+The contravening packing supplies `scriptL V > 12` for the graph witness.
 -/
 theorem mainSatX_of_contravening {V : Set V3} {hfan : FAN 0 V (Kepler.Assembly.ESTD V)}
     {L : fgraph ℕ} (g : ℕ × ℕ → V3 × V3) (h : ℕ → V3)

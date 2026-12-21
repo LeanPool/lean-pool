@@ -31,7 +31,7 @@ the Flyspeck proof of the Kepler conjecture (`namespace Kepler.Assembly`):
 
 /-! ### Section: `Defs` -/
 section
-open Classical Metric Set
+open Metric Set
 open Kepler.Geom Kepler.Text Kepler.Text.Fan Kepler.Graphs
 
 namespace Kepler.Assembly
@@ -48,6 +48,7 @@ pairs `{v, w}` of distinct points in `V` at distance `= 2`. -/
 def ECTC (V : Set V3) : Set (Set V3) :=
   {e | ∃ v w : V3, e = {v, w} ∧ v ∈ V ∧ w ∈ V ∧ v ≠ w ∧ dist v w = 2}
 
+open Classical in
 /-- Cluster score `scriptL V = ∑ v ∈ V, lmfun (‖v‖ / 2)` (`tame/tame_defs.hl:245-246`),
 taking value `0` on infinite sets (matching HOL `sum`). -/
 noncomputable def scriptL (V : Set V3) : ℝ :=
@@ -223,7 +224,7 @@ bound), and `kcImpTheKc : keplerConjecture → TheKeplerConjecture`
 (`the_main_statement.hl:82-107`).
 -/
 
-open Classical Metric Set
+open Metric Set
 open Kepler.Geom Kepler.Text Kepler.Text.Fan Kepler.Graphs
 
 namespace Kepler.Assembly
@@ -240,7 +241,7 @@ private theorem cpnknxn {V : Set V3} (hV : Packing V) :
       ∃ ub ∈ ({W : Set V3 | Packing W ∧ V ⊆ W} : Set (Set V3)), ∀ s ∈ c, s ⊆ ub := by
     intro c hcsub hchain hcne
     refine ⟨⋃₀ c, ⟨?_, ?_⟩, fun s hs => Set.subset_sUnion_of_mem hs⟩
-    · -- Packing (<unk>0c): Two points falling within the same (larger) dollar of the chain
+    · -- Both points belong to the larger of the two chain members.
       intro u hu v hv hd
       obtain ⟨W₁, hW₁c, hu₁⟩ := hu
       obtain ⟨W₂, hW₂c, hv₁⟩ := hv
@@ -295,13 +296,11 @@ private theorem kcUnitBallVol (v : V3) :
   norm_num
 
 /--
-**FLYSPECK_DEVOLUTION** (flyspeck_devol.hl:25, 2026-10-12A4 certificate lan):
-Volume scale <unk> Count range. Measurement: V<unk>ball (0,r) has a unit ball each other and is
-contained in
-Flyspeck references: `card · vol(ball 1) = vol(⋃ unit balls) ≤ vol(bounding set)`.
-Conversion c <unk>/<unk>18.7 +<unk>c<unk>4; limited-use `Packing.finite_inter_ball`
-(HOL FINITE_PACK_LEMMA corresponding). Note: HOL original premised on Saturad V but certified
-Only packing (limited/crowding) is consumed and saturation is not used at this stage.
+Flyspeck `FLYSPECK_DEVOLUTION` (`flyspeck_devol.hl:25`) converts volume to counting.
+The disjoint unit balls centered at `V ∩ ball 0 r` lie in `ball 0 (r + 1)`.
+Their total volume is the center count times the unit-ball volume. The radius
+shift converts the constant `c` to `7 * π / √18 + 4 * |c|`.
+`Packing.finite_inter_ball` gives finiteness as in HOL `FINITE_PACK_LEMMA`.
 -/
 private theorem flyspeckDevolution {V : Set V3} (hV : Packing V)
     (hvol : ∃ c : ℝ, ∀ r : ℝ, 1 ≤ r →
@@ -445,10 +444,9 @@ private theorem flyspeckDevolution {V : Set V3} (hV : Packing V)
   linarith [hstep, hfin1, hfin2, hfin3]
 
 /--
-Interface <unk> True Proof (2026-10-12 A4 Filling lane): HOL `kc_imp_the_kc`
-(the_main_statement.hl:82-107 step-by-step mirror) - CPNKNXN extended superset
-hkc for volume boundary <unk> FLYSPECK_DEVOLUTION folding range <unk>KIUMVTC (ncard unlatch)
-Back to V.
+Flyspeck `kc_imp_the_kc` (`the_main_statement.hl:82-107`) first extends the packing
+to a saturated packing using `CPNKNXN`. It then applies `FLYSPECK_DEVOLUTION`
+and restricts the count to the original packing, as in `KIUMVTC`.
 -/
 theorem kcImpTheKc (hkc : keplerConjecture) : TheKeplerConjecture := by
   intro V hpackV
@@ -480,15 +478,14 @@ hypermap isomorphism `HypermapIso Hx Hy` (proper branch) or an opposite
 hypermap isomorphism `HypermapIso (oppositeHypermap Hx) Hy` (mirror branch).
 -/
 
-open Classical Metric Set
+open Metric Set
 open Kepler.Geom Kepler.Text Kepler.Text.Fan Kepler.Graphs
 
 namespace Kepler.Assembly
 
 /--
-Personal: `oppositeHypermap` matching (HOL `Tame_opposite.opposite_opposite_hypermap_eq_hypermap`).
-Data field: `edgeMap = faceMap.symm * nodeMap.symm` by `comp_eq_one` (E.N.F = 1 <unk>)
-Flyspeck references: `rfl`.
+Flyspeck `Tame_opposite.opposite_opposite_hypermap_eq_hypermap`.
+The relation `E * N * F = 1` gives `edgeMap = faceMap.symm * nodeMap.symm`.
 -/
 private theorem oppositeHypermapOpposite {α : Type*} [DecidableEq α] (H : Hypermap α) :
     oppositeHypermap (oppositeHypermap H) = H := by
@@ -522,13 +519,13 @@ private theorem hypermapIsoOpposite {α β : Type*} [DecidableEq α] [DecidableE
   obtain ⟨_, hn2, _⟩ := hfc (H.nodeMap.symm x) hx'
   obtain ⟨_, _, hfa2⟩ := hfc (H.faceMap.symm x) hx''
   refine ⟨?_, ?_, ?_⟩
-  · show (H'.faceMap * H'.nodeMap) (f x) = f ((H.faceMap * H.nodeMap) x)
+  · change (H'.faceMap * H'.nodeMap) (f x) = f ((H.faceMap * H.nodeMap) x)
     rw [Equiv.Perm.mul_apply, Equiv.Perm.mul_apply, hn, hfaN]
-  · show H'.nodeMap.symm (f x) = f (H.nodeMap.symm x)
+  · change H'.nodeMap.symm (f x) = f (H.nodeMap.symm x)
     have h1 : f x = H'.nodeMap (f (H.nodeMap.symm x)) := by
       rw [hn2]; simp
     exact (Equiv.symm_apply_eq H'.nodeMap).mpr h1
-  · show H'.faceMap.symm (f x) = f (H.faceMap.symm x)
+  · change H'.faceMap.symm (f x) = f (H.faceMap.symm x)
     have h1 : f x = H'.faceMap (f (H.faceMap.symm x)) := by
       rw [hfa2]; simp
     exact (Equiv.symm_apply_eq H'.faceMap).mpr h1
@@ -735,7 +732,7 @@ private theorem ell_isoOfHom (x y : fgraph ℕ) (φ : ℕ → ℕ)
     have h : d ∈ (↑(TameLp.hypermapOfList y hy).darts : Set (ℕ × ℕ)) := by
       rw [TameLp.darts_hypermapOfList]; exact hd
     exact h
-  -- Paste Rotation Transport: cong (F. Map <unk>) F' Gives rotation equations to the pair list
+  -- Cyclic congruence transports the rotation to the list of edge pairs.
   have faceRot : ∀ F ∈ x, ∀ F' ∈ y, cong (F.map φ) F' →
       ∃ n, listPairs F' =
         ((listPairs F).map (fun d : ℕ × ℕ => (φ d.1, φ d.2))).rotate n := by
@@ -844,11 +841,11 @@ private theorem ell_isoTrans {α β γ : Type*} [DecidableEq α] [DecidableEq β
   have hfx : f x ∈ B.darts := hbij.1 hx
   obtain ⟨he', hn', hfa'⟩ := hcom' (f x) hfx
   refine ⟨?_, ?_, ?_⟩
-  · show C.edgeMap (g (f x)) = g (f (A.edgeMap x))
+  · change C.edgeMap (g (f x)) = g (f (A.edgeMap x))
     rw [he', he]
-  · show C.nodeMap (g (f x)) = g (f (A.nodeMap x))
+  · change C.nodeMap (g (f x)) = g (f (A.nodeMap x))
     rw [hn', hn]
-  · show C.faceMap (g (f x)) = g (f (A.faceMap x))
+  · change C.faceMap (g (f x)) = g (f (A.faceMap x))
     rw [hfa', hfa]
 
 /--
@@ -959,20 +956,10 @@ private theorem ell_reverseIso (y : fgraph ℕ) (hy : GoodList y) :
         Equiv.symm_apply_apply, ← hspecE]
       exact hFsN u
 
-/--
-** Interface <unk> Truth certificate (2026-10-12 A7 certificate lane)**: HOL `Elllnyz.ELLLNYZ`
-(ELLLNYZ.hl:548-587) — Mirror resolution, which must be maintained on the spinal bridge
-(case6-spine.md §5).
-`hypermap_of_list y` side is the active output. Two: proper =
-Flyspeck references: `good_list_iso_fgraph_proper`, `n_list`, `f_list`.
-This document `ell_isoOfHom`; a `CONG_hypermap_of_list` font equation on the Lean side that does not
-require HOL -
-Consisting witness pair-lift direct construction; improper = iso switch to `MAP REVERSE y`
-(`ell_isoOfHom` for y') + `hypermap_of_list_reverse`'s eList-cosmetic
-(This document `ell_reverseIso`: REVERSE beam + three dots group) +
-`iso_opposite_adjoint`(= `hypermapIsoOpposite` + `oppositeHypermapOpposite`,
-§ 2c.4 of this document).
--/
+/-- The Flyspeck conversion from graph isomorphism to hypermap isomorphism
+(`Elllnyz.ELLLNYZ`, `ELLLNYZ.hl:548-587`). An orientation-preserving graph
+isomorphism lifts directly. In the reversed case the proof uses face reversal
+and transports the result through the opposite hypermap. -/
 theorem elllnyz (x y : fgraph ℕ) (hx : GoodList x) (hy : GoodList y)
     (hiso : iso_fgraph x y) (Hx : Hypermap (ℕ × ℕ)) (hHx : IsHypermapOfList x Hx) :
     ∃ Hy : Hypermap (ℕ × ℕ), IsHypermapOfList y Hy ∧
@@ -1046,7 +1033,7 @@ Proves Flyspeck `ASFUTBF` (`ASFUTBF.hl:182-1007`): spatial reflection
 conjugates `hypermapOfFan` to `oppositeHypermap` (`hypermapOfFanNeg`).
 -/
 
-open Classical Metric Set
+open Metric Set
 open Kepler.Geom Kepler.Text Kepler.Text.Fan Kepler.Graphs
 
 namespace Kepler.Assembly
@@ -1195,8 +1182,8 @@ private theorem azimDartNegLt {V : Set V3} {E : Set (Set V3)} {v w : V3}
     have hz₀w : z₀ ≠ w := fun hz => (SIGMA_FAN (by intro h; simp [h] at hnc) hfan hwE).2.1 (hz ▸
       hz₀sig)
     have hboundz : azimDart V E (v, z₀) < Real.pi := hsur _ (Or.inr hz₀edge) rfl
-    simp only [azimDart, Fan.azimFan, edge_ne_of_fan hfan hz₀edge, hnc, ↓reduceIte, hz₀sig] at
-      hboundz
+    have hneZ := edge_ne_of_fan hfan hz₀edge
+    simp only [azimDart, Fan.azimFan, hneZ, hnc, ↓reduceIte, hz₀sig] at hboundz
     have hnc' : 1 < (setOfEdge (-v) (negV V) (negE E)).ncard := by
       rw [setOfEdgeNegEq, Set.InjOn.ncard_image (fun _ _ _ _ h => negInj3 h)]; exact hnc
     have hW' : -w ∈ setOfEdge (-v) (negV V) (negE E) := setOfEdgeNegEq v V E ▸ ⟨w, hwE, rfl⟩
@@ -1248,7 +1235,7 @@ private theorem evalFaceHypermapOfFan {x : V3} {V : Set V3} {E : Set (Set V3)}
   have hmem : d ∈ (↑(finite_dart1_fan hfan).toFinset : Set (V3 × V3)) := by
     rwa [(finite_dart1_fan hfan).coe_toFinset]
   unfold hypermapOfFan; dsimp only; rw [apply_extendPerm_of_mem hmem]
-  show (d.2, inverseSigmaFan x V E d.2 d.1) = _
+  change (d.2, inverseSigmaFan x V E d.2 d.1) = _
   rw [inverse_sigma_fan_eq_inverse1 hfan (Set.pair_comm d.1 d.2 ▸ hd)]
 
 private theorem evalNodeSymmHypermapOfFan {x : V3} {V : Set V3} {E : Set (Set V3)}
@@ -1266,7 +1253,7 @@ private theorem evalFaceSymmHypermapOfFan {x : V3} {V : Set V3} {E : Set (Set V3
   rw [Equiv.symm_apply_eq]
   have hsoe2 := sigma_fan_in_setOfEdge hfan ((properties_of_setOfEdge_fan x V E d.1 d.2 hfan).mp hd)
   have hmem : (sigmaFan x V E d.1 d.2, d.1) ∈ dart1OfFan V E := by
-    show ({sigmaFan x V E d.1 d.2, d.1} : Set V3) ∈ E
+    change ({sigmaFan x V E d.1 d.2, d.1} : Set V3) ∈ E
     rw [Set.pair_comm]
     exact (properties_of_setOfEdge_fan x V E d.1 _ hfan).mpr hsoe2
   rw [evalFaceHypermapOfFan hfan hmem]

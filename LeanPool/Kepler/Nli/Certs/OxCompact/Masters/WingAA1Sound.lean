@@ -369,7 +369,9 @@ theorem aaMem_Gchi0 (u : Fin 6 → ℝ) : aaMem u aaGchi0 gchi0R := by
     50000000000000000000) :=
     div_le_div_bound (by norm_num) hpi (by norm_num) hm2b hp1
   unfold gchi0R aaGchi0
-  exact aaMem_const_of_bounds (by simp only [aaSVal_pos]; norm_num [aaPS56] at h4a hm2pb ⊢;
+  exact aaMem_const_of_bounds (by
+    simp only [aaSVal_pos]
+    norm_num [aaPS56] at h4a hm2pb ⊢
     linarith)
     (by simp only [aaSVal_pos]; norm_num [aaPS56] at h4b hm2pa ⊢; linarith)
 
@@ -418,8 +420,8 @@ private theorem aaPackQR_spec_aux (num den : Nat) (hd : 0 < den) :
   rw [abs_le]
   cases hrem : Nat.beq (num % den) 0
   · simp only [Nat.cast_one]
-    have h1 : ((num / den : Nat) : ℝ) * (den : ℝ) ≤ (num : ℝ) := by exact_mod_cast
-      Nat.div_mul_le_self num den
+    have h1 : ((num / den : Nat) : ℝ) * (den : ℝ) ≤ (num : ℝ) := by
+      exact_mod_cast Nat.div_mul_le_self num den
     have h2 : (num : ℝ) ≤ (((num / den : Nat) : ℝ) + 1) * (den : ℝ) := by
       exact_mod_cast (Nat.le_of_lt (by
         rw [Nat.add_mul, Nat.one_mul]
@@ -535,8 +537,10 @@ theorem boxU_spec {b : CBox6} {x : Fin 6 → ℝ} (hx : (tBox b).mem x) (i : Fin
 private theorem aaMem_mkAxis {u : Fin 6 → ℝ} (i : Fin 6) (c v : AASN) (e : Nat) (x : ℝ)
     (h : |x * (aaPS56 : ℝ) - (aaSVal c + aaSVal v * u i)| ≤ (e : ℝ)) :
     aaMem u (aaMkAxis i.val c v e) x := by
-  fin_cases i <;> (dsimp only [aaMkAxis, aaMem, Fin.val_mk]; simp only [aaSVal_zero, zero_mul,
-    add_zero]; exact h)
+  fin_cases i <;>
+    (dsimp only [aaMkAxis, aaMem, Fin.val_mk]
+     simp only [aaSVal_zero, zero_mul, add_zero]
+     exact h)
 
 private theorem aaSqrBound_aux (c : AASN) (rlin e : Nat) (L eps v : ℝ)
     (hL : |L| ≤ (rlin : ℝ)) (heps : |eps| ≤ (e : ℝ))
@@ -606,8 +610,8 @@ private theorem aaSqrBound_aux (c : AASN) (rlin e : Nat) (L eps v : ℝ)
         have hdm := Nat.div_add_mod' w2 2; have hmlt := Nat.mod_lt w2 (by decide : 0 < 2)
         have hcast : (w2 : ℝ) ≤ ((w2 / 2 * 2 + 1 : Nat) : ℝ) := by exact_mod_cast (show w2 ≤ w2 / 2
           * 2 + 1 by omega)
-        change ((Nat.mul rlin rlin : Nat) : ℝ) ≤ ((Nat.mul rlin rlin / 2 * 2 + 1 : Nat) : ℝ) at
-          hcast
+        change ((Nat.mul rlin rlin : Nat) : ℝ) ≤
+          ((Nat.mul rlin rlin / 2 * 2 + 1 : Nat) : ℝ) at hcast
         rw [natMul_eq] at hcast
         push_cast at hcast
         change (rR * rR) / 2 ≤ ((Nat.mul rlin rlin / 2 : Nat) : ℝ) + 1 / 2
@@ -622,8 +626,10 @@ private theorem aaSqrBound_aux (c : AASN) (rlin e : Nat) (L eps v : ℝ)
           < aaPS56)
         have hleR : (hW : ℝ) + 1 ≤ (((hW / aaPS56 : Nat) : ℝ) + 1) * P := by
           dsimp only [P]
-          exact_mod_cast (show hW + 1 ≤ (hW / aaPS56 + 1) * aaPS56 by rw [Nat.add_mul, Nat.one_mul];
-            omega)
+          have hnat : hW + 1 ≤ (hW / aaPS56 + 1) * aaPS56 := by
+            rw [Nat.add_mul, Nat.one_mul]
+            omega
+          exact_mod_cast hnat
         have hdiv := (div_le_iff₀ hP).mpr hleR
         have hadd : ((hW : ℝ) + 1) / P = (hW : ℝ) / P + 1 / P := add_div _ _ _
         have h12 : 1 / (2 * P) ≤ 1 / P := by rw [div_le_div_iff₀ (by linarith) hP]; linarith
@@ -793,8 +799,8 @@ private theorem aaMem_mulCA_sound {u : Fin 6 → ℝ} (hu : ∀ i : Fin 6, |u i|
       |(aaSVal kc * aaSVal yk) / P * u i - aaSVal (aaMulTrunc56 kc yk) * u i| ≤ 1 := fun yk i => by
     rw [show (aaSVal kc * aaSVal yk) / P * u i - aaSVal (aaMulTrunc56 kc yk) * u i =
         ((aaSVal kc * aaSVal yk) / P - aaSVal (aaMulTrunc56 kc yk)) * u i by ring, abs_mul]
-    exact le_trans (mul_le_mul_of_nonneg_right (aaMulTrunc56_err kc yk) (abs_nonneg _)) (by linarith
-      [hu i])
+    exact le_trans (mul_le_mul_of_nonneg_right (aaMulTrunc56_err kc yk) (abs_nonneg _))
+      (by linarith [hu i])
   have hf0 := hfu y0 0; have hf1 := hfu y1 1; have hf2 := hfu y2 2
   have hf3 := hfu y3 3; have hf4 := hfu y4 4; have hf5 := hfu y5 5
   have hly := aaLin_abs_le hu y0 y1 y2 y3 y4 y5
@@ -807,8 +813,9 @@ private theorem aaMem_mulCA_sound {u : Fin 6 → ℝ} (hu : ∀ i : Fin 6, |u i|
   have hc : |(aaSVal kc * ey + ex * (aaSVal yc + ly + ey)) / P| ≤ (aaCeilShift56 nlN : ℝ) := by
     have hnl : |aaSVal kc * ey + ex * (aaSVal yc + ly + ey)| ≤ (nlN : ℝ) := by
       dsimp only [nlN]; simp only [natAdd_eq, natMul_eq, Nat.cast_add, Nat.cast_mul, aaAbs_R]
-      have h1 : |aaSVal kc * ey| ≤ |aaSVal kc| * (ye : ℝ) := by rw [abs_mul]; exact
-        mul_le_mul_of_nonneg_left hy' (abs_nonneg _)
+      have h1 : |aaSVal kc * ey| ≤ |aaSVal kc| * (ye : ℝ) := by
+        rw [abs_mul]
+        exact mul_le_mul_of_nonneg_left hy' (abs_nonneg _)
       have h2 : |ex * (aaSVal yc + ly + ey)| ≤ (ke : ℝ) * (|aaSVal yc| + (ye : ℝ) + (aaLinAbs y0 y1
         y2 y3 y4 y5 : ℝ)) := by
         rw [abs_mul]; rw [aaAbs_R] at hry; exact mul_le_mul hx' hry (abs_nonneg _) (Nat.cast_nonneg
@@ -833,8 +840,10 @@ private theorem aaMem_mulCA_sound {u : Fin 6 → ℝ} (hu : ∀ i : Fin 6, |u i|
       ((aaSVal kc * aaSVal y4) / P * u 4 - aaSVal (aaMulTrunc56 kc y4) * u 4) +
       ((aaSVal kc * aaSVal y5) / P * u 5 - aaSVal (aaMulTrunc56 kc y5) * u 5) +
       (aaSVal kc * ey + ex * (aaSVal yc + ly + ey)) / P by rw [hprod]; ring]
-  rw [show ((Nat.add 7 (aaCeilShift56 nlN) : Nat) : ℝ) = 7 + (aaCeilShift56 nlN : ℝ) by rw
-    [natAdd_eq]; push_cast; rfl]
+  rw [show ((Nat.add 7 (aaCeilShift56 nlN) : Nat) : ℝ) = 7 + (aaCeilShift56 nlN : ℝ) by
+    rw [natAdd_eq]
+    push_cast
+    rfl]
   rw [abs_le] at hfc hf0 hf1 hf2 hf3 hf4 hf5 hc ⊢; constructor <;> linarith
 
 theorem aaMem_mul {u : Fin 6 → ℝ} (hu : ∀ i : Fin 6, |u i| ≤ 1)
@@ -858,12 +867,15 @@ theorem aaMem_mul {u : Fin 6 → ℝ} (hu : ∀ i : Fin 6, |u i| ≤ 1)
       have hc : |(aaSVal xc * ey + aaSVal yc * ex + ex * ey) / P| ≤ (aaCeilShift56 nlN : ℝ) := by
         have hnl : |aaSVal xc * ey + aaSVal yc * ex + ex * ey| ≤ (nlN : ℝ) := by
           dsimp only [nlN]; simp only [natAdd_eq, natMul_eq, Nat.cast_add, Nat.cast_mul, aaAbs_R]
-          have h1 : |aaSVal xc * ey| ≤ |aaSVal xc| * (ye : ℝ) := by rw [abs_mul]; exact
-            mul_le_mul_of_nonneg_left hy (abs_nonneg _)
-          have h2 : |aaSVal yc * ex| ≤ |aaSVal yc| * (xe : ℝ) := by rw [abs_mul]; exact
-            mul_le_mul_of_nonneg_left hx (abs_nonneg _)
-          have h3 : |ex * ey| ≤ (xe : ℝ) * (ye : ℝ) := by rw [abs_mul]; exact mul_le_mul hx hy
-            (abs_nonneg _) (Nat.cast_nonneg _)
+          have h1 : |aaSVal xc * ey| ≤ |aaSVal xc| * (ye : ℝ) := by
+            rw [abs_mul]
+            exact mul_le_mul_of_nonneg_left hy (abs_nonneg _)
+          have h2 : |aaSVal yc * ex| ≤ |aaSVal yc| * (xe : ℝ) := by
+            rw [abs_mul]
+            exact mul_le_mul_of_nonneg_left hx (abs_nonneg _)
+          have h3 : |ex * ey| ≤ (xe : ℝ) * (ye : ℝ) := by
+            rw [abs_mul]
+            exact mul_le_mul hx hy (abs_nonneg _) (Nat.cast_nonneg _)
           rw [abs_le] at h1 h2 h3 ⊢; constructor <;> linarith
         rw [abs_div, abs_of_pos hP]; exact le_trans (div_le_div_of_nonneg_right hnl (le_of_lt hP))
           (aaCeilShift56_ge nlN)
@@ -872,8 +884,10 @@ theorem aaMem_mul {u : Fin 6 → ℝ} (hu : ∀ i : Fin 6, |u i| ≤ 1)
       rw [show (x * y) * P - aaSVal (aaMulTrunc56 xc yc) =
           ((aaSVal xc * aaSVal yc) / P - aaSVal (aaMulTrunc56 xc yc)) +
           (aaSVal xc * ey + aaSVal yc * ex + ex * ey) / P by rw [hprod]; ring]
-      rw [show ((Nat.add 1 (aaCeilShift56 nlN) : Nat) : ℝ) = 1 + (aaCeilShift56 nlN : ℝ) by rw
-        [natAdd_eq]; push_cast; rfl]
+      rw [show ((Nat.add 1 (aaCeilShift56 nlN) : Nat) : ℝ) = 1 + (aaCeilShift56 nlN : ℝ) by
+        rw [natAdd_eq]
+        push_cast
+        rfl]
       rw [abs_le] at hf hc ⊢; constructor <;> linarith
     | aff yc y0 y1 y2 y3 y4 y5 ye => exact aaMem_mulCA_sound hu hx hy
   | aff xc x0 x1 x2 x3 x4 x5 xe =>
@@ -922,10 +936,12 @@ theorem aaMem_mul {u : Fin 6 → ℝ} (hu : ∀ i : Fin 6, |u i| ≤ 1)
         : ℝ) := by
         have hnl : |aaSVal xc * ey + aaSVal yc * ex + (lx + ex) * (ly + ey)| ≤ (nlN : ℝ) := by
           dsimp only [nlN]; simp only [natAdd_eq, natMul_eq, Nat.cast_add, Nat.cast_mul, aaAbs_R]
-          have h1 : |aaSVal xc * ey| ≤ |aaSVal xc| * (ye : ℝ) := by rw [abs_mul]; exact
-            mul_le_mul_of_nonneg_left hy' (abs_nonneg _)
-          have h2 : |aaSVal yc * ex| ≤ |aaSVal yc| * (xe : ℝ) := by rw [abs_mul]; exact
-            mul_le_mul_of_nonneg_left hx' (abs_nonneg _)
+          have h1 : |aaSVal xc * ey| ≤ |aaSVal xc| * (ye : ℝ) := by
+            rw [abs_mul]
+            exact mul_le_mul_of_nonneg_left hy' (abs_nonneg _)
+          have h2 : |aaSVal yc * ex| ≤ |aaSVal yc| * (xe : ℝ) := by
+            rw [abs_mul]
+            exact mul_le_mul_of_nonneg_left hx' (abs_nonneg _)
           have h3 : |(lx + ex) * (ly + ey)| ≤ ((xe : ℝ) + (aaLinAbs x0 x1 x2 x3 x4 x5 : ℝ)) * ((ye :
             ℝ) + (aaLinAbs y0 y1 y2 y3 y4 y5 : ℝ)) := by
             rw [abs_mul]; exact mul_le_mul hrx hry (abs_nonneg _) (by positivity)
@@ -960,8 +976,10 @@ theorem aaMem_mul {u : Fin 6 → ℝ} (hu : ∀ i : Fin 6, |u i| ≤ 1)
           ((aaSVal xc * aaSVal y5 + aaSVal yc * aaSVal x5) / P * u 5 - aaSVal (aaMulAddTrunc56 xc y5
             yc x5) * u 5) +
           (aaSVal xc * ey + aaSVal yc * ex + (lx + ex) * (ly + ey)) / P by rw [hprod]; ring]
-      rw [show ((Nat.add 7 (aaCeilShift56 nlN) : Nat) : ℝ) = 7 + (aaCeilShift56 nlN : ℝ) by rw
-        [natAdd_eq]; push_cast; rfl]
+      rw [show ((Nat.add 7 (aaCeilShift56 nlN) : Nat) : ℝ) = 7 + (aaCeilShift56 nlN : ℝ) by
+        rw [natAdd_eq]
+        push_cast
+        rfl]
       rw [abs_le] at hfc hf0 hf1 hf2 hf3 hf4 hf5 hc ⊢; constructor <;> linarith
 
 theorem aaMem_sqr {u : Fin 6 → ℝ} (hu : ∀ i : Fin 6, |u i| ≤ 1)
@@ -993,8 +1011,10 @@ theorem aaMem_sqr {u : Fin 6 → ℝ} (hu : ∀ i : Fin 6, |u i| ≤ 1)
     rw [show (x * x) * P - aaSVal (aaMulTrunc56 xc xc) =
         ((aaSVal xc * aaSVal xc) / P - aaSVal (aaMulTrunc56 xc xc)) +
         (2 * aaSVal xc * ex + ex * ex) / P by rw [hprod]; ring]
-    rw [show ((Nat.add 1 (aaCeilShift56 nlN) : Nat) : ℝ) = 1 + (aaCeilShift56 nlN : ℝ) by rw
-      [natAdd_eq]; push_cast; rfl]
+    rw [show ((Nat.add 1 (aaCeilShift56 nlN) : Nat) : ℝ) = 1 + (aaCeilShift56 nlN : ℝ) by
+      rw [natAdd_eq]
+      push_cast
+      rfl]
     rw [abs_le] at hf hc ⊢; constructor <;> linarith
   | aff xc x0 x1 x2 x3 x4 x5 xe =>
     unfold aaSqr; dsimp only; rw [aaMem_aff_iff] at hx ⊢
@@ -1050,54 +1070,65 @@ theorem aaMem_sqr {u : Fin 6 → ℝ} (hu : ∀ i : Fin 6, |u i| ≤ 1)
       dsimp only [L, aaLin]; ring]
     rw [abs_le] at hbase hf0 hf1 hf2 hf3 hf4 hf5 ⊢; constructor <;> linarith
 
+private theorem aaMem_invPos_const {u : Fin 6 → ℝ} {c : AASN} {e : Nat}
+    {U : AA6} {v : ℝ} (hok : aaInvPos (.const c e) = some U)
+    (hv : aaMem u (.const c e) v) : 0 < v ∧ aaMem u U v⁻¹ := by
+  set P : ℝ := (aaPS56 : ℝ)
+  have hP : 0 < P := aaPS56_pos_R
+  have hPne : P ≠ 0 := aaPS56_ne_R
+  simp only [aaInvPos] at hok
+  cases hsub : aaSubPosOpt c e with
+  | none => rw [hsub] at hok; cases hok
+  | some l =>
+    rw [hsub] at hok; injection hok with hU; subst hU
+    obtain ⟨hl_pos, hc_eq⟩ := aaSubPosOpt_spec hsub
+    set h := Nat.add l (Nat.add e e)
+    have hh_eq : (h : ℝ) = aaSVal c + (e : ℝ) := by
+      dsimp only [h]; simp only [natAdd_eq, Nat.cast_add]; rw [hc_eq]; push_cast; ring
+    have hl_eq : (l : ℝ) = aaSVal c - (e : ℝ) := by rw [hc_eq]; push_cast; ring
+    rw [aaMem_const_iff, abs_le] at hv
+    have htlo : (l : ℝ) ≤ v * P := by linarith
+    have hthi : v * P ≤ (h : ℝ) := by linarith
+    have hlR : (0 : ℝ) < (l : ℝ) := by exact_mod_cast hl_pos
+    have hvpos : 0 < v := (mul_pos_iff_of_pos_right hP).mp (lt_of_lt_of_le hlR htlo)
+    have hh_pos : 0 < h := by dsimp only [h]; change 0 < l + (e + e); omega
+    set lo := Nat.div aaPSSq56 h; set hi := aaCeilDiv aaPSSq56 l
+    have hlo_le : (lo : ℝ) ≤ v⁻¹ * P := by
+      have h1 := nat_div_le_R aaPSSq56 h hh_pos
+      have h2 : (aaPSSq56 : ℝ) / (h : ℝ) ≤ (aaPSSq56 : ℝ) / (v * P) :=
+        div_le_div_of_nonneg_left (Nat.cast_nonneg _) (mul_pos hvpos hP) hthi
+      rw [show (aaPSSq56 : ℝ) / (v * P) = v⁻¹ * P by
+        dsimp [P]
+        rw [aaPSSq56_R]
+        field_simp [ne_of_gt hvpos, hPne]] at h2
+      exact le_trans h1 h2
+    have hhi_ge : v⁻¹ * P ≤ (hi : ℝ) := by
+      have h1 := aaCeilDiv_ge aaPSSq56 l hl_pos
+      have h2 : (aaPSSq56 : ℝ) / (v * P) ≤ (aaPSSq56 : ℝ) / (l : ℝ) :=
+        div_le_div_of_nonneg_left (Nat.cast_nonneg _) hlR htlo
+      rw [show (aaPSSq56 : ℝ) / (v * P) = v⁻¹ * P by
+        dsimp [P]
+        rw [aaPSSq56_R]
+        field_simp [ne_of_gt hvpos, hPne]] at h2
+      exact le_trans h2 h1
+    have hlohi : lo ≤ hi := Nat.cast_le (α := ℝ).mp (le_trans hlo_le hhi_ge)
+    set mid := Nat.shiftRight (Nat.add lo hi) 1
+    have hmid_eq : mid = (lo + hi) / 2 := by dsimp [mid]; rw [Nat.shiftRight_eq_div_pow]
+    have hmid_le : mid ≤ hi := by rw [hmid_eq]; omega
+    have hmid_sub : (mid : ℝ) - (lo : ℝ) ≤ (hi : ℝ) - (mid : ℝ) := by
+      have : 2 * (mid : ℝ) ≤ (lo : ℝ) + (hi : ℝ) := by exact_mod_cast (show 2 * mid ≤ lo + hi by
+        rw [hmid_eq]; omega)
+      linarith
+    refine ⟨hvpos, ?_⟩; rw [aaMem_const_iff, aaSVal_pos]
+    change |v⁻¹ * P - (mid : ℝ)| ≤ ((hi - mid : Nat) : ℝ)
+    rw [Nat.cast_sub hmid_le, abs_le]; constructor <;> linarith
+
 theorem aaMem_invPos {u : Fin 6 → ℝ} (hu : ∀ i : Fin 6, |u i| ≤ 1)
     {X U : AA6} {v : ℝ} (hok : aaInvPos X = some U) (hv : aaMem u X v) :
     0 < v ∧ aaMem u U v⁻¹ := by
   set P : ℝ := (aaPS56 : ℝ); have hP : 0 < P := aaPS56_pos_R; have hPne : P ≠ 0 := aaPS56_ne_R
   cases X with
-  | const c e =>
-    simp only [aaInvPos] at hok
-    cases hsub : aaSubPosOpt c e with
-    | none => rw [hsub] at hok; cases hok
-    | some l =>
-      rw [hsub] at hok; injection hok with hU; subst hU
-      obtain ⟨hl_pos, hc_eq⟩ := aaSubPosOpt_spec hsub
-      set h := Nat.add l (Nat.add e e)
-      have hh_eq : (h : ℝ) = aaSVal c + (e : ℝ) := by
-        dsimp only [h]; simp only [natAdd_eq, Nat.cast_add]; rw [hc_eq]; push_cast; ring
-      have hl_eq : (l : ℝ) = aaSVal c - (e : ℝ) := by rw [hc_eq]; push_cast; ring
-      rw [aaMem_const_iff, abs_le] at hv
-      have htlo : (l : ℝ) ≤ v * P := by linarith
-      have hthi : v * P ≤ (h : ℝ) := by linarith
-      have hlR : (0 : ℝ) < (l : ℝ) := by exact_mod_cast hl_pos
-      have hvpos : 0 < v := (mul_pos_iff_of_pos_right hP).mp (lt_of_lt_of_le hlR htlo)
-      have hh_pos : 0 < h := by dsimp only [h]; change 0 < l + (e + e); omega
-      set lo := Nat.div aaPSSq56 h; set hi := aaCeilDiv aaPSSq56 l
-      have hlo_le : (lo : ℝ) ≤ v⁻¹ * P := by
-        have h1 := nat_div_le_R aaPSSq56 h hh_pos
-        have h2 : (aaPSSq56 : ℝ) / (h : ℝ) ≤ (aaPSSq56 : ℝ) / (v * P) :=
-          div_le_div_of_nonneg_left (Nat.cast_nonneg _) (mul_pos hvpos hP) hthi
-        rw [show (aaPSSq56 : ℝ) / (v * P) = v⁻¹ * P by dsimp [P]; rw [aaPSSq56_R]; field_simp
-          [ne_of_gt hvpos, hPne]] at h2
-        exact le_trans h1 h2
-      have hhi_ge : v⁻¹ * P ≤ (hi : ℝ) := by
-        have h1 := aaCeilDiv_ge aaPSSq56 l hl_pos
-        have h2 : (aaPSSq56 : ℝ) / (v * P) ≤ (aaPSSq56 : ℝ) / (l : ℝ) :=
-          div_le_div_of_nonneg_left (Nat.cast_nonneg _) hlR htlo
-        rw [show (aaPSSq56 : ℝ) / (v * P) = v⁻¹ * P by dsimp [P]; rw [aaPSSq56_R]; field_simp
-          [ne_of_gt hvpos, hPne]] at h2
-        exact le_trans h2 h1
-      have hlohi : lo ≤ hi := Nat.cast_le (α := ℝ).mp (le_trans hlo_le hhi_ge)
-      set mid := Nat.shiftRight (Nat.add lo hi) 1
-      have hmid_eq : mid = (lo + hi) / 2 := by dsimp [mid]; rw [Nat.shiftRight_eq_div_pow]
-      have hmid_le : mid ≤ hi := by rw [hmid_eq]; omega
-      have hmid_sub : (mid : ℝ) - (lo : ℝ) ≤ (hi : ℝ) - (mid : ℝ) := by
-        have : 2 * (mid : ℝ) ≤ (lo : ℝ) + (hi : ℝ) := by exact_mod_cast (show 2 * mid ≤ lo + hi by
-          rw [hmid_eq]; omega)
-        linarith
-      refine ⟨hvpos, ?_⟩; rw [aaMem_const_iff, aaSVal_pos]
-      change |v⁻¹ * P - (mid : ℝ)| ≤ ((hi - mid : Nat) : ℝ)
-      rw [Nat.cast_sub hmid_le, abs_le]; constructor <;> linarith
+  | const c e => exact aaMem_invPos_const hok hv
   | aff c a0 a1 a2 a3 a4 a5 e =>
     simp only [aaInvPos] at hok
     set rad : Nat := Nat.add e (aaLinAbs a0 a1 a2 a3 a4 a5)
@@ -1210,8 +1241,10 @@ theorem aaMem_invPos {u : Fin 6 → ℝ} (hu : ∀ i : Fin 6, |u i| ≤ 1)
         change |g t - (mid : ℝ)| ≤ ((gHi - mid : Nat) : ℝ)
         rw [Nat.cast_sub hmid_le, abs_le]; constructor <;> linarith
       rw [aaMem_aff_iff] at hv
-      have hv' : |t - (aaSVal c + aaLin u a0 a1 a2 a3 a4 a5)| ≤ (e : ℝ) := by dsimp [t, P, aaLin];
-        convert hv using 2; ring
+      have hv' : |t - (aaSVal c + aaLin u a0 a1 a2 a3 a4 a5)| ≤ (e : ℝ) := by
+        dsimp [t, P, aaLin]
+        convert hv using 2
+        ring
       set eps : ℝ := t - (aaSVal c + aaLin u a0 a1 a2 a3 a4 a5)
       have hinv_eq : v⁻¹ * P = g t + (-(aNegR)) / P * (aaSVal c + aaLin u a0 a1 a2 a3 a4 a5 + eps)
         := by
@@ -1554,8 +1587,8 @@ theorem checkD2WingBoxAA1Depth_sound (cfg : OxDebtCfg)
       | some r =>
           simp only [hr] at hchk
           by_cases hpos : aaPosB r = true
-          · exact aaPosB_pos (fun i => (boxU_spec hx i).1) (evalD2WingAA1_sound cfg b r hlm hr hx)
-            hpos
+          · exact aaPosB_pos (fun i => (boxU_spec hx i).1)
+              (evalD2WingAA1_sound cfg b r hlm hr hx) hpos
           · simp only [hpos, Bool.false_eq_true, ↓reduceIte, Bool.and_eq_true] at hchk
             rcases box_split_mem (pickSplitDimAA (some r) b)
                 (qrMid (b.lo (pickSplitDimAA (some r) b)) (b.hi (pickSplitDimAA (some r) b))) hx

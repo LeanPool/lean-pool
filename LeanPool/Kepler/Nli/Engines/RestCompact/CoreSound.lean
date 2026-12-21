@@ -520,10 +520,10 @@ theorem fold_mkCosDihCmpNodes (cCos : OxI.QR) (greater : Bool) (sqrts : List OxI
     idxGetG_append (fu1 :: mu1) acc1 idx (by omega)
   obtain ⟨fu2, mu2, hfu2, hlu2, hfu2_eq⟩ := fold_restUpsBlock acc2
     (xa := 6) (xb := 8) (xc := 10) (c4 := 14)
-    (by rw [go1 6 (by omega), go0 6 (by decide)]; rfl) (by rw [go1 8 (by omega), go0 8 (by decide)];
-      rfl)
-    (by rw [go1 10 (by omega), go0 10 (by decide)]; rfl) (by rw [go1 14 (by omega), go0 14 (by
-      decide)]; rfl)
+    (by rw [go1 6 (by omega), go0 6 (by decide)]; rfl)
+    (by rw [go1 8 (by omega), go0 8 (by decide)]; rfl)
+    (by rw [go1 10 (by omega), go0 10 (by decide)]; rfl)
+    (by rw [go1 14 (by omega), go0 14 (by decide)]; rfl)
     (by omega) (by omega) (by omega) (by omega)
   rw [hlen2] at hfu2
   set acc3 := (fu2 :: mu2) ++ acc2
@@ -531,17 +531,23 @@ theorem fold_mkCosDihCmpNodes (cCos : OxI.QR) (greater : Bool) (sqrts : List OxI
   have hget28 : idxGetG acc3 28 = some fdx := by
     rw [show acc3 = ((fu2 :: mu2) ++ (fu1 :: mu1)) ++ acc1 by simp [acc3, acc2, List.append_assoc]]
     rw [idxGetG_append _ acc1 28 (by omega)]
-    rw [show (28 : Nat) = acc0.length + mdx.length from by simp only [List.length_cons] at hldx;
-      omega]
+    have hindex : (28 : Nat) = acc0.length + mdx.length := by
+      simp only [List.length_cons] at hldx
+      omega
+    rw [hindex]
     exact get_head_ox fdx mdx acc0
   have hget34 : idxGetG acc3 34 = some fu1 := by
     rw [show acc3 = (fu2 :: mu2) ++ acc2 from rfl, idxGetG_append _ acc2 34 (by omega)]
-    rw [show (34 : Nat) = acc1.length + mu1.length from by simp only [List.length_cons] at hlu1;
-      omega]
+    have hindex : (34 : Nat) = acc1.length + mu1.length := by
+      simp only [List.length_cons] at hlu1
+      omega
+    rw [hindex]
     exact get_head_ox fu1 mu1 acc1
   have hget40 : idxGetG acc3 40 = some fu2 := by
-    rw [show (40 : Nat) = acc2.length + mu2.length from by simp only [List.length_cons] at hlu2;
-      omega]
+    have hindex : (40 : Nat) = acc2.length + mu2.length := by
+      simp only [List.length_cons] at hlu2
+      omega
+    rw [hindex]
     exact get_head_ox fu2 mu2 acc2
   obtain ⟨n41, h41⟩ := opaque_fn (fun x => fu1 x * fu2 x)
   obtain ⟨n42, h42⟩ := opaque_fn (fun x => Real.sqrt (n41 x))

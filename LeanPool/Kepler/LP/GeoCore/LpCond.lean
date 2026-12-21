@@ -248,8 +248,7 @@ theorem lpElementsCoverage {L : fgraph ℕ} {x : ℕ} (hx : x ∈ elementsOfList
     List.mem_map.mpr ⟨l0, hl0, rfl⟩, hmemz⟩
 
 /--
-`hypermapOfList` 's dart collection coe <unk>`listOfDarts` member (`darts_hypermapOfList`)
-The extension.
+Dart membership in `hypermapOfList` agrees with membership in `listOfDarts`.
 -/
 private theorem lpMemDartsList {L : fgraph ℕ} {hL : GoodList L} {d : ℕ × ℕ}
     (hd : d ∈ (↑(hypermapOfList L hL).darts : Set (ℕ × ℕ))) : d ∈ listOfDarts L := by
@@ -264,8 +263,8 @@ private theorem lpCoeMemDartsList {L : fgraph ℕ} {hL : GoodList L} {d : ℕ ×
   exact hd
 
 /--
-Orbital painting of the node member (`Hypermap.node` = Iff bridge as defined by `orbitMap nodeMap`;
-`(p ^ n)` <unk>`p^[n]` BY `Equiv.Perm.coe_pow`).
+Membership in a node orbit is witnessed by a power of the node permutation.
+`Equiv.Perm.coe_pow` identifies these powers with function iteration.
 -/
 private theorem lpMemNodeIff {α : Type*} [DecidableEq α] (H : Hypermap α) {x y : α} :
     y ∈ H.node x ↔ ∃ n : ℕ, (H.nodeMap : α ≃ α)^[n] x = y := by
@@ -579,8 +578,8 @@ requirements)
 The sigmaFan orbital unit on the Lean side is not ported.
 The remaining steps compare article by article with the HOL script: 193-327: `res_inv` Inverted
 Construct (`exists_nodeInverse`),
-`BIJ_pair` TRANSPORT, SO INSTRUCTION (reconstructed from `hdecomp` + premise Bijon)
-`x IN elements_of_list L <=> h x IN V` (junk 0 <unk> V via `V ⊆ ballAnnulus`).
+Transport list-element membership to vertex membership through the restricted bijection.
+The annulus excludes the default vertex `0`.
 -/
 theorem lpCondAssembly {V : Set V3} {E : Set (Set V3)} {L : fgraph ℕ} {hL : GoodList L}
     {h' : V3 → ℕ} {f : V3 × V3 → ℕ × ℕ}
@@ -632,7 +631,7 @@ theorem lpCondAssembly {V : Set V3} {E : Set (Set V3)} {L : fgraph ℕ} {hL : Go
     have h2 : (f e).2 = h' e.2 := by rw [hd]
     show (h (f e).1, h (f e).2) = e
     rw [h1, h2, hinvS e.1 hV.1, hinvS e.2 hV.2]
-  -- Coe-darts <unk>listOfDarts belong
+  -- Translate hypermap dart membership to list membership.
   have hdartL_mem : ∀ ⦃d : ℕ × ℕ⦄,
       d ∈ (↑(hypermapOfList L hL).darts : Set (ℕ × ℕ)) → d ∈ listOfDarts L := by
     intro d hd
@@ -706,7 +705,7 @@ theorem lpCondAssembly {V : Set V3} {E : Set (Set V3)} {L : fgraph ℕ} {hL : Go
         rw [← hfe]
         exact (hisoComm e hemem).2.2
       rw [hstep, gfe ((hypermapOfFanTl V E hlpfan.1).faceMap e) hfane1, gde]
-  -- Member iff (HOL :248-252 by bij_res_inv; junk 0 <unk> V by ballAnnuus)
+  -- The inverse bijection preserves membership because the annulus excludes the default vertex.
   have hiff : ∀ x : ℕ, x ∈ elementsOfList L ↔ h x ∈ V := by
     intro x
     constructor
@@ -999,7 +998,7 @@ theorem lpSigmaOrbitCovers {x : V3} (hfan : FAN x V E) (hV : V.Finite) {v w : V3
   have haE : {v, a} ∈ E := (properties_of_setOfEdge_fan x V E v a hfan).mpr ha
   have haw : a ≠ w := fun he => haO ⟨0, he.symm⟩
   obtain ⟨k, hk1, hkw, hmin⟩ := lpSigmaFirstReturn hfan hV hw
-  -- k = 1 w = w in conflict with S<unk>w}
+  -- A nontrivial neighborhood rules out a one-step return.
   have hk2 : 2 ≤ k := by
     by_contra hk
     have hk1' : k = 1 := by omega
@@ -1009,7 +1008,7 @@ theorem lpSigmaOrbitCovers {x : V3} (hfan : FAN x V E) (hV : V.Finite) {v w : V3
   have hdist : ∀ (t1 t2 : ℕ), t1 < t2 → t2 < k →
       (sigmaFan x V E v)^[t1] w ≠ (sigmaFan x V E v)^[t2] w :=
     lpSigmaCycleDistinct (x := x) (V := V) (E := E) hfan hw hmin
-  -- Side-form conversion (setofEdge member {v,} <unk>E)
+  -- Convert neighborhood membership to edge membership.
   have hEof : ∀ p : V3, p ∈ setOfEdge v V E → {v, p} ∈ E :=
     fun p hp => (properties_of_setOfEdge_fan x V E v p hfan).mpr hp
   -- Zirconium-single: Different angles
@@ -1024,7 +1023,7 @@ theorem lpSigmaOrbitCovers {x : V3} (hfan : FAN x V E) (hV : V.Finite) {v w : V3
     exact haO ⟨j, heqj⟩
   have hpowS : ∀ j : ℕ, (sigmaFan x V E v)^[j] w ∈ setOfEdge v V E :=
     Kepler.Text.image_power_map_points hfan hw
-  -- <unk>(1) < (a): Very small + single-shot
+  -- First compare the azimuth of the next iterate to that of `a`.
   have h1lt : azim x v w ((sigmaFan x V E v)^[1] w) < azim x v w a := by
     have hmin1 : azim x v w (sigmaFan x V E v w)
         ≤ azim x v w a := (SIGMA_FAN hSing hfan hwS).2.2 a ha haw
@@ -1074,13 +1073,13 @@ theorem lpSigmaOrbitCovers {x : V3} (hfan : FAN x V E) (hV : V.Finite) {v w : V3
       azim_compl (z := x) (w := v) (w1 := w) (w2 := uk1)
         (fan_not_collinear hfan hw) (fan_not_collinear hfan (hEof uk1 huk1S))
     rw [ite_eq_right hθk1] at hC1
-    -- <unk>(a) = <unk>(k-1) + azim x v uk1 a(sum2, due to (k-1) <unk> (a)
+    -- Decompose the azimuth of `a` at the final iterate.
     have hsumA : azim x v w a = azim x v w uk1 + azim x v uk1 a :=
       sum2_azim_fan hfan hw (hEof uk1 huk1S) (hEof a ha) hA.le
     -- The arithmetical contradiction.
     have hlt2 : azim x v w a < 2 * Real.pi := azim_lt_two_pi x v w a
     linarith
-  · -- Case gap: <unk> (k-1) and <unk> (j = max{t <unk> [1],k-1] <unk> (t)< (a)} Conflict
+  · -- A vertex strictly between consecutive iterates contradicts the successor property.
     exfalso
     have hBle : azim x v w a ≤ azim x v w ((sigmaFan x V E v)^[k - 1] w) :=
       le_of_not_gt hA
@@ -1245,7 +1244,7 @@ private theorem lpPrevSndOfPairs {l : List ℕ}
     simp only [hzero, List.getElem_take]
     show l[0] = d.1
     exact hdx.symm
-  · -- i <unk> 1: prev El = foreground (l [i-1], l [i])
+  · -- At a positive index, the previous dart uses indices `i - 1` and `i`.
     have hne0 : i ≠ 0 := by omega
     have hlt2 : i - 1 < (l.zip (l.drop 1 ++ l.take 1)).length := by omega
     rw [getD_prev (s := l.zip (l.drop 1 ++ l.take 1)) (j := i) hi hne0 d,
@@ -1485,7 +1484,7 @@ theorem isoCommOfFanIso {V : Set V3} {hfan : FAN 0 V (Kepler.Assembly.ESTD V)}
         (hypermapOfList L hL).faceMap (f d) =
           f ((hypermapOfFanTl V (Kepler.Assembly.ESTD V) hfan).faceMap d) := by
   obtain ⟨H, hIs, f, hbij, hcomm⟩ := hiso
-  -- CCdomain dart-set load sheet: <unk>H.darts=listOfDarts}=hypermapOfList.darts
+  -- The list and hypermap identify the same dart set.
   have hdartL : (↑H.darts : Set (ℕ × ℕ)) =
       (↑(hypermapOfList L hL).darts : Set (ℕ × ℕ)) := by
     rw [hIs.darts_eq, darts_hypermapOfList]
@@ -1500,7 +1499,7 @@ theorem isoCommOfFanIso {V : Set V3} {hfan : FAN 0 V (Kepler.Assembly.ESTD V)}
     · -- InjOn: Direct continuation (domain)
       intro a ha b hb hEq
       exact hbij.injOn ha hb hEq
-    · -- SurjOn: Move the image back from <unk>H.darts
+    · -- Use surjectivity on the original hypermap darts.
       intro e he
       have he1 : e ∈ (↑H.darts : Set (ℕ × ℕ)) := hdartL.symm ▸ he
       exact hbij.surjOn he1

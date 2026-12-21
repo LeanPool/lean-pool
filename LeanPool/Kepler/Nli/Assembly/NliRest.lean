@@ -48,11 +48,7 @@ private theorem w2bsqrt2 :
     have h2 : Real.sqrt ((1.4143:ℝ)^2) = (1.4143:ℝ) := Real.sqrt_sq (by norm_num)
     linarith
 
-/--
-Flyspeck references: `marchalQuartic x < lfun x`.
-(<unk>2 linearization: u = <unk>2 slope K(x) <unk> 0 to above 1.4143 Q in x = 1.225 −d)
-. d-Certificate-Extension-Certificate-Designation Number).
--/
+/-- On the interval `[1.2, 1.225]`, the Marchal quartic lies below `lfun`. -/
 private theorem w2bMqLtLfun (x : ℝ) (hlo : (1.2:ℝ) ≤ x) (hhi : x ≤ (1.225:ℝ)) :
     marchalQuartic x < (1.26 - x) / (0.26:ℝ) := by
   obtain ⟨hsq2lb, hsq2ub⟩ := w2bsqrt2
@@ -100,7 +96,7 @@ private theorem w2bMqLtLfun (x : ℝ) (hlo : (1.2:ℝ) ≤ x) (hhi : x ≤ (1.22
   have hQ0 : (0:ℝ) < (1.26 - x) * 0.6740661
         - 0.26 * ((1.4143 - x) * ((1.3254 - x) * (17 * x - 9 * x ^ 2 - 3))) := by
     linarith only [hQexp, t1, t2, t3, t4]
-  -- u-linear convergence: H(<unk>2) <unk> H(1.4143) = Q > 0
+  -- Use the rational upper bound on the square root of two in the linear term.
   have hsplit : (1.26 - x) * ((Real.sqrt 2 - 1) * 1.627)
         - 0.26 * ((Real.sqrt 2 - x) * ((1.3254 - x) * (17 * x - 9 * x ^ 2 - 3)))
       = (1.26 - x) * 0.6740661
@@ -249,30 +245,11 @@ theorem nliRest6096597438a : bank_6096597438a := by
   rw [hlf]
   norm_num
 
-/--
-Flyspeck references: `1965189142 a`, ineq.hl:1598.
-[1.0,1.26]×[3,34]×[1,1]⁴;PA21 `bank_1965189142a` /
-`proj_bank_1965189142a`. Asset status: deferred-compute (`asnFnhk`)
-Content, certificate is not in the library.** Achieved 2026-11-12** (biefjhu-tm-w2): certificate
-launched
-`Kepler.Interval.Cases.C1965189142aHull` (300 leaf `by decide +kernel`,
-Flyspeck references: `Kepler.Text.packIneqABIEFJHUa`.
-(PA22 `pka_bief_close` <unk> certificate positive).
---NEEDS: G4 Certificate Launch (~original ~ ~ realized); §2a Checklist main wave (nli 28+127)
-- The rest remains unchanged.
--/
+/-- The `1965189142a` inequality from Flyspeck BIEFJHU. -/
 theorem nliRest1965189142a : bank_1965189142a :=
   Kepler.Nli.Tier1Diet.IntervalClose.bank_1965189142a_proved
 
-/--
-Rest 4/62: Hol ineq entry `1965189142 34` (ineq.hl:1587, box)
-[1.0,1.26]×[1,1]⁵;PA21 `bank_1965189142x34` /
-`proj_bank_1965189142x34`).
-Benbo is closed: x1 <unk>1 to `lfunY1 … ≤ 1`, constant part 0.591 − 0.0331 = 0.5344
-G4 certificates leading (over balance <unk>0.0284). Interval/Cases.C 1965189142x34) are redundant in
-the library
-(The adhesive inductive inductive wave, which is not dependent on the ingenuity closure).
--/
+/-- Transfer of the Flyspeck BIEFJHU inequality to its squared-coordinate entry. -/
 theorem nliRest1965189142x34 : bank_1965189142x34 := by
   intro x1 x2 x3 x4 x5 x6 h1l _h1h _h2l _h2h _h3l _h3h _h4l _h4h _h5l _h5h _h6l _h6h
   have hlf : lfunY1 x1 x2 x3 x4 x5 x6 ≤ 1 := by
@@ -335,20 +312,7 @@ private theorem w2bEtaBox_gt {A a b c : ℝ} (hA6 : (6 : ℝ) < A) (hA8 : A ≤ 
     rw [hups4]; exact w2bCorner_gt hA6
   linarith only [s1, s2, s3, hcorner]
 
-/--
-Flyspeck references: `JSPEVYT`, ineq.hl:1495.
-[1,1]³×[2hmin,√8]²×[2,√8];PA21 `bank_JSPEVYT` / `proj_bank_JSPEVYT`).
-Asset status:
-**W2b Pure Lean Closed** (nli-w2b-hminus 2026-10-28): Same as CIHTIUM
-(W2b block `3/2 < hminus²` + CJFZZDW slot-by-show smoothing): eta_y2 = a b.c/ups in
-[4hminus 2, <unk>8] 2x [4, <unk>8] Three-step sequence to an angle (2hminus, 2hminus, 2), angular
-point value
-4 (4hminus2) 2/(16 4hminus 2-416) <unk> 9/5 > 1.342 metametric algorithm (9/5 factor)
-Flyspeck references: `$S/nli-w2b-hminus/probe_jspevyt.log`.
-`#print axioms Kepler.Assembly.nliRestJSPEVYT` = Standard III
-(propext/choice/Quot. sound, zero sorryAx/native_decide).
-The statement is not moved word for word (certify only + repeat w2b block).
--/
+/-- The JSPEVYT circumradius bound, obtained by comparison with a corner of the box. -/
 theorem nliRestJSPEVYT : bank_JSPEVYT := by
   intro y1 y2 y3 y4 y5 y6 _ _ _ _ _ _ h4l h4h h5l h5h h6l h6h
   obtain ⟨_h12, h13, _⟩ := mi_hminus_prop

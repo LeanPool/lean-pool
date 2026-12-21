@@ -55,8 +55,10 @@ private theorem mvt_nonneg_of_deriv_nonneg {f : ℝ → ℝ} {u : ℝ} (hu : 0 �
     0 ≤ f u := by
   rcases eq_or_lt_of_le hu with rfl | hpos
   · linarith
-  · have h1 : ∀ t ∈ Set.Icc (0 : ℝ) u, HasDerivAt f (deriv f t) t := fun t ht => let ⟨_, hd, _⟩ :=
-    hdiff t ht; by rwa [hd.deriv]
+  · have h1 : ∀ t ∈ Set.Icc (0 : ℝ) u, HasDerivAt f (deriv f t) t := by
+      intro t ht
+      obtain ⟨_, hd, _⟩ := hdiff t ht
+      rwa [hd.deriv]
     obtain ⟨c, hc, hslope⟩ := exists_deriv_eq_slope f hpos
       (fun t ht => (h1 t ht).continuousAt.continuousWithinAt)
       (fun t ht => (h1 t (Set.Ioo_subset_Icc_self ht)).differentiableAt.differentiableWithinAt)
@@ -123,16 +125,20 @@ private theorem matan_pos_series_bounds {N : ℕ} (hN : Even N) {x : ℝ} (hx : 
     (S2 - ((N + 1 : ℕ) + 2 : ℝ) * ((N + 1 : ℕ) + 1 : ℝ) * x ^ (N + 1) / (2 * (N + 1 : ℕ) + 5 : ℝ) ≤
       matanDD x ∧ matanDD x ≤ S2) := by
   obtain ⟨m, rfl⟩ := hN; set N := m + m
-  have hodd : (-1 : ℝ) ^ (N + 1) = -1 := by rw [show N + 1 = 2 * m + 1 by omega, pow_add, pow_mul];
+  have hodd : (-1 : ℝ) ^ (N + 1) = -1 := by
+    rw [show N + 1 = 2 * m + 1 by omega, pow_add, pow_mul]
     norm_num
   set u := Real.sqrt x; have hu : 0 < u := Real.sqrt_pos.mpr hx; have hu2 : u ^ 2 = x :=
     Real.sq_sqrt hx.le
   have hmat : matan x = Real.arctan u / u := by unfold matan; simp [ne_of_gt hx, hx, u]
   have hpow_u : ∀ k : ℕ, u ^ (2 * k) = x ^ k := fun k => by rw [pow_mul, hu2]
-  have hneg_pow : ∀ (t : ℝ) (k : ℕ), (-(t ^ 2)) ^ k = (-1 : ℝ) ^ k * t ^ (2 * k) := fun t k => by rw
-    [neg_eq_neg_one_mul, mul_pow, ← pow_mul]
-  have hneg_N1 : ∀ t : ℝ, (-(t ^ 2)) ^ (N + 1) = -(t ^ 2) ^ (N + 1) := fun t => by rw
-    [neg_eq_neg_one_mul, mul_pow, hodd]; ring
+  have hneg_pow : ∀ (t : ℝ) (k : ℕ), (-(t ^ 2)) ^ k = (-1 : ℝ) ^ k * t ^ (2 * k) := by
+    intro t k
+    rw [neg_eq_neg_one_mul, mul_pow, ← pow_mul]
+  have hneg_N1 : ∀ t : ℝ, (-(t ^ 2)) ^ (N + 1) = -(t ^ 2) ^ (N + 1) := by
+    intro t
+    rw [neg_eq_neg_one_mul, mul_pow, hodd]
+    ring
   refine ⟨?_, ?_, ?_⟩
   · let P0 : ℝ → ℝ := fun t => ∑ k ∈ Finset.range (N + 1), (-1 : ℝ) ^ k * t ^ (2 * k + 1) / (2 * k +
     1 : ℝ)
@@ -151,8 +157,9 @@ private theorem matan_pos_series_bounds {N : ℕ} (hN : Even N) {x : ℝ} (hx : 
     have hlo_nn : 0 ≤ Real.arctan u - P0 u + u ^ (2 * (N + 1) + 1) / (2 * (N + 1 : ℕ) + 1 : ℝ) :=
       mvt_nonneg_of_deriv_nonneg (f := fun t => Real.arctan t - P0 t + t ^ (2 * (N + 1) + 1) / (2 *
         (N + 1 : ℕ) + 1 : ℝ)) hu.le (fun t _ =>
-        ⟨_, ((Real.hasDerivAt_arctan t).sub (hP0_d t)).add (by simpa [Nat.cast_add, Nat.cast_mul]
-          using hasDerivAt_pow_term1 1 (2 * (N + 1) + 1) (by omega) t), by
+        ⟨_, ((Real.hasDerivAt_arctan t).sub (hP0_d t)).add (by
+          simpa [Nat.cast_add, Nat.cast_mul] using
+            hasDerivAt_pow_term1 1 (2 * (N + 1) + 1) (by omega) t), by
           rw [sum_geom_alt N (t ^ 2) (by positivity), hneg_N1,
               show 1 / (1 + t ^ 2) - (1 - -(t ^ 2) ^ (N + 1)) / (1 + t ^ 2) + t ^ (2 * (N + 1)) = t
                 ^ 2 * (t ^ 2) ^ (N + 1) / (1 + t ^ 2) by
@@ -209,8 +216,11 @@ private theorem matan_pos_series_bounds {N : ℕ} (hN : Even N) {x : ℝ} (hx : 
                 rw [show t ^ (2 * (N + 1) + 2) = (t ^ 2) ^ (N + 1) * t ^ 2 by rw [pow_add,
                   pow_mul]]; field_simp [show (1 : ℝ) + t ^ 2 ≠ 0 by positivity]; ring];
                   positivity⟩) (by simp [H1, P1])
-    have hH1_eq : H1 u = 2 * u ^ 3 * matanD x := by rw [matanD_of_ne (ne_of_gt hx), hmat]; dsimp
-      [H1]; rw [← hu2]; field_simp [ne_of_gt hu, show (1 : ℝ) + u ^ 2 ≠ 0 by positivity]
+    have hH1_eq : H1 u = 2 * u ^ 3 * matanD x := by
+      rw [matanD_of_ne (ne_of_gt hx), hmat]
+      dsimp [H1]
+      rw [← hu2]
+      field_simp [ne_of_gt hu, show (1 : ℝ) + u ^ 2 ≠ 0 by positivity]
     have hP1_eq : P1 u = 2 * u ^ 3 * ∑ k ∈ Finset.range (N + 1), (-1 : ℝ) ^ (k + 1) * ((k : ℝ) + 1)
       * x ^ k / (2 * k + 3 : ℝ) := by
       dsimp [P1]; rw [mul_assoc]; congr 1; rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun k _
@@ -218,7 +228,8 @@ private theorem matan_pos_series_bounds {N : ℕ} (hN : Even N) {x : ℝ} (hx : 
     have h2u3 : 0 < 2 * u ^ 3 := by positivity
     rw [hH1_eq, hP1_eq] at hge hle
     rw [show 2 * ((N + 1 : ℕ) + 1 : ℝ) * u ^ (2 * (N + 1) + 3) / (2 * (N + 1 : ℕ) + 3 : ℝ) = 2 * u ^
-      3 * (((N + 1 : ℕ) + 1 : ℝ) * x ^ (N + 1) / (2 * (N + 1 : ℕ) + 3 : ℝ)) by rw [pow_add, hpow_u];
+      3 * (((N + 1 : ℕ) + 1 : ℝ) * x ^ (N + 1) / (2 * (N + 1 : ℕ) + 3 : ℝ)) by
+      rw [pow_add, hpow_u]
       ring] at hle
     constructor <;> nlinarith
   · let H2 : ℝ → ℝ := fun t => 3 * Real.arctan t - t * (3 + 5 * t ^ 2) / (1 + t ^ 2) ^ 2
@@ -227,8 +238,9 @@ private theorem matan_pos_series_bounds {N : ℕ} (hN : Even N) {x : ℝ} (hx : 
         ((hasDerivAt_id t).mul ((hasDerivAt_const t (3 : ℝ)).add ((hasDerivAt_pow 2 t).const_mul
           5))).congr_deriv (by simp only [Pi.add_apply, id_eq]; ring)
       have hd2 : HasDerivAt (fun s : ℝ => (1 + s ^ 2) ^ 2) (4 * t * (1 + t ^ 2)) t :=
-        (((hasDerivAt_const t (1 : ℝ)).add (hasDerivAt_pow 2 t)).pow 2).congr_deriv (by simp only
-          [Pi.add_apply]; ring)
+        (((hasDerivAt_const t (1 : ℝ)).add (hasDerivAt_pow 2 t)).pow 2).congr_deriv (by
+          simp only [Pi.add_apply]
+          ring)
       exact (((Real.hasDerivAt_arctan t).const_mul 3).sub (hnum.div hd2 (by
         positivity))).congr_deriv (by field_simp [show (1 : ℝ) + t ^ 2 ≠ 0 by positivity]; ring)
     let P2 : ℝ → ℝ := fun t => 4 * ∑ k ∈ Finset.range (N + 1), (-1 : ℝ) ^ k * ((k : ℝ) + 2) * ((k :
@@ -276,8 +288,12 @@ private theorem matan_pos_series_bounds {N : ℕ} (hN : Even N) {x : ℝ} (hx : 
                 rw [show t ^ (2 * (N + 1) + 4) = (t ^ 2) ^ (N + 1) * t ^ 4 by rw [pow_add,
                   pow_mul]]; field_simp [show (1 : ℝ) + t ^ 2 ≠ 0 by positivity]; ring];
                   positivity⟩) (by simp [H2, P2])
-    have hH2_eq : H2 u = 4 * u ^ 5 * matanDD x := by rw [matanDD_of_ne (ne_of_gt hx), hmat]; dsimp
-      [H2]; rw [← hu2]; field_simp [ne_of_gt hu, show (1 : ℝ) + u ^ 2 ≠ 0 by positivity]; ring
+    have hH2_eq : H2 u = 4 * u ^ 5 * matanDD x := by
+      rw [matanDD_of_ne (ne_of_gt hx), hmat]
+      dsimp [H2]
+      rw [← hu2]
+      field_simp [ne_of_gt hu, show (1 : ℝ) + u ^ 2 ≠ 0 by positivity]
+      ring
     have hP2_eq : P2 u = 4 * u ^ 5 * ∑ k ∈ Finset.range (N + 1), (-1 : ℝ) ^ k * ((k : ℝ) + 2) * ((k
       : ℝ) + 1) * x ^ k / (2 * k + 5 : ℝ) := by
       dsimp [P2]; rw [mul_assoc]; congr 1; rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun k _
@@ -289,6 +305,115 @@ private theorem matan_pos_series_bounds {N : ℕ} (hN : Even N) {x : ℝ} (hx : 
       4 * u ^ 5 * (((N + 1 : ℕ) + 2 : ℝ) * ((N + 1 : ℕ) + 1 : ℝ) * x ^ (N + 1) / (2 * (N + 1 : ℕ) +
         5 : ℝ)) by rw [pow_add, hpow_u]; ring] at hge
     constructor <;> nlinarith
+
+private theorem matan_neg_series_second_deriv_bounds (N : ℕ) {r : ℝ}
+    (hr0 : 0 < r) (hr1 : r < 1) :
+    let S2 := ∑ k ∈ Finset.range (N + 1), ((k : ℝ) + 2) * ((k : ℝ) + 1) * r ^ k / (2 * k + 5 : ℝ)
+    S2 ≤ matanDD (-r) ∧ matanDD (-r) ≤ S2 +
+      ((N + 1 : ℕ) + 2 : ℝ) * ((N + 1 : ℕ) + 1 : ℝ) * r ^ (N + 1) /
+        ((1 - r) ^ 3 * (2 * (N + 1 : ℕ) + 5 : ℝ)) := by
+  set u := Real.sqrt r; have hu0 : 0 < u := Real.sqrt_pos.mpr hr0; have hu2 : u ^ 2 = r :=
+    Real.sq_sqrt hr0.le
+  have hu1 : u < 1 := by rw [Real.sqrt_lt' (by norm_num)]; linarith
+  have h1mr : 0 < 1 - r := by linarith
+  have hpow_u : ∀ k : ℕ, u ^ (2 * k) = r ^ k := fun k => by rw [pow_mul, hu2]
+  have hmat : matan (-r) = Real.artanh u / u := by have h := lkB_matan_neg_eq hu0 hu1; rwa [hu2] at
+    h
+  have ht_lt1 : ∀ t ∈ Set.Icc (0 : ℝ) u, t < 1 := fun _ ht => lt_of_le_of_lt ht.2 hu1
+  have ht_gt_m1 : ∀ t ∈ Set.Icc (0 : ℝ) u, -1 < t := fun _ ht => by linarith [ht.1]
+  have h1mt2_ge : ∀ t ∈ Set.Icc (0 : ℝ) u, 1 - r ≤ 1 - t ^ 2 := fun _ ht => by nlinarith [ht.1,
+    ht.2, hu2]
+  let H2 : ℝ → ℝ := fun t => 3 * Real.artanh t - t * (3 - 5 * t ^ 2) / (1 - t ^ 2) ^ 2
+  have hH2_d : ∀ t ∈ Set.Icc (0 : ℝ) u, HasDerivAt H2 (8 * t ^ 4 / (1 - t ^ 2) ^ 3) t := fun t ht
+    => by
+    have hden : 1 - t ^ 2 ≠ 0 := ne_of_gt (lt_of_lt_of_le h1mr (h1mt2_ge t ht))
+    have hnum : HasDerivAt (fun s : ℝ => s * (3 - 5 * s ^ 2)) (3 - 15 * t ^ 2) t :=
+      ((hasDerivAt_id t).mul ((hasDerivAt_const t (3 : ℝ)).sub ((hasDerivAt_pow 2 t).const_mul
+        5))).congr_deriv (by simp only [Pi.sub_apply, id_eq]; ring)
+    have hd2 : HasDerivAt (fun s : ℝ => (1 - s ^ 2) ^ 2) (-4 * t * (1 - t ^ 2)) t :=
+      (((hasDerivAt_const t (1 : ℝ)).sub (hasDerivAt_pow 2 t)).pow 2).congr_deriv (by
+        simp only [Pi.sub_apply]
+        ring)
+    exact (((lkB_hasDerivAt_artanh (ht_lt1 t ht) (ht_gt_m1 t ht)).const_mul 3).sub (hnum.div hd2
+      (pow_ne_zero 2 hden))).congr_deriv (by field_simp [hden]; ring)
+  let P2 : ℝ → ℝ := fun t => 4 * ∑ k ∈ Finset.range (N + 1), ((k : ℝ) + 2) * ((k : ℝ) + 1) * t ^
+    (2 * k + 5) / (2 * k + 5 : ℝ)
+  have hP2_d : ∀ t : ℝ, HasDerivAt P2 (4 * t ^ 4 * ∑ k ∈ Finset.range (N + 1), ((k : ℝ) + 2) * ((k
+    : ℝ) + 1) * (t ^ 2) ^ k) t := fun t => by
+    have hterm : ∀ k ∈ Finset.range (N + 1), HasDerivAt (fun s : ℝ => ((k : ℝ) + 2) * ((k : ℝ) +
+      1) * s ^ (2 * k + 5) / (2 * k + 5 : ℝ))
+        (t ^ 4 * (((k : ℝ) + 2) * ((k : ℝ) + 1) * (t ^ 2) ^ k)) t := fun k _ => by
+      have hd := hasDerivAt_pow_term1 (((k : ℝ) + 2) * ((k : ℝ) + 1)) (2 * k + 5) (by omega) t
+      simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat] at hd
+      refine hd.congr_deriv ?_
+      rw [show 2 * k + 5 - 1 = 2 * k + 4 by omega, pow_add, pow_mul]; ring
+    exact ((HasDerivAt.fun_sum hterm).const_mul 4).congr_deriv (by rw [← Finset.mul_sum]; ring)
+  have hge : 0 ≤ H2 u - P2 u := mvt_nonneg_of_deriv_nonneg (f := fun t => H2 t - P2 t) hu0.le (fun
+    t ht => by
+    have hden : 0 < 1 - t ^ 2 := lt_of_lt_of_le h1mr (h1mt2_ge t ht)
+    exact ⟨_, (hH2_d t ht).sub (hP2_d t), by
+      rw [sum_ddgeom_pos N (t ^ 2) (ne_of_gt hden),
+          show 8 * t ^ 4 / (1 - t ^ 2) ^ 3 - 4 * t ^ 4 * ((2 - (t ^ 2) ^ (N + 1) * (((N : ℝ) + 3)
+            * ((N : ℝ) + 2) - 2 * ((N : ℝ) + 3) * ((N : ℝ) + 1) * t ^ 2 + ((N : ℝ) + 2) * ((N : ℝ)
+            + 1) * (t ^ 2) ^ 2)) / (1 - t ^ 2) ^ 3) =
+            4 * t ^ 4 * (t ^ 2) ^ (N + 1) * (((N : ℝ) + 2) * ((N : ℝ) + 1) * (1 - t ^ 2) ^ 2 + 2 *
+              ((N : ℝ) + 1) * (1 - t ^ 2) + 2) / (1 - t ^ 2) ^ 3 by
+            field_simp [ne_of_gt hden]; ring]; positivity⟩) (by simp [H2, P2])
+  have hle : 0 ≤ P2 u - H2 u + 4 * ((N + 1 : ℕ) + 2 : ℝ) * ((N + 1 : ℕ) + 1 : ℝ) * u ^ (2 * (N +
+    1) + 5) / ((1 - r) ^ 3 * (2 * (N + 1 : ℕ) + 5 : ℝ)) :=
+    mvt_nonneg_of_deriv_nonneg (f := fun t => P2 t - H2 t + 4 * ((N + 1 : ℕ) + 2 : ℝ) * ((N + 1 :
+      ℕ) + 1 : ℝ) * t ^ (2 * (N + 1) + 5) / ((1 - r) ^ 3 * (2 * (N + 1 : ℕ) + 5 : ℝ))) hu0.le (fun
+      t ht => by
+      have hden : 0 < 1 - t ^ 2 := lt_of_lt_of_le h1mr (h1mt2_ge t ht)
+      refine ⟨_, ((hP2_d t).sub (hH2_d t ht)).add (by
+        have hd := hasDerivAt_pow_term (4 * ((N + 1 : ℕ) + 2 : ℝ) * ((N + 1 : ℕ) + 1 : ℝ)) ((1 -
+          r) ^ 3) (2 * (N + 1) + 5) (by omega) (by positivity) t
+        have hsub : 2 * (N + 1) + 5 - 1 = 2 * (N + 1) + 4 := by omega
+        rw [hsub] at hd; simpa [Nat.cast_add, Nat.cast_mul] using hd), ?_⟩
+      rw [sum_ddgeom_pos N (t ^ 2) (ne_of_gt hden)]
+      have htp : (t ^ 2) ^ (N + 1) * t ^ 4 = t ^ (2 * (N + 1) + 4) := by rw [← pow_mul, ← pow_add]
+      have ht_nn : (0 : ℝ) ≤ t ^ (2 * (N + 1) + 4) := by rw [← htp]; positivity
+      have hpl : ((N : ℝ) + 3) * ((N : ℝ) + 2) - 2 * ((N : ℝ) + 3) * ((N : ℝ) + 1) * t ^ 2 + ((N :
+        ℝ) + 2) * ((N : ℝ) + 1) * (t ^ 2) ^ 2 ≤
+          ((N + 1 : ℕ) + 2 : ℝ) * ((N + 1 : ℕ) + 1 : ℝ) := by
+        have ht2 : 0 ≤ t ^ 2 ∧ t ^ 2 ≤ 1 := ⟨sq_nonneg t, by nlinarith [ht.1, ht_lt1 t ht]⟩
+        push_cast
+        have h1 := mul_le_mul_of_nonneg_left (by nlinarith [ht2.1, ht2.2] : (t ^ 2) ^ 2 ≤ t ^ 2)
+          (by positivity : (0 : ℝ) ≤ ((N : ℝ) + 2) * ((N : ℝ) + 1))
+        have h2 := mul_le_mul_of_nonneg_right (by nlinarith : ((N : ℝ) + 2) * ((N : ℝ) + 1) ≤ 2 *
+          ((N : ℝ) + 3) * ((N : ℝ) + 1)) ht2.1
+        nlinarith
+      have hmul := mul_le_mul_of_nonneg_left hpl (mul_nonneg (by norm_num : (0 : ℝ) ≤ 4) ht_nn)
+      have hdiv := (div_le_div_of_nonneg_right hmul (by positivity : 0 ≤ (1 - t ^ 2) ^ 3)).trans
+        (div_le_div_of_nonneg_left (by positivity) (by positivity)
+          (pow_le_pow_left₀ h1mr.le (h1mt2_ge t ht) 3))
+      rw [show 4 * t ^ 4 * ((2 - (t ^ 2) ^ (N + 1) * (((N : ℝ) + 3) * ((N : ℝ) + 2) - 2 * ((N : ℝ)
+        + 3) * ((N : ℝ) + 1) * t ^ 2 + ((N : ℝ) + 2) * ((N : ℝ) + 1) * (t ^ 2) ^ 2)) / (1 - t ^ 2)
+        ^ 3) - 8 * t ^ 4 / (1 - t ^ 2) ^ 3 =
+        -(4 * t ^ (2 * (N + 1) + 4) * (((N : ℝ) + 3) * ((N : ℝ) + 2) - 2 * ((N : ℝ) + 3) * ((N :
+          ℝ) + 1) * t ^ 2 + ((N : ℝ) + 2) * ((N : ℝ) + 1) * (t ^ 2) ^ 2) / (1 - t ^ 2) ^ 3) by
+        rw [← htp]
+        field_simp [ne_of_gt hden]
+        ring]
+      push_cast at hdiv ⊢
+      rw [show 4 * (↑N + 1 + 2 : ℝ) * (↑N + 1 + 1) * t ^ (2 * (N + 1) + 4) =
+          4 * t ^ (2 * (N + 1) + 4) * ((↑N + 1 + 2) * (↑N + 1 + 1)) by ring]
+      simpa only [sub_eq_add_neg, add_comm] using sub_nonneg.mpr hdiv) (by simp [H2, P2])
+  have hH2_eq : H2 u = 4 * u ^ 5 * matanDD (-r) := by
+    rw [matanDD_of_ne (by linarith), hmat]; dsimp [H2]; rw [← hu2]
+    field_simp [ne_of_gt hu0, show 1 - u ^ 2 ≠ 0 by rw [hu2]; linarith, show 1 + -(u ^ 2) ≠ 0 by
+      rw [hu2]; linarith]; ring
+  have hP2_eq : P2 u = 4 * u ^ 5 * ∑ k ∈ Finset.range (N + 1), ((k : ℝ) + 2) * ((k : ℝ) + 1) * r ^
+    k / (2 * k + 5 : ℝ) := by
+    dsimp [P2]; rw [mul_assoc]; congr 1; rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun k _
+      => by rw [pow_add, hpow_u]; ring
+  have h4u5 : 0 < 4 * u ^ 5 := by positivity
+  rw [hH2_eq, hP2_eq] at hge hle
+  rw [show 4 * ((N + 1 : ℕ) + 2 : ℝ) * ((N + 1 : ℕ) + 1 : ℝ) * u ^ (2 * (N + 1) + 5) / ((1 - r) ^
+    3 * (2 * (N + 1 : ℕ) + 5 : ℝ)) =
+    4 * u ^ 5 * (((N + 1 : ℕ) + 2 : ℝ) * ((N + 1 : ℕ) + 1 : ℝ) * r ^ (N + 1) / ((1 - r) ^ 3 * (2 *
+      (N + 1 : ℕ) + 5 : ℝ))) by rw [pow_add, hpow_u]; ring] at hle
+  constructor <;> nlinarith
 
 private theorem matan_neg_series_bounds (N : ℕ) {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1) :
     let S0 := ∑ k ∈ Finset.range (N + 1), r ^ k / (2 * k + 1 : ℝ)
@@ -310,7 +435,7 @@ private theorem matan_neg_series_bounds (N : ℕ) {r : ℝ} (hr0 : 0 < r) (hr1 :
   have ht_gt_m1 : ∀ t ∈ Set.Icc (0 : ℝ) u, -1 < t := fun _ ht => by linarith [ht.1]
   have h1mt2_ge : ∀ t ∈ Set.Icc (0 : ℝ) u, 1 - r ≤ 1 - t ^ 2 := fun _ ht => by nlinarith [ht.1,
     ht.2, hu2]
-  refine ⟨?_, ?_, ?_⟩
+  refine ⟨?_, ?_, matan_neg_series_second_deriv_bounds N hr0 hr1⟩
   · let P0 : ℝ → ℝ := fun t => ∑ k ∈ Finset.range (N + 1), t ^ (2 * k + 1) / (2 * k + 1 : ℝ)
     have hP0_d : ∀ t : ℝ, HasDerivAt P0 (∑ k ∈ Finset.range (N + 1), (t ^ 2) ^ k) t := fun t => by
       simpa [P0] using HasDerivAt.fun_sum fun k _ => by
@@ -386,7 +511,8 @@ private theorem matan_neg_series_bounds (N : ℕ) {r : ℝ} (hr0 : 0 < r) (hr1 :
         have ht_nn : (0 : ℝ) ≤ t ^ (2 * (N + 1) + 2) := by rw [← htp]; positivity
         have hbd1 : 2 * t ^ (2 * (N + 1) + 2) * (((N : ℝ) + 2) - ((N : ℝ) + 1) * t ^ 2) ≤ 2 * ((N +
           1 : ℕ) + 1 : ℝ) * t ^ (2 * (N + 1) + 2) := by
-          have : ((N : ℝ) + 2) - ((N : ℝ) + 1) * t ^ 2 ≤ ((N + 1 : ℕ) + 1 : ℝ) := by push_cast;
+          have : ((N : ℝ) + 2) - ((N : ℝ) + 1) * t ^ 2 ≤ ((N + 1 : ℕ) + 1 : ℝ) := by
+            push_cast
             nlinarith [sq_nonneg t]
           nlinarith [mul_le_mul_of_nonneg_left this (mul_nonneg (show (0 : ℝ) ≤ 2 by norm_num)
             ht_nn)]
@@ -405,103 +531,20 @@ private theorem matan_neg_series_bounds (N : ℕ) {r : ℝ} (hr0 : 0 < r) (hr1 :
     have hP1_eq : P1 u = 2 * u ^ 3 * (-(∑ k ∈ Finset.range (N + 1), ((k : ℝ) + 1) * r ^ k / (2 * k +
       3 : ℝ))) := by
       dsimp [P1]; rw [mul_neg, neg_mul, neg_inj, mul_assoc]
-      congr 1; rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun k _ => by rw [pow_add u (2 * k)
-        3, hpow_u]; ring
+      congr 1
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun k _ => ?_
+      rw [pow_add u (2 * k) 3, hpow_u]
+      ring
     have h2u3 : 0 < 2 * u ^ 3 := by positivity
     rw [hH1_eq, hP1_eq] at hge hle
-    rw [show 2 * ((N + 1 : ℕ) + 1 : ℝ) * u ^ (2 * (N + 1) + 3) / ((1 - r) ^ 2 * (2 * (N + 1 : ℕ) + 3
-      : ℝ)) =
-      2 * u ^ 3 * (((N + 1 : ℕ) + 1 : ℝ) * r ^ (N + 1) / ((1 - r) ^ 2 * (2 * (N + 1 : ℕ) + 3 : ℝ)))
-        by rw [pow_add, hpow_u]; ring] at hge
-    constructor <;> nlinarith
-  · let H2 : ℝ → ℝ := fun t => 3 * Real.artanh t - t * (3 - 5 * t ^ 2) / (1 - t ^ 2) ^ 2
-    have hH2_d : ∀ t ∈ Set.Icc (0 : ℝ) u, HasDerivAt H2 (8 * t ^ 4 / (1 - t ^ 2) ^ 3) t := fun t ht
-      => by
-      have hden : 1 - t ^ 2 ≠ 0 := ne_of_gt (lt_of_lt_of_le h1mr (h1mt2_ge t ht))
-      have hnum : HasDerivAt (fun s : ℝ => s * (3 - 5 * s ^ 2)) (3 - 15 * t ^ 2) t :=
-        ((hasDerivAt_id t).mul ((hasDerivAt_const t (3 : ℝ)).sub ((hasDerivAt_pow 2 t).const_mul
-          5))).congr_deriv (by simp only [Pi.sub_apply, id_eq]; ring)
-      have hd2 : HasDerivAt (fun s : ℝ => (1 - s ^ 2) ^ 2) (-4 * t * (1 - t ^ 2)) t :=
-        (((hasDerivAt_const t (1 : ℝ)).sub (hasDerivAt_pow 2 t)).pow 2).congr_deriv (by simp only
-          [Pi.sub_apply]; ring)
-      exact (((lkB_hasDerivAt_artanh (ht_lt1 t ht) (ht_gt_m1 t ht)).const_mul 3).sub (hnum.div hd2
-        (pow_ne_zero 2 hden))).congr_deriv (by field_simp [hden]; ring)
-    let P2 : ℝ → ℝ := fun t => 4 * ∑ k ∈ Finset.range (N + 1), ((k : ℝ) + 2) * ((k : ℝ) + 1) * t ^
-      (2 * k + 5) / (2 * k + 5 : ℝ)
-    have hP2_d : ∀ t : ℝ, HasDerivAt P2 (4 * t ^ 4 * ∑ k ∈ Finset.range (N + 1), ((k : ℝ) + 2) * ((k
-      : ℝ) + 1) * (t ^ 2) ^ k) t := fun t => by
-      have hterm : ∀ k ∈ Finset.range (N + 1), HasDerivAt (fun s : ℝ => ((k : ℝ) + 2) * ((k : ℝ) +
-        1) * s ^ (2 * k + 5) / (2 * k + 5 : ℝ))
-          (t ^ 4 * (((k : ℝ) + 2) * ((k : ℝ) + 1) * (t ^ 2) ^ k)) t := fun k _ => by
-        have hd := hasDerivAt_pow_term1 (((k : ℝ) + 2) * ((k : ℝ) + 1)) (2 * k + 5) (by omega) t
-        simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat] at hd
-        refine hd.congr_deriv ?_
-        rw [show 2 * k + 5 - 1 = 2 * k + 4 by omega, pow_add, pow_mul]; ring
-      exact ((HasDerivAt.fun_sum hterm).const_mul 4).congr_deriv (by rw [← Finset.mul_sum]; ring)
-    have hge : 0 ≤ H2 u - P2 u := mvt_nonneg_of_deriv_nonneg (f := fun t => H2 t - P2 t) hu0.le (fun
-      t ht => by
-      have hden : 0 < 1 - t ^ 2 := lt_of_lt_of_le h1mr (h1mt2_ge t ht)
-      exact ⟨_, (hH2_d t ht).sub (hP2_d t), by
-        rw [sum_ddgeom_pos N (t ^ 2) (ne_of_gt hden),
-            show 8 * t ^ 4 / (1 - t ^ 2) ^ 3 - 4 * t ^ 4 * ((2 - (t ^ 2) ^ (N + 1) * (((N : ℝ) + 3)
-              * ((N : ℝ) + 2) - 2 * ((N : ℝ) + 3) * ((N : ℝ) + 1) * t ^ 2 + ((N : ℝ) + 2) * ((N : ℝ)
-              + 1) * (t ^ 2) ^ 2)) / (1 - t ^ 2) ^ 3) =
-              4 * t ^ 4 * (t ^ 2) ^ (N + 1) * (((N : ℝ) + 2) * ((N : ℝ) + 1) * (1 - t ^ 2) ^ 2 + 2 *
-                ((N : ℝ) + 1) * (1 - t ^ 2) + 2) / (1 - t ^ 2) ^ 3 by
-              field_simp [ne_of_gt hden]; ring]; positivity⟩) (by simp [H2, P2])
-    have hle : 0 ≤ P2 u - H2 u + 4 * ((N + 1 : ℕ) + 2 : ℝ) * ((N + 1 : ℕ) + 1 : ℝ) * u ^ (2 * (N +
-      1) + 5) / ((1 - r) ^ 3 * (2 * (N + 1 : ℕ) + 5 : ℝ)) :=
-      mvt_nonneg_of_deriv_nonneg (f := fun t => P2 t - H2 t + 4 * ((N + 1 : ℕ) + 2 : ℝ) * ((N + 1 :
-        ℕ) + 1 : ℝ) * t ^ (2 * (N + 1) + 5) / ((1 - r) ^ 3 * (2 * (N + 1 : ℕ) + 5 : ℝ))) hu0.le (fun
-        t ht => by
-        have hden : 0 < 1 - t ^ 2 := lt_of_lt_of_le h1mr (h1mt2_ge t ht)
-        refine ⟨_, ((hP2_d t).sub (hH2_d t ht)).add (by
-          have hd := hasDerivAt_pow_term (4 * ((N + 1 : ℕ) + 2 : ℝ) * ((N + 1 : ℕ) + 1 : ℝ)) ((1 -
-            r) ^ 3) (2 * (N + 1) + 5) (by omega) (by positivity) t
-          have hsub : 2 * (N + 1) + 5 - 1 = 2 * (N + 1) + 4 := by omega
-          rw [hsub] at hd; simpa [Nat.cast_add, Nat.cast_mul] using hd), ?_⟩
-        rw [sum_ddgeom_pos N (t ^ 2) (ne_of_gt hden)]
-        have htp : (t ^ 2) ^ (N + 1) * t ^ 4 = t ^ (2 * (N + 1) + 4) := by rw [← pow_mul, ← pow_add]
-        have ht_nn : (0 : ℝ) ≤ t ^ (2 * (N + 1) + 4) := by rw [← htp]; positivity
-        have hpl : ((N : ℝ) + 3) * ((N : ℝ) + 2) - 2 * ((N : ℝ) + 3) * ((N : ℝ) + 1) * t ^ 2 + ((N :
-          ℝ) + 2) * ((N : ℝ) + 1) * (t ^ 2) ^ 2 ≤
-            ((N + 1 : ℕ) + 2 : ℝ) * ((N + 1 : ℕ) + 1 : ℝ) := by
-          have ht2 : 0 ≤ t ^ 2 ∧ t ^ 2 ≤ 1 := ⟨sq_nonneg t, by nlinarith [ht.1, ht_lt1 t ht]⟩;
-            push_cast
-          have h1 := mul_le_mul_of_nonneg_left (by nlinarith [ht2.1, ht2.2] : (t ^ 2) ^ 2 ≤ t ^ 2)
-            (by positivity : (0 : ℝ) ≤ ((N : ℝ) + 2) * ((N : ℝ) + 1))
-          have h2 := mul_le_mul_of_nonneg_right (by nlinarith : ((N : ℝ) + 2) * ((N : ℝ) + 1) ≤ 2 *
-            ((N : ℝ) + 3) * ((N : ℝ) + 1)) ht2.1
-          nlinarith
-        have hdiv := le_trans (div_le_div_of_nonneg_right (by nlinarith [mul_nonneg (show (0 : ℝ) ≤
-          4 by norm_num) ht_nn] :
-            4 * t ^ (2 * (N + 1) + 4) * (((N : ℝ) + 3) * ((N : ℝ) + 2) - 2 * ((N : ℝ) + 3) * ((N :
-              ℝ) + 1) * t ^ 2 + ((N : ℝ) + 2) * ((N : ℝ) + 1) * (t ^ 2) ^ 2) ≤
-            4 * ((N + 1 : ℕ) + 2 : ℝ) * ((N + 1 : ℕ) + 1 : ℝ) * t ^ (2 * (N + 1) + 4)) (by
-              positivity))
-          (div_le_div_of_nonneg_left (mul_nonneg (by positivity) ht_nn) (by positivity)
-            (pow_le_pow_left₀ h1mr.le (h1mt2_ge t ht) 3))
-        rw [show 4 * t ^ 4 * ((2 - (t ^ 2) ^ (N + 1) * (((N : ℝ) + 3) * ((N : ℝ) + 2) - 2 * ((N : ℝ)
-          + 3) * ((N : ℝ) + 1) * t ^ 2 + ((N : ℝ) + 2) * ((N : ℝ) + 1) * (t ^ 2) ^ 2)) / (1 - t ^ 2)
-          ^ 3) - 8 * t ^ 4 / (1 - t ^ 2) ^ 3 =
-          -(4 * t ^ (2 * (N + 1) + 4) * (((N : ℝ) + 3) * ((N : ℝ) + 2) - 2 * ((N : ℝ) + 3) * ((N :
-            ℝ) + 1) * t ^ 2 + ((N : ℝ) + 2) * ((N : ℝ) + 1) * (t ^ 2) ^ 2) / (1 - t ^ 2) ^ 3) by
-          rw [← htp]; field_simp [ne_of_gt hden]; ring]; push_cast at hdiv ⊢; linarith) (by simp
-            [H2, P2])
-    have hH2_eq : H2 u = 4 * u ^ 5 * matanDD (-r) := by
-      rw [matanDD_of_ne (by linarith), hmat]; dsimp [H2]; rw [← hu2]
-      field_simp [ne_of_gt hu0, show 1 - u ^ 2 ≠ 0 by rw [hu2]; linarith, show 1 + -(u ^ 2) ≠ 0 by
-        rw [hu2]; linarith]; ring
-    have hP2_eq : P2 u = 4 * u ^ 5 * ∑ k ∈ Finset.range (N + 1), ((k : ℝ) + 2) * ((k : ℝ) + 1) * r ^
-      k / (2 * k + 5 : ℝ) := by
-      dsimp [P2]; rw [mul_assoc]; congr 1; rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun k _
-        => by rw [pow_add, hpow_u]; ring
-    have h4u5 : 0 < 4 * u ^ 5 := by positivity
-    rw [hH2_eq, hP2_eq] at hge hle
-    rw [show 4 * ((N + 1 : ℕ) + 2 : ℝ) * ((N + 1 : ℕ) + 1 : ℝ) * u ^ (2 * (N + 1) + 5) / ((1 - r) ^
-      3 * (2 * (N + 1 : ℕ) + 5 : ℝ)) =
-      4 * u ^ 5 * (((N + 1 : ℕ) + 2 : ℝ) * ((N + 1 : ℕ) + 1 : ℝ) * r ^ (N + 1) / ((1 - r) ^ 3 * (2 *
-        (N + 1 : ℕ) + 5 : ℝ))) by rw [pow_add, hpow_u]; ring] at hle
+    have htail : 2 * ((N + 1 : ℕ) + 1 : ℝ) * u ^ (2 * (N + 1) + 3) /
+        ((1 - r) ^ 2 * (2 * (N + 1 : ℕ) + 3 : ℝ)) =
+        2 * u ^ 3 * (((N + 1 : ℕ) + 1 : ℝ) * r ^ (N + 1) /
+          ((1 - r) ^ 2 * (2 * (N + 1 : ℕ) + 3 : ℝ))) := by
+      rw [pow_add, hpow_u]
+      ring
+    rw [htail] at hge
     constructor <;> nlinarith
 
 /-! ## 1. `W6_Qitnpea` `FlatCoreV2` Soundness (`oxDebt_pos_of_qitFlat56`) -/
@@ -613,11 +656,16 @@ private theorem w6_le_natCeilShift56 (n : Nat) : (n : ℝ) / (pSNat56 : ℝ) ≤
   cases n with
   | zero => simp [natCeilShift56]
   | succ m =>
-    dsimp only [natCeilShift56]; rw [show Nat.shiftRight m 56 = m / pSNat56 by change m >>> 56 = _;
-      rw [Nat.shiftRight_eq_div_pow]; rfl]
+    have hshift : Nat.shiftRight m 56 = m / pSNat56 := by
+      change m >>> 56 = _
+      rw [Nat.shiftRight_eq_div_pow]
+      rfl
+    dsimp only [natCeilShift56]
+    rw [hshift]
     have hlt : m + 1 ≤ (m / pSNat56 + 1) * pSNat56 := by
-      have h1 := Nat.div_add_mod m pSNat56; have h2 := Nat.mod_lt m (by decide : 0 < pSNat56);
-        nlinarith only [h1, h2]
+      have h1 := Nat.div_add_mod m pSNat56
+      have h2 := Nat.mod_lt m (by decide : 0 < pSNat56)
+      nlinarith only [h1, h2]
     exact_mod_cast hlt
 
 private theorem w6_natDiv_le (a b : Nat) (hb : 0 < b) : ((a / b : Nat) : ℝ) ≤ (a : ℝ) / (b : ℝ) :=
@@ -628,8 +676,9 @@ private theorem w6_le_natCeilDiv (a b : Nat) (hb : 0 < b) : (a : ℝ) / (b : ℝ
   Nat) : ℝ) := by
   rw [div_le_iff₀ (by exact_mod_cast hb : (0 : ℝ) < b)]; unfold natCeilDiv
   have hle : a ≤ ((a + b - 1) / b) * b := by
-    have h1 : ((a + b - 1) / b) * b + (a + b - 1) % b = a + b - 1 := by rw [mul_comm]; exact
-      Nat.div_add_mod _ _
+    have h1 : ((a + b - 1) / b) * b + (a + b - 1) % b = a + b - 1 := by
+      rw [mul_comm]
+      exact Nat.div_add_mod _ _
     have h2 := Nat.mod_lt (a + b - 1) hb; omega
   exact_mod_cast hle
 
@@ -686,8 +735,9 @@ private theorem w6_siMem_intBoundsToSI {lo hi : Int} {v : ℝ}
         cases b with
         | zero =>
           rw [show intBoundsToSI (Int.ofNat 0) (Int.ofNat 0) = .zero from rfl]
-          change v = 0; simp only [Int.ofNat_eq_natCast, Nat.cast_zero, Int.cast_zero, zero_div] at
-            hlo hhi; linarith
+          change v = 0
+          simp only [Int.ofNat_eq_natCast, Nat.cast_zero, Int.cast_zero, zero_div] at hlo hhi
+          linarith
         | succ b' =>
           rw [show intBoundsToSI (Int.ofNat 0) (Int.ofNat (b' + 1)) = .pos 0 (b' + 1) from rfl]
           dsimp only [V2Sound.siMem]; simpa [Int.ofNat_eq_natCast] using And.intro hlo hhi
@@ -717,22 +767,22 @@ private theorem w6_siToFQI_mem {I : SI} {v : ℝ} (h : V2Sound.siMem I v) :
   | mix _ _ => dsimp only [siToFQI, V2Sound.siMem] at h ⊢; simpa only [Int.negOfNat_eq,
     Int.ofNat_eq_natCast, Int.cast_neg, Int.cast_natCast, neg_div] using h
 
-private theorem siMem_siTwo56W6 : V2Sound.siMem siTwo56W6 2 := by dsimp [V2Sound.siMem, siTwo56W6,
-  pSNat56]; norm_num
-private theorem siMem_siFour56W6 : V2Sound.siMem siFour56W6 4 := by dsimp [V2Sound.siMem,
-  siFour56W6, pSNat56]; norm_num
-private theorem siMem_siHalf56W6 : V2Sound.siMem siHalf56W6 (1 / 2) := by dsimp [V2Sound.siMem,
-  siHalf56W6, halfNat56, pSNat56]; norm_num
-private theorem siMem_siQtr56W6 : V2Sound.siMem siQtr56W6 (1 / 4) := by dsimp [V2Sound.siMem,
-  siQtr56W6, qtrNat56, pSNat56]; norm_num
-private theorem siMem_siOne12_56 : V2Sound.siMem siOne12_56 (1 / 12) := by dsimp [V2Sound.siMem,
-  siOne12_56, pSNat56]; norm_num
-private theorem siMem_siOne125_56 : V2Sound.siMem siOne125_56 (1 / 125) := by dsimp [V2Sound.siMem,
-  siOne125_56, pSNat56]; norm_num
-private theorem siMem_siTwo125_56 : V2Sound.siMem siTwo125_56 (2 / 125) := by dsimp [V2Sound.siMem,
-  siTwo125_56, pSNat56]; norm_num
-private theorem siMem_si252_56 : V2Sound.siMem si252_56 (63 / 25) := by dsimp [V2Sound.siMem,
-  si252_56, pSNat56]; norm_num
+private theorem siMem_siTwo56W6 : V2Sound.siMem siTwo56W6 2 := by
+  norm_num [V2Sound.siMem, siTwo56W6, pSNat56]
+private theorem siMem_siFour56W6 : V2Sound.siMem siFour56W6 4 := by
+  norm_num [V2Sound.siMem, siFour56W6, pSNat56]
+private theorem siMem_siHalf56W6 : V2Sound.siMem siHalf56W6 (1 / 2) := by
+  norm_num [V2Sound.siMem, siHalf56W6, halfNat56, pSNat56]
+private theorem siMem_siQtr56W6 : V2Sound.siMem siQtr56W6 (1 / 4) := by
+  norm_num [V2Sound.siMem, siQtr56W6, qtrNat56, pSNat56]
+private theorem siMem_siOne12_56 : V2Sound.siMem siOne12_56 (1 / 12) := by
+  norm_num [V2Sound.siMem, siOne12_56, pSNat56]
+private theorem siMem_siOne125_56 : V2Sound.siMem siOne125_56 (1 / 125) := by
+  norm_num [V2Sound.siMem, siOne125_56, pSNat56]
+private theorem siMem_siTwo125_56 : V2Sound.siMem siTwo125_56 (2 / 125) := by
+  norm_num [V2Sound.siMem, siTwo125_56, pSNat56]
+private theorem siMem_si252_56 : V2Sound.siMem si252_56 (63 / 25) := by
+  norm_num [V2Sound.siMem, si252_56, pSNat56]
 
 private theorem siMem_siSqrt2_56 : V2Sound.siMem siSqrt2_56 (Real.sqrt 2) := by
   dsimp only [V2Sound.siMem, siSqrt2_56]; have hpS := w6_pSNat_pos_R
@@ -799,8 +849,10 @@ private theorem natMulShift_le {a b : Nat} {x y : ℝ}
     (((a * b) >>> 56 : Nat) : ℝ) / (pSNat56 : ℝ) ≤ x * y := by
   have hpS := w6_pSNat_pos_R
   have hf := div_le_div_of_nonneg_right (w6_shiftRight56_le (a * b)) hpS.le
-  rw [show (((a * b : Nat) : ℝ) / pSNat56) / pSNat56 = (a / pSNat56) * (b / pSNat56) by push_cast;
-    field_simp [ne_of_gt hpS]] at hf
+  have heq : (((a * b : Nat) : ℝ) / pSNat56) / pSNat56 = (a / pSNat56) * (b / pSNat56) := by
+    push_cast
+    field_simp [ne_of_gt hpS]
+  rw [heq] at hf
   exact le_trans hf (mul_le_mul hax hby (by positivity) (le_trans (by positivity) hax))
 
 private theorem le_natMulCeilShift {a b : Nat} {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y)
@@ -808,8 +860,10 @@ private theorem le_natMulCeilShift {a b : Nat} {x y : ℝ} (hx : 0 ≤ x) (hy : 
     x * y ≤ ((natCeilShift56 (a * b) : Nat) : ℝ) / (pSNat56 : ℝ) := by
   have hpS := w6_pSNat_pos_R
   have hc := div_le_div_of_nonneg_right (w6_le_natCeilShift56 (a * b)) hpS.le
-  rw [show (((a * b : Nat) : ℝ) / pSNat56) / pSNat56 = (a / pSNat56) * (b / pSNat56) by push_cast;
-    field_simp [ne_of_gt hpS]] at hc
+  have heq : (((a * b : Nat) : ℝ) / pSNat56) / pSNat56 = (a / pSNat56) * (b / pSNat56) := by
+    push_cast
+    field_simp [ne_of_gt hpS]
+  rw [heq] at hc
   exact le_trans (mul_le_mul hxa hyb hy (le_trans hx hxa)) hc
 
 private theorem natDiv_term_le {p m d : Nat} {val : ℝ} (hd : 0 < d) (hval : (p : ℝ) / (pSNat56 : ℝ)
@@ -864,30 +918,38 @@ private theorem matanPosSeries56_inv (x : Nat) :
   | zero => intro k plo phi flo fhi fplo fphi fpplo fpphi xr _ hphi; simp [matanPosSeries56, hphi]
   | succ r ih =>
     intro k plo phi flo fhi fplo fphi fpplo fpphi xr hplo hphi
-    have hplo' : (((plo * x) >>> 56 : Nat) : ℝ) / pSNat56 ≤ xr ^ (k + 1) := by rw [pow_succ]; exact
-      natMulShift_le hplo le_rfl
-    have hphi' : xr ^ (k + 1) ≤ ((natCeilShift56 (phi * x) : Nat) : ℝ) / pSNat56 := by rw
-      [pow_succ]; exact le_natMulCeilShift (by positivity) (by positivity) hphi le_rfl
+    have hplo' : (((plo * x) >>> 56 : Nat) : ℝ) / pSNat56 ≤ xr ^ (k + 1) := by
+      rw [pow_succ]
+      exact natMulShift_le hplo le_rfl
+    have hphi' : xr ^ (k + 1) ≤ ((natCeilShift56 (phi * x) : Nat) : ℝ) / pSNat56 := by
+      rw [pow_succ]
+      exact le_natMulCeilShift (by positivity) (by positivity) hphi le_rfl
     have ht0l : ((plo / (2 * k + 1) : Nat) : ℝ) / pSNat56 ≤ xr ^ k / (2 * (k : ℕ) + 1 : ℝ) := by
       simpa using natDiv_term_le (m := 1) (d := 2 * k + 1) (by omega) hplo
     have ht0h : xr ^ k / (2 * (k : ℕ) + 1 : ℝ) ≤ ((natCeilDiv phi (2 * k + 1) : Nat) : ℝ) / pSNat56
       := by simpa using term_le_natCeilDiv (m := 1) (d := 2 * k + 1) (by omega) hphi
     have ht1l : (((plo * (k + 1)) / (2 * k + 3) : Nat) : ℝ) / pSNat56 ≤ ((k : ℕ) + 1 : ℝ) * xr ^ k /
-      (2 * (k : ℕ) + 3 : ℝ) := by simpa using natDiv_term_le (m := k + 1) (d := 2 * k + 3) (by
-      omega) hplo
+      (2 * (k : ℕ) + 3 : ℝ) := by
+        simpa using natDiv_term_le (m := k + 1) (d := 2 * k + 3) (by
+          omega) hplo
     have ht1h : ((k : ℕ) + 1 : ℝ) * xr ^ k / (2 * (k : ℕ) + 3 : ℝ) ≤ ((natCeilDiv (phi * (k + 1)) (2
-      * k + 3) : Nat) : ℝ) / pSNat56 := by simpa using term_le_natCeilDiv (m := k + 1) (d := 2 * k +
-      3) (by omega) hphi
+      * k + 3) : Nat) : ℝ) / pSNat56 := by
+      simpa using term_le_natCeilDiv (m := k + 1) (d := 2 * k + 3) (by omega) hphi
     have ht2l : (((plo * ((k + 2) * (k + 1))) / (2 * k + 5) : Nat) : ℝ) / pSNat56 ≤ ((k : ℕ) + 2 :
-      ℝ) * ((k : ℕ) + 1 : ℝ) * xr ^ k / (2 * (k : ℕ) + 5 : ℝ) := by simpa [mul_assoc] using
-      natDiv_term_le (m := (k + 2) * (k + 1)) (d := 2 * k + 5) (by omega) hplo
+      ℝ) * ((k : ℕ) + 1 : ℝ) * xr ^ k / (2 * (k : ℕ) + 5 : ℝ) := by
+      simpa [mul_assoc] using natDiv_term_le (m := (k + 2) * (k + 1))
+        (d := 2 * k + 5) (by omega) hplo
     have ht2h : ((k : ℕ) + 2 : ℝ) * ((k : ℕ) + 1 : ℝ) * xr ^ k / (2 * (k : ℕ) + 5 : ℝ) ≤
-      ((natCeilDiv (phi * ((k + 2) * (k + 1))) (2 * k + 5) : Nat) : ℝ) / pSNat56 := by simpa
-      [mul_assoc] using term_le_natCeilDiv (m := (k + 2) * (k + 1)) (d := 2 * k + 5) (by omega) hphi
+      ((natCeilDiv (phi * ((k + 2) * (k + 1))) (2 * k + 5) : Nat) : ℝ) / pSNat56 := by
+      simpa [mul_assoc] using term_le_natCeilDiv (m := (k + 2) * (k + 1))
+        (d := 2 * k + 5) (by omega) hphi
     have hnat : ∀ n : Nat, ((Int.ofNat n : Int) : ℝ) = (n : ℝ) := fun _ => by simp
     by_cases hev : k % 2 == 0
-    · have hm1 : (-1 : ℝ) ^ k = 1 := by obtain ⟨q, hq⟩ : ∃ q, k = 2 * q := ⟨k / 2, by simp at hev;
-      omega⟩; rw [hq, pow_mul]; norm_num
+    · have hm1 : (-1 : ℝ) ^ k = 1 := by
+        have hk : k % 2 = 0 := beq_iff_eq.mp hev
+        have hq : k = 2 * (k / 2) := by omega
+        rw [hq, pow_mul]
+        norm_num
       have hm1s : (-1 : ℝ) ^ (k + 1) = -1 := by rw [pow_succ, hm1]; ring
       have hih := ih (k + 1) ((plo * x) >>> 56) (natCeilShift56 (phi * x))
         (flo + Int.ofNat (plo / (2 * k + 1))) (fhi + Int.ofNat (natCeilDiv phi (2 * k + 1)))
@@ -912,13 +974,18 @@ private theorem matanPosSeries56_inv (x : Nat) :
         n / (2 * n + 3)), hm1s, h1_neg]; have := hih.2.1.2; rw [int_sub_div56, hnat] at this;
         linarith
       · rw [sum_range_shift r k (fun n => (-1 : ℝ) ^ n * ((n : ℝ) + 2) * ((n : ℝ) + 1) * ((x : ℝ) /
-        pSNat56) ^ n / (2 * n + 5)), hm1, one_mul]; have := hih.2.2.1.1; rw [int_add_div56, hnat] at
-        this; linarith
+        pSNat56) ^ n / (2 * n + 5)), hm1, one_mul]; have := hih.2.2.1.1
+        rw [int_add_div56, hnat] at this
+        linarith
       · rw [sum_range_shift r k (fun n => (-1 : ℝ) ^ n * ((n : ℝ) + 2) * ((n : ℝ) + 1) * ((x : ℝ) /
-        pSNat56) ^ n / (2 * n + 5)), hm1, one_mul]; have := hih.2.2.1.2; rw [int_add_div56, hnat] at
-        this; linarith
-    · have hm1 : (-1 : ℝ) ^ k = -1 := by obtain ⟨q, hq⟩ : ∃ q, k = 2 * q + 1 := ⟨k / 2, by simp only
-      [beq_iff_eq] at hev; omega⟩; rw [hq, pow_succ, pow_mul]; norm_num
+        pSNat56) ^ n / (2 * n + 5)), hm1, one_mul]; have := hih.2.2.1.2
+        rw [int_add_div56, hnat] at this
+        linarith
+    · have hm1 : (-1 : ℝ) ^ k = -1 := by
+        have hk : k % 2 ≠ 0 := fun h => hev (beq_iff_eq.mpr h)
+        have hq : k = 2 * (k / 2) + 1 := by omega
+        rw [hq, pow_succ, pow_mul]
+        norm_num
       have hm1s : (-1 : ℝ) ^ (k + 1) = 1 := by rw [pow_succ, hm1]; ring
       have hih := ih (k + 1) ((plo * x) >>> 56) (natCeilShift56 (phi * x))
         (flo - Int.ofNat (natCeilDiv phi (2 * k + 1))) (fhi - Int.ofNat (plo / (2 * k + 1)))
@@ -945,11 +1012,13 @@ private theorem matanPosSeries56_inv (x : Nat) :
         n / (2 * n + 3)), hm1s, one_mul]; have := hih.2.1.2; rw [int_add_div56, hnat] at this;
         linarith
       · rw [sum_range_shift r k (fun n => (-1 : ℝ) ^ n * ((n : ℝ) + 2) * ((n : ℝ) + 1) * ((x : ℝ) /
-        pSNat56) ^ n / (2 * n + 5)), hm1, h2_neg]; have := hih.2.2.1.1; rw [int_sub_div56, hnat] at
-        this; linarith
+        pSNat56) ^ n / (2 * n + 5)), hm1, h2_neg]; have := hih.2.2.1.1
+        rw [int_sub_div56, hnat] at this
+        linarith
       · rw [sum_range_shift r k (fun n => (-1 : ℝ) ^ n * ((n : ℝ) + 2) * ((n : ℝ) + 1) * ((x : ℝ) /
-        pSNat56) ^ n / (2 * n + 5)), hm1, h2_neg]; have := hih.2.2.1.2; rw [int_sub_div56, hnat] at
-        this; linarith
+        pSNat56) ^ n / (2 * n + 5)), hm1, h2_neg]; have := hih.2.2.1.2
+        rw [int_sub_div56, hnat] at this
+        linarith
 
 private theorem matanNegSeries56_inv (rN : Nat) :
     ∀ (rem k plo phi : Nat) (flo fhi fplo fphi fpplo fpphi : Int),
@@ -972,26 +1041,31 @@ private theorem matanNegSeries56_inv (rN : Nat) :
   | zero => intro k plo phi flo fhi fplo fphi fpplo fpphi rr _ hphi; simp [matanNegSeries56, hphi]
   | succ r ih =>
     intro k plo phi flo fhi fplo fphi fpplo fpphi rr hplo hphi
-    have hplo' : (((plo * rN) >>> 56 : Nat) : ℝ) / pSNat56 ≤ rr ^ (k + 1) := by rw [pow_succ]; exact
-      natMulShift_le hplo le_rfl
-    have hphi' : rr ^ (k + 1) ≤ ((natCeilShift56 (phi * rN) : Nat) : ℝ) / pSNat56 := by rw
-      [pow_succ]; exact le_natMulCeilShift (by positivity) (by positivity) hphi le_rfl
+    have hplo' : (((plo * rN) >>> 56 : Nat) : ℝ) / pSNat56 ≤ rr ^ (k + 1) := by
+      rw [pow_succ]
+      exact natMulShift_le hplo le_rfl
+    have hphi' : rr ^ (k + 1) ≤ ((natCeilShift56 (phi * rN) : Nat) : ℝ) / pSNat56 := by
+      rw [pow_succ]
+      exact le_natMulCeilShift (by positivity) (by positivity) hphi le_rfl
     have ht0l : ((plo / (2 * k + 1) : Nat) : ℝ) / pSNat56 ≤ rr ^ k / (2 * (k : ℕ) + 1 : ℝ) := by
       simpa using natDiv_term_le (m := 1) (d := 2 * k + 1) (by omega) hplo
     have ht0h : rr ^ k / (2 * (k : ℕ) + 1 : ℝ) ≤ ((natCeilDiv phi (2 * k + 1) : Nat) : ℝ) / pSNat56
       := by simpa using term_le_natCeilDiv (m := 1) (d := 2 * k + 1) (by omega) hphi
     have ht1l : (((plo * (k + 1)) / (2 * k + 3) : Nat) : ℝ) / pSNat56 ≤ ((k : ℕ) + 1 : ℝ) * rr ^ k /
-      (2 * (k : ℕ) + 3 : ℝ) := by simpa using natDiv_term_le (m := k + 1) (d := 2 * k + 3) (by
-      omega) hplo
+      (2 * (k : ℕ) + 3 : ℝ) := by
+        simpa using natDiv_term_le (m := k + 1) (d := 2 * k + 3) (by
+          omega) hplo
     have ht1h : ((k : ℕ) + 1 : ℝ) * rr ^ k / (2 * (k : ℕ) + 3 : ℝ) ≤ ((natCeilDiv (phi * (k + 1)) (2
-      * k + 3) : Nat) : ℝ) / pSNat56 := by simpa using term_le_natCeilDiv (m := k + 1) (d := 2 * k +
-      3) (by omega) hphi
+      * k + 3) : Nat) : ℝ) / pSNat56 := by
+      simpa using term_le_natCeilDiv (m := k + 1) (d := 2 * k + 3) (by omega) hphi
     have ht2l : (((plo * ((k + 2) * (k + 1))) / (2 * k + 5) : Nat) : ℝ) / pSNat56 ≤ ((k : ℕ) + 2 :
-      ℝ) * ((k : ℕ) + 1 : ℝ) * rr ^ k / (2 * (k : ℕ) + 5 : ℝ) := by simpa [mul_assoc] using
-      natDiv_term_le (m := (k + 2) * (k + 1)) (d := 2 * k + 5) (by omega) hplo
+      ℝ) * ((k : ℕ) + 1 : ℝ) * rr ^ k / (2 * (k : ℕ) + 5 : ℝ) := by
+      simpa [mul_assoc] using natDiv_term_le (m := (k + 2) * (k + 1))
+        (d := 2 * k + 5) (by omega) hplo
     have ht2h : ((k : ℕ) + 2 : ℝ) * ((k : ℕ) + 1 : ℝ) * rr ^ k / (2 * (k : ℕ) + 5 : ℝ) ≤
-      ((natCeilDiv (phi * ((k + 2) * (k + 1))) (2 * k + 5) : Nat) : ℝ) / pSNat56 := by simpa
-      [mul_assoc] using term_le_natCeilDiv (m := (k + 2) * (k + 1)) (d := 2 * k + 5) (by omega) hphi
+      ((natCeilDiv (phi * ((k + 2) * (k + 1))) (2 * k + 5) : Nat) : ℝ) / pSNat56 := by
+      simpa [mul_assoc] using term_le_natCeilDiv (m := (k + 2) * (k + 1))
+        (d := 2 * k + 5) (by omega) hphi
     have hih := ih (k + 1) ((plo * rN) >>> 56) (natCeilShift56 (phi * rN))
       (flo + Int.ofNat (plo / (2 * k + 1))) (fhi + Int.ofNat (natCeilDiv phi (2 * k + 1)))
       (fplo - Int.ofNat (natCeilDiv (phi * (k + 1)) (2 * k + 3))) (fphi - Int.ofNat ((plo * (k + 1))
@@ -1016,6 +1090,190 @@ private theorem matanNegSeries56_inv (rN : Nat) :
     · rw [sum_range_shift r k (fun n => ((n : ℝ) + 2) * ((n : ℝ) + 1) * ((rN : ℝ) / pSNat56) ^ n /
       (2 * n + 5))]; have := hih.2.2.1.2; rw [int_add_div56, hnat] at this; linarith
 
+private theorem siMatanPt56_sound_large_pos {x : Int} {fl fh fpl fph fppl fpph : Int}
+    (hlow : -threeQtrInt56 < x) (hz : ¬ (x == 0) = true)
+    (hcond : (decide (0 < x) && decide (x ≤ qtrInt56)) = false) (hneg : ¬ x < 0)
+    (hxr_gt : (-3 / 4 : ℝ) < (x : ℝ) / pSNat56)
+    (h : siMatanPt56 x = some ((fl, fh), (fpl, fph), (fppl, fpph))) :
+    let xr : ℝ := (x : ℝ) / (pSNat56 : ℝ)
+    (-3 / 4 : ℝ) < xr ∧
+    ((fl : ℝ) / (pSNat56 : ℝ) ≤ matan xr ∧ matan xr ≤ (fh : ℝ) / (pSNat56 : ℝ)) ∧
+    ((fpl : ℝ) / (pSNat56 : ℝ) ≤ matanD xr ∧ matanD xr ≤ (fph : ℝ) / (pSNat56 : ℝ)) ∧
+    ((fppl : ℝ) / (pSNat56 : ℝ) ≤ matanDD xr ∧ matanDD xr ≤ (fpph : ℝ) / (pSNat56 : ℝ)) := by
+  have hpS := w6_pSNat_pos_R
+  unfold siMatanPt56 at h
+  simp only [decide_eq_false (not_le.mpr hlow), hz, hcond, Bool.false_eq_true, ↓reduceIte] at h
+  simp only [decide_eq_false hneg, Bool.false_eq_true, ↓reduceIte] at h
+  have hx_pos : 0 < x := by
+    have hne : x ≠ 0 := fun h0 => hz (by simp [h0])
+    omega
+  set xN := x.toNat
+  have hxN_eq : ((xN : Nat) : ℝ) = x := by
+    exact_mod_cast Int.toNat_of_nonneg hx_pos.le
+  cases hsq : natSqrt56 xN with
+  | none => simp [hsq] at h
+  | some sp =>
+    rcases sp with ⟨slo, shi⟩; simp only [hsq] at h
+    generalize hatlo_def : atanLoNonNeg56 slo = atlo at h
+    generalize hathi_def : atanHiNonNeg56 shi = athi at h
+    split at h
+    · rename_i hpos_d
+      injection h with hp
+      rcases Prod.mk.inj hp with ⟨h1, h23⟩; rcases Prod.mk.inj h1 with ⟨rfl, rfl⟩
+      rcases Prod.mk.inj h23 with ⟨h2, h3⟩; rcases Prod.mk.inj h2 with ⟨rfl, rfl⟩; rcases
+        Prod.mk.inj h3 with ⟨rfl, rfl⟩
+      simp only [Bool.and_eq_true, decide_eq_true_eq] at hpos_d
+      obtain ⟨hfx2Lo_pos, hopx2Lo_pos⟩ := hpos_d
+      set xr : ℝ := (x : ℝ) / pSNat56
+      have hxr_pos : 0 < xr := div_pos (by exact_mod_cast hx_pos) hpS
+      have hxr_eqN : xr = (xN : ℝ) / pSNat56 := by simp [xr, hxN_eq]
+      obtain ⟨hxN_pos, hslo_pos, hslo_le, hle_shi⟩ := natSqrt56_sound hsq
+      rw [← hxr_eqN] at hslo_le hle_shi
+      have hs_pos : 0 < Real.sqrt xr := Real.sqrt_pos.mpr hxr_pos
+      have hshi_pos : 0 < shi := by
+        have hpos : 0 < (shi : ℝ) := (div_pos_iff_of_pos_right hpS).mp (hs_pos.trans_le hle_shi)
+        exact_mod_cast hpos
+      have hatlo_R : (atlo : ℝ) / pSNat56 ≤ Real.arctan (Real.sqrt xr) := hatlo_def ▸
+        le_trans (V2Sound.atanLoNonNeg56_le slo) (Real.arctan_mono hslo_le)
+      have hathi_R : Real.arctan (Real.sqrt xr) ≤ (athi : ℝ) / pSNat56 := hathi_def ▸
+        le_trans (Real.arctan_mono hle_shi) (V2Sound.atanHiNonNeg56_ge shi)
+      have hmat_eq : matan xr = Real.arctan (Real.sqrt xr) / Real.sqrt xr := by
+        unfold matan; rw [ite_eq_right_iff.mpr fun h0 => absurd h0 (ne_of_gt hxr_pos),
+          ite_eq_left_iff.mpr fun hle => absurd hxr_pos hle]
+      set flo : Int := Int.ofNat ((atlo <<< 56) / shi)
+      set fhi : Int := Int.ofNat (natCeilDiv (athi <<< 56) slo)
+      have hflo_le : (flo : ℝ) / pSNat56 ≤ matan xr := by
+        rw [hmat_eq]; dsimp only [flo]; simp only [Int.ofNat_eq_natCast, Int.cast_natCast]
+        exact le_trans (w6_natDivShift_le atlo shi hshi_pos) (by
+          rw [div_le_div_iff₀ (div_pos (by exact_mod_cast hshi_pos) hpS) hs_pos]
+          exact mul_le_mul hatlo_R hle_shi hs_pos.le (Real.arctan_pos.mpr hs_pos).le)
+      have hfhi_ge : matan xr ≤ (fhi : ℝ) / pSNat56 := by
+        rw [hmat_eq]; dsimp only [fhi]; simp only [Int.ofNat_eq_natCast, Int.cast_natCast]
+        exact le_trans (by
+          rw [div_le_div_iff₀ hs_pos (div_pos (by exact_mod_cast hslo_pos) hpS)]
+          exact mul_le_mul hathi_R hslo_le (by positivity) (le_trans (Real.arctan_pos.mpr
+            hs_pos).le hathi_R)) (w6_le_natCeilDivShift athi slo hslo_pos)
+      set opx := pSNat56 + xN
+      have hopx_pos : 0 < opx := by omega
+      have hopx_eq : (opx : ℝ) / pSNat56 = 1 + xr := by
+        rw [hxr_eqN]
+        dsimp only [opx]
+        push_cast
+        rw [add_div, div_self (ne_of_gt hpS)]
+      set invLo : Int := Int.ofNat ((pSNat56 <<< 56) / opx); set invHi : Int := Int.ofNat
+        (natCeilDiv (pSNat56 <<< 56) opx)
+      have hinvLo : (invLo : ℝ) / pSNat56 ≤ 1 / (1 + xr) := by
+        dsimp only [invLo]; simp only [Int.ofNat_eq_natCast, Int.cast_natCast]
+        simpa [hopx_eq, div_self (ne_of_gt hpS)] using w6_natDivShift_le pSNat56 opx
+          hopx_pos
+      have hinvHi : 1 / (1 + xr) ≤ (invHi : ℝ) / pSNat56 := by
+        dsimp only [invHi]; simp only [Int.ofNat_eq_natCast, Int.cast_natCast]
+        simpa [hopx_eq, div_self (ne_of_gt hpS)] using w6_le_natCeilDivShift pSNat56 opx
+          hopx_pos
+      set twoXN := 2 * xN; set twoX : Int := Int.ofNat twoXN
+      have htwoX_pos : (0 : Int) < twoX := Int.ofNat_lt.mpr (Nat.mul_pos (by decide)
+        hxN_pos)
+      have htwoX_eq : (twoX : ℝ) / pSNat56 = 2 * xr := by
+        rw [hxr_eqN]; dsimp only [twoX, twoXN]; simp only [Int.ofNat_eq_natCast]; push_cast;
+          ring
+      have hfp_lo : (pFloorDiv ((invLo - fhi) * (pSNat56 : Int)) twoX : ℝ) / pSNat56 ≤
+        matanD xr := by
+        rw [matanD_of_ne (ne_of_gt hxr_pos), one_div_mul_eq_div]
+        refine le_trans (w6_pFloorDivScale_le (invLo - fhi) twoX htwoX_pos) ?_
+        rw [htwoX_eq, int_sub_div56]; exact div_le_div_of_nonneg_right (by linarith only
+          [hinvLo, hfhi_ge]) (by positivity)
+      have hfp_hi : matanD xr ≤ (pCeilDiv ((invHi - flo) * (pSNat56 : Int)) twoX : ℝ) /
+        pSNat56 := by
+        rw [matanD_of_ne (ne_of_gt hxr_pos), one_div_mul_eq_div]
+        refine le_trans ?_ (w6_le_pCeilDivScale (invHi - flo) twoX htwoX_pos)
+        rw [htwoX_eq, int_sub_div56]; exact div_le_div_of_nonneg_right (by linarith only
+          [hinvHi, hflo_le]) (by positivity)
+      set opx2Lo := (opx * opx) >>> 56; set opx2Hi := natCeilShift56 (opx * opx)
+      have hopx2Lo_le : (opx2Lo : ℝ) / pSNat56 ≤ (1 + xr) ^ 2 := by
+        rw [sq, ← hopx_eq]
+        exact natMulShift_le le_rfl le_rfl
+      have hopx2Hi_ge : (1 + xr) ^ 2 ≤ (opx2Hi : ℝ) / pSNat56 := by
+        rw [sq, ← hopx_eq]
+        exact le_natMulCeilShift (by positivity) (by positivity) le_rfl le_rfl
+      have hopx2Hi_pos : 0 < opx2Hi := by
+        exact_mod_cast (div_pos_iff_of_pos_right hpS).mp (lt_of_lt_of_le (by positivity) hopx2Hi_ge)
+      set num35 := 3 * pSNat56 + 5 * xN
+      have hnum35_eq : (num35 : ℝ) / pSNat56 = 3 + 5 * xr := by
+        rw [hxr_eqN]
+        dsimp only [num35]
+        push_cast
+        field_simp [ne_of_gt hpS]
+      set qLo : Int := Int.ofNat ((num35 <<< 56) / opx2Hi); set qHi : Int := Int.ofNat
+        (natCeilDiv (num35 <<< 56) opx2Lo)
+      have hqLo : (qLo : ℝ) / pSNat56 ≤ (3 + 5 * xr) / (1 + xr) ^ 2 := by
+        dsimp only [qLo]; simp only [Int.ofNat_eq_natCast, Int.cast_natCast]
+        exact le_trans (by
+          simpa [hnum35_eq] using w6_natDivShift_le num35 opx2Hi hopx2Hi_pos)
+          (div_le_div_of_nonneg_left (by positivity) (by positivity) hopx2Hi_ge)
+      have hqHi : (3 + 5 * xr) / (1 + xr) ^ 2 ≤ (qHi : ℝ) / pSNat56 := by
+        dsimp only [qHi]; simp only [Int.ofNat_eq_natCast, Int.cast_natCast]
+        exact le_trans (div_le_div_of_nonneg_left (by positivity) (div_pos (by
+          exact_mod_cast hopx2Lo_pos) hpS) hopx2Lo_le) (by
+          simpa [hnum35_eq] using w6_le_natCeilDivShift num35 opx2Lo hopx2Lo_pos)
+      set nlo := 3 * flo - qHi; set nhi := 3 * fhi - qLo
+      have hnlo_le : (nlo : ℝ) / pSNat56 ≤ 3 * matan xr - (3 + 5 * xr) / (1 + xr) ^ 2 := by
+        dsimp only [nlo]; push_cast; rw [sub_div, mul_div_assoc]; linarith only [hflo_le,
+        hqHi]
+      have hnhi_ge : 3 * matan xr - (3 + 5 * xr) / (1 + xr) ^ 2 ≤ (nhi : ℝ) / pSNat56 := by
+        dsimp only [nhi]; push_cast; rw [sub_div, mul_div_assoc]; linarith only [hfhi_ge,
+        hqLo]
+      set fx2Lo : Int := Int.ofNat ((twoXN * twoXN) >>> 56); set fx2Hi : Int := Int.ofNat
+        (natCeilShift56 (twoXN * twoXN))
+      have htwoXN_eq : (twoXN : ℝ) / pSNat56 = 2 * xr := by
+        rw [hxr_eqN]
+        dsimp only [twoXN]
+        push_cast
+        ring
+      have hfx2_lo : (fx2Lo : ℝ) / pSNat56 ≤ 4 * xr ^ 2 := by
+        dsimp only [fx2Lo]; simp only [Int.ofNat_eq_natCast, Int.cast_natCast]
+        simpa [show 2 * xr * (2 * xr) = 4 * xr ^ 2 by ring] using natMulShift_le (le_of_eq
+          htwoXN_eq) (le_of_eq htwoXN_eq)
+      have hfx2_hi : 4 * xr ^ 2 ≤ (fx2Hi : ℝ) / pSNat56 := by
+        dsimp only [fx2Hi]; simp only [Int.ofNat_eq_natCast, Int.cast_natCast]
+        simpa [show 2 * xr * (2 * xr) = 4 * xr ^ 2 by ring] using le_natMulCeilShift (by
+          positivity) (by positivity) (le_of_eq htwoXN_eq.symm) (le_of_eq htwoXN_eq.symm)
+      have hfx2Hi_pos : (0 : Int) < fx2Hi := by
+        exact_mod_cast (div_pos_iff_of_pos_right hpS).mp (lt_of_lt_of_le (by positivity) hfx2_hi)
+      have hmatDD_eq : matanDD xr = (3 * matan xr - (3 + 5 * xr) / (1 + xr) ^ 2) / (4 * xr ^
+        2) := by
+        rw [matanDD_of_ne (ne_of_gt hxr_pos)]
+        have hden : (1 + xr : ℝ) ≠ 0 := by positivity
+        field_simp [hden, show (4 * xr ^ 2 : ℝ) ≠ 0 by positivity]
+        ring
+      refine ⟨hxr_gt, ⟨hflo_le, hfhi_ge⟩, ⟨hfp_lo, hfp_hi⟩, ?_⟩
+      rw [hmatDD_eq]; constructor
+      · by_cases hn : 0 ≤ nlo
+        · simp only [decide_eq_true hn, ↓reduceIte]
+          exact le_trans (w6_pFloorDivScale_le nlo fx2Hi hfx2Hi_pos)
+            (le_trans (div_le_div_of_nonneg_left (div_nonneg (by exact_mod_cast hn) hpS.le)
+              (by positivity) hfx2_hi) (div_le_div_of_nonneg_right hnlo_le (by positivity)))
+        · simp only [decide_eq_false hn, Bool.false_eq_true, ↓reduceIte]; push Not at hn
+          refine le_trans (w6_pFloorDivScale_le nlo fx2Lo hfx2Lo_pos) (le_trans ?_
+            (div_le_div_of_nonneg_right hnlo_le (by positivity)))
+          rw [div_le_div_iff₀ (div_pos (by exact_mod_cast hfx2Lo_pos) hpS) (by positivity)]
+          have hnR : (nlo : ℝ) / pSNat56 < 0 := div_neg_of_neg_of_pos (by exact_mod_cast hn)
+            hpS
+          nlinarith only [hfx2_lo, hnR]
+      · by_cases hn : 0 ≤ nhi
+        · simp only [decide_eq_true hn, ↓reduceIte]
+          exact le_trans (div_le_div_of_nonneg_right hnhi_ge (by positivity))
+            (le_trans (div_le_div_of_nonneg_left (div_nonneg (by exact_mod_cast hn) hpS.le)
+              (div_pos (by exact_mod_cast hfx2Lo_pos) hpS) hfx2_lo) (w6_le_pCeilDivScale nhi
+              fx2Lo hfx2Lo_pos))
+        · simp only [decide_eq_false hn, Bool.false_eq_true, ↓reduceIte]; push Not at hn
+          refine le_trans (div_le_div_of_nonneg_right hnhi_ge (by positivity)) (le_trans ?_
+            (w6_le_pCeilDivScale nhi fx2Hi hfx2Hi_pos))
+          rw [div_le_div_iff₀ (by positivity) (div_pos (by exact_mod_cast hfx2Hi_pos) hpS)]
+          have hnR : (nhi : ℝ) / pSNat56 < 0 := div_neg_of_neg_of_pos (by exact_mod_cast hn)
+            hpS
+          nlinarith only [hfx2_hi, hnR]
+    · cases h
+
 theorem siMatanPt56_sound {x : Int} {fl fh fpl fph fppl fpph : Int}
     (h : siMatanPt56 x = some ((fl, fh), (fpl, fph), (fppl, fpph))) :
     let xr : ℝ := (x : ℝ) / (pSNat56 : ℝ)
@@ -1023,6 +1281,7 @@ theorem siMatanPt56_sound {x : Int} {fl fh fpl fph fppl fpph : Int}
     ((fl : ℝ) / (pSNat56 : ℝ) ≤ matan xr ∧ matan xr ≤ (fh : ℝ) / (pSNat56 : ℝ)) ∧
     ((fpl : ℝ) / (pSNat56 : ℝ) ≤ matanD xr ∧ matanD xr ≤ (fph : ℝ) / (pSNat56 : ℝ)) ∧
     ((fppl : ℝ) / (pSNat56 : ℝ) ≤ matanDD xr ∧ matanDD xr ≤ (fpph : ℝ) / (pSNat56 : ℝ)) := by
+  have horiginal := h
   have hpS := w6_pSNat_pos_R
   unfold siMatanPt56 at h
   by_cases hlow : x ≤ -threeQtrInt56
@@ -1041,17 +1300,22 @@ theorem siMatanPt56_sound {x : Int} {fl fh fpl fph fppl fpph : Int}
         Prod.mk.inj h3 with ⟨rfl, rfl⟩
       have hx0 : x = 0 := by simpa using hz
       subst hx0; have hzr : ((0 : Int) : ℝ) / pSNat56 = 0 := by simp
-      refine ⟨hxr_gt, by rw [hzr, lkB_matan_zero]; push_cast; rw [div_self (ne_of_gt hpS)]; exact
-        ⟨le_rfl, le_rfl⟩, ?_, ?_⟩
+      refine ⟨hxr_gt, ?_, ?_, ?_⟩
+      · rw [hzr, lkB_matan_zero]
+        push_cast
+        rw [div_self (ne_of_gt hpS)]
+        exact ⟨le_rfl, le_rfl⟩
       · rw [hzr, matanD_zero]
-        have heq : ((-(pSNat56 : Int) : Int) : ℝ) / (3 : Int) / pSNat56 = -(1 / 3) := by push_cast;
+        have heq : ((-(pSNat56 : Int) : Int) : ℝ) / (3 : Int) / pSNat56 = -(1 / 3) := by
+          push_cast
           field_simp [ne_of_gt hpS]
         exact ⟨by rw [← heq]; exact div_le_div_of_nonneg_right (ms_pFloorDiv_le (-(pSNat56 : Int)) 3
           (by decide)) hpS.le,
                by rw [← heq]; exact div_le_div_of_nonneg_right (ms_div_le_pCeilDiv (-(pSNat56 :
                  Int)) 3 (by decide)) hpS.le⟩
       · rw [hzr, matanDD_zero]
-        have heq : ((2 * (pSNat56 : Int) : Int) : ℝ) / (5 : Int) / pSNat56 = 2 / 5 := by push_cast;
+        have heq : ((2 * (pSNat56 : Int) : Int) : ℝ) / (5 : Int) / pSNat56 = 2 / 5 := by
+          push_cast
           field_simp [ne_of_gt hpS]
         exact ⟨by rw [← heq]; exact div_le_div_of_nonneg_right (ms_pFloorDiv_le (2 * (pSNat56 :
           Int)) 5 (by decide)) hpS.le,
@@ -1064,7 +1328,8 @@ theorem siMatanPt56_sound {x : Int} {fl fh fpl fph fppl fpph : Int}
         rcases Prod.mk.inj h with ⟨h1, h23⟩; rcases Prod.mk.inj h1 with ⟨rfl, rfl⟩
         rcases Prod.mk.inj h23 with ⟨h2, h3⟩; rcases Prod.mk.inj h2 with ⟨rfl, rfl⟩; rcases
           Prod.mk.inj h3 with ⟨rfl, rfl⟩
-        have hxN_eq : ((x.toNat : Nat) : ℝ) = x := by exact_mod_cast Int.toNat_of_nonneg hposQ.1.le
+        have hxN_eq : ((x.toNat : Nat) : ℝ) = x := by
+          exact_mod_cast Int.toNat_of_nonneg hposQ.1.le
         have hxr_pos : (0 : ℝ) < (x : ℝ) / pSNat56 := div_pos (by exact_mod_cast hposQ.1) hpS
         set N := matanPosN56 x.toNat
         have hNeven : Even N := by dsimp only [N]; unfold matanPosN56; split_ifs <;> decide
@@ -1139,7 +1404,8 @@ theorem siMatanPt56_sound {x : Int} {fl fh fpl fph fppl fpph : Int}
           set res := matanNegSeries56 rN (N + 1) 0 pSNat56 pSNat56 0 0 0 0 0 0
           have hphi : ((rN : ℝ) / pSNat56) ^ (N + 1) ≤ (res.2.2.2 : ℝ) / pSNat56 := by simpa [res]
             using hinv.2.2.2
-          have homr_eq : (omr : ℝ) / pSNat56 = (1 : ℝ) - (rN : ℝ) / pSNat56 := by dsimp only [omr];
+          have homr_eq : (omr : ℝ) / pSNat56 = (1 : ℝ) - (rN : ℝ) / pSNat56 := by
+            dsimp only [omr]
             rw [Nat.cast_sub hrN_lt.le, sub_div, div_self (ne_of_gt hpS)]
           have hdiv_omr : ∀ (a : Nat) (v : ℝ), v ≤ (a : ℝ) / pSNat56 → v / ((1 : ℝ) - (rN : ℝ) /
             pSNat56) ≤ (natCeilDiv (a <<< 56) omr : ℝ) / pSNat56 := fun a v hva => by
@@ -1183,159 +1449,7 @@ theorem siMatanPt56_sound {x : Int} {fl fh fpl fph fppl fpph : Int}
               rw [← Nat.mul_assoc] at h1; push_cast at h1 ⊢; simpa [mul_assoc] using h1
             exact ⟨by linarith only [hinv.2.2.1.1, hser.2.2.1], by linarith only [hinv.2.2.1.2, htb,
               hser.2.2.2]⟩
-        · simp only [decide_eq_false hneg, Bool.false_eq_true, ↓reduceIte] at h
-          have hx_pos : 0 < x := by have hne : x ≠ 0 := fun h0 => hz (by simp [h0]); omega
-          set xN := x.toNat
-          have hxN_eq : ((xN : Nat) : ℝ) = x := by exact_mod_cast Int.toNat_of_nonneg hx_pos.le
-          cases hsq : natSqrt56 xN with
-          | none => simp [hsq] at h
-          | some sp =>
-            rcases sp with ⟨slo, shi⟩; simp only [hsq] at h
-            generalize hatlo_def : atanLoNonNeg56 slo = atlo at h
-            generalize hathi_def : atanHiNonNeg56 shi = athi at h
-            split at h
-            · rename_i hpos_d
-              injection h with hp
-              rcases Prod.mk.inj hp with ⟨h1, h23⟩; rcases Prod.mk.inj h1 with ⟨rfl, rfl⟩
-              rcases Prod.mk.inj h23 with ⟨h2, h3⟩; rcases Prod.mk.inj h2 with ⟨rfl, rfl⟩; rcases
-                Prod.mk.inj h3 with ⟨rfl, rfl⟩
-              simp only [Bool.and_eq_true, decide_eq_true_eq] at hpos_d
-              obtain ⟨hfx2Lo_pos, hopx2Lo_pos⟩ := hpos_d
-              set xr : ℝ := (x : ℝ) / pSNat56
-              have hxr_pos : 0 < xr := div_pos (by exact_mod_cast hx_pos) hpS
-              have hxr_eqN : xr = (xN : ℝ) / pSNat56 := by simp [xr, hxN_eq]
-              obtain ⟨hxN_pos, hslo_pos, hslo_le, hle_shi⟩ := natSqrt56_sound hsq
-              rw [← hxr_eqN] at hslo_le hle_shi
-              have hs_pos : 0 < Real.sqrt xr := Real.sqrt_pos.mpr hxr_pos
-              have hshi_pos : 0 < shi := by exact_mod_cast (div_pos_iff_of_pos_right hpS).mp
-                (lt_of_lt_of_le hs_pos hle_shi)
-              have hatlo_R : (atlo : ℝ) / pSNat56 ≤ Real.arctan (Real.sqrt xr) := hatlo_def ▸
-                le_trans (V2Sound.atanLoNonNeg56_le slo) (Real.arctan_mono hslo_le)
-              have hathi_R : Real.arctan (Real.sqrt xr) ≤ (athi : ℝ) / pSNat56 := hathi_def ▸
-                le_trans (Real.arctan_mono hle_shi) (V2Sound.atanHiNonNeg56_ge shi)
-              have hmat_eq : matan xr = Real.arctan (Real.sqrt xr) / Real.sqrt xr := by
-                unfold matan; rw [ite_eq_right_iff.mpr fun h0 => absurd h0 (ne_of_gt hxr_pos),
-                  ite_eq_left_iff.mpr fun hle => absurd hxr_pos hle]
-              set flo : Int := Int.ofNat ((atlo <<< 56) / shi)
-              set fhi : Int := Int.ofNat (natCeilDiv (athi <<< 56) slo)
-              have hflo_le : (flo : ℝ) / pSNat56 ≤ matan xr := by
-                rw [hmat_eq]; dsimp only [flo]; simp only [Int.ofNat_eq_natCast, Int.cast_natCast]
-                exact le_trans (w6_natDivShift_le atlo shi hshi_pos) (by
-                  rw [div_le_div_iff₀ (div_pos (by exact_mod_cast hshi_pos) hpS) hs_pos]
-                  exact mul_le_mul hatlo_R hle_shi hs_pos.le (Real.arctan_pos.mpr hs_pos).le)
-              have hfhi_ge : matan xr ≤ (fhi : ℝ) / pSNat56 := by
-                rw [hmat_eq]; dsimp only [fhi]; simp only [Int.ofNat_eq_natCast, Int.cast_natCast]
-                exact le_trans (by
-                  rw [div_le_div_iff₀ hs_pos (div_pos (by exact_mod_cast hslo_pos) hpS)]
-                  exact mul_le_mul hathi_R hslo_le (by positivity) (le_trans (Real.arctan_pos.mpr
-                    hs_pos).le hathi_R)) (w6_le_natCeilDivShift athi slo hslo_pos)
-              set opx := pSNat56 + xN
-              have hopx_pos : 0 < opx := by omega
-              have hopx_eq : (opx : ℝ) / pSNat56 = 1 + xr := by rw [hxr_eqN]; dsimp only [opx];
-                push_cast; rw [add_div, div_self (ne_of_gt hpS)]
-              set invLo : Int := Int.ofNat ((pSNat56 <<< 56) / opx); set invHi : Int := Int.ofNat
-                (natCeilDiv (pSNat56 <<< 56) opx)
-              have hinvLo : (invLo : ℝ) / pSNat56 ≤ 1 / (1 + xr) := by
-                dsimp only [invLo]; simp only [Int.ofNat_eq_natCast, Int.cast_natCast]
-                simpa [hopx_eq, div_self (ne_of_gt hpS)] using w6_natDivShift_le pSNat56 opx
-                  hopx_pos
-              have hinvHi : 1 / (1 + xr) ≤ (invHi : ℝ) / pSNat56 := by
-                dsimp only [invHi]; simp only [Int.ofNat_eq_natCast, Int.cast_natCast]
-                simpa [hopx_eq, div_self (ne_of_gt hpS)] using w6_le_natCeilDivShift pSNat56 opx
-                  hopx_pos
-              set twoXN := 2 * xN; set twoX : Int := Int.ofNat twoXN
-              have htwoX_pos : (0 : Int) < twoX := Int.ofNat_lt.mpr (Nat.mul_pos (by decide)
-                hxN_pos)
-              have htwoX_eq : (twoX : ℝ) / pSNat56 = 2 * xr := by
-                rw [hxr_eqN]; dsimp only [twoX, twoXN]; simp only [Int.ofNat_eq_natCast]; push_cast;
-                  ring
-              have hfp_lo : (pFloorDiv ((invLo - fhi) * (pSNat56 : Int)) twoX : ℝ) / pSNat56 ≤
-                matanD xr := by
-                rw [matanD_of_ne (ne_of_gt hxr_pos), one_div_mul_eq_div]
-                refine le_trans (w6_pFloorDivScale_le (invLo - fhi) twoX htwoX_pos) ?_
-                rw [htwoX_eq, int_sub_div56]; exact div_le_div_of_nonneg_right (by linarith only
-                  [hinvLo, hfhi_ge]) (by positivity)
-              have hfp_hi : matanD xr ≤ (pCeilDiv ((invHi - flo) * (pSNat56 : Int)) twoX : ℝ) /
-                pSNat56 := by
-                rw [matanD_of_ne (ne_of_gt hxr_pos), one_div_mul_eq_div]
-                refine le_trans ?_ (w6_le_pCeilDivScale (invHi - flo) twoX htwoX_pos)
-                rw [htwoX_eq, int_sub_div56]; exact div_le_div_of_nonneg_right (by linarith only
-                  [hinvHi, hflo_le]) (by positivity)
-              set opx2Lo := (opx * opx) >>> 56; set opx2Hi := natCeilShift56 (opx * opx)
-              have hopx2Lo_le : (opx2Lo : ℝ) / pSNat56 ≤ (1 + xr) ^ 2 := by rw [sq, ← hopx_eq];
-                exact natMulShift_le le_rfl le_rfl
-              have hopx2Hi_ge : (1 + xr) ^ 2 ≤ (opx2Hi : ℝ) / pSNat56 := by rw [sq, ← hopx_eq];
-                exact le_natMulCeilShift (by positivity) (by positivity) le_rfl le_rfl
-              have hopx2Hi_pos : 0 < opx2Hi := by exact_mod_cast (div_pos_iff_of_pos_right hpS).mp
-                (lt_of_lt_of_le (by positivity) hopx2Hi_ge)
-              set num35 := 3 * pSNat56 + 5 * xN
-              have hnum35_eq : (num35 : ℝ) / pSNat56 = 3 + 5 * xr := by rw [hxr_eqN]; dsimp only
-                [num35]; push_cast; field_simp [ne_of_gt hpS]
-              set qLo : Int := Int.ofNat ((num35 <<< 56) / opx2Hi); set qHi : Int := Int.ofNat
-                (natCeilDiv (num35 <<< 56) opx2Lo)
-              have hqLo : (qLo : ℝ) / pSNat56 ≤ (3 + 5 * xr) / (1 + xr) ^ 2 := by
-                dsimp only [qLo]; simp only [Int.ofNat_eq_natCast, Int.cast_natCast]
-                exact le_trans (by simpa [hnum35_eq] using w6_natDivShift_le num35 opx2Hi
-                  hopx2Hi_pos) (div_le_div_of_nonneg_left (by positivity) (by positivity)
-                  hopx2Hi_ge)
-              have hqHi : (3 + 5 * xr) / (1 + xr) ^ 2 ≤ (qHi : ℝ) / pSNat56 := by
-                dsimp only [qHi]; simp only [Int.ofNat_eq_natCast, Int.cast_natCast]
-                exact le_trans (div_le_div_of_nonneg_left (by positivity) (div_pos (by
-                  exact_mod_cast hopx2Lo_pos) hpS) hopx2Lo_le) (by simpa [hnum35_eq] using
-                  w6_le_natCeilDivShift num35 opx2Lo hopx2Lo_pos)
-              set nlo := 3 * flo - qHi; set nhi := 3 * fhi - qLo
-              have hnlo_le : (nlo : ℝ) / pSNat56 ≤ 3 * matan xr - (3 + 5 * xr) / (1 + xr) ^ 2 := by
-                dsimp only [nlo]; push_cast; rw [sub_div, mul_div_assoc]; linarith only [hflo_le,
-                hqHi]
-              have hnhi_ge : 3 * matan xr - (3 + 5 * xr) / (1 + xr) ^ 2 ≤ (nhi : ℝ) / pSNat56 := by
-                dsimp only [nhi]; push_cast; rw [sub_div, mul_div_assoc]; linarith only [hfhi_ge,
-                hqLo]
-              set fx2Lo : Int := Int.ofNat ((twoXN * twoXN) >>> 56); set fx2Hi : Int := Int.ofNat
-                (natCeilShift56 (twoXN * twoXN))
-              have htwoXN_eq : (twoXN : ℝ) / pSNat56 = 2 * xr := by rw [hxr_eqN]; dsimp only
-                [twoXN]; push_cast; ring
-              have hfx2_lo : (fx2Lo : ℝ) / pSNat56 ≤ 4 * xr ^ 2 := by
-                dsimp only [fx2Lo]; simp only [Int.ofNat_eq_natCast, Int.cast_natCast]
-                simpa [show 2 * xr * (2 * xr) = 4 * xr ^ 2 by ring] using natMulShift_le (le_of_eq
-                  htwoXN_eq) (le_of_eq htwoXN_eq)
-              have hfx2_hi : 4 * xr ^ 2 ≤ (fx2Hi : ℝ) / pSNat56 := by
-                dsimp only [fx2Hi]; simp only [Int.ofNat_eq_natCast, Int.cast_natCast]
-                simpa [show 2 * xr * (2 * xr) = 4 * xr ^ 2 by ring] using le_natMulCeilShift (by
-                  positivity) (by positivity) (le_of_eq htwoXN_eq.symm) (le_of_eq htwoXN_eq.symm)
-              have hfx2Hi_pos : (0 : Int) < fx2Hi := by exact_mod_cast (div_pos_iff_of_pos_right
-                hpS).mp (lt_of_lt_of_le (by positivity) hfx2_hi)
-              have hmatDD_eq : matanDD xr = (3 * matan xr - (3 + 5 * xr) / (1 + xr) ^ 2) / (4 * xr ^
-                2) := by
-                rw [matanDD_of_ne (ne_of_gt hxr_pos)]; field_simp [show (1 + xr : ℝ) ≠ 0 by
-                  linarith, show (4 * xr ^ 2 : ℝ) ≠ 0 by positivity]; ring
-              refine ⟨hxr_gt, ⟨hflo_le, hfhi_ge⟩, ⟨hfp_lo, hfp_hi⟩, ?_⟩
-              rw [hmatDD_eq]; constructor
-              · by_cases hn : 0 ≤ nlo
-                · simp only [decide_eq_true hn, ↓reduceIte]
-                  exact le_trans (w6_pFloorDivScale_le nlo fx2Hi hfx2Hi_pos)
-                    (le_trans (div_le_div_of_nonneg_left (div_nonneg (by exact_mod_cast hn) hpS.le)
-                      (by positivity) hfx2_hi) (div_le_div_of_nonneg_right hnlo_le (by positivity)))
-                · simp only [decide_eq_false hn, Bool.false_eq_true, ↓reduceIte]; push Not at hn
-                  refine le_trans (w6_pFloorDivScale_le nlo fx2Lo hfx2Lo_pos) (le_trans ?_
-                    (div_le_div_of_nonneg_right hnlo_le (by positivity)))
-                  rw [div_le_div_iff₀ (div_pos (by exact_mod_cast hfx2Lo_pos) hpS) (by positivity)]
-                  have hnR : (nlo : ℝ) / pSNat56 < 0 := div_neg_of_neg_of_pos (by exact_mod_cast hn)
-                    hpS
-                  nlinarith only [hfx2_lo, hnR]
-              · by_cases hn : 0 ≤ nhi
-                · simp only [decide_eq_true hn, ↓reduceIte]
-                  exact le_trans (div_le_div_of_nonneg_right hnhi_ge (by positivity))
-                    (le_trans (div_le_div_of_nonneg_left (div_nonneg (by exact_mod_cast hn) hpS.le)
-                      (div_pos (by exact_mod_cast hfx2Lo_pos) hpS) hfx2_lo) (w6_le_pCeilDivScale nhi
-                      fx2Lo hfx2Lo_pos))
-                · simp only [decide_eq_false hn, Bool.false_eq_true, ↓reduceIte]; push Not at hn
-                  refine le_trans (div_le_div_of_nonneg_right hnhi_ge (by positivity)) (le_trans ?_
-                    (w6_le_pCeilDivScale nhi fx2Hi hfx2Hi_pos))
-                  rw [div_le_div_iff₀ (by positivity) (div_pos (by exact_mod_cast hfx2Hi_pos) hpS)]
-                  have hnR : (nhi : ℝ) / pSNat56 < 0 := div_neg_of_neg_of_pos (by exact_mod_cast hn)
-                    hpS
-                  nlinarith only [hfx2_hi, hnR]
-            · cases h
+        · exact siMatanPt56_sound_large_pos hlow hz hcond hneg hxr_gt horiginal
 
 theorem siMatanInterval56_sound {V F Fp Fpp : SI}
     (h : siMatanInterval56 V = some (F, Fp, Fpp)) :
@@ -1388,14 +1502,16 @@ private theorem intBleK_eq (a b : Int) : intBleK a b = decide (a ≤ b) := by
       unfold intBleK; rw [Bool.eq_iff_iff, Nat.ble_eq, decide_eq_true_eq, Int.ofNat_eq_natCast,
         Int.ofNat_eq_natCast, Nat.cast_le]
     | negSucc nb =>
-      have h : ¬ ((Int.ofNat na : Int) ≤ Int.negSucc nb) := by simp only [Int.ofNat_eq_natCast,
-        Int.negSucc_eq]; omega
+      have h : ¬ ((Int.ofNat na : Int) ≤ Int.negSucc nb) := by
+        simp only [Int.ofNat_eq_natCast, Int.negSucc_eq]
+        omega
       unfold intBleK; exact (decide_eq_false h).symm
   | negSucc na =>
     cases b with
     | ofNat nb =>
-      have h : (Int.negSucc na : Int) ≤ Int.ofNat nb := by simp only [Int.ofNat_eq_natCast,
-        Int.negSucc_eq]; omega
+      have h : (Int.negSucc na : Int) ≤ Int.ofNat nb := by
+        simp only [Int.ofNat_eq_natCast, Int.negSucc_eq]
+        omega
       unfold intBleK; exact (decide_eq_true h).symm
     | negSucc nb =>
       unfold intBleK; rw [Bool.eq_iff_iff, Nat.ble_eq, decide_eq_true_eq, Int.negSucc_eq,
@@ -1438,8 +1554,11 @@ private theorem floorDivShift56K_eq (a b d : Nat) (hd : 0 < d) :
     rw [hdecomp, Int.mul_add_ediv_left _ _ (ne_of_gt hdI), Int.ediv_eq_zero_of_lt (by positivity)
       (by omega)]; ring
   · have hle : b ≤ a := Nat.ble_eq.mp h
-    dsimp only; rw [show Nat.shiftLeft (Nat.sub a b) 56 = (a - b) * pSNat56 by change (a - b) <<< 56
-      = _; rw [Nat.shiftLeft_eq, ← hpS]]
+    have hshift : Nat.shiftLeft (Nat.sub a b) 56 = (a - b) * pSNat56 := by
+      change (a - b) <<< 56 = _
+      rw [Nat.shiftLeft_eq, ← hpS]
+    dsimp only
+    rw [hshift]
     change (((a - b) * pSNat56 / d : Nat) : Int) = ((a : Int) - (b : Int)) * (pSNat56 : Int) / (d :
       Int)
     rw [show ((a : Int) - (b : Int)) * (pSNat56 : Int) = (((a - b) * pSNat56 : Nat) : Int) by
@@ -1469,8 +1588,11 @@ private theorem ceilDivShift56K_eq (a b d : Nat) (hd : 0 < d) :
     rw [hdecomp, Int.mul_add_ediv_left _ _ (ne_of_gt hdI), Int.ediv_eq_zero_of_lt (by positivity)
       (by omega)]; ring
   · have hle : b ≤ a := Nat.ble_eq.mp h
-    dsimp only; rw [show Nat.shiftLeft (Nat.sub a b) 56 = (a - b) * pSNat56 by change (a - b) <<< 56
-      = _; rw [Nat.shiftLeft_eq, ← hpS], natCeilDivK_eq]
+    have hshift : Nat.shiftLeft (Nat.sub a b) 56 = (a - b) * pSNat56 := by
+      change (a - b) <<< 56 = _
+      rw [Nat.shiftLeft_eq, ← hpS]
+    dsimp only
+    rw [hshift, natCeilDivK_eq]
     change (natCeilDiv ((a - b) * pSNat56) d : Int) = (((a : Int) - (b : Int)) * (pSNat56 : Int) +
       (d : Int) - 1) / (d : Int)
     rw [show ((a : Int) - (b : Int)) * (pSNat56 : Int) = (((a - b) * pSNat56 : Nat) : Int) by
@@ -1499,26 +1621,35 @@ private theorem natSqrt56K_eq_gen (f : Nat → Nat → Nat → Nat)
   rw [hb x]; exact hstep (x == 0) (Nat.shiftLeft x 56) (Nat.add (Nat.shiftRight x 1) halfNat56)
 
 private theorem natSqrt56K_eq (x : Nat) : natSqrt56K x = natSqrt56 x := by
-  have hchk : ∀ v s1 : Nat, natSqrt56CheckK v s1 = natSqrt56Check v s1 := fun v s1 => by
+  have hchk : ∀ v s1 : Nat, natSqrt56CheckK v s1 = natSqrt56Check v s1 := by
+    intro v s1
     unfold natSqrt56CheckK natSqrt56Check
-    have hble1 : Nat.ble (Nat.mul s1 s1) v = decide (s1 * s1 ≤ v) := by rw [Bool.eq_iff_iff,
-      Nat.ble_eq, decide_eq_true_eq]; rfl
+    have hble1 : Nat.ble (Nat.mul s1 s1) v = decide (s1 * s1 ≤ v) := by
+      rw [Bool.eq_iff_iff, Nat.ble_eq, decide_eq_true_eq]
+      rfl
     have hslo : Bool.rec (Nat.sub s1 1) s1 (Nat.ble (Nat.mul s1 s1) v) = (if decide (s1 * s1 ≤ v)
-      then s1 else s1 - 1) := by rw [hble1]; cases decide (s1 * s1 ≤ v) <;> rfl
+      then s1 else s1 - 1) := by
+      rw [hble1]
+      cases decide (s1 * s1 ≤ v) <;> rfl
     dsimp only; rw [hslo]; generalize (if decide (s1 * s1 ≤ v) then s1 else s1 - 1) = slo
-    have hbeq : Nat.beq (Nat.mul slo slo) v = (slo * slo == v) := by rw [Bool.eq_iff_iff,
-      Nat.beq_eq, beq_iff_eq]; rfl
+    have hbeq : Nat.beq (Nat.mul slo slo) v = (slo * slo == v) := by
+      rw [Bool.eq_iff_iff, Nat.beq_eq, beq_iff_eq]
+      rfl
     have hshi : Bool.rec (Nat.add slo 1) slo (Nat.beq (Nat.mul slo slo) v) = (if slo * slo == v then
-      slo else slo + 1) := by rw [hbeq]; cases (slo * slo == v) <;> rfl
+      slo else slo + 1) := by
+      rw [hbeq]
+      cases (slo * slo == v) <;> rfl
     rw [hshi]; generalize (if slo * slo == v then slo else slo + 1) = shi
-    have hlt : Nat.blt 0 slo = decide (0 < slo) := by rw [Bool.eq_iff_iff, Nat.blt_eq,
-      decide_eq_true_eq]
-    have hle1 : Nat.ble (Nat.mul slo slo) v = decide (slo * slo ≤ v) := by rw [Bool.eq_iff_iff,
-      Nat.ble_eq, decide_eq_true_eq]; rfl
-    have hle2 : Nat.ble v (Nat.mul shi shi) = decide (v ≤ shi * shi) := by rw [Bool.eq_iff_iff,
-      Nat.ble_eq, decide_eq_true_eq]; rfl
-    rw [hlt, hle1, hle2]; cases decide (0 < slo) <;> cases decide (slo * slo ≤ v) <;> cases decide
-      (v ≤ shi * shi) <;> rfl
+    have hlt : Nat.blt 0 slo = decide (0 < slo) := by
+      rw [Bool.eq_iff_iff, Nat.blt_eq, decide_eq_true_eq]
+    have hle1 : Nat.ble (Nat.mul slo slo) v = decide (slo * slo ≤ v) := by
+      rw [Bool.eq_iff_iff, Nat.ble_eq, decide_eq_true_eq]
+      rfl
+    have hle2 : Nat.ble v (Nat.mul shi shi) = decide (v ≤ shi * shi) := by
+      rw [Bool.eq_iff_iff, Nat.ble_eq, decide_eq_true_eq]
+      rfl
+    rw [hlt, hle1, hle2]
+    cases decide (0 < slo) <;> cases decide (slo * slo ≤ v) <;> cases decide (v ≤ shi * shi) <;> rfl
   exact natSqrt56K_eq_gen natHeronLoopK hchk x
 
 private theorem matanPosN56K_eq (xN : Nat) : matanPosN56K xN = matanPosN56 xN := by
@@ -1680,7 +1811,7 @@ theorem siMatanPt56K_eq (x : Int) : siMatanPt56K x = siMatanPt56 x := by
       bool_casesOn_ble]
     by_cases hx0 : xN = 0
     · subst hx0
-      simp only [↓reduceIte, Option.some.injEq, Prod.mk.injEq, pSNat56, pFloorDiv, pCeilDiv]
+      simp only [↓reduceIte, pSNat56, pFloorDiv, pCeilDiv]
       norm_num
     · simp only [hx0, ↓reduceIte, show ((Int.ofNat xN == (0 : Int)) = false) by simp [hx0]]
       by_cases hle : xN ≤ qtrNat56
@@ -1719,8 +1850,8 @@ theorem siMatanPt56K_eq (x : Int) : siMatanPt56K x = siMatanPt56 x := by
           set qHiN := natCeilDiv ((3 * pSNat56 + 5 * xN) <<< 56) opx2LoN
           have hb1 : Nat.blt 0 fx2LoN = decide ((0 : Int) < Int.ofNat fx2LoN) := by
             rw [Bool.eq_iff_iff, Nat.blt_eq, decide_eq_true_eq, Int.ofNat_eq_natCast]; omega
-          have hb2 : Nat.blt 0 opx2LoN = decide (0 < opx2LoN) := by rw [Bool.eq_iff_iff, Nat.blt_eq,
-            decide_eq_true_eq]
+          have hb2 : Nat.blt 0 opx2LoN = decide (0 < opx2LoN) := by
+            rw [Bool.eq_iff_iff, Nat.blt_eq, decide_eq_true_eq]
           cases h1 : Nat.blt 0 fx2LoN <;> cases h2 : Nat.blt 0 opx2LoN
           · have h1' := h1; rw [hb1] at h1'; dsimp only; rw [h1']; rfl
           · have h1' := h1; rw [hb1] at h1'; dsimp only; rw [h1']; rfl
@@ -1745,8 +1876,7 @@ theorem siMatanPt56K_eq (x : Int) : siMatanPt56K x = siMatanPt56 x := by
                   omega
               omega
             have h1' := h1; rw [hb1] at h1'; have h2' := h2; rw [hb2] at h2'
-            dsimp only; rw [h1', h2']; simp only [Bool.and_self, ↓reduceIte, bool_casesOn_ble,
-              natCeilDivK_eq]
+            dsimp only; rw [h1', h2']; simp only [Bool.and_self, ↓reduceIte, natCeilDivK_eq]
             change some ((Int.ofNat ((atanLoNonNeg56 slo <<< 56) / shi), Int.ofNat (natCeilDiv
               (atanHiNonNeg56 shi <<< 56) slo)),
               (_, _),
@@ -1756,17 +1886,26 @@ theorem siMatanPt56K_eq (x : Int) : siMatanPt56K x = siMatanPt56 x := by
                  fx2HiN)) = _
             rw [floorDivShift56K_eq _ _ _ hfxLo_pos, floorDivShift56K_eq _ _ _ hfxHi_pos,
                 ceilDivShift56K_eq _ _ _ hfxLo_pos, ceilDivShift56K_eq _ _ _ hfxHi_pos]
-            rw [show Int.ofNat tflo - Int.ofNat qHiN = 3 * Int.ofNat ((atanLoNonNeg56 slo <<< 56) /
-              shi) - Int.ofNat qHiN by dsimp only [tflo]; simp only [Int.ofNat_eq_natCast];
-              push_cast; ring,
-                show Int.ofNat tfhi - Int.ofNat qLoN = 3 * Int.ofNat (natCeilDiv (atanHiNonNeg56 shi
-                  <<< 56) slo) - Int.ofNat qLoN by dsimp only [tfhi]; simp only
-                  [Int.ofNat_eq_natCast]; push_cast; ring]
+            have htlo : Int.ofNat tflo - Int.ofNat qHiN =
+                3 * Int.ofNat ((atanLoNonNeg56 slo <<< 56) / shi) - Int.ofNat qHiN := by
+              dsimp only [tflo]
+              simp only [Int.ofNat_eq_natCast]
+              push_cast
+              ring
+            have hthi : Int.ofNat tfhi - Int.ofNat qLoN =
+                3 * Int.ofNat (natCeilDiv (atanHiNonNeg56 shi <<< 56) slo) - Int.ofNat qLoN := by
+              dsimp only [tfhi]
+              simp only [Int.ofNat_eq_natCast]
+              push_cast
+              ring
+            rw [htlo, hthi]
             simp only [show (qHiN ≤ tflo) ↔ (0 ≤ 3 * Int.ofNat ((atanLoNonNeg56 slo <<< 56) / shi) -
               Int.ofNat qHiN) by dsimp only [tflo]; simp only [Int.ofNat_eq_natCast]; omega,
                        show (qLoN ≤ tfhi) ↔ (0 ≤ 3 * Int.ofNat (natCeilDiv (atanHiNonNeg56 shi <<<
-                         56) slo) - Int.ofNat qLoN) by dsimp only [tfhi]; simp only
-                         [Int.ofNat_eq_natCast]; omega,
+                         56) slo) - Int.ofNat qLoN) by
+                         dsimp only [tfhi]
+                         simp only [Int.ofNat_eq_natCast]
+                         omega,
                        decide_eq_true_eq, Nat.cast_zero, Nat.cast_ofNat]
             rfl
   | negSucc a =>
@@ -1821,8 +1960,9 @@ private theorem contDiffAt_matan_gt_neg1 {t : ℝ} (ht : (-1 : ℝ) < t) : ContD
   have hcontDD_on : ContinuousOn matanDD (Set.Ioi (-1 : ℝ)) := fun y hy => by
     by_cases hy0 : y = 0
     · subst hy0; exact lkB_matanDD_continuousAt_zero.continuousWithinAt
-    · have hgt_z : ∀ z, z ∈ Set.Ioi (-1 : ℝ) → (1 + z : ℝ) ≠ 0 := fun z hz => by linarith
-      [Set.mem_Ioi.mp hz]
+    · have hgt_z : ∀ z, z ∈ Set.Ioi (-1 : ℝ) → (1 + z : ℝ) ≠ 0 := by
+        intro z hz
+        linarith [Set.mem_Ioi.mp hz]
       have h4_ne : ∀ z : ℝ, z ≠ 0 → (4 * z ^ 2 : ℝ) ≠ 0 := fun z hz => by positivity
       have heq : matanDD =ᶠ[nhds y] fun z => (3 * matan z - (3 + 5 * z) / (1 + z) ^ 2) / (4 * z ^ 2)
         :=
@@ -1906,8 +2046,10 @@ private theorem sActiveEncl_of_w3j_agree {sb : SBox56} {b : CBox6} (h3 : SBox3D 
     e_mem := fun i j hi hj ξ hξ => hag.2.2 i j hi hj ▸ hY.e_mem i j hi hj ξ hξ
     const_ok := fun _ h => by cases h
     lin_ok := fun _ _ h => by cases h
-    hess_rows := fun _ _ _ _ => ⟨(fun h => by rw [h3.a3] at h; cases h), (fun h => by rw [h3.a4] at
-      h; cases h), (fun h => by rw [h3.a5] at h; cases h)⟩ }
+    hess_rows := fun _ _ _ _ => ⟨
+      (fun h => by rw [h3.a3] at h; cases h),
+      (fun h => by rw [h3.a4] at h; cases h),
+      (fun h => by rw [h3.a5] at h; cases h)⟩ }
 
 private theorem w3j_sSqE56K_eq (VA ae pai paj : SI) : sSqE56K VA ae pai paj = sSqE56 VA ae pai paj
   := by unfold sSqE56K sSqE56; simp only [siDblK_eq, siAddK_eq, siMul56K_eq]
@@ -1917,26 +2059,29 @@ private theorem w3j_sMulE56K_eq (VA VB ae be pai paj pbi pbj : SI) : sMulE56K VA
 private theorem w3j_sUEH56K_eq (uFb ae pai sj : SI) : sUEH56K uFb ae pai sj = sUEH56 uFb ae pai sj
   := by unfold sUEH56K sUEH56; simp only [siAddK_eq, siMul56K_eq]
 private theorem w3j_siDbl_eq_add (I : SI) : siDbl I = siAdd I I := by cases I <;> rfl
-private theorem w3j_natCeilShift57K_eq (n : Nat) : natCeilShift57K n = natCeilShift57 n := by cases
-  n with | zero => rfl | succ _ => rfl
+private theorem w3j_natCeilShift57K_eq (n : Nat) : natCeilShift57K n = natCeilShift57 n := by
+  cases n <;> rfl
 
-private theorem w3jVBPB_eq {sb : SBox56} {b : CBox6} (hb : V2Sound.SBoxOk sb b) (h3 : SBox3D sb) (x
-  : W3J) :
+private theorem w3jVBPB_eq {sb : SBox56} {b : CBox6} (hb : V2Sound.SBoxOk sb b) (_ : SBox3D sb)
+    (x : W3J) :
     (w3jVBPB sb.w x).vb = sVB56Spec sb (w3jToSJet x) ∧
     (sb.a.a0 = true → (w3jVBPB sb.w x).p0 = (sPB56Spec sb (w3jToSJet x)).p0) ∧
     (sb.a.a1 = true → (w3jVBPB sb.w x).p1 = (sPB56Spec sb (w3jToSJet x)).p1) ∧
     (sb.a.a2 = true → (w3jVBPB sb.w x).p2 = (sPB56Spec sb (w3jToSJet x)).p2) := by
   have hw0 : sb.a.a0 = false → sb.w.w0 = 0 := fun h => by
-    have := hb.a_eq 0; simp [SBoxA.get, SBoxW.get, h] at this; exact Nat.eq_zero_of_not_pos
-      (of_decide_eq_false this)
+    have := hb.a_eq 0
+    simp only [SBoxA.get, SBoxW.get, h] at this
+    exact Nat.eq_zero_of_not_pos (of_decide_eq_false this.symm)
   have hw1 : sb.a.a1 = false → sb.w.w1 = 0 := fun h => by
-    have := hb.a_eq 1; simp [SBoxA.get, SBoxW.get, h] at this; exact Nat.eq_zero_of_not_pos
-      (of_decide_eq_false this)
+    have := hb.a_eq 1
+    simp only [SBoxA.get, SBoxW.get, h] at this
+    exact Nat.eq_zero_of_not_pos (of_decide_eq_false this.symm)
   have hw2 : sb.a.a2 = false → sb.w.w2 = 0 := fun h => by
-    have := hb.a_eq 2; simp [SBoxA.get, SBoxW.get, h] at this; exact Nat.eq_zero_of_not_pos
-      (of_decide_eq_false this)
+    have := hb.a_eq 2
+    simp only [SBoxA.get, SBoxW.get, h] at this
+    exact Nat.eq_zero_of_not_pos (of_decide_eq_false this.symm)
   unfold w3jVBPB sVB56Spec sPB56Spec gradSum56 hessErr56 row0Sum row1Sum row2Sum w3jToSJet
-  simp only [h3.w3, h3.w4, h3.w5, wAbsK_eq, wAbs, Nat.zero_mul, Nat.add_zero,
+  simp only [wAbsK_eq, wAbs, Nat.add_zero,
     natCeilShift56K_eq, w3j_natCeilShift57K_eq, siInflateK_eq]
   refine ⟨?_, fun h0 => by simp [h0], fun h1 => by simp [h1], fun h2 => by simp [h2]⟩
   cases h0 : sb.a.a0 <;> cases h1 : sb.a.a1 <;> cases h2 : sb.a.a2 <;>
@@ -1946,27 +2091,36 @@ private theorem w3jToSJet_add (a b : W3J) : w3jToSJet (w3jAdd a b) = sAddJet56 (
   (w3jToSJet b) := by unfold w3jToSJet w3jAdd sAddJet56 addG addH addR012 addR3 addR4 addR5; simp
   only [siAddK_eq, siAdd]
 private theorem w3jToSJet_sub (a b : W3J) : w3jToSJet (w3jSub a b) = sSubJet56 (w3jToSJet a)
-  (w3jToSJet b) := by unfold w3jToSJet w3jSub sSubJet56 subG subH subR012 subR3 subR4 subR5; simp
-  only [siSubK_eq, siSub]
+  (w3jToSJet b) := by
+  unfold w3jToSJet w3jSub sSubJet56 subG subH subR012 subR3 subR4 subR5
+  simp only [siSubK_eq, siSub]
 private theorem w3jToSJet_addConst (a : W3J) (c : SI) : w3jToSJet (w3jAddConst a c) = sAddJet56
   (w3jToSJet a) (.const c) := by unfold w3jToSJet w3jAddConst sAddJet56; simp only [siAddK_eq]
 private theorem w3jToSJet_constSub (c : SI) (a : W3J) : w3jToSJet (w3jConstSub c a) = sSubJet56
-  (.const c) (w3jToSJet a) := by unfold w3jToSJet w3jConstSub sSubJet56 negG negH negR012 negR3
-  negR4 negR5; simp only [siSubK_eq, siNegK_eq, siNeg]
+  (.const c) (w3jToSJet a) := by
+  unfold w3jToSJet w3jConstSub sSubJet56 negG negH negR012 negR3 negR4 negR5
+  simp only [siSubK_eq, siNegK_eq, siNeg]
 private theorem w3jToSJet_dbl (a : W3J) : w3jToSJet (w3jDbl a) = sAddJet56 (w3jToSJet a) (w3jToSJet
-  a) := by unfold w3jToSJet w3jDbl sAddJet56 addG addH addR012 addR3 addR4 addR5; simp only
-  [siDblK_eq, w3j_siDbl_eq_add, siAdd]
+  a) := by
+  unfold w3jToSJet w3jDbl sAddJet56 addG addH addR012 addR3 addR4 addR5
+  simp only [siDblK_eq, w3j_siDbl_eq_add, siAdd]
 private theorem w3jToSJet_mulK (a : W3J) {c : SI} (hc : c ≠ .zero) : w3jToSJet (w3jMulK a c) =
   sMulJetK56 (w3jToSJet a) c := by
-  cases c with | zero => exact absurd rfl hc | pos _ _ | neg _ _ | mix _ _ => unfold w3jToSJet
-    w3jMulK sMulJetK56 mulKG mulKH; simp only [siMul56K_eq, siMul56]
+  cases c with
+  | zero => exact absurd rfl hc
+  | pos _ _ | neg _ _ | mix _ _ =>
+    unfold w3jToSJet w3jMulK sMulJetK56 mulKG mulKH
+    simp only [siMul56K_eq, siMul56]
 
-private theorem sBox3D_bad3 {sb : SBox56} (h3 : SBox3D sb) (hi : sb.a.a3 = true) : False := by rw
-  [h3.a3] at hi; cases hi
-private theorem sBox3D_bad4 {sb : SBox56} (h3 : SBox3D sb) (hi : sb.a.a4 = true) : False := by rw
-  [h3.a4] at hi; cases hi
-private theorem sBox3D_bad5 {sb : SBox56} (h3 : SBox3D sb) (hi : sb.a.a5 = true) : False := by rw
-  [h3.a5] at hi; cases hi
+private theorem sBox3D_bad3 {sb : SBox56} (h3 : SBox3D sb) (hi : sb.a.a3 = true) : False := by
+  rw [h3.a3] at hi
+  cases hi
+private theorem sBox3D_bad4 {sb : SBox56} (h3 : SBox3D sb) (hi : sb.a.a4 = true) : False := by
+  rw [h3.a4] at hi
+  cases hi
+private theorem sBox3D_bad5 {sb : SBox56} (h3 : SBox3D sb) (hi : sb.a.a5 = true) : False := by
+  rw [h3.a5] at hi
+  cases hi
 
 private theorem w3jSqr_encl {sb : SBox56} {b : CBox6} (hb : V2Sound.SBoxOk sb b) (h3 : SBox3D sb)
     {f : (Fin 6 → ℝ) → ℝ} {x : W3J} (hx : V2Sound.SActiveEncl sb b f (w3jToSJet x)) :
@@ -1974,18 +2128,35 @@ private theorem w3jSqr_encl {sb : SBox56} {b : CBox6} (hb : V2Sound.SBoxOk sb b)
   obtain ⟨hvb, hp0, hp1, hp2⟩ := w3jVBPB_eq hb h3 x
   refine sActiveEncl_of_w3j_agree h3 ⟨by simp [w3jToSJet, w3jSqr, sSqrJet56, SJet56.val,
     siMul56K_eq],
-    fun i hi => by fin_cases i <;> dsimp only [SBoxA.get] at hi <;> first | (change siDblK (siMul56K
-      _ _) = siDbl (siMul56 _ _); rw [siDblK_eq, siMul56K_eq]) | exact (sBox3D_bad3 h3 hi).elim |
-      exact (sBox3D_bad4 h3 hi).elim | exact (sBox3D_bad5 h3 hi).elim,
+    fun i hi => by
+      fin_cases i <;> dsimp only [SBoxA.get] at hi <;> first
+      | change siDblK (siMul56K _ _) = siDbl (siMul56 _ _)
+        rw [siDblK_eq, siMul56K_eq]
+      | exact (sBox3D_bad3 h3 hi).elim
+      | exact (sBox3D_bad4 h3 hi).elim
+      | exact (sBox3D_bad5 h3 hi).elim,
     fun i j hi hj => by
       fin_cases i <;> fin_cases j <;> dsimp only [SBoxA.get] at hi hj <;>
-        first | (change sSqE56K _ _ _ _ = sSqE56 _ _ _ _; rw [w3j_sSqE56K_eq, hvb]; (first | rw [hp0
-          hi, hp1 hj] | rw [hp0 hi, hp2 hj] | rw [hp1 hi, hp0 hj] | rw [hp1 hi, hp2 hj] | rw [hp2
-          hi, hp0 hj] | rw [hp2 hi, hp1 hj] | rw [hp0 hi] | rw [hp1 hi] | rw [hp2 hi]); rfl)
-              | exact (sBox3D_bad3 h3 hi).elim | exact (sBox3D_bad4 h3 hi).elim | exact (sBox3D_bad5
-                h3 hi).elim
-              | exact (sBox3D_bad3 h3 hj).elim | exact (sBox3D_bad4 h3 hj).elim | exact (sBox3D_bad5
-                h3 hj).elim⟩ (V2Sound.sActiveEncl_sqr hb hx)
+        first
+        | exact (sBox3D_bad3 h3 hi).elim
+        | exact (sBox3D_bad4 h3 hi).elim
+        | exact (sBox3D_bad5 h3 hi).elim
+        | exact (sBox3D_bad3 h3 hj).elim
+        | exact (sBox3D_bad4 h3 hj).elim
+        | exact (sBox3D_bad5 h3 hj).elim
+        | change sSqE56K _ _ _ _ = sSqE56 _ _ _ _
+          rw [w3j_sSqE56K_eq, hvb]
+          first
+          | rw [hp0 hi, hp1 hj]
+          | rw [hp0 hi, hp2 hj]
+          | rw [hp1 hi, hp0 hj]
+          | rw [hp1 hi, hp2 hj]
+          | rw [hp2 hi, hp0 hj]
+          | rw [hp2 hi, hp1 hj]
+          | rw [hp0 hi]
+          | rw [hp1 hi]
+          | rw [hp2 hi]
+          rfl⟩ (V2Sound.sActiveEncl_sqr hb hx)
 
 private theorem w3jMul_encl {sb : SBox56} {b : CBox6} (hb : V2Sound.SBoxOk sb b) (h3 : SBox3D sb)
     {fa fb : (Fin 6 → ℝ) → ℝ} {a b_ : W3J}
@@ -1996,9 +2167,13 @@ private theorem w3jMul_encl {sb : SBox56} {b : CBox6} (hb : V2Sound.SBoxOk sb b)
   obtain ⟨hvbb, hpb0, hpb1, hpb2⟩ := w3jVBPB_eq hb h3 b_
   refine sActiveEncl_of_w3j_agree h3 ⟨by simp [w3jToSJet, w3jMul, sMulJetS56, SJet56.val,
     siMul56K_eq],
-    fun i hi => by fin_cases i <;> dsimp only [SBoxA.get] at hi <;> first | (change siAddK _ _ =
-      siAdd _ _; simp only [siAddK_eq, siMul56K_eq]) | exact (sBox3D_bad3 h3 hi).elim | exact
-      (sBox3D_bad4 h3 hi).elim | exact (sBox3D_bad5 h3 hi).elim,
+    fun i hi => by
+      fin_cases i <;> dsimp only [SBoxA.get] at hi <;> first
+      | exact (sBox3D_bad3 h3 hi).elim
+      | exact (sBox3D_bad4 h3 hi).elim
+      | exact (sBox3D_bad5 h3 hi).elim
+      | change siAddK _ _ = siAdd _ _
+        simp only [siAddK_eq, siMul56K_eq],
     fun i j hi hj => by
       fin_cases i <;> fin_cases j <;> dsimp only [SBoxA.get] at hi hj <;>
         first
@@ -2023,29 +2198,55 @@ private theorem w3jUnary_agree {sb : SBox56} {b : CBox6} (hb : V2Sound.SBoxOk sb
       (sUnaryJet56 sb (w3jToSJet x) uV uFv uFb uSb) := by
   obtain ⟨_, hp0, hp1, hp2⟩ := w3jVBPB_eq hb h3 x
   refine ⟨rfl,
-    fun i hi => by fin_cases i <;> dsimp only [SBoxA.get] at hi <;> first | (change siMul56K _ _ =
-      siMul56 _ _; rw [siMul56K_eq]) | exact (sBox3D_bad3 h3 hi).elim | exact (sBox3D_bad4 h3
-      hi).elim | exact (sBox3D_bad5 h3 hi).elim,
+    fun i hi => by
+      fin_cases i <;> dsimp only [SBoxA.get] at hi <;> first
+      | exact (sBox3D_bad3 h3 hi).elim
+      | exact (sBox3D_bad4 h3 hi).elim
+      | exact (sBox3D_bad5 h3 hi).elim
+      | change siMul56K _ _ = siMul56 _ _
+        rw [siMul56K_eq],
     fun i j hi hj => by
       fin_cases i <;> fin_cases j <;> dsimp only [SBoxA.get] at hi hj <;>
-        first | (change sUEH56K _ _ _ _ = sUEH56 _ _ _ _; rw [w3j_sUEH56K_eq, siMul56K_eq]; (first |
-          rw [hp0 hi, hp1 hj] | rw [hp0 hi, hp2 hj] | rw [hp1 hi, hp0 hj] | rw [hp1 hi, hp2 hj] | rw
-          [hp2 hi, hp0 hj] | rw [hp2 hi, hp1 hj] | rw [hp0 hi] | rw [hp1 hi] | rw [hp2 hi]); rfl)
-              | exact (sBox3D_bad3 h3 hi).elim | exact (sBox3D_bad4 h3 hi).elim | exact (sBox3D_bad5
-                h3 hi).elim
-              | exact (sBox3D_bad3 h3 hj).elim | exact (sBox3D_bad4 h3 hj).elim | exact (sBox3D_bad5
-                h3 hj).elim⟩
+        first
+        | exact (sBox3D_bad3 h3 hi).elim
+        | exact (sBox3D_bad4 h3 hi).elim
+        | exact (sBox3D_bad5 h3 hi).elim
+        | exact (sBox3D_bad3 h3 hj).elim
+        | exact (sBox3D_bad4 h3 hj).elim
+        | exact (sBox3D_bad5 h3 hj).elim
+        | change sUEH56K _ _ _ _ = sUEH56 _ _ _ _
+          rw [w3j_sUEH56K_eq, siMul56K_eq]
+          first
+          | rw [hp0 hi, hp1 hj]
+          | rw [hp0 hi, hp2 hj]
+          | rw [hp1 hi, hp0 hj]
+          | rw [hp1 hi, hp2 hj]
+          | rw [hp2 hi, hp0 hj]
+          | rw [hp2 hi, hp1 hj]
+          | rw [hp0 hi]
+          | rw [hp1 hi]
+          | rw [hp2 hi]
+          rfl⟩
 
 private theorem w3jInvPos_encl {b : CBox6} (hb : V2Sound.SBoxOk (mkSBox56 b) b) (h3 : SBox3D
   (mkSBox56 b)) {f : (Fin 6 → ℝ) → ℝ} {x R : W3J}
     (hx : V2Sound.SActiveEncl (mkSBox56 b) b f (w3jToSJet x)) (hR : w3jInvPos (mkSBox56 b).w x =
       some R) : V2Sound.SActiveEncl (mkSBox56 b) b (fun z => (f z)⁻¹) (w3jToSJet R) := by
   obtain ⟨hvb, _, _, _⟩ := w3jVBPB_eq hb h3 x
-  unfold w3jInvPos at hR; dsimp only at hR; rw [siInvPos56K_eq, hvb, ← sVB56_eq, siInvPos56K_eq] at
-    hR
-  cases h1 : siInvPos56 x.v with | none => rw [h1] at hR; cases hR | some invV =>
-    rw [h1] at hR; cases h2 : siInvPos56 (sVB56 (mkSBox56 b) (w3jToSJet x)) with | none => rw [h2]
-      at hR; cases hR | some invB =>
+  unfold w3jInvPos at hR
+  dsimp only at hR
+  rw [siInvPos56K_eq, hvb, ← sVB56_eq, siInvPos56K_eq] at hR
+  cases h1 : siInvPos56 x.v with
+  | none =>
+    rw [h1] at hR
+    cases hR
+  | some invV =>
+    rw [h1] at hR
+    cases h2 : siInvPos56 (sVB56 (mkSBox56 b) (w3jToSJet x)) with
+    | none =>
+      rw [h2] at hR
+      cases hR
+    | some invB =>
       rw [h2] at hR; dsimp only at hR; injection hR with hR; subst hR; simp only [siMul56K_eq,
         siNegK_eq, siDblK_eq]
       have hiS : sInvJet56 true (mkSBox56 b) (w3jToSJet x) = some (sUnaryJet56 (mkSBox56 b)
@@ -2069,8 +2270,11 @@ private theorem w3jMatan_encl {b : CBox6} (hb : V2Sound.SBoxOk (mkSBox56 b) b) (
     siMatanInterval56K_eq] at hR
   cases h1 : siMatanInterval56 x.v with | none => rw [h1] at hR; cases hR | some r1 =>
     rcases r1 with ⟨Fv, Fpv, Fppv⟩; rw [h1] at hR
-    cases h2 : siMatanInterval56 (sVB56 (mkSBox56 b) (w3jToSJet x)) with | none => rw [h2] at hR;
-      cases hR | some r2 =>
+    cases h2 : siMatanInterval56 (sVB56 (mkSBox56 b) (w3jToSJet x)) with
+    | none =>
+      rw [h2] at hR
+      cases hR
+    | some r2 =>
       rcases r2 with ⟨Fb, Fpb, Fppb⟩; rw [h2] at hR; injection hR with hR; subst hR
       have hmS : sMatanJet56 (mkSBox56 b) (w3jToSJet x) = some (sUnaryJet56 (mkSBox56 b) (w3jToSJet
         x) Fv Fpv Fpb Fppb) := by
@@ -2081,34 +2285,50 @@ private theorem w3jMatan_encl {b : CBox6} (hb : V2Sound.SBoxOk (mkSBox56 b) b) (
 private theorem w3jCoord_encl {b : CBox6} (hb : V2Sound.SBoxOk (mkSBox56 b) b)
     (h3 : SBox3D (mkSBox56 b)) (k : Fin 3) :
     V2Sound.SActiveEncl (mkSBox56 b) b (fun z => z ⟨k.val, by omega⟩)
-      (w3jToSJet (match k with | 0 => w3jY0 (mkSBox56 b).c.c0 | 1 => w3jY1 (mkSBox56 b).c.c1 | 2 =>
-        w3jY2 (mkSBox56 b).c.c2)) := by
+      (w3jToSJet (match k with
+        | 0 => w3jY0 (mkSBox56 b).c.c0
+        | 1 => w3jY1 (mkSBox56 b).c.c1
+        | 2 => w3jY2 (mkSBox56 b).c.c2)) := by
   generalize hsb : mkSBox56 b = sb at hb h3 ⊢
   fin_cases k
   · refine sActiveEncl_of_w3j_agree h3 ⟨by cases sb.a.a0 <;> rfl,
-      fun i hi => by cases ha : sb.a.a0 <;> fin_cases i <;> dsimp only [SBoxA.get] at hi <;> first |
-        exact (sBox3D_bad3 h3 hi).elim | exact (sBox3D_bad4 h3 hi).elim | exact (sBox3D_bad5 h3
-        hi).elim | exact absurd (ha ▸ hi : false = true) (by decide) | rfl,
+      fun i hi => by
+        cases ha : sb.a.a0 <;> fin_cases i <;> dsimp only [SBoxA.get] at hi <;> first
+        | exact (sBox3D_bad3 h3 hi).elim
+        | exact (sBox3D_bad4 h3 hi).elim
+        | exact (sBox3D_bad5 h3 hi).elim
+        | exact absurd (ha ▸ hi : false = true) (by decide)
+        | rfl,
       fun i j' _ _ => by cases sb.a.a0 <;> fin_cases i <;> fin_cases j' <;> rfl⟩
         (V2Sound.sActiveEncl_coord hb 0 rfl)
   · refine sActiveEncl_of_w3j_agree h3 ⟨by cases sb.a.a1 <;> rfl,
-      fun i hi => by cases ha : sb.a.a1 <;> fin_cases i <;> dsimp only [SBoxA.get] at hi <;> first |
-        exact (sBox3D_bad3 h3 hi).elim | exact (sBox3D_bad4 h3 hi).elim | exact (sBox3D_bad5 h3
-        hi).elim | exact absurd (ha ▸ hi : false = true) (by decide) | rfl,
+      fun i hi => by
+        cases ha : sb.a.a1 <;> fin_cases i <;> dsimp only [SBoxA.get] at hi <;> first
+        | exact (sBox3D_bad3 h3 hi).elim
+        | exact (sBox3D_bad4 h3 hi).elim
+        | exact (sBox3D_bad5 h3 hi).elim
+        | exact absurd (ha ▸ hi : false = true) (by decide)
+        | rfl,
       fun i j' _ _ => by cases sb.a.a1 <;> fin_cases i <;> fin_cases j' <;> rfl⟩
         (V2Sound.sActiveEncl_coord hb 1 rfl)
   · refine sActiveEncl_of_w3j_agree h3 ⟨by cases sb.a.a2 <;> rfl,
-      fun i hi => by cases ha : sb.a.a2 <;> fin_cases i <;> dsimp only [SBoxA.get] at hi <;> first |
-        exact (sBox3D_bad3 h3 hi).elim | exact (sBox3D_bad4 h3 hi).elim | exact (sBox3D_bad5 h3
-        hi).elim | exact absurd (ha ▸ hi : false = true) (by decide) | rfl,
+      fun i hi => by
+        cases ha : sb.a.a2 <;> fin_cases i <;> dsimp only [SBoxA.get] at hi <;> first
+        | exact (sBox3D_bad3 h3 hi).elim
+        | exact (sBox3D_bad4 h3 hi).elim
+        | exact (sBox3D_bad5 h3 hi).elim
+        | exact absurd (ha ▸ hi : false = true) (by decide)
+        | rfl,
       fun i j' _ _ => by cases sb.a.a2 <;> fin_cases i <;> fin_cases j' <;> rfl⟩
         (V2Sound.sActiveEncl_coord hb 2 rfl)
 
 private theorem w3jSqrCoord_encl {b : CBox6} (hb : V2Sound.SBoxOk (mkSBox56 b) b)
     (h3 : SBox3D (mkSBox56 b)) (k : Fin 3) :
     V2Sound.SActiveEncl (mkSBox56 b) b (fun z => z ⟨k.val, by omega⟩ * z ⟨k.val, by omega⟩)
-      (w3jToSJet (match k with | 0 => w3jSqrY0 (mkSBox56 b).c.c0 | 1 => w3jSqrY1 (mkSBox56 b).c.c1 |
-        2 => w3jSqrY2 (mkSBox56 b).c.c2)) := by
+      (w3jToSJet (match k with
+        | 0 => w3jSqrY0 (mkSBox56 b).c.c0
+        | 1 => w3jSqrY1 (mkSBox56 b).c.c1
+        | 2 => w3jSqrY2 (mkSBox56 b).c.c2)) := by
   let p1 := @Kepler.Nli.Engines.OxCompact.Partial2.partial1 6
   let p2 := @Kepler.Nli.Engines.OxCompact.Partial2.partial2 6
   have hp1 : ∀ (j i : Fin 6) (x : Fin 6 → ℝ), p1 i (fun z => z j * z j) x = if i = j then x j + x j
@@ -2190,8 +2410,9 @@ private theorem w3jConstSub_encl {sb : SBox56} {b : CBox6} (hb : V2Sound.SBoxOk 
 private theorem w3jMulK_encl {sb : SBox56} {b : CBox6} (hb : V2Sound.SBoxOk sb b) {fa : (Fin 6 → ℝ)
   → ℝ} {a : W3J} {k : SI} {kr : ℝ} (hne : k ≠ .zero) (ha : V2Sound.SActiveEncl sb b fa (w3jToSJet
   a)) (hk : V2Sound.siMem k kr) : V2Sound.SActiveEncl sb b (fun z => fa z * kr) (w3jToSJet (w3jMulK
-  a k)) := by rw [w3jToSJet_mulK _ hne]; exact V2Sound.sActiveEncl_mulK hb ha
-  (V2Sound.sActiveEncl_const _ hk)
+  a k)) := by
+  rw [w3jToSJet_mulK _ hne]
+  exact V2Sound.sActiveEncl_mulK hb ha (V2Sound.sActiveEncl_const _ hk)
 
 noncomputable def wtDelta3d (x4 x5 x6 : ℝ) : ℝ :=
   4 * (x4 * x5 + x4 * x6 + x5 * x6) - 2 * (x4 * x4 + x5 * x5 + x6 * x6) - x4 * x5 * x6
@@ -2247,8 +2468,11 @@ private theorem evalWtSolW3J_sound {b : CBox6} (hb : V2Sound.SBoxOk (mkSBox56 b)
     rw [hiA] at hR; dsimp only at hR; have hinvA := w3jInvPos_encl hb h3 hA hiA
     have ht := w3jMul_encl hb h3 hd (w3jMulK_encl hb (by intro h; cases h) (w3jSqr_encl hb h3 hinvA)
       siMem_siQtr56W6)
-    cases hmt : w3jMatan sb.w (w3jMul sb.w d (w3jMulK (w3jSqr sb.w invA) siQtr56W6)) with | none =>
-      rw [hmt] at hR; cases hR | some mt =>
+    cases hmt : w3jMatan sb.w (w3jMul sb.w d (w3jMulK (w3jSqr sb.w invA) siQtr56W6)) with
+    | none =>
+      rw [hmt] at hR
+      cases hR
+    | some mt =>
       rw [hmt] at hR; injection hR with hR; subst hR; exact w3jMul_encl hb h3 (w3jMatan_encl hb h3
         ht hmt) hinvA
 
@@ -2265,12 +2489,18 @@ private theorem evalWtDihW3J_sound {b : CBox6} (hb : V2Sound.SBoxOk (mkSBox56 b)
       (w3jToSJet R) := by
   unfold evalWtDihW3J at hR; dsimp only at hR; set sb := mkSBox56 b
   have hf := w3jMul_encl hb h3 hya (w3jSub_encl hb (w3jAdd_encl hb hxb hxc) hxa)
-  cases hiF : w3jInvPos sb.w (w3jMul sb.w ya (w3jSub (w3jAdd xb xc) xa)) with | none => rw [hiF] at
-    hR; cases hR | some invF =>
+  cases hiF : w3jInvPos sb.w (w3jMul sb.w ya (w3jSub (w3jAdd xb xc) xa)) with
+  | none =>
+    rw [hiF] at hR
+    cases hR
+  | some invF =>
     rw [hiF] at hR; dsimp only at hR; have hinvF := w3jInvPos_encl hb h3 hf hiF
     have ht := w3jMul_encl hb h3 hd4x (w3jSqr_encl hb h3 hinvF)
-    cases hmt : w3jMatan sb.w (w3jMul sb.w d4x (w3jSqr sb.w invF)) with | none => rw [hmt] at hR;
-      cases hR | some mt =>
+    cases hmt : w3jMatan sb.w (w3jMul sb.w d4x (w3jSqr sb.w invF)) with
+    | none =>
+      rw [hmt] at hR
+      cases hR
+    | some mt =>
       rw [hmt] at hR; injection hR with hR; subst hR
       have h2invF : V2Sound.SActiveEncl sb b (fun z => (fya z * (fxb z + fxc z - fxa z))⁻¹ * 2)
         (w3jToSJet (w3jDbl invF)) := by
@@ -2374,8 +2604,9 @@ private theorem evalWtW3JBody_sound {m4 sub008 : Bool} {b : CBox6}
   have hw6 := w3jMul_encl hb h3 (w3jConstSub_encl hb siMem_si252_56 hy6) (evalWtDihW3J_sound hb h3
     hy6 hx6 hx4 hx5 hd4x hd6)
   have hwSum : V2Sound.SActiveEncl sb b
-      (fun z => let w5 := ((63 / 25 : ℝ) - z 1) * wtDihTerm3d (z 1) (z 1 * z 1) (z 2 * z 2) (z 0 * z
-        0) (wtDelta3d (z 0 * z 0) (z 1 * z 1) (z 2 * z 2))
+      (fun z =>
+        let w5 := ((63 / 25 : ℝ) - z 1) * wtDihTerm3d (z 1) (z 1 * z 1) (z 2 * z 2)
+          (z 0 * z 0) (wtDelta3d (z 0 * z 0) (z 1 * z 1) (z 2 * z 2))
         let w6 := ((63 / 25 : ℝ) - z 2) * wtDihTerm3d (z 2) (z 2 * z 2) (z 0 * z 0) (z 1 * z 1)
           (wtDelta3d (z 0 * z 0) (z 1 * z 1) (z 2 * z 2))
         if m4 then (w5 + w6) + ((63 / 25 : ℝ) - z 0) * wtDihTerm3d (z 0) (z 0 * z 0) (z 1 * z 1) (z
@@ -2424,11 +2655,13 @@ private theorem checkMatanTree3d_sound (evalFn : SBox56 → Option SJet56) (targ
         (cbox3dOf6 cur) targetFn r)
     (chk : List (Fin 6 × Fin 6) → CBox6 → MatanTree → Bool)
     (hk2t : ∀ sp cur, chk sp cur .k2t = if boxValidB cur.lo cur.hi then
-      (match evalFn (mkSBox56 (cbox3dOf6 cur)) with | some r => sSlackOk56 (mkSBox56 (cbox3dOf6
-        cur)) r | none => false) else false)
+      (match evalFn (mkSBox56 (cbox3dOf6 cur)) with
+       | some r => sSlackOk56 (mkSBox56 (cbox3dOf6 cur)) r
+       | none => false) else false)
     (hdual : ∀ sp cur lam, chk sp cur (.dualChol lam) = if boxValidB cur.lo cur.hi then
-      (match evalFn (mkSBox56 (cbox3dOf6 cur)) with | some r => sCheckDualChol56 (mkSBox56
-        (cbox3dOf6 cur)) r (lam3dOf6 lam) | none => false) else false)
+      (match evalFn (mkSBox56 (cbox3dOf6 cur)) with
+       | some r => sCheckDualChol56 (mkSBox56 (cbox3dOf6 cur)) r (lam3dOf6 lam)
+       | none => false) else false)
     (hbis : ∀ sp cur dim cut l r, chk sp cur (.bisect dim cut l r) =
       ((cur.lo dim).le cut && cut.le (cur.hi dim) && chk sp (boxSplitLeft cur dim cut) l && chk sp
         (boxSplitRight cur dim cut) r))
@@ -2449,29 +2682,35 @@ private theorem checkMatanTree3d_sound (evalFn : SBox56 → Option SJet56) (targ
         0)
   | .k2t, sp, cur, hchk, y, hy, _ => by
     rw [hk2t] at hchk; split at hchk
-    · rename_i hv; cases hr : evalFn (mkSBox56 (cbox3dOf6 cur)) with
+    · rename_i hv
+      cases hr : evalFn (mkSBox56 (cbox3dOf6 cur)) with
       | none => simp [hr] at hchk
-      | some r => simp only [hr] at hchk; exact V2Sound.sSlackOk56_pos (V2Sound.mkSBox56_ok
-        (cbox3dOf6_valid hv)) (heval hv hr) hchk _ (mem_cbox3dOf6 hy)
+      | some r =>
+        simp only [hr] at hchk
+        exact V2Sound.sSlackOk56_pos (V2Sound.mkSBox56_ok (cbox3dOf6_valid hv))
+          (heval hv hr) hchk _ (mem_cbox3dOf6 hy)
     · cases hchk
   | .dualChol lam, sp, cur, hchk, y, hy, _ => by
     rw [hdual] at hchk; split at hchk
-    · rename_i hv; cases hr : evalFn (mkSBox56 (cbox3dOf6 cur)) with
+    · rename_i hv
+      cases hr : evalFn (mkSBox56 (cbox3dOf6 cur)) with
       | none => simp [hr] at hchk
-      | some r => simp only [hr] at hchk; exact sCheckDualChol56_pos (cbox3dOf6_valid hv) (heval hv
-        hr) (lam3dOf6 lam) hchk _ (mem_cbox3dOf6 hy)
+      | some r =>
+        simp only [hr] at hchk
+        exact sCheckDualChol56_pos (cbox3dOf6_valid hv) (heval hv hr) (lam3dOf6 lam) hchk _
+          (mem_cbox3dOf6 hy)
     · cases hchk
   | .bisect dim cut l r, sp, cur, hchk, y, hy, hsp => by
     rw [hbis] at hchk; simp only [Bool.and_eq_true] at hchk
     rcases le_total (y dim) (qrToQ cut : ℝ) with hle | hge
     · refine checkMatanTree3d_sound evalFn targetFn heval chk hk2t hdual hbis hmono hsym l sp
-      (boxSplitLeft cur dim cut) hchk.1.2 y (fun i => ?_) hsp
+        (boxSplitLeft cur dim cut) hchk.1.2 y (fun i => ?_) hsp
       have hyi := hy i; dsimp only [tBox] at hyi ⊢
       by_cases h : i = dim
       · subst h; simp only [boxSplitLeft, ↓reduceIte]; exact ⟨hyi.1, hle⟩
       · simp only [boxSplitLeft, ite_eq_right h]; exact hyi
     · refine checkMatanTree3d_sound evalFn targetFn heval chk hk2t hdual hbis hmono hsym r sp
-      (boxSplitRight cur dim cut) hchk.2 y (fun i => ?_) hsp
+        (boxSplitRight cur dim cut) hchk.2 y (fun i => ?_) hsp
       have hyi := hy i; dsimp only [tBox] at hyi ⊢
       by_cases h : i = dim
       · subst h; simp only [boxSplitRight, ↓reduceIte]; exact ⟨hge, hyi.2⟩
@@ -2498,8 +2737,11 @@ private theorem checkMatanTree3d_sound (evalFn : SBox56 → Option SJet56) (targ
               (qrToQ (cur.lo dim) : ℝ))
             have hpos := checkMatanTree3d_sound evalFn targetFn heval chk hk2t hdual hbis hmono hsym
               child _ (boxPinFace cur dim toHi) hchk y'
-              (fun i => by by_cases h : i = dim; (subst h; cases toHi <;> simp [y', tBox,
-                boxPinFace]); (simp [y', tBox, boxPinFace, h]; exact hy i))
+              (fun i => by
+                by_cases h : i = dim
+                · subst h
+                  cases toHi <;> simp [y', tBox, boxPinFace]
+                · simpa [y', tBox, boxPinFace, h] using hy i)
               (fun p hp => by
                 obtain ⟨hp_in, hfilt⟩ := List.mem_filter.mp hp; have horig := hsp p hp_in
                 cases toHi with
@@ -2514,15 +2756,16 @@ private theorem checkMatanTree3d_sound (evalFn : SBox56 → Option SJet56) (targ
                   simp only [Bool.false_eq_true, ↓reduceIte, bne_iff_ne, ne_eq] at hfilt
                   by_cases h1 : p.1 = dim
                   · simp only [y', h1, Function.update_self, Function.update_of_ne hfilt,
-                    Bool.false_eq_true, ↓reduceIte]; rw [h1] at horig; exact le_trans (hy dim).1
-                    horig
-                  · simp only [y', Function.update_of_ne h1, Function.update_of_ne hfilt]; exact
-                    horig)
+                    Bool.false_eq_true, ↓reduceIte]
+                    rw [h1] at horig
+                    exact le_trans (hy dim).1 horig
+                  · simp only [y', Function.update_of_ne h1, Function.update_of_ne hfilt]
+                    exact horig)
             have hupd_eq : Function.update (vec6 (y 3) (y 4) (y 5) 0 0 0) d3
                 (if toHi then (qrToQ ((cbox3dOf6 cur).hi d3) : ℝ) else (qrToQ ((cbox3dOf6 cur).lo
                   d3) : ℝ)) = vec6 (y' 3) (y' 4) (y' 5) 0 0 0 := by
-              funext i; fin_cases dim <;> simp only [dim3dOf6, Option.some.injEq, reduceCtorEq] at
-                hd3
+              funext i
+              fin_cases dim <;> simp only [dim3dOf6, Option.some.injEq, reduceCtorEq] at hd3
               · subst hd3; fin_cases i <;> cases toHi <;> simp [y', cbox3dOf6, vec6]
               · subst hd3; fin_cases i <;> cases toHi <;> simp [y', cbox3dOf6, vec6]
               · subst hd3; fin_cases i <;> cases toHi <;> simp [y', cbox3dOf6, vec6]
@@ -2531,8 +2774,8 @@ private theorem checkMatanTree3d_sound (evalFn : SBox56 → Option SJet56) (targ
     rw [hsym] at hchk; simp only [Bool.and_eq_true] at hchk
     obtain ⟨⟨pa, pb⟩, hp_in, hp_eq⟩ := List.any_eq_true.mp hchk.1
     simp only [Bool.and_eq_true, beq_iff_eq] at hp_eq; rcases hp_eq with ⟨rfl, rfl⟩
-    have hba : (qrToQ (cur.hi pb) : ℝ) < (qrToQ (cur.lo pa) : ℝ) := by exact_mod_cast (qrVal_lt _
-      _).mp hchk.2
+    have hba : (qrToQ (cur.hi pb) : ℝ) < (qrToQ (cur.lo pa) : ℝ) := by
+      exact_mod_cast (qrVal_lt _ _).mp hchk.2
     have hxa : (qrToQ (cur.lo pa) : ℝ) ≤ y pa := (hy pa).1
     have hxb : y pb ≤ (qrToQ (cur.hi pb) : ℝ) := (hy pb).2
     linarith [hsp (pa, pb) hp_in, hxa, hxb, hba]
@@ -2552,11 +2795,11 @@ theorem checkWtTreeFlat56_sound (m4 sub008 : Bool) :
       cases hv : boxValidB cur.lo cur.hi
       · simp only [Bool.false_eq_true, ↓reduceIte]
       · simp only [↓reduceIte]
-        cases dim3dOf6 dim with | none => simp only [Bool.false_eq_true, ↓reduceIte] | some d3 =>
-        cases evalWtFlat56 m4 sub008 (mkSBox56 (cbox3dOf6 cur)) with | none => simp only
-          [Bool.false_eq_true, ↓reduceIte] | some r =>
-        cases sCheckMonoDir56 (mkSBox56 (cbox3dOf6 cur)) r d3 toHi <;> simp only [↓reduceIte,
-          Bool.false_eq_true])
+        cases dim3dOf6 dim with | none => rfl | some d3 =>
+        cases evalWtFlat56 m4 sub008 (mkSBox56 (cbox3dOf6 cur)) with
+        | none => simp only [Bool.false_eq_true]
+        | some r =>
+          cases sCheckMonoDir56 (mkSBox56 (cbox3dOf6 cur)) r d3 toHi <;> rfl)
     (fun _ _ _ _ => rfl)
 
 /-! ## 5. Direct 3D Evaluator `evalWt2AFlat56` & `checkWt2ATreeFlat56` Soundness (Cell3) -/
@@ -2604,8 +2847,9 @@ private theorem evalWt2AW3JBody_sound {m4 m5 sub016 : Bool} {b : CBox6} (hb : V2
         rd →
       (flag = true → V2Sound.SActiveEncl (mkSBox56 b) b (fun z => wtDihTerm3d (fya z) (fxa z) (fxb
         z) (fxc z) (wtDelta3d (z 0 * z 0) (z 1 * z 1) (z 2 * z 2))) (w3jToSJet rd)) :=
-    fun _ _ _ _ _ _ _ _ _ _ hya hxa hxb hxc hok hf => by subst hf; exact evalWtDihW3J_sound hb h3
-      hya hxa hxb hxc hd4x hok
+    fun _ _ _ _ _ _ _ _ _ _ hya hxa hxb hxc hok hf => by
+      cases hf
+      exact evalWtDihW3J_sound hb h3 hya hxa hxb hxc hd4x hok
   unfold evalWt2AW3JBody at hr
   obtain ⟨s1, hs1, hr⟩ := hopt_some _ _ hr; obtain ⟨s2, hs2, hr⟩ := hopt_some _ _ hr; obtain ⟨s3,
     hs3, hr⟩ := hopt_some _ _ hr

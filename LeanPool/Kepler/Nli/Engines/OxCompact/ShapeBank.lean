@@ -222,6 +222,74 @@ private theorem dihYPerm_eq (k : Nat) (hk : k < 6) (x : Fin 6 → ℝ) :
   | 0 | 1 | 2 | 3 | 4 | 5 => rfl
   | n + 6 => omega
 
+private theorem fold_shiftedDihTail (acc coreOut : List ((Fin 6 → ℝ) → ℝ))
+    (hinv : PreludeInv acc) (n12 : (Fin 6 → ℝ) → ℝ) (hcoreLen : coreOut.length = 13)
+    (hlookup : OxI.idxGetG (coreOut ++ acc) (acc.length + 12) = some n12) :
+    let base := acc.length
+    ∃ (result : (Fin 6 → ℝ) → ℝ) (tail : List ((Fin 6 → ℝ) → ℝ)),
+      FoldI evalOxFun6I
+        [mk2 2 (base + 12) 13, mk2 3 13 (base + 12), mk2 5 (base + 14) 0,
+          mk2 4 (base + 13) (base + 15), mk2 11 (base + 16) 0, mk2 2 44 (base + 17)]
+        (coreOut ++ acc) = some (result :: tail ++ (coreOut ++ acc)) ∧
+      tail.length = 5 ∧
+      ∀ x, result x = Real.pi / 4 + Real.arctan ((n12 x + 1) * (1 - n12 x)⁻¹) := by
+  intro base
+  have hbase : 50 ≤ base := hinv.hlen
+  have get_old (m : List ((Fin 6 → ℝ) → ℝ)) (idx : ℕ) (hi : idx < 50) :
+      OxI.idxGetG (m ++ acc) idx = OxI.idxGetG acc idx :=
+    idxGetI_append m acc idx (by omega)
+  have get_m (g : (Fin 6 → ℝ) → ℝ) (m : List ((Fin 6 → ℝ) → ℝ)) (j : ℕ)
+      (hj : m.length = j) : OxI.idxGetG (g :: (m ++ acc)) (base + j) = some g := by
+    have heq : base + j = (m ++ acc).length := by simp [base, hj]; omega
+    rw [heq]
+    exact idxGetI_cons_top g _
+  set n13 : (Fin 6 → ℝ) → ℝ := fun x => n12 x + 1
+  set n14 : (Fin 6 → ℝ) → ℝ := fun x => 1 - n12 x
+  set n15 : (Fin 6 → ℝ) → ℝ := fun x => (n14 x)⁻¹
+  set n16 : (Fin 6 → ℝ) → ℝ := fun x => n13 x * n15 x
+  set n17 : (Fin 6 → ℝ) → ℝ := fun x => Real.arctan (n16 x)
+  set n18 : (Fin 6 → ℝ) → ℝ := fun x => Real.pi / 4 + n17 x
+  have s13 : evalOxFun6I (coreOut ++ acc) (mk2 2 (base + 12) 13) = some n13 := by
+    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]
+    rw [hlookup, get_old coreOut 13 (by omega), hinv.hc1]
+    rfl
+  have s14 : evalOxFun6I ((n13 :: coreOut) ++ acc) (mk2 3 13 (base + 12)) = some n14 := by
+    have hb : OxI.idxGetG ((n13 :: coreOut) ++ acc) (base + 12) = some n12 := by
+      rw [List.cons_append, idxGetI_cons_old _ _ _ (by simp [hcoreLen, base]; omega)]
+      exact hlookup
+    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]; rw [get_old (n13 :: coreOut) 13 (by
+      omega), hinv.hc1, hb]; rfl
+  have s15 : evalOxFun6I ((n14 :: n13 :: coreOut) ++ acc) (mk2 5 (base + 14) 0) = some n15 := by
+    have ha : OxI.idxGetG ((n14 :: n13 :: coreOut) ++ acc) (base + 14) = some n14 :=
+      get_m n14 (n13 :: coreOut) _ (by simp [hcoreLen])
+    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]; rw [ha]; rfl
+  have s16 : evalOxFun6I ((n15 :: n14 :: n13 :: coreOut) ++ acc) (mk2 4 (base + 13) (base + 15)) =
+    some n16 := by
+    have ha : OxI.idxGetG ((n15 :: n14 :: n13 :: coreOut) ++ acc) (base + 13) = some n13 := by
+      rw [show (n15 :: n14 :: n13 :: coreOut) ++ acc = [n15, n14] ++ (n13 :: (coreOut ++ acc))
+        from rfl,
+          idxGetI_append [n15, n14] _ _ (by simp [hcoreLen, base]; omega)]
+      exact get_m n13 coreOut _ (by simp [hcoreLen])
+    have hb : OxI.idxGetG ((n15 :: n14 :: n13 :: coreOut) ++ acc) (base + 15) = some n15 :=
+      get_m n15 (n14 :: n13 :: coreOut) _ (by simp [hcoreLen])
+    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]; rw [ha, hb]; rfl
+  have s17 : evalOxFun6I ((n16 :: n15 :: n14 :: n13 :: coreOut) ++ acc) (mk2 11 (base + 16) 0) =
+    some n17 := by
+    have ha : OxI.idxGetG ((n16 :: n15 :: n14 :: n13 :: coreOut) ++ acc) (base + 16) = some n16 :=
+      get_m n16 (n15 :: n14 :: n13 :: coreOut) _ (by simp [hcoreLen])
+    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]; rw [ha]; rfl
+  have s18 : evalOxFun6I ((n17 :: n16 :: n15 :: n14 :: n13 :: coreOut) ++ acc) (mk2 2 44 (base +
+    17)) = some n18 := by
+    have hb : OxI.idxGetG ((n17 :: n16 :: n15 :: n14 :: n13 :: coreOut) ++ acc) (base + 17) = some
+      n17 :=
+      get_m n17 (n16 :: n15 :: n14 :: n13 :: coreOut) _ (by simp [hcoreLen])
+    dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]; rw [get_old _ 44 (by omega), hinv.hPi4,
+      hb]; rfl
+  refine ⟨n18, [n17, n16, n15, n14, n13],
+    fold_cons_eq s13 (fold_cons_eq s14 (fold_cons_eq s15 (fold_cons_eq s16 (fold_cons_eq s17
+      (fold_cons_eq s18 rfl))))),
+    rfl, fun _ => rfl⟩
+
 /-- **One compositional lemma for all 6 dihedrals and both `plain`/`shift_lo` modes.** -/
 theorem fold_dihNodes {cfg : OxDebtCfg} {root : CBox6} (hroot : OxRootCond cfg root)
     (k : Nat) (hk : k < 6) (shifted : Bool) (acc : List ((Fin 6 → ℝ) → ℝ))
@@ -409,65 +477,27 @@ theorem fold_dihNodes {cfg : OxDebtCfg} {root : CBox6} (hroot : OxRootCond cfg r
     refine ⟨n14, n13 :: coreOut, fold_cons_eq s13 (fold_cons_eq s14 rfl), rfl, fun x hx => hplain_eq
       x hx⟩
   · simp only [Bool.not_true, Bool.false_eq_true, ↓reduceIte, fold_append, hcore, Option.bind_some]
-    set n13 : (Fin 6 → ℝ) → ℝ := fun x => n12 x + 1
-    set n14 : (Fin 6 → ℝ) → ℝ := fun x => 1 - n12 x
-    set n15 : (Fin 6 → ℝ) → ℝ := fun x => (n14 x)⁻¹
-    set n16 : (Fin 6 → ℝ) → ℝ := fun x => n13 x * n15 x
-    set n17 : (Fin 6 → ℝ) → ℝ := fun x => Real.arctan (n16 x)
-    set n18 : (Fin 6 → ℝ) → ℝ := fun x => Real.pi / 4 + n17 x
-    have s13 : evalOxFun6I (coreOut ++ acc) (mk2 2 (base + 12) 13) = some n13 := by
-      have ha : OxI.idxGetG (coreOut ++ acc) (base + 12) = some n12 :=
-        get_m n12 [n11, n10, n9, n8, n7, n6, n5, n4, n3, n2, n1, n0]
-      dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]; rw [ha, get_old coreOut 13 (by omega),
-        hinv.hc1]; rfl
-    have s14 : evalOxFun6I ((n13 :: coreOut) ++ acc) (mk2 3 13 (base + 12)) = some n14 := by
-      have hb : OxI.idxGetG ((n13 :: coreOut) ++ acc) (base + 12) = some n12 := by
-        rw [List.cons_append, idxGetI_cons_old _ _ _ (by simp [coreOut, base])]
-        exact get_m n12 [n11, n10, n9, n8, n7, n6, n5, n4, n3, n2, n1, n0]
-      dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]; rw [get_old (n13 :: coreOut) 13 (by
-        omega), hinv.hc1, hb]; rfl
-    have s15 : evalOxFun6I ((n14 :: n13 :: coreOut) ++ acc) (mk2 5 (base + 14) 0) = some n15 := by
-      have ha : OxI.idxGetG ((n14 :: n13 :: coreOut) ++ acc) (base + 14) = some n14 :=
-        get_m n14 (n13 :: coreOut)
-      dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]; rw [ha]; rfl
-    have s16 : evalOxFun6I ((n15 :: n14 :: n13 :: coreOut) ++ acc) (mk2 4 (base + 13) (base + 15)) =
-      some n16 := by
-      have ha : OxI.idxGetG ((n15 :: n14 :: n13 :: coreOut) ++ acc) (base + 13) = some n13 := by
-        rw [show (n15 :: n14 :: n13 :: coreOut) ++ acc = [n15, n14] ++ (n13 :: (coreOut ++ acc))
-          from rfl,
-            idxGetI_append [n15, n14] _ _ (by simp [coreOut, base])]
-        exact get_m n13 coreOut
-      have hb : OxI.idxGetG ((n15 :: n14 :: n13 :: coreOut) ++ acc) (base + 15) = some n15 :=
-        get_m n15 (n14 :: n13 :: coreOut)
-      dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]; rw [ha, hb]; rfl
-    have s17 : evalOxFun6I ((n16 :: n15 :: n14 :: n13 :: coreOut) ++ acc) (mk2 11 (base + 16) 0) =
-      some n17 := by
-      have ha : OxI.idxGetG ((n16 :: n15 :: n14 :: n13 :: coreOut) ++ acc) (base + 16) = some n16 :=
-        get_m n16 (n15 :: n14 :: n13 :: coreOut)
-      dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]; rw [ha]; rfl
-    have s18 : evalOxFun6I ((n17 :: n16 :: n15 :: n14 :: n13 :: coreOut) ++ acc) (mk2 2 44 (base +
-      17)) = some n18 := by
-      have hb : OxI.idxGetG ((n17 :: n16 :: n15 :: n14 :: n13 :: coreOut) ++ acc) (base + 17) = some
-        n17 :=
-        get_m n17 (n16 :: n15 :: n14 :: n13 :: coreOut)
-      dsimp only [evalOxFun6I, evalNodeFunI, oxLit7R, mk2]; rw [get_old _ 44 (by omega), hinv.hPi4,
-        hb]; rfl
-    refine ⟨n18, n17 :: n16 :: n15 :: n14 :: n13 :: coreOut,
-      fold_cons_eq s13 (fold_cons_eq s14 (fold_cons_eq s15 (fold_cons_eq s16 (fold_cons_eq s17
-        (fold_cons_eq s18 rfl))))),
-      rfl, ?_⟩
-    intro x hx
-    have hlt1 := hroot.shift_ok x hx k hk
-    rw [hperm] at hlt1; dsimp only at hlt1
-    simp only [dite_eq_left h1, dite_eq_left h2, dite_eq_left h3, dite_eq_left h4, dite_eq_left h5,
-      dite_eq_left h6] at hlt1
-    have ht_eq : n12 x = (-(deltaX4 (X1 x) (X2 x) (X3 x) (X4 x) (X5 x) (X6 x))) *
-        (2 * x ⟨i1, h1⟩ * Real.sqrt (deltaXY x))⁻¹ := by
-      simp only [n12, n9, n11, n10, hn8_eq x, zero_sub]
-      congr 1; congr 1; ring
-    have ht1 : n12 x < 1 := by rw [ht_eq]; exact hlt1
-    rw [← hplain_eq x hx]
-    exact arctan_shift_lo ht1
+    have hlookup : OxI.idxGetG (coreOut ++ acc) (base + 12) = some n12 :=
+      get_m n12 [n11, n10, n9, n8, n7, n6, n5, n4, n3, n2, n1, n0]
+    obtain ⟨result, tail, hfold, hlength, hvalue⟩ :=
+      fold_shiftedDihTail acc coreOut hinv n12 rfl hlookup
+    refine ⟨result, tail ++ coreOut, ?_, ?_, ?_⟩
+    · simpa only [List.cons_append, List.append_assoc] using hfold
+    · change (result :: tail ++ coreOut).length = 19
+      simp [hlength, coreOut]
+    · intro x hx
+      have hlt1 := hroot.shift_ok x hx k hk
+      rw [hperm] at hlt1; dsimp only at hlt1
+      simp only [dite_eq_left h1, dite_eq_left h2, dite_eq_left h3, dite_eq_left h4,
+        dite_eq_left h5, dite_eq_left h6] at hlt1
+      have ht_eq : n12 x =
+          (-(deltaX4 (X1 x) (X2 x) (X3 x) (X4 x) (X5 x) (X6 x))) *
+            (2 * x ⟨i1, h1⟩ * Real.sqrt (deltaXY x))⁻¹ := by
+        simp only [n12, n9, n11, n10, hn8_eq x, zero_sub]
+        congr 1; congr 1; ring
+      have ht1 : n12 x < 1 := by rw [ht_eq]; exact hlt1
+      rw [hvalue x, ← hplain_eq x hx]
+      exact arctan_shift_lo ht1
 
 /-! ## 5. Tail blocks (`dihAccBlock`, `bumpNodes`) & full `mkOxNodes_eval` -/
 
@@ -716,89 +746,22 @@ private theorem fold_bumpNodes (accF : (Fin 6 → ℝ) → ℝ) (acc : List ((Fi
     rfl, fun x => ?_⟩
   simp only [b11, b10, b8, b7, b6, b5, b4, b3, b2, ← bump_diff_eq]
 
-/-- **THE SHARED OX SHAPE BANK THEOREM**: for ANY debt `cfg`, ANY 6-bit dihedral signature `sig`,
-and ANY `sqrt(Delta)` bracket `(s0,s1,s2,s3)`, the real-function fold of `mkOxNodes` equals
-`oxGenFCfg cfg` pointwise on `root`. Replaces ALL 30 `ShapeG*` + 30 `BridgeG*` per debt! -/
-theorem mkOxNodes_eval {cfg : OxDebtCfg} {root : CBox6} (hroot : OxRootCond cfg root)
-    (sig : Nat) (s0 s1 s2 s3 : OxI.QR) :
-    ∃ (ff : (Fin 6 → ℝ) → ℝ) (fs : List ((Fin 6 → ℝ) → ℝ)),
-      FoldI evalOxFun6I (mkOxNodes cfg sig s0 s1 s2 s3) [] = some (ff :: fs) ∧
-      (∀ x, root.mem x → ff x = oxGenFCfg cfg x) := by
-  obtain ⟨acc0, hfold0, hlen0, hinv0⟩ := fold_prelude s0 s1 s2 s3
-  obtain ⟨fd0, m0, hf0, hl0, heq0⟩ := fold_dihNodes hroot 0 (by omega) (sigBit sig 0) acc0 hinv0
-  set acc1 := (fd0 :: m0) ++ acc0
-  have hinv1 : PreludeInv acc1 := hinv0.append (fd0 :: m0)
-  obtain ⟨fd1, m1, hf1, hl1, heq1⟩ := fold_dihNodes hroot 1 (by omega) (sigBit sig 1) acc1 hinv1
-  set acc2 := (fd1 :: m1) ++ acc1
-  have hinv2 : PreludeInv acc2 := hinv1.append (fd1 :: m1)
-  obtain ⟨fd2, m2, hf2, hl2, heq2⟩ := fold_dihNodes hroot 2 (by omega) (sigBit sig 2) acc2 hinv2
-  set acc3 := (fd2 :: m2) ++ acc2
-  have hinv3 : PreludeInv acc3 := hinv2.append (fd2 :: m2)
-  obtain ⟨fd3, m3, hf3, hl3, heq3⟩ := fold_dihNodes hroot 3 (by omega) (sigBit sig 3) acc3 hinv3
-  set acc4 := (fd3 :: m3) ++ acc3
-  have hinv4 : PreludeInv acc4 := hinv3.append (fd3 :: m3)
-  obtain ⟨fd4, m4, hf4, hl4, heq4⟩ := fold_dihNodes hroot 4 (by omega) (sigBit sig 4) acc4 hinv4
-  set acc5 := (fd4 :: m4) ++ acc4
-  have hinv5 : PreludeInv acc5 := hinv4.append (fd4 :: m4)
-  obtain ⟨fd5, m5, hf5, hl5, heq5⟩ := fold_dihNodes hroot 5 (by omega) (sigBit sig 5) acc5 hinv5
-  set acc6 := (fd5 :: m5) ++ acc5
-  have hinv6 : PreludeInv acc6 := hinv5.append (fd5 :: m5)
-  -- Index arithmetic matching `mkOxNodes`
-  have lb0 : acc0.length = 50 := hlen0
-  have lb1 : acc1.length = 50 + (dihNodes 0 (sigBit sig 0) 50).length := by
-    rw [lb0] at hl0; simp only [acc1, List.length_append, lb0, hl0]; omega
-  have lb2 : acc2.length = acc1.length + (dihNodes 1 (sigBit sig 1) acc1.length).length := by
-    simp only [acc2, List.length_append, hl1]; omega
-  have lb3 : acc3.length = acc2.length + (dihNodes 2 (sigBit sig 2) acc2.length).length := by
-    simp only [acc3, List.length_append, hl2]; omega
-  have lb4 : acc4.length = acc3.length + (dihNodes 3 (sigBit sig 3) acc3.length).length := by
-    simp only [acc4, List.length_append, hl3]; omega
-  have lb5 : acc5.length = acc4.length + (dihNodes 4 (sigBit sig 4) acc4.length).length := by
-    simp only [acc5, List.length_append, hl4]; omega
-  have lb6 : acc6.length = acc5.length + (dihNodes 5 (sigBit sig 5) acc5.length).length := by
-    simp only [acc6, List.length_append, hl5]; omega
-  have get_d0 : OxI.idxGetG acc6 (acc1.length - 1) = some fd0 := by
-    have h1 : OxI.idxGetG acc1 (acc1.length - 1) = some fd0 := by
-      have : acc1.length - 1 = (m0 ++ acc0).length := by simp [acc1]
-      rw [this]; exact idxGetI_cons_top fd0 (m0 ++ acc0)
-    have hlt : acc1.length - 1 < acc1.length := by have := hinv1.hlen; omega
-    have := idxGetI_append (fd5 :: m5 ++ (fd4 :: m4 ++ (fd3 :: m3 ++ (fd2 :: m2 ++ (fd1 :: m1)))))
-      acc1 _ hlt
-    simpa [acc6, acc5, acc4, acc3, acc2, List.append_assoc, h1] using this
-  have get_d1 : OxI.idxGetG acc6 (acc2.length - 1) = some fd1 := by
-    have h1 : OxI.idxGetG acc2 (acc2.length - 1) = some fd1 := by
-      have : acc2.length - 1 = (m1 ++ acc1).length := by simp [acc2]
-      rw [this]; exact idxGetI_cons_top fd1 (m1 ++ acc1)
-    have hlt : acc2.length - 1 < acc2.length := by have := hinv2.hlen; omega
-    have := idxGetI_append (fd5 :: m5 ++ (fd4 :: m4 ++ (fd3 :: m3 ++ (fd2 :: m2)))) acc2 _ hlt
-    simpa [acc6, acc5, acc4, acc3, List.append_assoc, h1] using this
-  have get_d2 : OxI.idxGetG acc6 (acc3.length - 1) = some fd2 := by
-    have h1 : OxI.idxGetG acc3 (acc3.length - 1) = some fd2 := by
-      have : acc3.length - 1 = (m2 ++ acc2).length := by simp [acc3]
-      rw [this]; exact idxGetI_cons_top fd2 (m2 ++ acc2)
-    have hlt : acc3.length - 1 < acc3.length := by have := hinv3.hlen; omega
-    have := idxGetI_append (fd5 :: m5 ++ (fd4 :: m4 ++ (fd3 :: m3))) acc3 _ hlt
-    simpa [acc6, acc5, acc4, List.append_assoc, h1] using this
-  have get_d3 : OxI.idxGetG acc6 (acc4.length - 1) = some fd3 := by
-    have h1 : OxI.idxGetG acc4 (acc4.length - 1) = some fd3 := by
-      have : acc4.length - 1 = (m3 ++ acc3).length := by simp [acc4]
-      rw [this]; exact idxGetI_cons_top fd3 (m3 ++ acc3)
-    have hlt : acc4.length - 1 < acc4.length := by have := hinv4.hlen; omega
-    have := idxGetI_append (fd5 :: m5 ++ (fd4 :: m4)) acc4 _ hlt
-    simpa [acc6, acc5, List.append_assoc, h1] using this
-  have get_d4 : OxI.idxGetG acc6 (acc5.length - 1) = some fd4 := by
-    have h1 : OxI.idxGetG acc5 (acc5.length - 1) = some fd4 := by
-      have : acc5.length - 1 = (m4 ++ acc4).length := by simp [acc5]
-      rw [this]; exact idxGetI_cons_top fd4 (m4 ++ acc4)
-    have hlt : acc5.length - 1 < acc5.length := by have := hinv5.hlen; omega
-    have := idxGetI_append (fd5 :: m5) acc5 _ hlt
-    simpa [acc6, List.append_assoc, h1] using this
-  have get_d5 : OxI.idxGetG acc6 (acc6.length - 1) = some fd5 := by
-    have : acc6.length - 1 = (m5 ++ acc5).length := by simp [acc6]
-    rw [this]; exact idxGetI_cons_top fd5 (m5 ++ acc5)
-  -- Evaluate `tHead` (7 nodes) on `acc6`
-  set base := acc6.length
-  set gR : ℝ := if cfg.gHalf then (1 / 2 : ℝ) else 1
+private theorem fold_oxHead (cfg : OxDebtCfg) (acc6 : List ((Fin 6 → ℝ) → ℝ))
+    (hinv6 : PreludeInv acc6) :
+    let base := acc6.length
+    let gR : ℝ := if cfg.gHalf then 1 / 2 else 1
+    ∃ (th4 : (Fin 6 → ℝ) → ℝ) (accH : List ((Fin 6 → ℝ) → ℝ)),
+      FoldI evalOxFun6I [mkc (if cfg.gHalf then ⟨1, 23⟩ else ⟨1, 11⟩), mk2 4 38 base,
+          mkc (if cfg.gHalf then ⟨1, 1⟩ else ⟨1, 0⟩), mk2 4 45 (base + 2),
+          mk2 2 (base + 1) (base + 3), mkc (if cfg.gHalf then ⟨-1, 1⟩ else ⟨-1, 0⟩),
+          mkc cfg.cB] acc6 = some accH ∧
+      accH.length = base + 7 ∧ PreludeInv accH ∧
+      OxI.idxGetG accH (base + 5) = some (fun _ => -gR) ∧
+      OxI.idxGetG accH (base + 6) = some (fun _ => (qrVal cfg.cB : ℝ)) ∧
+      OxI.idxGetG accH (base + 4) = some th4 ∧
+      (∀ x, th4 x = Real.sqrt (deltaXY x) * (gR / 12) + (8 * mm1) * gR) ∧
+      ∀ j < base, OxI.idxGetG accH j = OxI.idxGetG acc6 j := by
+  intro base gR
   have hVolQ : (qrVal (if cfg.gHalf then (⟨1, 23⟩ : OxI.QR) else ⟨1, 11⟩) : ℝ) = gR / 12 := by
     cases hgh : cfg.gHalf <;> simp [hgh, gR, qrVal] <;> norm_num
   have hGQ : (qrVal (if cfg.gHalf then (⟨1, 1⟩ : OxI.QR) else ⟨1, 0⟩) : ℝ) = gR := by
@@ -869,128 +832,14 @@ theorem mkOxNodes_eval {cfg : OxDebtCfg} {root : CBox6} (hroot : OxRootCond cfg 
         idxGetI_append [th6, th5] _ _ (by simp [base])]
     have : base + 4 = ([th3, th2, th1, th0] ++ acc6).length := by simp [base]
     rw [this]; exact idxGetI_cons_top th4 _
-  -- Helper to lift `OxI.idxGetG acc6 j` to any extension `m ++ accH`
-  have lift6 : ∀ (m : List ((Fin 6 → ℝ) → ℝ)) (j : Nat), j < base →
-      OxI.idxGetG (m ++ accH) j = OxI.idxGetG acc6 j := fun m j hj => by
-    rw [show m ++ accH = (m ++ tHeadOut) ++ acc6 from by simp [accH, List.append_assoc]]
-    exact idxGetI_append _ acc6 j hj
-  have liftH : ∀ (m : List ((Fin 6 → ℝ) → ℝ)) (j : Nat), j < accH.length →
-      OxI.idxGetG (m ++ accH) j = OxI.idxGetG accH j := fun m j hj => idxGetI_append m accH j hj
-  have h1lt : acc1.length - 1 < base := by have := hinv1.hlen; omega
-  have h2lt : acc2.length - 1 < base := by have := hinv2.hlen; omega
-  have h3lt : acc3.length - 1 < base := by have := hinv3.hlen; omega
-  have h4lt : acc4.length - 1 < base := by have := hinv4.hlen; omega
-  have h5lt : acc5.length - 1 < base := by have := hinv5.hlen; omega
-  have h6lt : acc6.length - 1 < base := by have := hinv6.hlen; omega
-  -- Apply `fold_dihAccBlock` 6 times!
-  obtain ⟨fa0, ma0, hfa0, hla0, heqa0⟩ :=
-    fold_dihAccBlock (cfg.lmMask 0) true 0 (by omega) (base + 5) (base + 6) (base + 4) (acc1.length
-      - 1)
-      (-gR) (qrVal cfg.cB : ℝ) th4 fd0 accH hinvH get_negG get_B get_acc0
-      (by simpa [accH] using lift6 [] _ h1lt |>.trans get_d0)
-      (by omega) (by omega) (by omega) (by omega)
-  set accA0 := (fa0 :: ma0) ++ accH
-  have hinvA0 : PreludeInv accA0 := hinvH.append (fa0 :: ma0)
-  have get_topA0 : OxI.idxGetG accA0 (accA0.length - 1) = some fa0 := by
-    have : accA0.length - 1 = (ma0 ++ accH).length := by simp [accA0]
-    rw [this]; exact idxGetI_cons_top fa0 _
-  obtain ⟨fa1, ma1, hfa1, hla1, heqa1⟩ :=
-    fold_dihAccBlock (cfg.lmMask 1) false 1 (by omega) (base + 5) (base + 6) (accA0.length - 1)
-      (acc2.length - 1)
-      (-gR) (qrVal cfg.cB : ℝ) fa0 fd1 accA0 hinvA0
-      (by rw [liftH _ _ (by omega)]; exact get_negG)
-      (by rw [liftH _ _ (by omega)]; exact get_B) get_topA0
-      (by rw [lift6 _ _ h2lt]; exact get_d1)
-      (by simp [accA0]; omega) (by simp [accA0]; omega) (by have := hinvA0.hlen; omega) (by simp
-        [accA0]; omega)
-  set accA1 := (fa1 :: ma1) ++ accA0
-  have hinvA1 : PreludeInv accA1 := hinvA0.append (fa1 :: ma1)
-  have get_topA1 : OxI.idxGetG accA1 (accA1.length - 1) = some fa1 := by
-    have : accA1.length - 1 = (ma1 ++ accA0).length := by simp [accA1]
-    rw [this]; exact idxGetI_cons_top fa1 _
-  obtain ⟨fa2, ma2, hfa2, hla2, heqa2⟩ :=
-    fold_dihAccBlock (cfg.lmMask 2) false 2 (by omega) (base + 5) (base + 6) (accA1.length - 1)
-      (acc3.length - 1)
-      (-gR) (qrVal cfg.cB : ℝ) fa1 fd2 accA1 hinvA1
-      (by rw [show accA1 = ((fa1 :: ma1) ++ (fa0 :: ma0)) ++ accH from by simp [accA1, accA0,
-          List.append_assoc],
-              liftH _ _ (by omega)]; exact get_negG)
-      (by rw [show accA1 = ((fa1 :: ma1) ++ (fa0 :: ma0)) ++ accH from by simp [accA1, accA0,
-          List.append_assoc],
-              liftH _ _ (by omega)]; exact get_B) get_topA1
-      (by rw [show accA1 = ((fa1 :: ma1) ++ (fa0 :: ma0)) ++ accH from by simp [accA1, accA0,
-          List.append_assoc],
-              lift6 _ _ h3lt]; exact get_d2)
-      (by simp [accA1, accA0]; omega) (by simp [accA1, accA0]; omega) (by have := hinvA1.hlen;
-        omega) (by simp [accA1, accA0]; omega)
-  set accA2 := (fa2 :: ma2) ++ accA1
-  have hinvA2 : PreludeInv accA2 := hinvA1.append (fa2 :: ma2)
-  have get_topA2 : OxI.idxGetG accA2 (accA2.length - 1) = some fa2 := by
-    have : accA2.length - 1 = (ma2 ++ accA1).length := by simp [accA2]
-    rw [this]; exact idxGetI_cons_top fa2 _
-  obtain ⟨fa3, ma3, hfa3, hla3, heqa3⟩ :=
-    fold_dihAccBlock (cfg.lmMask 3) false 3 (by omega) (base + 5) (base + 6) (accA2.length - 1)
-      (acc4.length - 1)
-      (-gR) (qrVal cfg.cB : ℝ) fa2 fd3 accA2 hinvA2
-      (by rw [show accA2 = ((fa2 :: ma2) ++ (fa1 :: ma1) ++ (fa0 :: ma0)) ++ accH from by simp
-          [accA2, accA1, accA0, List.append_assoc],
-              liftH _ _ (by omega)]; exact get_negG)
-      (by rw [show accA2 = ((fa2 :: ma2) ++ (fa1 :: ma1) ++ (fa0 :: ma0)) ++ accH from by simp
-          [accA2, accA1, accA0, List.append_assoc],
-              liftH _ _ (by omega)]; exact get_B) get_topA2
-      (by rw [show accA2 = ((fa2 :: ma2) ++ (fa1 :: ma1) ++ (fa0 :: ma0)) ++ accH from by simp
-          [accA2, accA1, accA0, List.append_assoc],
-              lift6 _ _ h4lt]; exact get_d3)
-      (by simp [accA2, accA1, accA0]; omega) (by simp [accA2, accA1, accA0]; omega) (by have :=
-        hinvA2.hlen; omega) (by simp [accA2, accA1, accA0]; omega)
-  set accA3 := (fa3 :: ma3) ++ accA2
-  have hinvA3 : PreludeInv accA3 := hinvA2.append (fa3 :: ma3)
-  have get_topA3 : OxI.idxGetG accA3 (accA3.length - 1) = some fa3 := by
-    have : accA3.length - 1 = (ma3 ++ accA2).length := by simp [accA3]
-    rw [this]; exact idxGetI_cons_top fa3 _
-  obtain ⟨fa4, ma4, hfa4, hla4, heqa4⟩ :=
-    fold_dihAccBlock (cfg.lmMask 4) false 4 (by omega) (base + 5) (base + 6) (accA3.length - 1)
-      (acc5.length - 1)
-      (-gR) (qrVal cfg.cB : ℝ) fa3 fd4 accA3 hinvA3
-      (by rw [show accA3 = ((fa3 :: ma3) ++ (fa2 :: ma2) ++ (fa1 :: ma1) ++ (fa0 :: ma0)) ++ accH
-          from by simp [accA3, accA2, accA1, accA0, List.append_assoc],
-              liftH _ _ (by omega)]; exact get_negG)
-      (by rw [show accA3 = ((fa3 :: ma3) ++ (fa2 :: ma2) ++ (fa1 :: ma1) ++ (fa0 :: ma0)) ++ accH
-          from by simp [accA3, accA2, accA1, accA0, List.append_assoc],
-              liftH _ _ (by omega)]; exact get_B) get_topA3
-      (by rw [show accA3 = ((fa3 :: ma3) ++ (fa2 :: ma2) ++ (fa1 :: ma1) ++ (fa0 :: ma0)) ++ accH
-          from by simp [accA3, accA2, accA1, accA0, List.append_assoc],
-              lift6 _ _ h5lt]; exact get_d4)
-      (by simp [accA3, accA2, accA1, accA0]; omega) (by simp [accA3, accA2, accA1, accA0]; omega)
-        (by have := hinvA3.hlen; omega) (by simp [accA3, accA2, accA1, accA0]; omega)
-  set accA4 := (fa4 :: ma4) ++ accA3
-  have hinvA4 : PreludeInv accA4 := hinvA3.append (fa4 :: ma4)
-  have get_topA4 : OxI.idxGetG accA4 (accA4.length - 1) = some fa4 := by
-    have : accA4.length - 1 = (ma4 ++ accA3).length := by simp [accA4]
-    rw [this]; exact idxGetI_cons_top fa4 _
-  obtain ⟨fa5, ma5, hfa5, hla5, heqa5⟩ :=
-    fold_dihAccBlock (cfg.lmMask 5) false 5 (by omega) (base + 5) (base + 6) (accA4.length - 1)
-      (acc6.length - 1)
-      (-gR) (qrVal cfg.cB : ℝ) fa4 fd5 accA4 hinvA4
-      (by rw [show accA4 = ((fa4 :: ma4) ++ (fa3 :: ma3) ++ (fa2 :: ma2) ++ (fa1 :: ma1) ++ (fa0 ::
-          ma0)) ++ accH from by simp [accA4, accA3, accA2, accA1, accA0, List.append_assoc],
-              liftH _ _ (by omega)]; exact get_negG)
-      (by rw [show accA4 = ((fa4 :: ma4) ++ (fa3 :: ma3) ++ (fa2 :: ma2) ++ (fa1 :: ma1) ++ (fa0 ::
-          ma0)) ++ accH from by simp [accA4, accA3, accA2, accA1, accA0, List.append_assoc],
-              liftH _ _ (by omega)]; exact get_B) get_topA4
-      (by rw [show accA4 = ((fa4 :: ma4) ++ (fa3 :: ma3) ++ (fa2 :: ma2) ++ (fa1 :: ma1) ++ (fa0 ::
-          ma0)) ++ accH from by simp [accA4, accA3, accA2, accA1, accA0, List.append_assoc],
-              lift6 _ _ h6lt]; exact get_d5)
-      (by simp [accA4, accA3, accA2, accA1, accA0]; omega) (by simp [accA4, accA3, accA2, accA1,
-        accA0]; omega) (by have := hinvA4.hlen; omega) (by simp [accA4, accA3, accA2, accA1, accA0];
-        omega)
-  set accA5 := (fa5 :: ma5) ++ accA4
-  have hinvA5 : PreludeInv accA5 := hinvA4.append (fa5 :: ma5)
-  have get_topA5 : OxI.idxGetG accA5 (accA5.length - 1) = some fa5 := by
-    have : accA5.length - 1 = (ma5 ++ accA4).length := by simp [accA5]
-    rw [this]; exact idxGetI_cons_top fa5 _
-  -- Optional bump block
-  have hbumpBlk : ∃ (fb : (Fin 6 → ℝ) → ℝ) (accB : List ((Fin 6 → ℝ) → ℝ)),
+  exact ⟨th4, accH, htHead, hlenH, hinvH, get_negG, get_B, get_acc0, fun _ => rfl,
+    fun j hj => idxGetI_append tHeadOut acc6 j hj⟩
+
+private theorem fold_oxBump (cfg : OxDebtCfg)
+    (fa5 : (Fin 6 → ℝ) → ℝ) (accA5 : List ((Fin 6 → ℝ) → ℝ))
+    (hinvA5 : PreludeInv accA5)
+    (get_topA5 : OxI.idxGetG accA5 (accA5.length - 1) = some fa5) :
+    ∃ (fb : (Fin 6 → ℝ) → ℝ) (accB : List ((Fin 6 → ℝ) → ℝ)),
       FoldI evalOxFun6I (if cfg.hasBump then bumpNodes (accA5.length - 1) accA5.length else [])
         accA5
         = some accB ∧
@@ -999,21 +848,32 @@ theorem mkOxNodes_eval {cfg : OxDebtCfg} {root : CBox6} (hroot : OxRootCond cfg 
       PreludeInv accB ∧
       OxI.idxGetG accB (accB.length - 1) = some fb ∧
       (∀ x, fb x = fa5 x + (if cfg.hasBump then (1 : ℝ) else 0) * (bump (x 0 / 2) - bump (x 3 / 2)))
-        := by
-    cases hbm : cfg.hasBump
-    · simp only [Bool.false_eq_true, ↓reduceIte, FoldI, List.length_nil, zero_mul, add_zero]
-      exact ⟨fa5, accA5, rfl, rfl, hinvA5, get_topA5, fun _ => rfl⟩
-    · simp only [↓reduceIte]
-      obtain ⟨fb, mb, hfb, hlb, heqb⟩ := fold_bumpNodes fa5 accA5 hinvA5 get_topA5
-      refine ⟨fb, (fb :: mb) ++ accA5, hfb, ?_, hinvA5.append (fb :: mb), ?_, fun x => by simp [heqb
-        x]⟩
-      · have hb12 : (bumpNodes (accA5.length - 1) accA5.length).length = 12 := rfl
-        simp only [List.length_append, hlb, hb12]; omega
-      · have : ((fb :: mb) ++ accA5).length - 1 = (mb ++ accA5).length := by simp
-        rw [this]; exact idxGetI_cons_top fb _
-  obtain ⟨fb, accB, hfoldB, hlenB, hinvB, get_topB, heqb⟩ := hbumpBlk
-  -- Evaluate `tLin` (11 nodes) on `accB`
-  set curLin := accB.length
+      := by
+  cases hbm : cfg.hasBump
+  · simp only [Bool.false_eq_true, ↓reduceIte, FoldI, List.length_nil, zero_mul, add_zero]
+    exact ⟨fa5, accA5, rfl, rfl, hinvA5, get_topA5, fun _ => rfl⟩
+  · simp only [↓reduceIte]
+    obtain ⟨fb, mb, hfb, hlb, heqb⟩ := fold_bumpNodes fa5 accA5 hinvA5 get_topA5
+    refine ⟨fb, (fb :: mb) ++ accA5, hfb, ?_, hinvA5.append (fb :: mb), ?_, fun x => by simp [heqb
+      x]⟩
+    · have hb12 : (bumpNodes (accA5.length - 1) accA5.length).length = 12 := rfl
+      simp only [List.length_append, hlb, hb12]; omega
+    · have : ((fb :: mb) ++ accA5).length - 1 = (mb ++ accA5).length := by simp
+      rw [this]; exact idxGetI_cons_top fb _
+
+/-- Evaluate the linear correction appended to an accumulated objective. -/
+theorem fold_oxLinearTail (cfg : OxDebtCfg)
+    (fb : (Fin 6 → ℝ) → ℝ) (accB : List ((Fin 6 → ℝ) → ℝ))
+    (hinvB : PreludeInv accB) (get_topB : OxI.idxGetG accB (accB.length - 1) = some fb) :
+    let curLin := accB.length
+    ∃ (ff : (Fin 6 → ℝ) → ℝ) (fs : List ((Fin 6 → ℝ) → ℝ)),
+      FoldI evalOxFun6I [mk2 2 1 2, mk2 2 4 5, mk2 2 curLin (curLin + 1), mkc cfg.cA,
+          mk2 4 0 (curLin + 3), mkc cfg.cBb, mk2 4 (curLin + 2) (curLin + 5),
+          mk2 2 (curLin + 4) (curLin + 6), mkc cfg.cC, mk2 2 (curLin + 7) (curLin + 8),
+          mk2 2 (curLin - 1) (curLin + 9)] accB = some (ff :: fs) ∧
+      ∀ x, ff x = fb x + ((x 0 * (qrVal cfg.cA : ℝ) +
+        ((x 1 + x 2) + (x 4 + x 5)) * (qrVal cfg.cBb : ℝ)) + (qrVal cfg.cC : ℝ)) := by
+  intro curLin
   have h50B : 50 ≤ curLin := hinvB.hlen
   have get_mB : ∀ (f : (Fin 6 → ℝ) → ℝ) (m : List ((Fin 6 → ℝ) → ℝ)),
       OxI.idxGetG (f :: (m ++ accB)) (curLin + m.length) = some f := fun f m => by
@@ -1103,10 +963,361 @@ theorem mkOxNodes_eval {cfg : OxDebtCfg} {root : CBox6} (hroot : OxRootCond cfg 
     exact fold_cons_eq s0 (fold_cons_eq s1 (fold_cons_eq s2 (fold_cons_eq s3
       (fold_cons_eq s4 (fold_cons_eq s5 (fold_cons_eq s6 (fold_cons_eq s7
       (fold_cons_eq s8 (fold_cons_eq s9 (fold_cons_eq s10 rfl))))))))))
+  exact ⟨l10, [l9, l8, l7, l6, l5, l4, l3, l2, l1, l0] ++ accB, htLin, fun _ => rfl⟩
+
+private theorem fold_oxNodeBlocks (cfg : OxDebtCfg) (sig : ℕ) (s0 s1 s2 s3 : OxI.QR)
+    (acc0 acc1 acc2 acc3 acc4 acc5 acc6 accH accA0 accA1 accA2 accA3 accA4 accA5 accB :
+      List ((Fin 6 → ℝ) → ℝ)) (ff : (Fin 6 → ℝ) → ℝ) (fs : List ((Fin 6 → ℝ) → ℝ))
+    (hfold0 : FoldI evalOxFun6I (preludeNodes s0 s1 s2 s3) [] = some acc0)
+    (lb0 : acc0.length = 50)
+    (hf0 : FoldI evalOxFun6I (dihNodes 0 (sigBit sig 0) acc0.length) acc0 = some acc1)
+    (lb1 : acc1.length = 50 + (dihNodes 0 (sigBit sig 0) 50).length)
+    (hf1 : FoldI evalOxFun6I (dihNodes 1 (sigBit sig 1) acc1.length) acc1 = some acc2)
+    (lb2 : acc2.length = acc1.length + (dihNodes 1 (sigBit sig 1) acc1.length).length)
+    (hf2 : FoldI evalOxFun6I (dihNodes 2 (sigBit sig 2) acc2.length) acc2 = some acc3)
+    (lb3 : acc3.length = acc2.length + (dihNodes 2 (sigBit sig 2) acc2.length).length)
+    (hf3 : FoldI evalOxFun6I (dihNodes 3 (sigBit sig 3) acc3.length) acc3 = some acc4)
+    (lb4 : acc4.length = acc3.length + (dihNodes 3 (sigBit sig 3) acc3.length).length)
+    (hf4 : FoldI evalOxFun6I (dihNodes 4 (sigBit sig 4) acc4.length) acc4 = some acc5)
+    (lb5 : acc5.length = acc4.length + (dihNodes 4 (sigBit sig 4) acc4.length).length)
+    (hf5 : FoldI evalOxFun6I (dihNodes 5 (sigBit sig 5) acc5.length) acc5 = some acc6)
+    (lb6 : acc6.length = acc5.length + (dihNodes 5 (sigBit sig 5) acc5.length).length)
+    (htHead : let base := acc6.length
+      FoldI evalOxFun6I [mkc (if cfg.gHalf then ⟨1, 23⟩ else ⟨1, 11⟩), mk2 4 38 base,
+          mkc (if cfg.gHalf then ⟨1, 1⟩ else ⟨1, 0⟩), mk2 4 45 (base + 2),
+          mk2 2 (base + 1) (base + 3), mkc (if cfg.gHalf then ⟨-1, 1⟩ else ⟨-1, 0⟩),
+          mkc cfg.cB] acc6 = some accH)
+    (hlenH : accH.length = acc6.length + 7)
+    (hfa0 : let base := acc6.length
+      FoldI evalOxFun6I (dihAccBlock (cfg.lmMask 0) true 0 (base + 5) (base + 6)
+        (base + 4) (acc1.length - 1) accH.length) accH = some accA0)
+    (hlenA0 : let base := acc6.length
+      accA0.length = base + 7 + (dihAccBlock (cfg.lmMask 0) true 0 (base + 5) (base + 6)
+        (base + 4) (acc1.length - 1) (base + 7)).length)
+    (hfa1 : let base := acc6.length
+      FoldI evalOxFun6I (dihAccBlock (cfg.lmMask 1) false 1 (base + 5) (base + 6)
+        (accA0.length - 1) (acc2.length - 1) accA0.length) accA0 = some accA1)
+    (hlenA1 : let base := acc6.length
+      accA1.length = accA0.length + (dihAccBlock (cfg.lmMask 1) false 1 (base + 5) (base + 6)
+        (accA0.length - 1) (acc2.length - 1) (accA0.length)).length)
+    (hfa2 : let base := acc6.length
+      FoldI evalOxFun6I (dihAccBlock (cfg.lmMask 2) false 2 (base + 5) (base + 6)
+        (accA1.length - 1) (acc3.length - 1) accA1.length) accA1 = some accA2)
+    (hlenA2 : let base := acc6.length
+      accA2.length = accA1.length + (dihAccBlock (cfg.lmMask 2) false 2 (base + 5) (base + 6)
+        (accA1.length - 1) (acc3.length - 1) (accA1.length)).length)
+    (hfa3 : let base := acc6.length
+      FoldI evalOxFun6I (dihAccBlock (cfg.lmMask 3) false 3 (base + 5) (base + 6)
+        (accA2.length - 1) (acc4.length - 1) accA2.length) accA2 = some accA3)
+    (hlenA3 : let base := acc6.length
+      accA3.length = accA2.length + (dihAccBlock (cfg.lmMask 3) false 3 (base + 5) (base + 6)
+        (accA2.length - 1) (acc4.length - 1) (accA2.length)).length)
+    (hfa4 : let base := acc6.length
+      FoldI evalOxFun6I (dihAccBlock (cfg.lmMask 4) false 4 (base + 5) (base + 6)
+        (accA3.length - 1) (acc5.length - 1) accA3.length) accA3 = some accA4)
+    (hlenA4 : let base := acc6.length
+      accA4.length = accA3.length + (dihAccBlock (cfg.lmMask 4) false 4 (base + 5) (base + 6)
+        (accA3.length - 1) (acc5.length - 1) (accA3.length)).length)
+    (hfa5 : let base := acc6.length
+      FoldI evalOxFun6I (dihAccBlock (cfg.lmMask 5) false 5 (base + 5) (base + 6)
+        (accA4.length - 1) (acc6.length - 1) accA4.length) accA4 = some accA5)
+    (hlenA5 : let base := acc6.length
+      accA5.length = accA4.length + (dihAccBlock (cfg.lmMask 5) false 5 (base + 5) (base + 6)
+        (accA4.length - 1) (acc6.length - 1) (accA4.length)).length)
+    (hfoldB : FoldI evalOxFun6I
+      (if cfg.hasBump then bumpNodes (accA5.length - 1) accA5.length else []) accA5 = some accB)
+    (hlenB : accB.length = accA5.length +
+      (if cfg.hasBump then bumpNodes (accA5.length - 1) accA5.length else []).length)
+    (htLin : let curLin := accB.length
+      FoldI evalOxFun6I [mk2 2 1 2, mk2 2 4 5, mk2 2 curLin (curLin + 1), mkc cfg.cA,
+          mk2 4 0 (curLin + 3), mkc cfg.cBb, mk2 4 (curLin + 2) (curLin + 5),
+          mk2 2 (curLin + 4) (curLin + 6), mkc cfg.cC, mk2 2 (curLin + 7) (curLin + 8),
+          mk2 2 (curLin - 1) (curLin + 9)] accB = some (ff :: fs)) :
+    FoldI evalOxFun6I (mkOxNodes cfg sig s0 s1 s2 s3) [] = some (ff :: fs) := by
+  let base := acc6.length
+  let curLin := accB.length
+  unfold mkOxNodes
+  extract_lets n0 b0 d0 idx0 b1 d1 idx1 b2 d2 idx2 b3 d3 idx3 b4 d4 idx4 b5 d5 idx5 base' cVol cG
+    cNegG tHead negGIdx bIdx a0 c1 a1 c2 a2 c3 a3 c4 a4 c5 a5 c6 tBump curLin' accBeforeLin tLin
+  have hd0 : FoldI evalOxFun6I d0 acc0 = some acc1 := by
+    change FoldI evalOxFun6I (dihNodes 0 (sigBit sig 0) 50) acc0 = some acc1
+    rw [← lb0]; exact hf0
+  have hb1 : b1 = acc1.length := lb1.symm
+  have hd1 : FoldI evalOxFun6I d1 acc1 = some acc2 := by
+    change FoldI evalOxFun6I (dihNodes 1 (sigBit sig 1) b1) acc1 = some acc2
+    rw [hb1]; exact hf1
+  have hb2 : b2 = acc2.length := by
+    change b1 + (dihNodes 1 (sigBit sig 1) b1).length = acc2.length
+    rw [hb1]; exact lb2.symm
+  have hd2 : FoldI evalOxFun6I d2 acc2 = some acc3 := by
+    change FoldI evalOxFun6I (dihNodes 2 (sigBit sig 2) b2) acc2 = some acc3
+    rw [hb2]; exact hf2
+  have hb3 : b3 = acc3.length := by
+    change b2 + (dihNodes 2 (sigBit sig 2) b2).length = acc3.length
+    rw [hb2]; exact lb3.symm
+  have hd3 : FoldI evalOxFun6I d3 acc3 = some acc4 := by
+    change FoldI evalOxFun6I (dihNodes 3 (sigBit sig 3) b3) acc3 = some acc4
+    rw [hb3]; exact hf3
+  have hb4 : b4 = acc4.length := by
+    change b3 + (dihNodes 3 (sigBit sig 3) b3).length = acc4.length
+    rw [hb3]; exact lb4.symm
+  have hd4 : FoldI evalOxFun6I d4 acc4 = some acc5 := by
+    change FoldI evalOxFun6I (dihNodes 4 (sigBit sig 4) b4) acc4 = some acc5
+    rw [hb4]; exact hf4
+  have hb5 : b5 = acc5.length := by
+    change b4 + (dihNodes 4 (sigBit sig 4) b4).length = acc5.length
+    rw [hb4]; exact lb5.symm
+  have hd5 : FoldI evalOxFun6I d5 acc5 = some acc6 := by
+    change FoldI evalOxFun6I (dihNodes 5 (sigBit sig 5) b5) acc5 = some acc6
+    rw [hb5]; exact hf5
+  have hbase' : base' = base := by
+    change b5 + (dihNodes 5 (sigBit sig 5) b5).length = base
+    rw [hb5]; exact lb6.symm
+  have htHead' : FoldI evalOxFun6I tHead acc6 = some accH := by
+    dsimp only [tHead, cVol, cG, cNegG]; rw [hbase']; exact htHead
+  have hidx0 : idx0 = acc1.length - 1 := by change b1 - 1 = _; rw [hb1]
+  have hidx1 : idx1 = acc2.length - 1 := by change b2 - 1 = _; rw [hb2]
+  have hidx2 : idx2 = acc3.length - 1 := by change b3 - 1 = _; rw [hb3]
+  have hidx3 : idx3 = acc4.length - 1 := by change b4 - 1 = _; rw [hb4]
+  have hidx4 : idx4 = acc5.length - 1 := by change b5 - 1 = _; rw [hb5]
+  have hidx5 : idx5 = acc6.length - 1 := by change base' - 1 = _; rw [hbase']
+  have ha0 : FoldI evalOxFun6I a0 accH = some accA0 := by
+    dsimp only [a0, negGIdx, bIdx]; rw [hbase', hidx0, ← hlenH]; exact hfa0
+  have hc1 : c1 = accA0.length := by
+    dsimp only [c1, a0, negGIdx, bIdx]; rw [hbase', hidx0]; exact hlenA0.symm
+  have ha1 : FoldI evalOxFun6I a1 accA0 = some accA1 := by
+    dsimp only [a1, negGIdx, bIdx]; rw [hbase', hc1, hidx1]; exact hfa1
+  have hc2 : c2 = accA1.length := by
+    dsimp only [c2, a1, negGIdx, bIdx]; rw [hbase', hc1, hidx1]; exact hlenA1.symm
+  have ha2 : FoldI evalOxFun6I a2 accA1 = some accA2 := by
+    dsimp only [a2, negGIdx, bIdx]; rw [hbase', hc2, hidx2]; exact hfa2
+  have hc3 : c3 = accA2.length := by
+    dsimp only [c3, a2, negGIdx, bIdx]; rw [hbase', hc2, hidx2]; exact hlenA2.symm
+  have ha3 : FoldI evalOxFun6I a3 accA2 = some accA3 := by
+    dsimp only [a3, negGIdx, bIdx]; rw [hbase', hc3, hidx3]; exact hfa3
+  have hc4 : c4 = accA3.length := by
+    dsimp only [c4, a3, negGIdx, bIdx]; rw [hbase', hc3, hidx3]; exact hlenA3.symm
+  have ha4 : FoldI evalOxFun6I a4 accA3 = some accA4 := by
+    dsimp only [a4, negGIdx, bIdx]; rw [hbase', hc4, hidx4]; exact hfa4
+  have hc5 : c5 = accA4.length := by
+    dsimp only [c5, a4, negGIdx, bIdx]; rw [hbase', hc4, hidx4]; exact hlenA4.symm
+  have ha5 : FoldI evalOxFun6I a5 accA4 = some accA5 := by
+    dsimp only [a5, negGIdx, bIdx]; rw [hbase', hc5, hidx5]; exact hfa5
+  have hc6 : c6 = accA5.length := by
+    dsimp only [c6, a5, negGIdx, bIdx]; rw [hbase', hc5, hidx5]; exact hlenA5.symm
+  have htBump' : FoldI evalOxFun6I tBump accA5 = some accB := by
+    dsimp only [tBump]; rw [hc6]; exact hfoldB
+  have hcurLin' : curLin' = curLin := by
+    dsimp only [curLin', tBump]; rw [hc6]; exact hlenB.symm
+  have htLin' : FoldI evalOxFun6I tLin accB =
+      some (ff :: fs) := by
+    dsimp only [tLin, accBeforeLin]; rw [hcurLin']; exact htLin
+  exact fold_append_chain (fold_append_chain (fold_append_chain (fold_append_chain
+    (fold_append_chain (fold_append_chain (fold_append_chain (fold_append_chain
+    (fold_append_chain (fold_append_chain (fold_append_chain (fold_append_chain
+    (fold_append_chain (fold_append_chain (fold_append_chain hfold0 hd0) hd1) hd2) hd3)
+    hd4) hd5) htHead') ha0) ha1) ha2) ha3) ha4) ha5) htBump') htLin'
+
+private theorem idxGetI_append_top (f : (Fin 6 → ℝ) → ℝ)
+    (m acc extension : List ((Fin 6 → ℝ) → ℝ)) :
+    OxI.idxGetG (extension ++ (f :: m ++ acc)) ((f :: m ++ acc).length - 1) = some f := by
+  rw [idxGetI_append _ _ _ (by simp)]
+  have hindex : (f :: m ++ acc).length - 1 = (m ++ acc).length := by simp
+  rw [hindex]
+  exact idxGetI_cons_top f _
+
+private theorem oxNode_weight {cfg : OxDebtCfg} {root : CBox6} (hroot : OxRootCond cfg root)
+    (x : Fin 6 → ℝ) (hx : root.mem x) (gR : ℝ) (i : Fin 6) :
+      (if cfg.lmMask i then (gchi0R + x i * gchi1R) * (-gR) else (4 * mm1 / Real.pi) * (-gR))
+      = (-gR) * (4 * mm1 / Real.pi - (8 * mm2 / Real.pi) * lmfun (x i / 2)) := by
+  have hlm := hroot.lm_ok x hx i
+  cases hm : cfg.lmMask i
+  · simp only [hm, Bool.false_eq_true, ite_false] at hlm ⊢
+    rw [lmfun_eq_zero' (by linarith)]
+    ring
+  · simp only [hm, ite_true] at hlm ⊢
+    have hg := gchi_eq_lin (y := x i) (by linarith)
+    rw [← hg]; unfold gchi gchi0R gchi1R; ring
+
+/-- **THE SHARED OX SHAPE BANK THEOREM**: for ANY debt `cfg`, ANY 6-bit dihedral signature `sig`,
+and ANY `sqrt(Delta)` bracket `(s0,s1,s2,s3)`, the real-function fold of `mkOxNodes` equals
+`oxGenFCfg cfg` pointwise on `root`. Replaces ALL 30 `ShapeG*` + 30 `BridgeG*` per debt! -/
+theorem mkOxNodes_eval {cfg : OxDebtCfg} {root : CBox6} (hroot : OxRootCond cfg root)
+    (sig : Nat) (s0 s1 s2 s3 : OxI.QR) :
+    ∃ (ff : (Fin 6 → ℝ) → ℝ) (fs : List ((Fin 6 → ℝ) → ℝ)),
+      FoldI evalOxFun6I (mkOxNodes cfg sig s0 s1 s2 s3) [] = some (ff :: fs) ∧
+      (∀ x, root.mem x → ff x = oxGenFCfg cfg x) := by
+  obtain ⟨acc0, hfold0, hlen0, hinv0⟩ := fold_prelude s0 s1 s2 s3
+  obtain ⟨fd0, m0, hf0, hl0, heq0⟩ := fold_dihNodes hroot 0 (by omega) (sigBit sig 0) acc0 hinv0
+  set acc1 := (fd0 :: m0) ++ acc0
+  have hinv1 : PreludeInv acc1 := hinv0.append (fd0 :: m0)
+  obtain ⟨fd1, m1, hf1, hl1, heq1⟩ := fold_dihNodes hroot 1 (by omega) (sigBit sig 1) acc1 hinv1
+  set acc2 := (fd1 :: m1) ++ acc1
+  have hinv2 : PreludeInv acc2 := hinv1.append (fd1 :: m1)
+  obtain ⟨fd2, m2, hf2, hl2, heq2⟩ := fold_dihNodes hroot 2 (by omega) (sigBit sig 2) acc2 hinv2
+  set acc3 := (fd2 :: m2) ++ acc2
+  have hinv3 : PreludeInv acc3 := hinv2.append (fd2 :: m2)
+  obtain ⟨fd3, m3, hf3, hl3, heq3⟩ := fold_dihNodes hroot 3 (by omega) (sigBit sig 3) acc3 hinv3
+  set acc4 := (fd3 :: m3) ++ acc3
+  have hinv4 : PreludeInv acc4 := hinv3.append (fd3 :: m3)
+  obtain ⟨fd4, m4, hf4, hl4, heq4⟩ := fold_dihNodes hroot 4 (by omega) (sigBit sig 4) acc4 hinv4
+  set acc5 := (fd4 :: m4) ++ acc4
+  have hinv5 : PreludeInv acc5 := hinv4.append (fd4 :: m4)
+  obtain ⟨fd5, m5, hf5, hl5, heq5⟩ := fold_dihNodes hroot 5 (by omega) (sigBit sig 5) acc5 hinv5
+  set acc6 := (fd5 :: m5) ++ acc5
+  have hinv6 : PreludeInv acc6 := hinv5.append (fd5 :: m5)
+  -- Index arithmetic matching `mkOxNodes`
+  have lb0 : acc0.length = 50 := hlen0
+  have lb1 : acc1.length = 50 + (dihNodes 0 (sigBit sig 0) 50).length := by
+    rw [lb0] at hl0; simp only [acc1, List.length_append, lb0, hl0]; omega
+  have lb2 : acc2.length = acc1.length + (dihNodes 1 (sigBit sig 1) acc1.length).length := by
+    simp only [acc2, List.length_append, hl1]; omega
+  have lb3 : acc3.length = acc2.length + (dihNodes 2 (sigBit sig 2) acc2.length).length := by
+    simp only [acc3, List.length_append, hl2]; omega
+  have lb4 : acc4.length = acc3.length + (dihNodes 3 (sigBit sig 3) acc3.length).length := by
+    simp only [acc4, List.length_append, hl3]; omega
+  have lb5 : acc5.length = acc4.length + (dihNodes 4 (sigBit sig 4) acc4.length).length := by
+    simp only [acc5, List.length_append, hl4]; omega
+  have lb6 : acc6.length = acc5.length + (dihNodes 5 (sigBit sig 5) acc5.length).length := by
+    simp only [acc6, List.length_append, hl5]; omega
+  have get_d0 : OxI.idxGetG acc6 (acc1.length - 1) = some fd0 := by
+    simpa only [acc6, acc5, acc4, acc3, acc2, acc1, List.append_assoc, List.nil_append] using
+      idxGetI_append_top fd0 m0 acc0
+        ((fd5 :: m5) ++ (fd4 :: m4) ++ (fd3 :: m3) ++ (fd2 :: m2) ++ (fd1 :: m1))
+  have get_d1 : OxI.idxGetG acc6 (acc2.length - 1) = some fd1 := by
+    simpa only [acc6, acc5, acc4, acc3, acc2, List.append_assoc, List.nil_append] using
+      idxGetI_append_top fd1 m1 acc1 ((fd5 :: m5) ++ (fd4 :: m4) ++ (fd3 :: m3) ++ (fd2 :: m2))
+  have get_d2 : OxI.idxGetG acc6 (acc3.length - 1) = some fd2 := by
+    simpa only [acc6, acc5, acc4, acc3, List.append_assoc, List.nil_append] using
+      idxGetI_append_top fd2 m2 acc2 ((fd5 :: m5) ++ (fd4 :: m4) ++ (fd3 :: m3))
+  have get_d3 : OxI.idxGetG acc6 (acc4.length - 1) = some fd3 := by
+    simpa only [acc6, acc5, acc4, List.append_assoc, List.nil_append] using
+      idxGetI_append_top fd3 m3 acc3 ((fd5 :: m5) ++ (fd4 :: m4))
+  have get_d4 : OxI.idxGetG acc6 (acc5.length - 1) = some fd4 := by
+    simpa only [acc6, acc5, List.append_assoc, List.nil_append] using
+      idxGetI_append_top fd4 m4 acc4 ((fd5 :: m5))
+  have get_d5 : OxI.idxGetG acc6 (acc6.length - 1) = some fd5 := by
+    simpa only [acc6, List.append_assoc, List.nil_append] using
+      idxGetI_append_top fd5 m5 acc5 ([])
+  -- Evaluate `tHead` (7 nodes) on `acc6`
+  set base := acc6.length
+  set gR : ℝ := if cfg.gHalf then (1 / 2 : ℝ) else 1
+  obtain ⟨th4, accH, htHead, hlenH, hinvH, get_negG, get_B, get_acc0, hth4, hkeep⟩ :=
+    fold_oxHead cfg acc6 hinv6
+  have hfirst {j : ℕ} (hj : j < base) : OxI.idxGetG accH j = OxI.idxGetG acc6 j := hkeep j hj
+  have h1lt : acc1.length - 1 < base := by have := hinv1.hlen; omega
+  have h2lt : acc2.length - 1 < base := by have := hinv2.hlen; omega
+  have h3lt : acc3.length - 1 < base := by have := hinv3.hlen; omega
+  have h4lt : acc4.length - 1 < base := by have := hinv4.hlen; omega
+  have h5lt : acc5.length - 1 < base := by have := hinv5.hlen; omega
+  have h6lt : acc6.length - 1 < base := by have := hinv6.hlen; omega
+  obtain ⟨fa0, ma0, hfa0, hla0, heqa0⟩ :=
+    fold_dihAccBlock (cfg.lmMask 0) true 0 (by omega) (base + 5) (base + 6)
+      (base + 4) (acc1.length - 1) (-gR) (qrVal cfg.cB : ℝ)
+      th4 fd0 accH hinvH
+      get_negG get_B get_acc0 ((hfirst h1lt).trans get_d0)
+      (by omega) (by omega) (by omega) (by omega)
+  set accA0 := (fa0 :: ma0) ++ accH
+  have hinvA0 : PreludeInv accA0 := hinvH.append (fa0 :: ma0)
+  have get_topA0 : OxI.idxGetG accA0 (accA0.length - 1) = some fa0 := by
+    simpa only [accA0, List.nil_append] using idxGetI_append_top fa0 ma0 accH []
+  have hlenKeepA0 : accH.length ≤ accA0.length := by
+    simp only [accA0, List.length_append]
+    omega
+  have hkeepA0 (j : ℕ) (hj : j < accH.length) :
+      OxI.idxGetG accA0 j = OxI.idxGetG accH j :=
+    (idxGetI_append (fa0 :: ma0) accH j (by omega))
+  obtain ⟨fa1, ma1, hfa1, hla1, heqa1⟩ :=
+    fold_dihAccBlock (cfg.lmMask 1) false 1 (by omega) (base + 5) (base + 6)
+      (accA0.length - 1) (acc2.length - 1) (-gR) (qrVal cfg.cB : ℝ)
+      fa0 fd1 accA0 hinvA0
+      ((hkeepA0 _ (by omega)).trans get_negG) ((hkeepA0 _ (by omega)).trans get_B)
+      get_topA0 ((hkeepA0 _ (by omega)).trans ((hfirst h2lt).trans get_d1))
+      (by omega) (by omega) (by have := hinvA0.hlen; omega) (by omega)
+  set accA1 := (fa1 :: ma1) ++ accA0
+  have hinvA1 : PreludeInv accA1 := hinvA0.append (fa1 :: ma1)
+  have get_topA1 : OxI.idxGetG accA1 (accA1.length - 1) = some fa1 := by
+    simpa only [accA1, List.nil_append] using idxGetI_append_top fa1 ma1 accA0 []
+  have hlenKeepA1 : accH.length ≤ accA1.length := by
+    simp only [accA1, List.length_append]
+    omega
+  have hkeepA1 (j : ℕ) (hj : j < accH.length) :
+      OxI.idxGetG accA1 j = OxI.idxGetG accH j :=
+    (idxGetI_append (fa1 :: ma1) accA0 j (by omega)).trans (hkeepA0 j hj)
+  obtain ⟨fa2, ma2, hfa2, hla2, heqa2⟩ :=
+    fold_dihAccBlock (cfg.lmMask 2) false 2 (by omega) (base + 5) (base + 6)
+      (accA1.length - 1) (acc3.length - 1) (-gR) (qrVal cfg.cB : ℝ)
+      fa1 fd2 accA1 hinvA1
+      ((hkeepA1 _ (by omega)).trans get_negG) ((hkeepA1 _ (by omega)).trans get_B)
+      get_topA1 ((hkeepA1 _ (by omega)).trans ((hfirst h3lt).trans get_d2))
+      (by omega) (by omega) (by have := hinvA1.hlen; omega) (by omega)
+  set accA2 := (fa2 :: ma2) ++ accA1
+  have hinvA2 : PreludeInv accA2 := hinvA1.append (fa2 :: ma2)
+  have get_topA2 : OxI.idxGetG accA2 (accA2.length - 1) = some fa2 := by
+    simpa only [accA2, List.nil_append] using idxGetI_append_top fa2 ma2 accA1 []
+  have hlenKeepA2 : accH.length ≤ accA2.length := by
+    simp only [accA2, List.length_append]
+    omega
+  have hkeepA2 (j : ℕ) (hj : j < accH.length) :
+      OxI.idxGetG accA2 j = OxI.idxGetG accH j :=
+    (idxGetI_append (fa2 :: ma2) accA1 j (by omega)).trans (hkeepA1 j hj)
+  obtain ⟨fa3, ma3, hfa3, hla3, heqa3⟩ :=
+    fold_dihAccBlock (cfg.lmMask 3) false 3 (by omega) (base + 5) (base + 6)
+      (accA2.length - 1) (acc4.length - 1) (-gR) (qrVal cfg.cB : ℝ)
+      fa2 fd3 accA2 hinvA2
+      ((hkeepA2 _ (by omega)).trans get_negG) ((hkeepA2 _ (by omega)).trans get_B)
+      get_topA2 ((hkeepA2 _ (by omega)).trans ((hfirst h4lt).trans get_d3))
+      (by omega) (by omega) (by have := hinvA2.hlen; omega) (by omega)
+  set accA3 := (fa3 :: ma3) ++ accA2
+  have hinvA3 : PreludeInv accA3 := hinvA2.append (fa3 :: ma3)
+  have get_topA3 : OxI.idxGetG accA3 (accA3.length - 1) = some fa3 := by
+    simpa only [accA3, List.nil_append] using idxGetI_append_top fa3 ma3 accA2 []
+  have hlenKeepA3 : accH.length ≤ accA3.length := by
+    simp only [accA3, List.length_append]
+    omega
+  have hkeepA3 (j : ℕ) (hj : j < accH.length) :
+      OxI.idxGetG accA3 j = OxI.idxGetG accH j :=
+    (idxGetI_append (fa3 :: ma3) accA2 j (by omega)).trans (hkeepA2 j hj)
+  obtain ⟨fa4, ma4, hfa4, hla4, heqa4⟩ :=
+    fold_dihAccBlock (cfg.lmMask 4) false 4 (by omega) (base + 5) (base + 6)
+      (accA3.length - 1) (acc5.length - 1) (-gR) (qrVal cfg.cB : ℝ)
+      fa3 fd4 accA3 hinvA3
+      ((hkeepA3 _ (by omega)).trans get_negG) ((hkeepA3 _ (by omega)).trans get_B)
+      get_topA3 ((hkeepA3 _ (by omega)).trans ((hfirst h5lt).trans get_d4))
+      (by omega) (by omega) (by have := hinvA3.hlen; omega) (by omega)
+  set accA4 := (fa4 :: ma4) ++ accA3
+  have hinvA4 : PreludeInv accA4 := hinvA3.append (fa4 :: ma4)
+  have get_topA4 : OxI.idxGetG accA4 (accA4.length - 1) = some fa4 := by
+    simpa only [accA4, List.nil_append] using idxGetI_append_top fa4 ma4 accA3 []
+  have hlenKeepA4 : accH.length ≤ accA4.length := by
+    simp only [accA4, List.length_append]
+    omega
+  have hkeepA4 (j : ℕ) (hj : j < accH.length) :
+      OxI.idxGetG accA4 j = OxI.idxGetG accH j :=
+    (idxGetI_append (fa4 :: ma4) accA3 j (by omega)).trans (hkeepA3 j hj)
+  obtain ⟨fa5, ma5, hfa5, hla5, heqa5⟩ :=
+    fold_dihAccBlock (cfg.lmMask 5) false 5 (by omega) (base + 5) (base + 6)
+      (accA4.length - 1) (acc6.length - 1) (-gR) (qrVal cfg.cB : ℝ)
+      fa4 fd5 accA4 hinvA4
+      ((hkeepA4 _ (by omega)).trans get_negG) ((hkeepA4 _ (by omega)).trans get_B)
+      get_topA4 ((hkeepA4 _ (by omega)).trans ((hfirst h6lt).trans get_d5))
+      (by omega) (by omega) (by have := hinvA4.hlen; omega) (by omega)
+  set accA5 := (fa5 :: ma5) ++ accA4
+  have hinvA5 : PreludeInv accA5 := hinvA4.append (fa5 :: ma5)
+  have get_topA5 : OxI.idxGetG accA5 (accA5.length - 1) = some fa5 := by
+    simpa only [accA5, List.nil_append] using idxGetI_append_top fa5 ma5 accA4 []
+  obtain ⟨fb, accB, hfoldB, hlenB, hinvB, get_topB, heqb⟩ :=
+    fold_oxBump cfg fa5 accA5 hinvA5 get_topA5
+  -- Evaluate `tLin` (11 nodes) on `accB`
+  obtain ⟨ff, fs, htLin, hff⟩ := fold_oxLinearTail cfg fb accB hinvB get_topB
   -- Stitch the whole `mkOxNodes` fold together using `fold_append`!
   have hlenA0 : accA0.length = base + 7 + (dihAccBlock (cfg.lmMask 0) true 0 (base + 5) (base + 6)
     (base + 4) (acc1.length - 1) (base + 7)).length := by
-    rw [hlenH] at hla0; simp only [accA0, List.length_append, hlenH, hla0]; omega
+    calc
+      accA0.length = (fa0 :: ma0).length + accH.length := List.length_append
+      _ = _ := by
+        change accH.length = base + 7 at hlenH
+        rw [hla0, hlenH, Nat.add_comm]
   have hlenA1 : accA1.length = accA0.length + (dihAccBlock (cfg.lmMask 1) false 1 (base + 5) (base +
     6) (accA0.length - 1) (acc2.length - 1) accA0.length).length := by
     simp only [accA1, List.length_append, hla1]; omega
@@ -1122,107 +1333,17 @@ theorem mkOxNodes_eval {cfg : OxDebtCfg} {root : CBox6} (hroot : OxRootCond cfg 
   have hlenA5 : accA5.length = accA4.length + (dihAccBlock (cfg.lmMask 5) false 5 (base + 5) (base +
     6) (accA4.length - 1) (acc6.length - 1) accA4.length).length := by
     simp only [accA5, List.length_append, hla5]; omega
-  have hfoldAll : FoldI evalOxFun6I (mkOxNodes cfg sig s0 s1 s2 s3) [] =
-      some (l10 :: [l9, l8, l7, l6, l5, l4, l3, l2, l1, l0] ++ accB) := by
-    unfold mkOxNodes
-    extract_lets n0 b0 d0 idx0 b1 d1 idx1 b2 d2 idx2 b3 d3 idx3 b4 d4 idx4 b5 d5 idx5 base' cVol cG
-      cNegG tHead negGIdx bIdx a0 c1 a1 c2 a2 c3 a3 c4 a4 c5 a5 c6 tBump curLin' accBeforeLin tLin
-    have hd0 : FoldI evalOxFun6I d0 acc0 = some acc1 := by
-      change FoldI evalOxFun6I (dihNodes 0 (sigBit sig 0) 50) acc0 = some acc1
-      rw [← lb0]; exact hf0
-    have hb1 : b1 = acc1.length := lb1.symm
-    have hd1 : FoldI evalOxFun6I d1 acc1 = some acc2 := by
-      change FoldI evalOxFun6I (dihNodes 1 (sigBit sig 1) b1) acc1 = some acc2
-      rw [hb1]; exact hf1
-    have hb2 : b2 = acc2.length := by
-      change b1 + (dihNodes 1 (sigBit sig 1) b1).length = acc2.length
-      rw [hb1]; exact lb2.symm
-    have hd2 : FoldI evalOxFun6I d2 acc2 = some acc3 := by
-      change FoldI evalOxFun6I (dihNodes 2 (sigBit sig 2) b2) acc2 = some acc3
-      rw [hb2]; exact hf2
-    have hb3 : b3 = acc3.length := by
-      change b2 + (dihNodes 2 (sigBit sig 2) b2).length = acc3.length
-      rw [hb2]; exact lb3.symm
-    have hd3 : FoldI evalOxFun6I d3 acc3 = some acc4 := by
-      change FoldI evalOxFun6I (dihNodes 3 (sigBit sig 3) b3) acc3 = some acc4
-      rw [hb3]; exact hf3
-    have hb4 : b4 = acc4.length := by
-      change b3 + (dihNodes 3 (sigBit sig 3) b3).length = acc4.length
-      rw [hb3]; exact lb4.symm
-    have hd4 : FoldI evalOxFun6I d4 acc4 = some acc5 := by
-      change FoldI evalOxFun6I (dihNodes 4 (sigBit sig 4) b4) acc4 = some acc5
-      rw [hb4]; exact hf4
-    have hb5 : b5 = acc5.length := by
-      change b4 + (dihNodes 4 (sigBit sig 4) b4).length = acc5.length
-      rw [hb4]; exact lb5.symm
-    have hd5 : FoldI evalOxFun6I d5 acc5 = some acc6 := by
-      change FoldI evalOxFun6I (dihNodes 5 (sigBit sig 5) b5) acc5 = some acc6
-      rw [hb5]; exact hf5
-    have hbase' : base' = base := by
-      change b5 + (dihNodes 5 (sigBit sig 5) b5).length = base
-      rw [hb5]; exact lb6.symm
-    have htHead' : FoldI evalOxFun6I tHead acc6 = some accH := by
-      dsimp only [tHead, cVol, cG, cNegG]; rw [hbase']; exact htHead
-    have hidx0 : idx0 = acc1.length - 1 := by change b1 - 1 = _; rw [hb1]
-    have hidx1 : idx1 = acc2.length - 1 := by change b2 - 1 = _; rw [hb2]
-    have hidx2 : idx2 = acc3.length - 1 := by change b3 - 1 = _; rw [hb3]
-    have hidx3 : idx3 = acc4.length - 1 := by change b4 - 1 = _; rw [hb4]
-    have hidx4 : idx4 = acc5.length - 1 := by change b5 - 1 = _; rw [hb5]
-    have hidx5 : idx5 = acc6.length - 1 := by change base' - 1 = _; rw [hbase']
-    have ha0 : FoldI evalOxFun6I a0 accH = some accA0 := by
-      dsimp only [a0, negGIdx, bIdx]; rw [hbase', hidx0, ← hlenH]; exact hfa0
-    have hc1 : c1 = accA0.length := by
-      dsimp only [c1, a0, negGIdx, bIdx]; rw [hbase', hidx0]; exact hlenA0.symm
-    have ha1 : FoldI evalOxFun6I a1 accA0 = some accA1 := by
-      dsimp only [a1, negGIdx, bIdx]; rw [hbase', hc1, hidx1]; exact hfa1
-    have hc2 : c2 = accA1.length := by
-      dsimp only [c2, a1, negGIdx, bIdx]; rw [hbase', hc1, hidx1]; exact hlenA1.symm
-    have ha2 : FoldI evalOxFun6I a2 accA1 = some accA2 := by
-      dsimp only [a2, negGIdx, bIdx]; rw [hbase', hc2, hidx2]; exact hfa2
-    have hc3 : c3 = accA2.length := by
-      dsimp only [c3, a2, negGIdx, bIdx]; rw [hbase', hc2, hidx2]; exact hlenA2.symm
-    have ha3 : FoldI evalOxFun6I a3 accA2 = some accA3 := by
-      dsimp only [a3, negGIdx, bIdx]; rw [hbase', hc3, hidx3]; exact hfa3
-    have hc4 : c4 = accA3.length := by
-      dsimp only [c4, a3, negGIdx, bIdx]; rw [hbase', hc3, hidx3]; exact hlenA3.symm
-    have ha4 : FoldI evalOxFun6I a4 accA3 = some accA4 := by
-      dsimp only [a4, negGIdx, bIdx]; rw [hbase', hc4, hidx4]; exact hfa4
-    have hc5 : c5 = accA4.length := by
-      dsimp only [c5, a4, negGIdx, bIdx]; rw [hbase', hc4, hidx4]; exact hlenA4.symm
-    have ha5 : FoldI evalOxFun6I a5 accA4 = some accA5 := by
-      dsimp only [a5, negGIdx, bIdx]; rw [hbase', hc5, hidx5]; exact hfa5
-    have hc6 : c6 = accA5.length := by
-      dsimp only [c6, a5, negGIdx, bIdx]; rw [hbase', hc5, hidx5]; exact hlenA5.symm
-    have htBump' : FoldI evalOxFun6I tBump accA5 = some accB := by
-      dsimp only [tBump]; rw [hc6]; exact hfoldB
-    have hcurLin' : curLin' = curLin := by
-      dsimp only [curLin', tBump]; rw [hc6]; exact hlenB.symm
-    have htLin' : FoldI evalOxFun6I tLin accB =
-        some (l10 :: [l9, l8, l7, l6, l5, l4, l3, l2, l1, l0] ++ accB) := by
-      dsimp only [tLin, accBeforeLin]; rw [hcurLin']; exact htLin
-    exact fold_append_chain (fold_append_chain (fold_append_chain (fold_append_chain
-      (fold_append_chain (fold_append_chain (fold_append_chain (fold_append_chain
-      (fold_append_chain (fold_append_chain (fold_append_chain (fold_append_chain
-      (fold_append_chain (fold_append_chain (fold_append_chain hfold0 hd0) hd1) hd2) hd3)
-      hd4) hd5) htHead') ha0) ha1) ha2) ha3) ha4) ha5) htBump') htLin'
+  have hfoldAll := fold_oxNodeBlocks cfg sig s0 s1 s2 s3 acc0 acc1 acc2 acc3 acc4 acc5 acc6 accH
+    accA0 accA1 accA2 accA3 accA4 accA5 accB ff fs hfold0 lb0 hf0 lb1 hf1 lb2 hf2 lb3 hf3 lb4
+    hf4 lb5 hf5 lb6 htHead hlenH hfa0 hlenA0 hfa1 hlenA1 hfa2 hlenA2 hfa3 hlenA3
+    hfa4 hlenA4 hfa5 hlenA5 hfoldB hlenB htLin
   -- Pointwise algebraic closure via `vol4f_eq` + `gchi_eq_lin` + `lmfun_eq_zero'`!
-  refine ⟨l10, [l9, l8, l7, l6, l5, l4, l3, l2, l1, l0] ++ accB, hfoldAll, ?_⟩
+  refine ⟨ff, fs, hfoldAll, ?_⟩
   intro x hx
-  have hwt : ∀ i : Fin 6,
-      (if cfg.lmMask i then (gchi0R + x i * gchi1R) * (-gR) else (4 * mm1 / Real.pi) * (-gR))
-      = (-gR) * (4 * mm1 / Real.pi - (8 * mm2 / Real.pi) * lmfun (x i / 2)) := by
-    intro i
-    have hlm := hroot.lm_ok x hx i
-    cases hm : cfg.lmMask i
-    · simp only [hm, Bool.false_eq_true, ite_false] at hlm ⊢
-      rw [lmfun_eq_zero' (by linarith)]
-      ring
-    · simp only [hm, ite_true] at hlm ⊢
-      have hg := gchi_eq_lin (y := x i) (by linarith)
-      rw [← hg]; unfold gchi gchi0R gchi1R; ring
-  simp only [l10, l9, l7, l6, l4, l2, l1, l0, heqb x, heqa5 x, heqa4 x, heqa3 x, heqa2 x, heqa1 x,
+  have hwt := oxNode_weight hroot x hx gR
+  simp only [hff x, heqb x, heqa5 x, heqa4 x, heqa3 x, heqa2 x, heqa1 x,
     heqa0 x,
-             th4, th1, heq0 x hx, heq1 x hx, heq2 x hx, heq3 x hx, heq4 x hx, heq5 x hx,
+             hth4 x, heq0 x hx, heq1 x hx, heq2 x hx, heq3 x hx, heq4 x hx, heq5 x hx,
              fin6_mk0, fin6_mk1, fin6_mk2, fin6_mk3, fin6_mk4, fin6_mk5]
   rw [hwt 0, hwt 1, hwt 2, hwt 3, hwt 4, hwt 5]
   unfold oxGenFCfg oxGenF gamma4fgcy volY volXf dihYPerm deltaXY qrVal
@@ -1237,41 +1358,51 @@ theorem mkOxNodes_vocab (cfg : OxDebtCfg) (sig : Nat) (s0 s1 s2 s3 : OxI.QR) :
   have hd : ∀ k sh b, ∀ nd ∈ dihNodes k sh b, nd.op ≤ 7 ∨ nd.op = 11 := by
     intro k sh b nd hnd
     unfold dihNodes at hnd
-    cases sh <;> simp [mk2] at hnd <;> rcases hnd with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-      | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> (dsimp only; decide)
+    cases sh <;>
+      simp only [Bool.not_false, Bool.not_true, Bool.false_eq_true, ↓reduceIte,
+        List.cons_append, List.nil_append, List.mem_cons, List.not_mem_nil, or_false] at hnd <;>
+      rcases hnd with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+      | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+      (dsimp only [mk2, mkc, mks, mk7]; decide)
   have ha : ∀ il iz k n b a d c, ∀ nd ∈ dihAccBlock il iz k n b a d c, nd.op ≤ 7 ∨ nd.op = 11 := by
     intro il iz k n b a d c nd hnd
     unfold dihAccBlock at hnd
-    cases il <;> cases iz <;> simp [mk2] at hnd <;> rcases hnd with rfl | rfl | rfl | rfl | rfl |
-      rfl <;> (dsimp only; decide)
+    cases il <;> cases iz <;>
+      simp only [Bool.not_false, Bool.not_true, Bool.false_eq_true, ↓reduceIte,
+        List.cons_append, List.nil_append, List.mem_cons, List.not_mem_nil, or_false] at hnd <;>
+      rcases hnd with rfl | rfl | rfl | rfl | rfl |
+      rfl <;> (dsimp only [mk2, mkc, mks, mk7]; decide)
   have hb : ∀ a b, ∀ nd ∈ bumpNodes a b, nd.op ≤ 7 ∨ nd.op = 11 := by
     intro a b nd hnd
     unfold bumpNodes at hnd
-    simp [mk2, mkc] at hnd
-    rcases hnd with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> (dsimp
-      only; decide)
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hnd
+    rcases hnd with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+      (dsimp only [mk2, mkc, mks, mk7]; decide)
   intro nd hnd
   unfold mkOxNodes at hnd
-  extract_lets n0 b0 d0 idx0 b1 d1 idx1 b2 d2 idx2 b3 d3 idx3 b4 d4 idx4 b5 d5 idx5 base' cVol cG
-    cNegG tHead negGIdx bIdx a0 c1 a1 c2 a2 c3 a3 c4 a4 c5 a5 c6 tBump curLin' accBeforeLin tLin at
-    hnd
+  extract_lets n0 b0 d0 idx0 b1 d1 idx1 b2 d2 idx2 b3 d3 idx3 b4 d4 idx4 b5 d5 idx5 base'
+    cVol cG cNegG tHead negGIdx bIdx a0 c1 a1 c2 a2 c3 a3 c4 a4 c5 a5 c6 tBump curLin'
+    accBeforeLin tLin at hnd
   simp only [List.mem_append] at hnd
   rcases hnd with (((((((((((((((h | h) | h) | h) | h) | h) | h) | h) | h) | h) | h) | h) | h) | h)
     | h) | h)
   · dsimp only [n0] at h; unfold preludeNodes at h
-    simp [mk2, mkc, mks, mk7] at h
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at h
     rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
       | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
       rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-      | rfl | rfl | rfl | rfl | rfl <;> (dsimp only; decide)
+      | rfl | rfl | rfl | rfl | rfl <;>
+        (dsimp only [mk2, mkc, mks, mk7]; decide)
   · exact hd _ _ _ nd h
   · exact hd _ _ _ nd h
   · exact hd _ _ _ nd h
   · exact hd _ _ _ nd h
   · exact hd _ _ _ nd h
   · exact hd _ _ _ nd h
-  · dsimp only [tHead] at h; simp [mk2, mkc] at h; rcases h with rfl | rfl | rfl | rfl | rfl | rfl |
-    rfl <;> (dsimp only; decide)
+  · dsimp only [tHead] at h
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at h
+    rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+      (dsimp only [mk2, mkc, mks, mk7]; decide)
   · exact ha _ _ _ _ _ _ _ _ nd h
   · exact ha _ _ _ _ _ _ _ _ nd h
   · exact ha _ _ _ _ _ _ _ _ nd h
@@ -1280,11 +1411,13 @@ theorem mkOxNodes_vocab (cfg : OxDebtCfg) (sig : Nat) (s0 s1 s2 s3 : OxI.QR) :
   · exact ha _ _ _ _ _ _ _ _ nd h
   · dsimp only [tBump] at h
     cases hbm : cfg.hasBump
-    · simp [hbm] at h
-    · simp [hbm] at h; exact hb _ _ nd h
-  · dsimp only [tLin] at h; simp [mk2, mkc] at h
-    rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> (dsimp only;
-      decide)
+    · simp only [hbm, Bool.false_eq_true, ↓reduceIte, List.not_mem_nil] at h
+    · simp only [hbm, ↓reduceIte] at h
+      exact hb _ _ nd h
+  · dsimp only [tLin] at h
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at h
+    rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+      (dsimp only [mk2, mkc, mks, mk7]; decide)
 
 theorem checkCompactLeaf_sound {cfg : OxDebtCfg} {root : CBox6} (hroot : OxRootCond cfg root)
     {lf : CompactLeaf} (hchk : checkCompactLeaf cfg root lf = true) :
@@ -1311,18 +1444,27 @@ private theorem oxGenFCfg_perm (cfg : OxDebtCfg) (p : Fin 3) (x : Fin 6 → ℝ)
     oxGenFCfg cfg (fun i => x (oxIdxOf p i)) = oxGenFCfg cfg x := by
   unfold oxGenFCfg
   match p with
-  | ⟨0, _⟩ =>
-    have h : (fun i => x (oxIdxOf ⟨0, by decide⟩ i)) = oxPerm1 x := by rw [show oxIdxOf ⟨0, by
-      decide⟩ = oxIdx1 from cOxIdx1_eq]; exact (oxPerm1_eq x).symm
-    rw [h]; exact oxGenF_perm1 _ _ _ _ _ _ x
-  | ⟨1, _⟩ =>
-    have h : (fun i => x (oxIdxOf ⟨1, by decide⟩ i)) = oxPerm2 x := by rw [show oxIdxOf ⟨1, by
-      decide⟩ = oxIdx2 from cOxIdx2_eq]; exact (oxPerm2_eq x).symm
-    rw [h]; exact oxGenF_perm2 _ _ _ _ _ _ x
-  | ⟨2, _⟩ =>
-    have h : (fun i => x (oxIdxOf ⟨2, by decide⟩ i)) = oxPerm3 x := by rw [show oxIdxOf ⟨2, by
-      decide⟩ = oxIdx3 from cOxIdx3_eq]; exact (oxPerm3_eq x).symm
-    rw [h]; exact oxGenF_perm3 _ _ _ _ _ _ x
+  | ⟨0, hi⟩ =>
+    have h : (fun i => x (oxIdxOf ⟨0, hi⟩ i)) = oxPerm1 x := by
+      change (fun i => x (cOxIdx1 i)) = oxPerm1 x
+      rw [cOxIdx1_eq]
+      exact (oxPerm1_eq x).symm
+    rw [h]
+    exact oxGenF_perm1 _ _ _ _ _ _ x
+  | ⟨1, hi⟩ =>
+    have h : (fun i => x (oxIdxOf ⟨1, hi⟩ i)) = oxPerm2 x := by
+      change (fun i => x (cOxIdx2 i)) = oxPerm2 x
+      rw [cOxIdx2_eq]
+      exact (oxPerm2_eq x).symm
+    rw [h]
+    exact oxGenF_perm2 _ _ _ _ _ _ x
+  | ⟨2, hi⟩ =>
+    have h : (fun i => x (oxIdxOf ⟨2, hi⟩ i)) = oxPerm3 x := by
+      change (fun i => x (cOxIdx3 i)) = oxPerm3 x
+      rw [cOxIdx3_eq]
+      exact (oxPerm3_eq x).symm
+    rw [h]
+    exact oxGenF_perm3 _ _ _ _ _ _ x
 
 theorem checkCompactTree_sound {cfg : OxDebtCfg} (certBoxes : Array CBox6)
     (hcert : ∀ idx (h : idx < certBoxes.size), ∀ x, (certBoxes[idx]).mem x → 0 < oxGenFCfg cfg x) :
@@ -1363,13 +1505,17 @@ theorem checkCompactTree_sound {cfg : OxDebtCfg} (certBoxes : Array CBox6)
       · refine checkCompactTree_sound certBoxes hcert l (boxSplitLeft cur d c) hchk.1 x (fun i =>
         ?_)
         by_cases hid : i = d
-        · subst hid; simp [boxSplitLeft]; exact ⟨(hx i).1, hle⟩
-        · simp [boxSplitLeft, hid]; exact hx i
+        · subst hid
+          change (qrVal (cur.lo i) : ℝ) ≤ x i ∧ x i ≤ (qrVal (if i = i then c else cur.hi i) : ℝ)
+          simpa only [eq_self, ite_true] using And.intro (hx i).1 hle
+        · simpa only [boxSplitLeft, ite_eq_right hid] using hx i
       · refine checkCompactTree_sound certBoxes hcert r (boxSplitRight cur d c) hchk.2 x (fun i =>
         ?_)
         by_cases hid : i = d
-        · subst hid; simp [boxSplitRight]; exact ⟨hge, (hx i).2⟩
-        · simp [boxSplitRight, hid]; exact hx i
+        · subst hid
+          change (qrVal (if i = i then c else cur.lo i) : ℝ) ≤ x i ∧ x i ≤ (qrVal (cur.hi i) : ℝ)
+          simpa only [eq_self, ite_true] using And.intro hge (hx i).2
+        · simpa only [boxSplitRight, ite_eq_right hid] using hx i
 
 /-- **MASTER ONE-SHOT OX DEBT CLOSURE THEOREM**:
 Given `checkOxRootB = true`, all leaf batches verified (`checkLeafBatch = true`),

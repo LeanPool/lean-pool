@@ -885,7 +885,7 @@ private theorem sMulG56K_eq (av bv : SI) (ag bg : SVec6) :
     sMulG56K av bv ag bg = sMulG56 av bv ag bg := by
   unfold sMulG56K sMulG56; simp only [siAddK_eq, siMul56K_eq]
 
-private theorem sMulE56K_eq (VA VB ae be pai paj pbi pbj : SI) :
+theorem sMulE56K_eq (VA VB ae be pai paj pbi pbj : SI) :
     sMulE56K VA VB ae be pai paj pbi pbj = sMulE56 VA VB ae be pai paj pbi pbj := by
   unfold sMulE56K sMulE56; simp only [siAddK_eq, siMul56K_eq]
 
@@ -897,7 +897,7 @@ private theorem sMulLinHK_eq (a : SBoxA) (PA PB : SVec6) : sMulLinHK a PA PB = s
   unfold sMulLinHK sMulLinH
   simp only [bool_casesOn_ite, sMulELin56K_eq]
 
-private theorem sMulFullHK_eq (a : SBoxA) (VA VB : SI) (PA PB : SVec6) (ae be : SHess6) :
+theorem sMulFullHK_eq (a : SBoxA) (VA VB : SI) (PA PB : SVec6) (ae be : SHess6) :
     sMulFullHK a VA VB PA PB ae be = sMulFullH a VA VB PA PB ae be := by
   rcases ae with ⟨a0, a3, a4, a5⟩; rcases be with ⟨b0, b3, b4, b5⟩
   unfold sMulFullHK sMulFullH
@@ -936,10 +936,10 @@ private theorem sUnaryLinHK_eq (a : SBoxA) (S g : SVec6) : sUnaryLinHK a S g = s
   unfold sUnaryLinHK sUnaryLinH
   simp only [bool_casesOn_ite, siMul56K_eq]
 
-private theorem sUEH56K_eq (uFb ae pai sj : SI) : sUEH56K uFb ae pai sj = sUEH56 uFb ae pai sj := by
+theorem sUEH56K_eq (uFb ae pai sj : SI) : sUEH56K uFb ae pai sj = sUEH56 uFb ae pai sj := by
   unfold sUEH56K sUEH56; simp only [siAddK_eq, siMul56K_eq]
 
-private theorem sUnaryFullHK_eq (a : SBoxA) (uFb : SI) (S PA : SVec6) (e : SHess6) :
+theorem sUnaryFullHK_eq (a : SBoxA) (uFb : SI) (S PA : SVec6) (e : SHess6) :
     sUnaryFullHK a uFb S PA e = sUnaryFullH a uFb S PA e := by
   rcases e with ⟨e0, e3, e4, e5⟩
   unfold sUnaryFullHK sUnaryFullH

@@ -207,8 +207,8 @@ private theorem iyMul_encl {b : CBox6} {f g : (Fin 6 → ℝ) → ℝ} {A B : AJ
     (hA : AEncl b f A) (hB : AEncl b g B) :
     AEncl b (fun x => f x * g x) (iyMul (mkSBox56 b) A B) :=
   aMulWith_encl hA hB
-    (fun x hx => (aCalcVBPB_mem hA hx).1) (fun i x hx => (aCalcVBPB_mem hA hx).2 i)
-    (fun x hx => (aCalcVBPB_mem hB hx).1) (fun i x hx => (aCalcVBPB_mem hB hx).2 i)
+    (fun _ hx => (aCalcVBPB_mem hA hx).1) (fun i _ hx => (aCalcVBPB_mem hA hx).2 i)
+    (fun _ hx => (aCalcVBPB_mem hB hx).1) (fun i _ hx => (aCalcVBPB_mem hB hx).2 i)
 
 private theorem iyQuad_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ}
     (hA : AEncl b f A) : AEncl b (fun x => 4 * f x) (iyQuad A) :=
@@ -363,7 +363,7 @@ theorem evalIyouHSliceAJ_encl {b : CBox6} {sq : List QR} {R : AJ}
     have hdh := aAdd_encl (iyMul_encl (iyLm_encl hy4) hdih4) (iyQuad_encl hdih2)
     exact aEncl_of_ev (aAdd_encl (aSub_encl hvol (aMulK_encl hs siC1Iyou_mem)) (aMulK_encl hdh
       siC2Iyou_mem))
-      fun _ _ => Filter.Eventually.of_forall fun _ => by unfold target_hSlice; ring
+      fun _ _ => Filter.Eventually.of_forall fun _ => by unfold target_hSlice; ring_nf
   | [] | [_] | [_, _] | [_, _, _] | [_, _, _, _] | [_, _, _, _, _] | [_, _, _, _, _, _] | [_, _, _,
     _, _, _, _]
   | _ :: _ :: _ :: _ :: _ :: _ :: _ :: _ :: _ :: _ => simp [evalIyouHSliceAJ] at hok
@@ -465,11 +465,11 @@ theorem checkIyouTree_sound (sp : IyouSpec) (box : CBox6) (tree : IyouTree)
     by_cases hxc : x dim ≤ (V2Sound.qrToQ cut : ℝ)
     · refine ihl (boxSplitLeft box dim cut) hl x fun i => ?_
       by_cases hi : i = dim
-      · subst hi; simp only [boxSplitLeft, boxMemV2, ↓reduceIte]; exact ⟨(hx i).1, hxc⟩
+      · subst hi; simp only [boxSplitLeft, ↓reduceIte]; exact ⟨(hx i).1, hxc⟩
       · simpa [boxSplitLeft, boxMemV2, hi] using hx i
     · refine ihr (boxSplitRight box dim cut) hr x fun i => ?_
       by_cases hi : i = dim
-      · subst hi; simp only [boxSplitRight, boxMemV2, ↓reduceIte]; exact ⟨le_of_not_ge hxc, (hx
+      · subst hi; simp only [boxSplitRight, ↓reduceIte]; exact ⟨le_of_not_ge hxc, (hx
         i).2⟩
       · simpa [boxSplitRight, boxMemV2, hi] using hx i
 

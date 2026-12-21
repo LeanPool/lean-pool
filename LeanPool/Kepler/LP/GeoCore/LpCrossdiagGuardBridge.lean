@@ -492,7 +492,7 @@ theorem sigmaFanDelete1 {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E) {v w 
     ext z
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
     tauto
-  -- <unk>E(w') = v (double-shot +(v) = w'; S2 = {v}
+  -- The singleton restricted neighborhood fixes the successor.
   have hw''v_of : setOfEdge w V E2 = {v} -> sigmaFan 0 V E w w' = v := by
     intro hS2eq
     have hSeven := hSeven_of hS2eq
@@ -704,7 +704,7 @@ theorem azimDartSumDelete_core {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E
       have h := hw'min w'' hw''S hw''ne_v
       rwa [← hw'] at h
     exact sum2_azim_fan hfan hwvE hww'E hww''E hle
-  · -- Degenerated branch: E2 Neighbourhood = {v}, S = {v, w'}, <unk>E(w') = v, both of which are 2 kilos
+  · -- The restricted neighborhood is a singleton and the full neighborhood has two vertices.
     have hcard2le : (setOfEdge w V E2).ncard ≤ 1 := Nat.le_of_not_gt hcard2
     have hS2eq : setOfEdge w V E2 = {v} :=
       eq_singleton_of_ncard_le_one hvS2 hfinS2 hcard2le
@@ -810,7 +810,7 @@ def CrossdiagNumCore (ctx : LpGeoCtx) (i : Nat) : Prop :=
 /-! ## §3 Reduction of `CrossdiagFanCore` to the Numeric Core -/
 
 /--
-** `crossdiag` fan core supply**: `CrossdiagNumCore` <unk>`CrossdiagFanCore`
+Constructs `CrossdiagFanCore` from `CrossdiagNumCore`.
 (Consumer repository `GapDict` interface with row probe; all geometric chains proven, zero justice):
 
 1. `d = g (dk 3 i) ∈ dart1`; `FullySurrounded` (`ctx.hlpfan`) to
@@ -1184,7 +1184,7 @@ theorem crossdiagNumCoreG_of_lpIneqs (ctx : LpGeoCtx)
 /-! ## §6 `r`-Form + Guards Imply `CrossdiagNumCore` (Monotone Lift `r → y4'`) -/
 
 /--
-**r + 5 guard <unk> Unconditional `CrossdiagNumCore`**: HOL `dih_y_mono_le4`
+Flyspeck `dih_y_mono_le4` gives the dihedral monotonicity used by the cross-diagonal guard.
 _Other Organiser Replay - `dih_y_mono_p22` to raise `dihY(r)` to `dihY(y4′)`
 (`r = min(y4',3) ≤ y4'`), `diag_le + diag_hi` for `y4′_lin ≤ r` to make linear items
 Flyspeck references: `−(y4_lin−√8)`, `Δ>0`, `r`, `Δ≥0`, `y4′`.
@@ -1317,7 +1317,7 @@ theorem crossdiagNumCore_of_numCoreG (ctx : LpGeoCtx) {i : Nat}
 
 /--
 **fan core `1085358243` entry from `hlpineq` + 5 guard**: `LpIneqs`
-+`CrossdiagGuard` <unk>`CrossdiagFanCore` (Internal Pass § 5/ § 6 + has landed)
+and `CrossdiagGuard` supply `CrossdiagFanCore`
 `crossdiagFanCore_of_numCore`).
 -/
 theorem crossdiagFanCore_of_lpIneqs_guard (ctx : LpGeoCtx)

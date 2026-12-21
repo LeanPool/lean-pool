@@ -26,9 +26,9 @@ Model effects are given in the saturation syntax of `drop` / `take`).
 def u2rotL {α : Type} (xs : List α) (i : Nat) : List α := xs.drop i ++ xs.take i
 
 /--
-The Lean Mirror for `split_list`: the first face of the dart cycle with `dart` was replaced -
-rotatateL to dart before rotatateR 1 (dart to (1,2) position), length <unk>3 preservation,
-Otherwise cut to `rf.take 3` and `rf.head :: rf.drop 2`; the rest is reserved in original order.
+Flyspeck's `split_list` rotates the face containing the dart so that the dart occupies
+positions 1 and 2. A face of length at most three is kept. A longer face is replaced
+by `rf.take 3` and `rf.head :: rf.drop 2`, leaving the other faces in order.
 `dart` does not return to the original table on any face (Python side is abnormal; this definition
 takes the full function so that
 `cgU2` can be calculated everywhere - SELFCHECK ensures that the real split does not touch the arm.

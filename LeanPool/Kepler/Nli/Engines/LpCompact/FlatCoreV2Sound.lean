@@ -1263,7 +1263,7 @@ private theorem sMulLinH_get (a : SBoxA) (PA PB : SVec6) {i j : Fin 6}
       else sMulELin56 (PA.get j) (PA.get i) (PB.get j) (PB.get i) := by
   fin_cases i <;> fin_cases j <;> simp_all [sMulLinH, SHess6.get, SBoxA.get, SVec6.get]
 
-private theorem sMulFullH_get (a : SBoxA) (VA VB : SI) (PA PB : SVec6) (ae be : SHess6)
+theorem sMulFullH_get (a : SBoxA) (VA VB : SI) (PA PB : SVec6) (ae be : SHess6)
     {i j : Fin 6} (hi : a.get i = true) (hj : a.get j = true) :
     (sMulFullH a VA VB PA PB ae be).get i j =
       if j.val ≤ i.val then sMulE56 VA VB (ae.get i j) (be.get i j) (PA.get i) (PA.get j) (PB.get i)
@@ -1434,7 +1434,7 @@ private theorem sUnaryLinH_get (a : SBoxA) (S g : SVec6) {i j : Fin 6}
       else siMul56 (S.get i) (g.get j) := by
   fin_cases i <;> fin_cases j <;> simp_all [sUnaryLinH, SHess6.get, SBoxA.get, SVec6.get]
 
-private theorem sUnaryFullH_get (a : SBoxA) (uFb : SI) (S PA : SVec6) (e : SHess6)
+theorem sUnaryFullH_get (a : SBoxA) (uFb : SI) (S PA : SVec6) (e : SHess6)
     {i j : Fin 6} (hi : a.get i = true) (hj : a.get j = true) :
     (sUnaryFullH a uFb S PA e).get i j =
       if j.val ≤ i.val then sUEH56 uFb (e.get i j) (PA.get i) (S.get j)

@@ -114,8 +114,9 @@ theorem oxD2WingTarget_congr {cfg1 cfg2 : OxDebtCfg} {x : Fin 6 → ℝ}
     (hg : cfg1.gHalf = cfg2.gHalf) (hlm : cfg1.lmMask = cfg2.lmMask)
     (hB : (qrVal cfg1.cB : ℝ) = (qrVal cfg2.cB : ℝ)) :
     oxD2WingTarget cfg1 x = oxD2WingTarget cfg2 x := by
-  have hc : ∀ k : Fin 6, oxDerivCoef cfg1 k x = oxDerivCoef cfg2 k x := fun k => by unfold
-    oxDerivCoef; simp [hg, hlm, hB]
+  have hc : ∀ k : Fin 6, oxDerivCoef cfg1 k x = oxDerivCoef cfg2 k x := fun k => by
+    unfold oxDerivCoef
+    simp [hg, hlm, hB]
   unfold oxD2WingTarget oxDerivAlg2; simp only [hg, hc]
 
 theorem oxD2WingTarget_convex_B {cfgLo cfgHi cfg : OxDebtCfg} {x : Fin 6 → ℝ} {t : ℝ}
@@ -150,8 +151,10 @@ theorem oxD2WingTarget_pos_of_endpoints {cfgLo cfgHi cfg : OxDebtCfg} {x : Fin 6
     have hden : 0 < (qrVal cfgHi.cB : ℝ) - (qrVal cfgLo.cB : ℝ) := by linarith
     have ht0 : 0 ≤ t := div_nonneg (by linarith) (le_of_lt hden)
     have ht1 : t ≤ 1 := (div_le_one hden).mpr (by linarith)
-    rw [oxD2WingTarget_convex_B (t := t) hg1 hg2 hlm1 hlm2 (by dsimp only [t]; field_simp [ne_of_gt
-      hden]; ring)]
+    rw [oxD2WingTarget_convex_B (t := t) hg1 hg2 hlm1 hlm2 (by
+      dsimp only [t]
+      field_simp [ne_of_gt hden]
+      ring)]
     rcases eq_or_lt_of_le ht0 with ht0' | ht0'
     · rw [← ht0']; linarith
     · linarith [mul_nonneg (show 0 ≤ 1 - t by linarith) (le_of_lt hposLo), mul_pos ht0' hposHi]
@@ -284,11 +287,12 @@ theorem oxDeriv2_hasDerivAt_y2 (cfg : OxDebtCfg) (x : Fin 6 → ℝ)
   have hsD_ne : Real.sqrt (deltaXY x) ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr hd)
   have hd_sD : HasDerivAt (fun t => Real.sqrt (deltaXY (Function.update x 1 t)))
       (2 * x 1 * dXPartY 1 x / (2 * Real.sqrt (deltaXY x))) (x 1) := by
-    simpa [Function.update_eq_self] using (poly_deriv_y2_delta x).sqrt (by simpa
-      [Function.update_eq_self] using hD_ne)
+    simpa [Function.update_eq_self] using (poly_deriv_y2_delta x).sqrt (by
+      simpa [Function.update_eq_self] using hD_ne)
   have htot := ((hd_alg2.div hd_sD (by simpa [Function.update_eq_self] using hsD_ne)).add_const
     (qrVal cfg.cBb : ℝ)).sub
-    ((dihY_hasDerivAt_y1 (x 1) (x 2) (x 0) (x 4) (x 5) (x 3) (hpos 1) (by rw [g4d_deltaY_p231564];
+    ((dihY_hasDerivAt_y1 (x 1) (x 2) (x 0) (x 4) (x 5) (x 3) (hpos 1) (by
+      rw [g4d_deltaY_p231564]
       exact hd)).const_mul (gchi1R * gR))
   refine htot.congr_deriv ?_
   simp only [Pi.add_apply, Pi.mul_apply, Pi.inv_apply, id_eq, Function.update_eq_self]
@@ -464,15 +468,15 @@ private theorem g_old {m acc : List ((Fin 6 → ℝ) → ℝ)} {base k : Nat} {v
   rw [idxG_app_lt' hb hk, hv]
 
 private theorem g_new {m acc : List ((Fin 6 → ℝ) → ℝ)} {base j : Nat} {v : (Fin 6 → ℝ) → ℝ}
-    (hb : acc.length = base) (hj : j < m.length := by simp only [List.length_cons, List.length_nil];
-      omega)
+    (hb : acc.length = base) (hj : j < m.length := by
+      first | decide | (dsimp only [List.length]; decide))
     (hv : OxI.nthOptG m (m.length - 1 - j) = some v := by rfl) :
     OxI.idxGetG (m ++ acc) (base + j) = some v := by
   rw [idxG_app_off hb hj, hv]
 
 private theorem g_new0 {m acc : List ((Fin 6 → ℝ) → ℝ)} {base : Nat} {v : (Fin 6 → ℝ) → ℝ}
-    (hb : acc.length = base) (hj : 0 < m.length := by simp only [List.length_cons, List.length_nil];
-      omega)
+    (hb : acc.length = base) (hj : 0 < m.length := by
+      first | decide | (dsimp only [List.length]; decide))
     (hv : OxI.nthOptG m (m.length - 1) = some v := by rfl) :
     OxI.idxGetG (m ++ acc) base = some v := by
   simpa using g_new hb hj (by simpa using hv)
@@ -721,6 +725,63 @@ private theorem fold_algTail_d2 {cfg : OxDebtCfg} {bAlg c0 c1 c2 c3 c4 c5 : Nat}
     by rw [idxG_app_off hl2 (by rw [hmAlgLen]; omega), show OxI.nthOptG mAlg (mAlg.length - 1 - 36)
       = some a36 from rfl, e36]⟩
 
+private theorem wingTailPrefixFunctions (cfg : OxDebtCfg) :
+    ∃ w0 w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 w20 w21 w22 w23 w24 :
+      (Fin 6 → ℝ) → ℝ,
+      w0 = (fun x => (deltaXY x)⁻¹) ∧
+      w1 = (fun _ => gchi1R * -(if cfg.gHalf then (1 : ℝ) / 2 else 1)) ∧
+      w2 = (fun x => x 1 * 2) ∧
+      w3 = (fun x => x 3 * x 3 + x 4 * x 4) ∧
+      w4 = (fun x => w3 x - x 5 * x 5) ∧
+      w5 = (fun x => w2 x * w4 x) ∧
+      w6 = (fun x => x 1 * (x 4 * x 4)) ∧
+      w7 = (fun _ : Fin 6 → ℝ => (-4 : ℝ)) ∧
+      w8 = (fun x => w6 x * w7 x) ∧
+      w9 = (fun x => x 5 * x 5 + x 4 * x 4) ∧
+      w10 = (fun x => w9 x - x 3 * x 3) ∧
+      w11 = (fun x => w2 x * w10 x) ∧
+      w12 = (fun x => x 0 * x 0 + x 4 * x 4) ∧
+      w13 = (fun x => w12 x - x 2 * x 2) ∧
+      w14 = (fun x => w2 x * w13 x) ∧
+      w15 = (fun x => x 2 * x 2 + x 4 * x 4) ∧
+      w16 = (fun x => w15 x - x 0 * x 0) ∧
+      w17 = (fun x => w2 x * w16 x) ∧
+      w18 = (fun x => x 1 * 4) ∧
+      w19 = (fun x => x 0 * x 0 + x 5 * x 5) ∧
+      w20 = (fun x => w19 x - x 1 * x 1) ∧
+      w21 = (fun x => w18 x * w20 x) ∧
+      w22 = (fun x => x 2 * x 2 + x 3 * x 3) ∧
+      w23 = (fun x => w22 x - x 1 * x 1) ∧
+      w24 = (fun x => w18 x * w23 x) := by
+  obtain ⟨w0, hw0⟩ := opaque_fn (fun x => (deltaXY x)⁻¹)
+  obtain ⟨w1, hw1⟩ := opaque_fn (fun _ => gchi1R * -(if cfg.gHalf then (1 : ℝ) / 2 else 1))
+  obtain ⟨w2, hw2⟩ := opaque_fn (fun x => x 1 * 2)
+  obtain ⟨w3, hw3⟩ := opaque_fn (fun x => x 3 * x 3 + x 4 * x 4)
+  obtain ⟨w4, hw4⟩ := opaque_fn (fun x => w3 x - x 5 * x 5)
+  obtain ⟨w5, hw5⟩ := opaque_fn (fun x => w2 x * w4 x)
+  obtain ⟨w6, hw6⟩ := opaque_fn (fun x => x 1 * (x 4 * x 4))
+  obtain ⟨w7, hw7⟩ := opaque_fn (fun _ : Fin 6 → ℝ => (-4 : ℝ))
+  obtain ⟨w8, hw8⟩ := opaque_fn (fun x => w6 x * w7 x)
+  obtain ⟨w9, hw9⟩ := opaque_fn (fun x => x 5 * x 5 + x 4 * x 4)
+  obtain ⟨w10, hw10⟩ := opaque_fn (fun x => w9 x - x 3 * x 3)
+  obtain ⟨w11, hw11⟩ := opaque_fn (fun x => w2 x * w10 x)
+  obtain ⟨w12, hw12⟩ := opaque_fn (fun x => x 0 * x 0 + x 4 * x 4)
+  obtain ⟨w13, hw13⟩ := opaque_fn (fun x => w12 x - x 2 * x 2)
+  obtain ⟨w14, hw14⟩ := opaque_fn (fun x => w2 x * w13 x)
+  obtain ⟨w15, hw15⟩ := opaque_fn (fun x => x 2 * x 2 + x 4 * x 4)
+  obtain ⟨w16, hw16⟩ := opaque_fn (fun x => w15 x - x 0 * x 0)
+  obtain ⟨w17, hw17⟩ := opaque_fn (fun x => w2 x * w16 x)
+  obtain ⟨w18, hw18⟩ := opaque_fn (fun x => x 1 * 4)
+  obtain ⟨w19, hw19⟩ := opaque_fn (fun x => x 0 * x 0 + x 5 * x 5)
+  obtain ⟨w20, hw20⟩ := opaque_fn (fun x => w19 x - x 1 * x 1)
+  obtain ⟨w21, hw21⟩ := opaque_fn (fun x => w18 x * w20 x)
+  obtain ⟨w22, hw22⟩ := opaque_fn (fun x => x 2 * x 2 + x 3 * x 3)
+  obtain ⟨w23, hw23⟩ := opaque_fn (fun x => w22 x - x 1 * x 1)
+  obtain ⟨w24, hw24⟩ := opaque_fn (fun x => w18 x * w23 x)
+  exact ⟨w0, w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19,
+    w20, w21, w22, w23, w24, hw0, hw1, hw2, hw3, hw4, hw5, hw6, hw7, hw8, hw9, hw10, hw11, hw12,
+    hw13, hw14, hw15, hw16, hw17, hw18, hw19, hw20, hw21, hw22, hw23, hw24⟩
+
 private theorem fold_d2WingTail {cfg : OxDebtCfg} {bAlg c0 c2 c3 c4 c5 : Nat}
     {accA : List ((Fin 6 → ℝ) → ℝ)} (hdxA : DxAllInv false accA) (hlA : accA.length = bAlg + 57)
     (hb : 105 ≤ bAlg ∧ c0 < bAlg ∧ c2 < bAlg ∧ c3 < bAlg ∧ c4 < bAlg ∧ c5 < bAlg)
@@ -764,31 +825,10 @@ private theorem fold_d2WingTail {cfg : OxDebtCfg} {bAlg c0 c2 c3 c4 c5 : Nat}
   have hx3 := hdxA.pre.hx 3; have hx4 := hdxA.pre.hx 4; have hx5 := hdxA.pre.hx 5
   have hqM4 : (qrVal (⟨-4, 0⟩ : OxI.QR) : ℝ) = -4 := by norm_num [qrVal]
   have hqM2 : (qrVal (⟨-2, 0⟩ : OxI.QR) : ℝ) = -2 := by norm_num [qrVal]
-  obtain ⟨w0, hw0⟩ := opaque_fn (fun x => (deltaXY x)⁻¹)
-  obtain ⟨w1, hw1⟩ := opaque_fn (fun x => gchi1R * -(if cfg.gHalf then (1 : ℝ) / 2 else 1))
-  obtain ⟨w2, hw2⟩ := opaque_fn (fun x => x 1 * 2)
-  obtain ⟨w3, hw3⟩ := opaque_fn (fun x => x 3 * x 3 + x 4 * x 4)
-  obtain ⟨w4, hw4⟩ := opaque_fn (fun x => w3 x - x 5 * x 5)
-  obtain ⟨w5, hw5⟩ := opaque_fn (fun x => w2 x * w4 x)
-  obtain ⟨w6, hw6⟩ := opaque_fn (fun x => x 1 * (x 4 * x 4))
-  obtain ⟨w7, hw7⟩ := opaque_fn (fun _ : Fin 6 → ℝ => (-4 : ℝ))
-  obtain ⟨w8, hw8⟩ := opaque_fn (fun x => w6 x * w7 x)
-  obtain ⟨w9, hw9⟩ := opaque_fn (fun x => x 5 * x 5 + x 4 * x 4)
-  obtain ⟨w10, hw10⟩ := opaque_fn (fun x => w9 x - x 3 * x 3)
-  obtain ⟨w11, hw11⟩ := opaque_fn (fun x => w2 x * w10 x)
-  obtain ⟨w12, hw12⟩ := opaque_fn (fun x => x 0 * x 0 + x 4 * x 4)
-  obtain ⟨w13, hw13⟩ := opaque_fn (fun x => w12 x - x 2 * x 2)
-  obtain ⟨w14, hw14⟩ := opaque_fn (fun x => w2 x * w13 x)
-  obtain ⟨w15, hw15⟩ := opaque_fn (fun x => x 2 * x 2 + x 4 * x 4)
-  obtain ⟨w16, hw16⟩ := opaque_fn (fun x => w15 x - x 0 * x 0)
-  obtain ⟨w17, hw17⟩ := opaque_fn (fun x => w2 x * w16 x)
-  obtain ⟨w18, hw18⟩ := opaque_fn (fun x => x 1 * 4)
-  obtain ⟨w19, hw19⟩ := opaque_fn (fun x => x 0 * x 0 + x 5 * x 5)
-  obtain ⟨w20, hw20⟩ := opaque_fn (fun x => w19 x - x 1 * x 1)
-  obtain ⟨w21, hw21⟩ := opaque_fn (fun x => w18 x * w20 x)
-  obtain ⟨w22, hw22⟩ := opaque_fn (fun x => x 2 * x 2 + x 3 * x 3)
-  obtain ⟨w23, hw23⟩ := opaque_fn (fun x => w22 x - x 1 * x 1)
-  obtain ⟨w24, hw24⟩ := opaque_fn (fun x => w18 x * w23 x)
+  obtain ⟨w0, w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19,
+    w20, w21, w22, w23, w24, hw0, hw1, hw2, hw3, hw4, hw5, hw6, hw7, hw8, hw9, hw10, hw11, hw12,
+    hw13, hw14, hw15, hw16, hw17, hw18, hw19, hw20, hw21, hw22, hw23, hw24⟩ :=
+    wingTailPrefixFunctions cfg
   obtain ⟨w25, hw25⟩ := opaque_fn (fun x => x 4 * w1 x)
   obtain ⟨w26, hw26⟩ := opaque_fn (fun x => oxDerivCoef cfg 4 x - w25 x)
   obtain ⟨w27, hw27⟩ := opaque_fn (fun x => w26 x * x 4)
@@ -982,10 +1022,12 @@ theorem mkOxD2WingNodes_eval (cfg : OxDebtCfg) :
   obtain ⟨hc0_0, hc4_0⟩ := derivPrelude_c0_c4 acc0 hf0
   obtain ⟨acc1, hf1, hl1, hdx1⟩ := fold_dxAll hp0 hl0
   obtain ⟨mDx, hmDx⟩ := foldI_suffix dxAllNodes acc0 acc1 hf1
-  have hc0_1 : OxI.idxGetG acc1 12 = some (fun _ => (0 : ℝ)) := by rw [hmDx, idxGetI_append mDx acc0
-    12 (by omega)]; exact hc0_0
-  have hc4_1 : OxI.idxGetG acc1 16 = some (fun _ => (4 : ℝ)) := by rw [hmDx, idxGetI_append mDx acc0
-    16 (by omega)]; exact hc4_0
+  have hc0_1 : OxI.idxGetG acc1 12 = some (fun _ => (0 : ℝ)) := by
+    rw [hmDx, idxGetI_append mDx acc0 12 (by omega)]
+    exact hc0_0
+  have hc4_1 : OxI.idxGetG acc1 16 = some (fun _ => (4 : ℝ)) := by
+    rw [hmDx, idxGetI_append mDx acc0 16 (by omega)]
+    exact hc4_0
   set gR : ℝ := if cfg.gHalf then (1 : ℝ) / 2 else 1
   let fNegG : (Fin 6 → ℝ) → ℝ := fun _ => -gR
   let fB : (Fin 6 → ℝ) → ℝ := fun _ => (qrVal cfg.cB : ℝ)
@@ -1002,44 +1044,54 @@ theorem mkOxD2WingNodes_eval (cfg : OxDebtCfg) :
   obtain ⟨cm0, hfk0, hlk0, hgk0⟩ := fold_derivCoefBlock_local hdxH.pre cfg 0 103 104 (by omega) (by
     omega) hngH hbH
   set accK0 := cm0 ++ accH; have hdxK0 := hdxH.append cm0
-  have hng0 : OxI.idxGetG accK0 103 = some fNegG := by rw [idxGetI_append cm0 accH 103 (by omega)];
+  have hng0 : OxI.idxGetG accK0 103 = some fNegG := by
+    rw [idxGetI_append cm0 accH 103 (by omega)]
     exact hngH
-  have hb0 : OxI.idxGetG accK0 104 = some fB := by rw [idxGetI_append cm0 accH 104 (by omega)];
+  have hb0 : OxI.idxGetG accK0 104 = some fB := by
+    rw [idxGetI_append cm0 accH 104 (by omega)]
     exact hbH
   have hlK0 : 105 ≤ accK0.length := by simp [accK0, hlH]
   obtain ⟨cm1, hfk1, hlk1, hgk1⟩ := fold_derivCoefBlock_local hdxK0.pre cfg 1 103 104 (by simp
     [hlH]) (by simp [hlH]) hng0 hb0
   set accK1 := cm1 ++ accK0; have hdxK1 := hdxK0.append cm1
-  have hng1 : OxI.idxGetG accK1 103 = some fNegG := by rw [idxGetI_append cm1 accK0 103 (by omega)];
+  have hng1 : OxI.idxGetG accK1 103 = some fNegG := by
+    rw [idxGetI_append cm1 accK0 103 (by omega)]
     exact hng0
-  have hb1 : OxI.idxGetG accK1 104 = some fB := by rw [idxGetI_append cm1 accK0 104 (by omega)];
+  have hb1 : OxI.idxGetG accK1 104 = some fB := by
+    rw [idxGetI_append cm1 accK0 104 (by omega)]
     exact hb0
   have hlK1 : 105 ≤ accK1.length := by simp [accK1]; omega
-  obtain ⟨cm2, hfk2, hlk2, hgk2⟩ := fold_derivCoefBlock_local hdxK1.pre cfg 2 103 104 (by simp
-    [hlH]; omega) (by simp [hlH]; omega) hng1 hb1
+  obtain ⟨cm2, hfk2, hlk2, hgk2⟩ := fold_derivCoefBlock_local hdxK1.pre cfg 2 103 104
+    (by simp [hlH]; omega) (by simp [hlH]; omega) hng1 hb1
   set accK2 := cm2 ++ accK1; have hdxK2 := hdxK1.append cm2
-  have hng2 : OxI.idxGetG accK2 103 = some fNegG := by rw [idxGetI_append cm2 accK1 103 (by omega)];
+  have hng2 : OxI.idxGetG accK2 103 = some fNegG := by
+    rw [idxGetI_append cm2 accK1 103 (by omega)]
     exact hng1
-  have hb2 : OxI.idxGetG accK2 104 = some fB := by rw [idxGetI_append cm2 accK1 104 (by omega)];
+  have hb2 : OxI.idxGetG accK2 104 = some fB := by
+    rw [idxGetI_append cm2 accK1 104 (by omega)]
     exact hb1
   have hlK2 : 105 ≤ accK2.length := by simp [accK2]; omega
-  obtain ⟨cm3, hfk3, hlk3, hgk3⟩ := fold_derivCoefBlock_local hdxK2.pre cfg 3 103 104 (by simp
-    [hlH]; omega) (by simp [hlH]; omega) hng2 hb2
+  obtain ⟨cm3, hfk3, hlk3, hgk3⟩ := fold_derivCoefBlock_local hdxK2.pre cfg 3 103 104
+    (by simp [hlH]; omega) (by simp [hlH]; omega) hng2 hb2
   set accK3 := cm3 ++ accK2; have hdxK3 := hdxK2.append cm3
-  have hng3 : OxI.idxGetG accK3 103 = some fNegG := by rw [idxGetI_append cm3 accK2 103 (by omega)];
+  have hng3 : OxI.idxGetG accK3 103 = some fNegG := by
+    rw [idxGetI_append cm3 accK2 103 (by omega)]
     exact hng2
-  have hb3 : OxI.idxGetG accK3 104 = some fB := by rw [idxGetI_append cm3 accK2 104 (by omega)];
+  have hb3 : OxI.idxGetG accK3 104 = some fB := by
+    rw [idxGetI_append cm3 accK2 104 (by omega)]
     exact hb2
   have hlK3 : 105 ≤ accK3.length := by simp [accK3]; omega
-  obtain ⟨cm4, hfk4, hlk4, hgk4⟩ := fold_derivCoefBlock_local hdxK3.pre cfg 4 103 104 (by simp
-    [hlH]; omega) (by simp [hlH]; omega) hng3 hb3
+  obtain ⟨cm4, hfk4, hlk4, hgk4⟩ := fold_derivCoefBlock_local hdxK3.pre cfg 4 103 104
+    (by simp [hlH]; omega) (by simp [hlH]; omega) hng3 hb3
   set accK4 := cm4 ++ accK3; have hdxK4 := hdxK3.append cm4
-  have hng4 : OxI.idxGetG accK4 103 = some fNegG := by rw [idxGetI_append cm4 accK3 103 (by omega)];
+  have hng4 : OxI.idxGetG accK4 103 = some fNegG := by
+    rw [idxGetI_append cm4 accK3 103 (by omega)]
     exact hng3
-  have hb4 : OxI.idxGetG accK4 104 = some fB := by rw [idxGetI_append cm4 accK3 104 (by omega)];
+  have hb4 : OxI.idxGetG accK4 104 = some fB := by
+    rw [idxGetI_append cm4 accK3 104 (by omega)]
     exact hb3
-  obtain ⟨cm5, hfk5, hlk5, hgk5⟩ := fold_derivCoefBlock_local hdxK4.pre cfg 5 103 104 (by simp
-    [hlH]; omega) (by simp [hlH]; omega) hng4 hb4
+  obtain ⟨cm5, hfk5, hlk5, hgk5⟩ := fold_derivCoefBlock_local hdxK4.pre cfg 5 103 104
+    (by simp [hlH]; omega) (by simp [hlH]; omega) hng4 hb4
   set accP := cm5 ++ accK4; have hdxP := hdxK4.append cm5
   have hcm_pos : ∀ (il iz : Bool) (k n b base : Nat), 1 ≤ (derivCoefBlock il iz k n b base).length
     := fun il iz _ _ _ _ => by
@@ -1060,12 +1112,12 @@ theorem mkOxD2WingNodes_eval (cfg : OxDebtCfg) :
       List.length_append, hlH]; omega
   obtain ⟨mUa, hfUa, hlUa⟩ := fold_heronUps_local hdxP.pre 1 0 5
   let fUa : (Fin 6 → ℝ) → ℝ := fun x => upsX (x 1 * x 1) (x 0 * x 0) (x 5 * x 5)
-  set acc1' := (fUa :: mUa) ++ accP; have hl1' : acc1'.length = bAlg + 10 := by simp [acc1', hlUa,
-    bAlg]; omega
+  set acc1' := (fUa :: mUa) ++ accP
+  have hl1' : acc1'.length = bAlg + 10 := by simp [acc1', hlUa, bAlg]; omega
   obtain ⟨mUb, hfUb, hlUb⟩ := fold_heronUps_local (hdxP.append (fUa :: mUa)).pre 1 2 3
   let fUb : (Fin 6 → ℝ) → ℝ := fun x => upsX (x 1 * x 1) (x 2 * x 2) (x 3 * x 3)
-  set acc2 := (fUb :: mUb) ++ acc1'; have hl2 : acc2.length = bAlg + 20 := by simp [acc2, hlUb,
-    hl1']; omega
+  set acc2 := (fUb :: mUb) ++ acc1'
+  have hl2 : acc2.length = bAlg + 20 := by simp [acc2, hlUb, hl1']; omega
   have hdx2 := (hdxP.append (fUa :: mUa)).append (fUb :: mUb)
   have hUa_get : OxI.idxGetG acc2 (bAlg + 9) = some fUa := by
     rw [show acc2 = (fUb :: mUb) ++ acc1' from rfl, idxGetI_append _ acc1' (bAlg + 9) (by omega)]
@@ -1269,8 +1321,10 @@ private theorem ox_wing_collapse_y2_gen (cfg : OxDebtCfg) (root : CBox6)
       div_nonpos_of_nonpos_of_nonneg (by linarith [hd2 _ hmt (by simpa only [Function.update_self]
         using ht.1)]) (Real.sqrt_nonneg _)⟩
   simpa only [Function.update_eq_self] using
-    min_le_of_mono_then_concave hcut_lo hcut_hi hf_deriv hmono hconc (x 1) (by have h1 := hx 1; rw
-      [hlo1, hhi1] at h1; exact h1)
+    min_le_of_mono_then_concave hcut_lo hcut_hi hf_deriv hmono hconc (x 1) (by
+      have h1 := hx 1
+      rw [hlo1, hhi1] at h1
+      exact h1)
 
 noncomputable def cornerVec6 (k : Fin 7) (y1 y4 : ℝ) : Fin 6 → ℝ :=
   let w := cornerWingsQR k
@@ -1338,22 +1392,22 @@ theorem ox_wing_collapse_7corners_pt (cfg : OxDebtCfg) (root : CBox6)
     have hmin_w : min (oxGenFCfg cfg (Function.update y w a)) (oxGenFCfg cfg (Function.update y w
       b)) ≤ oxGenFCfg cfg y := by
       rcases hw with rfl | rfl | rfl | rfl
-      · exact ox_wing_collapse_y2_gen cfg root hroot hleU hmask1 hloW.1 hhiW.1 cut hcut_lo hcut_hi
-        hd1 hd2 hy
-      · have h1 := ox_wing_collapse_y2_gen cfg root hroot hleU hmask1 hloW.1 hhiW.1 cut hcut_lo
-        hcut_hi hd1 hd2 (hmem_perm 0 hy)
+      · exact ox_wing_collapse_y2_gen cfg root hroot hleU hmask1 hloW.1 hhiW.1 cut
+          hcut_lo hcut_hi hd1 hd2 hy
+      · have h1 := ox_wing_collapse_y2_gen cfg root hroot hleU hmask1 hloW.1 hhiW.1 cut
+          hcut_lo hcut_hi hd1 hd2 (hmem_perm 0 hy)
         have hu : ∀ v, Function.update (fun i => y (oxIdxOf 0 i)) 1 v = fun i => (Function.update y
           2 v) (oxIdxOf 0 i) := fun _ => funext fun i => by fin_cases i <;> rfl
         rwa [hu a, hu b, oxGenFCfg_perm_pub cfg 0, oxGenFCfg_perm_pub cfg 0, oxGenFCfg_perm_pub cfg
           0] at h1
-      · have h1 := ox_wing_collapse_y2_gen cfg root hroot hleU hmask1 hloW.1 hhiW.1 cut hcut_lo
-        hcut_hi hd1 hd2 (hmem_perm 1 hy)
+      · have h1 := ox_wing_collapse_y2_gen cfg root hroot hleU hmask1 hloW.1 hhiW.1 cut
+          hcut_lo hcut_hi hd1 hd2 (hmem_perm 1 hy)
         have hu : ∀ v, Function.update (fun i => y (oxIdxOf 1 i)) 1 v = fun i => (Function.update y
           4 v) (oxIdxOf 1 i) := fun _ => funext fun i => by fin_cases i <;> rfl
         rwa [hu a, hu b, oxGenFCfg_perm_pub cfg 1, oxGenFCfg_perm_pub cfg 1, oxGenFCfg_perm_pub cfg
           1] at h1
-      · have h1 := ox_wing_collapse_y2_gen cfg root hroot hleU hmask1 hloW.1 hhiW.1 cut hcut_lo
-        hcut_hi hd1 hd2 (hmem_perm 2 hy)
+      · have h1 := ox_wing_collapse_y2_gen cfg root hroot hleU hmask1 hloW.1 hhiW.1 cut
+          hcut_lo hcut_hi hd1 hd2 (hmem_perm 2 hy)
         have hu : ∀ v, Function.update (fun i => y (oxIdxOf 2 i)) 1 v = fun i => (Function.update y
           5 v) (oxIdxOf 2 i) := fun _ => funext fun i => by fin_cases i <;> rfl
         rwa [hu a, hu b, oxGenFCfg_perm_pub cfg 2, oxGenFCfg_perm_pub cfg 2, oxGenFCfg_perm_pub cfg

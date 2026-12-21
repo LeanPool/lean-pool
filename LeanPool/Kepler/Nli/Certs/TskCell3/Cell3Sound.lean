@@ -64,8 +64,10 @@ private theorem c3_solEuler_222_eq {ya yb yc : ℝ} (hya : 0 < ya) (hyb : 0 < yb
   rw [hA, hd]
   set A := ya * yb * (Real.sqrt 2 + (ya + yb) * (1 / 2)) + Real.sqrt 2 * (1 / 2) * (ya * ya + yb *
     yb - yc * yc)
-  rw [div_eq_mul_inv, div_eq_mul_inv, show (4 * A ^ 2)⁻¹ = (1 / 4) * (A⁻¹ * A⁻¹) by rw [mul_inv, sq,
-    mul_inv]; ring]
+  rw [div_eq_mul_inv, div_eq_mul_inv]
+  rw [show (4 * A ^ 2)⁻¹ = (1 / 4) * (A⁻¹ * A⁻¹) by
+    rw [mul_inv, sq, mul_inv]
+    ring]
 
 private theorem c3_dihPos_222_eq {ya yb yc : ℝ} (hya : 0 < ya) :
     dihXDivSqrtdeltaPosbranch (ya * ya) 2 (yc * yc) 2 (yb * yb) 2 =
@@ -135,30 +137,35 @@ private theorem wt2ATargetFun_closed {m4 m5 sub016 : Bool} {y : Fin 6 → ℝ}
   rw [hs2, hsy4, hsy5, hsy6]; simp only [constant6]
   have hsol1 : solEulerXDivSqrtdelta (y 4 * y 4) 2 (y 3 * y 3) 2 (y 5 * y 5) 2 = s1 := by
     have h := c3_solEuler_222_eq (yc := y 5) hy5 hy4
-    have hd : c3Delta (y 4 * y 4) (y 3 * y 3) (y 5 * y 5) = d := by simp only [d, x4, x5, x6,
-      c3Delta]; ring
+    have hd : c3Delta (y 4 * y 4) (y 3 * y 3) (y 5 * y 5) = d := by
+      simp only [d, x4, x5, x6, c3Delta]
+      ring
     simpa [s1, x4, x5, x6, hd] using h
   have hsol2 : solEulerXDivSqrtdelta (y 5 * y 5) 2 (y 4 * y 4) 2 (y 3 * y 3) 2 = s2 := by
     have h := c3_solEuler_222_eq (yc := y 3) hy6 hy5
-    have hd : c3Delta (y 5 * y 5) (y 4 * y 4) (y 3 * y 3) = d := by simp only [d, x4, x5, x6,
-      c3Delta]; ring
+    have hd : c3Delta (y 5 * y 5) (y 4 * y 4) (y 3 * y 3) = d := by
+      simp only [d, x4, x5, x6, c3Delta]
+      ring
     simpa [s2, x4, x5, x6, hd] using h
   have hsol3 : solEulerXDivSqrtdelta (y 3 * y 3) 2 (y 5 * y 5) 2 (y 4 * y 4) 2 = s3 := by
     have h := c3_solEuler_222_eq (yc := y 4) hy4 hy6
-    have hd : c3Delta (y 3 * y 3) (y 5 * y 5) (y 4 * y 4) = d := by simp only [d, x4, x5, x6,
-      c3Delta]; ring
+    have hd : c3Delta (y 3 * y 3) (y 5 * y 5) (y 4 * y 4) = d := by
+      simp only [d, x4, x5, x6, c3Delta]
+      ring
     simpa [s3, x4, x5, x6, hd] using h
   have hdih4 : dihXDivSqrtdeltaPosbranch (y 3 * y 3) 2 (y 5 * y 5) 2 (y 4 * y 4) 2 = d4 := by
     simpa [d4, d, x4, x5, x6] using c3_dihPos_222_eq (yb := y 4) (yc := y 5) hy4
   have hdih5 : dihXDivSqrtdeltaPosbranch (y 4 * y 4) 2 (y 3 * y 3) 2 (y 5 * y 5) 2 = d5 := by
     have h := c3_dihPos_222_eq (yb := y 5) (yc := y 3) hy5
-    have hd : c3Delta (y 4 * y 4) (y 5 * y 5) (y 3 * y 3) = d := by simp only [d, x4, x5, x6,
-      c3Delta]; ring
+    have hd : c3Delta (y 4 * y 4) (y 5 * y 5) (y 3 * y 3) = d := by
+      simp only [d, x4, x5, x6, c3Delta]
+      ring
     simpa [d5, x4, x5, x6, hd] using h
   have hdih6 : dihXDivSqrtdeltaPosbranch (y 5 * y 5) 2 (y 4 * y 4) 2 (y 3 * y 3) 2 = d6 := by
     have h := c3_dihPos_222_eq (yb := y 3) (yc := y 4) hy6
-    have hd : c3Delta (y 5 * y 5) (y 3 * y 3) (y 4 * y 4) = d := by simp only [d, x4, x5, x6,
-      c3Delta]; ring
+    have hd : c3Delta (y 5 * y 5) (y 3 * y 3) (y 4 * y 4) = d := by
+      simp only [d, x4, x5, x6, c3Delta]
+      ring
     simpa [d6, x4, x5, x6, hd] using h
   rw [hsol1, hsol2, hsol3, hdih4, hdih5, hdih6]
   have hl4 : lfun (y 3 * 0.5) * (8 * mm2 / Real.pi) = gchi1R * ((63 / 25 : ℝ) - y 3) := by

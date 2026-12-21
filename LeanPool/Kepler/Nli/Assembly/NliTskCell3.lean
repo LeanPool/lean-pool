@@ -36,14 +36,7 @@ namespace Kepler.Assembly
 /-! #### Component 1/6 `pack_nonlinear_non_ox3q1h` (81 entries: 7 `cell3` + 10 `TSKAJXY` + 2
 `GRKIBMP` + 62 `rest`) -/
 
-/--
-1a 1/7:HOL ineq entry `QZECFIC wt0`(ineq.hl:1372;PA21
-`bank_QZECFICwt0`, Box [1,1]3x [2.01,2hmin]x [2,2hmin]2.
-(wt0-land-432-w1, 2026-11-30): 8 cell full certificate tree (cell0 + 7 sib, w-form
-t>1 DF-FIX after cell2/4/5/6/7 Unsupposed) + R1 Formula Bridge + 8 Box Covers <unk> No Assumptions
-`Kepler.Text.TaylorSecond.Wt0Sib7.nliCell3QZECFICwt0_uncond`
-(`Kepler.Text.TaylorSecond.Wt0W.BankWt0W`, SAS III, Zero sorryAx).
--/
+/-- Flyspeck QZECFIC at weight zero, checked by the covering interval certificates. -/
 theorem nliCell3QZECFICwt0 : bank_QZECFICwt0 :=
   Kepler.Nli.Tier1Diet.W64b5b.nliCell3QZECFICwt0
 
@@ -56,33 +49,15 @@ deferred-compute.
 theorem nliCell3QZECFICwt0corner : bank_QZECFICwt0corner :=
   Kepler.Nli.TskCell3.nliCell3QZECFICwt0corner
 
-/--
-1a 3/7:HOL ineq entry `QZECFIC wt0 sqrt8`(ineq.hl:1406;PA21
-`bank_QZECFICwt0sqrt8`, Box [1,1] 3 x [2hplus,<unk>8] x [2,2hmin]2, parsing the second one
-Flyspeck references: `eta_y y4 y5 y6 ^ 2 > 2`, `FlatCoreV2`, `2^-56`, `SI`, `matan`.
-`Kepler.Nli.TskCell3.nliCell3QZECFICwt0sqrt8`).
--/
+/-- The QZECFIC weight-zero case with the upper interval ending at `√8`. -/
 theorem nliCell3QZECFICwt0sqrt8 : bank_QZECFICwt0sqrt8 :=
   Kepler.Nli.TskCell3.nliCell3QZECFICwt0sqrt8
 
-/--
-1a 4/7:HOL ineq entry `QZECFIC wt1`(ineq.hl:1425;PA21
-`bank_QZECFICwt1`, Box [<unk>2,<unk>2] 3x [2hmin,2hplus] x [2,2hmin]2, `h0cut y4`
-Parametered doubles). Asset status: ** certified (2026-11-26): D1 = 221 full volume DC certificates
-(`W1DC_*` 221 module, 8 axioms standard III per box) + endpoint monotonous assembly
-`W1DCAssemblyFinal.wt1_bank = bank_QZECFICwt1_of_core wt1_hcore`
-Flyspeck references: `W1DCAssembly<case>.case_pos`, `Wt1Glue.cover_all_flat`.
--/
+/-- The Flyspeck QZECFIC weight-one inequality (`ineq.hl:1425`). -/
 theorem nliCell3QZECFICwt1 : bank_QZECFICwt1 :=
   Kepler.Nli.Tier1Diet.W64b5b.nliCell3QZECFICwt1
 
-/--
-1a 5/7:HOL ineq entry `QZECFIC wt2 A`(ineq.hl:1443;PA21
-`bank_QZECFICwt2A`, Box [<unk>2,<unk>2] 3x [2hmin,<unk>8] 2x [2,2hmin], `h0cut y4/y5`
-Parameter double. Asset status: True certificate (27-leaf `FlatCoreV2` `2^-56` `SI` `matan`
-certificate + `eta_y² > 2`
-Angular point cropping, `Kepler.Nli.TskCell3.nliCell3QZECFICwt2A`).
--/
+/-- The Flyspeck QZECFIC weight-two inequality (`ineq.hl:1443`). -/
 theorem nliCell3QZECFICwt2A : bank_QZECFICwt2A :=
   Kepler.Nli.TskCell3.nliCell3QZECFICwt2A
 
@@ -90,10 +65,7 @@ theorem nliCell3QZECFICwt2A : bank_QZECFICwt2A :=
 /-! ## W2b Helpers: Lower Bound on `hminus` and Slot-Wise Monotonicity of `eta_y^2` on `[2*hminus,
 sqrt 8]` -/
 
-/--
-W2b service: <unk>2 Double-side stylized (self-contained; `Kepler.Interval.sqrt2_bounds` in
-In addition to the probe Import, this is the same forensic self-indication).
--/
+/-- Rational lower and upper bounds on the square root of two. -/
 private theorem w2bsqrt2 :
     (1.4142:ℝ) ≤ Real.sqrt 2 ∧ Real.sqrt 2 ≤ (1.4143:ℝ) := by
   refine ⟨?_, ?_⟩
@@ -102,11 +74,7 @@ private theorem w2bsqrt2 :
     have h2 : Real.sqrt ((1.4143:ℝ)^2) = (1.4143:ℝ) := Real.sqrt_sq (by norm_num)
     linarith
 
-/--
-Flyspeck references: `marchalQuartic x < lfun x`.
-(<unk>2 linearization: u = <unk>2 slope K(x) <unk> 0 to above 1.4143 Q in x = 1.225 −d)
-. d-Certificate-Extension-Certificate-Designation Number).
--/
+/-- On the interval `[1.2, 1.225]`, the Marchal quartic lies below `lfun`. -/
 private theorem w2bMqLtLfun (x : ℝ) (hlo : (1.2:ℝ) ≤ x) (hhi : x ≤ (1.225:ℝ)) :
     marchalQuartic x < (1.26 - x) / (0.26:ℝ) := by
   obtain ⟨hsq2lb, hsq2ub⟩ := w2bsqrt2
@@ -154,7 +122,7 @@ private theorem w2bMqLtLfun (x : ℝ) (hlo : (1.2:ℝ) ≤ x) (hhi : x ≤ (1.22
   have hQ0 : (0:ℝ) < (1.26 - x) * 0.6740661
         - 0.26 * ((1.4143 - x) * ((1.3254 - x) * (17 * x - 9 * x ^ 2 - 3))) := by
     linarith only [hQexp, t1, t2, t3, t4]
-  -- u-linear convergence: H(<unk>2) <unk> H(1.4143) = Q > 0
+  -- Use the rational upper bound on the square root of two in the linear term.
   have hsplit : (1.26 - x) * ((Real.sqrt 2 - 1) * 1.627)
         - 0.26 * ((Real.sqrt 2 - x) * ((1.3254 - x) * (17 * x - 9 * x ^ 2 - 3)))
       = (1.26 - x) * 0.6740661
@@ -275,20 +243,8 @@ private theorem w2bupsPos : ∀ x y z : ℝ, (6:ℝ) ≤ x → x ≤ 8 →
   linarith only [hform, hyz, hm, h72]
 
 /--
-1a 6/7:HOL ineq entry `CIHTIUM`(ineq.hl:1462;PA21 `bank_CIHTIUM`,
-Box [1,1] 3 x [2hmin, <unk>8] 3, concluding `eta_y y4 y5 y6 ^ 2 > 2`). Asset status:
-**W2b Pure Lean Closed** (nli-w2b-hminus 2026-10-28): `hminus` is <unk>-Definition
-(PA2 :473-475), spec Triple exposure by PA21 `mi_hminus_prop` (:1892); this element follows
-spec equation `marchalQuartic hminus = lmfun hminus` Countersigned `49/40 < hminus`
-([1.2,1.225] on marchalQuartic-lfun constant: <unk>2 <unk> [14.14142,1.4143] linear +
-Flyspeck references: `3/2 < hminus²`.
-(2401/1600 = 3/2 + 1/1600), offset by CJFZZDW slot-by-show mode: eta_y2 = a.b.c/ups
-In [4Hminus2, <unk>8]3 3-step sequence to corner (2hminus, 2hminus, 2hminus), angle value
-4hminus2/3 > 2 font arithmetic. The probe `$S/nli-w2b-hminus/probe_cihtium.log`:RC=0,
-`#print axioms Kepler.Assembly.nliCell3CIHTIUM` = Standard III
-(propext/choice/Quot. sound, zero sorryAx/native_decide).
-The statement remains unchanged word for word (only proof of +9 private w2b prefix services, see w2b
-below).
+Flyspeck CIHTIUM (`ineq.hl:1462`). Compare the squared circumradius to the box corner using the
+lower bound on `hminus`.
 -/
 theorem nliCell3CIHTIUM : bank_CIHTIUM := by
   intro y1 y2 y3 y4 y5 y6 _ _ _ _ _ _ h4l h4h h5l h5h h6l h6h
@@ -299,7 +255,7 @@ theorem nliCell3CIHTIUM : bank_CIHTIUM := by
   have hA8 : 4 * hminus ^ 2 ≤ 8 := by
     have hsq : hminus ^ 2 < (1.3:ℝ) ^ 2 := by nlinarith only [h13, hmn]
     linarith only [hsq]
-  -- x-Space Box Fact: a=y42, b=y52, c=y62 <unk> [4hminus2,8]
+  -- Each squared edge lies between `4 * hminus ^ 2` and `8`.
   have hs8 : Real.sqrt 8 * Real.sqrt 8 = 8 := Real.mul_self_sqrt (by norm_num)
   have hs8n : (0:ℝ) ≤ Real.sqrt 8 := Real.sqrt_nonneg 8
   have hsq2m : (2 * hminus) * (2 * hminus) = 4 * hminus ^ 2 := by ring
@@ -413,21 +369,11 @@ deferred-compute.
 theorem nliTskGXSA : bank_TSKAJXYGXSA :=
   Kepler.Nli.TskCell3.nliTskGXSA
 
-/--
-1b 2/10:HOL ineq entry `TSKAJXY-IYOUOBF sharp v2`(ineq.hl:242;PA21
-`bank_TSKAJXYIYOUOBFsharpv2`, Box [2hplus, <unk>8] x [2,2.001] 2 x [2,2hmin] x
-[2,2.01]2. Asset status: asset-compute.
-- NEEDS: G4 certificate launch + glue into § 2a check sheet (nli 28+127 connection main wave).
--/
+/-- The sharp TSKAJXY IYOUOBF bound from `ineq.hl:242`. -/
 theorem nliTskIYOUOBFsharpv2 : bank_TSKAJXYIYOUOBFsharpv2 :=
   Kepler.Nli.Backport3.IyouSharpV2Close.nliTskIYOUOBFsharpv2
 
-/--
-1b 3/10:HOL ineq entry `TSKAJXY-IYOUOBF sym`(ineq.hl:223;PA21
-`bank_TSKAJXYIYOUOBFsym`, Box [2hplus, <unk>8] x [2.001,2hmin]x [2,2hmin]4, distilled
-Three sequences of `y2 < y3/y5/y6`. Asset status:deferred-compute.
-- NEEDS: G4 certificate launch + glue into § 2a check sheet (nli 28+127 connection main wave).
--/
+/-- The symmetry-reduced TSKAJXY IYOUOBF bound from `ineq.hl:223`. -/
 theorem nliTskIYOUOBFsym : bank_TSKAJXYIYOUOBFsym :=
   Kepler.Nli.RestCompact.CloseW1A.nliTskIYOUOBFsym
 
@@ -454,40 +400,19 @@ Asset status: delivered-compute.
 theorem nliTskRIBCYXUsym : bank_TSKAJXYRIBCYXUsym :=
   Kepler.Nli.RestCompact.CloseW1A.nliTskRIBCYXUsym
 
-/--
-1b 6/10:HOL ineq entry `TSKAJXY-TADIAMB`(ineq.hl:127;PA21
-`bank_TSKAJXYTADIAMB`, Box [2hplus, <unk>8] 2x [2, <unk>8]4, Conclusion
-`2 < yOfX rad2X …` (outside radius squared). Asset status: deferred-compute.
-- NEEDS: G4 certificate launch + glue into § 2a check sheet (nli 28+127 connection main wave).
--/
+/-- The squared circumradius bound TSKAJXY TADIAMB from `ineq.hl:127`. -/
 theorem nliTskTADIAMB : bank_TSKAJXYTADIAMB :=
   Kepler.Nli.Backport3.Backport3PolyClose.nliTskTADIAMB
 
-/--
-1b 7/10:HOL ineq entry `TSKAJXY-WKGUESB sym`(ineq.hl:281;PA21
-`bank_TSKAJXYWKGUESBsym`, Box [2hplus, <unk>8] x [2.01,2hmin] x [2,2hmin] x
-[2hplus, <unk>8] x [2,2hmin]2, distilled in four orders). Asset status: asset-compute.
-- NEEDS: G4 certificate launch + glue into § 2a check sheet (nli 28+127 connection main wave).
--/
+/-- The symmetry-reduced TSKAJXY WKGUESB bound from `ineq.hl:281`. -/
 theorem nliTskWKGUESBsym : bank_TSKAJXYWKGUESBsym :=
   Kepler.Nli.TskCell3.nliTskWKGUESBsym
 
-/--
-1b 8/10:HOL ineq entry `TSKAJXY-XLLIPLS`(ineq.hl:304;PA21
-`bank_TSKAJXYXLLIPLS`, boxes [2hplus, <unk>8] x [2,2.01] 2 x [2hplus, 2.8] x [2,2.01] 2.
-Asset status: Certificate of authenticity (0-`sqrt`/0-`atan` Padé `[3,2]` + 143 2D `Flat56`,
-`Kepler.Nli.TskCell3.nliTskXLLIPLS`).
--/
+/-- The TSKAJXY XLLIPLS bound from `ineq.hl:304`, verified by interval certificates. -/
 theorem nliTskXLLIPLS : bank_TSKAJXYXLLIPLS :=
   Kepler.Nli.TskCell3.nliTskXLLIPLS
 
-/--
-1b 9/10:HOL ineq entry `TSKAJXY-delta_x4`(ineq.hl:341;PA21
-`bank_TSKAJXYdx4`, x-Spatial Box [4,2.012] 2 x [2.82,8] x [4,2.012] 2 x [2.82,8]).
-Benbo is closed: `deltaX4` 2nd type, block-by-box algorithm -- `mul_le_mul` 10 individual domains
-(x12 <unk> 4.04012, x2x3/x5x6 <unk> 4.0401.8, x3x6 <unk> 2.82 2.82, etc.) + linarith,
-The worst-angle combination of lower bounds <unk>58.58 > 0 (consistent excess).
--/
+/-- A lower bound on the fourth partial derivative of the tetrahedron determinant. -/
 theorem nliTskdx4 : bank_TSKAJXYdx4 := by
   intro x1 x2 x3 x4 x5 x6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
   have e : (2.01 : ℝ) ^ 2 = 4.0401 := by norm_num
@@ -518,16 +443,7 @@ theorem nliTskdx4 : bank_TSKAJXYdx4 := by
   unfold deltaX4
   linarith only [p11, p12, p13, p14, p15, p16, p23, p25, p36, p56]
 
-/--
-1b 10/10:HOL ineq entry `TSKAJXY-eulerA`(ineq.hl:324;PA21
-`bank_TSKAJXYeulerA`, x-spacebox [2.82,8] x [4,2.012]2 x [2.82,8] x [4,2.012]2).
-Benbo is closed: <unk> Monophony (`Real.le_sqrt`: <unk>1 <unk> 2.8, <unk>x2/ <unk>3 <unk>2) +
-Constant
-Interfacing - `eulerAX` Four Lined Boundaries 11.2 + 0 + 7.799 + 7.799 (first item)
-<unk>1<unk>2<unk>3 <unk>2 <unk>2 <unk>2 2,3; second linear factor x2+x3-x4 <unk>0; three/four linear
-factors
-x1+x3-x5, x1+x2-x6 <unk> 7.84+4-4-4.0401), true excess <unk>26.8.
--/
+/-- Positivity of the Euler expression over the TSKAJXY box. -/
 theorem nliTskeulerA : bank_TSKAJXYeulerA := by
   intro x1 x2 x3 x4 x5 x6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
   have e : (2.01 : ℝ) ^ 2 = 4.0401 := by norm_num
@@ -572,16 +488,7 @@ theorem nliTskBank : tsk_bank :=
     nliTskRIBCYXUsym, nliTskTADIAMB, nliTskWKGUESBsym, nliTskXLLIPLS,
     nliTskdx4, nliTskeulerA⟩
 
-/--
-Flyspeck references: merge_ineq.hl:3795.
-PackingAuto21.lean:389,`GRKIBMP A V2` + `GRKIBMP B V2`,ineq.hl:1520/1537).
-Asset status:** Both have PA21 decryption certificate closed** (2026-10-12: A V2 =
-`bank_GRKIBMPAV2_proof` h0cut 3-minute + triple angle arccos seed + mm1 double-side encirclement;
-B V2 = `bank_GRKIBMPBV2_proof` Interrecomposition + single-modular + mm1 < 4/3 Seeds - sharp
-boundary group
-Two resaidue16s, 81 notes, "1c, 2 " .
-- RESOLVED: nliGrkBank: = <unk>A V2, B V2<unk> assembly line (mechanical closure of the organizer).
--/
+/-- Assemble the GRK inequality bank from its component bounds. -/
 theorem nliGrkBank : grk_bank :=
   ⟨bank_GRKIBMPAV2_proof, bank_GRKIBMPBV2_proof⟩
 

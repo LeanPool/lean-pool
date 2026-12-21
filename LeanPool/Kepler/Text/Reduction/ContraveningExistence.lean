@@ -23,7 +23,7 @@ Provides the geometric and compactness preliminaries for `fcdjdot`:
 
 /-! ### Section: `SurroundedECTC` -/
 section
-open Classical Metric Set
+open Metric Set
 open Kepler.Geom Kepler.Text Kepler.Text.Fan Kepler.Graphs
 
 namespace Kepler.Assembly
@@ -32,6 +32,7 @@ namespace Kepler.Assembly
 
 theorem localAnnulusInequalityScriptL (V : Set V3) :
     localAnnulusInequality V ↔ scriptL V ≤ 12 := by
+  classical
   have hhl : ∀ v : V3, hl [0, v] = ‖v‖ / 2 := fun v => by
     change radV (([0, v] : List V3).toFinset : Set V3) = ‖v‖ / 2
     rw [show (([0, v] : List V3).toFinset : Set V3) = ({0, v} : Set V3) by ext x; simp,
@@ -52,6 +53,7 @@ theorem packingFiniteOfBallAnnulus {V : Set V3} (hV : Packing V)
 theorem bijScriptL {V W : Set V3} (hV : V.Finite) (f : V3 → V3)
     (hbij : Set.BijOn f V W) (hnorm : ∀ u ∈ V, ‖u‖ = ‖f u‖) :
     scriptL V = scriptL W := by
+  classical
   have hW : W.Finite := hbij.image_eq ▸ hV.image f
   simp only [scriptL, hV, hW, ↓reduceDIte]
   have himgEq : hW.toFinset = hV.toFinset.image f := by
@@ -100,6 +102,7 @@ theorem packingConfigCompact (k : ℕ) : IsCompact (packingConfig k) := by
 theorem packingConfigEnumerate {V : Set V3} (hV : Packing V) (hsub : V ⊆ ballAnnulus)
     {k : ℕ} (hk : V.ncard = k) :
     ∃ f : Fin k → V3, Set.range f = V ∧ Function.Injective f ∧ f ∈ packingConfig k := by
+  classical
   have hfin : V.Finite := packingFiniteOfBallAnnulus hV hsub
   rw [Set.ncard_eq_toFinset_card V hfin] at hk
   have he : ↥hfin.toFinset ≃ Fin k := Fintype.equivFinOfCardEq (by simpa using hk)
@@ -113,6 +116,7 @@ theorem packingConfigEnumerate {V : Set V3} (hV : Packing V) (hsub : V ⊆ ballA
 
 private theorem packingCardLe64 {V : Set V3} (hV : Packing V) (hsub : V ⊆ ballAnnulus) :
     V.ncard ≤ 64 := by
+  classical
   have hfin : V.Finite := packingFiniteOfBallAnnulus hV hsub
   set T : Finset V3 := hfin.toFinset
   have hmem : ∀ v ∈ T, v ∈ V := fun v hv => hfin.mem_toFinset.mp hv
@@ -157,6 +161,7 @@ private theorem packingCardLe64 {V : Set V3} (hV : Packing V) (hsub : V ⊆ ball
 private theorem scriptLMaxOfCard (k : ℕ) :
     ∃ W : Set V3, Packing W ∧ W ⊆ ballAnnulus ∧
       ∀ V : Set V3, Packing V → V ⊆ ballAnnulus → V.ncard = k → scriptL V ≤ scriptL W := by
+  classical
   by_cases hne : (packingConfig k).Nonempty
   · obtain ⟨z, ⟨hzann, hzdist⟩, hzmax⟩ :=
       (packingConfigCompact k).exists_isMaxOn hne (configScriptLContinuous k).continuousOn
@@ -200,10 +205,12 @@ theorem perturbationLemma (d : ℝ) (hd : 0 < d) {n : Kepler.Geom.V3} (hn : n �
   have hv0 : v ≠ 0 := by
     rintro rfl; obtain ⟨w, hwS⟩ := Set.nonempty_iff_ne_empty.mpr hS0
     have := (hS w hwS).2; rw [inner_zero_right] at this; exact lt_irrefl 0 this
-  have hvv : 0 < inner ℝ v v := by rw [real_inner_self_eq_norm_sq]; exact sq_pos_iff.2
-    (norm_ne_zero_iff.2 hv0)
-  have hnn : 0 < inner ℝ n n := by rw [real_inner_self_eq_norm_sq]; exact sq_pos_iff.2
-    (norm_ne_zero_iff.2 hn)
+  have hvv : 0 < inner ℝ v v := by
+    rw [real_inner_self_eq_norm_sq]
+    exact sq_pos_iff.2 (norm_ne_zero_iff.2 hv0)
+  have hnn : 0 < inner ℝ n n := by
+    rw [real_inner_self_eq_norm_sq]
+    exact sq_pos_iff.2 (norm_ne_zero_iff.2 hn)
   have hvn' : inner ℝ n v = 0 := by rwa [real_inner_comm]
   set a : ℝ := max 0 (1 - d ^ 2 / (4 * inner ℝ v v))
   have ha0 : 0 ≤ a := le_max_left _ _
@@ -246,7 +253,7 @@ private theorem fnCrossNeZero {v w : V3} (h : ¬ Collinear3 0 v w) :
     (WithLp.toLp 2 (crossProduct (v : Fin 3 → ℝ) (w : Fin 3 → ℝ)) : V3) ≠ 0 := by
   have hv0 : v ≠ 0 := fun he => h (he ▸ collinear3_of_eq rfl)
   have hw0 : w ≠ 0 := fun he => h (by
-    rw [he]; show Collinear ℝ ({0, v, 0} : Set V3)
+    rw [he]; change Collinear ℝ ({0, v, 0} : Set V3)
     rw [show ({0, v, 0} : Set V3) = {0, v} by ext z; simp; tauto]; exact collinear_pair ℝ 0 v)
   have hindep : LinearIndependent ℝ ![(v : Fin 3 → ℝ), (w : Fin 3 → ℝ)] := by
     rw [LinearIndependent.pair_iff]
@@ -398,6 +405,7 @@ private theorem notSurroundedECTC {V : Set V3} (hpack : Packing V) (hsub : V ⊆
     {v : V3} (hv : v ∈ V) (hns : ¬ surroundedNode V (ECTC V) v) :
     ∃ W : Set V3, ∃ f : V3 → V3, Set.BijOn f V W ∧ Packing W ∧ W ⊆ ballAnnulus ∧
       (∀ u ∈ V, ‖u‖ = ‖f u‖) ∧ setOfEdge (f v) W (ECTC W) = ∅ := by
+  classical
   have hfin : V.Finite := packingFiniteOfBallAnnulus hpack hsub
   have hVne : V ≠ ∅ := Set.nonempty_iff_ne_empty.mp ⟨v, hv⟩
   have hvb : v ∈ ballAnnulus := hsub hv
@@ -483,6 +491,7 @@ private theorem notSurroundedECTC {V : Set V3} (hpack : Packing V) (hsub : V ⊆
 theorem isolatedNodeNormECTC {V : Set V3} (hpack : Packing V) (hsub : V ⊆ ballAnnulus)
     (hmax : ∀ W : Set V3, Packing W → W ⊆ ballAnnulus → scriptL W ≤ scriptL V)
     {v : V3} (hv : v ∈ V) (hedges : setOfEdge v V (ECTC V) = ∅) : ‖v‖ = 2 := by
+  classical
   obtain ⟨hvh2, hvh0⟩ := ContraFan.inBallAnnulus (hsub hv)
   by_contra hne2
   have hgt2 : 2 < ‖v‖ := lt_of_le_of_ne hvh2 (Ne.symm hne2)
@@ -615,7 +624,7 @@ Proves Flyspeck `FNJLBXS` (`FNJLBXS-compiled.hl:1324-1537`) and `FCDJDOT`
 there exists a `Contravening` packing `V`.
 -/
 
-open Classical Metric Set
+open Metric Set
 open Kepler.Geom Kepler.Text Kepler.Text.Fan Kepler.Graphs
 
 namespace Kepler.Assembly
@@ -678,6 +687,7 @@ private theorem fnxOrdStatCont (j : ℕ) :
   · exact fnxContInf' _ h (fun s d => fnxFinSup s d) fnxFinSupCont
   · exact continuous_const
 
+open Classical in
 /-- Master  Painting: No. `j`  Small value ≤ t ↔  At least. `j+1`  Item ≤ t. -/
 private theorem fnxOrdStatLeIff {j : ℕ} (hj : j < k) (d : Fin k → ℝ) (t : ℝ) :
     fnxOrdStat j d ≤ t ↔ j + 1 ≤ (Finset.univ.filter (fun i => d i ≤ t)).card := by
@@ -717,6 +727,7 @@ private theorem fnxOrdStatLeIff {j : ℕ} (hj : j < k) (d : Fin k → ℝ) (t : 
           simp only [fnxFinSup, hSne, ↓reduceDIte]
           exact Finset.sup'_le hSne d fun i hi => (Finset.mem_filter.mp (hSsub hi)).2
 
+open Classical in
 private theorem fnxOrdStatEqOfCount {j : ℕ} (hj : j < k) {d₁ d₂ : Fin k → ℝ}
     (h : ∀ t, (j + 1 ≤ (Finset.univ.filter (fun i => d₁ i ≤ t)).card ↔
       j + 1 ≤ (Finset.univ.filter (fun i => d₂ i ≤ t)).card)) :
@@ -833,6 +844,7 @@ private theorem fnxMarginExists {k : ℕ} (xst : Fin k → V3) (r : Fin k) (dy :
     (hdy : ∀ j : Fin k, j ≠ r → dy ≤ dist (xst j) (xst r)) :
     ∃ e : ℝ, 0 < e ∧ ∀ i : Fin k, i ≠ r → dist (xst i) (xst r) ≠ dy →
       dy + e ≤ dist (xst i) (xst r) := by
+  classical
   let S := (Finset.univ : Finset (Fin k)).filter fun j => j ≠ r ∧ dist (xst j) (xst r) ≠ dy
   let D := S.image fun j => dist (xst j) (xst r) - dy
   by_cases hE : D.Nonempty
@@ -850,6 +862,121 @@ private theorem fnxMarginExists {k : ℕ} (xst : Fin k → V3) (r : Fin k) (dy :
       Finset.mem_image.mpr ⟨i, Finset.mem_filter.mpr ⟨Finset.mem_univ i, hir, hdne⟩, rfl⟩⟩).elim
 
 /-! ### Main Normalization Theorem (`fnjlbxsCore`) and `fcdjdot` -/
+
+private theorem fnxImprovementContradiction {k : ℕ} {R : Set (Fin k → V3)}
+    {xst : Fin k → V3} {r : Fin k} {u : V3}
+    (hxst : xst ∈ fnxChain R (fun j f => fnxOrdStat j (fun i => fnxNnDist f i)) k)
+    (hfpR : Function.update xst r u ∈ R) (hk : 2 ≤ k) :
+    let dy := fnxNnDist xst r
+    dy < fnxNnDist (Function.update xst r u) r →
+    (∀ i : Fin k, i ≠ r → dy < fnxNnDist xst i →
+      dy < fnxNnDist (Function.update xst r u) i) →
+    (∀ i : Fin k, (Finset.univ.erase i).Nonempty) →
+    (∀ i : Fin k, i ≠ r → dy < dist (xst i) u) → False := by
+  classical
+  intro dy hPa hD hneEr hK
+  let c : ℕ → (Fin k → V3) → ℝ := fun j f => fnxOrdStat j (fun i => fnxNnDist f i)
+  have hfrnotin : r ∉ Finset.univ.filter
+      (fun i => fnxNnDist (Function.update xst r u) i ≤ dy) := fun hmem => by
+    linarith [(Finset.mem_filter.mp hmem).2]
+  set n0 : ℕ := (Finset.univ.filter
+    (fun i => fnxNnDist (Function.update xst r u) i ≤ dy)).card with hn0def
+  have hn0lt : n0 < k := by
+    have hsub : Finset.univ.filter (fun i => fnxNnDist (Function.update xst r u) i ≤ dy)
+        ⊆ Finset.univ.erase r := fun i hi =>
+      Finset.mem_erase.mpr ⟨fun hc => hfrnotin (hc ▸ hi), Finset.mem_univ i⟩
+    have h1 := Finset.card_le_card hsub
+    have h2 := Finset.card_erase_of_mem (Finset.mem_univ (α := Fin k) r)
+    have h3 : (Finset.univ : Finset (Fin k)).card = k := by simp
+    omega
+  have hDsub : ∀ i : Fin k, fnxNnDist (Function.update xst r u) i ≤ dy →
+      fnxNnDist xst i ≤ dy := by
+    intro i hi
+    by_cases hir : i = r
+    · rw [hir]
+    · rcases lt_or_ge dy (fnxNnDist xst i) with hlt | hle'
+      · exfalso; linarith [hD i hir hlt]
+      · exact hle'
+  have hcntxdy : n0 + 1 ≤ (Finset.univ.filter (fun i => fnxNnDist xst i ≤ dy)).card := by
+    have hsub : insert r (Finset.univ.filter
+        (fun i => fnxNnDist (Function.update xst r u) i ≤ dy))
+        ⊆ Finset.univ.filter (fun i => fnxNnDist xst i ≤ dy) := by
+      intro i hi
+      rcases Finset.mem_insert.mp hi with hc | hi
+      · rw [hc]
+        exact Finset.mem_filter.mpr ⟨Finset.mem_univ r, le_rfl⟩
+      · exact Finset.mem_filter.mpr ⟨Finset.mem_univ i, hDsub i (Finset.mem_filter.mp hi).2⟩
+    have hcard := Finset.card_insert_of_notMem hfrnotin
+    have hle := Finset.card_le_card hsub
+    omega
+  have hLowSetEq : ∀ t : ℝ, t < dy →
+      (Finset.univ.filter (fun i => fnxNnDist xst i ≤ t))
+        = Finset.univ.filter (fun i => fnxNnDist (Function.update xst r u) i ≤ t) := by
+    intro t htlt
+    ext i
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    by_cases hir : i = r
+    · subst hir
+      constructor
+      · intro hx; exact absurd (hx : dy ≤ t) (not_le.mpr htlt)
+      · intro hf; linarith [htlt.trans hPa]
+    · constructor
+      · intro hx
+        obtain ⟨j₀, hj₀i, hd0⟩ := fnxNnDistAttained (f := xst) (i := i) (hneEr i)
+        rcases eq_or_ne j₀ r with hj₀r | hj₀r
+        · rw [hj₀r] at hd0
+          have hdy := fnxNnDistLe (f := xst) (i := r) (t := dist (xst r) (xst i)) ⟨i, hir, le_rfl⟩
+          rw [dist_comm (xst r) (xst i), hd0] at hdy
+          linarith
+        · exact fnxUpdNnDistLe hir ⟨j₀, hj₀i, hj₀r, hd0 ▸ hx⟩
+      · intro hf
+        obtain ⟨j₀, hj₀i, hd0⟩ := fnxNnDistAttained
+          (f := Function.update xst r u) (i := i) (hneEr i)
+        rcases eq_or_ne j₀ r with hj₀r | hj₀r
+        · rw [hj₀r, Function.update_of_ne hir, Function.update_self] at hd0
+          linarith [htlt.trans (hK i hir)]
+        · rw [Function.update_of_ne hir, Function.update_of_ne hj₀r] at hd0
+          exact fnxNnDistLe ⟨j₀, hj₀i, hd0 ▸ hf⟩
+  have hCntMono : ∀ (d : Fin k → V3) (s t : ℝ), s ≤ t →
+      (Finset.univ.filter (fun i => fnxNnDist d i ≤ s)).card ≤
+        (Finset.univ.filter (fun i => fnxNnDist d i ≤ t)).card := fun d s t hst =>
+    Finset.card_le_card fun i hi => Finset.mem_filter.mpr
+      ⟨Finset.mem_univ i, (Finset.mem_filter.mp hi).2.trans hst⟩
+  have hcEq : ∀ j : ℕ, j < n0 →
+      fnxOrdStat j (fun i => fnxNnDist (Function.update xst r u) i)
+        = fnxOrdStat j (fun i => fnxNnDist xst i) := by
+    intro j hj
+    refine fnxOrdStatEqOfCount (by omega) fun t => ?_
+    by_cases ht : t < dy
+    · rw [hLowSetEq t ht]
+    · push Not at ht
+      have h2 := hCntMono (Function.update xst r u) dy t ht
+      have h3 := hCntMono xst dy t ht
+      rw [← hn0def] at h2
+      exact ⟨fun _ => by omega, fun _ => by omega⟩
+  have hF2b : fnxOrdStat n0 (fun i => fnxNnDist xst i) ≤ dy :=
+    (fnxOrdStatLeIff hn0lt _ dy).2 hcntxdy
+  have hF2a : dy < fnxOrdStat n0 (fun i => fnxNnDist (Function.update xst r u) i) := by
+    by_contra hcon
+    push Not at hcon
+    have hle := (fnxOrdStatLeIff hn0lt _ dy).1 hcon
+    omega
+  have hfpChain : ∀ j : ℕ, j ≤ n0 → Function.update xst r u ∈ fnxChain R c j := by
+    intro j
+    induction j with
+    | zero => intro _; exact hfpR
+    | succ j ih =>
+      intro hj
+      refine ⟨ih (by omega), fun y hy => ?_⟩
+      have hxs := fnxChainSubOfLe k (j + 1) (by omega) hxst
+      have hmax := hxs.2 y hy
+      change fnxOrdStat j (fun i => fnxNnDist (Function.update xst r u) i) ≥ _
+      rw [hcEq j (by omega)]
+      exact hmax
+  have hxsC := fnxChainSubOfLe k (n0 + 1) (by omega) hxst
+  have hcon : c n0 (Function.update xst r u) ≤ c n0 xst :=
+    hxsC.2 (Function.update xst r u) (hfpChain n0 le_rfl)
+  linarith [hF2a, hF2b]
 
 private theorem fnjlbxsCore {V : Set V3} (hpack : Packing V) (hsub : V ⊆ ballAnnulus) :
     ∃ W : Set V3, ∃ φ : V3 → V3, Set.BijOn φ V W ∧ Packing W ∧ W ⊆ ballAnnulus ∧
@@ -1043,107 +1170,8 @@ private theorem fnjlbxsCore {V : Set V3} (hpack : Packing V) (hsub : V ⊆ ballA
         by_cases hir : σ i = r
         · rw [hir, Function.update_self, hunorm]; exact hir ▸ hnorm i
         · rw [Function.update_of_ne hir]; exact hnorm i⟩
-    have hfrnotin : r ∉ Finset.univ.filter
-        (fun i => fnxNnDist (Function.update xst r u) i ≤ dy) := fun hmem => by
-      linarith [(Finset.mem_filter.mp hmem).2]
-    set n0 : ℕ := (Finset.univ.filter
-      (fun i => fnxNnDist (Function.update xst r u) i ≤ dy)).card with hn0def
-    have hn0lt : n0 < k := by
-      have hsub : Finset.univ.filter (fun i => fnxNnDist (Function.update xst r u) i ≤ dy)
-          ⊆ Finset.univ.erase r := fun i hi =>
-        Finset.mem_erase.mpr ⟨fun hc => hfrnotin (hc ▸ hi), Finset.mem_univ i⟩
-      have h1 := Finset.card_le_card hsub
-      have h2 := Finset.card_erase_of_mem (Finset.mem_univ (α := Fin k) r)
-      have h3 : (Finset.univ : Finset (Fin k)).card = k := by simp
-      omega
-    have hDsub : ∀ i : Fin k, fnxNnDist (Function.update xst r u) i ≤ dy →
-        fnxNnDist xst i ≤ dy := by
-      intro i hi
-      by_cases hir : i = r
-      · rw [hir]
-      · rcases lt_or_ge dy (fnxNnDist xst i) with hlt | hle'
-        · exfalso; linarith [hD i hir hlt]
-        · exact hle'
-    have hcntxdy : n0 + 1 ≤ (Finset.univ.filter (fun i => fnxNnDist xst i ≤ dy)).card := by
-      have hsub : insert r (Finset.univ.filter
-          (fun i => fnxNnDist (Function.update xst r u) i ≤ dy))
-          ⊆ Finset.univ.filter (fun i => fnxNnDist xst i ≤ dy) := by
-        intro i hi
-        rcases Finset.mem_insert.mp hi with hc | hi
-        · rw [hc]
-          exact Finset.mem_filter.mpr ⟨Finset.mem_univ r, le_rfl⟩
-        · exact Finset.mem_filter.mpr ⟨Finset.mem_univ i, hDsub i (Finset.mem_filter.mp hi).2⟩
-      have hcard := Finset.card_insert_of_notMem hfrnotin
-      have hle := Finset.card_le_card hsub
-      omega
-    have hLowSetEq : ∀ t : ℝ, t < dy →
-        (Finset.univ.filter (fun i => fnxNnDist xst i ≤ t))
-          = Finset.univ.filter (fun i => fnxNnDist (Function.update xst r u) i ≤ t) := by
-      intro t htlt
-      ext i
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-      by_cases hir : i = r
-      · subst hir
-        constructor
-        · intro hx; exact absurd (hx : dy ≤ t) (not_le.mpr htlt)
-        · intro hf; linarith [htlt.trans hPa]
-      · constructor
-        · intro hx
-          obtain ⟨j₀, hj₀i, hd0⟩ := fnxNnDistAttained (f := xst) (i := i) (hneEr i)
-          rcases eq_or_ne j₀ r with hj₀r | hj₀r
-          · rw [hj₀r] at hd0
-            have hdy := fnxNnDistLe (f := xst) (i := r) (t := dist (xst r) (xst i)) ⟨i, hir, le_rfl⟩
-            rw [dist_comm (xst r) (xst i), hd0] at hdy
-            linarith
-          · exact fnxUpdNnDistLe hir ⟨j₀, hj₀i, hj₀r, hd0 ▸ hx⟩
-        · intro hf
-          obtain ⟨j₀, hj₀i, hd0⟩ := fnxNnDistAttained
-            (f := Function.update xst r u) (i := i) (hneEr i)
-          rcases eq_or_ne j₀ r with hj₀r | hj₀r
-          · rw [hj₀r, Function.update_of_ne hir, Function.update_self] at hd0
-            linarith [htlt.trans (hK i hir)]
-          · rw [Function.update_of_ne hir, Function.update_of_ne hj₀r] at hd0
-            exact fnxNnDistLe ⟨j₀, hj₀i, hd0 ▸ hf⟩
-    have hCntMono : ∀ (d : Fin k → V3) (s t : ℝ), s ≤ t →
-        (Finset.univ.filter (fun i => fnxNnDist d i ≤ s)).card ≤
-          (Finset.univ.filter (fun i => fnxNnDist d i ≤ t)).card := fun d s t hst =>
-      Finset.card_le_card fun i hi => Finset.mem_filter.mpr
-        ⟨Finset.mem_univ i, (Finset.mem_filter.mp hi).2.trans hst⟩
-    have hcEq : ∀ j : ℕ, j < n0 →
-        fnxOrdStat j (fun i => fnxNnDist (Function.update xst r u) i)
-          = fnxOrdStat j (fun i => fnxNnDist xst i) := by
-      intro j hj
-      refine fnxOrdStatEqOfCount (by omega) fun t => ?_
-      by_cases ht : t < dy
-      · rw [hLowSetEq t ht]
-      · push Not at ht
-        have h2 := hCntMono (Function.update xst r u) dy t ht
-        have h3 := hCntMono xst dy t ht
-        rw [← hn0def] at h2
-        exact ⟨fun _ => by omega, fun _ => by omega⟩
-    have hF2b : fnxOrdStat n0 (fun i => fnxNnDist xst i) ≤ dy :=
-      (fnxOrdStatLeIff hn0lt _ dy).2 hcntxdy
-    have hF2a : dy < fnxOrdStat n0 (fun i => fnxNnDist (Function.update xst r u) i) := by
-      by_contra hcon
-      push Not at hcon
-      have hle := (fnxOrdStatLeIff hn0lt _ dy).1 hcon
-      omega
-    have hfpChain : ∀ j : ℕ, j ≤ n0 → Function.update xst r u ∈ fnxChain R c j := by
-      intro j
-      induction j with
-      | zero => intro _; exact hfpR
-      | succ j ih =>
-        intro hj
-        refine ⟨ih (by omega), fun y hy => ?_⟩
-        have hxs := fnxChainSubOfLe k (j + 1) (by omega) hxst
-        have hmax := hxs.2 y hy
-        change fnxOrdStat j (fun i => fnxNnDist (Function.update xst r u) i) ≥ _
-        rw [hcEq j (by omega)]
-        exact hmax
-    have hxsC := fnxChainSubOfLe k (n0 + 1) (by omega) hxst
-    have hcon : c n0 (Function.update xst r u) ≤ c n0 xst :=
-      hxsC.2 (Function.update xst r u) (hfpChain n0 le_rfl)
-    linarith [hF2a, hF2b]
+    exact fnxImprovementContradiction hxst hfpR hk2 hPa hD hneEr hK
+
 
 /--
 **FCDJDOT** (`FNJLBXS-compiled.hl:1766-1797`; prerequisite `pack_ineq_def_a`

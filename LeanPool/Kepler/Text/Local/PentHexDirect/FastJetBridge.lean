@@ -246,10 +246,16 @@ theorem fj_snSubPos_eq (a b : SN) : snSubPos a b = (fjSnZ a - fjSnZ b).toNat := 
   have h := fj_snZ_snSub a b
   unfold snSubPos
   cases hs : snSub a b with
-  | pos n => rw [hs] at h; change n = (fjSnZ a - fjSnZ b).toNat; change (n : ℤ) = fjSnZ a - fjSnZ b
-    at h; omega
-  | neg n => rw [hs] at h; change 0 = (fjSnZ a - fjSnZ b).toNat; change -(n : ℤ) = fjSnZ a - fjSnZ b
-    at h; omega
+  | pos n =>
+    rw [hs] at h
+    change n = (fjSnZ a - fjSnZ b).toNat
+    change (n : ℤ) = fjSnZ a - fjSnZ b at h
+    omega
+  | neg n =>
+    rw [hs] at h
+    change 0 = (fjSnZ a - fjSnZ b).toNat
+    change -(n : ℤ) = fjSnZ a - fjSnZ b at h
+    omega
 
 theorem fj_snBracketRes_eq (t lo hi : SN) :
     snBracketRes t lo hi = max (fjSnZ t - fjSnZ lo).toNat (fjSnZ hi - fjSnZ t).toNat := by
@@ -484,6 +490,24 @@ structure SJetEqOn (a : SBoxA) (X Y : SJet56) : Prop where
   grad : ∀ i : Fin 6, a.get i = true → X.getG i = Y.getG i
   hess : ∀ i j : Fin 6, a.get i = true → a.get j = true → X.getE i j = Y.getE i j
 
+theorem sMulFullHK_get_active (a : SBoxA) (VA VB : SI) (PA PB : SVec6) (ae be : SHess6)
+    {i j : Fin 6} (hi : a.get i = true) (hj : a.get j = true) :
+    (sMulFullHK a VA VB PA PB ae be).get i j =
+      if j.val ≤ i.val then
+        sMulE56K VA VB (ae.get i j) (be.get i j) (PA.get i) (PA.get j) (PB.get i) (PB.get j)
+      else
+        sMulE56K VA VB (ae.get j i) (be.get j i) (PA.get j) (PA.get i) (PB.get j) (PB.get i) := by
+  rw [sMulFullHK_eq, V2Sound.sMulFullH_get _ _ _ _ _ _ _ hi hj]
+  simp only [sMulE56K_eq]
+
+theorem sUnaryFullHK_get_active (a : SBoxA) (uFb : SI) (S PA : SVec6) (e : SHess6)
+    {i j : Fin 6} (hi : a.get i = true) (hj : a.get j = true) :
+    (sUnaryFullHK a uFb S PA e).get i j =
+      if j.val ≤ i.val then sUEH56K uFb (e.get i j) (PA.get i) (S.get j)
+      else sUEH56K uFb (e.get j i) (PA.get j) (S.get i) := by
+  rw [sUnaryFullHK_eq, V2Sound.sUnaryFullH_get _ _ _ _ _ hi hj]
+  simp only [sUEH56K_eq]
+
 theorem sActiveEncl_of_eqOn {box : SBox56} {b : CBox6} {f : (Fin 6 → ℝ) → ℝ}
     {X Y : SJet56}
     (hfull : ∃ v g e, X = .full v g e)
@@ -573,10 +597,12 @@ private theorem fj_nat_div_ceil_eq {n1 d1 n2 d2 : Nat} (hd1 : 0 < d1) (hd2 : 0 <
         _ = (n2 / d2) * (d1 * d2) + (n2 % d2) * d1 := by ring
     rw [hq] at this; omega
   constructor
-  · intro h0; rw [h0, Nat.zero_mul] at hmul; exact (Nat.mul_eq_zero.mp hmul.symm).resolve_right
-    (Nat.ne_of_gt hd1)
-  · intro h0; rw [h0, Nat.zero_mul] at hmul; exact (Nat.mul_eq_zero.mp hmul).resolve_right
-    (Nat.ne_of_gt hd2)
+  · intro h0
+    rw [h0, Nat.zero_mul] at hmul
+    exact (Nat.mul_eq_zero.mp hmul.symm).resolve_right (Nat.ne_of_gt hd1)
+  · intro h0
+    rw [h0, Nat.zero_mul] at hmul
+    exact (Nat.mul_eq_zero.mp hmul).resolve_right (Nat.ne_of_gt hd2)
 
 private theorem fj_packQRPosK_congr {n1 d1 n2 d2 : Nat} (hd1 : 0 < d1) (hd2 : 0 < d2)
     (heq : n1 * d2 = n2 * d1) : packQRPosK n1 d1 = packQRPosK n2 d2 := by
@@ -610,10 +636,10 @@ theorem fj_siPackQR56K_congr {q1 q2 : OxI.QR} (h : V2Sound.qrToQ q1 = V2Sound.qr
     exact_mod_cast this
   have hpos_eq : ∀ (a : Nat), packQRPosK a 1 = .pos a a := fun a => by
     unfold packQRPosK; simp [show a.div 1 = a / 1 from rfl, show a.mod 1 = a % 1 from rfl,
-      Nat.div_one, Nat.mod_one, fj_beq_zero_ite]
+      Nat.div_one, Nat.mod_one]
   have hneg_eq : ∀ (a : Nat), packQRNegK a 1 = .neg a a := fun a => by
     unfold packQRNegK; simp [show a.div 1 = a / 1 from rfl, show a.mod 1 = a % 1 from rfl,
-      Nat.div_one, Nat.mod_one, fj_beq_zero_ite]
+      Nat.div_one, Nat.mod_one]
   have hsh : ∀ a : Nat, a.shiftLeft 56 = a * 2 ^ 56 := fun a => by
     rw [show a.shiftLeft 56 = a <<< 56 from rfl, Nat.shiftLeft_eq]
   cases n1 with
@@ -632,12 +658,13 @@ theorem fj_siPackQR56K_congr {q1 q2 : OxI.QR} (h : V2Sound.qrToQ q1 = V2Sound.qr
       | succ m1' =>
         cases m2 with
         | zero =>
-          have : (m1' + 1) * (d2 + 1) = 0 := by simpa using hm
+          have : (m1' + 1) * (d2 + 1) = 0 := by simp at hm
           exact absurd this (Nat.ne_of_gt (Nat.mul_pos (Nat.succ_pos m1') (Nat.succ_pos d2)))
         | succ m2' =>
           have hsh_eq : (m1' + 1).shiftLeft 56 * (d2 + 1) = (m2' + 1).shiftLeft 56 * (d1 + 1) := by
-            rw [hsh, hsh]; calc (m1' + 1) * 2 ^ 56 * (d2 + 1) = ((m1' + 1) * (d2 + 1)) * 2 ^ 56 :=
-              by ring
+            rw [hsh, hsh]
+            calc
+              (m1' + 1) * 2 ^ 56 * (d2 + 1) = ((m1' + 1) * (d2 + 1)) * 2 ^ 56 := by ring
               _ = ((m2' + 1) * (d1 + 1)) * 2 ^ 56 := by rw [hm]
               _ = (m2' + 1) * 2 ^ 56 * (d1 + 1) := by ring
           have hc := fj_packQRPosK_congr (Nat.succ_pos d1) (Nat.succ_pos d2) hsh_eq
@@ -1018,7 +1045,8 @@ theorem fj_checkPhTree_sound_of_eq
       cases hget : evs[idx]? with
       | none => simp [hget] at he
       | some a =>
-        simp [hget] at he; subst he
+        rw [hget, Option.map_some, Option.some.injEq] at he
+        subst he
         exact hspec idx a hget)
     tree symPairs root (fun _ h => h) hchk x hx hsym
 

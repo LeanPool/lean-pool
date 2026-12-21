@@ -64,8 +64,11 @@ theorem min_at_endpoints_of_weighted_deriv_neg {g g' W h' : ℝ → ℝ} {a b : 
       (fun s hs => (hWg s hs).continuousAt.continuousWithinAt)
       (by rw [interior_Icc]; exact fun s hs => (hWg s (Set.Ioo_subset_Icc_self
         hs)).differentiableAt.differentiableWithinAt)
-      (by rw [interior_Icc]; intro s hs; rw [(hWg s (Set.Ioo_subset_Icc_self hs)).deriv]; exact hneg
-        s hs)
+      (by
+        rw [interior_Icc]
+        intro s hs
+        rw [(hWg s (Set.Ioo_subset_Icc_self hs)).deriv]
+        exact hneg s hs)
   by_contra hlt
   push Not at hlt
   have hta : g t < g a := lt_of_lt_of_le hlt (min_le_left _ _)
@@ -980,8 +983,8 @@ theorem taum_min_at_endpoints_of_mu {cLin y1 y2 y3 y5 y6 a b y4 : ℝ}
             by
       simpa using taumCombo_hasDerivAt_y4_M 0 y1 y2 y3 q y5 y6 hy1 hy2 hy3 hq_pos (hd q hq) (hu q
         hq)
-    have h2 : HasDerivAt (fun s => cLin * s) cLin q := by simpa using (hasDerivAt_id q).const_mul
-      cLin
+    have h2 : HasDerivAt (fun s => cLin * s) cLin q := by
+      simpa using (hasDerivAt_id q).const_mul cLin
     exact h1.add h2
   · intro q hq
     have hq_pos : 0 < q := lt_of_lt_of_le ha hq.1
@@ -1027,8 +1030,8 @@ theorem taum_min_at_endpoints_of_uy2 {cLin y1 y2 y3 y5 y6 a b y4 : ℝ}
             by
       simpa using taumCombo_hasDerivAt_y4_M 0 y1 y2 y3 q y5 y6 hy1 hy2 hy3 hq_pos (hd q hq) (hu q
         hq)
-    have h2 : HasDerivAt (fun s => cLin * s) cLin q := by simpa using (hasDerivAt_id q).const_mul
-      cLin
+    have h2 : HasDerivAt (fun s => cLin * s) cLin q := by
+      simpa using (hasDerivAt_id q).const_mul cLin
     exact h1.add h2
   · intro q hq
     have hq_pos : 0 < q := lt_of_lt_of_le ha hq.1

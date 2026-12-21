@@ -334,8 +334,9 @@ theorem taumCombo_hasDerivAt_y2_alg (a y1 y2 y3 y4 y5 y6 : ℝ)
     have : deltaY y2 y3 y1 y5 y6 y4 = deltaY y1 y2 y3 y4 y5 y6 := by unfold deltaY deltaX; ring
     rwa [this]
   have hu216 : 0 < upsX (y2 * y2) (y1 * y1) (y6 * y6) := by
-    have : upsX (y2 * y2) (y1 * y1) (y6 * y6) = upsX (y1 * y1) (y2 * y2) (y6 * y6) := by unfold
-      upsX; ring
+    have : upsX (y2 * y2) (y1 * y1) (y6 * y6) = upsX (y1 * y1) (y2 * y2) (y6 * y6) := by
+      unfold upsX
+      ring
     rwa [this]
   have h := taumWeighted_hasDerivAt_y1 0 0 a y2 y3 y1 y5 y6 y4 hy2 hy3 hy1 hd' hu234 hu216
   have hfun : (fun q => (rho q + 0) * dihY q y3 y1 y5 y6 y4 +
@@ -358,12 +359,14 @@ theorem taumCombo_hasDerivAt_y3_alg (a y1 y2 y3 y4 y5 y6 : ℝ)
     have : deltaY y3 y1 y2 y6 y4 y5 = deltaY y1 y2 y3 y4 y5 y6 := by unfold deltaY deltaX; ring
     rwa [this]
   have hu315 : 0 < upsX (y3 * y3) (y1 * y1) (y5 * y5) := by
-    have : upsX (y3 * y3) (y1 * y1) (y5 * y5) = upsX (y1 * y1) (y3 * y3) (y5 * y5) := by unfold
-      upsX; ring
+    have : upsX (y3 * y3) (y1 * y1) (y5 * y5) = upsX (y1 * y1) (y3 * y3) (y5 * y5) := by
+      unfold upsX
+      ring
     rwa [this]
   have hu324 : 0 < upsX (y3 * y3) (y2 * y2) (y4 * y4) := by
-    have : upsX (y3 * y3) (y2 * y2) (y4 * y4) = upsX (y2 * y2) (y3 * y3) (y4 * y4) := by unfold
-      upsX; ring
+    have : upsX (y3 * y3) (y2 * y2) (y4 * y4) = upsX (y2 * y2) (y3 * y3) (y4 * y4) := by
+      unfold upsX
+      ring
     rwa [this]
   have h := taumWeighted_hasDerivAt_y1 0 a 0 y3 y1 y2 y6 y4 y5 hy3 hy1 hy2 hd' hu315 hu324
   have hfun : (fun q => (rho q + 0) * dihY q y1 y2 y6 y4 y5 +
@@ -910,56 +913,40 @@ theorem get_in_m_lp (p q acc : List ((Fin 6 → ℝ) → ℝ)) (f : (Fin 6 → �
   have heq : acc.length + q.length = (q ++ acc).length := by simp; omega
   rw [heq]; exact idxGetG_cons_top f (q ++ acc)
 
-theorem fold_lpPreludeDelta (q0 q1 q2 q3 : OxI.QR) :
-    ∃ acc0 : List ((Fin 6 → ℝ) → ℝ),
-      FoldI evalLpFunI (lpPreludeNodes ++ lpDeltaBlock q0 q1 q2 q3 24) [] = some acc0 ∧
-      acc0.length = 51 ∧ LpDeltaInv acc0 := by
-  obtain ⟨accP, hfoldP, hlenP, hinvP⟩ := fold_lpPreludeNodes
-  have get_x : ∀ (m : List ((Fin 6 → ℝ) → ℝ)) (j : Fin 6),
-      idxGetG (m ++ accP) (6 + j.val) = some (fun x => x j * x j) := fun m j => by
-    rw [idxGetG_append m accP (6 + j.val) (by omega)]; exact hinvP.hx j
+private theorem fold_lpDeltaInitial (accP : List ((Fin 6 → ℝ) → ℝ))
+    (hlenP : accP.length = 24) (hinvP : LpPreludeInv accP)
+    (X0 X1 X2 X3 X4 X5 : (Fin 6 → ℝ) → ℝ)
+    (n0 n1 n2 n3 n4 n5 n6 n7 n8 n9 n10 n11 n12 n13 n14 : (Fin 6 → ℝ) → ℝ)
+    (hx0 : idxGetG accP 6 = some X0)
+    (hx1 : idxGetG accP 7 = some X1)
+    (hx2 : idxGetG accP 8 = some X2)
+    (hx3 : idxGetG accP 9 = some X3)
+    (hx4 : idxGetG accP 10 = some X4)
+    (hx5 : idxGetG accP 11 = some X5)
+    (h_n0 : n0 = fun x => X1 x + X2 x)
+    (h_n1 : n1 = fun x => n0 x - X3 x)
+    (h_n2 : n2 = fun x => n1 x * n1 x)
+    (h_n3 : n3 = fun x => X0 x * n2 x)
+    (h_n4 : n4 = fun x => X0 x + X2 x)
+    (h_n5 : n5 = fun x => n4 x - X4 x)
+    (h_n6 : n6 = fun x => n5 x * n5 x)
+    (h_n7 : n7 = fun x => X1 x * n6 x)
+    (h_n8 : n8 = fun x => X0 x + X1 x)
+    (h_n9 : n9 = fun x => n8 x - X5 x)
+    (h_n10 : n10 = fun x => n9 x * n9 x)
+    (h_n11 : n11 = fun x => X2 x * n10 x)
+    (h_n12 : n12 = fun x => X0 x * 4)
+    (h_n13 : n13 = fun x => X1 x * X2 x)
+    (h_n14 : n14 = fun x => n12 x * n13 x) :
+    FoldI evalLpFunI [
+      mk2 2 7 8, mk2 3 24 9, mk2 4 25 25, mk2 4 6 26,
+      mk2 2 6 8, mk2 3 28 10, mk2 4 29 29, mk2 4 7 30,
+      mk2 2 6 7, mk2 3 32 11, mk2 4 33 33, mk2 4 8 34,
+      mk2 4 6 16, mk2 4 7 8, mk2 4 36 37] accP =
+      some ([n14, n13, n12, n11, n10, n9, n8, n7, n6, n5, n4, n3, n2, n1, n0] ++ accP) := by
   have get_old : ∀ (m : List ((Fin 6 → ℝ) → ℝ)) (idx : Nat), idx < 24 →
       idxGetG (m ++ accP) idx = idxGetG accP idx := fun m idx hi =>
     idxGetG_append m accP idx (by omega)
-  set X0 : (Fin 6 → ℝ) → ℝ := fun x => x 0 * x 0
-  set X1 : (Fin 6 → ℝ) → ℝ := fun x => x 1 * x 1
-  set X2 : (Fin 6 → ℝ) → ℝ := fun x => x 2 * x 2
-  set X3 : (Fin 6 → ℝ) → ℝ := fun x => x 3 * x 3
-  set X4 : (Fin 6 → ℝ) → ℝ := fun x => x 4 * x 4
-  set X5 : (Fin 6 → ℝ) → ℝ := fun x => x 5 * x 5
-  obtain ⟨n0, h_n0⟩ := opaque_fn (fun x => X1 x + X2 x)
-  obtain ⟨n1, h_n1⟩ := opaque_fn (fun x => n0 x - X3 x)
-  obtain ⟨n2, h_n2⟩ := opaque_fn (fun x => n1 x * n1 x)
-  obtain ⟨n3, h_n3⟩ := opaque_fn (fun x => X0 x * n2 x)
-  obtain ⟨n4, h_n4⟩ := opaque_fn (fun x => X0 x + X2 x)
-  obtain ⟨n5, h_n5⟩ := opaque_fn (fun x => n4 x - X4 x)
-  obtain ⟨n6, h_n6⟩ := opaque_fn (fun x => n5 x * n5 x)
-  obtain ⟨n7, h_n7⟩ := opaque_fn (fun x => X1 x * n6 x)
-  obtain ⟨n8, h_n8⟩ := opaque_fn (fun x => X0 x + X1 x)
-  obtain ⟨n9, h_n9⟩ := opaque_fn (fun x => n8 x - X5 x)
-  obtain ⟨n10, h_n10⟩ := opaque_fn (fun x => n9 x * n9 x)
-  obtain ⟨n11, h_n11⟩ := opaque_fn (fun x => X2 x * n10 x)
-  obtain ⟨n12, h_n12⟩ := opaque_fn (fun x => X0 x * 4)
-  obtain ⟨n13, h_n13⟩ := opaque_fn (fun x => X1 x * X2 x)
-  obtain ⟨n14, h_n14⟩ := opaque_fn (fun x => n12 x * n13 x)
-  obtain ⟨n15, h_n15⟩ := opaque_fn (fun x => n14 x - n3 x)
-  obtain ⟨n16, h_n16⟩ := opaque_fn (fun x => n15 x - n7 x)
-  obtain ⟨n17, h_n17⟩ := opaque_fn (fun x => n16 x - n11 x)
-  obtain ⟨n18, h_n18⟩ := opaque_fn (fun x => n1 x * n5 x)
-  obtain ⟨n19, h_n19⟩ := opaque_fn (fun x => n18 x * n9 x)
-  obtain ⟨n20, h_n20⟩ := opaque_fn (fun x => n17 x + n19 x)
-  obtain ⟨n21, h_n21⟩ := opaque_fn (fun x => Real.sqrt (n20 x))
-  obtain ⟨n22, h_n22⟩ := opaque_fn (fun x => X3 x + X4 x)
-  obtain ⟨n23, h_n23⟩ := opaque_fn (fun x => n22 x + X5 x)
-  obtain ⟨n24, h_n24⟩ := opaque_fn (fun x => n8 x + X2 x)
-  obtain ⟨n25, h_n25⟩ := opaque_fn (fun x => n24 x + n23 x)
-  obtain ⟨n26, h_n26⟩ := opaque_fn (fun x => n21 x * 2)
-  have hx0 : idxGetG accP 6 = some X0 := hinvP.hx 0
-  have hx1 : idxGetG accP 7 = some X1 := hinvP.hx 1
-  have hx2 : idxGetG accP 8 = some X2 := hinvP.hx 2
-  have hx3 : idxGetG accP 9 = some X3 := hinvP.hx 3
-  have hx4 : idxGetG accP 10 = some X4 := hinvP.hx 4
-  have hx5 : idxGetG accP 11 = some X5 := hinvP.hx 5
   have get_x0 : ∀ m, idxGetG (m ++ accP) 6 = some X0 := fun m => by rw [get_old m 6 (by omega), hx0]
   have get_x1 : ∀ m, idxGetG (m ++ accP) 7 = some X1 := fun m => by rw [get_old m 7 (by omega), hx1]
   have get_x2 : ∀ m, idxGetG (m ++ accP) 8 = some X2 := fun m => by rw [get_old m 8 (by omega), hx2]
@@ -1026,6 +1013,72 @@ theorem fold_lpPreludeDelta (q0 q1 q2 q3 : OxI.QR) :
         show 37 = accP.length + [n12, n11, n10, n9, n8, n7, n6, n5, n4, n3, n2, n1, n0].length from
           by simp [hlenP],
         get_head_lp n13 _ accP]; rw [h_n14]
+  exact fold_cons_eq s0 (fold_cons_eq s1 (fold_cons_eq s2 (fold_cons_eq s3
+    (fold_cons_eq s4 (fold_cons_eq s5 (fold_cons_eq s6 (fold_cons_eq s7
+    (fold_cons_eq s8 (fold_cons_eq s9 (fold_cons_eq s10 (fold_cons_eq s11
+    (fold_cons_eq s12 (fold_cons_eq s13 (fold_cons_eq s14 rfl))))))))))))))
+
+theorem fold_lpPreludeDelta (q0 q1 q2 q3 : OxI.QR) :
+    ∃ acc0 : List ((Fin 6 → ℝ) → ℝ),
+      FoldI evalLpFunI (lpPreludeNodes ++ lpDeltaBlock q0 q1 q2 q3 24) [] = some acc0 ∧
+      acc0.length = 51 ∧ LpDeltaInv acc0 := by
+  obtain ⟨accP, hfoldP, hlenP, hinvP⟩ := fold_lpPreludeNodes
+  have get_x : ∀ (m : List ((Fin 6 → ℝ) → ℝ)) (j : Fin 6),
+      idxGetG (m ++ accP) (6 + j.val) = some (fun x => x j * x j) := fun m j => by
+    rw [idxGetG_append m accP (6 + j.val) (by omega)]; exact hinvP.hx j
+  have get_old : ∀ (m : List ((Fin 6 → ℝ) → ℝ)) (idx : Nat), idx < 24 →
+      idxGetG (m ++ accP) idx = idxGetG accP idx := fun m idx hi =>
+    idxGetG_append m accP idx (by omega)
+  set X0 : (Fin 6 → ℝ) → ℝ := fun x => x 0 * x 0
+  set X1 : (Fin 6 → ℝ) → ℝ := fun x => x 1 * x 1
+  set X2 : (Fin 6 → ℝ) → ℝ := fun x => x 2 * x 2
+  set X3 : (Fin 6 → ℝ) → ℝ := fun x => x 3 * x 3
+  set X4 : (Fin 6 → ℝ) → ℝ := fun x => x 4 * x 4
+  set X5 : (Fin 6 → ℝ) → ℝ := fun x => x 5 * x 5
+  obtain ⟨n0, h_n0⟩ := opaque_fn (fun x => X1 x + X2 x)
+  obtain ⟨n1, h_n1⟩ := opaque_fn (fun x => n0 x - X3 x)
+  obtain ⟨n2, h_n2⟩ := opaque_fn (fun x => n1 x * n1 x)
+  obtain ⟨n3, h_n3⟩ := opaque_fn (fun x => X0 x * n2 x)
+  obtain ⟨n4, h_n4⟩ := opaque_fn (fun x => X0 x + X2 x)
+  obtain ⟨n5, h_n5⟩ := opaque_fn (fun x => n4 x - X4 x)
+  obtain ⟨n6, h_n6⟩ := opaque_fn (fun x => n5 x * n5 x)
+  obtain ⟨n7, h_n7⟩ := opaque_fn (fun x => X1 x * n6 x)
+  obtain ⟨n8, h_n8⟩ := opaque_fn (fun x => X0 x + X1 x)
+  obtain ⟨n9, h_n9⟩ := opaque_fn (fun x => n8 x - X5 x)
+  obtain ⟨n10, h_n10⟩ := opaque_fn (fun x => n9 x * n9 x)
+  obtain ⟨n11, h_n11⟩ := opaque_fn (fun x => X2 x * n10 x)
+  obtain ⟨n12, h_n12⟩ := opaque_fn (fun x => X0 x * 4)
+  obtain ⟨n13, h_n13⟩ := opaque_fn (fun x => X1 x * X2 x)
+  obtain ⟨n14, h_n14⟩ := opaque_fn (fun x => n12 x * n13 x)
+  obtain ⟨n15, h_n15⟩ := opaque_fn (fun x => n14 x - n3 x)
+  obtain ⟨n16, h_n16⟩ := opaque_fn (fun x => n15 x - n7 x)
+  obtain ⟨n17, h_n17⟩ := opaque_fn (fun x => n16 x - n11 x)
+  obtain ⟨n18, h_n18⟩ := opaque_fn (fun x => n1 x * n5 x)
+  obtain ⟨n19, h_n19⟩ := opaque_fn (fun x => n18 x * n9 x)
+  obtain ⟨n20, h_n20⟩ := opaque_fn (fun x => n17 x + n19 x)
+  obtain ⟨n21, h_n21⟩ := opaque_fn (fun x => Real.sqrt (n20 x))
+  obtain ⟨n22, h_n22⟩ := opaque_fn (fun x => X3 x + X4 x)
+  obtain ⟨n23, h_n23⟩ := opaque_fn (fun x => n22 x + X5 x)
+  obtain ⟨n24, h_n24⟩ := opaque_fn (fun x => n8 x + X2 x)
+  obtain ⟨n25, h_n25⟩ := opaque_fn (fun x => n24 x + n23 x)
+  obtain ⟨n26, h_n26⟩ := opaque_fn (fun x => n21 x * 2)
+  have hx0 : idxGetG accP 6 = some X0 := hinvP.hx 0
+  have hx1 : idxGetG accP 7 = some X1 := hinvP.hx 1
+  have hx2 : idxGetG accP 8 = some X2 := hinvP.hx 2
+  have hx3 : idxGetG accP 9 = some X3 := hinvP.hx 3
+  have hx4 : idxGetG accP 10 = some X4 := hinvP.hx 4
+  have hx5 : idxGetG accP 11 = some X5 := hinvP.hx 5
+  have get_x0 : ∀ m, idxGetG (m ++ accP) 6 = some X0 := fun m => by rw [get_old m 6 (by omega), hx0]
+  have get_x1 : ∀ m, idxGetG (m ++ accP) 7 = some X1 := fun m => by rw [get_old m 7 (by omega), hx1]
+  have get_x2 : ∀ m, idxGetG (m ++ accP) 8 = some X2 := fun m => by rw [get_old m 8 (by omega), hx2]
+  have get_x3 : ∀ m, idxGetG (m ++ accP) 9 = some X3 := fun m => by rw [get_old m 9 (by omega), hx3]
+  have get_x4 : ∀ m, idxGetG (m ++ accP) 10 = some X4 := fun m => by rw [get_old m 10 (by omega),
+    hx4]
+  have get_x5 : ∀ m, idxGetG (m ++ accP) 11 = some X5 := fun m => by rw [get_old m 11 (by omega),
+    hx5]
+  have hInitial := fold_lpDeltaInitial accP hlenP hinvP X0 X1 X2 X3 X4 X5
+    n0 n1 n2 n3 n4 n5 n6 n7 n8 n9 n10 n11 n12 n13 n14 hx0 hx1 hx2 hx3 hx4 hx5
+    h_n0 h_n1 h_n2 h_n3 h_n4 h_n5 h_n6 h_n7 h_n8 h_n9 h_n10 h_n11 h_n12 h_n13 h_n14
   have s15 : evalLpFunI ([n14, n13, n12, n11, n10, n9, n8, n7, n6, n5, n4, n3, n2, n1, n0] ++ accP)
     (mk2 3 38 27) = some n15 := by
     simp only [evalLpFunI, evalLpFun, mk2]
@@ -1119,19 +1172,18 @@ theorem fold_lpPreludeDelta (q0 q1 q2 q3 : OxI.QR) :
       n7, n6, n5, n4, n3, n2, n1, n0]
   have hfoldD : FoldI evalLpFunI (lpDeltaBlock q0 q1 q2 q3 24) accP = some (mD ++ accP) := by
     unfold lpDeltaBlock
-    exact fold_cons_eq s0 (fold_cons_eq s1 (fold_cons_eq s2 (fold_cons_eq s3
-      (fold_cons_eq s4 (fold_cons_eq s5 (fold_cons_eq s6 (fold_cons_eq s7
-      (fold_cons_eq s8 (fold_cons_eq s9 (fold_cons_eq s10 (fold_cons_eq s11
-      (fold_cons_eq s12 (fold_cons_eq s13 (fold_cons_eq s14 (fold_cons_eq s15
-      (fold_cons_eq s16 (fold_cons_eq s17 (fold_cons_eq s18 (fold_cons_eq s19
-      (fold_cons_eq s20 (fold_cons_eq s21 (fold_cons_eq s22 (fold_cons_eq s23
-      (fold_cons_eq s24 (fold_cons_eq s25 (fold_cons_eq s26 rfl))))))))))))))))))))))))))
+    exact fold_append_chain hInitial
+      (fold_cons_eq s15 (fold_cons_eq s16 (fold_cons_eq s17 (fold_cons_eq s18
+      (fold_cons_eq s19 (fold_cons_eq s20 (fold_cons_eq s21 (fold_cons_eq s22
+      (fold_cons_eq s23 (fold_cons_eq s24 (fold_cons_eq s25 (fold_cons_eq s26 rfl))))))))))))
   have hn20 : n20 = deltaXY := funext fun x => by
     simp only [h_n20, h_n19, h_n18, h_n17, h_n16, h_n15, h_n14, h_n13, h_n12, h_n11, h_n10, h_n9,
       h_n8, h_n7, h_n6, h_n5, h_n4, h_n3, h_n2, h_n1, h_n0, X0, X1, X2, X3, X4, X5]
     exact euler_deltaX_eq (x 0 * x 0) (x 1 * x 1) (x 2 * x 2) (x 3 * x 3) (x 4 * x 4) (x 5 * x 5)
-  have hn25 : n25 = sumX := funext fun x => by unfold sumX; simp only [h_n25, h_n24, h_n23, h_n22,
-    h_n8, X0, X1, X2, X3, X4, X5]; ring
+  have hn25 : n25 = sumX := funext fun x => by
+    unfold sumX
+    simp only [h_n25, h_n24, h_n23, h_n22, h_n8, X0, X1, X2, X3, X4, X5]
+    ring
   refine ⟨mD ++ accP, fold_append_chain hfoldP hfoldD, by simp [mD, hlenP], ?_⟩
   refine ⟨hinvP.append mD, by simp [mD, hlenP], ?_, ?_, ?_, ?_, ?_, ?_⟩
   · rw [show 25 = accP.length + [n0].length from by simp [hlenP],
@@ -1212,8 +1264,11 @@ private theorem cycPerm_deltaX (k : Nat) (hk : k < 3) (x : Fin 6 → ℝ) :
       deltaXY x := by
   match k with
   | 0 => dsimp [cycPerm, deltaXY]; simp only [fin6_0, fin6_1, fin6_2, fin6_3, fin6_4, fin6_5]
-  | 1 | 2 => dsimp [cycPerm, deltaXY]; simp only [fin6_0, fin6_1, fin6_2, fin6_3, fin6_4, fin6_5];
-    unfold deltaX; ring
+  | 1 | 2 =>
+    dsimp [cycPerm, deltaXY]
+    simp only [fin6_0, fin6_1, fin6_2, fin6_3, fin6_4, fin6_5]
+    unfold deltaX
+    ring
   | _ + 3 => omega
 
 private theorem cycDihY_eq (k : Nat) (hk : k < 3) (x : Fin 6 → ℝ) :
@@ -1221,6 +1276,128 @@ private theorem cycDihY_eq (k : Nat) (hk : k < 3) (x : Fin 6 → ℝ) :
     let p : Nat → ℝ := fun j => if h : j < 6 then x ⟨j, h⟩ else 0
     dihY (p i1) (p i2) (p i3) (p i4) (p i5) (p i6) = cycDihY k x := by
   match k with | 0 | 1 | 2 => rfl | _ + 3 => omega
+
+private theorem fold_lpDihShiftLo (acc coreOut : List ((Fin 6 → ℝ) → ℝ))
+    (hinv : LpDeltaInv acc) (n12 : (Fin 6 → ℝ) → ℝ) (hcoreLen : coreOut.length = 13)
+    (get_n12 : idxGetG (coreOut ++ acc) (acc.length + 12) = some n12) :
+    let base := acc.length
+    ∃ (result : (Fin 6 → ℝ) → ℝ) (tail : List ((Fin 6 → ℝ) → ℝ)),
+      FoldI evalLpFunI
+        [mk2 2 (base + 12) 13, mk2 3 13 (base + 12), mk2 5 (base + 14) 0,
+          mk2 4 (base + 13) (base + 15), mk2 11 (base + 16) 0, mk2 2 18 (base + 17)]
+        (coreOut ++ acc) = some (result :: tail ++ (coreOut ++ acc)) ∧
+      tail.length = 5 ∧
+      ∀ x, result x = Real.pi / 4 + Real.arctan ((n12 x + 1) * (1 - n12 x)⁻¹) := by
+  intro base
+  have hbase : 51 ≤ base := hinv.hlen51
+  have get_old (m : List ((Fin 6 → ℝ) → ℝ)) (idx : ℕ) (hi : idx < 51) :
+      idxGetG (m ++ acc) idx = idxGetG acc idx :=
+    idxGetG_append m acc idx (by omega)
+  set n13 : (Fin 6 → ℝ) → ℝ := fun x => n12 x + 1
+  set n14 : (Fin 6 → ℝ) → ℝ := fun x => 1 - n12 x
+  set n15 : (Fin 6 → ℝ) → ℝ := fun x => (n14 x)⁻¹
+  set n16 : (Fin 6 → ℝ) → ℝ := fun x => n13 x * n15 x
+  set n17 : (Fin 6 → ℝ) → ℝ := fun x => Real.arctan (n16 x)
+  set n18 : (Fin 6 → ℝ) → ℝ := fun x => Real.pi / 4 + n17 x
+  have s13 : evalLpFunI (coreOut ++ acc) (mk2 2 (base + 12) 13) = some n13 := by
+    simp only [evalLpFunI, evalLpFun, mk2]; rw [get_n12, get_old _ 13 (by omega), hinv.hc1]
+  have s14 : evalLpFunI ((n13 :: coreOut) ++ acc) (mk2 3 13 (base + 12)) = some n14 := by
+    simp only [evalLpFunI, evalLpFun, mk2]
+    rw [get_old _ 13 (by omega), hinv.hc1, List.cons_append,
+        idxGetG_cons_old _ _ _ (by simp [hcoreLen, base]; omega), get_n12]
+  have s15 : evalLpFunI (([n14, n13] ++ coreOut) ++ acc) (mk2 5 (base + 14) 0) = some n15 := by
+    simp only [evalLpFunI, evalLpFun, mk2]
+    rw [show base + 14 = acc.length + (n13 :: coreOut).length from by simp [base, hcoreLen],
+        get_head_lp n14 (n13 :: coreOut) acc]
+  have s16 : evalLpFunI (([n15, n14, n13] ++ coreOut) ++ acc) (mk2 4 (base + 13) (base + 15)) =
+    some n16 := by
+    simp only [evalLpFunI, evalLpFun, mk2]
+    rw [show base + 13 = acc.length + coreOut.length from by simp [base, hcoreLen],
+        get_in_m_lp [n15, n14] coreOut acc n13,
+        show base + 15 = acc.length + ([n14, n13] ++ coreOut).length from by simp [base, hcoreLen],
+        get_head_lp n15 ([n14, n13] ++ coreOut) acc]
+  have s17 : evalLpFunI (([n16, n15, n14, n13] ++ coreOut) ++ acc) (mk2 11 (base + 16) 0) = some
+    n17 := by
+    simp only [evalLpFunI, evalLpFun, mk2]
+    rw [show base + 16 = acc.length + ([n15, n14, n13] ++ coreOut).length from by
+          simp [base, hcoreLen],
+        get_head_lp n16 ([n15, n14, n13] ++ coreOut) acc]
+  have s18 : evalLpFunI (([n17, n16, n15, n14, n13] ++ coreOut) ++ acc) (mk2 2 18 (base + 17)) =
+    some n18 := by
+    simp only [evalLpFunI, evalLpFun, mk2]
+    rw [get_old _ 18 (by omega), hinv.hPi4,
+        show base + 17 = acc.length + ([n16, n15, n14, n13] ++ coreOut).length from by
+          simp [base, hcoreLen],
+        get_head_lp n17 ([n16, n15, n14, n13] ++ coreOut) acc]
+  refine ⟨n18, [n17, n16, n15, n14, n13],
+    fold_cons_eq s13 (fold_cons_eq s14 (fold_cons_eq s15 (fold_cons_eq s16 (fold_cons_eq s17
+      (fold_cons_eq s18 rfl))))),
+    rfl, fun _ => rfl⟩
+
+private theorem fold_lpDihShiftHi (acc coreOut : List ((Fin 6 → ℝ) → ℝ))
+    (hinv : LpDeltaInv acc) (n12 : (Fin 6 → ℝ) → ℝ) (hcoreLen : coreOut.length = 13)
+    (get_n12 : idxGetG (coreOut ++ acc) (acc.length + 12) = some n12) :
+    let base := acc.length
+    ∃ (result : (Fin 6 → ℝ) → ℝ) (tail : List ((Fin 6 → ℝ) → ℝ)),
+      FoldI evalLpFunI
+        [mk2 3 (base + 12) 13, mk2 2 (base + 12) 13, mk2 5 (base + 14) 0,
+          mk2 4 (base + 13) (base + 15), mk2 11 (base + 16) 0, mk2 4 18 15,
+          mk2 2 (base + 18) (base + 17)] (coreOut ++ acc) =
+          some (result :: tail ++ (coreOut ++ acc)) ∧
+      tail.length = 6 ∧
+      ∀ x, result x = (Real.pi / 4) * 3 + Real.arctan ((n12 x - 1) * (n12 x + 1)⁻¹) := by
+  intro base
+  have hbase : 51 ≤ base := hinv.hlen51
+  have get_old (m : List ((Fin 6 → ℝ) → ℝ)) (idx : ℕ) (hi : idx < 51) :
+      idxGetG (m ++ acc) idx = idxGetG acc idx :=
+    idxGetG_append m acc idx (by omega)
+  set n13 : (Fin 6 → ℝ) → ℝ := fun x => n12 x - 1
+  set n14 : (Fin 6 → ℝ) → ℝ := fun x => n12 x + 1
+  set n15 : (Fin 6 → ℝ) → ℝ := fun x => (n14 x)⁻¹
+  set n16 : (Fin 6 → ℝ) → ℝ := fun x => n13 x * n15 x
+  set n17 : (Fin 6 → ℝ) → ℝ := fun x => Real.arctan (n16 x)
+  set n18 : (Fin 6 → ℝ) → ℝ := fun _ => (Real.pi / 4) * 3
+  set n19 : (Fin 6 → ℝ) → ℝ := fun x => n18 x + n17 x
+  have s13 : evalLpFunI (coreOut ++ acc) (mk2 3 (base + 12) 13) = some n13 := by
+    simp only [evalLpFunI, evalLpFun, mk2]; rw [get_n12, get_old _ 13 (by omega), hinv.hc1]
+  have s14 : evalLpFunI ((n13 :: coreOut) ++ acc) (mk2 2 (base + 12) 13) = some n14 := by
+    simp only [evalLpFunI, evalLpFun, mk2]
+    rw [List.cons_append, idxGetG_cons_old _ _ _ (by simp [hcoreLen, base]; omega), get_n12,
+        ← List.cons_append, get_old _ 13 (by omega), hinv.hc1]
+  have s15 : evalLpFunI (([n14, n13] ++ coreOut) ++ acc) (mk2 5 (base + 14) 0) = some n15 := by
+    simp only [evalLpFunI, evalLpFun, mk2]
+    rw [show base + 14 = acc.length + (n13 :: coreOut).length from by simp [base, hcoreLen],
+        get_head_lp n14 (n13 :: coreOut) acc]
+  have s16 : evalLpFunI (([n15, n14, n13] ++ coreOut) ++ acc) (mk2 4 (base + 13) (base + 15)) =
+    some n16 := by
+    simp only [evalLpFunI, evalLpFun, mk2]
+    rw [show base + 13 = acc.length + coreOut.length from by simp [base, hcoreLen],
+        get_in_m_lp [n15, n14] coreOut acc n13,
+        show base + 15 = acc.length + ([n14, n13] ++ coreOut).length from by simp [base, hcoreLen],
+        get_head_lp n15 ([n14, n13] ++ coreOut) acc]
+  have s17 : evalLpFunI (([n16, n15, n14, n13] ++ coreOut) ++ acc) (mk2 11 (base + 16) 0) = some
+    n17 := by
+    simp only [evalLpFunI, evalLpFun, mk2]
+    rw [show base + 16 = acc.length + ([n15, n14, n13] ++ coreOut).length from by
+          simp [base, hcoreLen],
+        get_head_lp n16 ([n15, n14, n13] ++ coreOut) acc]
+  have s18 : evalLpFunI (([n17, n16, n15, n14, n13] ++ coreOut) ++ acc) (mk2 4 18 15) = some n18
+    := by
+    simp only [evalLpFunI, evalLpFun, mk2]
+    rw [get_old _ 18 (by omega), hinv.hPi4, get_old _ 15 (by omega), hinv.hc3]
+  have s19 : evalLpFunI (([n18, n17, n16, n15, n14, n13] ++ coreOut) ++ acc) (mk2 2 (base + 18)
+    (base + 17)) = some n19 := by
+    simp only [evalLpFunI, evalLpFun, mk2]
+    rw [show base + 18 = acc.length + ([n17, n16, n15, n14, n13] ++ coreOut).length from by
+          simp [base, hcoreLen],
+        get_head_lp n18 ([n17, n16, n15, n14, n13] ++ coreOut) acc,
+        show base + 17 = acc.length + ([n16, n15, n14, n13] ++ coreOut).length from by
+          simp [base, hcoreLen],
+        get_in_m_lp [n18] ([n16, n15, n14, n13] ++ coreOut) acc n17]
+  refine ⟨n19, [n18, n17, n16, n15, n14, n13],
+    fold_cons_eq s13 (fold_cons_eq s14 (fold_cons_eq s15 (fold_cons_eq s16 (fold_cons_eq s17
+      (fold_cons_eq s18 (fold_cons_eq s19 rfl)))))),
+    rfl, fun _ => rfl⟩
 
 /-- Compositional fold of `lpDihBlock` for ALL 3 cyclic slots and ALL 3 Möbius tags (`0,1,2`). -/
 theorem fold_lpDihBlock {root : CBox6} (hcond : LpDeltaCond root)
@@ -1373,108 +1550,33 @@ theorem fold_lpDihBlock {root : CBox6} (hcond : LpDeltaCond root)
   · simp only [ht0, Bool.false_eq_true, ↓reduceIte]
     by_cases ht1 : (tag == 1) = true
     · simp only [ht1, ↓reduceIte, fold_append, hcore, Option.bind_some]
-      set n13 : (Fin 6 → ℝ) → ℝ := fun x => n12 x + 1
-      set n14 : (Fin 6 → ℝ) → ℝ := fun x => 1 - n12 x
-      set n15 : (Fin 6 → ℝ) → ℝ := fun x => (n14 x)⁻¹
-      set n16 : (Fin 6 → ℝ) → ℝ := fun x => n13 x * n15 x
-      set n17 : (Fin 6 → ℝ) → ℝ := fun x => Real.arctan (n16 x)
-      set n18 : (Fin 6 → ℝ) → ℝ := fun x => Real.pi / 4 + n17 x
-      have s13 : evalLpFunI (coreOut ++ acc) (mk2 2 (base + 12) 13) = some n13 := by
-        simp only [evalLpFunI, evalLpFun, mk2]; rw [get_n12, get_old _ 13 (by omega), hinv.hc1]
-      have s14 : evalLpFunI ((n13 :: coreOut) ++ acc) (mk2 3 13 (base + 12)) = some n14 := by
-        simp only [evalLpFunI, evalLpFun, mk2]
-        rw [get_old _ 13 (by omega), hinv.hc1, List.cons_append,
-            idxGetG_cons_old _ _ _ (by simp [coreOut, base]), get_n12]
-      have s15 : evalLpFunI (([n14, n13] ++ coreOut) ++ acc) (mk2 5 (base + 14) 0) = some n15 := by
-        simp only [evalLpFunI, evalLpFun, mk2]
-        rw [show base + 14 = acc.length + (n13 :: coreOut).length from by simp [base, coreOut],
-            get_head_lp n14 (n13 :: coreOut) acc]
-      have s16 : evalLpFunI (([n15, n14, n13] ++ coreOut) ++ acc) (mk2 4 (base + 13) (base + 15)) =
-        some n16 := by
-        simp only [evalLpFunI, evalLpFun, mk2]
-        rw [show base + 13 = acc.length + coreOut.length from by simp [base, coreOut],
-            get_in_m_lp [n15, n14] coreOut acc n13,
-            show base + 15 = acc.length + ([n14, n13] ++ coreOut).length from by simp [base,
-              coreOut],
-            get_head_lp n15 ([n14, n13] ++ coreOut) acc]
-      have s17 : evalLpFunI (([n16, n15, n14, n13] ++ coreOut) ++ acc) (mk2 11 (base + 16) 0) = some
-        n17 := by
-        simp only [evalLpFunI, evalLpFun, mk2]
-        rw [show base + 16 = acc.length + ([n15, n14, n13] ++ coreOut).length from by simp [base,
-          coreOut],
-            get_head_lp n16 ([n15, n14, n13] ++ coreOut) acc]
-      have s18 : evalLpFunI (([n17, n16, n15, n14, n13] ++ coreOut) ++ acc) (mk2 2 18 (base + 17)) =
-        some n18 := by
-        simp only [evalLpFunI, evalLpFun, mk2]
-        rw [get_old _ 18 (by omega), hinv.hPi4,
-            show base + 17 = acc.length + ([n16, n15, n14, n13] ++ coreOut).length from by simp
-              [base, coreOut],
-            get_head_lp n17 ([n16, n15, n14, n13] ++ coreOut) acc]
-      refine ⟨n18, [n17, n16, n15, n14, n13] ++ coreOut,
-        fold_cons_eq s13 (fold_cons_eq s14 (fold_cons_eq s15 (fold_cons_eq s16 (fold_cons_eq s17
-          (fold_cons_eq s18 rfl))))),
-        rfl, fun x hx => ?_⟩
-      have hsh := hcond.shift_lo_ok x hx k hk; rw [hperm] at hsh; dsimp only at hsh
-      simp only [h1, h2, h3, h4, h5, h6, ↓reduceDIte] at hsh
-      have htlt : n12 x < 1 := by simp only [n12, n9, n11, n10, hn8_eq x, zero_sub, X1, X2, X3, X4,
-        X5, X6]; exact hsh
-      simp only [n18, n17, n16, n15, n14, n13]
-      rw [arctan_shift_lo htlt]; exact hplain_eq x hx
+      obtain ⟨result, tail, hfold, htail, hvalue⟩ :=
+        fold_lpDihShiftLo acc coreOut hinv n12 rfl get_n12
+      refine ⟨result, tail ++ coreOut, ?_, ?_, fun x hx => ?_⟩
+      · simpa only [List.cons_append, List.append_assoc] using hfold
+      · change (result :: tail ++ coreOut).length = 19
+        simp [htail, coreOut]
+      · have hsh := hcond.shift_lo_ok x hx k hk; rw [hperm] at hsh; dsimp only at hsh
+        simp only [h1, h2, h3, h4, h5, h6, ↓reduceDIte] at hsh
+        have htlt : n12 x < 1 := by
+          simp only [n12, n9, n11, n10, hn8_eq x, zero_sub, X1, X2, X3, X4, X5, X6]
+          exact hsh
+        rw [hvalue x, ← hplain_eq x hx]
+        exact arctan_shift_lo htlt
     · simp only [ht1, Bool.false_eq_true, ↓reduceIte, fold_append, hcore, Option.bind_some]
-      set n13 : (Fin 6 → ℝ) → ℝ := fun x => n12 x - 1
-      set n14 : (Fin 6 → ℝ) → ℝ := fun x => n12 x + 1
-      set n15 : (Fin 6 → ℝ) → ℝ := fun x => (n14 x)⁻¹
-      set n16 : (Fin 6 → ℝ) → ℝ := fun x => n13 x * n15 x
-      set n17 : (Fin 6 → ℝ) → ℝ := fun x => Real.arctan (n16 x)
-      set n18 : (Fin 6 → ℝ) → ℝ := fun _ => (Real.pi / 4) * 3
-      set n19 : (Fin 6 → ℝ) → ℝ := fun x => n18 x + n17 x
-      have s13 : evalLpFunI (coreOut ++ acc) (mk2 3 (base + 12) 13) = some n13 := by
-        simp only [evalLpFunI, evalLpFun, mk2]; rw [get_n12, get_old _ 13 (by omega), hinv.hc1]
-      have s14 : evalLpFunI ((n13 :: coreOut) ++ acc) (mk2 2 (base + 12) 13) = some n14 := by
-        simp only [evalLpFunI, evalLpFun, mk2]
-        rw [List.cons_append, idxGetG_cons_old _ _ _ (by simp [coreOut, base]), get_n12,
-            ← List.cons_append, get_old _ 13 (by omega), hinv.hc1]
-      have s15 : evalLpFunI (([n14, n13] ++ coreOut) ++ acc) (mk2 5 (base + 14) 0) = some n15 := by
-        simp only [evalLpFunI, evalLpFun, mk2]
-        rw [show base + 14 = acc.length + (n13 :: coreOut).length from by simp [base, coreOut],
-            get_head_lp n14 (n13 :: coreOut) acc]
-      have s16 : evalLpFunI (([n15, n14, n13] ++ coreOut) ++ acc) (mk2 4 (base + 13) (base + 15)) =
-        some n16 := by
-        simp only [evalLpFunI, evalLpFun, mk2]
-        rw [show base + 13 = acc.length + coreOut.length from by simp [base, coreOut],
-            get_in_m_lp [n15, n14] coreOut acc n13,
-            show base + 15 = acc.length + ([n14, n13] ++ coreOut).length from by simp [base,
-              coreOut],
-            get_head_lp n15 ([n14, n13] ++ coreOut) acc]
-      have s17 : evalLpFunI (([n16, n15, n14, n13] ++ coreOut) ++ acc) (mk2 11 (base + 16) 0) = some
-        n17 := by
-        simp only [evalLpFunI, evalLpFun, mk2]
-        rw [show base + 16 = acc.length + ([n15, n14, n13] ++ coreOut).length from by simp [base,
-          coreOut],
-            get_head_lp n16 ([n15, n14, n13] ++ coreOut) acc]
-      have s18 : evalLpFunI (([n17, n16, n15, n14, n13] ++ coreOut) ++ acc) (mk2 4 18 15) = some n18
-        := by
-        simp only [evalLpFunI, evalLpFun, mk2]
-        rw [get_old _ 18 (by omega), hinv.hPi4, get_old _ 15 (by omega), hinv.hc3]
-      have s19 : evalLpFunI (([n18, n17, n16, n15, n14, n13] ++ coreOut) ++ acc) (mk2 2 (base + 18)
-        (base + 17)) = some n19 := by
-        simp only [evalLpFunI, evalLpFun, mk2]
-        rw [show base + 18 = acc.length + ([n17, n16, n15, n14, n13] ++ coreOut).length from by simp
-          [base, coreOut],
-            get_head_lp n18 ([n17, n16, n15, n14, n13] ++ coreOut) acc,
-            show base + 17 = acc.length + ([n16, n15, n14, n13] ++ coreOut).length from by simp
-              [base, coreOut],
-            get_in_m_lp [n18] ([n16, n15, n14, n13] ++ coreOut) acc n17]
-      refine ⟨n19, [n18, n17, n16, n15, n14, n13] ++ coreOut,
-        fold_cons_eq s13 (fold_cons_eq s14 (fold_cons_eq s15 (fold_cons_eq s16 (fold_cons_eq s17
-          (fold_cons_eq s18 (fold_cons_eq s19 rfl)))))),
-        rfl, fun x hx => ?_⟩
-      have hsh := hcond.shift_hi_ok x hx k hk; rw [hperm] at hsh; dsimp only at hsh
-      simp only [h1, h2, h3, h4, h5, h6, ↓reduceDIte] at hsh
-      have htgt : -1 < n12 x := by simp only [n12, n9, n11, n10, hn8_eq x, zero_sub, X1, X2, X3, X4,
-        X5, X6]; exact hsh
-      simp only [n19, n18, n17, n16, n15, n14, n13]
-      rw [arctan_shift_hi htgt]; exact hplain_eq x hx
+      obtain ⟨result, tail, hfold, htail, hvalue⟩ :=
+        fold_lpDihShiftHi acc coreOut hinv n12 rfl get_n12
+      refine ⟨result, tail ++ coreOut, ?_, ?_, fun x hx => ?_⟩
+      · simpa only [List.cons_append, List.append_assoc] using hfold
+      · change (result :: tail ++ coreOut).length = 20
+        simp [htail, coreOut]
+      · have hsh := hcond.shift_hi_ok x hx k hk; rw [hperm] at hsh; dsimp only at hsh
+        simp only [h1, h2, h3, h4, h5, h6, ↓reduceDIte] at hsh
+        have htgt : -1 < n12 x := by
+          simp only [n12, n9, n11, n10, hn8_eq x, zero_sub, X1, X2, X3, X4, X5, X6]
+          exact hsh
+        rw [hvalue x, ← hplain_eq x hx]
+        exact arctan_shift_hi htgt
 
 /-- Helper: fold of `appendAffineTerms`. -/
 theorem fold_appendAffineTerms (cy : Fin 6 → OxI.QR) :

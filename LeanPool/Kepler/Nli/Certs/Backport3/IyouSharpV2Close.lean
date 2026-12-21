@@ -193,14 +193,16 @@ private theorem gamma4_slice_eq {y1 y4 : ℝ}
     have hA : Real.sqrt (4 * 4 * deltaX 4 4 x1 4 4 x4) = 4 * y1 * y4 * sq :=
       sqrt_sq_mul (by positivity) (by unfold deltaX; ring)
     unfold dihY dihXf
-    rw [show (2 : ℝ) * 2 = 4 by norm_num, hA, show deltaX4 4 4 x1 4 4 x4 = x1 * x4 by unfold
-      deltaX4; ring,
+    have hdelta4 : deltaX4 4 4 x1 4 4 x4 = x1 * x4 := by unfold deltaX4; ring
+    rw [show (2 : ℝ) * 2 = 4 by norm_num, hA, hdelta4,
         atn2_eq_arctan_of_pos (by positivity),
         show -(x1 * x4) / (4 * y1 * y4 * sq) = -(y1 * y4 / (4 * sq)) by
           field_simp [show y1 ≠ 0 by linarith, show y4 ≠ 0 by linarith, ne_of_gt hsqR]; ring,
         Real.arctan_neg,
-        half_angle_arctan (R := sq14 / (4 * sq)) (div_pos hsq14_pos (by positivity)) (by field_simp
-          [ne_of_gt hsqR]; rw [hsq2, hsq14_2]; ring),
+        half_angle_arctan (R := sq14 / (4 * sq)) (div_pos hsq14_pos (by positivity)) (by
+          field_simp [ne_of_gt hsqR]
+          rw [hsq2, hsq14_2]
+          ring),
         show y1 * y4 / (4 * sq) * (1 + sq14 / (4 * sq))⁻¹ = y1 * y4 * (4 * sq + sq14)⁻¹ by
           field_simp [show 4 * sq ≠ 0 by positivity, show 4 * sq + sq14 ≠ 0 by positivity]]
     ring
@@ -276,19 +278,20 @@ private theorem slot_hS1 :
     simp only [show y1 * y1 = x1 from rfl, show y4 * y4 = x4 from rfl, show (2 : ℝ) * 2 = 4 by
       norm_num,
         hsq_del, hsq_A1, hsq_A4,
-        hsq_A2 4 4 x1 4 4 x4 (by unfold deltaX; ring), hsq_A2 4 x1 4 4 x4 4 (by unfold deltaX;
-          ring),
-        hsq_A2 4 4 x4 4 4 x1 (by unfold deltaX; ring), hsq_A2 4 x4 4 4 x1 4 (by unfold deltaX;
-          ring),
+        hsq_A2 4 4 x1 4 4 x4 (by unfold deltaX; ring),
+        hsq_A2 4 x1 4 4 x4 4 (by unfold deltaX; ring),
+        hsq_A2 4 4 x4 4 4 x1 (by unfold deltaX; ring),
+        hsq_A2 4 x4 4 4 x1 4 (by unfold deltaX; ring),
         show upsX x1 4 4 = x1 * (16 - x1) by unfold upsX; ring,
         show upsX 4 4 x1 = x1 * (16 - x1) by unfold upsX; ring,
         show upsX 4 x1 4 = x1 * (16 - x1) by unfold upsX; ring,
         lmfun_eq_zero_of_ge h1p, lmfun_eq_lin_of_le h4m, lmfun_one_eq, c1_iyou_eq, c2_iyou_eq]
     unfold deltaX deltaX4 deltaX5 g4dDX1 g4dDX2 g4dDX3 g4dDX6
-    field_simp [show y1 ≠ 0 by linarith, show y4 ≠ 0 by linarith, show x1 ≠ 0 by dsimp [x1];
-      positivity,
-      show x4 ≠ 0 by dsimp [x4]; positivity, ne_of_gt hsqR, ne_of_gt hm16x1,
-      show 16 - x4 ≠ 0 by dsimp [x4]; nlinarith only [h4, h4'], Real.pi_ne_zero]
+    have hx1_ne : x1 ≠ 0 := by dsimp [x1]; positivity
+    have hx4_ne : x4 ≠ 0 := by dsimp [x4]; positivity
+    have hx4lt : 16 - x4 ≠ 0 := by dsimp [x4]; nlinarith only [h4, h4']
+    field_simp [show y1 ≠ 0 by linarith, show y4 ≠ 0 by linarith, hx1_ne, hx4_ne, ne_of_gt hsqR,
+      ne_of_gt hm16x1, hx4lt, Real.pi_ne_zero]
     dsimp only [x1, x4]; ring
   nlinarith only [hident, hpos, hden_pos]
 
@@ -312,8 +315,8 @@ private theorem slot_hS4 :
         hx1_eq)
     have hApos : 0 < 2 * x4 * y1 * sq := by positivity
     unfold dihY dihXf
-    rw [show (2 : ℝ) * 2 = 4 by norm_num, hx1_eq, hA, show deltaX4 x4 4 4 8 4 4 = -x4 * x4 by unfold
-      deltaX4; ring,
+    have hdelta4 : deltaX4 x4 4 4 8 4 4 = -x4 * x4 := by unfold deltaX4; ring
+    rw [show (2 : ℝ) * 2 = 4 by norm_num, hx1_eq, hA, hdelta4,
         atn2_eq_arctan_of_pos hApos]
     have hx4_ge : (4 : ℝ) ≤ x4 := le_trans (by norm_num) (le_mul_self_of_le (by norm_num) h4)
     have hx4_le : x4 ≤ 4.21 := le_trans (mul_self_le_of_le (by linarith) h4') (by norm_num)
@@ -325,8 +328,10 @@ private theorem slot_hS4 :
       have := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hprod (by linarith : 0 ≤ 2 * x4))
         (by norm_num : (0 : ℝ) ≤ 0.42)
       nlinarith only [this, hx4_ge, hx4_le]
-    have hatan := le_trans (arctan_le_self_of_nonneg (by rw [neg_mul, neg_neg]; exact div_nonneg (by
-      positivity) hApos.le)) harg_le
+    have harg_nonneg : 0 ≤ -(-x4 * x4) / (2 * x4 * y1 * sq) := by
+      rw [neg_mul, neg_neg]
+      exact div_nonneg (by positivity) hApos.le
+    have hatan := le_trans (arctan_le_self_of_nonneg harg_nonneg) harg_le
     linarith [Real.pi_lt_d6]
   have hpos : 0 < target_hS4 ![2, 2, 2, y4, 2, 2] := by
     refine checkIyouTree_sound .hS4 box_hS4 tree_hS4 cert_hS4 ![2, 2, 2, y4, 2, 2] (box_mem_mk6 ?_
@@ -338,10 +343,15 @@ private theorem slot_hS4 :
         2 y1 2 2) := by
     have hsq_del : Real.sqrt (deltaY y1 2 2 y4 2 2) = y1 * y4 * sq :=
       sqrt_sq_mul (by positivity) (by
-        calc deltaY y1 2 2 y4 2 2 = 8 * x4 * (8 - x4) := by unfold deltaY deltaX; rw [show (2 : ℝ) *
-          2 = 4 by norm_num, hx1_eq]; dsimp [x4]; ring
-          _ = (y1 * y4) ^ 2 * (8 - x4) := by dsimp [x4]; linear_combination -y4 ^ 2 * (8 - y4 * y4)
-            * hx1_eq)
+        calc
+          deltaY y1 2 2 y4 2 2 = 8 * x4 * (8 - x4) := by
+            unfold deltaY deltaX
+            rw [show (2 : ℝ) * 2 = 4 by norm_num, hx1_eq]
+            dsimp [x4]
+            ring
+          _ = (y1 * y4) ^ 2 * (8 - x4) := by
+            dsimp [x4]
+            linear_combination -y4 ^ 2 * (8 - y4 * y4) * hx1_eq)
     have hsq_A1 : Real.sqrt (4 * 8 * deltaX 8 4 4 x4 4 4) = 2 * 8 * y4 * sq :=
       sqrt_sq_mul (by positivity) (by unfold deltaX; dsimp [x4]; ring)
     have hsq_A4 : Real.sqrt (4 * x4 * deltaX x4 4 4 8 4 4) = 2 * x4 * y1 * sq :=
@@ -379,28 +389,39 @@ private theorem upsX_bac (a b c : ℝ) : upsX b a c = upsX a b c := by unfold up
 private theorem upsX_bca (a b c : ℝ) : upsX b c a = upsX a b c := by unfold upsX; ring
 private theorem upsX_cab (a b c : ℝ) : upsX c a b = upsX a b c := by unfold upsX; ring
 private theorem upsX_cba (a b c : ℝ) : upsX c b a = upsX a b c := by unfold upsX; ring
-private theorem deltaX_p_3 (a b c d e f : ℝ) : deltaX c a b f d e = deltaX a b c d e f := by unfold
-  deltaX; ring
-private theorem deltaX_p_2 (a b c d e f : ℝ) : deltaX b c a e f d = deltaX a b c d e f := by unfold
-  deltaX; ring
-private theorem deltaX_p_4 (a b c d e f : ℝ) : deltaX d e c a b f = deltaX a b c d e f := by unfold
-  deltaX; ring
-private theorem deltaX_p_4' (a b c d e f : ℝ) : deltaX d b f a e c = deltaX a b c d e f := by unfold
-  deltaX; ring
-private theorem deltaX_p_5 (a b c d e f : ℝ) : deltaX e a f b d c = deltaX a b c d e f := by unfold
-  deltaX; ring
-private theorem deltaX_p_5' (a b c d e f : ℝ) : deltaX e c d b f a = deltaX a b c d e f := by unfold
-  deltaX; ring
-private theorem deltaX_p_6 (a b c d e f : ℝ) : deltaX f a e c d b = deltaX a b c d e f := by unfold
-  deltaX; ring
-private theorem deltaX_p_6' (a b c d e f : ℝ) : deltaX f d b c a e = deltaX a b c d e f := by unfold
-  deltaX; ring
-private theorem deltaX_p_1' (a b c d e f : ℝ) : deltaX a e f d b c = deltaX a b c d e f := by unfold
-  deltaX; ring
-private theorem deltaX_p_2' (a b c d e f : ℝ) : deltaX b f d e c a = deltaX a b c d e f := by unfold
-  deltaX; ring
-private theorem deltaX_p_3' (a b c d e f : ℝ) : deltaX c d e f a b = deltaX a b c d e f := by unfold
-  deltaX; ring
+private theorem deltaX_p_3 (a b c d e f : ℝ) : deltaX c a b f d e = deltaX a b c d e f := by
+  unfold deltaX
+  ring
+private theorem deltaX_p_2 (a b c d e f : ℝ) : deltaX b c a e f d = deltaX a b c d e f := by
+  unfold deltaX
+  ring
+private theorem deltaX_p_4 (a b c d e f : ℝ) : deltaX d e c a b f = deltaX a b c d e f := by
+  unfold deltaX
+  ring
+private theorem deltaX_p_4' (a b c d e f : ℝ) : deltaX d b f a e c = deltaX a b c d e f := by
+  unfold deltaX
+  ring
+private theorem deltaX_p_5 (a b c d e f : ℝ) : deltaX e a f b d c = deltaX a b c d e f := by
+  unfold deltaX
+  ring
+private theorem deltaX_p_5' (a b c d e f : ℝ) : deltaX e c d b f a = deltaX a b c d e f := by
+  unfold deltaX
+  ring
+private theorem deltaX_p_6 (a b c d e f : ℝ) : deltaX f a e c d b = deltaX a b c d e f := by
+  unfold deltaX
+  ring
+private theorem deltaX_p_6' (a b c d e f : ℝ) : deltaX f d b c a e = deltaX a b c d e f := by
+  unfold deltaX
+  ring
+private theorem deltaX_p_1' (a b c d e f : ℝ) : deltaX a e f d b c = deltaX a b c d e f := by
+  unfold deltaX
+  ring
+private theorem deltaX_p_2' (a b c d e f : ℝ) : deltaX b f d e c a = deltaX a b c d e f := by
+  unfold deltaX
+  ring
+private theorem deltaX_p_3' (a b c d e f : ℝ) : deltaX c d e f a b = deltaX a b c d e f := by
+  unfold deltaX
+  ring
 private theorem deltaX_p_4'' (a b c d e f : ℝ) : deltaX d c e a f b = deltaX a b c d e f := by
   unfold deltaX; ring
 private theorem deltaX_p_5'' (a b c d e f : ℝ) : deltaX e f a b c d = deltaX a b c d e f := by
@@ -443,8 +464,9 @@ private theorem slot_hS2 :
   have hdih2_lt_pi2 : dihY y2 y3 y1 y5 y6 y4 < Real.pi / 2 := by
     unfold dihY dihXf
     have hd_eq : deltaX x2 x3 x1 x5 x6 x4 = delX := deltaX_p_2 x1 x2 x3 x4 x5 x6
-    have hApos : 0 < Real.sqrt (4 * x2 * deltaX x2 x3 x1 x5 x6 x4) := by rw [hd_eq]; exact
-      Real.sqrt_pos.mpr (by positivity)
+    have hApos : 0 < Real.sqrt (4 * x2 * deltaX x2 x3 x1 x5 x6 x4) := by
+      rw [hd_eq]
+      exact Real.sqrt_pos.mpr (by positivity)
     rw [atn2_eq_arctan_of_pos hApos]
     have hd4_pos : 0 < deltaX4 x2 x3 x1 x5 x6 x4 := by
       unfold deltaX4
@@ -461,18 +483,18 @@ private theorem slot_hS2 :
   have hident : sqD * (g4dDVolY2 y1 y2 y3 y4 y5 y6 - g4dDVol4f2 y1 y2 y3 y4 y5 y6 (-1 / (h0 - 1))) =
       target_hS2 ![y1, y2, y3, y4, y5, y6] + c2_iyou * (25 / 13 : ℝ) * (Real.pi / 2 - dihY y2 y3 y1
         y5 y6 y4) * sqD := by
-    have hA1_del : Real.sqrt (4 * x1 * delX) = 2 * y1 * sqD := sqrt_sq_mul (by linarith) (by dsimp
-      [x1]; ring)
-    have hA2_del : Real.sqrt (4 * x2 * delX) = 2 * y2 * sqD := sqrt_sq_mul (by linarith) (by dsimp
-      [x2]; ring)
-    have hA3_del : Real.sqrt (4 * x3 * delX) = 2 * y3 * sqD := sqrt_sq_mul (by linarith) (by dsimp
-      [x3]; ring)
-    have hA4_del : Real.sqrt (4 * x4 * delX) = 2 * y4 * sqD := sqrt_sq_mul (by linarith) (by dsimp
-      [x4]; ring)
-    have hA5_del : Real.sqrt (4 * x5 * delX) = 2 * y5 * sqD := sqrt_sq_mul (by linarith) (by dsimp
-      [x5]; ring)
-    have hA6_del : Real.sqrt (4 * x6 * delX) = 2 * y6 * sqD := sqrt_sq_mul (by linarith) (by dsimp
-      [x6]; ring)
+    have hA1_del : Real.sqrt (4 * x1 * delX) = 2 * y1 * sqD :=
+      sqrt_sq_mul (by linarith) (by dsimp [x1]; ring)
+    have hA2_del : Real.sqrt (4 * x2 * delX) = 2 * y2 * sqD :=
+      sqrt_sq_mul (by linarith) (by dsimp [x2]; ring)
+    have hA3_del : Real.sqrt (4 * x3 * delX) = 2 * y3 * sqD :=
+      sqrt_sq_mul (by linarith) (by dsimp [x3]; ring)
+    have hA4_del : Real.sqrt (4 * x4 * delX) = 2 * y4 * sqD :=
+      sqrt_sq_mul (by linarith) (by dsimp [x4]; ring)
+    have hA5_del : Real.sqrt (4 * x5 * delX) = 2 * y5 * sqD :=
+      sqrt_sq_mul (by linarith) (by dsimp [x5]; ring)
+    have hA6_del : Real.sqrt (4 * x6 * delX) = 2 * y6 * sqD :=
+      sqrt_sq_mul (by linarith) (by dsimp [x6]; ring)
     have hu126 : upsX x1 x2 x6 ≠ 0 := ne_of_gt (by unfold upsX; nlinarith only [hx1l, hx1h, hx2l,
       hx2h, hx6l, hx6h])
     have hu234 : upsX x2 x3 x4 ≠ 0 := ne_of_gt (by unfold upsX; nlinarith only [hx2l, hx2h, hx3l,
@@ -498,20 +520,25 @@ private theorem slot_hS2 :
         show g4dDX2 x1 x2 x3 x4 x5 x6 = dX1_iyou x2 x1 x3 x5 x4 x6 by unfold g4dDX2 dX1_iyou; ring,
         show g4dDX3 x1 x2 x3 x4 x5 x6 = dX1_iyou x3 x1 x2 x6 x4 x5 by unfold g4dDX3 dX1_iyou; ring,
         show g4dDX6 x1 x5 x6 x4 x2 x3 = dX1_iyou x3 x1 x2 x6 x4 x5 by unfold g4dDX6 dX1_iyou; ring,
-        show deltaX4 x2 x3 x1 x5 x6 x4 = dX4_iyou x2 x3 x1 x5 x6 x4 by unfold deltaX4 dX4_iyou;
+        show deltaX4 x2 x3 x1 x5 x6 x4 = dX4_iyou x2 x3 x1 x5 x6 x4 by
+          unfold deltaX4 dX4_iyou
           ring,
         show g4dDX1 x2 x3 x1 x5 x6 x4 = dX1_iyou x2 x3 x1 x5 x6 x4 by unfold g4dDX1 dX1_iyou; ring,
-        show deltaX4 x2 x6 x4 x5 x3 x1 = dX4_iyou x2 x3 x1 x5 x6 x4 by unfold deltaX4 dX4_iyou;
+        show deltaX4 x2 x6 x4 x5 x3 x1 = dX4_iyou x2 x3 x1 x5 x6 x4 by
+          unfold deltaX4 dX4_iyou
           ring,
         show g4dDX1 x2 x6 x4 x5 x3 x1 = dX1_iyou x2 x3 x1 x5 x6 x4 by unfold g4dDX1 dX1_iyou; ring,
         show g4dDX2 x3 x1 x2 x6 x4 x5 = dX1_iyou x1 x3 x2 x4 x6 x5 by unfold g4dDX2 dX1_iyou; ring,
-        show deltaX5 x3 x4 x5 x6 x1 x2 = dX1_iyou x1 x3 x2 x4 x6 x5 by unfold deltaX5 dX1_iyou;
+        show deltaX5 x3 x4 x5 x6 x1 x2 = dX1_iyou x1 x3 x2 x4 x6 x5 by
+          unfold deltaX5 dX1_iyou
           ring,
-        show deltaX5 x4 x3 x5 x1 x6 x2 = dX4_iyou x3 x4 x5 x6 x1 x2 by unfold deltaX5 dX4_iyou;
+        show deltaX5 x4 x3 x5 x1 x6 x2 = dX4_iyou x3 x4 x5 x6 x1 x2 by
+          unfold deltaX5 dX4_iyou
           ring,
         show g4dDX6 x4 x5 x3 x1 x2 x6 = dX4_iyou x3 x4 x5 x6 x1 x2 by unfold g4dDX6 dX4_iyou; ring,
         show g4dDX3 x4 x2 x6 x1 x5 x3 = dX4_iyou x3 x4 x5 x6 x1 x2 by unfold g4dDX3 dX4_iyou; ring,
-        show deltaX5 x6 x1 x5 x3 x4 x2 = dX4_iyou x1 x6 x5 x4 x3 x2 by unfold deltaX5 dX4_iyou;
+        show deltaX5 x6 x1 x5 x3 x4 x2 = dX4_iyou x1 x6 x5 x4 x3 x2 by
+          unfold deltaX5 dX4_iyou
           ring,
         show g4dDX2 x6 x4 x2 x3 x1 x5 = dX4_iyou x1 x6 x5 x4 x3 x2 by unfold g4dDX2 dX4_iyou; ring,
         lmfun_eq_zero_of_ge h1, lmfun_eq_lin_of_le h2m, lmfun_eq_lin_of_le h3m,

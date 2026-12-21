@@ -1505,7 +1505,8 @@ theorem mulAJ1_0_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ}
     (hbv : siMem bv (c0 + c1 * boxMidV2 b 0)) (hbg : siMem bg c1)
     (hbvb : ∀ x, boxMemV2 b x → siMem bvb (c0 + c1 * x 0)) (hbp : siMem bp c1) (hbh : siMem bh 0) :
     AEncl b (fun x => f x * (c0 + c1 * x 0)) (mulAJ1_0 A VA PA bv bg bvb bp bh) := by
-  have hgC2 : ContDiff ℝ 2 (fun x : Fin 6 → ℝ => c0 + c1 * x 0) := by have := contDiff_coord6 0;
+  have hgC2 : ContDiff ℝ 2 (fun x : Fin 6 → ℝ => c0 + c1 * x 0) := by
+    have := contDiff_coord6 0
     fun_prop
   have hgp1 : ∀ x m, partial1 m (fun y : Fin 6 → ℝ => c0 + c1 * y 0) x = if m = 0 then c1 else 0 :=
     fun x m => by
@@ -1531,23 +1532,29 @@ theorem mulAJ1_0_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ}
       hbv)
     (g1_zero (hA.diff2 _ hm) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (hA.g_mem 5)
       hbv)
-    (fun ξ hξ => e2_11_diag (hA.diff2 ξ hξ) hgC2.contDiffAt (hA.e_mem 0 0 ξ hξ) (hbvb ξ hξ) (by rw
-      [hgp2]; exact hbh) (hVA ξ hξ) (by rw [hgp1, ite_eq_left rfl]; exact hbp) (hPA ξ hξ 0))
+    (fun ξ hξ => e2_11_diag (hA.diff2 ξ hξ) hgC2.contDiffAt (hA.e_mem 0 0 ξ hξ) (hbvb ξ hξ) (by
+      rw [hgp2]
+      exact hbh) (hVA ξ hξ) (by
+        rw [hgp1, ite_eq_left rfl]
+        exact hbp) (hPA ξ hξ 0))
     (fun ξ hξ => e2_01 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)])
-      (hgp2 ξ 1 0) (hA.e_mem 1 0 ξ hξ) (hbvb ξ hξ) (hPA ξ hξ 1) (by rw [hgp1, ite_eq_left rfl];
-      exact hbp))
+      (hgp2 ξ 1 0) (hA.e_mem 1 0 ξ hξ) (hbvb ξ hξ) (hPA ξ hξ 1) (by
+        rw [hgp1, ite_eq_left rfl]
+        exact hbp))
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
       rw [hgp1, ite_eq_right (by decide)]) (hgp2 ξ 1 1) (hA.e_mem 1 1 ξ hξ) (hbvb ξ hξ))
     (fun ξ hξ => e2_01 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)])
-      (hgp2 ξ 2 0) (hA.e_mem 2 0 ξ hξ) (hbvb ξ hξ) (hPA ξ hξ 2) (by rw [hgp1, ite_eq_left rfl];
-      exact hbp))
+      (hgp2 ξ 2 0) (hA.e_mem 2 0 ξ hξ) (hbvb ξ hξ) (hPA ξ hξ 2) (by
+        rw [hgp1, ite_eq_left rfl]
+        exact hbp))
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
       rw [hgp1, ite_eq_right (by decide)]) (hgp2 ξ 2 1) (hA.e_mem 2 1 ξ hξ) (hbvb ξ hξ))
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
       rw [hgp1, ite_eq_right (by decide)]) (hgp2 ξ 2 2) (hA.e_mem 2 2 ξ hξ) (hbvb ξ hξ))
     (fun ξ hξ => e2_01 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)])
-      (hgp2 ξ 3 0) (hA.e_mem 3 0 ξ hξ) (hbvb ξ hξ) (hPA ξ hξ 3) (by rw [hgp1, ite_eq_left rfl];
-      exact hbp))
+      (hgp2 ξ 3 0) (hA.e_mem 3 0 ξ hξ) (hbvb ξ hξ) (hPA ξ hξ 3) (by
+        rw [hgp1, ite_eq_left rfl]
+        exact hbp))
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
       rw [hgp1, ite_eq_right (by decide)]) (hgp2 ξ 3 1) (hA.e_mem 3 1 ξ hξ) (hbvb ξ hξ))
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
@@ -1555,8 +1562,9 @@ theorem mulAJ1_0_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ}
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
       rw [hgp1, ite_eq_right (by decide)]) (hgp2 ξ 3 3) (hA.e_mem 3 3 ξ hξ) (hbvb ξ hξ))
     (fun ξ hξ => e2_01 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)])
-      (hgp2 ξ 4 0) (hA.e_mem 4 0 ξ hξ) (hbvb ξ hξ) (hPA ξ hξ 4) (by rw [hgp1, ite_eq_left rfl];
-      exact hbp))
+      (hgp2 ξ 4 0) (hA.e_mem 4 0 ξ hξ) (hbvb ξ hξ) (hPA ξ hξ 4) (by
+        rw [hgp1, ite_eq_left rfl]
+        exact hbp))
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
       rw [hgp1, ite_eq_right (by decide)]) (hgp2 ξ 4 1) (hA.e_mem 4 1 ξ hξ) (hbvb ξ hξ))
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
@@ -1566,8 +1574,9 @@ theorem mulAJ1_0_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ}
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
       rw [hgp1, ite_eq_right (by decide)]) (hgp2 ξ 4 4) (hA.e_mem 4 4 ξ hξ) (hbvb ξ hξ))
     (fun ξ hξ => e2_01 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)])
-      (hgp2 ξ 5 0) (hA.e_mem 5 0 ξ hξ) (hbvb ξ hξ) (hPA ξ hξ 5) (by rw [hgp1, ite_eq_left rfl];
-      exact hbp))
+      (hgp2 ξ 5 0) (hA.e_mem 5 0 ξ hξ) (hbvb ξ hξ) (hPA ξ hξ 5) (by
+        rw [hgp1, ite_eq_left rfl]
+        exact hbp))
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
       rw [hgp1, ite_eq_right (by decide)]) (hgp2 ξ 5 1) (hA.e_mem 5 1 ξ hξ) (hbvb ξ hξ))
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
@@ -1587,7 +1596,8 @@ theorem mulAJ1_1_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ}
     (hbv : siMem bv (c0 + c1 * boxMidV2 b 1)) (hbg : siMem bg c1)
     (hbvb : ∀ x, boxMemV2 b x → siMem bvb (c0 + c1 * x 1)) (hbp : siMem bp c1) (hbh : siMem bh 0) :
     AEncl b (fun x => f x * (c0 + c1 * x 1)) (mulAJ1_1 A VA PA bv bg bvb bp bh) := by
-  have hgC2 : ContDiff ℝ 2 (fun x : Fin 6 → ℝ => c0 + c1 * x 1) := by have := contDiff_coord6 1;
+  have hgC2 : ContDiff ℝ 2 (fun x : Fin 6 → ℝ => c0 + c1 * x 1) := by
+    have := contDiff_coord6 1
     fun_prop
   have hgp1 : ∀ x m, partial1 m (fun y : Fin 6 → ℝ => c0 + c1 * y 1) x = if m = 1 then c1 else 0 :=
     fun x m => by
@@ -1616,22 +1626,29 @@ theorem mulAJ1_1_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ}
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
       rw [hgp1, ite_eq_right (by decide)]) (hgp2 ξ 0 0) (hA.e_mem 0 0 ξ hξ) (hbvb ξ hξ))
     (fun ξ hξ => e2_10 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)])
-      (hgp2 ξ 1 0) (hA.e_mem 1 0 ξ hξ) (hbvb ξ hξ) (by rw [hgp1, ite_eq_left rfl]; exact hbp) (hPA ξ
+      (hgp2 ξ 1 0) (hA.e_mem 1 0 ξ hξ) (hbvb ξ hξ) (by
+        rw [hgp1, ite_eq_left rfl]
+        exact hbp) (hPA ξ
       hξ 0))
-    (fun ξ hξ => e2_11_diag (hA.diff2 ξ hξ) hgC2.contDiffAt (hA.e_mem 1 1 ξ hξ) (hbvb ξ hξ) (by rw
-      [hgp2]; exact hbh) (hVA ξ hξ) (by rw [hgp1, ite_eq_left rfl]; exact hbp) (hPA ξ hξ 1))
+    (fun ξ hξ => e2_11_diag (hA.diff2 ξ hξ) hgC2.contDiffAt (hA.e_mem 1 1 ξ hξ) (hbvb ξ hξ) (by
+      rw [hgp2]
+      exact hbh) (hVA ξ hξ) (by
+        rw [hgp1, ite_eq_left rfl]
+        exact hbp) (hPA ξ hξ 1))
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
       rw [hgp1, ite_eq_right (by decide)]) (hgp2 ξ 2 0) (hA.e_mem 2 0 ξ hξ) (hbvb ξ hξ))
     (fun ξ hξ => e2_01 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)])
-      (hgp2 ξ 2 1) (hA.e_mem 2 1 ξ hξ) (hbvb ξ hξ) (hPA ξ hξ 2) (by rw [hgp1, ite_eq_left rfl];
-      exact hbp))
+      (hgp2 ξ 2 1) (hA.e_mem 2 1 ξ hξ) (hbvb ξ hξ) (hPA ξ hξ 2) (by
+        rw [hgp1, ite_eq_left rfl]
+        exact hbp))
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
       rw [hgp1, ite_eq_right (by decide)]) (hgp2 ξ 2 2) (hA.e_mem 2 2 ξ hξ) (hbvb ξ hξ))
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
       rw [hgp1, ite_eq_right (by decide)]) (hgp2 ξ 3 0) (hA.e_mem 3 0 ξ hξ) (hbvb ξ hξ))
     (fun ξ hξ => e2_01 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)])
-      (hgp2 ξ 3 1) (hA.e_mem 3 1 ξ hξ) (hbvb ξ hξ) (hPA ξ hξ 3) (by rw [hgp1, ite_eq_left rfl];
-      exact hbp))
+      (hgp2 ξ 3 1) (hA.e_mem 3 1 ξ hξ) (hbvb ξ hξ) (hPA ξ hξ 3) (by
+        rw [hgp1, ite_eq_left rfl]
+        exact hbp))
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
       rw [hgp1, ite_eq_right (by decide)]) (hgp2 ξ 3 2) (hA.e_mem 3 2 ξ hξ) (hbvb ξ hξ))
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
@@ -1639,8 +1656,9 @@ theorem mulAJ1_1_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ}
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
       rw [hgp1, ite_eq_right (by decide)]) (hgp2 ξ 4 0) (hA.e_mem 4 0 ξ hξ) (hbvb ξ hξ))
     (fun ξ hξ => e2_01 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)])
-      (hgp2 ξ 4 1) (hA.e_mem 4 1 ξ hξ) (hbvb ξ hξ) (hPA ξ hξ 4) (by rw [hgp1, ite_eq_left rfl];
-      exact hbp))
+      (hgp2 ξ 4 1) (hA.e_mem 4 1 ξ hξ) (hbvb ξ hξ) (hPA ξ hξ 4) (by
+        rw [hgp1, ite_eq_left rfl]
+        exact hbp))
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
       rw [hgp1, ite_eq_right (by decide)]) (hgp2 ξ 4 2) (hA.e_mem 4 2 ξ hξ) (hbvb ξ hξ))
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
@@ -1650,8 +1668,9 @@ theorem mulAJ1_1_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ}
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
       rw [hgp1, ite_eq_right (by decide)]) (hgp2 ξ 5 0) (hA.e_mem 5 0 ξ hξ) (hbvb ξ hξ))
     (fun ξ hξ => e2_01 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)])
-      (hgp2 ξ 5 1) (hA.e_mem 5 1 ξ hξ) (hbvb ξ hξ) (hPA ξ hξ 5) (by rw [hgp1, ite_eq_left rfl];
-      exact hbp))
+      (hgp2 ξ 5 1) (hA.e_mem 5 1 ξ hξ) (hbvb ξ hξ) (hPA ξ hξ 5) (by
+        rw [hgp1, ite_eq_left rfl]
+        exact hbp))
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
       rw [hgp1, ite_eq_right (by decide)]) (hgp2 ξ 5 2) (hA.e_mem 5 2 ξ hξ) (hbvb ξ hξ))
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
@@ -1669,7 +1688,8 @@ theorem mulAJ1_2_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ}
     (hbv : siMem bv (c0 + c1 * boxMidV2 b 2)) (hbg : siMem bg c1)
     (hbvb : ∀ x, boxMemV2 b x → siMem bvb (c0 + c1 * x 2)) (hbp : siMem bp c1) (hbh : siMem bh 0) :
     AEncl b (fun x => f x * (c0 + c1 * x 2)) (mulAJ1_2 A VA PA bv bg bvb bp bh) := by
-  have hgC2 : ContDiff ℝ 2 (fun x : Fin 6 → ℝ => c0 + c1 * x 2) := by have := contDiff_coord6 2;
+  have hgC2 : ContDiff ℝ 2 (fun x : Fin 6 → ℝ => c0 + c1 * x 2) := by
+    have := contDiff_coord6 2
     fun_prop
   have hgp1 : ∀ x m, partial1 m (fun y : Fin 6 → ℝ => c0 + c1 * y 2) x = if m = 2 then c1 else 0 :=
     fun x m => by
@@ -1702,20 +1722,28 @@ theorem mulAJ1_2_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ}
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
       rw [hgp1, ite_eq_right (by decide)]) (hgp2 ξ 1 1) (hA.e_mem 1 1 ξ hξ) (hbvb ξ hξ))
     (fun ξ hξ => e2_10 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)])
-      (hgp2 ξ 2 0) (hA.e_mem 2 0 ξ hξ) (hbvb ξ hξ) (by rw [hgp1, ite_eq_left rfl]; exact hbp) (hPA ξ
+      (hgp2 ξ 2 0) (hA.e_mem 2 0 ξ hξ) (hbvb ξ hξ) (by
+        rw [hgp1, ite_eq_left rfl]
+        exact hbp) (hPA ξ
       hξ 0))
     (fun ξ hξ => e2_10 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)])
-      (hgp2 ξ 2 1) (hA.e_mem 2 1 ξ hξ) (hbvb ξ hξ) (by rw [hgp1, ite_eq_left rfl]; exact hbp) (hPA ξ
+      (hgp2 ξ 2 1) (hA.e_mem 2 1 ξ hξ) (hbvb ξ hξ) (by
+        rw [hgp1, ite_eq_left rfl]
+        exact hbp) (hPA ξ
       hξ 1))
-    (fun ξ hξ => e2_11_diag (hA.diff2 ξ hξ) hgC2.contDiffAt (hA.e_mem 2 2 ξ hξ) (hbvb ξ hξ) (by rw
-      [hgp2]; exact hbh) (hVA ξ hξ) (by rw [hgp1, ite_eq_left rfl]; exact hbp) (hPA ξ hξ 2))
+    (fun ξ hξ => e2_11_diag (hA.diff2 ξ hξ) hgC2.contDiffAt (hA.e_mem 2 2 ξ hξ) (hbvb ξ hξ) (by
+      rw [hgp2]
+      exact hbh) (hVA ξ hξ) (by
+        rw [hgp1, ite_eq_left rfl]
+        exact hbp) (hPA ξ hξ 2))
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
       rw [hgp1, ite_eq_right (by decide)]) (hgp2 ξ 3 0) (hA.e_mem 3 0 ξ hξ) (hbvb ξ hξ))
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
       rw [hgp1, ite_eq_right (by decide)]) (hgp2 ξ 3 1) (hA.e_mem 3 1 ξ hξ) (hbvb ξ hξ))
     (fun ξ hξ => e2_01 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)])
-      (hgp2 ξ 3 2) (hA.e_mem 3 2 ξ hξ) (hbvb ξ hξ) (hPA ξ hξ 3) (by rw [hgp1, ite_eq_left rfl];
-      exact hbp))
+      (hgp2 ξ 3 2) (hA.e_mem 3 2 ξ hξ) (hbvb ξ hξ) (hPA ξ hξ 3) (by
+        rw [hgp1, ite_eq_left rfl]
+        exact hbp))
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
       rw [hgp1, ite_eq_right (by decide)]) (hgp2 ξ 3 3) (hA.e_mem 3 3 ξ hξ) (hbvb ξ hξ))
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
@@ -1723,8 +1751,9 @@ theorem mulAJ1_2_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ}
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
       rw [hgp1, ite_eq_right (by decide)]) (hgp2 ξ 4 1) (hA.e_mem 4 1 ξ hξ) (hbvb ξ hξ))
     (fun ξ hξ => e2_01 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)])
-      (hgp2 ξ 4 2) (hA.e_mem 4 2 ξ hξ) (hbvb ξ hξ) (hPA ξ hξ 4) (by rw [hgp1, ite_eq_left rfl];
-      exact hbp))
+      (hgp2 ξ 4 2) (hA.e_mem 4 2 ξ hξ) (hbvb ξ hξ) (hPA ξ hξ 4) (by
+        rw [hgp1, ite_eq_left rfl]
+        exact hbp))
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
       rw [hgp1, ite_eq_right (by decide)]) (hgp2 ξ 4 3) (hA.e_mem 4 3 ξ hξ) (hbvb ξ hξ))
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
@@ -1734,8 +1763,9 @@ theorem mulAJ1_2_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ}
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
       rw [hgp1, ite_eq_right (by decide)]) (hgp2 ξ 5 1) (hA.e_mem 5 1 ξ hξ) (hbvb ξ hξ))
     (fun ξ hξ => e2_01 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)])
-      (hgp2 ξ 5 2) (hA.e_mem 5 2 ξ hξ) (hbvb ξ hξ) (hPA ξ hξ 5) (by rw [hgp1, ite_eq_left rfl];
-      exact hbp))
+      (hgp2 ξ 5 2) (hA.e_mem 5 2 ξ hξ) (hbvb ξ hξ) (hPA ξ hξ 5) (by
+        rw [hgp1, ite_eq_left rfl]
+        exact hbp))
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
       rw [hgp1, ite_eq_right (by decide)]) (hgp2 ξ 5 3) (hA.e_mem 5 3 ξ hξ) (hbvb ξ hξ))
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
@@ -1751,7 +1781,8 @@ theorem mulAJ1_3_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ}
     (hbv : siMem bv (c0 + c1 * boxMidV2 b 3)) (hbg : siMem bg c1)
     (hbvb : ∀ x, boxMemV2 b x → siMem bvb (c0 + c1 * x 3)) (hbp : siMem bp c1) (hbh : siMem bh 0) :
     AEncl b (fun x => f x * (c0 + c1 * x 3)) (mulAJ1_3 A VA PA bv bg bvb bp bh) := by
-  have hgC2 : ContDiff ℝ 2 (fun x : Fin 6 → ℝ => c0 + c1 * x 3) := by have := contDiff_coord6 3;
+  have hgC2 : ContDiff ℝ 2 (fun x : Fin 6 → ℝ => c0 + c1 * x 3) := by
+    have := contDiff_coord6 3
     fun_prop
   have hgp1 : ∀ x m, partial1 m (fun y : Fin 6 → ℝ => c0 + c1 * y 3) x = if m = 3 then c1 else 0 :=
     fun x m => by
@@ -1790,16 +1821,25 @@ theorem mulAJ1_3_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ}
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
       rw [hgp1, ite_eq_right (by decide)]) (hgp2 ξ 2 2) (hA.e_mem 2 2 ξ hξ) (hbvb ξ hξ))
     (fun ξ hξ => e2_10 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)])
-      (hgp2 ξ 3 0) (hA.e_mem 3 0 ξ hξ) (hbvb ξ hξ) (by rw [hgp1, ite_eq_left rfl]; exact hbp) (hPA ξ
+      (hgp2 ξ 3 0) (hA.e_mem 3 0 ξ hξ) (hbvb ξ hξ) (by
+        rw [hgp1, ite_eq_left rfl]
+        exact hbp) (hPA ξ
       hξ 0))
     (fun ξ hξ => e2_10 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)])
-      (hgp2 ξ 3 1) (hA.e_mem 3 1 ξ hξ) (hbvb ξ hξ) (by rw [hgp1, ite_eq_left rfl]; exact hbp) (hPA ξ
+      (hgp2 ξ 3 1) (hA.e_mem 3 1 ξ hξ) (hbvb ξ hξ) (by
+        rw [hgp1, ite_eq_left rfl]
+        exact hbp) (hPA ξ
       hξ 1))
     (fun ξ hξ => e2_10 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)])
-      (hgp2 ξ 3 2) (hA.e_mem 3 2 ξ hξ) (hbvb ξ hξ) (by rw [hgp1, ite_eq_left rfl]; exact hbp) (hPA ξ
+      (hgp2 ξ 3 2) (hA.e_mem 3 2 ξ hξ) (hbvb ξ hξ) (by
+        rw [hgp1, ite_eq_left rfl]
+        exact hbp) (hPA ξ
       hξ 2))
-    (fun ξ hξ => e2_11_diag (hA.diff2 ξ hξ) hgC2.contDiffAt (hA.e_mem 3 3 ξ hξ) (hbvb ξ hξ) (by rw
-      [hgp2]; exact hbh) (hVA ξ hξ) (by rw [hgp1, ite_eq_left rfl]; exact hbp) (hPA ξ hξ 3))
+    (fun ξ hξ => e2_11_diag (hA.diff2 ξ hξ) hgC2.contDiffAt (hA.e_mem 3 3 ξ hξ) (hbvb ξ hξ) (by
+      rw [hgp2]
+      exact hbh) (hVA ξ hξ) (by
+        rw [hgp1, ite_eq_left rfl]
+        exact hbp) (hPA ξ hξ 3))
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
       rw [hgp1, ite_eq_right (by decide)]) (hgp2 ξ 4 0) (hA.e_mem 4 0 ξ hξ) (hbvb ξ hξ))
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
@@ -1807,8 +1847,9 @@ theorem mulAJ1_3_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ}
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
       rw [hgp1, ite_eq_right (by decide)]) (hgp2 ξ 4 2) (hA.e_mem 4 2 ξ hξ) (hbvb ξ hξ))
     (fun ξ hξ => e2_01 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)])
-      (hgp2 ξ 4 3) (hA.e_mem 4 3 ξ hξ) (hbvb ξ hξ) (hPA ξ hξ 4) (by rw [hgp1, ite_eq_left rfl];
-      exact hbp))
+      (hgp2 ξ 4 3) (hA.e_mem 4 3 ξ hξ) (hbvb ξ hξ) (hPA ξ hξ 4) (by
+        rw [hgp1, ite_eq_left rfl]
+        exact hbp))
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
       rw [hgp1, ite_eq_right (by decide)]) (hgp2 ξ 4 4) (hA.e_mem 4 4 ξ hξ) (hbvb ξ hξ))
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
@@ -1818,8 +1859,9 @@ theorem mulAJ1_3_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ}
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
       rw [hgp1, ite_eq_right (by decide)]) (hgp2 ξ 5 2) (hA.e_mem 5 2 ξ hξ) (hbvb ξ hξ))
     (fun ξ hξ => e2_01 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)])
-      (hgp2 ξ 5 3) (hA.e_mem 5 3 ξ hξ) (hbvb ξ hξ) (hPA ξ hξ 5) (by rw [hgp1, ite_eq_left rfl];
-      exact hbp))
+      (hgp2 ξ 5 3) (hA.e_mem 5 3 ξ hξ) (hbvb ξ hξ) (hPA ξ hξ 5) (by
+        rw [hgp1, ite_eq_left rfl]
+        exact hbp))
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
       rw [hgp1, ite_eq_right (by decide)]) (hgp2 ξ 5 4) (hA.e_mem 5 4 ξ hξ) (hbvb ξ hξ))
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
@@ -1833,7 +1875,8 @@ theorem mulAJ1_4_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ}
     (hbv : siMem bv (c0 + c1 * boxMidV2 b 4)) (hbg : siMem bg c1)
     (hbvb : ∀ x, boxMemV2 b x → siMem bvb (c0 + c1 * x 4)) (hbp : siMem bp c1) (hbh : siMem bh 0) :
     AEncl b (fun x => f x * (c0 + c1 * x 4)) (mulAJ1_4 A VA PA bv bg bvb bp bh) := by
-  have hgC2 : ContDiff ℝ 2 (fun x : Fin 6 → ℝ => c0 + c1 * x 4) := by have := contDiff_coord6 4;
+  have hgC2 : ContDiff ℝ 2 (fun x : Fin 6 → ℝ => c0 + c1 * x 4) := by
+    have := contDiff_coord6 4
     fun_prop
   have hgp1 : ∀ x m, partial1 m (fun y : Fin 6 → ℝ => c0 + c1 * y 4) x = if m = 4 then c1 else 0 :=
     fun x m => by
@@ -1880,19 +1923,30 @@ theorem mulAJ1_4_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ}
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
       rw [hgp1, ite_eq_right (by decide)]) (hgp2 ξ 3 3) (hA.e_mem 3 3 ξ hξ) (hbvb ξ hξ))
     (fun ξ hξ => e2_10 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)])
-      (hgp2 ξ 4 0) (hA.e_mem 4 0 ξ hξ) (hbvb ξ hξ) (by rw [hgp1, ite_eq_left rfl]; exact hbp) (hPA ξ
+      (hgp2 ξ 4 0) (hA.e_mem 4 0 ξ hξ) (hbvb ξ hξ) (by
+        rw [hgp1, ite_eq_left rfl]
+        exact hbp) (hPA ξ
       hξ 0))
     (fun ξ hξ => e2_10 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)])
-      (hgp2 ξ 4 1) (hA.e_mem 4 1 ξ hξ) (hbvb ξ hξ) (by rw [hgp1, ite_eq_left rfl]; exact hbp) (hPA ξ
+      (hgp2 ξ 4 1) (hA.e_mem 4 1 ξ hξ) (hbvb ξ hξ) (by
+        rw [hgp1, ite_eq_left rfl]
+        exact hbp) (hPA ξ
       hξ 1))
     (fun ξ hξ => e2_10 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)])
-      (hgp2 ξ 4 2) (hA.e_mem 4 2 ξ hξ) (hbvb ξ hξ) (by rw [hgp1, ite_eq_left rfl]; exact hbp) (hPA ξ
+      (hgp2 ξ 4 2) (hA.e_mem 4 2 ξ hξ) (hbvb ξ hξ) (by
+        rw [hgp1, ite_eq_left rfl]
+        exact hbp) (hPA ξ
       hξ 2))
     (fun ξ hξ => e2_10 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)])
-      (hgp2 ξ 4 3) (hA.e_mem 4 3 ξ hξ) (hbvb ξ hξ) (by rw [hgp1, ite_eq_left rfl]; exact hbp) (hPA ξ
+      (hgp2 ξ 4 3) (hA.e_mem 4 3 ξ hξ) (hbvb ξ hξ) (by
+        rw [hgp1, ite_eq_left rfl]
+        exact hbp) (hPA ξ
       hξ 3))
-    (fun ξ hξ => e2_11_diag (hA.diff2 ξ hξ) hgC2.contDiffAt (hA.e_mem 4 4 ξ hξ) (hbvb ξ hξ) (by rw
-      [hgp2]; exact hbh) (hVA ξ hξ) (by rw [hgp1, ite_eq_left rfl]; exact hbp) (hPA ξ hξ 4))
+    (fun ξ hξ => e2_11_diag (hA.diff2 ξ hξ) hgC2.contDiffAt (hA.e_mem 4 4 ξ hξ) (hbvb ξ hξ) (by
+      rw [hgp2]
+      exact hbh) (hVA ξ hξ) (by
+        rw [hgp1, ite_eq_left rfl]
+        exact hbp) (hPA ξ hξ 4))
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
       rw [hgp1, ite_eq_right (by decide)]) (hgp2 ξ 5 0) (hA.e_mem 5 0 ξ hξ) (hbvb ξ hξ))
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
@@ -1902,8 +1956,9 @@ theorem mulAJ1_4_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ}
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
       rw [hgp1, ite_eq_right (by decide)]) (hgp2 ξ 5 3) (hA.e_mem 5 3 ξ hξ) (hbvb ξ hξ))
     (fun ξ hξ => e2_01 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)])
-      (hgp2 ξ 5 4) (hA.e_mem 5 4 ξ hξ) (hbvb ξ hξ) (hPA ξ hξ 5) (by rw [hgp1, ite_eq_left rfl];
-      exact hbp))
+      (hgp2 ξ 5 4) (hA.e_mem 5 4 ξ hξ) (hbvb ξ hξ) (hPA ξ hξ 5) (by
+        rw [hgp1, ite_eq_left rfl]
+        exact hbp))
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
       rw [hgp1, ite_eq_right (by decide)]) (hgp2 ξ 5 5) (hA.e_mem 5 5 ξ hξ) (hbvb ξ hξ))
 
@@ -1915,7 +1970,8 @@ theorem mulAJ1_5_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ}
     (hbv : siMem bv (c0 + c1 * boxMidV2 b 5)) (hbg : siMem bg c1)
     (hbvb : ∀ x, boxMemV2 b x → siMem bvb (c0 + c1 * x 5)) (hbp : siMem bp c1) (hbh : siMem bh 0) :
     AEncl b (fun x => f x * (c0 + c1 * x 5)) (mulAJ1_5 A VA PA bv bg bvb bp bh) := by
-  have hgC2 : ContDiff ℝ 2 (fun x : Fin 6 → ℝ => c0 + c1 * x 5) := by have := contDiff_coord6 5;
+  have hgC2 : ContDiff ℝ 2 (fun x : Fin 6 → ℝ => c0 + c1 * x 5) := by
+    have := contDiff_coord6 5
     fun_prop
   have hgp1 : ∀ x m, partial1 m (fun y : Fin 6 → ℝ => c0 + c1 * y 5) x = if m = 5 then c1 else 0 :=
     fun x m => by
@@ -1972,22 +2028,35 @@ theorem mulAJ1_5_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ}
     (fun ξ hξ => e2_00 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)]) (by
       rw [hgp1, ite_eq_right (by decide)]) (hgp2 ξ 4 4) (hA.e_mem 4 4 ξ hξ) (hbvb ξ hξ))
     (fun ξ hξ => e2_10 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)])
-      (hgp2 ξ 5 0) (hA.e_mem 5 0 ξ hξ) (hbvb ξ hξ) (by rw [hgp1, ite_eq_left rfl]; exact hbp) (hPA ξ
+      (hgp2 ξ 5 0) (hA.e_mem 5 0 ξ hξ) (hbvb ξ hξ) (by
+        rw [hgp1, ite_eq_left rfl]
+        exact hbp) (hPA ξ
       hξ 0))
     (fun ξ hξ => e2_10 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)])
-      (hgp2 ξ 5 1) (hA.e_mem 5 1 ξ hξ) (hbvb ξ hξ) (by rw [hgp1, ite_eq_left rfl]; exact hbp) (hPA ξ
+      (hgp2 ξ 5 1) (hA.e_mem 5 1 ξ hξ) (hbvb ξ hξ) (by
+        rw [hgp1, ite_eq_left rfl]
+        exact hbp) (hPA ξ
       hξ 1))
     (fun ξ hξ => e2_10 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)])
-      (hgp2 ξ 5 2) (hA.e_mem 5 2 ξ hξ) (hbvb ξ hξ) (by rw [hgp1, ite_eq_left rfl]; exact hbp) (hPA ξ
+      (hgp2 ξ 5 2) (hA.e_mem 5 2 ξ hξ) (hbvb ξ hξ) (by
+        rw [hgp1, ite_eq_left rfl]
+        exact hbp) (hPA ξ
       hξ 2))
     (fun ξ hξ => e2_10 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)])
-      (hgp2 ξ 5 3) (hA.e_mem 5 3 ξ hξ) (hbvb ξ hξ) (by rw [hgp1, ite_eq_left rfl]; exact hbp) (hPA ξ
+      (hgp2 ξ 5 3) (hA.e_mem 5 3 ξ hξ) (hbvb ξ hξ) (by
+        rw [hgp1, ite_eq_left rfl]
+        exact hbp) (hPA ξ
       hξ 3))
     (fun ξ hξ => e2_10 (hA.diff2 ξ hξ) hgC2.contDiffAt (by rw [hgp1, ite_eq_right (by decide)])
-      (hgp2 ξ 5 4) (hA.e_mem 5 4 ξ hξ) (hbvb ξ hξ) (by rw [hgp1, ite_eq_left rfl]; exact hbp) (hPA ξ
+      (hgp2 ξ 5 4) (hA.e_mem 5 4 ξ hξ) (hbvb ξ hξ) (by
+        rw [hgp1, ite_eq_left rfl]
+        exact hbp) (hPA ξ
       hξ 4))
-    (fun ξ hξ => e2_11_diag (hA.diff2 ξ hξ) hgC2.contDiffAt (hA.e_mem 5 5 ξ hξ) (hbvb ξ hξ) (by rw
-      [hgp2]; exact hbh) (hVA ξ hξ) (by rw [hgp1, ite_eq_left rfl]; exact hbp) (hPA ξ hξ 5))
+    (fun ξ hξ => e2_11_diag (hA.diff2 ξ hξ) hgC2.contDiffAt (hA.e_mem 5 5 ξ hξ) (hbvb ξ hξ) (by
+      rw [hgp2]
+      exact hbh) (hVA ξ hξ) (by
+        rw [hgp1, ite_eq_left rfl]
+        exact hbp) (hPA ξ hξ 5))
 
 /-- Soundness of `mulAJ1_k` for arbitrary affine factor `c0 + c1 * x k` (general `k : Nat`). -/
 theorem mulAJ1_dispatch_encl (k : Nat) {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ}
@@ -2032,17 +2101,29 @@ theorem mulByYk_encl (k : Fin 6) {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : 
     fun x hx => siMem_ziInfA (hb.c_mem k) (sBoxOk_delta_bound hb hx k)
   unfold mulByYk
   rcases fin6_m k with rfl | rfl | rfl | rfl | rfl | rfl
-  · convert mulAJ1_0_encl hA 0 1 hVA hPA (by simpa using hb.c_mem 0) aOne_mem (fun x hx => by simpa
-    using hY x hx) aOne_mem siMem_zero using 1; funext x; ring
-  · convert mulAJ1_1_encl hA 0 1 hVA hPA (by simpa using hb.c_mem 1) aOne_mem (fun x hx => by simpa
-    using hY x hx) aOne_mem siMem_zero using 1; funext x; ring
-  · convert mulAJ1_2_encl hA 0 1 hVA hPA (by simpa using hb.c_mem 2) aOne_mem (fun x hx => by simpa
-    using hY x hx) aOne_mem siMem_zero using 1; funext x; ring
-  · convert mulAJ1_3_encl hA 0 1 hVA hPA (by simpa using hb.c_mem 3) aOne_mem (fun x hx => by simpa
-    using hY x hx) aOne_mem siMem_zero using 1; funext x; ring
-  · convert mulAJ1_4_encl hA 0 1 hVA hPA (by simpa using hb.c_mem 4) aOne_mem (fun x hx => by simpa
-    using hY x hx) aOne_mem siMem_zero using 1; funext x; ring
-  · convert mulAJ1_5_encl hA 0 1 hVA hPA (by simpa using hb.c_mem 5) aOne_mem (fun x hx => by simpa
-    using hY x hx) aOne_mem siMem_zero using 1; funext x; ring
+  · convert mulAJ1_0_encl hA 0 1 hVA hPA (by simpa using hb.c_mem 0) aOne_mem
+      (fun x hx => by simpa using hY x hx) aOne_mem siMem_zero using 1
+    funext x
+    ring
+  · convert mulAJ1_1_encl hA 0 1 hVA hPA (by simpa using hb.c_mem 1) aOne_mem
+      (fun x hx => by simpa using hY x hx) aOne_mem siMem_zero using 1
+    funext x
+    ring
+  · convert mulAJ1_2_encl hA 0 1 hVA hPA (by simpa using hb.c_mem 2) aOne_mem
+      (fun x hx => by simpa using hY x hx) aOne_mem siMem_zero using 1
+    funext x
+    ring
+  · convert mulAJ1_3_encl hA 0 1 hVA hPA (by simpa using hb.c_mem 3) aOne_mem
+      (fun x hx => by simpa using hY x hx) aOne_mem siMem_zero using 1
+    funext x
+    ring
+  · convert mulAJ1_4_encl hA 0 1 hVA hPA (by simpa using hb.c_mem 4) aOne_mem
+      (fun x hx => by simpa using hY x hx) aOne_mem siMem_zero using 1
+    funext x
+    ring
+  · convert mulAJ1_5_encl hA 0 1 hVA hPA (by simpa using hb.c_mem 5) aOne_mem
+      (fun x hx => by simpa using hY x hx) aOne_mem siMem_zero using 1
+    funext x
+    ring
 
 end Kepler.Nli.Engines.RestCompact

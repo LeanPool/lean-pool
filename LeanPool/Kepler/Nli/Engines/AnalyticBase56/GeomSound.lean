@@ -122,7 +122,7 @@ theorem solY_222222_eq_sol0 : solY 2 2 2 2 2 2 = sol0 := by
     simp only [atn2, hbr, ite_true, hconv, Real.arctan_neg, ← hθ]
   have hd222 : dihY 2 2 2 2 2 2 = Real.arccos (1 / 3) := by
     rw [hd, hsqrt2, hv, Real.arccos_eq_pi_div_two_sub_arcsin (1 / 3)]; ring
-  show dihY 2 2 2 2 2 2 + dihY 2 2 2 2 2 2 + dihY 2 2 2 2 2 2 - Real.pi = sol0
+  change dihY 2 2 2 2 2 2 + dihY 2 2 2 2 2 2 + dihY 2 2 2 2 2 2 - Real.pi = sol0
   rw [hd222]; unfold sol0; ring
 
 theorem siRhoSlope_mem : siMem siRhoSlope ((25 / 13 : ℝ) * const1) := by
@@ -151,8 +151,8 @@ theorem contDiff_deltaXY : ContDiff ℝ 2 deltaXY := by
 theorem dihYPerm_eq_atn (k : Fin 6) {x : Fin 6 → ℝ}
     (hpos : 0 < x k) (hdel : 0 < deltaXY x) :
     dihYPerm k.val x =
-      Real.pi / 2 + Real.arctan (-(dXPartY (match k.val with | 0 => 3 | 1 => 4 | 2 => 5 | 3 => 0 | 4
-        => 1 | _ => 2) x) *
+      Real.pi / 2 + Real.arctan
+        (-(dXPartY (match k.val with | 0 => 3 | 1 => 4 | 2 => 5 | 3 => 0 | 4 => 1 | _ => 2) x) *
         ((Real.sqrt (deltaXY x) + Real.sqrt (deltaXY x)) * x k)⁻¹) := by
   have finish : ∀ {y1 y2 y3 y4 y5 y6 : ℝ},
       0 < y1 → deltaXY x = deltaX (y1*y1) (y2*y2) (y3*y3) (y4*y4) (y5*y5) (y6*y6) →
@@ -171,24 +171,29 @@ theorem dihYPerm_eq_atn (k : Fin 6) {x : Fin 6 → ℝ}
     rw [hsq]
   rcases fin6_cases k with rfl | rfl | rfl | rfl | rfl | rfl
   · change dihY (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) = _; rw [finish hpos rfl, dXPartY_eq_dX4_3]; rfl
-  · change dihY (x 1) (x 2) (x 0) (x 4) (x 5) (x 3) = _; rw [finish hpos (by unfold deltaXY deltaX;
-    ring), dXPartY_eq_dX4_4]; rfl
-  · change dihY (x 2) (x 0) (x 1) (x 5) (x 3) (x 4) = _; rw [finish hpos (by unfold deltaXY deltaX;
-    ring), dXPartY_eq_dX4_5]; rfl
-  · change dihY (x 3) (x 2) (x 4) (x 0) (x 5) (x 1) = _; rw [finish hpos (by unfold deltaXY deltaX;
-    ring), dXPartY_eq_dX4_0]; rfl
-  · change dihY (x 4) (x 0) (x 5) (x 1) (x 3) (x 2) = _; rw [finish hpos (by unfold deltaXY deltaX;
-    ring), dXPartY_eq_dX4_1]; rfl
-  · change dihY (x 5) (x 0) (x 4) (x 2) (x 3) (x 1) = _; rw [finish hpos (by unfold deltaXY deltaX;
-    ring), dXPartY_eq_dX4_2]; rfl
+  · change dihY (x 1) (x 2) (x 0) (x 4) (x 5) (x 3) = _
+    rw [finish hpos (by unfold deltaXY deltaX; ring), dXPartY_eq_dX4_4]
+    rfl
+  · change dihY (x 2) (x 0) (x 1) (x 5) (x 3) (x 4) = _
+    rw [finish hpos (by unfold deltaXY deltaX; ring), dXPartY_eq_dX4_5]
+    rfl
+  · change dihY (x 3) (x 2) (x 4) (x 0) (x 5) (x 1) = _
+    rw [finish hpos (by unfold deltaXY deltaX; ring), dXPartY_eq_dX4_0]
+    rfl
+  · change dihY (x 4) (x 0) (x 5) (x 1) (x 3) (x 2) = _
+    rw [finish hpos (by unfold deltaXY deltaX; ring), dXPartY_eq_dX4_1]
+    rfl
+  · change dihY (x 5) (x 0) (x 4) (x 2) (x 3) (x 1) = _
+    rw [finish hpos (by unfold deltaXY deltaX; ring), dXPartY_eq_dX4_2]
+    rfl
 
 theorem evalDihMobiusFromDen_dihYPerm_encl {b : CBox6} (k : Fin 6)
     (hpos : ∀ x, boxMemV2 b x → 0 < x k)
     (hdel : ∀ x, boxMemV2 b x → 0 < deltaXY x)
     {den0 dxOpp : AJ} {sm : Nat} {R : AJ}
     (hden0 : AEncl b (fun x => (Real.sqrt (deltaXY x) + Real.sqrt (deltaXY x)) * x k) den0)
-    (hdx : AEncl b (dXPartY (match k.val with | 0 => 3 | 1 => 4 | 2 => 5 | 3 => 0 | 4 => 1 | _ =>
-      2)) dxOpp)
+    (hdx : AEncl b
+      (dXPartY (match k.val with | 0 => 3 | 1 => 4 | 2 => 5 | 3 => 0 | 4 => 1 | _ => 2)) dxOpp)
     (hres : evalDihMobiusFromDen (mkSBox56 b) den0 dxOpp sm = some R) :
     AEncl b (fun x => dihYPerm k.val x) R :=
   evalDihMobiusFromDen_encl siPi2_mem siPi4_mem hden0 hdx
