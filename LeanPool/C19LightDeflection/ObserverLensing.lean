@@ -1,6 +1,17 @@
+/-
+Copyright (c) 2026 Greg Partin. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: G. D. Partin
+-/
+
 module
 
-public import Mathlib
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
 public import LeanPool.LatticeDiracDerivation.Metric.LocalTensor
 
 /-!
@@ -24,7 +35,7 @@ theorem chiClockScale_zero : chiClockScale 0 = 1 := by simp [chiClockScale]
 theorem chiClockScale_one : chiClockScale 1 = 0 := by simp [chiClockScale]
 theorem chiTimeSq_law (d : ℝ) : chiTimeSq d = (1 - d) ^ 2 := by rfl
 
-theorem chiDistanceSq_law {d : ℝ} (_hd : d ≠ 1) :
+theorem chiDistanceSq_law (d : ℝ) :
     chiDistanceSq d = 1 / (1 - d) ^ 2 := by rfl
 
 theorem chiReciprocalClockRuler {d : ℝ} (hd : d ≠ 1) :
@@ -32,7 +43,7 @@ theorem chiReciprocalClockRuler {d : ℝ} (hd : d ≠ 1) :
   simpa [chiClockScale, one_div] using
     (mul_inv_cancel₀ (by simpa [chiClockScale] using sub_ne_zero.mpr (Ne.symm hd)))
 
-theorem chiIndexSq_law {d : ℝ} (hd : d ≠ 1) :
+theorem chiIndexSq_law (d : ℝ) :
     chiIndexSq d = 1 / (1 - d) ^ 4 := by
   simp [chiIndexSq, chiDistanceSq, chiTimeSq, chiClockScale]
   field_simp
@@ -51,10 +62,7 @@ theorem chiIndexSq_response : HasDerivAt chiIndexSq 4 0 := by
     norm_num
   have heq : chiIndexSq = (fun d : ℝ => 1 / (1 - d) ^ 4) := by
     funext d
-    by_cases hd : d = 1
-    · subst d
-      simp [chiIndexSq, chiDistanceSq, chiTimeSq, chiClockScale]
-    · exact chiIndexSq_law hd
+    exact chiIndexSq_law d
   rw [heq]
   exact hratio
 
@@ -64,7 +72,7 @@ def radarRulerSq (d : ℝ) : ℝ := chiTimeSq d / chiSignalSpeedSq d
 theorem chiSignalSpeedSq_base : chiSignalSpeedSq 0 = 1 := by
   simp [chiSignalSpeedSq, chiClockScale]
 
-theorem radarRuler_law {d : ℝ} (hd : d ≠ 1) :
+theorem radarRuler_law (d : ℝ) :
     radarRulerSq d = chiDistanceSq d := by
   simp [radarRulerSq, chiTimeSq, chiSignalSpeedSq, chiDistanceSq, chiClockScale]
   field_simp
@@ -87,19 +95,18 @@ theorem radarRuler_response : HasDerivAt radarRulerSq 2 0 := by
   convert h using 1
   · norm_num [chiSignalSpeedSq_base, chiTimeSq_base]
 
-abbrev ObserverTensor := Matrix (Fin 4) (Fin 4) ℝ
+def chiObserverMetric (x : ℝ) : LeanMetric.LocalTensor.Tensor :=
+  LeanMetric.LocalTensor.metric x (x ^ 2)
 
-def chiObserverMetric (x : ℝ) : ObserverTensor :=
-  Matrix.diagonal (fun i => if i = 0 then -x else x⁻¹)
-
-def metricForm (g : ObserverTensor) (t u v w : ℝ) : ℝ :=
-  g 0 0 * t^2 + g 1 1 * u^2 + g 2 2 * v^2 + g 3 3 * w^2
+def metricForm (g : LeanMetric.LocalTensor.Tensor) (t u v w : ℝ) : ℝ :=
+  LeanMetric.LocalTensor.form g t u v w
 
 theorem chiObserverMetric_form (x t u v w : ℝ) :
     metricForm (chiObserverMetric x) t u v w =
       -x * t^2 + x⁻¹ * (u^2 + v^2 + w^2) := by
-  simp [metricForm, chiObserverMetric]
-  ring
+  rw [metricForm, chiObserverMetric, LeanMetric.LocalTensor.interval]
+  congr 1
+  field_simp
 
 theorem chiObserverMetric_null_iff {x : ℝ} (hx : 0 < x) (t u v w : ℝ) :
     metricForm (chiObserverMetric x) t u v w = 0 ↔
@@ -129,18 +136,18 @@ def signedWeakDeflection (mass impact : ℝ) : ℝ :=
 def inwardWeakDeflectionMagnitude (mass impact : ℝ) : ℝ :=
   inferredBendingCoefficient * mass / impact
 
-theorem signedWeakDeflection_law (mass impact : ℝ) :
+theorem signedWeakDeflection_law {mass impact : ℝ} (_hb : 0 < impact) :
     signedWeakDeflection mass impact = -4 * mass / impact := by
   simp [signedWeakDeflection, inferredBendingCoefficient_eq_four]
 
-theorem inwardWeakDeflection_law (mass impact : ℝ) :
+theorem inwardWeakDeflection_law {mass impact : ℝ} (_hb : 0 < impact) :
     inwardWeakDeflectionMagnitude mass impact = 4 * mass / impact := by
   simp [inwardWeakDeflectionMagnitude, inferredBendingCoefficient_eq_four]
 
 theorem inwardWeakDeflection_positive {mass impact : ℝ}
     (hm : 0 < mass) (hb : 0 < impact) :
     0 < inwardWeakDeflectionMagnitude mass impact := by
-  rw [inwardWeakDeflection_law]
+  rw [inwardWeakDeflection_law hb]
   positivity
 
 /-! Red-team no-go: the unchanged outer cone has response 2*eta. -/
@@ -167,7 +174,7 @@ theorem observerBridge_closes {mass impact : ℝ}
       signedWeakDeflection mass impact = -4 * mass / impact ∧
       0 < inwardWeakDeflectionMagnitude mass impact := by
   exact ⟨inferredBendingCoefficient_eq_four,
-    signedWeakDeflection_law mass impact,
+    signedWeakDeflection_law hb,
     inwardWeakDeflection_positive hm hb⟩
 
 end

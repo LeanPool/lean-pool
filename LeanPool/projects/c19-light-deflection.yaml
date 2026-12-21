@@ -9,7 +9,9 @@ summary: A finite patch of a Maxwell carrier traveling along (0, 1, 1) meets a w
   penalty is bounded at each fixed cutoff. Persistence on a six-site detector assumes uniform
   reference and response bounds and a strict inequality involving the limit of the early inward
   magnitude divided by source strength as the strength tends to zero from above. The outgoing angle
-  remains open.
+  remains open. The observer update formalizes a specified chi-clock/radar-ruler calibration model,
+  including its index response and conditional affine no-go; it records a candidate scalar deflection
+  identity but does not claim a new outgoing-angle theorem for the C19 dynamics.
 branch: mathematical physics
 entry_module: LeanPool.C19LightDeflection
 authors:
@@ -18,21 +20,44 @@ source:
   title: LeanLensingDerivation
   authors:
   - G. D. Partin
-  url: https://github.com/gpartin/LeanLensingDerivation/tree/81c0e1e4f1a1fe92a24b5b2f91aacdd0207a7d90
+  url: https://github.com/gpartin/LeanLensingDerivation/tree/1f65859
   github_repo: gpartin/LeanLensingDerivation
-  commit: 81c0e1e4f1a1fe92a24b5b2f91aacdd0207a7d90
+  commit: 1f65859
 license: MIT
 status: verified
 provenance: AI
 provenance_evidence: G. D. Partin directed the research. AI assistants wrote the Lean proofs and this
-  port. The eight implementation files group 81 source modules. The separate optical model is excluded.
+  port. The eight implementation files group 81 source modules; the observer update is a LeanPool-native
+  port of the specified chi calibration model.
 main_declarations:
 - LightDeflection.Dynamic.behindTip
 - LightDeflection.Dynamic.allSitesTest
 - LightDeflection.Dynamic.noUniversalLimit
 - LightDeflection.Dynamic.cannotReverseAlone
 - LightDeflection.Dynamic.weakPassage
+- LightDeflection.observerBridge_closes
+- LightDeflection.chiIndexSq_response
+- LightDeflection.radarRuler_response
+- LightDeflection.chiObserverMetric_null_iff
+- LightDeflection.signedWeakDeflection_law
+- LightDeflection.unchangedAction_no_einstein
 main_results:
+- declaration: LightDeflection.observerBridge_closes
+  informal: Under positive mass and impact parameter, the specified chi-observer calibration has index
+    derivative 4, the assigned signed scalar weak-deflection value is -4 times mass divided by impact,
+    and the assigned inward magnitude is positive. This is a model identity, not an outgoing-angle theorem.
+- declaration: LightDeflection.chiIndexSq_response
+  informal: The reciprocal chi clock/ruler index in the specified observer model has derivative 4 at the
+    unperturbed point.
+- declaration: LightDeflection.radarRuler_response
+  informal: The specified continuous radar ruler has derivative 2 at the unperturbed point.
+- declaration: LightDeflection.chiObserverMetric_null_iff
+  informal: The specified chi observer metric has the stated null-cone equation for positive clock scale.
+- declaration: LightDeflection.signedWeakDeflection_law
+  informal: For positive impact parameter, the candidate scalar weak-deflection expression simplifies to -4
+    times mass divided by impact.
+- declaration: LightDeflection.unchangedAction_no_einstein
+  informal: An affine unchanged-action index with negative response parameter cannot have derivative 4.
 - declaration: LightDeflection.Dynamic.behindTip
   informal: Splice the finite launch through its tip at lateral offset at least two, with every other
     prepared site at least two depth layers behind the tip. For a sufficiently weak positive point source,

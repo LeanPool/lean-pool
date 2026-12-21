@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
 version: v0.4
 project:
-  name: C19 light deflection and chi-observer Einstein lensing
+  name: C19 light deflection and chi-observer optical calibration
   description: A finite patch of a Maxwell carrier traveling along (0, 1, 1) meets a weak point source.
     The component-0 amplitude and component-2 bias are both nonzero, with amp² + bias² = 361.
     When the splice passes through a tip at lateral offset at least two and every other prepared site
@@ -11,9 +11,10 @@ project:
     penalty is bounded at each fixed cutoff. Persistence on a six-site detector assumes uniform
     reference and response bounds and a strict inequality involving the limit of the early inward
     magnitude divided by source strength as the strength tends to zero from above. The outgoing angle
-    remains open in the native transport branch. The optical extension derives the chi-clock/radar-ruler
-    readout, audits the unchanged action observer no-go, and proves the signed distant weak-lensing
-    equation with Einstein coefficient 4 for the internally calibrated observer.
+    remains open in the native transport branch. The optical extension formalizes a specified chi-clock /
+    radar-ruler model, its local metric null law, the model's index derivative 4, and a conditional
+    first-order no-go for an affine unchanged-action index. It records the candidate signed scalar
+    weak-deflection value; it does not claim a new outgoing-angle theorem for the C19 dynamics.
   authors:
   - G. D. Partin
   license: MIT
@@ -50,7 +51,8 @@ automation:
   methods:
   - method: other
   notes: G. D. Partin directed the research. AI assistants wrote the Lean proofs and this port. The
-    The implementation includes the finite-time transport port and the chi-observer optical closure.
+    implementation includes the finite-time transport port and the specified chi-observer optical
+    calibration model; the outgoing-angle result remains open.
 review:
   status: Local verification
   notes: The transfer and fixed-cutoff bounds are unconditional under the stated preparation. Uniform
