@@ -234,8 +234,8 @@ lemma pt_drift {w χ φ ρ q C0 δ t : ℝ} (hδ : 0 < δ) (hw : 1 ≤ w) (hχ :
   linarith
 
 /-- Pointwise form of the score part: `t |Γ(ρ,h)| ≤ √C √t ρ √Γf + √C φρ/w + √C √t/ℓ φρ`. -/
-lemma pt_score {t ρ L gf gh χ φ w Cs ℓ b : ℝ} (ht : 0 < t) (hρ : 0 < ρ) (_hL0 : 0 ≤ L)
-    (hCs : 0 ≤ Cs) (hw : 1 ≤ w) (_hχ0 : 0 ≤ χ) (hχ1 : χ ≤ 1) (hφ : 0 ≤ φ) (hgf : 0 ≤ gf)
+lemma pt_score {t ρ L gf gh χ φ w Cs ℓ b : ℝ} (ht : 0 < t) (hρ : 0 < ρ)
+    (hCs : 0 ≤ Cs) (hw : 1 ≤ w) (hχ1 : χ ≤ 1) (hφ : 0 ≤ φ) (hgf : 0 ≤ gf)
     (hgh : 0 ≤ gh) (hℓ : 0 < ℓ)
     (hb : |b| ≤ ρ * Real.sqrt L * gh) (hL : t * L ≤ Cs * w ^ 2)
     (hh : gh ≤ χ * gf / w + χ * φ / (Real.sqrt t * w ^ 2) + φ / (ℓ * w)) :
@@ -377,8 +377,8 @@ theorem step1_cut {A Λ δ θ : ℝ} (hA : 0 < A) (hΛ : 0 ≤ Λ) (hδ : 0 < δ
         G.p t x z * Real.sqrt (G.Γ (fun y => Real.log (G.p t x y)) z) * Real.sqrt (G.Γ h z) := by
       refine hcs.trans (le_of_eq ?_)
       rw [hch, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq hρ.le]
-    have key := pt_score (b := G.Γb (G.p t x) h z) ht hρ (G.Γ_nonneg _ _) hCs (hW1 z) (hχ z).1
-      (hχ z).2 (abs_nonneg _) (Real.sqrt_nonneg _) (Real.sqrt_nonneg _) hℓ hb hsc hfd
+    have key := pt_score (b := G.Γb (G.p t x) h z) ht hρ hCs (hW1 z) (hχ z).2
+      (abs_nonneg _) (Real.sqrt_nonneg _) (Real.sqrt_nonneg _) hℓ hb hsc hfd
     have p1 : 0 ≤ Real.sqrt (BKernel.Csc A δ θ) * Real.sqrt t * (G.p t x z * Real.sqrt (G.Γ f z)) :=
       mul_nonneg (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))
         (mul_nonneg hρ.le (Real.sqrt_nonneg _))

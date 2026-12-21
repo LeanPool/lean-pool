@@ -1083,6 +1083,79 @@ theorem Gk_dom {A Λ δ θ : ℝ} (hA : 0 < A) (hΛ : 0 ≤ Λ) (hδ : 0 < δ) (
       ((continuous_snd.dist continuous_fst).div_const _)).mul hpc)
   exact (Measure.ae_ae_comm hmeas).mp h1
 
+/-- The local form and gradient estimates for a bounded datum on a ball of radius `√t`. -/
+private theorem grad_rep_ball {A Λ δ θ : ℝ} (hA : 0 < A) (hΛ : 0 ≤ Λ) (hδ : 0 < δ)
+    (hθ : 0 < θ) (hθ4 : θ ≤ 1 / 4) (hθA : θ + 2 * Real.sqrt (A * θ) ≤ 1 / 2)
+    (hLY : G.LY A Λ δ) {t : ℝ} (ht : 0 < t) (hΛt : Λ * t ≤ 1)
+    {g : X → ℝ} (hgm : Measurable g) {M : ℝ} (hgb : ∀ y, |g y| ≤ M) (o : X) :
+    G.Floc (ball o (Real.sqrt t)) (fun z => ∫ y, G.p t z y * g y ∂G.μ) ∧
+      ∀ᵐ z ∂G.μ.restrict (ball o (Real.sqrt t)),
+        Real.sqrt (G.Γ (fun z => ∫ y, G.p t z y * g y ∂G.μ) z) ≤
+          ∫ y, |g y| * G.Gk t z y ∂G.μ := by
+  have hs : 0 < Real.sqrt t := Real.sqrt_pos.mpr ht
+  have ht2 : 0 < 2 * t := by linarith
+  -- the Harnack constant
+  set KH := 2 ^ (A / δ) * Real.exp (1 / δ + δ / 4) with hKH
+  have hdom := G.Gk_dom hA hΛ hδ hθ hθ4 hθA hLY ht hΛt
+  set Cg := Real.sqrt (BKernel.Csc A δ θ) / Real.sqrt t with hCg
+  have hCg0 : 0 ≤ Cg := div_nonneg (Real.sqrt_nonneg _) hs.le
+  have hmom := (G.toGradientKernel.moment hA hΛ hδ hLY ht2 o).2.1
+  set F : X → ℝ := fun y => M * Cg * KH *
+    (2 * G.p (2 * t) o y + 1 / Real.sqrt t * (dist o y * G.p (2 * t) o y)) with hF
+  have hFi : Integrable F G.μ :=
+    (((G.integrable (2 * t) ht2 o).const_mul 2).add (hmom.const_mul _)).const_mul _
+  have hdomU : ∀ᵐ z ∂G.μ.restrict (ball o (Real.sqrt t)), ∀ᵐ y ∂G.μ,
+      |g y| * G.Gk t z y ≤ F y := by
+    filter_upwards [ae_restrict_of_ae hdom, ae_restrict_mem measurableSet_ball] with z hz hzU
+    filter_upwards [hz] with y hy
+    have hzo : dist z o < Real.sqrt t := hzU
+    have hM : 0 ≤ M := (abs_nonneg _).trans (hgb z)
+    have hH := G.toHeatKernelSpace.kernel_harnack_of_LY hδ hLY ht (by linarith : t < 2 * t) z o y
+    have hp := G.pos t ht z y
+    have hp2 := G.pos (2 * t) ht2 o y
+    have hexp : Real.exp (Λ * (2 * t - t) / δ + δ * dist z o ^ 2 / (4 * (2 * t - t))) ≤
+        Real.exp (1 / δ + δ / 4) := by
+      refine Real.exp_le_exp.mpr ?_
+      have e1 : Λ * (2 * t - t) / δ ≤ 1 / δ := div_le_div_of_nonneg_right (by nlinarith) hδ.le
+      have hd2 : dist z o ^ 2 ≤ t := by
+        have := mul_self_le_mul_self dist_nonneg hzo.le
+        rw [Real.mul_self_sqrt ht.le] at this; nlinarith
+      have e2 : δ * dist z o ^ 2 / (4 * (2 * t - t)) ≤ δ / 4 := by
+        rw [div_le_div_iff₀ (by nlinarith) (by norm_num)]; nlinarith
+      linarith
+    have h2t : (2 * t / t) ^ (A / δ) = 2 ^ (A / δ) := by
+      rw [mul_div_assoc, div_self ht.ne', mul_one]
+    have hpH : G.p t z y ≤ KH * G.p (2 * t) o y := by
+      rw [h2t] at hH
+      calc G.p t z y ≤ G.p (2 * t) o y * 2 ^ (A / δ) *
+            Real.exp (Λ * (2 * t - t) / δ + δ * dist z o ^ 2 / (4 * (2 * t - t))) := hH
+        _ ≤ G.p (2 * t) o y * 2 ^ (A / δ) * Real.exp (1 / δ + δ / 4) :=
+            mul_le_mul_of_nonneg_left hexp (by positivity)
+        _ = KH * G.p (2 * t) o y := by rw [hKH]; ring
+    have hW : 1 + dist z y / Real.sqrt t ≤ 2 + dist o y / Real.sqrt t := by
+      have : dist z y ≤ Real.sqrt t + dist o y := by
+        linarith [dist_triangle z o y, dist_comm z o]
+      have : dist z y / Real.sqrt t ≤ 1 + dist o y / Real.sqrt t := by
+        rw [div_le_iff₀ hs]
+        calc dist z y ≤ Real.sqrt t + dist o y := this
+          _ = (1 + dist o y / Real.sqrt t) * Real.sqrt t := by field_simp
+      linarith
+    have hW0 : 0 ≤ 1 + dist z y / Real.sqrt t := by
+      have := div_nonneg (dist_nonneg (x := z) (y := y)) hs.le; linarith
+    have hb0 : 0 ≤ (1 + dist z y / Real.sqrt t) * G.p t z y := mul_nonneg hW0 hp.le
+    have hbound : Cg * ((1 + dist z y / Real.sqrt t) * G.p t z y) ≤
+        Cg * ((2 + dist o y / Real.sqrt t) * (KH * G.p (2 * t) o y)) :=
+      mul_le_mul_of_nonneg_left (mul_le_mul hW hpH hp.le (by linarith)) hCg0
+    calc |g y| * G.Gk t z y ≤ |g y| * (Cg * ((1 + dist z y / Real.sqrt t) * G.p t z y)) :=
+          mul_le_mul_of_nonneg_left hy (abs_nonneg _)
+      _ ≤ M * (Cg * ((1 + dist z y / Real.sqrt t) * G.p t z y)) :=
+          mul_le_mul_of_nonneg_right (hgb y) (mul_nonneg hCg0 hb0)
+      _ ≤ M * (Cg * ((2 + dist o y / Real.sqrt t) * (KH * G.p (2 * t) o y))) :=
+          mul_le_mul_of_nonneg_left hbound hM
+      _ = F y := by rw [hF]; ring
+  exact G.grad_rep t ht g hgm ⟨M, hgb⟩ (ball o (Real.sqrt t))
+    isOpen_ball isBounded_ball F hFi hdomU
+
 /-- Lemma `bounded-data`(b) for `g = f - a`, with `f` bounded: for a.e. `z`,
 `√Γ(P_t f)(z) ≤ ∫ |f(y) - a| G_t(z,y) dμ(y)` (via Lemma `kernel-gradient`(c) on the balls
 `B(o,√t)`, the kernel Harnack inequality and the first-moment bound at time `2t`). -/
@@ -1095,7 +1168,6 @@ theorem rep_const {A Λ δ θ : ℝ} (hA : 0 < A) (hΛ : 0 ≤ Λ) (hδ : 0 < δ
   have : IsLocallyFiniteMeasure G.μ :=
     ⟨fun z => ⟨ball z 1, ball_mem_nhds z one_pos, G.measure_ball_lt_top z 1⟩⟩
   have hs : 0 < Real.sqrt t := Real.sqrt_pos.mpr ht
-  have ht2 : 0 < 2 * t := by linarith
   set g : X → ℝ := fun y => f y - a with hg
   have hgb : ∀ y, |g y| ≤ Mf + |a| := fun y => (abs_sub _ _).trans (by linarith [hMf y])
   -- `P_t g = P_t f - a`
@@ -1112,72 +1184,11 @@ theorem rep_const {A Λ δ θ : ℝ} (hA : 0 < A) (hΛ : 0 ≤ Λ) (hδ : 0 < δ
   have hΓ : G.Γ (fun z => ∫ y, G.p t z y * g y ∂G.μ) = G.Γ (fun z => ∫ y, G.p t z y
     * f y ∂G.μ) := by
     rw [hPg, G.Γ_add_const]
-  -- the Harnack constant
-  set KH := 2 ^ (A / δ) * Real.exp (1 / δ + δ / 4) with hKH
-  have hKH0 : 0 < KH := mul_pos (Real.rpow_pos_of_pos two_pos _) (Real.exp_pos _)
-  have hdom := G.Gk_dom hA hΛ hδ hθ hθ4 hθA hLY ht hΛt
-  set Cg := Real.sqrt (BKernel.Csc A δ θ) / Real.sqrt t with hCg
-  have hCg0 : 0 ≤ Cg := div_nonneg (Real.sqrt_nonneg _) hs.le
-  -- the local statement on `B(o,√t)`
   have hloc : ∀ o : X, ∀ᵐ z ∂G.μ, z ∈ ball o (Real.sqrt t) →
       Real.sqrt (G.Γ (fun z => ∫ y, G.p t z y * f y ∂G.μ) z) ≤ ∫ y, |g y| * G.Gk t z y ∂G.μ := by
     intro o
-    have hmom := (G.toGradientKernel.moment hA hΛ hδ hLY ht2 o).2.1
-    set F : X → ℝ := fun y => (Mf + |a|) * Cg * KH *
-      (2 * G.p (2 * t) o y + 1 / Real.sqrt t * (dist o y * G.p (2 * t) o y)) with hF
-    have hFi : Integrable F G.μ :=
-      (((G.integrable (2 * t) ht2 o).const_mul 2).add (hmom.const_mul _)).const_mul _
-    have hdomU : ∀ᵐ z ∂G.μ.restrict (ball o (Real.sqrt t)), ∀ᵐ y ∂G.μ,
-        |g y| * G.Gk t z y ≤ F y := by
-      filter_upwards [ae_restrict_of_ae hdom, ae_restrict_mem measurableSet_ball] with z hz hzU
-      filter_upwards [hz] with y hy
-      have hzo : dist z o < Real.sqrt t := hzU
-      have hMa : 0 ≤ Mf + |a| := by linarith [hMf z, abs_nonneg (f z), abs_nonneg a]
-      have hH := G.toHeatKernelSpace.kernel_harnack_of_LY hδ hLY ht (by linarith : t < 2 * t) z o y
-      have hp := G.pos t ht z y
-      have hp2 := G.pos (2 * t) ht2 o y
-      have hexp : Real.exp (Λ * (2 * t - t) / δ + δ * dist z o ^ 2 / (4 * (2 * t - t))) ≤
-          Real.exp (1 / δ + δ / 4) := by
-        refine Real.exp_le_exp.mpr ?_
-        have e1 : Λ * (2 * t - t) / δ ≤ 1 / δ := div_le_div_of_nonneg_right (by nlinarith) hδ.le
-        have hd2 : dist z o ^ 2 ≤ t := by
-          have := mul_self_le_mul_self dist_nonneg hzo.le
-          rw [Real.mul_self_sqrt ht.le] at this; nlinarith
-        have e2 : δ * dist z o ^ 2 / (4 * (2 * t - t)) ≤ δ / 4 := by
-          rw [div_le_div_iff₀ (by nlinarith) (by norm_num)]; nlinarith
-        linarith
-      have h2t : (2 * t / t) ^ (A / δ) = 2 ^ (A / δ) := by
-        rw [mul_div_assoc, div_self ht.ne', mul_one]
-      have hpH : G.p t z y ≤ KH * G.p (2 * t) o y := by
-        rw [h2t] at hH
-        calc G.p t z y ≤ G.p (2 * t) o y * 2 ^ (A / δ) *
-              Real.exp (Λ * (2 * t - t) / δ + δ * dist z o ^ 2 / (4 * (2 * t - t))) := hH
-          _ ≤ G.p (2 * t) o y * 2 ^ (A / δ) * Real.exp (1 / δ + δ / 4) :=
-              mul_le_mul_of_nonneg_left hexp (by positivity)
-          _ = KH * G.p (2 * t) o y := by rw [hKH]; ring
-      have hW : 1 + dist z y / Real.sqrt t ≤ 2 + dist o y / Real.sqrt t := by
-        have : dist z y ≤ Real.sqrt t + dist o y := by
-          linarith [dist_triangle z o y, dist_comm z o]
-        have : dist z y / Real.sqrt t ≤ 1 + dist o y / Real.sqrt t := by
-          rw [div_le_iff₀ hs]
-          calc dist z y ≤ Real.sqrt t + dist o y := this
-            _ = (1 + dist o y / Real.sqrt t) * Real.sqrt t := by field_simp
-        linarith
-      have hW0 : 0 ≤ 1 + dist z y / Real.sqrt t := by
-        have := div_nonneg (dist_nonneg (x := z) (y := y)) hs.le; linarith
-      have hb0 : 0 ≤ (1 + dist z y / Real.sqrt t) * G.p t z y := mul_nonneg hW0 hp.le
-      have hbound : Cg * ((1 + dist z y / Real.sqrt t) * G.p t z y) ≤
-          Cg * ((2 + dist o y / Real.sqrt t) * (KH * G.p (2 * t) o y)) :=
-        mul_le_mul_of_nonneg_left (mul_le_mul hW hpH hp.le (by linarith)) hCg0
-      calc |g y| * G.Gk t z y ≤ |g y| * (Cg * ((1 + dist z y / Real.sqrt t) * G.p t z y)) :=
-            mul_le_mul_of_nonneg_left hy (abs_nonneg _)
-        _ ≤ (Mf + |a|) * (Cg * ((1 + dist z y / Real.sqrt t) * G.p t z y)) :=
-            mul_le_mul_of_nonneg_right (hgb y) (mul_nonneg hCg0 hb0)
-        _ ≤ (Mf + |a|) * (Cg * ((2 + dist o y / Real.sqrt t) * (KH * G.p (2 * t) o y))) :=
-            mul_le_mul_of_nonneg_left hbound hMa
-        _ = F y := by rw [hF]; ring
-    have hrep := (G.grad_rep t ht g (hfm.sub_const a) ⟨Mf + |a|, hgb⟩ (ball o (Real.sqrt t))
-      isOpen_ball isBounded_ball F hFi hdomU).2
+    have hrep := (G.grad_rep_ball hA hΛ hδ hθ hθ4 hθA hLY ht hΛt
+      (hfm.sub_const a) hgb o).2
     rw [hΓ] at hrep
     exact (ae_restrict_iff' measurableSet_ball).mp hrep
   -- countable cover by balls `B(o,√t)`
@@ -1199,96 +1210,8 @@ theorem floc_P {A Λ δ θ : ℝ} (hA : 0 < A) (hΛ : 0 ≤ Λ) (hδ : 0 < δ) (
     {t : ℝ} (ht : 0 < t) (hΛt : Λ * t ≤ 1) {f : X → ℝ} (hfm : Measurable f) {Mf : ℝ}
     (hMf : ∀ z, |f z| ≤ Mf) :
     G.Floc univ (fun z => ∫ y, G.p t z y * f y ∂G.μ) := by
-  set a : ℝ := 0 with ha
-  have : IsLocallyFiniteMeasure G.μ :=
-    ⟨fun z => ⟨ball z 1, ball_mem_nhds z one_pos, G.measure_ball_lt_top z 1⟩⟩
   have hs : 0 < Real.sqrt t := Real.sqrt_pos.mpr ht
-  have ht2 : 0 < 2 * t := by linarith
-  set g : X → ℝ := fun y => f y - a with hg
-  have hgb : ∀ y, |g y| ≤ Mf + |a| := fun y => (abs_sub _ _).trans (by linarith [hMf y])
-  -- `P_t g = P_t f - a`
-  have hPg : (fun z => ∫ y, G.p t z y * g y ∂G.μ) = fun z => (∫ y, G.p t z y * f y ∂G.μ) + -a := by
-    funext z
-    have hpi := G.integrable t ht z
-    have hpf : Integrable (fun y => G.p t z y * f y) G.μ :=
-      hpi.mul_bdd hfm.aestronglyMeasurable
-        (Eventually.of_forall fun y => by rw [Real.norm_eq_abs]; exact hMf y)
-    have hcons := (G.toGradientKernel.moment hA hΛ hδ hLY ht z).1
-    have e : (fun y => G.p t z y * g y) = fun y => G.p t z y * f y - a * G.p t z y := by
-      funext y; simp only [hg]; ring
-    rw [e, integral_sub hpf (hpi.const_mul a), integral_const_mul, hcons]; ring
-  have hΓ : G.Γ (fun z => ∫ y, G.p t z y * g y ∂G.μ) = G.Γ (fun z => ∫ y, G.p t z y
-    * f y ∂G.μ) := by
-    rw [hPg, G.Γ_add_const]
-  -- the Harnack constant
-  set KH := 2 ^ (A / δ) * Real.exp (1 / δ + δ / 4) with hKH
-  have hKH0 : 0 < KH := mul_pos (Real.rpow_pos_of_pos two_pos _) (Real.exp_pos _)
-  have hdom := G.Gk_dom hA hΛ hδ hθ hθ4 hθA hLY ht hΛt
-  set Cg := Real.sqrt (BKernel.Csc A δ θ) / Real.sqrt t with hCg
-  have hCg0 : 0 ≤ Cg := div_nonneg (Real.sqrt_nonneg _) hs.le
-  -- the local statement on `B(o,√t)`
-  have hloc : ∀ o : X, G.Floc (ball o (Real.sqrt t)) (fun z => ∫ y, G.p t z y * f y ∂G.μ) := by
-    intro o
-    have hmom := (G.toGradientKernel.moment hA hΛ hδ hLY ht2 o).2.1
-    set F : X → ℝ := fun y => (Mf + |a|) * Cg * KH *
-      (2 * G.p (2 * t) o y + 1 / Real.sqrt t * (dist o y * G.p (2 * t) o y)) with hF
-    have hFi : Integrable F G.μ :=
-      (((G.integrable (2 * t) ht2 o).const_mul 2).add (hmom.const_mul _)).const_mul _
-    have hdomU : ∀ᵐ z ∂G.μ.restrict (ball o (Real.sqrt t)), ∀ᵐ y ∂G.μ,
-        |g y| * G.Gk t z y ≤ F y := by
-      filter_upwards [ae_restrict_of_ae hdom, ae_restrict_mem measurableSet_ball] with z hz hzU
-      filter_upwards [hz] with y hy
-      have hzo : dist z o < Real.sqrt t := hzU
-      have hMa : 0 ≤ Mf + |a| := by linarith [hMf z, abs_nonneg (f z), abs_nonneg a]
-      have hH := G.toHeatKernelSpace.kernel_harnack_of_LY hδ hLY ht (by linarith : t < 2 * t) z o y
-      have hp := G.pos t ht z y
-      have hp2 := G.pos (2 * t) ht2 o y
-      have hexp : Real.exp (Λ * (2 * t - t) / δ + δ * dist z o ^ 2 / (4 * (2 * t - t))) ≤
-          Real.exp (1 / δ + δ / 4) := by
-        refine Real.exp_le_exp.mpr ?_
-        have e1 : Λ * (2 * t - t) / δ ≤ 1 / δ := div_le_div_of_nonneg_right (by nlinarith) hδ.le
-        have hd2 : dist z o ^ 2 ≤ t := by
-          have := mul_self_le_mul_self dist_nonneg hzo.le
-          rw [Real.mul_self_sqrt ht.le] at this; nlinarith
-        have e2 : δ * dist z o ^ 2 / (4 * (2 * t - t)) ≤ δ / 4 := by
-          rw [div_le_div_iff₀ (by nlinarith) (by norm_num)]; nlinarith
-        linarith
-      have h2t : (2 * t / t) ^ (A / δ) = 2 ^ (A / δ) := by
-        rw [mul_div_assoc, div_self ht.ne', mul_one]
-      have hpH : G.p t z y ≤ KH * G.p (2 * t) o y := by
-        rw [h2t] at hH
-        calc G.p t z y ≤ G.p (2 * t) o y * 2 ^ (A / δ) *
-              Real.exp (Λ * (2 * t - t) / δ + δ * dist z o ^ 2 / (4 * (2 * t - t))) := hH
-          _ ≤ G.p (2 * t) o y * 2 ^ (A / δ) * Real.exp (1 / δ + δ / 4) :=
-              mul_le_mul_of_nonneg_left hexp (by positivity)
-          _ = KH * G.p (2 * t) o y := by rw [hKH]; ring
-      have hW : 1 + dist z y / Real.sqrt t ≤ 2 + dist o y / Real.sqrt t := by
-        have : dist z y ≤ Real.sqrt t + dist o y := by
-          linarith [dist_triangle z o y, dist_comm z o]
-        have : dist z y / Real.sqrt t ≤ 1 + dist o y / Real.sqrt t := by
-          rw [div_le_iff₀ hs]
-          calc dist z y ≤ Real.sqrt t + dist o y := this
-            _ = (1 + dist o y / Real.sqrt t) * Real.sqrt t := by field_simp
-        linarith
-      have hW0 : 0 ≤ 1 + dist z y / Real.sqrt t := by
-        have := div_nonneg (dist_nonneg (x := z) (y := y)) hs.le; linarith
-      have hb0 : 0 ≤ (1 + dist z y / Real.sqrt t) * G.p t z y := mul_nonneg hW0 hp.le
-      have hbound : Cg * ((1 + dist z y / Real.sqrt t) * G.p t z y) ≤
-          Cg * ((2 + dist o y / Real.sqrt t) * (KH * G.p (2 * t) o y)) :=
-        mul_le_mul_of_nonneg_left (mul_le_mul hW hpH hp.le (by linarith)) hCg0
-      calc |g y| * G.Gk t z y ≤ |g y| * (Cg * ((1 + dist z y / Real.sqrt t) * G.p t z y)) :=
-            mul_le_mul_of_nonneg_left hy (abs_nonneg _)
-        _ ≤ (Mf + |a|) * (Cg * ((1 + dist z y / Real.sqrt t) * G.p t z y)) :=
-            mul_le_mul_of_nonneg_right (hgb y) (mul_nonneg hCg0 hb0)
-        _ ≤ (Mf + |a|) * (Cg * ((2 + dist o y / Real.sqrt t) * (KH * G.p (2 * t) o y))) :=
-            mul_le_mul_of_nonneg_left hbound hMa
-        _ = F y := by rw [hF]; ring
-    have hrep := (G.grad_rep t ht g (hfm.sub_const a) ⟨Mf + |a|, hgb⟩ (ball o (Real.sqrt t))
-      isOpen_ball isBounded_ball F hFi hdomU).1
-    rw [hPg] at hrep
-    have e : (fun z => (∫ y, G.p t z y * f y ∂G.μ) + -a) = fun z => ∫ y, G.p t z y * f y ∂G.μ := by
-      funext z; rw [ha]; ring
-    rwa [e] at hrep
+  have hloc (o : X) := (G.grad_rep_ball hA hΛ hδ hθ hθ4 hθA hLY ht hΛt hfm hMf o).1
   have hU : ⋃₀ (Set.range fun o : X => ball o (Real.sqrt t)) = univ := by
     apply eq_univ_of_forall; intro z
     exact mem_sUnion.mpr ⟨ball z (Real.sqrt t), ⟨z, rfl⟩, mem_ball_self hs⟩

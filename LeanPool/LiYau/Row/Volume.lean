@@ -9,7 +9,7 @@ Authors: Fabrice Baudoin
 module
 
 public import LeanPool.LiYau.RevSD
-public import LeanPool.LiYau.PoincareA
+public import LeanPool.LiYau.Row.BallData
 
 /-! # Comparing inverse volumes at the space and time scales of one heat step -/
 
@@ -22,10 +22,14 @@ namespace ShortTimeKernel
 variable {X : Type*} [MetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
   (G : ShortTimeKernel X) {c R C t s M : ℝ} {x y : X} {n : ℕ}
 
+omit [OpensMeasurableSpace X] in
+/-- The measure data underlying the kernel's volume estimates. -/
+def toBallData : FormData.IsDirichlet.BallData X :=
+  ⟨G.μ, G.isOpenPosMeasure, G.measure_ball_lt_top⟩
+
 /-- Volume doubling up to a prescribed radius, with a fixed doubling constant. -/
 def rowVolume (R c : ℝ) : Prop :=
-  ∀ (x : X) (r : ℝ), 0 < r → r ≤ R →
-    G.μ (ball x (2*r)) ≤ ENNReal.ofReal c * G.μ (ball x r)
+  G.toBallData.rowVolume R c
 
 /-- The inverse volume at the diffusion scale, regularized by a positive offset. -/
 def rowWeight (δ t : ℝ) (x : X) := δ + (G.V x (√t))⁻¹
@@ -36,33 +40,13 @@ theorem rowWeight_lower (δ t : ℝ) (x : X) : δ ≤ G.rowWeight δ t x :=
 
 omit [OpensMeasurableSpace X] in
 theorem volume_double (hc : 1 ≤ c) (D : G.rowVolume R c) (hs : 0 < s) (j : s ≤ R) (x : X) :
-    G.V x (2*s) ≤ c * G.V x s := by
-  have q := ENNReal.toReal_mono (ENNReal.mul_ne_top ENNReal.ofReal_ne_top
-    (G.measure_ball_lt_top x s).ne) (D x s hs j)
-  rw [ENNReal.toReal_mul,ENNReal.toReal_ofReal (by linarith : 0 ≤ c)] at q
-  exact q
+    G.V x (2*s) ≤ c * G.V x s :=
+  G.toBallData.volume_double hc D hs j x
 
 omit [OpensMeasurableSpace X] in
 theorem volume_move [GeodesicSpace X] (hc : 1 ≤ c) (D : G.rowVolume R c)
-    (hs : 0 < s) (j : s ≤ R) (i : dist x y ≤ n * s) : G.V x s ≤ c^n * G.V y s := by
-  induction n generalizing x y with
-  | zero =>
-    simp only [Nat.cast_zero,zero_mul] at i
-    simp [dist_eq_zero.mp (le_antisymm i dist_nonneg)]
-  | succ n ih =>
-    obtain ⟨z,hz,hy⟩ := geo_step x y s hs.le
-    have k : ball x s ⊆ ball z (2*s) := by
-      intro w hw
-      rw [mem_ball] at hw ⊢
-      linarith [dist_triangle w x z]
-    have a : G.V x s ≤ G.V z (2*s) :=
-      ENNReal.toReal_mono (G.measure_ball_lt_top z _).ne (measure_mono k)
-    have b : dist z y ≤ n*s := by
-      push_cast at i
-      exact hy.trans (max_le (by linarith) (by positivity))
-    rw [pow_succ',mul_assoc]
-    exact (a.trans (G.volume_double hc D hs j z)).trans
-      (mul_le_mul_of_nonneg_left (ih b) (by linarith))
+    (hs : 0 < s) (j : s ≤ R) (i : dist x y ≤ n * s) : G.V x s ≤ c^n * G.V y s :=
+  G.toBallData.volume_move hc D hs j i
 
 omit [OpensMeasurableSpace X] in
 theorem rowWeight_move [GeodesicSpace X] {δ : ℝ} (hδ : 0 ≤ δ) (hc : 1 ≤ c) (D : G.rowVolume R c)

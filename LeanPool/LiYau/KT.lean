@@ -36,10 +36,7 @@ noncomputable def KT (A Λ δ T : ℝ) (x y : X) : ENNReal :=
 
 omit [OpensMeasurableSpace X] in
 lemma p'_symm' {t : ℝ} (ht : 0 < t) (x y : X) : G.p' t x y = G.p' t y x := by
-  have h1 := G.hasDerivAt t ht x y
-  have e : (fun s => G.p s x y) = fun s => G.p s y x := funext fun s => G.symm s x y
-  rw [e] at h1
-  exact h1.unique (G.hasDerivAt t ht y x)
+  exact G.toHeatKernelSpace.p'_symm ht x y
 
 omit [OpensMeasurableSpace X] in
 lemma Hk_symm (A Λ δ : ℝ) {t : ℝ} (ht : 0 < t) (x y : X) :

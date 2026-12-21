@@ -85,8 +85,8 @@ lemma Hk_aemeas (A Λ δ T : ℝ) (x : X) :
 
 /-- The bound of Lemma `first-variation`, at a fixed point `x` and for `0 < s ≤ T`:
 `|P_T h(x) - P_s h(x)| ≤ ∫ K_T(x,z) √Γ(h)(z) dμ(z)`. -/
-theorem fv_bound {A Λ δ : ℝ} (_hA : 0 < A) (_hΛ : 0 ≤ Λ) (_hδ : 0 < δ) (hLY : G.LY A Λ δ)
-    {h : X → ℝ} (hh : G.Fd h) {T : ℝ} (_hT : 0 < T) (x : X) {s : ℝ} (hs : 0 < s)
+theorem fv_bound {A Λ δ : ℝ} (hLY : G.LY A Λ δ)
+    {h : X → ℝ} (hh : G.Fd h) {T : ℝ} (x : X) {s : ℝ} (hs : 0 < s)
     (hsT : s ≤ T) :
     ENNReal.ofReal |∫ z, G.p T x z * h z ∂G.μ - ∫ z, G.p s x z * h z ∂G.μ| ≤
       ∫⁻ z, G.KT A Λ δ T x z * ENNReal.ofReal (Real.sqrt (G.Γ h z)) ∂G.μ := by
@@ -180,8 +180,8 @@ theorem fv_bound {A Λ δ : ℝ} (_hA : 0 < A) (_hΛ : 0 ≤ Λ) (_hδ : 0 < δ)
 
 /-- Paper, Lemma `first-variation`(c): for `h ∈ 𝓕` and `T > 0`, for almost every `x`,
 `|P_T h(x) - h(x)| ≤ ∫ K_T(x,z) √Γ(h)(z) dμ(z)`. -/
-theorem first_variation_F {A Λ δ : ℝ} (hA : 0 < A) (hΛ : 0 ≤ Λ) (hδ : 0 < δ)
-    (hLY : G.LY A Λ δ) {h : X → ℝ} (hh : G.Fd h) {T : ℝ} (hT : 0 < T) :
+theorem first_variation_F {A Λ δ : ℝ} (hLY : G.LY A Λ δ) {h : X → ℝ} (hh : G.Fd h)
+    {T : ℝ} (hT : 0 < T) :
     ∀ᵐ x ∂G.μ, ENNReal.ofReal |∫ z, G.p T x z * h z ∂G.μ - h x| ≤
       ∫⁻ z, G.KT A Λ δ T x z * ENNReal.ofReal (Real.sqrt (G.Γ h z)) ∂G.μ := by
   obtain ⟨s, hs0, hslim, hconv⟩ := G.ae_convF h hh
@@ -193,7 +193,7 @@ theorem first_variation_F {A Λ δ : ℝ} (hA : 0 < A) (hΛ : 0 ≤ Λ) (hδ : 0
     (ENNReal.continuous_ofReal.tendsto _).comp
       ((continuous_abs.tendsto _).comp (tendsto_const_nhds.sub hx))
   exact le_of_tendsto hlim (hev.mono fun n hn =>
-    G.fv_bound hA hΛ hδ hLY hh hT x (hs0 n) hn.le)
+    G.fv_bound hLY hh x (hs0 n) hn.le)
 
 end PoincareKernel
 

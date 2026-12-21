@@ -109,7 +109,7 @@ theorem bridge_deriv (φ : X → ℝ) (hk : ∃ k, LipschitzWith k φ) (hφc : H
   ring
 
 /-- `2c√(ab) ≤ c²a + b`. -/
-lemma amgm {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (_hc : 0 < c) :
+lemma amgm {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
     2 * c * Real.sqrt (a * b) ≤ c ^ 2 * a + b := by
   rw [Real.sqrt_mul ha b]
   have hsa := Real.sq_sqrt ha
@@ -121,10 +121,7 @@ lemma amgm {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (_hc : 0 < c) :
 
 omit [OpensMeasurableSpace X] in
 lemma p'_symm {t : ℝ} (ht : 0 < t) (x y : X) : G.p' t x y = G.p' t y x := by
-  have h1 := G.hasDerivAt t ht x y
-  have e : (fun s => G.p s x y) = fun s => G.p s y x := funext fun s => G.symm s x y
-  rw [e] at h1
-  exact h1.unique (G.hasDerivAt t ht y x)
+  exact G.toHeatKernelSpace.p'_symm ht x y
 
 omit [OpensMeasurableSpace X] in
 lemma q_symm (A Λ δ : ℝ) {t : ℝ} (ht : 0 < t) (x y : X) :
@@ -190,7 +187,8 @@ lemma bridge_fisher {A Λ δ : ℝ} (hA : 0 < A) (hLY : G.LY A Λ δ) {s t : ℝ
     have ha := (G.pos s hs x z).le
     have hb := mul_nonneg ha (G.q_nonneg hLY hs x z)
     have hw := (G.pos (t - s) hts y z).le
-    have k := mul_le_mul_of_nonneg_left (amgm ha hb hc0) hw
+    have k := mul_le_mul_of_nonneg_left
+      (amgm (c := Real.sqrt (G.q A Λ δ t x y + A / s)) ha hb) hw
     have hpq' : G.p (t - s) y z * (G.p s x z * G.q A Λ δ s x z) =
         G.p (t - s) y z * (δ * G.p' s x z + (Λ + A / s) * G.p s x z) := by
       rw [G.p_mul_q A Λ δ hs x z]

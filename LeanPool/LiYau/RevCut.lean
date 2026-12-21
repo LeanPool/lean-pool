@@ -201,6 +201,81 @@ lemma cutC_nonneg (c Cw : ℝ) : 0 ≤ G.cutC c Cw := by
   have := G.aΘ_nonneg; have := G.bΘ_nonneg
   unfold cutC epsCut; positivity
 
+omit [SecondCountableTopology X] [GeodesicSpace X] in
+/-- A pointwise estimate on the time interval gives a continuous average of the plateau
+and a cutoff supported in the ball of radius `3 * r / 4`. -/
+theorem plateau_average_cutoff (z : X) {r s : ℝ} (hr : 0 < r) (hs0 : 0 < s)
+    (hnear : ∀ x v, v ∈ Ioc s (2 * s) →
+      |(∫ y, G.p v x y * plateau z r y ∂G.μ) - plateau z r x| ≤ 1 / 4) :
+    let average := fun x => 1 / s * ∫ v in s..(2 * s), ∫ y, G.p v x y * plateau z r y ∂G.μ
+    let χ := fun x => G.Θ (average x)
+    Continuous average ∧ HasCompactSupport χ ∧ tsupport χ ⊆ closedBall z (3 * r / 4) ∧
+      (∀ x ∈ ball z (r / 2), χ x = 1) := by
+  set ψ := plateau z r with hψ
+  have hψc : Continuous ψ := plateau_continuous hr
+  have hψm : Measurable ψ := hψc.measurable
+  have hψcs : HasCompactSupport ψ := plateau_hasCompactSupport hr
+  have hψb : ∀ y, |ψ y| ≤ 1 := fun y => by
+    rw [abs_of_nonneg (plateau_range hr y).1]; exact (plateau_range hr y).2
+  -- the averaged function
+  set χf : X → ℝ := fun x => 1 / s * ∫ v in s..(2 * s), ∫ y, G.p v x y * ψ y ∂G.μ with hχf
+  have hcl := G.toTKernel.P_clamp_continuous hs0 hψm hψb hψcs
+  have hEq : ∀ x, χf x = 1 / s * ∫ v in s..(2 * s), ∫ y, G.p (max s v) x y * ψ y ∂G.μ := by
+    intro x
+    rw [hχf]; simp only
+    congr 1
+    refine intervalIntegral.integral_congr fun v hv => ?_
+    rw [uIcc_of_le (by linarith)] at hv
+    simp only [max_eq_right hv.1]
+  have hχc : Continuous χf := by
+    have : χf = fun x => 1 / s * ∫ v in s..(2 * s), ∫ y, G.p (max s v) x y * ψ y ∂G.μ :=
+      funext hEq
+    rw [this]
+    exact continuous_const.mul
+      (intervalIntegral.continuous_parametric_intervalIntegral_of_continuous' hcl s (2 * s))
+  -- `‖χ₀ - ψ‖_∞ ≤ 1/4`
+  have hclose : ∀ x, |χf x - ψ x| ≤ 1 / 4 := by
+    intro x
+    have hvc : Continuous fun v => ∫ y, G.p (max s v) x y * ψ y ∂G.μ :=
+      hcl.comp (continuous_const.prodMk continuous_id)
+    have e1 : χf x - ψ x =
+        1 / s * ∫ v in s..(2 * s), (∫ y, G.p (max s v) x y * ψ y ∂G.μ - ψ x) := by
+      rw [hEq, intervalIntegral.integral_sub (hvc.intervalIntegrable _ _)
+        intervalIntegrable_const, intervalIntegral.integral_const, smul_eq_mul]
+      field_simp; ring
+    have hpt : ∀ v ∈ Ι s (2 * s), ‖∫ y, G.p (max s v) x y * ψ y ∂G.μ - ψ x‖ ≤ 1 / 4 := by
+      intro v hv
+      rw [uIoc_of_le (by linarith)] at hv
+      rw [max_eq_right hv.1.le, Real.norm_eq_abs]
+      exact hnear x v hv
+    rw [e1, abs_mul, abs_of_pos (by positivity : (0 : ℝ) < 1 / s)]
+    have hb := intervalIntegral.norm_integral_le_of_norm_le_const hpt
+    rw [Real.norm_eq_abs, abs_of_pos (by linarith : 0 < 2 * s - s)] at hb
+    calc 1 / s * |∫ v in s..(2 * s), (∫ y, G.p (max s v) x y * ψ y ∂G.μ - ψ x)|
+        ≤ 1 / s * (1 / 4 * (2 * s - s)) := mul_le_mul_of_nonneg_left hb (by positivity)
+      _ = 1 / 4 := by field_simp; ring
+  -- the cutoff
+  set χ : X → ℝ := fun x => G.Θ (χf x) with hχ
+  have hzero : ∀ x, 3 * r / 4 ≤ dist x z → χ x = 0 := fun x hx => by
+    have h1 := (abs_le.1 (hclose x)).2
+    have h0 : ψ x = 0 := plateau_zero hr hx
+    rw [h0] at h1
+    exact G.Θ_zero _ (by linarith)
+  have hcs : HasCompactSupport χ :=
+    HasCompactSupport.intro (isCompact_closedBall z (3 * r / 4)) fun x hx => by
+      rw [mem_closedBall, not_le] at hx; exact hzero x hx.le
+  have hsupp3 : tsupport χ ⊆ closedBall z (3 * r / 4) := by
+    refine closure_minimal (fun x hx => ?_) isClosed_closedBall
+    by_contra h
+    rw [mem_closedBall, not_le] at h
+    exact hx (hzero x h.le)
+  have hone : ∀ x ∈ ball z (r / 2), χ x = 1 := fun x hx => by
+    have h1 := (abs_le.1 (hclose x)).1
+    have h0 : ψ x = 1 := plateau_one hr hx
+    rw [h0] at h1
+    exact G.Θ_one _ (by linarith)
+  exact ⟨hχc, hcs, hsupp3, hone⟩
+
 /-- **Lemma `rev-cut`**: under (iii), for `0 < r ≤ R₀` there is a continuous `χ` with
 `0 ≤ χ ≤ 1`, `χ = 1` on `B(z,r/2)`, compact support in `B(z,r)` and `‖Lχ‖_∞ ≤ C_cut/r²`. -/
 theorem rev_cut
@@ -236,79 +311,28 @@ theorem rev_cut
   have h2s : 2 * s ≤ R0 ^ 2 := by
     have : r ^ 2 ≤ R0 ^ 2 := pow_le_pow_left₀ hr.le hrR 2
     nlinarith
-  -- the averaged function
-  set χf : X → ℝ := fun x => 1 / s * ∫ v in s..(2 * s), ∫ y, G.p v x y * ψ y ∂G.μ with hχf
-  have hcl := G.toTKernel.P_clamp_continuous hs0 hψm hψb hψcs
-  have hEq : ∀ x, χf x = 1 / s * ∫ v in s..(2 * s), ∫ y, G.p (max s v) x y * ψ y ∂G.μ := by
-    intro x
-    rw [hχf]; simp only
-    congr 1
-    refine intervalIntegral.integral_congr fun v hv => ?_
-    rw [uIcc_of_le (by linarith)] at hv
-    simp only [max_eq_right hv.1]
-  have hχc : Continuous χf := by
-    have : χf = fun x => 1 / s * ∫ v in s..(2 * s), ∫ y, G.p (max s v) x y * ψ y ∂G.μ :=
-      funext hEq
-    rw [this]
-    exact continuous_const.mul
-      (intervalIntegral.continuous_parametric_intervalIntegral_of_continuous' hcl s (2 * s))
-  -- `‖χ₀ - ψ‖_∞ ≤ 1/4`
-  have hclose : ∀ x, |χf x - ψ x| ≤ 1 / 4 := by
-    intro x
-    have hvc : Continuous fun v => ∫ y, G.p (max s v) x y * ψ y ∂G.μ :=
-      hcl.comp (continuous_const.prodMk continuous_id)
-    have e1 : χf x - ψ x =
-        1 / s * ∫ v in s..(2 * s), (∫ y, G.p (max s v) x y * ψ y ∂G.μ - ψ x) := by
-      rw [hEq, intervalIntegral.integral_sub (hvc.intervalIntegrable _ _)
-        intervalIntegrable_const, intervalIntegral.integral_const, smul_eq_mul]
-      field_simp; ring
-    have hpt : ∀ v ∈ Ι s (2 * s), ‖∫ y, G.p (max s v) x y * ψ y ∂G.μ - ψ x‖ ≤ 1 / 4 := by
-      intro v hv
-      rw [uIoc_of_le (by linarith)] at hv
-      have hv0 : 0 < v := hs0.trans hv.1
-      rw [max_eq_right hv.1.le, Real.norm_eq_abs]
-      have h := G.toCKernel.rev_lipschitz_iii hgeo hc hD hCw hwBE hR0 hv0
-        (hv.2.trans h2s) x (plateau_lipschitz (z := z) hr) hψb
-      rw [Real.coe_toNNReal _ (by positivity)] at h
-      refine (show _ ≤ 4 / r * (Real.sqrt v * M1) from h).trans ?_
-      have hx0 : 0 ≤ 4 / r * (Real.sqrt v * M1) := by positivity
-      have hsq : (4 / r * (Real.sqrt v * M1)) ^ 2 ≤ (1 / 4) ^ 2 := by
-        rw [mul_pow, mul_pow, Real.sq_sqrt hv0.le, div_pow]
-        have hv2 : v ≤ 2 * (ε * r ^ 2) := hv.2
-        have : 4 ^ 2 / r ^ 2 * (v * M1 ^ 2) ≤ 4 ^ 2 / r ^ 2 * (2 * (ε * r ^ 2) * M1 ^ 2) := by
-          gcongr
-        calc 4 ^ 2 / r ^ 2 * (v * M1 ^ 2) ≤ 4 ^ 2 / r ^ 2 * (2 * (ε * r ^ 2) * M1 ^ 2) := this
-          _ = 32 * (ε * M1 ^ 2) := by field_simp; ring
-          _ ≤ (1 / 4) ^ 2 := by nlinarith
-      nlinarith
-    rw [e1, abs_mul, abs_of_pos (by positivity : (0 : ℝ) < 1 / s)]
-    have hb := intervalIntegral.norm_integral_le_of_norm_le_const hpt
-    rw [Real.norm_eq_abs, abs_of_pos (by linarith : 0 < 2 * s - s)] at hb
-    calc 1 / s * |∫ v in s..(2 * s), (∫ y, G.p (max s v) x y * ψ y ∂G.μ - ψ x)|
-        ≤ 1 / s * (1 / 4 * (2 * s - s)) := mul_le_mul_of_nonneg_left hb (by positivity)
-      _ = 1 / 4 := by field_simp; ring
-  -- the cutoff
-  set χ : X → ℝ := fun x => G.Θ (χf x) with hχ
-  have hzero : ∀ x, 3 * r / 4 ≤ dist x z → χ x = 0 := fun x hx => by
-    have h1 := (abs_le.1 (hclose x)).2
-    have h0 : ψ x = 0 := plateau_zero hr hx
-    rw [h0] at h1
-    exact G.Θ_zero _ (by linarith)
-  have hcs : HasCompactSupport χ :=
-    HasCompactSupport.intro (isCompact_closedBall z (3 * r / 4)) fun x hx => by
-      rw [mem_closedBall, not_le] at hx; exact hzero x hx.le
-  have hsupp3 : tsupport χ ⊆ closedBall z (3 * r / 4) := by
-    refine closure_minimal (fun x hx => ?_) isClosed_closedBall
-    by_contra h
-    rw [mem_closedBall, not_le] at h
-    exact hx (hzero x h.le)
+  have hnear x v (hv : v ∈ Ioc s (2 * s)) :
+      |(∫ y, G.p v x y * ψ y ∂G.μ) - ψ x| ≤ 1 / 4 := by
+    have hv0 : 0 < v := hs0.trans hv.1
+    have h := G.toCKernel.rev_lipschitz_iii hgeo hc hD hCw hwBE hR0 hv0
+      (hv.2.trans h2s) x (plateau_lipschitz (z := z) hr) hψb
+    rw [Real.coe_toNNReal _ (by positivity)] at h
+    refine (show _ ≤ 4 / r * (Real.sqrt v * M1) from h).trans ?_
+    have hx0 : 0 ≤ 4 / r * (Real.sqrt v * M1) := by positivity
+    have hsq : (4 / r * (Real.sqrt v * M1)) ^ 2 ≤ (1 / 4) ^ 2 := by
+      rw [mul_pow, mul_pow, Real.sq_sqrt hv0.le, div_pow]
+      have hv2 : v ≤ 2 * (ε * r ^ 2) := hv.2
+      have : 4 ^ 2 / r ^ 2 * (v * M1 ^ 2) ≤ 4 ^ 2 / r ^ 2 * (2 * (ε * r ^ 2) * M1 ^ 2) := by
+        gcongr
+      calc 4 ^ 2 / r ^ 2 * (v * M1 ^ 2) ≤ 4 ^ 2 / r ^ 2 * (2 * (ε * r ^ 2) * M1 ^ 2) := this
+        _ = 32 * (ε * M1 ^ 2) := by field_simp; ring
+        _ ≤ (1 / 4) ^ 2 := by nlinarith
+    nlinarith
+  let χf : X → ℝ := fun x => 1 / s * ∫ v in s..(2 * s), ∫ y, G.p v x y * ψ y ∂G.μ
+  let χ : X → ℝ := fun x => G.Θ (χf x)
+  obtain ⟨hχc, hcs, hsupp3, hone⟩ := G.plateau_average_cutoff z hr hs0 hnear
   have hsupp : tsupport χ ⊆ ball z r :=
-    hsupp3.trans (closedBall_subset_ball (by linarith : 3 * r / 4 < r))
-  have hone : ∀ x ∈ ball z (r / 2), χ x = 1 := fun x hx => by
-    have h1 := (abs_le.1 (hclose x)).1
-    have h0 : ψ x = 1 := plateau_one hr hx
-    rw [h0] at h1
-    exact G.Θ_one _ (by linarith)
+    hsupp3.trans (closedBall_subset_ball (by linarith))
   -- the Laplacian bound
   have hL1 := G.lap_avg ψ hψc hψcs 1 hψb s hs0
   have hΓv : ∀ v ∈ Icc s (2 * s), ∀ᵐ x ∂G.μ,

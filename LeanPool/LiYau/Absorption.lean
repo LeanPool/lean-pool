@@ -35,8 +35,7 @@ theorem absorption_step {X : Type*} [MetricSpace X] [MeasurableSpace X]
     [TopologicalSpace.SeparableSpace X] {μ : Measure X} {o : X} {ρ A β : ℝ}
     {F : X → ℝ} (hF : ∀ z, 0 ≤ F z) {N : ℝ}
     (hloc : ∀ w ∈ ball o ρ, ∀ᵐ z ∂μ, z ∈ ball w ((ρ - dist o w) / 2) →
-      (ρ - dist o w) * F z ≤ A + β * N)
-    (_hAN : 0 ≤ A + β * N) :
+      (ρ - dist o w) * F z ≤ A + β * N) :
     ∀ᵐ z ∂μ, z ∈ ball o ρ → (ρ - dist o z) * F z ≤ 3 / 2 * (A + β * N) := by
   obtain ⟨D, hDc, hDd⟩ := TopologicalSpace.exists_countable_dense X
   have := hDc.to_subtype
@@ -93,7 +92,7 @@ theorem absorption {X : Type*} [MetricSpace X] [MeasurableSpace X]
       exact (hz hzB).trans (le_max_left _ _)
     | succ k ih =>
       have hNk0 : 0 ≤ N k := hL0.trans (hNL k)
-      have h := absorption_step (μ := μ) hF (hstep (N k) hNk0 ih) (by positivity)
+      have h := absorption_step (μ := μ) hF (hstep (N k) hNk0 ih)
       filter_upwards [h] with z hz hzB
       refine (hz hzB).trans (le_of_eq ?_)
       simp only [hN, pow_succ]

@@ -16,7 +16,7 @@ public import LeanPool.LiYau.DeltaLower
 `DeltaLower.lean` treats `δ > 0`. Here the cases `δ < 0` and `δ = 0` (paper: `b = 1 - aδ ≥ 1`,
 the time path `τ(r) = bt + (1-b)tr` runs backwards or is constant).
 
-* `inner_le_of`, `false_of_comparison`: the Davies–Gaffney/strong-continuity argument of the
+* `false_of_comparison`: the Davies–Gaffney/strong-continuity argument of the
   paper from any comparison `p_{ct}(z,x) ≤ p_t(z,y) exp(K₀ + κ d(x,y)²/(4t))`, `κ < 1`.
 * `comparison_neg` (`δ < 0`): Lemma `Harnack-form` (`harnack_of_LY`) applied to the
   time-reversed function `τ ↦ log p_{T-τ}(z,·)` on `(0, T - t/2)`, which satisfies
@@ -41,92 +41,6 @@ namespace ShortTimeKernel
 
 variable (K : ShortTimeKernel X)
 variable [OpensMeasurableSpace X] [SecondCountableTopology X] [GeodesicSpace X]
-
-omit [SecondCountableTopology X] [GeodesicSpace X] in
-/-- The averaged inequality from a general comparison. -/
-lemma inner_le_of {c κ K0 t ε : ℝ} (hc0 : 0 < c) (hκ : 0 ≤ κ) (ht : 0 < t)
-    (hcomp : ∀ z x y, K.p (c * t) z x ≤ K.p t z y * Real.exp (K0 + κ * dist x y ^ 2 / (4 * t)))
-    {x₀ y₀ : X} (hε : 0 < ε) (h2ε : 2 * ε < dist x₀ y₀) :
-    ∫ x in ball x₀ ε, ∫ z in ball x₀ ε, K.p (c * t) z x ∂K.μ ∂K.μ ≤
-      (K.μ (ball x₀ ε)).toReal * Real.sqrt ((K.μ (ball x₀ ε)).toReal * (K.μ (ball y₀ ε)).toReal)
-        / (K.μ (ball y₀ ε)).toReal *
-      Real.exp (K0 + κ * (dist x₀ y₀ + 2 * ε) ^ 2 / (4 * t)
-        + -(dist x₀ y₀ - 2 * ε) ^ 2 / (4 * t)) := by
-  set D := dist x₀ y₀
-  set E := ball x₀ ε
-  set F := ball y₀ ε
-  have hEm : MeasurableSet E := measurableSet_ball
-  have hFm : MeasurableSet F := measurableSet_ball
-  have hEf : K.μ E < ⊤ := K.measure_ball_lt_top x₀ ε
-  have hFf : K.μ F < ⊤ := K.measure_ball_lt_top y₀ ε
-  have := K.isOpenPosMeasure
-  have hE0 : 0 < (K.μ E).toReal := ENNReal.toReal_pos (measure_ball_pos K.μ x₀ hε).ne' hEf.ne
-  have hF0 : 0 < (K.μ F).toReal := ENNReal.toReal_pos (measure_ball_pos K.μ y₀ hε).ne' hFf.ne
-  set Gap := K0 + κ * (D + 2 * ε) ^ 2 / (4 * t)
-  set M := Real.exp Gap
-  have hM : 0 < M := Real.exp_pos _
-  have hct : 0 < c * t := mul_pos hc0 ht
-  have hdEF : ∀ x ∈ E, ∀ y ∈ F, dist x y ≤ D + 2 * ε := by
-    intro x hx y hy
-    have := dist_triangle4 x x₀ y₀ y
-    rw [mem_ball] at hx hy
-    rw [dist_comm] at hy
-    linarith
-  have hsep : ∀ z ∈ E, ∀ w ∈ F, D - 2 * ε ≤ dist z w := by
-    intro z hz w hw
-    have := dist_triangle4 x₀ z w y₀
-    rw [mem_ball] at hz hw
-    rw [dist_comm] at hz
-    linarith
-  have hint : ∀ y, IntegrableOn (fun z => K.p t z y) E K.μ := by
-    intro y
-    have : (fun z => K.p t z y) = K.p t y := funext fun z => K.symm t z y
-    rw [this]; exact (K.integrable t ht y).integrableOn
-  have hin : ∀ y ∈ F, ∀ x ∈ E,
-      ∫ z in E, K.p (c * t) z x ∂K.μ ≤ M * ∫ z in E, K.p t z y ∂K.μ := by
-    intro y hy x hx
-    rw [← integral_const_mul]
-    refine integral_mono_of_nonneg (Eventually.of_forall fun z => (K.pos _ hct z x).le)
-      ((hint y).const_mul M) (Eventually.of_forall fun z => ?_)
-    have h1 := hcomp z x y
-    have hd2 : dist x y ^ 2 ≤ (D + 2 * ε) ^ 2 :=
-      pow_le_pow_left₀ dist_nonneg (hdEF x hx y hy) 2
-    have h2 : K0 + κ * dist x y ^ 2 / (4 * t) ≤ Gap := by
-      have : κ * dist x y ^ 2 / (4 * t) ≤ κ * (D + 2 * ε) ^ 2 / (4 * t) :=
-        div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hd2 hκ) (by positivity)
-      simp only [Gap]; linarith
-    have h3 : Real.exp (K0 + κ * dist x y ^ 2 / (4 * t)) ≤ M := Real.exp_le_exp.mpr h2
-    have h4 := mul_le_mul_of_nonneg_left h3 (K.pos t ht z y).le
-    change K.p (c * t) z x ≤ M * K.p t z y
-    linarith
-  set I1 := ∫ x in E, ∫ z in E, K.p (c * t) z x ∂K.μ ∂K.μ
-  have hout : ∀ y ∈ F, I1 ≤ (K.μ E).toReal * (M * ∫ z in E, K.p t z y ∂K.μ) := by
-    intro y hy
-    have hc : IntegrableOn (fun _ : X => M * ∫ z in E, K.p t z y ∂K.μ) E K.μ :=
-      integrableOn_const hEf.ne
-    calc I1 ≤ ∫ _ in E, M * ∫ z in E, K.p t z y ∂K.μ ∂K.μ :=
-          integral_mono_of_nonneg
-            (Eventually.of_forall fun x => setIntegral_nonneg hEm fun z _ => (K.pos _ hct z x).le)
-            hc ((ae_restrict_iff' hEm).mpr (Eventually.of_forall fun x hx => hin y hy x hx))
-      _ = (K.μ E).toReal * (M * ∫ z in E, K.p t z y ∂K.μ) := by
-          rw [setIntegral_const, smul_eq_mul, measureReal_def]
-  have hpos : 0 < (K.μ E).toReal * M := mul_pos hE0 hM
-  have hDG := K.davies_gaffney_avg E F hEm hFm hEf hFf t ht (D - 2 * ε) (by linarith) hsep
-    (I1 / ((K.μ E).toReal * M)) (fun w hw => by
-      rw [div_le_iff₀ hpos]
-      have := hout w hw
-      linarith)
-  set S := Real.sqrt ((K.μ E).toReal * (K.μ F).toReal)
-  have hMe : M * Real.exp (-(D - 2 * ε) ^ 2 / (4 * t)) =
-      Real.exp (Gap + -(D - 2 * ε) ^ 2 / (4 * t)) := by
-    rw [Real.exp_add]
-  rw [← hMe]
-  calc I1 = I1 / ((K.μ E).toReal * M) * (K.μ F).toReal * ((K.μ E).toReal * M / (K.μ F).toReal) := by
-        field_simp
-    _ ≤ S * Real.exp (-(D - 2 * ε) ^ 2 / (4 * t)) * ((K.μ E).toReal * M / (K.μ F).toReal) :=
-        mul_le_mul_of_nonneg_right hDG (by positivity)
-    _ = (K.μ E).toReal * S / (K.μ F).toReal * (M * Real.exp (-(D - 2 * ε) ^ 2 / (4 * t))) := by
-        ring
 
 omit [SecondCountableTopology X] [GeodesicSpace X] in
 /-- The end of the paper's proof: a comparison with `κ < 1` for small times is impossible on a
@@ -260,7 +174,7 @@ lemma comparison_neg {A Λ δ T β t : ℝ} (hA : 0 ≤ A) (hΛ : 0 ≤ Λ) (hδ
 omit [OpensMeasurableSpace X] [SecondCountableTopology X] in
 /-- (LY-delta-comparison) for `δ = 0`, at equal times:
 `p_t(z,x) ≤ p_t(z,y) e^{2(ΛT + A) + (1/2) d²/(4t)}`. -/
-lemma comparison_zero {A Λ T t : ℝ} (_hA : 0 ≤ A) (hΛ : 0 ≤ Λ)
+lemma comparison_zero {A Λ T t : ℝ} (hΛ : 0 ≤ Λ)
     (hsmall : K.toHeatKernelSpace.LYBelow A Λ 0 T) (ht : 0 < t) (htT : t < T) (z x y : X) :
     K.p (1 * t) z x ≤ K.p t z y *
       Real.exp (2 * (Λ * T + A) + (1 / 2) * dist x y ^ 2 / (4 * t)) := by
@@ -320,7 +234,7 @@ theorem one_le_delta_real {A Λ δ T : ℝ} (hA : 0 ≤ A) (hΛ : 0 ≤ Λ) (hT 
     subst hδ
     exact K.false_of_comparison (c := 1) (κ := 1 / 2) (K0 := 2 * (Λ * T + A)) (T := T)
       one_pos (by norm_num) (by norm_num) hT
-      (fun t ht htT z x y => K.comparison_zero hA hΛ hsmall ht htT z x y) hxy
+      (fun t ht htT z x y => K.comparison_zero hΛ hsmall ht htT z x y) hxy
   · exact K.one_le_delta hT hδ hsmall hxy
 
 end ShortTimeKernel

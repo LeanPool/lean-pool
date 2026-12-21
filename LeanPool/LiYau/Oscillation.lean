@@ -422,7 +422,7 @@ theorem pointwise_oscillation {A Λ δ : ℝ} (hA : 0 < A) (hΛ : 0 ≤ Λ) (hδ
         (cutoff_mem hℓ) (hasCompactSupport_cutoff hr hℓ)
         ((tsupport_cutoff hr hℓ).trans (by rw [hrℓ]; exact hUB)) q.1 ((q.2 : ℝ) - q.1)
         (sub_pos.mpr hq).le).1
-      filter_upwards [G.first_variation_F hA hΛ hδ hLY hFd hT] with x hx _
+      filter_upwards [G.first_variation_F hLY hFd hT] with x hx _
       exact hx
     · exact Eventually.of_forall fun x h => absurd h hq
   filter_upwards [hQ] with x hx

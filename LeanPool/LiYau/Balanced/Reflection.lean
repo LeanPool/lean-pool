@@ -26,7 +26,7 @@ variable {X : Type*} [MetricSpace X] [Group X] [IsTopologicalGroup X]
 open scoped ContDiff
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-private theorem strict {x y z : E} (h : x ≠ z) {C : ℝ} (_p : 0 ≤ C)
+private theorem strict {x y z : E} (h : x ≠ z) {C : ℝ}
     (j : C * ‖z‖ < 1) (b : ‖z - x - y + z‖ ≤ C * ‖x - z‖ * ‖y - z‖) :
     ‖z‖^2 + ‖z‖^2 < ‖x‖^2 + ‖y‖^2 := by
   let d := z-x-y+z
@@ -50,7 +50,7 @@ theorem reflection (M : E × E × E → E) (c : ContDiffAt ℝ ∞ M 0)
       ‖p.1‖^2 + ‖p.1‖^2 < ‖p.2.1‖^2 + ‖p.2.2‖^2 := by
   let F := fun p : E × E × E => M p - p.2.1 - p.2.2 + p.1
   have a : ContDiffAt ℝ ∞ F 0 := by unfold F;fun_prop
-  obtain ⟨C,p,b⟩ := mixed F a (by
+  obtain ⟨C, _, b⟩ := mixed F a (by
     filter_upwards [l] with ⟨v,x⟩ h
     unfold F
     simp [h.1,h.2])
@@ -58,7 +58,7 @@ theorem reflection (M : E × E × E → E) (c : ContDiffAt ℝ ∞ M 0)
   filter_upwards [b,u.eventually (gt_mem_nhds (a:=(1:ℝ)) (by simp))] with v k i e j
   unfold F at k
   rw [e] at k
-  exact strict j p i k
+  exact strict j i k
 
 end Balanced
 end

@@ -33,7 +33,7 @@ lemma LocalSol.spatial (h : LocalSol K v vt) (s : ℝ) (B : Set X) (ho : IsOpen 
     subst V
     refine ⟨0,0,?_,?_,fun _ => 0,
       (LipschitzWith.const (0:ℝ)).lipschitzOnWith.absolutelyContinuousOnInterval,rfl,rfl,?_⟩
-    all_goals simp [Matches,Filter.EventuallyEq]
+    all_goals simp [Matches, FormData.Matches, Filter.EventuallyEq]
   have H (y) (hy : y ∈ B) : (s,y) ∈ I ×ˢ U := hk (hs ⟨rfl,hy⟩)
   exact (hr.mono Subset.rfl (show B ⊆ U from fun y hy => (H y hy).2)).spatial hi ho (H x hx).1
 
@@ -111,7 +111,7 @@ theorem spatial_iff {U : Set X} (ho : IsOpen U) (a b : F) :
     obtain ⟨V,hv,hk',hs'⟩ := enlarge hk ho hs
     have ht : form.Test V φ := ⟨K,hk,hk',hz⟩
     obtain ⟨c,d,hc,hd,hf⟩ := h V hv hs'
-    unfold Matches EventuallyEq at hc hd
+    unfold Matches FormData.Matches EventuallyEq at hc hd
     rw [ae_restrict_iff' hv.measurableSet] at hc hd
     rw [← FormData.mass_congr ht hd,← FormData.energy_congr dirichlet.locality hv ht hc,
       form.mass_eq]

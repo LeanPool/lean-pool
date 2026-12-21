@@ -118,18 +118,18 @@ lemma P_contraction {t : ℝ} (ht : 0 < t) {k : X → ℝ≥0∞} (hk : Measurab
       lintegral_mono fun y => mul_le_mul_of_nonneg_right (hmass y) zero_le
     _ = _ := by simp
 
-/-- **Theorem B(b) for all `f ∈ 𝓕`** (Theorem `main-semigroup-gradient`, Step 3):
-`√Γ(P_tf) ≤ C e^{CΛt} P_t√Γ(f)` a.e. -/
-theorem theoremB_F [BorelSpace X] {A Λ δ θ : ℝ} (hA : 0 < A) (hΛ : 0 ≤ Λ) (hδ : 0 < δ)
-    (hθ : 0 < θ) (hθ4 : θ ≤ 1 / 4) (hθA : θ + 2 * Real.sqrt (A * θ) ≤ 1 / 2) (hLY : G.LY A Λ δ)
-    {t : ℝ} (ht : 0 < t) {f : X → ℝ} (hf : G.Fd f) :
+omit [ProperSpace X] [GeodesicSpace X] in
+/-- Density of bounded functions: a bound `√Γ(P_th) ≤ K P_t√Γ(h)` for bounded `h ∈ 𝓕` extends to
+every `f ∈ 𝓕` (the argument of `theoremB_F`). -/
+theorem density_ext {t : ℝ} (ht : 0 < t) (K : ℝ≥0∞) (hKt : K ≠ ⊤)
+    (hbdd : ∀ h : X → ℝ, G.Fd h → (∃ M, ∀ y, |h y| ≤ M) →
+      ∀ᵐ x ∂G.μ, ENNReal.ofReal (Real.sqrt (G.Γ (fun z => ∫ y, G.p t z y * h y ∂G.μ) x)) ≤
+        K * ∫⁻ y, ENNReal.ofReal (G.p t x y) * ENNReal.ofReal (Real.sqrt (G.Γ h y)) ∂G.μ)
+    {f : X → ℝ} (hf : G.Fd f) :
     ∀ᵐ x ∂G.μ, ENNReal.ofReal (Real.sqrt (G.Γ (fun z => ∫ y, G.p t z y * f y ∂G.μ) x)) ≤
-      ENNReal.ofReal (TKernel.CB A δ θ * Real.exp (TKernel.CB A δ θ * (Λ * t))) *
-        ∫⁻ y, ENNReal.ofReal (G.p t x y) * ENNReal.ofReal (Real.sqrt (G.Γ f y)) ∂G.μ := by
+      K * ∫⁻ y, ENNReal.ofReal (G.p t x y) * ENNReal.ofReal (Real.sqrt (G.Γ f y)) ∂G.μ := by
   have : IsLocallyFiniteMeasure G.μ :=
     ⟨fun z => ⟨ball z 1, ball_mem_nhds z one_pos, G.measure_ball_lt_top z 1⟩⟩
-  set K := ENNReal.ofReal (TKernel.CB A δ θ * Real.exp (TKernel.CB A δ θ * (Λ * t))) with hK
-  have hKt : K ≠ ⊤ := ENNReal.ofReal_ne_top
   obtain ⟨hfm, hf2⟩ := G.Fd_L2 f hf
   obtain ⟨hn, hnp, hlim⟩ := G.dense f hf
   set Pf : X → ℝ := fun z => ∫ y, G.p t z y * f y ∂G.μ with hPf
@@ -186,9 +186,7 @@ theorem theoremB_F [BorelSpace X] {A Λ δ θ : ℝ} (hA : 0 < A) (hΛ : 0 ≤ �
         ENNReal.ofReal |Real.sqrt (G.Γ (hn n) y) - Real.sqrt (G.Γ f y)| ∂G.μ +
       ENNReal.ofReal |Real.sqrt (G.Γ Pf x) - Real.sqrt (G.Γ (Pn n) x)| := by
     intro n
-    obtain ⟨M, hM⟩ := (hnp n).2
-    have hB := G.toTKernel.theoremB hA hΛ hδ hθ hθ4 hθA hLY ht (G.Fd_L2 _ (hnp n).1).1
-      (G.Fd_Floc _ (hnp n).1) hM
+    have hB := hbdd (hn n) (hnp n).1 (hnp n).2
     filter_upwards [hB] with x hx
     have h1 : ENNReal.ofReal (Real.sqrt (G.Γ Pf x)) ≤ ENNReal.ofReal (Real.sqrt (G.Γ (Pn n) x)) +
         ENNReal.ofReal |Real.sqrt (G.Γ Pf x) - Real.sqrt (G.Γ (Pn n) x)| := by
@@ -260,6 +258,19 @@ theorem theoremB_F [BorelSpace X] {A Λ δ θ : ℝ} (hA : 0 < A) (hΛ : 0 ≤ �
   have h := ge_of_tendsto' hεlim hbound
   rw [ENNReal.zero_rpow_of_pos (by norm_num), zero_mul, mul_zero, add_zero] at h
   exact h
+
+/-- **Theorem B(b) for all `f ∈ 𝓕`** (Theorem `main-semigroup-gradient`, Step 3):
+`√Γ(P_tf) ≤ C e^{CΛt} P_t√Γ(f)` a.e. -/
+theorem theoremB_F [BorelSpace X] {A Λ δ θ : ℝ} (hA : 0 < A) (hΛ : 0 ≤ Λ) (hδ : 0 < δ)
+    (hθ : 0 < θ) (hθ4 : θ ≤ 1 / 4) (hθA : θ + 2 * Real.sqrt (A * θ) ≤ 1 / 2) (hLY : G.LY A Λ δ)
+    {t : ℝ} (ht : 0 < t) {f : X → ℝ} (hf : G.Fd f) :
+    ∀ᵐ x ∂G.μ, ENNReal.ofReal (Real.sqrt (G.Γ (fun z => ∫ y, G.p t z y * f y ∂G.μ) x)) ≤
+      ENNReal.ofReal (TKernel.CB A δ θ * Real.exp (TKernel.CB A δ θ * (Λ * t))) *
+        ∫⁻ y, ENNReal.ofReal (G.p t x y) * ENNReal.ofReal (Real.sqrt (G.Γ f y)) ∂G.μ := by
+  refine G.density_ext ht _ ENNReal.ofReal_ne_top ?_ hf
+  intro h hF ⟨M, hM⟩
+  exact G.toTKernel.theoremB hA hΛ hδ hθ hθ4 hθA hLY ht
+    (G.Fd_L2 h hF).1 (G.Fd_Floc h hF) hM
 
 end DKernel
 

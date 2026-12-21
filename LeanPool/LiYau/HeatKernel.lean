@@ -60,6 +60,13 @@ namespace HeatKernelSpace
 
 variable (H : HeatKernelSpace X)
 
+/-- Symmetry of the time derivative of the heat kernel at positive times. -/
+lemma p'_symm {t : ℝ} (ht : 0 < t) (x y : X) : H.p' t x y = H.p' t y x := by
+  have h1 := H.hasDerivAt t ht x y
+  have e : (fun s => H.p s x y) = fun s => H.p s y x := funext fun s => H.symm s x y
+  rw [e] at h1
+  exact h1.unique (H.hasDerivAt t ht y x)
+
 /-- `log p_t(x, y)`. -/
 noncomputable def logp (x : X) (t : ℝ) (y : X) : ℝ := Real.log (H.p t x y)
 

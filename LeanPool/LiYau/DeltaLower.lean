@@ -120,15 +120,15 @@ lemma comparison {A Λ δ T c t : ℝ} (hδ : 0 < δ)
   rw [e1, e2, ← Real.exp_add]
   exact Real.exp_le_exp.mpr h1
 
-/-- The averaged inequality: for `t ∈ (0,T)`, `⟨1_E, P_{ct} 1_E⟩ ≤ C' e^{G(t)}`. -/
-lemma inner_le {A Λ δ T c t ε : ℝ} (hδ : 0 < δ)
-    (hsmall : K.toHeatKernelSpace.LYBelow A Λ δ T) (hc0 : 0 < c) (hc1 : c < 1)
-    (ht : 0 < t) (htT : t < T) {x₀ y₀ : X} (hε : 0 < ε) (h2ε : 2 * ε < dist x₀ y₀) :
+omit [SecondCountableTopology X] [GeodesicSpace X] in
+/-- The averaged inequality from a general comparison. -/
+lemma inner_le_of {c κ K0 t ε : ℝ} (hc0 : 0 < c) (hκ : 0 ≤ κ) (ht : 0 < t)
+    (hcomp : ∀ z x y, K.p (c * t) z x ≤ K.p t z y * Real.exp (K0 + κ * dist x y ^ 2 / (4 * t)))
+    {x₀ y₀ : X} (hε : 0 < ε) (h2ε : 2 * ε < dist x₀ y₀) :
     ∫ x in ball x₀ ε, ∫ z in ball x₀ ε, K.p (c * t) z x ∂K.μ ∂K.μ ≤
       (K.μ (ball x₀ ε)).toReal * Real.sqrt ((K.μ (ball x₀ ε)).toReal * (K.μ (ball y₀ ε)).toReal)
         / (K.μ (ball y₀ ε)).toReal *
-      Real.exp (A / δ * Real.log (1 / c) + Λ * ((1 - c) * t) / δ
-        + δ * (dist x₀ y₀ + 2 * ε) ^ 2 / (4 * ((1 - c) * t))
+      Real.exp (K0 + κ * (dist x₀ y₀ + 2 * ε) ^ 2 / (4 * t)
         + -(dist x₀ y₀ - 2 * ε) ^ 2 / (4 * t)) := by
   set D := dist x₀ y₀
   set E := ball x₀ ε
@@ -140,12 +140,10 @@ lemma inner_le {A Λ δ T c t ε : ℝ} (hδ : 0 < δ)
   have := K.isOpenPosMeasure
   have hE0 : 0 < (K.μ E).toReal := ENNReal.toReal_pos (measure_ball_pos K.μ x₀ hε).ne' hEf.ne
   have hF0 : 0 < (K.μ F).toReal := ENNReal.toReal_pos (measure_ball_pos K.μ y₀ hε).ne' hFf.ne
-  set Gap := A / δ * Real.log (1 / c) + Λ * ((1 - c) * t) / δ
-    + δ * (D + 2 * ε) ^ 2 / (4 * ((1 - c) * t))
+  set Gap := K0 + κ * (D + 2 * ε) ^ 2 / (4 * t)
   set M := Real.exp Gap
   have hM : 0 < M := Real.exp_pos _
   have hct : 0 < c * t := mul_pos hc0 ht
-  -- distances
   have hdEF : ∀ x ∈ E, ∀ y ∈ F, dist x y ≤ D + 2 * ε := by
     intro x hx y hy
     have := dist_triangle4 x x₀ y₀ y
@@ -158,26 +156,27 @@ lemma inner_le {A Λ δ T c t ε : ℝ} (hδ : 0 < δ)
     rw [mem_ball] at hz hw
     rw [dist_comm] at hz
     linarith
-  -- `g y = ∫_E p_t(z,y) dz`
   have hint : ∀ y, IntegrableOn (fun z => K.p t z y) E K.μ := by
     intro y
     have : (fun z => K.p t z y) = K.p t y := funext fun z => K.symm t z y
     rw [this]; exact (K.integrable t ht y).integrableOn
-  -- inner step
   have hin : ∀ y ∈ F, ∀ x ∈ E,
       ∫ z in E, K.p (c * t) z x ∂K.μ ≤ M * ∫ z in E, K.p t z y ∂K.μ := by
     intro y hy x hx
     rw [← integral_const_mul]
     refine integral_mono_of_nonneg (Eventually.of_forall fun z => (K.pos _ hct z x).le)
       ((hint y).const_mul M) (Eventually.of_forall fun z => ?_)
-    have h1 := K.comparison hδ hsmall hc0 hc1 ht htT z x y
-    have h2 : harnackGap A Λ δ (c * t) t (dist x y) ≤ Gap :=
-      gap_le hδ hc0 hc1 ht dist_nonneg (hdEF x hx y hy)
-    have h3 : Real.exp (harnackGap A Λ δ (c * t) t (dist x y)) ≤ M := Real.exp_le_exp.mpr h2
+    have h1 := hcomp z x y
+    have hd2 : dist x y ^ 2 ≤ (D + 2 * ε) ^ 2 :=
+      pow_le_pow_left₀ dist_nonneg (hdEF x hx y hy) 2
+    have h2 : K0 + κ * dist x y ^ 2 / (4 * t) ≤ Gap := by
+      have : κ * dist x y ^ 2 / (4 * t) ≤ κ * (D + 2 * ε) ^ 2 / (4 * t) :=
+        div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hd2 hκ) (by positivity)
+      simp only [Gap]; linarith
+    have h3 : Real.exp (K0 + κ * dist x y ^ 2 / (4 * t)) ≤ M := Real.exp_le_exp.mpr h2
     have h4 := mul_le_mul_of_nonneg_left h3 (K.pos t ht z y).le
     change K.p (c * t) z x ≤ M * K.p t z y
     linarith
-  -- outer step
   set I1 := ∫ x in E, ∫ z in E, K.p (c * t) z x ∂K.μ ∂K.μ
   have hout : ∀ y ∈ F, I1 ≤ (K.μ E).toReal * (M * ∫ z in E, K.p t z y ∂K.μ) := by
     intro y hy
@@ -189,7 +188,6 @@ lemma inner_le {A Λ δ T c t ε : ℝ} (hδ : 0 < δ)
             hc ((ae_restrict_iff' hEm).mpr (Eventually.of_forall fun x hx => hin y hy x hx))
       _ = (K.μ E).toReal * (M * ∫ z in E, K.p t z y ∂K.μ) := by
           rw [setIntegral_const, smul_eq_mul, measureReal_def]
-  -- Davies–Gaffney
   have hpos : 0 < (K.μ E).toReal * M := mul_pos hE0 hM
   have hDG := K.davies_gaffney_avg E F hEm hFm hEf hFf t ht (D - 2 * ε) (by linarith) hsep
     (I1 / ((K.μ E).toReal * M)) (fun w hw => by
@@ -197,8 +195,8 @@ lemma inner_le {A Λ δ T c t ε : ℝ} (hδ : 0 < δ)
       have := hout w hw
       linarith)
   set S := Real.sqrt ((K.μ E).toReal * (K.μ F).toReal)
-  have hMe : M * Real.exp (-(D - 2 * ε) ^ 2 / (4 * t)) = Real.exp (Gap + -(D - 2 * ε) ^ 2 / (4
-    * t)) := by
+  have hMe : M * Real.exp (-(D - 2 * ε) ^ 2 / (4 * t)) =
+      Real.exp (Gap + -(D - 2 * ε) ^ 2 / (4 * t)) := by
     rw [Real.exp_add]
   rw [← hMe]
   calc I1 = I1 / ((K.μ E).toReal * M) * (K.μ F).toReal * ((K.μ E).toReal * M / (K.μ F).toReal) := by
@@ -207,6 +205,27 @@ lemma inner_le {A Λ δ T c t ε : ℝ} (hδ : 0 < δ)
         mul_le_mul_of_nonneg_right hDG (by positivity)
     _ = (K.μ E).toReal * S / (K.μ F).toReal * (M * Real.exp (-(D - 2 * ε) ^ 2 / (4 * t))) := by
         ring
+
+/-- The averaged inequality: for `t ∈ (0,T)`, `⟨1_E, P_{ct} 1_E⟩ ≤ C' e^{G(t)}`. -/
+lemma inner_le {A Λ δ T c t ε : ℝ} (hδ : 0 < δ)
+    (hsmall : K.toHeatKernelSpace.LYBelow A Λ δ T) (hc0 : 0 < c) (hc1 : c < 1)
+    (ht : 0 < t) (htT : t < T) {x₀ y₀ : X} (hε : 0 < ε) (h2ε : 2 * ε < dist x₀ y₀) :
+    ∫ x in ball x₀ ε, ∫ z in ball x₀ ε, K.p (c * t) z x ∂K.μ ∂K.μ ≤
+      (K.μ (ball x₀ ε)).toReal * Real.sqrt ((K.μ (ball x₀ ε)).toReal * (K.μ (ball y₀ ε)).toReal)
+        / (K.μ (ball y₀ ε)).toReal *
+      Real.exp (A / δ * Real.log (1 / c) + Λ * ((1 - c) * t) / δ
+        + δ * (dist x₀ y₀ + 2 * ε) ^ 2 / (4 * ((1 - c) * t))
+        + -(dist x₀ y₀ - 2 * ε) ^ 2 / (4 * t)) := by
+  have hsub : 0 < 1 - c := sub_pos.mpr hc1
+  have htime : t - c * t = (1 - c) * t := by ring
+  have hratio : t / (c * t) = 1 / c := by field_simp [hc0.ne', ht.ne']
+  have hspatial (d : ℝ) : δ / (1 - c) * d ^ 2 / (4 * t) =
+      δ * d ^ 2 / (4 * ((1 - c) * t)) := by
+    field_simp [hsub.ne', ht.ne']
+  have hcompare z x y := K.comparison hδ hsmall hc0 hc1 ht htT z x y
+  simp only [harnackGap, htime, hratio, ← hspatial] at hcompare
+  simpa only [hspatial] using
+    K.inner_le_of hc0 (div_nonneg hδ.le hsub.le) ht hcompare hε h2ε
 
 /-- Paper, Lemma `LY-delta-lower-bound` (for `δ > 0`): if `X` has two distinct points and the
 kernel inequality holds with constants `A, Λ, δ` for `0 < t < T`, then `δ ≥ 1`. -/

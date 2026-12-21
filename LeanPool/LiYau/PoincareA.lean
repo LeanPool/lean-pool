@@ -144,81 +144,7 @@ theorem lebesgue_chain {A Λ δ θ : ℝ} (hA : 0 < A) (hΛ : 0 ≤ Λ) (hδ : 0
     setIntegral_congr_fun measurableSet_closedBall
       (fun y hy => Set.indicator_of_mem (hsub j hy) f)]
 
-/-- **Theorem A(d)**: the scale-invariant local Poincaré inequality. Let `θ > 0` with
-`θ + 2√(Aθ) ≤ 1/2`, `B = B(o,r)` with `Λ r² ≤ 1`, and `f ∈ 𝓕_loc(B)`. Then for `p ≥ 1`
-`∫_B |f - f_B|^p dμ ≤ (8 C_P r)^p M D ∫_B Γ(f)^{p/2} dμ`, with `C_P = 4(1+2√A)/m₀`,
-`M = vg(12λ, 3)`, `D = vg(2, 4)`, constants depending only on `A, δ, θ`. -/
-theorem poincare_A {A Λ δ θ : ℝ} (hA : 0 < A) (hΛ : 0 ≤ Λ) (hδ : 0 < δ) (hθ : 0 < θ)
-    (hθA : θ + 2 * Real.sqrt (A * θ) ≤ 1 / 2) (hLY : G.LY A Λ δ) {o : X} {r : ℝ}
-    (hr : 0 < r) (hΛr : Λ * r ^ 2 ≤ 1) {f : X → ℝ} (hfm : Measurable f)
-    (hf : G.Floc (ball o r) f) (hfB : IntegrableOn f (ball o r) G.μ) {p : ℝ} (hp : 1 ≤ p) :
-    ∫⁻ x in ball o r, ENNReal.ofReal |f x - ⨍ y in ball o r, f y ∂G.μ| ^ p ∂G.μ ≤
-      ENNReal.ofReal (8 * (4 * (1 + 2 * Real.sqrt A) / m0 A δ) * r) ^ p *
-        (ENNReal.ofReal (vg A δ θ (12 * lam A δ) 3) * ENNReal.ofReal (vg A δ θ 2 4)) *
-        ∫⁻ z in ball o r, ENNReal.ofReal (Real.sqrt (G.Γ f z)) ^ p ∂G.μ := by
-  have := G.isOpenPosMeasure
-  have : IsLocallyFiniteMeasure G.μ :=
-    ⟨fun z => ⟨ball z 1, ball_mem_nhds z one_pos, G.measure_ball_lt_top z 1⟩⟩
-  have hm0 := m0_pos A δ
-  have hlam : 1 ≤ lam A δ := by
-    unfold lam
-    have : 0 ≤ 4 * (1 + 2 * Real.sqrt A) / m0 A δ := div_nonneg (by positivity) hm0.le
-    linarith
-  have hlam0 : 0 < lam A δ := by linarith
-  set ε := 1 / (4 * lam A δ) with hεdef
-  have hε : 0 < ε := by rw [hεdef]; exact div_pos one_pos (by linarith)
-  have hel : 4 * lam A δ * ε ≤ 1 := by
-    rw [hεdef, mul_one_div, div_self (by linarith)]
-  have hε1 : ε ≤ 1 := by
-    rw [hεdef, div_le_one (by linarith)]; linarith
-  have hsΛ : Real.sqrt Λ * r ≤ 1 := by
-    have hs2 : (Real.sqrt Λ * r) ^ 2 ≤ 1 := by rw [mul_pow, Real.sq_sqrt hΛ]; exact hΛr
-    nlinarith [Real.sqrt_nonneg Λ, mul_nonneg (Real.sqrt_nonneg Λ) hr.le]
-  have hsq0 := Real.sqrt_nonneg Λ
-  have hg : Measurable fun z => ENNReal.ofReal (Real.sqrt (G.Γ f z)) :=
-    ENNReal.measurable_ofReal.comp (G.Γ_measurable f).sqrt
-  refine remove_dilation (μ := G.μ) (fun y x t ht => geo_step y x t ht) hr hε hlam hel
-    (div_nonneg (by positivity) hm0.le) (fun z ρ hρ => (measure_ball_pos G.μ z hρ).ne')
-    (fun z ρ => (G.measure_ball_lt_top z ρ).ne) ?_ ?_ hfB hg hp ?_
-    (G.lebesgue_chain hA hΛ hδ hθ hθA hLY hfB ε)
-  · -- hV
-    intro z ρ hρ hρr
-    refine G.vol_le hA hΛ hδ hθ hθA hLY z (mul_pos hε hρ) (by nlinarith) ?_ ?_
-    · have : 3 * ρ / (ε * ρ) = 12 * lam A δ := by
-        rw [hεdef]; field_simp; ring
-      rw [this]
-    · have : Real.sqrt Λ * ρ ≤ Real.sqrt Λ * r := mul_le_mul_of_nonneg_left hρr hsq0
-      nlinarith
-  · -- hD
-    intro x z ρ hρ hρ2 hxz
-    have hsub : ball z ρ ⊆ ball x (2 * ρ) := by
-      intro y hy; rw [mem_ball] at hy ⊢
-      calc dist y x ≤ dist y z + dist z x := dist_triangle _ _ _
-        _ < 2 * ρ := by rw [dist_comm z x]; linarith
-    refine (measure_mono hsub).trans (G.vol_le hA hΛ hδ hθ hθA hLY x hρ (by linarith) ?_ ?_)
-    · rw [mul_div_assoc, div_self hρ.ne', mul_one]
-    · have : Real.sqrt Λ * ρ ≤ Real.sqrt Λ * (2 * r) := mul_le_mul_of_nonneg_left hρ2 hsq0
-      nlinarith
-  · -- hPI
-    intro c s hs0 hs hsub
-    have hsr : s ≤ r := by
-      have : 2 * ε * r ≤ r := by
-        have : 2 * ε ≤ 1 := by
-          rw [hεdef, mul_one_div, div_le_one (by linarith)]; linarith
-        nlinarith
-      linarith
-    have hΛs : Λ * s ^ 2 ≤ 1 :=
-      le_trans (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hs0.le hsr 2) hΛ) hΛr
-    have hcs : ball c s ⊆ ball o r := fun y hy =>
-      hsub (mem_closedBall.mpr ((mem_ball.mp hy).le.trans
-        (le_mul_of_one_le_left hs0.le hlam)))
-    exact G.local_PI hA hΛ hδ hLY hs0 hΛs hfm isOpen_ball hf hsub (hfB.mono_set hcs) hp
-
-/-- **Theorem A(d)** for balls with `Λ r² ≤ K²` and `K ≥ 1`. The constants depend on `√Λ r`.
-Let `θ > 0` with
-`θ + 2√(Aθ) ≤ 1/2`, `B = B(o,r)` with `Λ r² ≤ 1`, and `f ∈ 𝓕_loc(B)`. Then for `p ≥ 1`
-`∫_B |f - f_B|^p dμ ≤ (8 C_P r)^p M D ∫_B Γ(f)^{p/2} dμ`, with `C_P = 4(1+2√A)/m₀`,
-`M = vg(12λ, 3)`, `D = vg(2, 4)`, constants depending only on `A, δ, θ`. -/
+/-- **Theorem A(d)** on balls with `Λ r² ≤ K²` for `K ≥ 1`. -/
 theorem poincare_A_K {A Λ δ θ : ℝ} (hA : 0 < A) (hΛ : 0 ≤ Λ) (hδ : 0 < δ) (hθ : 0 < θ)
     (hθA : θ + 2 * Real.sqrt (A * θ) ≤ 1 / 2) (hLY : G.LY A Λ δ) {o : X} {r : ℝ}
     {K : ℝ} (hK : 1 ≤ K) (hr : 0 < r) (hΛr : Λ * r ^ 2 ≤ K ^ 2) {f : X → ℝ} (hfm : Measurable f)
@@ -299,6 +225,22 @@ theorem poincare_A_K {A Λ δ θ : ℝ} (hA : 0 < A) (hΛ : 0 ≤ Λ) (hδ : 0 <
       hsub (mem_closedBall.mpr ((mem_ball.mp hy).le.trans
         (le_mul_of_one_le_left hs0.le hlam)))
     exact G.local_PI hA hΛ hδ hLY hs0 hΛs hfm isOpen_ball hf hsub (hfB.mono_set hcs) hp
+
+/-- **Theorem A(d)**: the scale-invariant local Poincaré inequality. Let `θ > 0` with
+`θ + 2√(Aθ) ≤ 1/2`, `B = B(o,r)` with `Λ r² ≤ 1`, and `f ∈ 𝓕_loc(B)`. Then for `p ≥ 1`
+`∫_B |f - f_B|^p dμ ≤ (8 C_P r)^p M D ∫_B Γ(f)^{p/2} dμ`, with `C_P = 4(1+2√A)/m₀`,
+`M = vg(12λ, 3)`, `D = vg(2, 4)`, constants depending only on `A, δ, θ`. -/
+theorem poincare_A {A Λ δ θ : ℝ} (hA : 0 < A) (hΛ : 0 ≤ Λ) (hδ : 0 < δ) (hθ : 0 < θ)
+    (hθA : θ + 2 * Real.sqrt (A * θ) ≤ 1 / 2) (hLY : G.LY A Λ δ) {o : X} {r : ℝ}
+    (hr : 0 < r) (hΛr : Λ * r ^ 2 ≤ 1) {f : X → ℝ} (hfm : Measurable f)
+    (hf : G.Floc (ball o r) f) (hfB : IntegrableOn f (ball o r) G.μ) {p : ℝ} (hp : 1 ≤ p) :
+    ∫⁻ x in ball o r, ENNReal.ofReal |f x - ⨍ y in ball o r, f y ∂G.μ| ^ p ∂G.μ ≤
+      ENNReal.ofReal (8 * (4 * (1 + 2 * Real.sqrt A) / m0 A δ) * r) ^ p *
+        (ENNReal.ofReal (vg A δ θ (12 * lam A δ) 3) * ENNReal.ofReal (vg A δ θ 2 4)) *
+        ∫⁻ z in ball o r, ENNReal.ofReal (Real.sqrt (G.Γ f z)) ^ p ∂G.μ := by
+  have hbound : Λ * r ^ 2 ≤ (1 : ℝ) ^ 2 := by simpa only [one_pow] using hΛr
+  simpa only [mul_one] using
+    G.poincare_A_K hA hΛ hδ hθ hθA hLY le_rfl hr hbound hfm hf hfB hp
 
 
 end PoincareKernel
