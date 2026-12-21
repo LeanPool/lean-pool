@@ -25,14 +25,16 @@ exponential factor then contributes the negative of the original series.
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology Nat
+open scoped BigOperators ENNReal NNReal Topology Nat
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private noncomputable def attemptTermDerivative (c : ℕ → ℝ) (s : ℝ) : ℕ → ℝ
   | 0 => 0
   | k + 1 => attemptSeriesWeight s k * c (k + 1)
 
+open Classical in
 private theorem hasDerivAt_attemptTerm (c : ℕ → ℝ) (s : ℝ) (k : ℕ) :
     HasDerivAt (fun t => attemptSeriesWeight t k * c k) (attemptTermDerivative c s k) s := by
   cases k with
@@ -49,6 +51,7 @@ private theorem hasDerivAt_attemptTerm (c : ℕ → ℝ) (s : ℝ) (k : ℕ) :
       have hk : ((k + 1 : ℕ) : ℝ) ≠ 0 := by positivity
       field_simp
 
+open Classical in
 private theorem hasDerivAt_attemptFactorialSeries (c : ℕ → ℝ) (hc : ∀ k, ‖c k‖ ≤ 1) (s : ℝ) :
     HasDerivAt (fun t => ∑' k, attemptSeriesWeight t k * c k)
       (∑' k, attemptSeriesWeight s k * c (k + 1)) s := by
@@ -78,6 +81,7 @@ private theorem hasDerivAt_attemptFactorialSeries (c : ℕ → ℝ) (hc : ∀ k,
   rw [hsum.tsum_eq_zero_add] at h
   simpa only [attemptTermDerivative, zero_add] using h
 
+open Classical in
 /-- The locally dominated series is differentiable at every real argument. -/
 theorem hasDerivAt_attemptMassSeries (c : ℕ → ℝ) (hc : ∀ k, ‖c k‖ ≤ 1) (s : ℝ) :
     HasDerivAt (attemptMassSeries c)
@@ -89,6 +93,7 @@ theorem hasDerivAt_attemptMassSeries (c : ℕ → ℝ) (hc : ∀ k, ‖c k‖ �
   · unfold attemptMassSeries
     ring
 
+open Classical in
 theorem continuous_law_real_apply {N : ℕ} (y : Config N) (A : Set (Config N)) :
     Continuous (fun t : ℝ≥0 => (law t y).real A) := by
   by_cases hN : 0 < N
@@ -101,6 +106,7 @@ theorem continuous_law_real_apply {N : ℕ} (y : Config N) (A : Set (Config N)) 
   · simp_rw [law_of_not_pos hN]
     exact continuous_const
 
+open Classical in
 /-- At positive time the nonnegative-time law agrees locally with its real
 extension. This yields the derivative in terms of consecutive attempt counts. -/
 theorem hasDerivAt_law_attemptMassSeries {N : ℕ} [Nonempty (Fin N)] (hN : 0 < N)

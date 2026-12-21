@@ -21,10 +21,11 @@ a zero diagonal factor. The product also covers the empty configuration. -/
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 theorem schutzDet_zero {N : ℕ} (y x : Config N) :
     schutzDet 0 y x.val = (if x = y then 1 else 0) := by
   by_cases hxy : ∀ i, y.val i ≤ x.val i

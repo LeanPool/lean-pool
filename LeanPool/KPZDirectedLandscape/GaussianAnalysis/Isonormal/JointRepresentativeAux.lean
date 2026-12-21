@@ -105,7 +105,7 @@ theorem IsIsonormalProcess.ae_exists_tendsto_orthogonal_sum
     change P[X n | ℱ n] =ᵐ[P] fun _ => (0 : ℝ)
     simpa only [X, (hW.2.2.1 (v n)).2] using hce
   -- Apply the almost-sure convergence theorem to the bounded martingale.
-  exact hm.submartingale.exists_ae_tendsto_of_bdd hbdd
+  exact hm.submartingale.exists_ae_tendsto_of_bdd ((iSup_le hbdd).trans_lt ENNReal.coe_lt_top)
 
 /-- Countably many strongly measurable sections have a jointly strongly
 measurable evaluation map, used in the approximation argument of BI-5.2. -/
@@ -166,7 +166,7 @@ theorem exists_joint_l2_representative
   have hgeom : ∑' n, ENNReal.ofReal (δ n) ≠ ∞ := by
     exact (summable_geometric_of_abs_lt_one (by norm_num : |(1 / 2 : ℝ)| < 1)).tsum_ofReal_ne_top
   have hsum : ∑' n, eLpNorm (fun ω => U n (a, ω) - (f a : Ω → F) ω) 2 P ≠ ∞ :=
-    ne_top_of_le_ne_top hgeom (ENNReal.tsum_le_tsum hbound)
+    ne_top_of_le_ne_top hgeom (tsum_le_tsum hbound)
   filter_upwards [summable_norm_of_tsum_eLpNorm_ne_top (by norm_num : (1 : ℝ≥0∞) ≤ 2) hsum]
     with ω hω
   have ht : Tendsto (fun n => U n (a, ω)) atTop (𝓝 ((f a : Ω → F) ω)) := by
@@ -184,9 +184,9 @@ theorem eLpNorm_joint_l2_representative
     (r : A × Ω → F) (hr : StronglyMeasurable r)
     (hsection : ∀ᵐ a ∂μ, (fun ω => r (a, ω)) =ᵐ[P] (f a : Ω → F)) :
     eLpNorm r 2 (μ.prod P) = eLpNorm f 2 μ := by
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num : (2 : ℝ≥0∞) ≠ 0)
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num : (2 : ℝ≥0∞) ≠ 0)
       (by norm_num) hr.aestronglyMeasurable,
-    eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num : (2 : ℝ≥0∞) ≠ 0)
+    eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num : (2 : ℝ≥0∞) ≠ 0)
       (by norm_num) hf]
   congr 1
   rw [lintegral_prod _ (hr.enorm.pow_const _).aemeasurable]
@@ -198,7 +198,7 @@ theorem eLpNorm_joint_l2_representative
     _ = _ := by
       have heq := eLpNorm_nnreal_pow_eq_lintegral (p := (2 : NNReal))
         (by norm_num) (Lp.aestronglyMeasurable (f a))
-      simpa only [ENNReal.toReal_ofNat, NNReal.coe_ofNat, ENNReal.coe_ofNat, Lp.enorm_def] using
+      simpa only [ENNReal.toReal_ofNat, NNReal.coe_ofNat, ENNReal.coe_ofNat, Lp.eNorm_def] using
         heq.symm
 
 /-- On a probability space, the first absolute moment of an L² random
@@ -212,10 +212,10 @@ theorem lp2_integrable_norm_bound
   apply (ENNReal.ofReal_le_ofReal_iff (norm_nonneg x)).mp
   calc
     _ = eLpNorm (x : Ω → F) 1 P := by
-      rw [ofReal_integral_norm_eq_lintegral_enorm hi,
-        eLpNorm_one_eq_lintegral_enorm hi.aestronglyMeasurable]
+      rw [ofReal_integral_norm_eq_lintegral_eNorm hi,
+        eLpNorm_one_eq_lintegral_eNorm hi.aestronglyMeasurable]
     _ ≤ eLpNorm (x : Ω → F) 2 P := eLpNorm_le_eLpNorm_of_exponent_le (by norm_num)
-    _ = ENNReal.ofReal ‖x‖ := by rw [← Lp.enorm_def, ofReal_norm]
+    _ = ENNReal.ofReal ‖x‖ := by rw [← Lp.eNorm_def, ofReal_norm]
 
 /-- Integration over a noise event is a bounded linear map
 on probability-space L², used to identify parameter integrals in BI-5.2. -/

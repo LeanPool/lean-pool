@@ -29,7 +29,8 @@ abbrev SheetBrownianEnvironment := ℤ → C(ℝ, ℝ)
 def sheetBrownianRows (n : ℕ) (B : SheetBrownianEnvironment) : RowProfiles n :=
   fun i => B (-(i.val : ℤ))
 
-/-- The exact reversed forward-path Pitman melon used in `preliminaryAirySheet_increment_eq_melon`. -/
+/-- The exact reversed forward-path Pitman melon used in `preliminaryAirySheet_increment_eq_melon`.
+-/
 noncomputable def sheetBrownianMelon (n : ℕ) (B : SheetBrownianEnvironment) :
     Fin (n + 1) → NonnegativePath :=
   pitmanCanonicalAction (fun i => forwardIncrementHalfPath 0 (sheetBrownianRows n B i.rev))
@@ -51,7 +52,8 @@ theorem continuous_sheetBrownianRows (n : ℕ) : Continuous (sheetBrownianRows n
   -- Each finite row is one fixed environment coordinate.
   exact continuous_pi fun i => continuous_apply (-(i.val : ℤ))
 
-/-- The common melon varies continuously, by `continuous_pitmanCanonicalAction` and `continuous_forwardIncrementHalfPath`. -/
+/-- The common melon varies continuously, by `continuous_pitmanCanonicalAction` and
+`continuous_forwardIncrementHalfPath`. -/
 theorem continuous_sheetBrownianMelon (n : ℕ) : Continuous (sheetBrownianMelon n) := by
   -- Take the forward half-path of each reversed selected row, then apply Pitman.
   apply continuous_pitmanCanonicalAction.comp
@@ -76,7 +78,8 @@ noncomputable def sheetBrownianJointReadout (n : ℕ) (B : SheetBrownianEnvironm
     (fun a => sheetMelonJumpReadout n (sheetBrownianMelon n B) a),
     (fun a => sheetMelonMeetingReadout n (sheetBrownianMelon n B) a))
 
-/-- The joint readout is measurable, by `measurable_sheetMelonReadouts` and the continuous field map. -/
+/-- The joint readout is measurable, by `measurable_sheetMelonReadouts` and the continuous field
+map. -/
 theorem measurable_sheetBrownianJointReadout (n : ℕ) : Measurable (sheetBrownianJointReadout n)
   := by
   -- Assemble the sheet, the rescaled rows, and the two readouts of the same melon.
@@ -84,7 +87,8 @@ theorem measurable_sheetBrownianJointReadout (n : ℕ) : Measurable (sheetBrowni
     ((measurable_sheetBrownianEnsemble n).prodMk
       ((measurable_sheetMelonReadouts n).comp (continuous_sheetBrownianMelon n).measurable))
 
-/-- The common-environment pushforward has the four exact marginals of `sheetJointLaw_projections`. -/
+/-- The common-environment pushforward has the four exact marginals of `sheetJointLaw_projections`.
+-/
 theorem sheetBrownianJointReadout_projections (n : ℕ) (P : ProbabilityMeasure
   SheetBrownianEnvironment) :
     (P.map (sheetBrownianJointReadout n)).map Prod.fst =
@@ -100,7 +104,8 @@ theorem sheetBrownianJointReadout_projections (n : ℕ) (P : ProbabilityMeasure
     ((continuous_preliminaryAirySheet.comp (continuous_sheetBrownianRows n)).measurable)
     (measurable_sheetBrownianEnsemble n) hm.fst hm.snd
 
-/-- The raw sheet increment and all melon readouts use the same transformed rows, by `preliminaryAirySheet_increment_eq_melon`. -/
+/-- The raw sheet increment and all melon readouts use the same transformed rows, by
+`preliminaryAirySheet_increment_eq_melon`. -/
 theorem sheetBrownianJointReadout_increment (n : ℕ) (B : SheetBrownianEnvironment)
     (x y z : ℝ) (hx : 0 ≤ airySheetPhysicalStart ⟨n + 1, Nat.succ_pos n⟩ x)
     (hy : airySheetPhysicalStart ⟨n + 1, Nat.succ_pos n⟩ x ≤

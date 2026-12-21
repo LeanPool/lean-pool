@@ -106,7 +106,7 @@ theorem packedHitTail_weighted_envelope {k : ℕ} (h : TASEP.PackedWedge k)
     (hitTailWeight_measurable.mul (packedHitTail_envelope_measurable a b))
     (G := fun p => ∑' N, F N p)
   · rw [lintegral_tsum (fun N => (hf N).aemeasurable), ← ENNReal.tsum_mul_left]
-    apply ENNReal.tsum_le_tsum
+    apply tsum_le_tsum
     intro N
     have hWin : (∫⁻ w, ENNReal.ofReal (Real.exp (θ * M N w)) ∂ν) ≤
         ENNReal.ofReal (2 * Real.exp θ) * ENNReal.ofReal (Real.exp (D * ((N : ℝ) + 2))) * J := by

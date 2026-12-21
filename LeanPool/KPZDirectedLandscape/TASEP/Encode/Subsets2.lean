@@ -17,12 +17,14 @@ import Mathlib.Probability.ConditionalProbability
 @[expose] public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 abbrev RectangleArrayIndex (N : ℕ) := Fin N ⊕ ((n : Fin N) × Fin (n.val + 1))
 
+open Classical in
 /-- The selected rectangle point associated with an array entry. -/
 noncomputable def rectangleArrayPoint {N : ℕ} {L U : ℤ} (A : RectangleSortedArray N L U)
     (n : Fin N) (i : Fin (n.val + 1)) : ↥(rectangleSortedArrayEquiv N L U A).val :=
@@ -30,6 +32,7 @@ noncomputable def rectangleArrayPoint {N : ℕ} {L U : ℤ} (A : RectangleSorted
     (n, ⟨A.val n i, Finset.mem_Icc.mpr (mem_rectangleArrays.mp A.property.1 n i)⟩)
   ⟨p, (mem_rectangleSortedArrayEquiv A p).mpr ⟨i, rfl⟩⟩
 
+open Classical in
 /-- Identify the coordinates of a sorted array with the index type of its forced minor. -/
 noncomputable def rectangleArrayIndexEquiv {N : ℕ} {L U : ℤ} (A : RectangleSortedArray N L U) :
     RectangleArrayIndex N ≃ RectangleMinorIndex (rectangleSortedArrayEquiv N L U A).val :=
@@ -45,6 +48,7 @@ noncomputable def rectangleArrayIndexEquiv {N : ℕ} {L U : ℤ} (A : RectangleS
         obtain ⟨i, hi⟩ := (mem_rectangleSortedArrayEquiv A p.val).mp p.property
         exact ⟨⟨p.val.1, i⟩, Subtype.ext (Prod.ext rfl (Subtype.ext hi))⟩))
 
+open Classical in
 /-- The restriction to sorted array coordinates of the finite ensemble matrix. -/
 def rectangleArrayMatrix {N : ℕ} (g : ℤ → Fin N → ℝ) (A : ParticleArray N) :
     Matrix (RectangleArrayIndex N) (RectangleArrayIndex N) ℝ
@@ -53,6 +57,7 @@ def rectangleArrayMatrix {N : ℕ} (g : ℤ → Fin N → ℝ) (A : ParticleArra
   | .inr ⟨n, i⟩, .inl j => if n.val + 1 = N then g (A n i) j else 0
   | .inr ⟨n, i⟩, .inr ⟨m, j⟩ => -(if n.val + 1 = m.val ∧ A m j < A n i then 1 else 0)
 
+open Classical in
 theorem rectangle_array_matrix_det {N : ℕ} {L U : ℤ} (g : ℤ → Fin N → ℝ)
     (A : RectangleSortedArray N L U) :
     (rectangleArrayMatrix g A.val).det =

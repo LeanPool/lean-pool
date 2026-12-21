@@ -315,7 +315,8 @@ theorem contDiff_two_integral_of_dominated {Ω E F : Type*} [MeasurableSpace Ω]
     exact fun x => (hd' x).differentiableAt
   · simpa only [funext heq'] using hcc
 
-/-- The actual finite time integral is the ordinary real interval integral, with both integrability assertions; [BI-4.5]. -/
+/-- The actual finite time integral is the ordinary real interval integral, with both integrability
+assertions; [BI-4.5]. -/
 theorem time_integral_real_formula {E Z : Type*}
     [NormedAddCommGroup E] [NormedAddCommGroup Z] [NormedSpace ℝ Z] [CompleteSpace Z]
     (φ : E → Z) (hφ : Continuous φ) (X : C(ℝ≥0, E)) (q : ℝ≥0) :
@@ -346,7 +347,8 @@ theorem time_integral_real_formula {E Z : Type*}
     _ = ∫ r in 0..(q : ℝ), f r := by
       convert! (intervalIntegral.integral_of_le (f := f) (μ := volume) q.2).symm using 1
 
-/-- A continuous family of continuous paths has continuous running integrals as the upper time varies; [BI-4.5]. -/
+/-- A continuous family of continuous paths has continuous running integrals as the upper time
+varies; [BI-4.5]. -/
 theorem continuous_time_integral {A E Z : Type*} [TopologicalSpace A]
     [FirstCountableTopology A] [NormedAddCommGroup E]
     [NormedAddCommGroup Z] [NormedSpace ℝ Z] [CompleteSpace Z]

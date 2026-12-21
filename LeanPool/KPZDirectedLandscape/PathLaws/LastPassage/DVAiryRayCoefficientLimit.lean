@@ -474,6 +474,7 @@ theorem tendsto_brownian_edge_ray_factorial_moments_determinants (s a : ℝ) :
   · rw [h₂.2]
     exact H.2.2
 
+open Classical in
 private theorem ray_tuple_pullback (m : ℕ) (F : (Fin m → Fin 1 × ℝ) → ℝ)
     (hF : Integrable F (Measure.pi fun _ => Measure.count.prod volume)) :
     Integrable (fun z : Fin m → ℝ => F (fun i => (0, z i)))

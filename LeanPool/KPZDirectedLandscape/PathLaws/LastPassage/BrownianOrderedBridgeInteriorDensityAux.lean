@@ -342,7 +342,8 @@ theorem productSuffixKernel_ordered {n : ℕ} {T s : ℝ≥0} (hs : s < T)
   rw [he]
   exact brownian_chamber_bridge_ratio q hq z y hp hy
 
-/-- Coordinate rectangle tests multiply scalar densities, by `PathLaws.ProductKernel.lintegral_product_coordinates`. -/
+/-- Coordinate rectangle tests multiply scalar densities, by
+`PathLaws.ProductKernel.lintegral_product_coordinates`. -/
 theorem pi_withDensity_coordinates {n : ℕ} {A : Type*} [MeasurableSpace A]
     (μ : Fin n → Measure A) [∀ i, IsProbabilityMeasure (μ i)]
     (f : Fin n → A → ℝ) (hf : ∀ i, Measurable (f i)) :

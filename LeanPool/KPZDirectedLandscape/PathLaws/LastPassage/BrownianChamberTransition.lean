@@ -437,7 +437,7 @@ theorem brownian_chamber_killed_transition {n : ℕ}
       ⟨fun y => y i, continuous_apply i⟩
     apply (f.integrable N).congr
     exact Filter.Eventually.of_forall fun y => by
-      simp only [f, BoundedContinuousFunction.coe_prod, Finset.prod_apply,
+      simp only [f, FunLike.coe_prod, Finset.prod_apply,
         BoundedContinuousFunction.compContinuous_apply, hψ]
       rfl
   have hdet := integral_test_mul_det (fun i => gaussianPDFReal (x i) T) φ

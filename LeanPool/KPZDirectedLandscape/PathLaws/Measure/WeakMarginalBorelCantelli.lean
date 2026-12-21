@@ -49,7 +49,7 @@ theorem ae_tendsto_zero_of_weak_marginals_summable_limsup
   have hfinite (ε : ℝ) (hε : 0 < ε) :
       (∑' k : ℕ, (P : Measure Ω) (X k ⁻¹' {z : ℝ | ε < |z|})) ≠ ∞ := by
     refine ne_top_of_le_ne_top (hsum ε hε) ?_
-    exact ENNReal.tsum_le_tsum (fun k => hbound ε k)
+    exact tsum_le_tsum (fun k => hbound ε k)
   -- Apply the first Borel–Cantelli lemma at a countable sequence of thresholds.
   have hfinite_inv (j : ℕ) :
       (∑' k : ℕ, (P : Measure Ω)

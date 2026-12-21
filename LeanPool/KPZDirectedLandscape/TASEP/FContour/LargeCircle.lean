@@ -17,10 +17,11 @@ import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 theorem hasSum_schutz_circle_integral {ι : Type*} [Countable ι] {r : ℝ} (hr : 0 < r)
     (a : ι → ℂ) (e : ι → ℤ) (f : ℂ → ℂ)
     (hbound : Summable fun i => ‖a i‖ * r ^ e i)
@@ -49,6 +50,7 @@ theorem hasSum_schutz_circle_integral {ι : Type*} [Countable ι] {r : ℝ} (hr 
   · exact Eventually.of_forall fun θ => (hs _ (by rw [norm_circleMap_zero, abs_of_pos
     hr])).const_smul _
 
+open Classical in
 theorem schutz_circle_integral_monomial {r : ℝ} (hr : 0 < r) (a : ℂ) (e : ℤ) :
     (∮ z in C(0, r), a * z ^ e) / (2 * Real.pi * Complex.I) =
       if e = -1 then a else 0 := by

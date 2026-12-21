@@ -172,9 +172,9 @@ private theorem pointwise_birkhoff_measurable [IsProbabilityMeasure μ]
   -- Both exceptional sequences have summable probabilities, so Borel–Cantelli applies.
   have hsum : Summable a := summable_geometric_of_norm_lt_one (by norm_num)
   have hEae := ae_eventually_notMem (μ := μ)
-    (ne_top_of_le_ne_top (hsum.mul_left 2).tsum_ofReal_ne_top (ENNReal.tsum_le_tsum hE))
+    (ne_top_of_le_ne_top (hsum.mul_left 2).tsum_ofReal_ne_top (tsum_le_tsum hE))
   have hDae := ae_eventually_notMem (μ := μ)
-    (ne_top_of_le_ne_top hsum.tsum_ofReal_ne_top (ENNReal.tsum_le_tsum hD))
+    (ne_top_of_le_ne_top hsum.tsum_ofReal_ne_top (tsum_le_tsum hD))
   have hallae : ∀ᵐ ω ∂μ, ∀ j, Tendsto (fun n => orbitAverage T (g j) n ω)
       atTop (𝓝 (p j ω)) := ae_all_iff.mpr hlim
   filter_upwards [hEae, hDae, hallae] with ω hEω hDω hlimω

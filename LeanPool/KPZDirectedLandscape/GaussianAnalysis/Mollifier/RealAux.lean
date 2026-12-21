@@ -477,7 +477,7 @@ theorem oriented_interval_inner (j : ℝ → ℝ → ℝ)
     exact mul_comm _ _
   have hi (a b : ℝ) : Integrable ((Ioc a b).indicator (fun _ => (1 : ℝ))) :=
     memLp_one_iff_integrable.mp
-      (memLp_indicator_const 1 measurableSet_Ioc 1 (Or.inr measure_Ioc_lt_top.ne))
+      (memLp_indicator_const 1 measurableSet_Ioc.nullMeasurableSet 1 (Or.inr measure_Ioc_lt_top.ne))
   rw [hrep]
   simp_rw [hj, signed_indicator_mul]
   rw [integral_add (hi 0 (min y z)) (hi (max y z) 0),

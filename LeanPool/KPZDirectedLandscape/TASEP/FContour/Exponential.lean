@@ -18,10 +18,11 @@ import Mathlib.Analysis.SpecialFunctions.Exponential
 public section
 
 open Set Filter
-open scoped BigOperators Classical Topology
+open scoped BigOperators Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 theorem hasSum_schutz_exponential (t : ℝ) (z : ℂ) :
     HasSum (fun m : ℕ => (poissonCoeff t m : ℂ) * z ^ (m : ℤ))
       (Complex.exp ((t : ℂ) * (z - 1))) := by
@@ -35,6 +36,7 @@ theorem hasSum_schutz_exponential (t : ℝ) (z : ℂ) :
     Complex.ofReal_neg, zpow_natCast, mul_pow]
   ring
 
+open Classical in
 theorem summable_schutz_exponential_radius {t r : ℝ} (ht : 0 ≤ t) :
     Summable (fun m : ℕ => ‖(poissonCoeff t m : ℂ)‖ * r ^ (m : ℤ)) := by
   have hs := ((NormedSpace.expSeries_div_hasSum_exp (t * r)).mul_left (Real.exp (-t))).summable

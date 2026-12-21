@@ -16,10 +16,11 @@ Leibniz formula. Each permutation term is a product over independent rows. -/
 
 public section
 
-open scoped BigOperators Classical
+open scoped BigOperators
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 theorem rowTail_det_hasSum {n : ℕ} {ι : Fin n → Type}
     (f : ∀ i, ι i → Fin n → ℝ) (M : Matrix (Fin n) (Fin n) ℝ)
     (hf : ∀ i j, HasSum (fun b => f i b j) (M i j))

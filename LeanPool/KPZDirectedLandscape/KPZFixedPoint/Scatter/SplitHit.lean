@@ -15,15 +15,17 @@ public import LeanPool.KPZDirectedLandscape.KPZFixedPoint.Scatter.TransformSecti
 @[expose] public section
 
 open Filter MeasureTheory ProbabilityTheory Set
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.KPZFixedPoint
 
+open Classical in
 /-- A hit on the chosen closed half-line. -/
 def scatterSideHit (h : FiniteWedge) (left : Bool) (z : ℝ) (w : wedgeGrid h → ℝ) : Prop :=
   ∃ i : h.sites, 0 ≤ sideDistance left i ∧
     z + gridBrownian (wedgeGrid h) w (scatterSite h i) ≤ h.height i
 
+open Classical in
 /-- A specified first hit, ordered outward from zero. -/
 def scatterFirstHit (h : FiniteWedge) (left : Bool) (i : h.sites) (z : ℝ)
     (w : wedgeGrid h → ℝ) : Prop :=
@@ -32,6 +34,7 @@ def scatterFirstHit (h : FiniteWedge) (left : Bool) (i : h.sites) (z : ℝ)
     ∀ j : h.sites, 0 ≤ sideDistance left j → sideDistance left j < sideDistance left i →
       h.height j < z + gridBrownian (wedgeGrid h) w (scatterSite h j)
 
+open Classical in
 theorem scatterHit_iff_sideHit (h : FiniteWedge) (z : ℝ) (w : wedgeGrid h → ℝ) :
     scatterHit h z w ↔ scatterSideHit h true z w ∨ scatterSideHit h false z w := by
   constructor
@@ -41,6 +44,7 @@ theorem scatterHit_iff_sideHit (h : FiniteWedge) (z : ℝ) (w : wedgeGrid h → 
     · exact Or.inl ⟨i, neg_nonneg.mpr hs.le, hi⟩
   · rintro (⟨i, _, hi⟩ | ⟨i, _, hi⟩) <;> exact ⟨i, hi⟩
 
+open Classical in
 theorem scatterSideHit_iff_firstHit (h : FiniteWedge) (left : Bool) (z : ℝ)
     (w : wedgeGrid h → ℝ) :
     scatterSideHit h left z w ↔ ∃ i : h.sites, scatterFirstHit h left i z w := by
@@ -57,6 +61,7 @@ theorem scatterSideHit_iff_firstHit (h : FiniteWedge) (left : Bool) (z : ℝ)
   · rintro ⟨i, hi, hbar, _⟩
     exact ⟨i, hi, hbar⟩
 
+open Classical in
 theorem scatterFirstHit_unique {h : FiniteWedge} {left : Bool} {i j : h.sites} {z : ℝ}
     {w : wedgeGrid h → ℝ} (hi : scatterFirstHit h left i z w)
     (hj : scatterFirstHit h left j z w) : i = j := by
@@ -68,6 +73,7 @@ theorem scatterFirstHit_unique {h : FiniteWedge} {left : Bool} {i j : h.sites} {
     · exact neg_injective hij
   · exact (not_lt_of_ge hj.2.1 (hi.2.2 j hj.1 hij)).elim
 
+open Classical in
 theorem scatterSideHit_if_eq_sum (h : FiniteWedge) (left : Bool) (z : ℝ)
     (w : wedgeGrid h → ℝ) (b : ℂ) :
     (if scatterSideHit h left z w then b else 0) =
@@ -84,6 +90,7 @@ theorem scatterSideHit_if_eq_sum (h : FiniteWedge) (left : Bool) (z : ℝ)
     intro i _
     exact ite_eq_right (fun hi => hh ((scatterSideHit_iff_firstHit h left z w).2 ⟨i, hi⟩))
 
+open Classical in
 /-- The selected increments are exactly the strictly outward coordinates through the site. -/
 theorem scatterCell_condition (left : Bool) (x j : ℝ) (hx : 0 ≤ sideDistance left x) :
     (0 < x * j ∧ |j| ≤ |x|) ↔
@@ -109,6 +116,7 @@ theorem scatterCell_condition (left : Bool) (x j : ℝ) (hx : 0 ≤ sideDistance
       exact ⟨mul_pos_of_neg_of_neg (neg_pos.mp (hj.trans_le hjx)) hj',
         by simpa only [abs_of_neg hj', abs_of_nonpos hx']⟩
 
+open Classical in
 theorem scatterGridBrownian_congr_prefix {J : Finset ℝ} (left : Bool)
     (i j : J) {w w' : J → ℝ}
     (hj : 0 ≤ sideDistance left j) (hji : sideDistance left j ≤ sideDistance left i)
@@ -123,6 +131,7 @@ theorem scatterGridBrownian_congr_prefix {J : Finset ℝ} (left : Bool)
   · exact hw k hk.1 (hk.2.trans hji)
   · rfl
 
+open Classical in
 theorem scatterFirstHit_congr_prefix (h : FiniteWedge) (left : Bool)
     (i : h.sites) (z : ℝ) {w w' : wedgeGrid h → ℝ}
     (hw : ∀ k : wedgeGrid h, 0 < sideDistance left k →
@@ -138,6 +147,7 @@ theorem scatterFirstHit_congr_prefix (h : FiniteWedge) (left : Bool)
   · exact ⟨hi, (he i hi le_rfl).symm ▸ hbar, fun j hj hji =>
       (he j hj hji.le).symm ▸ hprior j hj hji⟩
 
+open Classical in
 theorem measurableSet_scatterFirstHit {Ω : Type*} [MeasurableSpace Ω] (h : FiniteWedge)
     (left : Bool) (i : h.sites) {z : Ω → ℝ} {w : Ω → wedgeGrid h → ℝ}
     (hz : Measurable z) (hw : Measurable w) :
@@ -164,6 +174,7 @@ theorem measurableSet_scatterFirstHit {Ω : Type*} [MeasurableSpace Ω] (h : Fin
     (measurable_const (a := sideDistance left i))).inter
     ((measurableSet_le (hE i) measurable_const).inter (MeasurableSet.iInter hA))
 
+open Classical in
 /-- The hit union is the sum of the two half-grid indicators minus their intersection.
 If zero is hit, the intersection term removes one copy. -/
 theorem scatterHit_inclusion_exclusion (h : FiniteWedge) (z : ℝ) (w : wedgeGrid h → ℝ)

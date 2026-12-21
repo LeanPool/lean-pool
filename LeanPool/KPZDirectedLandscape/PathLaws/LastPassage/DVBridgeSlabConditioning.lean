@@ -31,7 +31,8 @@ def slabEvent {k ℓ : ℕ} (t : ℝ) : Set
       (Fin (2 * k) → C(Icc (0 : ℝ) t, ℝ))) :=
   {p | ∀ u, StrictAnti (fun i => p.2 i u) ∧ ∀ i, p.1.2 u < p.2 i u}
 
-/-- Restrict full paths to the physical cells using `cellHomeomorph` (DOV Definition D:bridge-rep). -/
+/-- Restrict full paths to the physical cells using `cellHomeomorph` (DOV Definition D:bridge-rep).
+-/
 def restrictRows {k ℓ : ℕ} (t : ℝ) (ht : 0 < t) (hℓ : 0 < ℓ)
     (f : Fin (2 * k) → C(Icc (0 : ℝ) t, ℝ)) :
     (r : Fin ℓ) → Fin (2 * k) →

@@ -19,10 +19,11 @@ import Mathlib.Probability.ConditionalProbability
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private theorem virtual_polynomial_level_zero {N : ℕ} (i n : Fin N)
     (hn : n.val = 0) (U x : ℤ) :
     virtualPolynomial i n x = virtualPolynomial i n U := by
@@ -32,6 +33,7 @@ private theorem virtual_polynomial_level_zero {N : ℕ} (i n : Fin N)
   · rw [virtual_polynomial_self, virtual_polynomial_self]
   · rw [virtual_polynomial_before_birth h, virtual_polynomial_before_birth h]
 
+open Classical in
 private theorem virtual_polynomial_backward_step {N : ℕ} (i m n : Fin N)
     (hmn : m.val + 1 = n.val) (z : ℤ) :
     virtualPolynomial i n (z - 1) - virtualPolynomial i n z = virtualPolynomial i m z := by
@@ -50,6 +52,7 @@ private theorem virtual_polynomial_backward_step {N : ℕ} (i m n : Fin N)
     · rw [virtual_polynomial_self, virtual_polynomial_self, sub_self]
     · rw [virtual_polynomial_before_birth h, virtual_polynomial_before_birth h, sub_self]
 
+open Classical in
 /-- All columns of the inverse transfer use the same boundary coefficient matrix. -/
 theorem virtual_rebase_matrix_mul_raw (N : ℕ) (L U : ℤ) :
     let D : Matrix (RectanglePoint N L U) (RectanglePoint N L U) ℝ := 1 - rectangleW
@@ -59,6 +62,7 @@ theorem virtual_rebase_matrix_mul_raw (N : ℕ) (L U : ℤ) :
   virtual_rebase_eq_boundary_mul virtualPolynomial
     (fun i n hn x => virtual_polynomial_level_zero i n hn U x) virtual_polynomial_backward_step
 
+open Classical in
 theorem virtual_simultaneous_rebase (N : ℕ) (L U : ℤ) :
     let D : Matrix (RectanglePoint N L U) (RectanglePoint N L U) ℝ := 1 - rectangleW
     ∃ R : Matrix (Fin N) (Fin N) ℝ,

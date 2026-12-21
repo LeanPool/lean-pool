@@ -53,7 +53,7 @@ private theorem limsup_subsequence_sum (p : ℕ → ℕ → ℝ≥0∞) (d : ℕ
     (∑' j, limsup (fun n => p (d n) j) atTop) ≠ ∞ := by
   -- A cofinal change of index cannot increase any limsup.
   apply ne_top_of_le_ne_top h
-  apply ENNReal.tsum_le_tsum
+  apply tsum_le_tsum
   intro j
   exact hd.limsup_comp_le_limsup (u := fun n => p n j)
     (Filter.isCoboundedUnder_le_of_le _ (fun _ => bot_le))

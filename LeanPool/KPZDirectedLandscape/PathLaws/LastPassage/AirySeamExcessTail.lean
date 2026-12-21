@@ -74,7 +74,7 @@ theorem airy_seam_cubic_tail_sum (d : ℝ) (hd : 0 < d) (N : ℕ) (hN : 1 ≤ N)
   -- Compare term by term, then sum the geometric majorant.
   calc
     _ ≤ ∑' k : ℕ, ENNReal.ofReal (Real.exp (-d * (N : ℝ)^3) * Real.exp (-d) ^ k) := by
-      apply ENNReal.tsum_le_tsum
+      apply tsum_le_tsum
       intro k
       apply ENNReal.ofReal_le_ofReal
       rw [← Real.exp_nat_mul, ← Real.exp_add]
@@ -254,7 +254,7 @@ private theorem remoteFailure_bound (μ : Measure C(ℝ, ℝ)) {a b A d : ℝ}
         remoteCellFailure a b (-((N + k : ℕ) : ℤ) - 1)) := measure_iUnion_le _
     _ ≤ ∑' k : ℕ, ENNReal.ofReal (4 * A) *
         ENNReal.ofReal (Real.exp (-(d / 16) * ((N + k : ℕ) : ℝ) ^ 3)) := by
-      apply ENNReal.tsum_le_tsum
+      apply tsum_le_tsum
       intro k
       refine (measure_union_le _ _).trans ((add_le_add (hpair k).1.2 (hpair k).2.2).trans ?_)
       rw [← ENNReal.ofReal_add (by positivity) (by positivity), ← ENNReal.ofReal_mul (by

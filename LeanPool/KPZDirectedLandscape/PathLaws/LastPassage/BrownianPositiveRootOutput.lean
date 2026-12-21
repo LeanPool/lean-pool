@@ -25,7 +25,8 @@ open scoped Pointwise NNReal
 
 namespace PathLaws.DL
 
-/-- The measurable extension of the centered future transform in (5.5) of Biane–Bougerol–O’Connell §5.4. -/
+/-- The measurable extension of the centered future transform in (5.5) of Biane–Bougerol–O’Connell
+§5.4. -/
 noncomputable def extendedFuturePitman (f : C(ℝ, ℝ)) : C(ℝ, ℝ) :=
   open Classical in if h : FutureAdmissible f then futurePitmanPath ⟨f, h⟩ else 0
 

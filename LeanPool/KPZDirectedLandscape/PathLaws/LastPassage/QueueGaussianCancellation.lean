@@ -26,7 +26,7 @@ namespace PathLaws
 `IndepFun.charFunDual_map_add_eq_mul` and `Measure.ext_of_charFunDual`. -/
 theorem identDistrib_pair_of_gaussian_add
     {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
-    {ι κ : Type*} [Fintype ι] [Fintype κ]
+    {ι κ : Type*} [Finite ι] [Finite κ]
     (P : Measure Ω) (P' : Measure Ω') [IsProbabilityMeasure P] [IsProbabilityMeasure P']
     (S V : Ω → (ι → ℝ)) (Q : Ω → (κ → ℝ))
     (S' V' : Ω' → (ι → ℝ)) (Q' : Ω' → (κ → ℝ))
@@ -38,6 +38,8 @@ theorem identDistrib_pair_of_gaussian_add
     (hSum : IdentDistrib (fun ω => (S ω + V ω, Q ω))
       (fun ω => (S' ω + V' ω, Q' ω)) P P') :
     IdentDistrib (fun ω => (V ω, Q ω)) (fun ω => (V' ω, Q' ω)) P P' := by
+  letI := Fintype.ofFinite ι
+  letI := Fintype.ofFinite κ
   -- Embed the Gaussian noise into the first coordinate of the product.
   let L : (ι → ℝ) →L[ℝ] ((ι → ℝ) × (κ → ℝ)) := ContinuousLinearMap.inl ℝ _ _
   have hg : HasGaussianLaw (fun ω => (S ω, (0 : κ → ℝ))) P := hS.map_fun L
@@ -60,12 +62,14 @@ theorem identDistrib_pair_of_gaussian_add
 /-- Independence survives cancellation of an independent Gaussian summand, by
 `indepFun_iff_charFunDual_prod`. -/
 theorem indepFun_of_gaussian_add
-    {Ω : Type*} [MeasurableSpace Ω] {ι κ : Type*} [Fintype ι] [Fintype κ]
+    {Ω : Type*} [MeasurableSpace Ω] {ι κ : Type*} [Finite ι] [Finite κ]
     (P : Measure Ω) [IsProbabilityMeasure P]
     (S V : Ω → (ι → ℝ)) (Q : Ω → (κ → ℝ))
     (hS : HasGaussianLaw S P) (hV : AEMeasurable V P) (hQ : AEMeasurable Q P)
     (hInd : IndepFun S (fun ω => (V ω, Q ω)) P)
     (hOut : IndepFun (fun ω => S ω + V ω) Q P) : IndepFun V Q P := by
+  letI := Fintype.ofFinite ι
+  letI := Fintype.ofFinite κ
   let A : (ι → ℝ) →L[ℝ] ((ι → ℝ) × (κ → ℝ)) := ContinuousLinearMap.inl ℝ _ _
   have hg : HasGaussianLaw (fun ω => (S ω, (0 : κ → ℝ))) P := hS.map_fun A
   have hi := hInd.comp A.measurable measurable_id

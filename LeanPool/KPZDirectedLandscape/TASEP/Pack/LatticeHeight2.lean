@@ -21,10 +21,11 @@ differences of its cones. Outside the peaks all cones have the same slope.
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private theorem packed_envelope_sub_mem_Icc {k : ℕ} (h : PackedWedge k) (ε : Positive)
     (x y a b : ℤ)
     (hcone : ∀ i, latticePeakHeight h ε i - |y - latticePeak h ε i| -
@@ -38,6 +39,7 @@ private theorem packed_envelope_sub_mem_Icc {k : ℕ} (h : PackedWedge k) (ε : 
   have hhi := (hcone j).2
   exact ⟨by omega, by omega⟩
 
+open Classical in
 theorem packedInitialHeight_step {k : ℕ} (h : PackedWedge k) (ε : Positive) (z : ℤ) :
     packedInitialHeight h ε (z + 1) - packedInitialHeight h ε z = 1 ∨
     packedInitialHeight h ε (z + 1) - packedInitialHeight h ε z = -1 := by
@@ -59,6 +61,7 @@ theorem packedInitialHeight_step {k : ℕ} (h : PackedWedge k) (ε : Positive) (
   have hps := packedInitialHeight_mod_two h ε (z + 1)
   omega
 
+open Classical in
 theorem packedInitialHeight_step_of_lt_last {k : ℕ} (h : PackedWedge k) (ε : Positive)
     (z : ℤ) (hz : z < latticePeak h ε (Fin.last k)) :
     packedInitialHeight h ε (z + 1) - packedInitialHeight h ε z = 1 := by
@@ -70,6 +73,7 @@ theorem packedInitialHeight_step_of_lt_last {k : ℕ} (h : PackedWedge k) (ε : 
     exact ⟨by omega, by omega⟩)
   exact le_antisymm hbounds.2 hbounds.1
 
+open Classical in
 theorem packedInitialHeight_step_of_nonneg {k : ℕ} (h : PackedWedge k) (ε : Positive)
     (z : ℤ) (hz : 0 ≤ z) :
     packedInitialHeight h ε (z + 1) - packedInitialHeight h ε z = -1 := by

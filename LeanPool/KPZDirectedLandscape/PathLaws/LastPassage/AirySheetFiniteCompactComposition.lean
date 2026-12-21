@@ -40,7 +40,8 @@ noncomputable def finiteCompactRightField {a b : ℕ}
   scaleField ρ (preliminaryAirySheet R)
 
 /-- At every admissible rounded seam, the actual disjoint child readout is at most
-its parent, with equality precisely at the physical maximizing cuts. DOV Equation (50) uses the finite passage identity in `L:metric`. Lean
+its parent, with equality precisely at the physical maximizing cuts. DOV Equation (50) uses the
+finite passage identity in `L:metric`. Lean
 identifies the rounded clocks via `disjoint_row_pair_affine_fields` and
 `preliminaryAirySheet_apply`. The common positive scale and seam-independent
 centering preserve the comparison and the maximizing cuts. -/

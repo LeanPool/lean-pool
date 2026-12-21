@@ -21,8 +21,9 @@ public section
 namespace KPZDirectedLandscape.TASEP
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
+open Classical in
 /-- Strictly forward transfers give a finite geometric inverse with positive coefficients. -/
 theorem forward_matrix_inverse {γ : Type*} [Fintype γ] [DecidableEq γ]
     {r : ℕ} (level : γ → Fin r) (W : Matrix γ γ ℝ)
@@ -34,6 +35,7 @@ theorem forward_matrix_inverse {γ : Type*} [Fintype γ] [DecidableEq γ]
     (Matrix.nonsing_inv_mul (1 - W) (isUnit_iff_ne_zero.mpr hdet))
     (forward_matrix_mul_geom_sum W r hpow)⟩
 
+open Classical in
 /-- An inverse entry is the empty-path contribution and the sum of products along
 paths of lengths one through `r - 1`. -/
 theorem forward_matrix_inverse_apply {γ : Type*} [Fintype γ] [DecidableEq γ]

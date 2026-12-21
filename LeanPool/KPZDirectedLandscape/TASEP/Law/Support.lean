@@ -22,10 +22,11 @@ configuration in any coordinate.
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private theorem coordinate_le_attempt {N : ℕ} (y : Config N) (j i : Fin N) :
     y.val i ≤ (attempt y j).val i := by
   dsimp only [attempt]
@@ -37,6 +38,7 @@ private theorem coordinate_le_attempt {N : ℕ} (y : Config N) (j i : Fin N) :
     · simp only [Function.update_of_ne hij, le_refl]
   · exact le_rfl
 
+open Classical in
 private theorem coordinate_le_foldl_attempt {N : ℕ} (y : Config N) (labels : List (Fin N))
     (i : Fin N) : y.val i ≤ (labels.foldl attempt y).val i := by
   induction labels generalizing y with
@@ -44,6 +46,7 @@ private theorem coordinate_le_foldl_attempt {N : ℕ} (y : Config N) (labels : L
   | cons j labels ih =>
     exact (coordinate_le_attempt y j i).trans (ih (attempt y j))
 
+open Classical in
 theorem law_real_singleton_eq_zero_of_lt {N : ℕ} (t : ℝ≥0) (y x : Config N)
     (i : Fin N) (hi : x.val i < y.val i) : (law t y).real {x} = 0 := by
   rw [measureReal_def]

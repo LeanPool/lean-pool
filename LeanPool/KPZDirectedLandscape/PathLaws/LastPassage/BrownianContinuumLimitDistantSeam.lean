@@ -96,7 +96,7 @@ theorem brownian_limit_shifted_compact_eventually
     simp only [Nat.cast_add, Nat.cast_one]
     ring
   have hsum : (∑' n, P.toMeasure (E n)) ≠ ∞ :=
-    (lt_of_le_of_lt (ENNReal.tsum_le_tsum ht) hs.tsum_ofReal_lt_top).ne
+    (lt_of_le_of_lt (tsum_le_tsum ht) hs.tsum_ofReal_lt_top).ne
   -- Borel–Cantelli needs no independence of the translated events.
   filter_upwards [ae_eventually_notMem hsum] with g hg
   filter_upwards [hg] with n hn x
@@ -138,7 +138,7 @@ theorem brownian_limit_one_point_eventually
     by simpa only [mul_comm] using (Real.summable_exp_nat_mul_iff.mpr (neg_neg_of_pos hc)).mul_left
       K
   have hsum : (∑' n, P.toMeasure (E n)) ≠ ∞ :=
-    (lt_of_le_of_lt (ENNReal.tsum_le_tsum ht) hs.tsum_ofReal_lt_top).ne
+    (lt_of_le_of_lt (tsum_le_tsum ht) hs.tsum_ofReal_lt_top).ne
   -- No independence is needed to discard the infinitely-often event.
   filter_upwards [ae_eventually_notMem hsum] with g hg
   exact hg.mono fun n hn => le_of_not_gt hn

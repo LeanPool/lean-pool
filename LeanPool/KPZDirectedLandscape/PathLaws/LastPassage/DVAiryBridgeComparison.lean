@@ -83,7 +83,7 @@ theorem exists_overlap_measure_coupling {X : Type*} [MeasurableSpace X] [Measura
   have hd : d = b univ := by
     have h₁ := congrArg (fun (m : Measure X) => m univ) ha
     have h₂ := congrArg (fun (m : Measure X) => m univ) hb
-    simp only [Measure.add_apply, measure_univ] at h₁ h₂
+    simp only [add_apply, measure_univ] at h₁ h₂
     exact (ENNReal.add_left_inj (measure_ne_top σ univ)).mp (h₁.trans h₂.symm)
   have htv : ((μ.toMeasure.toSignedMeasure - ν.toMeasure.toSignedMeasure).totalVariation univ) /
       2 = d := by
@@ -128,7 +128,7 @@ theorem exists_overlap_measure_coupling {X : Type*} [MeasurableSpace X] [Measura
     (measurableSet_eq_fun measurable_fst measurable_snd).compl
   change π _ ≤ _
   dsimp only [π]
-  rw [htv, Measure.add_apply, Measure.map_apply hdiag hoff,
+  rw [htv, add_apply, Measure.map_apply hdiag hoff,
     show diag ⁻¹' {z : X × X | z.1 ≠ z.2} = ∅ by ext; simp [diag],
     measure_empty, add_zero]
   calc

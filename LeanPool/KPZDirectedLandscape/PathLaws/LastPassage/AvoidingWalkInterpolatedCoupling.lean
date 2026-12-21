@@ -355,6 +355,7 @@ private theorem map_uniform_mass {A D W : Type*} [Fintype A] [Fintype D] [Finite
     have hew : (e (f d)).val = w := hd
     exact hw (hew ▸ (e (f d)).property)
 
+open Classical in
 /-- The two conditioned avoiding walk laws of Corwin–Hammond, Lemmas 2.6–2.7,
 have a coupling supported on coordinatewise order at every interpolated time. -/
 theorem exists_avoidingWalkInterpolantLaw_ordered_coupling {n m : ℕ}

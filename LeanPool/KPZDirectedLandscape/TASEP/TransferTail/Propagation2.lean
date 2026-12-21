@@ -22,10 +22,11 @@ import Mathlib.Probability.ConditionalProbability
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private theorem rectangle_transfer_is_forward {N : ℕ} {L U : ℤ}
     (p q : RectanglePoint N L U)
     (h : (rectangleW : Matrix (RectanglePoint N L U) (RectanglePoint N L U) ℝ) p q ≠ 0) :
@@ -34,6 +35,7 @@ private theorem rectangle_transfer_is_forward {N : ℕ} {L U : ℤ}
   by_contra hn
   exact h (ite_eq_right (fun he => hn (by omega)))
 
+open Classical in
 /-- The power of order `k` sums paths with exactly `k` steps. All contributing paths
 end on the terminal level, with each successive site strictly below its predecessor. -/
 private theorem rectangle_pow_mul_terminal {N : ℕ} (t : ℝ≥0) (y : Config N) {L U : ℤ}
@@ -77,6 +79,7 @@ private theorem rectangle_pow_mul_terminal {N : ℕ} (t : ℝ≥0) (y : Config N
         simp only [ih, hb, ite_false, mul_zero]
       · simp only [rectangleW, hn, false_and, ite_false, zero_mul]
 
+open Classical in
 theorem rectangle_propagated_terminal {N : ℕ} (t : ℝ≥0) (y : Config N) {L U : ℤ}
     (hL : ∀ j : Fin N, L ≤ y.val j - (N : ℤ)) (p : RectanglePoint N L U) (j : Fin N) :
     let D : Matrix (RectanglePoint N L U) (RectanglePoint N L U) ℝ := 1 - rectangleW

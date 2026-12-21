@@ -16,20 +16,23 @@ import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 @[expose] public section
 
 open Filter MeasureTheory ProbabilityTheory Set
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.KPZFixedPoint
 
+open Classical in
 local instance (J : Finset ℝ) : IsProbabilityMeasure (gridGaussian J) := by
   unfold gridGaussian
   infer_instance
 
+open Classical in
 /-- One oriented Airy exponential on the scattering contour. -/
 noncomputable def scatterAiryFactor (r : TASEP.Positive) (x z v t : ℝ) : ℂ :=
   let w := (scatterContour t : ℂ)
   Complex.exp ((r.val : ℂ) * w ^ 3 / 3 + (x : ℂ) * w ^ 2 + ((z : ℂ) - v) * w) *
     scatterTangent t / (2 * Real.pi * Complex.I)
 
+open Classical in
 theorem continuous_scatterAiryFactor (r : TASEP.Positive) (x z v : ℝ) :
     Continuous (scatterAiryFactor r x z v) := by
   unfold scatterAiryFactor
@@ -40,11 +43,13 @@ theorem continuous_scatterAiryFactor (r : TASEP.Positive) (x z v : ℝ) :
       (continuous_const.mul continuous_scatterContour_complex))).mul
     continuous_scatterTangent).div_const _
 
+open Classical in
 /-- The two free contour factors at anchor zero. -/
 noncomputable def scatterPhase {m : ℕ} (r : TASEP.Positive) (ξ : Fin m → ℝ)
     (u v : Fin m × ℝ) (a b : ℝ) : ℂ :=
   scatterAiryFactor r (-ξ u.1) 0 u.2 a * scatterAiryFactor r (ξ v.1) 0 v.2 b
 
+open Classical in
 theorem wedgeScatterIntegrand_eq_phase {m : ℕ} (h : FiniteWedge) (r : TASEP.Positive)
     (ξ : Fin m → ℝ) (u v : Fin m × ℝ) (a b : ℝ) :
     wedgeScatterIntegrand h r ξ u v a b =
@@ -63,6 +68,7 @@ theorem wedgeScatterIntegrand_eq_phase {m : ℕ} (h : FiniteWedge) (r : TASEP.Po
   rw [he, Complex.exp_add]
   ring
 
+open Classical in
 private theorem norm_scatterAiryFactor_le (r : TASEP.Positive) (x z v t : ℝ) :
     ‖scatterAiryFactor r x z v t‖ ≤ (1 / Real.pi) *
       Real.exp (|x| + ((r.val / 3 + |z - v|) * (2 + t ^ 2) - (2 * r.val / 3) * |t| ^ 3)) := by
@@ -94,6 +100,7 @@ private theorem norm_scatterAiryFactor_le (r : TASEP.Positive) (x z v t : ℝ) :
           (Real.exp_pos _).le) (by positivity)
     _ = _ := by ring
 
+open Classical in
 /-- The cubic term dominates every fixed quadratic bound by a Gaussian. -/
 theorem scatter_cubic_absorb (P B : ℝ) (hP : 0 < P) (hB : 0 ≤ B) (t : ℝ) :
     -P * |t| ^ 3 + B * t ^ 2 ≤
@@ -114,13 +121,16 @@ theorem scatter_cubic_absorb (P B : ℝ) (hP : 0 < P) (hB : 0 ≤ B) (t : ℝ) :
     have h₂ : 0 ≤ P * |t| ^ 3 := by positivity
     linarith only [h₁, h₂]
 
+open Classical in
 private noncomputable def scatterGaussian (a : ℝ) : ℝ := Real.exp (-(a ^ 2))
 
+open Classical in
 private theorem integrable_scatterGaussian : Integrable scatterGaussian := by
   unfold scatterGaussian
   simpa only [neg_one_mul] using
     integrable_exp_neg_mul_sq (show (0 : ℝ) < 1 by norm_num)
 
+open Classical in
 /-- Each Airy factor is absolutely integrable on the scattering contour. -/
 theorem integrable_scatterAiryFactor (r : TASEP.Positive) (x z v : ℝ) :
     Integrable (scatterAiryFactor r x z v) := by
@@ -141,6 +151,7 @@ theorem integrable_scatterAiryFactor (r : TASEP.Positive) (x z v : ℝ) :
   change |x| + (B * (2 + t ^ 2) - P * |t| ^ 3) ≤ |x| + 2 * B + M - t ^ 2
   linarith only [he]
 
+open Classical in
 /-- A Gaussian product bound for the contour factor times the integrated anchor majorant. -/
 theorem exists_scatterContour_majorant {m : ℕ} (h : FiniteWedge) (r : TASEP.Positive)
     (ξ : Fin m → ℝ) (u v : Fin m × ℝ) :
@@ -204,6 +215,7 @@ theorem exists_scatterContour_majorant {m : ℕ} (h : FiniteWedge) (r : TASEP.Po
       rw [Real.exp_add (K + E B + E D), Real.exp_add (-(a ^ 2))]
       ring
 
+open Classical in
 /-- Joint integrability before carrying out either the contour integral or the transform. -/
 theorem integrable_scatterBeforeTransform {m : ℕ} (h : FiniteWedge) (r : TASEP.Positive)
     (ξ : Fin m → ℝ) (u v : Fin m × ℝ) :
@@ -249,6 +261,7 @@ theorem integrable_scatterBeforeTransform {m : ℕ} (h : FiniteWedge) (r : TASEP
       rw [integral_const_mul]
       simpa only [scatterGaussian, mul_assoc] using hbound p.1 p.2
 
+open Classical in
 private theorem norm_wedgeTransform_le_contourEnvelope (h : FiniteWedge) (a b : ℝ) :
     ‖wedgeTransform h (scatterContour a) (scatterContour b)‖ ≤
       ∫ p, scatterAnchorEnvelope h (scatterContour a) (scatterContour b) p
@@ -266,6 +279,7 @@ private theorem norm_wedgeTransform_le_contourEnvelope (h : FiniteWedge) (a b : 
     (integral_mono hi.norm (integrable_scatterAnchorEnvelope h _ _ hk)
       (fun p => norm_wedgeTransformIntegrand_le_scatterEnvelope h _ _ p.1 p.2))
 
+open Classical in
 theorem measurable_wedgeScatter_uncurry {m : ℕ} (h : FiniteWedge) (r : TASEP.Positive)
     (ξ : Fin m → ℝ) (u v : Fin m × ℝ) :
     Measurable (Function.uncurry (wedgeScatterIntegrand h r ξ u v)) := by
@@ -288,6 +302,7 @@ theorem measurable_wedgeScatter_uncurry {m : ℕ} (h : FiniteWedge) (r : TASEP.P
   simp_rw [wedgeScatterIntegrand_eq_phase, ht]
   exact hp.mul hf.stronglyMeasurable.integral_prod_right'.measurable
 
+open Classical in
 private theorem norm_wedgeScatter_le_gaussian {m : ℕ} (h : FiniteWedge) (r : TASEP.Positive)
     (ξ : Fin m → ℝ) (u v : Fin m × ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ a b : ℝ,
@@ -298,6 +313,7 @@ private theorem norm_wedgeScatter_le_gaussian {m : ℕ} (h : FiniteWedge) (r : T
   exact (mul_le_mul_of_nonneg_left (norm_wedgeTransform_le_contourEnvelope h a b)
     (norm_nonneg _)).trans (hbound a b)
 
+open Classical in
 /-- Absolute integrability along the second contour for each fixed point of the first. -/
 theorem integrable_wedgeScatter_section {m : ℕ} (h : FiniteWedge) (r : TASEP.Positive)
     (ξ : Fin m → ℝ) (u v : Fin m × ℝ) (a : ℝ) :
@@ -308,6 +324,7 @@ theorem integrable_wedgeScatter_section {m : ℕ} (h : FiniteWedge) (r : TASEP.P
       (measurable_const.prodMk measurable_id)).aestronglyMeasurable
     (Eventually.of_forall (hbound a))
 
+open Classical in
 /-- The two scattering contours carry an absolutely integrable kernel. -/
 theorem integrable_wedgeScatter_prod {m : ℕ} (h : FiniteWedge) (r : TASEP.Positive)
     (ξ : Fin m → ℝ) (u v : Fin m × ℝ) :

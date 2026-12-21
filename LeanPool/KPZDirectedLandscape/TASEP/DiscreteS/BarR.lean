@@ -24,10 +24,11 @@ import Mathlib.Tactic.Ring
 public section
 
 open Set Filter
-open scoped BigOperators Classical Topology fwdDiff
+open scoped BigOperators Topology fwdDiff
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private theorem discrete_bar_reflect (d : ℤ) (k : ℕ) :
     polyChoose d k = (-1 : ℝ) ^ k * polyChoose ((k : ℤ) - 1 - d) k := by
   simp only [polyChoose, ← mul_div_assoc]
@@ -46,6 +47,7 @@ private theorem discrete_bar_reflect (d : ℤ) (k : ℕ) :
     _ = _ := by
       rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_range]
 
+open Classical in
 private theorem discrete_bar_fwdDiff (b : ℤ) (k j : ℕ) (hj : j ≤ k) :
     Δ_[(1 : ℤ)]^[j] (fun u : ℤ => polyChoose (b + u) k) =
       fun u : ℤ => polyChoose (b + u) (k - j) := by
@@ -57,6 +59,7 @@ private theorem discrete_bar_fwdDiff (b : ℤ) (k j : ℕ) (hj : j ≤ k) :
     rw [fwdDiff, show b + (u + 1) = b + u + 1 by omega,
       show k - j = (k - (j + 1)) + 1 by omega, polyChoose_pascal, add_sub_cancel_left]
 
+open Classical in
 private theorem discrete_bar_newton_coefficient (c : ℤ) (k j : ℕ) (hj : j ≤ k) :
     (∑ i ∈ Finset.range (j + 1), (-1 : ℝ) ^ (j - i) * (j.choose i : ℝ) *
       polyChoose ((i : ℤ) + c) k) =
@@ -66,6 +69,7 @@ private theorem discrete_bar_newton_coefficient (c : ℤ) (k j : ℕ) (hj : j �
   simpa only [nsmul_one, zero_add, add_zero, zsmul_eq_mul, Int.cast_mul, Int.cast_pow,
     Int.cast_neg, Int.cast_one, Int.cast_natCast, add_comm c] using h
 
+open Classical in
 private theorem discrete_bar_moment (t : ℝ) (c : ℤ) (k : ℕ) :
     (-1 : ℝ) ^ k * newtonPoisson k (-t) (fun u : ℤ => polyChoose (u + c) k) 0 =
       Real.exp t * ∑ j ∈ Finset.range (k + 1),
@@ -89,6 +93,7 @@ private theorem discrete_bar_moment (t : ℝ) (c : ℤ) (k : ℕ) :
       rw [hsign]
       field_simp [Real.exp_ne_zero]
 
+open Classical in
 theorem hasSum_qBar_mul_rKernel (t : ℝ) (n : ℕ+) (x z : ℤ) :
     HasSum (fun w : ℤ => qBar n x w * rKernel (-t) w z)
       (Real.exp (t / 2) * discreteSBar t n x z) := by

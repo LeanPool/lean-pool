@@ -24,7 +24,8 @@ import Mathlib.Tactic.Ring
 # The rescaled Volterra block
 
 The site of `z` is `ubSite r t z = ⌊r²t + rz⌋`. The geometric power `Q^m` without its gauge and
-divided by `r^{m−1}` (`ubVolt`) satisfies `0 ≤ ubVolt ≤ e^{c(z − z')}` for `c ≥ 1`, with no loss from
+divided by `r^{m−1}` (`ubVolt`) satisfies `0 ≤ ubVolt ≤ e^{c(z − z')}` for `c ≥ 1`, with no loss
+from
 the rounding, and converges to `∂^{−m}(z, z')` at every pair of points.
 -/
 

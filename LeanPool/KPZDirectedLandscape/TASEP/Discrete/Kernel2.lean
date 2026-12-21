@@ -16,10 +16,11 @@ over the finite range in MQR (2.18). -/
 
 public section
 
-open scoped BigOperators Classical
+open scoped BigOperators
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 theorem discrete_sum_psi_boundary_modes {N : ℕ} (t : ℝ) (y : Config N)
     (i n : Fin N) (x : ℤ) (g : Finset.Iic n → ℝ) :
     (∑ w ∈ Finset.Ioc (y.val n) (x + i.val + 1),

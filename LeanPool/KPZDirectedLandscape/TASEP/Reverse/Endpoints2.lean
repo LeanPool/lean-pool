@@ -18,20 +18,23 @@ import Mathlib.Data.List.OfFn
 
 public section
 
-open scoped BigOperators Classical
+open scoped BigOperators
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private theorem reverse_prefix_length {N : ℕ} (y : Config N) (n : Fin N) :
     (particlePrefix y n).reverse.length = n.val + 1 := by
   simp [particlePrefix]
 
+open Classical in
 private theorem reverse_prefix_get {N : ℕ} (y : Config N) (n : Fin N)
     (k : ℕ) (hk : k < (particlePrefix y n).reverse.length) :
     getElem (particlePrefix y n).reverse k hk = y.val ⟨n.val - k, by omega⟩ := by
   simp only [List.getElem_reverse, particlePrefix, List.getElem_ofFn, List.length_ofFn]
   congr 1
 
+open Classical in
 theorem reverse_particlePrefix_pairwise {N : ℕ} (y : Config N) (n : Fin N) :
     (particlePrefix y n).reverse.Pairwise (· < ·) := by
   rw [List.pairwise_iff_getElem]
@@ -42,6 +45,7 @@ theorem reverse_particlePrefix_pairwise {N : ℕ} (y : Config N) (n : Fin N) :
   change n.val - j < n.val - i
   omega
 
+open Classical in
 theorem reverse_particlePrefix_lower {N : ℕ} (y : Config N) (n : Fin N)
     (b : ℤ) (hb : b ∈ particlePrefix y n) : y.val n ≤ b := by
   rw [particlePrefix, List.mem_ofFn'] at hb
@@ -51,6 +55,7 @@ theorem reverse_particlePrefix_lower {N : ℕ} (y : Config N) (n : Fin N)
   have := k.isLt
   omega
 
+open Classical in
 private theorem reverse_prefix_take {N : ℕ} (y : Config N) (n j : Fin N) (hj : j ≤ n) :
     (particlePrefix y n).reverse.take (n.val - j.val + 1) =
       ((Finset.Ioc j n).sort (· ≥ ·) |>.map y.val) ++ [y.val j] := by
@@ -79,6 +84,7 @@ private theorem reverse_prefix_take {N : ℕ} (y : Config N) (n j : Fin N) (hj :
       change n.val - (n.val - j.val) = j.val
       omega
 
+open Classical in
 /-- At the bottom of the barrier stack the polynomial modes are right-hit probabilities. -/
 theorem reverse_boundaryKernel_eq_rightModes {N : ℕ} (y : Config N) (n : Fin N) (x z : ℤ)
     (hz : z ≤ y.val n) :

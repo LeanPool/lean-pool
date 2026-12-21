@@ -354,7 +354,9 @@ private theorem coordinate_path (o x y : Fin 4 → ℝ) (b : Fin 4 → ℤ)
   exact hchain.trans ((Finset.sum_le_sum fun i _ => hstep i).trans_eq (Finset.mul_sum ..).symm)
 
 
-/-- The deterministic clipped-grid chaining step derived for DOV `L:levy-est` and used in `P:mod-land`. A common positive-edge bound and pointwise convergence of the floor readouts on the product set give the two-point modulus. -/
+/-- The deterministic clipped-grid chaining step derived for DOV `L:levy-est` and used in
+`P:mod-land`. A common positive-edge bound and pointwise convergence of the floor readouts on the
+product set give the two-point modulus. -/
 theorem clipped_mesh_uniform_two_point_of_tendsto
     (o x y : Fin 4 → ℝ) (b : Fin 4 → ℤ) (L p : Fin 4 → ℕ)
     (K : ℤ) (H : ℝ) (F : (Fin 4 → ℝ) → ℝ) (S : Fin 4 → Set ℝ)

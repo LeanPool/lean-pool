@@ -333,7 +333,7 @@ theorem jammed_exponential_integral_bound {a c δ : ℝ}
     rw [tsum_eq_zero_add' ENNReal.summable, hzero]
     calc
       _ ≤ 1 + ∑' n : ℕ, (2 : ENNReal) * (1 / 4) ^ (n + 1) :=
-        add_le_add_right (ENNReal.tsum_le_tsum hterm) _
+        add_le_add_right (tsum_le_tsum hterm) _
       _ = 1 + 2 * ((1 / 4 : ENNReal) * (1 - 1 / 4)⁻¹) := by
         rw [ENNReal.tsum_mul_left, ENNReal.tsum_geometric_add_one]
       _ ≤ 2 := by

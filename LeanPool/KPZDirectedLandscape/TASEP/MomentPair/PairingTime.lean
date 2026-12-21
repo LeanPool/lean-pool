@@ -29,12 +29,13 @@ import Mathlib.Topology.Algebra.InfiniteSum.Ring
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
 open Polynomial
 
+open Classical in
 private theorem phi_psiMode_zero_mode (t : ℝ) (a z : ℤ) :
     psiMode t 0 a z = (2 : ℝ) ^ (a - z) * poissonCoeff t (z - a) := by
   simp only [psiMode, add_zero]
@@ -48,6 +49,7 @@ private theorem phi_psiMode_zero_mode (t : ℝ) (a z : ℤ) :
   · intro h
     exact (h (Finset.mem_range.mpr (Nat.zero_lt_succ _))).elim
 
+open Classical in
 private theorem phi_hasSum_psiMode_zero_mode (p : Polynomial ℝ) (d : ℕ) (hp : p.natDegree ≤ d)
     (t : ℝ) (a : ℤ) :
     HasSum (fun z : ℤ => psiMode t 0 a z * ((2 : ℝ) ^ z *
@@ -64,6 +66,7 @@ private theorem phi_hasSum_psiMode_zero_mode (p : Polynomial ℝ) (d : ℕ) (hp 
   rw [phi_psiMode_zero_mode, ← mul_assoc, mul_right_comm _ (poissonCoeff t (z - a)),
     ← zpow_add₀ two_ne_zero, sub_add_cancel, mul_assoc]
 
+open Classical in
 private theorem phi_backwardDifference_polynomial (p : Polynomial ℝ) (d : ℕ)
     (hp : p.natDegree ≤ d) :
     ∃ q : Polynomial ℝ, q.natDegree ≤ d ∧ ∀ z : ℤ,
@@ -77,6 +80,7 @@ private theorem phi_backwardDifference_polynomial (p : Polynomial ℝ) (d : ℕ)
     simp only [phiBackwardDifference, eval_sub, eval_comp, eval_X, eval_C,
       Int.cast_sub, Int.cast_one]
 
+open Classical in
 private theorem phi_newtonPoisson_backwardDifference (d : ℕ) (t : ℝ) (f : ℤ → ℝ) (z : ℤ) :
     newtonPoisson d t (phiBackwardDifference f) z =
       phiBackwardDifference (newtonPoisson d t f) z := by
@@ -89,6 +93,7 @@ private theorem phi_newtonPoisson_backwardDifference (d : ℕ) (t : ℝ) (f : �
   intro i _
   rw [show z + (i : ℤ) - 1 = z - 1 + i by omega]
 
+open Classical in
 /-- Summing the raising relation for Ψ moves one backward difference onto the
 conjugated second factor. Both sums used in the subtraction are convergent. -/
 private theorem phi_hasSum_raise_mode (t : ℝ) (m a : ℤ) (g : ℤ → ℝ) (A B : ℝ)
@@ -110,6 +115,7 @@ private theorem phi_hasSum_raise_mode (t : ℝ) (m a : ℤ) (g : ℤ → ℝ) (A
   rw [add_sub_cancel_right] at hu
   exact hu.congr_fun fun z => by rw [psiMode_succ, sub_mul]
 
+open Classical in
 private theorem phi_hasSum_psiMode_newton (t : ℝ) (m d : ℕ) (a : ℤ) (f : ℤ → ℝ)
     (hf : ∃ p : Polynomial ℝ, p.natDegree ≤ d ∧ ∀ z : ℤ, f z = p.eval (z : ℝ)) :
     HasSum (fun z : ℤ => psiMode t (m : ℤ) a z * ((2 : ℝ) ^ z * newtonPoisson d (-t) f z))
@@ -132,6 +138,7 @@ private theorem phi_hasSum_psiMode_newton (t : ℝ) (m d : ℕ) (a : ℤ) (f : �
       simp only [phi_newtonPoisson_backwardDifference] at hs
       exact hs
 
+open Classical in
 /-- The dual modes are polynomial after conjugation, biorthogonal to Ψ, and
 realized by the convergent signed-time kernel convolution of MQR (2.15). -/
 theorem phi_biorthogonal {N : ℕ} (t : ℝ) (y : Config N) (n j k : Fin N)

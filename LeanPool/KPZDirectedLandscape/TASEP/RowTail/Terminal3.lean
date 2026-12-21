@@ -20,10 +20,11 @@ generic terminal determinant furnished by ARRAY. -/
 
 public section
 
-open scoped BigOperators Classical NNReal
+open scoped BigOperators NNReal
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 theorem rowTail_bfps_entry_hasSum {N : ℕ} (t : ℝ≥0) (y : Config N)
     (x : Fin N → ℤ) (i j : Fin N) :
     HasSum (fun d : Fin i.val → ℕ => bfpsTerminal t y (x i.rev + (∑ k, d k : ℕ)) j)
@@ -37,6 +38,7 @@ theorem rowTail_bfps_entry_hasSum {N : ℕ} (t : ℝ≥0) (y : Config N)
     (rowTail_schutzF_hasSum i.val ((j.val : ℤ) - (N - 1 : ℕ)) t
       (x i.rev - y.val j)).mul_left ((-1 : ℝ) ^ (N - 1 - j.val))
 
+open Classical in
 theorem rowTail_bfps_entry_summable_norm {N : ℕ} (t : ℝ≥0) (y : Config N)
     (x : Fin N → ℤ) (i j : Fin N) :
     Summable (fun d : Fin i.val → ℕ => ‖bfpsTerminal t y (x i.rev + (∑ k, d k : ℕ)) j‖) := by
@@ -47,6 +49,7 @@ theorem rowTail_bfps_entry_summable_norm {N : ℕ} (t : ℝ≥0) (y : Config N)
   rw [bfpsTerminal, hx]
   exact norm_mul_le _ _
 
+open Classical in
 theorem rowTail_bfps_terminal_weight {N : ℕ} (t : ℝ≥0) (y : Config N)
     (x : Fin N → ℤ) (d : RowTailIncrements N) :
     arrayTerminalWeight (bfpsTerminal t y) (rowTailArray x d) =

@@ -21,21 +21,25 @@ import Mathlib.Probability.ConditionalProbability
 @[expose] public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 noncomputable def gapMeasure {m : ℕ} (a : Fin m → ℝ) : Measure (Fin m × ℤ) :=
   Measure.count.restrict {z | (z.2 : ℝ) ≤ a z.1}
 
+open Classical in
 noncomputable instance instSigmaFiniteGapMeasure {m : ℕ} (a : Fin m → ℝ) :
     SigmaFinite (gapMeasure a) := by
   unfold gapMeasure
   infer_instance
 
+open Classical in
 noncomputable def gapWindow {m : ℕ} (a : Fin m → ℝ) (L : ℤ) : Finset (Fin m × ℤ) :=
   Finset.univ.biUnion (fun i => (Finset.Icc L ⌊a i⌋).image (Prod.mk i))
 
+open Classical in
 theorem mem_gapWindow {m : ℕ} {a : Fin m → ℝ} {L : ℤ} {z : Fin m × ℤ} :
     z ∈ gapWindow a L ↔ L ≤ z.2 ∧ (z.2 : ℝ) ≤ a z.1 := by
   rcases z with ⟨i, x⟩

@@ -26,6 +26,7 @@ namespace PathLaws
 
 open Classical in
 open PathLaws.DL in
+open Classical in
 /-- Auxiliary H2/H3 moment transfer for the actual one-clock melon count.
 Inputs are `brownianMelonLaw_interval_count_moments_normalized` and the
 accepted affine change-of-variables lemma `affine_count_product_integral`.
@@ -97,6 +98,7 @@ theorem brownianMelonLaw_interval_count_moments_scaled (N : ℕ)
 
 open Classical in
 open PathLaws.DL in
+open Classical in
 /-- Auxiliary H2 variance estimate for the actual scaled interval count. It
 uses `brownianMelonLaw_interval_count_moments_scaled` and the symmetric-kernel
 bound `airy_equal_time_det_second_moment_le`. Scaling convention: DOV
@@ -199,6 +201,7 @@ theorem brownianMelonLaw_interval_count_variance_le_mean (N : ℕ)
   linarith
 
 open PathLaws.DL in
+open Classical in
 /-- Auxiliary compact kernel bound for the H3 estimate, using the accepted
 `brownian_edge_count_cutoff_uniform_bound`. Scaling
 convention: DOV `T:airy-line`. -/
@@ -247,6 +250,7 @@ theorem brownian_scaled_equal_time_kernel_compact_bound (y M : ℝ) (_hM : 0 ≤
 
 open Classical in
 open PathLaws.DL in
+open Classical in
 /-- Auxiliary H3 Markov estimate: the actual interval count probability of at
 least two particles is bounded by half its second factorial moment. Input:
 `brownianMelonLaw_interval_count_moments_scaled`. -/
@@ -351,6 +355,7 @@ theorem masked_two_point_determinant_integral_le {X : Type*} [MeasurableSpace X]
 
 open Classical in
 open PathLaws.DL in
+open Classical in
 /-- Auxiliary Lean finite-law two-particle probability estimate on compact
 height intervals. It uses
 `brownian_scaled_equal_time_kernel_compact_bound`,
@@ -443,6 +448,7 @@ theorem brownianMelonLaw_compact_interval_two_probability (y M : ℝ) (hM : 0 �
       _ ≤ 2 * (A * μ.real B)^2 := hdet.2
       _ = _ := by rw [hreal]
 
+open Classical in
 /-- Auxiliary Lean padded-interval covering geometry used in the H3 compact
 gap estimate. -/
 theorem close_pair_mem_padded_interval (R δ x y : ℝ) (hδ : 0 < δ)
@@ -468,6 +474,7 @@ theorem close_pair_mem_padded_interval (R δ x y : ℝ) (hδ : 0 < δ)
 
 open Classical in
 open PathLaws.DL in
+open Classical in
 /-- Auxiliary Lean finite interval cover and union bound for the direct
 prelimit H3 estimate. It sums
 `brownianMelonLaw_compact_interval_two_probability` over the padded grid.

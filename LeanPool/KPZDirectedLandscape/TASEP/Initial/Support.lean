@@ -19,10 +19,11 @@ corner of the Schütz matrix, including the corner on the diagonal. -/
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 theorem schutz_corner_entry_zero {N : ℕ} (t : ℝ≥0) (y x : Config N) {k a b : Fin N}
     (hk : x.val k.rev < y.val k.rev) (ha : a ≤ k) (hb : k ≤ b) :
     schutzF ((a.val : ℤ) - b.val) t (x.val a.rev - y.val b.rev) = 0 := by

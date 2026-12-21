@@ -426,7 +426,7 @@ theorem brownian_ae_linear_growth_provider
       congr 2
       ring
     have hsum : (∑' n, μ (E n)) ≠ ∞ :=
-      (lt_of_le_of_lt (ENNReal.tsum_le_tsum ht) hs.tsum_ofReal_lt_top).ne
+      (lt_of_le_of_lt (tsum_le_tsum ht) hs.tsum_ofReal_lt_top).ne
     filter_upwards [ae_eventually_notMem hsum] with ω hω
     exact hω.mono fun n hn => lt_of_not_ge hn
   -- Countably many slopes and finitely many coordinates share one probability-one event.

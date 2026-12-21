@@ -34,11 +34,12 @@ private theorem hasGaussianLaw_add_const {Ω E : Type*} [MeasurableSpace Ω]
 
 /-- Finite Brownian evaluations remain jointly Gaussian after coordinatewise
 scaling and translation, as used for the bridge in `lem:BBest`. -/
-theorem hasGaussianLaw_preBrownian_affine_eval {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι]
+theorem hasGaussianLaw_preBrownian_affine_eval {Ω ι : Type*} [MeasurableSpace Ω] [Finite ι]
     {P : Measure Ω} {B : ℝ≥0 → Ω → ℝ} (hBM : IsPreBrownianReal B P)
     (τ : ι → ℝ≥0) (a m : ι → ℝ) :
     HasGaussianLaw (fun w i => a i * B (τ i) w + m i) P := by
   classical
+  letI := Fintype.ofFinite ι
   let I := Finset.univ.image τ
   let A : (I → ℝ) →L[ℝ] (ι → ℝ) :=
     ContinuousLinearMap.pi fun i =>
@@ -50,7 +51,7 @@ theorem hasGaussianLaw_preBrownian_affine_eval {Ω ι : Type*} [MeasurableSpace 
 endpoint interpolant as mean and the Brownian bridge covariance. The time list
 may include the endpoints or repeated times. -/
 theorem hasGaussianLaw_brownianBridgePath_eval
-    {ι : Type*} [Fintype ι] {s t : ℝ} (h : s < t) (y x : ℝ)
+    {ι : Type*} [Finite ι] {s t : ℝ} (h : s < t) (y x : ℝ)
     (P : Measure C(ℝ≥0, ℝ)) (hBM : IsPreBrownianReal (fun u w => w u) P)
     (τ : ι → Set.Icc s t) :
     let X := fun (w : C(ℝ≥0, ℝ)) (i : ι) => brownianBridgePath h y x w (τ i)
@@ -60,6 +61,7 @@ theorem hasGaussianLaw_brownianBridgePath_eval
       ∀ i j, cov[fun w => X w i, fun w => X w j; P] =
         min ((τ i).1 - s) ((τ j).1 - s) - ((τ i).1 - s) * ((τ j).1 - s) / (t - s) := by
   classical
+  letI := Fintype.ofFinite ι
   dsimp only
   let L : ℝ≥0 := ⟨t - s, sub_nonneg.mpr h.le⟩
   let r (i : ι) : ℝ≥0 := ⟨(τ i).1 - s, sub_nonneg.mpr (τ i).2.1⟩

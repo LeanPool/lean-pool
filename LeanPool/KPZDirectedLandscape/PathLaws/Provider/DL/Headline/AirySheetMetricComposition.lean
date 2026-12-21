@@ -111,7 +111,8 @@ theorem airySheet_metricComposition_provider_of_deps
     obtain ⟨w, _, hw⟩ := hN (x, z) hp
     exact ⟨⟨w, hw.symm⟩, fun _ ⟨v, hv⟩ => hv ▸ hω.2 x z v⟩
 
-/-- DOV `E:stable-st`: apply `airySheet_metricComposition_provider_of_deps` to the actual metric law. -/
+/-- DOV `E:stable-st`: apply `airySheet_metricComposition_provider_of_deps` to the actual metric
+law. -/
 theorem airySheet_metricComposition_provider {Ω : Type*} [MeasurableSpace Ω]
     (μ : ProbabilityMeasure Ω) (σ : ProbabilityMeasure Sheet) (hσ : IsAirySheet σ)
     (s t : ℝ) (hs : 0 < s) (ht : 0 < t)

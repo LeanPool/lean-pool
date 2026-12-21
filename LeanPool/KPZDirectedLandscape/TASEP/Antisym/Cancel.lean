@@ -29,10 +29,11 @@ tails, so the exchange defines a finite-sum involution.
 
 public section
 
-open scoped BigOperators Classical
+open scoped BigOperators
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 theorem sum_relaxed_noninterlacing_eq_zero {N : ℕ} (x : Config N) (L U : ℤ)
     (f : (Fin N → ℤ) → ℝ)
     (hf : ∀ (i j : Fin N), i ≠ j → ∀ z, f (z ∘ Equiv.swap i j) = -f z) :

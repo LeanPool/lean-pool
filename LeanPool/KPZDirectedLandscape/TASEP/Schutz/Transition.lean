@@ -21,10 +21,11 @@ This identifies the solution in Schütz §2 (2.15), BFPS Lemma 3.1, and MQR (2.2
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private theorem schutz_law_eq_det {N : ℕ} (y : Config N) (n : ℕ) :
     ∀ x : Config N, schutzDisplacement y x = n → ∀ t : ℝ≥0,
       (law t y).real {x} = schutzDet t y x.val := by
@@ -39,6 +40,7 @@ private theorem schutz_law_eq_det {N : ℕ} (y : Config N) (n : ℕ) :
     · obtain ⟨i, hi⟩ := not_forall.mp hreach
       exact schutz_eq_of_coordinate_lt y x i (lt_of_not_ge hi) t
 
+open Classical in
 theorem schutz_transition {N : ℕ} (t : ℝ≥0) (y x : Config N) :
     (law t y).real {x} =
       Matrix.det (fun i j : Fin N =>

@@ -20,7 +20,8 @@ open scoped BigOperators
 
 namespace PathLaws.DL
 
-/-- Auxiliary for the type-A word choice in BBO §5.4: a decreasing locally joinable relation is joinable. -/
+/-- Auxiliary for the type-A word choice in BBO §5.4: a decreasing locally joinable relation is
+joinable. -/
 theorem ranked_rewrite_join {α : Type*} (R : α → α → Prop) (rank : α → ℕ)
     (hdecrease : ∀ ⦃a b⦄, R a b → rank b < rank a)
     (hdiamond : ∀ ⦃a b c⦄, R a b → R a c →
@@ -47,7 +48,8 @@ theorem ranked_rewrite_join {α : Type*} (R : α → α → Prop) (rank : α →
     obtain ⟨d, hvd, hwd⟩ := ih (rank u) ((hmono hbu).trans_lt hbr) huv huw rfl
     exact ⟨d, hbv.trans hvd, hcw.trans hwd⟩
 
-/-- Auxiliary for the type-A word choice in BBO §5.4: terminal descendants of a locally joinable ranked relation agree. -/
+/-- Auxiliary for the type-A word choice in BBO §5.4: terminal descendants of a locally joinable
+ranked relation agree. -/
 theorem ranked_rewrite_terminal_unique {α : Type*} (R : α → α → Prop) (rank : α → ℕ)
     (hdecrease : ∀ ⦃a b⦄, R a b → rank b < rank a)
     (hdiamond : ∀ ⦃a b c⦄, R a b → R a c →
@@ -62,7 +64,8 @@ theorem ranked_rewrite_terminal_unique {α : Type*} (R : α → α → Prop) (ra
 def permutationWeight {n : ℕ} (σ : Equiv.Perm (Fin n)) : ℕ :=
   ∑ k : Fin n, k.val * (σ k).val
 
-/-- Auxiliary for the type-A word choice in BBO §5.4: swapping an increasing pair strictly decreases the weight. -/
+/-- Auxiliary for the type-A word choice in BBO §5.4: swapping an increasing pair strictly decreases
+the weight. -/
 theorem permutationWeight_swap_lt {n : ℕ} (σ : Equiv.Perm (Fin n)) {i j : Fin n}
     (hij : i < j) (hσ : σ i < σ j) :
     permutationWeight ((Equiv.swap i j).trans σ) < permutationWeight σ := by
@@ -90,7 +93,8 @@ theorem permutationWeight_swap_lt {n : ℕ} (σ : Equiv.Perm (Fin n)) {i j : Fin
 
 
 
-/-- Auxiliary for the type-A word choice in BBO §5.4: every decreasing ranked trajectory extends to a terminal state. -/
+/-- Auxiliary for the type-A word choice in BBO §5.4: every decreasing ranked trajectory extends to
+a terminal state. -/
 theorem ranked_rewrite_terminal_exists {α : Type*} (R : α → α → Prop) (rank : α → ℕ)
     (hdecrease : ∀ ⦃a b⦄, R a b → rank b < rank a) (a : α) :
     ∃ b, ReflTransGen R a b ∧ ∀ c, ¬ R b c := by
@@ -104,7 +108,8 @@ theorem ranked_rewrite_terminal_exists {α : Type*} (R : α → α → Prop) (ra
       exact ⟨c, hbc.head hb, hc⟩
     · exact ⟨a, .refl, fun b hb => h ⟨b, hb⟩⟩
 
-/-- Auxiliary for the type-A word choice in BBO §5.4: a permutation with no adjacent increase is reversal. -/
+/-- Auxiliary for the type-A word choice in BBO §5.4: a permutation with no adjacent increase is
+reversal. -/
 theorem perm_eq_reverse_of_no_adjacent_increase {n : ℕ} (σ : Equiv.Perm (Fin (n + 1)))
     (h : ∀ i : Fin n, ¬ σ i.castSucc < σ i.succ) : σ = Fin.revPerm := by
   -- Injectivity makes each weak adjacent decrease strict.

@@ -59,7 +59,7 @@ theorem exponential_le_two_of_factorial_moments
     (fun n => ((hX.const_mul (α : ℝ≥0∞)).pow_const n).div_const _)]
   calc
     _ ≤ ∑' n : ℕ, ((α : ℝ≥0∞) * M) ^ n := by
-      apply ENNReal.tsum_le_tsum
+      apply tsum_le_tsum
       intro n
       calc
         _ = ((α : ℝ≥0∞) ^ n / (n.factorial : ℝ≥0∞)) * ∫⁻ ω, X ω ^ n ∂P := by
@@ -82,7 +82,7 @@ theorem exponential_le_two_of_factorial_moments
                 ((α : ℝ≥0∞) ^ n * M ^ n) := by ac_rfl
             _ = _ := by rw [ENNReal.inv_mul_cancel hn0 hnt, one_mul, ← mul_pow]
     _ ≤ ∑' n : ℕ, (2⁻¹ : ℝ≥0∞) ^ n :=
-      ENNReal.tsum_le_tsum fun n => pow_le_pow_left' hsmall n
+      tsum_le_tsum fun n => pow_le_pow_left' hsmall n
     _ = 2 := ENNReal.tsum_geometric_two
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {T : ℝ≥0}

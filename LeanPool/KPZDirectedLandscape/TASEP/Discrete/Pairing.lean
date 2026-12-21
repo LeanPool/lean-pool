@@ -16,10 +16,11 @@ import Mathlib.Topology.Algebra.InfiniteSum.Ring
 
 public section
 
-open scoped BigOperators Classical
+open scoped BigOperators
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 theorem discrete_hasSum_boundaryKernel_mul_rKernel {N : ℕ} (t : ℝ) (y : Config N)
     (n : Fin N) (x z : ℤ) :
     HasSum (fun w : ℤ => boundaryKernel y n x w * rKernel (-t) w z)

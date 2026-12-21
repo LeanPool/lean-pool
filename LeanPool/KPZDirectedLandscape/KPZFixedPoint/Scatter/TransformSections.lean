@@ -16,23 +16,27 @@ import Mathlib.MeasureTheory.Integral.Pi
 @[expose] public section
 
 open Filter MeasureTheory ProbabilityTheory Set
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.KPZFixedPoint
 
+open Classical in
 /-- The coefficient of an increment in a sampled height. -/
 noncomputable def scatterCell {J : Finset ℝ} (x j : J) : ℝ := by
   classical
   exact if 0 < (x : ℝ) * j ∧ |(j : ℝ)| ≤ |(x : ℝ)| then 1 else 0
 
+open Classical in
 theorem scatterCell_nonneg {J : Finset ℝ} (x j : J) : 0 ≤ scatterCell x j := by
   unfold scatterCell
   split_ifs <;> norm_num
 
+open Classical in
 theorem scatterCell_le_one {J : Finset ℝ} (x j : J) : scatterCell x j ≤ 1 := by
   unfold scatterCell
   split_ifs <;> norm_num
 
+open Classical in
 theorem scatterGridBrownian_eq_sum {J : Finset ℝ} (w : J → ℝ) (x : J) :
     gridBrownian J w x = ∑ j : J, scatterCell x j * w j := by
   classical
@@ -42,15 +46,18 @@ theorem scatterGridBrownian_eq_sum {J : Finset ℝ} (w : J → ℝ) (x : J) :
   unfold scatterCell
   split_ifs <;> simp
 
+open Classical in
 /-- A real exponential of a linear form in the independent Gaussian increments. -/
 noncomputable def scatterGaussianExp {J : Finset ℝ} (c w : J → ℝ) : ℝ :=
   Real.exp (∑ j : J, c j * w j)
 
+open Classical in
 private theorem scatterGaussianExp_eq_prod {J : Finset ℝ} (c w : J → ℝ) :
     scatterGaussianExp c w = ∏ j : J, Real.exp (c j * w j) := by
   classical
   exact Real.exp_sum _ _
 
+open Classical in
 theorem integrable_scatterGaussianExp {J : Finset ℝ} (c : J → ℝ) :
     Integrable (scatterGaussianExp c) (gridGaussian J) := by
   unfold gridGaussian
@@ -58,6 +65,7 @@ theorem integrable_scatterGaussianExp {J : Finset ℝ} (c : J → ℝ) :
     funext (scatterGaussianExp_eq_prod c)]
   exact Integrable.fintype_prod fun j => integrable_exp_mul_gaussianReal (c j)
 
+open Classical in
 theorem integral_scatterGaussianExp {J : Finset ℝ} (c : J → ℝ) :
     (∫ w, scatterGaussianExp c w ∂gridGaussian J) =
       Real.exp (∑ j : J, (gridIncrementVariance J j : ℝ) * c j ^ 2 / 2) := by
@@ -69,20 +77,25 @@ theorem integral_scatterGaussianExp {J : Finset ℝ} (c : J → ℝ) :
   rw [mgf_fun_id_gaussianReal]
   simp
 
+open Classical in
 /-- The two terminal sites and the embedding of the observed sites. -/
 noncomputable def scatterLeft (h : FiniteWedge) : wedgeGrid h :=
   ⟨-wedgeRadius h, by simp [wedgeGrid]⟩
 
+open Classical in
 noncomputable def scatterRight (h : FiniteWedge) : wedgeGrid h :=
   ⟨wedgeRadius h, by simp [wedgeGrid]⟩
 
+open Classical in
 def scatterSite (h : FiniteWedge) (i : h.sites) : wedgeGrid h :=
   ⟨i, by simp [wedgeGrid, i.property]⟩
 
+open Classical in
 /-- The hit event on the extended grid at the common anchor. -/
 def scatterHit (h : FiniteWedge) (z : ℝ) (w : wedgeGrid h → ℝ) : Prop :=
   ∃ i : h.sites, z + gridBrownian (wedgeGrid h) w (scatterSite h i) ≤ h.height i
 
+open Classical in
 /-- The normalized terminal weight before imposing the hit event. -/
 noncomputable def scatterWeight (h : FiniteWedge) (lam mu : ℂ) (z : ℝ)
     (w : wedgeGrid h → ℝ) : ℂ :=
@@ -90,6 +103,7 @@ noncomputable def scatterWeight (h : FiniteWedge) (lam mu : ℂ) (z : ℝ)
     mu * (↑(z + gridBrownian (wedgeGrid h) w (scatterRight h)) : ℂ) -
     (wedgeRadius h : ℂ) * (lam ^ 2 + mu ^ 2))
 
+open Classical in
 theorem scatterTransform_eq_if (h : FiniteWedge) (lam mu : RightHalfPlane) (z : ℝ)
     (w : wedgeGrid h → ℝ) :
     wedgeTransformIntegrand h lam mu z w =
@@ -99,6 +113,7 @@ theorem scatterTransform_eq_if (h : FiniteWedge) (lam mu : RightHalfPlane) (z : 
   dsimp only
   split_ifs <;> rfl
 
+open Classical in
 theorem measurable_scatterGridHeight {Ω : Type*} [MeasurableSpace Ω] {J : Finset ℝ}
     {z : Ω → ℝ} {w : Ω → J → ℝ} (hz : Measurable z) (hw : Measurable w) (x : J) :
     Measurable (fun p => z p + gridBrownian J (w p) x) := by
@@ -106,6 +121,7 @@ theorem measurable_scatterGridHeight {Ω : Type*} [MeasurableSpace Ω] {J : Fins
   exact hz.add (Finset.measurable_sum _ fun j _ =>
     measurable_const.mul ((measurable_pi_apply j).comp hw))
 
+open Classical in
 theorem measurable_scatterTransform_of {Ω : Type*} [MeasurableSpace Ω] (h : FiniteWedge)
     {lam mu : Ω → RightHalfPlane} {z : Ω → ℝ} {w : Ω → wedgeGrid h → ℝ}
     (hl : Measurable (fun p => (lam p : ℂ))) (hm : Measurable (fun p => (mu p : ℂ)))
@@ -130,10 +146,12 @@ theorem measurable_scatterTransform_of {Ω : Type*} [MeasurableSpace Ω] (h : Fi
       (measurable_scatterGridHeight hz hw (scatterRight h))))).sub
       (measurable_const.mul ((hl.pow_const _).add (hm.pow_const _))))
 
+open Classical in
 /-- Real coefficients in the modulus of the terminal weight. -/
 noncomputable def scatterTerminalCoeff (h : FiniteWedge) (lam mu : ℂ) (j : wedgeGrid h) : ℝ :=
   lam.re * scatterCell (scatterLeft h) j + mu.re * scatterCell (scatterRight h) j
 
+open Classical in
 theorem norm_scatterWeight_eq (h : FiniteWedge) (lam mu : ℂ) (z : ℝ)
     (w : wedgeGrid h → ℝ) :
     ‖scatterWeight h lam mu z w‖ =
@@ -147,6 +165,7 @@ theorem norm_scatterWeight_eq (h : FiniteWedge) (lam mu : ℂ) (z : ℝ)
   simp_rw [mul_add, Finset.mul_sum, mul_assoc]
   ring
 
+open Classical in
 /-- The fixed-anchor terminal weight is integrable under the finite Gaussian law. -/
 theorem integrable_wedgeTransform_section (h : FiniteWedge) (lam mu : RightHalfPlane) (z : ℝ) :
     Integrable (wedgeTransformIntegrand h lam mu z) (gridGaussian (wedgeGrid h)) := by

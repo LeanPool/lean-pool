@@ -22,21 +22,24 @@ the original vector. Singleton masses identify the split law as a product.
 @[expose] public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 /-- The uniform independent label vector conditional on the number of attempts. -/
 noncomputable def semigroupLabelMeasure {N : ℕ} (hN : 0 < N) (k : ℕ) :
     Measure (Fin k → Fin N) :=
   letI : Nonempty (Fin N) := ⟨⟨0, hN⟩⟩
   Measure.pi fun _ => (PMF.uniformOfFintype (Fin N)).toMeasure
 
+open Classical in
 /-- Split the vector at the boundary between the two intervals of attempts. -/
 def semigroupSplitLabels {N k l : ℕ} (a : Fin (k + l) → Fin N) :
     (Fin k → Fin N) × (Fin l → Fin N) :=
   (fun i => a (finSumFinEquiv (Sum.inl i)), fun i => a (finSumFinEquiv (Sum.inr i)))
 
+open Classical in
 private theorem split_labels_append {N k l : ℕ} (a : Fin k → Fin N) (b : Fin l → Fin N) :
     semigroupSplitLabels (Fin.append a b) = (a, b) := by
   apply Prod.ext
@@ -45,6 +48,7 @@ private theorem split_labels_append {N k l : ℕ} (a : Fin k → Fin N) (b : Fin
   · funext i
     exact Fin.append_right a b i
 
+open Classical in
 private theorem split_labels_injective {N k l : ℕ} :
     Function.Injective (@semigroupSplitLabels N k l) := by
   intro a b hab
@@ -54,6 +58,7 @@ private theorem split_labels_injective {N k l : ℕ} :
   | inl j => exact congrFun (congrArg Prod.fst hab) j
   | inr j => exact congrFun (congrArg Prod.snd hab) j
 
+open Classical in
 theorem semigroup_foldl_split {N k l : ℕ} (y : Config N) (a : Fin (k + l) → Fin N) :
     (List.ofFn a).foldl attempt y =
       (List.ofFn (semigroupSplitLabels a).2).foldl attempt
@@ -62,6 +67,7 @@ theorem semigroup_foldl_split {N k l : ℕ} (y : Config N) (a : Fin (k + l) → 
     Fin.append_castAdd_natAdd
   conv_lhs => rw [← ha, List.ofFn_fin_append, List.foldl_append]
 
+open Classical in
 theorem semigroup_label_map_split {N : ℕ} (hN : 0 < N) (k l : ℕ) :
     (semigroupLabelMeasure hN (k + l)).map semigroupSplitLabels =
       (semigroupLabelMeasure hN k).prod (semigroupLabelMeasure hN l) := by

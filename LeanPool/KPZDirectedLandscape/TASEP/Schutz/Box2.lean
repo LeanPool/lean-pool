@@ -20,14 +20,16 @@ Every predecessor still in the box is covered by the induction hypothesis. -/
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 theorem schutz_eq_of_coordinate_lt {N : ℕ} (y x : Config N) (i : Fin N)
     (hi : x.val i < y.val i) (t : ℝ≥0) : (law t y).real {x} = schutzDet t y x.val :=
   (law_real_singleton_eq_zero_of_lt t y x i hi).trans (schutzDet_eq_zero_of_lt t y x i hi).symm
 
+open Classical in
 theorem schutz_eq_at_predecessor {N : ℕ} (y x : Config N)
     (ih : ∀ z : Config N, schutzDisplacement y z < schutzDisplacement y x → ∀ t : ℝ≥0,
       (law t y).real {z} = schutzDet t y z.val)

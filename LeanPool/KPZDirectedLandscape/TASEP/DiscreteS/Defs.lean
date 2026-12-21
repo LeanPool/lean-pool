@@ -16,10 +16,11 @@ public import Mathlib.Data.PNat.Basic
 @[expose] public section
 
 open Set Filter
-open scoped BigOperators Classical Topology
+open scoped BigOperators Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 noncomputable def discreteS (t : ℝ) (n : ℕ+) (x z : ℤ) : ℝ :=
   Real.exp (t / 2) * psiMode t (n.val : ℤ) x z
 

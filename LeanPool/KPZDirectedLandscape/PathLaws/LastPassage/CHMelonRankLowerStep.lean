@@ -426,7 +426,8 @@ private theorem ceiling_crossing_mono (T : ℝ≥0) (hT : (0 : ℝ) < T)
   convert h using 1 <;> congr 3 <;> ext p <;>
     simp [f, f', bridgeTimeChange, ContinuousMap.comp_apply]
 
-/-- The affine bridge law `map_affineBridgeRescale_brownianBridgeLaw` translates the clock without changing endpoint heights or variance. -/
+/-- The affine bridge law `map_affineBridgeRescale_brownianBridgeLaw` translates the clock without
+changing endpoint heights or variance. -/
 theorem bridge_time_translate {L R C D : ℝ} (hLR : L < R) (hCD : C < D)
     (e a b : ℝ) (hC : e + L = C) (hD : e + R = D) :
     (brownianBridgeLaw hCD a b standardWienerPathLaw : Measure C(Icc C D, ℝ)).map
@@ -556,7 +557,8 @@ private theorem crossing_remove_lower_wall {L R : ℝ} (hLR : L < R)
   obtain ⟨t, ht⟩ := hzC
   exact ⟨t, (hz t).trans_lt ht⟩
 
-/-- Corwin–Hammond Lemma 5.2: on a good two-wall fiber, remove the lower wall, lower the pins and ceiling, and apply `ch_constant_ceiling_bridge_minimum_tail`. -/
+/-- Corwin–Hammond Lemma 5.2: on a good two-wall fiber, remove the lower wall, lower the pins and
+ceiling, and apply `ch_constant_ceiling_bridge_minimum_tail`. -/
 theorem two_wall_reference_crossing (A x b u a d : ℝ) (hA : 0 < A)
     (hgap : Real.sqrt A ≤ b - x) (hu : 0 < u)
     (f g : C(Icc (-A) A, ℝ)) (ha : -b ≤ a) (hd : -b ≤ d)

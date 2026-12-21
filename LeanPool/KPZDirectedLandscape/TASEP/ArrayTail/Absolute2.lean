@@ -21,10 +21,11 @@ import Mathlib.Probability.ConditionalProbability
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private theorem abs_arrayTerminalWeight_le_permutation_sum {N : ℕ}
     (g : ℤ → Fin N → ℝ) (A : ParticleArray N) :
     |arrayTerminalWeight g A| ≤ ∑ σ : Equiv.Perm (Fin N), ∏ j, |g (arrayTop A j) (σ.symm j)| := by
@@ -35,6 +36,7 @@ private theorem abs_arrayTerminalWeight_le_permutation_sum {N : ℕ}
   rw [abs_mul, hsign, one_mul, Finset.abs_prod]
   exact le_of_eq (Fintype.prod_equiv σ _ _ fun i => by simp)
 
+open Classical in
 theorem summable_abs_bfps_interlacing {N : ℕ} (t : ℝ≥0) (y : Config N) :
     Summable (fun A : ParticleArray N => if arrayInterlaces A then
       |arrayTerminalWeight (bfpsTerminal t y) A| else 0) := by

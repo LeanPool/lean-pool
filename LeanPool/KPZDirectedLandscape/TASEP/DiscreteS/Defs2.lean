@@ -16,10 +16,11 @@ public import Mathlib.Data.PNat.Basic
 @[expose] public section
 
 open Set Filter
-open scoped BigOperators Classical Topology
+open scoped BigOperators Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 /-- The extended free discrete bar-S of (2.29), written as a finite coefficient. -/
 noncomputable def discreteSBar (t : ℝ) (n : ℕ+) (x z : ℤ) : ℝ :=
   Real.exp (t / 2) * (2 : ℝ) ^ (z - x) *

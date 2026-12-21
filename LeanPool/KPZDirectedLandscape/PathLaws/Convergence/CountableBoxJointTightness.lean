@@ -61,7 +61,7 @@ theorem isTightMeasureSet_countable_pi_of_marginals
     P.toMeasure (⋃ i, (fun f : ∀ i, E i => f i) ⁻¹' (K i)ᶜ) ≤
         ∑' i, P.toMeasure ((fun f : ∀ i, E i => f i) ⁻¹' (K i)ᶜ) :=
       measure_iUnion_le _
-    _ ≤ ∑' i, δ i := ENNReal.tsum_le_tsum fun i => by
+    _ ≤ ∑' i, δ i := tsum_le_tsum fun i => by
       rw [← Measure.map_apply (measurable_pi_apply i) (hK i).measurableSet.compl]
       exact hb i P hP
     _ ≤ ε := hsum.le

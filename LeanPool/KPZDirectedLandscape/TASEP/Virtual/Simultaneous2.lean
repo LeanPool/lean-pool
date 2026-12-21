@@ -20,10 +20,11 @@ the terminal moment matrix. -/
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 /-- A raw row cannot reach a level strictly earlier than its birth. -/
 theorem virtual_raw_before_birth {N : ℕ} {L U : ℤ} (i : Fin N)
     (p : RectanglePoint N L U) (hp : p.1 < i) :
@@ -51,6 +52,7 @@ theorem virtual_raw_before_birth {N : ℕ} {L U : ℤ} (i : Fin N)
     rw [hsum, mul_zero]
   · rw [rectangleB, ite_eq_right h, zero_mul]
 
+open Classical in
 /-- Every processed level already agrees with the final matrix, regardless of how many
 later births still need to be processed. -/
 theorem virtual_rebase_prefix_mul_raw {N : ℕ} {L U : ℤ} (k : ℕ)
@@ -73,6 +75,7 @@ theorem virtual_rebase_prefix_mul_raw {N : ℕ} {L U : ℤ} (k : ℕ)
     have hzero : A j p = 0 := virtual_raw_before_birth j p hlt
     rw [hzero, mul_zero, mul_zero]
 
+open Classical in
 /-- The same matrix that rebases all transfer blocks acts on the terminal moments. -/
 theorem virtual_rebase_matrix_mul_moment (N : ℕ) (L U : ℤ) (g : ℤ → Fin N → ℝ) :
     let D : Matrix (RectanglePoint N L U) (RectanglePoint N L U) ℝ := 1 - rectangleW

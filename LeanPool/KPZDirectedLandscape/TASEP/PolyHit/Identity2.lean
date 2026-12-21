@@ -21,10 +21,11 @@ as in MQR Lemma 2.4, equation (2.26). -/
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 theorem boundary_kernel_eq_hit {N : ℕ} (y : Config N) (n : Fin N) (x z : ℤ) :
     boundaryKernel y n x z = strictHitSum (y.val n) (fun m w => qBar m w z) (particlePrefix y n) x
       := by

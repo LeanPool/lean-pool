@@ -21,8 +21,9 @@ public section
 namespace KPZDirectedLandscape.TASEP
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
+open Classical in
 /-- The inverse of a block matrix in terms of its signed Schur complement. -/
 theorem schur_block_inverse {β γ : Type*} [Fintype β] [Fintype γ]
     [DecidableEq β] [DecidableEq γ]

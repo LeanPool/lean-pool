@@ -17,36 +17,42 @@ import Mathlib.Probability.ConditionalProbability
 @[expose] public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 abbrev RectangleMinorIndex {N : ℕ} {L U : ℤ} (S : Finset (RectanglePoint N L U)) :=
   Fin N ⊕ ↥S
 
+open Classical in
 /-- The selected principal submatrix, with the forced sites retained. -/
 noncomputable def rectangleMinorMatrix {N : ℕ} {L U : ℤ} (g : ℤ → Fin N → ℝ)
     (S : Finset (RectanglePoint N L U)) : Matrix (RectangleMinorIndex S) (RectangleMinorIndex S) ℝ
       :=
   (rectangleL g).submatrix (Sum.map id Subtype.val) (Sum.map id Subtype.val)
 
+open Classical in
 theorem rectangleMinorMatrix_det {N : ℕ} {L U : ℤ} (g : ℤ → Fin N → ℝ)
     (S : Finset (RectanglePoint N L U)) :
     (rectangleMinorMatrix g S).det = forcedMinor (rectangleL g) S := by
   congr 1
 
+open Classical in
 /-- Each row connects only to a single column block. -/
 def rectangleRowBlock {N : ℕ} {L U : ℤ} {S : Finset (RectanglePoint N L U)} :
     RectangleMinorIndex S → Fin (N + 1)
   | .inl n => n.castSucc
   | .inr p => p.val.1.succ
 
+open Classical in
 /-- The forced columns form the terminal block, after all optional columns. -/
 def rectangleColBlock {N : ℕ} {L U : ℤ} {S : Finset (RectanglePoint N L U)} :
     RectangleMinorIndex S → Fin (N + 1)
   | .inl _ => Fin.last N
   | .inr p => p.val.1.castSucc
 
+open Classical in
 theorem rectangleMinorMatrix_zero_of_block_ne {N : ℕ} {L U : ℤ} (g : ℤ → Fin N → ℝ)
     {S : Finset (RectanglePoint N L U)} (i j : RectangleMinorIndex S)
     (h : rectangleRowBlock i ≠ rectangleColBlock j) : rectangleMinorMatrix g S i j = 0 := by
@@ -59,6 +65,7 @@ theorem rectangleMinorMatrix_zero_of_block_ne {N : ℕ} {L U : ℤ} (g : ℤ →
   · have h' : i.val.1.val + 1 ≠ j.val.1.val := fun e => h (Fin.ext e)
     simp [rectangleMinorMatrix, rectangleL, rectangleW, h']
 
+open Classical in
 /-- Forget the fixed level of a selected site. -/
 def rectangleRowFiberEquiv {N : ℕ} {L U : ℤ} (S : Finset (RectanglePoint N L U))
     (n : Fin N) : {p : S // p.val.1 = n} ≃ ↥(rectangleRowSites S n) where
@@ -69,6 +76,7 @@ def rectangleRowFiberEquiv {N : ℕ} {L U : ℤ} (S : Finset (RectanglePoint N L
   left_inv := by rintro ⟨⟨⟨k, z⟩, h⟩, rfl⟩; rfl
   right_inv := fun _ => rfl
 
+open Classical in
 private theorem rectangle_col_fiber_card {N : ℕ} {L U : ℤ}
     (S : Finset (RectanglePoint N L U)) (n : Fin N) :
     Fintype.card {i : RectangleMinorIndex S // rectangleColBlock i = n.castSucc} =
@@ -84,6 +92,7 @@ private theorem rectangle_col_fiber_card {N : ℕ} {L U : ℤ}
       (rectangleRowFiberEquiv S n)
   exact (Fintype.card_congr e).trans (Fintype.card_coe _)
 
+open Classical in
 private theorem rectangle_row_fiber_card_zero {N : ℕ} {L U : ℤ}
     (S : Finset (RectanglePoint N L U)) (n : Fin N) (hn : n.val = 0) :
     Fintype.card {i : RectangleMinorIndex S // rectangleRowBlock i = n.castSucc} = 1 := by
@@ -101,6 +110,7 @@ private theorem rectangle_row_fiber_card_zero {N : ℕ} {L U : ℤ}
     show i.castSucc = n.castSucc ↔ i = n from Fin.castSucc_inj)
   exact (Fintype.card_congr e).trans (Fintype.card_subtype_eq n)
 
+open Classical in
 private theorem rectangle_row_fiber_card_succ {N : ℕ} {L U : ℤ}
     (S : Finset (RectanglePoint N L U)) (n k : Fin N) (hk : k.val + 1 = n.val) :
     Fintype.card {i : RectangleMinorIndex S // rectangleRowBlock i = n.castSucc} =
@@ -118,6 +128,7 @@ private theorem rectangle_row_fiber_card_succ {N : ℕ} {L U : ℤ}
            fun h => Fin.ext (by rw [h]; exact hk)⟩)).trans (rectangleRowFiberEquiv S k)
     exact (Fintype.card_congr e).trans (Fintype.card_coe _)
 
+open Classical in
 /-- A permutation respecting the support blocks forces the triangular layer counts. -/
 theorem rectangle_balanced_of_block_matching {N : ℕ} {L U : ℤ}
     {S : Finset (RectanglePoint N L U)} (σ : Equiv.Perm (RectangleMinorIndex S))
@@ -141,6 +152,7 @@ theorem rectangle_balanced_of_block_matching {N : ℕ} {L U : ℤ}
       omega
   exact fun n => hb n.val n.isLt
 
+open Classical in
 /-- Every unbalanced optional subset has zero forced minor. -/
 theorem rectangle_forcedMinor_zero_of_unbalanced {N : ℕ} {L U : ℤ}
     (g : ℤ → Fin N → ℝ) (S : Finset (RectanglePoint N L U)) (h : ¬rectangleBalanced S) :

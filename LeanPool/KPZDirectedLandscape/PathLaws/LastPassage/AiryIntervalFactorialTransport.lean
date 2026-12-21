@@ -397,7 +397,8 @@ theorem sumDistinctPoints_eq_coordinate (t a b : ℝ) (hab : a ≤ b)
     _ = _ := interval_tuple_sum_eq_coordinate t a b hab L n f
 
 /-- Transport the singleton-time Liao observable of Aggarwal–Huang (2.1)
-to the measurable interval configuration law in Dauvergne–Virág Proposition 5.4 for a test that vanishes outside the interval. -/
+to the measurable interval configuration law in Dauvergne–Virág Proposition 5.4 for a test that
+vanishes outside the interval. -/
 theorem lintegral_sumDistinctPoints_eq_coordinate (t a b : ℝ) (hab : a ≤ b)
     (μ : Measure (AiryIntervalSource t)) (n : ℕ)
     (f : (Fin 2 × Fin n → ℝ) → ℝ≥0∞) (hf : Measurable f)

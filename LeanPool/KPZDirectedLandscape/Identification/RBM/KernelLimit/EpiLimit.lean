@@ -66,10 +66,12 @@ private theorem klFirst_eq_sInf (t : Ioi (0 : ℝ)) (x u : ℝ) (p : ℝ → ℝ
           exact ⟨r, List.mem_cons_of_mem _ hr, hy⟩
       rw [ite_eq_right h, he, klFirst_eq_sInf t x u p L hL']
 
+open Classical in
 theorem pairwise_klSites (h : FiniteWedge) :
     ((klSiteList h).map (klSite h)).Pairwise (fun p q => p.1 < q.1) :=
   List.pairwise_map.mpr ((pairwise_klSiteList h).imp fun hab => neg_lt_neg hab)
 
+open Classical in
 private theorem nqrEpiHitIntegrand_eq_klFirst (h : FiniteWedge) (hh : ∀ y : h.sites, y.val ≤ 0)
     (t : Ioi (0 : ℝ)) (x v u : ℝ) (f : C(ℝ, ℝ)) :
     nqrEpiHitIntegrand h t x v u f =
@@ -91,10 +93,12 @@ private theorem nqrEpiHitIntegrand_eq_klFirst (h : FiniteWedge) (hh : ∀ y : h.
   rw [klFirst_eq_sInf t x u _ _ (pairwise_klSites h), ← hs]
   rfl
 
+open Classical in
 theorem klHeat_neg (r ρ : ℝ) : klHeat r (-ρ) = klHeat r ρ := by
   unfold klHeat
   rw [neg_sq]
 
+open Classical in
 /-- Semigroup property: heat flow for time `r` moves `x` to `x + r` in `S_{−t,x}`. -/
 theorem integral_klHeat_mul_profile (t : Ioi (0 : ℝ)) (x : ℝ) {r : ℝ} (hr : 0 < r) (y u : ℝ) :
     ∫ z, klHeat r (z - y) * nqrAiryProfile t x (z - u) = nqrAiryProfile t (x + r) (y - u) := by
@@ -108,6 +112,7 @@ theorem integral_klHeat_mul_profile (t : Ioi (0 : ℝ)) (x : ℝ) {r : ℝ} (hr 
   simp only
   rw [e, neg_add, sub_eq_add_neg]
 
+open Classical in
 /-- `e^{−cv} min(1, e^{2cv}) ≤ e^{−c|v|}`. -/
 theorem exp_mul_klWeight_le {c : ℝ} (v : ℝ) :
     Real.exp (-c * v) * klWeight (2 * c) v ≤ Real.exp (-(c * |v|)) := by
@@ -121,12 +126,14 @@ theorem exp_mul_klWeight_le {c : ℝ} (v : ℝ) :
     congr 1
     ring
 
+open Classical in
 theorem integrable_exp_neg_mul_abs {c : ℝ} (hc : 0 < c) :
     Integrable fun v : ℝ => Real.exp (-(c * |v|)) := by
   have h := (integrable_exp_neg_abs_sub 0).comp_mul_left' hc.ne'
   refine h.congr (Eventually.of_forall fun v => ?_)
   simp only [zero_sub, abs_neg, abs_mul, abs_of_pos hc]
 
+open Classical in
 private theorem kl_fubini (t : Ioi (0 : ℝ)) (x u : ℝ) {r : ℝ} (hr : 0 < r) {H : ℝ → ℝ}
     (hH : Measurable H)
     (hb : ∀ lam : ℝ, 0 ≤ lam → ∃ C : ℝ, 0 ≤ C ∧ ∀ v, |H v| ≤ C * klWeight lam v) :
@@ -177,6 +184,7 @@ private theorem kl_fubini (t : Ioi (0 : ℝ)) (x u : ℝ) {r : ℝ} (hr : 0 < r)
   simp only
   ring
 
+open Classical in
 /-- The hitting part of NQR's limit kernel, with the Brownian motion started at the first site. -/
 theorem integral_nqrAiryOp_mul_epi (h : FiniteWedge) (hh : ∀ y : h.sites, y.val ≤ 0)
     (t : Ioi (0 : ℝ)) (x u x' u' : ℝ) {p : ℝ × ℝ} {L : List (ℝ × ℝ)}

@@ -23,16 +23,19 @@ A prefix reads the coordinates in that same order, including its last label.
 @[expose] public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 abbrev Config (N : ℕ) := {x : Fin N → ℤ // StrictAnti x}
 
+open Classical in
 /-- The coordinates from the rightmost particle through label `n`, inclusive. -/
 def particlePrefix {N : ℕ} (y : Config N) (n : Fin N) : List ℤ :=
   List.ofFn (fun k : Fin (n.val + 1) => y.val ⟨k.val, by omega⟩)
 
+open Classical in
 theorem particlePrefix_get {N : ℕ} (y : Config N) (n : Fin N) (j : ℕ)
     (hj : j ≤ n.val) :
     (particlePrefix y n)[j]? = some (y.val ⟨j, by omega⟩) := by

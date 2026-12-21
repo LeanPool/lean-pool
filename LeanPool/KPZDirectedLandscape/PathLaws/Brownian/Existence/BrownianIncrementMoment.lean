@@ -22,7 +22,7 @@ open scoped NNReal
 
 
 /-- The fourth increment moment of the Brownian finite laws is bounded by the
-squared time distance, as used in the continuous-law construction (Krätschmer–Urusov, Proposition 2.1). -/
+squared time distance (Krätschmer–Urusov, Proposition 2.1). -/
 theorem brownian_projectiveFamily_fourth_moment_le :
     ∃ C : ℝ, 0 < C ∧ ∀ u v : ℝ≥0,
       (∫⁻ w, ENNReal.ofReal (abs (w ⟨u, by simp⟩ - w ⟨v, by simp⟩)^4)

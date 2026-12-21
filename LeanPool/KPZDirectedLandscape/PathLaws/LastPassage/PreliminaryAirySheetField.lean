@@ -43,7 +43,8 @@ noncomputable def preliminaryAirySheet {n : ℕ} (f : RowProfiles n) : C(ℝ × 
       continuous_const |>.sub (continuous_const.mul (continuous_snd.sub continuous_fst) |>.mul
       continuous_const))⟩
 
-/-- DOV §8: at ordered physical endpoints the preliminary sheet uses the literal last-passage interval. -/
+/-- DOV §8: at ordered physical endpoints the preliminary sheet uses the literal last-passage
+interval. -/
 theorem preliminaryAirySheet_apply {n : ℕ} (f : RowProfiles n) (x y : ℝ)
     (hxy : airySheetPhysicalStart ⟨n + 1, Nat.succ_pos n⟩ x ≤
       rescaledMelonTime ⟨n + 1, Nat.succ_pos n⟩ y) :

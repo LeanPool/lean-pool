@@ -97,7 +97,8 @@ private theorem continuous_normalizedLength {k : ℕ} :
     j.succ))).sub
     ((continuous_eval).comp (((continuous_apply j).comp continuous_fst.fst).prodMk (hc j.castSucc)))
 
-/-- The last-passage value of DOV §2.1, E:jump, is jointly continuous in profiles and ordered endpoints. -/
+/-- The last-passage value of DOV §2.1, E:jump, is jointly continuous in profiles and ordered
+endpoints. -/
 theorem continuous_lastPassage {k : ℕ} :
     Continuous (fun p : RowProfiles k × TimeInterval => lastPassage p.1 p.2) := by
   -- The affine map takes the fixed compact unit simplex onto each weak simplex.

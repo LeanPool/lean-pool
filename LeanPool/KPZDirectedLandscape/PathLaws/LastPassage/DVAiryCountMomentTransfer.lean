@@ -370,7 +370,8 @@ theorem detrended_clock_ray_count_variance_log_bound :
   rw [(detrended_clock_ray_count_moments s a P hP).2.2.2.2.2.2]
   exact (h a ha).2
 
-/-- The closed-ray factorial moments follow from `detrended_clock_ray_first_two_factorial_moments` and `detrended_clock_ray_closed_count_ae_eq` (DV equation (3)). -/
+/-- The closed-ray factorial moments follow from `detrended_clock_ray_first_two_factorial_moments`
+and `detrended_clock_ray_closed_count_ae_eq` (DV equation (3)). -/
 theorem detrended_clock_ray_first_two_factorial_moments_closed (s a : ℝ)
     (P : ProbabilityMeasure (ℕ → ℝ))
     (hP : ∀ (r N : ℕ) (rank : Fin 1 → Fin r → ℕ) (hN : ∀ i j, rank i j < N + 1),
@@ -403,7 +404,8 @@ theorem detrended_clock_ray_first_two_factorial_moments_closed (s a : ℝ)
     (integral_congr_ae heq).symm.trans h.2.2.2.2.1,
     (integral_congr_ae hf).symm.trans h.2.2.2.2.2⟩
 
-/-- The closed-ray mean and variance follow from `detrended_clock_ray_count_moments` and `detrended_clock_ray_closed_count_ae_eq` (DV Lemma 5.1). -/
+/-- The closed-ray mean and variance follow from `detrended_clock_ray_count_moments` and
+`detrended_clock_ray_closed_count_ae_eq` (DV Lemma 5.1). -/
 theorem detrended_clock_ray_count_moments_closed (s a : ℝ)
     (P : ProbabilityMeasure (ℕ → ℝ))
     (hP : ∀ (r N : ℕ) (rank : Fin 1 → Fin r → ℕ) (hN : ∀ i j, rank i j < N + 1),
@@ -434,7 +436,9 @@ theorem detrended_clock_ray_count_moments_closed (s a : ℝ)
     (integral_congr_ae heq).symm.trans h.2.2.2.2.2.1,
     (variance_congr heq).symm.trans h.2.2.2.2.2.2⟩
 
-/-- Finite count variances converge to the closed-ray variance by `tendsto_finite_actual_clock_ray_variance` and `detrended_clock_ray_closed_count_ae_eq` (DV equation (3)). -/
+/-- Finite count variances converge to the closed-ray variance by
+`tendsto_finite_actual_clock_ray_variance` and `detrended_clock_ray_closed_count_ae_eq` (DV equation
+(3)). -/
 theorem tendsto_finite_actual_clock_ray_variance_closed (s a : ℝ)
     (P : ProbabilityMeasure (ℕ → ℝ))
     (hP : ∀ (r N : ℕ) (rank : Fin 1 → Fin r → ℕ) (hN : ∀ i j, rank i j < N + 1),
@@ -455,7 +459,8 @@ theorem tendsto_finite_actual_clock_ray_variance_closed (s a : ℝ)
   rw [← variance_congr heq]
   exact tendsto_finite_actual_clock_ray_variance s a P hP
 
-/-- The closed-ray centered exponential input follows from `detrended_clock_ray_count_centered_mgf` and `detrended_clock_ray_closed_count_ae_eq` (DV Lemma 5.2). -/
+/-- The closed-ray centered exponential input follows from `detrended_clock_ray_count_centered_mgf`
+and `detrended_clock_ray_closed_count_ae_eq` (DV Lemma 5.2). -/
 theorem detrended_clock_ray_count_centered_mgf_closed (s a z : ℝ)
     (P : ProbabilityMeasure (ℕ → ℝ))
     (hP : ∀ (r N : ℕ) (rank : Fin 1 → Fin r → ℕ) (hN : ∀ i j, rank i j < N + 1),
@@ -487,7 +492,9 @@ theorem detrended_clock_ray_count_centered_mgf_closed (s a z : ℝ)
   rw [← integral_congr_ae hexp, ← variance_congr heq]
   exact h.2
 
-/-- The closed-ray logarithmic variance bound follows from `detrended_clock_ray_count_variance_log_bound` and `detrended_clock_ray_closed_count_ae_eq` (DV Lemma 5.1(ii)). -/
+/-- The closed-ray logarithmic variance bound follows from
+`detrended_clock_ray_count_variance_log_bound` and `detrended_clock_ray_closed_count_ae_eq` (DV
+Lemma 5.1(ii)). -/
 theorem detrended_clock_ray_count_variance_log_bound_closed :
     ∃ c₁ c₂ : ℝ, 0 < c₁ ∧ 0 < c₂ ∧ ∀ (s a : ℝ), 1 ≤ a →
     ∀ (P : ProbabilityMeasure (ℕ → ℝ)),

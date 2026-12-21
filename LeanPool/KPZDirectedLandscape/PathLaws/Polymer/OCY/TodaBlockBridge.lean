@@ -128,7 +128,8 @@ theorem toda_disjoint_bond_weight_congr (N : ℕ) (a b : ℝ)
     have hc : i.castSucc ∉ I := fun hx => hi (Or.inr hx)
     simp [hi, h _ hs, h _ hc]
 
-/-- Corwin–Hammond, `RNFKeqnSpec`: the Toda tilt of the supplied `brownianBridgeLaw` measures, conditioned
+/-- Corwin–Hammond, `RNFKeqnSpec`: the Toda tilt of the supplied `brownianBridgeLaw` measures,
+conditioned
 on the complementary coordinates, has the block law tilted by its incident bonds.
 For zero-start Brownian input the coordinate bridges have the specified endpoints. -/
 theorem exists_block_bridge_disintegration (N : ℕ) {a b : ℝ} (hab : a < b)

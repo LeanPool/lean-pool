@@ -155,7 +155,7 @@ private theorem ae_tendsto_dyadicCoordinates {Ω : Type*} [MeasurableSpace Ω]
             ENNReal.ofReal_pow (show 0 ≤ (1 / 4 : ℝ) by norm_num), hr] using
             ENNReal.ofReal_le_ofReal hreal
     have hsum : (∑' n, P (B n)) < ⊤ :=
-      (ENNReal.tsum_le_tsum hbound).trans_lt (by
+      (tsum_le_tsum hbound).trans_lt (by
         rw [ENNReal.tsum_mul_left]
         exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top
           (tsum_geometric_lt_top.mpr (by norm_num)))

@@ -18,10 +18,11 @@ import Mathlib.Probability.ConditionalProbability
 @[expose] public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 theorem rectangle_gap_iff {N m : ℕ} (labels : Fin m ↪ Fin N) (a : Fin m → ℝ)
     {L U : ℤ} (hU : ∀ i, ⌊a i⌋ ≤ U) {A : ParticleArray N}
     (hA : A ∈ rectangleArrays N L U) (hi : arrayInterlaces A) :
@@ -45,11 +46,13 @@ theorem rectangle_gap_iff {N m : ℕ} (labels : Fin m ↪ Fin N) (a : Fin m → 
     exact (not_lt_of_ge ((Int.cast_le.mpr hm).trans (mem_gapWindow.mp z.property).2))
       (h z.val.1)
 
+open Classical in
 noncomputable def rectangleGapWeight {N m : ℕ} (t : ℝ≥0) (y : Config N)
     (labels : Fin m ↪ Fin N) (a : Fin m → ℝ) (L U : ℤ) : ℝ :=
   ∑ A ∈ rectangleArrays N L U with arrayInterlaces A ∧
     (∀ i, a i < (arrayEdge A (labels i) : ℝ)), arrayTerminalWeight (bfpsTerminal t y) A
 
+open Classical in
 /-- The normalized gap weight is a finite determinant on the fixed window. -/
 theorem rectangle_gap_weight_div {N m : ℕ} (t : ℝ≥0) (y : Config N)
     (labels : Fin m ↪ Fin N) (a : Fin m → ℝ) {L U : ℤ}

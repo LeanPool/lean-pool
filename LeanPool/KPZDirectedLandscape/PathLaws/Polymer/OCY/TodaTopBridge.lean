@@ -92,7 +92,8 @@ private theorem potential_split {a b : ℝ} {N : ℕ}
     simp [potential, remainderPotential, topPotential, Fin.sum_univ_succ,
       Fin.castSucc_succ, add_comm]
 
-/-- Corwin–Hammond, `RNFKeqnSpec`: under the literal Toda tilt of independent supplied `brownianBridgeLaw`
+/-- Corwin–Hammond, `RNFKeqnSpec`: under the literal Toda tilt of independent supplied
+`brownianBridgeLaw`
 measures, the conditional top path has only the top-bond tilt. For zero-start
 Brownian input, the coordinate bridges have the specified endpoints.
 All time integrals and real normalizers are integrable, and the normalizers

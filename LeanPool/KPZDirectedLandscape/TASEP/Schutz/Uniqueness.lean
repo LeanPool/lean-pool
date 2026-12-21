@@ -26,10 +26,11 @@ target configuration to a scalar homogeneous equation for their difference. -/
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private theorem schutz_homogeneous_eq_zero {f : ℝ → ℝ} (rate : ℝ)
     (hc : Continuous f) (hzero : f 0 = 0)
     (hd : ∀ s > 0, HasDerivAt f (-rate * f s) s) {t : ℝ} (ht : 0 ≤ t) :
@@ -53,6 +54,7 @@ private theorem schutz_homogeneous_eq_zero {f : ℝ → ℝ} (rate : ℝ)
     (sub_eq_zero.mp hdiff).trans hgzero
   exact (mul_eq_zero.mp hgt).resolve_left (Real.exp_ne_zero _)
 
+open Classical in
 private theorem schutz_forwardRates_sub {N : ℕ} (p q : Config N → ℝ)
     (x : Config N) (hin : ∀ i, attemptLeft x i ≠ x → p (attemptLeft x i) = q (attemptLeft x i)) :
     forwardRates p x - forwardRates q x =
@@ -73,6 +75,7 @@ private theorem schutz_forwardRates_sub {N : ℕ} (p q : Config N → ℝ)
   · simp only [h, ite_false, one_mul]
     ring
 
+open Classical in
 theorem schutz_eq_of_predecessor_eq {N : ℕ} (y x : Config N)
     (hin : ∀ (i : Fin N), attemptLeft x i ≠ x → ∀ t : ℝ≥0,
       (law t y).real {attemptLeft x i} = schutzDet t y (attemptLeft x i).val)

@@ -114,7 +114,8 @@ theorem physical_airy_occupied_indicator_bound (x : ℝ) :
   · rw [indicator_of_notMem (show u ∉ Ioi (0 : ℝ) from hu), abs_zero]
     exact mul_nonneg hC (Real.exp_nonneg _)
 
-/-- By `continuous_airyContour`, the zero extension of the occupied profile is continuous at positive
+/-- By `continuous_airyContour`, the zero extension of the occupied profile is continuous at
+positive
 spectral parameters. This is the pointwise condition used in the Gaussian
 approximation associated with the DV §5 count moments. -/
 theorem physical_airy_occupied_indicator_continuousAt (x : ℝ) {u : ℝ} (hu : 0 < u) :

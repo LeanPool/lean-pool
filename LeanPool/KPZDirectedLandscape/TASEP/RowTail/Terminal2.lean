@@ -20,10 +20,11 @@ for every diagonal length is obtained before the series is regrouped. -/
 
 public section
 
-open scoped BigOperators Classical NNReal
+open scoped BigOperators NNReal
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 theorem rowTail_schutzF_summable_norm (k : ℕ) (n : ℤ) (t : ℝ≥0) (z : ℤ) :
     Summable (fun d : Fin k → ℕ => ‖schutzF n t (z + (∑ j, d j : ℕ))‖) := by
   obtain ⟨B, hB, hs, hb⟩ := schutzF_tail_majorant n z t
@@ -31,6 +32,7 @@ theorem rowTail_schutzF_summable_norm (k : ℕ) (n : ℤ) (t : ℝ≥0) (z : ℤ
   rw [norm_norm, Real.norm_eq_abs]
   exact hb t le_rfl _
 
+open Classical in
 theorem rowTail_schutzF_hasSum (k : ℕ) (n : ℤ) (t : ℝ≥0) (z : ℤ) :
     HasSum (fun d : Fin k → ℕ => schutzF n t (z + (∑ j, d j : ℕ)))
       (schutzF (n + k) t z) := by

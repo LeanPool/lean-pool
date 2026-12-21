@@ -580,7 +580,8 @@ theorem compact_propagation_fredholm_expansion {X : Type*} [MeasurableSpace X]
   exact tendsto_nhds_unique ((continuous_id.matrix_det).continuousAt.tendsto.comp
     ((tendsto_const_nhds.sub (hMlim false)).add (hMlim true)))
     (hFl.congr' (Eventually.of_forall hdet))
-/-- Box restriction equals zero extension by `Measure.restrict_pi_pi` and `Matrix.det_eq_zero_of_column_eq_zero`. -/
+/-- Box restriction equals zero extension by `Measure.restrict_pi_pi` and
+`Matrix.det_eq_zero_of_column_eq_zero`. -/
 theorem integral_box_fredholm_coefficient {X : Type*} [MeasurableSpace X]
     (μ : Measure X) [SigmaFinite μ] (S : Set X) (hS : MeasurableSet S)
     (K : X → X → ℝ) (m : ℕ)

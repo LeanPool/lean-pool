@@ -163,7 +163,7 @@ theorem isTightMeasureSet_iff_window_restrictions_provider
     calc
       P.toMeasure (⋃ m : ℕ, restrictToWindow m ⁻¹' (K m)ᶜ) ≤
           ∑' m : ℕ, P.toMeasure (restrictToWindow m ⁻¹' (K m)ᶜ) := measure_iUnion_le _
-      _ ≤ ∑' m : ℕ, δ m := ENNReal.tsum_le_tsum fun m => by
+      _ ≤ ∑' m : ℕ, δ m := tsum_le_tsum fun m => by
         rw [← Measure.map_apply (continuous_restrictToWindow_provider m).measurable
           (hK m).measurableSet.compl]
         exact hb m P hP
@@ -202,7 +202,7 @@ theorem isTightMeasureSet_finite_profiles_of_marginals_provider
     P.toMeasure (⋃ i : ι, (fun f : ι → C(ℝ, ℝ) => f i) ⁻¹' (K i)ᶜ) ≤
         ∑' i : ι, P.toMeasure ((fun f : ι → C(ℝ, ℝ) => f i) ⁻¹' (K i)ᶜ) :=
       measure_iUnion_le _
-    _ ≤ ∑' i : ι, δ i := ENNReal.tsum_le_tsum fun i => by
+    _ ≤ ∑' i : ι, δ i := tsum_le_tsum fun i => by
       rw [← Measure.map_apply (measurable_pi_apply i) (hK i).measurableSet.compl]
       exact hbound i P hP
     _ ≤ ε := hsum.le

@@ -23,18 +23,21 @@ so the same convergent majorant works on each bounded interval.
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology Nat
+open scoped BigOperators ENNReal NNReal Topology Nat
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 /-- The factorial term in the real extension of the Poisson series. -/
 @[expose] noncomputable def attemptSeriesWeight (s : ℝ) (k : ℕ) : ℝ :=
   s ^ k / k !
 
+open Classical in
 /-- Real extension of a sum of Poisson weights against count coefficients. -/
 @[expose] noncomputable def attemptMassSeries (c : ℕ → ℝ) (s : ℝ) : ℝ :=
   Real.exp (-s) * ∑' k, attemptSeriesWeight s k * c k
 
+open Classical in
 theorem norm_attemptSeriesWeight_mul_le {c R s : ℝ} (hc : ‖c‖ ≤ 1) (hs : ‖s‖ ≤ R)
     (k : ℕ) : ‖attemptSeriesWeight s k * c‖ ≤ attemptSeriesWeight R k := by
   have hR : 0 ≤ R := (norm_nonneg _).trans hs
@@ -46,19 +49,23 @@ theorem norm_attemptSeriesWeight_mul_le {c R s : ℝ} (hc : ‖c‖ ≤ 1) (hs :
       rw [mul_one, attemptSeriesWeight]
       exact div_le_div_of_nonneg_right (pow_le_pow_left₀ (norm_nonneg s) hs _) (by positivity)
 
+open Classical in
 theorem summable_attemptSeriesWeight (s : ℝ) : Summable (attemptSeriesWeight s) :=
   NormedSpace.expSeries_div_summable s
 
+open Classical in
 theorem summable_attemptSeriesWeight_mul (c : ℕ → ℝ) (hc : ∀ k, ‖c k‖ ≤ 1) (s : ℝ) :
     Summable fun k => attemptSeriesWeight s k * c k :=
   (summable_attemptSeriesWeight ‖s‖).of_norm_bounded
     (fun k => norm_attemptSeriesWeight_mul_le (hc k) le_rfl k)
 
+open Classical in
 theorem norm_attemptCountMass_le_one {N : ℕ} [Nonempty (Fin N)] (y : Config N)
     (A : Set (Config N)) (k : ℕ) : ‖attemptCountMass y A k‖ ≤ 1 := by
   rw [Real.norm_of_nonneg (attemptCountMass_nonneg y A k)]
   exact attemptCountMass_le_one y A k
 
+open Classical in
 theorem law_real_eq_attemptMassSeries {N : ℕ} [Nonempty (Fin N)] (hN : 0 < N)
     (t : ℝ≥0) (y : Config N) (A : Set (Config N)) :
     (law t y).real A = attemptMassSeries (attemptCountMass y A) ((N : ℝ) * (t : ℝ)) := by

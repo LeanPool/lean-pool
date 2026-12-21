@@ -20,10 +20,11 @@ import Mathlib.Probability.ConditionalProbability
 @[expose] public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private theorem biorthogonalKernel_eq_zero_of_below {N : ℕ} (t : ℝ) (y : Config N)
     {L : ℤ} (hL : ∀ j : Fin N, L ≤ y.val j - (N : ℤ))
     (p q : Fin N × ℤ) (hp : p.2 < L) (hpq : p.2 ≤ q.2) :
@@ -41,6 +42,7 @@ private theorem biorthogonalKernel_eq_zero_of_below {N : ℕ} (t : ℝ) (y : Con
   have hpN := p.1.isLt
   rw [psiMode_eq_zero_of_lt _ _ _ _ (by omega), zero_mul]
 
+open Classical in
 theorem gap_minor_eq_zero_of_repeat {m k : ℕ} (K : (Fin m × ℤ) → (Fin m × ℤ) → ℝ)
     (z : Fin k → Fin m × ℤ) {i j : Fin k} (hij : i ≠ j) (hz : z i = z j) :
     Fredholm.minor K z = 0 := by
@@ -48,17 +50,20 @@ theorem gap_minor_eq_zero_of_repeat {m k : ℕ} (K : (Fin m × ℤ) → (Fin m �
   funext l
   exact congrArg (fun u => K u (z l)) hz
 
+open Classical in
 /-- Extend the kernel on the finite gap window by zero in both arguments. -/
 noncomputable def gapWindowKernel {m : ℕ} (a : Fin m → ℝ) (L : ℤ)
     (K : (Fin m × ℤ) → (Fin m × ℤ) → ℝ) (u v : Fin m × ℤ) : ℝ :=
   if u ∈ gapWindow a L ∧ v ∈ gapWindow a L then K u v else 0
 
+open Classical in
 theorem gapWindowKernel_support {m : ℕ} (a : Fin m → ℝ) (L : ℤ)
     (K : (Fin m × ℤ) → (Fin m × ℤ) → ℝ) (u v : Fin m × ℤ)
     (h : u ∉ gapWindow a L ∨ v ∉ gapWindow a L) :
     gapWindowKernel a L K u v = 0 := by
   rw [gapWindowKernel, ite_eq_right (fun hc => h.elim (fun hu => hu hc.1) (fun hv => hv hc.2))]
 
+open Classical in
 private theorem gap_minor_eq_zero_of_below {N m k : ℕ} (t : ℝ) (y : Config N)
     (labels : Fin m ↪ Fin N) {L : ℤ} (hL : ∀ j : Fin N, L ≤ y.val j - (N : ℤ))
     (z : Fin k → Fin m × ℤ) (hz : ∃ i, (z i).2 < L) :
@@ -73,6 +78,7 @@ private theorem gap_minor_eq_zero_of_below {N m k : ℕ} (t : ℝ) (y : Config N
   exact biorthogonalKernel_eq_zero_of_below t y hL _ _
     ((hj i (Set.mem_univ _)).trans_lt hi) (hj l (Set.mem_univ _))
 
+open Classical in
 private theorem gap_window_minor_indicator {N m k : ℕ} (t : ℝ) (y : Config N)
     (labels : Fin m ↪ Fin N) (a : Fin m → ℝ) {L : ℤ}
     (hL : ∀ j : Fin N, L ≤ y.val j - (N : ℤ)) :
@@ -106,6 +112,7 @@ private theorem gap_window_minor_indicator {N m k : ℕ} (t : ℝ) (y : Config N
         ⟨i, lt_of_not_ge (fun h => hi (mem_gapWindow.mpr ⟨h, hs i (Set.mem_univ _)⟩))⟩
     · exact Set.indicator_of_notMem hs _
 
+open Classical in
 theorem fredholm_gap_eq_window {N m : ℕ} (t : ℝ) (y : Config N)
     (labels : Fin m ↪ Fin N) (a : Fin m → ℝ) (L : ℤ)
     (hL : ∀ j : Fin N, L ≤ y.val j - (N : ℤ)) :

@@ -19,10 +19,11 @@ import Mathlib.Tactic.Ring
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private theorem discrete_circle_normalization (t : ℝ) (k d b : ℤ)
     (r : Set.Ioo (0 : ℝ) 1) :
     (Complex.exp ((t : ℂ) / 2) * (2 : ℂ) ^ (-b)) *
@@ -40,6 +41,7 @@ private theorem discrete_circle_normalization (t : ℝ) (k d b : ℤ)
   simp only [zpow_neg, div_eq_mul_inv, mul_inv]
   ring
 
+open Classical in
 theorem discrete_s_contours (t : ℝ) (n : ℕ+) (x z : ℤ) (r : Set.Ioo (0 : ℝ) 1) :
     (discreteS t n x z : ℂ) =
       (∮ w in C(0, r.val), (1 - w) ^ n.val *

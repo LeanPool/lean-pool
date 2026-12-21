@@ -30,7 +30,8 @@ namespace PathLaws
 open Filter MeasureTheory Set
 open scoped Topology ENNReal NNReal
 
-/-- `prop:polyexist / prop:conv:weak (Billingsley tightness)`. A family of continuous interval laws is tight exactly when initial tails and short-increment tails vanish uniformly. -/
+/-- `prop:polyexist / prop:conv:weak (Billingsley tightness)`. A family of continuous interval laws
+is tight exactly when initial tails and short-increment tails vanish uniformly. -/
 theorem isTightMeasureSet_continuousMap_Icc_iff_provider :
     ∀ (a b : ℝ) (hab : a ≤ b) (S : Set (ProbabilityMeasure C(Icc a b, ℝ))),
       IsTightMeasureSet ((fun P : ProbabilityMeasure C(Icc a b, ℝ) ↦
@@ -94,7 +95,7 @@ theorem isTightMeasureSet_continuousMap_Icc_iff_provider :
       (P : Measure C(Icc a b, ℝ)) Kᶜ ≤ _ := measure_mono hcover
       _ ≤ _ := measure_union_le _ _
       _ ≤ q 0 + ∑' n : ℕ, q (n + 1) := add_le_add (hM P hP)
-        ((measure_iUnion_le _).trans (ENNReal.tsum_le_tsum fun n => htail n P hP))
+        ((measure_iUnion_le _).trans (tsum_le_tsum fun n => htail n P hP))
       _ = ∑' n : ℕ, q n := (tsum_eq_zero_add' (ENNReal.summable (f := fun n => q (n + 1)))).symm
       _ ≤ ρ := hsum.le
 

@@ -99,7 +99,7 @@ theorem point_tendstoInMeasure {n : ℕ} (P : Measure (R.Model 1 n))
       ((measurable_L_eval u k).comp measurable_atZero)).aestronglyMeasurable
   change eLpNorm (fun M : R.Model 1 n =>
     F (R.atTemperature M β) u k - L (R.atZero M) u k) 1 P ≤ _
-  rw [eLpNorm_one_eq_lintegral_enorm hm]
+  rw [eLpNorm_one_eq_lintegral_eNorm hm]
   exact lintegral_mono (fun M => point_error_le M β k hu)
 
 /-- Finite vectors converge in probability when their coordinates do;

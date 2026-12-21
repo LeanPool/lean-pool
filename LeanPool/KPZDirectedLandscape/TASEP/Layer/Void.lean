@@ -19,8 +19,9 @@ public section
 namespace KPZDirectedLandscape.TASEP
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
+open Classical in
 /-- The unnormalized sum of signed weights of configurations avoiding `A`. -/
 theorem signed_layer_void {β γ : Type*} [Fintype β] [Fintype γ]
     [DecidableEq β] [DecidableEq γ]

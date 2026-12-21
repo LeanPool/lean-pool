@@ -29,7 +29,8 @@ local macro "paddedLaw" : term =>
   `(fun n : ℕ => (rescaledBrownianMelonLaw ⟨n + 1, Nat.succ_pos n⟩).map
     (fun f i => if h : i < n + 1 then f ⟨i, h⟩ else 0))
 
-/-- DOV `L:mod-sk` and `P:mod-land`: apply `airySheet_actual_dyadic_edge_bounds_of_deps` to the actual sheet laws. -/
+/-- DOV `L:mod-sk` and `P:mod-land`: apply `airySheet_actual_dyadic_edge_bounds_of_deps` to the
+actual sheet laws. -/
 theorem airySheet_actual_dyadic_edge_bounds
     (L : ProbabilityMeasure LineEnsemble) (hL : Tendsto paddedLaw atTop (𝓝 L))
     (σ : ProbabilityMeasure Sheet) (hσ : IsAirySheetLaw L σ)

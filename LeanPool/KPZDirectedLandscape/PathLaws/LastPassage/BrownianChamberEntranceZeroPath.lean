@@ -192,7 +192,7 @@ theorem brownianChamberEntranceWindow_geometric_tail_summable (n : ℕ)
   -- Sum the individual Markov bounds and factor out their finite constant.
   calc
     _ ≤ ∑' k : ℕ, ENNReal.ofReal ((r : ℝ) ^ k) * C := by
-      apply ENNReal.tsum_le_tsum
+      apply tsum_le_tsum
       intro k
       have h := brownianChamberEntranceWindow_scaled_tail n (r ^ k) (pow_pos hr k) ε hε
       simpa only [NNReal.coe_pow, C, M, div_eq_mul_inv, mul_assoc] using h

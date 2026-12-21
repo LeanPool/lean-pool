@@ -21,10 +21,11 @@ label vector occurs, and its fold returns the initial configuration.
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private theorem poisson_singletons_tsum_one (r : ℝ≥0) :
     ∑' k : ℕ, poissonMeasure r {k} = 1 := by
   simp_rw [poissonMeasure_singleton]
@@ -33,6 +34,7 @@ private theorem poisson_singletons_tsum_one (r : ℝ≥0) :
   simpa only [Real.toNNReal_one] using
     (hasSum_one_poissonMeasure r).toNNReal (fun _ => by positivity)
 
+open Classical in
 theorem law_isProbabilityMeasure {N : ℕ} (t : ℝ≥0) (y : Config N) :
     IsProbabilityMeasure (law t y) := by
   by_cases hN : 0 < N
@@ -45,13 +47,16 @@ theorem law_isProbabilityMeasure {N : ℕ} (t : ℝ≥0) (y : Config N) :
   · rw [law_of_not_pos hN]
     infer_instance
 
+open Classical in
 private theorem poisson_singleton_zero_rate_zero : poissonMeasure 0 {0} = 1 := by
   simp [poissonMeasure_singleton]
 
+open Classical in
 private theorem poisson_singleton_zero_rate_of_ne_zero {k : ℕ} (hk : k ≠ 0) :
     poissonMeasure 0 {k} = 0 := by
   simp [poissonMeasure_singleton, zero_pow hk]
 
+open Classical in
 theorem law_zero {N : ℕ} (y : Config N) : law 0 y = Measure.dirac y := by
   by_cases hN : 0 < N
   · ext s hs

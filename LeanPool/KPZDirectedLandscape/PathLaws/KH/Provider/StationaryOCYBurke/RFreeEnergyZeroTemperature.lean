@@ -17,14 +17,21 @@ public import LeanPool.KPZDirectedLandscape.PathLaws.KH.Provider.StationaryOCYBu
 @[expose] public section
 
 /-! Proof provider for `PathLaws.StationaryOCY.R.free_energy_zero_temperature`, the frozen anchor
-`PathLaws/Frozen/KH/StationaryOCYBurke/RFreeEnergyZeroTemperature.lean`. Source: Separate R input to be proved: compact-uniform convergence of F_u^(alpha,beta) to L_u^alpha in every finite positive moment; R, `FE_blpp`, `unif_Lp0`. The terminal strength alpha is arbitrary real. For each beta, measurability and finiteness of the displayed moment are conclusions. No bound or convergence premise is added. -/
+`PathLaws/Frozen/KH/StationaryOCYBurke/RFreeEnergyZeroTemperature.lean`. Source: Separate R input to
+be proved: compact-uniform convergence of F_u^(alpha,beta) to L_u^alpha in every finite positive
+moment; R, `FE_blpp`, `unif_Lp0`. The terminal strength alpha is arbitrary real. For each beta,
+measurability and finiteness of the displayed moment are conclusions. No bound or convergence
+premise is added. -/
 
 open MeasureTheory ProbabilityTheory Set
 open scoped NNReal Topology ENNReal
 
 namespace PathLaws.StationaryOCY.R
 
-/-- Separate R input to be proved: compact-uniform convergence of F_u^(alpha,beta) to L_u^alpha in every finite positive moment; R, `FE_blpp`, `unif_Lp0`. The terminal strength alpha is arbitrary real. For each beta, measurability and finiteness of the displayed moment are conclusions. No bound or convergence premise is added. -/
+/-- Separate R input to be proved: compact-uniform convergence of F_u^(alpha,beta) to L_u^alpha in
+every finite positive moment; R, `FE_blpp`, `unif_Lp0`. The terminal strength alpha is arbitrary
+real. For each beta, measurability and finiteness of the displayed moment are conclusions. No bound
+or convergence premise is added. -/
 theorem free_energy_zero_temperature_provider (n : ℕ+) (α : ℝ)
     (P : Measure (Model α n.val)) [IsProbabilityMeasure P]
     (hB : ∀ i, IsTwoSidedBrownianReal (fun M => M.val i) P)

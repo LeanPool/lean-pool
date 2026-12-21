@@ -255,7 +255,7 @@ theorem dv_bridge_channel_grid_exit :
     _ ≤ K (⋃ v, A v) := measure_mono hsub
     _ ≤ ∑' v, K (A v) := measure_iUnion_le A
     _ ≤ ∑' _ : Fin (2 * k) × Fin ℓ, ENNReal.ofReal (Real.exp (C * U - d * U ^ 6)) :=
-      ENNReal.tsum_le_tsum hA
+      tsum_le_tsum hA
     _ = _ := by
       rw [tsum_fintype, Finset.sum_const, Finset.card_univ, Fintype.card_prod,
         Fintype.card_fin, Fintype.card_fin, nsmul_eq_mul,
@@ -309,7 +309,7 @@ theorem dv_bridge_clearance_grid_failure :
     _ ≤ K (⋃ r, A r) := measure_mono hsub
     _ ≤ ∑' r, K (A r) := measure_iUnion_le A
     _ ≤ ∑' _ : Fin ℓ, (2 * k : ℕ) * ENNReal.ofReal (4 * Real.exp (-(U ^ 4) / 64)) :=
-      ENNReal.tsum_le_tsum hA
+      tsum_le_tsum hA
     _ = _ := by
       rw [tsum_fintype, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
       push_cast

@@ -15,16 +15,18 @@ Reversal then reindexes a finite sum. -/
 
 public section
 
-open scoped BigOperators Classical
+open scoped BigOperators
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private theorem reverse_endpoint_weight (z w x : ℤ) :
     (2 : ℝ) ^ (z - w) * (2 : ℝ) ^ (w - x) = (2 : ℝ) ^ (z - x) := by
   rw [← zpow_add₀ (by norm_num : (2 : ℝ) ≠ 0)]
   congr 1
   omega
 
+open Classical in
 private theorem reverse_downPay_eq_sum (z : ℤ) (k : ℕ) (x : ℤ) (f : List ℤ → ℝ) :
     reverseDownPay z k x f = ∑ p ∈ reverseDownPaths z k x, (2 : ℝ) ^ (z - x) * f p := by
   induction k generalizing x f with
@@ -52,6 +54,7 @@ private theorem reverse_downPay_eq_sum (z : ℤ) (k : ℕ) (x : ℤ) (f : List �
       exact hne (((reverse_mem_downPaths z k w a).mp ha).2.2.symm.trans
         ((reverse_mem_downPaths z k u a).mp hb).2.2)
 
+open Classical in
 private theorem reverse_upPay_eq_sum (x : ℤ) (k : ℕ) (z : ℤ) (f : List ℤ → ℝ) :
     reverseUpPay x k z f = ∑ p ∈ reverseUpPaths x k z, (2 : ℝ) ^ (z - x) * f p := by
   induction k generalizing z f with
@@ -75,6 +78,7 @@ private theorem reverse_upPay_eq_sum (x : ℤ) (k : ℕ) (z : ℤ) (f : List ℤ
       obtain ⟨b, _hb, hba⟩ := Finset.mem_image.mp hq
       exact hne (List.cons.inj hba).1.symm
 
+open Classical in
 theorem reverse_upPay_eq_downPay (x z : ℤ) (k : ℕ) (f g : List ℤ → ℝ)
     (hpay : ∀ p : List ℤ, p.length = k → f p = g p.reverse) :
     reverseUpPay x k z f = reverseDownPay z k x g := by

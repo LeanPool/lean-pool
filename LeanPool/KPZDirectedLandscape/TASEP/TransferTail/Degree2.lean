@@ -21,10 +21,11 @@ import Mathlib.Probability.ConditionalProbability
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter Polynomial
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private theorem virtual_iterate_eq_polynomial (k : ℕ) :
     ∃ p : Polynomial ℝ, p ≠ 0 ∧ p.natDegree = k ∧
       ∀ z : ℤ, ((anchoredDifferenceInverse 0)^[k] (fun _ => 1)) z = p.eval (z : ℝ) := by
@@ -37,6 +38,7 @@ private theorem virtual_iterate_eq_polynomial (k : ℕ) :
     refine ⟨q, hq, hqd.trans (congrArg (· + 1) hd), fun z => ?_⟩
     rw [Function.iterate_succ_apply', funext he, hqe]
 
+open Classical in
 /-- At or after its birth, a virtual row is a nonzero polynomial of the level-gap degree. -/
 theorem virtualPolynomial_eq_eval_of_le {N : ℕ} (i n : Fin N) (hin : i ≤ n) :
     ∃ p : Polynomial ℝ, p ≠ 0 ∧ p.natDegree = n.val - i.val ∧
@@ -44,6 +46,7 @@ theorem virtualPolynomial_eq_eval_of_le {N : ℕ} (i n : Fin N) (hin : i ≤ n) 
   simpa only [virtualPolynomial, ite_eq_left hin] using
     virtual_iterate_eq_polynomial (n.val - i.val)
 
+open Classical in
 /-- A polynomial evaluated at a fixed translate of a natural site is bounded by
 a constant times the corresponding power of `1 + m`. -/
 theorem polynomial_eval_add_nat_bound (p : Polynomial ℝ) (a : ℝ) :

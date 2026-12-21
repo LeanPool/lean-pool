@@ -19,10 +19,11 @@ import Mathlib.Probability.ConditionalProbability
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private theorem bfps_matrix_inverse_apply {N : ℕ} (M : Matrix (Fin N) (Fin N) ℝ)
     (hM : M.det ≠ 0) : M⁻¹ = M.det⁻¹ • M.adjugate := by
   let hu : IsUnit M.det := isUnit_iff_ne_zero.mpr hM
@@ -30,12 +31,14 @@ private theorem bfps_matrix_inverse_apply {N : ℕ} (M : Matrix (Fin N) (Fin N) 
   congr 1
   rw [← Ring.inverse_unit hu.unit, hu.unit_spec, Ring.inverse_eq_inv]
 
+open Classical in
 private theorem bfps_eventually_rebasedMoment_det_ne_zero {N : ℕ} (t : ℝ≥0)
     (y : Config N) (L : ℤ) (hL : ∀ j : Fin N, L ≤ y.val j - (N : ℤ)) :
     ∀ᶠ U : ℤ in atTop, (rebasedMoment L U (bfpsTerminal t y)).det ≠ 0 := by
   have hd := continuous_id.matrix_det.continuousAt.tendsto.comp (tendsto_rebasedMoment t y L hL)
   exact hd.eventually (isOpen_ne.mem_nhds (bfpsMomentLimit_det_ne_zero t y))
 
+open Classical in
 theorem tendsto_bfps_rebasedMoment_inverse {N : ℕ} (t : ℝ≥0) (y : Config N) (L : ℤ)
     (hL : ∀ j : Fin N, L ≤ y.val j - (N : ℤ)) :
     Tendsto (fun U : ℤ => (rebasedMoment L U (bfpsTerminal t y))⁻¹) atTop
@@ -49,6 +52,7 @@ theorem tendsto_bfps_rebasedMoment_inverse {N : ℕ} (t : ℝ≥0) (y : Config N
   filter_upwards [bfps_eventually_rebasedMoment_det_ne_zero t y L hL] with U hU
   exact (bfps_matrix_inverse_apply _ hU).symm
 
+open Classical in
 theorem bfps_rectangle_moment_det {N : ℕ} (L U : ℤ) (g : ℤ → Fin N → ℝ) :
     let D : Matrix (RectanglePoint N L U) (RectanglePoint N L U) ℝ := 1 - rectangleW
     ((rectangleB * D⁻¹) * rectangleC g).det = (rebasedMoment L U g).det := by
@@ -56,6 +60,7 @@ theorem bfps_rectangle_moment_det {N : ℕ} (L U : ℤ) (g : ℤ → Fin N → �
   rw [← virtual_rebase_matrix_mul_moment_eq_rebasedMoment, Matrix.det_mul,
     virtual_rebase_matrix_det, one_mul]
 
+open Classical in
 theorem bfps_eventually_rectangle_moment_det_ne_zero {N : ℕ} (t : ℝ≥0) (y : Config N) (L : ℤ)
     (hL : ∀ j : Fin N, L ≤ y.val j - (N : ℤ)) :
     ∀ᶠ U : ℤ in atTop,
@@ -64,6 +69,7 @@ theorem bfps_eventually_rectangle_moment_det_ne_zero {N : ℕ} (t : ℝ≥0) (y 
   filter_upwards [bfps_eventually_rebasedMoment_det_ne_zero t y L hL] with U hU
   exact (bfps_rectangle_moment_det L U _).trans_ne hU
 
+open Classical in
 /-- Cancel the same row rebase in the moment inverse and in the observation block. -/
 theorem bfps_rebased_rectangle_column {N : ℕ} (L U : ℤ) (g : ℤ → Fin N → ℝ) :
     let D : Matrix (RectanglePoint N L U) (RectanglePoint N L U) ℝ := 1 - rectangleW

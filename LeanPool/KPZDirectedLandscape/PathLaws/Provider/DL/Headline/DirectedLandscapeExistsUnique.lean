@@ -187,7 +187,8 @@ theorem directedLandscape_exists_unique_provider_of_deps
   subst τ
   exact continuumLandscapeLawInterface_unique σ Q (P.map G) hQ hlaw
 
-/-- DOV `L:landscape-S` and `T:landscape-r4`: apply `directedLandscape_exists_unique_provider_of_deps` to the actual sheet and extension laws. -/
+/-- DOV `L:landscape-S` and `T:landscape-r4`: apply
+`directedLandscape_exists_unique_provider_of_deps` to the actual sheet and extension laws. -/
 theorem directedLandscape_exists_unique_provider :
     ∃! P : ProbabilityMeasure C(DirectedLandscapeDomain, ℝ), IsDirectedLandscapeLaw P := by
   exact directedLandscape_exists_unique_provider_of_deps

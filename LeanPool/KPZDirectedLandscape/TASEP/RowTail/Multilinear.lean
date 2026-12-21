@@ -16,10 +16,11 @@ step separates the first row and uses the absolutely convergent product sum. -/
 
 public section
 
-open scoped BigOperators Classical
+open scoped BigOperators
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 theorem rowTail_prod_hasSum {n : ℕ} {ι : Fin n → Type} (f : ∀ i, ι i → ℝ)
     (a : Fin n → ℝ) (hf : ∀ i, HasSum (f i) (a i))
     (hn : ∀ i, Summable (fun b => ‖f i b‖)) :

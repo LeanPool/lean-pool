@@ -12,7 +12,8 @@ public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.BridgeWeakLimit
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.CHBridgeMaximumReflection
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.CHScalarCappedBridgeComparison
 public import LeanPool.KPZDirectedLandscape.PathLaws.Measure.WeakClosedCoupling
-/-! Scalar two-wall clearance for the Lean derivation adapting §6 to Corwin–Hammond Lemma 5.2, which cites Lemma 2.6. -/
+/-! Scalar two-wall clearance for the Lean derivation adapting §6 to Corwin–Hammond Lemma 5.2, which
+cites Lemma 2.6. -/
 
 @[expose] public section
 
@@ -22,7 +23,9 @@ open scoped Topology ENNReal NNReal BoundedContinuousFunction
 
 namespace PathLaws.DL
 
-/-- The minimum of the two clearance infima is positive exactly when the path lies strictly between both walls. This is the strict two-wall clearance in the Lean derivation adapting §6 for Lemma 5.2, which cites Lemma 2.6. -/
+/-- The minimum of the two clearance infima is positive exactly when the path lies strictly between
+both walls. This is the strict two-wall clearance in the Lean derivation adapting §6 for Lemma 5.2,
+which cites Lemma 2.6. -/
 theorem scalar_two_wall_clearance_pos_iff (f g p : C(Icc (0 : ℝ) 1, ℝ)) :
     0 < min (sInf (range fun t => p t - f t)) (sInf (range fun t => g t - p t)) ↔
       ∀ t, f t < p t ∧ p t < g t := by

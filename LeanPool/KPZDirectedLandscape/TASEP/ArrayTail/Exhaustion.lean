@@ -22,10 +22,11 @@ import Mathlib.Probability.ConditionalProbability
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private theorem tendsto_arrayTail_rectangle_subtype (N : ℕ) (L : ℤ) :
     Tendsto (fun U : ℤ => (rectangleArrays N L U).subtype
       (fun A => ∀ n i, L ≤ A n i)) atTop atTop := by
@@ -44,6 +45,7 @@ private theorem tendsto_arrayTail_rectangle_subtype (N : ℕ) (L : ℤ) :
     refine ⟨A.prop n i, hU ?_⟩
     exact ⟨p, rfl⟩
 
+open Classical in
 theorem tendsto_bfps_rectangle_sum {N : ℕ} (t : ℝ≥0) (y : Config N) (L : ℤ)
     (E : ParticleArray N → Prop) (hL : ∀ j : Fin N, L ≤ y.val j - (N : ℤ)) :
     Tendsto (fun U : ℤ => ∑ A ∈ rectangleArrays N L U with arrayInterlaces A ∧ E A,

@@ -16,7 +16,8 @@ public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.AiryPassageGrid
 
 namespace PathLaws.DL
 
-/-- In the Lean padding argument for the DOV Step 3 floor partition, an integer interval and its existing adjacent
+/-- In the Lean padding argument for the DOV Step 3 floor partition, an integer interval and its
+existing adjacent
 ranks fit in a window of the prescribed width. The upper endpoint is padded
 inside the full graph, including the rank immediately after the selected rows. -/
 theorem airy_floor_box_integer_window {k a b W : ℕ}

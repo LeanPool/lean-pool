@@ -234,7 +234,7 @@ theorem basisSeriesRepresentative_spec_provider
     filter_upwards [ae_all_iff.mpr hterm] with ω hω
     exact Finset.sum_congr rfl (fun m _ => hω m)
   have hnorm (x : H) : eLpNorm (W x) 2 P = ENNReal.ofReal ‖x‖ := by
-    rw [← eLpNorm_congr_ae (hT x), ← Lp.enorm_def]
+    rw [← eLpNorm_congr_ae (hT x), ← Lp.eNorm_def]
     change (‖T x‖₊ : ℝ≥0∞) = _
     rw [← ENNReal.ofReal_coe_nnreal, coe_nnnorm, T.norm_map]
   have hdifference (n : ℕ) :

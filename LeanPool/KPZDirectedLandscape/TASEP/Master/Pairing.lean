@@ -18,10 +18,11 @@ single adjacent pair. -/
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 theorem tasep_attemptLeft_blocked_iff {N : ℕ} (x : Config N) (i : Fin N) :
     attemptLeft x i = x ↔ ∃ j : Fin N, i.val + 1 = j.val ∧ x.val i - 1 = x.val j := by
   have hblock : attemptLeft x i = x ↔
@@ -42,6 +43,7 @@ theorem tasep_attemptLeft_blocked_iff {N : ℕ} (x : Config N) (i : Fin N) :
   have h := x.property (show i < j from Fin.lt_def.mpr (by omega))
   omega
 
+open Classical in
 theorem tasep_attempt_blocked_iff {N : ℕ} (x : Config N) (i : Fin N) :
     attempt x i = x ↔ ∃ j : Fin N, j.val + 1 = i.val ∧ x.val j - 1 = x.val i := by
   have hblock : attempt x i = x ↔
@@ -62,6 +64,7 @@ theorem tasep_attempt_blocked_iff {N : ℕ} (x : Config N) (i : Fin N) :
   have h := x.property (show j < i from Fin.lt_def.mpr (by omega))
   omega
 
+open Classical in
 theorem tasep_attemptLeft_val_of_ne {N : ℕ} (x : Config N) (i : Fin N)
     (h : attemptLeft x i ≠ x) :
     (attemptLeft x i).val = Function.update x.val i (x.val i - 1) := by

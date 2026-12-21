@@ -16,10 +16,11 @@ import Mathlib.Topology.Algebra.InfiniteSum.Ring
 
 public section
 
-open scoped BigOperators Classical
+open scoped BigOperators
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 theorem discrete_hasSum_strictHitSum_mul {f : ℕ+ → ℤ → ℤ → ℝ}
     {r : ℤ → ℝ} {g : ℕ+ → ℤ → ℝ}
     (h : ∀ n z, HasSum (fun w => f n z w * r w) (g n z))

@@ -109,7 +109,7 @@ theorem airy_passage_summable_error {Ω : Type*} [MeasurableSpace Ω]
             exact MeasureTheory.measure_union_le _ _
           _ ≤ _ := by gcongr; exact MeasureTheory.measure_union_le _ _
   -- Sum the union bound, using the six summable inputs.
-  apply lt_of_le_of_lt (ENNReal.tsum_le_tsum hbound)
+  apply lt_of_le_of_lt (tsum_le_tsum hbound)
   rw [ENNReal.tsum_add, ENNReal.tsum_add, ENNReal.tsum_add,
     ENNReal.tsum_add, ENNReal.tsum_add]
   exact ENNReal.add_lt_top.mpr ⟨ENNReal.add_lt_top.mpr ⟨ENNReal.add_lt_top.mpr
@@ -157,7 +157,7 @@ theorem airy_passage_finite_prefix {Ω : Type*} [MeasurableSpace Ω]
       _ = _ := by simp
   have htail : (∑' i, f (i + N)) ≤ ∑' i, g i := by
     calc
-      _ ≤ ∑' i, g (i + N) := ENNReal.tsum_le_tsum fun i =>
+      _ ≤ ∑' i, g (i + N) := tsum_le_tsum fun i =>
         MeasureTheory.measure_mono (hEF (i + N) (Nat.le_add_left N i))
       _ ≤ _ := by rw [← hsplitg]; exact le_add_left le_rfl
   rw [← hsplitf]

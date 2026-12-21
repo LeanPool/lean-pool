@@ -68,7 +68,8 @@ theorem sheetMelonJumpAt_eq_coupledJumps
   rw [sheetMelonRows_fullSlice]
   rfl
 
-/-- Evaluation of the greatest jump tuple and the inverse clock are measurable, by `measurable_greatestOptimizer`. -/
+/-- Evaluation of the greatest jump tuple and the inverse clock are measurable, by
+`measurable_greatestOptimizer`. -/
 theorem measurable_sheetMelonJumpAt {n : ℕ} (a : TimeInterval) (ha : 0 ≤ a.val.1)
     (j : Fin n) : Measurable (fun w => sheetMelonJumpAt w a ha j) := by
   -- Evaluate the measurable optimizer and apply the affine inverse clock.
@@ -150,7 +151,8 @@ theorem measurable_sheetMelonJumpReadout (n : ℕ) (a : SheetJumpIndex) :
   · exact measurable_const
   · exact measurable_const
 
-/-- Each meeting coordinate of the sequence readout is measurable, by `measurableSet_greatestOptimizerMeeting`. -/
+/-- Each meeting coordinate of the sequence readout is measurable, by
+`measurableSet_greatestOptimizerMeeting`. -/
 theorem measurable_sheetMelonMeetingReadout (n : ℕ) (a : SheetMeetingIndex) :
     Measurable (fun w : Fin (n + 1) → NonnegativePath => sheetMelonMeetingReadout n w a) := by
   classical

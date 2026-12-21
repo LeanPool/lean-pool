@@ -16,10 +16,11 @@ import LeanPool.KPZDirectedLandscape.TASEP.Boundary.Degree2
 
 public section
 
-open scoped BigOperators Classical
+open scoped BigOperators
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 theorem polyHit_weighted_boundary_mode_polynomial {N : ℕ} (y : Config N)
     (n j : Fin N) (x : ℤ) :
     ∃ p : Polynomial ℝ, ∀ z : ℤ,

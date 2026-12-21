@@ -239,6 +239,7 @@ theorem brownianChamberEntranceHistoryLaw_interval_count_finite_fredholm (N : �
     exact masked_hermite_equalTime_det_eq_zero hNm (fun i => (x i).2) B
   simp [hzero]
 
+open Classical in
 /-- The bounded-count integral identity obtained by partitioning the space into
 the finitely many measurable count atoms and integrating each atom. -/
 theorem integral_of_bounded_count {Ω : Type*} [MeasurableSpace Ω]
@@ -367,6 +368,7 @@ theorem brownianChamberEntranceHistoryLaw_interval_count_moments (N : ℕ)
         exact masked_hermite_equalTime_det_eq_zero (by omega) (fun i => (x i).2) B
       simp [hn, hz]
 
+open Classical in
 /-- The positive affine rescaling identifies a physical interval count with
 its normalized Hermite-coordinate interval. Scaling convention: DOV
 `T:airy-line`. -/
@@ -431,6 +433,7 @@ theorem airy_equal_time_det_second_moment_le {X : Type*} [MeasurableSpace X]
 open MeasureTheory in
 open Classical in
 open PathLaws.DL in
+open Classical in
 /-- The actual melon interval-count moments transfer from the chamber law via
 `brownianMelonLaw_reversed_history` and
 `brownianChamberEntranceHistoryLaw_interval_count_moments`, with the interval

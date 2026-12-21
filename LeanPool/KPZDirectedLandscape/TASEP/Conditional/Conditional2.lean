@@ -24,10 +24,11 @@ containing all designated sites.
 
 public section
 
-open scoped BigOperators Classical
+open scoped BigOperators
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private theorem conditional_det_restrict_one_sub {β γ : Type*} [Fintype β] [Fintype γ]
     [DecidableEq β] [DecidableEq γ] (M : Matrix (β ⊕ γ) (β ⊕ γ) ℝ) (A : Finset γ) :
     ((1 - M).submatrix (fun a : A => Sum.inr a.val) (fun a : A => Sum.inr a.val)).det =
@@ -45,6 +46,7 @@ private theorem conditional_det_restrict_one_sub {β γ : Type*} [Fintype β] [F
   rw [← Matrix.det_submatrix_equiv_self eS]
   rfl
 
+open Classical in
 /-- The unnormalized weight of configurations containing the test set is
 the normalizing determinant times the associated correlation minor. -/
 theorem conditional_lensemble {β γ : Type*} [Fintype β] [Fintype γ]

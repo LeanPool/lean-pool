@@ -19,13 +19,15 @@ strict descending edge. -/
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private def bfpsConfigEdge {N : ℕ} (A : {A : ParticleArray N // arrayInterlaces A}) : Config N :=
   ⟨arrayEdge A.val, strictAnti_arrayEdge A.val A.prop⟩
 
+open Classical in
 private def bfpsEdgeFiberEquiv {N : ℕ} (x : Config N) :
     (bfpsConfigEdge ⁻¹' {x} : Set {A : ParticleArray N // arrayInterlaces A}) ≃
       {A : ParticleArray N // arrayInterlaces A ∧ arrayEdge A = x.val} where
@@ -34,6 +36,7 @@ private def bfpsEdgeFiberEquiv {N : ℕ} (x : Config N) :
   left_inv _ := rfl
   right_inv _ := rfl
 
+open Classical in
 theorem bfps_edge_regroup {N : ℕ} (t : ℝ≥0) (y : Config N) (E : Set (Config N)) :
     (∑' A : ParticleArray N, if arrayInterlaces A ∧
         (∃ x ∈ E, arrayEdge A = x.val) then arrayTerminalWeight (bfpsTerminal t y) A else 0) =

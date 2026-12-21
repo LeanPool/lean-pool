@@ -23,17 +23,20 @@ import Mathlib.Tactic.Ring
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter Polynomial
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private noncomputable def primitiveCoeff (p : Polynomial ℝ) (j : ℕ) : ℝ :=
   ∑ i ∈ Finset.range (j + 1),
     (-1 : ℝ) ^ (j - i) * (j.choose i : ℝ) * p.eval (↑(1 + (i : ℤ)) : ℝ)
 
+open Classical in
 private noncomputable def newtonPrimitive (p : Polynomial ℝ) : Polynomial ℝ :=
   ∑ j ∈ Finset.range (p.natDegree + 1), C (-primitiveCoeff p j) * polyChoosePolynomial (j + 1)
 
+open Classical in
 private theorem newtonPrimitive_natDegree_le (p : Polynomial ℝ) :
     (newtonPrimitive p).natDegree ≤ p.natDegree + 1 := by
   unfold newtonPrimitive
@@ -42,6 +45,7 @@ private theorem newtonPrimitive_natDegree_le (p : Polynomial ℝ) :
   refine (natDegree_C_mul_le _ _).trans ((polyChoosePolynomial_natDegree_le _).trans ?_)
   exact Nat.succ_le_of_lt (Finset.mem_range.mp hj)
 
+open Classical in
 private theorem newtonPrimitive_sub (p : Polynomial ℝ) (z : ℤ) :
     (newtonPrimitive p).eval ((z - 1 : ℤ) : ℝ) -
       (newtonPrimitive p).eval (z : ℝ) = p.eval (z : ℝ) := by
@@ -59,6 +63,7 @@ private theorem newtonPrimitive_sub (p : Polynomial ℝ) (z : ℤ) :
   rw [hpascal]
   ring
 
+open Classical in
 theorem anchoredDifferenceInverse_polynomial (a : ℤ) (p : Polynomial ℝ) :
     ∃ q : Polynomial ℝ, q.natDegree ≤ p.natDegree + 1 ∧
       ∀ z : ℤ, anchoredDifferenceInverse a (fun w : ℤ => p.eval (w : ℝ)) z = q.eval (z : ℝ) := by

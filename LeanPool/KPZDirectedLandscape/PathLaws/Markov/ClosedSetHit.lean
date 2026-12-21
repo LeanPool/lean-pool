@@ -40,7 +40,7 @@ attainment, measurability, and stopping-time properties.
 namespace PathLaws
 
 open MeasureTheory Set
-open scoped Classical NNReal
+open scoped NNReal
 
 variable {Ω E : Type*}
 
@@ -50,20 +50,24 @@ variable {Ω E : Type*}
 
 
 
+open Classical in
 example (X : ℝ≥0 → Ω → E) (S : Set E) (v : ℝ≥0) :
     hitBy X S v = {ω | ∃ u ≤ v, X u ω ∈ S} := by
   rfl
 
+open Classical in
 example (X : ℝ≥0 → Ω → E) (S : Set E) (v : ℝ≥0) :
     hitBefore X S v = {ω | ∃ u < v, X u ω ∈ S} := by
   rfl
 
+open Classical in
 example [TopologicalSpace E] (X : ℝ≥0 → Ω → E) :
     HasContinuousPaths X ↔ ∀ ω, Continuous (fun v => X v ω) := by
   rfl
 
 -- Existing definitions, expanded for inspection.
 
+open Classical in
 example (X : ℝ≥0 → Ω → E) (S : Set E) (T : ℝ≥0) :
     hittingBtwn X S 0 T =
       fun ω =>
@@ -72,6 +76,7 @@ example (X : ℝ≥0 → Ω → E) (S : Set E) (T : ℝ≥0) :
         else T := by
   rfl
 
+open Classical in
 example (X : ℝ≥0 → Ω → E) (S : Set E) :
     hittingAfter X S 0 =
       fun ω =>
@@ -81,6 +86,7 @@ example (X : ℝ≥0 → Ω → E) (S : Set E) :
         else ⊤ := by
   rfl
 
+open Classical in
 /-- No hit through the cap gives the cap, as used in
 [BI-4.1] and [BI-4.7]. -/
 theorem hittingBtwn_eq_end_of_not_hit_provider
@@ -92,6 +98,7 @@ theorem hittingBtwn_eq_end_of_not_hit_provider
     fun ⟨v, hv, hmem⟩ => hno ⟨v, hv.2, hmem⟩
   rw [hittingBtwn, ite_eq_right hnone]
 
+open Classical in
 /-- Starting in the target gives first-hit time zero, including
 identical starts in [BI-4.1] and zero starts in [BI-4.7]. -/
 theorem hittingBtwn_eq_zero_of_mem_provider
@@ -101,6 +108,7 @@ theorem hittingBtwn_eq_zero_of_mem_provider
   -- Minimality at the initial time and nonnegativity give zero.
   exact le_antisymm (hittingBtwn_le_of_mem (by rfl) zero_le hzero) zero_le
 
+open Classical in
 /-- The capped hit is the minimum of the cap and the uncapped hit,
 with the latter infinite when there is no hit; used in [BI-4.7]. -/
 theorem hittingBtwn_coe_eq_min_hittingAfter_provider
@@ -126,6 +134,7 @@ section Continuous
 
 variable [MetricSpace E]
 
+open Classical in
 /-- A continuous path attains its first closed-target hit whenever
 there is a hit through the cap; used in [BI-4.1] and [BI-4.7]. -/
 theorem hittingBtwn_mem_of_isClosed_provider
@@ -146,6 +155,7 @@ theorem hittingBtwn_mem_of_isClosed_provider
   rw [hittingBtwn, ite_eq_left hex]
   exact hmem.2
 
+open Classical in
 /-- A capped closed-target hit strictly before the cap is attained;
 this supplies collision at the swap time in [BI-4.1]. -/
 theorem hittingBtwn_mem_of_lt_of_isClosed_provider
@@ -161,6 +171,7 @@ theorem hittingBtwn_mem_of_lt_of_isClosed_provider
     exact lt_irrefl T hlt
   exact hittingBtwn_mem_of_isClosed_provider X S T ω hS hX hhit
 
+open Classical in
 /-- Below the cap, the first-hit sublevel is exactly the event of a hit
 by the observed time; used in [BI-4.1] and [BI-4.7]. -/
 theorem hittingBtwn_le_iff_of_isClosed_provider
@@ -179,6 +190,7 @@ theorem hittingBtwn_le_iff_of_isClosed_provider
     -- Any observed hit bounds the first-hit infimum.
     exact (hittingBtwn_le_of_mem zero_le (hu.trans hv.le) hm).trans hu
 
+open Classical in
 /-- The capped first hit equals the cap exactly when there is no
 strictly earlier hit. A hit at the cap is allowed, as required in
 [BI-4.1] and [BI-4.7]. -/
@@ -210,6 +222,7 @@ variable [MetricSpace E] [SecondCountableTopology E]
 variable [MeasurableSpace E] [BorelSpace E]
 variable [MeasurableSpace Ω]
 
+open Classical in
 /-- For an adapted process with continuous paths, hitting a closed set
 by an observed time is measurable in the observed filtration;
 used in [BI-4.1] and [BI-4.7]. -/
@@ -278,6 +291,7 @@ theorem measurableSet_hit_of_continuous_provider
   rw [he]
   exact (measurableSet_singleton (0 : ℝ)).preimage hm
 
+open Classical in
 /-- The exact capped first hit of a closed set by a continuous adapted
 process is a stopping time, as required in [BI-4.1] and [BI-4.7]. -/
 theorem isStoppingTime_hittingBtwn_of_continuous_provider
@@ -304,6 +318,7 @@ theorem isStoppingTime_hittingBtwn_of_continuous_provider
     rw [hsub]
     exact measurableSet_hit_of_continuous_provider ℱ X S v hS hX hAdapted
 
+open Classical in
 /-- The event of a hit through the cap belongs to the sigma-algebra
 at the capped first hit, including a hit exactly at the cap.
 This supports the stopped reflection argument in [BI-4.7]. -/

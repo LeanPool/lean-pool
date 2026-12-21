@@ -152,7 +152,8 @@ theorem log_regularization (δ : ℝ) (hδ : 0 < δ) :
       ring
     · rw [hd']
       simp only [d, max_eq_left hx, add_comm]
-/-- The logarithmic derivative on the positive domain, obtained by shifted logarithms and graph closure; pinned ZH-E6 §7.5, (15). -/
+/-- The logarithmic derivative on the positive domain, obtained by shifted logarithms and graph
+closure; pinned ZH-E6 §7.5, (15). -/
 theorem logarithm_provider {H Ω : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [CompleteSpace H] [MeasurableSpace Ω] (P : Measure Ω) (W : H → Ω → ℝ)
     (hW : IsIsonormalProcess P W) (f : Ω → ℝ) (D : Ω → H)
@@ -229,7 +230,8 @@ theorem logarithm_provider {H Ω : Type*} [NormedAddCommGroup H] [InnerProductSp
         (tendsto_const_nhds (x := (f s)⁻¹ • D s))
   exact closed_graph_provider P W hW _ _ hn _ _ hl hDl hv hdlim
 
-/-- Smooth bounded truncations with contractive values and derivatives; pinned ZH-E6 §7.5, product approximation before (17). -/
+/-- Smooth bounded truncations with contractive values and derivatives; pinned ZH-E6 §7.5, product
+approximation before (17). -/
 theorem smooth_bounded_truncations : ∃ a : ℕ → ℝ → ℝ,
     (∀ n, ContDiff ℝ 1 (a n) ∧ (∃ K : ℝ, ∀ x, ‖a n x‖ ≤ K) ∧
       (∀ x, ‖a n x‖ ≤ ‖x‖) ∧ ∀ x, ‖deriv (a n) x‖ ≤ 1) ∧

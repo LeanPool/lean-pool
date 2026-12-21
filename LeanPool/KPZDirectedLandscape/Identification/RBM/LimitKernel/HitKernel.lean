@@ -40,6 +40,7 @@ open Classical in
       ∀ s' : h.sites, 0 ≤ -(s' : ℝ) → -(s' : ℝ) < -(s : ℝ) → v - G s' < -h.height s'
   then nqrAiryOp t (x + s) (v - G s) u else 0
 
+open Classical in
 theorem measurable_nqrSiteHitValue (h : FiniteWedge) (t : Ioi (0 : ℝ)) (x v u : ℝ)
     (s : h.sites) : Measurable (nqrSiteHitValue h t x v u s) := by
   classical
@@ -71,6 +72,7 @@ private theorem nqrSiteHitValue_reflected (h : FiniteWedge) (t : Ioi (0 : ℝ)) 
   · rw [ite_eq_left hc, ite_eq_left (hiff.mp hc)]
   · rw [ite_eq_right hc, ite_eq_right (fun h' => hc (hiff.mpr h'))]
 
+open Classical in
 private theorem nqrSiteHitValue_grid (h : FiniteWedge) (t : Ioi (0 : ℝ)) (x v u : ℝ)
     (s : h.sites) :
     nqrSiteHitValue h t x v u s ∘ (fun w (j : h.sites) => gridBrownian h.sites w j) =
@@ -87,6 +89,7 @@ private theorem nqrSiteHitValue_grid (h : FiniteWedge) (t : Ioi (0 : ℝ)) (x v 
   · rw [nqrAiryOp_eq_airyKernel]
     congr 1 <;> ring
 
+open Classical in
 /-- NQR's hitting kernel `S^{epi(−h₀⁻)}_{−t,x}(v,u)` is MQR's left-hit Airy kernel at
 `(−v, −u)`. -/
 theorem nqrEpiHitKernel_eq_hittingAiryKernel (h : FiniteWedge) (t : Ioi (0 : ℝ))

@@ -16,34 +16,41 @@ import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 @[expose] public section
 
 open Filter MeasureTheory ProbabilityTheory Set
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.KPZFixedPoint
 
+open Classical in
 local instance (J : Finset ℝ) : IsProbabilityMeasure (gridGaussian J) := by
   unfold gridGaussian
   infer_instance
 
+open Classical in
 /-- Total exponential weight on the common starting height. -/
 noncomputable def scatterAnchorRate (lam mu : ℂ) : ℝ := lam.re + mu.re
 
+open Classical in
 /-- The real part of the terminal normalization. -/
 noncomputable def scatterAnchorShift (h : FiniteWedge) (lam mu : ℂ) : ℝ :=
   -wedgeRadius h * ((lam ^ 2).re + (mu ^ 2).re)
 
+open Classical in
 /-- The coefficient after bounding a positive starting height by a specified hit. -/
 noncomputable def scatterHitCoeff (h : FiniteWedge) (lam mu : ℂ)
     (i : h.sites) (j : wedgeGrid h) : ℝ :=
   scatterTerminalCoeff h lam mu j - (scatterAnchorRate lam mu + 1) * scatterCell (scatterSite h i) j
 
+open Classical in
 /-- Below zero the full positive anchor rate yields decay. -/
 noncomputable def scatterAnchorNeg (k : ℝ) : ℝ → ℝ :=
   (Iic 0).indicator (fun z => Real.exp (k * z))
 
+open Classical in
 /-- Above zero the bound using a hit leaves this fixed integrable factor. -/
 noncomputable def scatterAnchorPos : ℝ → ℝ :=
   (Ioi 0).indicator (fun z => Real.exp (-z))
 
+open Classical in
 /-- The anchor majorant uses one term for negative heights and one per possible hit for
 positive heights. -/
 noncomputable def scatterAnchorEnvelope (h : FiniteWedge) (lam mu : ℂ)
@@ -54,12 +61,15 @@ noncomputable def scatterAnchorEnvelope (h : FiniteWedge) (lam mu : ℂ)
       ∑ i : h.sites, Real.exp ((scatterAnchorRate lam mu + 1) * h.height i) *
         (scatterAnchorPos p.1 * scatterGaussianExp (scatterHitCoeff h lam mu i) p.2))
 
+open Classical in
 private theorem scatterAnchorNeg_nonneg (k z : ℝ) : 0 ≤ scatterAnchorNeg k z :=
   indicator_nonneg (fun _ _ => (Real.exp_pos _).le) z
 
+open Classical in
 private theorem scatterAnchorPos_nonneg (z : ℝ) : 0 ≤ scatterAnchorPos z :=
   indicator_nonneg (fun _ _ => (Real.exp_pos _).le) z
 
+open Classical in
 theorem scatterAnchorEnvelope_nonneg (h : FiniteWedge) (lam mu : ℂ)
     (p : ℝ × (wedgeGrid h → ℝ)) : 0 ≤ scatterAnchorEnvelope h lam mu p := by
   unfold scatterAnchorEnvelope scatterGaussianExp
@@ -67,6 +77,7 @@ theorem scatterAnchorEnvelope_nonneg (h : FiniteWedge) (lam mu : ℂ)
   have hp := scatterAnchorPos_nonneg p.1
   positivity
 
+open Classical in
 theorem norm_wedgeTransformIntegrand_le_scatterEnvelope (h : FiniteWedge)
     (lam mu : RightHalfPlane) (z : ℝ) (w : wedgeGrid h → ℝ) :
     ‖wedgeTransformIntegrand h lam mu z w‖ ≤ scatterAnchorEnvelope h lam mu (z, w) := by
@@ -133,24 +144,29 @@ theorem norm_wedgeTransformIntegrand_le_scatterEnvelope (h : FiniteWedge)
   · rw [ite_eq_right hh, norm_zero]
     exact scatterAnchorEnvelope_nonneg h lam mu (z, w)
 
+open Classical in
 theorem integrable_scatterAnchorNeg {k : ℝ} (hk : 0 < k) : Integrable (scatterAnchorNeg k) := by
   rw [scatterAnchorNeg, integrable_indicator_iff measurableSet_Iic]
   exact integrableOn_exp_mul_Iic hk 0
 
+open Classical in
 theorem integrable_scatterAnchorPos : Integrable scatterAnchorPos := by
   rw [scatterAnchorPos, integrable_indicator_iff measurableSet_Ioi]
   simpa only [neg_one_mul] using integrableOn_exp_mul_Ioi (show (-1 : ℝ) < 0 by norm_num) 0
 
+open Classical in
 theorem integral_scatterAnchorNeg {k : ℝ} (hk : 0 < k) :
     (∫ z, scatterAnchorNeg k z) = 1 / k := by
   rw [scatterAnchorNeg, integral_indicator measurableSet_Iic, integral_exp_mul_Iic hk]
   simp
 
+open Classical in
 theorem integral_scatterAnchorPos : (∫ z, scatterAnchorPos z) = 1 := by
   rw [scatterAnchorPos, integral_indicator measurableSet_Ioi]
   simpa only [neg_one_mul, mul_zero, Real.exp_zero, neg_div_neg_eq, div_one] using
     integral_exp_mul_Ioi (show (-1 : ℝ) < 0 by norm_num) 0
 
+open Classical in
 theorem integrable_scatterAnchorEnvelope (h : FiniteWedge) (lam mu : ℂ)
     (hk : 0 < scatterAnchorRate lam mu) :
     Integrable (scatterAnchorEnvelope h lam mu) (volume.prod (gridGaussian (wedgeGrid h))) := by
@@ -160,6 +176,7 @@ theorem integrable_scatterAnchorEnvelope (h : FiniteWedge) (lam mu : ℂ)
   exact integrable_finsetSum _ fun i _ =>
     (integrable_scatterAnchorPos.mul_prod (integrable_scatterGaussianExp _)).const_mul _
 
+open Classical in
 /-- The transform has an absolutely integrable anchor and increment integral. -/
 theorem integrable_wedgeTransform_prod (h : FiniteWedge) (lam mu : RightHalfPlane) :
     Integrable (Function.uncurry (wedgeTransformIntegrand h lam mu))

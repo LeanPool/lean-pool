@@ -189,7 +189,7 @@ theorem brownian_temporal_grid_field_temporal_memLp (b : ℝ) (hb : 0 < b)
       _ = _ := abs_sub_comm _ _
   rw [htime, htime'] at hnorm
   refine ⟨(Lp.memLp W).ae_eq hrepr, ?_⟩
-  rw [← eLpNorm_congr_ae hrepr, ← Lp.enorm_def]
+  rw [← eLpNorm_congr_ae hrepr, ← Lp.eNorm_def]
   rw [← ofReal_norm W]
   exact ENNReal.ofReal_le_ofReal hnorm
 

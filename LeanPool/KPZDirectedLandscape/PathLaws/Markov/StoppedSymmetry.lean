@@ -42,7 +42,8 @@ private theorem measure_brownian_eval_nonneg_eq_nonpos
       simpa only [neg_zero, Pi.neg_apply, neg_nonneg] using
         (hminus.measure_eq (p := fun x : ℝ => 0 ≤ x) measurableSet_Ici).symm
 
-/-- lem:BBest, reflection foundation: the stopped future evaluated at the remaining time has sign symmetry. -/
+/-- lem:BBest, reflection foundation: the stopped future evaluated at the remaining time has sign
+symmetry. -/
 theorem measure_stopped_future_nonneg_eq_nonpos : ∀ W : ProbabilityMeasure C(ℝ≥0, ℝ), IsBrownianReal
   (fun u w => w u) W.toMeasure →
     ∀ (τ : C(ℝ≥0, ℝ) → ℝ≥0) (hτ : IsStoppingTime brownianNaturalFiltration (fun w : C(ℝ≥0,

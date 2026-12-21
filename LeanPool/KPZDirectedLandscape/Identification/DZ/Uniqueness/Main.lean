@@ -28,7 +28,8 @@ import LeanPool.KPZDirectedLandscape.Identification.StationaryHorizon.Limit.Stat
 # A-K4 given Statement M
 
 Dauvergne–Zhang (arXiv:2412.13032) Theorem 1.1 for the host's `IsDLLaw`, with every step proved:
-the only hypothesis is `MarginalFact P` (proved in `Existence/Assembly/Main.lean`), the Matetski–Quastel–Remenik formula for the
+the only hypothesis is `MarginalFact P` (proved in `Existence/Assembly/Main.lean`), the
+Matetski–Quastel–Remenik formula for the
 finite-wedge marginals of the Dauvergne–Ortmann–Virág law (Nica–Quastel–Remenik).
 
 The steps are those of `uniqueness_of_inputs_of_steps`. Proposition 3.11 is used directly in the

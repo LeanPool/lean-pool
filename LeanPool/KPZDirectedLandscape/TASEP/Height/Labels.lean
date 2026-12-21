@@ -23,10 +23,11 @@ grows faster than these labels, and distinct observations remain separated.
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private theorem packed_card_scaled_lower {k : ℕ} (h : PackedWedge k) (ε : Positive) :
     1 ≤ Real.sqrt ε.val * (Real.sqrt ε.val * (ε.val * (2 * ((packedSites h ε).card : ℝ)))) := by
   have hcard : (⌈ε.val⁻¹ ^ 2⌉ : ℝ) ≤ ((packedSites h ε).card : ℝ) := by
@@ -46,6 +47,7 @@ private theorem packed_card_scaled_lower {k : ℕ} (h : PackedWedge k) (ε : Pos
       ring
     _ = _ := mul_assoc _ _ _
 
+open Classical in
 private theorem packed_label_eventually_in_range {k : ℕ} (h : PackedWedge k) (t : Positive)
     (x a : ℝ) :
     ∀ᶠ ε : Positive in comap Subtype.val (𝓝[>] (0 : ℝ)),
@@ -73,6 +75,7 @@ private theorem packed_label_eventually_in_range {k : ℕ} (h : PackedWedge k) (
     linarith only [hdouble]
   exact ⟨by exact_mod_cast hlabelPos, by exact_mod_cast hlabelUpper⟩
 
+open Classical in
 private theorem packed_labels_eventually_strict_of_lt {k : ℕ} (h : PackedWedge k) (t : Positive)
     {x x' : ℝ} (hxx' : x < x') (a a' : ℝ) :
     ∀ᶠ ε : Positive in comap Subtype.val (𝓝[>] (0 : ℝ)),
@@ -86,6 +89,7 @@ private theorem packed_labels_eventually_strict_of_lt {k : ℕ} (h : PackedWedge
     linarith only [hdouble]
   exact_mod_cast hlt
 
+open Classical in
 theorem packed_labels_eventually {k m : ℕ} (h : PackedWedge k) (t : Positive)
     (ξ a : Fin m → ℝ) (hξ : Function.Injective ξ) :
     ∀ᶠ ε : Positive in comap Subtype.val (𝓝[>] (0 : ℝ)),

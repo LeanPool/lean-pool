@@ -362,7 +362,7 @@ theorem test_growth {m : ℕ} (f : BoundedGradientTest m) :
   obtain ⟨B₀, hB₀⟩ := f.property.2
   let B : ℝ≥0 := ⟨max B₀ 0, le_max_right _ _⟩
   have hB : ∀ z, ‖fderiv ℝ f.val z‖ ≤ B := fun z => (hB₀ z).trans (le_max_left _ _)
-  have hLip : LipschitzWith B f.val := lipschitzWith_of_nnnorm_fderiv_le
+  have hLip : LipschitzWith B f.val := lipschitzWith_of_nnNorm_fderiv_le
     (f.property.1.differentiable one_ne_zero) (fun z => by exact_mod_cast hB z)
   let C : ℝ := |f.val 0| + B
   have hC : 0 ≤ C := add_nonneg (abs_nonneg _) B.coe_nonneg

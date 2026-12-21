@@ -16,10 +16,11 @@ import Mathlib.Probability.ConditionalProbability
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology Matrix
+open scoped BigOperators ENNReal NNReal Topology Matrix
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private theorem continuous_bfps_kernel_with_inverse {N : ℕ} (t : ℝ) (y : Config N)
     (a b : Fin N × ℤ) :
     Continuous (bfpsKernelWithInverse t y a b) := by
@@ -28,6 +29,7 @@ private theorem continuous_bfps_kernel_with_inverse {N : ℕ} (t : ℝ) (y : Con
   simp only [Matrix.mulVec, dotProduct]
   exact continuous_finsetSum _ fun i _ => (continuous_id.matrix_elem j i).mul continuous_const
 
+open Classical in
 theorem eventually_rectangle_kernel_close {N : ℕ} (t : ℝ≥0) (y : Config N)
     {L : ℤ} (hL : ∀ j : Fin N, L ≤ y.val j - (N : ℤ))
     (a b : Fin N × ℤ) (ha : L ≤ a.2) (hb : L ≤ b.2) {δ : ℝ} (hδ : 0 < δ) :

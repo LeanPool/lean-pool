@@ -16,10 +16,11 @@ import Mathlib.Analysis.Normed.Ring.InfiniteSum
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 theorem hasSum_schutz_circle_product {ι κ : Type*} [Countable ι] [Countable κ]
     {r : ℝ} (hr : 0 < r) (s : ℤ)
     (a : ι → ℂ) (b : κ → ℂ) (e : ι → ℤ) (g : κ → ℤ)

@@ -16,7 +16,8 @@ public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.CHBridgeVectorS
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.CHMeasurableWallConditioning
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.AvoidingWalkConditioningLimit
 
-/-! Continuous-floor feasibility, displacement, and residual gluing for Corwin–Hammond Lemma 5.10. -/
+/-! Continuous-floor feasibility, displacement, and residual gluing for Corwin–Hammond Lemma 5.10.
+-/
 
 @[expose] public section
 open Set
@@ -321,7 +322,8 @@ theorem measurable_observed_restrict {Ω U : Type*} {n : ℕ}
     ((measurable_pi_apply i).comp (measurable_observed_glue T hT obs))
 
 
-/-- For a continuous floor in Corwin–Hammond Lemma 5.10, the Borel actual-height graph on residual-row
+/-- For a continuous floor in Corwin–Hammond Lemma 5.10, the Borel actual-height graph on
+residual-row
 values pulls back measurably through the gluing of the two observed centered
 pieces and restriction to compact time. This supplies a Lean derivation of the
 measurability detail omitted in the source proof. -/

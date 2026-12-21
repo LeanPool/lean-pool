@@ -20,14 +20,16 @@ import Mathlib.Probability.Independence.Integration
 @[expose] public section
 
 open Filter MeasureTheory ProbabilityTheory Set
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.KPZFixedPoint
 
+open Classical in
 local instance (J : Finset ℝ) : IsProbabilityMeasure (gridGaussian J) := by
   unfold gridGaussian
   infer_instance
 
+open Classical in
 private theorem scatterGridVariance_eq (J : Finset ℝ) (i : J) :
     gridIncrementVariance J i = Brownian.gridIncrementVariance 2 0 J i := by
   let d := Brownian.gridPredecessorDistance 0 J i
@@ -42,26 +44,31 @@ private theorem scatterGridVariance_eq (J : Finset ℝ) (i : J) :
   unfold gridIncrementVariance
   rw [hp, ← hv, Real.toNNReal_coe]
 
+open Classical in
 theorem scatterGridGaussian_eq (J : Finset ℝ) :
     gridGaussian J = Brownian.gridGaussian 2 0 J := by
   simp only [gridGaussian, Brownian.gridGaussian, scatterGridVariance_eq]
 
+open Classical in
 theorem scatterGridHeights_eq (J : Finset ℝ) (w : J → ℝ) :
     (fun i => gridBrownian J w i) = Brownian.gridHeights 0 0 0 J w := by
   funext i
   simp only [Brownian.gridHeights, Brownian.gridBrownian, zero_add, sub_zero, mul_zero,
     add_zero, gridBrownian, gt_iff_lt, mul_comm]
 
+open Classical in
 theorem measurable_scatterGridPath (J : Finset ℝ) :
     Measurable (fun (w : J → ℝ) i => gridBrownian J w i) := by
   simp_rw [scatterGridHeights_eq]
   exact Brownian.measurable_gridHeights 0 0 0 J
 
+open Classical in
 theorem scatterGridPath_map (J : Finset ℝ) :
     (gridGaussian J).map (fun (w : J → ℝ) i => gridBrownian J w i) =
       Brownian.gridLaw 2 0 0 J := by
   simp only [scatterGridGaussian_eq, scatterGridHeights_eq, Brownian.gridLaw]
 
+open Classical in
 /-- Restricting the sampled heights of the extended grid gives the original grid law. -/
 theorem scatterGridPath_restrict_map (h : FiniteWedge) :
     (gridGaussian (wedgeGrid h)).map
@@ -74,6 +81,7 @@ theorem scatterGridPath_restrict_map (h : FiniteWedge) :
     rw [scatterGridPath_map]
     exact Brownian.gridLaw_restrict 2 0 0 hs
 
+open Classical in
 private theorem scatterGridHeight_hasLaw (J : Finset ℝ) (i : J) :
     HasLaw (fun w => gridBrownian J w i) (gaussianReal 0 (2 * Real.toNNReal |(i : ℝ)|))
       (gridGaussian J) := by
@@ -94,10 +102,12 @@ private theorem scatterGridHeight_hasLaw (J : Finset ℝ) (i : J) :
     scatterGridPath_map, ← hpath, Measure.map_map (measurable_pi_apply i) hE]
   simpa only [zero_mul, sub_zero, Function.comp_def] using hl.map_eq
 
+open Classical in
 /-- The normalized complex weight at an arbitrary grid site. -/
 noncomputable def scatterWeightAt {J : Finset ℝ} (i : J) (lam : ℂ) (z : ℝ) (w : J → ℝ) : ℂ :=
   Complex.exp (lam * (↑(z + gridBrownian J w i) : ℂ) - (↑|(i : ℝ)| : ℂ) * lam ^ 2)
 
+open Classical in
 theorem measurable_scatterWeightAt {J : Finset ℝ} (i : J) (lam : ℂ) (z : ℝ) :
     Measurable (scatterWeightAt i lam z) := by
   unfold scatterWeightAt
@@ -105,6 +115,7 @@ theorem measurable_scatterWeightAt {J : Finset ℝ} (i : J) (lam : ℂ) (z : ℝ
     ((measurable_const.mul (Complex.continuous_ofReal.measurable.comp
       (measurable_scatterGridHeight measurable_const measurable_id i))).sub measurable_const)
 
+open Classical in
 private theorem norm_scatterWeightAt {J : Finset ℝ} (i : J) (lam : ℂ) (z : ℝ) (w : J → ℝ) :
     ‖scatterWeightAt i lam z w‖ =
       Real.exp (lam.re * z - |(i : ℝ)| * (lam ^ 2).re) *
@@ -116,6 +127,7 @@ private theorem norm_scatterWeightAt {J : Finset ℝ} (i : J) (lam : ℂ) (z : �
   congr 1
   ring
 
+open Classical in
 theorem integrable_scatterWeightAt {J : Finset ℝ} (i : J) (lam : ℂ) (z : ℝ) :
     Integrable (scatterWeightAt i lam z) (gridGaussian J) :=
   ((integrable_scatterGaussianExp (fun j => lam.re * scatterCell i j)).const_mul
@@ -123,6 +135,7 @@ theorem integrable_scatterWeightAt {J : Finset ℝ} (i : J) (lam : ℂ) (z : ℝ
     (measurable_scatterWeightAt i lam z).aestronglyMeasurable
     (Eventually.of_forall fun w => (norm_scatterWeightAt i lam z w).le)
 
+open Classical in
 theorem integral_scatterWeightAt {J : Finset ℝ} (i : J) (lam : ℂ) (z : ℝ) :
     (∫ w, scatterWeightAt i lam z w ∂gridGaussian J) = Complex.exp (lam * z) := by
   let d := |(i : ℝ)|
@@ -148,6 +161,7 @@ theorem integral_scatterWeightAt {J : Finset ℝ} (i : J) (lam : ℂ) (z : ℝ) 
   change Complex.exp (lam * z - (d : ℂ) * lam ^ 2) * complexMGF W _ lam = _
   rw [hmgf, ← Complex.exp_add, sub_add_cancel]
 
+open Classical in
 /-- Independent functions of disjoint coordinate sets of the frozen Gaussian grid. -/
 theorem scatterIndepFun_of_disjoint {J : Finset ℝ} (S T : Finset J) (hd : Disjoint S T)
     {f g : (J → ℝ) → ℂ} (hf : Measurable f) (hg : Measurable g)
@@ -169,28 +183,34 @@ theorem scatterIndepFun_of_disjoint {J : Finset ℝ} (S T : Finset J) (hd : Disj
   · exact Eventually.of_forall fun w => hS _ _ fun j hj => by simp [fill, hj]
   · exact Eventually.of_forall fun w => hT _ _ fun j hj => by simp [fill, hj]
 
+open Classical in
 /-- The point on the chosen side at the common terminal radius. -/
 noncomputable def scatterTerminalSite (h : FiniteWedge) (left : Bool) : wedgeGrid h :=
   if left then scatterLeft h else scatterRight h
 
+open Classical in
 theorem scatterRadius_nonneg (h : FiniteWedge) : 0 ≤ wedgeRadius h := by
   unfold wedgeRadius
   exact Finset.le_max' _ _ (Finset.mem_insert_self _ _)
 
+open Classical in
 theorem abs_scatterSite_le_radius (h : FiniteWedge) (i : h.sites) : |(i : ℝ)| ≤ wedgeRadius h := by
   unfold wedgeRadius
   exact Finset.le_max' _ _ (Finset.mem_insert_of_mem (Finset.mem_image_of_mem abs i.property))
 
+open Classical in
 theorem scatterTerminalSite_distance (h : FiniteWedge) (left : Bool) :
     sideDistance left (scatterTerminalSite h left) = wedgeRadius h := by
   cases left <;> simp [scatterTerminalSite, scatterLeft, scatterRight, sideDistance]
 
+open Classical in
 theorem abs_eq_scatterSideDistance (left : Bool) (x : ℝ) (hx : 0 ≤ sideDistance left x) :
     |x| = sideDistance left x := by
   cases left
   · exact abs_of_nonneg hx
   · exact abs_of_nonpos (neg_nonneg.mp hx)
 
+open Classical in
 theorem scatterWeight_eq_terminal_mul (h : FiniteWedge) (lam mu : ℂ) (z : ℝ)
     (w : wedgeGrid h → ℝ) :
     scatterWeight h lam mu z w =
@@ -203,10 +223,12 @@ theorem scatterWeight_eq_terminal_mul (h : FiniteWedge) (lam mu : ℂ) (z : ℝ)
   congr 1
   ring
 
+open Classical in
 private noncomputable def scatterWeightTail {J : Finset ℝ} (i t : J) (lam : ℂ) (w : J → ℝ) : ℂ :=
   Complex.exp (lam * (↑(gridBrownian J w t - gridBrownian J w i) : ℂ) -
     (↑(|(t : ℝ)| - |(i : ℝ)|) : ℂ) * lam ^ 2)
 
+open Classical in
 private theorem measurable_scatterWeightTail {J : Finset ℝ} (i t : J) (lam : ℂ) :
     Measurable (scatterWeightTail i t lam) := by
   unfold scatterWeightTail
@@ -215,6 +237,7 @@ private theorem measurable_scatterWeightTail {J : Finset ℝ} (i t : J) (lam : �
       (((measurable_pi_apply t).comp (measurable_scatterGridPath J)).sub
         ((measurable_pi_apply i).comp (measurable_scatterGridPath J))))).sub measurable_const)
 
+open Classical in
 private theorem scatterWeightAt_mul_tail {J : Finset ℝ} (i t : J) (lam : ℂ) (z : ℝ)
     (w : J → ℝ) : scatterWeightAt i lam z w * scatterWeightTail i t lam w =
       scatterWeightAt t lam z w := by
@@ -224,6 +247,7 @@ private theorem scatterWeightAt_mul_tail {J : Finset ℝ} (i t : J) (lam : ℂ) 
   congr 1
   ring
 
+open Classical in
 private theorem scatterGridBrownian_sub_prefix {J : Finset ℝ} (left : Bool) (i t : J)
     (hi : 0 ≤ sideDistance left i) (hit : sideDistance left i ≤ sideDistance left t) (w : J → ℝ) :
     gridBrownian J w t - gridBrownian J w i =
@@ -244,6 +268,7 @@ private theorem scatterGridBrownian_sub_prefix {J : Finset ℝ} (left : Bool) (i
       fun h => hj (hi.trans_lt h)
     simp [hj, hh]
 
+open Classical in
 /-- Integrating the endpoint weight on a first-hit event stops the weight at that hit. -/
 theorem integral_scatterWeightAt_firstHit (h : FiniteWedge) (left : Bool) (i : h.sites)
     (lam : ℂ) (z : ℝ) :
@@ -314,11 +339,13 @@ theorem integral_scatterWeightAt_firstHit (h : FiniteWedge) (left : Bool) (i : h
     split_ifs <;> simp [scatterWeightAt_mul_tail]
   · simp [scatterFirstHit, hi]
 
+open Classical in
 /-- The terminal weight restricted to paths with a hit on one side. -/
 noncomputable def scatterTerminalHit (h : FiniteWedge) (left : Bool) (lam : ℂ) (z : ℝ)
     (w : wedgeGrid h → ℝ) : ℂ :=
   if scatterSideHit h left z w then scatterWeightAt (scatterTerminalSite h left) lam z w else 0
 
+open Classical in
 theorem measurable_scatterTerminalHit (h : FiniteWedge) (left : Bool) (lam : ℂ) (z : ℝ) :
     Measurable (scatterTerminalHit h left lam z) := by
   unfold scatterTerminalHit
@@ -327,6 +354,7 @@ theorem measurable_scatterTerminalHit (h : FiniteWedge) (left : Bool) (lam : ℂ
     (measurable_scatterWeightAt (scatterTerminalSite h left) lam z).piecewise
       (measurableSet_scatterFirstHit h left i measurable_const measurable_id) measurable_const
 
+open Classical in
 /-- On each closed half-grid, both the free and the hit weight depend only on the increments
 on the open half-line. The common value at zero is the prescribed anchor. -/
 private theorem scatterTerminal_congr (h : FiniteWedge) (left hit : Bool) (lam : ℂ) (z : ℝ)
@@ -366,6 +394,7 @@ private theorem scatterTerminal_congr (h : FiniteWedge) (left hit : Bool) (lam :
     rw [propext hh]
     exact if_congr Iff.rfl hweight rfl
 
+open Classical in
 /-- At fixed anchor, left and right terminal factors are independent. -/
 theorem integral_scatterTerminal_mul (h : FiniteWedge) (lh rh : Bool) (lam mu : ℂ) (z : ℝ) :
     let L (w : wedgeGrid h → ℝ) := if lh then scatterTerminalHit h true lam z w

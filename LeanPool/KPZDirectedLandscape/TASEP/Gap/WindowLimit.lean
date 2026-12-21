@@ -19,10 +19,11 @@ The site gauge cancels on the complementary determinant. -/
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology Matrix
+open scoped BigOperators ENNReal NNReal Topology Matrix
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private theorem tendsto_gap_det_of_entries {ι : Type*} [Fintype ι] [DecidableEq ι]
     (M : ℤ → Matrix ι ι ℝ) (A : Matrix ι ι ℝ)
     (h : ∀ i j, Tendsto (fun U => M U i j) atTop (𝓝 (A i j))) :
@@ -31,6 +32,7 @@ private theorem tendsto_gap_det_of_entries {ι : Type*} [Fintype ι] [DecidableE
   refine tendsto_finsetSum _ fun σ _ => tendsto_const_nhds.smul ?_
   exact tendsto_finsetProd _ fun i _ => h (σ i) i
 
+open Classical in
 private theorem det_gap_gauge_cancel {ι : Type*} [Fintype ι] [DecidableEq ι]
     (x : ι → ℤ) (A : Matrix ι ι ℝ) :
     (1 - Matrix.of (fun i j => (2 : ℝ) ^ (x i - x j) * A i j)).det = (1 - A).det := by
@@ -58,6 +60,7 @@ private theorem det_gap_gauge_cancel {ι : Type*} [Fintype ι] [DecidableEq ι]
   rw [Matrix.det_mul_row, ← mul_assoc, ← Finset.prod_mul_distrib]
   simp only [hc, Finset.prod_const_one, one_mul]
 
+open Classical in
 theorem bfps_gap_window_det {N m : ℕ} (t : ℝ≥0) (y : Config N)
     (labels : Fin m ↪ Fin N) (a : Fin m → ℝ) (L : ℤ)
     (hL : ∀ j : Fin N, L ≤ y.val j - (N : ℤ)) :

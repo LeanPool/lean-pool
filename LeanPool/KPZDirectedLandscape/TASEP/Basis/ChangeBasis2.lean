@@ -19,10 +19,11 @@ import Mathlib.Topology.Algebra.InfiniteSum.Ring
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter Polynomial
-open scoped BigOperators Classical ENNReal NNReal Topology Matrix
+open scoped BigOperators ENNReal NNReal Topology Matrix
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private theorem bfps_dual_expansion_moment {N : ℕ} (t : ℝ≥0) (y : Config N)
     (i n k : Fin N) (hk : k ≤ n) :
     HasSum (fun z : ℤ => (∑ j : Fin N, bfpsMomentLimit t y i j * bfpsDualColumn t y n z j) *
@@ -43,6 +44,7 @@ private theorem bfps_dual_expansion_moment {N : ℕ} (t : ℝ≥0) (y : Config N
     · simp
   rwa [he] at hs'
 
+open Classical in
 private theorem bfps_virtual_eq_dual_expansion {N : ℕ} (t : ℝ≥0) (y : Config N)
     (i n : Fin N) (z : ℤ) :
     virtualPolynomial i n z = ∑ j : Fin N, bfpsMomentLimit t y i j * bfpsDualColumn t y n z j := by
@@ -72,6 +74,7 @@ private theorem bfps_virtual_eq_dual_expansion {N : ℕ} (t : ℝ≥0) (y : Conf
     exact hs.congr_fun fun w => by rw [her, sub_mul]) z
   exact sub_eq_zero.mp ((her z).symm.trans hz)
 
+open Classical in
 theorem bfps_inverse_moment_mul_virtual {N : ℕ} (t : ℝ≥0) (y : Config N) (n : Fin N) (z : ℤ) :
     (bfpsMomentLimit t y)⁻¹ *ᵥ (fun i => virtualPolynomial i n z) = bfpsDualColumn t y n z := by
   have h : (bfpsMomentLimit t y) *ᵥ bfpsDualColumn t y n z =

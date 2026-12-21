@@ -34,7 +34,8 @@ noncomputable def chCorridorCenters (T : ℝ) (n : ℕ) (K lWall rWall : ℝ) :
       fun_prop
     exact (hc.comp continuous_subtype_val).add continuous_const⟩
 
-/-- Corwin–Hammond Lemma 5.13, Figure 6 and (47): the explicit centers give the corridor inclusion. -/
+/-- Corwin–Hammond Lemma 5.13, Figure 6 and (47): the explicit centers give the corridor inclusion.
+-/
 theorem ch_rising_bridge_corridors_explicit {T : ℝ} (hT : 3 ≤ T)
     (n : ℕ) (K lWall rWall : ℝ) (_hK : 0 ≤ K) :
     let I := Icc (0 : ℝ) T
@@ -115,7 +116,8 @@ theorem ch_rising_bridge_corridors_explicit {T : ℝ} (hT : 3 ≤ T)
       dsimp [c] at h
       linarith
 
-/-- Corwin–Hammond Lemma 5.13, Figure 6 and (47): the unit corridors imply ordering and the height bounds. -/
+/-- Corwin–Hammond Lemma 5.13, Figure 6 and (47): the unit corridors imply ordering and the height
+bounds. -/
 theorem ch_rising_bridge_corridors {T : ℝ} (hT : 3 ≤ T)
     (n : ℕ) (K lWall rWall : ℝ) (hK : 0 ≤ K) :
     let I := Icc (0 : ℝ) T

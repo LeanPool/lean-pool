@@ -201,7 +201,7 @@ private theorem integral_deriv_smul_intervalTest {g : ℝ → ℝ} (hg : ContDif
   rintro _ ⟨a, rfl⟩
   have hja : Integrable (orientedInterval a) := by
     have h (u v : ℝ) : MemLp ((Ioc u v).indicator (fun _ : ℝ => (1 : ℝ))) 1 volume :=
-      memLp_indicator_const 1 measurableSet_Ioc 1 (Or.inr measure_Ioc_lt_top.ne)
+      memLp_indicator_const 1 measurableSet_Ioc.nullMeasurableSet 1 (Or.inr measure_Ioc_lt_top.ne)
     exact memLp_one_iff_integrable.mp ((h 0 a).sub (h a 0))
   -- Absolute product integrability is established before signed Fubini.
   have hp : Integrable (fun p : ℝ × ℝ => deriv g p.1 * orientedInterval p.1 p.2 * orientedInterval a

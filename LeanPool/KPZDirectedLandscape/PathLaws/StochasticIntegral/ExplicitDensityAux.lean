@@ -25,7 +25,8 @@ namespace PathLaws
 
 open MeasureTheory ProbabilityTheory Set Filter
 open scoped NNReal ENNReal Topology
-/-- A strictly positive integrable variable has strictly positive conditional expectation in every sub-sigma-algebra; the positivity step of [BI-4.5]. -/
+/-- A strictly positive integrable variable has strictly positive conditional expectation in every
+sub-sigma-algebra; the positivity step of [BI-4.5]. -/
 theorem condExp_pos_of_ae_pos {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} [IsFiniteMeasure
   P] {ℳ : MeasurableSpace Ω} (hℳ : ℳ ≤ mΩ) {ρ : Ω →
     ℝ} (hρint : Integrable ρ P) (hρpos : ∀ᵐ ω ∂P, 0 < ρ ω) : ∀ᵐ ω ∂P, 0 < P[ρ | ℳ] ω := by
@@ -50,7 +51,8 @@ theorem condExp_pos_of_ae_pos {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measu
     apply ae_iff.mpr
     simpa only [not_not, Set.ofPred_mem_eq] using hnull
   exact hout.mono (fun _ h => lt_of_not_ge h)
-/-- A positive, integrable density of mean one defines an equivalent probability measure, as used in [BI-4.5]. -/
+/-- A positive, integrable density of mean one defines an equivalent probability measure, as used in
+[BI-4.5]. -/
 theorem probability_and_equivalence_of_density {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
   {ρ : Ω → ℝ} (hρint : Integrable ρ P) (hρpos : ∀ᵐ ω
     ∂P, 0 < ρ ω) (hρone : (∫ ω, ρ ω ∂P) = 1) : IsProbabilityMeasure (P.withDensity (fun ω
@@ -75,7 +77,8 @@ theorem integrable_positive_density_iff {Ω E : Type*} {mΩ : MeasurableSpace Ω
   apply integrable_congr
   filter_upwards [hρpos] with ω hω
   rw [ENNReal.toReal_ofReal hω.le]
-/-- The set integral under a positive density is the reference integral with that density inserted; [BI-4.5]. -/
+/-- The set integral under a positive density is the reference integral with that density inserted;
+[BI-4.5]. -/
 theorem setIntegral_positive_density {Ω E : Type*} {mΩ : MeasurableSpace Ω} [NormedAddCommGroup E]
   [NormedSpace ℝ E] [CompleteSpace E] {P : Measure Ω}
     {ρ : Ω → ℝ} (hρint : Integrable ρ P) (hρpos : ∀ᵐ ω ∂P, 0 < ρ ω) (X : Ω → E) (hX : Integrable X
@@ -90,7 +93,8 @@ theorem setIntegral_positive_density {Ω E : Type*} {mΩ : MeasurableSpace Ω} [
   apply integral_congr_ae
   filter_upwards [ae_restrict_of_ae hρpos] with ω hω
   rw [ENNReal.toReal_ofReal hω.le]
-/-- On a sub-sigma-algebra, a density and its conditional expectation define the same measure; the integrability transfer in [BI-4.5]. -/
+/-- On a sub-sigma-algebra, a density and its conditional expectation define the same measure; the
+integrability transfer in [BI-4.5]. -/
 theorem trim_density_eq_trim_condExp_density {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
   [IsFiniteMeasure P] {ℳ : MeasurableSpace Ω} (hℳ : ℳ
     ≤ mΩ) {ρ : Ω → ℝ} (hρint : Integrable ρ P) (hρpos : ∀ᵐ ω ∂P, 0 < ρ ω) : (P.withDensity (fun ω
@@ -105,7 +109,8 @@ theorem trim_density_eq_trim_condExp_density {Ω : Type*} {mΩ : MeasurableSpace
     ← ofReal_integral_eq_lintegral_ofReal integrable_condExp.integrableOn (ae_restrict_of_ae
       (condExp_nonneg (hρpos.mono (fun _ h => h.le)))),
     setIntegral_condExp hℳ hρint hs]
-/-- A measurable variable integrable after multiplication by the current density is integrable under the terminal density measure; [BI-4.5]. -/
+/-- A measurable variable integrable after multiplication by the current density is integrable under
+the terminal density measure; [BI-4.5]. -/
 theorem integrable_density_of_integrable_condExp_smul {Ω E : Type*} {mΩ : MeasurableSpace Ω}
   [NormedAddCommGroup E] [NormedSpace ℝ E] {P : Measure Ω}
     [IsFiniteMeasure P] {ℳ : MeasurableSpace Ω} (hℳ : ℳ ≤ mΩ) {ρ : Ω → ℝ} (hρint : Integrable ρ P)
@@ -117,7 +122,8 @@ theorem integrable_density_of_integrable_condExp_smul {Ω E : Type*} {mΩ : Meas
   have htrim := hweighted.trim hℳ hX
   rw [← trim_density_eq_trim_condExp_density hℳ hρint hρpos] at htrim; exact
     integrable_of_integrable_trim hℳ htrim
-/-- Ordinary time integration preserves adaptedness for continuous paths on a finite horizon; [BI-4.5]. -/
+/-- Ordinary time integration preserves adaptedness for continuous paths on a finite horizon;
+[BI-4.5]. -/
 theorem measurable_time_integral_of_continuous_adapted {Ω E : Type*} {mΩ : MeasurableSpace Ω}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace
     E] [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] {ℱ : Filtration ℝ≥0 mΩ} {T :
@@ -145,7 +151,8 @@ theorem measurable_time_integral_of_continuous_adapted {Ω E : Type*} {mΩ : Mea
   have hcomp := hInt.comp hV
   simp only [Function.comp_def, heq] at hcomp
   exact hcomp
-/-- Integrable time sections have continuous cumulative integrals for the atomless finite time measure; [BI-4.5]. -/
+/-- Integrable time sections have continuous cumulative integrals for the atomless finite time
+measure; [BI-4.5]. -/
 theorem continuous_time_cumulative_of_integrable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
   E] [CompleteSpace E] {T : ℝ≥0} (g : Iic T → E) (hg
     : Integrable g (occupationTimeMeasure T)) : Continuous (fun u => ∫ v in Iic u,
@@ -193,7 +200,8 @@ theorem boundedVariation_time_cumulative_of_integrable {E : Type*} [NormedAddCom
       _ = _ := by rw [withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ]
   exact ne_top_of_le_ne_top hg.2.ne hbound
 
-/-- The Stieltjes differential of an ordinary integrated continuous drift is the time measure with that drift as density; [BI-4.5]. -/
+/-- The Stieltjes differential of an ordinary integrated continuous drift is the time measure with
+that drift as density; [BI-4.5]. -/
 theorem vectorMeasure_time_cumulative {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [CompleteSpace E] {T : ℝ≥0} (g : Iic T → E) (hg :
     Integrable g (occupationTimeMeasure T)) (hv : BoundedVariationOn (fun u => ∫ v in Iic u,
@@ -223,7 +231,8 @@ private theorem fderiv_fderiv_complex_exp_linear {E : Type*} [NormedAddCommGroup
   rw [hgrad]; exact ((ContinuousLinearMap.compL ℝ E ℂ ℝ r).hasFDerivAt.comp x
     (((l.hasFDerivAt.const_add z).cexp).smul_const l)).fderiv
 
-/-- Real linear components of an exponential of a linear spatial test and a linear time compensation are closed-horizon C12 functions; [BI-4.5]. -/
+/-- Real linear components of an exponential of a linear spatial test and a linear time compensation
+are closed-horizon C12 functions; [BI-4.5]. -/
 noncomputable def expLinearC12 {ι : Type*} [Fintype ι] (T : ℝ≥0) (r : ℂ →L[ℝ] ℝ) (c : ℝ) (l :
   EuclideanSpace ℝ ι →L[ℝ] ℂ) : C12Function ι T where
   toFun := fun t x => r (Complex.exp ((c * t : ℝ) + l x))
@@ -255,7 +264,8 @@ noncomputable def expLinearC12 {ι : Type*} [Fintype ι] (T : ℝ≥0) (r : ℂ 
     convert! hr.hasDerivWithinAt using 1
     simp only [Function.comp_def, Complex.ofRealCLM_apply, mul_comm]
 
-/-- The spatial differential of the real linear component of an exponential test, used in the product calculation of [BI-4.5]. -/
+/-- The spatial differential of the real linear component of an exponential test, used in the
+product calculation of [BI-4.5]. -/
 theorem expLinearC12_gradient {ι : Type*} [Fintype ι] {T : ℝ≥0} (r : ℂ →L[ℝ] ℝ) (c : ℝ) (l :
   EuclideanSpace ℝ ι →L[ℝ] ℂ) (u : Iic T) (x v :
     EuclideanSpace ℝ ι) : (expLinearC12 T r c l).gradient u x v = r (Complex.exp ((c * (u.1 : ℝ) :
@@ -263,7 +273,8 @@ theorem expLinearC12_gradient {ι : Type*} [Fintype ι] {T : ℝ≥0} (r : ℂ �
   dsimp only [C12Function.gradient, expLinearC12]
   rw [fderiv_complex_exp_linear]; rfl
 
-/-- A complex exponential with linear time compensation, represented by its two real C12 components for Itô's formula in [BI-4.5]. -/
+/-- A complex exponential with linear time compensation, represented by its two real C12 components
+for Itô's formula in [BI-4.5]. -/
 noncomputable def complexExpLinearC12 {ι : Type*} [Fintype ι] (T : ℝ≥0) (c : ℝ) (l : EuclideanSpace
   ℝ ι →L[ℝ] ℂ) : ComplexC12Function ι T :=
   ⟨expLinearC12 T Complex.reCLM c l, expLinearC12 T Complex.imCLM c l⟩
@@ -276,7 +287,8 @@ theorem complexExpLinearC12_eval {ι : Type*} [Fintype ι] {T : ℝ≥0} (c : �
     ℝ) : ℝ) + l x)).im : ℂ) = _
   simpa only [mul_comm] using Complex.re_add_im (Complex.exp ((c * (u.1 : ℝ) : ℝ) + l x))
 
-/-- The differential of a complex linear exponential is the exponential times its linear spatial test; [BI-4.5]. -/
+/-- The differential of a complex linear exponential is the exponential times its linear spatial
+test; [BI-4.5]. -/
 theorem complexExpLinearC12_gradient {ι : Type*} [Fintype ι] {T : ℝ≥0} (c : ℝ) (l : EuclideanSpace ℝ
   ι →L[ℝ] ℂ) (u : Iic T) (x v : EuclideanSpace ℝ ι)
     : (complexExpLinearC12 T c l).gradient u x v = Complex.exp ((c * (u.1 : ℝ) : ℝ) + l x) * l v
@@ -298,7 +310,8 @@ private theorem expLinearC12_generator {ι : Type*} [Fintype ι] [DecidableEq ι
   simp_rw [fderiv_fderiv_complex_exp_linear]
   rfl
 
-/-- The generator of a complex linear exponential contains its time compensation and the bilinear covariance contraction, without complex conjugation; [BI-4.5]. -/
+/-- The generator of a complex linear exponential contains its time compensation and the bilinear
+covariance contraction, without complex conjugation; [BI-4.5]. -/
 theorem complexExpLinearC12_generator {ι : Type*} [Fintype ι] [DecidableEq ι] {T : ℝ≥0} (c : ℝ) (l :
   EuclideanSpace ℝ ι →L[ℝ] ℂ) (a : Matrix ι ι ℝ) (u
     : Iic T) (x : EuclideanSpace ℝ ι) : (complexExpLinearC12 T c l).generator a u x = (c : ℂ) *
@@ -312,7 +325,8 @@ theorem complexExpLinearC12_generator {ι : Type*} [Fintype ι] [DecidableEq ι]
   · simp
   · simp
 
-/-- Stieltjes integration against an integrated continuous drift agrees with ordinary time integration; [BI-4.5]. -/
+/-- Stieltjes integration against an integrated continuous drift agrees with ordinary time
+integration; [BI-4.5]. -/
 theorem stieltjes_time_cumulative {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [CompleteSpace E] [NormedAddCommGroup G] [NormedSpace ℝ G]
     [CompleteSpace G] {T : ℝ≥0} (g : Iic T → E) (hg : Integrable g (occupationTimeMeasure T)) (hv :
@@ -375,7 +389,8 @@ theorem stieltjes_time_cumulative {E G : Type*} [NormedAddCommGroup E] [NormedSp
     C) hbound hlim
   exact ⟨hs.1, tendsto_nhds_unique hs.2 (ht.congr' (Eventually.of_forall heq))⟩
 
-/-- Restricting a Stieltjes drift integral gives the corresponding restricted ordinary time integral; [BI-4.5]. -/
+/-- Restricting a Stieltjes drift integral gives the corresponding restricted ordinary time
+integral; [BI-4.5]. -/
 theorem stieltjes_time_cumulative_on {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [CompleteSpace E] [NormedAddCommGroup G] [NormedSpace ℝ G]
     [CompleteSpace G] {T : ℝ≥0} (g : Iic T → E) (hg : Integrable g (occupationTimeMeasure T)) (hv :
@@ -404,7 +419,8 @@ theorem stieltjes_time_cumulative_on {E G : Type*} [NormedAddCommGroup E] [Norme
     · simp only [g', indicator_of_mem hvA]
     · simp only [g', indicator_of_notMem hvA, map_zero])
 
-/-- Continuous linear maps preserve true martingales, as used for the real and imaginary exponential components in [BI-4.5]. -/
+/-- Continuous linear maps preserve true martingales, as used for the real and imaginary exponential
+components in [BI-4.5]. -/
 theorem martingale_map_clm {Ω E G τ : Type*} {mΩ : MeasurableSpace Ω} [Preorder τ]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
     [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G] {P : Measure Ω} {ℱ : Filtration τ mΩ}
@@ -611,7 +627,8 @@ theorem aestronglyMeasurable_finiteHorizon_extension
       ⟨fun u => by rw [hKu]; exact ha u, by simpa only [hKu] using hc⟩)).mono
         (predictable_le_product ℱ)
 
-/-- An adapted version of the conditional expectations of a positive, integrable, mean-one terminal density is a true mean-one martingale; [BI-4.5]. -/
+/-- An adapted version of the conditional expectations of a positive, integrable, mean-one terminal
+density is a true mean-one martingale; [BI-4.5]. -/
 theorem density_martingale_of_condExp_provider {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
   [IsProbabilityMeasure P] (ℱ : Filtration ℝ≥0 mΩ)
     (T : ℝ≥0) (ρ : Ω → ℝ) (hρint : Integrable ρ P) (hρpos : ∀ᵐ ω ∂P, 0 < ρ ω) (hρone : (∫ ω, ρ ω ∂P)
@@ -633,7 +650,8 @@ theorem density_martingale_of_condExp_provider {Ω : Type*} {mΩ : MeasurableSpa
   · filter_upwards [condExp_pos_of_ae_pos (ℱ.le u.1) hρint hρpos, hLcond u] with ω hp he
     rwa [← he]
 
-/-- Bayes' conditional-expectation formula for an equivalent positive mean-one density, for real or complex Banach-valued variables; [BI-4.5]. -/
+/-- Bayes' conditional-expectation formula for an equivalent positive mean-one density, for real or
+complex Banach-valued variables; [BI-4.5]. -/
 theorem condExp_withDensity_bayes_provider {Ω E : Type*} {mΩ : MeasurableSpace Ω}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] {P :
     Measure Ω} [IsProbabilityMeasure P] (ℳ : MeasurableSpace Ω) (hℳ : ℳ ≤ mΩ) (ρ : Ω → ℝ) (hρint :
@@ -670,7 +688,8 @@ theorem condExp_withDensity_bayes_provider {Ω E : Type*} {mΩ : MeasurableSpace
   change Y ω = _
   rw [← hs, hp, smul_smul, inv_mul_cancel₀ (ne_of_gt hpos), one_smul]
 
-/-- A positive adapted density starting from one plus a finite sum of continuous L² Brownian integrals is a true martingale; [BI-4.5]. -/
+/-- A positive adapted density starting from one plus a finite sum of continuous L² Brownian
+integrals is a true martingale; [BI-4.5]. -/
 theorem explicitDensity_true_martingale_provider {Ω ι : Type*} {mΩ : MeasurableSpace Ω} [Fintype ι]
   [DecidableEq ι] {ℱ : Filtration ℝ≥0 mΩ} {T : ℝ≥0}
     {P : Measure Ω} {a : Matrix ι ι ℝ} {B : Iic T → Ω → EuclideanSpace ℝ ι} (hB : IsBrownianVectorOn

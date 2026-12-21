@@ -22,20 +22,23 @@ import Mathlib.Probability.ConditionalProbability
 @[expose] public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 /-- Pair the virtual polynomials at the top level with the terminal entries in the window. -/
 noncomputable def rebasedMoment {N : ℕ} (L U : ℤ) (g : ℤ → Fin N → ℝ) :
     Matrix (Fin N) (Fin N) ℝ :=
   fun i j => ∑ z ∈ Finset.Icc L U, virtualPolynomial i ⟨N - 1, by have := i.isLt; omega⟩ z * g z j
 
+open Classical in
 /-- The infinite pairing of the same top-level virtual polynomials with the BFPS modes. -/
 noncomputable def bfpsMomentLimit {N : ℕ} (t : ℝ≥0) (y : Config N) : Matrix (Fin N) (Fin N) ℝ :=
   fun i j => ∑' z : ℤ, virtualPolynomial i ⟨N - 1, by have := i.isLt; omega⟩ z * bfpsTerminal t y z
     j
 
+open Classical in
 /-- Multiplication by the terminal block retains only the top-level rebased rows. -/
 theorem virtual_rebase_matrix_mul_moment_eq_rebasedMoment (N : ℕ) (L U : ℤ)
     (g : ℤ → Fin N → ℝ) :

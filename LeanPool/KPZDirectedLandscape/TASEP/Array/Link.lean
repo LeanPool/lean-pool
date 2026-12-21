@@ -27,25 +27,29 @@ determinant requires all prefix lengths to be positive and distinct.
 @[expose] public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 /-- The real-parent indicators followed by the virtual row of ones. -/
 def arrayLink {n : ℕ} (a : Fin n → ℤ) (b : Fin (n + 1) → ℤ) :
     Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ :=
   fun i j => if hi : i.val < n then if b j < a ⟨i.val, hi⟩ then 1 else 0 else 1
 
+open Classical in
 @[simp] theorem arrayLink_apply_castSucc {n : ℕ} (a : Fin n → ℤ)
     (b : Fin (n + 1) → ℤ) (i : Fin n) (j : Fin (n + 1)) :
     arrayLink a b i.castSucc j = if b j < a i then 1 else 0 := by
   simp only [arrayLink, Fin.val_castSucc, dite_eq_left i.isLt, Fin.eta]
 
+open Classical in
 @[simp] theorem arrayLink_apply_last {n : ℕ} (a : Fin n → ℤ)
     (b : Fin (n + 1) → ℤ) (j : Fin (n + 1)) :
     arrayLink a b (Fin.last n) j = 1 := by
   simp only [arrayLink, Fin.val_last, lt_irrefl, dite_false]
 
+open Classical in
 private theorem arrayLink_entry {n : ℕ} (a : Fin n → ℤ) (b : Fin (n + 1) → ℤ)
     (i j : Fin (n + 1)) : arrayLink a b i j = 0 ∨ arrayLink a b i j = 1 := by
   unfold arrayLink
@@ -55,19 +59,23 @@ private theorem arrayLink_entry {n : ℕ} (a : Fin n → ℤ) (b : Fin (n + 1) �
     · exact Or.inl rfl
   · exact Or.inr rfl
 
+open Classical in
 private noncomputable def linkPrefix {n : ℕ} (a : Fin n → ℤ) (b : Fin (n + 1) → ℤ)
     (i : Fin (n + 1)) : Finset (Fin (n + 1)) :=
   Finset.univ.filter fun j => arrayLink a b i j = 1
 
+open Classical in
 private theorem mem_linkPrefix {n : ℕ} {a : Fin n → ℤ} {b : Fin (n + 1) → ℤ}
     {i j : Fin (n + 1)} : j ∈ linkPrefix a b i ↔ arrayLink a b i j = 1 := by
   simp only [linkPrefix, Finset.mem_filter, Finset.mem_univ, true_and]
 
+open Classical in
 private theorem mem_linkPrefix_castSucc {n : ℕ} {a : Fin n → ℤ} {b : Fin (n + 1) → ℤ}
     (i : Fin n) (j : Fin (n + 1)) : j ∈ linkPrefix a b i.castSucc ↔ b j < a i := by
   rw [mem_linkPrefix, arrayLink_apply_castSucc]
   split <;> simp_all
 
+open Classical in
 private theorem linkPrefix_mono {n : ℕ} {a : Fin n → ℤ} {b : Fin (n + 1) → ℤ}
     (ha : StrictMono a) : Monotone (linkPrefix a b) := by
   intro i k hik j hj
@@ -82,12 +90,14 @@ private theorem linkPrefix_mono {n : ℕ} {a : Fin n → ℤ} {b : Fin (n + 1) �
   · have hk' : k = Fin.last n := Fin.ext (by rw [Fin.val_last]; have := k.isLt; omega)
     rw [hk', mem_linkPrefix, arrayLink_apply_last]
 
+open Classical in
 private theorem linkPrefix_downward {n : ℕ} {a : Fin n → ℤ} {b : Fin (n + 1) → ℤ}
     (hb : StrictMono b) (i : Fin n) {j k : Fin (n + 1)} (hjk : j ≤ k)
     (hk : k ∈ linkPrefix a b i.castSucc) : j ∈ linkPrefix a b i.castSucc :=
   (mem_linkPrefix_castSucc i j).2
     ((hb.monotone hjk).trans_lt ((mem_linkPrefix_castSucc i k).1 hk))
 
+open Classical in
 private theorem linkPrefix_card_of_det_ne_zero {n : ℕ} {a : Fin n → ℤ}
     {b : Fin (n + 1) → ℤ} (ha : StrictMono a) (hdet : (arrayLink a b).det ≠ 0)
     (i : Fin (n + 1)) : (linkPrefix a b i).card = i.val + 1 := by
@@ -131,6 +141,7 @@ private theorem linkPrefix_card_of_det_ne_zero {n : ℕ} {a : Fin n → ℤ}
   have := hpos i
   omega
 
+open Classical in
 private theorem arrayLink_interlaces_of_det_ne_zero {n : ℕ} {a : Fin n → ℤ}
     {b : Fin (n + 1) → ℤ} (ha : StrictMono a) (hb : StrictMono b)
     (hdet : (arrayLink a b).det ≠ 0) (i : Fin n) :
@@ -156,6 +167,7 @@ private theorem arrayLink_interlaces_of_det_ne_zero {n : ℕ} {a : Fin n → ℤ
     simp only [Fin.val_succ, Fin.val_castSucc] at hle
     omega
 
+open Classical in
 private theorem arrayLink_det_of_interlaces {n : ℕ} {a : Fin n → ℤ}
     {b : Fin (n + 1) → ℤ} (hb : StrictMono b)
     (h : ∀ i : Fin n, b i.castSucc < a i ∧ a i ≤ b i.succ) :
@@ -177,6 +189,7 @@ private theorem arrayLink_det_of_interlaces {n : ℕ} {a : Fin n → ℤ}
   rw [Matrix.det_of_isLowerTriangular _ htri]
   simp only [hdiag, Finset.prod_const_one]
 
+open Classical in
 theorem arrayLink_det {n : ℕ} (a : Fin n → ℤ) (b : Fin (n + 1) → ℤ)
     (ha : StrictMono a) (hb : StrictMono b) :
     (arrayLink a b).det =

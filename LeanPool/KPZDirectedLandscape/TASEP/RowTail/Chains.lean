@@ -17,39 +17,47 @@ An increment on each diagonal is the distance from a parent to its right child. 
 
 @[expose] public section
 
-open scoped BigOperators Classical
+open scoped BigOperators
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 /-- The nonnegative increments of each diagonal, indexed by its terminal column. -/
 abbrev RowTailIncrements (N : ℕ) := (i : Fin N) → Fin i.val → ℕ
 
+open Classical in
 /-- The sum of the first `s` increments of a diagonal. -/
 def rowTailPrefix {k : ℕ} (d : Fin k → ℕ) (s : ℕ) : ℕ :=
   ∑ r ∈ Finset.range s, if h : r < k then d ⟨r, h⟩ else 0
 
+open Classical in
 @[simp] theorem rowTailPrefix_zero {k : ℕ} (d : Fin k → ℕ) : rowTailPrefix d 0 = 0 := by
   simp [rowTailPrefix]
 
+open Classical in
 theorem rowTailPrefix_succ {k s : ℕ} (d : Fin k → ℕ) (h : s < k) :
     rowTailPrefix d (s + 1) = rowTailPrefix d s + d ⟨s, h⟩ := by
   simp only [rowTailPrefix, Finset.sum_range_succ, dite_eq_left h]
 
+open Classical in
 theorem rowTailPrefix_full {k : ℕ} (d : Fin k → ℕ) :
     rowTailPrefix d k = ∑ r, d r := by
   exact (Fin.sum_univ_eq_sum_range (fun r => if h : r < k then d ⟨r, h⟩ else 0) k).symm.trans
     (Finset.sum_congr rfl fun r _ => dite_eq_left r.isLt)
 
+open Classical in
 /-- The terminal column of the diagonal through a coordinate. -/
 def rowTailDiagonal {N : ℕ} (n : Fin N) (k : Fin (n.val + 1)) : Fin N :=
   ⟨N - 1 - n.val + k.val, by have := n.isLt; have := k.isLt; omega⟩
 
+open Classical in
 /-- Fill the triangle by accumulating the increments from the given left edge. -/
 def rowTailArray {N : ℕ} (x : Fin N → ℤ) (d : RowTailIncrements N) : ParticleArray N :=
   fun n k =>
     let i := rowTailDiagonal n k
     x i.rev + (rowTailPrefix (d i) k.val : ℤ)
 
+open Classical in
 theorem rowTailArray_edge {N : ℕ} (x : Fin N → ℤ) (d : RowTailIncrements N) :
     arrayEdge (rowTailArray x d) = x := by
   funext n
@@ -60,6 +68,7 @@ theorem rowTailArray_edge {N : ℕ} (x : Fin N → ℤ) (d : RowTailIncrements N
     omega
   simp [arrayEdge, rowTailArray, he]
 
+open Classical in
 theorem rowTailArray_relaxed {N : ℕ} (x : Fin N → ℤ) (d : RowTailIncrements N) :
     arrayRelaxed (rowTailArray x d) := by
   intro n hn k
@@ -74,6 +83,7 @@ theorem rowTailArray_relaxed {N : ℕ} (x : Fin N → ℤ) (d : RowTailIncrement
   rw [he, Fin.val_succ, rowTailPrefix_succ _ hk]
   omega
 
+open Classical in
 theorem rowTailArray_top {N : ℕ} (x : Fin N → ℤ) (d : RowTailIncrements N) (i : Fin N) :
     arrayTop (rowTailArray x d) i = x i.rev + (∑ k, d i k : ℕ) := by
   have hi := i.isLt
@@ -86,6 +96,7 @@ theorem rowTailArray_top {N : ℕ} (x : Fin N → ℤ) (d : RowTailIncrements N)
   simpa only [rowTailPrefix_full] using congrArg
     (fun r : Fin N => x r.rev + (rowTailPrefix (d r) i.val : ℤ)) he
 
+open Classical in
 /-- Recover the increments by subtracting adjacent entries of each diagonal. -/
 def rowTailDifferences {N : ℕ} (A : ParticleArray N) : RowTailIncrements N :=
   fun i k =>
@@ -96,6 +107,7 @@ def rowTailDifferences {N : ℕ} (A : ParticleArray N) : RowTailIncrements N :=
     let j : Fin (n.val + 1) := ⟨k.val, by dsimp [n]; omega⟩
     (A ⟨n.val + 1, hn⟩ j.succ - A n j).toNat
 
+open Classical in
 private theorem rowTailArray_step {N : ℕ} (x : Fin N → ℤ) (d : RowTailIncrements N)
     (n : Fin N) (hn : n.val + 1 < N) (k : Fin (n.val + 1)) :
     rowTailArray x d ⟨n.val + 1, hn⟩ k.succ =
@@ -113,6 +125,7 @@ private theorem rowTailArray_step {N : ℕ} (x : Fin N → ℤ) (d : RowTailIncr
   rw [rowTailPrefix_succ _ hk, Int.natCast_add, ← add_assoc] at hh
   exact hh
 
+open Classical in
 theorem rowTailDifferences_array {N : ℕ} (x : Fin N → ℤ) (d : RowTailIncrements N) :
     rowTailDifferences (rowTailArray x d) = d := by
   funext i k
@@ -134,6 +147,7 @@ theorem rowTailDifferences_array {N : ℕ} (x : Fin N → ℤ) (d : RowTailIncre
     rw [Fin.ext hu]
   exact hc _ _ he _ _ rfl
 
+open Classical in
 private theorem rowTailDifferences_at {N : ℕ} (A : ParticleArray N)
     (n : Fin N) (hn : n.val + 1 < N) (k : Fin (n.val + 1)) :
     rowTailDifferences A (rowTailDiagonal n k) ⟨k.val, by
@@ -159,6 +173,7 @@ private theorem rowTailDifferences_at {N : ℕ} (A : ParticleArray N)
   apply congrArg Int.toNat
   exact hc n' _ _ hh rfl
 
+open Classical in
 theorem rowTailArray_differences {N : ℕ} (A : ParticleArray N) (hA : arrayRelaxed A) :
     rowTailArray (arrayEdge A) (rowTailDifferences A) = A := by
   funext n k
@@ -187,6 +202,7 @@ theorem rowTailArray_differences {N : ℕ} (A : ParticleArray N) (hA : arrayRela
       exact H
     exact htransport n he.symm hs
 
+open Classical in
 /-- Arrays with the prescribed edge and relaxed inequalities are products of diagonals. -/
 noncomputable def rowTailArrayEquiv {N : ℕ} (x : Fin N → ℤ) :
     RowTailIncrements N ≃ {A : ParticleArray N // arrayEdge A = x ∧ arrayRelaxed A} where

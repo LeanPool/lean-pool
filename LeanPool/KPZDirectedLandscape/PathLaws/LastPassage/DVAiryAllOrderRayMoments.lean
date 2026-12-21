@@ -193,7 +193,8 @@ theorem brownianMelonLaw_ray_count_all_factorial_moments_normalized (N : ℕ)
     simpa only [f, R, Q, V, Fin.val_zero, Finset.card_filter, D, μ, X] using hM
 
 open Classical in
-/-- Positive affine transport of `brownianMelonLaw_ray_count_all_factorial_moments_normalized` gives the scaled factorial moments (DV Eq. (3)). -/
+/-- Positive affine transport of `brownianMelonLaw_ray_count_all_factorial_moments_normalized` gives
+the scaled factorial moments (DV Eq. (3)). -/
 theorem brownianMelonLaw_ray_count_all_factorial_moments_scaled (N : ℕ)
     (t : ℕ → ℝ≥0) (ht : 0 < t 0) (center scale b : ℝ) (hscale : 0 < scale) (m : ℕ) :
     let C (w : Fin N → NonnegativePath) := (Finset.univ.filter (fun i : Fin N =>

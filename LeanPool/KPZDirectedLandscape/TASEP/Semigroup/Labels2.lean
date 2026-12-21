@@ -20,10 +20,11 @@ event probability for the full ordered vector.
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 theorem semigroup_label_lintegral {N : ℕ} (hN : 0 < N) (k l : ℕ) (y : Config N)
     (A : Set (Config N)) :
     (∫⁻ a : Fin k → Fin N,

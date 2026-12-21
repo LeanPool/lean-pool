@@ -178,11 +178,12 @@ theorem lintegral_sections_eq_everywhere {Ω : Type*} [MeasurableSpace Ω]
 
 /-- Any finite collection of observations before `a` can be placed in a strict grid containing
 zero and `a`; this supplies ordered evaluation events for [BI-4.3]. -/
-theorem exists_finite_grid_refinement {ι : Type*} [Fintype ι] (a : ℝ≥0)
+theorem exists_finite_grid_refinement {ι : Type*} [Finite ι] (a : ℝ≥0)
     (τ : ι → ℝ≥0) (hτ : ∀ i, τ i ≤ a) :
     ∃ n : ℕ, ∃ t : Fin (n + 1) → ℝ≥0, StrictMono t ∧ t 0 = 0 ∧ t (Fin.last n) = a ∧
       ∃ r : ι → Fin (n + 1), ∀ i, t (r i) = τ i := by
   classical
+  letI := Fintype.ofFinite ι
   let S := insert (0 : ℝ≥0) (insert a (Finset.univ.image τ))
   have hS0 : (0 : ℝ≥0) ∈ S := Finset.mem_insert_self _ _
   have hSa : a ∈ S := Finset.mem_insert_of_mem (Finset.mem_insert_self _ _)

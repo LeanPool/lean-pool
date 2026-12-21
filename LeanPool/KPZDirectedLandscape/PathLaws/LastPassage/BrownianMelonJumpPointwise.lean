@@ -90,7 +90,7 @@ private theorem tsum_ne_top_of_eventually_le {u v : ℕ → ℝ≥0∞}
     (hu : ∀ j, u j ≠ ∞) (hv : (∑' j, v j) ≠ ∞) (h : ∀ᶠ j in atTop, u j ≤ v j) :
     (∑' j, u j) ≠ ∞ := by
   obtain ⟨J, hJ⟩ := eventually_atTop.mp h
-  have hs : (∑' j, u (j + J)) ≤ ∑' j, v (j + J) := ENNReal.tsum_le_tsum fun j => hJ _ (by omega)
+  have hs : (∑' j, u (j + J)) ≤ ∑' j, v (j + J) := tsum_le_tsum fun j => hJ _ (by omega)
   have hv' : (∑' j, v (j + J)) ≠ ∞ := by
     apply ne_top_of_le_ne_top hv
     exact ENNReal.tsum_comp_le_tsum_of_injective (fun _ _ h => Nat.add_right_cancel h) _
@@ -262,7 +262,7 @@ private theorem prefixBad_summable (x : ℝ) (hx : 0 < x) (z : ℕ → ℝ) (e :
       else 0) atTop) ≠ ∞) :
     (∑' j, limsup (fun n => β.toMeasure (prefixBad x hx z e j n)) atTop) ≠ ∞ := by
   rw [← Equiv.pnatEquivNat.symm.tsum_eq] at h
-  refine ne_top_of_le_ne_top h (ENNReal.tsum_le_tsum fun j => limsup_le_limsup (.of_forall fun n
+  refine ne_top_of_le_ne_top h (tsum_le_tsum fun j => limsup_le_limsup (.of_forall fun n
     => ?_))
   simp only [Equiv.pnatEquivNat_symm_apply, Nat.succPNat_coe, Nat.succ_eq_add_one,
     Nat.add_sub_cancel, Nat.cast_add, Nat.cast_one, prefixBad, rankScale]
@@ -462,7 +462,8 @@ private theorem mesh_seam_exclusion {m : ℕ} (q : Fin (m + 1) → ℝ)
 
 include hB hind in
 /-- DOV `L:zk-unif-bound`, `E:triangle2` to `E:with-part`, bounds the
-probability of a seam that is both far away and above the deficit threshold. The core uses `brownian_melon_longbound`
+probability of a seam that is both far away and above the deficit threshold. The core uses
+`brownian_melon_longbound`
 from DL-PROVE-DOV-ACTUAL-MELON-LONGBOUND. -/
 theorem brownian_melon_far_seam_summable_of_deps
     (h_brownian_melon_longbound : ∀ (x : ℝ) (hx : 0 < x) (z : ℕ+ → ℝ) (ε : ℝ) (_hε : 0 < ε),
@@ -568,7 +569,8 @@ local macro "realJump(" n:term ", " B:term ", " j:term ", " x:term ", " y:term "
 
 include hB hind in
 /-- DOV `L:zk-unif-bound` and `E:Hnxy` give the pointwise summable
-large-rank deviations of the actual greatest-optimizer jump. This core uses `brownian_melon_longbound`
+large-rank deviations of the actual greatest-optimizer jump. This core uses
+`brownian_melon_longbound`
 from DL-PROVE-DOV-ACTUAL-MELON-LONGBOUND. -/
 theorem brownian_melon_jump_pointwise_summable_of_deps
     (h_brownian_melon_longbound : ∀ (x : ℝ) (hx : 0 < x) (z : ℕ+ → ℝ) (ε : ℝ) (_hε : 0 < ε),

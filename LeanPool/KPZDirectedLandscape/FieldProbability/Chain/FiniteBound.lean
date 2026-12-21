@@ -158,7 +158,7 @@ private theorem lintegral_fieldPairSup_le_majorant {S Ω : Type*}
     _ = ∑' j, ∫⁻ ω, w j * F j ω ∂μ :=
       lintegral_tsum (fun j => ((hFm j).const_mul (w j)).aemeasurable)
     _ ≤ ∑' j, (↑(A * G j) : ℝ≥0∞) :=
-      ENNReal.tsum_le_tsum fun j => by
+      tsum_le_tsum fun j => by
         rw [lintegral_const_mul _ (hFm j)]
         exact hFI j
     _ = _ := by rw [ENNReal.coe_mul, ENNReal.coe_tsum hG, ← ENNReal.tsum_mul_left];

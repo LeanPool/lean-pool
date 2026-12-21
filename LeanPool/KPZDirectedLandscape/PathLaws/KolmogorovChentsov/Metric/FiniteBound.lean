@@ -168,7 +168,7 @@ theorem kc_metric_finite_bound (C₀ Q ν q : ℝ) (hC₀ : 0 < C₀) (hQ : 0 < 
         funext m
         exact lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
       _ ≤ ∑' m, ENNReal.ofReal (D * r ^ m) := by
-        apply ENNReal.tsum_le_tsum
+        apply tsum_le_tsum
         intro m
         calc
           _ ≤ ENNReal.ofReal (c m) * ENNReal.ofReal

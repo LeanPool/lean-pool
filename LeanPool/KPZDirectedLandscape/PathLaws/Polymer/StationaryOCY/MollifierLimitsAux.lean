@@ -494,7 +494,8 @@ theorem continuous_mollifiedEnvironment_input {n : ℕ} (φ : ℝ → ℝ)
   intro z r _ hr
   rw [image_eq_zero_of_notMem_tsupport hr,zero_mul]
 
-/-- Signed Fubini for two probability-kernel disintegrations, commuting the first tail with the second entrance; R, `sw_cond`. -/
+/-- Signed Fubini for two probability-kernel disintegrations, commuting the first tail with the
+second entrance; R, `sw_cond`. -/
 theorem integral_bounded_compProd_pair {A B C D : Type*}
     [MeasurableSpace A] [MeasurableSpace B] [MeasurableSpace C] [MeasurableSpace D]
     (μ : Measure A) (ν : Measure C) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]

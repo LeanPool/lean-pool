@@ -58,12 +58,13 @@ theorem continuous_brownianVectorEval :
 omit [DecidableEq ι] in
 /-- The vector natural filtration observes every coordinate up to the
 current time. This is the product path filtration in [BI-4.1] and [BI-4.5]. -/
-theorem brownianVectorNaturalFiltration_eq_iSup_provider [DecidableEq ι] (u : ℝ≥0) :
+theorem brownianVectorNaturalFiltration_eq_iSup_provider (u : ℝ≥0) :
     brownianVectorNaturalFiltration (ι := ι) u =
       ⨆ (i : ι) (v : ℝ≥0) (_ : v ≤ u),
         MeasurableSpace.comap
           (fun w : ι → C(ℝ≥0, ℝ) => w i v)
           (inferInstance : MeasurableSpace ℝ) := by
+  classical
   -- Vector observations and their scalar coordinates generate the same sigma-algebra.
   change (⨆ (v : ℝ≥0) (_ : v ≤ u),
     MeasurableSpace.comap (brownianVectorEval (ι := ι) v) inferInstance) = _

@@ -20,9 +20,11 @@ public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.Markov.BrownianNatur
 namespace PathLaws
 
 open Filter MeasureTheory ProbabilityTheory Set
-open scoped Topology Classical ENNReal NNReal
+open scoped Topology ENNReal NNReal
 
-/-- `lem:BBest (reflection input)`. Reaching a positive level by a positive time has twice the upper terminal-tail probability. -/
+open Classical in
+/-- `lem:BBest (reflection input)`. Reaching a positive level by a positive time has twice the upper
+terminal-tail probability. -/
 theorem brownian_reflection_principle_provider :
     ∀ (W : ProbabilityMeasure C(ℝ≥0, ℝ)),
       IsBrownianReal (fun u w => w u) (W : Measure C(ℝ≥0, ℝ)) →

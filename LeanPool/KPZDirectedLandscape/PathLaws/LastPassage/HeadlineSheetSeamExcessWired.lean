@@ -28,7 +28,8 @@ local macro "paddedLaw" : term =>
   `(fun n : ℕ => (rescaledBrownianMelonLaw ⟨n + 1, Nat.succ_pos n⟩).map
     (fun f i => if h : i < n + 1 then f ⟨i, h⟩ else 0))
 
-/-- DOV `L:airy-max`: apply `airySheet_actual_seam_excess_tail_of_deps` to the actual existence law. -/
+/-- DOV `L:airy-max`: apply `airySheet_actual_seam_excess_tail_of_deps` to the actual existence law.
+-/
 theorem airySheet_actual_seam_excess_tail
     (L : ProbabilityMeasure LineEnsemble) (hL : Tendsto paddedLaw atTop (𝓝 L))
     (σ : ProbabilityMeasure Sheet) (hσ : IsAirySheetLaw L σ) :

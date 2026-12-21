@@ -31,7 +31,15 @@ at time `t`) to the Dauvergne–Ortmann–Virág domain's `![x, y, s, t]`. -/
   toFun p := ⟨![p.1.1, p.1.2.2.1, p.1.2.1, p.1.2.2.2], by simpa using p.2⟩
   continuous_toFun := by
     refine Continuous.subtype_mk (continuous_pi fun i => ?_) _
-    fin_cases i <;> simp <;> fun_prop
+    fin_cases i
+    · simp only [Fin.zero_eta, Fin.isValue, Matrix.cons_val_zero]
+      fun_prop
+    · simp only [Fin.mk_one, Fin.isValue, Matrix.cons_val_one, Matrix.cons_val_zero]
+      fun_prop
+    · simp only [Fin.reduceFinMk, Matrix.cons_val]
+      fun_prop
+    · simp only [Fin.reduceFinMk, Matrix.cons_val]
+      fun_prop
 
 end KPZIdentification
 

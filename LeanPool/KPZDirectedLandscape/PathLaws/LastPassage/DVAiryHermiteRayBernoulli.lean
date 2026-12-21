@@ -157,6 +157,7 @@ theorem brownianMelonLaw_normalized_ray_count_pgf (n : ℕ)
     exact htransfer.trans hpgf
 
 
+open Classical in
 private theorem hermite_restricted_gram_posSemidef (n : ℕ) (S : Set ℝ) :
     (Matrix.of fun i j : Fin n => ∫ x in S, hermiteMode i x * hermiteMode j x).PosSemidef := by
   classical
@@ -203,6 +204,7 @@ private theorem hermite_restricted_gram_posSemidef (n : ℕ) (S : Set ℝ) :
     rw [hsum]
     exact integral_nonneg fun _ => sq_nonneg _
 
+open Classical in
 /-- The finite strict-ray Hermite Gram matrix and its complement are positive
 semidefinite by orthonormality and integration of finite squares. These are
 finite-count inputs to the Lean derivation; DV Lemma 5.2 cites [25, Theorem
@@ -225,6 +227,7 @@ theorem hermite_ray_gram_posSemidef (n : ℕ) (b : ℝ) :
     simp only [Fin.val_inj]
   rw [he]
   exact hermite_restricted_gram_posSemidef n _
+open Classical in
 private theorem hermite_ray_gram_eigenvalues_spec (n : ℕ) (b : ℝ) :
     let p := (hermite_ray_gram_posSemidef n b).1.1.eigenvalues
     (∀ i j : Fin n, IntegrableOn (fun x => hermiteMode i x * hermiteMode j x) (Set.Ioi b)) ∧
@@ -271,6 +274,7 @@ private theorem hermite_ray_gram_eigenvalues_spec (n : ℕ) (b : ℝ) :
       rw [← Matrix.det_mul, ← Unitary.coe_star, Unitary.coe_mul_star_self, Matrix.det_one]
     simp only [Unitary.conjStarAlgAut_apply, Matrix.det_mul, D, Matrix.det_diagonal]
     rw [mul_assoc, mul_comm (∏ i, (1 + (z - 1) * p i)), ← mul_assoc, hu, one_mul]
+open Classical in
 /-- The finite strict-ray Gram eigenvalues lie in the unit interval, and the
 count determinant factors as their product by positivity and the Hermitian
 spectral theorem. This is the finite Gram derivation; DV Lemma 5.2 cites [25,
@@ -303,6 +307,7 @@ theorem brownianMelonLaw_normalized_ray_count_pgf_product (n : ℕ)
   obtain ⟨_, hI, hpgf⟩ := brownianMelonLaw_normalized_ray_count_pgf n t ht b z
   exact ⟨hI, hpgf.trans (hfactor z)⟩
 
+open Classical in
 private theorem bernoulli_le_one (p : Set.Icc (0 : ℝ) 1) :
     ∀ᵐ k ∂bernoulliMeasure (1 : ℕ) 0 p, k ≤ 1 := by
   rw [ae_iff_of_countable]
@@ -311,6 +316,7 @@ private theorem bernoulli_le_one (p : Set.Icc (0 : ℝ) 1) :
   exact hk (bernoulliMeasure_apply_of_notMem_of_notMem p (measurableSet_singleton k)
     (by simp; omega) (by simp; omega))
 
+open Classical in
 private theorem bernoulli_pi_le_one {n : ℕ} (p : Fin n → Set.Icc (0 : ℝ) 1) :
     ∀ᵐ x ∂Measure.pi (fun i => bernoulliMeasure (1 : ℕ) 0 (p i)), ∀ i, x i ≤ 1 := by
   -- Pull the two-point support back along each evaluation and intersect the events.
@@ -318,6 +324,7 @@ private theorem bernoulli_pi_le_one {n : ℕ} (p : Fin n → Set.Icc (0 : ℝ) 1
     (Measure.tendsto_eval_ae_ae (μ := fun j => bernoulliMeasure (1 : ℕ) 0 (p j))
       (i := i)).eventually (bernoulli_le_one (p i))
 
+open Classical in
 private theorem bounded_count_integral {α : Type*} [MeasurableSpace α]
     (μ : Measure α) [IsFiniteMeasure μ] (C : α → ℕ) (hC : Measurable C)
     (n : ℕ) (hbound : ∀ᵐ x ∂μ, C x ≤ n) (f : ℕ → ℝ) :
@@ -343,6 +350,7 @@ private theorem bounded_count_integral {α : Type*} [MeasurableSpace α]
     Measure.map_apply hC (measurableSet_singleton k)]
   rfl
 
+open Classical in
 private theorem bernoulli_pi_sum_le {n : ℕ} (p : Fin n → Set.Icc (0 : ℝ) 1) :
     ∀ᵐ x ∂Measure.pi (fun i => bernoulliMeasure (1 : ℕ) 0 (p i)),
       (∑ i, x i) ≤ n := by
@@ -351,6 +359,7 @@ private theorem bernoulli_pi_sum_le {n : ℕ} (p : Fin n → Set.Icc (0 : ℝ) 1
       ∑ i, x i ≤ ∑ _i : Fin n, 1 := Finset.sum_le_sum fun i _ => hx i
       _ = n := by simp
 
+open Classical in
 theorem bernoulli_pi_pgf {n : ℕ} (p : Fin n → Set.Icc (0 : ℝ) 1) (z : ℝ) :
     Integrable (fun x : Fin n → ℕ => z ^ (∑ i, x i))
       (Measure.pi fun i => bernoulliMeasure (1 : ℕ) 0 (p i)) ∧
@@ -369,6 +378,7 @@ theorem bernoulli_pi_pgf {n : ℕ} (p : Fin n → Set.Icc (0 : ℝ) 1) (z : ℝ)
   simp only [pow_one, pow_zero, smul_eq_mul]
   ring
 
+open Classical in
 private theorem map_eq_of_bounded_count_pgfs {α β : Type*} [MeasurableSpace α]
     [MeasurableSpace β] (μ : Measure α) (ν : Measure β) [IsFiniteMeasure μ] [IsFiniteMeasure ν]
     (C : α → ℕ) (D : β → ℕ) (hC : Measurable C) (hD : Measurable D)
@@ -455,6 +465,7 @@ theorem brownian_melon_normalized_ray_count_law (n : ℕ)
     obtain ⟨hB, hprod⟩ := bernoulli_pi_pgf p z
     exact hpgf.trans ((hfactor z).trans hprod.symm)
 
+open Classical in
 private theorem exp_bounded_summand (s y : ℝ) (hy : |y| ≤ 1) :
     Real.exp (s * y) ≤ 1 + s * y + y ^ 2 * (Real.exp |s| - 1 - |s|) := by
   -- Split the exponential series after its linear term.
@@ -485,6 +496,7 @@ private theorem exp_bounded_summand (s y : ℝ) (hy : |y| ≤ 1) :
   rw [htail (s * y), htail |s|]
   linarith only [hle]
 
+open Classical in
 private theorem centered_bernoulli_mgf (p : Set.Icc (0 : ℝ) 1) (s : ℝ) :
     Integrable (fun k : ℕ => Real.exp (s * ((k : ℝ) - p)))
       (bernoulliMeasure (1 : ℕ) 0 p) ∧
@@ -508,6 +520,7 @@ private theorem centered_bernoulli_mgf (p : Set.Icc (0 : ℝ) 1) (s : ℝ) :
     _ ≤ _ := by simpa only [add_comm (1 : ℝ)] using Real.add_one_le_exp ((p : ℝ) * (1 - p) *
       (Real.exp |s| - 1 - |s|))
 
+open Classical in
 theorem bernoulli_pi_mean_variance {n : ℕ} (p : Fin n → Set.Icc (0 : ℝ) 1) :
     let μ := Measure.pi fun i => bernoulliMeasure (1 : ℕ) 0 (p i)
     let S (x : Fin n → ℕ) : ℝ := ∑ i, (x i : ℝ)

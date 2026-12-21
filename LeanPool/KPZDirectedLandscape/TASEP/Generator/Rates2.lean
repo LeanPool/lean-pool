@@ -23,10 +23,11 @@ prefix probabilities for the corresponding preimages.
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private theorem attemptCountMass_eq_sum {N k : ℕ} [Nonempty (Fin N)] (hN : 0 < N)
     (y : Config N) (A : Set (Config N)) :
     attemptCountMass y A k =
@@ -47,6 +48,7 @@ private theorem attemptCountMass_eq_sum {N k : ℕ} [Nonempty (Fin N)] (hN : 0 <
   rw [measureReal_def, law_label_vector_singleton hN, ENNReal.toReal_pow,
     ENNReal.toReal_inv, ENNReal.toReal_natCast]
 
+open Classical in
 private theorem attempt_foldl_snoc {N k : ℕ} (y : Config N)
     (labels : Fin k → Fin N) (i : Fin N) :
     (List.ofFn (Fin.snoc labels i)).foldl attempt y =
@@ -54,6 +56,7 @@ private theorem attempt_foldl_snoc {N k : ℕ} (y : Config N)
   rw [List.ofFn_succ']
   simp [List.concat_eq_append]
 
+open Classical in
 private theorem attemptCountMass_succ {N : ℕ} [Nonempty (Fin N)] (hN : 0 < N)
     (y : Config N) (A : Set (Config N)) (k : ℕ) :
     (N : ℝ) * attemptCountMass y A (k + 1) =
@@ -86,6 +89,7 @@ private theorem attemptCountMass_succ {N : ℕ} [Nonempty (Fin N)] (hN : 0 < N)
   · rw [pow_succ, mul_comm (((N : ℝ)⁻¹) ^ k), ← mul_assoc, mul_inv_cancel₀ hn, one_mul]
   · rw [mul_zero]
 
+open Classical in
 private theorem attemptCountMass_preimage_attempt {N : ℕ} [Nonempty (Fin N)]
     (y x : Config N) (i : Fin N) (k : ℕ) :
     attemptCountMass y ((fun z => attempt z i) ⁻¹' {x}) k =
@@ -104,6 +108,7 @@ private theorem attemptCountMass_preimage_attempt {N : ℕ} [Nonempty (Fin N)]
   · simp [h, hleft, attemptCountMass]
   · simp [h, hleft]
 
+open Classical in
 /-- At fixed attempt count, the increment multiplied by the total attempt
 rate is the finite forward generator applied to the current masses. -/
 theorem attemptCountMass_forward {N : ℕ} [Nonempty (Fin N)] (hN : 0 < N)

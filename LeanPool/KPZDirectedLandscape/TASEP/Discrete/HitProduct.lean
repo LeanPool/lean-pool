@@ -15,10 +15,11 @@ import LeanPool.KPZDirectedLandscape.TASEP.Reverse.Endpoints2
 
 public section
 
-open scoped BigOperators Classical
+open scoped BigOperators
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private theorem discrete_strictHitSum_eq_zero_of_le (L : ℤ)
     (reward : ℕ+ → ℤ → ℝ) (bs : List ℤ) (hbs : ∀ b ∈ bs, L ≤ b)
     (x : ℤ) (hx : x ≤ L) : strictHitSum L reward bs x = 0 := by
@@ -30,12 +31,14 @@ private theorem discrete_strictHitSum_eq_zero_of_le (L : ℤ)
     have hw' := Finset.mem_Ioo.mp hw
     omega
 
+open Classical in
 theorem discrete_strictHitSum_particlePrefix_eq_zero {N : ℕ} (y : Config N)
     (n : Fin N) (reward : ℕ+ → ℤ → ℝ) (x : ℤ) (hx : x ≤ y.val n) :
     strictHitSum (y.val n) reward (particlePrefix y n) x = 0 :=
   discrete_strictHitSum_eq_zero_of_le (y.val n) reward (particlePrefix y n)
     (reverse_particlePrefix_lower y n) x hx
 
+open Classical in
 theorem discrete_strictHitSum_mul_left (c : ℝ) (L : ℤ) (reward : ℕ+ → ℤ → ℝ)
     (bs : List ℤ) (x : ℤ) :
     strictHitSum L (fun n z => c * reward n z) bs x = c * strictHitSum L reward bs x := by

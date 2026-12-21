@@ -27,10 +27,11 @@ relaxed sum according to interlacing.
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 theorem sum_interlacing_eq_sum_relaxed {N : ℕ} (x : Config N) (L U : ℤ)
     (f : (Fin N → ℤ) → ℝ)
     (hf : ∀ (i j : Fin N), i ≠ j → ∀ z, f (z ∘ Equiv.swap i j) = -f z) :

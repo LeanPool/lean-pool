@@ -25,10 +25,11 @@ Applying the exclusion rule at each attempt gives the terminal configuration.
 @[expose] public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 /-- The transition law obtained by superposing the labelled attempt clocks. -/
 noncomputable def law {N : ℕ} (t : ℝ≥0) (y : Config N) : Measure (Config N) := by
   classical

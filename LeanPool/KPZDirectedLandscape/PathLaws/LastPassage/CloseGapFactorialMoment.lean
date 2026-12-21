@@ -43,7 +43,8 @@ Lemma 5.5. -/
 noncomputable def coordinateJammed {m : ℕ} (x : Fin m → ℝ) (δ : ℝ) : ℕ :=
   ∑ i : Fin m, if ∃ j, j ≠ i ∧ |x i - x j| ≤ δ then 1 else 0
 
-/-- The coordinate representation of the jammed-point count is measurable on every fixed-size stratum
+/-- The coordinate representation of the jammed-point count is measurable on every fixed-size
+stratum
 (Dauvergne–Virág Lemma 5.5). -/
 theorem measurable_coordinateJammed {m : ℕ} (δ : ℝ) :
     Measurable (fun x : Fin m → ℝ => coordinateJammed x δ) := by
@@ -62,7 +63,8 @@ theorem measurable_coordinateJammed {m : ℕ} (δ : ℝ) :
   · exact measurable_const
   · exact measurable_const
 
-/-- On the sigma carrier, the coordinate representation of the jammed-point count is measurable in the sorted
+/-- On the sigma carrier, the coordinate representation of the jammed-point count is measurable in
+the sorted
 coordinates of each stratum (Dauvergne–Virág Lemma 5.5). -/
 theorem measurable_configurationJammed {a b : ℝ} (δ : ℝ) :
     Measurable (fun c : IntervalConfiguration a b => coordinateJammed c.2.1 δ) := by
@@ -201,7 +203,8 @@ theorem coordinateClosePairs_zero {m : ℕ} (x : Fin m → ℝ) (δ : ℝ) :
   exact DFunLike.ext _ _ isEmptyElim
 
 /-- The ordered distinct-tuple sum in the correlation formula of
-Dauvergne–Virág Proposition 5.4 has a measurable coordinate representation for every measurable test. -/
+Dauvergne–Virág Proposition 5.4 has a measurable coordinate representation for every measurable
+test. -/
 theorem measurable_coordinateFactorialSum {a c : ℝ} {n : ℕ}
     {f : (Fin 2 × Fin n → ℝ) → ℝ≥0∞} (hf : Measurable f) :
     Measurable (fun s : IntervalConfiguration a c => coordinateFactorialSum s.2.1 f) := by

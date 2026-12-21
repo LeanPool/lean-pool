@@ -77,10 +77,10 @@ theorem lintegral_rpow_tsum_le {Ω ι : Type*} [MeasurableSpace Ω] {μ : Measur
     exact (Finset.aemeasurable_fun_sum s (fun i _ => hf i)).pow_const ν
   · intro s t
     refine ⟨s ∪ t, ?_, ?_⟩
-    · exact fun ω => ENNReal.rpow_le_rpow (Finset.sum_le_sum_of_subset Finset.subset_union_left)
-      hν.le
-    · exact fun ω => ENNReal.rpow_le_rpow (Finset.sum_le_sum_of_subset Finset.subset_union_right)
-      hν.le
+    · exact fun ω =>
+        ENNReal.rpow_le_rpow (Finset.sum_le_sum_of_subset Finset.subset_union_left) hν.le
+    · exact fun ω =>
+        ENNReal.rpow_le_rpow (Finset.sum_le_sum_of_subset Finset.subset_union_right) hν.le
 
 end PathLaws
 

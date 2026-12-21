@@ -22,10 +22,11 @@ height, as in MQR (3.1).
 @[expose] public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 noncomputable def packedCdf {k m : ℕ} (h : PackedWedge k) (ε t : Positive)
     (ξ a : Fin m → ℝ) : ℝ :=
   (law ⟨2 * t.val / (ε.val * Real.sqrt ε.val), by

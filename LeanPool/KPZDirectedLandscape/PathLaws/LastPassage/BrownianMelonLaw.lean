@@ -127,7 +127,8 @@ theorem continuous_pitmanCanonicalAction {n : ℕ} :
 noncomputable def standardWienerPathLaw : ProbabilityMeasure NonnegativePath :=
   Classical.choose existsUnique_isBrownianReal_eval
 
-/-- The selected path law has the Brownian characterization of `existsUnique_isBrownianReal_eval`. -/
+/-- The selected path law has the Brownian characterization of `existsUnique_isBrownianReal_eval`.
+-/
 theorem standardWienerPathLaw_isBrownian :
     ProbabilityTheory.IsBrownianReal (fun t w => w t) (standardWienerPathLaw : Measure
       NonnegativePath) := by
@@ -138,7 +139,8 @@ theorem standardWienerPathLaw_isBrownian :
 noncomputable def brownianRowLaw (n : ℕ) : ProbabilityMeasure (Fin n → NonnegativePath) :=
   ⟨Measure.pi (fun _ : Fin n => (standardWienerPathLaw : Measure NonnegativePath)), inferInstance⟩
 
-/-- The Brownian melon is the canonical action applied to independent Wiener paths, DOV SS:brownian. -/
+/-- The Brownian melon is the canonical action applied to independent Wiener paths, DOV SS:brownian.
+-/
 noncomputable def brownianMelonLaw (n : ℕ) : ProbabilityMeasure (Fin n → NonnegativePath) :=
   (brownianRowLaw n).map pitmanCanonicalAction
 

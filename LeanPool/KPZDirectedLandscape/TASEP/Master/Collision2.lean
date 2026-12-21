@@ -19,10 +19,11 @@ particle, the change to its row equals the neighboring row. -/
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 theorem schutzDet_left_collision {N : ℕ} (t : ℝ≥0) (y : Config N)
     (x : Fin N → ℤ) {i j : Fin N} (hij : i.val + 1 = j.val)
     (hgap : x i - 1 = x j) :

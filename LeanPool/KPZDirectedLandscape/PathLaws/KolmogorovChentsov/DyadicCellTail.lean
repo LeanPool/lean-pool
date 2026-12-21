@@ -135,7 +135,7 @@ theorem measureReal_iUnion_le_tsum_majorant {Ω : Type*} [MeasurableSpace Ω]
     calc
       μ (⋃ n, s n) ≤ ∑' n, μ (s n) := MeasureTheory.measure_iUnion_le s
       _ ≤ ∑' n, ENNReal.ofReal (a n) := by
-        apply ENNReal.tsum_le_tsum
+        apply tsum_le_tsum
         intro n
         rw [← ENNReal.ofReal_toReal (MeasureTheory.measure_ne_top μ (s n))]
         exact ENNReal.ofReal_le_ofReal (h n)

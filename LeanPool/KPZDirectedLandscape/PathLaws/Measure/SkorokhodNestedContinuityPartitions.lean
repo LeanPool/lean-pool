@@ -102,7 +102,7 @@ theorem exists_nested_continuity_labels
       have hle : (∑' k : ℕ, (P : Measure S) (bad k)) ≤ 2 := by
         calc
           _ ≤ ∑' k : ℕ, ENNReal.ofReal ((1 / 2 : ℝ) ^ k) :=
-            ENNReal.tsum_le_tsum hbad'
+            tsum_le_tsum hbad'
           _ = 2 := by
             simp_rw [ENNReal.ofReal_pow (by norm_num : (0 : ℝ) ≤ 1 / 2)]
             have hhalf : ENNReal.ofReal (1 / 2 : ℝ) = (2⁻¹ : ℝ≥0∞) := by rw [one_div,

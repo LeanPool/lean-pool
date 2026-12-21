@@ -83,6 +83,7 @@ open Classical in
     (H : Fin k → C(ℝ, ℝ)) (m : ℕ) (x : ℝ) : ℝ :=
   ∑ i, if FirstSel c i m then H i (cellClip a g m x) - H i (a + m * g) else 0
 
+open Classical in
 theorem patchTerm_of_firstSel {k : ℕ} {a g : ℝ} {c : Fin k → ℕ → Prop} {H : Fin k → C(ℝ, ℝ)}
     {m : ℕ} {j : Fin k} (hj : FirstSel c j m) (x : ℝ) :
     patchTerm a g c H m x = H j (cellClip a g m x) - H j (a + m * g) := by
@@ -91,10 +92,12 @@ theorem patchTerm_of_firstSel {k : ℕ} {a g : ℝ} {c : Fin k → ℕ → Prop}
   rw [Finset.sum_eq_single j (fun i _ hij => ite_eq_right fun hi => hij (hi.unique hj))
     (fun h => absurd (Finset.mem_univ j) h), ite_eq_left hj]
 
+open Classical in
 theorem patchTerm_of_not {k : ℕ} {a g : ℝ} {c : Fin k → ℕ → Prop} {H : Fin k → C(ℝ, ℝ)}
     {m : ℕ} (hm : ∀ j, ¬FirstSel c j m) (x : ℝ) : patchTerm a g c H m x = 0 :=
   Finset.sum_eq_zero fun i _ => ite_eq_right (hm i)
 
+open Classical in
 theorem continuous_patchTerm {k : ℕ} (a g : ℝ) (c : Fin k → ℕ → Prop) (H : Fin k → C(ℝ, ℝ))
     (m : ℕ) : Continuous (patchTerm a g c H m) := by
   classical
@@ -106,15 +109,18 @@ theorem continuous_patchTerm {k : ℕ} (a g : ℝ) (c : Fin k → ℕ → Prop) 
   · simp only [h, ite_false]
     exact continuous_const
 
+open Classical in
 /-- **The patched function** (DZ Lemma 3.12) on the grid `a + m g`, `m < n`. -/
 @[expose] noncomputable def patch {k : ℕ} (a g : ℝ) (n : ℕ) (c : Fin k → ℕ → Prop)
     (H : Fin k → C(ℝ, ℝ)) : C(ℝ, ℝ) :=
   ⟨fun x => ∑ m ∈ Finset.range n, patchTerm a g c H m x,
     continuous_finsetSum _ fun m _ => continuous_patchTerm a g c H m⟩
 
+open Classical in
 theorem patch_apply {k : ℕ} (a g : ℝ) (n : ℕ) (c : Fin k → ℕ → Prop) (H : Fin k → C(ℝ, ℝ))
     (x : ℝ) : patch a g n c H x = ∑ m ∈ Finset.range n, patchTerm a g c H m x := rfl
 
+open Classical in
 /-- Telescoping over the cells. -/
 theorem sum_cellClip_sub (φ : ℝ → ℝ) {a g : ℝ} (hg : 0 ≤ g) (n : ℕ) (x : ℝ) :
     ∑ m ∈ Finset.range n, (φ (cellClip a g m x) - φ (a + m * g)) =
@@ -136,6 +142,7 @@ theorem sum_cellClip_sub (φ : ℝ → ℝ) {a g : ℝ} (hg : 0 ≤ g) (n : ℕ)
         max_eq_right (le_min (by linarith) (by linarith) : a ≤ min x (a + (n + 1) * g))]
       ring
 
+open Classical in
 /-- **Local agreement.** -/
 theorem patch_sub_eq {k : ℕ} {a g : ℝ} (hg : 0 ≤ g) {n : ℕ} {c : Fin k → ℕ → Prop}
     {H : Fin k → C(ℝ, ℝ)} {i : Fin k} {x y : ℝ} (hx : x ∈ Icc a (a + n * g))
@@ -162,6 +169,7 @@ theorem patch_sub_eq {k : ℕ} {a g : ℝ} (hg : 0 ≤ g) {n : ℕ} {c : Fin k �
     min_eq_left hx.2, min_eq_left hy.2, max_eq_right hx.1, max_eq_right hy.1]
   ring
 
+open Classical in
 /-- The number of cells meeting an interval. -/
 private theorem card_cells_le {a g x z : ℝ} (hg : 0 < g) (hzx : z ≤ x) {T : Finset ℕ}
     (hT : ∀ m ∈ T, a + m * g < x ∧ z < a + (m + 1) * g) : (T.card : ℝ) ≤ (x - z) / g + 2 := by
@@ -185,6 +193,7 @@ private theorem card_cells_le {a g x z : ℝ} (hg : 0 < g) (hzx : z ≤ x) {T : 
     rw [le_div_iff₀ hg]; nlinarith
   linarith
 
+open Classical in
 /-- **Chained modulus of continuity.** -/
 theorem abs_patch_sub_le {k : ℕ} {a g : ℝ} (hg : 0 < g) {n : ℕ} (c : Fin k → ℕ → Prop)
     {H : Fin k → C(ℝ, ℝ)} {B : ℝ} (hB : 0 ≤ B)
@@ -218,6 +227,7 @@ theorem abs_patch_sub_le {k : ℕ} {a g : ℝ} (hg : 0 < g) {n : ℕ} (c : Fin k
     _ ≤ _ := mul_le_mul_of_nonneg_right
         (card_cells_le hg hzx fun m hm => cellClip_ne hzx (Finset.mem_filter.mp hm).2) hB
 
+open Classical in
 /-- **Measurability of the patched function.** -/
 theorem measurable_patch {Ω : Type*} [MeasurableSpace Ω] {k : ℕ} (a g : ℝ) (n : ℕ)
     {c : Ω → Fin k → ℕ → Prop} (hc : ∀ i m, MeasurableSet {ω | c ω i m})

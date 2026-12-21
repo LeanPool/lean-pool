@@ -25,7 +25,8 @@ open scoped NNReal ENNReal Topology
 
 
 
-/-- Bayes' formula transfers a reference martingale weighted by the conditional density to a true martingale under the density measure; [BI-4.5]. -/
+/-- Bayes' formula transfers a reference martingale weighted by the conditional density to a true
+martingale under the density measure; [BI-4.5]. -/
 theorem martingale_withDensity_of_density_smul_provider {Ω E : Type*} {mΩ : MeasurableSpace Ω}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace
     E] {P : Measure Ω} [IsProbabilityMeasure P] (ℱ : Filtration ℝ≥0 mΩ) (T : ℝ≥0) (ρ : Ω → ℝ) (hρint
@@ -63,7 +64,8 @@ theorem martingale_withDensity_of_density_smul_provider {Ω E : Type*} {mΩ : Me
   rw [hb, hn, ← hl, smul_smul, inv_mul_cancel₀ (ne_of_gt hp), one_smul]
 
 
-/-- The drift correction uses ordinary integrable time sections at every sample and endpoint; no exceptional or out-of-domain value is needed; [BI-4.5]. -/
+/-- The drift correction uses ordinary integrable time sections at every sample and endpoint; no
+exceptional or out-of-domain value is needed; [BI-4.5]. -/
 theorem driftCorrectedProcess_time_integrable_provider {Ω E : Type*} [NormedAddCommGroup E]
   [NormedSpace ℝ E] [CompleteSpace E] {T : ℝ≥0} (U : Ω →
     C(Iic T, E)) (u : Iic T) (ω : Ω) : Integrable (fun v : Iic T => U ω v) ((occupationTimeMeasure
@@ -72,7 +74,8 @@ theorem driftCorrectedProcess_time_integrable_provider {Ω E : Type*} [NormedAdd
   -- the finite occupation measure and every restricted endpoint measure.
   exact (U ω).continuous.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
 
-/-- The compensated exponential has its deterministic Gaussian modulus, uniformly over samples, and is bounded on the finite time interval; [BI-4.5]. -/
+/-- The compensated exponential has its deterministic Gaussian modulus, uniformly over samples, and
+is bounded on the finite time interval; [BI-4.5]. -/
 theorem compensatedBrownianExponential_norm_provider {Ω ι : Type*} [Fintype ι] {T : ℝ≥0} (X : Iic T
   → Ω → EuclideanSpace ℝ ι) (θ : EuclideanSpace ℝ ι)
     (u : Iic T) (ω : Ω) : ‖compensatedBrownianExponential X θ u ω‖ = Real.exp (‖θ‖ ^ 2 * (u.1 : ℝ) /
@@ -90,7 +93,8 @@ theorem compensatedBrownianExponential_norm_provider {Ω ι : Type*} [Fintype ι
   exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left (NNReal.coe_le_coe.mpr u.2) (sq_nonneg
     ‖θ‖)) (by norm_num)
 
-/-- Continuous adapted drift paths give an adapted corrected process in the original filtration, as required in [BI-4.5]. -/
+/-- Continuous adapted drift paths give an adapted corrected process in the original filtration, as
+required in [BI-4.5]. -/
 theorem driftCorrectedProcess_measurable {Ω E : Type*} {mΩ : MeasurableSpace Ω} [NormedAddCommGroup
   E] [NormedSpace ℝ E] [CompleteSpace E]
     [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] {ℱ : Filtration ℝ≥0 mΩ} {T : ℝ≥0}
@@ -99,7 +103,8 @@ theorem driftCorrectedProcess_measurable {Ω E : Type*} {mΩ : MeasurableSpace �
       Measurable[ℱ u.1] (driftCorrectedProcess B U u) := by
   exact (hB u).sub (measurable_time_integral_of_continuous_adapted U hU u)
 
-/-- The ordinary integrated drift has continuous paths, so subtracting it preserves almost sure continuity; [BI-4.5]. -/
+/-- The ordinary integrated drift has continuous paths, so subtracting it preserves almost sure
+continuity; [BI-4.5]. -/
 theorem driftCorrectedProcess_continuous {Ω E : Type*} {mΩ : MeasurableSpace Ω} [NormedAddCommGroup
   E] [NormedSpace ℝ E] [CompleteSpace E] {T : ℝ≥0}
     {P : Measure Ω} (B : Iic T → Ω → E) (hB : ∀ᵐ ω ∂P, Continuous (fun u => B u ω)) (U : Ω → C(Iic
@@ -107,7 +112,8 @@ theorem driftCorrectedProcess_continuous {Ω E : Type*} {mΩ : MeasurableSpace �
     driftCorrectedProcess B U u ω) := by
   filter_upwards [hB] with ω hω using hω.sub (continuous_time_cumulative (U ω) (U ω).continuous).2
 
-/-- The negative integrated drift is a continuous adapted process of finite variation, so it is a permitted state correction in Itô's formula; [BI-4.5]. -/
+/-- The negative integrated drift is a continuous adapted process of finite variation, so it is a
+permitted state correction in Itô's formula; [BI-4.5]. -/
 theorem integratedDrift_finiteVariation {Ω ι : Type*} {mΩ : MeasurableSpace Ω} [Fintype ι] {ℱ :
   Filtration ℝ≥0 mΩ} {T : ℝ≥0} {P : Measure Ω} (U : Ω →
     C(Iic T, EuclideanSpace ℝ ι)) (hU : ∀ u, Measurable[ℱ u.1] (fun ω => U ω u)) :
@@ -123,7 +129,8 @@ theorem integratedDrift_finiteVariation {Ω ι : Type*} {mΩ : MeasurableSpace �
         (boundedVariation_time_cumulative_of_integrable (U ω)
           ((U ω).continuous.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _))))
 
-/-- The integrated drift vanishes at the initial endpoint, including a zero horizon, so the correction preserves a zero starting point; [BI-4.5]. -/
+/-- The integrated drift vanishes at the initial endpoint, including a zero horizon, so the
+correction preserves a zero starting point; [BI-4.5]. -/
 theorem driftCorrectedProcess_zero {Ω E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [CompleteSpace E] {T : ℝ≥0} (B : Iic T → Ω → E) (U : Ω →
     C(Iic T, E)) (ω : Ω) : driftCorrectedProcess B U ⟨0, T.2⟩ ω = B ⟨0, T.2⟩ ω := by
@@ -137,7 +144,8 @@ theorem driftCorrectedProcess_zero {Ω E : Type*} [NormedAddCommGroup E] [Normed
   rw [hs, integral_singleton, measureReal_def, measure_singleton, ENNReal.toReal_zero, zero_smul,
     sub_zero]
 
-/-- A compensated-exponential martingale determines the conditional Gaussian characteristic function of each increment; [BI-4.5]. -/
+/-- A compensated-exponential martingale determines the conditional Gaussian characteristic function
+of each increment; [BI-4.5]. -/
 theorem conditional_charFun_of_compensated_martingale {Ω ι : Type*} {mΩ : MeasurableSpace Ω}
   [Fintype ι] {P : Measure Ω} [IsFiniteMeasure P] {ℱ :
     Filtration ℝ≥0 mΩ} {T : ℝ≥0} (X : Iic T → Ω → EuclideanSpace ℝ ι) (hX : ∀ u, Measurable[ℱ u.1]
@@ -193,7 +201,8 @@ theorem conditional_charFun_of_compensated_martingale {Ω ι : Type*} {mΩ : Mea
     P[compensatedBrownianExponential X θ t | ℱ s.1] ω at hp
   rw [hp, hmω, hpast]
 
-/-- Deterministic conditional characteristic functions identify a vector law and its independence of the conditioning sigma-algebra; [BI-4.5]. -/
+/-- Deterministic conditional characteristic functions identify a vector law and its independence of
+the conditioning sigma-algebra; [BI-4.5]. -/
 theorem hasLaw_and_indep_of_conditional_charFun {Ω ι : Type*} {mΩ : MeasurableSpace Ω} [Fintype ι]
   {P : Measure Ω} [IsProbabilityMeasure P] {ℳ :
     MeasurableSpace Ω} (hℳ : ℳ ≤ mΩ) (X : Ω → EuclideanSpace ℝ ι) (hX : Measurable[mΩ] X) (ν :
@@ -227,7 +236,8 @@ theorem hasLaw_and_indep_of_conditional_charFun {Ω ι : Type*} {mΩ : Measurabl
     rw [← hlaw.map_eq, Measure.map_apply hX hD]
   rw [hDlaw, mul_comm]; exact he
 
-/-- Continuous adapted processes starting at zero are standard vector Brownian motions when every compensated exponential is a martingale; [BI-4.5]. -/
+/-- Continuous adapted processes starting at zero are standard vector Brownian motions when every
+compensated exponential is a martingale; [BI-4.5]. -/
 theorem isBrownianVectorOn_of_compensated_martingale {Ω ι : Type*} {mΩ : MeasurableSpace Ω} [Fintype
   ι] [DecidableEq ι] {P : Measure Ω}
     [IsProbabilityMeasure P] {ℱ : Filtration ℝ≥0 mΩ} {T : ℝ≥0} (X : Iic T → Ω → EuclideanSpace ℝ ι)
@@ -268,7 +278,8 @@ theorem isBrownianVectorOn_of_compensated_martingale {Ω ι : Type*} {mΩ : Meas
   exact ⟨inferInstance, Matrix.PosSemidef.one, hzero, hmeas, hcont, fun s t hst => (hinc s t hst).1,
     fun s t hst => (hinc s t hst).2⟩
 
-/-- The positive time compensation cancels the Brownian covariance contraction for the imaginary linear exponential test; [BI-4.5]. -/
+/-- The positive time compensation cancels the Brownian covariance contraction for the imaginary
+linear exponential test; [BI-4.5]. -/
 theorem complexExpLinearC12_brownian_generator {ι : Type*} [Fintype ι] [DecidableEq ι] {T : ℝ≥0} (θ
   : EuclideanSpace ℝ ι) (u : Iic T) (x :
     EuclideanSpace ℝ ι) : (complexExpLinearC12 T (‖θ‖ ^ 2 / 2) (Complex.I • (Complex.ofRealCLM.comp
@@ -297,7 +308,8 @@ theorem complexExpLinearC12_brownian_generator {ι : Type*} [Fintype ι] [Decida
   push_cast
   ring
 
-/-- The corrected compensated exponential has the local Brownian integrals and Stieltjes drift given by Itô's formula; [BI-4.5]. -/
+/-- The corrected compensated exponential has the local Brownian integrals and Stieltjes drift given
+by Itô's formula; [BI-4.5]. -/
 theorem exists_compensated_exponential_local_integrals {Ω ι : Type*} {mΩ : MeasurableSpace Ω}
   [Fintype ι] [DecidableEq ι]
     {ℱ : Filtration ℝ≥0 mΩ} {T : ℝ≥0} {P : Measure Ω}
@@ -362,7 +374,8 @@ theorem exists_compensated_exponential_local_integrals {Ω ι : Type*} {mΩ : Me
   simp only [heval, hgrad, hgen, integral_zero, add_zero] at hh
   exact hh
 
-/-- The Stieltjes term in the exponential Itô formula is its ordinary integrable drift, with the negative integrated drift of [BI-4.5]. -/
+/-- The Stieltjes term in the exponential Itô formula is its ordinary integrable drift, with the
+negative integrated drift of [BI-4.5]. -/
 theorem compensated_exponential_ordinary_integrals {Ω ι : Type*} {mΩ : MeasurableSpace Ω} [Fintype
   ι] [DecidableEq ι]
     {ℱ : Filtration ℝ≥0 mΩ} {T : ℝ≥0} {P : Measure Ω}

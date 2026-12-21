@@ -18,14 +18,16 @@ import Mathlib.Probability.ConditionalProbability
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 /-- The inverse backward difference based at the integer site `a`. -/
 @[expose] noncomputable def anchoredDifferenceInverse (a : ℤ) (f : ℤ → ℝ) (z : ℤ) : ℝ :=
   if a ≤ z then -∑ w ∈ Finset.Ioc a z, f w else ∑ w ∈ Finset.Ioc z a, f w
 
+open Classical in
 theorem anchoredDifferenceInverse_apply_anchor (a : ℤ) (f : ℤ → ℝ) :
     anchoredDifferenceInverse a f a = 0 := by
   simp only [anchoredDifferenceInverse, le_rfl, ite_eq_left, Finset.Ioc_self, Finset.sum_empty,

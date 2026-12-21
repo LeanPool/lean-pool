@@ -16,14 +16,16 @@ import Mathlib.GroupTheory.Perm.Fin
 
 @[expose] public section
 
-open scoped BigOperators Classical NNReal
+open scoped BigOperators NNReal
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 /-- Terminal modes with the signs for the decreasing order of initial labels. -/
 noncomputable def bfpsTerminal {N : ℕ} (t : ℝ≥0) (y : Config N) (z : ℤ) (j : Fin N) : ℝ :=
   (-1 : ℝ) ^ (N - 1 - j.val) * schutzF ((j.val : ℤ) - (N - 1 : ℕ)) t (z - y.val j)
 
+open Classical in
 private theorem rowTail_rev_sign (N : ℕ) :
     Equiv.Perm.sign (Fin.revPerm (n := N)) = ∏ j : Fin N, (-1 : ℤˣ) ^ j.val := by
   induction N with
@@ -58,6 +60,7 @@ private theorem rowTail_rev_sign (N : ℕ) :
       simp
     exact (eq_inv_mul_iff_mul_eq.mpr hs).trans (by rw [hm])
 
+open Classical in
 private theorem rowTail_rev_sign_real (N : ℕ) :
     ((Equiv.Perm.sign (Fin.revPerm (n := N)) : ℤ) : ℝ) =
       ∏ j : Fin N, (-1 : ℝ) ^ (N - 1 - j.val) := by
@@ -68,6 +71,7 @@ private theorem rowTail_rev_sign_real (N : ℕ) :
   simp only [Fin.revPerm_apply, Fin.val_rev]
   omega
 
+open Classical in
 /-- In diagonal order, the column signs compensate for the reversal of edge rows. -/
 theorem schutzDet_eq_rowTail_det {N : ℕ} (t : ℝ≥0) (y : Config N) (x : Fin N → ℤ) :
     schutzDet t y x =

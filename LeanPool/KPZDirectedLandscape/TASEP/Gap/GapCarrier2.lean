@@ -19,16 +19,18 @@ tuple measure is the restriction to the product of the forbidden half-lines. -/
 @[expose] public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 theorem tupleMeasure_gapMeasure {m : ℕ} (a : Fin m → ℝ) (k : ℕ) :
     Fredholm.tupleMeasure (gapMeasure a) k =
       (Fredholm.tupleMeasure (Measure.count : Measure (Fin m × ℤ)) k).restrict
         (Set.univ.pi fun _ : Fin k => {z | (z.2 : ℝ) ≤ a z.1}) :=
   (Measure.restrict_pi_pi (fun _ : Fin k => Measure.count) _).symm
 
+open Classical in
 /-- Send a site indexed by an observation to its site at the actual particle level. -/
 def gapRectangleEmbedding {N m : ℕ} (labels : Fin m ↪ Fin N) (a : Fin m → ℝ)
     {L U : ℤ} (hU : ∀ i, ⌊a i⌋ ≤ U) : ↥(gapWindow a L) ↪ RectanglePoint N L U where
@@ -42,11 +44,13 @@ def gapRectangleEmbedding {N m : ℕ} (labels : Fin m ↪ Fin N) (a : Fin m → 
     · exact labels.injective (congrArg Prod.fst h)
     · exact congrArg (fun p : RectanglePoint N L U => p.2.val) h
 
+open Classical in
 /-- The gap sites in a finite rectangle, indexed by actual particle levels. -/
 noncomputable def gapRectangleSites {N m : ℕ} (labels : Fin m ↪ Fin N) (a : Fin m → ℝ)
     {L U : ℤ} (hU : ∀ i, ⌊a i⌋ ≤ U) : Finset (RectanglePoint N L U) :=
   Finset.univ.map (gapRectangleEmbedding labels a hU)
 
+open Classical in
 /-- The map on observations identifies the two finite indexing types. -/
 noncomputable def gapRectangleEquiv {N m : ℕ} (labels : Fin m ↪ Fin N) (a : Fin m → ℝ)
     {L U : ℤ} (hU : ∀ i, ⌊a i⌋ ≤ U) :
@@ -59,6 +63,7 @@ noncomputable def gapRectangleEquiv {N m : ℕ} (labels : Fin m ↪ Fin N) (a : 
        obtain ⟨z, _, hz⟩ := Finset.mem_map.mp p.property
        exact ⟨z, Subtype.ext hz⟩⟩
 
+open Classical in
 theorem eventually_gapRectangle_upper {m : ℕ} (a : Fin m → ℝ) :
     ∀ᶠ U : ℤ in atTop, ∀ i, ⌊a i⌋ ≤ U := by
   obtain ⟨U, hU⟩ := (Set.finite_range fun i => ⌊a i⌋).bddAbove

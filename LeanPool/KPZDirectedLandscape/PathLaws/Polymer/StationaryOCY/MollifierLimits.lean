@@ -422,7 +422,9 @@ theorem compact_uniform_Q_product_bounded_test_convergence {β : PositiveReal} {
       (integral_density_error_le_profile_error (M r) M₀ A hAn (hb r) hb₀ L l ⟨y, hy⟩).2.2
 
 
-/-- Removing mollification converges in every finite positive log-partition moment. The mollified integral domains and moment integrability are conclusions; R, `LPcvg_eps`, `LP_logZRL`. The proof uses compact-uniform pathwise convergence and polynomial Brownian envelope moments. -/
+/-- Removing mollification converges in every finite positive log-partition moment. The mollified
+integral domains and moment integrability are conclusions; R, `LPcvg_eps`, `LP_logZRL`. The proof
+uses compact-uniform pathwise convergence and polynomial Brownian envelope moments. -/
 theorem annealed_mollifier_log_moments {β : PositiveReal} {n : ℕ}
     (P : Measure (Model β n)) [IsProbabilityMeasure P]
     (hB : ∀ i, IsTwoSidedBrownianReal (fun M => M.val i) P)
@@ -534,7 +536,8 @@ theorem annealed_mollifier_log_moments {β : PositiveReal} {n : ℕ}
   simpa only [integral_zero] using tendsto_integral_of_dominated_convergence (fun M => |g M|^p)
     hfp hgp hbpow ht
 
-/-- The log-partition mollifier errors belong to every finite positive Lp space and their Lp seminorms tend to zero; R, `LPcvg_eps`. Integral-domain guards are retained. -/
+/-- The log-partition mollifier errors belong to every finite positive Lp space and their Lp
+seminorms tend to zero; R, `LPcvg_eps`. Integral-domain guards are retained. -/
 theorem annealed_mollifier_log_lp_convergence {β : PositiveReal} {n : ℕ}
     (P : Measure (Model β n)) [IsProbabilityMeasure P]
     (hB : ∀ i, IsTwoSidedBrownianReal (fun M => M.val i) P)

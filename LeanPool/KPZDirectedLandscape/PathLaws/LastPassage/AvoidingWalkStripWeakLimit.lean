@@ -135,7 +135,8 @@ theorem strip_mesh_minima_uniform_on_compact (a b : ℝ) (ha : 0 ≤ a)
 
 /-- On a compact family of row ensembles, selected mesh minima approximate all
 row-wall and adjacent-row minima uniformly for a moving wall, by
-`strip_mesh_minima_uniform_on_compact` (the omitted §6 invariance-principle step for Corwin–Hammond Lemma 2.7; applications: Lemmas 5.9 and 5.13). -/
+`strip_mesh_minima_uniform_on_compact` (the omitted §6 invariance-principle step for Corwin–Hammond
+Lemma 2.7; applications: Lemmas 5.9 and 5.13). -/
 theorem strip_mesh_row_gap_minima_uniform_on_compact (n : ℕ) (a b : ℝ) (ha : 0 ≤ a)
     (K : Set (Fin (n + 1) → StripCurve)) (hK : IsCompact K)
     (mesh : ℕ → ℕ) (hmesh : Tendsto mesh atTop atTop)
@@ -212,7 +213,8 @@ theorem weak_limit_common_compact {E : Type*} [MetricSpace E] [CompleteSpace E]
     ((ENNReal.ofReal_lt_ofReal_iff hη).mpr (by linarith))
 
 /-- The finite family of wall and adjacent-row gap curves. The wall family
-is nonempty even when there are no adjacent rows (the omitted §6 invariance-principle step for Corwin–Hammond Lemma 2.7; applications: Lemmas 5.9 and 5.13). -/
+is nonempty even when there are no adjacent rows (the omitted §6 invariance-principle step for
+Corwin–Hammond Lemma 2.7; applications: Lemmas 5.9 and 5.13). -/
 def stripRowGapCurve (n : ℕ) (w : StripCurve) (p : Fin (n + 1) → StripCurve) :
     Fin (n + 1) ⊕ Fin n → StripCurve
   | .inl i => p i - w
@@ -220,20 +222,23 @@ def stripRowGapCurve (n : ℕ) (w : StripCurve) (p : Fin (n + 1) → StripCurve)
 
 /-- The minimum of all wall and adjacent-row strip gaps, as in the finite
 family controlled by `strip_mesh_row_gap_minima_uniform_on_compact`
-(the omitted §6 invariance-principle step for Corwin–Hammond Lemma 2.7; applications: Lemmas 5.9 and 5.13). -/
+(the omitted §6 invariance-principle step for Corwin–Hammond Lemma 2.7; applications: Lemmas 5.9 and
+5.13). -/
 noncomputable def stripRowMinimum (n : ℕ) (a b : ℝ) (ha : 0 ≤ a)
     (w : StripCurve) (p : Fin (n + 1) → StripCurve) : ℝ :=
   sInf (range (fun i => stripGapMinimum a b ha (stripRowGapCurve n w p i)))
 
 /-- The corresponding minimum over the selected mesh, from
-`strip_mesh_row_gap_minima_uniform_on_compact` (the omitted §6 invariance-principle step for Corwin–Hammond Lemma 2.7; applications: Lemmas 5.9 and 5.13). -/
+`strip_mesh_row_gap_minima_uniform_on_compact` (the omitted §6 invariance-principle step for
+Corwin–Hammond Lemma 2.7; applications: Lemmas 5.9 and 5.13). -/
 noncomputable def stripMeshRowMinimum (n : ℕ) (a b : ℝ) (ha : 0 ≤ a) (m : ℕ)
     (w : StripCurve) (p : Fin (n + 1) → StripCurve) : ℝ :=
   sInf (range (fun i => stripMeshGapMinimum a b ha m (stripRowGapCurve n w p i)))
 
 /-- The finite mesh minimum approximates the finite strip minimum uniformly
 on compact row families, by `strip_mesh_row_gap_minima_uniform_on_compact`
-(the omitted §6 invariance-principle step for Corwin–Hammond Lemma 2.7; applications: Lemmas 5.9 and 5.13). -/
+(the omitted §6 invariance-principle step for Corwin–Hammond Lemma 2.7; applications: Lemmas 5.9 and
+5.13). -/
 theorem strip_mesh_row_minimum_uniform_on_compact (n : ℕ) (a b : ℝ) (ha : 0 ≤ a)
     (K : Set (Fin (n + 1) → StripCurve)) (hK : IsCompact K)
     (mesh : ℕ → ℕ) (hmesh : Tendsto mesh atTop atTop)
@@ -286,7 +291,8 @@ private theorem continuous_mesh_gap_minimum (a b : ℝ) (ha : 0 ≤ a) (m : ℕ)
   simpa only [NNReal.coe_one, one_mul, Real.dist_eq] using mesh_min_dist a b ha m g h
 
 /-- The limiting finite row minimum is continuous, by `strip_min_dist` and
-`abs_sInf_range_sub_le_of_forall_abs_sub_le` (the omitted §6 invariance-principle step for Corwin–Hammond Lemma 2.7; applications: Lemmas 5.9 and 5.13). -/
+`abs_sInf_range_sub_le_of_forall_abs_sub_le` (the omitted §6 invariance-principle step for
+Corwin–Hammond Lemma 2.7; applications: Lemmas 5.9 and 5.13). -/
 theorem continuous_stripRowMinimum (n : ℕ) (a b : ℝ) (ha : 0 ≤ a) (w : StripCurve) :
     Continuous (stripRowMinimum n a b ha w) := by
   -- Each gap varies continuously, and finite minimization is continuous.
@@ -300,7 +306,8 @@ theorem continuous_stripRowMinimum (n : ℕ) (a b : ℝ) (ha : 0 ≤ a) (w : Str
     (continuous_apply i.castSucc))
 
 /-- Each finite mesh row minimum is continuous, by `mesh_min_dist` and
-`abs_sInf_range_sub_le_of_forall_abs_sub_le` (the omitted §6 invariance-principle step for Corwin–Hammond Lemma 2.7; applications: Lemmas 5.9 and 5.13). -/
+`abs_sInf_range_sub_le_of_forall_abs_sub_le` (the omitted §6 invariance-principle step for
+Corwin–Hammond Lemma 2.7; applications: Lemmas 5.9 and 5.13). -/
 theorem continuous_stripMeshRowMinimum (n : ℕ) (a b : ℝ) (ha : 0 ≤ a) (m : ℕ) (w : StripCurve) :
     Continuous (stripMeshRowMinimum n a b ha m w) := by
   -- The same finite-family argument applies at each fixed mesh.
@@ -329,7 +336,8 @@ private theorem mesh_gap_minimum_pos (a b : ℝ) (ha : 0 ≤ a) (m : ℕ) (g : S
 
 /-- Positivity of the finite mesh minimum is exactly the selected mesh
 wall-and-order event in `avoidingWalkInterpolantLaw_reversed_selected_mesh_cond`
-(the omitted §6 invariance-principle step for Corwin–Hammond Lemma 2.7; applications: Lemmas 5.9 and 5.13). -/
+(the omitted §6 invariance-principle step for Corwin–Hammond Lemma 2.7; applications: Lemmas 5.9 and
+5.13). -/
 theorem stripMeshRowMinimum_pos_iff (n : ℕ) (a b : ℝ) (ha : 0 ≤ a) (m : ℕ)
     (w : StripCurve) (p : Fin (n + 1) → StripCurve) :
     0 < stripMeshRowMinimum n a b ha m w p ↔
@@ -432,7 +440,8 @@ theorem stripRowMinimum_pos_iff (n : ℕ) (a b : ℝ) (ha : 0 ≤ a)
       simpa [stripRowGapCurve, ContinuousMap.sub_apply, sub_pos] using ho
 
 /-- The limiting finite minimum is almost surely nonzero under the coupled
-bridge law, by `ae_normalizedBridge_strip_gaps_dichotomy` (the omitted §6 invariance-principle step for Corwin–Hammond Lemma 2.7; applications: Lemmas 5.9 and 5.13). -/
+bridge law, by `ae_normalizedBridge_strip_gaps_dichotomy` (the omitted §6 invariance-principle step
+for Corwin–Hammond Lemma 2.7; applications: Lemmas 5.9 and 5.13). -/
 theorem ae_stripRowMinimum_ne_zero (n : ℕ) (a b : ℝ) (ha : 0 ≤ a)
     (x y : Fin (n + 1) → ℝ) (w : StripCurve) (c : ℝ) (hc : 0 < c)
     (hx : StrictMono x) (hy : StrictMono y)
@@ -467,7 +476,8 @@ theorem ae_stripRowMinimum_ne_zero (n : ℕ) (a b : ℝ) (ha : 0 ≤ a)
 /-- The unnormalized signed bounded-test integrals over the actual selected
 mesh event converge to their strict strip counterparts. This combines
 `ae_stripRowMinimum_ne_zero`, `map_physicalBridge_product_eq_normalized` and
-`tendsto_positive_gap_integral` (the omitted §6 invariance-principle step for Corwin–Hammond Lemma 2.7; applications: Lemmas 5.9 and 5.13). -/
+`tendsto_positive_gap_integral` (the omitted §6 invariance-principle step for Corwin–Hammond Lemma
+2.7; applications: Lemmas 5.9 and 5.13). -/
 theorem tendsto_strip_selected_mesh_integral (n : ℕ) (a b : ℝ) (ha : 0 ≤ a)
     (L : ℝ≥0) (hL : 0 < L) (t : ℝ) (x y : Fin (n + 1) → ℝ)
     (hx : StrictMono x) (hy : StrictMono y)

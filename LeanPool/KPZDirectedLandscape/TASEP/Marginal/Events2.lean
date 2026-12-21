@@ -19,10 +19,11 @@ sum to the TASEP law of each event. -/
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private theorem bfps_tsum_law_singletons {N : ℕ} (t : ℝ≥0) (y : Config N)
     (E : Set (Config N)) :
     (∑' x : E, (law t y).real {x.val}) = (law t y).real E := by
@@ -34,6 +35,7 @@ private theorem bfps_tsum_law_singletons {N : ℕ} (t : ℝ≥0) (y : Config N)
   change (∑' x : E, (law t y {x.val}).toReal) = (law t y E).toReal
   rw [← ENNReal.tsum_toReal_eq (fun _ => measure_ne_top _ _), hm]
 
+open Classical in
 theorem bfps_edge_event {N : ℕ} (t : ℝ≥0) (y : Config N) (E : Set (Config N)) :
     (∑' A : ParticleArray N, if arrayInterlaces A ∧
         (∃ x ∈ E, arrayEdge A = x.val) then arrayTerminalWeight (bfpsTerminal t y) A else 0) =

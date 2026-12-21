@@ -33,7 +33,7 @@ theorem hasDerivAt_L2_of_finite_indicator {α : Type*} [MeasurableSpace α]
     HasDerivAt F D y := by
   -- Compare the remainder with the L² indicator of the common support.
   have hi : MemLp (K.indicator (fun _ => (1 : ℝ))) 2 μ :=
-    memLp_indicator_const 2 hK 1 (Or.inr hKfinite.ne)
+    memLp_indicator_const 2 hK.nullMeasurableSet 1 (Or.inr hKfinite.ne)
   let I := hi.toLp (K.indicator (fun _ => (1 : ℝ)))
   have hn : ∀ᶠ t in 𝓝 y, ‖F t - F y - (t - y) • D‖ ≤ C * ‖t - y‖ ^ 2 * ‖I‖ := by
     filter_upwards [hb] with t ht

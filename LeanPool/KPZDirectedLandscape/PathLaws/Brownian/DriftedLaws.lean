@@ -284,7 +284,7 @@ theorem dyadic_gaussian_series (r : ℝ) (hr : 1 < r) :
     nlinarith only [hk, hv2, mul_nonneg (sub_nonneg.mpr hk) (sub_nonneg.mpr hv2)]
   calc
     _ ≤ ∑' k : ℕ, ENNReal.ofReal ((8 * Real.exp (-(v ^ 2) / 8)) * Real.exp (-(r ^ k) / 8)) :=
-      ENNReal.tsum_le_tsum fun k => ENNReal.ofReal_le_ofReal (hterm k)
+      tsum_le_tsum fun k => ENNReal.ofReal_le_ofReal (hterm k)
     _ = ENNReal.ofReal ((8 * ∑' k : ℕ, Real.exp (-(r ^ k) / 8)) * Real.exp (-(v ^ 2) / 8)) := by
       rw [← ENNReal.ofReal_tsum_of_nonneg (fun _ => by positivity) (hs.mul_left _),
         _root_.tsum_mul_left]
@@ -371,11 +371,11 @@ theorem polynomial_brownian_envelope_dyadic_tail
   -- The union bound sums over levels and scales; no independence is used.
   calc
     _ ≤ P (⋃ i, ⋃ k, E i k) := measure_mono hcover
-    _ ≤ ∑' i, ∑' k, P (E i k) := (measure_iUnion_le _).trans (ENNReal.tsum_le_tsum fun _
+    _ ≤ ∑' i, ∑' k, P (E i k) := (measure_iUnion_le _).trans (tsum_le_tsum fun _
       => measure_iUnion_le _)
     _ ≤ ∑' _i : Fin (n + 1), ENNReal.ofReal ((8 * ∑' k : ℕ, Real.exp (-(r ^ k) / 8)) * Real.exp (-(v
       ^ 2) / 8)) :=
-      ENNReal.tsum_le_tsum fun i => (ENNReal.tsum_le_tsum (ht i)).trans ((dyadic_gaussian_series r
+      tsum_le_tsum fun i => (tsum_le_tsum (ht i)).trans ((dyadic_gaussian_series r
         hr).2 v hv)
     _ = _ := by
       rw [tsum_fintype, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]

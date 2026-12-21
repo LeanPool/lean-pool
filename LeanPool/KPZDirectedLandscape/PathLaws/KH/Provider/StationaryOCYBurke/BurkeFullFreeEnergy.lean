@@ -16,14 +16,19 @@ public import LeanPool.KPZDirectedLandscape.PathLaws.KH.Provider.StationaryOCYBu
 @[expose] public section
 
 /-! Proof provider for `PathLaws.StationaryOCY.burke_full_free_energy`, the frozen anchor
-`PathLaws/Frozen/KH/StationaryOCYBurke/BurkeFullFreeEnergy.lean`. Source: The equivalent free-energy formulation: all horizontal processes and vertical increments are jointly independent, the latter have the scaled log-gamma law, and V = beta^(-1) log G on the same full-measure event. Z, the last clause of `cor:Burke`, and `eq:vertical`. -/
+`PathLaws/Frozen/KH/StationaryOCYBurke/BurkeFullFreeEnergy.lean`. Source: The equivalent free-energy
+formulation: all horizontal processes and vertical increments are jointly independent, the latter
+have the scaled log-gamma law, and V = beta^(-1) log G on the same full-measure event. Z, the last
+clause of `cor:Burke`, and `eq:vertical`. -/
 
 open MeasureTheory ProbabilityTheory Set
 open scoped NNReal Topology ENNReal
 
 namespace PathLaws.StationaryOCY
 
-/-- The equivalent free-energy formulation: all horizontal processes and vertical increments are jointly independent, the latter have the scaled log-gamma law, and V = beta^(-1) log G on the same full-measure event. Z, the last clause of `cor:Burke`, and `eq:vertical`. -/
+/-- The equivalent free-energy formulation: all horizontal processes and vertical increments are
+jointly independent, the latter have the scaled log-gamma law, and V = beta^(-1) log G on the same
+full-measure event. Z, the last clause of `cor:Burke`, and `eq:vertical`. -/
 theorem burke_full_free_energy_provider (n : ℕ+) (β : PositiveReal)
     (P : Measure (Model β n.val)) [IsProbabilityMeasure P]
     (hB : ∀ i, IsTwoSidedBrownianReal (fun M => M.val i) P)

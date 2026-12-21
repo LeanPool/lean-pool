@@ -16,10 +16,11 @@ import LeanPool.KPZDirectedLandscape.TASEP.PolyHit.RightPolynomial
 
 public section
 
-open scoped BigOperators Classical
+open scoped BigOperators
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 theorem polyHit_strict_hit_sum_polynomial (lower : ℤ) (bs : List ℤ) (x : ℤ) :
     ∃ p : Polynomial ℝ, ∀ z : ℤ,
       strictHitSum lower (fun m w => qBar m w z) bs x = (2 : ℝ) ^ z * p.eval (z : ℝ) := by

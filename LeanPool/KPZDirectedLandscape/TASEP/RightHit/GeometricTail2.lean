@@ -53,7 +53,8 @@ theorem right_hit_hasSum_terminal (z b : ℤ) :
       omega
     exact ite_eq_left hk
 
-/-- Given a strict crossing from below, the weight of the landing site depends only on the overshoot. -/
+/-- Given a strict crossing from below, the weight of the landing site depends only on the
+overshoot. -/
 theorem right_overshoot_factor {z b w : ℤ} (hz : z ≤ b) (hw : b < w) :
     qPower 1 w z = (2 : ℝ) ^ (b - w) * rightFirstHitAtLast [b] z := by
   rw [qPower_one, ite_eq_left (hz.trans_lt hw), rightFirstHitAtLast, min_eq_right (by omega),

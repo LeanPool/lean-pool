@@ -20,10 +20,11 @@ import Mathlib.Probability.ConditionalProbability
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private theorem tendsto_rectangle_sites_atTop (L : ℤ) :
     Tendsto (fun U : ℤ => (Finset.Icc L U).subtype (fun z => L ≤ z)) atTop atTop := by
   apply Monotone.tendsto_atTop_finset
@@ -35,6 +36,7 @@ private theorem tendsto_rectangle_sites_atTop (L : ℤ) :
   · intro z
     exact ⟨z.val, Finset.mem_subtype.mpr (Finset.mem_Icc.mpr ⟨z.property, le_rfl⟩)⟩
 
+open Classical in
 theorem tendsto_rebasedMoment {N : ℕ} (t : ℝ≥0) (y : Config N) (L : ℤ)
     (hL : ∀ j : Fin N, L ≤ y.val j - (N : ℤ)) :
     Tendsto (fun U : ℤ => rebasedMoment L U (bfpsTerminal t y)) atTop

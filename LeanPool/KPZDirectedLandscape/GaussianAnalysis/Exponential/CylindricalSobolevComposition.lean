@@ -45,7 +45,7 @@ theorem smooth_chain {H Ω : Type*} [NormedAddCommGroup H] [InnerProductSpace �
       (fun s => ∑ j, (fderiv ℝ g (fun i => f i s) (Pi.single j 1)) • D j s) := by
   classical
   have := hW.2.1.isProbabilityMeasure
-  have hLip : LipschitzWith B g := lipschitzWith_of_nnnorm_fderiv_le
+  have hLip : LipschitzWith B g := lipschitzWith_of_nnNorm_fderiv_le
     (hg.differentiable (by simp)) (fun x => by exact_mod_cast hB x)
   have hcoef (x : Fin m → ℝ) (j : Fin m) : ‖fderiv ℝ g x (Pi.single j 1)‖ ≤ B := by
     calc
@@ -106,7 +106,8 @@ theorem smooth_chain {H Ω : Type*} [NormedAddCommGroup H] [InnerProductSpace �
   exact closed_graph_provider P W hW (fun n s => g (Fn (ns n) s)) (fun n => Dn (ns n))
     (fun n => hcore (ns n)) (fun s => g (F s)) Dg (hval hF) hDg hvc hdc
 
-/-- Smooth approximation of a bounded-gradient C¹ test, including convergence of its differential; Z, pinned ZH-E6 §7.5, chain rule before (17). -/
+/-- Smooth approximation of a bounded-gradient C¹ test, including convergence of its differential;
+Z, pinned ZH-E6 §7.5, chain rule before (17). -/
 theorem bounded_gradient_smoothing {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
     (g : E → ℝ) (hg : ContDiff ℝ 1 g) (B : ℝ≥0) (hB : ∀ x, ‖fderiv ℝ g x‖ ≤ B) :
@@ -172,7 +173,7 @@ theorem bounded_gradient_smoothing {E : Type*} [NormedAddCommGroup E] [NormedSpa
       _ ≤ ∫ t, (φ n).normed μ t * B ∂μ :=
         integral_mono hi.norm ((φ n).integrable_normed.mul_const B) hb
       _ = B := by rw [integral_mul_const, (φ n).integral_normed, one_mul]
-  have hLip : LipschitzWith B g := lipschitzWith_of_nnnorm_fderiv_le
+  have hLip : LipschitzWith B g := lipschitzWith_of_nnNorm_fderiv_le
     (hg.differentiable one_ne_zero) (fun x => by exact_mod_cast hB x)
   refine ⟨q, fun n => ⟨hq n, hqn n⟩, ?_, ?_⟩
   · intro n x
@@ -186,7 +187,8 @@ theorem bounded_gradient_smoothing {E : Type*} [NormedAddCommGroup E] [NormedSpa
     simpa only [hdiff] using (ContDiffBump.convolution_tendsto_right_of_continuous
       (μ := μ) ht (hg.continuous_fderiv one_ne_zero) x)
 
-/-- Bounded-gradient C¹ composition, including tests with linear growth; pinned ZH-E6 §7.5, derivative of T_L before (17). -/
+/-- Bounded-gradient C¹ composition, including tests with linear growth; pinned ZH-E6 §7.5,
+derivative of T_L before (17). -/
 theorem chain_provider {H Ω : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [CompleteSpace H] [MeasurableSpace Ω] (P : Measure Ω) (W : H → Ω → ℝ)
     (hW : IsIsonormalProcess P W) {m : ℕ} (f : Fin m → Ω → ℝ) (D : Fin m → Ω → H)

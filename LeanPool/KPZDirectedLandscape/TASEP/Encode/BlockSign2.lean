@@ -20,18 +20,21 @@ import Mathlib.Probability.ConditionalProbability
 @[expose] public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private def colBlock {N : ℕ} : RectangleArrayIndex N → Fin (N + 1)
   | .inl _ => Fin.last N
   | .inr p => p.fst.castSucc
 
+open Classical in
 private def rowBlock {N : ℕ} : RectangleArrayIndex N → Fin (N + 1)
   | .inl n => n.castSucc
   | .inr p => p.fst.succ
 
+open Classical in
 private theorem colBlock_rotate {N : ℕ} (i : RectangleArrayIndex N) :
     colBlock (rectangleArrayRotate N i) = rowBlock i := by
   rcases i with n | ⟨n, i⟩
@@ -44,6 +47,7 @@ private theorem colBlock_rotate {N : ℕ} (i : RectangleArrayIndex N) :
       rw [rectangle_array_rotate_terminal n hlast i]
       exact Fin.ext hlast.symm
 
+open Classical in
 private theorem array_matrix_zero_of_block_ne {N : ℕ} (g : ℤ → Fin N → ℝ)
     (A : ParticleArray N) (i j : RectangleArrayIndex N) (h : rowBlock i ≠ colBlock j) :
     rectangleArrayMatrix g A i j = 0 := by
@@ -56,17 +60,20 @@ private theorem array_matrix_zero_of_block_ne {N : ℕ} (g : ℤ → Fin N → �
   · have hnm : n.val + 1 ≠ m.val := fun e => h (Fin.ext e)
     simp [rectangleArrayMatrix, hnm]
 
+open Classical in
 private noncomputable def linkMatrix {N : ℕ} (g : ℤ → Fin N → ℝ) (A : ParticleArray N) :
     Matrix (RectangleArrayIndex N) (RectangleArrayIndex N) ℝ :=
   let σ := rectangleArrayRotate N
   Matrix.diagonal (rectangleArraySign ∘ σ.symm) * (rectangleArrayMatrix g A).submatrix σ.symm id
 
+open Classical in
 private theorem link_matrix_at_rotate {N : ℕ} (g : ℤ → Fin N → ℝ)
     (A : ParticleArray N) (i j : RectangleArrayIndex N) :
     linkMatrix g A (rectangleArrayRotate N i) j =
       rectangleArraySign i * rectangleArrayMatrix g A i j := by
   simp [linkMatrix, Matrix.diagonal_mul]
 
+open Classical in
 private theorem link_matrix_block_triangular {N : ℕ} (g : ℤ → Fin N → ℝ)
     (A : ParticleArray N) : (linkMatrix g A).BlockTriangular colBlock := by
   intro i j h
@@ -75,6 +82,7 @@ private theorem link_matrix_block_triangular {N : ℕ} (g : ℤ → Fin N → �
   rw [colBlock_rotate] at h
   rw [array_matrix_zero_of_block_ne g A k j (ne_of_gt h), mul_zero]
 
+open Classical in
 private noncomputable def linkColEquiv {N : ℕ} (n : Fin N) :
     Fin (n.val + 1) ≃ {i : RectangleArrayIndex N // colBlock i = n.castSucc} :=
   Equiv.ofBijective (fun i => ⟨.inr ⟨n, i⟩, rfl⟩) (by
@@ -89,6 +97,7 @@ private noncomputable def linkColEquiv {N : ℕ} (n : Fin N) :
         subst k
         exact ⟨i, rfl⟩)
 
+open Classical in
 private noncomputable def terminalColEquiv (N : ℕ) :
     Fin N ≃ {i : RectangleArrayIndex N // colBlock i = Fin.last N} :=
   Equiv.ofBijective (fun i => ⟨.inl i, rfl⟩) (by
@@ -101,12 +110,14 @@ private noncomputable def terminalColEquiv (N : ℕ) :
         change n.val = N at hb
         exact (n.isLt.ne hb).elim)
 
+open Classical in
 /-- The real parents of a level are indexed by the level number. -/
 private def parents {N : ℕ} (A : ParticleArray N) (n : Fin N) (i : Fin n.val) : ℤ :=
   have hi := i.isLt
   have hn := n.isLt
   A ⟨n.val - 1, by omega⟩ ⟨i.val, by change i.val < n.val - 1 + 1; omega⟩
 
+open Classical in
 private theorem link_matrix_link_det {N : ℕ} (g : ℤ → Fin N → ℝ) (A : ParticleArray N)
     (n : Fin N) :
     ((linkMatrix g A).toSquareBlock colBlock n.castSucc).det =
@@ -135,6 +146,7 @@ private theorem link_matrix_link_det {N : ℕ} (g : ℤ → Fin N → ℝ) (A : 
     have hp : A m l = parents A n k := rfl
     by_cases hlt : A n j < parents A n k <;> simp [rectangleArrayMatrix, hm, hp, n.isLt.ne, hlt]
 
+open Classical in
 private theorem link_matrix_terminal_det {N : ℕ} (g : ℤ → Fin N → ℝ) (A : ParticleArray N) :
     ((linkMatrix g A).toSquareBlock colBlock (Fin.last N)).det = arrayTerminalWeight g A := by
   rw [arrayTerminalWeight, ← Matrix.det_submatrix_equiv_self (terminalColEquiv N)]
@@ -152,6 +164,7 @@ private theorem link_matrix_terminal_det {N : ℕ} (g : ℤ → Fin N → ℝ) (
   rw [ite_eq_left hn]
   rfl
 
+open Classical in
 private theorem all_links_iff_interlaces {N : ℕ} (A : ParticleArray N) :
     (∀ n (i : Fin n.val), A n i.castSucc < parents A n i ∧ parents A n i ≤ A n i.succ) ↔
       arrayInterlaces A := by
@@ -163,6 +176,7 @@ private theorem all_links_iff_interlaces {N : ℕ} (A : ParticleArray N) :
     · exact Fin.elim0 i
     · exact ⟨h.2 ⟨k, by omega⟩ hk i, h.1 ⟨k, by omega⟩ hk i⟩
 
+open Classical in
 private theorem rectangle_link_product {N : ℕ} (A : ParticleArray N)
     (hA : ∀ n, StrictMono (A n)) :
     (∏ n : Fin N, (arrayLink (parents A n) (A n)).det) = if arrayInterlaces A then 1 else 0 := by
@@ -179,6 +193,7 @@ private theorem rectangle_link_product {N : ℕ} (A : ParticleArray N)
     obtain ⟨n, hn⟩ := not_forall.mp (mt (all_links_iff_interlaces A).mp hinter)
     exact Finset.prod_eq_zero (Finset.mem_univ n) (ite_eq_right hn)
 
+open Classical in
 /-- The signed forced minor of an increasing array is its terminal weight times the
 interlacing indicator and the common sign. -/
 theorem rectangle_forcedMinor_sorted {N : ℕ} {L U : ℤ} (g : ℤ → Fin N → ℝ)

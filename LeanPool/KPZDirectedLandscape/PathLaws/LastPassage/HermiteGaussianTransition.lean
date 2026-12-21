@@ -49,7 +49,8 @@ private theorem derivative_realHermite (n : ℕ) :
     congrArg (fun p : Polynomial ℤ => p.map (algebraMap ℤ ℝ)) (derivative_hermite_succ n)
 private noncomputable def ouAffine (r s x : ℝ) : Polynomial ℝ :=
   C (r * x) + C s * X
-/-- The weighted polynomial integral, with integrability from integrable_polynomial_mul_standard_gaussian. -/
+/-- The weighted polynomial integral, with integrability from
+integrable_polynomial_mul_standard_gaussian. -/
 private noncomputable def gaussianWeighted (p : Polynomial ℝ) : ℝ :=
   ∫ z : ℝ, p.eval z * Real.exp (-(z ^ 2 / 2))
 

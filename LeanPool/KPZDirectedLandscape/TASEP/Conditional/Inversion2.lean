@@ -24,10 +24,11 @@ a Boolean inclusion-exclusion sum.
 
 public section
 
-open scoped BigOperators Classical
+open scoped BigOperators
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 /-- The signed sum of void weights equals the total weight of configurations
 containing the test set. -/
 theorem conditional_sum_void_weights {γ : Type*} [Fintype γ] [DecidableEq γ]

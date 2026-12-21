@@ -24,8 +24,9 @@ infinite. The missing-cut component-size argument is a separate Lean derivation.
 namespace PathLaws.LastPassage.AiryBridgeSeparatingRank
 
 noncomputable section
-open Classical
 
+
+open Classical in
 /-- A candidate lower-row cut has the prescribed rank and endpoint gaps
 in Dauvergne–Virág Lemma 7.3, Step 1. -/
 def eligibleCut {k : ℕ} (Δ : ℝ) (x : Fin (2 * k) → Fin 2 → ℝ)
@@ -34,6 +35,7 @@ def eligibleCut {k : ℕ} (Δ : ℝ) (x : Fin (2 * k) → Fin 2 → ℝ)
     4 * Δ ≤ x ⟨i.val - 1, by omega⟩ 0 - x i 0 ∧
     4 * Δ ≤ x ⟨i.val - 1, by omega⟩ 1 - x i 1
 
+open Classical in
 /-- The greatest eligible cut, with row zero when the candidate set is empty
 (Dauvergne–Virág Lemma 7.3, Step 1). -/
 noncomputable def maximalCut {k : ℕ} (Δ : ℝ) (x : Fin (2 * k) → Fin 2 → ℝ)
@@ -42,6 +44,7 @@ noncomputable def maximalCut {k : ℕ} (Δ : ℝ) (x : Fin (2 * k) → Fin 2 →
   let s := Finset.univ.filter (eligibleCut Δ x)
   exact if hs : s.Nonempty then s.max' hs else ⟨0, by omega⟩
 
+open Classical in
 /-- The selected row is eligible whenever there is a candidate, by the
 finite maximum in Dauvergne–Virág Lemma 7.3, Step 1. -/
 theorem maximalCut_eligible {k : ℕ} (Δ : ℝ) (x : Fin (2 * k) → Fin 2 → ℝ)
@@ -52,6 +55,7 @@ theorem maximalCut_eligible {k : ℕ} (Δ : ℝ) (x : Fin (2 * k) → Fin 2 → 
   simp only [maximalCut, dite_eq_left (by assumption)]
   exact (Finset.mem_filter.mp (Finset.max'_mem _ hs)).2
 
+open Classical in
 /-- No eligible cut lies above the selected row, by the finite maximum in
 Dauvergne–Virág Lemma 7.3, Step 1. -/
 theorem maximalCut_maximal {k : ℕ} (Δ : ℝ) (x : Fin (2 * k) → Fin 2 → ℝ)
@@ -64,6 +68,7 @@ theorem maximalCut_maximal {k : ℕ} (Δ : ℝ) (x : Fin (2 * k) → Fin 2 → �
   apply Finset.le_max' _ i
   exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hi⟩
 
+open Classical in
 /-- The greatest eligible cut is a finite-valued selector, proved measurable in
 the endpoint grid via its singleton preimages, which can be infinite
 (Dauvergne–Virág, Lemma 7.3, Step 1). This measurability argument is distinct
@@ -120,6 +125,7 @@ theorem measurable_maximalCut {k : ℕ} (Δ : ℝ) (hk : 0 < k) :
     · exact MeasurableSet.iInter fun j => (he j).compl
     · exact MeasurableSet.empty
 
+open Classical in
 /-- A component smaller than a rank interval must miss an adjacent edge in
 that interval, by `walk_iff_all_cuts` and `mem_componentRows_iff_walk`
 (Dauvergne–Virág Lemma 7.3, Step 1). This is the missing-cut derivation. -/
@@ -151,6 +157,7 @@ theorem exists_missing_cut {n : ℕ} {δ : ℝ}
   rw [Fin.card_Icc] at hc
   omega
 
+open Classical in
 /-- A small component in the first cell forces an eligible cut at or above
 zero-based rank `k` (paper's `J > k`), by `exists_missing_cut`
 (Dauvergne–Virág Lemma 7.3, Step 1). -/
@@ -198,6 +205,7 @@ theorem exists_eligibleCut_of_component_cap {k m : ℕ} (Δ : ℝ) (hΔ : 0 < Δ
         apply Fin.ext; dsimp [i, u]
       rw [hu]; linarith
 
+open Classical in
 /-- The measurable maximal cut is eligible and lies at or above zero-based rank
 `k` (paper's `J > k`) under the component cap, by
 `exists_eligibleCut_of_component_cap` and `maximalCut_maximal`
@@ -218,6 +226,7 @@ theorem maximalCut_good_grid {k m : ℕ} (Δ : ℝ) (hΔ : 0 < Δ)
   exact ⟨le_trans hi (maximalCut_maximal Δ x.1 hk hs i hel),
     maximalCut_eligible Δ x.1 hk hs⟩
 
+open Classical in
 /-- Dauvergne–Virág's good-grid specialization with the source's lower bound
 `3 ≤ k` and a component cap at every vertex. The physical row `k` in the
 first cell is represented by zero-based vertex `(k - 1, 0)`; its cap feeds the

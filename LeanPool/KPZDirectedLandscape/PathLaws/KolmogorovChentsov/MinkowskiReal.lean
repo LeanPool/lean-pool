@@ -50,7 +50,7 @@ theorem lintegral_rpow_tsum_le_ofReal {Ω ι : Type*} [MeasurableSpace Ω] {μ :
     (lt_of_lt_of_le zero_lt_one (le_max_right ν 1)))).mp
   calc
     _ ≤ ∑' i, (∫⁻ ω, f i ω ^ ν ∂μ) ^ (1 / max ν 1) := lintegral_rpow_tsum_le hf hν
-    _ ≤ ∑' i, ENNReal.ofReal (b i) := ENNReal.tsum_le_tsum fun i => by
+    _ ≤ ∑' i, ENNReal.ofReal (b i) := tsum_le_tsum fun i => by
       rw [← root_ofReal (ν := ν) (hb i)]
       exact ENNReal.rpow_le_rpow (hfb i) (by positivity)
     _ = ENNReal.ofReal (∑' i, b i) := (ENNReal.ofReal_tsum_of_nonneg hb hbs).symm

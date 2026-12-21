@@ -16,10 +16,11 @@ public import LeanPool.KPZDirectedLandscape.TASEP.ArrayTail.LowerSupport
 public section
 
 open Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 /-- A common closed interval for the terminal coordinates contains the entire
 interlacing triangle. -/
 theorem array_mem_rectangle_of_top_bounds {N : ℕ} {A : ParticleArray N}
@@ -37,6 +38,7 @@ theorem array_mem_rectangle_of_top_bounds {N : ℕ} {A : ParticleArray N}
       exact ⟨(ih i.castSucc).1.trans (hA.2 j.castSucc j.succ.isLt i).le,
         (hA.1 j.castSucc j.succ.isLt i).trans (ih i.succ).2⟩
 
+open Classical in
 /-- Every interlacing array of nonzero weight lies above the common floor. -/
 theorem array_bfps_le_coords_of_ne_zero {N : ℕ} (t : ℝ≥0) (y : Config N)
     {L : ℤ} (hL : ∀ j : Fin N, L ≤ y.val j - (N : ℤ))

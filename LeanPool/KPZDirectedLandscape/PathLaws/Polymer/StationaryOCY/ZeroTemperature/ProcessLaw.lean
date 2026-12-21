@@ -108,7 +108,7 @@ theorem exists_seq_error_tendsto {Ω : Type*} [MeasurableSpace Ω]
       (fun _ => zero_le)
     intro a
     change eLpNorm (fun ω => (e a ω).toReal) 1 P ≤ _
-    rw [eLpNorm_one_eq_lintegral_enorm (hm a)]
+    rw [eLpNorm_one_eq_lintegral_eNorm (hm a)]
     apply lintegral_mono
     intro ω
     change ‖(e a ω).toReal‖ₑ ≤ _

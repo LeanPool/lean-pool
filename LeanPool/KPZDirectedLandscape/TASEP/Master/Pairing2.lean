@@ -22,10 +22,11 @@ attempts, by matching the earlier and later labels of each occupied pair. -/
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 theorem tasep_sum_blocked_left_eq_right {N : ℕ} (x : Config N) (a : ℝ) :
     (∑ i : Fin N, if attemptLeft x i = x then a else 0) =
       ∑ i : Fin N, if attempt x i = x then a else 0 := by

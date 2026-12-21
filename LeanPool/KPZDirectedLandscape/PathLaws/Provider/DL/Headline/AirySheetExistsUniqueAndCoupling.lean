@@ -41,7 +41,8 @@ local notation "Trajectory[" w "]" =>
 local notation "preliminaryLaw(" law ")" => (fun n : ℕ =>
   ProbabilityMeasure.map law (fun B => preliminaryAirySheet (sheetBrownianRows n B)))
 
-/-- DOV `P:uniq-sheet` and `T:airy-sheet`, the settled `DL-PROVE-DOV-SHEET-ACTUAL-COUPLING` interface
+/-- DOV `P:uniq-sheet` and `T:airy-sheet`, the settled `DL-PROVE-DOV-SHEET-ACTUAL-COUPLING`
+interface
 `airySheetLaw_of_preliminary_subseq` is the sole hypothesis; the five
 headline producers are called directly. -/
 theorem airySheet_exists_unique_and_coupling_of_deps
@@ -126,7 +127,8 @@ theorem airySheet_exists_unique_and_coupling_of_deps
       exact (hcoord i).symm
   · exact Filter.Eventually.of_forall (fun w n => airySheet_literal_passage_identity (w.2 n) w.1)
 
-/-- DOV `P:uniq-sheet` and `T:airy-sheet`: apply `airySheet_exists_unique_and_coupling_of_deps` to the actual coupling law. -/
+/-- DOV `P:uniq-sheet` and `T:airy-sheet`: apply `airySheet_exists_unique_and_coupling_of_deps` to
+the actual coupling law. -/
 theorem airySheet_exists_unique_and_coupling_provider :
     ∃ σ : ProbabilityMeasure Sheet, IsAirySheet σ ∧
       (∀ τ : ProbabilityMeasure Sheet, IsAirySheet τ → τ = σ) ∧

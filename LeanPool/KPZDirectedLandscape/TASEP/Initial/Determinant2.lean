@@ -16,10 +16,11 @@ import Mathlib.Probability.ConditionalProbability
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 theorem schutz_det_of_forall_perm_zero {N : ℕ} (t : ℝ≥0) (y : Config N)
     (x : Fin N → ℤ)
     (h : ∀ σ : Equiv.Perm (Fin N), ∃ j : Fin N,

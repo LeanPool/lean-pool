@@ -17,23 +17,27 @@ import Mathlib.Probability.ConditionalProbability
 @[expose] public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 /-- A forced point connects to every site at its birth level. -/
 def rectangleB {N : ℕ} {L U : ℤ} : Matrix (Fin N) (RectanglePoint N L U) ℝ :=
   fun i p => if i = p.1 then 1 else 0
 
+open Classical in
 /-- The transfer to the next level has weight one at strictly smaller sites. -/
 def rectangleW {N : ℕ} {L U : ℤ} : Matrix (RectanglePoint N L U) (RectanglePoint N L U) ℝ :=
   fun p q => if p.1.val + 1 = q.1.val ∧ q.2.val < p.2.val then 1 else 0
 
+open Classical in
 /-- Only the terminal level connects back to the forced points. -/
 def rectangleC {N : ℕ} {L U : ℤ} (g : ℤ → Fin N → ℝ) :
     Matrix (RectanglePoint N L U) (Fin N) ℝ :=
   fun p j => if p.1.val + 1 = N then g p.2.val j else 0
 
+open Classical in
 /-- The matrix of the signed ensemble on forced and optional sites. -/
 noncomputable def rectangleL {N : ℕ} {L U : ℤ} (g : ℤ → Fin N → ℝ) :
     Matrix (Fin N ⊕ RectanglePoint N L U) (Fin N ⊕ RectanglePoint N L U) ℝ :=

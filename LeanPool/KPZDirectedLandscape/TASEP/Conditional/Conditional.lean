@@ -22,10 +22,11 @@ With an empty forced type it is the ordinary principal-minor expansion.
 
 public section
 
-open scoped BigOperators Classical
+open scoped BigOperators
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 /-- Adding the identity on the optional block gives the sum of all forced minors. -/
 theorem conditional_det_add_optional_one {β γ : Type*} [Fintype β] [Fintype γ]
     [DecidableEq β] [DecidableEq γ] (L : Matrix (β ⊕ γ) (β ⊕ γ) ℝ) :
@@ -35,6 +36,7 @@ theorem conditional_det_add_optional_one {β γ : Type*} [Fintype β] [Fintype �
     Finset.empty_subset, Finset.filter_true] using
     det_add_optional_identity L (Finset.univ : Finset γ)
 
+open Classical in
 /-- Sum over subsets of a finite subtype by mapping them back to the ambient type. -/
 theorem conditional_sum_subtype_powerset {γ : Type*} [DecidableEq γ]
     (A : Finset γ) (f : Finset γ → ℝ) :
@@ -50,6 +52,7 @@ theorem conditional_sum_subtype_powerset {γ : Type*} [DecidableEq γ]
   · simp only [Finset.map_eq_image, e]
   · exact Finset.image_injOn_powerset_of_injOn e.injective.injOn
 
+open Classical in
 /-- Expanding a determinant after subtracting a matrix from the identity gives
 its signed principal-minor sum. -/
 theorem conditional_det_one_sub {γ : Type*} [Fintype γ] [DecidableEq γ]

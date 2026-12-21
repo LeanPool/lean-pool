@@ -20,10 +20,11 @@ by a particle behind its initial position. -/
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private theorem schutz_perm_hits_corner {N : ℕ} (k : Fin N) (σ : Equiv.Perm (Fin N)) :
     ∃ j : Fin N, k ≤ j ∧ σ j ≤ k := by
   by_contra h
@@ -37,6 +38,7 @@ private theorem schutz_perm_hits_corner {N : ℕ} (k : Fin N) (σ : Equiv.Perm (
     exact Nat.lt_succ_self _
   exact (not_lt_of_ge hle) hlt
 
+open Classical in
 theorem schutzDet_eq_zero_of_lt {N : ℕ} (t : ℝ≥0) (y x : Config N) (i : Fin N)
     (hi : x.val i < y.val i) : schutzDet t y x.val = 0 := by
   have hiRev : x.val i.rev.rev < y.val i.rev.rev := by

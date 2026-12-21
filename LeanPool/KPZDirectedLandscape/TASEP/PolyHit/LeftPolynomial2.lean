@@ -16,10 +16,11 @@ import LeanPool.KPZDirectedLandscape.TASEP.PolyHit.LeftPolynomial
 
 public section
 
-open scoped BigOperators Classical
+open scoped BigOperators
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 theorem polyHit_boundary_kernel_polynomial {N : ℕ} (y : Config N) (n : Fin N) (x : ℤ) :
     ∃ p : Polynomial ℝ, ∀ z : ℤ, boundaryKernel y n x z = (2 : ℝ) ^ z * p.eval (z : ℝ) := by
   choose p hp using fun j => polyHit_weighted_boundary_mode_polynomial y n j x

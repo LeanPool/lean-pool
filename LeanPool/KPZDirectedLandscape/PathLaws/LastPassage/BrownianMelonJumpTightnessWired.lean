@@ -46,7 +46,8 @@ local notation "jointLaw(" law ")" => (fun n : ℕ =>
 
 include hB hind in
 /-- DOV `L:zk-unif-bound` supplies an eventual lower cutoff at a rank at
-least the requested rank, by `PathLaws.LastPassage.brownian_melon_jump_eventual_lower_tail_of_deps`. -/
+least the requested rank, by `PathLaws.LastPassage.brownian_melon_jump_eventual_lower_tail_of_deps`.
+-/
 theorem brownian_melon_jump_eventual_lower_tail (x : ℝ) (hx : 0 < x) (y : ℝ)
     (j : ℕ) (η : ℝ≥0∞) (hη : 0 < η) :
     ∃ k : ℕ, j ≤ k ∧ ∃ L : ℝ, ∀ᶠ n : ℕ in atTop,

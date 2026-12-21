@@ -20,7 +20,8 @@ open scoped BigOperators
 
 namespace PathLaws.DL
 
-/-- DOV L:mono-path: path length is jointly continuous in the profiles and jumps, using `continuous_jumpCoordinate`. -/
+/-- DOV L:mono-path: path length is jointly continuous in the profiles and jumps, using
+`continuous_jumpCoordinate`. -/
 theorem continuous_pathLength_joint {k : ℕ} (xy : TimeInterval) :
     Continuous (fun p : RowProfiles k × jumpSimplex k xy => pathLength p.1 xy p.2) := by
   -- Evaluate each varying row at its two continuous jump coordinates.
@@ -32,7 +33,8 @@ theorem continuous_pathLength_joint {k : ℕ} (xy : TimeInterval) :
     (((continuous_apply j).comp continuous_fst).eval
     ((continuous_jumpCoordinate xy j.castSucc).comp continuous_snd))
 
-/-- DOV L:mono-path: the graph of optimizing jump tuples is closed, using `lastPassage_attained_ordinary`. -/
+/-- DOV L:mono-path: the graph of optimizing jump tuples is closed, using
+`lastPassage_attained_ordinary`. -/
 theorem isClosed_optimizerGraph {k : ℕ} (xy : TimeInterval) :
     IsClosed {p : RowProfiles k × jumpSimplex k xy |
       pathLength p.1 xy p.2 = lastPassage p.1 xy} := by
@@ -56,7 +58,8 @@ theorem isClosed_optimizerGraph {k : ℕ} (xy : TimeInterval) :
     ((continuous_pathLength_joint xy).comp (continuous_fst.prodMk continuous_const))
     (continuous_pathLength_joint xy)
 
-/-- DOV L:mono-path: greatest optimizer coordinate superlevels are closed, using `extremalOptimizer_spec`. -/
+/-- DOV L:mono-path: greatest optimizer coordinate superlevels are closed, using
+`extremalOptimizer_spec`. -/
 theorem isClosed_greatestOptimizer_superlevel {k : ℕ} (xy : TimeInterval)
     (i : Fin k) (a : ℝ) :
     IsClosed {f : RowProfiles k | a ≤ (greatestOptimizer f xy).val i} := by
@@ -78,7 +81,8 @@ theorem isClosed_greatestOptimizer_superlevel {k : ℕ} (xy : TimeInterval)
   · intro ha
     exact ⟨f, greatestOptimizer f xy, ⟨(extremalOptimizer_spec f xy).2.1, ha⟩, rfl⟩
 
-/-- DOV L:mono-path: least optimizer coordinate sublevels are closed, using `extremalOptimizer_spec`. -/
+/-- DOV L:mono-path: least optimizer coordinate sublevels are closed, using
+`extremalOptimizer_spec`. -/
 theorem isClosed_leastOptimizer_sublevel {k : ℕ} (xy : TimeInterval)
     (i : Fin k) (a : ℝ) :
     IsClosed {f : RowProfiles k | (leastOptimizer f xy).val i ≤ a} := by
@@ -100,7 +104,8 @@ theorem isClosed_leastOptimizer_sublevel {k : ℕ} (xy : TimeInterval)
   · intro ha
     exact ⟨f, leastOptimizer f xy, ⟨(extremalOptimizer_spec f xy).1, ha⟩, rfl⟩
 
-/-- DOV L:mono-path: the canonical greatest optimizer is measurable by `isClosed_greatestOptimizer_superlevel`. -/
+/-- DOV L:mono-path: the canonical greatest optimizer is measurable by
+`isClosed_greatestOptimizer_superlevel`. -/
 theorem measurable_greatestOptimizer {k : ℕ} (xy : TimeInterval) :
     Measurable (fun f : RowProfiles k => greatestOptimizer f xy) := by
   -- Closed coordinate superlevels give measurable coordinates and tuple.
@@ -111,7 +116,8 @@ theorem measurable_greatestOptimizer {k : ℕ} (xy : TimeInterval) :
   intro a
   exact (isClosed_greatestOptimizer_superlevel xy i a).measurableSet
 
-/-- DOV L:mono-path: the canonical least optimizer is measurable by `isClosed_leastOptimizer_sublevel`. -/
+/-- DOV L:mono-path: the canonical least optimizer is measurable by
+`isClosed_leastOptimizer_sublevel`. -/
 theorem measurable_leastOptimizer {k : ℕ} (xy : TimeInterval) :
     Measurable (fun f : RowProfiles k => leastOptimizer f xy) := by
   -- Closed coordinate sublevels give measurable coordinates and tuple.

@@ -23,10 +23,11 @@ from the original strict order.
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private theorem strictAnti_update_iff {N : ℕ} (x : Config N) (i : Fin N) (a : ℤ) :
     StrictAnti (Function.update x.val i a) ↔
       (∀ j : Fin N, j.val + 1 = i.val → a < x.val j) ∧
@@ -59,6 +60,7 @@ private theorem strictAnti_update_iff {N : ℕ} (x : Config N) (i : Fin N) (a : 
         · simpa only [Function.update_of_ne hleft, Function.update_of_ne hright] using
             x.property hk
 
+open Classical in
 /-- Only the immediately preceding label can obstruct an increase by one. -/
 theorem tasep_strictAnti_update_right_iff {N : ℕ} (x : Config N) (i : Fin N) :
     StrictAnti (Function.update x.val i (x.val i + 1)) ↔
@@ -70,6 +72,7 @@ theorem tasep_strictAnti_update_right_iff {N : ℕ} (x : Config N) (i : Fin N) :
   have h := x.property hij
   omega
 
+open Classical in
 /-- Only the immediately following label can obstruct a decrease by one. -/
 theorem tasep_strictAnti_update_left_iff {N : ℕ} (x : Config N) (i : Fin N) :
     StrictAnti (Function.update x.val i (x.val i - 1)) ↔

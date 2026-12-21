@@ -24,7 +24,8 @@ open RandomWalk MeasureTheory ProbabilityTheory Filter BrownianBridgeGibbs
 open scoped Topology NNReal
 
 /-- Selected-mesh interpolants converge by `tendsto_strip_selected_mesh_cond` and
-`avoidingWalkInterpolantLaw_reversed_selected_mesh_cond` (Lean’s derivation of the omitted §6 invariance-principle step for
+`avoidingWalkInterpolantLaw_reversed_selected_mesh_cond` (Lean’s derivation of the omitted §6
+invariance-principle step for
 Corwin–Hammond Lemma 2.7; applications: Lemmas 5.9 and 5.13). -/
 theorem avoidingWalkInterpolantLaw_selected_mesh_conditioned_weak_limit
     (T : ℝ) (hT : 0 < T) (n : ℕ) (a c : ℝ) (ha : 0 ≤ a) (m : ℕ → ℕ) (hm : Tendsto m atTop atTop)

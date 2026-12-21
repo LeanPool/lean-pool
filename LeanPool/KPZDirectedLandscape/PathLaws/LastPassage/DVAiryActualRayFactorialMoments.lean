@@ -291,7 +291,7 @@ theorem detrended_ordered_clock_mixed_measurable (s : ℝ)
     · simp only [ite_eq_right hz, measurable_const]
   have hTm : Monotone T := by
     intro u w huw v
-    apply ENNReal.tsum_le_tsum
+    apply tsum_le_tsum
     intro z
     by_cases hz : Function.Injective z
     · simpa only [ite_eq_left hz] using huw (fun i => v (z i))

@@ -20,10 +20,11 @@ right summand implements the two determinant expansions used in the packet.
 
 @[expose] public section
 
-open scoped BigOperators Classical
+open scoped BigOperators
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 /-- The principal minor with all forced points and the chosen optional subset. -/
 noncomputable def forcedMinor {β γ : Type*} [Fintype β]
     (L : Matrix (β ⊕ γ) (β ⊕ γ) ℝ) (S : Finset γ) : ℝ := by
@@ -31,6 +32,7 @@ noncomputable def forcedMinor {β γ : Type*} [Fintype β]
   let e : β ⊕ S → β ⊕ γ := Sum.elim Sum.inl (Sum.inr ∘ Subtype.val)
   exact (L.submatrix e e).det
 
+open Classical in
 /-- Use columns of `M` on the selected optional sites and columns of `L` elsewhere. -/
 def optionalColumnMix {β γ R : Type*} [DecidableEq γ]
     (L M : Matrix (β ⊕ γ) (β ⊕ γ) R) (A : Finset γ) :

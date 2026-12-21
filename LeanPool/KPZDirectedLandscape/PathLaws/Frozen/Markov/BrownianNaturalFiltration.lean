@@ -27,9 +27,10 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 namespace PathLaws
 
 open Filter MeasureTheory ProbabilityTheory Set
-open scoped Topology Classical ENNReal NNReal
+open scoped Topology ENNReal NNReal
 universe u v
 
+open Classical in
 def brownianNaturalFiltration : Filtration ℝ≥0 (borel C(ℝ≥0, ℝ)) :=
   Filtration.natural (fun u (w : C(ℝ≥0, ℝ)) => w u)
     (fun u => (ContinuousMap.measurable_eval u).stronglyMeasurable)

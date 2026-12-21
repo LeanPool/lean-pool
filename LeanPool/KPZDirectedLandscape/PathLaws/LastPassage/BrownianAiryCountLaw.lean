@@ -261,6 +261,7 @@ theorem tendsto_brownianMelonLaw_edge_count_pgf {k r : ℕ}
   exact ⟨hI, hfinite.mono fun _ hn => hn.1, hlim.congr' (hfinite.mono fun _ hn => hn.2.symm)⟩
 
 
+open Classical in
 private theorem airy_count_diagonal_one {k r : ℕ}
     (y : Fin (k + 1) → ℝ) (u : Fin (k + 1) → Fin r → ℝ) :
     let X := Fin (k + 1) × ℝ

@@ -21,10 +21,11 @@ times. Convolution adds those parameters.
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 theorem semigroup_poisson_add (N : ℕ) (s t : ℝ≥0) (f : ℕ → ℝ≥0∞) :
     (∑' k : ℕ, ∑' l : ℕ, (poissonMeasure ((N : ℝ≥0) * s) {k} *
         poissonMeasure ((N : ℝ≥0) * t) {l}) * f (k + l)) =

@@ -21,10 +21,11 @@ import Mathlib.Probability.ConditionalProbability
 @[expose] public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology Matrix
+open scoped BigOperators ENNReal NNReal Topology Matrix
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 /-- The geometric-gauge TASEP kernel with the available dual modes at the column level. -/
 noncomputable def biorthogonalKernel {N : ℕ} (t : ℝ) (y : Config N)
     (a b : Fin N × ℤ) : ℝ :=
@@ -33,6 +34,7 @@ noncomputable def biorthogonalKernel {N : ℕ} (t : ℝ) (y : Config N)
       psiMode t ((a.1.val : ℤ) - j.val.val) (y.val j.val) a.2 *
         phiMode t y b.1 j.val (Finset.mem_Iic.mp j.property) b.2
 
+open Classical in
 /-- Evaluate the signed kernel at fixed integer sites using a normalized moment inverse. -/
 noncomputable def bfpsKernelWithInverse {N : ℕ} (t : ℝ) (y : Config N)
     (a b : Fin N × ℤ) (A : Matrix (Fin N) (Fin N) ℝ) : ℝ :=
@@ -40,6 +42,7 @@ noncomputable def bfpsKernelWithInverse {N : ℕ} (t : ℝ) (y : Config N)
     ∑ j : Fin N, bfpsWeightedPsi t ((a.1.val : ℤ) - j.val) (y.val j) a.2 *
       (A *ᵥ (fun i => virtualPolynomial i b.1 b.2)) j
 
+open Classical in
 theorem bfps_signed_layer_eq_rebased_entry {N : ℕ} (t : ℝ≥0) (y : Config N) {L U : ℤ}
     (hL : ∀ j : Fin N, L ≤ y.val j - (N : ℤ)) (p q : RectanglePoint N L U)
     (hD : (1 - rectangleW : Matrix (RectanglePoint N L U) (RectanglePoint N L U) ℝ).det ≠ 0)
@@ -67,6 +70,7 @@ theorem bfps_signed_layer_eq_rebased_entry {N : ℕ} (t : ℝ≥0) (y : Config N
   rw [hr]
   rfl
 
+open Classical in
 theorem bfps_kernel_at_inverse_limit {N : ℕ} (t : ℝ≥0) (y : Config N) (a b : Fin N × ℤ) :
     bfpsKernelWithInverse t y a b (bfpsMomentLimit t y)⁻¹ =
       (2 : ℝ) ^ (a.2 - b.2) * biorthogonalKernel t y a b := by

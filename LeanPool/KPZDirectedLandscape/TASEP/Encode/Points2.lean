@@ -18,50 +18,59 @@ import Mathlib.Probability.ConditionalProbability
 @[expose] public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 /-- The selected sites at one level of an optional subset. -/
 noncomputable def rectangleRowSites {N : ℕ} {L U : ℤ}
     (S : Finset (RectanglePoint N L U)) (n : Fin N) : Finset ↥(Finset.Icc L U) :=
   Finset.univ.filter fun z => (n, z) ∈ S
 
+open Classical in
 @[simp] theorem mem_rectangleRowSites {N : ℕ} {L U : ℤ}
     {S : Finset (RectanglePoint N L U)} {n : Fin N} {z : ↥(Finset.Icc L U)} :
     z ∈ rectangleRowSites S n ↔ (n, z) ∈ S := by
   simp [rectangleRowSites]
 
+open Classical in
 /-- Collect the site sets of all levels into one optional subset. -/
 noncomputable def rectangleSites {N : ℕ} {L U : ℤ}
     (rows : Fin N → Finset ↥(Finset.Icc L U)) : Finset (RectanglePoint N L U) :=
   Finset.univ.filter fun p => p.2 ∈ rows p.1
 
+open Classical in
 @[simp] theorem mem_rectangleSites {N : ℕ} {L U : ℤ}
     {rows : Fin N → Finset ↥(Finset.Icc L U)} {p : RectanglePoint N L U} :
     p ∈ rectangleSites rows ↔ p.2 ∈ rows p.1 := by
   simp [rectangleSites]
 
+open Classical in
 @[simp] theorem rectangleRowSites_rectangleSites {N : ℕ} {L U : ℤ}
     (rows : Fin N → Finset ↥(Finset.Icc L U)) (n : Fin N) :
     rectangleRowSites (rectangleSites rows) n = rows n := by
   ext z
   simp
 
+open Classical in
 @[simp] theorem rectangleSites_rectangleRowSites {N : ℕ} {L U : ℤ}
     (S : Finset (RectanglePoint N L U)) : rectangleSites (rectangleRowSites S) = S := by
   ext p
   rcases p with ⟨n, z⟩
   simp
 
+open Classical in
 /-- The layer counts of an increasing triangular array. -/
 def rectangleBalanced {N : ℕ} {L U : ℤ} (S : Finset (RectanglePoint N L U)) : Prop :=
   ∀ n : Fin N, (rectangleRowSites S n).card = n.val + 1
 
+open Classical in
 /-- Increasing arrays in the rectangle, with their bounds and row order. -/
 abbrev RectangleSortedArray (N : ℕ) (L U : ℤ) :=
   {A : ParticleArray N // A ∈ rectangleArrays N L U ∧ ∀ n, StrictMono (A n)}
 
+open Classical in
 /-- Read off the increasing rows from a balanced subset. -/
 noncomputable def rectangleSortedArrayEquiv (N : ℕ) (L U : ℤ) :
     RectangleSortedArray N L U ≃ {S : Finset (RectanglePoint N L U) // rectangleBalanced S} :=
@@ -77,6 +86,7 @@ noncomputable def rectangleSortedArrayEquiv (N : ℕ) (L U : ℤ) :
         exact rectangleRowSites_rectangleSites _ _
       right_inv := fun S => Subtype.ext (rectangleSites_rectangleRowSites S.val) }
 
+open Classical in
 /-- Membership in the encoded subset is membership in the corresponding array row. -/
 theorem mem_rectangleSortedArrayEquiv {N : ℕ} {L U : ℤ} (A : RectangleSortedArray N L U)
     (p : RectanglePoint N L U) :

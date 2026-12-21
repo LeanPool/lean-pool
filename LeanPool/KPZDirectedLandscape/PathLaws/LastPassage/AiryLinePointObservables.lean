@@ -44,24 +44,29 @@ def sumDistinctPoints (T : Finset ℝ) (n : ℕ) (L : LineEnsemble)
   ∑' z : Fin n → T × ℕ, if Function.Injective z then
     f (fun i => labeledPoint T L (z i)) else 0
 
+open Classical in
 /-- The labels of ensemble points belonging to a given region. -/
 def regionLabels (T : Finset ℝ) (A : Set (T × ℝ)) (L : LineEnsemble) : Set (T × ℕ) :=
   {z | (z.1, L z.2 z.1.val) ∈ A}
 
+open Classical in
 /-- The number of labeled points, allowing infinitely many labels. -/
 def regionCount (T : Finset ℝ) (A : Set (T × ℝ)) (L : LineEnsemble) : ℝ≥0∞ :=
   Measure.count (regionLabels T A L)
 
+open Classical in
 /-- The test for all entries of a tuple lying in the region. -/
 def regionTupleTest (T : Finset ℝ) (A : Set (T × ℝ)) (n : ℕ) :
     (Fin n → T × ℝ) → ℝ≥0∞ :=
   (Set.univ.pi (fun _ : Fin n => A)).indicator fun _ => 1
 
+open Classical in
 /-- The region test for the labeled observables in Aggarwal–Huang (2.1) is measurable. -/
 theorem measurable_regionTupleTest (T : Finset ℝ) (A : Set (T × ℝ))
     (hA : MeasurableSet A) (n : ℕ) : Measurable (regionTupleTest T A n) :=
   measurable_const.indicator (MeasurableSet.univ_pi fun _ => hA)
 
+open Classical in
 /-- The labeled sum in `SixVertexJams.Airy.sumDistinctPoints` is measurable. -/
 theorem measurable_sumDistinctPoints (T : Finset ℝ) (n : ℕ)
     {f : (Fin n → T × ℝ) → ℝ≥0∞} (hf : Measurable f) :
@@ -77,10 +82,12 @@ theorem measurable_sumDistinctPoints (T : Finset ℝ) (n : ℕ)
         (z i).2)))
   · exact measurable_const
 
+open Classical in
 private def regionTuples (T : Finset ℝ) (A : Set (T × ℝ)) (L : LineEnsemble) (n : ℕ) :
     Set (Fin n → T × ℕ) :=
   {z | Function.Injective z ∧ ∀ i, z i ∈ regionLabels T A L}
 
+open Classical in
 private theorem sumDistinctPoints_regionTupleTest_eq_count (T : Finset ℝ) (A : Set (T × ℝ))
     (L : LineEnsemble) (n : ℕ) :
     sumDistinctPoints T n L (regionTupleTest T A n) = Measure.count (regionTuples T A L n) := by
@@ -103,6 +110,7 @@ private theorem sumDistinctPoints_regionTupleTest_eq_count (T : Finset ℝ) (A :
     · rw [Set.indicator_of_notMem h, Set.indicator_of_notMem (he.not.mp h)]
   · rw [ite_eq_right hz, Set.indicator_of_notMem (fun h => hz h.1)]
 
+open Classical in
 /-- At one point, the sum in `SixVertexJams.Airy.sumDistinctPoints` is the region count. -/
 theorem sumDistinctPoints_region_one (T : Finset ℝ) (A : Set (T × ℝ)) (L : LineEnsemble) :
     sumDistinctPoints T 1 L (regionTupleTest T A 1) = regionCount T A L := by
@@ -130,6 +138,7 @@ theorem sumDistinctPoints_region_one (T : Finset ℝ) (A : Set (T × ℝ)) (L : 
   · rw [Set.indicator_of_mem h, Set.indicator_of_mem (he.mp h)]
   · rw [Set.indicator_of_notMem h, Set.indicator_of_notMem (he.not.mp h)]
 
+open Classical in
 /-- The region count adapted from `SixVertexJams.Airy.regionCount` is measurable. -/
 theorem measurable_regionCount (T : Finset ℝ) (A : Set (T × ℝ)) (hA : MeasurableSet A) :
     Measurable (regionCount T A) := by
@@ -138,6 +147,7 @@ theorem measurable_regionCount (T : Finset ℝ) (A : Set (T × ℝ)) (hA : Measu
     funext (sumDistinctPoints_region_one T A)]
   exact measurable_sumDistinctPoints T 1 (measurable_regionTupleTest T A hA 1)
 
+open Classical in
 /-- On configurations with finitely many points in the region, the number
 of ordered distinct tuples is the descending factorial of the point count, as in
 `SixVertexJams.Airy.sumDistinctPoints_region_eq_descFactorial`. -/

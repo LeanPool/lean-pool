@@ -22,10 +22,11 @@ target or comes from its successful left neighbor.
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 /-- Incoming successful rates minus outgoing successful rates at the target. -/
 @[expose] noncomputable def forwardRates {N : ℕ} (p : Config N → ℝ) (x : Config N) : ℝ := by
   classical
@@ -33,20 +34,24 @@ namespace KPZDirectedLandscape.TASEP
     ((if attemptLeft x i = x then 0 else p (attemptLeft x i)) -
       (if attempt x i = x then 0 else p x))
 
+open Classical in
 /-- The probability of an event after exactly `k` independent uniform attempts. -/
 @[expose] noncomputable def attemptCountMass {N : ℕ} [Nonempty (Fin N)] (y : Config N)
     (A : Set (Config N)) (k : ℕ) : ℝ :=
   (Measure.pi fun _ : Fin k => (PMF.uniformOfFintype (Fin N)).toMeasure).real
     ((fun labels => (List.ofFn labels).foldl attempt y) ⁻¹' A)
 
+open Classical in
 theorem attemptCountMass_nonneg {N : ℕ} [Nonempty (Fin N)] (y : Config N)
     (A : Set (Config N)) (k : ℕ) : 0 ≤ attemptCountMass y A k :=
   measureReal_nonneg
 
+open Classical in
 theorem attemptCountMass_le_one {N : ℕ} [Nonempty (Fin N)] (y : Config N)
     (A : Set (Config N)) (k : ℕ) : attemptCountMass y A k ≤ 1 :=
   measureReal_le_one
 
+open Classical in
 /-- The full preimage of a target under a single attempted label has at most
 one unchanged predecessor and one distinct predecessor. -/
 theorem attempt_preimage_singleton {N : ℕ} (x : Config N) (i : Fin N) :
@@ -69,6 +74,7 @@ theorem attempt_preimage_singleton {N : ℕ} (x : Config N) (i : Fin N) :
       exact fun ha => h (hin.mp ha).symm
     · simpa [h, hleft, eq_comm] using hin
 
+open Classical in
 /-- Subtracting the uniform attempt clock cancels the blocked self-loops. -/
 theorem forwardRates_eq_sum_attempts {N : ℕ} (p : Config N → ℝ) (x : Config N) :
     forwardRates p x =

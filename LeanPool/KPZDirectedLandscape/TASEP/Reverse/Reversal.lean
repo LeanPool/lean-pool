@@ -15,23 +15,27 @@ public import Mathlib.Data.Finset.Union
 
 @[expose] public section
 
-open scoped BigOperators Classical
+open scoped BigOperators
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 noncomputable def reverseDownPaths (z : ℤ) : ℕ → ℤ → Finset (List ℤ)
   | 0, x => if x = z then {[]} else ∅
   | k + 1, x =>
     (Finset.Ico z x).biUnion fun w => (reverseDownPaths z k w).image (List.cons x)
 
+open Classical in
 noncomputable def reverseUpPaths (x : ℤ) : ℕ → ℤ → Finset (List ℤ)
   | 0, z => if z = x then {[]} else ∅
   | k + 1, z =>
     (Finset.Ioc z x).biUnion fun w => (reverseUpPaths x k w).image (List.cons w)
 
+open Classical in
 private theorem reverse_headD_append_singleton (p : List ℤ) (z : ℤ) :
     (p ++ [z]).headD z = p.headD z := by cases p <;> rfl
 
+open Classical in
 private theorem reverse_le_headD {rs : List ℤ} {u z : ℤ}
     (hp : rs.Pairwise (· > ·)) (hu : u ∈ rs) : u ≤ rs.headD z := by
   cases rs with
@@ -41,6 +45,7 @@ private theorem reverse_le_headD {rs : List ℤ} {u z : ℤ}
     · exact le_rfl
     · exact ((List.pairwise_cons.mp hp).1 _ hu).le
 
+open Classical in
 theorem reverse_mem_downPaths (z : ℤ) (k : ℕ) (x : ℤ) (p : List ℤ) :
     p ∈ reverseDownPaths z k x ↔
       p.length = k ∧ (p ++ [z]).Pairwise (· > ·) ∧ p.headD z = x := by
@@ -78,6 +83,7 @@ theorem reverse_mem_downPaths (z : ℤ) (k : ℕ) (x : ℤ) (p : List ℤ) :
         rw [← reverse_headD_append_singleton]
         exact ha _ hh
 
+open Classical in
 theorem reverse_mem_upPaths (x : ℤ) (k : ℕ) (z : ℤ) (p : List ℤ) :
     p ∈ reverseUpPaths x k z ↔
       p.length = k ∧ (z :: p).Pairwise (· < ·) ∧ p.getLastD z = x := by
@@ -108,10 +114,12 @@ theorem reverse_mem_upPaths (x : ℤ) (k : ℕ) (z : ℤ) (p : List ℤ) :
         exact ⟨a, ⟨hz _ (List.mem_cons_self ..), hax⟩, ps,
           (ih _ _).mpr ⟨hlen, htail, hlast⟩, rfl, rfl⟩
 
+open Classical in
 private theorem reverse_headD_reverse (p : List ℤ) (z : ℤ) :
     p.reverse.headD z = p.getLastD z := by
   rw [List.headD_eq_head?_getD, List.getLastD_eq_getLast?, List.head?_reverse]
 
+open Classical in
 /-- Every ascending bridge reverses to a descending bridge, with the same tested sites. -/
 theorem reverse_mem_upPaths_iff_reverse_down (x z : ℤ) (k : ℕ) (p : List ℤ) :
     p ∈ reverseUpPaths x k z ↔ p.reverse ∈ reverseDownPaths z k x := by

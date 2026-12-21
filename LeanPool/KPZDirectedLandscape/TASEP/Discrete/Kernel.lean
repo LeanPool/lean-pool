@@ -21,10 +21,11 @@ import Mathlib.Data.Int.Interval
 @[expose] public section
 
 open Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 /-- MQR (2.32) in the geometric gauge, with the finite range of intermediate sites. -/
 noncomputable def hittingKernel {N : ℕ} (t : ℝ) (y : Config N)
     (a b : Fin N × ℤ) : ℝ :=
@@ -33,10 +34,12 @@ noncomputable def hittingKernel {N : ℕ} (t : ℝ) (y : Config N)
       discreteS t ⟨a.1.val + 1, Nat.succ_pos _⟩ w a.2 *
       strictHitSum (y.val b.1) (fun n z => discreteSBar t n z b.2) (particlePrefix y b.1) w
 
+open Classical in
 private theorem discrete_qPower_succ_eq_zero (m : ℕ) {w y : ℤ} (h : w ≤ y) :
     qPower (m + 1) w y = 0 := by
   rw [qPower, ite_eq_right (Nat.succ_ne_zero m), ite_eq_right (by omega)]
 
+open Classical in
 private theorem discrete_sum_psi_qPower_one (t : ℝ) (k x v L U : ℤ)
     (hv : L ≤ v) (hU : x + k ≤ U) :
     (∑ w ∈ Finset.Ioc L U, psiMode t k w x * qPower 1 w v) = psiMode t (k - 1) v x := by
@@ -65,6 +68,7 @@ private theorem discrete_sum_psi_qPower_one (t : ℝ) (k x v L U : ℤ)
   · rw [qPower_one, ite_eq_right (by omega), mul_zero]
   · rw [psiMode_eq_zero_of_lt t k w x (by omega), zero_mul]
 
+open Classical in
 /-- Propagate the free mode in its initial coordinate over a finite interval
 containing every contributing site. -/
 theorem discrete_sum_psi_qPower_succ (m : ℕ) (t : ℝ) (k x y L U : ℤ)

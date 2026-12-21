@@ -109,7 +109,7 @@ theorem brownianChamberEntranceWindow_large_dyadic_tail_summable (n : ℕ)
   -- Sum the geometric bound and use finiteness of the unit moment.
   calc
     _ ≤ ∑' k : ℕ, ENNReal.ofReal ((1 / s) ^ k) * (M / ENNReal.ofReal ε) :=
-      ENNReal.tsum_le_tsum hbound
+      tsum_le_tsum hbound
     _ = (∑' k : ℕ, ENNReal.ofReal ((1 / s) ^ k)) * (M / ENNReal.ofReal ε) :=
       ENNReal.tsum_mul_right
     _ < ⊤ := ENNReal.mul_lt_top hgeom hC

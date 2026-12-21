@@ -16,10 +16,11 @@ import LeanPool.KPZDirectedLandscape.TASEP.PsiR.Coefficients
 public section
 
 open Set Filter
-open scoped BigOperators Classical Topology
+open scoped BigOperators Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 theorem discreteS_eq_zero_of_lt (t : ℝ) (n : ℕ+) (x z : ℤ) (h : z + n.val < x) :
     discreteS t n x z = 0 := by
   rw [discreteS, psiMode_eq_zero_of_lt t n.val x z h, mul_zero]

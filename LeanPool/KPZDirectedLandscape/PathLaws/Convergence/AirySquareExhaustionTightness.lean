@@ -94,7 +94,7 @@ theorem isTightMeasureSet_plane_of_square_restrictions
   calc
     P.toMeasure (⋃ m : ℕ, r m ⁻¹' (K m)ᶜ) ≤
         ∑' m : ℕ, P.toMeasure (r m ⁻¹' (K m)ᶜ) := measure_iUnion_le _
-    _ ≤ ∑' m : ℕ, δ m := ENNReal.tsum_le_tsum fun m => by
+    _ ≤ ∑' m : ℕ, δ m := tsum_le_tsum fun m => by
       rw [← Measure.map_apply (hr m).measurable (hK m).measurableSet.compl]
       exact hb m P hP
     _ ≤ ε := hsum.le

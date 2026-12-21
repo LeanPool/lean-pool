@@ -20,19 +20,22 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
 @[expose] public section
 
 open Filter MeasureTheory ProbabilityTheory Set
-open scoped BigOperators Classical ComplexConjugate ENNReal NNReal Topology
+open scoped BigOperators ComplexConjugate ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.KPZFixedPoint
 
+open Classical in
 private noncomputable def scatterAiryEntire (r : TASEP.Positive) (x z v : ℝ) (w : ℂ) : ℂ :=
   Complex.exp ((r.val : ℂ) * w ^ 3 / 3 + (x : ℂ) * w ^ 2 + ((z : ℂ) - v) * w) /
     (2 * Real.pi * Complex.I)
 
+open Classical in
 private theorem scatterAiryEntire_differentiable (r : TASEP.Positive) (x z v : ℝ) :
     Differentiable ℂ (scatterAiryEntire r x z v) := by
   unfold scatterAiryEntire
   fun_prop
 
+open Classical in
 private theorem scatterAiryFactor_eq_entire (r : TASEP.Positive) (x z v a : ℝ) :
     scatterAiryFactor r x z v a =
       scatterAiryEntire r x z v (scatterContour a) * scatterTangent a := by
@@ -40,22 +43,27 @@ private theorem scatterAiryFactor_eq_entire (r : TASEP.Positive) (x z v a : ℝ)
   dsimp only
   ring
 
+open Classical in
 private theorem airyIntegrand_eq_scatterEntire (r : TASEP.Positive) (x z v a : ℝ) :
     airyIntegrand r x z v a =
       scatterAiryEntire r x z v (airyRay a) * airyRayTangent a := by
   unfold airyIntegrand scatterAiryEntire
   ring
 
+open Classical in
 private noncomputable def scatterRaySlope : ℝ := Real.sqrt 3 / 2
 
+open Classical in
 private theorem scatterRaySlope_pos : 0 < scatterRaySlope := by
   unfold scatterRaySlope
   positivity
 
+open Classical in
 private theorem scatterRaySlope_sq : scatterRaySlope ^ 2 = 3 / 4 := by
   rw [scatterRaySlope, div_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3)]
   norm_num
 
+open Classical in
 private theorem norm_scatterAiryEntire (r : TASEP.Positive) (x z v q y : ℝ) :
     ‖scatterAiryEntire r x z v ((q : ℂ) + Complex.I * y)‖ =
       Real.exp (r.val * (q ^ 3 / 3 - q * y ^ 2) + x * (q ^ 2 - y ^ 2) + (z - v) * q) /
@@ -71,6 +79,7 @@ private theorem norm_scatterAiryEntire (r : TASEP.Positive) (x z v q y : ℝ) :
     zero_mul, mul_zero, sub_zero, add_zero, one_mul, zero_add]
   ring
 
+open Classical in
 private theorem scatterRayTangent_norm (a : ℝ) : ‖airyRayTangent a‖ = 1 := by
   apply (sq_eq_sq₀ (norm_nonneg _) zero_le_one).mp
   rw [← Complex.normSq_eq_norm_sq, Complex.normSq_apply]
@@ -82,6 +91,7 @@ private theorem scatterRayTangent_norm (a : ℝ) : ‖airyRayTangent a‖ = 1 :=
      norm_num [Complex.div_re, Complex.div_im]
      nlinarith [show (Real.sqrt 3 / 2) ^ 2 = 3 / 4 from scatterRaySlope_sq])
 
+open Classical in
 /-- Absolute integrability of the frozen rays for the contour comparison. -/
 theorem integrable_scatterAiryRay (r : TASEP.Positive) (x z v : ℝ) :
     Integrable (airyIntegrand r x z v) := by
@@ -132,6 +142,7 @@ theorem integrable_scatterAiryRay (r : TASEP.Positive) (x z v : ℝ) :
     change -(r.val / 3) * |a| ^ 3 + (|x| + |z - v|) * a ^ 2 ≤ M - a ^ 2 at hab
     linarith only [hab, hlin, hquad]
 
+open Classical in
 private theorem scatterContour_deriv (u : ℝ) :
     HasDerivAt (fun t : ℝ => (scatterContour t : ℂ)) (scatterTangent u) u := by
   have hs : HasDerivAt (fun t : ℝ => Real.sqrt (1 + t ^ 2))
@@ -146,6 +157,7 @@ private theorem scatterContour_deriv (u : ℝ) :
   simpa only [Complex.ofRealCLM_apply, Function.comp_def, Complex.ofReal_one, mul_one,
     scatterTangent, scatterContour, id_eq] using! ht
 
+open Classical in
 private theorem scatter_integral_primitive {F g : ℂ → ℂ}
     (hF : ∀ w, HasDerivAt F (g w) w) (hg : Continuous g) {f f' : ℝ → ℂ}
     (hf : ∀ t, HasDerivAt f (f' t) t) (hcont : Continuous f') (a b : ℝ) :
@@ -158,6 +170,7 @@ private theorem scatter_integral_primitive {F g : ℂ → ℂ}
     simpa only [mul_comm (f' t)] using hh
   · exact ((hg.comp hcf).mul hcont).intervalIntegrable _ _
 
+open Classical in
 private theorem scatter_ray_integral_primitive (r : TASEP.Positive) (x z v : ℝ)
     {F : ℂ → ℂ} (hF : ∀ w, HasDerivAt F (scatterAiryEntire r x z v w) w)
     {R : ℝ} (hR : 0 ≤ R) :
@@ -205,9 +218,11 @@ private theorem scatter_ray_integral_primitive (r : TASEP.Positive) (x z v : ℝ
     simp only [Complex.ofReal_zero, zero_mul]
     abel
 
+open Classical in
 private noncomputable def scatterHorizontal (r : TASEP.Positive) (x z v R y : ℝ) : ℂ :=
   ∫ q in R / 2..Real.sqrt (1 + y ^ 2), scatterAiryEntire r x z v ((q : ℂ) + Complex.I * y)
 
+open Classical in
 private theorem scatter_contours_compare (r : TASEP.Positive) (x z v : ℝ)
     {R : ℝ} (hR : 0 ≤ R) :
     (∫ t in -(scatterRaySlope * R)..(scatterRaySlope * R), scatterAiryFactor r x z v t) -
@@ -230,6 +245,7 @@ private theorem scatter_contours_compare (r : TASEP.Positive) (x z v : ℝ)
   simp only [airyRay, scatterRaySlope, abs_neg, abs_of_nonneg hR, mul_neg]
   abel
 
+open Classical in
 private theorem scatter_horizontal_tendsto (r : TASEP.Positive) (x z v sign : ℝ)
     (hs : sign ^ 2 = 1) :
     Tendsto (fun R : ℝ => scatterHorizontal r x z v R (sign * (scatterRaySlope * R)))
@@ -297,6 +313,7 @@ private theorem scatter_horizontal_tendsto (r : TASEP.Positive) (x z v sign : �
       mul_le_mul_of_nonneg_left hlength (by positivity)
     _ = _ := by ring
 
+open Classical in
 /-- Deform both upward Airy rays to the scattering contour with the same normalization. -/
 theorem integral_scatterAiryFactor_eq_ray (r : TASEP.Positive) (x z v : ℝ) :
     (∫ t, scatterAiryFactor r x z v t) = ∫ t, airyIntegrand r x z v t := by
@@ -314,6 +331,7 @@ theorem integral_scatterAiryFactor_eq_ray (r : TASEP.Positive) (x z v : ℝ) :
   filter_upwards [eventually_ge_atTop (0 : ℝ)] with R hR
   exact (scatter_contours_compare r x z v hR).symm
 
+open Classical in
 private theorem scatterAiryFactor_neg (r : TASEP.Positive) (x z v t : ℝ) :
     scatterAiryFactor r x z v (-t) = star (scatterAiryFactor r x z v t) := by
   have hw : (scatterContour (-t) : ℂ) = star (scatterContour t : ℂ) := by
@@ -326,6 +344,7 @@ private theorem scatterAiryFactor_neg (r : TASEP.Positive) (x z v t : ℝ) :
   simp only [Complex.star_def, map_div₀, ← Complex.exp_conj, map_sub, map_pow, map_ofNat,
     map_mul, map_add, Complex.conj_ofReal, Complex.conj_I, mul_neg, div_neg, neg_div]
 
+open Classical in
 /-- The oriented contour integral is real and gives the frozen Airy kernel. -/
 theorem integral_scatterAiryFactor_eq_kernel (r : TASEP.Positive) (x z v : ℝ) :
     (∫ t, scatterAiryFactor r x z v t) = (airyKernel r x z v : ℂ) := by
@@ -342,6 +361,7 @@ theorem integral_scatterAiryFactor_eq_kernel (r : TASEP.Positive) (x z v : ℝ) 
   rw [← integral_scatterAiryFactor_eq_ray r x z v]
   exact hr.symm
 
+open Classical in
 /-- The nonnegative real part of the contour parameter gives monotonicity in the input height. -/
 theorem norm_scatterAiryFactor_mono_height (r : TASEP.Positive) (x v a : ℝ)
     {z z' : ℝ} (hz : z ≤ z') :
@@ -357,6 +377,7 @@ theorem norm_scatterAiryFactor_mono_height (r : TASEP.Positive) (x v a : ℝ)
   simp only [norm_div, norm_mul, Complex.norm_exp, Complex.add_re]
   gcongr
 
+open Classical in
 /-- An exponential weight in the observation phase shifts the Airy height and quadratic term. -/
 theorem scatterAiryFactor_mul_weight (r : TASEP.Positive) (x z v t a : ℝ) :
     scatterAiryFactor r x 0 v a *

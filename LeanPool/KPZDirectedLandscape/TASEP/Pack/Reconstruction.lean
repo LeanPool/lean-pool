@@ -25,14 +25,16 @@ the particles strictly to the left of the observation.
 @[expose] public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 /-- Height intercept at the left endpoint of the retained occupations. -/
 noncomputable def packedHeightOffset {k : ℕ} (h : PackedWedge k) (ε : Positive) : ℤ :=
   packedInitialHeight h ε (packedLeft h ε) + packedLeft h ε
 
+open Classical in
 private theorem packed_step_eq_occupation {k : ℕ} (h : PackedWedge k) (ε : Positive)
     (w : ℤ) (hw : packedLeft h ε ≤ w) :
     packedInitialHeight h ε (w + 1) - packedInitialHeight h ε w =
@@ -50,6 +52,7 @@ private theorem packed_step_eq_occupation {k : ℕ} (h : PackedWedge k) (ε : Po
       omega
     norm_num [hnot, hdown]
 
+open Classical in
 private theorem packed_sum_height_steps (f : ℤ → ℤ) (a z : ℤ) (haz : a ≤ z) :
     (∑ w ∈ Finset.Ico a z, (f (w + 1) - f w)) = f z - f a := by
   induction z, haz using Int.leInduction with
@@ -63,6 +66,7 @@ private theorem packed_sum_height_steps (f : ℤ → ℤ) (a z : ℤ) (haz : a �
     rw [hIco, Finset.sum_insert hnot, ih]
     omega
 
+open Classical in
 theorem packedInitialHeight_eq_count {k : ℕ} (h : PackedWedge k) (ε : Positive)
     (z : ℤ) (hz : packedLeft h ε ≤ z) :
     packedInitialHeight h ε z = packedHeightOffset h ε - z +

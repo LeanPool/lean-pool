@@ -28,7 +28,8 @@ open scoped NNReal
 
 namespace PathLaws.DL
 
-/-- Expands the two-row Gaussian determinant used in Lean's derivation of the scalar maximum formula cited in Corwin–Hammond Lemma 2.11. -/
+/-- Expands the two-row Gaussian determinant used in Lean's derivation of the scalar maximum formula
+cited in Corwin–Hammond Lemma 2.11. -/
 theorem ch_bridge_maximum_two_row_det (T : ℝ≥0) (a : ℝ) :
     Matrix.det (Matrix.of fun i j : Fin 2 =>
       gaussianPDFReal (![0, Real.sqrt 2 * a] i) T (![0, Real.sqrt 2 * a] j)) =

@@ -16,10 +16,11 @@ import Mathlib.Data.Fintype.BigOperators
 
 public section
 
-open scoped BigOperators Classical
+open scoped BigOperators
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 /-- Each slot in the rectangle independently has `m + 1` possible values. -/
 theorem card_rectangleArrays_add_nat (N : ℕ) (L : ℤ) (m : ℕ) :
     (rectangleArrays N L (L + m)).card = (m + 1) ^ (∑ n : Fin N, (n.val + 1)) := by

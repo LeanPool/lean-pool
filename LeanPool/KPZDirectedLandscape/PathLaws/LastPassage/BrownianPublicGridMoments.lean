@@ -112,7 +112,7 @@ theorem stretched_exponential_eLpNorm_bound
   -- The definition of the seminorm is the root of the power integral.
   have heq : eLpNorm X (ENNReal.ofReal p) μ =
       (∫⁻ ω, ENNReal.ofReal (X ω ^ p) ∂μ) ^ (1 / p) := by
-    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (ne_of_gt (ENNReal.ofReal_pos.mpr hp))
+    rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (ne_of_gt (ENNReal.ofReal_pos.mpr hp))
       ENNReal.ofReal_ne_top hX.aestronglyMeasurable, ENNReal.toReal_ofReal hp.le]
     congr 1
     apply lintegral_congr

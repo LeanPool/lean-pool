@@ -20,32 +20,38 @@ import Mathlib.Probability.ConditionalProbability
 @[expose] public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 /-- At the two edges incident to the source the weight is positive.
 All edges between real points carry the minus sign of the transfer block. -/
 def rectangleChainSign {m : ℕ} (i : Fin (m + 2)) : ℝ :=
   if i.val = 0 ∨ i.val + 1 = m + 2 then 1 else -1
 
+open Classical in
 theorem rectangle_chain_sign_mul_self {m : ℕ} (i : Fin (m + 2)) :
     rectangleChainSign i * rectangleChainSign i = 1 := by
   unfold rectangleChainSign
   split <;> norm_num
 
+open Classical in
 /-- A chain starts at its forced source and visits one point at every subsequent level. -/
 abbrev RectangleChainIndex (N : ℕ) := (j : Fin N) × (Fin (N - (j.val + 1) + 2))
 
+open Classical in
 /-- The reference permutation on the disjoint chains. -/
 def rectangleChainRotate (N : ℕ) : Equiv.Perm (RectangleChainIndex N) :=
   Equiv.sigmaCongrRight fun j => finRotate (N - (j.val + 1) + 2)
 
+open Classical in
 /-- A signed permutation matrix with its nonzero entry in column `σ i` of row `i`. -/
 noncomputable def rectangleSignedPerm {ι : Type*} [DecidableEq ι] (σ : Equiv.Perm ι)
     (d : ι → ℝ) : Matrix ι ι ℝ :=
   fun i j => if σ i = j then d i else 0
 
+open Classical in
 private theorem rectangle_signed_perm_det {ι : Type*} [DecidableEq ι] [Fintype ι]
     (σ : Equiv.Perm ι) (d : ι → ℝ) :
     (rectangleSignedPerm σ d).det = (Equiv.Perm.sign σ : ℝ) * ∏ i, d i := by
@@ -60,6 +66,7 @@ private theorem rectangle_signed_perm_det {ι : Type*} [DecidableEq ι] [Fintype
   rw [heq, Matrix.det_mul, Matrix.det_diagonal, Matrix.det_permute, Matrix.det_one, mul_one,
     mul_comm]
 
+open Classical in
 private theorem rectangle_chain_block_det (m : ℕ) :
     (rectangleSignedPerm (finRotate (m + 2)) rectangleChainSign).det = -1 := by
   have hprod : ∏ i : Fin (m + 2), rectangleChainSign i = (-1 : ℝ) ^ m := by
@@ -81,6 +88,7 @@ private theorem rectangle_chain_block_det (m : ℕ) :
   rw [pow_succ', mul_assoc, ← pow_add, ← two_mul, pow_mul]
   norm_num
 
+open Classical in
 theorem rectangle_chain_matrix_det (N : ℕ) :
     (rectangleSignedPerm (rectangleChainRotate N)
       (fun i => rectangleChainSign i.snd)).det = (-1 : ℝ) ^ N := by
@@ -107,6 +115,7 @@ theorem rectangle_chain_matrix_det (N : ℕ) :
       rectangleChainRotate]
   simp only [hb, Finset.prod_const, Finset.card_univ, Fintype.card_fin]
 
+open Classical in
 /-- Row matching and row signs can be taken out as a signed permutation matrix. -/
 theorem rectangle_det_mul_signed_perm {ι : Type*} [Fintype ι] [DecidableEq ι]
     (M : Matrix ι ι ℝ) (σ : Equiv.Perm ι) (d : ι → ℝ) (hd : ∀ i, d i * d i = 1) :

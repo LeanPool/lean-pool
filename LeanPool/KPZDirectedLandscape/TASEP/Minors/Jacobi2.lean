@@ -23,10 +23,11 @@ into coordinate vectors and leaves a principal minor of the inverse.
 
 public section
 
-open scoped BigOperators Classical
+open scoped BigOperators
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 /-- The determinant times a principal minor of the inverse is the
 complementary principal minor of the original matrix. -/
 theorem det_mul_inv_optional_minor {β γ : Type*} [Fintype β] [Fintype γ]

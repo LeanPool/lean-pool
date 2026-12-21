@@ -17,14 +17,21 @@ public import LeanPool.KPZDirectedLandscape.PathLaws.KH.Provider.StationaryOCYBu
 @[expose] public section
 
 /-! Proof provider for `PathLaws.StationaryOCY.blpp_burke`, the frozen anchor
-`PathLaws/Frozen/KH/StationaryOCYBurke/BlppBurke.lean`. Source: The n+1 horizontal LPP processes and n vertical increments are mutually independent; the horizontals are standard Brownian on their parameter intervals, and each negative vertical increment is Exp(1). Z, `cor:BLPP-Burke`, including the continuous-path conclusion of its proof. The formula for L and the closed simplex are exactly Z's definitions. -/
+`PathLaws/Frozen/KH/StationaryOCYBurke/BlppBurke.lean`. Source: The n+1 horizontal LPP processes and
+n vertical increments are mutually independent; the horizontals are standard Brownian on their
+parameter intervals, and each negative vertical increment is Exp(1). Z, `cor:BLPP-Burke`, including
+the continuous-path conclusion of its proof. The formula for L and the closed simplex are exactly
+Z's definitions. -/
 
 open MeasureTheory ProbabilityTheory Set
 open scoped NNReal Topology ENNReal
 
 namespace PathLaws.StationaryOCY
 
-/-- The n+1 horizontal LPP processes and n vertical increments are mutually independent; the horizontals are standard Brownian on their parameter intervals, and each negative vertical increment is Exp(1). Z, `cor:BLPP-Burke`, including the continuous-path conclusion of its proof. The formula for L and the closed simplex are exactly Z's definitions. -/
+/-- The n+1 horizontal LPP processes and n vertical increments are mutually independent; the
+horizontals are standard Brownian on their parameter intervals, and each negative vertical increment
+is Exp(1). Z, `cor:BLPP-Burke`, including the continuous-path conclusion of its proof. The formula
+for L and the closed simplex are exactly Z's definitions. -/
 theorem blpp_burke_provider (n : ℕ+)
     (P : Measure (LastPassageModel n.val)) [IsProbabilityMeasure P]
     (hB : ∀ i, IsTwoSidedBrownianReal (fun M => M.val i) P)

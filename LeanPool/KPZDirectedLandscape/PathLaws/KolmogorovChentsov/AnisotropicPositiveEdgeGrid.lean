@@ -22,7 +22,8 @@ used by the approved pre-extension argument. -/
 
 namespace PathLaws
 
-/-- The exponent of the anisotropic mesh in one coordinate (the relative-grid geometry of DV Lemma 3.3, cited in DOV `L:levy-est`). -/
+/-- The exponent of the anisotropic mesh in one coordinate (the relative-grid geometry of DV Lemma
+3.3, cited in DOV `L:levy-est`). -/
 def anisotropicExponent (i j : Fin 4) (n : ℕ) : ℕ :=
   if j = i then n else 2 * n
 
@@ -36,16 +37,19 @@ def anisotropicScale (i j : Fin 4) (n : ℕ) : ℕ :=
 noncomputable def anisotropicFloor (i j : Fin 4) (n : ℕ) (x : ℝ) : ℤ :=
   ⌊(anisotropicScale i j n : ℝ) * x⌋
 
-/-- The normalized floor projection in one coordinate (the relative-grid geometry of DV Lemma 3.3, cited in DOV `L:levy-est`). -/
+/-- The normalized floor projection in one coordinate (the relative-grid geometry of DV Lemma 3.3,
+cited in DOV `L:levy-est`). -/
 noncomputable def anisotropicProjection (i j : Fin 4) (n : ℕ) (x : ℝ) : ℝ :=
   (anisotropicFloor i j n x : ℝ) / anisotropicScale i j n
 
-/-- The target coordinate scale doubles at each refinement (the relative-grid geometry of DV Lemma 3.3, cited in DOV `L:levy-est`). -/
+/-- The target coordinate scale doubles at each refinement (the relative-grid geometry of DV Lemma
+3.3, cited in DOV `L:levy-est`). -/
 theorem anisotropicScale_succ_target (i : Fin 4) (n : ℕ) :
     anisotropicScale i i (n + 1) = 2 * anisotropicScale i i n := by
   simp [anisotropicScale, anisotropicExponent, pow_succ, Nat.mul_comm]
 
-/-- Every other coordinate scale quadruples at each refinement (the relative-grid geometry of DV Lemma 3.3, cited in DOV `L:levy-est`). -/
+/-- Every other coordinate scale quadruples at each refinement (the relative-grid geometry of DV
+Lemma 3.3, cited in DOV `L:levy-est`). -/
 theorem anisotropicScale_succ_other (i j : Fin 4) (h : j ≠ i) (n : ℕ) :
     anisotropicScale i j (n + 1) = 4 * anisotropicScale i j n := by
   simp only [anisotropicScale, anisotropicExponent, ite_eq_right h]
@@ -75,7 +79,8 @@ theorem anisotropicProjection_bounds (i j : Fin 4) (n : ℕ) (x : ℝ) :
     nlinarith only [h₂]
 
 /-- Increasing an integer coordinate by one changes the affine physical
-coordinate by exactly one positive mesh width (the relative-grid geometry of DV Lemma 3.3, cited in DOV `L:levy-est`). -/
+coordinate by exactly one positive mesh width (the relative-grid geometry of DV Lemma 3.3, cited in
+DOV `L:levy-est`). -/
 theorem anisotropic_positive_physical_edge (i j : Fin 4) (n q : ℕ)
     (left r : ℝ) (hr : 0 < r) :
     (left + r * ((q + 1 : ℕ) : ℝ) / anisotropicScale i j n) -
@@ -106,7 +111,8 @@ theorem anisotropicProjection_vertex (i j : Fin 4) (n q : ℕ) :
   simp only [anisotropicProjection, anisotropicFloor, h, Int.cast_natCast, Int.floor_natCast]
 
 /-- A normalized point in the closed interval has a nonnegative floor numerator
-within the level grid, including zero-width intervals (the relative-grid geometry of DV Lemma 3.3, cited in DOV `L:levy-est`). -/
+within the level grid, including zero-width intervals (the relative-grid geometry of DV Lemma 3.3,
+cited in DOV `L:levy-est`). -/
 theorem anisotropicFloor_bounds (i j : Fin 4) (n L : ℕ) (x : ℝ)
     (hx0 : 0 ≤ x) (hxL : x ≤ L) :
     0 ≤ anisotropicFloor i j n x ∧
@@ -131,7 +137,8 @@ theorem floor_refinement_div (s x : ℝ) (k : ℤ) (hk : 0 < k) :
     (Int.mul_cast_floor_div_cancel_of_pos hk (s * x))
 
 /-- Refining a scalar mesh by a positive integer leaves a remainder between
-zero and the refinement factor (the relative-grid geometry of DV Lemma 3.3, cited in DOV `L:levy-est`). -/
+zero and the refinement factor (the relative-grid geometry of DV Lemma 3.3, cited in DOV
+`L:levy-est`). -/
 theorem floor_refinement_remainder (s x : ℝ) (k : ℤ) (hk : 0 < k) :
     0 ≤ ⌊((k : ℝ) * s) * x⌋ - k * ⌊s * x⌋ ∧
       ⌊((k : ℝ) * s) * x⌋ - k * ⌊s * x⌋ < k := by
@@ -177,7 +184,8 @@ theorem anisotropic_scalar_telescope (f : ℕ → ℝ) (n : ℕ) :
 def anisotropicCoordinateState (u v : Fin 4 → ℕ) (t : ℕ) : Fin 4 → ℕ :=
   fun j => if j.val < t then v j else u j
 
-/-- Replacing one coordinate of a lattice point (the relative-grid geometry of DV Lemma 3.3, cited in DOV `L:levy-est`). -/
+/-- Replacing one coordinate of a lattice point (the relative-grid geometry of DV Lemma 3.3, cited
+in DOV `L:levy-est`). -/
 def anisotropicReplaceCoordinate (z : Fin 4 → ℕ) (i : Fin 4) (q : ℕ) :
     Fin 4 → ℕ :=
   fun j => if j = i then q else z j
@@ -201,7 +209,8 @@ theorem anisotropic_coordinate_path (f : (Fin 4 → ℕ) → ℝ)
   exact ht.symm
 
 /-- Interpolating between two ordered values of one coordinate is the sum of
-the consecutive positive unit-coordinate increments (the relative-grid geometry of DV Lemma 3.3, cited in DOV `L:levy-est`). -/
+the consecutive positive unit-coordinate increments (the relative-grid geometry of DV Lemma 3.3,
+cited in DOV `L:levy-est`). -/
 theorem anisotropic_axis_path (f : (Fin 4 → ℕ) → ℝ) (z : Fin 4 → ℕ)
     (i : Fin 4) (a b : ℕ) (hab : a ≤ b) :
     ∑ k ∈ Finset.range (b - a),
@@ -227,7 +236,8 @@ theorem anisotropicGridVertex_card (B : Fin 4 → ℕ) :
   simp [AnisotropicGridVertex, Fintype.card_pi]
 
 /-- The directed positive unit edges of a finite rectangular grid, represented
-by their direction and lower vertex (the relative-grid geometry of DV Lemma 3.3, cited in DOV `L:levy-est`). -/
+by their direction and lower vertex (the relative-grid geometry of DV Lemma 3.3, cited in DOV
+`L:levy-est`). -/
 def anisotropicPositiveEdgeFamily (B : Fin 4 → ℕ) :
     Finset (Fin 4 × AnisotropicGridVertex B) :=
   Finset.univ.filter fun e => e.2 e.1 < B e.1
@@ -244,13 +254,15 @@ theorem anisotropicPositiveEdgeFamily_card_le (B : Fin 4 → ℕ) :
     _ = 4 * Fintype.card (AnisotropicGridVertex B) := by
       simp [Fintype.card_prod]
 
-/-- The four mesh exponents sum to seven times the level (the relative-grid geometry of DV Lemma 3.3, cited in DOV `L:levy-est`). -/
+/-- The four mesh exponents sum to seven times the level (the relative-grid geometry of DV Lemma
+3.3, cited in DOV `L:levy-est`). -/
 theorem anisotropicExponent_sum (i : Fin 4) (n : ℕ) :
     ∑ j : Fin 4, anisotropicExponent i j n = 7 * n := by
   fin_cases i <;> simp [Fin.sum_univ_four, anisotropicExponent] <;> omega
 
 /-- The positive edge count on the relative grid is bounded uniformly in the
-side widths, including zero widths (the relative-grid geometry of DV Lemma 3.3, cited in DOV `L:levy-est`). -/
+side widths, including zero widths (the relative-grid geometry of DV Lemma 3.3, cited in DOV
+`L:levy-est`). -/
 theorem anisotropicPositiveEdgeFamily_card_scale (i : Fin 4) (n : ℕ)
     (L : Fin 4 → ℕ) :
     (anisotropicPositiveEdgeFamily (fun j => L j * anisotropicScale i j n)).card ≤
@@ -345,7 +357,8 @@ theorem anisotropicProjection_vertex_finer (i j : Fin 4) (m n q : ℕ)
   exact anisotropicProjection_vertex i j n (q * k)
 
 /-- An ordered one-mesh comparison consists of at most one positive edge;
-when the two coordinates coincide the sum is empty (the relative-grid geometry of DV Lemma 3.3, cited in DOV `L:levy-est`). -/
+when the two coordinates coincide the sum is empty (the relative-grid geometry of DV Lemma 3.3,
+cited in DOV `L:levy-est`). -/
 theorem anisotropic_axis_nearby_path (f : (Fin 4 → ℕ) → ℝ)
     (z : Fin 4 → ℕ) (i : Fin 4) (a b : ℕ) (hab : a ≤ b)
     (hnear : b ≤ a + 1) :
@@ -453,17 +466,20 @@ theorem anisotropic_unit_coordinate_path_bounds (u v B : Fin 4 → ℕ)
   · simp only [anisotropicReplaceCoordinate, h, ite_false, anisotropicCoordinateState]
     split <;> constructor <;> first | exact hv l | exact (huv l).trans (hv l)
 
-/-- Natural floor numerators of a point in a relative grid (the relative-grid geometry of DV Lemma 3.3, cited in DOV `L:levy-est`). -/
+/-- Natural floor numerators of a point in a relative grid (the relative-grid geometry of DV Lemma
+3.3, cited in DOV `L:levy-est`). -/
 noncomputable def anisotropicFloorVector (i : Fin 4) (n : ℕ) (x : Fin 4 → ℝ) :
     Fin 4 → ℕ := fun j => (anisotropicFloor i j n (x j)).toNat
 
-/-- The coarse floor numerators embedded into the next grid (the relative-grid geometry of DV Lemma 3.3, cited in DOV `L:levy-est`). -/
+/-- The coarse floor numerators embedded into the next grid (the relative-grid geometry of DV Lemma
+3.3, cited in DOV `L:levy-est`). -/
 noncomputable def anisotropicEmbeddedFloorVector (i : Fin 4) (n : ℕ)
     (x : Fin 4 → ℝ) : Fin 4 → ℕ :=
   fun j => (if j = i then 2 else 4) * anisotropicFloorVector i n x j
 
 /-- The embedded coarse and fine floor numerators are ordered and bounded,
-with at most one target move and three other moves (the relative-grid geometry of DV Lemma 3.3, cited in DOV `L:levy-est`). -/
+with at most one target move and three other moves (the relative-grid geometry of DV Lemma 3.3,
+cited in DOV `L:levy-est`). -/
 theorem anisotropic_refinement_vector_bounds (i : Fin 4) (n : ℕ)
     (L : Fin 4 → ℕ) (x : Fin 4 → ℝ)
     (hx0 : ∀ j, 0 ≤ x j) (hxL : ∀ j, x j ≤ L j) :
@@ -520,7 +536,8 @@ theorem anisotropic_refinement_path (i : Fin 4) (n : ℕ) (L : Fin 4 → ℕ)
     (fun l => (h l).1) (fun l => (h l).2.1) j k hk
 
 /-- Nearby points that agree off the target axis project to either the same
-vertex or the endpoints of one positive target edge (the relative-grid geometry of DV Lemma 3.3, cited in DOV `L:levy-est`). -/
+vertex or the endpoints of one positive target edge (the relative-grid geometry of DV Lemma 3.3,
+cited in DOV `L:levy-est`). -/
 theorem anisotropic_nearby_path (i : Fin 4) (n : ℕ) (L : Fin 4 → ℕ)
     (x y : Fin 4 → ℝ) (hx0 : ∀ j, 0 ≤ x j) (hxL : ∀ j, x j ≤ L j)
     (hy0 : 0 ≤ y i) (hyL : y i ≤ L i)

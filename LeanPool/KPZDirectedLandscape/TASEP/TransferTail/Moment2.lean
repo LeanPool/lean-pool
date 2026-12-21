@@ -22,10 +22,11 @@ import Mathlib.Probability.ConditionalProbability
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter Polynomial
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private theorem summable_bfps_moment_offsets {N : ℕ} (t : ℝ≥0) (y : Config N)
     (L : ℤ) (i n : Fin N) (hin : i ≤ n) (j : Fin N) :
     Summable (fun m : ℕ => virtualPolynomial i n (L + m) * bfpsTerminal t y (L + m) j) := by
@@ -40,6 +41,7 @@ private theorem summable_bfps_moment_offsets {N : ℕ} (t : ℝ≥0) (y : Config
   exact mul_le_mul (hpol m) (hb t le_rfl m) (abs_nonneg _)
     (mul_nonneg hC (pow_nonneg (by positivity) _))
 
+open Classical in
 /-- The absolutely convergent virtual-row pairing has the same sum over all integers
 as it does above the common floor. -/
 theorem hasSum_bfps_moment_entry {N : ℕ} (t : ℝ≥0) (y : Config N)

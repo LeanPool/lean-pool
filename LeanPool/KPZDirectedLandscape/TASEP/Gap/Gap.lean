@@ -26,10 +26,11 @@ of MQR. The coefficient argument includes time zero.
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 theorem bfps_gap_nonneg {N m : ℕ} (t : ℝ≥0) (y : Config N)
     (labels : Fin m ↪ Fin N) (a : Fin m → ℝ) :
     let K := fun u v : Fin m × ℤ => biorthogonalKernel t y (labels u.1, u.2) (labels v.1, v.2)
@@ -41,6 +42,7 @@ theorem bfps_gap_nonneg {N m : ℕ} (t : ℝ≥0) (y : Config N)
   obtain ⟨h, hdet⟩ := fredholm_gap_eq_window t y labels a L hfloor
   exact ⟨h, (bfps_gap_window_det t y labels a L hfloor).trans hdet.symm⟩
 
+open Classical in
 theorem bfps_gap {N m : ℕ} (t : Set.Ioi (0 : ℝ)) (y : Config N)
     (labels : Fin m ↪ Fin N) (a : Fin m → ℝ) :
     let K := fun u v : Fin m × ℤ => biorthogonalKernel t.val y (labels u.1, u.2) (labels v.1, v.2)

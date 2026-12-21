@@ -22,10 +22,11 @@ configuration contributes zero after cancellation of its two choices.
 
 public section
 
-open scoped BigOperators Classical
+open scoped BigOperators
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 /-- The signed sum over subsets of the test set disjoint from a configuration
 is the indicator that the test set is contained in the configuration. -/
 theorem conditional_sum_disjoint_signs {γ : Type*} [DecidableEq γ] (A S : Finset γ) :

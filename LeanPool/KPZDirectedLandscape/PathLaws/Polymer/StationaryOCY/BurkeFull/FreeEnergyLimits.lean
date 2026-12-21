@@ -174,7 +174,7 @@ theorem product_tendsto {β : PositiveReal} {n m : ℕ}
     simpa only [Real.norm_eq_abs] using (hg j).norm
   obtain ⟨C, hC⟩ := f.property.2
   let B : ℝ≥0 := ⟨max C 0, le_max_right _ _⟩
-  have hLip : LipschitzWith B f.val := lipschitzWith_of_nnnorm_fderiv_le
+  have hLip : LipschitzWith B f.val := lipschitzWith_of_nnNorm_fderiv_le
     (f.property.1.differentiable one_ne_zero) (fun u => by
       exact_mod_cast (hC u).trans (le_max_left C 0))
   let H (M : PolyModel β n) := |f.val 0| + (B : ℝ) * S M

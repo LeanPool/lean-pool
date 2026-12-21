@@ -21,10 +21,11 @@ import Mathlib.Tactic.Ring
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private theorem discrete_abs_poisson (t : ℝ) (m : ℕ) :
     ‖(poissonCoeff t m : ℂ)‖ = Real.exp (|t| - t) * ‖(poissonCoeff |t| m : ℂ)‖ := by
   have hexp : Real.exp (|t| - t) * Real.exp (-|t|) = Real.exp (-t) := by
@@ -35,11 +36,13 @@ private theorem discrete_abs_poisson (t : ℝ) (m : ℕ) :
   rw [← hexp]
   ring
 
+open Classical in
 private theorem discrete_poisson_radial_summable (t r : ℝ) :
     Summable (fun m : ℕ => ‖(poissonCoeff t m : ℂ)‖ * r ^ (m : ℤ)) := by
   simpa only [discrete_abs_poisson t, mul_assoc] using
     (summable_schutz_exponential_radius (r := r) (abs_nonneg t)).mul_left (Real.exp (|t| - t))
 
+open Classical in
 private theorem discrete_small_circle_poisson_row (t : ℝ) (d : ℤ) (a : ℂ) (j : ℕ) :
     HasSum (fun m : ℕ => if (j : ℤ) + (m : ℤ) - (d + 1) = -1 then
       a * (poissonCoeff t m : ℂ) else 0)
@@ -57,6 +60,7 @@ private theorem discrete_small_circle_poisson_row (t : ℝ) (d : ℤ) (a : ℂ) 
     refine hasSum_zero.congr_fun fun m => ?_
     rw [ite_eq_right (by omega)]
 
+open Classical in
 theorem discrete_small_circle_coefficient (t : ℝ) (k d : ℤ) {r : ℝ}
     (hr : 0 < r) (hr₁ : r < 1) :
     ((∮ w in C(0, r), (1 - w) ^ k * Complex.exp (t * (w - 1)) / w ^ (d + 1)) /

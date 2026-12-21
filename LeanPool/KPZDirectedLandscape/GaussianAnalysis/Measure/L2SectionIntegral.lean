@@ -22,7 +22,8 @@ open scoped Topology ENNReal NNReal
 
 namespace GaussianAnalysis.GaussianSobolev
 
-/-- Integration over a measurable set as a bounded linear map on `L²`; pinned ZH-E6 §7.5, proof of (15). -/
+/-- Integration over a measurable set as a bounded linear map on `L²`; pinned ZH-E6 §7.5, proof of
+(15). -/
 noncomputable def setIntegralL2 {Ω E : Type*} [MeasurableSpace Ω]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
     (P : Measure Ω) [IsFiniteMeasure P] {s : Set Ω} (hs : MeasurableSet s) :
@@ -30,7 +31,8 @@ noncomputable def setIntegralL2 {Ω E : Type*} [MeasurableSpace Ω]
   (ContinuousLinearMap.lsmul ℝ ℝ : ℝ →L[ℝ] E →L[ℝ] E).lpPairing P 2 2
     (indicatorConstLp 2 hs (measure_ne_top P _) (1 : ℝ))
 
-/-- The `L²` set-integral map agrees with its Bochner integral, which is integrable; pinned ZH-E6 §7.5, proof of (15). -/
+/-- The `L²` set-integral map agrees with its Bochner integral, which is integrable; pinned ZH-E6
+§7.5, proof of (15). -/
 theorem setIntegralL2_apply {Ω E : Type*} [MeasurableSpace Ω]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
     (P : Measure Ω) [IsFiniteMeasure P] {s : Set Ω} (hs : MeasurableSet s)
@@ -43,7 +45,8 @@ theorem setIntegralL2_apply {Ω E : Type*} [MeasurableSpace Ω]
   rw [ContinuousLinearMap.lsmul_apply, hx]
   by_cases hxs : x ∈ s <;> simp [Set.indicator, hxs]
 
-/-- Fubini identifies a Bochner integral of `L²` sections with the pointwise integral; pinned ZH-E6 §7.5, proof of (15). -/
+/-- Fubini identifies a Bochner integral of `L²` sections with the pointwise integral; pinned ZH-E6
+§7.5, proof of (15). -/
 theorem coeFn_integral_L2_sections {T Ω E : Type*} [MeasurableSpace T]
     [MeasurableSpace Ω] [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
     (P : Measure Ω) [IsFiniteMeasure P] (ν : Measure T) [SFinite ν]

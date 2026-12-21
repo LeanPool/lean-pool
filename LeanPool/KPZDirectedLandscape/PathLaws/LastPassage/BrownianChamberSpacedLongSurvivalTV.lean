@@ -101,7 +101,7 @@ theorem tendsto_spaced_conditioned_prefix_totalVariation {n : ℕ}
       Measure.variation_withDensityᵥ (f := fun X => f ε X - 1) ((hi ε).sub (integrable_const 1)),
       withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ]
     simpa only [Real.norm_eq_abs, Pi.sub_apply] using
-      (ofReal_integral_norm_eq_lintegral_enorm ((hi ε).sub (integrable_const 1))).symm
+      (ofReal_integral_norm_eq_lintegral_eNorm ((hi ε).sub (integrable_const 1))).symm
   -- Transfer the already established L¹ limit to the positive-survival subtype.
   simp_rw [hv]
   have h := (tendsto_spaced_doob_path_density_l1 (n := n) s hs).2.comp

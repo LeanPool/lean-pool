@@ -20,10 +20,11 @@ import Mathlib.Probability.ConditionalProbability
 @[expose] public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 /-- The descending walk can hit at its starting point. Every point at or below
 the terminal barrier is outside the range of any future strict hit. -/
 noncomputable def strictHitSum (lower : ℤ) (reward : ℕ+ → ℤ → ℝ) :
@@ -33,6 +34,7 @@ noncomputable def strictHitSum (lower : ℤ) (reward : ℕ+ → ℤ → ℝ) :
     if b < z then reward ⟨bs.length + 1, Nat.succ_pos _⟩ z
     else ∑ w ∈ Finset.Ioo lower z, qPower 1 z w * strictHitSum lower reward bs w
 
+open Classical in
 /-- The boundary modes, summed with the free geometric powers. -/
 noncomputable def boundaryKernel {N : ℕ} (y : Config N) (n : Fin N) (x z : ℤ) : ℝ :=
   ∑ j ∈ Finset.Iic n, qPower (j.val + 1) x (y.val j) *

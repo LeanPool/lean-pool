@@ -27,9 +27,10 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 namespace PathLaws
 
 open Filter MeasureTheory ProbabilityTheory Set
-open scoped Topology Classical ENNReal NNReal
+open scoped Topology ENNReal NNReal
 universe u v
 
+open Classical in
 def brownianIncrementPath : ℝ≥0 → C(ℝ≥0, ℝ) → C(ℝ≥0, ℝ) :=
   fun r w => ⟨fun u => w (r + u) - w r, by fun_prop⟩
 

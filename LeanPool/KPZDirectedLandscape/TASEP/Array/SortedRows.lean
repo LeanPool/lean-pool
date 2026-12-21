@@ -23,10 +23,11 @@ interval subtype, so both directions preserve the spatial bounds.
 @[expose] public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 /-- An increasing tuple corresponds to its set of entries with prescribed cardinality. -/
 noncomputable def tasepSortedRowEquiv (α : Type*) [LinearOrder α] (k : ℕ) :
     {f : Fin k → α // StrictMono f} ≃ {s : Finset α // s.card = k} where
@@ -39,6 +40,7 @@ noncomputable def tasepSortedRowEquiv (α : Type*) [LinearOrder α] (k : ℕ) :
       f.property).symm
   right_inv s := Subtype.ext (Finset.image_orderEmbOfFin_univ s.val s.property)
 
+open Classical in
 /-- Increasing triangular arrays correspond to a set of sites of size `n + 1` at each row. -/
 noncomputable def arrayStrictRowsEquiv (N : ℕ) :
     {A : ParticleArray N // ∀ n, StrictMono (A n)} ≃
@@ -55,6 +57,7 @@ noncomputable def arrayStrictRowsEquiv (N : ℕ) :
     funext n
     exact (tasepSortedRowEquiv ℤ (n.val + 1)).right_inv (S n)
 
+open Classical in
 /-- In a rectangle, the site sets consist of points of the finite spatial interval. -/
 noncomputable def arrayRectangleRowsEquiv (N : ℕ) (L U : ℤ) :
     {A : ParticleArray N // A ∈ rectangleArrays N L U ∧ ∀ n, StrictMono (A n)} ≃
@@ -83,12 +86,14 @@ noncomputable def arrayRectangleRowsEquiv (N : ℕ) (L U : ℤ) :
     funext n
     exact (tasepSortedRowEquiv (↥(Finset.Icc L U)) (n.val + 1)).right_inv (S n)
 
+open Classical in
 theorem mem_arrayStrictRowsEquiv {N : ℕ}
     (A : {A : ParticleArray N // ∀ n, StrictMono (A n)}) (n : Fin N) (z : ℤ) :
     z ∈ (arrayStrictRowsEquiv N A n).val ↔ ∃ i, A.val n i = z := by
   change z ∈ Finset.univ.image (A.val n) ↔ _
   simp only [Finset.mem_image, Finset.mem_univ, true_and]
 
+open Classical in
 theorem mem_arrayRectangleRowsEquiv {N : ℕ} {L U : ℤ}
     (A : {A : ParticleArray N // A ∈ rectangleArrays N L U ∧ ∀ n, StrictMono (A n)})
     (n : Fin N) (z : ↥(Finset.Icc L U)) :

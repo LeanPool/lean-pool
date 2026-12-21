@@ -20,10 +20,11 @@ upper triangular with the Kronecker coefficients on the diagonal. -/
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 theorem schutzDet_zero_eq_prod_of_le {N : ℕ} (y x : Config N)
     (hxy : ∀ i, y.val i ≤ x.val i) :
     schutzDet 0 y x.val = ∏ i : Fin N, (if x.val i.rev = y.val i.rev then 1 else 0) := by

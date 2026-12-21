@@ -27,7 +27,8 @@ open MeasureTheory Filter TopologicalSpace
 open scoped Topology ENNReal NNReal
 namespace GaussianAnalysis.GaussianSobolev
 
-/-- Sections of a measurable product set form a measurable family in `L²`; the rectangle and simple-function stage of pinned ZH-E6 §7.5, proof of (15). -/
+/-- Sections of a measurable product set form a measurable family in `L²`; the rectangle and
+simple-function stage of pinned ZH-E6 §7.5, proof of (15). -/
 theorem stronglyMeasurable_indicator_sections {T Ω E : Type*} [MeasurableSpace T]
     [MeasurableSpace Ω] [NormedAddCommGroup E] (P : Measure Ω) [IsFiniteMeasure P]
     (s : Set (T × Ω)) (hs : MeasurableSet s) (c : E) :
@@ -97,8 +98,8 @@ theorem stronglyMeasurable_indicator_sections {T Ω E : Type*} [MeasurableSpace 
     apply tendsto_pi_nhds.mpr
     intro t
     apply (Lp.tendsto_Lp_iff_tendsto_eLpNorm'' _ (fun n =>
-      memLp_indicator_const 2 (hgm n t) c (Or.inr (measure_ne_top P _))) _
-        (memLp_indicator_const 2 (measurable_prodMk_left (x := t) (MeasurableSet.iUnion hfm)) c
+      memLp_indicator_const 2 (hgm n t).nullMeasurableSet c (Or.inr (measure_ne_top P _))) _
+        (memLp_indicator_const 2 (measurable_prodMk_left (x := t) (MeasurableSet.iUnion hfm)).nullMeasurableSet c
           (Or.inr (measure_ne_top P _)))).mpr
     apply tendsto_eLpNorm_two_of_eventually_zero _ (fun _ => 2 * ‖c‖)
       (fun n => (stronglyMeasurable_const.indicator (hgm n t)).aestronglyMeasurable.sub
@@ -135,7 +136,8 @@ theorem stronglyMeasurable_indicator_sections {T Ω E : Type*} [MeasurableSpace 
           f i from hx), sub_self]
 
 
-/-- Simple functions on a product have strongly measurable `L²` sections; pinned ZH-E6 §7.5, graph-norm integration in (15). -/
+/-- Simple functions on a product have strongly measurable `L²` sections; pinned ZH-E6 §7.5,
+graph-norm integration in (15). -/
 theorem simple_L2_sections {T Ω E : Type*} [MeasurableSpace T]
     [MeasurableSpace Ω] [NormedAddCommGroup E] (P : Measure Ω) [IsFiniteMeasure P]
     (q : SimpleFunc (T × Ω) E) :
@@ -154,7 +156,7 @@ theorem simple_L2_sections {T Ω E : Type*} [MeasurableSpace T]
       simp only [SimpleFunc.piecewise_apply, SimpleFunc.const_apply, Set.indicator_apply,
         Set.mem_preimage]
     rw [he]
-    exact ⟨memLp_indicator_const 2 (measurable_prodMk_left (x := t) hs) c
+    exact ⟨memLp_indicator_const 2 (measurable_prodMk_left (x := t) hs).nullMeasurableSet c
       (Or.inr (measure_ne_top P _)), indicatorConstLp_coeFn⟩
   | @add a b _ ha hb =>
     obtain ⟨u, hum, hu⟩ := ha
@@ -164,7 +166,8 @@ theorem simple_L2_sections {T Ω E : Type*} [MeasurableSpace T]
     simpa only [Pi.add_apply, SimpleFunc.coe_add] using h1.trans (congrArg₂ (·+·) h2 h3)
 
 
-/-- Jointly measurable functions with almost everywhere `L²` sections admit measurable `L²` representatives; pinned ZH-E6 §7.5, graph-norm integration in (15). -/
+/-- Jointly measurable functions with almost everywhere `L²` sections admit measurable `L²`
+representatives; pinned ZH-E6 §7.5, graph-norm integration in (15). -/
 theorem exists_measurable_L2_sections {T Ω E : Type*} [MeasurableSpace T]
     [MeasurableSpace Ω] [NormedAddCommGroup E] (P : Measure Ω) [IsFiniteMeasure P]
     (ν : Measure T) [SFinite ν] (f : T → Ω → E)
@@ -216,7 +219,8 @@ theorem exists_measurable_L2_sections {T Ω E : Type*} [MeasurableSpace T]
   filter_upwards [hF, he] with t ht het
   simpa only [u, dite_eq_left ht] using ht.coeFn_toLp.trans het.symm
 
-/-- The closed derivative depends only on almost everywhere classes; pinned ZH-E6 §7.5, graph-norm integration in (15). -/
+/-- The closed derivative depends only on almost everywhere classes; pinned ZH-E6 §7.5, graph-norm
+integration in (15). -/
 theorem has_derivative_congr {H Ω : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [MeasurableSpace Ω] {P : Measure Ω} {W : H → Ω → ℝ}
     {f g : Ω → ℝ} {D E : Ω → H} (hf : has_malliavin_derivative P W f D)
@@ -226,7 +230,8 @@ theorem has_derivative_congr {H Ω : Type*} [NormedAddCommGroup H]
   · exact hc.congr fun n => eLpNorm_congr_ae (EventuallyEq.rfl.sub hfg)
   · exact hDc.congr fun n => eLpNorm_congr_ae (EventuallyEq.rfl.sub hDE)
 
-/-- Finite linear combinations obey the derivative rule; pinned ZH-E6 §7.5, graph-norm integration in (15). -/
+/-- Finite linear combinations obey the derivative rule; pinned ZH-E6 §7.5, graph-norm integration
+in (15). -/
 theorem has_derivative_linear {H Ω : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [CompleteSpace H] [MeasurableSpace Ω] (P : Measure Ω) (W : H → Ω → ℝ)
     (hW : IsIsonormalProcess P W) {m : ℕ} (f : Fin m → Ω → ℝ) (D : Fin m → Ω → H)
@@ -237,7 +242,8 @@ theorem has_derivative_linear {H Ω : Type*} [NormedAddCommGroup H] [InnerProduc
   simpa only [L.hasFDerivAt.fderiv] using smooth_chain P W hW f D hf L L.contDiff ‖L‖₊
     (fun x => by rw [L.hasFDerivAt.fderiv]; exact le_rfl)
 
-/-- The cylindrical Sobolev graph as a linear subspace of the product of the actual `L²` spaces; pinned ZH-E6 §7.5, graph-norm integration in (15). -/
+/-- The cylindrical Sobolev graph as a linear subspace of the product of the actual `L²` spaces;
+pinned ZH-E6 §7.5, graph-norm integration in (15). -/
 noncomputable def sobolevGraph {H Ω : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [CompleteSpace H] [MeasurableSpace Ω] (P : Measure Ω) (W : H → Ω → ℝ)
     (hW : IsIsonormalProcess P W) : Submodule ℝ (Lp ℝ 2 P × Lp H 2 P) where
@@ -277,7 +283,8 @@ noncomputable def sobolevGraph {H Ω : Type*} [NormedAddCommGroup H] [InnerProdu
         Pi.single_eq_same, smul_eq_mul, mul_one] using ht
     exact has_derivative_congr ht' (Lp.coeFn_smul a u.1).symm (Lp.coeFn_smul a u.2).symm
 
-/-- The Sobolev graph is closed in the product norm; pinned ZH-E6 §7.5, graph-norm integration in (15). -/
+/-- The Sobolev graph is closed in the product norm; pinned ZH-E6 §7.5, graph-norm integration in
+(15). -/
 theorem isClosed_sobolevGraph {H Ω : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [CompleteSpace H] [MeasurableSpace Ω] (P : Measure Ω) (W : H → Ω → ℝ)
     (hW : IsIsonormalProcess P W) : IsClosed (sobolevGraph P W hW : Set (Lp ℝ 2 P × Lp H 2 P)) := by
@@ -289,7 +296,8 @@ theorem isClosed_sobolevGraph {H Ω : Type*} [NormedAddCommGroup H] [InnerProduc
     ((Lp.tendsto_Lp_iff_tendsto_eLpNorm' _ _).mp ((continuous_fst.tendsto z).comp huz))
     ((Lp.tendsto_Lp_iff_tendsto_eLpNorm' _ _).mp ((continuous_snd.tendsto z).comp huz))
 
-/-- Simple-function approximation and closedness keep a Bochner integral in the Sobolev graph; pinned ZH-E6 §7.5, graph-norm integration in (15). -/
+/-- Simple-function approximation and closedness keep a Bochner integral in the Sobolev graph;
+pinned ZH-E6 §7.5, graph-norm integration in (15). -/
 theorem integral_mem_sobolevGraph {H Ω T : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [CompleteSpace H] [MeasurableSpace Ω] [MeasurableSpace T]
     (P : Measure Ω) (W : H → Ω → ℝ) (hW : IsIsonormalProcess P W)
@@ -304,7 +312,8 @@ theorem integral_mem_sobolevGraph {H Ω T : Type*} [NormedAddCommGroup H] [Inner
     simpa only [measure_smul_average] using (sobolevGraph P W hW).smul_mem (ν.real Set.univ) hav
 
 
-/-- A common `L²` majorant makes the family of section classes Bochner integrable; pinned ZH-E6 §7.5, graph-norm integration in (15). -/
+/-- A common `L²` majorant makes the family of section classes Bochner integrable; pinned ZH-E6
+§7.5, graph-norm integration in (15). -/
 theorem integrable_L2_sections_of_bound {T Ω E : Type*} [MeasurableSpace T]
     [MeasurableSpace Ω] [NormedAddCommGroup E] (P : Measure Ω) [IsFiniteMeasure P]
     (ν : Measure T) [IsFiniteMeasure ν] (f : T → Ω → E)
@@ -319,7 +328,8 @@ theorem integrable_L2_sections_of_bound {T Ω E : Type*} [MeasurableSpace T]
   rw [hs, hGs]
   exact hbs.trans (le_abs_self _)
 
-/-- Graph-norm integration on a finite parameter measure, using the common `L²` majorant; pinned ZH-E6 §7.5, proof of (15). -/
+/-- Graph-norm integration on a finite parameter measure, using the common `L²` majorant; pinned
+ZH-E6 §7.5, proof of (15). -/
 theorem integral_provider {H Ω T : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [CompleteSpace H] [MeasurableSpace Ω] [MeasurableSpace T]
     (P : Measure Ω) (W : H → Ω → ℝ) (hW : IsIsonormalProcess P W)

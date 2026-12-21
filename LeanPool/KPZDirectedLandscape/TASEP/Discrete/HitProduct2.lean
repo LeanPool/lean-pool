@@ -24,10 +24,11 @@ import LeanPool.KPZDirectedLandscape.TASEP.PolyHit.Identity2
 public section
 
 open Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private theorem discrete_evolved_boundary_eq_hit {N : ℕ} (t : ℝ) (y : Config N)
     (n : Fin N) (x z : ℤ) :
     (∑ j : Finset.Iic n, qPower (j.val.val + 1) x (y.val j.val) *
@@ -41,6 +42,7 @@ private theorem discrete_evolved_boundary_eq_hit {N : ℕ} (t : ℝ) (y : Config
   intro w
   rw [boundary_kernel_eq_hit y n x w]
 
+open Classical in
 /-- The product in MQR (2.32) is supported on the interval used by the kernel. -/
 theorem discrete_hasSum_hitProduct {N : ℕ} (t : ℝ) (y : Config N)
     (i n : Fin N) (x z : ℤ) :
@@ -59,6 +61,7 @@ theorem discrete_hasSum_hitProduct {N : ℕ} (t : ℝ) (y : Config N)
       omega)
     exact mul_eq_zero_of_left hs _
 
+open Classical in
 theorem biorthogonal_kernel_eq_hitting {N : ℕ} (t : ℝ≥0) (y : Config N) :
     biorthogonalKernel t y = hittingKernel t y := by
   funext a b

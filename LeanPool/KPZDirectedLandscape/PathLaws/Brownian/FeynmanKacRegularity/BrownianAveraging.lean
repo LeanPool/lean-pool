@@ -87,7 +87,8 @@ namespace PathLaws
 open MeasureTheory ProbabilityTheory Set
 open scoped NNReal ENNReal
 
-/-- A fixed linear spatial substitution preserves the closed-horizon Itô class. This permits the extra finite-variation potential coordinate in
+/-- A fixed linear spatial substitution preserves the closed-horizon Itô class. This permits the
+extra finite-variation potential coordinate in
 [BI-4.5] without requiring any additional spatial smoothness. -/
 noncomputable def C12Function.compLinear {ι κ : Type*} [Fintype ι] [Fintype κ] {T : ℝ≥0} (F :
   C12Function ι T) (P : EuclideanSpace ℝ κ →L[ℝ] EuclideanSpace ℝ ι) : C12Function κ T := by
@@ -118,7 +119,8 @@ noncomputable def C12Function.compLinear {ι κ : Type*} [Fintype ι] [Fintype �
     exact continuous_const.clm_comp ((F.spatialC2.2.comp hp).clm_comp continuous_const)
   · simp_rw [hfirst]
     exact M.continuous.comp (F.continuous_gradient.comp hp)
-/-- The differential after a linear spatial substitution is the ordinary chain rule, used for the density test in [BI-4.5]. -/
+/-- The differential after a linear spatial substitution is the ordinary chain rule, used for the
+density test in [BI-4.5]. -/
 theorem C12Function.compLinear_gradient {ι κ : Type*} [Fintype ι] [Fintype κ] {T : ℝ≥0} (F :
   C12Function ι T) (P : EuclideanSpace ℝ κ →L[ℝ] EuclideanSpace ℝ ι)
     (u : Iic T) (z v : EuclideanSpace ℝ κ) : (F.compLinear P).gradient u z v = F.gradient u (P z) (P
@@ -126,24 +128,29 @@ theorem C12Function.compLinear_gradient {ι κ : Type*} [Fintype ι] [Fintype κ
   change fderiv ℝ (fun y => F.toFun (u.1 : ℝ) (P y)) z v = _
   exact congrArg (fun A : EuclideanSpace ℝ κ →L[ℝ] ℝ => A v) (((F.spatialC2.1 u).differentiable (by
     norm_num) (P z)).hasFDerivAt.comp z P.hasFDerivAt).fderiv
-/-- Forget the extra potential coordinate while retaining all Brownian coordinates, in the lifted Itô calculation of [BI-4.5]. -/
+/-- Forget the extra potential coordinate while retaining all Brownian coordinates, in the lifted
+Itô calculation of [BI-4.5]. -/
 noncomputable def brownianPotentialProjection {ι : Type*} [Fintype ι] : EuclideanSpace ℝ (Option ι)
   →L[ℝ] EuclideanSpace ℝ ι :=
   (PiLp.continuousLinearEquiv 2 ℝ (fun _ : ι => ℝ)).symm.toContinuousLinearMap.comp
     (ContinuousLinearMap.pi fun i => PiLp.proj 2 (fun _ : Option ι => ℝ) (some i))
-/-- Projection evaluates exactly at the original Brownian coordinate; this is the coordinate identification in [BI-4.5]. -/
+/-- Projection evaluates exactly at the original Brownian coordinate; this is the coordinate
+identification in [BI-4.5]. -/
 theorem brownianPotentialProjection_apply {ι : Type*} [Fintype ι] (z : EuclideanSpace ℝ (Option ι))
   (i : ι) : brownianPotentialProjection z i = z (some i) := rfl
-/-- Multiply a smooth time-dependent test by the exponential of an extra finite-variation coordinate. This is the density test of [BI-4.5]. -/
+/-- Multiply a smooth time-dependent test by the exponential of an extra finite-variation
+coordinate. This is the density test of [BI-4.5]. -/
 noncomputable def C12Function.withPotentialCoordinate {ι : Type*} [Fintype ι] {T : ℝ≥0} (F :
   C12Function ι T) : C12Function (Option ι) T := (F.compLinear brownianPotentialProjection).mul
     (C12Function.ofSpatial T (fun z : EuclideanSpace ℝ (Option ι) => Real.exp (z none)) (by
       fun_prop))
-/-- The lifted test is the literal potential exponential times the partition test, as used in [BI-4.5]. -/
+/-- The lifted test is the literal potential exponential times the partition test, as used in
+[BI-4.5]. -/
 theorem C12Function.withPotentialCoordinate_apply {ι : Type*} [Fintype ι] {T : ℝ≥0} (F : C12Function
   ι T) (t : ℝ) (z : EuclideanSpace ℝ (Option ι)) : F.withPotentialCoordinate.toFun t z =
       F.toFun t (brownianPotentialProjection z) * Real.exp (z none) := rfl
-/-- The completed Brownian integral depends only on its driving coordinate. This identifies the original integrals after adjoining the potential coordinate in [BI-4.5]. -/
+/-- The completed Brownian integral depends only on its driving coordinate. This identifies the
+original integrals after adjoining the potential coordinate in [BI-4.5]. -/
 theorem brownianIntegralL2_coordinate_congr {Ω ι κ : Type*} {mΩ : MeasurableSpace Ω} [Fintype ι]
   [DecidableEq ι] [Fintype κ] [DecidableEq κ] {ℱ : Filtration ℝ≥0 mΩ} {T : ℝ≥0} {P : Measure Ω}
     {a : Matrix ι ι ℝ} {b : Matrix κ κ ℝ} {B : Iic T → Ω → EuclideanSpace ℝ ι} {C : Iic T → Ω
@@ -159,7 +166,8 @@ theorem brownianIntegralL2_coordinate_congr {Ω ι κ : Type*} {mΩ : Measurable
     simp_rw [heq]
   exact (brownianIntegralL2_characterization_provider hB i u _).mp rfl H f hf |>.trans
     (Filter.Eventually.of_forall fun w => congrFun hs w)
-/-- Continuous integral versions transfer along an identical driving coordinate. This keeps the same filtration and input in [BI-4.5]. -/
+/-- Continuous integral versions transfer along an identical driving coordinate. This keeps the same
+filtration and input in [BI-4.5]. -/
 theorem IsContinuousBrownianIntegral.coordinate_congr {Ω ι κ : Type*} {mΩ : MeasurableSpace Ω}
   [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
     {ℱ : Filtration ℝ≥0 mΩ} {T : ℝ≥0} {P : Measure Ω} {a : Matrix ι ι ℝ} {b : Matrix κ κ ℝ} {B : Iic
@@ -172,12 +180,14 @@ theorem IsContinuousBrownianIntegral.coordinate_congr {Ω ι κ : Type*} {mΩ : 
   intro u
   rw [← brownianIntegralL2_coordinate_congr hB hC i j heq u]
   exact hI.2.2 u
-/-- The inclusion of Brownian coordinates with an additional zero coordinate, used to represent accumulated potential in [BI-4.5]. -/
+/-- The inclusion of Brownian coordinates with an additional zero coordinate, used to represent
+accumulated potential in [BI-4.5]. -/
 def brownianPotentialEmbeddingMatrix {ι : Type*} [DecidableEq ι] : Matrix (Option ι) ι ℝ := fun j i
   => match j with
     | none => 0
     | some k => if k = i then 1 else 0
-/-- Adjoining a zero coordinate preserves the Brownian law, with the singular covariance supplied by the linear image theorem; [BI-4.5]. -/
+/-- Adjoining a zero coordinate preserves the Brownian law, with the singular covariance supplied by
+the linear image theorem; [BI-4.5]. -/
 theorem IsBrownianVectorOn.withPotentialCoordinate {Ω ι : Type*} {mΩ : MeasurableSpace Ω} [Fintype
   ι] [DecidableEq ι] {ℱ : Filtration ℝ≥0 mΩ} {T : ℝ≥0} {P : Measure Ω}
     {a : Matrix ι ι ℝ} {B : Iic T → Ω → EuclideanSpace ℝ ι} (hB : IsBrownianVectorOn ℱ a T B P) :
@@ -191,7 +201,8 @@ theorem IsBrownianVectorOn.withPotentialCoordinate {Ω ι : Type*} {mΩ : Measur
     | none => simp [brownianPotentialEmbeddingMatrix, Matrix.mulVec, dotProduct]
     | some i => simp [brownianPotentialEmbeddingMatrix, Matrix.mulVec, dotProduct]
   simpa only [he] using hB.linear_image_provider brownianPotentialEmbeddingMatrix
-/-- The extra potential coordinate has zero covariance with every coordinate; the original covariance block is unchanged, as required by [BI-4.5]. -/
+/-- The extra potential coordinate has zero covariance with every coordinate; the original
+covariance block is unchanged, as required by [BI-4.5]. -/
 theorem brownianPotentialEmbeddingMatrix_covariance {ι : Type*} [Fintype ι] [DecidableEq ι] (a :
   Matrix ι ι ℝ) (j k : Option ι) :
     (brownianPotentialEmbeddingMatrix * a * brownianPotentialEmbeddingMatrix.transpose : Matrix
@@ -200,7 +211,8 @@ theorem brownianPotentialEmbeddingMatrix_covariance {ι : Type*} [Fintype ι] [D
       | _, _ => 0 := by
   cases j <;> cases k <;>
     simp [Matrix.mul_apply, Matrix.transpose_apply, brownianPotentialEmbeddingMatrix]
-/-- The lifted density test has the expected two product-rule terms; the extra coordinate contributes the potential exponential in [BI-4.5]. -/
+/-- The lifted density test has the expected two product-rule terms; the extra coordinate
+contributes the potential exponential in [BI-4.5]. -/
 theorem C12Function.withPotentialCoordinate_gradient {ι : Type*} [Fintype ι] {T : ℝ≥0} (F :
   C12Function ι T) (u : Iic T) (z v : EuclideanSpace ℝ (Option ι)) :
     F.withPotentialCoordinate.gradient u z v = F.toFun (u.1 : ℝ) (brownianPotentialProjection z) *
@@ -222,19 +234,22 @@ theorem C12Function.withPotentialCoordinate_gradient {ι : Type*} [Fintype ι] {
   rw [he]
   change F.toFun (u.1 : ℝ) (brownianPotentialProjection z) * (Real.exp (z none) * v none) + _ = _
   ring
-/-- Brownian coordinate directions survive projection unchanged in the lifted density calculation of [BI-4.5]. -/
+/-- Brownian coordinate directions survive projection unchanged in the lifted density calculation of
+[BI-4.5]. -/
 theorem brownianPotentialProjection_single_some {ι : Type*} [Fintype ι] [DecidableEq ι] (i : ι) :
   brownianPotentialProjection (EuclideanSpace.single (some i) (1 : ℝ)) =
       EuclideanSpace.single i 1 := by
   ext j
   simp only [brownianPotentialProjection_apply, PiLp.single_apply, Option.some.injEq]
-/-- The extra coordinate has no Brownian spatial component, as used in the finite-variation part of [BI-4.5]. -/
+/-- The extra coordinate has no Brownian spatial component, as used in the finite-variation part of
+[BI-4.5]. -/
 theorem brownianPotentialProjection_single_none {ι : Type*} [Fintype ι] [DecidableEq ι] :
   brownianPotentialProjection (EuclideanSpace.single (none : Option ι) (1 : ℝ)) = 0 := by
   ext j
   simp only [brownianPotentialProjection_apply, PiLp.single_apply, reduceCtorEq, ite_false,
     PiLp.zero_apply]
-/-- The second differential after linear spatial substitution is the bilinear chain rule used in the lifted density generator of [BI-4.5]. -/
+/-- The second differential after linear spatial substitution is the bilinear chain rule used in the
+lifted density generator of [BI-4.5]. -/
 theorem C12Function.compLinear_hessian {ι κ : Type*} [Fintype ι] [Fintype κ] {T : ℝ≥0} (F :
   C12Function ι T) (P : EuclideanSpace ℝ κ →L[ℝ] EuclideanSpace ℝ ι)
     (u : Iic T) (z v w : EuclideanSpace ℝ κ) :
@@ -262,7 +277,8 @@ private theorem exp_coordinate_hessian {ι : Type*} [Fintype ι] (z : EuclideanS
     funext fun y => l.hasFDerivAt.exp.fderiv
   rw [he]
   exact (l.hasFDerivAt.exp.smul_const l).fderiv
-/-- Along the Brownian spatial directions, the extra potential exponential factors out of the Hessian. This is the second-order calculation in the density Itô formula of [BI-4.5]. -/
+/-- Along the Brownian spatial directions, the extra potential exponential factors out of the
+Hessian. This is the second-order calculation in the density Itô formula of [BI-4.5]. -/
 theorem C12Function.withPotentialCoordinate_hessian_some {ι : Type*} [Fintype ι] [DecidableEq ι] {T
   : ℝ≥0} (F : C12Function ι T) (u : Iic T) (z : EuclideanSpace ℝ (Option ι)) (i j : ι) :
     fderiv ℝ (fderiv ℝ (F.withPotentialCoordinate.toFun (u.1 : ℝ))) z (EuclideanSpace.single (some
@@ -284,7 +300,8 @@ theorem C12Function.withPotentialCoordinate_hessian_some {ι : Type*} [Fintype �
   change E z * fderiv ℝ (fderiv ℝ (G.toFun (u.1 : ℝ))) z _ _ = _
   rw [C12Function.compLinear_hessian, brownianPotentialProjection_single_some,
     brownianPotentialProjection_single_some]
-/-- The singular lifted covariance ignores the potential coordinate, so the generator is multiplied by its exponential. This is the density PDE cancellation calculation of [BI-4.5]. -/
+/-- The singular lifted covariance ignores the potential coordinate, so the generator is multiplied
+by its exponential. This is the density PDE cancellation calculation of [BI-4.5]. -/
 theorem C12Function.withPotentialCoordinate_generator {ι : Type*} [Fintype ι] [DecidableEq ι] {T :
   ℝ≥0} (F : C12Function ι T) (a : Matrix ι ι ℝ)
     (u : Iic T) (z : EuclideanSpace ℝ (Option ι)) :
@@ -303,14 +320,16 @@ theorem C12Function.withPotentialCoordinate_generator {ι : Type*} [Fintype ι] 
   simp only [C12Function.generator, spatialHessian]
   simp_rw [mul_left_comm (a _ _) (Real.exp (z none)), ← Finset.mul_sum]
   ring
-/-- In each original Brownian direction the lifted density differential is the partition differential times the potential exponential; [BI-4.5]. -/
+/-- In each original Brownian direction the lifted density differential is the partition
+differential times the potential exponential; [BI-4.5]. -/
 theorem C12Function.withPotentialCoordinate_gradient_some {ι : Type*} [Fintype ι] [DecidableEq ι] {T
   : ℝ≥0} (F : C12Function ι T) (u : Iic T) (z : EuclideanSpace ℝ (Option ι)) (i : ι) :
     F.withPotentialCoordinate.gradient u z (EuclideanSpace.single (some i) 1) = Real.exp (z none) *
       F.gradient u (brownianPotentialProjection z) (EuclideanSpace.single i 1) := by
   rw [C12Function.withPotentialCoordinate_gradient, brownianPotentialProjection_single_some]
   simp only [PiLp.single_apply, reduceCtorEq, ite_false, mul_zero, zero_add]
-/-- The derivative in the extra finite-variation direction is the lifted test itself. This is the running-potential term of [BI-4.5]. -/
+/-- The derivative in the extra finite-variation direction is the lifted test itself. This is the
+running-potential term of [BI-4.5]. -/
 theorem C12Function.withPotentialCoordinate_gradient_none {ι : Type*} [Fintype ι] [DecidableEq ι] {T
   : ℝ≥0} (F : C12Function ι T) (u : Iic T) (z : EuclideanSpace ℝ (Option ι)) :
     F.withPotentialCoordinate.gradient u z (EuclideanSpace.single none 1) =
@@ -326,7 +345,8 @@ private theorem hessian_translate {ι : Type*} [Fintype ι] (f : EuclideanSpace 
     funext fun y => fderiv_comp_add_left (𝕜 := ℝ) (f := f) (x := y) x
   rw [he]
   exact fderiv_comp_add_left x
-/-- Translate the initial spatial point of a closed-horizon Itô test. This records the arbitrary start in the density formula of [BI-4.5]. -/
+/-- Translate the initial spatial point of a closed-horizon Itô test. This records the arbitrary
+start in the density formula of [BI-4.5]. -/
 def C12Function.translate {ι : Type*} [Fintype ι] {T : ℝ≥0} (F : C12Function ι T) (x :
   EuclideanSpace ℝ ι) : C12Function ι T where
   toFun := fun t z => F.toFun t (x + z)
@@ -342,18 +362,21 @@ def C12Function.translate {ι : Type*} [Fintype ι] {T : ℝ≥0} (F : C12Functi
   continuous_timeDeriv := F.continuous_timeDeriv.comp (continuous_fst.prodMk (continuous_const.add
     continuous_snd))
   hasDerivWithinAt := fun u z => F.hasDerivWithinAt u (x + z)
-/-- Translation shifts the point of evaluation of the differential, without changing its directions; [BI-4.5]. -/
+/-- Translation shifts the point of evaluation of the differential, without changing its directions;
+[BI-4.5]. -/
 theorem C12Function.translate_gradient {ι : Type*} [Fintype ι] {T : ℝ≥0} (F : C12Function ι T) (x :
   EuclideanSpace ℝ ι) (u : Iic T) (z : EuclideanSpace ℝ ι) :
     (F.translate x).gradient u z = F.gradient u (x + z) := by
   exact fderiv_comp_add_left x
-/-- Translation shifts the point of evaluation of the covariance generator, as used for arbitrary starts in [BI-4.5]. -/
+/-- Translation shifts the point of evaluation of the covariance generator, as used for arbitrary
+starts in [BI-4.5]. -/
 theorem C12Function.translate_generator {ι : Type*} [Fintype ι] [DecidableEq ι] {T : ℝ≥0} (F :
   C12Function ι T)
     (x : EuclideanSpace ℝ ι) (a : Matrix ι ι ℝ) (u : Iic T) (z : EuclideanSpace ℝ ι) : (F.translate
       x).generator a u z = F.generator a u (x + z) := by
   simp only [C12Function.generator, spatialHessian, C12Function.translate, hessian_translate]
-/-- A continuous adapted time integral is a continuous finite-variation process in the original filtration. This supplies the accumulated potential
+/-- A continuous adapted time integral is a continuous finite-variation process in the original
+filtration. This supplies the accumulated potential
 coordinate for the density Itô calculation in [BI-4.5]. -/
 theorem integratedPotential_finiteVariation {Ω ι : Type*} {mΩ : MeasurableSpace Ω} [Fintype ι] {ℱ :
   Filtration ℝ≥0 mΩ} {T : ℝ≥0} {P : Measure Ω} (U : Ω → C(Iic T, EuclideanSpace ℝ ι))
@@ -366,7 +389,8 @@ theorem integratedPotential_finiteVariation {Ω ι : Type*} {mΩ : MeasurableSpa
     w).continuous.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _))
   · exact Filter.Eventually.of_forall fun w => boundedVariation_time_cumulative_of_integrable (U w)
     ((U w).continuous.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _))
-/-- A continuous Brownian integral driven by a zero-variance coordinate vanishes at every time on one event. This removes the dummy stochastic
+/-- A continuous Brownian integral driven by a zero-variance coordinate vanishes at every time on
+one event. This removes the dummy stochastic
 coordinate in the density construction of [BI-4.5]. -/
 theorem IsContinuousBrownianIntegral.eq_zero_of_covariance_zero {Ω ι : Type*} {mΩ : MeasurableSpace
   Ω} [Fintype ι] [DecidableEq ι] {ℱ : Filtration ℝ≥0 mΩ} {T : ℝ≥0} {P : Measure Ω}
@@ -384,7 +408,8 @@ theorem IsContinuousBrownianIntegral.eq_zero_of_covariance_zero {Ω ι : Type*} 
     rw [hz u]
     exact (Lp.coeFn_zero (E := ℝ) (p := 2) (μ := P)).symm
   exact hI.indistinguishable_provider hzero
-/-- Local integrals also depend only on the driving coordinate: their stopped continuous integral witnesses transfer unchanged. This identifies
+/-- Local integrals also depend only on the driving coordinate: their stopped continuous integral
+witnesses transfer unchanged. This identifies
 the original local density integrals in [BI-4.5]. -/
 theorem IsLocalBrownianIntegral.coordinate_congr {Ω ι κ : Type*} {mΩ : MeasurableSpace Ω} [Fintype
   ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
@@ -398,7 +423,8 @@ theorem IsLocalBrownianIntegral.coordinate_congr {Ω ι κ : Type*} {mΩ : Measu
   intro n
   obtain ⟨f, J, hf, hJ, he⟩ := hrep n
   exact ⟨f, J, hf, hJ.coordinate_congr hC j heq, he⟩
-/-- A local integral in the zero-variance coordinate vanishes on one common event, by its stopped continuous integral witnesses. This removes
+/-- A local integral in the zero-variance coordinate vanishes on one common event, by its stopped
+continuous integral witnesses. This removes
 the extra stochastic term in the lifted density formula of [BI-4.5]. -/
 theorem IsLocalBrownianIntegral.eq_zero_of_covariance_zero {Ω ι : Type*} {mΩ : MeasurableSpace Ω}
   [Fintype ι] [DecidableEq ι] {ℱ : Filtration ℝ≥0 mΩ} {T : ℝ≥0} {P : Measure Ω}
@@ -415,7 +441,8 @@ theorem IsLocalBrownianIntegral.eq_zero_of_covariance_zero {Ω ι : Type*} {mΩ 
     rw [hn]
     exact min_eq_left u.2
   rw [← hmin, ← he n u, hz n u]
-/-- Every continuous local Brownian integral starts at zero, by any one of its stopped integral witnesses. This fixes the initial constant in the density representation of [BI-4.5]. -/
+/-- Every continuous local Brownian integral starts at zero, by any one of its stopped integral
+witnesses. This fixes the initial constant in the density representation of [BI-4.5]. -/
 theorem IsLocalBrownianIntegral.initial_zero {Ω ι : Type*} {mΩ : MeasurableSpace Ω} [Fintype ι]
   [DecidableEq ι] {ℱ : Filtration ℝ≥0 mΩ} {T : ℝ≥0} {P : Measure Ω}
     {a : Matrix ι ι ℝ} {B : Iic T → Ω → EuclideanSpace ℝ ι} {hB : IsBrownianVectorOn ℱ a T B P} {i :

@@ -28,18 +28,21 @@ variable {a : Matrix ι ι ℝ} {B : Set.Iic T → Ω → EuclideanSpace ℝ ι}
 
 section Stopping
 
-open Classical
 
+
+open Classical in
 private noncomputable def elementaryInput [IsProbabilityMeasure P]
     (H : PredictableElementary ℱ T P) : elementaryIntegralDomain ℱ T P :=
   elementaryDomainInclusion ⟨(H.memLp_process_provider).toLp _, H,
     H.memLp_process_provider.coeFn_toLp⟩
 
+open Classical in
 private theorem elementaryInput_ae [IsProbabilityMeasure P]
     (H : PredictableElementary ℱ T P) :
     ∀ᵐ z ∂timeProbabilityMeasure T P, (elementaryInput H).1 z = H.process z.1 z.2 :=
   H.memLp_process_provider.coeFn_toLp
 
+open Classical in
 private noncomputable def afterEvent (H : PredictableElementary ℱ T P)
     (r : Set.Iic T) (A : Set Ω) (hA : MeasurableSet[ℱ r.1] A) :
     PredictableElementary ℱ T P where
@@ -53,6 +56,7 @@ private noncomputable def afterEvent (H : PredictableElementary ℱ T P)
       ((ℱ.mono (le_max_right (H.left k) r)) A hA)
   memLp_coeff k := (H.memLp_coeff k).indicator ((ℱ.le r.1) A hA)
 
+open Classical in
 private theorem afterEvent_process (H : PredictableElementary ℱ T P)
     (r : Set.Iic T) (A : Set Ω) (hA : MeasurableSet[ℱ r.1] A) (t : ℝ≥0) (ω : Ω) :
     (afterEvent H r A hA).process t ω =
@@ -89,6 +93,7 @@ private theorem afterEvent_process (H : PredictableElementary ℱ T P)
     simp only [Set.indicator_of_notMem hω, ite_self]
 
 omit [Fintype ι] [DecidableEq ι] in
+open Classical in
 private theorem afterEvent_sum (H : PredictableElementary ℱ T P)
     (r : Set.Iic T) (A : Set Ω) (hA : MeasurableSet[ℱ r.1] A)
     (B : Set.Iic T → Ω → EuclideanSpace ℝ ι) (i : ι) (ω : Ω) :
@@ -111,6 +116,7 @@ private theorem afterEvent_sum (H : PredictableElementary ℱ T P)
     linarith only [hp (H.left k), hp (H.right k)]
   · simp only [Set.indicator_of_notMem hω, zero_mul, Finset.sum_const_zero, ite_eq_right hω]
 
+open Classical in
 private theorem elementary_finite_stop [IsProbabilityMeasure P]
     (H : PredictableElementary ℱ T P) (hB : IsBrownianVectorOn ℱ a T B P)
     (i : ι) (grid : Finset (Set.Iic T)) (σ : Ω → Set.Iic T)
@@ -180,6 +186,7 @@ private theorem elementary_finite_stop [IsProbabilityMeasure P]
     rw [hs]
     ring
 
+open Classical in
 /-- The finite-grid stopped identity holds for every L² input, by elementary
 approximation and the isometry, before rounding any stop; [BI-3.4a]. -/
 theorem IsContinuousBrownianIntegral.finite_stopped_input
@@ -252,6 +259,7 @@ theorem IsContinuousBrownianIntegral.finite_stopped_input
       Filter.EventuallyEq.rfl
   exact tendstoInMeasure_ae_unique hinput hpath
 
+open Classical in
 /-- Nested finite grids round a bounded stop upward to decreasing stopping times; [BI-3.4a]. -/
 theorem exists_antitone_stopping_grid_approximation
     (τ : Ω → Set.Iic T)
@@ -330,6 +338,7 @@ theorem exists_antitone_stopping_grid_approximation
     exact (hle n ω (D k) (Finset.mem_insert_of_mem
       (Finset.mem_image.2 ⟨k, Finset.mem_range.2 (by omega), rfl⟩)) hτw.le).trans_lt hwv
 
+open Classical in
 /-- Upward rounding and dominated convergence prove stopping for a general L² input; [BI-3.4a]. -/
 theorem IsContinuousBrownianIntegral.stopped_input
     {hB : IsBrownianVectorOn ℱ a T B P} {i : ι}
@@ -408,6 +417,7 @@ theorem IsContinuousBrownianIntegral.stopped_input
     (tendsto_brownianIntegralL2_provider hB i ⟨T, le_rfl⟩ d q hdq)
   exact tendstoInMeasure_ae_unique (hq.congr hsum Filter.EventuallyEq.rfl) hp
 
+open Classical in
 /-- Stopping an elementary integral is the specialization of the L² stopped identity; [BI-3.4a]. -/
 theorem PredictableElementary.stopped_input
     (H : PredictableElementary ℱ T P) (hB : IsBrownianVectorOn ℱ a T B P) (i : ι)

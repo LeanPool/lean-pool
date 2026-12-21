@@ -113,7 +113,8 @@ theorem integrable_rpow_le_of_tail_le_two
   exact (ENNReal.ofReal_le_ofReal_iff (mul_nonneg (by norm_num)
     (integral_nonneg hgn))).1 hlin
 
-/-- `lem:BBest (maximum-moment input)`. The integrable absolute maximum moment is at most twice the integrable terminal moment. -/
+/-- `lem:BBest (maximum-moment input)`. The integrable absolute maximum moment is at most twice the
+integrable terminal moment. -/
 theorem brownian_sup_moment_le_two_mul_terminal_moment_provider :
     ∀ (W : ProbabilityMeasure C(ℝ≥0, ℝ)),
       IsBrownianReal (fun u w => w u) (W : Measure C(ℝ≥0, ℝ)) →

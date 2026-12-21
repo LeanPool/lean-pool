@@ -20,16 +20,18 @@ one row replaced by its derivative. -/
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private theorem tasep_det_expand_rows {ι : Type*} [Fintype ι] [DecidableEq ι]
     (A : Matrix ι ι ℝ) :
     A.det = ∑ σ : Equiv.Perm ι, (↑↑(Equiv.Perm.sign σ) : ℝ) * ∏ i, A i (σ i) := by
   rw [← Matrix.det_transpose A, Matrix.det_apply']
   simp only [Matrix.transpose_apply]
 
+open Classical in
 private theorem tasep_prod_updateRow {ι : Type*} [Fintype ι] [DecidableEq ι]
     (A B : Matrix ι ι ℝ) (σ : Equiv.Perm ι) (i : ι) :
     (∏ j, A.updateRow i (B i) j (σ j)) =
@@ -40,6 +42,7 @@ private theorem tasep_prod_updateRow {ι : Type*} [Fintype ι] [DecidableEq ι]
   intro j hj
   rw [Matrix.updateRow_ne (Finset.ne_of_mem_erase hj)]
 
+open Classical in
 theorem hasDerivAt_tasep_det_rows {ι : Type*} [Fintype ι] [DecidableEq ι]
     (A : ℝ → Matrix ι ι ℝ) (B : Matrix ι ι ℝ) (t : ℝ)
     (h : ∀ i j, HasDerivAt (fun s => A s i j) (B i j) t) :

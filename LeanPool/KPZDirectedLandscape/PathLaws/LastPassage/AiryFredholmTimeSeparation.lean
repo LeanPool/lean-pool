@@ -156,7 +156,8 @@ theorem physicalAirySpectralKernel_shared_bound {c δ : ℝ} (hc : 0 < c)
   rw [show -c*(x+y) = -c*x + -c*y by ring, Real.exp_add]
   ring
 
-/-- The spectral entry is measurable by integrating its two measurable branches, as in `physicalAirySpectralKernel_integrability`. -/
+/-- The spectral entry is measurable by integrating its two measurable branches, as in
+`physicalAirySpectralKernel_integrability`. -/
 theorem measurable_physicalAiry_entry {X : Type*} [MeasurableSpace X]
     {d u v : X → ℝ} (hd : Measurable d) (hu : Measurable u) (hv : Measurable v) :
     Measurable (fun p => physicalAirySpectralKernel (d p) (u p) (v p)) := by

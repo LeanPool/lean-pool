@@ -24,7 +24,8 @@ open scoped Topology
 
 namespace PathLaws.DL
 
-/-- Hosted Kimi Low proof provenance: `OPEN-MATH-OS-PRODUCTION/melon-quadratic-rank-separation/Draft.lean.txt`.
+/-- Hosted Kimi Low proof provenance:
+`OPEN-MATH-OS-PRODUCTION/melon-quadratic-rank-separation/Draft.lean.txt`.
 The ordered quadratic limits put the earlier, central, and later ranks in the
 three comparisons `r₁ t < r t`, `r₁ t < 2*x*t^2`, and `2*x*t^2 < r₂ t`
 simultaneously on one common `atBot` tail, as in the comparison step of DOV E:close. -/

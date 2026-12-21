@@ -104,9 +104,9 @@ theorem convolution_exists_provider :
     (rescale_properties_provider φ ε).2.2.2.2.1.locallyIntegrable
   have hj (y : ℝ) : Integrable (orientedInterval y) := by
     have hp : MemLp ((Ioc 0 y).indicator (fun _ => (1 : ℝ))) 1 volume :=
-      memLp_indicator_const 1 measurableSet_Ioc 1 (Or.inr measure_Ioc_lt_top.ne)
+      memLp_indicator_const 1 measurableSet_Ioc.nullMeasurableSet 1 (Or.inr measure_Ioc_lt_top.ne)
     have hn : MemLp ((Ioc y 0).indicator (fun _ => (1 : ℝ))) 1 volume :=
-      memLp_indicator_const 1 measurableSet_Ioc 1 (Or.inr measure_Ioc_lt_top.ne)
+      memLp_indicator_const 1 measurableSet_Ioc.nullMeasurableSet 1 (Or.inr measure_Ioc_lt_top.ne)
     exact memLp_one_iff_integrable.mp (hp.sub hn)
   exact ⟨hb, hr, fun y => (rescale_compactSupport φ ε).convolutionExists_left
     (ContinuousLinearMap.lsmul ℝ ℝ) (rescale_continuous φ ε) (hj y).locallyIntegrable⟩
@@ -389,7 +389,7 @@ theorem intervalFunction_properties_provider (y : ℝ) :
   have hf := (rescale_properties_provider φ ε).1
   have hj : LocallyIntegrable (orientedInterval y) := by
     have h (a b : ℝ) : MemLp ((Ioc a b).indicator (fun _ => (1 : ℝ))) 1 volume :=
-      memLp_indicator_const 1 measurableSet_Ioc 1 (Or.inr measure_Ioc_lt_top.ne)
+      memLp_indicator_const 1 measurableSet_Ioc.nullMeasurableSet 1 (Or.inr measure_Ioc_lt_top.ne)
     exact (memLp_one_iff_integrable.mp ((h 0 y).sub (h y 0))).locallyIntegrable
   have hformula (x : ℝ) : φ.intervalFunction ε y x = ∫ a in 0..y, φ.rescale ε (x - a) :=
     (convolution_oriented_interval hf.continuous y x).2

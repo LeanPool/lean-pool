@@ -62,7 +62,8 @@ noncomputable def leftSupport (hab : a ≤ b) (f : C(Icc a b, ℝ)) (K : ℝ) : 
 noncomputable def rightSupport (hab : a ≤ b) (f : C(Icc a b, ℝ)) (K : ℝ) : Icc a b :=
   Classical.choose (Classical.choose_spec (exists_extreme_max hab f K))
 
-/-- The two choices satisfy the maximizing and tie-breaking properties (Corwin–Hammond Definition 5.4). -/
+/-- The two choices satisfy the maximizing and tie-breaking properties (Corwin–Hammond Definition
+5.4). -/
 theorem support_spec (f : C(Icc a b, ℝ)) (K : ℝ) :
     (∀ t, f t - K * (t : ℝ) ≤ f (leftSupport hab f K) - K * (leftSupport hab f K : ℝ)) ∧
     (∀ t, f t + K * (t : ℝ) ≤ f (rightSupport hab f K) + K * (rightSupport hab f K : ℝ)) ∧
@@ -97,7 +98,8 @@ theorem support_unique (f : C(Icc a b, ℝ)) (K : ℝ)
   · exact hmax r hr
   · exact hgreatest _ hright
 
-/-- The support lines dominate the barrier and the contacts are ordered (Corwin–Hammond Definition 5.4). -/
+/-- The support lines dominate the barrier and the contacts are ordered (Corwin–Hammond Definition
+5.4). -/
 theorem support_lines_and_order (f : C(Icc a b, ℝ)) {K : ℝ} (hK : 0 < K) :
     (∀ t, f t ≤ f (leftSupport hab f K) + K * ((t : ℝ) - leftSupport hab f K)) ∧
     (∀ t, f t ≤ f (rightSupport hab f K) - K * ((t : ℝ) - rightSupport hab f K)) ∧

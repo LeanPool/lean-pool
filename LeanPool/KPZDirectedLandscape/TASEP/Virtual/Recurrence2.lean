@@ -19,10 +19,11 @@ import Mathlib.Tactic.Ring
 @[expose] public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private theorem virtual_sum_backward_difference_nat (f g : ℤ → ℝ)
     (hdiff : ∀ z, g (z - 1) - g z = f z) (x : ℤ) (k : ℕ) :
     ∑ z ∈ Finset.Ioc x (x + (k : ℤ)), f z = g x - g (x + (k : ℤ)) := by
@@ -43,6 +44,7 @@ private theorem virtual_sum_backward_difference_nat (f g : ℤ → ℝ)
       dsimp [u]
       omega
 
+open Classical in
 /-- Summing a backward difference gives the difference of the endpoint values. -/
 theorem virtual_sum_backward_difference (f g : ℤ → ℝ)
     (hdiff : ∀ z, g (z - 1) - g z = f z) {x u : ℤ} (hxu : x ≤ u) :
@@ -50,6 +52,7 @@ theorem virtual_sum_backward_difference (f g : ℤ → ℝ)
   have hu : x + ((u - x).toNat : ℤ) = u := by omega
   simpa only [hu] using virtual_sum_backward_difference_nat f g hdiff x (u - x).toNat
 
+open Classical in
 /-- Birth is the constant polynomial, with an anchored inverse backward difference at each
 subsequent level. -/
 noncomputable def virtualPolynomial {N : ℕ} (i n : Fin N) (z : ℤ) : ℝ :=
@@ -57,6 +60,7 @@ noncomputable def virtualPolynomial {N : ℕ} (i n : Fin N) (z : ℤ) : ℝ :=
     (Nat.iterate (anchoredDifferenceInverse 0) (n.val - i.val) (fun _ => 1)) z
   else 0
 
+open Classical in
 theorem virtual_anchored_one :
     anchoredDifferenceInverse 0 (fun _ => 1) = fun z : ℤ => -(z : ℝ) := by
   apply anchoredDifference_ext
@@ -65,6 +69,7 @@ theorem virtual_anchored_one :
     rw [anchoredDifferenceInverse_sub, Int.cast_sub, Int.cast_one]
     ring
 
+open Classical in
 theorem virtual_anchored_neg :
     anchoredDifferenceInverse 0 (fun z : ℤ => -(z : ℝ)) = fun z : ℤ => (z : ℝ) * ((z : ℝ) + 1) / 2
       := by

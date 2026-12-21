@@ -23,10 +23,11 @@ in BFPS Lemmas 3.2 and 3.3. -/
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 theorem bfps_sum_interlacing_eq_sum_relaxed {N : ℕ} (t : ℝ≥0) (y x : Config N)
     (L U : ℤ) :
     (∑ A ∈ rectangleArrays N L U with arrayEdge A = x.val ∧ arrayInterlaces A,
@@ -44,6 +45,7 @@ theorem bfps_sum_interlacing_eq_sum_relaxed {N : ℕ} (t : ℝ≥0) (y x : Confi
   rw [Matrix.det_permute, Equiv.Perm.sign_swap hij]
   simp
 
+open Classical in
 private theorem bfps_relaxed_le_coords {N : ℕ} (x : Config N) (L : ℤ)
     (hL : ∀ i, L ≤ x.val i) (A : ParticleArray N)
     (hA : arrayEdge A = x.val ∧ arrayRelaxed A) :
@@ -56,6 +58,7 @@ private theorem bfps_relaxed_le_coords {N : ℕ} (x : Config N) (L : ℤ)
   intro n i
   exact (hL (rowTailDiagonal n i).rev).trans (le_add_of_nonneg_right (Int.natCast_nonneg _))
 
+open Classical in
 /-- The relaxed, fixed-edge rectangle sums converge to the Schütz determinant. -/
 theorem tendsto_bfps_relaxed_rectangle_sum {N : ℕ} (t : ℝ≥0) (y x : Config N)
     (L : ℤ) (hL : ∀ i, L ≤ x.val i) :

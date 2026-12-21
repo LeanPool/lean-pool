@@ -21,18 +21,21 @@ import Mathlib.Tactic.Ring
 public section
 
 open Set Filter
-open scoped BigOperators Classical Topology
+open scoped BigOperators Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private noncomputable def signedChoose (d : ℤ) (j : ℕ) : ℝ :=
   (-1 : ℝ) ^ j * polyChoose d j
 
+open Classical in
 private theorem signedChoose_succ (d : ℤ) (j : ℕ) :
     signedChoose d (j + 1) = signedChoose (d + 1) (j + 1) + signedChoose d j := by
   simp only [signedChoose, polyChoose_pascal, pow_succ]
   ring
 
+open Classical in
 private theorem signedChoose_neg (k j : ℕ) :
     signedChoose (-(k : ℤ) - 1) j = ((j + k).choose k : ℝ) := by
   induction j generalizing k with
@@ -54,11 +57,13 @@ private theorem signedChoose_neg (k j : ℕ) :
       rw [show j + 1 + (k + 1) = (j + (k + 1)) + 1 by omega,
         Nat.choose_succ_succ', Nat.cast_add, show j + (k + 1) = j + 1 + k by omega]
 
+open Classical in
 private theorem discrete_signed_choose_complex_neg (k j : ℕ) :
     (-1 : ℂ) ^ j * (polyChoose (-(k : ℤ) - 1) j : ℂ) = ((j + k).choose k : ℂ) := by
   simpa only [signedChoose, Complex.ofReal_mul, Complex.ofReal_pow, Complex.ofReal_neg,
     Complex.ofReal_one, Complex.ofReal_natCast] using congrArg Complex.ofReal (signedChoose_neg k j)
 
+open Classical in
 private theorem discrete_small_circle_binomial_nat (z : ℂ) (k : ℕ) :
     HasSum (fun j : ℕ => (-1 : ℂ) ^ j * (polyChoose (k : ℤ) j : ℂ) * z ^ j)
       ((1 - z) ^ k) := by
@@ -76,6 +81,7 @@ private theorem discrete_small_circle_binomial_nat (z : ℂ) (k : ℕ) :
   simp only [f, mul_pow, one_pow, mul_one]
   ring
 
+open Classical in
 theorem hasSum_discrete_small_circle_binomial {z : ℂ} (hz : ‖z‖ < 1) (d : ℤ) :
     HasSum (fun j : ℕ => (-1 : ℂ) ^ j * (polyChoose d j : ℂ) * z ^ (j : ℤ))
       ((1 - z) ^ d) := by
@@ -92,6 +98,7 @@ theorem hasSum_discrete_small_circle_binomial {z : ℂ} (hz : ‖z‖ < 1) (d : 
     | zero => simpa using hasSum_geometric_of_norm_lt_one hz
     | succ k => simpa only [one_div] using hasSum_choose_mul_geometric_of_norm_lt_one (k + 1) hz
 
+open Classical in
 theorem summable_discrete_small_circle_binomial {r : ℝ} (hr : 0 < r) (hr₁ : r < 1) (d : ℤ) :
     Summable (fun j : ℕ => ‖(-1 : ℂ) ^ j * (polyChoose d j : ℂ)‖ * r ^ (j : ℤ)) := by
   cases d with

@@ -18,25 +18,29 @@ import LeanPool.KPZDirectedLandscape.KPZFixedPoint.Scatter.TerminalWeights
 public section
 
 open Filter MeasureTheory ProbabilityTheory Set
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.KPZFixedPoint
 
+open Classical in
 local instance (J : Finset ℝ) : IsProbabilityMeasure (gridGaussian J) := by
   unfold gridGaussian
   infer_instance
 
+open Classical in
 private def scatterSampleHit (h : FiniteWedge) (left : Bool) (i : h.sites)
     (z : ℝ) (Y : h.sites → ℝ) : Prop :=
   0 ≤ sideDistance left i ∧ z + Y i ≤ h.height i ∧
     ∀ j : h.sites, 0 ≤ sideDistance left j → sideDistance left j < sideDistance left i →
       h.height j < z + Y j
 
+open Classical in
 private noncomputable def scatterSampleFactor (h : FiniteWedge) (left : Bool) (i : h.sites)
     (r : TASEP.Positive) (x z v a : ℝ) (Y : h.sites → ℝ) : ℂ :=
   if scatterSampleHit h left i z Y then
     scatterAiryFactor r (x - sideDistance left i) (z + Y i) v a else 0
 
+open Classical in
 private theorem measurable_scatterSampleFactor {Ω : Type*} [MeasurableSpace Ω]
     (h : FiniteWedge) (left : Bool) (i : h.sites) (r : TASEP.Positive) (x z v : ℝ)
     {A : Ω → ℝ} {Y : Ω → h.sites → ℝ} (hA : Measurable A) (hY : Measurable Y) :
@@ -76,6 +80,7 @@ private theorem measurable_scatterSampleFactor {Ω : Type*} [MeasurableSpace Ω]
       ((hv.sub measurable_const).mul hw))).mul
     (continuous_scatterTangent.measurable.comp hA)).div_const _
 
+open Classical in
 private theorem norm_scatterSampleFactor_le (h : FiniteWedge) (left : Bool) (i : h.sites)
     (r : TASEP.Positive) (x z v a : ℝ) (Y : h.sites → ℝ) :
     ‖scatterSampleFactor h left i r x z v a Y‖ ≤
@@ -86,6 +91,7 @@ private theorem norm_scatterSampleFactor_le (h : FiniteWedge) (left : Bool) (i :
   · rw [norm_zero]
     exact norm_nonneg _
 
+open Classical in
 private theorem integrable_scatterSample_prod {Ω : Type*} [MeasurableSpace Ω]
     (g : Measure Ω) [IsProbabilityMeasure g]
     (h : FiniteWedge) (left : Bool) (i : h.sites) (r : TASEP.Positive) (x z v : ℝ)
@@ -97,6 +103,7 @@ private theorem integrable_scatterSample_prod {Ω : Type*} [MeasurableSpace Ω]
       (hY.comp measurable_snd)).aestronglyMeasurable (Eventually.of_forall fun p => ?_)
   exact norm_scatterSampleFactor_le h left i r x z v p.1 (Y p.2)
 
+open Classical in
 private theorem integral_scatterSample_map (h : FiniteWedge) (left : Bool) (i : h.sites)
     (r : TASEP.Positive) (x z v a : ℝ) :
     (∫ w, scatterSampleFactor h left i r x z v a
@@ -116,11 +123,13 @@ private theorem integral_scatterSample_map (h : FiniteWedge) (left : Bool) (i : 
     ← integral_map hG.aemeasurable hf.aestronglyMeasurable, scatterGridPath_restrict_map,
     scatterGridPath_map]
 
+open Classical in
 private noncomputable def scatterHitFactor (h : FiniteWedge) (left : Bool)
     (r : TASEP.Positive) (x z v a : ℝ) : ℂ :=
   scatterAiryFactor r x 0 v a *
     ∫ w, scatterTerminalHit h left (scatterContour a) z w ∂gridGaussian (wedgeGrid h)
 
+open Classical in
 private theorem scatterHitFactor_eq_sum (h : FiniteWedge) (left : Bool) (r : TASEP.Positive)
     (x z v a : ℝ) :
     scatterHitFactor h left r x z v a =
@@ -156,6 +165,7 @@ private theorem scatterHitFactor_eq_sum (h : FiniteWedge) (left : Bool) (r : TAS
     exact scatterAiryFactor_mul_weight ..
   · exact mul_zero _
 
+open Classical in
 private theorem integrable_scatterHitFactor (h : FiniteWedge) (left : Bool)
     (r : TASEP.Positive) (x z v : ℝ) : Integrable (scatterHitFactor h left r x z v) := by
   rw [show scatterHitFactor h left r x z v = _ from funext (scatterHitFactor_eq_sum h left r x z v)]
@@ -164,6 +174,7 @@ private theorem integrable_scatterHitFactor (h : FiniteWedge) (left : Bool)
   exact (integrable_scatterSample_prod (gridGaussian h.sites) h left i r x z v
     (measurable_scatterGridPath h.sites)).integral_prod_left
 
+open Classical in
 private theorem integral_scatterHitFactor_eq_kernel (h : FiniteWedge) (left : Bool)
     (r : TASEP.Positive) (x z v : ℝ) :
     (∫ a, scatterHitFactor h left r x z v a) = (hittingAiryKernel h left r x z v : ℂ) := by
@@ -187,6 +198,7 @@ private theorem integral_scatterHitFactor_eq_kernel (h : FiniteWedge) (left : Bo
   · simp only [ite_eq_left hh, integral_scatterAiryFactor_eq_kernel]
   · simp only [ite_eq_right hh, integral_zero, Complex.ofReal_zero]
 
+open Classical in
 private theorem integrable_scatterTerminalProduct (h : FiniteWedge) (lh rh : Bool)
     (lam mu : ℂ) (z : ℝ) :
     let L (w : wedgeGrid h → ℝ) := if lh then scatterTerminalHit h true lam z w
@@ -215,6 +227,7 @@ private theorem integrable_scatterTerminalProduct (h : FiniteWedge) (lh rh : Boo
   unfold scatterTerminalHit
   split_ifs <;> simp only [zero_mul, mul_zero, norm_zero, norm_nonneg, le_refl]
 
+open Classical in
 private theorem scatterGaussian_threeTerms (h : FiniteWedge) (r : TASEP.Positive)
     (x y z u v a b : ℝ) :
     (scatterAiryFactor r x 0 u a * scatterAiryFactor r y 0 v b) *
@@ -272,12 +285,14 @@ private theorem scatterGaussian_threeTerms (h : FiniteWedge) (r : TASEP.Positive
       (scatterAiryFactor r y 0 v b * ∫ w, R w ∂g)
   ring
 
+open Classical in
 private noncomputable def scatterHeightContour {m : ℕ} (h : FiniteWedge) (r : TASEP.Positive)
     (ξ : Fin m → ℝ) (u v : Fin m × ℝ) (a : ℝ × ℝ) (z : ℝ) : ℂ :=
   scatterPhase r ξ u v a.1 a.2 *
     ∫ w, wedgeTransformIntegrand h (scatterContour a.1) (scatterContour a.2) z w
       ∂gridGaussian (wedgeGrid h)
 
+open Classical in
 private theorem integral_scatterHeightContour_eq {m : ℕ} (h : FiniteWedge) (r : TASEP.Positive)
     (ξ : Fin m → ℝ) (u v : Fin m × ℝ) (z : ℝ) :
     (∫ a, scatterHeightContour h r ξ u v a z ∂volume.prod volume) =
@@ -303,6 +318,7 @@ private theorem integral_scatterHeightContour_eq {m : ℕ} (h : FiniteWedge) (r 
     integral_scatterAiryFactor_eq_kernel, mqrHeightIntegrand, Complex.ofReal_mul,
     Complex.ofReal_add, Complex.ofReal_sub, x, y]
 
+open Classical in
 private theorem integrable_scatterHeightContour {m : ℕ} (h : FiniteWedge) (r : TASEP.Positive)
     (ξ : Fin m → ℝ) (u v : Fin m × ℝ) :
     Integrable (Function.uncurry (scatterHeightContour h r ξ u v))
@@ -322,6 +338,7 @@ private theorem integrable_scatterHeightContour {m : ℕ} (h : FiniteWedge) (r :
       (fun w => wedgeTransformIntegrand h (scatterContour p.1.1) (scatterContour p.1.2) p.2 w)
   simpa only [he] using hi.integral_prod_left
 
+open Classical in
 /-- Finite-grid comparison with the scattering kernel, with identical ordered heat subtraction. -/
 theorem mqrExtendedKernel_eq_wedgeScatterKernel {m : ℕ} (h : FiniteWedge) (r : TASEP.Positive)
     (ξ : Fin m → ℝ) (hξ : StrictMono ξ) :

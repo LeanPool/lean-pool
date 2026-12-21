@@ -20,8 +20,9 @@ public section
 namespace KPZDirectedLandscape.TASEP
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
+open Classical in
 /-- Multiplying the geometric sum on the left by `1 - W` cancels the positive powers
 when the final power vanishes. -/
 theorem forward_matrix_mul_geom_sum {γ : Type*} [Fintype γ] [DecidableEq γ]
@@ -29,6 +30,7 @@ theorem forward_matrix_mul_geom_sum {γ : Type*} [Fintype γ] [DecidableEq γ]
     (1 - W) * (∑ k ∈ Finset.range r, W ^ k) = 1 := by
   rw [mul_neg_geom_sum, hpow, sub_zero]
 
+open Classical in
 /-- A right inverse over the real numbers implies a nonzero determinant. -/
 theorem forward_matrix_det_ne_zero_of_pow_eq_zero {γ : Type*} [Fintype γ] [DecidableEq γ]
     (W : Matrix γ γ ℝ) (r : ℕ) (hpow : W ^ r = 0) : (1 - W).det ≠ 0 := by

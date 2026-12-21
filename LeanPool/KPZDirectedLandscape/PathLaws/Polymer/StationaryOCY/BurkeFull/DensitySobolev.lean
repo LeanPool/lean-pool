@@ -285,7 +285,7 @@ theorem cutoff_test_sobolev {β : PositiveReal} {n m : ℕ}
     rw [F_L, abs_mul, abs_of_pos (inv_pos.mpr β.property)]
     exact (mul_le_mul_of_nonneg_left (hlog j M) (inv_pos.mpr β.property).le).trans
       (by rw [← mul_assoc]; exact mul_le_mul_of_nonneg_right hc he)
-  have hLip : LipschitzWith B f.val := lipschitzWith_of_nnnorm_fderiv_le
+  have hLip : LipschitzWith B f.val := lipschitzWith_of_nnNorm_fderiv_le
     (f.property.1.differentiable one_ne_zero) (fun v => by exact_mod_cast hfder v)
   let C := B * C₁ + |f.val 0| + CD + 1
   have hC : 0 < C := by dsimp only [C]; positivity

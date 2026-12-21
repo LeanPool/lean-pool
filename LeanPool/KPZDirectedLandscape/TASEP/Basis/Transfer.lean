@@ -20,10 +20,11 @@ import Mathlib.Probability.ConditionalProbability
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private theorem bfps_rectangle_transfer_forward {N : ℕ} {L U : ℤ}
     (p q : RectanglePoint N L U)
     (h : (rectangleW : Matrix (RectanglePoint N L U) (RectanglePoint N L U) ℝ) p q ≠ 0) :
@@ -34,10 +35,12 @@ private theorem bfps_rectangle_transfer_forward {N : ℕ} {L U : ℤ}
   change p.1.val < q.1.val
   omega
 
+open Classical in
 theorem bfps_rectangle_transfer_det_ne_zero (N : ℕ) (L U : ℤ) :
     (1 - rectangleW : Matrix (RectanglePoint N L U) (RectanglePoint N L U) ℝ).det ≠ 0 :=
   (forward_matrix_inverse Prod.fst rectangleW bfps_rectangle_transfer_forward).1
 
+open Classical in
 private theorem bfps_rectangle_qPower_step {L U : ℤ} (k : ℕ)
     (x y : ↥(Finset.Icc L U)) :
     (∑ z : ↥(Finset.Icc L U), if z.val < x.val then
@@ -69,6 +72,7 @@ private theorem bfps_rectangle_qPower_step {L U : ℤ} (k : ℕ)
       show x.val - y.val + (z.val - x.val) = z.val - y.val by omega]
   · simp only [f, qPower_one, ite_eq_right hz, zero_mul, mul_zero]
 
+open Classical in
 private theorem bfps_rectangle_transfer_pow {N : ℕ} {L U : ℤ} (k : ℕ)
     (p q : RectanglePoint N L U) :
     (rectangleW ^ k : Matrix (RectanglePoint N L U) (RectanglePoint N L U) ℝ) p q =
@@ -107,6 +111,7 @@ private theorem bfps_rectangle_transfer_pow {N : ℕ} {L U : ℤ} (k : ℕ)
         simp only [ih, hq, ite_false, mul_zero]
       · simp only [rectangleW, hn, false_and, ite_false, zero_mul]
 
+open Classical in
 theorem bfps_rectangle_ordered_part {N : ℕ} {L U : ℤ} (p q : RectanglePoint N L U) :
     (1 - (1 - rectangleW)⁻¹ : Matrix (RectanglePoint N L U) (RectanglePoint N L U) ℝ) p q =
       -((2 : ℝ) ^ (p.2.val - q.2.val) *

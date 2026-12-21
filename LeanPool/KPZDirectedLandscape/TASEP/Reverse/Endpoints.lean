@@ -16,16 +16,18 @@ import Mathlib.Algebra.BigOperators.Fin
 
 @[expose] public section
 
-open scoped BigOperators Classical
+open scoped BigOperators
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 noncomputable def reverseRightModes (x : ℤ) : List ℤ → ℤ → ℝ
   | [], _ => 0
   | b :: bs, z =>
     qPower (bs.length + 1) x b * rightFirstHitAtLast [b] z +
       ∑ w ∈ Finset.Ioc z b, qPower 1 w z * reverseRightModes x bs w
 
+open Classical in
 theorem reverse_rightModes_sum (x : ℤ) (bs : List ℤ) (z : ℤ) :
     reverseRightModes x bs z =
       ∑ k : Fin bs.length, qPower (bs.length - k.val) x (bs.get k) *
@@ -59,6 +61,7 @@ theorem reverse_rightModes_sum (x : ℤ) (bs : List ℤ) (z : ℤ) :
       rw [List.get_eq_getElem]
       ring
 
+open Classical in
 /-- Finite endpoint version of the memoryless overshoot step of MQR (2.20). -/
 theorem reverse_overshoot_sum (k : ℕ) {x b z : ℤ} (hz : z ≤ b) :
     (∑ w ∈ Finset.Ioc z x, if b < w then qPower 1 w z * qPower k x w else 0) =
@@ -75,20 +78,25 @@ theorem reverse_overshoot_sum (k : ℕ) {x b z : ℤ} (hz : z ≤ b) :
   rw [right_overshoot_factor hz hb, qPower_one w b, ite_eq_left hb]
   ring
 
+open Classical in
 /-- A payoff of one records the presence of a strict hit anywhere along the bridge. -/
 noncomputable def reverseHitPay (bs : List ℤ) (p : List ℤ) : ℝ :=
   if (List.zipWith (fun b w => decide (b < w)) bs p).any id then 1 else 0
 
+open Classical in
 theorem reverse_hitPay_nil (p : List ℤ) : reverseHitPay [] p = 0 := rfl
 
+open Classical in
 theorem reverse_hitPay_cons (b w : ℤ) (bs p : List ℤ) :
     reverseHitPay (b :: bs) (w :: p) = if b < w then 1 else reverseHitPay bs p := by
   by_cases h : b < w <;> simp [reverseHitPay, h]
 
+open Classical in
 theorem reverse_upPay_zero_of_le (k : ℕ) {x z : ℤ} (h : x ≤ z) (f : List ℤ → ℝ) :
     reverseUpPay x (k + 1) z f = 0 := by
   rw [reverseUpPay, Finset.Ioc_eq_empty_of_le h, Finset.sum_empty]
 
+open Classical in
 /-- Summing by the first crossing of the ascending barriers gives the right-walk modes. -/
 theorem reverse_rightModes_eq_upPay (x : ℤ) (bs : List ℤ) (z : ℤ)
     (horder : bs.Pairwise (· < ·)) (hstart : ∀ b ∈ bs, z ≤ b) :

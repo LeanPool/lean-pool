@@ -20,10 +20,11 @@ are consequently nonzero for all sufficiently large upper endpoints. -/
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 theorem bfps_mass_one {N : ℕ} (t : ℝ≥0) (y : Config N) :
     (∑' A : ParticleArray N, if arrayInterlaces A then
       arrayTerminalWeight (bfpsTerminal t y) A else 0) = 1 := by
@@ -42,6 +43,7 @@ theorem bfps_mass_one {N : ℕ} (t : ℝ≥0) (y : Config N) :
     _ = (law t y).real Set.univ := bfps_edge_event t y Set.univ
     _ = 1 := by rw [Measure.real, measure_univ, ENNReal.toReal_one]
 
+open Classical in
 theorem tendsto_bfps_normalizer {N : ℕ} (t : ℝ≥0) (y : Config N) (L : ℤ)
     (hL : ∀ j : Fin N, L ≤ y.val j - (N : ℤ)) :
     Tendsto (fun U : ℤ => ∑ A ∈ rectangleArrays N L U with arrayInterlaces A,
@@ -49,6 +51,7 @@ theorem tendsto_bfps_normalizer {N : ℕ} (t : ℝ≥0) (y : Config N) (L : ℤ)
   simpa only [and_true, bfps_mass_one t y] using
     (tendsto_bfps_rectangle_sum t y L (fun _ => True) hL)
 
+open Classical in
 theorem eventually_bfps_normalizer_ne_zero {N : ℕ} (t : ℝ≥0) (y : Config N) (L : ℤ)
     (hL : ∀ j : Fin N, L ≤ y.val j - (N : ℤ)) :
     ∀ᶠ U : ℤ in atTop, (∑ A ∈ rectangleArrays N L U with arrayInterlaces A,

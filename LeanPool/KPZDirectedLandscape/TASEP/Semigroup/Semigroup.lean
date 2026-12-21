@@ -25,10 +25,11 @@ proportional to the combined duration. The empty configuration is absorbing.
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private theorem semigroup_bind_apply_of_pos {N : ℕ} (hN : 0 < N) (s t : ℝ≥0)
     (y : Config N) {A : Set (Config N)} (hA : MeasurableSet A) :
     Measure.bind (law s y) (law t) A =
@@ -58,6 +59,7 @@ private theorem semigroup_bind_apply_of_pos {N : ℕ} (hN : 0 < N) (s t : ℝ≥
   rw [lintegral_const_mul _ Measurable.of_discrete, semigroup_label_lintegral hN k l y A,
     mul_assoc]
 
+open Classical in
 /-- The transition laws compose over consecutive time intervals. -/
 theorem law_add {N : ℕ} (s t : ℝ≥0) (y : Config N) :
     Measure.bind (law s y) (law t) = law (s + t) y := by

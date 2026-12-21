@@ -19,15 +19,17 @@ import Mathlib.Probability.ConditionalProbability
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private theorem reverse_hitPay_reverse (bs p : List ℤ) (h : bs.length = p.length) :
     reverseHitPay bs.reverse p.reverse = reverseHitPay bs p := by
   unfold reverseHitPay
   rw [← List.reverse_zipWith h, List.any_reverse]
 
+open Classical in
 theorem boundary_kernel_eq_hit_of_le {N : ℕ} (y : Config N) (n : Fin N) (x z : ℤ)
     (hz : z ≤ y.val n) :
     boundaryKernel y n x z = strictHitSum (y.val n) (fun m w => qBar m w z) (particlePrefix y n) x

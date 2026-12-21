@@ -21,10 +21,11 @@ import Mathlib.Probability.ConditionalProbability
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 theorem bfpsTerminal_eq_weighted_psiMode {N : ℕ} (t : ℝ≥0) (y : Config N)
     (z : ℤ) (j : Fin N) :
     bfpsTerminal t y z j =
@@ -35,12 +36,14 @@ theorem bfpsTerminal_eq_weighted_psiMode {N : ℕ} (t : ℝ≥0) (y : Config N)
   congr 2
   omega
 
+open Classical in
 theorem bfpsTerminal_vanishes_below_rectangle {N : ℕ} (t : ℝ≥0) (y : Config N)
     {L z : ℤ} (j : Fin N) (hL : L ≤ y.val j - (N : ℤ)) (hz : z < L) :
     bfpsTerminal t y z j = 0 := by
   have hj := j.isLt
   rw [bfpsTerminal_eq_weighted_psiMode, psiMode_eq_zero_of_lt _ _ _ _ (by omega), mul_zero]
 
+open Classical in
 /-- After conjugation, the strict descent on the rectangle gives the same one-step
 action as the geometric walk on the integers. -/
 theorem sum_rectangle_weighted_psiMode {L U : ℤ} (x : ↥(Finset.Icc L U))

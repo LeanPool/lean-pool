@@ -21,10 +21,11 @@ the identity.
 
 public section
 
-open scoped BigOperators Classical
+open scoped BigOperators
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 /-- After reindexing, the two block columns come from the corresponding
 matrices in the column selection. -/
 theorem optionalColumnMix_submatrix {β γ R : Type*} [Fintype γ] [DecidableEq γ]
@@ -53,6 +54,7 @@ theorem optionalColumnMix_submatrix {β γ R : Type*} [Fintype γ] [DecidableEq 
   · exact hleft _ _
   · exact hright _ _
 
+open Classical in
 /-- Replacing selected columns by identity columns leaves the complementary
 principal minor. -/
 theorem det_optionalColumnMix_one {β γ : Type*} [Fintype β] [Fintype γ]

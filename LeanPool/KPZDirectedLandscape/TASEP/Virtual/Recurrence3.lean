@@ -17,10 +17,11 @@ import Mathlib.Probability.ConditionalProbability
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 /-- On each level, subtracting the propagated preceding column leaves its value at the
 right boundary. Multiplication by the birth matrix copies that value to the whole level. -/
 theorem virtual_columns_mul_sub {N : ℕ} {L U : ℤ}
@@ -45,6 +46,7 @@ theorem virtual_columns_mul_sub {N : ℕ} {L U : ℤ}
       (Finset.mem_Icc.mp p.2.property).2]
     exact sub_sub_cancel _ _
 
+open Classical in
 /-- The right-boundary values are the coefficients of the single row operation on
 the raw inverse transfer, simultaneously at every level. -/
 theorem virtual_rebase_eq_boundary_mul {N : ℕ} {L U : ℤ}

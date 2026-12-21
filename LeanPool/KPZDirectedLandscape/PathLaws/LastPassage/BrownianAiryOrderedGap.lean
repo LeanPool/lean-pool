@@ -90,7 +90,9 @@ theorem brownianMelonLaw_compact_coordinate_gap_bound (y R : ℝ) (hR : 0 ≤ R)
   simpa only [Set.mem_iUnion, Set.mem_ofPred_eq] using hc
 
 open Classical in
-/-- Auxiliary direct prelimit gap estimate supporting the formalization of H3. This conclusion applies brownianMelonLaw_compact_coordinate_gap_bound to the finite Brownian melon. Corwin–Hammond Proposition 3.12 obtains H3 using limiting determinantal simplicity and ordered weak convergence. -/
+/-- Auxiliary direct prelimit gap estimate supporting the formalization of H3. This conclusion
+applies brownianMelonLaw_compact_coordinate_gap_bound to the finite Brownian melon. Corwin–Hammond
+Proposition 3.12 obtains H3 using limiting determinantal simplicity and ordered weak convergence. -/
 theorem brownianMelonLaw_eventually_compact_coordinate_gap (y R ε : ℝ)
     (hR : 0 ≤ R) (hε : 0 < ε) :
     ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 ∧ ∀ᶠ n : ℕ in atTop, ∀ r : ℕ,
@@ -125,6 +127,7 @@ theorem brownianMelonLaw_eventually_compact_coordinate_gap (y R ε : ℝ)
   nlinarith
 
 
+open Classical in
 /-- The physical equal-time diagonal converges pointwise to the Airy diagonal.
 The scaling is DOV `T:airy-line`; the accepted Lean input is
 `tendsto_brownian_edge_fredholm_entry`. -/
@@ -199,6 +202,7 @@ theorem brownianMelonLaw_interval_count_lower_tail (N : ℕ)
   exact measure_count_lower_tail_le P C hI hv.2.1 hv.2.2.2 r hm
 
 
+open Classical in
 /-- Auxiliary H2 compact trace convergence by dominated convergence. Inputs:
 `brownian_scaled_equal_time_kernel_compact_bound` and
 `tendsto_brownian_edge_equal_time_diagonal`; scaling convention: DOV

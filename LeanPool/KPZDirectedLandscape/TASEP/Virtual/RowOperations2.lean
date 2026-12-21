@@ -16,21 +16,24 @@ import Mathlib.Probability.ConditionalProbability
 @[expose] public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 /-- Only columns corresponding to already processed births have been filled in. -/
 noncomputable def virtualRebasePrefix (N : ℕ) (U : ℤ) (k : ℕ) : Matrix (Fin N) (Fin N) ℝ :=
   Matrix.of fun i j =>
     if j.val < k then virtualRebaseMatrix N U i j else (1 : Matrix (Fin N) (Fin N) ℝ) i j
 
+open Classical in
 /-- At the birth of n, add the indicated multiple of its row to each earlier row. -/
 noncomputable def virtualBirthRowAddition {N : ℕ} (U : ℤ) (n : Fin N) :
     Matrix (Fin N) (Fin N) ℝ :=
   1 + Matrix.of fun i j => if j = n then
     (if i < n then virtualRebaseMatrix N U i n else 0) else 0
 
+open Classical in
 private theorem virtual_rebase_eq_identity_entry {N : ℕ} (U : ℤ) {i j : Fin N}
     (h : j ≤ i) :
     virtualRebaseMatrix N U i j = (1 : Matrix (Fin N) (Fin N) ℝ) i j := by
@@ -38,15 +41,18 @@ private theorem virtual_rebase_eq_identity_entry {N : ℕ} (U : ℤ) {i j : Fin 
   · rw [virtual_rebase_matrix_below U hlt, Matrix.one_apply_ne hlt.ne.symm]
   · rw [virtual_rebase_matrix_diag, Matrix.one_apply_eq]
 
+open Classical in
 theorem virtual_rebase_prefix_zero (N : ℕ) (U : ℤ) : virtualRebasePrefix N U 0 = 1 := by
   ext i j
   simp only [virtualRebasePrefix, Matrix.of_apply, Nat.not_lt_zero, ite_false]
 
+open Classical in
 theorem virtual_rebase_prefix_end (N : ℕ) (U : ℤ) :
     virtualRebasePrefix N U N = virtualRebaseMatrix N U := by
   ext i j
   simp only [virtualRebasePrefix, Matrix.of_apply, ite_eq_left j.isLt]
 
+open Classical in
 /-- At this step the row used for the additions is still the corresponding identity row
 in the prefix transformation. Hence only the new column of coefficients changes. -/
 theorem virtual_rebase_prefix_step {N : ℕ} (U : ℤ) (n : Fin N) :

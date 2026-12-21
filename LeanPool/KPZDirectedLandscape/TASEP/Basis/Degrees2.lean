@@ -19,10 +19,11 @@ import Mathlib.Probability.ConditionalProbability
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter Polynomial
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private theorem virtual_rising_decompose {N : ℕ} (n : Fin N) (d : ℕ) (hd : d ≤ n.val)
     (p : Polynomial ℝ) (hp : p.natDegree ≤ d) :
     ∃ c : Fin N → ℝ, p = ∑ i : Fin N, C (c i) *
@@ -67,6 +68,7 @@ private theorem virtual_rising_decompose {N : ℕ} (n : Fin N) (d : ℕ) (hd : d
       simp only [ite_eq_right hi, C_0, zero_mul]
     · simp
 
+open Classical in
 theorem virtual_basis_eval_span {N : ℕ} (n : Fin N) (p : Polynomial ℝ)
     (hp : p.natDegree ≤ n.val) :
     ∃ c : Fin N → ℝ, ∀ z : ℤ,

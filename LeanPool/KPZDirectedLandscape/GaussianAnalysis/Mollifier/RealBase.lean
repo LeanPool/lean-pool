@@ -71,7 +71,7 @@ theorem tests_memLp_provider (y : ℝ) :
   have hf := rescale_continuous φ ε
   have hj : Integrable (orientedInterval y) := by
     have h (a b : ℝ) : MemLp ((Ioc a b).indicator (fun _ => (1 : ℝ))) 1 volume :=
-      memLp_indicator_const 1 measurableSet_Ioc 1 (Or.inr measure_Ioc_lt_top.ne)
+      memLp_indicator_const 1 measurableSet_Ioc.nullMeasurableSet 1 (Or.inr measure_Ioc_lt_top.ne)
     exact memLp_one_iff_integrable.mp ((h 0 y).sub (h y 0))
   have hjc : HasCompactSupport (orientedInterval y) :=
     isCompact_Icc.of_isClosed_subset isClosed_closure (oriented_indicator_support y)

@@ -24,10 +24,11 @@ at each rounded peak.
 @[expose] public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 /-- A nonempty one-sided wedge, indexed in increasing order of reflection time. -/
 structure PackedWedge (k : ℕ) where
   time : Fin (k + 1) → ℝ
@@ -35,23 +36,28 @@ structure PackedWedge (k : ℕ) where
   time_strictMono : StrictMono time
   height : Fin (k + 1) → ℝ
 
+open Classical in
 abbrev Positive := Set.Ioi (0 : ℝ)
 
+open Classical in
 /-- The rounded location of a reflected peak, relative to the rightmost peak. -/
 noncomputable def latticePeak {k : ℕ} (h : PackedWedge k) (ε : Positive)
     (i : Fin (k + 1)) : ℤ :=
   ⌊2 * (h.time 0 - h.time i) / ε.val⌋
 
+open Classical in
 /-- Round the unscaled height down to an integer of the peak's spatial parity. -/
 noncomputable def latticePeakHeight {k : ℕ} (h : PackedWedge k) (ε : Positive)
     (i : Fin (k + 1)) : ℤ :=
   let c := latticePeak h ε i
   2 * ⌊(h.height i / Real.sqrt ε.val - c) / 2⌋ + c
 
+open Classical in
 theorem latticePeak_zero {k : ℕ} (h : PackedWedge k) (ε : Positive) :
     latticePeak h ε 0 = 0 := by
   simp only [latticePeak, sub_self, mul_zero, zero_div, Int.floor_zero]
 
+open Classical in
 theorem latticePeak_antitone {k : ℕ} (h : PackedWedge k) (ε : Positive) :
     Antitone (latticePeak h ε) := by
   intro i j hij
@@ -61,10 +67,12 @@ theorem latticePeak_antitone {k : ℕ} (h : PackedWedge k) (ε : Positive) :
     (mul_le_mul_of_nonneg_left (sub_le_sub_left (h.time_strictMono.monotone hij) _) (by norm_num))
     hε.le
 
+open Classical in
 theorem latticePeak_last_le {k : ℕ} (h : PackedWedge k) (ε : Positive) (i : Fin (k + 1)) :
     latticePeak h ε (Fin.last k) ≤ latticePeak h ε i :=
   latticePeak_antitone h ε (Fin.le_last i)
 
+open Classical in
 theorem latticePeak_nonpos {k : ℕ} (h : PackedWedge k) (ε : Positive) (i : Fin (k + 1)) :
     latticePeak h ε i ≤ 0 :=
   (latticePeak_antitone h ε (Fin.zero_le i)).trans_eq (latticePeak_zero h ε)

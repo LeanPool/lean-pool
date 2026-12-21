@@ -20,14 +20,16 @@ every successful left move whose endpoints are both above the initial configurat
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 /-- On the reachable side of the initial configuration, the number of particle steps. -/
 @[expose] def schutzDisplacement {N : ℕ} (y x : Config N) : ℕ :=
   ∑ i : Fin N, (x.val i - y.val i).toNat
 
+open Classical in
 theorem schutz_displacement_attemptLeft_add_one {N : ℕ} (y x : Config N)
     (i : Fin N) (hmoved : attemptLeft x i ≠ x)
     (hreach : ∀ j, y.val j ≤ (attemptLeft x i).val j) :

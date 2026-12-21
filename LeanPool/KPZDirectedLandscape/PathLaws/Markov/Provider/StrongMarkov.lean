@@ -28,8 +28,9 @@ The finite-stop passage used in the strong Markov foundation for `lem:BBest`.
 namespace PathLaws
 
 open Filter MeasureTheory ProbabilityTheory Set
-open scoped Topology Classical ENNReal NNReal
+open scoped Topology ENNReal NNReal
 
+open Classical in
 private theorem measurable_brownianIncrementPath_stopping
     (σ : C(ℝ≥0, ℝ) → ℝ≥0)
     (hσ : IsStoppingTime brownianNaturalFiltration
@@ -44,7 +45,9 @@ private theorem measurable_brownianIncrementPath_stopping
   exact (heval.comp (measurable_id.prodMk (htime.add_const u))).sub
     (heval.comp (measurable_id.prodMk htime))
 
-/-- `lem:BBest (strong Markov input)`. At every pointwise finite natural stopping time, the whole future increment path has Brownian law and is independent of the past. -/
+open Classical in
+/-- `lem:BBest (strong Markov input)`. At every pointwise finite natural stopping time, the whole
+future increment path has Brownian law and is independent of the past. -/
 theorem brownian_strong_markov_provider :
     ∀ (W : ProbabilityMeasure C(ℝ≥0, ℝ)),
       IsBrownianReal (fun u w => w u) (W : Measure C(ℝ≥0, ℝ)) →

@@ -23,10 +23,11 @@ includes the weak barrier inequality even at distance zero.
 @[expose] public section
 
 open Filter MeasureTheory ProbabilityTheory Set
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.KPZFixedPoint
 
+open Classical in
 /-- The first-hit predicate of the frozen integrand on the product of height and grid. -/
 def mqrHitAt (h : FiniteWedge) (left : Bool) (i : h.sites) (z : ℝ)
     (w : h.sites → ℝ) : Prop :=
@@ -34,6 +35,7 @@ def mqrHitAt (h : FiniteWedge) (left : Bool) (i : h.sites) (z : ℝ)
     ∀ j : h.sites, 0 ≤ sideDistance left j → sideDistance left j < sideDistance left i →
       h.height j < z + gridBrownian h.sites w j
 
+open Classical in
 theorem mqrHittingAiryIntegrand_if (h : FiniteWedge) (left : Bool)
     (r : TASEP.Positive) (x z v : ℝ) (i : h.sites) (w : h.sites → ℝ) :
     hittingAiryIntegrand h left r x z v i w =
@@ -44,6 +46,7 @@ theorem mqrHittingAiryIntegrand_if (h : FiniteWedge) (left : Bool)
   dsimp only
   split_ifs <;> rfl
 
+open Classical in
 theorem measurable_mqrGridBrownian (J : Finset ℝ) (i : J) :
     Measurable (fun w => gridBrownian J w i) := by
   unfold gridBrownian
@@ -53,19 +56,23 @@ theorem measurable_mqrGridBrownian (J : Finset ℝ) (i : J) :
   · exact measurable_pi_apply j
   · exact measurable_const
 
+open Classical in
 /-- The Brownian height at the anchor is deterministic on the whole grid. -/
 theorem mqrGridBrownian_zero (J : Finset ℝ) (w : J → ℝ) (i : J) (hi : i.val = 0) :
     gridBrownian J w i = 0 := by
   simp [gridBrownian, hi]
 
+open Classical in
 instance mqrGridGaussian_probability (J : Finset ℝ) : IsProbabilityMeasure (gridGaussian J) := by
   unfold gridGaussian
   infer_instance
 
+open Classical in
 private noncomputable def mqrGridMomentFactor (J : Finset ℝ) (i : J) (b : ℝ)
     (j : J) (s : ℝ) : ℝ :=
   if 0 < (i : ℝ) * j ∧ |(j : ℝ)| ≤ |(i : ℝ)| then Real.exp (b * s) else 1
 
+open Classical in
 private theorem mqrGridMoment_eq_prod (J : Finset ℝ) (i : J) (b : ℝ) (w : J → ℝ) :
     Real.exp (b * gridBrownian J w i) = ∏ j, mqrGridMomentFactor J i b j (w j) := by
   rw [gridBrownian, Finset.mul_sum, Real.exp_sum]
@@ -74,6 +81,7 @@ private theorem mqrGridMoment_eq_prod (J : Finset ℝ) (i : J) (b : ℝ) (w : J 
   unfold mqrGridMomentFactor
   split_ifs <;> simp
 
+open Classical in
 /-- Gaussian exponential moments on the original increment carrier, for arbitrary real weight. -/
 theorem integrable_mqrGridMoment (J : Finset ℝ) (i : J) (b : ℝ) :
     Integrable (fun w => Real.exp (b * gridBrownian J w i)) (gridGaussian J) := by
@@ -85,6 +93,7 @@ theorem integrable_mqrGridMoment (J : Finset ℝ) (i : J) (b : ℝ) :
   · exact integrable_exp_mul_gaussianReal b
   · exact integrable_const _
 
+open Classical in
 /-- A positive vertical line can be chosen for any quadratic coefficient. -/
 theorem exists_mqrAiryPositiveLine (r : TASEP.Positive) (x : ℝ) :
     ∃ d : ℝ, 0 < d ∧ 0 < r.val * d + x := by
@@ -93,6 +102,7 @@ theorem exists_mqrAiryPositiveLine (r : TASEP.Positive) (x : ℝ) :
   rw [mul_div_cancel₀ _ hr.ne']
   linarith [neg_le_abs x]
 
+open Classical in
 private theorem measurableSet_mqrHitAt (h : FiniteWedge) (left : Bool) (i : h.sites) :
     MeasurableSet {p : ℝ × (h.sites → ℝ) | mqrHitAt h left i p.1 p.2} := by
   let X (j : h.sites) (p : ℝ × (h.sites → ℝ)) := p.1 + gridBrownian h.sites p.2 j
@@ -122,6 +132,7 @@ private theorem measurableSet_mqrHitAt (h : FiniteWedge) (left : Bool) (i : h.si
   exact hside.inter
     ((measurableSet_le (hX i) measurable_const).inter (MeasurableSet.iInter hA))
 
+open Classical in
 theorem measurable_mqrHittingAiryIntegrand (h : FiniteWedge) (left : Bool)
     (r : TASEP.Positive) (x v : ℝ) (i : h.sites) :
     Measurable (fun p : ℝ × (h.sites → ℝ) => hittingAiryIntegrand h left r x p.1 v i p.2) := by
@@ -131,6 +142,7 @@ theorem measurable_mqrHittingAiryIntegrand (h : FiniteWedge) (left : Bool)
     (measurable_fst.add ((measurable_mqrGridBrownian h.sites i).comp measurable_snd))).piecewise
       (measurableSet_mqrHitAt h left i) measurable_const
 
+open Classical in
 theorem measurable_mqrHittingAiryKernel (h : FiniteWedge) (left : Bool)
     (r : TASEP.Positive) (x v : ℝ) :
     Measurable (fun z => hittingAiryKernel h left r x z v) := by
@@ -139,6 +151,7 @@ theorem measurable_mqrHittingAiryKernel (h : FiniteWedge) (left : Bool)
     (measurable_mqrHittingAiryIntegrand h left r x v
       i).stronglyMeasurable.integral_prod_right'.measurable
 
+open Classical in
 theorem integrable_mqr_hittingAiryIntegrand (h : FiniteWedge) (left : Bool)
     (r : TASEP.Positive) (x z v : ℝ) (i : h.sites) :
     Integrable (hittingAiryIntegrand h left r x z v i) (gridGaussian h.sites) := by

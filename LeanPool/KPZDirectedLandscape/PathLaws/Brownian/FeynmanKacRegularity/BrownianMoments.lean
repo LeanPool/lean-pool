@@ -61,13 +61,15 @@ theorem integrable_exp_sum_abs {Ω ι : Type*} [MeasurableSpace Ω]
   rw [Real.norm_eq_abs, abs_of_pos (Real.exp_pos _), Finset.mul_sum]
   simpa only [mul_assoc] using exp_sum_le_average (fun i => b * |Z i ω|)
 
-/-- Pull back a specified filtration along a measurable map, for the finite-horizon law comparison in [BI-4.5]. -/
+/-- Pull back a specified filtration along a measurable map, for the finite-horizon law comparison
+in [BI-4.5]. -/
 def pullFiltration {Ω Ω' : Type*} {mΩ : MeasurableSpace Ω} {mΩ' : MeasurableSpace Ω'}
     (F : Filtration ℝ≥0 mΩ) (f : Ω' → Ω) (hf : Measurable f) : Filtration ℝ≥0 mΩ' :=
   ⟨fun t => (F t).comap f, fun _ _ h => MeasurableSpace.comap_mono (F.mono h),
     fun t => (MeasurableSpace.comap_mono (F.le t)).trans hf.comap_le⟩
 
-/-- A measure-preserving pullback preserves Brownian motion and its specified past independence; [BI-4.5]. -/
+/-- A measure-preserving pullback preserves Brownian motion and its specified past independence;
+[BI-4.5]. -/
 theorem brownian_comp {Ω Ω' ι : Type*} {mΩ : MeasurableSpace Ω} {mΩ' : MeasurableSpace Ω'}
     [Fintype ι] [DecidableEq ι] {F : Filtration ℝ≥0 mΩ} {T : ℝ≥0}
     {a : Matrix ι ι ℝ} {B : Iic T → Ω → EuclideanSpace ℝ ι} {P : Measure Ω}
@@ -89,7 +91,8 @@ theorem brownian_comp {Ω Ω' ι : Type*} {mΩ : MeasurableSpace Ω} {mΩ' : Mea
     rw [MeasurableSpace.comap_comp] at hi
     exact hi
 
-/-- Standard Brownian vectors on a finite horizon have the same continuous-prefix law, as used in [BI-4.5]. -/
+/-- Standard Brownian vectors on a finite horizon have the same continuous-prefix law, as used in
+[BI-4.5]. -/
 theorem prefix_law {ι : Type*} [Fintype ι] [DecidableEq ι]
     {P Q : Measure (ι → C(ℝ≥0, ℝ))}
     {F G : Filtration ℝ≥0 (inferInstance : MeasurableSpace (ι → C(ℝ≥0, ℝ)))}
@@ -141,7 +144,8 @@ theorem prefix_law {ι : Type*} [Fintype ι] [DecidableEq ι]
       (measurePreserving_snd (μ := P) (ν := Q)).hasLaw
   exact hfst.map_eq.symm.trans (hid.map_eq.trans hsnd.map_eq)
 
-/-- The finite Brownian continuous-prefix norm has every nonnegative linear exponential moment, by the accepted maximum estimate; [BI-4.5]. -/
+/-- The finite Brownian continuous-prefix norm has every nonnegative linear exponential moment, by
+the accepted maximum estimate; [BI-4.5]. -/
 theorem exp_prefix_norm_integrable {ι : Type*} [Fintype ι] [DecidableEq ι]
     {P : Measure (ι → C(ℝ≥0, ℝ))}
     {F : Filtration ℝ≥0 (inferInstance : MeasurableSpace (ι → C(ℝ≥0, ℝ)))}

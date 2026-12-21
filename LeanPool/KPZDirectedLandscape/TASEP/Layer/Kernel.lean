@@ -23,8 +23,9 @@ public section
 namespace KPZDirectedLandscape.TASEP
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
+open Classical in
 /-- The correlation kernel on the optional sites of a signed layered ensemble. -/
 @[expose] noncomputable def signedLayerKernel {β γ : Type*} [Fintype β] [Fintype γ]
     [DecidableEq β] [DecidableEq γ]
@@ -32,6 +33,7 @@ open scoped BigOperators Classical ENNReal NNReal Topology
     (_hD : D.det ≠ 0) (_hM : ((B * D⁻¹) * C).det ≠ 0) : Matrix γ γ ℝ :=
   1 - D⁻¹ + D⁻¹ * C * ((B * D⁻¹) * C)⁻¹ * B * D⁻¹
 
+open Classical in
 /-- Adding the optional identity leaves the forced blocks and replaces `-W` by `1 - W`. -/
 theorem signed_layer_add_optional_one {β γ : Type*} [DecidableEq γ]
     (B : Matrix β γ ℝ) (C : Matrix γ β ℝ) (W : Matrix γ γ ℝ) :
@@ -40,6 +42,7 @@ theorem signed_layer_add_optional_one {β γ : Type*} [DecidableEq γ]
   rw [Matrix.fromBlocks_add]
   simp only [zero_add, sub_eq_add_neg]
 
+open Classical in
 /-- The normalizing block determinant is nonzero under the two Schur hypotheses. -/
 theorem signed_layer_det_ne_zero {β γ : Type*} [Fintype β] [Fintype γ]
     [DecidableEq β] [DecidableEq γ]
@@ -48,6 +51,7 @@ theorem signed_layer_det_ne_zero {β γ : Type*} [Fintype β] [Fintype γ]
     (Matrix.fromBlocks 0 B C D).det ≠ 0 :=
   det_schur_fromBlocks_ne_zero 0 B C D hD (by simpa only [sub_zero] using hM)
 
+open Classical in
 /-- Restricting the full inverse to optional sites gives the complement of the layer kernel. -/
 theorem signed_layer_optional_inverse {β γ : Type*} [Fintype β] [Fintype γ]
     [DecidableEq β] [DecidableEq γ]
@@ -63,6 +67,7 @@ theorem signed_layer_optional_inverse {β γ : Type*} [Fintype β] [Fintype γ]
     1 - signedLayerKernel B C D hD hM
   rw [signedLayerKernel, sub_add_eq_sub_sub, sub_sub_cancel]
 
+open Classical in
 /-- The unnormalized sum of signed weights of configurations containing `A`. -/
 theorem signed_layer_correlations {β γ : Type*} [Fintype β] [Fintype γ]
     [DecidableEq β] [DecidableEq γ]

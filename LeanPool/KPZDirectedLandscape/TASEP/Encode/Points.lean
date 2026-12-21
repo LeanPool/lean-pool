@@ -16,13 +16,15 @@ import Mathlib.Probability.ConditionalProbability
 @[expose] public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 /-- An optional point consists of its level and its site in the finite window. -/
 abbrev RectanglePoint (N : ℕ) (L U : ℤ) := Fin N × ↥(Finset.Icc L U)
 
+open Classical in
 /-- The array has an entry at the given level and site. -/
 def arrayHasPoint {N : ℕ} (A : ParticleArray N) (p : Fin N × ℤ) : Prop :=
   ∃ i : Fin (p.1.val + 1), A p.1 i = p.2

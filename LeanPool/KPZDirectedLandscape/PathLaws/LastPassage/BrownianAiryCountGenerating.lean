@@ -52,6 +52,7 @@ end PathLaws
 
 namespace PathLaws.DL
 
+open Classical in
 /-- The count mask in `brownianChamberEntranceHistoryLaw_edge_fredholm_count`
 is one below every threshold. -/
 theorem brownian_count_mask_eq_one_below {r : ℕ} (u z : Fin r → ℝ) (a v : ℝ)
@@ -66,6 +67,7 @@ end PathLaws.DL
 
 namespace PathLaws
 
+open Classical in
 /-- Column Jacobians and diagonal conjugation in a Fredholm coefficient,
 using `Matrix.det_mul_row` and `Matrix.det_mul_column`. -/
 theorem fredholm_det_column_conjugation (m : ℕ) (A : Matrix (Fin m) (Fin m) ℝ)
@@ -86,6 +88,7 @@ end PathLaws
 
 namespace PathLaws
 
+open Classical in
 private theorem affine_volume_map (a b : ℝ) (ha : 0 < a) :
     (volume : Measure ℝ).map (fun x => a * x + b) =
       ENNReal.ofReal a⁻¹ • volume := by
@@ -93,6 +96,7 @@ private theorem affine_volume_map (a b : ℝ) (ha : 0 < a) :
   rw [show (fun x => a * x + b) = (fun x => x + b) ∘ (fun x => a * x) from rfl,
     ← Measure.map_map (by fun_prop) (by fun_prop), Real.map_volume_mul_left ha.ne',
     abs_of_pos (inv_pos.mpr ha), Measure.map_smul _ (by fun_prop), map_add_right_eq_self]
+open Classical in
 /-- The clock-fiber affine Jacobian transports the height coordinates in DOV `T:airy-line`. -/
 theorem affine_count_product_integral {I : Type*} [Fintype I]
     [MeasurableSpace I] [MeasurableSingletonClass I] (m : ℕ)
@@ -201,6 +205,7 @@ end PathLaws
 
 namespace PathLaws.DL
 
+open Classical in
 /-- The finite chamber count formula of
 `brownianChamberEntranceHistoryLaw_hermite_fredholm_count` in the physical
 height coordinate of DOV §2, with the exponential gauge and column Jacobian. -/
@@ -283,6 +288,7 @@ theorem brownianChamberEntranceHistoryLaw_edge_fredholm_count (N k r : ℕ)
   exact ⟨by simpa only [hH] using hHI, fun m => (hcoef m).1,
     by simpa only [hcoeff] using hsum, by simpa only [hH, hcoeff] using hEq⟩
 
+open Classical in
 /-- The three exponential factors in `brownian_positive_time_uniform_bound` and
 `brownian_nonpos_time_uniform_bound` have a square-integrable positive extension
 below the cutoff. -/
@@ -334,6 +340,7 @@ theorem cutoff_exponential_weight_square_integrable
     hleft.congr_fun (fun _ hu => by simp [f, not_le_of_gt (Set.mem_Iio.mp hu)]) measurableSet_Iio
   have hu := hr.union hl
   rwa [Set.Ici_union_Iio, integrableOn_univ] at hu
+open Classical in
 /-- The rationalized stationary coordinate of DOV §2, `T:airy-line`. -/
 theorem edge_stationary_coordinate (n : ℕ) (hn : 0 < n) (y u : ℝ) :
     let h := (n : ℝ) ^ (-(1 / 3 : ℝ))
@@ -494,6 +501,7 @@ theorem brownian_edge_count_cutoff_uniform_bound {k r : ℕ}
     simpa only [hb, ↓reduceIte, abs_zero] using
       mul_nonneg (mul_nonneg (show 0 ≤ 2 * max Cp Cm by positivity) (hw x.2)) (hw x'.2)
 
+open Classical in
 /-- The actual reversed melon evaluations have the ambient chamber history law,
 by DOV SS:brownian and `brownianChamberEntranceContinuousLaw_history`. -/
 theorem brownianMelonLaw_reversed_history (N k : ℕ) (t : ℕ → ℝ≥0)

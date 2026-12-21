@@ -15,15 +15,23 @@ public import LeanPool.KPZDirectedLandscape.PathLaws.KH.Provider.StationaryOCYBu
 
 @[expose] public section
 
-/-! Proof provider for `PathLaws.StationaryOCY.R.shifted_free_energy_zero_temperature`, the frozen anchor
-`PathLaws/Frozen/KH/StationaryOCYBurke/RShiftedFreeEnergyZeroTemperature.lean`. Source: The stationary alpha = 1 input after relabeling B_k,...,B_n: compact-uniform finite-moment convergence at every starting level, including the terminal level where both energies equal B_n; Z, `eq:shifted-zero-temperature-limit`, from R, `FE_blpp`. A general compact set is contained in a compact interval, so no interval condition is added to Zhang's statement. -/
+/-! Proof provider for `PathLaws.StationaryOCY.R.shifted_free_energy_zero_temperature`, the frozen
+anchor
+`PathLaws/Frozen/KH/StationaryOCYBurke/RShiftedFreeEnergyZeroTemperature.lean`. Source: The
+stationary alpha = 1 input after relabeling B_k,...,B_n: compact-uniform finite-moment convergence
+at every starting level, including the terminal level where both energies equal B_n; Z,
+`eq:shifted-zero-temperature-limit`, from R, `FE_blpp`. A general compact set is contained in a
+compact interval, so no interval condition is added to Zhang's statement. -/
 
 open MeasureTheory ProbabilityTheory Set
 open scoped NNReal Topology ENNReal
 
 namespace PathLaws.StationaryOCY.R
 
-/-- The stationary alpha = 1 input after relabeling B_k,...,B_n: compact-uniform finite-moment convergence at every starting level, including the terminal level where both energies equal B_n; Z, `eq:shifted-zero-temperature-limit`, from R, `FE_blpp`. A general compact set is contained in a compact interval, so no interval condition is added to Zhang's statement. -/
+/-- The stationary alpha = 1 input after relabeling B_k,...,B_n: compact-uniform finite-moment
+convergence at every starting level, including the terminal level where both energies equal B_n; Z,
+`eq:shifted-zero-temperature-limit`, from R, `FE_blpp`. A general compact set is contained in a
+compact interval, so no interval condition is added to Zhang's statement. -/
 theorem shifted_free_energy_zero_temperature_provider (n : ℕ+)
     (P : Measure (Model 1 n.val)) [IsProbabilityMeasure P]
     (hB : ∀ i, IsTwoSidedBrownianReal (fun M => M.val i) P)

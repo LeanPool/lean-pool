@@ -80,7 +80,8 @@ theorem measurable_dyadicSpatialCore_eval (p : DyadicSpatialCore) :
     Measurable (fun f : DyadicLandscape => f p.2 ((p.1.1 : ℝ), (p.1.2 : ℝ))) := by
   exact (ContinuousMap.measurable_eval _).comp (measurable_pi_apply _)
 
-/-- The Lean rational-to-whole-sheet step for the extension asserted at DOV lines 2680 and 2735: agreement at rational spatial pairs
+/-- The Lean rational-to-whole-sheet step for the extension asserted at DOV lines 2680 and 2735:
+agreement at rational spatial pairs
 identifies a continuous sheet at every spatial point. -/
 theorem continuumLandscapeSlab_eq_of_rat (g : C(X, ℝ)) (f : DyadicLandscape)
     (I : DyadicInterval)
@@ -150,7 +151,8 @@ def dyadicSpatialCorePoint (p : DyadicSpatialCore) : Y :=
   strictTimeDurationHomeomorph
     (continuumMetricPoint p.1.1 p.1.2 p.2.1.1.1 p.2.1.2.1 p.2.2)
 
-/-- In the duration chart constructed in Lean for the extension at DOV lines 2680 and 2735, a core point has duration equal to end
+/-- In the duration chart constructed in Lean for the extension at DOV lines 2680 and 2735, a core
+point has duration equal to end
 time minus start time. -/
 theorem dyadicSpatialCorePoint_val (p : DyadicSpatialCore) :
     (dyadicSpatialCorePoint p).1 =

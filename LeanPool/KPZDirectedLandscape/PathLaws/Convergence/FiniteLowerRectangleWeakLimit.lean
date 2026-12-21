@@ -59,7 +59,8 @@ theorem measure_eq_of_lower_rectangles {k : ℕ}
   exact h a
 
 /-- At a corner with null coordinate hyperplanes, Portmanteau gives convergence
-of lower rectangle probabilities (`ProbabilityMeasure.tendsto_measure_of_null_frontier_of_tendsto'`). -/
+of lower rectangle probabilities
+(`ProbabilityMeasure.tendsto_measure_of_null_frontier_of_tendsto'`). -/
 theorem tendsto_lower_rectangle_of_tendsto {k : ℕ} {ι : Type*} {L : Filter ι}
     {μ : ProbabilityMeasure (Fin k → ℝ)} {μs : ι → ProbabilityMeasure (Fin k → ℝ)}
     (hlim : Tendsto μs L (𝓝 μ)) (a : Fin k → ℝ)

@@ -24,19 +24,22 @@ import Mathlib.Topology.Algebra.Module.Cardinality
 @[expose] public section
 
 open Filter MeasureTheory Set
-open scoped Classical ENNReal
+open scoped ENNReal
 
 namespace KPZDirectedLandscape.TASEP
 
 open KPZFixedPoint
 
+open Classical in
 abbrev PackedLimitSite (m : ℕ) := Fin m × ℝ
 
+open Classical in
 noncomputable def packedLimitCut {m : ℕ} (b : Fin m → ℝ)
     (K : PackedLimitSite m → PackedLimitSite m → ℝ) :
     PackedLimitSite m → PackedLimitSite m → ℝ :=
   fun u v => if u ∈ Fredholm.thresholdSet b ∧ v ∈ Fredholm.thresholdSet b then K u v else 0
 
+open Classical in
 def PackedLimitRep {m : ℕ} (b : Fin m → ℝ) (K : PackedLimitSite m → PackedLimitSite m → ℝ)
     (M : ℝ) : Prop :=
   ∃ (Θ : Type) (s : MeasurableSpace Θ) (f : @RankOneFamily (PackedLimitSite m) Θ s),
@@ -44,6 +47,7 @@ def PackedLimitRep {m : ℕ} (b : Fin m → ℝ) (K : PackedLimitSite m → Pack
       @rankOneKernel _ Θ s f = packedLimitCut b K ∧
       @rankOneMass _ Θ _ s (fredholmMeasure b) f = M
 
+open Classical in
 theorem packedLimitRep_congr {m : ℕ} {b : Fin m → ℝ}
     {K L : PackedLimitSite m → PackedLimitSite m → ℝ} {M : ℝ}
     (h : PackedLimitRep b K M)
@@ -58,6 +62,7 @@ theorem packedLimitRep_congr {m : ℕ} {b : Fin m → ℝ}
     exact he u h.1 v h.2
   · rfl
 
+open Classical in
 theorem packedLimitRep_add {m : ℕ} {b : Fin m → ℝ}
     {K L : PackedLimitSite m → PackedLimitSite m → ℝ} {M N : ℝ}
     (hK : PackedLimitRep b K M) (hL : PackedLimitRep b L N) :
@@ -73,6 +78,7 @@ theorem packedLimitRep_add {m : ℕ} {b : Fin m → ℝ}
   simp only [Pi.add_apply, packedLimitCut]
   split <;> simp only [zero_add]
 
+open Classical in
 theorem packedLimitRep_zero {m : ℕ} (b : Fin m → ℝ) :
     PackedLimitRep b 0 0 := by
   let f : RankOneFamily (PackedLimitSite m) Unit := ⟨0, 0, 0⟩
@@ -86,6 +92,7 @@ theorem packedLimitRep_zero {m : ℕ} (b : Fin m → ℝ) :
     simp [f, rankOneKernel, packedLimitCut]
   · simp [f, rankOneMass]
 
+open Classical in
 theorem packedLimitRep_nonneg {m : ℕ} {b : Fin m → ℝ}
     {K : PackedLimitSite m → PackedLimitSite m → ℝ} {M : ℝ} (h : PackedLimitRep b K M) :
     0 ≤ M := by
@@ -94,6 +101,7 @@ theorem packedLimitRep_nonneg {m : ℕ} {b : Fin m → ℝ}
   rw [← hm]
   exact rankOneMass_nonneg _ f
 
+open Classical in
 theorem packedLimitRep_factors {m : ℕ} (b : Fin m → ℝ) {Θ : Type} [MeasurableSpace Θ]
     (ν : Measure Θ) [SigmaFinite ν] (A B : Θ → PackedLimitSite m → ℝ)
     (hA : Measurable (Function.uncurry A)) (hB : Measurable (Function.uncurry B))
@@ -151,6 +159,7 @@ theorem packedLimitRep_factors {m : ℕ} (b : Fin m → ℝ) {Θ : Type} [Measur
   · change (∫ p, rankOneWeight (fredholmMeasure b) f p ∂ν) = _
     simp only [hw]
 
+open Classical in
 theorem packedLimitRep_signed {m : ℕ} (b : Fin m → ℝ) {Θ : Type} [MeasurableSpace Θ]
     (ν : Measure Θ) [SigmaFinite ν] (A B : Θ → PackedLimitSite m → ℝ)
     (hA : Measurable (Function.uncurry A)) (hB : Measurable (Function.uncurry B))
@@ -172,6 +181,7 @@ theorem packedLimitRep_signed {m : ℕ} (b : Fin m → ℝ) {Θ : Type} [Measura
   intro u _ v _
   simp only [neg_mul, integral_neg]
 
+open Classical in
 theorem packedLimit_hitMeasure_ae {Ω : Type} [MeasurableSpace Ω] (ν : Measure Ω)
     (H : ℝ → Ω → Option (ℝ × ℝ))
     (hH : ∀ {V : Type} [MeasurableSpace V] (G : HitPoint → V), Measurable G →
@@ -195,6 +205,7 @@ theorem packedLimit_hitMeasure_ae {Ω : Type} [MeasurableSpace Ω] (ν : Measure
   simpa only [F, lintegral_indicator hS.compl, lintegral_const, Measure.restrict_apply_univ,
     one_mul] using he
 
+open Classical in
 theorem packedLimit_hitMeasure_sigmaFinite {Ω : Type} [MeasurableSpace Ω] (ν : Measure Ω)
     [IsProbabilityMeasure ν] (H : ℝ → Ω → Option (ℝ × ℝ))
     (hH : ∀ {V : Type} [MeasurableSpace V] (G : HitPoint → V), Measurable G →
@@ -231,11 +242,13 @@ theorem packedLimit_hitMeasure_sigmaFinite {Ω : Type} [MeasurableSpace Ω] (ν 
     obtain ⟨n, hn⟩ := exists_nat_ge |p.1|
     exact mem_iUnion.mpr ⟨n, abs_le.mp hn⟩
 
+open Classical in
 theorem packedLimit_hitCore_measurable (R : ℝ) : MeasurableSet (hitCore R) :=
   (measurableSet_lt continuous_fst.abs.measurable measurable_const).inter
     ((measurableSet_lt (continuous_fst.comp continuous_snd).abs.measurable measurable_const).inter
       (measurableSet_lt (continuous_snd.comp continuous_snd).abs.measurable measurable_const))
 
+open Classical in
 theorem packedLimit_core_radius {k : ℕ} (h : PackedWedge k) (R₀ : ℝ) :
     ∃ R : ℝ, R₀ ≤ R ∧ 0 < R ∧ continuumHitMeasure h (frontier (hitCore R)) = 0 := by
   let ν := continuumHitMeasure h
@@ -257,6 +270,7 @@ theorem packedLimit_core_radius {k : ℕ} (h : PackedWedge k) (R₀ : ℝ) :
   refine measure_mono_null (fun p hp => ?_) (le_zero_iff.mp (not_lt.mp hgood))
   simpa only [frontier_Iio] using hf.frontier_preimage_subset (Iio R) hp
 
+open Classical in
 theorem packedLimit_discreteHit_bounds {k m : ℕ} (h : PackedWedge k)
     (r : Positive) (ξ b : Fin m → ℝ) (R : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ ε in positiveAtZero,
@@ -336,6 +350,7 @@ theorem packedLimit_discreteHit_bounds {k m : ℕ} (h : PackedWedge k)
         (mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr h₁) hK)
       exact mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr ha0) hx
 
+open Classical in
 theorem packedLimit_continuumHit_square {k m : ℕ} (h : PackedWedge k)
     (r : Positive) (ξ b : Fin m → ℝ) (p : HitPoint) :
     Integrable (fun u => continuumHittingFactor h r ξ p u ^ 2) (fredholmMeasure b) ∧

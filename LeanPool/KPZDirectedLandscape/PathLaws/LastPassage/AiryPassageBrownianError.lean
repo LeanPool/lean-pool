@@ -384,7 +384,7 @@ theorem brownian_varianceTwo_passage_error_sum {Ω : Type*} [MeasurableSpace Ω]
             h)
       _ = ENNReal.ofReal ((μ n).real E) := (ofReal_measureReal (measure_ne_top (μ n) E)).symm
       _ ≤ _ := ENNReal.ofReal_le_ofReal hh
-  exact lt_of_le_of_lt (ENNReal.tsum_le_tsum hbound) hsum.tsum_ofReal_lt_top
+  exact lt_of_le_of_lt (tsum_le_tsum hbound) hsum.tsum_ofReal_lt_top
 
 /-- The Brownian input `hH` of `airy_passage_optimized_summable_error` follows
 from `brownian_varianceTwo_passage_error_sum` for every logarithmic exponent

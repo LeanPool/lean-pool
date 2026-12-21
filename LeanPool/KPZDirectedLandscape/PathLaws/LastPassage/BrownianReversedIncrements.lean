@@ -23,21 +23,24 @@ namespace PathLaws
 def reversedIncrementPath (a : ℝ) (w : C(ℝ, ℝ)) : C(ℝ, ℝ) :=
   -(reanchorPath a w).comp ⟨fun t => -t, continuous_neg⟩
 
-/-- The reversed path evaluates to the original increment with reversed endpoints. Brownian tail route, Steps 1 and 4. -/
+/-- The reversed path evaluates to the original increment with reversed endpoints. Brownian tail
+route, Steps 1 and 4. -/
 theorem reversedIncrementPath_apply (a : ℝ) (w : C(ℝ, ℝ)) (t : ℝ) :
     reversedIncrementPath a w t = w a - w (a - t) := by
   simp only [reversedIncrementPath, ContinuousMap.neg_apply, ContinuousMap.coe_comp,
     Function.comp_apply, reanchorPath, ContinuousMap.coe_mk]
   rw [neg_sub, show -t + a = a - t by ring]
 
-/-- Reversal of increments is continuous in the compact-open topology. Brownian tail route, Steps 1 and 4. -/
+/-- Reversal of increments is continuous in the compact-open topology. Brownian tail route, Steps 1
+and 4. -/
 theorem continuous_reversedIncrementPath (a : ℝ) :
     Continuous (reversedIncrementPath a) := by
   exact ((ContinuousMap.continuous_precomp (Z := ℝ)
     (⟨fun t : ℝ => -t, continuous_neg⟩ : C(ℝ, ℝ))).comp
     (continuous_reanchorPath_provider a)).neg
 
-/-- Reversed increments retain the standard two-sided Brownian path law. Brownian tail route, Steps 1 and 4. -/
+/-- Reversed increments retain the standard two-sided Brownian path law. Brownian tail route, Steps
+1 and 4. -/
 theorem IsTwoSidedBrownianReal.reversed_increments
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
     {B : Ω → C(ℝ, ℝ)} (hB : IsTwoSidedBrownianReal B P) (a : ℝ) :
@@ -77,7 +80,8 @@ theorem reversedIncrementHalfPath_apply (a : ℝ) (w : C(ℝ, ℝ)) (t : ℝ≥0
     reversedIncrementHalfPath a w t = w a - w (a - t) :=
   reversedIncrementPath_apply a w t
 
-/-- The forward and reversed half-paths are independent standard Brownian paths. Brownian tail route, Steps 1 and 4. -/
+/-- The forward and reversed half-paths are independent standard Brownian paths. Brownian tail
+route, Steps 1 and 4. -/
 theorem IsTwoSidedBrownianReal.independent_increment_half_paths
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
     {B : Ω → C(ℝ, ℝ)} (hB : IsTwoSidedBrownianReal B P) (a : ℝ) :

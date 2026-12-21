@@ -21,20 +21,23 @@ Interlacing additionally requires the child on its left to be strictly smaller.
 @[expose] public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 /-- The weak comparison with the child on the right. -/
 def arrayRelaxed {N : ℕ} (A : ParticleArray N) : Prop :=
   ∀ (n : Fin N) (hn : n.val + 1 < N) (i : Fin (n.val + 1)),
     A n i ≤ A ⟨n.val + 1, hn⟩ i.succ
 
+open Classical in
 /-- The two adjacent comparisons for interlacing. -/
 def arrayInterlaces {N : ℕ} (A : ParticleArray N) : Prop :=
   arrayRelaxed A ∧ ∀ (n : Fin N) (hn : n.val + 1 < N) (i : Fin (n.val + 1)),
     A ⟨n.val + 1, hn⟩ i.castSucc < A n i
 
+open Classical in
 theorem strictMono_arrayRow {N : ℕ} (A : ParticleArray N) (hA : arrayInterlaces A)
     (n : Fin N) : StrictMono (A n) := by
   obtain ⟨k, hk⟩ := n
@@ -47,6 +50,7 @@ theorem strictMono_arrayRow {N : ℕ} (A : ParticleArray N) (hA : arrayInterlace
     exact Fin.strictMono_iff_lt_succ.mpr fun i =>
       (hA.2 ⟨k, by omega⟩ hk i).trans_le (hA.1 ⟨k, by omega⟩ hk i)
 
+open Classical in
 theorem strictMono_arrayTop {N : ℕ} (A : ParticleArray N) (hA : arrayInterlaces A) :
     StrictMono (arrayTop A) := by
   cases N with
@@ -55,6 +59,7 @@ theorem strictMono_arrayTop {N : ℕ} (A : ParticleArray N) (hA : arrayInterlace
     intro i j hij
     exact strictMono_arrayRow A hA (Fin.last N) hij
 
+open Classical in
 theorem strictAnti_arrayEdge {N : ℕ} (A : ParticleArray N) (hA : arrayInterlaces A) :
     StrictAnti (arrayEdge A) := by
   cases N with

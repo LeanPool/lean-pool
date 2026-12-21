@@ -19,10 +19,11 @@ regrouping any signed series. -/
 
 public section
 
-open scoped BigOperators Classical
+open scoped BigOperators
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 theorem rowTail_summable_increment_majorant (k : ℕ) {B : ℕ → ℝ}
     (hB : ∀ m, 0 ≤ B m) (h : Summable (fun m : ℕ => (1 + (m : ℝ)) ^ k * B m)) :
     Summable (fun d : Fin k → ℕ => B (∑ j, d j)) := by

@@ -16,10 +16,11 @@ import LeanPool.KPZDirectedLandscape.TASEP.Newton.Pascal
 
 public section
 
-open scoped BigOperators Classical
+open scoped BigOperators
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 theorem polyHit_qBar_polynomial (m : ℕ+) (w : ℤ) :
     ∃ p : Polynomial ℝ, ∀ z : ℤ, qBar m w z = (2 : ℝ) ^ z * p.eval (z : ℝ) := by
   refine ⟨Polynomial.C ((2 : ℝ) ^ (-w)) *

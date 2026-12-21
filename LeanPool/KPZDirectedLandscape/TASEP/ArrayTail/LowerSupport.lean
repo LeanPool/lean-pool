@@ -16,10 +16,11 @@ import LeanPool.KPZDirectedLandscape.TASEP.FCoeff.NegativeMode
 public section
 
 open Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private theorem bfpsTerminal_eq_zero_below_floor {N : ℕ} (t : ℝ≥0) (y : Config N)
     {L z : ℤ} (hL : ∀ j : Fin N, L ≤ y.val j - (N : ℤ)) (hz : z < L)
     (j : Fin N) : bfpsTerminal t y z j = 0 := by
@@ -27,6 +28,7 @@ private theorem bfpsTerminal_eq_zero_below_floor {N : ℕ} (t : ℝ≥0) (y : Co
   have hfloor := hL j
   rw [bfpsTerminal, schutzF_eq_zero_of_lt (by omega) (by omega), mul_zero]
 
+open Classical in
 /-- A terminal coordinate below the common floor gives a zero row. -/
 theorem arrayTerminalWeight_bfps_eq_zero_below_floor {N : ℕ} (t : ℝ≥0) (y : Config N)
     {L : ℤ} (hL : ∀ j : Fin N, L ≤ y.val j - (N : ℤ))
@@ -37,6 +39,7 @@ theorem arrayTerminalWeight_bfps_eq_zero_below_floor {N : ℕ} (t : ℝ≥0) (y 
   intro j
   exact bfpsTerminal_eq_zero_below_floor t y hL hi j
 
+open Classical in
 /-- A finite configuration admits a common integer floor for every mode. -/
 theorem exists_bfps_common_floor {N : ℕ} (y : Config N) :
     ∃ L : ℤ, ∀ j : Fin N, L ≤ y.val j - (N : ℤ) := by

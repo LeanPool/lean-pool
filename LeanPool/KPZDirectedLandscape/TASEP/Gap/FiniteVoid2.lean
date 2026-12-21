@@ -19,10 +19,11 @@ import Mathlib.Probability.ConditionalProbability
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 theorem tendsto_rectangle_gap_weight_div {N m : ℕ} (t : ℝ≥0) (y : Config N)
     (labels : Fin m ↪ Fin N) (a : Fin m → ℝ) (L : ℤ)
     (hL : ∀ j : Fin N, L ≤ y.val j - (N : ℤ)) :

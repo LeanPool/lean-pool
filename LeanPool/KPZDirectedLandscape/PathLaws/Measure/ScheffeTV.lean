@@ -71,7 +71,7 @@ theorem tendsto_totalVariation_of_ae_tendsto_density
       Measure.variation_withDensityᵥ (f := fun x ↦ f n x - g x) ((hf n).sub hg),
       withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ]
     simpa only [Real.norm_eq_abs] using
-      (ofReal_integral_norm_eq_lintegral_enorm (f := fun x ↦ f n x - g x) ((hf n).sub hg)).symm
+      (ofReal_integral_norm_eq_lintegral_eNorm (f := fun x ↦ f n x - g x) ((hf n).sub hg)).symm
   simp_rw [h_compare]
   have h_ofReal : Tendsto ENNReal.ofReal (𝓝 (0 : ℝ)) (𝓝 0) := by
     rw [← ENNReal.ofReal_zero]

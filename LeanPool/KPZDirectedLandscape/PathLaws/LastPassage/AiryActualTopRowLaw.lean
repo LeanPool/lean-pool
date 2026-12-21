@@ -226,6 +226,7 @@ theorem airy_actualTopRow_scalar_pgf (Q : ℕ → ProbabilityMeasure LineEnsembl
   simpa only [Finset.prod_pow_eq_pow_sum, Fin.prod_univ_one] using h
 
 
+open Classical in
 /-- Labelwise translations preserve counting times Lebesgue measure. This is
 the unit-slope coordinate change of `affine_count_product_integral`. -/
 theorem measurePreserving_labelHeightTranslation {k : ℕ} (d : Fin k → ℝ) :
@@ -368,6 +369,7 @@ theorem airy_actualTopRow_upper_cdf
   exact hrectangle.trans hseries
 
 
+open Classical in
 /-- The actual detrended top-row law is stationary under all real shifts and
 ergodic under both unit shifts, as used in DOV `P:uniq-sheet`, which cites
 Prähofer–Spohn (5.15) for these properties. The

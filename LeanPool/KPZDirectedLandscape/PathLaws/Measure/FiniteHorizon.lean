@@ -78,9 +78,9 @@ instance (T : ℝ≥0) : NullSingletonClass (occupationTimeMeasure T) := by
   constructor
   intro u
   apply le_antisymm _ bot_le
-  exact (Measure.comap_apply_le (fun v : Iic T => (v.1 : ℝ)) volume
-    (measurableSet_singleton u).nullMeasurableSet).trans (by simp only [Set.image_singleton,
-      measure_singleton]; exact le_rfl)
+  refine (Measure.comap_apply_le (fun v : Iic T => (v.1 : ℝ)) volume
+    (measurableSet_singleton u).nullMeasurableSet).trans ?_
+  simp
 
 /-- The finite-horizon time measure gives an ordered interval its ordinary
 Lebesgue length, including the zero-horizon case; [BI-3.4a]. -/

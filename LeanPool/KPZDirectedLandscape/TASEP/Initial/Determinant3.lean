@@ -17,10 +17,11 @@ separation per step in the reversed labels. -/
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 theorem tasep_rev_spacing {N : ℕ} (z : Config N) {a b : Fin N} (hab : a ≤ b) :
     z.val a.rev + ((b.val : ℤ) - a.val) ≤ z.val b.rev := by
   cases N with

@@ -70,11 +70,13 @@ noncomputable def nqrEpiHitIntegrand (h : FiniteWedge) (t : Ioi (0 : ℝ)) (x v 
     nqrAiryOp t (x - sInf (nqrEpiHitSet h v f)) (v + f (sInf (nqrEpiHitSet h v f))) u
   else 0
 
+open Classical in
 /-- `S^{epi(−h₀⁻)}_{−t,x}(v,u) = E_{B(0)=v}[S_{−t,x−τ}(B(τ),u) 1_{τ<∞}]`, `B` a Brownian motion
 with diffusion coefficient `2` (arXiv:2002.02922v3, §3, display before (3.1)). -/
 noncomputable def nqrEpiHitKernel (h : FiniteWedge) (t : Ioi (0 : ℝ)) (x v u : ℝ) : ℝ :=
   ∫ f, nqrEpiHitIntegrand h t x v u f ∂(Brownian.brownianLaw 2 0 : Measure C(ℝ, ℝ))
 
+open Classical in
 /-- NQR's KPZ fixed point kernel (3.1),
 `K^FP_t(x_i,·;x_j,·) = −e^{(x_i−x_j)∂²} 1_{x_i>x_j} + (S_{−t,x_i})^* S^{epi(−h₀⁻)}_{−t,−x_j}`,
 on `{x_1,…,x_m} × ℝ` (heat exponent as derived in the proof of Prop. 3.2, see the module note). -/
@@ -83,25 +85,30 @@ noncomputable def nqrLimitKernel {m : ℕ} (h : FiniteWedge) (t : Ioi (0 : ℝ))
   (∫ z, nqrAiryOp t (x p.1) z p.2 * nqrEpiHitKernel h t (-x q.1) z q.2) -
     if hpq : x q.1 < x p.1 then heatKernel ⟨x p.1 - x q.1, sub_pos.mpr hpq⟩ p.2 q.2 else 0
 
+open Classical in
 /-- Counting measure times Lebesgue measure on `{(i,u) | u ≤ −a_i}`: the range of `χ̄_{−a}`. -/
 noncomputable def nqrFredholmMeasure {m : ℕ} (a : Fin m → ℝ) : Measure (Fin m × ℝ) :=
   (Measure.count.prod volume).restrict {p | p.2 ≤ -a p.1}
 
+open Classical in
 /-- The Fredholm series of `det(I − χ̄_{−a} K χ̄_{−a})` on `L²({x_1,…,x_m} × ℝ)`. -/
 noncomputable def nqrFredholmSeries {m : ℕ} (a : Fin m → ℝ)
     (K : Fin m × ℝ → Fin m × ℝ → ℝ) : ℝ :=
   ∑' k : ℕ, (-1 : ℝ) ^ k / (k.factorial : ℝ) *
     ∫ z, Fredholm.minor K z ∂Fredholm.tupleMeasure (nqrFredholmMeasure a) k
 
+open Classical in
 /-- NQR (3.2) for a one-sided finite wedge: `det(I − χ̄_{−a} K^FP_t χ̄_{−a})`. -/
 noncomputable def nqrFpCdf {m : ℕ} (h : FiniteWedge) (t : Ioi (0 : ℝ))
     (x a : Fin m → ℝ) : ℝ :=
   nqrFredholmSeries a (nqrLimitKernel h t x)
 
+open Classical in
 /-- The rightmost site of a finite wedge. -/
 noncomputable def nqrRightmostSite (h : FiniteWedge) : ℝ :=
   h.sites.max' h.nonempty
 
+open Classical in
 /-- NQR (3.2) for a finite wedge supported in `(−∞, c]`, `c` its rightmost site, recovered from
 the one-sided formula by spatial invariance: the wedge and the observation points are shifted
 by `−c` (arXiv:2002.02922v3, §3, sentence after (3.2)). -/

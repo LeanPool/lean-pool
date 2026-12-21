@@ -134,7 +134,7 @@ private theorem spatial_bilinear_four_memLp {Ω : Type*} [MeasurableSpace Ω]
     h₀.coeFn_toLp h₁.coeFn_toLp h₂.coeFn_toLp h₃.coeFn_toLp u v
   have hbound : eLpNorm (fun ω => temporalGridBilinear (f₀ ω) (f₁ ω) (f₂ ω) (f₃ ω) u v) p μ
     ≤ ENNReal.ofReal K := by
-    rw [← eLpNorm_congr_ae hW, ← Lp.enorm_def, ← ofReal_norm]
+    rw [← eLpNorm_congr_ae hW, ← Lp.eNorm_def, ← ofReal_norm]
     exact ENNReal.ofReal_le_ofReal hnorm
   exact ⟨lt_of_le_of_lt hbound ENNReal.ofReal_lt_top, hbound⟩
 

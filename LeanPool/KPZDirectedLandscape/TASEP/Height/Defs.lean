@@ -23,13 +23,15 @@ The height and its label threshold use the scaling of MQR (3.1).
 @[expose] public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 noncomputable def latticeObservation {k : ℕ} (h : PackedWedge k) (ε : Positive) (x : ℝ) : ℤ :=
   ⌊2 * (x + h.time 0) / ε.val⌋
 
+open Classical in
 /-- The ceiling of the number of particles required at or to the right of the
 observation point. It is an integer before the small-mesh restriction. -/
 noncomputable def observationLabel {k : ℕ} (h : PackedWedge k) (ε t : Positive)
@@ -38,6 +40,7 @@ noncomputable def observationLabel {k : ℕ} (h : PackedWedge k) (ε t : Positiv
     latticeObservation h ε x + t.val / (ε.val * Real.sqrt ε.val) -
     a / Real.sqrt ε.val) / 2⌉
 
+open Classical in
 /-- MQR (3.1), at the integer lattice point below the rescaled abscissa.
 The real-space frame is shifted back by the location of the rightmost peak. -/
 noncomputable def packedHeight {k : ℕ} (h : PackedWedge k) (ε t : Positive)

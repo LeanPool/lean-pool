@@ -22,10 +22,11 @@ is the sum of the left-shift differences, in configuration-label order. -/
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 theorem hasDerivAt_schutzDet_free {N : ℕ} (y : Config N) (x : Fin N → ℤ)
     {t : ℝ} (ht : 0 < t) :
     HasDerivAt (fun s : ℝ => schutzDet s.toNNReal y x)

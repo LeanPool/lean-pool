@@ -20,8 +20,9 @@ public import LeanPool.KPZDirectedLandscape.PathLaws.Measure.FiniteEvaluationExt
 namespace PathLaws
 
 open Filter MeasureTheory ProbabilityTheory Set
-open scoped Topology Classical
+open scoped Topology
 
+open Classical in
 /-- Tightness and dense finite evaluation convergence identify continuous path laws;
 the uniqueness step is `eq_of_finset_eval_map_eq_on_dense`. -/
 theorem tendsto_compact_path_laws_of_tight_of_dense_fdd
@@ -56,6 +57,7 @@ theorem tendsto_compact_path_laws_of_tight_of_dense_fdd
   intro F
   exact congrArg ProbabilityMeasure.toMeasure (hm F)
 
+open Classical in
 /-- Billingsley, Theorem 7.1: tightness and finite evaluation convergence identify
 convergence of continuous path laws. -/
 theorem tendsto_of_isTightMeasureSet_of_tendsto_finset_marginals_provider :

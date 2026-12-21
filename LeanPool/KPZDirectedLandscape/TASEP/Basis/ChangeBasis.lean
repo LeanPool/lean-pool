@@ -21,15 +21,17 @@ import Mathlib.Topology.Algebra.InfiniteSum.Ring
 @[expose] public section
 
 open MeasureTheory ProbabilityTheory Set Filter Polynomial
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 /-- Dual column with the center factor restored and the site conjugation removed. -/
 noncomputable def bfpsDualColumn {N : ℕ} (t : ℝ) (y : Config N) (n : Fin N) (z : ℤ)
     (j : Fin N) : ℝ :=
   if hj : j ≤ n then (2 : ℝ) ^ (y.val j - z) * phiMode t y n j hj z else 0
 
+open Classical in
 theorem bfps_dual_column_is_polynomial {N : ℕ} (t : ℝ) (y : Config N) (n j : Fin N) :
     ∃ p : Polynomial ℝ, p.natDegree ≤ n.val ∧ ∀ z : ℤ,
       bfpsDualColumn t y n z j = p.eval (z : ℝ) := by
@@ -41,6 +43,7 @@ theorem bfps_dual_column_is_polynomial {N : ℕ} (t : ℝ) (y : Config N) (n j :
       sub_add_cancel, eval_mul, eval_C]
   · exact ⟨0, by simp, fun z => by rw [bfpsDualColumn, dite_eq_right hj, eval_zero]⟩
 
+open Classical in
 theorem hasSum_bfps_dual_column_pairing {N : ℕ} (t : ℝ) (y : Config N)
     (n j k : Fin N) (hk : k ≤ n) :
     HasSum (fun z : ℤ => bfpsDualColumn t y n z j *
@@ -61,6 +64,7 @@ theorem hasSum_bfps_dual_column_pairing {N : ℕ} (t : ℝ) (y : Config N)
     simp only [bfpsDualColumn, dite_eq_right hj, zero_mul, ite_eq_right hkj]
     simp
 
+open Classical in
 private theorem bfps_level_moment_det_ne_zero {N : ℕ} (t : ℝ≥0) (y : Config N)
     (n : Fin N) :
     ((bfpsMomentLimit t y).submatrix (fun i : Finset.Iic n => i.val)
@@ -72,6 +76,7 @@ private theorem bfps_level_moment_det_ne_zero {N : ℕ} (t : ℝ≥0) (y : Confi
   simp only [Matrix.submatrix_apply, bfps_moment_limit_diag, Finset.prod_const_one]
   exact one_ne_zero
 
+open Classical in
 /-- The available moments distinguish polynomials at the observation level. -/
 theorem bfps_polynomial_eq_zero_of_moments {N : ℕ} (t : ℝ≥0) (y : Config N) (n : Fin N)
     (p : Polynomial ℝ) (hp : p.natDegree ≤ n.val)

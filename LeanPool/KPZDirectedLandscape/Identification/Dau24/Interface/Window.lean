@@ -114,8 +114,10 @@ a window length `ℓ > 0` there are `C, c > 0` and a probability `ρ` on drifts 
           (P : Measure LineEnsemble).map (airyIncrementWindow ℓ 0) U ≤
             ENNReal.ofReal C * ∫⁻ σ, driftedWienerWindowLaw ℓ σ U ∂ρ
 
-/-- U7m on every window `[a, a + ℓ]`. Here `C`, `c` and `ρ` may depend on `a`, so this is not the form
-DZ §4 needs at a moving window: there, apply `U7mStatement` at `a = 0` (or on one large fixed window)
+/-- U7m on every window `[a, a + ℓ]`. Here `C`, `c` and `ρ` may depend on `a`, so this is not the
+form
+DZ §4 needs at a moving window: there, apply `U7mStatement` at `a = 0` (or on one large fixed
+window)
 and recentre with `map_airyIncrementWindow_shift`, which shifts the drift by `-2a`. -/
 @[expose] def U7mWindowStatement : Prop :=
   ∀ P : ProbabilityMeasure LineEnsemble, IsParabolicAiryLineEnsembleLaw P →

@@ -22,10 +22,11 @@ and with the time-zero determinant included. -/
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 theorem mqr_discrete_gap {N m : ℕ} (t : ℝ≥0) (y : Config N)
     (labels : Fin m ↪ Fin N) (a : Fin m → ℝ) :
     let K := fun u v : Fin m × ℤ => hittingKernel t y (labels u.1, u.2) (labels v.1, v.2)
@@ -41,6 +42,7 @@ theorem mqr_discrete_gap {N m : ℕ} (t : ℝ≥0) (y : Config N)
   refine ⟨hK, hdet.trans ?_⟩
   exact congrArg Fredholm.detOneSub (Subtype.ext heq)
 
+open Classical in
 theorem mqr_discrete_gap_zero {N m : ℕ} (y : Config N) (labels : Fin m ↪ Fin N)
     (a : Fin m → ℝ) :
     let K := fun u v : Fin m × ℤ => hittingKernel 0 y (labels u.1, u.2) (labels v.1, v.2)

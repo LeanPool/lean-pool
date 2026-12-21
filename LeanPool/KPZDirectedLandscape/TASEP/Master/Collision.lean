@@ -17,15 +17,17 @@ in the Schütz matrix. -/
 @[expose] public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 /-- The matrix defining the Schütz determinant in increasing spatial order. -/
 noncomputable def schutzMasterMatrix {N : ℕ} (t : ℝ≥0) (y : Config N)
     (x : Fin N → ℤ) : Matrix (Fin N) (Fin N) ℝ :=
   fun i j => schutzF ((i.val : ℤ) - j.val) t (x i.rev - y.val j.rev)
 
+open Classical in
 theorem schutzMasterMatrix_update {N : ℕ} (t : ℝ≥0) (y : Config N)
     (x : Fin N → ℤ) (i : Fin N) (a : ℤ) :
     schutzMasterMatrix t y (Function.update x i a) =

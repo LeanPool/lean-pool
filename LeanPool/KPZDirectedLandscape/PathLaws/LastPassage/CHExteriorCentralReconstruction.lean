@@ -259,7 +259,8 @@ noncomputable def chExteriorCentralObserve {n : ℕ} {s t T : ℝ}
     PathLaws.brownianBridgePath hst (p j ⟨s, hs.le, (hst.trans htT).le⟩)
       (p j ⟨t, (hs.trans hst).le, htT.le⟩) (ContinuousMap.const NNReal 0))
 
-/-- The observation of `ch_brownian_bridge_vector_exterior_central_split_law` has zero residual endpoints. -/
+/-- The observation of `ch_brownian_bridge_vector_exterior_central_split_law` has zero residual
+endpoints. -/
 theorem chExteriorCentralObserve_compatible {n : ℕ} {s t T : ℝ}
     (hs : 0 < s) (hst : s < t) (htT : t < T)
     (p : Fin (n + 1) → C(Icc (0 : ℝ) T, ℝ)) :

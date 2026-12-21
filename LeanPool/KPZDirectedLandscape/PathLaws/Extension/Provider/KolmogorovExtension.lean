@@ -24,16 +24,18 @@ The content extension step in Tao, 275A Notes 2, Theorem 10 and Exercise 9.
 namespace PathLaws
 
 open Filter MeasureTheory Set
-open scoped Topology Classical ENNReal NNReal
+open scoped Topology ENNReal NNReal
 universe u v
 
-/-- Tao, Notes 2, Theorem 10 and Exercise 9: every standard-Borel projective probability family has one product extension. -/
+/-- A projective probability family on standard Borel spaces has a unique product extension.
+See Tao, Notes 2, Theorem 10 and Exercise 9. -/
 theorem existsUnique_projective_limit_probability_measure_provider :
     ∀ (ι : Type u) (α : ι → Type v) [∀ i, MeasurableSpace (α i)]
       [∀ i, StandardBorelSpace (α i)],
     ∀ (P : ∀ F : Finset ι, Measure (∀ i : F, α i)) [∀ F, IsProbabilityMeasure (P F)],
       IsProjectiveMeasureFamily P →
       ∃! μ : Measure (∀ i, α i), IsProbabilityMeasure μ ∧ IsProjectiveLimit μ P := by
+  classical
   intro ι α _ _ P _ hP
   -- Continuity at the empty set makes the cylinder content countably additive.
   have hsub : (projectiveFamilyContent hP).IsSigmaSubadditive :=

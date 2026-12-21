@@ -21,10 +21,11 @@ counts is the expectation under their convolution.
 public section
 
 open MeasureTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 theorem semigroup_count_convolution (μ ν : Measure ℕ) [SFinite ν] (f : ℕ → ℝ≥0∞) :
     (∑' k : ℕ, ∑' l : ℕ, (μ {k} * ν {l}) * f (k + l)) =
       ∑' n : ℕ, (μ ∗ ν) {n} * f n := by

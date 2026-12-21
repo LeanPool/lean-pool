@@ -34,7 +34,7 @@ theorem bounded_gradient_test_lipschitz {m : ℕ} (test : BoundedGradientTest m)
   obtain ⟨C, hC⟩ := test.property.2
   let B : ℝ≥0 := ⟨max C 0, le_max_right _ _⟩
   -- The uniform differential bound controls differences along line segments.
-  refine ⟨B, lipschitzWith_of_nnnorm_fderiv_le
+  refine ⟨B, lipschitzWith_of_nnNorm_fderiv_le
     (test.property.1.differentiable one_ne_zero) ?_⟩
   intro u
   exact_mod_cast (hC u).trans (le_max_left C 0)

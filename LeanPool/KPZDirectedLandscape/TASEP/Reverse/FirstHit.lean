@@ -16,10 +16,11 @@ import LeanPool.KPZDirectedLandscape.TASEP.QPower.Extended
 
 public section
 
-open scoped BigOperators Classical
+open scoped BigOperators
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private theorem reverse_hitPay_zero_below (lower : ℤ) (bs p : List ℤ)
     (hb : ∀ b ∈ bs, lower ≤ b) (hp : ∀ w ∈ p, w ≤ lower) :
     reverseHitPay bs p = 0 := by
@@ -34,6 +35,7 @@ private theorem reverse_hitPay_zero_below (lower : ℤ) (bs p : List ℤ)
       exact ih p (fun c hc => hb c (List.mem_cons_of_mem _ hc))
         (fun v hv => hp v (List.mem_cons_of_mem _ hv))
 
+open Classical in
 private theorem reverse_downPay_hit_eq_zero_below {lower x : ℤ} (z : ℤ) (bs : List ℤ)
     (hb : ∀ b ∈ bs, lower ≤ b) (hx : x ≤ lower) :
     reverseDownPay z bs.length x (reverseHitPay bs) = 0 := by
@@ -42,6 +44,7 @@ private theorem reverse_downPay_hit_eq_zero_below {lower x : ℤ} (z : ℤ) (bs 
   intro p _ hle
   exact reverse_hitPay_zero_below lower bs p hb (fun w hw => (hle w hw).trans hx)
 
+open Classical in
 /-- The first hit leaves a free bridge to the endpoint, on the wedge where the extended
 kernel agrees with the geometric kernel. -/
 theorem reverse_downPay_eq_strictHitSum (lower z x : ℤ) (bs : List ℤ)

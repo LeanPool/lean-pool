@@ -19,10 +19,11 @@ and BFPS Lemma 3.1. Both configuration labels are reversed from `Config`. -/
 @[expose] public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 /-- The Schütz determinant, also defined for coordinate vectors outside the chamber. -/
 noncomputable def schutzDet {N : ℕ} (t : ℝ≥0) (y : Config N) (x : Fin N → ℤ) : ℝ :=
   Matrix.det (fun i j : Fin N =>

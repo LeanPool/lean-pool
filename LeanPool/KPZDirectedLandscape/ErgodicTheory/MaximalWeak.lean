@@ -13,7 +13,8 @@ public import Mathlib.Tactic
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.Dynamics.BirkhoffSum.QuasiMeasurePreserving
 
-/-! Greedy interval selection and the weak maximal inequality for the independent lattice input to `lm:Bus54`. -/
+/-! Greedy interval selection and the weak maximal inequality for the independent lattice input to
+`lm:Bus54`. -/
 
 @[expose] public section
 
@@ -101,7 +102,8 @@ namespace ErgodicTheory
 
 variable {Ω : Type*} [MeasurableSpace Ω]
 
-/-- A forward orbit average of positive length, as used in the independent lattice input to `lm:Bus54`. -/
+/-- A forward orbit average of positive length, as used in the independent lattice input to
+`lm:Bus54`. -/
 def orbitAverage (T : Ω → Ω) (h : Ω → ℝ) (n : ℕ) (ω : Ω) : ℝ :=
   (((n + 1 : ℕ) : ℝ)⁻¹) *
     ∑ j ∈ Finset.range (n + 1), h (T^[j] ω)
@@ -113,7 +115,8 @@ theorem measurable_orbitAverage (T : Ω → Ω) (hT : Measurable T)
   exact (Finset.measurable_sum _ (fun j _ => hm.comp (hT.iterate j))).const_mul _
 
 omit [MeasurableSpace Ω] in
-/-- The pathwise finite greedy estimate for capped forward averages in the independent lattice input to `lm:Bus54`. The extra `L` sites allow the final interval to overhang. -/
+/-- The pathwise finite greedy estimate for capped forward averages in the independent lattice input
+to `lm:Bus54`. The extra `L` sites allow the final interval to overhang. -/
 theorem finite_orbit_estimate (T : Ω → Ω) (h : Ω → ℝ)
     (h0 : ∀ ω, 0 ≤ h ω) (L K : ℕ) {a : ℝ} (ha : 0 ≤ a) (ω : Ω) :
     (∑ j ∈ Finset.range K,

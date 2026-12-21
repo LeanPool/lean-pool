@@ -20,9 +20,11 @@ public section
 namespace KPZDirectedLandscape.TASEP
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
-/-- Nonsingularity of `D` and the signed Schur complement implies nonsingularity of the full block. -/
+open Classical in
+/-- Nonsingularity of `D` and the signed Schur complement implies nonsingularity of the full block.
+-/
 theorem det_schur_fromBlocks_ne_zero {β γ : Type*} [Fintype β] [Fintype γ]
     [DecidableEq β] [DecidableEq γ]
     (A : Matrix β β ℝ) (B : Matrix β γ ℝ) (C : Matrix γ β ℝ) (D : Matrix γ γ ℝ)

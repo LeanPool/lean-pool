@@ -23,10 +23,11 @@ derivative with the forward rates in Schütz §2 on ordered configurations.
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private theorem attemptMassSeries_sub_mul (a b : ℕ → ℝ) (s r : ℝ)
     (ha : Summable fun k => attemptSeriesWeight s k * a k)
     (hb : Summable fun k => attemptSeriesWeight s k * b k) :
@@ -36,6 +37,7 @@ private theorem attemptMassSeries_sub_mul (a b : ℕ → ℝ) (s r : ℝ)
   simp_rw [← mul_assoc, mul_sub]
   rw [← mul_sub, mul_assoc, ← ha.tsum_sub hb, tsum_mul_right]
 
+open Classical in
 private theorem attemptMassSeries_sum {ι : Type*} (I : Finset ι) (a : ι → ℕ → ℝ)
     (s : ℝ) (ha : ∀ i ∈ I, Summable fun k => attemptSeriesWeight s k * a i k) :
     attemptMassSeries (fun k => ∑ i ∈ I, a i k) s = ∑ i ∈ I, attemptMassSeries (a i) s := by
@@ -43,6 +45,7 @@ private theorem attemptMassSeries_sum {ι : Type*} (I : Finset ι) (a : ι → �
   simp_rw [Finset.mul_sum]
   rw [Summable.tsum_finsetSum ha, Finset.mul_sum]
 
+open Classical in
 private theorem attemptMassSeries_forward {N : ℕ} [Nonempty (Fin N)]
     (y x : Config N) (s : ℝ) :
     attemptMassSeries (fun k => forwardRates (fun z => attemptCountMass y {z} k) x) s =
@@ -73,6 +76,7 @@ private theorem attemptMassSeries_forward {N : ℕ} [Nonempty (Fin N)]
   by_cases h : attemptLeft x i = x <;> by_cases h' : attempt x i = x <;>
     simp [a, b, h, h', attemptMassSeries]
 
+open Classical in
 theorem hasDerivAt_law_forward {N : ℕ} (y x : Config N) {t : ℝ} (ht : 0 < t) :
     HasDerivAt (fun s : ℝ => (law s.toNNReal y).real {x})
       (forwardRates (fun z => (law t.toNNReal y).real {z}) x) t := by

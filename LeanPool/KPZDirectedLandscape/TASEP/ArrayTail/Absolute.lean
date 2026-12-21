@@ -18,10 +18,11 @@ import Mathlib.Algebra.BigOperators.Fin
 
 public section
 
-open scoped BigOperators Classical NNReal
+open scoped BigOperators NNReal
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private theorem summable_bfps_entry_weighted {N : ℕ} (t : ℝ≥0) (y : Config N)
     (L : ℤ) (k : ℕ) (j : Fin N) :
     Summable (fun m : ℕ => (1 + (m : ℝ)) ^ k * |bfpsTerminal t y (L + m) j|) := by
@@ -33,6 +34,7 @@ private theorem summable_bfps_entry_weighted {N : ℕ} (t : ℝ≥0) (y : Config
   rw [bfpsTerminal, abs_mul, abs_pow, abs_neg, abs_one, one_pow, one_mul, he]
   exact mul_le_mul_of_nonneg_left (hb t le_rfl m) (by positivity)
 
+open Classical in
 private theorem summable_arrayTail_prod (N : ℕ) (g : Fin N → ℕ → ℝ)
     (hg : ∀ i m, 0 ≤ g i m) (hs : ∀ i, Summable (g i)) :
     Summable (fun m : Fin N → ℕ => ∏ i, g i (m i)) := by
@@ -47,6 +49,7 @@ private theorem summable_arrayTail_prod (N : ℕ) (g : Fin N → ℕ → ℝ)
     simpa only [e, Function.comp_def, Fin.consEquiv_apply, Fin.prod_univ_succ,
       Fin.cons_zero, Fin.cons_succ] using h
 
+open Classical in
 private theorem arrayTail_one_add_sum_le_prod {ι : Type*} [DecidableEq ι] (s : Finset ι)
     (a : ι → ℝ) (ha : ∀ j, 0 ≤ a j) :
     1 + ∑ j ∈ s, a j ≤ ∏ j ∈ s, (1 + a j) := by
@@ -60,6 +63,7 @@ private theorem arrayTail_one_add_sum_le_prod {ι : Type*} [DecidableEq ι] (s :
         nlinarith only [mul_nonneg (ha j) hsum]
       _ ≤ _ := mul_le_mul_of_nonneg_left ih (add_nonneg zero_le_one (ha j))
 
+open Classical in
 /-- Each Leibniz term is summable over terminal offsets with any polynomial
 weight in the total offset. -/
 theorem summable_bfps_terminal_product_weighted {N : ℕ} (t : ℝ≥0) (y : Config N)

@@ -19,8 +19,9 @@ public section
 namespace KPZDirectedLandscape.TASEP
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
+open Classical in
 /-- Each multiplication by a forward transfer consumes at least one level. -/
 theorem forward_matrix_pow_eq_zero_of_level_gap {γ : Type*} [Fintype γ] [DecidableEq γ]
     {r : ℕ} (level : γ → Fin r) (W : Matrix γ γ ℝ)

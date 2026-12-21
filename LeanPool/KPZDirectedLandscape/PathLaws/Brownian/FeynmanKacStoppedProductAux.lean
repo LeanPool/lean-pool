@@ -22,7 +22,8 @@ namespace PathLaws
 open MeasureTheory ProbabilityTheory Set
 open scoped NNReal ENNReal
 
-/-- The logarithmic gradient along every continuous path has a continuous finite-horizon version, adapted to the specified Brownian filtration.
+/-- The logarithmic gradient along every continuous path has a continuous finite-horizon version,
+adapted to the specified Brownian filtration.
 This constructs the drift used in [BI-4.5], including the terminal endpoint. -/
 theorem feynmanKac_exists_continuous_log_gradient {ι : Type*} [Fintype ι] [DecidableEq ι] (μ :
   Measure (ι → C(ℝ≥0, ℝ))) (ℱ : Filtration ℝ≥0 (inferInstance : MeasurableSpace (ι → C(ℝ≥0, ℝ))))
@@ -62,7 +63,8 @@ theorem feynmanKac_exists_continuous_log_gradient {ι : Type*} [Fintype ι] [Dec
       (hB.adapted u)))
   · intro w u
     exact driftCorrectedProcess_time_integrable_provider U u w
-/-- Reversing a closed-slab solution gives a closed-horizon Itô test, with the negative time derivative at both endpoints. This is the backward partition test in [BI-4.5]. -/
+/-- Reversing a closed-slab solution gives a closed-horizon Itô test, with the negative time
+derivative at both endpoints. This is the backward partition test in [BI-4.5]. -/
 def C12Function.ofClosedSlabBackward {ι : Type*} [Fintype ι] {T : ℝ≥0} (H G : ℝ → EuclideanSpace ℝ ι
   → ℝ) (h : IsC12OnClosedSlab T H G) : C12Function ι T := by
   have hmem (u : Iic T) : (T : ℝ) - (u.1 : ℝ) ∈ Icc 0 (T : ℝ) := ⟨sub_nonneg.mpr (by exact_mod_cast
@@ -87,7 +89,8 @@ def C12Function.ofClosedSlabBackward {ι : Type*} [Fintype ι] {T : ℝ≥0} (H 
     exact ⟨sub_nonneg.mpr ht.2, sub_le_self _ ht.1⟩
   convert! (h.2.2.2.2.2 _ (hmem u) x).comp (u.1 : ℝ) hd.hasDerivWithinAt hm' using 1
   simp only [zero_sub, mul_neg_one]
-/-- The backward heat-plus-potential equation cancels its heat generator, leaving the negative potential term in the density calculation of [BI-4.5]. -/
+/-- The backward heat-plus-potential equation cancels its heat generator, leaving the negative
+potential term in the density calculation of [BI-4.5]. -/
 theorem C12Function.ofClosedSlabBackward_generator {ι : Type*} [Fintype ι] [DecidableEq ι] {T : ℝ≥0}
   (H : ℝ → EuclideanSpace ℝ ι → ℝ) (V : EuclideanSpace ℝ ι → ℝ)
     (h : IsC12OnClosedSlab T H (fun t x => (1 / 2 : ℝ) * Laplacian.laplacian (H t) x + V x * H t x))
@@ -102,7 +105,8 @@ theorem C12Function.ofClosedSlabBackward_generator {ι : Type*} [Fintype ι] [De
     ite_true]
   rw [FeynmanKacRegularityInternal.laplacian_euclidean_formula]
   ring
-/-- Multiplication by the accumulated potential cancels a backward heat-plus-potential drift. The local stochastic integrals use the original
+/-- Multiplication by the accumulated potential cancels a backward heat-plus-potential drift. The
+local stochastic integrals use the original
 Brownian coordinates. This is the density Itô calculation of [BI-4.5]. -/
 theorem ito_integrating_factor_local {Ω ι : Type*} {mΩ : MeasurableSpace Ω} [Fintype ι] [DecidableEq
   ι] {ℱ : Filtration ℝ≥0 mΩ} {T : ℝ≥0} {P : Measure Ω} {B : Iic T → Ω → EuclideanSpace ℝ ι}
@@ -123,7 +127,8 @@ theorem ito_integrating_factor_local {Ω ι : Type*} {mΩ : MeasurableSpace Ω} 
     rw [hcancel]
     ring
   simpa only [hz, mul_zero, integral_zero, add_zero] using he
-/-- Bounded derivatives of the smooth data bound the spatial differential relative to the positive partition, uniformly over the finite horizon.
+/-- Bounded derivatives of the smooth data bound the spatial differential relative to the positive
+partition, uniformly over the finite horizon.
 This is the differentiation bound used to globalize the density integrals in [BI-4.5]. -/
 theorem feynmanKac_relative_spatial_derivative_bound {ι : Type*} [Fintype ι] [DecidableEq ι] (μ :
   Measure (ι → C(ℝ≥0, ℝ)))
@@ -151,7 +156,8 @@ theorem feynmanKac_relative_spatial_derivative_bound {ι : Type*} [Fintype ι] [
   rw [hfun, (feynmanKac_integrable_pos_provider μ ℱ T D hB q hq y).2.2.2.2]
   exact (hb y).1.trans (mul_le_mul_of_nonneg_left hc (integral_nonneg fun w => show 0
     ≤ feynmanKacWeight D q y w from Real.exp_nonneg _))
-/-- The logarithmic-gradient coordinate is the spatial partition differential divided by the positive partition. This identifies the density coefficient with `L * U` in [BI-4.5]. -/
+/-- The logarithmic-gradient coordinate is the spatial partition differential divided by the
+positive partition. This identifies the density coefficient with `L * U` in [BI-4.5]. -/
 theorem feynmanKac_log_gradient_coordinate {ι : Type*} [Fintype ι] [DecidableEq ι] (μ : Measure (ι
   → C(ℝ≥0, ℝ))) (ℱ : Filtration ℝ≥0 (inferInstance : MeasurableSpace (ι → C(ℝ≥0, ℝ))))
     (T : ℝ≥0) (D : SmoothFeynmanKacData ι) (hB : IsBrownianVectorOn ℱ 1 T (fun u w
@@ -167,7 +173,8 @@ theorem feynmanKac_log_gradient_coordinate {ι : Type*} [Fintype ι] [DecidableE
   simp only [EuclideanSpace.inner_single_right, conj_trivial, one_mul] at he
   rw [he, hd.fderiv]
   rfl
-/-- Every logarithmic-gradient coordinate is bounded uniformly in the starting point and the remaining horizon. This relative derivative bound
+/-- Every logarithmic-gradient coordinate is bounded uniformly in the starting point and the
+remaining horizon. This relative derivative bound
 globalizes the smooth density coefficients in [BI-4.5]. -/
 theorem feynmanKac_log_gradient_coordinate_bound {ι : Type*} [Fintype ι] [DecidableEq ι] (μ :
   Measure (ι → C(ℝ≥0, ℝ))) (ℱ : Filtration ℝ≥0 (inferInstance : MeasurableSpace (ι → C(ℝ≥0, ℝ))))
@@ -187,13 +194,15 @@ theorem feynmanKac_log_gradient_coordinate_bound {ι : Type*} [Fintype ι] [Deci
   calc _ ≤ ((feynmanKac μ D q y).toReal)⁻¹ * ((feynmanKac μ D q y).toReal * C)
     := mul_le_mul_of_nonneg_left (he.trans (hb q hq y)) (inv_nonneg.mpr hz.le)
     _ = C := by rw [← mul_assoc, inv_mul_cancel₀ hz.ne', one_mul]
-/-- The spatial differential of a C² primitive evaluated on a linear coordinate difference; [BI-3.4a], [BI-4.5]. -/
+/-- The spatial differential of a C² primitive evaluated on a linear coordinate difference;
+[BI-3.4a], [BI-4.5]. -/
 theorem fderiv_primitive_linear {ι : Type*} [Fintype ι] (r : ℝ → ℝ) (hr : ContDiff ℝ 2 r) (a : ℝ) (l
   : EuclideanSpace ℝ ι →L[ℝ] ℝ) (z : EuclideanSpace ℝ ι) :
     fderiv ℝ (fun y => r (a + l y)) z = deriv r (a + l z) • l := by
   exact ((hr.differentiable (by norm_num) (a + l z)).hasDerivAt.comp_hasFDerivAt z
     (l.hasFDerivAt.const_add a)).fderiv
-/-- The second differential retains the variance-two direction of the coordinate difference in the stopped Itô calculation; [BI-4.5]. -/
+/-- The second differential retains the variance-two direction of the coordinate difference in the
+stopped Itô calculation; [BI-4.5]. -/
 theorem hessian_primitive_linear {ι : Type*} [Fintype ι] (r : ℝ → ℝ) (hr : ContDiff ℝ 2 r) (a : ℝ)
   (l : EuclideanSpace ℝ ι →L[ℝ] ℝ) (z : EuclideanSpace ℝ ι) :
     fderiv ℝ (fderiv ℝ (fun y => r (a + l y))) z = (deriv (deriv r) (a + l z) • l).smulRight l := by
@@ -203,13 +212,15 @@ theorem hessian_primitive_linear {ι : Type*} [Fintype ι] (r : ℝ → ℝ) (hr
   have hd : ContDiff ℝ 1 (deriv r) := (contDiff_succ_iff_deriv.mp hr).2.2
   exact (((hd.differentiable one_ne_zero (a + l z)).hasDerivAt.comp_hasFDerivAt z
     (l.hasFDerivAt.const_add a)).smul_const l).fderiv
-/-- The primitive composed with a coordinate difference is a closed-horizon Itô test. Its spatial domain is the full Euclidean space; [BI-4.5]. -/
+/-- The primitive composed with a coordinate difference is a closed-horizon Itô test. Its spatial
+domain is the full Euclidean space; [BI-4.5]. -/
 noncomputable def primitiveDifferenceC12 {ι : Type*} [Fintype ι] (T : ℝ≥0) (r : ℝ → ℝ) (hr :
   ContDiff ℝ 2 r) (a : ℝ) (i j : ι) : C12Function ι T :=
   C12Function.ofSpatial T (fun z => r (a + (z i - z j))) (hr.comp (contDiff_const.add ((PiLp.proj (𝕜
     := ℝ) 2 (fun _ : ι => ℝ) i).contDiff.sub
         (PiLp.proj (𝕜 := ℝ) 2 (fun _ : ι => ℝ) j).contDiff)))
-/-- The primitive test differential is r' times the difference of the two coordinate projections, with the specified sign; [BI-4.5]. -/
+/-- The primitive test differential is r' times the difference of the two coordinate projections,
+with the specified sign; [BI-4.5]. -/
 theorem primitiveDifferenceC12_gradient {ι : Type*} [Fintype ι] (T : ℝ≥0) (r : ℝ → ℝ) (hr : ContDiff
   ℝ 2 r) (a : ℝ) (i j : ι) (u : Iic T) (z v : EuclideanSpace ℝ ι) :
     (primitiveDifferenceC12 T r hr a i j).gradient u z v = deriv r (a + (z i - z j)) * (v i - v j)
@@ -217,7 +228,8 @@ theorem primitiveDifferenceC12_gradient {ι : Type*} [Fintype ι] (T : ℝ≥0) 
   have he := congrArg (fun A : EuclideanSpace ℝ ι →L[ℝ] ℝ => A v) (fderiv_primitive_linear r hr a
     ((PiLp.proj (𝕜 := ℝ) 2 (fun _ : ι => ℝ) i) - (PiLp.proj (𝕜 := ℝ) 2 (fun _ : ι => ℝ) j)) z)
   exact he
-/-- Standard vector Brownian covariance gives coefficient one for the second derivative of a primitive of a coordinate difference; [BI-4.5]. -/
+/-- Standard vector Brownian covariance gives coefficient one for the second derivative of a
+primitive of a coordinate difference; [BI-4.5]. -/
 theorem primitiveDifferenceC12_generator {ι : Type*} [Fintype ι] [DecidableEq ι] (T : ℝ≥0) (r : ℝ
   → ℝ) (hr : ContDiff ℝ 2 r) (a : ℝ) (i j : ι) (hij : i ≠ j)
     (u : Iic T) (z : EuclideanSpace ℝ ι) : (primitiveDifferenceC12 T r hr a i j).generator 1 u z
@@ -232,7 +244,8 @@ theorem primitiveDifferenceC12_generator {ι : Type*} [Fintype ι] [DecidableEq 
   simp only [l, sub_apply, PiLp.proj_apply, PiLp.single_apply]
   simp [mul_sub, Finset.sum_sub_distrib, hij, hij.symm]
   ring
-/-- The finite-horizon occupation measure maps to the nonnegative-time marginal used by the stochastic integral, including both endpoints; [BI-3.4a], [BI-4.5]. -/
+/-- The finite-horizon occupation measure maps to the nonnegative-time marginal used by the
+stochastic integral, including both endpoints; [BI-3.4a], [BI-4.5]. -/
 theorem map_occupationTimeMeasure_nnreal (T : ℝ≥0) : (occupationTimeMeasure T).map (fun v : Iic T
   => v.1) = Measure.map Real.toNNReal (volume.restrict (Icc (0 : ℝ) (T : ℝ))) := by
   rw [← OccupationExponential.map_occupationTimeMeasure T, Measure.map_map (by fun_prop) (by
@@ -240,7 +253,8 @@ theorem map_occupationTimeMeasure_nnreal (T : ℝ≥0) : (occupationTimeMeasure 
   apply congrArg (fun f => Measure.map f (occupationTimeMeasure T))
   funext v
   simp only [Function.comp_def, Real.toNNReal_coe]
-/-- The time-probability integral is the expectation of the literal finite-horizon occupation integral. This converts the stopped isometry
+/-- The time-probability integral is the expectation of the literal finite-horizon occupation
+integral. This converts the stopped isometry
 in [BI-4.5] to the paper's iterated-integral form. -/
 theorem integral_timeProbabilityMeasure_occupation {Ω : Type*} [MeasurableSpace Ω] (Q : Measure Ω)
   [IsProbabilityMeasure Q]

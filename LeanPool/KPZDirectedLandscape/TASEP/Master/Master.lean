@@ -17,10 +17,11 @@ import Mathlib.Probability.ConditionalProbability
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 theorem continuous_schutzDet {N : ℕ} (y : Config N) (x : Fin N → ℤ) :
     Continuous (fun t : ℝ≥0 => schutzDet t y x) := by
   let A (t : ℝ≥0) : Matrix (Fin N) (Fin N) ℝ := fun i j =>

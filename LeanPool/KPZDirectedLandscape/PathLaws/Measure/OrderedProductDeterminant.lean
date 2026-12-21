@@ -267,7 +267,7 @@ theorem measure_ordered_product_eq_integral_det {n : ℕ} (N : Measure (Fin n �
     exact horder i j hij _ (hw i (mem_univ i)) _ (hw j (mem_univ j))
   have hrestrict := Measure.restrict_congr_mono hsub hchamber
   have hmass := congrArg (fun ξ : Measure (Fin n → ℝ) => ξ univ) hrestrict
-  simp only [Measure.restrict_apply_univ, Measure.add_apply] at hmass
+  simp only [Measure.restrict_apply_univ, add_apply] at hmass
   have hreal := congrArg ENNReal.toReal hmass
   rw [ENNReal.toReal_add (measure_ne_top N _) (measure_ne_top M _)] at hreal
   have hint := integral_eq_lintegral_pos_part_sub_lintegral_neg_part

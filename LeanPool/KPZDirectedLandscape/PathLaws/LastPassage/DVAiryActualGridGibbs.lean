@@ -45,7 +45,8 @@ theorem measurable_gridObservation (k ℓ : ℕ) (t : ℝ) :
   intro u
   exact (ContinuousMap.measurable_eval u.val).comp (measurable_pi_apply (2 * k))
 
-/-- The literal top-row restrictions to the physical cells in the conditional law preceding DV (64). -/
+/-- The literal top-row restrictions to the physical cells in the conditional law preceding DV (64).
+-/
 def gridCells (k ℓ : ℕ) (t : ℝ) (L : LineEnsemble) :
     (r : Fin ℓ) → Fin (2 * k) →
       C(Icc (meshTime t ℓ r.castSucc) (meshTime t ℓ r.succ), ℝ) :=
@@ -62,7 +63,8 @@ theorem measurable_gridCells (k ℓ : ℕ) (t : ℝ) : Measurable (gridCells k �
   exact (ContinuousMap.measurable_eval u.val).comp (measurable_pi_apply i.val)
 
 /-- The physical variance-two bridge product, restricted to strict row order
-and strict avoidance of the observed lower row on one cell, as in the conditional law preceding DV (64). -/
+and strict avoidance of the observed lower row on one cell, as in the conditional law preceding DV
+(64). -/
 def gridCellRestrictedLaw {k ℓ : ℕ} (t : ℝ) (ht : 0 < t) (hℓ : 0 < ℓ)
     (h : (Fin (2 * k) → Fin (ℓ + 1) → ℝ) × C(Icc (0 : ℝ) t, ℝ))
     (r : Fin ℓ) : Measure (Fin (2 * k) →
@@ -219,7 +221,8 @@ instance gridFiber_finite {k ℓ : ℕ} (t : ℝ) (ht : 0 < t) (hℓ : 0 < ℓ)
   infer_instance
 
 /-- The physical product fiber is measurable, by `Measure.pi_pi` and
-`Measurable.measure_of_isPiSystem`. This gives a Lean measurability proof for the product law preceding DV (64). -/
+`Measurable.measure_of_isPiSystem`. This gives a Lean measurability proof for the product law
+preceding DV (64). -/
 theorem measurable_gridFiber {k ℓ : ℕ} (t : ℝ) (ht : 0 < t) (hℓ : 0 < ℓ) :
     Measurable (gridFiber (k := k) t ht hℓ) := by
   classical

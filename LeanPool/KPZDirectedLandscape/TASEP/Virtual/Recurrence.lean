@@ -19,10 +19,11 @@ import Mathlib.Probability.ConditionalProbability
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 theorem virtual_rectangle_right_inverse (N : ℕ) (L U : ℤ) :
     let D : Matrix (RectanglePoint N L U) (RectanglePoint N L U) ℝ := 1 - rectangleW
     D * D⁻¹ = 1 := by
@@ -38,6 +39,7 @@ theorem virtual_rectangle_right_inverse (N : ℕ) (L U : ℤ) :
     omega
   exact hpq (ite_eq_right hn)
 
+open Classical in
 theorem virtual_mul_birth_apply {N : ℕ} {L U : ℤ} (T : Matrix (Fin N) (Fin N) ℝ)
     (i : Fin N) (p : RectanglePoint N L U) :
     ((T * rectangleB) : Matrix (Fin N) (RectanglePoint N L U) ℝ) i p = T i p.1 := by
@@ -47,6 +49,7 @@ theorem virtual_mul_birth_apply {N : ℕ} {L U : ℤ} (T : Matrix (Fin N) (Fin N
     simp only [rectangleB, ite_eq_right hj, mul_zero]
   · simp only [Finset.mem_univ, not_true_eq_false, false_implies]
 
+open Classical in
 private theorem virtual_sum_sites {L U : ℤ} (x : ↥(Finset.Icc L U)) (f : ℤ → ℝ) :
     (∑ z : ↥(Finset.Icc L U), if x.val < z.val then f z.val else 0) =
       ∑ z ∈ Finset.Ioc x.val U, f z := by
@@ -60,6 +63,7 @@ private theorem virtual_sum_sites {L U : ℤ} (x : ↥(Finset.Icc L U)) (f : ℤ
   simp only [Finset.mem_filter, Finset.mem_Icc, Finset.mem_Ioc]
   omega
 
+open Classical in
 theorem virtual_mul_transfer_succ {N : ℕ} {L U : ℤ}
     (A : Matrix (Fin N) (RectanglePoint N L U) ℝ) (i n : Fin N)
     (p : RectanglePoint N L U) (hn : n.val + 1 = p.1.val) (f : ℤ → ℝ)
@@ -76,6 +80,7 @@ theorem virtual_mul_transfer_succ {N : ℕ} {L U : ℤ}
     simp only [rectangleW, hne, false_and, ite_false, mul_zero, Finset.sum_const_zero]
   · simp only [Finset.mem_univ, not_true_eq_false, false_implies]
 
+open Classical in
 theorem virtual_mul_transfer_zero {N : ℕ} {L U : ℤ}
     (A : Matrix (Fin N) (RectanglePoint N L U) ℝ) (i : Fin N)
     (p : RectanglePoint N L U) (hp : p.1.val = 0) :

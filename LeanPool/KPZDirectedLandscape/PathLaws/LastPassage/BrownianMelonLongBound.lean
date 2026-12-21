@@ -75,7 +75,7 @@ theorem brownian_melon_longbound_of_deps
   -- Portmanteau and the smaller strict Airy threshold give real summability.
   have hsum := brownian_melon_prefix_limsup_summable P Q hQ hP hrect x hx z d hAiry ε hε
   -- The zero guards are bounded by the default probability laws used above.
-  refine ne_top_of_le_ne_top hsum.tsum_ofReal_ne_top (ENNReal.tsum_le_tsum fun k => ?_)
+  refine ne_top_of_le_ne_top hsum.tsum_ofReal_ne_top (tsum_le_tsum fun k => ?_)
   let a := ε * Real.sqrt (k : ℝ)
   let b := 2 * Real.sqrt (2 * (k : ℝ) * x)
   let g : ℕ → ℝ≥0∞ := fun n => ((if hk : (k : ℕ) - 1 ≤ n then

@@ -412,7 +412,8 @@ theorem first_jump_signed_disintegration {β : PositiveReal} {n : ℕ}
     _ = _ := Measure.integral_compProd hjoin
 
 
-/-- Peeling one jump from each replica leaves independent upper quenched tails at the two new starts; R, `sw_cond`, `sw_prime`. -/
+/-- Peeling one jump from each replica leaves independent upper quenched tails at the two new
+starts; R, `sw_cond`, `sw_prime`. -/
 theorem pair_first_jump_signed_disintegration {β : PositiveReal} {n : ℕ}
     (M : Model β (n + 1)) (A : ℝ) (hA : 0 ≤ A)
     (hb : ∀ i t, |M.val i t| ≤ A * (1 + |t| ^ (3 / 4 : ℝ))) (y x : ℝ)
@@ -477,7 +478,8 @@ theorem jump_firstJumpEquiv {n : ℕ} (t : ℝ) (γ : JumpTimes n) (j : Fin (n+1
   · simp only [firstJumpEquiv, MeasurableEquiv.coe_mk, Equiv.coe_fn_mk, Fin.cons_succ, jump_succ,
     add_comm]
 
-/-- A positive-length pre-meeting prefix peels to the preceding upper meeting event; R, `sw_Bk`, `sw_prime`. -/
+/-- A positive-length pre-meeting prefix peels to the preceding upper meeting event; R, `sw_Bk`,
+`sw_prime`. -/
 theorem firstMeetingEvent_peel {n : ℕ} (y x t s : ℝ) (η γ : JumpTimes n) (k : Fin n) :
     (firstJumpEquiv n (t,η),firstJumpEquiv n (s,γ)) ∈ firstMeetingEvent (n+1) y x k.succ ↔
       y+t < x ∧ (η,γ) ∈ firstMeetingEvent n (y+t) (x+s) k := by

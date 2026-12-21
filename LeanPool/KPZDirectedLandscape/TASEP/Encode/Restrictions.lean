@@ -19,21 +19,24 @@ import LeanPool.KPZDirectedLandscape.TASEP.Layer.Inverse
 import LeanPool.KPZDirectedLandscape.TASEP.Layer.PathForward2
 import Mathlib.Probability.ConditionalProbability
 
-/-! Restricted signed sums, normalized correlations and void probabilities in the finite rectangle. -/
+/-! Restricted signed sums, normalized correlations and void probabilities in the finite rectangle.
+-/
 
 @[expose] public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private theorem eq_rectangle_encoding {N : ℕ} {L U : ℤ} (A : RectangleSortedArray N L U)
     (S : Finset (RectanglePoint N L U))
     (h : ∀ p : RectanglePoint N L U, p ∈ S ↔ arrayHasPoint A.val (p.1, p.2.val)) :
     S = (rectangleSortedArrayEquiv N L U A).val :=
   Finset.ext fun p => (h p).trans (mem_rectangleSortedArrayEquiv A p).symm
 
+open Classical in
 private theorem exists_rectangle_encoding {N : ℕ} {L U : ℤ} (A : RectangleSortedArray N L U)
     (E : Finset (RectanglePoint N L U) → Prop) :
     (∃ S : Finset (RectanglePoint N L U), E S ∧
@@ -45,6 +48,7 @@ private theorem exists_rectangle_encoding {N : ℕ} {L U : ℤ} (A : RectangleSo
   · intro hE
     exact ⟨_, hE, mem_rectangleSortedArrayEquiv A⟩
 
+open Classical in
 theorem sum_rectangle_forcedMinor {N : ℕ} {L U : ℤ} (g : ℤ → Fin N → ℝ)
     (E : Finset (RectanglePoint N L U) → Prop) :
     (∑ S ∈ Finset.univ.powerset with E S, forcedMinor (rectangleL g) S) =
@@ -108,6 +112,7 @@ theorem sum_rectangle_forcedMinor {N : ℕ} {L U : ℤ} (g : ℤ → Fin N → �
         congrArg (forcedMinor (rectangleL g)) (hdecode S hS).symm
       _ = _ := by rw [rectangle_forcedMinor_sorted, ite_eq_left (hInter S hS)]
 
+open Classical in
 theorem rectangle_one_sub_W_det_ne_zero {N : ℕ} {L U : ℤ} :
     (1 - (rectangleW : Matrix (RectanglePoint N L U) (RectanglePoint N L U) ℝ)).det ≠ 0 := by
   refine forward_matrix_det_ne_zero_of_pow_eq_zero _ N (forward_matrix_pow_eq_zero Prod.fst _ ?_)
@@ -115,10 +120,12 @@ theorem rectangle_one_sub_W_det_ne_zero {N : ℕ} {L U : ℤ} :
   by_contra hn
   exact hpq (ite_eq_right fun h => hn (show p.1.val < q.1.val by omega))
 
+open Classical in
 /-- The total signed array weight in the finite window. -/
 noncomputable def rectangleSignedMass {N : ℕ} (L U : ℤ) (g : ℤ → Fin N → ℝ) : ℝ :=
   ∑ A ∈ rectangleArrays N L U with arrayInterlaces A, arrayTerminalWeight g A
 
+open Classical in
 /-- Adding the optional identity sums the signed array weights with the common sign. -/
 theorem rectangle_total_minor_det {N : ℕ} {L U : ℤ} (g : ℤ → Fin N → ℝ) :
     (Matrix.fromBlocks 0 rectangleB (rectangleC g)
@@ -144,6 +151,7 @@ theorem rectangle_total_minor_det {N : ℕ} {L U : ℤ} (g : ℤ → Fin N → �
     ⟨_, mem_rectangleSortedArrayEquiv B⟩
   rw [ite_eq_left hex]
 
+open Classical in
 /-- A nonzero array partition function gives a nonsingular finite moment matrix. -/
 theorem rectangle_moment_det_ne_zero {N : ℕ} {L U : ℤ} (g : ℤ → Fin N → ℝ)
     (hZ : rectangleSignedMass L U g ≠ 0) :
@@ -156,6 +164,7 @@ theorem rectangle_moment_det_ne_zero {N : ℕ} {L U : ℤ} (g : ℤ → Fin N �
     sub_zero, Matrix.det_neg, he, mul_zero, mul_zero] at full
   exact (mul_ne_zero (pow_ne_zero _ (neg_ne_zero.mpr one_ne_zero)) hZ) full.symm
 
+open Classical in
 private theorem rectangle_normalize_minor {N : ℕ} {L U : ℤ}
     (g : ℤ → Fin N → ℝ) (hZ : rectangleSignedMass L U g ≠ 0)
     (E : Finset (RectanglePoint N L U) → Prop) (r : ℝ)
@@ -170,6 +179,7 @@ private theorem rectangle_normalize_minor {N : ℕ} {L U : ℤ}
   exact (div_eq_iff hZ).mpr
     ((mul_left_cancel₀ (pow_ne_zero _ (neg_ne_zero.mpr one_ne_zero)) h).trans (mul_comm _ _))
 
+open Classical in
 /-- The normalized weight of arrays containing the prescribed points is a kernel minor. -/
 theorem rectangle_correlations {N : ℕ} {L U : ℤ} (g : ℤ → Fin N → ℝ)
     (hZ : rectangleSignedMass L U g ≠ 0) (O : Finset (RectanglePoint N L U)) :
@@ -205,6 +215,7 @@ theorem rectangle_correlations {N : ℕ} {L U : ℤ} (g : ℤ → Fin N → ℝ)
   · rw [ite_eq_left hp, ite_eq_left (he.mpr hp)]
   · rw [ite_eq_right hp, ite_eq_right (mt he.mp hp)]
 
+open Classical in
 /-- The normalized weight of arrays avoiding the prescribed points is the corresponding
 minor of the complementary kernel. -/
 theorem rectangle_void {N : ℕ} {L U : ℤ} (g : ℤ → Fin N → ℝ)

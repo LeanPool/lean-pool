@@ -154,9 +154,10 @@ theorem measure_eq_of_nonneg_compact_c1_integrals
       filter_upwards [hρ] with x hx
       exact propext ⟨fun ho => ⟨ho, hx⟩, fun ho => ho.1⟩
     rw [hr μ hμ, hr ν hν]
-    exact le_antisymm (hle μ ν ht _ (hO.inter hU) inter_subset_right)
-      (hle ν μ (fun f hd hc hs hn => let h := ht f hd hc hs hn; ⟨h.2.1, h.1, h.2.2.symm⟩)
-        _ (hO.inter hU) inter_subset_right)
+    refine le_antisymm (hle μ ν ht _ (hO.inter hU) inter_subset_right) ?_
+    refine hle ν μ (fun f hd hc hs hn => ?_) _ (hO.inter hU) inter_subset_right
+    obtain ⟨hμf, hνf, heq⟩ := ht f hd hc hs hn
+    exact ⟨hνf, hμf, heq.symm⟩
   exact ext_of_generate_finite {s : Set E | IsOpen s}
     BorelSpace.measurable_eq isPiSystem_isOpen hopen (hopen univ isOpen_univ)
 
@@ -279,9 +280,9 @@ theorem eq_prod_of_compact_weighted_laws_aux
     intro B hB
     have hνB : ν B = ν (B ∩ V) := by
       rw [← Measure.restrict_apply' hV.measurableSet, Measure.restrict_eq_self_of_ae_mem hν]
-    let : IsFiniteMeasure ((ν B) • μ.map Prod.fst) :=
-      ⟨by simp only [smul_apply, smul_eq_mul]; exact ENNReal.mul_lt_top (by rw [hνB];
-        exact measure_lt_top ν (B ∩ V)) (measure_lt_top _ _)⟩
+    let : IsFiniteMeasure ((ν B) • μ.map Prod.fst) := ⟨by
+      simp only [smul_apply, smul_eq_mul]
+      exact ENNReal.mul_lt_top (hνB.symm ▸ measure_lt_top ν (B ∩ V)) (measure_lt_top _ _)⟩
     have hpre : MeasurableSet (Prod.snd ⁻¹' B : Set (E × ℝ)) :=
       measurable_snd hB
     have hu : ∀ᵐ x ∂μ.map Prod.fst, x ∈ U :=

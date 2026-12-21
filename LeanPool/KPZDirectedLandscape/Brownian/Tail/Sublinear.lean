@@ -64,7 +64,7 @@ private theorem ae_eventually_no_dyadicAbsHit {W : PathLaw} (hW : is_two_sided_w
   have hr : r < 1 := ENNReal.ofReal_lt_one.mpr (Real.exp_lt_one_iff.mpr (neg_lt_zero.mpr (by
     positivity)))
   apply ae_eventually_notMem
-  refine ne_top_of_le_ne_top ?_ (ENNReal.tsum_le_tsum (dyadicAbsHit_measure_le hW hε))
+  refine ne_top_of_le_ne_top ?_ (tsum_le_tsum (dyadicAbsHit_measure_le hW hε))
   rw [ENNReal.tsum_mul_left]
   exact ENNReal.mul_ne_top (by norm_num) (tsum_geometric_lt_top.mpr hr).ne
 

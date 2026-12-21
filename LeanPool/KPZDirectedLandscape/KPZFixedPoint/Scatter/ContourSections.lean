@@ -17,41 +17,50 @@ import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 @[expose] public section
 
 open Filter MeasureTheory ProbabilityTheory Set
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.KPZFixedPoint
 
+open Classical in
 local instance (J : Finset ℝ) : IsProbabilityMeasure (gridGaussian J) := by
   unfold gridGaussian
   infer_instance
 
+open Classical in
 theorem scatterContour_re (a : ℝ) : ((scatterContour a : ℂ)).re = Real.sqrt (1 + a ^ 2) := by
   simp [scatterContour, Complex.add_re, Complex.mul_re]
 
+open Classical in
 theorem scatterContour_im (a : ℝ) : ((scatterContour a : ℂ)).im = a := by
   simp [scatterContour, Complex.add_im, Complex.mul_im]
 
+open Classical in
 private theorem scatter_sqrt_sq (a : ℝ) : Real.sqrt (1 + a ^ 2) ^ 2 = 1 + a ^ 2 :=
   Real.sq_sqrt (by positivity)
 
+open Classical in
 theorem scatterContour_re_ge_one (a : ℝ) : 1 ≤ ((scatterContour a : ℂ)).re := by
   rw [scatterContour_re]
   calc
     1 = Real.sqrt 1 := Real.sqrt_one.symm
     _ ≤ Real.sqrt (1 + a ^ 2) := Real.sqrt_le_sqrt (by linarith [sq_nonneg a])
 
+open Classical in
 private theorem abs_le_scatterContour_re (a : ℝ) : |a| ≤ ((scatterContour a : ℂ)).re := by
   rw [scatterContour_re, ← Real.sqrt_sq_eq_abs a]
   exact Real.sqrt_le_sqrt (by linarith)
 
+open Classical in
 theorem scatterContour_re_le (a : ℝ) : ((scatterContour a : ℂ)).re ≤ 1 + |a| := by
   rw [scatterContour_re, Real.sqrt_le_iff]
   exact ⟨by positivity, by nlinarith [sq_abs a, abs_nonneg a]⟩
 
+open Classical in
 theorem scatterContour_sq_re (a : ℝ) : ((scatterContour a : ℂ) ^ 2).re = 1 := by
   rw [pow_two, Complex.mul_re, scatterContour_re, scatterContour_im, ← pow_two, scatter_sqrt_sq]
   ring
 
+open Classical in
 theorem scatterContour_cube_re_le (a : ℝ) :
     ((scatterContour a : ℂ) ^ 3).re ≤ 1 + |a| - 2 * |a| ^ 3 := by
   let s := Real.sqrt (1 + a ^ 2)
@@ -68,15 +77,18 @@ theorem scatterContour_cube_re_le (a : ℝ) :
   rw [heq]
   linarith
 
+open Classical in
 theorem continuous_scatterContour_complex : Continuous (fun a : ℝ => (scatterContour a : ℂ)) := by
   change Continuous (fun a : ℝ => (Real.sqrt (1 + a ^ 2) : ℂ) + Complex.I * (a : ℂ))
   fun_prop
 
+open Classical in
 theorem continuous_scatterTangent : Continuous scatterTangent := by
   unfold scatterTangent
   refine (Complex.continuous_ofReal.comp ?_).add continuous_const
   exact continuous_id.div (by fun_prop) (fun a => (Real.sqrt_pos.2 (by positivity)).ne')
 
+open Classical in
 theorem norm_scatterTangent_le (a : ℝ) : ‖scatterTangent a‖ ≤ 2 := by
   have h := abs_le_scatterContour_re a
   rw [scatterContour_re] at h
@@ -87,25 +99,31 @@ theorem norm_scatterTangent_le (a : ℝ) : ‖scatterTangent a‖ ≤ 2 := by
   rw [Complex.norm_real, Real.norm_eq_abs, Complex.norm_I, abs_div, abs_of_pos hs]
   linarith
 
+open Classical in
 /-- A common quadratic bound for the real Gaussian moments after the anchor integral. -/
 noncomputable def scatterGaussianScale (h : FiniteWedge) : ℝ :=
   ∑ j : wedgeGrid h, (gridIncrementVariance (wedgeGrid h) j : ℝ) / 2
 
+open Classical in
 /-- A height bound used only on the finite wedge. -/
 noncomputable def scatterHeightScale (h : FiniteWedge) : ℝ := ∑ i : h.sites, |h.height i|
 
+open Classical in
 theorem scatterGaussianScale_nonneg (h : FiniteWedge) : 0 ≤ scatterGaussianScale h := by
   unfold scatterGaussianScale
   positivity
 
+open Classical in
 theorem scatterHeightScale_nonneg (h : FiniteWedge) : 0 ≤ scatterHeightScale h := by
   unfold scatterHeightScale
   positivity
 
+open Classical in
 private theorem abs_height_le_scatterHeightScale (h : FiniteWedge) (i : h.sites) :
     |h.height i| ≤ scatterHeightScale h :=
   Finset.single_le_sum (fun j _ => abs_nonneg (h.height j)) (Finset.mem_univ i)
 
+open Classical in
 /-- The normalized terminal coefficients lie in the interval from zero to the anchor rate. -/
 theorem scatterTerminalCoeff_bounds (h : FiniteWedge) (lam mu : RightHalfPlane) (j : wedgeGrid h) :
     0 ≤ scatterTerminalCoeff h lam mu j ∧
@@ -116,6 +134,7 @@ theorem scatterTerminalCoeff_bounds (h : FiniteWedge) (lam mu : RightHalfPlane) 
     add_le_add (mul_le_of_le_one_right lam.property.le (scatterCell_le_one _ _))
       (mul_le_of_le_one_right mu.property.le (scatterCell_le_one _ _))⟩
 
+open Classical in
 private theorem abs_scatterHitCoeff_le (h : FiniteWedge) (lam mu : RightHalfPlane)
     (i : h.sites) (j : wedgeGrid h) :
     |scatterHitCoeff h lam mu i j| ≤ scatterAnchorRate lam mu + 1 := by
@@ -131,6 +150,7 @@ private theorem abs_scatterHitCoeff_le (h : FiniteWedge) (lam mu : RightHalfPlan
   unfold scatterHitCoeff
   constructor <;> linarith
 
+open Classical in
 private theorem integral_scatterGaussianExp_le (h : FiniteWedge) (c : wedgeGrid h → ℝ)
     (B : ℝ) (hc : ∀ j, |c j| ≤ B) :
     (∫ w, scatterGaussianExp c w ∂gridGaussian (wedgeGrid h)) ≤
@@ -147,11 +167,13 @@ private theorem integral_scatterGaussianExp_le (h : FiniteWedge) (c : wedgeGrid 
     _ = ((gridIncrementVariance (wedgeGrid h) j : ℝ) / 2) * c j ^ 2 := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left hp (by positivity)
 
+open Classical in
 private theorem scatterAnchorRate_contour_ge (a b : ℝ) :
     2 ≤ scatterAnchorRate (scatterContour a) (scatterContour b) := by
   unfold scatterAnchorRate
   linarith [scatterContour_re_ge_one a, scatterContour_re_ge_one b]
 
+open Classical in
 private theorem scatterAnchorRate_contour_sq_le (a b : ℝ) :
     (scatterAnchorRate (scatterContour a) (scatterContour b) + 1) ^ 2 ≤ 27 * (1 + a ^ 2 + b ^ 2)
       := by
@@ -167,6 +189,7 @@ private theorem scatterAnchorRate_contour_sq_le (a b : ℝ) :
   nlinarith [sq_abs a, sq_abs b, sq_nonneg (|a| - |b|), sq_nonneg (|a| - 3),
     sq_nonneg (|b| - 3)]
 
+open Classical in
 /-- The integrated absolute envelope grows at most quadratically in the contour parameters. -/
 theorem integral_scatterAnchorEnvelope_contour_le (h : FiniteWedge) (a b : ℝ) :
     (∫ p, scatterAnchorEnvelope h (scatterContour a) (scatterContour b) p

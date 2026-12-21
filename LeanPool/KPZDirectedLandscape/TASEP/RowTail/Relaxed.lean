@@ -16,10 +16,11 @@ sums are the entries of the Schütz determinant in diagonal order. -/
 
 public section
 
-open scoped BigOperators Classical NNReal
+open scoped BigOperators NNReal
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 theorem rowTail_terminal_hasSum {N : ℕ} (t : ℝ≥0) (y : Config N) (x : Fin N → ℤ) :
     HasSum (fun d : RowTailIncrements N =>
       arrayTerminalWeight (bfpsTerminal t y) (rowTailArray x d)) (schutzDet t y x) ∧

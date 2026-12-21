@@ -90,7 +90,8 @@ theorem map_cond_preimage_of_indep {Ω A B : Type*}
 private noncomputable def reversedHalfQueueReadout (t : ℝ≥0) (p : C(ℝ≥0, ℝ)) : ℝ :=
   p t - sInf ((fun q : {q : ℚ // (t : ℝ) < (q : ℝ)} => p (q.val : ℝ).toNNReal) '' univ)
 
-/-- The workload readout is measurable by countability of the rational times, as required in BBO Lemma 5.4. -/
+/-- The workload readout is measurable by countability of the rational times, as required in BBO
+Lemma 5.4. -/
 private theorem measurable_reversedHalfQueueReadout (t : ℝ≥0) :
     Measurable (reversedHalfQueueReadout t) := by
   -- The rational evaluations form a countable family of measurable real functions.
@@ -105,7 +106,8 @@ private theorem reversedHalfQueueReadout_eq (p : C(ℝ≥0, ℝ))
   have h := futureMin_eq_rational_sInf ⟨futureGapExtension p, hp⟩ (t : ℝ)
   exact congrArg (p t - ·) h.symm
 
-/-- The reversed output recovers the original workload, by pitman_two_sided_workload (BBO Lemma 5.4). -/
+/-- The reversed output recovers the original workload, by pitman_two_sided_workload (BBO Lemma
+5.4). -/
 private theorem reversedHalfQueueReadout_output (f : C(ℝ, ℝ))
     (hneg : Tendsto f atBot atBot) (hpos : FutureAdmissible f) (hf0 : f 0 = 0) (t : ℝ≥0) :
     reversedHalfQueueReadout t (reversedIncrementHalfPath 0 (futurePitmanPath ⟨f, hpos⟩)) =
@@ -155,11 +157,13 @@ private theorem reversedHalfQueueReadout_output (f : C(ℝ, ℝ))
     rw [hf0, add_zero]
   simpa only [hform] using pitman_two_sided_workload f hneg hpos (-(t : ℝ))
 
-/-- The reversed scalar input increment reconstructed from the reversed output and its workload in BBO Lemma 5.4. -/
+/-- The reversed scalar input increment reconstructed from the reversed output and its workload in
+BBO Lemma 5.4. -/
 private noncomputable def reverseQueueInputReadout (t : ℝ≥0) (p : C(ℝ≥0, ℝ)) : ℝ :=
   p t - 2 * (reversedHalfQueueReadout t p - reversedHalfQueueReadout 0 p)
 
-/-- The scalar readout recovers the original reversed increment by reversedHalfQueueReadout_output (BBO Lemma 5.4). -/
+/-- The scalar readout recovers the original reversed increment by reversedHalfQueueReadout_output
+(BBO Lemma 5.4). -/
 private theorem reverseQueueInputReadout_output (f : C(ℝ, ℝ))
     (hneg : Tendsto f atBot atBot) (hpos : FutureAdmissible f) (hf0 : f 0 = 0) (t : ℝ≥0) :
     reverseQueueInputReadout t (reversedIncrementHalfPath 0 (futurePitmanPath ⟨f, hpos⟩)) =
@@ -191,7 +195,8 @@ private theorem measurable_reversedRootInputReadout {n : ℕ} (p q : Fin n) (t :
     (measurable_const.mul (((measurable_reversedHalfQueueReadout t).comp hgap).sub
       ((measurable_reversedHalfQueueReadout 0).comp hgap)))
 
-/-- The root readout recovers each previous reversed evaluation by reverseQueueInputReadout_output (BBO Lemma 5.4). -/
+/-- The root readout recovers each previous reversed evaluation by reverseQueueInputReadout_output
+(BBO Lemma 5.4). -/
 private theorem reversedRootInputReadout_output {n : ℕ} {p q : Fin n} (hpq : p ≠ q)
     (f : Fin n → C(ℝ, ℝ)) (hf : ∀ i, f i 0 = 0)
     (hneg : Tendsto (⇑(f p - f q)) atBot atBot) (hpos : FutureAdmissible (f p - f q))
@@ -510,7 +515,8 @@ theorem brownian_canonical_forward_indep_simple_workloads
   exact ⟨(hM'.comp_aemeasurable hR).congr hread',
     (hblocks.symm.comp measurable_id hM').congr (ae_of_all _ fun _ => rfl) hread'⟩
 
-/-- The opening conditioning step of BBO Theorem 5.6. Conditioning on strict survival at every nonnegative time
+/-- The opening conditioning step of BBO Theorem 5.6. Conditioning on strict survival at every
+nonnegative time
 after a strict start shift preserves the law of the full canonical forward
 output of the centered input. Uses shifted_strict_chamber_iff_simple_workloads
 and the independence input from Lemma 5.4. -/

@@ -62,7 +62,9 @@ theorem preliminary_grid_start_reflected_eq {Ω : Type*} (B : ℤ → Ω → C(�
   exact funext (brownian_public_grid_start_spatial_reversal B b n x x' y t s ℓ k
     hb hn hgap hu hx hx' hy hscale hℓ hk)
 
-/-- The guarded start edge has the terminal tail by `brownian_public_terminal_space_grid_increment_tail` and `brownian_public_grid_start_spatial_reversal`. -/
+/-- The guarded start edge has the terminal tail by
+`brownian_public_terminal_space_grid_increment_tail` and
+`brownian_public_grid_start_spatial_reversal`. -/
 theorem preliminary_grid_start_increment_tail (b : ℝ) (hb : 0 < b) :
     ∃ K c : ℝ, 0 < K ∧ 0 < c ∧
     ∀ (n x x' y t s : ℝ) (ℓ k : ℤ) (hn : 1 ≤ n)

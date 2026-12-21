@@ -19,10 +19,11 @@ import Mathlib.Probability.ConditionalProbability
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter Polynomial
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private theorem eq_of_eval_eq_on_integers {p q : Polynomial ℝ}
     (h : ∀ z : ℤ, p.eval (z : ℝ) = q.eval (z : ℝ)) : p = q := by
   apply eq_of_infinite_eval_eq
@@ -30,6 +31,7 @@ private theorem eq_of_eval_eq_on_integers {p q : Polynomial ℝ}
   rintro _ ⟨z, rfl⟩
   exact h z
 
+open Classical in
 private theorem backward_difference_natDegree_lt (q : Polynomial ℝ)
     (h : q.comp (X - C 1) - q ≠ 0) :
     (q.comp (X - C 1) - q).natDegree < q.natDegree := by
@@ -46,6 +48,7 @@ private theorem backward_difference_natDegree_lt (q : Polynomial ℝ)
   rw [← he, coeff_natDegree, leadingCoeff_eq_zero] at hcoeff
   exact h hcoeff
 
+open Classical in
 /-- The anchored backward primitive of a nonzero polynomial has degree one higher. -/
 theorem anchoredDifferenceInverse_polynomial_exact_degree (a : ℤ)
     (p : Polynomial ℝ) (hp : p ≠ 0) :

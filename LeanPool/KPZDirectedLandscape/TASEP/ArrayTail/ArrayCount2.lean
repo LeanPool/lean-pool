@@ -20,24 +20,28 @@ the sum of the terminal offsets. -/
 @[expose] public section
 
 open Set
-open scoped BigOperators Classical
+open scoped BigOperators
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 /-- The nonnegative offsets of the terminal coordinates from the floor. -/
 def arrayTailTopOffsets {N : ℕ} (L : ℤ) (A : ParticleArray N) (j : Fin N) : ℕ :=
   (arrayTop A j - L).toNat
 
+open Classical in
 theorem arrayTail_top_eq_floor_add_offset {N : ℕ} (L : ℤ) (A : ParticleArray N)
     (j : Fin N) (hj : L ≤ arrayTop A j) :
     arrayTop A j = L + (arrayTailTopOffsets L A j : ℤ) := by
   unfold arrayTailTopOffsets
   omega
 
+open Classical in
 private noncomputable def arrayTailOffsetRectangle {N : ℕ} (L : ℤ) (m : Fin N → ℕ) :
     Finset (ParticleArray N) :=
   rectangleArrays N L (L + (↑(∑ j, m j : ℕ) : ℤ))
 
+open Classical in
 private theorem arrayTail_mem_offset_rectangle {N : ℕ} {L : ℤ} {A : ParticleArray N}
     (hA : arrayInterlaces A) (hf : ∀ j, L ≤ arrayTop A j) :
     A ∈ arrayTailOffsetRectangle L (arrayTailTopOffsets L A) := by
@@ -53,6 +57,7 @@ private theorem arrayTail_mem_offset_rectangle {N : ℕ} {L : ℤ} {A : Particle
       arrayTail_top_eq_floor_add_offset L A j (hf j)
     _ ≤ _ := add_le_add_right hz L
 
+open Classical in
 private theorem summable_arrayTail_offset_rectangles {N : ℕ} (L : ℤ) (f : (Fin N → ℕ) → ℝ)
     (hf : ∀ m, 0 ≤ f m)
     (hs : Summable (fun m : Fin N → ℕ =>
@@ -64,9 +69,11 @@ private theorem summable_arrayTail_offset_rectangles {N : ℕ} (L : ℤ) (f : (F
     Fintype.card_coe, arrayTailOffsetRectangle, card_rectangleArrays_add_nat, Nat.cast_pow,
     Nat.cast_add, Nat.cast_one, add_comm] using hs
 
+open Classical in
 private def arrayTailInterlacingFloor {N : ℕ} (L : ℤ) : Set (ParticleArray N) :=
   {A | arrayInterlaces A ∧ ∀ j, L ≤ arrayTop A j}
 
+open Classical in
 private def arrayTailOffsetEmbedding {N : ℕ} (L : ℤ) :
     arrayTailInterlacingFloor (N := N) L ↪
       (Σ m : Fin N → ℕ, {B // B ∈ arrayTailOffsetRectangle L m}) where
@@ -77,6 +84,7 @@ private def arrayTailOffsetEmbedding {N : ℕ} (L : ℤ) :
     exact Subtype.ext (congrArg
       (fun p : (Σ m, {B // B ∈ arrayTailOffsetRectangle L m}) => p.2.val) h)
 
+open Classical in
 /-- The restricted triangle series is summable if the series over terminal
 offsets absorbs the polynomial count of all intermediate coordinates. -/
 theorem summable_arrayTail_of_top_offsets {N : ℕ} (L : ℤ) (f : (Fin N → ℕ) → ℝ)

@@ -22,10 +22,11 @@ import LeanPool.KPZDirectedLandscape.TASEP.Schutz.Transition
 public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 theorem bfps_edge_singleton {N : ℕ} (t : ℝ≥0) (y x : Config N) :
     (∑' A : ParticleArray N, if arrayInterlaces A ∧ arrayEdge A = x.val then
       arrayTerminalWeight (bfpsTerminal t y) A else 0) = (law t y).real {x} := by

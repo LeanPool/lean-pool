@@ -24,7 +24,8 @@ import LeanPool.KPZDirectedLandscape.Identification.DZ.Steps.TailStepProb
 `branchingEstimate_of_stationaryHorizonInvariance` proves DZ (arXiv:2412.13032) Proposition 3.11
 for every pre-landscape from DZ Theorem 2.9, for a DOV law `P` satisfying `MarginalFact P`. The
 density input of DZ Lemma 2.8 enters through the proved mixture form (`Dau24/Mixture/DZForm.lean`).
-`branchingStepStatement_holds` is the step of the uniqueness skeleton; its bounded-density premise is
+`branchingStepStatement_holds` is the step of the uniqueness skeleton; its bounded-density premise
+is
 not used. The estimate bounds from below the outer measure of an event not shown to be measurable;
 consumers pass to a measurable superset.
 

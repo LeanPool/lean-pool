@@ -21,10 +21,11 @@ whose identity columns lie in the prescribed set.
 
 public section
 
-open scoped BigOperators Classical
+open scoped BigOperators
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 private theorem optional_compl_subset_iff {γ : Type*} [Fintype γ] [DecidableEq γ]
     (A S : Finset γ) :
     Finset.univ \ S ⊆ A ↔ Finset.univ \ A ⊆ S := by
@@ -34,6 +35,7 @@ private theorem optional_compl_subset_iff {γ : Type*} [Fintype γ] [DecidableEq
   · by_contra hn
     exact (Finset.mem_sdiff.mp ha).2 (h (Finset.mem_sdiff.mpr ⟨Finset.mem_univ _, hn⟩))
 
+open Classical in
 private theorem optional_prod_indicator {γ : Type*} [DecidableEq γ] (A T : Finset γ) :
     (∏ a ∈ T, (if a ∈ A then 1 else 0 : ℝ)) = if T ⊆ A then 1 else 0 := by
   by_cases h : T ⊆ A
@@ -44,6 +46,7 @@ private theorem optional_prod_indicator {γ : Type*} [DecidableEq γ] (A T : Fin
     obtain ⟨a, ha, hn⟩ := hn
     exact Finset.prod_eq_zero ha (ite_eq_right hn)
 
+open Classical in
 /-- The optional identity expansion sums the minors containing all forced sites
 and every optional site outside `A`. -/
 theorem det_add_optional_identity {β γ : Type*} [Fintype β] [Fintype γ]

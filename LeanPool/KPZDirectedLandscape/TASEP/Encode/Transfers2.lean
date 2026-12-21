@@ -18,10 +18,11 @@ import Mathlib.Probability.ConditionalProbability
 @[expose] public section
 
 open MeasureTheory ProbabilityTheory Set Filter
-open scoped BigOperators Classical ENNReal NNReal Topology
+open scoped BigOperators ENNReal NNReal Topology
 
 namespace KPZDirectedLandscape.TASEP
 
+open Classical in
 /-- Identify a real point by its rank and the number of steps since the source of that rank. -/
 def rectangleArrayChainEquiv (N : ℕ) : RectangleArrayIndex N ≃ RectangleChainIndex N where
   toFun
@@ -56,15 +57,18 @@ def rectangleArrayChainEquiv (N : ℕ) : RectangleArrayIndex N ≃ RectangleChai
       have he : j.val + r.val - 1 + 1 - j.val = r.val := by omega
       exact Sigma.ext (Fin.ext rfl) ((Fin.heq_ext_iff rfl).mpr he)
 
+open Classical in
 /-- Rotate each chain by one step, in the coordinates of the array. -/
 def rectangleArrayRotate (N : ℕ) : Equiv.Perm (RectangleArrayIndex N) :=
   ((rectangleArrayChainEquiv N).trans (rectangleChainRotate N)).trans
     (rectangleArrayChainEquiv N).symm
 
+open Classical in
 /-- The diagonal signs in the array coordinates. -/
 def rectangleArraySign {N : ℕ} (i : RectangleArrayIndex N) : ℝ :=
   rectangleChainSign ((rectangleArrayChainEquiv N i).snd)
 
+open Classical in
 @[simp] theorem rectangle_array_rotate_source {N : ℕ} (n : Fin N) :
     rectangleArrayRotate N (.inl n) = .inr ⟨n, Fin.last n.val⟩ := by
   apply (rectangleArrayChainEquiv N).injective
@@ -74,6 +78,7 @@ def rectangleArraySign {N : ℕ} (i : RectangleArrayIndex N) : ℝ :=
   rw [finRotate_apply_zero]
   exact congrArg (Sigma.mk n) (Fin.ext (by simp))
 
+open Classical in
 theorem rectangle_array_rotate_next {N : ℕ} (n : Fin N) (hn : n.val + 1 < N)
     (i : Fin (n.val + 1)) :
     rectangleArrayRotate N (.inr ⟨n, i⟩) = .inr ⟨⟨n.val + 1, hn⟩, i.castSucc⟩ := by
@@ -99,6 +104,7 @@ theorem rectangle_array_rotate_next {N : ℕ} (n : Fin N) (hn : n.val + 1 < N)
   have := i.isLt
   omega
 
+open Classical in
 theorem rectangle_array_rotate_terminal {N : ℕ} (n : Fin N) (hn : n.val + 1 = N)
     (i : Fin (n.val + 1)) :
     rectangleArrayRotate N (.inr ⟨n, i⟩) = .inl (Fin.cast hn i) := by
@@ -115,11 +121,13 @@ theorem rectangle_array_rotate_terminal {N : ℕ} (n : Fin N) (hn : n.val + 1 = 
   change (⟨k, finRotate _ r⟩ : RectangleChainIndex N) = ⟨k, 0⟩
   rw [hr, finRotate_last]
 
+open Classical in
 @[simp] theorem rectangle_array_sign_source {N : ℕ} (n : Fin N) :
     rectangleArraySign (.inl n) = 1 := by
   change (if (0 : ℕ) = 0 ∨ 0 + 1 = N - (n.val + 1) + 2 then (1 : ℝ) else -1) = 1
   simp
 
+open Classical in
 theorem rectangle_array_sign_real {N : ℕ} (n : Fin N) (i : Fin (n.val + 1)) :
     rectangleArraySign (.inr ⟨n, i⟩) = if n.val + 1 = N then 1 else -1 := by
   change (if n.val + 1 - i.val = 0 ∨
@@ -128,6 +136,7 @@ theorem rectangle_array_sign_real {N : ℕ} (n : Fin N) (i : Fin (n.val + 1)) :
   have := n.isLt
   exact if_congr (by omega) rfl rfl
 
+open Classical in
 theorem rectangle_array_rotate_det (N : ℕ) :
     (rectangleSignedPerm (rectangleArrayRotate N) rectangleArraySign).det = (-1 : ℝ) ^ N := by
   rw [← Matrix.det_submatrix_equiv_self (rectangleArrayChainEquiv N).symm,
