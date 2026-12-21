@@ -13,7 +13,7 @@ public import LeanPool.C19LightDeflection.FirstTurn
 public import LeanPool.C19LightDeflection.FixedTime
 public import LeanPool.C19LightDeflection.FullSupport
 public import LeanPool.C19LightDeflection.LaunchData
+public import LeanPool.C19LightDeflection.ObserverLensing
 public import LeanPool.C19LightDeflection.Persistence
 public import LeanPool.C19LightDeflection.Reflection
 public import LeanPool.C19LightDeflection.Submission
-public import LeanPool.C19LightDeflection.ObserverLensing
