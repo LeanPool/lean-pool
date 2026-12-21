@@ -87,8 +87,8 @@ theorem brownian_melon_prefix_limsup_le_closed
         else default else default : ProbabilityMeasure ℝ) : Measure ℝ)
           {v | a ≤ |v - b|}) atTop := by
       apply Filter.limsup_le_limsup
-      exact Filter.Eventually.of_forall (fun n => measure_mono (fun v h => show a ≤ |v - b| from
-        le_of_lt h))
+      · exact Filter.Eventually.of_forall
+          (fun n => measure_mono (fun v h => show a ≤ |v - b| from le_of_lt h))
       · exact Filter.isCoboundedUnder_le_of_le _ (fun _ => bot_le)
       · exact ⟨⊤, Filter.Eventually.of_forall (fun _ => le_top)⟩
     _ ≤ _ := ProbabilityMeasure.limsup_measure_closed_le_of_tendsto

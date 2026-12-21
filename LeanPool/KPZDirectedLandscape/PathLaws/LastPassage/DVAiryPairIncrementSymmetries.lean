@@ -30,7 +30,7 @@ theorem actual_centered_pair_increment_symmetries
     (hrect : ∀ (k r N : ℕ) (y : Fin k → ℝ), StrictMono y →
       ∀ (rank : Fin k → Fin r → ℕ) (hN : ∀ i j, rank i j < N + 1),
         Tendsto (orderedRectangleLaw y rank hN) atTop
-          (𝓝 (P.map (fun f (i : Fin (k*r)) =>
+          (𝓝 (P.map (fun f (i : Fin (k * r)) =>
             f (rank (finProdFinEquiv.symm i).1 (finProdFinEquiv.symm i).2)
               (y (finProdFinEquiv.symm i).1)))))
     (j : ℕ) (t s : ℝ) (_hs : 0 < s) :
@@ -78,11 +78,10 @@ theorem actual_centered_pair_increment_symmetries
     apply ProbabilityMeasure.toMeasure_injective
     simp only [ProbabilityMeasure.toMeasure_map]
     convert h.symm using 1 <;> congr 1
-    all_goals
-      funext L
-      simp only [Function.comp_def, D, T, proj, Fin.val_last, ContinuousMap.add_apply,
-        ContinuousMap.comp_apply, ContinuousMap.coe_mk, sub_self, add_sub_cancel_left]
-      ring
+    funext L
+    simp only [Function.comp_def, D, T, proj, Fin.val_last, ContinuousMap.add_apply,
+      ContinuousMap.comp_apply, ContinuousMap.coe_mk, sub_self, add_sub_cancel_left]
+    ring
   constructor
   · exact station t
   · -- Reflection fixes 0 and sends s to -s. The increasing reflected grid
@@ -109,11 +108,10 @@ theorem actual_centered_pair_increment_symmetries
       apply ProbabilityMeasure.toMeasure_injective
       simp only [ProbabilityMeasure.toMeasure_map]
       convert h using 1 <;> congr 1
-      all_goals
-        funext L
-        simp only [Function.comp_def, D, R, proj, Fin.val_last, ContinuousMap.comp_apply,
-          ContinuousMap.coe_mk, neg_zero]
-        ring
+      funext L
+      simp only [Function.comp_def, D, R, proj, Fin.val_last, ContinuousMap.comp_apply,
+        ContinuousMap.coe_mk, neg_zero]
+      ring
     -- Stationarity at -s transfers the reversed difference to [0, s].
     have hh := congrArg ProbabilityMeasure.toMeasure
       (congrArg (fun μ : ProbabilityMeasure ℝ => μ.map (fun x => -x)) (station (-s)))

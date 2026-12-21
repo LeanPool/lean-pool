@@ -31,8 +31,8 @@ ergodicity on the same law are separate inputs to Birkhoff. -/
 theorem airy_actualTopRow_time_zero_abs_integrable
     (Q : ℕ → ProbabilityMeasure LineEnsemble)
     (hpad : ∀ n, (Q n : Measure LineEnsemble) =
-      (rescaledBrownianMelonLaw (⟨n+1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.map
-        (fun f i => if h : i < n+1 then f ⟨i,h⟩ else 0))
+      (rescaledBrownianMelonLaw (⟨n + 1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.map
+        (fun f i => if h : i < n + 1 then f ⟨i, h⟩ else 0))
     (P : ProbabilityMeasure LineEnsemble) (hQ : Tendsto Q atTop (𝓝 P)) :
     let μ : Measure C(ℝ, ℝ) := (P.map airySheetActualTopRow).toMeasure
     Integrable (fun f : C(ℝ, ℝ) => |f 0|) μ := by

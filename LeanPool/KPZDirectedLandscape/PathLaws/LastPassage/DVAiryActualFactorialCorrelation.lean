@@ -8,6 +8,7 @@ module
 
 /- Modified by Lean Pool contributors when importing this project. -/
 
+import Mathlib.Order.Interval.Set.Nat
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.DVAiryActualClockFactorial
 public import Mathlib.Analysis.Analytic.OfScalars
 public import Mathlib.Analysis.Analytic.IsolatedZeros
@@ -266,7 +267,7 @@ theorem detrended_ordered_clock_integral_degree_expansion (s : ℝ)
 
 private theorem real_series_coeff_eq (c d : ℕ → ℝ)
     (hc : Summable (fun m => |c m|)) (hd : Summable (fun m => |d m|))
-    (he : ∃ᶠ t in 𝓝[≠] (0 : ℝ), (∑' m, c m * t^m) = ∑' m, d m * t^m) :
+    (he : ∃ᶠ t in 𝓝[≠] (0 : ℝ), (∑' m, c m * t ^ m) = ∑' m, d m * t ^ m) :
     c = d := by
   let C := FormalMultilinearSeries.ofScalars ℝ c
   let D := FormalMultilinearSeries.ofScalars ℝ d
