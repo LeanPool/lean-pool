@@ -1047,8 +1047,17 @@ local elab "reduceBellmanPolynomial" : conv => Lean.Elab.Tactic.withMainContext 
     (← bellmanReductionDepth prepare expression) expression
   Lean.Elab.Tactic.Conv.updateLhs value proof
 
+-- Transport the Boolean check after the chart has been reduced to explicit coefficients.
+private theorem allNonnegative3_of_eq {p q : Poly3} (h : p = q)
+    (hq : allNonnegative3 q = true) : allNonnegative3 p = true :=
+  h.symm ▸ hq
+
 local macro "checkStagedBellmanChart" : tactic =>
-  `(tactic| (conv_lhs => { arg 1; reduceBellmanPolynomial }; rfl))
+  `(tactic|
+    (refine allNonnegative3_of_eq (q := ?coefficients) ?reduction ?checked
+     case reduction =>
+       conv_lhs => reduceBellmanPolynomial
+     case checked => rfl))
 
 -- The kernel decision handles forms that would need to force the source chart.
 local elab "checkBellmanChart" : tactic => Lean.Elab.Tactic.withoutRecover do
@@ -1101,53 +1110,33 @@ example :
       true := by
   checkStagedBellmanChart
 
--- Transport the Boolean check after the chart has been reduced to explicit coefficients.
-private theorem allNonnegative3_of_eq {p q : Poly3} (h : p = q)
-    (hq : allNonnegative3 q = true) : allNonnegative3 p = true :=
-  h.symm ▸ hq
-
 -- Preserve the auxiliary lemma names of the public chart checks.
 private theorem chartPlus_normalized_check : allNonnegative3 chartPlus = true := by
-  refine allNonnegative3_of_eq (q := ?coefficients) ?reduction ?checked
-  case reduction =>
-    conv_lhs => reduceBellmanPolynomial
-  case checked => rfl
+  checkBellmanChart
 
 theorem chartPlus_check : allNonnegative3 chartPlus = true := by
   as_aux_lemma => exact chartPlus_normalized_check
 
 private theorem chartOne_normalized_check : allNonnegative3 chartOne = true := by
-  refine allNonnegative3_of_eq (q := ?coefficients) ?reduction ?checked
-  case reduction =>
-    conv_lhs => reduceBellmanPolynomial
-  case checked => rfl
+  checkBellmanChart
 
 theorem chartOne_check : allNonnegative3 chartOne = true := by
   as_aux_lemma => exact chartOne_normalized_check
 
 private theorem chartTwo_normalized_check : allNonnegative3 chartTwo = true := by
-  refine allNonnegative3_of_eq (q := ?coefficients) ?reduction ?checked
-  case reduction =>
-    conv_lhs => reduceBellmanPolynomial
-  case checked => rfl
+  checkBellmanChart
 
 theorem chartTwo_check : allNonnegative3 chartTwo = true := by
   as_aux_lemma => exact chartTwo_normalized_check
 
 private theorem chartThree_normalized_check : allNonnegative3 chartThree = true := by
-  refine allNonnegative3_of_eq (q := ?coefficients) ?reduction ?checked
-  case reduction =>
-    conv_lhs => reduceBellmanPolynomial
-  case checked => rfl
+  checkBellmanChart
 
 theorem chartThree_check : allNonnegative3 chartThree = true := by
   as_aux_lemma => exact chartThree_normalized_check
 
 private theorem chartEndpoint_normalized_check : allNonnegative3 chartEndpoint = true := by
-  refine allNonnegative3_of_eq (q := ?coefficients) ?reduction ?checked
-  case reduction =>
-    conv_lhs => reduceBellmanPolynomial
-  case checked => rfl
+  checkBellmanChart
 
 theorem chartEndpoint_check : allNonnegative3 chartEndpoint = true := by
   as_aux_lemma => exact chartEndpoint_normalized_check
