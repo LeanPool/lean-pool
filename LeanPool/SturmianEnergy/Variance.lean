@@ -88,7 +88,7 @@ lemma s2_le_of_lt_two_pow {N n : ℕ} (hn : n < 2 ^ N) : s2 n ≤ N := by
 
 /-- The binary support of `t`: all `i` such that bit `i` of `t` is 1. -/
 def binarySupport (t : ℕ) : Finset ℕ :=
-  (Finset.range t).filter (fun i => Nat.testBit t i)
+  (Finset.range (t.log2 + 1)).filter (fun i => Nat.testBit t i)
 
 lemma mem_binarySupport_iff {t i : ℕ} :
     i ∈ binarySupport t ↔ Nat.testBit t i = true := by
@@ -96,7 +96,7 @@ lemma mem_binarySupport_iff {t i : ℕ} :
   intro hbit
   by_contra hge
   push Not at hge
-  have hlt : t < 2 ^ i := lt_of_lt_of_le Nat.lt_two_pow_self (Nat.pow_le_pow_right (by omega) hge)
+  have hlt : t < 2 ^ i := lt_of_lt_of_le Nat.lt_log2_self (Nat.pow_le_pow_right (by omega) hge)
   have hfalse : Nat.testBit t i = false := Nat.testBit_lt_two_pow hlt
   rw [hfalse] at hbit
   exact Bool.false_ne_true hbit

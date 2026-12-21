@@ -2,9 +2,10 @@
 version: v0.4
 project:
   name: 'Sturmian energy: classification, sharp threshold, and the Sander–Sander conjecture'
-  description: Classifies the minimizers of finite geometric pairwise energy and proves the sharp threshold
-    at p = 2, the Sander–Sander framing and termination conclusions, and applications to circulant Fourier
-    energy, binary digit-sum variance, and Béjian–Faure discrepancy.
+  description: For real p ≥ 2 and integers 2 ≤ r ≤ s, classifies the r-element minimizers of finite
+    geometric pairwise energy on {0, …, s − 1}. Proves sharpness for 1 < p < 2. For real p ≥ 2 and
+    3 ≤ r < s, proves the Sander–Sander framing and termination conclusions for admissible minimizers.
+    Includes applications to circulant Fourier energy, binary digit-sum variance, and Béjian–Faure discrepancy.
   authors:
   - Christian Rolando
   license: MIT
@@ -70,9 +71,11 @@ sources:
   note: The discrepancy module starts from the Béjian–Faure series and derives its finite-energy identity
     and extremizers.
 status:
-  scope: The classification, uniqueness, exact two-hole energy gap, threshold sharpness, framing, and
-    termination are proved. The application modules use the explicit Fourier eigenvalue formula and the
-    Béjian–Faure series as their starting definitions.
+  scope: For real p ≥ 2 and integers 2 ≤ r ≤ s, proves the classification and uniqueness criterion.
+    The two-hole gap identity yields arbitrarily large counterexamples for every real 1 < p < 2.
+    The framing and termination conclusions hold for admissible minimizers when real p ≥ 2 and
+    integers 3 ≤ r < s. The application modules use explicit Fourier eigenvalues and the Béjian–Faure
+    series as their starting definitions.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -106,11 +109,25 @@ review:
 alignment:
   namespace: SturmianEnergy
   statements:
-  - source: Rolando, Theorem 1.1
+  - source: Rolando, Theorem 1.1(1)
     lean: SturmianEnergy.theorem_T1
     module: LeanPool.SturmianEnergy.Classification
     status: proved
-  - source: Rolando, Theorem 1.2
+  - source: Rolando, Theorem 1.1(2)
+    lean: SturmianEnergy.theorem_T2
+    module: LeanPool.SturmianEnergy.Classification
+    status: proved
+    note: The gcd criterion for a unique minimizer.
+  - source: Rolando, Theorem 1.1(2)
+    lean: SturmianEnergy.theorem_T2_two_minimizers
+    module: LeanPool.SturmianEnergy.Classification
+    status: proved
+    note: The two distinct minimizers when the gcd exceeds one.
+  - source: Rolando, Theorem 1.2, first equality of equation (3)
+    lean: SturmianEnergy.two_hole_energy_diff
+    module: LeanPool.SturmianEnergy.Threshold
+    status: proved
+  - source: Rolando, Theorem 1.2, universal sharpness conclusion
     lean: SturmianEnergy.theorem_T3
     module: LeanPool.SturmianEnergy.Threshold
     status: proved
@@ -118,19 +135,31 @@ alignment:
     lean: SturmianEnergy.sander_sander_conjecture_6_1
     module: LeanPool.SturmianEnergy.SanderConjecture
     status: proved
-  - source: Rolando, Theorem 1.3(2–3)
+  - source: Rolando, Theorem 1.3(1–2)
     lean: SturmianEnergy.sander_sander_conjecture_6_1_strong
     module: LeanPool.SturmianEnergy.SanderConjecture
     status: proved
-  - source: Rolando, Theorem 1.4(1)
+  - source: Rolando, Theorem 1.4(1), energy identity
+    lean: SturmianEnergy.sander_sander_energy
+    module: LeanPool.SturmianEnergy.GraphEnergy
+    status: proved
+  - source: Rolando, Theorem 1.4(1), maximizer classification
     lean: SturmianEnergy.icgEnergy_maximizers
     module: LeanPool.SturmianEnergy.GraphEnergy
     status: proved
-  - source: Rolando, Theorem 1.4(2)
+  - source: Rolando, Theorem 1.4(2), variance limit
+    lean: SturmianEnergy.theorem_T4
+    module: LeanPool.SturmianEnergy.Variance
+    status: proved
+  - source: Rolando, Theorem 1.4, concluding variance maximizer classification
     lean: SturmianEnergy.arithmetic_variance_maximizers
     module: LeanPool.SturmianEnergy.Variance
     status: proved
-  - source: Rolando, Theorem 1.4(3)
+  - source: Rolando, Theorem 1.4(3), discrepancy series identity
+    lean: SturmianEnergy.two_mul_bejianFaureDiscrepancy
+    module: LeanPool.SturmianEnergy.Discrepancy
+    status: proved
+  - source: Rolando, Theorem 1.4, concluding discrepancy maximizer classification
     lean: SturmianEnergy.bejianFaure_maximizers
     module: LeanPool.SturmianEnergy.Discrepancy
     status: proved
