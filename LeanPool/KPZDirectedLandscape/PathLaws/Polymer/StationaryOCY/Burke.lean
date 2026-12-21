@@ -44,7 +44,8 @@ theorem model_law_provider (β : PositiveReal) (n : ℕ)
     (P : Measure (Environment n)) [IsProbabilityMeasure P]
     (hB : ∀ i, IsTwoSidedBrownianReal (fun B => B i) P) :
     ∃! ν : Measure (Model β n), IsProbabilityMeasure ν ∧ ν.map Subtype.val = P := by
-  exact existsUnique_subtype_law P _ (integral_domain_ae_provider β n P hB)
+  exact existsUnique_subtype_law P {B | integral_domain β B}
+    (integral_domain_ae_provider β n P hB)
 
 /-- The terminal level has no integral, and its quenched measure is a point
 mass; Z, `eq:top`. The zero-dimensional tail represents gamma_n = 0. -/
@@ -109,7 +110,8 @@ theorem last_passage_model_law_provider (n : ℕ)
     (P : Measure (Environment n)) [IsProbabilityMeasure P]
     (hB : ∀ i, IsTwoSidedBrownianReal (fun B => B i) P) :
     ∃! ν : Measure (LastPassageModel n), IsProbabilityMeasure ν ∧ ν.map Subtype.val = P := by
-  exact existsUnique_subtype_law P _ (last_passage_domain_ae_provider n P hB)
+  exact existsUnique_subtype_law P {B | last_passage_domain B}
+    (last_passage_domain_ae_provider n P hB)
 
 /-- The restricted-interval Brownian predicate on the full half-line agrees
 with Mathlib's Brownian predicate; Z, `cor:Burke`, continuous-path conclusion. -/
@@ -191,7 +193,8 @@ theorem model_law_provider (n : ℕ) (α : ℝ)
     (P : Measure (Environment n)) [IsProbabilityMeasure P]
     (hB : ∀ i, IsTwoSidedBrownianReal (fun B => B i) P) :
     ∃! ν : Measure (Model α n), IsProbabilityMeasure ν ∧ ν.map Subtype.val = P := by
-  exact existsUnique_subtype_law P _ (zero_temperature_domain_ae_provider n α P hB)
+  exact existsUnique_subtype_law P {B | zero_temperature_domain α B}
+    (zero_temperature_domain_ae_provider n α P hB)
 
 end R
 

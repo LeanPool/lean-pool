@@ -124,11 +124,10 @@ theorem smooth_cutoff_domain_of_polynomial_provider {β : PositiveReal} {φ : �
         rw [Real.norm_eq_abs, abs_of_nonneg hp]
         exact le_mul_of_one_le_right hp (le_add_of_nonneg_right (abs_nonneg _))
     rcases hχ.2.2.1 with hcomp | hconst
-    · obtain ⟨D, hD⟩ := (hχ.1.continuous_deriv (by simp)).bounded_above_of_compact_support
-      hcomp.deriv
-      exact hz0.bdd_mul ((hχ.1.continuous_deriv (by simp)).comp
-        (continuous_const.add continuous_id)).aestronglyMeasurable (Eventually.of_forall fun t => hD
-          _)
+    · have hderiv := hχ.1.continuous_deriv (by simp)
+      obtain ⟨D, hD⟩ := hderiv.bounded_above_of_compact_support hcomp.deriv
+      exact hz0.bdd_mul (hderiv.comp (continuous_const.add continuous_id)).aestronglyMeasurable
+        (Eventually.of_forall fun _ => hD _)
     · subst χ
       simp only [deriv_const, zero_mul]
       exact integrableOn_zero

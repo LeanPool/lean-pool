@@ -413,7 +413,7 @@ theorem vertical_sSup {n : ℕ} (M : StationaryOCY.LastPassageModel n)
       verticalCut k q hkq hqn T) =
       StationaryOCY.L M 0 q - M.val (Fin.last n) 0 +
         lastPassage (verticalProfiles M.val k q hkq) (horizontalInterval T hT) := by
-  rw [vertical_energy_image]
+  rw [vertical_energy_image M.val k q hkq hqn T hT]
   let f := fun z : StationaryOCY.closedSimplex (n - q.val) ×
       jumpSimplex (q.val - k.val) (horizontalInterval T hT) =>
     StationaryOCY.lastPassageEnergy M.val 0 q z.1 - M.val (Fin.last n) 0 +

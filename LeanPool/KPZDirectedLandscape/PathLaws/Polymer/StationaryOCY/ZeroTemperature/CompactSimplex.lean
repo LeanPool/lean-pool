@@ -164,8 +164,9 @@ theorem uniform_ball_volume (m : ℕ) (R : ℝ) (hR : 0 < R)
   refine ⟨c, hc, fun γ => ?_⟩
   obtain ⟨η, hηs, hγη⟩ := mem_iUnion₂.mp (hs γ.property)
   apply (hcs η hηs).trans
-  apply measureReal_mono _ (ne_of_lt (lt_of_le_of_lt
-    (measure_mono fun _ h => h.2.1) hK.measure_lt_top))
+  have hfinite : volume (ball γ.val r ∩ (K ∩ simplex m)) ≠ ∞ :=
+    ((measure_mono (inter_subset_right.trans inter_subset_left)).trans_lt hK.measure_lt_top).ne
+  apply measureReal_mono _ hfinite
   rintro ζ ⟨hζη, hζ⟩
   refine ⟨?_, hζ⟩
   calc

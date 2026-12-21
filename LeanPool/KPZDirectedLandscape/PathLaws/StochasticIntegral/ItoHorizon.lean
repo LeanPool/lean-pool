@@ -73,7 +73,7 @@ theorem PredictableElementary.restrictHorizon_process
 /-- Elementary Brownian sums commute with deterministic horizon
 restriction, at every endpoint of that horizon; [BI-3.4a]. -/
 theorem PredictableElementary.restrictHorizon_brownianSum
-    {Ω ι : Type*} {mΩ : MeasurableSpace Ω} [Fintype ι]
+    {Ω ι : Type*} {mΩ : MeasurableSpace Ω}
     {ℱ : Filtration ℝ≥0 mΩ} {T : ℝ≥0} {P : Measure Ω}
     (H : PredictableElementary ℱ T P) (u : Set.Iic T)
     (B : Set.Iic T → Ω → EuclideanSpace ℝ ι) (i : ι) (v : Set.Iic u.1) :
