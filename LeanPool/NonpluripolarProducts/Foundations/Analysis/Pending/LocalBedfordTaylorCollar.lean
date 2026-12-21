@@ -423,10 +423,9 @@ theorem ddc_mulBorel_eq_ddcWedge {Q : LocalProductCurrent n U (m + 1)} (hQ : IsP
   refine integral_congr_ae (Eventually.of_forall fun x => ?_)
   simp only [mulSmoothOnCLM_apply]
   by_cases hx : x ∈ (U : Set E)
-  · rw [huF_def, Set.indicator_of_mem hx]
-    ring
-  · rw [testFunction_eq_zero_of_notMem φ hx]
-    ring
+  · simp only [huF_def, Set.indicator_of_mem hx, mul_assoc]
+    exact congrArg (φ x * ·) (mul_left_comm _ _ _)
+  · simp only [testFunction_eq_zero_of_notMem φ hx, zero_mul]
 
 /-- A difference of weighted cutoff trace integrals is a sum of defect evaluations. -/
 theorem cutoffTraceDiff_eq_defectSum {Q : LocalProductCurrent n U (m + 1)} (hQ : IsPositive Q)
