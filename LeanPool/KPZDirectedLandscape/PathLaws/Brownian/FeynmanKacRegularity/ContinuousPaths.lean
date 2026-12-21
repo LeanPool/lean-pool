@@ -106,9 +106,10 @@ private theorem measurable_vector_eval {ι : Type*} (t : ℝ≥0) :
 
 /-- Every observation of the finite continuous vector path is measurable,
 as used to form its law in [BI-4.5]. -/
-theorem measurable_vectorPathOn {ι : Type*} [Fintype ι] (q : ℝ≥0) :
-    Measurable (vectorPathOn (ι := ι) q) :=
-  ContinuousMap.measurable_iff_eval.2 fun u => measurable_vector_eval u.1
+theorem measurable_vectorPathOn {ι : Type*} [Finite ι] (q : ℝ≥0) :
+    Measurable (vectorPathOn (ι := ι) q) := by
+  let := Fintype.ofFinite ι
+  exact ContinuousMap.measurable_iff_eval.2 fun u => measurable_vector_eval u.1
 
 /-- The continuous future increment path is measurable, including when the
 remaining horizon is zero; [BI-4.5]. -/

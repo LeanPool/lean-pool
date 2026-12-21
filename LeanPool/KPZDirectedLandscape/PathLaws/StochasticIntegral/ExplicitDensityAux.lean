@@ -125,10 +125,10 @@ theorem integrable_density_of_integrable_condExp_smul {Ω E : Type*} {mΩ : Meas
 /-- Ordinary time integration preserves adaptedness for continuous paths on a finite horizon;
 [BI-4.5]. -/
 theorem measurable_time_integral_of_continuous_adapted {Ω E : Type*} {mΩ : MeasurableSpace Ω}
-  [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] {ℱ : Filtration ℝ≥0 mΩ} {T :
-      ℝ≥0} (U : Ω → C(Iic T, E)) (hU : ∀ u : Iic T,
-    Measurable[ℱ u.1] (fun ω => U ω u)) (u : Iic T) : Measurable[ℱ u.1] (fun ω => ∫ v in Iic u,
-      U ω v ∂occupationTimeMeasure T) := by
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
+    [SecondCountableTopology E] {ℱ : Filtration ℝ≥0 mΩ} {T : ℝ≥0} (U : Ω → C(Iic T, E))
+    (hU : ∀ u : Iic T, Measurable[ℱ u.1] (fun ω => U ω u)) (u : Iic T) :
+    Measurable[ℱ u.1] (fun ω => ∫ v in Iic u, U ω v ∂occupationTimeMeasure T) := by
   -- Extend only the observed past path by holding its value constant after u.
   let V : Ω → C(Iic T, E) := fun ω =>
     (U ω).comp ⟨fun v => min v u, continuous_id.min continuous_const⟩
