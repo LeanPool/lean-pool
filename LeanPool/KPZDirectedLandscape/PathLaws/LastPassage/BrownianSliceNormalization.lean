@@ -33,7 +33,7 @@ theorem brownian_slice_row_guards (p q : ℝ) (hp : 1 ≤ p) (hq : 1 ≤ q) :
   split_ifs <;> first | rw [hl] | rw [hr]
   all_goals assumption
 
- /-- The square-root shape identity from the localization calculation in
+/-- The square-root shape identity from the localization calculation in
 `runs/DL-PUBLIC-SLICE-447/spec.md`, accompanying
 `brownian_slice_normalized_barrier_sum`. -/
 theorem brownian_slice_shape_identity (θ v : ℝ) (hθ : θ ∈ Set.Icc (0 : ℝ) 1)
@@ -49,7 +49,7 @@ theorem brownian_slice_shape_identity (θ v : ℝ) (hθ : θ ∈ Set.Icc (0 : �
   have h₄ := Real.sq_sqrt (show 0 ≤ 1 - v by linarith [hv.2])
   nlinarith only [h₁, h₂, h₃, h₄]
 
- /-- The fluctuation-scale identity in the localization calculation of
+/-- The fluctuation-scale identity in the localization calculation of
 `runs/DL-PUBLIC-SLICE-447/spec.md`, for
 `brownian_slice_normalized_barrier_sum`. -/
 theorem brownian_slice_fluctuation_scale (N β : ℝ) (hN : 0 < N) (hβ : 0 < β) :
@@ -69,7 +69,7 @@ theorem brownian_slice_fluctuation_scale (N β : ℝ) (hN : 0 < N) (hβ : 0 < β
         (β ^ (-(1 : ℝ) / 6) * Real.sqrt β) := by ring
     _ = _ := by rw [hcancel, hβpow, one_mul]
 
- /-- A physical fluctuation at duration `D * u` has the normalized coefficient
+/-- A physical fluctuation at duration `D * u` has the normalized coefficient
 in `brownian_slice_normalized_barrier_sum` (localization calculation in
 `runs/DL-PUBLIC-SLICE-447/spec.md`). -/
 theorem brownian_slice_physical_fluctuation (N β D u : ℝ)
@@ -89,7 +89,7 @@ theorem brownian_slice_physical_fluctuation (N β D u : ℝ)
       field_simp
     _ = _ := by rw [brownian_slice_fluctuation_scale N β hN hβ]
 
- /-- Each reference-time allowance in the localization calculation of
+/-- Each reference-time allowance in the localization calculation of
 `runs/DL-PUBLIC-SLICE-447/spec.md` is bounded by the common level used by
 `brownian_slice_normalized_barrier_sum`. -/
 theorem brownian_slice_anchor_allowance (N β D m : ℝ)
@@ -106,7 +106,7 @@ theorem brownian_slice_anchor_allowance (N β D m : ℝ)
   rw [← mul_assoc, hs]
   exact hb
 
- /-- The physical square-root shape has the common `N ^ (2 / 3)` scale in
+/-- The physical square-root shape has the common `N ^ (2 / 3)` scale in
 the localization calculation of `runs/DL-PUBLIC-SLICE-447/spec.md`, paired
 with `brownian_slice_normalized_barrier_sum`. -/
 theorem brownian_slice_physical_shape (N β D u : ℝ)
@@ -126,7 +126,7 @@ theorem brownian_slice_physical_shape (N β D u : ℝ)
         (Real.sqrt β * Real.sqrt u) := by field_simp
     _ = _ := by rw [hsN]
 
- /-- The physical lower bound at one reference duration gives its normalized
+/-- The physical lower bound at one reference duration gives its normalized
 anchor bound in `runs/DL-PUBLIC-SLICE-447/spec.md`, for the reference fractions
 of `brownian_slice_normalized_barrier_sum`. -/
 theorem brownian_slice_anchor_lower (N β D m : ℝ) (h : NNReal → ℝ)
@@ -153,7 +153,7 @@ theorem brownian_slice_anchor_lower (N β D m : ℝ) (h : NNReal → ℝ)
     nlinarith only [hh]
   linarith only [hh', hs, ha]
 
- /-- A positive physical duration gives the exact normalized barrier term in
+/-- A positive physical duration gives the exact normalized barrier term in
 `brownian_slice_normalized_barrier_sum`, as in the localization calculation of
 `runs/DL-PUBLIC-SLICE-447/spec.md`. -/
 theorem brownian_slice_upper_positive (N β D u b m : ℝ) (h : NNReal → ℝ)
@@ -188,7 +188,7 @@ theorem brownian_slice_upper_positive (N β D u b m : ℝ) (h : NNReal → ℝ)
       |Real.log (u / β)|)) ^ ((2 : ℝ) / 3))) hr
   nlinarith only [hb, hs, hr']
 
- /-- The physical upper bound extends to zero duration using the zero-start
+/-- The physical upper bound extends to zero duration using the zero-start
 condition, with exactly the endpoint convention of
 `brownian_slice_normalized_barrier_sum` (`runs/DL-PUBLIC-SLICE-447/spec.md`). -/
 theorem brownian_slice_upper (N β D u b m : ℝ) (h : NNReal → ℝ)
@@ -212,7 +212,7 @@ theorem brownian_slice_upper (N β D u b m : ℝ) (h : NNReal → ℝ)
     exact brownian_slice_upper_positive N β D u b m h hN hβ hD
       (lt_of_le_of_ne hu (Ne.symm hz)) hupper
 
- /-- The sum of the two normalized shape differences is the negative deficit
+/-- The sum of the two normalized shape differences is the negative deficit
 in `runs/DL-PUBLIC-SLICE-447/spec.md`, accompanying
 `brownian_slice_normalized_barrier_sum`. -/
 theorem brownian_slice_normalized_shape (N θ v : ℝ)

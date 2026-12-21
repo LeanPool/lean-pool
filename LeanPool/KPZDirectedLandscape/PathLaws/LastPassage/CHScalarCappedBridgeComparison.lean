@@ -149,8 +149,12 @@ private theorem capped_interpolated_coupling (T : ℝ) (hT : 0 < T) {m : ℕ}
   · -- Both finite marginals concentrate on admissible arrays, where interpolation preserves order.
     have hfa : A.Finite := finite_coe_iff.mp (finite_capped_state d g p l r)
     have hfb : B.Finite := finite_coe_iff.mp (finite_capped_state c g p l r)
-    have ha : A.Nonempty := hp.mono fun z hz =>
-      ⟨⟨hz.1.1, hz.1.2.1, hz.1.2.2.1, hz.1.2.2.2.1, hz.1.2.2.2.2.1,
+    have ha : A.Nonempty := by
+      obtain ⟨z, hz⟩ := hp
+      change Admissible univ c l r p z ∧ (∀ t, z 0 t < g t) at hz
+      refine ⟨z, ?_⟩
+      change Admissible univ d l r p z ∧ (∀ t, z 0 t < g t)
+      exact ⟨⟨hz.1.1, hz.1.2.1, hz.1.2.2.1, hz.1.2.2.2.1, hz.1.2.2.2.2.1,
         fun i t ht => (hdc t).trans_lt (hz.1.2.2.2.2.2 i t ht)⟩, hz.2⟩
     have he₁ : ∀ᵐ z ∂(Q : Measure (Heights 1 m × Heights 1 m)), z.1 ∈ A := by
       have hh := h1.symm ▸ uniformOn_self hfa ha
@@ -305,9 +309,10 @@ private theorem map_uniform_capped_eq_cond {m : ℕ} (T : ℝ) (hT : 0 < T)
       cond ((uniformOn S).map I) E := by
   intro A S I hcarrier
   let J := fun z : Heights 1 m => bridgeTimeChange hT (rowInterpolants T hT z 0)
-  have hA : A.Finite :=
-    (finite_coe_iff.mp (finite_admissible univ d (fun _ => a) (fun _ => b)
-      (fun t => (t.val : ℤ)))).subset fun _ hz => hz.1
+  have hfinite : {z : Heights 1 m | Admissible univ d (fun _ => a) (fun _ => b)
+      (fun t => (t.val : ℤ)) z}.Finite :=
+    finite_coe_iff.mp (finite_admissible univ d (fun _ => a) (fun _ => b) (fun t => (t.val : ℤ)))
+  have hA : A.Finite := hfinite.subset fun _ hz => hz.1
   have hS : S.Finite := Set.toFinite _
   have hI : Measurable I := measurable_of_countable I
   -- Restrict the free uniform word law by the exact preimage, then interpolate.

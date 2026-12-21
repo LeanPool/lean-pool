@@ -81,7 +81,7 @@ theorem measurable_sheetMelonJumpAt {n : ℕ} (a : TimeInterval) (ha : 0 ≤ a.v
 
 /-- The completed-graph meeting event for the two literal physical windows,
 DOV L:sheet-lem, property 4. -/
-def sheetMelonMeetingAt {n : ℕ} (a b : TimeInterval) (_ha : 0 ≤ a.val.1)
+noncomputable def sheetMelonMeetingAt {n : ℕ} (a b : TimeInterval) (_ha : 0 ≤ a.val.1)
     (_hb : 0 ≤ b.val.1) : Set (Fin (n + 1) → NonnegativePath) :=
   sheetMelonRows ⁻¹' greatestOptimizerMeeting 0 (Fin.last n) (by simp) a b
 

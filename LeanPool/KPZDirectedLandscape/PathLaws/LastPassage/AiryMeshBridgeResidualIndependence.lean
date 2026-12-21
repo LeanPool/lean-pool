@@ -139,8 +139,9 @@ noncomputable def cellResidual {ι : Type*} (q : ℝ≥0)
 
 /-- Cell chord removal is measurable, using the evaluation maps of
 `vectorPathOn` and the bridge formula `brownianBridgePath`. -/
-theorem measurable_cellResidual {ι : Type*} [Fintype ι] (q : ℝ≥0) :
+theorem measurable_cellResidual {ι : Type*} [Finite ι] (q : ℝ≥0) :
     Measurable (cellResidual (ι := ι) q) := by
+  let := Fintype.ofFinite ι
   apply Measurable.of_eval
   intro j
   apply ContinuousMap.measurable_iff_eval.2
@@ -152,7 +153,7 @@ theorem measurable_cellResidual {ι : Type*} [Fintype ι] (q : ℝ≥0) :
 
 /-- Chord removal commutes with the original coordinate paths, by the defining
 formula of `brownianBridgePath`. -/
-theorem cellResidual_vectorPathOn {ι : Type*} [Fintype ι] (q : ℝ≥0) (hq : 0 < (q : ℝ))
+theorem cellResidual_vectorPathOn {ι : Type*} (q : ℝ≥0) (hq : 0 < (q : ℝ))
     (w : ι → C(ℝ≥0, ℝ)) (j : ι) :
     cellResidual q (vectorPathOn q w) j =
       Real.sqrt 2 • brownianBridgePath hq 0 0 (w j) := by

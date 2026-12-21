@@ -267,8 +267,9 @@ theorem strip_mesh_row_minimum_uniform_on_compact (n : ℕ) (a b : ℝ) (ha : 0 
       | inr i => exact (hm p hp).2 i |>.le)
   exact hmin.trans_lt (by linarith)
 
-private theorem continuous_finite_min {I : Type*} [Fintype I] [Nonempty I] :
+private theorem continuous_finite_min {I : Type*} [Finite I] [Nonempty I] :
     Continuous (fun f : I → ℝ => sInf (range f)) := by
+  let := Fintype.ofFinite I
   -- The finite infimum is one-Lipschitz in the product uniform metric.
   apply (show LipschitzWith 1 (fun f : I → ℝ => sInf (range f)) from ?_).continuous
   rw [lipschitzWith_iff_dist_le_mul]

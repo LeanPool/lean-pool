@@ -32,8 +32,8 @@ input is the accepted
 count support supplies its polynomial degree bound. -/
 theorem finite_count_pgf_expansion_coeff (N K : ℕ) (p a : ℕ → ℝ)
     (h : ∀ s ∈ Ioo (-1 : ℝ) 0,
-      (∑ j ∈ Finset.range (N + 1), p j * (1 + s)^j) =
-        ∑ j ∈ Finset.range (K + 1), a j * s^j) (k : ℕ) :
+      (∑ j ∈ Finset.range (N + 1), p j * (1 + s) ^ j) =
+        ∑ j ∈ Finset.range (K + 1), a j * s ^ j) (k : ℕ) :
     (∑ j ∈ Finset.range (N + 1), p j * (j.choose k : ℝ)) =
       if k ≤ K then a k else 0 := by
   let P : ℝ[X] := ∑ j ∈ Finset.range (N + 1), C (p j) * (1 + X)^j
@@ -307,9 +307,12 @@ theorem brownianChamberEntranceHistoryLaw_interval_count_moments (N : ℕ)
   -- The count is a finite sum of measurable membership indicators.
   have hC : Measurable C := by
     have hi (i : Fin N) : MeasurableSet {Y : Fin 1 → BrownianChamber N |
-        (Y 0).1 i / Real.sqrt (t 0 : ℝ) ∈ B} :=
-      (((measurable_pi_apply i).comp (measurable_subtype_coe.comp
-        (measurable_pi_apply (0 : Fin 1)))).div_const _ ) hB
+        (Y 0).1 i / Real.sqrt (t 0 : ℝ) ∈ B} := by
+      have hm : Measurable (fun Y : Fin 1 → BrownianChamber N =>
+          (Y 0).1 i / Real.sqrt (t 0 : ℝ)) :=
+        ((measurable_pi_apply i).comp (measurable_subtype_coe.comp
+          (measurable_pi_apply (0 : Fin 1)))).div_const _
+      exact hB.preimage hm
     have he : C = fun Y => ∑ i : Fin N, if (Y 0).1 i / Real.sqrt (t 0 : ℝ) ∈ B then 1 else 0 := by
       funext Y
       simp only [C, Finset.card_filter]
@@ -323,14 +326,14 @@ theorem brownianChamberEntranceHistoryLaw_interval_count_moments (N : ℕ)
     ∫ x : Fin j → X, D j x ∂(MeasureTheory.Measure.pi fun _ => μ)
   -- The finite Fredholm identity gives the shifted polynomial on an interval.
   have hpoly : ∀ s ∈ Ioo (-1 : ℝ) 0,
-      (∑ j ∈ Finset.range (N + 1), p j * (1 + s)^j) =
-        ∑ j ∈ Finset.range (N + 1), a j * s^j := by
+      (∑ j ∈ Finset.range (N + 1), p j * (1 + s) ^ j) =
+        ∑ j ∈ Finset.range (N + 1), a j * s ^ j := by
     intro s hs
     have hz₀ : 0 ≤ 1 + s := by linarith [hs.1]
     have hz₁ : 1 + s ≤ 1 := by linarith [hs.2]
     have hF := (brownianChamberEntranceHistoryLaw_interval_count_finite_fredholm
       N t ht B hB (1 + s) hz₀ hz₁).2.2
-    rw [(integral_of_bounded_count ν N C hC hCN (fun j => (1 + s)^j)).2] at hF
+    rw [(integral_of_bounded_count ν N C hC hCN (fun j => (1 + s) ^ j)).2] at hF
     convert hF using 1; simp only [a, add_sub_cancel_left]
     apply Finset.sum_congr rfl
     intro j _
@@ -475,9 +478,10 @@ theorem brownianMelonLaw_interval_count_moments_normalized (N : ℕ)
   -- The interval count is a finite sum of measurable indicators on the common carrier.
   have hQ : Measurable Q := by
     have hi (i : Fin N) : MeasurableSet {v : Fin 1 → Fin N → ℝ |
-        v 0 i / Real.sqrt (t 0 : ℝ) ∈ B} :=
-      (((measurable_pi_apply i).comp (measurable_pi_apply (0 : Fin 1))).div_const _)
-        measurableSet_Ioc
+        v 0 i / Real.sqrt (t 0 : ℝ) ∈ B} := by
+      have hm : Measurable (fun v : Fin 1 → Fin N → ℝ => v 0 i / Real.sqrt (t 0 : ℝ)) :=
+        ((measurable_pi_apply i).comp (measurable_pi_apply (0 : Fin 1))).div_const _
+      exact measurableSet_Ioc.preimage hm
     have he : Q = fun v => ∑ i : Fin N,
         if v 0 i / Real.sqrt (t 0 : ℝ) ∈ B then 1 else 0 := by
       funext v
@@ -537,8 +541,8 @@ theorem brownianMelonLaw_interval_count_moments_normalized (N : ℕ)
       have hw : ∀ w, Q (E w) = C w := congrFun hcount
       simp only [Function.comp_def, hw] at h
       exact h
-    · have he := integral_map (μ := (brownianMelonLaw N : Measure _)) hE.aemeasurable
-      hu.aestronglyMeasurable
+    · have he := integral_map (μ := (brownianMelonLaw N : Measure _))
+        hE.aemeasurable hu.aestronglyMeasurable
       have hv := integral_map (μ := brownianChamberEntranceHistoryLaw N t 1) hV.aemeasurable
         hu.aestronglyMeasurable
       rw [hobs] at he

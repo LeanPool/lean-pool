@@ -387,3 +387,7 @@ theorem brownian_continuum_seam_localization
   intro m hm
   exact hloc n x y t u s hn1 hnlarge hnB ht hu hs hx hy htu' hus'
     hphysical μ W hW hind m hm
+
+end PathLaws.DL
+
+end

@@ -68,7 +68,7 @@ theorem stretched_exponential_moment_bound
   exact lt_of_le_of_lt hbound ((hasFiniteIntegral_iff_ofReal
     (Filter.Eventually.of_forall fun a => mul_nonneg hK (Real.exp_nonneg _))).1 hg.2)
 
- /-- The real-valued probability tail in `brownian_public_two_time_increment_tail`
+/-- The real-valued probability tail in `brownian_public_two_time_increment_tail`
 converts to the extended-nonnegative tail required by layer cake. -/
 theorem stretched_exponential_moment_bound_of_real_tail
     {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
@@ -161,7 +161,8 @@ theorem stretched_exponential_scaled_eLpNorm_bound
     · simp only [hn, zero_le]
   · -- Normalize the absolute increment and transfer the strict tail.
     let Z : Ω → ℝ := fun ω => |X ω| / r
-    have hZ : AEMeasurable Z μ := (hX.abs).div_const r
+    have hZ : AEMeasurable Z μ := by
+      simpa only [Z, Real.norm_eq_abs] using hX.norm.div_const r
     have hZ0 (ω : Ω) : 0 ≤ Z ω := div_nonneg (abs_nonneg _) hr
     have ht (m : ℝ) (hm : 0 < m) : μ.real {ω | m < Z ω} ≤
         K * Real.exp (-c * m ^ ((3 : ℝ) / 4)) := by
@@ -193,7 +194,7 @@ theorem stretched_exponential_scaled_eLpNorm_bound
 
 
 /-- For a finite positive exponent, the Lp seminorm is the root of the
-absolute moment, as in `lintegral_rpow_enorm_eq_rpow_eLpNorm'`. -/
+absolute moment, as in `lintegral_rpow_eNorm_eq_rpow_eLpNorm'`. -/
 theorem memLp_absolute_moment {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) (X : Ω → ℝ) (p : ℝ) (hp : 0 < p)
     (hX : MemLp X (ENNReal.ofReal p) μ) :
@@ -209,10 +210,13 @@ theorem memLp_absolute_moment {Ω : Type*} [MeasurableSpace Ω]
   have hn : (∫⁻ ω, ‖X ω‖ₑ ^ p ∂μ) = eLpNorm X (ENNReal.ofReal p) μ ^ p := by
     rw [eLpNorm_eq_eLpNorm' (ne_of_gt (ENNReal.ofReal_pos.mpr hp)) ENNReal.ofReal_ne_top
       hX.aestronglyMeasurable, ENNReal.toReal_ofReal hp.le]
-    exact lintegral_rpow_enorm_eq_rpow_eLpNorm' hp
+    exact lintegral_rpow_eNorm_eq_rpow_eLpNorm' hp
   refine ⟨?_, he.trans hn⟩
   -- Finite Lp seminorm gives finite absolute pth moment.
-  refine ⟨(hX.aemeasurable.abs.pow_const p).aestronglyMeasurable,
+  have hpow : AEMeasurable (fun ω => |X ω| ^ p) μ := by
+    simpa only [Function.comp_def, Real.norm_eq_abs] using
+      (Real.continuous_rpow_const hp.le).measurable.comp_aemeasurable hX.aemeasurable.norm
+  refine ⟨hpow.aestronglyMeasurable,
     (hasFiniteIntegral_iff_ofReal (Filter.Eventually.of_forall fun ω =>
       Real.rpow_nonneg (abs_nonneg (X ω)) p)).2 ?_⟩
   rw [he, hn]
@@ -307,7 +311,6 @@ theorem brownian_public_grid_increment_memLp (b : ℝ) (hb : 0 < b)
       intro m hm
       exact (htail n x y t s t' s' ℓ k ℓ' k' hn ht hs ht' hs' hgap hgap' hx hy hscale hℓ hk hℓ' hk'
         μ B hB hind m hm).2
-
   -- Taking the pth power recovers the moment and its displacement scaling.
   obtain ⟨hint, heq⟩ := memLp_absolute_moment μ (fun ω => X ω - Y ω) p (by linarith) hbase.1
   refine ⟨hbase.1, hbase.2, hint, ?_⟩

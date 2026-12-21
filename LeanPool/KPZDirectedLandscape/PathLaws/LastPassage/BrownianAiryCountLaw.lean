@@ -66,7 +66,7 @@ theorem tendsto_brownian_edge_fredholm_entry (x y u v : ℝ) :
     ← show φ n y v = P y v from edge_stationary_coordinate n hn₀ y v hn.2, div_eq_mul_inv]
   ring
 
-private theorem measurable_edge_hermite_entry {I : Type*} [Fintype I]
+private theorem measurable_edge_hermite_entry {I : Type*} [Countable I]
     [MeasurableSpace I] [MeasurableSingletonClass I] (n : ℕ)
     (s a : I → ℝ) (φ : I → ℝ → ℝ) (hφ : ∀ i, Continuous (φ i)) :
     Measurable (fun p : (I × ℝ) × (I × ℝ) =>

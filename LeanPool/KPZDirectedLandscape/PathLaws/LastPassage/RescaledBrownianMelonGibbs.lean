@@ -390,8 +390,9 @@ noncomputable def rescaledMelonWindowObservationEquiv (N : ℕ)
     · exact Real.sqrt_pos.2 (by norm_num)
   let e : S ≃ₜ T := rescaledMelonExteriorTime L R c hLR hc
   let f : U ≃ₜ V := rescaledMelonWindowTime L R c hc
-  let g : C(S, ℝ) := ⟨fun y => u + v * y.1, by fun_prop⟩
-  let h : C(U, ℝ) := ⟨fun y => u + v * y.1, by fun_prop⟩
+  let drift : C(ℝ, ℝ) := ⟨fun y => u + v * y, by fun_prop⟩
+  let g : C(S, ℝ) := drift.restrict ((Set.Iic L ∪ Set.Ici R) ∩ Set.Icc L R)
+  let h : C(U, ℝ) := drift.restrict (Set.Icc L R)
   exact rescaledMelonObservationEquiv S T U V e f
     (rescaledMelonScale n / Real.sqrt 2) hk g h
 
@@ -569,8 +570,10 @@ theorem rescaledMelonWindowEquiv_bridge (n : ℕ+) {L R : ℝ} (hLR : L < R) (u 
 theorem rescaledMelonRestrictedBridges (N : ℕ) (I : Finset (Fin (N + 1)))
     (n : ℕ+) {L R : ℝ} (hLR : L < R) (u v : ℝ) :
     let q : ℝ≥0 := ⟨2 * (n : ℝ) ^ (-(1 / 3 : ℝ)) * (R - L), by positivity⟩
-    let hq : 0 < q := by exact_mod_cast (show 0 < (q : ℝ) by change 0 < 2 * (n : ℝ) ^ (-(1 / 3 : ℝ))
-      * (R - L); positivity)
+    let hq : 0 < q := by
+      apply NNReal.coe_pos.mp
+      change 0 < 2 * (n : ℝ) ^ (-(1 / 3 : ℝ)) * (R - L)
+      positivity
     ∀ o : Polymer.OCY.InteriorBlockObservation I q 0 q,
     let e := rescaledMelonWindowObservationEquiv N I n hLR u v
     let f := rescaledMelonWindowSelectedEquiv N I n L R u v hLR
@@ -608,11 +611,10 @@ theorem rescaledMelonRestrictedBridges (N : ℕ) (I : Finset (Fin (N + 1)))
     erw [rescaledMelonWindowEquiv_bridge n hLR]
     apply congrArg₂ (fun x z => (brownianBridgeLaw hLR x z standardWienerPathLaw :
       Measure C(Set.Icc L R, ℝ)))
-    · change _ + u + v * L = _ * o.1 i ⟨⟨_ * (L - L), _⟩,
-        by left; exact NNReal.coe_le_coe.mp (by change 2 * (n : ℝ) ^ (-(1 / 3 : ℝ)) * (L - L) ≤ 0;
-          simp),
-        NNReal.coe_le_coe.mp (by change 2 * (n : ℝ) ^ (-(1 / 3 : ℝ)) * (L - L) ≤ q; simp)⟩ + (u + v
-          * L)
+    · have hzero : 2 * (n : ℝ) ^ (-(1 / 3 : ℝ)) * (L - L) = 0 := by simp
+      change _ + u + v * L = _ * o.1 i ⟨⟨_ * (L - L), _⟩,
+        Or.inl (NNReal.coe_le_coe.mp hzero.le),
+        NNReal.coe_le_coe.mp (hzero.trans_le q.coe_nonneg)⟩ + (u + v * L)
       simp only [add_assoc, sub_self, mul_zero]; rfl
     · erw [add_assoc]; rfl
 end PathLaws.DL

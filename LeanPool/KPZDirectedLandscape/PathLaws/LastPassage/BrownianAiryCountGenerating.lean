@@ -98,7 +98,7 @@ private theorem affine_volume_map (a b : ℝ) (ha : 0 < a) :
     abs_of_pos (inv_pos.mpr ha), Measure.map_smul _ (by fun_prop), map_add_right_eq_self]
 open Classical in
 /-- The clock-fiber affine Jacobian transports the height coordinates in DOV `T:airy-line`. -/
-theorem affine_count_product_integral {I : Type*} [Fintype I]
+theorem affine_count_product_integral {I : Type*} [Finite I]
     [MeasurableSpace I] [MeasurableSingletonClass I] (m : ℕ)
     (a b : I → ℝ) (ha : ∀ l, 0 < a l)
     (F G : (Fin m → I × ℝ) → ℝ)
@@ -109,6 +109,7 @@ theorem affine_count_product_integral {I : Type*} [Fintype I]
       (∫ x, G x ∂(Measure.pi fun _ => Measure.count.prod volume)) =
         ∫ x, F x ∂(Measure.pi fun _ => Measure.count.prod volume) := by
   classical
+  let := Fintype.ofFinite I
   let μ : Measure (I × ℝ) := Measure.count.prod volume
   let ν : Measure (Fin m → I × ℝ) := Measure.pi fun _ => μ
   let S (l : Fin m → I) : Set (Fin m → I × ℝ) :=

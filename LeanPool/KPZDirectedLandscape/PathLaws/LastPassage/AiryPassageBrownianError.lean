@@ -378,10 +378,11 @@ theorem brownian_varianceTwo_passage_error_sum {Ω : Type*} [MeasurableSpace Ω]
       convert hreal using 1; dsimp [a, E]; ring_nf
     calc
       μ n {ω | 1 < |lastPassage (fun i => Real.sqrt 2 • W n i ω)
-        (horizontalInterval T T.2) - 2 * Real.sqrt (2 * (n + 1 : ℝ) * (T : ℝ))|} ≤ μ n E :=
-          measure_mono (by intro ω h; change 1 ≤ |lastPassage (fun i => Real.sqrt 2 • W n i ω)
-            (horizontalInterval T T.2) - 2 * Real.sqrt (2 * (n + 1 : ℝ) * (T : ℝ))|; exact le_of_lt
-            h)
+        (horizontalInterval T T.2) - 2 * Real.sqrt (2 * (n + 1 : ℝ) * (T : ℝ))|} ≤ μ n E := by
+          apply measure_mono
+          intro ω h
+          simp only [Set.mem_ofPred_eq] at h
+          simpa only [E, Set.mem_ofPred_eq] using le_of_lt h
       _ = ENNReal.ofReal ((μ n).real E) := (ofReal_measureReal (measure_ne_top (μ n) E)).symm
       _ ≤ _ := ENNReal.ofReal_le_ofReal hh
   exact lt_of_le_of_lt (tsum_le_tsum hbound) hsum.tsum_ofReal_lt_top

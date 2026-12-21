@@ -43,7 +43,7 @@ theorem brownian_floor_interval_mesh (a b n : ℝ) (hab : a ≤ b) (hn : 0 < n) 
     rw [hN]
     dsimp [base]
     field_simp
-    all_goals ring
+    ring
   have ha := brownian_floor_time_error n a hn
   have hb := brownian_floor_time_error n b hn
   -- The floor errors bound both endpoints and every intermediate vertex.
@@ -77,7 +77,7 @@ theorem brownian_floor_interval_mesh (a b n : ℝ) (hab : a ≤ b) (hn : 0 < n) 
     -- Casting the integer label gives the affine physical coordinate.
     push_cast
     field_simp
-    all_goals ring
+    ring
 
 
 /-- Uniform compact mesh guards for the physical estimates in DOV `E:last-pass`
@@ -105,8 +105,10 @@ theorem brownian_floor_compact_mesh_guards (a b c d R : ℝ)
   have hg : 0 < g := sub_pos.mpr hbc
   let B := 2 + R + |a| + |b| + |c| + |d| + 2 / g
   have hB : 0 < B := by dsimp [B]; positivity
-  have hRB : R ≤ B := by dsimp [B]; have := abs_nonneg a; have := abs_nonneg b; have := abs_nonneg
-    c; have := abs_nonneg d; have := div_nonneg (by norm_num : (0:ℝ) ≤ 2) hg.le; linarith
+  have hRB : R ≤ B := by
+    dsimp [B]
+    linarith [abs_nonneg a, abs_nonneg b, abs_nonneg c, abs_nonneg d,
+      div_nonneg (by norm_num : (0 : ℝ) ≤ 2) hg.le]
   have hroom : 1 / B ≤ g / 2 := by
     have hBG : 2 ≤ B * g := by
       dsimp [B]

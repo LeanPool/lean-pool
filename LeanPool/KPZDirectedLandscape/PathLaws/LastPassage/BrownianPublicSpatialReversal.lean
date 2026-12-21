@@ -50,8 +50,8 @@ theorem brownian_public_grid_signed_reversal {Ω : Type*}
   convert congrArg (fun z : ℝ => n ^ ((1 : ℝ) / 6) *
     (z - Real.sqrt n * ((s - t) +
       ((s + 2 * y * n ^ (-(1 : ℝ) / 3)) - (t + 2 * x * n ^ (-(1 : ℝ) / 3)))))) hrev using 1
-  all_goals congr 2 <;> ring_nf
-  all_goals rw [hdiff]
+  congr 2 <;> ring_nf
+  rw [hdiff]
 
 /-- A start-coordinate increment becomes a terminal-coordinate increment by
 `brownian_public_grid_signed_reversal`. -/

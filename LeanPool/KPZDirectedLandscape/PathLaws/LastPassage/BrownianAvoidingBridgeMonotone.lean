@@ -324,7 +324,7 @@ private theorem lowering_wall_conditioned_tendsto
     rw [ProbabilityTheory.cond, integral_smul_measure, hmass, ENNReal.toReal_inv, smul_eq_mul,
       div_eq_inv_mul]
   rw [hlim]
-  simp only [BoundedContinuousFunction.coe_one, Pi.one_apply] at hden
+  simp only [FunLike.coe_one, Pi.one_apply] at hden
   exact ((htests F).div hden hne).congr' (Eventually.of_forall fun k => (hnorm k).symm)
 
 /-- The full-interval no-wall laws conditioned on strict all-times order admit

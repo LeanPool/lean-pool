@@ -43,7 +43,7 @@ theorem brownian_continuum_seam_coordinates (n r A Y : ℝ) (hn : 1 ≤ n)
     · intro h
       nlinarith only [h, hp]
 
- /-- The `prefixRows` and `commonRowSuffix` restrictions of descending
+/-- The `prefixRows` and `commonRowSuffix` restrictions of descending
 Brownian rows include the same seam row, as in DOV `E:last-pass`. -/
 theorem brownian_continuum_common_row_profiles {Ω : Type*}
     (B : ℤ → Ω → C(ℝ, ℝ)) (ω : Ω) (a b : ℕ) (ℓ j : ℤ)

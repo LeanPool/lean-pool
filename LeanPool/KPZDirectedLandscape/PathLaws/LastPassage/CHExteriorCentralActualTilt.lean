@@ -113,7 +113,7 @@ theorem ch_central_graph_nullMeasurable
     T (by linarith) n x y hx hy C hC f g hfg hxg hyg
   change MeasurableSet H at hH
   change E =ᵐ[μ] H at hEH
-  have hEH' : E =ᵐ[cond μ A] H := cond_absolutelyContinuous.ae_eq hEH
+  have hEH' : E =ᵐ[cond μ A] H := cond_absolutelyContinuous.ae_le hEH
   obtain ⟨R, hR, hcompat, hleft⟩ :=
     exists_measurable_chExteriorCentral_leftInverse (n := n) hs hst htT
   have hF : Measurable (chExteriorCentralObserve (n := n) hs hst htT) := by
@@ -132,9 +132,9 @@ theorem ch_central_graph_nullMeasurable
       apply ae_of_ae_map (μ := Q) (p := fun p => p ∈ E ↔ p ∈ H) hR.aemeasurable
       rw [hmap]
       filter_upwards [hEH'] with p hp
-      exact iff_of_eq hp
+      exact hp
     filter_upwards [hp] with q hq
-    exact propext hq
+    exact hq
   -- Observed coordinates are compatible, and the middle cell reads as chord plus residual.
   have hqc : ∀ᵐ q ∂Q, CHExteriorCentralCompatible hst q := by
     apply (ae_map_iff hF.aemeasurable
@@ -216,10 +216,10 @@ theorem ch_map_cond_completed {α β : Type*} [MeasurableSpace α] [MeasurableSp
   have hpre : F ⁻¹' G =ᵐ[μ] F ⁻¹' H := by
     have he : ∀ᵐ q ∂μ.map F, q ∈ G ↔ q ∈ H := by
       filter_upwards [hGH] with q hq
-      exact iff_of_eq hq
+      exact hq
     have hf := ae_of_ae_map hF.aemeasurable he
     filter_upwards [hf] with p hp
-    exact propext hp
+    exact hp
   have hc₁ : cond μ (F ⁻¹' G) = cond μ (F ⁻¹' H) := by
     rw [ProbabilityTheory.cond, ProbabilityTheory.cond, measure_congr hpre,
       Measure.restrict_congr_set hpre]
@@ -241,7 +241,7 @@ theorem ch_cond_cond_completed {α : Type*} [MeasurableSpace α]
   have hcondA : cond μ A = cond μ A' := by
     rw [ProbabilityTheory.cond, ProbabilityTheory.cond, measure_congr hAA',
       Measure.restrict_congr_set hAA']
-  have hBB'' : B =ᵐ[cond μ A'] B' := cond_absolutelyContinuous.ae_eq hBB'
+  have hBB'' : B =ᵐ[cond μ A'] B' := cond_absolutelyContinuous.ae_le hBB'
   have hcondB : cond (cond μ A') B = cond (cond μ A') B' := by
     let ν := cond μ A'
     change cond ν B = cond ν B'
@@ -250,7 +250,7 @@ theorem ch_cond_cond_completed {α : Type*} [MeasurableSpace α]
       Measure.restrict_congr_set hBB'']
   have hinter : A ∩ B =ᵐ[μ] A' ∩ B' := by
     filter_upwards [hAA', hBB'] with p ha hb
-    exact propext (and_congr (iff_of_eq ha) (iff_of_eq hb))
+    exact and_congr ha hb
   have hc : cond μ (A ∩ B) = cond μ (A' ∩ B') := by
     rw [ProbabilityTheory.cond, ProbabilityTheory.cond, measure_congr hinter,
       Measure.restrict_congr_set hinter]
@@ -392,8 +392,8 @@ theorem ch_exterior_central_full_split
     simp only [E, C, mem_preimage, mem_ofPred_eq]
     -- Read the observed middle through the reconstruction and its left inverse.
     let q := F p
-    let q' : {q : CHExteriorCentralCoordinates n 1 ((T : ℝ) - 1) T // CHExteriorCentralCompatible hst
-      q} :=
+    let q' : {q : CHExteriorCentralCoordinates n 1 ((T : ℝ) - 1) T //
+        CHExteriorCentralCompatible hst q} :=
       ⟨q, chExteriorCentralObserve_compatible hs hst htT p⟩
     have hp : chExteriorCentralReconstruct hs hst htT q' = p :=
       chExteriorCentralReconstruct_observe hs hst htT p

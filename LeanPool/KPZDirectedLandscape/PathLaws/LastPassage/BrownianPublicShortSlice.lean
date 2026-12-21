@@ -101,7 +101,6 @@ private theorem short_slice_power_bounds {b n r p : ℝ} (hn : 1 ≤ n)
         r ^ ((1 : ℝ) / 6) := by
   have hnpos : 0 < n := by linarith
   obtain ⟨hrpos, _, hratio⟩ := short_slice_ratio_bounds hn hr hp
-
   -- Monotonicity at the mesh scale controls the exact centering correction.
   have hmesh := Real.rpow_le_rpow (one_div_pos.mpr hnpos).le hr
     (by norm_num : (0 : ℝ) ≤ 1 / 3)

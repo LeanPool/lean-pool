@@ -279,6 +279,52 @@ noncomputable def chGuardedInnerLowAcceptance {N n : ℕ} {T U V : ℝ} (hT : 0 
       chInnerLowAcceptance hg.2.2.1
         ((X (rescaledMelonLowerRow hk).1).comp inc) δ}
 
+private theorem ch_stopped_good_mass {Ω D S : Type*}
+    [MeasurableSpace Ω] [MeasurableSpace D] [MeasurableSpace S]
+    (P : Measure Ω) [IsProbabilityMeasure P] (E : Set Ω) (hE : MeasurableSet E)
+    (O : Ω → D) (Y : Ω → S) (κ : Ω → Measure S) (B : Set (D × S)) (hB : MeasurableSet B)
+    (hsample : Measurable (fun X => (O X, Y X))) (ε : ℝ) (hε : 0 < ε)
+    (hpred : IntegrableOn (fun X => ∫ z, B.indicator (1 : D × S → ℝ) (O X, z) ∂κ X) E P)
+    (hint : (∫ X in E, B.indicator (1 : D × S → ℝ) (O X, Y X) ∂P) =
+      ∫ X in E, ∫ z, B.indicator (1 : D × S → ℝ) (O X, z) ∂κ X ∂P)
+    (hbound : ∀ X ∈ E, κ X (Prod.mk (O X) ⁻¹' B) < ENNReal.ofReal ε) :
+    P.real (((fun X => (O X, Y X)) ⁻¹' B) ∩ E) < ε := by
+  let F := B.indicator (1 : D × S → ℝ)
+  have hfiber (X : Ω) (hX : X ∈ E) : (∫ z, F (O X, z) ∂κ X) < ε := by
+    change (∫ z, (Prod.mk (O X) ⁻¹' B).indicator (1 : S → ℝ) z ∂κ X) < _
+    have hsec : MeasurableSet (Prod.mk (O X) ⁻¹' B) :=
+      hB.preimage (measurable_const.prodMk measurable_id)
+    rw [integral_indicator_one hsec]
+    exact ENNReal.toReal_lt_of_lt_ofReal (hbound X hX)
+  have hsampleB := hB.preimage hsample
+  have hleft : (∫ X in E, F (O X, Y X) ∂P) = P.real (((fun X => (O X, Y X)) ⁻¹' B) ∩ E) :=
+    (integral_indicator_one hsampleB).trans (measureReal_restrict_apply hsampleB)
+  rw [← hleft, hint]
+  by_cases hnull : P E = 0
+  · rw [Measure.restrict_eq_zero.mpr hnull, integral_zero_measure]
+    exact hε
+  have hpos : 0 < ∫ X in E, (ε - ∫ z, F (O X, z) ∂κ X) ∂P := by
+    have hae := (ae_restrict_mem (μ := P) hE).mono fun X hX => sub_pos.mpr (hfiber X hX)
+    apply (integral_pos_iff_support_of_nonneg_ae (hae.mono fun X hX => hX.le)
+      ((integrable_const _).sub hpred)).2
+    have hsupport : Function.support (fun X => ε - ∫ z, F (O X, z) ∂κ X)
+        =ᵐ[P.restrict E] Set.univ := by
+      filter_upwards [hae] with X hX
+      exact iff_of_true hX.ne' (mem_univ X)
+    rw [measure_congr hsupport, Measure.restrict_apply_univ]
+    exact pos_iff_ne_zero.mpr hnull
+  rw [integral_sub (integrable_const _) hpred, integral_const, smul_eq_mul,
+    measureReal_def, Measure.restrict_apply_univ, ← measureReal_def] at hpos
+  exact (sub_pos.mp hpos).trans_le
+    (mul_le_of_le_one_left hε.le (measureReal_le_one (μ := P) (s := E)))
+
+private theorem ch_add_bad_exterior_budget {Ω : Type*} [MeasurableSpace Ω]
+    (P : Measure Ω) [IsProbabilityMeasure P] (A E : Set Ω) (ε : ℝ)
+    (hA : P.real (A ∩ E) < ε / 2) (hbad : P.real Eᶜ ≤ ε / 2) : P.real A < ε := calc
+  P.real A ≤ P.real ((A ∩ E) ∪ Eᶜ) := measureReal_mono (subset_inter_union_compl_right A E)
+  _ ≤ P.real (A ∩ E) + P.real Eᶜ := measureReal_union_le _ _
+  _ < ε := by linarith
+
 /-- Corwin–Hammond (31)–(32), (35) and (6) on the actual stopped melon
 in the fixed-budget construction of §5.2. At outer radius `T + 2`, the
 accepted half-inset argument in `ch_support_windows_separated_for_regularization_at_add_two`
@@ -492,34 +538,8 @@ theorem rescaledMelon_stopped_central_estimates (n : ℕ) (T ε : ℝ)
     have hFbound (z : D × S) : ‖F z‖ ≤ 1 := by
       by_cases hz : z ∈ B <;> simp [F, hz]
     obtain ⟨_, _, hpred, hint⟩ := (hjoint E hE).2 F (measurable_const.indicator hB) 1 hFbound
-    change IntegrableOn (fun X => ∫ z, F (O X, z) ∂κ X) E P at hpred
-    change (∫ X in E, F (O X, Y X) ∂P) = _ at hint
-    have hfiber (X : Ω) (hX : X ∈ E) : (∫ z, F (O X, z) ∂κ X) < ε / 2 := by
-      change (∫ z, (Prod.mk (O X) ⁻¹' B).indicator (1 : S → ℝ) z ∂κ X) < _
-      have hsec : MeasurableSet (Prod.mk (O X) ⁻¹' B) := hB.preimage (measurable_const.prodMk
-        measurable_id)
-      rw [integral_indicator_one hsec]
-      exact ENNReal.toReal_lt_of_lt_ofReal (hbound X hX)
-    have hsampleB := hB.preimage hsample
-    have hleft : (∫ X in E, F (O X, Y X) ∂P) = P.real (((fun X => (O X, Y X)) ⁻¹' B) ∩ E) :=
-      (integral_indicator_one hsampleB).trans (measureReal_restrict_apply hsampleB)
-    rw [← hleft, hint]
-    by_cases hnull : P E = 0
-    · rw [Measure.restrict_eq_zero.mpr hnull, integral_zero_measure]
-      positivity
-    have hpos : 0 < ∫ X in E, (ε / 2 - ∫ z, F (O X, z) ∂κ X) ∂P := by
-      have hae := (ae_restrict_mem (μ := P) hE').mono fun X hX => sub_pos.mpr (hfiber X hX)
-      apply (integral_pos_iff_support_of_nonneg_ae (hae.mono fun X hX => hX.le)
-        ((integrable_const _).sub hpred)).2
-      have hsupport : Function.support (fun X => ε / 2 - ∫ z, F (O X, z) ∂κ X)
-          =ᵐ[P.restrict E] Set.univ :=
-        hae.mono fun X hX => propext (iff_of_true hX.ne' (mem_univ X))
-      rw [measure_congr hsupport, Measure.restrict_apply_univ]
-      exact pos_iff_ne_zero.mpr hnull
-    rw [integral_sub (integrable_const _) hpred, integral_const, smul_eq_mul,
-      measureReal_def, Measure.restrict_apply_univ, ← measureReal_def] at hpos
-    exact (sub_pos.mp hpos).trans_le
-      (mul_le_of_le_one_left (by positivity) (measureReal_le_one (μ := P) (s := E)))
+    exact ch_stopped_good_mass P E hE' O Y (fun X => κ X) B hB hsample (ε / 2)
+      (by positivity) hpred hint hbound
   have hsub := ch_rescaledMelon_event29_stoppedBoundaryGood m n hT hM hk
     (show U ≤ -(T + 3) by dsimp [U]; linarith) (show T + 3 ≤ V by dsimp [V]; linarith) hclock
   have hElarge : 1 - ε / 2 ≤ P.real E := by
@@ -530,10 +550,6 @@ theorem rescaledMelon_stopped_central_estimates (n : ℕ) (T ε : ℝ)
     rw [← hx X, ← hy X]
     exact hX hgood
   have hbad : P.real Eᶜ ≤ ε / 2 := by rw [probReal_compl_eq_one_sub hE']; linarith
-  have htotal (A : Set Ω) (hA : P.real (A ∩ E) < ε / 2) : P.real A < ε := calc
-    P.real A ≤ P.real ((A ∩ E) ∪ Eᶜ) := measureReal_mono (subset_inter_union_compl_right A E)
-    _ ≤ P.real (A ∩ E) + P.real Eᶜ := measureReal_union_le _ _
-    _ < ε := by linarith
   have hlowGood := hlow ▸ hgood Ltest hLtest (fun X hX => (hfiber X hX).1)
   have hcentralGood := hcentral ▸ hgood Gtest hGtest (fun X hX => (hfiber X hX).2)
   -- On the good exterior the full fixed core lies inside the central window.
@@ -541,9 +557,10 @@ theorem rescaledMelon_stopped_central_estimates (n : ℕ) (T ε : ℝ)
     rintro X ⟨⟨i, u, hu⟩, hX⟩
     have hsub := (ch_stoppedBoundaryGood_geometry hT _ _ _ hX).2.2
     exact ⟨⟨i, ⟨u, hsub u.2⟩, hu⟩, hX⟩
-  exact ⟨⟨hlow ▸ hLtest.preimage hsample, htotal low hlowGood⟩,
-    ⟨hcentral ▸ hGtest.preimage hsample, htotal central hcentralGood⟩,
-    hcore, htotal core ((measureReal_mono hcoreSub).trans_lt hcentralGood)⟩
+  exact ⟨⟨hlow ▸ hLtest.preimage hsample, ch_add_bad_exterior_budget P low E ε hlowGood hbad⟩,
+    ⟨hcentral ▸ hGtest.preimage hsample, ch_add_bad_exterior_budget P central E ε hcentralGood hbad⟩,
+    hcore, ch_add_bad_exterior_budget P core E ε
+      ((measureReal_mono hcoreSub).trans_lt hcentralGood) hbad⟩
 
 /-- Corwin–Hammond (31) at fixed budget in §5.2, with `K = 4M` and the approved half-unit
 insets and three-unit separation of `rescaledMelon_stopped_central_estimates`.

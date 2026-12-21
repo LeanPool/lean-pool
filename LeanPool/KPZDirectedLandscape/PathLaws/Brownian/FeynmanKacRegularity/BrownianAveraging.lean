@@ -136,7 +136,7 @@ noncomputable def brownianPotentialProjection {ι : Type*} : EuclideanSpace ℝ 
     (ContinuousLinearMap.pi fun i => PiLp.proj 2 (fun _ : Option ι => ℝ) (some i))
 /-- Projection evaluates exactly at the original Brownian coordinate; this is the coordinate
 identification in [BI-4.5]. -/
-theorem brownianPotentialProjection_apply {ι : Type*} [Fintype ι] (z : EuclideanSpace ℝ (Option ι))
+theorem brownianPotentialProjection_apply {ι : Type*} (z : EuclideanSpace ℝ (Option ι))
   (i : ι) : brownianPotentialProjection z i = z (some i) := rfl
 private theorem contDiff_exp_eval {ι : Type*} [Fintype ι] (i : ι) :
     ContDiff ℝ 2 (fun z : EuclideanSpace ℝ ι => Real.exp (z i)) := by
@@ -240,14 +240,14 @@ theorem C12Function.withPotentialCoordinate_gradient {ι : Type*} [Fintype ι] {
   ring
 /-- Brownian coordinate directions survive projection unchanged in the lifted density calculation of
 [BI-4.5]. -/
-theorem brownianPotentialProjection_single_some {ι : Type*} [Fintype ι] [DecidableEq ι] (i : ι) :
+theorem brownianPotentialProjection_single_some {ι : Type*} [DecidableEq ι] (i : ι) :
   brownianPotentialProjection (EuclideanSpace.single (some i) (1 : ℝ)) =
       EuclideanSpace.single i 1 := by
   ext j
   simp only [brownianPotentialProjection_apply, PiLp.single_apply, Option.some.injEq]
 /-- The extra coordinate has no Brownian spatial component, as used in the finite-variation part of
 [BI-4.5]. -/
-theorem brownianPotentialProjection_single_none {ι : Type*} [Fintype ι] [DecidableEq ι] :
+theorem brownianPotentialProjection_single_none {ι : Type*} [DecidableEq ι] :
   brownianPotentialProjection (EuclideanSpace.single (none : Option ι) (1 : ℝ)) = 0 := by
   ext j
   simp only [brownianPotentialProjection_apply, PiLp.single_apply, reduceCtorEq, ite_false,

@@ -27,13 +27,13 @@ variable {Ω : Type*} (B : ℤ → Ω → C(ℝ, ℝ))
 variable (b n t₀ s₀ : ℝ) (ℓ₀ k₀ : ℤ) (N M : ℕ)
 variable (hb : 0 < b) (hn : 1 ≤ n)
 variable (hscale : 2 * n ^ (-(1 : ℝ) / 3) * (2 * b + 1) ≤ 1 / (2 * b))
-variable (hgap : ∀ i : Fin (N+2), ∀ j : Fin (M+2),
-  1 / b ≤ (s₀ + (j.val : ℝ)/n) - (t₀ + (i.val : ℝ)/n))
-variable (hupper : ∀ i : Fin (N+2), ∀ j : Fin (M+2),
-  (s₀ + (j.val : ℝ)/n) - (t₀ + (i.val : ℝ)/n) ≤ 2*b)
-variable (hℓ : ∀ i : Fin (N+2), ((ℓ₀ - (i.val : ℤ) : ℤ) : ℝ) =
+variable (hgap : ∀ i : Fin (N + 2), ∀ j : Fin (M+2),
+  1 / b ≤ (s₀ + (j.val : ℝ) / n) - (t₀ + (i.val : ℝ)/n))
+variable (hupper : ∀ i : Fin (N + 2), ∀ j : Fin (M+2),
+  (s₀ + (j.val : ℝ) / n) - (t₀ + (i.val : ℝ) / n) ≤ 2*b)
+variable (hℓ : ∀ i : Fin (N + 2), ((ℓ₀ - (i.val : ℤ) : ℤ) : ℝ) =
   -n * (t₀ + (i.val : ℝ)/n))
-variable (hk : ∀ j : Fin (M+2), ((k₀ - (j.val : ℤ) : ℤ) : ℝ) =
+variable (hk : ∀ j : Fin (M + 2), ((k₀ - (j.val : ℤ) : ℤ) : ℝ) =
   -n * (s₀ + (j.val : ℝ)/n))
 
 /-- The supported vertices are the literal `brownianTemporalRectangleGrid` readouts;
@@ -50,7 +50,7 @@ noncomputable def brownianGridVertex (ω : Ω) (i j : ℕ) (z : BrownianGridBox 
   else 0
 
 /-- Each supported profile is continuous by `continuous_brownianPublicGridReadout`. -/
-theorem continuous_brownianGridVertex (ω : Ω) (i j : ℕ) (hi : i ≤ N+1) (hj : j ≤ M+1) :
+theorem continuous_brownianGridVertex (ω : Ω) (i j : ℕ) (hi : i ≤ N + 1) (hj : j ≤ M + 1) :
     Continuous (brownianGridVertex B b n t₀ s₀ ℓ₀ k₀ N M hb hn hscale hgap hupper hℓ hk ω i j) := by
   -- Embed the compact box into the spatial carrier of the accepted theorem.
   have hc := continuous_brownianPublicGridReadout B b n (t₀ + (i : ℝ)/n)
@@ -98,9 +98,9 @@ theorem measurable_brownianTemporalGridContinuousMap [MeasurableSpace Ω] (μ : 
 fractions, by `temporalGridPhysicalField_eq_cell`. -/
 theorem brownianTemporalGridContinuousMap_eq_cell (ω : Ω) (z : BrownianGridBox b)
     (t : TemporalGridPhysicalInterval N t₀ (1/n))
-    (s : TemporalGridPhysicalInterval M s₀ (1/n)) (i j : ℕ)
-    (hi0 : t₀ + (1/n) * i ≤ t) (hi1 : (t : ℝ) ≤ t₀ + (1/n) * (i+1))
-    (hj0 : s₀ + (1/n) * j ≤ s) (hj1 : (s : ℝ) ≤ s₀ + (1/n) * (j+1)) :
+    (s : TemporalGridPhysicalInterval M s₀ (1 / n)) (i j : ℕ)
+    (hi0 : t₀ + (1 / n) * i ≤ t) (hi1 : (t : ℝ) ≤ t₀ + (1 / n) * (i+1))
+    (hj0 : s₀ + (1 / n) * j ≤ s) (hj1 : (s : ℝ) ≤ s₀ + (1 / n) * (j + 1)) :
     brownianTemporalGridContinuousMap B b n t₀ s₀ ℓ₀ k₀ N M hb hn hscale hgap hupper hℓ hk ω
       ((z,t),s) =
     temporalGridBilinear
@@ -119,10 +119,10 @@ the four literal Brownian readouts, with physical-time cell fractions. This reus
 `brownianGridVertex_eq`. -/
 theorem brownianTemporalGridContinuousMap_eq_readouts (ω : Ω) (z : BrownianGridBox b)
     (t : TemporalGridPhysicalInterval N t₀ (1/n))
-    (s : TemporalGridPhysicalInterval M s₀ (1/n)) (i j : ℕ)
+    (s : TemporalGridPhysicalInterval M s₀ (1 / n)) (i j : ℕ)
     (hi : i ≤ N) (hj : j ≤ M)
-    (ht0 : t₀ + (1/n)*i ≤ t) (ht1 : (t : ℝ) ≤ t₀ + (1/n)*(i+1))
-    (hs0 : s₀ + (1/n)*j ≤ s) (hs1 : (s : ℝ) ≤ s₀ + (1/n)*(j+1)) :
+    (ht0 : t₀ + (1 / n)*i ≤ t) (ht1 : (t : ℝ) ≤ t₀ + (1 / n)*(i+1))
+    (hs0 : s₀ + (1 / n)*j ≤ s) (hs1 : (s : ℝ) ≤ s₀ + (1 / n)*(j+1)) :
     let r := fun (a : Fin (N+2)) (c : Fin (M+2)) =>
       brownianPublicGridReadout B b n z.1 z.2 (t₀ + (a.val : ℝ)/n) (s₀ + (c.val : ℝ)/n)
         (ℓ₀ - (a.val : ℤ)) (k₀ - (c.val : ℤ)) hb hn (hgap a c) (hupper a c)
@@ -143,7 +143,7 @@ theorem brownianTemporalGridContinuousMap_eq_readouts (ω : Ω) (z : BrownianGri
 
 /-- Supported vertices agree with `brownianTemporalRectangleGrid_eq` and hence
 with the original Brownian readout. -/
-theorem brownianGridVertex_eq (ω : Ω) (i j : ℕ) (hi : i ≤ N+1) (hj : j ≤ M+1)
+theorem brownianGridVertex_eq (ω : Ω) (i j : ℕ) (hi : i ≤ N + 1) (hj : j ≤ M+1)
     (z : BrownianGridBox b) :
     brownianGridVertex B b n t₀ s₀ ℓ₀ k₀ N M hb hn hscale hgap hupper hℓ hk ω i j z =
     brownianPublicGridReadout B b n z.1 z.2 (t₀ + (i : ℝ)/n) (s₀ + (j : ℝ)/n)

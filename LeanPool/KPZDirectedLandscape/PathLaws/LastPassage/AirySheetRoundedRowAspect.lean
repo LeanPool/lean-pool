@@ -35,11 +35,9 @@ theorem roundedRowAspect (s : ℝ) (hs₀ : 0 < s) (hs₁ : s < 1) :
   let F : ℕ → ℕ := fun n => ⌊s * (n + 2 : ℝ)⌋₊
   let a : ℕ → ℕ := fun n => max 1 (F n) - 1
   let b : ℕ → ℕ := fun n => n - a n
-
   have hF_le (n : ℕ) : (F n : ℝ) ≤ s * (n + 2 : ℝ) := by
     apply Nat.floor_le
     positivity
-
   have hF_lt (n : ℕ) : F n < n + 2 := by
     have hmul : s * (n + 2 : ℝ) < (n + 2 : ℝ) := by
       have hx : 0 < (n + 2 : ℝ) := by positivity
@@ -47,16 +45,13 @@ theorem roundedRowAspect (s : ℝ) (hs₀ : 0 < s) (hs₁ : s < 1) :
     have hreal : (F n : ℝ) < (n + 2 : ℝ) :=
       (hF_le n).trans_lt hmul
     exact_mod_cast hreal
-
   have ha_le (n : ℕ) : a n ≤ n := by
     have h := hF_lt n
     dsimp [a]
     omega
-
   have ha_le_F (n : ℕ) : a n ≤ F n := by
     dsimp [a]
     omega
-
   have hab (n : ℕ) : a n + b n = n := by
     have h := ha_le n
     dsimp [b]
@@ -83,7 +78,6 @@ theorem roundedRowAspect (s : ℝ) (hs₀ : 0 < s) (hs₁ : s < 1) :
       exact_mod_cast hx
     dsimp [a]
     omega
-
   have ha_top : Tendsto a atTop atTop := by
     refine tendsto_atTop.2 ?_
     intro k
@@ -105,7 +99,6 @@ theorem roundedRowAspect (s : ℝ) (hs₀ : 0 < s) (hs₁ : s < 1) :
       simpa using hx
     dsimp [a]
     omega
-
   have hb_top : Tendsto b atTop atTop := by
     have hpos : 0 < 1 - s := sub_pos.mpr hs₁
     refine tendsto_atTop.2 ?_
@@ -129,7 +122,6 @@ theorem roundedRowAspect (s : ℝ) (hs₀ : 0 < s) (hs₁ : s < 1) :
       exact_mod_cast hbound
     dsimp [b]
     omega
-
   have hden : Tendsto (fun n : ℕ => (n + 2 : ℝ)) atTop atTop := by
     exact tendsto_atTop_add_const_right _ 2
       (tendsto_natCast_atTop_atTop : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop)
@@ -145,7 +137,6 @@ theorem roundedRowAspect (s : ℝ) (hs₀ : 0 < s) (hs₁ : s < 1) :
     filter_upwards [h_event] with n hn
     have hn' : (a n + 1 : ℝ) = (F n : ℝ) := by exact_mod_cast hn
     exact (congrArg (fun x : ℝ => x / (n + 2 : ℝ)) hn').symm
-
   have hfun :
       (fun n => (b n + 1 : ℝ) / (n + 2 : ℝ)) =
         (fun n => 1 - (a n + 1 : ℝ) / (n + 2 : ℝ)) := by
@@ -155,7 +146,6 @@ theorem roundedRowAspect (s : ℝ) (hs₀ : 0 < s) (hs₁ : s < 1) :
     have h0 : (n + 2 : ℝ) ≠ 0 := by positivity
     field_simp [h0]
     nlinarith
-
   refine ⟨a, b, hab, ?_, ha_top, hb_top, hratioA, ?_⟩
   · filter_upwards [h_event] with n hn
     simpa [F] using hn

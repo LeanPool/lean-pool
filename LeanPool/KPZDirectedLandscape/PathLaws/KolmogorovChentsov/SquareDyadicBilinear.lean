@@ -126,7 +126,7 @@ theorem abs_temporalGridBilinear_sub_le_of_vertices
     (a b c d e f g h u v s t C : ℝ)
     (hu0 : 0 ≤ u) (hu1 : u ≤ 1) (hv0 : 0 ≤ v) (hv1 : v ≤ 1)
     (hs0 : 0 ≤ s) (hs1 : s ≤ 1) (ht0 : 0 ≤ t) (ht1 : t ≤ 1)
-    (hab : ∀ x ∈ ({a, b, c, d} : Set ℝ), ∀ y ∈ ({e, f, g, h} : Set ℝ), |x-y| ≤ C) :
+    (hab : ∀ x ∈ ({a, b, c, d} : Set ℝ), ∀ y ∈ ({e, f, g, h} : Set ℝ), |x - y| ≤ C) :
     |temporalGridBilinear a b c d u v - temporalGridBilinear e f g h s t| ≤ C := by
   -- Each first combination is within C of every vertex of the second.
   have hpair (x y : ℝ) (hx : x ∈ ({a,b,c,d} : Set ℝ))
@@ -141,9 +141,9 @@ theorem abs_temporalGridBilinear_sub_le_of_vertices
     have hc := hpair c y (by simp) hy
     have hd := hpair d y (by simp) hy
     constructor
-    · exact temporalGridBilinear_le_of_vertices a b c d u v (y+C) hu0 hu1 hv0 hv1 ha.1 hb.1 hc.1
-      hd.1
-    · have hh := temporalGridBilinear_le_of_vertices (-a) (-b) (-c) (-d) u v (C-y)
+    · exact temporalGridBilinear_le_of_vertices a b c d u v (y + C) hu0 hu1 hv0 hv1
+        ha.1 hb.1 hc.1 hd.1
+    · have hh := temporalGridBilinear_le_of_vertices (-a) (-b) (-c) (-d) u v (C - y)
         hu0 hu1 hv0 hv1 (by linarith [ha.2]) (by linarith [hb.2])
         (by linarith [hc.2]) (by linarith [hd.2])
       simp only [temporalGridBilinear] at hh ⊢
@@ -213,15 +213,15 @@ theorem squareDyadicInterpolant_vertex (n : ℕ) (H : SquareUnit → ℝ) (i j :
       simpa [hi', hj', temporalGridBilinear] using h
 
 private theorem two_edges_bound (f : ℕ → ℝ) (i r s : ℕ) (C : ℝ)
-    (hC : 0 ≤ C) (hr : i ≤ r ∧ r ≤ i+2) (hs : i ≤ s ∧ s ≤ i+2)
-    (h0 : |f (i+1) - f i| ≤ C) (h1 : |f (i+2) - f (i+1)| ≤ C) :
-    |f r - f s| ≤ 2*C := by
+    (hC : 0 ≤ C) (hr : i ≤ r ∧ r ≤ i + 2) (hs : i ≤ s ∧ s ≤ i + 2)
+    (h0 : |f (i + 1) - f i| ≤ C) (h1 : |f (i + 2) - f (i + 1)| ≤ C) :
+    |f r - f s| ≤ 2 * C := by
   -- Every pair among three consecutive vertices uses at most two edges.
-  have h02 : |f (i+2) - f i| ≤ 2*C := by
-    have h := abs_sub_le (f (i+2)) (f (i+1)) (f i)
+  have h02 : |f (i + 2) - f i| ≤ 2 * C := by
+    have h := abs_sub_le (f (i + 2)) (f (i+1)) (f i)
     linarith
-  have hr' : r = i ∨ r = i+1 ∨ r = i+2 := by omega
-  have hs' : s = i ∨ s = i+1 ∨ s = i+2 := by omega
+  have hr' : r = i ∨ r = i+1 ∨ r = i + 2 := by omega
+  have hs' : s = i ∨ s = i+1 ∨ s = i + 2 := by omega
   rcases hr' with rfl | rfl | rfl <;> rcases hs' with rfl | rfl | rfl <;>
     simp_all only [sub_self, abs_zero, abs_sub_comm] <;> linarith
 
@@ -235,10 +235,10 @@ theorem squareDyadic_nine_vertices_oscillation (n i j : ℕ) (H : SquareUnit →
     (hy : ∀ a b : ℕ, a ≤ squareDyadicSize (n+1) → b < squareDyadicSize (n+1) →
       |H (squareDyadicVertex (n+1) a, squareDyadicVertex (n+1) (b+1)) -
        H (squareDyadicVertex (n+1) a, squareDyadicVertex (n+1) b)| ≤ C)
-    (hi : 2*i+2 ≤ squareDyadicSize (n+1))
+    (hi : 2*i + 2 ≤ squareDyadicSize (n+1))
     (hj : 2*j+2 ≤ squareDyadicSize (n+1))
-    (a b c d : ℕ) (ha : 2*i ≤ a ∧ a ≤ 2*i+2) (hb : 2*j ≤ b ∧ b ≤ 2*j+2)
-    (hc : 2*i ≤ c ∧ c ≤ 2*i+2) (hd : 2*j ≤ d ∧ d ≤ 2*j+2) :
+    (a b c d : ℕ) (ha : 2*i ≤ a ∧ a ≤ 2*i + 2) (hb : 2*j ≤ b ∧ b ≤ 2*j+2)
+    (hc : 2*i ≤ c ∧ c ≤ 2*i + 2) (hd : 2*j ≤ d ∧ d ≤ 2*j+2) :
     |H (squareDyadicVertex (n+1) a, squareDyadicVertex (n+1) b) -
       H (squareDyadicVertex (n+1) c, squareDyadicVertex (n+1) d)| ≤ 4*C := by
   -- Move at most two fine edges in each coordinate within the coarse cell.
@@ -275,7 +275,7 @@ private theorem squareDyadic_vertex_double (n i : ℕ) (hi : i ≤ squareDyadicS
 private theorem squareDyadic_half_cell (n i : ℕ) (u : SquareUnitInterval)
     (h0 : (i : ℝ) ≤ (squareDyadicSize n : ℝ) * u)
     (h1 : (squareDyadicSize n : ℝ) * u ≤ (i : ℝ) + 1) :
-    ∃ k : ℕ, 2*i ≤ k ∧ k+1 ≤ 2*i+2 ∧
+    ∃ k : ℕ, 2*i ≤ k ∧ k+1 ≤ 2*i + 2 ∧
       (k : ℝ) ≤ (squareDyadicSize (n+1) : ℝ) * u ∧
       (squareDyadicSize (n+1) : ℝ) * u ≤ (k : ℝ)+1 := by
   -- Split the closed coarse interval at its midpoint.
@@ -340,7 +340,7 @@ theorem squareDyadicIncrement_succ_pointwise (n : ℕ) (H : SquareUnit → ℝ)
       H (squareDyadicVertex (n+1) (k+1), squareDyadicVertex (n+1) l),
       H (squareDyadicVertex (n+1) k, squareDyadicVertex (n+1) (l+1)),
       H (squareDyadicVertex (n+1) (k+1), squareDyadicVertex (n+1) (l+1))} : Set ℝ),
-      |x-y| ≤ 4*C := by
+      |x - y| ≤ 4*C := by
     intro x hx' y hy'
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx' hy'
     rcases hx' with rfl | rfl | rfl | rfl <;> rcases hy' with rfl | rfl | rfl | rfl <;>
@@ -384,7 +384,7 @@ theorem squareDyadicIncrement_zero_norm (H : SquareUnit → ℝ) (C : ℝ) (hC :
     (hy : ∀ a b : ℕ, a ≤ squareDyadicSize 0 → b < squareDyadicSize 0 →
       |H (squareDyadicVertex 0 a, squareDyadicVertex 0 (b+1)) -
        H (squareDyadicVertex 0 a, squareDyadicVertex 0 b)| ≤ C) :
-    ‖squareDyadicIncrement 0 H‖ ≤ 2*C := by
+    ‖squareDyadicIncrement 0 H‖ ≤ 2 * C := by
   -- The sole level-zero cell has four corners, each within two edges of the origin.
   let z := H (squareDyadicVertex 0 0, squareDyadicVertex 0 0)
   have horigin : (⟨0, by norm_num⟩ : SquareUnitInterval) = squareDyadicVertex 0 0 := by
@@ -393,12 +393,12 @@ theorem squareDyadicIncrement_zero_norm (H : SquareUnit → ℝ) (C : ℝ) (hC :
   have h10 := hx 0 0 (by simp [squareDyadicSize]) (by simp [squareDyadicSize])
   have h01 := hy 0 0 (by simp [squareDyadicSize]) (by simp [squareDyadicSize])
   have h11edge := hy 1 0 (by simp [squareDyadicSize]) (by simp [squareDyadicSize])
-  have h11 : |H (squareDyadicVertex 0 1, squareDyadicVertex 0 1) - z| ≤ 2*C := by
+  have h11 : |H (squareDyadicVertex 0 1, squareDyadicVertex 0 1) - z| ≤ 2 * C := by
     have h := abs_sub_le (H (squareDyadicVertex 0 1, squareDyadicVertex 0 1))
       (H (squareDyadicVertex 0 1, squareDyadicVertex 0 0)) z
     dsimp [z] at *
     linarith
-  apply (ContinuousMap.norm_le _ (by positivity : 0 ≤ 2*C)).2
+  apply (ContinuousMap.norm_le _ (by positivity : 0 ≤ 2 * C)).2
   intro p
   have hp := squareDyadicInterpolant_eq_cell 0 H p 0 0
     (by simpa [squareDyadicSize] using p.1.property.1)
@@ -410,7 +410,7 @@ theorem squareDyadicIncrement_zero_norm (H : SquareUnit → ℝ) (C : ℝ) (hC :
       H (squareDyadicVertex 0 1, squareDyadicVertex 0 0),
       H (squareDyadicVertex 0 0, squareDyadicVertex 0 1),
       H (squareDyadicVertex 0 1, squareDyadicVertex 0 1)} : Set ℝ),
-      ∀ y ∈ ({z,z,z,z} : Set ℝ), |x-y| ≤ 2*C := by
+      ∀ y ∈ ({z,z,z,z} : Set ℝ), |x - y| ≤ 2 * C := by
     intro x hx' y hy'
     have hy'' : y = z := by
       simpa only [Set.mem_insert_iff, Set.mem_singleton_iff, or_self] using hy'
@@ -422,15 +422,15 @@ theorem squareDyadicIncrement_zero_norm (H : SquareUnit → ℝ) (C : ℝ) (hC :
     · dsimp [z]; linarith
     · exact h11
   have hb := abs_temporalGridBilinear_sub_le_of_vertices _ _ _ _ z z z z
-    (p.1 : ℝ) (p.2 : ℝ) 0 0 (2*C)
+    (p.1 : ℝ) (p.2 : ℝ) 0 0 (2 * C)
     p.1.property.1 p.1.property.2 p.2.property.1 p.2.property.2
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) hpairs
-  change |squareDyadicInterpolant 0 H p - H (⟨0, by norm_num⟩, ⟨0, by norm_num⟩)| ≤ 2*C
+  change |squareDyadicInterpolant 0 H p - H (⟨0, by norm_num⟩, ⟨0, by norm_num⟩)| ≤ 2 * C
   rw [horigin, hp]
   simpa [squareDyadicSize, temporalGridBilinear, z] using hb
 
 private theorem squareDyadic_vertex_close (n i : ℕ) (u : SquareUnitInterval)
-    (hi : i+1 ≤ squareDyadicSize n)
+    (hi : i + 1 ≤ squareDyadicSize n)
     (h0 : (i : ℝ) ≤ (squareDyadicSize n : ℝ) * u)
     (h1 : (squareDyadicSize n : ℝ) * u ≤ (i : ℝ) + 1) :
     dist u (squareDyadicVertex n i) ≤ 1 / squareDyadicSize n ∧
@@ -491,7 +491,7 @@ theorem squareDyadicInterpolant_uniform_bound (H : SquareUnit → ℝ) (n : ℕ)
         H (squareDyadicVertex n (i.val+1), squareDyadicVertex n j.val),
         H (squareDyadicVertex n i.val, squareDyadicVertex n (j.val+1)),
         H (squareDyadicVertex n (i.val+1), squareDyadicVertex n (j.val+1))} : Set ℝ),
-        |x-y| ≤ ε/2 := by
+        |x - y| ≤ ε/2 := by
     intro x hx y hy
     have hx' : x = H p := by simpa only [Set.mem_insert_iff, Set.mem_singleton_iff, or_self] using
       hx

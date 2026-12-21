@@ -190,7 +190,7 @@ theorem norm_temporalGridAffine_mesh {E : Type*} [NormedAddCommGroup E]
 for the untouched coordinate in the DOV §11 interpolation argument. -/
 theorem norm_temporalGridAffine_difference_le {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (a b c d : E) (u K : ℝ) (hu0 : 0 ≤ u) (hu1 : u ≤ 1)
-    (ha : ‖a-c‖ ≤ K) (hb : ‖b-d‖ ≤ K) :
+    (ha : ‖a - c‖ ≤ K) (hb : ‖b - d‖ ≤ K) :
     ‖temporalGridAffine a b u - temporalGridAffine c d u‖ ≤ K := by
   -- Subtract cornerwise and use convexity of the norm.
   have heq : temporalGridAffine a b u - temporalGridAffine c d u =
@@ -376,15 +376,15 @@ noncomputable def brownianTemporalRectangleGrid {Ω : Type*}
     (B : ℤ → Ω → C(ℝ, ℝ)) (b n x y t₀ s₀ : ℝ) (ℓ₀ k₀ : ℤ) (N M : ℕ)
     (hb : 0 < b) (hn : 1 ≤ n) (hx : |x| ≤ b) (hy : |y| ≤ b)
     (hscale : 2 * n ^ (-(1 : ℝ) / 3) * (2 * b + 1) ≤ 1 / (2 * b))
-    (hgap : ∀ i : Fin (N+1), ∀ j : Fin (M+1),
+    (hgap : ∀ i : Fin (N + 1), ∀ j : Fin (M + 1),
       1/b ≤ (s₀ + (j.val : ℝ)/n) - (t₀ + (i.val : ℝ)/n))
-    (hupper : ∀ i : Fin (N+1), ∀ j : Fin (M+1),
+    (hupper : ∀ i : Fin (N + 1), ∀ j : Fin (M + 1),
       (s₀ + (j.val : ℝ)/n) - (t₀ + (i.val : ℝ)/n) ≤ 2*b)
-    (hℓ : ∀ i : Fin (N+1), ((ℓ₀ - (i.val : ℤ) : ℤ) : ℝ) =
+    (hℓ : ∀ i : Fin (N + 1), ((ℓ₀ - (i.val : ℤ) : ℤ) : ℝ) =
       -n * (t₀ + (i.val : ℝ)/n))
-    (hk : ∀ j : Fin (M+1), ((k₀ - (j.val : ℤ) : ℤ) : ℝ) =
+    (hk : ∀ j : Fin (M + 1), ((k₀ - (j.val : ℤ) : ℤ) : ℝ) =
       -n * (s₀ + (j.val : ℝ)/n))
-    (i : Fin (N+1)) (j : Fin (M+1)) (ω : Ω) : ℝ :=
+    (i : Fin (N + 1)) (j : Fin (M + 1)) (ω : Ω) : ℝ :=
   brownianPublicGridReadout B b n x y (t₀ + (i.val : ℝ)/n) (s₀ + (j.val : ℝ)/n)
     (ℓ₀ - (i.val : ℤ)) (k₀ - (j.val : ℤ)) hb hn (hgap i j) (hupper i j)
     hx hy hscale (hℓ i) (hk j) ω
@@ -395,15 +395,15 @@ theorem brownianTemporalRectangleGrid_eq {Ω : Type*}
     (B : ℤ → Ω → C(ℝ, ℝ)) (b n x y t₀ s₀ : ℝ) (ℓ₀ k₀ : ℤ) (N M : ℕ)
     (hb : 0 < b) (hn : 1 ≤ n) (hx : |x| ≤ b) (hy : |y| ≤ b)
     (hscale : 2 * n ^ (-(1 : ℝ) / 3) * (2 * b + 1) ≤ 1 / (2 * b))
-    (hgap : ∀ i : Fin (N+1), ∀ j : Fin (M+1),
+    (hgap : ∀ i : Fin (N + 1), ∀ j : Fin (M + 1),
       1/b ≤ (s₀ + (j.val : ℝ)/n) - (t₀ + (i.val : ℝ)/n))
-    (hupper : ∀ i : Fin (N+1), ∀ j : Fin (M+1),
+    (hupper : ∀ i : Fin (N + 1), ∀ j : Fin (M + 1),
       (s₀ + (j.val : ℝ)/n) - (t₀ + (i.val : ℝ)/n) ≤ 2*b)
-    (hℓ : ∀ i : Fin (N+1), ((ℓ₀ - (i.val : ℤ) : ℤ) : ℝ) =
+    (hℓ : ∀ i : Fin (N + 1), ((ℓ₀ - (i.val : ℤ) : ℤ) : ℝ) =
       -n * (t₀ + (i.val : ℝ)/n))
-    (hk : ∀ j : Fin (M+1), ((k₀ - (j.val : ℤ) : ℤ) : ℝ) =
+    (hk : ∀ j : Fin (M + 1), ((k₀ - (j.val : ℤ) : ℤ) : ℝ) =
       -n * (s₀ + (j.val : ℝ)/n))
-    (i : Fin (N+1)) (j : Fin (M+1)) (ω : Ω) :
+    (i : Fin (N + 1)) (j : Fin (M + 1)) (ω : Ω) :
     brownianTemporalRectangleGrid B b n x y t₀ s₀ ℓ₀ k₀ N M hb hn hx hy hscale
       hgap hupper hℓ hk i j ω =
     brownianPublicGridReadout B b n x y (t₀ + (i.val : ℝ)/n) (s₀ + (j.val : ℝ)/n)
@@ -418,8 +418,8 @@ Lp whenever its corners satisfy the grid moment input (DOV §11 and
 `brownianTemporalRectangleGrid`). -/
 theorem temporalRectangle_toLp_ae {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) (p : ENNReal) (N M : ℕ)
-    (F : Fin (N+1) → Fin (M+1) → Ω → ℝ)
-    (hF : ∀ i j, MemLp (F i j) p μ) (i : Fin (N+1)) (j : Fin (M+1)) :
+    (F : Fin (N + 1) → Fin (M + 1) → Ω → ℝ)
+    (hF : ∀ i j, MemLp (F i j) p μ) (i : Fin (N + 1)) (j : Fin (M + 1)) :
     (hF i j).toLp (F i j) =ᵐ[μ] F i j := by
   -- The canonical Lp class agrees almost everywhere with its readout.
   exact (hF i j).coeFn_toLp
@@ -511,10 +511,10 @@ theorem temporalGridBilinear_sub_anchor (a b c d z u v : ℝ) :
 at supported vertices and is zero outside the rectangle, by `MemLp.coeFn_toLp`. -/
 theorem temporalRectangle_anchored_toLp {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) (p : ENNReal) (N M : ℕ)
-    (F : Fin (N+1) → Fin (M+1) → Ω → ℝ)
+    (F : Fin (N + 1) → Fin (M + 1) → Ω → ℝ)
     (hF : ∀ i j, MemLp (fun ω => F i j ω - F 0 0 ω) p μ) :
     ∃ V : ℕ → ℕ → Lp ℝ p μ,
-      (∀ (i : Fin (N+1)) (j : Fin (M+1)),
+      (∀ (i : Fin (N + 1)) (j : Fin (M + 1)),
         V i.val j.val =ᵐ[μ] fun ω => F i j ω - F 0 0 ω) ∧
       (∀ i j, N < i ∨ M < j → V i j = 0) := by
   classical

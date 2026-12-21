@@ -172,8 +172,8 @@ theorem greatestOptimizer_suffix_occupies {N : ℕ} (f : RowProfiles N)
         l.val)).succ.castSucc := Fin.ext (by dsimp [u]; omega)
       have hc := greatestOptimizer_suffix_coordinates f hlr xy ha u
       rw [ej] at hjin
-      simp only [Simplex.withEndpoints, ← Fin.succ_castSucc, Fin.cons_succ, Fin.snoc_castSucc] at
-        hjin
+      simp only [Simplex.withEndpoints, ← Fin.succ_castSucc, Fin.cons_succ,
+        Fin.snoc_castSucc] at hjin
       rw [ei]
       simpa only [Simplex.withEndpoints, ← Fin.succ_castSucc, Fin.cons_succ, Fin.snoc_castSucc,
         hc] using hjin
@@ -187,8 +187,8 @@ theorem greatestOptimizer_suffix_occupies {N : ℕ} (f : RowProfiles N)
         l.val)).succ.castSucc := Fin.ext (by dsimp [u]; omega)
       have hc := greatestOptimizer_suffix_coordinates f hlr xy ha u
       rw [ej] at hjout
-      simp only [Simplex.withEndpoints, ← Fin.succ_castSucc, Fin.cons_succ, Fin.snoc_castSucc] at
-        hjout
+      simp only [Simplex.withEndpoints, ← Fin.succ_castSucc, Fin.cons_succ,
+        Fin.snoc_castSucc] at hjout
       rw [ei]
       simpa only [Simplex.withEndpoints, ← Fin.succ_castSucc, Fin.cons_succ, Fin.snoc_castSucc,
         hc] using hjout

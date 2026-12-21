@@ -47,7 +47,7 @@ theorem airy_floor_box_integer_window {k a b W : ℕ}
     dsimp [j]
     omega
 
- /-- For the floor partition in DOV Theorem T:airy-lp, Step 3, Lean derives
+/-- For the floor partition in DOV Theorem T:airy-lp, Step 3, Lean derives
 that each block contains at most the ceiling of the mean block size. -/
 theorem airy_floor_bin_width (k ℓ p : ℕ) (hℓ : 0 < ℓ) :
     ((p + 1) * k) / ℓ - (p * k) / ℓ ≤ ⌈(k : ℝ) / ℓ⌉₊ := by
@@ -80,7 +80,7 @@ theorem airy_floor_bin_width (k ℓ p : ℕ) (hℓ : 0 < ℓ) :
     omega
   omega
 
- /-- In the Lean window construction, each nonempty DOV floor block in reversed
+/-- In the Lean window construction, each nonempty DOV floor block in reversed
 row order and its full-graph neighbours fit inside the integer window. The block conversion uses
 `airy_floor_block_mem_iff`. -/
 theorem airy_floor_block_window {k ℓ W : ℕ} (hℓ : 0 < ℓ)
@@ -118,7 +118,7 @@ theorem airy_floor_block_window {k ℓ W : ℕ} (hℓ : 0 < ℓ)
   intro q hq
   exact hcover _ (hbq q hq).1 (hbq q hq).2
 
- /-- For the chosen specialization of the DOV mesh, the Lean mesh lower bound gives the reciprocal
+/-- For the chosen specialization of the DOV mesh, the Lean mesh lower bound gives the reciprocal
 block-width estimate at exponent one seventh. -/
 theorem airy_floor_mesh_reciprocal {x : ℝ} {k ℓ : ℕ} (hx : 0 < x)
     (hk : 1 ≤ k) (hmesh : x * (k : ℝ) ^ ((6 : ℝ) / 7) ≤ ℓ) :
@@ -140,7 +140,7 @@ theorem airy_floor_mesh_reciprocal {x : ℝ} {k ℓ : ℕ} (hx : 0 < x)
   rw [he] at h
   exact h
 
- /-- The rounded width in the Lean window construction covers the floor bin, is
+/-- The rounded width in the Lean window construction covers the floor bin, is
 large enough for the lower rank scale, and stays within the full graph once
 the sixth-sevenths power reaches the displayed threshold. -/
 theorem airy_floor_mesh_rounded_width {x : ℝ} {k ℓ : ℕ} (hx : 0 < x)
@@ -187,7 +187,7 @@ theorem airy_floor_mesh_rounded_width {x : ℝ} {k ℓ : ℕ} (hx : 0 < x)
   · dsimp [C] at *
     nlinarith
 
- /-- Use the fixed-horizon mesh at γ = 4/21 from the source plan's section
+/-- Use the fixed-horizon mesh at γ = 4/21 from the source plan's section
 “From a window to the floor-box maximum.” At this mesh, Lean constructs
 an eventual padded rank window containing each nonempty DOV Step 3 floor
 block in reversed row order and its full-graph neighbors. This supplies

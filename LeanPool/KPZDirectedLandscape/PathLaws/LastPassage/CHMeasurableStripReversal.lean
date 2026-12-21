@@ -27,7 +27,7 @@ closed strips and endpoint data and reflects the literal wall. Use
 `ch_bridge_product_measurable_wall_conditioning` to pass through measurable
 representatives of the source's conditioning event. -/
 theorem ch_measurable_strip_reversal (T : ℝ≥0) (hT : (2 : ℝ) < T)
-    (n : ℕ) (x y : Fin (n+1) → ℝ) (hx : StrictMono x) (hy : StrictMono y)
+    (n : ℕ) (x y : Fin (n + 1) → ℝ) (hx : StrictMono x) (hy : StrictMono y)
     (f : Icc (0 : ℝ) (T : ℝ) → ℝ)
     (g : C(Icc (0 : ℝ) (T : ℝ), ℝ)) (hfg : ∀ t, f t ≤ g t)
     (hxg : g ⟨0, le_rfl, by linarith⟩ < x 0)
@@ -129,7 +129,7 @@ theorem ch_measurable_strip_reversal (T : ℝ≥0) (hT : (2 : ℝ) < T)
 Corwin–Hammond Lemma 5.10 (pp. 34 and 37). Reversal exchanges the two physical
 inner-cut heights row by row. -/
 theorem ch_strip_reversal_inner_cuts (T : ℝ≥0) (hT : (2 : ℝ) < T)
-    (n : ℕ) (p : Fin (n+1) → C(Icc (0 : ℝ) (T : ℝ), ℝ)) :
+    (n : ℕ) (p : Fin (n + 1) → C(Icc (0 : ℝ) (T : ℝ), ℝ)) :
     (∀ i, reverseIntervalPath 0 (T : ℝ) (p i) ⟨1, by linarith, by linarith⟩ =
       p i ⟨(T : ℝ) - 1, by linarith, by linarith⟩) ∧
     (∀ i, reverseIntervalPath 0 (T : ℝ) (p i) ⟨(T : ℝ) - 1, by linarith, by linarith⟩ =

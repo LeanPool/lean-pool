@@ -64,9 +64,13 @@ theorem adjacent_seam_iff_slice_max {Ω : Type*} (B : ℤ → Ω → C(ℝ, ℝ)
     let w : ℝ := (zu.val - A) / (D : ℝ)
     by_cases hD : D = 0
     · subst D
-      have hz : zu = z := by apply Subtype.ext; simp only [z, NNReal.coe_zero, zero_mul, add_zero];
-        have h := zu.property.2; change zu.val ≤ A + (0 : ℝ≥0) at h; simp only [NNReal.coe_zero,
-        add_zero] at h; exact le_antisymm h zu.property.1
+      have hz : zu = z := by
+        apply Subtype.ext
+        simp only [z, NNReal.coe_zero, zero_mul, add_zero]
+        have h := zu.property.2
+        change zu.val ≤ A + (0 : ℝ≥0) at h
+        simp only [NNReal.coe_zero, add_zero] at h
+        exact le_antisymm h zu.property.1
       simpa only [hz] using hzuval
     · have hDr : 0 < (D : ℝ) := NNReal.coe_pos.mpr (pos_iff_ne_zero.mpr hD)
       have hw : w ∈ Set.Icc (0 : ℝ) 1 := ⟨div_nonneg (sub_nonneg.mpr zu.property.1) hDr.le,
