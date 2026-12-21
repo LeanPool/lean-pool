@@ -118,40 +118,38 @@ lemma sum_exp_two_pi_I_div (M k : ℕ) (hM : 0 < M) :
     rw [hζM, sub_self] at hgeom
     exact (mul_eq_zero.mp hgeom).resolve_right (sub_ne_zero.mpr hζ_ne)
 
-/-- For prime `p` and `m ≥ 1`, the sum of `exp(2πi k y / p^m)` over `y < p^m` coprime to `p`
+private lemma filter_range_dvd {p n : ℕ} (hp : 0 < p) :
+    ((Finset.range (p * n)).filter (fun y => p ∣ y)) =
+      (Finset.range n).image (fun z => p * z) := by
+  ext y
+  simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_image]
+  constructor
+  · rintro ⟨hy, ⟨z, rfl⟩⟩
+    exact ⟨z, Nat.lt_of_mul_lt_mul_left hy, rfl⟩
+  · rintro ⟨z, hz, rfl⟩
+    exact ⟨Nat.mul_lt_mul_of_pos_left hz hp, ⟨z, rfl⟩⟩
+
+/-- For `p > 0` and `m ≥ 1`, the sum of `exp(2πi k y / p^m)` over `y < p^m` not divisible by `p`
 equals `ramanujanPrimePow p m k`. -/
-lemma sum_exp_coprime_eq_ramanujan {p m : ℕ} (hp : Nat.Prime p) (hm : 1 ≤ m) (k : ℕ) :
+lemma sum_exp_coprime_eq_ramanujan {p m : ℕ} (hp_pos : 0 < p) (hm : 1 ≤ m) (k : ℕ) :
     ∑ y ∈ (Finset.range (p ^ m)).filter (fun y => ¬ p ∣ y),
       Complex.exp (2 * Real.pi * Complex.I * ((k * y : ℕ) : ℂ) / ((p ^ m : ℕ) : ℂ)) =
     (ramanujanPrimePow p m k : ℂ) := by
-  have hp_pos : 0 < p := hp.pos
   have hsplit := Finset.sum_filter_add_sum_filter_not (Finset.range (p ^ m)) (fun y => p ∣ y)
     (fun y => Complex.exp (2 * Real.pi * Complex.I * ((k * y : ℕ) : ℂ) / ((p ^ m : ℕ) : ℂ)))
   have hfull : ∑ y ∈ Finset.range (p ^ m),
       Complex.exp (2 * Real.pi * Complex.I * ((k * y : ℕ) : ℂ) / ((p ^ m : ℕ) : ℂ)) =
       if p ^ m ∣ k then ((p ^ m : ℕ) : ℂ) else 0 :=
     sum_exp_two_pi_I_div (p ^ m) k (by positivity)
+  have hpow : p ^ m = p * p ^ (m - 1) := by
+    conv_lhs => rw [show m = (m - 1) + 1 by omega, pow_succ']
   have hdiv_set : (Finset.range (p ^ m)).filter (fun y => p ∣ y) =
       (Finset.range (p ^ (m - 1))).image (fun z => p * z) := by
-    ext y
-    simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_image]
-    constructor
-    · rintro ⟨hy, ⟨z, rfl⟩⟩
-      refine ⟨z, ?_, rfl⟩
-      have hpow : p ^ m = p * p ^ (m - 1) := by
-        conv_lhs => rw [show m = (m - 1) + 1 by omega, pow_succ']
-      rw [hpow] at hy
-      exact Nat.lt_of_mul_lt_mul_left hy
-    · rintro ⟨z, hz, rfl⟩
-      have hpow : p ^ m = p * p ^ (m - 1) := by
-        conv_lhs => rw [show m = (m - 1) + 1 by omega, pow_succ']
-      exact ⟨by rw [hpow]; exact Nat.mul_lt_mul_of_pos_left hz hp_pos, ⟨z, rfl⟩⟩
+    rw [hpow, filter_range_dvd hp_pos]
   have hdiv_sum : ∑ y ∈ (Finset.range (p ^ m)).filter (fun y => p ∣ y),
       Complex.exp (2 * Real.pi * Complex.I * ((k * y : ℕ) : ℂ) / ((p ^ m : ℕ) : ℂ)) =
       if p ^ (m - 1) ∣ k then ((p ^ (m - 1) : ℕ) : ℂ) else 0 := by
     rw [hdiv_set, Finset.sum_image (fun a _ b _ h => Nat.eq_of_mul_eq_mul_left hp_pos h)]
-    have hpow : p ^ m = p * p ^ (m - 1) := by
-      conv_lhs => rw [show m = (m - 1) + 1 by omega, pow_succ']
     have hcongr : ∀ z ∈ Finset.range (p ^ (m - 1)),
         Complex.exp (2 * Real.pi * Complex.I * ((k * (p * z) : ℕ) : ℂ) / ((p ^ m : ℕ) : ℂ)) =
         Complex.exp (2 * Real.pi * Complex.I * ((k * z : ℕ) : ℂ) / ((p ^ (m - 1) : ℕ) : ℂ)) := by
@@ -175,8 +173,6 @@ lemma sum_exp_coprime_eq_ramanujan {p m : ℕ} (hp : Nat.Prime p) (hm : 1 ≤ m)
   by_cases h1 : p ^ m ∣ k
   · have h2 : p ^ (m - 1) ∣ k := dvd_trans (pow_dvd_pow p (by omega)) h1
     rw [ite_eq_left h1, ite_eq_left h1, ite_eq_left h2]
-    have hpow : p ^ m = p * p ^ (m - 1) := by
-      conv_lhs => rw [show m = (m - 1) + 1 by omega, pow_succ']
     rw [hpow]; push_cast; ring
   · rw [ite_eq_right h1, ite_eq_right h1]
     by_cases h2 : p ^ (m - 1) ∣ k
@@ -259,7 +255,7 @@ theorem circulantEigenvalue_eq_icgEigenvalue {p s : ℕ} (hp : Nat.Prime p) {A :
     rw [hpowC]
     field_simp
   rw [Finset.sum_congr rfl hcongr]
-  exact sum_exp_coprime_eq_ramanujan hp (by omega) k
+  exact sum_exp_coprime_eq_ramanujan hp.pos (by omega) k
 
 /-! ### 2. Sander–Sander exact energy formula -/
 
@@ -268,9 +264,8 @@ i.e., `p^(s - 1 - u) ∣ k` and `¬ p^(s - u) ∣ k`. -/
 def valLayer (p s u : ℕ) : Finset ℕ :=
   (Finset.range (p ^ s)).filter (fun k => p ^ (s - 1 - u) ∣ k ∧ ¬ p ^ (s - u) ∣ k)
 
-lemma card_valLayer {p s u : ℕ} (hp : Nat.Prime p) (hu : u < s) :
+lemma card_valLayer {p s u : ℕ} (hp_pos : 0 < p) (hu : u < s) :
     (valLayer p s u).card = (p - 1) * p ^ u := by
-  have hp_pos : 0 < p := hp.pos
   set v := s - 1 - u
   have hv1 : v + 1 = s - u := by omega
   have hpow1 : p ^ s = p ^ v * p ^ (u + 1) := by rw [← pow_add]; congr 1; omega
@@ -302,21 +297,14 @@ lemma card_valLayer {p s u : ℕ} (hp : Nat.Prime p) (hu : u < s) :
   have hdiv : ((Finset.range (p ^ (u + 1))).filter (fun y => p ∣ y)).card = p ^ u := by
     have hdiv_set : (Finset.range (p ^ (u + 1))).filter (fun y => p ∣ y) =
         (Finset.range (p ^ u)).image (fun z => p * z) := by
-      ext y
-      simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_image]
-      constructor
-      · rintro ⟨hy, ⟨z, rfl⟩⟩
-        rw [hpow2] at hy
-        exact ⟨z, Nat.lt_of_mul_lt_mul_left hy, rfl⟩
-      · rintro ⟨z, hz, rfl⟩
-        exact ⟨by rw [hpow2]; exact Nat.mul_lt_mul_of_pos_left hz hp_pos, ⟨z, rfl⟩⟩
+      rw [hpow2, filter_range_dvd hp_pos]
     rw [hdiv_set,
       Finset.card_image_of_injective _ (fun a b h => Nat.eq_of_mul_eq_mul_left hp_pos h),
       Finset.card_range]
   have htot := Finset.card_filter_add_card_filter_not
     (s := Finset.range (p ^ (u + 1))) (p := fun y => p ∣ y)
   rw [Finset.card_range, hdiv, hpow2] at htot
-  have hp1 : 1 ≤ p := hp.one_le
+  have hp1 : 1 ≤ p := hp_pos
   have hmul : (p - 1) * p ^ u + p ^ u = p * p ^ u := by
     calc (p - 1) * p ^ u + p ^ u = ((p - 1) + 1) * p ^ u := by ring
       _ = p * p ^ u := by rw [Nat.sub_add_cancel hp1]
@@ -531,7 +519,7 @@ theorem sander_sander_energy {p s : ℕ} (hp : Nat.Prime p) {A : Finset ℕ}
     intro u hu
     have hu' := Finset.mem_range.mp hu
     rw [Finset.sum_congr rfl (fun k hk => abs_icgEigenvalue_on_valLayer hp hu' hA hk)]
-    rw [Finset.sum_const, nsmul_eq_mul, card_valLayer hp hu']
+    rw [Finset.sum_const, nsmul_eq_mul, card_valLayer hp.pos hu']
     have hp1 : 1 ≤ p := hp.one_le
     rw [Nat.cast_mul, Nat.cast_sub hp1, Nat.cast_one, Nat.cast_pow]
   rw [Finset.sum_congr rfl hlayer]

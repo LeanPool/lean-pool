@@ -174,6 +174,19 @@ lemma Fz_pos_of_last_a {z : ℝ} (hz : 0 < z) {w : Word}
       have hc : 0 ≤ indA c := by cases c <;> simp [indA]
       nlinarith
 
+private lemma Fz_lt_of_unequal_heads {z : ℝ} (hz0 : 0 < z) (hz1 : z ≤ 1 / 2)
+    {left right : Letter} {u w : Word} (hne : left ≠ right)
+    (h : wordLt (left :: u) (right :: w)) :
+    Fz z (right :: w) < Fz z (left :: u) := by
+  simp only [wordLt, hne, ↓reduceIte] at h
+  subst h
+  have hright : right = Letter.b := by cases right <;> simp_all
+  subst hright
+  simp only [Fz, indA, zero_add]
+  have hnonneg := Fz_nonneg (le_of_lt hz0) u
+  have hbound := Fz_lt_two (le_of_lt hz0) hz1 w
+  nlinarith
+
 /-- For equal-length words and `0 < z ≤ 1 / 2`, `wordLt v1 v2` implies `Fz z v2 < Fz z v1`. -/
 lemma Fz_lt_of_wordLt_eq_len {z : ℝ} (hz0 : 0 < z) (hz1 : z ≤ 1 / 2)
     {v1 v2 : Word} (hlen : v1.length = v2.length) (h : wordLt v1 v2) :
@@ -187,26 +200,18 @@ lemma Fz_lt_of_wordLt_eq_len {z : ℝ} (hz0 : 0 < z) (hz1 : z ≤ 1 / 2)
     cases v2 with
     | nil => simp at hlen
     | cons c2 v2 =>
-      simp only [wordLt] at h
-      simp only [Fz]
       by_cases hc : c1 = c2
       · subst hc
-        simp only [↓reduceIte] at h
+        simp only [wordLt, ↓reduceIte] at h
+        simp only [Fz]
         have hlt := ih (by simpa using hlen) h
         nlinarith
-      · simp only [hc, ↓reduceIte] at h
-        subst h
-        have hc2 : c2 = Letter.b := by cases c2 <;> simp_all
-        subst hc2
-        simp only [indA, zero_add]
-        have h1 : 0 ≤ Fz z v1 := Fz_nonneg (le_of_lt hz0) v1
-        have h2 : Fz z v2 < 2 := Fz_lt_two (le_of_lt hz0) hz1 v2
-        nlinarith
+      · exact Fz_lt_of_unequal_heads hz0 hz1 hc h
 
-/-- For words ending in `a` (or empty) and `0 < z ≤ 1 / 2`, `wordLt u w` implies `Fz z w < Fz
-z u`. -/
+/-- If `u` ends in `a` or is empty and `0 < z ≤ 1 / 2`, then `wordLt u w` implies
+`Fz z w < Fz z u`. -/
 lemma Fz_lt_of_wordLt_endsWithA {z : ℝ} (hz0 : 0 < z) (hz1 : z ≤ 1 / 2)
-    {u w : Word} (hu : EndsWithAOrEmpty u) (hw : EndsWithAOrEmpty w) (h : wordLt u w) :
+    {u w : Word} (hu : EndsWithAOrEmpty u) (h : wordLt u w) :
     Fz z w < Fz z u := by
   induction u generalizing w with
   | nil =>
@@ -219,21 +224,13 @@ lemma Fz_lt_of_wordLt_endsWithA {z : ℝ} (hz0 : 0 < z) (hz1 : z ≤ 1 / 2)
       simp only [Fz]
       exact Fz_pos_of_last_a hz0 (List.cons_ne_nil c1 u) (hu (List.cons_ne_nil c1 u))
     | cons c2 w =>
-      simp only [wordLt] at h
-      simp only [Fz]
       by_cases hc : c1 = c2
       · subst hc
-        simp only [↓reduceIte] at h
-        have hlt := ih hu.tail hw.tail h
+        simp only [wordLt, ↓reduceIte] at h
+        simp only [Fz]
+        have hlt := ih hu.tail h
         nlinarith
-      · simp only [hc, ↓reduceIte] at h
-        subst h
-        have hc2 : c2 = Letter.b := by cases c2 <;> simp_all
-        subst hc2
-        simp only [indA, zero_add]
-        have h1 : 0 ≤ Fz z u := Fz_nonneg (le_of_lt hz0) u
-        have h2 : Fz z w < 2 := Fz_lt_two (le_of_lt hz0) hz1 w
-        nlinarith
+      · exact Fz_lt_of_unequal_heads hz0 hz1 hc h
 
 /-! ### 3. From minimizers to singular words -/
 
@@ -313,12 +310,12 @@ theorem minimizer_isSingular {s r : ℕ} {p : ℝ} {A : Finset ℕ}
     · exact absurd rfl huw
     · exfalso
       have hFu : 0 < Fz z u - Fz z w := by
-        have := Fz_lt_of_wordLt_endsWithA hz0 hz1 hu_end hw_end huw_lt
+        have := Fz_lt_of_wordLt_endsWithA hz0 hz1 hu_end huw_lt
         linarith
       nlinarith
   · intro hwu
     have hFu : Fz z u - Fz z w < 0 := by
-      have := Fz_lt_of_wordLt_endsWithA hz0 hz1 hw_end hu_end hwu
+      have := Fz_lt_of_wordLt_endsWithA hz0 hz1 hw_end hwu
       linarith
     rcases wordLt_trichotomy v v.reverse with hv_lt | heq | hv_gt
     · exact hv_lt

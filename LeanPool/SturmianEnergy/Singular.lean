@@ -1246,7 +1246,7 @@ theorem singular_eq_AStar_of_ge_rev {x : Word} (hx : IsSingular x)
       · intro _; exact mem_AStar_last
       · intro _; exact ⟨by omega, hxlast⟩
     · have hj_lt : j < s - 1 := by omega
-      rw [mem_AStar_iff_lt hj_lt, exists_floor_eq_iff_ceil_jump (by omega) (by omega) (by omega)]
+      rw [mem_AStar_iff_lt hj_lt, exists_floor_eq_iff_ceil_jump (by omega) (by omega)]
       have hjump : countA (slice x 0 (j + 1)) =
           countA (slice x 0 j) + (if x[j]'hj_ge = Letter.a then 1 else 0) := by
         have h := countA_slice_add x 0 j 1

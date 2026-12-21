@@ -67,14 +67,10 @@ def runLengths (k : ℕ) (v : List ℕ) : List ℕ :=
   runLengthsAux k 0 v
 
 /-- Minimum entry of a nonempty list of natural numbers (0 on empty list). -/
-def listMin : List ℕ → ℕ
-  | [] => 0
-  | a :: rest => rest.foldl min a
+def listMin (v : List ℕ) : ℕ := v.min?.getD 0
 
 /-- Maximum entry of a nonempty list of natural numbers (0 on empty list). -/
-def listMax : List ℕ → ℕ
-  | [] => 0
-  | a :: rest => rest.foldl max a
+def listMax (v : List ℕ) : ℕ := v.max?.getD 0
 
 /-- Sander–Sander's operator `Λ(v)` (pp. 13–14 of `arXiv:1205.4603`):
 defined when `v` is strictly bivalent (`listMax v = listMin v + 1`) and separable;
@@ -121,133 +117,65 @@ lemma nat_sub_one_mul_add {k n : ℕ} (hk : 1 ≤ k) : (k - 1) * n + n = k * n :
   calc (k - 1) * n + n = (k - 1 + 1) * n := by ring
     _ = k * n := by rw [Nat.sub_add_cancel hk]
 
-lemma foldl_min_le_init (a : ℕ) (l : List ℕ) : l.foldl min a ≤ a := by
-  induction l generalizing a with
-  | nil => exact le_refl a
-  | cons b rest ih => exact (ih (min a b)).trans (min_le_left a b)
+lemma foldl_min_le_init (a : ℕ) (l : List ℕ) : l.foldl min a ≤ a :=
+  List.min_le_of_mem (List.mem_cons_self ..)
 
-lemma foldl_min_le_mem (a : ℕ) (l : List ℕ) {x : ℕ} (hx : x ∈ l) : l.foldl min a ≤ x := by
-  induction l generalizing a with
-  | nil => simp at hx
-  | cons b rest ih =>
-    simp only [List.mem_cons] at hx
-    rcases hx with rfl | hmem
-    · exact (foldl_min_le_init (min a x) rest).trans (min_le_right a x)
-    · exact ih (min a b) hmem
+lemma foldl_min_le_mem (a : ℕ) (l : List ℕ) {x : ℕ} (hx : x ∈ l) : l.foldl min a ≤ x :=
+  List.min_le_of_mem (List.mem_cons_of_mem a hx)
 
 lemma le_foldl_min (a : ℕ) (l : List ℕ) {c : ℕ} (ha : c ≤ a) (hl : ∀ x ∈ l, c ≤ x) :
-    c ≤ l.foldl min a := by
-  induction l generalizing a with
-  | nil => exact ha
-  | cons b rest ih =>
-    apply ih (min a b) (le_min ha (hl b (List.mem_cons_self ..)))
+    c ≤ l.foldl min a :=
+  (List.le_min_iff (List.cons_ne_nil a l)).mpr (by
     intro x hx
-    exact hl x (List.mem_cons_of_mem b hx)
+    rcases List.mem_cons.mp hx with rfl | hx
+    · exact ha
+    · exact hl x hx)
 
-lemma init_le_foldl_max (a : ℕ) (l : List ℕ) : a ≤ l.foldl max a := by
-  induction l generalizing a with
-  | nil => exact le_refl a
-  | cons b rest ih => exact (le_max_left a b).trans (ih (max a b))
+lemma init_le_foldl_max (a : ℕ) (l : List ℕ) : a ≤ l.foldl max a :=
+  List.le_max_of_mem (List.mem_cons_self ..)
 
-lemma mem_le_foldl_max (a : ℕ) (l : List ℕ) {x : ℕ} (hx : x ∈ l) : x ≤ l.foldl max a := by
-  induction l generalizing a with
-  | nil => simp at hx
-  | cons b rest ih =>
-    simp only [List.mem_cons] at hx
-    rcases hx with rfl | hmem
-    · exact (le_max_right a x).trans (init_le_foldl_max (max a x) rest)
-    · exact ih (max a b) hmem
+lemma mem_le_foldl_max (a : ℕ) (l : List ℕ) {x : ℕ} (hx : x ∈ l) : x ≤ l.foldl max a :=
+  List.le_max_of_mem (List.mem_cons_of_mem a hx)
 
 lemma foldl_max_le (a : ℕ) (l : List ℕ) {c : ℕ} (ha : a ≤ c) (hl : ∀ x ∈ l, x ≤ c) :
-    l.foldl max a ≤ c := by
-  induction l generalizing a with
-  | nil => exact ha
-  | cons b rest ih =>
-    apply ih (max a b) (max_le ha (hl b (List.mem_cons_self ..)))
+    l.foldl max a ≤ c :=
+  (List.max_le_iff (List.cons_ne_nil a l)).mpr (by
     intro x hx
-    exact hl x (List.mem_cons_of_mem b hx)
+    rcases List.mem_cons.mp hx with rfl | hx
+    · exact ha
+    · exact hl x hx)
 
 lemma listMin_eq_of_mem {v : List ℕ} {c : ℕ} (hmem : c ∈ v) (hle : ∀ x ∈ v, c ≤ x) :
     listMin v = c := by
-  cases v with
-  | nil => simp at hmem
-  | cons a rest =>
-    apply le_antisymm
-    · simp only [List.mem_cons] at hmem
-      rcases hmem with rfl | hr
-      · exact foldl_min_le_init c rest
-      · exact foldl_min_le_mem a rest hr
-    · exact le_foldl_min a rest (hle a (List.mem_cons_self ..))
-        (fun x hx => hle x (List.mem_cons_of_mem a hx))
+  simp [listMin, List.min?_eq_some_iff.mpr ⟨hmem, hle⟩]
 
 lemma listMax_eq_of_mem {v : List ℕ} {c : ℕ} (hmem : c ∈ v) (hle : ∀ x ∈ v, x ≤ c) :
     listMax v = c := by
-  cases v with
-  | nil => simp at hmem
-  | cons a rest =>
-    apply le_antisymm
-    · exact foldl_max_le a rest (hle a (List.mem_cons_self ..))
-        (fun x hx => hle x (List.mem_cons_of_mem a hx))
-    · simp only [List.mem_cons] at hmem
-      rcases hmem with rfl | hr
-      · exact init_le_foldl_max c rest
-      · exact mem_le_foldl_max a rest hr
+  simp [listMax, List.max?_eq_some_iff.mpr ⟨hmem, hle⟩]
 
-lemma foldl_min_mem (x : ℕ) (l : List ℕ) : l.foldl min x ∈ x :: l := by
-  induction l generalizing x with
-  | nil => simp
-  | cons b tl ih =>
-    have h := ih (min x b)
-    simp only [List.foldl_cons, List.mem_cons] at h ⊢
-    rcases le_total x b with hxb | hbx
-    · rw [min_eq_left hxb] at h ⊢
-      rcases h with h1 | h2
-      · exact Or.inl h1
-      · exact Or.inr (Or.inr h2)
-    · rw [min_eq_right hbx] at h ⊢
-      rcases h with h1 | h2
-      · exact Or.inr (Or.inl h1)
-      · exact Or.inr (Or.inr h2)
+lemma foldl_min_mem (x : ℕ) (l : List ℕ) : l.foldl min x ∈ x :: l :=
+  List.min_mem (List.cons_ne_nil x l)
 
-lemma foldl_max_mem (x : ℕ) (l : List ℕ) : l.foldl max x ∈ x :: l := by
-  induction l generalizing x with
-  | nil => simp
-  | cons b tl ih =>
-    have h := ih (max x b)
-    simp only [List.foldl_cons, List.mem_cons] at h ⊢
-    rcases le_total x b with hxb | hbx
-    · rw [max_eq_right hxb] at h ⊢
-      rcases h with h1 | h2
-      · exact Or.inr (Or.inl h1)
-      · exact Or.inr (Or.inr h2)
-    · rw [max_eq_left hbx] at h ⊢
-      rcases h with h1 | h2
-      · exact Or.inl h1
-      · exact Or.inr (Or.inr h2)
+lemma foldl_max_mem (x : ℕ) (l : List ℕ) : l.foldl max x ∈ x :: l :=
+  List.max_mem (List.cons_ne_nil x l)
 
 lemma listMin_reverse (v : List ℕ) : listMin v.reverse = listMin v := by
   cases v with
   | nil => rfl
   | cons a rest =>
+    change listMin (a :: rest).reverse = rest.foldl min a
     apply listMin_eq_of_mem (List.mem_reverse.mpr (foldl_min_mem a rest))
     intro x hx
-    rw [List.mem_reverse] at hx
-    simp only [List.mem_cons] at hx
-    rcases hx with rfl | htl
-    · exact foldl_min_le_init x rest
-    · exact foldl_min_le_mem a rest htl
+    exact List.min_le_of_mem (List.mem_reverse.mp hx)
 
 lemma listMax_reverse (v : List ℕ) : listMax v.reverse = listMax v := by
   cases v with
   | nil => rfl
   | cons a rest =>
+    change listMax (a :: rest).reverse = rest.foldl max a
     apply listMax_eq_of_mem (List.mem_reverse.mpr (foldl_max_mem a rest))
     intro x hx
-    rw [List.mem_reverse] at hx
-    simp only [List.mem_cons] at hx
-    rcases hx with rfl | htl
-    · exact init_le_foldl_max x rest
-    · exact mem_le_foldl_max a rest htl
+    exact List.le_max_of_mem (List.mem_reverse.mp hx)
 
 lemma noConsec_iff (x : ℕ) (v : List ℕ) :
     noConsec x v = true ↔
@@ -1007,59 +935,60 @@ lemma wVec_eq_zero_iff_large {m u : ℕ} (hu : u < m) (h2u : m + 1 < 2 * u)
 
 /-! ### 6. Modular Euclidean steps of `Lambda` on `wVec` -/
 
+private theorem noConsec_map {f : ℕ → ℕ} {x : ℕ} {v : List ℕ}
+    (sameValue : ∀ y ∈ v, f y = f x ↔ y = x) :
+    noConsec (f x) (v.map f) = noConsec x v := by
+  apply Bool.eq_iff_iff.mpr
+  simp only [noConsec_iff, List.length_map, List.getElem_map]
+  constructor <;> intro h i hi
+  · simpa only [sameValue _ (List.getElem_mem (show i < v.length by omega)),
+      sameValue _ (List.getElem_mem hi)] using h i hi
+  · simpa only [sameValue _ (List.getElem_mem (show i < v.length by omega)),
+      sameValue _ (List.getElem_mem hi)] using h i hi
+
+private theorem runLengthsAux_map {f : ℕ → ℕ} {x : ℕ} {v : List ℕ} (current : ℕ)
+    (sameValue : ∀ y ∈ v, f y = f x ↔ y = x) :
+    runLengthsAux (f x) current (v.map f) = runLengthsAux x current v := by
+  induction v generalizing current with
+  | nil => rfl
+  | cons a rest ih =>
+    have hrest : ∀ y ∈ rest, f y = f x ↔ y = x :=
+      fun y hy => sameValue y (List.mem_cons_of_mem a hy)
+    simp only [List.map_cons, runLengthsAux, beq_iff_eq, sameValue a (List.mem_cons_self ..)]
+    split_ifs <;> rw [ih _ hrest]
+
+private theorem runLengths_map {f : ℕ → ℕ} {x : ℕ} {v : List ℕ}
+    (sameValue : ∀ y ∈ v, f y = f x ↔ y = x) :
+    runLengths (f x) (v.map f) = runLengths x v :=
+  runLengthsAux_map 0 sameValue
+
 lemma Lambda_map_add (q : ℕ) (v : List ℕ) :
     Lambda (v.map (fun x => q + x)) = Lambda v := by
-  by_cases hv : v = []
-  · subst hv; rfl
-  · have hne : v.map (fun x => q + x) ≠ [] := by simpa using hv
-    cases v with
-    | nil => exact (hv rfl).elim
-    | cons a rest =>
-      have hmin : listMin ((a :: rest).map (fun x => q + x)) = q + listMin (a :: rest) := by
-        have hfold : ∀ (x : ℕ) (l : List ℕ),
-            (l.map (fun y => q + y)).foldl min (q + x) = q + l.foldl min x := by
-          intro x l
-          induction l generalizing x with
-          | nil => rfl
-          | cons b tl ih =>
-            simp only [List.map_cons, List.foldl_cons]
-            rw [show min (q + x) (q + b) = q + min x b by omega, ih (min x b)]
-        exact hfold a rest
-      have hmax : listMax ((a :: rest).map (fun x => q + x)) = q + listMax (a :: rest) := by
-        have hfold : ∀ (x : ℕ) (l : List ℕ),
-            (l.map (fun y => q + y)).foldl max (q + x) = q + l.foldl max x := by
-          intro x l
-          induction l generalizing x with
-          | nil => rfl
-          | cons b tl ih =>
-            simp only [List.map_cons, List.foldl_cons]
-            rw [show max (q + x) (q + b) = q + max x b by omega, ih (max x b)]
-        exact hfold a rest
-      have hnc : ∀ x : ℕ,
-          noConsec (q + x) ((a :: rest).map (fun y => q + y)) = noConsec x (a :: rest) := by
-        intro x
-        apply Bool.eq_iff_iff.mpr
-        rw [noConsec_iff, noConsec_iff]
-        simp only [List.length_map, List.getElem_map, Nat.add_left_cancel_iff]
-      have hrl : ∀ x : ℕ,
-          runLengths (q + x) ((a :: rest).map (fun y => q + y)) = runLengths x (a :: rest) := by
-        intro x
-        have haux : ∀ (cur : ℕ) (l : List ℕ),
-            runLengthsAux (q + x) cur (l.map (fun y => q + y)) = runLengthsAux x cur l := by
-          intro cur l
-          induction l generalizing cur with
-          | nil => rfl
-          | cons b tl ih =>
-            simp only [List.map_cons, runLengthsAux, beq_iff_eq, Nat.add_left_cancel_iff]
-            split_ifs <;> simp [ih]
-        exact haux 0 (a :: rest)
-      rw [Lambda_of_ne_nil hne, Lambda_of_ne_nil hv, hmin, hmax]
-      have hadd_eq : q + listMax (a :: rest) = q + listMin (a :: rest) + 1 ↔
-          listMax (a :: rest) = listMin (a :: rest) + 1 := by omega
-      by_cases h1 : listMax (a :: rest) = listMin (a :: rest) + 1
-      · simp only [h1, Nat.add_assoc, ↓reduceIte, hnc, hrl]
-      · simp only [show ¬ (q + listMax (a :: rest) = q + listMin (a :: rest) + 1) from
-          fun h => h1 (hadd_eq.mp h), h1, ↓reduceIte]
+  cases v with
+  | nil => rfl
+  | cons a rest =>
+    have hv : a :: rest ≠ [] := List.cons_ne_nil a rest
+    have hne : (a :: rest).map (fun x => q + x) ≠ [] := by simp
+    have hmin : listMin ((a :: rest).map (fun x => q + x)) = q + listMin (a :: rest) := by
+      apply listMin_eq_of_mem (List.mem_map.mpr ⟨_, foldl_min_mem a rest, rfl⟩)
+      intro y hy
+      rcases List.mem_map.mp hy with ⟨x, hx, rfl⟩
+      exact Nat.add_le_add_left (List.min_le_of_mem hx) q
+    have hmax : listMax ((a :: rest).map (fun x => q + x)) = q + listMax (a :: rest) := by
+      apply listMax_eq_of_mem (List.mem_map.mpr ⟨_, foldl_max_mem a rest, rfl⟩)
+      intro y hy
+      rcases List.mem_map.mp hy with ⟨x, hx, rfl⟩
+      exact Nat.add_le_add_left (List.le_max_of_mem hx) q
+    have sameValue (x y : ℕ) (_ : y ∈ a :: rest) :
+        q + y = q + x ↔ y = x := Nat.add_left_cancel_iff
+    have hnc (x : ℕ) : noConsec (q + x) ((a :: rest).map fun y => q + y) =
+        noConsec x (a :: rest) := noConsec_map (sameValue x)
+    have hrl (x : ℕ) : runLengths (q + x) ((a :: rest).map fun y => q + y) =
+        runLengths x (a :: rest) := runLengths_map (sameValue x)
+    rw [Lambda_of_ne_nil hne, Lambda_of_ne_nil hv, hmin, hmax]
+    have hadd_eq : q + listMax (a :: rest) = q + listMin (a :: rest) + 1 ↔
+        listMax (a :: rest) = listMin (a :: rest) + 1 := by omega
+    simp only [hadd_eq, hnc, hrl]
 
 lemma wVec_min_max {m u : ℕ} (hu : 2 ≤ u) (hum : u < m) :
     listMin (wVec m u) = 0 ∧ listMax (wVec m u) = 1 := by
@@ -1084,6 +1013,23 @@ private theorem scaled_quotient {m d q r : ℕ} (hd : 0 < d) (h : m = q * d + r)
     (k * m) / d = k * q + (k * r) / d := by
   have hprod : k * m = k * r + (k * q) * d := by rw [h]; ring
   rw [hprod, Nat.add_mul_div_right _ _ hd, add_comm]
+
+private theorem terminal_scaled_quotient {m d q r : ℕ} (hr : 0 < r) (hrd : r < d)
+    (h : m = q * d + r) : ((d - 1) * m) / d = (d - 1) * q + (r - 1) := by
+  rw [scaled_quotient (by omega) h]
+  congr 1
+  apply nat_div_eq_of_mul_add (r := d - r) _ (by omega)
+  have hleft : (d - 1) * r + r = d * r := nat_sub_one_mul_add (by omega)
+  have hright : (r - 1) * d + d = r * d := nat_sub_one_mul_add hr
+  rw [Nat.mul_comm d r] at hleft
+  omega
+
+private theorem wVec_one_getElem {m i : ℕ} (hi : i < m) :
+    (wVec m 1)[i]'(by rwa [wVec_length]) = 0 := by
+  rw [wVec_getElem hi]
+  split_ifs with hlt
+  · rw [mul_one, mul_one, Nat.div_eq_of_lt hlt, Nat.div_eq_of_lt hi]
+  · rfl
 
 /-- With nonzero remainder, each zero-run length is a quotient minus the corresponding
 entry of the complementary gap vector. -/
@@ -1132,16 +1078,11 @@ private theorem small_gap_remainder {m u q r : ℕ} (hu : 2 ≤ u)
         have hdiv_eq : (k * (u - r)) / u = k - 1 - d :=
           Nat.div_eq_of_lt_le (by omega) (by omega)
         omega
-      have h1 : ((j + 1) * m - 1) / u = (j + 1) * q + ((j + 1) * r - 1) / u := by
-        have hkr : 1 ≤ (j + 1) * r := Nat.mul_pos (by omega) hr_pos
-        have hm_exp : (j + 1) * m = (j + 1) * r + (j + 1) * q * u := by rw [hqr]; ring
-        have hsub_eq : (j + 1) * m - 1 = ((j + 1) * r - 1) + (j + 1) * q * u := by omega
-        rw [hsub_eq, Nat.add_mul_div_right _ _ (by omega)]; ring
-      have h2 : (j * m - 1) / u = j * q + (j * r - 1) / u := by
-        have hkr : 1 ≤ j * r := Nat.mul_pos (by omega) hr_pos
-        have hm_exp : j * m = j * r + j * q * u := by rw [hqr]; ring
-        have hsub_eq : j * m - 1 = (j * r - 1) + j * q * u := by omega
-        rw [hsub_eq, Nat.add_mul_div_right _ _ (by omega)]; ring
+      have divide (k : ℕ) (hk : 0 < k) : (k * m - 1) / u = k * q + (k * r - 1) / u := by
+        have hkr : 1 ≤ k * r := Nat.mul_pos hk hr_pos
+        have hmul : k * m = k * r + k * q * u := by rw [hqr]; ring
+        have hpred : k * m - 1 = (k * r - 1) + k * q * u := by omega
+        rw [hpred, Nat.add_mul_div_right _ _ (by omega), add_comm]
       have hd1 := hdual (j + 1) (by omega)
       have hd2 := hdual j (by omega)
       have hle_j : (j * r - 1) / u ≤ ((j + 1) * r - 1) / u := by
@@ -1152,7 +1093,7 @@ private theorem small_gap_remainder {m u q r : ℕ} (hu : 2 ≤ u)
         apply Nat.div_le_div_right
         have : (j + 1) * (u - r) = j * (u - r) + (u - r) := by ring
         omega
-      rw [h1, h2]
+      rw [divide (j + 1) (by omega), divide j (by omega)]
       have : (j + 1) * q = j * q + q := by ring
       have hdiff_le : ((j + 1) * r - 1) / u - (j * r - 1) / u ≤ 1 := by omega
       omega
@@ -1327,12 +1268,7 @@ lemma Lambda_wVec_step_small {m u : ℕ} (hu : 2 ≤ u) (h2u : 2 * u ≤ m) :
       rcases hx with ⟨j1, hj1, rfl⟩
       rcases hy with ⟨j2, hj2, rfl⟩
       rw [hval_eq j1 hj1, hval_eq j2 hj2, hur1]
-      have hzero : ∀ j (hj : j < u), (wVec u 1)[j]'(by rw [wVec_length]; exact hj) = 0 := by
-        intro j hj; rw [wVec_getElem hj]
-        split_ifs with hlt
-        · rw [mul_one, mul_one, Nat.div_eq_of_lt hlt, Nat.div_eq_of_lt hj]
-        · rfl
-      rw [hzero j1 hj1, hzero j2 hj2]
+      rw [wVec_one_getElem hj1, wVec_one_getElem hj2]
     · right; right; right
       refine ⟨q, u, u - r, by omega, by omega, by omega, ?_⟩
       apply List.ext_getElem
@@ -1515,15 +1451,7 @@ lemma Lambda_wVec_step_large {m u : ℕ} (hu : 2 ≤ u) (hum : u < m) (h2u_gt : 
         · have hjeq : j = z - 1 := by omega
           subst hjeq
           simp only [show ¬ (z - 1 + 1 < z) by omega, show z - 1 < z by omega, ↓reduceIte, add_zero]
-          have hdiv : ((z - 1) * m) / z = (z - 1) * q + (r - 1) := by
-            apply nat_div_eq_of_mul_add (r := z - r) _ (by omega)
-            have h2 : (z - 1) * r + r = z * r := nat_sub_one_mul_add hz_pos
-            have h3 : (r - 1) * z + z = r * z := nat_sub_one_mul_add hr_pos
-            have h1 : (z - 1) * r = (r - 1) * z + (z - r) := by
-              have : z * r = r * z := mul_comm z r; omega
-            rw [hqr, Nat.mul_add, ← Nat.mul_assoc, h1, Nat.add_mul]
-            ac_rfl
-          rw [hdiv]
+          rw [terminal_scaled_quotient hr_pos hr_lt hqr]
           have hzq : (z - 1) * q + q = q * z := by
             rw [nat_sub_one_mul_add hz_pos, mul_comm]
           omega
@@ -1534,12 +1462,7 @@ lemma Lambda_wVec_step_large {m u : ℕ} (hu : 2 ≤ u) (hum : u < m) (h2u_gt : 
         rcases hx with ⟨j1, hj1, rfl⟩
         rcases hy with ⟨j2, hj2, rfl⟩
         rw [hval_eq j1 hj1, hval_eq j2 hj2, hr1]
-        have hzero : ∀ j (hj : j < z), (wVec z 1)[j]'(by rw [wVec_length]; exact hj) = 0 := by
-          intro j hj; rw [wVec_getElem hj]
-          split_ifs with hlt
-          · rw [mul_one, mul_one, Nat.div_eq_of_lt hlt, Nat.div_eq_of_lt hj]
-          · rfl
-        rw [hzero j1 hj1, hzero j2 hj2]
+        rw [wVec_one_getElem hj1, wVec_one_getElem hj2]
       · right; right; left
         refine ⟨q - 1, z, r, by omega, hr_lt, ?_⟩
         apply List.ext_getElem
@@ -1580,62 +1503,18 @@ lemma Lambda_wVec_sub_step {q m u : ℕ} (hq : 1 ≤ q) (hu : 2 ≤ u) (hum : u 
     intro y hy
     rcases List.mem_map.mp hy with ⟨x, _, rfl⟩
     omega
+  have sameValue (x : ℕ) (hx : x ≤ 1) (y : ℕ) (hy : y ∈ wVec m u) :
+      q - y = q - x ↔ y = x := by
+    have := wVec_le_one hum hy
+    omega
   have hnc0 : noConsec q v = noConsec 0 (wVec m u) := by
-    apply Bool.eq_iff_iff.mpr
-    rw [noConsec_iff, noConsec_iff]
-    constructor <;> intro h i hi <;> intro ⟨h1, h2⟩
-    · apply h i (by simpa [v] using hi)
-      simp only [v, List.getElem_map]; rw [h1, h2]; exact ⟨rfl, rfl⟩
-    · apply h i (by simpa [v] using hi)
-      simp only [v, List.getElem_map] at h1 h2
-      have hi' : i + 1 < (wVec m u).length := by simpa [v] using hi
-      have hx1 := wVec_le_one hum (List.getElem_mem (show i < (wVec m u).length by omega))
-      have hx2 := wVec_le_one hum (List.getElem_mem hi')
-      omega
-  have hnc1 : noConsec (q - 1) v = noConsec 1 (wVec m u) := by
-    apply Bool.eq_iff_iff.mpr
-    rw [noConsec_iff, noConsec_iff]
-    constructor <;> intro h i hi <;> intro ⟨h1, h2⟩
-    · apply h i (by simpa [v] using hi)
-      simp only [v, List.getElem_map]; rw [h1, h2]; exact ⟨rfl, rfl⟩
-    · apply h i (by simpa [v] using hi)
-      simp only [v, List.getElem_map] at h1 h2
-      have hi' : i + 1 < (wVec m u).length := by simpa [v] using hi
-      have hx1 := wVec_le_one hum (List.getElem_mem (show i < (wVec m u).length by omega))
-      have hx2 := wVec_le_one hum (List.getElem_mem hi')
-      omega
+    simpa only [Nat.sub_zero] using noConsec_map (sameValue 0 (by omega))
+  have hnc1 : noConsec (q - 1) v = noConsec 1 (wVec m u) :=
+    noConsec_map (sameValue 1 (by omega))
   have hrl0 : runLengths q v = runLengths 0 (wVec m u) := by
-    have haux : ∀ (cur : ℕ) (l : List ℕ), (∀ x ∈ l, x ≤ 1) →
-        runLengthsAux q cur (l.map (fun x => q - x)) = runLengthsAux 0 cur l := by
-      intro cur l hl
-      induction l generalizing cur with
-      | nil => rfl
-      | cons b tl ih =>
-        simp only [List.map_cons, runLengthsAux, beq_iff_eq]
-        have hb := hl b (List.mem_cons_self ..)
-        have htl : ∀ x ∈ tl, x ≤ 1 := fun x hx => hl x (List.mem_cons_of_mem b hx)
-        have hiff : q - b = q ↔ b = 0 := by omega
-        by_cases hb0 : b = 0
-        · subst hb0; simp only [Nat.sub_zero, ↓reduceIte]; exact ih (cur + 1) htl
-        · simp only [show ¬ (q - b = q) from fun h => hb0 (hiff.mp h), hb0, ↓reduceIte]
-          split_ifs <;> simp [ih 0 htl]
-    exact haux 0 (wVec m u) (fun x hx => wVec_le_one hum hx)
-  have hrl1 : runLengths (q - 1) v = runLengths 1 (wVec m u) := by
-    have haux : ∀ (cur : ℕ) (l : List ℕ), (∀ x ∈ l, x ≤ 1) →
-        runLengthsAux (q - 1) cur (l.map (fun x => q - x)) = runLengthsAux 1 cur l := by
-      intro cur l hl
-      induction l generalizing cur with
-      | nil => rfl
-      | cons b tl ih =>
-        simp only [List.map_cons, runLengthsAux, beq_iff_eq]
-        have hb := hl b (List.mem_cons_self ..)
-        have htl : ∀ x ∈ tl, x ≤ 1 := fun x hx => hl x (List.mem_cons_of_mem b hx)
-        have hiff : q - b = q - 1 ↔ b = 1 := by omega
-        by_cases hb1 : b = 1
-        · subst hb1; simp only [↓reduceIte]; exact ih (cur + 1) htl
-        · simp only [show ¬ (q - b = q - 1) from fun h => hb1 (hiff.mp h), hb1, ↓reduceIte]
-          split_ifs <;> simp [ih 0 htl]
-    exact haux 0 (wVec m u) (fun x hx => wVec_le_one hum hx)
+    simpa only [Nat.sub_zero] using runLengths_map (sameValue 0 (by omega))
+  have hrl1 : runLengths (q - 1) v = runLengths 1 (wVec m u) :=
+    runLengths_map (sameValue 1 (by omega))
   have hne_w : wVec m u ≠ [] := wVec_ne_nil (by omega)
   have hne_v : v ≠ [] := fun hv => hne_w (List.map_eq_nil_iff.mp hv)
   have hq1 : q = q - 1 + 1 := by omega
@@ -1803,53 +1682,13 @@ lemma IsSanderVec_conjecture_6_1 {v : List ℕ} (hv : IsSanderVec v)
 
 lemma list_eq_of_pairwise_lt_of_mem_iff {l₁ l₂ : List ℕ}
     (h1 : l₁.Pairwise (· < ·)) (h2 : l₂.Pairwise (· < ·))
-    (hmem : ∀ x, x ∈ l₁ ↔ x ∈ l₂) : l₁ = l₂ := by
-  induction l₁ generalizing l₂ with
-  | nil =>
-    cases l₂ with
-    | nil => rfl
-    | cons b t₂ => have := (hmem b).mpr (List.mem_cons_self ..); simp at this
-  | cons a t₁ ih =>
-    cases l₂ with
-    | nil => have := (hmem a).mp (List.mem_cons_self ..); simp at this
-    | cons b t₂ =>
-      rw [List.pairwise_cons] at h1 h2
-      have ha_in : a ∈ b :: t₂ := (hmem a).mp (List.mem_cons_self ..)
-      have hb_in : b ∈ a :: t₁ := (hmem b).mpr (List.mem_cons_self ..)
-      have hab : a = b := by
-        simp only [List.mem_cons] at ha_in hb_in
-        rcases ha_in with rfl | ha_t2
-        · rfl
-        · rcases hb_in with rfl | hb_t1
-          · rfl
-          · have := h2.1 a ha_t2; have := h1.1 b hb_t1; omega
-      subst hab
-      congr 1
-      apply ih h1.2 h2.2
-      intro x
-      constructor
-      · intro hx
-        have hx' := (hmem x).mp (List.mem_cons_of_mem a hx)
-        simp only [List.mem_cons] at hx'
-        exact hx'.resolve_left (fun h => lt_irrefl a (h ▸ h1.1 x hx))
-      · intro hx
-        have hx' := (hmem x).mpr (List.mem_cons_of_mem a hx)
-        simp only [List.mem_cons] at hx'
-        exact hx'.resolve_left (fun h => lt_irrefl a (h ▸ h2.1 x hx))
+    (hmem : ∀ x, x ∈ l₁ ↔ x ∈ l₂) : l₁ = l₂ :=
+  h1.sortedLT.eq_of_mem_iff h2.sortedLT hmem
 
 lemma finset_sort_eq_of_pairwise_lt {A : Finset ℕ} {L : List ℕ}
     (hstrict : L.Pairwise (· < ·)) (hmem : ∀ x, x ∈ L ↔ x ∈ A) :
     A.sort (· ≤ ·) = L := by
-  have hA_sorted : (A.sort (· ≤ ·)).Pairwise (· ≤ ·) := Finset.pairwise_sort A (· ≤ ·)
-  have hA_nodup : (A.sort (· ≤ ·)).Nodup := Finset.sort_nodup A (· ≤ ·)
-  have hA_strict : (A.sort (· ≤ ·)).Pairwise (· < ·) := by
-    rw [List.pairwise_iff_getElem] at hA_sorted ⊢
-    intro i j hi hj hij
-    have hle := hA_sorted i j hi hj hij
-    have hne : (A.sort (· ≤ ·))[i] ≠ (A.sort (· ≤ ·))[j] := fun h => by
-      have := (List.Nodup.getElem_inj_iff hA_nodup).mp h; omega
-    omega
-  apply list_eq_of_pairwise_lt_of_mem_iff hA_strict hstrict
+  apply A.sortedLT_sort.eq_of_mem_iff hstrict.sortedLT
   intro x
   rw [Finset.mem_sort, hmem]
 
@@ -1863,30 +1702,12 @@ lemma AStar_sort_eq {s r : ℕ} (hr : 2 ≤ r) (hrs : r ≤ s) :
     · rw [List.pairwise_map]
       apply List.Pairwise.imp_of_mem _ List.pairwise_lt_range
       intro a b _ _ hab
-      have hadd : b * s ≥ a * s + (r - 1) := by
-        have : b * s ≥ (a + 1) * s := Nat.mul_le_mul_right s (by omega)
-        have : (a + 1) * s = a * s + s := by ring
-        omega
-      have hdiv : (a * s + (r - 1)) / (r - 1) = a * s / (r - 1) + 1 :=
-        Nat.add_div_right _ (by omega)
-      have hle := Nat.div_le_div_right (c := r - 1) hadd
-      omega
+      exact floor_map_strictMono hr hrs hab
     · intro x hx y hy
       simp only [List.mem_singleton] at hy; subst hy
       simp only [List.mem_map, List.mem_range] at hx
       rcases hx with ⟨i, hi, rfl⟩
-      have hlt : i * s < (s - 1) * (r - 1) := by
-        have h1 : i * s ≤ (r - 2) * s := Nat.mul_le_mul_right s (by omega)
-        have h2 : (r - 2) * s + 2 * s = r * s := by
-          calc (r - 2) * s + 2 * s = (r - 2 + 2) * s := by ring
-            _ = r * s := by rw [Nat.sub_add_cancel hr]
-        have h3 : (s - 1) * (r - 1) + (r - 1) = s * (r - 1) := nat_sub_one_mul_add (by omega)
-        have h4 : s * (r - 1) + s = s * r := by
-          calc s * (r - 1) + s = s * (r - 1 + 1) := by ring
-            _ = s * r := by rw [Nat.sub_add_cancel (by omega)]
-        have h5 : r * s = s * r := mul_comm r s
-        omega
-      exact (Nat.div_lt_iff_lt_mul (by omega : 0 < r - 1)).mpr hlt
+      exact floor_map_lt_pred hr hrs hi
   apply finset_sort_eq_of_pairwise_lt hstrict
   intro x
   simp only [L, AStar, List.mem_append, List.mem_map, List.mem_range, List.mem_singleton,
@@ -1991,30 +1812,14 @@ lemma deltaVec_AStar_isSanderVec {s r : ℕ} (hr : 3 ≤ r) (hrs : r < s) :
             Nat.div_le_div_right (Nat.mul_le_mul_right u (Nat.le_succ i))
           omega
         · simp only [hilast, ↓reduceIte, add_zero]
-          have hdiv : ((m - 1) * s) / m = (m - 1) * q + (u - 1) := by
-            apply nat_div_eq_of_mul_add (r := m - u) _ (by omega)
-            have h2 : (m - 1) * u + u = m * u := nat_sub_one_mul_add (by omega)
-            have h3 : (u - 1) * m + m = u * m := nat_sub_one_mul_add (by omega)
-            have h1 : (m - 1) * u = (u - 1) * m + (m - u) := by
-              have : m * u = u * m := mul_comm m u; omega
-            rw [hqu, Nat.mul_add, ← Nat.mul_assoc, h1, Nat.add_mul]
-            ac_rfl
-          rw [hdiv]
+          rw [terminal_scaled_quotient (by omega) hu_lt hqu]
           have hmq : (m - 1) * q + q = q * m := by rw [nat_sub_one_mul_add (by omega), mul_comm]
           omega
 
 lemma deltaVec_R {s : ℕ} {A : Finset ℕ} (hA : A ⊆ Finset.range s) :
     deltaVec (R s A) = (deltaVec A).reverse := by
   set L := A.sort (· ≤ ·)
-  have hL_sorted : L.Pairwise (· ≤ ·) := Finset.pairwise_sort A (· ≤ ·)
-  have hL_nodup : L.Nodup := Finset.sort_nodup A (· ≤ ·)
-  have hL_strict : L.Pairwise (· < ·) := by
-    rw [List.pairwise_iff_getElem] at hL_sorted ⊢
-    intro i j hi hj hij
-    have hle := hL_sorted i j hi hj hij
-    have hne : L[i] ≠ L[j] := fun h => by
-      have := (List.Nodup.getElem_inj_iff hL_nodup).mp h; omega
-    omega
+  have hL_strict : L.Pairwise (· < ·) := A.sortedLT_sort.pairwise
   have hL_lt : ∀ x ∈ L, x < s := fun x hx =>
     Finset.mem_range.mp (hA ((Finset.mem_sort (· ≤ ·)).mp hx))
   have hsortR : (R s A).sort (· ≤ ·) = (L.map (fun i => s - 1 - i)).reverse := by
@@ -2054,7 +1859,7 @@ lemma deltaVec_R {s : ℕ} {A : Finset ℕ} (hA : A ⊆ Finset.range s) :
     have ha := hL_lt L[L.length - 1 - 1 - i] (List.getElem_mem _)
     have hb := hL_lt L[L.length - 1 - 1 - i + 1] (List.getElem_mem _)
     have hle : L[L.length - 1 - 1 - i]'(by omega) ≤ L[L.length - 1 - 1 - i + 1]'(by omega) :=
-      List.pairwise_iff_getElem.mp hL_sorted _ _ _ _ (by omega)
+      (List.pairwise_iff_getElem.mp hL_strict _ _ _ _ (by omega)).le
     have hc1 : L[L.length - 1 - (i + 1)]'(by omega) = L[L.length - 1 - 1 - i]'(by omega) := by
       congr 1
     have hc2 : L[L.length - 1 - i]'(by omega) = L[L.length - 1 - 1 - i + 1]'(by omega) := by

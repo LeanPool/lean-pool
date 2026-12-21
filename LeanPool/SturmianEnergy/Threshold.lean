@@ -164,99 +164,76 @@ lemma candB_admissible {k : ℕ} (hk : 2 ≤ k) :
     have hne : k ≠ 2 * k - 1 := by omega
     rw [Finset.card_pair hne]
 
+private lemma wordOfSet_two_holes {k hole : ℕ} (hk : 2 ≤ k) (hhole : hole ≤ 1) :
+    wordOfSet (3 * k) (Finset.range (3 * k) \ {k - 1 + hole, 2 * k - 1}) =
+      (List.replicate (k - 1) Letter.a).reverse ++
+        (if hole = 0 then [Letter.b, Letter.a] else [Letter.a, Letter.b]) ++
+        (List.replicate (k - 2) Letter.a ++ [Letter.b] ++ List.replicate k Letter.a) := by
+  rw [List.reverse_replicate]
+  let middle := if hole = 0 then [Letter.b, Letter.a] else [Letter.a, Letter.b]
+  change _ = List.replicate (k - 1) Letter.a ++ middle ++ _
+  have middleLength : middle.length = 2 := by
+    dsimp [middle]
+    split <;> rfl
+  have prefixLength : (List.replicate (k - 1) Letter.a ++ middle).length = k + 1 := by
+    simp only [List.length_append, List.length_replicate, middleLength]
+    omega
+  apply List.ext_getElem
+  · simp only [wordOfSet_length, List.length_append, prefixLength, List.length_replicate,
+      List.length_cons, List.length_nil]
+    omega
+  · intro i hi _
+    have hi' : i < 3 * k := by simpa using hi
+    rw [wordOfSet_getElem (3 * k) _ i hi']
+    simp only [Finset.mem_sdiff, Finset.mem_range, Finset.mem_insert,
+      Finset.mem_singleton, not_or, hi', true_and]
+    by_cases hbefore : i < k - 1
+    · rw [List.getElem_append_left (by rw [prefixLength]; omega),
+        List.getElem_append_left (by simpa)]
+      simp [show i ≠ k - 1 + hole by omega, show i ≠ 2 * k - 1 by omega]
+    · by_cases hmiddle : i < k + 1
+      · rw [List.getElem_append_left (by rwa [prefixLength]),
+          List.getElem_append_right (by simp; omega)]
+        rcases (show i = k - 1 ∨ i = k by omega) with hpos | hpos
+        · subst i
+          simp only [List.length_replicate, Nat.sub_self]
+          rcases (show hole = 0 ∨ hole = 1 by omega) with rfl | rfl <;>
+            simp [middle, show k - 1 ≠ 2 * k - 1 by omega,
+              show k - 1 + 1 = k by omega, show k - 1 ≠ k by omega]
+        · subst i
+          simp only [List.length_replicate, show k - (k - 1) = 1 by omega]
+          rcases (show hole = 0 ∨ hole = 1 by omega) with rfl | rfl <;>
+            simp [middle, show k ≠ k - 1 by omega, show k ≠ 2 * k - 1 by omega,
+              show k - 1 + 1 = k by omega]
+      · have hfirst : i ≠ k - 1 + hole := by omega
+        rw [List.getElem_append_right (by rw [prefixLength]; omega)]
+        simp only [prefixLength]
+        by_cases hbeforeLastHole : i < 2 * k - 1
+        · rw [List.getElem_append_left (by simp; omega),
+            List.getElem_append_left (by simp; omega)]
+          simp [hfirst, show i ≠ 2 * k - 1 by omega]
+        · by_cases hlastHole : i = 2 * k - 1
+          · subst i
+            rw [List.getElem_append_left (by simp; omega),
+              List.getElem_append_right (by simp; omega)]
+            simp [show 2 * k - 1 - (k + 1) - (k - 2) = 0 by omega]
+          · rw [List.getElem_append_right (by simp; omega)]
+            simp [hfirst, hlastHole]
+
 /-- Word representation of `candA k` as `u.reverse ++ [b, a] ++ w`. -/
 lemma wordOfSet_candA {k : ℕ} (hk : 2 ≤ k) :
     wordOfSet (3 * k) (candA k) =
       (List.replicate (k - 1) Letter.a).reverse ++ [Letter.b, Letter.a] ++
         (List.replicate (k - 2) Letter.a ++ [Letter.b] ++ List.replicate k Letter.a) := by
-  rw [List.reverse_replicate]
-  apply List.ext_getElem
-  · simp; omega
-  · intro i h1 h2
-    have hi : i < 3 * k := by simpa using h1
-    rw [wordOfSet_getElem (3 * k) (candA k) i hi]
-    simp only [candA, Finset.mem_sdiff, Finset.mem_range, Finset.mem_insert,
-      Finset.mem_singleton, not_or, hi, true_and]
-    by_cases hlt1 : i < k - 1
-    · have hne1 : i ≠ k - 1 := by omega
-      have hne2 : i ≠ 2 * k - 1 := by omega
-      simp [hne1, hne2, List.getElem_append_left, hlt1]
-    · by_cases heq1 : i = k - 1
-      · subst i
-        rw [List.getElem_append_left (by simp)]
-        rw [List.getElem_append_right (by simp)]
-        simp
-      · by_cases heq2 : i = k
-        · subst i
-          rw [List.getElem_append_left (by simp; omega)]
-          rw [List.getElem_append_right (by simp)]
-          have hsub : k - (k - 1) = 1 := by omega
-          simp [hsub, show k ≠ k - 1 by omega, show k ≠ 2 * k - 1 by omega]
-        · rw [List.getElem_append_right (by simp; omega)]
-          have hidx :
-              i - (List.replicate (k - 1) Letter.a ++ [Letter.b, Letter.a]).length =
-                i - (k + 1) := by
-            simp; omega
-          simp only [hidx]
-          by_cases hlt2 : i < 2 * k - 1
-          · rw [List.getElem_append_left (by simp; omega)]
-            rw [List.getElem_append_left (by simp; omega)]
-            simp [show i ≠ k - 1 by omega, show i ≠ 2 * k - 1 by omega]
-          · by_cases heq3 : i = 2 * k - 1
-            · subst i
-              rw [List.getElem_append_left (by simp; omega)]
-              rw [List.getElem_append_right (by simp; omega)]
-              have hsub : 2 * k - 1 - (k + 1) - (k - 2) = 0 := by omega
-              simp [hsub]
-            · rw [List.getElem_append_right (by simp; omega)]
-              simp [show i ≠ k - 1 by omega, show i ≠ 2 * k - 1 by omega]
+  simpa [candA] using (wordOfSet_two_holes (hole := 0) hk (by omega))
 
 /-- Word representation of `candB k` as `u.reverse ++ [b, a].reverse ++ w`. -/
 lemma wordOfSet_candB {k : ℕ} (hk : 2 ≤ k) :
     wordOfSet (3 * k) (candB k) =
       (List.replicate (k - 1) Letter.a).reverse ++ [Letter.b, Letter.a].reverse ++
         (List.replicate (k - 2) Letter.a ++ [Letter.b] ++ List.replicate k Letter.a) := by
-  rw [List.reverse_replicate]
-  apply List.ext_getElem
-  · simp; omega
-  · intro i h1 h2
-    have hi : i < 3 * k := by simpa using h1
-    rw [wordOfSet_getElem (3 * k) (candB k) i hi]
-    simp only [candB, Finset.mem_sdiff, Finset.mem_range, Finset.mem_insert,
-      Finset.mem_singleton, not_or, hi, true_and]
-    by_cases hlt1 : i < k - 1
-    · have hne1 : i ≠ k := by omega
-      have hne2 : i ≠ 2 * k - 1 := by omega
-      simp [hne1, hne2, List.getElem_append_left, hlt1]
-    · by_cases heq1 : i = k - 1
-      · subst i
-        rw [List.getElem_append_left (by simp)]
-        rw [List.getElem_append_right (by simp)]
-        simp [show k - 1 ≠ k by omega, show k - 1 ≠ 2 * k - 1 by omega]
-      · by_cases heq2 : i = k
-        · subst i
-          rw [List.getElem_append_left (by simp; omega)]
-          rw [List.getElem_append_right (by simp)]
-          have hsub : k - (k - 1) = 1 := by omega
-          simp [hsub]
-        · rw [List.getElem_append_right (by simp; omega)]
-          have hidx :
-              i - (List.replicate (k - 1) Letter.a ++ [Letter.b, Letter.a].reverse).length =
-                i - (k + 1) := by
-            simp; omega
-          simp only [hidx]
-          by_cases hlt2 : i < 2 * k - 1
-          · rw [List.getElem_append_left (by simp; omega)]
-            rw [List.getElem_append_left (by simp; omega)]
-            simp [show i ≠ k by omega, show i ≠ 2 * k - 1 by omega]
-          · by_cases heq3 : i = 2 * k - 1
-            · subst i
-              rw [List.getElem_append_left (by simp; omega)]
-              rw [List.getElem_append_right (by simp; omega)]
-              have hsub : 2 * k - 1 - (k + 1) - (k - 2) = 0 := by omega
-              simp [hsub]
-            · rw [List.getElem_append_right (by simp; omega)]
-              simp [show i ≠ k by omega, show i ≠ 2 * k - 1 by omega]
+  simpa [candB, show k - 1 + 1 = k by omega] using
+    (wordOfSet_two_holes (hole := 1) hk (by omega))
 
 /-- Exact energy gap for the two-hole family in Rolando’s Theorem 1.2, equation (3).
 `H p (candA k) - H p (candB k) = z^(k - 1) * (2 * z - 1 - z^(k + 1))` with `z = 1 / p`.

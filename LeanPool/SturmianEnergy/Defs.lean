@@ -236,7 +236,7 @@ lemma mem_AStar_last {s r : ℕ} : s - 1 ∈ AStar s r := by
 
 /-- Helper for ceiling prefix counts: `j = i * s / m` for some `i < m` iff
 `((j + 1) * m + s - 1) / s > (j * m + s - 1) / s`. -/
-lemma exists_floor_eq_iff_ceil_jump {s m j : ℕ} (hm : 1 ≤ m) (hms : m ≤ s) (hj : j < s) :
+lemma exists_floor_eq_iff_ceil_jump {s m j : ℕ} (hm : 1 ≤ m) (hj : j < s) :
     (∃ i < m, i * s / m = j) ↔ (j * m + s - 1) / s < ((j + 1) * m + s - 1) / s := by
   have hs : 0 < s := by omega
   have hm0 : 0 < m := by omega
@@ -366,12 +366,9 @@ theorem AStar_eq_R_iff {s r : ℕ} (hr : 2 ≤ r) (hrs : r ≤ s) :
         _ = (s - s') * m := by rw [hsub]
     omega
   · intro hgcd
-    ext x
-    rw [mem_R_iff hAs_sub]
-    constructor
-    · intro hx
+    have closed : ∀ x ∈ AStar s r, s - 1 - x ∈ AStar s r := by
+      intro x hx
       have hxs : x < s := Finset.mem_range.mp (hAs_sub hx)
-      refine ⟨hxs, ?_⟩
       by_cases hx0 : x = 0
       · subst hx0
         have : s - 1 - 0 = s - 1 := by omega
@@ -421,49 +418,12 @@ theorem AStar_eq_R_iff {s r : ℕ} (hr : 2 ≤ r) (hrs : r ≤ s) :
       have hlt : (m - i) * s / m < s - 1 - x + 1 := (Nat.div_lt_iff_lt_mul (by omega)).mpr hhi
       change (m - i) * s / m = s - 1 - x
       omega
-    · rintro ⟨hxs, hmem⟩
-      by_cases hx0 : x = 0
-      · subst hx0; exact mem_AStar_zero hr
-      by_cases hxl : x = s - 1
-      · subst hxl; exact mem_AStar_last
-      have hx_lt : x < s - 1 := by omega
-      have hrx_lt : s - 1 - x < s - 1 := by omega
-      rw [mem_AStar_iff_lt hrx_lt] at hmem
-      rcases hmem with ⟨j, hj, hjeq⟩
-      have hj_pos : 1 ≤ j := by
-        by_contra h0
-        have : j = 0 := by omega
-        subst this
-        simp at hjeq
-        omega
-      rw [mem_AStar_iff_lt hx_lt]
-      refine ⟨m - j, by omega, ?_⟩
-      have hndvd : ¬ (m ∣ j * s) := by
-        intro hdvd
-        have hcop : Nat.Coprime m s := by
-          rw [Nat.coprime_comm]
-          exact hgcd
-        have hjm : m ∣ j := hcop.dvd_of_dvd_mul_right hdvd
-        have := Nat.le_of_dvd (by omega) hjm
-        omega
-      have hrem_pos : 0 < j * s % m := by
-        by_contra h0
-        exact hndvd (Nat.dvd_of_mod_eq_zero (by omega))
-      have hdiv_mod := Nat.div_add_mod (j * s) m
-      have hmod_lt : j * s % m < m := Nat.mod_lt _ (by omega)
-      have hjeq' : j * s / m = s - 1 - x := hjeq
-      rw [hjeq'] at hdiv_mod
-      have hlo : x * m ≤ (m - j) * s := by
-        zify [show j ≤ m by omega, show x + 1 ≤ s by omega, show 1 ≤ s by omega,
-          show x ≤ s - 1 by omega] at hdiv_mod hmod_lt ⊢
-        nlinarith
-      have hhi : (m - j) * s < (x + 1) * m := by
-        zify [show j ≤ m by omega, show x + 1 ≤ s by omega, show 1 ≤ s by omega,
-          show x ≤ s - 1 by omega] at hdiv_mod hrem_pos ⊢
-        nlinarith
-      have hge : x ≤ (m - j) * s / m := (Nat.le_div_iff_mul_le (by omega)).mpr hlo
-      have hlt : (m - j) * s / m < x + 1 := (Nat.div_lt_iff_lt_mul (by omega)).mpr hhi
-      change (m - j) * s / m = x
-      omega
+    ext x
+    rw [mem_R_iff hAs_sub]
+    constructor
+    · exact fun hx => ⟨Finset.mem_range.mp (hAs_sub hx), closed x hx⟩
+    · rintro ⟨hxs, hx⟩
+      have h := closed (s - 1 - x) hx
+      rwa [show s - 1 - (s - 1 - x) = x by omega] at h
 
 end SturmianEnergy
