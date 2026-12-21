@@ -330,7 +330,7 @@ theorem jammed_exponential_integral_bound {a c δ : ℝ}
       (n + 1) (by omega) (hm (n + 1)).1 (hm (n + 1)).2
   have hzero : term 0 = 1 := by simp [term]
   have hseries : (∑' n, term n) ≤ 2 := by
-    rw [tsum_eq_zero_add' ENNReal.summable, hzero]
+    rw [tsum_eq_zero_add' CompleteLattice.summable, hzero]
     calc
       _ ≤ 1 + ∑' n : ℕ, (2 : ENNReal) * (1 / 4) ^ (n + 1) :=
         add_le_add_right (tsum_le_tsum hterm) _

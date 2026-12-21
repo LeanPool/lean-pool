@@ -34,7 +34,7 @@ def IsAirySheetLaw (P : ProbabilityMeasure LineEnsemble)
         ∀ᶠ j : ℕ in atTop,
           airySheetOffsetDifference p.1 p.2.1 p.2.2
             (by exact_mod_cast p.1.property) j w.1 =
-            w.2 (p.1,p.2.2) - w.2 (p.1,p.2.1)
+            w.2 (p.1, p.2.2) - w.2 (p.1, p.2.1)
 
 private def workingRank (p : {x : ℚ // 0 < x} × ℚ × ℚ)
     (w : LineEnsemble × C(ℝ × ℝ, ℝ)) (n : ℕ) : Prop :=
@@ -64,12 +64,12 @@ theorem airySheet_exists_measurable_cutoff
     (h : ∀ᵐ w ∂π.toMeasure, ∀ᶠ j : ℕ in atTop,
       airySheetOffsetDifference p.1 p.2.1 p.2.2
         (by exact_mod_cast p.1.property) j w.1 =
-          w.2 (p.1,p.2.2) - w.2 (p.1,p.2.1)) :
+          w.2 (p.1, p.2.2) - w.2 (p.1, p.2.1)) :
     ∃ N : LineEnsemble × C(ℝ × ℝ, ℝ) → ℕ, Measurable N ∧
       ∀ᵐ w ∂π.toMeasure, ∀ j ≥ N w,
         airySheetOffsetDifference p.1 p.2.1 p.2.2
           (by exact_mod_cast p.1.property) j w.1 =
-            w.2 (p.1,p.2.2) - w.2 (p.1,p.2.1) := by
+            w.2 (p.1, p.2.2) - w.2 (p.1, p.2.1) := by
   classical
   let good (w : LineEnsemble × C(ℝ × ℝ, ℝ)) := ∃ n, workingRank p w n
   have hgood : MeasurableSet {w | good w} := by
@@ -101,8 +101,8 @@ melon limit have the same law, by `airySheet_law_eq_of_couplings`. -/
 theorem airySheetLaw_unique
     (Q : ℕ → ProbabilityMeasure LineEnsemble)
     (hpad : ∀ n, (Q n : Measure LineEnsemble) =
-      (rescaledBrownianMelonLaw (⟨n+1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.map
-        (fun f i => if h : i < n+1 then f ⟨i,h⟩ else 0))
+      (rescaledBrownianMelonLaw (⟨n + 1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.map
+        (fun f i => if h : i < n + 1 then f ⟨i, h⟩ else 0))
     (P : ProbabilityMeasure LineEnsemble) (hQ : Tendsto Q atTop (𝓝 P))
     (σ τ : ProbabilityMeasure C(ℝ × ℝ, ℝ))
     (hσ : IsAirySheetLaw P σ) (hτ : IsAirySheetLaw P τ) : σ = τ := by

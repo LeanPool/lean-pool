@@ -32,7 +32,7 @@ theorem airy_actualTopRow_absolute_tail
     (hrect : ∀ (k r N : ℕ) (y : Fin k → ℝ), StrictMono y →
       ∀ (rank : Fin k → Fin r → ℕ) (hN : ∀ i j, rank i j < N + 1),
         Tendsto (orderedRectangleLaw y rank hN) atTop
-          (𝓝 (P.map (fun f (i : Fin (k*r)) =>
+          (𝓝 (P.map (fun f (i : Fin (k * r)) =>
             f (rank (finProdFinEquiv.symm i).1 (finProdFinEquiv.symm i).2)
               (y (finProdFinEquiv.symm i).1))))) :
     ∃ C d : ℝ, 0 < C ∧ 0 < d ∧ ∀ s m : ℝ, 0 < m →
@@ -119,7 +119,7 @@ theorem airySheet_absolute_tail
     (hrect : ∀ (k r N : ℕ) (y : Fin k → ℝ), StrictMono y →
       ∀ (rank : Fin k → Fin r → ℕ) (hN : ∀ i j, rank i j < N + 1),
         Tendsto (orderedRectangleLaw y rank hN) atTop
-          (𝓝 (P.map (fun f (i : Fin (k*r)) =>
+          (𝓝 (P.map (fun f (i : Fin (k * r)) =>
             f (rank (finProdFinEquiv.symm i).1 (finProdFinEquiv.symm i).2)
               (y (finProdFinEquiv.symm i).1)))))
     (σ : ProbabilityMeasure C(ℝ × ℝ, ℝ)) (hσ : IsAirySheetLaw P σ) :
@@ -179,7 +179,7 @@ theorem airySheet_scaled_zero_absolute_tail
     (hrect : ∀ (k r N : ℕ) (y : Fin k → ℝ), StrictMono y →
       ∀ (rank : Fin k → Fin r → ℕ) (hN : ∀ i j, rank i j < N + 1),
         Tendsto (orderedRectangleLaw y rank hN) atTop
-          (𝓝 (P.map (fun f (i : Fin (k*r)) =>
+          (𝓝 (P.map (fun f (i : Fin (k * r)) =>
             f (rank (finProdFinEquiv.symm i).1 (finProdFinEquiv.symm i).2)
               (y (finProdFinEquiv.symm i).1)))))
     (σ : ProbabilityMeasure C(ℝ × ℝ, ℝ)) (hσ : IsAirySheetLaw P σ) :

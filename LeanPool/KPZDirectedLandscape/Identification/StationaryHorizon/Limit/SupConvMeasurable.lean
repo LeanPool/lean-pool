@@ -45,8 +45,12 @@ theorem measurableSet_goodPair : MeasurableSet GoodPair := by
         MeasurableSet.iInter fun _ => measurableSet_le ((hev _).add (hev _)) ((hev _).add (hev _))
   · simp only [Set.ofPred_forall, Set.ofPred_exists]
     refine MeasurableSet.iInter fun b => MeasurableSet.iUnion fun M => MeasurableSet.iInter
-      fun q => MeasurableSet.iInter fun _ => MeasurableSet.inter ?_ ?_ <;>
-    exact measurableSet_le (measurable_convIntegrand _ _) (measurable_convIntegrand _ _)
+      fun q => MeasurableSet.iInter fun _ => ?_
+    change MeasurableSet ({x : C(ℝ, ℝ) × C(ℝ × ℝ, ℝ) |
+        convIntegrand x.1 x.2 b q ≤ convIntegrand x.1 x.2 b 0} ∩
+      {x | convIntegrand x.1 x.2 (-b) q ≤ convIntegrand x.1 x.2 (-b) 0})
+    exact (measurableSet_le (measurable_convIntegrand _ _) (measurable_convIntegrand _ _)).inter
+      (measurableSet_le (measurable_convIntegrand _ _) (measurable_convIntegrand _ _))
 
 /-- A closed condition on a continuous function holding at rational points of an open set holds
 on the whole open set. -/

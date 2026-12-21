@@ -121,7 +121,7 @@ theorem eq_of_slab_law_eq {μ ν : FieldLaw} (hμi : incrementIndependent μ)
     have hval : ∀ i, K (pts i) = Ψ (gridSlabs tg tg.strictMono K) i := fun i => by
       exact (fieldAt_congr (hp i).symm (hq i).symm (pts i).2 _ _ _).trans
         (hK (p i) (q i) (hpq i) _ _)
-    change (∀ i, K (pts i) ≤ b i) = ∀ i, Ψ (gridSlabs tg tg.strictMono K) i ≤ b i
+    change (∀ i, K (pts i) ≤ b i) ↔ ∀ i, Ψ (gridSlabs tg tg.strictMono K) i ≤ b i
     simp only [hval]
   change (μ : Measure Field).real {K | ∀ i, K (pts i) ≤ b i} =
     (ν : Measure Field).real {K | ∀ i, K (pts i) ≤ b i}

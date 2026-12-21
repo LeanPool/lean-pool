@@ -93,8 +93,8 @@ private theorem tsum_ne_top_of_eventually_le {u v : ℕ → ℝ≥0∞}
   have hs : (∑' j, u (j + J)) ≤ ∑' j, v (j + J) := tsum_le_tsum fun j => hJ _ (by omega)
   have hv' : (∑' j, v (j + J)) ≠ ∞ := by
     apply ne_top_of_le_ne_top hv
-    exact ENNReal.tsum_comp_le_tsum_of_injective (fun _ _ h => Nat.add_right_cancel h) _
-  rw [← (ENNReal.summable : Summable (fun j => u (j + J))).sum_add_tsum_nat_add']
+    exact tsum_comp_le_tsum_of_injective (fun _ _ h => Nat.add_right_cancel h) _
+  rw [← (CompleteLattice.summable : Summable (fun j => u (j + J))).sum_add_tsum_nat_add']
   exact ENNReal.add_ne_top.mpr ⟨ENNReal.sum_ne_top.mpr (fun j _ => hu j), ne_top_of_le_ne_top hv'
     hs⟩
 private theorem limsup_add_le_nat (u v : ℕ → ℝ≥0∞) :
@@ -126,7 +126,7 @@ private theorem tsum_limsup_le_finite {ι : Type*} [Fintype ι]
       exact (limsup_add_le_nat (b i j) (fun n => ∑ l ∈ s, b l j n)).trans
         (add_le_add_right ih _)
   apply tsum_ne_top_of_eventually_le hp (v := fun j => ∑ i, limsup (b i j) atTop)
-  · have he := ENNReal.tsum_comm (f := fun j i => limsup (b i j) atTop)
+  · have he := tsum_comm (f := fun j i => limsup (b i j) atTop)
     rw [show (∑' j, ∑ i, limsup (b i j) atTop) = ∑ i, ∑' j, limsup (b i j) atTop by
       simpa only [tsum_fintype] using he]
     exact ENNReal.sum_ne_top.mpr (fun i _ => hb i)
@@ -278,7 +278,7 @@ private theorem prefixBad_summable (x : ℝ) (hx : 0 < x) (z : ℕ → ℝ) (e :
           1) * x)|}
     next => rw [measure_empty]
   next => rw [measure_empty]
-private def farSet (a j n : ℕ) (hn : a + 1 + j = n) (x y ε c : ℝ)
+private noncomputable def farSet (a j n : ℕ) (hn : a + 1 + j = n) (x y ε c : ℝ)
     (hg : start n x ≤ finish n y) : Set SheetBrownianEnvironment :=
   let I := win n x y hg
   let f (B) : RowProfiles (a + 1 + j) := fun i => rows n B ⟨i.val, by omega⟩
@@ -427,16 +427,17 @@ private theorem mesh_seam_exclusion {m : ℕ} (q : Fin (m + 1) → ℝ)
   have ht_le (i) (hi : b ≤ q i) : t i ≤ s := by
     change finish n (-q i * R) ≤ s.val
     rw [← he]
-    exact (rescaledMelonTime_strictMono _).monotone (by linarith only [mul_le_mul_of_nonneg_right hi
-      hR.le])
+    exact (rescaledMelonTime_strictMono _).monotone (by
+      linarith only [mul_le_mul_of_nonneg_right hi hR.le])
   have hs_le (i) (hi : q i ≤ b) : s ≤ t i := by
     change s.val ≤ finish n (-q i * R)
     rw [← he]
-    exact (rescaledMelonTime_strictMono _).monotone (by linarith only [mul_le_mul_of_nonneg_right hi
-      hR.le])
+    exact (rescaledMelonTime_strictMono _).monotone (by
+      linarith only [mul_le_mul_of_nonneg_right hi hR.le])
   have hsum {A D : ℝ} (hF : F s ≤ A * S) (hG : G s ≤ D * S) (h : A + D ≤ -c) : False :=
-    hexcess'.not_ge ((add_le_add hF hG).trans (by rw [← add_mul]; exact mul_le_mul_of_nonneg_right h
-      hS.le))
+    hexcess'.not_ge ((add_le_add hF hG).trans (by
+      rw [← add_mul]
+      exact mul_le_mul_of_nonneg_right h hS.le))
   by_cases hlarge : 2 ≤ b
   · -- Large parameter exterior: F(z₂) + H(0,y).
     have h : F s ≤ _ := (hmF (hs_le (Fin.last m) (hq2.trans_le hlarge))).trans (hF (Fin.last m))
@@ -598,8 +599,8 @@ theorem brownian_melon_jump_pointwise_summable_of_deps
     (fun j => tsum_limsup_ne_top_bounded _ (fun _ => prob_le_one))
   · rintro (_|_)
     · exact fullBad_summable β hB hind x y e hx.le he
-    · exact brownian_melon_far_seam_summable_of_deps β hB hind h_brownian_melon_longbound x hx y ε
-      hε
+    · exact brownian_melon_far_seam_summable_of_deps β hB hind
+        h_brownian_melon_longbound x hx y ε hε
   refine .of_forall fun j => ?_
   filter_upwards [eventually_gt_atTop j, clock_eventually x y] with n hjn hxy
   obtain ⟨a, rfl⟩ : ∃ a, n = a + 1 + j := ⟨n - j - 1, by omega⟩

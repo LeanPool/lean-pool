@@ -542,15 +542,17 @@ theorem detrended_clock_rank_tails_with_downward :
   constructor
   · calc
       _ ≤ (P : Measure (ℕ → ℝ)).real {v | m / 5 ≤
-          |({j | -x < v j}.ncard : ℝ) - (max x 0 / k) ^ ((3 : ℝ) / 2)|} :=
-        ENNReal.toReal_mono (measure_ne_top _ _) (measure_mono_ae hdownsub)
+          |({j | -x < v j}.ncard : ℝ) - (max x 0 / k) ^ ((3 : ℝ) / 2)|} := by
+        refine ENNReal.toReal_mono (measure_ne_top _ _) (measure_mono_ae ?_)
+        exact hdownsub
       _ ≤ C * Real.exp (-(m / 5)) := hconc s x (m / 5) P hP (hlower _ _ hi hmpos.le hm₁)
       _ = _ := by rw [neg_div]
   · intro hmupper
     calc
       _ ≤ (P : Measure (ℕ → ℝ)).real {v | m / 5 ≤
-          |({j | -y < v j}.ncard : ℝ) - (max y 0 / k) ^ ((3 : ℝ) / 2)|} :=
-        ENNReal.toReal_mono (measure_ne_top _ _) (measure_mono_ae (hupsub hmupper))
+          |({j | -y < v j}.ncard : ℝ) - (max y 0 / k) ^ ((3 : ℝ) / 2)|} := by
+        refine ENNReal.toReal_mono (measure_ne_top _ _) (measure_mono_ae ?_)
+        exact hupsub hmupper
       _ ≤ C * Real.exp (-(m / 5)) := hconc s y (m / 5) P hP (hupper _ _ hi hmpos.le hm₂)
       _ = _ := by rw [neg_div]
 

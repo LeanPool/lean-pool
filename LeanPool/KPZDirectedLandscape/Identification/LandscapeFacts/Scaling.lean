@@ -37,7 +37,15 @@ open PathLaws.DL PathLaws.DL.Draft
     have hc (j : Fin 4) : Continuous fun u : DirectedLandscapeDomain => u.1 j :=
       (continuous_apply j).comp continuous_subtype_val
     refine Continuous.subtype_mk (continuous_pi fun i => ?_) _
-    fin_cases i <;> simp <;> exact continuous_const.mul (hc _)
+    fin_cases i
+    · change Continuous (fun u : DirectedLandscapeDomain => (q ^ 2)⁻¹ * u.1 0)
+      exact continuous_const.mul (hc 0)
+    · change Continuous (fun u : DirectedLandscapeDomain => (q ^ 2)⁻¹ * u.1 1)
+      exact continuous_const.mul (hc 1)
+    · change Continuous (fun u : DirectedLandscapeDomain => (q ^ 3)⁻¹ * u.1 2)
+      exact continuous_const.mul (hc 2)
+    · change Continuous (fun u : DirectedLandscapeDomain => (q ^ 3)⁻¹ * u.1 3)
+      exact continuous_const.mul (hc 3)
 
 /-- The 1:2:3 rescaled field `q L(q⁻² x, q⁻³ s; q⁻² y, q⁻³ t)`. -/
 @[expose] noncomputable def landscapeScale (q : ℝ) (hq : 0 < q)

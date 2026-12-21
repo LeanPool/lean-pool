@@ -121,10 +121,10 @@ private theorem top_increment_tail
     (hGaussian : ∀ (t s m : ℝ), 0 < s → 0 < m →
       P.toMeasure.real {L | m * Real.sqrt s <
         |(L 0 t + t^2) - (L 0 (t+s) + (t+s)^2)|} ≤
-        c * Real.exp (-a*m^2))
+        c * Real.exp (-a * m ^ 2))
     (hc : 0 < c) (t u m : ℝ) (hm : 0 < m) :
     P.toMeasure.real {L | m * Real.sqrt |t-u| <
-      |(L 0 t + t^2) - (L 0 u + u^2)|} ≤ c * Real.exp (-a*m^2) := by
+      |(L 0 t + t^2) - (L 0 u + u^2)|} ≤ c * Real.exp (-a * m ^ 2) := by
   rcases lt_trichotomy t u with htu | rfl | hut
   · have h := hGaussian t (u-t) m (sub_pos.mpr htu) hm
     have he : t + (u-t) = u := by ring
@@ -148,10 +148,10 @@ private theorem row_tail
     (hσ : IsAirySheetLaw P σ) (c a : ℝ) (hc : 0 < c)
     (hGaussian : ∀ (t s m : ℝ), 0 < s → 0 < m →
       P.toMeasure.real {L | m * Real.sqrt s <
-        |(L 0 t + t^2) - (L 0 (t+s) + (t+s)^2)|} ≤ c * Real.exp (-a*m^2))
+        |(L 0 t + t^2) - (L 0 (t+s) + (t+s)^2)|} ≤ c * Real.exp (-a * m ^ 2))
     (x y z m : ℝ) (hm : 0 < m) :
     σ.toMeasure.real {f | m * Real.sqrt |y-z| <
-      |(f (x,y)+(x-y)^2) - (f (x,z)+(x-z)^2)|} ≤ c * Real.exp (-a*m^2) := by
+      |(f (x,y)+(x-y)^2) - (f (x,z)+(x-z)^2)|} ≤ c * Real.exp (-a * m ^ 2) := by
   -- Transfer both evaluations together through the common coupling.
   rw [airySheet_row_increment_event P σ hσ]
   have h := top_increment_tail P c a hGaussian hc (y-x) (z-x) m hm
@@ -166,10 +166,10 @@ private theorem column_tail
     (c a : ℝ) (hc : 0 < c)
     (hGaussian : ∀ (t s m : ℝ), 0 < s → 0 < m →
       P.toMeasure.real {L | m * Real.sqrt s <
-        |(L 0 t + t^2) - (L 0 (t+s) + (t+s)^2)|} ≤ c * Real.exp (-a*m^2))
+        |(L 0 t + t^2) - (L 0 (t+s) + (t+s)^2)|} ≤ c * Real.exp (-a * m ^ 2))
     (x z y m : ℝ) (hm : 0 < m) :
     σ.toMeasure.real {f | m * Real.sqrt |x-z| <
-      |(f (x,y)+(x-y)^2) - (f (z,y)+(z-y)^2)|} ≤ c * Real.exp (-a*m^2) := by
+      |(f (x,y)+(x-y)^2) - (f (z,y)+(z-y)^2)|} ≤ c * Real.exp (-a * m ^ 2) := by
   -- Reflection transfers both column evaluations together to the row.
   rw [airySheet_column_increment_event P σ hσ hreflect]
   have h := top_increment_tail P c a hGaussian hc (y-x) (y-z) m hm
@@ -185,7 +185,7 @@ private theorem unit_spatial_tail
     (c a : ℝ) (hc : 0 < c)
     (hGaussian : ∀ (t s m : ℝ), 0 < s → 0 < m →
       P.toMeasure.real {L | m * Real.sqrt s <
-        |(L 0 t + t^2) - (L 0 (t+s) + (t+s)^2)|} ≤ c * Real.exp (-a*m^2))
+        |(L 0 t + t^2) - (L 0 (t+s) + (t+s)^2)|} ≤ c * Real.exp (-a * m ^ 2))
     (x₁ y₁ x₂ y₂ m : ℝ) (hm : 0 < m) :
     σ.toMeasure.real {f | m * Real.sqrt (max |x₁-x₂| |y₁-y₂|) <
       |(f (x₁,y₁)+(x₁-y₁)^2) - (f (x₂,y₂)+(x₂-y₂)^2)|} ≤
@@ -262,7 +262,7 @@ theorem airySheet_scaled_spatial_increment_tail
     (hreflect : σ.toMeasure.map airySheetReflection = σ.toMeasure)
     (hGaussian : ∃ c a : ℝ, 0 < c ∧ 0 < a ∧ ∀ (t s m : ℝ), 0 < s → 0 < m →
       P.toMeasure.real {L | m * Real.sqrt s <
-        |(L 0 t + t^2) - (L 0 (t+s) + (t+s)^2)|} ≤ c * Real.exp (-a*m^2)) :
+        |(L 0 t + t^2) - (L 0 (t+s) + (t+s)^2)|} ≤ c * Real.exp (-a * m ^ 2)) :
     ∃ C D : ℝ, 0 < C ∧ 0 < D ∧ ∀ (d : ℝ) (hd : 0 < d) (x₁ y₁ x₂ y₂ m : ℝ),
       0 < m → (σ.toMeasure.map (continuumLandscapeScaleSheet d hd)).real
         {f | m * Real.sqrt (max |x₁-x₂| |y₁-y₂|) <
@@ -319,7 +319,7 @@ theorem dyadic_airySheet_spatial_increment_tail
     (hreflect : σ.toMeasure.map airySheetReflection = σ.toMeasure)
     (hGaussian : ∃ c a : ℝ, 0 < c ∧ 0 < a ∧ ∀ (t s m : ℝ), 0 < s → 0 < m →
       P.toMeasure.real {L | m * Real.sqrt s <
-        |(L 0 t + t^2) - (L 0 (t+s) + (t+s)^2)|} ≤ c * Real.exp (-a*m^2))
+        |(L 0 t + t^2) - (L 0 (t+s) + (t+s)^2)|} ≤ c * Real.exp (-a * m ^ 2))
     (Pdy : ProbabilityMeasure DyadicLandscape)
     (hP : IsDyadicLandscapeLaw σ Pdy) :
     ∃ C D : ℝ, 0 < C ∧ 0 < D ∧ ∀ (I : DyadicInterval)

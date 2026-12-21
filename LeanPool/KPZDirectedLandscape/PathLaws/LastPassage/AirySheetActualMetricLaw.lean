@@ -78,8 +78,9 @@ theorem airySheet_actual_metric_law_of_deps
     intro j
     have hm := measurePreserving_eval_infinitePi (fun _ : ℤ => W) j
     have hlaw : IdentDistrib id (fun B : SheetBrownianEnvironment => B j) W β.toMeasure :=
-      ⟨aemeasurable_id, hm.measurable.aemeasurable, by change W.map id = (Measure.infinitePi (fun _
-        : ℤ => W)).map (Function.eval j); rw [Measure.map_id, hm.map_eq]⟩
+      ⟨aemeasurable_id, hm.measurable.aemeasurable, by
+        change W.map id = (Measure.infinitePi (fun _ : ℤ => W)).map (Function.eval j)
+        rw [Measure.map_id, hm.map_eq]⟩
     exact hW.of_identDistrib hlaw
   -- Uniqueness identifies the prescribed law with the literal full-sequence limit.
   obtain ⟨τ, _, huniq, hlim⟩ := h_airySheet_actual_exists_and_tendsto β hB hind P hP

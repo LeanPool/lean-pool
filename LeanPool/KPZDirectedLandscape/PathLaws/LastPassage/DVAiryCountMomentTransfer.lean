@@ -94,9 +94,12 @@ private theorem centered_exp_of_atomwise {μ : ℕ → Measure ℕ} {ν : Measur
         · intro k _ hk
           simp [Ne.symm hk]
         · exact fun h => (h hx).elim
-      · rw [Finset.sum_eq_zero (fun k hk => Set.indicator_of_notMem (by simpa using fun h : x = k
-        => hx (h ▸ hk)) _)]
-        exact (Real.exp_pos _).le
+      · rw [Finset.sum_eq_zero]
+        · exact (Real.exp_pos _).le
+        · intro k hk
+          refine Set.indicator_of_notMem ?_ _
+          intro hxk
+          exact hx ((mem_singleton_iff.mp hxk) ▸ hk)
     calc
       _ = ∫ x, ∑ k ∈ S, ({k} : Set ℕ).indicator (fun _ => f (m n) k) x ∂(μ n) := by
         rw [integral_finsetSum _ (fun k _ => hi k)]
