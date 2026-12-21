@@ -53,6 +53,7 @@ public import LeanPool.ToposTheoreticBridges.ClassifyingTopoi.Tensor
 public import LeanPool.ToposTheoreticBridges.ClassifyingTopoi.TypeSemantics
 public import LeanPool.ToposTheoreticBridges.ClassifyingTopoi.Unconditional
 public import LeanPool.ToposTheoreticBridges.DeMorgan
+public import LeanPool.ToposTheoreticBridges.DisjointCover
 public import LeanPool.ToposTheoreticBridges.EssentialPoints
 public import LeanPool.ToposTheoreticBridges.Morita
 public import LeanPool.ToposTheoreticBridges.SheafRegular
