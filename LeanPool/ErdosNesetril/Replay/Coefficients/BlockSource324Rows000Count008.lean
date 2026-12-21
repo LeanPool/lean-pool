@@ -8,6 +8,7 @@ module
 
 meta import LeanPool.ErdosNesetril.Replay.KernelRfl
 public import LeanPool.ErdosNesetril.Replay.RunCollect
+import LeanPool.ErdosNesetril.Replay.RankedCollect
 meta import LeanPool.ErdosNesetril.Replay.ReplayLiteral
 public import LeanPool.ErdosNesetril.Certificate.ReplayStagedMerge
 public import LeanPool.ErdosNesetril.Certificate.ReplayVerifiedBlock.Block324
@@ -348,7 +349,7 @@ noncomputable def rows : ReplayTerms := packedPatterns% "111657480058731 -51 270
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p) source =
     rows := by
-  checked_rfl
+  exact RankedCollect.replayCollect_eq_of_rankedRows _ _ (by checked_rfl) (by checked_rfl)
 
 theorem checked : ReplayCoefficientsEq source rows :=
   RunCollect.replayCoefficientsEq_collect _ source rows rowsMatch
@@ -688,7 +689,7 @@ noncomputable def rows : ReplayTerms := packedPatterns% "524169999177 -51 270256
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p) source =
     rows := by
-  checked_rfl
+  exact RankedCollect.replayCollect_eq_of_rankedRows _ _ (by checked_rfl) (by checked_rfl)
 
 theorem checked : ReplayCoefficientsEq source rows :=
   RunCollect.replayCoefficientsEq_collect _ source rows rowsMatch
@@ -1070,7 +1071,7 @@ noncomputable def rows : ReplayTerms := packedPatterns% "-73282460834051 -52 270
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p) source =
     rows := by
-  checked_rfl
+  exact RankedCollect.replayCollect_eq_of_rankedRows _ _ (by checked_rfl) (by checked_rfl)
 
 theorem checked : ReplayCoefficientsEq source rows :=
   RunCollect.replayCoefficientsEq_collect _ source rows rowsMatch
@@ -1514,7 +1515,7 @@ noncomputable def rows : ReplayTerms := packedPatterns% "-9797238008683 -52 2703
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p) source =
     rows := by
-  checked_rfl
+  exact RankedCollect.replayCollect_eq_of_rankedRows _ _ (by checked_rfl) (by checked_rfl)
 
 theorem checked : ReplayCoefficientsEq source rows :=
   RunCollect.replayCoefficientsEq_collect _ source rows rowsMatch
@@ -1998,7 +1999,7 @@ noncomputable def rows : ReplayTerms := packedPatterns% "27559072303177 -51 2703
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p) source =
     rows := by
-  checked_rfl
+  exact RankedCollect.replayCollect_eq_of_rankedRows _ _ (by checked_rfl) (by checked_rfl)
 
 theorem checked : ReplayCoefficientsEq source rows :=
   RunCollect.replayCoefficientsEq_collect _ source rows rowsMatch
@@ -2359,7 +2360,7 @@ noncomputable def rows : ReplayTerms := packedPatterns% "-139986994675 -51 27034
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p) source =
     rows := by
-  checked_rfl
+  exact RankedCollect.replayCollect_eq_of_rankedRows _ _ (by checked_rfl) (by checked_rfl)
 
 theorem checked : ReplayCoefficientsEq source rows :=
   RunCollect.replayCoefficientsEq_collect _ source rows rowsMatch
@@ -2760,7 +2761,7 @@ noncomputable def rows : ReplayTerms := packedPatterns% "2500163567 -51 27036783
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p) source =
     rows := by
-  checked_rfl
+  exact RankedCollect.replayCollect_eq_of_rankedRows _ _ (by checked_rfl) (by checked_rfl)
 
 theorem checked : ReplayCoefficientsEq source rows :=
   RunCollect.replayCoefficientsEq_collect _ source rows rowsMatch
@@ -3165,7 +3166,7 @@ noncomputable def rows : ReplayTerms := packedPatterns% "13085926029355 -52 2703
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p) source =
     rows := by
-  checked_rfl
+  exact RankedCollect.replayCollect_eq_of_rankedRows _ _ (by checked_rfl) (by checked_rfl)
 
 theorem checked : ReplayCoefficientsEq source rows :=
   RunCollect.replayCoefficientsEq_collect _ source rows rowsMatch
@@ -3600,7 +3601,7 @@ noncomputable def rows : ReplayTerms := packedPatterns% "-268767386127 -46 27036
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p) source =
     rows := by
-  checked_rfl
+  exact RankedCollect.replayCollect_eq_of_rankedRows _ _ (by checked_rfl) (by checked_rfl)
 
 theorem checked : ReplayCoefficientsEq source rows :=
   RunCollect.replayCoefficientsEq_collect _ source rows rowsMatch
@@ -3972,7 +3973,7 @@ noncomputable def rows : ReplayTerms := packedPatterns% "40044532299853 -52 2703
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p) source =
     rows := by
-  checked_rfl
+  exact RankedCollect.replayCollect_eq_of_rankedRows _ _ (by checked_rfl) (by checked_rfl)
 
 theorem checked : ReplayCoefficientsEq source rows :=
   RunCollect.replayCoefficientsEq_collect _ source rows rowsMatch
@@ -4382,7 +4383,7 @@ noncomputable def rows : ReplayTerms := packedPatterns% "10482474393047 -52 2703
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p) source =
     rows := by
-  checked_rfl
+  exact RankedCollect.replayCollect_eq_of_rankedRows _ _ (by checked_rfl) (by checked_rfl)
 
 theorem checked : ReplayCoefficientsEq source rows :=
   RunCollect.replayCoefficientsEq_collect _ source rows rowsMatch
@@ -4734,7 +4735,7 @@ noncomputable def rows : ReplayTerms := packedPatterns% "10482474393047 -52 2703
 
 theorem rowsMatch : RunCollect.replayCollect (fun p q => replayPatternDescending q p) source =
     rows := by
-  checked_rfl
+  exact RankedCollect.replayCollect_eq_of_rankedRows _ _ (by checked_rfl) (by checked_rfl)
 
 theorem checked : ReplayCoefficientsEq source rows :=
   RunCollect.replayCoefficientsEq_collect _ source rows rowsMatch

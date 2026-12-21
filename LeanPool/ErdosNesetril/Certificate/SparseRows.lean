@@ -27,7 +27,8 @@ private theorem sparseCoefficient_none (p : K) (l : List (K × R))
     rw [ite_eq_right (h x (List.mem_cons_self ..)), zero_add]
     exact ih (fun x hx => h x (List.mem_cons_of_mem _ hx))
 
-private theorem sparseCoefficient_some (p : K) (v : R) (l : List (K × R))
+/-- With one entry per key, the sparse coefficient is the value in that entry. -/
+theorem sparseCoefficient_some (p : K) (v : R) (l : List (K × R))
     (h : (l.map Prod.fst).Nodup) (hm : (p, v) ∈ l) :
     sparseCoefficient p l = v := by
   induction l with

@@ -28,10 +28,12 @@ formatting widths. Every encoded byte comes from the pinned source data. The
 script rejects a missing, duplicate or changed value and compares every output
 module byte-for-byte. This checks the literal port. The block 327 sorting checks materialize
 closed input rows from verified Lean definitions during elaboration.
-The kernel checks each derived row equality, the positioned witnesses, ordered
-slices, exact coefficients and final residual when it builds
-the replay. A new certificate with a different layout needs corresponding edits
-to these Lean declarations and proofs.
+The ascending coefficient replays can combine equal keys during merging.
+Their coefficient and support laws and the checked descending key order recover
+the original collection equality. The kernel checks each derived row equality,
+the positioned witnesses, ordered slices, exact coefficients and final residual
+when it builds the replay. A new certificate with a different layout needs
+corresponding edits to these Lean declarations and proofs.
 
 The Python 3 recipe below takes `UPSTREAM SHARDS PORT OUTPUT` as arguments.
 

@@ -3298,6 +3298,7 @@ public import LeanPool.ErdosNesetril.Replay.PrefixCheck326337
 public import LeanPool.ErdosNesetril.Replay.PrefixCheck338345
 public import LeanPool.ErdosNesetril.Replay.PrefixCheck346350
 public import LeanPool.ErdosNesetril.Replay.PrefixCheckMain
+public import LeanPool.ErdosNesetril.Replay.RankedCollect
 public import LeanPool.ErdosNesetril.Replay.Regeneration
 public import LeanPool.ErdosNesetril.Replay.ReplayLiteral
 public import LeanPool.ErdosNesetril.Replay.ReplayPlan000325
@@ -3328,6 +3329,7 @@ public import LeanPool.ErdosNesetril.Replay.RowMoves000325.P024
 public import LeanPool.ErdosNesetril.Replay.RowMoves000325.P026
 public import LeanPool.ErdosNesetril.Replay.RowMoves326337.P000
 public import LeanPool.ErdosNesetril.Replay.RunCollect
+public import LeanPool.ErdosNesetril.Replay.RunCollectOrder
 public import LeanPool.ErdosNesetril.Replay.SparseVectorLiteral
 public import LeanPool.ErdosNesetril.Replay.StreamRow
 public import LeanPool.ErdosNesetril.Replay.WitnessPack000325
