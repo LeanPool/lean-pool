@@ -72,7 +72,7 @@ lemma unrestrictedSquare_eq_mul (a : ι → ℝ) (t : κ → ℝ) :
   ring
 
 /-- TN05. The unrestricted square matrix has rank at most three. -/
-lemma unrestrictedSquare_rank_le [Fintype κ] (a : ι → ℝ) (t : κ → ℝ) :
+lemma unrestrictedSquare_rank_le [Finite κ] (a : ι → ℝ) (t : κ → ℝ) :
     (unrestrictedSquare a t).rank ≤ 3 := by
   rw [unrestrictedSquare_eq_mul]
   refine (rank_mul_le_left (unrestrictedSquareLeft a) _).trans ?_
@@ -762,8 +762,8 @@ noncomputable def injRearrange {k m : ℕ} {u : Fin k → Fin m} (hu : Function.
     ((univ.image u).orderEmbOfFin _).strictMono⟩
 
 lemma injRearrange_mem {k m : ℕ} {u : Fin k → Fin m} (hu : Function.Injective u) (i : Fin k) :
-    ∃ j, (injRearrange hu).1 j = u i := by
-  have : u i ∈ Set.range (injRearrange hu).1 := by
+    ∃ j, (injRearrange hu).val j = u i := by
+  have : u i ∈ Set.range (injRearrange hu).val := by
     change u i ∈ Set.range ((univ.image u).orderEmbOfFin _)
     rw [range_orderEmbOfFin]
     exact mem_image_of_mem _ (mem_univ _)
@@ -774,18 +774,18 @@ hu`. -/
 noncomputable def injPerm {k m : ℕ} {u : Fin k → Fin m} (hu : Function.Injective u) :
     Equiv.Perm (Fin k) :=
   Equiv.ofBijective (fun i => Classical.choose (injRearrange_mem hu i)) <| by
-    have hspec : ∀ i, (injRearrange hu).1 (Classical.choose (injRearrange_mem hu i)) = u i :=
+    have hspec : ∀ i, (injRearrange hu).val (Classical.choose (injRearrange_mem hu i)) = u i :=
       fun i => Classical.choose_spec (injRearrange_mem hu i)
     have hinj : Function.Injective fun i => Classical.choose (injRearrange_mem hu i) := by
       intro i i' h
       apply hu
-      have := congrArg (injRearrange hu).1 h
+      have := congrArg (injRearrange hu).val h
       rw [hspec i, hspec i'] at this
       exact this
     exact ⟨hinj, Finite.surjective_of_injective hinj⟩
 
 lemma inj_eq_rearrange_comp {k m : ℕ} {u : Fin k → Fin m} (hu : Function.Injective u) :
-    u = (injRearrange hu).1 ∘ injPerm hu := by
+    u = (injRearrange hu).val ∘ injPerm hu := by
   funext i
   have hπ : injPerm hu i = Classical.choose (injRearrange_mem hu i) := rfl
   rw [Function.comp_apply, hπ]
@@ -802,38 +802,38 @@ lemma image_comp_perm {k m : ℕ} (S : Fin k → Fin m) (π : Equiv.Perm (Fin k)
     exact ⟨π.symm i, by simp⟩
 
 lemma injRearrange_comp {k m : ℕ} (S : StrictMonoFin k m) (π : Equiv.Perm (Fin k)) :
-    injRearrange (S.2.injective.comp π.injective) = S := by
-  have hu : Function.Injective (S.1 ∘ π) := S.2.injective.comp π.injective
+    injRearrange (S.property.injective.comp π.injective) = S := by
+  have hu : Function.Injective (S.val ∘ π) := S.property.injective.comp π.injective
   apply Subtype.ext
-  refine (StrictMono.range_inj_of_wellFoundedLT (injRearrange hu).2 S.2).1 ?_
-  have h1 : Set.range (injRearrange hu).1 = ((univ.image (S.1 ∘ π) : Finset _) : Set _) := by
+  refine (StrictMono.range_inj_of_wellFoundedLT (injRearrange hu).property S.property).1 ?_
+  have h1 : Set.range (injRearrange hu).val = ((univ.image (S.val ∘ π) : Finset _) : Set _) := by
     simp only [injRearrange]
     exact range_orderEmbOfFin _ _
-  have h2 : Set.range S.1 = ((univ.image S.1 : Finset _) : Set _) := by
+  have h2 : Set.range S.val = ((univ.image S.val : Finset _) : Set _) := by
     ext x; simp [Set.mem_range]
   rw [h1, h2, image_comp_perm]
 
 lemma injPerm_comp {k m : ℕ} (S : StrictMonoFin k m) (π : Equiv.Perm (Fin k)) :
-    injPerm (S.2.injective.comp π.injective) = π := by
-  have hu : Function.Injective (S.1 ∘ π) := S.2.injective.comp π.injective
-  have hS : (injRearrange hu).1 = S.1 := congrArg Subtype.val (injRearrange_comp S π)
+    injPerm (S.property.injective.comp π.injective) = π := by
+  have hu : Function.Injective (S.val ∘ π) := S.property.injective.comp π.injective
+  have hS : (injRearrange hu).val = S.val := congrArg Subtype.val (injRearrange_comp S π)
   refine Equiv.ext fun i => ?_
-  apply S.2.injective
-  calc S.1 (injPerm hu i)
-      = (injRearrange hu).1 (injPerm hu i) := by rw [hS]
-    _ = (S.1 ∘ π) i := (congrFun (inj_eq_rearrange_comp hu) i).symm
-    _ = S.1 (π i) := rfl
+  apply S.property.injective
+  calc S.val (injPerm hu i)
+      = (injRearrange hu).val (injPerm hu i) := by rw [hS]
+    _ = (S.val ∘ π) i := (congrFun (inj_eq_rearrange_comp hu) i).symm
+    _ = S.val (π i) := rfl
 
 /-- Injections `Fin k → Fin m` correspond to pairs of a strictly increasing map and a permutation of
 `Fin k`. -/
 noncomputable def equivInjOfStrictMono (k m : ℕ) :
     StrictMonoFin k m × Equiv.Perm (Fin k) ≃
       {u : Fin k → Fin m // Function.Injective u} where
-  toFun := fun p => ⟨p.1.1 ∘ p.2, p.1.2.injective.comp p.2.injective⟩
-  invFun := fun u => (injRearrange u.2, injPerm u.2)
+  toFun := fun p => ⟨p.1.val ∘ p.2, p.1.property.injective.comp p.2.injective⟩
+  invFun := fun u => (injRearrange u.property, injPerm u.property)
   left_inv := fun p =>
     Prod.ext (injRearrange_comp p.1 p.2) (injPerm_comp p.1 p.2)
-  right_inv := fun u => Subtype.ext (inj_eq_rearrange_comp u.2).symm
+  right_inv := fun u => Subtype.ext (inj_eq_rearrange_comp u.property).symm
 
 lemma det_mul_eq_sum_comp {k m : ℕ}
     (P : Matrix (Fin k) (Fin m) ℝ) (Q : Matrix (Fin m) (Fin k) ℝ) :
@@ -872,13 +872,13 @@ lemma det_mul_eq_sum_strictMono {k m : ℕ}
     (P : Matrix (Fin k) (Fin m) ℝ) (Q : Matrix (Fin m) (Fin k) ℝ) :
     (P * Q).det =
       ∑ S : StrictMonoFin k m,
-        (P.submatrix id S.1).det * (Q.submatrix S.1 id).det := by
+        (P.submatrix id S.val).det * (Q.submatrix S.val id).det := by
   classical
   rw [det_mul_eq_sum_comp]
   have hzero :
       ∑ p : Fin k → Fin m, (P.submatrix id p).det * ∏ i, Q (p i) i =
         ∑ p : {u : Fin k → Fin m // Function.Injective u},
-          (P.submatrix id p.1).det * ∏ i, Q (p.1 i) i := by
+          (P.submatrix id p.val).det * ∏ i, Q (p.val i) i := by
     have hfilter :
         ∑ p ∈ univ.filter Function.Injective,
             (P.submatrix id p).det * ∏ i, Q (p i) i =
@@ -895,26 +895,26 @@ lemma det_mul_eq_sum_strictMono {k m : ℕ}
   simp only [equivInjOfStrictMono, Equiv.coe_fn_mk, Fintype.sum_prod_type]
   refine sum_congr rfl fun S _ => ?_
   have hπ : ∀ π : Equiv.Perm (Fin k),
-      (P.submatrix id (S.1 ∘ π)).det * ∏ i, Q (S.1 (π i)) i =
-        Equiv.Perm.sign π * (P.submatrix id S.1).det * ∏ i, Q (S.1 (π i)) i := by
+      (P.submatrix id (S.val ∘ π)).det * ∏ i, Q (S.val (π i)) i =
+        Equiv.Perm.sign π * (P.submatrix id S.val).det * ∏ i, Q (S.val (π i)) i := by
     intro π
-    have hsub : P.submatrix id (S.1 ∘ π) = (P.submatrix id S.1).submatrix id π := by
+    have hsub : P.submatrix id (S.val ∘ π) = (P.submatrix id S.val).submatrix id π := by
       ext; simp
     rw [hsub, det_permute']
   refine Eq.trans (sum_congr rfl fun π _ => hπ π) ?_
   have hfactor :
       ∑ π : Equiv.Perm (Fin k),
-          Equiv.Perm.sign π * (P.submatrix id S.1).det * ∏ i, Q (S.1 (π i)) i =
-        (P.submatrix id S.1).det *
-          ∑ π : Equiv.Perm (Fin k), Equiv.Perm.sign π * ∏ i, Q (S.1 (π i)) i := by
+          Equiv.Perm.sign π * (P.submatrix id S.val).det * ∏ i, Q (S.val (π i)) i =
+        (P.submatrix id S.val).det *
+          ∑ π : Equiv.Perm (Fin k), Equiv.Perm.sign π * ∏ i, Q (S.val (π i)) i := by
     have hπmul : ∀ π : Equiv.Perm (Fin k),
-        Equiv.Perm.sign π * (P.submatrix id S.1).det * ∏ i, Q (S.1 (π i)) i =
-          (P.submatrix id S.1).det *
-            (Equiv.Perm.sign π * ∏ i, Q (S.1 (π i)) i) := fun π => by ring
+        Equiv.Perm.sign π * (P.submatrix id S.val).det * ∏ i, Q (S.val (π i)) i =
+          (P.submatrix id S.val).det *
+            (Equiv.Perm.sign π * ∏ i, Q (S.val (π i)) i) := fun π => by ring
     exact (sum_congr rfl fun π _ => hπmul π).trans
       (mul_sum (univ : Finset (Equiv.Perm (Fin k)))
-        (fun π => Equiv.Perm.sign π * ∏ i, Q (S.1 (π i)) i)
-        (P.submatrix id S.1).det).symm
+        (fun π => Equiv.Perm.sign π * ∏ i, Q (S.val (π i)) i)
+        (P.submatrix id S.val).det).symm
   exact hfactor.trans <| by
     congr 1
     simp [det_apply', submatrix_apply]
@@ -934,8 +934,8 @@ lemma IsTotallyNonneg.mul {l m n : Type*}
     exact (e.toEquiv.sum_comp fun x => A (I i) x * B x (J j)).symm
   rw [hre, det_mul_eq_sum_strictMono]
   refine sum_nonneg fun S _ =>
-    mul_nonneg (hA k I (e ∘ S.1) hI (e.strictMono.comp S.2))
-      (hB k (e ∘ S.1) J (e.strictMono.comp S.2) hJ)
+    mul_nonneg (hA k I (e ∘ S.val) hI (e.strictMono.comp S.property))
+      (hB k (e ∘ S.val) J (e.strictMono.comp S.property) hJ)
 
 /-! ### Uniform grid composition -/
 

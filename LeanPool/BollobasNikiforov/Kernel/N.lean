@@ -12,6 +12,7 @@ import Mathlib.Analysis.Convex.Mul
 import Mathlib.Analysis.Convex.Slope
 import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Mathlib.Tactic.Positivity.Finset
 
 /-!
@@ -433,7 +434,7 @@ lemma IsTotallyNonneg.det_principal {n : Type*} [LinearOrder n]
   classical
   let e := s.orderIsoOfFin rfl
   have hmono : StrictMono (Subtype.val ∘ e) :=
-    (Subtype.strictMono_coe _).comp e.strictMono
+    (Subtype.val_strictMono _).comp e.strictMono
   have hmat :
       ((A.submatrix (↑) (↑) : Matrix s s ℝ).submatrix e.toEquiv e.toEquiv) =
         A.submatrix (Subtype.val ∘ e) (Subtype.val ∘ e) := by

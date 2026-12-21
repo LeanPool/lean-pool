@@ -99,10 +99,12 @@ lemma posSemidef_add_vecMulVec (u v : V → ℝ) :
     (vecMulVec u u + vecMulVec v v).PosSemidef :=
   (posSemidef_vecMulVec_self u).add (posSemidef_vecMulVec_self v)
 
-omit [DecidableEq V] in
+omit [DecidableEq V] [Fintype V] in
+variable [Finite V] in
 lemma rank_add_vecMulVec_le (u v : V → ℝ) :
     (vecMulVec u u + vecMulVec v v).rank ≤ 2 := by
-  rw [rank_eq_finrank_span_cols]
+  let := Fintype.ofFinite V
+  rw [← finrank_span_range_col]
   let W := span ℝ ({u, v} : Set (V → ℝ))
   have hle : span ℝ (range (vecMulVec u u + vecMulVec v v).col) ≤ W := by
     refine span_le.mpr ?_
@@ -115,19 +117,21 @@ lemma rank_add_vecMulVec_le (u v : V → ℝ) :
     rw [hcol]
     exact W.add_mem (W.smul_mem _ (subset_span (by simp)))
       (W.smul_mem _ (subset_span (by simp : v ∈ ({u, v} : Set _))))
-  refine (finrank_mono hle).trans ?_
+  refine (Submodule.finrank_mono hle).trans ?_
   refine (finrank_span_le_card (R := ℝ) ({u, v} : Set (V → ℝ))).trans ?_
   have : ({u, v} : Set (V → ℝ)).toFinset.card ≤ 2 := by
     rw [Set.toFinset_insert, Set.toFinset_singleton]
     exact (Finset.card_insert_le _ _).trans (by simp)
   exact this
 
-omit [DecidableEq V] in
+omit [DecidableEq V] [Fintype V] in
+variable [Finite V] in
 /-- A real PSD matrix of rank at most two is a sum of two real outer products. -/
 lemma exists_add_vecMulVec_of_posSemidef_rank_le_two
     {X : Matrix V V ℝ} (hX : X.PosSemidef) (hr : X.rank ≤ 2) :
     ∃ u v : V → ℝ, X = vecMulVec u u + vecMulVec v v := by
   classical
+  let := Fintype.ofFinite V
   let hA := hX.isHermitian
   let scaled (k : V) : V → ℝ :=
     Real.sqrt (hA.eigenvalues k) • (hA.eigenvectorBasis k : V → ℝ)
@@ -408,9 +412,11 @@ lemma cliqueGram_sq_apply {s : Finset V} (hs : s.Nonempty) (i j : V) :
   · exact hsq
   · simp
 
-omit [DecidableEq V] in
+omit [DecidableEq V] [Fintype V] in
+variable [Finite V] in
 lemma rank_smul_le (c : ℝ) (A : Matrix V V ℝ) : (c • A).rank ≤ A.rank := by
   classical
+  let := Fintype.ofFinite V
   rw [smul_eq_diagonal_mul]
   exact rank_mul_le_right _ _
 

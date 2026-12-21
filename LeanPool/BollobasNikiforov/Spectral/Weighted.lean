@@ -291,7 +291,7 @@ lemma col_eq (j : n) :
 /-- **SP04.** The spectral slice has rank at most two. -/
 lemma rank_le_two : s.X.rank ≤ 2 := by
   classical
-  rw [rank_eq_finrank_span_cols]
+  rw [← finrank_span_range_col]
   let W := span ℝ ({s.u, s.v} : Set (n → ℝ))
   have hle : span ℝ (Set.range s.X.col) ≤ W := by
     refine span_le.mpr ?_
