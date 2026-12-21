@@ -315,8 +315,8 @@ theorem preliminary_sheet_compact_point_tail (R : ℝ) (_hR : 0 ≤ R) :
     (preliminaryAirySheet (fun i : Fin (n+1) => B (-(i.val : ℤ)) ω) (x,y) + N ^ (-(1 : ℝ) / 3))
     (-(N ^ (-(1 : ℝ) / 3)))
   simp only [add_neg_cancel_right, abs_neg, abs_of_nonneg hpow0] at ha
-  change C₀ + 1 + C₁*m < |preliminaryAirySheet (fun i : Fin (n+1) => B (-(i.val : ℤ)) ω) (x,y)| at
-    hω
+  change C₀ + 1 + C₁ * m <
+    |preliminaryAirySheet (fun i : Fin (n + 1) => B (-(i.val : ℤ)) ω) (x, y)| at hω
   linarith
 /-- DOV L:Sn-tight: the actual preliminary sheet is a measurable random
 field up to null sets, by `aemeasurable_preliminaryAirySheet`. -/

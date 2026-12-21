@@ -95,16 +95,16 @@ private theorem zeroDecay_shell_tail {Ω : Type*} [MeasurableSpace Ω]
   have hsplit : (10 - d * m ^ ((3 : ℝ) / 2)) * Real.log R ≤
       -(d * Real.log 2 / 2) * m ^ ((3 : ℝ) / 2) - Real.log R := by
     have hfirst := mul_le_mul_of_nonneg_right hlarge hlpos.le
-    have hsecond := mul_le_mul_of_nonneg_left hlog (show 0 ≤ d / 2 * m ^ ((3 : ℝ) / 2) by linarith
-      only [hlarge])
+    have hfactor : 0 ≤ d / 2 * m ^ ((3 : ℝ) / 2) := by linarith only [hlarge]
+    have hsecond := mul_le_mul_of_nonneg_left hlog hfactor
     linarith only [hfirst, hsecond]
   calc
     _ ≤ c * b ^ 10 * (2 : ℝ) ^ (6 * (n + 1)) *
         Real.exp (-d * m ^ ((3 : ℝ) / 2) * Real.log R) :=
       zeroDecay_scaled_level_tail μ C b c d hb htail n m hm
     _ ≤ c * R ^ 10 * Real.exp (-d * m ^ ((3 : ℝ) / 2) * Real.log R) := by
-      exact mul_le_mul_of_nonneg_right (by simpa only [mul_assoc] using mul_le_mul_of_nonneg_left
-        hpoly hc) (Real.exp_pos _).le
+      rw [mul_assoc c]
+      exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hpoly hc) (Real.exp_pos _).le
     _ = c * Real.exp ((10 - d * m ^ ((3 : ℝ) / 2)) * Real.log R) := by
       rw [hexp, mul_assoc, ← Real.exp_add]
       congr 2
@@ -141,9 +141,9 @@ theorem zeroDecay_random_constant (A a : ℝ) (hA : 0 ≤ A) (ha : 0 < a) :
   refine ⟨c, d, hc, hd, ?_⟩
   intro Ω _ μ _ b hb H hmeas hnonneg htail
   let w (n : ℕ) : ℝ := (Real.log ((2 : ℝ) ^ (n + 1) * b)) ^ ((2 : ℝ) / 3)
-  have hw (n : ℕ) : 0 < w n :=
-    Real.rpow_pos_of_pos (Real.log_pos (by have hp : 1 ≤ (2 : ℝ) ^ (n + 1) := one_le_pow₀ (by
-      norm_num); nlinarith)) _
+  have hw (n : ℕ) : 0 < w n := by
+    have hp : 1 ≤ (2 : ℝ) ^ (n + 1) := one_le_pow₀ (by norm_num)
+    exact Real.rpow_pos_of_pos (Real.log_pos (by nlinarith)) _
   let B (n : ℕ) (ω : Ω) : ℝ := H n ω / w n
   let S (ω : Ω) : ℝ≥0∞ := ⨆ n : ℕ, ENNReal.ofReal (B n ω)
   have hS : Measurable S := Measurable.iSup fun n => ((hmeas n).div_const _).ennreal_ofReal
@@ -331,8 +331,9 @@ theorem zeroDecay_nearby_random_constant (A a : ℝ) (hA : 0 ≤ A) (ha : 0 < a)
   filter_upwards [hlevels, hcompactAll] with ω hlevel hcomp
   intro p q hp hq hδ hnear
   let D := min (min (p.1 3 - p.1 2) (q.1 3 - q.1 2)) 1
-  have hD : 0 < D := by dsimp [D]; exact lt_min (lt_min (sub_pos.mpr p.2) (sub_pos.mpr q.2))
-    zero_lt_one
+  have hD : 0 < D := by
+    dsimp [D]
+    exact lt_min (lt_min (sub_pos.mpr p.2) (sub_pos.mpr q.2)) zero_lt_one
   obtain ⟨n, hn, hnnear⟩ := zeroDecay_nearby_level hD (min_le_right _ _)
   have hscale : b * ‖p.1 - q.1‖ ^ ((1 : ℝ) / 3) ≤ ((2 : ℝ) ^ (n + 1))⁻¹ := hnear.trans hnnear
   have hcut := zeroDecay_nearby_cutoff n (by linarith : 0 < b) hδ hscale

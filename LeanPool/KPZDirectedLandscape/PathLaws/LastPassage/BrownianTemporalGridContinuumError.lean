@@ -157,7 +157,8 @@ theorem brownian_floor_pair_distance (n x y t s : ℝ) (hn : 0 < n) :
     exact le_trans hs.2.le (le_max_left _ _)
 
 
-private theorem grid_readout_congr {Ω : Type*} (W : ℤ → Ω → C(ℝ, ℝ))
+/-- Equal physical coordinates and row labels give the same vertex readout. -/
+theorem brownianPublicGridReadout_congr {Ω : Type*} (W : ℤ → Ω → C(ℝ, ℝ))
     (B n x y t s t' s' : ℝ) (ℓ k ℓ' k' : ℤ)
     (hb : 0 < B) (hn : 1 ≤ n)
     (hg : 1 / B ≤ s - t) (hu : s - t ≤ 2 * B) (hx : |x| ≤ B) (hy : |y| ≤ B)
@@ -268,7 +269,7 @@ theorem brownian_continuum_interpolant_error {Ω : Type*}
   have hp : dist p ((z, τ), σ) ^ α ≤ (max (1/n) (n ^ (-(2 : ℝ)/3)/2)) ^ α :=
     Real.rpow_le_rpow (dist_nonneg) hdsub hα.le
   have hhbound := le_trans hh (mul_le_mul_of_nonneg_left hp hL)
-  have hgrid := grid_readout_congr W B n _ _ _ _ _ _ _ _ _ _ hb hn
+  have hgrid := brownianPublicGridReadout_congr W B n _ _ _ _ _ _ _ _ _ _ hb hn
     (hgap I J) (hupper I J) hx' hy' hscale
     ((brownian_floor_interval_mesh a b n hab hn0).2.2 I)
     ((brownian_floor_interval_mesh c d n hcd hn0).2.2 J) hg hu

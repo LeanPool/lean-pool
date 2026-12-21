@@ -94,7 +94,8 @@ theorem zeroDecay_net_random_constant (A M c d : ℝ)
   -- Use the geometric union bound for temporal edges across the whole net.
   obtain ⟨K, hK, hK0, hbound, htail⟩ :=
     hedge μ E (fun _ _ => false) dur (fun n e ω => |F n e ω|) B hB hcount hpos
-      (fun n e => (hmeas n e).abs) (fun _ _ _ => abs_nonneg _) hnormalized
+      (fun n e => continuous_abs.measurable.comp (hmeas n e))
+      (fun _ _ _ => abs_nonneg _) hnormalized
   have hrecip : 1 / ((3 : ℝ) / 2) = (2 : ℝ) / 3 := by norm_num
   have hKbound : ∀ᵐ ω ∂μ, ∀ n e, |F n e ω| / (dur n e) ^ ((1 : ℝ) / 3) ≤
       K ω * ((n : ℝ) + 1) ^ ((2 : ℝ) / 3) := by

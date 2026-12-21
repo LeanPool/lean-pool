@@ -61,8 +61,7 @@ theorem square_log_dyadic_scale (d : ℝ) (hd : 0 < d) (hd₁ : d ≤ 1) :
     convert h using 1; congr 1; ring
   constructor
   · simpa [k, t, Real.rpow_neg (by norm_num : (0 : ℝ) ≤ 2), Real.rpow_natCast, one_div] using hmesh
-  ·
-    have h := mul_le_mul hp hs (Real.rpow_nonneg (by norm_num : (0 : ℝ) ≤ 2) _) (by positivity : 0
+  · have h := mul_le_mul hp hs (Real.rpow_nonneg (by norm_num : (0 : ℝ) ≤ 2) _) (by positivity : 0
       ≤ (max 1 (1 / Real.log 2)) ^ ((2 : ℝ) / 3) * (1 + |Real.log d|) ^ ((2 : ℝ) / 3))
     nlinarith
 

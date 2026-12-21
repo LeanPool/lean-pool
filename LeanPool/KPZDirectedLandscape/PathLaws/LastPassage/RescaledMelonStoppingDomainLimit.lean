@@ -42,17 +42,17 @@ theorem continuous_rescaledMelonAffineReadout {A B : ℝ} (X : C(Set.Icc A B, �
   apply Continuous.subtype_mk
   fun_prop
 
-/-- Every finite family of curve and boundary readouts converges jointly as
+/-- A family of curve and boundary readouts converges jointly as
 its window endpoints converge. Source: `continuous_rescaledMelonAffineReadout`,
 Corwin–Hammond, Section 6, equation (58). -/
-theorem tendsto_rescaledMelonAffineReadout {A B : ℝ} {ι : Type*} [Fintype ι]
+theorem tendsto_rescaledMelonAffineReadout {A B : ℝ} {ι : Type*}
     (X : ι → C(Set.Icc A B, ℝ))
     (p : ℕ → {p : ℝ × ℝ // A ≤ p.1 ∧ p.1 ≤ p.2 ∧ p.2 ≤ B})
     (q : {p : ℝ × ℝ // A ≤ p.1 ∧ p.1 ≤ p.2 ∧ p.2 ≤ B})
     (hp : Filter.Tendsto p Filter.atTop (nhds q)) :
     Filter.Tendsto (fun k i => rescaledMelonAffineReadout (X i) (p k))
       Filter.atTop (nhds (fun i => rescaledMelonAffineReadout (X i) q)) := by
-  -- Apply the path continuity coordinatewise to the finite collection.
+  -- Apply the path continuity coordinatewise to the collection.
   apply tendsto_pi_nhds.mpr
   intro i
   exact (continuous_rescaledMelonAffineReadout (X i)).continuousAt.tendsto.comp hp
@@ -124,7 +124,7 @@ eventually agrees with the strict dyadic selection. Source:
 `tendsto_rescaledMelonAffineReadout`, Corwin–Hammond, Section 6, (58). -/
 theorem tendsto_rescaledMelon_strict_dyadic_readout {A B l r : ℝ}
     (hl : A ≤ l) (hlr : l < r) (hr : r ≤ B)
-    {ι : Type*} [Fintype ι] (X : ι → C(Set.Icc A B, ℝ))
+    {ι : Type*} (X : ι → C(Set.Icc A B, ℝ))
     (p : ℕ → {p : ℝ × ℝ // A ≤ p.1 ∧ p.1 ≤ p.2 ∧ p.2 ≤ B})
     (hp : ∀ᶠ k in Filter.atTop,
       (p k).1 = ((2 : ℝ)⁻¹ ^ k * ((⌊l / ((2 : ℝ)⁻¹ ^ k)⌋ : ℤ) + 1 : ℝ),
@@ -466,7 +466,7 @@ masked dyadic test converges to the test on the stopping window. Source:
 tendsto_rescaledMelon_strict_dyadic_readout and rescaledMelon_dyadic_sum_eq,
 Corwin–Hammond, Section 6, equations (57)–(58). -/
 theorem tendsto_rescaledMelon_dyadic_readout_sum {A B l r : ℝ}
-    (hl : A ≤ l) (hlr : l < r) (hr : r ≤ B) {ι : Type*} [Fintype ι]
+    (hl : A ≤ l) (hlr : l < r) (hr : r ≤ B) {ι : Type*}
     (X : ι → C(Set.Icc A B, ℝ))
     (F : (ι → C(Set.Icc (0 : ℝ) 1, ℝ)) → ℝ) (hF : Continuous F) (H : ℝ) :
     let δ := fun k : ℕ => (2 : ℝ)⁻¹ ^ k

@@ -21,7 +21,7 @@ namespace PathLaws.DL
 
 /-- Restrictions of independent rows to pairwise disjoint finite blocks are independent,
 by `iIndepFun.precomp` and `infinitePi_map_piCurry`. -/
-theorem iIndepFun_finset_blocks {I R Ω E : Type*} [Finite I] [DecidableEq R]
+theorem iIndepFun_finset_blocks {I R Ω E : Type*} [Finite I]
     [MeasurableSpace Ω] [MeasurableSpace E] (μ : Measure Ω) [IsProbabilityMeasure μ]
     (B : R → Ω → E) (S : I → Finset R) (hB : ∀ r, AEMeasurable (B r) μ)
     (hind : iIndepFun B μ) (hdis : Pairwise (fun i j => Disjoint (S i) (S j))) :

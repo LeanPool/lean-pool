@@ -280,7 +280,6 @@ theorem gaussianDyadic_interpolant_modulus :
         ((squareDyadicInterpolant (N + 1) H' p - squareDyadicInterpolant N H' p) -
           (squareDyadicInterpolant (N + 1) H' q - squareDyadicInterpolant N H' q)) = _
       ring
-
   -- Up to level k use the slope estimate (26) and sum a growing geometric progression.
   have hfirst : (∑ n ∈ Finset.range (k + 1), |Δ n|) ≤ A * b * S := by
     have hterm (n : ℕ) :

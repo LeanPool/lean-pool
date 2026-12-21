@@ -18,7 +18,7 @@ open MeasureTheory ProbabilityTheory Set
 namespace PathLaws.DL
 /-- The singleton instance of `rescaledMelonSubwindowBoundaryOrder` has exactly
 the two adjacent wall comparisons. -/
-private theorem singleton_boundary (m : ℕ) (i : Fin (m+2)) {U V L R : ℝ} (hL : U ≤ L) (hR : R ≤ V)
+private theorem singleton_boundary (m : ℕ) (i : Fin (m + 2)) {U V L R : ℝ} (hL : U ≤ L) (hR : R ≤ V)
     (o : RescaledMelonSubwindowObservation {i} U V L R)
     (z : {j // j ∈ ({i} : Finset (Fin (m+2)))} → C(Icc L R, ℝ)) :
     rescaledMelonSubwindowBoundaryOrder hL hR o z ↔

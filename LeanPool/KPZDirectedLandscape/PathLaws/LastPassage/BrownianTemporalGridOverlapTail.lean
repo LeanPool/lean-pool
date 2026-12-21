@@ -131,29 +131,13 @@ theorem brownian_temporal_grid_increment_tail (b : ℝ) (hb : 0 < b) :
   exact continuous_map_sixth_moment_tail μ.completion F hF a a' ε (A/n) hε hm'
 
 
-private theorem grid_readout_congr {Ω : Type*} (W : ℤ → Ω → C(ℝ, ℝ))
-    (B n x y t s t' s' : ℝ) (ℓ k ℓ' k' : ℤ)
-    (hb : 0 < B) (hn : 1 ≤ n)
-    (hg : 1/B ≤ s-t) (hu : s-t ≤ 2*B) (hx : |x| ≤ B) (hy : |y| ≤ B)
-    (hscale : 2 * n ^ (-(1 : ℝ)/3) * (2*B+1) ≤ 1/(2*B))
-    (hl : (ℓ : ℝ) = -n*t) (hk : (k : ℝ) = -n*s)
-    (hg' : 1/B ≤ s'-t') (hu' : s'-t' ≤ 2*B)
-    (hl' : (ℓ' : ℝ) = -n*t') (hk' : (k' : ℝ) = -n*s')
-    (ht : t = t') (hs : s = s') (he : ℓ = ℓ') (hf : k = k') (ω : Ω) :
-    brownianPublicGridReadout W B n x y t s ℓ k hb hn hg hu hx hy hscale hl hk ω =
-      brownianPublicGridReadout W B n x y t' s' ℓ' k' hb hn hg' hu' hx hy hscale hl' hk' ω := by
-  -- Equality of coordinates and labels transports every guard by proof irrelevance.
-  subst t'; subst s'; subst ℓ'; subst k'
-  rfl
-
-
 /-- A floor mesh evaluated at the lower time vertex has the literal floor
 labels and readout, by `brownian_floor_interval_vertex` and
 `brownian_temporal_grid_field_eq_vertex`. -/
 theorem brownian_floor_mesh_field_eq_readout {Ω : Type*}
     (W : ℤ → Ω → C(ℝ, ℝ)) (a b c d R n : ℝ)
     (hab : a ≤ b) (hcd : c ≤ d) (hR : 0 < R) (hn : 1 ≤ n)
-    (hscale : 2 * n ^ (-(1 : ℝ)/3) * (2*R+1) ≤ 1/(2*R)) :
+    (hscale : 2 * n ^ (-(1 : ℝ) / 3) * (2 * R + 1) ≤ 1 / (2 * R)) :
     let N := (⌊n*b⌋ - ⌊n*a⌋).toNat
     let M := (⌊n*d⌋ - ⌊n*c⌋).toNat
     let t₀ := (⌊n*a⌋ : ℝ)/n
@@ -205,7 +189,7 @@ theorem brownian_floor_mesh_field_eq_readout {Ω : Type*}
   change (⌊n*c⌋ : ℝ)/n + (j : ℝ)/n = (⌊n*s⌋ : ℝ)/n at hjs
   change -⌊n*a⌋ - (i : ℤ) = -⌊t*n⌋ at hiℓ
   change -⌊n*c⌋ - (j : ℤ) = -⌊s*n⌋ at hjk
-  have hc := grid_readout_congr W R n x y _ _ _ _ _ _ _ _ hR hn
+  have hc := brownianPublicGridReadout_congr W R n x y _ _ _ _ _ _ _ _ hR hn
     (hgap I J) (hupper I J) hx hy hscale
     ((brownian_floor_interval_mesh a b n hab hn0).2.2 I)
     ((brownian_floor_interval_mesh c d n hcd hn0).2.2 J)

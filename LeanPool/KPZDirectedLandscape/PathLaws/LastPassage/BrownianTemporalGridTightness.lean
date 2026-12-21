@@ -50,6 +50,11 @@ theorem abs_temporalGridBilinear_le (a b c d u v R : ℝ)
 open MeasureTheory ProbabilityTheory
 open scoped ENNReal
 
+private theorem measurableSet_abs_eval_gt {X : Type*} [MetricSpace X] (x : X) (R : ℝ) :
+    MeasurableSet {f : C(X, ℝ) | R < |f x|} :=
+  measurableSet_lt measurable_const
+    (continuous_abs.measurable.comp (ContinuousMap.measurable_eval x))
+
 /-- The completed law of the continuous field inherits the four vertex tails
 from `brownian_public_grid_point_tail` on a closed physical cell (DOV §11). -/
 theorem brownian_temporal_grid_field_point_tail (b : ℝ) (hb : 0 < b) :
@@ -65,8 +70,8 @@ theorem brownian_temporal_grid_field_point_tail (b : ℝ) (hb : 0 < b) :
       {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
       (B : ℤ → Ω → C(ℝ, ℝ)) (_hB : ∀ i, IsTwoSidedBrownianReal (B i) μ)
       (_hind : iIndepFun B μ)
-      (a : (BrownianGridBox b × TemporalGridPhysicalInterval N t₀ (1/n)) ×
-        TemporalGridPhysicalInterval M s₀ (1/n)) (m : ℝ) (_hm : 0 ≤ m),
+      (a : (BrownianGridBox b × TemporalGridPhysicalInterval N t₀ (1 / n)) ×
+        TemporalGridPhysicalInterval M s₀ (1 / n)) (m : ℝ) (_hm : 0 ≤ m),
       (μ.completion.map (fun ω : NullMeasurableSpace Ω μ =>
         brownianTemporalGridContinuousMap B b n t₀ s₀ ℓ₀ k₀ N M hb hn hscale hgap hupper hℓ hk ω))
         {f | C₀ + C₁*m < |f a|} ≤ ENNReal.ofReal (4*K*Real.exp (-c*m^((3:ℝ)/2))) := by
@@ -76,10 +81,10 @@ theorem brownian_temporal_grid_field_point_tail (b : ℝ) (hb : 0 < b) :
   rcases a with ⟨⟨z,t⟩,s⟩
   have hδ : 0 < 1/n := by positivity
   -- Closed cells include terminal vertices and shared boundaries.
-  obtain ⟨i, hi0, hi1⟩ := temporalGrid_physical_cell_cover N t₀ (1/n) hδ t
-  obtain ⟨j, hj0, hj1⟩ := temporalGrid_physical_cell_cover M s₀ (1/n) hδ s
-  have hu := temporalGrid_physical_cell_fraction t₀ (1/n) t i hδ hi0 hi1
-  have hv := temporalGrid_physical_cell_fraction s₀ (1/n) s j hδ hj0 hj1
+  obtain ⟨i, hi0, hi1⟩ := temporalGrid_physical_cell_cover N t₀ (1 / n) hδ t
+  obtain ⟨j, hj0, hj1⟩ := temporalGrid_physical_cell_cover M s₀ (1 / n) hδ s
+  have hu := temporalGrid_physical_cell_fraction t₀ (1 / n) t i hδ hi0 hi1
+  have hv := temporalGrid_physical_cell_fraction s₀ (1 / n) s j hδ hj0 hj1
   let R := C₀ + C₁*m
   let V (a : Fin (N+2)) (d : Fin (M+2)) (ω : Ω) :=
     brownianPublicGridReadout B b n z.1 z.2 (t₀ + (a.val : ℝ)/n) (s₀ + (d.val : ℝ)/n)
@@ -119,14 +124,15 @@ theorem brownian_temporal_grid_field_point_tail (b : ℝ) (hb : 0 < b) :
   rw [Measure.map_apply_of_aemeasurable
     (aemeasurable_brownianTemporalGridContinuousMap B b n t₀ s₀ ℓ₀ k₀ N M hb hn hscale hgap hupper
       hℓ hk μ hB)
-    (measurableSet_lt measurable_const ((ContinuousMap.measurable_eval _).abs))]
+    (measurableSet_abs_eval_gt ((z, t), s) R)]
   calc
     _ ≤ μ (E i₀ j₀ ∪ E i₁ j₀ ∪ E i₀ j₁ ∪ E i₁ j₁) := measure_mono hcover
     _ ≤ μ (E i₀ j₀) + μ (E i₁ j₀) + μ (E i₀ j₁) + μ (E i₁ j₁) := by
       calc
         _ ≤ μ (E i₀ j₀ ∪ E i₁ j₀ ∪ E i₀ j₁) + μ (E i₁ j₁) := measure_union_le _ _
-        _ ≤ (μ (E i₀ j₀ ∪ E i₁ j₀) + μ (E i₀ j₁)) + μ (E i₁ j₁) := by gcongr; exact measure_union_le
-          _ _
+        _ ≤ (μ (E i₀ j₀ ∪ E i₁ j₀) + μ (E i₀ j₁)) + μ (E i₁ j₁) := by
+          gcongr
+          exact measure_union_le _ _
         _ ≤ _ := by gcongr; exact measure_union_le _ _
     _ ≤ _ := by
       have h := add_le_add (add_le_add (add_le_add (hvertex i₀ j₀) (hvertex i₁ j₀)) (hvertex i₀ j₁))
@@ -184,7 +190,7 @@ theorem continuousMap_precomp_point_tail {X Y : Type*} [MetricSpace X] [CompactS
       μ {f | R < |f (ι x)|} := by
   -- Evaluation after restriction is evaluation at the included point.
   rw [Measure.map_apply (ContinuousMap.continuous_precomp ι).measurable
-    (measurableSet_lt measurable_const ((ContinuousMap.measurable_eval x).abs))]
+    (measurableSet_abs_eval_gt x R)]
   rfl
 
 /-- Restriction along a continuous inclusion pushes increment moments forward,
@@ -205,22 +211,24 @@ theorem continuousMap_precomp_increment_moment {X Y : Type*} [MetricSpace X] [Co
 variable {Ω : Type*} (B : ℤ → Ω → C(ℝ, ℝ))
 variable (K : Set (Fin 4 → ℝ)) (b n t s : ℝ) (ℓ k : ℤ) (N M : ℕ)
 variable (hb : 0 < b) (hn : 1 ≤ n)
-variable (hscale : 2*n^(-(1:ℝ)/3)*(2*b+1) ≤ 1/(2*b))
-variable (hgap : ∀ i : Fin (N+2), ∀ j : Fin (M+2), 1/b ≤ (s+(j.val:ℝ)/n)-(t+(i.val:ℝ)/n))
-variable (hupper : ∀ i : Fin (N+2), ∀ j : Fin (M+2), (s+(j.val:ℝ)/n)-(t+(i.val:ℝ)/n) ≤ 2*b)
-variable (hℓ : ∀ i : Fin (N+2), ((ℓ-(i.val:ℤ):ℤ):ℝ) = -n*(t+(i.val:ℝ)/n))
-variable (hk : ∀ j : Fin (M+2), ((k-(j.val:ℤ):ℤ):ℝ) = -n*(s+(j.val:ℝ)/n))
+variable (hscale : 2 * n ^ (-(1 : ℝ) / 3) * (2 * b + 1) ≤ 1 / (2 * b))
+variable (hgap : ∀ i : Fin (N + 2), ∀ j : Fin (M + 2),
+  1 / b ≤ (s + (j.val : ℝ) / n) - (t + (i.val : ℝ) / n))
+variable (hupper : ∀ i : Fin (N + 2), ∀ j : Fin (M + 2),
+  (s + (j.val : ℝ) / n) - (t + (i.val : ℝ) / n) ≤ 2 * b)
+variable (hℓ : ∀ i : Fin (N + 2), ((ℓ - (i.val : ℤ) : ℤ) : ℝ) = -n * (t + (i.val : ℝ) / n))
+variable (hk : ∀ j : Fin (M + 2), ((k - (j.val : ℤ) : ℤ) : ℝ) = -n * (s + (j.val : ℝ) / n))
 variable (hx : ∀ x ∈ K, x 0 ∈ Set.Icc (-b) b)
 variable (hy : ∀ x ∈ K, x 1 ∈ Set.Icc (-b) b)
-variable (ht : ∀ x ∈ K, x 2 ∈ TemporalGridPhysicalInterval N t (1/n))
-variable (hs : ∀ x ∈ K, x 3 ∈ TemporalGridPhysicalInterval M s (1/n))
+variable (ht : ∀ x ∈ K, x 2 ∈ TemporalGridPhysicalInterval N t (1 / n))
+variable (hs : ∀ x ∈ K, x 3 ∈ TemporalGridPhysicalInterval M s (1 / n))
 
 /-- The actual continuous grid field restricted to the same physical coordinates
 by `brownianGridPhysicalInclusion` (DOV §11). -/
 noncomputable def brownianTemporalGridRestrictedMap (ω : Ω) : C(K, ℝ) :=
   (brownianTemporalGridContinuousMap B b n t s ℓ k N M hb hn hscale hgap hupper hℓ hk ω).comp
-    ⟨brownianGridPhysicalInclusion K b t s (1/n) N M hx hy ht hs,
-      (brownianGridPhysicalInclusion_isometry K b t s (1/n) N M hx hy ht hs).continuous⟩
+    ⟨brownianGridPhysicalInclusion K b t s (1 / n) N M hx hy ht hs,
+      (brownianGridPhysicalInclusion_isometry K b t s (1 / n) N M hx hy ht hs).continuous⟩
 
 /-- Restricting the actual grid field is a.e. measurable by
 `aemeasurable_brownianTemporalGridContinuousMap` and continuous precomposition. -/
@@ -230,7 +238,7 @@ theorem aemeasurable_brownianTemporalGridRestrictedMap [MeasurableSpace Ω] [Com
       hk hx hy ht hs) μ := by
   -- Continuous precomposition preserves the a.e. measurable field map.
   exact (ContinuousMap.continuous_precomp ⟨_, (brownianGridPhysicalInclusion_isometry K b t s
-    (1/n) N M hx hy ht hs).continuous⟩).measurable.comp_aemeasurable
+    (1 / n) N M hx hy ht hs).continuous⟩).measurable.comp_aemeasurable
       (aemeasurable_brownianTemporalGridContinuousMap B b n t s ℓ k N M hb hn hscale hgap hupper hℓ
         hk μ hB)
 
@@ -243,11 +251,11 @@ theorem brownianTemporalGridRestrictedMap_law [MeasurableSpace Ω] [CompactSpace
         hs ω) =
     (μ.completion.map (fun ω : NullMeasurableSpace Ω μ =>
       brownianTemporalGridContinuousMap B b n t s ℓ k N M hb hn hscale hgap hupper hℓ hk ω)).map
-      (fun f => f.comp ⟨brownianGridPhysicalInclusion K b t s (1/n) N M hx hy ht hs,
-        (brownianGridPhysicalInclusion_isometry K b t s (1/n) N M hx hy ht hs).continuous⟩) := by
+      (fun f => f.comp ⟨brownianGridPhysicalInclusion K b t s (1 / n) N M hx hy ht hs,
+        (brownianGridPhysicalInclusion_isometry K b t s (1 / n) N M hx hy ht hs).continuous⟩) := by
   -- Compose the measurable completed-source field with the restriction map.
   rw [Measure.map_map (ContinuousMap.continuous_precomp ⟨_,
-    (brownianGridPhysicalInclusion_isometry K b t s (1/n) N M hx hy ht hs).continuous⟩).measurable
+    (brownianGridPhysicalInclusion_isometry K b t s (1 / n) N M hx hy ht hs).continuous⟩).measurable
     (measurable_brownianTemporalGridContinuousMap B b n t s ℓ k N M hb hn hscale hgap hupper hℓ hk μ
       hB)]
   rfl
@@ -267,20 +275,20 @@ theorem brownianTemporalGridRestrictedMap_moment [MeasurableSpace Ω] [CompactSp
         ENNReal.ofReal (A * dist x y ^ (p/6)) := by
   obtain ⟨A, hA, hmoment⟩ := brownian_temporal_grid_field_law_mixed_moment b hb p hp
   refine ⟨A, hA, fun x y => ?_⟩
-  let ι : C(K, (BrownianGridBox b × TemporalGridPhysicalInterval N t (1/n)) ×
-      TemporalGridPhysicalInterval M s (1/n)) :=
-    ⟨brownianGridPhysicalInclusion K b t s (1/n) N M hx hy ht hs,
-      (brownianGridPhysicalInclusion_isometry K b t s (1/n) N M hx hy ht hs).continuous⟩
+  let ι : C(K, (BrownianGridBox b × TemporalGridPhysicalInterval N t (1 / n)) ×
+      TemporalGridPhysicalInterval M s (1 / n)) :=
+    ⟨brownianGridPhysicalInclusion K b t s (1 / n) N M hx hy ht hs,
+      (brownianGridPhysicalInclusion_isometry K b t s (1 / n) N M hx hy ht hs).continuous⟩
   -- Push evaluation moments through restriction, then preserve the sup distance.
   rw [brownianTemporalGridRestrictedMap_law B K b n t s ℓ k N M hb hn hscale hgap hupper hℓ hk hx hy
     ht hs μ hB]
   change (∫⁻ f : C(K, ℝ), ENNReal.ofReal (dist (f x) (f y)^p) ∂Measure.map (fun f :
-    C((BrownianGridBox b × TemporalGridPhysicalInterval N t (1/n)) × TemporalGridPhysicalInterval M
-    s (1/n), ℝ) => f.comp ι) _) ≤ _
+    C((BrownianGridBox b × TemporalGridPhysicalInterval N t (1 / n)) ×
+      TemporalGridPhysicalInterval M s (1 / n), ℝ) => f.comp ι) _) ≤ _
   rw [continuousMap_precomp_increment_moment ι _ x y p (by linarith)]
   have h := hmoment n t s ℓ k N M hn hscale htime hstime hgap hupper hℓ hk μ B hB hind (ι x) (ι y)
   have hdist : dist (ι x) (ι y) = dist x y :=
-    (brownianGridPhysicalInclusion_isometry K b t s (1/n) N M hx hy ht hs).dist_eq x y
+    (brownianGridPhysicalInclusion_isometry K b t s (1 / n) N M hx hy ht hs).dist_eq x y
   rw [hdist] at h
   exact h
 
@@ -298,15 +306,15 @@ theorem brownianTemporalGridRestrictedMap_point_tail [MeasurableSpace Ω] [Compa
         {f | C₀+C₁*m < |f x|} ≤ ENNReal.ofReal (4*D*Real.exp (-c*m^((3:ℝ)/2))) := by
   obtain ⟨C₀, C₁, D, c, hC₀, hC₁, hD, hc, htail⟩ := brownian_temporal_grid_field_point_tail b hb
   refine ⟨C₀, C₁, D, c, hC₀, hC₁, hD, hc, fun x m hm => ?_⟩
-  let ι : C(K, (BrownianGridBox b × TemporalGridPhysicalInterval N t (1/n)) ×
-      TemporalGridPhysicalInterval M s (1/n)) :=
-    ⟨brownianGridPhysicalInclusion K b t s (1/n) N M hx hy ht hs,
-      (brownianGridPhysicalInclusion_isometry K b t s (1/n) N M hx hy ht hs).continuous⟩
+  let ι : C(K, (BrownianGridBox b × TemporalGridPhysicalInterval N t (1 / n)) ×
+      TemporalGridPhysicalInterval M s (1 / n)) :=
+    ⟨brownianGridPhysicalInclusion K b t s (1 / n) N M hx hy ht hs,
+      (brownianGridPhysicalInclusion_isometry K b t s (1 / n) N M hx hy ht hs).continuous⟩
   -- Transfer the event to the original completed-field law.
   rw [brownianTemporalGridRestrictedMap_law B K b n t s ℓ k N M hb hn hscale hgap hupper hℓ hk hx hy
     ht hs μ hB]
-  change (Measure.map (fun f : C((BrownianGridBox b × TemporalGridPhysicalInterval N t (1/n)) ×
-      TemporalGridPhysicalInterval M s (1/n), ℝ) => f.comp ι) _) {f | C₀+C₁*m < |f x|} ≤ _
+  change (Measure.map (fun f : C((BrownianGridBox b × TemporalGridPhysicalInterval N t (1 / n)) ×
+      TemporalGridPhysicalInterval M s (1 / n), ℝ) => f.comp ι) _) {f | C₀+C₁*m < |f x|} ≤ _
   rw [continuousMap_precomp_point_tail ι _ x (C₀+C₁*m)]
   exact htail n t s ℓ k N M hn hscale hgap hupper hℓ hk μ B hB hind (ι x) m hm
 
@@ -332,8 +340,8 @@ structure BrownianPhysicalMesh (K : Set (Fin 4 → ℝ)) (b : ℝ) where
   hk : ∀ j : Fin (M+2), ((k-(j.val:ℤ):ℤ):ℝ) = -n*(s+(j.val:ℝ)/n)
   hx : ∀ x ∈ K, x 0 ∈ Set.Icc (-b) b
   hy : ∀ x ∈ K, x 1 ∈ Set.Icc (-b) b
-  ht : ∀ x ∈ K, x 2 ∈ TemporalGridPhysicalInterval N t (1/n)
-  hs : ∀ x ∈ K, x 3 ∈ TemporalGridPhysicalInterval M s (1/n)
+  ht : ∀ x ∈ K, x 2 ∈ TemporalGridPhysicalInterval N t (1 / n)
+  hs : ∀ x ∈ K, x 3 ∈ TemporalGridPhysicalInterval M s (1 / n)
 
 /-- The actual restricted interpolant indexed by a `BrownianPhysicalMesh`. -/
 noncomputable def BrownianPhysicalMesh.field {Ω : Type*} (B : ℤ → Ω → C(ℝ, ℝ))
