@@ -180,7 +180,7 @@ private theorem hermite_odd_root_count_ge (n : ℕ) : ∃ s t : Multiset ℝ,
     rw [heval]
     exact ne_of_gt (mul_pos (mul_pos (hpos x) (sq_pos_of_ne_zero hx)) (Real.exp_pos _))
   -- Strict positivity contradicts the zero integral from orthogonality.
-  have hpositive := integral_pos_of_integrable_nonneg_nonzero hcont hi.1 hnonneg hpoint
+  have hpositive := integral_pos_of_integrable_nonneg_ne_zero hcont hi.1 hnonneg hpoint
   rw [hi.2] at hpositive
   exact lt_irrefl 0 hpositive
 
@@ -222,7 +222,7 @@ theorem physicists_hermite_real_roots_simple (n : ℕ) :
   have hs : Real.sqrt 2 ≠ 0 := by positivity
   have hinj : Function.Injective (fun x : ℝ => x / Real.sqrt 2) := by
     intro a b hab
-    exact (div_left_inj' hs).mp hab
+    exact (div_left_inj₀ hs).mp hab
   refine ⟨Multiset.Nodup.map hinj (hermite_real_roots_simple n).1, ?_, ?_⟩
   · simpa only [Multiset.card_map] using (hermite_real_roots_simple n).2
   · -- The exact normalization gives both directions of root membership.

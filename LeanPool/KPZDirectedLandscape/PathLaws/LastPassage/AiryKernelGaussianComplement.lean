@@ -294,7 +294,6 @@ private theorem integral_exp_mul_ai_mul_ai {d : ℝ} (hd : 0 < d) (x y : ℝ) :
     change ∫ s : ℝ, (𝓕 f s) * (𝓕 g s) = ∫ t : ℝ, f t * 𝓕 (𝓕 g) t at h
     simp_rw [hInv', hf', hg'] at h
     exact h
-
   have h := hPair
   simp_rw [hLeft, hRight] at h
   rw [integral_complex_ofReal, integral_const_mul, Measure.integral_comp_mul_left,

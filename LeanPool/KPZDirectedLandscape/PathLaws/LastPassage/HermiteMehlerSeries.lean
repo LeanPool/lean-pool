@@ -108,7 +108,8 @@ theorem integral_complexMehlerArgument_exp {ρ : ℝ} (hρ : |ρ| < 1) (x y : �
   -- Dominate the exponential by the checked absolute Taylor-series majorant.
   have hI : Integrable (fun z => Complex.exp (complexMehlerArgument ρ x y z))
       ((gaussianReal 0 1).prod (gaussianReal 0 1)) := by
-    apply (integrable_mehler_absolute_series hρ x y).mono' (by unfold complexMehlerArgument;
+    apply (integrable_mehler_absolute_series hρ x y).mono' (by
+      unfold complexMehlerArgument
       fun_prop)
     exact Filter.Eventually.of_forall fun z => by
       rw [Complex.norm_exp]

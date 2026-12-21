@@ -58,7 +58,6 @@ private theorem independent_completed_coordinates {Ω ι E F : Type*}
       (⋂ i ∈ S, Y i ⁻¹' V i) := by
     filter_upwards [ae_all_iff.mpr heq] with ω hω
     simp only [mem_iInter]
-    apply propext
     constructor
     · intro h i hi
       rw [hV i hi]
@@ -167,8 +166,8 @@ private theorem integral_deriv_orientedInterval {g : ℝ → ℝ} (hg : ContDiff
     (hg.continuous_deriv le_rfl).integrable_of_hasCompactSupport hc.deriv
   refine ⟨hdi.mul_bdd (GaussianAnalysis.measurable_orientedInterval.comp (measurable_id.prodMk
     measurable_const)).aestronglyMeasurable
-    (Eventually.of_forall fun z => by simpa only [Real.norm_eq_abs] using
-      abs_orientedInterval_le_one z y), ?_⟩
+    (Eventually.of_forall fun z => by
+      simpa only [Real.norm_eq_abs] using abs_orientedInterval_le_one z y), ?_⟩
   by_cases hy : 0 < y
   · have he : (fun z => deriv g z * orientedInterval z y) = (Ici y).indicator (deriv g) := by
       funext z
@@ -209,8 +208,8 @@ private theorem integral_deriv_smul_intervalTest {g : ℝ → ℝ} (hg : ContDif
     have hm : AEStronglyMeasurable (fun p : ℝ × ℝ => orientedInterval p.1 p.2)
         (volume.prod volume) := GaussianAnalysis.measurable_orientedInterval.aestronglyMeasurable
     have hb := (hdi.mul_prod hja).bdd_mul hm
-      (Eventually.of_forall fun p => by simpa only [Real.norm_eq_abs] using
-        abs_orientedInterval_le_one p.1 p.2)
+      (Eventually.of_forall fun p => by
+        simpa only [Real.norm_eq_abs] using abs_orientedInterval_le_one p.1 p.2)
     apply hb.congr
     exact Eventually.of_forall fun p => by dsimp only [Function.uncurry]; ring
   have hinner (z : ℝ) : inner ℝ (orientedIntervalTest z) (orientedIntervalTest a) =

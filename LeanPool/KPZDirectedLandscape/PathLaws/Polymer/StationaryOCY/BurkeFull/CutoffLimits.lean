@@ -70,15 +70,14 @@ theorem cutoff_inserted_weight_tendsto {β : PositiveReal} {n : ℕ}
     (((StationaryOneLevel.scaled_cutoff_properties_provider A χ hχ).2.2.1
       (u.val + jump γ (Fin.last (n - k.val)))).comp hL).mul_const
         (weight β M.val u.val k γ * g γ)
-  refine ⟨hi, fun r => hi.abs.mono' (by simpa only [cutoffWeight, mul_assoc, Pi.mul_def] using hmeas
-    r)
-    (Eventually.of_forall (hb r)), ?_⟩
-  apply tendsto_integral_of_dominated_convergence
-    (fun γ => |weight β M.val u.val k γ * g γ|)
-    (fun r => by simpa only [cutoffWeight, mul_assoc, Pi.mul_def] using hmeas r)
-    hi.abs (fun r => Eventually.of_forall (hb r))
-  exact Eventually.of_forall fun γ => by
-    simpa only [cutoffWeight, mul_assoc, one_mul, Function.comp_def] using ht γ
+  refine ⟨hi, fun r => hi.abs.mono' ?_ (Eventually.of_forall (hb r)), ?_⟩
+  · simpa only [cutoffWeight, mul_assoc, Pi.mul_def] using hmeas r
+  · apply tendsto_integral_of_dominated_convergence
+      (fun γ => |weight β M.val u.val k γ * g γ|)
+      (fun r => by simpa only [cutoffWeight, mul_assoc, Pi.mul_def] using hmeas r)
+      hi.abs (fun r => Eventually.of_forall (hb r))
+    exact Eventually.of_forall fun γ => by
+      simpa only [cutoffWeight, mul_assoc, one_mul, Function.comp_def] using ht γ
 
 /-- The positive cutoff partition converges to the uncut partition;
 pinned ZH-E6 (35). -/

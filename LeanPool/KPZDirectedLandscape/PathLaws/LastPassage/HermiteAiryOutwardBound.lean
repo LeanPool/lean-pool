@@ -74,7 +74,7 @@ theorem hermiteCircle_outward_zero_phase (n a b α h u : ℝ)
 `Stirling.log_stirlingSeq_formula` and `hermiteCircle_outward_zero_phase`. -/
 theorem hermiteCircle_outward_stirling (n : ℕ) (b h α u : ℝ) (hn : 0 < n)
     (hh : 0 < h) (hr : α * h < 1)
-    (hlog : Real.log h = -(1/3) * Real.log (n : ℝ))
+    (hlog : Real.log h = -(1 / 3) * Real.log (n : ℝ))
     (hab : Real.sqrt (n : ℝ) * b * h = 1) :
     let a := Real.sqrt (n : ℝ)
     let x := 2*a+b*u
@@ -123,8 +123,8 @@ open Set MeasureTheory in
 integral, by `hermiteMode_scaled_circle` and
 `hermiteCirclePhase_gaussian_bound`. -/
 theorem hermiteCircle_outward_integral_bound (n : ℕ) (x r h k : ℝ)
-    (hr : 0 < r) (hh : 0 < h) (hx : 2*r ≤ x) (hk : 0 < k)
-    (hcoef : k ≤ (2 / Real.pi^2 * r * (x - 2*r)) * h^2) :
+    (hr : 0 < r) (hh : 0 < h) (hx : 2 * r ≤ x) (hk : 0 < k)
+    (hcoef : k ≤ (2 / Real.pi ^ 2 * r * (x - 2 * r)) * h ^ 2) :
     let c : ℝ := x*r-r^2/2
     let f := {s : ℝ | |h*s| ≤ Real.pi}.indicator (fun s =>
       (Complex.exp (hermiteCirclePhase n x r (h*s) - (c : ℂ))).re)
@@ -156,11 +156,11 @@ open Set MeasureTheory in
 /-- The actual circle integral has a uniform Gaussian angular bound, using
 `hermiteCircle_outward_stirling` and `hermiteCircle_outward_integral_bound`. -/
 theorem hermiteMode_outward_scaled_bound (n : ℕ) (b h α M u : ℝ)
-    (hn : 0 < n) (hα : 0 < α) (hh : 0 < h) (hr : α*h ≤ 1/2)
-    (hM : h*M ≤ α) (hu : -M ≤ u)
-    (hlog : Real.log h = -(1/3)*Real.log (n : ℝ))
-    (hscale : (n : ℝ)*h^3 = 1) (hab : Real.sqrt (n : ℝ)*b*h = 1)
-    (hb : b^2 = h) :
+    (hn : 0 < n) (hα : 0 < α) (hh : 0 < h) (hr : α * h ≤ 1 / 2)
+    (hM : h * M ≤ α) (hu : -M ≤ u)
+    (hlog : Real.log h = -(1 / 3) * Real.log (n : ℝ))
+    (hscale : (n : ℝ) * h ^ 3 = 1) (hab : Real.sqrt (n : ℝ) * b * h = 1)
+    (hb : b ^ 2 = h) :
     Integrable (fun s : ℝ => Real.exp (-(α/Real.pi^2)*s^2)) ∧
     (n : ℝ)^((1 : ℝ)/12) *
         |hermiteMode n (2*Real.sqrt (n : ℝ)+b*u)| ≤

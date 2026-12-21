@@ -277,7 +277,7 @@ theorem brownianChamberEntranceHistoryLaw_symmetric_hermite_multiplier (n k : �
 envelope for the actual kernel, by `hermiteMode_orthonormal` and
 `symmetricGaussianTransition_full_line_envelope`. The bound also permits any
 nonnegative truncation of the free transition. -/
-theorem hermiteExtendedFiniteKernel_family_envelope {I : Type*} [Fintype I]
+theorem hermiteExtendedFiniteKernel_family_envelope {I : Type*} [Finite I]
     (N : ℕ) (d : I → ℝ) :
     ∃ (w : ℝ → ℝ) (C : ℝ), Measurable w ∧ (∀ x, 0 < w x) ∧
       Integrable (fun x => w x ^ 2) ∧ 0 ≤ C ∧
@@ -289,6 +289,7 @@ theorem hermiteExtendedFiniteKernel_family_envelope {I : Type*} [Fintype I]
               nlinarith) →
         |hermiteOccupied N (d i) x y - z| ≤ C * w x * w y := by
   classical
+  let _ := Fintype.ofFinite I
   -- Choose one Gaussian bound for each positive gap, with a Gaussian at the remaining indices.
   have hex (i : I) : ∃ c A : ℝ, 0 < c ∧ 0 < A ∧
       Integrable (fun x : ℝ => Real.exp (-c * x ^ 2) ^ 2) ∧

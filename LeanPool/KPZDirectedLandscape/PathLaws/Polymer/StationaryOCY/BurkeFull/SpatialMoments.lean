@@ -154,8 +154,9 @@ theorem uniform_level_bound (β : PositiveReal) {n : ℕ}
   have hFbound (f : ℝ) (hl : |f| ≤ (B + D) * (1 + (s * E) ^ 4)) :
       |β.val⁻¹ * f| ≤ p * (1 + (s * E) ^ 4) := by
     rw [abs_mul, abs_of_pos (inv_pos.mpr β.property)]
-    exact (mul_le_mul_of_nonneg_left hl (inv_nonneg.mpr β.property.le)).trans_eq (by dsimp only [p];
-      ring)
+    refine (mul_le_mul_of_nonneg_left hl (inv_nonneg.mpr β.property.le)).trans_eq ?_
+    dsimp only [p]
+    ring
   have hcombine (f v z : ℝ) (hf : |f| ≤ p * (1 + (s * E) ^ 4))
       (hz : z ≤ r * (1 + (s * E) ^ 4)) (hvel : v ≤ V * E * (1 + z)) :
       |f| + v ≤ C * E ^ 8 := by

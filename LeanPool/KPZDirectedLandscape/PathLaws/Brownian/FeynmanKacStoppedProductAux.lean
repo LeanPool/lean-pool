@@ -196,16 +196,18 @@ theorem feynmanKac_log_gradient_coordinate_bound {ι : Type*} [Fintype ι] [Deci
     _ = C := by rw [← mul_assoc, inv_mul_cancel₀ hz.ne', one_mul]
 /-- The spatial differential of a C² primitive evaluated on a linear coordinate difference;
 [BI-3.4a], [BI-4.5]. -/
-theorem fderiv_primitive_linear {ι : Type*} [Fintype ι] (r : ℝ → ℝ) (hr : ContDiff ℝ 2 r) (a : ℝ) (l
+theorem fderiv_primitive_linear {ι : Type*} [Finite ι] (r : ℝ → ℝ) (hr : ContDiff ℝ 2 r) (a : ℝ) (l
   : EuclideanSpace ℝ ι →L[ℝ] ℝ) (z : EuclideanSpace ℝ ι) :
     fderiv ℝ (fun y => r (a + l y)) z = deriv r (a + l z) • l := by
+  let _ := Fintype.ofFinite ι
   exact ((hr.differentiable (by norm_num) (a + l z)).hasDerivAt.comp_hasFDerivAt z
     (l.hasFDerivAt.const_add a)).fderiv
 /-- The second differential retains the variance-two direction of the coordinate difference in the
 stopped Itô calculation; [BI-4.5]. -/
-theorem hessian_primitive_linear {ι : Type*} [Fintype ι] (r : ℝ → ℝ) (hr : ContDiff ℝ 2 r) (a : ℝ)
+theorem hessian_primitive_linear {ι : Type*} [Finite ι] (r : ℝ → ℝ) (hr : ContDiff ℝ 2 r) (a : ℝ)
   (l : EuclideanSpace ℝ ι →L[ℝ] ℝ) (z : EuclideanSpace ℝ ι) :
     fderiv ℝ (fderiv ℝ (fun y => r (a + l y))) z = (deriv (deriv r) (a + l z) • l).smulRight l := by
+  let _ := Fintype.ofFinite ι
   have he : fderiv ℝ (fun y => r (a + l y)) = fun y => deriv r (a + l y) • l :=
     funext fun y => fderiv_primitive_linear r hr a l y
   rw [he]

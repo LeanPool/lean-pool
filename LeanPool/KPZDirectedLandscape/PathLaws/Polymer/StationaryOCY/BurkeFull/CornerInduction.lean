@@ -388,12 +388,13 @@ end CornerLaw
 
 /-- Every finite set of lowest horizontal evaluations is a measurable
 function of a strictly ordered corner mesh; Z, `cor:Burke`, finite-dimensional passage. -/
-theorem reconstruct_lowest_mesh {β : PositiveReal} {n : ℕ+} {ι : Type*} [Fintype ι]
+theorem reconstruct_lowest_mesh {β : PositiveReal} {n : ℕ+} {ι : Type*} [Finite ι]
     (x : DownRightPath n) (t : ι → horizontalInterval x 0) :
     ∃ (m : ℕ) (a : Fin (m + 1) → ℝ) (_ha : StrictMono a), a 0 = x.val 0 ∧
       ∃ R : (Fin m → ℝ) → (ι → ℝ), Measurable R ∧
         ∀ M : Model β n.val, R (X M a) = fun i => horizontal M x 0 (t i) := by
   classical
+  let _ := Fintype.ofFinite ι
   let S : Finset ℝ := insert (x.val 0)
     (Finset.univ.image (fun i => x.val 0 + ((t i).val : ℝ)))
   have hmem : x.val 0 ∈ S := Finset.mem_insert_self _ _
@@ -446,7 +447,7 @@ theorem reconstruct_lowest_mesh {β : PositiveReal} {n : ℕ+} {ι : Type*} [Fin
 
 /-- Independent finite families remain mutually independent when their
 whole tuples are independent; the block assembly in Z, `cor:Burke`. -/
-theorem independent_sum {Ω ι κ : Type*} [MeasurableSpace Ω] [Fintype ι] [Fintype κ]
+theorem independent_sum {Ω ι κ : Type*} [MeasurableSpace Ω] [Finite ι] [Finite κ]
     {E : ι ⊕ κ → Type*} [∀ j, MeasurableSpace (E j)]
     (P : Measure Ω) [IsProbabilityMeasure P]
     (f : (j : ι ⊕ κ) → Ω → E j) (mf : ∀ j, Measurable (f j))
@@ -454,6 +455,8 @@ theorem independent_sum {Ω ι κ : Type*} [MeasurableSpace Ω] [Fintype ι] [Fi
     (hg : iIndepFun (fun j => f (.inr j)) P)
     (hfg : IndepFun (fun ω i => f (.inl i) ω) (fun ω j => f (.inr j) ω) P) :
     iIndepFun f P := by
+  let _ := Fintype.ofFinite ι
+  let _ := Fintype.ofFinite κ
   apply (iIndepFun_iff_map_fun_eq_pi_map (fun j => (mf j).aemeasurable)).mpr
   apply (MeasurableEquiv.sumPiEquivProdPi E).map_measurableEquiv_injective
   rw [Measure.map_map (MeasurableEquiv.sumPiEquivProdPi E).measurable (Measurable.of_eval mf),
@@ -493,10 +496,11 @@ theorem upperSucc_surjective {n : ℕ+} : Function.Surjective (upperSucc (n := n
 /-- Pulling back a finite independent family along its probability-space
 map preserves independence; Z, `cor:Burke`, relabeling the environment law. -/
 theorem pullback_independent {Ω Ω' ι : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
-    [Fintype ι] {E : ι → Type*} [∀ i, MeasurableSpace (E i)]
+    [Finite ι] {E : ι → Type*} [∀ i, MeasurableSpace (E i)]
     (P : Measure Ω) [IsProbabilityMeasure P] (d : Ω → Ω') (md : Measurable d)
     (f : (i : ι) → Ω' → E i) (mf : ∀ i, AEMeasurable (f i) (P.map d))
     (hi : iIndepFun f (P.map d)) : iIndepFun (fun i ω => f i (d ω)) P := by
+  let _ := Fintype.ofFinite ι
   apply (iIndepFun_iff_map_fun_eq_pi_map
     (fun i => (mf i).comp_aemeasurable md.aemeasurable)).mpr
   change P.map ((fun y i => f i y) ∘ d) = Measure.pi (fun i => P.map (f i ∘ d))
