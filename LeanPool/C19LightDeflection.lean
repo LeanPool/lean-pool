@@ -12,12 +12,15 @@ public import LeanPool.C19LightDeflection.ObserverLensing
 /-!
 # Finite-time transverse energy transport in a nonlinear C19 lattice
 
-Source: url:https://github.com/gpartin/LeanLensingDerivation/tree/81c0e1e4f1a1fe92a24b5b2f91aacdd0207a7d90
+Source: url:https://github.com/gpartin/LeanLensingDerivation/tree/1f65859
 Authors: G. D. Partin
 Status: verified
 Main declarations: `LightDeflection.Dynamic.behindTip`, `LightDeflection.Dynamic.allSitesTest`,
   `LightDeflection.Dynamic.noUniversalLimit`, `LightDeflection.Dynamic.cannotReverseAlone`,
-  `LightDeflection.Dynamic.weakPassage`
+  `LightDeflection.Dynamic.weakPassage`, `LightDeflection.observerBridge_closes`,
+  `LightDeflection.chiIndexSq_response`, `LightDeflection.radarRuler_response`,
+  `LightDeflection.chiObserverMetric_null_iff`, `LightDeflection.signedWeakDeflection_law`,
+  `LightDeflection.unchangedAction_no_einstein`
 Tags: mathematical-physics, lattice-dynamics, energy-transport, waves
 MSC: 39A14, 78A25
 -/
