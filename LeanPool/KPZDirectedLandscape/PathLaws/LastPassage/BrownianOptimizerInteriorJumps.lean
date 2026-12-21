@@ -116,8 +116,7 @@ theorem brownian_positive_on_interval
   have hpos : W.toMeasure {w | 0 < w T} = W.toMeasure {w | 0 ≤ w T} := by
     apply measure_congr
     filter_upwards [hnozero] with w hw
-    change (0 < w T) = (0 ≤ w T)
-    exact propext ⟨le_of_lt, fun h => lt_of_le_of_ne h (Ne.symm hw)⟩
+    exact ⟨le_of_lt, fun h => lt_of_le_of_ne h (Ne.symm hw)⟩
   have hsum := measure_add_measure_compl (μ := W.toMeasure) (s := {w : C(ℝ≥0, ℝ) | 0 < w T})
     (measurableSet_lt measurable_const (ContinuousMap.measurable_eval T))
   have hall : W.toMeasure {w | ∃ t ≤ T, 0 < w t} = 1 := by
