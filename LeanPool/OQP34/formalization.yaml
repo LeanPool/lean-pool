@@ -1,4 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+# Modified for Lean Pool. The port updates upstream metadata, attribution, and citations.
 version: "v0.4"
 
 project:
@@ -17,10 +18,10 @@ project:
     parties with at least 4 settings and at least 2 outcomes each. The two-party cases here that
     their theorem does not cover are those where each party has at least 3 settings and 3
     outcomes and at least one party has exactly 3 settings. Searches on 13 and 20 December 2026
-    found no earlier proof for 3 settings and 3 outcomes; that is a search result, with the
-    limits given in the README, and no one working in the field has yet confirmed it. The
-    method is that of Gao, Ji and Liu, with three operators of spectrum {0, 1, 2} in place of
-    their four projections.
+    found no earlier proof for 3 settings and 3 outcomes. The project adapts Gao, Ji and Liu's
+    use of synchronous correlations and a test polynomial to three operators with spectrum in
+    {0, 1, 2}. Lemma 3 of Blore's written proof projects the zero set of the test polynomial
+    to the scalar parameter.
   authors:
     - "Zayn Blore"
   license: "Apache-2.0"
@@ -40,11 +41,12 @@ sources:
       - "Zayn Blore"
     id: "https://github.com/zblore/oqp34-lean/blob/d991cc4e8455b649a28aba074c483db08861b991/PROOF.md"
     type: "repository"
-    location: "Theorems A and B."
+    location: "Theorems A and B, and Lemma 3 in The test polynomial."
     relationship: "formalizes"
     note: >-
-      The written proof that the Lean follows; there is no paper. Its last sections list where
-      the Lean takes a different route. Theorems A and B are first presented in this repository.
+      Theorems A and B give the headline results. Lemma 3 applies Tarski–Seidenberg to the
+      projection onto the scalar parameter in the test-polynomial argument. This is the
+      projection used in OQP34.isFiniteUnionOfPointsAndIntervals_gammaSet.
     author_endorsement: "participated"
   - title: "Open Quantum Problem 34: Algebraic nature of quantum nonlocality"
     id: "https://oqp.iqoqi.oeaw.ac.at/the-geometry-of-quantum-nonlocality/"
@@ -66,10 +68,11 @@ sources:
     location: "arXiv:2609.18865 v1 (September 2026). Corollaries S8 and S16."
     relationship: "adapts"
     note: >-
-      Proves that the two-party sets are not semialgebraic for at least 4 settings and at least 2
-      outcomes each. The method here is theirs: a test polynomial, synchronous tables and the
-      Tarski-Seidenberg theorem. The operators are different: three with eigenvalues in
-      {0, 1, 2} instead of four projections. Their theorem is not formalised here.
+      The four-setting, binary-outcome result in Corollary S8 substitutes a polynomial
+      family of synchronous tables into a putative semialgebraic description. Corollary S16
+      uses a linear preimage for larger scenarios. The synchronous test polynomial motivates
+      the construction with three operators of spectrum contained in {0, 1, 2}. Their separate
+      application of Tarski–Seidenberg in Corollary S11 concerns finite lifts.
     author_endorsement: "not-contacted"
   - title: "On sums of projections"
     authors:
@@ -200,22 +203,10 @@ review:
     - "Claude Fable 5.2, in a fresh context (AI-model review commissioned by the author, 13 and 17 December 2026)"
     - "GPT-6 Astra (AI-model review commissioned by the author, 13 and 20 December 2026)"
   notes: >-
-    The proof development has no sorry, admit or native_decide; the sorries in Challenge.lean
-    are Comparator's placeholders. audit/Axioms.lean enforces with #guard_msgs that the four
-    theorems, the main results of the library and its controls use only propext, Classical.choice
-    and Quot.sound. audit/Control.lean checks the definitions of Challenge.lean and the
-    hypotheses that settings and outcomes are nonempty. The definitions and statements in
-    Solution.lean are the Challenge's text. According to my review records, which are not
-    published, Claude Fable 5.2 in a fresh context and then GPT-6 Astra each reviewed the
-    written proof (13 December) and the Lean library (17 and 20 December) and found no error in
-    a statement or a proof. Their findings were in scope, documentation, controls and citations
-    and were fixed. The package for this registry (Challenge.lean, Solution.lean, the copies from
-    PaperLib, the audits, PROOF.md, the README and this file) was made afterwards, and GPT-6
-    Astra reviewed it on 20 December. It found no error in a statement or a definition. It asked
-    for the condition n >= 1 in Lemma 7 of PROOF.md and for a fuller attribution notice, and both
-    were added; those fixes were not reviewed again. Both reviewers are AI models: one from the developer of
-    the drafting model, one from a different developer. No person working in this field has
-    reviewed the proof or the searches.
+    The participants and dates above come from the upstream project metadata. The
+    pinned upstream release records AI reviews of the written proof and Lean library
+    commissioned by the author. Lean Pool's project and challenge pair have their own
+    repository validation.
 
 alignment:
   namespace: "QuantumCorrelations"

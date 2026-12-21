@@ -3,6 +3,10 @@ Copyright (c) 2026 The PaperLib contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The PaperLib contributors
 -/
+/- Modified for Lean Pool.
+The port adapts the upstream source to the pinned dependencies and repository layout.
+-/
+
 /-
 Copied from PaperLib, https://github.com/google-deepmind/formal-papers, tag v4.36.0,
 commit 73c76b4ba5589d4214cc55baeacc7d3984d29c86:

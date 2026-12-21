@@ -3,6 +3,10 @@ Copyright (c) 2026 Zayn Blore. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zayn Blore
 -/
+/- Modified for Lean Pool.
+The port adapts the upstream source to the pinned dependencies and repository layout.
+-/
+
 module
 
 public import LeanPool.OQP34.Defs
@@ -130,7 +134,9 @@ theorem isSemialgebraic_gammaGraph
     TauCeti.isSemialgebraic_eval_eq_zero _
   exact h1.inter (h2.inter h3)
 
-/-- Lemma 3: if `C` is semialgebraic, `Γ(C)` is a finite union of points and open intervals. -/
+/-- If `C` is semialgebraic, `Γ(C)` is a finite union of points and open intervals.
+The projection argument follows Lemma 3 of the upstream written proof (commit
+`d991cc4e8455b649a28aba074c483db08861b991`, section The test polynomial). -/
 theorem isFiniteUnionOfPointsAndIntervals_gammaSet
     {C : Set (BipartiteCorrelation Setting Setting Outcome Outcome)}
     (hC : IsSemialgebraicBehaviorSet C) :

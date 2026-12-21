@@ -3,6 +3,10 @@ Copyright (c) 2026 Zayn Blore. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zayn Blore
 -/
+/- Modified for Lean Pool.
+The port adapts the upstream source to the pinned dependencies and repository layout.
+-/
+
 /-
 `mem_spectrum_sub_of_eq_smul_sub` and `nontrivial_clm_of_nontrivial` are copied from Google
 DeepMind's formalization of Gao, Ji and Liu, arXiv:2609.18865 (google-deepmind/formal-papers-2026,

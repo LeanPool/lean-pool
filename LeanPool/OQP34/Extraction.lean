@@ -3,6 +3,10 @@ Copyright (c) 2026 Zayn Blore. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zayn Blore
 -/
+/- Modified for Lean Pool.
+The port adapts the upstream source to the pinned dependencies and repository layout.
+-/
+
 /-
 The restriction to the closed span of Bob-words (the definition of `bobWordOp`, the invariance
 argument and the restricted operators) follows

@@ -3,6 +3,10 @@ Copyright (c) 2026 Zayn Blore. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zayn Blore
 -/
+/- Modified for Lean Pool.
+The port adapts the upstream source to the pinned dependencies and repository layout.
+-/
+
 module
 
 public import LeanPool.OQP34.MoreParties
@@ -144,25 +148,8 @@ theorem multi_cqc_empty_of_isEmpty {n : ℕ} {X A : Fin n → Type*} [∀ i, Fin
 theorem two_party_cq_consistency {X A : Fin (0 + 2) → Type*} [∀ i, Fintype (A i)]
     (z : (j : Fin 0) → X j.succ.succ) :
     dropParties z '' MultiFiniteTensorCorrelations X A ⊆
-      FiniteTensorCorrelations (X 0) (X 1) (A 0) (A 1) := by
-  rintro _ ⟨p, ⟨d, hd, E, ξ, hE, hξ, rfl⟩, rfl⟩
-  obtain ⟨dA, dB, rfl⟩ : ∃ dA dB, d = liftDim 0 dA dB :=
-    ⟨d 0, d 1, by
-      funext i
-      refine Fin.cases rfl (fun i => Fin.cases rfl (fun k => k.elim0) i) i⟩
-  obtain ⟨η, rfl⟩ := (liftIso 0 dA dB).surjective ξ
-  rw [dropParties_multiTable _ (fun i => isCompletePVMSystem_ampCLM i (hE i))]
-  refine ⟨dA, dB, hd 0, hd 1, E 0, E 1, η, hE 0, hE 1, ?_, ?_⟩
-  · rwa [LinearIsometryEquiv.norm_map] at hξ
-  · have key : ∀ (T : EuclideanSpace ℂ (Fin dA) →L[ℂ] EuclideanSpace ℂ (Fin dA))
-        (S : EuclideanSpace ℂ (Fin dB) →L[ℂ] EuclideanSpace ℂ (Fin dB)),
-        (⟪liftIso 0 dA dB η, ampCLM (d := liftDim 0 dA dB) 0 T
-          (ampCLM (d := liftDim 0 dA dB) 1 S (liftIso 0 dA dB η))⟫_ℂ).re =
-        (⟪η, tensorLeftCLM T (tensorRightCLM S η)⟫_ℂ).re := by
-      intro T S
-      rw [ampCLM_one_liftIso, ampCLM_zero_liftIso, LinearIsometryEquiv.inner_map_map]
-    funext x y a b
-    exact key (E 0 x a) (E 1 y b)
+      FiniteTensorCorrelations (X 0) (X 1) (A 0) (A 1) :=
+  image_dropParties_cq_subset z
 
 /-- With no extra parties, every PaperLib `C_qc` correlation is `ρ` of a 2-party
 `MultiCommutingOperatorCorrelations` one (the library proves the other inclusion). -/
