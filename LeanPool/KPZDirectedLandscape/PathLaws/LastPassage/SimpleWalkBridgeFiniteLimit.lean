@@ -165,7 +165,7 @@ noncomputable def walkBridgeObservationLaw {m k : ℕ} (s a : ℝ)
   refine ⟨∑ e ∈ B, (B.card : ℝ≥0∞)⁻¹ •
     Measure.dirac (fun j => s + (RandomWalk.walkPosition e (i j) : ℝ) * a), ⟨?_⟩⟩
   -- Feasibility gives a nonempty finite collection, so the uniform weights sum to one.
-  rw [Measure.sum_apply _ _ Set.univ]
+  rw [_root_.sum_apply _ _ Set.univ]
   simp only [smul_apply, smul_eq_mul, measure_univ, mul_one, Finset.sum_const, nsmul_eq_mul]
   exact ENNReal.mul_inv_cancel (by exact_mod_cast hcard) (ENNReal.natCast_ne_top _)
 

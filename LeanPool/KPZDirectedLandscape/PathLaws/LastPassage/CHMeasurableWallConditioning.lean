@@ -62,26 +62,26 @@ mass, and gives the same conditional law. Source: Corwin–Hammond Definition
 2.3 and Lemma 5.10; scalar extension
 `ch_bridge_compact_wall_clearance_ae`, positivity `ordered_bridge_above_wall_pos`. -/
 theorem ch_bridge_product_measurable_wall_conditioning (T : ℝ≥0) (hT : (0 : ℝ) < T)
-    (n : ℕ) (x y : Fin (n+1) → ℝ) (hx : StrictMono x) (hy : StrictMono y)
+    (n : ℕ) (x y : Fin (n + 1) → ℝ) (hx : StrictMono x) (hy : StrictMono y)
     (S : Set (Icc (0 : ℝ) (T : ℝ))) (hS : IsCompact S)
     (f : Icc (0 : ℝ) (T : ℝ) → ℝ)
     (g : C(Icc (0 : ℝ) (T : ℝ), ℝ)) (hfg : ∀ t, f t ≤ g t)
     (hxg : g ⟨0, le_rfl, hT.le⟩ < x 0) (hyg : g ⟨T, hT.le, le_rfl⟩ < y 0) :
     let μ := Measure.pi fun i => (brownianBridgeLaw hT (x i) (y i) standardWienerPathLaw :
       Measure C(Icc (0 : ℝ) (T : ℝ), ℝ))
-    let A : Set (Fin (n+1) → C(Icc (0 : ℝ) (T : ℝ), ℝ)) :=
+    let A : Set (Fin (n + 1) → C(Icc (0 : ℝ) (T : ℝ), ℝ)) :=
       {p | (∀ t ∈ S, StrictMono (fun i => p i t)) ∧ ∀ t ∈ S, f t < p 0 t}
-    let B : Set (Fin (n+1) → C(Icc (0 : ℝ) (T : ℝ), ℝ)) :=
+    let B : Set (Fin (n + 1) → C(Icc (0 : ℝ) (T : ℝ), ℝ)) :=
       {p | (∀ t ∈ S, StrictMono (fun i => p i t)) ∧
         ∃ δ : ℝ, 0 < δ ∧ ∀ t ∈ S, f t + δ ≤ p 0 t}
     MeasurableSet B ∧ NullMeasurableSet A μ ∧ A =ᵐ[μ] B ∧ 0 < μ A ∧ cond μ A = cond μ B := by
   classical
-  let ν := fun i : Fin (n+1) => (brownianBridgeLaw hT (x i) (y i) standardWienerPathLaw :
+  let ν := fun i : Fin (n + 1) => (brownianBridgeLaw hT (x i) (y i) standardWienerPathLaw :
     Measure C(Icc (0 : ℝ) (T : ℝ), ℝ))
   let μ := Measure.pi ν
-  let A : Set (Fin (n+1) → C(Icc (0 : ℝ) (T : ℝ), ℝ)) :=
+  let A : Set (Fin (n + 1) → C(Icc (0 : ℝ) (T : ℝ), ℝ)) :=
     {p | (∀ t ∈ S, StrictMono (fun i => p i t)) ∧ ∀ t ∈ S, f t < p 0 t}
-  let B : Set (Fin (n+1) → C(Icc (0 : ℝ) (T : ℝ), ℝ)) :=
+  let B : Set (Fin (n + 1) → C(Icc (0 : ℝ) (T : ℝ), ℝ)) :=
     {p | (∀ t ∈ S, StrictMono (fun i => p i t)) ∧
       ∃ δ : ℝ, 0 < δ ∧ ∀ t ∈ S, f t + δ ≤ p 0 t}
   -- Compactness makes row order Borel, and uniform wall clearance is Borel.

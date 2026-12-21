@@ -146,7 +146,7 @@ private theorem walkBridgeObservationLaw_eq_uniform_map {m k : ℕ} (x a : ℝ)
   ext S hS
   change (∑ e ∈ B, (B.card : ℝ≥0∞)⁻¹ • Measure.dirac (f e)) S =
     ((uniformOn (B : Set (Fin m → Bool))).map f) S
-  rw [Measure.sum_apply _ _ S, Measure.map_apply Measurable.of_discrete hS,
+  rw [_root_.sum_apply _ _ S, Measure.map_apply Measurable.of_discrete hS,
     uniformOn, cond_apply B.measurableSet, Measure.count_apply_finset]
   have he : (B : Set (Fin m → Bool)) ∩ f ⁻¹' S =
       (↑(B.filter (fun e => f e ∈ S)) : Set (Fin m → Bool)) := by

@@ -370,8 +370,7 @@ theorem equispaced_drift_conditioned_prefix_test {n : ℕ} (T : ℝ≥0)
   -- The density theorem transfers integrability and the integral together.
   refine ⟨hf, ?_, ?_⟩
   · exact ((integrable_withDensity_iff_integrable_smul' hd htop).1 hf').congr hpoint
-  ·
-    rw [equispaced_drift_conditioned_prefix_density T hT x r hr,
+  · rw [equispaced_drift_conditioned_prefix_density T hT x r hr,
       withDensity_indicator (show MeasurableSet (brownianChamberSurvival (n := n) T) from
         measurableSet_ordered_paths)]
     change (∫ p, f p ∂((brownianChamberPathsKernel n T x.1).restrict (brownianChamberSurvival
