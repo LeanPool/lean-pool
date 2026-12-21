@@ -30,192 +30,37 @@ theorem checked : EN.Certificate.DataOnlyMerge.mergeCollected
       rows := by
   have leftEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows.drop
     21466).take 304) = leftDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows, leftDataWindow,
-      List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage040.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage042.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage070.rows) 20992 474 304
-        EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.prefixLength041
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage041.rows_length,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage042.rows_length,
-          Nat.reduceAdd] using
-          (show 474 + 304 ≤ 1024 from by decide))
+    rw [Merge08Part0002DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage).drop (512 * 41 + 474)).take 304 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage 41 474 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0002DataTable.fullPages.drop 43)
+      Merge08Part0002DataTable.lastPage
+    change (((Merge08Part0002DataPage041.rows ++
+        (Merge08Part0002DataPage042.rows ++ remaining)).drop 474).take 304) = _
+    rw [← List.append_assoc]
+    refine (DataOnlyMerge.takeWithinPage (Merge08Part0002DataPage041.rows ++
+      Merge08Part0002DataPage042.rows) remaining 474 304 ?_).trans ?_
+    · simpa only [List.length_append, Merge08Part0002DataPage041.rows_length,
+        Merge08Part0002DataPage042.rows_length, Nat.reduceAdd] using
+        (show 474 + 304 ≤ 1024 from by decide)
+    · rfl
   have rightEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows.drop
     27648).take 512) = rightDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows,
-      rightDataWindow, List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage053.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage054.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage070.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage071.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage072.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage073.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage074.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage075.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage076.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage077.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage078.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage079.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage080.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage081.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage082.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage083.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage084.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage085.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage086.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage087.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage088.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage089.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage090.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage091.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage092.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage093.rows) 27648 0 512
-        EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.prefixLength054
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage054.rows_length,
-          Nat.reduceAdd] using
-          (show 0 + 512 ≤ 512 from by decide))
+    rw [Merge08Part0003DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage).drop (512 * 54 + 0)).take 512 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage 54 0 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0003DataTable.fullPages.drop 55)
+      Merge08Part0003DataTable.lastPage
+    change (((Merge08Part0003DataPage054.rows ++ remaining).drop 0).take 512) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0003DataPage054.rows
+      remaining 0 512 ?_).trans ?_
+    · simpa only [Merge08Part0003DataPage054.rows_length] using
+        (show 0 + 512 ≤ 512 from by decide)
+    · rfl
   exact (EN.Certificate.DataOnlyMerge.congrArg₂ (EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 816) leftEq rightEq).trans dataChecked
 
@@ -230,192 +75,37 @@ theorem checked : EN.Certificate.DataOnlyMerge.mergeCollected
       rows := by
   have leftEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows.drop
     21770).take 323) = leftDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows, leftDataWindow,
-      List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage041.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage043.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage070.rows) 21504 266 323
-        EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.prefixLength042
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage042.rows_length,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage043.rows_length,
-          Nat.reduceAdd] using
-          (show 266 + 323 ≤ 1024 from by decide))
+    rw [Merge08Part0002DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage).drop (512 * 42 + 266)).take 323 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage 42 266 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0002DataTable.fullPages.drop 44)
+      Merge08Part0002DataTable.lastPage
+    change (((Merge08Part0002DataPage042.rows ++
+        (Merge08Part0002DataPage043.rows ++ remaining)).drop 266).take 323) = _
+    rw [← List.append_assoc]
+    refine (DataOnlyMerge.takeWithinPage (Merge08Part0002DataPage042.rows ++
+      Merge08Part0002DataPage043.rows) remaining 266 323 ?_).trans ?_
+    · simpa only [List.length_append, Merge08Part0002DataPage042.rows_length,
+        Merge08Part0002DataPage043.rows_length, Nat.reduceAdd] using
+        (show 266 + 323 ≤ 1024 from by decide)
+    · rfl
   have rightEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows.drop
     28160).take 512) = rightDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows,
-      rightDataWindow, List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage054.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage055.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage070.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage071.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage072.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage073.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage074.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage075.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage076.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage077.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage078.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage079.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage080.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage081.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage082.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage083.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage084.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage085.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage086.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage087.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage088.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage089.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage090.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage091.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage092.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage093.rows) 28160 0 512
-        EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.prefixLength055
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage055.rows_length,
-          Nat.reduceAdd] using
-          (show 0 + 512 ≤ 512 from by decide))
+    rw [Merge08Part0003DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage).drop (512 * 55 + 0)).take 512 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage 55 0 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0003DataTable.fullPages.drop 56)
+      Merge08Part0003DataTable.lastPage
+    change (((Merge08Part0003DataPage055.rows ++ remaining).drop 0).take 512) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0003DataPage055.rows
+      remaining 0 512 ?_).trans ?_
+    · simpa only [Merge08Part0003DataPage055.rows_length] using
+        (show 0 + 512 ≤ 512 from by decide)
+    · rfl
   exact (EN.Certificate.DataOnlyMerge.congrArg₂ (EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 835) leftEq rightEq).trans dataChecked
 
@@ -430,191 +120,34 @@ theorem checked : EN.Certificate.DataOnlyMerge.mergeCollected
       rows := by
   have leftEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows.drop
     22093).take 398) = leftDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows, leftDataWindow,
-      List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage042.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage043.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage070.rows) 22016 77 398
-        EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.prefixLength043
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage043.rows_length,
-          Nat.reduceAdd] using
-          (show 77 + 398 ≤ 512 from by decide))
+    rw [Merge08Part0002DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage).drop (512 * 43 + 77)).take 398 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage 43 77 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0002DataTable.fullPages.drop 44)
+      Merge08Part0002DataTable.lastPage
+    change (((Merge08Part0002DataPage043.rows ++ remaining).drop 77).take 398) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0002DataPage043.rows
+      remaining 77 398 ?_).trans ?_
+    · simpa only [Merge08Part0002DataPage043.rows_length] using
+        (show 77 + 398 ≤ 512 from by decide)
+    · rfl
   have rightEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows.drop
     28672).take 512) = rightDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows,
-      rightDataWindow, List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage055.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage056.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage070.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage071.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage072.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage073.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage074.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage075.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage076.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage077.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage078.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage079.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage080.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage081.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage082.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage083.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage084.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage085.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage086.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage087.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage088.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage089.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage090.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage091.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage092.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage093.rows) 28672 0 512
-        EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.prefixLength056
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage056.rows_length,
-          Nat.reduceAdd] using
-          (show 0 + 512 ≤ 512 from by decide))
+    rw [Merge08Part0003DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage).drop (512 * 56 + 0)).take 512 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage 56 0 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0003DataTable.fullPages.drop 57)
+      Merge08Part0003DataTable.lastPage
+    change (((Merge08Part0003DataPage056.rows ++ remaining).drop 0).take 512) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0003DataPage056.rows
+      remaining 0 512 ?_).trans ?_
+    · simpa only [Merge08Part0003DataPage056.rows_length] using
+        (show 0 + 512 ≤ 512 from by decide)
+    · rfl
   exact (EN.Certificate.DataOnlyMerge.congrArg₂ (EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 910) leftEq rightEq).trans dataChecked
 
@@ -629,192 +162,37 @@ theorem checked : EN.Certificate.DataOnlyMerge.mergeCollected
       rows := by
   have leftEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows.drop
     22491).take 426) = leftDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows, leftDataWindow,
-      List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage042.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage044.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage070.rows) 22016 475 426
-        EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.prefixLength043
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage043.rows_length,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage044.rows_length,
-          Nat.reduceAdd] using
-          (show 475 + 426 ≤ 1024 from by decide))
+    rw [Merge08Part0002DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage).drop (512 * 43 + 475)).take 426 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage 43 475 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0002DataTable.fullPages.drop 45)
+      Merge08Part0002DataTable.lastPage
+    change (((Merge08Part0002DataPage043.rows ++
+        (Merge08Part0002DataPage044.rows ++ remaining)).drop 475).take 426) = _
+    rw [← List.append_assoc]
+    refine (DataOnlyMerge.takeWithinPage (Merge08Part0002DataPage043.rows ++
+      Merge08Part0002DataPage044.rows) remaining 475 426 ?_).trans ?_
+    · simpa only [List.length_append, Merge08Part0002DataPage043.rows_length,
+        Merge08Part0002DataPage044.rows_length, Nat.reduceAdd] using
+        (show 475 + 426 ≤ 1024 from by decide)
+    · rfl
   have rightEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows.drop
     29184).take 512) = rightDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows,
-      rightDataWindow, List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage056.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage057.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage070.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage071.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage072.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage073.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage074.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage075.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage076.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage077.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage078.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage079.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage080.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage081.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage082.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage083.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage084.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage085.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage086.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage087.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage088.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage089.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage090.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage091.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage092.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage093.rows) 29184 0 512
-        EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.prefixLength057
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage057.rows_length,
-          Nat.reduceAdd] using
-          (show 0 + 512 ≤ 512 from by decide))
+    rw [Merge08Part0003DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage).drop (512 * 57 + 0)).take 512 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage 57 0 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0003DataTable.fullPages.drop 58)
+      Merge08Part0003DataTable.lastPage
+    change (((Merge08Part0003DataPage057.rows ++ remaining).drop 0).take 512) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0003DataPage057.rows
+      remaining 0 512 ?_).trans ?_
+    · simpa only [Merge08Part0003DataPage057.rows_length] using
+        (show 0 + 512 ≤ 512 from by decide)
+    · rfl
   exact (EN.Certificate.DataOnlyMerge.congrArg₂ (EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 938) leftEq rightEq).trans dataChecked
 
@@ -829,192 +207,37 @@ theorem checked : EN.Certificate.DataOnlyMerge.mergeCollected
       rows := by
   have leftEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows.drop
     22917).take 345) = leftDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows, leftDataWindow,
-      List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage043.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage045.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage070.rows) 22528 389 345
-        EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.prefixLength044
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage044.rows_length,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage045.rows_length,
-          Nat.reduceAdd] using
-          (show 389 + 345 ≤ 1024 from by decide))
+    rw [Merge08Part0002DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage).drop (512 * 44 + 389)).take 345 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage 44 389 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0002DataTable.fullPages.drop 46)
+      Merge08Part0002DataTable.lastPage
+    change (((Merge08Part0002DataPage044.rows ++
+        (Merge08Part0002DataPage045.rows ++ remaining)).drop 389).take 345) = _
+    rw [← List.append_assoc]
+    refine (DataOnlyMerge.takeWithinPage (Merge08Part0002DataPage044.rows ++
+      Merge08Part0002DataPage045.rows) remaining 389 345 ?_).trans ?_
+    · simpa only [List.length_append, Merge08Part0002DataPage044.rows_length,
+        Merge08Part0002DataPage045.rows_length, Nat.reduceAdd] using
+        (show 389 + 345 ≤ 1024 from by decide)
+    · rfl
   have rightEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows.drop
     29696).take 512) = rightDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows,
-      rightDataWindow, List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage057.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage058.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage070.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage071.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage072.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage073.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage074.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage075.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage076.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage077.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage078.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage079.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage080.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage081.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage082.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage083.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage084.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage085.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage086.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage087.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage088.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage089.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage090.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage091.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage092.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage093.rows) 29696 0 512
-        EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.prefixLength058
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage058.rows_length,
-          Nat.reduceAdd] using
-          (show 0 + 512 ≤ 512 from by decide))
+    rw [Merge08Part0003DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage).drop (512 * 58 + 0)).take 512 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage 58 0 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0003DataTable.fullPages.drop 59)
+      Merge08Part0003DataTable.lastPage
+    change (((Merge08Part0003DataPage058.rows ++ remaining).drop 0).take 512) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0003DataPage058.rows
+      remaining 0 512 ?_).trans ?_
+    · simpa only [Merge08Part0003DataPage058.rows_length] using
+        (show 0 + 512 ≤ 512 from by decide)
+    · rfl
   exact (EN.Certificate.DataOnlyMerge.congrArg₂ (EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 857) leftEq rightEq).trans dataChecked
 
@@ -1029,192 +252,37 @@ theorem checked : EN.Certificate.DataOnlyMerge.mergeCollected
       rows := by
   have leftEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows.drop
     23262).take 323) = leftDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows, leftDataWindow,
-      List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage044.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage046.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage070.rows) 23040 222 323
-        EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.prefixLength045
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage045.rows_length,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage046.rows_length,
-          Nat.reduceAdd] using
-          (show 222 + 323 ≤ 1024 from by decide))
+    rw [Merge08Part0002DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage).drop (512 * 45 + 222)).take 323 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage 45 222 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0002DataTable.fullPages.drop 47)
+      Merge08Part0002DataTable.lastPage
+    change (((Merge08Part0002DataPage045.rows ++
+        (Merge08Part0002DataPage046.rows ++ remaining)).drop 222).take 323) = _
+    rw [← List.append_assoc]
+    refine (DataOnlyMerge.takeWithinPage (Merge08Part0002DataPage045.rows ++
+      Merge08Part0002DataPage046.rows) remaining 222 323 ?_).trans ?_
+    · simpa only [List.length_append, Merge08Part0002DataPage045.rows_length,
+        Merge08Part0002DataPage046.rows_length, Nat.reduceAdd] using
+        (show 222 + 323 ≤ 1024 from by decide)
+    · rfl
   have rightEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows.drop
     30208).take 512) = rightDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows,
-      rightDataWindow, List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage058.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage059.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage070.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage071.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage072.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage073.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage074.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage075.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage076.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage077.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage078.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage079.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage080.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage081.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage082.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage083.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage084.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage085.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage086.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage087.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage088.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage089.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage090.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage091.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage092.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage093.rows) 30208 0 512
-        EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.prefixLength059
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage059.rows_length,
-          Nat.reduceAdd] using
-          (show 0 + 512 ≤ 512 from by decide))
+    rw [Merge08Part0003DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage).drop (512 * 59 + 0)).take 512 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage 59 0 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0003DataTable.fullPages.drop 60)
+      Merge08Part0003DataTable.lastPage
+    change (((Merge08Part0003DataPage059.rows ++ remaining).drop 0).take 512) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0003DataPage059.rows
+      remaining 0 512 ?_).trans ?_
+    · simpa only [Merge08Part0003DataPage059.rows_length] using
+        (show 0 + 512 ≤ 512 from by decide)
+    · rfl
   exact (EN.Certificate.DataOnlyMerge.congrArg₂ (EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 835) leftEq rightEq).trans dataChecked
 
@@ -1229,191 +297,34 @@ theorem checked : EN.Certificate.DataOnlyMerge.mergeCollected
       rows := by
   have leftEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows.drop
     23585).take 318) = leftDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows, leftDataWindow,
-      List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage045.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage046.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage070.rows) 23552 33 318
-        EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.prefixLength046
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage046.rows_length,
-          Nat.reduceAdd] using
-          (show 33 + 318 ≤ 512 from by decide))
+    rw [Merge08Part0002DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage).drop (512 * 46 + 33)).take 318 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage 46 33 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0002DataTable.fullPages.drop 47)
+      Merge08Part0002DataTable.lastPage
+    change (((Merge08Part0002DataPage046.rows ++ remaining).drop 33).take 318) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0002DataPage046.rows
+      remaining 33 318 ?_).trans ?_
+    · simpa only [Merge08Part0002DataPage046.rows_length] using
+        (show 33 + 318 ≤ 512 from by decide)
+    · rfl
   have rightEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows.drop
     30720).take 512) = rightDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows,
-      rightDataWindow, List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage059.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage060.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage070.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage071.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage072.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage073.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage074.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage075.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage076.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage077.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage078.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage079.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage080.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage081.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage082.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage083.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage084.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage085.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage086.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage087.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage088.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage089.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage090.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage091.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage092.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage093.rows) 30720 0 512
-        EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.prefixLength060
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage060.rows_length,
-          Nat.reduceAdd] using
-          (show 0 + 512 ≤ 512 from by decide))
+    rw [Merge08Part0003DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage).drop (512 * 60 + 0)).take 512 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage 60 0 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0003DataTable.fullPages.drop 61)
+      Merge08Part0003DataTable.lastPage
+    change (((Merge08Part0003DataPage060.rows ++ remaining).drop 0).take 512) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0003DataPage060.rows
+      remaining 0 512 ?_).trans ?_
+    · simpa only [Merge08Part0003DataPage060.rows_length] using
+        (show 0 + 512 ≤ 512 from by decide)
+    · rfl
   exact (EN.Certificate.DataOnlyMerge.congrArg₂ (EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 830) leftEq rightEq).trans dataChecked
 
@@ -1428,192 +339,37 @@ theorem checked : EN.Certificate.DataOnlyMerge.mergeCollected
       rows := by
   have leftEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows.drop
     23903).take 356) = leftDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows, leftDataWindow,
-      List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage045.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage047.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage070.rows) 23552 351 356
-        EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.prefixLength046
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage046.rows_length,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage047.rows_length,
-          Nat.reduceAdd] using
-          (show 351 + 356 ≤ 1024 from by decide))
+    rw [Merge08Part0002DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage).drop (512 * 46 + 351)).take 356 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage 46 351 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0002DataTable.fullPages.drop 48)
+      Merge08Part0002DataTable.lastPage
+    change (((Merge08Part0002DataPage046.rows ++
+        (Merge08Part0002DataPage047.rows ++ remaining)).drop 351).take 356) = _
+    rw [← List.append_assoc]
+    refine (DataOnlyMerge.takeWithinPage (Merge08Part0002DataPage046.rows ++
+      Merge08Part0002DataPage047.rows) remaining 351 356 ?_).trans ?_
+    · simpa only [List.length_append, Merge08Part0002DataPage046.rows_length,
+        Merge08Part0002DataPage047.rows_length, Nat.reduceAdd] using
+        (show 351 + 356 ≤ 1024 from by decide)
+    · rfl
   have rightEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows.drop
     31232).take 512) = rightDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows,
-      rightDataWindow, List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage060.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage061.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage070.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage071.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage072.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage073.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage074.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage075.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage076.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage077.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage078.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage079.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage080.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage081.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage082.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage083.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage084.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage085.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage086.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage087.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage088.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage089.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage090.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage091.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage092.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage093.rows) 31232 0 512
-        EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.prefixLength061
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage061.rows_length,
-          Nat.reduceAdd] using
-          (show 0 + 512 ≤ 512 from by decide))
+    rw [Merge08Part0003DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage).drop (512 * 61 + 0)).take 512 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage 61 0 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0003DataTable.fullPages.drop 62)
+      Merge08Part0003DataTable.lastPage
+    change (((Merge08Part0003DataPage061.rows ++ remaining).drop 0).take 512) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0003DataPage061.rows
+      remaining 0 512 ?_).trans ?_
+    · simpa only [Merge08Part0003DataPage061.rows_length] using
+        (show 0 + 512 ≤ 512 from by decide)
+    · rfl
   exact (EN.Certificate.DataOnlyMerge.congrArg₂ (EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 868) leftEq rightEq).trans dataChecked
 
@@ -1633,191 +389,34 @@ theorem checked : EN.Certificate.DataOnlyMerge.mergeCollected
       rows := by
   have leftEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows.drop
     19102).take 311) = leftDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows, leftDataWindow,
-      List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage036.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage037.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage070.rows) 18944 158 311
-        EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.prefixLength037
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage037.rows_length,
-          Nat.reduceAdd] using
-          (show 158 + 311 ≤ 512 from by decide))
+    rw [Merge08Part0002DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage).drop (512 * 37 + 158)).take 311 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage 37 158 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0002DataTable.fullPages.drop 38)
+      Merge08Part0002DataTable.lastPage
+    change (((Merge08Part0002DataPage037.rows ++ remaining).drop 158).take 311) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0002DataPage037.rows
+      remaining 158 311 ?_).trans ?_
+    · simpa only [Merge08Part0002DataPage037.rows_length] using
+        (show 158 + 311 ≤ 512 from by decide)
+    · rfl
   have rightEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows.drop
     23552).take 512) = rightDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows,
-      rightDataWindow, List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage045.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage046.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage070.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage071.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage072.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage073.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage074.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage075.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage076.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage077.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage078.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage079.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage080.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage081.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage082.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage083.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage084.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage085.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage086.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage087.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage088.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage089.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage090.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage091.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage092.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage093.rows) 23552 0 512
-        EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.prefixLength046
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage046.rows_length,
-          Nat.reduceAdd] using
-          (show 0 + 512 ≤ 512 from by decide))
+    rw [Merge08Part0003DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage).drop (512 * 46 + 0)).take 512 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage 46 0 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0003DataTable.fullPages.drop 47)
+      Merge08Part0003DataTable.lastPage
+    change (((Merge08Part0003DataPage046.rows ++ remaining).drop 0).take 512) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0003DataPage046.rows
+      remaining 0 512 ?_).trans ?_
+    · simpa only [Merge08Part0003DataPage046.rows_length] using
+        (show 0 + 512 ≤ 512 from by decide)
+    · rfl
   exact (EN.Certificate.DataOnlyMerge.congrArg₂ (EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 823) leftEq rightEq).trans dataChecked
 
@@ -1832,192 +431,37 @@ theorem checked : EN.Certificate.DataOnlyMerge.mergeCollected
       rows := by
   have leftEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows.drop
     19413).take 357) = leftDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows, leftDataWindow,
-      List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage036.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage038.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage070.rows) 18944 469 357
-        EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.prefixLength037
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage037.rows_length,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage038.rows_length,
-          Nat.reduceAdd] using
-          (show 469 + 357 ≤ 1024 from by decide))
+    rw [Merge08Part0002DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage).drop (512 * 37 + 469)).take 357 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage 37 469 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0002DataTable.fullPages.drop 39)
+      Merge08Part0002DataTable.lastPage
+    change (((Merge08Part0002DataPage037.rows ++
+        (Merge08Part0002DataPage038.rows ++ remaining)).drop 469).take 357) = _
+    rw [← List.append_assoc]
+    refine (DataOnlyMerge.takeWithinPage (Merge08Part0002DataPage037.rows ++
+      Merge08Part0002DataPage038.rows) remaining 469 357 ?_).trans ?_
+    · simpa only [List.length_append, Merge08Part0002DataPage037.rows_length,
+        Merge08Part0002DataPage038.rows_length, Nat.reduceAdd] using
+        (show 469 + 357 ≤ 1024 from by decide)
+    · rfl
   have rightEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows.drop
     24064).take 512) = rightDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows,
-      rightDataWindow, List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage046.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage047.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage070.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage071.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage072.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage073.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage074.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage075.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage076.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage077.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage078.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage079.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage080.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage081.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage082.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage083.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage084.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage085.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage086.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage087.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage088.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage089.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage090.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage091.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage092.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage093.rows) 24064 0 512
-        EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.prefixLength047
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage047.rows_length,
-          Nat.reduceAdd] using
-          (show 0 + 512 ≤ 512 from by decide))
+    rw [Merge08Part0003DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage).drop (512 * 47 + 0)).take 512 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage 47 0 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0003DataTable.fullPages.drop 48)
+      Merge08Part0003DataTable.lastPage
+    change (((Merge08Part0003DataPage047.rows ++ remaining).drop 0).take 512) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0003DataPage047.rows
+      remaining 0 512 ?_).trans ?_
+    · simpa only [Merge08Part0003DataPage047.rows_length] using
+        (show 0 + 512 ≤ 512 from by decide)
+    · rfl
   exact (EN.Certificate.DataOnlyMerge.congrArg₂ (EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 869) leftEq rightEq).trans dataChecked
 
@@ -2032,192 +476,37 @@ theorem checked : EN.Certificate.DataOnlyMerge.mergeCollected
       rows := by
   have leftEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows.drop
     19770).take 269) = leftDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows, leftDataWindow,
-      List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage037.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage039.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage070.rows) 19456 314 269
-        EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.prefixLength038
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage038.rows_length,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage039.rows_length,
-          Nat.reduceAdd] using
-          (show 314 + 269 ≤ 1024 from by decide))
+    rw [Merge08Part0002DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage).drop (512 * 38 + 314)).take 269 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage 38 314 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0002DataTable.fullPages.drop 40)
+      Merge08Part0002DataTable.lastPage
+    change (((Merge08Part0002DataPage038.rows ++
+        (Merge08Part0002DataPage039.rows ++ remaining)).drop 314).take 269) = _
+    rw [← List.append_assoc]
+    refine (DataOnlyMerge.takeWithinPage (Merge08Part0002DataPage038.rows ++
+      Merge08Part0002DataPage039.rows) remaining 314 269 ?_).trans ?_
+    · simpa only [List.length_append, Merge08Part0002DataPage038.rows_length,
+        Merge08Part0002DataPage039.rows_length, Nat.reduceAdd] using
+        (show 314 + 269 ≤ 1024 from by decide)
+    · rfl
   have rightEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows.drop
     24576).take 512) = rightDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows,
-      rightDataWindow, List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage047.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage048.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage070.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage071.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage072.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage073.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage074.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage075.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage076.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage077.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage078.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage079.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage080.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage081.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage082.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage083.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage084.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage085.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage086.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage087.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage088.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage089.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage090.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage091.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage092.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage093.rows) 24576 0 512
-        EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.prefixLength048
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage048.rows_length,
-          Nat.reduceAdd] using
-          (show 0 + 512 ≤ 512 from by decide))
+    rw [Merge08Part0003DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage).drop (512 * 48 + 0)).take 512 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage 48 0 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0003DataTable.fullPages.drop 49)
+      Merge08Part0003DataTable.lastPage
+    change (((Merge08Part0003DataPage048.rows ++ remaining).drop 0).take 512) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0003DataPage048.rows
+      remaining 0 512 ?_).trans ?_
+    · simpa only [Merge08Part0003DataPage048.rows_length] using
+        (show 0 + 512 ≤ 512 from by decide)
+    · rfl
   exact (EN.Certificate.DataOnlyMerge.congrArg₂ (EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 781) leftEq rightEq).trans dataChecked
 
@@ -2232,191 +521,34 @@ theorem checked : EN.Certificate.DataOnlyMerge.mergeCollected
       rows := by
   have leftEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows.drop
     20039).take 266) = leftDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows, leftDataWindow,
-      List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage038.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage039.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage070.rows) 19968 71 266
-        EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.prefixLength039
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage039.rows_length,
-          Nat.reduceAdd] using
-          (show 71 + 266 ≤ 512 from by decide))
+    rw [Merge08Part0002DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage).drop (512 * 39 + 71)).take 266 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage 39 71 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0002DataTable.fullPages.drop 40)
+      Merge08Part0002DataTable.lastPage
+    change (((Merge08Part0002DataPage039.rows ++ remaining).drop 71).take 266) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0002DataPage039.rows
+      remaining 71 266 ?_).trans ?_
+    · simpa only [Merge08Part0002DataPage039.rows_length] using
+        (show 71 + 266 ≤ 512 from by decide)
+    · rfl
   have rightEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows.drop
     25088).take 512) = rightDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows,
-      rightDataWindow, List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage048.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage049.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage070.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage071.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage072.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage073.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage074.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage075.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage076.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage077.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage078.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage079.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage080.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage081.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage082.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage083.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage084.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage085.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage086.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage087.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage088.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage089.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage090.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage091.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage092.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage093.rows) 25088 0 512
-        EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.prefixLength049
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage049.rows_length,
-          Nat.reduceAdd] using
-          (show 0 + 512 ≤ 512 from by decide))
+    rw [Merge08Part0003DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage).drop (512 * 49 + 0)).take 512 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage 49 0 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0003DataTable.fullPages.drop 50)
+      Merge08Part0003DataTable.lastPage
+    change (((Merge08Part0003DataPage049.rows ++ remaining).drop 0).take 512) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0003DataPage049.rows
+      remaining 0 512 ?_).trans ?_
+    · simpa only [Merge08Part0003DataPage049.rows_length] using
+        (show 0 + 512 ≤ 512 from by decide)
+    · rfl
   exact (EN.Certificate.DataOnlyMerge.congrArg₂ (EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 778) leftEq rightEq).trans dataChecked
 
@@ -2431,192 +563,37 @@ theorem checked : EN.Certificate.DataOnlyMerge.mergeCollected
       rows := by
   have leftEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows.drop
     20305).take 308) = leftDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows, leftDataWindow,
-      List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage038.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage040.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage070.rows) 19968 337 308
-        EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.prefixLength039
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage039.rows_length,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage040.rows_length,
-          Nat.reduceAdd] using
-          (show 337 + 308 ≤ 1024 from by decide))
+    rw [Merge08Part0002DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage).drop (512 * 39 + 337)).take 308 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage 39 337 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0002DataTable.fullPages.drop 41)
+      Merge08Part0002DataTable.lastPage
+    change (((Merge08Part0002DataPage039.rows ++
+        (Merge08Part0002DataPage040.rows ++ remaining)).drop 337).take 308) = _
+    rw [← List.append_assoc]
+    refine (DataOnlyMerge.takeWithinPage (Merge08Part0002DataPage039.rows ++
+      Merge08Part0002DataPage040.rows) remaining 337 308 ?_).trans ?_
+    · simpa only [List.length_append, Merge08Part0002DataPage039.rows_length,
+        Merge08Part0002DataPage040.rows_length, Nat.reduceAdd] using
+        (show 337 + 308 ≤ 1024 from by decide)
+    · rfl
   have rightEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows.drop
     25600).take 512) = rightDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows,
-      rightDataWindow, List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage049.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage050.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage070.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage071.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage072.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage073.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage074.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage075.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage076.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage077.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage078.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage079.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage080.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage081.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage082.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage083.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage084.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage085.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage086.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage087.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage088.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage089.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage090.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage091.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage092.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage093.rows) 25600 0 512
-        EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.prefixLength050
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage050.rows_length,
-          Nat.reduceAdd] using
-          (show 0 + 512 ≤ 512 from by decide))
+    rw [Merge08Part0003DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage).drop (512 * 50 + 0)).take 512 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage 50 0 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0003DataTable.fullPages.drop 51)
+      Merge08Part0003DataTable.lastPage
+    change (((Merge08Part0003DataPage050.rows ++ remaining).drop 0).take 512) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0003DataPage050.rows
+      remaining 0 512 ?_).trans ?_
+    · simpa only [Merge08Part0003DataPage050.rows_length] using
+        (show 0 + 512 ≤ 512 from by decide)
+    · rfl
   exact (EN.Certificate.DataOnlyMerge.congrArg₂ (EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 820) leftEq rightEq).trans dataChecked
 
@@ -2631,191 +608,34 @@ theorem checked : EN.Certificate.DataOnlyMerge.mergeCollected
       rows := by
   have leftEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows.drop
     20613).take 198) = leftDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows, leftDataWindow,
-      List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage039.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage040.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage070.rows) 20480 133 198
-        EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.prefixLength040
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage040.rows_length,
-          Nat.reduceAdd] using
-          (show 133 + 198 ≤ 512 from by decide))
+    rw [Merge08Part0002DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage).drop (512 * 40 + 133)).take 198 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage 40 133 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0002DataTable.fullPages.drop 41)
+      Merge08Part0002DataTable.lastPage
+    change (((Merge08Part0002DataPage040.rows ++ remaining).drop 133).take 198) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0002DataPage040.rows
+      remaining 133 198 ?_).trans ?_
+    · simpa only [Merge08Part0002DataPage040.rows_length] using
+        (show 133 + 198 ≤ 512 from by decide)
+    · rfl
   have rightEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows.drop
     26112).take 512) = rightDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows,
-      rightDataWindow, List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage050.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage051.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage070.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage071.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage072.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage073.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage074.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage075.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage076.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage077.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage078.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage079.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage080.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage081.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage082.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage083.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage084.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage085.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage086.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage087.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage088.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage089.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage090.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage091.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage092.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage093.rows) 26112 0 512
-        EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.prefixLength051
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage051.rows_length,
-          Nat.reduceAdd] using
-          (show 0 + 512 ≤ 512 from by decide))
+    rw [Merge08Part0003DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage).drop (512 * 51 + 0)).take 512 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage 51 0 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0003DataTable.fullPages.drop 52)
+      Merge08Part0003DataTable.lastPage
+    change (((Merge08Part0003DataPage051.rows ++ remaining).drop 0).take 512) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0003DataPage051.rows
+      remaining 0 512 ?_).trans ?_
+    · simpa only [Merge08Part0003DataPage051.rows_length] using
+        (show 0 + 512 ≤ 512 from by decide)
+    · rfl
   exact (EN.Certificate.DataOnlyMerge.congrArg₂ (EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 710) leftEq rightEq).trans dataChecked
 
@@ -2830,192 +650,37 @@ theorem checked : EN.Certificate.DataOnlyMerge.mergeCollected
       rows := by
   have leftEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows.drop
     20811).take 313) = leftDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows, leftDataWindow,
-      List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage039.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage041.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage070.rows) 20480 331 313
-        EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.prefixLength040
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage040.rows_length,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage041.rows_length,
-          Nat.reduceAdd] using
-          (show 331 + 313 ≤ 1024 from by decide))
+    rw [Merge08Part0002DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage).drop (512 * 40 + 331)).take 313 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage 40 331 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0002DataTable.fullPages.drop 42)
+      Merge08Part0002DataTable.lastPage
+    change (((Merge08Part0002DataPage040.rows ++
+        (Merge08Part0002DataPage041.rows ++ remaining)).drop 331).take 313) = _
+    rw [← List.append_assoc]
+    refine (DataOnlyMerge.takeWithinPage (Merge08Part0002DataPage040.rows ++
+      Merge08Part0002DataPage041.rows) remaining 331 313 ?_).trans ?_
+    · simpa only [List.length_append, Merge08Part0002DataPage040.rows_length,
+        Merge08Part0002DataPage041.rows_length, Nat.reduceAdd] using
+        (show 331 + 313 ≤ 1024 from by decide)
+    · rfl
   have rightEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows.drop
     26624).take 512) = rightDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows,
-      rightDataWindow, List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage051.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage052.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage070.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage071.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage072.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage073.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage074.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage075.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage076.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage077.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage078.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage079.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage080.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage081.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage082.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage083.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage084.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage085.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage086.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage087.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage088.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage089.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage090.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage091.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage092.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage093.rows) 26624 0 512
-        EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.prefixLength052
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage052.rows_length,
-          Nat.reduceAdd] using
-          (show 0 + 512 ≤ 512 from by decide))
+    rw [Merge08Part0003DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage).drop (512 * 52 + 0)).take 512 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage 52 0 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0003DataTable.fullPages.drop 53)
+      Merge08Part0003DataTable.lastPage
+    change (((Merge08Part0003DataPage052.rows ++ remaining).drop 0).take 512) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0003DataPage052.rows
+      remaining 0 512 ?_).trans ?_
+    · simpa only [Merge08Part0003DataPage052.rows_length] using
+        (show 0 + 512 ≤ 512 from by decide)
+    · rfl
   exact (EN.Certificate.DataOnlyMerge.congrArg₂ (EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 825) leftEq rightEq).trans dataChecked
 
@@ -3030,191 +695,34 @@ theorem checked : EN.Certificate.DataOnlyMerge.mergeCollected
       rows := by
   have leftEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows.drop
     21124).take 342) = leftDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows, leftDataWindow,
-      List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage040.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage041.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage070.rows) 20992 132 342
-        EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.prefixLength041
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage041.rows_length,
-          Nat.reduceAdd] using
-          (show 132 + 342 ≤ 512 from by decide))
+    rw [Merge08Part0002DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage).drop (512 * 41 + 132)).take 342 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage 41 132 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0002DataTable.fullPages.drop 42)
+      Merge08Part0002DataTable.lastPage
+    change (((Merge08Part0002DataPage041.rows ++ remaining).drop 132).take 342) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0002DataPage041.rows
+      remaining 132 342 ?_).trans ?_
+    · simpa only [Merge08Part0002DataPage041.rows_length] using
+        (show 132 + 342 ≤ 512 from by decide)
+    · rfl
   have rightEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows.drop
     27136).take 512) = rightDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows,
-      rightDataWindow, List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage052.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage053.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage070.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage071.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage072.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage073.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage074.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage075.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage076.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage077.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage078.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage079.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage080.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage081.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage082.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage083.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage084.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage085.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage086.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage087.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage088.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage089.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage090.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage091.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage092.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage093.rows) 27136 0 512
-        EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.prefixLength053
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage053.rows_length,
-          Nat.reduceAdd] using
-          (show 0 + 512 ≤ 512 from by decide))
+    rw [Merge08Part0003DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage).drop (512 * 53 + 0)).take 512 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage 53 0 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0003DataTable.fullPages.drop 54)
+      Merge08Part0003DataTable.lastPage
+    change (((Merge08Part0003DataPage053.rows ++ remaining).drop 0).take 512) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0003DataPage053.rows
+      remaining 0 512 ?_).trans ?_
+    · simpa only [Merge08Part0003DataPage053.rows_length] using
+        (show 0 + 512 ≤ 512 from by decide)
+    · rfl
   exact (EN.Certificate.DataOnlyMerge.congrArg₂ (EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 854) leftEq rightEq).trans dataChecked
 
@@ -3234,192 +742,37 @@ theorem checked : EN.Certificate.DataOnlyMerge.mergeCollected
       rows := by
   have leftEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows.drop
     16066).take 353) = leftDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows, leftDataWindow,
-      List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage030.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage032.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage070.rows) 15872 194 353
-        EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.prefixLength031
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage031.rows_length,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage032.rows_length,
-          Nat.reduceAdd] using
-          (show 194 + 353 ≤ 1024 from by decide))
+    rw [Merge08Part0002DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage).drop (512 * 31 + 194)).take 353 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage 31 194 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0002DataTable.fullPages.drop 33)
+      Merge08Part0002DataTable.lastPage
+    change (((Merge08Part0002DataPage031.rows ++
+        (Merge08Part0002DataPage032.rows ++ remaining)).drop 194).take 353) = _
+    rw [← List.append_assoc]
+    refine (DataOnlyMerge.takeWithinPage (Merge08Part0002DataPage031.rows ++
+      Merge08Part0002DataPage032.rows) remaining 194 353 ?_).trans ?_
+    · simpa only [List.length_append, Merge08Part0002DataPage031.rows_length,
+        Merge08Part0002DataPage032.rows_length, Nat.reduceAdd] using
+        (show 194 + 353 ≤ 1024 from by decide)
+    · rfl
   have rightEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows.drop
     19456).take 512) = rightDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows,
-      rightDataWindow, List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage037.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage038.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage070.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage071.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage072.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage073.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage074.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage075.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage076.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage077.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage078.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage079.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage080.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage081.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage082.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage083.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage084.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage085.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage086.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage087.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage088.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage089.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage090.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage091.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage092.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage093.rows) 19456 0 512
-        EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.prefixLength038
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage038.rows_length,
-          Nat.reduceAdd] using
-          (show 0 + 512 ≤ 512 from by decide))
+    rw [Merge08Part0003DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage).drop (512 * 38 + 0)).take 512 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage 38 0 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0003DataTable.fullPages.drop 39)
+      Merge08Part0003DataTable.lastPage
+    change (((Merge08Part0003DataPage038.rows ++ remaining).drop 0).take 512) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0003DataPage038.rows
+      remaining 0 512 ?_).trans ?_
+    · simpa only [Merge08Part0003DataPage038.rows_length] using
+        (show 0 + 512 ≤ 512 from by decide)
+    · rfl
   exact (EN.Certificate.DataOnlyMerge.congrArg₂ (EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 865) leftEq rightEq).trans dataChecked
 
@@ -3434,191 +787,34 @@ theorem checked : EN.Certificate.DataOnlyMerge.mergeCollected
       rows := by
   have leftEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows.drop
     16419).take 411) = leftDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows, leftDataWindow,
-      List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage031.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage032.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage070.rows) 16384 35 411
-        EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.prefixLength032
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage032.rows_length,
-          Nat.reduceAdd] using
-          (show 35 + 411 ≤ 512 from by decide))
+    rw [Merge08Part0002DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage).drop (512 * 32 + 35)).take 411 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage 32 35 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0002DataTable.fullPages.drop 33)
+      Merge08Part0002DataTable.lastPage
+    change (((Merge08Part0002DataPage032.rows ++ remaining).drop 35).take 411) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0002DataPage032.rows
+      remaining 35 411 ?_).trans ?_
+    · simpa only [Merge08Part0002DataPage032.rows_length] using
+        (show 35 + 411 ≤ 512 from by decide)
+    · rfl
   have rightEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows.drop
     19968).take 512) = rightDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows,
-      rightDataWindow, List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage038.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage039.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage070.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage071.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage072.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage073.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage074.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage075.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage076.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage077.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage078.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage079.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage080.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage081.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage082.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage083.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage084.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage085.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage086.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage087.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage088.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage089.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage090.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage091.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage092.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage093.rows) 19968 0 512
-        EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.prefixLength039
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage039.rows_length,
-          Nat.reduceAdd] using
-          (show 0 + 512 ≤ 512 from by decide))
+    rw [Merge08Part0003DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage).drop (512 * 39 + 0)).take 512 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage 39 0 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0003DataTable.fullPages.drop 40)
+      Merge08Part0003DataTable.lastPage
+    change (((Merge08Part0003DataPage039.rows ++ remaining).drop 0).take 512) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0003DataPage039.rows
+      remaining 0 512 ?_).trans ?_
+    · simpa only [Merge08Part0003DataPage039.rows_length] using
+        (show 0 + 512 ≤ 512 from by decide)
+    · rfl
   exact (EN.Certificate.DataOnlyMerge.congrArg₂ (EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 923) leftEq rightEq).trans dataChecked
 
@@ -3633,192 +829,37 @@ theorem checked : EN.Certificate.DataOnlyMerge.mergeCollected
       rows := by
   have leftEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows.drop
     16830).take 445) = leftDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows, leftDataWindow,
-      List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage031.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage033.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage070.rows) 16384 446 445
-        EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.prefixLength032
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage032.rows_length,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage033.rows_length,
-          Nat.reduceAdd] using
-          (show 446 + 445 ≤ 1024 from by decide))
+    rw [Merge08Part0002DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage).drop (512 * 32 + 446)).take 445 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage 32 446 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0002DataTable.fullPages.drop 34)
+      Merge08Part0002DataTable.lastPage
+    change (((Merge08Part0002DataPage032.rows ++
+        (Merge08Part0002DataPage033.rows ++ remaining)).drop 446).take 445) = _
+    rw [← List.append_assoc]
+    refine (DataOnlyMerge.takeWithinPage (Merge08Part0002DataPage032.rows ++
+      Merge08Part0002DataPage033.rows) remaining 446 445 ?_).trans ?_
+    · simpa only [List.length_append, Merge08Part0002DataPage032.rows_length,
+        Merge08Part0002DataPage033.rows_length, Nat.reduceAdd] using
+        (show 446 + 445 ≤ 1024 from by decide)
+    · rfl
   have rightEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows.drop
     20480).take 512) = rightDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows,
-      rightDataWindow, List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage039.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage040.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage070.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage071.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage072.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage073.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage074.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage075.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage076.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage077.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage078.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage079.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage080.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage081.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage082.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage083.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage084.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage085.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage086.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage087.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage088.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage089.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage090.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage091.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage092.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage093.rows) 20480 0 512
-        EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.prefixLength040
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage040.rows_length,
-          Nat.reduceAdd] using
-          (show 0 + 512 ≤ 512 from by decide))
+    rw [Merge08Part0003DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage).drop (512 * 40 + 0)).take 512 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage 40 0 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0003DataTable.fullPages.drop 41)
+      Merge08Part0003DataTable.lastPage
+    change (((Merge08Part0003DataPage040.rows ++ remaining).drop 0).take 512) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0003DataPage040.rows
+      remaining 0 512 ?_).trans ?_
+    · simpa only [Merge08Part0003DataPage040.rows_length] using
+        (show 0 + 512 ≤ 512 from by decide)
+    · rfl
   exact (EN.Certificate.DataOnlyMerge.congrArg₂ (EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 957) leftEq rightEq).trans dataChecked
 
@@ -3833,192 +874,37 @@ theorem checked : EN.Certificate.DataOnlyMerge.mergeCollected
       rows := by
   have leftEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows.drop
     17275).take 354) = leftDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows, leftDataWindow,
-      List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage032.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage034.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage070.rows) 16896 379 354
-        EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.prefixLength033
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage033.rows_length,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage034.rows_length,
-          Nat.reduceAdd] using
-          (show 379 + 354 ≤ 1024 from by decide))
+    rw [Merge08Part0002DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage).drop (512 * 33 + 379)).take 354 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage 33 379 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0002DataTable.fullPages.drop 35)
+      Merge08Part0002DataTable.lastPage
+    change (((Merge08Part0002DataPage033.rows ++
+        (Merge08Part0002DataPage034.rows ++ remaining)).drop 379).take 354) = _
+    rw [← List.append_assoc]
+    refine (DataOnlyMerge.takeWithinPage (Merge08Part0002DataPage033.rows ++
+      Merge08Part0002DataPage034.rows) remaining 379 354 ?_).trans ?_
+    · simpa only [List.length_append, Merge08Part0002DataPage033.rows_length,
+        Merge08Part0002DataPage034.rows_length, Nat.reduceAdd] using
+        (show 379 + 354 ≤ 1024 from by decide)
+    · rfl
   have rightEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows.drop
     20992).take 512) = rightDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows,
-      rightDataWindow, List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage040.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage041.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage070.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage071.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage072.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage073.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage074.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage075.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage076.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage077.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage078.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage079.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage080.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage081.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage082.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage083.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage084.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage085.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage086.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage087.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage088.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage089.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage090.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage091.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage092.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage093.rows) 20992 0 512
-        EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.prefixLength041
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage041.rows_length,
-          Nat.reduceAdd] using
-          (show 0 + 512 ≤ 512 from by decide))
+    rw [Merge08Part0003DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage).drop (512 * 41 + 0)).take 512 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage 41 0 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0003DataTable.fullPages.drop 42)
+      Merge08Part0003DataTable.lastPage
+    change (((Merge08Part0003DataPage041.rows ++ remaining).drop 0).take 512) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0003DataPage041.rows
+      remaining 0 512 ?_).trans ?_
+    · simpa only [Merge08Part0003DataPage041.rows_length] using
+        (show 0 + 512 ≤ 512 from by decide)
+    · rfl
   exact (EN.Certificate.DataOnlyMerge.congrArg₂ (EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 866) leftEq rightEq).trans dataChecked
 
@@ -4033,192 +919,37 @@ theorem checked : EN.Certificate.DataOnlyMerge.mergeCollected
       rows := by
   have leftEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows.drop
     17629).take 415) = leftDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows, leftDataWindow,
-      List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage033.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage035.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage070.rows) 17408 221 415
-        EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.prefixLength034
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage034.rows_length,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage035.rows_length,
-          Nat.reduceAdd] using
-          (show 221 + 415 ≤ 1024 from by decide))
+    rw [Merge08Part0002DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage).drop (512 * 34 + 221)).take 415 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage 34 221 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0002DataTable.fullPages.drop 36)
+      Merge08Part0002DataTable.lastPage
+    change (((Merge08Part0002DataPage034.rows ++
+        (Merge08Part0002DataPage035.rows ++ remaining)).drop 221).take 415) = _
+    rw [← List.append_assoc]
+    refine (DataOnlyMerge.takeWithinPage (Merge08Part0002DataPage034.rows ++
+      Merge08Part0002DataPage035.rows) remaining 221 415 ?_).trans ?_
+    · simpa only [List.length_append, Merge08Part0002DataPage034.rows_length,
+        Merge08Part0002DataPage035.rows_length, Nat.reduceAdd] using
+        (show 221 + 415 ≤ 1024 from by decide)
+    · rfl
   have rightEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows.drop
     21504).take 512) = rightDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows,
-      rightDataWindow, List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage041.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage042.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage070.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage071.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage072.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage073.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage074.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage075.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage076.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage077.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage078.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage079.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage080.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage081.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage082.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage083.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage084.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage085.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage086.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage087.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage088.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage089.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage090.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage091.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage092.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage093.rows) 21504 0 512
-        EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.prefixLength042
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage042.rows_length,
-          Nat.reduceAdd] using
-          (show 0 + 512 ≤ 512 from by decide))
+    rw [Merge08Part0003DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage).drop (512 * 42 + 0)).take 512 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage 42 0 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0003DataTable.fullPages.drop 43)
+      Merge08Part0003DataTable.lastPage
+    change (((Merge08Part0003DataPage042.rows ++ remaining).drop 0).take 512) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0003DataPage042.rows
+      remaining 0 512 ?_).trans ?_
+    · simpa only [Merge08Part0003DataPage042.rows_length] using
+        (show 0 + 512 ≤ 512 from by decide)
+    · rfl
   exact (EN.Certificate.DataOnlyMerge.congrArg₂ (EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 927) leftEq rightEq).trans dataChecked
 
@@ -4233,192 +964,37 @@ theorem checked : EN.Certificate.DataOnlyMerge.mergeCollected
       rows := by
   have leftEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows.drop
     18044).take 420) = leftDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows, leftDataWindow,
-      List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage034.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage036.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage070.rows) 17920 124 420
-        EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.prefixLength035
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage035.rows_length,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage036.rows_length,
-          Nat.reduceAdd] using
-          (show 124 + 420 ≤ 1024 from by decide))
+    rw [Merge08Part0002DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage).drop (512 * 35 + 124)).take 420 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage 35 124 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0002DataTable.fullPages.drop 37)
+      Merge08Part0002DataTable.lastPage
+    change (((Merge08Part0002DataPage035.rows ++
+        (Merge08Part0002DataPage036.rows ++ remaining)).drop 124).take 420) = _
+    rw [← List.append_assoc]
+    refine (DataOnlyMerge.takeWithinPage (Merge08Part0002DataPage035.rows ++
+      Merge08Part0002DataPage036.rows) remaining 124 420 ?_).trans ?_
+    · simpa only [List.length_append, Merge08Part0002DataPage035.rows_length,
+        Merge08Part0002DataPage036.rows_length, Nat.reduceAdd] using
+        (show 124 + 420 ≤ 1024 from by decide)
+    · rfl
   have rightEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows.drop
     22016).take 512) = rightDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows,
-      rightDataWindow, List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage042.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage043.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage070.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage071.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage072.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage073.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage074.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage075.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage076.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage077.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage078.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage079.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage080.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage081.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage082.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage083.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage084.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage085.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage086.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage087.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage088.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage089.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage090.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage091.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage092.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage093.rows) 22016 0 512
-        EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.prefixLength043
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage043.rows_length,
-          Nat.reduceAdd] using
-          (show 0 + 512 ≤ 512 from by decide))
+    rw [Merge08Part0003DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage).drop (512 * 43 + 0)).take 512 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage 43 0 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0003DataTable.fullPages.drop 44)
+      Merge08Part0003DataTable.lastPage
+    change (((Merge08Part0003DataPage043.rows ++ remaining).drop 0).take 512) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0003DataPage043.rows
+      remaining 0 512 ?_).trans ?_
+    · simpa only [Merge08Part0003DataPage043.rows_length] using
+        (show 0 + 512 ≤ 512 from by decide)
+    · rfl
   exact (EN.Certificate.DataOnlyMerge.congrArg₂ (EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 932) leftEq rightEq).trans dataChecked
 
@@ -4433,191 +1009,34 @@ theorem checked : EN.Certificate.DataOnlyMerge.mergeCollected
       rows := by
   have leftEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows.drop
     18464).take 317) = leftDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows, leftDataWindow,
-      List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage035.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage036.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage070.rows) 18432 32 317
-        EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.prefixLength036
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage036.rows_length,
-          Nat.reduceAdd] using
-          (show 32 + 317 ≤ 512 from by decide))
+    rw [Merge08Part0002DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage).drop (512 * 36 + 32)).take 317 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage 36 32 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0002DataTable.fullPages.drop 37)
+      Merge08Part0002DataTable.lastPage
+    change (((Merge08Part0002DataPage036.rows ++ remaining).drop 32).take 317) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0002DataPage036.rows
+      remaining 32 317 ?_).trans ?_
+    · simpa only [Merge08Part0002DataPage036.rows_length] using
+        (show 32 + 317 ≤ 512 from by decide)
+    · rfl
   have rightEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows.drop
     22528).take 512) = rightDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows,
-      rightDataWindow, List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage043.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage044.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage070.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage071.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage072.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage073.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage074.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage075.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage076.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage077.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage078.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage079.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage080.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage081.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage082.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage083.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage084.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage085.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage086.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage087.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage088.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage089.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage090.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage091.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage092.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage093.rows) 22528 0 512
-        EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.prefixLength044
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage044.rows_length,
-          Nat.reduceAdd] using
-          (show 0 + 512 ≤ 512 from by decide))
+    rw [Merge08Part0003DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage).drop (512 * 44 + 0)).take 512 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage 44 0 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0003DataTable.fullPages.drop 45)
+      Merge08Part0003DataTable.lastPage
+    change (((Merge08Part0003DataPage044.rows ++ remaining).drop 0).take 512) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0003DataPage044.rows
+      remaining 0 512 ?_).trans ?_
+    · simpa only [Merge08Part0003DataPage044.rows_length] using
+        (show 0 + 512 ≤ 512 from by decide)
+    · rfl
   exact (EN.Certificate.DataOnlyMerge.congrArg₂ (EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 829) leftEq rightEq).trans dataChecked
 
@@ -4632,192 +1051,37 @@ theorem checked : EN.Certificate.DataOnlyMerge.mergeCollected
       rows := by
   have leftEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows.drop
     18781).take 321) = leftDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows, leftDataWindow,
-      List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage035.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage037.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage070.rows) 18432 349 321
-        EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.prefixLength036
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage036.rows_length,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage037.rows_length,
-          Nat.reduceAdd] using
-          (show 349 + 321 ≤ 1024 from by decide))
+    rw [Merge08Part0002DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage).drop (512 * 36 + 349)).take 321 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage 36 349 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0002DataTable.fullPages.drop 38)
+      Merge08Part0002DataTable.lastPage
+    change (((Merge08Part0002DataPage036.rows ++
+        (Merge08Part0002DataPage037.rows ++ remaining)).drop 349).take 321) = _
+    rw [← List.append_assoc]
+    refine (DataOnlyMerge.takeWithinPage (Merge08Part0002DataPage036.rows ++
+      Merge08Part0002DataPage037.rows) remaining 349 321 ?_).trans ?_
+    · simpa only [List.length_append, Merge08Part0002DataPage036.rows_length,
+        Merge08Part0002DataPage037.rows_length, Nat.reduceAdd] using
+        (show 349 + 321 ≤ 1024 from by decide)
+    · rfl
   have rightEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows.drop
     23040).take 512) = rightDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows,
-      rightDataWindow, List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage044.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage045.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage070.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage071.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage072.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage073.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage074.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage075.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage076.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage077.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage078.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage079.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage080.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage081.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage082.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage083.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage084.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage085.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage086.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage087.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage088.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage089.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage090.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage091.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage092.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage093.rows) 23040 0 512
-        EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.prefixLength045
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage045.rows_length,
-          Nat.reduceAdd] using
-          (show 0 + 512 ≤ 512 from by decide))
+    rw [Merge08Part0003DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage).drop (512 * 45 + 0)).take 512 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage 45 0 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0003DataTable.fullPages.drop 46)
+      Merge08Part0003DataTable.lastPage
+    change (((Merge08Part0003DataPage045.rows ++ remaining).drop 0).take 512) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0003DataPage045.rows
+      remaining 0 512 ?_).trans ?_
+    · simpa only [Merge08Part0003DataPage045.rows_length] using
+        (show 0 + 512 ≤ 512 from by decide)
+    · rfl
   exact (EN.Certificate.DataOnlyMerge.congrArg₂ (EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 833) leftEq rightEq).trans dataChecked
 
@@ -4837,192 +1101,37 @@ theorem checked : EN.Certificate.DataOnlyMerge.mergeCollected
       rows := by
   have leftEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows.drop
     12961).take 388) = leftDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows, leftDataWindow,
-      List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage024.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage026.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage070.rows) 12800 161 388
-        EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.prefixLength025
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage025.rows_length,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage026.rows_length,
-          Nat.reduceAdd] using
-          (show 161 + 388 ≤ 1024 from by decide))
+    rw [Merge08Part0002DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage).drop (512 * 25 + 161)).take 388 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage 25 161 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0002DataTable.fullPages.drop 27)
+      Merge08Part0002DataTable.lastPage
+    change (((Merge08Part0002DataPage025.rows ++
+        (Merge08Part0002DataPage026.rows ++ remaining)).drop 161).take 388) = _
+    rw [← List.append_assoc]
+    refine (DataOnlyMerge.takeWithinPage (Merge08Part0002DataPage025.rows ++
+      Merge08Part0002DataPage026.rows) remaining 161 388 ?_).trans ?_
+    · simpa only [List.length_append, Merge08Part0002DataPage025.rows_length,
+        Merge08Part0002DataPage026.rows_length, Nat.reduceAdd] using
+        (show 161 + 388 ≤ 1024 from by decide)
+    · rfl
   have rightEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows.drop
     15360).take 512) = rightDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows,
-      rightDataWindow, List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage029.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage030.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage070.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage071.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage072.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage073.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage074.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage075.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage076.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage077.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage078.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage079.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage080.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage081.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage082.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage083.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage084.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage085.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage086.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage087.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage088.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage089.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage090.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage091.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage092.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage093.rows) 15360 0 512
-        EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.prefixLength030
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage030.rows_length,
-          Nat.reduceAdd] using
-          (show 0 + 512 ≤ 512 from by decide))
+    rw [Merge08Part0003DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage).drop (512 * 30 + 0)).take 512 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage 30 0 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0003DataTable.fullPages.drop 31)
+      Merge08Part0003DataTable.lastPage
+    change (((Merge08Part0003DataPage030.rows ++ remaining).drop 0).take 512) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0003DataPage030.rows
+      remaining 0 512 ?_).trans ?_
+    · simpa only [Merge08Part0003DataPage030.rows_length] using
+        (show 0 + 512 ≤ 512 from by decide)
+    · rfl
   exact (EN.Certificate.DataOnlyMerge.congrArg₂ (EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 900) leftEq rightEq).trans dataChecked
 
@@ -5037,191 +1146,34 @@ theorem checked : EN.Certificate.DataOnlyMerge.mergeCollected
       rows := by
   have leftEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows.drop
     13349).take 363) = leftDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows, leftDataWindow,
-      List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage025.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage026.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage070.rows) 13312 37 363
-        EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.prefixLength026
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage026.rows_length,
-          Nat.reduceAdd] using
-          (show 37 + 363 ≤ 512 from by decide))
+    rw [Merge08Part0002DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage).drop (512 * 26 + 37)).take 363 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage 26 37 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0002DataTable.fullPages.drop 27)
+      Merge08Part0002DataTable.lastPage
+    change (((Merge08Part0002DataPage026.rows ++ remaining).drop 37).take 363) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0002DataPage026.rows
+      remaining 37 363 ?_).trans ?_
+    · simpa only [Merge08Part0002DataPage026.rows_length] using
+        (show 37 + 363 ≤ 512 from by decide)
+    · rfl
   have rightEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows.drop
     15872).take 512) = rightDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows,
-      rightDataWindow, List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage030.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage031.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage070.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage071.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage072.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage073.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage074.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage075.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage076.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage077.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage078.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage079.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage080.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage081.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage082.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage083.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage084.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage085.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage086.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage087.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage088.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage089.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage090.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage091.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage092.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage093.rows) 15872 0 512
-        EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.prefixLength031
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage031.rows_length,
-          Nat.reduceAdd] using
-          (show 0 + 512 ≤ 512 from by decide))
+    rw [Merge08Part0003DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage).drop (512 * 31 + 0)).take 512 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage 31 0 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0003DataTable.fullPages.drop 32)
+      Merge08Part0003DataTable.lastPage
+    change (((Merge08Part0003DataPage031.rows ++ remaining).drop 0).take 512) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0003DataPage031.rows
+      remaining 0 512 ?_).trans ?_
+    · simpa only [Merge08Part0003DataPage031.rows_length] using
+        (show 0 + 512 ≤ 512 from by decide)
+    · rfl
   exact (EN.Certificate.DataOnlyMerge.congrArg₂ (EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 875) leftEq rightEq).trans dataChecked
 
@@ -5236,192 +1188,37 @@ theorem checked : EN.Certificate.DataOnlyMerge.mergeCollected
       rows := by
   have leftEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows.drop
     13712).take 411) = leftDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows, leftDataWindow,
-      List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage025.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage027.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage070.rows) 13312 400 411
-        EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.prefixLength026
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage026.rows_length,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage027.rows_length,
-          Nat.reduceAdd] using
-          (show 400 + 411 ≤ 1024 from by decide))
+    rw [Merge08Part0002DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage).drop (512 * 26 + 400)).take 411 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage 26 400 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0002DataTable.fullPages.drop 28)
+      Merge08Part0002DataTable.lastPage
+    change (((Merge08Part0002DataPage026.rows ++
+        (Merge08Part0002DataPage027.rows ++ remaining)).drop 400).take 411) = _
+    rw [← List.append_assoc]
+    refine (DataOnlyMerge.takeWithinPage (Merge08Part0002DataPage026.rows ++
+      Merge08Part0002DataPage027.rows) remaining 400 411 ?_).trans ?_
+    · simpa only [List.length_append, Merge08Part0002DataPage026.rows_length,
+        Merge08Part0002DataPage027.rows_length, Nat.reduceAdd] using
+        (show 400 + 411 ≤ 1024 from by decide)
+    · rfl
   have rightEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows.drop
     16384).take 512) = rightDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows,
-      rightDataWindow, List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage031.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage032.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage070.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage071.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage072.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage073.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage074.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage075.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage076.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage077.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage078.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage079.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage080.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage081.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage082.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage083.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage084.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage085.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage086.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage087.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage088.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage089.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage090.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage091.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage092.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage093.rows) 16384 0 512
-        EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.prefixLength032
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage032.rows_length,
-          Nat.reduceAdd] using
-          (show 0 + 512 ≤ 512 from by decide))
+    rw [Merge08Part0003DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage).drop (512 * 32 + 0)).take 512 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage 32 0 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0003DataTable.fullPages.drop 33)
+      Merge08Part0003DataTable.lastPage
+    change (((Merge08Part0003DataPage032.rows ++ remaining).drop 0).take 512) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0003DataPage032.rows
+      remaining 0 512 ?_).trans ?_
+    · simpa only [Merge08Part0003DataPage032.rows_length] using
+        (show 0 + 512 ≤ 512 from by decide)
+    · rfl
   exact (EN.Certificate.DataOnlyMerge.congrArg₂ (EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 923) leftEq rightEq).trans dataChecked
 
@@ -5436,192 +1233,37 @@ theorem checked : EN.Certificate.DataOnlyMerge.mergeCollected
       rows := by
   have leftEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows.drop
     14123).take 400) = leftDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows, leftDataWindow,
-      List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage026.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage028.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage070.rows) 13824 299 400
-        EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.prefixLength027
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage027.rows_length,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage028.rows_length,
-          Nat.reduceAdd] using
-          (show 299 + 400 ≤ 1024 from by decide))
+    rw [Merge08Part0002DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage).drop (512 * 27 + 299)).take 400 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage 27 299 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0002DataTable.fullPages.drop 29)
+      Merge08Part0002DataTable.lastPage
+    change (((Merge08Part0002DataPage027.rows ++
+        (Merge08Part0002DataPage028.rows ++ remaining)).drop 299).take 400) = _
+    rw [← List.append_assoc]
+    refine (DataOnlyMerge.takeWithinPage (Merge08Part0002DataPage027.rows ++
+      Merge08Part0002DataPage028.rows) remaining 299 400 ?_).trans ?_
+    · simpa only [List.length_append, Merge08Part0002DataPage027.rows_length,
+        Merge08Part0002DataPage028.rows_length, Nat.reduceAdd] using
+        (show 299 + 400 ≤ 1024 from by decide)
+    · rfl
   have rightEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows.drop
     16896).take 512) = rightDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows,
-      rightDataWindow, List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage032.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage033.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage070.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage071.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage072.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage073.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage074.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage075.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage076.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage077.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage078.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage079.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage080.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage081.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage082.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage083.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage084.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage085.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage086.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage087.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage088.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage089.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage090.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage091.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage092.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage093.rows) 16896 0 512
-        EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.prefixLength033
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage033.rows_length,
-          Nat.reduceAdd] using
-          (show 0 + 512 ≤ 512 from by decide))
+    rw [Merge08Part0003DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage).drop (512 * 33 + 0)).take 512 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage 33 0 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0003DataTable.fullPages.drop 34)
+      Merge08Part0003DataTable.lastPage
+    change (((Merge08Part0003DataPage033.rows ++ remaining).drop 0).take 512) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0003DataPage033.rows
+      remaining 0 512 ?_).trans ?_
+    · simpa only [Merge08Part0003DataPage033.rows_length] using
+        (show 0 + 512 ≤ 512 from by decide)
+    · rfl
   exact (EN.Certificate.DataOnlyMerge.congrArg₂ (EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 912) leftEq rightEq).trans dataChecked
 
@@ -5636,192 +1278,37 @@ theorem checked : EN.Certificate.DataOnlyMerge.mergeCollected
       rows := by
   have leftEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows.drop
     14523).take 426) = leftDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows, leftDataWindow,
-      List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage027.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage029.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage070.rows) 14336 187 426
-        EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.prefixLength028
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage028.rows_length,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage029.rows_length,
-          Nat.reduceAdd] using
-          (show 187 + 426 ≤ 1024 from by decide))
+    rw [Merge08Part0002DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage).drop (512 * 28 + 187)).take 426 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage 28 187 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0002DataTable.fullPages.drop 30)
+      Merge08Part0002DataTable.lastPage
+    change (((Merge08Part0002DataPage028.rows ++
+        (Merge08Part0002DataPage029.rows ++ remaining)).drop 187).take 426) = _
+    rw [← List.append_assoc]
+    refine (DataOnlyMerge.takeWithinPage (Merge08Part0002DataPage028.rows ++
+      Merge08Part0002DataPage029.rows) remaining 187 426 ?_).trans ?_
+    · simpa only [List.length_append, Merge08Part0002DataPage028.rows_length,
+        Merge08Part0002DataPage029.rows_length, Nat.reduceAdd] using
+        (show 187 + 426 ≤ 1024 from by decide)
+    · rfl
   have rightEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows.drop
     17408).take 512) = rightDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows,
-      rightDataWindow, List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage033.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage034.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage070.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage071.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage072.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage073.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage074.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage075.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage076.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage077.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage078.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage079.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage080.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage081.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage082.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage083.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage084.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage085.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage086.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage087.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage088.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage089.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage090.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage091.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage092.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage093.rows) 17408 0 512
-        EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.prefixLength034
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage034.rows_length,
-          Nat.reduceAdd] using
-          (show 0 + 512 ≤ 512 from by decide))
+    rw [Merge08Part0003DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage).drop (512 * 34 + 0)).take 512 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage 34 0 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0003DataTable.fullPages.drop 35)
+      Merge08Part0003DataTable.lastPage
+    change (((Merge08Part0003DataPage034.rows ++ remaining).drop 0).take 512) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0003DataPage034.rows
+      remaining 0 512 ?_).trans ?_
+    · simpa only [Merge08Part0003DataPage034.rows_length] using
+        (show 0 + 512 ≤ 512 from by decide)
+    · rfl
   exact (EN.Certificate.DataOnlyMerge.congrArg₂ (EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 938) leftEq rightEq).trans dataChecked
 
@@ -5836,191 +1323,34 @@ theorem checked : EN.Certificate.DataOnlyMerge.mergeCollected
       rows := by
   have leftEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows.drop
     14949).take 361) = leftDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows, leftDataWindow,
-      List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage028.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage029.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage070.rows) 14848 101 361
-        EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.prefixLength029
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage029.rows_length,
-          Nat.reduceAdd] using
-          (show 101 + 361 ≤ 512 from by decide))
+    rw [Merge08Part0002DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage).drop (512 * 29 + 101)).take 361 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage 29 101 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0002DataTable.fullPages.drop 30)
+      Merge08Part0002DataTable.lastPage
+    change (((Merge08Part0002DataPage029.rows ++ remaining).drop 101).take 361) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0002DataPage029.rows
+      remaining 101 361 ?_).trans ?_
+    · simpa only [Merge08Part0002DataPage029.rows_length] using
+        (show 101 + 361 ≤ 512 from by decide)
+    · rfl
   have rightEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows.drop
     17920).take 512) = rightDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows,
-      rightDataWindow, List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage034.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage035.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage070.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage071.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage072.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage073.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage074.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage075.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage076.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage077.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage078.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage079.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage080.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage081.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage082.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage083.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage084.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage085.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage086.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage087.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage088.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage089.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage090.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage091.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage092.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage093.rows) 17920 0 512
-        EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.prefixLength035
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage035.rows_length,
-          Nat.reduceAdd] using
-          (show 0 + 512 ≤ 512 from by decide))
+    rw [Merge08Part0003DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage).drop (512 * 35 + 0)).take 512 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage 35 0 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0003DataTable.fullPages.drop 36)
+      Merge08Part0003DataTable.lastPage
+    change (((Merge08Part0003DataPage035.rows ++ remaining).drop 0).take 512) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0003DataPage035.rows
+      remaining 0 512 ?_).trans ?_
+    · simpa only [Merge08Part0003DataPage035.rows_length] using
+        (show 0 + 512 ≤ 512 from by decide)
+    · rfl
   exact (EN.Certificate.DataOnlyMerge.congrArg₂ (EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 873) leftEq rightEq).trans dataChecked
 
@@ -6035,192 +1365,37 @@ theorem checked : EN.Certificate.DataOnlyMerge.mergeCollected
       rows := by
   have leftEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows.drop
     15310).take 382) = leftDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows, leftDataWindow,
-      List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage028.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage030.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage070.rows) 14848 462 382
-        EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.prefixLength029
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage029.rows_length,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage030.rows_length,
-          Nat.reduceAdd] using
-          (show 462 + 382 ≤ 1024 from by decide))
+    rw [Merge08Part0002DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage).drop (512 * 29 + 462)).take 382 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage 29 462 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0002DataTable.fullPages.drop 31)
+      Merge08Part0002DataTable.lastPage
+    change (((Merge08Part0002DataPage029.rows ++
+        (Merge08Part0002DataPage030.rows ++ remaining)).drop 462).take 382) = _
+    rw [← List.append_assoc]
+    refine (DataOnlyMerge.takeWithinPage (Merge08Part0002DataPage029.rows ++
+      Merge08Part0002DataPage030.rows) remaining 462 382 ?_).trans ?_
+    · simpa only [List.length_append, Merge08Part0002DataPage029.rows_length,
+        Merge08Part0002DataPage030.rows_length, Nat.reduceAdd] using
+        (show 462 + 382 ≤ 1024 from by decide)
+    · rfl
   have rightEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows.drop
     18432).take 512) = rightDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows,
-      rightDataWindow, List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage035.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage036.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage070.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage071.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage072.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage073.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage074.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage075.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage076.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage077.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage078.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage079.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage080.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage081.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage082.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage083.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage084.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage085.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage086.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage087.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage088.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage089.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage090.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage091.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage092.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage093.rows) 18432 0 512
-        EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.prefixLength036
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage036.rows_length,
-          Nat.reduceAdd] using
-          (show 0 + 512 ≤ 512 from by decide))
+    rw [Merge08Part0003DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage).drop (512 * 36 + 0)).take 512 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage 36 0 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0003DataTable.fullPages.drop 37)
+      Merge08Part0003DataTable.lastPage
+    change (((Merge08Part0003DataPage036.rows ++ remaining).drop 0).take 512) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0003DataPage036.rows
+      remaining 0 512 ?_).trans ?_
+    · simpa only [Merge08Part0003DataPage036.rows_length] using
+        (show 0 + 512 ≤ 512 from by decide)
+    · rfl
   exact (EN.Certificate.DataOnlyMerge.congrArg₂ (EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 894) leftEq rightEq).trans dataChecked
 
@@ -6235,192 +1410,37 @@ theorem checked : EN.Certificate.DataOnlyMerge.mergeCollected
       rows := by
   have leftEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows.drop
     15692).take 374) = leftDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows, leftDataWindow,
-      List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage029.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage031.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage070.rows) 15360 332 374
-        EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.prefixLength030
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage030.rows_length,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage031.rows_length,
-          Nat.reduceAdd] using
-          (show 332 + 374 ≤ 1024 from by decide))
+    rw [Merge08Part0002DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage).drop (512 * 30 + 332)).take 374 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage 30 332 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0002DataTable.fullPages.drop 32)
+      Merge08Part0002DataTable.lastPage
+    change (((Merge08Part0002DataPage030.rows ++
+        (Merge08Part0002DataPage031.rows ++ remaining)).drop 332).take 374) = _
+    rw [← List.append_assoc]
+    refine (DataOnlyMerge.takeWithinPage (Merge08Part0002DataPage030.rows ++
+      Merge08Part0002DataPage031.rows) remaining 332 374 ?_).trans ?_
+    · simpa only [List.length_append, Merge08Part0002DataPage030.rows_length,
+        Merge08Part0002DataPage031.rows_length, Nat.reduceAdd] using
+        (show 332 + 374 ≤ 1024 from by decide)
+    · rfl
   have rightEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows.drop
     18944).take 512) = rightDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows,
-      rightDataWindow, List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage036.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage037.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage070.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage071.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage072.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage073.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage074.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage075.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage076.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage077.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage078.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage079.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage080.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage081.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage082.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage083.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage084.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage085.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage086.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage087.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage088.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage089.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage090.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage091.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage092.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage093.rows) 18944 0 512
-        EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.prefixLength037
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage037.rows_length,
-          Nat.reduceAdd] using
-          (show 0 + 512 ≤ 512 from by decide))
+    rw [Merge08Part0003DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage).drop (512 * 37 + 0)).take 512 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage 37 0 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0003DataTable.fullPages.drop 38)
+      Merge08Part0003DataTable.lastPage
+    change (((Merge08Part0003DataPage037.rows ++ remaining).drop 0).take 512) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0003DataPage037.rows
+      remaining 0 512 ?_).trans ?_
+    · simpa only [Merge08Part0003DataPage037.rows_length] using
+        (show 0 + 512 ≤ 512 from by decide)
+    · rfl
   exact (EN.Certificate.DataOnlyMerge.congrArg₂ (EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 886) leftEq rightEq).trans dataChecked
 
@@ -6440,192 +1460,37 @@ theorem checked : EN.Certificate.DataOnlyMerge.mergeCollected
       rows := by
   have leftEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows.drop
     9877).take 465) = leftDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows, leftDataWindow,
-      List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage018.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage020.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage070.rows) 9728 149 465
-        EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.prefixLength019
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage019.rows_length,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage020.rows_length,
-          Nat.reduceAdd] using
-          (show 149 + 465 ≤ 1024 from by decide))
+    rw [Merge08Part0002DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage).drop (512 * 19 + 149)).take 465 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage 19 149 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0002DataTable.fullPages.drop 21)
+      Merge08Part0002DataTable.lastPage
+    change (((Merge08Part0002DataPage019.rows ++
+        (Merge08Part0002DataPage020.rows ++ remaining)).drop 149).take 465) = _
+    rw [← List.append_assoc]
+    refine (DataOnlyMerge.takeWithinPage (Merge08Part0002DataPage019.rows ++
+      Merge08Part0002DataPage020.rows) remaining 149 465 ?_).trans ?_
+    · simpa only [List.length_append, Merge08Part0002DataPage019.rows_length,
+        Merge08Part0002DataPage020.rows_length, Nat.reduceAdd] using
+        (show 149 + 465 ≤ 1024 from by decide)
+    · rfl
   have rightEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows.drop
     11264).take 512) = rightDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows,
-      rightDataWindow, List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage021.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage022.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage070.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage071.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage072.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage073.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage074.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage075.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage076.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage077.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage078.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage079.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage080.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage081.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage082.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage083.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage084.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage085.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage086.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage087.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage088.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage089.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage090.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage091.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage092.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage093.rows) 11264 0 512
-        EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.prefixLength022
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage022.rows_length,
-          Nat.reduceAdd] using
-          (show 0 + 512 ≤ 512 from by decide))
+    rw [Merge08Part0003DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage).drop (512 * 22 + 0)).take 512 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage 22 0 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0003DataTable.fullPages.drop 23)
+      Merge08Part0003DataTable.lastPage
+    change (((Merge08Part0003DataPage022.rows ++ remaining).drop 0).take 512) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0003DataPage022.rows
+      remaining 0 512 ?_).trans ?_
+    · simpa only [Merge08Part0003DataPage022.rows_length] using
+        (show 0 + 512 ≤ 512 from by decide)
+    · rfl
   exact (EN.Certificate.DataOnlyMerge.congrArg₂ (EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 977) leftEq rightEq).trans dataChecked
 
@@ -6640,191 +1505,34 @@ theorem checked : EN.Certificate.DataOnlyMerge.mergeCollected
       rows := by
   have leftEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows.drop
     10342).take 255) = leftDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows, leftDataWindow,
-      List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage019.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage020.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage070.rows) 10240 102 255
-        EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.prefixLength020
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage020.rows_length,
-          Nat.reduceAdd] using
-          (show 102 + 255 ≤ 512 from by decide))
+    rw [Merge08Part0002DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage).drop (512 * 20 + 102)).take 255 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage 20 102 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0002DataTable.fullPages.drop 21)
+      Merge08Part0002DataTable.lastPage
+    change (((Merge08Part0002DataPage020.rows ++ remaining).drop 102).take 255) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0002DataPage020.rows
+      remaining 102 255 ?_).trans ?_
+    · simpa only [Merge08Part0002DataPage020.rows_length] using
+        (show 102 + 255 ≤ 512 from by decide)
+    · rfl
   have rightEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows.drop
     11776).take 512) = rightDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows,
-      rightDataWindow, List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage022.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage023.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage070.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage071.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage072.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage073.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage074.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage075.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage076.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage077.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage078.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage079.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage080.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage081.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage082.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage083.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage084.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage085.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage086.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage087.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage088.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage089.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage090.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage091.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage092.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage093.rows) 11776 0 512
-        EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.prefixLength023
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage023.rows_length,
-          Nat.reduceAdd] using
-          (show 0 + 512 ≤ 512 from by decide))
+    rw [Merge08Part0003DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage).drop (512 * 23 + 0)).take 512 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage 23 0 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0003DataTable.fullPages.drop 24)
+      Merge08Part0003DataTable.lastPage
+    change (((Merge08Part0003DataPage023.rows ++ remaining).drop 0).take 512) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0003DataPage023.rows
+      remaining 0 512 ?_).trans ?_
+    · simpa only [Merge08Part0003DataPage023.rows_length] using
+        (show 0 + 512 ≤ 512 from by decide)
+    · rfl
   exact (EN.Certificate.DataOnlyMerge.congrArg₂ (EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 767) leftEq rightEq).trans dataChecked
 
@@ -6839,192 +1547,37 @@ theorem checked : EN.Certificate.DataOnlyMerge.mergeCollected
       rows := by
   have leftEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows.drop
     10597).take 289) = leftDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows, leftDataWindow,
-      List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage019.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage021.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage070.rows) 10240 357 289
-        EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.prefixLength020
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage020.rows_length,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage021.rows_length,
-          Nat.reduceAdd] using
-          (show 357 + 289 ≤ 1024 from by decide))
+    rw [Merge08Part0002DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage).drop (512 * 20 + 357)).take 289 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage 20 357 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0002DataTable.fullPages.drop 22)
+      Merge08Part0002DataTable.lastPage
+    change (((Merge08Part0002DataPage020.rows ++
+        (Merge08Part0002DataPage021.rows ++ remaining)).drop 357).take 289) = _
+    rw [← List.append_assoc]
+    refine (DataOnlyMerge.takeWithinPage (Merge08Part0002DataPage020.rows ++
+      Merge08Part0002DataPage021.rows) remaining 357 289 ?_).trans ?_
+    · simpa only [List.length_append, Merge08Part0002DataPage020.rows_length,
+        Merge08Part0002DataPage021.rows_length, Nat.reduceAdd] using
+        (show 357 + 289 ≤ 1024 from by decide)
+    · rfl
   have rightEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows.drop
     12288).take 512) = rightDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows,
-      rightDataWindow, List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage023.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage024.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage070.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage071.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage072.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage073.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage074.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage075.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage076.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage077.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage078.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage079.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage080.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage081.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage082.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage083.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage084.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage085.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage086.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage087.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage088.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage089.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage090.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage091.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage092.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage093.rows) 12288 0 512
-        EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.prefixLength024
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage024.rows_length,
-          Nat.reduceAdd] using
-          (show 0 + 512 ≤ 512 from by decide))
+    rw [Merge08Part0003DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage).drop (512 * 24 + 0)).take 512 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage 24 0 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0003DataTable.fullPages.drop 25)
+      Merge08Part0003DataTable.lastPage
+    change (((Merge08Part0003DataPage024.rows ++ remaining).drop 0).take 512) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0003DataPage024.rows
+      remaining 0 512 ?_).trans ?_
+    · simpa only [Merge08Part0003DataPage024.rows_length] using
+        (show 0 + 512 ≤ 512 from by decide)
+    · rfl
   exact (EN.Certificate.DataOnlyMerge.congrArg₂ (EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 801) leftEq rightEq).trans dataChecked
 
@@ -7039,191 +1592,34 @@ theorem checked : EN.Certificate.DataOnlyMerge.mergeCollected
       rows := by
   have leftEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows.drop
     10886).take 314) = leftDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows, leftDataWindow,
-      List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage020.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage021.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage070.rows) 10752 134 314
-        EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.prefixLength021
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage021.rows_length,
-          Nat.reduceAdd] using
-          (show 134 + 314 ≤ 512 from by decide))
+    rw [Merge08Part0002DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage).drop (512 * 21 + 134)).take 314 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage 21 134 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0002DataTable.fullPages.drop 22)
+      Merge08Part0002DataTable.lastPage
+    change (((Merge08Part0002DataPage021.rows ++ remaining).drop 134).take 314) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0002DataPage021.rows
+      remaining 134 314 ?_).trans ?_
+    · simpa only [Merge08Part0002DataPage021.rows_length] using
+        (show 134 + 314 ≤ 512 from by decide)
+    · rfl
   have rightEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows.drop
     12800).take 512) = rightDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows,
-      rightDataWindow, List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage024.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage025.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage070.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage071.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage072.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage073.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage074.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage075.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage076.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage077.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage078.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage079.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage080.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage081.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage082.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage083.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage084.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage085.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage086.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage087.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage088.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage089.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage090.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage091.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage092.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage093.rows) 12800 0 512
-        EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.prefixLength025
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage025.rows_length,
-          Nat.reduceAdd] using
-          (show 0 + 512 ≤ 512 from by decide))
+    rw [Merge08Part0003DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage).drop (512 * 25 + 0)).take 512 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage 25 0 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0003DataTable.fullPages.drop 26)
+      Merge08Part0003DataTable.lastPage
+    change (((Merge08Part0003DataPage025.rows ++ remaining).drop 0).take 512) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0003DataPage025.rows
+      remaining 0 512 ?_).trans ?_
+    · simpa only [Merge08Part0003DataPage025.rows_length] using
+        (show 0 + 512 ≤ 512 from by decide)
+    · rfl
   exact (EN.Certificate.DataOnlyMerge.congrArg₂ (EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 826) leftEq rightEq).trans dataChecked
 
@@ -7238,192 +1634,37 @@ theorem checked : EN.Certificate.DataOnlyMerge.mergeCollected
       rows := by
   have leftEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows.drop
     11200).take 451) = leftDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows, leftDataWindow,
-      List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage020.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage022.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage070.rows) 10752 448 451
-        EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.prefixLength021
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage021.rows_length,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage022.rows_length,
-          Nat.reduceAdd] using
-          (show 448 + 451 ≤ 1024 from by decide))
+    rw [Merge08Part0002DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage).drop (512 * 21 + 448)).take 451 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage 21 448 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0002DataTable.fullPages.drop 23)
+      Merge08Part0002DataTable.lastPage
+    change (((Merge08Part0002DataPage021.rows ++
+        (Merge08Part0002DataPage022.rows ++ remaining)).drop 448).take 451) = _
+    rw [← List.append_assoc]
+    refine (DataOnlyMerge.takeWithinPage (Merge08Part0002DataPage021.rows ++
+      Merge08Part0002DataPage022.rows) remaining 448 451 ?_).trans ?_
+    · simpa only [List.length_append, Merge08Part0002DataPage021.rows_length,
+        Merge08Part0002DataPage022.rows_length, Nat.reduceAdd] using
+        (show 448 + 451 ≤ 1024 from by decide)
+    · rfl
   have rightEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows.drop
     13312).take 512) = rightDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows,
-      rightDataWindow, List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage025.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage026.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage070.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage071.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage072.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage073.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage074.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage075.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage076.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage077.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage078.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage079.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage080.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage081.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage082.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage083.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage084.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage085.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage086.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage087.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage088.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage089.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage090.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage091.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage092.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage093.rows) 13312 0 512
-        EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.prefixLength026
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage026.rows_length,
-          Nat.reduceAdd] using
-          (show 0 + 512 ≤ 512 from by decide))
+    rw [Merge08Part0003DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage).drop (512 * 26 + 0)).take 512 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage 26 0 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0003DataTable.fullPages.drop 27)
+      Merge08Part0003DataTable.lastPage
+    change (((Merge08Part0003DataPage026.rows ++ remaining).drop 0).take 512) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0003DataPage026.rows
+      remaining 0 512 ?_).trans ?_
+    · simpa only [Merge08Part0003DataPage026.rows_length] using
+        (show 0 + 512 ≤ 512 from by decide)
+    · rfl
   exact (EN.Certificate.DataOnlyMerge.congrArg₂ (EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 963) leftEq rightEq).trans dataChecked
 
@@ -7438,192 +1679,37 @@ theorem checked : EN.Certificate.DataOnlyMerge.mergeCollected
       rows := by
   have leftEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows.drop
     11651).take 431) = leftDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows, leftDataWindow,
-      List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage021.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage023.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage070.rows) 11264 387 431
-        EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.prefixLength022
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage022.rows_length,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage023.rows_length,
-          Nat.reduceAdd] using
-          (show 387 + 431 ≤ 1024 from by decide))
+    rw [Merge08Part0002DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage).drop (512 * 22 + 387)).take 431 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage 22 387 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0002DataTable.fullPages.drop 24)
+      Merge08Part0002DataTable.lastPage
+    change (((Merge08Part0002DataPage022.rows ++
+        (Merge08Part0002DataPage023.rows ++ remaining)).drop 387).take 431) = _
+    rw [← List.append_assoc]
+    refine (DataOnlyMerge.takeWithinPage (Merge08Part0002DataPage022.rows ++
+      Merge08Part0002DataPage023.rows) remaining 387 431 ?_).trans ?_
+    · simpa only [List.length_append, Merge08Part0002DataPage022.rows_length,
+        Merge08Part0002DataPage023.rows_length, Nat.reduceAdd] using
+        (show 387 + 431 ≤ 1024 from by decide)
+    · rfl
   have rightEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows.drop
     13824).take 512) = rightDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows,
-      rightDataWindow, List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage026.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage027.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage070.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage071.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage072.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage073.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage074.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage075.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage076.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage077.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage078.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage079.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage080.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage081.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage082.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage083.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage084.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage085.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage086.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage087.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage088.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage089.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage090.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage091.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage092.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage093.rows) 13824 0 512
-        EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.prefixLength027
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage027.rows_length,
-          Nat.reduceAdd] using
-          (show 0 + 512 ≤ 512 from by decide))
+    rw [Merge08Part0003DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage).drop (512 * 27 + 0)).take 512 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage 27 0 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0003DataTable.fullPages.drop 28)
+      Merge08Part0003DataTable.lastPage
+    change (((Merge08Part0003DataPage027.rows ++ remaining).drop 0).take 512) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0003DataPage027.rows
+      remaining 0 512 ?_).trans ?_
+    · simpa only [Merge08Part0003DataPage027.rows_length] using
+        (show 0 + 512 ≤ 512 from by decide)
+    · rfl
   exact (EN.Certificate.DataOnlyMerge.congrArg₂ (EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 943) leftEq rightEq).trans dataChecked
 
@@ -7638,192 +1724,37 @@ theorem checked : EN.Certificate.DataOnlyMerge.mergeCollected
       rows := by
   have leftEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows.drop
     12082).take 466) = leftDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows, leftDataWindow,
-      List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage022.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage024.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage070.rows) 11776 306 466
-        EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.prefixLength023
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage023.rows_length,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage024.rows_length,
-          Nat.reduceAdd] using
-          (show 306 + 466 ≤ 1024 from by decide))
+    rw [Merge08Part0002DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage).drop (512 * 23 + 306)).take 466 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage 23 306 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0002DataTable.fullPages.drop 25)
+      Merge08Part0002DataTable.lastPage
+    change (((Merge08Part0002DataPage023.rows ++
+        (Merge08Part0002DataPage024.rows ++ remaining)).drop 306).take 466) = _
+    rw [← List.append_assoc]
+    refine (DataOnlyMerge.takeWithinPage (Merge08Part0002DataPage023.rows ++
+      Merge08Part0002DataPage024.rows) remaining 306 466 ?_).trans ?_
+    · simpa only [List.length_append, Merge08Part0002DataPage023.rows_length,
+        Merge08Part0002DataPage024.rows_length, Nat.reduceAdd] using
+        (show 306 + 466 ≤ 1024 from by decide)
+    · rfl
   have rightEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows.drop
     14336).take 512) = rightDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows,
-      rightDataWindow, List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage027.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage028.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage070.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage071.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage072.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage073.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage074.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage075.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage076.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage077.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage078.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage079.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage080.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage081.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage082.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage083.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage084.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage085.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage086.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage087.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage088.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage089.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage090.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage091.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage092.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage093.rows) 14336 0 512
-        EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.prefixLength028
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage028.rows_length,
-          Nat.reduceAdd] using
-          (show 0 + 512 ≤ 512 from by decide))
+    rw [Merge08Part0003DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage).drop (512 * 28 + 0)).take 512 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage 28 0 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0003DataTable.fullPages.drop 29)
+      Merge08Part0003DataTable.lastPage
+    change (((Merge08Part0003DataPage028.rows ++ remaining).drop 0).take 512) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0003DataPage028.rows
+      remaining 0 512 ?_).trans ?_
+    · simpa only [Merge08Part0003DataPage028.rows_length] using
+        (show 0 + 512 ≤ 512 from by decide)
+    · rfl
   exact (EN.Certificate.DataOnlyMerge.congrArg₂ (EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 978) leftEq rightEq).trans dataChecked
 
@@ -7838,192 +1769,37 @@ theorem checked : EN.Certificate.DataOnlyMerge.mergeCollected
       rows := by
   have leftEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows.drop
     12548).take 413) = leftDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.rows, leftDataWindow,
-      List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage023.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage025.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage028.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage029.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage070.rows) 12288 260 413
-        EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable.prefixLength024
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage024.rows_length,
-          EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage025.rows_length,
-          Nat.reduceAdd] using
-          (show 260 + 413 ≤ 1024 from by decide))
+    rw [Merge08Part0002DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage).drop (512 * 24 + 260)).take 413 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0002DataTable.fullPages
+      Merge08Part0002DataTable.lastPage 24 260 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0002DataTable.fullPages.drop 26)
+      Merge08Part0002DataTable.lastPage
+    change (((Merge08Part0002DataPage024.rows ++
+        (Merge08Part0002DataPage025.rows ++ remaining)).drop 260).take 413) = _
+    rw [← List.append_assoc]
+    refine (DataOnlyMerge.takeWithinPage (Merge08Part0002DataPage024.rows ++
+      Merge08Part0002DataPage025.rows) remaining 260 413 ?_).trans ?_
+    · simpa only [List.length_append, Merge08Part0002DataPage024.rows_length,
+        Merge08Part0002DataPage025.rows_length, Nat.reduceAdd] using
+        (show 260 + 413 ≤ 1024 from by decide)
+    · rfl
   have rightEq : ((EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows.drop
     14848).take 512) = rightDataWindow := by
-    simpa only [EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.rows,
-      rightDataWindow, List.append_assoc, List.nil_append,
-      List.append_nil, Nat.reduceAdd] using
-      EN.Certificate.DataOnlyMerge.takeDropWindow
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage000.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage001.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage002.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage003.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage004.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage005.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage006.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage007.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage008.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage009.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage010.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage011.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage012.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage013.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage014.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage015.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage016.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage017.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage018.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage019.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage020.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage021.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage022.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage023.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage024.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage025.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage026.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage027.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage028.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage029.rows)
-        (EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage030.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage031.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage032.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage033.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage034.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage035.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage036.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage037.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage038.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage039.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage040.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage041.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage042.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage043.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage044.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage045.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage046.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage047.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage048.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage049.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage050.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage051.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage052.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage053.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage054.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage055.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage056.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage057.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage058.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage059.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage060.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage061.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage062.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage063.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage064.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage065.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage066.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage067.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage068.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage069.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage070.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage071.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage072.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage073.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage074.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage075.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage076.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage077.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage078.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage079.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage080.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage081.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage082.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage083.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage084.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage085.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage086.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage087.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage088.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage089.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage090.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage091.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage092.rows ++
-      EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage093.rows) 14848 0 512
-        EN.Certificate.ReplayResidualRows.Merge08Part0003DataTable.prefixLength029
-        (by simpa only [List.length_append,
-          EN.Certificate.ReplayResidualRows.Merge08Part0003DataPage029.rows_length,
-          Nat.reduceAdd] using
-          (show 0 + 512 ≤ 512 from by decide))
+    rw [Merge08Part0003DataTable.rows_eq_gather]
+    change ((DataOnlyMerge.gather Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage).drop (512 * 29 + 0)).take 512 = _
+    rw [DataOnlyMerge.dropFullPagesOffset Merge08Part0003DataTable.fullPages
+      Merge08Part0003DataTable.lastPage 29 0 (by decide)]
+    let remaining := DataOnlyMerge.gather (Merge08Part0003DataTable.fullPages.drop 30)
+      Merge08Part0003DataTable.lastPage
+    change (((Merge08Part0003DataPage029.rows ++ remaining).drop 0).take 512) = _
+    refine (DataOnlyMerge.takeWithinPage Merge08Part0003DataPage029.rows
+      remaining 0 512 ?_).trans ?_
+    · simpa only [Merge08Part0003DataPage029.rows_length] using
+        (show 0 + 512 ≤ 512 from by decide)
+    · rfl
   exact (EN.Certificate.DataOnlyMerge.congrArg₂ (EN.Certificate.DataOnlyMerge.mergeCollected
     EN.Certificate.DataOnlyMerge.replayPatternDescending 925) leftEq rightEq).trans dataChecked
 

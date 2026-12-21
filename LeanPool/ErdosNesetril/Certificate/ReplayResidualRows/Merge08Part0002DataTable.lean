@@ -2863,5 +2863,86 @@ theorem prefixLength071 : (EN.Certificate.ReplayResidualRows.Merge08Part0002Data
         EN.Certificate.DataOnlyMerge.appendLength prefixLength070
         EN.Certificate.ReplayResidualRows.Merge08Part0002DataPage070.rows_length
 
+/-- The complete checked pages, in the order used by `rows`. -/
+noncomputable def fullPages : List (DataOnlyMerge.FullPage 512) := [
+  ⟨Merge08Part0002DataPage000.rows, Merge08Part0002DataPage000.rows_length⟩,
+  ⟨Merge08Part0002DataPage001.rows, Merge08Part0002DataPage001.rows_length⟩,
+  ⟨Merge08Part0002DataPage002.rows, Merge08Part0002DataPage002.rows_length⟩,
+  ⟨Merge08Part0002DataPage003.rows, Merge08Part0002DataPage003.rows_length⟩,
+  ⟨Merge08Part0002DataPage004.rows, Merge08Part0002DataPage004.rows_length⟩,
+  ⟨Merge08Part0002DataPage005.rows, Merge08Part0002DataPage005.rows_length⟩,
+  ⟨Merge08Part0002DataPage006.rows, Merge08Part0002DataPage006.rows_length⟩,
+  ⟨Merge08Part0002DataPage007.rows, Merge08Part0002DataPage007.rows_length⟩,
+  ⟨Merge08Part0002DataPage008.rows, Merge08Part0002DataPage008.rows_length⟩,
+  ⟨Merge08Part0002DataPage009.rows, Merge08Part0002DataPage009.rows_length⟩,
+  ⟨Merge08Part0002DataPage010.rows, Merge08Part0002DataPage010.rows_length⟩,
+  ⟨Merge08Part0002DataPage011.rows, Merge08Part0002DataPage011.rows_length⟩,
+  ⟨Merge08Part0002DataPage012.rows, Merge08Part0002DataPage012.rows_length⟩,
+  ⟨Merge08Part0002DataPage013.rows, Merge08Part0002DataPage013.rows_length⟩,
+  ⟨Merge08Part0002DataPage014.rows, Merge08Part0002DataPage014.rows_length⟩,
+  ⟨Merge08Part0002DataPage015.rows, Merge08Part0002DataPage015.rows_length⟩,
+  ⟨Merge08Part0002DataPage016.rows, Merge08Part0002DataPage016.rows_length⟩,
+  ⟨Merge08Part0002DataPage017.rows, Merge08Part0002DataPage017.rows_length⟩,
+  ⟨Merge08Part0002DataPage018.rows, Merge08Part0002DataPage018.rows_length⟩,
+  ⟨Merge08Part0002DataPage019.rows, Merge08Part0002DataPage019.rows_length⟩,
+  ⟨Merge08Part0002DataPage020.rows, Merge08Part0002DataPage020.rows_length⟩,
+  ⟨Merge08Part0002DataPage021.rows, Merge08Part0002DataPage021.rows_length⟩,
+  ⟨Merge08Part0002DataPage022.rows, Merge08Part0002DataPage022.rows_length⟩,
+  ⟨Merge08Part0002DataPage023.rows, Merge08Part0002DataPage023.rows_length⟩,
+  ⟨Merge08Part0002DataPage024.rows, Merge08Part0002DataPage024.rows_length⟩,
+  ⟨Merge08Part0002DataPage025.rows, Merge08Part0002DataPage025.rows_length⟩,
+  ⟨Merge08Part0002DataPage026.rows, Merge08Part0002DataPage026.rows_length⟩,
+  ⟨Merge08Part0002DataPage027.rows, Merge08Part0002DataPage027.rows_length⟩,
+  ⟨Merge08Part0002DataPage028.rows, Merge08Part0002DataPage028.rows_length⟩,
+  ⟨Merge08Part0002DataPage029.rows, Merge08Part0002DataPage029.rows_length⟩,
+  ⟨Merge08Part0002DataPage030.rows, Merge08Part0002DataPage030.rows_length⟩,
+  ⟨Merge08Part0002DataPage031.rows, Merge08Part0002DataPage031.rows_length⟩,
+  ⟨Merge08Part0002DataPage032.rows, Merge08Part0002DataPage032.rows_length⟩,
+  ⟨Merge08Part0002DataPage033.rows, Merge08Part0002DataPage033.rows_length⟩,
+  ⟨Merge08Part0002DataPage034.rows, Merge08Part0002DataPage034.rows_length⟩,
+  ⟨Merge08Part0002DataPage035.rows, Merge08Part0002DataPage035.rows_length⟩,
+  ⟨Merge08Part0002DataPage036.rows, Merge08Part0002DataPage036.rows_length⟩,
+  ⟨Merge08Part0002DataPage037.rows, Merge08Part0002DataPage037.rows_length⟩,
+  ⟨Merge08Part0002DataPage038.rows, Merge08Part0002DataPage038.rows_length⟩,
+  ⟨Merge08Part0002DataPage039.rows, Merge08Part0002DataPage039.rows_length⟩,
+  ⟨Merge08Part0002DataPage040.rows, Merge08Part0002DataPage040.rows_length⟩,
+  ⟨Merge08Part0002DataPage041.rows, Merge08Part0002DataPage041.rows_length⟩,
+  ⟨Merge08Part0002DataPage042.rows, Merge08Part0002DataPage042.rows_length⟩,
+  ⟨Merge08Part0002DataPage043.rows, Merge08Part0002DataPage043.rows_length⟩,
+  ⟨Merge08Part0002DataPage044.rows, Merge08Part0002DataPage044.rows_length⟩,
+  ⟨Merge08Part0002DataPage045.rows, Merge08Part0002DataPage045.rows_length⟩,
+  ⟨Merge08Part0002DataPage046.rows, Merge08Part0002DataPage046.rows_length⟩,
+  ⟨Merge08Part0002DataPage047.rows, Merge08Part0002DataPage047.rows_length⟩,
+  ⟨Merge08Part0002DataPage048.rows, Merge08Part0002DataPage048.rows_length⟩,
+  ⟨Merge08Part0002DataPage049.rows, Merge08Part0002DataPage049.rows_length⟩,
+  ⟨Merge08Part0002DataPage050.rows, Merge08Part0002DataPage050.rows_length⟩,
+  ⟨Merge08Part0002DataPage051.rows, Merge08Part0002DataPage051.rows_length⟩,
+  ⟨Merge08Part0002DataPage052.rows, Merge08Part0002DataPage052.rows_length⟩,
+  ⟨Merge08Part0002DataPage053.rows, Merge08Part0002DataPage053.rows_length⟩,
+  ⟨Merge08Part0002DataPage054.rows, Merge08Part0002DataPage054.rows_length⟩,
+  ⟨Merge08Part0002DataPage055.rows, Merge08Part0002DataPage055.rows_length⟩,
+  ⟨Merge08Part0002DataPage056.rows, Merge08Part0002DataPage056.rows_length⟩,
+  ⟨Merge08Part0002DataPage057.rows, Merge08Part0002DataPage057.rows_length⟩,
+  ⟨Merge08Part0002DataPage058.rows, Merge08Part0002DataPage058.rows_length⟩,
+  ⟨Merge08Part0002DataPage059.rows, Merge08Part0002DataPage059.rows_length⟩,
+  ⟨Merge08Part0002DataPage060.rows, Merge08Part0002DataPage060.rows_length⟩,
+  ⟨Merge08Part0002DataPage061.rows, Merge08Part0002DataPage061.rows_length⟩,
+  ⟨Merge08Part0002DataPage062.rows, Merge08Part0002DataPage062.rows_length⟩,
+  ⟨Merge08Part0002DataPage063.rows, Merge08Part0002DataPage063.rows_length⟩,
+  ⟨Merge08Part0002DataPage064.rows, Merge08Part0002DataPage064.rows_length⟩,
+  ⟨Merge08Part0002DataPage065.rows, Merge08Part0002DataPage065.rows_length⟩,
+  ⟨Merge08Part0002DataPage066.rows, Merge08Part0002DataPage066.rows_length⟩,
+  ⟨Merge08Part0002DataPage067.rows, Merge08Part0002DataPage067.rows_length⟩,
+  ⟨Merge08Part0002DataPage068.rows, Merge08Part0002DataPage068.rows_length⟩,
+  ⟨Merge08Part0002DataPage069.rows, Merge08Part0002DataPage069.rows_length⟩]
+
+/-- The last page may have fewer rows than the other pages. -/
+noncomputable def lastPage : DataOnlyMerge.ReplayTerms := Merge08Part0002DataPage070.rows
+
+/-- Recover the original table from its checked full pages and final page. -/
+theorem rows_eq_gather : rows = DataOnlyMerge.gather fullPages lastPage := by
+  simp only [rows, DataOnlyMerge.gather, fullPages, lastPage,
+    List.foldr_cons, List.foldr_nil, List.append_assoc]
+
 end EN.Certificate.ReplayResidualRows.Merge08Part0002DataTable
 end

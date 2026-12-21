@@ -2713,5 +2713,84 @@ theorem prefixLength069 : (EN.Certificate.ReplayResidualRows.Merge06Part0014Data
         EN.Certificate.DataOnlyMerge.appendLength prefixLength068
         EN.Certificate.ReplayResidualRows.Merge06Part0014DataPage068.rows_length
 
+/-- The complete checked pages, in the order used by `rows`. -/
+noncomputable def fullPages : List (DataOnlyMerge.FullPage 512) := [
+  ⟨Merge06Part0014DataPage000.rows, Merge06Part0014DataPage000.rows_length⟩,
+  ⟨Merge06Part0014DataPage001.rows, Merge06Part0014DataPage001.rows_length⟩,
+  ⟨Merge06Part0014DataPage002.rows, Merge06Part0014DataPage002.rows_length⟩,
+  ⟨Merge06Part0014DataPage003.rows, Merge06Part0014DataPage003.rows_length⟩,
+  ⟨Merge06Part0014DataPage004.rows, Merge06Part0014DataPage004.rows_length⟩,
+  ⟨Merge06Part0014DataPage005.rows, Merge06Part0014DataPage005.rows_length⟩,
+  ⟨Merge06Part0014DataPage006.rows, Merge06Part0014DataPage006.rows_length⟩,
+  ⟨Merge06Part0014DataPage007.rows, Merge06Part0014DataPage007.rows_length⟩,
+  ⟨Merge06Part0014DataPage008.rows, Merge06Part0014DataPage008.rows_length⟩,
+  ⟨Merge06Part0014DataPage009.rows, Merge06Part0014DataPage009.rows_length⟩,
+  ⟨Merge06Part0014DataPage010.rows, Merge06Part0014DataPage010.rows_length⟩,
+  ⟨Merge06Part0014DataPage011.rows, Merge06Part0014DataPage011.rows_length⟩,
+  ⟨Merge06Part0014DataPage012.rows, Merge06Part0014DataPage012.rows_length⟩,
+  ⟨Merge06Part0014DataPage013.rows, Merge06Part0014DataPage013.rows_length⟩,
+  ⟨Merge06Part0014DataPage014.rows, Merge06Part0014DataPage014.rows_length⟩,
+  ⟨Merge06Part0014DataPage015.rows, Merge06Part0014DataPage015.rows_length⟩,
+  ⟨Merge06Part0014DataPage016.rows, Merge06Part0014DataPage016.rows_length⟩,
+  ⟨Merge06Part0014DataPage017.rows, Merge06Part0014DataPage017.rows_length⟩,
+  ⟨Merge06Part0014DataPage018.rows, Merge06Part0014DataPage018.rows_length⟩,
+  ⟨Merge06Part0014DataPage019.rows, Merge06Part0014DataPage019.rows_length⟩,
+  ⟨Merge06Part0014DataPage020.rows, Merge06Part0014DataPage020.rows_length⟩,
+  ⟨Merge06Part0014DataPage021.rows, Merge06Part0014DataPage021.rows_length⟩,
+  ⟨Merge06Part0014DataPage022.rows, Merge06Part0014DataPage022.rows_length⟩,
+  ⟨Merge06Part0014DataPage023.rows, Merge06Part0014DataPage023.rows_length⟩,
+  ⟨Merge06Part0014DataPage024.rows, Merge06Part0014DataPage024.rows_length⟩,
+  ⟨Merge06Part0014DataPage025.rows, Merge06Part0014DataPage025.rows_length⟩,
+  ⟨Merge06Part0014DataPage026.rows, Merge06Part0014DataPage026.rows_length⟩,
+  ⟨Merge06Part0014DataPage027.rows, Merge06Part0014DataPage027.rows_length⟩,
+  ⟨Merge06Part0014DataPage028.rows, Merge06Part0014DataPage028.rows_length⟩,
+  ⟨Merge06Part0014DataPage029.rows, Merge06Part0014DataPage029.rows_length⟩,
+  ⟨Merge06Part0014DataPage030.rows, Merge06Part0014DataPage030.rows_length⟩,
+  ⟨Merge06Part0014DataPage031.rows, Merge06Part0014DataPage031.rows_length⟩,
+  ⟨Merge06Part0014DataPage032.rows, Merge06Part0014DataPage032.rows_length⟩,
+  ⟨Merge06Part0014DataPage033.rows, Merge06Part0014DataPage033.rows_length⟩,
+  ⟨Merge06Part0014DataPage034.rows, Merge06Part0014DataPage034.rows_length⟩,
+  ⟨Merge06Part0014DataPage035.rows, Merge06Part0014DataPage035.rows_length⟩,
+  ⟨Merge06Part0014DataPage036.rows, Merge06Part0014DataPage036.rows_length⟩,
+  ⟨Merge06Part0014DataPage037.rows, Merge06Part0014DataPage037.rows_length⟩,
+  ⟨Merge06Part0014DataPage038.rows, Merge06Part0014DataPage038.rows_length⟩,
+  ⟨Merge06Part0014DataPage039.rows, Merge06Part0014DataPage039.rows_length⟩,
+  ⟨Merge06Part0014DataPage040.rows, Merge06Part0014DataPage040.rows_length⟩,
+  ⟨Merge06Part0014DataPage041.rows, Merge06Part0014DataPage041.rows_length⟩,
+  ⟨Merge06Part0014DataPage042.rows, Merge06Part0014DataPage042.rows_length⟩,
+  ⟨Merge06Part0014DataPage043.rows, Merge06Part0014DataPage043.rows_length⟩,
+  ⟨Merge06Part0014DataPage044.rows, Merge06Part0014DataPage044.rows_length⟩,
+  ⟨Merge06Part0014DataPage045.rows, Merge06Part0014DataPage045.rows_length⟩,
+  ⟨Merge06Part0014DataPage046.rows, Merge06Part0014DataPage046.rows_length⟩,
+  ⟨Merge06Part0014DataPage047.rows, Merge06Part0014DataPage047.rows_length⟩,
+  ⟨Merge06Part0014DataPage048.rows, Merge06Part0014DataPage048.rows_length⟩,
+  ⟨Merge06Part0014DataPage049.rows, Merge06Part0014DataPage049.rows_length⟩,
+  ⟨Merge06Part0014DataPage050.rows, Merge06Part0014DataPage050.rows_length⟩,
+  ⟨Merge06Part0014DataPage051.rows, Merge06Part0014DataPage051.rows_length⟩,
+  ⟨Merge06Part0014DataPage052.rows, Merge06Part0014DataPage052.rows_length⟩,
+  ⟨Merge06Part0014DataPage053.rows, Merge06Part0014DataPage053.rows_length⟩,
+  ⟨Merge06Part0014DataPage054.rows, Merge06Part0014DataPage054.rows_length⟩,
+  ⟨Merge06Part0014DataPage055.rows, Merge06Part0014DataPage055.rows_length⟩,
+  ⟨Merge06Part0014DataPage056.rows, Merge06Part0014DataPage056.rows_length⟩,
+  ⟨Merge06Part0014DataPage057.rows, Merge06Part0014DataPage057.rows_length⟩,
+  ⟨Merge06Part0014DataPage058.rows, Merge06Part0014DataPage058.rows_length⟩,
+  ⟨Merge06Part0014DataPage059.rows, Merge06Part0014DataPage059.rows_length⟩,
+  ⟨Merge06Part0014DataPage060.rows, Merge06Part0014DataPage060.rows_length⟩,
+  ⟨Merge06Part0014DataPage061.rows, Merge06Part0014DataPage061.rows_length⟩,
+  ⟨Merge06Part0014DataPage062.rows, Merge06Part0014DataPage062.rows_length⟩,
+  ⟨Merge06Part0014DataPage063.rows, Merge06Part0014DataPage063.rows_length⟩,
+  ⟨Merge06Part0014DataPage064.rows, Merge06Part0014DataPage064.rows_length⟩,
+  ⟨Merge06Part0014DataPage065.rows, Merge06Part0014DataPage065.rows_length⟩,
+  ⟨Merge06Part0014DataPage066.rows, Merge06Part0014DataPage066.rows_length⟩,
+  ⟨Merge06Part0014DataPage067.rows, Merge06Part0014DataPage067.rows_length⟩]
+
+/-- The last page may have fewer rows than the other pages. -/
+noncomputable def lastPage : DataOnlyMerge.ReplayTerms := Merge06Part0014DataPage068.rows
+
+/-- Recover the original table from its checked full pages and final page. -/
+theorem rows_eq_gather : rows = DataOnlyMerge.gather fullPages lastPage := by
+  simp only [rows, DataOnlyMerge.gather, fullPages, lastPage,
+    List.foldr_cons, List.foldr_nil, List.append_assoc]
+
 end EN.Certificate.ReplayResidualRows.Merge06Part0014DataTable
 end

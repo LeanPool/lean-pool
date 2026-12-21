@@ -77,4 +77,45 @@ theorem takeDropWindow {α : Type u} (before window after : List α)
   rw [List.drop_append_of_le_length (by omega)]
   exact List.take_append_of_le_length (by rw [List.length_drop]; omega)
 
+/-- A full page in an ordered window input, with its checked length. -/
+abbrev FullPage (width : Nat) := { rows : ReplayTerms // rows.length = width }
+
+/-- Reassemble the original page sequence and its last, possibly partial, page. -/
+def gather {width : Nat} (pages : List (FullPage width)) (last : ReplayTerms) : ReplayTerms :=
+  pages.foldr (fun page remaining => page.val ++ remaining) last
+
+/-- Drop complete pages from the reconstructed rows using their checked lengths. -/
+theorem dropFullPages {width : Nat} (pages : List (FullPage width)) (last : ReplayTerms)
+    (count : Nat) (bound : count ≤ pages.length) :
+    (gather pages last).drop (width * count) = gather (pages.drop count) last := by
+  induction count generalizing pages with
+  | zero => rw [Nat.mul_zero, List.drop_zero, List.drop_zero]
+  | succ count ih =>
+    cases pages with
+    | nil => simp at bound
+    | cons page rest =>
+      have bound' : count ≤ rest.length := Nat.le_of_succ_le_succ bound
+      have dropped : ((page.val ++ gather rest last).drop width) = gather rest last :=
+        List.drop_left' page.property
+      rw [Nat.mul_succ, Nat.add_comm (width * count) width, ← List.drop_drop]
+      change (((page.val ++ gather rest last).drop width).drop (width * count)) =
+        gather (rest.drop count) last
+      rw [dropped, ih rest bound']
+
+/-- Take a window contained in the first page without traversing the remaining rows. -/
+theorem takeWithinPage (page rest : ReplayTerms) (offset count : Nat)
+    (bound : offset + count ≤ page.length) :
+    ((page ++ rest).drop offset).take count = (page.drop offset).take count := by
+  rw [List.drop_append_of_le_length (Nat.le_trans (Nat.le_add_right _ _) bound)]
+  apply List.take_append_of_le_length
+  rw [List.length_drop]
+  exact Nat.le_sub_of_add_le (by rw [Nat.add_comm]; exact bound)
+
+/-- Drop complete pages and then an offset from the remaining rows. -/
+theorem dropFullPagesOffset {width : Nat} (pages : List (FullPage width))
+    (last : ReplayTerms) (page offset : Nat) (bound : page ≤ pages.length) :
+    (gather pages last).drop (width * page + offset) =
+      (gather (pages.drop page) last).drop offset := by
+  rw [← List.drop_drop, dropFullPages pages last page bound]
+
 end EN.Certificate.DataOnlyMerge
