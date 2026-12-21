@@ -86,8 +86,8 @@ theorem gramPairCore_le_vertices {E : Type*} [NormedAddCommGroup E]
   let z := g₁ • x₁ + g₂ • x₂
   let Q := (g₁ + g₂) * (g₁ * ‖x₁‖ ^ 2 + g₂ * ‖x₂‖ ^ 2) -
     g₁ * g₂ * c ^ 2
-  have hseparationSq : c ^ 2 ≤ ‖x₁ - x₂‖ ^ 2 := by
-    nlinarith [norm_nonneg (x₁ - x₂)]
+  have hseparationSq : c ^ 2 ≤ ‖x₁ - x₂‖ ^ 2 :=
+    pow_le_pow_left₀ hc hseparation 2
   have hzUpper : ‖z‖ ^ 2 ≤ Q := by
     rw [show ‖z‖ ^ 2 =
       (g₁ + g₂) * (g₁ * ‖x₁‖ ^ 2 + g₂ * ‖x₂‖ ^ 2) -
@@ -100,7 +100,7 @@ theorem gramPairCore_le_vertices {E : Type*} [NormedAddCommGroup E]
   have hnorm := two_mul_norm_tangent z hsigma
   have hscaled := (div_le_div_iff_of_pos_right hsigma).2 hzUpper
   have horientation : -2 * ⟪e, z⟫_ℝ ≤ sigma + Q / sigma := by
-    nlinarith
+    linear_combination 2 * hinner + hnorm + hscaled
   have hsum : c ≤ ‖x₁‖ + ‖x₂‖ :=
     hseparation.trans (norm_sub_le x₁ x₂)
   have hvertices := separableQuadratic_le_radial_vertices
@@ -113,8 +113,7 @@ theorem gramPairCore_le_vertices {E : Type*} [NormedAddCommGroup E]
           d₁ * ‖x₁‖ - d₂ * ‖x₂‖ - off * c ^ 2 ≤
         gramPairValue c u₁ u₂ g₁ g₂ d₁ d₂ off sigma ‖x₁‖ ‖x₂‖ := by
     dsimp only [gramPairValue, Q] at horientation ⊢
-    ring_nf at horientation ⊢
-    nlinarith
+    linear_combination horientation
   dsimp only [z] at hpointwise
   apply hpointwise.trans
   unfold gramPairMaximum
@@ -164,7 +163,7 @@ theorem weightedCrossDistances_le {E : Type*} [NormedAddCommGroup E] [NormedSpac
   have h₁₂ := mul_le_mul_of_nonneg_left (two_mul_crossDistance_le e p₁ w₂) ha₁₂
   have h₂₁ := mul_le_mul_of_nonneg_left (two_mul_crossDistance_le e p₂ w₁) ha₂₁
   have h₂₂ := mul_le_mul_of_nonneg_left (two_mul_crossDistance_le e p₂ w₂) ha₂₂
-  nlinarith
+  linear_combination (1 / 2 : ℝ) * (h₁₁ + h₁₂ + h₂₁ + h₂₂)
 
 private theorem norm_sub_two_smul_sq {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] (e x : E) :
@@ -189,8 +188,8 @@ theorem twoPointTangent_le_vertices {E : Type*} [NormedAddCommGroup E]
     g₁ * g₂ * c ^ 2
   have hg₁ : 0 ≤ g₁ := div_nonneg hA₁ hrho₁.le
   have hg₂ : 0 ≤ g₂ := div_nonneg hA₂ hrho₂.le
-  have hseparationSq : c ^ 2 ≤ ‖x₁ - x₂‖ ^ 2 := by
-    nlinarith [norm_nonneg (x₁ - x₂)]
+  have hseparationSq : c ^ 2 ≤ ‖x₁ - x₂‖ ^ 2 :=
+    pow_le_pow_left₀ hc hseparation 2
   have hzUpper : ‖z‖ ^ 2 ≤ Q := by
     rw [show ‖z‖ ^ 2 = (g₁ + g₂) * (g₁ * ‖x₁‖ ^ 2 + g₂ * ‖x₂‖ ^ 2) -
       g₁ * g₂ * ‖x₁ - x₂‖ ^ 2 by exact weighted_norm_sq x₁ x₂ hg₁ hg₂]
@@ -202,7 +201,7 @@ theorem twoPointTangent_le_vertices {E : Type*} [NormedAddCommGroup E]
     have hnorm : 2 * ‖z‖ ≤ sigma + ‖z‖ ^ 2 / sigma :=
       two_mul_norm_tangent z hsigma
     have hscaled := (div_le_div_iff_of_pos_right hsigma).2 hzUpper
-    nlinarith
+    linear_combination 2 * hinner + hnorm + hscaled
   have htangent₁ := weighted_norm_tangent (e - (2 : ℝ) • x₁) A₁ rho₁ hrho₁ hA₁
   have htangent₂ := weighted_norm_tangent (e - (2 : ℝ) • x₂) A₂ rho₂ hrho₂ hA₂
   have hpointwise :
@@ -215,8 +214,7 @@ theorem twoPointTangent_le_vertices {E : Type*} [NormedAddCommGroup E]
     dsimp only [z, Q, g₁, g₂] at horientation
     simp only [inner_add_right, real_inner_smul_right] at horientation
     dsimp only [pairTangentValue, g₁, g₂]
-    ring_nf at htangent₁ htangent₂ horientation ⊢
-    nlinarith
+    linear_combination htangent₁ + htangent₂ + horientation
   have hsum : c ≤ ‖x₁‖ + ‖x₂‖ :=
     hseparation.trans (norm_sub_le x₁ x₂)
   let a₁ := 2 * A₁ / rho₁ + (g₁ + g₂) * g₁ / sigma
@@ -415,8 +413,9 @@ theorem tangentCertificate_e0s1 {E : Type*} [NormedAddCommGroup E]
       34 * barC ^ 2 < 0 := by
     rcases barC_mem_isolation_box with ⟨hlower, hupper⟩
     norm_num at hlower hupper ⊢
-    nlinarith [sq_nonneg (barC - 1)]
-  nlinarith [tangentMaximum_e0s1_red, tangentMaximum_e0s1_blue]
+    nlinarith only [hlower, hupper, sq_nonneg (barC - 1)]
+  linear_combination hmid + hp + hw + tangentMaximum_e0s1_red +
+    tangentMaximum_e0s1_blue + hconstant
 
 /-- The rational tangent separator for the `E0/S2` incidence representative. -/
 theorem tangentCertificate_e0s2 {E : Type*} [NormedAddCommGroup E]
@@ -443,8 +442,9 @@ theorem tangentCertificate_e0s2 {E : Type*} [NormedAddCommGroup E]
       23 / 2 * barC ^ 2 < 0 := by
     rcases barC_mem_isolation_box with ⟨hlower, hupper⟩
     norm_num at hlower hupper ⊢
-    nlinarith [sq_nonneg (barC - 1)]
-  nlinarith [tangentMaximum_e0s2_red, tangentMaximum_e0s2_blue]
+    nlinarith only [hlower, hupper, sq_nonneg (barC - 1)]
+  linear_combination hmid + hp + hw + tangentMaximum_e0s2_red +
+    tangentMaximum_e0s2_blue + hconstant
 
 /-- The rational tangent separator for the `E0/S3` incidence representative. -/
 theorem tangentCertificate_e0s3 {E : Type*} [NormedAddCommGroup E]
@@ -470,8 +470,9 @@ theorem tangentCertificate_e0s3 {E : Type*} [NormedAddCommGroup E]
       325 / 2 * barC ^ 2 < 0 := by
     rcases barC_mem_isolation_box with ⟨hlower, hupper⟩
     norm_num at hlower hupper ⊢
-    nlinarith [sq_nonneg (barC - 1)]
-  nlinarith [tangentMaximum_e0s3_red, tangentMaximum_e0s3_blue]
+    nlinarith only [hlower, hupper, sq_nonneg (barC - 1)]
+  linear_combination hmid + hp + hw + tangentMaximum_e0s3_red +
+    tangentMaximum_e0s3_blue + hconstant
 
 /-- The rational tangent separator for the `E1/S1` incidence representative. -/
 theorem tangentCertificate_e1s1 {E : Type*} [NormedAddCommGroup E]
@@ -497,8 +498,9 @@ theorem tangentCertificate_e1s1 {E : Type*} [NormedAddCommGroup E]
       65 / 2 * barC ^ 2 < 0 := by
     rcases barC_mem_isolation_box with ⟨hlower, hupper⟩
     norm_num at hlower hupper ⊢
-    nlinarith [sq_nonneg (barC - 1)]
-  nlinarith [tangentMaximum_e1s1_red, tangentMaximum_e1s1_blue]
+    nlinarith only [hlower, hupper, sq_nonneg (barC - 1)]
+  linear_combination hmid + hp + hw + tangentMaximum_e1s1_red +
+    tangentMaximum_e1s1_blue + hconstant
 
 /-- The rational tangent separator for the `E1/S3` incidence representative. -/
 theorem tangentCertificate_e1s3 {E : Type*} [NormedAddCommGroup E]
@@ -525,8 +527,9 @@ theorem tangentCertificate_e1s3 {E : Type*} [NormedAddCommGroup E]
       105 / 2 * barC ^ 2 < 0 := by
     rcases barC_mem_isolation_box with ⟨hlower, hupper⟩
     norm_num at hlower hupper ⊢
-    nlinarith [sq_nonneg (barC - 1)]
-  nlinarith [tangentMaximum_e1s3_red, tangentMaximum_e1s3_blue]
+    nlinarith only [hlower, hupper, sq_nonneg (barC - 1)]
+  linear_combination hmid + hp + hw + tangentMaximum_e1s3_red +
+    tangentMaximum_e1s3_blue + hconstant
 
 /-- The rational tangent separator for the `S1/S1` incidence representative. -/
 theorem tangentCertificate_s1s1 {E : Type*} [NormedAddCommGroup E]
@@ -550,8 +553,9 @@ theorem tangentCertificate_s1s1 {E : Type*} [NormedAddCommGroup E]
   have hconstant : 993 / 50 + 993 / 50 + 26 * barC - 40 * barC ^ 2 < 0 := by
     rcases barC_mem_isolation_box with ⟨hlower, hupper⟩
     norm_num at hlower hupper ⊢
-    nlinarith [sq_nonneg (barC - 1)]
-  nlinarith [tangentMaximum_s1s1_red, tangentMaximum_s1s1_blue]
+    nlinarith only [hlower, hupper, sq_nonneg (barC - 1)]
+  linear_combination hmid + hp + hw + tangentMaximum_s1s1_red +
+    tangentMaximum_s1s1_blue + hconstant
 
 /-- The rational tangent separator for the `S2/S2` incidence representative. -/
 theorem tangentCertificate_s2s2 {E : Type*} [NormedAddCommGroup E]
@@ -576,8 +580,9 @@ theorem tangentCertificate_s2s2 {E : Type*} [NormedAddCommGroup E]
   have hconstant : 1772 / 125 + 1772 / 125 + 18 * barC - 28 * barC ^ 2 < 0 := by
     rcases barC_mem_isolation_box with ⟨hlower, hupper⟩
     norm_num at hlower hupper ⊢
-    nlinarith [sq_nonneg (barC - 1)]
-  nlinarith [tangentMaximum_s2s2_red, tangentMaximum_s2s2_blue]
+    nlinarith only [hlower, hupper, sq_nonneg (barC - 1)]
+  linear_combination hmid + hp + hw + tangentMaximum_s2s2_red +
+    tangentMaximum_s2s2_blue + hconstant
 
 /-- The rational tangent separator for the `E1/S2` incidence representative. -/
 theorem tangentCertificate_e1s2 {E : Type*} [NormedAddCommGroup E]
@@ -603,8 +608,9 @@ theorem tangentCertificate_e1s2 {E : Type*} [NormedAddCommGroup E]
       15 * barC ^ 2 < 0 := by
     rcases barC_mem_isolation_box with ⟨hlower, hupper⟩
     norm_num at hlower hupper ⊢
-    nlinarith [sq_nonneg (barC - 1)]
-  nlinarith [tangentMaximum_e1s2_red, tangentMaximum_e1s2_blue]
+    nlinarith only [hlower, hupper, sq_nonneg (barC - 1)]
+  linear_combination hmid + hp + hw + tangentMaximum_e1s2_red +
+    tangentMaximum_e1s2_blue + hconstant
 
 /-- The rational tangent separator for the `S0/S1` incidence representative. -/
 theorem tangentCertificate_s0s1 {E : Type*} [NormedAddCommGroup E]
@@ -630,8 +636,9 @@ theorem tangentCertificate_s0s1 {E : Type*} [NormedAddCommGroup E]
       21 / 2 * barC ^ 2 < 0 := by
     rcases barC_mem_isolation_box with ⟨hlower, hupper⟩
     norm_num at hlower hupper ⊢
-    nlinarith [sq_nonneg (barC - 1)]
-  nlinarith [tangentMaximum_s0s1_red, tangentMaximum_s0s1_blue]
+    nlinarith only [hlower, hupper, sq_nonneg (barC - 1)]
+  linear_combination hmid + hp + hw + tangentMaximum_s0s1_red +
+    tangentMaximum_s0s1_blue + hconstant
 
 /-- The rational tangent separator for the `S0/S2` incidence representative. -/
 theorem tangentCertificate_s0s2 {E : Type*} [NormedAddCommGroup E]
@@ -657,8 +664,9 @@ theorem tangentCertificate_s0s2 {E : Type*} [NormedAddCommGroup E]
       21 / 2 * barC ^ 2 < 0 := by
     rcases barC_mem_isolation_box with ⟨hlower, hupper⟩
     norm_num at hlower hupper ⊢
-    nlinarith [sq_nonneg (barC - 1)]
-  nlinarith [tangentMaximum_s0s2_red, tangentMaximum_s0s2_blue]
+    nlinarith only [hlower, hupper, sq_nonneg (barC - 1)]
+  linear_combination hmid + hp + hw + tangentMaximum_s0s2_red +
+    tangentMaximum_s0s2_blue + hconstant
 
 /-- The rational tangent separator for the `S1/S2` incidence representative. -/
 theorem tangentCertificate_s1s2 {E : Type*} [NormedAddCommGroup E]
@@ -683,8 +691,9 @@ theorem tangentCertificate_s1s2 {E : Type*} [NormedAddCommGroup E]
       21 / 2 * barC ^ 2 < 0 := by
     rcases barC_mem_isolation_box with ⟨hlower, hupper⟩
     norm_num at hlower hupper ⊢
-    nlinarith [sq_nonneg (barC - 1)]
-  nlinarith [tangentMaximum_s1s2_red, tangentMaximum_s1s2_blue]
+    nlinarith only [hlower, hupper, sq_nonneg (barC - 1)]
+  linear_combination hmid + hp + hw + tangentMaximum_s1s2_red +
+    tangentMaximum_s1s2_blue + hconstant
 
 /-- The rational tangent separator for the first adjacent endpoint orbit. -/
 theorem tangentCertificate_adjacentFirst {E : Type*} [NormedAddCommGroup E]
@@ -711,8 +720,9 @@ theorem tangentCertificate_adjacentFirst {E : Type*} [NormedAddCommGroup E]
       29 / 4 * barC - 37 / 4 * barC ^ 2 < 0 := by
     rcases barC_mem_isolation_box with ⟨hlower, hupper⟩
     norm_num at hlower hupper ⊢
-    nlinarith [sq_nonneg (barC - 1)]
-  nlinarith [tangentMaximum_adjacentFirst_red, tangentMaximum_adjacentFirst_blue]
+    nlinarith only [hlower, hupper, sq_nonneg (barC - 1)]
+  linear_combination hmid + hp + hw + tangentMaximum_adjacentFirst_red +
+    tangentMaximum_adjacentFirst_blue + hconstant
 
 /-- The rational tangent separator for the second adjacent endpoint orbit. -/
 theorem tangentCertificate_adjacentSecond {E : Type*} [NormedAddCommGroup E]
@@ -739,7 +749,8 @@ theorem tangentCertificate_adjacentSecond {E : Type*} [NormedAddCommGroup E]
       29 / 4 * barC - 37 / 4 * barC ^ 2 < 0 := by
     rcases barC_mem_isolation_box with ⟨hlower, hupper⟩
     norm_num at hlower hupper ⊢
-    nlinarith [sq_nonneg (barC - 1)]
-  nlinarith [tangentMaximum_adjacentSecond_red, tangentMaximum_adjacentSecond_blue]
+    nlinarith only [hlower, hupper, sq_nonneg (barC - 1)]
+  linear_combination hmid + hp + hw + tangentMaximum_adjacentSecond_red +
+    tangentMaximum_adjacentSecond_blue + hconstant
 
 end LeanPool.Besicovitch
