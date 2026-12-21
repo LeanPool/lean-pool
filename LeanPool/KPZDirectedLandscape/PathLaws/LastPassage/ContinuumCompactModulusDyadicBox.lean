@@ -36,13 +36,13 @@ structure CompactModulusDyadicBox where
   H : ℝ
   /-- The rounded dyadic lower duration bound. -/
   d₀ : ℝ
-  /-- The dyadic scale used to subdivide duration edges. -/
+  /-- The dyadic mesh width for start-time and duration edges. -/
   h : ℝ
   /-- The base-two exponent of the enlarged radius. -/
   eH : ℤ
   /-- The base-two exponent of the lower duration bound. -/
   ed : ℤ
-  /-- The base-two exponent of the duration mesh scale. -/
+  /-- The base-two exponent of the temporal mesh width. -/
   eh : ℤ
   /-- The radius of the original compact box. -/
   b : ℝ
