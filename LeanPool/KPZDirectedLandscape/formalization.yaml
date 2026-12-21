@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The directed landscape and the KPZ fixed point
+  description: Constructs the Airy sheet and the directed landscape, proves the Airy
+    sheet composition law, and identifies the directed landscape with the field law
+    characterized by the Matetski–Quastel–Remenik finite-wedge distributions, independent
+    time increments, and metric composition. The formalization also proves almost-sure
+    geodesic uniqueness for fixed endpoints, the finite-wedge TASEP distribution limit,
+    and the GUE Tracy–Widom one-point formula.
+  authors:
+  - Scott Armstrong
+  - Christopher Janjigian
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 60K35
+  - 60G60
+  - 82C22
+sources:
+- title: The directed landscape
+  relationship: formalizes
+  id: https://arxiv.org/abs/1812.00309v7
+  note: Dauvergne–Ortmann–Virág, Theorems 1.3 and 10.9, Proposition 9.2, and the existence
+    and uniqueness portion of Theorem 1.7. Dauvergne–Zhang, Characterization of the
+    directed landscape from the KPZ fixed point (arXiv:2412.13032v3), Theorem 1.3.
+    Matetski–Quastel–Remenik, The KPZ fixed point (arXiv:1701.00018), Theorem 3.8
+    specialized to packed finite wedges and the formula for the finite-dimensional
+    distributions.
+  authors:
+  - Duncan Dauvergne
+  - Janosch Ortmann
+  - Bálint Virág
+related_formalizations:
+- name: scottnarmstrong/KPZ-directed-landscape
+  id: https://github.com/scottnarmstrong/KPZ-directed-landscape/tree/8161c07f773f84cf28ac802f5cd94ade7542357f
+  relationship: adapts
+  note: 'Source revision recorded on import: 8161c07f773f84cf28ac802f5cd94ade7542357f.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: KPZIdentification.isDLLaw_iff_eq_dovFieldLaw
+  - declaration: KPZIdentification.Geodesics.ae_exists_unique_geodesic
+  - declaration: PathLaws.DL.Draft.airySheet_exists_unique_and_coupling
+  - declaration: PathLaws.DL.Draft.airySheet_metricComposition
+  - declaration: PathLaws.DL.Draft.directedLandscape_exists_unique
+  - declaration: KPZDirectedLandscape.KPZFixedPoint.tendsto_packedCdf_mqrCdf
+  - declaration: KPZDirectedLandscape.Airy.mqrCdf_zeroWedge_eq_tracyWidomGUE
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

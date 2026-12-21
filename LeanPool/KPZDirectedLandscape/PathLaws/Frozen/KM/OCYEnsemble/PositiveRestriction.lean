@@ -1,0 +1,29 @@
+/-
+Copyright (c) 2026 Christopher Janjigian. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Christopher Janjigian
+-/
+
+module
+
+/- Modified by Lean Pool contributors when importing this project. -/
+
+public import Mathlib
+public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.KM.OCYEnsemble.InputPaths
+public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.KM.OCYEnsemble.EnsemblePaths
+
+/-! # Positive restriction -/
+
+@[expose] public section
+
+open MeasureTheory ProbabilityTheory Set
+open scoped NNReal ContDiff
+
+namespace PathLaws.Polymer.OCY
+
+def positiveRestriction (N : ℕ) (w : InputPaths N) : EnsemblePaths N :=
+  fun i => ⟨fun t => w i ⟨t.1, t.2.le⟩, by fun_prop⟩
+
+end PathLaws.Polymer.OCY
+
+end
