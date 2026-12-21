@@ -319,6 +319,7 @@ public import LeanPool.LiYau.Form.GoodTimes
 public import LeanPool.LiYau.Form.GoodVersion
 public import LeanPool.LiYau.Form.GradientGauss
 public import LeanPool.LiYau.Form.GradientKernel
+public import LeanPool.LiYau.Form.GraphClosure
 public import LeanPool.LiYau.Form.GraphLimit
 public import LeanPool.LiYau.Form.GreenBound
 public import LeanPool.LiYau.Form.GreenGap
@@ -1032,6 +1033,7 @@ public import LeanPool.LiYau.Rotation.Modification
 public import LeanPool.LiYau.Rotation.Span
 public import LeanPool.LiYau.Rotation.Supplement
 public import LeanPool.LiYau.Rotation.Uniform
+public import LeanPool.LiYau.Row.BallData
 public import LeanPool.LiYau.Row.Center
 public import LeanPool.LiYau.Row.Chain
 public import LeanPool.LiYau.Row.Decay
