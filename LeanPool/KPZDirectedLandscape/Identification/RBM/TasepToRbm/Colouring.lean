@@ -16,7 +16,7 @@ import LeanPool.KPZDirectedLandscape.TASEP.Law.Mass
 import Mathlib.MeasureTheory.Integral.Pi
 import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 import Mathlib.Probability.Independence.CharacteristicFunction
-import Mathlib.Probability.ProbabilityMassFunction.Integrals
+import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 
 /-!
 # Poisson colouring of the attempts (packet PK4d, step T1)
@@ -44,7 +44,7 @@ instance attemptWord_discrete (N : ℕ) : DiscreteMeasurableSpace (List (Fin N))
 independent uniform labels. -/
 noncomputable def attemptWordLaw (N : ℕ) [Nonempty (Fin N)] (h : ℝ≥0) : Measure (List (Fin N)) :=
   Measure.sum fun k : ℕ => poissonMeasure ((N : ℝ≥0) * h) {k} •
-    (Measure.pi fun _ : Fin k => (PMF.uniformOfFintype (Fin N)).toMeasure).map List.ofFn
+    (Measure.pi fun _ : Fin k => TASEP.attemptLabelMeasure N).map List.ofFn
 
 variable {N : ℕ} [Nonempty (Fin N)]
 
@@ -104,15 +104,18 @@ private theorem integral_prod_pow_attemptCount (h : ℝ≥0) (z : Fin N → ℂ)
   have hsum := hasSum_integral_measure (by exact hint)
   have hterm (k : ℕ) : ∫ L, ∏ n : Fin N, z n ^ attemptCount n L
         ∂(poissonMeasure ((N : ℝ≥0) * h) {k} •
-          (Measure.pi fun _ : Fin k => (PMF.uniformOfFintype (Fin N)).toMeasure).map List.ofFn) =
+          (Measure.pi fun _ : Fin k => TASEP.attemptLabelMeasure N).map List.ofFn) =
       Complex.exp (-(N * h)) * ((h * ∑ n, z n) ^ k / (k.factorial : ℂ)) := by
     rw [integral_smul_measure, integral_map Measurable.of_discrete.aemeasurable
       Measurable.of_discrete.aestronglyMeasurable]
     simp_rw [prod_ofFn_eq]
-    rw [integral_fintype_prod_eq_pow, PMF.integral_eq_sum, ← measureReal_def,
+    have hzi : Integrable z (TASEP.attemptLabelMeasure N) :=
+      Integrable.of_bound Measurable.of_discrete.aestronglyMeasurable 1 (ae_of_all _ hz)
+    rw [integral_fintype_prod_eq_pow, integral_fintype hzi, ← measureReal_def,
       poissonMeasure_real_singleton, Fintype.card_fin]
-    simp only [PMF.uniformOfFintype_apply, Fintype.card_fin, ENNReal.toReal_inv,
-      ENNReal.toReal_natCast, Complex.real_smul]
+    simp only [measureReal_def, TASEP.attemptLabelMeasure,
+      Measure.uniformOfFinset_apply_singleton_of_mem (Finset.mem_univ _), Finset.card_univ,
+      Fintype.card_fin, ENNReal.toReal_inv, ENNReal.toReal_natCast, Complex.real_smul]
     push_cast
     rw [← Finset.mul_sum, mul_pow, mul_pow, mul_pow, inv_pow]
     field_simp

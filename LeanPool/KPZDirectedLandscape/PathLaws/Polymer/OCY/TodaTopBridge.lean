@@ -206,11 +206,11 @@ theorem exists_top_bridge_disintegration (N : ℕ) {a b : ℝ} (hab : a < b)
     rw [Measure.map_smul,
       PathLaws.map_withDensity_equiv F e (fun p => ENNReal.ofReal (ρ p)) hmρ.ennreal_ofReal,
       hmap, ← withDensity_smul _ hs]
-    congr 1
-    funext q
-    dsimp only [Pi.smul_apply, smul_eq_mul]
-    rw [hei, hfactor]
-    exact e.measurable.aemeasurable
+    · congr 1
+      funext q
+      dsimp only [Pi.smul_apply, smul_eq_mul]
+      rw [hei, hfactor]
+    · exact e.measurable.aemeasurable
   have hme : Measurable (fun p => (lower p, top p)) := by
     rw [← hefun]
     exact e.measurable

@@ -132,8 +132,9 @@ private theorem continuum_memLp {k m : ℕ} (h : TASEP.PackedWedge k)
   let R := |p.1| + |p.2.1| + |p.2.2|
   have hR : 0 ≤ R := by dsimp [R]; positivity
   obtain ⟨C, hC, hbox⟩ := packedFactors_continuum_bounds h r ξ b R 1 hR zero_lt_one
-  have hp := hbox p (by dsimp [R]; linarith [abs_nonneg p.2.1, abs_nonneg p.2.2]) (by dsimp [R];
-    linarith [abs_nonneg p.1, abs_nonneg p.2.2])
+  have hp := hbox p
+    (by dsimp [R]; linarith [abs_nonneg p.2.1, abs_nonneg p.2.2])
+    (by dsimp [R]; linarith [abs_nonneg p.1, abs_nonneg p.2.2])
     (by dsimp [R]; linarith [abs_nonneg p.1, abs_nonneg p.2.1])
   exact ⟨(packedFactors_norm_of_bound b zero_lt_one hC
       (continuumFreeFactor_measurable h r ξ p.1) fun u hu => (hp u hu).1).1,

@@ -380,7 +380,7 @@ private theorem lintegral_bridge_grid_endpoint_set {ι : Type*} [Finite ι]
       hz, ite_false, mul_zero, lintegral_zero]
 
 -- [BI-4.3]: remove the endpoint null set and divide by the terminal density.
-private theorem lintegral_bridge_finite_eval_prefix {ι : Type*} [Fintype ι]
+private theorem lintegral_bridge_finite_eval_prefix {ι : Type*} [Finite ι]
     (W : ProbabilityMeasure 𝓦) (hW : IsBrownianReal (fun u w => w u) (W : Measure 𝓦))
     (v T a : ℝ≥0) (hv : 0 < v) (hT : (0 : ℝ) < (T : ℝ)) (ha : a < T)
     (x y : ℝ) (τ : ι → Set.Icc (0 : ℝ) (a : ℝ)) (φ : BoundedContinuousFunction (ι → ℝ) ℝ≥0) :

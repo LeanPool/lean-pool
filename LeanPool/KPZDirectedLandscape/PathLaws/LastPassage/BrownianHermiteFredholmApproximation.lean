@@ -57,8 +57,11 @@ theorem integral_weighted_cell_determinant {X J : Type*} [MeasurableSpace X]
     rw [Finset.sum_eq_single (fun i => p (x i))]
     · simp [S, Set.indicator_of_mem]
     · intro a _ ha
-      exact Set.indicator_of_notMem (fun h => ha (funext fun i =>
-        ((Set.mem_pi.mp h) i (Set.mem_univ i)).symm)) _
+      refine Set.indicator_of_notMem ?_ _
+      intro h
+      have hpi : ∀ i, p (x i) = a i := fun i =>
+        (Set.mem_univ_pi.mp (show x ∈ univ.pi (fun i => p ⁻¹' {a i}) from h)) i
+      exact ha (funext fun i => (hpi i).symm)
     · simp
   refine ⟨fun _ => hwi.restrict, ?_⟩
   change Integrable (fun x => W x * D (fun i => p (x i))) _ ∧ _

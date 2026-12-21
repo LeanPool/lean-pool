@@ -235,11 +235,11 @@ theorem exists_block_bridge_disintegration (N : ℕ) {a b : ℝ} (hab : a < b)
     rw [Measure.map_smul,
       PathLaws.map_withDensity_equiv F e (fun p => ENNReal.ofReal (ρ p)) hmρ.ennreal_ofReal,
       hmap, ← withDensity_smul _ hs]
-    congr 1
-    funext q
-    dsimp only [Pi.smul_apply, smul_eq_mul]
-    rw [hfactor]
-    exact e.measurable.aemeasurable
+    · congr 1
+      funext q
+      dsimp only [Pi.smul_apply, smul_eq_mul]
+      rw [hfactor]
+    · exact e.measurable.aemeasurable
   have hml : Measurable outside := measurable_fst.comp e.measurable
   have hmt : Measurable block := measurable_snd.comp e.measurable
   have hefun : (e : (Fin (N + 1) → E) → A × X) = fun p => (outside p, block p) := by

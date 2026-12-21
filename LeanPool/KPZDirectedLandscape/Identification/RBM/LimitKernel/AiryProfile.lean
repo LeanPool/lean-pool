@@ -112,7 +112,7 @@ theorem airyKernel_eq_nqrAiryProfile (r : Ioi (0 : ℝ)) (x z v : ℝ) :
       Real.exp E * P⁻¹ * Airy.airyAi X := by
     simp only [← Complex.ofReal_mul, Complex.ofReal_re]
   rw [hre]
-  show _ = r.val ^ (-(1 / 3) : ℝ) * Real.exp E * Airy.airyAi X
+  change _ = r.val ^ (-(1 / 3) : ℝ) * Real.exp E * Airy.airyAi X
   rw [hneg]
   ring
 

@@ -163,8 +163,8 @@ theorem logarithm_provider {H Ω : Type*} [NormedAddCommGroup H] [InnerProductSp
   have := hW.2.1.isProbabilityMeasure
   let r (n : ℕ) : ℝ := ((n : ℝ) + 1)⁻¹
   have hr (n : ℕ) : 0 < r n := by dsimp [r]; positivity
-  have hr1 (n : ℕ) : r n ≤ 1 := (inv_le_one₀ (by positivity)).mpr (by linarith only [Nat.cast_nonneg
-    (α := ℝ) n])
+  have hr1 (n : ℕ) : r n ≤ 1 :=
+    (inv_le_one₀ (by positivity)).mpr (le_add_of_nonneg_left (Nat.cast_nonneg n))
   have hrt : Tendsto r atTop (𝓝 0) := by simpa only [r, one_div] using
     tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)
   -- Apply the bounded-derivative chain rule to global extensions of the shifted logarithm.
@@ -238,8 +238,8 @@ theorem smooth_bounded_truncations : ∃ a : ℕ → ℝ → ℝ,
       ∀ x, Tendsto (fun n => a n x) atTop (𝓝 x) ∧ Tendsto (fun n => deriv (a n) x) atTop (𝓝 1) := by
   let r (n : ℕ) : ℝ := ((n : ℝ) + 1)⁻¹
   have hr (n : ℕ) : 0 < r n := by dsimp [r]; positivity
-  have hr1 (n : ℕ) : r n ≤ 1 := (inv_le_one₀ (by positivity)).mpr (by linarith only [Nat.cast_nonneg
-    (α := ℝ) n])
+  have hr1 (n : ℕ) : r n ≤ 1 :=
+    (inv_le_one₀ (by positivity)).mpr (le_add_of_nonneg_left (Nat.cast_nonneg n))
   let a (n : ℕ) (x : ℝ) := x / (1 + r n * x^2)
   have hp (n : ℕ) (x : ℝ) : 0 < 1 + r n * x^2 := by positivity
   have h1 (n : ℕ) (x : ℝ) : 1 ≤ 1 + r n * x^2 := le_add_of_nonneg_right (mul_nonneg (hr n).le
@@ -333,8 +333,10 @@ theorem product_provider {H Ω : Type*} [NormedAddCommGroup H] [InnerProductSpac
   let G (s : Ω) := |g s| * ‖Df s‖ + |f s| * ‖Dg s‖
   -- The bounded-gradient two-variable chain rule gives the bounded product rule.
   have hn (n : ℕ) : has_malliavin_derivative P W (fun s => a n (f s) * a n (g s)) (V n) := by
-    have ht := chain_provider P W hW ![f, g] ![Df, Dg] (fun j => by fin_cases j; exact hf;
-      exact hg) (Q n)
+    have ht := chain_provider P W hW ![f, g] ![Df, Dg] (fun j => by
+      fin_cases j
+      · exact hf
+      · exact hg) (Q n)
     simpa only [Q, q, testPartial, Fin.sum_univ_two, hdq, add_apply, smul_apply,
       ContinuousLinearMap.proj_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Pi.single_eq_same, Pi.single_eq_of_ne (by decide : (1 : Fin 2) ≠ 0),
@@ -372,8 +374,9 @@ theorem product_provider {H Ω : Type*} [NormedAddCommGroup H] [InnerProductSpac
       calc
         _ ≤ ‖a n (f s) * a n (g s)‖ + ‖f s * g s‖ := norm_sub_le _ _
         _ ≤ ‖f s * g s‖ + ‖f s * g s‖ := add_le_add hb le_rfl
-        _ = ‖2 * ‖f s * g s‖‖ := by rw [Real.norm_of_nonneg (show 0 ≤ 2 * ‖f s * g s‖ from by
-          positivity)]; ring
+        _ = ‖2 * ‖f s * g s‖‖ := by
+          rw [Real.norm_of_nonneg (show 0 ≤ 2 * ‖f s * g s‖ by positivity)]
+          ring
     · exact Eventually.of_forall fun s => by
         change Tendsto (fun n => a n (f s) * a n (g s) - f s * g s) atTop (𝓝 0)
         simpa only [sub_self, Pi.mul_def] using ((hat (f s)).1.mul (hat (g s)).1).sub

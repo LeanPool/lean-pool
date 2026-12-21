@@ -187,7 +187,7 @@ theorem is_two_sided_brownian_with_drift_finite_laws_provider
     {Ω : Type u} [MeasurableSpace Ω]
     (P : Measure Ω) (B : Ω → C(ℝ, ℝ)) (d m : ℝ)
     (hB : is_two_sided_brownian_with_drift B P d m)
-    {ι : Type*} [Fintype ι] (t : ι → ℝ) :
+    {ι : Type*} [Finite ι] (t : ι → ℝ) :
     HasGaussianLaw (fun ω i => B ω (t i)) P ∧
       (∀ i, Integrable (fun ω => B ω (t i)) P ∧
         (∫ ω, B ω (t i) ∂P) = m * t i) ∧
@@ -196,6 +196,7 @@ theorem is_two_sided_brownian_with_drift_finite_laws_provider
           (B ω (t i) - m * t i) * (B ω (t j) - m * t j)) P ∧
         (∫ ω, (B ω (t i) - m * t i) * (B ω (t j) - m * t j) ∂P) =
           d * twoSidedBrownianCovariance (t i) (t j) := by
+  let : Fintype ι := Fintype.ofFinite ι
   let X := fun ω => (Real.sqrt d)⁻¹ • (B ω - linearDriftPath m)
   obtain ⟨hg, hm, hc⟩ := hB.2.finite_dimensional_laws_provider t
   have := hB.2.1.isGaussianProcess.isProbabilityMeasure

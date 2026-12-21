@@ -68,8 +68,8 @@ theorem attempt_preimage_singleton {N : ℕ} (x : Config N) (i : Fin N) :
     · simp [hleft, Ne.symm hleft]
   · have hin := attempt_eq_iff_attemptLeft_eq z x i
     by_cases hleft : attemptLeft x i = x
-    · simp [h, hleft] at hin ⊢
-      exact fun ha => h (hin.mp ha).symm
+    · have hno : attempt z i ≠ x := fun hz => h ((hin.mp ⟨hz, h⟩).1.symm.trans hleft)
+      simp [h, hleft, hno]
     · simpa [h, hleft, eq_comm] using hin
 
 open Classical in

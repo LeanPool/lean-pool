@@ -30,7 +30,7 @@ namespace KPZDirectedLandscape.TASEP
 open Classical in
 /-- The factorial term in the real extension of the Poisson series. -/
 @[expose] noncomputable def attemptSeriesWeight (s : ℝ) (k : ℕ) : ℝ :=
-  s ^ k / k !
+  s ^ k / (k.factorial : ℝ)
 
 open Classical in
 /-- Real extension of a sum of Poisson weights against count coefficients. -/

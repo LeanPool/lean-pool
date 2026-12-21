@@ -320,12 +320,12 @@ private theorem packedLimit_map_anchor {k : ℕ} (h : PackedWedge k) (ε r : Pos
     omega
   rw [he, ← Measure.map_map hf (measurable_heatMiddleCell h ε r 0), map_heatMiddleCell,
     Measure.map_smul]
-  congr 1
-  apply Measure.ext_of_singleton
-  intro w
-  rw [Measure.map_apply hf (measurableSet_singleton _), Measure.count_singleton,
-    show f ⁻¹' {w} = {w + c} by ext y; simp [f, sub_eq_iff_eq_add], Measure.count_singleton]
-  exact hf.aemeasurable
+  · congr 1
+    apply Measure.ext_of_singleton
+    intro w
+    rw [Measure.map_apply hf (measurableSet_singleton _), Measure.count_singleton,
+      show f ⁻¹' {w} = {w + c} by ext y; simp [f, sub_eq_iff_eq_add], Measure.count_singleton]
+  · exact hf.aemeasurable
 
 theorem packedLimit_discreteHit_integral {k m : ℕ} (h : PackedWedge k)
     (ε r : Positive) (ξ b : Fin m → ℝ)

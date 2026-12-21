@@ -23,9 +23,10 @@ namespace PathLaws.DL
 
 /-- DOV E:jump: immediately to the left of an interior time, the reached jumps
 are exactly the jumps strictly before that time, simultaneously for a finite family. -/
-theorem finite_jumps_reached_before {ι : Type*} [Fintype ι] (t : ι → ℝ)
+theorem finite_jumps_reached_before {ι : Type*} [Finite ι] (t : ι → ℝ)
     {a x : ℝ} (hax : a < x) :
     ∃ u : ℝ, a < u ∧ u < x ∧ ∀ j, (t j ≤ u ↔ t j < x) := by
+  let : Fintype ι := Fintype.ofFinite ι
   classical
   -- A finite collection of jumps below x has a common bound below x.
   have hfinite : ∀ s : Finset ι, ∃ u : ℝ, a < u ∧ u < x ∧

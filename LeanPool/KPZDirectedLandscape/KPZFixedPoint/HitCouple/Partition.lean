@@ -130,7 +130,8 @@ theorem hitCouple_partition {k : ℕ} (h : TASEP.PackedWedge k) (R d : ℝ)
     have hsign (j : J) : x ∈ H j ↔ y ∈ H j := by
       have hxp := mem_iInter.mp hx.2 j
       have hyp := mem_iInter.mp hy.2 j
-      cases ha : a j <;> simp [C, ha] at hxp hyp
+      cases ha : a j <;> simp only [C, ha, Bool.false_eq_true, ite_false, ite_true,
+        mem_compl_iff] at hxp hyp
       · exact iff_of_false hxp hyp
       · exact iff_of_true hxp hyp
     have hyl : l z i ≤ coord i y := by

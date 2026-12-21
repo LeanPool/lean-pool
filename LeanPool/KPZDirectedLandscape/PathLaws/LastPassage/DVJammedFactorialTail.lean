@@ -65,9 +65,9 @@ theorem configuration_jammed_tail {a c b δ : ℝ} {K K₁ K₂ K₁₂ : ℝ �
       HasDerivWithinAt (fun t => K u t) (K₂ u v) (Icc a c) v)
     (h₁₂ : ∀ u ∈ Icc a c, ∀ v ∈ Icc a c,
       HasDerivWithinAt (fun t => K₁ u t) (K₁₂ u v) (Icc a c) v)
-    (hb₁ : ∀ u ∈ Icc a c, ∀ v ∈ Icc a c, |K₁ u v| ≤ b^2)
-    (hb₂ : ∀ u ∈ Icc a c, ∀ v ∈ Icc a c, |K₂ u v| ≤ b^2)
-    (hb₁₂ : ∀ u ∈ Icc a c, ∀ v ∈ Icc a c, |K₁₂ u v| ≤ b^3) :
+    (hb₁ : ∀ u ∈ Icc a c, ∀ v ∈ Icc a c, |K₁ u v| ≤ b ^ 2)
+    (hb₂ : ∀ u ∈ Icc a c, ∀ v ∈ Icc a c, |K₂ u v| ≤ b ^ 2)
+    (hb₁₂ : ∀ u ∈ Icc a c, ∀ v ∈ Icc a c, |K₁₂ u v| ≤ b ^ 3) :
     μ.real {s | m ≤ 2 * coordinateJammed s.2.1 δ} ≤
       (2 * Real.exp 1 * b^4 * δ^3 * (c - a)) ^ (m / 6) := by
   let n := m / 6
@@ -126,9 +126,9 @@ theorem airy_interval_jammed_tail {t a c b δ : ℝ} {K K₁ K₂ K₁₂ : ℝ 
       HasDerivWithinAt (fun x => K u x) (K₂ u v) (Icc a c) v)
     (h₁₂ : ∀ u ∈ Icc a c, ∀ v ∈ Icc a c,
       HasDerivWithinAt (fun x => K₁ u x) (K₁₂ u v) (Icc a c) v)
-    (hb₁ : ∀ u ∈ Icc a c, ∀ v ∈ Icc a c, |K₁ u v| ≤ b^2)
-    (hb₂ : ∀ u ∈ Icc a c, ∀ v ∈ Icc a c, |K₂ u v| ≤ b^2)
-    (hb₁₂ : ∀ u ∈ Icc a c, ∀ v ∈ Icc a c, |K₁₂ u v| ≤ b^3) :
+    (hb₁ : ∀ u ∈ Icc a c, ∀ v ∈ Icc a c, |K₁ u v| ≤ b ^ 2)
+    (hb₂ : ∀ u ∈ Icc a c, ∀ v ∈ Icc a c, |K₂ u v| ≤ b ^ 2)
+    (hb₁₂ : ∀ u ∈ Icc a c, ∀ v ∈ Icc a c, |K₁₂ u v| ≤ b ^ 3) :
     (μ.map (PathLaws.LastPassage.intervalConfiguration t a c hac)).real
       {s | m ≤ 2 * coordinateJammed s.2.1 δ} ≤
         (2 * Real.exp 1 * b^4 * δ^3 * (c - a)) ^ (m / 6) := by

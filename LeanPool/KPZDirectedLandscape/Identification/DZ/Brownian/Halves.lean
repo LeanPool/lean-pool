@@ -130,12 +130,13 @@ theorem indepFun_posHalf_negHalf {v : ℝ≥0} (hv : 0 < v) (a : ℝ) :
 
 /-- Splitting each member of an independent family into two independent readouts gives an
 independent family indexed by `ι × Bool`. -/
-theorem iIndepFun_split {Ω ι S T : Type*} [MeasurableSpace Ω] [Fintype ι] [MeasurableSpace S]
+theorem iIndepFun_split {Ω ι S T : Type*} [MeasurableSpace Ω] [Finite ι] [MeasurableSpace S]
     [MeasurableSpace T] {P : Measure Ω} [IsProbabilityMeasure P]
     (X : ι → Ω → S) (hX : iIndepFun X P) (h : ι → Bool → S → T)
     (hh : ∀ i b, Measurable (h i b))
     (hpair : ∀ i, IndepFun (h i true ∘ X i) (h i false ∘ X i) P) :
     iIndepFun (fun p : ι × Bool => h p.1 p.2 ∘ X p.1) P := by
+  let : Fintype ι := Fintype.ofFinite ι
   classical
   rw [iIndepFun_iff_measure_inter_preimage_eq_mul]
   intro F A hA

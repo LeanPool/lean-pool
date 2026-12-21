@@ -9,6 +9,9 @@ module
 /- Modified by Lean Pool contributors when importing this project. -/
 
 public import LeanPool.KPZDirectedLandscape.PathLaws.Polymer.OCY.TodaMarkovAux
+import Mathlib.Analysis.Calculus.ContDiff.Bounds
+import Mathlib.Analysis.Calculus.ContDiff.Operations
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 /-! # Toda intertwining -/
 

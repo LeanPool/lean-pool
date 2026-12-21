@@ -84,7 +84,6 @@ private lemma gaussian_evals (hB : IsTwoSidedBrownianReal B P)
 
 private lemma integral_eval_zero (hB : IsTwoSidedBrownianReal B P) (x : ℝ) :
     (∫ ω, B ω x ∂P) = 0 := by
-  let : Fintype ι := Fintype.ofFinite ι
   exact (hasLaw_eval hB x).integral_eq.trans (integral_id_gaussianReal (μ := 0))
 
 private lemma covariance_eval (hB : IsTwoSidedBrownianReal B P) (x y : ℝ) :

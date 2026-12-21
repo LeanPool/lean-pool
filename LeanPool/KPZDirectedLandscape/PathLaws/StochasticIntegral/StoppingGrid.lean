@@ -54,7 +54,7 @@ private noncomputable def afterEvent (H : PredictableElementary ℱ T P)
   measurable_coeff k :=
     ((H.measurable_coeff k).mono (ℱ.mono (le_max_left _ _)) le_rfl).indicator
       ((ℱ.mono (le_max_right (H.left k) r)) A hA)
-  memLp_coeff k := (H.memLp_coeff k).indicator ((ℱ.le r.1) A hA)
+  memLp_coeff k := (H.memLp_coeff k).indicator ((ℱ.le r.1) A hA).nullMeasurableSet
 
 open Classical in
 private theorem afterEvent_process (H : PredictableElementary ℱ T P)
@@ -221,7 +221,7 @@ theorem IsContinuousBrownianIntegral.finite_stopped_input
     exact MeasurableSet.biUnion grid.countable_toSet
       (fun r hr => measurableSet_Iic.prod (ℱ.le r.1 _ (hmτ r hr)))
   let V (z : ℝ≥0 × Ω) := if z.1 ≤ (τ z.2).1 then f.1 z else 0
-  have hV : MemLp V 2 (timeProbabilityMeasure T P) := (Lp.memLp f.1).indicator hm
+  have hV : MemLp V 2 (timeProbabilityMeasure T P) := (Lp.memLp f.1).indicator hm.nullMeasurableSet
   let e := hV.toLp V
   -- Masking contracts ordinary L², so the finite-grid identity passes to completion.
   have hb (n) : ‖(d n).1 - e‖ ≤ ‖(F n).1 - f.1‖ := by
@@ -305,7 +305,7 @@ theorem exists_antitone_stopping_grid_approximation
         intro hlt
         exact hnone (σ n ω) ⟨(hmem n ω).1, hlt⟩ (hmem n ω).2
     rw [heq]
-    refine (hm r).diff (MeasurableSet.biUnion (Finset.countable_toSet _) ?_)
+    refine (hm r).diff (MeasurableSet.biUnion ((G n).filter (fun v => v < r)).countable_toSet ?_)
     intro v hv
     exact (ℱ.mono (Finset.mem_filter.1 hv).2.le) _ (hm v)
   have hanti (ω : Ω) : Antitone (fun n => σ n ω) := by
@@ -323,7 +323,7 @@ theorem exists_antitone_stopping_grid_approximation
       · intro h; exact ⟨σ n ω, ⟨(hmem n ω).1, h⟩, rfl⟩
       · rintro ⟨r, ⟨_, hr⟩, he⟩; simpa only [he] using hr
     rw [heq]
-    exact MeasurableSet.biUnion (Finset.countable_toSet _) (fun r hr =>
+    exact MeasurableSet.biUnion ((G n).filter (fun r => r.1 ≤ t)).countable_toSet (fun r hr =>
       (ℱ.mono (Finset.mem_filter.mp hr).2) _ (hmgrid n r (Finset.mem_filter.mp hr).1))
   refine ⟨G, σ, fun n ω => (hmem n ω).1, hmgrid, fun n ω => (hmem n ω).2,
     hanti, hstop, ?_⟩

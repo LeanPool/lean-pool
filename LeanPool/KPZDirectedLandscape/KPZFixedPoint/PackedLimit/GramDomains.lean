@@ -293,8 +293,9 @@ theorem packedLimit_discreteHit_bounds {k m : ℕ} (h : PackedWedge k)
   let ν := geometricSteps (packedSites h ε).card
   let S : Set HitPoint := {p | (∃ d : ℕ, p.2.1 = ε.val * (d : ℝ)) ∧ p.2.2 ≤ B}
   have hS : MeasurableSet S := by
-    refine MeasurableSet.inter ?_ (measurableSet_le (measurable_snd.comp measurable_snd)
-      measurable_const)
+    have hb : MeasurableSet {p : HitPoint | p.2.2 ≤ B} :=
+      measurableSet_le (measurable_snd.comp measurable_snd) measurable_const
+    refine MeasurableSet.inter ?_ hb
     change MeasurableSet {p : HitPoint | ∃ d : ℕ, p.2.1 = ε.val * (d : ℝ)}
     rw [Set.ofPred_exists]
     exact MeasurableSet.iUnion fun d =>
