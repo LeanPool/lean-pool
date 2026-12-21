@@ -365,7 +365,7 @@ lemma sum_eq_sum_subtype {f : ι → ℝ} (hf : ∀ i, ¬ p i → f i = 0) :
     ∑ i, f i = ∑ j : {i // p i}, f j := by
   rw [← Fintype.sum_subtype_add_sum_subtype p f,
     Finset.sum_eq_zero (s := Finset.univ) (f := fun i : {i // ¬ p i} => f i)
-      (fun i _ => hf i i.2), add_zero]
+      (fun i _ => hf i i.property), add_zero]
 
 /-- The `(1-ε)`-quantile of `g(∑ s_i T_i)` only involves the groups where `s_i ≠ 0`. -/
 lemma sInf_studentTVec_restrict {ν : ι → ℕ} (hν : ∀ i, 0 < ν i) {g : ℝ → ℝ} (hg : Measurable g)
