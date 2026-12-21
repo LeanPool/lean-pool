@@ -7,6 +7,7 @@ module
 
 public import LeanPool.C19Maxwell.Maxwell
 public import LeanPool.C19Maxwell.Radiation
+public import LeanPool.C19Maxwell.Balance
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
@@ -43,3 +44,21 @@ public theorem problem_energy_limit :
       Tendsto (fun e => (siteKinetic m e n i + sitePotential m e n i) / e ^ 2)
         (𝓝[≠] 0) (𝓝 (energy m θ + energy m (θ - Real.pi / 2))) :=
   _root_.LeanEinstein.Wave.energy_limit
+
+open LeanEinstein Stage1Native Stage1Native.SharedAction
+open MaxwellPackets.Series MaxwellPackets.Balance
+
+public theorem problem_compatible :
+    ∀ {I : Type} {k : I → V} (m : (r : I) → Mode (k r)) (a : I → ℝ),
+      Summable a → ∀ e : ℝ, Stage1.FreelyEvolves tick (state m a e) ↔
+      ∀ n i, density ((state m a e (n + 1)).chi i) = 0 ∨
+        density ((state m a e (n + 1)).chi i) = 361 :=
+  _root_.MaxwellPackets.Series.compatible
+
+public theorem problem_gap :
+    ∀ (n : ℕ) (i : CubicSite),
+      (∀ e, Stage1.FreelyEvolves tick (joined e)) ∧
+      Tendsto (fun e => diagnostic (joined e) n i / e ^ 2 -
+        (optical 0 + optical ![-Real.pi / 2, -Real.pi / 2, 0]))
+        (𝓝[≠] 0) (𝓝 (51984 / 25)) :=
+  _root_.MaxwellPackets.Balance.gap

@@ -290,4 +290,12 @@ theorem pullbackCompIso_apply (g : C(Z, X)) (z : Z) (v : E (f (g z))) :
   It is a vector-preserving identification of induced topologies, not a change of local frames. -/
   exact (exists_pullback_comp_iso (E := E) f g).choose_spec z v
 
+omit hE in
+/-- The inverse composite-pullback comparison also keeps each fiber vector. -/
+theorem pullbackCompIso_symm_apply (g : C(Z, X)) (z : Z) (v : E (f (g z))) :
+    ((pullbackCompIso (E := E) f g).linearEquiv z).symm v = v := by
+  let e := (pullbackCompIso (E := E) f g).linearEquiv z
+  have h := pullbackCompIso_apply f g z (e.symm v)
+  exact h.symm.trans (e.apply_symm_apply v)
+
 end AtiyahSinger.ComplexBundle

@@ -109,6 +109,8 @@ public import LeanPool.SmoothedOctagon.Exclusion.Mixed.Nonshort.Forward.Clearing
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.Nonshort.Forward.EventFactor
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.Nonshort.Forward.EventFactor.Barrier
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.Nonshort.Forward.HighRatio.LowerShape
+public import LeanPool.SmoothedOctagon.Exclusion.Mixed.Nonshort.Forward.HighRatio.LowerShape.Circuit
+public import LeanPool.SmoothedOctagon.Exclusion.Mixed.Nonshort.Forward.HighRatio.LowerShape.Expansion
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.Nonshort.Forward.HighRatio.LowerShape.Scale
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.Nonshort.Forward.HighRatio.LowerShape.Scale.Bounds
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.Nonshort.Forward.HighRatio.LowerShape.Scale.Polynomial
@@ -130,6 +132,7 @@ public import LeanPool.SmoothedOctagon.Exclusion.Mixed.Nonshort.Forward.LowT.Cir
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.Nonshort.Forward.LowT.Horner
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.Nonshort.Forward.LowT.InitialFace
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.Nonshort.Forward.LowT.MaxDuration
+public import LeanPool.SmoothedOctagon.Exclusion.Mixed.Nonshort.Forward.LowT.MaxDuration.Numerator
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.Nonshort.Forward.LowT.Monomials
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.Nonshort.Forward.LowT.Monotone
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.Nonshort.Forward.LowT.OuterFace
@@ -395,8 +398,11 @@ public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.UpperRatio.O
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.UpperRatio.OuterFace.LowerTerminal.Components
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.UpperRatio.OuterFace.LowerTerminal.Defs
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.UpperRatio.OuterFace.Reciprocal
+public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.UpperRatio.OuterFace.Reciprocal.Bounds
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.UpperRatio.OuterFace.Reciprocal.Defs
+public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.UpperRatio.OuterFace.Reciprocal.FirstTest
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.UpperRatio.OuterFace.Reciprocal.Polynomials
+public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.UpperRatio.OuterFace.Reciprocal.SecondTest
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.UpperRatio.OuterFace.SmallShape
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.UpperRatio.OuterFace.SmallShape.Norm
 public import LeanPool.SmoothedOctagon.Exclusion.Mixed.SmallerShort.UpperRatio.OuterFace.SmallShape.Terminal

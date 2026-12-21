@@ -20,7 +20,14 @@ namespace SmoothedOctagon
 /-- Expand the original curvature polynomial in the shifted box coordinates. -/
 theorem lrcPcx_translated (t s : ℝ) :
     lrcPcx (t + 41 / 25) ((1013 * (t + 41 / 25) + 676) / 2340 - s) = lrcPcs t s := by
-  unfold lrcPcx lrcPcs
+  change (fun a : ℝ ↦ lrcPcx (t + 41 / 25) a)
+    ((1013 * (t + 41 / 25) + 676) / 2340 - s) = _
+  conv_lhs =>
+    fun
+    intro a
+    unfold lrcPcx
+    ring_nf
+  unfold lrcPcs
   ring
 
 end SmoothedOctagon

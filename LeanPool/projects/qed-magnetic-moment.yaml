@@ -1,0 +1,75 @@
+slug: qed-magnetic-moment
+title: One- and two-loop electron magnetic moment in perturbative QED
+summary: Formalizes the one- and two-loop Pauli form-factor limits for the electron in an on-shell perturbative
+  QED model using Pauli–Villars regulators. The development derives the Schwinger and
+  Petermann–Sommerfield coefficients and proves the heavier-lepton corrections and certified bounds
+  for muon and tau mass-ratio intervals.
+branch: mathematical physics
+entry_module: LeanPool.QEDMagneticMoment
+authors:
+- Scott Armstrong
+source:
+  url: https://github.com/scottnarmstrong/QED-dev/blob/9a2ed7bcba779a9e8e3167b6f3a1da47db9c31e7/docs/campaign/DECISIONS.md
+  upstream_url: https://github.com/scottnarmstrong/QED-dev/tree/9a2ed7bcba779a9e8e3167b6f3a1da47db9c31e7
+  github_repo: scottnarmstrong/QED-dev
+  commit: 9a2ed7bcba779a9e8e3167b6f3a1da47db9c31e7
+  announcement_url: https://github.com/scottnarmstrong/QED-dev/commit/c5c84739c83ea6777fda5a44135d1e3041ef414b
+  announcement_date: '2026-11-18T16:29:38Z'
+  completion_url: https://github.com/scottnarmstrong/QED-dev/commit/2f74c5d29f17d1f9124653ad935cf344d1b3766d
+  completion_date: '2026-11-20T05:33:48Z'
+  mathematical_source: >-
+    Schwinger, Physical Review 73 (1948), 416. Petermann, Helvetica Physica Acta 30 (1957), 407.
+    Sommerfield, Annals of Physics 5 (1958), 26–57. Passera, Physical Review D 75 (2007), 013002.
+  one_loop_source_url: https://doi.org/10.1103/PhysRev.73.416
+  petermann_source_url: https://doi.org/10.5169/seals-112823
+  two_loop_source_url: https://doi.org/10.1016/0003-4916(58)90003-4
+  heavy_lepton_source_url: https://arxiv.org/abs/hep-ph/0606174v2
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_note: Scott Armstrong specified the models and theorem statements, directed AI proof development, and reviewed the frozen statements.
+main_declarations:
+- QED.WickModel.lszAmplitude_pauli_landeFactor_limit
+- QED.TwoLoop.isFormFactorPair_vertexOrderFive_pauli_limit
+- QED.TwoLoop.jointEnergyFirstIntegrable_vertexOrderFive
+- QED.Lepton.isFormFactorPair_vertexOrderFive_lepton_pauli_limit
+- QED.Graded.isSpinFormFactorPair_lszFive_lepton_pauli_limit
+main_results:
+- declaration: QED.WickModel.lszAmplitude_pauli_landeFactor_limit
+  informal: With positive electron mass, nonzero charge, Pauli–Villars regulators, and a smooth
+    compactly supported profile nonzero somewhere on the nonnegative axis, the one-loop on-shell
+    Wick model gives the Pauli limit α/(2π) and the response and wave-packet Landé limits
+    2(1 + α/(2π)), where α = e²/(4π).
+- declaration: QED.TwoLoop.isFormFactorPair_vertexOrderFive_pauli_limit
+  informal: For positive electron mass and nonzero charge, in the Pauli–Villars model at
+    positive-energy on-shell momenta, the normalized Pauli component 16π⁴F₂/e⁴ of the
+    order-e⁵ one-particle-irreducible vertex tends to
+    197/144 + π²/12 − (π²/2) log 2 + (3/4) ζ(3).
+    The vertex is formed by taking ε to zero from above at fixed momenta, regulators and
+    counterterms. Next the positive spacelike momentum-transfer square tends to zero at fixed
+    regulators and counterterms. The photon regulators are then removed jointly, followed by
+    the limit of infinite regulator-fermion masses.
+- declaration: QED.TwoLoop.jointEnergyFirstIntegrable_vertexOrderFive
+  informal: With positive ε and the Pauli–Villars cancellation identities, every contraction contributing
+    to the order-e⁵ one-particle-irreducible vertex is jointly energy-first integrable at
+    momentum-conserving external momenta.
+- declaration: QED.Lepton.isFormFactorPair_vertexOrderFive_lepton_pauli_limit
+  informal: For finitely many heavier charged lepton flavours, with Pauli–Villars conditions
+    for every flavour, the normalized Pauli limit 16π⁴F₂/e⁴ adds a sum of mass-dependent
+    vacuum-polarization contributions to the electron-only coefficient. The same order of
+    vertex and regulator limits applies at positive-energy on-shell momenta.
+- declaration: QED.Graded.isSpinFormFactorPair_lszFive_lepton_pauli_limit
+  informal: For positive electron mass, nonzero charge and finitely many heavier lepton
+    flavours, under the per-flavour Pauli–Villars conditions, the graded on-shell model
+    has renormalized counterterms and an order-e⁵ LSZ amplitude at sufficiently small positive
+    spacelike transfer between positive-energy on-shell momenta. Its normalized Pauli
+    component 16π⁴F₂/e⁴ tends to the two-loop coefficient including the heavy-lepton contributions.
+tags:
+- quantum-electrodynamics
+- perturbation-theory
+- magnetic-moment
+- certified-numerics
+msc:
+- 81V10
+- 81T18
+- 81T15

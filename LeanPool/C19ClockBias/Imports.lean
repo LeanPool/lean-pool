@@ -9,6 +9,7 @@ module  -- shake: keep-all --deprecated_module: ignore
 public import LeanPool.C19ClockBias
 public import LeanPool.C19ClockBias.Balance
 public import LeanPool.C19ClockBias.Calibration
+public import LeanPool.C19ClockBias.ClockTolerance
 public import LeanPool.C19ClockBias.CompactHistory
 public import LeanPool.C19ClockBias.Comparison
 public import LeanPool.C19ClockBias.Dynamics

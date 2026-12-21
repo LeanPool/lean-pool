@@ -34,17 +34,23 @@ SOFTWARE.
 module
 
 public import LeanPool.C19Pulse.Comparison
+public import LeanPool.C19Pulse.PulsePickup
+public import LeanPool.C19Pulse.PulseForward
+public import LeanPool.C19Pulse.Receiver
 
 /-!
-# Ordered phase shifts and opposite rate comparisons in a cubic lattice
+# Ordered phase shifts and endpoint rate comparisons in a cubic lattice
 
-Source: url:https://github.com/gpartin/LeanDarkEnergyDerivation/blob/a17b8326a6982231586fd0cad19fa6befad17b45/README.md
+Source: url:https://github.com/gpartin/LeanDarkEnergyDerivation/blob/5784648612342c54cf701dff215f066fd07ae6b1/README.md
 Authors: G. D. Partin
 Status: verified
 Main declarations: `C19Pulse.Station.CircularSector.Pulse.VersionOne.observedFamily`,
   `C19Pulse.Station.CircularSector.Pulse.VersionOne.fixedExample`,
   `C19Pulse.Station.CircularSector.Pulse.VersionOne.control`,
-  `C19Pulse.Station.CircularSector.Pulse.VersionOne.selectedFit`
+  `C19Pulse.Station.CircularSector.Pulse.VersionOne.selectedFit`,
+  `C19Pulse.Station.CircularSector.Pulse.Forward.sameSharesOppositeRates`,
+  `C19Pulse.Station.FacePickup.noDecoder`,
+  `C19Pulse.Station.FacePickup.Receiver.material_measurement`
 Tags: mathematical-physics, lattice, difference-equations
 MSC: 39A12, 65M06
 -/

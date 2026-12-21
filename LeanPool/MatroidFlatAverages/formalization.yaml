@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Unbounded average plane size in simple matroids of bounded average line length
+  description: Disproves Conjecture 2.6 of Campbell, Geelen, and Kroeker. For each prime p, the direct sum
+    of the rank-four projective geometry over the field with p elements and a suitable rank-two uniform matroid
+    is simple of rank six, with average line length at most 3 and average plane size at least p + 2. The proof
+    counts flats of the projective geometry and describes the flats of the direct sum through their two components.
+  authors:
+  - Linh V. H. Le
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 05B35
+  - 51E20
+sources:
+- title: Disproof of a Conjecture of Campbell, Geelen, and Kroeker on Average Line-Length and Plane-Size in
+    Matroids
+  relationship: formalizes
+  id: https://github.com/linh-math-proofs/campbell-geelen-kroeker-2310-02826-c26/blob/b47ebafb7ab378f8db70698d7203f99eeebcf674/RESEARCH_NOTE.pdf
+  location: The rank-six projective direct-sum counterexample from Section 3.
+- title: Average plane-size in complex-representable matroids
+  relationship: background
+  id: https://arxiv.org/abs/2310.02826v2
+  location: Section 2, Conjecture 2.6 and the following rank-five construction credited to Ben Lund
+related_formalizations:
+- name: linh-math-proofs/campbell-geelen-kroeker-2310-02826-c26
+  id: https://github.com/linh-math-proofs/campbell-geelen-kroeker-2310-02826-c26/tree/b47ebafb7ab378f8db70698d7203f99eeebcf674
+  relationship: adapts
+  note: The source revision was registered as PALOMAR-2026-12-19-000226.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: CampbellGeelenKroeker2310.counterexample_for_prime
+  - declaration: CampbellGeelenKroeker2310.not_conjecture_two_six
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini
+    - Claude
+  notes: The upstream manifest credits language models with most of the Lean formalization.
+review:
+  status: registered upstream
+  notes: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000226&version=1

@@ -28,6 +28,14 @@ namespace SmoothedOctagon.S0Central
 /-- The quantity `12 ^ 7 * 5 ^ 18` in the duration-free central numerators. -/
 noncomputable def normalization : ℝ := 12 ^ 7 * 5 ^ 18
 
+private theorem map_cleared {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S)
+    (e1 e2 e3 e4 c1 c2 c3 c4 c5 c6 x a : R) :
+    f (cleared e1 e2 e3 e4 c1 c2 c3 c4 c5 c6 x a) =
+      cleared (f e1) (f e2) (f e3) (f e4) (f c1) (f c2) (f c3) (f c4) (f c5) (f c6)
+        (f x) (f a) := by
+  simp only [cleared, betaNumerator, gapDenominator, map_add, map_sub, map_mul, map_pow,
+    map_one, map_ofNat]
+
 /-- Check a boundary expansion on 19 horizontal and eight vertical integer points.
 The degree bounds follow from the factored numerator and each coefficient row. -/
 private theorem value_eq_of_grid (e1 e2 e3 e4 c1 c2 c3 c4 c5 c6 : ℝ)
@@ -52,9 +60,11 @@ private theorem value_eq_of_grid (e1 e2 e3 e4 c1 c2 c3 c4 c5 c6 : ℝ)
     · dsimp only [x, a, cleared, betaNumerator, gapDenominator]
       compute_degree!
     · intro z
-      simp only [x, a, cleared, betaNumerator, gapDenominator, Polynomial.eval_add,
-        Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_C,
-        Polynomial.eval_X, Polynomial.eval_one, Polynomial.eval_ofNat]
+      change (Polynomial.evalRingHom z) (Polynomial.C normalization * _) = _
+      rw [map_mul, map_cleared]
+      simp only [x, a, Polynomial.coe_evalRingHom, Polynomial.eval_add, Polynomial.eval_sub,
+        Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_X, Polynomial.eval_one,
+        Polynomial.eval_ofNat]
   · intro e
     refine ⟨∑ i ∈ Finset.range 19, Polynomial.C (coefficient i e) * Polynomial.X ^ i, ?_, ?_⟩
     · apply Nat.lt_succ_of_le
@@ -76,9 +86,10 @@ private theorem value_eq_of_grid (e1 e2 e3 e4 c1 c2 c3 c4 c5 c6 : ℝ)
     · intro z
       have h : 1 + z * ((5 * (12 / 5 + u) - 8) / 12) =
           1 + z / 12 * (5 * (12 / 5 + u) - 8) := by ring
-      simp only [x, a, cleared, betaNumerator, gapDenominator, Polynomial.eval_add,
-        Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_C,
-        Polynomial.eval_X, Polynomial.eval_one, Polynomial.eval_ofNat, h]
+      change (Polynomial.evalRingHom z) (Polynomial.C normalization * _) = _
+      rw [map_mul, map_cleared]
+      simp only [x, a, Polynomial.coe_evalRingHom, Polynomial.eval_add, Polynomial.eval_mul,
+        Polynomial.eval_C, Polynomial.eval_X, Polynomial.eval_one, h]
   · intro u
     refine ⟨∑ i ∈ Finset.range 19,
       polynomial i * Polynomial.C (u ^ i), ?_, ?_⟩
@@ -219,7 +230,7 @@ theorem value2_eq (u e : ℝ) :
   · intro i j
     unfold normalization
     have hs := congrArg (Rat.castHom ℝ) (value2_rational_samples i j)
-    simpa only [numerator2, cleared, betaNumerator, gapDenominator, value2,
+    simpa only [numerator2, value2, map_cleared,
       map_sum, map_mul, map_add, map_sub, map_pow, map_neg, map_natCast, map_ofNat,
       map_one, map_zero, map_div₀, map_coefficient2] using hs
 
@@ -341,7 +352,7 @@ theorem valueT_eq (u e : ℝ) :
   · intro i j
     unfold normalization
     have hs := congrArg (Rat.castHom ℝ) (valueT_rational_samples i j)
-    simpa only [numeratorT, cleared, betaNumerator, gapDenominator, valueT,
+    simpa only [numeratorT, valueT, map_cleared,
       map_sum, map_mul, map_add, map_sub, map_pow, map_neg, map_natCast, map_ofNat,
       map_one, map_zero, map_div₀, map_coefficientT] using hs
 
@@ -468,7 +479,7 @@ theorem value8_eq (u e : ℝ) :
   · intro i j
     unfold normalization
     have hs := congrArg (Rat.castHom ℝ) (value8_rational_samples i j)
-    simpa only [numerator8, cleared, betaNumerator, gapDenominator, value8,
+    simpa only [numerator8, value8, map_cleared,
       map_sum, map_mul, map_add, map_sub, map_pow, map_neg, map_natCast, map_ofNat,
       map_one, map_zero, map_div₀, map_coefficient8] using hs
 
