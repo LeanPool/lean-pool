@@ -97,7 +97,7 @@ theorem integral_sphere_heightLongitude {f : Space → ℝ} (hf : StronglyMeasur
         ∂((volume.restrict (Icc (-1 : ℝ) 1)).prod volume) := by
   rw [← sphereMeasure_map_height_longitude,
     integral_map (f := fun p : ℝ × AddCircle (2 * Real.pi) ↦ f (heightLongitudePoint p.1 p.2))
-      ((continuous_const.inner continuous_subtype_val).measurable.prodMk
+      ((continuous_const.inner continuous_subtypeVal).measurable.prodMk
         measurable_longitude).aemeasurable
       (hf.comp_measurable continuous_heightLongitudePoint.measurable).aestronglyMeasurable]
   simp only [heightLongitudePoint_longitude]
@@ -110,7 +110,7 @@ theorem integrable_heightLongitude_iff {f : Space → ℝ} (hf : StronglyMeasura
     integrable_map_measure
       (g := fun p : ℝ × AddCircle (2 * Real.pi) ↦ f (heightLongitudePoint p.1 p.2))
       (hf.comp_measurable continuous_heightLongitudePoint.measurable).aestronglyMeasurable
-      ((continuous_const.inner continuous_subtype_val).measurable.prodMk
+      ((continuous_const.inner continuous_subtypeVal).measurable.prodMk
         measurable_longitude).aemeasurable]
   change Integrable (fun u : UnitSphere ↦
     f (heightLongitudePoint ⟪coordinatePole, (u : Space)⟫_ℝ (longitude u))) sphereMeasure ↔ _
@@ -128,7 +128,7 @@ theorem sphereMeasure_cap_map_height_longitude {c : ℝ} (hc : c ∈ Icc (-1 : �
         (fun u : UnitSphere ↦ (⟪coordinatePole, (u : Space)⟫_ℝ, longitude u)) =
       (volume.restrict (Icc c 1)).prod (volume : Measure (AddCircle (2 * Real.pi))) := by
   have hm : Measurable (fun u : UnitSphere ↦ (⟪coordinatePole, (u : Space)⟫_ℝ, longitude u)) :=
-    (continuous_const.inner continuous_subtype_val).measurable.prodMk measurable_longitude
+    (continuous_const.inner continuous_subtypeVal).measurable.prodMk measurable_longitude
   have he : (fun u : UnitSphere ↦ (⟪coordinatePole, (u : Space)⟫_ℝ, longitude u)) ⁻¹'
       ((Ici c) ×ˢ (univ : Set (AddCircle (2 * Real.pi)))) = sphereCap coordinatePole c := by
     ext u
@@ -149,7 +149,7 @@ theorem integral_sphereCap_heightLongitude {c : ℝ} (hc : c ∈ Icc (-1 : ℝ) 
         ∂((volume.restrict (Icc c 1)).prod volume) := by
   rw [← sphereMeasure_cap_map_height_longitude hc,
     integral_map (f := fun p : ℝ × AddCircle (2 * Real.pi) ↦ f (heightLongitudePoint p.1 p.2))
-      ((continuous_const.inner continuous_subtype_val).measurable.prodMk
+      ((continuous_const.inner continuous_subtypeVal).measurable.prodMk
         measurable_longitude).aemeasurable
       (hf.comp_measurable continuous_heightLongitudePoint.measurable).aestronglyMeasurable]
   simp only [heightLongitudePoint_longitude]
@@ -164,7 +164,7 @@ theorem integrable_cap_heightLongitude_iff {c : ℝ} (hc : c ∈ Icc (-1 : ℝ) 
     integrable_map_measure
       (g := fun p : ℝ × AddCircle (2 * Real.pi) ↦ f (heightLongitudePoint p.1 p.2))
       (hf.comp_measurable continuous_heightLongitudePoint.measurable).aestronglyMeasurable
-      ((continuous_const.inner continuous_subtype_val).measurable.prodMk
+      ((continuous_const.inner continuous_subtypeVal).measurable.prodMk
         measurable_longitude).aemeasurable]
   change Integrable (fun u : UnitSphere ↦
     f (heightLongitudePoint ⟪coordinatePole, (u : Space)⟫_ℝ (longitude u))) _ ↔ _

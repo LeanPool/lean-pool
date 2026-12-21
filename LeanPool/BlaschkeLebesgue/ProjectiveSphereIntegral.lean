@@ -58,7 +58,7 @@ variable (f : ObliqueFrame)
 
 theorem measurableSet_projectivePatch {s : Set (ℝ × ℝ)} (hs : MeasurableSet s) :
     MeasurableSet (f.projectivePatch s) :=
-  (f.measurableSet_projectiveSector hs).preimage measurable_subtype_coe
+  (f.measurableSet_projectiveSector hs).preimage measurable_subtypeVal
 
 theorem projectiveUnitNormal_mem_patch_iff (s : Set (ℝ × ℝ)) (x y : ℝ) :
     f.projectiveUnitNormal x y ∈ f.projectivePatch s ↔ (x, y) ∈ s := by

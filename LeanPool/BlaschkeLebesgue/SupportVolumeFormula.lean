@@ -41,7 +41,7 @@ theorem continuous_support_sphere {K L : ConvexBody Space}
   rw [continuous_iff_continuousAt]
   intro u
   exact (hasFDerivAt_support hKL u.ne_zero).continuousAt.comp
-    continuous_subtype_val.continuousAt
+    continuous_subtypeVal.continuousAt
 
 theorem integrable_support_mul_curvatureDet {K L : ConvexBody Space}
     (hKL : K + L = unitBallBody) :

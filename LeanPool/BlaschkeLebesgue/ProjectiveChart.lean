@@ -138,7 +138,7 @@ theorem continuous_projectiveNormal : Continuous (fun p : ℝ × ℝ ↦ f.proje
     exact f.continuous_projectiveNormal
   continuous_invFun := by
     have hu : Continuous (fun u : f.projectiveHemisphere ↦ (u.val : Space)) :=
-      continuous_subtype_val.comp continuous_subtype_val
+      continuous_subtypeVal.comp continuous_subtypeVal
     have h0 : Continuous (fun u : f.projectiveHemisphere ↦ ⟪f.normal, (u.val : Space)⟫_ℝ) :=
       continuous_const.inner hu
     have h1 : Continuous (fun u : f.projectiveHemisphere ↦ ⟪f.transverse₁, (u.val : Space)⟫_ℝ) :=

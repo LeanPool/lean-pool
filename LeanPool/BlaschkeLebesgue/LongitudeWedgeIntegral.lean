@@ -31,7 +31,7 @@ local instance : Fact (0 < (2 : ℝ) * Real.pi) := ⟨by positivity⟩
 
 theorem measurableSet_longitudeWedge (a b : ℝ) {s : Set (AddCircle (2 * Real.pi))}
     (hs : MeasurableSet s) : MeasurableSet (longitudeWedge a b s) :=
-  (measurableSet_Icc.preimage (continuous_const.inner continuous_subtype_val).measurable).inter
+  (measurableSet_Icc.preimage (continuous_const.inner continuous_subtypeVal).measurable).inter
     (hs.preimage measurable_longitude)
 
 theorem integral_longitudeWedge_height {a b : ℝ} (ha : -1 ≤ a) (hb : b ≤ 1)
