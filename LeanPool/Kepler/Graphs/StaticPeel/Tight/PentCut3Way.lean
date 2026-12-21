@@ -14,9 +14,10 @@ public import LeanPool.Kepler.LP.GeoCore.LpSplitTauPent
 public import LeanPool.Kepler.Nli.Certs.Kc.AzimBridge
 public import LeanPool.Kepler.Text.Local.TameLp.ConvexLocalAssembly
 
+/-! ### Section: `PentCut3Way` -/
+
 @[expose] public section
 
-/-! ### Section: `PentCut3Way` -/
 section
 
 namespace Kepler.Text.Tame.Tight

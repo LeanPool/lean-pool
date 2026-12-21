@@ -18,9 +18,10 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 public import Mathlib.MeasureTheory.Measure.NullMeasurable
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 
+/-! ### Section: `SolidAngle` -/
+
 @[expose] public section
 
-/-! ### Section: `SolidAngle` -/
 noncomputable section
 open Classical MeasureTheory
 open Module

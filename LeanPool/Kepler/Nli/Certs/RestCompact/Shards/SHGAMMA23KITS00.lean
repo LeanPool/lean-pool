@@ -37,16 +37,16 @@ open Kepler.Nli.Engines.RestCompact
 open Kepler.Nli.RestCompact.Shards.SH_GAMMA23_KIT_Defs
 
 
-@[expose] noncomputable def g3fun_m0_md_202_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1263 : Int), 499⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩⟩
-@[expose] noncomputable def g3fun_m0_md_202_p0_b1 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1263 : Int), 499⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(201 : Int), 99⟩⟩
-@[expose] noncomputable def g3fun_m0_md_202_p0_b2 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1263 : Int), 499⟩ ⟨(401 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(401 : Int), 199⟩⟩
-@[expose] noncomputable def g3fun_m0_md_202_p0_b3 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1263 : Int), 499⟩ ⟨(401 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(801 : Int), 399⟩⟩
+noncomputable def g3fun_m0_md_202_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1263 : Int), 499⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩⟩
+noncomputable def g3fun_m0_md_202_p0_b1 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1263 : Int), 499⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(201 : Int), 99⟩⟩
+noncomputable def g3fun_m0_md_202_p0_b2 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1263 : Int), 499⟩ ⟨(401 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(401 : Int), 199⟩⟩
+noncomputable def g3fun_m0_md_202_p0_b3 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1263 : Int), 499⟩ ⟨(401 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(801 : Int), 399⟩⟩
 noncomputable def g3fun_m0_md_202_p0_t3 : RestTree :=
   .bisect 1 ⟨(801 : Int), 399⟩ (
    .quad 1346 [⟨(2280810484379 : Int), 499999999999⟩, ⟨(4561620968759 : Int), 999999999999⟩, ⟨(4545392440363 : Int), 999999999999⟩, ⟨(183111678659 : Int), 39999999999⟩]) (
    .k2t 1346 [⟨(1140391012669 : Int), 249999999999⟩, ⟨(4561564050677 : Int), 999999999999⟩, ⟨(4545299654271 : Int), 999999999999⟩, ⟨(1144442665387 : Int), 249999999999⟩])
 theorem g3fun_m0_md_202_p0_ok3 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-9 : Int), 49999⟩ [.eta126Gt] [] .z2_15_24 g3fun_m0_md_202_p0_b3 g3fun_m0_md_202_p0_t3 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_md_202_p0_b4 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(801 : Int), 399⟩, vec6 ⟨(1263 : Int), 499⟩ ⟨(401 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(401 : Int), 199⟩⟩
+noncomputable def g3fun_m0_md_202_p0_b4 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(801 : Int), 399⟩, vec6 ⟨(1263 : Int), 499⟩ ⟨(401 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(401 : Int), 199⟩⟩
 noncomputable def g3fun_m0_md_202_p0_t4 : RestTree :=
   .k2t 1346 [⟨(4561528101647 : Int), 999999999999⟩, ⟨(285095506353 : Int), 62499999999⟩, ⟨(908995914817 : Int), 199999999999⟩, ⟨(4578016810299 : Int), 999999999999⟩]
 theorem g3fun_m0_md_202_p0_ok4 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-9 : Int), 49999⟩ [.eta126Gt] [] .z2_15_24 g3fun_m0_md_202_p0_b4 g3fun_m0_md_202_p0_t4 = true := by decide +kernel
@@ -56,11 +56,11 @@ theorem g3fun_m0_md_202_p0_ok2 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨
     [.eta126Gt] [] .z2_15_24 g3fun_m0_md_202_p0_b2 g3fun_m0_md_202_p0_t2 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_md_202_p0_b3 g3fun_m0_md_202_p0_b4 (by decide +kernel) g3fun_m0_md_202_p0_ok3 g3fun_m0_md_202_p0_ok4
-@[expose] noncomputable def g3fun_m0_md_202_p0_b5 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(401 : Int), 199⟩, vec6 ⟨(1263 : Int), 499⟩ ⟨(401 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(201 : Int), 99⟩⟩
+noncomputable def g3fun_m0_md_202_p0_b5 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(401 : Int), 199⟩, vec6 ⟨(1263 : Int), 499⟩ ⟨(401 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(201 : Int), 99⟩⟩
 noncomputable def g3fun_m0_md_202_p0_t5 : RestTree :=
   .k2t 1346 [⟨(285083777847 : Int), 62499999999⟩, ⟨(4561340445553 : Int), 999999999999⟩, ⟨(4544355291587 : Int), 999999999999⟩, ⟨(4578262585773 : Int), 999999999999⟩]
 theorem g3fun_m0_md_202_p0_ok5 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-9 : Int), 49999⟩ [.eta126Gt] [] .z2_15_24 g3fun_m0_md_202_p0_b5 g3fun_m0_md_202_p0_t5 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_md_202_p0_b6 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(401 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(401 : Int), 199⟩, vec6 ⟨(1263 : Int), 499⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(201 : Int), 99⟩⟩
+noncomputable def g3fun_m0_md_202_p0_b6 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(401 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(401 : Int), 199⟩, vec6 ⟨(1263 : Int), 499⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(201 : Int), 99⟩⟩
 noncomputable def g3fun_m0_md_202_p0_t6 : RestTree :=
   .k2t 1346 [⟨(4561008070637 : Int), 999999999999⟩, ⟨(2280504035319 : Int), 499999999999⟩, ⟨(1135969271837 : Int), 249999999999⟩, ⟨(1144518737721 : Int), 249999999999⟩]
 theorem g3fun_m0_md_202_p0_ok6 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-9 : Int), 49999⟩ [.eta126Gt] [] .z2_15_24 g3fun_m0_md_202_p0_b6 g3fun_m0_md_202_p0_t6 = true := by decide +kernel
@@ -70,11 +70,11 @@ theorem g3fun_m0_md_202_p0_ok1 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨
     [.eta126Gt] [] .z2_15_24 g3fun_m0_md_202_p0_b1 g3fun_m0_md_202_p0_t1 = true :=
 
   checkGamma3fTree_z2Split_eq g3fun_m0_md_202_p0_b2 g3fun_m0_md_202_p0_b5 g3fun_m0_md_202_p0_b6 (by decide +kernel) g3fun_m0_md_202_p0_ok2 g3fun_m0_md_202_p0_ok5 g3fun_m0_md_202_p0_ok6
-@[expose] noncomputable def g3fun_m0_md_202_p0_b7 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(201 : Int), 99⟩, vec6 ⟨(1263 : Int), 499⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩⟩
+noncomputable def g3fun_m0_md_202_p0_b7 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(201 : Int), 99⟩, vec6 ⟨(1263 : Int), 499⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩⟩
 noncomputable def g3fun_m0_md_202_p0_t7 : RestTree :=
   .k2t 1346 [⟨(91208850791 : Int), 19999999999⟩, ⟨(4560442539551 : Int), 999999999999⟩, ⟨(283818344657 : Int), 62499999999⟩, ⟨(4579709816739 : Int), 999999999999⟩]
 theorem g3fun_m0_md_202_p0_ok7 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-9 : Int), 49999⟩ [.eta126Gt] [] .z2_15_24 g3fun_m0_md_202_p0_b7 g3fun_m0_md_202_p0_t7 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_md_202_p0_b8 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(201 : Int), 99⟩, vec6 ⟨(1263 : Int), 499⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩⟩
+noncomputable def g3fun_m0_md_202_p0_b8 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(201 : Int), 99⟩, vec6 ⟨(1263 : Int), 499⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩⟩
 noncomputable def g3fun_m0_md_202_p0_t8 : RestTree :=
   .k2t 1346 [⟨(4559107040241 : Int), 999999999999⟩, ⟨(2279553520121 : Int), 499999999999⟩, ⟨(4539164691789 : Int), 999999999999⟩, ⟨(228948126819 : Int), 49999999999⟩]
 theorem g3fun_m0_md_202_p0_ok8 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-9 : Int), 49999⟩ [.eta126Gt] [] .z2_15_24 g3fun_m0_md_202_p0_b8 g3fun_m0_md_202_p0_t8 = true := by decide +kernel
@@ -85,22 +85,22 @@ theorem g3fun_m0_md_202_p0_ok0 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨
 
   checkGamma3fTree_z2Split_eq g3fun_m0_md_202_p0_b1 g3fun_m0_md_202_p0_b7 g3fun_m0_md_202_p0_b8 (by decide +kernel) g3fun_m0_md_202_p0_ok1 g3fun_m0_md_202_p0_ok7 g3fun_m0_md_202_p0_ok8
 
-@[expose] noncomputable def g3fun_m0_hi_202_p0_b0 : CBox6 := ⟨vec6 ⟨(1263 : Int), 499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩⟩
-@[expose] noncomputable def g3fun_m0_hi_202_p0_b1 : CBox6 := ⟨vec6 ⟨(1263 : Int), 499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6471 : Int), 2499⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩⟩
-@[expose] noncomputable def g3fun_m0_hi_202_p0_b2 : CBox6 := ⟨vec6 ⟨(1263 : Int), 499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6393 : Int), 2499⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩⟩
-@[expose] noncomputable def g3fun_m0_hi_202_p0_b3 : CBox6 := ⟨vec6 ⟨(1263 : Int), 499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(3177 : Int), 1249⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩⟩
-@[expose] noncomputable def g3fun_m0_hi_202_p0_b4 : CBox6 := ⟨vec6 ⟨(1263 : Int), 499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(3177 : Int), 1249⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(201 : Int), 99⟩⟩
-@[expose] noncomputable def g3fun_m0_hi_202_p0_b5 : CBox6 := ⟨vec6 ⟨(1263 : Int), 499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(3177 : Int), 1249⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(401 : Int), 199⟩⟩
-@[expose] noncomputable def g3fun_m0_hi_202_p0_b6 : CBox6 := ⟨vec6 ⟨(1263 : Int), 499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(3177 : Int), 1249⟩ ⟨(401 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(401 : Int), 199⟩⟩
-@[expose] noncomputable def g3fun_m0_hi_202_p0_b7 : CBox6 := ⟨vec6 ⟨(1263 : Int), 499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12669 : Int), 4999⟩ ⟨(401 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(401 : Int), 199⟩⟩
-@[expose] noncomputable def g3fun_m0_hi_202_p0_b8 : CBox6 := ⟨vec6 ⟨(1263 : Int), 499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12669 : Int), 4999⟩ ⟨(401 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(801 : Int), 399⟩⟩
-@[expose] noncomputable def g3fun_m0_hi_202_p0_b9 : CBox6 := ⟨vec6 ⟨(1263 : Int), 499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12669 : Int), 4999⟩ ⟨(801 : Int), 399⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(801 : Int), 399⟩⟩
+noncomputable def g3fun_m0_hi_202_p0_b0 : CBox6 := ⟨vec6 ⟨(1263 : Int), 499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩⟩
+noncomputable def g3fun_m0_hi_202_p0_b1 : CBox6 := ⟨vec6 ⟨(1263 : Int), 499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6471 : Int), 2499⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩⟩
+noncomputable def g3fun_m0_hi_202_p0_b2 : CBox6 := ⟨vec6 ⟨(1263 : Int), 499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6393 : Int), 2499⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩⟩
+noncomputable def g3fun_m0_hi_202_p0_b3 : CBox6 := ⟨vec6 ⟨(1263 : Int), 499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(3177 : Int), 1249⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩⟩
+noncomputable def g3fun_m0_hi_202_p0_b4 : CBox6 := ⟨vec6 ⟨(1263 : Int), 499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(3177 : Int), 1249⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(201 : Int), 99⟩⟩
+noncomputable def g3fun_m0_hi_202_p0_b5 : CBox6 := ⟨vec6 ⟨(1263 : Int), 499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(3177 : Int), 1249⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(401 : Int), 199⟩⟩
+noncomputable def g3fun_m0_hi_202_p0_b6 : CBox6 := ⟨vec6 ⟨(1263 : Int), 499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(3177 : Int), 1249⟩ ⟨(401 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(401 : Int), 199⟩⟩
+noncomputable def g3fun_m0_hi_202_p0_b7 : CBox6 := ⟨vec6 ⟨(1263 : Int), 499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12669 : Int), 4999⟩ ⟨(401 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(401 : Int), 199⟩⟩
+noncomputable def g3fun_m0_hi_202_p0_b8 : CBox6 := ⟨vec6 ⟨(1263 : Int), 499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12669 : Int), 4999⟩ ⟨(401 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(801 : Int), 399⟩⟩
+noncomputable def g3fun_m0_hi_202_p0_b9 : CBox6 := ⟨vec6 ⟨(1263 : Int), 499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12669 : Int), 4999⟩ ⟨(801 : Int), 399⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(801 : Int), 399⟩⟩
 noncomputable def g3fun_m0_hi_202_p0_t9 : RestTree :=
   .bisect 0 ⟨(25299 : Int), 9999⟩ (
    .k2t 1346 [⟨(907095612967 : Int), 199999999999⟩, ⟨(1133869516209 : Int), 249999999999⟩, ⟨(226236622609 : Int), 49999999999⟩, ⟨(909239655743 : Int), 199999999999⟩]) (
    .k2t 1346 [⟨(4514542110831 : Int), 999999999999⟩, ⟨(282158881927 : Int), 62499999999⟩, ⟨(562955397601 : Int), 124999999999⟩, ⟨(4525414792139 : Int), 999999999999⟩])
 theorem g3fun_m0_hi_202_p0_ok9 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-1 : Int), 1999⟩ [.eta126Gt] [] .z2_15_24 g3fun_m0_hi_202_p0_b9 g3fun_m0_hi_202_p0_t9 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_hi_202_p0_b10 : CBox6 := ⟨vec6 ⟨(1263 : Int), 499⟩ ⟨(801 : Int), 399⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12669 : Int), 4999⟩ ⟨(401 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(801 : Int), 399⟩⟩
+noncomputable def g3fun_m0_hi_202_p0_b10 : CBox6 := ⟨vec6 ⟨(1263 : Int), 499⟩ ⟨(801 : Int), 399⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12669 : Int), 4999⟩ ⟨(401 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(801 : Int), 399⟩⟩
 noncomputable def g3fun_m0_hi_202_p0_t10 : RestTree :=
   .k2t 1346 [⟨(1131247543187 : Int), 249999999999⟩, ⟨(4524990172749 : Int), 999999999999⟩, ⟨(1125824059027 : Int), 249999999999⟩, ⟨(568322574787 : Int), 124999999999⟩]
 theorem g3fun_m0_hi_202_p0_ok10 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-1 : Int), 1999⟩ [.eta126Gt] [] .z2_15_24 g3fun_m0_hi_202_p0_b10 g3fun_m0_hi_202_p0_t10 = true := by decide +kernel
@@ -110,7 +110,7 @@ theorem g3fun_m0_hi_202_p0_ok8 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨
     [.eta126Gt] [] .z2_15_24 g3fun_m0_hi_202_p0_b8 g3fun_m0_hi_202_p0_t8 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_hi_202_p0_b9 g3fun_m0_hi_202_p0_b10 (by decide +kernel) g3fun_m0_hi_202_p0_ok9 g3fun_m0_hi_202_p0_ok10
-@[expose] noncomputable def g3fun_m0_hi_202_p0_b11 : CBox6 := ⟨vec6 ⟨(1263 : Int), 499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(801 : Int), 399⟩, vec6 ⟨(12669 : Int), 4999⟩ ⟨(401 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(401 : Int), 199⟩⟩
+noncomputable def g3fun_m0_hi_202_p0_b11 : CBox6 := ⟨vec6 ⟨(1263 : Int), 499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(801 : Int), 399⟩, vec6 ⟨(12669 : Int), 4999⟩ ⟨(401 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(401 : Int), 199⟩⟩
 noncomputable def g3fun_m0_hi_202_p0_t11 : RestTree :=
   .k2t 1346 [⟨(565619205459 : Int), 124999999999⟩, ⟨(4524953643673 : Int), 999999999999⟩, ⟨(1125732781627 : Int), 249999999999⟩, ⟨(2273434748607 : Int), 499999999999⟩]
 theorem g3fun_m0_hi_202_p0_ok11 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-1 : Int), 1999⟩ [.eta126Gt] [] .z2_15_24 g3fun_m0_hi_202_p0_b11 g3fun_m0_hi_202_p0_t11 = true := by decide +kernel
@@ -120,7 +120,7 @@ theorem g3fun_m0_hi_202_p0_ok7 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨
     [.eta126Gt] [] .z2_15_24 g3fun_m0_hi_202_p0_b7 g3fun_m0_hi_202_p0_t7 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_hi_202_p0_b8 g3fun_m0_hi_202_p0_b11 (by decide +kernel) g3fun_m0_hi_202_p0_ok8 g3fun_m0_hi_202_p0_ok11
-@[expose] noncomputable def g3fun_m0_hi_202_p0_b12 : CBox6 := ⟨vec6 ⟨(12669 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(3177 : Int), 1249⟩ ⟨(401 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(401 : Int), 199⟩⟩
+noncomputable def g3fun_m0_hi_202_p0_b12 : CBox6 := ⟨vec6 ⟨(12669 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(3177 : Int), 1249⟩ ⟨(401 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(401 : Int), 199⟩⟩
 noncomputable def g3fun_m0_hi_202_p0_t12 : RestTree :=
   .k2t 1346 [⟨(4482513067447 : Int), 999999999999⟩, ⟨(560314133431 : Int), 124999999999⟩, ⟨(4459519423573 : Int), 999999999999⟩, ⟨(4505389362803 : Int), 999999999999⟩]
 theorem g3fun_m0_hi_202_p0_ok12 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-1 : Int), 1999⟩ [.eta126Gt] [] .z2_15_24 g3fun_m0_hi_202_p0_b12 g3fun_m0_hi_202_p0_t12 = true := by decide +kernel
@@ -130,7 +130,7 @@ theorem g3fun_m0_hi_202_p0_ok6 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨
     [.eta126Gt] [] .z2_15_24 g3fun_m0_hi_202_p0_b6 g3fun_m0_hi_202_p0_t6 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_hi_202_p0_b7 g3fun_m0_hi_202_p0_b12 (by decide +kernel) g3fun_m0_hi_202_p0_ok7 g3fun_m0_hi_202_p0_ok12
-@[expose] noncomputable def g3fun_m0_hi_202_p0_b13 : CBox6 := ⟨vec6 ⟨(1263 : Int), 499⟩ ⟨(401 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(3177 : Int), 1249⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(401 : Int), 199⟩⟩
+noncomputable def g3fun_m0_hi_202_p0_b13 : CBox6 := ⟨vec6 ⟨(1263 : Int), 499⟩ ⟨(401 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(3177 : Int), 1249⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(401 : Int), 199⟩⟩
 noncomputable def g3fun_m0_hi_202_p0_t13 : RestTree :=
   .k2t 1346 [⟨(281479672023 : Int), 62499999999⟩, ⟨(4503674752369 : Int), 999999999999⟩, ⟨(2229054438071 : Int), 499999999999⟩, ⟨(1137196052763 : Int), 249999999999⟩]
 theorem g3fun_m0_hi_202_p0_ok13 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-1 : Int), 1999⟩ [.eta126Gt] [] .z2_15_24 g3fun_m0_hi_202_p0_b13 g3fun_m0_hi_202_p0_t13 = true := by decide +kernel
@@ -140,7 +140,7 @@ theorem g3fun_m0_hi_202_p0_ok5 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨
     [.eta126Gt] [] .z2_15_24 g3fun_m0_hi_202_p0_b5 g3fun_m0_hi_202_p0_t5 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_hi_202_p0_b6 g3fun_m0_hi_202_p0_b13 (by decide +kernel) g3fun_m0_hi_202_p0_ok6 g3fun_m0_hi_202_p0_ok13
-@[expose] noncomputable def g3fun_m0_hi_202_p0_b14 : CBox6 := ⟨vec6 ⟨(1263 : Int), 499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(401 : Int), 199⟩, vec6 ⟨(3177 : Int), 1249⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(201 : Int), 99⟩⟩
+noncomputable def g3fun_m0_hi_202_p0_b14 : CBox6 := ⟨vec6 ⟨(1263 : Int), 499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(401 : Int), 199⟩, vec6 ⟨(3177 : Int), 1249⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(201 : Int), 99⟩⟩
 noncomputable def g3fun_m0_hi_202_p0_t14 : RestTree :=
   .k2t 1346 [⟨(2251763517557 : Int), 499999999999⟩, ⟨(900705407023 : Int), 199999999999⟩, ⟨(891324307309 : Int), 199999999999⟩, ⟨(4549949009827 : Int), 999999999999⟩]
 theorem g3fun_m0_hi_202_p0_ok14 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-1 : Int), 1999⟩ [.eta126Gt] [] .z2_15_24 g3fun_m0_hi_202_p0_b14 g3fun_m0_hi_202_p0_t14 = true := by decide +kernel
@@ -150,11 +150,11 @@ theorem g3fun_m0_hi_202_p0_ok4 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨
     [.eta126Gt] [] .z2_15_24 g3fun_m0_hi_202_p0_b4 g3fun_m0_hi_202_p0_t4 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_hi_202_p0_b5 g3fun_m0_hi_202_p0_b14 (by decide +kernel) g3fun_m0_hi_202_p0_ok5 g3fun_m0_hi_202_p0_ok14
-@[expose] noncomputable def g3fun_m0_hi_202_p0_b15 : CBox6 := ⟨vec6 ⟨(1263 : Int), 499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(201 : Int), 99⟩, vec6 ⟨(3177 : Int), 1249⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩⟩
+noncomputable def g3fun_m0_hi_202_p0_b15 : CBox6 := ⟨vec6 ⟨(1263 : Int), 499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(201 : Int), 99⟩, vec6 ⟨(3177 : Int), 1249⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩⟩
 noncomputable def g3fun_m0_hi_202_p0_t15 : RestTree :=
   .k2t 1346 [⟨(4502759857279 : Int), 999999999999⟩, ⟨(7035562277 : Int), 1562499999⟩, ⟨(35630955309 : Int), 7999999999⟩, ⟨(2275562562919 : Int), 499999999999⟩]
 theorem g3fun_m0_hi_202_p0_ok15 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-1 : Int), 1999⟩ [.eta126Gt] [] .z2_15_24 g3fun_m0_hi_202_p0_b15 g3fun_m0_hi_202_p0_t15 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_hi_202_p0_b16 : CBox6 := ⟨vec6 ⟨(1263 : Int), 499⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(201 : Int), 99⟩, vec6 ⟨(3177 : Int), 1249⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩⟩
+noncomputable def g3fun_m0_hi_202_p0_b16 : CBox6 := ⟨vec6 ⟨(1263 : Int), 499⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(201 : Int), 99⟩, vec6 ⟨(3177 : Int), 1249⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩⟩
 noncomputable def g3fun_m0_hi_202_p0_t16 : RestTree :=
   .k2t 1346 [⟨(2250696278853 : Int), 499999999999⟩, ⟨(4501392557707 : Int), 999999999999⟩, ⟨(4451867346069 : Int), 999999999999⟩, ⟨(4550378780953 : Int), 999999999999⟩]
 theorem g3fun_m0_hi_202_p0_ok16 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-1 : Int), 1999⟩ [.eta126Gt] [] .z2_15_24 g3fun_m0_hi_202_p0_b16 g3fun_m0_hi_202_p0_t16 = true := by decide +kernel
@@ -164,16 +164,16 @@ theorem g3fun_m0_hi_202_p0_ok3 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨
     [.eta126Gt] [] .z2_15_24 g3fun_m0_hi_202_p0_b3 g3fun_m0_hi_202_p0_t3 = true :=
 
   checkGamma3fTree_z2Split_eq g3fun_m0_hi_202_p0_b4 g3fun_m0_hi_202_p0_b15 g3fun_m0_hi_202_p0_b16 (by decide +kernel) g3fun_m0_hi_202_p0_ok4 g3fun_m0_hi_202_p0_ok15 g3fun_m0_hi_202_p0_ok16
-@[expose] noncomputable def g3fun_m0_hi_202_p0_b17 : CBox6 := ⟨vec6 ⟨(3177 : Int), 1249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6393 : Int), 2499⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩⟩
-@[expose] noncomputable def g3fun_m0_hi_202_p0_b18 : CBox6 := ⟨vec6 ⟨(3177 : Int), 1249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6393 : Int), 2499⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(201 : Int), 99⟩⟩
+noncomputable def g3fun_m0_hi_202_p0_b17 : CBox6 := ⟨vec6 ⟨(3177 : Int), 1249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6393 : Int), 2499⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩⟩
+noncomputable def g3fun_m0_hi_202_p0_b18 : CBox6 := ⟨vec6 ⟨(3177 : Int), 1249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6393 : Int), 2499⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(201 : Int), 99⟩⟩
 noncomputable def g3fun_m0_hi_202_p0_t18 : RestTree :=
   .k2t 1346 [⟨(2208109456863 : Int), 499999999999⟩, ⟨(4416218913727 : Int), 999999999999⟩, ⟨(4365221455597 : Int), 999999999999⟩, ⟨(139582317193 : Int), 31249999999⟩]
 theorem g3fun_m0_hi_202_p0_ok18 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-1 : Int), 1999⟩ [.eta126Gt] [] .z2_15_24 g3fun_m0_hi_202_p0_b18 g3fun_m0_hi_202_p0_t18 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_hi_202_p0_b19 : CBox6 := ⟨vec6 ⟨(3177 : Int), 1249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(201 : Int), 99⟩, vec6 ⟨(6393 : Int), 2499⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩⟩
+noncomputable def g3fun_m0_hi_202_p0_b19 : CBox6 := ⟨vec6 ⟨(3177 : Int), 1249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(201 : Int), 99⟩, vec6 ⟨(6393 : Int), 2499⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩⟩
 noncomputable def g3fun_m0_hi_202_p0_t19 : RestTree :=
   .k2t 1346 [⟨(4415260505561 : Int), 999999999999⟩, ⟨(2207630252781 : Int), 499999999999⟩, ⟨(2181810860731 : Int), 499999999999⟩, ⟨(4466302288911 : Int), 999999999999⟩]
 theorem g3fun_m0_hi_202_p0_ok19 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-1 : Int), 1999⟩ [.eta126Gt] [] .z2_15_24 g3fun_m0_hi_202_p0_b19 g3fun_m0_hi_202_p0_t19 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_hi_202_p0_b20 : CBox6 := ⟨vec6 ⟨(3177 : Int), 1249⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(201 : Int), 99⟩, vec6 ⟨(6393 : Int), 2499⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩⟩
+noncomputable def g3fun_m0_hi_202_p0_b20 : CBox6 := ⟨vec6 ⟨(3177 : Int), 1249⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(201 : Int), 99⟩, vec6 ⟨(6393 : Int), 2499⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩⟩
 noncomputable def g3fun_m0_hi_202_p0_t20 : RestTree :=
   .k2t 1346 [⟨(1103461088303 : Int), 249999999999⟩, ⟨(4413844353213 : Int), 999999999999⟩, ⟨(4361548588377 : Int), 999999999999⟩, ⟨(4465527724693 : Int), 999999999999⟩]
 theorem g3fun_m0_hi_202_p0_ok20 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-1 : Int), 1999⟩ [.eta126Gt] [] .z2_15_24 g3fun_m0_hi_202_p0_b20 g3fun_m0_hi_202_p0_t20 = true := by decide +kernel
@@ -189,7 +189,7 @@ theorem g3fun_m0_hi_202_p0_ok2 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨
     [.eta126Gt] [] .z2_15_24 g3fun_m0_hi_202_p0_b2 g3fun_m0_hi_202_p0_t2 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_hi_202_p0_b3 g3fun_m0_hi_202_p0_b17 (by decide +kernel) g3fun_m0_hi_202_p0_ok3 g3fun_m0_hi_202_p0_ok17
-@[expose] noncomputable def g3fun_m0_hi_202_p0_b21 : CBox6 := ⟨vec6 ⟨(6393 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6471 : Int), 2499⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩⟩
+noncomputable def g3fun_m0_hi_202_p0_b21 : CBox6 := ⟨vec6 ⟨(6393 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6471 : Int), 2499⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩⟩
 noncomputable def g3fun_m0_hi_202_p0_t21 : RestTree :=
   .bisect 0 ⟨(1608 : Int), 624⟩ (
    .dualChol 1346 [⟨(2161285343213 : Int), 499999999999⟩, ⟨(4322570686427 : Int), 999999999999⟩, ⟨(2129740693487 : Int), 499999999999⟩, ⟨(4384752329647 : Int), 999999999999⟩] (vec6Nat 22329 23702 0 0 0 23703)) (
@@ -201,14 +201,14 @@ theorem g3fun_m0_hi_202_p0_ok1 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨
     [.eta126Gt] [] .z2_15_24 g3fun_m0_hi_202_p0_b1 g3fun_m0_hi_202_p0_t1 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_hi_202_p0_b2 g3fun_m0_hi_202_p0_b21 (by decide +kernel) g3fun_m0_hi_202_p0_ok2 g3fun_m0_hi_202_p0_ok21
-@[expose] noncomputable def g3fun_m0_hi_202_p0_b22 : CBox6 := ⟨vec6 ⟨(6471 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩⟩
-@[expose] noncomputable def g3fun_m0_hi_202_p0_b23 : CBox6 := ⟨vec6 ⟨(6471 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6549 : Int), 2499⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩⟩
+noncomputable def g3fun_m0_hi_202_p0_b22 : CBox6 := ⟨vec6 ⟨(6471 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩⟩
+noncomputable def g3fun_m0_hi_202_p0_b23 : CBox6 := ⟨vec6 ⟨(6471 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6549 : Int), 2499⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩⟩
 noncomputable def g3fun_m0_hi_202_p0_t23 : RestTree :=
   .bisect 0 ⟨(651 : Int), 249⟩ (
    .k2t 1346 [⟨(2059804166151 : Int), 499999999999⟩, ⟨(4119608332303 : Int), 999999999999⟩, ⟨(4049285482487 : Int), 999999999999⟩, ⟨(4188750733151 : Int), 999999999999⟩]) (
    .k2t 1346 [⟨(200420277407 : Int), 49999999999⟩, ⟨(4008405548141 : Int), 999999999999⟩, ⟨(3933952605491 : Int), 999999999999⟩, ⟨(255093786173 : Int), 62499999999⟩])
 theorem g3fun_m0_hi_202_p0_ok23 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-1 : Int), 1999⟩ [.eta126Gt] [] .z2_15_24 g3fun_m0_hi_202_p0_b23 g3fun_m0_hi_202_p0_t23 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_hi_202_p0_b24 : CBox6 := ⟨vec6 ⟨(6549 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩⟩
+noncomputable def g3fun_m0_hi_202_p0_b24 : CBox6 := ⟨vec6 ⟨(6549 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩⟩
 noncomputable def g3fun_m0_hi_202_p0_t24 : RestTree :=
   .bisect 0 ⟨(1647 : Int), 624⟩ (
    .k2t 1346 [⟨(1944955130863 : Int), 499999999999⟩, ⟨(3889910261727 : Int), 999999999999⟩, ⟨(1905449817029 : Int), 499999999999⟩, ⟨(247959230423 : Int), 62499999999⟩]) (
@@ -227,36 +227,36 @@ theorem g3fun_m0_hi_202_p0_ok0 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨
 
   checkGamma3fTree_bisect_eq g3fun_m0_hi_202_p0_b1 g3fun_m0_hi_202_p0_b22 (by decide +kernel) g3fun_m0_hi_202_p0_ok1 g3fun_m0_hi_202_p0_ok22
 
-@[expose] noncomputable def g3fun_m1_md2008_p0_b0 : CBox6 := ⟨vec6 ⟨(503 : Int), 199⟩ ⟨(251 : Int), 124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩⟩
+noncomputable def g3fun_m1_md2008_p0_b0 : CBox6 := ⟨vec6 ⟨(503 : Int), 199⟩ ⟨(251 : Int), 124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩⟩
 noncomputable def g3fun_m1_md2008_p0_t0 : RestTree :=
   .k2t 1346 [⟨(4588520864303 : Int), 999999999999⟩, ⟨(286782554019 : Int), 62499999999⟩, ⟨(2284424134509 : Int), 499999999999⟩, ⟨(4608109475587 : Int), 999999999999⟩]
 theorem g3fun_m1_md2008_p0_ok0 : checkGamma3fTree true ⟨(1 : Int), 124⟩ ⟨(-1 : Int), 1249⟩ [.eta126Gt] [] .id g3fun_m1_md2008_p0_b0 g3fun_m1_md2008_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def g3fun_m0_md2008_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(251 : Int), 124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1263 : Int), 499⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩⟩
+noncomputable def g3fun_m0_md2008_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(251 : Int), 124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1263 : Int), 499⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩⟩
 noncomputable def g3fun_m0_md2008_p0_t0 : RestTree :=
   .k2t 1346 [⟨(4560009043351 : Int), 999999999999⟩, ⟨(570001130419 : Int), 124999999999⟩, ⟨(4537053927043 : Int), 999999999999⟩, ⟨(916569836161 : Int), 199999999999⟩]
 theorem g3fun_m0_md2008_p0_ok0 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-1 : Int), 1249⟩ [.eta126Gt] [] .id g3fun_m0_md2008_p0_b0 g3fun_m0_md2008_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def g3fun_m0_ge202_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b1 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b2 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b3 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b4 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b5 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b6 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b7 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b8 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b9 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(50727 : Int), 19999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b10 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(50727 : Int), 19999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b11 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(50727 : Int), 19999⟩ ⟨(101693 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b12 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(50727 : Int), 19999⟩ ⟨(101693 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(802897 : Int), 399999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b13 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(50727 : Int), 19999⟩ ⟨(202693 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(802897 : Int), 399999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b1 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b2 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b3 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b4 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b5 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b6 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b7 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b8 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b9 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(50727 : Int), 19999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b10 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(50727 : Int), 19999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b11 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(50727 : Int), 19999⟩ ⟨(101693 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b12 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(50727 : Int), 19999⟩ ⟨(101693 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(802897 : Int), 399999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b13 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(50727 : Int), 19999⟩ ⟨(202693 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(802897 : Int), 399999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t13 : RestTree :=
   .bisect 0 ⟨(101127 : Int), 39999⟩ (
    .k2t 1346 [⟨(2276788173769 : Int), 499999999999⟩, ⟨(4553576347539 : Int), 999999999999⟩, ⟨(226451130911 : Int), 49999999999⟩, ⟨(2288999193391 : Int), 499999999999⟩]) (
    .k2t 1346 [⟨(4509939396567 : Int), 999999999999⟩, ⟨(563742424571 : Int), 124999999999⟩, ⟨(2242340048497 : Int), 499999999999⟩, ⟨(2267529004723 : Int), 499999999999⟩])
 theorem g3fun_m0_ge202_p0_ok13 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b13 g3fun_m0_ge202_p0_t13 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b14 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(202693 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(50727 : Int), 19999⟩ ⟨(101693 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(802897 : Int), 399999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b14 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(202693 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(50727 : Int), 19999⟩ ⟨(101693 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(802897 : Int), 399999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t14 : RestTree :=
   .k2t 1346 [⟨(4530469936597 : Int), 999999999999⟩, ⟨(2265234968299 : Int), 499999999999⟩, ⟨(224075682027 : Int), 49999999999⟩, ⟨(915780567221 : Int), 199999999999⟩]
 theorem g3fun_m0_ge202_p0_ok14 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b14 g3fun_m0_ge202_p0_t14 = true := by decide +kernel
@@ -266,7 +266,7 @@ theorem g3fun_m0_ge202_p0_ok12 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b12 g3fun_m0_ge202_p0_t12 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b13 g3fun_m0_ge202_p0_b14 (by decide +kernel) g3fun_m0_ge202_p0_ok13 g3fun_m0_ge202_p0_ok14
-@[expose] noncomputable def g3fun_m0_ge202_p0_b15 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(802897 : Int), 399999⟩, vec6 ⟨(50727 : Int), 19999⟩ ⟨(101693 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b15 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(802897 : Int), 399999⟩, vec6 ⟨(50727 : Int), 19999⟩ ⟨(101693 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t15 : RestTree :=
   .k2t 1346 [⟨(906007089153 : Int), 199999999999⟩, ⟨(2265017722883 : Int), 499999999999⟩, ⟨(4478259423877 : Int), 999999999999⟩, ⟨(4581226343703 : Int), 999999999999⟩]
 theorem g3fun_m0_ge202_p0_ok15 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b15 g3fun_m0_ge202_p0_t15 = true := by decide +kernel
@@ -276,7 +276,7 @@ theorem g3fun_m0_ge202_p0_ok11 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b11 g3fun_m0_ge202_p0_t11 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b12 g3fun_m0_ge202_p0_b15 (by decide +kernel) g3fun_m0_ge202_p0_ok12 g3fun_m0_ge202_p0_ok15
-@[expose] noncomputable def g3fun_m0_ge202_p0_b16 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101693 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(50727 : Int), 19999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b16 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101693 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(50727 : Int), 19999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t16 : RestTree :=
   .k2t 1346 [⟨(4526851140709 : Int), 999999999999⟩, ⟨(452685114071 : Int), 99999999999⟩, ⟨(447108612817 : Int), 99999999999⟩, ⟨(183277500353 : Int), 39999999999⟩]
 theorem g3fun_m0_ge202_p0_ok16 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b16 g3fun_m0_ge202_p0_t16 = true := by decide +kernel
@@ -286,7 +286,7 @@ theorem g3fun_m0_ge202_p0_ok10 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b10 g3fun_m0_ge202_p0_t10 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b11 g3fun_m0_ge202_p0_b16 (by decide +kernel) g3fun_m0_ge202_p0_ok11 g3fun_m0_ge202_p0_ok16
-@[expose] noncomputable def g3fun_m0_ge202_p0_b17 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩, vec6 ⟨(50727 : Int), 19999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b17 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩, vec6 ⟨(50727 : Int), 19999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t17 : RestTree :=
   .k2t 1346 [⟨(2262670564357 : Int), 499999999999⟩, ⟨(905068225743 : Int), 199999999999⟩, ⟨(4461301813529 : Int), 999999999999⟩, ⟨(917697352967 : Int), 199999999999⟩]
 theorem g3fun_m0_ge202_p0_ok17 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b17 g3fun_m0_ge202_p0_t17 = true := by decide +kernel
@@ -296,14 +296,14 @@ theorem g3fun_m0_ge202_p0_ok9 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b9 g3fun_m0_ge202_p0_t9 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b10 g3fun_m0_ge202_p0_b17 (by decide +kernel) g3fun_m0_ge202_p0_ok10 g3fun_m0_ge202_p0_ok17
-@[expose] noncomputable def g3fun_m0_ge202_p0_b18 : CBox6 := ⟨vec6 ⟨(50727 : Int), 19999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b19 : CBox6 := ⟨vec6 ⟨(50727 : Int), 19999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b18 : CBox6 := ⟨vec6 ⟨(50727 : Int), 19999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b19 : CBox6 := ⟨vec6 ⟨(50727 : Int), 19999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t19 : RestTree :=
   .bisect 1 ⟨(101693 : Int), 49999⟩ (
    .k2t 1346 [⟨(2220340170821 : Int), 499999999999⟩, ⟨(4440680341643 : Int), 999999999999⟩, ⟨(4383102553307 : Int), 999999999999⟩, ⟨(562190134103 : Int), 124999999999⟩]) (
    .k2t 1346 [⟨(887350658521 : Int), 199999999999⟩, ⟨(2218376646303 : Int), 499999999999⟩, ⟨(2188930219249 : Int), 499999999999⟩, ⟨(2247437292781 : Int), 499999999999⟩])
 theorem g3fun_m0_ge202_p0_ok19 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b19 g3fun_m0_ge202_p0_t19 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b20 : CBox6 := ⟨vec6 ⟨(50727 : Int), 19999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b20 : CBox6 := ⟨vec6 ⟨(50727 : Int), 19999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t20 : RestTree :=
   .k2t 1346 [⟨(2217572868857 : Int), 499999999999⟩, ⟨(887029147543 : Int), 199999999999⟩, ⟨(4367737350751 : Int), 999999999999⟩, ⟨(36012358647 : Int), 7999999999⟩]
 theorem g3fun_m0_ge202_p0_ok20 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b20 g3fun_m0_ge202_p0_t20 = true := by decide +kernel
@@ -319,7 +319,7 @@ theorem g3fun_m0_ge202_p0_ok8 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b8 g3fun_m0_ge202_p0_t8 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b9 g3fun_m0_ge202_p0_b18 (by decide +kernel) g3fun_m0_ge202_p0_ok9 g3fun_m0_ge202_p0_ok18
-@[expose] noncomputable def g3fun_m0_ge202_p0_b21 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b21 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t21 : RestTree :=
   .bisect 0 ⟨(50727 : Int), 19999⟩ (
    .k2t 1346 [⟨(4515880990539 : Int), 999999999999⟩, ⟨(225794049527 : Int), 49999999999⟩, ⟨(4438365066117 : Int), 999999999999⟩, ⟨(4592088607737 : Int), 999999999999⟩]) (
@@ -331,14 +331,14 @@ theorem g3fun_m0_ge202_p0_ok7 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b7 g3fun_m0_ge202_p0_t7 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b8 g3fun_m0_ge202_p0_b21 (by decide +kernel) g3fun_m0_ge202_p0_ok8 g3fun_m0_ge202_p0_ok21
-@[expose] noncomputable def g3fun_m0_ge202_p0_b22 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b23 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b22 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b23 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t23 : RestTree :=
   .bisect 0 ⟨(50727 : Int), 19999⟩ (
    .k2t 1346 [⟨(903402086359 : Int), 199999999999⟩, ⟨(1129252607949 : Int), 249999999999⟩, ⟨(177569779479 : Int), 39999999999⟩, ⟨(4593460010359 : Int), 999999999999⟩]) (
    .k2t 1346 [⟨(2213266140699 : Int), 499999999999⟩, ⟨(4426532281399 : Int), 999999999999⟩, ⟨(4344954195573 : Int), 999999999999⟩, ⟨(563329237587 : Int), 124999999999⟩])
 theorem g3fun_m0_ge202_p0_ok23 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b23 g3fun_m0_ge202_p0_t23 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b24 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b24 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t24 : RestTree :=
   .k2t 1346 [⟨(4457190064031 : Int), 999999999999⟩, ⟨(139287189501 : Int), 31249999999⟩, ⟨(8424159841 : Int), 1953124999⟩, ⟨(4596700172653 : Int), 999999999999⟩]
 theorem g3fun_m0_ge202_p0_ok24 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b24 g3fun_m0_ge202_p0_t24 = true := by decide +kernel
@@ -354,16 +354,16 @@ theorem g3fun_m0_ge202_p0_ok6 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b6 g3fun_m0_ge202_p0_t6 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b7 g3fun_m0_ge202_p0_b22 (by decide +kernel) g3fun_m0_ge202_p0_ok7 g3fun_m0_ge202_p0_ok22
-@[expose] noncomputable def g3fun_m0_ge202_p0_b25 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b26 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b27 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b28 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(51381 : Int), 19999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b25 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b26 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b27 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b28 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(51381 : Int), 19999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t28 : RestTree :=
   .bisect 5 ⟨(402897 : Int), 199999⟩ (
    .quad 1346 [⟨(4343191087059 : Int), 999999999999⟩, ⟨(217159554353 : Int), 49999999999⟩, ⟨(854827373531 : Int), 199999999999⟩, ⟨(882232887031 : Int), 199999999999⟩]) (
    .k2t 1346 [⟨(135602429549 : Int), 31249999999⟩, ⟨(4339277745569 : Int), 999999999999⟩, ⟨(4268229043181 : Int), 999999999999⟩, ⟨(4409181731491 : Int), 999999999999⟩])
 theorem g3fun_m0_ge202_p0_ok28 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b28 g3fun_m0_ge202_p0_t28 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b29 : CBox6 := ⟨vec6 ⟨(51381 : Int), 19999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b29 : CBox6 := ⟨vec6 ⟨(51381 : Int), 19999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t29 : RestTree :=
   .bisect 5 ⟨(402897 : Int), 199999⟩ (
    .k2t 1346 [⟨(4241375343907 : Int), 999999999999⟩, ⟨(1060343835977 : Int), 249999999999⟩, ⟨(208422943591 : Int), 49999999999⟩, ⟨(862611853611 : Int), 199999999999⟩]) (
@@ -375,7 +375,7 @@ theorem g3fun_m0_ge202_p0_ok27 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b27 g3fun_m0_ge202_p0_t27 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b28 g3fun_m0_ge202_p0_b29 (by decide +kernel) g3fun_m0_ge202_p0_ok28 g3fun_m0_ge202_p0_ok29
-@[expose] noncomputable def g3fun_m0_ge202_p0_b30 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b30 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t30 : RestTree :=
   .bisect 0 ⟨(51381 : Int), 19999⟩ (
    .k2t 1346 [⟨(4329360924433 : Int), 999999999999⟩, ⟨(2164680462217 : Int), 499999999999⟩, ⟨(4243921251923 : Int), 999999999999⟩, ⟨(882629354497 : Int), 199999999999⟩]) (
@@ -387,14 +387,14 @@ theorem g3fun_m0_ge202_p0_ok26 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b26 g3fun_m0_ge202_p0_t26 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b27 g3fun_m0_ge202_p0_b30 (by decide +kernel) g3fun_m0_ge202_p0_ok27 g3fun_m0_ge202_p0_ok30
-@[expose] noncomputable def g3fun_m0_ge202_p0_b31 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b32 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b31 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b32 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t32 : RestTree :=
   .bisect 0 ⟨(51381 : Int), 19999⟩ (
    .k2t 1346 [⟨(4330357334033 : Int), 999999999999⟩, ⟨(2165178667017 : Int), 499999999999⟩, ⟨(4244653466343 : Int), 999999999999⟩, ⟨(882879521373 : Int), 199999999999⟩]) (
    .k2t 1346 [⟨(2114016763443 : Int), 499999999999⟩, ⟨(4228033526887 : Int), 999999999999⟩, ⟨(4137840332863 : Int), 999999999999⟩, ⟨(4316342478151 : Int), 999999999999⟩])
 theorem g3fun_m0_ge202_p0_ok32 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b32 g3fun_m0_ge202_p0_t32 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b33 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b33 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t33 : RestTree :=
   .k2t 1346 [⟨(2131823892603 : Int), 499999999999⟩, ⟨(4263647785207 : Int), 999999999999⟩, ⟨(4103727045071 : Int), 999999999999⟩, ⟨(4417783291669 : Int), 999999999999⟩]
 theorem g3fun_m0_ge202_p0_ok33 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b33 g3fun_m0_ge202_p0_t33 = true := by decide +kernel
@@ -416,15 +416,15 @@ theorem g3fun_m0_ge202_p0_ok5 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b5 g3fun_m0_ge202_p0_t5 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b6 g3fun_m0_ge202_p0_b25 (by decide +kernel) g3fun_m0_ge202_p0_ok6 g3fun_m0_ge202_p0_ok25
-@[expose] noncomputable def g3fun_m0_ge202_p0_b34 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b35 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b36 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b34 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b35 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b36 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t36 : RestTree :=
   .bisect 1 ⟨(52579 : Int), 24999⟩ (
    .k2t 1346 [⟨(35629376111 : Int), 7999999999⟩, ⟨(1113418003469 : Int), 249999999999⟩, ⟨(4309900346113 : Int), 999999999999⟩, ⟨(918589088133 : Int), 199999999999⟩]) (
    .k2t 1346 [⟨(4429581323671 : Int), 999999999999⟩, ⟨(553697665459 : Int), 124999999999⟩, ⟨(1069805302211 : Int), 249999999999⟩, ⟨(4575002431893 : Int), 999999999999⟩])
 theorem g3fun_m0_ge202_p0_ok36 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b36 g3fun_m0_ge202_p0_t36 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b37 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b37 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t37 : RestTree :=
   .bisect 1 ⟨(52579 : Int), 24999⟩ (
    .k2t 1346 [⟨(2217868354009 : Int), 499999999999⟩, ⟨(4435736708019 : Int), 999999999999⟩, ⟨(4285188046079 : Int), 999999999999⟩, ⟨(4581340818523 : Int), 999999999999⟩]) (
@@ -436,14 +436,14 @@ theorem g3fun_m0_ge202_p0_ok35 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b35 g3fun_m0_ge202_p0_t35 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b36 g3fun_m0_ge202_p0_b37 (by decide +kernel) g3fun_m0_ge202_p0_ok36 g3fun_m0_ge202_p0_ok37
-@[expose] noncomputable def g3fun_m0_ge202_p0_b38 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b39 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b38 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b39 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t39 : RestTree :=
   .bisect 1 ⟨(52579 : Int), 24999⟩ (
    .k2t 1346 [⟨(4260414916317 : Int), 999999999999⟩, ⟨(2130207458159 : Int), 499999999999⟩, ⟨(4100759535513 : Int), 999999999999⟩, ⟨(176571987587 : Int), 39999999999⟩]) (
    .k2t 1346 [⟨(1058772863397 : Int), 249999999999⟩, ⟨(4235091453589 : Int), 999999999999⟩, ⟨(4068216811607 : Int), 999999999999⟩, ⟨(1098908868329 : Int), 249999999999⟩])
 theorem g3fun_m0_ge202_p0_ok39 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b39 g3fun_m0_ge202_p0_t39 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b40 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b40 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t40 : RestTree :=
   .bisect 1 ⟨(52579 : Int), 24999⟩ (
    .k2t 1346 [⟨(4240817619613 : Int), 999999999999⟩, ⟨(2120408809807 : Int), 499999999999⟩, ⟨(203687076681 : Int), 49999999999⟩, ⟨(2200778162543 : Int), 499999999999⟩]) (
@@ -467,16 +467,16 @@ theorem g3fun_m0_ge202_p0_ok4 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b4 g3fun_m0_ge202_p0_t4 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b5 g3fun_m0_ge202_p0_b34 (by decide +kernel) g3fun_m0_ge202_p0_ok5 g3fun_m0_ge202_p0_ok34
-@[expose] noncomputable def g3fun_m0_ge202_p0_b41 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b42 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b43 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b44 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b41 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b42 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b43 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b44 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t44 : RestTree :=
   .bisect 1 ⟨(51193 : Int), 24999⟩ (
    .k2t 1346 [⟨(891089511703 : Int), 199999999999⟩, ⟨(1113861889629 : Int), 249999999999⟩, ⟨(4311055254251 : Int), 999999999999⟩, ⟨(2297652524217 : Int), 499999999999⟩]) (
    .k2t 1346 [⟨(2218205579563 : Int), 499999999999⟩, ⟨(4436411159127 : Int), 999999999999⟩, ⟨(2142767271511 : Int), 499999999999⟩, ⟨(286395170791 : Int), 62499999999⟩])
 theorem g3fun_m0_ge202_p0_ok44 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b44 g3fun_m0_ge202_p0_t44 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b45 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b45 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t45 : RestTree :=
   .bisect 1 ⟨(51193 : Int), 24999⟩ (
    .k2t 1346 [⟨(4431583759843 : Int), 999999999999⟩, ⟨(1107895939961 : Int), 249999999999⟩, ⟨(1070059446721 : Int), 249999999999⟩, ⟨(1464937273 : Int), 319999999⟩]) (
@@ -488,14 +488,14 @@ theorem g3fun_m0_ge202_p0_ok43 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b43 g3fun_m0_ge202_p0_t43 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b44 g3fun_m0_ge202_p0_b45 (by decide +kernel) g3fun_m0_ge202_p0_ok44 g3fun_m0_ge202_p0_ok45
-@[expose] noncomputable def g3fun_m0_ge202_p0_b46 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b47 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b46 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b47 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t47 : RestTree :=
   .bisect 1 ⟨(51193 : Int), 24999⟩ (
    .k2t 1346 [⟨(33296077009 : Int), 7812499999⟩, ⟨(4261897857153 : Int), 999999999999⟩, ⟨(4101579667583 : Int), 999999999999⟩, ⟨(4416400221909 : Int), 999999999999⟩]) (
    .k2t 1346 [⟨(4241334030307 : Int), 999999999999⟩, ⟨(1060333507577 : Int), 249999999999⟩, ⟨(4073906144481 : Int), 999999999999⟩, ⟨(176095962199 : Int), 39999999999⟩])
 theorem g3fun_m0_ge202_p0_ok47 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b47 g3fun_m0_ge202_p0_t47 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b48 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b48 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t48 : RestTree :=
   .bisect 1 ⟨(51193 : Int), 24999⟩ (
    .k2t 1346 [⟨(4236618678077 : Int), 999999999999⟩, ⟨(2118309339039 : Int), 499999999999⟩, ⟨(4068686367429 : Int), 999999999999⟩, ⟨(1099535893297 : Int), 249999999999⟩]) (
@@ -513,21 +513,21 @@ theorem g3fun_m0_ge202_p0_ok42 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b42 g3fun_m0_ge202_p0_t42 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b43 g3fun_m0_ge202_p0_b46 (by decide +kernel) g3fun_m0_ge202_p0_ok43 g3fun_m0_ge202_p0_ok46
-@[expose] noncomputable def g3fun_m0_ge202_p0_b49 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b50 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b49 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b50 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t50 : RestTree :=
   .bisect 5 ⟨(208691 : Int), 99999⟩ (
    .quad 1346 [⟨(4395935633603 : Int), 999999999999⟩, ⟨(1098983908401 : Int), 249999999999⟩, ⟨(4193954031651 : Int), 999999999999⟩, ⟨(2294517910693 : Int), 499999999999⟩]) (
    .k2t 1346 [⟨(4362089756941 : Int), 999999999999⟩, ⟨(2181044878471 : Int), 499999999999⟩, ⟨(82984960271 : Int), 19999999999⟩, ⟨(4565018621789 : Int), 999999999999⟩])
 theorem g3fun_m0_ge202_p0_ok50 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b50 g3fun_m0_ge202_p0_t50 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b51 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b52 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b51 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b52 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t52 : RestTree :=
   .bisect 1 ⟨(52579 : Int), 24999⟩ (
    .k2t 1346 [⟨(2107076442519 : Int), 499999999999⟩, ⟨(4214152885039 : Int), 999999999999⟩, ⟨(201953827853 : Int), 49999999999⟩, ⟨(4382240253931 : Int), 999999999999⟩]) (
    .k2t 1346 [⟨(4179971526231 : Int), 999999999999⟩, ⟨(522496440779 : Int), 124999999999⟩, ⟨(3996636604459 : Int), 999999999999⟩, ⟨(34844770991 : Int), 7999999999⟩])
 theorem g3fun_m0_ge202_p0_ok52 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b52 g3fun_m0_ge202_p0_t52 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b53 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b53 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t53 : RestTree :=
   .bisect 1 ⟨(52579 : Int), 24999⟩ (
    .k2t 1346 [⟨(4179998196461 : Int), 999999999999⟩, ⟨(2089999098231 : Int), 499999999999⟩, ⟨(999065757749 : Int), 249999999999⟩, ⟨(435599031587 : Int), 99999999999⟩]) (
@@ -557,17 +557,17 @@ theorem g3fun_m0_ge202_p0_ok3 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b3 g3fun_m0_ge202_p0_t3 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b4 g3fun_m0_ge202_p0_b41 (by decide +kernel) g3fun_m0_ge202_p0_ok4 g3fun_m0_ge202_p0_ok41
-@[expose] noncomputable def g3fun_m0_ge202_p0_b54 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b55 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b56 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b57 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b58 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b54 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b55 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b56 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b57 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b58 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t58 : RestTree :=
   .bisect 1 ⟨(10793 : Int), 4999⟩ (
    .k2t 1346 [⟨(439873902959 : Int), 99999999999⟩, ⟨(4398739029591 : Int), 999999999999⟩, ⟨(4241298596871 : Int), 999999999999⟩, ⟨(1137683949771 : Int), 249999999999⟩]) (
    .k2t 1346 [⟨(2180376047689 : Int), 499999999999⟩, ⟨(4360752095379 : Int), 999999999999⟩, ⟨(4195674810047 : Int), 999999999999⟩, ⟨(282487766349 : Int), 62499999999⟩])
 theorem g3fun_m0_ge202_p0_ok58 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b58 g3fun_m0_ge202_p0_t58 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b59 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b59 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t59 : RestTree :=
   .k2t 1346 [⟨(34822146213 : Int), 7999999999⟩, ⟨(2176384138313 : Int), 499999999999⟩, ⟨(4136936294083 : Int), 999999999999⟩, ⟨(1139598104561 : Int), 249999999999⟩]
 theorem g3fun_m0_ge202_p0_ok59 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b59 g3fun_m0_ge202_p0_t59 = true := by decide +kernel
@@ -577,14 +577,14 @@ theorem g3fun_m0_ge202_p0_ok57 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b57 g3fun_m0_ge202_p0_t57 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b58 g3fun_m0_ge202_p0_b59 (by decide +kernel) g3fun_m0_ge202_p0_ok58 g3fun_m0_ge202_p0_ok59
-@[expose] noncomputable def g3fun_m0_ge202_p0_b60 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b61 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b60 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b61 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t61 : RestTree :=
   .bisect 1 ⟨(10793 : Int), 4999⟩ (
    .k2t 1346 [⟨(2101342851239 : Int), 499999999999⟩, ⟨(4202685702479 : Int), 999999999999⟩, ⟨(4028014829803 : Int), 999999999999⟩, ⟨(1092595269259 : Int), 249999999999⟩]) (
    .k2t 1346 [⟨(260173162947 : Int), 62499999999⟩, ⟨(4162770607153 : Int), 999999999999⟩, ⟨(1989823001813 : Int), 499999999999⟩, ⟨(4338171958483 : Int), 999999999999⟩])
 theorem g3fun_m0_ge202_p0_ok61 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b61 g3fun_m0_ge202_p0_t61 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b62 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b62 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t62 : RestTree :=
   .bisect 1 ⟨(10793 : Int), 4999⟩ (
    .k2t 1346 [⟨(2087116319839 : Int), 499999999999⟩, ⟨(4174232639679 : Int), 999999999999⟩, ⟨(1596440573 : Int), 399999999⟩, ⟨(869932080471 : Int), 199999999999⟩]) (
@@ -602,21 +602,21 @@ theorem g3fun_m0_ge202_p0_ok56 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b56 g3fun_m0_ge202_p0_t56 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b57 g3fun_m0_ge202_p0_b60 (by decide +kernel) g3fun_m0_ge202_p0_ok57 g3fun_m0_ge202_p0_ok60
-@[expose] noncomputable def g3fun_m0_ge202_p0_b63 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b64 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b63 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b64 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t64 : RestTree :=
   .bisect 5 ⟨(208691 : Int), 99999⟩ (
    .k2t 1346 [⟨(2158877502503 : Int), 499999999999⟩, ⟨(4317755005007 : Int), 999999999999⟩, ⟨(163619110339 : Int), 39999999999⟩, ⟨(453365286209 : Int), 99999999999⟩]) (
    .k2t 1346 [⟨(4275169577961 : Int), 999999999999⟩, ⟨(2137584788981 : Int), 499999999999⟩, ⟨(4035540325749 : Int), 999999999999⟩, ⟨(4502062207467 : Int), 999999999999⟩])
 theorem g3fun_m0_ge202_p0_ok64 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b64 g3fun_m0_ge202_p0_t64 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b65 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b66 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b65 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b66 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t66 : RestTree :=
   .bisect 1 ⟨(10793 : Int), 4999⟩ (
    .k2t 1346 [⟨(2069178360507 : Int), 499999999999⟩, ⟨(827671344203 : Int), 199999999999⟩, ⟨(246629157461 : Int), 62499999999⟩, ⟨(4322100383539 : Int), 999999999999⟩]) (
    .k2t 1346 [⟨(4088815121421 : Int), 999999999999⟩, ⟨(2044407560711 : Int), 499999999999⟩, ⟨(971691731369 : Int), 249999999999⟩, ⟨(2140669349839 : Int), 499999999999⟩])
 theorem g3fun_m0_ge202_p0_ok66 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b66 g3fun_m0_ge202_p0_t66 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b67 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b67 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t67 : RestTree :=
   .bisect 1 ⟨(10793 : Int), 4999⟩ (
    .k2t 1346 [⟨(4094569583083 : Int), 999999999999⟩, ⟨(1023642395771 : Int), 249999999999⟩, ⟨(3892317542711 : Int), 999999999999⟩, ⟨(4287291019761 : Int), 999999999999⟩]) (
@@ -640,22 +640,22 @@ theorem g3fun_m0_ge202_p0_ok55 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b55 g3fun_m0_ge202_p0_t55 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b56 g3fun_m0_ge202_p0_b63 (by decide +kernel) g3fun_m0_ge202_p0_ok56 g3fun_m0_ge202_p0_ok63
-@[expose] noncomputable def g3fun_m0_ge202_p0_b68 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b69 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b70 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b68 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b69 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b70 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t70 : RestTree :=
   .bisect 1 ⟨(55351 : Int), 24999⟩ (
    .k2t 1346 [⟨(2149444417579 : Int), 499999999999⟩, ⟨(4298888835159 : Int), 999999999999⟩, ⟨(1631054249 : Int), 399999999⟩, ⟨(4509299076821 : Int), 999999999999⟩]) (
    .k2t 1346 [⟨(1060737858683 : Int), 249999999999⟩, ⟨(4242951434733 : Int), 999999999999⟩, ⟨(2004583133513 : Int), 499999999999⟩, ⟨(2232255563233 : Int), 499999999999⟩])
 theorem g3fun_m0_ge202_p0_ok70 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b70 g3fun_m0_ge202_p0_t70 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b71 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b72 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(55351 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b71 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b72 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(55351 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t72 : RestTree :=
   .bisect 5 ⟨(202897 : Int), 99999⟩ (
    .k2t 1346 [⟨(411485950053 : Int), 99999999999⟩, ⟨(4114859500531 : Int), 999999999999⟩, ⟨(980631283853 : Int), 249999999999⟩, ⟨(2149298372741 : Int), 499999999999⟩]) (
    .k2t 1346 [⟨(4076774828731 : Int), 999999999999⟩, ⟨(1019193707183 : Int), 249999999999⟩, ⟨(77493437607 : Int), 19999999999⟩, ⟨(853864247477 : Int), 199999999999⟩])
 theorem g3fun_m0_ge202_p0_ok72 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b72 g3fun_m0_ge202_p0_t72 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b73 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(55351 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b73 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(55351 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t73 : RestTree :=
   .bisect 5 ⟨(202897 : Int), 99999⟩ (
    .k2t 1346 [⟨(507299230051 : Int), 124999999999⟩, ⟨(4058393840409 : Int), 999999999999⟩, ⟨(3855971651347 : Int), 999999999999⟩, ⟨(4251188510493 : Int), 999999999999⟩]) (
@@ -673,13 +673,13 @@ theorem g3fun_m0_ge202_p0_ok69 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b69 g3fun_m0_ge202_p0_t69 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b70 g3fun_m0_ge202_p0_b71 (by decide +kernel) g3fun_m0_ge202_p0_ok70 g3fun_m0_ge202_p0_ok71
-@[expose] noncomputable def g3fun_m0_ge202_p0_b74 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b75 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b76 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(55351 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b74 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b75 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b76 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(55351 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t76 : RestTree :=
   .k2t 1354 [⟨(2107576763397 : Int), 499999999999⟩, ⟨(843030705359 : Int), 199999999999⟩, ⟨(1982518105363 : Int), 499999999999⟩, ⟨(4451238744049 : Int), 999999999999⟩]
 theorem g3fun_m0_ge202_p0_ok76 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b76 g3fun_m0_ge202_p0_t76 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b77 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(55351 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b77 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(55351 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t77 : RestTree :=
   .bisect 5 ⟨(208691 : Int), 99999⟩ (
    .k2t 1354 [⟨(4175891799691 : Int), 999999999999⟩, ⟨(1043972949923 : Int), 249999999999⟩, ⟨(1987005240369 : Int), 499999999999⟩, ⟨(2184226713533 : Int), 499999999999⟩]) (
@@ -691,14 +691,14 @@ theorem g3fun_m0_ge202_p0_ok75 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b75 g3fun_m0_ge202_p0_t75 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b76 g3fun_m0_ge202_p0_b77 (by decide +kernel) g3fun_m0_ge202_p0_ok76 g3fun_m0_ge202_p0_ok77
-@[expose] noncomputable def g3fun_m0_ge202_p0_b78 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b79 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(55351 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b78 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b79 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(55351 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t79 : RestTree :=
   .bisect 5 ⟨(208691 : Int), 99999⟩ (
    .k2t 1354 [⟨(4030780724313 : Int), 999999999999⟩, ⟨(2015390362157 : Int), 499999999999⟩, ⟨(954510067309 : Int), 249999999999⟩, ⟨(4232842425309 : Int), 999999999999⟩]) (
    .k2t 1354 [⟨(3976300760171 : Int), 999999999999⟩, ⟨(994075190043 : Int), 249999999999⟩, ⟨(3751910550773 : Int), 999999999999⟩, ⟨(4188687466221 : Int), 999999999999⟩])
 theorem g3fun_m0_ge202_p0_ok79 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b79 g3fun_m0_ge202_p0_t79 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b80 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(55351 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b80 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(55351 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t80 : RestTree :=
   .bisect 5 ⟨(208691 : Int), 99999⟩ (
    .k2t 1354 [⟨(3963598555279 : Int), 999999999999⟩, ⟨(49544981941 : Int), 12499999999⟩, ⟨(58422906359 : Int), 15624999999⟩, ⟨(130502381183 : Int), 31249999999⟩]) (
@@ -734,20 +734,20 @@ theorem g3fun_m0_ge202_p0_ok2 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b2 g3fun_m0_ge202_p0_t2 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b3 g3fun_m0_ge202_p0_b54 (by decide +kernel) g3fun_m0_ge202_p0_ok3 g3fun_m0_ge202_p0_ok54
-@[expose] noncomputable def g3fun_m0_ge202_p0_b81 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b82 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b83 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b84 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b85 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b86 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b87 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b88 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(10407 : Int), 3999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b81 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b82 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b83 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b84 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b85 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b86 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b87 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b88 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(10407 : Int), 3999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t88 : RestTree :=
   .bisect 5 ⟨(402897 : Int), 199999⟩ (
    .k2t 1346 [⟨(4132935856957 : Int), 999999999999⟩, ⟨(2066467928479 : Int), 499999999999⟩, ⟨(1013950035429 : Int), 249999999999⟩, ⟨(210432903831 : Int), 49999999999⟩]) (
    .k2t 1346 [⟨(2064330266263 : Int), 499999999999⟩, ⟨(4128660532527 : Int), 999999999999⟩, ⟨(2024668344519 : Int), 499999999999⟩, ⟨(131452774777 : Int), 31249999999⟩])
 theorem g3fun_m0_ge202_p0_ok88 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b88 g3fun_m0_ge202_p0_t88 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b89 : CBox6 := ⟨vec6 ⟨(10407 : Int), 3999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b89 : CBox6 := ⟨vec6 ⟨(10407 : Int), 3999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t89 : RestTree :=
   .bisect 5 ⟨(402897 : Int), 199999⟩ (
    .k2t 1346 [⟨(125539649119 : Int), 31249999999⟩, ⟨(4017268771809 : Int), 999999999999⟩, ⟨(1967746052951 : Int), 499999999999⟩, ⟨(102435341357 : Int), 24999999999⟩]) (
@@ -759,7 +759,7 @@ theorem g3fun_m0_ge202_p0_ok87 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b87 g3fun_m0_ge202_p0_t87 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b88 g3fun_m0_ge202_p0_b89 (by decide +kernel) g3fun_m0_ge202_p0_ok88 g3fun_m0_ge202_p0_ok89
-@[expose] noncomputable def g3fun_m0_ge202_p0_b90 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b90 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t90 : RestTree :=
   .bisect 0 ⟨(10407 : Int), 3999⟩ (
    .k2t 1346 [⟨(411818318509 : Int), 99999999999⟩, ⟨(4118183185091 : Int), 999999999999⟩, ⟨(4023357007399 : Int), 999999999999⟩, ⟨(4210874479599 : Int), 999999999999⟩]) (
@@ -771,14 +771,14 @@ theorem g3fun_m0_ge202_p0_ok86 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b86 g3fun_m0_ge202_p0_t86 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b87 g3fun_m0_ge202_p0_b90 (by decide +kernel) g3fun_m0_ge202_p0_ok87 g3fun_m0_ge202_p0_ok90
-@[expose] noncomputable def g3fun_m0_ge202_p0_b91 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b92 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b91 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b92 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t92 : RestTree :=
   .bisect 0 ⟨(10407 : Int), 3999⟩ (
    .k2t 1346 [⟨(514879653071 : Int), 124999999999⟩, ⟨(4119037224569 : Int), 999999999999⟩, ⟨(804785809673 : Int), 199999999999⟩, ⟨(1052999594269 : Int), 249999999999⟩]) (
    .k2t 1346 [⟨(4002755637797 : Int), 999999999999⟩, ⟨(2001377818899 : Int), 499999999999⟩, ⟨(975557085371 : Int), 249999999999⟩, ⟨(4100819352611 : Int), 999999999999⟩])
 theorem g3fun_m0_ge202_p0_ok92 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b92 g3fun_m0_ge202_p0_t92 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b93 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b93 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t93 : RestTree :=
   .bisect 0 ⟨(10407 : Int), 3999⟩ (
    .k2t 1346 [⟨(4101740861101 : Int), 999999999999⟩, ⟨(2050870430551 : Int), 499999999999⟩, ⟨(800028877623 : Int), 199999999999⟩, ⟨(1050220246469 : Int), 249999999999⟩]) (
@@ -796,15 +796,15 @@ theorem g3fun_m0_ge202_p0_ok85 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b85 g3fun_m0_ge202_p0_t85 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b86 g3fun_m0_ge202_p0_b91 (by decide +kernel) g3fun_m0_ge202_p0_ok86 g3fun_m0_ge202_p0_ok91
-@[expose] noncomputable def g3fun_m0_ge202_p0_b94 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b95 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b96 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(52579 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b94 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b95 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b96 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(52579 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t96 : RestTree :=
   .bisect 0 ⟨(10407 : Int), 3999⟩ (
    .k2t 1346 [⟨(4098731090399 : Int), 999999999999⟩, ⟨(5123413863 : Int), 1249999999⟩, ⟨(1998667674137 : Int), 499999999999⟩, ⟨(4197678312621 : Int), 999999999999⟩]) (
    .k2t 1346 [⟨(995471521153 : Int), 249999999999⟩, ⟨(3981886084613 : Int), 999999999999⟩, ⟨(1937377076983 : Int), 499999999999⟩, ⟨(4086210203597 : Int), 999999999999⟩])
 theorem g3fun_m0_ge202_p0_ok96 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b96 g3fun_m0_ge202_p0_t96 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b97 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(52579 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b97 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(52579 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t97 : RestTree :=
   .k2t 1346 [⟨(80288443343 : Int), 19999999999⟩, ⟨(4014422167151 : Int), 999999999999⟩, ⟨(3827736456179 : Int), 999999999999⟩, ⟨(838560774047 : Int), 199999999999⟩]
 theorem g3fun_m0_ge202_p0_ok97 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b97 g3fun_m0_ge202_p0_t97 = true := by decide +kernel
@@ -814,7 +814,7 @@ theorem g3fun_m0_ge202_p0_ok95 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b95 g3fun_m0_ge202_p0_t95 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b96 g3fun_m0_ge202_p0_b97 (by decide +kernel) g3fun_m0_ge202_p0_ok96 g3fun_m0_ge202_p0_ok97
-@[expose] noncomputable def g3fun_m0_ge202_p0_b98 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b98 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t98 : RestTree :=
   .bisect 1 ⟨(52579 : Int), 24999⟩ (
    .k2t 1346 [⟨(4019702416043 : Int), 999999999999⟩, ⟨(1004925604011 : Int), 249999999999⟩, ⟨(3832799260477 : Int), 999999999999⟩, ⟨(839658617677 : Int), 199999999999⟩]) (
@@ -832,16 +832,16 @@ theorem g3fun_m0_ge202_p0_ok84 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b84 g3fun_m0_ge202_p0_t84 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b85 g3fun_m0_ge202_p0_b94 (by decide +kernel) g3fun_m0_ge202_p0_ok85 g3fun_m0_ge202_p0_ok94
-@[expose] noncomputable def g3fun_m0_ge202_p0_b99 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b100 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b101 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b102 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b99 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b100 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b101 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b102 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t102 : RestTree :=
   .bisect 0 ⟨(10407 : Int), 3999⟩ (
    .k2t 1346 [⟨(2049989180459 : Int), 499999999999⟩, ⟨(4099978360919 : Int), 999999999999⟩, ⟨(3997986128437 : Int), 999999999999⟩, ⟨(83989885193 : Int), 19999999999⟩]) (
    .k2t 1346 [⟨(1991483242231 : Int), 499999999999⟩, ⟨(3982966484463 : Int), 999999999999⟩, ⟨(3875213958189 : Int), 999999999999⟩, ⟨(408787974517 : Int), 99999999999⟩])
 theorem g3fun_m0_ge202_p0_ok102 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b102 g3fun_m0_ge202_p0_t102 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b103 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b103 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t103 : RestTree :=
   .k2t 1346 [⟨(804009046957 : Int), 199999999999⟩, ⟨(2010022617393 : Int), 499999999999⟩, ⟨(3832759073081 : Int), 999999999999⟩, ⟨(4198986218977 : Int), 999999999999⟩]
 theorem g3fun_m0_ge202_p0_ok103 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b103 g3fun_m0_ge202_p0_t103 = true := by decide +kernel
@@ -851,7 +851,7 @@ theorem g3fun_m0_ge202_p0_ok101 : checkGamma3fTree false ⟨(1 : Int), 124⟩ �
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b101 g3fun_m0_ge202_p0_t101 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b102 g3fun_m0_ge202_p0_b103 (by decide +kernel) g3fun_m0_ge202_p0_ok102 g3fun_m0_ge202_p0_ok103
-@[expose] noncomputable def g3fun_m0_ge202_p0_b104 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b104 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t104 : RestTree :=
   .bisect 1 ⟨(51193 : Int), 24999⟩ (
    .k2t 1346 [⟨(200771364143 : Int), 49999999999⟩, ⟨(4015427282861 : Int), 999999999999⟩, ⟨(956897473843 : Int), 249999999999⟩, ⟨(4194862109859 : Int), 999999999999⟩]) (
@@ -863,14 +863,14 @@ theorem g3fun_m0_ge202_p0_ok100 : checkGamma3fTree false ⟨(1 : Int), 124⟩ �
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b100 g3fun_m0_ge202_p0_t100 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b101 g3fun_m0_ge202_p0_b104 (by decide +kernel) g3fun_m0_ge202_p0_ok101 g3fun_m0_ge202_p0_ok104
-@[expose] noncomputable def g3fun_m0_ge202_p0_b105 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b106 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b105 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b106 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t106 : RestTree :=
   .bisect 1 ⟨(52579 : Int), 24999⟩ (
    .k2t 1346 [⟨(1995319248137 : Int), 499999999999⟩, ⟨(159625539851 : Int), 39999999999⟩, ⟨(1897395376487 : Int), 499999999999⟩, ⟨(83546285033 : Int), 19999999999⟩]) (
    .k2t 1346 [⟨(3953790349087 : Int), 999999999999⟩, ⟨(123555948409 : Int), 31249999999⟩, ⟨(3748636435507 : Int), 999999999999⟩, ⟨(4148812013513 : Int), 999999999999⟩])
 theorem g3fun_m0_ge202_p0_ok106 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b106 g3fun_m0_ge202_p0_t106 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b107 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b107 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t107 : RestTree :=
   .bisect 1 ⟨(52579 : Int), 24999⟩ (
    .k2t 1346 [⟨(494201217707 : Int), 124999999999⟩, ⟨(3953609741657 : Int), 999999999999⟩, ⟨(3748014397359 : Int), 999999999999⟩, ⟨(4149029772831 : Int), 999999999999⟩]) (
@@ -894,25 +894,25 @@ theorem g3fun_m0_ge202_p0_ok83 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b83 g3fun_m0_ge202_p0_t83 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b84 g3fun_m0_ge202_p0_b99 (by decide +kernel) g3fun_m0_ge202_p0_ok84 g3fun_m0_ge202_p0_ok99
-@[expose] noncomputable def g3fun_m0_ge202_p0_b108 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b109 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b110 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b111 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b112 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b113 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(52689 : Int), 19999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b108 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b109 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b110 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b111 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b112 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b113 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(52689 : Int), 19999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t113 : RestTree :=
   .bisect 5 ⟨(402897 : Int), 199999⟩ (
    .k2t 1346 [⟨(3893659941009 : Int), 999999999999⟩, ⟨(389365994101 : Int), 99999999999⟩, ⟨(190336884207 : Int), 49999999999⟩, ⟨(497335457661 : Int), 124999999999⟩]) (
    .k2t 1346 [⟨(3888946662667 : Int), 999999999999⟩, ⟨(972236665667 : Int), 249999999999⟩, ⟨(1899797358543 : Int), 499999999999⟩, ⟨(3976291271529 : Int), 999999999999⟩])
 theorem g3fun_m0_ge202_p0_ok113 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b113 g3fun_m0_ge202_p0_t113 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b114 : CBox6 := ⟨vec6 ⟨(52689 : Int), 19999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b115 : CBox6 := ⟨vec6 ⟨(52689 : Int), 19999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b114 : CBox6 := ⟨vec6 ⟨(52689 : Int), 19999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b115 : CBox6 := ⟨vec6 ⟨(52689 : Int), 19999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t115 : RestTree :=
   .bisect 1 ⟨(101693 : Int), 49999⟩ (
    .k2t 1346 [⟨(3763410060259 : Int), 999999999999⟩, ⟨(188170503013 : Int), 49999999999⟩, ⟨(3680517466981 : Int), 999999999999⟩, ⟨(3844515800277 : Int), 999999999999⟩]) (
    .k2t 1346 [⟨(3758664729081 : Int), 999999999999⟩, ⟨(1879332364541 : Int), 499999999999⟩, ⟨(1837021481261 : Int), 499999999999⟩, ⟨(480177854433 : Int), 124999999999⟩])
 theorem g3fun_m0_ge202_p0_ok115 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b115 g3fun_m0_ge202_p0_t115 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b116 : CBox6 := ⟨vec6 ⟨(52689 : Int), 19999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b116 : CBox6 := ⟨vec6 ⟨(52689 : Int), 19999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t116 : RestTree :=
   .k2t 1346 [⟨(469535330659 : Int), 124999999999⟩, ⟨(3756282645273 : Int), 999999999999⟩, ⟨(457628255109 : Int), 124999999999⟩, ⟨(962295658517 : Int), 249999999999⟩]
 theorem g3fun_m0_ge202_p0_ok116 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b116 g3fun_m0_ge202_p0_t116 = true := by decide +kernel
@@ -928,7 +928,7 @@ theorem g3fun_m0_ge202_p0_ok112 : checkGamma3fTree false ⟨(1 : Int), 124⟩ �
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b112 g3fun_m0_ge202_p0_t112 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b113 g3fun_m0_ge202_p0_b114 (by decide +kernel) g3fun_m0_ge202_p0_ok113 g3fun_m0_ge202_p0_ok114
-@[expose] noncomputable def g3fun_m0_ge202_p0_b117 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b117 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t117 : RestTree :=
   .bisect 0 ⟨(52689 : Int), 19999⟩ (
    .k2t 1346 [⟨(1938882140013 : Int), 499999999999⟩, ⟨(3877764280027 : Int), 999999999999⟩, ⟨(377151790183 : Int), 99999999999⟩, ⟨(3981176250693 : Int), 999999999999⟩]) (
@@ -940,14 +940,14 @@ theorem g3fun_m0_ge202_p0_ok111 : checkGamma3fTree false ⟨(1 : Int), 124⟩ �
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b111 g3fun_m0_ge202_p0_t111 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b112 g3fun_m0_ge202_p0_b117 (by decide +kernel) g3fun_m0_ge202_p0_ok112 g3fun_m0_ge202_p0_ok117
-@[expose] noncomputable def g3fun_m0_ge202_p0_b118 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b119 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b118 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b119 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t119 : RestTree :=
   .bisect 0 ⟨(52689 : Int), 19999⟩ (
    .k2t 1346 [⟨(1939231599547 : Int), 499999999999⟩, ⟨(775692639819 : Int), 199999999999⟩, ⟨(754382348687 : Int), 199999999999⟩, ⟨(3982164659227 : Int), 999999999999⟩]) (
    .k2t 1346 [⟨(936322282467 : Int), 249999999999⟩, ⟨(3745289129869 : Int), 999999999999⟩, ⟨(3631976117933 : Int), 999999999999⟩, ⟨(3855273117613 : Int), 999999999999⟩])
 theorem g3fun_m0_ge202_p0_ok119 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b119 g3fun_m0_ge202_p0_t119 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b120 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b120 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t120 : RestTree :=
   .bisect 0 ⟨(52689 : Int), 19999⟩ (
    .k2t 1346 [⟨(1929823982801 : Int), 499999999999⟩, ⟨(3859647965603 : Int), 999999999999⟩, ⟨(3745910428409 : Int), 999999999999⟩, ⟨(397012844869 : Int), 99999999999⟩]) (
@@ -965,15 +965,15 @@ theorem g3fun_m0_ge202_p0_ok110 : checkGamma3fTree false ⟨(1 : Int), 124⟩ �
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b110 g3fun_m0_ge202_p0_t110 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b111 g3fun_m0_ge202_p0_b118 (by decide +kernel) g3fun_m0_ge202_p0_ok111 g3fun_m0_ge202_p0_ok118
-@[expose] noncomputable def g3fun_m0_ge202_p0_b121 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b122 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b123 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52579 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b121 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b122 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b123 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52579 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t123 : RestTree :=
   .bisect 0 ⟨(52689 : Int), 19999⟩ (
    .k2t 1346 [⟨(1928475924181 : Int), 499999999999⟩, ⟨(3856951848363 : Int), 999999999999⟩, ⟨(3743434062357 : Int), 999999999999⟩, ⟨(396722277443 : Int), 99999999999⟩]) (
    .k2t 1346 [⟨(372304037007 : Int), 99999999999⟩, ⟨(3723040370071 : Int), 999999999999⟩, ⟨(3602343040937 : Int), 999999999999⟩, ⟨(3839945808179 : Int), 999999999999⟩])
 theorem g3fun_m0_ge202_p0_ok123 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b123 g3fun_m0_ge202_p0_t123 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b124 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(52579 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b124 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(52579 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t124 : RestTree :=
   .bisect 0 ⟨(52689 : Int), 19999⟩ (
    .k2t 1346 [⟨(3828697708761 : Int), 999999999999⟩, ⟨(1914348854381 : Int), 499999999999⟩, ⟨(3707388331861 : Int), 999999999999⟩, ⟨(1973139886509 : Int), 499999999999⟩]) (
@@ -985,14 +985,14 @@ theorem g3fun_m0_ge202_p0_ok122 : checkGamma3fTree false ⟨(1 : Int), 124⟩ �
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b122 g3fun_m0_ge202_p0_t122 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b123 g3fun_m0_ge202_p0_b124 (by decide +kernel) g3fun_m0_ge202_p0_ok123 g3fun_m0_ge202_p0_ok124
-@[expose] noncomputable def g3fun_m0_ge202_p0_b125 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b126 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52579 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b125 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b126 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52579 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t126 : RestTree :=
   .bisect 0 ⟨(52689 : Int), 19999⟩ (
    .k2t 1346 [⟨(153345170777 : Int), 39999999999⟩, ⟨(1916814634713 : Int), 499999999999⟩, ⟨(3712202994783 : Int), 999999999999⟩, ⟨(3951325812473 : Int), 999999999999⟩]) (
    .k2t 1346 [⟨(739674717591 : Int), 199999999999⟩, ⟨(924593396989 : Int), 249999999999⟩, ⟨(3569269603721 : Int), 999999999999⟩, ⟨(3823120307827 : Int), 999999999999⟩])
 theorem g3fun_m0_ge202_p0_ok126 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b126 g3fun_m0_ge202_p0_t126 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b127 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(52579 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b127 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(52579 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t127 : RestTree :=
   .bisect 0 ⟨(52689 : Int), 19999⟩ (
    .k2t 1346 [⟨(3799979964099 : Int), 999999999999⟩, ⟨(37999799641 : Int), 9999999999⟩, ⟨(367028616187 : Int), 99999999999⟩, ⟨(3925391056329 : Int), 999999999999⟩]) (
@@ -1016,16 +1016,16 @@ theorem g3fun_m0_ge202_p0_ok109 : checkGamma3fTree false ⟨(1 : Int), 124⟩ �
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b109 g3fun_m0_ge202_p0_t109 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b110 g3fun_m0_ge202_p0_b121 (by decide +kernel) g3fun_m0_ge202_p0_ok110 g3fun_m0_ge202_p0_ok121
-@[expose] noncomputable def g3fun_m0_ge202_p0_b128 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b129 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b130 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b131 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b128 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b129 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b130 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b131 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t131 : RestTree :=
   .bisect 0 ⟨(52689 : Int), 19999⟩ (
    .k2t 1346 [⟨(3857855857553 : Int), 999999999999⟩, ⟨(1928927928777 : Int), 499999999999⟩, ⟨(3743689630647 : Int), 999999999999⟩, ⟨(1984369647061 : Int), 499999999999⟩]) (
    .k2t 1346 [⟨(1861878265383 : Int), 499999999999⟩, ⟨(3723756530767 : Int), 999999999999⟩, ⟨(3602378185481 : Int), 999999999999⟩, ⟨(240081340461 : Int), 62499999999⟩])
 theorem g3fun_m0_ge202_p0_ok131 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b131 g3fun_m0_ge202_p0_t131 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b132 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b132 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(51193 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t132 : RestTree :=
   .bisect 0 ⟨(52689 : Int), 19999⟩ (
    .k2t 1346 [⟨(958457028183 : Int), 249999999999⟩, ⟨(3833828112733 : Int), 999999999999⟩, ⟨(185602832307 : Int), 49999999999⟩, ⟨(1975924559023 : Int), 499999999999⟩]) (
@@ -1037,14 +1037,14 @@ theorem g3fun_m0_ge202_p0_ok130 : checkGamma3fTree false ⟨(1 : Int), 124⟩ �
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b130 g3fun_m0_ge202_p0_t130 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b131 g3fun_m0_ge202_p0_b132 (by decide +kernel) g3fun_m0_ge202_p0_ok131 g3fun_m0_ge202_p0_ok132
-@[expose] noncomputable def g3fun_m0_ge202_p0_b133 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b134 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩, vec6 ⟨(52689 : Int), 19999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b133 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b134 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩, vec6 ⟨(52689 : Int), 19999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t134 : RestTree :=
   .bisect 1 ⟨(51193 : Int), 24999⟩ (
    .k2t 1346 [⟨(3829269671487 : Int), 999999999999⟩, ⟨(59832338617 : Int), 15624999999⟩, ⟨(1853461181173 : Int), 499999999999⟩, ⟨(986956782029 : Int), 249999999999⟩]) (
    .k2t 1346 [⟨(949957921651 : Int), 249999999999⟩, ⟨(759966337321 : Int), 199999999999⟩, ⟨(3669398792031 : Int), 999999999999⟩, ⟨(3925933544787 : Int), 999999999999⟩])
 theorem g3fun_m0_ge202_p0_ok134 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b134 g3fun_m0_ge202_p0_t134 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b135 : CBox6 := ⟨vec6 ⟨(52689 : Int), 19999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b135 : CBox6 := ⟨vec6 ⟨(52689 : Int), 19999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t135 : RestTree :=
   .bisect 1 ⟨(51193 : Int), 24999⟩ (
    .k2t 1346 [⟨(738788044101 : Int), 199999999999⟩, ⟨(1846970110253 : Int), 499999999999⟩, ⟨(3563866732987 : Int), 999999999999⟩, ⟨(1909793353667 : Int), 499999999999⟩]) (
@@ -1062,8 +1062,8 @@ theorem g3fun_m0_ge202_p0_ok129 : checkGamma3fTree false ⟨(1 : Int), 124⟩ �
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b129 g3fun_m0_ge202_p0_t129 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b130 g3fun_m0_ge202_p0_b133 (by decide +kernel) g3fun_m0_ge202_p0_ok130 g3fun_m0_ge202_p0_ok133
-@[expose] noncomputable def g3fun_m0_ge202_p0_b136 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b137 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b136 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b137 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t137 : RestTree :=
   .bisect 0 ⟨(52689 : Int), 19999⟩ (
    .bisect 1 ⟨(52579 : Int), 24999⟩ (
@@ -1071,7 +1071,7 @@ noncomputable def g3fun_m0_ge202_p0_t137 : RestTree :=
     .k2t 1346 [⟨(1881566612063 : Int), 499999999999⟩, ⟨(3763133224127 : Int), 999999999999⟩, ⟨(906095458011 : Int), 249999999999⟩, ⟨(974236869959 : Int), 249999999999⟩])) (
    .corner .eta126Gt)
 theorem g3fun_m0_ge202_p0_ok137 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b137 g3fun_m0_ge202_p0_t137 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b138 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b138 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t138 : RestTree :=
   .bisect 0 ⟨(52689 : Int), 19999⟩ (
    .bisect 1 ⟨(52579 : Int), 24999⟩ (
@@ -1103,17 +1103,17 @@ theorem g3fun_m0_ge202_p0_ok82 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b82 g3fun_m0_ge202_p0_t82 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b83 g3fun_m0_ge202_p0_b108 (by decide +kernel) g3fun_m0_ge202_p0_ok83 g3fun_m0_ge202_p0_ok108
-@[expose] noncomputable def g3fun_m0_ge202_p0_b139 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b140 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b141 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b142 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b143 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b139 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b140 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b141 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b142 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b143 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t143 : RestTree :=
   .bisect 1 ⟨(10793 : Int), 4999⟩ (
    .k2t 1346 [⟨(3980074281297 : Int), 999999999999⟩, ⟨(1990037140649 : Int), 499999999999⟩, ⟨(946166205021 : Int), 249999999999⟩, ⟨(520791086487 : Int), 124999999999⟩]) (
    .k2t 1346 [⟨(1968877005007 : Int), 499999999999⟩, ⟨(787550802003 : Int), 199999999999⟩, ⟨(18664097857 : Int), 4999999999⟩, ⟨(4132538122527 : Int), 999999999999⟩])
 theorem g3fun_m0_ge202_p0_ok143 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b143 g3fun_m0_ge202_p0_t143 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b144 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b144 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t144 : RestTree :=
   .bisect 1 ⟨(10793 : Int), 4999⟩ (
    .k2t 1346 [⟨(123390883823 : Int), 31249999999⟩, ⟨(3948508282337 : Int), 999999999999⟩, ⟨(3743574872473 : Int), 999999999999⟩, ⟨(2071658905657 : Int), 499999999999⟩]) (
@@ -1125,14 +1125,14 @@ theorem g3fun_m0_ge202_p0_ok142 : checkGamma3fTree false ⟨(1 : Int), 124⟩ �
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b142 g3fun_m0_ge202_p0_t142 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b143 g3fun_m0_ge202_p0_b144 (by decide +kernel) g3fun_m0_ge202_p0_ok143 g3fun_m0_ge202_p0_ok144
-@[expose] noncomputable def g3fun_m0_ge202_p0_b145 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b146 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b145 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b146 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t146 : RestTree :=
   .bisect 1 ⟨(10793 : Int), 4999⟩ (
    .k2t 1346 [⟨(1954507672557 : Int), 499999999999⟩, ⟨(781803069023 : Int), 199999999999⟩, ⟨(3693696315471 : Int), 999999999999⟩, ⟨(164523114319 : Int), 39999999999⟩]) (
    .k2t 1346 [⟨(481969357287 : Int), 124999999999⟩, ⟨(3855754858297 : Int), 999999999999⟩, ⟨(1814634681709 : Int), 499999999999⟩, ⟨(254353461483 : Int), 62499999999⟩])
 theorem g3fun_m0_ge202_p0_ok146 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b146 g3fun_m0_ge202_p0_t146 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b147 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b147 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t147 : RestTree :=
   .bisect 1 ⟨(10793 : Int), 4999⟩ (
    .k2t 1346 [⟨(3861041248019 : Int), 999999999999⟩, ⟨(193052062401 : Int), 49999999999⟩, ⟨(3634334619621 : Int), 999999999999⟩, ⟨(4075155323473 : Int), 999999999999⟩]) (
@@ -1150,15 +1150,15 @@ theorem g3fun_m0_ge202_p0_ok141 : checkGamma3fTree false ⟨(1 : Int), 124⟩ �
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b141 g3fun_m0_ge202_p0_t141 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b142 g3fun_m0_ge202_p0_b145 (by decide +kernel) g3fun_m0_ge202_p0_ok142 g3fun_m0_ge202_p0_ok145
-@[expose] noncomputable def g3fun_m0_ge202_p0_b148 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b149 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b150 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(55351 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b148 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b149 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b150 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(55351 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t150 : RestTree :=
   .bisect 5 ⟨(202897 : Int), 99999⟩ (
    .k2t 1346 [⟨(1943458544663 : Int), 499999999999⟩, ⟨(3886917089327 : Int), 999999999999⟩, ⟨(1835763309309 : Int), 499999999999⟩, ⟨(2045491457289 : Int), 499999999999⟩]) (
    .k2t 1354 [⟨(1922201601913 : Int), 499999999999⟩, ⟨(3844403203827 : Int), 999999999999⟩, ⟨(3617841886953 : Int), 999999999999⟩, ⟨(1014584030163 : Int), 249999999999⟩])
 theorem g3fun_m0_ge202_p0_ok150 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b150 g3fun_m0_ge202_p0_t150 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b151 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(55351 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b151 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(55351 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t151 : RestTree :=
   .bisect 5 ⟨(202897 : Int), 99999⟩ (
    .k2t 1354 [⟨(1913466059173 : Int), 499999999999⟩, ⟨(3826932118347 : Int), 999999999999⟩, ⟨(1799995528587 : Int), 499999999999⟩, ⟨(404114875563 : Int), 99999999999⟩]) (
@@ -1170,7 +1170,7 @@ theorem g3fun_m0_ge202_p0_ok149 : checkGamma3fTree false ⟨(1 : Int), 124⟩ �
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b149 g3fun_m0_ge202_p0_t149 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b150 g3fun_m0_ge202_p0_b151 (by decide +kernel) g3fun_m0_ge202_p0_ok150 g3fun_m0_ge202_p0_ok151
-@[expose] noncomputable def g3fun_m0_ge202_p0_b152 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b152 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t152 : RestTree :=
   .bisect 1 ⟨(55351 : Int), 24999⟩ (
    .bisect 5 ⟨(208691 : Int), 99999⟩ (
@@ -1190,17 +1190,17 @@ theorem g3fun_m0_ge202_p0_ok140 : checkGamma3fTree false ⟨(1 : Int), 124⟩ �
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b140 g3fun_m0_ge202_p0_t140 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b141 g3fun_m0_ge202_p0_b148 (by decide +kernel) g3fun_m0_ge202_p0_ok141 g3fun_m0_ge202_p0_ok148
-@[expose] noncomputable def g3fun_m0_ge202_p0_b153 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b154 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b155 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b156 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(52689 : Int), 19999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b157 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(52689 : Int), 19999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b153 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b154 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b155 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b156 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(52689 : Int), 19999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b157 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(52689 : Int), 19999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t157 : RestTree :=
   .bisect 1 ⟨(10793 : Int), 4999⟩ (
    .k2t 1346 [⟨(3792552081881 : Int), 999999999999⟩, ⟨(1896276040941 : Int), 499999999999⟩, ⟨(3662850233661 : Int), 999999999999⟩, ⟨(244872661051 : Int), 62499999999⟩]) (
    .k2t 1346 [⟨(1873998025253 : Int), 499999999999⟩, ⟨(3747996050507 : Int), 999999999999⟩, ⟨(3609201652677 : Int), 999999999999⟩, ⟨(3881831039539 : Int), 999999999999⟩])
 theorem g3fun_m0_ge202_p0_ok157 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b157 g3fun_m0_ge202_p0_t157 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b158 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(52689 : Int), 19999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b158 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(52689 : Int), 19999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t158 : RestTree :=
   .bisect 1 ⟨(10793 : Int), 4999⟩ (
    .k2t 1346 [⟨(1879104521023 : Int), 499999999999⟩, ⟨(3758209042047 : Int), 999999999999⟩, ⟨(723915155323 : Int), 199999999999⟩, ⟨(486488399219 : Int), 124999999999⟩]) (
@@ -1212,7 +1212,7 @@ theorem g3fun_m0_ge202_p0_ok156 : checkGamma3fTree false ⟨(1 : Int), 124⟩ �
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b156 g3fun_m0_ge202_p0_t156 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b157 g3fun_m0_ge202_p0_b158 (by decide +kernel) g3fun_m0_ge202_p0_ok157 g3fun_m0_ge202_p0_ok158
-@[expose] noncomputable def g3fun_m0_ge202_p0_b159 : CBox6 := ⟨vec6 ⟨(52689 : Int), 19999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b159 : CBox6 := ⟨vec6 ⟨(52689 : Int), 19999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t159 : RestTree :=
   .corner .eta126Gt
 theorem g3fun_m0_ge202_p0_ok159 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b159 g3fun_m0_ge202_p0_t159 = true := by decide +kernel
@@ -1222,7 +1222,7 @@ theorem g3fun_m0_ge202_p0_ok155 : checkGamma3fTree false ⟨(1 : Int), 124⟩ �
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b155 g3fun_m0_ge202_p0_t155 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b156 g3fun_m0_ge202_p0_b159 (by decide +kernel) g3fun_m0_ge202_p0_ok156 g3fun_m0_ge202_p0_ok159
-@[expose] noncomputable def g3fun_m0_ge202_p0_b160 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b160 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t160 : RestTree :=
   .corner .eta126Gt
 theorem g3fun_m0_ge202_p0_ok160 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b160 g3fun_m0_ge202_p0_t160 = true := by decide +kernel
@@ -1232,7 +1232,7 @@ theorem g3fun_m0_ge202_p0_ok154 : checkGamma3fTree false ⟨(1 : Int), 124⟩ �
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b154 g3fun_m0_ge202_p0_t154 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b155 g3fun_m0_ge202_p0_b160 (by decide +kernel) g3fun_m0_ge202_p0_ok155 g3fun_m0_ge202_p0_ok160
-@[expose] noncomputable def g3fun_m0_ge202_p0_b161 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b161 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t161 : RestTree :=
   .corner .eta126Gt
 theorem g3fun_m0_ge202_p0_ok161 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b161 g3fun_m0_ge202_p0_t161 = true := by decide +kernel
@@ -1260,25 +1260,25 @@ theorem g3fun_m0_ge202_p0_ok1 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b1 g3fun_m0_ge202_p0_t1 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b2 g3fun_m0_ge202_p0_b81 (by decide +kernel) g3fun_m0_ge202_p0_ok2 g3fun_m0_ge202_p0_ok81
-@[expose] noncomputable def g3fun_m0_ge202_p0_b162 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b163 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b164 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b165 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b166 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b167 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b162 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b163 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b164 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b165 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b166 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b167 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t167 : RestTree :=
   .bisect 5 ⟨(42897 : Int), 19999⟩ (
    .quad 1346 [⟨(548474954961 : Int), 124999999999⟩, ⟨(4387799639689 : Int), 999999999999⟩, ⟨(4187689703719 : Int), 999999999999⟩, ⟨(457917310237 : Int), 99999999999⟩]) (
    .k2t 1346 [⟨(869386764601 : Int), 199999999999⟩, ⟨(2173466911503 : Int), 499999999999⟩, ⟨(4135640924683 : Int), 999999999999⟩, ⟨(2274210932679 : Int), 499999999999⟩])
 theorem g3fun_m0_ge202_p0_ok167 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b167 g3fun_m0_ge202_p0_t167 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b168 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b169 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b168 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b169 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t169 : RestTree :=
   .bisect 1 ⟨(51193 : Int), 24999⟩ (
    .k2t 1346 [⟨(52546726703 : Int), 12499999999⟩, ⟨(4203738136241 : Int), 999999999999⟩, ⟨(2013781016839 : Int), 499999999999⟩, ⟨(874564410459 : Int), 199999999999⟩]) (
    .k2t 1346 [⟨(2087143917567 : Int), 499999999999⟩, ⟨(834857567027 : Int), 199999999999⟩, ⟨(15585753703 : Int), 3906249999⟩, ⟨(2175409923101 : Int), 499999999999⟩])
 theorem g3fun_m0_ge202_p0_ok169 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b169 g3fun_m0_ge202_p0_t169 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b170 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b170 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t170 : RestTree :=
   .bisect 1 ⟨(51193 : Int), 24999⟩ (
    .k2t 1346 [⟨(4162779540951 : Int), 999999999999⟩, ⟨(520347442619 : Int), 124999999999⟩, ⟨(198881944119 : Int), 49999999999⟩, ⟨(2170014742721 : Int), 499999999999⟩]) (
@@ -1296,21 +1296,21 @@ theorem g3fun_m0_ge202_p0_ok166 : checkGamma3fTree false ⟨(1 : Int), 124⟩ �
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b166 g3fun_m0_ge202_p0_t166 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b167 g3fun_m0_ge202_p0_b168 (by decide +kernel) g3fun_m0_ge202_p0_ok167 g3fun_m0_ge202_p0_ok168
-@[expose] noncomputable def g3fun_m0_ge202_p0_b171 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b172 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b171 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b172 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t172 : RestTree :=
   .bisect 5 ⟨(42897 : Int), 19999⟩ (
    .k2t 1346 [⟨(4320599893229 : Int), 999999999999⟩, ⟨(432059989323 : Int), 99999999999⟩, ⟨(819210297751 : Int), 199999999999⟩, ⟨(7254465827 : Int), 1599999999⟩]) (
    .k2t 1346 [⟨(2135477109563 : Int), 499999999999⟩, ⟨(4270954219127 : Int), 999999999999⟩, ⟨(4033720411053 : Int), 999999999999⟩, ⟨(4495686769473 : Int), 999999999999⟩])
 theorem g3fun_m0_ge202_p0_ok172 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b172 g3fun_m0_ge202_p0_t172 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b173 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b174 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b173 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b174 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t174 : RestTree :=
   .bisect 1 ⟨(52579 : Int), 24999⟩ (
    .k2t 1346 [⟨(4137873816551 : Int), 999999999999⟩, ⟨(517234227069 : Int), 124999999999⟩, ⟨(1972362416147 : Int), 499999999999⟩, ⟨(4322400425793 : Int), 999999999999⟩]) (
    .k2t 1346 [⟨(2047025571489 : Int), 499999999999⟩, ⟨(4094051142979 : Int), 999999999999⟩, ⟨(3891337592781 : Int), 999999999999⟩, ⟨(4287190369187 : Int), 999999999999⟩])
 theorem g3fun_m0_ge202_p0_ok174 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b174 g3fun_m0_ge202_p0_t174 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b175 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b175 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t175 : RestTree :=
   .bisect 1 ⟨(52579 : Int), 24999⟩ (
    .k2t 1346 [⟨(2043615644767 : Int), 499999999999⟩, ⟨(817446257907 : Int), 199999999999⟩, ⟨(3883794610409 : Int), 999999999999⟩, ⟨(4281011405317 : Int), 999999999999⟩]) (
@@ -1334,22 +1334,22 @@ theorem g3fun_m0_ge202_p0_ok165 : checkGamma3fTree false ⟨(1 : Int), 124⟩ �
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b165 g3fun_m0_ge202_p0_t165 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b166 g3fun_m0_ge202_p0_b171 (by decide +kernel) g3fun_m0_ge202_p0_ok166 g3fun_m0_ge202_p0_ok171
-@[expose] noncomputable def g3fun_m0_ge202_p0_b176 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b177 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b178 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b176 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b177 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b178 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t178 : RestTree :=
   .bisect 5 ⟨(220279 : Int), 99999⟩ (
    .k2t 1346 [⟨(4297793439621 : Int), 999999999999⟩, ⟨(2148896719811 : Int), 499999999999⟩, ⟨(4074390253441 : Int), 999999999999⟩, ⟨(4510144228511 : Int), 999999999999⟩]) (
    .k2t 1346 [⟨(4239791634221 : Int), 999999999999⟩, ⟨(2119895817111 : Int), 499999999999⟩, ⟨(500399550479 : Int), 124999999999⟩, ⟨(111596608247 : Int), 24999999999⟩])
 theorem g3fun_m0_ge202_p0_ok178 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b178 g3fun_m0_ge202_p0_t178 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b179 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b180 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(220279 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b179 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b180 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(220279 : Int), 99999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t180 : RestTree :=
   .bisect 1 ⟨(51193 : Int), 24999⟩ (
    .k2t 1346 [⟨(4113197327807 : Int), 999999999999⟩, ⟨(64268708247 : Int), 15624999999⟩, ⟨(1959129535723 : Int), 499999999999⟩, ⟨(2149652900121 : Int), 499999999999⟩]) (
    .k2t 1346 [⟨(4074039602529 : Int), 999999999999⟩, ⟨(407403960253 : Int), 99999999999⟩, ⟨(1934804597227 : Int), 499999999999⟩, ⟨(426869090567 : Int), 99999999999⟩])
 theorem g3fun_m0_ge202_p0_ok180 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b180 g3fun_m0_ge202_p0_t180 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b181 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(220279 : Int), 99999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b181 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(220279 : Int), 99999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t181 : RestTree :=
   .bisect 1 ⟨(51193 : Int), 24999⟩ (
    .k2t 1378 [⟨(4054362296367 : Int), 999999999999⟩, ⟨(253397643523 : Int), 62499999999⟩, ⟨(3848653180911 : Int), 999999999999⟩, ⟨(2125063290439 : Int), 499999999999⟩]) (
@@ -1367,13 +1367,13 @@ theorem g3fun_m0_ge202_p0_ok177 : checkGamma3fTree false ⟨(1 : Int), 124⟩ �
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b177 g3fun_m0_ge202_p0_t177 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b178 g3fun_m0_ge202_p0_b179 (by decide +kernel) g3fun_m0_ge202_p0_ok178 g3fun_m0_ge202_p0_ok179
-@[expose] noncomputable def g3fun_m0_ge202_p0_b182 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b183 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b184 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(220279 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b182 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b183 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b184 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(220279 : Int), 99999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t184 : RestTree :=
   .k2t 1378 [⟨(2106283660249 : Int), 499999999999⟩, ⟨(4212567320499 : Int), 999999999999⟩, ⟨(792301122301 : Int), 199999999999⟩, ⟨(2224742690149 : Int), 499999999999⟩]
 theorem g3fun_m0_ge202_p0_ok184 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b184 g3fun_m0_ge202_p0_t184 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b185 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(220279 : Int), 99999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b185 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(220279 : Int), 99999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t185 : RestTree :=
   .bisect 1 ⟨(52579 : Int), 24999⟩ (
    .k2t 1378 [⟨(4171360067861 : Int), 999999999999⟩, ⟨(2085680033931 : Int), 499999999999⟩, ⟨(247938961171 : Int), 62499999999⟩, ⟨(1091536049109 : Int), 249999999999⟩]) (
@@ -1385,14 +1385,14 @@ theorem g3fun_m0_ge202_p0_ok183 : checkGamma3fTree false ⟨(1 : Int), 124⟩ �
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b183 g3fun_m0_ge202_p0_t183 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b184 g3fun_m0_ge202_p0_b185 (by decide +kernel) g3fun_m0_ge202_p0_ok184 g3fun_m0_ge202_p0_ok185
-@[expose] noncomputable def g3fun_m0_ge202_p0_b186 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b187 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(220279 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b186 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b187 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(220279 : Int), 99999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t187 : RestTree :=
   .bisect 1 ⟨(52579 : Int), 24999⟩ (
    .k2t 1378 [⟨(32219508593 : Int), 7999999999⟩, ⟨(2013719287063 : Int), 499999999999⟩, ⟨(152507667463 : Int), 39999999999⟩, ⟨(2115650316087 : Int), 499999999999⟩]) (
    .k2t 1386 [⟨(993216324731 : Int), 249999999999⟩, ⟨(158914611957 : Int), 39999999999⟩, ⟨(3746844777611 : Int), 999999999999⟩, ⟨(104667543857 : Int), 24999999999⟩])
 theorem g3fun_m0_ge202_p0_ok187 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b187 g3fun_m0_ge202_p0_t187 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b188 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(220279 : Int), 99999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b188 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(220279 : Int), 99999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t188 : RestTree :=
   .bisect 1 ⟨(52579 : Int), 24999⟩ (
    .k2t 1378 [⟨(1978880260633 : Int), 499999999999⟩, ⟨(3957760521267 : Int), 999999999999⟩, ⟨(3730492208861 : Int), 999999999999⟩, ⟨(1043167189591 : Int), 249999999999⟩]) (
@@ -1422,15 +1422,15 @@ theorem g3fun_m0_ge202_p0_ok164 : checkGamma3fTree false ⟨(1 : Int), 124⟩ �
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b164 g3fun_m0_ge202_p0_t164 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b165 g3fun_m0_ge202_p0_b176 (by decide +kernel) g3fun_m0_ge202_p0_ok165 g3fun_m0_ge202_p0_ok176
-@[expose] noncomputable def g3fun_m0_ge202_p0_b189 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b190 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b191 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b192 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b193 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b189 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b190 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b191 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b192 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b193 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t193 : RestTree :=
   .k2t 1346 [⟨(4224494770769 : Int), 999999999999⟩, ⟨(422449477077 : Int), 99999999999⟩, ⟨(794292685809 : Int), 199999999999⟩, ⟨(4463204047349 : Int), 999999999999⟩]
 theorem g3fun_m0_ge202_p0_ok193 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b193 g3fun_m0_ge202_p0_t193 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b194 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b194 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t194 : RestTree :=
   .bisect 1 ⟨(10793 : Int), 4999⟩ (
    .k2t 1346 [⟨(4194615154017 : Int), 999999999999⟩, ⟨(2097307577009 : Int), 499999999999⟩, ⟨(499021898483 : Int), 124999999999⟩, ⟨(13711640331 : Int), 3124999999⟩]) (
@@ -1442,14 +1442,14 @@ theorem g3fun_m0_ge202_p0_ok192 : checkGamma3fTree false ⟨(1 : Int), 124⟩ �
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b192 g3fun_m0_ge202_p0_t192 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b193 g3fun_m0_ge202_p0_b194 (by decide +kernel) g3fun_m0_ge202_p0_ok193 g3fun_m0_ge202_p0_ok194
-@[expose] noncomputable def g3fun_m0_ge202_p0_b195 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b196 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b195 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b196 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t196 : RestTree :=
   .bisect 1 ⟨(10793 : Int), 4999⟩ (
    .k2t 1346 [⟨(2021156462167 : Int), 499999999999⟩, ⟨(808462584867 : Int), 199999999999⟩, ⟨(1914583692399 : Int), 499999999999⟩, ⟨(2122384549021 : Int), 499999999999⟩]) (
    .k2t 1386 [⟨(3982077116329 : Int), 999999999999⟩, ⟨(398207711633 : Int), 99999999999⟩, ⟨(3757486529503 : Int), 999999999999⟩, ⟨(4194659855267 : Int), 999999999999⟩])
 theorem g3fun_m0_ge202_p0_ok196 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b196 g3fun_m0_ge202_p0_t196 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b197 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b197 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t197 : RestTree :=
   .bisect 1 ⟨(10793 : Int), 4999⟩ (
    .k2t 1386 [⟨(49761789041 : Int), 12499999999⟩, ⟨(3980943123281 : Int), 999999999999⟩, ⟨(1877905466941 : Int), 499999999999⟩, ⟨(4194007693189 : Int), 999999999999⟩]) (
@@ -1467,15 +1467,15 @@ theorem g3fun_m0_ge202_p0_ok191 : checkGamma3fTree false ⟨(1 : Int), 124⟩ �
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b191 g3fun_m0_ge202_p0_t191 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b192 g3fun_m0_ge202_p0_b195 (by decide +kernel) g3fun_m0_ge202_p0_ok192 g3fun_m0_ge202_p0_ok195
-@[expose] noncomputable def g3fun_m0_ge202_p0_b198 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b199 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b200 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b198 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b199 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b200 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t200 : RestTree :=
   .bisect 1 ⟨(55351 : Int), 24999⟩ (
    .k2t 1386 [⟨(2065494887979 : Int), 499999999999⟩, ⟨(4130989775959 : Int), 999999999999⟩, ⟨(391801000181 : Int), 99999999999⟩, ⟨(541689352337 : Int), 124999999999⟩]) (
    .k2t 1386 [⟨(2028627399843 : Int), 499999999999⟩, ⟨(4057254799687 : Int), 999999999999⟩, ⟨(1916058548081 : Int), 499999999999⟩, ⟨(4270539963571 : Int), 999999999999⟩])
 theorem g3fun_m0_ge202_p0_ok200 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b200 g3fun_m0_ge202_p0_t200 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b201 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b201 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t201 : RestTree :=
   .bisect 1 ⟨(55351 : Int), 24999⟩ (
    .k2t 1386 [⟨(4063533311689 : Int), 999999999999⟩, ⟨(406353331169 : Int), 99999999999⟩, ⟨(3838217381811 : Int), 999999999999⟩, ⟨(4276995824219 : Int), 999999999999⟩]) (
@@ -1487,7 +1487,7 @@ theorem g3fun_m0_ge202_p0_ok199 : checkGamma3fTree false ⟨(1 : Int), 124⟩ �
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b199 g3fun_m0_ge202_p0_t199 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b200 g3fun_m0_ge202_p0_b201 (by decide +kernel) g3fun_m0_ge202_p0_ok200 g3fun_m0_ge202_p0_ok201
-@[expose] noncomputable def g3fun_m0_ge202_p0_b202 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b202 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t202 : RestTree :=
   .bisect 5 ⟨(42897 : Int), 19999⟩ (
    .bisect 1 ⟨(55351 : Int), 24999⟩ (
@@ -1507,16 +1507,16 @@ theorem g3fun_m0_ge202_p0_ok190 : checkGamma3fTree false ⟨(1 : Int), 124⟩ �
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b190 g3fun_m0_ge202_p0_t190 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b191 g3fun_m0_ge202_p0_b198 (by decide +kernel) g3fun_m0_ge202_p0_ok191 g3fun_m0_ge202_p0_ok198
-@[expose] noncomputable def g3fun_m0_ge202_p0_b203 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b204 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b205 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b206 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(220279 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b203 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b204 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b205 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b206 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(220279 : Int), 99999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t206 : RestTree :=
   .bisect 1 ⟨(10793 : Int), 4999⟩ (
    .k2t 1386 [⟨(4128600557497 : Int), 999999999999⟩, ⟨(2064300278749 : Int), 499999999999⟩, ⟨(782913209451 : Int), 199999999999⟩, ⟨(1083018287831 : Int), 249999999999⟩]) (
    .k2t 1386 [⟨(2031002613649 : Int), 499999999999⟩, ⟨(4062005227299 : Int), 999999999999⟩, ⟨(479514491923 : Int), 124999999999⟩, ⟨(4275977954047 : Int), 999999999999⟩])
 theorem g3fun_m0_ge202_p0_ok206 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b206 g3fun_m0_ge202_p0_t206 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b207 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(220279 : Int), 99999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b207 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(220279 : Int), 99999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t207 : RestTree :=
   .bisect 1 ⟨(10793 : Int), 4999⟩ (
    .k2t 1386 [⟨(202631670391 : Int), 49999999999⟩, ⟨(4052633407821 : Int), 999999999999⟩, ⟨(765153844271 : Int), 199999999999⟩, ⟨(4267454152221 : Int), 999999999999⟩]) (
@@ -1528,7 +1528,7 @@ theorem g3fun_m0_ge202_p0_ok205 : checkGamma3fTree false ⟨(1 : Int), 124⟩ �
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b205 g3fun_m0_ge202_p0_t205 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b206 g3fun_m0_ge202_p0_b207 (by decide +kernel) g3fun_m0_ge202_p0_ok206 g3fun_m0_ge202_p0_ok207
-@[expose] noncomputable def g3fun_m0_ge202_p0_b208 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b208 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t208 : RestTree :=
   .bisect 5 ⟨(220279 : Int), 99999⟩ (
    .bisect 1 ⟨(10793 : Int), 4999⟩ (
@@ -1542,7 +1542,7 @@ theorem g3fun_m0_ge202_p0_ok204 : checkGamma3fTree false ⟨(1 : Int), 124⟩ �
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b204 g3fun_m0_ge202_p0_t204 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b205 g3fun_m0_ge202_p0_b208 (by decide +kernel) g3fun_m0_ge202_p0_ok205 g3fun_m0_ge202_p0_ok208
-@[expose] noncomputable def g3fun_m0_ge202_p0_b209 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b209 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27329 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t209 : RestTree :=
   .bisect 0 ⟨(25527 : Int), 9999⟩ (
    .bisect 5 ⟨(220279 : Int), 99999⟩ (
@@ -1570,18 +1570,18 @@ theorem g3fun_m0_ge202_p0_ok163 : checkGamma3fTree false ⟨(1 : Int), 124⟩ �
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b163 g3fun_m0_ge202_p0_t163 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b164 g3fun_m0_ge202_p0_b189 (by decide +kernel) g3fun_m0_ge202_p0_ok164 g3fun_m0_ge202_p0_ok189
-@[expose] noncomputable def g3fun_m0_ge202_p0_b210 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b211 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b212 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b213 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b214 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b215 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b210 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b211 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b212 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b213 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b214 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b215 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t215 : RestTree :=
   .bisect 1 ⟨(51193 : Int), 24999⟩ (
    .k2t 1346 [⟨(3980364490693 : Int), 999999999999⟩, ⟨(1990182245347 : Int), 499999999999⟩, ⟨(756661105007 : Int), 199999999999⟩, ⟨(4168117352209 : Int), 999999999999⟩]) (
    .k2t 1346 [⟨(1973969996039 : Int), 499999999999⟩, ⟨(3947939992079 : Int), 999999999999⟩, ⟨(935419690393 : Int), 249999999999⟩, ⟨(517993430329 : Int), 124999999999⟩])
 theorem g3fun_m0_ge202_p0_ok215 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b215 g3fun_m0_ge202_p0_t215 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b216 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b216 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t216 : RestTree :=
   .bisect 1 ⟨(51193 : Int), 24999⟩ (
    .k2t 1346 [⟨(19683591277 : Int), 4999999999⟩, ⟨(3936718255401 : Int), 999999999999⟩, ⟨(745911780993 : Int), 199999999999⟩, ⟨(4133508391089 : Int), 999999999999⟩]) (
@@ -1593,14 +1593,14 @@ theorem g3fun_m0_ge202_p0_ok214 : checkGamma3fTree false ⟨(1 : Int), 124⟩ �
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b214 g3fun_m0_ge202_p0_t214 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b215 g3fun_m0_ge202_p0_b216 (by decide +kernel) g3fun_m0_ge202_p0_ok215 g3fun_m0_ge202_p0_ok216
-@[expose] noncomputable def g3fun_m0_ge202_p0_b217 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b218 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b217 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b218 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t218 : RestTree :=
   .bisect 1 ⟨(52579 : Int), 24999⟩ (
    .k2t 1346 [⟨(3908078190711 : Int), 999999999999⟩, ⟨(488509773839 : Int), 124999999999⟩, ⟨(461475604471 : Int), 124999999999⟩, ⟨(4112994936057 : Int), 999999999999⟩]) (
    .k2t 1346 [⟨(3860273881417 : Int), 999999999999⟩, ⟨(1930136940709 : Int), 499999999999⟩, ⟨(363305017401 : Int), 99999999999⟩, ⟨(4074846661193 : Int), 999999999999⟩])
 theorem g3fun_m0_ge202_p0_ok218 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b218 g3fun_m0_ge202_p0_t218 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b219 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b219 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t219 : RestTree :=
   .bisect 1 ⟨(52579 : Int), 24999⟩ (
    .k2t 1346 [⟨(1926711041643 : Int), 499999999999⟩, ⟨(3853422083287 : Int), 999999999999⟩, ⟨(725076098071 : Int), 199999999999⟩, ⟨(813740494361 : Int), 199999999999⟩]) (
@@ -1618,15 +1618,15 @@ theorem g3fun_m0_ge202_p0_ok213 : checkGamma3fTree false ⟨(1 : Int), 124⟩ �
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b213 g3fun_m0_ge202_p0_t213 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b214 g3fun_m0_ge202_p0_b217 (by decide +kernel) g3fun_m0_ge202_p0_ok214 g3fun_m0_ge202_p0_ok217
-@[expose] noncomputable def g3fun_m0_ge202_p0_b220 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b221 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b222 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(220279 : Int), 99999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b220 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b221 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b222 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(220279 : Int), 99999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t222 : RestTree :=
   .bisect 1 ⟨(51193 : Int), 24999⟩ (
    .k2t 1346 [⟨(3883877001583 : Int), 999999999999⟩, ⟨(242742312599 : Int), 62499999999⟩, ⟨(3665590151759 : Int), 999999999999⟩, ⟨(4090531746141 : Int), 999999999999⟩]) (
    .k2t 1378 [⟨(1920206233097 : Int), 499999999999⟩, ⟨(768082493239 : Int), 199999999999⟩, ⟨(722248252667 : Int), 199999999999⟩, ⟨(4056657781843 : Int), 999999999999⟩])
 theorem g3fun_m0_ge202_p0_ok222 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b222 g3fun_m0_ge202_p0_t222 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b223 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(220279 : Int), 99999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b223 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(220279 : Int), 99999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t223 : RestTree :=
   .bisect 1 ⟨(51193 : Int), 24999⟩ (
    .k2t 1378 [⟨(1910563683917 : Int), 499999999999⟩, ⟨(955281841959 : Int), 249999999999⟩, ⟨(143619895311 : Int), 39999999999⟩, ⟨(4038608332919 : Int), 999999999999⟩]) (
@@ -1638,7 +1638,7 @@ theorem g3fun_m0_ge202_p0_ok221 : checkGamma3fTree false ⟨(1 : Int), 124⟩ �
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b221 g3fun_m0_ge202_p0_t221 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b222 g3fun_m0_ge202_p0_b223 (by decide +kernel) g3fun_m0_ge202_p0_ok222 g3fun_m0_ge202_p0_ok223
-@[expose] noncomputable def g3fun_m0_ge202_p0_b224 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b224 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t224 : RestTree :=
   .bisect 5 ⟨(220279 : Int), 99999⟩ (
    .bisect 1 ⟨(52579 : Int), 24999⟩ (
@@ -1658,10 +1658,10 @@ theorem g3fun_m0_ge202_p0_ok212 : checkGamma3fTree false ⟨(1 : Int), 124⟩ �
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b212 g3fun_m0_ge202_p0_t212 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b213 g3fun_m0_ge202_p0_b220 (by decide +kernel) g3fun_m0_ge202_p0_ok213 g3fun_m0_ge202_p0_ok220
-@[expose] noncomputable def g3fun_m0_ge202_p0_b225 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b226 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b227 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p0_b228 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b225 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b226 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b227 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b228 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t228 : RestTree :=
   .bisect 0 ⟨(52689 : Int), 19999⟩ (
    .bisect 1 ⟨(51193 : Int), 24999⟩ (
@@ -1669,7 +1669,7 @@ noncomputable def g3fun_m0_ge202_p0_t228 : RestTree :=
     .k2t 1346 [⟨(3757112648173 : Int), 999999999999⟩, ⟨(1878556324087 : Int), 499999999999⟩, ⟨(1808643232683 : Int), 499999999999⟩, ⟨(389191848959 : Int), 99999999999⟩])) (
    .corner .eta126Gt)
 theorem g3fun_m0_ge202_p0_ok228 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b228 g3fun_m0_ge202_p0_t228 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p0_b229 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b229 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t229 : RestTree :=
   .bisect 0 ⟨(52689 : Int), 19999⟩ (
    .bisect 1 ⟨(51193 : Int), 24999⟩ (
@@ -1683,7 +1683,7 @@ theorem g3fun_m0_ge202_p0_ok227 : checkGamma3fTree false ⟨(1 : Int), 124⟩ �
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b227 g3fun_m0_ge202_p0_t227 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b228 g3fun_m0_ge202_p0_b229 (by decide +kernel) g3fun_m0_ge202_p0_ok228 g3fun_m0_ge202_p0_ok229
-@[expose] noncomputable def g3fun_m0_ge202_p0_b230 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b230 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(25943 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t230 : RestTree :=
   .corner .eta126Gt
 theorem g3fun_m0_ge202_p0_ok230 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b230 g3fun_m0_ge202_p0_t230 = true := by decide +kernel
@@ -1693,7 +1693,7 @@ theorem g3fun_m0_ge202_p0_ok226 : checkGamma3fTree false ⟨(1 : Int), 124⟩ �
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b226 g3fun_m0_ge202_p0_t226 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b227 g3fun_m0_ge202_p0_b230 (by decide +kernel) g3fun_m0_ge202_p0_ok227 g3fun_m0_ge202_p0_ok230
-@[expose] noncomputable def g3fun_m0_ge202_p0_b231 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b231 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t231 : RestTree :=
   .corner .eta126Gt
 theorem g3fun_m0_ge202_p0_ok231 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p0_b231 g3fun_m0_ge202_p0_t231 = true := by decide +kernel
@@ -1709,7 +1709,7 @@ theorem g3fun_m0_ge202_p0_ok211 : checkGamma3fTree false ⟨(1 : Int), 124⟩ �
     [.eta126Gt] [] .id g3fun_m0_ge202_p0_b211 g3fun_m0_ge202_p0_t211 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b212 g3fun_m0_ge202_p0_b225 (by decide +kernel) g3fun_m0_ge202_p0_ok212 g3fun_m0_ge202_p0_ok225
-@[expose] noncomputable def g3fun_m0_ge202_p0_b232 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def g3fun_m0_ge202_p0_b232 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(6659 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
 noncomputable def g3fun_m0_ge202_p0_t232 : RestTree :=
   .bisect 0 ⟨(26181 : Int), 9999⟩ (
    .bisect 5 ⟨(108691 : Int), 49999⟩ (
@@ -1742,20 +1742,20 @@ theorem g3fun_m0_ge202_p0_ok0 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p0_b1 g3fun_m0_ge202_p0_b162 (by decide +kernel) g3fun_m0_ge202_p0_ok1 g3fun_m0_ge202_p0_ok162
 
-@[expose] noncomputable def g3fun_m0_ge202_p1_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p1_b1 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p1_b2 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(7352 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p1_b3 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(7352 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p1_b4 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(5743 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p1_b5 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(5743 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p1_b6 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(5743 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p1_b7 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(56737 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p1_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def g3fun_m0_ge202_p1_b1 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p1_b2 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(7352 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p1_b3 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(7352 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p1_b4 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(5743 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p1_b5 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(5743 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p1_b6 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(5743 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p1_b7 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(56737 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
 noncomputable def g3fun_m0_ge202_p1_t7 : RestTree :=
   .bisect 5 ⟨(202897 : Int), 99999⟩ (
    .k2t 1354 [⟨(4199160106513 : Int), 999999999999⟩, ⟨(2099580053257 : Int), 499999999999⟩, ⟨(250434905193 : Int), 62499999999⟩, ⟨(4382941354281 : Int), 999999999999⟩]) (
    .k2t 1354 [⟨(4155335586803 : Int), 999999999999⟩, ⟨(1038833896701 : Int), 249999999999⟩, ⟨(494128898687 : Int), 124999999999⟩, ⟨(2174118907327 : Int), 499999999999⟩])
 theorem g3fun_m0_ge202_p1_ok7 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p1_b7 g3fun_m0_ge202_p1_t7 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p1_b8 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(56737 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(5743 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p1_b8 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(56737 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(5743 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
 noncomputable def g3fun_m0_ge202_p1_t8 : RestTree :=
   .bisect 5 ⟨(202897 : Int), 99999⟩ (
    .k2t 1354 [⟨(4127469467539 : Int), 999999999999⟩, ⟨(206373473377 : Int), 49999999999⟩, ⟨(3924419667399 : Int), 999999999999⟩, ⟨(4320988160719 : Int), 999999999999⟩]) (
@@ -1767,14 +1767,14 @@ theorem g3fun_m0_ge202_p1_ok6 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(
     [.eta126Gt] [] .id g3fun_m0_ge202_p1_b6 g3fun_m0_ge202_p1_t6 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p1_b7 g3fun_m0_ge202_p1_b8 (by decide +kernel) g3fun_m0_ge202_p1_ok7 g3fun_m0_ge202_p1_ok8
-@[expose] noncomputable def g3fun_m0_ge202_p1_b9 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(5743 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p1_b10 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(56737 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p1_b9 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(5743 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p1_b10 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(56737 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
 noncomputable def g3fun_m0_ge202_p1_t10 : RestTree :=
   .bisect 5 ⟨(202897 : Int), 99999⟩ (
    .k2t 1354 [⟨(998181817643 : Int), 249999999999⟩, ⟨(3992727270573 : Int), 999999999999⟩, ⟨(1889592966949 : Int), 499999999999⟩, ⟨(4195413661533 : Int), 999999999999⟩]) (
    .k2t 1354 [⟨(3943905388953 : Int), 999999999999⟩, ⟨(1971952694477 : Int), 499999999999⟩, ⟨(929719794439 : Int), 249999999999⟩, ⟨(4156767625847 : Int), 999999999999⟩])
 theorem g3fun_m0_ge202_p1_ok10 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p1_b10 g3fun_m0_ge202_p1_t10 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p1_b11 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(56737 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(5743 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p1_b11 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(56737 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(5743 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
 noncomputable def g3fun_m0_ge202_p1_t11 : RestTree :=
   .bisect 5 ⟨(202897 : Int), 99999⟩ (
    .k2t 1354 [⟨(3917104570113 : Int), 999999999999⟩, ⟨(1958552285057 : Int), 499999999999⟩, ⟨(1845608580699 : Int), 499999999999⟩, ⟨(2065328805167 : Int), 499999999999⟩]) (
@@ -1792,15 +1792,15 @@ theorem g3fun_m0_ge202_p1_ok5 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(
     [.eta126Gt] [] .id g3fun_m0_ge202_p1_b5 g3fun_m0_ge202_p1_t5 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p1_b6 g3fun_m0_ge202_p1_b9 (by decide +kernel) g3fun_m0_ge202_p1_ok6 g3fun_m0_ge202_p1_ok9
-@[expose] noncomputable def g3fun_m0_ge202_p1_b12 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(5743 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p1_b13 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(5743 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p1_b14 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(56737 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p1_b12 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(5743 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p1_b13 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(5743 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p1_b14 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(56737 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
 noncomputable def g3fun_m0_ge202_p1_t14 : RestTree :=
   .bisect 5 ⟨(208691 : Int), 99999⟩ (
    .k2t 1354 [⟨(2051766603203 : Int), 499999999999⟩, ⟨(4103533206407 : Int), 999999999999⟩, ⟨(389022747653 : Int), 99999999999⟩, ⟨(4306286071897 : Int), 999999999999⟩]) (
    .k2t 1386 [⟨(808629871023 : Int), 199999999999⟩, ⟨(1010787338779 : Int), 249999999999⟩, ⟨(3817792605539 : Int), 999999999999⟩, ⟨(425659171599 : Int), 99999999999⟩])
 theorem g3fun_m0_ge202_p1_ok14 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p1_b14 g3fun_m0_ge202_p1_t14 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p1_b15 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(56737 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(5743 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p1_b15 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(56737 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(5743 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
 noncomputable def g3fun_m0_ge202_p1_t15 : RestTree :=
   .bisect 5 ⟨(208691 : Int), 99999⟩ (
    .k2t 1386 [⟨(2010569160733 : Int), 499999999999⟩, ⟨(4021138321467 : Int), 999999999999⟩, ⟨(379515440983 : Int), 99999999999⟩, ⟨(4235080850029 : Int), 999999999999⟩]) (
@@ -1812,7 +1812,7 @@ theorem g3fun_m0_ge202_p1_ok13 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨
     [.eta126Gt] [] .id g3fun_m0_ge202_p1_b13 g3fun_m0_ge202_p1_t13 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p1_b14 g3fun_m0_ge202_p1_b15 (by decide +kernel) g3fun_m0_ge202_p1_ok14 g3fun_m0_ge202_p1_ok15
-@[expose] noncomputable def g3fun_m0_ge202_p1_b16 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(5743 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p1_b16 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(5743 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
 noncomputable def g3fun_m0_ge202_p1_t16 : RestTree :=
   .bisect 1 ⟨(56737 : Int), 24999⟩ (
    .bisect 5 ⟨(208691 : Int), 99999⟩ (
@@ -1832,16 +1832,16 @@ theorem g3fun_m0_ge202_p1_ok4 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(
     [.eta126Gt] [] .id g3fun_m0_ge202_p1_b4 g3fun_m0_ge202_p1_t4 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p1_b5 g3fun_m0_ge202_p1_b12 (by decide +kernel) g3fun_m0_ge202_p1_ok5 g3fun_m0_ge202_p1_ok12
-@[expose] noncomputable def g3fun_m0_ge202_p1_b17 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(5743 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(7352 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p1_b18 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(5743 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(7352 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p1_b19 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(5743 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(7352 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
-@[expose] noncomputable def g3fun_m0_ge202_p1_b20 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(5743 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(58123 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p1_b17 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(5743 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(7352 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p1_b18 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(5743 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(7352 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p1_b19 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(5743 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(7352 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p1_b20 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(5743 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(58123 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
 noncomputable def g3fun_m0_ge202_p1_t20 : RestTree :=
   .bisect 5 ⟨(202897 : Int), 99999⟩ (
    .k2t 1354 [⟨(809130003791 : Int), 199999999999⟩, ⟨(1011412504739 : Int), 249999999999⟩, ⟨(9576412373 : Int), 2499999999⟩, ⟨(4249863565071 : Int), 999999999999⟩]) (
    .k2t 1386 [⟨(3991082135269 : Int), 999999999999⟩, ⟨(399108213527 : Int), 99999999999⟩, ⟨(1882021366091 : Int), 499999999999⟩, ⟨(2102941721211 : Int), 499999999999⟩])
 theorem g3fun_m0_ge202_p1_ok20 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt] [] .id g3fun_m0_ge202_p1_b20 g3fun_m0_ge202_p1_t20 = true := by decide +kernel
-@[expose] noncomputable def g3fun_m0_ge202_p1_b21 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(58123 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(7352 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p1_b21 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(58123 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(7352 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
 noncomputable def g3fun_m0_ge202_p1_t21 : RestTree :=
   .bisect 5 ⟨(202897 : Int), 99999⟩ (
    .k2t 1354 [⟨(1976387901809 : Int), 499999999999⟩, ⟨(3952775803619 : Int), 999999999999⟩, ⟨(465527720871 : Int), 124999999999⟩, ⟨(833763643673 : Int), 199999999999⟩]) (
@@ -1853,7 +1853,7 @@ theorem g3fun_m0_ge202_p1_ok19 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨
     [.eta126Gt] [] .id g3fun_m0_ge202_p1_b19 g3fun_m0_ge202_p1_t19 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p1_b20 g3fun_m0_ge202_p1_b21 (by decide +kernel) g3fun_m0_ge202_p1_ok20 g3fun_m0_ge202_p1_ok21
-@[expose] noncomputable def g3fun_m0_ge202_p1_b22 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(5743 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(7352 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def g3fun_m0_ge202_p1_b22 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(5743 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(7352 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
 noncomputable def g3fun_m0_ge202_p1_t22 : RestTree :=
   .bisect 1 ⟨(58123 : Int), 24999⟩ (
    .bisect 5 ⟨(202897 : Int), 99999⟩ (
@@ -1867,7 +1867,7 @@ theorem g3fun_m0_ge202_p1_ok18 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨
     [.eta126Gt] [] .id g3fun_m0_ge202_p1_b18 g3fun_m0_ge202_p1_t18 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p1_b19 g3fun_m0_ge202_p1_b22 (by decide +kernel) g3fun_m0_ge202_p1_ok19 g3fun_m0_ge202_p1_ok22
-@[expose] noncomputable def g3fun_m0_ge202_p1_b23 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(5743 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(7352 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p1_b23 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(5743 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(7352 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
 noncomputable def g3fun_m0_ge202_p1_t23 : RestTree :=
   .bisect 0 ⟨(25527 : Int), 9999⟩ (
    .bisect 1 ⟨(58123 : Int), 24999⟩ (
@@ -1889,7 +1889,7 @@ theorem g3fun_m0_ge202_p1_ok3 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(
     [.eta126Gt] [] .id g3fun_m0_ge202_p1_b3 g3fun_m0_ge202_p1_t3 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p1_b4 g3fun_m0_ge202_p1_b17 (by decide +kernel) g3fun_m0_ge202_p1_ok4 g3fun_m0_ge202_p1_ok17
-@[expose] noncomputable def g3fun_m0_ge202_p1_b24 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(7352 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p1_b24 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(7352 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
 noncomputable def g3fun_m0_ge202_p1_t24 : RestTree :=
   .bisect 1 ⟨(5743 : Int), 2499⟩ (
    .bisect 0 ⟨(26181 : Int), 9999⟩ (
@@ -1911,7 +1911,7 @@ theorem g3fun_m0_ge202_p1_ok2 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(
     [.eta126Gt] [] .id g3fun_m0_ge202_p1_b2 g3fun_m0_ge202_p1_t2 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p1_b3 g3fun_m0_ge202_p1_b24 (by decide +kernel) g3fun_m0_ge202_p1_ok3 g3fun_m0_ge202_p1_ok24
-@[expose] noncomputable def g3fun_m0_ge202_p1_b25 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(7352 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def g3fun_m0_ge202_p1_b25 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(7352 : Int), 3124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
 noncomputable def g3fun_m0_ge202_p1_t25 : RestTree :=
   .bisect 0 ⟨(12927 : Int), 4999⟩ (
    .bisect 1 ⟨(30101 : Int), 12499⟩ (
@@ -1933,7 +1933,7 @@ theorem g3fun_m0_ge202_p1_ok1 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(
     [.eta126Gt] [] .id g3fun_m0_ge202_p1_b1 g3fun_m0_ge202_p1_t1 = true :=
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_p1_b2 g3fun_m0_ge202_p1_b25 (by decide +kernel) g3fun_m0_ge202_p1_ok2 g3fun_m0_ge202_p1_ok25
-@[expose] noncomputable def g3fun_m0_ge202_p1_b26 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def g3fun_m0_ge202_p1_b26 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(14011 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
 noncomputable def g3fun_m0_ge202_p1_t26 : RestTree :=
   .bisect 1 ⟨(7352 : Int), 3124⟩ (
    .bisect 0 ⟨(12927 : Int), 4999⟩ (

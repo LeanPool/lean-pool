@@ -370,7 +370,7 @@ theorem faceMap_nodeWalkup (H : Hypermap α) (x y : α) :
   (H.shift).nodeMap_walkup x y
 
 /-- Distinct indices give distinct points along an injective sequence. -/
-theorem ne_of_pairwise {α : Type*} [DecidableEq α] {p : ℕ → α} {k : ℕ}
+theorem ne_of_pairwise {α : Type*} {p : ℕ → α} {k : ℕ}
     (hinj : ∀ i j : ℕ, i ≤ k → j ≤ k → p i = p j → i = j) {a b : ℕ}
     (ha : a ≤ k) (hb : b ≤ k) (hab : a ≠ b) : p a ≠ p b :=
   fun hcon => hab (hinj a b ha hb hcon)
@@ -446,10 +446,14 @@ theorem isInjContour_faceWalkup_eliminate (H : Hypermap α) {p : ℕ → α} {k 
       have h1 : (H.faceWalkup (p m)).faceMap (p (m - 1)) = H.nodeMap⁻¹ (p m) := by
         rw [hL]
         exact (H.faceMap_faceWalkup (p m) (p m)).2.2.1
-          ⟨by show H.nodeMap.symm (p m) ≠ p m; rw [hns]; exact ne_of_pairwise hinj (by omega) (by
-            omega) (by omega),
-           by show H.faceMap.symm (p m) ≠ p m; rw [← hL]; exact ne_of_pairwise hinj (by omega) (by
-             omega) (by omega)⟩
+          ⟨by
+            change H.nodeMap.symm (p m) ≠ p m
+            rw [hns]
+            exact ne_of_pairwise hinj (by omega) (by omega) (by omega),
+          by
+            change H.faceMap.symm (p m) ≠ p m
+            rw [← hL]
+            exact ne_of_pairwise hinj (by omega) (by omega) (by omega)⟩
       exact Or.inl (h1.trans hns).symm
     · have hL : H.nodeMap (p m) = p (m - 1) := ((Equiv.symm_apply_eq H.nodeMap).mp hst.symm).symm
       have h1 : (H.faceWalkup (p m)).nodeMap (p (m + 1)) = H.nodeMap (p m) := by
@@ -556,16 +560,16 @@ theorem not_planar_of_Moebius_contour_card_three {α : Type*} [DecidableEq α]
   have hF23 : H.combComponent (p 0) = ↑H.darts :=
     Set.Subset.antisymm (H.combComponent_subset_darts hp0) (hF21 ▸ H.node_subset_component (p 0))
   have hC : H.numberOfComponents = 1 := by
-    show H.setOfComponents.ncard = 1
+    change H.setOfComponents.ncard = 1
     rw [H.setOfComponents_eq_singleton hF23, Set.ncard_singleton]
   have hN : H.numberOfNodes = 1 := by
-    show (setOfOrbits H.darts H.nodeMap).ncard = 1
+    change (setOfOrbits H.darts H.nodeMap).ncard = 1
     rw [Hypermap.PermutesOn.setOfOrbits_eq_singleton H.nodeMap_permutes hF21, Set.ncard_singleton]
   have hE : H.numberOfEdges = 1 := by
-    show (setOfOrbits H.darts H.edgeMap).ncard = 1
+    change (setOfOrbits H.darts H.edgeMap).ncard = 1
     rw [Hypermap.PermutesOn.setOfOrbits_eq_singleton H.edgeMap_permutes hF22, Set.ncard_singleton]
   have hF : H.numberOfFaces = 1 := by
-    show (setOfOrbits H.darts H.faceMap).ncard = 1
+    change (setOfOrbits H.darts H.faceMap).ncard = 1
     rw [Hypermap.PermutesOn.setOfOrbits_eq_singleton H.faceMap_permutes hF20, Set.ncard_singleton]
   intro hplanar
   unfold Hypermap.Planar at hplanar
@@ -614,8 +618,8 @@ theorem isMoebiusContour_nodeWalkup_branch (H : Hypermap α) {p : ℕ → α} {k
       omega))
   have hgt : g (t - 1) = p t := by simpa [shiftPath, show m - 1 + (t - m - 1) + 1 = t - 1 by omega,
     show m + 1 + (t - m - 1) = t by omega] using hg2 (t - m - 1) (by omega)
-  have hgm' : g m = p (m + 1) := by simpa [shiftPath, show m - 1 + 0 + 1 = m by omega] using hg2 0
-    (by omega)
+  have hgm' : g m = p (m + 1) := by
+    simpa [shiftPath, show m - 1 + 0 + 1 = m by omega] using hg2 0 (by omega)
   have hgk : g (k - 1) = p k := by simpa [shiftPath, show m - 1 + (k - m - 1) + 1 = k - 1 by omega,
     show m + 1 + (k - m - 1) = k by omega] using hg2 (k - m - 1) (by omega)
   refine ⟨g, by rwa [show m - 1 + (k - m - 1) + 1 = k - 1 by omega] at hgpath,
@@ -642,8 +646,8 @@ theorem isMoebiusContour_faceWalkup_branch (H : Hypermap α) {p : ℕ → α} {k
       omega))
   have hgt : g (t - 1) = p t := by simpa [shiftPath, show m - 1 + (t - m - 1) + 1 = t - 1 by omega,
     show m + 1 + (t - m - 1) = t by omega] using hg2 (t - m - 1) (by omega)
-  have hgm' : g m = p (m + 1) := by simpa [shiftPath, show m - 1 + 0 + 1 = m by omega] using hg2 0
-    (by omega)
+  have hgm' : g m = p (m + 1) := by
+    simpa [shiftPath, show m - 1 + 0 + 1 = m by omega] using hg2 0 (by omega)
   have hgk : g (k - 1) = p k := by simpa [shiftPath, show m - 1 + (k - m - 1) + 1 = k - 1 by omega,
     show m + 1 + (k - m - 1) = k by omega] using hg2 (k - m - 1) (by omega)
   refine ⟨g, by rwa [show m - 1 + (k - m - 1) + 1 = k - 1 by omega] at hgpath,
@@ -683,8 +687,8 @@ theorem isMoebiusContour_faceWalkup_branch_eq_n (H : Hypermap α) {p : ℕ → �
   · have hN : (H.faceWalkup (p 0)).nodeMap (p 1) = H.nodeMap (p 0) := by
       rw [hst]; exact (H.nodeMap_faceWalkup (p 0) (p 0)).2.1
     simpa [shiftPath, show 1 + (m - 1) = m by omega, hN] using hpm
-  · have hN := nodeMap_faceWalkup_eq H (m := 0) hinjp (by omega) (by omega) le_rfl hpk (by omega)
-    (by omega)
+  · have hN :=
+      nodeMap_faceWalkup_eq H (m := 0) hinjp (by omega) (by omega) le_rfl hpk (by omega) (by omega)
     simpa [shiftPath, show 1 + (k - 1) = k by omega, show 1 + (m - 1) = m by omega, hN] using hpk
 
 /-- LIPYTUI branch (e1): `m = t = 1`, `2 < k`, and step `k - 1` is an `f`-step. -/
@@ -841,8 +845,9 @@ theorem card_pos (L : Loop α) :
     L.darts ≠ ∅ ∧ 0 < L.card ∧ L.card = L.preCard + 1 := by
   obtain ⟨y, hy, -⟩ := L.cyclic
   have hc : 0 < L.darts.card := Finset.card_pos.mpr ⟨y, hy⟩
-  exact ⟨Finset.nonempty_iff_ne_empty.mp ⟨y, hy⟩, hc, by change L.darts.card = L.darts.card - 1 + 1;
-    omega⟩
+  refine ⟨Finset.nonempty_iff_ne_empty.mp ⟨y, hy⟩, hc, ?_⟩
+  change L.darts.card = L.darts.card - 1 + 1
+  omega
 
 theorem pow_card_eq_one (L : Loop α) : L.map ^ L.card = 1 := by
   ext x; rw [Equiv.Perm.one_apply]
@@ -862,7 +867,7 @@ theorem isContour_pathOf {H : Hypermap α} {L : Loop α} (hloop : IsLoopOf H L)
     (hx : x ∈ L.darts) (n : ℕ) : H.isContour (L.pathOf x) n := by
   rw [H.isContour_iff]
   intro i _
-  show H.oneStepContour ((L.map ^ i) x) ((L.map ^ (i + 1)) x)
+  change H.oneStepContour ((L.map ^ i) x) ((L.map ^ (i + 1)) x)
   rw [pow_succ', Equiv.Perm.mul_apply]
   exact hloop _ (L.pow_map_mem hx i)
 
@@ -875,8 +880,10 @@ theorem injOrbit_iff_le_preCard (L : Loop α) (hx : x ∈ L.darts) (n : ℕ) :
   have hc : 0 < L.darts.card := L.card_pos.2.1
   constructor
   · intro hn
-    exact L.map_permutes.injOrbit_of_lt_ncard (by rw [hnc]; change n ≤ L.darts.card - 1 at hn;
-      omega)
+    apply L.map_permutes.injOrbit_of_lt_ncard
+    rw [hnc]
+    change n ≤ L.darts.card - 1 at hn
+    omega
   · intro hinj
     by_contra hn
     rw [injOrbit_iff] at hinj
@@ -969,7 +976,8 @@ noncomputable def samsaraPerm {p : ℕ → α} {n : ℕ} (hinj : IsInjList p n) 
 
 theorem samsaraPerm_permutes {p : ℕ → α} {n : ℕ} (hinj : IsInjList p n) :
     PermutesOn (samsaraPerm hinj) (pathSupport p n) := fun _ hy => by
-  show samsara p n _ = _; simp [samsara, hy]
+  change samsara p n _ = _
+  simp [samsara, hy]
 
 theorem samsaraPerm_pow_apply (p : ℕ → α) (n : ℕ) (hinj : IsInjList p n) :
     ((samsaraPerm hinj) ^ (n + 1)) (p 0) = p 0 ∧
@@ -1000,7 +1008,7 @@ theorem isLoopOf_ofPath {H : Hypermap α} {p : ℕ → α} {n : ℕ}
   intro y hy
   obtain ⟨j, hj, rfl⟩ := mem_pathSupport.mp hy
   have hpw := H.isInjContour_pairwise hinj
-  show H.oneStepContour (p j) (samsara p n (p j))
+  change H.oneStepContour (p j) (samsara p n (p j))
   rcases eq_or_lt_of_le hj with h | hlt
   · rwa [h, samsara_apply_last p n hpw]
   · rw [samsara_apply_of_lt p n hpw hlt]

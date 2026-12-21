@@ -380,7 +380,8 @@ theorem sum_eq_if_azims (hfan : FAN x V E) (hvu : {v, u} ∈ E)
     ∑ k ∈ Finset.range (i + 1), azimIfan x V E v u k = ifAzimsFan x V E v u (i + 1) := by
   induction i with
   | zero =>
-    have h1n : (1 : ℕ) ≠ (setOfEdge v V E).ncard := by have := two_le_ncard_of_ne hfan hvu hne_u;
+    have h1n : (1 : ℕ) ≠ (setOfEdge v V E).ncard := by
+      have := two_le_ncard_of_ne hfan hvu hne_u
       omega
     simp [azimIfan, ifAzimsFan, h1n]
   | succ i ih =>
@@ -470,13 +471,17 @@ theorem complementSet_of_combo {x v w y : V3} (t1 t2 t3 : ℝ)
     (ht3 : t3 ≠ 0) (ht : t1 + t2 + t3 = 1) (hy : y = t1 • x + t2 • v + t3 • w) :
     y ∈ complementSet x v := fun hyaff => by
   rw [affine_hull_2_fan] at hyaff; obtain ⟨s1, s2, hs, hcombo⟩ := hyaff
-  have hq : t3 • w = (s1 - t1) • x + (s2 - t2) • v := by rw [hy] at hcombo; linear_combination (norm
-    := module) hcombo
+  have hq : t3 • w = (s1 - t1) • x + (s2 - t2) • v := by
+    rw [hy] at hcombo
+    linear_combination (norm := module) hcombo
   have hsub : w = ((s1 - t1) / t3) • x + ((s2 - t2) / t3) • v := by
     apply smul_right_injective V3 ht3
     simp only [hq, smul_add, smul_smul, mul_div_cancel₀ _ ht3]
-  exact hw (by rw [affine_hull_2_fan]; exact ⟨(s1 - t1) / t3, (s2 - t2) / t3, by field_simp;
-    linarith, hsub⟩)
+  apply hw
+  rw [affine_hull_2_fan]
+  refine ⟨(s1 - t1) / t3, (s2 - t2) / t3, ?_, hsub⟩
+  field_simp
+  linarith
 
 theorem azim_of_affGt_combo {y : V3} (hu : ¬ Collinear3 x v u) (hw : ¬ Collinear3 x v w)
     (t1 t2 t3 : ℝ) (ht3 : 0 < t3) (ht : t1 + t2 + t3 = 1)
@@ -983,8 +988,9 @@ theorem mem_affGe_singleton_pair {x v w : V3}
     have h3 : hfin.toFinset = ({x, v, w} : Finset V3) := by ext z; simp; tauto
     have hxnm : x ∉ ({v, w} : Finset V3) := by simp [hxv, hxw]
     rw [h3, Finset.sum_insert hxnm, Finset.sum_pair hvw'] at hsum hone
-    exact ⟨f x, f v, f w, hpos v (Or.inl rfl), hpos w (Or.inr rfl), by linarith, by rw [hsum];
-      module⟩
+    refine ⟨f x, f v, f w, hpos v (Or.inl rfl), hpos w (Or.inr rfl), by linarith, ?_⟩
+    rw [hsum]
+    module
   · rintro ⟨t1, t2, t3, ht2, ht3, hsum, hy⟩
     rw [show t1 = 1 - t2 - t3 by linarith] at hy
     exact Affsign.of_triple t2 t3 ht2 ht3 hy hxv hxw hvw'

@@ -35,9 +35,10 @@ public import Mathlib.MeasureTheory.Measure.Restrict
 public import Mathlib.MeasureTheory.OuterMeasure.AE
 public import Mathlib.Order.Filter.Basic
 
+/-! ### Section: `SimplexVolume` -/
+
 @[expose] public section
 
-/-! ### Section: `SimplexVolume` -/
 section
 namespace Kepler.Geom
 

@@ -12,9 +12,10 @@ public import LeanPool.Kepler.Text.Fan.GaussBonnet.SplitFanDiag
 public import LeanPool.Kepler.Text.Local.FullySurroundedSlice
 public import LeanPool.Kepler.Text.Local.TameLp.ListHypermap
 
+/-! ### Section: `LpGeoSplitFan` -/
+
 @[expose] public section
 
-/-! ### Section: `LpGeoSplitFan` -/
 section
 namespace Kepler.Text.LP.GeoCore.SplitFan
 

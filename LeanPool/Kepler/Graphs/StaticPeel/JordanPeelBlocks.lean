@@ -8,9 +8,10 @@ module
 
 public import LeanPool.Kepler.Graphs.StaticPeel.JordanPeelTopo
 
+/-! ### Section: `JordanPeelIntervals` -/
+
 @[expose] public section
 
-/-! ### Section: `JordanPeelIntervals` -/
 section
 
 namespace Kepler.Text.Tame.Static

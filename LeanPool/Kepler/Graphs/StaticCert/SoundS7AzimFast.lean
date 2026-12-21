@@ -196,7 +196,7 @@ private theorem azPackDarts_spec (sM : Nat) (us : List Nat) (col : Nat)
           have h1 : (mult * azSC) <<< ((base + 0 + col) <<< 6) =
               (mult * azSC * (1 <<< (col <<< 6))) <<< (base <<< 6) := by
             simp only [Nat.shiftLeft_eq, Nat.one_mul, Nat.add_zero, Nat.add_mul, Nat.pow_add,
-              Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm, show (2 : Nat) ^ 6 = 64 from rfl]
+              Nat.mul_assoc, Nat.mul_comm, show (2 : Nat) ^ 6 = 64 from rfl]
           rw [h1]
           simp only [Nat.shiftLeft_eq, Nat.one_mul, Nat.mul_add, Nat.add_mul, Nat.add_assoc]
         · change t0 + mult * azSC + mult * azSC * gC v = t0 + mult * azSC * (1 + gC v)
@@ -224,6 +224,44 @@ private theorem azAddFaceVertSlot_base (v base off col mult : Nat) (us : List Na
       rw [ih (Nat.add col 1) a' t' h',
         show Nat.add off (Nat.add col 1) = Nat.add (Nat.add off col) 1 by change off + (col + 1) = off + col + 1; omega]
     cases Nat.beq u v <;> simp only [↓reduceIte, Bool.false_eq_true] <;> exact hstep _ _ _
+private theorem packedRep_add_when {width state : Nat} {values : Nat → Nat}
+    (packed : PackedRep width values state) (enabled : Bool) (u amount : Nat)
+    (fits : values u + amount < 2 ^ width) :
+    PackedRep width (fun v => if enabled && decide (v = u) then values v + amount else values v)
+      (Bool.rec state (Nat.add state (Nat.shiftLeft amount (Nat.mul u width))) enabled) := by
+  cases enabled
+  · simpa using packed
+  · refine packedRep_ext (packedRep_add packed u amount fits) ?_
+    intro v
+    by_cases h : v = u <;> simp [h]
+
+private theorem natContains_cons_of_seen {u : Nat} {seen us : List Nat}
+    (hs : natContains u seen = true) (v : Nat) :
+    (natContains v (u :: us) && !natContains v seen) =
+      (natContains v us && !natContains v seen) := by
+  simp only [natContains]
+  by_cases hvu : Nat.beq v u = true
+  · have heq : v = u := Nat.beq_eq.mp hvu
+    subst heq
+    simp [hs]
+  · simp [Bool.eq_false_iff.mpr hvu]
+
+private theorem freshIncrement_add {u : Nat} {seen us : List Nat}
+    (hs : natContains u seen = false) (enabled : Bool) (weight v : Nat) :
+    (if enabled && decide (v = u) then weight else 0) +
+      (if enabled && (natContains v us && !natContains v (u :: seen)) then weight else 0) =
+        (if enabled && (natContains v (u :: us) && !natContains v seen) then weight else 0) := by
+  cases enabled
+  · simp
+  · by_cases hvu : v = u
+    · subst hvu
+      simp [natContains, Nat.beq_refl, hs]
+    · have hvf : Nat.beq v u = false := by
+        cases hh : Nat.beq v u
+        · rfl
+        · exact absurd (Nat.beq_eq.mp hh) hvu
+      simp [hvu, natContains, hvf]
+
 private theorem azPackTauDedup_spec (col sT sTF : Nat) (isTri isTQ : Bool)
     (hcolT : (col + 1) * 64 ≤ sT) (hcolTF : (col + 1) * 64 ≤ sTF)
     (f : List Nat) (fT fTC fR fRC fQ fQC : Nat → Nat)
@@ -292,23 +330,23 @@ private theorem azPackTauDedup_spec (col sT sTF : Nat) (isTri isTQ : Bool)
         packedRep_ext p6 fun _ => by simp [natContains],
         ?_, ?_, ?_, ?_, ?_, ?_⟩
       all_goals intro v
-      · have h := b1 v; simp only [natContains, Bool.false_and, ↓reduceIte, Nat.add_zero]
+      · have h := b1 v; simp only [natContains, Bool.false_and]
         cases hs : natContains v seen <;> simp only [hs, ↓reduceIte, Bool.false_eq_true] at h
         · exact Nat.lt_of_lt_of_le h (az_pow_le_pow (by rw [Nat.add_mul, Nat.one_mul]; omega))
         · exact h
-      · have h := b2 v; simp only [natContains, Bool.false_and, Bool.and_false, ↓reduceIte, Nat.add_zero]
+      · have h := b2 v; simp only [natContains, Bool.false_and, Bool.and_false]
         cases hs : natContains v seen <;> simp only [hs, ↓reduceIte, Bool.false_eq_true] at h
         · exact Nat.lt_of_lt_of_le h (az_pow_le_pow (by rw [Nat.add_mul, Nat.one_mul]; omega))
         · exact h
-      · have h := b3 v; simp only [natContains, Bool.false_and, Bool.and_false, ↓reduceIte, Nat.add_zero]
+      · have h := b3 v; simp only [natContains, Bool.false_and, Bool.and_false]
         cases hs : natContains v seen <;> simp only [hs, ↓reduceIte, Bool.false_eq_true] at h
         · exact Nat.lt_of_lt_of_le h (az_pow_le_pow (by rw [Nat.add_mul, Nat.one_mul]; omega))
         · exact h
-      · have h := c1 v; simp only [natContains, Bool.false_and, ↓reduceIte, Nat.add_zero]
+      · have h := c1 v; simp only [natContains, Bool.false_and]
         cases hs : natContains v seen <;> simp only [hs, ↓reduceIte, Bool.false_eq_true] at h ⊢ <;> omega
-      · have h := c2 v; simp only [natContains, Bool.false_and, Bool.and_false, ↓reduceIte, Nat.add_zero]
+      · have h := c2 v; simp only [natContains, Bool.false_and, Bool.and_false]
         cases hs : natContains v seen <;> simp only [hs, ↓reduceIte, Bool.false_eq_true] at h ⊢ <;> omega
-      · have h := c3 v; simp only [natContains, Bool.false_and, Bool.and_false, ↓reduceIte, Nat.add_zero]
+      · have h := c3 v; simp only [natContains, Bool.false_and, Bool.and_false]
         cases hs : natContains v seen <;> simp only [hs, ↓reduceIte, Bool.false_eq_true] at h ⊢ <;> omega
     | cons u us ih =>
       intro seen fT fTC fR fRC fQ fQC tM tC triM triC tqM tqC
@@ -318,12 +356,7 @@ private theorem azPackTauDedup_spec (col sT sTF : Nat) (isTri isTQ : Bool)
         obtain ⟨tM', tC', triM', triC', tqM', tqC', hstep, r1, r2, r3, r4, r5, r6,
           q1, q2, q3, q4, q5, q6⟩ := ih seen fT fTC fR fRC fQ fQC tM tC triM triC tqM tqC
             p1 p2 p3 p4 p5 p6 b1 b2 b3 c1 c2 c3
-        have hinc : ∀ v, (natContains v (u :: us) && !natContains v seen) =
-            (natContains v us && !natContains v seen) := by
-          intro v; simp only [natContains]
-          by_cases hvu : Nat.beq v u = true
-          · have heq : v = u := Nat.beq_eq.mp hvu; subst heq; simp [hs]
-          · simp [Bool.eq_false_iff.mpr hvu]
+        have hinc := natContains_cons_of_seen (us := us) hs
         refine ⟨tM', tC', triM', triC', tqM', tqC',
           by unfold azPackTauDedup; rw [hs]; exact hstep,
           packedRep_ext r1 fun v => by simp [hinc v],
@@ -359,37 +392,17 @@ private theorem azPackTauDedup_spec (col sT sTF : Nat) (isTri isTQ : Bool)
         let triC1 : Nat := Bool.rec triC (Nat.add triC (Nat.shiftLeft 1 (Nat.mul u 9))) isTri
         let tqM1 : Nat := Bool.rec tqM (Nat.add tqM (Nat.shiftLeft bit (Nat.mul u sTF))) isTQ
         let tqC1 : Nat := Bool.rec tqC (Nat.add tqC (Nat.shiftLeft 1 (Nat.mul u 9))) isTQ
-        have p3' : PackedRep sTF fR1 triM1 := by
-          cases ht : isTri
-          · simp only [triM1, ht]
-            exact packedRep_ext p3 fun v => by simp [fR1, ht]
-          · simp only [triM1, ht]
-            exact packedRep_ext (packedRep_add p3 u bit (Nat.lt_of_lt_of_le (hstep_lt _ hbRu) (az_pow_le_pow hcolTF)))
-              fun v => by by_cases hvu : v = u <;> simp [fR1, ht, hvu]
-        have p4' : PackedRep 9 fRC1 triC1 := by
-          cases ht : isTri
-          · simp only [triC1, ht]
-            exact packedRep_ext p4 fun v => by simp [fRC1, ht]
-          · simp only [triC1, ht]
-            exact packedRep_ext (packedRep_add p4 u 1 (by omega : fRC u + 1 < 2 ^ 9))
-              fun v => by by_cases hvu : v = u <;> simp [fRC1, ht, hvu]
-        have p5' : PackedRep sTF fQ1 tqM1 := by
-          cases ht : isTQ
-          · simp only [tqM1, ht]
-            exact packedRep_ext p5 fun v => by simp [fQ1, ht]
-          · simp only [tqM1, ht]
-            exact packedRep_ext (packedRep_add p5 u bit (Nat.lt_of_lt_of_le (hstep_lt _ hbQu) (az_pow_le_pow hcolTF)))
-              fun v => by by_cases hvu : v = u <;> simp [fQ1, ht, hvu]
-        have p6' : PackedRep 9 fQC1 tqC1 := by
-          cases ht : isTQ
-          · simp only [tqC1, ht]
-            exact packedRep_ext p6 fun v => by simp [fQC1, ht]
-          · simp only [tqC1, ht]
-            exact packedRep_ext (packedRep_add p6 u 1 (by omega : fQC u + 1 < 2 ^ 9))
-              fun v => by by_cases hvu : v = u <;> simp [fQC1, ht, hvu]
+        have p3' : PackedRep sTF fR1 triM1 :=
+          packedRep_add_when p3 isTri u bit (Nat.lt_of_lt_of_le (hstep_lt _ hbRu) (az_pow_le_pow hcolTF))
+        have p4' : PackedRep 9 fRC1 triC1 :=
+          packedRep_add_when p4 isTri u 1 (by omega)
+        have p5' : PackedRep sTF fQ1 tqM1 :=
+          packedRep_add_when p5 isTQ u bit (Nat.lt_of_lt_of_le (hstep_lt _ hbQu) (az_pow_le_pow hcolTF))
+        have p6' : PackedRep 9 fQC1 tqC1 :=
+          packedRep_add_when p6 isTQ u 1 (by omega)
         have hseen_step : ∀ v, natContains v (u :: seen) = (decide (v = u) || natContains v seen) := by
           intro v; simp only [natContains, az_beq_decide]
-          by_cases h : v = u <;> simp [h, eq_comm]
+          by_cases h : v = u <;> simp [h]
         have b1' : ∀ v, if natContains v (u :: seen) then (if v = u then fT v + bit else fT v) < 2 ^ ((col + 1) * 64)
             else (if v = u then fT v + bit else fT v) < 2 ^ (col * 64) := by
           intro v; rw [hseen_step]; have := b1 v
@@ -434,27 +447,11 @@ private theorem azPackTauDedup_spec (col sT sTF : Nat) (isTri isTQ : Bool)
               Nat.shiftLeft bit (Nat.mul u sTF) := (az_shl_u_add_col u sTF col).symm
           dsimp only [triM1, triC1, tqM1, tqC1] at hstep
           rw [h1, h2]; exact hstep
-        have heq_inc : ∀ v, (if v = u then (1 : Nat) else 0) + (if natContains v us && !natContains v (u :: seen) then 1 else 0) =
-            (if natContains v (u :: us) && !natContains v seen then 1 else 0) := by
-          intro v; by_cases hvu : v = u
-          · subst hvu; simp [natContains, Nat.beq_refl, hs]
-          · have hvf : Nat.beq v u = false := by cases hh : Nat.beq v u; rfl; exact absurd (Nat.beq_eq.mp hh) hvu
-            simp [hvu, natContains, hvf]
-        have heq_incb : ∀ v, (if v = u then bit else 0) + (if natContains v us && !natContains v (u :: seen) then bit else 0) =
-            (if natContains v (u :: us) && !natContains v seen then bit else 0) := by
-          intro v; by_cases hvu : v = u
-          · subst hvu; simp [natContains, Nat.beq_refl, hs]
-          · have hvf : Nat.beq v u = false := by cases hh : Nat.beq v u; rfl; exact absurd (Nat.beq_eq.mp hh) hvu
-            simp [hvu, natContains, hvf]
-        have heq_f : ∀ (fl : Bool) (x : Nat) (v : Nat),
-            ((if fl && decide (v = u) then x else 0) + (if fl && (natContains v us && !natContains v (u :: seen)) then x else 0)) =
-            (if fl && (natContains v (u :: us) && !natContains v seen) then x else 0) := by
-          intro fl x v; cases fl
-          · simp
-          · by_cases hvu : v = u
-            · subst hvu; simp [natContains, Nat.beq_refl, hs]
-            · have hvf : Nat.beq v u = false := by cases hh : Nat.beq v u; rfl; exact absurd (Nat.beq_eq.mp hh) hvu
-              simp [hvu, natContains, hvf]
+        have heq_f := freshIncrement_add (us := us) hs
+        have heq_inc := fun v => by
+          simpa only [Bool.true_and, decide_eq_true_eq] using heq_f true 1 v
+        have heq_incb := fun v => by
+          simpa only [Bool.true_and, decide_eq_true_eq] using heq_f true bit v
         refine ⟨tM', tC', triM', triC', tqM', tqC', hstep_eq,
           packedRep_ext r1 fun v => by rw [← heq_incb v]; by_cases hvu : v = u <;> simp [hvu, Nat.add_assoc],
           packedRep_ext r2 fun v => by rw [← heq_inc v]; by_cases hvu : v = u <;> simp [hvu, Nat.add_assoc],
@@ -515,11 +512,11 @@ private theorem azPackHoleTauDedup_spec (col sT : Nat) (hcolT : (col + 1) * 64 �
       refine ⟨tM, tC, rfl,
         packedRep_ext p1 fun _ => by simp [natContains],
         packedRep_ext p2 fun _ => by simp [natContains], ?_, ?_⟩
-      · intro v; have := b1 v; simp only [natContains, Bool.false_and, ↓reduceIte, Nat.add_zero]
+      · intro v; have := b1 v; simp only [natContains, Bool.false_and]
         cases hs : natContains v seen <;> simp only [hs, ↓reduceIte, Bool.false_eq_true] at this
         · exact Nat.lt_of_lt_of_le this (az_pow_le_pow (by rw [Nat.add_mul, Nat.one_mul]; omega))
         · exact this
-      · intro v; have := c1 v; simp only [natContains, Bool.false_and, ↓reduceIte, Nat.add_zero]
+      · intro v; have := c1 v; simp only [natContains, Bool.false_and]
         cases hs : natContains v seen <;> simp only [hs, ↓reduceIte, Bool.false_eq_true] at this ⊢ <;> omega
     | cons u us ih =>
       intro seen fT fTC tM tC p1 p2 b1 c1
@@ -548,7 +545,7 @@ private theorem azPackHoleTauDedup_spec (col sT : Nat) (hcolT : (col + 1) * 64 �
         have p2' := packedRep_add p2 u 1 (by omega : fTC u + 1 < 2 ^ 9)
         have hseen_step : ∀ v, natContains v (u :: seen) = (decide (v = u) || natContains v seen) := by
           intro v; simp only [natContains, az_beq_decide]
-          by_cases h : v = u <;> simp [h, eq_comm]
+          by_cases h : v = u <;> simp [h]
         have b1' : ∀ v, if natContains v (u :: seen) then (if v = u then fT v + bit else fT v) < 2 ^ ((col + 1) * 64)
             else (if v = u then fT v + bit else fT v) < 2 ^ (col * 64) := by
           intro v; rw [hseen_step]; have := b1 v
@@ -1345,11 +1342,11 @@ private theorem azRing_contains_eq (f : List Nat) (off targetV : Nat)
   · have h0 := hj 0 (by simp); have h1 := hj 1 (by simp); have h2 := hj 2 (by simp); have h3' := hj 3 (by simp)
     simp only [Nat.zero_mul, hz, List.getElem_cons_zero, List.getElem_cons_succ] at h0 h1 h2 h3'
     dsimp only; rw [h0, h1, h2, h3', hbool, hbool, hbool, show Nat.ble 4 [a,b,c,d].length = true from rfl, show Nat.ble 5 [a,b,c,d].length = false from rfl]
-    simp only [hbc, natContains, hbc2, Bool.or_false, Bool.or_assoc]; cases decide (targetV = a) <;> cases decide (targetV = b) <;> cases decide (targetV = c) <;> cases decide (targetV = d) <;> rfl
+    simp only [hbc, natContains, hbc2]; cases decide (targetV = a) <;> cases decide (targetV = b) <;> cases decide (targetV = c) <;> cases decide (targetV = d) <;> rfl
   · have h0 := hj 0 (by simp); have h1 := hj 1 (by simp); have h2 := hj 2 (by simp); have h3' := hj 3 (by simp); have h4 := hj 4 (by simp)
     simp only [Nat.zero_mul, hz, List.getElem_cons_zero, List.getElem_cons_succ] at h0 h1 h2 h3' h4
     dsimp only; rw [h0, h1, h2, h3', h4, hbool, hbool, hbool, show Nat.ble 4 [a,b,c,d,e].length = true from rfl, show Nat.ble 5 [a,b,c,d,e].length = true from rfl, show Nat.ble 6 [a,b,c,d,e].length = false from rfl]
-    simp only [hbool, hbc, natContains, hbc2, Bool.or_false, Bool.or_assoc]; cases decide (targetV = a) <;> cases decide (targetV = b) <;> cases decide (targetV = c) <;> cases decide (targetV = d) <;> cases decide (targetV = e) <;> rfl
+    simp only [hbc, natContains, hbc2]; cases decide (targetV = a) <;> cases decide (targetV = b) <;> cases decide (targetV = c) <;> cases decide (targetV = d) <;> cases decide (targetV = e) <;> rfl
   · have h0 := hj 0 (by simp); have h1 := hj 1 (by simp); have h2 := hj 2 (by simp); have h3' := hj 3 (by simp); have h4 := hj 4 (by simp); have h5 := hj 5 (by simp)
     simp only [Nat.zero_mul, hz, List.getElem_cons_zero, List.getElem_cons_succ] at h0 h1 h2 h3' h4 h5
     dsimp only; rw [h0, h1, h2, h3', h4, h5, hbool, hbool, hbool, show Nat.ble 4 [a,b,c,d,e,g].length = true from rfl, show Nat.ble 5 [a,b,c,d,e,g].length = true from rfl, show Nat.ble 6 [a,b,c,d,e,g].length = true from rfl, hbool, hbool, hbc]; simp [natContains]
@@ -1395,7 +1392,7 @@ private theorem azSumFaceMatchC_eq (m : AzMeta) (fs : List (List Nat)) (fFn : Na
     change Bool.rec (motive := fun _ => Bool) false (k (Nat.add aP acc) aN (Nat.add tP (Nat.mul (Nat.mul mult 1000000) cnt)) tN gp gn true) (hit || Nat.blt 0 cnt) = _
     cases hit <;> cases cnt <;> (unfold azAccumFinalsV; simp only [show Nat.blt 0 0 = false from rfl,
       show ∀ n, Nat.blt 0 (n + 1) = true from fun n => Nat.blt_eq.mpr (Nat.zero_lt_succ n),
-      Bool.false_or, Bool.true_or, ↓reduceIte])
+      Bool.false_or, Bool.true_or])
     · exact (hkf ..).symm
   | cons f fs ih =>
     cases offs with | nil => simp at hlen | cons off offs =>
@@ -1553,7 +1550,7 @@ theorem azStepVertC_eq (P : PeelState) (m : AzMeta) (sF sT : Nat) (fD fC fT fTC 
     cases Nat.blt arg m.nv; · rfl
     · simp only [↓reduceIte]
       cases hlt_w : Nat.blt (placedFaceSq ⟨ct arg, cq arg, cr5 arg, cr6 arg⟩) (minVertexWeightS7 m.effMaxF ⟨ct arg, cq arg, cr5 arg, cr6 arg⟩ 0) <;> simp only [Bool.false_eq_true, ↓reduceIte]
-      rw [(hacc arg mult aP aN tP tN gp gn false _).2.2.2.2]; simp only [azSC, Bool.false_or]
+      rw [(hacc arg mult aP aN tP tN gp gn false _).2.2.2.2]; simp only [azSC]
   · simp only [show Nat.ble 5 3 = false from rfl, show Nat.ble 5 6 = true from rfl, Bool.true_and, show Nat.beq 5 4 = false from rfl, Nat.beq_refl, azGetVCC_eq hrVC]
     unfold azApplyRow; rw [hm]; simp only [Nat.beq_refl, hne 5 0 (by omega), hne 5 1 (by omega), hne 5 2 (by omega), hne 5 3 (by omega), hne 5 4 (by omega), Bool.false_eq_true, ↓reduceIte, hh, vCountHoles, vCountHolesAux, Bool.true_and, hvc]
     cases Nat.blt arg m.nv; · rfl
@@ -1837,7 +1834,7 @@ theorem azRunStreamClosed_eq (P : PeelState) (m : AzMeta) (sF sT : Nat) (fD fC f
 
 /-- Soundness of the closed-only fast checker (`P.holes = []`). -/
 theorem pruneAzimTauS7AClosed_imp {maxFace : Nat} {P : PeelState} {D mb stream : Nat}
-    (hh : P.holes = []) (hD : 0 < D) (hmb1 : 0 < mb) (hmb2 : mb ≤ 32)
+    (hh : P.holes = []) (_hD : 0 < D) (_hmb1 : 0 < mb) (_hmb2 : mb ≤ 32)
     (hv : azValidState P = true)
     (h : pruneAzimTauS7AClosed maxFace P D mb stream = true) :
     azRunStream 1024 P (azBuildMeta maxFace P) D mb (Nat.sub (Nat.shiftLeft 1 mb) 1) stream 0 0 0 0 0 0 = true := by

@@ -8,9 +8,10 @@ module
 
 public import LeanPool.Kepler.Text.Packing.Gamma4.Gamma4SharpRoute
 
+/-! ### Section: `Gamma4Deriv2` -/
+
 @[expose] public section
 
-/-! ### Section: `Gamma4Deriv2` -/
 section
 open Filter
 open scoped Topology

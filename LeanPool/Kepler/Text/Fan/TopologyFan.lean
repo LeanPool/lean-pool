@@ -329,7 +329,7 @@ theorem closed_point_fan {x v u : V3} (hnc : ¬ Collinear3 x v u) :
 private theorem unit_pt_mem_ballnormFan {x y : V3} (hyx : y ≠ x) :
     ‖y - x‖⁻¹ • (y - x) + x ∈ ballnormFan x := by
   have hn : ‖y - x‖ ≠ 0 := norm_ne_zero_iff.mpr (sub_ne_zero.mpr hyx)
-  show dist x (‖y - x‖⁻¹ • (y - x) + x) = 1
+  change dist x (‖y - x‖⁻¹ • (y - x) + x) = 1
   rw [dist_comm, dist_eq_norm, add_sub_cancel_right, norm_smul,
     Real.norm_of_nonneg (inv_nonneg.mpr (norm_nonneg _)), inv_mul_cancel₀ hn]
 
@@ -831,12 +831,12 @@ theorem expand_elements_by_azim_fan (hfan : FAN x V E) (hvu : {v, u} ∈ E)
     rw [hurot1, Complex.ofReal_one, one_mul] at hp; exact hp.symm
   have hz1e : zOf e1 e2 (u - x) =
       (((u - x) ⬝ᵥ e1Fan x v u : ℝ) : ℂ) * Complex.exp ((ψ : ℂ) * I) := by
-    show (u - x : V3) ⬝ᵥ e1 + (u - x : V3) ⬝ᵥ e2 * I = _
+    change (u - x : V3) ⬝ᵥ e1 + (u - x : V3) ⬝ᵥ e2 * I = _
     rw [hurot (u - x)]; change urot * zOf _ _ _ = _
     rw [hzu_f, hue]; simp [mul_comm]
   have hz2e : zOf e1 e2 (y - x) =
       ((x1 * Real.sin x3 : ℝ) : ℂ) * Complex.exp (((ψ + x2 : ℝ) : ℂ) * I) := by
-    show (y - x : V3) ⬝ᵥ e1 + (y - x : V3) ⬝ᵥ e2 * I = _
+    change (y - x : V3) ⬝ᵥ e1 + (y - x : V3) ⬝ᵥ e2 * I = _
     rw [hurot (y - x)]; change urot * zOf _ _ _ = _
     rw [hzy_f, hue, mul_left_comm, ← Complex.exp_add]
     congr 2; push_cast; ring
@@ -904,10 +904,13 @@ private theorem spherical_coordinates_eFan {y : V3} (hnc1 : ¬ Collinear3 x v u)
       (hu_e12.1 ▸ (by rw [inner_eq_dot]; exact udot_e1Fan hnc1)) (hr1 hnc1).le
     have hsc := Real.sin_sq_add_cos_sq ψ; rw [hψ0] at hsc
     rcases sq_eq_one_iff.mp (by linarith : Real.cos ψ ^ 2 = 1) with h | h <;> linarith
-  rw [show Real.cos (ψ + azim x v u y) = Real.cos (azim x v u y) by rw [Real.cos_add, hψ0, hψ1];
-    ring,
-    show Real.sin (ψ + azim x v u y) = Real.sin (azim x v u y) by rw [Real.sin_add, hψ0, hψ1]; ring]
-      at hy_rep
+  have hcos : Real.cos (ψ + azim x v u y) = Real.cos (azim x v u y) := by
+    rw [Real.cos_add, hψ0, hψ1]
+    ring
+  have hsin : Real.sin (ψ + azim x v u y) = Real.sin (azim x v u y) := by
+    rw [Real.sin_add, hψ0, hψ1]
+    ring
+  rw [hcos, hsin] at hy_rep
   have hye3 : inner ℝ (y - x) (e3Fan x v u) = h2 * ‖v - x‖ := by
     rw [hy_rep, haxial_y]; exact (inner_on3_combo hframe _ _ _).2.2
   have hyvx : (y - x) ⬝ᵥ (v - x) = h2 * ‖v - x‖ * ‖v - x‖ := by
@@ -1025,7 +1028,7 @@ theorem rw_dart_is_image_set_spherical_coordinate {h : ℝ} (hfan : FAN x V E)
             (fun he => hnc (collinear3_pair_left he.symm))
             (fun he => hnc (collinear3_pair_right he.symm))
           linarith [(azim_eq_zero_iff_alt hnc hncy).mpr hgt]
-    · show (changeSphericalCoordinateFan x v u t - x) ⬝ᵥ (v - x) >
+    · change (changeSphericalCoordinateFan x v u t - x) ⬝ᵥ (v - x) >
         dist (changeSphericalCoordinateFan x v u t) x * dist v x * Real.cos h
       rw [hyvx, hdist, dist_eq_norm]
       have hcos := Real.cos_lt_cos_of_nonneg_of_le_pi ht2lo.le (by linarith [Real.pi_pos]) ht2hi

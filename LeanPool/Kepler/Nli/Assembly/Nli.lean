@@ -26,9 +26,10 @@ public import LeanPool.Kepler.Text.Packing.CountSpheres.Assembly
 public import LeanPool.Kepler.Text.Packing.Ox3q1h.RealModel
 public import LeanPool.Kepler.Text.Packing.PA21.Tsk034Capstone
 
+/-! ### Section: `NliOx` -/
+
 @[expose] public section
 
-/-! ### Section: `NliOx` -/
 section
 open Classical Metric Set
 open Kepler.Geom Kepler.Text Kepler.Text.Fan

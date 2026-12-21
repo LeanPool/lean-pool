@@ -91,7 +91,7 @@ private theorem list_sum_range_getElem {α : Type*} (l : List α) (f : α → �
       intro hk
       rw [List.take_succ_eq_append_getElem (by omega), List.map_append, List.sum_append,
         List.map_singleton, List.sum_singleton, ih (by omega), Finset.sum_range_succ,
-        dif_pos (by omega)]
+        dite_eq_left (by omega)]
   simpa [List.take_of_length_le (le_refl _)] using haux l.length (le_refl _)
 
 theorem sum_map_listPairs_range (g : ℕ × ℕ → ℝ) (l : List ℕ) :
@@ -105,7 +105,7 @@ theorem sum_map_listPairs_range (g : ℕ × ℕ → ℝ) (l : List ℕ) :
   rw [show Finset.range (listPairs l).length = Finset.range l.length by rw [hplen]]
   refine Finset.sum_congr rfl fun j hj => ?_
   have hjl : j < l.length := Finset.mem_range.mp hj
-  rw [dif_pos (by omega : j < (listPairs l).length), dif_pos hjl, listPairs_getElem hjl]
+  rw [dite_eq_left (by omega : j < (listPairs l).length), dite_eq_left hjl, listPairs_getElem hjl]
 
 private theorem zipIdx_mem_getElem {α : Type*} {l : List α} {k : ℕ} {p : α × ℕ}
     (hp : p ∈ l.zipIdx k) : k ≤ p.2 ∧ p.2 - k < l.length ∧ l[p.2 - k]'(by
@@ -138,7 +138,7 @@ theorem filter_listPairs_sum_eq_zipIdx {f : List ℕ} {φ : ℕ → ℕ} {F : Li
     · simp [listPairs_length]
     · intro i hi1 hi2
       have hif : i < f.length := by simpa [listPairs_length] using hi2
-      rw [List.getElem_map, List.getElem_zipIdx, Nat.zero_add, dif_pos hif,
+      rw [List.getElem_map, List.getElem_zipIdx, Nat.zero_add, dite_eq_left hif,
           listPairs_getElem (by simpa using hif)]
       simp only [List.length_map, List.getElem_map]
   rw [← hmap, List.filter_map, List.map_map]
@@ -149,14 +149,14 @@ theorem filter_listPairs_sum_eq_zipIdx {f : List ℕ} {φ : ℕ → ℕ} {F : Li
     refine List.filter_congr fun p hp => ?_
     obtain ⟨_, hpl, hpeq⟩ := zipIdx_mem_getElem hp
     simp only [Nat.sub_zero] at hpl hpeq
-    simp only [Function.comp_apply, dif_pos hpl, hpeq]
+    simp only [Function.comp_apply, dite_eq_left hpl, hpeq]
     apply Bool.eq_iff_iff.mpr
     simp only [Nat.beq_eq]
     exact ⟨fun h => by rw [h], fun h => hinj p.1 (hpeq ▸ List.getElem_mem hpl) h⟩
   rw [hc_f]
   congr 1; refine List.map_congr_left fun p hp => ?_
   have hpl : p.2 < f.length := by simpa using (zipIdx_mem_getElem (List.mem_filter.mp hp).1).2.1
-  simp [Function.comp_apply, dif_pos hpl]
+  simp [Function.comp_apply, dite_eq_left hpl]
 
 /-! ## §2 Recursive Column Value Builders (Zero Index Inversion!) -/
 
@@ -181,11 +181,11 @@ theorem azDartValFrom_off (g : ℕ × ℕ → ℝ) (φ : ℕ → ℕ) :
     | zero =>
       have hj' : j < f.length := by simpa using hj
       simp only [List.take_zero, List.map_nil, List.sum_nil, Nat.zero_add,
-        List.getElem_cons_zero, azDartValFrom, dif_pos hj']
+        List.getElem_cons_zero, azDartValFrom, dite_eq_left hj']
     | succ fi' =>
       simp only [List.take_succ_cons, List.map_cons, List.sum_cons, azDartValFrom,
         List.getElem_cons_succ]
-      rw [dif_neg (by omega : ¬(f.length + ((fs.take fi').map List.length).sum + j < f.length))]
+      rw [dite_eq_right (by omega : ¬(f.length + ((fs.take fi').map List.length).sum + j < f.length))]
       rw [show f.length + ((fs.take fi').map List.length).sum + j - f.length =
           ((fs.take fi').map List.length).sum + j by omega]
       simpa using ih fi' (by simpa using hfi) j (by simpa using hj)
@@ -219,11 +219,11 @@ theorem azHoleValFrom_off (g : ℕ × ℕ → ℝ) (φ : ℕ → ℕ) :
       | zero =>
         have hj' : j < h.length := by simpa using hj
         simp only [List.take_zero, List.map_nil, List.sum_nil, Nat.zero_add,
-          List.getElem_cons_zero, azHoleValFrom, dif_pos hj']
+          List.getElem_cons_zero, azHoleValFrom, dite_eq_left hj']
       | succ hi' =>
         simp only [List.take_succ_cons, List.map_cons, List.sum_cons, azHoleValFrom,
           List.getElem_cons_succ]
-        rw [dif_neg (by omega : ¬(h.length + ((hs.take hi').map List.length).sum + j < h.length))]
+        rw [dite_eq_right (by omega : ¬(h.length + ((hs.take hi').map List.length).sum + j < h.length))]
         rw [show h.length + ((hs.take hi').map List.length).sum + j - h.length =
             ((hs.take hi').map List.length).sum + j by omega]
         simpa using ih Fss (by simpa using hlen) hi' (by simpa using hhi) j (by simpa using hj)
@@ -294,7 +294,7 @@ theorem azEdgeVal_eq {L : fgraph ℕ} (W : AzimTauWitness L) (φ : ℕ → ℕ) 
   have hval : W.e (φ hex.choose, φ hex.choose_spec.choose) = W.e (φ u, φ v) := by
     have : φ hex.choose = φ a ∧ φ hex.choose_spec.choose = φ b := ⟨congrArg φ hcu, congrArg φ hcv⟩
     rw [this.1, this.2, hev]
-  rw [hval, if_pos hb]
+  rw [hval, ite_eq_left hb]
 
 noncomputable def azYVal {L : fgraph ℕ} (W : AzimTauWitness L) (φ : ℕ → ℕ) (v : ℕ) : ℝ :=
   if (2 : ℝ) ≤ W.y (φ v) ∧ W.y (φ v) ≤ (2.52 : ℝ) then W.y (φ v) else 2

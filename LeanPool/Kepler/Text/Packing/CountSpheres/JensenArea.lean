@@ -17,9 +17,10 @@ public import Mathlib.Analysis.Convex.Jensen
 public import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 
+/-! ### Section: `Defs` -/
+
 @[expose] public section
 
-/-! ### Section: `Defs` -/
 section
 namespace Kepler.Text
 

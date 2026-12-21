@@ -8,9 +8,10 @@ module
 
 public import LeanPool.Kepler.Text.Fan.GaussBonnet.ConvexComponent
 
+/-! ### Section: `FaceBijectionA` -/
+
 @[expose] public section
 
-/-! ### Section: `FaceBijectionA` -/
 section
 
 namespace Kepler.Text.Fan.GaussBonnet

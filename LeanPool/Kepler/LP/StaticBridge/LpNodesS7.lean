@@ -16,9 +16,10 @@ public import LeanPool.Kepler.LP.DenseCore.SoundGeo
 public import LeanPool.Kepler.LP.GeoCore.LpNodesCheck
 public import LeanPool.Kepler.LP.StaticBridge.NodesS7.Base
 
+/-! ### Section: `LpNodesS7` -/
+
 @[expose] public section
 
-/-! ### Section: `LpNodesS7` -/
 section
 namespace Kepler.LP.StaticBridge
 

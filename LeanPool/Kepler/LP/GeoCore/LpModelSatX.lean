@@ -9,9 +9,10 @@ module
 public import LeanPool.Kepler.LP.GeoCore.LpGeoIneq106
 public import LeanPool.Kepler.LP.GeoCore.LpRealEmitBridge
 
+/-! ### Section: `LpModelSatR` -/
+
 @[expose] public section
 
-/-! ### Section: `LpModelSatR` -/
 section
 namespace Kepler.Text.LP.GeoCore.ModelR
 

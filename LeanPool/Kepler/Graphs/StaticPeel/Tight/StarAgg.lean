@@ -8,9 +8,10 @@ module
 
 public import LeanPool.Kepler.Graphs.StaticPeel.Tight.PentCut3Way
 
+/-! ### Section: `NodeStar` -/
+
 @[expose] public section
 
-/-! ### Section: `NodeStar` -/
 section
 
 namespace Kepler.Text.Tame.Tight

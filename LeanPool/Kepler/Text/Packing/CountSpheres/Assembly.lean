@@ -9,9 +9,10 @@ module
 public import LeanPool.Kepler.Geom.LuneVolume
 public import LeanPool.Kepler.Text.Packing.CountSpheres.FacePolygon
 
+/-! ### Section: `FaceWedge` -/
+
 @[expose] public section
 
-/-! ### Section: `FaceWedge` -/
 section
 
 namespace Kepler.Text.CountSpheres

@@ -20,7 +20,6 @@ Kepler.Graphs.StaticPeel.HypermapExt — Minimal `Hypermap.Part01` extension
 
 @[expose] public section
 
-open Classical
 
 namespace Kepler.Text
 

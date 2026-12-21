@@ -33,8 +33,6 @@ inclusion, monotonicity, and 2-point/3-point half-plane characterizations used b
 the fan and packing chapters.
 -/
 
-open Classical
-
 namespace Kepler.Geom
 
 variable {s t : Set V3}
@@ -42,8 +40,9 @@ variable {s t : Set V3}
 /--
 HOL `lin_combo V f` (flyspeck.ml:685). Infinite collection HOL is a waste value; take 0 here.
 -/
-noncomputable def linCombo (S : Set V3) (f : V3 → ℝ) : V3 :=
-  if h : S.Finite then ∑ w ∈ h.toFinset, f w • w else 0
+noncomputable def linCombo (S : Set V3) (f : V3 → ℝ) : V3 := by
+  classical
+  exact if h : S.Finite then ∑ w ∈ h.toFinset, f w • w else 0
 
 /--
 HOL `affsign sgn s t v` (flyspeck.ml:688, limited visible version).
@@ -197,7 +196,6 @@ end
 
 /-! ### Section: `AzimLemmas` -/
 section
-open Classical
 open Complex
 
 namespace Kepler.Geom
@@ -314,13 +312,13 @@ theorem rep_smul_of_zOf {e1 e2 e3 w v : V3} (he : Orthonormal3 e1 e2 e3)
 
 theorem collinear3_pair_left {v0 v1 x : V3} (h : x = v0) : Collinear3 v0 v1 x := by
   subst h
-  show Collinear ℝ ({x, v1, x} : Set V3)
+  change Collinear ℝ ({x, v1, x} : Set V3)
   rw [show ({x, v1, x} : Set V3) = {x, v1} by ext z; simp [or_comm]]
   exact collinear_pair ℝ x v1
 
 theorem collinear3_pair_right {v0 v1 x : V3} (h : x = v1) : Collinear3 v0 v1 x := by
   subst h
-  show Collinear ℝ ({v0, x, x} : Set V3)
+  change Collinear ℝ ({v0, x, x} : Set V3)
   rw [show ({v0, x, x} : Set V3) = {v0, x} by ext z; simp]
   exact collinear_pair ℝ v0 x
 

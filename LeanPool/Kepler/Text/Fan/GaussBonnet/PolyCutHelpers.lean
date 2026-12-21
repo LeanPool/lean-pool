@@ -11,14 +11,15 @@ public import LeanPool.Kepler.Text.Fan.Fan
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Topology.Order.IntermediateValue
 
+/-! ### Section: `VectorBridge` -/
+
 @[expose] public section
 
-/-! ### Section: `VectorBridge` -/
 section
 
 namespace Kepler.Text.Fan.GaussBonnet
 
-open Kepler.Geom Kepler.Text Kepler.Text.Fan Set Classical
+open Kepler.Geom Kepler.Text Kepler.Text.Fan Set
 open scoped Topology BigOperators
 
 /-! ## Section 1: 3D Vector Algebra & `azim` ↔ `crossV` Orientation Bridge -/
@@ -503,8 +504,8 @@ theorem exists_edge_dot_pos {V : Set V3} {E : Set (Set V3)}
     obtain ⟨c, hc⟩ := (collinear3_iff_smul hv0).mp hcol
     simp only [sub_zero] at hc
     have hdot := congrArg (dotV e1) hc
-    rw [de1, dotV_smul_right, show dotV e1 v = 0 by simp [e1, dotV_smul_left, hnv], mul_zero] at
-      hdot
+    have hvperp : dotV e1 v = 0 := by simp [e1, dotV_smul_left, hnv]
+    rw [de1, dotV_smul_right, hvperp, mul_zero] at hdot
     norm_num at hdot
   have haz_bounds : ∀ w ∈ setOfEdge v V E,
       Real.pi / 2 ≤ azim 0 v e1 w ∧ azim 0 v e1 w ≤ 3 * Real.pi / 2 := by
@@ -727,7 +728,7 @@ section
 
 namespace Kepler.Text
 
-open Kepler.Geom Kepler.Text.Fan Kepler.Text.Fan.GaussBonnet Classical
+open Kepler.Geom Kepler.Text.Fan Kepler.Text.Fan.GaussBonnet
 open scoped Topology BigOperators
 
 /-! ## 1. Elementary set, topology, and angle helpers -/
@@ -1147,7 +1148,10 @@ theorem OPEN_AFF_GT_1_3 (x v u w : V3) (hcop : ¬ Coplanar ({x, v, u, w} : Set V
     IsOpen (affGt ({x} : Set V3) ({v, u, w} : Set V3)) := by
   have hd := notcoplanar_disjoint x v u w hcop
   have hdis : Disjoint ({x} : Set V3) {v, u, w} := Set.disjoint_singleton_left.mpr <| by
-    rintro (rfl | rfl | rfl); exact hd.1 rfl; exact hd.2.1 rfl; exact hd.2.2.1 rfl
+    rintro (rfl | rfl | rfl)
+    · exact hd.1 rfl
+    · exact hd.2.1 rfl
+    · exact hd.2.2.1 rfl
   set a := v - x; set b := u - x; set c := w - x
   have hdet_ne : dotV (crossV a b) c ≠ 0 := by
     rw [← dotV_eq_dotProduct, crossV_eq_crossProduct]; exact coplanar_cross_dot x v u w hcop

@@ -1146,7 +1146,7 @@ noncomputable def decodeDenseFam (code : Nat) : Option DenseFam :=
     | _ => match lo with | 0 => none | 1 => some (DenseFam.mx DenseFamMX.ineq79) | 2 => some (DenseFam.mx DenseFamMX.ineq8) | 3 => some (DenseFam.mx DenseFamMX.ineq80) | 4 => some (DenseFam.mx DenseFamMX.ineq81) | 5 => none | 6 => none | 7 => none | 8 => none | 9 => none | 10 => some (DenseFam.mx DenseFamMX.yy1) | 11 => some (DenseFam.mx DenseFamMX.yy2) | 12 => none | 13 => none | 14 => none | _ => none
   else none
 
-noncomputable def denseRowStepM3 (dgc : DenseGraphCache) (dps : DenseDynState) (p : Nat)
+noncomputable def denseRowStepM3 (dgc : DenseGraphCache) (_dps : DenseDynState) (p : Nat)
     (fam : DenseFamM3) (i mult : Nat) (t : PNTree8) (gp gn : Nat) :
     Option (PNTree8 × Nat × Nat) :=
   match fam with
@@ -1181,7 +1181,7 @@ noncomputable def denseRowStepM3 (dgc : DenseGraphCache) (dps : DenseDynState) (
   | .tau_sum5_neg => if Nat.blt i dgc.nF then let fi := dgc.faceInfoTree.getD 2 i defaultFaceInfo; if Nat.beq fi.flen 5 then let t1 := PNTree8.addP fi.tauId (Nat.mul mult (selP p 1000 10000 100000 1000000 10000000)) t; let _c0 := Nat.mul mult (selP p 1000 10000 100000 1000000 10000000); let t' := addNList fi.rhazimIds _c0 t1; some (t', gp, Nat.add gn (Nat.mul mult (selP p 11078634 1107863475 110786347560 11078634756066 1107863475606697))) else none else none
   | .tau_sum6_neg => if Nat.blt i dgc.nF then let fi := dgc.faceInfoTree.getD 2 i defaultFaceInfo; if Nat.beq fi.flen 6 then let t1 := PNTree8.addP fi.tauId (Nat.mul mult (selP p 1000 10000 100000 1000000 10000000)) t; let _c0 := Nat.mul mult (selP p 1000 10000 100000 1000000 10000000); let t' := addNList fi.rhazimIds _c0 t1; some (t', gp, Nat.add gn (Nat.mul mult (selP p 14771513 1477151300 147715130080 14771513008089 1477151300808929))) else none else none
 
-noncomputable def denseRowStepM2 (dgc : DenseGraphCache) (dps : DenseDynState) (p : Nat)
+noncomputable def denseRowStepM2 (dgc : DenseGraphCache) (_dps : DenseDynState) (p : Nat)
     (fam : DenseFamM2) (i mult : Nat) (t : PNTree8) (gp gn : Nat) :
     Option (PNTree8 × Nat × Nat) :=
   match fam with

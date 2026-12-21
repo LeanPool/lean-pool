@@ -8,9 +8,10 @@ module
 
 public import LeanPool.Kepler.LP.GeoCore.LpCond
 
+/-! ### Section: `LpGeoPoint` -/
+
 @[expose] public section
 
-/-! ### Section: `LpGeoPoint` -/
 section
 namespace Kepler.Text.LP.GeoCore.Point
 

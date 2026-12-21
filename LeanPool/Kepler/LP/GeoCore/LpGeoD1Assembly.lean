@@ -12,9 +12,10 @@ public import LeanPool.Kepler.LP.GeoCore.LpGeoSplitFanAzim
 public import LeanPool.Kepler.LP.GeoCore.LpModelSatX
 public import LeanPool.Kepler.LP.M25.FamSupply3
 
+/-! ### Section: `LpGeoQuadSupply` -/
+
 @[expose] public section
 
-/-! ### Section: `LpGeoQuadSupply` -/
 section
 namespace Kepler.Text.LP.GeoCore.Quad
 

@@ -11,9 +11,10 @@ public import LeanPool.Kepler.Text.Fan.Polytope
 public import LeanPool.Kepler.Text.Fan.TopologyFan
 public import LeanPool.Kepler.Text.Packing.Voronoi.OmegaList
 
+/-! ### Section: `AzimCycle` -/
+
 @[expose] public section
 
-/-! ### Section: `AzimCycle` -/
 section
 /-!
 # Cyclic-Set Azimuth Cycle and Local Fan Definitions (`WRGCVDR.hl` Part 1)

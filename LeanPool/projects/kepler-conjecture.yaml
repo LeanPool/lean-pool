@@ -11,7 +11,7 @@ entry_module: LeanPool.Kepler
 authors:
   - Zhang Zhuo
 source:
-  title: The Kepler Conjecture in Lean 4
+  title: A Single-Kernel Lean 4 Formalization of the Kepler Conjecture
   authors:
     - Zhang Zhuo
   url: https://github.com/lispc/kepler-lean4/tree/a39b1d6fab61e38b9704a11701a5c4b9d022b3b2
@@ -24,9 +24,8 @@ license: MIT
 status: verified
 provenance: mix
 provenance_note: >-
-  The upstream repository credits Zhang Zhuo and documents agent workflows and
-  programmatically generated certificates. The source does not give a breakdown
-  of how the Lean proofs were written.
+  Zhang Zhuo credits AI coding agents for refactoring proofs, porting to Mathlib,
+  and writing certificate emitters in Section 7.4 of the upstream paper.
 main_declarations:
   - Kepler.Spec.the_kepler_conjecture_e2e
   - Kepler.Spec.spherePackingConstant_three_eq

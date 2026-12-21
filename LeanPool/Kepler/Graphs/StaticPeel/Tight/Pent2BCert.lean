@@ -302,7 +302,7 @@ theorem checkTree2B_bisect_eq
   exact ⟨⟨hc, hl⟩, hr⟩
 
 /-! ### b1_d3 (5 evals, batch ≤ 20) -/
-@[expose] noncomputable def dag_b1_d3 : List (Nat → List QR → List (NNode 6)) := [mkCleanDerivAdapter 0 false aB1]
+noncomputable def dag_b1_d3 : List (Nat → List QR → List (NNode 6)) := [mkCleanDerivAdapter 0 false aB1]
 noncomputable def b1_d3_t0 : LpTreeL2Plus :=
   .bisect 2 ⟨(9 : Int), 3⟩ (.bisect 1 ⟨(9 : Int), 3⟩ (.bisect 0 ⟨(9 : Int), 3⟩ (.k2t 0 []) (.k2t 0
     [])) (.quad 0 [])) (.bisect 1 ⟨(9 : Int), 3⟩ (.quad 0 []) (.k2t 0 []))
@@ -310,7 +310,7 @@ theorem cert_b1_d3 : checkLpTreeFlat56 dag_b1_d3 none [] boxFull b1_d3_t0 = true
 noncomputable abbrev tree_b1_d3 : LpTreeL2Plus := b1_d3_t0
 
 /-! ### b1_d5 (13 evals, batch ≤ 20) -/
-@[expose] noncomputable def dag_b1_d5 : List (Nat → List QR → List (NNode 6)) := [mkCleanDerivAdapter 2 false aB1]
+noncomputable def dag_b1_d5 : List (Nat → List QR → List (NNode 6)) := [mkCleanDerivAdapter 2 false aB1]
 noncomputable def b1_d5_t0 : LpTreeL2Plus :=
   .bisect 0 ⟨(9 : Int), 3⟩ (.bisect 1 ⟨(9 : Int), 3⟩ (.monoPin 4 false 0 [] (.bisect 2 ⟨(9 : Int),
     3⟩ (.k2t 0 []) (.k2t 0 []))) (.bisect 2 ⟨(9 : Int), 3⟩ (.monoPin 4 false 0 [] (.k2t 0 []))
@@ -725,7 +725,7 @@ theorem cert_b1_main : checkTree2B (evalEulerTaumAAJ aB1 cB1d cyB1d) boxPin035 b
 noncomputable abbrev tree_b1_main : LpTreeL2Plus := b1_main_t14
 
 /-! ### b2_d3 (8 evals, batch ≤ 20) -/
-@[expose] noncomputable def dag_b2_d3 : List (Nat → List QR → List (NNode 6)) := [mkCleanDerivAdapter 0 false aB2]
+noncomputable def dag_b2_d3 : List (Nat → List QR → List (NNode 6)) := [mkCleanDerivAdapter 0 false aB2]
 noncomputable def b2_d3_t0 : LpTreeL2Plus :=
   .bisect 2 ⟨(9 : Int), 3⟩ (.bisect 1 ⟨(9 : Int), 3⟩ (.bisect 0 ⟨(9 : Int), 3⟩ (.k2t 0 []) (.k2t 0
     [])) (.bisect 0 ⟨(9 : Int), 3⟩ (.k2t 0 []) (.k2t 0 []))) (.bisect 1 ⟨(9 : Int), 3⟩ (.monoPin 4
@@ -1397,7 +1397,7 @@ theorem cert_b2_main : checkTree2B (evalEulerTaumAAJ aB2 cB2d cyB2d) boxPin35 b2
 noncomputable abbrev tree_b2_main : LpTreeL2Plus := b2_main_t52
 
 /-! ### b3_d3 (4 evals, batch ≤ 20) -/
-@[expose] noncomputable def dag_b3_d3 : List (Nat → List QR → List (NNode 6)) := [mkCleanDerivAdapter 0 false aB3]
+noncomputable def dag_b3_d3 : List (Nat → List QR → List (NNode 6)) := [mkCleanDerivAdapter 0 false aB3]
 noncomputable def b3_d3_t0 : LpTreeL2Plus :=
   .bisect 2 ⟨(9 : Int), 3⟩ (.bisect 1 ⟨(9 : Int), 3⟩ (.k2t 0 []) (.k2t 0 [])) (.bisect 1 ⟨(9 : Int),
     3⟩ (.k2t 0 []) (.k2t 0 []))
@@ -1405,7 +1405,7 @@ theorem cert_b3_d3 : checkLpTreeFlat56 dag_b3_d3 none [] boxFull b3_d3_t0 = true
 noncomputable abbrev tree_b3_d3 : LpTreeL2Plus := b3_d3_t0
 
 /-! ### b3_d5 (15 evals, batch ≤ 20) -/
-@[expose] noncomputable def dag_b3_d5 : List (Nat → List QR → List (NNode 6)) := [mkCleanDerivAdapter 2 false aB3]
+noncomputable def dag_b3_d5 : List (Nat → List QR → List (NNode 6)) := [mkCleanDerivAdapter 2 false aB3]
 noncomputable def b3_d5_t0 : LpTreeL2Plus :=
   .bisect 1 ⟨(9 : Int), 3⟩ (.bisect 0 ⟨(9 : Int), 3⟩ (.monoPin 4 false 0 [] (.bisect 2 ⟨(9 : Int),
     3⟩ (.k2t 0 []) (.k2t 0 []))) (.monoPin 4 false 0 [] (.bisect 2 ⟨(9 : Int), 3⟩ (.bisect 1 ⟨(17 :
@@ -1684,7 +1684,7 @@ theorem cert_b3_main : checkTree2B (evalEulerTaumAAJ aB3 cB3 cyB3) boxPin35 b3_m
 noncomputable abbrev tree_b3_main : LpTreeL2Plus := b3_main_t32
 
 /-! ### b4_d3 (13 evals, batch ≤ 20) -/
-@[expose] noncomputable def dag_b4_d3 : List (Nat → List QR → List (NNode 6)) := [mkCleanDerivAdapter 0 false aB4]
+noncomputable def dag_b4_d3 : List (Nat → List QR → List (NNode 6)) := [mkCleanDerivAdapter 0 false aB4]
 noncomputable def b4_d3_t0 : LpTreeL2Plus :=
   .bisect 2 ⟨(9 : Int), 3⟩ (.bisect 1 ⟨(9 : Int), 3⟩ (.bisect 0 ⟨(9 : Int), 3⟩ (.monoPin 4 false 0
     [] (.k2t 0 [])) (.monoPin 4 false 0 [] (.k2t 0 []))) (.bisect 0 ⟨(9 : Int), 3⟩ (.monoPin 4 false
@@ -1695,7 +1695,7 @@ theorem cert_b4_d3 : checkLpTreeFlat56 dag_b4_d3 none [] boxFull b4_d3_t0 = true
 noncomputable abbrev tree_b4_d3 : LpTreeL2Plus := b4_d3_t0
 
 /-! ### b4_d5 (11 evals, batch ≤ 20) -/
-@[expose] noncomputable def dag_b4_d5 : List (Nat → List QR → List (NNode 6)) := [mkCleanDerivAdapter 2 false aB4]
+noncomputable def dag_b4_d5 : List (Nat → List QR → List (NNode 6)) := [mkCleanDerivAdapter 2 false aB4]
 noncomputable def b4_d5_t0 : LpTreeL2Plus :=
   .bisect 0 ⟨(9 : Int), 3⟩ (.bisect 1 ⟨(9 : Int), 3⟩ (.bisect 5 ⟨(9 : Int), 3⟩ (.quad 0 [])
     (.monoPin 4 false 0 [] (.k2t 0 []))) (.bisect 5 ⟨(9 : Int), 3⟩ (.quad 0 []) (.bisect 2 ⟨(9 :
@@ -1705,7 +1705,7 @@ theorem cert_b4_d5 : checkLpTreeFlat56 dag_b4_d5 none [] boxPin3 b4_d5_t0 = true
 noncomputable abbrev tree_b4_d5 : LpTreeL2Plus := b4_d5_t0
 
 /-! ### b4_d4 (25 evals, batch ≤ 20) -/
-@[expose] noncomputable def dag_b4_d4 : List (Nat → List QR → List (NNode 6)) := [mkCleanDerivAdapter 1 false aB4]
+noncomputable def dag_b4_d4 : List (Nat → List QR → List (NNode 6)) := [mkCleanDerivAdapter 1 false aB4]
 noncomputable def b4_d4_x0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(9 : Int), 3⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(2 : Int), 0⟩⟩
 noncomputable def b4_d4_t0 : LpTreeL2Plus :=
   .bisect 0 ⟨(9 : Int), 3⟩ (.bisect 1 ⟨(9 : Int), 3⟩ (.bisect 0 ⟨(17 : Int), 7⟩ (.k2t 0 []) (.k2t 0

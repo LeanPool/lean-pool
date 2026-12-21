@@ -984,27 +984,27 @@ theorem evalRestDerivAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
         have hfk1 : (fin6Of k1).val = k1 := by unfold fin6Of; exact Nat.mod_eq_of_lt hk1
         have hfk2 : (fin6Of k2).val = k2 := by unfold fin6Of; exact Nat.mod_eq_of_lt hk2
         by_cases c1 : axis.val < k1
-        · rw [if_pos c1] at ht
+        · rw [ite_eq_left c1] at ht
           by_cases c2 : k1 < k2
-          · rw [if_pos c2] at ht; obtain ⟨e0, hr⟩ := Prod.mk.inj ht; obtain ⟨e1, e2⟩ := Prod.mk.inj
+          · rw [ite_eq_left c2] at ht; obtain ⟨e0, hr⟩ := Prod.mk.inj ht; obtain ⟨e1, e2⟩ := Prod.mk.inj
             hr
             exact Or.inl ⟨Fin.ext e0, Fin.ext (hfk1.trans e1), Fin.ext (hfk2.trans e2)⟩
-          · rw [if_neg c2] at ht; obtain ⟨e0, hr⟩ := Prod.mk.inj ht; obtain ⟨e1, e2⟩ := Prod.mk.inj
+          · rw [ite_eq_right c2] at ht; obtain ⟨e0, hr⟩ := Prod.mk.inj ht; obtain ⟨e1, e2⟩ := Prod.mk.inj
             hr
             exact Or.inr (Or.inl ⟨Fin.ext e0, Fin.ext (hfk1.trans e2), Fin.ext (hfk2.trans e1)⟩)
-        · rw [if_neg c1] at ht
+        · rw [ite_eq_right c1] at ht
           by_cases c3 : k2 < k1
-          · rw [if_pos c3] at ht; obtain ⟨e0, hr⟩ := Prod.mk.inj ht; obtain ⟨e1, e2⟩ := Prod.mk.inj
+          · rw [ite_eq_left c3] at ht; obtain ⟨e0, hr⟩ := Prod.mk.inj ht; obtain ⟨e1, e2⟩ := Prod.mk.inj
             hr
             exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨Fin.ext e2, Fin.ext (hfk1.trans e1),
               Fin.ext (hfk2.trans e0)⟩))))
-          · rw [if_neg c3] at ht
+          · rw [ite_eq_right c3] at ht
             by_cases c4 : axis.val < k2
-            · rw [if_pos c4] at ht; obtain ⟨e0, hr⟩ := Prod.mk.inj ht; obtain ⟨e1, e2⟩ :=
+            · rw [ite_eq_left c4] at ht; obtain ⟨e0, hr⟩ := Prod.mk.inj ht; obtain ⟨e1, e2⟩ :=
               Prod.mk.inj hr
               exact Or.inr (Or.inr (Or.inl ⟨Fin.ext e1, Fin.ext (hfk1.trans e0), Fin.ext (hfk2.trans
                 e2)⟩))
-            · rw [if_neg c4] at ht; obtain ⟨e0, hr⟩ := Prod.mk.inj ht; obtain ⟨e1, e2⟩ :=
+            · rw [ite_eq_right c4] at ht; obtain ⟨e0, hr⟩ := Prod.mk.inj ht; obtain ⟨e1, e2⟩ :=
               Prod.mk.inj hr
               exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨Fin.ext e2, Fin.ext (hfk1.trans e0),
                 Fin.ext (hfk2.trans e1)⟩))))

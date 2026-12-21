@@ -10,9 +10,10 @@ public import LeanPool.Kepler.LP.GeoCore.LpGeoYBridge
 public import LeanPool.Kepler.Text.Capstone
 public import LeanPool.Kepler.Text.Local.DihedralBridge
 
+/-! ### Section: `LpGeoStdNonlin` -/
+
 @[expose] public section
 
-/-! ### Section: `LpGeoStdNonlin` -/
 section
 namespace Kepler.Text.LP.GeoCore.StdNonlin
 

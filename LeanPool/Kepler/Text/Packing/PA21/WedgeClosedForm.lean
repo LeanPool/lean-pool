@@ -10,9 +10,10 @@ public import LeanPool.Kepler.Geom.LuneVolume
 public import LeanPool.Kepler.Geom.WedgeVolume
 public import LeanPool.Kepler.Text.Packing.PA21.ConvexBisector
 
+/-! ### Section: `Mcell2Split` -/
+
 @[expose] public section
 
-/-! ### Section: `Mcell2Split` -/
 section
 namespace Kepler.Text
 

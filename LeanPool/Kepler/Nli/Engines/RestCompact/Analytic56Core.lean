@@ -429,7 +429,7 @@ noncomputable def mulAJ1_5 (A : AJ) (VA : SI) (PA : FG) (bv bg bvb bp bh : SI) :
     (siMul56K x1 (siSubK (siSubK S (siDblK x1)) (siAddK (siDblK x4) x4)))
 
 noncomputable def mkDx0A (y0 y1 y2 y3 y4 y5 x0 x1 x2 x3 x4 x5 X0 X1 X2 X3 X4 X5 S
-    y10 y20 y21 y30 y31 y32 y40 y41 y42 y43 y50 y51 y52 y53 y54 : SI) : AJ :=
+    _y10 _y20 _y21 y30 y31 y32 _y40 y41 y42 y43 _y50 y51 y52 y53 _y54 : SI) : AJ :=
   let v := mkDxV x3 x2 x4 x0 x5 x1 S
   let d0 := siNegK (siDblK x3)
   let d1 := siSubK (siAddK (x3) (x4)) (x5)
@@ -451,7 +451,7 @@ noncomputable def mkDx0A (y0 y1 y2 y3 y4 y5 x0 x1 x2 x3 x4 x5 X0 X1 X2 X3 X4 X5 
        .zero, siNegK y51, y52, y53, .zero, siDblK D5⟩⟩
 
 noncomputable def mkDx1A (y0 y1 y2 y3 y4 y5 x0 x1 x2 x3 x4 x5 X0 X1 X2 X3 X4 X5 S
-    y10 y20 y21 y30 y31 y32 y40 y41 y42 y43 y50 y51 y52 y53 y54 : SI) : AJ :=
+    _y10 _y20 _y21 y30 _y31 y32 y40 y41 y42 y43 y50 _y51 y52 _y53 y54 : SI) : AJ :=
   let v := mkDxV x4 x0 x5 x1 x3 x2 S
   let d0 := siSubK (siAddK (x3) (x4)) (x5)
   let d1 := siNegK (siDblK x4)
@@ -473,7 +473,7 @@ noncomputable def mkDx1A (y0 y1 y2 y3 y4 y5 x0 x1 x2 x3 x4 x5 X0 X1 X2 X3 X4 X5 
        siNegK y50, .zero, y52, .zero, y54, siDblK D5⟩⟩
 
 noncomputable def mkDx2A (y0 y1 y2 y3 y4 y5 x0 x1 x2 x3 x4 x5 X0 X1 X2 X3 X4 X5 S
-    y10 y20 y21 y30 y31 y32 y40 y41 y42 y43 y50 y51 y52 y53 y54 : SI) : AJ :=
+    _y10 _y20 _y21 y30 y31 _y32 y40 y41 _y42 _y43 y50 y51 y52 y53 y54 : SI) : AJ :=
   let v := mkDxV x5 x0 x4 x2 x3 x1 S
   let d0 := siSubK (siAddK (x3) (x5)) (x4)
   let d1 := siSubK (siAddK (x4) (x5)) (x3)
@@ -495,7 +495,7 @@ noncomputable def mkDx2A (y0 y1 y2 y3 y4 y5 x0 x1 x2 x3 x4 x5 X0 X1 X2 X3 X4 X5 
        y50, y51, siNegK (siDblK y52), y53, y54, siSubK (siDblK D5) (siDblK (siDblK (siDblK X5)))⟩⟩
 
 noncomputable def mkDx3A (y0 y1 y2 y3 y4 y5 x0 x1 x2 x3 x4 x5 X0 X1 X2 X3 X4 X5 S
-    y10 y20 y21 y30 y31 y32 y40 y41 y42 y43 y50 y51 y52 y53 y54 : SI) : AJ :=
+    y10 y20 y21 y30 _y31 _y32 y40 y41 _y42 _y43 y50 _y51 y52 _y53 y54 : SI) : AJ :=
   let v := mkDxV x0 x1 x2 x3 x4 x5 S
   let d0 := siSubK (siAddK (siAddK (siAddK (x1) (x2)) (x4)) (x5)) (siAddK (siDblK x0) (siDblK x3))
   let d1 := siSubK (siAddK (x0) (x4)) (x2)
@@ -517,7 +517,7 @@ noncomputable def mkDx3A (y0 y1 y2 y3 y4 y5 x0 x1 x2 x3 x4 x5 X0 X1 X2 X3 X4 X5 
        y50, .zero, y52, .zero, siNegK y54, siDblK D5⟩⟩
 
 noncomputable def mkDx4A (y0 y1 y2 y3 y4 y5 x0 x1 x2 x3 x4 x5 X0 X1 X2 X3 X4 X5 S
-    y10 y20 y21 y30 y31 y32 y40 y41 y42 y43 y50 y51 y52 y53 y54 : SI) : AJ :=
+    y10 y20 y21 y30 y31 _y32 _y40 y41 _y42 _y43 _y50 y51 y52 y53 _y54 : SI) : AJ :=
   let v := mkDxV x1 x2 x0 x4 x5 x3 S
   let d0 := siSubK (siAddK (x1) (x3)) (x2)
   let d1 := siSubK (siAddK (siAddK (siAddK (x0) (x2)) (x3)) (x5)) (siAddK (siDblK x1) (siDblK x4))
@@ -539,7 +539,7 @@ noncomputable def mkDx4A (y0 y1 y2 y3 y4 y5 x0 x1 x2 x3 x4 x5 X0 X1 X2 X3 X4 X5 
        .zero, y51, y52, siNegK y53, .zero, siDblK D5⟩⟩
 
 noncomputable def mkDx5A (y0 y1 y2 y3 y4 y5 x0 x1 x2 x3 x4 x5 X0 X1 X2 X3 X4 X5 S
-    y10 y20 y21 y30 y31 y32 y40 y41 y42 y43 y50 y51 y52 y53 y54 : SI) : AJ :=
+    y10 y20 y21 y30 _y31 y32 _y40 y41 y42 y43 _y50 _y51 y52 _y53 _y54 : SI) : AJ :=
   let v := mkDxV x2 x0 x1 x5 x3 x4 S
   let d0 := siSubK (siAddK (x2) (x3)) (x1)
   let d1 := siSubK (siAddK (x2) (x4)) (x0)
@@ -639,7 +639,7 @@ noncomputable def mulDxBy2Term (_box : SBox56) (cfg : RestFormulaCfg) (axis k : 
   let lmk := cfg.lmMask k
   -- f(y_k, y_a) = y_k * (diffC_core(y_k, y_a) + (if k=0 then cB*y_a else 0) - (if a=0 then cB*y_k else 0))
   -- Exact value, grad, box-grad, box-hess for the 2-var polynomial!
-  let (dV, dgK, dgA, dhKK, dhKA, dhAA, dpK, dpA) :=
+  let (dV, dgK, dgA, _dhKK, dhKA, _dhAA, dpK, dpA) :=
     let g0q := siMul56K aGchi0 gQ
     let g1q := siMul56K aGchi1 gQ
     let (v0, gk0, ga0, hkk0, hka0, haa0, pk0, pa0) :=

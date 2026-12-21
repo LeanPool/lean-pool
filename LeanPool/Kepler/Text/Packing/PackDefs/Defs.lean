@@ -26,9 +26,10 @@ public import Mathlib.SetTheory.Cardinal.Finite
 public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.NormNum.RealSqrt
 
+/-! ### Section: `PackingJGXZYGW` -/
+
 @[expose] public section
 
-/-! ### Section: `PackingJGXZYGW` -/
 section
 namespace Kepler.Text
 

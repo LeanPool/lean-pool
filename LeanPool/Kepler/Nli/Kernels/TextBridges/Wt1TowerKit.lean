@@ -8,9 +8,10 @@ module
 
 public import LeanPool.Kepler.Nli.Banks.Rest.NliBanks8
 
+/-! ### Section: `Wt1TowerKit` -/
+
 @[expose] public section
 
-/-! ### Section: `Wt1TowerKit` -/
 section
 namespace Kepler.Text
 open Kepler.NliBanks12

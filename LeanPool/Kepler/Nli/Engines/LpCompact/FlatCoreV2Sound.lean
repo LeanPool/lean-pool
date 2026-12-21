@@ -238,7 +238,8 @@ private theorem rowSum_bound {box : SBox56} {b : CBox6} (hb : SBoxOk box b)
     rw [Finset.sum_div]
     refine le_trans (Finset.abs_sum_le_sum_abs _ _) (Finset.sum_le_sum fun k _ => ?_)
     cases hk : box.a.get k
-    · simp [sBoxOk_inactive_delta_zero hb hx hk]; positivity
+    · rw [sBoxOk_inactive_delta_zero hb hx hk, zero_mul, abs_zero]
+      positivity
     · rw [abs_mul]
       have hd := sBoxOk_delta_bound hb hx k
       have he := siMem_wAbs (box.w.get k) (h.e_mem i k hi hk ξ hξ)
@@ -356,7 +357,8 @@ private theorem gradSum56_bound {box : SBox56} {b : CBox6} (hb : SBoxOk box b)
     rw [Finset.sum_div]
     refine le_trans (Finset.abs_sum_le_sum_abs _ _) (Finset.sum_le_sum fun i _ => ?_)
     cases hi : box.a.get i
-    · simp [sBoxOk_inactive_delta_zero hb hx hi]; positivity
+    · rw [sBoxOk_inactive_delta_zero hb hx hi, zero_mul, abs_zero]
+      positivity
     · rw [abs_mul]
       have hd := sBoxOk_delta_bound hb hx i
       have hgi : siMem (g.get i) (partial1 i f (boxMidV2 b)) := by rw [← hg i]; exact h.g_mem i hi
@@ -1323,10 +1325,11 @@ theorem sActiveEncl_mulS {box : SBox56} {b : CBox6} (hb : SBoxOk box b)
       split
       · exact siMem_add (siMem_mul56 (hB.g_mem i hi) (hA.g_mem j hj)) (siMem_mul56 (hA.g_mem i hi)
         (hB.g_mem j hj))
-      · have hsym : partial1 i fb (boxMidV2 b) * partial1 j fa (boxMidV2 b) + partial1 i fa
-        (boxMidV2 b) * partial1 j fb (boxMidV2 b) =
-            partial1 j fb (boxMidV2 b) * partial1 i fa (boxMidV2 b) + partial1 j fa (boxMidV2 b) *
-              partial1 i fb (boxMidV2 b) := by ring
+      · have hsym :
+            partial1 i fb (boxMidV2 b) * partial1 j fa (boxMidV2 b) +
+                  partial1 i fa (boxMidV2 b) * partial1 j fb (boxMidV2 b) =
+                partial1 j fb (boxMidV2 b) * partial1 i fa (boxMidV2 b) +
+                  partial1 j fa (boxMidV2 b) * partial1 i fb (boxMidV2 b) := by ring
         rw [hsym]
         exact siMem_add (siMem_mul56 (hB.g_mem j hj) (hA.g_mem i hi)) (siMem_mul56 (hA.g_mem j hj)
           (hB.g_mem i hi))
@@ -1340,10 +1343,12 @@ theorem sActiveEncl_mulS {box : SBox56} {b : CBox6} (hb : SBoxOk box b)
       rw [sMulFullH_get box.a _ _ _ _ sHessZero be hi hj, hp2 ξ hξ i j, sActiveEncl_lin_p2 hA hi hj
         hξ]
       have hVA := sVB56Spec_mem hb hA hξ
-      have hAi : siMem (ag.get i) (partial1 i fa ξ) := by rw [hA.lin_ok av ag rfl i hi ξ hξ]; exact
-        hA.g_mem i hi
-      have hAj : siMem (ag.get j) (partial1 j fa ξ) := by rw [hA.lin_ok av ag rfl j hj ξ hξ]; exact
-        hA.g_mem j hj
+      have hAi : siMem (ag.get i) (partial1 i fa ξ) := by
+        rw [hA.lin_ok av ag rfl i hi ξ hξ]
+        exact hA.g_mem i hi
+      have hAj : siMem (ag.get j) (partial1 j fa ξ) := by
+        rw [hA.lin_ok av ag rfl j hj ξ hξ]
+        exact hA.g_mem j hj
       have hBi := sPB56Spec_mem hb hB hξ i hi
       have hBj := sPB56Spec_mem hb hB hξ j hj
       split
@@ -1375,10 +1380,12 @@ theorem sActiveEncl_mulS {box : SBox56} {b : CBox6} (hb : SBoxOk box b)
       have hVB := sVB56Spec_mem hb hB hξ
       have hAi := sPB56Spec_mem hb hA hξ i hi
       have hAj := sPB56Spec_mem hb hA hξ j hj
-      have hBi : siMem (bg.get i) (partial1 i fb ξ) := by rw [hB.lin_ok bv bg rfl i hi ξ hξ]; exact
-        hB.g_mem i hi
-      have hBj : siMem (bg.get j) (partial1 j fb ξ) := by rw [hB.lin_ok bv bg rfl j hj ξ hξ]; exact
-        hB.g_mem j hj
+      have hBi : siMem (bg.get i) (partial1 i fb ξ) := by
+        rw [hB.lin_ok bv bg rfl i hi ξ hξ]
+        exact hB.g_mem i hi
+      have hBj : siMem (bg.get j) (partial1 j fb ξ) := by
+        rw [hB.lin_ok bv bg rfl j hj ξ hξ]
+        exact hB.g_mem j hj
       split
       · rw [sHessZero_get, show (0 : ℝ) * fa ξ = 0 * 0 by ring]
         exact siMem_add (siMem_add (siMem_mul56 siMem_zero siMem_zero) (siMem_mul56 hBi hAj))
@@ -1694,17 +1701,25 @@ noncomputable def evalV2Fun (evalLit7 : NNode 6 → Option ((Fin 6 → ℝ) → 
   match nd.op with
   | 0 => some (fun _ => (qrToQ nd.p0 : ℝ))
   | 1 => if h : nd.a < 6 then some (fun x => x ⟨nd.a, h⟩) else none
-  | 2 => match idxGetG prevF nd.a, idxGetG prevF nd.b with | some fa, some fb => some (fun x => fa x
-    + fb x) | _, _ => none
-  | 3 => match idxGetG prevF nd.a, idxGetG prevF nd.b with | some fa, some fb => some (fun x => fa x
-    - fb x) | _, _ => none
-  | 4 => match idxGetG prevF nd.a, idxGetG prevF nd.b with | some fa, some fb => some (fun x => fa x
-    * fb x) | _, _ => none
+  | 2 =>
+      match idxGetG prevF nd.a, idxGetG prevF nd.b with
+      | some fa, some fb => some (fun x => fa x + fb x)
+      | _, _ => none
+  | 3 =>
+      match idxGetG prevF nd.a, idxGetG prevF nd.b with
+      | some fa, some fb => some (fun x => fa x - fb x)
+      | _, _ => none
+  | 4 =>
+      match idxGetG prevF nd.a, idxGetG prevF nd.b with
+      | some fa, some fb => some (fun x => fa x * fb x)
+      | _, _ => none
   | 5 => match idxGetG prevF nd.a with | some fa => some (fun x => (fa x)⁻¹) | none => none
   | 6 => match idxGetG prevF nd.a with | some fa => some (fun x => Real.sqrt (fa x)) | none => none
   | 7 => evalLit7 nd
-  | 11 => match idxGetG prevF nd.a with | some fa => some (fun x => Real.arctan (fa x)) | none =>
-    none
+  | 11 =>
+      match idxGetG prevF nd.a with
+      | some fa => some (fun x => Real.arctan (fa x))
+      | none => none
   | _ => none
 
 noncomputable def foldV2 (evalLit7 : NNode 6 → Option ((Fin 6 → ℝ) → ℝ)) :

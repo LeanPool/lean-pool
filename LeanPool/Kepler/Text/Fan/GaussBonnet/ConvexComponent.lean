@@ -22,7 +22,7 @@ fan is convex (`isConvex_component_yfan`).
 
 namespace Kepler.Text.Fan.GaussBonnet
 
-open Kepler.Geom Kepler.Text Kepler.Text.Fan Set Classical
+open Kepler.Geom Kepler.Text Kepler.Text.Fan Set
 open scoped Topology BigOperators
 
 /-! ## Section 3: The Master Lemma (`Convex ℝ U` for every connected component of `yfan`) -/
@@ -32,6 +32,7 @@ theorem polygonal_connected_of_isOpen {U : Set V3} (hopen : IsOpen U) (hconn : I
     {a b : V3} (ha : a ∈ U) (hb : b ∈ U) :
     ∃ (m : ℕ) (p : ℕ → V3), p 0 = a ∧ p m = b ∧
       ∀ i < m, segment ℝ (p i) (p (i + 1)) ⊆ U := by
+  classical
   let R : Set V3 := {x ∈ U | ∃ (m : ℕ) (p : ℕ → V3), p 0 = a ∧ p m = x ∧
     ∀ i < m, segment ℝ (p i) (p (i + 1)) ⊆ U}
   have haR : a ∈ R := ⟨ha, 0, fun _ => a, rfl, rfl, fun _ hi => absurd hi (Nat.not_lt_zero _)⟩
@@ -360,7 +361,9 @@ private lemma semicircle_init_mem {V : Set V3} {E : Set (Set V3)}
         by field_simp, rfl⟩
     have hsc : Real.cos (Real.pi * t) • e3 + Real.sin (Real.pi * t) • e1 =
         (k1 + k2) • ((k1 / (k1 + k2)) • a + (k2 / (k1 + k2)) • c) := by
-      have h1 : k1 * ‖a‖ + k2 * αc = Real.cos (Real.pi * t) := by simp only [k1, rem]; field_simp;
+      have h1 : k1 * ‖a‖ + k2 * αc = Real.cos (Real.pi * t) := by
+        simp only [k1, rem]
+        field_simp
         ring
       have h2 : k2 * ‖cperp‖ = Real.sin (Real.pi * t) := by
         simp only [k2]; exact div_mul_cancel₀ _ hcp_ne
@@ -587,7 +590,8 @@ theorem not_neg_mem_of_two_segments {V : Set V3} {E : Set (Set V3)}
         de1, de2, de12, dotV_comm e2 e1]
       linear_combination Real.sin_sq_add_cos_sq θstar
     have hdn_ne : n ≠ 0 := fun h => by rw [h, dotV_zero_left] at hdn; norm_num at hdn
-    have hduθ3 : dotV uθ e3 = 0 := by simp only [uθ, dotV_add_left, dotV_smul_left, de13, de23];
+    have hduθ3 : dotV uθ e3 = 0 := by
+      simp only [uθ, dotV_add_left, dotV_smul_left, de13, de23]
       ring
     have hdn3 : dotV n e3 = 0 := by simp only [n, dotV_sub_left, dotV_smul_left, de13, de23]; ring
     have hdnuθ : dotV n uθ = 0 := by

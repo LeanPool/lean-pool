@@ -59,7 +59,9 @@ theorem setOfComponents_shift (H : Hypermap α) :
     exact exists_congr fun p => exists_congr fun n =>
       and_congr Iff.rfl <| and_congr Iff.rfl <| by
         rw [H.isPath_iff, H.shift.isPath_iff]
-        exact forall_congr' fun _ => forall_congr' fun _ => by show (_ ∨ _ ∨ _) ↔ (_ ∨ _ ∨ _); tauto
+        exact forall_congr' fun _ => forall_congr' fun _ => by
+          change (_ ∨ _ ∨ _) ↔ (_ ∨ _ ∨ _)
+          tauto
   ext u
   exact ⟨fun ⟨x, hx, h⟩ => ⟨x, hx, (hcc x).symm.trans h⟩,
     fun ⟨x, hx, h⟩ => ⟨x, hx, (hcc x).trans h⟩⟩
@@ -67,7 +69,7 @@ theorem setOfComponents_shift (H : Hypermap α) :
 theorem planarIndex_shift (H : Hypermap α) : H.planarIndex = H.shift.planarIndex := by
   unfold planarIndex numberOfComponents
   rw [H.setOfComponents_shift]
-  show (H.numberOfEdges : ℤ) + H.numberOfNodes + H.numberOfFaces - H.darts.card - _ =
+  change (H.numberOfEdges : ℤ) + H.numberOfNodes + H.numberOfFaces - H.darts.card - _ =
     (H.numberOfNodes : ℤ) + H.numberOfFaces + H.numberOfEdges - H.darts.card - _
   omega
 
@@ -153,20 +155,30 @@ theorem edgeSet_walkup (H : Hypermap α) {x : α} (hx : x ∈ H.darts) :
     have h7 : H.nodeMap x ∉ H.edge y := fun hc => h5 (H.edge_eq_of_mem hc)
     obtain ⟨horbit, h8⟩ := H.walkup_first_edge_eq hx h6 h7
     refine ⟨⟨y, Finset.mem_erase.mpr ⟨fun h => h4 (h ▸ rfl), hy⟩, horbit.symm⟩,
-      fun hc => h7 (by show _ ∈ orbitMap H.edgeMap y; rw [hc]; exact (H.edgeWalkup x).mem_edge_self
-        _),
-      fun hc => h8 (by show _ ∈ orbitMap H.edgeMap y; rw [hc]; exact (H.edgeWalkup x).mem_edge_self
-        _)⟩
+      fun hc => h7 (by
+        change _ ∈ orbitMap H.edgeMap y
+        rw [hc]
+        exact (H.edgeWalkup x).mem_edge_self _),
+      fun hc => h8 (by
+        change _ ∈ orbitMap H.edgeMap y
+        rw [hc]
+        exact (H.edgeWalkup x).mem_edge_self _)⟩
   · rintro ⟨⟨y, hy, rfl⟩, h4, h5⟩
     obtain ⟨hyx, hyD⟩ := Finset.mem_erase.mp hy
     obtain ⟨horbit, h8, h9⟩ := H.walkup_second_edge_eq hx hyD hyx
       (fun hc => h4 ((H.edgeWalkup x).edge_eq_of_mem hc))
       (fun hc => h5 ((H.edgeWalkup x).edge_eq_of_mem hc))
     refine ⟨⟨y, hyD, horbit⟩,
-      fun hc => h8 (by rw [horbit]; show _ ∈ orbitMap (H.edgeWalkup x).edgeMap y; rw [hc]; exact
-        H.mem_edge_self _),
-      fun hc => h9 (by rw [horbit]; show _ ∈ orbitMap (H.edgeWalkup x).edgeMap y; rw [hc]; exact
-        H.mem_edge_self _)⟩
+      fun hc => h8 (by
+        rw [horbit]
+        change _ ∈ orbitMap (H.edgeWalkup x).edgeMap y
+        rw [hc]
+        exact H.mem_edge_self _),
+      fun hc => h9 (by
+        rw [horbit]
+        change _ ∈ orbitMap (H.edgeWalkup x).edgeMap y
+        rw [hc]
+        exact H.mem_edge_self _)⟩
 
 theorem PermutesOn.mem_iff_orbitMap_mem_setOfOrbits {α : Type*} {p : Equiv.Perm α} {s : Finset α}
     (hp : PermutesOn p s) (x : α) : x ∈ s ↔ orbitMap p x ∈ setOfOrbits s p :=
@@ -419,8 +431,9 @@ theorem edge_split (H : Hypermap α) {x : α} (hx : x ∈ H.darts) (hsplit : H.I
   have hk1 : k + 1 < (H.edge x).ncard := by
     by_contra hge
     exact hnd.2.2 ((Perm_apply_eq_self_iff_symm _ _).mpr
-      (show H.faceMap⁻¹ x = x by rw [hfk, (by omega : k + 1 = (H.edge x).ncard)]; exact
-        H.edgeMap_pow_card_edge x))
+      (show H.faceMap⁻¹ x = x by
+        rw [hfk, (by omega : k + 1 = (H.edge x).ncard)]
+        exact H.edgeMap_pow_card_edge x))
   have hinj := (injOrbit_iff_pairwise _ _ _).mp
     (H.edgeMap_permutes.injOrbit_of_lt_ncard (show (H.edge x).ncard - 1 < (H.edge x).ncard by
       omega))
@@ -483,7 +496,7 @@ theorem edgeWalkup_edgeMap_eq_iff (H : Hypermap α) (x z w : α) :
     (H.edgeWalkup x).edgeMap z = w ↔
       (Equiv.swap x (H.nodeMap x) * H.nodeMap)
         ((Equiv.swap x (H.faceMap x) * H.faceMap) w) = z := by
-  show ((Equiv.swap x (H.faceMap x) * H.faceMap)⁻¹ *
+  change ((Equiv.swap x (H.faceMap x) * H.faceMap)⁻¹ *
     (Equiv.swap x (H.nodeMap x) * H.nodeMap)⁻¹) z = w ↔ _
   rw [Equiv.Perm.mul_apply, Perm_inv_apply_inv_apply_iff]
 
@@ -511,16 +524,18 @@ theorem nodeMap_eq_of_edgeMap_faceMap_eq {α : Type*} [DecidableEq α] {H1 H2 : 
 theorem edge_degenerate_walkup_first_eq (H : Hypermap α) {x : α} (hx : x ∈ H.darts)
     (h : H.edgeMap x = x) : H.nodeWalkup x = H.edgeWalkup x := by
   have hE : (H.nodeWalkup x).edgeMap = (H.edgeWalkup x).edgeMap :=
-    (show Equiv.swap x (H.edgeMap x) * H.edgeMap = H.edgeMap by rw [h, Equiv.swap_self]; exact
-      one_mul _).trans
+    (show Equiv.swap x (H.edgeMap x) * H.edgeMap = H.edgeMap by
+      rw [h, Equiv.swap_self]
+      exact one_mul _).trans
       (Equiv.ext fun y => H.edge_degenerate_walkup_edgeMap hx h y).symm
   exact Hypermap.ext' rfl hE (nodeMap_eq_of_edgeMap_faceMap_eq hE rfl) rfl
 
 theorem edge_degenerate_walkup_second_eq (H : Hypermap α) {x : α} (hx : x ∈ H.darts)
     (h : H.edgeMap x = x) : H.faceWalkup x = H.edgeWalkup x := by
   have hE : (H.faceWalkup x).edgeMap = (H.edgeWalkup x).edgeMap :=
-    (show Equiv.swap x (H.edgeMap x) * H.edgeMap = H.edgeMap by rw [h, Equiv.swap_self]; exact
-      one_mul _).trans
+    (show Equiv.swap x (H.edgeMap x) * H.edgeMap = H.edgeMap by
+      rw [h, Equiv.swap_self]
+      exact one_mul _).trans
       (Equiv.ext fun y => H.edge_degenerate_walkup_edgeMap hx h y).symm
   have hF : (H.faceWalkup x).faceMap = (H.edgeWalkup x).faceMap := by
     have h1 := (H.faceWalkup x).edgeMap_mul_nodeMap
@@ -542,12 +557,12 @@ theorem degenerate_walkup_first_eq (H : Hypermap α) {x : α} (hx : x ∈ H.dart
   · exact H.edge_degenerate_walkup_first_eq hx he
   · have h2 := H.shift.edge_degenerate_walkup_second_eq hx hn
     change ((H.shift.shift.shift).edgeWalkup x).shift = _ at h2; rw [H.shift_cycle] at h2
-    show (H.shift.edgeWalkup x).shift.shift = H.edgeWalkup x
+    change (H.shift.edgeWalkup x).shift.shift = H.edgeWalkup x
     rw [← h2, (H.edgeWalkup x).shift_cycle]
   · have h2 := H.shift.shift.edge_degenerate_walkup_third_eq hx hf
     change ((H.shift.shift.shift).edgeWalkup x).shift.shift =
       ((H.shift.shift.shift.shift).edgeWalkup x).shift at h2; rw [H.shift_cycle] at h2
-    show (H.shift.edgeWalkup x).shift.shift = H.edgeWalkup x
+    change (H.shift.edgeWalkup x).shift.shift = H.edgeWalkup x
     rw [← h2, (H.edgeWalkup x).shift_cycle]
 
 theorem degenerate_walkup_second_eq (H : Hypermap α) {x : α} (hx : x ∈ H.darts)
@@ -559,11 +574,11 @@ theorem degenerate_walkup_second_eq (H : Hypermap α) {x : α} (hx : x ∈ H.dar
     have h5 := congrArg Hypermap.shift h2
     change (H.shift.shift.edgeWalkup x).shift.shift.shift = _ at h5
     rw [(H.shift.shift.edgeWalkup x).shift_cycle] at h5
-    show (H.shift.shift.edgeWalkup x).shift = H.edgeWalkup x
+    change (H.shift.shift.edgeWalkup x).shift = H.edgeWalkup x
     rw [h5, (H.edgeWalkup x).shift_cycle]
   · have h2 := H.shift.shift.edge_degenerate_walkup_first_eq hx hf
     change ((H.shift.shift.shift).edgeWalkup x).shift.shift = _ at h2; rw [H.shift_cycle] at h2
-    show (H.shift.shift.edgeWalkup x).shift = H.edgeWalkup x
+    change (H.shift.shift.edgeWalkup x).shift = H.edgeWalkup x
     rw [← h2, (H.edgeWalkup x).shift_cycle]
 
 end Hypermap
@@ -635,8 +650,8 @@ private theorem ncard_succ_of_sdiff_pair {β : Type*} {s t : Set β} {a b c : β
   have hcard := congrArg Set.ncard h
   rw [ncard_diff_singleton_mem ha hs, ncard_diff_pair_mem hbc hb hc ht] at hcard
   have := ncard_pos_of_mem hs ha
-  have h2 : 2 ≤ t.ncard := by simpa [Set.ncard_pair hbc] using Set.ncard_le_ncard (Set.pair_subset
-    hb hc) ht
+  have h2 : 2 ≤ t.ncard := by
+    simpa [Set.ncard_pair hbc] using Set.ncard_le_ncard (Set.pair_subset hb hc) ht
   omega
 
 private theorem singleton_not_mem_walkup_edgeSet (H : Hypermap α) (x : α) :

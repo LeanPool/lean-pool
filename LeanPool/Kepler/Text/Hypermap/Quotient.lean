@@ -7,6 +7,8 @@ module
 
 public import LeanPool.Kepler.Text.Hypermap.Moebius
 
+/-! # Hypermap loops, atoms, and quotients -/
+
 @[expose] public section
 
 /-! ### Section: `Loops` (Part 2: Hypermap Loop & Atom Theory) -/
@@ -41,15 +43,18 @@ theorem first_last_step_exclusive (H : Hypermap α) (L : Loop α) (p : ℕ → �
     · have hG17 := (H.nodeMap_inverse_representation _ _).mpr hB
       have hG18 := H.isInjContour_shiftPath hinj 1 (by omega)
       have hG20 : shiftPath p 1 (k - 1) = L.pathOf (p k) 0 := by
-        rw [hG15]; show p (1 + (k - 1)) = p k; rw [show 1 + (k - 1) = k by omega]
+        rw [hG15]
+        change p (1 + (k - 1)) = p k
+        rw [show 1 + (k - 1) = k by omega]
       have hdisj : ∀ j, 0 < j → j ≤ L.preCard → ∀ i ≤ k - 1, L.pathOf (p k) j ≠ shiftPath p 1 i :=
         by
         intro j hj0 hjn i hik heq
         rcases eq_or_lt_of_le hik with rfl | hilt
         · exact ((H.isInjContour_iff _ _).mp hG16).2 j 0 hjn hj0 (heq.trans hG20).symm
         · exact hG6 (i + 1) (by omega) (by omega)
-            (Loop.mem_pathSupport.mpr ⟨j, hjn, heq.trans (by show p (1 + i) = p (i + 1); congr 1;
-              omega)⟩)
+            (Loop.mem_pathSupport.mpr ⟨j, hjn, heq.trans (by
+              change p (1 + i) = p (i + 1)
+              rw [Nat.add_comm 1 i])⟩)
       obtain ⟨g, hg0, hgm, hginj, hg1, hg2⟩ := H.concatenate_two_contours hG18 hG16 hG20 hdisj
       obtain ⟨j, hjn, hjeq⟩ := Loop.mem_pathSupport.mp hG4
       have hG30 : j < L.preCard := lt_of_le_of_ne hjn fun h => by
@@ -182,7 +187,7 @@ theorem not_exists_face_step_contour_meeting_node (H : Hypermap α) (L : Loop α
       exact hmin2 (l + 1) (by omega) ⟨by omega, hwd ▸ (hg2 (l + 1) (by omega) ▸ hmem)⟩
   have hgdt : g (d + t) = H.nodeMap.symm (g (d + t - 1)) := by
     rw [hgm, show d + t - 1 = d + (t - 1) by omega, hg2 (t - 1) (by omega)]
-    show (H.nodeMap.symm ^ t) (w d) = H.nodeMap.symm ((H.nodeMap.symm ^ (t - 1)) (w d))
+    change (H.nodeMap.symm ^ t) (w d) = H.nodeMap.symm ((H.nodeMap.symm ^ (t - 1)) (w d))
     conv_lhs => rw [show t = (t - 1) + 1 by omega]
     rw [pow_succ', Equiv.Perm.mul_apply]
   exact (H.first_last_step_exclusive L g (d + t) hloop hginj (by omega)
@@ -287,11 +292,12 @@ theorem Iso.trans {H : Hypermap α} {G : Hypermap β} {W : Hypermap γ}
   obtain ⟨he2, hn2, hf2⟩ := hmaps2 (f x) (hf.mapsTo hx)
   exact ⟨by simp [he2, he1], by simp [hn2, hn1], by simp [hf2, hf1]⟩
 
+omit [DecidableEq α] in
 /-- `hypermap.hl`:10233–10252 helper. -/
 theorem symm_pow_mem_orbitMap' {p : Equiv.Perm α} {s : Finset α}
     (hp : PermutesOn p s) {x y : α} (hy : y ∈ orbitMap p x) (n : ℕ) :
     (p.symm ^ n) y ∈ orbitMap p x := by
-  let _ := ‹DecidableEq α›
+  classical
   have h3 : (p.symm ^ n) y ∈ orbitMap p.symm y := pow_apply_mem_orbitMap _ _ _
   rwa [hp.orbitMap_symm y, orbitMap_eq_of_mem hp hy] at h3
 

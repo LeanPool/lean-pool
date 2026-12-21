@@ -1038,6 +1038,73 @@ theorem sJetE_54 (r : SJet56) : (sJetToFlatJet6 r).getE 5 4 = siToFQI (Option.ca
 private theorem sJetE_45 (r : SJet56) : (sJetToFlatJet6 r).getE 4 5 = siToFQI (Option.casesOn (sJetE r).r5 sRow5Zero (fun x => x) : SRow5).e54 := by cases r with | full _ _ e => rcases e with ⟨_, _, _, r5⟩; cases r5 <;> rfl | _ => rfl
 theorem sJetE_55 (r : SJet56) : (sJetToFlatJet6 r).getE 5 5 = siToFQI (Option.casesOn (sJetE r).r5 sRow5Zero (fun x => x) : SRow5).e55 := by cases r with | full _ _ e => rcases e with ⟨_, _, _, r5⟩; cases r5 <;> rfl | _ => rfl
 
+private theorem signedQuadCost_lt (c0 c1 c2 c3 c4 c5 : SN) (upper : Nat)
+    (hok : SN.casesOn (snAdd (snAdd (snAdd c0 c1) (snAdd c2 c3)) (snAdd c4 c5))
+      (fun total => Nat.ble (total + 1) upper)
+      (fun total => Bool.casesOn (Nat.beq total 0) true (Nat.ble 1 upper)) = true) :
+    snToInt c0 + snToInt c1 + snToInt c2 + snToInt c3 + snToInt c4 + snToInt c5 <
+      (upper : Int) := by
+  have hsum : snToInt (snAdd (snAdd (snAdd c0 c1) (snAdd c2 c3)) (snAdd c4 c5)) =
+      snToInt c0 + snToInt c1 + snToInt c2 + snToInt c3 + snToInt c4 + snToInt c5 := by
+    simp only [snToInt_add]; omega
+  rw [← hsum]
+  have hsn_lt : ∀ s : SN,
+      SN.casesOn s (fun tot => Nat.ble (Nat.add tot (Nat.succ Nat.zero)) upper)
+        (fun tot => Bool.casesOn (Nat.beq tot Nat.zero) true (Nat.ble (Nat.succ Nat.zero) upper)) = true →
+      snToInt s < (upper : Int) := by
+    intro s hs
+    cases s with
+    | pos tot =>
+      have hle := nat_ble_true hs
+      change tot + 1 ≤ upper at hle
+      dsimp only [snToInt]; omega
+    | neg tot =>
+      cases ht0 : Nat.beq tot Nat.zero with
+      | true =>
+        have hs' : Nat.ble (Nat.succ Nat.zero) upper = true := by rw [Nat.beq_eq.mp ht0] at hs; exact hs
+        have hv1 := nat_ble_true hs'
+        dsimp only [snToInt]; omega
+      | false =>
+        have ht : tot ≠ 0 := by intro h; rw [Nat.beq_eq.mpr h] at ht0; cases ht0
+        dsimp only [snToInt]; omega
+  exact hsn_lt _ hok
+
+private theorem flatBox_active {sb : SBox56} {fb : FlatBox56} (hm : SBoxMatchesFlat sb fb)
+    (i : Fin 6) : fb.getA i = match i.val with
+      | 0 => sb.a.a0
+      | 1 => sb.a.a1
+      | 2 => sb.a.a2
+      | 3 => sb.a.a3
+      | 4 => sb.a.a4
+      | _ => sb.a.a5 := by
+  obtain ⟨i, hi⟩ := i
+  have values : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 ∨ i = 5 := by omega
+  rcases values with rfl | rfl | rfl | rfl | rfl | rfl
+  · exact hm.a0.symm
+  · exact hm.a1.symm
+  · exact hm.a2.symm
+  · exact hm.a3.symm
+  · exact hm.a4.symm
+  · exact hm.a5.symm
+
+private theorem flatBox_width {sb : SBox56} {fb : FlatBox56} (hm : SBoxMatchesFlat sb fb)
+    (i : Fin 6) : fb.getW i = match i.val with
+      | 0 => (sb.w.w0 : Int)
+      | 1 => (sb.w.w1 : Int)
+      | 2 => (sb.w.w2 : Int)
+      | 3 => (sb.w.w3 : Int)
+      | 4 => (sb.w.w4 : Int)
+      | _ => (sb.w.w5 : Int) := by
+  obtain ⟨i, hi⟩ := i
+  have values : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 ∨ i = 5 := by omega
+  rcases values with rfl | rfl | rfl | rfl | rfl | rfl
+  · exact hm.w0.symm
+  · exact hm.w1.symm
+  · exact hm.w2.symm
+  · exact hm.w3.symm
+  · exact hm.w4.symm
+  · exact hm.w5.symm
+
 private theorem sCheckQuadCert56_imp_aux (sb : SBox56) (fb : FlatBox56)
     (hm : SBoxMatchesFlat sb fb) (root : SJet56)
     (hok : sCheckQuadCert56 sb root = true) :
@@ -1092,47 +1159,11 @@ private theorem sCheckQuadCert56_imp_aux (sb : SBox56) (fb : FlatBox56)
     let c3 := sQuadCostOne sb.a.a3 sb.w.w3 g.p3 r3.e33 off3
     let c4 := sQuadCostOne sb.a.a4 sb.w.w4 g.p4 r4.e44 off4
     let c5 := sQuadCostOne sb.a.a5 sb.w.w5 g.p5 r5.e55 off5
-    have hlt : snToInt c0 + snToInt c1 + snToInt c2 + snToInt c3 + snToInt c4 + snToInt c5 < (vLo : Int) := by
-      have hsum : snToInt (snAdd (snAdd (snAdd c0 c1) (snAdd c2 c3)) (snAdd c4 c5)) =
-          snToInt c0 + snToInt c1 + snToInt c2 + snToInt c3 + snToInt c4 + snToInt c5 := by
-        simp only [snToInt_add]; omega
-      rw [← hsum]
-      have hsn_lt : ∀ s : SN,
-          SN.casesOn s (fun tot => Nat.ble (Nat.add tot (Nat.succ Nat.zero)) vLo)
-            (fun tot => Bool.casesOn (Nat.beq tot Nat.zero) true (Nat.ble (Nat.succ Nat.zero) vLo)) = true →
-          snToInt s < (vLo : Int) := by
-        intro s hs
-        cases s with
-        | pos tot =>
-          have hle := nat_ble_true hs
-          change tot + 1 ≤ vLo at hle
-          dsimp only [snToInt]; omega
-        | neg tot =>
-          cases ht0 : Nat.beq tot Nat.zero with
-          | true =>
-            have hs' : Nat.ble (Nat.succ Nat.zero) vLo = true := by rw [Nat.beq_eq.mp ht0] at hs; exact hs
-            have hv1 := nat_ble_true hs'
-            dsimp only [snToInt]; omega
-          | false =>
-            have ht : tot ≠ 0 := by intro h; rw [Nat.beq_eq.mpr h] at ht0; cases ht0
-            dsimp only [snToInt]; omega
-      exact hsn_lt _ hok
-    have hfbA0 : fb.getA 0 = sb.a.a0 := hm.a0.symm
-    have hfbA1 : fb.getA 1 = sb.a.a1 := hm.a1.symm
-    have hfbA2 : fb.getA 2 = sb.a.a2 := hm.a2.symm
-    have hfbA3 : fb.getA 3 = sb.a.a3 := hm.a3.symm
-    have hfbA4 : fb.getA 4 = sb.a.a4 := hm.a4.symm
-    have hfbA5 : fb.getA 5 = sb.a.a5 := hm.a5.symm
-    have hfbW0 : fb.getW 0 = (sb.w.w0 : Int) := hm.w0.symm
-    have hfbW1 : fb.getW 1 = (sb.w.w1 : Int) := hm.w1.symm
-    have hfbW2 : fb.getW 2 = (sb.w.w2 : Int) := hm.w2.symm
-    have hfbW3 : fb.getW 3 = (sb.w.w3 : Int) := hm.w3.symm
-    have hfbW4 : fb.getW 4 = (sb.w.w4 : Int) := hm.w4.symm
-    have hfbW5 : fb.getW 5 = (sb.w.w5 : Int) := hm.w5.symm
+    have hlt := signedQuadCost_lt c0 c1 c2 c3 c4 c5 vLo hok
     have haddN : ∀ x y : Nat, Nat.add x y = x + y := fun _ _ => rfl
     have hc0 : snToInt c0 = pQuadCostCoord56 fb (sJetToFlatJet6 root) 0 := by
       rw [sQuadCostOne_eq]; unfold pQuadCostCoord56; try dsimp only
-      rw [hfbA0, hfbW0]; change _ = if !sb.a.a0 then 0 else _
+      rw [show fb.getA 0 = sb.a.a0 from flatBox_active hm 0, show fb.getW 0 = (sb.w.w0 : Int) from flatBox_width hm 0]; change _ = if !sb.a.a0 then 0 else _
       cases ha0 : sb.a.a0
       · rfl
       · simp only [Bool.not_true, Bool.false_eq_true, ↓reduceIte]
@@ -1148,14 +1179,14 @@ private theorem sCheckQuadCert56_imp_aux (sb : SBox56) (fb : FlatBox56)
               off_term_nat_eq sb.a.a3 _ _ _ hw0,
               off_term_nat_eq sb.a.a4 _ _ _ hw0,
               off_term_nat_eq sb.a.a5 _ _ _ hw0]
-          simp only [siAbsK_int_eq, hfbA1, hfbA2, hfbA3, hfbA4, hfbA5,
-            hfbW1, hfbW2, hfbW3, hfbW4, hfbW5,
+          simp only [siAbsK_int_eq, flatBox_active hm 1, flatBox_active hm 2, flatBox_active hm 3, flatBox_active hm 4, flatBox_active hm 5,
+            flatBox_width hm 1, flatBox_width hm 2, flatBox_width hm 3, flatBox_width hm 4, flatBox_width hm 5,
             sJetE_01, sJetE_02, sJetE_03, sJetE_04, sJetE_05]
           rfl
         simp only [FlatJet6.getG, ← hg0, sJetE_00, ← hoff]; rfl
     have hc1 : snToInt c1 = pQuadCostCoord56 fb (sJetToFlatJet6 root) 1 := by
       rw [sQuadCostOne_eq]; unfold pQuadCostCoord56; try dsimp only
-      rw [hfbA1, hfbW1]; change _ = if !sb.a.a1 then 0 else _
+      rw [show fb.getA 1 = sb.a.a1 from flatBox_active hm 1, show fb.getW 1 = (sb.w.w1 : Int) from flatBox_width hm 1]; change _ = if !sb.a.a1 then 0 else _
       cases ha1 : sb.a.a1
       · rfl
       · simp only [Bool.not_true, Bool.false_eq_true, ↓reduceIte]
@@ -1171,14 +1202,14 @@ private theorem sCheckQuadCert56_imp_aux (sb : SBox56) (fb : FlatBox56)
               off_term_nat_eq sb.a.a3 _ _ _ hw1,
               off_term_nat_eq sb.a.a4 _ _ _ hw1,
               off_term_nat_eq sb.a.a5 _ _ _ hw1]
-          simp only [siAbsK_int_eq, hfbA0, hfbA2, hfbA3, hfbA4, hfbA5,
-            hfbW0, hfbW2, hfbW3, hfbW4, hfbW5,
+          simp only [siAbsK_int_eq, flatBox_active hm 0, flatBox_active hm 2, flatBox_active hm 3, flatBox_active hm 4, flatBox_active hm 5,
+            flatBox_width hm 0, flatBox_width hm 2, flatBox_width hm 3, flatBox_width hm 4, flatBox_width hm 5,
             sJetE_10, sJetE_12, sJetE_13, sJetE_14, sJetE_15]
           rfl
         simp only [FlatJet6.getG, ← hg1, sJetE_11, ← hoff]; rfl
     have hc2 : snToInt c2 = pQuadCostCoord56 fb (sJetToFlatJet6 root) 2 := by
       rw [sQuadCostOne_eq]; unfold pQuadCostCoord56; try dsimp only
-      rw [hfbA2, hfbW2]; change _ = if !sb.a.a2 then 0 else _
+      rw [show fb.getA 2 = sb.a.a2 from flatBox_active hm 2, show fb.getW 2 = (sb.w.w2 : Int) from flatBox_width hm 2]; change _ = if !sb.a.a2 then 0 else _
       cases ha2 : sb.a.a2
       · rfl
       · simp only [Bool.not_true, Bool.false_eq_true, ↓reduceIte]
@@ -1194,14 +1225,14 @@ private theorem sCheckQuadCert56_imp_aux (sb : SBox56) (fb : FlatBox56)
               off_term_nat_eq sb.a.a3 _ _ _ hw2,
               off_term_nat_eq sb.a.a4 _ _ _ hw2,
               off_term_nat_eq sb.a.a5 _ _ _ hw2]
-          simp only [siAbsK_int_eq, hfbA0, hfbA1, hfbA3, hfbA4, hfbA5,
-            hfbW0, hfbW1, hfbW3, hfbW4, hfbW5,
+          simp only [siAbsK_int_eq, flatBox_active hm 0, flatBox_active hm 1, flatBox_active hm 3, flatBox_active hm 4, flatBox_active hm 5,
+            flatBox_width hm 0, flatBox_width hm 1, flatBox_width hm 3, flatBox_width hm 4, flatBox_width hm 5,
             sJetE_20, sJetE_21, sJetE_23, sJetE_24, sJetE_25]
           rfl
         simp only [FlatJet6.getG, ← hg2, sJetE_22, ← hoff]; rfl
     have hc3 : snToInt c3 = pQuadCostCoord56 fb (sJetToFlatJet6 root) 3 := by
       rw [sQuadCostOne_eq]; unfold pQuadCostCoord56; try dsimp only
-      rw [hfbA3, hfbW3]; change _ = if !sb.a.a3 then 0 else _
+      rw [show fb.getA 3 = sb.a.a3 from flatBox_active hm 3, show fb.getW 3 = (sb.w.w3 : Int) from flatBox_width hm 3]; change _ = if !sb.a.a3 then 0 else _
       cases ha3 : sb.a.a3
       · rfl
       · simp only [Bool.not_true, Bool.false_eq_true, ↓reduceIte]
@@ -1217,14 +1248,14 @@ private theorem sCheckQuadCert56_imp_aux (sb : SBox56) (fb : FlatBox56)
               off_term_nat_eq sb.a.a2 _ _ _ hw3,
               off_term_nat_eq sb.a.a4 _ _ _ hw3,
               off_term_nat_eq sb.a.a5 _ _ _ hw3]
-          simp only [siAbsK_int_eq, hfbA0, hfbA1, hfbA2, hfbA4, hfbA5,
-            hfbW0, hfbW1, hfbW2, hfbW4, hfbW5,
+          simp only [siAbsK_int_eq, flatBox_active hm 0, flatBox_active hm 1, flatBox_active hm 2, flatBox_active hm 4, flatBox_active hm 5,
+            flatBox_width hm 0, flatBox_width hm 1, flatBox_width hm 2, flatBox_width hm 4, flatBox_width hm 5,
             sJetE_30, sJetE_31, sJetE_32, sJetE_34, sJetE_35]
           rfl
         simp only [FlatJet6.getG, ← hg3, sJetE_33, ← hoff]; rfl
     have hc4 : snToInt c4 = pQuadCostCoord56 fb (sJetToFlatJet6 root) 4 := by
       rw [sQuadCostOne_eq]; unfold pQuadCostCoord56; try dsimp only
-      rw [hfbA4, hfbW4]; change _ = if !sb.a.a4 then 0 else _
+      rw [show fb.getA 4 = sb.a.a4 from flatBox_active hm 4, show fb.getW 4 = (sb.w.w4 : Int) from flatBox_width hm 4]; change _ = if !sb.a.a4 then 0 else _
       cases ha4 : sb.a.a4
       · rfl
       · simp only [Bool.not_true, Bool.false_eq_true, ↓reduceIte]
@@ -1240,14 +1271,14 @@ private theorem sCheckQuadCert56_imp_aux (sb : SBox56) (fb : FlatBox56)
               off_term_nat_eq sb.a.a2 _ _ _ hw4,
               off_term_nat_eq sb.a.a3 _ _ _ hw4,
               off_term_nat_eq sb.a.a5 _ _ _ hw4]
-          simp only [siAbsK_int_eq, hfbA0, hfbA1, hfbA2, hfbA3, hfbA5,
-            hfbW0, hfbW1, hfbW2, hfbW3, hfbW5,
+          simp only [siAbsK_int_eq, flatBox_active hm 0, flatBox_active hm 1, flatBox_active hm 2, flatBox_active hm 3, flatBox_active hm 5,
+            flatBox_width hm 0, flatBox_width hm 1, flatBox_width hm 2, flatBox_width hm 3, flatBox_width hm 5,
             sJetE_40, sJetE_41, sJetE_42, sJetE_43, sJetE_45]
           rfl
         simp only [FlatJet6.getG, ← hg4, sJetE_44, ← hoff]; rfl
     have hc5 : snToInt c5 = pQuadCostCoord56 fb (sJetToFlatJet6 root) 5 := by
       rw [sQuadCostOne_eq]; unfold pQuadCostCoord56; try dsimp only
-      rw [hfbA5, hfbW5]; change _ = if !sb.a.a5 then 0 else _
+      rw [show fb.getA 5 = sb.a.a5 from flatBox_active hm 5, show fb.getW 5 = (sb.w.w5 : Int) from flatBox_width hm 5]; change _ = if !sb.a.a5 then 0 else _
       cases ha5 : sb.a.a5
       · rfl
       · simp only [Bool.not_true, Bool.false_eq_true, ↓reduceIte]
@@ -1263,8 +1294,8 @@ private theorem sCheckQuadCert56_imp_aux (sb : SBox56) (fb : FlatBox56)
               off_term_nat_eq sb.a.a2 _ _ _ hw5,
               off_term_nat_eq sb.a.a3 _ _ _ hw5,
               off_term_nat_eq sb.a.a4 _ _ _ hw5]
-          simp only [siAbsK_int_eq, hfbA0, hfbA1, hfbA2, hfbA3, hfbA4,
-            hfbW0, hfbW1, hfbW2, hfbW3, hfbW4,
+          simp only [siAbsK_int_eq, flatBox_active hm 0, flatBox_active hm 1, flatBox_active hm 2, flatBox_active hm 3, flatBox_active hm 4,
+            flatBox_width hm 0, flatBox_width hm 1, flatBox_width hm 2, flatBox_width hm 3, flatBox_width hm 4,
             sJetE_50, sJetE_51, sJetE_52, sJetE_53, sJetE_54]
           rfl
         simp only [FlatJet6.getG, ← hg5, sJetE_55, ← hoff]; rfl

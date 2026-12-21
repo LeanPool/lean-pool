@@ -65,10 +65,10 @@ private theorem snZ_add (x y : SN) : snZ (snAdd x y) = snZ x + snZ y := by
       unfold snAdd
       cases hb : Nat.ble b a
       · have hlt : a < b := nat_ble_f hb
-        simp only [sn_c_pos, sn_c_neg, bool_c_eq_ite, hb, Bool.false_eq_true, ↓reduceIte, snZ,
-          Nat.add_eq, Nat.sub_eq]; omega
+        simp only [hb, snZ,
+          Nat.sub_eq]; omega
       · have hle : b ≤ a := Nat.ble_eq.mp hb
-        simp only [sn_c_pos, sn_c_neg, bool_c_eq_ite, hb, ↓reduceIte, snZ, Nat.add_eq, Nat.sub_eq];
+        simp only [hb, snZ, Nat.sub_eq];
           omega
   | neg a =>
     cases y with
@@ -76,10 +76,10 @@ private theorem snZ_add (x y : SN) : snZ (snAdd x y) = snZ x + snZ y := by
       unfold snAdd
       cases hb : Nat.ble a b
       · have hlt : b < a := nat_ble_f hb
-        simp only [sn_c_pos, sn_c_neg, bool_c_eq_ite, hb, Bool.false_eq_true, ↓reduceIte, snZ,
-          Nat.add_eq, Nat.sub_eq]; omega
+        simp only [hb, snZ,
+          Nat.sub_eq]; omega
       · have hle : a ≤ b := Nat.ble_eq.mp hb
-        simp only [sn_c_pos, sn_c_neg, bool_c_eq_ite, hb, ↓reduceIte, snZ, Nat.add_eq, Nat.sub_eq];
+        simp only [hb, snZ, Nat.sub_eq];
           omega
     | neg b => simp [snAdd, snZ, Nat.add_eq]; omega
 
@@ -91,10 +91,10 @@ private theorem snZ_sub (x y : SN) : snZ (snSub x y) = snZ x - snZ y := by
       unfold snSub
       cases hb : Nat.ble b a
       · have hlt : a < b := nat_ble_f hb
-        simp only [sn_c_pos, sn_c_neg, bool_c_eq_ite, hb, Bool.false_eq_true, ↓reduceIte, snZ,
-          Nat.add_eq, Nat.sub_eq]; omega
+        simp only [hb, snZ,
+          Nat.sub_eq]; omega
       · have hle : b ≤ a := Nat.ble_eq.mp hb
-        simp only [sn_c_pos, sn_c_neg, bool_c_eq_ite, hb, ↓reduceIte, snZ, Nat.add_eq, Nat.sub_eq];
+        simp only [hb, snZ, Nat.sub_eq];
           omega
     | neg b => simp [snSub, snZ]
   | neg a =>
@@ -104,10 +104,10 @@ private theorem snZ_sub (x y : SN) : snZ (snSub x y) = snZ x - snZ y := by
       unfold snSub
       cases hb : Nat.ble a b
       · have hlt : b < a := nat_ble_f hb
-        simp only [sn_c_pos, sn_c_neg, bool_c_eq_ite, hb, Bool.false_eq_true, ↓reduceIte, snZ,
-          Nat.add_eq, Nat.sub_eq]; omega
+        simp only [hb, snZ,
+          Nat.sub_eq]; omega
       · have hle : a ≤ b := Nat.ble_eq.mp hb
-        simp only [sn_c_pos, sn_c_neg, bool_c_eq_ite, hb, ↓reduceIte, snZ, Nat.add_eq, Nat.sub_eq];
+        simp only [hb, snZ, Nat.sub_eq];
           omega
 
 private theorem snZ_mul (x y : SN) : snZ (snMul x y) = snZ x * snZ y := by
@@ -144,10 +144,11 @@ private theorem snFloorCeil_spec (k : Nat) (x : SN) (mask : Nat) (hmask : mask =
   cases x with
   | pos a =>
     simp only [nat_shiftRight_eq_div, nat_land_mask_eq_mod, snZ]
-    have hdm : (2 ^ k : ℤ) * ((a / 2 ^ k : Nat) : ℤ) + ((a % 2 ^ k : Nat) : ℤ) = (a : ℤ) := by have
-      := Nat.div_add_mod a (2 ^ k); zify at this; exact this
-    have hlt : ((a % 2 ^ k : Nat) : ℤ) < (2 ^ k : ℤ) := by have := Nat.mod_lt a hpos; zify at this;
-      exact this
+    have hdm : (2 ^ k : ℤ) * ((a / 2 ^ k : Nat) : ℤ) + ((a % 2 ^ k : Nat) : ℤ) = (a : ℤ) := by
+      have h := Nat.div_add_mod a (2 ^ k)
+      exact_mod_cast h
+    have hlt : ((a % 2 ^ k : Nat) : ℤ) < (2 ^ k : ℤ) := by
+      exact_mod_cast Nat.mod_lt a hpos
     have hnn : (0 : ℤ) ≤ ((a % 2 ^ k : Nat) : ℤ) := Int.natCast_nonneg _
     cases hrem : Nat.beq (a % 2 ^ k) 0
     · simp only [Bool.false_eq_true, ↓reduceIte, Nat.add_eq, Int.natCast_add, Int.natCast_one];
@@ -157,10 +158,11 @@ private theorem snFloorCeil_spec (k : Nat) (x : SN) (mask : Nat) (hmask : mask =
       simp only [↓reduceIte]; rw [hzZ, add_zero] at hdm; constructor <;> nlinarith
   | neg a =>
     simp only [nat_shiftRight_eq_div, nat_land_mask_eq_mod, snZ]
-    have hdm : (2 ^ k : ℤ) * ((a / 2 ^ k : Nat) : ℤ) + ((a % 2 ^ k : Nat) : ℤ) = (a : ℤ) := by have
-      := Nat.div_add_mod a (2 ^ k); zify at this; exact this
-    have hlt : ((a % 2 ^ k : Nat) : ℤ) < (2 ^ k : ℤ) := by have := Nat.mod_lt a hpos; zify at this;
-      exact this
+    have hdm : (2 ^ k : ℤ) * ((a / 2 ^ k : Nat) : ℤ) + ((a % 2 ^ k : Nat) : ℤ) = (a : ℤ) := by
+      have h := Nat.div_add_mod a (2 ^ k)
+      exact_mod_cast h
+    have hlt : ((a % 2 ^ k : Nat) : ℤ) < (2 ^ k : ℤ) := by
+      exact_mod_cast Nat.mod_lt a hpos
     have hnn : (0 : ℤ) ≤ ((a % 2 ^ k : Nat) : ℤ) := Int.natCast_nonneg _
     cases hrem : Nat.beq (a % 2 ^ k) 0
     · simp only [Bool.false_eq_true, ↓reduceIte, Nat.add_eq, Int.natCast_add, Int.natCast_one];
@@ -173,7 +175,7 @@ private theorem snFloorCeil28_spec (x : SN) :
     (snZ (snFloorCeil28 x).1 : ℝ) * 268435456 ≤ (snZ x : ℝ) ∧
     (snZ x : ℝ) ≤ (snZ (snFloorCeil28 x).2 : ℝ) * 268435456 := by
   have h := snFloorCeil_spec 28 x 268435455 (by decide)
-  simp only [bool_c_eq_ite] at h
+  simp only [] at h
   have h1 : ((snZ (snFloorCeil28 x).1 : ℤ) : ℝ) * (268435456 : ℝ) ≤ (snZ x : ℝ) := by
     have : snZ (snFloorCeil28 x).1 * 268435456 ≤ snZ x := by simpa [snFloorCeil28, bool_c_eq_ite]
       using h.1
@@ -188,7 +190,7 @@ private theorem snFloorCeil56_spec (x : SN) :
     (snZ (snFloorCeil56 x).1 : ℝ) * (pSNat56 : ℝ) ≤ (snZ x : ℝ) ∧
     (snZ x : ℝ) ≤ (snZ (snFloorCeil56 x).2 : ℝ) * (pSNat56 : ℝ) := by
   have h := snFloorCeil_spec 56 x 72057594037927935 (by decide)
-  simp only [bool_c_eq_ite] at h
+  simp only [] at h
   rw [pSNat56_val]
   have h1 : ((snZ (snFloorCeil56 x).1 : ℤ) : ℝ) * (72057594037927936 : ℝ) ≤ (snZ x : ℝ) := by
     have : snZ (snFloorCeil56 x).1 * 72057594037927936 ≤ snZ x := by simpa [snFloorCeil56,
@@ -205,7 +207,7 @@ private theorem snSubPos_spec (a b : SN) :
   have h : snZ a - snZ b ≤ (snSubPos a b : ℤ) := by
     rw [← snZ_sub]
     unfold snSubPos
-    cases snSub a b <;> simp [snZ] <;> omega
+    cases snSub a b <;> simp [snZ]
   exact_mod_cast h
 
 private theorem snBracketRes_spec (target sLo sHi : SN) {t : ℝ}
@@ -218,10 +220,10 @@ private theorem snBracketRes_spec (target sLo sHi : SN) {t : ℝ}
     unfold snBracketRes
     cases hb : Nat.ble (snSubPos target sLo) (snSubPos sHi target)
     · have : snSubPos sHi target ≤ snSubPos target sLo := Nat.le_of_lt (nat_ble_f hb)
-      simp only [bool_c_eq_ite, hb, Bool.false_eq_true, ↓reduceIte, max_le_iff, le_refl, true_and];
+      simp only [hb, max_le_iff, le_refl, true_and];
         exact Nat.cast_le.mpr this
     · have : snSubPos target sLo ≤ snSubPos sHi target := Nat.ble_eq.mp hb
-      simp only [bool_c_eq_ite, hb, ↓reduceIte, max_le_iff, le_refl, and_true]; exact
+      simp only [hb, max_le_iff, le_refl, and_true]; exact
         Nat.cast_le.mpr this
   rw [abs_le]
   exact ⟨by linarith [le_max_right (snSubPos target sLo : ℝ) (snSubPos sHi target : ℝ)],
@@ -233,7 +235,7 @@ private theorem snNatCeilDiv_spec (a b : Nat) (hb : 0 < b) :
     unfold snNatCeilDiv
     cases ha : Nat.beq a 0
     · have hpos : 0 < a := by have := nat_beq_f ha; omega
-      simp only [Bool.false_eq_true, ↓reduceIte]
+      simp only []
       simp only [Nat.add_eq, Nat.sub_eq]
       have hdm := Nat.div_add_mod (a - 1 + b) b
       have hlt := Nat.mod_lt (a - 1 + b) hb
@@ -250,7 +252,7 @@ private theorem snNatCeilShift56_spec (a : Nat) :
     simp only [nat_shiftRight_eq_div]
     cases ha : Nat.beq a 0
     · have hpos : 0 < a := by have := nat_beq_f ha; omega
-      simp only [Bool.false_eq_true, ↓reduceIte]
+      simp only []
       simp only [Nat.add_eq, Nat.sub_eq]
       have hdm := Nat.div_add_mod (a - 1) (2 ^ 56)
       have hlt := Nat.mod_lt (a - 1) (Nat.two_pow_pos 56)
@@ -267,7 +269,7 @@ private theorem snNatCeilShift113_spec (a : Nat) :
     simp only [nat_shiftRight_eq_div]
     cases ha : Nat.beq a 0
     · have hpos : 0 < a := by have := nat_beq_f ha; omega
-      simp only [Bool.false_eq_true, ↓reduceIte]
+      simp only []
       simp only [Nat.add_eq, Nat.sub_eq]
       have hdm := Nat.div_add_mod (a - 1) (2 ^ 113)
       have hlt := Nat.mod_lt (a - 1) (Nat.two_pow_pos 113)
@@ -312,20 +314,22 @@ private theorem siAbsK_spec {I : SI} {v : ℝ} (h : V2Sound.siMem I v) :
   | mix a b =>
     dsimp only [V2Sound.siMem] at h
     rw [abs_le]
-    have hsi : siAbsK (.mix a b) = if a.ble b then b else a := by unfold siAbsK; dsimp only; cases
-      a.ble b <;> rfl
+    have hsi : siAbsK (.mix a b) = if a.ble b then b else a := by
+      unfold siAbsK
+      dsimp only
+      cases a.ble b <;> rfl
     rw [hsi]
     cases hb : Nat.ble a b
     · have hlt : b ≤ a := Nat.le_of_lt (nat_ble_f hb)
       have hcast : (b : ℝ) / (pSNat56 : ℝ) ≤ (a : ℝ) / (pSNat56 : ℝ) :=
         div_le_div_of_nonneg_right (Nat.cast_le.mpr hlt) (le_of_lt hpS)
       have h1 := h.1; rw [neg_div] at h1
-      simp only [Bool.false_eq_true, ↓reduceIte, neg_div]; exact ⟨by linarith, by linarith [h.2]⟩
+      simp only [Bool.false_eq_true, ↓reduceIte]; exact ⟨by linarith, by linarith [h.2]⟩
     · have hle : a ≤ b := Nat.ble_eq.mp hb
       have hcast : (a : ℝ) / (pSNat56 : ℝ) ≤ (b : ℝ) / (pSNat56 : ℝ) :=
         div_le_div_of_nonneg_right (Nat.cast_le.mpr hle) (le_of_lt hpS)
       have h1 := h.1; rw [neg_div] at h1
-      simp only [↓reduceIte, neg_div]; exact ⟨by linarith, h.2⟩
+      simp only [↓reduceIte]; exact ⟨by linarith, h.2⟩
 
 private theorem siMidRad_spec {I : SI} {v : ℝ} (h : V2Sound.siMem I v) :
     |v - (snZ (siMidRad I).1 : ℝ) / (pSNat56 : ℝ)| ≤ ((siMidRad I).2 : ℝ) / (pSNat56 : ℝ) := by
@@ -348,10 +352,14 @@ private theorem siMidRad_spec {I : SI} {v : ℝ} (h : V2Sound.siMem I v) :
     have habN : a ≤ b := by exact_mod_cast hab
     have hL : (a + b) / 2 ≤ a + (b - a + 1) / 2 := by omega
     have hR : b ≤ (a + b) / 2 + (b - a + 1) / 2 := by omega
-    have hLR : (((a + b) / 2 : Nat) : ℝ) ≤ (a : ℝ) + (((b - a + 1) / 2 : Nat) : ℝ) := by have :=
-      Nat.cast_le (α := ℝ).mpr hL; push_cast at this; linarith
-    have hRR : (b : ℝ) ≤ (((a + b) / 2 : Nat) : ℝ) + (((b - a + 1) / 2 : Nat) : ℝ) := by have :=
-      Nat.cast_le (α := ℝ).mpr hR; push_cast at this; linarith
+    have hLR : (((a + b) / 2 : Nat) : ℝ) ≤ (a : ℝ) + (((b - a + 1) / 2 : Nat) : ℝ) := by
+      have h := Nat.cast_le (α := ℝ).mpr hL
+      push_cast at h
+      linarith
+    have hRR : (b : ℝ) ≤ (((a + b) / 2 : Nat) : ℝ) + (((b - a + 1) / 2 : Nat) : ℝ) := by
+      have h := Nat.cast_le (α := ℝ).mpr hR
+      push_cast at h
+      linarith
     constructor <;> linarith
   | neg a b =>
     have h1 := mul_le_mul_of_nonneg_right h.1 (le_of_lt hpS)
@@ -369,10 +377,14 @@ private theorem siMidRad_spec {I : SI} {v : ℝ} (h : V2Sound.siMem I v) :
     have habN : b ≤ a := by exact_mod_cast hab
     have hL : (a + b + 1) / 2 ≤ b + (a - b + 1) / 2 := by omega
     have hR : a ≤ (a + b + 1) / 2 + (a - b + 1) / 2 := by omega
-    have hLR : (((a + b + 1) / 2 : Nat) : ℝ) ≤ (b : ℝ) + (((a - b + 1) / 2 : Nat) : ℝ) := by have :=
-      Nat.cast_le (α := ℝ).mpr hL; push_cast at this; linarith
-    have hRR : (a : ℝ) ≤ (((a + b + 1) / 2 : Nat) : ℝ) + (((a - b + 1) / 2 : Nat) : ℝ) := by have :=
-      Nat.cast_le (α := ℝ).mpr hR; push_cast at this; linarith
+    have hLR : (((a + b + 1) / 2 : Nat) : ℝ) ≤ (b : ℝ) + (((a - b + 1) / 2 : Nat) : ℝ) := by
+      have h := Nat.cast_le (α := ℝ).mpr hL
+      push_cast at h
+      linarith
+    have hRR : (a : ℝ) ≤ (((a + b + 1) / 2 : Nat) : ℝ) + (((a - b + 1) / 2 : Nat) : ℝ) := by
+      have h := Nat.cast_le (α := ℝ).mpr hR
+      push_cast at h
+      linarith
     constructor <;> linarith
   | mix a b =>
     have h1 := mul_le_mul_of_nonneg_right h.1 (le_of_lt hpS)
@@ -456,8 +468,10 @@ private theorem siNonPos_of_hi {I : SI} {v : ℝ}
   | pos a b =>
     have hb : b = 0 := nat_beq_t h; subst hb
     simpa using hv.2
-  | neg a b => have h2 := hv.2; rw [neg_div] at h2; linarith [h2, div_nonneg (Nat.cast_nonneg (α :=
-    ℝ) b) (le_of_lt hpS)]
+  | neg a b =>
+    have h2 := hv.2
+    rw [neg_div] at h2
+    exact le_trans h2 (neg_nonpos.mpr (div_nonneg (Nat.cast_nonneg b) (le_of_lt hpS)))
   | mix a b =>
     have hb : b = 0 := nat_beq_t h; subst hb
     simpa using hv.2
@@ -480,22 +494,22 @@ theorem sCheckMonoDir56_sound {b : CBox6} {root : SJet56} {ff : (Fin 6 → ℝ) 
     revert hchk
     fin_cases dim
     · intro h; dsimp only [Fin.zero_eta, Fin.val_zero, SBoxA.get, SVec6.get] at h ⊢
-      cases ha : (mkSBox56 b).a.a0 <;> simp only [ha, bool_c_f, bool_c_t, bool_c_eq_ite] at h ⊢ <;>
+      cases ha : (mkSBox56 b).a.a0 <;> simp only [ha, bool_c_eq_ite] at h ⊢ <;>
         first | cases h | exact ⟨trivial, h⟩
     · intro h; dsimp only [Fin.mk_one, Fin.val_one, SBoxA.get, SVec6.get] at h ⊢
-      cases ha : (mkSBox56 b).a.a1 <;> simp only [ha, bool_c_f, bool_c_t, bool_c_eq_ite] at h ⊢ <;>
+      cases ha : (mkSBox56 b).a.a1 <;> simp only [ha, bool_c_eq_ite] at h ⊢ <;>
         first | cases h | exact ⟨trivial, h⟩
     · intro h; dsimp only [Fin.reduceFinMk, Fin.val_two, SBoxA.get, SVec6.get] at h ⊢
-      cases ha : (mkSBox56 b).a.a2 <;> simp only [ha, bool_c_f, bool_c_t, bool_c_eq_ite] at h ⊢ <;>
+      cases ha : (mkSBox56 b).a.a2 <;> simp only [ha, bool_c_eq_ite] at h ⊢ <;>
         first | cases h | exact ⟨trivial, h⟩
     · intro h; dsimp only [Fin.reduceFinMk, SBoxA.get, SVec6.get] at h ⊢
-      cases ha : (mkSBox56 b).a.a3 <;> simp only [ha, bool_c_f, bool_c_t, bool_c_eq_ite] at h ⊢ <;>
+      cases ha : (mkSBox56 b).a.a3 <;> simp only [ha, bool_c_eq_ite] at h ⊢ <;>
         first | cases h | exact ⟨trivial, h⟩
     · intro h; dsimp only [Fin.reduceFinMk, SBoxA.get, SVec6.get] at h ⊢
-      cases ha : (mkSBox56 b).a.a4 <;> simp only [ha, bool_c_f, bool_c_t, bool_c_eq_ite] at h ⊢ <;>
+      cases ha : (mkSBox56 b).a.a4 <;> simp only [ha, bool_c_eq_ite] at h ⊢ <;>
         first | cases h | exact ⟨trivial, h⟩
     · intro h; dsimp only [Fin.reduceFinMk, SBoxA.get, SVec6.get] at h ⊢
-      cases ha : (mkSBox56 b).a.a5 <;> simp only [ha, bool_c_f, bool_c_t, bool_c_eq_ite] at h ⊢ <;>
+      cases ha : (mkSBox56 b).a.a5 <;> simp only [ha, bool_c_eq_ite] at h ⊢ <;>
         first | cases h | exact ⟨trivial, h⟩
   obtain ⟨hact, hsign⟩ := hpair
   intro x hx
@@ -582,7 +596,7 @@ private theorem sQuadCostOne_bound {act : Bool} {wi : Nat} {gi eii : SI} {off : 
         h * g + (1 / 2 : ℝ) * (H - offR) * h ^ 2 := by
       rw [ht2]; nlinarith [sq_nonneg t, hdiag, hhg]
     refine le_trans ?_ hlow
-    unfold sQuadCostOne; simp only [bool_c_eq_ite, ↓reduceIte]
+    unfold sQuadCostOne; simp only [bool_c_eq_ite]
     cases hdi : snSub (siLoSN eii) (.pos off) with
     | pos d =>
       rw [hdi] at hlow; dsimp only [sn_c_pos]
@@ -591,10 +605,9 @@ private theorem sQuadCostOne_bound {act : Bool} {wi : Nat} {gi eii : SI} {off : 
       cases hdz : Nat.beq d 0 with
       | true =>
         have hd0 : d = 0 := nat_beq_t hdz; subst hd0
-        simp only [↓reduceIte, snZ, Int.cast_natCast, Nat.cast_zero, zero_div, mul_zero, add_zero]
+        simp only [↓reduceIte, snZ, Int.cast_natCast, Nat.cast_zero, zero_div, mul_zero]
           at hlow ⊢
-        have hc := snNatCeilShift56_spec (Nat.mul (siAbsK gi) wi); simp only [Nat.mul_eq,
-          Nat.add_eq] at hc; push_cast at hc
+        have hc := snNatCeilShift56_spec (Nat.mul (siAbsK gi) wi); simp only [Nat.mul_eq] at hc; push_cast at hc
         rw [show t * (Gi / P) = (Gi * t) / P by ring]
         have hmul : Gi * t ≤ Gi * (wR / P) := mul_le_mul_of_nonneg_left ht1 (Nat.cast_nonneg _)
         have hb1 : Gi * (wR / P) / P ≤ (snNatCeilShift56 (Nat.mul (siAbsK gi) wi) : ℝ) / P := by
@@ -614,8 +627,9 @@ private theorem sQuadCostOne_bound {act : Bool} {wi : Nat} {gi eii : SI} {off : 
         cases hble : Nat.ble (Nat.mul (siAbsK gi) 72057594037927936) (Nat.mul d wi) with
         | true =>
           simp only [↓reduceIte, snZ, Int.cast_natCast]
-          have hc := snNatCeilDiv_spec (Nat.mul (siAbsK gi) (siAbsK gi)) (Nat.mul 2 d) (by change 0
-            < 2 * d; omega); simp only [Nat.mul_eq, Nat.add_eq] at hc; push_cast at hc
+          have hc := snNatCeilDiv_spec (Nat.mul (siAbsK gi) (siAbsK gi)) (Nat.mul 2 d) (Nat.mul_pos (by decide) hdpos)
+          simp only [Nat.mul_eq] at hc
+          push_cast at hc
           have hcomp : -((Gi * Gi) / (2 * (d : ℝ) * P)) ≤ -(t * (Gi / P)) + (1 / 2 : ℝ) * ((d : ℝ) /
             P) * t ^ 2 := by
             have : (-(t * (Gi / P)) + (1 / 2 : ℝ) * ((d : ℝ) / P) * t ^ 2) + (Gi * Gi) / (2 * (d :
@@ -650,8 +664,9 @@ private theorem sQuadCostOne_bound {act : Bool} {wi : Nat} {gi eii : SI} {off : 
               have h1 : (d : ℝ) / (2 * P) * (t + wR / P) ≤ (d : ℝ) / (2 * P) * (2 * (wR / P)) :=
                 mul_le_mul_of_nonneg_left (by linarith) (by positivity)
               have h2 : (d : ℝ) / (2 * P) * (2 * (wR / P)) = (d : ℝ) * wR / (P * P) := by field_simp
-              have h3 : (d : ℝ) * wR / (P * P) ≤ Gi / P := by rw [div_le_div_iff₀ (mul_pos hpS hpS)
-                hpS]; nlinarith [hgt, hpS]
+              have h3 : (d : ℝ) * wR / (P * P) ≤ Gi / P := by
+                rw [div_le_div_iff₀ (mul_pos hpS hpS) hpS]
+                nlinarith [hgt, hpS]
               linarith
             linarith [mul_nonneg (by linarith : 0 ≤ wR / P - t) hfac]
           rw [snZ_sub]; simp only [snZ, Int.cast_sub, Int.cast_natCast]
@@ -726,10 +741,12 @@ private theorem pair_ceil_bound {r wi wj hi hj : ℝ} {rN wiN wjN : Nat}
   have hwiN : 0 < wiN := by rw [hwiE] at hwi; exact_mod_cast hwi
   have hwjN : 0 < wjN := by rw [hwjE] at hwj; exact_mod_cast hwj
   have ham := amgm_pair (hi := hi) (hj := hj) (r := r) hwi hwj hr
-  have hc1 := snNatCeilDiv_spec (Nat.mul rN wjN) wiN hwiN; simp only [Nat.mul_eq, Nat.add_eq] at
-    hc1; push_cast at hc1
-  have hc2 := snNatCeilDiv_spec (Nat.mul rN wiN) wjN hwjN; simp only [Nat.mul_eq, Nat.add_eq] at
-    hc2; push_cast at hc2
+  have hc1 := snNatCeilDiv_spec (Nat.mul rN wjN) wiN hwiN
+  simp only [Nat.mul_eq] at hc1
+  push_cast at hc1
+  have hc2 := snNatCeilDiv_spec (Nat.mul rN wiN) wjN hwjN
+  simp only [Nat.mul_eq] at hc2
+  push_cast at hc2
   have h1 : r * wj / wi ≤ (snNatCeilDiv (Nat.mul rN wjN) wiN : ℝ) / (pSNat56 : ℝ) := by
     rw [hrE, hwiE, hwjE, div_mul_eq_mul_div, div_div, div_le_div_iff₀ (mul_pos hpS (by
       exact_mod_cast hwiN)) hpS]; simp only [Nat.mul_eq] at ⊢; nlinarith [hc1, hpS]
@@ -763,7 +780,7 @@ private theorem off_matrix_lb
     cases hi : act i with
     | false =>
       have hhi := hact_f i hi
-      simp only [hhi, zero_mul, mul_zero, zero_pow (by decide : 2 ≠ 0), bool_c_f, zero_add]
+      simp only [hhi, zero_mul, mul_zero, zero_pow (by decide : 2 ≠ 0), zero_add]
       cases hj : act j with
       | false => simp [hact_f j hj]
       | true => simp only [↓reduceIte]; have hnn := mul_nonneg (div_nonneg (Nat.cast_nonneg (α := ℝ)
@@ -772,9 +789,8 @@ private theorem off_matrix_lb
       cases hj : act j with
       | false =>
         have hhj := hact_f j hj
-        simp only [hhj, mul_zero, zero_mul, zero_pow (by decide : 2 ≠ 0), bool_c_f, add_zero,
-          bool_c_t]
-        simp only [if_true]; have hnn := mul_nonneg (div_nonneg (Nat.cast_nonneg (α := ℝ)
+        simp only [hhj, mul_zero, zero_mul, zero_pow (by decide : 2 ≠ 0), add_zero]
+        simp only [ite_true]; have hnn := mul_nonneg (div_nonneg (Nat.cast_nonneg (α := ℝ)
           (snNatCeilDiv (Nat.mul (r i j) (w j)) (w i))) (le_of_lt hpS)) (sq_nonneg (h i)); linarith
       | true =>
         simp only [↓reduceIte]
@@ -856,7 +872,7 @@ private theorem off_matrix_lb
             (0 : ℝ)) * (h 5) ^ 2 +
             (if (act 4) then ((snNatCeilDiv (Nat.mul (r 5 4) (w 5)) (w 4) : ℝ) / (pSNat56 : ℝ)) else
               (0 : ℝ)) * (h 4) ^ 2))) := by
-    simp only [Fin.sum_univ_six, ne_eq, reduceCtorEq, not_false_eq_true, not_true_eq_false,
+    simp only [Fin.sum_univ_six, ne_eq, not_true_eq_false,
       ↓reduceIte,
       Fin.isValue, show max (0 : Fin 6) 1 = 1 by decide, show min (0 : Fin 6) 1 = 0 by decide,
       show max (0 : Fin 6) 2 = 2 by decide, show min (0 : Fin 6) 2 = 0 by decide,
@@ -892,9 +908,25 @@ private theorem off_matrix_lb
       then x / (pSNat56 : ℝ) else 0 := fun b x => by cases b <;> simp
     have hite_add : ∀ (b : Bool) (x y : ℝ), (if b = true then x + y else 0) = (if b = true then x
       else 0) + (if b = true then y else 0) := fun b x y => by cases b <;> simp
-    simp only [Fin.reduceEq, not_false_eq_true, if_true, hite_add, hite_div, add_div, add_mul,
-      zero_div, zero_mul, add_zero, zero_add]; ring
+    simp only [Fin.reduceEq, not_false_eq_true, ite_true, hite_add, hite_div, add_div, add_mul,
+      add_zero, zero_add]; ring
   linarith
+
+private theorem quadratic_form_expand_six (h : Fin 6 → ℝ)
+    (second : Fin 6 → Fin 6 → ℝ) (hsym_p2 : ∀ i j, second j i = second i j) :
+    ∑ i : Fin 6, ∑ j : Fin 6, h i * h j * second j i =
+      (∑ i : Fin 6, second i i * (h i) ^ 2) +
+        2 * (h 1 * h 0 * second 0 1 +
+          h 2 * h 0 * second 0 2 + h 2 * h 1 * second 1 2 +
+          h 3 * h 0 * second 0 3 + h 3 * h 1 * second 1 3 + h 3 * h 2 * second 2 3 +
+          h 4 * h 0 * second 0 4 + h 4 * h 1 * second 1 4 + h 4 * h 2 * second 2 4 +
+          h 4 * h 3 * second 3 4 +
+          h 5 * h 0 * second 0 5 + h 5 * h 1 * second 1 5 + h 5 * h 2 * second 2 5 +
+          h 5 * h 3 * second 3 5 + h 5 * h 4 * second 4 5) := by
+  simp only [Fin.sum_univ_six, hsym_p2 1 0, hsym_p2 2 0, hsym_p2 2 1, hsym_p2 3 0,
+    hsym_p2 3 1, hsym_p2 3 2, hsym_p2 4 0, hsym_p2 4 1, hsym_p2 4 2, hsym_p2 4 3,
+    hsym_p2 5 0, hsym_p2 5 1, hsym_p2 5 2, hsym_p2 5 3, hsym_p2 5 4]
+  ring
 
 /-- Pure-`SJet56` Gershgorin quadratic leaf soundness (replaces
 `FlatCoreSound.sCheckQuadCert56_pos`). -/
@@ -954,28 +986,8 @@ theorem sCheckQuadCert56_pos {b : CBox6} {root : SJet56} {ff : (Fin 6 → ℝ) �
     have hsym_p2 : ∀ i j : Fin 6, OxCompact.Partial2.partial2 j i ff ξ = OxCompact.Partial2.partial2
       i j ff ξ :=
       fun i j => OxCompact.Partial2.partial2_comm (hAE.diff2 ξ hξ) j i
-    have hexp : ∑ i : Fin 6, ∑ j : Fin 6, h i * h j * OxCompact.Partial2.partial2 j i ff ξ =
-        (∑ i : Fin 6, OxCompact.Partial2.partial2 i i ff ξ * (h i) ^ 2) +
-        2 * (h 1 * h 0 * OxCompact.Partial2.partial2 0 1 ff ξ + h 2 * h 0 *
-          OxCompact.Partial2.partial2 0 2 ff ξ +
-             h 2 * h 1 * OxCompact.Partial2.partial2 1 2 ff ξ + h 3 * h 0 *
-               OxCompact.Partial2.partial2 0 3 ff ξ +
-             h 3 * h 1 * OxCompact.Partial2.partial2 1 3 ff ξ + h 3 * h 2 *
-               OxCompact.Partial2.partial2 2 3 ff ξ +
-             h 4 * h 0 * OxCompact.Partial2.partial2 0 4 ff ξ + h 4 * h 1 *
-               OxCompact.Partial2.partial2 1 4 ff ξ +
-             h 4 * h 2 * OxCompact.Partial2.partial2 2 4 ff ξ + h 4 * h 3 *
-               OxCompact.Partial2.partial2 3 4 ff ξ +
-             h 5 * h 0 * OxCompact.Partial2.partial2 0 5 ff ξ + h 5 * h 1 *
-               OxCompact.Partial2.partial2 1 5 ff ξ +
-             h 5 * h 2 * OxCompact.Partial2.partial2 2 5 ff ξ + h 5 * h 3 *
-               OxCompact.Partial2.partial2 3 5 ff ξ +
-             h 5 * h 4 * OxCompact.Partial2.partial2 4 5 ff ξ) := by
-      simp only [Fin.sum_univ_six, hsym_p2 1 0, hsym_p2 2 0, hsym_p2 2 1, hsym_p2 3 0, hsym_p2 3 1,
-        hsym_p2 3 2,
-        hsym_p2 4 0, hsym_p2 4 1, hsym_p2 4 2, hsym_p2 4 3, hsym_p2 5 0, hsym_p2 5 1, hsym_p2 5 2,
-          hsym_p2 5 3, hsym_p2 5 4]
-      ring
+    have hexp := quadratic_form_expand_six h (fun i j => OxCompact.Partial2.partial2 i j ff ξ)
+      hsym_p2
     have hsum_c : -(∑ i : Fin 6, (snZ (sQuadCostOne (box.a.get i) (box.w.get i) (g.get i) (e.get i
       i) (offNat i)) : ℝ)) / P ≤
         ∑ i : Fin 6, (h i * OxCompact.Partial2.partial1 i ff c +
@@ -1178,7 +1190,7 @@ private theorem ldl_expand (h : Fin 6 → ℝ) (D : Fin 6 → ℝ) (L : Fin 6 �
       decide,
     show ¬ (3 < 3) by decide, show ¬ (4 < 3) by decide, show ¬ (5 < 3) by decide,
     show ¬ (4 < 4) by decide, show ¬ (5 < 4) by decide, show ¬ (5 < 5) by decide, ↓reduceIte,
-    add_zero, zero_add, ← add_assoc]
+    add_zero, ← add_assoc]
   rw [sq6_id, sq5_id, sq4_id, sq3_id, sq2_id]
   simp only [mul_add, sq, mul_assoc, mul_left_comm, mul_comm]
   abel
@@ -1870,8 +1882,9 @@ theorem sCheckDualChol56_pos {b : CBox6} {root : SJet56} {ff : (Fin 6 → ℝ) �
                     positivity)
               _ = (((ri : ℝ) + ((gp i).2 : ℝ)) * (w i : ℝ)) / (P * P) := by ring
               _ ≤ (snNatCeilShift56 (Nat.mul (Nat.add ri (gp i).2) (w i)) : ℝ) / P := by
-                rw [div_le_div_iff₀ (mul_pos hpS hpS) hpS]; simp only [Nat.mul_eq, Nat.add_eq] at hc
-                  ⊢; nlinarith only [hc, hpS]
+                rw [div_le_div_iff₀ (mul_pos hpS hpS) hpS]
+                simp only [Nat.mul_eq, Nat.add_eq] at hc ⊢
+                nlinarith only [hc, hpS]
           simp only [↓reduceIte, neg_div]
           have hna := neg_abs_le (h i * (OxCompact.Partial2.partial1 i ff c - (yR i + ∑ j : Fin 6,
             if i.val > j.val then LR i j * yR j else 0)))

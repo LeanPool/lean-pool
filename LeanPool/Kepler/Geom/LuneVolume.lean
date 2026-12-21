@@ -25,7 +25,6 @@ Do not include `Kepler.Text.*`. `dihV` is a partially defined `arcV` (and
 
 @[expose] public section
 
-open Classical
 open Complex
 open MeasureTheory
 open Module

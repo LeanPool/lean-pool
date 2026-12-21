@@ -114,16 +114,16 @@ private theorem evalL_mulLT {α} (ev : α → ℝ) (zero : α) (isZ : α → Boo
           rw [evalL_addLT ev isZ add hisZ hadd x, hhead, ← ht]
           simp only [evalL, hzero, zero_add] at ih ⊢; rw [ih]; ring
 
-private theorem isZInt_ev (k : Int) (h : isZInt k = true) : (k : ℝ) = 0 := by simp [isZInt] at h;
-  subst h; simp
+private theorem isZInt_ev (k : Int) (h : isZInt k = true) : (k : ℝ) = 0 := by
+  have hz : k = 0 := beq_iff_eq.mp h
+  simp only [hz, Int.cast_zero]
 private theorem isZL_ev {α} (ev : α → ℝ) (x : ℝ) (l : List α) (h : isZL l = true) : evalL ev x l = 0
   := by
   cases l with | nil => rfl | cons _ _ => simp [isZL] at h
 
-private theorem evalZ1_add (x6 : ℝ) (a b : ZP1) : evalZ1 x6 (addZ1 a b) = evalZ1 x6 a + evalZ1 x6 b
-  :=
-  evalL_addLT _ isZInt Int.add isZInt_ev (fun a b => by change ((a + b : Int) : ℝ) = (a : ℝ) + (b :
-    ℝ); push_cast; rfl) x6 a b
+private theorem evalZ1_add (x6 : ℝ) (a b : ZP1) :
+    evalZ1 x6 (addZ1 a b) = evalZ1 x6 a + evalZ1 x6 b :=
+  evalL_addLT _ isZInt Int.add isZInt_ev (fun a b => Int.cast_add a b) x6 a b
 private theorem evalZ2_add (x5 x6 : ℝ) (a b : ZP2) : evalZ2 x5 x6 (addZ2 a b) = evalZ2 x5 x6 a +
   evalZ2 x5 x6 b :=
   evalL_addLT _ isZL addZ1 (isZL_ev _ x6) (evalZ1_add x6) x5 a b
@@ -141,12 +141,14 @@ theorem evalZ6_add (x1 x2 x3 x4 x5 x6 : ℝ) (a b : ZP6) : evalZ6 x1 x2 x3 x4 x5
   evalL_addLT _ isZL addZ5 (isZL_ev _ x2) (evalZ5_add x2 x3 x4 x5 x6) x1 a b
 
 private theorem evalZ1_neg (x6 : ℝ) (a : ZP1) : evalZ1 x6 (negZ1 a) = -evalZ1 x6 a := by
-  have h := evalL_scLT (fun k : Int => (k : ℝ)) isZInt Int.neg (-1) isZInt_ev (fun k => by change
-    ((-k : Int) : ℝ) = -1 * (k : ℝ); push_cast; ring) x6 a
+  have h := evalL_scLT (fun k : Int => (k : ℝ)) isZInt Int.neg (-1) isZInt_ev (fun k => by
+    change ((-k : Int) : ℝ) = -1 * (k : ℝ)
+    rw [Int.cast_neg, neg_one_mul]) x6 a
   simpa [negZ1, evalZ1] using h
 private theorem evalZ2_neg (x5 x6 : ℝ) (a : ZP2) : evalZ2 x5 x6 (negZ2 a) = -evalZ2 x5 x6 a := by
-  simpa [negZ2, evalZ2] using evalL_scLT (evalZ1 x6) isZL negZ1 (-1) (isZL_ev _ x6) (fun p => by rw
-    [evalZ1_neg]; ring) x5 a
+  simpa [negZ2, evalZ2] using
+    evalL_scLT (evalZ1 x6) isZL negZ1 (-1) (isZL_ev _ x6)
+      (fun p => by rw [evalZ1_neg, neg_one_mul]) x5 a
 private theorem evalZ3_neg (x4 x5 x6 : ℝ) (a : ZP3) : evalZ3 x4 x5 x6 (negZ3 a) = -evalZ3 x4 x5 x6 a
   := by
   simpa [negZ3, evalZ3] using evalL_scLT (evalZ2 x5 x6) isZL negZ2 (-1) (isZL_ev _ x5) (fun p => by
@@ -169,11 +171,10 @@ theorem evalZ6_sub (x1 x2 x3 x4 x5 x6 : ℝ) (a b : ZP6) :
       := by
   unfold subZ6; rw [evalZ6_add, evalZ6_neg, sub_eq_add_neg]
 
-private theorem evalZ1_mul (x6 : ℝ) (a b : ZP1) : evalZ1 x6 (mulZ1 a b) = evalZ1 x6 a * evalZ1 x6 b
-  :=
-  evalL_mulLT _ 0 isZInt Int.add Int.mul (by simp) isZInt_ev (fun a b => by change ((a + b : Int) :
-    ℝ) = (a : ℝ) + (b : ℝ); push_cast; rfl) (fun a b => by change ((a * b : Int) : ℝ) = (a : ℝ) * (b
-    : ℝ); push_cast; rfl) x6 a b
+private theorem evalZ1_mul (x6 : ℝ) (a b : ZP1) :
+    evalZ1 x6 (mulZ1 a b) = evalZ1 x6 a * evalZ1 x6 b :=
+  evalL_mulLT _ 0 isZInt Int.add Int.mul (by simp) isZInt_ev
+    (fun a b => Int.cast_add a b) (fun a b => Int.cast_mul a b) x6 a b
 private theorem evalZ2_mul (x5 x6 : ℝ) (a b : ZP2) : evalZ2 x5 x6 (mulZ2 a b) = evalZ2 x5 x6 a *
   evalZ2 x5 x6 b :=
   evalL_mulLT _ [] isZL addZ1 mulZ1 rfl (isZL_ev _ x6) (evalZ1_add x6) (evalZ1_mul x6) x5 a b
@@ -196,7 +197,9 @@ theorem evalZ6_mul (x1 x2 x3 x4 x5 x6 : ℝ) (a b : ZP6) : evalZ6 x1 x2 x3 x4 x5
 private theorem evalZ6_zConst (k : Int) (x1 x2 x3 x4 x5 x6 : ℝ) :
     evalZ6 x1 x2 x3 x4 x5 x6 (zConst k) = (k : ℝ) := by
   unfold zConst; split_ifs with hk
-  · simp at hk; subst hk; simp [evalZ6, evalL]
+  · have hz : k = 0 := beq_iff_eq.mp hk
+    subst k
+    simp [evalZ6, evalL]
   · simp [evalZ6, evalZ5, evalZ4, evalZ3, evalZ2, evalZ1, evalL]
 
 private theorem evalZ6_zX1 (x1 x2 x3 x4 x5 x6 : ℝ) : evalZ6 x1 x2 x3 x4 x5 x6 zX1 = x1 := by simp
@@ -362,12 +365,15 @@ theorem snVal_mulC_err (c : Nat) (a : SN) :
           ℝ)) := by
       field_simp [ne_of_gt hp]
     rw [hrew]
-    exact ⟨by calc -(1 / (pS48N : ℝ)) = -(pS48N : ℝ) / ((pS48N : ℝ) * (pS48N : ℝ)) := by field_simp
-      [ne_of_gt hp]
-                _ ≤ _ := div_le_div_of_nonneg_right (by linarith) (le_of_lt hp2),
-           by calc _ ≤ (pS48N : ℝ) / ((pS48N : ℝ) * (pS48N : ℝ)) := div_le_div_of_nonneg_right (by
-             linarith) (le_of_lt hp2)
-                _ = 1 / (pS48N : ℝ) := by field_simp [ne_of_gt hp]⟩
+    constructor
+    · calc
+        -(1 / (pS48N : ℝ)) = -(pS48N : ℝ) / ((pS48N : ℝ) * (pS48N : ℝ)) := by
+          field_simp [ne_of_gt hp]
+        _ ≤ _ := div_le_div_of_nonneg_right (by linarith) (le_of_lt hp2)
+    · calc
+        _ ≤ (pS48N : ℝ) / ((pS48N : ℝ) * (pS48N : ℝ)) :=
+          div_le_div_of_nonneg_right (by linarith) (le_of_lt hp2)
+        _ = 1 / (pS48N : ℝ) := by field_simp [ne_of_gt hp]
   | neg m =>
     obtain ⟨h1, h2⟩ := nat_div_bounds (m * c)
     simp only [snMulC, snVal, nat_mul_eq, nat_div_eq, Nat.cast_mul] at h1 h2 ⊢; rw [abs_le]
@@ -377,12 +383,15 @@ theorem snVal_mulC_err (c : Nat) (a : SN) :
           ℝ)) := by
       field_simp [ne_of_gt hp]; ring
     rw [hrew]
-    exact ⟨by calc -(1 / (pS48N : ℝ)) = -(pS48N : ℝ) / ((pS48N : ℝ) * (pS48N : ℝ)) := by field_simp
-      [ne_of_gt hp]
-                _ ≤ _ := div_le_div_of_nonneg_right (by linarith) (le_of_lt hp2),
-           by calc _ ≤ (pS48N : ℝ) / ((pS48N : ℝ) * (pS48N : ℝ)) := div_le_div_of_nonneg_right (by
-             linarith) (le_of_lt hp2)
-                _ = 1 / (pS48N : ℝ) := by field_simp [ne_of_gt hp]⟩
+    constructor
+    · calc
+        -(1 / (pS48N : ℝ)) = -(pS48N : ℝ) / ((pS48N : ℝ) * (pS48N : ℝ)) := by
+          field_simp [ne_of_gt hp]
+        _ ≤ _ := div_le_div_of_nonneg_right (by linarith) (le_of_lt hp2)
+    · calc
+        _ ≤ (pS48N : ℝ) / ((pS48N : ℝ) * (pS48N : ℝ)) :=
+          div_le_div_of_nonneg_right (by linarith) (le_of_lt hp2)
+        _ = 1 / (pS48N : ℝ) := by field_simp [ne_of_gt hp]
 
 theorem mulFl48_le (a b : Nat) :
     (mulFl48 a b : ℝ) / (pS48N : ℝ) ≤ ((a : ℝ) / (pS48N : ℝ)) * ((b : ℝ) / (pS48N : ℝ)) := by
@@ -391,8 +400,8 @@ theorem mulFl48_le (a b : Nat) :
   have hdiv := div_le_div_of_nonneg_right h1 (le_of_lt hp2)
   unfold mulFl48; simp only [nat_mul_eq, nat_div_eq]; push_cast at hdiv ⊢
   calc ((a * b / pS48N : Nat) : ℝ) / (pS48N : ℝ)
-      = ((a * b / pS48N : Nat) : ℝ) * (pS48N : ℝ) / ((pS48N : ℝ) * (pS48N : ℝ)) := by field_simp
-        [ne_of_gt hp]
+      = ((a * b / pS48N : Nat) : ℝ) * (pS48N : ℝ) / ((pS48N : ℝ) * (pS48N : ℝ)) := by
+        field_simp [ne_of_gt hp]
     _ ≤ (a : ℝ) * (b : ℝ) / ((pS48N : ℝ) * (pS48N : ℝ)) := hdiv
     _ = ((a : ℝ) / (pS48N : ℝ)) * ((b : ℝ) / (pS48N : ℝ)) := by ring
 
@@ -425,8 +434,10 @@ private theorem evalL_zip_add {α} (ev : α → ℝ) (add : α → α → α)
     ∀ a b : List α, evalL ev u (zip a b) = evalL ev u a + evalL ev u b
   | [], ys => by rw [hL]; simp [evalL]
   | x :: xs, [] => by rw [hR]; simp [evalL]
-  | x :: xs, y :: ys => by rw [hC]; simp only [evalL, hadd, evalL_zip_add ev add hadd zip hL hR hC u
-    xs ys]; ring
+  | x :: xs, y :: ys => by
+    rw [hC]
+    simp only [evalL, hadd, evalL_zip_add ev add hadd zip hL hR hC u xs ys]
+    ring
 
 private theorem evalS1_add (u5 : ℝ) (a b : S1) : evalS1 u5 (addS1 a b) = evalS1 u5 a + evalS1 u5 b
   :=
@@ -462,8 +473,8 @@ private theorem evalL_map_sc {α β} (evA : α → ℝ) (evB : β → ℝ) (f : 
 
 private theorem evalS1_scZS (s : SN) (u5 : ℝ) (p : ZP1) : evalS1 u5 (scZS1 s p) = snVal s * evalZ1
   u5 p :=
-  evalL_map_sc (fun k : Int => (k : ℝ)) snVal (fun k => snMulInt k s) (snVal s) (fun k => by rw
-    [snVal_mulInt]; ring) (scZS1 s) rfl (fun _ _ => rfl) u5 p
+  evalL_map_sc (fun k : Int => (k : ℝ)) snVal (fun k => snMulInt k s) (snVal s)
+    (fun k => by rw [snVal_mulInt]; ring) (scZS1 s) rfl (fun _ _ => rfl) u5 p
 private theorem evalS2_scZS (s : SN) (u4 u5 : ℝ) (p : ZP2) : evalS2 u4 u5 (scZS2 s p) = snVal s *
   evalZ2 u4 u5 p :=
   evalL_map_sc (evalZ1 u5) (evalS1 u5) (scZS1 s) (snVal s) (evalS1_scZS s u5) (scZS2 s) rfl (fun _ _
@@ -708,8 +719,10 @@ theorem hasDegS6_mulLinZS0 (a b : SN) (d : Nat) (p : ZP6) (h : hasDegZ6 d p = tr
 
 private theorem hasDegS6_addSh1 : ∀ d (a b : S6), hasDegS6 (d + 1) a = true → hasDegS6 d b = true →
   hasDegS6 (d + 1) (addSh1 a b) = true
-  | d, [], ys, _, hy => hasDegL_map_inc (fun _ _ hp5 => by simp only [hasDegS5, hasDegL,
-    Bool.and_eq_true]; exact ⟨rfl, hp5⟩) d ys hy
+  | d, [], ys, _, hy =>
+      hasDegL_map_inc (fun _ _ hp5 => by
+        simp only [hasDegS5, hasDegL, Bool.and_eq_true]
+        exact ⟨rfl, hp5⟩) d ys hy
   | _, _ :: _, [], hx, _ => hx
   | 0, x :: xs, y :: ys, hx, hy => by
       simp only [addSh1, hasDegS6, hasDegL, Bool.and_eq_true] at hx hy ⊢
@@ -717,19 +730,23 @@ private theorem hasDegS6_addSh1 : ∀ d (a b : S6), hasDegS6 (d + 1) a = true �
       | nil =>
         have hxs : addSh1 xs [] = xs := by cases xs <;> rfl
         rw [hxs]
-        exact ⟨hasDegS5_add 1 x ([] :: y) hx.1 (by simp only [hasDegS5, hasDegL, Bool.and_eq_true];
+        exact ⟨hasDegS5_add 1 x ([] :: y) hx.1 (by
+          simp only [hasDegS5, hasDegL, Bool.and_eq_true]
           exact ⟨rfl, hy.1⟩), hx.2⟩
       | cons _ _ => simp at hy
   | d + 1, x :: xs, y :: ys, hx, hy => by
       simp only [addSh1, hasDegS6, hasDegL, Bool.and_eq_true] at hx hy ⊢
-      exact ⟨hasDegS5_add (d + 2) x ([] :: y) hx.1 (by simp only [hasDegS5, hasDegL,
-        Bool.and_eq_true]; exact ⟨rfl, hy.1⟩),
+      exact ⟨hasDegS5_add (d + 2) x ([] :: y) hx.1 (by
+        simp only [hasDegS5, hasDegL, Bool.and_eq_true]
+        exact ⟨rfl, hy.1⟩),
              hasDegS6_addSh1 d xs ys hx.2 hy.2⟩
 
 private theorem hasDegS5_addSh2Aux : ∀ d (a b : S5), hasDegS5 (d + 1) a = true → hasDegS5 d b = true
   → hasDegS5 (d + 1) (addSh2Aux a b) = true
-  | d, [], ys, _, hy => hasDegL_map_inc (fun _ _ hp4 => by simp only [hasDegS4, hasDegL,
-    Bool.and_eq_true]; exact ⟨rfl, hp4⟩) d ys hy
+  | d, [], ys, _, hy =>
+      hasDegL_map_inc (fun _ _ hp4 => by
+        simp only [hasDegS4, hasDegL, Bool.and_eq_true]
+        exact ⟨rfl, hp4⟩) d ys hy
   | _, _ :: _, [], hx, _ => hx
   | 0, x :: xs, y :: ys, hx, hy => by
       simp only [addSh2Aux, hasDegS5, hasDegL, Bool.and_eq_true] at hx hy ⊢
@@ -737,20 +754,24 @@ private theorem hasDegS5_addSh2Aux : ∀ d (a b : S5), hasDegS5 (d + 1) a = true
       | nil =>
         have hxs : addSh2Aux xs [] = xs := by cases xs <;> rfl
         rw [hxs]
-        exact ⟨hasDegS4_add 1 x ([] :: y) hx.1 (by simp only [hasDegS4, hasDegL, Bool.and_eq_true];
+        exact ⟨hasDegS4_add 1 x ([] :: y) hx.1 (by
+          simp only [hasDegS4, hasDegL, Bool.and_eq_true]
           exact ⟨rfl, hy.1⟩), hx.2⟩
       | cons _ _ => simp at hy
   | d + 1, x :: xs, y :: ys, hx, hy => by
       simp only [addSh2Aux, hasDegS5, hasDegL, Bool.and_eq_true] at hx hy ⊢
-      exact ⟨hasDegS4_add (d + 2) x ([] :: y) hx.1 (by simp only [hasDegS4, hasDegL,
-        Bool.and_eq_true]; exact ⟨rfl, hy.1⟩),
+      exact ⟨hasDegS4_add (d + 2) x ([] :: y) hx.1 (by
+        simp only [hasDegS4, hasDegL, Bool.and_eq_true]
+        exact ⟨rfl, hy.1⟩),
              hasDegS5_addSh2Aux d xs ys hx.2 hy.2⟩
 
 private theorem hasDegS6_addSh2 : ∀ d (a b : S6), hasDegS6 (d + 1) a = true → hasDegS6 d b = true →
   hasDegS6 (d + 1) (addSh2 a b) = true
   | d, [], ys, _, hy =>
-      hasDegL_map_inc (fun k p5 hp5 => hasDegL_map_inc (fun _ _ hp4 => by simp only [hasDegS4,
-        hasDegL, Bool.and_eq_true]; exact ⟨rfl, hp4⟩) k p5 hp5) d ys hy
+      hasDegL_map_inc (fun k p5 hp5 =>
+        hasDegL_map_inc (fun _ _ hp4 => by
+          simp only [hasDegS4, hasDegL, Bool.and_eq_true]
+          exact ⟨rfl, hp4⟩) k p5 hp5) d ys hy
   | _, _ :: _, [], hx, _ => hx
   | 0, x :: xs, y :: ys, hx, hy => by
       simp only [addSh2, hasDegS6, hasDegL, Bool.and_eq_true] at hx hy ⊢
@@ -836,8 +857,9 @@ private theorem hasDegS3_mulLinS3Step (a b : Nat) :
       · cases h
       · subst hd
         simp only [mulLinS3Step, hasDegS3, hasDegL, Bool.and_eq_true]
-        have hr_head : hasDegS2 d' r = true := by cases d' <;> (simp only [hasDegS3, hasDegL,
-          Bool.and_eq_true] at hr; exact hr.1)
+        have hr_head : hasDegS2 d' r = true := by
+          cases d' <;> simp only [hasDegS3, hasDegL, Bool.and_eq_true] at hr
+          all_goals exact hr.1
         refine ⟨hasDegS2_addSc b (d' + 1) _ _ (hasDegS2_mono d' (d' + 1) _ (Nat.le_succ _)
           (hasDegS2_mapSc a d' r hr_head)) (hasDegS2_mono (d' + 1) (d' + 1) _ (le_refl _) hp), ?_⟩
         refine hasDegS3_mulLinS3Step a b d' r rs hr_head ?_
@@ -855,8 +877,9 @@ private theorem hasDegS3_mulLinS3Aux (a b : Nat) (d : Nat) (p : S3) (hp : hasDeg
   | nil => rfl
   | cons r rs =>
       simp only [mulLinS3Aux, hasDegS3, hasDegL, Bool.and_eq_true]
-      have hr : hasDegS2 d r = true := by cases d <;> (simp only [hasDegS3, hasDegL,
-        Bool.and_eq_true] at hp; exact hp.1)
+      have hr : hasDegS2 d r = true := by
+        cases d <;> simp only [hasDegS3, hasDegL, Bool.and_eq_true] at hp
+        all_goals exact hp.1
       refine ⟨hasDegS2_mono d (d + 1) _ (Nat.le_succ _) (hasDegS2_mapSc a d r hr), ?_⟩
       refine hasDegS3_mulLinS3Step a b d r rs hr ?_
       cases d with
@@ -957,8 +980,9 @@ private theorem hasDegS6_sh6T (c d : Nat) (p : S6) (h : hasDegS6 d p = true) : h
 private theorem hasDegS1_eval2T (c : Nat) : ∀ d (p : S2), hasDegS2 d p = true → hasDegS1 d (eval2T c
   p) = true
   | d, [], _ => hasDegL_nil _ d
-  | d, [a], h => by cases d <;> (simp only [eval2T, hasDegS2, hasDegL, Bool.and_eq_true] at h ⊢;
-    exact h.1)
+  | d, [a], h => by
+      cases d <;> simp only [eval2T, hasDegS2, hasDegL, Bool.and_eq_true] at h ⊢
+      all_goals exact h.1
   | 0, _ :: _ :: _, h => by simp [hasDegS2, hasDegL] at h
   | d + 1, a :: b :: qs, h => by
       simp only [eval2T, hasDegS2, hasDegL, Bool.and_eq_true] at h ⊢
@@ -1109,7 +1133,9 @@ private theorem evalL_mapSc_err {α} {ev : α → ℝ} {hd : Nat → α → Bool
     ∀ d (xs : List α), hasDegL hd d xs = true →
       |evalL ev u (xs.map sc) - ((c : ℝ) / (pS48N : ℝ)) * evalL ev u xs| ≤ (deOut d : ℝ) / (pS48N :
         ℝ)
-  | d, [], _ => by simp [evalL]; exact div_nonneg (Nat.cast_nonneg _) (le_of_lt pS48_pos)
+  | d, [], _ => by
+      simp only [List.map_nil, evalL, mul_zero, sub_self, abs_zero]
+      exact div_nonneg (Nat.cast_nonneg _) (le_of_lt pS48_pos)
   | 0, x :: xs, h => by
       simp only [hasDegL, Bool.and_eq_true] at h
       cases xs with
@@ -1191,8 +1217,10 @@ private theorem evalL_addSc_err {α} {ev : α → ℝ} {hd : Nat → α → Bool
       |evalL ev u (zip xs ys) - (evalL ev u xs + ((c : ℝ) / (pS48N : ℝ)) * evalL ev u ys)| ≤ (deOut
         d : ℝ) / (pS48N : ℝ)
   | d, [], ys, hy => by rw [hzipL]; simpa [evalL] using hmap d ys hy
-  | d, x :: xs, [], _ => by rw [hzipR]; simp [evalL]; exact div_nonneg (Nat.cast_nonneg _) (le_of_lt
-    pS48_pos)
+  | d, x :: xs, [], _ => by
+      rw [hzipR]
+      simp only [evalL, mul_zero, add_zero, sub_self, abs_zero]
+      exact div_nonneg (Nat.cast_nonneg _) (le_of_lt pS48_pos)
   | 0, x :: xs, y :: ys, hy => by
       rw [hzipC]; simp only [hasDegL, Bool.and_eq_true] at hy
       cases ys with
@@ -1296,14 +1324,18 @@ private theorem evalS3_mulLinS3Step_err (a b X : Nat) {x4 x5 x6 : ℝ} (h4 : |x4
       · cases h
       · subst hd
         simp only [mulLinS3Step, evalS3, evalL, tailErrS3, Nat.add_sub_cancel]
-        have hr_head : hasDegS2 d' r = true := by cases d' <;> (simp only [hasDegS3, hasDegL,
-          Bool.and_eq_true] at hr; exact hr.1)
+        have hr_head : hasDegS2 d' r = true := by
+          cases d' <;> simp only [hasDegS3, hasDegL, Bool.and_eq_true] at hr
+          all_goals exact hr.1
         have hhead1 := evalS2_addSc_err b X (d' + 1) h5 h6 (mapSc2 a r) prev hp
         have hhead2 := evalS2_mapSc_err a X d' h5 h6 r hr_head
         have htail_cond : rs = [] ∨ ∃ d'', d' = d'' + 1 ∧ hasDegS3 d'' rs = true := by
           cases d' with
-          | zero => simp only [hasDegS3, hasDegL, Bool.and_eq_true] at hr; cases rs with | nil =>
-            exact Or.inl rfl | cons _ _ => simp at hr
+          | zero =>
+              simp only [hasDegS3, hasDegL, Bool.and_eq_true] at hr
+              cases rs with
+              | nil => exact Or.inl rfl
+              | cons _ _ => simp at hr
           | succ d'' => simp only [hasDegS3, hasDegL, Bool.and_eq_true] at hr; exact Or.inr ⟨d'',
             rfl, hr.2⟩
         have htail := evalS3_mulLinS3Step_err a b X h4 h5 h6 rs d' r hr_head htail_cond
@@ -1335,7 +1367,8 @@ private theorem evalS3_mulLinS3Step_err (a b X : Nat) {x4 x5 x6 : ℝ} (h4 : |x4
             degErr2 X (d' + 1) + (1 + X) * degErr3 X d' := by
           cases d' with
           | zero =>
-              have hrs_nil : rs = [] := by simp only [hasDegS3, hasDegL, Bool.and_eq_true] at hr;
+              have hrs_nil : rs = [] := by
+                simp only [hasDegS3, hasDegL, Bool.and_eq_true] at hr
                 cases rs <;> simp_all
               subst hrs_nil; simp [tailErrS3, degErr3, degErr2]; omega
           | succ d'' =>
@@ -1367,16 +1400,23 @@ private theorem evalS3_mulLinS3Aux_err (a b X d : Nat) {x4 x5 x6 : ℝ} (h4 : |x
       * evalS3 x4 x5 x6 p| ≤
       (((1 + X) * degErr3 X d : Nat) : ℝ) / (pS48N : ℝ) := by
   cases p with
-  | nil => simp [mulLinS3Aux, evalS3, evalL]; exact div_nonneg (by positivity) (le_of_lt pS48_pos)
+  | nil =>
+      simp only [evalS3, mulLinS3Aux, evalL, mul_zero, sub_self, abs_zero, Nat.cast_mul, Nat.cast_add,
+        Nat.cast_one]
+      exact div_nonneg (by positivity) (le_of_lt pS48_pos)
   | cons r rs =>
       simp only [mulLinS3Aux, evalS3, evalL]
-      have hr : hasDegS2 d r = true := by cases d <;> (simp only [hasDegS3, hasDegL,
-        Bool.and_eq_true] at hp; exact hp.1)
+      have hr : hasDegS2 d r = true := by
+        cases d <;> simp only [hasDegS3, hasDegL, Bool.and_eq_true] at hp
+        all_goals exact hp.1
       have h1 := evalS2_mapSc_err a X d h5 h6 r hr
       have hrs_cond : rs = [] ∨ ∃ d', d = d' + 1 ∧ hasDegS3 d' rs = true := by
         cases d with
-        | zero => simp only [hasDegS3, hasDegL, Bool.and_eq_true] at hp; cases rs with | nil =>
-          exact Or.inl rfl | cons _ _ => simp at hp
+        | zero =>
+            simp only [hasDegS3, hasDegL, Bool.and_eq_true] at hp
+            cases rs with
+            | nil => exact Or.inl rfl
+            | cons _ _ => simp at hp
         | succ d' => simp only [hasDegS3, hasDegL, Bool.and_eq_true] at hp; exact Or.inr ⟨d', rfl,
           hp.2⟩
       have h2 := evalS3_mulLinS3Step_err a b X h4 h5 h6 rs d r hr hrs_cond
@@ -1402,7 +1442,8 @@ private theorem evalS3_mulLinS3Aux_err (a b X d : Nat) {x4 x5 x6 : ℝ} (h4 : |x
         := by
         cases d with
         | zero =>
-            have hrs_nil : rs = [] := by simp only [hasDegS3, hasDegL, Bool.and_eq_true] at hp;
+            have hrs_nil : rs = [] := by
+              simp only [hasDegS3, hasDegL, Bool.and_eq_true] at hp
               cases rs <;> simp_all
             subst hrs_nil; simp [tailErrS3, degErr3, degErr2]
         | succ d' =>
@@ -1427,12 +1468,16 @@ private theorem evalL_map_lin_err {α} {ev : α → ℝ} {hd : Nat → α → Bo
     (hf : ∀ d a, hd d a = true → |ev (f a) - K * ev a| ≤ (de d : ℝ) / (pS48N : ℝ)) :
     ∀ d (xs : List α), hasDegL hd d xs = true →
       |evalL ev u (xs.map f) - K * evalL ev u xs| ≤ (deOut d : ℝ) / (pS48N : ℝ)
-  | d, [], _ => by simp [evalL]; exact div_nonneg (Nat.cast_nonneg _) (le_of_lt pS48_pos)
+  | d, [], _ => by
+      simp only [List.map_nil, evalL, mul_zero, sub_self, abs_zero]
+      exact div_nonneg (Nat.cast_nonneg _) (le_of_lt pS48_pos)
   | 0, x :: xs, h => by
       simp only [hasDegL, Bool.and_eq_true] at h
       cases xs with
-      | nil => simp only [List.map, evalL, mul_zero, add_zero]; exact le_trans (hf 0 x h.1)
-        (div_le_div_of_nonneg_right (Nat.cast_le.mpr hde0) (le_of_lt pS48_pos))
+      | nil =>
+          simp only [List.map, evalL, mul_zero, add_zero]
+          exact le_trans (hf 0 x h.1)
+            (div_le_div_of_nonneg_right (Nat.cast_le.mpr hde0) (le_of_lt pS48_pos))
       | cons _ _ => simp at h
   | d + 1, x :: xs, h => by
       simp only [hasDegL, List.map, evalL, Bool.and_eq_true] at h ⊢
@@ -1496,8 +1541,10 @@ private theorem evalL_shStep_err {α} {ev : α → ℝ} {hd : Nat → α → Boo
     ∀ d (prev : α) (rs : List α), hasDegL hd d rs = true →
       |evalL ev u (shStep prev rs) - (ev prev + (((c : ℝ) / (pS48N : ℝ)) + u) * evalL ev u rs)| ≤
         (deOut d : ℝ) / (pS48N : ℝ)
-  | d, prev, [], _ => by rw [hstep_nil]; simp [evalL]; exact div_nonneg (Nat.cast_nonneg _)
-    (le_of_lt pS48_pos)
+  | d, prev, [], _ => by
+      rw [hstep_nil]
+      simp only [evalL, mul_zero, add_zero, sub_self, abs_zero]
+      exact div_nonneg (Nat.cast_nonneg _) (le_of_lt pS48_pos)
   | 0, prev, r :: rs, hr => by
       rw [hstep_cons]; simp only [hasDegL, Bool.and_eq_true] at hr
       cases rs with
@@ -1547,10 +1594,14 @@ private theorem evalL_shT_err {α} {ev : α → ℝ} {hd : Nat → α → Bool} 
     ∀ d (xs : List α), hasDegL hd d xs = true →
       |evalL ev u (shT xs) - evalL ev (((c : ℝ) / (pS48N : ℝ)) + u) xs| ≤ (shErrAux deOut X d : ℝ) /
         (pS48N : ℝ)
-  | d, [], _ => by rw [hsh_nil]; simp [evalL]; exact div_nonneg (Nat.cast_nonneg _) (le_of_lt
-    pS48_pos)
-  | d, [a], _ => by rw [hsh_one]; simp [evalL]; exact div_nonneg (Nat.cast_nonneg _) (le_of_lt
-    pS48_pos)
+  | d, [], _ => by
+      rw [hsh_nil]
+      simp only [evalL, sub_self, abs_zero]
+      exact div_nonneg (Nat.cast_nonneg _) (le_of_lt pS48_pos)
+  | d, [a], _ => by
+      rw [hsh_one]
+      simp only [evalL, mul_zero, add_zero, sub_self, abs_zero]
+      exact div_nonneg (Nat.cast_nonneg _) (le_of_lt pS48_pos)
   | 0, _ :: _ :: _, h => by simp [hasDegL] at h
   | d + 1, [a, b], h => by
       rw [hsh_two]; simp only [evalL, mul_zero, add_zero, shErrAux]
@@ -1618,10 +1669,12 @@ private theorem evalS1_eval1T_err (c X : Nat) (hc : ((c : ℝ) / (pS48N : ℝ)) 
     ∀ d (p : S1), hasDegS1 d p = true →
       |snVal (eval1T c p) - evalS1 ((c : ℝ) / (pS48N : ℝ)) p| ≤ (shErrAux (degErr1 X) X d : ℝ) /
         (pS48N : ℝ)
-  | d, [], _ => by simp [eval1T, evalS1, evalL, snVal_zero]; exact div_nonneg (Nat.cast_nonneg _)
-    (le_of_lt pS48_pos)
-  | d, [a], _ => by simp [eval1T, evalS1, evalL]; exact div_nonneg (Nat.cast_nonneg _) (le_of_lt
-    pS48_pos)
+  | d, [], _ => by
+      simp only [eval1T, snVal_zero, evalS1, evalL, sub_self, abs_zero]
+      exact div_nonneg (Nat.cast_nonneg _) (le_of_lt pS48_pos)
+  | d, [a], _ => by
+      simp only [eval1T, evalS1, evalL, mul_zero, add_zero, sub_self, abs_zero]
+      exact div_nonneg (Nat.cast_nonneg _) (le_of_lt pS48_pos)
   | 0, _ :: _ :: _, h => by simp [hasDegS1, hasDegL] at h
   | d + 1, a :: b :: qs, h => by
       simp only [hasDegS1, hasDegL, Bool.and_eq_true] at h
@@ -1642,8 +1695,9 @@ private theorem evalS1_eval1T_err (c X : Nat) (hc : ((c : ℝ) / (pS48N : ℝ)) 
         (snVal (snMulC c (eval1T c (b :: qs))) - (c : ℝ) / (pS48N : ℝ) * snVal (eval1T c (b :: qs)))
         (((c : ℝ) / (pS48N : ℝ)) * (snVal (eval1T c (b :: qs)) - evalL snVal ((c : ℝ) / (pS48N : ℝ))
           (b :: qs)))
-      have hc_abs : |(c : ℝ) / (pS48N : ℝ)| ≤ (X : ℝ) := by rw [abs_of_nonneg (div_nonneg
-        (Nat.cast_nonneg _) (le_of_lt pS48_pos))]; exact hc
+      have hc_abs : |(c : ℝ) / (pS48N : ℝ)| ≤ (X : ℝ) := by
+        rw [abs_of_nonneg (div_nonneg (Nat.cast_nonneg _) (le_of_lt pS48_pos))]
+        exact hc
       have hm : |((c : ℝ) / (pS48N : ℝ)) * (snVal (eval1T c (b :: qs)) - evalL snVal ((c : ℝ) /
         (pS48N : ℝ)) (b :: qs))| ≤
           (X : ℝ) * ((shErrAux (degErr1 X) X d : ℝ) / (pS48N : ℝ)) := by
@@ -1664,12 +1718,16 @@ private theorem evalS1_axis5_err (c5 w5 X d : Nat) {u5 : ℝ}
   unfold sh1Axis shiftAllErr1
   split_ifs with hw0
   · have hwz : w5 = 0 := Nat.beq_eq.mp hw0
-    have hu0 : u5 = 0 := by rw [hwz] at hu5; simp at hu5; exact hu5
+    have hu0 : u5 = 0 := by
+      rw [hwz] at hu5
+      simpa only [Nat.cast_zero, zero_div, abs_nonpos_iff] using hu5
     subst hu0; rw [add_zero] at hcu5 ⊢
     have hcX : (c5 : ℝ) / (pS48N : ℝ) ≤ X := by rwa [abs_of_nonneg (div_nonneg (Nat.cast_nonneg _)
       (le_of_lt pS48_pos))] at hcu5
     cases p with
-    | nil => simp [evalS1, evalL]; exact div_nonneg (Nat.cast_nonneg _) (le_of_lt pS48_pos)
+    | nil =>
+        simp only [evalS1, evalL, sub_self, abs_zero, ge_iff_le]
+        exact div_nonneg (Nat.cast_nonneg _) (le_of_lt pS48_pos)
     | cons a ps => simpa [evalS1, evalL] using evalS1_eval1T_err c5 X hcX d (a :: ps) hp
   · exact evalS1_sh1T_err c5 X d h5X hcu5 p hp
 
@@ -1690,10 +1748,12 @@ private theorem evalS2_eval2T_err (c X : Nat) {u5 : ℝ} (hc : ((c : ℝ) / (pS4
     ∀ d (p : S2), hasDegS2 d p = true →
       |evalS1 u5 (eval2T c p) - evalS2 ((c : ℝ) / (pS48N : ℝ)) u5 p| ≤ (shErrAux (degErr2 X) X d :
         ℝ) / (pS48N : ℝ)
-  | d, [], _ => by simp [eval2T, evalS1, evalS2, evalL]; exact div_nonneg (Nat.cast_nonneg _)
-    (le_of_lt pS48_pos)
-  | d, [a], _ => by simp [eval2T, evalS2, evalL]; exact div_nonneg (Nat.cast_nonneg _) (le_of_lt
-    pS48_pos)
+  | d, [], _ => by
+      simp only [evalS1, eval2T, evalL, evalS2, sub_self, abs_zero]
+      exact div_nonneg (Nat.cast_nonneg _) (le_of_lt pS48_pos)
+  | d, [a], _ => by
+      simp only [eval2T, evalS2, evalL, mul_zero, add_zero, sub_self, abs_zero]
+      exact div_nonneg (Nat.cast_nonneg _) (le_of_lt pS48_pos)
   | 0, _ :: _ :: _, h => by simp [hasDegS2, hasDegL] at h
   | d + 1, a :: b :: qs, h => by
       simp only [hasDegS2, hasDegL, Bool.and_eq_true] at h
@@ -1717,8 +1777,9 @@ private theorem evalS2_eval2T_err (c X : Nat) {u5 : ℝ} (hc : ((c : ℝ) / (pS4
           u5 (eval2T c (b :: qs))))
         (((c : ℝ) / (pS48N : ℝ)) * (evalS1 u5 (eval2T c (b :: qs)) - evalL (evalS1 u5) ((c : ℝ) /
           (pS48N : ℝ)) (b :: qs)))
-      have hc_abs : |(c : ℝ) / (pS48N : ℝ)| ≤ (X : ℝ) := by rw [abs_of_nonneg (div_nonneg
-        (Nat.cast_nonneg _) (le_of_lt pS48_pos))]; exact hc
+      have hc_abs : |(c : ℝ) / (pS48N : ℝ)| ≤ (X : ℝ) := by
+        rw [abs_of_nonneg (div_nonneg (Nat.cast_nonneg _) (le_of_lt pS48_pos))]
+        exact hc
       have hm : |((c : ℝ) / (pS48N : ℝ)) * (evalS1 u5 (eval2T c (b :: qs)) - evalL (evalS1 u5) ((c :
         ℝ) / (pS48N : ℝ)) (b :: qs))| ≤
           (X : ℝ) * ((shErrAux (degErr2 X) X d : ℝ) / (pS48N : ℝ)) := by
@@ -1739,12 +1800,16 @@ private theorem evalS2_sh2Axis_err (c4 w4 X d : Nat) {u4 u5 : ℝ}
       (degErr2 X) X d : ℝ) / (pS48N : ℝ) := by
   unfold sh2Axis; split_ifs with hw0
   · have hwz : w4 = 0 := Nat.beq_eq.mp hw0
-    have hu0 : u4 = 0 := by rw [hwz] at hu4w; simp at hu4w; exact hu4w
+    have hu0 : u4 = 0 := by
+      rw [hwz] at hu4w
+      simpa only [Nat.cast_zero, zero_div, abs_nonpos_iff] using hu4w
     subst hu0; rw [add_zero] at hcu4 ⊢
     have hcX : (c4 : ℝ) / (pS48N : ℝ) ≤ X := by rwa [abs_of_nonneg (div_nonneg (Nat.cast_nonneg _)
       (le_of_lt pS48_pos))] at hcu4
     cases p with
-    | nil => simp [evalS2, evalL]; exact div_nonneg (Nat.cast_nonneg _) (le_of_lt pS48_pos)
+    | nil =>
+        simp only [evalS2, evalL, sub_self, abs_zero, ge_iff_le]
+        exact div_nonneg (Nat.cast_nonneg _) (le_of_lt pS48_pos)
     | cons a ps => simpa [evalS2, evalL] using evalS2_eval2T_err c4 X hcX hu5 d (a :: ps) hp
   · exact evalS2_sh2T_err c4 X d hu4 hcu4 hu5 p hp
 
@@ -1803,7 +1868,9 @@ private theorem evalL_map_sub_err {α} {ev1 ev2 : α → ℝ} {hd : Nat → α �
     (hf : ∀ d a, hd d a = true → |ev1 (f a) - ev2 a| ≤ (errF d : ℝ) / (pS48N : ℝ)) :
     ∀ d (xs : List α), hasDegL hd d xs = true →
       |evalL ev1 x (xs.map f) - evalL ev2 x xs| ≤ (sumShiftSub errF X d : ℝ) / (pS48N : ℝ)
-  | d, [], _ => by simp [evalL]; exact div_nonneg (Nat.cast_nonneg _) (le_of_lt pS48_pos)
+  | d, [], _ => by
+      simp only [List.map_nil, evalL, sub_self, abs_zero]
+      exact div_nonneg (Nat.cast_nonneg _) (le_of_lt pS48_pos)
   | 0, a :: xs, h => by
       simp only [hasDegL, Bool.and_eq_true] at h
       cases xs with
@@ -1921,8 +1988,9 @@ theorem evalS6_shift5Only_err (c0 c1 c2 c3 c4 w4 X d : Nat)
         ℝ) / (pS48N : ℝ)) + u4) u5 q| ≤
         (sh5Err3 X d3 : ℝ) / (pS48N : ℝ) := by
     intro d3 q hq
-    have hm_deg : hasDegS3 d3 (mapSh2_3 c4 w4 q) = true := by rw [mapSh2_3_eq]; exact hasDegL_map
-      (hasDegS2_sh2Axis c4 w4) d3 q hq
+    have hm_deg : hasDegS3 d3 (mapSh2_3 c4 w4 q) = true := by
+      rw [mapSh2_3_eq]
+      exact hasDegL_map (hasDegS2_sh2Axis c4 w4) d3 q hq
     have ha := evalS3_sh3T_err c3 X d3 hu3 hcu3 hu4 hu5 _ hm_deg
     have hb : |evalS3 (((c3 : ℝ) / (pS48N : ℝ)) + u3) u4 u5 (mapSh2_3 c4 w4 q) -
         evalS3 (((c3 : ℝ) / (pS48N : ℝ)) + u3) (((c4 : ℝ) / (pS48N : ℝ)) + u4) u5 q| ≤ (sumShiftSub
@@ -1943,8 +2011,9 @@ theorem evalS6_shift5Only_err (c0 c1 c2 c3 c4 w4 X d : Nat)
           ℝ)) + u4) u5 q| ≤
         (sh5Err4 X d4 : ℝ) / (pS48N : ℝ) := by
     intro d4 q hq
-    have hm_deg : hasDegS4 d4 (mapSh3_4 c3 c4 w4 q) = true := by rw [mapSh3_4_eq]; exact hasDegL_map
-      h3_deg d4 q hq
+    have hm_deg : hasDegS4 d4 (mapSh3_4 c3 c4 w4 q) = true := by
+      rw [mapSh3_4_eq]
+      exact hasDegL_map h3_deg d4 q hq
     have ha := evalS4_sh4T_err c2 X d4 hu2 hcu2 hu3 hu4 hu5 _ hm_deg
     have hb : |evalS4 (((c2 : ℝ) / (pS48N : ℝ)) + u2) u3 u4 u5 (mapSh3_4 c3 c4 w4 q) -
         evalS4 (((c2 : ℝ) / (pS48N : ℝ)) + u2) (((c3 : ℝ) / (pS48N : ℝ)) + u3) (((c4 : ℝ) / (pS48N :
@@ -1965,8 +2034,9 @@ theorem evalS6_shift5Only_err (c0 c1 c2 c3 c4 w4 X d : Nat)
           ℝ)) + u3) (((c4 : ℝ) / (pS48N : ℝ)) + u4) u5 q| ≤
         (sh5Err5 X d5 : ℝ) / (pS48N : ℝ) := by
     intro d5 q hq
-    have hm_deg : hasDegS5 d5 (mapSh4_5 c2 c3 c4 w4 q) = true := by rw [mapSh4_5_eq]; exact
-      hasDegL_map h4_deg d5 q hq
+    have hm_deg : hasDegS5 d5 (mapSh4_5 c2 c3 c4 w4 q) = true := by
+      rw [mapSh4_5_eq]
+      exact hasDegL_map h4_deg d5 q hq
     have ha := evalS5_sh5T_err c1 X d5 hu1 hcu1 hu2 hu3 hu4 hu5 _ hm_deg
     have hb : |evalS5 (((c1 : ℝ) / (pS48N : ℝ)) + u1) u2 u3 u4 u5 (mapSh4_5 c2 c3 c4 w4 q) -
         evalS5 (((c1 : ℝ) / (pS48N : ℝ)) + u1) (((c2 : ℝ) / (pS48N : ℝ)) + u2) (((c3 : ℝ) / (pS48N :

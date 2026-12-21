@@ -18,9 +18,10 @@ public import Mathlib.Analysis.InnerProductSpace.Convex
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.Tactic.IntervalCases
 
+/-! ### Section: `TruncationBridge` -/
+
 @[expose] public section
 
-/-! ### Section: `TruncationBridge` -/
 section
 /-!
 # Marchal-Cell Truncation Bridge (`marchal1.hl`)

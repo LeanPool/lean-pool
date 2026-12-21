@@ -1609,12 +1609,12 @@ private theorem lm_weight_eqA (gHalf isLin : Bool) (yv : ℝ) (hlm : isLin = tru
     have hgt := hlm_gt rfl
     have hlm0 : lmfun (yv / 2) = 0 := by
       unfold lmfun; by_cases h : yv / 2 ≤ h0
-      · rw [if_pos h, show h0 - yv / 2 = 0 by linarith, zero_div]
-      · exact if_neg h
+      · rw [ite_eq_left h, show h0 - yv / 2 = 0 by linarith, zero_div]
+      · exact ite_eq_right h
     rw [hlm0]; cases gHalf <;> simp <;> ring
   | true =>
     have hle := hlm rfl
-    have hlmv : lmfun (yv / 2) = (h0 - yv / 2) / (h0 - 1) := by unfold lmfun; exact if_pos (by
+    have hlmv : lmfun (yv / 2) = (h0 - yv / 2) / (h0 - 1) := by unfold lmfun; exact ite_eq_left (by
       linarith)
     rw [hlmv]; unfold gchi0R gchi1R h0; cases gHalf <;> simp <;> ring
 

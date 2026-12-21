@@ -10,9 +10,10 @@ public import LeanPool.Kepler.Geom.LuneVolume
 public import LeanPool.Kepler.Nli.Kernels.TextBridges.IneqClosureDefs
 public import LeanPool.Kepler.Text.Trig.SphereKit
 
+/-! ### Section: `EulerAtn2Kit` -/
+
 @[expose] public section
 
-/-! ### Section: `EulerAtn2Kit` -/
 section
 namespace Kepler.Text
 

@@ -609,7 +609,7 @@ theorem azimTauWitness_of_contravening
       rw [← SUM_AZIM_DART_NODE_TL hfan (dartsTl_mem hx0) (fun y hy _ => hfs y hy)]
       change (((listOfDarts L).filter (fun d => Nat.beq d.1 u)).map aFn).sum = setSum (H.node (dInv
         d0)) _
-      rw [setSum, dif_pos hfinN]
+      rw [setSum, dite_eq_left hfinN]
       rw [← List.sum_toFinset _ (hnd_L.filter _)]
       symm
       refine Finset.sum_bij (fun x _ => f x) ?_ ?_ ?_ ?_
@@ -646,7 +646,7 @@ theorem azimTauWitness_of_contravening
         rw [← SUM_AZIM_DART_NODE_TL hfan (dartsTl_mem hx0) (fun y hy _ => hfs y hy)]
         change (((listOfDarts L).filter (fun d => Nat.beq d.1 u)).map aFn).sum = setSum (H.node
           (dInv d0)) _
-        rw [setSum, dif_pos hfinN]
+        rw [setSum, dite_eq_left hfinN]
         rw [← List.sum_toFinset _ (hnd_L.filter _)]
         symm
         refine Finset.sum_bij (fun x _ => f x) ?_ ?_ ?_ ?_

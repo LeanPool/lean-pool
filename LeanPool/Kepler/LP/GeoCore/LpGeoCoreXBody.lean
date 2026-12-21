@@ -9,9 +9,10 @@ module
 public import LeanPool.Kepler.LP.GeoCore.LpGeoD1Assembly
 public import LeanPool.Kepler.LP.GeoCore.LpModelSatX
 
+/-! ### Section: `LpGeoCoreR2` -/
+
 @[expose] public section
 
-/-! ### Section: `LpGeoCoreR2` -/
 section
 namespace Kepler.Text.LP.GeoCore.GeoCoreR2
 

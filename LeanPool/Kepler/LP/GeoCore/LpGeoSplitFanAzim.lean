@@ -8,9 +8,10 @@ module
 
 public import LeanPool.Kepler.LP.GeoCore.LpGeoSplitFanFaceSplit
 
+/-! ### Section: `LpGeoSplitFanExplicit` -/
+
 @[expose] public section
 
-/-! ### Section: `LpGeoSplitFanExplicit` -/
 section
 namespace Kepler.Text.LP.GeoCore.SplitFan
 

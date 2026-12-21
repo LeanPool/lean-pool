@@ -12,9 +12,10 @@ public import LeanPool.Kepler.Text.Local.PentHexDirect.TrigHelpers
 public import LeanPool.Kepler.Text.Trig.SphereKit
 public import Mathlib.Data.Matrix.Mul
 
+/-! ### Section: `TrigHelpersCompat` -/
+
 @[expose] public section
 
-/-! ### Section: `TrigHelpersCompat` -/
 section
 namespace Kepler.Text
 

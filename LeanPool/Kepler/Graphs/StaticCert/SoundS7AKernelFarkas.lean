@@ -97,7 +97,7 @@ theorem sqExactRFastS7A_eq (t q r5 r6 : Nat) (hr : r5 + r6 ≠ 0) :
           have h6 : Nat.ble (t + q + (r5 + r6)) 6 = true := Nat.ble_eq.mpr hdeg.2
           unfold sqExactRFastS7A
           simp only [show Nat.add _ _ = _ + _ from rfl, h3, h6]
-          cases hd6 : Nat.beq (t + q + (r5 + r6)) 6 <;> simp [h3, h6, hnr6, hr60, hr61, hr62, ht5, hd6] <;>
+          cases hd6 : Nat.beq (t + q + (r5 + r6)) 6 <;> simp [hnr6, hr60, hr61, hr62, ht5] <;>
             (cases q.ble 3 <;> cases (r5 + r6).ble 3 <;> rfl)
       · unfold sqExactRFastS7A; dsimp only
         have h3 : Nat.ble 3 (t + q + (r5 + r6)) = true := Nat.ble_eq.mpr hdeg.1
@@ -125,7 +125,7 @@ theorem sqExactRFastS7A_eq (t q r5 r6 : Nat) (hr : r5 + r6 ≠ 0) :
             have h51 : Nat.beq r5 1 = false := by cases h : Nat.beq r5 1; rfl; have := Nat.eq_of_beq_eq_true h; omega
             have h52 : Nat.beq r5 2 = false := by cases h : Nat.beq r5 2; rfl; have := Nat.eq_of_beq_eq_true h; omega
             have h53 : Nat.beq r5 3 = false := by cases h : Nat.beq r5 3; rfl; have := Nat.eq_of_beq_eq_true h; omega
-            simp [h50, h51, h52, h53]
+            simp [h51, h52, h53]
     · unfold sqExactRFastS7A
       have h3 : Nat.ble 3 (t + q + (r5 + r6)) = true := Nat.ble_eq.mpr hdeg.1
       have h6 : Nat.ble (t + q + (r5 + r6)) 6 = true := Nat.ble_eq.mpr hdeg.2
@@ -144,7 +144,7 @@ theorem sqExactRFastS7A_eq (t q r5 r6 : Nat) (hr : r5 + r6 ≠ 0) :
             · rfl
             · have hr6v : r6 = 2 := Nat.eq_of_beq_eq_true hr62
               have hr50 : r5 = 0 := by omega
-              simp [hr50, hq0, hq1]
+              simp [hr50, hq1]
           · have hr6v : r6 = 1 := Nat.eq_of_beq_eq_true hr61
             rcases (by omega : r5 = 0 ∨ r5 = 1) with rfl | rfl <;> (simp [hq0, hq1, hq2, hq3']; try rfl)
         · have hr6v : r6 = 0 := Nat.eq_of_beq_eq_true hr60
@@ -156,8 +156,8 @@ theorem sqExactRFastS7A_eq (t q r5 r6 : Nat) (hr : r5 + r6 ≠ 0) :
       cases h2 : Nat.ble (t + q + (r5 + r6)) 6; exact Or.inr rfl
       exfalso; exact hdeg ⟨Nat.ble_eq.mp h1, Nat.ble_eq.mp h2⟩
     rcases hok' with h1 | h2
-    · simp [show Nat.add _ _ = _ + _ from rfl, h1]
-    · simp [show Nat.add _ _ = _ + _ from rfl, h2]
+    · simp [h1]
+    · simp [h2]
       cases Nat.ble 3 (t + q + (r5 + r6)) <;> rfl
 
 private theorem minVOpenRFastS7A_chk :
@@ -253,7 +253,7 @@ theorem squanderVertexS7ExactFastK_eq (t q r5 r6 : Nat) :
   · have hz : r5 + r6 = 0 := Nat.eq_of_beq_eq_true hr0
     have h5 : r5 = 0 := by omega
     have h6 : r6 = 0 := by omega
-    subst h5; subst h6; simp only [show Nat.add 0 0 = 0 from rfl, sqV0FastS7A_eq]
+    subst h5; subst h6; simp only [sqV0FastS7A_eq]
     rw [squanderVertexFastS7K_eq, ← squanderVertexFastK_eq]
     unfold squanderVertexS7ExactK; rfl
 

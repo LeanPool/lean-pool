@@ -10,9 +10,10 @@ module
 public import LeanPool.Kepler.LP.GeoCore.LpModelSatX
 public import LeanPool.Kepler.Text.Local.TameLp.ConvexLocalAssembly
 
+/-! ### Section: `LpModelSatXDebt` (live `crossdiag` subset) -/
+
 @[expose] public section
 
-/-! ### Section: `LpModelSatXDebt` (live `crossdiag` subset) -/
 section
 namespace Kepler.Text.LP.GeoCore.ModelX.Debt
 

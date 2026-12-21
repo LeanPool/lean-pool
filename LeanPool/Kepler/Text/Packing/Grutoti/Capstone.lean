@@ -8,9 +8,10 @@ module
 
 public import LeanPool.Kepler.Text.Packing.Grutoti.CapWedgeVol
 
+/-! ### Section: `PivotCell` -/
+
 @[expose] public section
 
-/-! ### Section: `PivotCell` -/
 section
 namespace Kepler.Text
 

@@ -9,9 +9,10 @@ module
 public import LeanPool.Kepler.Text.Fan.GaussBonnet.PolyCutHelpers
 public import LeanPool.Kepler.Text.Packing.CountSpheres.JensenArea
 
+/-! ### Section: `PolarPolytope` -/
+
 @[expose] public section
 
-/-! ### Section: `PolarPolytope` -/
 section
 
 namespace Kepler.Text.CountSpheres

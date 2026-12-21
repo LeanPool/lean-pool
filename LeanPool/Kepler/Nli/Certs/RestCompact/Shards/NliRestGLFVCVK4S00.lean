@@ -22,47 +22,47 @@ open Kepler.Nli.Engines.RestCompact
 open Kepler.Nli.RestCompact.Shards.nliRestGLFVCVK4_Defs
 
 
-@[expose] noncomputable def partA_i4_0_0101_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩⟩
+noncomputable def partA_i4_0_0101_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩⟩
 noncomputable def partA_i4_0_0101_p0_t0 : RestTree :=
   .corner .rad2Gt2
 theorem partA_i4_0_0101_p0_ok0 : checkRestTreeAnalytic56 partA_i4_0_0101_dags [.rad2Gt2] [] .id partA_i4_0_0101_p0_b0 partA_i4_0_0101_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partA_i4_0_0111_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(22627417 : Int), 7999999⟩⟩
+noncomputable def partA_i4_0_0111_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(22627417 : Int), 7999999⟩⟩
 noncomputable def partA_i4_0_0111_p0_t0 : RestTree :=
   .corner .rad2Gt2
 theorem partA_i4_0_0111_p0_ok0 : checkRestTreeAnalytic56 partA_i4_0_0111_dags [.rad2Gt2] [] .id partA_i4_0_0111_p0_b0 partA_i4_0_0111_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partA_i4_0_1111_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(22627417 : Int), 7999999⟩⟩
+noncomputable def partA_i4_0_1111_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(22627417 : Int), 7999999⟩⟩
 noncomputable def partA_i4_0_1111_p0_t0 : RestTree :=
   .corner .rad2Gt2
 theorem partA_i4_0_1111_p0_ok0 : checkRestTreeAnalytic56 partA_i4_0_1111_dags [.rad2Gt2] [] .id partA_i4_0_1111_p0_b0 partA_i4_0_1111_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partA_i4_1_0011_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partA_i4_1_0011_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partA_i4_1_0011_p0_t0 : RestTree :=
   .corner .rad2Gt2
 theorem partA_i4_1_0011_p0_ok0 : checkRestTreeAnalytic56 partA_i4_1_0011_dags [.rad2Gt2] [] .id partA_i4_1_0011_p0_b0 partA_i4_1_0011_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partA_i4_1_0101_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩⟩
+noncomputable def partA_i4_1_0101_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩⟩
 noncomputable def partA_i4_1_0101_p0_t0 : RestTree :=
   .corner .rad2Gt2
 theorem partA_i4_1_0101_p0_ok0 : checkRestTreeAnalytic56 partA_i4_1_0101_dags [.rad2Gt2] [] .id partA_i4_1_0101_p0_b0 partA_i4_1_0101_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partA_i4_1_0110_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partA_i4_1_0110_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partA_i4_1_0110_p0_t0 : RestTree :=
   .corner .rad2Gt2
 theorem partA_i4_1_0110_p0_ok0 : checkRestTreeAnalytic56 partA_i4_1_0110_dags [.rad2Gt2] [] .id partA_i4_1_0110_p0_b0 partA_i4_1_0110_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partA_i4_1_0111_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(22627417 : Int), 7999999⟩⟩
+noncomputable def partA_i4_1_0111_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(22627417 : Int), 7999999⟩⟩
 noncomputable def partA_i4_1_0111_p0_t0 : RestTree :=
   .corner .rad2Gt2
 theorem partA_i4_1_0111_p0_ok0 : checkRestTreeAnalytic56 partA_i4_1_0111_dags [.rad2Gt2] [] .id partA_i4_1_0111_p0_b0 partA_i4_1_0111_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partA_i4_1_1111_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(22627417 : Int), 7999999⟩⟩
+noncomputable def partA_i4_1_1111_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(22627417 : Int), 7999999⟩⟩
 noncomputable def partA_i4_1_1111_p0_t0 : RestTree :=
   .corner .rad2Gt2
 theorem partA_i4_1_1111_p0_ok0 : checkRestTreeAnalytic56 partA_i4_1_1111_dags [.rad2Gt2] [] .id partA_i4_1_1111_p0_b0 partA_i4_1_1111_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0011_m1_0_pnone_f456_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0011_m1_0_pnone_f456_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0011_m1_0_pnone_f456_p0_t0 : RestTree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ (
    .z2Split .p45 (
@@ -75,7 +75,7 @@ noncomputable def partC_i4_0_0011_m1_0_pnone_f456_p0_t0 : RestTree :=
     .corner .rad2Gt2))
 theorem partC_i4_0_0011_m1_0_pnone_f456_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0011_m1_0_pnone_f456_dags [.rad2Gt2] [] .z2_12_45 partC_i4_0_0011_m1_0_pnone_f456_p0_b0 partC_i4_0_0011_m1_0_pnone_f456_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0011_m1_0_p4_f56_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0011_m1_0_p4_f56_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0011_m1_0_p4_f56_p0_t0 : RestTree :=
   .z2Split .p45 (
    .k2t 0 [⟨(8142965648589 : Int), 499999999999⟩, ⟨(16285931297179 : Int), 999999999999⟩, ⟨(14779233178487 : Int), 999999999999⟩, ⟨(17664579901281 : Int), 999999999999⟩]) (
@@ -83,7 +83,7 @@ noncomputable def partC_i4_0_0011_m1_0_p4_f56_p0_t0 : RestTree :=
    .corner .rad2Gt2)
 theorem partC_i4_0_0011_m1_0_p4_f56_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0011_m1_0_p4_f56_dags [.rad2Gt2] [] .z2_12_45 partC_i4_0_0011_m1_0_p4_f56_p0_b0 partC_i4_0_0011_m1_0_p4_f56_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0011_m1_0_p5_f46_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0011_m1_0_p5_f46_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0011_m1_0_p5_f46_p0_t0 : RestTree :=
   .bisect 5 ⟨(27897 : Int), 12499⟩ (
    .bisect 3 ⟨(27897 : Int), 12499⟩ (
@@ -94,26 +94,26 @@ noncomputable def partC_i4_0_0011_m1_0_p5_f46_p0_t0 : RestTree :=
     .corner .rad2Gt2))
 theorem partC_i4_0_0011_m1_0_p5_f46_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0011_m1_0_p5_f46_dags [.rad2Gt2] [] .z2_12_45 partC_i4_0_0011_m1_0_p5_f46_p0_b0 partC_i4_0_0011_m1_0_p5_f46_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0011_m1_0_p45_f6_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0011_m1_0_p45_f6_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0011_m1_0_p45_f6_p0_t0 : RestTree :=
   .bisect 5 ⟨(27897 : Int), 12499⟩ (
    .disj 0 (.k2t 0 [⟨(7884636842029 : Int), 499999999999⟩, ⟨(15769273684059 : Int), 999999999999⟩, ⟨(1499656176611 : Int), 99999999999⟩, ⟨(660234043643 : Int), 39999999999⟩])) (
    .disj 1 (.k2t 5 [⟨(8226939605059 : Int), 499999999999⟩, ⟨(16453879210119 : Int), 999999999999⟩, ⟨(15834042337063 : Int), 999999999999⟩, ⟨(8525599471451 : Int), 499999999999⟩]))
 theorem partC_i4_0_0011_m1_0_p45_f6_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0011_m1_0_p45_f6_dags [.rad2Gt2] [] .z2_12_45 partC_i4_0_0011_m1_0_p45_f6_p0_b0 partC_i4_0_0011_m1_0_p45_f6_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0011_m1_0_p56_f4_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partC_i4_0_0011_m1_0_p56_f4_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 noncomputable def partC_i4_0_0011_m1_0_p56_f4_p0_t0 : RestTree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ (
    .disj 0 (.k2t 0 [⟨(7884636842029 : Int), 499999999999⟩, ⟨(15769273684059 : Int), 999999999999⟩, ⟨(1499656176611 : Int), 99999999999⟩, ⟨(660234043643 : Int), 39999999999⟩])) (
    .disj 1 (.k2t 20 [⟨(8226939605059 : Int), 499999999999⟩, ⟨(16453879210119 : Int), 999999999999⟩, ⟨(15834042337063 : Int), 999999999999⟩, ⟨(8525599471451 : Int), 499999999999⟩]))
 theorem partC_i4_0_0011_m1_0_p56_f4_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0011_m1_0_p56_f4_dags [.rad2Gt2] [] .z2_12_45 partC_i4_0_0011_m1_0_p56_f4_p0_b0 partC_i4_0_0011_m1_0_p56_f4_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0011_m1_0_p456_fbase_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partC_i4_0_0011_m1_0_p456_fbase_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 noncomputable def partC_i4_0_0011_m1_0_p456_fbase_p0_t0 : RestTree :=
   .k2t 21 [⟨(382445475689 : Int), 24999999999⟩, ⟨(15297819027561 : Int), 999999999999⟩, ⟨(7530095101367 : Int), 499999999999⟩, ⟨(7765906338887 : Int), 499999999999⟩]
 theorem partC_i4_0_0011_m1_0_p456_fbase_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0011_m1_0_p456_fbase_dags [.rad2Gt2] [] .z2_12_45 partC_i4_0_0011_m1_0_p456_fbase_p0_b0 partC_i4_0_0011_m1_0_p456_fbase_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0011_m1_1_pnone_f456_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0011_m1_1_pnone_f456_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0011_m1_1_pnone_f456_p0_t0 : RestTree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ (
    .bisect 5 ⟨(27897 : Int), 12499⟩ (
@@ -128,7 +128,7 @@ noncomputable def partC_i4_0_0011_m1_1_pnone_f456_p0_t0 : RestTree :=
    .corner .rad2Gt2)
 theorem partC_i4_0_0011_m1_1_pnone_f456_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0011_m1_1_pnone_f456_dags [.rad2Gt2] [] .id partC_i4_0_0011_m1_1_pnone_f456_p0_b0 partC_i4_0_0011_m1_1_pnone_f456_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0011_m1_1_p4_f56_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0011_m1_1_p4_f56_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0011_m1_1_p4_f56_p0_t0 : RestTree :=
   .bisect 5 ⟨(27897 : Int), 12499⟩ (
    .bisect 4 ⟨(27897 : Int), 12499⟩ (
@@ -139,7 +139,7 @@ noncomputable def partC_i4_0_0011_m1_1_p4_f56_p0_t0 : RestTree :=
    .corner .rad2Gt2)
 theorem partC_i4_0_0011_m1_1_p4_f56_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0011_m1_1_p4_f56_dags [.rad2Gt2] [] .id partC_i4_0_0011_m1_1_p4_f56_p0_b0 partC_i4_0_0011_m1_1_p4_f56_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0011_m1_1_p5_f46_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0011_m1_1_p5_f46_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0011_m1_1_p5_f46_p0_t0 : RestTree :=
   .bisect 5 ⟨(27897 : Int), 12499⟩ (
    .bisect 3 ⟨(27897 : Int), 12499⟩ (
@@ -150,7 +150,7 @@ noncomputable def partC_i4_0_0011_m1_1_p5_f46_p0_t0 : RestTree :=
    .corner .rad2Gt2)
 theorem partC_i4_0_0011_m1_1_p5_f46_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0011_m1_1_p5_f46_dags [.rad2Gt2] [] .id partC_i4_0_0011_m1_1_p5_f46_p0_b0 partC_i4_0_0011_m1_1_p5_f46_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0011_m1_1_p6_f45_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partC_i4_0_0011_m1_1_p6_f45_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩⟩
 noncomputable def partC_i4_0_0011_m1_1_p6_f45_p0_t0 : RestTree :=
   .bisect 4 ⟨(27897 : Int), 12499⟩ (
    .bisect 3 ⟨(27897 : Int), 12499⟩ (
@@ -161,35 +161,35 @@ noncomputable def partC_i4_0_0011_m1_1_p6_f45_p0_t0 : RestTree :=
    .corner .rad2Gt2)
 theorem partC_i4_0_0011_m1_1_p6_f45_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0011_m1_1_p6_f45_dags [.rad2Gt2] [] .id partC_i4_0_0011_m1_1_p6_f45_p0_b0 partC_i4_0_0011_m1_1_p6_f45_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0011_m1_1_p45_f6_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0011_m1_1_p45_f6_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0011_m1_1_p45_f6_p0_t0 : RestTree :=
   .bisect 5 ⟨(27897 : Int), 12499⟩ (
    .k2t 0 [⟨(16110848088807 : Int), 999999999999⟩, ⟨(2013856011101 : Int), 124999999999⟩, ⟨(298747803487 : Int), 19999999999⟩, ⟨(8602226849201 : Int), 499999999999⟩]) (
    .corner .rad2Gt2)
 theorem partC_i4_0_0011_m1_1_p45_f6_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0011_m1_1_p45_f6_dags [.rad2Gt2] [] .id partC_i4_0_0011_m1_1_p45_f6_p0_b0 partC_i4_0_0011_m1_1_p45_f6_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0011_m1_1_p46_f5_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partC_i4_0_0011_m1_1_p46_f5_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩⟩
 noncomputable def partC_i4_0_0011_m1_1_p46_f5_p0_t0 : RestTree :=
   .bisect 4 ⟨(27897 : Int), 12499⟩ (
    .k2t 0 [⟨(323725748173 : Int), 19999999999⟩, ⟨(16186287408651 : Int), 999999999999⟩, ⟨(934625350621 : Int), 62499999999⟩, ⟨(4332792952941 : Int), 249999999999⟩]) (
    .corner .rad2Gt2)
 theorem partC_i4_0_0011_m1_1_p46_f5_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0011_m1_1_p46_f5_dags [.rad2Gt2] [] .id partC_i4_0_0011_m1_1_p46_f5_p0_b0 partC_i4_0_0011_m1_1_p46_f5_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0011_m1_1_p56_f4_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partC_i4_0_0011_m1_1_p56_f4_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 noncomputable def partC_i4_0_0011_m1_1_p56_f4_p0_t0 : RestTree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ (
    .k2t 0 [⟨(323725748173 : Int), 19999999999⟩, ⟨(16186287408651 : Int), 999999999999⟩, ⟨(934625350621 : Int), 62499999999⟩, ⟨(4332792952941 : Int), 249999999999⟩]) (
    .corner .rad2Gt2)
 theorem partC_i4_0_0011_m1_1_p56_f4_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0011_m1_1_p56_f4_dags [.rad2Gt2] [] .id partC_i4_0_0011_m1_1_p56_f4_p0_b0 partC_i4_0_0011_m1_1_p56_f4_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0011_m1_1_p456_fbase_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partC_i4_0_0011_m1_1_p456_fbase_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 noncomputable def partC_i4_0_0011_m1_1_p456_fbase_p0_t0 : RestTree :=
   .bisect 2 ⟨(42787417 : Int), 15999999⟩ (
    .k2t 21 [⟨(7769359494827 : Int), 499999999999⟩, ⟨(3107743797931 : Int), 199999999999⟩, ⟨(7587914588961 : Int), 499999999999⟩, ⟨(7946662576853 : Int), 499999999999⟩]) (
    .corner .rad2Gt2)
 theorem partC_i4_0_0011_m1_1_p456_fbase_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0011_m1_1_p456_fbase_dags [.rad2Gt2] [] .id partC_i4_0_0011_m1_1_p456_fbase_p0_b0 partC_i4_0_0011_m1_1_p456_fbase_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0011_m1_2_pnone_f456_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0011_m1_2_pnone_f456_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0011_m1_2_pnone_f456_p0_t0 : RestTree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ (
    .z2Split .p45 (
@@ -204,7 +204,7 @@ noncomputable def partC_i4_0_0011_m1_2_pnone_f456_p0_t0 : RestTree :=
    .corner .rad2Gt2)
 theorem partC_i4_0_0011_m1_2_pnone_f456_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0011_m1_2_pnone_f456_dags [.rad2Gt2] [] .z2_12_45 partC_i4_0_0011_m1_2_pnone_f456_p0_b0 partC_i4_0_0011_m1_2_pnone_f456_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0011_m1_2_p4_f56_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0011_m1_2_p4_f56_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0011_m1_2_p4_f56_p0_t0 : RestTree :=
   .z2Split .p45 (
    .z2Split .p12 (
@@ -215,7 +215,7 @@ noncomputable def partC_i4_0_0011_m1_2_p4_f56_p0_t0 : RestTree :=
    .corner .rad2Gt2)
 theorem partC_i4_0_0011_m1_2_p4_f56_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0011_m1_2_p4_f56_dags [.rad2Gt2] [] .z2_12_45 partC_i4_0_0011_m1_2_p4_f56_p0_b0 partC_i4_0_0011_m1_2_p4_f56_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0011_m1_2_p5_f46_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0011_m1_2_p5_f46_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0011_m1_2_p5_f46_p0_t0 : RestTree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ (
    .bisect 5 ⟨(27897 : Int), 12499⟩ (
@@ -228,7 +228,7 @@ noncomputable def partC_i4_0_0011_m1_2_p5_f46_p0_t0 : RestTree :=
    .corner .rad2Gt2)
 theorem partC_i4_0_0011_m1_2_p5_f46_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0011_m1_2_p5_f46_dags [.rad2Gt2] [] .z2_12_45 partC_i4_0_0011_m1_2_p5_f46_p0_b0 partC_i4_0_0011_m1_2_p5_f46_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0011_m1_2_p45_f6_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0011_m1_2_p45_f6_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0011_m1_2_p45_f6_p0_t0 : RestTree :=
   .bisect 5 ⟨(27897 : Int), 12499⟩ (
    .bisect 2 ⟨(42787417 : Int), 15999999⟩ (
@@ -237,7 +237,7 @@ noncomputable def partC_i4_0_0011_m1_2_p45_f6_p0_t0 : RestTree :=
    .corner .rad2Gt2)
 theorem partC_i4_0_0011_m1_2_p45_f6_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0011_m1_2_p45_f6_dags [.rad2Gt2] [] .z2_12_45 partC_i4_0_0011_m1_2_p45_f6_p0_b0 partC_i4_0_0011_m1_2_p45_f6_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0011_m1_2_p56_f4_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partC_i4_0_0011_m1_2_p56_f4_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 noncomputable def partC_i4_0_0011_m1_2_p56_f4_p0_t0 : RestTree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ (
    .z2Split .p12 (
@@ -247,7 +247,7 @@ noncomputable def partC_i4_0_0011_m1_2_p56_f4_p0_t0 : RestTree :=
    .corner .rad2Gt2)
 theorem partC_i4_0_0011_m1_2_p56_f4_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0011_m1_2_p56_f4_dags [.rad2Gt2] [] .z2_12_45 partC_i4_0_0011_m1_2_p56_f4_p0_b0 partC_i4_0_0011_m1_2_p56_f4_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0011_m1_2_p456_fbase_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partC_i4_0_0011_m1_2_p456_fbase_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 noncomputable def partC_i4_0_0011_m1_2_p456_fbase_p0_t0 : RestTree :=
   .z2Split .p12 (
    .z2Split .p12 (
@@ -258,7 +258,7 @@ noncomputable def partC_i4_0_0011_m1_2_p456_fbase_p0_t0 : RestTree :=
    .corner .rad2Gt2)
 theorem partC_i4_0_0011_m1_2_p456_fbase_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0011_m1_2_p456_fbase_dags [.rad2Gt2] [] .z2_12_45 partC_i4_0_0011_m1_2_p456_fbase_p0_b0 partC_i4_0_0011_m1_2_p456_fbase_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0011_m0_0_pnone_f456_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0011_m0_0_pnone_f456_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0011_m0_0_pnone_f456_p0_t0 : RestTree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ (
    .z2Split .p45 (
@@ -270,7 +270,7 @@ noncomputable def partC_i4_0_0011_m0_0_pnone_f456_p0_t0 : RestTree :=
    .corner .rad2Gt2)
 theorem partC_i4_0_0011_m0_0_pnone_f456_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0011_m0_0_pnone_f456_dags [.rad2Gt2] [] .z2_12_45 partC_i4_0_0011_m0_0_pnone_f456_p0_b0 partC_i4_0_0011_m0_0_pnone_f456_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0011_m0_0_p4_f56_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0011_m0_0_p4_f56_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0011_m0_0_p4_f56_p0_t0 : RestTree :=
   .z2Split .p45 (
    .k2t 0 [⟨(517042624479 : Int), 31249999999⟩, ⟨(16545363983329 : Int), 999999999999⟩, ⟨(14846639203059 : Int), 999999999999⟩, ⟨(18085227204983 : Int), 999999999999⟩]) (
@@ -278,7 +278,7 @@ noncomputable def partC_i4_0_0011_m0_0_p4_f56_p0_t0 : RestTree :=
    .corner .rad2Gt2)
 theorem partC_i4_0_0011_m0_0_p4_f56_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0011_m0_0_p4_f56_dags [.rad2Gt2] [] .z2_12_45 partC_i4_0_0011_m0_0_p4_f56_p0_b0 partC_i4_0_0011_m0_0_p4_f56_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0011_m0_0_p5_f46_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0011_m0_0_p5_f46_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0011_m0_0_p5_f46_p0_t0 : RestTree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ (
    .bisect 5 ⟨(27897 : Int), 12499⟩ (
@@ -287,26 +287,26 @@ noncomputable def partC_i4_0_0011_m0_0_p5_f46_p0_t0 : RestTree :=
    .corner .rad2Gt2)
 theorem partC_i4_0_0011_m0_0_p5_f46_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0011_m0_0_p5_f46_dags [.rad2Gt2] [] .z2_12_45 partC_i4_0_0011_m0_0_p5_f46_p0_b0 partC_i4_0_0011_m0_0_p5_f46_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0011_m0_0_p45_f6_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0011_m0_0_p45_f6_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0011_m0_0_p45_f6_p0_t0 : RestTree :=
   .bisect 5 ⟨(27897 : Int), 12499⟩ (
    .k2t 0 [⟨(640350398739 : Int), 39999999999⟩, ⟨(4002189992119 : Int), 249999999999⟩, ⟨(7545436808963 : Int), 499999999999⟩, ⟨(16876798419853 : Int), 999999999999⟩]) (
    .corner .rad2Gt2)
 theorem partC_i4_0_0011_m0_0_p45_f6_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0011_m0_0_p45_f6_dags [.rad2Gt2] [] .z2_12_45 partC_i4_0_0011_m0_0_p45_f6_p0_b0 partC_i4_0_0011_m0_0_p45_f6_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0011_m0_0_p56_f4_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partC_i4_0_0011_m0_0_p56_f4_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 noncomputable def partC_i4_0_0011_m0_0_p56_f4_p0_t0 : RestTree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ (
    .k2t 0 [⟨(15973643921671 : Int), 999999999999⟩, ⟨(1996705490209 : Int), 124999999999⟩, ⟨(7546056614247 : Int), 499999999999⟩, ⟨(16809007066779 : Int), 999999999999⟩]) (
    .corner .rad2Gt2)
 theorem partC_i4_0_0011_m0_0_p56_f4_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0011_m0_0_p56_f4_dags [.rad2Gt2] [] .z2_12_45 partC_i4_0_0011_m0_0_p56_f4_p0_b0 partC_i4_0_0011_m0_0_p56_f4_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0011_m0_0_p456_fbase_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partC_i4_0_0011_m0_0_p456_fbase_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 noncomputable def partC_i4_0_0011_m0_0_p456_fbase_p0_t0 : RestTree :=
   .k2t 21 [⟨(7757682680521 : Int), 499999999999⟩, ⟨(15515365361043 : Int), 999999999999⟩, ⟨(3036369746277 : Int), 199999999999⟩, ⟨(7920931032249 : Int), 499999999999⟩]
 theorem partC_i4_0_0011_m0_0_p456_fbase_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0011_m0_0_p456_fbase_dags [.rad2Gt2] [] .z2_12_45 partC_i4_0_0011_m0_0_p456_fbase_p0_b0 partC_i4_0_0011_m0_0_p456_fbase_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0011_m0_1_pnone_f456_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0011_m0_1_pnone_f456_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0011_m0_1_pnone_f456_p0_t0 : RestTree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ (
    .bisect 4 ⟨(27897 : Int), 12499⟩ (
@@ -321,7 +321,7 @@ noncomputable def partC_i4_0_0011_m0_1_pnone_f456_p0_t0 : RestTree :=
    .corner .rad2Gt2)
 theorem partC_i4_0_0011_m0_1_pnone_f456_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0011_m0_1_pnone_f456_dags [.rad2Gt2] [] .id partC_i4_0_0011_m0_1_pnone_f456_p0_b0 partC_i4_0_0011_m0_1_pnone_f456_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0011_m0_1_p4_f56_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0011_m0_1_p4_f56_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0011_m0_1_p4_f56_p0_t0 : RestTree :=
   .bisect 5 ⟨(27897 : Int), 12499⟩ (
    .bisect 4 ⟨(27897 : Int), 12499⟩ (
@@ -332,7 +332,7 @@ noncomputable def partC_i4_0_0011_m0_1_p4_f56_p0_t0 : RestTree :=
    .corner .rad2Gt2)
 theorem partC_i4_0_0011_m0_1_p4_f56_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0011_m0_1_p4_f56_dags [.rad2Gt2] [] .id partC_i4_0_0011_m0_1_p4_f56_p0_b0 partC_i4_0_0011_m0_1_p4_f56_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0011_m0_1_p5_f46_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0011_m0_1_p5_f46_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0011_m0_1_p5_f46_p0_t0 : RestTree :=
   .bisect 5 ⟨(27897 : Int), 12499⟩ (
    .bisect 3 ⟨(27897 : Int), 12499⟩ (
@@ -343,7 +343,7 @@ noncomputable def partC_i4_0_0011_m0_1_p5_f46_p0_t0 : RestTree :=
    .corner .rad2Gt2)
 theorem partC_i4_0_0011_m0_1_p5_f46_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0011_m0_1_p5_f46_dags [.rad2Gt2] [] .id partC_i4_0_0011_m0_1_p5_f46_p0_b0 partC_i4_0_0011_m0_1_p5_f46_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0011_m0_1_p6_f45_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partC_i4_0_0011_m0_1_p6_f45_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩⟩
 noncomputable def partC_i4_0_0011_m0_1_p6_f45_p0_t0 : RestTree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ (
    .bisect 4 ⟨(27897 : Int), 12499⟩ (
@@ -354,41 +354,41 @@ noncomputable def partC_i4_0_0011_m0_1_p6_f45_p0_t0 : RestTree :=
    .corner .rad2Gt2)
 theorem partC_i4_0_0011_m0_1_p6_f45_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0011_m0_1_p6_f45_dags [.rad2Gt2] [] .id partC_i4_0_0011_m0_1_p6_f45_p0_b0 partC_i4_0_0011_m0_1_p6_f45_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0011_m0_1_p45_f6_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0011_m0_1_p45_f6_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0011_m0_1_p45_f6_p0_t0 : RestTree :=
   .bisect 5 ⟨(27897 : Int), 12499⟩ (
    .k2t 0 [⟨(16406593823229 : Int), 999999999999⟩, ⟨(1640659382323 : Int), 99999999999⟩, ⟨(3747453708679 : Int), 249999999999⟩, ⟨(553449845449 : Int), 31249999999⟩]) (
    .corner .rad2Gt2)
 theorem partC_i4_0_0011_m0_1_p45_f6_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0011_m0_1_p45_f6_dags [.rad2Gt2] [] .id partC_i4_0_0011_m0_1_p45_f6_p0_b0 partC_i4_0_0011_m0_1_p45_f6_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0011_m0_1_p46_f5_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partC_i4_0_0011_m0_1_p46_f5_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩⟩
 noncomputable def partC_i4_0_0011_m0_1_p46_f5_p0_t0 : RestTree :=
   .bisect 4 ⟨(27897 : Int), 12499⟩ (
    .k2t 0 [⟨(16467703992989 : Int), 999999999999⟩, ⟨(1646770399299 : Int), 99999999999⟩, ⟨(1503071438289 : Int), 99999999999⟩, ⟨(17788990267619 : Int), 999999999999⟩]) (
    .corner .rad2Gt2)
 theorem partC_i4_0_0011_m0_1_p46_f5_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0011_m0_1_p46_f5_dags [.rad2Gt2] [] .id partC_i4_0_0011_m0_1_p46_f5_p0_b0 partC_i4_0_0011_m0_1_p46_f5_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0011_m0_1_p56_f4_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partC_i4_0_0011_m0_1_p56_f4_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 noncomputable def partC_i4_0_0011_m0_1_p56_f4_p0_t0 : RestTree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ (
    .k2t 0 [⟨(8223285523793 : Int), 499999999999⟩, ⟨(16446571047587 : Int), 999999999999⟩, ⟨(15002160476057 : Int), 999999999999⟩, ⟨(8886993016443 : Int), 499999999999⟩]) (
    .corner .rad2Gt2)
 theorem partC_i4_0_0011_m0_1_p56_f4_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0011_m0_1_p56_f4_dags [.rad2Gt2] [] .id partC_i4_0_0011_m0_1_p56_f4_p0_b0 partC_i4_0_0011_m0_1_p56_f4_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0011_m0_1_p456_fbase_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partC_i4_0_0011_m0_1_p456_fbase_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 noncomputable def partC_i4_0_0011_m0_1_p456_fbase_p0_t0 : RestTree :=
   .bisect 2 ⟨(42787417 : Int), 15999999⟩ (
    .k2t 21 [⟨(7892635469159 : Int), 499999999999⟩, ⟨(15785270938319 : Int), 999999999999⟩, ⟨(3058603687413 : Int), 199999999999⟩, ⟨(16262630300041 : Int), 999999999999⟩]) (
    .corner .rad2Gt2)
 theorem partC_i4_0_0011_m0_1_p456_fbase_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0011_m0_1_p456_fbase_dags [.rad2Gt2] [] .id partC_i4_0_0011_m0_1_p456_fbase_p0_b0 partC_i4_0_0011_m0_1_p456_fbase_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0011_m0_2_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0011_m0_2_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0011_m0_2_p0_t0 : RestTree :=
   .corner .rad2Gt2
 theorem partC_i4_0_0011_m0_2_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0011_m0_2_dags [.rad2Gt2] [] .id partC_i4_0_0011_m0_2_p0_b0 partC_i4_0_0011_m0_2_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0110_m1_0_pnone_f346_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩⟩
-@[expose] noncomputable def partC_i4_0_0110_m1_0_pnone_f346_p0_b1 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def partC_i4_0_0110_m1_0_pnone_f346_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0110_m1_0_pnone_f346_p0_b1 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩⟩
 noncomputable def partC_i4_0_0110_m1_0_pnone_f346_p0_t1 : RestTree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ (
    .disj 0 (.k2t 0 [⟨(4069527805383 : Int), 249999999999⟩, ⟨(16278111221533 : Int), 999999999999⟩, ⟨(13559157830507 : Int), 999999999999⟩, ⟨(930192250033 : Int), 49999999999⟩])) (
@@ -397,7 +397,7 @@ noncomputable def partC_i4_0_0110_m1_0_pnone_f346_p0_t1 : RestTree :=
     .disj 1 (.k2t 1 [⟨(17341364315937 : Int), 999999999999⟩, ⟨(8670682157969 : Int), 499999999999⟩, ⟨(15699644095687 : Int), 999999999999⟩, ⟨(9420284071419 : Int), 499999999999⟩])) (
     .corner .rad2Gt2))
 theorem partC_i4_0_0110_m1_0_pnone_f346_p0_ok1 : checkRestTreeAnalytic56 partC_i4_0_0110_m1_0_pnone_f346_dags [.rad2Gt2] [] .z2_14_25 partC_i4_0_0110_m1_0_pnone_f346_p0_b1 partC_i4_0_0110_m1_0_pnone_f346_p0_t1 = true := by decide +kernel
-@[expose] noncomputable def partC_i4_0_0110_m1_0_pnone_f346_p0_b2 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0110_m1_0_pnone_f346_p0_b2 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0110_m1_0_pnone_f346_p0_t2 : RestTree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ (
    .bisect 3 ⟨(52897 : Int), 24999⟩ (
@@ -405,7 +405,7 @@ noncomputable def partC_i4_0_0110_m1_0_pnone_f346_p0_t2 : RestTree :=
     .disj 1 (.k2t 1 [⟨(17778535760707 : Int), 999999999999⟩, ⟨(4444633940177 : Int), 249999999999⟩, ⟨(3903972436739 : Int), 249999999999⟩, ⟨(246315554409 : Int), 12499999999⟩]))) (
    .corner .rad2Gt2)
 theorem partC_i4_0_0110_m1_0_pnone_f346_p0_ok2 : checkRestTreeAnalytic56 partC_i4_0_0110_m1_0_pnone_f346_dags [.rad2Gt2] [] .z2_14_25 partC_i4_0_0110_m1_0_pnone_f346_p0_b2 partC_i4_0_0110_m1_0_pnone_f346_p0_t2 = true := by decide +kernel
-@[expose] noncomputable def partC_i4_0_0110_m1_0_pnone_f346_p0_b3 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0110_m1_0_pnone_f346_p0_b3 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0110_m1_0_pnone_f346_p0_t3 : RestTree :=
   .corner .rad2Gt2
 theorem partC_i4_0_0110_m1_0_pnone_f346_p0_ok3 : checkRestTreeAnalytic56 partC_i4_0_0110_m1_0_pnone_f346_dags [.rad2Gt2] [] .z2_14_25 partC_i4_0_0110_m1_0_pnone_f346_p0_b3 partC_i4_0_0110_m1_0_pnone_f346_p0_t3 = true := by decide +kernel
@@ -418,7 +418,7 @@ theorem partC_i4_0_0110_m1_0_pnone_f346_p0_ok0 : checkRestTreeAnalytic56
 
   checkRestTreeAnalytic56_z2Split_eq partC_i4_0_0110_m1_0_pnone_f346_p0_b1 partC_i4_0_0110_m1_0_pnone_f346_p0_b2 partC_i4_0_0110_m1_0_pnone_f346_p0_b3 (by decide +kernel) partC_i4_0_0110_m1_0_pnone_f346_p0_ok1 partC_i4_0_0110_m1_0_pnone_f346_p0_ok2 partC_i4_0_0110_m1_0_pnone_f346_p0_ok3
 
-@[expose] noncomputable def partC_i4_0_0110_m1_0_p3_f46_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0110_m1_0_p3_f46_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0110_m1_0_p3_f46_p0_t0 : RestTree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ (
    .k2t 0 [⟨(253271147273 : Int), 15624999999⟩, ⟨(16209353425473 : Int), 999999999999⟩, ⟨(1708100534547 : Int), 124999999999⟩, ⟨(1840541770871 : Int), 99999999999⟩]) (
@@ -427,7 +427,7 @@ noncomputable def partC_i4_0_0110_m1_0_p3_f46_p0_t0 : RestTree :=
     .corner .rad2Gt2))
 theorem partC_i4_0_0110_m1_0_p3_f46_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0110_m1_0_p3_f46_dags [.rad2Gt2] [] .z2_14_25 partC_i4_0_0110_m1_0_p3_f46_p0_b0 partC_i4_0_0110_m1_0_p3_f46_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0110_m1_0_p4_f36_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0110_m1_0_p4_f36_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0110_m1_0_p4_f36_p0_t0 : RestTree :=
   .z2Split .p25 (
    .k2t 1 [⟨(1561242786337 : Int), 99999999999⟩, ⟨(15612427863371 : Int), 999999999999⟩, ⟨(13871511790047 : Int), 999999999999⟩, ⟨(8588902261589 : Int), 499999999999⟩]) (
@@ -435,30 +435,30 @@ noncomputable def partC_i4_0_0110_m1_0_p4_f36_p0_t0 : RestTree :=
    .corner .rad2Gt2)
 theorem partC_i4_0_0110_m1_0_p4_f36_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0110_m1_0_p4_f36_dags [.rad2Gt2] [] .z2_14_25 partC_i4_0_0110_m1_0_p4_f36_p0_b0 partC_i4_0_0110_m1_0_p4_f36_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0110_m1_0_p34_f6_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0110_m1_0_p34_f6_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0110_m1_0_p34_f6_p0_t0 : RestTree :=
   .bisect 5 ⟨(27897 : Int), 12499⟩ (
    .k2t 1 [⟨(1493634357417 : Int), 99999999999⟩, ⟨(14936343574171 : Int), 999999999999⟩, ⟨(14090750651501 : Int), 999999999999⟩, ⟨(15736564580891 : Int), 999999999999⟩]) (
    .k2t 1 [⟨(16088430321787 : Int), 999999999999⟩, ⟨(4022107580447 : Int), 249999999999⟩, ⟨(15321841316131 : Int), 999999999999⟩, ⟨(2102514711309 : Int), 124999999999⟩])
 theorem partC_i4_0_0110_m1_0_p34_f6_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0110_m1_0_p34_f6_dags [.rad2Gt2] [] .z2_14_25 partC_i4_0_0110_m1_0_p34_f6_p0_b0 partC_i4_0_0110_m1_0_p34_f6_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0110_m1_0_p36_f4_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partC_i4_0_0110_m1_0_p36_f4_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩⟩
 noncomputable def partC_i4_0_0110_m1_0_p36_f4_p0_t0 : RestTree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ (
    .k2t 0 [⟨(14934251725861 : Int), 999999999999⟩, ⟨(7467125862931 : Int), 499999999999⟩, ⟨(7028860143013 : Int), 499999999999⟩, ⟨(15762114375383 : Int), 999999999999⟩]) (
    .k2t 0 [⟨(499204525893 : Int), 31249999999⟩, ⟨(15974544828577 : Int), 999999999999⟩, ⟨(761023250671 : Int), 49999999999⟩, ⟨(16694598220253 : Int), 999999999999⟩])
 theorem partC_i4_0_0110_m1_0_p36_f4_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0110_m1_0_p36_f4_dags [.rad2Gt2] [] .z2_14_25 partC_i4_0_0110_m1_0_p36_f4_p0_b0 partC_i4_0_0110_m1_0_p36_f4_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0110_m1_0_p346_fbase_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partC_i4_0_0110_m1_0_p346_fbase_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩⟩
 noncomputable def partC_i4_0_0110_m1_0_p346_fbase_p0_t0 : RestTree :=
   .k2t 1105 [⟨(2854688816033 : Int), 199999999999⟩, ⟨(7136722040083 : Int), 499999999999⟩, ⟨(14117890263291 : Int), 999999999999⟩, ⟨(14427320830041 : Int), 999999999999⟩]
 theorem partC_i4_0_0110_m1_0_p346_fbase_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0110_m1_0_p346_fbase_dags [.rad2Gt2] [] .z2_14_25 partC_i4_0_0110_m1_0_p346_fbase_p0_b0 partC_i4_0_0110_m1_0_p346_fbase_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0110_m1_1_pnone_f346_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
-@[expose] noncomputable def partC_i4_0_0110_m1_1_pnone_f346_p0_b1 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
-@[expose] noncomputable def partC_i4_0_0110_m1_1_pnone_f346_p0_b2 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩⟩
-@[expose] noncomputable def partC_i4_0_0110_m1_1_pnone_f346_p0_b3 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩⟩
-@[expose] noncomputable def partC_i4_0_0110_m1_1_pnone_f346_p0_b4 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def partC_i4_0_0110_m1_1_pnone_f346_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0110_m1_1_pnone_f346_p0_b1 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0110_m1_1_pnone_f346_p0_b2 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def partC_i4_0_0110_m1_1_pnone_f346_p0_b3 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def partC_i4_0_0110_m1_1_pnone_f346_p0_b4 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(27897 : Int), 12499⟩⟩
 noncomputable def partC_i4_0_0110_m1_1_pnone_f346_p0_t4 : RestTree :=
   .bisect 3 ⟨(52897 : Int), 24999⟩ (
    .bisect 2 ⟨(52897 : Int), 24999⟩ (
@@ -468,7 +468,7 @@ noncomputable def partC_i4_0_0110_m1_1_pnone_f346_p0_t4 : RestTree :=
     .disj 0 (.k2t 1 [⟨(3261795800903 : Int), 199999999999⟩, ⟨(4077244751129 : Int), 249999999999⟩, ⟨(2874447698937 : Int), 199999999999⟩, ⟨(1803896762543 : Int), 99999999999⟩])) (
     .disj 0 (.k2t 1 [⟨(16997817211741 : Int), 999999999999⟩, ⟨(8498908605871 : Int), 499999999999⟩, ⟨(3759459832677 : Int), 249999999999⟩, ⟨(4688516344427 : Int), 249999999999⟩])))
 theorem partC_i4_0_0110_m1_1_pnone_f346_p0_ok4 : checkRestTreeAnalytic56 partC_i4_0_0110_m1_1_pnone_f346_dags [.rad2Gt2] [] .id partC_i4_0_0110_m1_1_pnone_f346_p0_b4 partC_i4_0_0110_m1_1_pnone_f346_p0_t4 = true := by decide +kernel
-@[expose] noncomputable def partC_i4_0_0110_m1_1_pnone_f346_p0_b5 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def partC_i4_0_0110_m1_1_pnone_f346_p0_b5 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩⟩
 noncomputable def partC_i4_0_0110_m1_1_pnone_f346_p0_t5 : RestTree :=
   .bisect 3 ⟨(52897 : Int), 24999⟩ (
    .bisect 2 ⟨(52897 : Int), 24999⟩ (
@@ -486,7 +486,7 @@ theorem partC_i4_0_0110_m1_1_pnone_f346_p0_ok3 : checkRestTreeAnalytic56
     partC_i4_0_0110_m1_1_pnone_f346_p0_t3 = true :=
 
   checkRestTreeAnalytic56_bisect_eq partC_i4_0_0110_m1_1_pnone_f346_p0_b4 partC_i4_0_0110_m1_1_pnone_f346_p0_b5 (by decide +kernel) partC_i4_0_0110_m1_1_pnone_f346_p0_ok4 partC_i4_0_0110_m1_1_pnone_f346_p0_ok5
-@[expose] noncomputable def partC_i4_0_0110_m1_1_pnone_f346_p0_b6 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def partC_i4_0_0110_m1_1_pnone_f346_p0_b6 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩⟩
 noncomputable def partC_i4_0_0110_m1_1_pnone_f346_p0_t6 : RestTree :=
   .bisect 4 ⟨(42787417 : Int), 15999999⟩ (
    .bisect 3 ⟨(58691 : Int), 24999⟩ (
@@ -502,7 +502,7 @@ theorem partC_i4_0_0110_m1_1_pnone_f346_p0_ok2 : checkRestTreeAnalytic56
     partC_i4_0_0110_m1_1_pnone_f346_p0_t2 = true :=
 
   checkRestTreeAnalytic56_bisect_eq partC_i4_0_0110_m1_1_pnone_f346_p0_b3 partC_i4_0_0110_m1_1_pnone_f346_p0_b6 (by decide +kernel) partC_i4_0_0110_m1_1_pnone_f346_p0_ok3 partC_i4_0_0110_m1_1_pnone_f346_p0_ok6
-@[expose] noncomputable def partC_i4_0_0110_m1_1_pnone_f346_p0_b7 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0110_m1_1_pnone_f346_p0_b7 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0110_m1_1_pnone_f346_p0_t7 : RestTree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ (
    .bisect 4 ⟨(42787417 : Int), 15999999⟩ (
@@ -520,7 +520,7 @@ theorem partC_i4_0_0110_m1_1_pnone_f346_p0_ok1 : checkRestTreeAnalytic56
     partC_i4_0_0110_m1_1_pnone_f346_p0_t1 = true :=
 
   checkRestTreeAnalytic56_bisect_eq partC_i4_0_0110_m1_1_pnone_f346_p0_b2 partC_i4_0_0110_m1_1_pnone_f346_p0_b7 (by decide +kernel) partC_i4_0_0110_m1_1_pnone_f346_p0_ok2 partC_i4_0_0110_m1_1_pnone_f346_p0_ok7
-@[expose] noncomputable def partC_i4_0_0110_m1_1_pnone_f346_p0_b8 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0110_m1_1_pnone_f346_p0_b8 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0110_m1_1_pnone_f346_p0_t8 : RestTree :=
   .bisect 5 ⟨(27897 : Int), 12499⟩ (
    .bisect 3 ⟨(27897 : Int), 12499⟩ (
@@ -543,7 +543,7 @@ theorem partC_i4_0_0110_m1_1_pnone_f346_p0_ok0 : checkRestTreeAnalytic56
 
   checkRestTreeAnalytic56_bisect_eq partC_i4_0_0110_m1_1_pnone_f346_p0_b1 partC_i4_0_0110_m1_1_pnone_f346_p0_b8 (by decide +kernel) partC_i4_0_0110_m1_1_pnone_f346_p0_ok1 partC_i4_0_0110_m1_1_pnone_f346_p0_ok8
 
-@[expose] noncomputable def partC_i4_0_0110_m1_1_p3_f46_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0110_m1_1_p3_f46_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0110_m1_1_p3_f46_p0_t0 : RestTree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ (
    .bisect 5 ⟨(27897 : Int), 12499⟩ (
@@ -562,8 +562,8 @@ noncomputable def partC_i4_0_0110_m1_1_p3_f46_p0_t0 : RestTree :=
     .corner .rad2Gt2))
 theorem partC_i4_0_0110_m1_1_p3_f46_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0110_m1_1_p3_f46_dags [.rad2Gt2] [] .id partC_i4_0_0110_m1_1_p3_f46_p0_b0 partC_i4_0_0110_m1_1_p3_f46_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0110_m1_1_p4_f36_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
-@[expose] noncomputable def partC_i4_0_0110_m1_1_p4_f36_p0_b1 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0110_m1_1_p4_f36_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0110_m1_1_p4_f36_p0_b1 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0110_m1_1_p4_f36_p0_t1 : RestTree :=
   .bisect 5 ⟨(27897 : Int), 12499⟩ (
    .bisect 4 ⟨(42787417 : Int), 15999999⟩ (
@@ -579,7 +579,7 @@ noncomputable def partC_i4_0_0110_m1_1_p4_f36_p0_t1 : RestTree :=
      .corner .rad2Gt2)) (
     .corner .rad2Gt2))
 theorem partC_i4_0_0110_m1_1_p4_f36_p0_ok1 : checkRestTreeAnalytic56 partC_i4_0_0110_m1_1_p4_f36_dags [.rad2Gt2] [] .id partC_i4_0_0110_m1_1_p4_f36_p0_b1 partC_i4_0_0110_m1_1_p4_f36_p0_t1 = true := by decide +kernel
-@[expose] noncomputable def partC_i4_0_0110_m1_1_p4_f36_p0_b2 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0110_m1_1_p4_f36_p0_b2 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0110_m1_1_p4_f36_p0_t2 : RestTree :=
   .bisect 5 ⟨(27897 : Int), 12499⟩ (
    .bisect 2 ⟨(58691 : Int), 24999⟩ (
@@ -598,8 +598,8 @@ theorem partC_i4_0_0110_m1_1_p4_f36_p0_ok0 : checkRestTreeAnalytic56
 
   checkRestTreeAnalytic56_bisect_eq partC_i4_0_0110_m1_1_p4_f36_p0_b1 partC_i4_0_0110_m1_1_p4_f36_p0_b2 (by decide +kernel) partC_i4_0_0110_m1_1_p4_f36_p0_ok1 partC_i4_0_0110_m1_1_p4_f36_p0_ok2
 
-@[expose] noncomputable def partC_i4_0_0110_m1_1_p6_f34_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩⟩
-@[expose] noncomputable def partC_i4_0_0110_m1_1_p6_f34_p0_b1 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partC_i4_0_0110_m1_1_p6_f34_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partC_i4_0_0110_m1_1_p6_f34_p0_b1 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩⟩
 noncomputable def partC_i4_0_0110_m1_1_p6_f34_p0_t1 : RestTree :=
   .bisect 2 ⟨(27897 : Int), 12499⟩ (
    .bisect 4 ⟨(42787417 : Int), 15999999⟩ (
@@ -613,7 +613,7 @@ noncomputable def partC_i4_0_0110_m1_1_p6_f34_p0_t1 : RestTree :=
     .disj 1 (.k2t 1 [⟨(1051859589369 : Int), 62499999999⟩, ⟨(3365950685981 : Int), 199999999999⟩, ⟨(7501720381743 : Int), 499999999999⟩, ⟨(4619104122279 : Int), 249999999999⟩])) (
     .corner .rad2Gt2))
 theorem partC_i4_0_0110_m1_1_p6_f34_p0_ok1 : checkRestTreeAnalytic56 partC_i4_0_0110_m1_1_p6_f34_dags [.rad2Gt2] [] .id partC_i4_0_0110_m1_1_p6_f34_p0_b1 partC_i4_0_0110_m1_1_p6_f34_p0_t1 = true := by decide +kernel
-@[expose] noncomputable def partC_i4_0_0110_m1_1_p6_f34_p0_b2 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partC_i4_0_0110_m1_1_p6_f34_p0_b2 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩⟩
 noncomputable def partC_i4_0_0110_m1_1_p6_f34_p0_t2 : RestTree :=
   .bisect 2 ⟨(27897 : Int), 12499⟩ (
    .bisect 3 ⟨(58691 : Int), 24999⟩ (
@@ -632,7 +632,7 @@ theorem partC_i4_0_0110_m1_1_p6_f34_p0_ok0 : checkRestTreeAnalytic56
 
   checkRestTreeAnalytic56_bisect_eq partC_i4_0_0110_m1_1_p6_f34_p0_b1 partC_i4_0_0110_m1_1_p6_f34_p0_b2 (by decide +kernel) partC_i4_0_0110_m1_1_p6_f34_p0_ok1 partC_i4_0_0110_m1_1_p6_f34_p0_ok2
 
-@[expose] noncomputable def partC_i4_0_0110_m1_1_p34_f6_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0110_m1_1_p34_f6_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0110_m1_1_p34_f6_p0_t0 : RestTree :=
   .bisect 5 ⟨(27897 : Int), 12499⟩ (
    .bisect 4 ⟨(42787417 : Int), 15999999⟩ (
@@ -641,7 +641,7 @@ noncomputable def partC_i4_0_0110_m1_1_p34_f6_p0_t0 : RestTree :=
    .k2t 1 [⟨(2014487936457 : Int), 124999999999⟩, ⟨(16115903491657 : Int), 999999999999⟩, ⟨(1478658775419 : Int), 99999999999⟩, ⟨(8671815168873 : Int), 499999999999⟩])
 theorem partC_i4_0_0110_m1_1_p34_f6_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0110_m1_1_p34_f6_dags [.rad2Gt2] [] .id partC_i4_0_0110_m1_1_p34_f6_p0_b0 partC_i4_0_0110_m1_1_p34_f6_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0110_m1_1_p36_f4_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partC_i4_0_0110_m1_1_p36_f4_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩⟩
 noncomputable def partC_i4_0_0110_m1_1_p36_f4_p0_t0 : RestTree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ (
    .bisect 4 ⟨(42787417 : Int), 15999999⟩ (
@@ -650,7 +650,7 @@ noncomputable def partC_i4_0_0110_m1_1_p36_f4_p0_t0 : RestTree :=
    .k2t 0 [⟨(16100237553319 : Int), 999999999999⟩, ⟨(402505938833 : Int), 24999999999⟩, ⟨(14835812608239 : Int), 999999999999⟩, ⟨(4318086691463 : Int), 249999999999⟩])
 theorem partC_i4_0_0110_m1_1_p36_f4_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0110_m1_1_p36_f4_dags [.rad2Gt2] [] .id partC_i4_0_0110_m1_1_p36_f4_p0_b0 partC_i4_0_0110_m1_1_p36_f4_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0110_m1_1_p46_f3_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partC_i4_0_0110_m1_1_p46_f3_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩⟩
 noncomputable def partC_i4_0_0110_m1_1_p46_f3_p0_t0 : RestTree :=
   .bisect 2 ⟨(27897 : Int), 12499⟩ (
    .bisect 4 ⟨(42787417 : Int), 15999999⟩ (
@@ -661,7 +661,7 @@ noncomputable def partC_i4_0_0110_m1_1_p46_f3_p0_t0 : RestTree :=
     .corner .rad2Gt2))
 theorem partC_i4_0_0110_m1_1_p46_f3_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0110_m1_1_p46_f3_dags [.rad2Gt2] [] .id partC_i4_0_0110_m1_1_p46_f3_p0_b0 partC_i4_0_0110_m1_1_p46_f3_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0110_m1_1_p346_fbase_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partC_i4_0_0110_m1_1_p346_fbase_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩⟩
 noncomputable def partC_i4_0_0110_m1_1_p346_fbase_p0_t0 : RestTree :=
   .bisect 4 ⟨(42787417 : Int), 15999999⟩ (
    .k2t 1105 [⟨(442555863019 : Int), 31249999999⟩, ⟨(14161787616609 : Int), 999999999999⟩, ⟨(2757164902657 : Int), 199999999999⟩, ⟨(14528024624317 : Int), 999999999999⟩]) (
@@ -670,11 +670,11 @@ noncomputable def partC_i4_0_0110_m1_1_p346_fbase_p0_t0 : RestTree :=
     .corner .rad2Gt2))
 theorem partC_i4_0_0110_m1_1_p346_fbase_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0110_m1_1_p346_fbase_dags [.rad2Gt2] [] .id partC_i4_0_0110_m1_1_p346_fbase_p0_b0 partC_i4_0_0110_m1_1_p346_fbase_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0110_m1_2_pnone_f346_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
-@[expose] noncomputable def partC_i4_0_0110_m1_2_pnone_f346_p0_b1 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩⟩
-@[expose] noncomputable def partC_i4_0_0110_m1_2_pnone_f346_p0_b2 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩⟩
-@[expose] noncomputable def partC_i4_0_0110_m1_2_pnone_f346_p0_b3 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(27897 : Int), 12499⟩⟩
-@[expose] noncomputable def partC_i4_0_0110_m1_2_pnone_f346_p0_b4 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def partC_i4_0_0110_m1_2_pnone_f346_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0110_m1_2_pnone_f346_p0_b1 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def partC_i4_0_0110_m1_2_pnone_f346_p0_b2 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def partC_i4_0_0110_m1_2_pnone_f346_p0_b3 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def partC_i4_0_0110_m1_2_pnone_f346_p0_b4 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩⟩
 noncomputable def partC_i4_0_0110_m1_2_pnone_f346_p0_t4 : RestTree :=
   .bisect 3 ⟨(52897 : Int), 24999⟩ (
    .z2Split .p14 (
@@ -683,13 +683,13 @@ noncomputable def partC_i4_0_0110_m1_2_pnone_f346_p0_t4 : RestTree :=
     .k2t 1 [⟨(7513112772777 : Int), 499999999999⟩, ⟨(3005245109111 : Int), 199999999999⟩, ⟨(3283659719719 : Int), 249999999999⟩, ⟨(4176243600813 : Int), 249999999999⟩])) (
    .k2t 1 [⟨(7969315827871 : Int), 499999999999⟩, ⟨(15938631655743 : Int), 999999999999⟩, ⟨(3520973997033 : Int), 249999999999⟩, ⟨(879948623373 : Int), 49999999999⟩])
 theorem partC_i4_0_0110_m1_2_pnone_f346_p0_ok4 : checkRestTreeAnalytic56 partC_i4_0_0110_m1_2_pnone_f346_dags [.rad2Gt2] [] .z2_14_25 partC_i4_0_0110_m1_2_pnone_f346_p0_b4 partC_i4_0_0110_m1_2_pnone_f346_p0_t4 = true := by decide +kernel
-@[expose] noncomputable def partC_i4_0_0110_m1_2_pnone_f346_p0_b5 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def partC_i4_0_0110_m1_2_pnone_f346_p0_b5 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(27897 : Int), 12499⟩⟩
 noncomputable def partC_i4_0_0110_m1_2_pnone_f346_p0_t5 : RestTree :=
   .bisect 3 ⟨(52897 : Int), 24999⟩ (
    .k2t 1 [⟨(7956700385093 : Int), 499999999999⟩, ⟨(15913400770187 : Int), 999999999999⟩, ⟨(1747730554807 : Int), 124999999999⟩, ⟨(17634644148493 : Int), 999999999999⟩]) (
    .k2t 1 [⟨(3334008459741 : Int), 199999999999⟩, ⟨(8335021149353 : Int), 499999999999⟩, ⟨(2988037579979 : Int), 199999999999⟩, ⟨(18236540406477 : Int), 999999999999⟩])
 theorem partC_i4_0_0110_m1_2_pnone_f346_p0_ok5 : checkRestTreeAnalytic56 partC_i4_0_0110_m1_2_pnone_f346_dags [.rad2Gt2] [] .z2_14_25 partC_i4_0_0110_m1_2_pnone_f346_p0_b5 partC_i4_0_0110_m1_2_pnone_f346_p0_t5 = true := by decide +kernel
-@[expose] noncomputable def partC_i4_0_0110_m1_2_pnone_f346_p0_b6 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def partC_i4_0_0110_m1_2_pnone_f346_p0_b6 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(27897 : Int), 12499⟩⟩
 noncomputable def partC_i4_0_0110_m1_2_pnone_f346_p0_t6 : RestTree :=
   .corner .rad2Gt2
 theorem partC_i4_0_0110_m1_2_pnone_f346_p0_ok6 : checkRestTreeAnalytic56 partC_i4_0_0110_m1_2_pnone_f346_dags [.rad2Gt2] [] .z2_14_25 partC_i4_0_0110_m1_2_pnone_f346_p0_b6 partC_i4_0_0110_m1_2_pnone_f346_p0_t6 = true := by decide +kernel
@@ -701,11 +701,11 @@ theorem partC_i4_0_0110_m1_2_pnone_f346_p0_ok3 : checkRestTreeAnalytic56
     partC_i4_0_0110_m1_2_pnone_f346_p0_b3 partC_i4_0_0110_m1_2_pnone_f346_p0_t3 = true :=
 
   checkRestTreeAnalytic56_z2Split_eq partC_i4_0_0110_m1_2_pnone_f346_p0_b4 partC_i4_0_0110_m1_2_pnone_f346_p0_b5 partC_i4_0_0110_m1_2_pnone_f346_p0_b6 (by decide +kernel) partC_i4_0_0110_m1_2_pnone_f346_p0_ok4 partC_i4_0_0110_m1_2_pnone_f346_p0_ok5 partC_i4_0_0110_m1_2_pnone_f346_p0_ok6
-@[expose] noncomputable def partC_i4_0_0110_m1_2_pnone_f346_p0_b7 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def partC_i4_0_0110_m1_2_pnone_f346_p0_b7 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩⟩
 noncomputable def partC_i4_0_0110_m1_2_pnone_f346_p0_t7 : RestTree :=
   .corner .rad2Gt2
 theorem partC_i4_0_0110_m1_2_pnone_f346_p0_ok7 : checkRestTreeAnalytic56 partC_i4_0_0110_m1_2_pnone_f346_dags [.rad2Gt2] [] .z2_14_25 partC_i4_0_0110_m1_2_pnone_f346_p0_b7 partC_i4_0_0110_m1_2_pnone_f346_p0_t7 = true := by decide +kernel
-@[expose] noncomputable def partC_i4_0_0110_m1_2_pnone_f346_p0_b8 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def partC_i4_0_0110_m1_2_pnone_f346_p0_b8 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩⟩
 noncomputable def partC_i4_0_0110_m1_2_pnone_f346_p0_t8 : RestTree :=
   .corner .rad2Gt2
 theorem partC_i4_0_0110_m1_2_pnone_f346_p0_ok8 : checkRestTreeAnalytic56 partC_i4_0_0110_m1_2_pnone_f346_dags [.rad2Gt2] [] .z2_14_25 partC_i4_0_0110_m1_2_pnone_f346_p0_b8 partC_i4_0_0110_m1_2_pnone_f346_p0_t8 = true := by decide +kernel
@@ -717,7 +717,7 @@ theorem partC_i4_0_0110_m1_2_pnone_f346_p0_ok2 : checkRestTreeAnalytic56
     partC_i4_0_0110_m1_2_pnone_f346_p0_b2 partC_i4_0_0110_m1_2_pnone_f346_p0_t2 = true :=
 
   checkRestTreeAnalytic56_z2Split_eq partC_i4_0_0110_m1_2_pnone_f346_p0_b3 partC_i4_0_0110_m1_2_pnone_f346_p0_b7 partC_i4_0_0110_m1_2_pnone_f346_p0_b8 (by decide +kernel) partC_i4_0_0110_m1_2_pnone_f346_p0_ok3 partC_i4_0_0110_m1_2_pnone_f346_p0_ok7 partC_i4_0_0110_m1_2_pnone_f346_p0_ok8
-@[expose] noncomputable def partC_i4_0_0110_m1_2_pnone_f346_p0_b9 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def partC_i4_0_0110_m1_2_pnone_f346_p0_b9 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩⟩
 noncomputable def partC_i4_0_0110_m1_2_pnone_f346_p0_t9 : RestTree :=
   .z2Split .p14 (
    .z2Split .p25 (
@@ -737,11 +737,11 @@ theorem partC_i4_0_0110_m1_2_pnone_f346_p0_ok1 : checkRestTreeAnalytic56
     partC_i4_0_0110_m1_2_pnone_f346_p0_b1 partC_i4_0_0110_m1_2_pnone_f346_p0_t1 = true :=
 
   checkRestTreeAnalytic56_bisect_eq partC_i4_0_0110_m1_2_pnone_f346_p0_b2 partC_i4_0_0110_m1_2_pnone_f346_p0_b9 (by decide +kernel) partC_i4_0_0110_m1_2_pnone_f346_p0_ok2 partC_i4_0_0110_m1_2_pnone_f346_p0_ok9
-@[expose] noncomputable def partC_i4_0_0110_m1_2_pnone_f346_p0_b10 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0110_m1_2_pnone_f346_p0_b10 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0110_m1_2_pnone_f346_p0_t10 : RestTree :=
   .corner .rad2Gt2
 theorem partC_i4_0_0110_m1_2_pnone_f346_p0_ok10 : checkRestTreeAnalytic56 partC_i4_0_0110_m1_2_pnone_f346_dags [.rad2Gt2] [] .z2_14_25 partC_i4_0_0110_m1_2_pnone_f346_p0_b10 partC_i4_0_0110_m1_2_pnone_f346_p0_t10 = true := by decide +kernel
-@[expose] noncomputable def partC_i4_0_0110_m1_2_pnone_f346_p0_b11 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0110_m1_2_pnone_f346_p0_b11 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0110_m1_2_pnone_f346_p0_t11 : RestTree :=
   .corner .rad2Gt2
 theorem partC_i4_0_0110_m1_2_pnone_f346_p0_ok11 : checkRestTreeAnalytic56 partC_i4_0_0110_m1_2_pnone_f346_dags [.rad2Gt2] [] .z2_14_25 partC_i4_0_0110_m1_2_pnone_f346_p0_b11 partC_i4_0_0110_m1_2_pnone_f346_p0_t11 = true := by decide +kernel
@@ -754,7 +754,7 @@ theorem partC_i4_0_0110_m1_2_pnone_f346_p0_ok0 : checkRestTreeAnalytic56
 
   checkRestTreeAnalytic56_z2Split_eq partC_i4_0_0110_m1_2_pnone_f346_p0_b1 partC_i4_0_0110_m1_2_pnone_f346_p0_b10 partC_i4_0_0110_m1_2_pnone_f346_p0_b11 (by decide +kernel) partC_i4_0_0110_m1_2_pnone_f346_p0_ok1 partC_i4_0_0110_m1_2_pnone_f346_p0_ok10 partC_i4_0_0110_m1_2_pnone_f346_p0_ok11
 
-@[expose] noncomputable def partC_i4_0_0110_m1_2_p3_f46_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0110_m1_2_p3_f46_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0110_m1_2_p3_f46_p0_t0 : RestTree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ (
    .bisect 5 ⟨(27897 : Int), 12499⟩ (
@@ -779,7 +779,7 @@ noncomputable def partC_i4_0_0110_m1_2_p3_f46_p0_t0 : RestTree :=
     .corner .rad2Gt2))
 theorem partC_i4_0_0110_m1_2_p3_f46_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0110_m1_2_p3_f46_dags [.rad2Gt2] [] .z2_14_25 partC_i4_0_0110_m1_2_p3_f46_p0_b0 partC_i4_0_0110_m1_2_p3_f46_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0110_m1_2_p4_f36_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0110_m1_2_p4_f36_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0110_m1_2_p4_f36_p0_t0 : RestTree :=
   .z2Split .p25 (
    .z2Split .p14 (
@@ -793,7 +793,7 @@ noncomputable def partC_i4_0_0110_m1_2_p4_f36_p0_t0 : RestTree :=
    .corner .rad2Gt2)
 theorem partC_i4_0_0110_m1_2_p4_f36_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0110_m1_2_p4_f36_dags [.rad2Gt2] [] .z2_14_25 partC_i4_0_0110_m1_2_p4_f36_p0_b0 partC_i4_0_0110_m1_2_p4_f36_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0110_m1_2_p34_f6_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0110_m1_2_p34_f6_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0110_m1_2_p34_f6_p0_t0 : RestTree :=
   .bisect 5 ⟨(27897 : Int), 12499⟩ (
    .bisect 1 ⟨(42787417 : Int), 15999999⟩ (
@@ -804,7 +804,7 @@ noncomputable def partC_i4_0_0110_m1_2_p34_f6_p0_t0 : RestTree :=
    .corner .rad2Gt2)
 theorem partC_i4_0_0110_m1_2_p34_f6_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0110_m1_2_p34_f6_dags [.rad2Gt2] [] .z2_14_25 partC_i4_0_0110_m1_2_p34_f6_p0_b0 partC_i4_0_0110_m1_2_p34_f6_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0110_m1_2_p36_f4_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partC_i4_0_0110_m1_2_p36_f4_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩⟩
 noncomputable def partC_i4_0_0110_m1_2_p36_f4_p0_t0 : RestTree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ (
    .z2Split .p14 (
@@ -819,17 +819,17 @@ noncomputable def partC_i4_0_0110_m1_2_p36_f4_p0_t0 : RestTree :=
     .corner .rad2Gt2))
 theorem partC_i4_0_0110_m1_2_p36_f4_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0110_m1_2_p36_f4_dags [.rad2Gt2] [] .z2_14_25 partC_i4_0_0110_m1_2_p36_f4_p0_b0 partC_i4_0_0110_m1_2_p36_f4_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0110_m1_2_p346_fbase_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩⟩
-@[expose] noncomputable def partC_i4_0_0110_m1_2_p346_fbase_p0_b1 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(2 : Int), 0⟩⟩
-@[expose] noncomputable def partC_i4_0_0110_m1_2_p346_fbase_p0_b2 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(83107417 : Int), 31999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(83107417 : Int), 31999999⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partC_i4_0_0110_m1_2_p346_fbase_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partC_i4_0_0110_m1_2_p346_fbase_p0_b1 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partC_i4_0_0110_m1_2_p346_fbase_p0_b2 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(83107417 : Int), 31999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(83107417 : Int), 31999999⟩ ⟨(2 : Int), 0⟩⟩
 noncomputable def partC_i4_0_0110_m1_2_p346_fbase_p0_t2 : RestTree :=
   .k2t 1105 [⟨(1413283696593 : Int), 99999999999⟩, ⟨(14132836965931 : Int), 999999999999⟩, ⟨(6911799616543 : Int), 499999999999⟩, ⟨(2887090339107 : Int), 199999999999⟩]
 theorem partC_i4_0_0110_m1_2_p346_fbase_p0_ok2 : checkRestTreeAnalytic56 partC_i4_0_0110_m1_2_p346_fbase_dags [.rad2Gt2] [] .z2_14_25 partC_i4_0_0110_m1_2_p346_fbase_p0_b2 partC_i4_0_0110_m1_2_p346_fbase_p0_t2 = true := by decide +kernel
-@[expose] noncomputable def partC_i4_0_0110_m1_2_p346_fbase_p0_b3 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(83107417 : Int), 31999999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(83107417 : Int), 31999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partC_i4_0_0110_m1_2_p346_fbase_p0_b3 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(83107417 : Int), 31999999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(83107417 : Int), 31999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(2 : Int), 0⟩⟩
 noncomputable def partC_i4_0_0110_m1_2_p346_fbase_p0_t3 : RestTree :=
   .k2t 1105 [⟨(3490508914673 : Int), 249999999999⟩, ⟨(13962035658693 : Int), 999999999999⟩, ⟨(67829644137 : Int), 4999999999⟩, ⟨(2869442137553 : Int), 199999999999⟩]
 theorem partC_i4_0_0110_m1_2_p346_fbase_p0_ok3 : checkRestTreeAnalytic56 partC_i4_0_0110_m1_2_p346_fbase_dags [.rad2Gt2] [] .z2_14_25 partC_i4_0_0110_m1_2_p346_fbase_p0_b3 partC_i4_0_0110_m1_2_p346_fbase_p0_t3 = true := by decide +kernel
-@[expose] noncomputable def partC_i4_0_0110_m1_2_p346_fbase_p0_b4 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(83107417 : Int), 31999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(83107417 : Int), 31999999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partC_i4_0_0110_m1_2_p346_fbase_p0_b4 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(83107417 : Int), 31999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(83107417 : Int), 31999999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(2 : Int), 0⟩⟩
 noncomputable def partC_i4_0_0110_m1_2_p346_fbase_p0_t4 : RestTree :=
   .k2t 1105 [⟨(109903784763 : Int), 7999999999⟩, ⟨(858623318461 : Int), 62499999999⟩, ⟨(529709890799 : Int), 39999999999⟩, ⟨(14215957733551 : Int), 999999999999⟩]
 theorem partC_i4_0_0110_m1_2_p346_fbase_p0_ok4 : checkRestTreeAnalytic56 partC_i4_0_0110_m1_2_p346_fbase_dags [.rad2Gt2] [] .z2_14_25 partC_i4_0_0110_m1_2_p346_fbase_p0_b4 partC_i4_0_0110_m1_2_p346_fbase_p0_t4 = true := by decide +kernel
@@ -841,11 +841,11 @@ theorem partC_i4_0_0110_m1_2_p346_fbase_p0_ok1 : checkRestTreeAnalytic56
     partC_i4_0_0110_m1_2_p346_fbase_p0_b1 partC_i4_0_0110_m1_2_p346_fbase_p0_t1 = true :=
 
   checkRestTreeAnalytic56_z2Split_eq partC_i4_0_0110_m1_2_p346_fbase_p0_b2 partC_i4_0_0110_m1_2_p346_fbase_p0_b3 partC_i4_0_0110_m1_2_p346_fbase_p0_b4 (by decide +kernel) partC_i4_0_0110_m1_2_p346_fbase_p0_ok2 partC_i4_0_0110_m1_2_p346_fbase_p0_ok3 partC_i4_0_0110_m1_2_p346_fbase_p0_ok4
-@[expose] noncomputable def partC_i4_0_0110_m1_2_p346_fbase_p0_b5 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partC_i4_0_0110_m1_2_p346_fbase_p0_b5 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩⟩
 noncomputable def partC_i4_0_0110_m1_2_p346_fbase_p0_t5 : RestTree :=
   .corner .rad2Gt2
 theorem partC_i4_0_0110_m1_2_p346_fbase_p0_ok5 : checkRestTreeAnalytic56 partC_i4_0_0110_m1_2_p346_fbase_dags [.rad2Gt2] [] .z2_14_25 partC_i4_0_0110_m1_2_p346_fbase_p0_b5 partC_i4_0_0110_m1_2_p346_fbase_p0_t5 = true := by decide +kernel
-@[expose] noncomputable def partC_i4_0_0110_m1_2_p346_fbase_p0_b6 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partC_i4_0_0110_m1_2_p346_fbase_p0_b6 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩⟩
 noncomputable def partC_i4_0_0110_m1_2_p346_fbase_p0_t6 : RestTree :=
   .corner .rad2Gt2
 theorem partC_i4_0_0110_m1_2_p346_fbase_p0_ok6 : checkRestTreeAnalytic56 partC_i4_0_0110_m1_2_p346_fbase_dags [.rad2Gt2] [] .z2_14_25 partC_i4_0_0110_m1_2_p346_fbase_p0_b6 partC_i4_0_0110_m1_2_p346_fbase_p0_t6 = true := by decide +kernel
@@ -858,7 +858,7 @@ theorem partC_i4_0_0110_m1_2_p346_fbase_p0_ok0 : checkRestTreeAnalytic56
 
   checkRestTreeAnalytic56_z2Split_eq partC_i4_0_0110_m1_2_p346_fbase_p0_b1 partC_i4_0_0110_m1_2_p346_fbase_p0_b5 partC_i4_0_0110_m1_2_p346_fbase_p0_b6 (by decide +kernel) partC_i4_0_0110_m1_2_p346_fbase_p0_ok1 partC_i4_0_0110_m1_2_p346_fbase_p0_ok5 partC_i4_0_0110_m1_2_p346_fbase_p0_ok6
 
-@[expose] noncomputable def partC_i4_0_0110_m0_0_pnone_f346_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0110_m0_0_pnone_f346_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0110_m0_0_pnone_f346_p0_t0 : RestTree :=
   .z2Split .p25 (
    .bisect 3 ⟨(27897 : Int), 12499⟩ (
@@ -874,7 +874,7 @@ noncomputable def partC_i4_0_0110_m0_0_pnone_f346_p0_t0 : RestTree :=
    .corner .rad2Gt2)
 theorem partC_i4_0_0110_m0_0_pnone_f346_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0110_m0_0_pnone_f346_dags [.rad2Gt2] [] .z2_14_25 partC_i4_0_0110_m0_0_pnone_f346_p0_b0 partC_i4_0_0110_m0_0_pnone_f346_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0110_m0_0_p3_f46_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0110_m0_0_p3_f46_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0110_m0_0_p3_f46_p0_t0 : RestTree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ (
    .bisect 5 ⟨(27897 : Int), 12499⟩ (
@@ -885,7 +885,7 @@ noncomputable def partC_i4_0_0110_m0_0_p3_f46_p0_t0 : RestTree :=
     .corner .rad2Gt2))
 theorem partC_i4_0_0110_m0_0_p3_f46_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0110_m0_0_p3_f46_dags [.rad2Gt2] [] .z2_14_25 partC_i4_0_0110_m0_0_p3_f46_p0_b0 partC_i4_0_0110_m0_0_p3_f46_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0110_m0_0_p4_f36_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0110_m0_0_p4_f36_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0110_m0_0_p4_f36_p0_t0 : RestTree :=
   .z2Split .p25 (
    .z2Split .p25 (
@@ -896,26 +896,26 @@ noncomputable def partC_i4_0_0110_m0_0_p4_f36_p0_t0 : RestTree :=
    .corner .rad2Gt2)
 theorem partC_i4_0_0110_m0_0_p4_f36_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0110_m0_0_p4_f36_dags [.rad2Gt2] [] .z2_14_25 partC_i4_0_0110_m0_0_p4_f36_p0_b0 partC_i4_0_0110_m0_0_p4_f36_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0110_m0_0_p34_f6_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0110_m0_0_p34_f6_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0110_m0_0_p34_f6_p0_t0 : RestTree :=
   .bisect 5 ⟨(27897 : Int), 12499⟩ (
    .k2t 1 [⟨(15248725786451 : Int), 999999999999⟩, ⟨(3812181446613 : Int), 249999999999⟩, ⟨(14248579058391 : Int), 999999999999⟩, ⟨(4046798665593 : Int), 249999999999⟩]) (
    .corner .rad2Gt2)
 theorem partC_i4_0_0110_m0_0_p34_f6_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0110_m0_0_p34_f6_dags [.rad2Gt2] [] .z2_14_25 partC_i4_0_0110_m0_0_p34_f6_p0_b0 partC_i4_0_0110_m0_0_p34_f6_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0110_m0_0_p36_f4_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partC_i4_0_0110_m0_0_p36_f4_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩⟩
 noncomputable def partC_i4_0_0110_m0_0_p36_f4_p0_t0 : RestTree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ (
    .k2t 0 [⟨(7613129561047 : Int), 499999999999⟩, ⟨(3045251824419 : Int), 199999999999⟩, ⟨(14192956359103 : Int), 999999999999⟩, ⟨(16193761869773 : Int), 999999999999⟩]) (
    .k2t 0 [⟨(1621053070347 : Int), 99999999999⟩, ⟨(16210530703471 : Int), 999999999999⟩, ⟨(3831360443507 : Int), 249999999999⟩, ⟨(17049734479083 : Int), 999999999999⟩])
 theorem partC_i4_0_0110_m0_0_p36_f4_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0110_m0_0_p36_f4_dags [.rad2Gt2] [] .z2_14_25 partC_i4_0_0110_m0_0_p36_f4_p0_b0 partC_i4_0_0110_m0_0_p36_f4_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0110_m0_0_p346_fbase_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partC_i4_0_0110_m0_0_p346_fbase_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩⟩
 noncomputable def partC_i4_0_0110_m0_0_p346_fbase_p0_t0 : RestTree :=
   .k2t 1041 [⟨(14586099061243 : Int), 999999999999⟩, ⟨(3646524765311 : Int), 249999999999⟩, ⟨(14331789395763 : Int), 999999999999⟩, ⟨(14836050160481 : Int), 999999999999⟩]
 theorem partC_i4_0_0110_m0_0_p346_fbase_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0110_m0_0_p346_fbase_dags [.rad2Gt2] [] .z2_14_25 partC_i4_0_0110_m0_0_p346_fbase_p0_b0 partC_i4_0_0110_m0_0_p346_fbase_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0110_m0_1_pnone_f346_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0110_m0_1_pnone_f346_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0110_m0_1_pnone_f346_p0_t0 : RestTree :=
   .bisect 2 ⟨(27897 : Int), 12499⟩ (
    .bisect 3 ⟨(27897 : Int), 12499⟩ (
@@ -936,7 +936,7 @@ noncomputable def partC_i4_0_0110_m0_1_pnone_f346_p0_t0 : RestTree :=
    .corner .rad2Gt2)
 theorem partC_i4_0_0110_m0_1_pnone_f346_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0110_m0_1_pnone_f346_dags [.rad2Gt2] [] .id partC_i4_0_0110_m0_1_pnone_f346_p0_b0 partC_i4_0_0110_m0_1_pnone_f346_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0110_m0_1_p3_f46_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0110_m0_1_p3_f46_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0110_m0_1_p3_f46_p0_t0 : RestTree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ (
    .bisect 5 ⟨(27897 : Int), 12499⟩ (
@@ -951,7 +951,7 @@ noncomputable def partC_i4_0_0110_m0_1_p3_f46_p0_t0 : RestTree :=
     .corner .rad2Gt2))
 theorem partC_i4_0_0110_m0_1_p3_f46_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0110_m0_1_p3_f46_dags [.rad2Gt2] [] .id partC_i4_0_0110_m0_1_p3_f46_p0_b0 partC_i4_0_0110_m0_1_p3_f46_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0110_m0_1_p4_f36_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0110_m0_1_p4_f36_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0110_m0_1_p4_f36_p0_t0 : RestTree :=
   .bisect 2 ⟨(27897 : Int), 12499⟩ (
    .bisect 5 ⟨(27897 : Int), 12499⟩ (
@@ -966,7 +966,7 @@ noncomputable def partC_i4_0_0110_m0_1_p4_f36_p0_t0 : RestTree :=
    .corner .rad2Gt2)
 theorem partC_i4_0_0110_m0_1_p4_f36_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0110_m0_1_p4_f36_dags [.rad2Gt2] [] .id partC_i4_0_0110_m0_1_p4_f36_p0_b0 partC_i4_0_0110_m0_1_p4_f36_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0110_m0_1_p6_f34_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partC_i4_0_0110_m0_1_p6_f34_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩⟩
 noncomputable def partC_i4_0_0110_m0_1_p6_f34_p0_t0 : RestTree :=
   .bisect 2 ⟨(27897 : Int), 12499⟩ (
    .bisect 3 ⟨(27897 : Int), 12499⟩ (
@@ -979,7 +979,7 @@ noncomputable def partC_i4_0_0110_m0_1_p6_f34_p0_t0 : RestTree :=
    .corner .rad2Gt2)
 theorem partC_i4_0_0110_m0_1_p6_f34_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0110_m0_1_p6_f34_dags [.rad2Gt2] [] .id partC_i4_0_0110_m0_1_p6_f34_p0_b0 partC_i4_0_0110_m0_1_p6_f34_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0110_m0_1_p34_f6_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0110_m0_1_p34_f6_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0110_m0_1_p34_f6_p0_t0 : RestTree :=
   .bisect 5 ⟨(27897 : Int), 12499⟩ (
    .bisect 4 ⟨(42787417 : Int), 15999999⟩ (
@@ -988,7 +988,7 @@ noncomputable def partC_i4_0_0110_m0_1_p34_f6_p0_t0 : RestTree :=
    .corner .rad2Gt2)
 theorem partC_i4_0_0110_m0_1_p34_f6_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0110_m0_1_p34_f6_dags [.rad2Gt2] [] .id partC_i4_0_0110_m0_1_p34_f6_p0_b0 partC_i4_0_0110_m0_1_p34_f6_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0110_m0_1_p36_f4_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partC_i4_0_0110_m0_1_p36_f4_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩⟩
 noncomputable def partC_i4_0_0110_m0_1_p36_f4_p0_t0 : RestTree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ (
    .bisect 4 ⟨(42787417 : Int), 15999999⟩ (
@@ -997,7 +997,7 @@ noncomputable def partC_i4_0_0110_m0_1_p36_f4_p0_t0 : RestTree :=
    .dualChol 0 [⟨(16439980174621 : Int), 999999999999⟩, ⟨(8219990087311 : Int), 499999999999⟩, ⟨(14954882472001 : Int), 999999999999⟩, ⟨(8900805954133 : Int), 499999999999⟩] (vec6Nat 112407 373946 0 164596 73140 0))
 theorem partC_i4_0_0110_m0_1_p36_f4_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0110_m0_1_p36_f4_dags [.rad2Gt2] [] .id partC_i4_0_0110_m0_1_p36_f4_p0_b0 partC_i4_0_0110_m0_1_p36_f4_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0110_m0_1_p46_f3_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partC_i4_0_0110_m0_1_p46_f3_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩⟩
 noncomputable def partC_i4_0_0110_m0_1_p46_f3_p0_t0 : RestTree :=
   .bisect 2 ⟨(27897 : Int), 12499⟩ (
    .bisect 2 ⟨(52897 : Int), 24999⟩ (
@@ -1006,7 +1006,7 @@ noncomputable def partC_i4_0_0110_m0_1_p46_f3_p0_t0 : RestTree :=
    .corner .rad2Gt2)
 theorem partC_i4_0_0110_m0_1_p46_f3_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0110_m0_1_p46_f3_dags [.rad2Gt2] [] .id partC_i4_0_0110_m0_1_p46_f3_p0_b0 partC_i4_0_0110_m0_1_p46_f3_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0110_m0_1_p346_fbase_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partC_i4_0_0110_m0_1_p346_fbase_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩⟩
 noncomputable def partC_i4_0_0110_m0_1_p346_fbase_p0_t0 : RestTree :=
   .bisect 4 ⟨(42787417 : Int), 15999999⟩ (
    .bisect 4 ⟨(83107417 : Int), 31999999⟩ (
@@ -1015,7 +1015,7 @@ noncomputable def partC_i4_0_0110_m0_1_p346_fbase_p0_t0 : RestTree :=
    .corner .rad2Gt2)
 theorem partC_i4_0_0110_m0_1_p346_fbase_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0110_m0_1_p346_fbase_dags [.rad2Gt2] [] .id partC_i4_0_0110_m0_1_p346_fbase_p0_b0 partC_i4_0_0110_m0_1_p346_fbase_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0110_m0_2_pnone_f346_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0110_m0_2_pnone_f346_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0110_m0_2_pnone_f346_p0_t0 : RestTree :=
   .z2Split .p25 (
    .bisect 3 ⟨(27897 : Int), 12499⟩ (
@@ -1036,7 +1036,7 @@ noncomputable def partC_i4_0_0110_m0_2_pnone_f346_p0_t0 : RestTree :=
    .corner .rad2Gt2)
 theorem partC_i4_0_0110_m0_2_pnone_f346_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0110_m0_2_pnone_f346_dags [.rad2Gt2] [] .z2_14_25 partC_i4_0_0110_m0_2_pnone_f346_p0_b0 partC_i4_0_0110_m0_2_pnone_f346_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0110_m0_2_p3_f46_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0110_m0_2_p3_f46_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0110_m0_2_p3_f46_p0_t0 : RestTree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ (
    .bisect 5 ⟨(27897 : Int), 12499⟩ (
@@ -1053,7 +1053,7 @@ noncomputable def partC_i4_0_0110_m0_2_p3_f46_p0_t0 : RestTree :=
    .corner .rad2Gt2)
 theorem partC_i4_0_0110_m0_2_p3_f46_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0110_m0_2_p3_f46_dags [.rad2Gt2] [] .z2_14_25 partC_i4_0_0110_m0_2_p3_f46_p0_b0 partC_i4_0_0110_m0_2_p3_f46_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0110_m0_2_p4_f36_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0110_m0_2_p4_f36_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0110_m0_2_p4_f36_p0_t0 : RestTree :=
   .z2Split .p25 (
    .z2Split .p14 (
@@ -1070,7 +1070,7 @@ noncomputable def partC_i4_0_0110_m0_2_p4_f36_p0_t0 : RestTree :=
    .corner .rad2Gt2)
 theorem partC_i4_0_0110_m0_2_p4_f36_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0110_m0_2_p4_f36_dags [.rad2Gt2] [] .z2_14_25 partC_i4_0_0110_m0_2_p4_f36_p0_b0 partC_i4_0_0110_m0_2_p4_f36_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0110_m0_2_p34_f6_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def partC_i4_0_0110_m0_2_p34_f6_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩⟩
 noncomputable def partC_i4_0_0110_m0_2_p34_f6_p0_t0 : RestTree :=
   .bisect 5 ⟨(27897 : Int), 12499⟩ (
    .bisect 1 ⟨(42787417 : Int), 15999999⟩ (
@@ -1081,7 +1081,7 @@ noncomputable def partC_i4_0_0110_m0_2_p34_f6_p0_t0 : RestTree :=
    .corner .rad2Gt2)
 theorem partC_i4_0_0110_m0_2_p34_f6_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0110_m0_2_p34_f6_dags [.rad2Gt2] [] .z2_14_25 partC_i4_0_0110_m0_2_p34_f6_p0_b0 partC_i4_0_0110_m0_2_p34_f6_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0110_m0_2_p36_f4_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partC_i4_0_0110_m0_2_p36_f4_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩⟩
 noncomputable def partC_i4_0_0110_m0_2_p36_f4_p0_t0 : RestTree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ (
    .z2Split .p14 (
@@ -1093,7 +1093,7 @@ noncomputable def partC_i4_0_0110_m0_2_p36_f4_p0_t0 : RestTree :=
    .corner .rad2Gt2)
 theorem partC_i4_0_0110_m0_2_p36_f4_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0110_m0_2_p36_f4_dags [.rad2Gt2] [] .z2_14_25 partC_i4_0_0110_m0_2_p36_f4_p0_b0 partC_i4_0_0110_m0_2_p36_f4_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partC_i4_0_0110_m0_2_p346_fbase_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partC_i4_0_0110_m0_2_p346_fbase_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩⟩
 noncomputable def partC_i4_0_0110_m0_2_p346_fbase_p0_t0 : RestTree :=
   .z2Split .p14 (
    .z2Split .p14 (
@@ -1104,23 +1104,23 @@ noncomputable def partC_i4_0_0110_m0_2_p346_fbase_p0_t0 : RestTree :=
    .corner .rad2Gt2)
 theorem partC_i4_0_0110_m0_2_p346_fbase_p0_ok0 : checkRestTreeAnalytic56 partC_i4_0_0110_m0_2_p346_fbase_dags [.rad2Gt2] [] .z2_14_25 partC_i4_0_0110_m0_2_p346_fbase_p0_b0 partC_i4_0_0110_m0_2_p346_fbase_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partE1_m1_dH2_p0_b0 : CBox6 := ⟨vec6 ⟨(246350884418000923 : Int), 99999999999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(103 : Int), 49⟩ ⟨(103 : Int), 49⟩ ⟨(103 : Int), 49⟩ ⟨(103 : Int), 49⟩ ⟨(103 : Int), 49⟩⟩
+noncomputable def partE1_m1_dH2_p0_b0 : CBox6 := ⟨vec6 ⟨(246350884418000923 : Int), 99999999999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(103 : Int), 49⟩ ⟨(103 : Int), 49⟩ ⟨(103 : Int), 49⟩ ⟨(103 : Int), 49⟩ ⟨(103 : Int), 49⟩⟩
 noncomputable def partE1_m1_dH2_p0_t0 : RestTree :=
   .monoPin 1 true 1 [⟨(12548016409797 : Int), 999999999999⟩, ⟨(6274008204899 : Int), 499999999999⟩, ⟨(2978323830321 : Int), 249999999999⟩, ⟨(2630428301467 : Int), 199999999999⟩] (
    .dualChol 1 [⟨(791877904989 : Int), 62499999999⟩, ⟨(506801859193 : Int), 39999999999⟩, ⟨(2435546866841 : Int), 199999999999⟩, ⟨(13143931759079 : Int), 999999999999⟩] (vec6Nat 70696 0 120504 69593 118884 25551))
 theorem partE1_m1_dH2_p0_ok0 : checkRestTreeAnalytic56 partE1_m1_dH2_dags [] [] .id partE1_m1_dH2_p0_b0 partE1_m1_dH2_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partE1_m1_dH4_p0_b0 : CBox6 := ⟨vec6 ⟨(246350884418000923 : Int), 99999999999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(103 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partE1_m1_dH4_p0_b0 : CBox6 := ⟨vec6 ⟨(246350884418000923 : Int), 99999999999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(103 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 noncomputable def partE1_m1_dH4_p0_t0 : RestTree :=
   .k2t 0 [⟨(6022443893197 : Int), 499999999999⟩, ⟨(2408977557279 : Int), 199999999999⟩, ⟨(11971609447751 : Int), 999999999999⟩, ⟨(2423544600821 : Int), 199999999999⟩]
 theorem partE1_m1_dH4_p0_ok0 : checkRestTreeAnalytic56 partE1_m1_dH4_dags [] [] .id partE1_m1_dH4_p0_b0 partE1_m1_dH4_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partE1_m1_1D_p0_b0 : CBox6 := ⟨vec6 ⟨(246350884418000923 : Int), 99999999999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
-@[expose] noncomputable def partE1_m1_1D_p0_b1 : CBox6 := ⟨vec6 ⟨(246350884418000923 : Int), 99999999999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(246350884418000923 : Int), 99999999999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partE1_m1_1D_p0_b0 : CBox6 := ⟨vec6 ⟨(246350884418000923 : Int), 99999999999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partE1_m1_1D_p0_b1 : CBox6 := ⟨vec6 ⟨(246350884418000923 : Int), 99999999999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(246350884418000923 : Int), 99999999999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 noncomputable def partE1_m1_1D_p0_t1 : RestTree :=
   .k2t 1300 [⟨(5999604663699 : Int), 499999999999⟩, ⟨(11999209327399 : Int), 999999999999⟩, ⟨(5999604663699 : Int), 499999999999⟩, ⟨(11999209327399 : Int), 999999999999⟩]
 theorem partE1_m1_1D_p0_ok1 : checkRestTreeAnalytic56 partE1_m1_1D_dags [] [] .id partE1_m1_1D_p0_b1 partE1_m1_1D_p0_t1 = true := by decide +kernel
-@[expose] noncomputable def partE1_m1_1D_p0_b2 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partE1_m1_1D_p0_b2 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 noncomputable def partE1_m1_1D_p0_t2 : RestTree :=
   .k2t 1300 [⟨(11979519162303 : Int), 999999999999⟩, ⟨(187179986911 : Int), 15624999999⟩, ⟨(11979519162303 : Int), 999999999999⟩, ⟨(187179986911 : Int), 15624999999⟩]
 theorem partE1_m1_1D_p0_ok2 : checkRestTreeAnalytic56 partE1_m1_1D_dags [] [] .id partE1_m1_1D_p0_b2 partE1_m1_1D_p0_t2 = true := by decide +kernel
@@ -1133,24 +1133,24 @@ theorem partE1_m1_1D_p0_ok0 : checkRestTreeAnalytic56 partE1_m1_1D_dags [] [] .i
 
   checkRestTreeAnalytic56_concaveSplit_eq partE1_m1_1D_p0_b1 partE1_m1_1D_p0_b2 (by decide +kernel) partE1_m1_1D_p0_ok1 partE1_m1_1D_p0_ok2
 
-@[expose] noncomputable def partE1_m0_dH2_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(103 : Int), 49⟩ ⟨(103 : Int), 49⟩ ⟨(103 : Int), 49⟩ ⟨(103 : Int), 49⟩ ⟨(103 : Int), 49⟩⟩
+noncomputable def partE1_m0_dH2_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(103 : Int), 49⟩ ⟨(103 : Int), 49⟩ ⟨(103 : Int), 49⟩ ⟨(103 : Int), 49⟩ ⟨(103 : Int), 49⟩⟩
 noncomputable def partE1_m0_dH2_p0_t0 : RestTree :=
   .monoPin 1 true 1 [⟨(6253267962507 : Int), 499999999999⟩, ⟨(2501307185003 : Int), 199999999999⟩, ⟨(2346449036563 : Int), 199999999999⟩, ⟨(13235607453293 : Int), 999999999999⟩] (
    .dualChol 1 [⟨(3159620312049 : Int), 249999999999⟩, ⟨(12638481248197 : Int), 999999999999⟩, ⟨(12033766111679 : Int), 999999999999⟩, ⟨(6607777419289 : Int), 499999999999⟩] (vec6Nat 30297 0 154409 80502 140932 35105))
 theorem partE1_m0_dH2_p0_ok0 : checkRestTreeAnalytic56 partE1_m0_dH2_dags [] [] .id partE1_m0_dH2_p0_b0 partE1_m0_dH2_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partE1_m0_dH4_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(103 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partE1_m0_dH4_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(103 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 noncomputable def partE1_m0_dH4_p0_t0 : RestTree :=
   .k2t 0 [⟨(11962129073979 : Int), 999999999999⟩, ⟨(598106453699 : Int), 49999999999⟩, ⟨(11797608893423 : Int), 999999999999⟩, ⟨(303110425797 : Int), 24999999999⟩]
 theorem partE1_m0_dH4_p0_ok0 : checkRestTreeAnalytic56 partE1_m0_dH4_dags [] [] .id partE1_m0_dH4_p0_b0 partE1_m0_dH4_p0_t0 = true := by decide +kernel
 
-@[expose] noncomputable def partE1_m0_1D_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
-@[expose] noncomputable def partE1_m0_1D_p0_b1 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
-@[expose] noncomputable def partE1_m0_1D_p0_b2 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partE1_m0_1D_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partE1_m0_1D_p0_b1 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partE1_m0_1D_p0_b2 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 noncomputable def partE1_m0_1D_p0_t2 : RestTree :=
   .k2t 1300 [⟨(11979519162303 : Int), 999999999999⟩, ⟨(187179986911 : Int), 15624999999⟩, ⟨(11979519162303 : Int), 999999999999⟩, ⟨(187179986911 : Int), 15624999999⟩]
 theorem partE1_m0_1D_p0_ok2 : checkRestTreeAnalytic56 partE1_m0_1D_dags [] [] .id partE1_m0_1D_p0_b2 partE1_m0_1D_p0_t2 = true := by decide +kernel
-@[expose] noncomputable def partE1_m0_1D_p0_b3 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partE1_m0_1D_p0_b3 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 noncomputable def partE1_m0_1D_p0_t3 : RestTree :=
   .k2t 1300 [⟨(2384340340511 : Int), 199999999999⟩, ⟨(2980425425639 : Int), 249999999999⟩, ⟨(2384340340511 : Int), 199999999999⟩, ⟨(2980425425639 : Int), 249999999999⟩]
 theorem partE1_m0_1D_p0_ok3 : checkRestTreeAnalytic56 partE1_m0_1D_dags [] [] .id partE1_m0_1D_p0_b3 partE1_m0_1D_p0_t3 = true := by decide +kernel
@@ -1162,12 +1162,12 @@ theorem partE1_m0_1D_p0_ok1 : checkRestTreeAnalytic56 partE1_m0_1D_dags [] [] .i
     partE1_m0_1D_p0_t1 = true :=
 
   checkRestTreeAnalytic56_concaveSplit_eq partE1_m0_1D_p0_b2 partE1_m0_1D_p0_b3 (by decide +kernel) partE1_m0_1D_p0_ok2 partE1_m0_1D_p0_ok3
-@[expose] noncomputable def partE1_m0_1D_p0_b4 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
-@[expose] noncomputable def partE1_m0_1D_p0_b5 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partE1_m0_1D_p0_b4 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partE1_m0_1D_p0_b5 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 noncomputable def partE1_m0_1D_p0_t5 : RestTree :=
   .k2t 1300 [⟨(2384340340511 : Int), 199999999999⟩, ⟨(2980425425639 : Int), 249999999999⟩, ⟨(2384340340511 : Int), 199999999999⟩, ⟨(2980425425639 : Int), 249999999999⟩]
 theorem partE1_m0_1D_p0_ok5 : checkRestTreeAnalytic56 partE1_m0_1D_dags [] [] .id partE1_m0_1D_p0_b5 partE1_m0_1D_p0_t5 = true := by decide +kernel
-@[expose] noncomputable def partE1_m0_1D_p0_b6 : CBox6 := ⟨vec6 ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def partE1_m0_1D_p0_b6 : CBox6 := ⟨vec6 ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 noncomputable def partE1_m0_1D_p0_t6 : RestTree :=
   .k2t 1300 [⟨(11822995163353 : Int), 999999999999⟩, ⟨(5911497581677 : Int), 499999999999⟩, ⟨(11822995163353 : Int), 999999999999⟩, ⟨(5911497581677 : Int), 499999999999⟩]
 theorem partE1_m0_1D_p0_ok6 : checkRestTreeAnalytic56 partE1_m0_1D_dags [] [] .id partE1_m0_1D_p0_b6 partE1_m0_1D_p0_t6 = true := by decide +kernel

@@ -14,9 +14,10 @@ public import LeanPool.Kepler.Text.Local.DihedralBridge
 public import LeanPool.Kepler.Text.Local.TameLp.ConvexLocalAssembly
 public import LeanPool.Kepler.Text.Trig.EulerAtn2Kit
 
+/-! ### Section: `LpFanAzimKit` -/
+
 @[expose] public section
 
-/-! ### Section: `LpFanAzimKit` -/
 section
 namespace Kepler.Text.LP.GeoCore.FanAzimKit
 

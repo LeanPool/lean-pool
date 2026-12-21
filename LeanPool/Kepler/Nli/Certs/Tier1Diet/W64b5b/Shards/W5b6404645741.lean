@@ -21,7 +21,7 @@ open Kepler.Nli.Tier1Diet.AnalyticExt
 open Kepler.Nli.Tier1Diet.W64b5b.W5bAnalytic
 
 
-@[expose] abbrev dags_W5b_6404645741_scout3d : List W5bSpec :=
+abbrev dags_W5b_6404645741_scout3d : List W5bSpec :=
   [W5bSpec.x4StarLt ⟨(500 : Int), 1456⟩ ⟨(4 : Int), 0⟩, W5bSpec.scoutTaum ⟨(957 : Int), 499⟩ ⟨(31 : Int), 199⟩]
 private noncomputable def W5b_6404645741_scout3d_x0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩⟩
 
@@ -846,7 +846,7 @@ theorem cert_W5b_6404645741_scout3d : checkSimTreeW5b dags_W5b_6404645741_scout3
 
   checkSimTreeW5b_bisect_eq W5b_6404645741_scout3d_x8 W5b_6404645741_scout3d_x39 (by decide +kernel) W5b_6404645741_scout3d_h8 W5b_6404645741_scout3d_h39
 
-@[expose] abbrev dags_W5b_6404645741_y42_4d : List W5bSpec :=
+abbrev dags_W5b_6404645741_y42_4d : List W5bSpec :=
   [W5bSpec.x4StarGt ⟨(500 : Int), 1456⟩ ⟨(4 : Int), 0⟩, W5bSpec.ext (ExtAnalyticSpec.eulerTaum ⟨(0 : Int), 0⟩ ⟨(-31 : Int), 199⟩ (vec6 ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩))]
 private noncomputable def W5b_6404645741_y42_4d_x0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(86 : Int), 24⟩ ⟨(2 : Int), 0⟩⟩
 
@@ -2020,7 +2020,7 @@ theorem cert_W5b_6404645741_y42_4d : checkSimTreeW5b dags_W5b_6404645741_y42_4d 
 
   checkSimTreeW5b_bisect_eq W5b_6404645741_y42_4d_x63 W5b_6404645741_y42_4d_x66 (by decide +kernel) W5b_6404645741_y42_4d_h63 W5b_6404645741_y42_4d_h66
 
-@[expose] abbrev dags_W5b_6404645741_d6y42 : List W5bSpec :=
+abbrev dags_W5b_6404645741_d6y42 : List W5bSpec :=
   [W5bSpec.ext (ExtAnalyticSpec.cleanDeriv 2 false ⟨(0 : Int), 0⟩)]
 private noncomputable def W5b_6404645741_d6y42_x0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(39 : Int), 9⟩ ⟨(63 : Int), 24⟩⟩
 

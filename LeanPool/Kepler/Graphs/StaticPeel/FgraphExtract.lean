@@ -171,7 +171,7 @@ private theorem getElem_rot1' (L : List α) {i : ℕ}
 private theorem getElemListPairs {s : List α} {j : ℕ} (h1 : j < s.length)
     (h2 : j < (s.drop 1 ++ s.take 1).length) :
     (listPairs s)[j]'(by
-      show j < (s.zip (s.drop 1 ++ s.take 1)).length
+      change j < (s.zip (s.drop 1 ++ s.take 1)).length
       rw [List.length_zip]; exact lt_min_iff.mpr ⟨h1, h2⟩) =
       (s[j]'h1, (s.drop 1 ++ s.take 1)[j]'h2) :=
   List.getElem_zip
@@ -181,7 +181,7 @@ private theorem getElemConN {l : List α} {a b : ℕ} (ha : a < l.length)
   subst hab; rfl
 
 theorem listPairs_length (s : List α) : (listPairs s).length = s.length := by
-  show (s.zip (s.drop 1 ++ s.take 1)).length = s.length
+  change (s.zip (s.drop 1 ++ s.take 1)).length = s.length
   rw [List.length_zip, rot1_length, Nat.min_self]
 
 theorem listPairs_map (φ : α → β) (l : List α) :
@@ -398,7 +398,7 @@ theorem pow_mod_eq {f : Equiv.Perm α} {x : α} {m : ℕ} (_hm : m ≠ 0)
 theorem face_eq_orbit_range [DecidableEq α] (H : Hypermap α) (y : α) :
     H.face y = (fun k : ℕ => (H.faceMap ^ k) y) '' ↑(Finset.range (H.face y).ncard) := by
   have hpos : 0 < (H.face y).ncard := by
-    show 0 < (orbitMap H.faceMap y).ncard
+    change 0 < (orbitMap H.faceMap y).ncard
     rw [Set.ncard_pos (orbitMap_finite H.faceMap_permutes y)]
     exact ⟨y, mem_orbitMap_self H.faceMap y⟩
   exact orbit_cyclic H.faceMap (by omega) (H.pow_card_face_apply_self y)
@@ -560,7 +560,7 @@ theorem rxFindFace_rxFList {L : List (List α)} (hn : (rxListOfDarts L).Nodup)
 theorem rxFList_rxFindFace_prev_inverse {L : List (List α)} (hn : (rxListOfDarts L).Nodup)
     {d : α × α} (hd : d ∈ rxListOfDarts L) : rxFList L (prevEl (rxFindFace L d) d) = d := by
   have hdn : d ∈ rxFindFace L d := (rxDartInFindFace L d).mpr hd
-  show nextEl (rxFindFace L (prevEl (rxFindFace L d) d)) (prevEl (rxFindFace L d) d) = d
+  change nextEl (rxFindFace L (prevEl (rxFindFace L d) d)) (prevEl (rxFindFace L d) d) = d
   rw [rxFindFace_congr_of_mem hn hd (prevEl_mem_of_mem hdn)]
   exact nextEl_prevEl (rxFindFace_nodup hn d) hdn
 
@@ -572,7 +572,7 @@ theorem prev_rxFindFace_inverse {L : List (List α)} (hn : (rxListOfDarts L).Nod
 
 theorem rxNList_rxFList {L : List (List α)} (hn : (rxListOfDarts L).Nodup)
     {d : α × α} (hd : d ∈ rxListOfDarts L) : rxNList L (rxFList L d) = rxESwap d := by
-  show rxESwap (prevEl (rxFindFace L (rxFList L d)) (rxFList L d)) = _
+  change rxESwap (prevEl (rxFindFace L (rxFList L d)) (rxFList L d)) = _
   rw [rxFindFace_rxFList hn hd]
   exact congrArg rxESwap (prevEl_nextEl (rxFindFace_nodup hn d) ((rxDartInFindFace L d).mpr hd))
 
@@ -607,7 +607,7 @@ private theorem bijOn_rxNList {L : List (List α)} (hL : rxGoodList L) :
       _ = rxFList L (prevEl (rxFindFace L b) b) := by rw [hprev]
       _ = b := rxFList_rxFindFace_prev_inverse hn hb
   · refine ⟨rxFList L (rxESwap y), rxFList_mem_darts hn (hL.2.2 y hy), ?_⟩
-    show rxNList L (rxFList L (y.2, y.1)) = y
+    change rxNList L (rxFList L (y.2, y.1)) = y
     rw [rxNList_rxFList hn (hL.2.2 y hy)]; rfl
 
 private theorem toFinset_eq_set {L : List (List α)} :
@@ -670,8 +670,10 @@ theorem rxUniqListOfDarts {L : List (List α)} (h1 : L.Nodup) (h2 : ∀ l ∈ L,
     (h3 : ∀ x ∈ L, ∀ y ∈ L, x ≠ y → List.Disjoint (listPairs x) (listPairs y)) :
     (rxListOfDarts L).Nodup := by
   simp only [rxListOfDarts, List.nodup_flatten, List.pairwise_map]
-  refine ⟨fun l hl => by obtain ⟨x, hx, rfl⟩ := List.mem_map.mp hl; exact nodup_zip_of_nodup_left
-    (h2 x hx), ?_⟩
+  refine ⟨?_, ?_⟩
+  · intro l hl
+    obtain ⟨x, hx, rfl⟩ := List.mem_map.mp hl
+    exact nodup_zip_of_nodup_left (h2 x hx)
   revert h1 h2 h3
   induction L with
   | nil => intro _ _ _; exact .nil
@@ -1072,7 +1074,7 @@ theorem isoMap_edge (D : RxOkData H) (hL : rxGoodList D.L) {x : α} (hx : x ∈ 
   rw [edgeMap_hypermapOfListG D.L hL (D.isoMap_mem_hypermap hL hx),
     edgeMap_apply_of_plain H D.hr.plain x]
   have hsym := symListDart H D.hr (z := x) (z1 := H.nodeMap (H.faceMap x)) rfl
-  show (H.node (H.faceMap x), H.node x) =
+  change (H.node (H.faceMap x), H.node x) =
     (H.node (H.nodeMap (H.faceMap x)), H.node (H.faceMap (H.nodeMap (H.faceMap x))))
   rw [hsym.1, hsym.2]
 
@@ -1088,7 +1090,7 @@ theorem isoMap_node (D : RxOkData H) (hL : rxGoodList D.L) {x : α} (hx : x ∈ 
     rxFindFace_eq_of_mem D.uniqDarts_L (D.mem_L.mpr ⟨y, hyS, rfl⟩)
       (by rw [D.isoMap_pow]; exact D.f_pair_mem hyD i)
   rw [nodeMap_hypermapOfListG D.L hL (D.isoMap_mem_hypermap hL hx)]
-  show rxESwap (prevEl (rxFindFace D.L (D.isoMap ((H.faceMap ^ i) y)))
+  change rxESwap (prevEl (rxFindFace D.L (D.isoMap ((H.faceMap ^ i) y)))
       (D.isoMap ((H.faceMap ^ i) y))) = D.isoMap (H.nodeMap ((H.faceMap ^ i) y))
   rw [hfaceEq, D.isoMap_pow y i, D.f_prev_pair hyD i]
   have hCpos := D.f_card_pos hyD
@@ -1101,7 +1103,7 @@ theorem isoMap_node (D : RxOkData H) (hL : rxGoodList D.L) {x : α} (hx : x ∈ 
     (z := (H.faceMap ^ ((i + (H.face y).ncard - 1) % (H.face y).ncard)) y)
     (z1 := H.nodeMap (H.faceMap ((H.faceMap ^ ((i + (H.face y).ncard - 1) % (H.face y).ncard)) y)))
       rfl
-  show (H.node ((H.faceMap ^ i) y),
+  change (H.node ((H.faceMap ^ i) y),
       H.node ((H.faceMap ^ ((i + (H.face y).ncard - 1) % (H.face y).ncard)) y)) =
     (H.node (H.nodeMap ((H.faceMap ^ i) y)), H.node (H.faceMap (H.nodeMap ((H.faceMap ^ i) y))))
   conv_rhs => rw [← hzp]
@@ -1118,7 +1120,7 @@ theorem isoMap_face (D : RxOkData H) (hL : rxGoodList D.L) {x : α} (hx : x ∈ 
     rxFindFace_eq_of_mem D.uniqDarts_L (D.mem_L.mpr ⟨y, hyS, rfl⟩)
       (by rw [D.isoMap_pow]; exact D.f_pair_mem hyD i)
   rw [faceMap_hypermapOfListG D.L hL (D.isoMap_mem_hypermap hL hx)]
-  show nextEl (rxFindFace D.L (D.isoMap ((H.faceMap ^ i) y))) (D.isoMap ((H.faceMap ^ i) y)) =
+  change nextEl (rxFindFace D.L (D.isoMap ((H.faceMap ^ i) y))) (D.isoMap ((H.faceMap ^ i) y)) =
     D.isoMap (H.faceMap ((H.faceMap ^ i) y))
   rw [hfaceEq, D.isoMap_pow y i, nextElListPairsG (D.f_nodup hyD) (D.f_pair_mem hyD i), D.f_next hyD
     (i + 1)]
@@ -1211,9 +1213,9 @@ noncomputable abbrev hypermapOfListStatic (L : fgraph ℕ) (hL : GoodList L) : H
 abbrev GoodListNodesStatic (L : fgraph ℕ) (hL : GoodList L) : Prop :=
   rxGoodListNodes L hL
 
-private theorem rxListOfDartsMap [DecidableEq α] [DecidableEq β] (φ : α → β) (L : List (List α)) :
+private theorem rxListOfDartsMap (φ : α → β) (L : List (List α)) :
     rxListOfDarts (L.map (List.map φ)) = (rxListOfDarts L).map (fun d => (φ d.1, φ d.2)) := by
-  show ((L.map (List.map φ)).map listPairs).flatten =
+  change ((L.map (List.map φ)).map listPairs).flatten =
     ((L.map listPairs).flatten).map (fun d => (φ d.1, φ d.2))
   rw [List.map_map,
     List.map_congr_left (f := listPairs ∘ List.map φ)
@@ -1229,7 +1231,7 @@ private theorem mem_flatten_of_mem_listPairs {L : List (List α)} {l : List α} 
   · exact List.mem_flatten.mpr ⟨l, hl, List.drop_subset 1 l h⟩
   · exact List.mem_flatten.mpr ⟨l, hl, List.take_subset 1 l h⟩
 
-private theorem rxInjOnListOfDarts [DecidableEq α] {L : List (List α)} {φ : α → β}
+private theorem rxInjOnListOfDarts {L : List (List α)} {φ : α → β}
     (hinj : ∀ u ∈ L.flatten, ∀ v ∈ L.flatten, φ u = φ v → u = v)
     (d e : α × α) (hd : d ∈ rxListOfDarts L) (he : e ∈ rxListOfDarts L)
     (h : (φ d.1, φ d.2) = (φ e.1, φ e.2)) : d = e := by
@@ -1240,7 +1242,7 @@ private theorem rxInjOnListOfDarts [DecidableEq α] {L : List (List α)} {φ : �
   exact Prod.ext (hinj d.1 hdm.1 e.1 hem'.1 (congrArg Prod.fst h))
     (hinj d.2 hdm.2 e.2 hem'.2 (congrArg Prod.snd h))
 
-private theorem rxMapGoodList [DecidableEq α] [DecidableEq β] {L : List (List α)} {φ : α → β}
+private theorem rxMapGoodList {L : List (List α)} {φ : α → β}
     (hinj : ∀ u ∈ L.flatten, ∀ v ∈ L.flatten, φ u = φ v → u = v)
     (hgood : rxGoodList L) : rxGoodList (L.map (List.map φ)) := by
   refine ⟨?_, ?_, ?_⟩
@@ -1264,14 +1266,18 @@ private theorem rxFindFaceMap [DecidableEq α] [DecidableEq β] {L : List (List 
   rw [List.find?_map]
   have hpred : ∀ l ∈ L, decide ((φ d.1, φ d.2) ∈ listPairs (l.map φ)) = decide (d ∈ listPairs l) :=
     by
-    intro l hl; refine Bool.decide_congr ⟨?_, fun hm => by rw [listPairs_map]; exact
-      List.mem_map.mpr ⟨d, hm, rfl⟩⟩
-    intro hm; rw [listPairs_map, List.mem_map] at hm
-    obtain ⟨c, hc, hcd⟩ := hm
-    have hcm := mem_flatten_of_mem_listPairs hl hc
-    have hce : c = d := Prod.ext (hinj c.1 hcm.1 d.1 hdm.1 (congrArg Prod.fst hcd))
-      (hinj c.2 hcm.2 d.2 hdm.2 (congrArg Prod.snd hcd))
-    exact hce ▸ hc
+    intro l hl
+    refine Bool.decide_congr ⟨?_, ?_⟩
+    · intro hm
+      rw [listPairs_map, List.mem_map] at hm
+      obtain ⟨c, hc, hcd⟩ := hm
+      have hcm := mem_flatten_of_mem_listPairs hl hc
+      have hce : c = d := Prod.ext (hinj c.1 hcm.1 d.1 hdm.1 (congrArg Prod.fst hcd))
+        (hinj c.2 hcm.2 d.2 hdm.2 (congrArg Prod.snd hcd))
+      exact hce ▸ hc
+    · intro hm
+      rw [listPairs_map]
+      exact List.mem_map.mpr ⟨d, hm, rfl⟩
   have hfind_congr : ∀ (xs : List (List α)) (p q : List α → Bool),
       (∀ x ∈ xs, p x = q x) → xs.find? p = xs.find? q := by
     intro xs p q h
@@ -1282,7 +1288,7 @@ private theorem rxFindFaceMap [DecidableEq α] [DecidableEq β] {L : List (List 
       cases q a <;> simp [ih (fun x hx => h x (List.mem_cons_of_mem _ hx))]
   have hfind_eq := hfind_congr L (fun l => decide ((φ d.1, φ d.2) ∈ listPairs (l.map φ)))
     (fun l => decide (d ∈ listPairs l)) hpred
-  show listPairs ((Option.map (List.map φ)
+  change listPairs ((Option.map (List.map φ)
     (L.find? (fun l => decide ((φ d.1, φ d.2) ∈ listPairs (l.map φ))))).getD []) = _
   rw [hfind_eq]
   cases hf : L.find? (fun l => decide (d ∈ listPairs l)) with
@@ -1332,11 +1338,11 @@ private theorem rxMapTransport [DecidableEq α] [DecidableEq β] {L : List (List
     refine ⟨?_, ?_, ?_⟩
     · rw [edgeMap_hypermapOfListG _ _ hd2, edgeMap_hypermapOfListG _ _ hd]; rfl
     · rw [nodeMap_hypermapOfListG _ _ hd2, nodeMap_hypermapOfListG _ _ hd]
-      show rxESwap (prevEl (rxFindFace (L.map (List.map φ)) (g d)) (g d)) = g (rxESwap (prevEl
+      change rxESwap (prevEl (rxFindFace (L.map (List.map φ)) (g d)) (g d)) = g (rxESwap (prevEl
         (rxFindFace L d) d))
       rw [hFF, prevEl_map hinjF hFd]; rfl
     · rw [faceMap_hypermapOfListG _ _ hd2, faceMap_hypermapOfListG _ _ hd]
-      show nextEl (rxFindFace (L.map (List.map φ)) (g d)) (g d) = g (nextEl (rxFindFace L d) d)
+      change nextEl (rxFindFace (L.map (List.map φ)) (g d)) (g d) = g (nextEl (rxFindFace L d) d)
       rw [show rxFindFace (L.map (List.map φ)) (g d) = (rxFindFace L d).map g from hFF,
         nextEl_map hinjF hFd]
   have hgn' : rxGoodListNodes (L.map (List.map φ)) hL' := by
@@ -1377,8 +1383,10 @@ private theorem rxMapTransport [DecidableEq α] [DecidableEq β] {L : List (List
         have hxf : x ∈ L.flatten := List.mem_dedup.mp hx
         exact ⟨d, ⟨hdmem, hinj d.1 (mem_flatten_of_mem_listPairs hl hdl).1 x hxf h1⟩, rfl⟩
       · rintro ⟨d, ⟨hdmem, hd1⟩, rfl⟩
-        exact ⟨by rw [rxListOfDartsMap]; exact List.mem_map.mpr ⟨d, hdmem, rfl⟩, by simpa [g] using
-          congrArg φ hd1⟩
+        refine ⟨?_, ?_⟩
+        · rw [rxListOfDartsMap]
+          exact List.mem_map.mpr ⟨d, hdmem, rfl⟩
+        · simpa [g] using congrArg φ hd1
     have hE : rxElementsOfList (L.map (List.map φ)) = φ '' rxElementsOfList L := by
       ext y; constructor
       · intro hy
@@ -1513,15 +1521,15 @@ private theorem iso_combComponent_image {H : Hypermap α} {G : Hypermap β} {f :
         have hpk1D : p (k + 1) ∈ G.darts := hstep_memG hpkD hstep
         obtain ⟨z, hz, hfz⟩ := hbij.2.2 hpk1D
         have hqstep : H.goOneStep (q k) z :=
-          (iso_goOneStep_iff hbij hcomm (hqf k le_rfl).1 hz).mp (by rw [(hqf k le_rfl).2, hfz];
+          (iso_goOneStep_iff hbij hcomm (hqf k le_rfl).1 hz).mp (by
+            rw [(hqf k le_rfl).2, hfz]
             exact hstep)
         refine ⟨fun i => if i ≤ k then q i else z, ?_, by simp [hq0], fun i hi => ?_⟩
         · rw [H.isPath_iff]; intro i hi'
           rcases Nat.lt_or_eq_of_le (Nat.lt_succ_iff.mp hi') with hlt | heq
           · simp only [Nat.le_of_lt hlt, show i + 1 ≤ k by omega, ite_true]
             exact (H.isPath_iff q k).mp hq i hlt
-          · rw [heq, ite_eq_left_iff.mpr (fun h => absurd le_rfl h), ite_eq_right_iff.mpr (fun h =>
-            by omega)]
+          · rw [heq, ite_eq_left le_rfl, ite_eq_right (by omega)]
             exact hqstep
         · by_cases hik : i ≤ k
           · simp only [hik, ite_true]; exact hqf i hik
@@ -1589,7 +1597,7 @@ theorem iso_preserves_staticIsRestricted {H : Hypermap α} {G : Hypermap β}
     obtain ⟨x, hx, rfl⟩ := hbij.2.2 hy
     have hni := iso_orbit_image H.nodeMap_permutes hn hx
     have hfi := iso_orbit_image H.faceMap_permutes hf hx
-    show orbitMap G.nodeMap (f x) ∩ orbitMap G.faceMap (f x) = {f x}
+    change orbitMap G.nodeMap (f x) ∩ orbitMap G.faceMap (f x) = {f x}
     rw [hni, hfi]
     ext w; constructor
     · rintro ⟨⟨a, ha, rfl⟩, ⟨b, hb, hba⟩⟩

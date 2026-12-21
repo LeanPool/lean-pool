@@ -9,9 +9,10 @@ public import LeanPool.Kepler.Geom.Aff
 public import LeanPool.Kepler.Text.Hypermap.Quotient
 public import Mathlib.Topology.Connected.Basic
 
+/-! # Fans and their hypermaps -/
+
 @[expose] public section
 
-open Classical
 open Complex
 
 namespace Kepler.Text.Fan
@@ -43,11 +44,13 @@ def FAN (x : V3) (V : Set V3) (E : Set (Set V3)) : Prop :=
 def setOfEdge (v : V3) (V : Set V3) (E : Set (Set V3)) : Set V3 :=
   {w | {v, w} ∈ E ∧ w ∈ V}
 
+open Classical in
 noncomputable def sigmaFan (x : V3) (V : Set V3) (E : Set (Set V3)) (v u : V3) : V3 :=
   if setOfEdge v V E = {u} then u
   else Classical.epsilon (fun w => w ∈ setOfEdge v V E ∧ w ≠ u ∧
     ∀ w1 ∈ setOfEdge v V E, w1 ≠ u → azim x v u w ≤ azim x v u w1)
 
+open Classical in
 noncomputable def extensionSigmaFan (x : V3) (V : Set V3) (E : Set (Set V3)) (v u : V3) : V3 :=
   if u ∉ setOfEdge v V E then u else sigmaFan x V E v u
 
@@ -69,15 +72,19 @@ noncomputable def nFanPair (x : V3) (V : Set V3) (E : Set (Set V3)) (d : V3 × V
 noncomputable def fFanPair (x : V3) (V : Set V3) (E : Set (Set V3)) (d : V3 × V3) : V3 × V3 :=
   (d.2, inverseSigmaFan x V E d.2 d.1)
 
+open Classical in
 noncomputable def res {α : Type*} (f : α → α) (s : Set α) : α → α :=
   fun a => if a ∈ s then f a else a
 
+open Classical in
 noncomputable def eFanPairExt (V : Set V3) (E : Set (Set V3)) : V3 × V3 → V3 × V3 :=
   fun d => if d ∈ dart1OfFan V E then eFanPair V E d else d
 
+open Classical in
 noncomputable def nFanPairExt (x : V3) (V : Set V3) (E : Set (Set V3)) : V3 × V3 → V3 × V3 :=
   fun d => if d ∈ dart1OfFan V E then nFanPair x V E d else d
 
+open Classical in
 noncomputable def fFanPairExt (x : V3) (V : Set V3) (E : Set (Set V3)) : V3 × V3 → V3 × V3 :=
   fun d => if d ∈ dart1OfFan V E then fFanPair x V E d else d
 
@@ -87,6 +94,7 @@ def xfan (x : V3) (_V : Set V3) (E : Set (Set V3)) : Set V3 := {v | ∃ e ∈ E,
 
 def yfan (x : V3) (V : Set V3) (E : Set (Set V3)) : Set V3 := Set.univ \ xfan x V E
 
+open Classical in
 noncomputable def wDartFan (x : V3) (V : Set V3) (E : Set (Set V3))
     (p : V3 × V3 × V3 × V3) : Set V3 :=
   if (setOfEdge p.2.1 V E).ncard > 1 then
@@ -100,6 +108,7 @@ noncomputable def wDartFan (x : V3) (V : Set V3) (E : Set (Set V3))
 noncomputable def azimFan (x : V3) (V : Set V3) (E : Set (Set V3)) (v w : V3) : ℝ :=
   if (setOfEdge v V E).ncard > 1 then azim x v w (sigmaFan x V E v w) else 2 * Real.pi
 
+open Classical in
 noncomputable def azimDart (V : Set V3) (E : Set (Set V3)) (d : V3 × V3) : ℝ :=
   if d.1 = d.2 then 2 * Real.pi else azimFan 0 V E d.1 d.2
 
@@ -363,8 +372,8 @@ theorem inverse_sigma_fan_comp (hfan : FAN x V E) (hu : u ∈ setOfEdge v V E) :
     constructor
     · intro a b hab
       by_cases ha : a ∈ setOfEdge v V E <;> by_cases hb : b ∈ setOfEdge v V E <;>
-        simp only [extensionSigmaFan, ha, hb, not_true_eq_false, not_false_eq_true, ↓reduceIte] at
-          hab
+        simp only [extensionSigmaFan, ha, hb, not_true_eq_false, not_false_eq_true,
+          ↓reduceIte] at hab
       · exact hinj ha hb hab
       · exact absurd (hab ▸ hmaps ha) hb
       · exact absurd (hab.symm ▸ hmaps hb) ha
@@ -391,6 +400,7 @@ theorem exists_inverse1_sigma_fan (hfan : FAN x V E) :
       (∀ w : V3, {v, w} ∈ E → {v, g w} ∈ E) ∧
       (∀ w : V3, {v, w} ∈ E → sigmaFan x V E v (g w) = w) ∧
       (∀ w : V3, {v, w} ∈ E → g (sigmaFan x V E v w) = w) := by
+  classical
   by_cases hS : (setOfEdge v V E).Nonempty
   · obtain ⟨u, hu⟩ := hS
     obtain ⟨_, hinj, hsurj⟩ := sigma_bijOn hfan hu
@@ -490,7 +500,7 @@ theorem sur_fFanPair (hfan : FAN x V E) {d : V3 × V3} (hd : d ∈ dart1OfFan V 
   have hb := (properties_of_setOfEdge_fan x V E d.1 d.2 hfan).mp hd
   have hσb := sigma_fan_in_setOfEdge hfan hb
   refine ⟨(sigmaFan x V E d.1 d.2, d.1), ?_, Prod.ext rfl ?_⟩
-  · show {sigmaFan x V E d.1 d.2, d.1} ∈ E
+  · change {sigmaFan x V E d.1 d.2, d.1} ∈ E
     rw [Set.pair_comm]
     exact (properties_of_setOfEdge_fan x V E d.1 _ hfan).mpr hσb
   · have hext : extensionSigmaFan x V E d.1 d.2 = sigmaFan x V E d.1 d.2 := by
@@ -537,7 +547,7 @@ theorem dartOfFan_eq_dart1_of_surrounded (hfan : FAN x V E)
   rw [hsoe, Set.ncard_empty] at h1
   omega
 
-theorem bijOn_res {α : Type*} [DecidableEq α] {f : α → α} {s : Set α}
+theorem bijOn_res {α : Type*} {f : α → α} {s : Set α}
     {fs : Finset α} (hs : ↑fs = s) (hf : Set.BijOn f s s) :
     Set.BijOn (res f ↑fs) ↑fs ↑fs := by
   subst hs
@@ -561,17 +571,20 @@ noncomputable def extendPerm {α : Type*} [DecidableEq α] (s : Finset α) (f : 
 theorem apply_extendPerm_of_mem {α : Type*} [DecidableEq α] {s : Finset α}
     {f : α → α} {hf : Set.BijOn (res f ↑s) ↑s ↑s} {x : α}
     (hx : x ∈ (↑s : Set α)) : extendPerm s f hf x = f x := by
-  show (res f ↑s) x = f x; simp [res, hx]
+  change (res f ↑s) x = f x
+  simp [res, hx]
 
 theorem apply_extendPerm_of_not_mem {α : Type*} [DecidableEq α] {s : Finset α}
     {f : α → α} {hf : Set.BijOn (res f ↑s) ↑s ↑s} {x : α}
     (hx : x ∉ (↑s : Set α)) : extendPerm s f hf x = x := by
-  show (res f ↑s) x = x; simp [res, hx]
+  change (res f ↑s) x = x
+  simp [res, hx]
 
 theorem extendPerm_permutes {α : Type*} [DecidableEq α] {s : Finset α} {f : α → α}
     {hf : Set.BijOn (res f ↑s) ↑s ↑s} : PermutesOn (extendPerm s f hf) s :=
   fun _ hx => apply_extendPerm_of_not_mem (fun h => hx (Finset.mem_coe.mp h))
 
+open Classical in
 noncomputable def hypermapOfFan (x : V3) (V : Set V3) (E : Set (Set V3))
     (hfan : FAN x V E) : Hypermap (V3 × V3) :=
   have hD := finite_dart1_fan hfan

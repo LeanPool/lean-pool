@@ -11,9 +11,10 @@ public import LeanPool.Kepler.Text.Local.DihedralBridge
 public import LeanPool.Kepler.Text.Local.FullySurroundedSlice
 public import LeanPool.Kepler.Text.Local.PolarPerimeter
 
+/-! ### Section: `LpGeoHeadSupply` -/
+
 @[expose] public section
 
-/-! ### Section: `LpGeoHeadSupply` -/
 section
 namespace Kepler.Text.LP.GeoCore.HeadSupply
 

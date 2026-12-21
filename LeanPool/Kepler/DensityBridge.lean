@@ -32,6 +32,12 @@ public import Mathlib.Tactic.FieldSimp
 
 This module transfers the counting bound to volume fractions in expanding balls
 and proves the matching lower bound with a face-centered cubic packing.
+
+The definitions in `LeanEvalBridge` follow Kim Morrison's benchmark formulation
+in `LeanEval/Geometry/KeplerConjecture.lean` (Apache-2.0, leanprover/lean-eval
+pull request 351). The `SpherePackingBridge` definitions follow
+`SpherePacking/Basic/SpherePacking.lean` from Sphere-Packing-Lean by Sidharth
+Hariharan and Gareth Ma (Apache-2.0, copyright 2024 Sidharth Hariharan).
 -/
 
 @[expose] public section

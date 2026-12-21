@@ -12,9 +12,10 @@ public import LeanPool.Kepler.Text.Packing.Tskajxy.Cell3Gamma
 public import LeanPool.Kepler.Text.Trig.SphereKit
 public import Mathlib.Data.Fin.VecNotation
 
+/-! ### Section: `OxXSpaceBridge` -/
+
 @[expose] public section
 
-/-! ### Section: `OxXSpaceBridge` -/
 section
 namespace Kepler.Text
 

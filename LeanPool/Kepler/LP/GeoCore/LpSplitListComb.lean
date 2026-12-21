@@ -8,9 +8,10 @@ module
 
 public import LeanPool.Kepler.LP.GeoCore.LpGraphIsoBridge
 
+/-! ### Section: `U2FaceSplit` -/
+
 @[expose] public section
 
-/-! ### Section: `U2FaceSplit` -/
 section
 namespace Kepler.Text.LP.G5
 

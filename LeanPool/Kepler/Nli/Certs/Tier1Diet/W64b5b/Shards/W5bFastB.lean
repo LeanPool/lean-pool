@@ -21,7 +21,7 @@ open Kepler.Nli.Tier1Diet.AnalyticExt
 open Kepler.Nli.Tier1Diet.W64b5b.W5bAnalytic
 
 
-@[expose] abbrev dags_W5b_6723997360_scout3d : List W5bSpec :=
+abbrev dags_W5b_6723997360_scout3d : List W5bSpec :=
   [W5bSpec.scoutTaum ⟨(81 : Int), 19⟩ ⟨(501 : Int), 1999⟩]
 private noncomputable def W5b_6723997360_scout3d_x0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩⟩
 
@@ -344,7 +344,7 @@ theorem cert_W5b_6723997360_scout3d : checkSimTreeW5b dags_W5b_6723997360_scout3
 
   checkSimTreeW5b_bisect_eq W5b_6723997360_scout3d_x4 W5b_6723997360_scout3d_x9 (by decide +kernel) W5b_6723997360_scout3d_h4 W5b_6723997360_scout3d_h9
 
-@[expose] abbrev dags_W5b_8293089898_x4StarLb : List W5bSpec :=
+abbrev dags_W5b_8293089898_x4StarLb : List W5bSpec :=
   [W5bSpec.x4StarGt ⟨(1000 : Int), 1832⟩ ⟨(5041 : Int), 2499⟩]
 private noncomputable def W5b_8293089898_x4StarLb_x0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(81 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 
@@ -861,7 +861,7 @@ theorem cert_W5b_8293089898_x4StarLb : checkSimTreeW5b dags_W5b_8293089898_x4Sta
 
   checkSimTreeW5b_bisect_eq W5b_8293089898_x4StarLb_x10 W5b_8293089898_x4StarLb_x19 (by decide +kernel) W5b_8293089898_x4StarLb_h10 W5b_8293089898_x4StarLb_h19
 
-@[expose] abbrev dags_W5b_8293089898_scout3d : List W5bSpec :=
+abbrev dags_W5b_8293089898_scout3d : List W5bSpec :=
   [W5bSpec.scoutTaum ⟨(833 : Int), 999⟩ ⟨(-13 : Int), 499⟩]
 private noncomputable def W5b_8293089898_scout3d_x0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩⟩
 

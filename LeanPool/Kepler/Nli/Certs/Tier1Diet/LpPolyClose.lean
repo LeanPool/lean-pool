@@ -67,7 +67,7 @@ private theorem evalPoly_pTrim {n : Nat} (p : Poly n) (t : Fin n → ℝ) :
     | cons a as iha =>
       simp only [List.map_cons, trimList]
       by_cases hc : (trimList (as.map (pTrim (n := m)))).isEmpty && pIsZero (pTrim a)
-      · rw [if_pos hc]
+      · rw [ite_eq_left hc]
         simp only [Bool.and_eq_true, List.isEmpty_iff] at hc
         have h1 : evalPoly (pTrim a) (fun i => t i.succ) = 0 := evalPoly_pIsZero hc.2 _
         have h2 : evalPoly (trimList (as.map (pTrim (n := m)))) t = 0 := by rw [hc.1]; rfl
@@ -75,7 +75,7 @@ private theorem evalPoly_pTrim {n : Nat} (p : Poly n) (t : Fin n → ℝ) :
         rw [iha] at h2
         simp only [evalPoly, Kepler.Nli.Engines.BernPoly.evalListPoly] at h2 ⊢
         rw [h1, h2]; ring
-      · rw [if_neg hc]
+      · rw [ite_eq_right hc]
         simp only [evalPoly, Kepler.Nli.Engines.BernPoly.evalListPoly, ih a] at iha ⊢
         exact congrArg (evalPoly a (fun i => t i.succ) + t 0 * ·) iha
 

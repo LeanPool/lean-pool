@@ -15,7 +15,7 @@ classification:
   - 52C17
   - 68V20
 sources:
-- title: The Kepler Conjecture in Lean 4
+- title: A Single-Kernel Lean 4 Formalization of the Kepler Conjecture
   relationship: formalizes
   id: https://github.com/lispc/kepler-lean4/blob/a39b1d6fab61e38b9704a11701a5c4b9d022b3b2/paper/kepler_lean4.pdf
   authors:
@@ -35,10 +35,9 @@ status:
 automation:
   methods:
   - method: other
-  notes: Lean Pool records substantial human and AI contributions to the proofs. The
-    upstream repository credits Zhang Zhuo and documents agent workflows and programmatically
-    generated certificates. The source does not give a breakdown of how the Lean proofs
-    were written.
+  notes: Lean Pool records substantial human and AI contributions to the proofs. Zhang
+    Zhuo credits AI coding agents for refactoring proofs, porting to Mathlib, and
+    writing certificate emitters in Section 7.4 of the upstream paper.
 review:
   status: 'Lean Pool: verified'
   notes: Status recorded in the Lean Pool project card.

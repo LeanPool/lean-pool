@@ -9,9 +9,10 @@ module
 
 public import LeanPool.Kepler.Text.Packing.Gamma4.Gamma4Deriv4
 
+/-! ### Section: `Gamma4Deriv5` -/
+
 @[expose] public section
 
-/-! ### Section: `Gamma4Deriv5` -/
 section
 open Filter
 open scoped Topology

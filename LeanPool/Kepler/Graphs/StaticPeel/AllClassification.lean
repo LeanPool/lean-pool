@@ -13,9 +13,10 @@ public import LeanPool.Kepler.Graphs.StaticCert.QuadCertChain
 public import LeanPool.Kepler.Graphs.StaticCert.TriCertChain
 public import LeanPool.Kepler.Graphs.StaticPeel.TameFgraphBridge
 
+/-! ### Section: `TameFgraphBridgeAll` -/
+
 @[expose] public section
 
-/-! ### Section: `TameFgraphBridgeAll` -/
 section
 namespace Kepler.Text.Tame.Static
 

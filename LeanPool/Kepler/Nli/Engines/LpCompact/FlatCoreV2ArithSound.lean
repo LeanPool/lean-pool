@@ -248,7 +248,10 @@ theorem fqi_to_siMem {I : FQI} {v : ℝ}
           | zero =>
               have ha0 : a = 0 := by
                 have : (a : Int) ≤ (0 : Int) := hle; omega
-              subst ha0; simp at hlo hhi; exact le_antisymm hhi hlo
+              subst ha0
+              change v = 0
+              simpa only [Int.ofNat_eq_natCast, Int.ofNat_zero, Int.cast_zero, zero_div]
+                using le_antisymm hhi hlo
           | succ b' => exact ⟨hlo, hhi⟩
       | negSucc b =>
           exfalso; have : (0 : Int) ≤ Int.ofNat a := Int.natCast_nonneg a
@@ -288,14 +291,22 @@ theorem siMem_one : siMem siOne56 1 := by
 
 theorem siMem_neg {I : SI} {v : ℝ} (h : siMem I v) : siMem (siNeg I) (-v) := by
   cases I with
-  | zero => simp [siMem, siNeg] at h ⊢; exact h
+  | zero =>
+      change v = 0 at h
+      subst v
+      change -(0 : ℝ) = 0
+      exact neg_zero
   | pos a b => simp only [siMem, siNeg, neg_div] at h ⊢; exact ⟨by linarith, by linarith⟩
   | neg a b => simp only [siMem, siNeg, neg_div] at h ⊢; exact ⟨by linarith, by linarith⟩
   | mix a b => simp only [siMem, siNeg, neg_div] at h ⊢; exact ⟨by linarith, by linarith⟩
 
 theorem siMem_dbl {I : SI} {v : ℝ} (h : siMem I v) : siMem (siDbl I) (v + v) := by
   cases I with
-  | zero => simp [siMem, siDbl] at h ⊢; exact h
+  | zero =>
+      change v = 0 at h
+      subst v
+      change (0 : ℝ) + 0 = 0
+      exact add_zero 0
   | pos a b =>
       simp only [siMem, siDbl, Nat.cast_add, add_div] at h ⊢; exact ⟨by linarith, by linarith⟩
   | neg a b =>
@@ -402,7 +413,10 @@ private theorem siMem_addP {a b : Nat} {J : SI} {x y : ℝ}
     (hx : siMem (.pos a b) x) (hy : siMem J y) : siMem (siAddP a b J) (x + y) := by
   have hpS := pSNat56_pos_R
   cases J with
-  | zero => simp [siMem] at hy; rw [hy, add_zero]; exact hx
+  | zero =>
+      change y = 0 at hy
+      rw [hy, add_zero]
+      exact hx
   | pos c d =>
       simp only [siAddP, siMem, Nat.cast_add, add_div] at hx hy ⊢
       exact ⟨by linarith [hx.1, hy.1], by linarith [hx.2, hy.2]⟩
@@ -446,7 +460,10 @@ private theorem siMem_addN {a b : Nat} {J : SI} {x y : ℝ}
     (hx : siMem (.neg a b) x) (hy : siMem J y) : siMem (siAddN a b J) (x + y) := by
   have hpS := pSNat56_pos_R
   cases J with
-  | zero => simp [siMem] at hy; rw [hy, add_zero]; exact hx
+  | zero =>
+      change y = 0 at hy
+      rw [hy, add_zero]
+      exact hx
   | pos c d =>
       dsimp only [siAddN]; dsimp only [siMem] at hx hy; rw [neg_div, neg_div] at hx
       have hba : b ≤ a := by
@@ -478,8 +495,10 @@ private theorem siMem_addN {a b : Nat} {J : SI} {x y : ℝ}
       rw [Nat.cast_add, Nat.cast_add, add_div, add_div]
       exact ⟨by linarith, by linarith⟩
   | mix c d =>
-      dsimp only [siAddN]; dsimp only [siMem] at hx hy; rw [neg_div, neg_div] at hx; rw [neg_div] at
-        hy
+      dsimp only [siAddN]
+      dsimp only [siMem] at hx hy
+      rw [neg_div, neg_div] at hx
+      rw [neg_div] at hy
       split
       · rename_i hdb
         dsimp only [siMem]; rw [Nat.cast_add, Nat.cast_sub hdb, neg_div, neg_div, add_div, sub_div]
@@ -492,7 +511,10 @@ private theorem siMem_addN {a b : Nat} {J : SI} {x y : ℝ}
 private theorem siMem_addM {a b : Nat} {J : SI} {x y : ℝ}
     (hx : siMem (.mix a b) x) (hy : siMem J y) : siMem (siAddM a b J) (x + y) := by
   cases J with
-  | zero => simp [siMem] at hy; rw [hy, add_zero]; exact hx
+  | zero =>
+      change y = 0 at hy
+      rw [hy, add_zero]
+      exact hx
   | pos c d =>
       dsimp only [siAddM]; dsimp only [siMem] at hx hy; rw [neg_div] at hx
       split
@@ -504,8 +526,10 @@ private theorem siMem_addM {a b : Nat} {J : SI} {x y : ℝ}
         dsimp only [siMem]; rw [Nat.cast_sub hca, Nat.cast_add, neg_div, sub_div, add_div]
         exact ⟨by linarith, by linarith⟩
   | neg c d =>
-      dsimp only [siAddM]; dsimp only [siMem] at hx hy; rw [neg_div] at hx; rw [neg_div, neg_div] at
-        hy
+      dsimp only [siAddM]
+      dsimp only [siMem] at hx hy
+      rw [neg_div] at hx
+      rw [neg_div, neg_div] at hy
       split
       · rename_i hbd
         dsimp only [siMem]; rw [Nat.cast_add, Nat.cast_sub hbd, neg_div, neg_div, add_div, sub_div]
@@ -523,7 +547,10 @@ private theorem siMem_addM {a b : Nat} {J : SI} {x y : ℝ}
 theorem siMem_add {I J : SI} {x y : ℝ} (hx : siMem I x) (hy : siMem J y) :
     siMem (siAdd I J) (x + y) := by
   cases I with
-  | zero => simp [siMem] at hx; rw [hx, zero_add]; exact hy
+  | zero =>
+      change x = 0 at hx
+      rw [hx, zero_add]
+      exact hy
   | pos a b => exact siMem_addP hx hy
   | neg a b => exact siMem_addN hx hy
   | mix a b => exact siMem_addM hx hy
@@ -532,7 +559,10 @@ theorem siMem_sub {I J : SI} {x y : ℝ} (hx : siMem I x) (hy : siMem J y) :
     siMem (siSub I J) (x - y) := by
   rw [sub_eq_add_neg]
   cases J with
-  | zero => simp [siMem] at hy; rw [hy, neg_zero, add_zero]; exact hx
+  | zero =>
+      change y = 0 at hy
+      rw [hy, neg_zero, add_zero]
+      exact hx
   | pos c d => exact siMem_add hx (siMem_neg hy)
   | neg c d => exact siMem_add hx (siMem_neg hy)
   | mix c d => exact siMem_add hx (siMem_neg hy)
@@ -577,20 +607,29 @@ theorem siMem_mul56 {I J : SI} {x y : ℝ} (hx : siMem I x) (hy : siMem J y) :
   have hprod : x * y * ((pSNat56 : ℝ) * (pSNat56 : ℝ)) = (x * (pSNat56 : ℝ)) * (y * (pSNat56 : ℝ))
     := by ring
   cases I with
-  | zero => simp [siMem] at hx; rw [hx, zero_mul]; exact siMem_zero
+  | zero =>
+      change x = 0 at hx
+      rw [hx, zero_mul]
+      exact siMem_zero
   | pos a b =>
       have hxS : (a : ℝ) ≤ x * (pSNat56 : ℝ) ∧ x * (pSNat56 : ℝ) ≤ (b : ℝ) :=
         ⟨(div_le_iff₀ hpS).mp hx.1, (le_div_iff₀ hpS).mp hx.2⟩
       have hx0 : 0 ≤ x * (pSNat56 : ℝ) := le_trans (Nat.cast_nonneg a) hxS.1
       cases J with
-      | zero => simp [siMem] at hy; rw [hy, mul_zero]; exact siMem_zero
+      | zero =>
+          change y = 0 at hy
+          rw [hy, mul_zero]
+          exact siMem_zero
       | pos c d =>
           have hyS : (c : ℝ) ≤ y * (pSNat56 : ℝ) ∧ y * (pSNat56 : ℝ) ≤ (d : ℝ) :=
             ⟨(div_le_iff₀ hpS).mp hy.1, (le_div_iff₀ hpS).mp hy.2⟩
-          exact ⟨mul_lo_bound (by push_cast; rw [hprod]; exact mul_le_mul hxS.1 hyS.1
-            (Nat.cast_nonneg c) hx0),
-                 mul_hi_bound (by push_cast; rw [hprod]; exact mul_le_mul hxS.2 hyS.2 (le_trans
-                   (Nat.cast_nonneg c) hyS.1) (le_trans hx0 hxS.2))⟩
+          refine ⟨mul_lo_bound ?_, mul_hi_bound ?_⟩
+          · push_cast
+            rw [hprod]
+            exact mul_le_mul hxS.1 hyS.1 (Nat.cast_nonneg c) hx0
+          · push_cast
+            rw [hprod]
+            exact mul_le_mul hxS.2 hyS.2 (le_trans (Nat.cast_nonneg c) hyS.1) (le_trans hx0 hxS.2)
       | neg c d =>
           have hyS : -(c : ℝ) ≤ y * (pSNat56 : ℝ) ∧ y * (pSNat56 : ℝ) ≤ -(d : ℝ) :=
             ⟨(div_le_iff₀ hpS).mp hy.1, (le_div_iff₀ hpS).mp hy.2⟩
@@ -617,7 +656,10 @@ theorem siMem_mul56 {I J : SI} {x y : ℝ} (hx : siMem I x) (hy : siMem J y) :
         ⟨(div_le_iff₀ hpS).mp hx.1, (le_div_iff₀ hpS).mp hx.2⟩
       have hnx0 : 0 ≤ -(x * (pSNat56 : ℝ)) := by linarith [hxS.2, Nat.cast_nonneg (α := ℝ) b]
       cases J with
-      | zero => simp [siMem] at hy; rw [hy, mul_zero]; exact siMem_zero
+      | zero =>
+          change y = 0 at hy
+          rw [hy, mul_zero]
+          exact siMem_zero
       | pos c d =>
           have hyS : (c : ℝ) ≤ y * (pSNat56 : ℝ) ∧ y * (pSNat56 : ℝ) ≤ (d : ℝ) :=
             ⟨(div_le_iff₀ hpS).mp hy.1, (le_div_iff₀ hpS).mp hy.2⟩
@@ -634,8 +676,8 @@ theorem siMem_mul56 {I J : SI} {x y : ℝ} (hx : siMem I x) (hy : siMem J y) :
           have h1 : (b : ℝ) * (d : ℝ) ≤ (-(x * (pSNat56 : ℝ))) * (-(y * (pSNat56 : ℝ))) :=
             mul_le_mul (by linarith [hxS.2]) (by linarith [hyS.2]) (Nat.cast_nonneg d) hnx0
           have h2 : (-(x * (pSNat56 : ℝ))) * (-(y * (pSNat56 : ℝ))) ≤ (a : ℝ) * (c : ℝ) :=
-            mul_le_mul (by linarith [hxS.1]) (by linarith [hyS.1]) (by linarith [hyS.2,
-              Nat.cast_nonneg (α := ℝ) d]) (Nat.cast_nonneg a)
+            mul_le_mul (by linarith [hxS.1]) (by linarith [hyS.1])
+              (by linarith [hyS.2, Nat.cast_nonneg (α := ℝ) d]) (Nat.cast_nonneg a)
           exact ⟨mul_lo_bound (by push_cast; rw [hprod]; linarith),
                  mul_hi_bound (by push_cast; rw [hprod]; linarith)⟩
       | mix c d =>
@@ -654,7 +696,10 @@ theorem siMem_mul56 {I J : SI} {x y : ℝ} (hx : siMem I x) (hy : siMem J y) :
       have hxS : -(a : ℝ) ≤ x * (pSNat56 : ℝ) ∧ x * (pSNat56 : ℝ) ≤ (b : ℝ) :=
         ⟨(div_le_iff₀ hpS).mp hx.1, (le_div_iff₀ hpS).mp hx.2⟩
       cases J with
-      | zero => simp [siMem] at hy; rw [hy, mul_zero]; exact siMem_zero
+      | zero =>
+          change y = 0 at hy
+          rw [hy, mul_zero]
+          exact siMem_zero
       | pos c d =>
           have hyS : (c : ℝ) ≤ y * (pSNat56 : ℝ) ∧ y * (pSNat56 : ℝ) ≤ (d : ℝ) :=
             ⟨(div_le_iff₀ hpS).mp hy.1, (le_div_iff₀ hpS).mp hy.2⟩
@@ -836,8 +881,11 @@ theorem packQRUpNat56_ge (q : QR) :
   cases qn with
   | ofNat n =>
       cases n with
-      | zero => rw [packQRUpNat56_zero]; dsimp only; change ((0 : Int) : ℝ) / ((qd : ℝ) + 1) ≤ _;
-        simp
+      | zero =>
+          rw [packQRUpNat56_zero]
+          dsimp only
+          change ((0 : Int) : ℝ) / ((qd : ℝ) + 1) ≤ _
+          simp
       | succ n' =>
           have hmCast : ((Int.ofNat (Nat.succ n') : Int) : ℝ) = ((Nat.succ n' : Nat) : ℝ) := by simp
           dsimp only; rw [hmCast]
@@ -890,8 +938,8 @@ theorem siMem_invPos56 {I U : SI} {v : ℝ} (hok : siInvPos56 I = some U) (hv : 
                   rw [inv_eq_one_div, div_le_div_iff₀ hhP hvP]
                   have := (le_div_iff₀ hpS).mp hv.2; linarith
                 have hrw : (pSNat56 : ℝ) * (pSNat56 : ℝ) / ((h' + 1 : Nat) : ℝ) / (pSNat56 : ℝ) =
-                    (pSNat56 : ℝ) / ((h' + 1 : Nat) : ℝ) := by field_simp [ne_of_gt hpS, ne_of_gt
-                      hhP]
+                    (pSNat56 : ℝ) / ((h' + 1 : Nat) : ℝ) := by
+                  field_simp [ne_of_gt hpS, ne_of_gt hhP]
                 linarith
               · have hc := nat_div_le_ceilDiv pSSqNat56 (l' + 1) (Nat.succ_pos _)
                 rw [pSSqNat56_R] at hc
@@ -900,8 +948,8 @@ theorem siMem_invPos56 {I U : SI} {v : ℝ} (hok : siInvPos56 I = some U) (hv : 
                   rw [inv_eq_one_div, div_le_div_iff₀ hvP hlP]
                   have := (div_le_iff₀ hpS).mp hv.1; linarith
                 have hrw : (pSNat56 : ℝ) * (pSNat56 : ℝ) / ((l' + 1 : Nat) : ℝ) / (pSNat56 : ℝ) =
-                    (pSNat56 : ℝ) / ((l' + 1 : Nat) : ℝ) := by field_simp [ne_of_gt hpS, ne_of_gt
-                      hlP]
+                    (pSNat56 : ℝ) / ((l' + 1 : Nat) : ℝ) := by
+                  field_simp [ne_of_gt hpS, ne_of_gt hlP]
                 linarith
   | zero | neg _ _ | mix _ _ => simp [siInvPos56] at hok
 
@@ -926,8 +974,9 @@ theorem siMem_inv56 {I U : SI} {v : ℝ} (hok : siInv56 I = some U) (hv : siMem 
               have hhP : (0 : ℝ) < ((h' + 1 : Nat) : ℝ) := by positivity
               have hvN : v < 0 := by
                 have h2 : v ≤ -(((h' + 1 : Nat) : ℝ)) / (pSNat56 : ℝ) := hv.2
-                have : -(((h' + 1 : Nat) : ℝ)) / (pSNat56 : ℝ) < 0 := by rw [neg_div]; linarith
-                  [div_pos hhP hpS]
+                have : -(((h' + 1 : Nat) : ℝ)) / (pSNat56 : ℝ) < 0 := by
+                  rw [neg_div]
+                  linarith [div_pos hhP hpS]
                 linarith
               refine ⟨ne_of_lt hvN, ?_, ?_⟩
               · have hc := nat_div_le_ceilDiv pSSqNat56 (h' + 1) (Nat.succ_pos _)
@@ -937,8 +986,8 @@ theorem siMem_inv56 {I U : SI} {v : ℝ} (hok : siInv56 I = some U) (hv : siMem 
                   rw [inv_eq_one_div, div_le_div_iff₀ (by linarith) hhP]
                   have := (le_div_iff₀ hpS).mp hv.2; linarith
                 have hrw : (pSNat56 : ℝ) * (pSNat56 : ℝ) / ((h' + 1 : Nat) : ℝ) / (pSNat56 : ℝ) =
-                    (pSNat56 : ℝ) / ((h' + 1 : Nat) : ℝ) := by field_simp [ne_of_gt hpS, ne_of_gt
-                      hhP]
+                    (pSNat56 : ℝ) / ((h' + 1 : Nat) : ℝ) := by
+                  field_simp [ne_of_gt hpS, ne_of_gt hhP]
                 rw [inv_neg] at h2; rw [neg_div]; linarith
               · have hf := nat_div_le_R pSSqNat56 (l' + 1) (Nat.succ_pos _)
                 rw [pSSqNat56_R] at hf
@@ -947,8 +996,8 @@ theorem siMem_inv56 {I U : SI} {v : ℝ} (hok : siInv56 I = some U) (hv : siMem 
                   rw [inv_eq_one_div, div_le_div_iff₀ hlP (by linarith)]
                   have := (div_le_iff₀ hpS).mp hv.1; linarith
                 have hrw : (pSNat56 : ℝ) * (pSNat56 : ℝ) / ((l' + 1 : Nat) : ℝ) / (pSNat56 : ℝ) =
-                    (pSNat56 : ℝ) / ((l' + 1 : Nat) : ℝ) := by field_simp [ne_of_gt hpS, ne_of_gt
-                      hlP]
+                    (pSNat56 : ℝ) / ((l' + 1 : Nat) : ℝ) := by
+                  field_simp [ne_of_gt hpS, ne_of_gt hlP]
                 rw [inv_neg] at h2; rw [neg_div]; linarith
   | zero | mix _ _ => simp [siInv56] at hok
 
@@ -1212,8 +1261,8 @@ private theorem atanPolyHi56_ge {uLo uHi : Nat} {u : ℝ}
           ((atanCoefHi56 k - Nat.shiftRight (uLo * lo1) 56 : Nat) : ℝ) := by
         by_cases hle : Nat.shiftRight (uLo * lo1) 56 ≤ atanCoefHi56 k
         · rw [Nat.cast_sub hle]
-        · have h0 : atanCoefHi56 k - Nat.shiftRight (uLo * lo1) 56 = 0 := Nat.sub_eq_zero_of_le
-          (le_of_not_ge hle)
+        · have h0 : atanCoefHi56 k - Nat.shiftRight (uLo * lo1) 56 = 0 :=
+            Nat.sub_eq_zero_of_le (le_of_not_ge hle)
           rw [h0, Nat.cast_zero]
           have : (atanCoefHi56 k : ℝ) ≤ ((Nat.shiftRight (uLo * lo1) 56 : Nat) : ℝ) := by
             exact_mod_cast le_of_not_ge hle
@@ -1302,7 +1351,8 @@ private theorem atanLoSmall56_le {s : Nat} (hs : s ≤ pSNat56) :
   have hx0 : 0 ≤ x := by positivity
   have hx1 : x ≤ 1 := (div_le_one hpS).mpr (by exact_mod_cast hs)
   have hu0 : 0 ≤ x * x := mul_nonneg hx0 hx0
-  have hu1 : x * x ≤ 1 := mul_le_one₀ hx1 hx0 hx1
+  have hu1 : x * x ≤ 1 := by
+    simpa only [one_mul] using mul_le_mul hx1 hx1 hx0 zero_le_one
   have huLo : ((Nat.shiftRight (s * s) 56 : Nat) : ℝ) / (pSNat56 : ℝ) ≤ x * x := by
     have h1 := div_le_div_of_nonneg_right (nat_shiftRight56_le (s * s)) (le_of_lt hpS)
     push_cast at h1; dsimp only [x]; have hrw : (s : ℝ) * (s : ℝ) / (pSNat56 : ℝ) / (pSNat56 : ℝ) =
@@ -1335,7 +1385,8 @@ private theorem atanHiSmall56_ge {s : Nat} (hs : s ≤ pSNat56) :
   have hx0 : 0 ≤ x := by positivity
   have hx1 : x ≤ 1 := (div_le_one hpS).mpr (by exact_mod_cast hs)
   have hu0 : 0 ≤ x * x := mul_nonneg hx0 hx0
-  have hu1 : x * x ≤ 1 := mul_le_one₀ hx1 hx0 hx1
+  have hu1 : x * x ≤ 1 := by
+    simpa only [one_mul] using mul_le_mul hx1 hx1 hx0 zero_le_one
   have huLo : ((Nat.shiftRight (s * s) 56 : Nat) : ℝ) / (pSNat56 : ℝ) ≤ x * x := by
     have h1 := div_le_div_of_nonneg_right (nat_shiftRight56_le (s * s)) (le_of_lt hpS)
     push_cast at h1; dsimp only [x]; have hrw : (s : ℝ) * (s : ℝ) / (pSNat56 : ℝ) / (pSNat56 : ℝ) =
@@ -1593,8 +1644,9 @@ theorem atanHiNonNeg56_ge (q : Nat) :
         have htLo_le : tLo ≤ pSNat56 := by
           dsimp only [tLo]
           have hS2 : pSSqNat56 = pSNat56 * pSNat56 := by norm_num [pSSqNat56, pSNat56]
-          have hle2 : pSSqNat56 ≤ q * pSNat56 := by rw [hS2]; exact Nat.mul_le_mul_right pSNat56
-            (le_of_lt hlt)
+          have hle2 : pSSqNat56 ≤ q * pSNat56 := by
+            rw [hS2]
+            exact Nat.mul_le_mul_right pSNat56 (le_of_lt hlt)
           exact Nat.div_le_of_le_mul hle2
         have hinv_ge : (tLo : ℝ) / (pSNat56 : ℝ) ≤ ((q : ℝ) / (pSNat56 : ℝ))⁻¹ := by
           have hf := nat_div_le_R pSSqNat56 q hqP
@@ -1619,7 +1671,10 @@ theorem atanHiNonNeg56_ge (q : Nat) :
 theorem siMem_atanValue56 {V : SI} {v : ℝ} (hv : siMem V v) :
     siMem (siAtanValue56 V) (Real.arctan v) := by
   cases V with
-  | zero => simp [siMem] at hv; rw [hv, Real.arctan_zero]; exact siMem_zero
+  | zero =>
+      change v = 0 at hv
+      rw [hv, Real.arctan_zero]
+      exact siMem_zero
   | pos a b =>
       exact ⟨le_trans (atanLoNonNeg56_le a) (Real.arctan_mono hv.1),
              le_trans (Real.arctan_mono hv.2) (atanHiNonNeg56_ge b)⟩
@@ -1652,7 +1707,9 @@ theorem siMem_atanFirst56 {V : SI} {v : ℝ} (hv : siMem V v) :
   set sqMin := match V with | .pos a _ => a * a | .neg _ b => b * b | _ => 0
   have hsqMin_le : (sqMin : ℝ) / ((pSNat56 : ℝ) * (pSNat56 : ℝ)) ≤ v ^ 2 := by
     cases V with
-    | zero | mix _ _ => simp [sqMin]; positivity
+    | zero | mix _ _ =>
+        simp only [CharP.cast_eq_zero, zero_div]
+        positivity
     | pos a _ =>
         dsimp only [sqMin]; push_cast
         have h1 : (a : ℝ) / (pSNat56 : ℝ) ≤ v := hv.1
@@ -1693,8 +1750,8 @@ theorem siMem_atanFirst56 {V : SI} {v : ℝ} (hv : siMem V v) :
     have hdp : 0 < (pSNat56 : ℝ) * (pSNat56 : ℝ) + (sqMin : ℝ) := by positivity
     have hrw : (pSNat56 : ℝ) * (pSNat56 : ℝ) * (pSNat56 : ℝ) / ((pSNat56 : ℝ) * (pSNat56 : ℝ) +
       (sqMin : ℝ)) / (pSNat56 : ℝ) =
-        (1 + (sqMin : ℝ) / ((pSNat56 : ℝ) * (pSNat56 : ℝ)))⁻¹ := by field_simp [ne_of_gt hpS,
-          ne_of_gt hdp]
+        (1 + (sqMin : ℝ) / ((pSNat56 : ℝ) * (pSNat56 : ℝ)))⁻¹ := by
+      field_simp [ne_of_gt hpS, ne_of_gt hdp]
     have hinv : (1 + v ^ 2)⁻¹ ≤ (1 + (sqMin : ℝ) / ((pSNat56 : ℝ) * (pSNat56 : ℝ)))⁻¹ :=
       inv_anti₀ (by positivity) (by linarith)
     change (1 + v ^ 2)⁻¹ ≤ (natCeilDiv pSCubeNat56 (pSSqNat56 + sqMin) : ℝ) / (pSNat56 : ℝ)
@@ -1718,12 +1775,16 @@ theorem siMem_capTight56 {VB : SI} {v : ℝ} (hv : siMem VB v) :
     linarith
   set R := siAbs VB
   have hR_bd : u ≤ (R : ℝ) / (pSNat56 : ℝ) := siMem_abs hv
-  set r2 := match VB with | .pos a _ => Nat.shiftRight (a * a) 56 | .neg _ b => Nat.shiftRight (b *
-    b) 56 | _ => 0
+  set r2 := match VB with
+    | .pos a _ => Nat.shiftRight (a * a) 56
+    | .neg _ b => Nat.shiftRight (b * b) 56
+    | _ => 0
   have hr2_le : (r2 : ℝ) / (pSNat56 : ℝ) ≤ u ^ 2 := by
     rw [show u ^ 2 = v ^ 2 from sq_abs v]
     cases VB with
-    | zero | mix _ _ => simp [r2]; positivity
+    | zero | mix _ _ =>
+        simp only [CharP.cast_eq_zero, zero_div]
+        positivity
     | pos a _ =>
         dsimp only [r2]
         have hf := div_le_div_of_nonneg_right (nat_shiftRight56_le (a * a)) (le_of_lt hpS)
@@ -1780,8 +1841,8 @@ theorem siMem_capTight56 {VB : SI} {v : ℝ} (hv : siMem VB v) :
       push_cast at hf
       have hrw : ((pSNat56 : ℝ) + (rr : ℝ)) * ((pSNat56 : ℝ) + (r2 : ℝ)) / (pSNat56 : ℝ) / (pSNat56
         : ℝ) =
-          (1 + (rr : ℝ) / (pSNat56 : ℝ)) * (1 + (r2 : ℝ) / (pSNat56 : ℝ)) := by field_simp [ne_of_gt
-            hpS]
+          (1 + (rr : ℝ) / (pSNat56 : ℝ)) * (1 + (r2 : ℝ) / (pSNat56 : ℝ)) := by
+        field_simp [ne_of_gt hpS]
       have hr2_nn : (0 : ℝ) ≤ (r2 : ℝ) / (pSNat56 : ℝ) := by positivity
       linarith only [hf, hrw, mul_le_mul_of_nonneg_right (by linarith only [hrr_le] : 1 + (rr : ℝ) /
         (pSNat56 : ℝ) ≤ 1 + ((R : ℝ) / (pSNat56 : ℝ)) ^ 2) (by linarith only [hr2_nn] : 0 ≤ 1 + (r2
@@ -1935,8 +1996,9 @@ theorem Tree4.get_setAux {α : Type} :
                   match Nat.land (i' + 1) 3 with
                   | 0 | 1 | 2 | _ + 3 => rfl
               | succ j' =>
-                  have hm_j : Nat.land (j' + 1) 3 < 4 := by rw [nat_land_3_eq]; exact Nat.mod_lt _
-                    (by decide)
+                  have hm_j : Nat.land (j' + 1) 3 < 4 := by
+                    rw [nat_land_3_eq]
+                    exact Nat.mod_lt _ (by decide)
                   have ih := Tree4.get_setAux fuel .empty (Nat.shiftRight (i' + 1) 2)
                     (Nat.shiftRight (j' + 1) 2) x hq
                   rw [tree4_setAux_empty_succ]
@@ -1976,8 +2038,9 @@ theorem Tree4.get_setAux {α : Type} :
                   match Nat.land (i' + 1) 3 with
                   | 0 | 1 | 2 | _ + 3 => rfl
               | succ j' =>
-                  have hm_j : Nat.land (j' + 1) 3 < 4 := by rw [nat_land_3_eq]; exact Nat.mod_lt _
-                    (by decide)
+                  have hm_j : Nat.land (j' + 1) 3 < 4 := by
+                    rw [nat_land_3_eq]
+                    exact Nat.mod_lt _ (by decide)
                   have ih0 := Tree4.get_setAux fuel c0 (Nat.shiftRight (i' + 1) 2) (Nat.shiftRight
                     (j' + 1) 2) x hq
                   have ih1 := Tree4.get_setAux fuel c1 (Nat.shiftRight (i' + 1) 2) (Nat.shiftRight

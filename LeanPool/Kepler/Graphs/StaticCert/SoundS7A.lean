@@ -1030,7 +1030,7 @@ private theorem pruneMaskS7AK_imp {maxFace : Nat} {P : PeelState} {nf fsq vc adj
             have ha_eq : a = a % 2 ^ (16 * (u + 1)) + (a / 2 ^ (16 * (u + 1))) * 2 ^ (16 * (u + 1))
               := by
               rw [Nat.mul_comm (2 ^ (16 * (u + 1)))] at hdm; omega
-            rw [if_neg hwu, hsp, hdiv_eq _ hrem_lt, show a / 2 ^ (16 * w) = (a / 2 ^ (16 * (u + 1)))
+            rw [ite_eq_right hwu, hsp, hdiv_eq _ hrem_lt, show a / 2 ^ (16 * w) = (a / 2 ^ (16 * (u + 1)))
               / 2 ^ (16 * (w - (u + 1))) by
               conv_lhs => rw [ha_eq]
               exact hdiv_eq _ (Nat.mod_lt a (Nat.two_pow_pos _))]
@@ -1048,7 +1048,7 @@ private theorem pruneMaskS7AK_imp {maxFace : Nat} {P : PeelState} {nf fsq vc adj
           have hstep := hget_add1 a u hu16 (hzero u List.mem_cons_self) ha256
           rw [List.map_cons, List.sum_cons, ← Nat.add_assoc, hpow16 u]
           rw [ih (a + 2 ^ (16 * u)) hnd.2 (fun x hx => hlt16 x (List.mem_cons_of_mem _ hx))
-            (fun x hx => by rw [hstep.2 x, if_neg (fun he : x = u => hnd.1 (he ▸ hx)), hzero x
+            (fun x hx => by rw [hstep.2 x, ite_eq_right (fun he : x = u => hnd.1 (he ▸ hx)), hzero x
               (List.mem_cons_of_mem _ hx)])
             hstep.1 v]
           by_cases hvu : v = u

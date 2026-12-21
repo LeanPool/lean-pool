@@ -11,9 +11,10 @@ public import LeanPool.Kepler.Nli.Kernels.TextBridges.IneqClosureDefs
 public import LeanPool.Kepler.Text.Trig.EulerAtn2Kit
 public import LeanPool.Kepler.Text.Trig.SphereKit
 
+/-! ### Section: `EulerDerivCore` -/
+
 @[expose] public section
 
-/-! ### Section: `EulerDerivCore` -/
 section
 namespace Kepler.Text
 

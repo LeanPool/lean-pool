@@ -12,9 +12,10 @@ public import LeanPool.Kepler.Text.Capstone
 public import LeanPool.Kepler.Text.Local.Scs.MainEstimate
 public import LeanPool.Kepler.Text.Local.TameLp.ConvexLocalAssembly
 
+/-! ### Section: `LpCond` -/
+
 @[expose] public section
 
-/-! ### Section: `LpCond` -/
 section
 namespace Kepler.Text.LP.GeoCore.Cond
 
@@ -861,7 +862,7 @@ theorem lpMonoAzimSigma {v u w x : V3} (hfan : FAN x V E) (hu : {v, u} ∈ E)
     intro h0
     exact hσne (unique_azim0_point_fan (x := x) (V := V) (E := E) (v := v) (u := w) (w := sigmaFan x
       V E v w) hfan hw hσE h0).symm
-  -- Filling angles (platforms by mono_sigma_fan: if if left in type, then rewrite if_neg)
+  -- Filling angles (platforms by mono_sigma_fan: if if left in type, then rewrite ite_eq_right)
   have hC1 : azim x v (sigmaFan x V E v w) w
       = if azim x v w (sigmaFan x V E v w) = 0 then 0
         else 2 * Real.pi - azim x v w (sigmaFan x V E v w) :=

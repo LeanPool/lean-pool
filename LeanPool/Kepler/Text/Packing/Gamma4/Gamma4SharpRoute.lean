@@ -9,9 +9,10 @@ module
 public import LeanPool.Kepler.Nli.Core.Monotone
 public import LeanPool.Kepler.Text.Packing.PA21.Tsk034Capstone
 
+/-! ### Section: `Gamma4Sharp` -/
+
 @[expose] public section
 
-/-! ### Section: `Gamma4Sharp` -/
 section
 namespace Kepler.Text
 

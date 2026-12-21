@@ -8,9 +8,10 @@ module
 
 public import LeanPool.Kepler.LP.GeoCore.LpGeoIneq106
 
+/-! ### Section: `LpGeoQuadDict` -/
+
 @[expose] public section
 
-/-! ### Section: `LpGeoQuadDict` -/
 section
 namespace Kepler.Text.LP.GeoCore.Quad
 

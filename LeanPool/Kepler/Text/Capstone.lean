@@ -12,9 +12,10 @@ public import LeanPool.Kepler.Text.Local.QuadDirect.Root
 public import LeanPool.Kepler.Text.Local.Scs.MainEstimate
 public import LeanPool.Kepler.Text.Reduction.ContraveningExistence
 
+/-! ### Section: `JejtvgbDirect` -/
+
 @[expose] public section
 
-/-! ### Section: `JejtvgbDirect` -/
 section
 namespace Kepler.Text.Local.JejtvgbDirect
 

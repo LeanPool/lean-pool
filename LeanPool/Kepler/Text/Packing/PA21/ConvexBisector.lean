@@ -23,9 +23,10 @@ public import LeanPool.Kepler.Text.Packing.Voronoi.OmegaList
 public import LeanPool.Kepler.Text.Trig.EulerAssembly
 public import Mathlib.Data.Set.SymmDiff
 
+/-! ### Section: `EulerGamma3` -/
+
 @[expose] public section
 
-/-! ### Section: `EulerGamma3` -/
 section
 namespace Kepler.Text
 

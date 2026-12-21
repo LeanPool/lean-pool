@@ -8,9 +8,10 @@ module
 
 public import LeanPool.Kepler.LP.GeoCore.LpGeoSplitFanAzim
 
+/-! ### Section: `LpGeoSplitFanTau` -/
+
 @[expose] public section
 
-/-! ### Section: `LpGeoSplitFanTau` -/
 section
 namespace Kepler.Text.LP.GeoCore.SplitFan
 

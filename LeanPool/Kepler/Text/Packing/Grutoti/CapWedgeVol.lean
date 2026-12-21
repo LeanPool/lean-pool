@@ -13,9 +13,10 @@ public import LeanPool.Kepler.Text.Packing.MarchalCells.SmallestAngle
 public import LeanPool.Kepler.Text.Packing.PackDefs.Defs
 public import LeanPool.Kepler.Text.Packing.Rogers.VoronoiAffDim
 
+/-! ### Section: `BisectorRegion` -/
+
 @[expose] public section
 
-/-! ### Section: `BisectorRegion` -/
 section
 namespace Kepler.Text
 

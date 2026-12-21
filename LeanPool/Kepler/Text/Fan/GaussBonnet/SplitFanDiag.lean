@@ -10,9 +10,10 @@ public import LeanPool.Kepler.Text.Fan.GaussBonnet.DiscreteGaussBonnet
 public import LeanPool.Kepler.Text.Fan.GaussBonnet.PolyCutHelpers
 public import LeanPool.Kepler.Text.Fan.TopologyFan
 
+/-! ### Section: `ConformingBridge` -/
+
 @[expose] public section
 
-/-! ### Section: `ConformingBridge` -/
 section
 
 namespace Kepler.Text

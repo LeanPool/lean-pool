@@ -72,10 +72,14 @@ theorem ptolemy_v3 (A B C D : V3) :
   by_cases hAB : B = A
   · subst hAB; simp [dist_self]
   by_cases hAC : C = A
-  · subst hAC; simp [dist_self]; exact add_nonneg (mul_nonneg dist_nonneg dist_nonneg) (mul_nonneg
-    dist_nonneg dist_nonneg)
+  · subst hAC
+    simp only [dist_self, zero_mul]
+    exact add_nonneg (mul_nonneg dist_nonneg dist_nonneg) (mul_nonneg dist_nonneg dist_nonneg)
   by_cases hAD : D = A
-  · subst hAD; simp [dist_self]; rw [dist_comm D B, dist_comm D C]; linarith
+  · subst hAD
+    simp only [dist_self, mul_zero, add_zero]
+    rw [dist_comm D B, dist_comm D C]
+    linarith
   set u : V3 := B - A
   set v : V3 := C - A
   set w : V3 := D - A
