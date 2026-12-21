@@ -523,8 +523,9 @@ theorem L8.take64_spec {α : Type} (xs : List α) (defv : α) :
       have hle : (a :: rest).length ≤ 8 := drop_nil_length_le (h0.1.symm.trans hr0)
       refine ⟨by rw [List.drop_eq_nil_of_le (by omega)], fun {i} _ hi => ?_⟩
       have hq : i / 8 < 1 := by omega
-      interval_cases hq0 : i / 8; simp only [L8.get2D]
-      · exact hstep c0 h0.2 (by simp) hq0 hi
+      interval_cases hq0 : i / 8
+      · simp only [L8.get2D]
+        exact hstep c0 h0.2 (by simp) hq0 hi
     | cons b1 t1 =>
       have hl1 : (b1 :: t1) = (a :: rest).drop 8 := by
         exact hr0.symm.trans h0.1
@@ -538,7 +539,7 @@ theorem L8.take64_spec {α : Type} (xs : List α) (defv : α) :
             omega
         refine ⟨by rw [List.drop_eq_nil_of_le (by omega)], fun {i} _ hi => ?_⟩
         have hq : i / 8 < 2 := by omega
-        interval_cases hq0 : i / 8; simp only [L8.get2D]
+        interval_cases hq0 : i / 8 <;> simp only [L8.get2D]
         · exact hstep c0 h0.2 (by simp) hq0 hi
         · exact hstep c1 h1.2 hl1 hq0 hi
       | cons b2 t2 =>
@@ -554,7 +555,7 @@ theorem L8.take64_spec {α : Type} (xs : List α) (defv : α) :
               omega
           refine ⟨by rw [List.drop_eq_nil_of_le (by omega)], fun {i} _ hi => ?_⟩
           have hq : i / 8 < 3 := by omega
-          interval_cases hq0 : i / 8; simp only [L8.get2D]
+          interval_cases hq0 : i / 8 <;> simp only [L8.get2D]
           · exact hstep c0 h0.2 (by simp) hq0 hi
           · exact hstep c1 h1.2 hl1 hq0 hi
           · exact hstep c2 h2.2 hl2 hq0 hi
@@ -571,7 +572,7 @@ theorem L8.take64_spec {α : Type} (xs : List α) (defv : α) :
                 omega
             refine ⟨by rw [List.drop_eq_nil_of_le (by omega)], fun {i} _ hi => ?_⟩
             have hq : i / 8 < 4 := by omega
-            interval_cases hq0 : i / 8; simp only [L8.get2D]
+            interval_cases hq0 : i / 8 <;> simp only [L8.get2D]
             · exact hstep c0 h0.2 (by simp) hq0 hi
             · exact hstep c1 h1.2 hl1 hq0 hi
             · exact hstep c2 h2.2 hl2 hq0 hi
@@ -585,11 +586,12 @@ theorem L8.take64_spec {α : Type} (xs : List α) (defv : α) :
             cases hr4 : r4 with
             | nil =>
               have hle : (a :: rest).length ≤ 40 := by
-                have := drop_nil_length_le (h4.1.symm.trans hr4); rw [hl4, List.length_drop] at
-                  this; omega
+                have hlength := drop_nil_length_le (h4.1.symm.trans hr4)
+                rw [hl4, List.length_drop] at hlength
+                omega
               refine ⟨by rw [List.drop_eq_nil_of_le (by omega)], fun {i} _ hi => ?_⟩
               have hq : i / 8 < 5 := by omega
-              interval_cases hq0 : i / 8; simp only [L8.get2D]
+              interval_cases hq0 : i / 8 <;> simp only [L8.get2D]
               · exact hstep c0 h0.2 (by simp) hq0 hi
               · exact hstep c1 h1.2 hl1 hq0 hi
               · exact hstep c2 h2.2 hl2 hq0 hi
@@ -604,11 +606,12 @@ theorem L8.take64_spec {α : Type} (xs : List α) (defv : α) :
               cases hr5 : r5 with
               | nil =>
                 have hle : (a :: rest).length ≤ 48 := by
-                  have := drop_nil_length_le (h5.1.symm.trans hr5); rw [hl5, List.length_drop] at
-                    this; omega
+                  have hlength := drop_nil_length_le (h5.1.symm.trans hr5)
+                  rw [hl5, List.length_drop] at hlength
+                  omega
                 refine ⟨by rw [List.drop_eq_nil_of_le (by omega)], fun {i} _ hi => ?_⟩
                 have hq : i / 8 < 6 := by omega
-                interval_cases hq0 : i / 8; simp only [L8.get2D]
+                interval_cases hq0 : i / 8 <;> simp only [L8.get2D]
                 · exact hstep c0 h0.2 (by simp) hq0 hi
                 · exact hstep c1 h1.2 hl1 hq0 hi
                 · exact hstep c2 h2.2 hl2 hq0 hi
@@ -624,11 +627,12 @@ theorem L8.take64_spec {α : Type} (xs : List α) (defv : α) :
                 cases hr6 : r6 with
                 | nil =>
                   have hle : (a :: rest).length ≤ 56 := by
-                    have := drop_nil_length_le (h6.1.symm.trans hr6); rw [hl6, List.length_drop] at
-                      this; omega
+                    have hlength := drop_nil_length_le (h6.1.symm.trans hr6)
+                    rw [hl6, List.length_drop] at hlength
+                    omega
                   refine ⟨by rw [List.drop_eq_nil_of_le (by omega)], fun {i} _ hi => ?_⟩
                   have hq : i / 8 < 7 := by omega
-                  interval_cases hq0 : i / 8; simp only [L8.get2D]
+                  interval_cases hq0 : i / 8 <;> simp only [L8.get2D]
                   · exact hstep c0 h0.2 (by simp) hq0 hi
                   · exact hstep c1 h1.2 hl1 hq0 hi
                   · exact hstep c2 h2.2 hl2 hq0 hi
@@ -644,7 +648,7 @@ theorem L8.take64_spec {α : Type} (xs : List α) (defv : α) :
                   rw [ht7] at h7; dsimp only at h7 ⊢
                   refine ⟨by rw [h7.1, hl7, List.drop_drop], fun {i} hi64 hi => ?_⟩
                   have hq : i / 8 < 8 := by omega
-                  interval_cases hq0 : i / 8; simp only [L8.get2D]
+                  interval_cases hq0 : i / 8 <;> simp only [L8.get2D]
                   · exact hstep c0 h0.2 (by simp) hq0 hi
                   · exact hstep c1 h1.2 hl1 hq0 hi
                   · exact hstep c2 h2.2 hl2 hq0 hi
@@ -747,8 +751,9 @@ theorem L8.ofList_getD3 {α : Type} (xs : List α) (defv : α)
             cases hr4 : r4 with
             | nil =>
               have hle : (a :: rest).length ≤ 320 := by
-                have := drop_nil_length_le (h4.1.symm.trans hr4); rw [hl4, List.length_drop] at
-                  this; omega
+                have hlength := drop_nil_length_le (h4.1.symm.trans hr4)
+                rw [hl4, List.length_drop] at hlength
+                omega
               have hq : i / 64 < 5 := by omega
               interval_cases hq0 : i / 64
               · exact hstep c0 h0.2 (by simp) hq0 hi
@@ -765,8 +770,9 @@ theorem L8.ofList_getD3 {α : Type} (xs : List α) (defv : α)
               cases hr5 : r5 with
               | nil =>
                 have hle : (a :: rest).length ≤ 384 := by
-                  have := drop_nil_length_le (h5.1.symm.trans hr5); rw [hl5, List.length_drop] at
-                    this; omega
+                  have hlength := drop_nil_length_le (h5.1.symm.trans hr5)
+                  rw [hl5, List.length_drop] at hlength
+                  omega
                 have hq : i / 64 < 6 := by omega
                 interval_cases hq0 : i / 64
                 · exact hstep c0 h0.2 (by simp) hq0 hi
@@ -784,8 +790,9 @@ theorem L8.ofList_getD3 {α : Type} (xs : List α) (defv : α)
                 cases hr6 : r6 with
                 | nil =>
                   have hle : (a :: rest).length ≤ 448 := by
-                    have := drop_nil_length_le (h6.1.symm.trans hr6); rw [hl6, List.length_drop] at
-                      this; omega
+                    have hlength := drop_nil_length_le (h6.1.symm.trans hr6)
+                    rw [hl6, List.length_drop] at hlength
+                    omega
                   have hq : i / 64 < 7 := by omega
                   interval_cases hq0 : i / 64
                   · exact hstep c0 h0.2 (by simp) hq0 hi

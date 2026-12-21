@@ -154,11 +154,13 @@ private theorem sumW1_acc (minDeg w5 : Nat) (xs : S1) : ∀ (deg : Nat) (ev curE
         cases v <;> (dsimp only; omega)
       | cons w bs =>
         change sumW1 minDeg w5 (w :: bs) (Nat.add deg 1) ev (!curEv) (mulCeil48 wp w5)
-            (if Nat.blt deg minDeg then acc else if ev && curEv then match v with | .pos _ => acc |
-              .neg m => Nat.add acc (mulCeil48 m wp) else Nat.add acc (mulCeil48 (snAbs v) wp)) =
+            (if Nat.blt deg minDeg then acc else if ev && curEv then (match v with
+              | .pos _ => acc
+              | .neg m => Nat.add acc (mulCeil48 m wp)) else Nat.add acc (mulCeil48 (snAbs v) wp)) =
           acc + sumW1 minDeg w5 (w :: bs) (Nat.add deg 1) ev (!curEv) (mulCeil48 wp w5)
-            (if Nat.blt deg minDeg then 0 else if ev && curEv then match v with | .pos _ => 0 | .neg
-              m => Nat.add 0 (mulCeil48 m wp) else Nat.add 0 (mulCeil48 (snAbs v) wp))
+            (if Nat.blt deg minDeg then 0 else if ev && curEv then (match v with
+              | .pos _ => 0
+              | .neg m => Nat.add 0 (mulCeil48 m wp)) else Nat.add 0 (mulCeil48 (snAbs v) wp))
         rw [ih, ih (Nat.add deg 1) ev (!curEv) (mulCeil48 wp w5) (if Nat.blt deg minDeg then 0 else
           _)]
         simp only [nat_add_eq]
@@ -350,8 +352,8 @@ private theorem sumW6_sound (minDeg w0 w1 w2 w3 w4 w5 : Nat) {u0 u1 u2 u3 u4 u5 
   have hb1 : ∀ (a : S1) (d : Nat) (ev : Bool) (wp : Nat) (m : ℝ), |m| ≤ (wp : ℝ) / (pS48N : ℝ) → (ev
     = true → 0 ≤ m) →
       -((sumW1 minDeg w5 a d ev true wp 0 : Nat) : ℝ) / (pS48N : ℝ) ≤ evalMDS1 minDeg u5 d a * m :=
-    fun a d ev wp m hm hme => by simpa [evalMDS1] using sumW1_bound minDeg w5 h5 a d 0 ev wp m (by
-      simpa using hm) hme
+    fun a d ev wp m hm hme => by
+      simpa [evalMDS1] using sumW1_bound minDeg w5 h5 a d 0 ev wp m (by simpa using hm) hme
   have hb2 : ∀ (a : S2) (d : Nat) (ev : Bool) (wp : Nat) (m : ℝ), |m| ≤ (wp : ℝ) / (pS48N : ℝ) → (ev
     = true → 0 ≤ m) →
       -((sumW2 minDeg w4 w5 a d ev true wp 0 : Nat) : ℝ) / (pS48N : ℝ) ≤ evalMDS2 minDeg u4 u5 d a *
@@ -429,8 +431,11 @@ private theorem evalLMD_deg3 {α} {ev : Nat → α → ℝ} {z0 : α} {M : Nat} 
       | cons c v => simp only [evalLMD, Nat.add_zero, pow_zero, mul_one, getSL]; rw [evalLMD_of_zero
         ev d z v 3 (fun n w hn => h0 n w (by omega))]; ring
 
-private theorem evalLtS0_ge (M n : Nat) (a : SN) (hn : M ≤ n) : evalLtS0 M n a = 0 := by unfold
-  evalLtS0; split_ifs with h; omega; rfl
+private theorem evalLtS0_ge (M n : Nat) (a : SN) (hn : M ≤ n) : evalLtS0 M n a = 0 := by
+  unfold evalLtS0
+  split_ifs with h
+  · omega
+  · rfl
 private theorem evalLtS0_nil (M n : Nat) : evalLtS0 M n sn0 = 0 := by unfold evalLtS0; split_ifs <;>
   simp [snVal_zero]
 private theorem evalLtS1_ge (M : Nat) (z5 : ℝ) (n : Nat) (a : S1) (hn : M ≤ n) : evalLtS1 M z5 n a =
@@ -532,8 +537,9 @@ private theorem quadCostCoord_bound48 {gi di : Int} {g z : ℝ}
       g * z + ((di : ℝ) / (pS48N : ℝ)) / 2 * z ^ 2 := by
   have hp := pS48_pos
   have hgz : -((gi : ℝ) / (pS48N : ℝ)) * |z| ≤ g * z := by
-    have h1 : |g * z| ≤ (gi : ℝ) / (pS48N : ℝ) * |z| := by rw [abs_mul]; exact
-      mul_le_mul_of_nonneg_right hgi (abs_nonneg z)
+    have h1 : |g * z| ≤ (gi : ℝ) / (pS48N : ℝ) * |z| := by
+      rw [abs_mul]
+      exact mul_le_mul_of_nonneg_right hgi (abs_nonneg z)
     linarith [(abs_le.mp h1).1]
   have hz2 : z ^ 2 = |z| ^ 2 := (sq_abs z).symm
   set t := |z|; have ht0 : 0 ≤ t := abs_nonneg z; have ht1 : t ≤ 1 := hz; rw [hz2]
@@ -578,10 +584,12 @@ private theorem off_pair_bound48 {hN : Nat} {h za zb : ℝ} (hh : |h| ≤ (hN : 
     -((hN : ℝ) / (pS48N : ℝ)) / 2 * za ^ 2 - ((hN : ℝ) / (pS48N : ℝ)) / 2 * zb ^ 2 ≤ h * (za * zb)
       := by
   have ha0 : 0 ≤ (hN : ℝ) / (pS48N : ℝ) := div_nonneg (Nat.cast_nonneg _) (le_of_lt pS48_pos)
-  have h1 : |h * (za * zb)| ≤ ((hN : ℝ) / (pS48N : ℝ)) * |za * zb| := by rw [abs_mul]; exact
-    mul_le_mul_of_nonneg_right hh (abs_nonneg _)
-  have h2 : 2 * |za * zb| ≤ za ^ 2 + zb ^ 2 := by rw [abs_mul]; nlinarith [sq_nonneg (|za| - |zb|),
-    sq_abs za, sq_abs zb]
+  have h1 : |h * (za * zb)| ≤ ((hN : ℝ) / (pS48N : ℝ)) * |za * zb| := by
+    rw [abs_mul]
+    exact mul_le_mul_of_nonneg_right hh (abs_nonneg _)
+  have h2 : 2 * |za * zb| ≤ za ^ 2 + zb ^ 2 := by
+    rw [abs_mul]
+    nlinarith only [sq_nonneg (|za| - |zb|), sq_abs za, sq_abs zb]
   have h3 : -((hN : ℝ) / (pS48N : ℝ)) * |za * zb| ≤ h * (za * zb) := by linarith [(abs_le.mp h1).1]
   nlinarith
 
@@ -590,8 +598,8 @@ private theorem u_eq_w_mul_z {u : ℝ} {w : Nat} (hu : |u| ≤ (w : ℝ) / (pS48
   by_cases hw : w = 0
   · subst hw; simp only [Nat.cast_zero, zero_div] at hu ⊢
     refine ⟨0, by norm_num, ?_⟩; simp [abs_nonpos_iff.mp hu]
-  · have hwp : (0 : ℝ) < (w : ℝ) / (pS48N : ℝ) := div_pos (Nat.cast_pos.mpr (Nat.pos_of_ne_zero hw))
-    pS48_pos
+  · have hwp : (0 : ℝ) < (w : ℝ) / (pS48N : ℝ) :=
+      div_pos (Nat.cast_pos.mpr (Nat.pos_of_ne_zero hw)) pS48_pos
     refine ⟨u / ((w : ℝ) / (pS48N : ℝ)), ?_, by field_simp [ne_of_gt hwp, ne_of_gt pS48_pos]⟩
     rw [abs_div, abs_of_pos hwp, div_le_one hwp]; exact hu
 
@@ -629,6 +637,93 @@ private theorem sn_qdiag_lo (v : SN) (w : Nat) :
             ring
       rw [hrew, neg_div]; linarith
 
+private theorem normalized_quadratic_terms (p : S6)
+    (w0 w1 w2 w3 w4 w5 : Nat) (z0 z1 z2 z3 z4 z5 : ℝ) :
+    (snVal (getCoefS6 p 1 0 0 0 0 0) * ((w0 : ℝ) / (pS48N : ℝ) * z0) +
+     snVal (getCoefS6 p 0 1 0 0 0 0) * ((w1 : ℝ) / (pS48N : ℝ) * z1) +
+     snVal (getCoefS6 p 0 0 1 0 0 0) * ((w2 : ℝ) / (pS48N : ℝ) * z2) +
+     snVal (getCoefS6 p 0 0 0 1 0 0) * ((w3 : ℝ) / (pS48N : ℝ) * z3) +
+     snVal (getCoefS6 p 0 0 0 0 1 0) * ((w4 : ℝ) / (pS48N : ℝ) * z4) +
+     snVal (getCoefS6 p 0 0 0 0 0 1) * ((w5 : ℝ) / (pS48N : ℝ) * z5)) +
+    (snVal (getCoefS6 p 2 0 0 0 0 0) * ((w0 : ℝ) / (pS48N : ℝ) * z0) ^ 2 +
+     snVal (getCoefS6 p 0 2 0 0 0 0) * ((w1 : ℝ) / (pS48N : ℝ) * z1) ^ 2 +
+     snVal (getCoefS6 p 0 0 2 0 0 0) * ((w2 : ℝ) / (pS48N : ℝ) * z2) ^ 2 +
+     snVal (getCoefS6 p 0 0 0 2 0 0) * ((w3 : ℝ) / (pS48N : ℝ) * z3) ^ 2 +
+     snVal (getCoefS6 p 0 0 0 0 2 0) * ((w4 : ℝ) / (pS48N : ℝ) * z4) ^ 2 +
+     snVal (getCoefS6 p 0 0 0 0 0 2) * ((w5 : ℝ) / (pS48N : ℝ) * z5) ^ 2) +
+    (snVal (getCoefS6 p 1 1 0 0 0 0) * ((w0 : ℝ) / (pS48N : ℝ) * z0 * ((w1 : ℝ) / (pS48N : ℝ)
+      * z1)) +
+     snVal (getCoefS6 p 1 0 1 0 0 0) * ((w0 : ℝ) / (pS48N : ℝ) * z0 * ((w2 : ℝ) / (pS48N : ℝ)
+       * z2)) +
+     snVal (getCoefS6 p 1 0 0 1 0 0) * ((w0 : ℝ) / (pS48N : ℝ) * z0 * ((w3 : ℝ) / (pS48N : ℝ)
+       * z3)) +
+     snVal (getCoefS6 p 1 0 0 0 1 0) * ((w0 : ℝ) / (pS48N : ℝ) * z0 * ((w4 : ℝ) / (pS48N : ℝ)
+       * z4)) +
+     snVal (getCoefS6 p 1 0 0 0 0 1) * ((w0 : ℝ) / (pS48N : ℝ) * z0 * ((w5 : ℝ) / (pS48N : ℝ)
+       * z5)) +
+     snVal (getCoefS6 p 0 1 1 0 0 0) * ((w1 : ℝ) / (pS48N : ℝ) * z1 * ((w2 : ℝ) / (pS48N : ℝ)
+       * z2)) +
+     snVal (getCoefS6 p 0 1 0 1 0 0) * ((w1 : ℝ) / (pS48N : ℝ) * z1 * ((w3 : ℝ) / (pS48N : ℝ)
+       * z3)) +
+     snVal (getCoefS6 p 0 1 0 0 1 0) * ((w1 : ℝ) / (pS48N : ℝ) * z1 * ((w4 : ℝ) / (pS48N : ℝ)
+       * z4)) +
+     snVal (getCoefS6 p 0 1 0 0 0 1) * ((w1 : ℝ) / (pS48N : ℝ) * z1 * ((w5 : ℝ) / (pS48N : ℝ)
+       * z5)) +
+     snVal (getCoefS6 p 0 0 1 1 0 0) * ((w2 : ℝ) / (pS48N : ℝ) * z2 * ((w3 : ℝ) / (pS48N : ℝ)
+       * z3)) +
+     snVal (getCoefS6 p 0 0 1 0 1 0) * ((w2 : ℝ) / (pS48N : ℝ) * z2 * ((w4 : ℝ) / (pS48N : ℝ)
+       * z4)) +
+     snVal (getCoefS6 p 0 0 1 0 0 1) * ((w2 : ℝ) / (pS48N : ℝ) * z2 * ((w5 : ℝ) / (pS48N : ℝ)
+       * z5)) +
+     snVal (getCoefS6 p 0 0 0 1 1 0) * ((w3 : ℝ) / (pS48N : ℝ) * z3 * ((w4 : ℝ) / (pS48N : ℝ)
+       * z4)) +
+     snVal (getCoefS6 p 0 0 0 1 0 1) * ((w3 : ℝ) / (pS48N : ℝ) * z3 * ((w5 : ℝ) / (pS48N : ℝ)
+       * z5)) +
+     snVal (getCoefS6 p 0 0 0 0 1 1) * ((w4 : ℝ) / (pS48N : ℝ) * z4 * ((w5 : ℝ) / (pS48N : ℝ)
+       * z5))) =
+    (snVal (getCoefS6 p 1 0 0 0 0 0) * ((w0 : ℝ) / (pS48N : ℝ)) * z0 +
+     snVal (getCoefS6 p 0 1 0 0 0 0) * ((w1 : ℝ) / (pS48N : ℝ)) * z1 +
+     snVal (getCoefS6 p 0 0 1 0 0 0) * ((w2 : ℝ) / (pS48N : ℝ)) * z2 +
+     snVal (getCoefS6 p 0 0 0 1 0 0) * ((w3 : ℝ) / (pS48N : ℝ)) * z3 +
+     snVal (getCoefS6 p 0 0 0 0 1 0) * ((w4 : ℝ) / (pS48N : ℝ)) * z4 +
+     snVal (getCoefS6 p 0 0 0 0 0 1) * ((w5 : ℝ) / (pS48N : ℝ)) * z5) +
+    (snVal (getCoefS6 p 2 0 0 0 0 0) * ((w0 : ℝ) / (pS48N : ℝ)) ^ 2 * z0 ^ 2 +
+     snVal (getCoefS6 p 0 2 0 0 0 0) * ((w1 : ℝ) / (pS48N : ℝ)) ^ 2 * z1 ^ 2 +
+     snVal (getCoefS6 p 0 0 2 0 0 0) * ((w2 : ℝ) / (pS48N : ℝ)) ^ 2 * z2 ^ 2 +
+     snVal (getCoefS6 p 0 0 0 2 0 0) * ((w3 : ℝ) / (pS48N : ℝ)) ^ 2 * z3 ^ 2 +
+     snVal (getCoefS6 p 0 0 0 0 2 0) * ((w4 : ℝ) / (pS48N : ℝ)) ^ 2 * z4 ^ 2 +
+     snVal (getCoefS6 p 0 0 0 0 0 2) * ((w5 : ℝ) / (pS48N : ℝ)) ^ 2 * z5 ^ 2) +
+    (snVal (getCoefS6 p 1 1 0 0 0 0) * (((w0 : ℝ) / (pS48N : ℝ)) * ((w1 : ℝ) / (pS48N : ℝ))) *
+      (z0 * z1) +
+     snVal (getCoefS6 p 1 0 1 0 0 0) * (((w0 : ℝ) / (pS48N : ℝ)) * ((w2 : ℝ) / (pS48N : ℝ))) *
+       (z0 * z2) +
+     snVal (getCoefS6 p 1 0 0 1 0 0) * (((w0 : ℝ) / (pS48N : ℝ)) * ((w3 : ℝ) / (pS48N : ℝ))) *
+       (z0 * z3) +
+     snVal (getCoefS6 p 1 0 0 0 1 0) * (((w0 : ℝ) / (pS48N : ℝ)) * ((w4 : ℝ) / (pS48N : ℝ))) *
+       (z0 * z4) +
+     snVal (getCoefS6 p 1 0 0 0 0 1) * (((w0 : ℝ) / (pS48N : ℝ)) * ((w5 : ℝ) / (pS48N : ℝ))) *
+       (z0 * z5) +
+     snVal (getCoefS6 p 0 1 1 0 0 0) * (((w1 : ℝ) / (pS48N : ℝ)) * ((w2 : ℝ) / (pS48N : ℝ))) *
+       (z1 * z2) +
+     snVal (getCoefS6 p 0 1 0 1 0 0) * (((w1 : ℝ) / (pS48N : ℝ)) * ((w3 : ℝ) / (pS48N : ℝ))) *
+       (z1 * z3) +
+     snVal (getCoefS6 p 0 1 0 0 1 0) * (((w1 : ℝ) / (pS48N : ℝ)) * ((w4 : ℝ) / (pS48N : ℝ))) *
+       (z1 * z4) +
+     snVal (getCoefS6 p 0 1 0 0 0 1) * (((w1 : ℝ) / (pS48N : ℝ)) * ((w5 : ℝ) / (pS48N : ℝ))) *
+       (z1 * z5) +
+     snVal (getCoefS6 p 0 0 1 1 0 0) * (((w2 : ℝ) / (pS48N : ℝ)) * ((w3 : ℝ) / (pS48N : ℝ))) *
+       (z2 * z3) +
+     snVal (getCoefS6 p 0 0 1 0 1 0) * (((w2 : ℝ) / (pS48N : ℝ)) * ((w4 : ℝ) / (pS48N : ℝ))) *
+       (z2 * z4) +
+     snVal (getCoefS6 p 0 0 1 0 0 1) * (((w2 : ℝ) / (pS48N : ℝ)) * ((w5 : ℝ) / (pS48N : ℝ))) *
+       (z2 * z5) +
+     snVal (getCoefS6 p 0 0 0 1 1 0) * (((w3 : ℝ) / (pS48N : ℝ)) * ((w4 : ℝ) / (pS48N : ℝ))) *
+       (z3 * z4) +
+     snVal (getCoefS6 p 0 0 0 1 0 1) * (((w3 : ℝ) / (pS48N : ℝ)) * ((w5 : ℝ) / (pS48N : ℝ))) *
+       (z3 * z5) +
+     snVal (getCoefS6 p 0 0 0 0 1 1) * (((w4 : ℝ) / (pS48N : ℝ)) * ((w5 : ℝ) / (pS48N : ℝ))) *
+       (z4 * z5)) := by ring
+
 theorem checkQuadS6_sound {epsErr w0 w1 w2 w3 w4 w5 : Nat} {p : S6}
     (hchk : checkQuadS6 epsErr w0 w1 w2 w3 w4 w5 p = true)
     {u0 u1 u2 u3 u4 u5 : ℝ}
@@ -659,54 +754,61 @@ theorem checkQuadS6_sound {epsErr w0 w1 w2 w3 w4 w5 : Nat} {p : S6}
           let off : Nat := ([0, 1, 2, 3, 4, 5] : List (Fin 6)).foldl (fun acc j =>
             if j == i then acc else Nat.add acc (mulCeil48 (snAbs (getHOffS6 p i j)) (mulCeil48 wi
               (getW6 w0 w1 w2 w3 w4 w5 j)))) 0
-          let qlo : Int := match getQDiagS6 p i with | .pos m => (mulFl48 m (mulFl48 wi wi) : Int) |
-            .neg m => -(mulCeil48 m (mulCeil48 wi wi) : Int)
+          let qlo : Int := match getQDiagS6 p i with
+            | .pos m => (mulFl48 m (mulFl48 wi wi) : Int)
+            | .neg m => -(mulCeil48 m (mulCeil48 wi wi) : Int)
           let di : Int := 2 * qlo - (off : Int)
           if 0 < di && gi ≤ di then iClDiv (gi * gi) (2 * di) else gi - iFlDiv di 2 := by
         intro i; unfold quadCostCoordS6; rw [hfr]
         rfl
-      have hc0 := quadCostCoord_bound48 (di := 2 * (match getQDiagS6 p 0 with | .pos m => (mulFl48 m
-        (mulFl48 w0 w0) : Int) | .neg m => -(mulCeil48 m (mulCeil48 w0 w0) : Int)) -
+      have hc0 := quadCostCoord_bound48 (di := 2 * (match getQDiagS6 p 0 with
+        | .pos m => (mulFl48 m (mulFl48 w0 w0) : Int)
+        | .neg m => -(mulCeil48 m (mulCeil48 w0 w0) : Int)) -
         ((mulCeil48 (snAbs (getCoefS6 p 1 1 0 0 0 0)) (mulCeil48 w0 w1) + mulCeil48 (snAbs
           (getCoefS6 p 1 0 1 0 0 0)) (mulCeil48 w0 w2) +
           mulCeil48 (snAbs (getCoefS6 p 1 0 0 1 0 0)) (mulCeil48 w0 w3) + mulCeil48 (snAbs
             (getCoefS6 p 1 0 0 0 1 0)) (mulCeil48 w0 w4) +
           mulCeil48 (snAbs (getCoefS6 p 1 0 0 0 0 1)) (mulCeil48 w0 w5) : Nat) : Int)) (sn_mul_w_abs
             (getCoefS6 p 1 0 0 0 0 0) w0) hz0
-      have hc1 := quadCostCoord_bound48 (di := 2 * (match getQDiagS6 p 1 with | .pos m => (mulFl48 m
-        (mulFl48 w1 w1) : Int) | .neg m => -(mulCeil48 m (mulCeil48 w1 w1) : Int)) -
+      have hc1 := quadCostCoord_bound48 (di := 2 * (match getQDiagS6 p 1 with
+        | .pos m => (mulFl48 m (mulFl48 w1 w1) : Int)
+        | .neg m => -(mulCeil48 m (mulCeil48 w1 w1) : Int)) -
         ((mulCeil48 (snAbs (getCoefS6 p 1 1 0 0 0 0)) (mulCeil48 w1 w0) + mulCeil48 (snAbs
           (getCoefS6 p 0 1 1 0 0 0)) (mulCeil48 w1 w2) +
           mulCeil48 (snAbs (getCoefS6 p 0 1 0 1 0 0)) (mulCeil48 w1 w3) + mulCeil48 (snAbs
             (getCoefS6 p 0 1 0 0 1 0)) (mulCeil48 w1 w4) +
           mulCeil48 (snAbs (getCoefS6 p 0 1 0 0 0 1)) (mulCeil48 w1 w5) : Nat) : Int)) (sn_mul_w_abs
             (getCoefS6 p 0 1 0 0 0 0) w1) hz1
-      have hc2 := quadCostCoord_bound48 (di := 2 * (match getQDiagS6 p 2 with | .pos m => (mulFl48 m
-        (mulFl48 w2 w2) : Int) | .neg m => -(mulCeil48 m (mulCeil48 w2 w2) : Int)) -
+      have hc2 := quadCostCoord_bound48 (di := 2 * (match getQDiagS6 p 2 with
+        | .pos m => (mulFl48 m (mulFl48 w2 w2) : Int)
+        | .neg m => -(mulCeil48 m (mulCeil48 w2 w2) : Int)) -
         ((mulCeil48 (snAbs (getCoefS6 p 1 0 1 0 0 0)) (mulCeil48 w2 w0) + mulCeil48 (snAbs
           (getCoefS6 p 0 1 1 0 0 0)) (mulCeil48 w2 w1) +
           mulCeil48 (snAbs (getCoefS6 p 0 0 1 1 0 0)) (mulCeil48 w2 w3) + mulCeil48 (snAbs
             (getCoefS6 p 0 0 1 0 1 0)) (mulCeil48 w2 w4) +
           mulCeil48 (snAbs (getCoefS6 p 0 0 1 0 0 1)) (mulCeil48 w2 w5) : Nat) : Int)) (sn_mul_w_abs
             (getCoefS6 p 0 0 1 0 0 0) w2) hz2
-      have hc3 := quadCostCoord_bound48 (di := 2 * (match getQDiagS6 p 3 with | .pos m => (mulFl48 m
-        (mulFl48 w3 w3) : Int) | .neg m => -(mulCeil48 m (mulCeil48 w3 w3) : Int)) -
+      have hc3 := quadCostCoord_bound48 (di := 2 * (match getQDiagS6 p 3 with
+        | .pos m => (mulFl48 m (mulFl48 w3 w3) : Int)
+        | .neg m => -(mulCeil48 m (mulCeil48 w3 w3) : Int)) -
         ((mulCeil48 (snAbs (getCoefS6 p 1 0 0 1 0 0)) (mulCeil48 w3 w0) + mulCeil48 (snAbs
           (getCoefS6 p 0 1 0 1 0 0)) (mulCeil48 w3 w1) +
           mulCeil48 (snAbs (getCoefS6 p 0 0 1 1 0 0)) (mulCeil48 w3 w2) + mulCeil48 (snAbs
             (getCoefS6 p 0 0 0 1 1 0)) (mulCeil48 w3 w4) +
           mulCeil48 (snAbs (getCoefS6 p 0 0 0 1 0 1)) (mulCeil48 w3 w5) : Nat) : Int)) (sn_mul_w_abs
             (getCoefS6 p 0 0 0 1 0 0) w3) hz3
-      have hc4 := quadCostCoord_bound48 (di := 2 * (match getQDiagS6 p 4 with | .pos m => (mulFl48 m
-        (mulFl48 w4 w4) : Int) | .neg m => -(mulCeil48 m (mulCeil48 w4 w4) : Int)) -
+      have hc4 := quadCostCoord_bound48 (di := 2 * (match getQDiagS6 p 4 with
+        | .pos m => (mulFl48 m (mulFl48 w4 w4) : Int)
+        | .neg m => -(mulCeil48 m (mulCeil48 w4 w4) : Int)) -
         ((mulCeil48 (snAbs (getCoefS6 p 1 0 0 0 1 0)) (mulCeil48 w4 w0) + mulCeil48 (snAbs
           (getCoefS6 p 0 1 0 0 1 0)) (mulCeil48 w4 w1) +
           mulCeil48 (snAbs (getCoefS6 p 0 0 1 0 1 0)) (mulCeil48 w4 w2) + mulCeil48 (snAbs
             (getCoefS6 p 0 0 0 1 1 0)) (mulCeil48 w4 w3) +
           mulCeil48 (snAbs (getCoefS6 p 0 0 0 0 1 1)) (mulCeil48 w4 w5) : Nat) : Int)) (sn_mul_w_abs
             (getCoefS6 p 0 0 0 0 1 0) w4) hz4
-      have hc5 := quadCostCoord_bound48 (di := 2 * (match getQDiagS6 p 5 with | .pos m => (mulFl48 m
-        (mulFl48 w5 w5) : Int) | .neg m => -(mulCeil48 m (mulCeil48 w5 w5) : Int)) -
+      have hc5 := quadCostCoord_bound48 (di := 2 * (match getQDiagS6 p 5 with
+        | .pos m => (mulFl48 m (mulFl48 w5 w5) : Int)
+        | .neg m => -(mulCeil48 m (mulCeil48 w5 w5) : Int)) -
         ((mulCeil48 (snAbs (getCoefS6 p 1 0 0 0 0 1)) (mulCeil48 w5 w0) + mulCeil48 (snAbs
           (getCoefS6 p 0 1 0 0 0 1)) (mulCeil48 w5 w1) +
           mulCeil48 (snAbs (getCoefS6 p 0 0 1 0 0 1)) (mulCeil48 w5 w2) + mulCeil48 (snAbs
@@ -789,95 +891,12 @@ theorem checkQuadS6_sound {epsErr w0 w1 w2 w3 w4 w5 : Nat} {p : S6}
         Nat.zero_add, Bool.false_eq_true] at hchkR hc0 hc1 hc2 hc3 hc4 hc5
       simp only [hcomm w1 w0, hcomm w2 w0, hcomm w2 w1, hcomm w3 w0, hcomm w3 w1, hcomm w3 w2,
           hcomm w4 w0, hcomm w4 w1, hcomm w4 w2, hcomm w4 w3,
-          hcomm w5 w0, hcomm w5 w1, hcomm w5 w2, hcomm w5 w3, hcomm w5 w4] at hc1 hc2 hc3 hc4 hc5
-            hchkR
+          hcomm w5 w0, hcomm w5 w1, hcomm w5 w2, hcomm w5 w3,
+          hcomm w5 w4] at hc1 hc2 hc3 hc4 hc5 hchkR
       rw [hu0, hu1, hu2, hu3, hu4, hu5] at hsplit hrem ⊢
       rw [show snVal (SN.pos a0) = (a0 : ℝ) / (pS48N : ℝ) from rfl] at hsplit
-      have hreassoc :
-          (snVal (getCoefS6 p 1 0 0 0 0 0) * ((w0 : ℝ) / (pS48N : ℝ) * z0) +
-           snVal (getCoefS6 p 0 1 0 0 0 0) * ((w1 : ℝ) / (pS48N : ℝ) * z1) +
-           snVal (getCoefS6 p 0 0 1 0 0 0) * ((w2 : ℝ) / (pS48N : ℝ) * z2) +
-           snVal (getCoefS6 p 0 0 0 1 0 0) * ((w3 : ℝ) / (pS48N : ℝ) * z3) +
-           snVal (getCoefS6 p 0 0 0 0 1 0) * ((w4 : ℝ) / (pS48N : ℝ) * z4) +
-           snVal (getCoefS6 p 0 0 0 0 0 1) * ((w5 : ℝ) / (pS48N : ℝ) * z5)) +
-          (snVal (getCoefS6 p 2 0 0 0 0 0) * ((w0 : ℝ) / (pS48N : ℝ) * z0) ^ 2 +
-           snVal (getCoefS6 p 0 2 0 0 0 0) * ((w1 : ℝ) / (pS48N : ℝ) * z1) ^ 2 +
-           snVal (getCoefS6 p 0 0 2 0 0 0) * ((w2 : ℝ) / (pS48N : ℝ) * z2) ^ 2 +
-           snVal (getCoefS6 p 0 0 0 2 0 0) * ((w3 : ℝ) / (pS48N : ℝ) * z3) ^ 2 +
-           snVal (getCoefS6 p 0 0 0 0 2 0) * ((w4 : ℝ) / (pS48N : ℝ) * z4) ^ 2 +
-           snVal (getCoefS6 p 0 0 0 0 0 2) * ((w5 : ℝ) / (pS48N : ℝ) * z5) ^ 2) +
-          (snVal (getCoefS6 p 1 1 0 0 0 0) * ((w0 : ℝ) / (pS48N : ℝ) * z0 * ((w1 : ℝ) / (pS48N : ℝ)
-            * z1)) +
-           snVal (getCoefS6 p 1 0 1 0 0 0) * ((w0 : ℝ) / (pS48N : ℝ) * z0 * ((w2 : ℝ) / (pS48N : ℝ)
-             * z2)) +
-           snVal (getCoefS6 p 1 0 0 1 0 0) * ((w0 : ℝ) / (pS48N : ℝ) * z0 * ((w3 : ℝ) / (pS48N : ℝ)
-             * z3)) +
-           snVal (getCoefS6 p 1 0 0 0 1 0) * ((w0 : ℝ) / (pS48N : ℝ) * z0 * ((w4 : ℝ) / (pS48N : ℝ)
-             * z4)) +
-           snVal (getCoefS6 p 1 0 0 0 0 1) * ((w0 : ℝ) / (pS48N : ℝ) * z0 * ((w5 : ℝ) / (pS48N : ℝ)
-             * z5)) +
-           snVal (getCoefS6 p 0 1 1 0 0 0) * ((w1 : ℝ) / (pS48N : ℝ) * z1 * ((w2 : ℝ) / (pS48N : ℝ)
-             * z2)) +
-           snVal (getCoefS6 p 0 1 0 1 0 0) * ((w1 : ℝ) / (pS48N : ℝ) * z1 * ((w3 : ℝ) / (pS48N : ℝ)
-             * z3)) +
-           snVal (getCoefS6 p 0 1 0 0 1 0) * ((w1 : ℝ) / (pS48N : ℝ) * z1 * ((w4 : ℝ) / (pS48N : ℝ)
-             * z4)) +
-           snVal (getCoefS6 p 0 1 0 0 0 1) * ((w1 : ℝ) / (pS48N : ℝ) * z1 * ((w5 : ℝ) / (pS48N : ℝ)
-             * z5)) +
-           snVal (getCoefS6 p 0 0 1 1 0 0) * ((w2 : ℝ) / (pS48N : ℝ) * z2 * ((w3 : ℝ) / (pS48N : ℝ)
-             * z3)) +
-           snVal (getCoefS6 p 0 0 1 0 1 0) * ((w2 : ℝ) / (pS48N : ℝ) * z2 * ((w4 : ℝ) / (pS48N : ℝ)
-             * z4)) +
-           snVal (getCoefS6 p 0 0 1 0 0 1) * ((w2 : ℝ) / (pS48N : ℝ) * z2 * ((w5 : ℝ) / (pS48N : ℝ)
-             * z5)) +
-           snVal (getCoefS6 p 0 0 0 1 1 0) * ((w3 : ℝ) / (pS48N : ℝ) * z3 * ((w4 : ℝ) / (pS48N : ℝ)
-             * z4)) +
-           snVal (getCoefS6 p 0 0 0 1 0 1) * ((w3 : ℝ) / (pS48N : ℝ) * z3 * ((w5 : ℝ) / (pS48N : ℝ)
-             * z5)) +
-           snVal (getCoefS6 p 0 0 0 0 1 1) * ((w4 : ℝ) / (pS48N : ℝ) * z4 * ((w5 : ℝ) / (pS48N : ℝ)
-             * z5))) =
-          (snVal (getCoefS6 p 1 0 0 0 0 0) * ((w0 : ℝ) / (pS48N : ℝ)) * z0 +
-           snVal (getCoefS6 p 0 1 0 0 0 0) * ((w1 : ℝ) / (pS48N : ℝ)) * z1 +
-           snVal (getCoefS6 p 0 0 1 0 0 0) * ((w2 : ℝ) / (pS48N : ℝ)) * z2 +
-           snVal (getCoefS6 p 0 0 0 1 0 0) * ((w3 : ℝ) / (pS48N : ℝ)) * z3 +
-           snVal (getCoefS6 p 0 0 0 0 1 0) * ((w4 : ℝ) / (pS48N : ℝ)) * z4 +
-           snVal (getCoefS6 p 0 0 0 0 0 1) * ((w5 : ℝ) / (pS48N : ℝ)) * z5) +
-          (snVal (getCoefS6 p 2 0 0 0 0 0) * ((w0 : ℝ) / (pS48N : ℝ)) ^ 2 * z0 ^ 2 +
-           snVal (getCoefS6 p 0 2 0 0 0 0) * ((w1 : ℝ) / (pS48N : ℝ)) ^ 2 * z1 ^ 2 +
-           snVal (getCoefS6 p 0 0 2 0 0 0) * ((w2 : ℝ) / (pS48N : ℝ)) ^ 2 * z2 ^ 2 +
-           snVal (getCoefS6 p 0 0 0 2 0 0) * ((w3 : ℝ) / (pS48N : ℝ)) ^ 2 * z3 ^ 2 +
-           snVal (getCoefS6 p 0 0 0 0 2 0) * ((w4 : ℝ) / (pS48N : ℝ)) ^ 2 * z4 ^ 2 +
-           snVal (getCoefS6 p 0 0 0 0 0 2) * ((w5 : ℝ) / (pS48N : ℝ)) ^ 2 * z5 ^ 2) +
-          (snVal (getCoefS6 p 1 1 0 0 0 0) * (((w0 : ℝ) / (pS48N : ℝ)) * ((w1 : ℝ) / (pS48N : ℝ))) *
-            (z0 * z1) +
-           snVal (getCoefS6 p 1 0 1 0 0 0) * (((w0 : ℝ) / (pS48N : ℝ)) * ((w2 : ℝ) / (pS48N : ℝ))) *
-             (z0 * z2) +
-           snVal (getCoefS6 p 1 0 0 1 0 0) * (((w0 : ℝ) / (pS48N : ℝ)) * ((w3 : ℝ) / (pS48N : ℝ))) *
-             (z0 * z3) +
-           snVal (getCoefS6 p 1 0 0 0 1 0) * (((w0 : ℝ) / (pS48N : ℝ)) * ((w4 : ℝ) / (pS48N : ℝ))) *
-             (z0 * z4) +
-           snVal (getCoefS6 p 1 0 0 0 0 1) * (((w0 : ℝ) / (pS48N : ℝ)) * ((w5 : ℝ) / (pS48N : ℝ))) *
-             (z0 * z5) +
-           snVal (getCoefS6 p 0 1 1 0 0 0) * (((w1 : ℝ) / (pS48N : ℝ)) * ((w2 : ℝ) / (pS48N : ℝ))) *
-             (z1 * z2) +
-           snVal (getCoefS6 p 0 1 0 1 0 0) * (((w1 : ℝ) / (pS48N : ℝ)) * ((w3 : ℝ) / (pS48N : ℝ))) *
-             (z1 * z3) +
-           snVal (getCoefS6 p 0 1 0 0 1 0) * (((w1 : ℝ) / (pS48N : ℝ)) * ((w4 : ℝ) / (pS48N : ℝ))) *
-             (z1 * z4) +
-           snVal (getCoefS6 p 0 1 0 0 0 1) * (((w1 : ℝ) / (pS48N : ℝ)) * ((w5 : ℝ) / (pS48N : ℝ))) *
-             (z1 * z5) +
-           snVal (getCoefS6 p 0 0 1 1 0 0) * (((w2 : ℝ) / (pS48N : ℝ)) * ((w3 : ℝ) / (pS48N : ℝ))) *
-             (z2 * z3) +
-           snVal (getCoefS6 p 0 0 1 0 1 0) * (((w2 : ℝ) / (pS48N : ℝ)) * ((w4 : ℝ) / (pS48N : ℝ))) *
-             (z2 * z4) +
-           snVal (getCoefS6 p 0 0 1 0 0 1) * (((w2 : ℝ) / (pS48N : ℝ)) * ((w5 : ℝ) / (pS48N : ℝ))) *
-             (z2 * z5) +
-           snVal (getCoefS6 p 0 0 0 1 1 0) * (((w3 : ℝ) / (pS48N : ℝ)) * ((w4 : ℝ) / (pS48N : ℝ))) *
-             (z3 * z4) +
-           snVal (getCoefS6 p 0 0 0 1 0 1) * (((w3 : ℝ) / (pS48N : ℝ)) * ((w5 : ℝ) / (pS48N : ℝ))) *
-             (z3 * z5) +
-           snVal (getCoefS6 p 0 0 0 0 1 1) * (((w4 : ℝ) / (pS48N : ℝ)) * ((w5 : ℝ) / (pS48N : ℝ))) *
-             (z4 * z5)) := by ring
+      have hreassoc :=
+        normalized_quadratic_terms p w0 w1 w2 w3 w4 w5 z0 z1 z2 z3 z4 z5
       push_cast at hchkR hc0 hc1 hc2 hc3 hc4 hc5
       simp only [add_div, sub_div, neg_div] at hchkR hc0 hc1 hc2 hc3 hc4 hc5 hrem
       have hmul_z : ∀ (q s0 s1 s2 s3 s4 z2 : ℝ),

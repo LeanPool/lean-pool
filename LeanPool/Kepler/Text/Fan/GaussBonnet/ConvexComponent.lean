@@ -380,7 +380,9 @@ private lemma semicircle_init_mem {V : Set V3} {E : Set (Set V3)}
         by field_simp, rfl⟩
     have hsc : Real.cos (Real.pi * t) • e3 + Real.sin (Real.pi * t) • e1 =
         (k2 + k1) • ((k2 / (k2 + k1)) • c + (k1 / (k2 + k1)) • (-a)) := by
-      have h1 : k2 * αc - k1 * ‖a‖ = Real.cos (Real.pi * t) := by simp only [k1, rem]; field_simp;
+      have h1 : k2 * αc - k1 * ‖a‖ = Real.cos (Real.pi * t) := by
+        simp only [k1, rem]
+        field_simp
         ring
       have h2 : k2 * ‖cperp‖ = Real.sin (Real.pi * t) := by
         simp only [k2]; exact div_mul_cancel₀ _ hcp_ne
@@ -510,6 +512,86 @@ private lemma semicircle_empty_side {V : Set V3} {E : Set (Set V3)}
         smul_add, smul_smul, smul_smul, mul_div_cancel₀ _ hρ_pos.ne', mul_div_cancel₀ _ hρ_pos.ne']
     abel
   exact hU_sub (hy_Γ ▸ smul_mem_component_yfan hfan hU (hΓ_lt φ hφ_mem t ht_mem) hr_pos)
+
+private theorem semicircleSweep_covers_unitSphere {e1 e2 e3 vhat : V3}
+    (hon : Orthonormal3 e1 e2 e3) (hvhat_norm1 : dotV vhat vhat = 1)
+    (de1 : dotV e1 e1 = 1) (de2 : dotV e2 e2 = 1) (de3 : dotV e3 e3 = 1)
+    (de12 : dotV e1 e2 = 0) (de13 : dotV e1 e3 = 0) (de23 : dotV e2 e3 = 0) :
+    ∃ φ ∈ Set.Icc (0 : ℝ) (2 * Real.pi), ∃ t ∈ Set.Icc (0 : ℝ) 1,
+      vhat = Real.cos (Real.pi * t) • e3 +
+        Real.sin (Real.pi * t) • (Real.cos φ • e1 + Real.sin φ • e2) := by
+  let Γ : ℝ → ℝ → V3 := fun φ t =>
+    Real.cos (Real.pi * t) • e3 + Real.sin (Real.pi * t) • (Real.cos φ • e1 + Real.sin φ • e2)
+  have de31 : dotV e3 e1 = 0 := by rw [dotV_comm]; exact de13
+  have hvhat_exp := unit_expand_3 hon vhat
+  let c1 := dotV e1 vhat
+  let c2 := dotV e2 vhat
+  let c3 := dotV e3 vhat
+  have hsum_sq : c1 ^ 2 + c2 ^ 2 + c3 ^ 2 = 1 := by
+    have h := hvhat_norm1
+    conv_lhs at h => rw [hvhat_exp]
+    simp only [dotV_add_left, dotV_add_right, dotV_smul_left, dotV_smul_right,
+      de1, de2, de3, de12, dotV_comm e2 e1, de13, de31, de23, dotV_comm e3 e2] at h
+    linear_combination h
+  have hc3_bd : |c3| ≤ 1 := by
+    have hc3sq : c3 ^ 2 ≤ 1 ^ 2 := by linarith only [hsum_sq, sq_nonneg c1, sq_nonneg c2]
+    simpa [abs_one] using (sq_le_sq.mp hc3sq)
+  let t : ℝ := Real.arccos c3 / Real.pi
+  have ht_mem : t ∈ Set.Icc (0 : ℝ) 1 :=
+    ⟨div_nonneg (Real.arccos_nonneg _) Real.pi_pos.le, (div_le_one Real.pi_pos).mpr
+      (Real.arccos_le_pi _)⟩
+  have hcos_t : Real.cos (Real.pi * t) = c3 := by
+    rw [show Real.pi * t = Real.arccos c3 by simp only [t]; field_simp]
+    exact Real.cos_arccos (neg_le_of_abs_le hc3_bd) (le_of_abs_le hc3_bd)
+  have hsin_t : Real.sin (Real.pi * t) = Real.sqrt (c1 ^ 2 + c2 ^ 2) := by
+    rw [show Real.pi * t = Real.arccos c3 by simp only [t]; field_simp, Real.sin_arccos]
+    congr 1; linarith
+  by_cases hρ0 : c1 ^ 2 + c2 ^ 2 = 0
+  · have hc1 : c1 = 0 := sq_eq_zero_iff.mp (le_antisymm (by linarith only [hρ0, sq_nonneg c2])
+    (sq_nonneg c1))
+    have hc2 : c2 = 0 := sq_eq_zero_iff.mp (le_antisymm (by linarith only [hρ0, sq_nonneg c1])
+      (sq_nonneg c2))
+    have hvhat_eq : vhat = Γ 0 t := by
+      change vhat = c1 • e1 + c2 • e2 + c3 • e3 at hvhat_exp
+      rw [hvhat_exp, hc1, hc2, zero_smul, zero_smul, add_zero, zero_add]
+      simp only [Γ, hcos_t, hsin_t, hρ0, Real.sqrt_zero, zero_smul, add_zero]
+    exact ⟨0, ⟨le_rfl, (mul_pos (by norm_num : (0 : ℝ) < 2) Real.pi_pos).le⟩,
+      t, ht_mem, hvhat_eq⟩
+  · have hρ_pos : 0 < Real.sqrt (c1 ^ 2 + c2 ^ 2) :=
+      Real.sqrt_pos.mpr (lt_of_le_of_ne (by positivity) (Ne.symm hρ0))
+    let z : ℂ := ⟨c1, c2⟩
+    have hz_ne : z ≠ 0 := fun h => hρ0 (by
+      have h1 : c1 = 0 := congrArg Complex.re h
+      have h2 : c2 = 0 := congrArg Complex.im h
+      simp [h1, h2])
+    let φ0 : ℝ := Complex.arg z
+    let φ : ℝ := if 0 ≤ φ0 then φ0 else φ0 + 2 * Real.pi
+    have hφ_mem : φ ∈ Set.Icc (0 : ℝ) (2 * Real.pi) := by
+      have hlb := Complex.neg_pi_lt_arg z
+      have hub := Complex.arg_le_pi z
+      by_cases h0 : 0 ≤ φ0
+      · simp only [φ, h0, ↓reduceIte]; exact ⟨h0, by linarith [Real.pi_pos]⟩
+      · simp only [φ, h0, ↓reduceIte]; exact ⟨by linarith, by linarith⟩
+    have hnorm_z : ‖z‖ = Real.sqrt (c1 ^ 2 + c2 ^ 2) := by
+      rw [Complex.norm_def, Complex.normSq_apply]; simp [z, sq]
+    have hcos_φ : Real.cos φ = c1 / Real.sqrt (c1 ^ 2 + c2 ^ 2) := by
+      have h := Complex.cos_arg hz_ne
+      rw [hnorm_z] at h
+      by_cases h0 : 0 ≤ φ0
+      · simp only [φ, h0, ↓reduceIte]; exact h
+      · simp only [φ, h0, ↓reduceIte, Real.cos_add_two_pi]; exact h
+    have hsin_φ : Real.sin φ = c2 / Real.sqrt (c1 ^ 2 + c2 ^ 2) := by
+      have h := Complex.sin_arg z
+      rw [hnorm_z] at h
+      by_cases h0 : 0 ≤ φ0
+      · simp only [φ, h0, ↓reduceIte]; exact h
+      · simp only [φ, h0, ↓reduceIte, Real.sin_add_two_pi]; exact h
+    have hvhat_eq : vhat = Γ φ t := by
+      rw [hvhat_exp]
+      simp only [Γ, hcos_t, hsin_t, hcos_φ, hsin_φ, smul_add, smul_smul,
+        mul_div_cancel₀ _ hρ_pos.ne']
+      abel
+    exact ⟨φ, hφ_mem, t, ht_mem, hvhat_eq⟩
 
 /-- Subcase B3 of the Master Lemma (Semicircle Sweep): a connected component `U` of `yfan`
 cannot contain a point `a` and its antipode `-a` joined via a non-collinear midpoint `c`. -/
@@ -647,8 +729,10 @@ theorem not_neg_mem_of_two_segments {V : Set V3} {E : Set (Set V3)}
     have hθ2_gt : θstar < θ2 := lt_min (by linarith) hlt
     have hθ2_Θ : θ2 ∈ Θ := ⟨⟨hθ_ge.trans hθ2_gt.le, min_le_right _ _⟩, fun φ hφ t ht =>
       if hφ_lt : φ < θstar then hΓ_lt φ ⟨hφ.1, hφ_lt⟩ t ht
-      else htube φ (by rw [abs_of_nonneg (by linarith)]; linarith [hφ.2, min_le_left (θstar + δ / 2)
-        (2 * Real.pi)]) t ht⟩
+      else htube φ (by
+        rw [abs_of_nonneg (sub_nonneg.mpr (le_of_not_gt hφ_lt))]
+        have hupper : θ2 ≤ θstar + δ / 2 := min_le_left _ _
+        linarith only [hφ.2, hupper, hδ]) t ht⟩
     linarith [le_csSup hΘ_bdd hθ2_Θ]
   obtain ⟨v, hv⟩ := Set.nonempty_iff_ne_empty.mpr hfan.2.2.1.2
   have hv0 : v ≠ 0 := fun h => hfan.2.2.2.1 (h ▸ hv)
@@ -661,82 +745,18 @@ theorem not_neg_mem_of_two_segments {V : Set V3} {E : Set (Set V3)}
   let vhat : V3 := (‖v‖)⁻¹ • v
   have hvhat_xfan : vhat ∈ xfan 0 V E :=
     smul_mem_xfan hfan hv_xfan (inv_pos.mpr (norm_pos_iff.mpr hv0)).le
-  have hvhat_exp := unit_expand_3 hon vhat
-  let c1 := dotV e1 vhat
-  let c2 := dotV e2 vhat
-  let c3 := dotV e3 vhat
   have hvhat_norm1 : dotV vhat vhat = 1 := by
     rw [dotV_smul_left, dotV_smul_right, dotV_self_eq_norm_sq]
-    have : 0 < ‖v‖ := norm_pos_iff.mpr hv0
+    have hnorm : 0 < ‖v‖ := norm_pos_iff.mpr hv0
     field_simp
-  have hsum_sq : c1 ^ 2 + c2 ^ 2 + c3 ^ 2 = 1 := by
-    have h := hvhat_norm1
-    conv_lhs at h => rw [hvhat_exp]
-    simp only [dotV_add_left, dotV_add_right, dotV_smul_left, dotV_smul_right,
-      de1, de2, de3, de12, dotV_comm e2 e1, de13, de31, de23, dotV_comm e3 e2] at h
-    linear_combination h
-  have hc3_bd : |c3| ≤ 1 := by
-    have hc3sq : c3 ^ 2 ≤ 1 ^ 2 := by linarith only [hsum_sq, sq_nonneg c1, sq_nonneg c2]
-    simpa [abs_one] using (sq_le_sq.mp hc3sq)
-  let t : ℝ := Real.arccos c3 / Real.pi
-  have ht_mem : t ∈ Set.Icc (0 : ℝ) 1 :=
-    ⟨div_nonneg (Real.arccos_nonneg _) Real.pi_pos.le, (div_le_one Real.pi_pos).mpr
-      (Real.arccos_le_pi _)⟩
-  have hcos_t : Real.cos (Real.pi * t) = c3 := by
-    rw [show Real.pi * t = Real.arccos c3 by simp only [t]; field_simp]
-    exact Real.cos_arccos (neg_le_of_abs_le hc3_bd) (le_of_abs_le hc3_bd)
-  have hsin_t : Real.sin (Real.pi * t) = Real.sqrt (c1 ^ 2 + c2 ^ 2) := by
-    rw [show Real.pi * t = Real.arccos c3 by simp only [t]; field_simp, Real.sin_arccos]
-    congr 1; linarith
-  by_cases hρ0 : c1 ^ 2 + c2 ^ 2 = 0
-  · have hc1 : c1 = 0 := sq_eq_zero_iff.mp (le_antisymm (by linarith only [hρ0, sq_nonneg c2])
-    (sq_nonneg c1))
-    have hc2 : c2 = 0 := sq_eq_zero_iff.mp (le_antisymm (by linarith only [hρ0, sq_nonneg c1])
-      (sq_nonneg c2))
-    have hvhat_eq : vhat = Γ 0 t := by
-      change vhat = c1 • e1 + c2 • e2 + c3 • e3 at hvhat_exp
-      rw [hvhat_exp, hc1, hc2, zero_smul, zero_smul, add_zero, zero_add]
-      simp only [Γ, hcos_t, hsin_t, hρ0, Real.sqrt_zero, zero_smul, add_zero]
-    exact (hU_sub (hvhat_eq ▸ hΓ0 t ht_mem)).2 hvhat_xfan
-  · have hρ_pos : 0 < Real.sqrt (c1 ^ 2 + c2 ^ 2) :=
-      Real.sqrt_pos.mpr (lt_of_le_of_ne (by positivity) (Ne.symm hρ0))
-    let z : ℂ := ⟨c1, c2⟩
-    have hz_ne : z ≠ 0 := fun h => hρ0 (by
-      have h1 : c1 = 0 := congrArg Complex.re h
-      have h2 : c2 = 0 := congrArg Complex.im h
-      simp [h1, h2])
-    let φ0 : ℝ := Complex.arg z
-    let φ : ℝ := if 0 ≤ φ0 then φ0 else φ0 + 2 * Real.pi
-    have hφ_mem : φ ∈ Set.Icc (0 : ℝ) (2 * Real.pi) := by
-      have hlb := Complex.neg_pi_lt_arg z
-      have hub := Complex.arg_le_pi z
-      by_cases h0 : 0 ≤ φ0
-      · simp only [φ, h0, ↓reduceIte]; exact ⟨h0, by linarith [Real.pi_pos]⟩
-      · simp only [φ, h0, ↓reduceIte]; exact ⟨by linarith, by linarith⟩
-    have hnorm_z : ‖z‖ = Real.sqrt (c1 ^ 2 + c2 ^ 2) := by
-      rw [Complex.norm_def, Complex.normSq_apply]; simp [z, sq]
-    have hcos_φ : Real.cos φ = c1 / Real.sqrt (c1 ^ 2 + c2 ^ 2) := by
-      have h := Complex.cos_arg hz_ne
-      rw [hnorm_z] at h
-      by_cases h0 : 0 ≤ φ0
-      · simp only [φ, h0, ↓reduceIte]; exact h
-      · simp only [φ, h0, ↓reduceIte, Real.cos_add_two_pi]; exact h
-    have hsin_φ : Real.sin φ = c2 / Real.sqrt (c1 ^ 2 + c2 ^ 2) := by
-      have h := Complex.sin_arg z
-      rw [hnorm_z] at h
-      by_cases h0 : 0 ≤ φ0
-      · simp only [φ, h0, ↓reduceIte]; exact h
-      · simp only [φ, h0, ↓reduceIte, Real.sin_add_two_pi]; exact h
-    have hvhat_eq : vhat = Γ φ t := by
-      rw [hvhat_exp]
-      simp only [Γ, hcos_t, hsin_t, hcos_φ, hsin_φ, smul_add, smul_smul,
-        mul_div_cancel₀ _ hρ_pos.ne']
-      abel
-    have hΓ_mem : Γ φ t ∈ U := by
-      rcases eq_or_lt_of_le hφ_mem.2 with hφ_eq | hlt
-      · rw [hφ_eq, ← hθ_eq]; exact hΓ_star t ht_mem
-      · exact hΓ_lt φ ⟨hφ_mem.1, hθ_eq.symm ▸ hlt⟩ t ht_mem
-    exact (hU_sub (hvhat_eq ▸ hΓ_mem)).2 hvhat_xfan
+  obtain ⟨φ, hφ_mem, t, ht_mem, hvhat_eq⟩ :=
+    semicircleSweep_covers_unitSphere hon hvhat_norm1 de1 de2 de3 de12 de13 de23
+  have hΓ_mem : Γ φ t ∈ U := by
+    rcases eq_or_lt_of_le hφ_mem.2 with hφ_eq | hlt
+    · rw [hφ_eq, ← hθ_eq]
+      exact hΓ_star t ht_mem
+    · exact hΓ_lt φ ⟨hφ_mem.1, hθ_eq.symm ▸ hlt⟩ t ht_mem
+  exact (hU_sub (hvhat_eq ▸ hΓ_mem)).2 hvhat_xfan
 
 /-- Two-segment shortcut lemma: if `[a, c] ⊆ U` and `[c, b] ⊆ U` in a component `U` of `yfan`,
 then `[a, b] ⊆ U` (covers all four cases: non-coplanar, coplanar non-collinear, ray, antipodal). -/

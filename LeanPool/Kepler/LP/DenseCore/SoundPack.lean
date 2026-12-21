@@ -344,12 +344,14 @@ theorem buildRawDartsFace_go_spec (fi flen startIdx : Nat) (first : Nat × Nat) 
             using h1
         have hpr := hprev (List.cons_ne_nil _ _)
         have hprDi := hprevDi (List.cons_ne_nil _ _)
-        have hmod : (off + 0 + 1) % prs.length = off + 1 := Nat.mod_eq_of_lt (by simp at hlen;
+        have hmod : (off + 0 + 1) % prs.length = off + 1 := Nat.mod_eq_of_lt (by
+          simp at hlen
           omega)
         simp only [buildRawDartsFace.go, List.getElem_cons_zero, Nat.add_zero]
         refine ⟨hd, hdi, trivial, trivial, ?_, ?_,
           by rw [hmod, nat_add_eq]; omega, by simpa using hprDi⟩
-        · rw [hmod, hnxt, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem (by simp at hlen;
+        · rw [hmod, hnxt, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem (by
+          simp at hlen
           omega), Option.getD_some]
         · simpa using hpr
       | succ k' =>
@@ -367,8 +369,8 @@ theorem buildRawDartsFace_length (fi flen : Nat) (prs : List (Nat × Nat)) (star
     (buildRawDartsFace fi flen prs startIdx).length = prs.length := by
   cases prs with
   | nil => rfl
-  | cons first rest => exact buildRawDartsFace_go_length fi flen startIdx first (first :: rest) _ _
-    startIdx
+  | cons first rest =>
+    exact buildRawDartsFace_go_length fi flen startIdx first (first :: rest) _ _ startIdx
 
 theorem buildRawDartsFace_spec (fi flen : Nat) (prs : List (Nat × Nat)) (startIdx : Nat)
     (hflen : flen = prs.length) :
@@ -732,8 +734,12 @@ theorem buildBoolMask_spec :
       | false =>
         simp only [Bool.false_eq_true, ↓reduceIte, Nat.sub_self, List.getD_cons_zero]
         constructor
-        · rintro (h | ⟨h1, _⟩); exact Or.inl h; omega
-        · rintro (h | ⟨_, _, hf⟩); exact Or.inl h; cases hf
+        · rintro (h | ⟨h1, _⟩)
+          · exact Or.inl h
+          · omega
+        · rintro (h | ⟨_, _, hf⟩)
+          · exact Or.inl h
+          · cases hf
       | true =>
         simp only [↓reduceIte, bitTest_setBit, Nat.sub_self, List.getD_cons_zero]
         constructor
@@ -744,8 +750,12 @@ theorem buildBoolMask_spec :
       | false =>
         simp only [Bool.false_eq_true, ↓reduceIte]
         rcases hsub with hs | hlt
-        · rw [hs, List.getD_cons_succ]; constructor <;> (rintro (h | ⟨h1, h2, h3⟩); exact Or.inl h;
-          exact Or.inr ⟨by omega, by omega, h3⟩)
+        · rw [hs, List.getD_cons_succ]
+          constructor <;> rintro (h | ⟨h1, h2, h3⟩)
+          · exact Or.inl h
+          · exact Or.inr ⟨by omega, by omega, h3⟩
+          · exact Or.inl h
+          · exact Or.inr ⟨by omega, by omega, h3⟩
         · constructor <;> (rintro (h | ⟨h1, _⟩); exact Or.inl h; omega)
       | true =>
         simp only [↓reduceIte, bitTest_setBit]
@@ -943,8 +953,9 @@ theorem buildNodeInfosAux_getElem (rds : List RawDart) (baseLn baseRho baseAz ba
       simp only [buildNodeInfosAux, List.getElem_cons_zero, Nat.add_zero, collectNodeDarts_eq]
   | ni, _ :: vs, i + 1, hi => by
       simp only [buildNodeInfosAux, List.getElem_cons_succ]
-      rw [buildNodeInfosAux_getElem rds baseLn baseRho baseAz baseRh (Nat.add ni 1) vs i (by simp at
-        hi; omega)]
+      rw [buildNodeInfosAux_getElem rds baseLn baseRho baseAz baseRh (Nat.add ni 1) vs i (by
+        simp at hi
+        omega)]
       simp only [nat_add_eq, show ni + 1 + i = ni + (i + 1) by omega]
 
 theorem rangeAdd_length (base : Nat) : ∀ (k : Nat), (rangeAdd base k).length = k

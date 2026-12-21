@@ -16,7 +16,7 @@ section
 
 namespace Kepler.Text.Fan.GaussBonnet
 
-open Kepler.Geom Kepler.Text Kepler.Text.Fan Set Classical
+open Kepler.Geom Kepler.Text Kepler.Text.Fan Set
 open scoped Topology BigOperators
 
 def halfSpace (d : V3 × V3) : Set V3 := {p : V3 | 0 < dotV (crossV d.1 d.2) p}
@@ -224,8 +224,9 @@ theorem exists_dart_collar_pt {V : Set V3} {E : Set (Set V3)}
   exact ⟨ε, hε, hmem ε ⟨hε, le_rfl⟩, hmem⟩
 
 noncomputable def compOfDart {V : Set V3} {E : Set (Set V3)}
-    (hfan : FAN 0 V E) (d : V3 × V3) : Set V3 :=
-  if hd : d ∈ dart1OfFan V E then
+    (hfan : FAN 0 V E) (d : V3 × V3) : Set V3 := by
+  classical
+  exact if hd : d ∈ dart1OfFan V E then
     connectedComponentIn (yfan 0 V E)
       ((d.1 + d.2) + (Classical.choose (exists_dart_collar_pt hfan hd)) • crossV d.1 d.2)
   else ∅
@@ -266,7 +267,8 @@ theorem edge_halfBall_subset_compOfDart {V : Set V3} {E : Set (Set V3)}
   have hseg_gt : ∀ t ∈ Set.Icc (0 : ℝ) 1, (1 - t) • m0 + t • m1 ∈ affGt ({0} : Set V3) {d.1, d.2} :=
     fun t ht => (mem_affGt_zero_pair_iff hnc).mpr ⟨(1 - t) + t * a, (1 - t) + t * b,
       by rcases eq_or_lt_of_le ht.1 with rfl | h <;> nlinarith [ht.2],
-      by rcases eq_or_lt_of_le ht.1 with rfl | h <;> nlinarith [ht.2], by simp only [m0, m1];
+      by rcases eq_or_lt_of_le ht.1 with rfl | h <;> nlinarith [ht.2], by
+        simp only [m0, m1]
         module⟩
   obtain ⟨δs, hδs, htube⟩ := tube_Icc_of_isOpen
     (isClosed_biUnion_affGe hfan (show E \ {{d.1, d.2}} ⊆ E from Set.sdiff_subset)).isOpen_compl
@@ -444,8 +446,10 @@ theorem component_subset_halfSpace {V : Set V3} {E : Set (Set V3)}
     compOfDart hfan d ⊆ halfSpace d := by
   set U := compOfDart hfan d
   have hU : U ∈ topologicalComponentYfan 0 V E := compOfDart_mem_components hfan hd
-  have hU_sub : U ⊆ yfan 0 V E := by obtain ⟨b0, _, hUb0⟩ := hU; rw [← hUb0]; exact
-    connectedComponentIn_subset _ b0
+  have hU_sub : U ⊆ yfan 0 V E := by
+    obtain ⟨b0, _, hUb0⟩ := hU
+    rw [← hUb0]
+    exact connectedComponentIn_subset _ b0
   have hnc := hfan.2.2.2.2.1 _ hd
   have hcr_ne := crossV_ne_zero_iff_not_collinear3.mpr hnc
   set n : V3 := crossV d.1 d.2; have hn_pos : 0 < dotV n n := dotV_self_pos hcr_ne
@@ -494,8 +498,9 @@ theorem component_subset_halfSpace {V : Set V3} {E : Set (Set V3)}
     have hab_ne : a + ε * dotV n n ≠ 0 := (add_pos ha_pos hb_pos).ne'; field_simp; ring
   have ⟨hc1_r, hc2_r⟩ := hbc (show g ε ∈ Metric.ball m δc by
     rw [Metric.mem_ball, show m = g 0 by simp [g, t]]
-    exact hgb (by rw [Real.dist_eq, sub_zero, abs_of_pos hε_pos]; exact lt_of_le_of_lt (min_le_right
-      _ _) (half_lt_self hδg)))
+    exact hgb (by
+      rw [Real.dist_eq, sub_zero, abs_of_pos hε_pos]
+      exact lt_of_le_of_lt (min_le_right _ _) (half_lt_self hδg)))
   exact (hU_sub hrU).2 ⟨{d.1, d.2}, hd, (mem_affGe_zero_pair_dot_iff hnc).mpr ⟨hr_plane, hc1_r.le,
     hc2_r.le⟩⟩
 
@@ -618,8 +623,8 @@ private theorem exists_dart_of_vertex_ray {V : Set V3} {E : Set (Set V3)}
       hfan hu_mem).1
   have ⟨hpos_u, hlt_u⟩ := h80 v u hue
   have hy'_hs : y' ∈ halfSpace (v, u) ∩ halfSpace (sigmaFan 0 V E v u, v) := by
-    rw [wedge_eq_inter_halfSpaces (hfan.2.2.2.2.1 _ hue) (hfan.2.2.2.2.1 _ hσ_e) hpos_u hlt_u] at
-      hy'_wedge
+    rw [wedge_eq_inter_halfSpaces (hfan.2.2.2.2.1 _ hue) (hfan.2.2.2.2.1 _ hσ_e)
+      hpos_u hlt_u] at hy'_wedge
     exact hy'_wedge
   exact ⟨(v, u), hue, component_eq_of_mem (compOfDart_mem_components hfan hue) hU
     (hδu_sub u hu_fs ⟨Metric.ball_subset_ball hδ_le hy'_in.1, hy'_hs⟩) hy'_in.2,
@@ -703,13 +708,15 @@ theorem component_eq_iInter_FU {V : Set V3} {E : Set (Set V3)}
     let FU := {d ∈ dart1OfFan V E | compOfDart hfan d = U}
     FU.Nonempty ∧ U = ⋂ d ∈ FU, halfSpace d := by
   intro FU
-  have hU_sub : U ⊆ yfan 0 V E := by obtain ⟨b0, _, rfl⟩ := hU; exact connectedComponentIn_subset _
-    b0
+  have hU_sub : U ⊆ yfan 0 V E := by
+    obtain ⟨b0, _, rfl⟩ := hU
+    exact connectedComponentIn_subset _ b0
   obtain ⟨p, hpU⟩ : U.Nonempty := by obtain ⟨b0, hb0, rfl⟩ := hU; exact ⟨b0,
     mem_connectedComponentIn hb0⟩
   obtain ⟨v0, hv0⟩ := Set.nonempty_iff_ne_empty.mpr hfan.2.2.1.2
-  obtain ⟨w0, hw0⟩ := (Set.ncard_pos (remark_finite_fan1 v0 V E hfan.2.2.1.1)).mp (by have := hcard
-    v0 hv0; omega)
+  obtain ⟨w0, hw0⟩ := (Set.ncard_pos (remark_finite_fan1 v0 V E hfan.2.2.1.1)).mp (by
+    have hcount := hcard v0 hv0
+    omega)
   have he0 : {v0, w0} ∈ E := (properties_of_setOfEdge_fan 0 V E v0 w0 hfan).mpr hw0
   have hnc0 := hfan.2.2.2.2.1 _ he0
   have hv0_xf : v0 ∈ xfan 0 V E := ⟨{v0, w0}, he0, (mem_affGe_zero_pair_iff hnc0).mpr ⟨1, 0,
@@ -727,8 +734,10 @@ theorem component_eq_iInter_FU {V : Set V3} {E : Set (Set V3)}
       simp only [sub_zero] at hc1 hc2
       have hv0_ne : v0 ≠ 0 := fun h => hfan.2.2.2.1 (h ▸ hv0)
       have hc1_ne : c1 ≠ 0 := fun h => hv0_ne (by simp [hc1, h])
-      exact (collinear3_iff_smul hv0_ne).mpr ⟨c2 / c1, by simp only [sub_zero, hc1, hc2, smul_smul];
-        congr 1; field_simp⟩
+      exact (collinear3_iff_smul hv0_ne).mpr ⟨c2 / c1, by
+        simp only [sub_zero, hc1, hc2, smul_smul]
+        congr 1
+        field_simp⟩
   obtain ⟨q, hq_xf, hnc_pq⟩ := hq_ex
   obtain ⟨t1, ht1, hz1_cl, hz1_xf⟩ := exists_exit_point_of_not_mem hfan hU hpU (fun h => (hU_sub
     h).2 hq_xf)
@@ -764,7 +773,7 @@ section
 
 namespace Kepler.Text.Fan.GaussBonnet
 
-open Kepler.Geom Kepler.Text Kepler.Text.Fan Set Classical
+open Kepler.Geom Kepler.Text Kepler.Text.Fan Set
 open scoped Topology BigOperators
 
 private theorem face_mem_dart {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
@@ -789,12 +798,14 @@ private theorem prev_dart_spec {V : Set V3} {E : Set (Set V3)}
   have hσ_e : {d.1, sigmaFan 0 V E d.1 d.2} ∈ E :=
     (properties_of_setOfEdge_fan 0 V E d.1 _ hfan).mpr (SIGMA_FAN hne hfan hw).1
   set dp : V3 × V3 := (sigmaFan 0 V E d.1 d.2, d.1)
-  have hdp1 : dp ∈ dart1OfFan V E := by show {sigmaFan 0 V E d.1 d.2, d.1} ∈ E; rwa [Set.pair_comm]
+  have hdp1 : dp ∈ dart1OfFan V E := by
+    change {sigmaFan 0 V E d.1 d.2, d.1} ∈ E
+    rwa [Set.pair_comm]
   have hdpH : dp ∈ H.darts := (finite_dart1_fan hfan).mem_toFinset.mpr hdp1
   have hfp : H.faceMap dp = d := by
     rw [hypermapOfFan_faceMap_apply hfan hdpH]; unfold fFanPair
     refine Prod.ext rfl ?_
-    show inverseSigmaFan 0 V E d.1 (sigmaFan 0 V E d.1 d.2) = d.2
+    change inverseSigmaFan 0 V E d.1 (sigmaFan 0 V E d.1 d.2) = d.2
     rw [← inverse_sigma_fan_eq_inverse1 hfan hσ_e]
     exact (INVERSE1_SIGMA_FAN (v := d.1) hfan).2.2 d.2 hd1
   obtain ⟨d0, _, rfl⟩ := hf
@@ -847,7 +858,7 @@ private theorem unit_midpoint_spec {V : Set V3} {E : Set (Set V3)}
         have h1 : r ≤ δm / (2 * ‖crossV d.1 d.2‖) := min_le_left _ _
         have h2 : δm / (2 * ‖crossV d.1 d.2‖) * ‖crossV d.1 d.2‖ = δm / 2 := by field_simp
         nlinarith only [h1, h2, hcr_pos, hδm]
-      · show 0 < dotV (crossV d.1 d.2) (z + r • crossV d.1 d.2)
+      · change 0 < dotV (crossV d.1 d.2) (z + r • crossV d.1 d.2)
         simp only [z, m, dotV_add_right, dotV_smul_right, crossV_dot_self_left,
           crossV_dot_self_right, add_zero, mul_zero, zero_add]
         exact mul_pos hr (dotV_self_pos hcr)
@@ -858,24 +869,16 @@ private theorem unit_midpoint_spec {V : Set V3} {E : Set (Set V3)}
       nlinarith only [h1, h2, hcr_pos, hε]
   exact ⟨z, hdz, hz_gt, hz_ge, hz_cl, hz_notU⟩
 
-/-- **Claim 2c (Single-Face Bijection via Clopenness on `ℝ → ∂U ∩ S²`)**:
-For every connected component `U` of `yfan 0 V E`, `FU = {d ∈ dart1OfFan V E | compOfDart hfan d =
-U}`
-is a SINGLE face `f ∈ (hypermapOfFan 0 V E hfan).faceSet`, and `U = faceCone f`! -/
-theorem component_eq_unique_faceCone {V : Set V3} {E : Set (Set V3)}
-    (hfan : FAN 0 V E) (hcard : ∀ v ∈ V, 1 < (setOfEdge v V E).ncard) (h80 : fan80 0 V E)
-    {U : Set V3} (hU : U ∈ topologicalComponentYfan 0 V E) :
-    ∃ f ∈ (hypermapOfFan 0 V E hfan).faceSet,
-      {d ∈ dart1OfFan V E | compOfDart hfan d = U} = f ∧ U = faceCone f := by
-  set H := hypermapOfFan 0 V E hfan
+private theorem boundarySweep_of_halfSpaces {V : Set V3} {E : Set (Set V3)}
+    (hfan : FAN 0 V E) (hcard : ∀ v ∈ V, 1 < (setOfEdge v V E).ncard)
+    {U : Set V3} (hU : U ∈ topologicalComponentYfan 0 V E)
+    (d0 : V3 × V3) (hd0 : d0 ∈ dart1OfFan V E) (hcd0 : compOfDart hfan d0 = U)
+    (hU_eq : U = ⋂ d ∈ {d ∈ dart1OfFan V E | compOfDart hfan d = U}, halfSpace d) :
+    ∃ p0 ∈ U, ∃ Φ : ℝ → V3, Continuous Φ ∧
+      (∀ θ, Φ θ ∈ closure U ∧ Φ θ ∈ xfan 0 V E) ∧
+      (∀ z ∈ closure U, z ∉ U → dotV z z = 1 → ∃ θ, Φ θ = z) ∧
+      (∀ θ, dotV (Φ θ) (Φ θ) = 1) := by
   set FU : Set (V3 × V3) := {d ∈ dart1OfFan V E | compOfDart hfan d = U}
-  obtain ⟨⟨d0, hd0, hcd0⟩, hU_eq⟩ := component_eq_iInter_FU hfan hcard h80 hU
-  have hd0_H : d0 ∈ H.darts := (finite_dart1_fan hfan).mem_toFinset.mpr hd0
-  set f : Set (V3 × V3) := H.face d0
-  have hf_mem : f ∈ H.faceSet := ⟨d0, hd0_H, rfl⟩
-  have hf_sub_FU : f ⊆ FU := fun d hd =>
-    ⟨(face_mem_dart hfan hf_mem hd).2,
-     (compOfDart_eq_of_mem_face hfan hcard h80 hd0_H hd).trans hcd0⟩
   have hU_sub : U ⊆ yfan 0 V E := by
     obtain ⟨b0, _, rfl⟩ := hU; exact connectedComponentIn_subset (yfan 0 V E) b0
   obtain ⟨p, hpU⟩ : U.Nonempty := by obtain ⟨b0, hb0, rfl⟩ := hU; exact ⟨b0,
@@ -1049,6 +1052,38 @@ theorem component_eq_unique_faceCone {V : Set V3} {E : Set (Set V3)}
       have h := hcot_tθ θ; rw [hsin_val, hM_eq] at h
       exact mul_right_cancel₀ hρ_pos.ne' ((div_eq_div_iff hρ_pos.ne' hρ_pos.ne').mp h)
     exact ⟨θ, by simp only [Φ, hcos_val, hsin_val, hz_u]⟩
+  have hΦ_unit : ∀ θ, dotV (Φ θ) (Φ θ) = 1 := fun θ => by
+    simp only [Φ, u, dotV_add_left, dotV_add_right, dotV_smul_left, dotV_smul_right,
+      dp0, d11, d22, d12, d21, d13, d23, dotV_comm p0 e1, dotV_comm p0 e2]
+    linear_combination Real.sin (tθ θ) ^ 2 * Real.sin_sq_add_cos_sq θ +
+      Real.sin_sq_add_cos_sq (tθ θ)
+  exact ⟨p0, hp0U, Φ, hΦ_cont, hΦ_cl_xf, hΦ_surj, hΦ_unit⟩
+
+/-- **Claim 2c (Single-Face Bijection via Clopenness on `ℝ → ∂U ∩ S²`)**:
+For every connected component `U` of `yfan 0 V E`, `FU = {d ∈ dart1OfFan V E | compOfDart hfan d =
+U}`
+is a SINGLE face `f ∈ (hypermapOfFan 0 V E hfan).faceSet`, and `U = faceCone f`! -/
+theorem component_eq_unique_faceCone {V : Set V3} {E : Set (Set V3)}
+    (hfan : FAN 0 V E) (hcard : ∀ v ∈ V, 1 < (setOfEdge v V E).ncard) (h80 : fan80 0 V E)
+    {U : Set V3} (hU : U ∈ topologicalComponentYfan 0 V E) :
+    ∃ f ∈ (hypermapOfFan 0 V E hfan).faceSet,
+      {d ∈ dart1OfFan V E | compOfDart hfan d = U} = f ∧ U = faceCone f := by
+  set H := hypermapOfFan 0 V E hfan
+  set FU : Set (V3 × V3) := {d ∈ dart1OfFan V E | compOfDart hfan d = U}
+  obtain ⟨⟨d0, hd0, hcd0⟩, hU_eq⟩ := component_eq_iInter_FU hfan hcard h80 hU
+  have hd0_H : d0 ∈ H.darts := (finite_dart1_fan hfan).mem_toFinset.mpr hd0
+  set f : Set (V3 × V3) := H.face d0
+  have hf_mem : f ∈ H.faceSet := ⟨d0, hd0_H, rfl⟩
+  have hf_sub_FU : f ⊆ FU := fun d hd =>
+    ⟨(face_mem_dart hfan hf_mem hd).2,
+     (compOfDart_eq_of_mem_face hfan hcard h80 hd0_H hd).trans hcd0⟩
+  obtain ⟨p0, hp0U, Φ, hΦ_cont, hΦ_cl_xf, hΦ_surj, hΦ_unit⟩ :=
+    boundarySweep_of_halfSpaces hfan hcard hU d0 hd0 hcd0 hU_eq
+  have hp0_pos : ∀ d ∈ FU, 0 < dotV (crossV d.1 d.2) p0 := fun d hd =>
+    Set.mem_iInter₂.mp (hU_eq ▸ hp0U) d hd
+  have hcl_nonneg : ∀ d ∈ FU, ∀ y ∈ closure U, 0 ≤ dotV (crossV d.1 d.2) y := fun d hd _ hy =>
+    closure_minimal (fun x hx => le_of_lt (Set.mem_iInter₂.mp (hU_eq ▸ hx) d hd))
+      (isClosed_le continuous_const (dotV_continuous_right _)) hy
   set Af : Set V3 := ⋃ d ∈ f, affGe ({0} : Set V3) {d.1, d.2}
   set Sf : Set ℝ := {θ : ℝ | Φ θ ∈ Af}
   -- 1. `Sf` is nonempty (unit midpoint of `d0 ∈ f`).
@@ -1071,11 +1106,7 @@ theorem component_eq_unique_faceCone {V : Set V3} {E : Set (Set V3)}
     have hnc := hfan.2.2.2.2.1 _ hd1
     obtain ⟨a, b, ha, hb, hzeq⟩ := (mem_affGe_zero_pair_iff hnc).mp hz_ge
     have hz_ne0 : z ≠ 0 := fun h0 => by
-      have hd : dotV z z = 1 := by
-        simp only [z, Φ, u, dotV_add_left, dotV_add_right, dotV_smul_left, dotV_smul_right,
-          dp0, d11, d22, d12, d21, d13, d23, dotV_comm p0 e1, dotV_comm p0 e2]
-        linear_combination Real.sin (tθ θ) ^ 2 * Real.sin_sq_add_cos_sq θ + Real.sin_sq_add_cos_sq
-          (tθ θ)
+      have hd : dotV z z = 1 := hΦ_unit θ
       rw [h0, dotV_zero_left] at hd; norm_num at hd
     have hvertex : ∀ {d' : V3 × V3} {c : ℝ}, d' ∈ f → 0 < c → z = c • d'.1 →
         ∃ W : Set V3, IsOpen W ∧ z ∈ W ∧ W ∩ closure U ∩ xfan 0 V E ⊆ Af := by
@@ -1183,8 +1214,10 @@ theorem component_eq_unique_faceCone {V : Set V3} {E : Set (Set V3)}
       have hp1 := hp0_pos d' hd'; have hp2 := hp0_pos d (hf_sub_FU hd_f)
       rw [hswap, crossV_anticomm, dotV_neg_left] at hp1; linarith
     · exact absurd (h1.trans h2.symm) hne') hf_sub_FU
-  exact ⟨f, hf_mem, hFU_eq_f, hU_eq.trans (by change ⋂ d ∈ FU, halfSpace d = faceCone f; rw
-    [hFU_eq_f]; rfl)⟩
+  exact ⟨f, hf_mem, hFU_eq_f, hU_eq.trans (by
+    change ⋂ d ∈ FU, halfSpace d = faceCone f
+    rw [hFU_eq_f]
+    rfl)⟩
 
 /-- **Degree-1 Face-Cone Bijection (`conformingBijectionFan` & `conformingHalfSpaceFan`)**:
 `f ↦ faceCone f` is a bijection between `(hypermapOfFan 0 V E hfan).faceSet` and
@@ -1348,10 +1381,10 @@ theorem face_vertex_strict_pos {V : Set V3} {E : Set (Set V3)}
         have h1 : r ≤ δ / (2 * ‖u‖) := min_le_left _ _
         have h2 : δ / (2 * ‖u‖) * ‖u‖ = δ / 2 := by field_simp
         nlinarith only [h1, h2, hu_pos, hδ]
-      · show 0 < dotV (crossV d.1 d.2) (d.1 + r • (d.2 + z))
+      · change 0 < dotV (crossV d.1 d.2) (d.1 + r • (d.2 + z))
         rw [dotV_add_right, dotV_smul_right, dotV_add_right, crossV_dot_self_left,
           crossV_dot_self_right, zero_add, zero_add]; exact mul_pos hr hdot1
-      · show 0 < dotV (crossV z d.1) (d.1 + r • (d.2 + z))
+      · change 0 < dotV (crossV z d.1) (d.1 + r • (d.2 + z))
         rw [dotV_add_right, dotV_smul_right, dotV_add_right, crossV_dot_self_right,
           crossV_dot_self_left, add_zero, zero_add]; exact mul_pos hr hdot2
     · rw [dist_eq_norm, show d.1 - (d.1 + r • u) = -(r • u) by abel, norm_neg, norm_smul,
@@ -1380,7 +1413,9 @@ theorem face_vertex_strict_pos {V : Set V3} {E : Set (Set V3)}
     have hemp : ({d2.1} ∩ {d1.1, d1.2} : Set V3) = ∅ := by
       ext z; simp only [Set.mem_inter_iff, Set.mem_singleton_iff, Set.mem_insert_iff,
         Set.mem_empty_iff_false, iff_false]
-      rintro ⟨hz, h1 | h2⟩; exact hne1 (hz.symm.trans h1); exact hne2 (hz.symm.trans h2)
+      rintro ⟨hz, h1 | h2⟩
+      · exact hne1 (hz.symm.trans h1)
+      · exact hne2 (hz.symm.trans h2)
     have hmem0 : d2.1 ∈ affGe ({0} : Set V3) ∅ :=
       hemp ▸ (hfan.2.2.2.2.2 {d2.1} (Or.inr ⟨d2.1, hv2, rfl⟩) {d1.1, d1.2} (Or.inl hd11)) ▸
         ⟨hmem2, (mem_affGe_zero_pair_iff hnc1).mpr ⟨a, b, ha, hb, hexp⟩⟩

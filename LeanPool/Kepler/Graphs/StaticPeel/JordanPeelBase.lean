@@ -1096,4 +1096,24 @@ theorem embeds_holes_nil_iso {P : PeelState} {L : fgraph ℕ} {hL : GoodList L}
     obtain ⟨fv, hfv, hvfv⟩ := hv
     exact hemb.inj (hemb.finals_verts fu hfu u hufu) (hemb.finals_verts fv hfv v hvfv) huv
 
+/-- The vertex list contains each vertex exactly once. -/
+theorem vertsF_nodup (L : fgraph ℕ) : (vertsF L).Nodup := by
+  unfold vertsF
+  have hloop : ∀ (l acc : List ℕ), acc.Nodup → (List.eraseDupsBy.loop (· == ·) l acc).Nodup := by
+    intro l; induction l with
+    | nil =>
+      intro acc hacc
+      simpa [List.eraseDupsBy.loop] using List.nodup_reverse.mpr hacc
+    | cons a rest ih =>
+      intro acc hacc
+      unfold List.eraseDupsBy.loop
+      split
+      · exact ih acc hacc
+      · rename_i hnot
+        refine ih (a :: acc) (List.nodup_cons.mpr ⟨fun ha => ?_, hacc⟩)
+        have htrue : (acc.any fun x2 => a == x2) = true := List.any_eq_true.mpr ⟨a, ha,
+          beq_self_eq_true a⟩
+        exact Bool.noConfusion (hnot.symm.trans htrue)
+  simpa [List.eraseDups, List.eraseDupsBy] using hloop L.flatten [] List.nodup_nil
+
 end Kepler.Text.Tame.Static

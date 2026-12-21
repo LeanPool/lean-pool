@@ -613,6 +613,9 @@ public import LeanPool.Kepler.Nli.Core.Monotone
 public import LeanPool.Kepler.Nli.Engines.AnalyticBase56.Core
 public import LeanPool.Kepler.Nli.Engines.AnalyticBase56.GeomSound
 public import LeanPool.Kepler.Nli.Engines.AnalyticBase56.SoundBase
+public import LeanPool.Kepler.Nli.Engines.AnalyticBase56.SoundCalculus
+public import LeanPool.Kepler.Nli.Engines.AnalyticBase56.SoundEnclosures
+public import LeanPool.Kepler.Nli.Engines.AnalyticBase56.SoundOperations
 public import LeanPool.Kepler.Nli.Engines.BernPoly.Core
 public import LeanPool.Kepler.Nli.Engines.BernPoly.Subbox
 public import LeanPool.Kepler.Nli.Engines.BoxQRCore

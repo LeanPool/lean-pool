@@ -180,7 +180,7 @@ theorem m0_y1pin_d1_p0_ok0 : checkRestTreeAnalytic56 m0_y1pin_d1_dags [.rad2Gt2]
 
   checkRestTreeAnalytic56_v4Split_eq m0_y1pin_d1_p0_b1 m0_y1pin_d1_p0_b15 m0_y1pin_d1_p0_b18 m0_y1pin_d1_p0_b19 m0_y1pin_d1_p0_b20 m0_y1pin_d1_p0_b21 m0_y1pin_d1_p0_b22 (by decide +kernel) m0_y1pin_d1_p0_ok1 m0_y1pin_d1_p0_ok15 m0_y1pin_d1_p0_ok18 m0_y1pin_d1_p0_ok19 m0_y1pin_d1_p0_ok20 m0_y1pin_d1_p0_ok21 m0_y1pin_d1_p0_ok22
 @[expose] noncomputable def m0_y1pin_d1_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
-@[expose] noncomputable abbrev m0_y1pin_d1_tree : RestTree := m0_y1pin_d1_p0_t0
+noncomputable abbrev m0_y1pin_d1_tree : RestTree := m0_y1pin_d1_p0_t0
 theorem m0_y1pin_d1_ok : checkRestTreeAnalytic56 m0_y1pin_d1_dags [.rad2Gt2] [] .v4 m0_y1pin_d1_box
     m0_y1pin_d1_tree = true :=
   m0_y1pin_d1_p0_ok0
@@ -518,7 +518,7 @@ theorem m1_pnone_f2356_p0_ok0 : checkRestTreeAnalytic56 m1_pnone_f2356_dags [.ra
 
   checkRestTreeAnalytic56_v4Split_eq m1_pnone_f2356_p0_b1 m1_pnone_f2356_p0_b29 m1_pnone_f2356_p0_b44 m1_pnone_f2356_p0_b45 m1_pnone_f2356_p0_b46 m1_pnone_f2356_p0_b47 m1_pnone_f2356_p0_b48 (by decide +kernel) m1_pnone_f2356_p0_ok1 m1_pnone_f2356_p0_ok29 m1_pnone_f2356_p0_ok44 m1_pnone_f2356_p0_ok45 m1_pnone_f2356_p0_ok46 m1_pnone_f2356_p0_ok47 m1_pnone_f2356_p0_ok48
 @[expose] noncomputable def m1_pnone_f2356_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
-@[expose] noncomputable abbrev m1_pnone_f2356_tree : RestTree := m1_pnone_f2356_p0_t0
+noncomputable abbrev m1_pnone_f2356_tree : RestTree := m1_pnone_f2356_p0_t0
 theorem m1_pnone_f2356_ok : checkRestTreeAnalytic56 m1_pnone_f2356_dags [.rad2Gt2] [] .v4
     m1_pnone_f2356_box m1_pnone_f2356_tree = true :=
   m1_pnone_f2356_p0_ok0
@@ -801,7 +801,7 @@ theorem m1_p2_f356_p0_ok0 : checkRestTreeAnalytic56 m1_p2_f356_dags [.rad2Gt2] [
 
   checkRestTreeAnalytic56_bisect_eq m1_p2_f356_p0_b1 m1_p2_f356_p0_b30 (by decide +kernel) m1_p2_f356_p0_ok1 m1_p2_f356_p0_ok30
 @[expose] noncomputable def m1_p2_f356_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
-@[expose] noncomputable abbrev m1_p2_f356_tree : RestTree := m1_p2_f356_p0_t0
+noncomputable abbrev m1_p2_f356_tree : RestTree := m1_p2_f356_p0_t0
 theorem m1_p2_f356_ok : checkRestTreeAnalytic56 m1_p2_f356_dags [.rad2Gt2] [] .v4 m1_p2_f356_box
     m1_p2_f356_tree = true :=
   m1_p2_f356_p0_ok0
@@ -852,7 +852,7 @@ theorem m1_p23_f56_p0_ok0 : checkRestTreeAnalytic56 m1_p23_f56_dags [.rad2Gt2] [
 
   checkRestTreeAnalytic56_z2Split_eq m1_p23_f56_p0_b1 m1_p23_f56_p0_b5 m1_p23_f56_p0_b6 (by decide +kernel) m1_p23_f56_p0_ok1 m1_p23_f56_p0_ok5 m1_p23_f56_p0_ok6
 @[expose] noncomputable def m1_p23_f56_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
-@[expose] noncomputable abbrev m1_p23_f56_tree : RestTree := m1_p23_f56_p0_t0
+noncomputable abbrev m1_p23_f56_tree : RestTree := m1_p23_f56_p0_t0
 theorem m1_p23_f56_ok : checkRestTreeAnalytic56 m1_p23_f56_dags [.rad2Gt2] [] .v4 m1_p23_f56_box
     m1_p23_f56_tree = true :=
   m1_p23_f56_p0_ok0
@@ -908,7 +908,7 @@ theorem m1_p25_f36_p0_ok0 : checkRestTreeAnalytic56 m1_p25_f36_dags [.rad2Gt2] [
 
   checkRestTreeAnalytic56_z2Split_eq m1_p25_f36_p0_b1 m1_p25_f36_p0_b5 m1_p25_f36_p0_b6 (by decide +kernel) m1_p25_f36_p0_ok1 m1_p25_f36_p0_ok5 m1_p25_f36_p0_ok6
 @[expose] noncomputable def m1_p25_f36_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
-@[expose] noncomputable abbrev m1_p25_f36_tree : RestTree := m1_p25_f36_p0_t0
+noncomputable abbrev m1_p25_f36_tree : RestTree := m1_p25_f36_p0_t0
 theorem m1_p25_f36_ok : checkRestTreeAnalytic56 m1_p25_f36_dags [.rad2Gt2] [] .v4 m1_p25_f36_box
     m1_p25_f36_tree = true :=
   m1_p25_f36_p0_ok0
@@ -962,7 +962,7 @@ theorem m1_p26_f35_p0_ok0 : checkRestTreeAnalytic56 m1_p26_f35_dags [.rad2Gt2] [
 
   checkRestTreeAnalytic56_z2Split_eq m1_p26_f35_p0_b1 m1_p26_f35_p0_b5 m1_p26_f35_p0_b6 (by decide +kernel) m1_p26_f35_p0_ok1 m1_p26_f35_p0_ok5 m1_p26_f35_p0_ok6
 @[expose] noncomputable def m1_p26_f35_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩⟩
-@[expose] noncomputable abbrev m1_p26_f35_tree : RestTree := m1_p26_f35_p0_t0
+noncomputable abbrev m1_p26_f35_tree : RestTree := m1_p26_f35_p0_t0
 theorem m1_p26_f35_ok : checkRestTreeAnalytic56 m1_p26_f35_dags [.rad2Gt2] [] .v4 m1_p26_f35_box
     m1_p26_f35_tree = true :=
   m1_p26_f35_p0_ok0
@@ -990,7 +990,7 @@ theorem m1_p235_f6_p0_ok0 : checkRestTreeAnalytic56 m1_p235_f6_dags [.rad2Gt2] [
 
   checkRestTreeAnalytic56_bisect_eq m1_p235_f6_p0_b1 m1_p235_f6_p0_b2 (by decide +kernel) m1_p235_f6_p0_ok1 m1_p235_f6_p0_ok2
 @[expose] noncomputable def m1_p235_f6_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
-@[expose] noncomputable abbrev m1_p235_f6_tree : RestTree := m1_p235_f6_p0_t0
+noncomputable abbrev m1_p235_f6_tree : RestTree := m1_p235_f6_p0_t0
 theorem m1_p235_f6_ok : checkRestTreeAnalytic56 m1_p235_f6_dags [.rad2Gt2] [] .v4 m1_p235_f6_box
     m1_p235_f6_tree = true :=
   m1_p235_f6_p0_ok0
@@ -1196,7 +1196,7 @@ theorem m1_p2356_fbase_p0_ok0 : checkRestTreeAnalytic56 m1_p2356_fbase_dags [.ra
 
   checkRestTreeAnalytic56_bisect_eq m1_p2356_fbase_p0_b1 m1_p2356_fbase_p0_b16 (by decide +kernel) m1_p2356_fbase_p0_ok1 m1_p2356_fbase_p0_ok16
 @[expose] noncomputable def m1_p2356_fbase_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
-@[expose] noncomputable abbrev m1_p2356_fbase_tree : RestTree := m1_p2356_fbase_p0_t0
+noncomputable abbrev m1_p2356_fbase_tree : RestTree := m1_p2356_fbase_p0_t0
 theorem m1_p2356_fbase_ok : checkRestTreeAnalytic56 m1_p2356_fbase_dags [.rad2Gt2] [] .v4
     m1_p2356_fbase_box m1_p2356_fbase_tree = true :=
   m1_p2356_fbase_p0_ok0

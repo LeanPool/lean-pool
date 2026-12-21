@@ -54,7 +54,7 @@ noncomputable def evalIxEtaAJ (box : SBox56) : SJet56 :=
      .zero, .zero, .zero, .zero, .zero, .zero, .zero, .zero, .zero, .zero, .zero, .zero,
      hijOf Y2 Y0 X1, hijOf Y2 Y1 X0, .zero, .zero, .zero, hiiOf X2 X0 X1⟩⟩
 
-@[expose] noncomputable def checkIxDisjTree (m1 : Bool) (cC : QR) (symPairs : List (Fin 6 × Fin 6)) :
+noncomputable def checkIxDisjTree (m1 : Bool) (cC : QR) (symPairs : List (Fin 6 × Fin 6)) :
     CBox6 → LpTreeL2Plus → Bool
   | cur, .disj 0 (.k2t _ sqrts) =>
       Bool.casesOn (boxValidB cur.lo cur.hi) false

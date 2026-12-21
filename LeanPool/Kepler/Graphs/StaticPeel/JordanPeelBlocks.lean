@@ -516,7 +516,8 @@ theorem applyContacts_master
           rw [List.getElem_append_right (by omega)]
           have h0 : t - (F_rot.take (lastJ + 1) ++ (F_rot.drop (lastJ + 1)).take p).length = 0 := by
             omega
-          rw [getElem_eq_of_eqI _ (by simp) h0]; simp; exact getElem_eq_of_eqI hj_lt _ hteq.symm
+          rw [getElem_eq_of_eqI _ (by simp) h0]
+          exact getElem_eq_of_eqI hj_lt _ hteq.symm
     have hlt' : ∀ v ∈ faceAcc ++ freshRange nextV p ++ [C.getD ci 0],
         v < nv + (freshIndices cs_all (j + 1)).length := by
       intro v hv
@@ -909,7 +910,7 @@ theorem block_fresh_vertex {L : fgraph ℕ} {hL : GoodList L}
     obtain ⟨t, ht, rfl⟩ := List.mem_map.mp hx
     have ht' : t < deg - 1 := List.mem_range.mp ht
     have hxm : ((HL L hL).nodeMap.symm ^ (t + 1)) qj ∈ (HL L hL).node qj := by
-      show _ ∈ orbitMap (HL L hL).nodeMap qj
+      change _ ∈ orbitMap (HL L hL).nodeMap qj
       rw [← (HL L hL).nodeMap_permutes.orbitMap_symm qj]; exact ⟨t + 1, rfl⟩
     have hxL : ((HL L hL).nodeMap.symm ^ (t + 1)) qj ∈ listOfDarts L :=
       (mem_darts_HL_iff hL).mp ((HL L hL).node_subset_darts hqj_D hxm)

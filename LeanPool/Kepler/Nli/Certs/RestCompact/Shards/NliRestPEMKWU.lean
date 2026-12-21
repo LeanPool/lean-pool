@@ -1606,7 +1606,7 @@ theorem pem_cos_bandC_p0_ok0 : checkRestTreeAnalytic56 pem_cos_bandC_dags [.rad2
   checkRestTreeAnalytic56_bisect_eq pem_cos_bandC_p0_b1 pem_cos_bandC_p0_b2 (by decide +kernel) pem_cos_bandC_p0_ok1 pem_cos_bandC_p0_ok2
 
 @[expose] noncomputable def pem_g3_ge208_m1_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(43 : Int), 19⟩⟩
-@[expose] noncomputable abbrev pem_g3_ge208_m1_tree : RestTree := Kepler.Nli.RestCompact.Shards.nliRestPEMKWU_S00.pem_g3_ge208_m1_p0_t0
+noncomputable abbrev pem_g3_ge208_m1_tree : RestTree := Kepler.Nli.RestCompact.Shards.nliRestPEMKWU_S00.pem_g3_ge208_m1_p0_t0
 theorem pem_g3_ge208_m1_ok : checkGamma3fTree true ⟨(1 : Int), 124⟩ ⟨(-19 : Int), 1999⟩ [.eta126Gt]
     [] .id pem_g3_ge208_m1_box pem_g3_ge208_m1_tree = true :=
   Kepler.Nli.RestCompact.Shards.nliRestPEMKWU_S00.pem_g3_ge208_m1_p0_ok0
@@ -1615,7 +1615,7 @@ theorem pem_g3_ge208_m1_ok_any : checkGamma3fTree true ⟨(1 : Int), 124⟩ ⟨(
   pem_g3_ge208_m1_ok
 
 @[expose] noncomputable def pem_g3_ge208_m0_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(43 : Int), 19⟩⟩
-@[expose] noncomputable abbrev pem_g3_ge208_m0_tree : RestTree := pem_g3_ge208_m0_p0_t0
+noncomputable abbrev pem_g3_ge208_m0_tree : RestTree := pem_g3_ge208_m0_p0_t0
 theorem pem_g3_ge208_m0_ok : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-19 : Int), 1999⟩ [.eta126Gt]
     [] .id pem_g3_ge208_m0_box pem_g3_ge208_m0_tree = true :=
   pem_g3_ge208_m0_p0_ok0
@@ -1624,7 +1624,7 @@ theorem pem_g3_ge208_m0_ok_any : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨
   pem_g3_ge208_m0_ok
 
 @[expose] noncomputable def pem_g3_ge215_m1_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
-@[expose] noncomputable abbrev pem_g3_ge215_m1_tree : RestTree := pem_g3_ge215_m1_p0_t0
+noncomputable abbrev pem_g3_ge215_m1_tree : RestTree := pem_g3_ge215_m1_p0_t0
 theorem pem_g3_ge215_m1_ok : checkGamma3fTree true ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt]
     [] .id pem_g3_ge215_m1_box pem_g3_ge215_m1_tree = true :=
   pem_g3_ge215_m1_p0_ok0
@@ -1633,7 +1633,7 @@ theorem pem_g3_ge215_m1_ok_any : checkGamma3fTree true ⟨(1 : Int), 124⟩ ⟨(
   pem_g3_ge215_m1_ok
 
 @[expose] noncomputable def pem_g3_ge215_m0_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
-@[expose] noncomputable abbrev pem_g3_ge215_m0_tree : RestTree := Kepler.Nli.RestCompact.Shards.nliRestPEMKWU_S00.pem_g3_ge215_m0_p0_t0
+noncomputable abbrev pem_g3_ge215_m0_tree : RestTree := Kepler.Nli.RestCompact.Shards.nliRestPEMKWU_S00.pem_g3_ge215_m0_p0_t0
 theorem pem_g3_ge215_m0_ok : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_box pem_g3_ge215_m0_tree = true :=
   Kepler.Nli.RestCompact.Shards.nliRestPEMKWU_S00.pem_g3_ge215_m0_p0_ok0
@@ -1642,19 +1642,19 @@ theorem pem_g3_ge215_m0_ok_any : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨
   pem_g3_ge215_m0_ok
 
 @[expose] noncomputable def pem_cos_bandA_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(101 : Int), 49⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(101 : Int), 49⟩ ⟨(22627417 : Int), 7999999⟩⟩
-@[expose] noncomputable abbrev pem_cos_bandA_tree : RestTree := Kepler.Nli.RestCompact.Shards.nliRestPEMKWU_S00.pem_cos_bandA_p0_t0
+noncomputable abbrev pem_cos_bandA_tree : RestTree := Kepler.Nli.RestCompact.Shards.nliRestPEMKWU_S00.pem_cos_bandA_p0_t0
 theorem pem_cos_bandA_ok : checkRestTreeAnalytic56 pem_cos_bandA_dags [.rad2Lt2, .eta126Gt2,
     .eta126Lt, .eta135Gt] [] .z2_15_24 pem_cos_bandA_box pem_cos_bandA_tree = true :=
   Kepler.Nli.RestCompact.Shards.nliRestPEMKWU_S00.pem_cos_bandA_p0_ok0
 
 @[expose] noncomputable def pem_cos_bandB_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(52 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(52 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩⟩
-@[expose] noncomputable abbrev pem_cos_bandB_tree : RestTree := Kepler.Nli.RestCompact.Shards.nliRestPEMKWU_S00.pem_cos_bandB_p0_t0
+noncomputable abbrev pem_cos_bandB_tree : RestTree := Kepler.Nli.RestCompact.Shards.nliRestPEMKWU_S00.pem_cos_bandB_p0_t0
 theorem pem_cos_bandB_ok : checkRestTreeAnalytic56 pem_cos_bandB_dags [.rad2Lt2, .eta126Gt2,
     .eta126Lt, .eta135Gt] [] .id pem_cos_bandB_box pem_cos_bandB_tree = true :=
   Kepler.Nli.RestCompact.Shards.nliRestPEMKWU_S00.pem_cos_bandB_p0_ok0
 
 @[expose] noncomputable def pem_cos_bandC_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(52 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(43 : Int), 19⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(43 : Int), 19⟩ ⟨(22627417 : Int), 7999999⟩⟩
-@[expose] noncomputable abbrev pem_cos_bandC_tree : RestTree := pem_cos_bandC_p0_t0
+noncomputable abbrev pem_cos_bandC_tree : RestTree := pem_cos_bandC_p0_t0
 theorem pem_cos_bandC_ok : checkRestTreeAnalytic56 pem_cos_bandC_dags [.rad2Lt2, .eta126Gt2,
     .eta126Lt, .eta135Gt] [] .id pem_cos_bandC_box pem_cos_bandC_tree = true :=
   pem_cos_bandC_p0_ok0

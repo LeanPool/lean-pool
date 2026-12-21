@@ -1768,7 +1768,7 @@ theorem cos_dih_gt_107_p0_ok0 : checkRestTreeAnalytic56 cos_dih_gt_107_dags [.ra
   checkRestTreeAnalytic56_bisect_eq cos_dih_gt_107_p0_b1 cos_dih_gt_107_p0_b18 (by decide +kernel) cos_dih_gt_107_p0_ok1 cos_dih_gt_107_p0_ok18
 
 @[expose] noncomputable def g3fun_m1_lo_202_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(503 : Int), 199⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩⟩
-@[expose] noncomputable abbrev g3fun_m1_lo_202_tree : RestTree := g3fun_m1_lo_202_p0_t0
+noncomputable abbrev g3fun_m1_lo_202_tree : RestTree := g3fun_m1_lo_202_p0_t0
 theorem g3fun_m1_lo_202_ok : checkGamma3fTree true ⟨(1 : Int), 124⟩ ⟨(-3 : Int), 4999⟩ [.eta126Gt]
     [] .z2_15_24 g3fun_m1_lo_202_box g3fun_m1_lo_202_tree = true :=
   g3fun_m1_lo_202_p0_ok0
@@ -1777,7 +1777,7 @@ theorem g3fun_m1_lo_202_ok_any : checkGamma3fTree true ⟨(1 : Int), 124⟩ ⟨(
   g3fun_m1_lo_202_ok
 
 @[expose] noncomputable def g3fun_m1_md_202_box : CBox6 := ⟨vec6 ⟨(503 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩⟩
-@[expose] noncomputable abbrev g3fun_m1_md_202_tree : RestTree := g3fun_m1_md_202_p0_t0
+noncomputable abbrev g3fun_m1_md_202_tree : RestTree := g3fun_m1_md_202_p0_t0
 theorem g3fun_m1_md_202_ok : checkGamma3fTree true ⟨(1 : Int), 124⟩ ⟨(-9 : Int), 49999⟩ [.eta126Gt]
     [] .z2_15_24 g3fun_m1_md_202_box g3fun_m1_md_202_tree = true :=
   g3fun_m1_md_202_p0_ok0
@@ -1786,7 +1786,7 @@ theorem g3fun_m1_md_202_ok_any : checkGamma3fTree true ⟨(1 : Int), 124⟩ ⟨(
   g3fun_m1_md_202_ok
 
 @[expose] noncomputable def g3fun_m0_md_202_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1263 : Int), 499⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩⟩
-@[expose] noncomputable abbrev g3fun_m0_md_202_tree : RestTree := Kepler.Nli.RestCompact.Shards.SH_GAMMA23_KIT_S00.g3fun_m0_md_202_p0_t0
+noncomputable abbrev g3fun_m0_md_202_tree : RestTree := Kepler.Nli.RestCompact.Shards.SH_GAMMA23_KIT_S00.g3fun_m0_md_202_p0_t0
 theorem g3fun_m0_md_202_ok : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-9 : Int), 49999⟩ [.eta126Gt]
     [] .z2_15_24 g3fun_m0_md_202_box g3fun_m0_md_202_tree = true :=
   Kepler.Nli.RestCompact.Shards.SH_GAMMA23_KIT_S00.g3fun_m0_md_202_p0_ok0
@@ -1795,7 +1795,7 @@ theorem g3fun_m0_md_202_ok_any : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨
   g3fun_m0_md_202_ok
 
 @[expose] noncomputable def g3fun_m0_hi_202_box : CBox6 := ⟨vec6 ⟨(1263 : Int), 499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩⟩
-@[expose] noncomputable abbrev g3fun_m0_hi_202_tree : RestTree := Kepler.Nli.RestCompact.Shards.SH_GAMMA23_KIT_S00.g3fun_m0_hi_202_p0_t0
+noncomputable abbrev g3fun_m0_hi_202_tree : RestTree := Kepler.Nli.RestCompact.Shards.SH_GAMMA23_KIT_S00.g3fun_m0_hi_202_p0_t0
 theorem g3fun_m0_hi_202_ok : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-1 : Int), 1999⟩ [.eta126Gt]
     [] .z2_15_24 g3fun_m0_hi_202_box g3fun_m0_hi_202_tree = true :=
   Kepler.Nli.RestCompact.Shards.SH_GAMMA23_KIT_S00.g3fun_m0_hi_202_p0_ok0
@@ -1804,7 +1804,7 @@ theorem g3fun_m0_hi_202_ok_any : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨
   g3fun_m0_hi_202_ok
 
 @[expose] noncomputable def g3fun_m1_md2008_box : CBox6 := ⟨vec6 ⟨(503 : Int), 199⟩ ⟨(251 : Int), 124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩⟩
-@[expose] noncomputable abbrev g3fun_m1_md2008_tree : RestTree := Kepler.Nli.RestCompact.Shards.SH_GAMMA23_KIT_S00.g3fun_m1_md2008_p0_t0
+noncomputable abbrev g3fun_m1_md2008_tree : RestTree := Kepler.Nli.RestCompact.Shards.SH_GAMMA23_KIT_S00.g3fun_m1_md2008_p0_t0
 theorem g3fun_m1_md2008_ok : checkGamma3fTree true ⟨(1 : Int), 124⟩ ⟨(-1 : Int), 1249⟩ [.eta126Gt]
     [] .id g3fun_m1_md2008_box g3fun_m1_md2008_tree = true :=
   Kepler.Nli.RestCompact.Shards.SH_GAMMA23_KIT_S00.g3fun_m1_md2008_p0_ok0
@@ -1813,7 +1813,7 @@ theorem g3fun_m1_md2008_ok_any : checkGamma3fTree true ⟨(1 : Int), 124⟩ ⟨(
   g3fun_m1_md2008_ok
 
 @[expose] noncomputable def g3fun_m0_md2008_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(251 : Int), 124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1263 : Int), 499⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩⟩
-@[expose] noncomputable abbrev g3fun_m0_md2008_tree : RestTree := Kepler.Nli.RestCompact.Shards.SH_GAMMA23_KIT_S00.g3fun_m0_md2008_p0_t0
+noncomputable abbrev g3fun_m0_md2008_tree : RestTree := Kepler.Nli.RestCompact.Shards.SH_GAMMA23_KIT_S00.g3fun_m0_md2008_p0_t0
 theorem g3fun_m0_md2008_ok : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-1 : Int), 1249⟩ [.eta126Gt]
     [] .id g3fun_m0_md2008_box g3fun_m0_md2008_tree = true :=
   Kepler.Nli.RestCompact.Shards.SH_GAMMA23_KIT_S00.g3fun_m0_md2008_p0_ok0
@@ -1822,7 +1822,7 @@ theorem g3fun_m0_md2008_ok_any : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨
   g3fun_m0_md2008_ok
 
 @[expose] noncomputable def g3fun_m1_ge202_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
-@[expose] noncomputable abbrev g3fun_m1_ge202_tree : RestTree := g3fun_m1_ge202_p0_t0
+noncomputable abbrev g3fun_m1_ge202_tree : RestTree := g3fun_m1_ge202_p0_t0
 theorem g3fun_m1_ge202_ok : checkGamma3fTree true ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt]
     [] .id g3fun_m1_ge202_box g3fun_m1_ge202_tree = true :=
   g3fun_m1_ge202_p0_ok0
@@ -1843,7 +1843,7 @@ theorem g3fun_m0_ge202_dok0 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-1
 
   checkGamma3fTree_bisect_eq g3fun_m0_ge202_db1 g3fun_m0_ge202_p2_b0 (by decide +kernel) g3fun_m0_ge202_dok1 g3fun_m0_ge202_p2_ok0
 @[expose] noncomputable def g3fun_m0_ge202_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
-@[expose] noncomputable abbrev g3fun_m0_ge202_tree : RestTree := g3fun_m0_ge202_dt0
+noncomputable abbrev g3fun_m0_ge202_tree : RestTree := g3fun_m0_ge202_dt0
 theorem g3fun_m0_ge202_ok : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-13 : Int), 4999⟩ [.eta126Gt]
     [] .id g3fun_m0_ge202_box g3fun_m0_ge202_tree = true :=
   g3fun_m0_ge202_dok0
@@ -1852,13 +1852,13 @@ theorem g3fun_m0_ge202_ok_any : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(
   g3fun_m0_ge202_ok
 
 @[expose] noncomputable def cos_dih_gt_2089_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(101 : Int), 49⟩ ⟨(101 : Int), 49⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(101 : Int), 49⟩ ⟨(101 : Int), 49⟩⟩
-@[expose] noncomputable abbrev cos_dih_gt_2089_tree : RestTree := cos_dih_gt_2089_p0_t0
+noncomputable abbrev cos_dih_gt_2089_tree : RestTree := cos_dih_gt_2089_p0_t0
 theorem cos_dih_gt_2089_ok : checkRestTreeAnalytic56 cos_dih_gt_2089_dags [.rad2Lt2] [] .v4
     cos_dih_gt_2089_box cos_dih_gt_2089_tree = true :=
   cos_dih_gt_2089_p0_ok0
 
 @[expose] noncomputable def cos_dih_gt_107_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
-@[expose] noncomputable abbrev cos_dih_gt_107_tree : RestTree := cos_dih_gt_107_p0_t0
+noncomputable abbrev cos_dih_gt_107_tree : RestTree := cos_dih_gt_107_p0_t0
 theorem cos_dih_gt_107_ok : checkRestTreeAnalytic56 cos_dih_gt_107_dags [.rad2Lt2, .eta126Gt,
     .eta135Gt] [] .v4 cos_dih_gt_107_box cos_dih_gt_107_tree = true :=
   cos_dih_gt_107_p0_ok0

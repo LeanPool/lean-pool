@@ -389,6 +389,571 @@ private theorem cholRes_j4 (fb : FlatBox56) (root : FlatJet6)
     simp only [Bool.false_eq_true, ↓reduceIte, Int.zero_add, Int.add_zero, snToInt_bracketRes, snToInt_add, snToInt_zero,
       hfc0.1, hfc0.2, hfc1.1, hfc1.2, hfc2.1, hfc2.2, hfc3.1, hfc3.2, hfc4.1, hfc4.2]
 
+private theorem sCholLinearCosts_eq (sb : SBox56) (fb : FlatBox56) (hm : SBoxMatchesFlat sb fb) (root : SJet56)
+    (l10 l20 l21 l30 l31 l32 l40 l41 l42 l43 l50 l51 l52 l53 l54 : SN)
+    (g0 g1 g2 g3 g4 g5 y1 y2 y3 y4 y5 : SN)
+    (rg0 rg1 rg2 rg3 rg4 rg5 : Nat)
+    (p10L p10H p20L p20H p21L p21H p30L p30H p31L p31H p32L p32H p40L p40H p41L p41H p42L p42H p43L p43H p50L p50H p51L p51H p52L p52H p53L p53H p54L p54H : SN)
+    (hg0 : sb.a.a0 = true → snToInt g0 = cholG0_56 (sJetToFlatJet6 root) 0 ∧ (rg0 : Int) = cholRg_56 (sJetToFlatJet6 root) 0)
+    (hg1 : sb.a.a1 = true → snToInt g1 = cholG0_56 (sJetToFlatJet6 root) 1 ∧ (rg1 : Int) = cholRg_56 (sJetToFlatJet6 root) 1)
+    (hg2 : sb.a.a2 = true → snToInt g2 = cholG0_56 (sJetToFlatJet6 root) 2 ∧ (rg2 : Int) = cholRg_56 (sJetToFlatJet6 root) 2)
+    (hg3 : sb.a.a3 = true → snToInt g3 = cholG0_56 (sJetToFlatJet6 root) 3 ∧ (rg3 : Int) = cholRg_56 (sJetToFlatJet6 root) 3)
+    (hg4 : sb.a.a4 = true → snToInt g4 = cholG0_56 (sJetToFlatJet6 root) 4 ∧ (rg4 : Int) = cholRg_56 (sJetToFlatJet6 root) 4)
+    (hg5 : sb.a.a5 = true → snToInt g5 = cholG0_56 (sJetToFlatJet6 root) 5 ∧ (rg5 : Int) = cholRg_56 (sJetToFlatJet6 root) 5)
+    (hp10 : sb.a.a1 = true → (snToInt p10L = if sb.a.a0 then pFloorDiv (snToInt l10 * snToInt g0) cholSL56 else 0) ∧
+                             (snToInt p10H = if sb.a.a0 then fCeilDiv (snToInt l10 * snToInt g0) cholSL56 else 0))
+    (hp20 : sb.a.a2 = true → (snToInt p20L = if sb.a.a0 then pFloorDiv (snToInt l20 * snToInt g0) cholSL56 else 0) ∧
+                             (snToInt p20H = if sb.a.a0 then fCeilDiv (snToInt l20 * snToInt g0) cholSL56 else 0))
+    (hp21 : sb.a.a2 = true → (snToInt p21L = if sb.a.a1 then pFloorDiv (snToInt l21 * snToInt y1) cholSL56 else 0) ∧
+                             (snToInt p21H = if sb.a.a1 then fCeilDiv (snToInt l21 * snToInt y1) cholSL56 else 0))
+    (hp30 : sb.a.a3 = true → (snToInt p30L = if sb.a.a0 then pFloorDiv (snToInt l30 * snToInt g0) cholSL56 else 0) ∧
+                             (snToInt p30H = if sb.a.a0 then fCeilDiv (snToInt l30 * snToInt g0) cholSL56 else 0))
+    (hp31 : sb.a.a3 = true → (snToInt p31L = if sb.a.a1 then pFloorDiv (snToInt l31 * snToInt y1) cholSL56 else 0) ∧
+                             (snToInt p31H = if sb.a.a1 then fCeilDiv (snToInt l31 * snToInt y1) cholSL56 else 0))
+    (hp32 : sb.a.a3 = true → (snToInt p32L = if sb.a.a2 then pFloorDiv (snToInt l32 * snToInt y2) cholSL56 else 0) ∧
+                             (snToInt p32H = if sb.a.a2 then fCeilDiv (snToInt l32 * snToInt y2) cholSL56 else 0))
+    (hp40 : sb.a.a4 = true → (snToInt p40L = if sb.a.a0 then pFloorDiv (snToInt l40 * snToInt g0) cholSL56 else 0) ∧
+                             (snToInt p40H = if sb.a.a0 then fCeilDiv (snToInt l40 * snToInt g0) cholSL56 else 0))
+    (hp41 : sb.a.a4 = true → (snToInt p41L = if sb.a.a1 then pFloorDiv (snToInt l41 * snToInt y1) cholSL56 else 0) ∧
+                             (snToInt p41H = if sb.a.a1 then fCeilDiv (snToInt l41 * snToInt y1) cholSL56 else 0))
+    (hp42 : sb.a.a4 = true → (snToInt p42L = if sb.a.a2 then pFloorDiv (snToInt l42 * snToInt y2) cholSL56 else 0) ∧
+                             (snToInt p42H = if sb.a.a2 then fCeilDiv (snToInt l42 * snToInt y2) cholSL56 else 0))
+    (hp43 : sb.a.a4 = true → (snToInt p43L = if sb.a.a3 then pFloorDiv (snToInt l43 * snToInt y3) cholSL56 else 0) ∧
+                             (snToInt p43H = if sb.a.a3 then fCeilDiv (snToInt l43 * snToInt y3) cholSL56 else 0))
+    (hp50 : sb.a.a5 = true → (snToInt p50L = if sb.a.a0 then pFloorDiv (snToInt l50 * snToInt g0) cholSL56 else 0) ∧
+                             (snToInt p50H = if sb.a.a0 then fCeilDiv (snToInt l50 * snToInt g0) cholSL56 else 0))
+    (hp51 : sb.a.a5 = true → (snToInt p51L = if sb.a.a1 then pFloorDiv (snToInt l51 * snToInt y1) cholSL56 else 0) ∧
+                             (snToInt p51H = if sb.a.a1 then fCeilDiv (snToInt l51 * snToInt y1) cholSL56 else 0))
+    (hp52 : sb.a.a5 = true → (snToInt p52L = if sb.a.a2 then pFloorDiv (snToInt l52 * snToInt y2) cholSL56 else 0) ∧
+                             (snToInt p52H = if sb.a.a2 then fCeilDiv (snToInt l52 * snToInt y2) cholSL56 else 0))
+    (hp53 : sb.a.a5 = true → (snToInt p53L = if sb.a.a3 then pFloorDiv (snToInt l53 * snToInt y3) cholSL56 else 0) ∧
+                             (snToInt p53H = if sb.a.a3 then fCeilDiv (snToInt l53 * snToInt y3) cholSL56 else 0))
+    (hp54 : sb.a.a5 = true → (snToInt p54L = if sb.a.a4 then pFloorDiv (snToInt l54 * snToInt y4) cholSL56 else 0) ∧
+                             (snToInt p54H = if sb.a.a4 then fCeilDiv (snToInt l54 * snToInt y4) cholSL56 else 0)) :
+    let L := snWitnessL l10 l20 l21 l30 l31 l32 l40 l41 l42 l43 l50 l51 l52 l53 l54
+    let y := snWitnessY g0 y1 y2 y3 y4 y5
+    let lin0 : Nat := Bool.casesOn sb.a.a0 Nat.zero (snNatCeilShift56 (Nat.mul rg0 sb.w.w0))
+    let lin1 : Nat := Bool.casesOn sb.a.a1 Nat.zero
+      (snNatCeilShift56 (Nat.mul (Nat.add (snBracketRes g1 (snAdd p10L y1) (snAdd p10H y1)) rg1) sb.w.w1))
+    let lin2 : Nat := Bool.casesOn sb.a.a2 Nat.zero
+      (snNatCeilShift56 (Nat.mul (Nat.add (snBracketRes g2 (snAdd (snAdd p20L p21L) y2) (snAdd (snAdd p20H p21H) y2)) rg2) sb.w.w2))
+    let lin3 : Nat := Bool.casesOn sb.a.a3 Nat.zero
+      (snNatCeilShift56 (Nat.mul (Nat.add (snBracketRes g3 (snAdd (snAdd (snAdd p30L p31L) p32L) y3) (snAdd (snAdd (snAdd p30H p31H) p32H) y3)) rg3) sb.w.w3))
+    let lin4 : Nat := Bool.casesOn sb.a.a4 Nat.zero
+      (snNatCeilShift56 (Nat.mul (Nat.add (snBracketRes g4 (snAdd (snAdd (snAdd (snAdd p40L p41L) p42L) p43L) y4) (snAdd (snAdd (snAdd (snAdd p40H p41H) p42H) p43H) y4)) rg4) sb.w.w4))
+    let lin5 : Nat := Bool.casesOn sb.a.a5 Nat.zero
+      (snNatCeilShift56 (Nat.mul (Nat.add (snBracketRes g5 (snAdd (snAdd (snAdd (snAdd (snAdd p50L p51L) p52L) p53L) p54L) y5) (snAdd (snAdd (snAdd (snAdd (snAdd p50H p51H) p52H) p53H) p54H) y5)) rg5) sb.w.w5))
+    (Nat.cast lin0 : Int) = cholCostLinCoord56 fb (sJetToFlatJet6 root) L y 0 ∧
+    (Nat.cast lin1 : Int) = cholCostLinCoord56 fb (sJetToFlatJet6 root) L y 1 ∧
+    (Nat.cast lin2 : Int) = cholCostLinCoord56 fb (sJetToFlatJet6 root) L y 2 ∧
+    (Nat.cast lin3 : Int) = cholCostLinCoord56 fb (sJetToFlatJet6 root) L y 3 ∧
+    (Nat.cast lin4 : Int) = cholCostLinCoord56 fb (sJetToFlatJet6 root) L y 4 ∧
+    (Nat.cast lin5 : Int) = cholCostLinCoord56 fb (sJetToFlatJet6 root) L y 5 := by
+  intro L y lin0 lin1 lin2 lin3 lin4 lin5
+  have hfbA0 : fb.getA 0 = sb.a.a0 := hm.a0.symm
+  have hfbA1 : fb.getA 1 = sb.a.a1 := hm.a1.symm
+  have hfbA2 : fb.getA 2 = sb.a.a2 := hm.a2.symm
+  have hfbA3 : fb.getA 3 = sb.a.a3 := hm.a3.symm
+  have hfbA4 : fb.getA 4 = sb.a.a4 := hm.a4.symm
+  have hfbA5 : fb.getA 5 = sb.a.a5 := hm.a5.symm
+  have hfbW0 : fb.getW 0 = (sb.w.w0 : Int) := hm.w0.symm
+  have hfbW1 : fb.getW 1 = (sb.w.w1 : Int) := hm.w1.symm
+  have hfbW2 : fb.getW 2 = (sb.w.w2 : Int) := hm.w2.symm
+  have hfbW3 : fb.getW 3 = (sb.w.w3 : Int) := hm.w3.symm
+  have hfbW4 : fb.getW 4 = (sb.w.w4 : Int) := hm.w4.symm
+  have hfbW5 : fb.getW 5 = (sb.w.w5 : Int) := hm.w5.symm
+  have haddN : ∀ a b : Nat, Nat.add a b = a + b := fun _ _ => rfl
+  have hmulN : ∀ a b : Nat, Nat.mul a b = a * b := fun _ _ => rfl
+  have hlin0 : (Nat.cast lin0 : Int) = cholCostLinCoord56 fb (sJetToFlatJet6 root) L y 0 := by
+    unfold cholCostLinCoord56; rw [hfbA0, hfbW0]
+    cases ha0 : sb.a.a0
+    · simp [lin0, ha0]
+    · simp only [lin0, ha0, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
+      rw [show (0 : Fin 6).val = 0 from rfl, foldl_fin6_le0, foldl_fin6_le0, hfbA0, ha0]
+      simp only [↓reduceIte, L, y, snWitnessL_diag, snWitnessY]
+      rw [pFloorDiv_cholSL56_mul, fCeilDiv_cholSL56_mul, (hg0 ha0).1, ← (hg0 ha0).2]
+      rw [snNatCeilShift56_eq, hmulN, Int.natCast_mul]
+      have hzero : max (0 : Int) (max (cholG0_56 (sJetToFlatJet6 root) 0 - cholG0_56 (sJetToFlatJet6 root) 0)
+          (cholG0_56 (sJetToFlatJet6 root) 0 - cholG0_56 (sJetToFlatJet6 root) 0)) = 0 := by omega
+      rw [hzero, Int.zero_add]
+  have hlin1 : (Nat.cast lin1 : Int) = cholCostLinCoord56 fb (sJetToFlatJet6 root) L y 1 := by
+    unfold cholCostLinCoord56; rw [hfbA1, hfbW1]
+    cases ha1 : sb.a.a1
+    · simp [lin1, ha1]
+    · simp only [lin1, ha1, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
+      rw [show (1 : Fin 6).val = 1 from rfl, foldl_fin6_le1, foldl_fin6_le1, hfbA0, hfbA1, ha1]
+      simp only [↓reduceIte, L, y, snWitnessL_diag, snWitnessY, show snWitnessL l10 l20 l21 l30 l31 l32 l40 l41 l42 l43 l50 l51 l52 l53 l54 1 0 = snToInt l10 from rfl]
+      rw [pFloorDiv_cholSL56_mul, fCeilDiv_cholSL56_mul, snNatCeilShift56_eq,
+          hmulN, haddN, Int.natCast_mul, Int.natCast_add, snToInt_bracketRes,
+          snToInt_add, snToInt_add, (hp10 ha1).1, (hp10 ha1).2, (hg1 ha1).1, (hg1 ha1).2]
+  have hlin2 : (Nat.cast lin2 : Int) = cholCostLinCoord56 fb (sJetToFlatJet6 root) L y 2 := by
+    unfold cholCostLinCoord56; rw [hfbA2, hfbW2]
+    cases ha2 : sb.a.a2
+    · simp [lin2, ha2]
+    · simp only [lin2, ha2, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
+      rw [show (2 : Fin 6).val = 2 from rfl, foldl_fin6_le2, foldl_fin6_le2, hfbA0, hfbA1, hfbA2, ha2]
+      simp only [↓reduceIte, L, y, snWitnessL_diag, snWitnessY,
+        show snWitnessL l10 l20 l21 l30 l31 l32 l40 l41 l42 l43 l50 l51 l52 l53 l54 2 0 = snToInt l20 from rfl,
+        show snWitnessL l10 l20 l21 l30 l31 l32 l40 l41 l42 l43 l50 l51 l52 l53 l54 2 1 = snToInt l21 from rfl]
+      rw [pFloorDiv_cholSL56_mul, fCeilDiv_cholSL56_mul, snNatCeilShift56_eq,
+          hmulN, haddN, Int.natCast_mul, Int.natCast_add, snToInt_bracketRes,
+          snToInt_add, snToInt_add, snToInt_add, snToInt_add,
+          (hp20 ha2).1, (hp20 ha2).2, (hp21 ha2).1, (hp21 ha2).2, (hg2 ha2).1, (hg2 ha2).2]
+  have hlin3 : (Nat.cast lin3 : Int) = cholCostLinCoord56 fb (sJetToFlatJet6 root) L y 3 := by
+    unfold cholCostLinCoord56; rw [hfbA3, hfbW3]
+    cases ha3 : sb.a.a3
+    · simp [lin3, ha3]
+    · simp only [lin3, ha3, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
+      rw [show (3 : Fin 6).val = 3 from rfl, foldl_fin6_le3, foldl_fin6_le3, hfbA0, hfbA1, hfbA2, hfbA3, ha3]
+      simp only [↓reduceIte, L, y, snWitnessL_diag, snWitnessY,
+        show snWitnessL l10 l20 l21 l30 l31 l32 l40 l41 l42 l43 l50 l51 l52 l53 l54 3 0 = snToInt l30 from rfl,
+        show snWitnessL l10 l20 l21 l30 l31 l32 l40 l41 l42 l43 l50 l51 l52 l53 l54 3 1 = snToInt l31 from rfl,
+        show snWitnessL l10 l20 l21 l30 l31 l32 l40 l41 l42 l43 l50 l51 l52 l53 l54 3 2 = snToInt l32 from rfl]
+      rw [pFloorDiv_cholSL56_mul, fCeilDiv_cholSL56_mul, snNatCeilShift56_eq,
+          hmulN, haddN, Int.natCast_mul, Int.natCast_add, snToInt_bracketRes,
+          snToInt_add, snToInt_add, snToInt_add, snToInt_add, snToInt_add, snToInt_add,
+          (hp30 ha3).1, (hp30 ha3).2, (hp31 ha3).1, (hp31 ha3).2, (hp32 ha3).1, (hp32 ha3).2,
+          (hg3 ha3).1, (hg3 ha3).2]
+  have hlin4 : (Nat.cast lin4 : Int) = cholCostLinCoord56 fb (sJetToFlatJet6 root) L y 4 := by
+    unfold cholCostLinCoord56; rw [hfbA4, hfbW4]
+    cases ha4 : sb.a.a4
+    · simp [lin4, ha4]
+    · simp only [lin4, ha4, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
+      rw [show (4 : Fin 6).val = 4 from rfl, foldl_fin6_le4, foldl_fin6_le4, hfbA0, hfbA1, hfbA2, hfbA3, hfbA4, ha4]
+      simp only [↓reduceIte, L, y, snWitnessL_diag, snWitnessY,
+        show snWitnessL l10 l20 l21 l30 l31 l32 l40 l41 l42 l43 l50 l51 l52 l53 l54 4 0 = snToInt l40 from rfl,
+        show snWitnessL l10 l20 l21 l30 l31 l32 l40 l41 l42 l43 l50 l51 l52 l53 l54 4 1 = snToInt l41 from rfl,
+        show snWitnessL l10 l20 l21 l30 l31 l32 l40 l41 l42 l43 l50 l51 l52 l53 l54 4 2 = snToInt l42 from rfl,
+        show snWitnessL l10 l20 l21 l30 l31 l32 l40 l41 l42 l43 l50 l51 l52 l53 l54 4 3 = snToInt l43 from rfl]
+      rw [pFloorDiv_cholSL56_mul, fCeilDiv_cholSL56_mul, snNatCeilShift56_eq,
+          hmulN, haddN, Int.natCast_mul, Int.natCast_add, snToInt_bracketRes,
+          snToInt_add, snToInt_add, snToInt_add, snToInt_add, snToInt_add, snToInt_add,
+          snToInt_add, snToInt_add,
+          (hp40 ha4).1, (hp40 ha4).2, (hp41 ha4).1, (hp41 ha4).2,
+          (hp42 ha4).1, (hp42 ha4).2, (hp43 ha4).1, (hp43 ha4).2,
+          (hg4 ha4).1, (hg4 ha4).2]
+  have hlin5 : (Nat.cast lin5 : Int) = cholCostLinCoord56 fb (sJetToFlatJet6 root) L y 5 := by
+    unfold cholCostLinCoord56; rw [hfbA5, hfbW5]
+    cases ha5 : sb.a.a5
+    · simp [lin5, ha5]
+    · simp only [lin5, ha5, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
+      rw [show (5 : Fin 6).val = 5 from rfl, foldl_fin6_le5, foldl_fin6_le5, hfbA0, hfbA1, hfbA2, hfbA3, hfbA4, hfbA5, ha5]
+      simp only [↓reduceIte, L, y, snWitnessL_diag, snWitnessY,
+        show snWitnessL l10 l20 l21 l30 l31 l32 l40 l41 l42 l43 l50 l51 l52 l53 l54 5 0 = snToInt l50 from rfl,
+        show snWitnessL l10 l20 l21 l30 l31 l32 l40 l41 l42 l43 l50 l51 l52 l53 l54 5 1 = snToInt l51 from rfl,
+        show snWitnessL l10 l20 l21 l30 l31 l32 l40 l41 l42 l43 l50 l51 l52 l53 l54 5 2 = snToInt l52 from rfl,
+        show snWitnessL l10 l20 l21 l30 l31 l32 l40 l41 l42 l43 l50 l51 l52 l53 l54 5 3 = snToInt l53 from rfl,
+        show snWitnessL l10 l20 l21 l30 l31 l32 l40 l41 l42 l43 l50 l51 l52 l53 l54 5 4 = snToInt l54 from rfl]
+      rw [pFloorDiv_cholSL56_mul, fCeilDiv_cholSL56_mul, snNatCeilShift56_eq,
+          hmulN, haddN, Int.natCast_mul, Int.natCast_add, snToInt_bracketRes,
+          snToInt_add, snToInt_add, snToInt_add, snToInt_add, snToInt_add, snToInt_add,
+          snToInt_add, snToInt_add, snToInt_add, snToInt_add,
+          (hp50 ha5).1, (hp50 ha5).2, (hp51 ha5).1, (hp51 ha5).2,
+          (hp52 ha5).1, (hp52 ha5).2, (hp53 ha5).1, (hp53 ha5).2,
+          (hp54 ha5).1, (hp54 ha5).2, (hg5 ha5).1, (hg5 ha5).2]
+  exact ⟨hlin0, hlin1, hlin2, hlin3, hlin4, hlin5⟩
+
+private theorem sCholQuadraticCosts_eq (sb : SBox56) (fb : FlatBox56) (hm : SBoxMatchesFlat sb fb)
+    (d0 d1 d2 d3 d4 d5 : Nat)
+    (g0 y1 y2 y3 y4 y5 : SN)
+    (hd0 : 0 < d0) (hd1 : 0 < d1) (hd2 : 0 < d2) (hd3 : 0 < d3) (hd4 : 0 < d4) (hd5 : 0 < d5) :
+    let D := snWitnessD d0 d1 d2 d3 d4 d5
+    let y := snWitnessY g0 y1 y2 y3 y4 y5
+    let q0 : Nat := Bool.casesOn sb.a.a0 Nat.zero (snNatCeilDiv (Nat.mul (snAbs g0) (snAbs g0)) (Nat.mul 2 d0))
+    let q1 : Nat := Bool.casesOn sb.a.a1 Nat.zero (snNatCeilDiv (Nat.mul (snAbs y1) (snAbs y1)) (Nat.mul 2 d1))
+    let q2 : Nat := Bool.casesOn sb.a.a2 Nat.zero (snNatCeilDiv (Nat.mul (snAbs y2) (snAbs y2)) (Nat.mul 2 d2))
+    let q3 : Nat := Bool.casesOn sb.a.a3 Nat.zero (snNatCeilDiv (Nat.mul (snAbs y3) (snAbs y3)) (Nat.mul 2 d3))
+    let q4 : Nat := Bool.casesOn sb.a.a4 Nat.zero (snNatCeilDiv (Nat.mul (snAbs y4) (snAbs y4)) (Nat.mul 2 d4))
+    let q5 : Nat := Bool.casesOn sb.a.a5 Nat.zero (snNatCeilDiv (Nat.mul (snAbs y5) (snAbs y5)) (Nat.mul 2 d5))
+    (Nat.cast q0 : Int) = cholCostQCoord56 fb D y 0 ∧
+    (Nat.cast q1 : Int) = cholCostQCoord56 fb D y 1 ∧
+    (Nat.cast q2 : Int) = cholCostQCoord56 fb D y 2 ∧
+    (Nat.cast q3 : Int) = cholCostQCoord56 fb D y 3 ∧
+    (Nat.cast q4 : Int) = cholCostQCoord56 fb D y 4 ∧
+    (Nat.cast q5 : Int) = cholCostQCoord56 fb D y 5 := by
+  intro D y q0 q1 q2 q3 q4 q5
+  have hfbA0 : fb.getA 0 = sb.a.a0 := hm.a0.symm
+  have hfbA1 : fb.getA 1 = sb.a.a1 := hm.a1.symm
+  have hfbA2 : fb.getA 2 = sb.a.a2 := hm.a2.symm
+  have hfbA3 : fb.getA 3 = sb.a.a3 := hm.a3.symm
+  have hfbA4 : fb.getA 4 = sb.a.a4 := hm.a4.symm
+  have hfbA5 : fb.getA 5 = sb.a.a5 := hm.a5.symm
+  have hq0 : (Nat.cast q0 : Int) = cholCostQCoord56 fb D y 0 := by
+    unfold cholCostQCoord56; rw [hfbA0]
+    cases ha0 : sb.a.a0
+    · simp [q0, ha0]
+    · simp only [q0, ha0, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
+      rw [snNatCeilDiv_eq _ _ (by change 0 < 2 * d0; omega), snAbs_sq_int]
+      rw [show ((Nat.mul 2 d0 : Nat) : Int) = 2 * (d0 : Int) from Int.natCast_mul 2 d0]; rfl
+  have hq1 : (Nat.cast q1 : Int) = cholCostQCoord56 fb D y 1 := by
+    unfold cholCostQCoord56; rw [hfbA1]
+    cases ha1 : sb.a.a1
+    · simp [q1, ha1]
+    · simp only [q1, ha1, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
+      rw [snNatCeilDiv_eq _ _ (by change 0 < 2 * d1; omega), snAbs_sq_int]
+      rw [show ((Nat.mul 2 d1 : Nat) : Int) = 2 * (d1 : Int) from Int.natCast_mul 2 d1]; rfl
+  have hq2 : (Nat.cast q2 : Int) = cholCostQCoord56 fb D y 2 := by
+    unfold cholCostQCoord56; rw [hfbA2]
+    cases ha2 : sb.a.a2
+    · simp [q2, ha2]
+    · simp only [q2, ha2, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
+      rw [snNatCeilDiv_eq _ _ (by change 0 < 2 * d2; omega), snAbs_sq_int]
+      rw [show ((Nat.mul 2 d2 : Nat) : Int) = 2 * (d2 : Int) from Int.natCast_mul 2 d2]; rfl
+  have hq3 : (Nat.cast q3 : Int) = cholCostQCoord56 fb D y 3 := by
+    unfold cholCostQCoord56; rw [hfbA3]
+    cases ha3 : sb.a.a3
+    · simp [q3, ha3]
+    · simp only [q3, ha3, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
+      rw [snNatCeilDiv_eq _ _ (by change 0 < 2 * d3; omega), snAbs_sq_int]
+      rw [show ((Nat.mul 2 d3 : Nat) : Int) = 2 * (d3 : Int) from Int.natCast_mul 2 d3]; rfl
+  have hq4 : (Nat.cast q4 : Int) = cholCostQCoord56 fb D y 4 := by
+    unfold cholCostQCoord56; rw [hfbA4]
+    cases ha4 : sb.a.a4
+    · simp [q4, ha4]
+    · simp only [q4, ha4, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
+      rw [snNatCeilDiv_eq _ _ (by change 0 < 2 * d4; omega), snAbs_sq_int]
+      rw [show ((Nat.mul 2 d4 : Nat) : Int) = 2 * (d4 : Int) from Int.natCast_mul 2 d4]; rfl
+  have hq5 : (Nat.cast q5 : Int) = cholCostQCoord56 fb D y 5 := by
+    unfold cholCostQCoord56; rw [hfbA5]
+    cases ha5 : sb.a.a5
+    · simp [q5, ha5]
+    · simp only [q5, ha5, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
+      rw [snNatCeilDiv_eq _ _ (by change 0 < 2 * d5; omega), snAbs_sq_int]
+      rw [show ((Nat.mul 2 d5 : Nat) : Int) = 2 * (d5 : Int) from Int.natCast_mul 2 d5]; rfl
+  exact ⟨hq0, hq1, hq2, hq3, hq4, hq5⟩
+
+private theorem sCholShiftCosts0To2_eq (sb : SBox56) (fb : FlatBox56) (hm : SBoxMatchesFlat sb fb) (root : SJet56)
+    (lam1024 : Fin 6 → Nat)
+    (l10 l20 l21 l30 l31 l32 l40 l41 l42 l43 l50 l51 l52 l53 l54 : SN)
+    (d0 d1 d2 d3 d4 d5 : Nat)
+    (a00 a11 a22 : SN)
+    (r10 r20 r21 r30 r31 r32 r40 r41 r42 r50 r51 r52 : Nat)
+    (ha00 : sb.a.a0 = true → snToInt a00 = cholA_56 fb (sJetToFlatJet6 root) lam1024 0 0)
+    (ha11 : sb.a.a1 = true → snToInt a11 = cholA_56 fb (sJetToFlatJet6 root) lam1024 1 1)
+    (ha22 : sb.a.a2 = true → snToInt a22 = cholA_56 fb (sJetToFlatJet6 root) lam1024 2 2)
+    (hr10_zero : sb.a.a1 = false ∨ sb.a.a0 = false → r10 = 0)
+    (hr20_zero : sb.a.a2 = false ∨ sb.a.a0 = false → r20 = 0)
+    (hr21_zero : sb.a.a2 = false ∨ sb.a.a1 = false → r21 = 0)
+    (hr30_zero : sb.a.a3 = false ∨ sb.a.a0 = false → r30 = 0)
+    (hr31_zero : sb.a.a3 = false ∨ sb.a.a1 = false → r31 = 0)
+    (hr32_zero : sb.a.a3 = false ∨ sb.a.a2 = false → r32 = 0)
+    (hr40_zero : sb.a.a4 = false ∨ sb.a.a0 = false → r40 = 0)
+    (hr41_zero : sb.a.a4 = false ∨ sb.a.a1 = false → r41 = 0)
+    (hr42_zero : sb.a.a4 = false ∨ sb.a.a2 = false → r42 = 0)
+    (hr50_zero : sb.a.a5 = false ∨ sb.a.a0 = false → r50 = 0)
+    (hr51_zero : sb.a.a5 = false ∨ sb.a.a1 = false → r51 = 0)
+    (hr52_zero : sb.a.a5 = false ∨ sb.a.a2 = false → r52 = 0) :
+    let L := snWitnessL l10 l20 l21 l30 l31 l32 l40 l41 l42 l43 l50 l51 l52 l53 l54
+    let D := snWitnessD d0 d1 d2 d3 d4 d5
+    let sqC (l : SN) (d : Nat) : Nat := snNatCeilShift56 (Nat.mul (Nat.mul (snAbs l) (snAbs l)) d)
+    let sh0 : Nat := Bool.casesOn sb.a.a0 Nat.zero
+      (let mOff := Nat.add (Nat.add (Nat.add (Nat.add (snNatCeilDiv (Nat.mul r10 sb.w.w1) sb.w.w0) (snNatCeilDiv (Nat.mul r20 sb.w.w2) sb.w.w0)) (snNatCeilDiv (Nat.mul r30 sb.w.w3) sb.w.w0)) (snNatCeilDiv (Nat.mul r40 sb.w.w4) sb.w.w0)) (snNatCeilDiv (Nat.mul r50 sb.w.w5) sb.w.w0)
+       snNatCeilShift113 (Nat.mul (Nat.mul (Nat.add (Nat.mul (lam1024 0) 70368744177664) (snSubPos (.pos (Nat.add d0 mOff)) a00)) sb.w.w0) sb.w.w0))
+    let sh1 : Nat := Bool.casesOn sb.a.a1 Nat.zero
+      (let mDiag := Nat.add (Bool.casesOn sb.a.a0 Nat.zero (sqC l10 d0)) d1
+       let mOff := Nat.add (Nat.add (Nat.add (Nat.add (snNatCeilDiv (Nat.mul r10 sb.w.w0) sb.w.w1) (snNatCeilDiv (Nat.mul r21 sb.w.w2) sb.w.w1)) (snNatCeilDiv (Nat.mul r31 sb.w.w3) sb.w.w1)) (snNatCeilDiv (Nat.mul r41 sb.w.w4) sb.w.w1)) (snNatCeilDiv (Nat.mul r51 sb.w.w5) sb.w.w1)
+       snNatCeilShift113 (Nat.mul (Nat.mul (Nat.add (Nat.mul (lam1024 1) 70368744177664) (snSubPos (.pos (Nat.add mDiag mOff)) a11)) sb.w.w1) sb.w.w1))
+    let sh2 : Nat := Bool.casesOn sb.a.a2 Nat.zero
+      (let mDiag := Nat.add (Nat.add (Bool.casesOn sb.a.a0 Nat.zero (sqC l20 d0)) (Bool.casesOn sb.a.a1 Nat.zero (sqC l21 d1))) d2
+       let mOff := Nat.add (Nat.add (Nat.add (Nat.add (snNatCeilDiv (Nat.mul r20 sb.w.w0) sb.w.w2) (snNatCeilDiv (Nat.mul r21 sb.w.w1) sb.w.w2)) (snNatCeilDiv (Nat.mul r32 sb.w.w3) sb.w.w2)) (snNatCeilDiv (Nat.mul r42 sb.w.w4) sb.w.w2)) (snNatCeilDiv (Nat.mul r52 sb.w.w5) sb.w.w2)
+       snNatCeilShift113 (Nat.mul (Nat.mul (Nat.add (Nat.mul (lam1024 2) 70368744177664) (snSubPos (.pos (Nat.add mDiag mOff)) a22)) sb.w.w2) sb.w.w2))
+    (hr10_eq : sb.a.a1 = true → sb.a.a0 = true →
+      (r10 : Int) = cholPairRes fb (sJetToFlatJet6 root) L D 1 0) →
+    (hr20_eq : sb.a.a2 = true → sb.a.a0 = true →
+      (r20 : Int) = cholPairRes fb (sJetToFlatJet6 root) L D 2 0) →
+    (hr21_eq : sb.a.a2 = true → sb.a.a1 = true →
+      (r21 : Int) = cholPairRes fb (sJetToFlatJet6 root) L D 2 1) →
+    (hr30_eq : sb.a.a3 = true → sb.a.a0 = true →
+      (r30 : Int) = cholPairRes fb (sJetToFlatJet6 root) L D 3 0) →
+    (hr31_eq : sb.a.a3 = true → sb.a.a1 = true →
+      (r31 : Int) = cholPairRes fb (sJetToFlatJet6 root) L D 3 1) →
+    (hr32_eq : sb.a.a3 = true → sb.a.a2 = true →
+      (r32 : Int) = cholPairRes fb (sJetToFlatJet6 root) L D 3 2) →
+    (hr40_eq : sb.a.a4 = true → sb.a.a0 = true →
+      (r40 : Int) = cholPairRes fb (sJetToFlatJet6 root) L D 4 0) →
+    (hr41_eq : sb.a.a4 = true → sb.a.a1 = true →
+      (r41 : Int) = cholPairRes fb (sJetToFlatJet6 root) L D 4 1) →
+    (hr42_eq : sb.a.a4 = true → sb.a.a2 = true →
+      (r42 : Int) = cholPairRes fb (sJetToFlatJet6 root) L D 4 2) →
+    (hr50_eq : sb.a.a5 = true → sb.a.a0 = true →
+      (r50 : Int) = cholPairRes fb (sJetToFlatJet6 root) L D 5 0) →
+    (hr51_eq : sb.a.a5 = true → sb.a.a1 = true →
+      (r51 : Int) = cholPairRes fb (sJetToFlatJet6 root) L D 5 1) →
+    (hr52_eq : sb.a.a5 = true → sb.a.a2 = true →
+      (r52 : Int) = cholPairRes fb (sJetToFlatJet6 root) L D 5 2) →
+    (Nat.cast sh0 : Int) = cholCostShCoord56 fb (sJetToFlatJet6 root) lam1024 L D 0 ∧
+    (Nat.cast sh1 : Int) = cholCostShCoord56 fb (sJetToFlatJet6 root) lam1024 L D 1 ∧
+    (Nat.cast sh2 : Int) = cholCostShCoord56 fb (sJetToFlatJet6 root) lam1024 L D 2 := by
+  intro L D sqC sh0 sh1 sh2 hr10_eq hr20_eq hr21_eq hr30_eq hr31_eq hr32_eq hr40_eq hr41_eq hr42_eq hr50_eq hr51_eq hr52_eq
+  have hfbA0 : fb.getA 0 = sb.a.a0 := hm.a0.symm
+  have hfbA1 : fb.getA 1 = sb.a.a1 := hm.a1.symm
+  have hfbA2 : fb.getA 2 = sb.a.a2 := hm.a2.symm
+  have hfbA3 : fb.getA 3 = sb.a.a3 := hm.a3.symm
+  have hfbA4 : fb.getA 4 = sb.a.a4 := hm.a4.symm
+  have hfbA5 : fb.getA 5 = sb.a.a5 := hm.a5.symm
+  have hfbW0 : fb.getW 0 = (sb.w.w0 : Int) := hm.w0.symm
+  have hfbW1 : fb.getW 1 = (sb.w.w1 : Int) := hm.w1.symm
+  have hfbW2 : fb.getW 2 = (sb.w.w2 : Int) := hm.w2.symm
+  have hfbW3 : fb.getW 3 = (sb.w.w3 : Int) := hm.w3.symm
+  have hfbW4 : fb.getW 4 = (sb.w.w4 : Int) := hm.w4.symm
+  have hfbW5 : fb.getW 5 = (sb.w.w5 : Int) := hm.w5.symm
+  have haddN : ∀ a b : Nat, Nat.add a b = a + b := fun _ _ => rfl
+  have hmulN : ∀ a b : Nat, Nat.mul a b = a * b := fun _ _ => rfl
+  have hpos : ∀ n : Nat, snToInt (.pos n) = (n : Int) := fun _ => rfl
+  have hsh0 : (Nat.cast sh0 : Int) = cholCostShCoord56 fb (sJetToFlatJet6 root) lam1024 L D 0 := by
+    unfold cholCostShCoord56 cholDeficitCoord56; rw [hfbA0, hfbW0]
+    cases ha0 : sb.a.a0
+    · simp [sh0, ha0]
+    · simp only [sh0, ha0, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
+      have hw0 := hm.hw0 ha0
+      rw [show (0 : Fin 6).val = 0 from rfl, foldl_fin6_le0, hfbA0, ha0]; simp only [↓reduceIte]
+      have hdiag : (d0 : Int) = fCeilDiv (L 0 0 * L 0 0 * D 0) pS56 :=
+        (fCeilDiv_cholSL56_sq_mul (d0 : Int)).symm
+      have hoff : ((Nat.add (Nat.add (Nat.add (Nat.add (snNatCeilDiv (Nat.mul r10 sb.w.w1) sb.w.w0)
+          (snNatCeilDiv (Nat.mul r20 sb.w.w2) sb.w.w0)) (snNatCeilDiv (Nat.mul r30 sb.w.w3) sb.w.w0))
+          (snNatCeilDiv (Nat.mul r40 sb.w.w4) sb.w.w0)) (snNatCeilDiv (Nat.mul r50 sb.w.w5) sb.w.w0) : Nat) : Int) =
+          (List.finRange 6).foldl (fun acc j => if j == (0 : Fin 6) || !fb.getA j then acc
+            else acc + fCeilDiv (cholPairRes fb (sJetToFlatJet6 root) L D 0 j * fb.getW j) (sb.w.w0 : Int)) 0 := by
+        rw [foldl_fin6_off0]; simp only [haddN, Int.natCast_add, hfbA1, hfbA2, hfbA3, hfbA4, hfbA5, hfbW1, hfbW2, hfbW3, hfbW4, hfbW5]
+        rw [cholOff_term_eq sb.a.a1 r10 _ sb.w.w1 sb.w.w0 hw0 (fun h => hr10_zero (Or.inl h)) (fun h => by rw [hr10_eq h ha0, cholPairRes_symm]),
+            cholOff_term_eq sb.a.a2 r20 _ sb.w.w2 sb.w.w0 hw0 (fun h => hr20_zero (Or.inl h)) (fun h => by rw [hr20_eq h ha0, cholPairRes_symm]),
+            cholOff_term_eq sb.a.a3 r30 _ sb.w.w3 sb.w.w0 hw0 (fun h => hr30_zero (Or.inl h)) (fun h => by rw [hr30_eq h ha0, cholPairRes_symm]),
+            cholOff_term_eq sb.a.a4 r40 _ sb.w.w4 sb.w.w0 hw0 (fun h => hr40_zero (Or.inl h)) (fun h => by rw [hr40_eq h ha0, cholPairRes_symm]),
+            cholOff_term_eq sb.a.a5 r50 _ sb.w.w5 sb.w.w0 hw0 (fun h => hr50_zero (Or.inl h)) (fun h => by rw [hr50_eq h ha0, cholPairRes_symm])]
+      rw [snNatCeilShift113_eq, hmulN, hmulN, Int.natCast_mul, Int.natCast_mul, haddN, Int.natCast_add,
+          snToInt_subPos, hpos, haddN, Int.natCast_add, hdiag, hoff, ha00 ha0,
+          hmulN, Int.natCast_mul]; rfl
+  have hsh1 : (Nat.cast sh1 : Int) = cholCostShCoord56 fb (sJetToFlatJet6 root) lam1024 L D 1 := by
+    unfold cholCostShCoord56 cholDeficitCoord56; rw [hfbA1, hfbW1]
+    cases ha1 : sb.a.a1
+    · simp [sh1, ha1]
+    · simp only [sh1, ha1, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
+      have hw1 := hm.hw1 ha1
+      rw [show (1 : Fin 6).val = 1 from rfl, foldl_fin6_le1, hfbA0, hfbA1, ha1]; simp only [↓reduceIte]
+      have hdiag : ((Nat.add (Bool.casesOn sb.a.a0 Nat.zero (sqC l10 d0)) d1 : Nat) : Int) =
+          (if sb.a.a0 = true then fCeilDiv (L 1 0 * L 1 0 * D 0) pS56 else 0) + fCeilDiv (L 1 1 * L 1 1 * D 1) pS56 := by
+        rw [haddN, Int.natCast_add]; dsimp only [L, D, sqC]; rw [snWitnessL_diag, fCeilDiv_cholSL56_sq_mul, sqC_opt_eq]; rfl
+      have hoff : ((Nat.add (Nat.add (Nat.add (Nat.add (snNatCeilDiv (Nat.mul r10 sb.w.w0) sb.w.w1)
+          (snNatCeilDiv (Nat.mul r21 sb.w.w2) sb.w.w1)) (snNatCeilDiv (Nat.mul r31 sb.w.w3) sb.w.w1))
+          (snNatCeilDiv (Nat.mul r41 sb.w.w4) sb.w.w1)) (snNatCeilDiv (Nat.mul r51 sb.w.w5) sb.w.w1) : Nat) : Int) =
+          (List.finRange 6).foldl (fun acc j => if j == (1 : Fin 6) || !fb.getA j then acc
+            else acc + fCeilDiv (cholPairRes fb (sJetToFlatJet6 root) L D 1 j * fb.getW j) (sb.w.w1 : Int)) 0 := by
+        rw [foldl_fin6_off1]; simp only [haddN, Int.natCast_add, hfbA0, hfbA2, hfbA3, hfbA4, hfbA5, hfbW0, hfbW2, hfbW3, hfbW4, hfbW5]
+        rw [cholOff_term_eq sb.a.a0 r10 _ sb.w.w0 sb.w.w1 hw1 (fun h => hr10_zero (Or.inr h)) (fun h => hr10_eq ha1 h),
+            cholOff_term_eq sb.a.a2 r21 _ sb.w.w2 sb.w.w1 hw1 (fun h => hr21_zero (Or.inl h)) (fun h => by rw [hr21_eq h ha1, cholPairRes_symm]),
+            cholOff_term_eq sb.a.a3 r31 _ sb.w.w3 sb.w.w1 hw1 (fun h => hr31_zero (Or.inl h)) (fun h => by rw [hr31_eq h ha1, cholPairRes_symm]),
+            cholOff_term_eq sb.a.a4 r41 _ sb.w.w4 sb.w.w1 hw1 (fun h => hr41_zero (Or.inl h)) (fun h => by rw [hr41_eq h ha1, cholPairRes_symm]),
+            cholOff_term_eq sb.a.a5 r51 _ sb.w.w5 sb.w.w1 hw1 (fun h => hr51_zero (Or.inl h)) (fun h => by rw [hr51_eq h ha1, cholPairRes_symm])]
+      rw [snNatCeilShift113_eq, hmulN, hmulN, Int.natCast_mul, Int.natCast_mul, haddN, Int.natCast_add,
+          snToInt_subPos, hpos, haddN, Int.natCast_add, hdiag, hoff, ha11 ha1,
+          hmulN, Int.natCast_mul]; rfl
+  have hsh2 : (Nat.cast sh2 : Int) = cholCostShCoord56 fb (sJetToFlatJet6 root) lam1024 L D 2 := by
+    unfold cholCostShCoord56 cholDeficitCoord56; rw [hfbA2, hfbW2]
+    cases ha2 : sb.a.a2
+    · simp [sh2, ha2]
+    · simp only [sh2, ha2, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
+      have hw2 := hm.hw2 ha2
+      rw [show (2 : Fin 6).val = 2 from rfl, foldl_fin6_le2, hfbA0, hfbA1, hfbA2, ha2]; simp only [↓reduceIte]
+      have hdiag : ((Nat.add (Nat.add (Bool.casesOn sb.a.a0 Nat.zero (sqC l20 d0))
+          (Bool.casesOn sb.a.a1 Nat.zero (sqC l21 d1))) d2 : Nat) : Int) =
+          ((if sb.a.a0 = true then fCeilDiv (L 2 0 * L 2 0 * D 0) pS56 else 0) +
+           (if sb.a.a1 = true then fCeilDiv (L 2 1 * L 2 1 * D 1) pS56 else 0)) + fCeilDiv (L 2 2 * L 2 2 * D 2) pS56 := by
+        simp only [haddN, Int.natCast_add]; dsimp only [L, D, sqC]; rw [snWitnessL_diag, fCeilDiv_cholSL56_sq_mul, sqC_opt_eq, sqC_opt_eq]; rfl
+      have hoff : ((Nat.add (Nat.add (Nat.add (Nat.add (snNatCeilDiv (Nat.mul r20 sb.w.w0) sb.w.w2)
+          (snNatCeilDiv (Nat.mul r21 sb.w.w1) sb.w.w2)) (snNatCeilDiv (Nat.mul r32 sb.w.w3) sb.w.w2))
+          (snNatCeilDiv (Nat.mul r42 sb.w.w4) sb.w.w2)) (snNatCeilDiv (Nat.mul r52 sb.w.w5) sb.w.w2) : Nat) : Int) =
+          (List.finRange 6).foldl (fun acc j => if j == (2 : Fin 6) || !fb.getA j then acc
+            else acc + fCeilDiv (cholPairRes fb (sJetToFlatJet6 root) L D 2 j * fb.getW j) (sb.w.w2 : Int)) 0 := by
+        rw [foldl_fin6_off2]; simp only [haddN, Int.natCast_add, hfbA0, hfbA1, hfbA3, hfbA4, hfbA5, hfbW0, hfbW1, hfbW3, hfbW4, hfbW5]
+        rw [cholOff_term_eq sb.a.a0 r20 _ sb.w.w0 sb.w.w2 hw2 (fun h => hr20_zero (Or.inr h)) (fun h => hr20_eq ha2 h),
+            cholOff_term_eq sb.a.a1 r21 _ sb.w.w1 sb.w.w2 hw2 (fun h => hr21_zero (Or.inr h)) (fun h => hr21_eq ha2 h),
+            cholOff_term_eq sb.a.a3 r32 _ sb.w.w3 sb.w.w2 hw2 (fun h => hr32_zero (Or.inl h)) (fun h => by rw [hr32_eq h ha2, cholPairRes_symm]),
+            cholOff_term_eq sb.a.a4 r42 _ sb.w.w4 sb.w.w2 hw2 (fun h => hr42_zero (Or.inl h)) (fun h => by rw [hr42_eq h ha2, cholPairRes_symm]),
+            cholOff_term_eq sb.a.a5 r52 _ sb.w.w5 sb.w.w2 hw2 (fun h => hr52_zero (Or.inl h)) (fun h => by rw [hr52_eq h ha2, cholPairRes_symm])]
+      rw [snNatCeilShift113_eq, hmulN, hmulN, Int.natCast_mul, Int.natCast_mul, haddN, Int.natCast_add,
+          snToInt_subPos, hpos, haddN, Int.natCast_add, hdiag, hoff, ha22 ha2,
+          hmulN, Int.natCast_mul]; rfl
+  exact ⟨hsh0, hsh1, hsh2⟩
+
+private theorem sCholShiftCosts3To5_eq (sb : SBox56) (fb : FlatBox56) (hm : SBoxMatchesFlat sb fb) (root : SJet56)
+    (lam1024 : Fin 6 → Nat)
+    (l10 l20 l21 l30 l31 l32 l40 l41 l42 l43 l50 l51 l52 l53 l54 : SN)
+    (d0 d1 d2 d3 d4 d5 : Nat)
+    (a33 a44 a55 : SN)
+    (r30 r31 r32 r40 r41 r42 r43 r50 r51 r52 r53 r54 : Nat)
+    (ha33 : sb.a.a3 = true → snToInt a33 = cholA_56 fb (sJetToFlatJet6 root) lam1024 3 3)
+    (ha44 : sb.a.a4 = true → snToInt a44 = cholA_56 fb (sJetToFlatJet6 root) lam1024 4 4)
+    (ha55 : sb.a.a5 = true → snToInt a55 = cholA_56 fb (sJetToFlatJet6 root) lam1024 5 5)
+    (hr30_zero : sb.a.a3 = false ∨ sb.a.a0 = false → r30 = 0)
+    (hr31_zero : sb.a.a3 = false ∨ sb.a.a1 = false → r31 = 0)
+    (hr32_zero : sb.a.a3 = false ∨ sb.a.a2 = false → r32 = 0)
+    (hr40_zero : sb.a.a4 = false ∨ sb.a.a0 = false → r40 = 0)
+    (hr41_zero : sb.a.a4 = false ∨ sb.a.a1 = false → r41 = 0)
+    (hr42_zero : sb.a.a4 = false ∨ sb.a.a2 = false → r42 = 0)
+    (hr43_zero : sb.a.a4 = false ∨ sb.a.a3 = false → r43 = 0)
+    (hr50_zero : sb.a.a5 = false ∨ sb.a.a0 = false → r50 = 0)
+    (hr51_zero : sb.a.a5 = false ∨ sb.a.a1 = false → r51 = 0)
+    (hr52_zero : sb.a.a5 = false ∨ sb.a.a2 = false → r52 = 0)
+    (hr53_zero : sb.a.a5 = false ∨ sb.a.a3 = false → r53 = 0)
+    (hr54_zero : sb.a.a5 = false ∨ sb.a.a4 = false → r54 = 0) :
+    let L := snWitnessL l10 l20 l21 l30 l31 l32 l40 l41 l42 l43 l50 l51 l52 l53 l54
+    let D := snWitnessD d0 d1 d2 d3 d4 d5
+    let sqC (l : SN) (d : Nat) : Nat := snNatCeilShift56 (Nat.mul (Nat.mul (snAbs l) (snAbs l)) d)
+    let sh3 : Nat := Bool.casesOn sb.a.a3 Nat.zero
+      (let mDiag := Nat.add (Nat.add (Nat.add (Bool.casesOn sb.a.a0 Nat.zero (sqC l30 d0)) (Bool.casesOn sb.a.a1 Nat.zero (sqC l31 d1))) (Bool.casesOn sb.a.a2 Nat.zero (sqC l32 d2))) d3
+       let mOff := Nat.add (Nat.add (Nat.add (Nat.add (snNatCeilDiv (Nat.mul r30 sb.w.w0) sb.w.w3) (snNatCeilDiv (Nat.mul r31 sb.w.w1) sb.w.w3)) (snNatCeilDiv (Nat.mul r32 sb.w.w2) sb.w.w3)) (snNatCeilDiv (Nat.mul r43 sb.w.w4) sb.w.w3)) (snNatCeilDiv (Nat.mul r53 sb.w.w5) sb.w.w3)
+       snNatCeilShift113 (Nat.mul (Nat.mul (Nat.add (Nat.mul (lam1024 3) 70368744177664) (snSubPos (.pos (Nat.add mDiag mOff)) a33)) sb.w.w3) sb.w.w3))
+    let sh4 : Nat := Bool.casesOn sb.a.a4 Nat.zero
+      (let mDiag := Nat.add (Nat.add (Nat.add (Nat.add (Bool.casesOn sb.a.a0 Nat.zero (sqC l40 d0)) (Bool.casesOn sb.a.a1 Nat.zero (sqC l41 d1))) (Bool.casesOn sb.a.a2 Nat.zero (sqC l42 d2))) (Bool.casesOn sb.a.a3 Nat.zero (sqC l43 d3))) d4
+       let mOff := Nat.add (Nat.add (Nat.add (Nat.add (snNatCeilDiv (Nat.mul r40 sb.w.w0) sb.w.w4) (snNatCeilDiv (Nat.mul r41 sb.w.w1) sb.w.w4)) (snNatCeilDiv (Nat.mul r42 sb.w.w2) sb.w.w4)) (snNatCeilDiv (Nat.mul r43 sb.w.w3) sb.w.w4)) (snNatCeilDiv (Nat.mul r54 sb.w.w5) sb.w.w4)
+       snNatCeilShift113 (Nat.mul (Nat.mul (Nat.add (Nat.mul (lam1024 4) 70368744177664) (snSubPos (.pos (Nat.add mDiag mOff)) a44)) sb.w.w4) sb.w.w4))
+    let sh5 : Nat := Bool.casesOn sb.a.a5 Nat.zero
+      (let mDiag := Nat.add (Nat.add (Nat.add (Nat.add (Nat.add (Bool.casesOn sb.a.a0 Nat.zero (sqC l50 d0)) (Bool.casesOn sb.a.a1 Nat.zero (sqC l51 d1))) (Bool.casesOn sb.a.a2 Nat.zero (sqC l52 d2))) (Bool.casesOn sb.a.a3 Nat.zero (sqC l53 d3))) (Bool.casesOn sb.a.a4 Nat.zero (sqC l54 d4))) d5
+       let mOff := Nat.add (Nat.add (Nat.add (Nat.add (snNatCeilDiv (Nat.mul r50 sb.w.w0) sb.w.w5) (snNatCeilDiv (Nat.mul r51 sb.w.w1) sb.w.w5)) (snNatCeilDiv (Nat.mul r52 sb.w.w2) sb.w.w5)) (snNatCeilDiv (Nat.mul r53 sb.w.w3) sb.w.w5)) (snNatCeilDiv (Nat.mul r54 sb.w.w4) sb.w.w5)
+       snNatCeilShift113 (Nat.mul (Nat.mul (Nat.add (Nat.mul (lam1024 5) 70368744177664) (snSubPos (.pos (Nat.add mDiag mOff)) a55)) sb.w.w5) sb.w.w5))
+    (hr30_eq : sb.a.a3 = true → sb.a.a0 = true →
+      (r30 : Int) = cholPairRes fb (sJetToFlatJet6 root) L D 3 0) →
+    (hr31_eq : sb.a.a3 = true → sb.a.a1 = true →
+      (r31 : Int) = cholPairRes fb (sJetToFlatJet6 root) L D 3 1) →
+    (hr32_eq : sb.a.a3 = true → sb.a.a2 = true →
+      (r32 : Int) = cholPairRes fb (sJetToFlatJet6 root) L D 3 2) →
+    (hr40_eq : sb.a.a4 = true → sb.a.a0 = true →
+      (r40 : Int) = cholPairRes fb (sJetToFlatJet6 root) L D 4 0) →
+    (hr41_eq : sb.a.a4 = true → sb.a.a1 = true →
+      (r41 : Int) = cholPairRes fb (sJetToFlatJet6 root) L D 4 1) →
+    (hr42_eq : sb.a.a4 = true → sb.a.a2 = true →
+      (r42 : Int) = cholPairRes fb (sJetToFlatJet6 root) L D 4 2) →
+    (hr43_eq : sb.a.a4 = true → sb.a.a3 = true →
+      (r43 : Int) = cholPairRes fb (sJetToFlatJet6 root) L D 4 3) →
+    (hr50_eq : sb.a.a5 = true → sb.a.a0 = true →
+      (r50 : Int) = cholPairRes fb (sJetToFlatJet6 root) L D 5 0) →
+    (hr51_eq : sb.a.a5 = true → sb.a.a1 = true →
+      (r51 : Int) = cholPairRes fb (sJetToFlatJet6 root) L D 5 1) →
+    (hr52_eq : sb.a.a5 = true → sb.a.a2 = true →
+      (r52 : Int) = cholPairRes fb (sJetToFlatJet6 root) L D 5 2) →
+    (hr53_eq : sb.a.a5 = true → sb.a.a3 = true →
+      (r53 : Int) = cholPairRes fb (sJetToFlatJet6 root) L D 5 3) →
+    (hr54_eq : sb.a.a5 = true → sb.a.a4 = true →
+      (r54 : Int) = cholPairRes fb (sJetToFlatJet6 root) L D 5 4) →
+    (Nat.cast sh3 : Int) = cholCostShCoord56 fb (sJetToFlatJet6 root) lam1024 L D 3 ∧
+    (Nat.cast sh4 : Int) = cholCostShCoord56 fb (sJetToFlatJet6 root) lam1024 L D 4 ∧
+    (Nat.cast sh5 : Int) = cholCostShCoord56 fb (sJetToFlatJet6 root) lam1024 L D 5 := by
+  intro L D sqC sh3 sh4 sh5 hr30_eq hr31_eq hr32_eq hr40_eq hr41_eq hr42_eq hr43_eq hr50_eq hr51_eq hr52_eq hr53_eq hr54_eq
+  have hfbA0 : fb.getA 0 = sb.a.a0 := hm.a0.symm
+  have hfbA1 : fb.getA 1 = sb.a.a1 := hm.a1.symm
+  have hfbA2 : fb.getA 2 = sb.a.a2 := hm.a2.symm
+  have hfbA3 : fb.getA 3 = sb.a.a3 := hm.a3.symm
+  have hfbA4 : fb.getA 4 = sb.a.a4 := hm.a4.symm
+  have hfbA5 : fb.getA 5 = sb.a.a5 := hm.a5.symm
+  have hfbW0 : fb.getW 0 = (sb.w.w0 : Int) := hm.w0.symm
+  have hfbW1 : fb.getW 1 = (sb.w.w1 : Int) := hm.w1.symm
+  have hfbW2 : fb.getW 2 = (sb.w.w2 : Int) := hm.w2.symm
+  have hfbW3 : fb.getW 3 = (sb.w.w3 : Int) := hm.w3.symm
+  have hfbW4 : fb.getW 4 = (sb.w.w4 : Int) := hm.w4.symm
+  have hfbW5 : fb.getW 5 = (sb.w.w5 : Int) := hm.w5.symm
+  have haddN : ∀ a b : Nat, Nat.add a b = a + b := fun _ _ => rfl
+  have hmulN : ∀ a b : Nat, Nat.mul a b = a * b := fun _ _ => rfl
+  have hpos : ∀ n : Nat, snToInt (.pos n) = (n : Int) := fun _ => rfl
+  have hsh3 : (Nat.cast sh3 : Int) = cholCostShCoord56 fb (sJetToFlatJet6 root) lam1024 L D 3 := by
+    unfold cholCostShCoord56 cholDeficitCoord56; rw [hfbA3, hfbW3]
+    cases ha3 : sb.a.a3
+    · simp [sh3, ha3]
+    · simp only [sh3, ha3, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
+      have hw3 := hm.hw3 ha3
+      rw [show (3 : Fin 6).val = 3 from rfl, foldl_fin6_le3, hfbA0, hfbA1, hfbA2, hfbA3, ha3]; simp only [↓reduceIte]
+      have hdiag : ((Nat.add (Nat.add (Nat.add (Bool.casesOn sb.a.a0 Nat.zero (sqC l30 d0))
+          (Bool.casesOn sb.a.a1 Nat.zero (sqC l31 d1)))
+          (Bool.casesOn sb.a.a2 Nat.zero (sqC l32 d2))) d3 : Nat) : Int) =
+          (((if sb.a.a0 = true then fCeilDiv (L 3 0 * L 3 0 * D 0) pS56 else 0) +
+            (if sb.a.a1 = true then fCeilDiv (L 3 1 * L 3 1 * D 1) pS56 else 0)) +
+            (if sb.a.a2 = true then fCeilDiv (L 3 2 * L 3 2 * D 2) pS56 else 0)) + fCeilDiv (L 3 3 * L 3 3 * D 3) pS56 := by
+        simp only [haddN, Int.natCast_add]; dsimp only [L, D, sqC]; rw [snWitnessL_diag, fCeilDiv_cholSL56_sq_mul, sqC_opt_eq, sqC_opt_eq, sqC_opt_eq]; rfl
+      have hoff : ((Nat.add (Nat.add (Nat.add (Nat.add (snNatCeilDiv (Nat.mul r30 sb.w.w0) sb.w.w3)
+          (snNatCeilDiv (Nat.mul r31 sb.w.w1) sb.w.w3)) (snNatCeilDiv (Nat.mul r32 sb.w.w2) sb.w.w3))
+          (snNatCeilDiv (Nat.mul r43 sb.w.w4) sb.w.w3)) (snNatCeilDiv (Nat.mul r53 sb.w.w5) sb.w.w3) : Nat) : Int) =
+          (List.finRange 6).foldl (fun acc j => if j == (3 : Fin 6) || !fb.getA j then acc
+            else acc + fCeilDiv (cholPairRes fb (sJetToFlatJet6 root) L D 3 j * fb.getW j) (sb.w.w3 : Int)) 0 := by
+        rw [foldl_fin6_off3]; simp only [haddN, Int.natCast_add, hfbA0, hfbA1, hfbA2, hfbA4, hfbA5, hfbW0, hfbW1, hfbW2, hfbW4, hfbW5]
+        rw [cholOff_term_eq sb.a.a0 r30 _ sb.w.w0 sb.w.w3 hw3 (fun h => hr30_zero (Or.inr h)) (fun h => hr30_eq ha3 h),
+            cholOff_term_eq sb.a.a1 r31 _ sb.w.w1 sb.w.w3 hw3 (fun h => hr31_zero (Or.inr h)) (fun h => hr31_eq ha3 h),
+            cholOff_term_eq sb.a.a2 r32 _ sb.w.w2 sb.w.w3 hw3 (fun h => hr32_zero (Or.inr h)) (fun h => hr32_eq ha3 h),
+            cholOff_term_eq sb.a.a4 r43 _ sb.w.w4 sb.w.w3 hw3 (fun h => hr43_zero (Or.inl h)) (fun h => by rw [hr43_eq h ha3, cholPairRes_symm]),
+            cholOff_term_eq sb.a.a5 r53 _ sb.w.w5 sb.w.w3 hw3 (fun h => hr53_zero (Or.inl h)) (fun h => by rw [hr53_eq h ha3, cholPairRes_symm])]
+      rw [snNatCeilShift113_eq, hmulN, hmulN, Int.natCast_mul, Int.natCast_mul, haddN, Int.natCast_add,
+          snToInt_subPos, hpos, haddN, Int.natCast_add, hdiag, hoff, ha33 ha3,
+          hmulN, Int.natCast_mul]; rfl
+  have hsh4 : (Nat.cast sh4 : Int) = cholCostShCoord56 fb (sJetToFlatJet6 root) lam1024 L D 4 := by
+    unfold cholCostShCoord56 cholDeficitCoord56; rw [hfbA4, hfbW4]
+    cases ha4 : sb.a.a4
+    · simp [sh4, ha4]
+    · simp only [sh4, ha4, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
+      have hw4 := hm.hw4 ha4
+      rw [show (4 : Fin 6).val = 4 from rfl, foldl_fin6_le4, hfbA0, hfbA1, hfbA2, hfbA3, hfbA4, ha4]; simp only [↓reduceIte]
+      have hdiag : ((Nat.add (Nat.add (Nat.add (Nat.add (Bool.casesOn sb.a.a0 Nat.zero (sqC l40 d0))
+          (Bool.casesOn sb.a.a1 Nat.zero (sqC l41 d1)))
+          (Bool.casesOn sb.a.a2 Nat.zero (sqC l42 d2)))
+          (Bool.casesOn sb.a.a3 Nat.zero (sqC l43 d3))) d4 : Nat) : Int) =
+          ((((if sb.a.a0 = true then fCeilDiv (L 4 0 * L 4 0 * D 0) pS56 else 0) +
+             (if sb.a.a1 = true then fCeilDiv (L 4 1 * L 4 1 * D 1) pS56 else 0)) +
+             (if sb.a.a2 = true then fCeilDiv (L 4 2 * L 4 2 * D 2) pS56 else 0)) +
+             (if sb.a.a3 = true then fCeilDiv (L 4 3 * L 4 3 * D 3) pS56 else 0)) + fCeilDiv (L 4 4 * L 4 4 * D 4) pS56 := by
+        simp only [haddN, Int.natCast_add]; dsimp only [L, D, sqC]; rw [snWitnessL_diag, fCeilDiv_cholSL56_sq_mul, sqC_opt_eq, sqC_opt_eq, sqC_opt_eq, sqC_opt_eq]; rfl
+      have hoff : ((Nat.add (Nat.add (Nat.add (Nat.add (snNatCeilDiv (Nat.mul r40 sb.w.w0) sb.w.w4)
+          (snNatCeilDiv (Nat.mul r41 sb.w.w1) sb.w.w4)) (snNatCeilDiv (Nat.mul r42 sb.w.w2) sb.w.w4))
+          (snNatCeilDiv (Nat.mul r43 sb.w.w3) sb.w.w4)) (snNatCeilDiv (Nat.mul r54 sb.w.w5) sb.w.w4) : Nat) : Int) =
+          (List.finRange 6).foldl (fun acc j => if j == (4 : Fin 6) || !fb.getA j then acc
+            else acc + fCeilDiv (cholPairRes fb (sJetToFlatJet6 root) L D 4 j * fb.getW j) (sb.w.w4 : Int)) 0 := by
+        rw [foldl_fin6_off4]; simp only [haddN, Int.natCast_add, hfbA0, hfbA1, hfbA2, hfbA3, hfbA5, hfbW0, hfbW1, hfbW2, hfbW3, hfbW5]
+        rw [cholOff_term_eq sb.a.a0 r40 _ sb.w.w0 sb.w.w4 hw4 (fun h => hr40_zero (Or.inr h)) (fun h => hr40_eq ha4 h),
+            cholOff_term_eq sb.a.a1 r41 _ sb.w.w1 sb.w.w4 hw4 (fun h => hr41_zero (Or.inr h)) (fun h => hr41_eq ha4 h),
+            cholOff_term_eq sb.a.a2 r42 _ sb.w.w2 sb.w.w4 hw4 (fun h => hr42_zero (Or.inr h)) (fun h => hr42_eq ha4 h),
+            cholOff_term_eq sb.a.a3 r43 _ sb.w.w3 sb.w.w4 hw4 (fun h => hr43_zero (Or.inr h)) (fun h => hr43_eq ha4 h),
+            cholOff_term_eq sb.a.a5 r54 _ sb.w.w5 sb.w.w4 hw4 (fun h => hr54_zero (Or.inl h)) (fun h => by rw [hr54_eq h ha4, cholPairRes_symm])]
+      rw [snNatCeilShift113_eq, hmulN, hmulN, Int.natCast_mul, Int.natCast_mul, haddN, Int.natCast_add,
+          snToInt_subPos, hpos, haddN, Int.natCast_add, hdiag, hoff, ha44 ha4,
+          hmulN, Int.natCast_mul]; rfl
+  have hsh5 : (Nat.cast sh5 : Int) = cholCostShCoord56 fb (sJetToFlatJet6 root) lam1024 L D 5 := by
+    unfold cholCostShCoord56 cholDeficitCoord56; rw [hfbA5, hfbW5]
+    cases ha5 : sb.a.a5
+    · simp [sh5, ha5]
+    · simp only [sh5, ha5, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
+      have hw5 := hm.hw5 ha5
+      rw [show (5 : Fin 6).val = 5 from rfl, foldl_fin6_le5, hfbA0, hfbA1, hfbA2, hfbA3, hfbA4, hfbA5, ha5]; simp only [↓reduceIte]
+      have hdiag : ((Nat.add (Nat.add (Nat.add (Nat.add (Nat.add (Bool.casesOn sb.a.a0 Nat.zero (sqC l50 d0))
+          (Bool.casesOn sb.a.a1 Nat.zero (sqC l51 d1)))
+          (Bool.casesOn sb.a.a2 Nat.zero (sqC l52 d2)))
+          (Bool.casesOn sb.a.a3 Nat.zero (sqC l53 d3)))
+          (Bool.casesOn sb.a.a4 Nat.zero (sqC l54 d4))) d5 : Nat) : Int) =
+          (((((if sb.a.a0 = true then fCeilDiv (L 5 0 * L 5 0 * D 0) pS56 else 0) +
+              (if sb.a.a1 = true then fCeilDiv (L 5 1 * L 5 1 * D 1) pS56 else 0)) +
+              (if sb.a.a2 = true then fCeilDiv (L 5 2 * L 5 2 * D 2) pS56 else 0)) +
+              (if sb.a.a3 = true then fCeilDiv (L 5 3 * L 5 3 * D 3) pS56 else 0)) +
+              (if sb.a.a4 = true then fCeilDiv (L 5 4 * L 5 4 * D 4) pS56 else 0)) + fCeilDiv (L 5 5 * L 5 5 * D 5) pS56 := by
+        simp only [haddN, Int.natCast_add]; dsimp only [L, D, sqC]; rw [snWitnessL_diag, fCeilDiv_cholSL56_sq_mul, sqC_opt_eq, sqC_opt_eq, sqC_opt_eq, sqC_opt_eq, sqC_opt_eq]; rfl
+      have hoff : ((Nat.add (Nat.add (Nat.add (Nat.add (snNatCeilDiv (Nat.mul r50 sb.w.w0) sb.w.w5)
+          (snNatCeilDiv (Nat.mul r51 sb.w.w1) sb.w.w5)) (snNatCeilDiv (Nat.mul r52 sb.w.w2) sb.w.w5))
+          (snNatCeilDiv (Nat.mul r53 sb.w.w3) sb.w.w5)) (snNatCeilDiv (Nat.mul r54 sb.w.w4) sb.w.w5) : Nat) : Int) =
+          (List.finRange 6).foldl (fun acc j => if j == (5 : Fin 6) || !fb.getA j then acc
+            else acc + fCeilDiv (cholPairRes fb (sJetToFlatJet6 root) L D 5 j * fb.getW j) (sb.w.w5 : Int)) 0 := by
+        rw [foldl_fin6_off5]; simp only [haddN, Int.natCast_add, hfbA0, hfbA1, hfbA2, hfbA3, hfbA4, hfbW0, hfbW1, hfbW2, hfbW3, hfbW4]
+        rw [cholOff_term_eq sb.a.a0 r50 _ sb.w.w0 sb.w.w5 hw5 (fun h => hr50_zero (Or.inr h)) (fun h => hr50_eq ha5 h),
+            cholOff_term_eq sb.a.a1 r51 _ sb.w.w1 sb.w.w5 hw5 (fun h => hr51_zero (Or.inr h)) (fun h => hr51_eq ha5 h),
+            cholOff_term_eq sb.a.a2 r52 _ sb.w.w2 sb.w.w5 hw5 (fun h => hr52_zero (Or.inr h)) (fun h => hr52_eq ha5 h),
+            cholOff_term_eq sb.a.a3 r53 _ sb.w.w3 sb.w.w5 hw5 (fun h => hr53_zero (Or.inr h)) (fun h => hr53_eq ha5 h),
+            cholOff_term_eq sb.a.a4 r54 _ sb.w.w4 sb.w.w5 hw5 (fun h => hr54_zero (Or.inr h)) (fun h => hr54_eq ha5 h)]
+      rw [snNatCeilShift113_eq, hmulN, hmulN, Int.natCast_mul, Int.natCast_mul, haddN, Int.natCast_add,
+          snToInt_subPos, hpos, haddN, Int.natCast_add, hdiag, hoff, ha55 ha5,
+          hmulN, Int.natCast_mul]; rfl
+  exact ⟨hsh3, hsh4, hsh5⟩
+
+private theorem residual_zero (value : Nat) {a b : Bool}
+    (h : a = false ∨ b = false) :
+    Bool.casesOn a (0 : Nat) (Bool.casesOn b 0 value) = 0 := by
+  rcases h with ha | hb
+  · rw [ha]
+  · rw [hb]
+    cases a <;> rfl
+
 private theorem sCholCheckCosts_imp
     (sb : SBox56) (fb : FlatBox56) (hm : SBoxMatchesFlat sb fb)
     (root : SJet56) (vLo : Nat) (hvlo : (sJetToFlatJet6 root).v.lo = (vLo : Int))
@@ -487,15 +1052,6 @@ private theorem sCholCheckCosts_imp
   have hfbA3 : fb.getA 3 = sb.a.a3 := hm.a3.symm
   have hfbA4 : fb.getA 4 = sb.a.a4 := hm.a4.symm
   have hfbA5 : fb.getA 5 = sb.a.a5 := hm.a5.symm
-  have hfbW0 : fb.getW 0 = (sb.w.w0 : Int) := hm.w0.symm
-  have hfbW1 : fb.getW 1 = (sb.w.w1 : Int) := hm.w1.symm
-  have hfbW2 : fb.getW 2 = (sb.w.w2 : Int) := hm.w2.symm
-  have hfbW3 : fb.getW 3 = (sb.w.w3 : Int) := hm.w3.symm
-  have hfbW4 : fb.getW 4 = (sb.w.w4 : Int) := hm.w4.symm
-  have hfbW5 : fb.getW 5 = (sb.w.w5 : Int) := hm.w5.symm
-  have haddN : ∀ a b : Nat, Nat.add a b = a + b := fun _ _ => rfl
-  have hmulN : ∀ a b : Nat, Nat.mul a b = a * b := fun _ _ => rfl
-  have hpos : ∀ n : Nat, snToInt (.pos n) = (n : Int) := fun _ => rfl
   unfold sCholCheckCosts at hok
   dsimp only at hok
   -- Extract the final `Nat.ble` from `hok`
@@ -569,136 +1125,13 @@ private theorem sCholCheckCosts_imp
     let totSh := Nat.add (Nat.add (Nat.add sh0 sh1) (Nat.add sh2 sh3)) (Nat.add sh4 sh5)
     have hble : Nat.add (Nat.add (Nat.add totLin totSh) totQ) 1 ≤ vLo := nat_ble_true hok
     -- 1. Linear cost equalities
-    have hlin0 : (Nat.cast lin0 : Int) = cholCostLinCoord56 fb (sJetToFlatJet6 root) L y 0 := by
-      unfold cholCostLinCoord56; rw [hfbA0, hfbW0]
-      cases ha0 : sb.a.a0
-      · simp [lin0, ha0]
-      · simp only [lin0, ha0, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
-        rw [show (0 : Fin 6).val = 0 from rfl, foldl_fin6_le0, foldl_fin6_le0, hfbA0, ha0]
-        simp only [↓reduceIte, L, y, snWitnessL_diag, snWitnessY]
-        rw [pFloorDiv_cholSL56_mul, fCeilDiv_cholSL56_mul, (hg0 ha0).1, ← (hg0 ha0).2]
-        rw [snNatCeilShift56_eq, hmulN, Int.natCast_mul]
-        have hzero : max (0 : Int) (max (cholG0_56 (sJetToFlatJet6 root) 0 - cholG0_56 (sJetToFlatJet6 root) 0)
-            (cholG0_56 (sJetToFlatJet6 root) 0 - cholG0_56 (sJetToFlatJet6 root) 0)) = 0 := by omega
-        rw [hzero, Int.zero_add]
-    have hlin1 : (Nat.cast lin1 : Int) = cholCostLinCoord56 fb (sJetToFlatJet6 root) L y 1 := by
-      unfold cholCostLinCoord56; rw [hfbA1, hfbW1]
-      cases ha1 : sb.a.a1
-      · simp [lin1, ha1]
-      · simp only [lin1, ha1, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
-        rw [show (1 : Fin 6).val = 1 from rfl, foldl_fin6_le1, foldl_fin6_le1, hfbA0, hfbA1, ha1]
-        simp only [↓reduceIte, L, y, snWitnessL_diag, snWitnessY, show snWitnessL l10 l20 l21 l30 l31 l32 l40 l41 l42 l43 l50 l51 l52 l53 l54 1 0 = snToInt l10 from rfl]
-        rw [pFloorDiv_cholSL56_mul, fCeilDiv_cholSL56_mul, snNatCeilShift56_eq,
-            hmulN, haddN, Int.natCast_mul, Int.natCast_add, snToInt_bracketRes,
-            snToInt_add, snToInt_add, (hp10 ha1).1, (hp10 ha1).2, (hg1 ha1).1, (hg1 ha1).2]
-    have hlin2 : (Nat.cast lin2 : Int) = cholCostLinCoord56 fb (sJetToFlatJet6 root) L y 2 := by
-      unfold cholCostLinCoord56; rw [hfbA2, hfbW2]
-      cases ha2 : sb.a.a2
-      · simp [lin2, ha2]
-      · simp only [lin2, ha2, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
-        rw [show (2 : Fin 6).val = 2 from rfl, foldl_fin6_le2, foldl_fin6_le2, hfbA0, hfbA1, hfbA2, ha2]
-        simp only [↓reduceIte, L, y, snWitnessL_diag, snWitnessY,
-          show snWitnessL l10 l20 l21 l30 l31 l32 l40 l41 l42 l43 l50 l51 l52 l53 l54 2 0 = snToInt l20 from rfl,
-          show snWitnessL l10 l20 l21 l30 l31 l32 l40 l41 l42 l43 l50 l51 l52 l53 l54 2 1 = snToInt l21 from rfl]
-        rw [pFloorDiv_cholSL56_mul, fCeilDiv_cholSL56_mul, snNatCeilShift56_eq,
-            hmulN, haddN, Int.natCast_mul, Int.natCast_add, snToInt_bracketRes,
-            snToInt_add, snToInt_add, snToInt_add, snToInt_add,
-            (hp20 ha2).1, (hp20 ha2).2, (hp21 ha2).1, (hp21 ha2).2, (hg2 ha2).1, (hg2 ha2).2]
-    have hlin3 : (Nat.cast lin3 : Int) = cholCostLinCoord56 fb (sJetToFlatJet6 root) L y 3 := by
-      unfold cholCostLinCoord56; rw [hfbA3, hfbW3]
-      cases ha3 : sb.a.a3
-      · simp [lin3, ha3]
-      · simp only [lin3, ha3, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
-        rw [show (3 : Fin 6).val = 3 from rfl, foldl_fin6_le3, foldl_fin6_le3, hfbA0, hfbA1, hfbA2, hfbA3, ha3]
-        simp only [↓reduceIte, L, y, snWitnessL_diag, snWitnessY,
-          show snWitnessL l10 l20 l21 l30 l31 l32 l40 l41 l42 l43 l50 l51 l52 l53 l54 3 0 = snToInt l30 from rfl,
-          show snWitnessL l10 l20 l21 l30 l31 l32 l40 l41 l42 l43 l50 l51 l52 l53 l54 3 1 = snToInt l31 from rfl,
-          show snWitnessL l10 l20 l21 l30 l31 l32 l40 l41 l42 l43 l50 l51 l52 l53 l54 3 2 = snToInt l32 from rfl]
-        rw [pFloorDiv_cholSL56_mul, fCeilDiv_cholSL56_mul, snNatCeilShift56_eq,
-            hmulN, haddN, Int.natCast_mul, Int.natCast_add, snToInt_bracketRes,
-            snToInt_add, snToInt_add, snToInt_add, snToInt_add, snToInt_add, snToInt_add,
-            (hp30 ha3).1, (hp30 ha3).2, (hp31 ha3).1, (hp31 ha3).2, (hp32 ha3).1, (hp32 ha3).2,
-            (hg3 ha3).1, (hg3 ha3).2]
-    have hlin4 : (Nat.cast lin4 : Int) = cholCostLinCoord56 fb (sJetToFlatJet6 root) L y 4 := by
-      unfold cholCostLinCoord56; rw [hfbA4, hfbW4]
-      cases ha4 : sb.a.a4
-      · simp [lin4, ha4]
-      · simp only [lin4, ha4, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
-        rw [show (4 : Fin 6).val = 4 from rfl, foldl_fin6_le4, foldl_fin6_le4, hfbA0, hfbA1, hfbA2, hfbA3, hfbA4, ha4]
-        simp only [↓reduceIte, L, y, snWitnessL_diag, snWitnessY,
-          show snWitnessL l10 l20 l21 l30 l31 l32 l40 l41 l42 l43 l50 l51 l52 l53 l54 4 0 = snToInt l40 from rfl,
-          show snWitnessL l10 l20 l21 l30 l31 l32 l40 l41 l42 l43 l50 l51 l52 l53 l54 4 1 = snToInt l41 from rfl,
-          show snWitnessL l10 l20 l21 l30 l31 l32 l40 l41 l42 l43 l50 l51 l52 l53 l54 4 2 = snToInt l42 from rfl,
-          show snWitnessL l10 l20 l21 l30 l31 l32 l40 l41 l42 l43 l50 l51 l52 l53 l54 4 3 = snToInt l43 from rfl]
-        rw [pFloorDiv_cholSL56_mul, fCeilDiv_cholSL56_mul, snNatCeilShift56_eq,
-            hmulN, haddN, Int.natCast_mul, Int.natCast_add, snToInt_bracketRes,
-            snToInt_add, snToInt_add, snToInt_add, snToInt_add, snToInt_add, snToInt_add,
-            snToInt_add, snToInt_add,
-            (hp40 ha4).1, (hp40 ha4).2, (hp41 ha4).1, (hp41 ha4).2,
-            (hp42 ha4).1, (hp42 ha4).2, (hp43 ha4).1, (hp43 ha4).2,
-            (hg4 ha4).1, (hg4 ha4).2]
-    have hlin5 : (Nat.cast lin5 : Int) = cholCostLinCoord56 fb (sJetToFlatJet6 root) L y 5 := by
-      unfold cholCostLinCoord56; rw [hfbA5, hfbW5]
-      cases ha5 : sb.a.a5
-      · simp [lin5, ha5]
-      · simp only [lin5, ha5, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
-        rw [show (5 : Fin 6).val = 5 from rfl, foldl_fin6_le5, foldl_fin6_le5, hfbA0, hfbA1, hfbA2, hfbA3, hfbA4, hfbA5, ha5]
-        simp only [↓reduceIte, L, y, snWitnessL_diag, snWitnessY,
-          show snWitnessL l10 l20 l21 l30 l31 l32 l40 l41 l42 l43 l50 l51 l52 l53 l54 5 0 = snToInt l50 from rfl,
-          show snWitnessL l10 l20 l21 l30 l31 l32 l40 l41 l42 l43 l50 l51 l52 l53 l54 5 1 = snToInt l51 from rfl,
-          show snWitnessL l10 l20 l21 l30 l31 l32 l40 l41 l42 l43 l50 l51 l52 l53 l54 5 2 = snToInt l52 from rfl,
-          show snWitnessL l10 l20 l21 l30 l31 l32 l40 l41 l42 l43 l50 l51 l52 l53 l54 5 3 = snToInt l53 from rfl,
-          show snWitnessL l10 l20 l21 l30 l31 l32 l40 l41 l42 l43 l50 l51 l52 l53 l54 5 4 = snToInt l54 from rfl]
-        rw [pFloorDiv_cholSL56_mul, fCeilDiv_cholSL56_mul, snNatCeilShift56_eq,
-            hmulN, haddN, Int.natCast_mul, Int.natCast_add, snToInt_bracketRes,
-            snToInt_add, snToInt_add, snToInt_add, snToInt_add, snToInt_add, snToInt_add,
-            snToInt_add, snToInt_add, snToInt_add, snToInt_add,
-            (hp50 ha5).1, (hp50 ha5).2, (hp51 ha5).1, (hp51 ha5).2,
-            (hp52 ha5).1, (hp52 ha5).2, (hp53 ha5).1, (hp53 ha5).2,
-            (hp54 ha5).1, (hp54 ha5).2, (hg5 ha5).1, (hg5 ha5).2]
+    obtain ⟨hlin0, hlin1, hlin2, hlin3, hlin4, hlin5⟩ := sCholLinearCosts_eq sb fb hm root
+      l10 l20 l21 l30 l31 l32 l40 l41 l42 l43 l50 l51 l52 l53 l54 g0 g1 g2 g3 g4 g5 y1 y2 y3 y4 y5 rg0 rg1 rg2 rg3 rg4 rg5
+      p10L p10H p20L p20H p21L p21H p30L p30H p31L p31H p32L p32H p40L p40H p41L p41H p42L p42H p43L p43H p50L p50H p51L p51H p52L p52H p53L p53H p54L p54H
+      hg0 hg1 hg2 hg3 hg4 hg5 hp10 hp20 hp21 hp30 hp31 hp32 hp40 hp41 hp42 hp43 hp50 hp51 hp52 hp53 hp54
     -- 2. Quadratic cost equalities
-    have hq0 : (Nat.cast q0 : Int) = cholCostQCoord56 fb D y 0 := by
-      unfold cholCostQCoord56; rw [hfbA0]
-      cases ha0 : sb.a.a0
-      · simp [q0, ha0]
-      · simp only [q0, ha0, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
-        rw [snNatCeilDiv_eq _ _ (by change 0 < 2 * d0; omega), snAbs_sq_int]
-        rw [show ((Nat.mul 2 d0 : Nat) : Int) = 2 * (d0 : Int) from Int.natCast_mul 2 d0]; rfl
-    have hq1 : (Nat.cast q1 : Int) = cholCostQCoord56 fb D y 1 := by
-      unfold cholCostQCoord56; rw [hfbA1]
-      cases ha1 : sb.a.a1
-      · simp [q1, ha1]
-      · simp only [q1, ha1, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
-        rw [snNatCeilDiv_eq _ _ (by change 0 < 2 * d1; omega), snAbs_sq_int]
-        rw [show ((Nat.mul 2 d1 : Nat) : Int) = 2 * (d1 : Int) from Int.natCast_mul 2 d1]; rfl
-    have hq2 : (Nat.cast q2 : Int) = cholCostQCoord56 fb D y 2 := by
-      unfold cholCostQCoord56; rw [hfbA2]
-      cases ha2 : sb.a.a2
-      · simp [q2, ha2]
-      · simp only [q2, ha2, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
-        rw [snNatCeilDiv_eq _ _ (by change 0 < 2 * d2; omega), snAbs_sq_int]
-        rw [show ((Nat.mul 2 d2 : Nat) : Int) = 2 * (d2 : Int) from Int.natCast_mul 2 d2]; rfl
-    have hq3 : (Nat.cast q3 : Int) = cholCostQCoord56 fb D y 3 := by
-      unfold cholCostQCoord56; rw [hfbA3]
-      cases ha3 : sb.a.a3
-      · simp [q3, ha3]
-      · simp only [q3, ha3, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
-        rw [snNatCeilDiv_eq _ _ (by change 0 < 2 * d3; omega), snAbs_sq_int]
-        rw [show ((Nat.mul 2 d3 : Nat) : Int) = 2 * (d3 : Int) from Int.natCast_mul 2 d3]; rfl
-    have hq4 : (Nat.cast q4 : Int) = cholCostQCoord56 fb D y 4 := by
-      unfold cholCostQCoord56; rw [hfbA4]
-      cases ha4 : sb.a.a4
-      · simp [q4, ha4]
-      · simp only [q4, ha4, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
-        rw [snNatCeilDiv_eq _ _ (by change 0 < 2 * d4; omega), snAbs_sq_int]
-        rw [show ((Nat.mul 2 d4 : Nat) : Int) = 2 * (d4 : Int) from Int.natCast_mul 2 d4]; rfl
-    have hq5 : (Nat.cast q5 : Int) = cholCostQCoord56 fb D y 5 := by
-      unfold cholCostQCoord56; rw [hfbA5]
-      cases ha5 : sb.a.a5
-      · simp [q5, ha5]
-      · simp only [q5, ha5, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
-        rw [snNatCeilDiv_eq _ _ (by change 0 < 2 * d5; omega), snAbs_sq_int]
-        rw [show ((Nat.mul 2 d5 : Nat) : Int) = 2 * (d5 : Int) from Int.natCast_mul 2 d5]; rfl
+    obtain ⟨hq0, hq1, hq2, hq3, hq4, hq5⟩ :=
+      sCholQuadraticCosts_eq sb fb hm d0 d1 d2 d3 d4 d5 g0 y1 y2 y3 y4 y5 hd0 hd1 hd2 hd3 hd4 hd5
     -- 3. Off-diagonal residual equalities (15 pairs, symmetric via cholPairRes_symm)
     have hr10_eq : sb.a.a1 = true → sb.a.a0 = true → (Nat.cast r10 : Int) = cholPairRes fb (sJetToFlatJet6 root) L D 1 0 := by
       intro h1 h0; simp only [r10, h1, h0, fcL]
@@ -746,169 +1179,40 @@ private theorem sCholCheckCosts_imp
       intro h5 h4; simp only [r54, h5, h4, fcT, fcL, ← hfbA0, ← hfbA1, ← hfbA2, ← hfbA3]
       exact cholRes_j4 fb (sJetToFlatJet6 root) L D (by rw [hfbA5, h5]) (by rw [hfbA4, h4]) a54 l50 l40 l51 l41 l52 l42 l53 l43 l54 d0 d1 d2 d3 d4 (ha54 h5 h4) rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl
     -- 4. Shift cost equalities
-    have hsh0 : (Nat.cast sh0 : Int) = cholCostShCoord56 fb (sJetToFlatJet6 root) lam1024 L D 0 := by
-      unfold cholCostShCoord56 cholDeficitCoord56; rw [hfbA0, hfbW0]
-      cases ha0 : sb.a.a0
-      · simp [sh0, ha0]
-      · simp only [sh0, ha0, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
-        have hw0 := hm.hw0 ha0
-        rw [show (0 : Fin 6).val = 0 from rfl, foldl_fin6_le0, hfbA0, ha0]; simp only [↓reduceIte]
-        have hdiag : (d0 : Int) = fCeilDiv (L 0 0 * L 0 0 * D 0) pS56 :=
-          (fCeilDiv_cholSL56_sq_mul (d0 : Int)).symm
-        have hoff : ((Nat.add (Nat.add (Nat.add (Nat.add (snNatCeilDiv (Nat.mul r10 sb.w.w1) sb.w.w0)
-            (snNatCeilDiv (Nat.mul r20 sb.w.w2) sb.w.w0)) (snNatCeilDiv (Nat.mul r30 sb.w.w3) sb.w.w0))
-            (snNatCeilDiv (Nat.mul r40 sb.w.w4) sb.w.w0)) (snNatCeilDiv (Nat.mul r50 sb.w.w5) sb.w.w0) : Nat) : Int) =
-            (List.finRange 6).foldl (fun acc j => if j == (0 : Fin 6) || !fb.getA j then acc
-              else acc + fCeilDiv (cholPairRes fb (sJetToFlatJet6 root) L D 0 j * fb.getW j) (sb.w.w0 : Int)) 0 := by
-          rw [foldl_fin6_off0]; simp only [haddN, Int.natCast_add, hfbA1, hfbA2, hfbA3, hfbA4, hfbA5, hfbW1, hfbW2, hfbW3, hfbW4, hfbW5]
-          rw [cholOff_term_eq sb.a.a1 r10 _ sb.w.w1 sb.w.w0 hw0 (fun h => by simp [r10, h]) (fun h => by rw [hr10_eq h ha0, cholPairRes_symm]),
-              cholOff_term_eq sb.a.a2 r20 _ sb.w.w2 sb.w.w0 hw0 (fun h => by simp [r20, h]) (fun h => by rw [hr20_eq h ha0, cholPairRes_symm]),
-              cholOff_term_eq sb.a.a3 r30 _ sb.w.w3 sb.w.w0 hw0 (fun h => by simp [r30, h]) (fun h => by rw [hr30_eq h ha0, cholPairRes_symm]),
-              cholOff_term_eq sb.a.a4 r40 _ sb.w.w4 sb.w.w0 hw0 (fun h => by simp [r40, h]) (fun h => by rw [hr40_eq h ha0, cholPairRes_symm]),
-              cholOff_term_eq sb.a.a5 r50 _ sb.w.w5 sb.w.w0 hw0 (fun h => by simp [r50, h]) (fun h => by rw [hr50_eq h ha0, cholPairRes_symm])]
-        rw [snNatCeilShift113_eq, hmulN, hmulN, Int.natCast_mul, Int.natCast_mul, haddN, Int.natCast_add,
-            snToInt_subPos, hpos, haddN, Int.natCast_add, hdiag, hoff, ha00 ha0,
-            hmulN, Int.natCast_mul]; rfl
-    have hsh1 : (Nat.cast sh1 : Int) = cholCostShCoord56 fb (sJetToFlatJet6 root) lam1024 L D 1 := by
-      unfold cholCostShCoord56 cholDeficitCoord56; rw [hfbA1, hfbW1]
-      cases ha1 : sb.a.a1
-      · simp [sh1, ha1]
-      · simp only [sh1, ha1, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
-        have hw1 := hm.hw1 ha1
-        rw [show (1 : Fin 6).val = 1 from rfl, foldl_fin6_le1, hfbA0, hfbA1, ha1]; simp only [↓reduceIte]
-        have hdiag : ((Nat.add (Bool.casesOn sb.a.a0 Nat.zero (sqC l10 d0)) d1 : Nat) : Int) =
-            (if sb.a.a0 = true then fCeilDiv (L 1 0 * L 1 0 * D 0) pS56 else 0) + fCeilDiv (L 1 1 * L 1 1 * D 1) pS56 := by
-          rw [haddN, Int.natCast_add]; dsimp only [L, D, sqC]; rw [snWitnessL_diag, fCeilDiv_cholSL56_sq_mul, sqC_opt_eq]; rfl
-        have hoff : ((Nat.add (Nat.add (Nat.add (Nat.add (snNatCeilDiv (Nat.mul r10 sb.w.w0) sb.w.w1)
-            (snNatCeilDiv (Nat.mul r21 sb.w.w2) sb.w.w1)) (snNatCeilDiv (Nat.mul r31 sb.w.w3) sb.w.w1))
-            (snNatCeilDiv (Nat.mul r41 sb.w.w4) sb.w.w1)) (snNatCeilDiv (Nat.mul r51 sb.w.w5) sb.w.w1) : Nat) : Int) =
-            (List.finRange 6).foldl (fun acc j => if j == (1 : Fin 6) || !fb.getA j then acc
-              else acc + fCeilDiv (cholPairRes fb (sJetToFlatJet6 root) L D 1 j * fb.getW j) (sb.w.w1 : Int)) 0 := by
-          rw [foldl_fin6_off1]; simp only [haddN, Int.natCast_add, hfbA0, hfbA2, hfbA3, hfbA4, hfbA5, hfbW0, hfbW2, hfbW3, hfbW4, hfbW5]
-          rw [cholOff_term_eq sb.a.a0 r10 _ sb.w.w0 sb.w.w1 hw1 (fun h => by simp [r10, ha1, h]) (fun h => hr10_eq ha1 h),
-              cholOff_term_eq sb.a.a2 r21 _ sb.w.w2 sb.w.w1 hw1 (fun h => by simp [r21, h]) (fun h => by rw [hr21_eq h ha1, cholPairRes_symm]),
-              cholOff_term_eq sb.a.a3 r31 _ sb.w.w3 sb.w.w1 hw1 (fun h => by simp [r31, h]) (fun h => by rw [hr31_eq h ha1, cholPairRes_symm]),
-              cholOff_term_eq sb.a.a4 r41 _ sb.w.w4 sb.w.w1 hw1 (fun h => by simp [r41, h]) (fun h => by rw [hr41_eq h ha1, cholPairRes_symm]),
-              cholOff_term_eq sb.a.a5 r51 _ sb.w.w5 sb.w.w1 hw1 (fun h => by simp [r51, h]) (fun h => by rw [hr51_eq h ha1, cholPairRes_symm])]
-        rw [snNatCeilShift113_eq, hmulN, hmulN, Int.natCast_mul, Int.natCast_mul, haddN, Int.natCast_add,
-            snToInt_subPos, hpos, haddN, Int.natCast_add, hdiag, hoff, ha11 ha1,
-            hmulN, Int.natCast_mul]; rfl
-    have hsh2 : (Nat.cast sh2 : Int) = cholCostShCoord56 fb (sJetToFlatJet6 root) lam1024 L D 2 := by
-      unfold cholCostShCoord56 cholDeficitCoord56; rw [hfbA2, hfbW2]
-      cases ha2 : sb.a.a2
-      · simp [sh2, ha2]
-      · simp only [sh2, ha2, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
-        have hw2 := hm.hw2 ha2
-        rw [show (2 : Fin 6).val = 2 from rfl, foldl_fin6_le2, hfbA0, hfbA1, hfbA2, ha2]; simp only [↓reduceIte]
-        have hdiag : ((Nat.add (Nat.add (Bool.casesOn sb.a.a0 Nat.zero (sqC l20 d0))
-            (Bool.casesOn sb.a.a1 Nat.zero (sqC l21 d1))) d2 : Nat) : Int) =
-            ((if sb.a.a0 = true then fCeilDiv (L 2 0 * L 2 0 * D 0) pS56 else 0) +
-             (if sb.a.a1 = true then fCeilDiv (L 2 1 * L 2 1 * D 1) pS56 else 0)) + fCeilDiv (L 2 2 * L 2 2 * D 2) pS56 := by
-          simp only [haddN, Int.natCast_add]; dsimp only [L, D, sqC]; rw [snWitnessL_diag, fCeilDiv_cholSL56_sq_mul, sqC_opt_eq, sqC_opt_eq]; rfl
-        have hoff : ((Nat.add (Nat.add (Nat.add (Nat.add (snNatCeilDiv (Nat.mul r20 sb.w.w0) sb.w.w2)
-            (snNatCeilDiv (Nat.mul r21 sb.w.w1) sb.w.w2)) (snNatCeilDiv (Nat.mul r32 sb.w.w3) sb.w.w2))
-            (snNatCeilDiv (Nat.mul r42 sb.w.w4) sb.w.w2)) (snNatCeilDiv (Nat.mul r52 sb.w.w5) sb.w.w2) : Nat) : Int) =
-            (List.finRange 6).foldl (fun acc j => if j == (2 : Fin 6) || !fb.getA j then acc
-              else acc + fCeilDiv (cholPairRes fb (sJetToFlatJet6 root) L D 2 j * fb.getW j) (sb.w.w2 : Int)) 0 := by
-          rw [foldl_fin6_off2]; simp only [haddN, Int.natCast_add, hfbA0, hfbA1, hfbA3, hfbA4, hfbA5, hfbW0, hfbW1, hfbW3, hfbW4, hfbW5]
-          rw [cholOff_term_eq sb.a.a0 r20 _ sb.w.w0 sb.w.w2 hw2 (fun h => by simp [r20, ha2, h]) (fun h => hr20_eq ha2 h),
-              cholOff_term_eq sb.a.a1 r21 _ sb.w.w1 sb.w.w2 hw2 (fun h => by simp [r21, ha2, h]) (fun h => hr21_eq ha2 h),
-              cholOff_term_eq sb.a.a3 r32 _ sb.w.w3 sb.w.w2 hw2 (fun h => by simp [r32, h]) (fun h => by rw [hr32_eq h ha2, cholPairRes_symm]),
-              cholOff_term_eq sb.a.a4 r42 _ sb.w.w4 sb.w.w2 hw2 (fun h => by simp [r42, h]) (fun h => by rw [hr42_eq h ha2, cholPairRes_symm]),
-              cholOff_term_eq sb.a.a5 r52 _ sb.w.w5 sb.w.w2 hw2 (fun h => by simp [r52, h]) (fun h => by rw [hr52_eq h ha2, cholPairRes_symm])]
-        rw [snNatCeilShift113_eq, hmulN, hmulN, Int.natCast_mul, Int.natCast_mul, haddN, Int.natCast_add,
-            snToInt_subPos, hpos, haddN, Int.natCast_add, hdiag, hoff, ha22 ha2,
-            hmulN, Int.natCast_mul]; rfl
-    have hsh3 : (Nat.cast sh3 : Int) = cholCostShCoord56 fb (sJetToFlatJet6 root) lam1024 L D 3 := by
-      unfold cholCostShCoord56 cholDeficitCoord56; rw [hfbA3, hfbW3]
-      cases ha3 : sb.a.a3
-      · simp [sh3, ha3]
-      · simp only [sh3, ha3, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
-        have hw3 := hm.hw3 ha3
-        rw [show (3 : Fin 6).val = 3 from rfl, foldl_fin6_le3, hfbA0, hfbA1, hfbA2, hfbA3, ha3]; simp only [↓reduceIte]
-        have hdiag : ((Nat.add (Nat.add (Nat.add (Bool.casesOn sb.a.a0 Nat.zero (sqC l30 d0))
-            (Bool.casesOn sb.a.a1 Nat.zero (sqC l31 d1)))
-            (Bool.casesOn sb.a.a2 Nat.zero (sqC l32 d2))) d3 : Nat) : Int) =
-            (((if sb.a.a0 = true then fCeilDiv (L 3 0 * L 3 0 * D 0) pS56 else 0) +
-              (if sb.a.a1 = true then fCeilDiv (L 3 1 * L 3 1 * D 1) pS56 else 0)) +
-              (if sb.a.a2 = true then fCeilDiv (L 3 2 * L 3 2 * D 2) pS56 else 0)) + fCeilDiv (L 3 3 * L 3 3 * D 3) pS56 := by
-          simp only [haddN, Int.natCast_add]; dsimp only [L, D, sqC]; rw [snWitnessL_diag, fCeilDiv_cholSL56_sq_mul, sqC_opt_eq, sqC_opt_eq, sqC_opt_eq]; rfl
-        have hoff : ((Nat.add (Nat.add (Nat.add (Nat.add (snNatCeilDiv (Nat.mul r30 sb.w.w0) sb.w.w3)
-            (snNatCeilDiv (Nat.mul r31 sb.w.w1) sb.w.w3)) (snNatCeilDiv (Nat.mul r32 sb.w.w2) sb.w.w3))
-            (snNatCeilDiv (Nat.mul r43 sb.w.w4) sb.w.w3)) (snNatCeilDiv (Nat.mul r53 sb.w.w5) sb.w.w3) : Nat) : Int) =
-            (List.finRange 6).foldl (fun acc j => if j == (3 : Fin 6) || !fb.getA j then acc
-              else acc + fCeilDiv (cholPairRes fb (sJetToFlatJet6 root) L D 3 j * fb.getW j) (sb.w.w3 : Int)) 0 := by
-          rw [foldl_fin6_off3]; simp only [haddN, Int.natCast_add, hfbA0, hfbA1, hfbA2, hfbA4, hfbA5, hfbW0, hfbW1, hfbW2, hfbW4, hfbW5]
-          rw [cholOff_term_eq sb.a.a0 r30 _ sb.w.w0 sb.w.w3 hw3 (fun h => by simp [r30, ha3, h]) (fun h => hr30_eq ha3 h),
-              cholOff_term_eq sb.a.a1 r31 _ sb.w.w1 sb.w.w3 hw3 (fun h => by simp [r31, ha3, h]) (fun h => hr31_eq ha3 h),
-              cholOff_term_eq sb.a.a2 r32 _ sb.w.w2 sb.w.w3 hw3 (fun h => by simp [r32, ha3, h]) (fun h => hr32_eq ha3 h),
-              cholOff_term_eq sb.a.a4 r43 _ sb.w.w4 sb.w.w3 hw3 (fun h => by simp [r43, h]) (fun h => by rw [hr43_eq h ha3, cholPairRes_symm]),
-              cholOff_term_eq sb.a.a5 r53 _ sb.w.w5 sb.w.w3 hw3 (fun h => by simp [r53, h]) (fun h => by rw [hr53_eq h ha3, cholPairRes_symm])]
-        rw [snNatCeilShift113_eq, hmulN, hmulN, Int.natCast_mul, Int.natCast_mul, haddN, Int.natCast_add,
-            snToInt_subPos, hpos, haddN, Int.natCast_add, hdiag, hoff, ha33 ha3,
-            hmulN, Int.natCast_mul]; rfl
-    have hsh4 : (Nat.cast sh4 : Int) = cholCostShCoord56 fb (sJetToFlatJet6 root) lam1024 L D 4 := by
-      unfold cholCostShCoord56 cholDeficitCoord56; rw [hfbA4, hfbW4]
-      cases ha4 : sb.a.a4
-      · simp [sh4, ha4]
-      · simp only [sh4, ha4, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
-        have hw4 := hm.hw4 ha4
-        rw [show (4 : Fin 6).val = 4 from rfl, foldl_fin6_le4, hfbA0, hfbA1, hfbA2, hfbA3, hfbA4, ha4]; simp only [↓reduceIte]
-        have hdiag : ((Nat.add (Nat.add (Nat.add (Nat.add (Bool.casesOn sb.a.a0 Nat.zero (sqC l40 d0))
-            (Bool.casesOn sb.a.a1 Nat.zero (sqC l41 d1)))
-            (Bool.casesOn sb.a.a2 Nat.zero (sqC l42 d2)))
-            (Bool.casesOn sb.a.a3 Nat.zero (sqC l43 d3))) d4 : Nat) : Int) =
-            ((((if sb.a.a0 = true then fCeilDiv (L 4 0 * L 4 0 * D 0) pS56 else 0) +
-               (if sb.a.a1 = true then fCeilDiv (L 4 1 * L 4 1 * D 1) pS56 else 0)) +
-               (if sb.a.a2 = true then fCeilDiv (L 4 2 * L 4 2 * D 2) pS56 else 0)) +
-               (if sb.a.a3 = true then fCeilDiv (L 4 3 * L 4 3 * D 3) pS56 else 0)) + fCeilDiv (L 4 4 * L 4 4 * D 4) pS56 := by
-          simp only [haddN, Int.natCast_add]; dsimp only [L, D, sqC]; rw [snWitnessL_diag, fCeilDiv_cholSL56_sq_mul, sqC_opt_eq, sqC_opt_eq, sqC_opt_eq, sqC_opt_eq]; rfl
-        have hoff : ((Nat.add (Nat.add (Nat.add (Nat.add (snNatCeilDiv (Nat.mul r40 sb.w.w0) sb.w.w4)
-            (snNatCeilDiv (Nat.mul r41 sb.w.w1) sb.w.w4)) (snNatCeilDiv (Nat.mul r42 sb.w.w2) sb.w.w4))
-            (snNatCeilDiv (Nat.mul r43 sb.w.w3) sb.w.w4)) (snNatCeilDiv (Nat.mul r54 sb.w.w5) sb.w.w4) : Nat) : Int) =
-            (List.finRange 6).foldl (fun acc j => if j == (4 : Fin 6) || !fb.getA j then acc
-              else acc + fCeilDiv (cholPairRes fb (sJetToFlatJet6 root) L D 4 j * fb.getW j) (sb.w.w4 : Int)) 0 := by
-          rw [foldl_fin6_off4]; simp only [haddN, Int.natCast_add, hfbA0, hfbA1, hfbA2, hfbA3, hfbA5, hfbW0, hfbW1, hfbW2, hfbW3, hfbW5]
-          rw [cholOff_term_eq sb.a.a0 r40 _ sb.w.w0 sb.w.w4 hw4 (fun h => by simp [r40, ha4, h]) (fun h => hr40_eq ha4 h),
-              cholOff_term_eq sb.a.a1 r41 _ sb.w.w1 sb.w.w4 hw4 (fun h => by simp [r41, ha4, h]) (fun h => hr41_eq ha4 h),
-              cholOff_term_eq sb.a.a2 r42 _ sb.w.w2 sb.w.w4 hw4 (fun h => by simp [r42, ha4, h]) (fun h => hr42_eq ha4 h),
-              cholOff_term_eq sb.a.a3 r43 _ sb.w.w3 sb.w.w4 hw4 (fun h => by simp [r43, ha4, h]) (fun h => hr43_eq ha4 h),
-              cholOff_term_eq sb.a.a5 r54 _ sb.w.w5 sb.w.w4 hw4 (fun h => by simp [r54, h]) (fun h => by rw [hr54_eq h ha4, cholPairRes_symm])]
-        rw [snNatCeilShift113_eq, hmulN, hmulN, Int.natCast_mul, Int.natCast_mul, haddN, Int.natCast_add,
-            snToInt_subPos, hpos, haddN, Int.natCast_add, hdiag, hoff, ha44 ha4,
-            hmulN, Int.natCast_mul]; rfl
-    have hsh5 : (Nat.cast sh5 : Int) = cholCostShCoord56 fb (sJetToFlatJet6 root) lam1024 L D 5 := by
-      unfold cholCostShCoord56 cholDeficitCoord56; rw [hfbA5, hfbW5]
-      cases ha5 : sb.a.a5
-      · simp [sh5, ha5]
-      · simp only [sh5, ha5, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
-        have hw5 := hm.hw5 ha5
-        rw [show (5 : Fin 6).val = 5 from rfl, foldl_fin6_le5, hfbA0, hfbA1, hfbA2, hfbA3, hfbA4, hfbA5, ha5]; simp only [↓reduceIte]
-        have hdiag : ((Nat.add (Nat.add (Nat.add (Nat.add (Nat.add (Bool.casesOn sb.a.a0 Nat.zero (sqC l50 d0))
-            (Bool.casesOn sb.a.a1 Nat.zero (sqC l51 d1)))
-            (Bool.casesOn sb.a.a2 Nat.zero (sqC l52 d2)))
-            (Bool.casesOn sb.a.a3 Nat.zero (sqC l53 d3)))
-            (Bool.casesOn sb.a.a4 Nat.zero (sqC l54 d4))) d5 : Nat) : Int) =
-            (((((if sb.a.a0 = true then fCeilDiv (L 5 0 * L 5 0 * D 0) pS56 else 0) +
-                (if sb.a.a1 = true then fCeilDiv (L 5 1 * L 5 1 * D 1) pS56 else 0)) +
-                (if sb.a.a2 = true then fCeilDiv (L 5 2 * L 5 2 * D 2) pS56 else 0)) +
-                (if sb.a.a3 = true then fCeilDiv (L 5 3 * L 5 3 * D 3) pS56 else 0)) +
-                (if sb.a.a4 = true then fCeilDiv (L 5 4 * L 5 4 * D 4) pS56 else 0)) + fCeilDiv (L 5 5 * L 5 5 * D 5) pS56 := by
-          simp only [haddN, Int.natCast_add]; dsimp only [L, D, sqC]; rw [snWitnessL_diag, fCeilDiv_cholSL56_sq_mul, sqC_opt_eq, sqC_opt_eq, sqC_opt_eq, sqC_opt_eq, sqC_opt_eq]; rfl
-        have hoff : ((Nat.add (Nat.add (Nat.add (Nat.add (snNatCeilDiv (Nat.mul r50 sb.w.w0) sb.w.w5)
-            (snNatCeilDiv (Nat.mul r51 sb.w.w1) sb.w.w5)) (snNatCeilDiv (Nat.mul r52 sb.w.w2) sb.w.w5))
-            (snNatCeilDiv (Nat.mul r53 sb.w.w3) sb.w.w5)) (snNatCeilDiv (Nat.mul r54 sb.w.w4) sb.w.w5) : Nat) : Int) =
-            (List.finRange 6).foldl (fun acc j => if j == (5 : Fin 6) || !fb.getA j then acc
-              else acc + fCeilDiv (cholPairRes fb (sJetToFlatJet6 root) L D 5 j * fb.getW j) (sb.w.w5 : Int)) 0 := by
-          rw [foldl_fin6_off5]; simp only [haddN, Int.natCast_add, hfbA0, hfbA1, hfbA2, hfbA3, hfbA4, hfbW0, hfbW1, hfbW2, hfbW3, hfbW4]
-          rw [cholOff_term_eq sb.a.a0 r50 _ sb.w.w0 sb.w.w5 hw5 (fun h => by simp [r50, ha5, h]) (fun h => hr50_eq ha5 h),
-              cholOff_term_eq sb.a.a1 r51 _ sb.w.w1 sb.w.w5 hw5 (fun h => by simp [r51, ha5, h]) (fun h => hr51_eq ha5 h),
-              cholOff_term_eq sb.a.a2 r52 _ sb.w.w2 sb.w.w5 hw5 (fun h => by simp [r52, ha5, h]) (fun h => hr52_eq ha5 h),
-              cholOff_term_eq sb.a.a3 r53 _ sb.w.w3 sb.w.w5 hw5 (fun h => by simp [r53, ha5, h]) (fun h => hr53_eq ha5 h),
-              cholOff_term_eq sb.a.a4 r54 _ sb.w.w4 sb.w.w5 hw5 (fun h => by simp [r54, ha5, h]) (fun h => hr54_eq ha5 h)]
-        rw [snNatCeilShift113_eq, hmulN, hmulN, Int.natCast_mul, Int.natCast_mul, haddN, Int.natCast_add,
-            snToInt_subPos, hpos, haddN, Int.natCast_add, hdiag, hoff, ha55 ha5,
-            hmulN, Int.natCast_mul]; rfl
+    obtain ⟨hsh0, hsh1, hsh2⟩ :=
+      sCholShiftCosts0To2_eq sb fb hm root lam1024
+        l10 l20 l21 l30 l31 l32 l40 l41 l42 l43 l50 l51 l52 l53 l54 d0 d1 d2 d3 d4 d5 a00 a11 a22
+        r10 r20 r21 r30 r31 r32 r40 r41 r42 r50 r51 r52 ha00 ha11 ha22
+        (residual_zero _)
+        (residual_zero _)
+        (residual_zero _)
+        (residual_zero _)
+        (residual_zero _)
+        (residual_zero _)
+        (residual_zero _)
+        (residual_zero _)
+        (residual_zero _)
+        (residual_zero _)
+        (residual_zero _)
+        (residual_zero _)
+        hr10_eq hr20_eq hr21_eq hr30_eq hr31_eq hr32_eq hr40_eq hr41_eq hr42_eq hr50_eq hr51_eq hr52_eq
+    obtain ⟨hsh3, hsh4, hsh5⟩ :=
+      sCholShiftCosts3To5_eq sb fb hm root lam1024
+        l10 l20 l21 l30 l31 l32 l40 l41 l42 l43 l50 l51 l52 l53 l54 d0 d1 d2 d3 d4 d5 a33 a44 a55
+        r30 r31 r32 r40 r41 r42 r43 r50 r51 r52 r53 r54 ha33 ha44 ha55
+        (residual_zero _)
+        (residual_zero _)
+        (residual_zero _)
+        (residual_zero _)
+        (residual_zero _)
+        (residual_zero _)
+        (residual_zero _)
+        (residual_zero _)
+        (residual_zero _)
+        (residual_zero _)
+        (residual_zero _)
+        (residual_zero _)
+        hr30_eq hr31_eq hr32_eq hr40_eq hr41_eq hr42_eq hr43_eq hr50_eq hr51_eq hr52_eq hr53_eq hr54_eq
     -- 5. Combine into `verifyDualCholWitness56`
     unfold verifyDualCholWitness56
     have hdPos : (List.finRange 6).all (fun k => !fb.getA k || decide (0 < D k)) = true :=
@@ -918,6 +1222,24 @@ private theorem sCholCheckCosts_imp
         (by change (0 : Int) < (d5 : Int); omega)
     rw [hdPos]; simp only [Bool.not_true, Bool.false_eq_true, ↓reduceIte]
     rw [foldl_fin6, foldl_fin6, foldl_fin6, hvlo, decide_eq_true_iff]
+    change (Nat.cast lin0 : Int) = cholCostLinCoord56 fb (sJetToFlatJet6 root) L y 0 at hlin0
+    change (Nat.cast lin1 : Int) = cholCostLinCoord56 fb (sJetToFlatJet6 root) L y 1 at hlin1
+    change (Nat.cast lin2 : Int) = cholCostLinCoord56 fb (sJetToFlatJet6 root) L y 2 at hlin2
+    change (Nat.cast lin3 : Int) = cholCostLinCoord56 fb (sJetToFlatJet6 root) L y 3 at hlin3
+    change (Nat.cast lin4 : Int) = cholCostLinCoord56 fb (sJetToFlatJet6 root) L y 4 at hlin4
+    change (Nat.cast lin5 : Int) = cholCostLinCoord56 fb (sJetToFlatJet6 root) L y 5 at hlin5
+    change (Nat.cast sh0 : Int) = cholCostShCoord56 fb (sJetToFlatJet6 root) lam1024 L D 0 at hsh0
+    change (Nat.cast sh1 : Int) = cholCostShCoord56 fb (sJetToFlatJet6 root) lam1024 L D 1 at hsh1
+    change (Nat.cast sh2 : Int) = cholCostShCoord56 fb (sJetToFlatJet6 root) lam1024 L D 2 at hsh2
+    change (Nat.cast sh3 : Int) = cholCostShCoord56 fb (sJetToFlatJet6 root) lam1024 L D 3 at hsh3
+    change (Nat.cast sh4 : Int) = cholCostShCoord56 fb (sJetToFlatJet6 root) lam1024 L D 4 at hsh4
+    change (Nat.cast sh5 : Int) = cholCostShCoord56 fb (sJetToFlatJet6 root) lam1024 L D 5 at hsh5
+    change (Nat.cast q0 : Int) = cholCostQCoord56 fb D y 0 at hq0
+    change (Nat.cast q1 : Int) = cholCostQCoord56 fb D y 1 at hq1
+    change (Nat.cast q2 : Int) = cholCostQCoord56 fb D y 2 at hq2
+    change (Nat.cast q3 : Int) = cholCostQCoord56 fb D y 3 at hq3
+    change (Nat.cast q4 : Int) = cholCostQCoord56 fb D y 4 at hq4
+    change (Nat.cast q5 : Int) = cholCostQCoord56 fb D y 5 at hq5
     rw [← hlin0, ← hlin1, ← hlin2, ← hlin3, ← hlin4, ← hlin5,
         ← hsh0, ← hsh1, ← hsh2, ← hsh3, ← hsh4, ← hsh5,
         ← hq0, ← hq1, ← hq2, ← hq3, ← hq4, ← hq5]
@@ -936,6 +1258,23 @@ private theorem p_pair_eq (actj : Bool) (l y : SN) :
     have h := snFloorCeil28_eq (snMul l y)
     rw [snToInt_mul] at h
     exact h
+
+private theorem chol_midRadius_from_projection {root : SJet56} {i j : Fin 6} {I : SI}
+    (hproj : (sJetToFlatJet6 root).getE i j = siToFQI I)
+    (hbound : ((sJetToFlatJet6 root).getE i j).lo ≤ ((sJetToFlatJet6 root).getE i j).hi) :
+    snToInt (siMidRad I).1 = cholHMid_56 (sJetToFlatJet6 root) i j ∧
+      ((siMidRad I).2 : Int) = cholHRad_56 (sJetToFlatJet6 root) i j := by
+  have hvalid := siValid_of_fqi_le (by rwa [← hproj])
+  unfold cholHMid_56 cholHRad_56
+  rw [hproj]
+  exact siMidRad_eq I hvalid
+
+private theorem positiveActiveDiagonal {active : Bool} {value : SN} {d : Nat}
+    (h : Bool.casesOn active (some 1) (snToPosNat? value) = some d) : 0 < d := by
+  cases active
+  · cases h
+    exact Nat.zero_lt_one
+  · exact snToPosNat?_some h
 
 private theorem sCheckDualChol56_imp_aux (sb : SBox56) (fb : FlatBox56)
     (hm : SBoxMatchesFlat sb fb) (root : SJet56) (lam1024 : Fin 6 → Nat)
@@ -988,88 +1327,43 @@ private theorem sCheckDualChol56_imp_aux (sb : SBox56) (fb : FlatBox56)
     obtain ⟨d3, hd3_eq, hok⟩ := opt_ok hok
     obtain ⟨d4, hd4_eq, hok⟩ := opt_ok hok
     obtain ⟨d5, hd5_eq, hok⟩ := opt_ok hok
-    have hd0 : 0 < d0 := by cases h : sb.a.a0 <;> rw [h] at hd0_eq <;> first | (cases hd0_eq; omega) | exact snToPosNat?_some hd0_eq
-    have hd1 : 0 < d1 := by cases h : sb.a.a1 <;> rw [h] at hd1_eq <;> first | (cases hd1_eq; omega) | exact snToPosNat?_some hd1_eq
-    have hd2 : 0 < d2 := by cases h : sb.a.a2 <;> rw [h] at hd2_eq <;> first | (cases hd2_eq; omega) | exact snToPosNat?_some hd2_eq
-    have hd3 : 0 < d3 := by cases h : sb.a.a3 <;> rw [h] at hd3_eq <;> first | (cases hd3_eq; omega) | exact snToPosNat?_some hd3_eq
-    have hd4 : 0 < d4 := by cases h : sb.a.a4 <;> rw [h] at hd4_eq <;> first | (cases hd4_eq; omega) | exact snToPosNat?_some hd4_eq
-    have hd5 : 0 < d5 := by cases h : sb.a.a5 <;> rw [h] at hd5_eq <;> first | (cases hd5_eq; omega) | exact snToPosNat?_some hd5_eq
+    have hd0 := positiveActiveDiagonal hd0_eq
+    have hd1 := positiveActiveDiagonal hd1_eq
+    have hd2 := positiveActiveDiagonal hd2_eq
+    have hd3 := positiveActiveDiagonal hd3_eq
+    have hd4 := positiveActiveDiagonal hd4_eq
+    have hd5 := positiveActiveDiagonal hd5_eq
     -- Off-diagonal mid/rad equalities
-    have hmr10 : sb.a.a1 = true → sb.a.a0 = true →
-        snToInt (siMidRad r012.e10).1 = cholHMid_56 (sJetToFlatJet6 root) 1 0 ∧
-        ((siMidRad r012.e10).2 : Int) = cholHRad_56 (sJetToFlatJet6 root) 1 0 := fun h1 h0 => by
-      have hv := siValid_of_fqi_le (by rw [← sJetE_10]; exact hE 1 0 (by rw [hfbA1, h1]) (by rw [hfbA0, h0]))
-      simpa only [cholHMid_56, cholHRad_56, sJetE_10] using siMidRad_eq _ hv
-    have hmr20 : sb.a.a2 = true → sb.a.a0 = true →
-        snToInt (siMidRad r012.e20).1 = cholHMid_56 (sJetToFlatJet6 root) 2 0 ∧
-        ((siMidRad r012.e20).2 : Int) = cholHRad_56 (sJetToFlatJet6 root) 2 0 := fun h2 h0 => by
-      have hv := siValid_of_fqi_le (by rw [← sJetE_20]; exact hE 2 0 (by rw [hfbA2, h2]) (by rw [hfbA0, h0]))
-      simpa only [cholHMid_56, cholHRad_56, sJetE_20] using siMidRad_eq _ hv
-    have hmr21 : sb.a.a2 = true → sb.a.a1 = true →
-        snToInt (siMidRad r012.e21).1 = cholHMid_56 (sJetToFlatJet6 root) 2 1 ∧
-        ((siMidRad r012.e21).2 : Int) = cholHRad_56 (sJetToFlatJet6 root) 2 1 := fun h2 h1 => by
-      have hv := siValid_of_fqi_le (by rw [← sJetE_21]; exact hE 2 1 (by rw [hfbA2, h2]) (by rw [hfbA1, h1]))
-      simpa only [cholHMid_56, cholHRad_56, sJetE_21] using siMidRad_eq _ hv
-    have hmr30 : sb.a.a3 = true → sb.a.a0 = true →
-        snToInt (siMidRad r3.e30).1 = cholHMid_56 (sJetToFlatJet6 root) 3 0 ∧
-        ((siMidRad r3.e30).2 : Int) = cholHRad_56 (sJetToFlatJet6 root) 3 0 := fun h3 h0 => by
-      have hv := siValid_of_fqi_le (by rw [← sJetE_30]; exact hE 3 0 (by rw [hfbA3, h3]) (by rw [hfbA0, h0]))
-      unfold cholHMid_56 cholHRad_56; rw [sJetE_30]; exact siMidRad_eq r3.e30 hv
-    have hmr31 : sb.a.a3 = true → sb.a.a1 = true →
-        snToInt (siMidRad r3.e31).1 = cholHMid_56 (sJetToFlatJet6 root) 3 1 ∧
-        ((siMidRad r3.e31).2 : Int) = cholHRad_56 (sJetToFlatJet6 root) 3 1 := fun h3 h1 => by
-      have hv := siValid_of_fqi_le (by rw [← sJetE_31]; exact hE 3 1 (by rw [hfbA3, h3]) (by rw [hfbA1, h1]))
-      unfold cholHMid_56 cholHRad_56; rw [sJetE_31]; exact siMidRad_eq r3.e31 hv
-    have hmr32 : sb.a.a3 = true → sb.a.a2 = true →
-        snToInt (siMidRad r3.e32).1 = cholHMid_56 (sJetToFlatJet6 root) 3 2 ∧
-        ((siMidRad r3.e32).2 : Int) = cholHRad_56 (sJetToFlatJet6 root) 3 2 := fun h3 h2 => by
-      have hv := siValid_of_fqi_le (by rw [← sJetE_32]; exact hE 3 2 (by rw [hfbA3, h3]) (by rw [hfbA2, h2]))
-      unfold cholHMid_56 cholHRad_56; rw [sJetE_32]; exact siMidRad_eq r3.e32 hv
-    have hmr40 : sb.a.a4 = true → sb.a.a0 = true →
-        snToInt (siMidRad r4.e40).1 = cholHMid_56 (sJetToFlatJet6 root) 4 0 ∧
-        ((siMidRad r4.e40).2 : Int) = cholHRad_56 (sJetToFlatJet6 root) 4 0 := fun h4 h0 => by
-      have hv := siValid_of_fqi_le (by rw [← sJetE_40]; exact hE 4 0 (by rw [hfbA4, h4]) (by rw [hfbA0, h0]))
-      unfold cholHMid_56 cholHRad_56; rw [sJetE_40]; exact siMidRad_eq r4.e40 hv
-    have hmr41 : sb.a.a4 = true → sb.a.a1 = true →
-        snToInt (siMidRad r4.e41).1 = cholHMid_56 (sJetToFlatJet6 root) 4 1 ∧
-        ((siMidRad r4.e41).2 : Int) = cholHRad_56 (sJetToFlatJet6 root) 4 1 := fun h4 h1 => by
-      have hv := siValid_of_fqi_le (by rw [← sJetE_41]; exact hE 4 1 (by rw [hfbA4, h4]) (by rw [hfbA1, h1]))
-      unfold cholHMid_56 cholHRad_56; rw [sJetE_41]; exact siMidRad_eq r4.e41 hv
-    have hmr42 : sb.a.a4 = true → sb.a.a2 = true →
-        snToInt (siMidRad r4.e42).1 = cholHMid_56 (sJetToFlatJet6 root) 4 2 ∧
-        ((siMidRad r4.e42).2 : Int) = cholHRad_56 (sJetToFlatJet6 root) 4 2 := fun h4 h2 => by
-      have hv := siValid_of_fqi_le (by rw [← sJetE_42]; exact hE 4 2 (by rw [hfbA4, h4]) (by rw [hfbA2, h2]))
-      unfold cholHMid_56 cholHRad_56; rw [sJetE_42]; exact siMidRad_eq r4.e42 hv
-    have hmr43 : sb.a.a4 = true → sb.a.a3 = true →
-        snToInt (siMidRad r4.e43).1 = cholHMid_56 (sJetToFlatJet6 root) 4 3 ∧
-        ((siMidRad r4.e43).2 : Int) = cholHRad_56 (sJetToFlatJet6 root) 4 3 := fun h4 h3 => by
-      have hv := siValid_of_fqi_le (by rw [← sJetE_43]; exact hE 4 3 (by rw [hfbA4, h4]) (by rw [hfbA3, h3]))
-      unfold cholHMid_56 cholHRad_56; rw [sJetE_43]; exact siMidRad_eq r4.e43 hv
-    have hmr50 : sb.a.a5 = true → sb.a.a0 = true →
-        snToInt (siMidRad r5.e50).1 = cholHMid_56 (sJetToFlatJet6 root) 5 0 ∧
-        ((siMidRad r5.e50).2 : Int) = cholHRad_56 (sJetToFlatJet6 root) 5 0 := fun h5 h0 => by
-      have hv := siValid_of_fqi_le (by rw [← sJetE_50]; exact hE 5 0 (by rw [hfbA5, h5]) (by rw [hfbA0, h0]))
-      unfold cholHMid_56 cholHRad_56; rw [sJetE_50]; exact siMidRad_eq r5.e50 hv
-    have hmr51 : sb.a.a5 = true → sb.a.a1 = true →
-        snToInt (siMidRad r5.e51).1 = cholHMid_56 (sJetToFlatJet6 root) 5 1 ∧
-        ((siMidRad r5.e51).2 : Int) = cholHRad_56 (sJetToFlatJet6 root) 5 1 := fun h5 h1 => by
-      have hv := siValid_of_fqi_le (by rw [← sJetE_51]; exact hE 5 1 (by rw [hfbA5, h5]) (by rw [hfbA1, h1]))
-      unfold cholHMid_56 cholHRad_56; rw [sJetE_51]; exact siMidRad_eq r5.e51 hv
-    have hmr52 : sb.a.a5 = true → sb.a.a2 = true →
-        snToInt (siMidRad r5.e52).1 = cholHMid_56 (sJetToFlatJet6 root) 5 2 ∧
-        ((siMidRad r5.e52).2 : Int) = cholHRad_56 (sJetToFlatJet6 root) 5 2 := fun h5 h2 => by
-      have hv := siValid_of_fqi_le (by rw [← sJetE_52]; exact hE 5 2 (by rw [hfbA5, h5]) (by rw [hfbA2, h2]))
-      unfold cholHMid_56 cholHRad_56; rw [sJetE_52]; exact siMidRad_eq r5.e52 hv
-    have hmr53 : sb.a.a5 = true → sb.a.a3 = true →
-        snToInt (siMidRad r5.e53).1 = cholHMid_56 (sJetToFlatJet6 root) 5 3 ∧
-        ((siMidRad r5.e53).2 : Int) = cholHRad_56 (sJetToFlatJet6 root) 5 3 := fun h5 h3 => by
-      have hv := siValid_of_fqi_le (by rw [← sJetE_53]; exact hE 5 3 (by rw [hfbA5, h5]) (by rw [hfbA3, h3]))
-      unfold cholHMid_56 cholHRad_56; rw [sJetE_53]; exact siMidRad_eq r5.e53 hv
-    have hmr54 : sb.a.a5 = true → sb.a.a4 = true →
-        snToInt (siMidRad r5.e54).1 = cholHMid_56 (sJetToFlatJet6 root) 5 4 ∧
-        ((siMidRad r5.e54).2 : Int) = cholHRad_56 (sJetToFlatJet6 root) 5 4 := fun h5 h4 => by
-      have hv := siValid_of_fqi_le (by rw [← sJetE_54]; exact hE 5 4 (by rw [hfbA5, h5]) (by rw [hfbA4, h4]))
-      unfold cholHMid_56 cholHRad_56; rw [sJetE_54]; exact siMidRad_eq r5.e54 hv
+    have hmr10 (h1 : sb.a.a1 = true) (h0 : sb.a.a0 = true) :=
+      chol_midRadius_from_projection (sJetE_10 root) (hE 1 0 (by rw [hfbA1, h1]) (by rw [hfbA0, h0]))
+    have hmr20 (h2 : sb.a.a2 = true) (h0 : sb.a.a0 = true) :=
+      chol_midRadius_from_projection (sJetE_20 root) (hE 2 0 (by rw [hfbA2, h2]) (by rw [hfbA0, h0]))
+    have hmr21 (h2 : sb.a.a2 = true) (h1 : sb.a.a1 = true) :=
+      chol_midRadius_from_projection (sJetE_21 root) (hE 2 1 (by rw [hfbA2, h2]) (by rw [hfbA1, h1]))
+    have hmr30 (h3 : sb.a.a3 = true) (h0 : sb.a.a0 = true) :=
+      chol_midRadius_from_projection (sJetE_30 root) (hE 3 0 (by rw [hfbA3, h3]) (by rw [hfbA0, h0]))
+    have hmr31 (h3 : sb.a.a3 = true) (h1 : sb.a.a1 = true) :=
+      chol_midRadius_from_projection (sJetE_31 root) (hE 3 1 (by rw [hfbA3, h3]) (by rw [hfbA1, h1]))
+    have hmr32 (h3 : sb.a.a3 = true) (h2 : sb.a.a2 = true) :=
+      chol_midRadius_from_projection (sJetE_32 root) (hE 3 2 (by rw [hfbA3, h3]) (by rw [hfbA2, h2]))
+    have hmr40 (h4 : sb.a.a4 = true) (h0 : sb.a.a0 = true) :=
+      chol_midRadius_from_projection (sJetE_40 root) (hE 4 0 (by rw [hfbA4, h4]) (by rw [hfbA0, h0]))
+    have hmr41 (h4 : sb.a.a4 = true) (h1 : sb.a.a1 = true) :=
+      chol_midRadius_from_projection (sJetE_41 root) (hE 4 1 (by rw [hfbA4, h4]) (by rw [hfbA1, h1]))
+    have hmr42 (h4 : sb.a.a4 = true) (h2 : sb.a.a2 = true) :=
+      chol_midRadius_from_projection (sJetE_42 root) (hE 4 2 (by rw [hfbA4, h4]) (by rw [hfbA2, h2]))
+    have hmr43 (h4 : sb.a.a4 = true) (h3 : sb.a.a3 = true) :=
+      chol_midRadius_from_projection (sJetE_43 root) (hE 4 3 (by rw [hfbA4, h4]) (by rw [hfbA3, h3]))
+    have hmr50 (h5 : sb.a.a5 = true) (h0 : sb.a.a0 = true) :=
+      chol_midRadius_from_projection (sJetE_50 root) (hE 5 0 (by rw [hfbA5, h5]) (by rw [hfbA0, h0]))
+    have hmr51 (h5 : sb.a.a5 = true) (h1 : sb.a.a1 = true) :=
+      chol_midRadius_from_projection (sJetE_51 root) (hE 5 1 (by rw [hfbA5, h5]) (by rw [hfbA1, h1]))
+    have hmr52 (h5 : sb.a.a5 = true) (h2 : sb.a.a2 = true) :=
+      chol_midRadius_from_projection (sJetE_52 root) (hE 5 2 (by rw [hfbA5, h5]) (by rw [hfbA2, h2]))
+    have hmr53 (h5 : sb.a.a5 = true) (h3 : sb.a.a3 = true) :=
+      chol_midRadius_from_projection (sJetE_53 root) (hE 5 3 (by rw [hfbA5, h5]) (by rw [hfbA3, h3]))
+    have hmr54 (h5 : sb.a.a5 = true) (h4 : sb.a.a4 = true) :=
+      chol_midRadius_from_projection (sJetE_54 root) (hE 5 4 (by rw [hfbA5, h5]) (by rw [hfbA4, h4]))
     have hrad_symm : ∀ i j : Fin 6, cholHRad_56 (sJetToFlatJet6 root) j i = cholHRad_56 (sJetToFlatJet6 root) i j :=
       fun i j => by unfold cholHRad_56; rw [sJetToFlatJet6_getE_symm]
     -- Apply `sCholCheckCosts_imp` to instantiate the witness `(L, D, y)`

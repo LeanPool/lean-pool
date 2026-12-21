@@ -333,7 +333,7 @@ private theorem ball_sub_self (x : V3) (r : ℝ) :
   ext z
   constructor
   · intro hz
-    refine ⟨z - x, ?_, by abel⟩
+    refine ⟨z - x, ?_, by abel_nf⟩
     simpa [Metric.mem_ball, dist_eq_norm] using hz
   · rintro ⟨y, hy, rfl⟩
     simpa [Metric.mem_ball, dist_eq_norm] using hy

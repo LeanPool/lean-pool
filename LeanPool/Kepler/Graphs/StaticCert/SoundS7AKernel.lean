@@ -522,7 +522,8 @@ theorem runSplitS7AK_eq (maxFace : Nat) (P : PeelState) (holeIdx rot vcl veff ve
   unfold runSplitS7AK runSplitS7A
   rw [listLenK_eq, nat_ble_eq_not_blt holeIdx (listLenAux P.holes 0)]
   cases hlt : Nat.blt holeIdx (listLenAux P.holes 0)
-  · rfl
+  · change none = none
+    rfl
   · simp only [Bool.not_true, ↓reduceIte, listGetOptK_eq, rotateFastK_eq, listLenK_eq, natGetK_eq,
       eraseIdxK_eq, scanFinalsGmpAdjK_eq, scanHolesGmpK_eq]
     have hopt_match : runSplitS7A.match_1 (fun _ => List Nat) (listGetOpt P.holes holeIdx) (fun h => h) (fun _ => []) =

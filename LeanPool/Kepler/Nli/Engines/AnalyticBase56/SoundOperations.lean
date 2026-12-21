@@ -104,10 +104,10 @@ theorem aMulWithNo3_encl {b : CBox6} {f g : (Fin 6 → ℝ) → ℝ} {A B : AJ}
     · change siMem (siMul56K A.g.g3 B.v) (f (boxMidV2 b) * partial1 3 g (boxMidV2 b) + g (boxMidV2
       b) * partial1 3 f (boxMidV2 b))
       rw [hg3 _ hA.mid_mem, mul_zero, zero_add, mul_comm]; exact siMem_mul56K hga hB.v_mem
-    · simpa [aMulWithNo3, fgGet, mul_comm, add_comm] using siMem_addK (siMem_mul56K hgb hA.v_mem)
-      (siMem_mul56K hga hB.v_mem)
-    · simpa [aMulWithNo3, fgGet, mul_comm, add_comm] using siMem_addK (siMem_mul56K hgb hA.v_mem)
-      (siMem_mul56K hga hB.v_mem)
+    · simpa [aMulWithNo3, fgGet, mul_comm, add_comm] using
+        siMem_addK (siMem_mul56K hgb hA.v_mem) (siMem_mul56K hga hB.v_mem)
+    · simpa [aMulWithNo3, fgGet, mul_comm, add_comm] using
+        siMem_addK (siMem_mul56K hgb hA.v_mem) (siMem_mul56K hga hB.v_mem)
   e_mem := fun i j ξ hξ => by
     rw [partial2_mul (hA.diff2 ξ hξ) (hB.diff2 ξ hξ) j i]
     have ht : ∀ (a b' : Fin 6),
@@ -426,8 +426,13 @@ private theorem fhGet_aMulByLin1 (A : AJ) (VA : SI) (PA : FG) (k i j : Fin 6) (b
     by_cases ha : a = k <;> by_cases hb : b = k <;> simp [ha, hb]
   have hle_eq : ∀ a b : Fin 6, b.val ≤ a.val →
       fhGet (aMulByLin1 A VA PA k.val bv bg bVB).h a b =
-        (let pAk := match k.val with | 0 => PA.g0 | 1 => PA.g1 | 2 => PA.g2 | 3 => PA.g3 | 4 =>
-          PA.g4 | _ => PA.g5
+        (let pAk := match k.val with
+          | 0 => PA.g0
+          | 1 => PA.g1
+          | 2 => PA.g2
+          | 3 => PA.g3
+          | 4 => PA.g4
+          | _ => PA.g5
          let t := siMul56K (fhGet A.h a b) bVB
          if (a.val == k.val && b.val == k.val) = true then siAddK t (siDblK (siMul56K bg pAk))
          else if (a.val == k.val) = true then siAddK t (siMul56K bg (fgGet PA ⟨b.val % 6, Nat.mod_lt
@@ -490,8 +495,9 @@ theorem aMulByLin1_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ}
       fun m y => by
       have hf : HasFDerivAt (fun x : Fin 6 → ℝ => c0 + c1 * x k) (c1 • ContinuousLinearMap.proj k) y
         :=
-        ((hasFDerivAt_const c0 _).add ((hasFDerivAt_coord6 k _).const_mul c1)).congr_fderiv (by ext
-          v; simp)
+        ((hasFDerivAt_const c0 _).add ((hasFDerivAt_coord6 k _).const_mul c1)).congr_fderiv (by
+          ext v
+          simp)
       unfold partial1; rw [hf.fderiv]; by_cases hmk : m = k <;> simp [coord, hmk]
     have hpl2 : partial2 j i (fun x : Fin 6 → ℝ => c0 + c1 * x k) ξ = 0 := by
       unfold partial2; rw [show (fun y => partial1 i (fun x : Fin 6 → ℝ => c0 + c1 * x k) y) =

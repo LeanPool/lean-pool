@@ -79,7 +79,7 @@ private theorem nat_ble_decide (a b : Nat) : Nat.ble a b = decide (a ≤ b) := b
 theorem natCeilShift56K_eq (n : Nat) : natCeilShift56K n = natCeilShift56 n := by
   cases n <;> rfl
 
-private theorem natCeilShift57K_eq (n : Nat) : natCeilShift57K n = natCeilShift57 n := by
+theorem natCeilShift57K_eq (n : Nat) : natCeilShift57K n = natCeilShift57 n := by
   cases n <;> rfl
 
 private theorem natCeilDivK_eq (a b : Nat) : natCeilDivK a b = natCeilDiv a b := rfl
@@ -299,7 +299,7 @@ private theorem packQRUpNat56_posS (n' d' : Nat) :
       natCeilDiv (Nat.succ n' * 2 ^ 56) (Nat.succ d' + 1) := by
   unfold packQRUpNat56; simp only [nat_shiftLeft_eq_mul_pow]
 
-private theorem packQRUpNat56K_eq (q : QR) : packQRUpNat56K q = packQRUpNat56 q := by
+theorem packQRUpNat56K_eq (q : QR) : packQRUpNat56K q = packQRUpNat56 q := by
   rcases q with ⟨qn, qd⟩
   cases qn with
   | ofNat n =>
@@ -528,13 +528,13 @@ private theorem atanHiNonNeg56K_eq (q : Nat) : atanHiNonNeg56K q = atanHiNonNeg5
     atanLoSmall56K_eq, atanHiSmall56K_eq, natCeilDivK_eq,
     nat_add_eq, nat_sub_eq, nat_mul_eq, nat_div_eq]
 
-private theorem siAtanValue56K_eq (I : SI) : siAtanValue56K I = siAtanValue56 I := by
+theorem siAtanValue56K_eq (I : SI) : siAtanValue56K I = siAtanValue56 I := by
   cases I <;> simp only [siAtanValue56K, siAtanValue56, atanLoNonNeg56K_eq, atanHiNonNeg56K_eq]
 
-private theorem siAtanFirst56K_eq (V : SI) : siAtanFirst56K V = siAtanFirst56 V := by
+theorem siAtanFirst56K_eq (V : SI) : siAtanFirst56K V = siAtanFirst56 V := by
   cases V <;> simp only [siAtanFirst56K, siAtanFirst56, siAbsK_eq, natCeilDivK_eq] <;> rfl
 
-private theorem siCapTight56K_eq (VB : SI) : siCapTight56K VB = siCapTight56 VB := by
+theorem siCapTight56K_eq (VB : SI) : siCapTight56K VB = siCapTight56 VB := by
   unfold siCapTight56K siCapTight56
   have h2R : siAbs VB + siAbs VB = 2 * siAbs VB := by omega
   cases VB <;>

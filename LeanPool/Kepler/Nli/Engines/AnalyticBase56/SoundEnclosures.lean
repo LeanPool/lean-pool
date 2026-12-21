@@ -186,39 +186,20 @@ theorem siMem_reassoc_dbl {X Y : SI} (hX : siValidI X) (hY : siValidI Y) {v : �
   have h2 : siHiI Y + (siHiI X + siHiI X) = siHiI X + (siHiI Y + siHiI X) := by omega
   rw [h1, h2]; exact h
 
-theorem natCeilShift57K_eq (n : Nat) : natCeilShift57K n = natCeilShift57 n := by
-  cases n <;> rfl
+theorem natCeilShift57K_eq (n : Nat) : natCeilShift57K n = natCeilShift57 n :=
+  LpCompact.natCeilShift57K_eq n
 
-theorem packQRUpNat56K_eq (q : QR) : packQRUpNat56K q = packQRUpNat56 q := by
-  rcases q with ⟨qn, qd⟩
-  cases qn with
-  | ofNat n =>
-    cases n with
-    | zero => rfl
-    | succ _ =>
-      cases qd <;> (unfold packQRUpNat56K packQRUpNat56; rfl)
-  | negSucc _ => rfl
+theorem packQRUpNat56K_eq (q : QR) : packQRUpNat56K q = packQRUpNat56 q :=
+  LpCompact.packQRUpNat56K_eq q
 
-theorem siAtanValue56K_eq (I : SI) : siAtanValue56K I = siAtanValue56 I := by
-  have h := sAtanJet56K_eq (mkSBox56 ⟨fun _ => ⟨0, 0⟩, fun _ => ⟨0, 0⟩⟩) (.const I)
-  exact congrArg (fun o => (o.getD (.const .zero)).val) h
+theorem siAtanValue56K_eq (I : SI) : siAtanValue56K I = siAtanValue56 I :=
+  LpCompact.siAtanValue56K_eq I
 
-theorem siAtanFirst56K_eq (V : SI) : siAtanFirst56K V = siAtanFirst56 V := by
-  cases V <;> simp only [siAtanFirst56K, siAtanFirst56, siAbsK_eq] <;> rfl
+theorem siAtanFirst56K_eq (V : SI) : siAtanFirst56K V = siAtanFirst56 V :=
+  LpCompact.siAtanFirst56K_eq V
 
-theorem siCapTight56K_eq (VB : SI) : siCapTight56K VB = siCapTight56 VB := by
-  unfold siCapTight56K siCapTight56
-  have hmin : ∀ a b : Nat, natMinK a b = min a b := fun a b => by
-    unfold natMinK; rw [bool_casesOn_ble]
-    by_cases h : a ≤ b
-    · simp [h]
-    · simp [h, Nat.min_eq_right (Nat.le_of_not_le h)]
-  have hadd : ∀ a b : Nat, Nat.add a b = a + b := fun _ _ => rfl
-  have hmul : ∀ a b : Nat, Nat.mul a b = a * b := fun _ _ => rfl
-  have h2R : siAbs VB + siAbs VB = 2 * siAbs VB := by omega
-  cases VB <;>
-    simp only [siAbsK_eq, nat_shiftLeft_eq_mul_pow, bool_casesOn_ble,
-      hmin, hadd, hmul, h2R] <;> rfl
+theorem siCapTight56K_eq (VB : SI) : siCapTight56K VB = siCapTight56 VB :=
+  LpCompact.siCapTight56K_eq VB
 
 theorem ziAbs_eq (a : SI) : ziAbs a = siAbs a := by
   cases a with

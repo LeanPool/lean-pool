@@ -21,12 +21,12 @@ open Kepler.Nli.Engines.OxCompact (vec6 CBox6)
 open Kepler.Nli.Engines.RestCompact
 
 
-@[expose] noncomputable def cfg_qit_b11 : RestFormulaCfg :=
+noncomputable def cfg_qit_b11 : RestFormulaCfg :=
   ⟨⟨1, 1⟩, vec6 true true true false true true, ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩
 
-@[expose] noncomputable def specs_qit_b11 : List RestAnalyticSpec := [.gamma4 cfg_qit_b11]
+noncomputable def specs_qit_b11 : List RestAnalyticSpec := [.gamma4 cfg_qit_b11]
 
-@[expose] noncomputable def root_qit_b11 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def root_qit_b11 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 
 noncomputable def qit_b11_b2 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(102897 : Int), 49999⟩⟩
 
@@ -103,18 +103,18 @@ theorem qit_b11_ok0 : checkRestTreeAnalytic56 specs_qit_b11 [] [] .id qit_b11_b0
   checkRestTreeAnalytic56_bisect_eq qit_b11_b1 qit_b11_b4 (by decide +kernel) qit_b11_ok1
     qit_b11_ok4
 
-@[expose] noncomputable abbrev tree_qit_b11 : RestTree := qit_b11_t0
+noncomputable abbrev tree_qit_b11 : RestTree := qit_b11_t0
 
 theorem tree_qit_b11_ok : checkRestTreeAnalytic56 specs_qit_b11 [] [] .id root_qit_b11 tree_qit_b11
     = true :=
   qit_b11_ok0
 
-@[expose] noncomputable def cfg_qit_b01 : RestFormulaCfg :=
+noncomputable def cfg_qit_b01 : RestFormulaCfg :=
   ⟨⟨1, 1⟩, vec6 false true true false true true, ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩
 
-@[expose] noncomputable def specs_qit_b01 : List RestAnalyticSpec := [.gamma4 cfg_qit_b01]
+noncomputable def specs_qit_b01 : List RestAnalyticSpec := [.gamma4 cfg_qit_b01]
 
-@[expose] noncomputable def root_qit_b01 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def root_qit_b01 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 
 noncomputable def qit_b01_b4 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(102897 : Int), 49999⟩ ⟨(102897 : Int), 49999⟩⟩
 
@@ -386,7 +386,7 @@ theorem qit_b01_ok0 : checkRestTreeAnalytic56 specs_qit_b01 [] [] .id qit_b01_b0
   checkRestTreeAnalytic56_bisect_eq qit_b01_b1 qit_b01_b10 (by decide +kernel) qit_b01_ok1
     qit_b01_ok10
 
-@[expose] noncomputable abbrev tree_qit_b01 : RestTree := qit_b01_t0
+noncomputable abbrev tree_qit_b01 : RestTree := qit_b01_t0
 
 theorem tree_qit_b01_ok : checkRestTreeAnalytic56 specs_qit_b01 [] [] .id root_qit_b01 tree_qit_b01
     = true :=

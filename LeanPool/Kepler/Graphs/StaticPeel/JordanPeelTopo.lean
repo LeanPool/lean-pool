@@ -135,8 +135,9 @@ theorem contradiction_escape_loop
   -- 5. Segment 3: contour `p3` inside `placedDarts P φ` from `p2 k2` to `yp`
   obtain ⟨p3, k3, hp3_cont, hp3_0, hp3_end, hp3_in⟩ := hemb.placed_conn (p2 k2) hp2_end yp hyp_p
   -- 6. Concatenate `p1 ++ p2 ++ p3`
-  have h12 := isContour_concat hp1_cont hp2_cont (by simp only [p1, len1, Nat.add_sub_cancel'
-    (Nat.le_of_lt htj)]; exact hp2_0.symm)
+  have h12 := isContour_concat hp1_cont hp2_cont (by
+    simp only [p1, len1, Nat.add_sub_cancel' (Nat.le_of_lt htj)]
+    exact hp2_0.symm)
   set r12 := fun i => if i ≤ len1 then p1 i else p2 (i - len1)
   have h123 := isContour_concat h12.1 hp3_cont (h12.2.2.1.trans hp3_0.symm)
   set r := fun i => if i ≤ len1 + k2 then r12 i else p3 (i - (len1 + k2))
@@ -345,8 +346,9 @@ private theorem prev_pair_mem_listPairs {hc : List ℕ} {i : ℕ} (hi : i < hc.l
     rw [Nat.add_mod, Nat.mod_mod, ← Nat.add_mod,
       show i + hc.length - 1 + 1 = i + hc.length by omega, Nat.add_mod_right, Nat.mod_eq_of_lt hi]
   rw [show (hc[(i + hc.length - 1) % hc.length]'(Nat.mod_lt _ (by omega)), hc[i]'hi) =
-      (listPairs hc)[(i + hc.length - 1) % hc.length]'(by rw [listPairs_length]; exact Nat.mod_lt _
-        (by omega)) by
+      (listPairs hc)[(i + hc.length - 1) % hc.length]'(by
+        rw [listPairs_length]
+        exact Nat.mod_lt _ (by omega)) by
     rw [h1]; exact Prod.ext rfl (getElem_eq_of_eq' hi _ hmod.symm)]
   exact List.getElem_mem _
 
@@ -396,7 +398,7 @@ theorem contact_in_sector
     obtain ⟨xp, hxp_p, hxp_fst⟩ := hex_p
     have hxp_node : xp ∈ orbitMap (HL L hL).nodeMap.symm (q j) := by
       rw [(HL L hL).nodeMap_permutes.orbitMap_symm (q j)]
-      show xp ∈ (HL L hL).node (q j)
+      change xp ∈ (HL L hL).node (q j)
       rw [node_HL_eq_fiber hL hGN hqj_L]
       exact ⟨placedDarts_subset_listOfDarts hemb hxp_p, hxp_fst⟩
     obtain ⟨r0, hr0⟩ := hxp_node
@@ -592,7 +594,7 @@ theorem cyclicArcBetween_blocks_avoids_middle
   have hkb_eq : rot.idxOf b = xs.length - r + xs.idxOf b := by
     have hpos_r : xs.length - r + xs.idxOf b < rot.length := by omega
     have hget : rot[xs.length - r + xs.idxOf b]'hpos_r = b := by
-      show (xs.rotate r)[xs.length - r + xs.idxOf b]'hpos_r = b
+      change (xs.rotate r)[xs.length - r + xs.idxOf b]'hpos_r = b
       rw [List.getElem_rotate]
       have hmod : (xs.length - r + xs.idxOf b + r) % xs.length = xs.idxOf b := by
         rw [show xs.length - r + xs.idxOf b + r = xs.idxOf b + xs.length by omega,
@@ -604,7 +606,7 @@ theorem cyclicArcBetween_blocks_avoids_middle
   have hjd_eq : j = xs.length - r + xs.idxOf (rot[j]'hj_rot) := by
     have hpos_d : xs.length - r + xs.idxOf (rot[j]'hj_rot) < rot.length := by omega
     have hget : rot[xs.length - r + xs.idxOf (rot[j]'hj_rot)]'hpos_d = rot[j]'hj_rot := by
-      show (xs.rotate r)[xs.length - r + xs.idxOf (rot[j]'hj_rot)]'hpos_d = _
+      change (xs.rotate r)[xs.length - r + xs.idxOf (rot[j]'hj_rot)]'hpos_d = _
       rw [List.getElem_rotate]
       have hmod : (xs.length - r + xs.idxOf (rot[j]'hj_rot) + r) % xs.length = xs.idxOf
         (rot[j]'hj_rot) := by
@@ -765,7 +767,7 @@ theorem no_crossing_contacts
     have hqend_L : q jend ∈ listOfDarts L := rxMemListDarts.mpr ⟨F, hFL, hq_inF jend hjend_lt⟩
     have hyp_orb : yp ∈ orbitMap (HL L hL).nodeMap.symm (q jend) := by
       rw [(HL L hL).nodeMap_permutes.orbitMap_symm (q jend)]
-      show yp ∈ (HL L hL).node (q jend)
+      change yp ∈ (HL L hL).node (q jend)
       rw [node_HL_eq_fiber hL hGN hqend_L]
       exact ⟨placedDarts_subset_listOfDarts hemb hyp_p, hyp_fst.trans hqend_fst.symm⟩
     obtain ⟨r, hr⟩ := hyp_orb
@@ -773,7 +775,7 @@ theorem no_crossing_contacts
       fun i _ hm => ?_⟩
     · rw [(HL L hL).isContour_iff]; intro i _; right; rw [pow_succ', Equiv.Perm.mul_apply]
     · have hmem_node : ((HL L hL).nodeMap.symm ^ i) (q jend) ∈ (HL L hL).node (q jend) := by
-        show _ ∈ orbitMap (HL L hL).nodeMap (q jend)
+        change _ ∈ orbitMap (HL L hL).nodeMap (q jend)
         rw [← (HL L hL).nodeMap_permutes.orbitMap_symm (q jend)]; exact ⟨i, rfl⟩
       exact hshort_avoids _ hm ((node_fst_eq hL hGN hqend_L hmem_node).trans hqend_fst)
   have hqt_in_short : q jt ∈ shortList :=

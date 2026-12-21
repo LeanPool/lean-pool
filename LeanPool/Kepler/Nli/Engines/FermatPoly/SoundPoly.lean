@@ -1401,8 +1401,8 @@ private theorem evalS3_mulLinS3Aux_err (a b X d : Nat) {x4 x5 x6 : ℝ} (h4 : |x
       (((1 + X) * degErr3 X d : Nat) : ℝ) / (pS48N : ℝ) := by
   cases p with
   | nil =>
-      simp only [evalS3, mulLinS3Aux, evalL, mul_zero, sub_self, abs_zero, Nat.cast_mul, Nat.cast_add,
-        Nat.cast_one]
+      simp only [evalS3, mulLinS3Aux, evalL, mul_zero, sub_self, abs_zero,
+        Nat.cast_mul, Nat.cast_add, Nat.cast_one]
       exact div_nonneg (by positivity) (le_of_lt pS48_pos)
   | cons r rs =>
       simp only [mulLinS3Aux, evalS3, evalL]
@@ -2048,8 +2048,9 @@ theorem evalS6_shift5Only_err (c0 c1 c2 c3 c4 w4 X d : Nat)
       (evalS5 (((c1 : ℝ) / (pS48N : ℝ)) + u1) (((c2 : ℝ) / (pS48N : ℝ)) + u2) (((c3 : ℝ) / (pS48N :
         ℝ)) + u3) (((c4 : ℝ) / (pS48N : ℝ)) + u4) u5 q)
     unfold sh5Err5; push_cast; rw [add_div]; linarith
-  have hm6_deg : hasDegS6 d (mapSh5_6 c1 c2 c3 c4 w4 p) = true := by rw [mapSh5_6_eq]; exact
-    hasDegL_map h5_deg d p hp
+  have hm6_deg : hasDegS6 d (mapSh5_6 c1 c2 c3 c4 w4 p) = true := by
+    rw [mapSh5_6_eq]
+    exact hasDegL_map h5_deg d p hp
   have ha := evalS6_sh6T_err c0 X d hu0 hcu0 hu1 hu2 hu3 hu4 hu5 _ hm6_deg
   have hb : |evalS6 (((c0 : ℝ) / (pS48N : ℝ)) + u0) u1 u2 u3 u4 u5 (mapSh5_6 c1 c2 c3 c4 w4 p) -
       evalS6 (((c0 : ℝ) / (pS48N : ℝ)) + u0) (((c1 : ℝ) / (pS48N : ℝ)) + u1) (((c2 : ℝ) / (pS48N :
