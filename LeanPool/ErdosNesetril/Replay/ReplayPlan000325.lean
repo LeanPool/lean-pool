@@ -92,13 +92,32 @@ theorem keys {n w : ℕ} (u v rows : ReplayTerms) (h : merge n w u v = rows) :
   intro p
   rw [← h, support, List.map_append, List.mem_append]
 
+/-- Expand the shared traversal while keeping the batch's own unfolding equations. -/
+scoped macro "replay_plan_slices " recur:ident : term =>
+  `(fun
+    | [], u, v => u ++ v
+    | (a, b, w) :: more, u, v => merge (a + b) w (u.take a) (v.take b) ++
+        $recur more (u.drop a) (v.drop b))
+
 /-- Verify only the slices of two sorted lists that contribute to a batch
 of output keys. The proof permits any partition of the inputs. -/
-def slices :
-    List (ℕ × ℕ × ℕ) → ReplayTerms → ReplayTerms → ReplayTerms
-  | [], u, v => u ++ v
-  | (a, b, w) :: more, u, v => merge (a + b) w (u.take a) (v.take b) ++
-      slices more (u.drop a) (v.drop b)
+def slices : List (ℕ × ℕ × ℕ) → ReplayTerms → ReplayTerms → ReplayTerms :=
+  replay_plan_slices slices
+
+/-- Any replay with these slice equations agrees with the shared traversal. -/
+theorem slices_eq_of_spec
+    (other : List (ℕ × ℕ × ℕ) → ReplayTerms → ReplayTerms → ReplayTerms)
+    (empty : ∀ u v, other [] u v = u ++ v)
+    (step : ∀ a b w more u v,
+      other ((a, b, w) :: more) u v =
+        merge (a + b) w (u.take a) (v.take b) ++ other more (u.drop a) (v.drop b)) :
+    other = slices := by
+  funext schedule u v
+  induction schedule generalizing u v with
+  | nil => exact empty u v
+  | cons tile more ih =>
+    obtain ⟨a, b, w⟩ := tile
+    rw [step, slices, ih]
 
 theorem sliceValue
     (schedule : List (ℕ × ℕ × ℕ)) (u v : ReplayTerms) (p : PatternKey) :

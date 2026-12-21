@@ -21,7 +21,8 @@ open EN.Certificate
 /-- A finite list of canonical pattern keys paired with exact rational coefficients. -/
 abbrev ReplayTerms := List (PatternKey × Rat)
 
-/-- The numeric comparison key used to order serialized patterns during collection. -/
+/-- Order the serialized pattern coordinates by a numerical key. At size seven there are no
+leaf slots. Otherwise the base-eight code resolves ties. -/
 def replayPatternOrderKey (p : PatternKey) : Nat :=
   let high := (p.activeSize * 2097152 + p.mask) * 1024 + p.firstMark * 32 + p.secondMark
   let low := if p.activeSize = 7 then 0
@@ -32,7 +33,8 @@ def replayPatternOrderKey (p : PatternKey) : Nat :=
 def replayPatternDescending (p q : PatternKey) : Bool :=
   decide (replayPatternOrderKey q ≤ replayPatternOrderKey p)
 
-/-- Merge two coefficient lists and collect equal keys within the specified step budget. -/
+/-- Merge two coefficient lists within a step budget. With sorted inputs the merge preserves
+their order and combines equal keys. -/
 def mergeCollected (le : PatternKey → PatternKey → Bool) : Nat → ReplayTerms → ReplayTerms →
     ReplayTerms
   | 0, u, v => u ++ v

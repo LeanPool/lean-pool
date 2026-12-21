@@ -270,7 +270,8 @@ theorem rowsMatch : mergeCollectedSlices replayPatternDescending schedule
     EN.Certificate.ReplayResidualRows.Merge02Part0168Slice005.prefixPageLength))
   have rightEnd : EN.Certificate.ReplayResidualRows.Merge02Part0169.rows.drop 0 = [] :=
     List.drop_eq_nil_of_le (by decide +kernel)
-  simp only [schedule, mergeCollectedSlices, List.drop_drop, List.drop_zero, List.take_zero,
+  simp only [schedule, DataOnlyMerge.mergeCollectedSlices,
+    List.drop_drop, List.drop_zero, List.take_zero,
     Nat.reduceAdd, EN.Certificate.ReplayResidualRows.Merge03Part0084Slice000.checked,
     EN.Certificate.ReplayResidualRows.Merge03Part0084Slice001.checked,
     EN.Certificate.ReplayResidualRows.Merge03Part0084Slice002.checked,

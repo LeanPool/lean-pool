@@ -150,8 +150,8 @@ theorem attachCheckedSlice (left right accumulator page result : ReplayTerms)
   calc
     _ = (accumulator ++ page) ++ mergeCollectedSlices replayPatternDescending
         remaining (left.drop iNext) (right.drop jNext) := by
-      simp only [mergeCollectedSlices, pageChecked, List.drop_drop, leftOffset, rightOffset,
-        List.append_assoc]
+      simp only [DataOnlyMerge.mergeCollectedSlices, pageChecked, List.drop_drop,
+        leftOffset, rightOffset, List.append_assoc]
     _ = result := tailChecked
 
 
@@ -999,7 +999,7 @@ theorem foldAt086 :
   have rightEnd : rightInput.drop 40535 = [] := List.drop_eq_nil_of_le rightLength.le
   have suffixEnd : mergeCollectedSlices replayPatternDescending (schedule.drop 86)
       (leftInput.drop 23010) (rightInput.drop 40535) = [] := by
-    simp only [endSchedule, leftEnd, rightEnd, mergeCollectedSlices, List.nil_append]
+    simp only [endSchedule, leftEnd, rightEnd, DataOnlyMerge.mergeCollectedSlices, List.nil_append]
   exact (congrArg (fun suffix => prefix086 ++ suffix) suffixEnd).trans
     ((List.append_nil prefix086).trans prefixRows)
 
@@ -2175,7 +2175,7 @@ private theorem attachFirstCheckedSlice (left right page result : ReplayTerms)
     (tail : page ++ mergeCollectedSlices replayPatternDescending rest
       (left.drop a) (right.drop b) = result) :
     mergeCollectedSlices replayPatternDescending ((a, b) :: rest) left right = result := by
-  simpa only [mergeCollectedSlices, head] using tail
+  simpa only [DataOnlyMerge.mergeCollectedSlices, head] using tail
 
 theorem rowsMatch : mergeCollectedSlices replayPatternDescending schedule
     EN.Certificate.ReplayResidualRows.Merge02Part0242.rows

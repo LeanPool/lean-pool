@@ -226,7 +226,8 @@ theorem rowsMatch : mergeCollectedSlices replayPatternDescending schedule
     EN.Certificate.ReplayResidualRows.Merge00Part0727Slice002.prefixPageLength)
     EN.Certificate.ReplayResidualRows.Merge00Part0727Slice003.prefixPageLength)
     EN.Certificate.ReplayResidualRows.Merge00Part0727Slice004.prefixPageLength))
-  simp only [schedule, mergeCollectedSlices, List.drop_drop, List.drop_zero, List.take_zero,
+  simp only [schedule, DataOnlyMerge.mergeCollectedSlices,
+    List.drop_drop, List.drop_zero, List.take_zero,
     Nat.reduceAdd, EN.Certificate.ReplayResidualRows.Merge01Part0363Slice000.checked,
     EN.Certificate.ReplayResidualRows.Merge01Part0363Slice001.checked,
     EN.Certificate.ReplayResidualRows.Merge01Part0363Slice002.checked,
@@ -504,7 +505,8 @@ theorem rowsMatch : mergeCollectedSlices replayPatternDescending schedule
     EN.Certificate.ReplayResidualRows.Merge00Part0728Slice005.prefixPageLength))
   have rightEnd : EN.Certificate.ReplayResidualRows.Merge00Part0729.rows.drop 0 = [] :=
     List.drop_eq_nil_of_le (by decide +kernel)
-  simp only [schedule, mergeCollectedSlices, List.drop_drop, List.drop_zero, List.take_zero,
+  simp only [schedule, DataOnlyMerge.mergeCollectedSlices,
+    List.drop_drop, List.drop_zero, List.take_zero,
     Nat.reduceAdd, EN.Certificate.ReplayResidualRows.Merge01Part0364Slice000.checked,
     EN.Certificate.ReplayResidualRows.Merge01Part0364Slice001.checked,
     EN.Certificate.ReplayResidualRows.Merge01Part0364Slice002.checked,

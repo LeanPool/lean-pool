@@ -6,50 +6,56 @@ Authors: Abhishek Methuku
 /- Modified by Lean Pool contributors for the pinned Lean and Mathlib versions. -/
 module
 
-public import LeanPool.ErdosNesetril.Certificate.ReplayRepresentativeBuilders
+public import LeanPool.ErdosNesetril.Replay.FlagShapes.ShapePage000325
 
-/-! Check the shape of rooted flags used in the gluing enumeration. -/
+/-! Keep the ShapePage326337 replay names for the shared ShapePage implementation. -/
 
 @[expose] public section
 namespace EN.Certificate.ShapePage326337
 
-/-- The two marked flag positions, shared template and relabeling witnesses for one gluing cell. -/
-structure Entry (block : CertificateBlock) (root : TypeKey) where
-  /-- The row position of the left flag. -/
-  i : Fin block.flags.size
-  /-- The column position of the right flag. -/
-  j : Fin block.flags.size
-  /-- The checked marked-edge data of the left flag. -/
-  left : CheckedGluingMark root block.flags[i.val]
-  /-- The checked marked-edge data of the right flag. -/
-  right : CheckedGluingMark root block.flags[j.val]
-  /-- The template for this pair of flag shapes. -/
-  template : CheckedGluingTemplate root
-  /-- The relabeling witnesses for the glued output patterns. -/
-  ws : List (VerifiedReplayKey × CheckedMaskMove)
+@[inherit_doc EN.Certificate.ShapePage000325.Entry]
+abbrev Entry := @EN.Certificate.ShapePage000325.Entry
 
-/-- Compare the two flag shapes to the template and check the recorded mask moves. -/
-def test {block : CertificateBlock} {root : TypeKey} (x : Entry block root) : Bool :=
-  let marks := x.left.data.combine x.right.data
-  decide (x.left.cachedShape = x.template.left.shape ∧
-    x.right.cachedShape = x.template.right.shape) &&
-    PageWitness.moves (x.template.data.labels marks.1 marks.2) x.ws
+namespace Entry
+
+/-- Construct a gluing entry from the checked flags, template, and witnesses. -/
+abbrev mk := @EN.Certificate.ShapePage000325.Entry.mk
+
+@[inherit_doc EN.Certificate.ShapePage000325.Entry.i]
+abbrev i {block : CertificateBlock} {root : TypeKey} (entry : Entry block root) :=
+  EN.Certificate.ShapePage000325.Entry.i entry
+
+@[inherit_doc EN.Certificate.ShapePage000325.Entry.j]
+abbrev j {block : CertificateBlock} {root : TypeKey} (entry : Entry block root) :=
+  EN.Certificate.ShapePage000325.Entry.j entry
+
+@[inherit_doc EN.Certificate.ShapePage000325.Entry.left]
+abbrev left {block : CertificateBlock} {root : TypeKey} (entry : Entry block root) :=
+  EN.Certificate.ShapePage000325.Entry.left entry
+
+@[inherit_doc EN.Certificate.ShapePage000325.Entry.right]
+abbrev right {block : CertificateBlock} {root : TypeKey} (entry : Entry block root) :=
+  EN.Certificate.ShapePage000325.Entry.right entry
+
+@[inherit_doc EN.Certificate.ShapePage000325.Entry.template]
+abbrev template {block : CertificateBlock} {root : TypeKey} (entry : Entry block root) :=
+  EN.Certificate.ShapePage000325.Entry.template entry
+
+@[inherit_doc EN.Certificate.ShapePage000325.Entry.ws]
+abbrev ws {block : CertificateBlock} {root : TypeKey} (entry : Entry block root) :=
+  EN.Certificate.ShapePage000325.Entry.ws entry
+
+end Entry
+
+@[inherit_doc EN.Certificate.ShapePage000325.test]
+abbrev test := @EN.Certificate.ShapePage000325.test
 
 theorem test_eq {block : CertificateBlock} {root : TypeKey} (x : Entry block root) :
     test x = checkedMarkGluingCellOK block root x.i x.j x.left x.right x.template x.ws
-      (witnessKeys x.ws) := by
-  apply Bool.eq_iff_iff.mpr
-  simp only [test, checkedMarkGluingCellOK, Bool.and_eq_true, decide_eq_true_eq,
-    PageWitness.moves_iff]
+      (witnessKeys x.ws) :=
+  EN.Certificate.ShapePage000325.test_eq x
 
-/-- Build the checked gluing-cell record from a flag-shape entry and its Boolean check. -/
-def assemble (block : CertificateBlock) (root : TypeKey)
-    [Nonempty (Fin root.size)] (tree : (statusForest root.graph root.status).IsTree)
-    (present : ∀ i : Fin block.flags.size, (decodeFlag root block.flags[i.val]).isSome)
-    (rows : List (Entry block root)) (h : rows.all test = true) :
-    Array (VerifiedFlagAction.Representative block root present) :=
-  (rows.pmap (P := fun r => test r = true)
-    (fun r hr => checkedMarkRepresentative block root tree present r.i r.j
-      r.left r.right r.template r.ws ((test_eq r) ▸ hr)) (List.all_eq_true.mp h)).toArray
+@[inherit_doc EN.Certificate.ShapePage000325.assemble]
+abbrev assemble := @EN.Certificate.ShapePage000325.assemble
 
 end EN.Certificate.ShapePage326337

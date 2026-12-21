@@ -47,6 +47,7 @@ public import LeanPool.ErdosNesetril.Certificate.Pentagon
 public import LeanPool.ErdosNesetril.Certificate.Reduce
 public import LeanPool.ErdosNesetril.Certificate.ReducedFlags
 public import LeanPool.ErdosNesetril.Certificate.ReplayAdjacencyProgram
+public import LeanPool.ErdosNesetril.Certificate.ReplayAlternatives
 public import LeanPool.ErdosNesetril.Certificate.ReplayBacktrackTargets
 public import LeanPool.ErdosNesetril.Certificate.ReplayBacktracking
 public import LeanPool.ErdosNesetril.Certificate.ReplayBlock

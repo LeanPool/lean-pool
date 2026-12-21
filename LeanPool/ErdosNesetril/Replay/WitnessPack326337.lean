@@ -5,45 +5,45 @@ Authors: Abhishek Methuku
 -/
 /- Modified by Lean Pool contributors for the pinned Lean and Mathlib versions. -/
 module
-public import LeanPool.ErdosNesetril.Certificate.ReplayRepresentativeBuilders
+public import LeanPool.ErdosNesetril.Replay.WitnessPack000325
 
-/-! Assemble the checked relabeling witnesses required by a family of rows. -/
+/-! Keep the WitnessPack326337 replay names for the shared WitnessPack implementation. -/
 
 @[expose] public section
 namespace EN.Certificate.WitnessPack326337
 
-/-- Store a Boolean check with the construction that requires it. -/
-structure Entry (α : Type) where
-  /-- The Boolean condition that must hold to construct the stored value. -/
-  test : Bool
-  /-- Construct the value after verifying its stored Boolean condition. -/
-  finish : test = true → α
+@[inherit_doc EN.Certificate.WitnessPack000325.Entry]
+abbrev Entry := @EN.Certificate.WitnessPack000325.Entry
 
-/-- Store a Boolean condition together with the construction justified by its truth. -/
-def defer {α : Type} {b : Bool} (f : b = true → α) : Entry α := ⟨b, f⟩
+namespace Entry
 
-/-- Check every Boolean prerequisite in the stored witness entries. -/
-def valid {α : Type} : List (Entry α) → Bool
-  | [] => true
-  | x :: xs => x.test && valid xs
+/-- Construct a witness entry from its check and the construction justified by it. -/
+abbrev mk := @EN.Certificate.WitnessPack000325.Entry.mk
 
-/-- The proof for a batch supplies the original proof required by each entry.
-    Every entry is used once and its position is preserved. -/
-def collect {α : Type} : (xs : List (Entry α)) → valid xs = true → List α
-  | [], _ => []
-  | x :: xs, h =>
-    let p : x.test = true ∧ valid xs = true := Bool.and_eq_true_iff.mp h
-    x.finish p.1 :: collect xs p.2
+@[inherit_doc EN.Certificate.WitnessPack000325.Entry.test]
+abbrev test {α : Type} (entry : Entry α) :=
+  EN.Certificate.WitnessPack000325.Entry.test entry
 
-/-- Extract the array of values from entries whose Boolean conditions have been verified. -/
-def build {α : Type} (xs : List (Entry α)) (h : valid xs = true) : Array α :=
-  (collect xs h).toArray
+@[inherit_doc EN.Certificate.WitnessPack000325.Entry.finish]
+abbrev finish {α : Type} (entry : Entry α) :=
+  EN.Certificate.WitnessPack000325.Entry.finish entry
+
+end Entry
+
+@[inherit_doc EN.Certificate.WitnessPack000325.defer]
+abbrev defer := @EN.Certificate.WitnessPack000325.defer
+
+@[inherit_doc EN.Certificate.WitnessPack000325.valid]
+abbrev valid := @EN.Certificate.WitnessPack000325.valid
+
+@[inherit_doc EN.Certificate.WitnessPack000325.collect]
+abbrev collect := @EN.Certificate.WitnessPack000325.collect
+
+@[inherit_doc EN.Certificate.WitnessPack000325.build]
+abbrev build := @EN.Certificate.WitnessPack000325.build
 
 theorem count {α : Type} (xs : List (Entry α)) (h : valid xs = true) :
-    (collect xs h).length = xs.length := by
-  induction xs with
-  | nil => rfl
-  | cons x xs ih =>
-    simp only [collect, List.length_cons, ih]
+    (collect xs h).length = xs.length :=
+  EN.Certificate.WitnessPack000325.count xs h
 
 end EN.Certificate.WitnessPack326337

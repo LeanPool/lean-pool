@@ -86,27 +86,4 @@ theorem replayResidual_coverage (catalogue : List PatternKey) (rows : ReplayTerm
   rw [coefficient_replayTermsTable, sparseCoefficient_of_nodup (hkeys.symm ▸ hnd) hrow]
   exact hrow
 
-/-- A successful exact merge and sign check yield the residual data needed
-by the unconditional argument. -/
-theorem replayResidual_assembly (comparison : PatternKey → PatternKey → Bool)
-    (isPentagon : PatternKey → Bool) (objective : ReplayTerms)
-    (degree blocks : List (ℚ × ReplayTerms))
-    (catalogue : List PatternKey) (rows : ReplayTerms)
-    (hcatalogue : ∀ K : Pattern, serialize K ∈ catalogue)
-    (hkeys : rows.map Prod.fst = catalogue) (hnd : catalogue.Nodup)
-    (hmerge : replayCollect comparison (combinedReplayTerms objective degree blocks) = rows)
-    (hpentagon : ∀ K : Pattern, isPentagon (serialize K) = true ↔ K ∈ P5)
-    (hcheck : replayResidualOK isPentagon rows = true) :
-    (∀ K : Pattern, coefficient (replayTermsTable rows) K =
-      coefficient (replayTermsTable objective) K +
-        (degree.map (fun (q, l) => q * coefficient (replayTermsTable l) K)).sum +
-        (blocks.map (fun (q, l) => q * coefficient (replayTermsTable l) K)).sum) ∧
-    (∀ K ∈ P5, coefficient (replayTermsTable rows) K = 0) ∧
-    (∀ K ∉ P5, coefficient (replayTermsTable rows) K ≤ -strictSlack) := by
-  refine ⟨?_, replayResidualOK_bounds isPentagon rows _ ?_ hpentagon hcheck⟩
-  · intro K
-    simp only [coefficient_replayTermsTable, ← hmerge, coefficient_replayCollect,
-      sparseCoefficient_combinedReplayTerms]
-  · exact replayResidual_coverage catalogue rows hcatalogue hkeys hnd
-
 end EN.Certificate

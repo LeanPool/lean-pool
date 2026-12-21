@@ -6,12 +6,10 @@ Authors: Abhishek Methuku
 /- Modified by Lean Pool contributors for the pinned Lean and Mathlib versions. -/
 module
 
-public import LeanPool.ErdosNesetril.Certificate.BlockTables
-public import LeanPool.ErdosNesetril.Certificate.VerifyDegree
-public import LeanPool.ErdosNesetril.Certificate.Pentagon
+public import LeanPool.ErdosNesetril.Certificate.ReplayConclusion
 
-/-! Claim 3.5 with the coefficient tables interpreted by Lemma 3.4.
-The computation checks the rational residual on every canonical pattern. -/
+/-! The standalone exact check of Claim 3.5, using the coefficient tables from Lemma 3.4.
+This verifies the rational residual on every canonical pattern. -/
 
 @[expose] public section
 
@@ -73,16 +71,6 @@ def residualTable (cert : CertificateInput) (tables : CheckedTables) : Coefficie
   (degreeTerms cert ++ squareEvaluationTerms tables).foldl
     (fun out (scale, m) => addScaledTable out scale m) tables.objective
 
-theorem coefficient_foldScaled (m : CoefficientTable) (ts : List (ℚ × CoefficientTable))
-    (K : Pattern) :
-    coefficient (ts.foldl (fun out (q, n) => addScaledTable out q n) m) K =
-      coefficient m K + (ts.map fun (q, n) => q * coefficient n K).sum := by
-  induction ts generalizing m with
-  | nil => simp
-  | cons a ts ih =>
-    rw [List.foldl_cons, ih, coefficient_addScaledTable]
-    simp [add_assoc]
-
 /-- The exact coefficient identity of Claim 3.5, with the residual
 computed by adding the verified degree and square contributions. -/
 theorem residual_identity (cert : CertificateInput) (tables : CheckedTables) (K : Pattern) :
@@ -103,9 +91,6 @@ theorem residual_identity (cert : CertificateInput) (tables : CheckedTables) (K 
       abel
   simp only [neg_mul, h]
   ring
-
-/-- The fixed positive rational margin required away from the pentagon patterns. -/
-def strictSlack : ℚ := mkRat 2998718 10000000000
 
 /-- Check zero residual on the pentagon and the required negative bounds elsewhere. -/
 def residualOK (cert : CertificateInput) (tables : Array (Std.HashSet ℕ))
@@ -215,63 +200,21 @@ private theorem computeTables_sound (cert : CertificateInput) (tables : CheckedT
         subst tables
         exact ⟨rfl, hd, rfl⟩
 
-private theorem residual_evaluate {V : Type*} [Fintype V] (H : SimpleGraph V)
-    [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hD : 0 < D) (hmax : H.maxDegree ≤ D) (hw : w ≠ 0)
-    (cert : CertificateInput) (tables : CheckedTables) (ht : computeTables cert = some tables) :
-    objectiveExpansion H w D ≤ evaluate (residualTable cert tables) (fun K => tK K H w D) := by
-  obtain ⟨ho, hd, hs⟩ := computeTables_sound cert tables ht
-  rw [residualTable, evaluate_foldScaled, List.map_append, List.sum_append,
-    degree_evaluate_zero cert hd H w D hD, zero_add]
-  have hobj : evaluate tables.objective (fun K => tK K H w D) = objectiveExpansion H w D :=
-    checkedObjective_value H w D _ ho hw
-  rw [hobj]
-  exact le_add_of_nonneg_right (squares_evaluate_nonneg cert tables hs H w D hD hmax hw)
-
-theorem strictSlack_ge_c₀ : c₀ ≤ strictSlack := by
-  norm_num [c₀, strictSlack, Rat.mkRat_eq_div]
-
-private theorem residual_evaluate_bound {V : Type*} [Fintype V] (H : SimpleGraph V)
-    [DecidableRel H.Adj] (w : Edge H → ℝ) (D : ℕ) (hmax : H.maxDegree ≤ D) (hw₀ : ∀ e, 0 ≤ w e)
-    (cert : CertificateInput) (r : CoefficientTable)
-    (hr : verifiedPatterns.all (residualOK cert pentagonTables r) = true) :
-    evaluate r (fun K => tK K H w D) ≤ -(c₀ : ℝ) * ∑ K : Pattern with K ∉ P5, tK K H w D := by
-  rw [evaluate, Finset.mul_sum, Finset.sum_filter]
-  refine Finset.sum_le_sum fun K _ => ?_
-  have he := List.all_eq_true.mp hr K (mem_verifiedPatterns K)
-  by_cases hK : K ∈ P5
-  · have h := (pentagonPattern_iff K).mpr hK
-    have hz : coefficient r K = 0 := by
-      simpa [residualOK, h] using he
-    simp [hK, hz]
-  · have h : pentagonPattern pentagonTables K = false :=
-      Bool.eq_false_iff.mpr (fun he => hK ((pentagonPattern_iff K).mp he))
-    have hl : coefficient r K ≤ -strictSlack := by
-      have hh : coefficient r K ≤ -strictSlack ∧ coefficient r K ≤ -cert.slack := by
-        simpa [residualOK, h] using he
-      exact hh.1
-    have hle : (coefficient r K : ℝ) ≤ -(c₀ : ℝ) := by
-      exact_mod_cast hl.trans (neg_le_neg strictSlack_ge_c₀)
-    simpa [hK] using mul_le_mul_of_nonneg_right hle (tK_nonneg K hmax hw₀)
-
 /-- Proposition 3.6 follows from a successful exact check of the certificate. -/
 theorem mainInequality_of_check (cert : CertificateInput) (hcert : checkCertified cert = true) :
     MainInequality := by
-  unfold checkCertified at hcert
-  cases ht : computeTables cert with
-  | none => simp [ht] at hcert
-  | some tables =>
-    simp only [ht] at hcert
-    have hres : verifiedPatterns.all (residualOK cert pentagonTables (residualTable cert
-      tables)) = true :=
-      (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp hcert).1).2
-    intro V _ _ H _ D hD hmax w hw₀ hw
-    have ho := objectiveExpansion_eq H w D
-    have hb := (residual_evaluate H w D hD hmax hw cert tables ht).trans
-      (residual_evaluate_bound H w D hmax hw₀ cert _ hres)
-    apply loss_le_of_objective H D w (fun K => (coefficient tables.objective K : ℝ)) hD hw
-    · exact ho.symm.trans (checkedObjective_value H w D _ (computeTables_sound _ _ ht).1 hw).symm
-    · rwa [show (∑ K : Pattern, (coefficient tables.objective K : ℝ) * tK K H w D) =
-        objectiveExpansion H w D from
-        checkedObjective_value H w D _ (computeTables_sound _ _ ht).1 hw]
+  obtain ⟨tables, htables, hinside, houtside, _⟩ := certifiedResidual_exact cert hcert
+  obtain ⟨hobjective, hdegree, hsquares⟩ := computeTables_sound cert tables htables
+  refine mainInequality_of_replay tables.objective (residualTable cert tables)
+    (degreeTerms cert) (squareEvaluationTerms tables) ?_ hinside
+    (fun K hK => (houtside K hK).1) ?_ ?_ ?_
+  · intro K
+    rw [residualTable, coefficient_foldScaled, List.map_append, List.sum_append, ← add_assoc]
+  · intro V _ _ H _ w D hw
+    exact checkedObjective_value H w D _ hobjective hw
+  · intro V _ _ H _ w D hD
+    exact degree_evaluate_zero cert hdegree H w D hD
+  · intro V _ _ H _ w D hD hmax hw
+    exact squares_evaluate_nonneg cert tables hsquares H w D hD hmax hw
 
 end EN.Certificate

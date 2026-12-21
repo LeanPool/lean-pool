@@ -6,17 +6,16 @@ Authors: Abhishek Methuku
 /- Modified by Lean Pool contributors for the pinned Lean and Mathlib versions. -/
 module
 
-public import LeanPool.ErdosNesetril.Certificate.ReplayFinSlices
+public import LeanPool.ErdosNesetril.Replay.RowCheck000325
 
-/-! Recover entrywise correctness from a finite row of Boolean checks. -/
+/-! Keep the RowCheck326337 replay names for the shared RowCheck implementation. -/
 
 @[expose] public section
 namespace EN.Certificate.RowCheck326337
 
-/-- A verified row of Boolean checks supplies a proof at each original column. -/
+@[inherit_doc EN.Certificate.RowCheck000325.sound]
 theorem sound {n : ℕ} (test : Fin n → Bool)
-    (h : (List.finRange n).all test = true) : ∀ j, test j = true := by
-  intro j
-  exact List.all_eq_true.mp h j (by simp)
+    (h : (List.finRange n).all test = true) : ∀ j, test j = true :=
+  EN.Certificate.RowCheck000325.sound test h
 
 end EN.Certificate.RowCheck326337

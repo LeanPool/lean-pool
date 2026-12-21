@@ -55,6 +55,16 @@ theorem evaluate_addScaledTable (m n : CoefficientTable) (q : ℚ) (t : Pattern 
 theorem evaluate_empty (t : Pattern → ℝ) : evaluate ∅ t = 0 := by
   simp [evaluate, coefficient]
 
+theorem coefficient_foldScaled (m : CoefficientTable) (ts : List (ℚ × CoefficientTable))
+    (K : Pattern) :
+    coefficient (ts.foldl (fun out (q, n) => addScaledTable out q n) m) K =
+      coefficient m K + (ts.map fun (q, n) => q * coefficient n K).sum := by
+  induction ts generalizing m with
+  | nil => simp
+  | cons a ts ih =>
+    rw [List.foldl_cons, ih, coefficient_addScaledTable]
+    simp [add_assoc]
+
 theorem evaluate_foldScaled (m : CoefficientTable) (ts : List (ℚ × CoefficientTable))
     (t : Pattern → ℝ) :
     evaluate (ts.foldl (fun out (q, n) => addScaledTable out q n) m) t =

@@ -6,7 +6,9 @@ Authors: Abhishek Methuku
 /- Modified by Lean Pool contributors for the pinned Lean and Mathlib versions. -/
 module
 
-public import LeanPool.ErdosNesetril.Certificate.CertifiedCheck
+public import LeanPool.ErdosNesetril.Certificate.BlockTables
+public import LeanPool.ErdosNesetril.Certificate.VerifyDegree
+public import LeanPool.ErdosNesetril.Certificate.Pentagon
 
 /-! The final inequality from separately replayed certificate checks. -/
 
@@ -17,6 +19,12 @@ namespace EN.Certificate
 open scoped BigOperators
 
 universe u
+
+/-- The fixed positive rational margin required away from the pentagon patterns. -/
+def strictSlack : ℚ := mkRat 2998718 10000000000
+
+theorem strictSlack_ge_c₀ : c₀ ≤ strictSlack := by
+  norm_num [c₀, strictSlack, Rat.mkRat_eq_div]
 
 /-- If the objective, degree rows, square blocks and coefficients have been
 checked separately, they imply Proposition 3.6. -/
