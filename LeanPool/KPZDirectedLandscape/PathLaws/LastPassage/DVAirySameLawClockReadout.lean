@@ -35,7 +35,7 @@ theorem actual_padded_singleton_clock_readout
     (hrect : ∀ (k r N : ℕ) (y : Fin k → ℝ), StrictMono y →
       ∀ (rank : Fin k → Fin r → ℕ) (hN : ∀ i j, rank i j < N + 1),
         Tendsto (orderedRectangleLaw y rank hN) atTop
-          (𝓝 (P.map (fun f (i : Fin (k*r)) =>
+          (𝓝 (P.map (fun f (i : Fin (k * r)) =>
             f (rank (finProdFinEquiv.symm i).1 (finProdFinEquiv.symm i).2)
               (y (finProdFinEquiv.symm i).1)))))
     (s : ℝ) :
@@ -81,7 +81,7 @@ theorem actual_padded_clock_law_eq_characterized
     (hrect : ∀ (k r N : ℕ) (y : Fin k → ℝ), StrictMono y →
       ∀ (rank : Fin k → Fin r → ℕ) (hN : ∀ i j, rank i j < N + 1),
         Tendsto (orderedRectangleLaw y rank hN) atTop
-          (𝓝 (P.map (fun f (i : Fin (k*r)) =>
+          (𝓝 (P.map (fun f (i : Fin (k * r)) =>
             f (rank (finProdFinEquiv.symm i).1 (finProdFinEquiv.symm i).2)
               (y (finProdFinEquiv.symm i).1)))))
     (s : ℝ) :
@@ -109,7 +109,7 @@ theorem exists_actual_padded_interval_configuration
     (hrect : ∀ (k r N : ℕ) (y : Fin k → ℝ), StrictMono y →
       ∀ (rank : Fin k → Fin r → ℕ) (hN : ∀ i j, rank i j < N + 1),
         Tendsto (orderedRectangleLaw y rank hN) atTop
-          (𝓝 (P.map (fun f (i : Fin (k*r)) =>
+          (𝓝 (P.map (fun f (i : Fin (k * r)) =>
             f (rank (finProdFinEquiv.symm i).1 (finProdFinEquiv.symm i).2)
               (y (finProdFinEquiv.symm i).1)))))
     (s a b : ℝ) (hab : a ≤ b) :
@@ -139,7 +139,7 @@ theorem exists_actual_centered_path_interval_source
     (hrect : ∀ (k r N : ℕ) (y : Fin k → ℝ), StrictMono y →
       ∀ (rank : Fin k → Fin r → ℕ) (hN : ∀ i j, rank i j < N + 1),
         Tendsto (orderedRectangleLaw y rank hN) atTop
-          (𝓝 (P.map (fun f (i : Fin (k*r)) =>
+          (𝓝 (P.map (fun f (i : Fin (k * r)) =>
             f (rank (finProdFinEquiv.symm i).1 (finProdFinEquiv.symm i).2)
               (y (finProdFinEquiv.symm i).1)))))
     (s : ℝ) :

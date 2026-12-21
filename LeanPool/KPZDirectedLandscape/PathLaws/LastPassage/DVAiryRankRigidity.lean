@@ -82,8 +82,9 @@ theorem detrended_clock_rank_tail :
       have he : Real.exp (-(2 / 3 : ℝ) * r ^ ((3 : ℝ) / 2)) ≤
           Real.exp (-m / 5) := Real.exp_le_exp.mpr (by linarith)
       calc
-        _ ≤ (P : Measure (ℕ → ℝ)).real {v | r < v 0} :=
-          ENNReal.toReal_mono (measure_ne_top _ _) (measure_mono_ae hsub)
+        _ ≤ (P : Measure (ℕ → ℝ)).real {v | r < v 0} := by
+          refine ENNReal.toReal_mono (measure_ne_top _ _) (measure_mono_ae ?_)
+          exact hsub
         _ ≤ B * Real.exp (-(2 / 3 : ℝ) * r ^ ((3 : ℝ) / 2)) := htop s r P hr hP
         _ ≤ B * Real.exp (-m / 5) := mul_le_mul_of_nonneg_left he hB.le
         _ ≤ _ := mul_le_mul_of_nonneg_right (by linarith) (Real.exp_nonneg _)

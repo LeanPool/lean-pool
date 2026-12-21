@@ -172,8 +172,10 @@ theorem dyadic_compact_coordinate_tails
         have hq : |c| * (ε/(2*b)) ≤ 1 := by
           dsimp [c]
           have hden : 0 < J.1.2.1-J.1.1.1 := sub_pos.mpr J.2
-          have hxy : |y-x| ≤ 2*b := by rw [abs_sub_comm]; exact (abs_sub_le_iff).2 (by constructor
-            <;> nlinarith [abs_le.mp hx, abs_le.mp hy])
+          have hxy : |y - x| ≤ 2 * b := by
+            obtain ⟨hlx, hux⟩ := abs_le.mp hx
+            obtain ⟨hly, huy⟩ := abs_le.mp hy
+            exact (abs_sub_le_iff).2 ⟨by linarith, by linarith⟩
           rw [abs_div, abs_of_pos hden]
           rw [div_mul_div_comm]
           apply (div_le_one (mul_pos hden (by positivity : 0 < 2*b))).2
