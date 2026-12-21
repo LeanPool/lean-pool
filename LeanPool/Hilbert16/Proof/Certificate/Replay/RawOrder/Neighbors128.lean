@@ -17,28 +17,36 @@ public import Mathlib.Tactic.FinCases
 
 namespace Hilbert16.Certificate
 
-/-- Kernel verification of one consecutive block of the raw integer data. -/
+/-- Neighbor separation for one consecutive block of the witness table. -/
 public theorem separate_neighbors_128 : CheckedSpan RawNeighborsSeparate 128 8 := by
   unfold CheckedSpan
   intro index
-  fin_cases index <;> unfold RawNeighborsSeparate <;> decide +kernel
+  fin_cases index <;> unfold RawNeighborsSeparate
+  all_goals
+    as_aux_lemma => exact rawNeighborsSeparate_at _
 
-/-- Kernel verification of one consecutive block of the raw integer data. -/
+/-- Neighbor separation for one consecutive block of the witness table. -/
 public theorem separate_neighbors_136 : CheckedSpan RawNeighborsSeparate 136 8 := by
   unfold CheckedSpan
   intro index
-  fin_cases index <;> unfold RawNeighborsSeparate <;> decide +kernel
+  fin_cases index <;> unfold RawNeighborsSeparate
+  all_goals
+    as_aux_lemma => exact rawNeighborsSeparate_at _
 
-/-- Kernel verification of one consecutive block of the raw integer data. -/
+/-- Neighbor separation for one consecutive block of the witness table. -/
 public theorem separate_neighbors_144 : CheckedSpan RawNeighborsSeparate 144 8 := by
   unfold CheckedSpan
   intro index
-  fin_cases index <;> unfold RawNeighborsSeparate <;> decide +kernel
+  fin_cases index <;> unfold RawNeighborsSeparate
+  all_goals
+    as_aux_lemma => exact rawNeighborsSeparate_at _
 
-/-- Kernel verification of one consecutive block of the raw integer data. -/
+/-- Neighbor separation for one consecutive block of the witness table. -/
 public theorem separate_neighbors_152 : CheckedSpan RawNeighborsSeparate 152 8 := by
   unfold CheckedSpan
   intro index
-  fin_cases index <;> unfold RawNeighborsSeparate <;> decide +kernel
+  fin_cases index <;> unfold RawNeighborsSeparate
+  all_goals
+    as_aux_lemma => exact rawNeighborsSeparate_at _
 
 end Hilbert16.Certificate
