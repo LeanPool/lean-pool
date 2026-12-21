@@ -224,6 +224,58 @@ private theorem complementary_floor_step_integral {h : ℝ} (hh : 0 < h) (g : �
     exact tsum_congr (hInt id)
   · rw [← hcover, integral_iUnion hS hdis (hcover.symm ▸ hi.abs)]
     simpa only [abs_mul, abs_of_pos hh] using tsum_congr (hInt abs)
+private theorem complementary_step_integral_tail_bound {h R a B : ℝ}
+    (hh : 0 < h) (hR : 0 < R) (hhR : h < R) (ha : 0 < a) (hB : 0 ≤ B)
+    (g f : ℕ → ℝ) (L : ℕ) (hw : ∀ j, h * g j = f j)
+    (hs : Summable (fun j => |f j|))
+    (hgeom : ∀ J : ℕ, (∑' j, |f (j + J)|) ≤ B * Real.exp (-a * ((J : ℝ) * h))) :
+    let q := fun j => if j < L then g j else 0;
+    let P := fun z : ℝ => q ⌊z / h⌋₊;
+    IntegrableOn P (Set.Ici 0) → ‖∫ z in Set.Ioi (2 * R), P z‖ ≤ B * Real.exp (-a * R) := by
+  intro q P hP
+  -- Past 2R, the floor cell begins beyond the first omitted index at R.
+  let J := ⌊R / h⌋₊ + 1
+  let p := fun j : ℕ => if J ≤ j then g j else 0
+  have hpSum : Summable (fun j => |h * p j|) := by
+    apply hs.of_nonneg_of_le (fun _ => abs_nonneg _)
+    intro j
+    by_cases hj : J ≤ j
+    · simp [p, hj, hw]
+    · simp [p, hj, abs_nonneg]
+  have hp := complementary_floor_step_integral hh p hpSum
+  have hdom : ∀ z ∈ Set.Ioi (2 * R), ‖P z‖ ≤ ‖p ⌊z / h⌋₊‖ := by
+    intro z hz
+    have hpos := hh
+    have hflo := (div_lt_iff₀ hpos).mp (Nat.lt_floor_add_one (z / h))
+    have hleft : R < (⌊z / h⌋₊ : ℝ) * h := by
+      linarith only [hflo, Set.mem_Ioi.mp hz, hhR]
+    have hj : J ≤ ⌊z / h⌋₊ :=
+      Nat.floor_lt (by positivity : 0 ≤ R / h) |>.mpr ((div_lt_iff₀ hpos).mpr hleft)
+    by_cases hz' : ⌊z / h⌋₊ < L
+    · simp [P, q, p, hj, hz']
+    · simp [P, q, hz']
+  have hsub : Set.Ioi (2 * R) ⊆ Set.Ici (0 : ℝ) :=
+    fun _ hz => show 0 ≤ _ from by linarith [Set.mem_Ioi.mp hz]
+  apply (norm_integral_le_integral_norm _).trans
+  apply (setIntegral_mono_on (hP.mono_set hsub).norm (hp.1.mono_set hsub).norm
+    measurableSet_Ioi hdom).trans
+  apply (setIntegral_mono_set hp.1.norm (ae_of_all _ fun _ => norm_nonneg _)
+    (ae_of_all _ fun _ hz => hsub hz)).trans
+  rw [show (fun z : ℝ => ‖p ⌊z / h⌋₊‖) = fun z => |p ⌊z / h⌋₊| from
+    funext fun _ => Real.norm_eq_abs _, hp.2.2.2, ← hpSum.sum_add_tsum_nat_add J]
+  have hz : (∑ j ∈ Finset.range J, |h * p j|) = 0 := by
+    apply Finset.sum_eq_zero
+    intro j hj
+    simp [p, not_le_of_gt (Finset.mem_range.mp hj)]
+  rw [hz, zero_add]
+  simp only [p, show ∀ j : ℕ, J ≤ j + J from fun j => by omega, ite_true, hw]
+  have hJR : R ≤ (J : ℝ) * h := by
+    simpa only [J, Nat.cast_add, Nat.cast_one] using
+      ((div_lt_iff₀ hh).mp (Nat.lt_floor_add_one (R / h))).le
+  exact (hgeom J).trans (mul_le_mul_of_nonneg_left
+    (Real.exp_le_exp.mpr (mul_le_mul_of_nonpos_left hJR (neg_nonpos.mpr ha.le)))
+    hB)
+
 /-- The signed complementary Hermite series converges directly to the negative-energy
 integral of Adler–van Moerbeke, Proposition 7.1, `t<s`. The tail is controlled by
 the Krasikov estimate (7.8) and the geometric remainder (7.10), and the limit by
@@ -415,49 +467,9 @@ theorem tendsto_complementary_hermite_series
     rw [Metric.tendsto_nhds] at hFRP
     filter_upwards [hb, hs, hgeom, hstep, hh0.eventually (Iio_mem_nhds hR),
       hFRP (ε/3) (by linarith)] with n hn hsn hgn hFn hhR hdist
-    -- Past 2R the floor cell starts beyond the first omitted index at R.
-    let J := ⌊R / h n⌋₊ + 1
-    let p := fun j : ℕ => if J ≤ j then g n j else 0
-    have hpSum : Summable (fun j => |h n*p j|) := by
-      apply hsn.of_nonneg_of_le (fun _ => abs_nonneg _)
-      intro j
-      by_cases hj : J ≤ j
-      · simp [p, hj, hw]
-      · simp [p, hj, abs_nonneg]
-    have hp := complementary_floor_step_integral (hh n hn.1) p hpSum
-    have htail : ‖∫ z in Set.Ioi (2*R), P n z‖ ≤ B₀ * Real.exp (-a*R) := by
-      have hdom : ∀ z ∈ Set.Ioi (2*R), ‖P n z‖ ≤ ‖p ⌊z/h n⌋₊‖ := by
-        intro z hz
-        have hpos := hh n hn.1
-        have hflo := (div_lt_iff₀ hpos).mp (Nat.lt_floor_add_one (z/h n))
-        have hleft : R < (⌊z/h n⌋₊ : ℝ)*h n := by
-          linarith only [hflo, Set.mem_Ioi.mp hz, Set.mem_Iio.mp hhR]
-        have hj : J ≤ ⌊z/h n⌋₊ :=
-          Nat.floor_lt (by positivity : 0 ≤ R / h n) |>.mpr ((div_lt_iff₀ hpos).mpr hleft)
-        by_cases hz' : ⌊z / h n⌋₊ < L n
-        · simp [P, q, p, hj, hz']
-        · simp [P, q, hz']
-      have hsub : Set.Ioi (2*R) ⊆ Set.Ici (0 : ℝ) :=
-        fun _ hz => show 0 ≤ _ from by linarith [Set.mem_Ioi.mp hz]
-      apply (norm_integral_le_integral_norm _).trans
-      apply (setIntegral_mono_on (hFn.1.mono_set hsub).norm (hp.1.mono_set hsub).norm
-        measurableSet_Ioi hdom).trans
-      apply (setIntegral_mono_set hp.1.norm (ae_of_all _ fun _ => norm_nonneg _)
-        (ae_of_all _ fun _ hz => hsub hz)).trans
-      rw [show (fun z : ℝ => ‖p ⌊z/h n⌋₊‖) = fun z => |p ⌊z/h n⌋₊| from
-        funext fun _ => Real.norm_eq_abs _, hp.2.2.2, ← hpSum.sum_add_tsum_nat_add J]
-      have hz : (∑ j ∈ Finset.range J, |h n * p j|) = 0 := by
-        apply Finset.sum_eq_zero
-        intro j hj
-        simp [p, not_le_of_gt (Finset.mem_range.mp hj)]
-      rw [hz, zero_add]
-      simp only [p, show ∀ j : ℕ, J ≤ j + J from fun j => by omega, ite_true, hw]
-      have hJR : R ≤ (J : ℝ) * h n := by
-        simpa only [J, Nat.cast_add, Nat.cast_one] using
-          ((div_lt_iff₀ (hh n hn.1)).mp (Nat.lt_floor_add_one (R / h n))).le
-      exact (hgn J).trans (mul_le_mul_of_nonneg_left
-        (Real.exp_le_exp.mpr (mul_le_mul_of_nonpos_left hJR (neg_nonpos.mpr ha.le)))
-        (by dsimp [B₀]; positivity))
+    have htail : ‖∫ z in Set.Ioi (2 * R), P n z‖ ≤ B₀ * Real.exp (-a * R) :=
+      complementary_step_integral_tail_bound (hh n hn.1) hR (Set.mem_Iio.mp hhR) ha
+        (by dsimp [B₀]; positivity) (g n) (f n) (L n) (hw n) hsn hgn hFn.1
     -- Split the integral and combine the compact error and the two tails.
     have hsplit : Set.Icc (0 : ℝ) (2*R) ∪ Set.Ioi (2*R) = Set.Ici 0 := by
       ext z
