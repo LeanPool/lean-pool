@@ -79,11 +79,12 @@ private lemma hasDerivAt_quad_dih {x y5 c1 c0 a2 a1 a0 deriv : ℝ} {f d4 Δ : �
         (Real.sqrt (4 * x * Δ y5) * (4 * x * Δ y5 + d4 y5 ^ 2)) = deriv) : HasDerivAt f deriv y5 :=
           by
   have hsq := hasDerivAt_mul_self y5
-  have hd4 : HasDerivAt d4 (c1 * (2 * y5)) y5 := by rw [show d4 = fun t => c1 * (t * t) + c0 from
-    funext hd4_eq]; exact ((hsq.const_mul c1).add_const c0).congr_deriv (by ring)
+  have hd4 : HasDerivAt d4 (c1 * (2 * y5)) y5 := by
+    rw [show d4 = fun t => c1 * (t * t) + c0 from funext hd4_eq]
+    exact ((hsq.const_mul c1).add_const c0).congr_deriv (by ring)
   have hΔd : HasDerivAt Δ ((2 * a2 * (y5 * y5) + a1) * (2 * y5)) y5 := by
-    rw [show Δ = fun t => a2 * (t * t) ^ 2 + a1 * (t * t) + a0 from funext hΔ_eq]; exact ((((hsq.pow
-      2).const_mul a2).add (hsq.const_mul a1)).add_const a0).congr_deriv (by ring)
+    rw [show Δ = fun t => a2 * (t * t) ^ 2 + a1 * (t * t) + a0 from funext hΔ_eq]
+    exact ((((hsq.pow 2).const_mul a2).add (hsq.const_mul a1)).add_const a0).congr_deriv (by ring)
   rw [hf]; exact (hasDerivAt_dih_core hx hΔ0 hd4 hΔd).congr_deriv hderiv
 
 /-- Derivative of `t ↦ dihY y1 y2 y3 y4 t y6` (slot 5). -/
@@ -98,15 +99,18 @@ private lemma dihY_1_hasDerivAt_y5 {y1 y2 y3 y4 y5 y6 : ℝ} (hy1 : 0 < y1) (hΔ
     x6)
     (a2 := -x2) (a1 := x1 * x4 + x2 * (x1 - x2 + x3 + x4 + x6) + x3 * x6 - x1 * x3 - x4 * x6)
     (a0 := deltaX x1 x2 x3 x4 0 x6) (mul_pos hy1 hy1) hΔ (funext fun _ => rfl)
-    (fun t => by unfold deltaX4; dsimp only [x1, x2, x3, x4, x6]; ring) (fun t => by unfold deltaX;
-      dsimp only [x1, x2, x3, x4, x6]; ring) ?_
+    (fun t => by unfold deltaX4; dsimp only [x1, x2, x3, x4, x6]; ring) (fun t => by
+      unfold deltaX
+      dsimp only [x1, x2, x3, x4, x6]
+      ring) ?_
   rw [show 4 * x1 * deltaX x1 x2 x3 x4 (y5 * y5) x6 + deltaX4 x1 x2 x3 x4 (y5 * y5) x6 ^ 2 = upsX x1
     x2 x6 * upsX x1 x3 (y5 * y5) by unfold deltaX deltaX4 upsX; ring,
     show -((x1 + x2 - x6) * (2 * y5)) * (4 * x1 * deltaX x1 x2 x3 x4 (y5 * y5) x6) +
         deltaX4 x1 x2 x3 x4 (y5 * y5) x6 * (2 * x1 * ((2 * (-x2) * (y5 * y5) + (x1 * x4 + x2 * (x1 -
           x2 + x3 + x4 + x6) + x3 * x6 - x1 * x3 - x4 * x6)) * (2 * y5))) =
-        -(4 * y5 * x1 * upsX x1 x2 x6 * deltaX4 x3 x1 x2 x6 x4 (y5 * y5)) by unfold deltaX deltaX4
-          upsX; ring,
+        -(4 * y5 * x1 * upsX x1 x2 x6 * deltaX4 x3 x1 x2 x6 x4 (y5 * y5)) by
+      unfold deltaX deltaX4 upsX
+      ring,
     show Real.sqrt (4 * x1 * deltaX x1 x2 x3 x4 (y5 * y5) x6) = 2 * y1 * Real.sqrt (deltaY y1 y2 y3
       y4 y5 y6) by
       rw [show 4 * x1 * deltaX x1 x2 x3 x4 (y5 * y5) x6 = (2 * y1) ^ 2 * deltaY y1 y2 y3 y4 y5 y6 by
@@ -126,7 +130,8 @@ private lemma dihY_2_hasDerivAt_y5 {y1 y2 y3 y4 y5 y6 : ℝ} (hy2 : 0 < y2) (hΔ
     (a2 := -x2) (a1 := x2 * (-x2 + x3 + x1 + x6 + x4) + x3 * x6 + x1 * x4 - x3 * x1 - x6 * x4)
     (a0 := deltaX x2 x3 x1 0 x6 x4) (Δ := fun t => deltaX x2 x3 x1 (t * t) x6 x4) (d4 := fun t =>
       deltaX4 x2 x3 x1 (t * t) x6 x4)
-    (mul_pos hy2 hy2) (by rw [hΔ_cyc]; exact hΔ) (funext fun _ => rfl) (fun t => by unfold deltaX4;
+    (mul_pos hy2 hy2) (by rw [hΔ_cyc]; exact hΔ) (funext fun _ => rfl) (fun t => by
+      unfold deltaX4
       ring) (fun t => by unfold deltaX; ring) ?_
   rw [show 4 * x2 * deltaX x2 x3 x1 (y5 * y5) x6 x4 + deltaX4 x2 x3 x1 (y5 * y5) x6 x4 ^ 2 = upsX x2
     x3 x4 * upsX x2 x1 x6 by unfold deltaX deltaX4 upsX; ring,
@@ -149,10 +154,11 @@ private lemma dihY_3_hasDerivAt_y5 {y1 y2 y3 y4 y5 y6 : ℝ} (hy3 : 0 < y3) (hΔ
         (upsX (y1 * y1) (y3 * y3) (y5 * y5) * Real.sqrt (deltaY y1 y2 y3 y4 y5 y6))) y5 := by
   have hΔ' : deltaY y3 y2 y1 y6 y5 y4 = deltaY y1 y2 y3 y4 y5 y6 := by unfold deltaY deltaX; ring
   rw [show (fun t => dihY y3 y1 y2 y6 y4 t) = fun t => dihY y3 y2 y1 y6 t y4 from funext fun t => by
-    unfold dihY dihXf deltaX deltaX4; congr 2 <;> ring]
+    unfold dihY dihXf deltaX deltaX4; congr 2 <;> ring_nf]
   refine (dihY_1_hasDerivAt_y5 hy3 (hΔ'.symm ▸ hΔ) hu1 hu2).congr_deriv ?_
-  rw [hΔ', show upsX (y3 * y3) (y1 * y1) (y5 * y5) = upsX (y1 * y1) (y3 * y3) (y5 * y5) by unfold
-    upsX; ring,
+  rw [hΔ', show upsX (y3 * y3) (y1 * y1) (y5 * y5) = upsX (y1 * y1) (y3 * y3) (y5 * y5) by
+    unfold upsX
+    ring,
     show deltaX4 (y1 * y1) (y3 * y3) (y2 * y2) (y4 * y4) (y6 * y6) (y5 * y5) = deltaX4 (y1 * y1) (y2
       * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) by unfold deltaX4; ring]
 
@@ -205,11 +211,16 @@ private lemma sol0V_gt_055 : (0.55 : ℝ) < solY 2 2 2 2 2 2 := by
   have hsin := Real.sin_gt_sub_cube (show (0 : ℝ) < Real.pi / 2 - 1.2309 by linarith)
   have hcube : (Real.pi / 2 - 1.2309) ^ 3 ≤ 0.3399 ^ 3 := pow_le_pow_left₀ (by linarith) (by
     linarith) 3
-  have hlt := Real.arccos_lt_arccos (x := 1 / 3) (by norm_num) (by rw [← Real.sin_pi_div_two_sub];
+  have hlt := Real.arccos_lt_arccos (x := 1 / 3) (by norm_num) (by
+    rw [← Real.sin_pi_div_two_sub]
     linarith) (Real.cos_le_one 1.2309)
   rw [Real.arccos_cos (by norm_num) (by linarith)] at hlt
-  rw [show solY 2 2 2 2 2 2 = 3 * Real.arccos (1 / 3) - Real.pi by unfold solY; rw
-    [dihY_regular_eq_arccos]; ring]; linarith
+  have he : solY 2 2 2 2 2 2 = 3 * Real.arccos (1 / 3) - Real.pi := by
+    unfold solY
+    rw [dihY_regular_eq_arccos]
+    ring
+  rw [he]
+  linarith
 
 private lemma rhoV_bounds_box {y ya yb : ℝ} (hy_lo : 2 ≤ y) (_hy_hi : y ≤ 2.52) (h1 : ya ≤ y) (h2 :
   y ≤ yb) :
@@ -222,12 +233,13 @@ private lemma rhoV_bounds_box {y ya yb : ℝ} (hy_lo : 2 ≤ y) (_hy_hi : y ≤ 
     have hs := sol0V_bounds.2; rw [show sol0V = solY 2 2 2 2 2 2 from rfl] at hs
     rw [div_le_iff₀ Real.pi_pos]; linarith
   rw [show (2.52 : ℝ) - 2 = 0.52 by norm_num]
-  exact ⟨by linarith [div_le_div_of_nonneg_right (by nlinarith only [hc_lo, h1, show 0 ≤ y - 2 by
-    linarith] : 0.175 * (ya - 2) ≤ solY 2 2 2 2 2 2 / Real.pi * (y - 2)) (by norm_num : (0 : ℝ) ≤
-    0.52)],
-    by linarith [div_le_div_of_nonneg_right (by nlinarith only [hc_hi, h2, show 0 ≤ y - 2 by
-      linarith] : solY 2 2 2 2 2 2 / Real.pi * (y - 2) ≤ 0.185 * (yb - 2)) (by norm_num : (0 : ℝ) ≤
-      0.52)]⟩
+  have hy : 0 ≤ y - 2 := by linarith
+  have hlo : 0.175 * (ya - 2) ≤ solY 2 2 2 2 2 2 / Real.pi * (y - 2) := by
+    nlinarith only [hc_lo, h1, hy]
+  have hhi : solY 2 2 2 2 2 2 / Real.pi * (y - 2) ≤ 0.185 * (yb - 2) := by
+    nlinarith only [hc_hi, h2, hy]
+  exact ⟨by linarith [div_le_div_of_nonneg_right hlo (by norm_num : (0 : ℝ) ≤ 0.52)],
+    by linarith [div_le_div_of_nonneg_right hhi (by norm_num : (0 : ℝ) ≤ 0.52)]⟩
 
 private lemma rhoV_bounds {y : ℝ} (h1 : 2 ≤ y) (h2 : y ≤ 2.52) : 1 ≤ rhoV y ∧ rhoV y ≤ 1.185 := by
   have hb := rhoV_bounds_box h1 h2 h1 h2; exact ⟨by linarith [hb.1], by linarith [hb.2]⟩
@@ -378,7 +390,8 @@ theorem taumMonoY5_proved : TaumMonoY5 := by
       (y4 * y4)
     rw [show deltaX (y2 * y2) (y3 * y3) (y1 * y1) (y5' * y5') (y6 * y6) (y4 * y4) = deltaY y1 y2 y3
       y4 y5' y6 by unfold deltaY deltaX; ring,
-      show upsX (y2 * y2) (y1 * y1) (y6 * y6) = upsX (y1 * y1) (y2 * y2) (y6 * y6) by unfold upsX;
+      show upsX (y2 * y2) (y1 * y1) (y6 * y6) = upsX (y1 * y1) (y2 * y2) (y6 * y6) by
+        unfold upsX
         ring] at hcm
     by_contra hle; push Not at hle
     have hu0 : upsX (y2 * y2) (y3 * y3) (y4 * y4) = 0 := by nlinarith [sq_nonneg (deltaX4 (y2 * y2)
@@ -393,8 +406,9 @@ theorem taumMonoY5_proved : TaumMonoY5 := by
       (by linarith) (by linarith)) (by linarith)).ne']
     rw [hy4eq, show deltaX4 (y2 * y2) (y3 * y3) (y1 * y1) (y5' * y5') (y6 * y6) ((y2 + y3) * (y2 +
       y3)) =
-        2 * y2 * (y2 * (y1 ^ 2 + y2 * y3 - y5' ^ 2) + y3 * (y1 ^ 2 + y2 * y3 - y6 ^ 2)) by unfold
-          deltaX4; ring] at hd40
+        2 * y2 * (y2 * (y1 ^ 2 + y2 * y3 - y5' ^ 2) + y3 * (y1 ^ 2 + y2 * y3 - y6 ^ 2)) by
+      unfold deltaX4
+      ring] at hd40
     have hsum_pos : 0 < y2 * (y1 ^ 2 + y2 * y3 - y5' ^ 2) + y3 * (y1 ^ 2 + y2 * y3 - y6 ^ 2) := by
       rcases h56 with h5 | h6
       · nlinarith only [hy1_lo, hy2_lo, hy2_hi, hy3_lo, hy3_hi, hy5'_lo, hlt, hy5_hi, hy6_lo,
@@ -426,8 +440,9 @@ theorem taumMonoY5_proved : TaumMonoY5 := by
       ContinuousAt (fun s => dihY (a s) (b s) (c s) (d s) (e s) (f s)) t := fun a b c d e f t ha hb
         hc hd he hf hat hprod hΔx => by
     refine continuousAt_const.add (continuous_atn2_of_pos_or_ne
-      (Real.continuous_sqrt.continuousAt.comp (Continuous.continuousAt (by unfold deltaX;
-      fun_prop)))
+      (Real.continuous_sqrt.continuousAt.comp (Continuous.continuousAt (by
+        unfold deltaX
+        fun_prop)))
       (Continuous.continuousAt (by unfold deltaX4; fun_prop)) (Real.sqrt_nonneg _) ?_)
     by_contra hboth; push Not at hboth
     have hsq0 : 4 * (a t * a t) * deltaX (a t * a t) (b t * b t) (c t * c t) (d t * d t) (e t * e t)
@@ -458,8 +473,11 @@ theorem taumMonoY5_proved : TaumMonoY5 := by
       s => s) t
       continuous_const continuous_const continuous_const continuous_const continuous_const
         continuous_id hy3
-      (by rw [show upsX (y3 * y3) (y1 * y1) (t * t) = upsX (y1 * y1) (y3 * y3) (t * t) by unfold
-        upsX; ring]; exact mul_pos hu135 hu324)
+      (by
+        rw [show upsX (y3 * y3) (y1 * y1) (t * t) = upsX (y1 * y1) (y3 * y3) (t * t) by
+          unfold upsX
+          ring]
+        exact mul_pos hu135 hu324)
       (by rwa [show deltaX (y3 * y3) (y1 * y1) (y2 * y2) (y6 * y6) (y4 * y4) (t * t) = deltaY y1 y2
         y3 y4 t y6 by unfold deltaY deltaX; ring])
     exact (((continuousAt_const.mul hc1).add (continuousAt_const.mul hc2)).add

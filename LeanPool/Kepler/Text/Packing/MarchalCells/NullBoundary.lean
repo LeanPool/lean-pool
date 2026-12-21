@@ -32,7 +32,7 @@ Port of Flyspeck `packing/SLTSTLO.hl` (Part 2):
 section
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 open scoped Pointwise
 
 /-! ## Shared affine/linear coordinate uniqueness framework -/
@@ -109,7 +109,7 @@ private theorem p13t_omega3_cc_dist (V : Set V3) (u0 u1 u2 u3 : V3)
   obtain ⟨a, hsing, hacc, -⟩ := VORONOI_LIST_3_SINGLETON_EXPLICIT V [u0, u1, u2, u3] hp hs hb
   have hcc : omegaListN V [u0, u1, u2, u3] 3 = circumcenter (([u0, u1, u2, u3].toFinset : Set V3))
     := by
-    show closestPoint (voronoiList V (truncateSimplex 3 [u0, u1, u2, u3]))
+    change closestPoint (voronoiList V (truncateSimplex 3 [u0, u1, u2, u3]))
       (omegaListN V [u0, u1, u2, u3] 2) = _
     rw [TRUNCATE_SIMPLEX_REFL 3 _ hb.1, hsing, CLOSEST_POINT_SING, hacc]
   exact ⟨hcc, by rw [hcc, dist_comm]; exact (HL_EQ_DIST0 V 3 [u0, u1, u2, u3] hp hb).symm⟩
@@ -135,7 +135,8 @@ theorem p13t_li_triple (u0 u1 u2 s : V3)
     (hs0 : u0 ≠ s) (hs1 : u1 ≠ s) :
     LinearIndependent ℝ ![u0 - u2, u1 - u2, s - u2] := by
   have hnat : Nat.card ({u0, u1, u2, s} : Set V3) ≤ 4 := by
-    have hE : ({u0, u1, u2, s} : Set V3) = (({u0, u1, u2, s} : Finset V3) : Set V3) := by ext x;
+    have hE : ({u0, u1, u2, s} : Set V3) = (({u0, u1, u2, s} : Finset V3) : Set V3) := by
+      ext x
       simp
     rw [hE, Nat.card_coe_set_eq, ncard_coe_finset]
     exact (Finset.card_le_card (fun x hx => by simp_all)).trans (List.toFinset_card_le [u0, u1, u2,
@@ -433,7 +434,7 @@ theorem p13t_mcell0_mcell3_subset_Z (V : Set V3) (ul : List V3) (p : V3)
   have hhh : hl [u0, u1] < Real.sqrt 2 :=
     lt_of_le_of_lt (hTR1 ▸ HL_DECREASE V [u0, u1, u2] 2 1 hp hbar2 (by omega)) h2lt
   have hs1mid : s1 = midpoint ℝ u0 u1 := by
-    show omegaListN V [u0, u1, u2, u3] 1 = midpoint ℝ u0 u1
+    change omegaListN V [u0, u1, u2, u3] 1 = midpoint ℝ u0 u1
     rw [OMEGA_LIST_TRUNCATE_1 V u0 u1 u2 u3, XNHPWAB1 V [u0, u1] 1 hp hbar1 hhh,
       show ([u0, u1].toFinset : Set V3) = ({u0, u1} : Set V3) by ext x; simp, CIRCUMCENTER_2]
   have hs2cc : s2 = circumcenter (([u0, u1, u2].toFinset : Set V3)) := p13t_omega2_cc V u0 u1 u2 u3
@@ -453,8 +454,9 @@ theorem p13t_mcell0_mcell3_subset_Z (V : Set V3) (ul : List V3) (p : V3)
   have hnne : n ≠ 0 := fun hn0 => by
     have : dist u0 s3 = dist u0 s2 := by rw [hs3n, hn0, add_zero]
     linarith [hcond3.2]
-  have hnnI : 0 < inner ℝ n n := by rw [real_inner_self_eq_norm_sq]; exact pow_pos (norm_pos_iff.mpr
-    hnne) 2
+  have hnnI : 0 < inner ℝ n n := by
+    rw [real_inner_self_eq_norm_sq]
+    exact pow_pos (norm_pos_iff.mpr hnne) 2
   have hPorthI : ∀ x ∈ (affineSpan ℝ ({u0, u1, u2} : Set V3) : Set V3), inner ℝ (x - s2) n = 0 :=
     fun x hx => by
     rw [inner_eq_dot]
@@ -548,8 +550,8 @@ theorem p13t_mcell0_mcell3_subset_Z (V : Set V3) (ul : List V3) (p : V3)
     have hz : u0 = s1 := sub_eq_zero.mp (norm_eq_zero.mp (sq_eq_zero_iff.mp h0))
     have h12 : u0 = u1 := by
       have := congrArg (fun v => (2 : ℝ) • v) (hz.trans hs1mid)
-      rw [midpoint_eq_smul_add, smul_smul, show (2 : ℝ) * ⅟(2 : ℝ) = 1 by norm_num, one_smul] at
-        this
+      rw [midpoint_eq_smul_add, smul_smul, show (2 : ℝ) * ⅟(2 : ℝ) = 1 by norm_num,
+        one_smul] at this
       have : u0 + u0 = u0 + u1 := by simpa [two_smul] using this
       exact add_left_cancel this
     exact (p13t_barV2_ne V u0 u1 u2 hbar2).1 h12
@@ -593,7 +595,7 @@ Port of Flyspeck `packing/SLTSTLO.hl` (Part 3) and `packing/DDZUPHJ.hl`:
 
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 open scoped Pointwise
 
 private theorem p13t_omega3_dist (V : Set V3) (u0 u1 u2 u3 : V3)
@@ -612,6 +614,22 @@ private theorem p13t_omega1_mid (V : Set V3) (u0 u1 u2 u3 : V3)
     omegaListN V [u0, u1, u2, u3] 1 = midpoint ℝ u0 u1 := by
   rw [OMEGA_LIST_TRUNCATE_1, XNHPWAB1 V [u0, u1] 1 hp hbar1 hhh,
     show ([u0, u1].toFinset : Set V3) = ({u0, u1} : Set V3) by ext x; simp, CIRCUMCENTER_2]
+
+private theorem p13t_truncate_small_pair (V : Set V3) (u0 u1 u2 : V3)
+    (hp : Packing V) (hbar2 : barV V 2 [u0, u1, u2]) (hlt : hl [u0, u1, u2] < Real.sqrt 2) :
+    hl [u0, u1] < Real.sqrt 2 ∧ barV V 1 [u0, u1] := by
+  have hle : hl [u0, u1] ≤ hl [u0, u1, u2] := by
+    simpa [(TRUNCATE_SIMPLEX_EXPLICIT_1 u0 u1 u2 u0).2.1] using
+      HL_DECREASE V [u0, u1, u2] 2 1 hp hbar2 (by omega)
+  refine ⟨lt_of_le_of_lt hle hlt, ?_⟩
+  have := TRUNCATE_SIMPLEX_BARV V 1 2 [u0, u1, u2] hbar2 (by omega)
+  rwa [(TRUNCATE_SIMPLEX_EXPLICIT_1 u0 u1 u2 u2).2.1] at this
+
+private theorem p13t_segment_parameter {a b z : V3} (hz : z ∈ segment ℝ a b) :
+    ∃ t : ℝ, 0 ≤ t ∧ t ≤ 1 ∧ z = (1 - t) • a + t • b := by
+  rw [segment_eq_image] at hz
+  obtain ⟨t, ⟨h0, h1⟩, rfl⟩ := hz
+  exact ⟨t, h0, h1, rfl⟩
 
 private theorem p13t_mcell1_mcell3_subset_Z (V : Set V3) (ul : List V3) (p : V3)
     (hs : saturated V) (hp : Packing V) (hb : barV V 3 ul)
@@ -645,13 +663,7 @@ private theorem p13t_mcell1_mcell3_subset_Z (V : Set V3) (ul : List V3) (p : V3)
     have hh := hm1.2
     rwa [show hdV L = u0 from rfl, show hdV L.tail = u1 from rfl,
       (TRUNCATE_SIMPLEX_EXPLICIT_1 u0 u1 u2 u3).2.2] at hh
-  have hdec : hl [u0, u1] ≤ hl [u0, u1, u2] := by
-    simpa [(TRUNCATE_SIMPLEX_EXPLICIT_1 u0 u1 u2 u0).2.1] using
-      HL_DECREASE V [u0, u1, u2] 2 1 hp hbar2 (by omega)
-  have hhh : hl [u0, u1] < Real.sqrt 2 := lt_of_le_of_lt hdec h2lt
-  have hbar1 : barV V 1 [u0, u1] := by
-    have := TRUNCATE_SIMPLEX_BARV V 1 2 [u0, u1, u2] hbar2 (by omega)
-    rwa [(TRUNCATE_SIMPLEX_EXPLICIT_1 u0 u1 u2 u2).2.1] at this
+  obtain ⟨hhh, hbar1⟩ := p13t_truncate_small_pair V u0 u1 u2 hp hbar2 h2lt
   have hs1mid : s1 = midpoint ℝ u0 u1 := p13t_omega1_mid V u0 u1 u2 u3 hp hbar1 hhh
   have hs1' : s1 = (1 / 2 : ℝ) • (u0 + u1) := by
     rw [hs1mid, midpoint_eq_smul_add]; norm_num
@@ -697,14 +709,10 @@ private theorem p13t_mcell1_mcell3_subset_Z (V : Set V3) (ul : List V3) (p : V3)
       by linarith, by rw [hbeq, hs1']; module⟩
   have hky := p13t_hull_ky5 u0 u1 u2 s s2 s3 p hli_ky hss2 hs2hull hs2notab hseg h3h hrog4u
   obtain ⟨m, n, hpmn, hmab, hncd⟩ := CONVEX_HULL_4_IMP_2_2 u0 u1 s2 s p hky
-  have segP : ∀ {a b z : V3}, z ∈ segment ℝ a b → ∃ t : ℝ, 0 ≤ t ∧ t ≤ 1 ∧ z = (1 - t) • a + t • b
-    :=
-    fun hz => by rw [segment_eq_image] at hz; obtain ⟨t, ⟨h0, h1⟩, rfl⟩ := hz; exact ⟨t, h0, h1,
-      rfl⟩
-  obtain ⟨θ, hθ0, hθ1, hpw⟩ := segP hpmn
-  obtain ⟨τm, hτm0, hτm1, hmw⟩ := segP hmab
-  obtain ⟨ν, hν0, hν1, hnw⟩ := segP hncd
-  obtain ⟨B, hB0, hB1, hsw⟩ := segP hseg
+  obtain ⟨θ, hθ0, hθ1, hpw⟩ := p13t_segment_parameter hpmn
+  obtain ⟨τm, hτm0, hτm1, hmw⟩ := p13t_segment_parameter hmab
+  obtain ⟨ν, hν0, hν1, hnw⟩ := p13t_segment_parameter hncd
+  obtain ⟨B, hB0, hB1, hsw⟩ := p13t_segment_parameter hseg
   have hnw23 : n = (1 - ν * B) • s2 + (ν * B) • s3 := by rw [hnw, hsw]; module
   by_cases hτhalf : (1 / 2 : ℝ) ≤ τm
   · set lam : ℝ := 2 * τm - 1
@@ -869,12 +877,14 @@ private theorem p13_cell_unique_off_Z (V : Set V3) (ul : List V3) (p : V3)
       interval_cases k
       · exfalso; have hB2 := p13t_mcell0_subset_B2 V ul p hs hp hb hlt hpk
         exact hpZ.2 (by simp only [sltZ, Set.mem_union]; tauto)
-      · rw [(MCELL_EXPLICIT 1 V ul).2.1, mcell1, ite_eq_right (not_le.mpr hlt)] at hpk; exact
-        hpk.elim
-      · rw [(MCELL_EXPLICIT 2 V ul).2.2.1, mcell2, ite_eq_right (fun h => not_le.mpr hlt h.2)] at
-        hpk; exact hpk.elim
-      · rw [(MCELL_EXPLICIT 3 V ul).2.2.2.1, mcell3, ite_eq_right (fun h => not_le.mpr hlt h.2)] at
-        hpk; exact hpk.elim
+      · rw [(MCELL_EXPLICIT 1 V ul).2.1, mcell1, ite_eq_right (not_le.mpr hlt)] at hpk
+        exact hpk.elim
+      · rw [(MCELL_EXPLICIT 2 V ul).2.2.1, mcell2,
+          ite_eq_right (fun h => not_le.mpr hlt h.2)] at hpk
+        exact hpk.elim
+      · rw [(MCELL_EXPLICIT 3 V ul).2.2.2.1, mcell3,
+          ite_eq_right (fun h => not_le.mpr hlt h.2)] at hpk
+        exact hpk.elim
       · rfl
     rw [hall i hi hpi, hall j hj hpj]
   · have hlt4 : ∀ {k}, k ≤ 4 → p ∈ mcell k V ul → k ≤ 3 := fun {k} hk hpk => by
@@ -1029,7 +1039,7 @@ Port of Flyspeck `packing/QZKSYKG.hl` (`QZKSYKG2`):
 
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical
+open Kepler.Geom Set
 
 /-! ## Barycentric coordinates & abstract face decomposition -/
 
@@ -1154,8 +1164,9 @@ private theorem p14_affine_tri_cover {v : Fin 3 → V3} {x cc : V3}
   fin_cases i0 <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk] at hnu_i0
   · exact hstep 1 2 (by decide) (by rw [hy, hnu_i0, zero_smul, zero_add, show nu 1 = 1 - nu 2 by
     linarith]) (by linarith [hnu0 1])
-  · exact hstep 0 2 (by decide) (by rw [hy, hnu_i0, zero_smul, show nu 0 = 1 - nu 2 by linarith];
-    abel) (by linarith [hnu0 0])
+  · exact hstep 0 2 (by decide) (by
+      rw [hy, hnu_i0, zero_smul, show nu 0 = 1 - nu 2 by linarith]
+      abel) (by linarith [hnu0 0])
   · exact hstep 0 1 (by decide) (by rw [hy, hnu_i0, zero_smul, add_zero, show nu 0 = 1 - nu 1 by
     linarith]) (by linarith [hnu0 0])
 
@@ -1181,7 +1192,9 @@ private theorem p14_affine_tetra_cover {v : Fin 4 → V3} {x cc : V3} (cf : Fin 
     fun h => hne (l.succAbove_right_injective h), l.succAbove_ne i', l.succAbove_ne j', ?_⟩
   rw [hxdec]
   exact (convex_convexHull ℝ _) (subset_convexHull ℝ _ (by simp))
-    (convexHull_mono (by intro z hz; simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hz ⊢;
+    (convexHull_mono (by
+      intro z hz
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hz ⊢
       tauto) hmem)
     ht0 (sub_nonneg.mpr ht1.le) (by linarith)
 
@@ -1254,8 +1267,11 @@ private theorem p14_four_set {v : Fin 4 → V3} {i j k l : Fin 4}
 
 private theorem p14_range_three (a b c : V3) : Set.range ![a, b, c] = ({a, b, c} : Set V3) := by
   ext z
-  exact ⟨fun ⟨t, ht⟩ => by subst ht; fin_cases t <;> simp,
-    fun hz => by rcases hz with rfl | rfl | rfl; exact ⟨0, rfl⟩; exact ⟨1, rfl⟩; exact ⟨2, rfl⟩⟩
+  refine ⟨fun ⟨t, ht⟩ => by subst ht; fin_cases t <;> simp, ?_⟩
+  rintro (rfl | rfl | rfl)
+  · exact ⟨0, rfl⟩
+  · exact ⟨1, rfl⟩
+  · exact ⟨2, rfl⟩
 
 private theorem p14_range_four (a b c d : V3) : Set.range ![a, b, c, d] = ({a, b, c, d} : Set V3) :=
   by
@@ -1325,12 +1341,12 @@ private theorem p14_k3_branch {V : Set V3} {u0 u1 u2 u3 x : V3}
   set vl : List V3 := leftActionList p L
   have hvl_eq : vl = [![u0, u1, u2] i, ![u0, u1, u2] j, ![u0, u1, u2] k, u3] := by
     rw [show vl = leftActionList p L from rfl, p14_leftActionList_four_explicit]
-    have hp0 : p.symm 0 = (i : ℕ) := by simpa [p, σ, Equiv.ofBijective_apply] using
-      p14_natPerm_symm_lt σ 0
-    have hp1 : p.symm 1 = (j : ℕ) := by simpa [p, σ, Equiv.ofBijective_apply] using
-      p14_natPerm_symm_lt σ 1
-    have hp2 : p.symm 2 = (k : ℕ) := by simpa [p, σ, Equiv.ofBijective_apply] using
-      p14_natPerm_symm_lt σ 2
+    have hp0 : p.symm 0 = (i : ℕ) := by
+      simpa [p, σ, Equiv.ofBijective_apply] using p14_natPerm_symm_lt σ 0
+    have hp1 : p.symm 1 = (j : ℕ) := by
+      simpa [p, σ, Equiv.ofBijective_apply] using p14_natPerm_symm_lt σ 1
+    have hp2 : p.symm 2 = (k : ℕ) := by
+      simpa [p, σ, Equiv.ofBijective_apply] using p14_natPerm_symm_lt σ 2
     have hp3 : p.symm 3 = 3 := by simpa [p] using (Equiv.symm_apply_eq p).mpr (hfix 3 le_rfl).symm
     have hgd : ∀ t : Fin 3, [u0, u1, u2, u3].getD (t : ℕ) default = ![u0, u1, u2] t := fun t => by
       fin_cases t <;> simp
@@ -1405,14 +1421,14 @@ private theorem p14_k4_branch {V : Set V3} {u0 u1 u2 u3 x : V3}
         leftActionList p L = [v a, v b, v c, v d] := fun a b c d hbij => by
     let σ : Equiv.Perm (Fin 4) := (Equiv.ofBijective ![a, b, c, d] hbij).symm
     let p := p14_natPerm σ
-    have hp0 : p.symm 0 = (a : ℕ) := by simpa [p, σ, Equiv.ofBijective_apply] using
-      p14_natPerm_symm_lt σ 0
-    have hp1 : p.symm 1 = (b : ℕ) := by simpa [p, σ, Equiv.ofBijective_apply] using
-      p14_natPerm_symm_lt σ 1
-    have hp2 : p.symm 2 = (c : ℕ) := by simpa [p, σ, Equiv.ofBijective_apply] using
-      p14_natPerm_symm_lt σ 2
-    have hp3 : p.symm 3 = (d : ℕ) := by simpa [p, σ, Equiv.ofBijective_apply] using
-      p14_natPerm_symm_lt σ 3
+    have hp0 : p.symm 0 = (a : ℕ) := by
+      simpa [p, σ, Equiv.ofBijective_apply] using p14_natPerm_symm_lt σ 0
+    have hp1 : p.symm 1 = (b : ℕ) := by
+      simpa [p, σ, Equiv.ofBijective_apply] using p14_natPerm_symm_lt σ 1
+    have hp2 : p.symm 2 = (c : ℕ) := by
+      simpa [p, σ, Equiv.ofBijective_apply] using p14_natPerm_symm_lt σ 2
+    have hp3 : p.symm 3 = (d : ℕ) := by
+      simpa [p, σ, Equiv.ofBijective_apply] using p14_natPerm_symm_lt σ 3
     refine ⟨p, fun m => by simpa [Set.Icc, Nat.lt_succ_iff] using p14_natPerm_permutes σ m,
       fun _ hn => p14_natPerm_ge σ hn, ?_⟩
     rw [p14_leftActionList_four_explicit, hp0, hp1, hp2, hp3]; simp only [hgd]

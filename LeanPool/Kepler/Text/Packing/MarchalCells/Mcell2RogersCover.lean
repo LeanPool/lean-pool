@@ -31,7 +31,7 @@ Port of Flyspeck `packing/URRPHBZ2.hl`:
 section
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 open scoped Pointwise
 
 /-! ## URRPHBZ2.hl: the eventually-radial kit -/
@@ -138,12 +138,12 @@ private theorem p13u_erInter (x : V3) {C C' : Set V3}
   refine ⟨min r r', lt_min hr hr', Set.inter_subset_right, fun u hu t ht htn => ?_⟩
   have hub : ‖u‖ < min r r' := by
     simpa only [Metric.mem_ball, dist_eq_norm, add_sub_cancel_left] using hu.2
-  have h1 := hrad u ⟨hu.1.1, by simpa [Metric.mem_ball, dist_eq_norm] using lt_of_lt_of_le hub
-    (min_le_left ..)⟩
-    t ht (lt_of_lt_of_le htn (min_le_left ..))
-  have h2 := hrad' u ⟨hu.1.2, by simpa [Metric.mem_ball, dist_eq_norm] using lt_of_lt_of_le hub
-    (min_le_right ..)⟩
-    t ht (lt_of_lt_of_le htn (min_le_right ..))
+  have h1 := hrad u ⟨hu.1.1, by
+    simpa [Metric.mem_ball, dist_eq_norm] using lt_of_lt_of_le hub (min_le_left r r')⟩
+    t ht (lt_of_lt_of_le htn (min_le_left r r'))
+  have h2 := hrad' u ⟨hu.1.2, by
+    simpa [Metric.mem_ball, dist_eq_norm] using lt_of_lt_of_le hub (min_le_right r r')⟩
+    t ht (lt_of_lt_of_le htn (min_le_right r r'))
   exact ⟨⟨h1.1, h2.1⟩, by simpa [Metric.mem_ball, dist_eq_norm, norm_smul, abs_of_pos ht] using htn⟩
 
 private theorem p13u_erHull4 (a b c d : V3)
@@ -197,11 +197,13 @@ private theorem p13u_erHull4 (a b c d : V3)
     have hseg : a + t • u ∈ segment ℝ a y := by
       rw [segment_eq_image_lineMap]
       refine ⟨t * (1 - u'), ⟨(mul_pos ht h1mp).le, husk.le⟩, ?_⟩
-      show (t * (1 - u')) • (y - a) + a = a + t • u
+      change (t * (1 - u')) • (y - a) + a = a + t • u
       rw [← smul_smul, ← hu_y, add_comm]
     exact (convex_convexHull ℝ _).segment_subset (subset_convexHull ℝ _ (by simp))
-      (convexHull_mono (by intro q hq; simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hq
-        ⊢; tauto) hy) hseg
+      (convexHull_mono (by
+        intro q hq
+        simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hq ⊢
+        tauto) hy) hseg
 
 private theorem p13u_voronoiList_mem_closed {V : Set V3} {ul : List V3} {x y : V3}
     (hx : x ∈ voronoiList V ul) (hy : y ∈ (ul.toFinset : Set V3)) :
@@ -258,7 +260,7 @@ private theorem p13u_k1Case (V : Set V3) (u0 u1 u2 u3 v : V3)
           by
       refine ⟨1, one_pos, Set.inter_subset_right, fun u hu t ht htn => ?_⟩
       refine ⟨?_, by simpa [Metric.mem_ball, dist_eq_norm, norm_smul, abs_of_pos ht] using htn⟩
-      show (u0 + t • u - u0) ⬝ᵥ (u1 - u0) ≤ dist (u0 + t • u) u0 * dist u1 u0 * (hl [u0, u1] /
+      change (u0 + t • u - u0) ⬝ᵥ (u1 - u0) ≤ dist (u0 + t • u) u0 * dist u1 u0 * (hl [u0, u1] /
         Real.sqrt 2)
       have h1 : (u0 + t • u - u0) ⬝ᵥ (u1 - u0) = t * ((u0 + u - u0) ⬝ᵥ (u1 - u0)) := by
         rw [add_sub_cancel_left, add_sub_cancel_left, ← inner_eq_dot, real_inner_smul_left,
@@ -400,11 +402,11 @@ private theorem p13u_k2Case (V : Set V3) (u0 u1 u2 u3 v : V3)
     have hu1V : u1 ∈ V := BARV_SUBSET V 3 L hb (by simp [L])
     have notInPair : ∀ {q : V3}, q ∈ voronoiList V [u0, u1] → q ∉ ({u0, u1} : Set V3) := by
       rintro q hq (hq0 | hq1)
-      · have h1 := p13u_voronoiList_mem_closed hq (show u1 ∈ ([u0, u1].toFinset : Set V3) by simp)
-        u0 hu0V
+      · have h1 := p13u_voronoiList_mem_closed hq
+          (show u1 ∈ ([u0, u1].toFinset : Set V3) by simp) u0 hu0V
         rw [hq0, dist_self] at h1; linarith [dist_pos.mpr hu01]
-      · have h1 := p13u_voronoiList_mem_closed hq (show u0 ∈ ([u0, u1].toFinset : Set V3) by simp)
-        u1 hu1V
+      · have h1 := p13u_voronoiList_mem_closed hq
+          (show u0 ∈ ([u0, u1].toFinset : Set V3) by simp) u1 hu1V
         rw [hq1, dist_self] at h1; linarith [dist_pos.mpr hu01.symm]
     have hdis : Disjoint ({u0, u1} : Set V3) ({mxi V L, omegaListN V L 3} : Set V3) :=
       Set.disjoint_right.mpr <| by
@@ -412,7 +414,7 @@ private theorem p13u_k2Case (V : Set V3) (u0 u1 u2 u3 v : V3)
         · exact notInPair hmV
         · exact notInPair hs3vor1
     rw [ite_eq_left hcond, ht1]
-    show EventuallyRadial v
+    change EventuallyRadial v
       ((rconeGe u0 u1 (hl [u0, u1] / Real.sqrt 2) ∩ rconeGe u1 u0 (hl [u0, u1] / Real.sqrt 2)) ∩
         affGe {u0, u1} {mxi V L, omegaListN V L 3})
     rcases hv2 with hv0 | hv1
@@ -466,7 +468,7 @@ Port of Flyspeck `packing/QZKSYKG.hl` supporting kit:
 
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical
+open Kepler.Geom Set
 
 /-! ## Convex hull 4 -> (3, 1) split -/
 
@@ -593,9 +595,13 @@ private theorem p14_barV_swap01 {V : Set V3} {u0 u1 u2 u3 : V3} (hp : Packing V)
   | [x] =>
     simp only [List.cons_append, List.nil_append, List.cons.injEq] at hy
     rcases hy with ⟨rfl, -⟩
-    refine ⟨by norm_num, fun q hq => by simp at hq; rw [hq]; exact hV.2.1, ?_⟩
-    have hv : voronoiList V [u1] = voronoiClosed V u1 := VORONOI_LIST_SING V u1
-    rw [hv, AFF_DIM_VORONOI_CLOSED V u1 hp]; norm_num
+    refine ⟨by norm_num, ?_, ?_⟩
+    · intro q hq
+      have he : q = u1 := by simpa using hq
+      exact he.symm ▸ hV.2.1
+    · have hv : voronoiList V [u1] = voronoiClosed V u1 := VORONOI_LIST_SING V u1
+      rw [hv, AFF_DIM_VORONOI_CLOSED V u1 hp]
+      norm_num
   | [x, y] =>
     simp only [List.cons_append, List.nil_append, List.cons.injEq] at hy
     rcases hy with ⟨rfl, rfl, -⟩
@@ -642,17 +648,26 @@ private theorem p14_mxi_swap {V : Set V3} {u0 u1 u2 u3 : V3}
         exact le_antisymm
           ((hmem _ ⟨u0, by simp, rfl⟩) u1 hV.2.1)
           ((hmem _ ⟨u1, by simp, rfl⟩) u0 hV.1)
-    have hseg : ∀ q ∈ convexHull ℝ {omegaListN V [u0, u1, u2, u3] 2, omegaListN V [u0, u1, u2, u3]
-      3},
+    have hseg : ∀ q ∈ convexHull ℝ
+        {omegaListN V [u0, u1, u2, u3] 2, omegaListN V [u0, u1, u2, u3] 3},
         dist q u0 = dist q u1 := fun q hq =>
       p14_seg_dist_eq (hωDist 2 (by simp)) (hωDist 3 (by simp))
         (convexHull_pair (𝕜 := ℝ) (omegaListN V [u0, u1, u2, u3] 2) (omegaListN V [u0, u1, u2, u3]
           3) ▸ hq)
-    exact congrArg Classical.epsilon <| funext fun q => propext
-      ⟨fun ⟨hm, hd⟩ => ⟨hm, by change dist q u1 = Real.sqrt 2 at hd; change dist q u0 = Real.sqrt 2;
-        rwa [hseg q hm]⟩,
-       fun ⟨hm, hd⟩ => ⟨hm, by change dist q u0 = Real.sqrt 2 at hd; change dist q u1 = Real.sqrt 2;
-         rwa [← hseg q hm]⟩⟩
+    apply congrArg Classical.epsilon
+    funext q
+    apply propext
+    constructor
+    · rintro ⟨hm, hd⟩
+      refine ⟨hm, ?_⟩
+      change dist q u1 = Real.sqrt 2 at hd
+      change dist q u0 = Real.sqrt 2
+      rwa [hseg q hm]
+    · rintro ⟨hm, hd⟩
+      refine ⟨hm, ?_⟩
+      change dist q u0 = Real.sqrt 2 at hd
+      change dist q u1 = Real.sqrt 2
+      rwa [← hseg q hm]
 
 /-- The full `{0,1}`-swap invariance pack (`barV`, `omega 1..3`, `mxi`). -/
 theorem p14_swap_pack {V : Set V3} {u0 u1 u2 u3 : V3}
@@ -670,14 +685,14 @@ theorem p14_swap_pack {V : Set V3} {u0 u1 u2 u3 : V3}
         OMEGA_LIST_1_EXPLICIT_NEW u0 u1 u2 u3 V _ hs hp hb rfl hhl]
     exact congrArg circumcenter (Set.pair_comm u1 u0)
   have hw2 : omegaListN V [u1, u0, u2, u3] 2 = omegaListN V [u0, u1, u2, u3] 2 := by
-    show closestPoint (voronoiList V (truncateSimplex 2 [u1, u0, u2, u3])) (omegaListN V _ 1) =
+    change closestPoint (voronoiList V (truncateSimplex 2 [u1, u0, u2, u3])) (omegaListN V _ 1) =
          closestPoint (voronoiList V (truncateSimplex 2 [u0, u1, u2, u3])) (omegaListN V _ 1)
     rw [(TRUNCATE_SIMPLEX_EXPLICIT_2 u1 u0 u2 u3).2, (TRUNCATE_SIMPLEX_EXPLICIT_2 u0 u1 u2 u3).2,
       voronoiList, voronoiList, show ([u1, u0, u2].toFinset : Set V3) = ([u0, u1, u2].toFinset : Set
         V3) by
         ext x; simp; tauto, hw1]
   have hw3 : omegaListN V [u1, u0, u2, u3] 3 = omegaListN V [u0, u1, u2, u3] 3 := by
-    show closestPoint (voronoiList V (truncateSimplex 3 [u1, u0, u2, u3])) (omegaListN V _ 2) =
+    change closestPoint (voronoiList V (truncateSimplex 3 [u1, u0, u2, u3])) (omegaListN V _ 2) =
          closestPoint (voronoiList V (truncateSimplex 3 [u0, u1, u2, u3])) (omegaListN V _ 2)
     rw [TRUNCATE_SIMPLEX_EXPLICIT_3, TRUNCATE_SIMPLEX_EXPLICIT_3, voronoiList, voronoiList,
       show ([u1, u0, u2, u3].toFinset : Set V3) = ([u0, u1, u2, u3].toFinset : Set V3) by
@@ -923,7 +938,7 @@ section
 
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical
+open Kepler.Geom Set
 
 private theorem dist_eq_of_voronoiList {V : Set V3} {wl : List V3} {p u0 u1 : V3}
     (hp : p ∈ voronoiList V wl) (h0 : u0 ∈ (wl.toFinset : Set V3)) (h1 : u1 ∈ (wl.toFinset : Set
@@ -981,7 +996,9 @@ private theorem median_ge {u0 u1 m s1 : V3} {h : ℝ} (hs1 : s1 = midpoint ℝ u
     (h0 : Real.sqrt 2 ≤ dist m u0) (h1 : Real.sqrt 2 ≤ dist m u1) (hd : dist u0 u1 = 2 * h) :
     2 - h ^ 2 ≤ ‖m - s1‖ ^ 2 := by
   have hpar := parallelogram_law_with_norm ℝ (m - u0) (m - u1)
-  have ha : (m - u0) + (m - u1) = (2 : ℝ) • (m - s1) := by rw [hs1, midpoint_eq_smul_add]; norm_num;
+  have ha : (m - u0) + (m - u1) = (2 : ℝ) • (m - s1) := by
+    rw [hs1, midpoint_eq_smul_add]
+    norm_num
     module
   have hb : (m - u0) - (m - u1) = u1 - u0 := by abel
   have hdu : ‖u1 - u0‖ = 2 * h := by rw [← dist_eq_norm, dist_comm]; exact hd
@@ -1063,8 +1080,10 @@ private theorem orth_of_voronoi {V : Set V3} {u0 u1 z s1 : V3}
     (subset_affineSpan ℝ _ (by simp))
   have hsetpair : ([u0, u1].toFinset : Set V3) = ({u0, u1} : Set V3) := by ext; simp
   rw [hsetpair, CIRCUMCENTER_2, ← hs1] at hcc
-  have hmid : (u0 - s1 : V3) = (1 / 2 : ℝ) • (u0 - u1) := by rw [hs1, midpoint_eq_smul_add];
-    norm_num; module
+  have hmid : (u0 - s1 : V3) = (1 / 2 : ℝ) • (u0 - u1) := by
+    rw [hs1, midpoint_eq_smul_add]
+    norm_num
+    module
   have hmidc : (u0 : Fin 3 → ℝ) - s1.ofLp = (1 / 2 : ℝ) • ((u0 : Fin 3 → ℝ) - u1.ofLp) := by
     simpa only [WithLp.ofLp_sub, WithLp.ofLp_smul] using congrArg (fun v : V3 => (v : Fin 3 → ℝ))
       hmid

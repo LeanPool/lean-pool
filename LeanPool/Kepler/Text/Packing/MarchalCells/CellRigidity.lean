@@ -40,7 +40,7 @@ every 1-dimensional face of a polytope in `ℝ³` is a closed line segment.
 section
 namespace Kepler.Text
 
-open Kepler.Geom Classical
+open Kepler.Geom
 
 private theorem vectorSpan_pair_p7 (a b : V3) :
     vectorSpan ℝ {a, b} = ℝ ∙ (b - a) := by
@@ -133,13 +133,14 @@ private theorem compact_convex_subset_line {s : Set V3} (hcomp : IsCompact s)
     intro x hx
     obtain ⟨t, ht⟩ := mem_affineSpan_pair_p7.1 (hsub hx)
     refine ⟨t, ht.symm, ?_⟩
-    show a + t • (b - a) ∈ s; rwa [← ht]
+    change a + t • (b - a) ∈ s
+    rwa [← ht]
   have hsFT : s = F '' T := Set.ext fun x =>
     ⟨fun hx => let ⟨t, ht1, ht2⟩ := hpre x hx; ⟨t, ht2, ht1⟩, fun ⟨_, ht, hfx⟩ => hfx ▸ ht⟩
   have hTne : T.Nonempty := let ⟨x, hx⟩ := hne; let ⟨t, _, ht2⟩ := hpre x hx; ⟨t, ht2⟩
   have hTconv : Convex ℝ T := by
     intro u hu v hv α β hα hβ hab'
-    show F (α * u + β * v) ∈ s
+    change F (α * u + β * v) ∈ s
     have key : α • F u + β • F v = F (α * u + β * v) := by
       simp only [F, smul_add, smul_smul, add_assoc, add_left_comm, ← add_smul]
       rw [← add_assoc, ← add_smul, hab', one_smul]
@@ -224,7 +225,7 @@ section
 
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 
 /-! ## URRPHBZ3 -/
 
@@ -457,7 +458,7 @@ Flyspeck source: `packing/marchal3.hl` (lines 47–1167).
 
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 
 /-! ## Support kit and chapter definitions -/
 
@@ -558,7 +559,8 @@ theorem HD_IN_MCELL (V : Set V3) (ul : List V3) (i : ℕ) (X : Set V3)
       split_ifs at hne ⊢ with hcond
       · refine subset_convexHull ℝ _ (Or.inl ?_)
         rw [← HD_TRUNCATE_SIMPLEX ul 2 (by rw [hb.1]; omega)]
-        exact HD_IN_SET_OF_LIST _ (by rw [LENGTH_TRUNCATE_SIMPLEX 2 ul (by rw [hb.1]; omega)];
+        exact HD_IN_SET_OF_LIST _ (by
+          rw [LENGTH_TRUNCATE_SIMPLEX 2 ul (by rw [hb.1]; omega)]
           omega)
       · exact absurd rfl hne
   · rw [(MCELL_EXPLICIT i V ul).2.2.2.2 h4, mcell4] at hne ⊢
@@ -813,7 +815,7 @@ private theorem p15_hl_pair2 (u v : V3) : hl [u, v] = dist u v / 2 := by
         c = dist (circumcenter ({u, v} : Set V3)) w)
       ⟨dist (midpoint ℝ u v) u, fun w hw => by
         rw [hcc]; rcases hw with rfl | rfl <;> simp⟩) u (Set.mem_insert u {v})
-  show radV (([u, v].toFinset : Set V3)) = dist u v / 2
+  change radV (([u, v].toFinset : Set V3)) = dist u v / 2
   rw [hset, key, hcc]; simp; ring
 
 theorem p15_omega_dist_hd (V : Set V3) (ul : List V3) (hp : Packing V)
@@ -859,8 +861,8 @@ theorem MCELL_SUBSET_BALL_4 (V : Set V3) (X : Set V3) (hp : Packing V) (hs : sat
         have hdpos : 0 < dist u0 u1 :=
           dist_pos.mpr (p12_barV_head_tail_ne hp hb)
         intro x ⟨⟨hx1, hx2⟩, _⟩
-        simp only [rconeGe, hdV, List.tail_cons, List.headD_cons, ha_val, Set.mem_ofPred_eq] at hx1
-          hx2
+        simp only [rconeGe, hdV, List.tail_cons, List.headD_cons, ha_val,
+          Set.mem_ofPred_eq] at hx1 hx2
         have hdot : (x - u0) ⬝ᵥ (u1 - u0) + (x - u1) ⬝ᵥ (u0 - u1) = dist u0 u1 ^ 2 := by
           have h1 : (x - u0) ⬝ᵥ (u1 - u0) + (x - u1) ⬝ᵥ (u0 - u1) = (u1 - u0) ⬝ᵥ (u1 - u0) := by
             simp only [dotProduct, PiLp.sub_apply, Pi.sub_apply, Fin.sum_univ_three]; ring
@@ -907,7 +909,7 @@ prefix circumcenters (`MCELL_ID_OMEGA_LIST_N`) and on their truncation apexes
 
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 
 /-! ## Finite index permutations -/
 
@@ -1048,7 +1050,8 @@ theorem p15_rogers_common (V : Set V3) (i : ℕ) (ul vl : List V3)
   have hne' : mcell i V vl ≠ ∅ := fun hc => hne (hcell.trans hc)
   have hPfin : {p : Equiv.Perm ℕ | permutes p (Set.Icc 0 (i - 1)) ∧ ∀ j : ℕ, i ≤ j → p j = j}.Finite
     :=
-    p15_finite_tailfix_perms i (by simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hi;
+    p15_finite_tailfix_perms i (by
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hi
       omega)
   have hcovu := QZKSYKG2 (V := V) (ul := ul) (k := i) hs hp hul hi4
   have hcovu' : mcell i V ul ⊆ ⋃₀ ((fun R => mcell i V ul ∩ R) ''
@@ -1141,7 +1144,9 @@ theorem MCELL_ID_OMEGA_LIST_N (V : Set V3) (i j : ℕ) (ul vl : List V3) (hp : P
     have htr_p := TRUNCATE_SIMPLEX_REFL 3 (leftActionList p ul) (by simp [leftActionList, hul.1])
     have htr_q := TRUNCATE_SIMPLEX_REFL 3 (leftActionList q vl) (by simp [leftActionList, hvl.1])
     have hltp : hl (truncateSimplex 3 (leftActionList p ul)) < Real.sqrt 2 := by
-      rw [htr_p]; show radV ((leftActionList p ul).toFinset : Set V3) < _; rwa [hset_p]
+      rw [htr_p]
+      change radV ((leftActionList p ul).toFinset : Set V3) < _
+      rwa [hset_p]
     have hlist : leftActionList p ul = leftActionList q vl := by
       rw [← htr_p, ← htr_q]
       exact TEZFFSK V _ _ 3 hs hp hbar_p hbar_q hrog hdim (by omega) hltp
@@ -1176,12 +1181,14 @@ private theorem p15w1_trunc_leftAction (p : Equiv.Perm ℕ) (ul : List V3) (k : 
     constructor
     · rintro ⟨j, hj, rfl⟩
       have hjk : j ≤ k := by omega
-      exact ⟨j, hjk, by rw [← hget j hjk, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hj];
-        rfl⟩
+      refine ⟨j, hjk, ?_⟩
+      rw [← hget j hjk, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hj]
+      rfl
     · rintro ⟨j, hjk, rfl⟩
       have hj : j < (truncateSimplex k L).length := by omega
-      exact ⟨j, hj, by rw [← hget j hjk, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hj];
-        rfl⟩
+      refine ⟨j, hj, ?_⟩
+      rw [← hget j hjk, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hj]
+      rfl
   rw [htr _ (hlenp ▸ hk), htr _ hk]
   ext x; simp only [Set.mem_ofPred_eq]
   constructor
@@ -1296,7 +1303,8 @@ theorem p15w1_mxi_2_main (V : Set V3) (i j : ℕ) (ul vl : List V3) (hp : Packin
     homega 3 ⟨by simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hi; omega, le_rfl⟩
   have hhdmem : ∀ (L : List V3), L.length = 4 → hdV L ∈ ((truncateSimplex (i - 1) L).toFinset : Set
     V3) := fun L hL => by
-    have hik : i - 1 < L.length := by simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hi;
+    have hik : i - 1 < L.length := by
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hi
       omega
     rw [← HD_TRUNCATE_SIMPLEX L (i - 1) hik]
     exact HD_IN_SET_OF_LIST _ (by rw [LENGTH_TRUNCATE_SIMPLEX (i - 1) L hik]; omega)

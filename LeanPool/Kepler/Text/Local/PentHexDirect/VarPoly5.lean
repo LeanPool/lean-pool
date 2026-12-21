@@ -45,14 +45,20 @@ private lemma f5_13 (k : Fin 5) : k + 1 + 3 = k + 4 := by fin_cases k <;> decide
 private lemma f5_1_ne_4 (k : Fin 5) : k + 1 ≠ k + 4 := by fin_cases k <;> decide
 private lemma f5_succ_ne (i k : Fin 5) (h4 : i ≠ k + 4) : i + 1 ≠ k := fun h => h4 (by rw [← h,
   f5_14])
-private lemma f5_cyc_rot (a b c : Fin 5) (h : IsCyclic5 a b c) : IsCyclic5 b c a := by revert h;
-  unfold IsCyclic5; fin_cases a <;> fin_cases b <;> fin_cases c <;> decide
-private lemma f5_cyc_ne (a b c : Fin 5) (h : IsCyclic5 a b c) : a ≠ b ∧ b ≠ c ∧ c ≠ a := by revert
-  h; unfold IsCyclic5; fin_cases a <;> fin_cases b <;> fin_cases c <;> decide
+private lemma f5_cyc_rot (a b c : Fin 5) (h : IsCyclic5 a b c) : IsCyclic5 b c a := by
+  revert h
+  unfold IsCyclic5
+  fin_cases a <;> fin_cases b <;> fin_cases c <;> decide
+private lemma f5_cyc_ne (a b c : Fin 5) (h : IsCyclic5 a b c) : a ≠ b ∧ b ≠ c ∧ c ≠ a := by
+  revert h
+  unfold IsCyclic5
+  fin_cases a <;> fin_cases b <;> fin_cases c <;> decide
 private lemma f5_cyc_k_cases (k p q : Fin 5) (h : IsCyclic5 k p q) :
     (p = k + 1 ∧ q = k + 4) ∨ (p = k + 2 ∧ q = k + 4) ∨ (p = k + 3 ∧ q = k + 4) ∨
-    (p = k + 1 ∧ q = k + 2) ∨ (p = k + 1 ∧ q = k + 3) ∨ (p = k + 2 ∧ q = k + 3) := by revert h;
-      unfold IsCyclic5; fin_cases k <;> fin_cases p <;> fin_cases q <;> decide
+    (p = k + 1 ∧ q = k + 2) ∨ (p = k + 1 ∧ q = k + 3) ∨ (p = k + 2 ∧ q = k + 3) := by
+  revert h
+  unfold IsCyclic5
+  fin_cases k <;> fin_cases p <;> fin_cases q <;> decide
 private lemma f5_cyc_adj1 (k p q : Fin 5) (h : IsCyclic5 k p q) : (k + 1 = p ∨ k + 1 = q) ∨
   IsCyclic5 (k + 1) p q := by revert h; unfold IsCyclic5; fin_cases k <;> fin_cases p <;> fin_cases
   q <;> decide
@@ -85,8 +91,11 @@ lemma dihY_regular_eq_arccos : dihY 2 2 2 2 2 2 = Real.arccos (1 / 3) := by
 
 /-- Pure Mathlib bounds `0 < sol0V` and `sol0V < 0.58`. -/
 lemma sol0V_bounds : 0 < sol0V ∧ sol0V < 0.58 := by
-  rw [show sol0V = 3 * Real.arccos (1 / 3) - Real.pi by unfold sol0V solY; rw
-    [dihY_regular_eq_arccos]; ring]
+  have hsol : sol0V = 3 * Real.arccos (1 / 3) - Real.pi := by
+    unfold sol0V solY
+    rw [dihY_regular_eq_arccos]
+    ring
+  rw [hsol]
   have hpi1 := Real.pi_gt_d4; have hpi2 := Real.pi_lt_d4
   refine ⟨?_, ?_⟩
   · have h1 : Real.arccos (1 / 2) = Real.pi / 3 := by
@@ -205,8 +214,9 @@ private theorem dihY_pos_of_diag_ge_301_pro {y1 y2 y3 y4 y5 y6 : ℝ}
   set x1 := y1*y1; set x2 := y2*y2; set x3 := y3*y3; set x4 := y4*y4; set x5 := y5*y5; set x6 :=
     y6*y6
   by_cases hd4n : deltaX4 x1 x2 x3 x4 x5 x6 < 0
-  · linarith [Real.pi_pos, atn2_pos_of_y_pos (Real.sqrt_nonneg (4 * x1 * deltaX x1 x2 x3 x4 x5 x6))
-    (neg_pos.mpr hd4n)]
+  · have hat := atn2_pos_of_y_pos (Real.sqrt_nonneg (4 * x1 * deltaX x1 x2 x3 x4 x5 x6))
+      (neg_pos.mpr hd4n)
+    linarith [Real.pi_pos]
   · push Not at hd4n
     have hd4_le := deltaX4_le_25_of_diag_ge_301_pro h1a h1b h2a h2b h3a h3b h4 h5a h5b h6a h6b h_adj
     have h4Δ : 1679 ≤ 4 * x1 * deltaX x1 x2 x3 x4 x5 x6 := by
@@ -265,8 +275,10 @@ lemma eventually_lt_of_hasDerivAt_neg {f : ℝ → ℝ} {d : ℝ} (hf : HasDeriv
 lemma exists_pos_of_eventually_nhdsWithin {P : ℝ → Prop}
     (h : ∀ᶠ t in nhdsWithin (0 : ℝ) (Set.Ioi 0), P t) : ∃ t : ℝ, 0 < t ∧ P t := by
   obtain ⟨r, hr, hP⟩ := Metric.eventually_nhds_iff.mp (eventually_nhdsWithin_iff.mp h)
-  exact ⟨r / 2, by linarith, hP (by rw [Real.dist_eq, sub_zero, abs_of_pos (by linarith : 0 < r /
-    2)]; linarith) (by linarith : 0 < r / 2)⟩
+  have hpos : 0 < r / 2 := by linarith
+  refine ⟨r / 2, hpos, hP ?_ hpos⟩
+  rw [Real.dist_eq, sub_zero, abs_of_pos hpos]
+  linarith
 
 private lemma eventually_gt_cont {f : ℝ → ℝ} {c : ℝ} (hc : Continuous f) (h0 : c < f 0) :
     ∀ᶠ t in nhdsWithin (0 : ℝ) (Set.Ioi 0), c < f t :=
@@ -339,7 +351,9 @@ private lemma eventually_update_diag_ang5 {e0_hi d_min : ℝ} (he_hi : e0_hi ≤
     ∀ᶠ t in nhdsWithin (0 : ℝ) (Set.Ioi 0), (∀ i : Fin 5, 3.01 < dist (v' t i) (v' t (i + 2))) ∧ (∀
       i : Fin 5, poly5Angle (v' t) i < 2 * Real.pi) :=
   (Filter.eventually_all.mpr fun i => eventually_gt_cont (((continuous_apply i).comp hv'_cont).dist
-    ((continuous_apply (i + 2)).comp hv'_cont)) (by dsimp only [Function.comp_apply]; rw [hv'0];
+    ((continuous_apply (i + 2)).comp hv'_cont)) (by
+    dsimp only [Function.comp_apply]
+    rw [hv'0]
     exact hdiag i)).and
     (Filter.eventually_all.mpr fun i => ((hv'0 ▸ continuousAt_poly5Angle_G he_hi hd_lo hv i).comp
       (hv'_cont.continuousAt (x := (0 : ℝ))) |>.eventually
@@ -387,20 +401,29 @@ private lemma cross3_collinear_of_det3_zero5 {a b c : V3} (hab : 0 < ‖cross3 a
   ‖cross3 b c‖) (hzero : det3 a b c = 0) :
     ∃ μ : ℝ, μ ≠ 0 ∧ cross3 b c = μ • cross3 a b := by
   have hcc0 : cross3 (cross3 a b) (cross3 b c) = 0 := by
-    rw [cross3_cross3, show dot3 (cross3 a b) c = 0 by rw [dot3_comm]; change det3 c a b = 0; rw
-      [det3_cyclic]; exact hzero,
-      show dot3 (cross3 a b) b = 0 by rw [dot3_comm]; exact dot3_cross3_right _ _]; simp
+    have hc : dot3 (cross3 a b) c = 0 := by
+      rw [dot3_comm]
+      change det3 c a b = 0
+      rw [det3_cyclic]
+      exact hzero
+    have hb : dot3 (cross3 a b) b = 0 := by
+      rw [dot3_comm]
+      exact dot3_cross3_right _ _
+    rw [cross3_cross3, hc, hb]
+    simp
   have hsq : dot3 (cross3 a b) (cross3 b c) ^ 2 = ‖cross3 a b‖ ^ 2 * ‖cross3 b c‖ ^ 2 := by
     have hlag := dot3_cross3_cross3 (cross3 a b) (cross3 b c) (cross3 a b) (cross3 b c)
     rw [hcc0, dot3_self, norm_zero, zero_pow (by norm_num), dot3_self, dot3_self, dot3_comm (cross3
       b c)] at hlag; linarith
   set μ := dot3 (cross3 a b) (cross3 b c) / ‖cross3 a b‖ ^ 2
   have hμ_ne : μ ≠ 0 := fun h0 => by
-    rw [(div_eq_zero_iff.mp h0).resolve_right (pow_ne_zero 2 hab.ne'), zero_pow (by norm_num)] at
-      hsq
+    rw [(div_eq_zero_iff.mp h0).resolve_right (pow_ne_zero 2 hab.ne'),
+      zero_pow (by norm_num)] at hsq
     linarith [show 0 < ‖cross3 a b‖ ^ 2 * ‖cross3 b c‖ ^ 2 by positivity]
-  exact ⟨μ, hμ_ne, norm_sub_smul_eq_zero_of_dot3 (by rw [dot3_comm]; dsimp only [μ]; field_simp
-    [hab.ne'])
+  exact ⟨μ, hμ_ne, norm_sub_smul_eq_zero_of_dot3 (by
+      rw [dot3_comm]
+      dsimp only [μ]
+      field_simp [hab.ne'])
     (by dsimp only [μ]; field_simp [hab.ne']; nlinarith [hsq])⟩
 
 private lemma poly5G_ear_angle_pos {e0_hi d_min : ℝ} (he_hi : e0_hi ≤ 3.01) (hd_lo : 2 ≤ d_min)
@@ -458,8 +481,9 @@ theorem norm_eq_two_of_both_edges_gt_two {e0_hi d_min : ℝ} (he_hi : e0_hi ≤ 
         2)).sub
         ((((hasDerivAt_const 0 (1 : ℝ)).sub (hasDerivAt_id 0)).const_mul 2).mul_const (dot3 (v k)
           w)) |>.add_const (‖w‖ ^ 2)).congr_deriv (by norm_num; ring)
-    have hdot_pos : 0 < ‖v k‖ ^ 2 - dot3 (v k) w := by have := dist_sq_eq_dot3 (v k) w; nlinarith
-      [(hv.1 k).1, norm_nonneg w]
+    have hdot_pos : 0 < ‖v k‖ ^ 2 - dot3 (v k) w := by
+      have := dist_sq_eq_dot3 (v k) w
+      nlinarith [(hv.1 k).1, norm_nonneg w]
     refine (eventually_gt_cont (((continuous_const.sub continuous_id).smul continuous_const).dist
       continuous_const) (by simpa using hgt)).and ?_
     filter_upwards [eventually_lt_of_hasDerivAt_neg hd_deriv (by linarith)] with t ht
@@ -475,12 +499,16 @@ theorem norm_eq_two_of_both_edges_gt_two {e0_hi d_min : ℝ} (he_hi : e0_hi ≤ 
       ((hev_edge (v (k + 4)) (hv.1 (k + 4)).2 (by rw [dist_comm]; exact he_prev)).and
         (eventually_update_diag_ang5 he_hi hd_lo hv hdiag hv'_cont hv'0)))))
   have h1t_pos : 0 < 1 - t := sub_pos.mpr ht_lt1
-  have hn_lt : ‖(1 - t) • v k‖ < ‖v k‖ := by rw [norm_smul, Real.norm_eq_abs, abs_of_pos h1t_pos];
+  have hn_lt : ‖(1 - t) • v k‖ < ‖v k‖ := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos h1t_pos]
     nlinarith [(hv.1 k).1]
   have hmem : v' t ∈ Poly5G e0_hi d_min := poly5G_update_mem he_hi hd_lo hd_hi hv k ((1 - t) • v k)
     ⟨hn_gt2.le, le_trans hn_lt.le (hv.1 k).2⟩ ⟨he1.1.le, le_trans he1.2 (hv.2.1 k).2⟩
-    ⟨by rw [dist_comm]; exact he4.1.le, by rw [dist_comm]; exact le_trans he4.2 (by rw [dist_comm];
-      simpa [f5_41] using (hv.2.1 (k + 4)).2)⟩
+    ⟨by rw [dist_comm]; exact he4.1.le, by
+      rw [dist_comm]
+      refine le_trans he4.2 ?_
+      rw [dist_comm]
+      simpa [f5_41] using (hv.2.1 (k + 4)).2⟩
     htdiag (fun p q _ => by rw [det3_smul_left]; exact mul_nonneg h1t_pos.le (hv.2.2.2.1 k p q ‹_›))
       htang
   have hsum_v' : ∑ i : Fin 5, rhoV ‖v' t i‖ * poly5Angle (v' t) i = rhoV ‖(1 - t) • v k‖ *
@@ -534,8 +562,9 @@ lemma flat_vertex_cone_decomp {v a b : V3}
     rw [dot3_sub_left, dot3_smul_left, dot3_smul_left]
   have hw_norm : ∀ w : V3, dot3 ((‖v‖ ^ 2) • w - (dot3 v w) • v) ((‖v‖ ^ 2) • w - (dot3 v w) • v) =
       ‖v‖ ^ 2 * ‖cross3 v w‖ ^ 2 := fun w => by
-    have hcr : ‖cross3 v w‖ ^ 2 = ‖v‖ ^ 2 * ‖w‖ ^ 2 - dot3 v w ^ 2 := by rw [← dot3_self (cross3 v
-      w), dot3_cross3_cross3, dot3_self, dot3_self, dot3_comm w v]; ring
+    have hcr : ‖cross3 v w‖ ^ 2 = ‖v‖ ^ 2 * ‖w‖ ^ 2 - dot3 v w ^ 2 := by
+      rw [← dot3_self (cross3 v w), dot3_cross3_cross3, dot3_self, dot3_self, dot3_comm w v]
+      ring
     rw [hcr, hproj, dot3_sub_right, dot3_smul_right, dot3_smul_right, dot3_self, dot3_comm v ((‖v‖ ^
       2) • w - (dot3 v w) • v), hproj, dot3_comm w v, dot3_self]; ring
   have hpa_norm := hw_norm a; have hpb_norm := hw_norm b
@@ -600,15 +629,20 @@ private lemma flat_slide_core {e0_hi d_min : ℝ} (he_lo : 2.52 ≤ e0_hi) (he_h
   have hc_b : 0 < ‖cross3 (v k) (v b_idx)‖ := by rcases hab_pair with ⟨_, rfl⟩ | ⟨_, rfl⟩ <;>
     assumption
   have ha_ub : dist (v k) (v a_idx) ≤ 3.01 := by
-    rcases hab_pair with ⟨rfl, _⟩ | ⟨rfl, _⟩; exact le_trans (hv.2.1 k).2 (edgeHi5_le he_hi k)
-    have h := le_trans (hv.2.1 (k + 4)).2 (edgeHi5_le he_hi (k + 4)); rwa [f5_41, dist_comm] at h
+    rcases hab_pair with ⟨rfl, _⟩ | ⟨rfl, _⟩
+    · exact le_trans (hv.2.1 k).2 (edgeHi5_le he_hi k)
+    · have h := le_trans (hv.2.1 (k + 4)).2 (edgeHi5_le he_hi (k + 4))
+      rwa [f5_41, dist_comm] at h
   have hdenom_pos : 0 < ‖cross3 (v k) (v b_idx)‖ * dot3 (v k) (v a_idx) + ‖cross3 (v k) (v a_idx)‖ *
     dot3 (v k) (v b_idx) := by
-    have hda_ge : (-0.531 : ℝ) ≤ dot3 (v k) (v a_idx) := by have := dist_sq_eq_dot3 (v k) (v a_idx);
-      nlinarith only [this, (hv.1 k).1, (hv.1 a_idx).1, ha_ub, dist_nonneg (x := v k) (y := v
-      a_idx)]
-    have hdb_ge : (2 : ℝ) ≤ dot3 (v k) (v b_idx) := by have := dist_sq_eq_dot3 (v k) (v b_idx); rw
-      [heq_b] at this; nlinarith only [this, (hv.1 k).1, (hv.1 b_idx).1]
+    have hda_ge : (-0.531 : ℝ) ≤ dot3 (v k) (v a_idx) := by
+      have := dist_sq_eq_dot3 (v k) (v a_idx)
+      nlinarith only [this, (hv.1 k).1, (hv.1 a_idx).1, ha_ub,
+        dist_nonneg (x := v k) (y := v a_idx)]
+    have hdb_ge : (2 : ℝ) ≤ dot3 (v k) (v b_idx) := by
+      have := dist_sq_eq_dot3 (v k) (v b_idx)
+      rw [heq_b] at this
+      nlinarith only [this, (hv.1 k).1, (hv.1 b_idx).1]
     have hca_ge : (3.4 : ℝ) ≤ ‖cross3 (v k) (v a_idx)‖ := by
       have hu := upsX_ge_48_of_box301 (hv.1 k).1 (hv.1 k).2 (hv.1 a_idx).1 (hv.1 a_idx).2 hgt_a.le
         ha_ub
@@ -633,9 +667,13 @@ private lemma flat_slide_core {e0_hi d_min : ℝ} (he_lo : 2.52 ≤ e0_hi) (he_h
     have hsin := hcs.2; rw [hpi, Real.sin_pi] at hsin
     have hd0 : det3 (v k) (v (k + 1)) (v (k + 4)) = 0 := (mul_eq_zero.mp ((div_eq_zero_iff.mp
       hsin.symm).resolve_right (mul_pos hc1 hc4).ne')).resolve_left hnorm_pos.ne'
-    rcases hab_pair with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩; exact hd0; rw [det3_swap, hd0, neg_zero]
-  have hneg_ab : dot3 (cross3 (v k) (v a_idx)) (cross3 (v k) (v b_idx)) < 0 := by rcases hab_pair
-    with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩; exact hcross_neg_14; rwa [dot3_comm]
+    rcases hab_pair with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+    · exact hd0
+    · rw [det3_swap, hd0, neg_zero]
+  have hneg_ab : dot3 (cross3 (v k) (v a_idx)) (cross3 (v k) (v b_idx)) < 0 := by
+    rcases hab_pair with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+    · exact hcross_neg_14
+    · rwa [dot3_comm]
   obtain ⟨c1, c2, u, hc1', hc2', hvk_eq, hu1, huv, hua, hub, α, β, hu_span⟩ :=
     flat_vertex_cone_decomp hnorm_pos hc_a hc_b hdet0 hneg_ab hdenom_pos
   let vk_slide : ℝ → V3 := fun t => Real.cos t • v k + (‖v k‖ * Real.sin t) • u; let v' : ℝ → Fin 5
@@ -671,9 +709,9 @@ private lemma flat_slide_core {e0_hi d_min : ℝ} (he_lo : 2.52 ≤ e0_hi) (he_h
     (v a_idx) := by
     filter_upwards [eventually_lt_of_hasDerivAt_neg (hderiv_dist (v a_idx)) (by nlinarith)] with t
       ht
-    simp only [vk_slide, Real.cos_zero, Real.sin_zero, one_smul, mul_zero, zero_smul, add_zero] at
-      ht; nlinarith [dist_nonneg (x := vk_slide t) (y := v a_idx), dist_nonneg (x := v k) (y := v
-      a_idx)]
+    simp only [vk_slide, Real.cos_zero, Real.sin_zero, one_smul, mul_zero, zero_smul,
+      add_zero] at ht
+    nlinarith [dist_nonneg (x := vk_slide t) (y := v a_idx), dist_nonneg (x := v k) (y := v a_idx)]
   have hev_b_gt2 : ∀ᶠ t in nhdsWithin (0 : ℝ) (Set.Ioi 0), 2 < dist (vk_slide t) (v b_idx) := by
     filter_upwards [eventually_gt_of_hasDerivAt_pos (hderiv_dist (v b_idx)) (by nlinarith)] with t
       ht
@@ -709,8 +747,11 @@ private lemma flat_slide_core {e0_hi d_min : ℝ} (he_lo : 2.52 ≤ e0_hi) (he_h
     rw [hcomb, det3_add_left, det3_smul_left, det3_smul_left]
     have hdet_idx : ∀ idx, (idx = k + 1 ∨ idx = k + 4) → 0 ≤ det3 (v idx) (v p) (v q) := fun idx
       hidx => by
-      rcases (by rcases hidx with rfl | rfl; exact f5_cyc_adj1 k p q hkpq; exact f5_cyc_adj4 k p q
-        hkpq : (idx = p ∨ idx = q) ∨ IsCyclic5 idx p q) with (rfl | rfl) | hc
+      have hcases : (idx = p ∨ idx = q) ∨ IsCyclic5 idx p q := by
+        rcases hidx with rfl | rfl
+        · exact f5_cyc_adj1 k p q hkpq
+        · exact f5_cyc_adj4 k p q hkpq
+      rcases hcases with (rfl | rfl) | hc
       · rw [det3_self_left]
       · rw [det3_cyclic, det3_self_right]
       · exact hv.2.2.2.1 _ _ _ hc
@@ -731,12 +772,13 @@ private lemma flat_slide_core {e0_hi d_min : ℝ} (he_lo : 2.52 ≤ e0_hi) (he_h
         tauTri x (v (k + 1)) (v (k + 4)) = rhoV ‖x‖ * Real.pi - (Real.pi + sol0V) := fun x p1 p4 hp1
           hp4 hx hcx1 hcx4 => by
       have hc14 := poly5G_cross3_pos he_hi hd_lo hv (f5_1_ne_4 k)
-      rcases hab_pair with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩; exact flat_tauTri_eq hp1 hp4 hx hc14 hcx1 hcx4;
-        exact flat_tauTri_eq hp4 hp1 (by rwa [add_comm]) hc14 hcx1 hcx4
-    have hc_s1 := poly5G_cross3_pos he_hi hd_lo hmem (fin5_ne_add k (by decide : (1 : Fin 5) ≠ 0));
-      have hc_s4 := poly5G_cross3_pos he_hi hd_lo hmem (fin5_ne_add k (by decide : (4 : Fin 5) ≠ 0))
-    simp only [v', Function.update_self, Function.update_of_ne hne1, Function.update_of_ne hne4] at
-      hc_s1 hc_s4
+      rcases hab_pair with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+      · exact flat_tauTri_eq hp1 hp4 hx hc14 hcx1 hcx4
+      · exact flat_tauTri_eq hp4 hp1 (by rwa [add_comm]) hc14 hcx1 hcx4
+    have hc_s1 := poly5G_cross3_pos he_hi hd_lo hmem (fin5_ne_add k (by decide : (1 : Fin 5) ≠ 0))
+    have hc_s4 := poly5G_cross3_pos he_hi hd_lo hmem (fin5_ne_add k (by decide : (4 : Fin 5) ≠ 0))
+    simp only [v', Function.update_self, Function.update_of_ne hne1,
+      Function.update_of_ne hne4] at hc_s1 hc_s4
     rw [hflat_tau (vk_slide t) γ1 γ2 htc1 htc2 hcomb hc_s1 hc_s4, hflat_tau (v k) c1 c2 hc1' hc2'
       hvk_eq hc1 hc4, hnorm_slide t]
   have hbb_lt : bbIndex5 (v' t) < bbIndex5 v := by
@@ -750,15 +792,17 @@ private lemma flat_slide_core {e0_hi d_min : ℝ} (he_lo : 2.52 ≤ e0_hi) (he_h
       · by_cases hi4 : i = k + 4
         · subst hi4; simp only [v', f5_41, Function.update_self, Function.update_of_ne hne4,
           dist_comm (v (k + 4))] at hi; rcases hab_pair with ⟨_, rfl⟩ | ⟨rfl, _⟩ <;> linarith
-        · simp only [v', Function.update_of_ne hi1, Function.update_of_ne (f5_succ_ne i k hi4)] at
-          hi; exact hi
+        · simpa only [v', Function.update_of_ne hi1, Function.update_of_ne (f5_succ_ne i k hi4)]
+            using hi
     · rcases hab_pair with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
       · have hm : k + 4 ∈ Finset.univ.filter (fun i : Fin 5 => dist (v i) (v (i + 1)) = 2) := by
-        simpa [f5_41, dist_comm] using heq_b
+          simp only [Finset.mem_filter, Finset.mem_univ, true_and, f5_41]
+          rw [dist_comm]
+          exact heq_b
         rw [← heq_set] at hm; simp only [Finset.mem_filter, Finset.mem_univ, true_and, f5_41, v',
           Function.update_self, Function.update_of_ne hne4, dist_comm (v (k + 4))] at hm; linarith
-      · have hm : k ∈ Finset.univ.filter (fun i : Fin 5 => dist (v i) (v (i + 1)) = 2) := by simpa
-        using heq_b
+      · have hm : k ∈ Finset.univ.filter (fun i : Fin 5 => dist (v i) (v (i + 1)) = 2) := by
+          simpa using heq_b
         rw [← heq_set] at hm; simp only [Finset.mem_filter, Finset.mem_univ, true_and, v',
           Function.update_self, Function.update_of_ne (fin5_ne_add k (by decide : (1 : Fin 5) ≠
           0)).symm] at hm; linarith
@@ -798,8 +842,8 @@ lemma cross3_antiparallel_of_dihTri_pi {a b c : V3}
     have h2 := congrArg Real.cos ((dihTri_eq_arccos hab hac).symm.trans hpi)
     rwa [Real.cos_arccos (by rw [le_div_iff₀ hden]; nlinarith) (by rw [div_le_one hden]; nlinarith),
       Real.cos_pi] at h2
-  have hdot : dot3 (cross3 a b) (cross3 a c) = -(‖cross3 a b‖ * ‖cross3 a c‖) := by linarith
-    [(div_eq_iff (mul_pos hab hac).ne').mp hcos]
+  have hdot : dot3 (cross3 a b) (cross3 a c) = -(‖cross3 a b‖ * ‖cross3 a c‖) := by
+    linarith [(div_eq_iff (mul_pos hab hac).ne').mp hcos]
   simpa [neg_smul] using norm_sub_smul_eq_zero_of_dot3 (r := -(‖cross3 a c‖ / ‖cross3 a b‖))
     (by rw [dot3_comm, hdot]; field_simp [hab.ne']) (by rw [neg_sq]; field_simp [hab.ne'])
 
@@ -840,8 +884,9 @@ private lemma rodrigues_det3_deriv_pos {e0_hi d_min : ℝ} (he_hi : e0_hi ≤ 3.
     det3 (v a) (v b) (v c) → 0 < dihTri (v a) (v b) (v c) := fun {a b c} hab hac hd => by
     have h1 := (cos_sin_dihTri (hnorm_pos a) hab hac hd.le).2; have hnn := dih_nn hab hac
     by_contra hle0; have h0 : dihTri (v a) (v b) (v c) = 0 := by linarith
-    have hs : 0 < Real.sin (dihTri (v a) (v b) (v c)) := by rw [h1]; exact div_pos (mul_pos
-      (hnorm_pos a) hd) (mul_pos hab hac)
+    have hs : 0 < Real.sin (dihTri (v a) (v b) (v c)) := by
+      rw [h1]
+      exact div_pos (mul_pos (hnorm_pos a) hd) (mul_pos hab hac)
     rw [h0, Real.sin_zero] at hs; linarith
   have h40_pos := dih_pos_of_det hc40 hc41 hdet_ear_pos
   have h140_pos := dih_pos_of_det hc14 hc10 (by rw [det3_cyclic]; exact hdet_ear_pos)
@@ -859,17 +904,24 @@ private lemma rodrigues_det3_deriv_pos {e0_hi d_min : ℝ} (he_hi : e0_hi ≤ 3.
     det3 (v a) (v b) (v c) →
       0 < dihTri (v a) (v b) (v c) → dihTri (v a) (v b) (v c) ≤ Real.pi → det3 (v a) (v b) (v c) = 0
         → dihTri (v a) (v b) (v c) = Real.pi :=
-    fun {a b c} hab hac hnn hpos hle hd0 => by by_contra hne; linarith [det3_pos_of_dihTri_lt_pi
-      (hnorm_pos a) hab hac hnn hpos (lt_of_le_of_ne hle hne)]
+    fun {a b c} hab hac hnn hpos hle hd0 => by
+    by_contra hne
+    linarith [det3_pos_of_dihTri_lt_pi (hnorm_pos a) hab hac hnn hpos (lt_of_le_of_ne hle hne)]
   have hpi1_of_det012 : det3 (v k) (v (k + 1)) (v (k + 2)) = 0 → poly5Angle v (k + 1) = Real.pi :=
     fun hd012 => by
     have hpa1 := poly5Angle_eq_dihTri_adj_G he_hi hd_lo hv (k + 1); rw [f5_11, f5_14] at hpa1
-    have hgt0 : 0 < dihTri (v (k + 1)) (v (k + 2)) (v k) := by rw [← hpa1]; unfold poly5Angle; rw
-      [f5_11, f5_12, f5_13, f5_14]; linarith [dih_nn hc12 hc13, dih_nn hc13 hc14]
-    rw [hpa1]; exact hpi_of_det hc12 hc10 (by have := hv.2.2.2.1 _ _ _ (isCyclic5_shift (k + 1) 1 4
-      (by decide)); rwa [f5_11, f5_14] at this)
-      hgt0 (by rw [← hpa1]; exact hv.2.2.2.2 (k + 1)) (by rw [det3_cyclic, det3_cyclic]; exact
-        hd012)
+    have hgt0 : 0 < dihTri (v (k + 1)) (v (k + 2)) (v k) := by
+      rw [← hpa1]
+      unfold poly5Angle
+      rw [f5_11, f5_12, f5_13, f5_14]
+      linarith [dih_nn hc12 hc13, dih_nn hc13 hc14]
+    rw [hpa1]
+    exact hpi_of_det hc12 hc10 (by
+      have := hv.2.2.2.1 _ _ _ (isCyclic5_shift (k + 1) 1 4 (by decide))
+      rwa [f5_11, f5_14] at this)
+      hgt0 (by rw [← hpa1]; exact hv.2.2.2.2 (k + 1)) (by
+        rw [det3_cyclic, det3_cyclic]
+        exact hd012)
   rcases f5_cyc_k_cases k p q hkpq with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl,
     rfl⟩ | ⟨rfl, rfl⟩
   · exfalso; rw [det3_cyclic] at hdet_ear_pos; linarith
@@ -877,29 +929,40 @@ private lemma rodrigues_det3_deriv_pos {e0_hi d_min : ℝ} (he_hi : e0_hi ≤ 3.
     have := dihTri_add_of_det3_nonneg (hnorm_pos (k + 4)) hc40 hc41 hc42 hdet_ear_pos.le
       (by have := hv.2.2.2.1 _ _ _ (isCyclic5_shift (k + 4) 2 3 (by decide)); rwa [f5_42, f5_43] at
         this) (by linarith [dih_nn hc42 hc43])
-    exact finish_k4 (k + 2) hc42 (hpi_of_det hc40 hc42 (by have := hv.2.2.2.1 _ _ _ (isCyclic5_shift
-      (k + 4) 1 3 (by decide)); rwa [f5_41, f5_43] at this)
-      (by linarith [dih_nn hc41 hc42, h40_pos]) (dih_le hc40 hc42) (by rw [det3_cyclic]; exact
-        hzero))
+    exact finish_k4 (k + 2) hc42 (hpi_of_det hc40 hc42 (by
+      have := hv.2.2.2.1 _ _ _ (isCyclic5_shift (k + 4) 1 3 (by decide))
+      rwa [f5_41, f5_43] at this)
+      (by linarith [dih_nn hc41 hc42, h40_pos]) (dih_le hc40 hc42) (by
+        rw [det3_cyclic]
+        exact hzero))
   · have hpa := poly5Angle_eq_dihTri_adj_G he_hi hd_lo hv (k + 4); rw [f5_41, f5_44] at hpa
-    have hgt0 : 0 < dihTri (v (k + 4)) (v k) (v (k + 3)) := by rw [← hpa]; unfold poly5Angle; rw
-      [f5_41, f5_42, f5_43, f5_44]; linarith [dih_nn hc41 hc42, dih_nn hc42 hc43, h40_pos]
-    exact finish_k4 (k + 3) hc43 (hpi_of_det hc40 hc43 (by have := hv.2.2.2.1 _ _ _ (isCyclic5_shift
-      (k + 4) 1 4 (by decide)); rwa [f5_41, f5_44] at this)
+    have hgt0 : 0 < dihTri (v (k + 4)) (v k) (v (k + 3)) := by
+      rw [← hpa]
+      unfold poly5Angle
+      rw [f5_41, f5_42, f5_43, f5_44]
+      linarith [dih_nn hc41 hc42, dih_nn hc42 hc43, h40_pos]
+    exact finish_k4 (k + 3) hc43 (hpi_of_det hc40 hc43 (by
+      have := hv.2.2.2.1 _ _ _ (isCyclic5_shift (k + 4) 1 4 (by decide))
+      rwa [f5_41, f5_44] at this)
       hgt0 (by rw [← hpa]; exact hv.2.2.2.2 (k + 4)) (by rw [det3_cyclic]; exact hzero))
   · have hpi1 := hpi1_of_det012 hzero; have hpa1 := poly5Angle_eq_dihTri_adj_G he_hi hd_lo hv (k +
     1); rw [f5_11, f5_14] at hpa1
     exact finish_k1 (k + 2) hc12 hpi1 (by rw [← hpa1, hpi1])
   · have hle := hv.2.2.2.2 (k + 1); unfold poly5Angle at hle; rw [f5_11, f5_12, f5_13, f5_14] at hle
-    have := dihTri_add_of_det3_nonneg (hnorm_pos (k + 1)) hc13 hc14 hc10 (by have := hv.2.2.2.1 _ _
-      _ (isCyclic5_shift (k + 1) 2 3 (by decide)); rwa [f5_12, f5_13] at this)
+    have := dihTri_add_of_det3_nonneg (hnorm_pos (k + 1)) hc13 hc14 hc10 (by
+      have := hv.2.2.2.1 _ _ _ (isCyclic5_shift (k + 1) 2 3 (by decide))
+      rwa [f5_12, f5_13] at this)
       (by rw [det3_cyclic]; exact hdet_ear_pos.le) (by linarith [dih_nn hc12 hc13])
-    have hdih_pi := hpi_of_det hc13 hc10 (by have := hv.2.2.2.1 _ _ _ (isCyclic5_shift (k + 1) 2 4
-      (by decide)); rwa [f5_12, f5_14] at this)
-      (by linarith [dih_nn hc13 hc14, h140_pos]) (dih_le hc13 hc10) (by rw [det3_cyclic,
-        det3_cyclic]; exact hzero)
-    exact finish_k1 (k + 3) hc13 (by unfold poly5Angle; rw [f5_11, f5_12, f5_13, f5_14]; linarith
-      [dih_nn hc12 hc13]) hdih_pi
+    have hdih_pi := hpi_of_det hc13 hc10 (by
+      have := hv.2.2.2.1 _ _ _ (isCyclic5_shift (k + 1) 2 4 (by decide))
+      rwa [f5_12, f5_14] at this)
+      (by linarith [dih_nn hc13 hc14, h140_pos]) (dih_le hc13 hc10) (by
+        rw [det3_cyclic, det3_cyclic]
+        exact hzero)
+    exact finish_k1 (k + 3) hc13 (by
+      unfold poly5Angle
+      rw [f5_11, f5_12, f5_13, f5_14]
+      linarith [dih_nn hc12 hc13]) hdih_pi
   · obtain ⟨μ, hμ_ne, hμ_eq⟩ := cross3_collinear_of_det3_zero5 hc02 (hcr (by decide : (2 : Fin 5) ≠
     3)) hzero
     rcases lt_or_gt_of_ne hμ_ne with hμ_neg | hμ_pos
@@ -917,20 +980,24 @@ private lemma rodrigues_det3_deriv_pos {e0_hi d_min : ℝ} (he_hi : e0_hi ≤ 3.
         (hv.2.2.2.1 _ _ _ (isCyclic5_shift k 2 3 (by decide))) (hv.2.2.2.1 _ _ _ (isCyclic5_shift k
           3 4 (by decide))) (by unfold poly5Angle at hk_lt; linarith [dih_nn hc01 hc02])
       have hdih0 : dihTri (v k) (v (k + 2)) (v (k + 4)) = 0 := by
-        by_contra hne0; linarith [det3_pos_of_dihTri_lt_pi (hnorm_pos k) hc02 hc04 hd_024_nn
-          (lt_of_le_of_ne (dih_nn hc02 hc04) (Ne.symm hne0)) (by unfold poly5Angle at hk_lt;
-          linarith [dih_nn hc01 hc02])]
-      have hcos1 := (cos_sin_dihTri (hnorm_pos k) hc02 hc04 hd_024_nn).1; rw [hdih0, Real.cos_zero]
-        at hcos1
-      have hdot_pos : 0 < dot3 (cross3 (v k) (v (k + 2))) (cross3 (v k) (v (k + 4))) := by linarith
-        [(div_eq_iff (mul_pos hc02 hc04).ne').mp hcos1.symm, mul_pos hc02 hc04]
+        by_contra hne0
+        have hpos := lt_of_le_of_ne (dih_nn hc02 hc04) (Ne.symm hne0)
+        have hlt : dihTri (v k) (v (k + 2)) (v (k + 4)) < Real.pi := by
+          unfold poly5Angle at hk_lt
+          linarith [dih_nn hc01 hc02]
+        linarith [det3_pos_of_dihTri_lt_pi (hnorm_pos k) hc02 hc04 hd_024_nn hpos hlt]
+      have hcos1 := (cos_sin_dihTri (hnorm_pos k) hc02 hc04 hd_024_nn).1
+      rw [hdih0, Real.cos_zero] at hcos1
+      have hdot_pos : 0 < dot3 (cross3 (v k) (v (k + 2))) (cross3 (v k) (v (k + 4))) := by
+        linarith [(div_eq_iff (mul_pos hc02 hc04).ne').mp hcos1.symm, mul_pos hc02 hc04]
       rw [hμ_eq, dot3_smul_right, cross3_anticomm (v k) (v (k + 4)),
         show dot3 (-(cross3 (v k) (v (k + 4)))) (cross3 (v k) (v (k + 2))) = -(dot3 (cross3 (v k) (v
           (k + 2))) (cross3 (v k) (v (k + 4)))) by rw [dot3_comm]; unfold dot3; simp; ring]
       exact mul_pos_of_neg_of_neg hμ_neg (by linarith)
     · have hd_012_nn := hv.2.2.2.1 _ _ _ (isCyclic5_shift k 1 2 (by decide))
-      have hd_123_nn : 0 ≤ det3 (v (k + 1)) (v (k + 2)) (v (k + 3)) := by have := hv.2.2.2.1 _ _ _
-        (isCyclic5_shift (k + 1) 1 2 (by decide)); rwa [f5_11, f5_12] at this
+      have hd_123_nn : 0 ≤ det3 (v (k + 1)) (v (k + 2)) (v (k + 3)) := by
+        have := hv.2.2.2.1 _ _ _ (isCyclic5_shift (k + 1) 1 2 (by decide))
+        rwa [f5_11, f5_12] at this
       have hd_eq : det3 (v (k + 1)) (v (k + 2)) (v (k + 3)) = -(μ * det3 (v k) (v (k + 1)) (v (k +
         2))) := by
         have h1 : det3 (v (k + 1)) (v (k + 2)) (v (k + 3)) = μ * det3 (v (k + 1)) (v k) (v (k + 2))
@@ -938,11 +1005,14 @@ private lemma rodrigues_det3_deriv_pos {e0_hi d_min : ℝ} (he_hi : e0_hi ≤ 3.
         rw [h1, det3_cyclic (v (k + 1)), det3_swap (v k)]; ring
       have hd_012_zero : det3 (v k) (v (k + 1)) (v (k + 2)) = 0 := by nlinarith
       have hdih0 : dihTri (v k) (v (k + 1)) (v (k + 2)) = 0 := by
-        by_contra hne0; linarith [det3_pos_of_dihTri_lt_pi (hnorm_pos k) hc01 hc02 hd_012_nn
-          (lt_of_le_of_ne (dih_nn hc01 hc02) (Ne.symm hne0)) (by unfold poly5Angle at hk_lt;
-          linarith [dih_nn hc02 hc03, dih_nn hc03 hc04])]
-      have hcos1 := (cos_sin_dihTri (hnorm_pos k) hc01 hc02 hd_012_nn).1; rw [hdih0, Real.cos_zero]
-        at hcos1
+        by_contra hne0
+        have hpos := lt_of_le_of_ne (dih_nn hc01 hc02) (Ne.symm hne0)
+        have hlt : dihTri (v k) (v (k + 1)) (v (k + 2)) < Real.pi := by
+          unfold poly5Angle at hk_lt
+          linarith [dih_nn hc02 hc03, dih_nn hc03 hc04]
+        linarith [det3_pos_of_dihTri_lt_pi (hnorm_pos k) hc01 hc02 hd_012_nn hpos hlt]
+      have hcos1 := (cos_sin_dihTri (hnorm_pos k) hc01 hc02 hd_012_nn).1
+      rw [hdih0, Real.cos_zero] at hcos1
       have hpar012 : cross3 (v k) (v (k + 2)) = (‖cross3 (v k) (v (k + 2))‖ / ‖cross3 (v k) (v (k +
         1))‖) • cross3 (v k) (v (k + 1)) :=
         norm_sub_smul_eq_zero_of_dot3 (by rw [dot3_comm, show dot3 (cross3 (v k) (v (k + 1)))
@@ -977,8 +1047,9 @@ theorem rodrigues_shrink_edge_eq_two {e0_hi d_min : ℝ} (he_hi : e0_hi ≤ 3.01
   have hu_ne : v (k + 4) ≠ 0 := norm_pos_iff.mp (hnorm_pos (k + 4))
   have hk_pos := poly5G_ear_angle_pos he_hi hd_lo hv hdiag k
   have hdet_ear_pos : 0 < det3 (v (k + 4)) (v k) (v (k + 1)) := by
-    rw [det3_cyclic]; have h_eq := poly5Angle_eq_dihTri_adj_G he_hi hd_lo hv k; rw [h_eq] at hk_pos
-      hk_lt
+    rw [det3_cyclic]
+    have h_eq := poly5Angle_eq_dihTri_adj_G he_hi hd_lo hv k
+    rw [h_eq] at hk_pos hk_lt
     exact det3_pos_of_dihTri_lt_pi (hnorm_pos k) hc1 hc4 (hv.2.2.2.1 _ _ _ (isCyclic5_shift k 1 4
       (by decide))) hk_pos hk_lt
   have hobtuse_dot : poly5Angle v (k + 1) = Real.pi → dot3 (cross3 (v (k + 4)) (v k)) (cross3 (v (k
@@ -986,8 +1057,8 @@ theorem rodrigues_shrink_edge_eq_two {e0_hi d_min : ℝ} (he_hi : e0_hi ≤ 3.01
     have hobt : Real.pi / 2 < poly5Angle v k := by rcases h_next_or_obtuse with hlt1 | hobt <;>
       linarith
     rw [poly5Angle_eq_dihTri_adj_G he_hi hd_lo hv k] at hobt
-    have hcos_neg := Real.cos_neg_of_pi_div_two_lt_of_lt hobt (by linarith
-      [poly5Angle_eq_dihTri_adj_G he_hi hd_lo hv k])
+    have hcos_neg := Real.cos_neg_of_pi_div_two_lt_of_lt hobt (by
+      linarith [poly5Angle_eq_dihTri_adj_G he_hi hd_lo hv k])
     rw [(cos_sin_dihTri (hnorm_pos k) hc1 hc4 (hv.2.2.2.1 _ _ _ (isCyclic5_shift k 1 4 (by
       decide)))).1] at hcos_neg
     rw [cross3_anticomm (v k) (v (k + 4)), cross3_anticomm (v k) (v (k + 1)), dot3_comm, show ∀ x y
@@ -995,8 +1066,10 @@ theorem rodrigues_shrink_edge_eq_two {e0_hi d_min : ℝ} (he_hi : e0_hi ≤ 3.01
     linarith [(div_lt_iff₀ (mul_pos hc1 hc4)).mp hcos_neg]
   let v' : ℝ → Fin 5 → V3 := fun θ => Function.update v k (rodrigues (v (k + 4)) θ (v k))
   have hv'_cont : Continuous v' := continuous_pi fun i => by
-    by_cases hik : i = k; · subst hik; simp only [v', Function.update_self]; exact
-      continuous_rodrigues _ _
+    by_cases hik : i = k
+    · subst hik
+      simp only [v', Function.update_self]
+      exact continuous_rodrigues _ _
     · simp only [v', Function.update_of_ne hik]; exact continuous_const
   have hv'0 : v' 0 = v := by ext i; by_cases hik : i = k <;> simp [v', rodrigues_zero, hik]
   have hev_e_lt : ∀ᶠ θ in nhdsWithin (0 : ℝ) (Set.Ioi 0), dist (rodrigues (v (k + 4)) θ (v k)) (v (k
@@ -1025,8 +1098,11 @@ theorem rodrigues_shrink_edge_eq_two {e0_hi d_min : ℝ} (he_hi : e0_hi ≤ 3.01
       ((eventually_update_diag_ang5 he_hi hd_lo hv hdiag hv'_cont hv'0).and hev_det)))
   have hmem : v' θ ∈ Poly5G e0_hi d_min := poly5G_update_mem he_hi hd_lo hd_hi hv k (rodrigues (v (k
     + 4)) θ (v k))
-    (by rw [norm_rodrigues hu_ne]; exact hv.1 k) ⟨he_gt2'.le, le_trans he_lt.le (hv.2.1 k).2⟩ (by rw
-      [dist_rodrigues_axis hu_ne]; have h := hv.2.1 (k + 4); rwa [f5_41] at h) htdiag htdet htang
+    (by rw [norm_rodrigues hu_ne]; exact hv.1 k) ⟨he_gt2'.le, le_trans he_lt.le (hv.2.1 k).2⟩
+    (by
+      rw [dist_rodrigues_axis hu_ne]
+      have h := hv.2.1 (k + 4)
+      rwa [f5_41] at h) htdiag htdet htang
   have htau_lt : tau5 (v' θ) < tau5 v := by
     rw [tau5_eq_ear_add_rest_G he_hi hd_lo hmem k, tau5_eq_ear_add_rest_G he_hi hd_lo hv k]
     simp only [v', Function.update_self, Function.update_of_ne (fin5_ne_add k (by decide : (1 : Fin
@@ -1034,8 +1110,9 @@ theorem rodrigues_shrink_edge_eq_two {e0_hi d_min : ℝ} (he_hi : e0_hi ≤ 3.01
       Function.update_of_ne (fin5_ne_add k (by decide : (2 : Fin 5) ≠ 0)).symm,
         Function.update_of_ne (fin5_ne_add k (by decide : (3 : Fin 5) ≠ 0)).symm,
       Function.update_of_ne (fin5_ne_add k (by decide : (4 : Fin 5) ≠ 0)).symm]
-    have htau_swap : ∀ a b c : V3, tauTri a b c = tauTri a c b := fun a b c => by rw
-      [tauTri_eq_rho_sum, tauTri_eq_rho_sum, dihTri_sym a b c, dihTri_sym b c a, dihTri_sym c a b];
+    have htau_swap : ∀ a b c : V3, tauTri a b c = tauTri a c b := fun a b c => by
+      rw [tauTri_eq_rho_sum, tauTri_eq_rho_sum,
+        dihTri_sym a b c, dihTri_sym b c a, dihTri_sym c a b]
       ring
     suffices hlt : tauTri (rodrigues (v (k + 4)) θ (v k)) (v (k + 4)) (v (k + 1)) < tauTri (v k) (v
       (k + 4)) (v (k + 1)) by rw [htau_swap (rodrigues _ _ _), htau_swap (v k)]; linarith
@@ -1043,15 +1120,19 @@ theorem rodrigues_shrink_edge_eq_two {e0_hi d_min : ℝ} (he_hi : e0_hi ≤ 3.01
       dist_rodrigues_axis hu_ne, dist_comm (v (k + 4)) (v k)]
     have h301 : 3.01 ≤ dist (v (k + 4)) (v (k + 1)) := by have h := (hdiag (k + 4)).le; rwa [f5_42]
       at h
-    have he4 : 2 ≤ dist (v k) (v (k + 4)) ∧ dist (v k) (v (k + 4)) ≤ 3.01 := by have h := hv.2.1 (k
-      + 4); rw [f5_41, dist_comm] at h; exact ⟨h.1, le_trans h.2 (edgeHi5_le he_hi (k + 4))⟩
+    have he4 : 2 ≤ dist (v k) (v (k + 4)) ∧ dist (v k) (v (k + 4)) ≤ 3.01 := by
+      have h := hv.2.1 (k + 4)
+      rw [f5_41, dist_comm] at h
+      exact ⟨h.1, le_trans h.2 (edgeHi5_le he_hi (k + 4))⟩
     have hsq : ∀ x : ℝ, x * x = x ^ 2 := fun x => (sq x).symm
     exact h_mono ‖v k‖ ‖v (k + 4)‖ ‖v (k + 1)‖ (dist (v (k + 4)) (v (k + 1))) (dist (v k) (v (k +
       1))) (dist (rodrigues (v (k + 4)) θ (v k)) (v (k + 1))) (dist (v k) (v (k + 4)))
       (hv.1 k).1 (hv.1 k).2 (hv.1 (k + 4)).1 (hv.1 (k + 4)).2 (hv.1 (k + 1)).1 (hv.1 (k + 1)).2 h301
         he_gt2'.le he_lt (le_trans (hv.2.1 k).2 (edgeHi5_le he_hi k)) he4.1 he4.2
-      (by rcases poly5G_adj_edges_pro he_hi hv k with ⟨_, h4⟩ | ⟨_, h1⟩; exact Or.inr (by rw
-        [dist_comm]; exact h4); exact Or.inl h1)
+      (by
+        rcases poly5G_adj_edges_pro he_hi hv k with ⟨_, h4⟩ | ⟨_, h1⟩
+        · exact Or.inr (by rw [dist_comm]; exact h4)
+        · exact Or.inl h1)
       (by unfold deltaY; simp only [hsq]; rw [← norm_rodrigues hu_ne θ (v k), dist_comm (v k) (v (k
         + 4)), ← dist_rodrigues_axis hu_ne θ (v k), dist_comm (v (k + 4)) (rodrigues (v (k + 4)) θ
         (v k)), ← four_det3_sq_eq_deltaX]; positivity)
@@ -1136,18 +1217,27 @@ theorem poly5G_lexMin_dichotomy {e0_hi d_min : ℝ} (he_lo : 2.52 ≤ e0_hi) (he
       := fun m hm0 hnext => by
       let r : Fin 5 := 1 - (m + 1)
       have hres := poly5G_forward_step he_lo he_hi hd_lo hd_hi h_mono (revPoly5_mem hv)
-        (fun w hw => by rw [revPoly5_tau5]; exact hmin w hw) (fun w hw hweq => by rw [revPoly5_tau5]
-          at hweq; rw [revPoly5_bbIndex5]; exact hlex w hw hweq)
-        (fun i => by unfold revPoly5; rw [dist_reflectZ, dist_comm]; have := hdiag ((1 : Fin 5) - (i
-          + 2)); rwa [show (1 : Fin 5) - (i + 2) + 2 = 1 - i by fin_cases i <;> decide] at this)
+        (fun w hw => by rw [revPoly5_tau5]; exact hmin w hw) (fun w hw hweq => by
+          rw [revPoly5_tau5] at hweq
+          rw [revPoly5_bbIndex5]
+          exact hlex w hw hweq)
+        (fun i => by
+          unfold revPoly5
+          rw [dist_reflectZ, dist_comm]
+          have := hdiag ((1 : Fin 5) - (i + 2))
+          rwa [show (1 : Fin 5) - (i + 2) + 2 = 1 - i by fin_cases i <;> decide] at this)
         r (by revert hm0; dsimp only [r]; fin_cases m <;> decide)
-        (by unfold revPoly5; rw [dist_reflectZ, dist_comm, show (1 : Fin 5) - r = m + 1 by dsimp
-          only [r]; fin_cases m <;> decide,
-              show (1 : Fin 5) - (r + 4) = m + 2 by dsimp only [r]; fin_cases m <;> decide]; exact
-                hnext)
-      unfold revPoly5 at hres; rw [dist_reflectZ, dist_comm, show (1 : Fin 5) - (r + 1) = m by dsimp
-        only [r]; fin_cases m <;> decide,
-        show (1 : Fin 5) - r = m + 1 by dsimp only [r]; fin_cases m <;> decide] at hres; exact hres
+        (by
+          unfold revPoly5
+          rw [dist_reflectZ, dist_comm,
+            show (1 : Fin 5) - r = m + 1 by dsimp only [r]; fin_cases m <;> decide,
+            show (1 : Fin 5) - (r + 4) = m + 2 by dsimp only [r]; fin_cases m <;> decide]
+          exact hnext)
+      unfold revPoly5 at hres
+      rw [dist_reflectZ, dist_comm,
+        show (1 : Fin 5) - (r + 1) = m by dsimp only [r]; fin_cases m <;> decide,
+        show (1 : Fin 5) - r = m + 1 by dsimp only [r]; fin_cases m <;> decide] at hres
+      exact hres
     have h1234 : dist (v 1) (v 2) = 2 ∧ dist (v 2) (v 3) = 2 ∧ dist (v 3) (v 4) = 2 ∧ dist (v 4) (v
       0) = 2 := by
       obtain ⟨j, hj⟩ := hex_eq2; fin_cases j
@@ -1168,8 +1258,14 @@ theorem poly5G_lexMin_dichotomy {e0_hi d_min : ℝ} (he_lo : 2.52 ≤ e0_hi) (he
           hd_lo hd_hi hv hlex hdiag 0 hflat).mp h1234.2.2.2))
         (Or.inl (lt_of_le_of_ne (hv.2.2.2.2 1) fun hflat => hne0 ((flat_vertex_edges_eq_or_gt he_lo
           he_hi hd_lo hd_hi hv hlex hdiag 1 hflat).mpr (by simpa using h1234.1)))))
-    intro i; refine ⟨?_, hdiag i⟩; fin_cases i <;> first | exact he0 | exact h1234.1 | exact
-      h1234.2.1 | exact h1234.2.2.1 | exact h1234.2.2.2
+    intro i
+    refine ⟨?_, hdiag i⟩
+    fin_cases i
+    · exact he0
+    · exact h1234.1
+    · exact h1234.2.1
+    · exact h1234.2.2.1
+    · exact h1234.2.2.2
 
 /-- **Specialization for standard 5-gons (`Poly5 d_min = Poly5G 2.52 d_min`)**. -/
 theorem poly5_lexMin_dichotomy {d_min : ℝ} (hd_lo : 2 ≤ d_min) (hd_hi : d_min ≤ 3.01)

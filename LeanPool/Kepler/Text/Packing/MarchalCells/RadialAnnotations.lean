@@ -1081,7 +1081,7 @@ private theorem p12_Ψ_image_closed (a b c d : V3) :
       (({r : ℝ × ℝ × ℝ | 0 ≤ r.2.1 ∧ 0 ≤ r.2.2} : Set (ℝ × ℝ × ℝ)) +
         (LinearMap.ker Ψ : Set _)) := fun n =>
     ⟨z n, (hz n).1, σ ⟨x n, hxmem n⟩ - z n,
-      by simp [LinearMap.mem_ker, hσkey, (hz n).2], by abel⟩
+      by simp [LinearMap.mem_ker, hσkey, (hz n).2], by abel_nf⟩
   have hlim : Filter.Tendsto (fun n => σ ⟨x n, hxmem n⟩) Filter.atTop (nhds (σ ⟨y, hy⟩)) :=
     (σ.continuous_of_finiteDimensional.tendsto _).comp (tendsto_subtype_rng.2 hx)
   obtain ⟨k, hk, t, ht, heq⟩ := hKcl.isSeqClosed hsub hlim

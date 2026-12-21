@@ -224,7 +224,7 @@ def runSplitS7ABody (maxFace : Nat) (P : PeelState) (C : List Nat) (m : Nat)
   let k3_0o := c0Ok && checkPruneKnownS7 effMaxF (fsqP + b0) ⟨cnt0.t + 1, cnt0.q, cnt0.r5, cnt0.r6⟩ (hRest0 + 1)
   let k3_1c := c1Ok && checkPruneKnownS7 effMaxF (fsqP + b1) ⟨cnt1.t + 1, cnt1.q, cnt1.r5, cnt1.r6⟩ hRest1
   let k3_1o := c1Ok && checkPruneKnownS7 effMaxF (fsqP + b1) ⟨cnt1.t + 1, cnt1.q, cnt1.r5, cnt1.r6⟩ (hRest1 + 1)
-  let (k4_0c, k4_0o, k4_1c, k4_1o, out4) :=
+  let row4 :=
     if Nat.ble 4 effMaxF then
       if outKillS7A maxFace fsqP vclOk vclExc veffOk veffCnt veffH veffPl pairOk veff2Cnt veff2H veff2Pl 4 then
         (true, true, true, true, true)
@@ -236,7 +236,7 @@ def runSplitS7ABody (maxFace : Nat) (P : PeelState) (C : List Nat) (m : Nat)
          c1Ok && checkPruneKnownS7 eff4 (fsq4 + b1) ⟨cnt1.t, cnt1.q + 1, cnt1.r5, cnt1.r6⟩ hRest1,
          c1Ok && checkPruneKnownS7 eff4 (fsq4 + b1) ⟨cnt1.t, cnt1.q + 1, cnt1.r5, cnt1.r6⟩ (hRest1 + 1), false)
     else (false, false, false, false, false)
-  let (k5_0c, k5_0o, k5_1c, k5_1o, out5) :=
+  let row5 :=
     if Nat.ble 5 effMaxF then
       if outKillS7A maxFace fsqP vclOk vclExc veffOk veffCnt veffH veffPl pairOk veff2Cnt veff2H veff2Pl 5 then
         (true, true, true, true, true)
@@ -248,7 +248,7 @@ def runSplitS7ABody (maxFace : Nat) (P : PeelState) (C : List Nat) (m : Nat)
          c1Ok && checkPruneKnownS7 eff5 (fsq5 + b1) ⟨cnt1.t, cnt1.q, cnt1.r5 + 1, cnt1.r6⟩ hRest1,
          c1Ok && checkPruneKnownS7 eff5 (fsq5 + b1) ⟨cnt1.t, cnt1.q, cnt1.r5 + 1, cnt1.r6⟩ (hRest1 + 1), false)
     else (false, false, false, false, false)
-  let (k6_0c, k6_0o, k6_1c, k6_1o, out6) :=
+  let row6 :=
     if Nat.ble 6 effMaxF then
       if outKillS7A maxFace fsqP vclOk vclExc veffOk veffCnt veffH veffPl pairOk veff2Cnt veff2H veff2Pl 6 then
         (true, true, true, true, true)
@@ -260,9 +260,9 @@ def runSplitS7ABody (maxFace : Nat) (P : PeelState) (C : List Nat) (m : Nat)
          c1Ok && checkPruneKnownS7 eff6 (fsq6 + b1) ⟨cnt1.t, cnt1.q, cnt1.r5, cnt1.r6 + 1⟩ hRest1,
          c1Ok && checkPruneKnownS7 eff6 (fsq6 + b1) ⟨cnt1.t, cnt1.q, cnt1.r5, cnt1.r6 + 1⟩ (hRest1 + 1), false)
     else (false, false, false, false, false)
-  let eff1 := if Nat.beq effMaxF 6 && (out6 || (k6_0c && k6_0o) || (k6_1c && k6_1o)) then 5 else effMaxF
-  let eff2 := if Nat.beq eff1 5 && (out5 || (k5_0c && k5_0o) || (k5_1c && k5_1o)) then 4 else eff1
-  let eff3 := if Nat.beq eff2 4 && (out4 || (k4_0c && k4_0o) || (k4_1c && k4_1o)) then 3 else eff2
+  let eff1 := if Nat.beq effMaxF 6 && (row6.2.2.2.2 || (row6.1 && row6.2.1) || (row6.2.2.1 && row6.2.2.2.1)) then 5 else effMaxF
+  let eff2 := if Nat.beq eff1 5 && (row5.2.2.2.2 || (row5.1 && row5.2.1) || (row5.2.2.1 && row5.2.2.2.1)) then 4 else eff1
+  let eff3 := if Nat.beq eff2 4 && (row4.2.2.2.2 || (row4.1 && row4.2.1) || (row4.2.2.1 && row4.2.2.2.1)) then 3 else eff2
   if Nat.beq eff3 3 && ((k3_0c && k3_0o) || (k3_1c && k3_1o)) then
     some tailFrames
   else
@@ -270,8 +270,8 @@ def runSplitS7ABody (maxFace : Nat) (P : PeelState) (C : List Nat) (m : Nat)
     let specs := validSpecsGmp eff3 15 P.nv adj C m eff3 1 2 0 []
     let cInfos := buildCInfoList P.nv vc hRestGmp vclExc adjVcl vclOk (dropFast 2 C)
     some (pushSpecsPrePrunedS7A maxFace P C m holesRest c0 c1 fsqP cInfos
-      k3_0c k3_0o k3_1c k3_1o k4_0c k4_0o k4_1c k4_1o
-      k5_0c k5_0o k5_1c k5_1o k6_0c k6_0o k6_1c k6_1o specs tailFrames)
+      k3_0c k3_0o k3_1c k3_1o row4.1 row4.2.1 row4.2.2.1 row4.2.2.2.1
+      row5.1 row5.2.1 row5.2.2.1 row5.2.2.2.1 row6.1 row6.2.1 row6.2.2.1 row6.2.2.2.1 specs tailFrames)
 
 def runSplitS7A (maxFace : Nat) (P : PeelState) (holeIdx rot vcl veff veff2 : Nat)
     (tailFrames : List StaticDagFrame) : Option (List StaticDagFrame) :=

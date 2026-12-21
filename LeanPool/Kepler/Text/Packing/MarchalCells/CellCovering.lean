@@ -43,7 +43,7 @@ noncomputable section
 
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 
 /-! ## marchal2.hl:609–669 `BARV_IMP_u0_IN_V`, `ROGERS_INTER_V_LEMMA`, `CONVEX_HULL_4` -/
 
@@ -426,7 +426,9 @@ theorem VORONOI_LIST_3_SINGLETON_EXPLICIT (V : Set V3) (ul : List V3)
       hl ul = dist (hdV ul) a := by
   obtain ⟨u0, u1, u2, u3, rfl⟩ := BARV_3_EXPLICIT V ul _hb
   have hvn := _hb.2 [u0, u1, u2, u3] ⟨⟨[], (List.append_nil _).symm⟩, by simp⟩
-  have hdim0 : affDim (voronoiList V [u0, u1, u2, u3]) = 0 := by have := hvn.2.2; simp at this;
+  have hdim0 : affDim (voronoiList V [u0, u1, u2, u3]) = 0 := by
+    have := hvn.2.2
+    simp at this
     omega
   obtain ⟨a, ha⟩ := affDim_eq_zero_iff.1 hdim0
   have hamem : a ∈ voronoiList V [u0, u1, u2, u3] := ha ▸ rfl
@@ -497,7 +499,8 @@ theorem DIST_BETWEEN_FURTHEST_LT (x a b s : V3) (hs : s ∈ segment ℝ a b)
   have hu' : u = 1 - t := by linarith
   subst hu'
   have htpos : 0 < t := lt_of_le_of_ne ht0 fun h => hsa (by rw [← hse, ← h]; simp)
-  have hupos : 0 < 1 - t := lt_of_le_of_ne hu fun h => hsb (by rw [← hse, show t = 1 by linarith];
+  have hupos : 0 < 1 - t := lt_of_le_of_ne hu fun h => hsb (by
+    rw [← hse, show t = 1 by linarith]
     simp)
   have hids : x - s = (1 - t) • (x - a) + t • (x - b) := by rw [← hse]; module
   have hsq : ‖x - s‖ ^ 2 = (1 - t) * ‖x - a‖ ^ 2 + t * ‖x - b‖ ^ 2 - t * (1 - t) * ‖b - a‖ ^ 2 := by
@@ -538,7 +541,7 @@ noncomputable section
 
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 
 /-! ## `ROGERS_EXPLICIT`, `CLOSEST_POINT_SING`, `MXI_EXPLICIT`, `CONVEX_HULL_4_IMP_2_2` -/
 
@@ -582,7 +585,7 @@ theorem MXI_EXPLICIT (V : Set V3) (ul : List V3) (u0 u1 u2 u3 : V3)
     exact hl2'
   obtain ⟨a, ha1, -, ha3⟩ := VORONOI_LIST_3_SINGLETON_EXPLICIT V [u0, u1, u2, u3] hp hs hb
   have hw3e : omegaListN V [u0, u1, u2, u3] 3 = a := by
-    show closestPoint (voronoiList V (truncateSimplex 3 [u0, u1, u2, u3]))
+    change closestPoint (voronoiList V (truncateSimplex 3 [u0, u1, u2, u3]))
       (omegaListN V [u0, u1, u2, u3] 2) = a
     rw [TRUNCATE_SIMPLEX_EXPLICIT_3 u0 u1 u2 u3, ha1]
     exact CLOSEST_POINT_SING a _
@@ -662,8 +665,8 @@ private theorem p12_mcell2_affGe_disjoint (V : Set V3) (ul : List V3)
       rcases hv with rfl | rfl <;> simp
   rw [Set.disjoint_left]
   intro a ha ha'
-  simp only [hdV, Set.mem_insert_iff, Set.mem_singleton_iff, List.tail_cons, List.headD_cons] at ha
-    ha'
+  simp only [hdV, Set.mem_insert_iff, Set.mem_singleton_iff, List.tail_cons,
+    List.headD_cons] at ha ha'
   have h_not_ω : ∀ {i : ℕ}, i = 2 ∨ i = 3 → a = omegaListN V [u0, u1, u2, u3] i → False := by
     intro i hi heq
     rcases ha with ha0 | ha1
@@ -693,7 +696,7 @@ theorem CLOSED_MCELL (V : Set V3) (ul : List V3)
   rcases Nat.lt_or_ge k 4 with hk | hk
   · interval_cases k
     · exact (CLOSED_ROGERS V ul hs hp hb).inter Metric.isOpen_ball.isClosed_compl
-    · show IsClosed (mcell1 V ul); rw [mcell1]
+    · change IsClosed (mcell1 V ul); rw [mcell1]
       split_ifs with hle
       · have hopen : IsOpen (rconeGt (hdV ul) (hdV ul.tail)
             (hl (truncateSimplex 1 ul) / Real.sqrt 2)) := by
@@ -706,7 +709,7 @@ theorem CLOSED_MCELL (V : Set V3) (ul : List V3)
         exact ((CLOSED_ROGERS V ul hs hp hb).inter Metric.isClosed_closedBall).inter
           hopen.isClosed_compl
       · exact isClosed_empty
-    · show IsClosed (mcell2 V ul); rw [mcell2]
+    · change IsClosed (mcell2 V ul); rw [mcell2]
       split_ifs with hcond
       · have ha : 0 < hl (truncateSimplex 1 ul) / Real.sqrt 2 :=
           div_pos (BARV_IMP_HL_1_POS_LT V ul hs hp hb) (Real.sqrt_pos.mpr (by norm_num))
@@ -714,7 +717,7 @@ theorem CLOSED_MCELL (V : Set V3) (ul : List V3)
           (CLOSED_RCONE_GE (hdV ul.tail) (hdV ul) _ ha)).inter
           (p12_isClosed_affGe_pair_pair (p12_mcell2_affGe_disjoint V ul hs hp hb hcond.2))
       · exact isClosed_empty
-    · show IsClosed (mcell3 V ul); rw [mcell3]
+    · change IsClosed (mcell3 V ul); rw [mcell3]
       split_ifs with hcond
       · exact (Set.Finite.isCompact_convexHull ℝ
           (((truncateSimplex 2 ul).toFinset.finite_toSet).union (Set.finite_singleton _))).isClosed
@@ -766,7 +769,7 @@ theorem PARALLEL_PROJECTION (x y a b : V3) (hx : x ∈ segment ℝ a y) (hab : a
 
 theorem OMEGA_LIST_TRUNCATE_1_NEW1 (V : Set V3) (u0 u1 u2 : V3) :
     omegaListN V [u0, u1, u2] 1 = omegaList V [u0, u1] := by
-  show closestPoint (voronoiList V (truncateSimplex 1 [u0, u1, u2])) (omegaListN V [u0, u1, u2] 0)
+  change closestPoint (voronoiList V (truncateSimplex 1 [u0, u1, u2])) (omegaListN V [u0, u1, u2] 0)
     = closestPoint (voronoiList V (truncateSimplex 1 [u0, u1])) (omegaListN V [u0, u1] 0)
   rw [(TRUNCATE_SIMPLEX_EXPLICIT_1 u0 u1 u2 u2).2.1, (TRUNCATE_SIMPLEX_EXPLICIT_1 u0 u1 u2 u0).1]
   rfl
@@ -843,7 +846,7 @@ Port of Flyspeck `packing/SLTSTLO.hl` (Part 1) and `packing/DDZUPHJ.hl` (helper)
 
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 open scoped Pointwise
 
 /-! ## SLTSTLO.hl & DDZUPHJ.hl -/
@@ -1054,7 +1057,7 @@ private theorem p13_rconeGe_convex (v w : V3) (c : ℝ) (hc0 : 0 ≤ c) :
     calc ‖α • (x - v) + β • (y - v)‖ ≤ ‖α • (x - v)‖ + ‖β • (y - v)‖ := norm_add_le _ _
       _ = α * dist x v + β * dist y v := by
         simp [norm_smul, abs_of_nonneg hα, abs_of_nonneg hβ, dist_eq_norm]
-  show (α • x + β • y - v) ⬝ᵥ (w - v) ≥ dist (α • x + β • y) v * dist w v * c
+  change (α • x + β • y - v) ⬝ᵥ (w - v) ≥ dist (α • x + β • y) v * dist w v * c
   rw [hv]
   simp only [WithLp.ofLp_add, WithLp.ofLp_smul, add_dotProduct, smul_dotProduct, smul_eq_mul]
   have e1 := mul_le_mul_of_nonneg_left hx hα
@@ -1234,7 +1237,7 @@ theorem p13_disjoint_mcell1_mcell2 (V : Set V3) (ul : List V3) (p : V3)
   · split at h2
     · have hinner : p ∈ rconeEq (hdV ul) (hdV ul.tail)
           (hl (truncateSimplex 1 ul) / Real.sqrt 2) := by
-        show inner ℝ (p - hdV ul) (hdV ul.tail - hdV ul) = _
+        change inner ℝ (p - hdV ul) (hdV ul.tail - hdV ul) = _
         rw [inner_eq_dot]
         exact le_antisymm (le_of_not_gt h1.2) h2.1.1
       exact hpZ.2 (by simp only [sltZ, Set.mem_union]; tauto)
@@ -1294,7 +1297,7 @@ theorem p13_disjoint_mcell0_mcell2 (V : Set V3) (ul : List V3) (p : V3)
         linarith
       nlinarith [sq_pos_of_pos hepos]
     have hB2 : p ∈ {w : V3 | ‖w - hdV L‖ = Real.sqrt 2} := by
-      show ‖p - u0‖ = Real.sqrt 2
+      change ‖p - u0‖ = Real.sqrt 2
       rw [← dist_eq_norm]; linarith
     exact hpZ.2 (by simp only [sltZ, Set.mem_union]; tauto)
   · exact h2

@@ -446,15 +446,15 @@ private theorem runSplitS7AK_body_eq_expanded (maxFace : Nat) (P : PeelState) (C
      let k3_0o := c0Ok && checkPruneKnownS7 effMaxF (fsqP + b0) ⟨cnt0.t + 1, cnt0.q, cnt0.r5, cnt0.r6⟩ (hRest0 + 1)
      let k3_1c := c1Ok && checkPruneKnownS7 effMaxF (fsqP + b1) ⟨cnt1.t + 1, cnt1.q, cnt1.r5, cnt1.r6⟩ hRest1
      let k3_1o := c1Ok && checkPruneKnownS7 effMaxF (fsqP + b1) ⟨cnt1.t + 1, cnt1.q, cnt1.r5, cnt1.r6⟩ (hRest1 + 1)
-     let (k4_0c, k4_0o, k4_1c, k4_1o, out4) := kRowS maxFace fsqP effMaxF vclOk vclExc veffOk veffCnt veffH veffPl pairOk veff2Cnt veff2H veff2Pl b0 b1 hRest0 hRest1 c0Ok c1Ok cnt0 cnt1 4 2058 0 1 0 0
-     let (k5_0c, k5_0o, k5_1c, k5_1o, out5) := kRowS maxFace fsqP effMaxF vclOk vclExc veffOk veffCnt veffH veffPl pairOk veff2Cnt veff2H veff2Pl b0 b1 hRest0 hRest1 c0Ok c1Ok cnt0 cnt1 5 4819 0 0 1 0
-     let (k6_0c, k6_0o, k6_1c, k6_1o, out6) := kRowS maxFace fsqP effMaxF vclOk vclExc veffOk veffCnt veffH veffPl pairOk veff2Cnt veff2H veff2Pl b0 b1 hRest0 hRest1 c0Ok c1Ok cnt0 cnt1 6 7120 0 0 0 1
-     let eff1 := if Nat.beq effMaxF 6 && (out6 || (k6_0c && k6_0o) || (k6_1c && k6_1o)) then 5 else effMaxF
-     let eff2 := if Nat.beq eff1 5 && (out5 || (k5_0c && k5_0o) || (k5_1c && k5_1o)) then 4 else eff1
-     let eff3 := if Nat.beq eff2 4 && (out4 || (k4_0c && k4_0o) || (k4_1c && k4_1o)) then 3 else eff2
+     let row4 := kRowS maxFace fsqP effMaxF vclOk vclExc veffOk veffCnt veffH veffPl pairOk veff2Cnt veff2H veff2Pl b0 b1 hRest0 hRest1 c0Ok c1Ok cnt0 cnt1 4 2058 0 1 0 0
+     let row5 := kRowS maxFace fsqP effMaxF vclOk vclExc veffOk veffCnt veffH veffPl pairOk veff2Cnt veff2H veff2Pl b0 b1 hRest0 hRest1 c0Ok c1Ok cnt0 cnt1 5 4819 0 0 1 0
+     let row6 := kRowS maxFace fsqP effMaxF vclOk vclExc veffOk veffCnt veffH veffPl pairOk veff2Cnt veff2H veff2Pl b0 b1 hRest0 hRest1 c0Ok c1Ok cnt0 cnt1 6 7120 0 0 0 1
+     let eff1 := if Nat.beq effMaxF 6 && (row6.2.2.2.2 || (row6.1 && row6.2.1) || (row6.2.2.1 && row6.2.2.2.1)) then 5 else effMaxF
+     let eff2 := if Nat.beq eff1 5 && (row5.2.2.2.2 || (row5.1 && row5.2.1) || (row5.2.2.1 && row5.2.2.2.1)) then 4 else eff1
+     let eff3 := if Nat.beq eff2 4 && (row4.2.2.2.2 || (row4.1 && row4.2.1) || (row4.2.2.1 && row4.2.2.2.1)) then 3 else eff2
      if Nat.beq eff3 3 && ((k3_0c && k3_0o) || (k3_1c && k3_1o)) then some tailFrames
      else some (pushSpecsPrePrunedS7A maxFace P C m holesRest c0 c1 fsqP (buildCInfoList P.nv vc hRestGmp vclExc adjVcl vclOk (dropFast 2 C))
-       k3_0c k3_0o k3_1c k3_1o k4_0c k4_0o k4_1c k4_1o k5_0c k5_0o k5_1c k5_1o k6_0c k6_0o k6_1c k6_1o
+       k3_0c k3_0o k3_1c k3_1o row4.1 row4.2.1 row4.2.2.1 row4.2.2.2.1 row5.1 row5.2.1 row5.2.2.1 row5.2.2.2.1 row6.1 row6.2.1 row6.2.2.1 row6.2.2.2.1
        (validSpecsGmp eff3 15 P.nv (buildAdjGmp P.finals 0) C m eff3 1 2 0 []) tailFrames)) := by
   dsimp only
   have hvclExc : Bool.rec 0

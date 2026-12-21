@@ -25,7 +25,6 @@ Mirror-Reversal Transport for `AzimTauWitness`
 
 namespace Kepler.Graphs.StaticCert
 
-open Classical
 open Kepler.Text
 open Kepler.Assembly
 open Kepler.Graphs
@@ -39,12 +38,14 @@ private theorem rev_tri_idx {F : List ℕ} (hne : F ≠ []) {j : ℕ} (hj : j < 
     F.length - 1 - j < F.length ∧
     F[F.length - 1 - j]'(by simp at hj; omega) = F.reverse[j]'hj ∧
     F[(F.length - 1 - j + 1) % F.length]'(Nat.mod_lt _ (List.length_pos_iff_ne_nil.mpr hne)) =
-      F.reverse[(j + F.length - 1) % F.length]'(by rw [List.length_reverse]; exact Nat.mod_lt _
-        (List.length_pos_iff_ne_nil.mpr hne)) ∧
+      F.reverse[(j + F.length - 1) % F.length]'(by
+        rw [List.length_reverse]
+        exact Nat.mod_lt _ (List.length_pos_iff_ne_nil.mpr hne)) ∧
     F[(F.length - 1 - j + F.length - 1) % F.length]'(Nat.mod_lt _ (List.length_pos_iff_ne_nil.mpr
       hne)) =
-      F.reverse[(j + 1) % F.length]'(by rw [List.length_reverse]; exact Nat.mod_lt _
-        (List.length_pos_iff_ne_nil.mpr hne)) := by
+      F.reverse[(j + 1) % F.length]'(by
+        rw [List.length_reverse]
+        exact Nat.mod_lt _ (List.length_pos_iff_ne_nil.mpr hne)) := by
   have hk : 0 < F.length := List.length_pos_iff_ne_nil.mpr hne
   have hj_lt : j < F.length := by simpa using hj
   have hjF : F.length - 1 - j < F.length := by omega
@@ -80,7 +81,8 @@ private theorem faceMap_rev_dart {L : fgraph ℕ} (hL : GoodList L) (hUniq : All
     have hk : 0 < k := by simp at hj; omega
     let v := F.reverse[j]'hj
     let vn := F.reverse[(j + 1) % F.reverse.length]'(Nat.mod_lt _ (by simp; omega))
-    let vp := F.reverse[(j + F.reverse.length - 1) % F.reverse.length]'(Nat.mod_lt _ (by simp;
+    let vp := F.reverse[(j + F.reverse.length - 1) % F.reverse.length]'(Nat.mod_lt _ (by
+      simp
       omega))
     (HL L hL).faceMap (vn, v) = (v, vp) := by
   intro k hk v vn vp
@@ -190,18 +192,24 @@ private theorem admissibleS7F_rev {L : fgraph ℕ} {w : List ℕ → ℕ} (hadm 
   · intro f hf; obtain ⟨f0, hf0, rfl⟩ := List.mem_map.mp hf; simpa using hA1 f0 hf0
   · intro v hv he0; rw [hexc] at he0; rw [htri, hquad, hfacesAt, List.map_map, hmap_w]
     exact hA2 v (vertsF_rev_mem.mp hv) he0
-  · intro v hv hty; rw [hvtype] at hty; exact (hfilt_sum v (fun n => Nat.beq n 3)) ▸ hA3 v
-    (vertsF_rev_mem.mp hv) hty
-  · intro v hv hty; rw [hvtype] at hty; exact (hfilt_sum v (fun n => Nat.beq n 3)) ▸ hT1 v
-    (vertsF_rev_mem.mp hv) hty
-  · intro v hv hty; rw [hvtype] at hty; exact (hfilt_sum v (fun n => Nat.beq n 3)) ▸ hT2 v
-    (vertsF_rev_mem.mp hv) hty
-  · intro v hv hty; rw [hvtype] at hty; exact (hfilt_sum v (fun n => Nat.ble n 4)) ▸ hQ1 v
-    (vertsF_rev_mem.mp hv) hty
-  · intro v hv hty; rw [hvtype] at hty; exact (hfilt_sum v (fun n => Nat.ble n 4)) ▸ hQ2 v
-    (vertsF_rev_mem.mp hv) hty
-  · intro v hv hty; rw [hvtype] at hty; exact (hfilt_sum v (fun n => Nat.ble n 4)) ▸ hQ3 v
-    (vertsF_rev_mem.mp hv) hty
+  · intro v hv hty
+    rw [hvtype] at hty
+    exact (hfilt_sum v (fun n => Nat.beq n 3)) ▸ hA3 v (vertsF_rev_mem.mp hv) hty
+  · intro v hv hty
+    rw [hvtype] at hty
+    exact (hfilt_sum v (fun n => Nat.beq n 3)) ▸ hT1 v (vertsF_rev_mem.mp hv) hty
+  · intro v hv hty
+    rw [hvtype] at hty
+    exact (hfilt_sum v (fun n => Nat.beq n 3)) ▸ hT2 v (vertsF_rev_mem.mp hv) hty
+  · intro v hv hty
+    rw [hvtype] at hty
+    exact (hfilt_sum v (fun n => Nat.ble n 4)) ▸ hQ1 v (vertsF_rev_mem.mp hv) hty
+  · intro v hv hty
+    rw [hvtype] at hty
+    exact (hfilt_sum v (fun n => Nat.ble n 4)) ▸ hQ2 v (vertsF_rev_mem.mp hv) hty
+  · intro v hv hty
+    rw [hvtype] at hty
+    exact (hfilt_sum v (fun n => Nat.ble n 4)) ▸ hQ3 v (vertsF_rev_mem.mp hv) hty
   · intro v hv; rw [htri, hquad, hpent, hhex, hfacesAt, List.map_map, hmap_w]
     exact hTot v (vertsF_rev_mem.mp hv)
 
@@ -254,7 +262,7 @@ theorem azimTauWitness_reverse {L : fgraph ℕ} (hL : GoodList L) (hUniq : AllUn
           rw [← heq1, ← heq2]; subst hij; rfl
         exact hFeq ▸ hpF'
       refine ⟨(p.2, p.1), List.mem_toFinset.mpr (listPairs_reverse_mem.mpr hpF), ?_⟩
-      show (HL L hL).faceMap (p.1, p.2) = e; exact Equiv.apply_symm_apply _ _
+      change (HL L hL).faceMap (p.1, p.2) = e; exact Equiv.apply_symm_apply _ _
     · intro d _; rfl
   have hsum_vert : ∀ (g : ℕ × ℕ → ℝ) (v : ℕ),
       ((((L.map List.reverse).flatMap listPairs).filter (fun d => Nat.beq d.1 v)).map (g ∘ φ)).sum =
@@ -288,8 +296,10 @@ theorem azimTauWitness_reverse {L : fgraph ℕ} (hL : GoodList L) (hUniq : AllUn
         dsimp only at h
         rw [← h]; exact congrArg Prod.fst hfp
       refine ⟨(p.2, p.1), List.mem_toFinset.mpr (List.mem_filter.mpr
-        ⟨List.mem_flatMap.mpr ⟨F'.reverse, List.mem_map_of_mem hF', hp_rev⟩, by dsimp only; rw
-          [hfst]; exact he1⟩), hfp⟩
+        ⟨List.mem_flatMap.mpr ⟨F'.reverse, List.mem_map_of_mem hF', hp_rev⟩, by
+          dsimp only
+          rw [hfst]
+          exact he1⟩), hfp⟩
     · intro d _; rfl
   exact ⟨{
     a := W.a ∘ φ
@@ -305,12 +315,15 @@ theorem azimTauWitness_reverse {L : fgraph ℕ} (hL : GoodList L) (hUniq : AllUn
     hw_lt := by rw [List.map_map]; simpa [Function.comp_def] using W.hw_lt
     hw_le := fun G hG => by obtain ⟨F, hFL, rfl⟩ := List.mem_map.mp hG; simpa using W.hw_le F hFL
     hτ_nn := fun G hG => by obtain ⟨F, hFL, rfl⟩ := List.mem_map.mp hG; simpa using W.hτ_nn F hFL
-    hτ_quad := fun G hG h4 => by obtain ⟨F, hFL, rfl⟩ := List.mem_map.mp hG; simpa using W.hτ_quad F
-      hFL (by simpa using h4)
-    hτ_pent := fun G hG h5 => by obtain ⟨F, hFL, rfl⟩ := List.mem_map.mp hG; simpa using W.hτ_pent F
-      hFL (by simpa using h5)
-    hτ_hex := fun G hG h6 => by obtain ⟨F, hFL, rfl⟩ := List.mem_map.mp hG; simpa using W.hτ_hex F
-      hFL (by simpa using h6)
+    hτ_quad := fun G hG h4 => by
+      obtain ⟨F, hFL, rfl⟩ := List.mem_map.mp hG
+      simpa using W.hτ_quad F hFL (by simpa using h4)
+    hτ_pent := fun G hG h5 => by
+      obtain ⟨F, hFL, rfl⟩ := List.mem_map.mp hG
+      simpa using W.hτ_pent F hFL (by simpa using h5)
+    hτ_hex := fun G hG h6 => by
+      obtain ⟨F, hFL, rfl⟩ := List.mem_map.mp hG
+      simpa using W.hτ_hex F hFL (by simpa using h6)
     hsum_τ_lt := by rw [List.map_map]; simpa [Function.comp_def] using W.hsum_τ_lt
     hy_bounds := fun v hv => W.hy_bounds v (vertsF_rev_mem.mp hv)
     he_sym := W.he_sym
@@ -362,10 +375,12 @@ theorem azimTauWitness_reverse {L : fgraph ℕ} (hL : GoodList L) (hUniq : AllUn
       have h := W.htri_107 F hFL (by simpa using h3) (F.length - 1 - j) hjF
       dsimp only at h hfm ⊢
       rw [h1, h2, h3'] at h
-      have hfm' : (HL L hL).faceMap (F.reverse[(j + 1) % F.length]'(by rw [hlenR]; exact Nat.mod_lt
-        _ (by simp at hj; omega)), F.reverse[j]'hj) =
-          (F.reverse[j]'hj, F.reverse[(j + F.length - 1) % F.length]'(by rw [hlenR]; exact
-            Nat.mod_lt _ (by simp at hj; omega))) := by
+      have hpos : 0 < F.length := List.length_pos_iff_ne_nil.mpr hne
+      have hnext : (j + 1) % F.length < F.reverse.length := hlenR.symm ▸ Nat.mod_lt _ hpos
+      have hprev : (j + F.length - 1) % F.length < F.reverse.length :=
+        hlenR.symm ▸ Nat.mod_lt _ hpos
+      have hfm' : (HL L hL).faceMap (F.reverse[(j + 1) % F.length]'hnext, F.reverse[j]'hj) =
+          (F.reverse[j]'hj, F.reverse[(j + F.length - 1) % F.length]'hprev) := by
         simpa only [hlenR] using hfm
       simp only [Function.comp_apply, hlenR] at h ⊢
       dsimp only [φ]; rw [hfm']; linarith
@@ -384,10 +399,12 @@ theorem azimTauWitness_reverse {L : fgraph ℕ} (hL : GoodList L) (hUniq : AllUn
       have h := W.hnontri_106 F hFL (by simpa using hgt) (F.length - 1 - j) hjF
       dsimp only at h hfm ⊢
       rw [h1, h2, h3'] at h
-      have hfm' : (HL L hL).faceMap (F.reverse[(j + 1) % F.length]'(by rw [hlenR]; exact Nat.mod_lt
-        _ (by simp at hj; omega)), F.reverse[j]'hj) =
-          (F.reverse[j]'hj, F.reverse[(j + F.length - 1) % F.length]'(by rw [hlenR]; exact
-            Nat.mod_lt _ (by simp at hj; omega))) := by
+      have hpos : 0 < F.length := List.length_pos_iff_ne_nil.mpr hne
+      have hnext : (j + 1) % F.length < F.reverse.length := hlenR.symm ▸ Nat.mod_lt _ hpos
+      have hprev : (j + F.length - 1) % F.length < F.reverse.length :=
+        hlenR.symm ▸ Nat.mod_lt _ hpos
+      have hfm' : (HL L hL).faceMap (F.reverse[(j + 1) % F.length]'hnext, F.reverse[j]'hj) =
+          (F.reverse[j]'hj, F.reverse[(j + F.length - 1) % F.length]'hprev) := by
         simpa only [hlenR] using hfm
       simp only [Function.comp_apply, hlenR] at h ⊢
       dsimp only [φ]; rw [hfm']; linarith }⟩

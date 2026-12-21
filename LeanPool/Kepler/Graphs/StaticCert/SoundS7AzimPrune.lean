@@ -22,7 +22,6 @@ Pure-Abstract Soundness Helpers for `CheckerS7Azim.pruneAzimTauS7A`
 
 namespace Kepler.Graphs.StaticCert
 
-open Classical
 open Kepler.Text
 open Kepler.Assembly
 open Kepler.Graphs
@@ -185,7 +184,8 @@ theorem azDartValFrom_off (g : ℕ × ℕ → ℝ) (φ : ℕ → ℕ) :
     | succ fi' =>
       simp only [List.take_succ_cons, List.map_cons, List.sum_cons, azDartValFrom,
         List.getElem_cons_succ]
-      rw [dite_eq_right (by omega : ¬(f.length + ((fs.take fi').map List.length).sum + j < f.length))]
+      have hn : ¬(f.length + ((fs.take fi').map List.length).sum + j < f.length) := by omega
+      rw [dite_eq_right hn]
       rw [show f.length + ((fs.take fi').map List.length).sum + j - f.length =
           ((fs.take fi').map List.length).sum + j by omega]
       simpa using ih fi' (by simpa using hfi) j (by simpa using hj)
@@ -223,11 +223,13 @@ theorem azHoleValFrom_off (g : ℕ × ℕ → ℝ) (φ : ℕ → ℕ) :
       | succ hi' =>
         simp only [List.take_succ_cons, List.map_cons, List.sum_cons, azHoleValFrom,
           List.getElem_cons_succ]
-        rw [dite_eq_right (by omega : ¬(h.length + ((hs.take hi').map List.length).sum + j < h.length))]
+        have hn : ¬(h.length + ((hs.take hi').map List.length).sum + j < h.length) := by omega
+        rw [dite_eq_right hn]
         rw [show h.length + ((hs.take hi').map List.length).sum + j - h.length =
             ((hs.take hi').map List.length).sum + j by omega]
         simpa using ih Fss (by simpa using hlen) hi' (by simpa using hhi) j (by simpa using hj)
 
+open Classical in
 noncomputable def azEdgeVal {L : fgraph ℕ} (W : AzimTauWitness L) (φ : ℕ → ℕ) (nv idx : ℕ) : ℝ :=
   if h : ∃ u v, u < v ∧ v < nv ∧ azEIdx u v = idx then
     let u := h.choose
@@ -296,12 +298,16 @@ theorem azEdgeVal_eq {L : fgraph ℕ} (W : AzimTauWitness L) (φ : ℕ → ℕ) 
     rw [this.1, this.2, hev]
   rw [hval, ite_eq_left hb]
 
+open Classical in
 noncomputable def azYVal {L : fgraph ℕ} (W : AzimTauWitness L) (φ : ℕ → ℕ) (v : ℕ) : ℝ :=
   if (2 : ℝ) ≤ W.y (φ v) ∧ W.y (φ v) ≤ (2.52 : ℝ) then W.y (φ v) else 2
 
 theorem azYVal_bounds {L : fgraph ℕ} (W : AzimTauWitness L) (φ : ℕ → ℕ) (v : ℕ) :
     (2 : ℝ) ≤ azYVal W φ v ∧ azYVal W φ v ≤ (2.52 : ℝ) := by
-  unfold azYVal; split_ifs with h; exact h; norm_num
+  unfold azYVal
+  split_ifs with h
+  · exact h
+  · norm_num
 
 noncomputable def azColVal {L : fgraph ℕ} (P : PeelState) (m : AzMeta)
     (H_faces : List (List (List ℕ))) (H_int : List (List ℕ))
@@ -336,9 +342,9 @@ theorem azMeta_eqs {maxFace : ℕ} {P : PeelState} :
     m.rhBase = m.ahBase + m.nhv ∧
     m.effMaxF = effSplitMaxFaceS7 maxFace (faceSqSum P.finals) ∧
     m.fOff.length = P.finals.length ∧ m.hOff.length = P.holes.length ∧
-    (∀ (i : ℕ) (hi : i < P.finals.length) (hi' : i < m.fOff.length),
+    (∀ (i : ℕ) (_ : i < P.finals.length) (hi' : i < m.fOff.length),
       m.fOff[i]'hi' = ((P.finals.take i).map List.length).sum) ∧
-    (∀ (i : ℕ) (hi : i < P.holes.length) (hi' : i < m.hOff.length),
+    (∀ (i : ℕ) (_ : i < P.holes.length) (hi' : i < m.hOff.length),
       m.hOff[i]'hi' = ((P.holes.take i).map List.length).sum) := by
   have hfo := azBuildOff_spec P.finals 0
   have hho := azBuildOff_spec P.holes 0
@@ -484,7 +490,7 @@ theorem azCloseTauF_sound {x : ℕ → ℝ} {dShift : ℕ}
 
 theorem azCloseFaceDarts_sound {x : ℕ → ℝ} (isR : Bool)
     (fs : List (List ℕ)) (base : ℕ)
-    (hb : ∀ (fi : ℕ) (hfi : fi < fs.length) (j : ℕ) (hj : j < (fs[fi]'hfi).length),
+    (hb : ∀ (fi : ℕ) (hfi : fi < fs.length) (j : ℕ) (_ : j < (fs[fi]'hfi).length),
       let k := (fs[fi]'hfi).length
       let lo := if k = 3 then 852000 else 1150000
       let hi := if isR = true then (if k = 3 then 2226000 else 3693000)
@@ -520,8 +526,8 @@ theorem azCloseFaceDarts_sound {x : ℕ → ℝ} (isR : Bool)
     obtain ⟨gp2, gn2, hc2, hle2⟩ := ih (base + f.length)
       (fun fi hfi j hj => by
         have := hb (fi + 1) (by simp; omega) j (by simpa using hj)
-        simp only [List.getElem_cons_succ, List.take_succ_cons, List.map_cons, List.sum_cons] at
-          this
+        simp only [List.getElem_cons_succ, List.take_succ_cons,
+          List.map_cons, List.sum_cons] at this
         rwa [show base + (f.length + ((fs.take fi).map List.length).sum) + j =
           base + f.length + ((fs.take fi).map List.length).sum + j by omega] at this) hc1
     set n2 := (fs.map List.length).sum
@@ -589,8 +595,9 @@ theorem azHoleDartSum_bounds_t9 {L : fgraph ℕ} (ht9 : tame9aF L)
         hj
       rw [List.eraseIdx_eq_take_drop_succ, List.flatten_append]
       conv_lhs => rw [← hsp, hdr, List.flatten_append, List.flatten_cons]
-      exact List.perm_append_comm.trans (by rw [List.append_assoc]; exact List.Perm.append_left _
-        List.perm_append_comm)
+      exact List.perm_append_comm.trans (by
+        rw [List.append_assoc]
+        exact List.Perm.append_left _ List.perm_append_comm)
     have hnp := (hfl_p.flatMap fun _ _ => List.Perm.refl _).nodup_iff.mp hnd_H
     rw [List.flatMap_append] at hnp
     exact (List.nodup_append.mp hnp).1
@@ -702,8 +709,10 @@ theorem list_sum_filter_partition_real {α : Type*} (ls : List α) (vs : List �
     constructor
     · rintro ⟨h1, _⟩; exact h1
     · intro h1; refine ⟨h1, ?_⟩
-      rw [h1]; cases hh : Nat.beq u v; rfl
-      exact absurd (Nat.beq_eq.mp hh) fun he => hv_not (he ▸ hu)
+      rw [h1]
+      cases hh : Nat.beq u v with
+      | false => rfl
+      | true => exact absurd (Nat.beq_eq.mp hh) fun he => hv_not (he ▸ hu)
 
 theorem hole_euler_ineq {L : fgraph ℕ} (hL : GoodList L) (hUniq : AllUniq L) (ht9 : tame9aF L)
     (W : AzimTauWitness L) {P : PeelState} {φ : ℕ → ℕ} (hemb : Embeds P L hL φ)
@@ -756,8 +765,9 @@ theorem hole_euler_ineq {L : fgraph ℕ} (hL : GoodList L) (hUniq : AllUniq L) (
       have hdr : H_int.drop hi = Is :: H_int.drop (hi + 1) := List.drop_eq_getElem_cons (by omega)
       rw [List.eraseIdx_eq_take_drop_succ, List.flatten_append]
       conv_lhs => rw [← hsp, hdr, List.flatten_append, List.flatten_cons]
-      exact List.perm_append_comm.trans (by rw [List.append_assoc]; exact List.Perm.append_left _
-        List.perm_append_comm)
+      exact List.perm_append_comm.trans (by
+        rw [List.append_assoc]
+        exact List.Perm.append_left _ List.perm_append_comm)
     exact (List.nodup_append.mp (hpm.nodup_iff.mp hI_nd)).1
   have hIs_in_flat : ∀ x ∈ Is, x ∈ H_int.flatten := fun x hx =>
     List.mem_flatten.mpr ⟨Is, List.getElem_mem (by omega), hx⟩
@@ -790,8 +800,9 @@ theorem hole_euler_ineq {L : fgraph ℕ} (hL : GoodList L) (hUniq : AllUniq L) (
             omega)
           rw [List.eraseIdx_eq_take_drop_succ, List.flatten_append]
           conv_lhs => rw [← h1, h2, List.flatten_append, List.flatten_cons]
-          exact List.perm_append_comm.trans (by rw [List.append_assoc]; exact List.Perm.append_left
-            _ List.perm_append_comm)
+          exact List.perm_append_comm.trans (by
+            rw [List.append_assoc]
+            exact List.Perm.append_left _ List.perm_append_comm)
         have hnd_H := (hpm_u.flatMap fun _ _ => List.Perm.refl _).nodup_iff.mp hnd_L
         rw [List.flatMap_append] at hnd_H
         have hnd_H3 := (hsp.flatMap fun _ _ => List.Perm.refl _).nodup_iff.mp (List.nodup_append.mp
@@ -834,14 +845,17 @@ theorem hole_euler_ineq {L : fgraph ℕ} (hL : GoodList L) (hUniq : AllUniq L) (
                   | zero =>
                     cases b with
                     | zero => exact hab rfl
-                    | succ b' => exact hnd.2.2 y hya y (List.mem_flatten.mpr ⟨ls[b']'(by simpa using
-                      hb), List.getElem_mem _, hyb⟩) rfl
+                    | succ b' =>
+                      exact hnd.2.2 y hya y (List.mem_flatten.mpr
+                        ⟨ls[b']'(by simpa using hb), List.getElem_mem _, hyb⟩) rfl
                   | succ a' =>
                     cases b with
-                    | zero => exact hnd.2.2 y hyb y (List.mem_flatten.mpr ⟨ls[a']'(by simpa using
-                      ha), List.getElem_mem _, hya⟩) rfl
-                    | succ b' => exact ih a' b' (by simpa using ha) (by simpa using hb) (by omega)
-                      hnd.2.1 y hya hyb
+                    | zero =>
+                      exact hnd.2.2 y hyb y (List.mem_flatten.mpr
+                        ⟨ls[a']'(by simpa using ha), List.getElem_mem _, hya⟩) rfl
+                    | succ b' =>
+                      exact ih a' b' (by simpa using ha) (by simpa using hb) (by omega)
+                        hnd.2.1 y hya hyb
               exact hdisj_idx H_int j hi (by omega) (by omega) hne hI_nd x hIj hx
             subst hjeq
             exact ⟨List.mem_flatMap.mpr ⟨F, hFFj, hdF⟩, hdx⟩
@@ -971,7 +985,9 @@ theorem azAccumHolesV_mono (m : AzMeta) (mode v mult : ℕ) :
                        1) aP a' tP t' gp gn h' cont hlt hh).2) hr).1⟩
 
 private theorem beq_false_of_ne' {a b : ℕ} (h : a ≠ b) : Nat.beq a b = false := by
-  cases hh : Nat.beq a b; rfl; exact absurd (Nat.beq_eq.mp hh) h
+  cases hh : Nat.beq a b with
+  | false => rfl
+  | true => exact absurd (Nat.beq_eq.mp hh) h
 
 theorem azAccumFinalsV_spec {N : ℕ} {x : ℕ → ℝ} (m : AzMeta) (mode v mult : ℕ) (hmode : mode ≤ 6) :
     ∀ (fs : List (List ℕ)) (offs : List ℕ) (fi : ℕ)
@@ -1093,8 +1109,10 @@ theorem azAccumFinalsV_spec {N : ℕ} {x : ℕ → ℝ} (m : AzMeta) (mode v mul
           have hstep : tP + mult * azSC < 2 ^ 64 :=
             (azAccumFinalsV_mono m 4 v mult fs offs (fi + 1) (azAddSlot aP tP fi (mult * azSC)).1 aN
               (azAddSlot aP tP fi (mult * azSC)).2 tN gp gn true cont hlt hr).1
-          obtain ⟨hP1, hd1⟩ := azSlots_add (col := fi) (x := x) hP (by have := h456 (Or.inl rfl);
-            simp only [List.length_cons] at this; omega) hstep
+          obtain ⟨hP1, hd1⟩ := azSlots_add (col := fi) (x := x) hP (by
+            have := h456 (Or.inl rfl)
+            simp only [List.length_cons] at this
+            omega) hstep
           exact ih offs (fi + 1) _ aN _ tN gp gn true cont hlen' h01' h23' h456' hP1 hN hlt
             (fun aP' aN' tP' tN' gp' gn' hit' hcc hP' hN' hgp hgn hds =>
               hcont aP' aN' tP' tN' gp' gn' hit' hcc hP' hN' hgp hgn (by
@@ -1115,8 +1133,10 @@ theorem azAccumFinalsV_spec {N : ℕ} {x : ℕ → ℝ} (m : AzMeta) (mode v mul
           have hstep : tP + mult * azSC < 2 ^ 64 :=
             (azAccumFinalsV_mono m 5 v mult fs offs (fi + 1) (azAddSlot aP tP fi (mult * azSC)).1 aN
               (azAddSlot aP tP fi (mult * azSC)).2 tN gp gn true cont hlt hr).1
-          obtain ⟨hP1, hd1⟩ := azSlots_add (col := fi) (x := x) hP (by have := h456 (Or.inr (Or.inl
-            rfl)); simp only [List.length_cons] at this; omega) hstep
+          obtain ⟨hP1, hd1⟩ := azSlots_add (col := fi) (x := x) hP (by
+            have := h456 (Or.inr (Or.inl rfl))
+            simp only [List.length_cons] at this
+            omega) hstep
           have hcb : f.length = 3 ∧ natContains v f = true := by simpa [Nat.beq_eq] using hc
           exact ih offs (fi + 1) _ aN _ tN gp gn true cont hlen' h01' h23' h456' hP1 hN hlt
             (fun aP' aN' tP' tN' gp' gn' hit' hcc hP' hN' hgp hgn hds =>
@@ -1140,8 +1160,10 @@ theorem azAccumFinalsV_spec {N : ℕ} {x : ℕ → ℝ} (m : AzMeta) (mode v mul
           have hstep : tP + mult * azSC < 2 ^ 64 :=
             (azAccumFinalsV_mono m 6 v mult fs offs (fi + 1) (azAddSlot aP tP fi (mult * azSC)).1 aN
               (azAddSlot aP tP fi (mult * azSC)).2 tN gp gn true cont hlt hr).1
-          obtain ⟨hP1, hd1⟩ := azSlots_add (col := fi) (x := x) hP (by have := h456 (Or.inr (Or.inr
-            rfl)); simp only [List.length_cons] at this; omega) hstep
+          obtain ⟨hP1, hd1⟩ := azSlots_add (col := fi) (x := x) hP (by
+            have := h456 (Or.inr (Or.inr rfl))
+            simp only [List.length_cons] at this
+            omega) hstep
           have hcb : f.length ≤ 4 ∧ natContains v f = true := by simpa [Nat.ble_eq] using hc
           exact ih offs (fi + 1) _ aN _ tN gp gn true cont hlen' h01' h23' h456' hP1 hN hlt
             (fun aP' aN' tP' tN' gp' gn' hit' hcc hP' hN' hgp hgn hds =>
@@ -1272,8 +1294,10 @@ theorem azAccumHolesV_spec {N : ℕ} {x : ℕ → ℝ} (m : AzMeta) (mode v mult
             (azAccumHolesV_mono m 4 v mult hs offs (hi + 1) (azAddSlot aP tP (m.nf + hi) (mult *
               azSC)).1 aN
               (azAddSlot aP tP (m.nf + hi) (mult * azSC)).2 tN gp gn true cont hlt hr).1
-          obtain ⟨hP1, hd1⟩ := azSlots_add (col := m.nf + hi) (x := x) hP (by have := h4 rfl; simp
-            only [List.length_cons] at this; omega) hstep
+          obtain ⟨hP1, hd1⟩ := azSlots_add (col := m.nf + hi) (x := x) hP (by
+            have := h4 rfl
+            simp only [List.length_cons] at this
+            omega) hstep
           exact ih offs (hi + 1) _ aN _ tN gp gn true cont hlen' h01' h23' h4' hP1 hN hlt
             (fun aP' aN' tP' tN' gp' gn' hit' hcc hP' hN' hgp hgn hds =>
               hcont aP' aN' tP' tN' gp' gn' hit' hcc hP' hN' hgp hgn (by
