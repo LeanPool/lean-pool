@@ -32,7 +32,7 @@ and shared helper definitions (`eulerAX_t11`, `cayleytr_t11`) referenced downstr
 /-! ### Section: `MainEstimate` -/
 section
 namespace Kepler.Text
-open Kepler.Geom Kepler.Text.Fan Set Classical
+open Kepler.Geom Kepler.Text.Fan Set
 noncomputable def eulerAX_t11 (x1 x2 x3 x4 x5 x6 : ℝ) : ℝ :=
   Real.sqrt x1 * Real.sqrt x2 * Real.sqrt x3 + Real.sqrt x1 * (x2 + x3 - x4) / 2 + Real.sqrt x2 *
     (x1 + x3 - x5) / 2 + Real.sqrt x3 * (x1 + x2 - x6) / 2

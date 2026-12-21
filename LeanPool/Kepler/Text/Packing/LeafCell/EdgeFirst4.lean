@@ -35,7 +35,7 @@ edge-first reparameterizations for 2- and 3-cells (`MCELL2_EDGE_FIRST`,
 section
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical
+open Kepler.Geom Set
 
 noncomputable section
 
@@ -64,7 +64,7 @@ private theorem pa18c_leftActionList_four {α : Type*} [Inhabited α] (p : Equiv
     leftActionList p [a, b, c, e] =
       [[a, b, c, e].getD (p.symm 0) default, [a, b, c, e].getD (p.symm 1) default,
         [a, b, c, e].getD (p.symm 2) default, [a, b, c, e].getD (p.symm 3) default] := by
-  show (List.range [a, b, c, e].length).map
+  change (List.range [a, b, c, e].length).map
     (fun i => [a, b, c, e].getD (p.symm i) default) = _
   rw [show [a, b, c, e].length = 4 from rfl, show List.range 4 = [0, 1, 2, 3] from rfl]
   simp only [List.map_cons, List.map_nil]
@@ -185,7 +185,8 @@ private theorem pa18c_ncard_pair_le {α : Type*} (p q : α) : ({p, q} : Set α).
 private theorem pa18c_card3_of_distinct {α : Type*} {a b c : α}
     (h1 : a ≠ b) (h2 : a ≠ c) (h3 : b ≠ c) : Nat.card ({a, b, c} : Set α) = 3 := by
   have e1 : ({a, b, c} : Set α).ncard = ({b, c} : Set α).ncard + 1 :=
-    Set.ncard_insert_of_notMem (by simp only [Set.mem_insert_iff, Set.mem_singleton_iff, not_or];
+    Set.ncard_insert_of_notMem (by
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff, not_or]
       exact ⟨h1, h2⟩)
   have e2 : ({b, c} : Set α).ncard = ({c} : Set α).ncard + 1 :=
     Set.ncard_insert_of_notMem (by simp only [Set.mem_singleton_iff]; exact h3)
@@ -456,14 +457,14 @@ theorem pa18e_barV3_distinct (V : Set V3) (a b c d : V3) (hp : Packing V)
     simpa using hnd4.2.2
   -- the singleton Voronoi face is full-dimensional
   have hsing : affDim (voronoiList V [a]) = 3 := by
-    show affDim (voronoiSet V (([a] : List V3).toFinset : Set V3)) = 3
+    change affDim (voronoiSet V (([a] : List V3).toFinset : Set V3)) = 3
     rw [show (([a] : List V3).toFinset : Set V3) = {a} from by ext x; simp, VORONOI_SET_SING]
     exact AFF_DIM_VORONOI_CLOSED V a hp
   -- a collision collapses a prefix face onto a shorter certified one
   have hab : a ≠ b := by
     intro h; subst h
     have hset : voronoiList V [a, a] = voronoiList V [a] := by
-      show voronoiSet V (([a, a] : List V3).toFinset : Set V3) =
+      change voronoiSet V (([a, a] : List V3).toFinset : Set V3) =
         voronoiSet V (([a] : List V3).toFinset : Set V3)
       congr 1
       ext x; simp
@@ -472,19 +473,19 @@ theorem pa18e_barV3_distinct (V : Set V3) (a b c d : V3) (hp : Packing V)
   have hac : a ≠ c := by
     intro h; subst h
     have hset : voronoiList V [a, b, a] = voronoiList V [a, b] := by
-      show voronoiSet V (([a, b, a] : List V3).toFinset : Set V3) =
+      change voronoiSet V (([a, b, a] : List V3).toFinset : Set V3) =
         voronoiSet V (([a, b] : List V3).toFinset : Set V3)
       congr 1
       ext x; simp only [Finset.mem_coe, List.mem_toFinset, List.mem_cons, List.not_mem_nil,
-        or_false,
-        Set.mem_insert_iff, Set.mem_singleton_iff]; clear * -; tauto
+        or_false]
+      tauto
     rw [hset] at hd3
     have h2 := hd2
     omega
   have hbc : b ≠ c := by
     intro h; subst h
     have hset : voronoiList V [a, b, b] = voronoiList V [a, b] := by
-      show voronoiSet V (([a, b, b] : List V3).toFinset : Set V3) =
+      change voronoiSet V (([a, b, b] : List V3).toFinset : Set V3) =
         voronoiSet V (([a, b] : List V3).toFinset : Set V3)
       congr 1
       ext x; simp
@@ -494,12 +495,12 @@ theorem pa18e_barV3_distinct (V : Set V3) (a b c d : V3) (hp : Packing V)
   have had : a ≠ d := by
     intro h; subst h
     have hset : voronoiList V [a, b, c, a] = voronoiList V [a, b, c] := by
-      show voronoiSet V (([a, b, c, a] : List V3).toFinset : Set V3) =
+      change voronoiSet V (([a, b, c, a] : List V3).toFinset : Set V3) =
         voronoiSet V (([a, b, c] : List V3).toFinset : Set V3)
       congr 1
       ext x; simp only [Finset.mem_coe, List.mem_toFinset, List.mem_cons, List.not_mem_nil,
-        or_false,
-        Set.mem_insert_iff, Set.mem_singleton_iff]; clear * -; tauto
+        or_false]
+      tauto
     rw [hset] at hd4
     have h3 := hd3
     omega
@@ -509,8 +510,12 @@ theorem pa18e_barV3_distinct (V : Set V3) (a b c d : V3) (hp : Packing V)
   have hbd : b ≠ d := by
     intro h; subst h
     have h2 := affDim_triple_le a b c
-    rw [show ([a, b, c, b].toFinset : Set V3) = {a, b, c} from by ext x; simp; clear * -; tauto] at
-      hdim3
+    have hset : ([a, b, c, b].toFinset : Set V3) = {a, b, c} := by
+      ext x
+      simp only [List.toFinset_cons, List.toFinset_nil, Finset.coe_insert, Finset.coe_empty,
+        Set.mem_insert_iff, Set.mem_empty_iff_false]
+      tauto
+    rw [hset] at hdim3
     omega
   have hcd : c ≠ d := by
     intro h; subst h
@@ -571,7 +576,7 @@ inclusion (`STEM_EDGEX`), and the leaf-cell incidence theorem (`FCHKUGT`).
 
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical ComplexConjugate
+open Kepler.Geom Set ComplexConjugate
 
 noncomputable section
 
@@ -589,7 +594,7 @@ private theorem pa18_card3_of_distinct {a b c : V3} (h1 : a ≠ b) (h2 : a ≠ c
 private theorem pa18e_finrank_ker_dot {a : V3} (ha : a ≠ 0) :
     Module.finrank ℝ (LinearMap.ker (pa18e_dotR a)) = 2 := by
   have hDpos : 0 < pa18e_dotR a a := by
-    show 0 < inner ℝ a a; rw [real_inner_self_eq_norm_sq]; positivity
+    change 0 < inner ℝ a a; rw [real_inner_self_eq_norm_sq]; positivity
   have hrange_ne : LinearMap.range (pa18e_dotR a) ≠ ⊥ := fun hbot =>
     hDpos.ne' ((Submodule.mem_bot (R := ℝ)).mp (hbot ▸ ⟨a, rfl⟩))
   have hnk := LinearMap.finrank_range_add_finrank_ker (pa18e_dotR a)
@@ -731,7 +736,7 @@ private theorem pa18e_bis_mk' (a b : V3) :
     (AffineSubspace.mk' ((2⁻¹ : ℝ) • (a + b)) (LinearMap.ker (pa18e_dotR (b - a))) : Set V3) = bis a
       b := by
   ext x; rw [SetLike.mem_coe, AffineSubspace.mem_mk', LinearMap.mem_ker]
-  show inner ℝ (b - a) (x - (2⁻¹ : ℝ) • (a + b)) = 0 ↔ dist x a = dist x b
+  change inner ℝ (b - a) (x - (2⁻¹ : ℝ) • (a + b)) = 0 ↔ dist x a = dist x b
   rw [inner_sub_right, real_inner_smul_right, dist_eq_norm, dist_eq_norm,
     ← sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _), norm_sub_sq_real x a, norm_sub_sq_real x b]
   have hE : inner ℝ (b - a) (a + b) = ‖b‖ ^ 2 - ‖a‖ ^ 2 := by
@@ -764,11 +769,12 @@ private theorem pa18e_affDim_bis2 {u v w : V3} (huv : u ≠ v) (huw : u ≠ w)
       (by rw [← Nat.card_eq_fintype_card]; exact pa18_card3_of_distinct huv huw hvw),
       Subtype.range_coe, hnc]
     norm_num
-  have hc0 : circumcenter ({u, v, w} : Set V3) ∈ bis u v ∩ bis u w :=
-    ⟨by show dist _ u = dist _ v; linarith [OAPVION2_concl _ hind3 u (by simp), OAPVION2_concl _
-      hind3 v (by simp)],
-     by show dist _ u = dist _ w; linarith [OAPVION2_concl _ hind3 u (by simp), OAPVION2_concl _
-       hind3 w (by simp)]⟩
+  have hc0 : circumcenter ({u, v, w} : Set V3) ∈ bis u v ∩ bis u w := by
+    constructor
+    · change dist _ u = dist _ v
+      linarith [OAPVION2_concl _ hind3 u (by simp), OAPVION2_concl _ hind3 v (by simp)]
+    · change dist _ u = dist _ w
+      linarith [OAPVION2_concl _ hind3 u (by simp), OAPVION2_concl _ hind3 w (by simp)]
   set K1 := AffineSubspace.mk' ((2⁻¹ : ℝ) • (u + v)) (LinearMap.ker (pa18e_dotR (v - u)))
   set K2 := AffineSubspace.mk' ((2⁻¹ : ℝ) • (u + w)) (LinearMap.ker (pa18e_dotR (w - u)))
   have hK1 : (K1 : Set V3) = bis u v := pa18e_bis_mk' u v
@@ -906,15 +912,16 @@ private theorem pa18e_barV3_of_set (V : Set V3) (w0 w1 w2 w3 : V3) (hp : Packing
     have hind3 : ¬ affineDependent ([x0, x1, x2].toFinset : Set V3) := by
       rw [hs3, affineDependent, not_not]
       have : Fintype ↥({x0, x1, x2} : Set V3) := (by simp : ({x0, x1, x2} : Set V3).Finite).fintype
-      rw [affineIndependent_iff_not_finrank_vectorSpan_le ℝ (fun x : ↥({x0, x1, x2} : Set V3) => (x
-        : V3))
-        (by rw [← Nat.card_eq_fintype_card]; exact pa18_card3_of_distinct hdistx.1 hdistx.2.1
-          hdistx.2.2.2.1),
-        Subtype.range_coe, hfr3]; norm_num
+      have hcard : Fintype.card ↥({x0, x1, x2} : Set V3) = 3 := by
+        rw [← Nat.card_eq_fintype_card]
+        exact pa18_card3_of_distinct hdistx.1 hdistx.2.1 hdistx.2.2.2.1
+      rw [affineIndependent_iff_not_finrank_vectorSpan_le ℝ
+        (fun x : ↥({x0, x1, x2} : Set V3) => (x : V3)) hcard, Subtype.range_coe, hfr3]
+      norm_num
     have hhl3 : hl [x0, x1, x2] < Real.sqrt 2 :=
       lt_of_le_of_lt (pa18e_radv_mono hind hsub3w ⟨x0, by simp⟩) hhl
     refine ⟨by norm_num, hsub3w.trans hsub, ?_⟩
-    show affDim (voronoiList V [x0, x1, x2]) + ((3 : ℕ) : ℤ) = 4
+    change affDim (voronoiList V [x0, x1, x2]) + ((3 : ℕ) : ℤ) = 4
     rw [pa18e_YIFVQDV_lemma V [x0, x1, x2] hp (hsub3w.trans hsub) hind3 hhl3, hs3]
     have hbis3 : ⋂₀ {bis x0 v | v ∈ ({x0, x1, x2} : Set V3)} = bis x0 x1 ∩ bis x0 x2 := by
       ext q; simp only [Set.mem_sInter, Set.mem_ofPred_eq, Set.mem_inter_iff]
@@ -944,7 +951,7 @@ private theorem pa18e_barV3_of_set (V : Set V3) (w0 w1 w2 w3 : V3) (hp : Packing
     have hhl2 : hl [x0, x1] < Real.sqrt 2 :=
       lt_of_le_of_lt (pa18e_radv_mono hind hsub2w ⟨x0, by simp⟩) hhl
     refine ⟨by norm_num, hsub2w.trans hsub, ?_⟩
-    show affDim (voronoiList V [x0, x1]) + ((2 : ℕ) : ℤ) = 4
+    change affDim (voronoiList V [x0, x1]) + ((2 : ℕ) : ℤ) = 4
     rw [pa18e_YIFVQDV_lemma V [x0, x1] hp (hsub2w.trans hsub) hind2 hhl2, hs2]
     have hbis2 : ⋂₀ {bis x0 v | v ∈ ({x0, x1} : Set V3)} = bis x0 x1 := by
       ext q; simp only [Set.mem_sInter, Set.mem_ofPred_eq]
@@ -955,10 +962,15 @@ private theorem pa18e_barV3_of_set (V : Set V3) (w0 w1 w2 w3 : V3) (hp : Packing
         · exact h
     change affDim (⋂₀ {bis x0 v | v ∈ ({x0, x1} : Set V3)}) + ((2 : ℕ) : ℤ) = 4
     rw [hbis2, pa18e_affDim_bis_pair hdistx.1]; norm_num
-  · refine ⟨by norm_num, fun t ht => hsub (hset ▸ by simp only [Finset.mem_coe, List.mem_toFinset,
-    List.mem_cons] at ht ⊢; clear * - ht; tauto), ?_⟩
-    show affDim (voronoiList V [x0]) + ((1 : ℕ) : ℤ) = 4
-    rw [VORONOI_LIST_SING V x0, AFF_DIM_VORONOI_CLOSED V x0 hp]; norm_num
+  · refine ⟨by norm_num, ?_, ?_⟩
+    · intro t ht
+      apply hsub
+      rw [← hset]
+      simp only [Finset.mem_coe, List.mem_toFinset, List.mem_cons] at ht ⊢
+      tauto
+    · change affDim (voronoiList V [x0]) + ((1 : ℕ) : ℤ) = 4
+      rw [VORONOI_LIST_SING V x0, AFF_DIM_VORONOI_CLOSED V x0 hp]
+      norm_num
 
 /-- HOL `MCELL4_EDGE_FIRST` (leaf_cell.hl:3375). -/
 theorem MCELL4_EDGE_FIRST {V : Set V3} {ul : List V3} {u v : V3} (hs : saturated V)
@@ -969,7 +981,7 @@ theorem MCELL4_EDGE_FIRST {V : Set V3} {ul : List V3} {u v : V3} (hs : saturated
     obtain ⟨u', -, -, hu', -, -⟩ := he
     simp [VX, hnull] at hu'
   have hhl : hl ul < Real.sqrt 2 := by_contra fun hcon => hnn (by
-    show MeasureTheory.volume (mcell4 V ul) = 0; simp [mcell4, hcon])
+    change MeasureTheory.volume (mcell4 V ul) = 0; simp [mcell4, hcon])
   obtain ⟨hune, husub⟩ := (BumpP4.MCELL4_EDGE V ul u v hp hs hnn hb).mp he
   obtain ⟨a, b, c, d, rfl⟩ := BARV_3_EXPLICIT V ul hb
   have hdw := pa18e_barV3_distinct V a b c d hp hb
@@ -983,16 +995,56 @@ theorem MCELL4_EDGE_FIRST {V : Set V3} {ul : List V3} {u v : V3} (hs : saturated
   have hle3 : ∀ p q r : V3, ({p, q, r} : Set V3).ncard ≤ 3 := fun p q r => by
     have := Set.ncard_insert_le p {q, r}; have := Set.ncard_insert_le q {r}
     have := Set.ncard_singleton r; omega
-  have hde : u ≠ e := fun h => by have := hle3 e v f; rw [show ({u, v, e, f} : Set V3) = {e, v, f}
-    by rw [h]; ext; simp; clear * -; tauto] at hcard4; omega
-  have hdf : u ≠ f := fun h => by have := hle3 f v e; rw [show ({u, v, e, f} : Set V3) = {f, v, e}
-    by rw [h]; ext; simp; clear * -; tauto] at hcard4; omega
-  have hdve : v ≠ e := fun h => by have := hle3 u e f; rw [show ({u, v, e, f} : Set V3) = {u, e, f}
-    by rw [h]; ext; simp] at hcard4; omega
-  have hdvf : v ≠ f := fun h => by have := hle3 u f e; rw [show ({u, v, e, f} : Set V3) = {u, f, e}
-    by rw [h]; ext; simp; clear * -; tauto] at hcard4; omega
-  have hdef : e ≠ f := fun h => by have := hle3 u v f; rw [show ({u, v, e, f} : Set V3) = {u, v, f}
-    by rw [h]; ext; simp] at hcard4; omega
+  have hde : u ≠ e := by
+    intro h
+    have hle := hle3 e v f
+    have hset : ({u, v, e, f} : Set V3) = {e, v, f} := by
+      rw [h]
+      ext x
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
+      tauto
+    rw [hset] at hcard4
+    omega
+  have hdf : u ≠ f := by
+    intro h
+    have hle := hle3 f v e
+    have hset : ({u, v, e, f} : Set V3) = {f, v, e} := by
+      rw [h]
+      ext x
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
+      tauto
+    rw [hset] at hcard4
+    omega
+  have hdve : v ≠ e := by
+    intro h
+    have hle := hle3 u e f
+    have hset : ({u, v, e, f} : Set V3) = {u, e, f} := by
+      rw [h]
+      ext x
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
+      tauto
+    rw [hset] at hcard4
+    omega
+  have hdvf : v ≠ f := by
+    intro h
+    have hle := hle3 u f e
+    have hset : ({u, v, e, f} : Set V3) = {u, f, e} := by
+      rw [h]
+      ext x
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
+      tauto
+    rw [hset] at hcard4
+    omega
+  have hdef : e ≠ f := by
+    intro h
+    have hle := hle3 u v f
+    have hset : ({u, v, e, f} : Set V3) = {u, v, f} := by
+      rw [h]
+      ext x
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
+      tauto
+    rw [hset] at hcard4
+    omega
   have hset4' : ([u, v, e, f].toFinset : Set V3) = ([a, b, c, d].toFinset : Set V3) := by
     rw [show ([u, v, e, f].toFinset : Set V3) = {u, v, e, f} by ext; simp, ← hset4, hsab]
   have hhl' : hl [u, v, e, f] < Real.sqrt 2 := by rw [hl, hset4']; exact hhl
@@ -1114,7 +1166,11 @@ theorem FCHKUGT {V : Set V3} {u0 u1 u2 u2' : V3} (hs : saturated V) (hp : Packin
       · rw [ht]
         have hx : u2' ∈ affGt ({u0, u1} : Set V3) {u2} :=
           hA' ▸ pa18w5_X_IN_AFF_GT_X (by simp : ({u0, u1} : Set V3).Finite) u2'
-        have heq : ({u0, u1} : Set V3) ∪ {u2} = {u0, u1, u2} := by ext; simp; clear * -; tauto
+        have heq : ({u0, u1} : Set V3) ∪ {u2} = {u0, u1, u2} := by
+          rw [Set.union_singleton]
+          ext x
+          simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
+          tauto
         exact heq ▸ pa18w5_affsign_mem_affSpan hx
       · exact subset_affineSpan ℝ _ (by simp)
 

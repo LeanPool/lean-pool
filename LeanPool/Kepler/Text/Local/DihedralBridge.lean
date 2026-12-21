@@ -120,7 +120,7 @@ theorem dihY_swap23_p19 (a b c d e f : ℝ) :
   have hD4 : ∀ x1 x2 x3 x4 x5 x6 : ℝ,
       deltaX4 x1 x2 x3 x4 x5 x6 = deltaX4 x1 x3 x2 x4 x6 x5 := fun _ _ _ _ _ _ =>
     by simp only [deltaX4]; ring
-  show dihXf (a * a) (b * b) (c * c) (d * d) (e * e) (f * f)
+  change dihXf (a * a) (b * b) (c * c) (d * d) (e * e) (f * f)
       = dihXf (a * a) (c * c) (b * b) (d * d) (f * f) (e * e)
   unfold dihXf
   rw [hD2 (a * a) (b * b) (c * c) (d * d) (e * e) (f * f),
@@ -259,7 +259,7 @@ theorem delta_y_root_exists_p11 {y1 y2 y3 y4 y5 y6 : ℝ}
   · have h1 : Real.sqrt (y4 * y4) ≤ Real.sqrt x4' := Real.sqrt_le_sqrt hx4'1
     rwa [Real.sqrt_mul_self hy4nn] at h1
   · have hsq : Real.sqrt x4' * Real.sqrt x4' = x4' := Real.mul_self_sqrt hx4'0
-    show deltaX (y1 * y1) (y2 * y2) (y3 * y3) (Real.sqrt x4' * Real.sqrt x4')
+    change deltaX (y1 * y1) (y2 * y2) (y3 * y3) (Real.sqrt x4' * Real.sqrt x4')
       (y5 * y5) (y6 * y6) = 0
     rw [hsq, hquad x4']; linarith
 
@@ -285,7 +285,7 @@ Avoids importing `Kepler.Text.Local.Scs.Defs` (whose `rho` homograph would colli
 
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical
+open Kepler.Geom Set
 
 /-- verbatim twin: LocalAuto38 `half_pi_add_atn2_nn_p38` -/
 private theorem half_pi_add_atn2_nn_p38 {x y : ℝ} (hx : 0 ≤ x) :
@@ -312,7 +312,7 @@ theorem DIH_Y_NN_B :
       0 < y1 → 0 ≤ deltaY y1 y2 y3 y4 y5 y6 →
       0 ≤ dihY y1 y2 y3 y4 y5 y6 := by
   intro y1 y2 y3 y4 y5 y6 _ _
-  show 0 ≤ Real.pi / 2 + atn2
+  change 0 ≤ Real.pi / 2 + atn2
       (Real.sqrt (4 * (y1 * y1) * deltaX (y1 * y1) (y2 * y2) (y3 * y3)
         (y4 * y4) (y5 * y5) (y6 * y6)))
       (-(deltaX4 (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6)))
@@ -539,7 +539,6 @@ private theorem p38_det_gram_nn (u v w : Fin 3 → ℝ) :
 /-- Helper (2026-09-28): Cayley–Menger nonnegativity for a tetrahedron with
 apex `0` — the `DELTA_Y_POS_4POINTS` content (that theorem now cites this
 lemma; the copy here is needed because `tau3_taum` precedes it). -/
-
 private theorem p38_deltaY_pos_4 (v0 v1 v2 v3 : V3) :
     0 ≤ deltaY (dist v0 v1) (dist v0 v2) (dist v0 v3) (dist v2 v3)
       (dist v1 v3) (dist v1 v2) := by
@@ -817,14 +816,14 @@ private theorem p38_collinear_sub {v0 v1 v2 : V3}
   · obtain ⟨r, hr⟩ := hv (0:V3) (by simp)
     refine ⟨r, ?_⟩
     rw [hp]
-    show v0 = r • v + v1
+    change v0 = r • v + v1
     have hr' : (0:V3) = r • v + (v1 - v0) := hr
     linear_combination (norm := module) hr'
   · exact ⟨0, by rw [hp]; simp⟩
   · obtain ⟨r, hr⟩ := hv (v2 - v0) (by simp)
     refine ⟨r, ?_⟩
     rw [hp]
-    show v2 = r • v + v1
+    change v2 = r • v + v1
     have hr' : (v2 - v0 : V3) = r • v + (v1 - v0) := hr
     linear_combination (norm := module) hr'
 

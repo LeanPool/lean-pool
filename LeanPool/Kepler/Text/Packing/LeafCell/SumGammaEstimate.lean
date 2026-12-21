@@ -30,7 +30,7 @@ Flyspeck source: `packing/leaf_cell.hl` (lines 3951–4500).
 section
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical ComplexConjugate
+open Kepler.Geom Set ComplexConjugate
 
 noncomputable section
 
@@ -62,7 +62,7 @@ theorem pa18_affSpan2_collinear {u0 u1 x : V3}
     (hx : x ∈ (affineSpan ℝ ({u0, u1} : Set V3) : Set V3)) : Collinear3 u0 u1 x := by
   by_cases h01 : u0 = u1
   · subst h01
-    show Collinear ℝ ({u0, u0, x} : Set V3)
+    change Collinear ℝ ({u0, u0, x} : Set V3)
     rw [show ({u0, u0, x} : Set V3) = {u0, x} by ext w; simp]
     exact collinear_pair ℝ u0 x
   · have hvs : x -ᵥ u0 ∈ vectorSpan ℝ ({u0, u1} : Set V3) := by
@@ -132,7 +132,11 @@ theorem pa18_affSpan2_subset_affGe {u0 u1 v : V3} (h01 : u0 ≠ u1)
 theorem pa18_nullSet_affGe2 (u0 u1 v : V3) :
     nullSet (affGe ({u0, u1} : Set V3) ({v} : Set V3)) :=
   pa18_coplanar_measure_null ⟨u0, u1, v, fun _ hx => by
-    rw [show ({u0, u1, v} : Set V3) = {u0, u1} ∪ {v} by ext w; simp; clear * -; tauto]
+    rw [show ({u0, u1, v} : Set V3) = {u0, u1} ∪ {v} by
+      rw [Set.union_singleton]
+      ext w
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
+      tauto]
     exact pa18_affsign_mem_affSpan hx⟩ subset_rfl
 
 /-- HOL `NULLSET_RULES` (union half). -/
@@ -247,15 +251,16 @@ private theorem pa18w4_azim_loc (u0 u1 v z : V3) (h1 : ¬Collinear3 u0 u1 v)
   have htanpos : 0 < Real.tan μ := Real.tan_pos_of_pos_of_lt_pi_div_two hμpos hμhalf
   have hrt : 0 < (ρz / 2) * Real.tan μ := by positivity
   have hmemN : P ⁻¹' Set.Ioi (ρz / 2) ∩ (Q ⁻¹' Set.Iio ((ρz / 2) * Real.tan μ) ∩
-      Q ⁻¹' Set.Ioi (-((ρz / 2) * Real.tan μ))) ∈ nhds z :=
-    Filter.inter_mem
-      (hPcont.continuousAt.preimage_mem_nhds (isOpen_Ioi.mem_nhds (by rw [Set.mem_Ioi, hPz];
-        linarith)))
-      (Filter.inter_mem
-        (hQcont.continuousAt.preimage_mem_nhds (isOpen_Iio.mem_nhds (by rw [Set.mem_Iio, hQz]; exact
-          hrt)))
-        (hQcont.continuousAt.preimage_mem_nhds
-          (isOpen_Ioi.mem_nhds (by rw [Set.mem_Ioi, hQz]; linarith))))
+      Q ⁻¹' Set.Ioi (-((ρz / 2) * Real.tan μ))) ∈ nhds z := by
+    refine Filter.inter_mem (hPcont.continuousAt.preimage_mem_nhds (isOpen_Ioi.mem_nhds ?_)) ?_
+    · rw [Set.mem_Ioi, hPz]
+      linarith
+    · refine Filter.inter_mem
+        (hQcont.continuousAt.preimage_mem_nhds (isOpen_Iio.mem_nhds ?_))
+        (hQcont.continuousAt.preimage_mem_nhds (isOpen_Ioi.mem_nhds ?_))
+      · rwa [Set.mem_Iio, hQz]
+      · rw [Set.mem_Ioi, hQz]
+        linarith
   obtain ⟨ε, hε, hball⟩ := Metric.eventually_nhds_iff_ball.mp hmemN
   refine ⟨ε, hε, fun w hw => ?_⟩
   obtain ⟨hPw, hQw1, hQw2⟩ := hball w (Metric.mem_ball.mpr hw)
@@ -436,13 +441,18 @@ theorem BDXKHTW {V : Set V3} {X : Set V3} {u0 u1 v1 v2 : V3}
     have hset : ({a, b, v} : Set V3) = {u0, u1, v} := by
       ext t; have ht := Set.ext_iff.mp hab t
       simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at ht ⊢; clear * - ht; tauto
-    have hncab : ¬Collinear3 a b v := fun hcol => hncv (by show Collinear ℝ _; rwa [← hset])
+    have hncab : ¬Collinear3 a b v := fun hcol => hncv (by
+      change Collinear ℝ ({u0, u1, v} : Set V3)
+      rwa [← hset])
     have hχp : 0 ≤ chiMsb [a, b, v] p := CELL_NN hp hs hlab (hXeq ▸ hpw.1)
     have hχq : 0 ≤ chiMsb [a, b, v] q := CELL_NN hp hs hlab (hXeq ▸ hqX.1)
     have hχx : chiMsb [a, b, v] (c • p + d • q) = 0 := by
       refine AFFINE_IMP_CHI_MSB_0 [a, b, v] _ (by simp) ?_
       rw [pa18_set3, hxdef, hset, show ({u0, u1, v} : Set V3) = {u0, u1} ∪ {v} by
-        ext t; simp; clear * -; tauto]
+        rw [Set.union_singleton]
+        ext t
+        simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
+        tauto]
       exact AFF_GT_SUBSET_AFFINE_HULL _ _ hxaffGt
     rw [CHI_MSB_ADDITIVE [a, b, v] p q c d hcd] at hχx
     obtain ⟨hχp0, hχq0⟩ := ADD_NN_ZERO c d _ _ hcpos hdpos hχp hχq hχx
@@ -451,7 +461,9 @@ theorem BDXKHTW {V : Set V3} {X : Set V3} {u0 u1 v1 v2 : V3}
         w ∈ (affineSpan ℝ ({a, b, v} : Set V3) : Set V3) := fun w hw => by
       refine COPLANAR_INSERT w hdim ?_
       convert (CHI_MSB_COPLANAR a b v w).2 hw using 1
-      ext t; simp; clear * -; tauto
+      ext t
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
+      tauto
     refine hcopq ⟨a, b, v, ?_⟩
     rintro t (ht | ht | ht | ht) <;> rw [ht]
     · exact hmem p hχp0
@@ -460,7 +472,7 @@ theorem BDXKHTW {V : Set V3} {X : Set V3} {u0 u1 v1 v2 : V3}
     · exact mem_affineSpan ℝ (by rw [hset]; simp)
   by_cases hXYc : X = ccCell V [u0, u1, v]
   · exact hcontra u0 u1 rfl hleafv hXYc
-  · exact hcontra u1 u0 (by ext t; simp; clear * -; tauto) (ZASUVOR hp hs hleafv).1
+  · exact hcontra u1 u0 (Set.pair_comm u1 u0) (ZASUVOR hp hs hleafv).1
       (pa18w4_swap_via_CFFONNL hp hs hleafv hX he x hxX hxaffGt hXYc)
 
 /-! ### Wedge complements and `EWYBJUA` (leaf_cell.hl:4167-4306) -/
@@ -535,7 +547,7 @@ Flyspeck source: `packing/sum_gamma.hl` (lines 62–1462).
 
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical ComplexConjugate
+open Kepler.Geom Set ComplexConjugate
 
 noncomputable section
 
@@ -547,6 +559,7 @@ private theorem p18_setSum_eq {α : Type*} {s : Set α} (hs : s.Finite) (f : α 
 
 private theorem p18_setSum_union {α : Type*} {s t : Set α} (hs : s.Finite) (ht : t.Finite)
     (hdisj : Disjoint s t) (f : α → ℝ) : setSum (s ∪ t) f = setSum s f + setSum t f := by
+  classical
   rw [p18_setSum_eq (hs.union ht), p18_setSum_eq hs, p18_setSum_eq ht, Set.Finite.toFinset_union]
   exact Finset.sum_union (Finset.disjoint_left.mpr fun a ha hb =>
     Set.disjoint_left.mp hdisj (hs.mem_toFinset.mp ha) (ht.mem_toFinset.mp hb))
@@ -882,6 +895,32 @@ private theorem p18_crit_family_card (V : Set V3) (u v : V3) (hs : saturated V)
 
 /-! ### `SUM_GAMMAX_LMFUN_ESTIMATE`: cluster-sum main assembly -/
 
+private theorem leafShellBound (V : Set V3) (width : ℝ) (hp : Packing V) :
+    ∃ d : ℝ, ∀ r : ℝ, 1 ≤ r →
+      (Nat.card {u | u ∈ V ∧ u ∈ Metric.ball 0 r ∧ u ∉ Metric.ball 0 (r - width)} : ℝ) ≤
+        d * r ^ 2 := by
+  obtain ⟨d, hd⟩ := PACKING_BALL_BOUNDARY V 0 0 width hp
+  simp only [add_zero] at hd
+  refine ⟨d, fun r hr => ?_⟩
+  have heq : {u | u ∈ V ∧ u ∈ Metric.ball 0 r ∧ u ∉ Metric.ball 0 (r - width)} =
+      (V ∩ Metric.ball 0 r) \ (V ∩ Metric.ball 0 (r - width)) := by
+    ext u
+    simp only [Set.mem_ofPred_eq, Set.mem_sdiff, Set.mem_inter_iff]
+    tauto
+  rw [heq]
+  exact hd r hr
+
+private theorem setSum_le_of_card_bound {α : Type*} {S U : Set α} {c M : ℝ}
+    {f : α → ℝ} (hU : U.Finite) (hcard : (Nat.card U : ℝ) ≤ c) (hS : S ⊆ U)
+    (hM : 0 ≤ M) (hf : ∀ x ∈ S, f x ≤ M) : setSum S f ≤ c * M := by
+  have hSfin : S.Finite := hU.subset hS
+  refine (p18_setSum_le hSfin _ _ hf).trans ?_
+  rw [p18_setSum_const hSfin M]
+  have hle : (Nat.card S : ℝ) ≤ (Nat.card U : ℝ) := Nat.cast_le.mpr <| by
+    rw [Nat.card_coe_set_eq, Nat.card_coe_set_eq]
+    exact Set.ncard_le_ncard hS hU
+  exact mul_le_mul_of_nonneg_right (hle.trans hcard) hM
+
 theorem SUM_GAMMAX_LMFUN_ESTIMATE : SUM_GAMMAX_LMFUN_ESTIMATE_concl := by
   intro V
   classical
@@ -892,9 +931,8 @@ theorem SUM_GAMMAX_LMFUN_ESTIMATE : SUM_GAMMAX_LMFUN_ESTIMATE_concl := by
   obtain ⟨c1, hc1⟩ := p18_BOUND_GAMMA_X_lmfun
   obtain ⟨c2n, hc2⟩ := CARD_MCELL_CONTAINS_POINT_klemma
   obtain ⟨c3, hc3⟩ := BumpP4.BOUND_BETA_BUMP
-  obtain ⟨d1, hd1⟩ := PACKING_BALL_BOUNDARY V 0 0 8 hp
-  obtain ⟨d3, hd3⟩ := PACKING_BALL_BOUNDARY V 0 0 16 hp
-  simp only [add_zero] at hd1 hd3
+  obtain ⟨d1, hd1⟩ := leafShellBound V 8 hp
+  obtain ⟨d3, hd3⟩ := leafShellBound V 16 hp
   set c2 : ℝ := (c2n : ℝ)
   set cc1 : ℝ := max c1 1
   set cc3 : ℝ := max c3 1
@@ -910,14 +948,8 @@ theorem SUM_GAMMAX_LMFUN_ESTIMATE : SUM_GAMMAX_LMFUN_ESTIMATE_concl := by
   have hT3'sub : T3' ⊆ T1 := fun _ hu => ⟨hu.1, hu.2.1⟩
   have hT3fin : T3.Finite := hT1fin.subset hT3sub
   have hT3'fin : T3'.Finite := hT1fin.subset hT3'sub
-  have hd1r : (Nat.card T3 : ℝ) ≤ d1 * r ^ 2 := by
-    rw [show T3 = (V ∩ Metric.ball 0 r) \ (V ∩ Metric.ball 0 (r - 8)) by
-      ext u; simp [T3]; clear * -; tauto]
-    exact hd1 r hr1
-  have hd3r : (Nat.card T3' : ℝ) ≤ d3 * r ^ 2 := by
-    rw [show T3' = (V ∩ Metric.ball 0 r) \ (V ∩ Metric.ball 0 (r - 16)) by
-      ext u; simp [T3']; clear * -; tauto]
-    exact hd3 r hr1
+  have hd1r : (Nat.card T3 : ℝ) ≤ d1 * r ^ 2 := hd1 r hr1
+  have hd3r : (Nat.card T3' : ℝ) ≤ d3 * r ^ 2 := hd3 r hr1
   set B : Set (Set V3) := {X | X ⊆ Metric.ball 0 r ∧ X ∈ mcellSet V}
   set B0 : Set (Set V3) := {X | X ∈ B ∧ criticalEdgeX V X = ∅}
   set B1 : Set (Set V3) := {X | X ∈ B ∧ criticalEdgeX V X ≠ ∅}
@@ -926,8 +958,10 @@ theorem SUM_GAMMAX_LMFUN_ESTIMATE : SUM_GAMMAX_LMFUN_ESTIMATE_concl := by
   have hB1fin : B1.Finite := hBfin.subset fun _ hX => hX.1
   have hB0pos : 0 ≤ setSum B0 (fun X => gammaX V X lmfun) :=
     p18_setSum_nonneg hB0fin _ fun X hX => hts V X hsat hpack hX.1.2 hX.2
-  have hBsplit : B = B0 ∪ B1 := by ext X; simp only [B0, B1, Set.mem_union, Set.mem_ofPred]; clear *
-    -; tauto
+  have hBsplit : B = B0 ∪ B1 := by
+    ext X
+    simp only [B0, B1, Set.mem_union, Set.mem_ofPred]
+    tauto
   have hB0B1disj : Disjoint B0 B1 := Set.disjoint_left.mpr fun _ h1 h2 => h2.2 h1.2
   set T2 : Set (Set V3) := {y | ∃ u ∈ T1, ∃ v ∈ T1, u ≠ v ∧ y = {u, v} ∧ hl [u, v] ≤ hplus}
   let pairsOf (S : Set V3) : Set (Set V3) :=
@@ -981,14 +1015,9 @@ theorem SUM_GAMMAX_LMFUN_ESTIMATE : SUM_GAMMAX_LMFUN_ESTIMATE_concl := by
   have hDisj : ∀ s e, Disjoint (inB s e) (outB s e) := fun _ _ =>
     Set.disjoint_left.mpr fun _ h1 h2 => h2.2 h1.2
   have hSubLe : ∀ {e : Set V3}, e ∈ T2 → ∀ {S : Set (Set V3)}, S ⊆ cellCluster V e →
-      ∀ {M : ℝ}, 0 ≤ M → ∀ {f : Set V3 → ℝ}, (∀ X ∈ S, f X ≤ M) → setSum S f ≤ c2 * M := by
-    intro e he S hS M hM f hf
-    have hSfin : S.Finite := (hfamfin e he).subset hS
-    refine (p18_setSum_le hSfin _ _ hf).trans ?_
-    rw [p18_setSum_const hSfin M]
-    have hcardS : (Nat.card S : ℝ) ≤ (Nat.card (cellCluster V e) : ℝ) := Nat.cast_le.mpr <| by
-      rw [Nat.card_coe_set_eq, Nat.card_coe_set_eq]; exact Set.ncard_le_ncard hS (hfamfin e he)
-    exact mul_le_mul_of_nonneg_right (hcardS.trans (hfamcard e he)) hM
+      ∀ {M : ℝ}, 0 ≤ M → ∀ {f : Set V3 → ℝ}, (∀ X ∈ S, f X ≤ M) → setSum S f ≤ c2 * M :=
+    fun {e} he {_} hS {_} hM {_} hf =>
+      setSum_le_of_card_bound (hfamfin e he) (hfamcard e he) hS hM hf
   have hOutEmpty : ∀ {s : ℝ} {e : Set V3}, e ∈ T2 →
       e ∉ pairsOf {u | u ∈ V ∧ u ∈ Metric.ball 0 r ∧ u ∉ Metric.ball 0 (s - 8)} →
       outB s e = ∅ := by

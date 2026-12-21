@@ -29,7 +29,7 @@ the `ScsV39` structure and realization sets (`BBsV39`, `BBprimeV39`, `BBprime2V3
 
 namespace Kepler.Text
 
-open Kepler.Geom Kepler.Text.Fan Set Classical
+open Kepler.Geom Kepler.Text.Fan Set
 
 universe u
 
@@ -128,7 +128,7 @@ noncomputable def dTame (n : ℕ) : ℝ :=
 
 /-- HOL `tau_fun` (appendix.hl:96); the `V` argument is unused in the body
 (verbatim arity kept). -/
-noncomputable def tauFun (V : Set V3) (E : Set (Set V3)) (f : Set (V3 × V3)) : ℝ :=
+noncomputable def tauFun (_V : Set V3) (E : Set (Set V3)) (f : Set (V3 × V3)) : ℝ :=
   setSum f (fun e => rhoFun (norm e.1) * azimInFan e E) -
     (Real.pi + sol0) * ((f.ncard - 2 : ℕ) : ℝ)
 
@@ -224,6 +224,7 @@ def BBsV39 (s : ScsV39) (vv : ℕ → V3) : Prop :=
   (s.k ≤ 3 ∨ ConvexLocalFan (Set.range vv)
     (Set.range fun i => {vv i, vv (i + 1)}) (Set.range fun i => (vv i, vv (i + 1))))
 
+open Classical in
 /-- HOL `dsv_v39` (appendix.hl:427). -/
 noncomputable def dsvV39 (s : ScsV39) (vv : ℕ → V3) : ℝ :=
   s.d + 0.1 * (if isEarV39 s then 1 else -1) *

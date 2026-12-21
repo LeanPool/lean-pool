@@ -32,7 +32,7 @@ private theorem dihY_swap23 (a b c d e f : ℝ) :
   have hD4 : ∀ x1 x2 x3 x4 x5 x6 : ℝ,
       deltaX4 x1 x2 x3 x4 x5 x6 = deltaX4 x1 x3 x2 x4 x6 x5 := fun _ _ _ _ _ _ => by
     simp only [deltaX4]; ring
-  show dihXf (a * a) (b * b) (c * c) (d * d) (e * e) (f * f)
+  change dihXf (a * a) (b * b) (c * c) (d * d) (e * e) (f * f)
       = dihXf (a * a) (c * c) (b * b) (d * d) (f * f) (e * e)
   unfold dihXf
   rw [hD2 (a * a) (b * b) (c * c) (d * d) (e * e) (f * f),
@@ -223,7 +223,7 @@ theorem dih_y_mono_p22 (y1 y2 y3 y4 y5 y6 y4' : ℝ)
     dihY y1 y2 y3 y4 y5 y6 ≤ dihY y1 y2 y3 y4' y5 y6 := by
   have hx1 : 0 < y1 * y1 := mul_pos hy1 hy1
   have h44 : y4 * y4 ≤ y4' * y4' := by nlinarith
-  show dihXf (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) ≤
+  change dihXf (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) ≤
     dihXf (y1 * y1) (y2 * y2) (y3 * y3) (y4' * y4') (y5 * y5) (y6 * y6)
   unfold dihXf
   have hs0 : 0 < 4 * (y1 * y1) * deltaX (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6)
