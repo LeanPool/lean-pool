@@ -134,7 +134,7 @@ private theorem terminalNormalizer (c : ℂ) (d : ℝ) (hd : 0 ≤ d) :
     simp only [Complex.ofReal_zero] at hcast ⊢
     rw [hcast]
     convert Complex.exp_zero using 1
-    ring
+    ring_nf
 
 /-- Extending an outer endpoint preserves a height integral when the added
 exponential is normalized by its Gaussian moment. -/

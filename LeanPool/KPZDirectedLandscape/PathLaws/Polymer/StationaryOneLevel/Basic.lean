@@ -546,7 +546,8 @@ theorem weighted_spatial_tail_provider {β : PositiveReal} {φ : ℝ → ℝ} (h
   have hp : 0 ≤ t ^ (3 / 4 : ℝ) := Real.rpow_nonneg ht _
   have haR : |a| ≤ R := by simpa only [Metric.mem_closedBall, Real.dist_eq, sub_zero] using hKR ha
   have hpow : |a + t| ^ (3 / 4 : ℝ) ≤ R ^ (3 / 4 : ℝ) + t ^ (3 / 4 : ℝ) :=
-    (Real.rpow_le_rpow (abs_nonneg _) ((abs_add_le a t).trans (by rw [abs_of_nonneg ht];
+    (Real.rpow_le_rpow (abs_nonneg _) ((abs_add_le a t).trans (by
+      rw [abs_of_nonneg ht]
       exact add_le_add haR le_rfl))
       (by norm_num)).trans (Real.rpow_add_le_add_rpow hR.le ht (by norm_num) (by norm_num))
   have hpa := Real.rpow_le_rpow (abs_nonneg a) haR (show (0 : ℝ) ≤ 3 / 4 by norm_num)

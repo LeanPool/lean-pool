@@ -156,7 +156,7 @@ theorem norm_mqrVerticalIntegrand (r : TASEP.Positive) (x z v d t : ℝ) :
         (2 * Real.pi) * Real.exp (-(r.val * d + x) * t ^ 2) := by
   rw [mqrVerticalIntegrand, norm_mul, Complex.norm_I, mul_one, mqrContour_norm,
     sub_eq_add_neg, Real.exp_add]
-  ring
+  ring_nf
 
 theorem integrable_mqrVerticalIntegrand (r : TASEP.Positive) (x z v d : ℝ)
     (hd : 0 < r.val * d + x) : Integrable (mqrVerticalIntegrand r x z v d) := by

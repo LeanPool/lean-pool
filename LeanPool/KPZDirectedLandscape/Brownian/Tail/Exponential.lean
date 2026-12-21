@@ -225,7 +225,7 @@ private theorem windowMax_lintegral_le {W : PathLaw} {m : ℝ}
     change mgf (fun x : ℝ => x) ν c = _
     rw [mgf_fun_id_gaussianReal]
     push_cast
-    ring
+    ring_nf
   refine (mul_le_mul_right hlin 4).trans_eq ?_
   rw [← ofReal_integral_eq_lintegral_ofReal (integrable_exp_mul_gaussianReal c)
     (Eventually.of_forall fun x => (Real.exp_pos (c * x)).le), hmgf,

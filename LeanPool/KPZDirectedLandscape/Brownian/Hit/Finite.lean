@@ -90,7 +90,7 @@ private theorem lowerHit_reflect {W : PathLaw} (hW : is_two_sided_wiener₂ W)
     ext f
     change -(2 * u - ((-f) (s + T) - (-f) s)) ∈ A ↔ (-2 * u - X f) ∈ A
     simp only [ContinuousMap.neg_apply, X]
-    ring
+    ring_nf
   have hm₂ : Measurable (fun f => 2 * u - X f) := measurable_const.sub hX
   calc
     _ = ((W : Measure C(ℝ, ℝ)).map N) (upperHit s T u ∩ X ⁻¹' B) := by

@@ -59,6 +59,6 @@ theorem gaussianReal_two_mul_eq_withDensity (z : ℝ) {T : ℝ≥0} (hT : 0 < T)
   push_cast
   congr 1
   rw [div_eq_mul_inv, mul_comm]
-  congr 2 <;> ring
+  congr 2 <;> ring_nf
 
 end KPZDirectedLandscape.Brownian

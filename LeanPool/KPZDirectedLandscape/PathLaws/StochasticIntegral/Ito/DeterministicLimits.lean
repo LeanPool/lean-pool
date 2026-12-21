@@ -136,7 +136,7 @@ theorem TimePartition.tendsto_stieltjesSum
   have hz : μ.variation {⟨0, T.2⟩} = 0 := by
     rw [hvar.variation_vectorMeasure_singleton,
       hA.continuousAt.continuousWithinAt.rightLim_eq,
-      hA.continuousAt.continuousWithinAt.leftLim_eq, sub_self, enorm_zero]
+      hA.continuousAt.continuousWithinAt.leftLim_eq, sub_self, eNorm_zero]
   have hpos : ∀ᵐ v ∂μ.variation, (0 : ℝ≥0) < v.1 := by
     filter_upwards [measure_eq_zero_iff_ae_notMem.mp hz] with v hv
     apply pos_iff_ne_zero.mpr

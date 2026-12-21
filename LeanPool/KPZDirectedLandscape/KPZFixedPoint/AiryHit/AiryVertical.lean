@@ -183,7 +183,7 @@ private theorem mqrHorizontal_tendsto
       _ = _ := by
         rw [ht, sub_eq_add_neg, Real.exp_add]
         dsimp only [C, A]
-        ring
+        ring_nf
   calc
     _ ≤ (C * Real.exp (-A * R ^ 2)) * |R / 2 - d| := hbound
     _ ≤ (C * Real.exp (-R)) * R :=

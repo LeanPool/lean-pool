@@ -219,7 +219,7 @@ theorem tendsto_walkProbability_div_two_sqrt (ε : ℕ → ℝ) (m : ℕ → ℕ
       _ = (a j : ℝ) * ε j := by rw [← haR]; ring
   have hbe : Tendsto (fun j => (b j : ℝ) * ε j) atTop (𝓝 (r / 2)) := by
     have h : Tendsto (fun j => (m j : ℝ) * ε j - (a j : ℝ) * ε j) atTop (𝓝 (r / 2)) := by
-      convert hmε.sub hae using 1; ring
+      convert hmε.sub hae using 1; ring_nf
     apply h.congr'
     filter_upwards [hab] with j hj
     have habR : (a j : ℝ) + b j = m j := by exact_mod_cast hj.1

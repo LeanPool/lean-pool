@@ -114,7 +114,7 @@ theorem free_energy_zero_temperature_of_deps
     let D := fun M => ENNReal.ofReal ((2 * C) ^ p * E M ^ (4 * p))
     have hi : Integrable (fun M => (2 * C) ^ p * E M ^ (4 * p)) P := hiE.const_mul _
     have hDfin : (∫⁻ M, D M ∂P) < ∞ := by
-      exact lt_of_le_of_lt (lintegral_ofReal_le_lintegral_enorm _) hi.hasFiniteIntegral
+      exact lt_of_le_of_lt (lintegral_ofReal_le_lintegral_eNorm _) hi.hasFiniteIntegral
     refine ⟨D, hDfin, fun β hβ => ?_⟩
     filter_upwards [hfin] with M hM
     obtain ⟨hE, hbE⟩ := polynomialBrownianEnvelope_bound_provider θ M.val hM
