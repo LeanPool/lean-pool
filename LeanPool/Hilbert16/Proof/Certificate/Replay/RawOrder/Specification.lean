@@ -34,6 +34,20 @@ def RawNeighborsSeparate (j : Fin 182) : Prop :=
 
 Traverse the raw data once, then retrieve the checked row or neighboring pair by index.
 The block theorems retain their per-entry auxiliary lemmas.
+
+To diagnose a failed check, make a scratch copy of this file and add
+`meta import LeanPool.Hilbert16.Proof.Certificate.WitnessData` to its imports.
+Evaluate the corresponding expression immediately after its private predicate:
+
+```lean
+#eval WitnessData.bracketEntries.toList.findIdx? (fun row => !rawRowCheck row)
+#eval (WitnessData.bracketEntries.toList.zip WitnessData.bracketEntries.toList.tail).findIdx?
+  (fun pair => !rawNeighborsCheck pair)
+```
+
+The result is `none` when the check passes. A result of `some j` gives the
+zero-based row index for the first expression and the left row of the first
+failing pair `(j, j + 1)` for the second.
 -/
 
 private abbrev RawBracketRow := (ℤ × ℤ) × (ℤ × ℤ)
