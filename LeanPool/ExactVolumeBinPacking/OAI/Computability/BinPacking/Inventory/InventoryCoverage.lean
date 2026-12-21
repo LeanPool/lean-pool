@@ -117,7 +117,8 @@ private theorem treeSubclass_ne_s (t : D.TreeRow) : D.treeSubclass t ≠ .s := b
 
 private theorem treeSubclass_tree (t : D.TreeRow) :
     D.treeSubclass t = .tp ∨ D.treeSubclass t = .tm := by
-  rcases t with p | (m | pad)
+  unfold InventoryData.treeSubclass
+  split
   · exact Or.inl rfl
   · exact Or.inr rfl
   · exact Or.inl rfl
@@ -207,6 +208,48 @@ theorem jobRowPrefix_card (e : D.Item ≃ I.Item) (v : D.Vertex) (a : ℚ) :
   · rw [Finset.card_product]
     rfl
 
+private theorem card_inventory_filter {α : Type*} [Fintype α]
+    (embed : α → D.Item) (injective : Function.Injective embed)
+    {P : D.Item → Prop} [DecidablePred P] {Q : α → Prop} [DecidablePred Q]
+    (membership : ∀ i, P i ↔ ∃ x, Q x ∧ embed x = i) :
+    (Finset.univ.filter P).card = (Finset.univ.filter Q).card := by
+  classical
+  let embedding : α ↪ D.Item := ⟨embed, injective⟩
+  have image : Finset.univ.filter P = (Finset.univ.filter Q).map embedding := by
+    ext i
+    simp only [Finset.mem_filter, Finset.mem_map, Finset.mem_univ, true_and]
+    exact membership i
+  rw [image, Finset.card_map]
+
+private theorem card_keyAnchors (D : InventoryData) (v : D.Vertex) (P : ℚ → Prop)
+    [DecidablePred P] :
+    (Finset.univ.filter fun i =>
+      D.itemSubclass i = .y ∧ D.itemLabel i = some v ∧ P (itemKeyBaseline D i)).card =
+    (Finset.univ.filter fun j : D.JobCopy v =>
+      P (Geometry.baseline D.graph.edges.length D.R (D.jobPosition j))).card := by
+  classical
+  refine card_inventory_filter (fun j => ⟨.anchor, ⟨v, .inr j⟩⟩) ?_ ?_
+  · intro x y equality
+    have sameCopy : (⟨v, .inr x⟩ : D.RoleCopies .anchor) = ⟨v, .inr y⟩ :=
+      eq_of_heq (Sigma.mk.inj equality).2
+    exact Sum.inr.inj (eq_of_heq (Sigma.mk.inj sameCopy).2)
+  · intro i
+    constructor
+    · rintro ⟨subclass, label, point⟩
+      have role : D.itemRole i = .anchor :=
+        (D.itemSubclass_role i).symm.trans (congrArg Subclass.role subclass)
+      rcases i with ⟨r, copy⟩
+      change r = .anchor at role
+      subst r
+      rcases copy with ⟨w, deadline | job⟩
+      · cases subclass
+      · have vertex : w = v := Option.some.inj label
+        subst w
+        exact ⟨job, by simpa only [itemKeyBaseline] using point, rfl⟩
+    · rintro ⟨job, point, rfl⟩
+      exact ⟨by simp only [InventoryData.itemSubclass], by simp only [InventoryData.itemLabel],
+        by simpa only [itemKeyBaseline] using point⟩
+
 theorem treeRowPrefix_card (e : D.Item ≃ I.Item) (v : D.Vertex) (a : ℚ) :
     (Coverage.treeRowPrefixAt (PackingCounts.subclass e) (PackingCounts.label e) v
       (rowBaseline e) a).card = (treePrefix D a).card := by
@@ -227,13 +270,9 @@ theorem keyPrefix_card (e : D.Item ≃ I.Item) (v : D.Vertex) (a : ℚ) :
   classical
   unfold Coverage.keyPrefixAt
   rw [card_filter_transport e]
-  simp only [jobPrefix, Finset.card_eq_sum_ones, Finset.sum_filter]
-  simp [ite_and, -Finset.sum_boole, PackingCounts.subclass, PackingCounts.label, keyBaseline,
-    itemKeyBaseline,
-    InventoryData.itemSubclass, InventoryData.itemLabel, InventoryData.RoleCopies,
-    InventoryData.rowSubclass, InventoryData.treeSubclass, InventoryData.TreeRow,
-    Fintype.sum_sigma,
-    Role.sum_univ, Fintype.sum_sum_type, Fintype.sum_prod_type]
+  simp only [PackingCounts.subclass, PackingCounts.label, keyBaseline, Function.comp_apply,
+    e.symm_apply_apply, jobPrefix]
+  exact card_keyAnchors D v (· ≤ a)
 
 theorem deadlinePrefix_card (e : D.Item ≃ I.Item) (v : D.Vertex) (a : ℚ) :
     (Coverage.deadlinePrefixAt (PackingCounts.subclass e) (PackingCounts.label e) v
@@ -242,13 +281,29 @@ theorem deadlinePrefix_card (e : D.Item ≃ I.Item) (v : D.Vertex) (a : ℚ) :
   classical
   unfold Coverage.deadlinePrefixAt
   rw [card_filter_transport e]
-  simp only [Finset.card_eq_sum_ones, Finset.sum_filter]
-  simp [ite_and, -Finset.sum_boole, PackingCounts.subclass, PackingCounts.label,
-  anchorDeadline, itemDeadline,
-    InventoryData.itemSubclass, InventoryData.itemLabel, InventoryData.RoleCopies,
-    InventoryData.rowSubclass, InventoryData.treeSubclass, InventoryData.TreeRow,
-    Fintype.sum_sigma,
-    Role.sum_univ, Fintype.sum_sum_type, Fintype.sum_prod_type]
+  simp only [PackingCounts.subclass, PackingCounts.label, anchorDeadline, Function.comp_apply,
+    e.symm_apply_apply]
+  refine card_inventory_filter (fun z => ⟨.anchor, ⟨v, .inl z⟩⟩) ?_ ?_
+  · intro x y equality
+    have sameCopy : (⟨v, .inl x⟩ : D.RoleCopies .anchor) = ⟨v, .inl y⟩ :=
+      eq_of_heq (Sigma.mk.inj equality).2
+    exact Sum.inl.inj (eq_of_heq (Sigma.mk.inj sameCopy).2)
+  · intro i
+    constructor
+    · rintro ⟨subclass, label, bound⟩
+      have role : D.itemRole i = .anchor :=
+        (D.itemSubclass_role i).symm.trans (congrArg Subclass.role subclass)
+      rcases i with ⟨r, copy⟩
+      change r = .anchor at role
+      subst r
+      rcases copy with ⟨w, deadline | job⟩
+      · have vertex : w = v := Option.some.inj label
+        subst w
+        exact ⟨deadline, by simpa only [itemDeadline] using bound, rfl⟩
+      · cases subclass
+    · rintro ⟨deadline, bound, rfl⟩
+      exact ⟨by simp only [InventoryData.itemSubclass], by simp only [InventoryData.itemLabel],
+        by simpa only [itemDeadline] using bound⟩
 
 theorem originalBaselinePrefix_card (D : InventoryData) (v : D.Vertex) (a : ℚ) :
     (originalBaselinePrefix D v a).card = (treePrefix D a).card + (jobPrefix D v a).card := by
@@ -268,13 +323,9 @@ theorem currentKeyItems_card (e : D.Item ≃ I.Item) (v : D.Vertex) (current : �
   classical
   unfold Coverage.currentKeyItemsAt
   rw [card_filter_transport e]
-  simp only [jobsAt, Finset.card_eq_sum_ones, Finset.sum_filter]
-  simp [ite_and, -Finset.sum_boole, PackingCounts.subclass, PackingCounts.label, keyBaseline,
-    itemKeyBaseline,
-    InventoryData.itemSubclass, InventoryData.itemLabel, InventoryData.RoleCopies,
-    InventoryData.rowSubclass, InventoryData.treeSubclass, InventoryData.TreeRow,
-    Fintype.sum_sigma,
-    Role.sum_univ, Fintype.sum_sum_type, Fintype.sum_prod_type]
+  simp only [PackingCounts.subclass, PackingCounts.label, keyBaseline, Function.comp_apply,
+    e.symm_apply_apply, jobsAt]
+  exact card_keyAnchors D v (· = current)
 
 theorem currentShortItems_card (e : D.Item ≃ I.Item) (v : D.Vertex) (current : ℚ) :
     (Coverage.currentShortItemsAt (PackingCounts.subclass e) (PackingCounts.label e) v

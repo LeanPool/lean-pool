@@ -414,8 +414,9 @@ namespace InventoryData
 variable (D : InventoryData)
 
 theorem card_treeRow : Fintype.card D.TreeRow = D.t := by
-  simp [TreeRow, t, tPlus, tMinus, Nat.mul_comm, Nat.add_assoc,
-    Nat.add_comm, Nat.add_left_comm]
+  change Fintype.card ((D.plus.Node × Fin D.d) ⊕ ((D.minus.Node × Fin D.d) ⊕ Fin D.P)) = _
+  simp only [Fintype.card_sum, Fintype.card_prod, Fintype.card_fin, t, tPlus, tMinus]
+  ac_rfl
 
 theorem card_jobCopy (v : D.Vertex) : Fintype.card (D.JobCopy v) = D.J v :=
   D.graph.card_jobCopy D.R D.d v
@@ -541,10 +542,16 @@ theorem card_flagCopy : Fintype.card D.FlagCopy = D.B := by
 theorem card_roleCopies (hk : D.k ≤ D.graph.n) (r : Role) :
     Fintype.card (D.RoleCopies r) = D.B := by
   cases r with
-  | x => simp [RoleCopies, Fintype.card_sigma, D.card_rowAt, B]
-  | anchor => simp [RoleCopies, Fintype.card_sigma, D.card_anchorAt, B]
+  | x =>
+      change Fintype.card (Σ v : D.Vertex, D.RowAt v) = _
+      simp only [Fintype.card_sigma, D.card_rowAt, B]
+  | anchor =>
+      change Fintype.card (Σ v : D.Vertex, D.AnchorAt v) = _
+      simp only [Fintype.card_sigma, D.card_anchorAt, B]
   | «global» => exact D.card_globalCopy hk
-  | «local» => simp [RoleCopies, Fintype.card_sigma, D.card_localAt, B]
+  | «local» =>
+      change Fintype.card (Σ v : D.Vertex, D.LocalAt v) = _
+      simp only [Fintype.card_sigma, D.card_localAt, B]
   | flag => exact D.card_flagCopy
 
 theorem card_item (hk : D.k ≤ D.graph.n) : Fintype.card D.Item = 5 * D.B := by
@@ -918,35 +925,52 @@ theorem total_primaryScore_eq_zero (hk : D.k ≤ D.graph.n) :
   · rw [D.subclassCount_tm, D.subclassCount_um]
     simp [minusSlots]
 
+private theorem labelledRoleCount_eq_sum (r : Role) (v : D.Vertex) :
+    labelledRoleCount D.itemSubclass D.itemLabel r v =
+      ∑ i : D.RoleCopies r, if D.itemLabel ⟨r, i⟩ = some v then 1 else 0 := by
+  classical
+  unfold labelledRoleCount
+  rw [Fintype.sum_sigma, Finset.sum_eq_single r]
+  · simp only [D.itemSubclass_role, itemRole, true_and]
+  · intro s _ different
+    simp only [D.itemSubclass_role, itemRole, different, false_and, ite_false,
+      Finset.sum_const_zero]
+  · simp only [Finset.mem_univ, not_true_eq_false, IsEmpty.forall_iff]
+
+private theorem sum_labelledCopies {α : Type*} [Fintype α] [DecidableEq α]
+    {β : α → Type*} [∀ w, Fintype (β w)] (v : α) :
+    (∑ i : Σ w, β w, if some i.1 = some v then (1 : ℤ) else 0) = Fintype.card (β v) := by
+  classical
+  rw [Fintype.sum_sigma, Finset.sum_eq_single v]
+  · simp only [ite_true, Finset.sum_const, Finset.card_univ, nsmul_eq_mul,
+      mul_one]
+  · intro w _ different
+    simp only [Option.some.injEq, different, ite_false, Finset.sum_const_zero]
+  · simp only [Finset.mem_univ, not_true_eq_false, IsEmpty.forall_iff]
+
 theorem labelledRoleCount_x (v : D.Vertex) :
     labelledRoleCount D.itemSubclass D.itemLabel .x v =
       ((D.t + 2 * D.J v : ℕ) : ℤ) := by
-  classical
-  unfold labelledRoleCount
-  simp_rw [D.itemSubclass_role]
-  rw [Fintype.sum_sigma, Role.sum_univ]
-  simp only [itemRole, RoleCopies, Fintype.sum_sigma]
-  simp [itemLabel, D.card_rowAt]
+  rw [D.labelledRoleCount_eq_sum]
+  simp only [itemLabel]
+  change (∑ i : Σ w : D.Vertex, D.RowAt w, if some i.1 = some v then (1 : ℤ) else 0) = _
+  rw [sum_labelledCopies, D.card_rowAt]
 
 theorem labelledRoleCount_anchor (v : D.Vertex) :
     labelledRoleCount D.itemSubclass D.itemLabel .anchor v =
       ((D.t + 2 * D.J v : ℕ) : ℤ) := by
-  classical
-  unfold labelledRoleCount
-  simp_rw [D.itemSubclass_role]
-  rw [Fintype.sum_sigma, Role.sum_univ]
-  simp only [itemRole, RoleCopies, Fintype.sum_sigma]
-  simp [itemLabel, D.card_anchorAt]
+  rw [D.labelledRoleCount_eq_sum]
+  simp only [itemLabel]
+  change (∑ i : Σ w : D.Vertex, D.AnchorAt w, if some i.1 = some v then (1 : ℤ) else 0) = _
+  rw [sum_labelledCopies, D.card_anchorAt]
 
 theorem labelledRoleCount_local (v : D.Vertex) :
     labelledRoleCount D.itemSubclass D.itemLabel .«local» v =
       ((D.t + 2 * D.J v : ℕ) : ℤ) := by
-  classical
-  unfold labelledRoleCount
-  simp_rw [D.itemSubclass_role]
-  rw [Fintype.sum_sigma, Role.sum_univ]
-  simp only [itemRole, RoleCopies, Fintype.sum_sigma]
-  simp [itemLabel, D.card_localAt]
+  rw [D.labelledRoleCount_eq_sum]
+  simp only [itemLabel]
+  change (∑ i : Σ w : D.Vertex, D.LocalAt w, if some i.1 = some v then (1 : ℤ) else 0) = _
+  rw [sum_labelledCopies, D.card_localAt]
 
 theorem total_secondaryScore_eq_zero :
     (∑ i : D.Item, secondaryScore (D.itemSubclass i) (D.itemLabel i)) = 0 := by
