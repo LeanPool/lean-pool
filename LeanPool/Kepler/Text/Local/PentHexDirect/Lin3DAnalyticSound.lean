@@ -75,9 +75,10 @@ private theorem ph_siAbs_eq_zero {s : SI} {sr : ℝ} (h0 : siAbs s = 0) (hs : si
       rw [neg_div]; linarith [show 0 ≤ (1 : ℝ) / (pSNat56 : ℝ) by positivity], by positivity⟩
     | neg _ _ => simp only [siMulM56, siMem, Nat.zero_mul, hsh0, Nat.cast_one, zero_add]; exact ⟨by
       rw [neg_div]; linarith [show 0 ≤ (1 : ℝ) / (pSNat56 : ℝ) by positivity], by positivity⟩
-    | mix _ _ => simp only [siMulM56, siMem, Nat.zero_mul, hsh0, Nat.cast_one, zero_add, ite_self];
-      exact ⟨by rw [neg_div]; linarith [show 0 ≤ (1 : ℝ) / (pSNat56 : ℝ) by positivity], by
-      positivity⟩
+    | mix _ _ =>
+      simp only [siMulM56, siMem, Nat.zero_mul, hsh0, Nat.cast_one, zero_add, ite_self]
+      exact ⟨by rw [neg_div]; linarith [show 0 ≤ (1 : ℝ) / (pSNat56 : ℝ) by positivity],
+        by positivity⟩
   cases s with
   | zero => exact ⟨by simpa [siMem] using hs, fun _ => siMem_zero⟩
   | pos a b =>
@@ -504,35 +505,11 @@ private theorem ph_p1_const_zero {f : (Fin 6 → ℝ) → ℝ} {a : Fin 6} {ξ :
     rwa [← hupd] at hcomp
   exact hcomp'.unique hconst
 
-theorem phLin3DPullbackK_encl {cur : CBox6} (hb : SBoxOk (mkSBox56 cur) cur)
-    (d3_0 s3_0 s3_1 d4_0 s4 d5_0 s5 : OxI.QR)
-    {d3_0S s3_0S s3_1S d4_0S s4S d5_0S s5S : SI}
-    (hs3_0 : siMem s3_0S (qrToQ s3_0 : ℝ)) (hs3_1 : siMem s3_1S (qrToQ s3_1 : ℝ))
-    (hs4 : siMem s4S (qrToQ s4 : ℝ)) (hs5 : siMem s5S (qrToQ s5 : ℝ))
-    {g : (Fin 6 → ℝ) → ℝ} (hcd : ∀ z, ContDiffAt ℝ 2 g z)
-    {v : SI} {gv : SVec6} {ge : SHess6}
-    (hb6 : SBoxOk (phLin3DBox6K (mkSBox56 cur) d3_0S s3_0S s3_1S d4_0S s4S d5_0S s5S)
-      (phLin3DBox6C cur d3_0 s3_0 s3_1 d4_0 s4 d5_0 s5))
-    (hmid6 : boxMidV2 (phLin3DBox6C cur d3_0 s3_0 s3_1 d4_0 s4 d5_0 s5) =
-      phLin3DMap (qrToQ d3_0 : ℝ) (qrToQ s3_0 : ℝ) (qrToQ s3_1 : ℝ)
-        (qrToQ d4_0 : ℝ) (qrToQ s4 : ℝ) (qrToQ d5_0 : ℝ) (qrToQ s5 : ℝ) (boxMidV2 cur))
-    (hmem6 : ∀ ξ, boxMemV2 cur ξ →
-      boxMemV2 (phLin3DBox6C cur d3_0 s3_0 s3_1 d4_0 s4 d5_0 s5)
-        (phLin3DMap (qrToQ d3_0 : ℝ) (qrToQ s3_0 : ℝ) (qrToQ s3_1 : ℝ)
-          (qrToQ d4_0 : ℝ) (qrToQ s4 : ℝ) (qrToQ d5_0 : ℝ) (qrToQ s5 : ℝ) ξ))
-    (hgE : SActiveEncl (phLin3DBox6K (mkSBox56 cur) d3_0S s3_0S s3_1S d4_0S s4S d5_0S s5S)
-      (phLin3DBox6C cur d3_0 s3_0 s3_1 d4_0 s4 d5_0 s5) g (.full v gv ge)) :
-    SActiveEncl (mkSBox56 cur) cur
-      (g ∘ phLin3DMap (qrToQ d3_0 : ℝ) (qrToQ s3_0 : ℝ) (qrToQ s3_1 : ℝ)
-        (qrToQ d4_0 : ℝ) (qrToQ s4 : ℝ) (qrToQ d5_0 : ℝ) (qrToQ s5 : ℝ))
-      (phLin3DPullbackK (mkSBox56 cur).a s3_0S s3_1S s4S s5S (.full v gv ge)) := by
-  set F := phLin3DMap (qrToQ d3_0 : ℝ) (qrToQ s3_0 : ℝ) (qrToQ s3_1 : ℝ)
+private theorem ph_lin3D_contDiffAt
+    (d3_0 s3_0 s3_1 d4_0 s4 d5_0 s5 : OxI.QR) :
+  let F := phLin3DMap (qrToQ d3_0 : ℝ) (qrToQ s3_0 : ℝ) (qrToQ s3_1 : ℝ)
     (qrToQ d4_0 : ℝ) (qrToQ s4 : ℝ) (qrToQ d5_0 : ℝ) (qrToQ s5 : ℝ)
-  set box6 := phLin3DBox6K (mkSBox56 cur) d3_0S s3_0S s3_1S d4_0S s4S d5_0S s5S
-  have hdiff1 : ∀ z, DifferentiableAt ℝ g z := fun z => (hcd z).differentiableAt (by norm_num)
-  have hdiffp1 : ∀ k z, DifferentiableAt ℝ (partial1 k g) z :=
-    fun k z => differentiableAt_partial1 (hcd z) k
-  have hcdF : ∀ x, ContDiffAt ℝ 2 F x := fun x =>
+  ∀ x, ContDiffAt ℝ 2 F x := fun x =>
     contDiffAt_pi.mpr fun k => by
       fin_cases k
       · exact (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 6 => ℝ) 0).contDiff.contDiffAt
@@ -541,123 +518,147 @@ theorem phLin3DPullbackK_encl {cur : CBox6} (hb : SBoxOk (mkSBox56 cur) cur)
       · change ContDiffAt ℝ 2 (fun y : Fin 6 → ℝ => _ + _ * y 0 + _ * (y 1 + y 2)) x; fun_prop
       · change ContDiffAt ℝ 2 (fun y : Fin 6 → ℝ => _ + _ * (y 0 + y 2)) x; fun_prop
       · change ContDiffAt ℝ 2 (fun y : Fin 6 → ℝ => _ + _ * (y 0 + y 1)) x; fun_prop
+
+private def phLin3DHessianFormula (F : (Fin 6 → ℝ) → Fin 6 → ℝ) (g : (Fin 6 → ℝ) → ℝ)
+    (s3_0 s3_1 s4 s5 : ℝ) : Prop :=
+  ∀ (j i : Fin 6) (ξ : Fin 6 → ℝ),
+      (j.val = 0 → i.val = 0 → partial2 0 0 (g ∘ F) ξ =
+        (partial2 0 0 g (F ξ) + s3_0 * partial2 3 0 g (F ξ) + s4 * partial2
+          4 0 g (F ξ) + s5 * partial2 5 0 g (F ξ)) +
+        s3_0 * (partial2 0 3 g (F ξ) + s3_0 * partial2 3 3 g (F ξ) + s4 * partial2 4 3 g (F ξ) + s5
+          * partial2 5 3 g (F ξ)) +
+        s4 * (partial2 0 4 g (F ξ) + s3_0 * partial2 3 4 g (F ξ) + s4 * partial2 4 4 g (F ξ) + s5 *
+          partial2 5 4 g (F ξ)) +
+        s5 * (partial2 0 5 g (F ξ) + s3_0 * partial2 3 5 g (F ξ) + s4 * partial2 4 5 g (F ξ) + s5 *
+          partial2 5 5 g (F ξ))) ∧
+      (j.val = 0 → i.val = 1 → partial2 0 1 (g ∘ F) ξ =
+        (partial2 0 1 g (F ξ) + s3_0 * partial2 3 1 g (F ξ) + s4 * partial2
+          4 1 g (F ξ) + s5 * partial2 5 1 g (F ξ)) +
+        s3_1 * (partial2 0 3 g (F ξ) + s3_0 * partial2 3 3 g (F ξ) + s4 * partial2 4 3 g (F ξ) + s5
+          * partial2 5 3 g (F ξ)) +
+        s5 * (partial2 0 5 g (F ξ) + s3_0 * partial2 3 5 g (F ξ) + s4 * partial2 4 5 g (F ξ) + s5 *
+          partial2 5 5 g (F ξ))) ∧
+      (j.val = 0 → i.val = 2 → partial2 0 2 (g ∘ F) ξ =
+        (partial2 0 2 g (F ξ) + s3_0 * partial2 3 2 g (F ξ) + s4 * partial2
+          4 2 g (F ξ) + s5 * partial2 5 2 g (F ξ)) +
+        s3_1 * (partial2 0 3 g (F ξ) + s3_0 * partial2 3 3 g (F ξ) + s4 * partial2 4 3 g (F ξ) + s5
+          * partial2 5 3 g (F ξ)) +
+        s4 * (partial2 0 4 g (F ξ) + s3_0 * partial2 3 4 g (F ξ) + s4 * partial2 4 4 g (F ξ) + s5 *
+          partial2 5 4 g (F ξ))) ∧
+      (j.val = 1 → i.val = 1 → partial2 1 1 (g ∘ F) ξ =
+        (partial2 1 1 g (F ξ) + s3_1 * partial2 3 1 g (F ξ) + s5 * partial2
+          5 1 g (F ξ)) +
+        s3_1 * (partial2 1 3 g (F ξ) + s3_1 * partial2 3 3 g (F ξ) + s5 * partial2 5 3 g (F ξ)) +
+        s5 * (partial2 1 5 g (F ξ) + s3_1 * partial2 3 5 g (F ξ) + s5 * partial2 5 5 g (F ξ))) ∧
+      (j.val = 1 → i.val = 2 → partial2 1 2 (g ∘ F) ξ =
+        (partial2 1 2 g (F ξ) + s3_1 * partial2 3 2 g (F ξ) + s5 * partial2
+          5 2 g (F ξ)) +
+        s3_1 * (partial2 1 3 g (F ξ) + s3_1 * partial2 3 3 g (F ξ) + s5 * partial2 5 3 g (F ξ)) +
+        s4 * (partial2 1 4 g (F ξ) + s3_1 * partial2 3 4 g (F ξ) + s5 * partial2 5 4 g (F ξ))) ∧
+      (j.val = 2 → i.val = 2 → partial2 2 2 (g ∘ F) ξ =
+        (partial2 2 2 g (F ξ) + s3_1 * partial2 3 2 g (F ξ) + s4 * partial2
+          4 2 g (F ξ)) +
+        s3_1 * (partial2 2 3 g (F ξ) + s3_1 * partial2 3 3 g (F ξ) + s4 * partial2 4 3 g (F ξ)) +
+        s4 * (partial2 2 4 g (F ξ) + s3_1 * partial2 3 4 g (F ξ) + s4 * partial2 4 4 g (F ξ)))
+
+private theorem ph_lin3D_p2 (d3_0 s3_0 s3_1 d4_0 s4 d5_0 s5 : OxI.QR)
+    {g : (Fin 6 → ℝ) → ℝ} (hcd : ∀ z, ContDiffAt ℝ 2 g z) :
+  let F := phLin3DMap (qrToQ d3_0 : ℝ) (qrToQ s3_0 : ℝ) (qrToQ s3_1 : ℝ)
+    (qrToQ d4_0 : ℝ) (qrToQ s4 : ℝ) (qrToQ d5_0 : ℝ) (qrToQ s5 : ℝ)
+  phLin3DHessianFormula F g (qrToQ s3_0 : ℝ) (qrToQ s3_1 : ℝ) (qrToQ s4 : ℝ) (qrToQ s5 : ℝ) := by
+  have hdiff1 : ∀ z, DifferentiableAt ℝ g z := fun z => (hcd z).differentiableAt (by norm_num)
+  have hdiffp1 : ∀ k z, DifferentiableAt ℝ (partial1 k g) z :=
+    fun k z => differentiableAt_partial1 (hcd z) k
+  have hcdF := ph_lin3D_contDiffAt d3_0 s3_0 s3_1 d4_0 s4 d5_0 s5
   have hp1 := fun x => ph_lin3D_p1 (d3_0 := (qrToQ d3_0 : ℝ)) (s3_0 := (qrToQ s3_0 : ℝ))
     (s3_1 := (qrToQ s3_1 : ℝ)) (d4_0 := (qrToQ d4_0 : ℝ)) (s4 := (qrToQ s4 : ℝ))
     (d5_0 := (qrToQ d5_0 : ℝ)) (s5 := (qrToQ s5 : ℝ)) hdiff1 x
-  have hp2 : ∀ (j i : Fin 6) (ξ : Fin 6 → ℝ),
-      (j.val = 0 → i.val = 0 → partial2 0 0 (g ∘ F) ξ =
-        (partial2 0 0 g (F ξ) + (qrToQ s3_0 : ℝ) * partial2 3 0 g (F ξ) + (qrToQ s4 : ℝ) * partial2
-          4 0 g (F ξ) + (qrToQ s5 : ℝ) * partial2 5 0 g (F ξ)) +
-        (qrToQ s3_0 : ℝ) * (partial2 0 3 g (F ξ) + (qrToQ s3_0 : ℝ) * partial2 3 3 g (F ξ) + (qrToQ
-          s4 : ℝ) * partial2 4 3 g (F ξ) + (qrToQ s5 : ℝ) * partial2 5 3 g (F ξ)) +
-        (qrToQ s4 : ℝ) * (partial2 0 4 g (F ξ) + (qrToQ s3_0 : ℝ) * partial2 3 4 g (F ξ) + (qrToQ s4
-          : ℝ) * partial2 4 4 g (F ξ) + (qrToQ s5 : ℝ) * partial2 5 4 g (F ξ)) +
-        (qrToQ s5 : ℝ) * (partial2 0 5 g (F ξ) + (qrToQ s3_0 : ℝ) * partial2 3 5 g (F ξ) + (qrToQ s4
-          : ℝ) * partial2 4 5 g (F ξ) + (qrToQ s5 : ℝ) * partial2 5 5 g (F ξ))) ∧
-      (j.val = 0 → i.val = 1 → partial2 0 1 (g ∘ F) ξ =
-        (partial2 0 1 g (F ξ) + (qrToQ s3_0 : ℝ) * partial2 3 1 g (F ξ) + (qrToQ s4 : ℝ) * partial2
-          4 1 g (F ξ) + (qrToQ s5 : ℝ) * partial2 5 1 g (F ξ)) +
-        (qrToQ s3_1 : ℝ) * (partial2 0 3 g (F ξ) + (qrToQ s3_0 : ℝ) * partial2 3 3 g (F ξ) + (qrToQ
-          s4 : ℝ) * partial2 4 3 g (F ξ) + (qrToQ s5 : ℝ) * partial2 5 3 g (F ξ)) +
-        (qrToQ s5 : ℝ) * (partial2 0 5 g (F ξ) + (qrToQ s3_0 : ℝ) * partial2 3 5 g (F ξ) + (qrToQ s4
-          : ℝ) * partial2 4 5 g (F ξ) + (qrToQ s5 : ℝ) * partial2 5 5 g (F ξ))) ∧
-      (j.val = 0 → i.val = 2 → partial2 0 2 (g ∘ F) ξ =
-        (partial2 0 2 g (F ξ) + (qrToQ s3_0 : ℝ) * partial2 3 2 g (F ξ) + (qrToQ s4 : ℝ) * partial2
-          4 2 g (F ξ) + (qrToQ s5 : ℝ) * partial2 5 2 g (F ξ)) +
-        (qrToQ s3_1 : ℝ) * (partial2 0 3 g (F ξ) + (qrToQ s3_0 : ℝ) * partial2 3 3 g (F ξ) + (qrToQ
-          s4 : ℝ) * partial2 4 3 g (F ξ) + (qrToQ s5 : ℝ) * partial2 5 3 g (F ξ)) +
-        (qrToQ s4 : ℝ) * (partial2 0 4 g (F ξ) + (qrToQ s3_0 : ℝ) * partial2 3 4 g (F ξ) + (qrToQ s4
-          : ℝ) * partial2 4 4 g (F ξ) + (qrToQ s5 : ℝ) * partial2 5 4 g (F ξ))) ∧
-      (j.val = 1 → i.val = 1 → partial2 1 1 (g ∘ F) ξ =
-        (partial2 1 1 g (F ξ) + (qrToQ s3_1 : ℝ) * partial2 3 1 g (F ξ) + (qrToQ s5 : ℝ) * partial2
-          5 1 g (F ξ)) +
-        (qrToQ s3_1 : ℝ) * (partial2 1 3 g (F ξ) + (qrToQ s3_1 : ℝ) * partial2 3 3 g (F ξ) + (qrToQ
-          s5 : ℝ) * partial2 5 3 g (F ξ)) +
-        (qrToQ s5 : ℝ) * (partial2 1 5 g (F ξ) + (qrToQ s3_1 : ℝ) * partial2 3 5 g (F ξ) + (qrToQ s5
-          : ℝ) * partial2 5 5 g (F ξ))) ∧
-      (j.val = 1 → i.val = 2 → partial2 1 2 (g ∘ F) ξ =
-        (partial2 1 2 g (F ξ) + (qrToQ s3_1 : ℝ) * partial2 3 2 g (F ξ) + (qrToQ s5 : ℝ) * partial2
-          5 2 g (F ξ)) +
-        (qrToQ s3_1 : ℝ) * (partial2 1 3 g (F ξ) + (qrToQ s3_1 : ℝ) * partial2 3 3 g (F ξ) + (qrToQ
-          s5 : ℝ) * partial2 5 3 g (F ξ)) +
-        (qrToQ s4 : ℝ) * (partial2 1 4 g (F ξ) + (qrToQ s3_1 : ℝ) * partial2 3 4 g (F ξ) + (qrToQ s5
-          : ℝ) * partial2 5 4 g (F ξ))) ∧
-      (j.val = 2 → i.val = 2 → partial2 2 2 (g ∘ F) ξ =
-        (partial2 2 2 g (F ξ) + (qrToQ s3_1 : ℝ) * partial2 3 2 g (F ξ) + (qrToQ s4 : ℝ) * partial2
-          4 2 g (F ξ)) +
-        (qrToQ s3_1 : ℝ) * (partial2 2 3 g (F ξ) + (qrToQ s3_1 : ℝ) * partial2 3 3 g (F ξ) + (qrToQ
-          s4 : ℝ) * partial2 4 3 g (F ξ)) +
-        (qrToQ s4 : ℝ) * (partial2 2 4 g (F ξ) + (qrToQ s3_1 : ℝ) * partial2 3 4 g (F ξ) + (qrToQ s4
-          : ℝ) * partial2 4 4 g (F ξ))) := by
-    intro j i ξ
-    have hdp : ∀ k : Fin 6, DifferentiableAt ℝ (fun y => partial1 k g (F y)) ξ :=
-      fun k => (hdiffp1 k (F ξ)).comp ξ ((hcdF ξ).differentiableAt (by norm_num))
-    have hl := fun k => ph_lin3D_p1 (d3_0 := (qrToQ d3_0 : ℝ)) (s3_0 := (qrToQ s3_0 : ℝ))
-      (s3_1 := (qrToQ s3_1 : ℝ)) (d4_0 := (qrToQ d4_0 : ℝ)) (s4 := (qrToQ s4 : ℝ))
-      (d5_0 := (qrToQ d5_0 : ℝ)) (s5 := (qrToQ s5 : ℝ)) (hdiffp1 k) ξ
-    have p1_lin : ∀ (a : Fin 6) (f1 f2 : (Fin 6 → ℝ) → ℝ) (c : ℝ),
-        DifferentiableAt ℝ f1 ξ → DifferentiableAt ℝ f2 ξ →
-        partial1 a (fun y => f1 y + c * f2 y) ξ = partial1 a f1 ξ + c * partial1 a f2 ξ :=
-      fun a f1 f2 c hf1 hf2 => by
-        have h := (hf1.hasFDerivAt.add (hf2.hasFDerivAt.const_mul c)).fderiv
-        unfold partial1
-        change (fderiv ℝ (f1 + fun y => c * f2 y) ξ) (coord a) = _
-        rw [h]; simp [smul_eq_mul]
-    have p1_lin4 : ∀ (a : Fin 6) (k0 k1 k2 k3 : Fin 6) (c1 c2 c3 : ℝ),
-        partial1 a (fun y => partial1 k0 g (F y) + c1 * partial1 k1 g (F y) +
-          c2 * partial1 k2 g (F y) + c3 * partial1 k3 g (F y)) ξ =
-        partial1 a (partial1 k0 g ∘ F) ξ + c1 * partial1 a (partial1 k1 g ∘ F) ξ +
-        c2 * partial1 a (partial1 k2 g ∘ F) ξ + c3 * partial1 a (partial1 k3 g ∘ F) ξ := by
-      intro a k0 k1 k2 k3 c1 c2 c3
-      rw [p1_lin a (fun y => partial1 k0 g (F y) + c1 * partial1 k1 g (F y) + c2 * partial1 k2 g (F
-        y))
-            (fun y => partial1 k3 g (F y)) c3
-            (((hdp k0).add ((hdp k1).const_mul c1)).add ((hdp k2).const_mul c2)) (hdp k3),
-          p1_lin a (fun y => partial1 k0 g (F y) + c1 * partial1 k1 g (F y))
-            (fun y => partial1 k2 g (F y)) c2
-            ((hdp k0).add ((hdp k1).const_mul c1)) (hdp k2),
-          p1_lin a (fun y => partial1 k0 g (F y)) (fun y => partial1 k1 g (F y)) c1 (hdp k0) (hdp
-            k1)]
-      rfl
-    have p1_lin3 : ∀ (a : Fin 6) (k0 k1 k2 : Fin 6) (c1 c2 : ℝ),
-        partial1 a (fun y => partial1 k0 g (F y) + c1 * partial1 k1 g (F y) +
-          c2 * partial1 k2 g (F y)) ξ =
-        partial1 a (partial1 k0 g ∘ F) ξ + c1 * partial1 a (partial1 k1 g ∘ F) ξ +
-        c2 * partial1 a (partial1 k2 g ∘ F) ξ := by
-      intro a k0 k1 k2 c1 c2
-      rw [p1_lin a (fun y => partial1 k0 g (F y) + c1 * partial1 k1 g (F y))
-            (fun y => partial1 k2 g (F y)) c2
-            ((hdp k0).add ((hdp k1).const_mul c1)) (hdp k2),
-          p1_lin a (fun y => partial1 k0 g (F y)) (fun y => partial1 k1 g (F y)) c1 (hdp k0) (hdp
-            k1)]
-      rfl
-    have h0e : partial1 0 (g ∘ F) = fun y =>
-        partial1 0 g (F y) + (qrToQ s3_0 : ℝ) * partial1 3 g (F y) +
-        (qrToQ s4 : ℝ) * partial1 4 g (F y) + (qrToQ s5 : ℝ) * partial1 5 g (F y) :=
-      funext fun y => (hp1 y).1
-    have h1e : partial1 1 (g ∘ F) = fun y =>
-        partial1 1 g (F y) + (qrToQ s3_1 : ℝ) * partial1 3 g (F y) +
-        (qrToQ s5 : ℝ) * partial1 5 g (F y) := funext fun y => (hp1 y).2.1
-    have h2e : partial1 2 (g ∘ F) = fun y =>
-        partial1 2 g (F y) + (qrToQ s3_1 : ℝ) * partial1 3 g (F y) +
-        (qrToQ s4 : ℝ) * partial1 4 g (F y) := funext fun y => (hp1 y).2.2.1
-    have hl_0 : ∀ k : Fin 6, partial1 0 (partial1 k g ∘ F) ξ =
-        partial2 0 k g (F ξ) + (qrToQ s3_0 : ℝ) * partial2 3 k g (F ξ) +
-        (qrToQ s4 : ℝ) * partial2 4 k g (F ξ) + (qrToQ s5 : ℝ) * partial2 5 k g (F ξ) := fun k =>
-          (hl k).1
-    have hl_1 : ∀ k : Fin 6, partial1 1 (partial1 k g ∘ F) ξ =
-        partial2 1 k g (F ξ) + (qrToQ s3_1 : ℝ) * partial2 3 k g (F ξ) +
-        (qrToQ s5 : ℝ) * partial2 5 k g (F ξ) := fun k => (hl k).2.1
-    have hl_2 : ∀ k : Fin 6, partial1 2 (partial1 k g ∘ F) ξ =
-        partial2 2 k g (F ξ) + (qrToQ s3_1 : ℝ) * partial2 3 k g (F ξ) +
-        (qrToQ s4 : ℝ) * partial2 4 k g (F ξ) := fun k => (hl k).2.2.1
-    refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
-    · intro _ _; change partial1 0 (partial1 0 (g ∘ F)) ξ = _; rw [h0e, p1_lin4]; simp only [hl_0]
-    · intro _ _; change partial1 0 (partial1 1 (g ∘ F)) ξ = _; rw [h1e, p1_lin3]; simp only [hl_0]
-    · intro _ _; change partial1 0 (partial1 2 (g ∘ F)) ξ = _; rw [h2e, p1_lin3]; simp only [hl_0]
-    · intro _ _; change partial1 1 (partial1 1 (g ∘ F)) ξ = _; rw [h1e, p1_lin3]; simp only [hl_1]
-    · intro _ _; change partial1 1 (partial1 2 (g ∘ F)) ξ = _; rw [h2e, p1_lin3]; simp only [hl_1]
-    · intro _ _; change partial1 2 (partial1 2 (g ∘ F)) ξ = _; rw [h2e, p1_lin3]; simp only [hl_2]
+  intro F
+  unfold phLin3DHessianFormula
+  intro j i ξ
+  have hdp : ∀ k : Fin 6, DifferentiableAt ℝ (fun y => partial1 k g (F y)) ξ :=
+    fun k => (hdiffp1 k (F ξ)).comp ξ ((hcdF ξ).differentiableAt (by norm_num))
+  have hl := fun k => ph_lin3D_p1 (d3_0 := (qrToQ d3_0 : ℝ)) (s3_0 := (qrToQ s3_0 : ℝ))
+    (s3_1 := (qrToQ s3_1 : ℝ)) (d4_0 := (qrToQ d4_0 : ℝ)) (s4 := (qrToQ s4 : ℝ))
+    (d5_0 := (qrToQ d5_0 : ℝ)) (s5 := (qrToQ s5 : ℝ)) (hdiffp1 k) ξ
+  have p1_lin : ∀ (a : Fin 6) (f1 f2 : (Fin 6 → ℝ) → ℝ) (c : ℝ),
+      DifferentiableAt ℝ f1 ξ → DifferentiableAt ℝ f2 ξ →
+      partial1 a (fun y => f1 y + c * f2 y) ξ = partial1 a f1 ξ + c * partial1 a f2 ξ :=
+    fun a f1 f2 c hf1 hf2 => by
+      have h := (hf1.hasFDerivAt.add (hf2.hasFDerivAt.const_mul c)).fderiv
+      unfold partial1
+      change (fderiv ℝ (f1 + fun y => c * f2 y) ξ) (coord a) = _
+      rw [h]; simp [smul_eq_mul]
+  have p1_lin4 : ∀ (a : Fin 6) (k0 k1 k2 k3 : Fin 6) (c1 c2 c3 : ℝ),
+      partial1 a (fun y => partial1 k0 g (F y) + c1 * partial1 k1 g (F y) +
+        c2 * partial1 k2 g (F y) + c3 * partial1 k3 g (F y)) ξ =
+      partial1 a (partial1 k0 g ∘ F) ξ + c1 * partial1 a (partial1 k1 g ∘ F) ξ +
+      c2 * partial1 a (partial1 k2 g ∘ F) ξ + c3 * partial1 a (partial1 k3 g ∘ F) ξ := by
+    intro a k0 k1 k2 k3 c1 c2 c3
+    rw [p1_lin a (fun y => partial1 k0 g (F y) + c1 * partial1 k1 g (F y) + c2 * partial1 k2 g (F
+      y))
+          (fun y => partial1 k3 g (F y)) c3
+          (((hdp k0).add ((hdp k1).const_mul c1)).add ((hdp k2).const_mul c2)) (hdp k3),
+        p1_lin a (fun y => partial1 k0 g (F y) + c1 * partial1 k1 g (F y))
+          (fun y => partial1 k2 g (F y)) c2
+          ((hdp k0).add ((hdp k1).const_mul c1)) (hdp k2),
+        p1_lin a (fun y => partial1 k0 g (F y)) (fun y => partial1 k1 g (F y)) c1 (hdp k0) (hdp
+          k1)]
+    rfl
+  have p1_lin3 : ∀ (a : Fin 6) (k0 k1 k2 : Fin 6) (c1 c2 : ℝ),
+      partial1 a (fun y => partial1 k0 g (F y) + c1 * partial1 k1 g (F y) +
+        c2 * partial1 k2 g (F y)) ξ =
+      partial1 a (partial1 k0 g ∘ F) ξ + c1 * partial1 a (partial1 k1 g ∘ F) ξ +
+      c2 * partial1 a (partial1 k2 g ∘ F) ξ := by
+    intro a k0 k1 k2 c1 c2
+    rw [p1_lin a (fun y => partial1 k0 g (F y) + c1 * partial1 k1 g (F y))
+          (fun y => partial1 k2 g (F y)) c2
+          ((hdp k0).add ((hdp k1).const_mul c1)) (hdp k2),
+        p1_lin a (fun y => partial1 k0 g (F y)) (fun y => partial1 k1 g (F y)) c1 (hdp k0) (hdp
+          k1)]
+    rfl
+  have h0e : partial1 0 (g ∘ F) = fun y =>
+      partial1 0 g (F y) + (qrToQ s3_0 : ℝ) * partial1 3 g (F y) +
+      (qrToQ s4 : ℝ) * partial1 4 g (F y) + (qrToQ s5 : ℝ) * partial1 5 g (F y) :=
+    funext fun y => (hp1 y).1
+  have h1e : partial1 1 (g ∘ F) = fun y =>
+      partial1 1 g (F y) + (qrToQ s3_1 : ℝ) * partial1 3 g (F y) +
+      (qrToQ s5 : ℝ) * partial1 5 g (F y) := funext fun y => (hp1 y).2.1
+  have h2e : partial1 2 (g ∘ F) = fun y =>
+      partial1 2 g (F y) + (qrToQ s3_1 : ℝ) * partial1 3 g (F y) +
+      (qrToQ s4 : ℝ) * partial1 4 g (F y) := funext fun y => (hp1 y).2.2.1
+  have hl_0 : ∀ k : Fin 6, partial1 0 (partial1 k g ∘ F) ξ =
+      partial2 0 k g (F ξ) + (qrToQ s3_0 : ℝ) * partial2 3 k g (F ξ) +
+      (qrToQ s4 : ℝ) * partial2 4 k g (F ξ) + (qrToQ s5 : ℝ) * partial2 5 k g (F ξ) := fun k =>
+        (hl k).1
+  have hl_1 : ∀ k : Fin 6, partial1 1 (partial1 k g ∘ F) ξ =
+      partial2 1 k g (F ξ) + (qrToQ s3_1 : ℝ) * partial2 3 k g (F ξ) +
+      (qrToQ s5 : ℝ) * partial2 5 k g (F ξ) := fun k => (hl k).2.1
+  have hl_2 : ∀ k : Fin 6, partial1 2 (partial1 k g ∘ F) ξ =
+      partial2 2 k g (F ξ) + (qrToQ s3_1 : ℝ) * partial2 3 k g (F ξ) +
+      (qrToQ s4 : ℝ) * partial2 4 k g (F ξ) := fun k => (hl k).2.2.1
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro _ _; change partial1 0 (partial1 0 (g ∘ F)) ξ = _; rw [h0e, p1_lin4]; simp only [hl_0]
+  · intro _ _; change partial1 0 (partial1 1 (g ∘ F)) ξ = _; rw [h1e, p1_lin3]; simp only [hl_0]
+  · intro _ _; change partial1 0 (partial1 2 (g ∘ F)) ξ = _; rw [h2e, p1_lin3]; simp only [hl_0]
+  · intro _ _; change partial1 1 (partial1 1 (g ∘ F)) ξ = _; rw [h1e, p1_lin3]; simp only [hl_1]
+  · intro _ _; change partial1 1 (partial1 2 (g ∘ F)) ξ = _; rw [h2e, p1_lin3]; simp only [hl_1]
+  · intro _ _; change partial1 2 (partial1 2 (g ∘ F)) ξ = _; rw [h2e, p1_lin3]; simp only [hl_2]
+
+private theorem ph_lin3D_activity_bounds {cur : CBox6} (hb : SBoxOk (mkSBox56 cur) cur)
+    (d3_0S s3_0S s3_1S d4_0S s4S d5_0S s5S : SI) :
+    let box6 := phLin3DBox6K (mkSBox56 cur) d3_0S s3_0S s3_1S d4_0S s4S d5_0S s5S
+    ((mkSBox56 cur).a.a0 = true → 0 < (mkSBox56 cur).w.w0) ∧
+    ((mkSBox56 cur).a.a1 = true → 0 < (mkSBox56 cur).w.w1) ∧
+    ((mkSBox56 cur).a.a2 = true → 0 < (mkSBox56 cur).w.w2) ∧
+    (box6.w.w3 = 0 → wAbs (mkSBox56 cur).w.w0 s3_0S = 0) ∧
+    (box6.w.w3 = 0 → wAbs (mkSBox56 cur).w.w1 s3_1S = 0) ∧
+    (box6.w.w3 = 0 → wAbs (mkSBox56 cur).w.w2 s3_1S = 0) ∧
+    (box6.w.w4 = 0 → wAbs (mkSBox56 cur).w.w0 s4S = 0) ∧
+    (box6.w.w4 = 0 → wAbs (mkSBox56 cur).w.w2 s4S = 0) ∧
+    (box6.w.w5 = 0 → wAbs (mkSBox56 cur).w.w0 s5S = 0) ∧
+    (box6.w.w5 = 0 → wAbs (mkSBox56 cur).w.w1 s5S = 0) := by
+  intro box6
   have hw0p : (mkSBox56 cur).a.a0 = true → 0 < (mkSBox56 cur).w.w0 :=
     fun ha => of_decide_eq_true (by have := hb.a_eq 0; simpa only [SBoxA.get, SBoxW.get] using this
       ▸ ha)
@@ -688,6 +689,339 @@ theorem phLin3DPullbackK_encl {cur : CBox6} (hb : SBoxOk (mkSBox56 cur) cur)
   have hle_w5_1 : box6.w.w5 = 0 → wAbs (mkSBox56 cur).w.w1 s5S = 0 := fun hz => by
     dsimp only [box6, phLin3DBox6K] at hz; simp only [natCeilShift56K_eq, wAbsK_eq] at hz
     exact ph_natCeilShift56_zero (show _ ≤ wAbs _ _ + wAbs _ _ by omega) hz
+  exact ⟨hw0p, hw1p, hw2p,
+    hle_w3_0, hle_w3_1, hle_w3_2, hle_w4_0, hle_w4_2, hle_w5_0, hle_w5_1⟩
+
+private theorem ph_lin3D_active_hessian {cur : CBox6} (hb : SBoxOk (mkSBox56 cur) cur)
+    (d3_0 s3_0 s3_1 d4_0 s4 d5_0 s5 : OxI.QR)
+    {d3_0S s3_0S s3_1S d4_0S s4S d5_0S s5S : SI}
+    (hs3_0 : siMem s3_0S (qrToQ s3_0 : ℝ)) (hs3_1 : siMem s3_1S (qrToQ s3_1 : ℝ))
+    (hs4 : siMem s4S (qrToQ s4 : ℝ)) (hs5 : siMem s5S (qrToQ s5 : ℝ))
+    {g : (Fin 6 → ℝ) → ℝ} (hcd : ∀ z, ContDiffAt ℝ 2 g z)
+    {v : SI} {gv : SVec6} {ge : SHess6}
+    (hb6 : SBoxOk (phLin3DBox6K (mkSBox56 cur) d3_0S s3_0S s3_1S d4_0S s4S d5_0S s5S)
+      (phLin3DBox6C cur d3_0 s3_0 s3_1 d4_0 s4 d5_0 s5))
+    (hmem6 : ∀ ξ, boxMemV2 cur ξ →
+      boxMemV2 (phLin3DBox6C cur d3_0 s3_0 s3_1 d4_0 s4 d5_0 s5)
+        (phLin3DMap (qrToQ d3_0 : ℝ) (qrToQ s3_0 : ℝ) (qrToQ s3_1 : ℝ)
+          (qrToQ d4_0 : ℝ) (qrToQ s4 : ℝ) (qrToQ d5_0 : ℝ) (qrToQ s5 : ℝ) ξ))
+    (hgE : SActiveEncl (phLin3DBox6K (mkSBox56 cur) d3_0S s3_0S s3_1S d4_0S s4S d5_0S s5S)
+      (phLin3DBox6C cur d3_0 s3_0 s3_1 d4_0 s4 d5_0 s5) g (.full v gv ge))
+    (hzs : (phIsZeroK s3_0S && phIsZeroK s3_1S && phIsZeroK s4S && phIsZeroK s5S) = false) :
+  let F := phLin3DMap (qrToQ d3_0 : ℝ) (qrToQ s3_0 : ℝ) (qrToQ s3_1 : ℝ)
+    (qrToQ d4_0 : ℝ) (qrToQ s4 : ℝ) (qrToQ d5_0 : ℝ) (qrToQ s5 : ℝ)
+  ∀ (i j : Fin 6), (mkSBox56 cur).a.get i = true → (mkSBox56 cur).a.get j = true →
+    ∀ ξ, boxMemV2 cur ξ →
+      siMem ((phLin3DPullbackK (mkSBox56 cur).a s3_0S s3_1S s4S s5S (.full v gv ge)).getE i j)
+        (partial2 j i (g ∘ F) ξ) := by
+  intro F i j hi hj ξ hξ
+  set box6 := phLin3DBox6K (mkSBox56 cur) d3_0S s3_0S s3_1S d4_0S s4S d5_0S s5S
+  have hdiff1 : ∀ z, DifferentiableAt ℝ g z := fun z => (hcd z).differentiableAt (by norm_num)
+  have hcdF := ph_lin3D_contDiffAt d3_0 s3_0 s3_1 d4_0 s4 d5_0 s5
+  have hp1 := fun x => ph_lin3D_p1 (d3_0 := (qrToQ d3_0 : ℝ)) (s3_0 := (qrToQ s3_0 : ℝ))
+    (s3_1 := (qrToQ s3_1 : ℝ)) (d4_0 := (qrToQ d4_0 : ℝ)) (s4 := (qrToQ s4 : ℝ))
+    (d5_0 := (qrToQ d5_0 : ℝ)) (s5 := (qrToQ s5 : ℝ)) hdiff1 x
+  have hp2 : phLin3DHessianFormula F g (qrToQ s3_0 : ℝ) (qrToQ s3_1 : ℝ)
+      (qrToQ s4 : ℝ) (qrToQ s5 : ℝ) := ph_lin3D_p2 d3_0 s3_0 s3_1 d4_0 s4 d5_0 s5 hcd
+  unfold phLin3DHessianFormula at hp2
+  obtain ⟨hw0p, hw1p, hw2p,
+    hle_w3_0, hle_w3_1, hle_w3_2, hle_w4_0, hle_w4_2, hle_w5_0, hle_w5_1⟩ :=
+    ph_lin3D_activity_bounds hb d3_0S s3_0S s3_1S d4_0S s4S d5_0S s5S
+  have hget_e : ∀ (k l : Fin 6) (ξ : Fin 6 → ℝ), boxMemV2 cur ξ → box6.a.get k = true → box6.a.get l
+    = true →
+      siMem (ge.get k l) (partial2 l k g (F ξ)) := fun k l ξ hξ hk hl =>
+    hgE.e_mem k l hk hl (F ξ) (hmem6 ξ hξ)
+  rw [phLin3DPullbackK, hzs]
+  dsimp only
+  have hcol0 : ∀ (k : Fin 6), (mkSBox56 cur).a.a0 = true → box6.a.get k = true →
+      siMem (phMAK (phMAK (phMAK (ge.get k 0) s3_0S (ge.get k 3)) s4S (ge.get k 4)) s5S
+        (ge.get k 5))
+        (partial2 0 k g (F ξ) + (qrToQ s3_0 : ℝ) * partial2 3 k g (F ξ) +
+          (qrToQ s4 : ℝ) * partial2 4 k g (F ξ) + (qrToQ s5 : ℝ) * partial2 5 k g (F ξ)) :=
+            fun k ha0 hk =>
+    ph_siMem_ma_act
+      (ph_siMem_ma_act
+        (ph_siMem_ma_act (hget_e k 0 ξ hξ hk ha0) (hw0p ha0) hle_w3_0 hs3_0
+          (fun h => hget_e k 3 ξ hξ hk (by rw [hb6.a_eq 3]; exact h)))
+        (hw0p ha0) hle_w4_0 hs4
+        (fun h => hget_e k 4 ξ hξ hk (by rw [hb6.a_eq 4]; exact h)))
+      (hw0p ha0) hle_w5_0 hs5
+      (fun h => hget_e k 5 ξ hξ hk (by rw [hb6.a_eq 5]; exact h))
+  have hcol1 : ∀ (k : Fin 6), (mkSBox56 cur).a.a1 = true → box6.a.get k = true →
+      siMem (phMAK (phMAK (ge.get k 1) s3_1S (ge.get k 3)) s5S (ge.get k 5))
+        (partial2 1 k g (F ξ) + (qrToQ s3_1 : ℝ) * partial2 3 k g (F ξ) +
+          (qrToQ s5 : ℝ) * partial2 5 k g (F ξ)) := fun k ha1 hk =>
+    ph_siMem_ma_act
+      (ph_siMem_ma_act (hget_e k 1 ξ hξ hk ha1) (hw1p ha1) hle_w3_1 hs3_1
+        (fun h => hget_e k 3 ξ hξ hk (by rw [hb6.a_eq 3]; exact h)))
+      (hw1p ha1) hle_w5_1 hs5
+      (fun h => hget_e k 5 ξ hξ hk (by rw [hb6.a_eq 5]; exact h))
+  have hcol2 : ∀ (k : Fin 6), (mkSBox56 cur).a.a2 = true → box6.a.get k = true →
+      siMem (phMAK (phMAK (ge.get k 2) s3_1S (ge.get k 3)) s4S (ge.get k 4))
+        (partial2 2 k g (F ξ) + (qrToQ s3_1 : ℝ) * partial2 3 k g (F ξ) +
+          (qrToQ s4 : ℝ) * partial2 4 k g (F ξ)) := fun k ha2 hk =>
+    ph_siMem_ma_act
+      (ph_siMem_ma_act (hget_e k 2 ξ hξ hk ha2) (hw2p ha2) hle_w3_2 hs3_1
+        (fun h => hget_e k 3 ξ hξ hk (by rw [hb6.a_eq 3]; exact h)))
+      (hw2p ha2) hle_w4_2 hs4
+      (fun h => hget_e k 4 ξ hξ hk (by rw [hb6.a_eq 4]; exact h))
+  have hzero_l : ∀ (a : Fin 6), 3 ≤ a.val → ∀ b : Fin 6, partial2 b a (g ∘ F) ξ = 0 := by
+    intro a ha b
+    unfold partial2
+    rw [show (fun y => partial1 a (g ∘ F) y) = fun _ => 0 from funext fun y => (hp1 y).2.2.2 a ha]
+    simp
+  have hzero_g : ∀ (a : Fin 6), 3 ≤ a.val → ∀ b : Fin 6, partial2 a b (g ∘ F) ξ = 0 := by
+    intro a ha b
+    rw [partial2_comm ((hcd (F ξ)).comp ξ (hcdF ξ))]
+    exact hzero_l a ha b
+  have he_00 (ha0 : (mkSBox56 cur).a.a0 = true) :
+      siMem (phMAK (phMAK (phMAK
+        (phMAK (phMAK (phMAK ge.r012.e00 s3_0S (ge.r3.getD sRow3Zero).e30) s4S (ge.r4.getD
+          sRow4Zero).e40) s5S (ge.r5.getD sRow5Zero).e50)
+        s3_0S (phMAK (phMAK (phMAK (ge.r3.getD sRow3Zero).e30 s3_0S (ge.r3.getD
+          sRow3Zero).e33) s4S (ge.r4.getD sRow4Zero).e43) s5S (ge.r5.getD sRow5Zero).e53))
+        s4S (phMAK (phMAK (phMAK (ge.r4.getD sRow4Zero).e40 s3_0S (ge.r4.getD sRow4Zero).e43)
+          s4S (ge.r4.getD sRow4Zero).e44) s5S (ge.r5.getD sRow5Zero).e54))
+        s5S (phMAK (phMAK (phMAK (ge.r5.getD sRow5Zero).e50 s3_0S (ge.r5.getD sRow5Zero).e53)
+          s4S (ge.r5.getD sRow5Zero).e54) s5S (ge.r5.getD sRow5Zero).e55))
+        (partial2 0 0 (g ∘ F) ξ) := by
+    rw [(hp2 0 0 ξ).1 rfl rfl]
+    exact ph_siMem_ma_act
+      (ph_siMem_ma_act
+        (ph_siMem_ma_act (hcol0 0 ha0 ha0) (hw0p ha0) hle_w3_0 hs3_0
+          (fun h => hcol0 3 ha0 (by rw [hb6.a_eq 3]; exact h)))
+        (hw0p ha0) hle_w4_0 hs4
+        (fun h => hcol0 4 ha0 (by rw [hb6.a_eq 4]; exact h)))
+      (hw0p ha0) hle_w5_0 hs5
+      (fun h => hcol0 5 ha0 (by rw [hb6.a_eq 5]; exact h))
+  have he_10 (ha0 : (mkSBox56 cur).a.a0 = true) (ha1 : (mkSBox56 cur).a.a1 = true) :
+      siMem (phMAK (phMAK
+        (phMAK (phMAK (phMAK ge.r012.e10 s3_0S (ge.r3.getD sRow3Zero).e31) s4S (ge.r4.getD
+          sRow4Zero).e41) s5S (ge.r5.getD sRow5Zero).e51)
+        s3_1S (phMAK (phMAK (phMAK (ge.r3.getD sRow3Zero).e30 s3_0S (ge.r3.getD
+          sRow3Zero).e33) s4S (ge.r4.getD sRow4Zero).e43) s5S (ge.r5.getD sRow5Zero).e53))
+        s5S (phMAK (phMAK (phMAK (ge.r5.getD sRow5Zero).e50 s3_0S (ge.r5.getD sRow5Zero).e53)
+          s4S (ge.r5.getD sRow5Zero).e54) s5S (ge.r5.getD sRow5Zero).e55))
+        (partial2 0 1 (g ∘ F) ξ) := by
+    rw [(hp2 0 1 ξ).2.1 rfl rfl]
+    exact ph_siMem_ma_act
+      (ph_siMem_ma_act (hcol0 1 ha0 ha1) (hw1p ha1) hle_w3_1 hs3_1
+        (fun h => hcol0 3 ha0 (by rw [hb6.a_eq 3]; exact h)))
+      (hw1p ha1) hle_w5_1 hs5
+      (fun h => hcol0 5 ha0 (by rw [hb6.a_eq 5]; exact h))
+  have he_20 (ha0 : (mkSBox56 cur).a.a0 = true) (ha2 : (mkSBox56 cur).a.a2 = true) :
+      siMem (phMAK (phMAK
+        (phMAK (phMAK (phMAK ge.r012.e20 s3_0S (ge.r3.getD sRow3Zero).e32) s4S (ge.r4.getD
+          sRow4Zero).e42) s5S (ge.r5.getD sRow5Zero).e52)
+        s3_1S (phMAK (phMAK (phMAK (ge.r3.getD sRow3Zero).e30 s3_0S (ge.r3.getD
+          sRow3Zero).e33) s4S (ge.r4.getD sRow4Zero).e43) s5S (ge.r5.getD sRow5Zero).e53))
+        s4S (phMAK (phMAK (phMAK (ge.r4.getD sRow4Zero).e40 s3_0S (ge.r4.getD sRow4Zero).e43)
+          s4S (ge.r4.getD sRow4Zero).e44) s5S (ge.r5.getD sRow5Zero).e54))
+        (partial2 0 2 (g ∘ F) ξ) := by
+    rw [(hp2 0 2 ξ).2.2.1 rfl rfl]
+    exact ph_siMem_ma_act
+      (ph_siMem_ma_act (hcol0 2 ha0 ha2) (hw2p ha2) hle_w3_2 hs3_1
+        (fun h => hcol0 3 ha0 (by rw [hb6.a_eq 3]; exact h)))
+      (hw2p ha2) hle_w4_2 hs4
+      (fun h => hcol0 4 ha0 (by rw [hb6.a_eq 4]; exact h))
+  have he_11 (ha1 : (mkSBox56 cur).a.a1 = true) :
+      siMem (phMAK (phMAK
+        (phMAK (phMAK ge.r012.e11 s3_1S (ge.r3.getD sRow3Zero).e31) s5S (ge.r5.getD
+          sRow5Zero).e51)
+        s3_1S (phMAK (phMAK (ge.r3.getD sRow3Zero).e31 s3_1S (ge.r3.getD sRow3Zero).e33) s5S
+          (ge.r5.getD sRow5Zero).e53))
+        s5S (phMAK (phMAK (ge.r5.getD sRow5Zero).e51 s3_1S (ge.r5.getD sRow5Zero).e53) s5S
+          (ge.r5.getD sRow5Zero).e55))
+        (partial2 1 1 (g ∘ F) ξ) := by
+    rw [(hp2 1 1 ξ).2.2.2.1 rfl rfl]
+    exact ph_siMem_ma_act
+      (ph_siMem_ma_act (hcol1 1 ha1 ha1) (hw1p ha1) hle_w3_1 hs3_1
+        (fun h => hcol1 3 ha1 (by rw [hb6.a_eq 3]; exact h)))
+      (hw1p ha1) hle_w5_1 hs5
+      (fun h => hcol1 5 ha1 (by rw [hb6.a_eq 5]; exact h))
+  have he_21 (ha1 : (mkSBox56 cur).a.a1 = true) (ha2 : (mkSBox56 cur).a.a2 = true) :
+      siMem (phMAK (phMAK
+        (phMAK (phMAK ge.r012.e21 s3_1S (ge.r3.getD sRow3Zero).e32) s5S (ge.r5.getD
+          sRow5Zero).e52)
+        s3_1S (phMAK (phMAK (ge.r3.getD sRow3Zero).e31 s3_1S (ge.r3.getD sRow3Zero).e33) s5S
+          (ge.r5.getD sRow5Zero).e53))
+        s4S (phMAK (phMAK (ge.r4.getD sRow4Zero).e41 s3_1S (ge.r4.getD sRow4Zero).e43) s5S
+          (ge.r5.getD sRow5Zero).e54))
+        (partial2 1 2 (g ∘ F) ξ) := by
+    rw [(hp2 1 2 ξ).2.2.2.2.1 rfl rfl]
+    exact ph_siMem_ma_act
+      (ph_siMem_ma_act (hcol1 2 ha1 ha2) (hw2p ha2) hle_w3_2 hs3_1
+        (fun h => hcol1 3 ha1 (by rw [hb6.a_eq 3]; exact h)))
+      (hw2p ha2) hle_w4_2 hs4
+      (fun h => hcol1 4 ha1 (by rw [hb6.a_eq 4]; exact h))
+  have he_22 (ha2 : (mkSBox56 cur).a.a2 = true) :
+      siMem (phMAK (phMAK
+        (phMAK (phMAK ge.r012.e22 s3_1S (ge.r3.getD sRow3Zero).e32) s4S (ge.r4.getD
+          sRow4Zero).e42)
+        s3_1S (phMAK (phMAK (ge.r3.getD sRow3Zero).e32 s3_1S (ge.r3.getD sRow3Zero).e33) s4S
+          (ge.r4.getD sRow4Zero).e43))
+        s4S (phMAK (phMAK (ge.r4.getD sRow4Zero).e42 s3_1S (ge.r4.getD sRow4Zero).e43) s4S
+          (ge.r4.getD sRow4Zero).e44))
+        (partial2 2 2 (g ∘ F) ξ) := by
+    rw [(hp2 2 2 ξ).2.2.2.2.2 rfl rfl]
+    exact ph_siMem_ma_act
+      (ph_siMem_ma_act (hcol2 2 ha2 ha2) (hw2p ha2) hle_w3_2 hs3_1
+        (fun h => hcol2 3 ha2 (by rw [hb6.a_eq 3]; exact h)))
+      (hw2p ha2) hle_w4_2 hs4
+      (fun h => hcol2 4 ha2 (by rw [hb6.a_eq 4]; exact h))
+  have hopt3 : Option.rec sRow3Zero (fun v => id v) ge.r3 = ge.r3.getD sRow3Zero := by cases
+    ge.r3 <;> rfl
+  have hopt4 : Option.rec sRow4Zero (fun v => id v) ge.r4 = ge.r4.getD sRow4Zero := by cases
+    ge.r4 <;> rfl
+  have hopt5 : Option.rec sRow5Zero (fun v => id v) ge.r5 = ge.r5.getD sRow5Zero := by cases
+    ge.r5 <;> rfl
+  fin_cases i <;> fin_cases j <;>
+    (simp only [SBoxA.get] at hi hj; dsimp only [SJet56.getE, SHess6.get];
+     simp only [hi, hj, Option.getD_some, hopt3, hopt4, hopt5, Fin.zero_eta, Fin.mk_one,
+       Fin.reduceFinMk])
+  all_goals try first
+    | rw [hzero_g 3 (by omega)]; exact siMem_zero
+    | rw [hzero_g 4 (by omega)]; exact siMem_zero
+    | rw [hzero_g 5 (by omega)]; exact siMem_zero
+    | rw [hzero_l 3 (by omega)]; exact siMem_zero
+    | rw [hzero_l 4 (by omega)]; exact siMem_zero
+    | rw [hzero_l 5 (by omega)]; exact siMem_zero
+  · exact he_00 hi
+  · rw [partial2_comm ((hcd (F ξ)).comp ξ (hcdF ξ))]; exact he_10 hi hj
+  · rw [partial2_comm ((hcd (F ξ)).comp ξ (hcdF ξ))]; exact he_20 hi hj
+  · exact he_10 hj hi
+  · exact he_11 hi
+  · rw [partial2_comm ((hcd (F ξ)).comp ξ (hcdF ξ))]; exact he_21 hi hj
+  · exact he_20 hj hi
+  · exact he_21 hj hi
+  · exact he_22 hi
+
+private theorem ph_lin3D_zero_hessian {cur : CBox6}
+    (d3_0 s3_0 s3_1 d4_0 s4 d5_0 s5 : OxI.QR)
+    {d3_0S s3_0S s3_1S d4_0S s4S d5_0S s5S : SI}
+    {g : (Fin 6 → ℝ) → ℝ} (hcd : ∀ z, ContDiffAt ℝ 2 g z)
+    {v : SI} {gv : SVec6} {ge : SHess6}
+    (hmem6 : ∀ ξ, boxMemV2 cur ξ →
+      boxMemV2 (phLin3DBox6C cur d3_0 s3_0 s3_1 d4_0 s4 d5_0 s5)
+        (phLin3DMap (qrToQ d3_0 : ℝ) (qrToQ s3_0 : ℝ) (qrToQ s3_1 : ℝ)
+          (qrToQ d4_0 : ℝ) (qrToQ s4 : ℝ) (qrToQ d5_0 : ℝ) (qrToQ s5 : ℝ) ξ))
+    (hgE : SActiveEncl (phLin3DBox6K (mkSBox56 cur) d3_0S s3_0S s3_1S d4_0S s4S d5_0S s5S)
+      (phLin3DBox6C cur d3_0 s3_0 s3_1 d4_0 s4 d5_0 s5) g (.full v gv ge))
+    (hzs : (phIsZeroK s3_0S && phIsZeroK s3_1S && phIsZeroK s4S && phIsZeroK s5S) = true)
+    (hzr30 : (qrToQ s3_0 : ℝ) = 0) (hzr31 : (qrToQ s3_1 : ℝ) = 0)
+    (hzr4 : (qrToQ s4 : ℝ) = 0) (hzr5 : (qrToQ s5 : ℝ) = 0) :
+  let F := phLin3DMap (qrToQ d3_0 : ℝ) (qrToQ s3_0 : ℝ) (qrToQ s3_1 : ℝ)
+    (qrToQ d4_0 : ℝ) (qrToQ s4 : ℝ) (qrToQ d5_0 : ℝ) (qrToQ s5 : ℝ)
+  ∀ (i j : Fin 6), (mkSBox56 cur).a.get i = true → (mkSBox56 cur).a.get j = true →
+    ∀ ξ, boxMemV2 cur ξ →
+      siMem ((phLin3DPullbackK (mkSBox56 cur).a s3_0S s3_1S s4S s5S (.full v gv ge)).getE i j)
+        (partial2 j i (g ∘ F) ξ) := by
+  intro F i j hi hj ξ hξ
+  set box6 := phLin3DBox6K (mkSBox56 cur) d3_0S s3_0S s3_1S d4_0S s4S d5_0S s5S
+  have hdiff1 : ∀ z, DifferentiableAt ℝ g z := fun z => (hcd z).differentiableAt (by norm_num)
+  have hcdF := ph_lin3D_contDiffAt d3_0 s3_0 s3_1 d4_0 s4 d5_0 s5
+  have hp1 := fun x => ph_lin3D_p1 (d3_0 := (qrToQ d3_0 : ℝ)) (s3_0 := (qrToQ s3_0 : ℝ))
+    (s3_1 := (qrToQ s3_1 : ℝ)) (d4_0 := (qrToQ d4_0 : ℝ)) (s4 := (qrToQ s4 : ℝ))
+    (d5_0 := (qrToQ d5_0 : ℝ)) (s5 := (qrToQ s5 : ℝ)) hdiff1 x
+  have hp2 : phLin3DHessianFormula F g (qrToQ s3_0 : ℝ) (qrToQ s3_1 : ℝ)
+      (qrToQ s4 : ℝ) (qrToQ s5 : ℝ) := ph_lin3D_p2 d3_0 s3_0 s3_1 d4_0 s4 d5_0 s5 hcd
+  unfold phLin3DHessianFormula at hp2
+  have hget_e : ∀ (k l : Fin 6) (ξ : Fin 6 → ℝ), boxMemV2 cur ξ → box6.a.get k = true → box6.a.get l
+    = true →
+      siMem (ge.get k l) (partial2 l k g (F ξ)) := fun k l ξ hξ hk hl =>
+    hgE.e_mem k l hk hl (F ξ) (hmem6 ξ hξ)
+  rw [phLin3DPullbackK, hzs]
+  dsimp only
+  have h00 := (hp2 0 0 ξ).1; have h01 := (hp2 0 1 ξ).2.1; have h02 := (hp2 0 2 ξ).2.2.1
+  have h11 := (hp2 1 1 ξ).2.2.2.1; have h12 := (hp2 1 2 ξ).2.2.2.2.1; have h22 := (hp2 2 2
+    ξ).2.2.2.2.2
+  simp only [hzr30, hzr31, hzr4, hzr5, zero_mul, add_zero] at h00 h01 h02 h11 h12 h22
+  have hzl : ∀ (a : Fin 6), 3 ≤ a.val → ∀ b : Fin 6, partial2 b a (g ∘ F) ξ = 0 := fun a ha b
+    => by
+    unfold partial2
+    rw [show (fun y => partial1 a (g ∘ F) y) = fun _ => 0 from funext fun y => (hp1 y).2.2.2 a
+      ha]
+    simp
+  have hzg : ∀ (a : Fin 6), 3 ≤ a.val → ∀ b : Fin 6, partial2 a b (g ∘ F) ξ = 0 := fun a ha b
+    => by
+    rw [partial2_comm ((hcd (F ξ)).comp ξ (hcdF ξ))]; exact hzl a ha b
+  fin_cases i <;> fin_cases j <;>
+    (simp only [SBoxA.get] at hi hj; dsimp only [SJet56.getE, SHess6.get];
+     simp only [hi, hj, Option.getD_some,
+       sRow3Zero, sRow4Zero, sRow5Zero, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk])
+  · rw [h00 rfl rfl]; exact hget_e 0 0 ξ hξ hi hj
+  · rw [partial2_comm ((hcd (F ξ)).comp ξ (hcdF ξ)), h01 rfl rfl, partial2_comm (hcd (F ξ))];
+    exact hget_e 0 1 ξ hξ hi hj
+  · rw [partial2_comm ((hcd (F ξ)).comp ξ (hcdF ξ)), h02 rfl rfl, partial2_comm (hcd (F ξ))];
+    exact hget_e 0 2 ξ hξ hi hj
+  · rw [hzg 3 (by omega)]; exact siMem_zero
+  · rw [hzg 4 (by omega)]; exact siMem_zero
+  · rw [hzg 5 (by omega)]; exact siMem_zero
+  · rw [h01 rfl rfl]; exact hget_e 1 0 ξ hξ hi hj
+  · rw [h11 rfl rfl]; exact hget_e 1 1 ξ hξ hi hj
+  · rw [partial2_comm ((hcd (F ξ)).comp ξ (hcdF ξ)), h12 rfl rfl, partial2_comm (hcd (F ξ))];
+    exact hget_e 1 2 ξ hξ hi hj
+  · rw [hzg 3 (by omega)]; exact siMem_zero
+  · rw [hzg 4 (by omega)]; exact siMem_zero
+  · rw [hzg 5 (by omega)]; exact siMem_zero
+  · rw [h02 rfl rfl]; exact hget_e 2 0 ξ hξ hi hj
+  · rw [h12 rfl rfl]; exact hget_e 2 1 ξ hξ hi hj
+  · rw [h22 rfl rfl]; exact hget_e 2 2 ξ hξ hi hj
+  · rw [hzg 3 (by omega)]; exact siMem_zero
+  · rw [hzg 4 (by omega)]; exact siMem_zero
+  · rw [hzg 5 (by omega)]; exact siMem_zero
+  · rw [hzl 3 (by omega)]; exact siMem_zero
+  · rw [hzl 3 (by omega)]; exact siMem_zero
+  · rw [hzl 3 (by omega)]; exact siMem_zero
+  · rw [hzl 3 (by omega)]; exact siMem_zero
+  · rw [hzl 3 (by omega)]; exact siMem_zero
+  · rw [hzl 3 (by omega)]; exact siMem_zero
+  · rw [hzl 4 (by omega)]; exact siMem_zero
+  · rw [hzl 4 (by omega)]; exact siMem_zero
+  · rw [hzl 4 (by omega)]; exact siMem_zero
+  · rw [hzl 4 (by omega)]; exact siMem_zero
+  · rw [hzl 4 (by omega)]; exact siMem_zero
+  · rw [hzl 4 (by omega)]; exact siMem_zero
+  · rw [hzl 5 (by omega)]; exact siMem_zero
+  · rw [hzl 5 (by omega)]; exact siMem_zero
+  · rw [hzl 5 (by omega)]; exact siMem_zero
+  · rw [hzl 5 (by omega)]; exact siMem_zero
+  · rw [hzl 5 (by omega)]; exact siMem_zero
+  · rw [hzl 5 (by omega)]; exact siMem_zero
+
+theorem phLin3DPullbackK_encl {cur : CBox6} (hb : SBoxOk (mkSBox56 cur) cur)
+    (d3_0 s3_0 s3_1 d4_0 s4 d5_0 s5 : OxI.QR)
+    {d3_0S s3_0S s3_1S d4_0S s4S d5_0S s5S : SI}
+    (hs3_0 : siMem s3_0S (qrToQ s3_0 : ℝ)) (hs3_1 : siMem s3_1S (qrToQ s3_1 : ℝ))
+    (hs4 : siMem s4S (qrToQ s4 : ℝ)) (hs5 : siMem s5S (qrToQ s5 : ℝ))
+    {g : (Fin 6 → ℝ) → ℝ} (hcd : ∀ z, ContDiffAt ℝ 2 g z)
+    {v : SI} {gv : SVec6} {ge : SHess6}
+    (hb6 : SBoxOk (phLin3DBox6K (mkSBox56 cur) d3_0S s3_0S s3_1S d4_0S s4S d5_0S s5S)
+      (phLin3DBox6C cur d3_0 s3_0 s3_1 d4_0 s4 d5_0 s5))
+    (hmid6 : boxMidV2 (phLin3DBox6C cur d3_0 s3_0 s3_1 d4_0 s4 d5_0 s5) =
+      phLin3DMap (qrToQ d3_0 : ℝ) (qrToQ s3_0 : ℝ) (qrToQ s3_1 : ℝ)
+        (qrToQ d4_0 : ℝ) (qrToQ s4 : ℝ) (qrToQ d5_0 : ℝ) (qrToQ s5 : ℝ) (boxMidV2 cur))
+    (hmem6 : ∀ ξ, boxMemV2 cur ξ →
+      boxMemV2 (phLin3DBox6C cur d3_0 s3_0 s3_1 d4_0 s4 d5_0 s5)
+        (phLin3DMap (qrToQ d3_0 : ℝ) (qrToQ s3_0 : ℝ) (qrToQ s3_1 : ℝ)
+          (qrToQ d4_0 : ℝ) (qrToQ s4 : ℝ) (qrToQ d5_0 : ℝ) (qrToQ s5 : ℝ) ξ))
+    (hgE : SActiveEncl (phLin3DBox6K (mkSBox56 cur) d3_0S s3_0S s3_1S d4_0S s4S d5_0S s5S)
+      (phLin3DBox6C cur d3_0 s3_0 s3_1 d4_0 s4 d5_0 s5) g (.full v gv ge)) :
+    SActiveEncl (mkSBox56 cur) cur
+      (g ∘ phLin3DMap (qrToQ d3_0 : ℝ) (qrToQ s3_0 : ℝ) (qrToQ s3_1 : ℝ)
+        (qrToQ d4_0 : ℝ) (qrToQ s4 : ℝ) (qrToQ d5_0 : ℝ) (qrToQ s5 : ℝ))
+      (phLin3DPullbackK (mkSBox56 cur).a s3_0S s3_1S s4S s5S (.full v gv ge)) := by
+  set F := phLin3DMap (qrToQ d3_0 : ℝ) (qrToQ s3_0 : ℝ) (qrToQ s3_1 : ℝ)
+    (qrToQ d4_0 : ℝ) (qrToQ s4 : ℝ) (qrToQ d5_0 : ℝ) (qrToQ s5 : ℝ)
+  set box6 := phLin3DBox6K (mkSBox56 cur) d3_0S s3_0S s3_1S d4_0S s4S d5_0S s5S
+  have hdiff1 : ∀ z, DifferentiableAt ℝ g z := fun z => (hcd z).differentiableAt (by norm_num)
+  have hcdF := ph_lin3D_contDiffAt d3_0 s3_0 s3_1 d4_0 s4 d5_0 s5
+  have hp1 := fun x => ph_lin3D_p1 (d3_0 := (qrToQ d3_0 : ℝ)) (s3_0 := (qrToQ s3_0 : ℝ))
+    (s3_1 := (qrToQ s3_1 : ℝ)) (d4_0 := (qrToQ d4_0 : ℝ)) (s4 := (qrToQ s4 : ℝ))
+    (d5_0 := (qrToQ d5_0 : ℝ)) (s5 := (qrToQ s5 : ℝ)) hdiff1 x
+  obtain ⟨hw0p, hw1p, hw2p,
+    hle_w3_0, hle_w3_1, hle_w3_2, hle_w4_0, hle_w4_2, hle_w5_0, hle_w5_1⟩ :=
+    ph_lin3D_activity_bounds hb d3_0S s3_0S s3_1S d4_0S s4S d5_0S s5S
   have hz_zero : ∀ {s : SI} {sr : ℝ}, phIsZeroK s = true → siMem s sr → sr = 0 := fun {s _} hz hs =>
     by
     cases s with
@@ -696,10 +1030,6 @@ theorem phLin3DPullbackK_encl {cur : CBox6} (hb : SBoxOk (mkSBox56 cur) cur)
   have hget_g : ∀ k : Fin 6, box6.a.get k = true → siMem (gv.get k) (partial1 k g (F (boxMidV2
     cur))) :=
     fun k hk => by rw [← hmid6]; exact hgE.g_mem k hk
-  have hget_e : ∀ (k l : Fin 6) (ξ : Fin 6 → ℝ), boxMemV2 cur ξ → box6.a.get k = true → box6.a.get l
-    = true →
-      siMem (ge.get k l) (partial2 l k g (F ξ)) := fun k l ξ hξ hk hl =>
-    hgE.e_mem k l hk hl (F ξ) (hmem6 ξ hξ)
   unfold phLin3DPullbackK; dsimp only
   cases hzs : (phIsZeroK s3_0S && phIsZeroK s3_1S && phIsZeroK s4S && phIsZeroK s5S)
   · dsimp only
@@ -742,213 +1072,16 @@ theorem phLin3DPullbackK_encl {cur : CBox6} (hb : SBoxOk (mkSBox56 cur) cur)
         · change siMem .zero (partial1 5 (g ∘ F) _); rw [(hp1 _).2.2.2 5 (by omega)]; exact
           siMem_zero
       e_mem := fun i j hi hj ξ hξ => by
-        have hcol0 : ∀ (k : Fin 6), (mkSBox56 cur).a.a0 = true → box6.a.get k = true →
-            siMem (phMAK (phMAK (phMAK (ge.get k 0) s3_0S (ge.get k 3)) s4S (ge.get k 4)) s5S
-              (ge.get k 5))
-              (partial2 0 k g (F ξ) + (qrToQ s3_0 : ℝ) * partial2 3 k g (F ξ) +
-                (qrToQ s4 : ℝ) * partial2 4 k g (F ξ) + (qrToQ s5 : ℝ) * partial2 5 k g (F ξ)) :=
-                  fun k ha0 hk =>
-          ph_siMem_ma_act
-            (ph_siMem_ma_act
-              (ph_siMem_ma_act (hget_e k 0 ξ hξ hk ha0) (hw0p ha0) hle_w3_0 hs3_0
-                (fun h => hget_e k 3 ξ hξ hk (by rw [hb6.a_eq 3]; exact h)))
-              (hw0p ha0) hle_w4_0 hs4
-              (fun h => hget_e k 4 ξ hξ hk (by rw [hb6.a_eq 4]; exact h)))
-            (hw0p ha0) hle_w5_0 hs5
-            (fun h => hget_e k 5 ξ hξ hk (by rw [hb6.a_eq 5]; exact h))
-        have hcol1 : ∀ (k : Fin 6), (mkSBox56 cur).a.a1 = true → box6.a.get k = true →
-            siMem (phMAK (phMAK (ge.get k 1) s3_1S (ge.get k 3)) s5S (ge.get k 5))
-              (partial2 1 k g (F ξ) + (qrToQ s3_1 : ℝ) * partial2 3 k g (F ξ) +
-                (qrToQ s5 : ℝ) * partial2 5 k g (F ξ)) := fun k ha1 hk =>
-          ph_siMem_ma_act
-            (ph_siMem_ma_act (hget_e k 1 ξ hξ hk ha1) (hw1p ha1) hle_w3_1 hs3_1
-              (fun h => hget_e k 3 ξ hξ hk (by rw [hb6.a_eq 3]; exact h)))
-            (hw1p ha1) hle_w5_1 hs5
-            (fun h => hget_e k 5 ξ hξ hk (by rw [hb6.a_eq 5]; exact h))
-        have hcol2 : ∀ (k : Fin 6), (mkSBox56 cur).a.a2 = true → box6.a.get k = true →
-            siMem (phMAK (phMAK (ge.get k 2) s3_1S (ge.get k 3)) s4S (ge.get k 4))
-              (partial2 2 k g (F ξ) + (qrToQ s3_1 : ℝ) * partial2 3 k g (F ξ) +
-                (qrToQ s4 : ℝ) * partial2 4 k g (F ξ)) := fun k ha2 hk =>
-          ph_siMem_ma_act
-            (ph_siMem_ma_act (hget_e k 2 ξ hξ hk ha2) (hw2p ha2) hle_w3_2 hs3_1
-              (fun h => hget_e k 3 ξ hξ hk (by rw [hb6.a_eq 3]; exact h)))
-            (hw2p ha2) hle_w4_2 hs4
-            (fun h => hget_e k 4 ξ hξ hk (by rw [hb6.a_eq 4]; exact h))
-        have hzero_ge : ∀ (a : Fin 6), 3 ≤ a.val → ∀ b : Fin 6, partial2 a b (g ∘ F) ξ = 0 := fun a
-          ha b => by
-          unfold partial2
-          have hupd : ∀ t, F (Function.update ξ a t) = F ξ := fun t => by
-            funext k
-            fin_cases k <;> fin_cases a <;>
-              first | (exact absurd ha (by decide)) | (simp [F, phLin3DMap, Function.update])
-          have hd : DifferentiableAt ℝ (partial1 b (g ∘ F)) ξ :=
-            differentiableAt_partial1 ((hcd (F ξ)).comp ξ (hcdF ξ)) b
-          have hupd' : ∀ t, phLin3DMap (qrToQ d3_0 : ℝ) (qrToQ s3_0 : ℝ) (qrToQ s3_1 : ℝ)
-              (qrToQ d4_0 : ℝ) (qrToQ s4 : ℝ) (qrToQ d5_0 : ℝ) (qrToQ s5 : ℝ)
-              (Function.update ξ a t) = F ξ := hupd
-          exact ph_p1_const_zero hd fun t => by
-            fin_cases b
-            · change partial1 0 (g ∘ F) _ = partial1 0 (g ∘ F) _; rw [(hp1 _).1, (hp1 _).1, hupd' t]
-            · change partial1 1 (g ∘ F) _ = partial1 1 (g ∘ F) _; rw [(hp1 _).2.1, (hp1 _).2.1,
-              hupd' t]
-            · change partial1 2 (g ∘ F) _ = partial1 2 (g ∘ F) _; rw [(hp1 _).2.2.1, (hp1 _).2.2.1,
-              hupd' t]
-            · change partial1 3 (g ∘ F) _ = partial1 3 (g ∘ F) _; rw [(hp1 _).2.2.2 3 (by omega),
-              (hp1 _).2.2.2 3 (by omega)]
-            · change partial1 4 (g ∘ F) _ = partial1 4 (g ∘ F) _; rw [(hp1 _).2.2.2 4 (by omega),
-              (hp1 _).2.2.2 4 (by omega)]
-            · change partial1 5 (g ∘ F) _ = partial1 5 (g ∘ F) _; rw [(hp1 _).2.2.2 5 (by omega),
-              (hp1 _).2.2.2 5 (by omega)]
-        have hzero_l : ∀ (a : Fin 6), 3 ≤ a.val → ∀ b : Fin 6, partial2 b a (g ∘ F) ξ = 0 := fun a
-          ha b => by
-          rw [partial2_comm ((hcd (F ξ)).comp ξ (hcdF ξ)) b a]; exact hzero_ge a ha b
-        have he_00 (ha0 : (mkSBox56 cur).a.a0 = true) :
-            siMem (phMAK (phMAK (phMAK
-              (phMAK (phMAK (phMAK ge.r012.e00 s3_0S (ge.r3.getD sRow3Zero).e30) s4S (ge.r4.getD
-                sRow4Zero).e40) s5S (ge.r5.getD sRow5Zero).e50)
-              s3_0S (phMAK (phMAK (phMAK (ge.r3.getD sRow3Zero).e30 s3_0S (ge.r3.getD
-                sRow3Zero).e33) s4S (ge.r4.getD sRow4Zero).e43) s5S (ge.r5.getD sRow5Zero).e53))
-              s4S (phMAK (phMAK (phMAK (ge.r4.getD sRow4Zero).e40 s3_0S (ge.r4.getD sRow4Zero).e43)
-                s4S (ge.r4.getD sRow4Zero).e44) s5S (ge.r5.getD sRow5Zero).e54))
-              s5S (phMAK (phMAK (phMAK (ge.r5.getD sRow5Zero).e50 s3_0S (ge.r5.getD sRow5Zero).e53)
-                s4S (ge.r5.getD sRow5Zero).e54) s5S (ge.r5.getD sRow5Zero).e55))
-              (partial2 0 0 (g ∘ F) ξ) := by
-          rw [(hp2 0 0 ξ).1 rfl rfl]
-          exact ph_siMem_ma_act
-            (ph_siMem_ma_act
-              (ph_siMem_ma_act (hcol0 0 ha0 ha0) (hw0p ha0) hle_w3_0 hs3_0
-                (fun h => hcol0 3 ha0 (by rw [hb6.a_eq 3]; exact h)))
-              (hw0p ha0) hle_w4_0 hs4
-              (fun h => hcol0 4 ha0 (by rw [hb6.a_eq 4]; exact h)))
-            (hw0p ha0) hle_w5_0 hs5
-            (fun h => hcol0 5 ha0 (by rw [hb6.a_eq 5]; exact h))
-        have he_10 (ha0 : (mkSBox56 cur).a.a0 = true) (ha1 : (mkSBox56 cur).a.a1 = true) :
-            siMem (phMAK (phMAK
-              (phMAK (phMAK (phMAK ge.r012.e10 s3_0S (ge.r3.getD sRow3Zero).e31) s4S (ge.r4.getD
-                sRow4Zero).e41) s5S (ge.r5.getD sRow5Zero).e51)
-              s3_1S (phMAK (phMAK (phMAK (ge.r3.getD sRow3Zero).e30 s3_0S (ge.r3.getD
-                sRow3Zero).e33) s4S (ge.r4.getD sRow4Zero).e43) s5S (ge.r5.getD sRow5Zero).e53))
-              s5S (phMAK (phMAK (phMAK (ge.r5.getD sRow5Zero).e50 s3_0S (ge.r5.getD sRow5Zero).e53)
-                s4S (ge.r5.getD sRow5Zero).e54) s5S (ge.r5.getD sRow5Zero).e55))
-              (partial2 0 1 (g ∘ F) ξ) := by
-          rw [(hp2 0 1 ξ).2.1 rfl rfl]
-          exact ph_siMem_ma_act
-            (ph_siMem_ma_act (hcol0 1 ha0 ha1) (hw1p ha1) hle_w3_1 hs3_1
-              (fun h => hcol0 3 ha0 (by rw [hb6.a_eq 3]; exact h)))
-            (hw1p ha1) hle_w5_1 hs5
-            (fun h => hcol0 5 ha0 (by rw [hb6.a_eq 5]; exact h))
-        have he_20 (ha0 : (mkSBox56 cur).a.a0 = true) (ha2 : (mkSBox56 cur).a.a2 = true) :
-            siMem (phMAK (phMAK
-              (phMAK (phMAK (phMAK ge.r012.e20 s3_0S (ge.r3.getD sRow3Zero).e32) s4S (ge.r4.getD
-                sRow4Zero).e42) s5S (ge.r5.getD sRow5Zero).e52)
-              s3_1S (phMAK (phMAK (phMAK (ge.r3.getD sRow3Zero).e30 s3_0S (ge.r3.getD
-                sRow3Zero).e33) s4S (ge.r4.getD sRow4Zero).e43) s5S (ge.r5.getD sRow5Zero).e53))
-              s4S (phMAK (phMAK (phMAK (ge.r4.getD sRow4Zero).e40 s3_0S (ge.r4.getD sRow4Zero).e43)
-                s4S (ge.r4.getD sRow4Zero).e44) s5S (ge.r5.getD sRow5Zero).e54))
-              (partial2 0 2 (g ∘ F) ξ) := by
-          rw [(hp2 0 2 ξ).2.2.1 rfl rfl]
-          exact ph_siMem_ma_act
-            (ph_siMem_ma_act (hcol0 2 ha0 ha2) (hw2p ha2) hle_w3_2 hs3_1
-              (fun h => hcol0 3 ha0 (by rw [hb6.a_eq 3]; exact h)))
-            (hw2p ha2) hle_w4_2 hs4
-            (fun h => hcol0 4 ha0 (by rw [hb6.a_eq 4]; exact h))
-        have he_11 (ha1 : (mkSBox56 cur).a.a1 = true) :
-            siMem (phMAK (phMAK
-              (phMAK (phMAK ge.r012.e11 s3_1S (ge.r3.getD sRow3Zero).e31) s5S (ge.r5.getD
-                sRow5Zero).e51)
-              s3_1S (phMAK (phMAK (ge.r3.getD sRow3Zero).e31 s3_1S (ge.r3.getD sRow3Zero).e33) s5S
-                (ge.r5.getD sRow5Zero).e53))
-              s5S (phMAK (phMAK (ge.r5.getD sRow5Zero).e51 s3_1S (ge.r5.getD sRow5Zero).e53) s5S
-                (ge.r5.getD sRow5Zero).e55))
-              (partial2 1 1 (g ∘ F) ξ) := by
-          rw [(hp2 1 1 ξ).2.2.2.1 rfl rfl]
-          exact ph_siMem_ma_act
-            (ph_siMem_ma_act (hcol1 1 ha1 ha1) (hw1p ha1) hle_w3_1 hs3_1
-              (fun h => hcol1 3 ha1 (by rw [hb6.a_eq 3]; exact h)))
-            (hw1p ha1) hle_w5_1 hs5
-            (fun h => hcol1 5 ha1 (by rw [hb6.a_eq 5]; exact h))
-        have he_21 (ha1 : (mkSBox56 cur).a.a1 = true) (ha2 : (mkSBox56 cur).a.a2 = true) :
-            siMem (phMAK (phMAK
-              (phMAK (phMAK ge.r012.e21 s3_1S (ge.r3.getD sRow3Zero).e32) s5S (ge.r5.getD
-                sRow5Zero).e52)
-              s3_1S (phMAK (phMAK (ge.r3.getD sRow3Zero).e31 s3_1S (ge.r3.getD sRow3Zero).e33) s5S
-                (ge.r5.getD sRow5Zero).e53))
-              s4S (phMAK (phMAK (ge.r4.getD sRow4Zero).e41 s3_1S (ge.r4.getD sRow4Zero).e43) s5S
-                (ge.r5.getD sRow5Zero).e54))
-              (partial2 1 2 (g ∘ F) ξ) := by
-          rw [(hp2 1 2 ξ).2.2.2.2.1 rfl rfl]
-          exact ph_siMem_ma_act
-            (ph_siMem_ma_act (hcol1 2 ha1 ha2) (hw2p ha2) hle_w3_2 hs3_1
-              (fun h => hcol1 3 ha1 (by rw [hb6.a_eq 3]; exact h)))
-            (hw2p ha2) hle_w4_2 hs4
-            (fun h => hcol1 4 ha1 (by rw [hb6.a_eq 4]; exact h))
-        have he_22 (ha2 : (mkSBox56 cur).a.a2 = true) :
-            siMem (phMAK (phMAK
-              (phMAK (phMAK ge.r012.e22 s3_1S (ge.r3.getD sRow3Zero).e32) s4S (ge.r4.getD
-                sRow4Zero).e42)
-              s3_1S (phMAK (phMAK (ge.r3.getD sRow3Zero).e32 s3_1S (ge.r3.getD sRow3Zero).e33) s4S
-                (ge.r4.getD sRow4Zero).e43))
-              s4S (phMAK (phMAK (ge.r4.getD sRow4Zero).e42 s3_1S (ge.r4.getD sRow4Zero).e43) s4S
-                (ge.r4.getD sRow4Zero).e44))
-              (partial2 2 2 (g ∘ F) ξ) := by
-          rw [(hp2 2 2 ξ).2.2.2.2.2 rfl rfl]
-          exact ph_siMem_ma_act
-            (ph_siMem_ma_act (hcol2 2 ha2 ha2) (hw2p ha2) hle_w3_2 hs3_1
-              (fun h => hcol2 3 ha2 (by rw [hb6.a_eq 3]; exact h)))
-            (hw2p ha2) hle_w4_2 hs4
-            (fun h => hcol2 4 ha2 (by rw [hb6.a_eq 4]; exact h))
-        have hopt3 : Option.rec sRow3Zero (fun v => id v) ge.r3 = ge.r3.getD sRow3Zero := by cases
-          ge.r3 <;> rfl
-        have hopt4 : Option.rec sRow4Zero (fun v => id v) ge.r4 = ge.r4.getD sRow4Zero := by cases
-          ge.r4 <;> rfl
-        have hopt5 : Option.rec sRow5Zero (fun v => id v) ge.r5 = ge.r5.getD sRow5Zero := by cases
-          ge.r5 <;> rfl
-        fin_cases i <;> fin_cases j <;>
-          (simp only [SBoxA.get] at hi hj; dsimp only [SJet56.getE, SHess6.get];
-           simp only [hi, hj, Option.getD_some, hopt3, hopt4, hopt5, Fin.zero_eta, Fin.mk_one,
-             Fin.reduceFinMk])
-        · exact he_00 hi
-        · rw [partial2_comm ((hcd (F ξ)).comp ξ (hcdF ξ))]; exact he_10 hi hj
-        · rw [partial2_comm ((hcd (F ξ)).comp ξ (hcdF ξ))]; exact he_20 hi hj
-        · rw [hzero_ge 3 (by omega)]; exact siMem_zero
-        · rw [hzero_ge 4 (by omega)]; exact siMem_zero
-        · rw [hzero_ge 5 (by omega)]; exact siMem_zero
-        · exact he_10 hj hi
-        · exact he_11 hi
-        · rw [partial2_comm ((hcd (F ξ)).comp ξ (hcdF ξ))]; exact he_21 hi hj
-        · rw [hzero_ge 3 (by omega)]; exact siMem_zero
-        · rw [hzero_ge 4 (by omega)]; exact siMem_zero
-        · rw [hzero_ge 5 (by omega)]; exact siMem_zero
-        · exact he_20 hj hi
-        · exact he_21 hj hi
-        · exact he_22 hi
-        · rw [hzero_ge 3 (by omega)]; exact siMem_zero
-        · rw [hzero_ge 4 (by omega)]; exact siMem_zero
-        · rw [hzero_ge 5 (by omega)]; exact siMem_zero
-        · rw [hzero_l 3 (by omega)]; exact siMem_zero
-        · rw [hzero_l 3 (by omega)]; exact siMem_zero
-        · rw [hzero_l 3 (by omega)]; exact siMem_zero
-        · rw [hzero_l 3 (by omega)]; exact siMem_zero
-        · rw [hzero_l 3 (by omega)]; exact siMem_zero
-        · rw [hzero_l 3 (by omega)]; exact siMem_zero
-        · rw [hzero_l 4 (by omega)]; exact siMem_zero
-        · rw [hzero_l 4 (by omega)]; exact siMem_zero
-        · rw [hzero_l 4 (by omega)]; exact siMem_zero
-        · rw [hzero_l 4 (by omega)]; exact siMem_zero
-        · rw [hzero_l 4 (by omega)]; exact siMem_zero
-        · rw [hzero_l 4 (by omega)]; exact siMem_zero
-        · rw [hzero_l 5 (by omega)]; exact siMem_zero
-        · rw [hzero_l 5 (by omega)]; exact siMem_zero
-        · rw [hzero_l 5 (by omega)]; exact siMem_zero
-        · rw [hzero_l 5 (by omega)]; exact siMem_zero
-        · rw [hzero_l 5 (by omega)]; exact siMem_zero
-        · rw [hzero_l 5 (by omega)]; exact siMem_zero
+        simpa only [phLin3DPullbackK, hzs] using
+          ph_lin3D_active_hessian hb d3_0 s3_0 s3_1 d4_0 s4 d5_0 s5
+            hs3_0 hs3_1 hs4 hs5 hcd hb6 hmem6 hgE hzs i j hi hj ξ hξ
       const_ok := fun _ h => by cases h
       lin_ok := fun _ _ h => by cases h
       hess_rows := fun _ _ _ h => by
         cases h; exact ⟨fun ha => by simp [ha], fun ha => by simp [ha], fun ha => by simp [ha]⟩ }
-  · simp only [Bool.and_eq_true] at hzs
-    obtain ⟨⟨⟨hz30, hz31⟩, hz4⟩, hz5⟩ := hzs
+  · have hz := hzs
+    simp only [Bool.and_eq_true] at hz
+    obtain ⟨⟨⟨hz30, hz31⟩, hz4⟩, hz5⟩ := hz
     have hzr30 := hz_zero hz30 hs3_0; have hzr31 := hz_zero hz31 hs3_1
     have hzr4 := hz_zero hz4 hs4; have hzr5 := hz_zero hz5 hs5
     refine {
@@ -981,62 +1114,9 @@ theorem phLin3DPullbackK_encl {cur : CBox6} (hb : SBoxOk (mkSBox56 cur) cur)
         · change siMem .zero (partial1 5 (g ∘ F) _); rw [(hp1 _).2.2.2 5 (by omega)]; exact
           siMem_zero
       e_mem := fun i j hi hj ξ hξ => by
-        have h00 := (hp2 0 0 ξ).1; have h01 := (hp2 0 1 ξ).2.1; have h02 := (hp2 0 2 ξ).2.2.1
-        have h11 := (hp2 1 1 ξ).2.2.2.1; have h12 := (hp2 1 2 ξ).2.2.2.2.1; have h22 := (hp2 2 2
-          ξ).2.2.2.2.2
-        simp only [hzr30, hzr31, hzr4, hzr5, zero_mul, add_zero] at h00 h01 h02 h11 h12 h22
-        have hzl : ∀ (a : Fin 6), 3 ≤ a.val → ∀ b : Fin 6, partial2 b a (g ∘ F) ξ = 0 := fun a ha b
-          => by
-          unfold partial2
-          rw [show (fun y => partial1 a (g ∘ F) y) = fun _ => 0 from funext fun y => (hp1 y).2.2.2 a
-            ha]
-          simp
-        have hzg : ∀ (a : Fin 6), 3 ≤ a.val → ∀ b : Fin 6, partial2 a b (g ∘ F) ξ = 0 := fun a ha b
-          => by
-          rw [partial2_comm ((hcd (F ξ)).comp ξ (hcdF ξ))]; exact hzl a ha b
-        fin_cases i <;> fin_cases j <;>
-          (simp only [SBoxA.get] at hi hj; dsimp only [SJet56.getE, SHess6.get];
-           simp only [hi, hj, Option.getD_some,
-             sRow3Zero, sRow4Zero, sRow5Zero, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk])
-        · rw [h00 rfl rfl]; exact hget_e 0 0 ξ hξ hi hj
-        · rw [partial2_comm ((hcd (F ξ)).comp ξ (hcdF ξ)), h01 rfl rfl, partial2_comm (hcd (F ξ))];
-          exact hget_e 0 1 ξ hξ hi hj
-        · rw [partial2_comm ((hcd (F ξ)).comp ξ (hcdF ξ)), h02 rfl rfl, partial2_comm (hcd (F ξ))];
-          exact hget_e 0 2 ξ hξ hi hj
-        · rw [hzg 3 (by omega)]; exact siMem_zero
-        · rw [hzg 4 (by omega)]; exact siMem_zero
-        · rw [hzg 5 (by omega)]; exact siMem_zero
-        · rw [h01 rfl rfl]; exact hget_e 1 0 ξ hξ hi hj
-        · rw [h11 rfl rfl]; exact hget_e 1 1 ξ hξ hi hj
-        · rw [partial2_comm ((hcd (F ξ)).comp ξ (hcdF ξ)), h12 rfl rfl, partial2_comm (hcd (F ξ))];
-          exact hget_e 1 2 ξ hξ hi hj
-        · rw [hzg 3 (by omega)]; exact siMem_zero
-        · rw [hzg 4 (by omega)]; exact siMem_zero
-        · rw [hzg 5 (by omega)]; exact siMem_zero
-        · rw [h02 rfl rfl]; exact hget_e 2 0 ξ hξ hi hj
-        · rw [h12 rfl rfl]; exact hget_e 2 1 ξ hξ hi hj
-        · rw [h22 rfl rfl]; exact hget_e 2 2 ξ hξ hi hj
-        · rw [hzg 3 (by omega)]; exact siMem_zero
-        · rw [hzg 4 (by omega)]; exact siMem_zero
-        · rw [hzg 5 (by omega)]; exact siMem_zero
-        · rw [hzl 3 (by omega)]; exact siMem_zero
-        · rw [hzl 3 (by omega)]; exact siMem_zero
-        · rw [hzl 3 (by omega)]; exact siMem_zero
-        · rw [hzl 3 (by omega)]; exact siMem_zero
-        · rw [hzl 3 (by omega)]; exact siMem_zero
-        · rw [hzl 3 (by omega)]; exact siMem_zero
-        · rw [hzl 4 (by omega)]; exact siMem_zero
-        · rw [hzl 4 (by omega)]; exact siMem_zero
-        · rw [hzl 4 (by omega)]; exact siMem_zero
-        · rw [hzl 4 (by omega)]; exact siMem_zero
-        · rw [hzl 4 (by omega)]; exact siMem_zero
-        · rw [hzl 4 (by omega)]; exact siMem_zero
-        · rw [hzl 5 (by omega)]; exact siMem_zero
-        · rw [hzl 5 (by omega)]; exact siMem_zero
-        · rw [hzl 5 (by omega)]; exact siMem_zero
-        · rw [hzl 5 (by omega)]; exact siMem_zero
-        · rw [hzl 5 (by omega)]; exact siMem_zero
-        · rw [hzl 5 (by omega)]; exact siMem_zero
+        simpa only [phLin3DPullbackK, hzs] using
+          ph_lin3D_zero_hessian d3_0 s3_0 s3_1 d4_0 s4 d5_0 s5
+            hcd hmem6 hgE hzs hzr30 hzr31 hzr4 hzr5 i j hi hj ξ hξ
       const_ok := fun _ h => by cases h
       lin_ok := fun _ _ h => by cases h
       hess_rows := fun _ _ _ h => by

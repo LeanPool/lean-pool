@@ -538,14 +538,34 @@ private theorem q4_mem {yi yj : ℝ} {yi_s yj_s : SI}
   siMem_quad (siMem_mul56 hyi hyj)
 
 private structure PreOk (box : SBox56) (b : CBox6) (p : TetraPre56) : Prop where
-  c_mem : ∀ i : Fin 6, siMem (match i.val with | 0 => p.c0 | 1 => p.c1 | 2 => p.c2 | 3 => p.c3 | 4
-    => p.c4 | _ => p.c5) (boxMidV2 b i)
-  cx_mem : ∀ i : Fin 6, siMem (match i.val with | 0 => p.cx0 | 1 => p.cx1 | 2 => p.cx2 | 3 => p.cx3
-    | 4 => p.cx4 | _ => p.cx5) (boxMidV2 b i * boxMidV2 b i)
-  by_mem : ∀ (ξ : Fin 6 → ℝ), boxMemV2 b ξ → ∀ i : Fin 6, siMem (match i.val with | 0 => p.by0 | 1
-    => p.by1 | 2 => p.by2 | 3 => p.by3 | 4 => p.by4 | _ => p.by5) (ξ i)
-  bx_mem : ∀ (ξ : Fin 6 → ℝ), boxMemV2 b ξ → ∀ i : Fin 6, siMem (match i.val with | 0 => p.bx0 | 1
-    => p.bx1 | 2 => p.bx2 | 3 => p.bx3 | 4 => p.bx4 | _ => p.bx5) (ξ i * ξ i)
+  c_mem : ∀ i : Fin 6, siMem (match i.val with
+    | 0 => p.c0
+    | 1 => p.c1
+    | 2 => p.c2
+    | 3 => p.c3
+    | 4 => p.c4
+    | _ => p.c5) (boxMidV2 b i)
+  cx_mem : ∀ i : Fin 6, siMem (match i.val with
+    | 0 => p.cx0
+    | 1 => p.cx1
+    | 2 => p.cx2
+    | 3 => p.cx3
+    | 4 => p.cx4
+    | _ => p.cx5) (boxMidV2 b i * boxMidV2 b i)
+  by_mem : ∀ (ξ : Fin 6 → ℝ), boxMemV2 b ξ → ∀ i : Fin 6, siMem (match i.val with
+    | 0 => p.by0
+    | 1 => p.by1
+    | 2 => p.by2
+    | 3 => p.by3
+    | 4 => p.by4
+    | _ => p.by5) (ξ i)
+  bx_mem : ∀ (ξ : Fin 6 → ℝ), boxMemV2 b ξ → ∀ i : Fin 6, siMem (match i.val with
+    | 0 => p.bx0
+    | 1 => p.bx1
+    | 2 => p.bx2
+    | 3 => p.bx3
+    | 4 => p.bx4
+    | _ => p.bx5) (ξ i * ξ i)
   a1c : siMem p.a1c (boxMidV2 b 1 * boxMidV2 b 1 + boxMidV2 b 2 * boxMidV2 b 2 - boxMidV2 b 3 *
     boxMidV2 b 3)
   a2c : siMem p.a2c (boxMidV2 b 0 * boxMidV2 b 0 + boxMidV2 b 2 * boxMidV2 b 2 - boxMidV2 b 4 *
@@ -602,12 +622,15 @@ private theorem mkTetraPre56_ok {box : SBox56} {b : CBox6} (hb : SBoxOk box b) :
     · cases h : box.a.a3 <;> simpa [h, SBoxA.get, SBoxC.get, SBoxW.get] using hbx ξ hξ 3
     · cases h : box.a.a4 <;> simpa [h, SBoxA.get, SBoxC.get, SBoxW.get] using hbx ξ hξ 4
     · cases h : box.a.a5 <;> simpa [h, SBoxA.get, SBoxC.get, SBoxW.get] using hbx ξ hξ 5
-  · dsimp only [mkTetraPre56]; simp only [siSubK_eq, siAddK_eq, siMul56K_eq]; exact siMem_sub
-    (siMem_add (hcx 1) (hcx 2)) (hcx 3)
-  · dsimp only [mkTetraPre56]; simp only [siSubK_eq, siAddK_eq, siMul56K_eq]; exact siMem_sub
-    (siMem_add (hcx 0) (hcx 2)) (hcx 4)
-  · dsimp only [mkTetraPre56]; simp only [siSubK_eq, siAddK_eq, siMul56K_eq]; exact siMem_sub
-    (siMem_add (hcx 0) (hcx 1)) (hcx 5)
+  · dsimp only [mkTetraPre56]
+    simp only [siSubK_eq, siAddK_eq, siMul56K_eq]
+    exact siMem_sub (siMem_add (hcx 1) (hcx 2)) (hcx 3)
+  · dsimp only [mkTetraPre56]
+    simp only [siSubK_eq, siAddK_eq, siMul56K_eq]
+    exact siMem_sub (siMem_add (hcx 0) (hcx 2)) (hcx 4)
+  · dsimp only [mkTetraPre56]
+    simp only [siSubK_eq, siAddK_eq, siMul56K_eq]
+    exact siMem_sub (siMem_add (hcx 0) (hcx 1)) (hcx 5)
   · dsimp only [mkTetraPre56]; simp only [siSubK_eq, siAddK_eq, siMul56K_eq]
     have hu0 := siMem_add (siMem_sub (siMem_sub (siMem_add (hcx 1) (hcx 2)) (hcx 0)) (hcx 3))
       (siMem_add (hcx 4) (hcx 5))
@@ -654,6 +677,302 @@ private theorem mkTetraPre56_ok {box : SBox56} {b : CBox6} (hb : SBoxOk box b) :
     siAddK_eq, siMul56K_eq]
     exact siMem_sub (siMem_add (hbx ξ hξ 0) (hbx ξ hξ 1)) (hbx ξ hξ 5)
 
+private def deltaHessian56 (a0 a1 a2 a3 a4 a5 : Bool)
+    (y0 y1 y2 y3 y4 y5 x0 x1 x2 x3 x4 x5 : SI) : SHess6 :=
+  let u0b := siAddK (siSubK (siSubK (siAddK x1 x2) x0) x3) (siAddK x4 x5)
+  let u1b := siAddK (siSubK (siSubK (siAddK x0 x2) x1) x4) (siAddK x3 x5)
+  let u2b := siAddK (siSubK (siSubK (siAddK x0 x1) x2) x5) (siAddK x3 x4)
+  let mkD (dxb xi xo : SI) := siSubK (siDblK dxb) (siDblK (siQuadK (siMul56K xi xo)))
+  let mkO (yi yj h : SI) := siQuadK (siMul56K (siMul56K yi yj) h)
+  let r012 := SRow012.mk
+    (if a0 then mkD (siAddK (siMul56K x3 (siSubK u0b x0)) (siMul56K (siSubK x1 x2) (siSubK x4
+      x5))) x0 x3 else .zero)
+    (if a1 && a0 then mkO y1 y0 (siSubK (siAddK x3 x4) x5) else .zero)
+    (if a1 then mkD (siAddK (siMul56K x4 (siSubK u1b x1)) (siMul56K (siSubK x2 x0) (siSubK x5
+      x3))) x1 x4 else .zero)
+    (if a2 && a0 then mkO y2 y0 (siAddK (siSubK x3 x4) x5) else .zero)
+    (if a2 && a1 then mkO y2 y1 (siAddK (siSubK x4 x3) x5) else .zero)
+    (if a2 then mkD (siAddK (siMul56K x5 (siSubK u2b x2)) (siMul56K (siSubK x0 x1) (siSubK x3
+      x4))) x2 x5 else .zero)
+  let r3 := if a3 then some (SRow3.mk
+    (if a0 then mkO y3 y0 (siSubK (siSubK u0b x0) x3) else .zero)
+    (if a1 then mkO y3 y1 (siAddK (siSubK x0 x2) x4) else .zero)
+    (if a2 then mkO y3 y2 (siAddK (siSubK x0 x1) x5) else .zero)
+    (mkD (siAddK (siMul56K x0 (siSubK u0b x3)) (siMul56K (siSubK x1 x5) (siSubK x4 x2))) x3 x0))
+      else none
+  let r4 := if a4 then some (SRow4.mk
+    (if a0 then mkO y4 y0 (siAddK (siSubK x1 x2) x3) else .zero)
+    (if a1 then mkO y4 y1 (siSubK (siSubK u1b x1) x4) else .zero)
+    (if a2 then mkO y4 y2 (siAddK (siSubK x1 x0) x5) else .zero)
+    (if a3 then mkO y4 y3 (siSubK (siAddK x0 x1) x5) else .zero)
+    (mkD (siAddK (siMul56K x1 (siSubK u1b x4)) (siMul56K (siSubK x2 x3) (siSubK x5 x0))) x4 x1))
+      else none
+  let r5 := if a5 then some (SRow5.mk
+    (if a0 then mkO y5 y0 (siAddK (siSubK x2 x1) x3) else .zero)
+    (if a1 then mkO y5 y1 (siAddK (siSubK x2 x0) x4) else .zero)
+    (if a2 then mkO y5 y2 (siSubK (siSubK u2b x2) x5) else .zero)
+    (if a3 then mkO y5 y3 (siSubK (siAddK x0 x2) x4) else .zero)
+    (if a4 then mkO y5 y4 (siSubK (siAddK x1 x2) x3) else .zero)
+    (mkD (siAddK (siMul56K x2 (siSubK u2b x5)) (siMul56K (siSubK x0 x4) (siSubK x3 x1))) x5 x2))
+      else none
+  SHess6.mk r012 r3 r4 r5
+
+private theorem deltaHessian56_firstRows
+    (a0 a1 a2 a3 a4 a5 : Bool)
+    (y0 y1 y2 y3 y4 y5 x0 x1 x2 x3 x4 x5 : SI)
+    (ξ : Fin 6 → ℝ)
+    (hy0 : siMem y0 (ξ 0)) (hy1 : siMem y1 (ξ 1)) (hy2 : siMem y2 (ξ 2))
+    (hx0 : siMem x0 (ξ 0 * ξ 0)) (hx1 : siMem x1 (ξ 1 * ξ 1)) (hx2 : siMem x2 (ξ 2 * ξ 2))
+    (hx3 : siMem x3 (ξ 3 * ξ 3)) (hx4 : siMem x4 (ξ 4 * ξ 4)) (hx5 : siMem x5 (ξ 5 * ξ 5))
+    (i j : Fin 6)
+    (hi : SBoxA.get ⟨a0, a1, a2, a3, a4, a5⟩ i = true)
+    (hj : SBoxA.get ⟨a0, a1, a2, a3, a4, a5⟩ j = true)
+    (hle : j.val ≤ i.val) (hrow : i.val < 3) :
+    siMem ((deltaHessian56 a0 a1 a2 a3 a4 a5 y0 y1 y2 y3 y4 y5 x0 x1 x2 x3 x4 x5).get i j)
+      (partial2 j i tDeltaY ξ) := by
+  have hd := contDiffAt_tDeltaY ξ
+  have hu0 := siMem_add (siMem_sub (siMem_sub (siMem_add hx1 hx2) hx0) hx3) (siMem_add hx4 hx5)
+  have hu1 := siMem_add (siMem_sub (siMem_sub (siMem_add hx0 hx2) hx1) hx4) (siMem_add hx3 hx5)
+  have hu2 := siMem_add (siMem_sub (siMem_sub (siMem_add hx0 hx1) hx2) hx5) (siMem_add hx3 hx4)
+  have mkO_eq : ∀ yi yj h, siQuadK (siMul56K (siMul56K yi yj) h) =
+      siDbl (siDbl (siMul56 (siMul56 yi yj) h)) := fun _ _ _ => by
+    simp only [siQuadK_eq, siMul56K_eq]
+  have hsw : ∀ a b : Fin 6, partial2 b a tDeltaY ξ = partial2 a b tDeltaY ξ := fun a b =>
+    partial2_comm hd a b
+  have hoff : ∀ (a b : Fin 6) (c : ℝ),
+      (∀ t, partial1 a tDeltaY (Function.update ξ b t) = partial1 a tDeltaY (Function.update ξ b 0)
+        + 0 * t + (2 * ξ a * c) * t ^ 2 + 0 * t ^ 3) →
+        partial2 b a tDeltaY ξ = 4 * (ξ b * ξ a * c) := fun a b c he => p2_poly hd he (by ring)
+  unfold deltaHessian56
+  dsimp only
+  fin_cases i <;> fin_cases j <;> dsimp only at hle hrow <;> try omega
+  · simp only [SBoxA.get] at hi; dsimp only [SHess6.get]; simp only [hi, ↓reduceIte, siSubK_eq,
+    siAddK_eq, siMul56K_eq, siDblK_eq, siQuadK_eq]
+    rw [show (⟨0, by decide⟩ : Fin 6) = 0 from rfl, p2_poly hd (a0 := 0) (a1 := 2 * (ξ 3 * ξ 3 *
+      (ξ 1 * ξ 1 + ξ 2 * ξ 2 - ξ 3 * ξ 3 + ξ 4 * ξ 4 + ξ 5 * ξ 5) + (ξ 1 * ξ 1 - ξ 2 * ξ 2) * (ξ 4
+      * ξ 4 - ξ 5 * ξ 5))) (a2 := 0) (a3 := -(4 * (ξ 3 * ξ 3))) (fun t => by
+        rw [delta_p1_0]
+        simp [Function.update]
+        ring) rfl]
+    convert delta_diag_mem (siMem_add (siMem_mul56 hx3 (siMem_sub hu0 hx0)) (siMem_mul56
+      (siMem_sub hx1 hx2) (siMem_sub hx4 hx5))) hx0 hx3 using 2; ring
+  · simp only [SBoxA.get] at hi hj; dsimp only [SHess6.get]; simp only [hi, hj, Bool.and_self,
+    ↓reduceIte, mkO_eq, siSubK_eq, siAddK_eq]
+    rw [show (⟨0, by decide⟩ : Fin 6) = 0 from rfl, show (⟨1, by decide⟩ : Fin 6) = 1 from rfl,
+      hsw 1 0, hoff 0 1 (ξ 3 * ξ 3 + ξ 4 * ξ 4 - ξ 5 * ξ 5) (fun t => by
+        rw [delta_p1_0, delta_p1_0]
+        simp [Function.update]
+        ring)]
+    exact delta_off_mem hy1 hy0 (siMem_sub (siMem_add hx3 hx4) hx5)
+  · simp only [SBoxA.get] at hi; dsimp only [SHess6.get]; simp only [hi, siSubK_eq,
+    siAddK_eq, siMul56K_eq, siQuadK_eq, siDblK_eq]
+    rw [show (⟨1, by decide⟩ : Fin 6) = 1 from rfl, p2_poly hd (a0 := 0) (a1 := 2 * (ξ 4 * ξ 4 *
+      (ξ 0 * ξ 0 + ξ 2 * ξ 2 + ξ 3 * ξ 3 - ξ 4 * ξ 4 + ξ 5 * ξ 5) + (ξ 2 * ξ 2 - ξ 0 * ξ 0) * (ξ 5
+      * ξ 5 - ξ 3 * ξ 3))) (a2 := 0) (a3 := -(4 * (ξ 4 * ξ 4))) (fun t => by
+        rw [delta_p1_1]
+        simp [Function.update]
+        ring) rfl]
+    convert delta_diag_mem (siMem_add (siMem_mul56 hx4 (siMem_sub hu1 hx1)) (siMem_mul56
+      (siMem_sub hx2 hx0) (siMem_sub hx5 hx3))) hx1 hx4 using 2
+    · simp only [ite_true]
+    · ring
+  · simp only [SBoxA.get] at hi hj; dsimp only [SHess6.get]; simp only [hi, hj,
+    mkO_eq, siSubK_eq, siAddK_eq]
+    rw [show (⟨0, by decide⟩ : Fin 6) = 0 from rfl, show (⟨2, by decide⟩ : Fin 6) = 2 from rfl,
+      hsw 2 0, hoff 0 2 (ξ 3 * ξ 3 - ξ 4 * ξ 4 + ξ 5 * ξ 5) (fun t => by
+        rw [delta_p1_0, delta_p1_0]
+        simp [Function.update]
+        ring)]
+    exact delta_off_mem hy2 hy0 (siMem_add (siMem_sub hx3 hx4) hx5)
+  · simp only [SBoxA.get] at hi hj; dsimp only [SHess6.get]; simp only [hi, hj,
+    mkO_eq, siSubK_eq, siAddK_eq]
+    rw [show (⟨1, by decide⟩ : Fin 6) = 1 from rfl, show (⟨2, by decide⟩ : Fin 6) = 2 from rfl,
+      hsw 2 1, hoff 1 2 (ξ 4 * ξ 4 - ξ 3 * ξ 3 + ξ 5 * ξ 5) (fun t => by
+        rw [delta_p1_1, delta_p1_1]
+        simp [Function.update]
+        ring)]
+    exact delta_off_mem hy2 hy1 (siMem_add (siMem_sub hx4 hx3) hx5)
+  · simp only [SBoxA.get] at hi; dsimp only [SHess6.get]; simp only [hi, ↓reduceIte, siSubK_eq,
+    siAddK_eq, siMul56K_eq, siDblK_eq, siQuadK_eq]
+    rw [show (⟨2, by decide⟩ : Fin 6) = 2 from rfl, p2_poly hd (a0 := 0) (a1 := 2 * (ξ 5 * ξ 5 *
+      (ξ 0 * ξ 0 + ξ 1 * ξ 1 + ξ 3 * ξ 3 + ξ 4 * ξ 4 - ξ 5 * ξ 5) + (ξ 0 * ξ 0 - ξ 1 * ξ 1) * (ξ 3
+      * ξ 3 - ξ 4 * ξ 4))) (a2 := 0) (a3 := -(4 * (ξ 5 * ξ 5))) (fun t => by
+        rw [delta_p1_2]
+        simp [Function.update]
+        ring) rfl]
+    convert delta_diag_mem (siMem_add (siMem_mul56 hx5 (siMem_sub hu2 hx2)) (siMem_mul56
+      (siMem_sub hx0 hx1) (siMem_sub hx3 hx4))) hx2 hx5 using 2; ring
+
+private theorem deltaHessian56_lastRows
+    (a0 a1 a2 a3 a4 a5 : Bool)
+    (y0 y1 y2 y3 y4 y5 x0 x1 x2 x3 x4 x5 : SI)
+    (ξ : Fin 6 → ℝ)
+    (hy0 : siMem y0 (ξ 0)) (hy1 : siMem y1 (ξ 1)) (hy2 : siMem y2 (ξ 2))
+    (hy3 : siMem y3 (ξ 3)) (hy4 : siMem y4 (ξ 4)) (hy5 : siMem y5 (ξ 5))
+    (hx0 : siMem x0 (ξ 0 * ξ 0)) (hx1 : siMem x1 (ξ 1 * ξ 1)) (hx2 : siMem x2 (ξ 2 * ξ 2))
+    (hx3 : siMem x3 (ξ 3 * ξ 3)) (hx4 : siMem x4 (ξ 4 * ξ 4)) (hx5 : siMem x5 (ξ 5 * ξ 5))
+    (i j : Fin 6)
+    (hi : SBoxA.get ⟨a0, a1, a2, a3, a4, a5⟩ i = true)
+    (hj : SBoxA.get ⟨a0, a1, a2, a3, a4, a5⟩ j = true)
+    (hle : j.val ≤ i.val) (hrow : 3 ≤ i.val) :
+    siMem ((deltaHessian56 a0 a1 a2 a3 a4 a5 y0 y1 y2 y3 y4 y5 x0 x1 x2 x3 x4 x5).get i j)
+      (partial2 j i tDeltaY ξ) := by
+  have hd := contDiffAt_tDeltaY ξ
+  have hu0 := siMem_add (siMem_sub (siMem_sub (siMem_add hx1 hx2) hx0) hx3) (siMem_add hx4 hx5)
+  have hu1 := siMem_add (siMem_sub (siMem_sub (siMem_add hx0 hx2) hx1) hx4) (siMem_add hx3 hx5)
+  have hu2 := siMem_add (siMem_sub (siMem_sub (siMem_add hx0 hx1) hx2) hx5) (siMem_add hx3 hx4)
+  have mkO_eq : ∀ yi yj h, siQuadK (siMul56K (siMul56K yi yj) h) =
+      siDbl (siDbl (siMul56 (siMul56 yi yj) h)) := fun _ _ _ => by
+    simp only [siQuadK_eq, siMul56K_eq]
+  have hsw : ∀ a b : Fin 6, partial2 b a tDeltaY ξ = partial2 a b tDeltaY ξ := fun a b =>
+    partial2_comm hd a b
+  have hoff : ∀ (a b : Fin 6) (c : ℝ),
+      (∀ t, partial1 a tDeltaY (Function.update ξ b t) = partial1 a tDeltaY (Function.update ξ b 0)
+        + 0 * t + (2 * ξ a * c) * t ^ 2 + 0 * t ^ 3) →
+        partial2 b a tDeltaY ξ = 4 * (ξ b * ξ a * c) := fun a b c he => p2_poly hd he (by ring)
+  unfold deltaHessian56
+  dsimp only
+  fin_cases i <;> fin_cases j <;> dsimp only at hle hrow <;> try omega
+  · simp only [SBoxA.get] at hi hj; dsimp only [SHess6.get]; simp only [hi, ↓reduceIte,
+    siSubK_eq, siAddK_eq]
+    rw [show (⟨0, by decide⟩ : Fin 6) = 0 from rfl, show (⟨3, by decide⟩ : Fin 6) = 3 from rfl,
+      hsw 3 0, p2_poly4 hd (a0 := partial1 0 tDeltaY (Function.update ξ 3 0)) (a1 := 0) (a2 := 2 *
+      ξ 0 * (ξ 1 * ξ 1 + ξ 2 * ξ 2 - 2 * (ξ 0 * ξ 0) + ξ 4 * ξ 4 + ξ 5 * ξ 5)) (a3 := 0) (a4 :=
+      -(2 * ξ 0)) (fun t => by
+        rw [delta_p1_0, delta_p1_0]
+        simp [Function.update]
+        ring) rfl]
+    convert delta_off_mem hy3 hy0 (siMem_sub (siMem_sub hu0 hx0) hx3) using 2
+    · simp only [ite_true, Option.getD_some, siMul56K_eq, siQuadK_eq, hj]
+    · ring
+  · simp only [SBoxA.get] at hi hj; dsimp only [SHess6.get]; simp only [hi, hj,
+    mkO_eq, siSubK_eq, siAddK_eq]
+    rw [show (⟨1, by decide⟩ : Fin 6) = 1 from rfl, show (⟨3, by decide⟩ : Fin 6) = 3 from rfl,
+      hsw 3 1, hoff 1 3 (ξ 0 * ξ 0 - ξ 2 * ξ 2 + ξ 4 * ξ 4) (fun t => by
+        rw [delta_p1_1, delta_p1_1]
+        simp [Function.update]
+        ring)]
+    exact delta_off_mem hy3 hy1 (siMem_add (siMem_sub hx0 hx2) hx4)
+  · simp only [SBoxA.get] at hi hj; dsimp only [SHess6.get]; simp only [hi, hj,
+    mkO_eq, siSubK_eq, siAddK_eq]
+    rw [show (⟨2, by decide⟩ : Fin 6) = 2 from rfl, show (⟨3, by decide⟩ : Fin 6) = 3 from rfl,
+      hsw 3 2, hoff 2 3 (ξ 0 * ξ 0 - ξ 1 * ξ 1 + ξ 5 * ξ 5) (fun t => by
+        rw [delta_p1_2, delta_p1_2]
+        simp [Function.update]
+        ring)]
+    exact delta_off_mem hy3 hy2 (siMem_add (siMem_sub hx0 hx1) hx5)
+  · simp only [SBoxA.get] at hi; dsimp only [SHess6.get]; simp only [hi, ↓reduceIte,
+    siSubK_eq, siAddK_eq, siMul56K_eq, siDblK_eq, siQuadK_eq]
+    rw [show (⟨3, by decide⟩ : Fin 6) = 3 from rfl, p2_poly hd (a0 := 0) (a1 := 2 * (ξ 0 * ξ 0 *
+      (-(ξ 0 * ξ 0) + ξ 1 * ξ 1 + ξ 2 * ξ 2 + ξ 4 * ξ 4 + ξ 5 * ξ 5) + (ξ 1 * ξ 1 - ξ 5 * ξ 5) *
+      (ξ 4 * ξ 4 - ξ 2 * ξ 2))) (a2 := 0) (a3 := -(4 * (ξ 0 * ξ 0))) (fun t => by
+        rw [delta_p1_3]
+        simp [Function.update]
+        ring) rfl]
+    convert delta_diag_mem (siMem_add (siMem_mul56 hx0 (siMem_sub hu0 hx3)) (siMem_mul56
+      (siMem_sub hx1 hx5) (siMem_sub hx4 hx2))) hx3 hx0 using 2
+    · simp only [Option.getD_some]
+    · ring
+  · simp only [SBoxA.get] at hi hj; dsimp only [SHess6.get]; simp only [hi, hj, ↓reduceIte,
+    Option.getD_some, mkO_eq, siSubK_eq, siAddK_eq]
+    rw [show (⟨0, by decide⟩ : Fin 6) = 0 from rfl, show (⟨4, by decide⟩ : Fin 6) = 4 from rfl,
+      hsw 4 0, hoff 0 4 (ξ 1 * ξ 1 - ξ 2 * ξ 2 + ξ 3 * ξ 3) (fun t => by
+        rw [delta_p1_0, delta_p1_0]
+        simp [Function.update]
+        ring)]
+    exact delta_off_mem hy4 hy0 (siMem_add (siMem_sub hx1 hx2) hx3)
+  · simp only [SBoxA.get] at hi hj; dsimp only [SHess6.get]; simp only [hi, hj, ↓reduceIte,
+    Option.getD_some, mkO_eq, siSubK_eq, siAddK_eq]
+    rw [show (⟨1, by decide⟩ : Fin 6) = 1 from rfl, show (⟨4, by decide⟩ : Fin 6) = 4 from rfl,
+      hsw 4 1, p2_poly4 hd (a0 := partial1 1 tDeltaY (Function.update ξ 4 0)) (a1 := 0) (a2 := 2 *
+      ξ 1 * (ξ 0 * ξ 0 + ξ 2 * ξ 2 - 2 * (ξ 1 * ξ 1) + ξ 3 * ξ 3 + ξ 5 * ξ 5)) (a3 := 0) (a4 :=
+      -(2 * ξ 1)) (fun t => by
+        rw [delta_p1_1, delta_p1_1]
+        simp [Function.update]
+        ring) rfl]
+    convert delta_off_mem hy4 hy1 (siMem_sub (siMem_sub hu1 hx1) hx4) using 2; ring
+  · simp only [SBoxA.get] at hi hj; dsimp only [SHess6.get]; simp only [hi, hj,
+    mkO_eq, siSubK_eq, siAddK_eq]
+    rw [show (⟨2, by decide⟩ : Fin 6) = 2 from rfl, show (⟨4, by decide⟩ : Fin 6) = 4 from rfl,
+      hsw 4 2, hoff 2 4 (ξ 1 * ξ 1 - ξ 0 * ξ 0 + ξ 5 * ξ 5) (fun t => by
+        rw [delta_p1_2, delta_p1_2]
+        simp [Function.update]
+        ring)]
+    exact delta_off_mem hy4 hy2 (siMem_add (siMem_sub hx1 hx0) hx5)
+  · simp only [SBoxA.get] at hi hj; dsimp only [SHess6.get]; simp only [hi, hj, ↓reduceIte,
+    Option.getD_some, mkO_eq, siSubK_eq, siAddK_eq]
+    rw [show (⟨3, by decide⟩ : Fin 6) = 3 from rfl, show (⟨4, by decide⟩ : Fin 6) = 4 from rfl,
+      hsw 4 3, hoff 3 4 (ξ 0 * ξ 0 + ξ 1 * ξ 1 - ξ 5 * ξ 5) (fun t => by
+        rw [delta_p1_3, delta_p1_3]
+        simp [Function.update]
+        ring)]
+    exact delta_off_mem hy4 hy3 (siMem_sub (siMem_add hx0 hx1) hx5)
+  · simp only [SBoxA.get] at hi; dsimp only [SHess6.get]; simp only [hi,
+    siSubK_eq, siAddK_eq, siMul56K_eq, siQuadK_eq, siDblK_eq]
+    rw [show (⟨4, by decide⟩ : Fin 6) = 4 from rfl, p2_poly hd (a0 := 0) (a1 := 2 * (ξ 1 * ξ 1 *
+      (ξ 0 * ξ 0 - ξ 1 * ξ 1 + ξ 2 * ξ 2 + ξ 3 * ξ 3 + ξ 5 * ξ 5) + (ξ 2 * ξ 2 - ξ 3 * ξ 3) * (ξ 5
+      * ξ 5 - ξ 0 * ξ 0))) (a2 := 0) (a3 := -(4 * (ξ 1 * ξ 1))) (fun t => by
+        rw [delta_p1_4]
+        simp [Function.update]
+        ring) rfl]
+    convert delta_diag_mem (siMem_add (siMem_mul56 hx1 (siMem_sub hu1 hx4)) (siMem_mul56
+      (siMem_sub hx2 hx3) (siMem_sub hx5 hx0))) hx4 hx1 using 2
+    · simp only [ite_true, Option.getD_some]
+    · ring
+  · simp only [SBoxA.get] at hi hj; dsimp only [SHess6.get]; simp only [hi, hj, ↓reduceIte,
+    Option.getD_some, mkO_eq, siSubK_eq, siAddK_eq]
+    rw [show (⟨0, by decide⟩ : Fin 6) = 0 from rfl, show (⟨5, by decide⟩ : Fin 6) = 5 from rfl,
+      hsw 5 0, hoff 0 5 (ξ 2 * ξ 2 - ξ 1 * ξ 1 + ξ 3 * ξ 3) (fun t => by
+        rw [delta_p1_0, delta_p1_0]
+        simp [Function.update]
+        ring)]
+    exact delta_off_mem hy5 hy0 (siMem_add (siMem_sub hx2 hx1) hx3)
+  · simp only [SBoxA.get] at hi hj; dsimp only [SHess6.get]; simp only [hi, hj, ↓reduceIte,
+    Option.getD_some, mkO_eq, siSubK_eq, siAddK_eq]
+    rw [show (⟨1, by decide⟩ : Fin 6) = 1 from rfl, show (⟨5, by decide⟩ : Fin 6) = 5 from rfl,
+      hsw 5 1, hoff 1 5 (ξ 2 * ξ 2 - ξ 0 * ξ 0 + ξ 4 * ξ 4) (fun t => by
+        rw [delta_p1_1, delta_p1_1]
+        simp [Function.update]
+        ring)]
+    exact delta_off_mem hy5 hy1 (siMem_add (siMem_sub hx2 hx0) hx4)
+  · simp only [SBoxA.get] at hi hj; dsimp only [SHess6.get]; simp only [hi, hj, ↓reduceIte,
+    Option.getD_some, mkO_eq, siSubK_eq, siAddK_eq]
+    rw [show (⟨2, by decide⟩ : Fin 6) = 2 from rfl, show (⟨5, by decide⟩ : Fin 6) = 5 from rfl,
+      hsw 5 2, p2_poly4 hd (a0 := partial1 2 tDeltaY (Function.update ξ 5 0)) (a1 := 0) (a2 := 2 *
+      ξ 2 * (ξ 0 * ξ 0 + ξ 1 * ξ 1 - 2 * (ξ 2 * ξ 2) + ξ 3 * ξ 3 + ξ 4 * ξ 4)) (a3 := 0) (a4 :=
+      -(2 * ξ 2)) (fun t => by
+        rw [delta_p1_2, delta_p1_2]
+        simp [Function.update]
+        ring) rfl]
+    convert delta_off_mem hy5 hy2 (siMem_sub (siMem_sub hu2 hx2) hx5) using 2; ring
+  · simp only [SBoxA.get] at hi hj; dsimp only [SHess6.get]; simp only [hi, hj,
+    mkO_eq, siSubK_eq, siAddK_eq]
+    rw [show (⟨3, by decide⟩ : Fin 6) = 3 from rfl, show (⟨5, by decide⟩ : Fin 6) = 5 from rfl,
+      hsw 5 3, hoff 3 5 (ξ 0 * ξ 0 + ξ 2 * ξ 2 - ξ 4 * ξ 4) (fun t => by
+        rw [delta_p1_3, delta_p1_3]
+        simp [Function.update]
+        ring)]
+    exact delta_off_mem hy5 hy3 (siMem_sub (siMem_add hx0 hx2) hx4)
+  · simp only [SBoxA.get] at hi hj; dsimp only [SHess6.get]; simp only [hi, hj,
+    mkO_eq, siSubK_eq, siAddK_eq]
+    rw [show (⟨4, by decide⟩ : Fin 6) = 4 from rfl, show (⟨5, by decide⟩ : Fin 6) = 5 from rfl,
+      hsw 5 4, hoff 4 5 (ξ 1 * ξ 1 + ξ 2 * ξ 2 - ξ 3 * ξ 3) (fun t => by
+        rw [delta_p1_4, delta_p1_4]
+        simp [Function.update]
+        ring)]
+    exact delta_off_mem hy5 hy4 (siMem_sub (siMem_add hx1 hx2) hx3)
+  · simp only [SBoxA.get] at hi; dsimp only [SHess6.get]; simp only [hi, ↓reduceIte,
+    siSubK_eq, siAddK_eq, siMul56K_eq, siDblK_eq, siQuadK_eq]
+    rw [show (⟨5, by decide⟩ : Fin 6) = 5 from rfl, p2_poly hd (a0 := 0) (a1 := 2 * (ξ 2 * ξ 2 *
+      (ξ 0 * ξ 0 + ξ 1 * ξ 1 - ξ 2 * ξ 2 + ξ 3 * ξ 3 + ξ 4 * ξ 4) + (ξ 0 * ξ 0 - ξ 4 * ξ 4) * (ξ 3
+      * ξ 3 - ξ 1 * ξ 1))) (a2 := 0) (a3 := -(4 * (ξ 2 * ξ 2))) (fun t => by
+        rw [delta_p1_5]
+        simp [Function.update]
+        ring) rfl]
+    convert delta_diag_mem (siMem_add (siMem_mul56 hx2 (siMem_sub hu2 hx5)) (siMem_mul56
+      (siMem_sub hx0 hx4) (siMem_sub hx3 hx1))) hx5 hx2 using 2
+    · simp only [Option.getD_some]
+    · ring
 private theorem mkTetraPre56_delta_e_core
     (a0 a1 a2 a3 a4 a5 : Bool)
     (y0 y1 y2 y3 y4 y5 x0 x1 x2 x3 x4 x5 : SI)
@@ -702,226 +1021,26 @@ private theorem mkTetraPre56_delta_e_core
       (mkD (siAddK (siMul56K x2 (siSubK u2b x5)) (siMul56K (siSubK x0 x4) (siSubK x3 x1))) x5 x2))
         else none
     siMem ((SHess6.mk r012 r3 r4 r5).get i j) (partial2 j i tDeltaY ξ) := by
-  dsimp only
-  have hd := contDiffAt_tDeltaY ξ
-  have hu0 := siMem_add (siMem_sub (siMem_sub (siMem_add hx1 hx2) hx0) hx3) (siMem_add hx4 hx5)
-  have hu1 := siMem_add (siMem_sub (siMem_sub (siMem_add hx0 hx2) hx1) hx4) (siMem_add hx3 hx5)
-  have hu2 := siMem_add (siMem_sub (siMem_sub (siMem_add hx0 hx1) hx2) hx5) (siMem_add hx3 hx4)
-  have mkO_eq : ∀ yi yj h, siQuadK (siMul56K (siMul56K yi yj) h) =
-      siDbl (siDbl (siMul56 (siMul56 yi yj) h)) := fun _ _ _ => by
-    simp only [siQuadK_eq, siMul56K_eq]
-  have hsw : ∀ a b : Fin 6, partial2 b a tDeltaY ξ = partial2 a b tDeltaY ξ := fun a b =>
-    partial2_comm hd a b
-  have hoff : ∀ (a b : Fin 6) (c : ℝ),
-      (∀ t, partial1 a tDeltaY (Function.update ξ b t) = partial1 a tDeltaY (Function.update ξ b 0)
-        + 0 * t + (2 * ξ a * c) * t ^ 2 + 0 * t ^ 3) →
-        partial2 b a tDeltaY ξ = 4 * (ξ b * ξ a * c) := fun a b c he => p2_poly hd he (by ring)
-  have hget : ∀ (r012 r3 r4 r5), (SHess6.mk r012 r3 r4 r5).get j i = (SHess6.mk r012 r3 r4 r5).get i
-    j := by
-    intro r012 r3 r4 r5; fin_cases i <;> fin_cases j <;> rfl
-  have hsym_main : ∀ (a b : Fin 6), b.val ≤ a.val →
-      SBoxA.get ⟨a0, a1, a2, a3, a4, a5⟩ a = true →
-      SBoxA.get ⟨a0, a1, a2, a3, a4, a5⟩ b = true →
-      siMem (let u0b := siAddK (siSubK (siSubK (siAddK x1 x2) x0) x3) (siAddK x4 x5)
-        let u1b := siAddK (siSubK (siSubK (siAddK x0 x2) x1) x4) (siAddK x3 x5)
-        let u2b := siAddK (siSubK (siSubK (siAddK x0 x1) x2) x5) (siAddK x3 x4)
-        let mkD (dxb xi xo : SI) := siSubK (siDblK dxb) (siDblK (siQuadK (siMul56K xi xo)))
-        let mkO (yi yj h : SI) := siQuadK (siMul56K (siMul56K yi yj) h)
-        (SHess6.mk
-          (SRow012.mk
-            (if a0 then mkD (siAddK (siMul56K x3 (siSubK u0b x0)) (siMul56K (siSubK x1 x2) (siSubK
-              x4 x5))) x0 x3 else .zero)
-            (if a1 && a0 then mkO y1 y0 (siSubK (siAddK x3 x4) x5) else .zero)
-            (if a1 then mkD (siAddK (siMul56K x4 (siSubK u1b x1)) (siMul56K (siSubK x2 x0) (siSubK
-              x5 x3))) x1 x4 else .zero)
-            (if a2 && a0 then mkO y2 y0 (siAddK (siSubK x3 x4) x5) else .zero)
-            (if a2 && a1 then mkO y2 y1 (siAddK (siSubK x4 x3) x5) else .zero)
-            (if a2 then mkD (siAddK (siMul56K x5 (siSubK u2b x2)) (siMul56K (siSubK x0 x1) (siSubK
-              x3 x4))) x2 x5 else .zero))
-          (if a3 then some (SRow3.mk
-            (if a0 then mkO y3 y0 (siSubK (siSubK u0b x0) x3) else .zero)
-            (if a1 then mkO y3 y1 (siAddK (siSubK x0 x2) x4) else .zero)
-            (if a2 then mkO y3 y2 (siAddK (siSubK x0 x1) x5) else .zero)
-            (mkD (siAddK (siMul56K x0 (siSubK u0b x3)) (siMul56K (siSubK x1 x5) (siSubK x4 x2))) x3
-              x0)) else none)
-          (if a4 then some (SRow4.mk
-            (if a0 then mkO y4 y0 (siAddK (siSubK x1 x2) x3) else .zero)
-            (if a1 then mkO y4 y1 (siSubK (siSubK u1b x1) x4) else .zero)
-            (if a2 then mkO y4 y2 (siAddK (siSubK x1 x0) x5) else .zero)
-            (if a3 then mkO y4 y3 (siSubK (siAddK x0 x1) x5) else .zero)
-            (mkD (siAddK (siMul56K x1 (siSubK u1b x4)) (siMul56K (siSubK x2 x3) (siSubK x5 x0))) x4
-              x1)) else none)
-          (if a5 then some (SRow5.mk
-            (if a0 then mkO y5 y0 (siAddK (siSubK x2 x1) x3) else .zero)
-            (if a1 then mkO y5 y1 (siAddK (siSubK x2 x0) x4) else .zero)
-            (if a2 then mkO y5 y2 (siSubK (siSubK u2b x2) x5) else .zero)
-            (if a3 then mkO y5 y3 (siSubK (siAddK x0 x2) x4) else .zero)
-            (if a4 then mkO y5 y4 (siSubK (siAddK x1 x2) x3) else .zero)
-            (mkD (siAddK (siMul56K x2 (siSubK u2b x5)) (siMul56K (siSubK x0 x4) (siSubK x3 x1))) x5
-              x2)) else none)).get a b)
+  change siMem ((deltaHessian56 a0 a1 a2 a3 a4 a5 y0 y1 y2 y3 y4 y5 x0 x1 x2 x3 x4 x5).get i j)
+    (partial2 j i tDeltaY ξ)
+  have hLower (a b : Fin 6) (hba : b.val ≤ a.val)
+      (ha : SBoxA.get ⟨a0, a1, a2, a3, a4, a5⟩ a = true)
+      (hb : SBoxA.get ⟨a0, a1, a2, a3, a4, a5⟩ b = true) :
+      siMem ((deltaHessian56 a0 a1 a2 a3 a4 a5 y0 y1 y2 y3 y4 y5 x0 x1 x2 x3 x4 x5).get a b)
         (partial2 b a tDeltaY ξ) := by
-    intro a b hle ha hb
-    fin_cases a <;> fin_cases b
-    · simp only [SBoxA.get] at ha; dsimp only [SHess6.get]; simp only [ha, ↓reduceIte, siSubK_eq,
-      siAddK_eq, siMul56K_eq, siDblK_eq, siQuadK_eq]
-      rw [show (⟨0, by decide⟩ : Fin 6) = 0 from rfl, p2_poly hd (a0 := 0) (a1 := 2 * (ξ 3 * ξ 3 *
-        (ξ 1 * ξ 1 + ξ 2 * ξ 2 - ξ 3 * ξ 3 + ξ 4 * ξ 4 + ξ 5 * ξ 5) + (ξ 1 * ξ 1 - ξ 2 * ξ 2) * (ξ 4
-        * ξ 4 - ξ 5 * ξ 5))) (a2 := 0) (a3 := -(4 * (ξ 3 * ξ 3))) (fun t => by rw [delta_p1_0]; simp
-        [Function.update]; ring) rfl]
-      convert delta_diag_mem (siMem_add (siMem_mul56 hx3 (siMem_sub hu0 hx0)) (siMem_mul56
-        (siMem_sub hx1 hx2) (siMem_sub hx4 hx5))) hx0 hx3 using 2; ring
-    · exfalso; simp at hle
-    · exfalso; simp at hle
-    · exfalso; simp at hle
-    · exfalso; simp at hle
-    · exfalso; simp at hle
-    · simp only [SBoxA.get] at ha hb; dsimp only [SHess6.get]; simp only [ha, hb, Bool.and_self,
-      ↓reduceIte, mkO_eq, siSubK_eq, siAddK_eq]
-      rw [show (⟨0, by decide⟩ : Fin 6) = 0 from rfl, show (⟨1, by decide⟩ : Fin 6) = 1 from rfl,
-        hsw 1 0, hoff 0 1 (ξ 3 * ξ 3 + ξ 4 * ξ 4 - ξ 5 * ξ 5) (fun t => by rw [delta_p1_0,
-        delta_p1_0]; simp [Function.update]; ring)]
-      exact delta_off_mem hy1 hy0 (siMem_sub (siMem_add hx3 hx4) hx5)
-    · simp only [SBoxA.get] at ha; dsimp only [SHess6.get]; simp only [ha, ↓reduceIte, siSubK_eq,
-      siAddK_eq, siMul56K_eq, siDblK_eq, siQuadK_eq]
-      rw [show (⟨1, by decide⟩ : Fin 6) = 1 from rfl, p2_poly hd (a0 := 0) (a1 := 2 * (ξ 4 * ξ 4 *
-        (ξ 0 * ξ 0 + ξ 2 * ξ 2 + ξ 3 * ξ 3 - ξ 4 * ξ 4 + ξ 5 * ξ 5) + (ξ 2 * ξ 2 - ξ 0 * ξ 0) * (ξ 5
-        * ξ 5 - ξ 3 * ξ 3))) (a2 := 0) (a3 := -(4 * (ξ 4 * ξ 4))) (fun t => by rw [delta_p1_1]; simp
-        [Function.update]; ring) rfl]
-      convert delta_diag_mem (siMem_add (siMem_mul56 hx4 (siMem_sub hu1 hx1)) (siMem_mul56
-        (siMem_sub hx2 hx0) (siMem_sub hx5 hx3))) hx1 hx4 using 2; ring
-    · exfalso; simp at hle
-    · exfalso; simp at hle
-    · exfalso; simp at hle
-    · exfalso; simp at hle
-    · simp only [SBoxA.get] at ha hb; dsimp only [SHess6.get]; simp only [ha, hb, Bool.and_self,
-      ↓reduceIte, mkO_eq, siSubK_eq, siAddK_eq]
-      rw [show (⟨0, by decide⟩ : Fin 6) = 0 from rfl, show (⟨2, by decide⟩ : Fin 6) = 2 from rfl,
-        hsw 2 0, hoff 0 2 (ξ 3 * ξ 3 - ξ 4 * ξ 4 + ξ 5 * ξ 5) (fun t => by rw [delta_p1_0,
-        delta_p1_0]; simp [Function.update]; ring)]
-      exact delta_off_mem hy2 hy0 (siMem_add (siMem_sub hx3 hx4) hx5)
-    · simp only [SBoxA.get] at ha hb; dsimp only [SHess6.get]; simp only [ha, hb, Bool.and_self,
-      ↓reduceIte, mkO_eq, siSubK_eq, siAddK_eq]
-      rw [show (⟨1, by decide⟩ : Fin 6) = 1 from rfl, show (⟨2, by decide⟩ : Fin 6) = 2 from rfl,
-        hsw 2 1, hoff 1 2 (ξ 4 * ξ 4 - ξ 3 * ξ 3 + ξ 5 * ξ 5) (fun t => by rw [delta_p1_1,
-        delta_p1_1]; simp [Function.update]; ring)]
-      exact delta_off_mem hy2 hy1 (siMem_add (siMem_sub hx4 hx3) hx5)
-    · simp only [SBoxA.get] at ha; dsimp only [SHess6.get]; simp only [ha, ↓reduceIte, siSubK_eq,
-      siAddK_eq, siMul56K_eq, siDblK_eq, siQuadK_eq]
-      rw [show (⟨2, by decide⟩ : Fin 6) = 2 from rfl, p2_poly hd (a0 := 0) (a1 := 2 * (ξ 5 * ξ 5 *
-        (ξ 0 * ξ 0 + ξ 1 * ξ 1 + ξ 3 * ξ 3 + ξ 4 * ξ 4 - ξ 5 * ξ 5) + (ξ 0 * ξ 0 - ξ 1 * ξ 1) * (ξ 3
-        * ξ 3 - ξ 4 * ξ 4))) (a2 := 0) (a3 := -(4 * (ξ 5 * ξ 5))) (fun t => by rw [delta_p1_2]; simp
-        [Function.update]; ring) rfl]
-      convert delta_diag_mem (siMem_add (siMem_mul56 hx5 (siMem_sub hu2 hx2)) (siMem_mul56
-        (siMem_sub hx0 hx1) (siMem_sub hx3 hx4))) hx2 hx5 using 2; ring
-    · exfalso; simp at hle
-    · exfalso; simp at hle
-    · exfalso; simp at hle
-    · simp only [SBoxA.get] at ha hb; dsimp only [SHess6.get]; simp only [ha, hb, ↓reduceIte,
-      Option.getD_some, mkO_eq, siSubK_eq, siAddK_eq]
-      rw [show (⟨0, by decide⟩ : Fin 6) = 0 from rfl, show (⟨3, by decide⟩ : Fin 6) = 3 from rfl,
-        hsw 3 0, p2_poly4 hd (a0 := partial1 0 tDeltaY (Function.update ξ 3 0)) (a1 := 0) (a2 := 2 *
-        ξ 0 * (ξ 1 * ξ 1 + ξ 2 * ξ 2 - 2 * (ξ 0 * ξ 0) + ξ 4 * ξ 4 + ξ 5 * ξ 5)) (a3 := 0) (a4 :=
-        -(2 * ξ 0)) (fun t => by rw [delta_p1_0, delta_p1_0]; simp [Function.update]; ring) rfl]
-      convert delta_off_mem hy3 hy0 (siMem_sub (siMem_sub hu0 hx0) hx3) using 2; ring
-    · simp only [SBoxA.get] at ha hb; dsimp only [SHess6.get]; simp only [ha, hb, ↓reduceIte,
-      Option.getD_some, mkO_eq, siSubK_eq, siAddK_eq]
-      rw [show (⟨1, by decide⟩ : Fin 6) = 1 from rfl, show (⟨3, by decide⟩ : Fin 6) = 3 from rfl,
-        hsw 3 1, hoff 1 3 (ξ 0 * ξ 0 - ξ 2 * ξ 2 + ξ 4 * ξ 4) (fun t => by rw [delta_p1_1,
-        delta_p1_1]; simp [Function.update]; ring)]
-      exact delta_off_mem hy3 hy1 (siMem_add (siMem_sub hx0 hx2) hx4)
-    · simp only [SBoxA.get] at ha hb; dsimp only [SHess6.get]; simp only [ha, hb, ↓reduceIte,
-      Option.getD_some, mkO_eq, siSubK_eq, siAddK_eq]
-      rw [show (⟨2, by decide⟩ : Fin 6) = 2 from rfl, show (⟨3, by decide⟩ : Fin 6) = 3 from rfl,
-        hsw 3 2, hoff 2 3 (ξ 0 * ξ 0 - ξ 1 * ξ 1 + ξ 5 * ξ 5) (fun t => by rw [delta_p1_2,
-        delta_p1_2]; simp [Function.update]; ring)]
-      exact delta_off_mem hy3 hy2 (siMem_add (siMem_sub hx0 hx1) hx5)
-    · simp only [SBoxA.get] at ha; dsimp only [SHess6.get]; simp only [ha, ↓reduceIte,
-      Option.getD_some, siSubK_eq, siAddK_eq, siMul56K_eq, siDblK_eq, siQuadK_eq]
-      rw [show (⟨3, by decide⟩ : Fin 6) = 3 from rfl, p2_poly hd (a0 := 0) (a1 := 2 * (ξ 0 * ξ 0 *
-        (-(ξ 0 * ξ 0) + ξ 1 * ξ 1 + ξ 2 * ξ 2 + ξ 4 * ξ 4 + ξ 5 * ξ 5) + (ξ 1 * ξ 1 - ξ 5 * ξ 5) *
-        (ξ 4 * ξ 4 - ξ 2 * ξ 2))) (a2 := 0) (a3 := -(4 * (ξ 0 * ξ 0))) (fun t => by rw [delta_p1_3];
-        simp [Function.update]; ring) rfl]
-      convert delta_diag_mem (siMem_add (siMem_mul56 hx0 (siMem_sub hu0 hx3)) (siMem_mul56
-        (siMem_sub hx1 hx5) (siMem_sub hx4 hx2))) hx3 hx0 using 2; ring
-    · exfalso; simp at hle
-    · exfalso; simp at hle
-    · simp only [SBoxA.get] at ha hb; dsimp only [SHess6.get]; simp only [ha, hb, ↓reduceIte,
-      Option.getD_some, mkO_eq, siSubK_eq, siAddK_eq]
-      rw [show (⟨0, by decide⟩ : Fin 6) = 0 from rfl, show (⟨4, by decide⟩ : Fin 6) = 4 from rfl,
-        hsw 4 0, hoff 0 4 (ξ 1 * ξ 1 - ξ 2 * ξ 2 + ξ 3 * ξ 3) (fun t => by rw [delta_p1_0,
-        delta_p1_0]; simp [Function.update]; ring)]
-      exact delta_off_mem hy4 hy0 (siMem_add (siMem_sub hx1 hx2) hx3)
-    · simp only [SBoxA.get] at ha hb; dsimp only [SHess6.get]; simp only [ha, hb, ↓reduceIte,
-      Option.getD_some, mkO_eq, siSubK_eq, siAddK_eq]
-      rw [show (⟨1, by decide⟩ : Fin 6) = 1 from rfl, show (⟨4, by decide⟩ : Fin 6) = 4 from rfl,
-        hsw 4 1, p2_poly4 hd (a0 := partial1 1 tDeltaY (Function.update ξ 4 0)) (a1 := 0) (a2 := 2 *
-        ξ 1 * (ξ 0 * ξ 0 + ξ 2 * ξ 2 - 2 * (ξ 1 * ξ 1) + ξ 3 * ξ 3 + ξ 5 * ξ 5)) (a3 := 0) (a4 :=
-        -(2 * ξ 1)) (fun t => by rw [delta_p1_1, delta_p1_1]; simp [Function.update]; ring) rfl]
-      convert delta_off_mem hy4 hy1 (siMem_sub (siMem_sub hu1 hx1) hx4) using 2; ring
-    · simp only [SBoxA.get] at ha hb; dsimp only [SHess6.get]; simp only [ha, hb, ↓reduceIte,
-      Option.getD_some, mkO_eq, siSubK_eq, siAddK_eq]
-      rw [show (⟨2, by decide⟩ : Fin 6) = 2 from rfl, show (⟨4, by decide⟩ : Fin 6) = 4 from rfl,
-        hsw 4 2, hoff 2 4 (ξ 1 * ξ 1 - ξ 0 * ξ 0 + ξ 5 * ξ 5) (fun t => by rw [delta_p1_2,
-        delta_p1_2]; simp [Function.update]; ring)]
-      exact delta_off_mem hy4 hy2 (siMem_add (siMem_sub hx1 hx0) hx5)
-    · simp only [SBoxA.get] at ha hb; dsimp only [SHess6.get]; simp only [ha, hb, ↓reduceIte,
-      Option.getD_some, mkO_eq, siSubK_eq, siAddK_eq]
-      rw [show (⟨3, by decide⟩ : Fin 6) = 3 from rfl, show (⟨4, by decide⟩ : Fin 6) = 4 from rfl,
-        hsw 4 3, hoff 3 4 (ξ 0 * ξ 0 + ξ 1 * ξ 1 - ξ 5 * ξ 5) (fun t => by rw [delta_p1_3,
-        delta_p1_3]; simp [Function.update]; ring)]
-      exact delta_off_mem hy4 hy3 (siMem_sub (siMem_add hx0 hx1) hx5)
-    · simp only [SBoxA.get] at ha; dsimp only [SHess6.get]; simp only [ha, ↓reduceIte,
-      Option.getD_some, siSubK_eq, siAddK_eq, siMul56K_eq, siDblK_eq, siQuadK_eq]
-      rw [show (⟨4, by decide⟩ : Fin 6) = 4 from rfl, p2_poly hd (a0 := 0) (a1 := 2 * (ξ 1 * ξ 1 *
-        (ξ 0 * ξ 0 - ξ 1 * ξ 1 + ξ 2 * ξ 2 + ξ 3 * ξ 3 + ξ 5 * ξ 5) + (ξ 2 * ξ 2 - ξ 3 * ξ 3) * (ξ 5
-        * ξ 5 - ξ 0 * ξ 0))) (a2 := 0) (a3 := -(4 * (ξ 1 * ξ 1))) (fun t => by rw [delta_p1_4]; simp
-        [Function.update]; ring) rfl]
-      convert delta_diag_mem (siMem_add (siMem_mul56 hx1 (siMem_sub hu1 hx4)) (siMem_mul56
-        (siMem_sub hx2 hx3) (siMem_sub hx5 hx0))) hx4 hx1 using 2; ring
-    · exfalso; simp at hle
-    · simp only [SBoxA.get] at ha hb; dsimp only [SHess6.get]; simp only [ha, hb, ↓reduceIte,
-      Option.getD_some, mkO_eq, siSubK_eq, siAddK_eq]
-      rw [show (⟨0, by decide⟩ : Fin 6) = 0 from rfl, show (⟨5, by decide⟩ : Fin 6) = 5 from rfl,
-        hsw 5 0, hoff 0 5 (ξ 2 * ξ 2 - ξ 1 * ξ 1 + ξ 3 * ξ 3) (fun t => by rw [delta_p1_0,
-        delta_p1_0]; simp [Function.update]; ring)]
-      exact delta_off_mem hy5 hy0 (siMem_add (siMem_sub hx2 hx1) hx3)
-    · simp only [SBoxA.get] at ha hb; dsimp only [SHess6.get]; simp only [ha, hb, ↓reduceIte,
-      Option.getD_some, mkO_eq, siSubK_eq, siAddK_eq]
-      rw [show (⟨1, by decide⟩ : Fin 6) = 1 from rfl, show (⟨5, by decide⟩ : Fin 6) = 5 from rfl,
-        hsw 5 1, hoff 1 5 (ξ 2 * ξ 2 - ξ 0 * ξ 0 + ξ 4 * ξ 4) (fun t => by rw [delta_p1_1,
-        delta_p1_1]; simp [Function.update]; ring)]
-      exact delta_off_mem hy5 hy1 (siMem_add (siMem_sub hx2 hx0) hx4)
-    · simp only [SBoxA.get] at ha hb; dsimp only [SHess6.get]; simp only [ha, hb, ↓reduceIte,
-      Option.getD_some, mkO_eq, siSubK_eq, siAddK_eq]
-      rw [show (⟨2, by decide⟩ : Fin 6) = 2 from rfl, show (⟨5, by decide⟩ : Fin 6) = 5 from rfl,
-        hsw 5 2, p2_poly4 hd (a0 := partial1 2 tDeltaY (Function.update ξ 5 0)) (a1 := 0) (a2 := 2 *
-        ξ 2 * (ξ 0 * ξ 0 + ξ 1 * ξ 1 - 2 * (ξ 2 * ξ 2) + ξ 3 * ξ 3 + ξ 4 * ξ 4)) (a3 := 0) (a4 :=
-        -(2 * ξ 2)) (fun t => by rw [delta_p1_2, delta_p1_2]; simp [Function.update]; ring) rfl]
-      convert delta_off_mem hy5 hy2 (siMem_sub (siMem_sub hu2 hx2) hx5) using 2; ring
-    · simp only [SBoxA.get] at ha hb; dsimp only [SHess6.get]; simp only [ha, hb, ↓reduceIte,
-      Option.getD_some, mkO_eq, siSubK_eq, siAddK_eq]
-      rw [show (⟨3, by decide⟩ : Fin 6) = 3 from rfl, show (⟨5, by decide⟩ : Fin 6) = 5 from rfl,
-        hsw 5 3, hoff 3 5 (ξ 0 * ξ 0 + ξ 2 * ξ 2 - ξ 4 * ξ 4) (fun t => by rw [delta_p1_3,
-        delta_p1_3]; simp [Function.update]; ring)]
-      exact delta_off_mem hy5 hy3 (siMem_sub (siMem_add hx0 hx2) hx4)
-    · simp only [SBoxA.get] at ha hb; dsimp only [SHess6.get]; simp only [ha, hb, ↓reduceIte,
-      Option.getD_some, mkO_eq, siSubK_eq, siAddK_eq]
-      rw [show (⟨4, by decide⟩ : Fin 6) = 4 from rfl, show (⟨5, by decide⟩ : Fin 6) = 5 from rfl,
-        hsw 5 4, hoff 4 5 (ξ 1 * ξ 1 + ξ 2 * ξ 2 - ξ 3 * ξ 3) (fun t => by rw [delta_p1_4,
-        delta_p1_4]; simp [Function.update]; ring)]
-      exact delta_off_mem hy5 hy4 (siMem_sub (siMem_add hx1 hx2) hx3)
-    · simp only [SBoxA.get] at ha; dsimp only [SHess6.get]; simp only [ha, ↓reduceIte,
-      Option.getD_some, siSubK_eq, siAddK_eq, siMul56K_eq, siDblK_eq, siQuadK_eq]
-      rw [show (⟨5, by decide⟩ : Fin 6) = 5 from rfl, p2_poly hd (a0 := 0) (a1 := 2 * (ξ 2 * ξ 2 *
-        (ξ 0 * ξ 0 + ξ 1 * ξ 1 - ξ 2 * ξ 2 + ξ 3 * ξ 3 + ξ 4 * ξ 4) + (ξ 0 * ξ 0 - ξ 4 * ξ 4) * (ξ 3
-        * ξ 3 - ξ 1 * ξ 1))) (a2 := 0) (a3 := -(4 * (ξ 2 * ξ 2))) (fun t => by rw [delta_p1_5]; simp
-        [Function.update]; ring) rfl]
-      convert delta_diag_mem (siMem_add (siMem_mul56 hx2 (siMem_sub hu2 hx5)) (siMem_mul56
-        (siMem_sub hx0 hx4) (siMem_sub hx3 hx1))) hx5 hx2 using 2; ring
+    by_cases hrow : a.val < 3
+    · exact deltaHessian56_firstRows a0 a1 a2 a3 a4 a5 y0 y1 y2 y3 y4 y5
+        x0 x1 x2 x3 x4 x5 ξ
+        hy0 hy1 hy2 hx0 hx1 hx2 hx3 hx4 hx5 a b ha hb hba hrow
+    · exact deltaHessian56_lastRows a0 a1 a2 a3 a4 a5 y0 y1 y2 y3 y4 y5
+        x0 x1 x2 x3 x4 x5 ξ
+        hy0 hy1 hy2 hy3 hy4 hy5 hx0 hx1 hx2 hx3 hx4 hx5 a b ha hb hba (Nat.le_of_not_gt hrow)
   by_cases hle : j.val ≤ i.val
-  · exact hsym_main i j hle hi hj
-  · rw [← hget, hsw i j]
-    exact hsym_main j i (by omega) hj hi
+  · exact hLower i j hle hi hj
+  · have hget (H : SHess6) : H.get j i = H.get i j := by
+      fin_cases i <;> fin_cases j <;> rfl
+    rw [← hget, partial2_comm (contDiffAt_tDeltaY ξ) i j]
+    exact hLower j i (by omega) hj hi
 
 private theorem mkTetraPre56_delta_e_mem {box : SBox56} {b : CBox6} (hb : SBoxOk box b)
     (i j : Fin 6) (hi : box.a.get i = true) (hj : box.a.get j = true)
@@ -951,8 +1070,8 @@ theorem mkTetraPre56_delta_encl {box : SBox56} {b : CBox6} (hb : SBoxOk box b) :
     hess_rows := fun _ _ _ h => by
       dsimp only [mkTetraPre56] at h; cases h
       exact ⟨fun ha => by simp [ha], fun ha => by simp [ha], fun ha => by simp [ha]⟩ }
-  · dsimp only [mkTetraPre56, SJet56.val]; simp only [siSubK_eq, siAddK_eq, siMul56K_eq, siQuadK_eq,
-    siDblK_eq]
+  · dsimp only [mkTetraPre56, SJet56.val]; simp only [siSubK_eq, siAddK_eq, siMul56K_eq, siQuadK_eq
+    ]
     have ha1 := siMem_sub (siMem_add (hcx 1) (hcx 2)) (hcx 3)
     have ha2 := siMem_sub (siMem_add (hcx 0) (hcx 2)) (hcx 4)
     have ha3 := siMem_sub (siMem_add (hcx 0) (hcx 1)) (hcx 5)
@@ -974,33 +1093,33 @@ theorem mkTetraPre56_delta_encl {box : SBox56} {b : CBox6} (hb : SBoxOk box b) :
       (siMem_add (hcx 3) (hcx 4))
     fin_cases i
     · change box.a.a0 = true at hi; rw [show (⟨0, by decide⟩ : Fin 6) = 0 from rfl, delta_p1_0]
-      dsimp only [mkTetraPre56, SJet56.getG, SVec6.get]; simp only [bool_casesOn_eq_ite, hi,
-        ↓reduceIte, siSubK_eq, siAddK_eq, siMul56K_eq, siDblK_eq]
+      dsimp only [mkTetraPre56, SJet56.getG, SVec6.get]; simp only [hi,
+        siSubK_eq, siAddK_eq, siMul56K_eq, siDblK_eq]
       exact siMem_dbl' (siMem_mul56 (hc 0) (siMem_add (siMem_mul56 (hcx 3) (siMem_sub hu0 (hcx 0)))
         (siMem_mul56 (siMem_sub (hcx 1) (hcx 2)) (siMem_sub (hcx 4) (hcx 5)))))
     · change box.a.a1 = true at hi; rw [show (⟨1, by decide⟩ : Fin 6) = 1 from rfl, delta_p1_1]
-      dsimp only [mkTetraPre56, SJet56.getG, SVec6.get]; simp only [bool_casesOn_eq_ite, hi,
-        ↓reduceIte, siSubK_eq, siAddK_eq, siMul56K_eq, siDblK_eq]
+      dsimp only [mkTetraPre56, SJet56.getG, SVec6.get]; simp only [hi,
+        siSubK_eq, siAddK_eq, siMul56K_eq, siDblK_eq]
       exact siMem_dbl' (siMem_mul56 (hc 1) (siMem_add (siMem_mul56 (hcx 4) (siMem_sub hu1 (hcx 1)))
         (siMem_mul56 (siMem_sub (hcx 2) (hcx 0)) (siMem_sub (hcx 5) (hcx 3)))))
     · change box.a.a2 = true at hi; rw [show (⟨2, by decide⟩ : Fin 6) = 2 from rfl, delta_p1_2]
-      dsimp only [mkTetraPre56, SJet56.getG, SVec6.get]; simp only [bool_casesOn_eq_ite, hi,
-        ↓reduceIte, siSubK_eq, siAddK_eq, siMul56K_eq, siDblK_eq]
+      dsimp only [mkTetraPre56, SJet56.getG, SVec6.get]; simp only [hi,
+        siSubK_eq, siAddK_eq, siMul56K_eq, siDblK_eq]
       exact siMem_dbl' (siMem_mul56 (hc 2) (siMem_add (siMem_mul56 (hcx 5) (siMem_sub hu2 (hcx 2)))
         (siMem_mul56 (siMem_sub (hcx 0) (hcx 1)) (siMem_sub (hcx 3) (hcx 4)))))
     · change box.a.a3 = true at hi; rw [show (⟨3, by decide⟩ : Fin 6) = 3 from rfl, delta_p1_3]
-      dsimp only [mkTetraPre56, SJet56.getG, SVec6.get]; simp only [bool_casesOn_eq_ite, hi,
-        ↓reduceIte, siSubK_eq, siAddK_eq, siMul56K_eq, siDblK_eq]
+      dsimp only [mkTetraPre56, SJet56.getG, SVec6.get]; simp only [hi,
+        siSubK_eq, siAddK_eq, siMul56K_eq, siDblK_eq]
       exact siMem_dbl' (siMem_mul56 (hc 3) (siMem_add (siMem_mul56 (hcx 0) (siMem_sub hu0 (hcx 3)))
         (siMem_mul56 (siMem_sub (hcx 1) (hcx 5)) (siMem_sub (hcx 4) (hcx 2)))))
     · change box.a.a4 = true at hi; rw [show (⟨4, by decide⟩ : Fin 6) = 4 from rfl, delta_p1_4]
-      dsimp only [mkTetraPre56, SJet56.getG, SVec6.get]; simp only [bool_casesOn_eq_ite, hi,
-        ↓reduceIte, siSubK_eq, siAddK_eq, siMul56K_eq, siDblK_eq]
+      dsimp only [mkTetraPre56, SJet56.getG, SVec6.get]; simp only [hi,
+        siSubK_eq, siAddK_eq, siMul56K_eq, siDblK_eq]
       exact siMem_dbl' (siMem_mul56 (hc 4) (siMem_add (siMem_mul56 (hcx 1) (siMem_sub hu1 (hcx 4)))
         (siMem_mul56 (siMem_sub (hcx 2) (hcx 3)) (siMem_sub (hcx 5) (hcx 0)))))
     · change box.a.a5 = true at hi; rw [show (⟨5, by decide⟩ : Fin 6) = 5 from rfl, delta_p1_5]
-      dsimp only [mkTetraPre56, SJet56.getG, SVec6.get]; simp only [bool_casesOn_eq_ite, hi,
-        ↓reduceIte, siSubK_eq, siAddK_eq, siMul56K_eq, siDblK_eq]
+      dsimp only [mkTetraPre56, SJet56.getG, SVec6.get]; simp only [hi,
+        siSubK_eq, siAddK_eq, siMul56K_eq, siDblK_eq]
       exact siMem_dbl' (siMem_mul56 (hc 5) (siMem_add (siMem_mul56 (hcx 2) (siMem_sub hu2 (hcx 5)))
         (siMem_mul56 (siMem_sub (hcx 0) (hcx 4)) (siMem_sub (hcx 3) (hcx 1)))))
 
@@ -1024,31 +1143,31 @@ theorem mkEulerA2Jet56_encl {box : SBox56} {b : CBox6} (hb : SBoxOk box b) :
   · intro i hi
     fin_cases i
     · change box.a.a0 = true at hi; rw [show (⟨0, by decide⟩ : Fin 6) = 0 from rfl, euler_p1_0]
-      dsimp only [mkEulerA2Jet56, SJet56.getG, SVec6.get]; simp only [bool_casesOn_eq_ite, hi,
-        ↓reduceIte, siAddK_eq, siMul56K_eq, siDblK_eq]
+      dsimp only [mkEulerA2Jet56, SJet56.getG, SVec6.get]; simp only [hi,
+        siAddK_eq, siMul56K_eq, siDblK_eq]
       exact siMem_add (siMem_add (siMem_dbl' (siMem_mul56 (hc 1) (hc 2))) hp.a1c) (siMem_dbl'
         (siMem_mul56 (hc 0) (siMem_add (hc 1) (hc 2))))
     · change box.a.a1 = true at hi; rw [show (⟨1, by decide⟩ : Fin 6) = 1 from rfl, euler_p1_1]
-      dsimp only [mkEulerA2Jet56, SJet56.getG, SVec6.get]; simp only [bool_casesOn_eq_ite, hi,
-        ↓reduceIte, siAddK_eq, siMul56K_eq, siDblK_eq]
+      dsimp only [mkEulerA2Jet56, SJet56.getG, SVec6.get]; simp only [hi,
+        siAddK_eq, siMul56K_eq, siDblK_eq]
       exact siMem_add (siMem_add (siMem_dbl' (siMem_mul56 (hc 0) (hc 2))) hp.a2c) (siMem_dbl'
         (siMem_mul56 (hc 1) (siMem_add (hc 0) (hc 2))))
     · change box.a.a2 = true at hi; rw [show (⟨2, by decide⟩ : Fin 6) = 2 from rfl, euler_p1_2]
-      dsimp only [mkEulerA2Jet56, SJet56.getG, SVec6.get]; simp only [bool_casesOn_eq_ite, hi,
-        ↓reduceIte, siAddK_eq, siMul56K_eq, siDblK_eq]
+      dsimp only [mkEulerA2Jet56, SJet56.getG, SVec6.get]; simp only [hi,
+        siAddK_eq, siMul56K_eq, siDblK_eq]
       exact siMem_add (siMem_add (siMem_dbl' (siMem_mul56 (hc 0) (hc 1))) hp.a3c) (siMem_dbl'
         (siMem_mul56 (hc 2) (siMem_add (hc 0) (hc 1))))
     · change box.a.a3 = true at hi; rw [show (⟨3, by decide⟩ : Fin 6) = 3 from rfl, euler_p1_3]
-      dsimp only [mkEulerA2Jet56, SJet56.getG, SVec6.get]; simp only [bool_casesOn_eq_ite, hi,
-        ↓reduceIte, siNegK_eq, siMul56K_eq, siDblK_eq]
+      dsimp only [mkEulerA2Jet56, SJet56.getG, SVec6.get]; simp only [hi,
+        siNegK_eq, siMul56K_eq, siDblK_eq]
       exact siMem_neg (siMem_dbl' (siMem_mul56 (hc 0) (hc 3)))
     · change box.a.a4 = true at hi; rw [show (⟨4, by decide⟩ : Fin 6) = 4 from rfl, euler_p1_4]
-      dsimp only [mkEulerA2Jet56, SJet56.getG, SVec6.get]; simp only [bool_casesOn_eq_ite, hi,
-        ↓reduceIte, siNegK_eq, siMul56K_eq, siDblK_eq]
+      dsimp only [mkEulerA2Jet56, SJet56.getG, SVec6.get]; simp only [hi,
+        siNegK_eq, siMul56K_eq, siDblK_eq]
       exact siMem_neg (siMem_dbl' (siMem_mul56 (hc 1) (hc 4)))
     · change box.a.a5 = true at hi; rw [show (⟨5, by decide⟩ : Fin 6) = 5 from rfl, euler_p1_5]
-      dsimp only [mkEulerA2Jet56, SJet56.getG, SVec6.get]; simp only [bool_casesOn_eq_ite, hi,
-        ↓reduceIte, siNegK_eq, siMul56K_eq, siDblK_eq]
+      dsimp only [mkEulerA2Jet56, SJet56.getG, SVec6.get]; simp only [hi,
+        siNegK_eq, siMul56K_eq, siDblK_eq]
       exact siMem_neg (siMem_dbl' (siMem_mul56 (hc 2) (hc 5)))
   · intro i j hi hj ξ hξ
     have hd := contDiffAt_tEulerA2Y ξ
@@ -1057,59 +1176,106 @@ theorem mkEulerA2Jet56_encl {box : SBox56} {b : CBox6} (hb : SBoxOk box b) :
     have hsw : ∀ a b : Fin 6, partial2 b a tEulerA2Y ξ = partial2 a b tEulerA2Y ξ := fun a b =>
       partial2_comm hd a b
     have p00 : partial2 0 0 tEulerA2Y ξ = 2 * (ξ 1 + ξ 2) := p2_poly hd (a0 := 2 * (ξ 1 * ξ 2) + (ξ
-      1 * ξ 1 + ξ 2 * ξ 2 - ξ 3 * ξ 3)) (a1 := 2 * (ξ 1 + ξ 2)) (a2 := 0) (a3 := 0) (fun t => by rw
-      [euler_p1_0]; simp [Function.update]; ring) (by ring)
+      1 * ξ 1 + ξ 2 * ξ 2 - ξ 3 * ξ 3)) (a1 := 2 * (ξ 1 + ξ 2)) (a2 := 0) (a3 := 0) (fun t => by
+        rw [euler_p1_0]
+        simp [Function.update]
+        ring) (by ring)
     have p10 : partial2 1 0 tEulerA2Y ξ = 2 * (ξ 0 + ξ 1 + ξ 2) := p2_poly hd (a0 := ξ 2 * ξ 2 - ξ 3
-      * ξ 3 + 2 * (ξ 0 * ξ 2)) (a1 := 2 * (ξ 2 + ξ 0)) (a2 := 1) (a3 := 0) (fun t => by rw
-      [euler_p1_0]; simp [Function.update]; ring) (by ring)
+      * ξ 3 + 2 * (ξ 0 * ξ 2)) (a1 := 2 * (ξ 2 + ξ 0)) (a2 := 1) (a3 := 0) (fun t => by
+        rw [euler_p1_0]
+        simp [Function.update]
+        ring) (by ring)
     have p11 : partial2 1 1 tEulerA2Y ξ = 2 * (ξ 0 + ξ 2) := p2_poly hd (a0 := 2 * (ξ 0 * ξ 2) + (ξ
-      0 * ξ 0 + ξ 2 * ξ 2 - ξ 4 * ξ 4)) (a1 := 2 * (ξ 0 + ξ 2)) (a2 := 0) (a3 := 0) (fun t => by rw
-      [euler_p1_1]; simp [Function.update]; ring) (by ring)
+      0 * ξ 0 + ξ 2 * ξ 2 - ξ 4 * ξ 4)) (a1 := 2 * (ξ 0 + ξ 2)) (a2 := 0) (a3 := 0) (fun t => by
+        rw [euler_p1_1]
+        simp [Function.update]
+        ring) (by ring)
     have p20 : partial2 2 0 tEulerA2Y ξ = 2 * (ξ 0 + ξ 1 + ξ 2) := p2_poly hd (a0 := ξ 1 * ξ 1 - ξ 3
-      * ξ 3 + 2 * (ξ 0 * ξ 1)) (a1 := 2 * (ξ 1 + ξ 0)) (a2 := 1) (a3 := 0) (fun t => by rw
-      [euler_p1_0]; simp [Function.update]; ring) (by ring)
+      * ξ 3 + 2 * (ξ 0 * ξ 1)) (a1 := 2 * (ξ 1 + ξ 0)) (a2 := 1) (a3 := 0) (fun t => by
+        rw [euler_p1_0]
+        simp [Function.update]
+        ring) (by ring)
     have p21 : partial2 2 1 tEulerA2Y ξ = 2 * (ξ 0 + ξ 1 + ξ 2) := p2_poly hd (a0 := ξ 0 * ξ 0 - ξ 4
-      * ξ 4 + 2 * (ξ 1 * ξ 0)) (a1 := 2 * (ξ 0 + ξ 1)) (a2 := 1) (a3 := 0) (fun t => by rw
-      [euler_p1_1]; simp [Function.update]; ring) (by ring)
+      * ξ 4 + 2 * (ξ 1 * ξ 0)) (a1 := 2 * (ξ 0 + ξ 1)) (a2 := 1) (a3 := 0) (fun t => by
+        rw [euler_p1_1]
+        simp [Function.update]
+        ring) (by ring)
     have p22 : partial2 2 2 tEulerA2Y ξ = 2 * (ξ 0 + ξ 1) := p2_poly hd (a0 := 2 * (ξ 0 * ξ 1) + (ξ
-      0 * ξ 0 + ξ 1 * ξ 1 - ξ 5 * ξ 5)) (a1 := 2 * (ξ 0 + ξ 1)) (a2 := 0) (a3 := 0) (fun t => by rw
-      [euler_p1_2]; simp [Function.update]; ring) (by ring)
+      0 * ξ 0 + ξ 1 * ξ 1 - ξ 5 * ξ 5)) (a1 := 2 * (ξ 0 + ξ 1)) (a2 := 0) (a3 := 0) (fun t => by
+        rw [euler_p1_2]
+        simp [Function.update]
+        ring) (by ring)
     have p30 : partial2 3 0 tEulerA2Y ξ = -(2 * ξ 3) := by
       rw [hsw 0 3]; exact p2_poly hd (a0 := 0) (a1 := -(2 * ξ 3)) (a2 := 0) (a3 := 0) (fun t => by
         rw [euler_p1_3]; simp [Function.update]; ring) (by ring)
     have p33 : partial2 3 3 tEulerA2Y ξ = -(2 * ξ 0) := p2_poly hd (a0 := 0) (a1 := -(2 * ξ 0)) (a2
-      := 0) (a3 := 0) (fun t => by rw [euler_p1_3]; simp [Function.update]; ring) (by ring)
-    have p41 : partial2 4 1 tEulerA2Y ξ = -(2 * ξ 4) := by rw [hsw 1 4]; exact p2_poly hd (a0 := 0)
-      (a1 := -(2 * ξ 4)) (a2 := 0) (a3 := 0) (fun t => by rw [euler_p1_4]; simp [Function.update];
-      ring) (by ring)
+      := 0) (a3 := 0) (fun t => by
+        rw [euler_p1_3]
+        simp [Function.update]
+        ring) (by ring)
+    have p41 : partial2 4 1 tEulerA2Y ξ = -(2 * ξ 4) := by
+      rw [hsw 1 4]
+      exact p2_poly hd (a0 := 0) (a1 := -(2 * ξ 4)) (a2 := 0) (a3 := 0)
+        (fun t => by
+          rw [euler_p1_4]
+          simp [Function.update]
+          ring) (by ring)
     have p44 : partial2 4 4 tEulerA2Y ξ = -(2 * ξ 1) := p2_poly hd (a0 := 0) (a1 := -(2 * ξ 1)) (a2
-      := 0) (a3 := 0) (fun t => by rw [euler_p1_4]; simp [Function.update]; ring) (by ring)
-    have p52 : partial2 5 2 tEulerA2Y ξ = -(2 * ξ 5) := by rw [hsw 2 5]; exact p2_poly hd (a0 := 0)
-      (a1 := -(2 * ξ 5)) (a2 := 0) (a3 := 0) (fun t => by rw [euler_p1_5]; simp [Function.update];
-      ring) (by ring)
+      := 0) (a3 := 0) (fun t => by
+        rw [euler_p1_4]
+        simp [Function.update]
+        ring) (by ring)
+    have p52 : partial2 5 2 tEulerA2Y ξ = -(2 * ξ 5) := by
+      rw [hsw 2 5]
+      exact p2_poly hd (a0 := 0) (a1 := -(2 * ξ 5)) (a2 := 0) (a3 := 0)
+        (fun t => by
+          rw [euler_p1_5]
+          simp [Function.update]
+          ring) (by ring)
     have p55 : partial2 5 5 tEulerA2Y ξ = -(2 * ξ 2) := p2_poly hd (a0 := 0) (a1 := -(2 * ξ 2)) (a2
-      := 0) (a3 := 0) (fun t => by rw [euler_p1_5]; simp [Function.update]; ring) (by ring)
-    have z31 : partial2 1 3 tEulerA2Y ξ = 0 := p2_zero hd (fun t => by rw [euler_p1_3, euler_p1_3];
-      simp [Function.update])
-    have z32 : partial2 2 3 tEulerA2Y ξ = 0 := p2_zero hd (fun t => by rw [euler_p1_3, euler_p1_3];
-      simp [Function.update])
-    have z40 : partial2 0 4 tEulerA2Y ξ = 0 := p2_zero hd (fun t => by rw [euler_p1_4, euler_p1_4];
-      simp [Function.update])
-    have z42 : partial2 2 4 tEulerA2Y ξ = 0 := p2_zero hd (fun t => by rw [euler_p1_4, euler_p1_4];
-      simp [Function.update])
-    have z43 : partial2 3 4 tEulerA2Y ξ = 0 := p2_zero hd (fun t => by rw [euler_p1_4, euler_p1_4];
-      simp [Function.update])
-    have z50 : partial2 0 5 tEulerA2Y ξ = 0 := p2_zero hd (fun t => by rw [euler_p1_5, euler_p1_5];
-      simp [Function.update])
-    have z51 : partial2 1 5 tEulerA2Y ξ = 0 := p2_zero hd (fun t => by rw [euler_p1_5, euler_p1_5];
-      simp [Function.update])
-    have z53 : partial2 3 5 tEulerA2Y ξ = 0 := p2_zero hd (fun t => by rw [euler_p1_5, euler_p1_5];
-      simp [Function.update])
-    have z54 : partial2 4 5 tEulerA2Y ξ = 0 := p2_zero hd (fun t => by rw [euler_p1_5, euler_p1_5];
-      simp [Function.update])
+      := 0) (a3 := 0) (fun t => by
+        rw [euler_p1_5]
+        simp [Function.update]
+        ring) (by ring)
+    have z31 : partial2 1 3 tEulerA2Y ξ = 0 :=
+      p2_zero (i := 3) (j := 1) hd (fun t => by
+        rw [euler_p1_3, euler_p1_3]
+        simp [Function.update])
+    have z32 : partial2 2 3 tEulerA2Y ξ = 0 :=
+      p2_zero (i := 3) (j := 2) hd (fun t => by
+        rw [euler_p1_3, euler_p1_3]
+        simp [Function.update])
+    have z40 : partial2 0 4 tEulerA2Y ξ = 0 :=
+      p2_zero (i := 4) (j := 0) hd (fun t => by
+        rw [euler_p1_4, euler_p1_4]
+        simp [Function.update])
+    have z42 : partial2 2 4 tEulerA2Y ξ = 0 :=
+      p2_zero (i := 4) (j := 2) hd (fun t => by
+        rw [euler_p1_4, euler_p1_4]
+        simp [Function.update])
+    have z43 : partial2 3 4 tEulerA2Y ξ = 0 :=
+      p2_zero (i := 4) (j := 3) hd (fun t => by
+        rw [euler_p1_4, euler_p1_4]
+        simp [Function.update])
+    have z50 : partial2 0 5 tEulerA2Y ξ = 0 :=
+      p2_zero (i := 5) (j := 0) hd (fun t => by
+        rw [euler_p1_5, euler_p1_5]
+        simp [Function.update])
+    have z51 : partial2 1 5 tEulerA2Y ξ = 0 :=
+      p2_zero (i := 5) (j := 1) hd (fun t => by
+        rw [euler_p1_5, euler_p1_5]
+        simp [Function.update])
+    have z53 : partial2 3 5 tEulerA2Y ξ = 0 :=
+      p2_zero (i := 5) (j := 3) hd (fun t => by
+        rw [euler_p1_5, euler_p1_5]
+        simp [Function.update])
+    have z54 : partial2 4 5 tEulerA2Y ξ = 0 :=
+      p2_zero (i := 5) (j := 4) hd (fun t => by
+        rw [euler_p1_5, euler_p1_5]
+        simp [Function.update])
     fin_cases i <;> fin_cases j <;>
       (simp only [SBoxA.get] at hi hj; dsimp only [mkEulerA2Jet56, SJet56.getE, SHess6.get];
-       simp only [bool_casesOn_eq_ite, hi, hj, Bool.and_self, ↓reduceIte, Option.getD_some,
+       simp only [bool_casesOn_eq_ite, hi, hj, Bool.and_self, Option.getD_some,
          siAddK_eq, siDblK_eq, siNegK_eq,
          Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk])
     · rw [p00]; exact siMem_dbl' (siMem_add (hy 1) (hy 2))
@@ -1164,28 +1330,28 @@ theorem mkD4Jet0_encl {box : SBox56} {b : CBox6} (hb : SBoxOk box b) :
       exact ⟨fun ha => by simp [ha], fun ha => by simp [ha], fun ha => by simp [ha]⟩ }
   · intro i hi; fin_cases i
     · change box.a.a0 = true at hi; rw [show (⟨0, by decide⟩ : Fin 6) = 0 from rfl, d4_0_p1_0]
-      dsimp only [mkD4Jet0, SJet56.getG, SVec6.get]; simp only [bool_casesOn_eq_ite, hi, ↓reduceIte,
+      dsimp only [mkD4Jet0, SJet56.getG, SVec6.get]; simp only [hi,
         siSubK_eq, siAddK_eq, siMul56K_eq, siDblK_eq]
       convert siMem_dbl' (siMem_mul56 (hc 0) (siMem_sub (siMem_sub (siMem_add (siMem_add (hcx 1)
         (hcx 2)) (siMem_add (hcx 4) (hcx 5))) (siMem_dbl' (hcx 0))) (siMem_dbl' (hcx 3)))) using 1
     · change box.a.a1 = true at hi; rw [show (⟨1, by decide⟩ : Fin 6) = 1 from rfl, d4_0_p1_1]
-      dsimp only [mkD4Jet0, SJet56.getG, SVec6.get]; simp only [bool_casesOn_eq_ite, hi, ↓reduceIte,
+      dsimp only [mkD4Jet0, SJet56.getG, SVec6.get]; simp only [hi,
         siSubK_eq, siAddK_eq, siMul56K_eq, siDblK_eq]
       exact siMem_dbl' (siMem_mul56 (hc 1) (siMem_add (siMem_sub (hcx 0) (hcx 2)) (hcx 4)))
     · change box.a.a2 = true at hi; rw [show (⟨2, by decide⟩ : Fin 6) = 2 from rfl, d4_0_p1_2]
-      dsimp only [mkD4Jet0, SJet56.getG, SVec6.get]; simp only [bool_casesOn_eq_ite, hi, ↓reduceIte,
+      dsimp only [mkD4Jet0, SJet56.getG, SVec6.get]; simp only [hi,
         siSubK_eq, siAddK_eq, siMul56K_eq, siDblK_eq]
       exact siMem_dbl' (siMem_mul56 (hc 2) (siMem_add (siMem_sub (hcx 0) (hcx 1)) (hcx 5)))
     · change box.a.a3 = true at hi; rw [show (⟨3, by decide⟩ : Fin 6) = 3 from rfl, d4_0_p1_3]
-      dsimp only [mkD4Jet0, SJet56.getG, SVec6.get]; simp only [bool_casesOn_eq_ite, hi, ↓reduceIte,
-        siNegK_eq, siMul56K_eq, siQuadK_eq, siDblK_eq]
+      dsimp only [mkD4Jet0, SJet56.getG, SVec6.get]; simp only [hi,
+        siNegK_eq, siMul56K_eq, siQuadK_eq]
       exact siMem_neg (siMem_quad (siMem_mul56 (hc 3) (hcx 0)))
     · change box.a.a4 = true at hi; rw [show (⟨4, by decide⟩ : Fin 6) = 4 from rfl, d4_0_p1_4]
-      dsimp only [mkD4Jet0, SJet56.getG, SVec6.get]; simp only [bool_casesOn_eq_ite, hi, ↓reduceIte,
+      dsimp only [mkD4Jet0, SJet56.getG, SVec6.get]; simp only [hi,
         siMul56K_eq, siDblK_eq]
       exact siMem_dbl' (siMem_mul56 (hc 4) hp.a3c)
     · change box.a.a5 = true at hi; rw [show (⟨5, by decide⟩ : Fin 6) = 5 from rfl, d4_0_p1_5]
-      dsimp only [mkD4Jet0, SJet56.getG, SVec6.get]; simp only [bool_casesOn_eq_ite, hi, ↓reduceIte,
+      dsimp only [mkD4Jet0, SJet56.getG, SVec6.get]; simp only [hi,
         siMul56K_eq, siDblK_eq]
       exact siMem_dbl' (siMem_mul56 (hc 5) hp.a2c)
   · intro i j hi hj ξ hξ
@@ -1197,50 +1363,82 @@ theorem mkD4Jet0_encl {box : SBox56} {b : CBox6} (hb : SBoxOk box b) :
     have p00 : partial2 0 0 tD4_0Y ξ = 2 * (ξ 1 * ξ 1 + ξ 2 * ξ 2 - ξ 0 * ξ 0 - ξ 3 * ξ 3 + (ξ 4 * ξ
       4 + ξ 5 * ξ 5) - ξ 0 * ξ 0 - ξ 3 * ξ 3) - 4 * (2 * (ξ 0 * ξ 0)) :=
       p2_poly hd (a0 := 0) (a1 := 2 * (ξ 1 * ξ 1 + ξ 2 * ξ 2 + ξ 4 * ξ 4 + ξ 5 * ξ 5 - 2 * (ξ 3 * ξ
-        3))) (a2 := 0) (a3 := -4) (fun t => by rw [d4_0_p1_0]; simp [Function.update]; ring) (by
+        3))) (a2 := 0) (a3 := -4) (fun t => by
+          rw [d4_0_p1_0]
+          simp [Function.update]
+          ring) (by
         ring)
     have p10 : partial2 1 0 tD4_0Y ξ = 4 * (ξ 1 * ξ 0) := p2_poly hd (a0 := partial1 0 tD4_0Y
-      (Function.update ξ 1 0)) (a1 := 0) (a2 := 2 * ξ 0) (a3 := 0) (fun t => by rw [d4_0_p1_0,
-      d4_0_p1_0]; simp [Function.update]; ring) (by ring)
+      (Function.update ξ 1 0)) (a1 := 0) (a2 := 2 * ξ 0) (a3 := 0) (fun t => by
+        rw [d4_0_p1_0, d4_0_p1_0]
+        simp [Function.update]
+        ring) (by ring)
     have p11 : partial2 1 1 tD4_0Y ξ = 2 * (ξ 0 * ξ 0 - ξ 2 * ξ 2 + ξ 4 * ξ 4) := p2_poly hd (a0 :=
-      0) (a1 := 2 * (ξ 0 * ξ 0 - ξ 2 * ξ 2 + ξ 4 * ξ 4)) (a2 := 0) (a3 := 0) (fun t => by rw
-      [d4_0_p1_1]; simp [Function.update]; ring) (by ring)
+      0) (a1 := 2 * (ξ 0 * ξ 0 - ξ 2 * ξ 2 + ξ 4 * ξ 4)) (a2 := 0) (a3 := 0) (fun t => by
+        rw [d4_0_p1_1]
+        simp [Function.update]
+        ring) (by ring)
     have p20 : partial2 2 0 tD4_0Y ξ = 4 * (ξ 2 * ξ 0) := p2_poly hd (a0 := partial1 0 tD4_0Y
-      (Function.update ξ 2 0)) (a1 := 0) (a2 := 2 * ξ 0) (a3 := 0) (fun t => by rw [d4_0_p1_0,
-      d4_0_p1_0]; simp [Function.update]; ring) (by ring)
+      (Function.update ξ 2 0)) (a1 := 0) (a2 := 2 * ξ 0) (a3 := 0) (fun t => by
+        rw [d4_0_p1_0, d4_0_p1_0]
+        simp [Function.update]
+        ring) (by ring)
     have p21 : partial2 2 1 tD4_0Y ξ = -(4 * (ξ 2 * ξ 1)) := p2_poly hd (a0 := partial1 1 tD4_0Y
-      (Function.update ξ 2 0)) (a1 := 0) (a2 := -(2 * ξ 1)) (a3 := 0) (fun t => by rw [d4_0_p1_1,
-      d4_0_p1_1]; simp [Function.update]; ring) (by ring)
+      (Function.update ξ 2 0)) (a1 := 0) (a2 := -(2 * ξ 1)) (a3 := 0) (fun t => by
+        rw [d4_0_p1_1, d4_0_p1_1]
+        simp [Function.update]
+        ring) (by ring)
     have p22 : partial2 2 2 tD4_0Y ξ = 2 * (ξ 0 * ξ 0 - ξ 1 * ξ 1 + ξ 5 * ξ 5) := p2_poly hd (a0 :=
-      0) (a1 := 2 * (ξ 0 * ξ 0 - ξ 1 * ξ 1 + ξ 5 * ξ 5)) (a2 := 0) (a3 := 0) (fun t => by rw
-      [d4_0_p1_2]; simp [Function.update]; ring) (by ring)
+      0) (a1 := 2 * (ξ 0 * ξ 0 - ξ 1 * ξ 1 + ξ 5 * ξ 5)) (a2 := 0) (a3 := 0) (fun t => by
+        rw [d4_0_p1_2]
+        simp [Function.update]
+        ring) (by ring)
     have p30 : partial2 3 0 tD4_0Y ξ = -(2 * (4 * (ξ 3 * ξ 0))) := p2_poly hd (a0 := partial1 0
-      tD4_0Y (Function.update ξ 3 0)) (a1 := 0) (a2 := -(4 * ξ 0)) (a3 := 0) (fun t => by rw
-      [d4_0_p1_0, d4_0_p1_0]; simp [Function.update]; ring) (by ring)
+      tD4_0Y (Function.update ξ 3 0)) (a1 := 0) (a2 := -(4 * ξ 0)) (a3 := 0) (fun t => by
+        rw [d4_0_p1_0, d4_0_p1_0]
+        simp [Function.update]
+        ring) (by ring)
     have p33 : partial2 3 3 tD4_0Y ξ = -(4 * (ξ 0 * ξ 0)) := p2_poly hd (a0 := 0) (a1 := -(4 * (ξ 0
-      * ξ 0))) (a2 := 0) (a3 := 0) (fun t => by rw [d4_0_p1_3]; simp [Function.update]; ring) (by
+      * ξ 0))) (a2 := 0) (a3 := 0) (fun t => by
+        rw [d4_0_p1_3]
+        simp [Function.update]
+        ring) (by
       ring)
     have p40 : partial2 4 0 tD4_0Y ξ = 4 * (ξ 4 * ξ 0) := p2_poly hd (a0 := partial1 0 tD4_0Y
-      (Function.update ξ 4 0)) (a1 := 0) (a2 := 2 * ξ 0) (a3 := 0) (fun t => by rw [d4_0_p1_0,
-      d4_0_p1_0]; simp [Function.update]; ring) (by ring)
+      (Function.update ξ 4 0)) (a1 := 0) (a2 := 2 * ξ 0) (a3 := 0) (fun t => by
+        rw [d4_0_p1_0, d4_0_p1_0]
+        simp [Function.update]
+        ring) (by ring)
     have p41 : partial2 4 1 tD4_0Y ξ = 4 * (ξ 4 * ξ 1) := p2_poly hd (a0 := partial1 1 tD4_0Y
-      (Function.update ξ 4 0)) (a1 := 0) (a2 := 2 * ξ 1) (a3 := 0) (fun t => by rw [d4_0_p1_1,
-      d4_0_p1_1]; simp [Function.update]; ring) (by ring)
+      (Function.update ξ 4 0)) (a1 := 0) (a2 := 2 * ξ 1) (a3 := 0) (fun t => by
+        rw [d4_0_p1_1, d4_0_p1_1]
+        simp [Function.update]
+        ring) (by ring)
     have p44 : partial2 4 4 tD4_0Y ξ = 2 * (ξ 0 * ξ 0 + ξ 1 * ξ 1 - ξ 5 * ξ 5) := p2_poly hd (a0 :=
-      0) (a1 := 2 * (ξ 0 * ξ 0 + ξ 1 * ξ 1 - ξ 5 * ξ 5)) (a2 := 0) (a3 := 0) (fun t => by rw
-      [d4_0_p1_4]; simp [Function.update]; ring) (by ring)
+      0) (a1 := 2 * (ξ 0 * ξ 0 + ξ 1 * ξ 1 - ξ 5 * ξ 5)) (a2 := 0) (a3 := 0) (fun t => by
+        rw [d4_0_p1_4]
+        simp [Function.update]
+        ring) (by ring)
     have p50 : partial2 5 0 tD4_0Y ξ = 4 * (ξ 5 * ξ 0) := p2_poly hd (a0 := partial1 0 tD4_0Y
-      (Function.update ξ 5 0)) (a1 := 0) (a2 := 2 * ξ 0) (a3 := 0) (fun t => by rw [d4_0_p1_0,
-      d4_0_p1_0]; simp [Function.update]; ring) (by ring)
+      (Function.update ξ 5 0)) (a1 := 0) (a2 := 2 * ξ 0) (a3 := 0) (fun t => by
+        rw [d4_0_p1_0, d4_0_p1_0]
+        simp [Function.update]
+        ring) (by ring)
     have p52 : partial2 5 2 tD4_0Y ξ = 4 * (ξ 5 * ξ 2) := p2_poly hd (a0 := partial1 2 tD4_0Y
-      (Function.update ξ 5 0)) (a1 := 0) (a2 := 2 * ξ 2) (a3 := 0) (fun t => by rw [d4_0_p1_2,
-      d4_0_p1_2]; simp [Function.update]; ring) (by ring)
+      (Function.update ξ 5 0)) (a1 := 0) (a2 := 2 * ξ 2) (a3 := 0) (fun t => by
+        rw [d4_0_p1_2, d4_0_p1_2]
+        simp [Function.update]
+        ring) (by ring)
     have p54 : partial2 5 4 tD4_0Y ξ = -(4 * (ξ 5 * ξ 4)) := p2_poly hd (a0 := partial1 4 tD4_0Y
-      (Function.update ξ 5 0)) (a1 := 0) (a2 := -(2 * ξ 4)) (a3 := 0) (fun t => by rw [d4_0_p1_4,
-      d4_0_p1_4]; simp [Function.update]; ring) (by ring)
+      (Function.update ξ 5 0)) (a1 := 0) (a2 := -(2 * ξ 4)) (a3 := 0) (fun t => by
+        rw [d4_0_p1_4, d4_0_p1_4]
+        simp [Function.update]
+        ring) (by ring)
     have p55 : partial2 5 5 tD4_0Y ξ = 2 * (ξ 0 * ξ 0 + ξ 2 * ξ 2 - ξ 4 * ξ 4) := p2_poly hd (a0 :=
-      0) (a1 := 2 * (ξ 0 * ξ 0 + ξ 2 * ξ 2 - ξ 4 * ξ 4)) (a2 := 0) (a3 := 0) (fun t => by rw
-      [d4_0_p1_5]; simp [Function.update]; ring) (by ring)
+      0) (a1 := 2 * (ξ 0 * ξ 0 + ξ 2 * ξ 2 - ξ 4 * ξ 4)) (a2 := 0) (a3 := 0) (fun t => by
+        rw [d4_0_p1_5]
+        simp [Function.update]
+        ring) (by ring)
     have z31 : partial2 1 3 tD4_0Y ξ = 0 := p2_zero hd (fun t => by rw [d4_0_p1_3, d4_0_p1_3]; simp
       [Function.update])
     have z32 : partial2 2 3 tD4_0Y ξ = 0 := p2_zero hd (fun t => by rw [d4_0_p1_3, d4_0_p1_3]; simp
@@ -1255,11 +1453,12 @@ theorem mkD4Jet0_encl {box : SBox56} {b : CBox6} (hb : SBoxOk box b) :
       [Function.update])
     fin_cases i <;> fin_cases j <;>
       (simp only [SBoxA.get] at hi hj; dsimp only [mkD4Jet0, SJet56.getE, SHess6.get];
-       simp only [bool_casesOn_eq_ite, hi, hj, Bool.and_self, ↓reduceIte, Option.getD_some,
+       simp only [bool_casesOn_eq_ite, hi, hj, Bool.and_self, Option.getD_some,
          siSubK_eq, siAddK_eq, siMul56K_eq, siDblK_eq, siNegK_eq, siQuadK_eq,
          Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk])
-    · rw [p00]; exact siMem_sub (siMem_dbl' (siMem_sub (siMem_sub (hp.u0b ξ hξ) (hx 0)) (hx 3)))
-      (siMem_quad (siMem_dbl' (hx 0)))
+    · rw [p00]
+      exact siMem_sub (siMem_dbl' (siMem_sub (siMem_sub (hp.u0b ξ hξ) (hx 0)) (hx 3)))
+        (siMem_quad (siMem_dbl' (hx 0)))
     · rw [p10]; exact q4_mem (hy 1) (hy 0)
     · rw [p20]; exact q4_mem (hy 2) (hy 0)
     · rw [p30]; exact siMem_neg (siMem_dbl' (q4_mem (hy 3) (hy 0)))
@@ -1311,28 +1510,28 @@ theorem mkD4Jet1_encl {box : SBox56} {b : CBox6} (hb : SBoxOk box b) :
       exact ⟨fun ha => by simp [ha], fun ha => by simp [ha], fun ha => by simp [ha]⟩ }
   · intro i hi; fin_cases i
     · change box.a.a0 = true at hi; rw [show (⟨0, by decide⟩ : Fin 6) = 0 from rfl, d4_1_p1_0]
-      dsimp only [mkD4Jet1, SJet56.getG, SVec6.get]; simp only [bool_casesOn_eq_ite, hi, ↓reduceIte,
+      dsimp only [mkD4Jet1, SJet56.getG, SVec6.get]; simp only [hi,
         siSubK_eq, siAddK_eq, siMul56K_eq, siDblK_eq]
       exact siMem_dbl' (siMem_mul56 (hc 0) (siMem_add (siMem_sub (hcx 1) (hcx 2)) (hcx 3)))
     · change box.a.a1 = true at hi; rw [show (⟨1, by decide⟩ : Fin 6) = 1 from rfl, d4_1_p1_1]
-      dsimp only [mkD4Jet1, SJet56.getG, SVec6.get]; simp only [bool_casesOn_eq_ite, hi, ↓reduceIte,
+      dsimp only [mkD4Jet1, SJet56.getG, SVec6.get]; simp only [hi,
         siSubK_eq, siAddK_eq, siMul56K_eq, siDblK_eq]
       convert siMem_dbl' (siMem_mul56 (hc 1) (siMem_sub (siMem_sub (siMem_add (siMem_add (hcx 0)
         (hcx 2)) (siMem_add (hcx 3) (hcx 5))) (siMem_dbl' (hcx 1))) (siMem_dbl' (hcx 4)))) using 1
     · change box.a.a2 = true at hi; rw [show (⟨2, by decide⟩ : Fin 6) = 2 from rfl, d4_1_p1_2]
-      dsimp only [mkD4Jet1, SJet56.getG, SVec6.get]; simp only [bool_casesOn_eq_ite, hi, ↓reduceIte,
+      dsimp only [mkD4Jet1, SJet56.getG, SVec6.get]; simp only [hi,
         siSubK_eq, siAddK_eq, siMul56K_eq, siDblK_eq]
       exact siMem_dbl' (siMem_mul56 (hc 2) (siMem_add (siMem_sub (hcx 1) (hcx 0)) (hcx 5)))
     · change box.a.a3 = true at hi; rw [show (⟨3, by decide⟩ : Fin 6) = 3 from rfl, d4_1_p1_3]
-      dsimp only [mkD4Jet1, SJet56.getG, SVec6.get]; simp only [bool_casesOn_eq_ite, hi, ↓reduceIte,
+      dsimp only [mkD4Jet1, SJet56.getG, SVec6.get]; simp only [hi,
         siMul56K_eq, siDblK_eq]
       exact siMem_dbl' (siMem_mul56 (hc 3) hp.a3c)
     · change box.a.a4 = true at hi; rw [show (⟨4, by decide⟩ : Fin 6) = 4 from rfl, d4_1_p1_4]
-      dsimp only [mkD4Jet1, SJet56.getG, SVec6.get]; simp only [bool_casesOn_eq_ite, hi, ↓reduceIte,
-        siNegK_eq, siMul56K_eq, siQuadK_eq, siDblK_eq]
+      dsimp only [mkD4Jet1, SJet56.getG, SVec6.get]; simp only [hi,
+        siNegK_eq, siMul56K_eq, siQuadK_eq]
       exact siMem_neg (siMem_quad (siMem_mul56 (hc 4) (hcx 1)))
     · change box.a.a5 = true at hi; rw [show (⟨5, by decide⟩ : Fin 6) = 5 from rfl, d4_1_p1_5]
-      dsimp only [mkD4Jet1, SJet56.getG, SVec6.get]; simp only [bool_casesOn_eq_ite, hi, ↓reduceIte,
+      dsimp only [mkD4Jet1, SJet56.getG, SVec6.get]; simp only [hi,
         siMul56K_eq, siDblK_eq]
       exact siMem_dbl' (siMem_mul56 (hc 5) hp.a1c)
   · intro i j hi hj ξ hξ
@@ -1342,52 +1541,84 @@ theorem mkD4Jet1_encl {box : SBox56} {b : CBox6} (hb : SBoxOk box b) :
     have hsw : ∀ a b : Fin 6, partial2 b a tD4_1Y ξ = partial2 a b tD4_1Y ξ := fun a b =>
       partial2_comm hd a b
     have p00 : partial2 0 0 tD4_1Y ξ = 2 * (ξ 1 * ξ 1 - ξ 2 * ξ 2 + ξ 3 * ξ 3) := p2_poly hd (a0 :=
-      0) (a1 := 2 * (ξ 1 * ξ 1 - ξ 2 * ξ 2 + ξ 3 * ξ 3)) (a2 := 0) (a3 := 0) (fun t => by rw
-      [d4_1_p1_0]; simp [Function.update]; ring) (by ring)
+      0) (a1 := 2 * (ξ 1 * ξ 1 - ξ 2 * ξ 2 + ξ 3 * ξ 3)) (a2 := 0) (a3 := 0) (fun t => by
+        rw [d4_1_p1_0]
+        simp [Function.update]
+        ring) (by ring)
     have p10 : partial2 1 0 tD4_1Y ξ = 4 * (ξ 1 * ξ 0) := p2_poly hd (a0 := partial1 0 tD4_1Y
-      (Function.update ξ 1 0)) (a1 := 0) (a2 := 2 * ξ 0) (a3 := 0) (fun t => by rw [d4_1_p1_0,
-      d4_1_p1_0]; simp [Function.update]; ring) (by ring)
+      (Function.update ξ 1 0)) (a1 := 0) (a2 := 2 * ξ 0) (a3 := 0) (fun t => by
+        rw [d4_1_p1_0, d4_1_p1_0]
+        simp [Function.update]
+        ring) (by ring)
     have p11 : partial2 1 1 tD4_1Y ξ = 2 * (ξ 0 * ξ 0 + ξ 2 * ξ 2 - ξ 1 * ξ 1 - ξ 4 * ξ 4 + (ξ 3 * ξ
       3 + ξ 5 * ξ 5) - ξ 1 * ξ 1 - ξ 4 * ξ 4) - 4 * (2 * (ξ 1 * ξ 1)) :=
       p2_poly hd (a0 := 0) (a1 := 2 * (ξ 0 * ξ 0 + ξ 2 * ξ 2 + ξ 3 * ξ 3 + ξ 5 * ξ 5 - 2 * (ξ 4 * ξ
-        4))) (a2 := 0) (a3 := -4) (fun t => by rw [d4_1_p1_1]; simp [Function.update]; ring) (by
+        4))) (a2 := 0) (a3 := -4) (fun t => by
+          rw [d4_1_p1_1]
+          simp [Function.update]
+          ring) (by
         ring)
     have p20 : partial2 2 0 tD4_1Y ξ = -(4 * (ξ 2 * ξ 0)) := p2_poly hd (a0 := partial1 0 tD4_1Y
-      (Function.update ξ 2 0)) (a1 := 0) (a2 := -(2 * ξ 0)) (a3 := 0) (fun t => by rw [d4_1_p1_0,
-      d4_1_p1_0]; simp [Function.update]; ring) (by ring)
+      (Function.update ξ 2 0)) (a1 := 0) (a2 := -(2 * ξ 0)) (a3 := 0) (fun t => by
+        rw [d4_1_p1_0, d4_1_p1_0]
+        simp [Function.update]
+        ring) (by ring)
     have p21 : partial2 2 1 tD4_1Y ξ = 4 * (ξ 2 * ξ 1) := p2_poly hd (a0 := partial1 1 tD4_1Y
-      (Function.update ξ 2 0)) (a1 := 0) (a2 := 2 * ξ 1) (a3 := 0) (fun t => by rw [d4_1_p1_1,
-      d4_1_p1_1]; simp [Function.update]; ring) (by ring)
+      (Function.update ξ 2 0)) (a1 := 0) (a2 := 2 * ξ 1) (a3 := 0) (fun t => by
+        rw [d4_1_p1_1, d4_1_p1_1]
+        simp [Function.update]
+        ring) (by ring)
     have p22 : partial2 2 2 tD4_1Y ξ = 2 * (ξ 1 * ξ 1 - ξ 0 * ξ 0 + ξ 5 * ξ 5) := p2_poly hd (a0 :=
-      0) (a1 := 2 * (ξ 1 * ξ 1 - ξ 0 * ξ 0 + ξ 5 * ξ 5)) (a2 := 0) (a3 := 0) (fun t => by rw
-      [d4_1_p1_2]; simp [Function.update]; ring) (by ring)
+      0) (a1 := 2 * (ξ 1 * ξ 1 - ξ 0 * ξ 0 + ξ 5 * ξ 5)) (a2 := 0) (a3 := 0) (fun t => by
+        rw [d4_1_p1_2]
+        simp [Function.update]
+        ring) (by ring)
     have p30 : partial2 3 0 tD4_1Y ξ = 4 * (ξ 3 * ξ 0) := p2_poly hd (a0 := partial1 0 tD4_1Y
-      (Function.update ξ 3 0)) (a1 := 0) (a2 := 2 * ξ 0) (a3 := 0) (fun t => by rw [d4_1_p1_0,
-      d4_1_p1_0]; simp [Function.update]; ring) (by ring)
+      (Function.update ξ 3 0)) (a1 := 0) (a2 := 2 * ξ 0) (a3 := 0) (fun t => by
+        rw [d4_1_p1_0, d4_1_p1_0]
+        simp [Function.update]
+        ring) (by ring)
     have p31 : partial2 3 1 tD4_1Y ξ = 4 * (ξ 3 * ξ 1) := p2_poly hd (a0 := partial1 1 tD4_1Y
-      (Function.update ξ 3 0)) (a1 := 0) (a2 := 2 * ξ 1) (a3 := 0) (fun t => by rw [d4_1_p1_1,
-      d4_1_p1_1]; simp [Function.update]; ring) (by ring)
+      (Function.update ξ 3 0)) (a1 := 0) (a2 := 2 * ξ 1) (a3 := 0) (fun t => by
+        rw [d4_1_p1_1, d4_1_p1_1]
+        simp [Function.update]
+        ring) (by ring)
     have p33 : partial2 3 3 tD4_1Y ξ = 2 * (ξ 0 * ξ 0 + ξ 1 * ξ 1 - ξ 5 * ξ 5) := p2_poly hd (a0 :=
-      0) (a1 := 2 * (ξ 0 * ξ 0 + ξ 1 * ξ 1 - ξ 5 * ξ 5)) (a2 := 0) (a3 := 0) (fun t => by rw
-      [d4_1_p1_3]; simp [Function.update]; ring) (by ring)
+      0) (a1 := 2 * (ξ 0 * ξ 0 + ξ 1 * ξ 1 - ξ 5 * ξ 5)) (a2 := 0) (a3 := 0) (fun t => by
+        rw [d4_1_p1_3]
+        simp [Function.update]
+        ring) (by ring)
     have p41 : partial2 4 1 tD4_1Y ξ = -(2 * (4 * (ξ 4 * ξ 1))) := p2_poly hd (a0 := partial1 1
-      tD4_1Y (Function.update ξ 4 0)) (a1 := 0) (a2 := -(4 * ξ 1)) (a3 := 0) (fun t => by rw
-      [d4_1_p1_1, d4_1_p1_1]; simp [Function.update]; ring) (by ring)
+      tD4_1Y (Function.update ξ 4 0)) (a1 := 0) (a2 := -(4 * ξ 1)) (a3 := 0) (fun t => by
+        rw [d4_1_p1_1, d4_1_p1_1]
+        simp [Function.update]
+        ring) (by ring)
     have p44 : partial2 4 4 tD4_1Y ξ = -(4 * (ξ 1 * ξ 1)) := p2_poly hd (a0 := 0) (a1 := -(4 * (ξ 1
-      * ξ 1))) (a2 := 0) (a3 := 0) (fun t => by rw [d4_1_p1_4]; simp [Function.update]; ring) (by
+      * ξ 1))) (a2 := 0) (a3 := 0) (fun t => by
+        rw [d4_1_p1_4]
+        simp [Function.update]
+        ring) (by
       ring)
     have p51 : partial2 5 1 tD4_1Y ξ = 4 * (ξ 5 * ξ 1) := p2_poly hd (a0 := partial1 1 tD4_1Y
-      (Function.update ξ 5 0)) (a1 := 0) (a2 := 2 * ξ 1) (a3 := 0) (fun t => by rw [d4_1_p1_1,
-      d4_1_p1_1]; simp [Function.update]; ring) (by ring)
+      (Function.update ξ 5 0)) (a1 := 0) (a2 := 2 * ξ 1) (a3 := 0) (fun t => by
+        rw [d4_1_p1_1, d4_1_p1_1]
+        simp [Function.update]
+        ring) (by ring)
     have p52 : partial2 5 2 tD4_1Y ξ = 4 * (ξ 5 * ξ 2) := p2_poly hd (a0 := partial1 2 tD4_1Y
-      (Function.update ξ 5 0)) (a1 := 0) (a2 := 2 * ξ 2) (a3 := 0) (fun t => by rw [d4_1_p1_2,
-      d4_1_p1_2]; simp [Function.update]; ring) (by ring)
+      (Function.update ξ 5 0)) (a1 := 0) (a2 := 2 * ξ 2) (a3 := 0) (fun t => by
+        rw [d4_1_p1_2, d4_1_p1_2]
+        simp [Function.update]
+        ring) (by ring)
     have p53 : partial2 5 3 tD4_1Y ξ = -(4 * (ξ 5 * ξ 3)) := p2_poly hd (a0 := partial1 3 tD4_1Y
-      (Function.update ξ 5 0)) (a1 := 0) (a2 := -(2 * ξ 3)) (a3 := 0) (fun t => by rw [d4_1_p1_3,
-      d4_1_p1_3]; simp [Function.update]; ring) (by ring)
+      (Function.update ξ 5 0)) (a1 := 0) (a2 := -(2 * ξ 3)) (a3 := 0) (fun t => by
+        rw [d4_1_p1_3, d4_1_p1_3]
+        simp [Function.update]
+        ring) (by ring)
     have p55 : partial2 5 5 tD4_1Y ξ = 2 * (ξ 1 * ξ 1 + ξ 2 * ξ 2 - ξ 3 * ξ 3) := p2_poly hd (a0 :=
-      0) (a1 := 2 * (ξ 1 * ξ 1 + ξ 2 * ξ 2 - ξ 3 * ξ 3)) (a2 := 0) (a3 := 0) (fun t => by rw
-      [d4_1_p1_5]; simp [Function.update]; ring) (by ring)
+      0) (a1 := 2 * (ξ 1 * ξ 1 + ξ 2 * ξ 2 - ξ 3 * ξ 3)) (a2 := 0) (a3 := 0) (fun t => by
+        rw [d4_1_p1_5]
+        simp [Function.update]
+        ring) (by ring)
     have z32 : partial2 2 3 tD4_1Y ξ = 0 := p2_zero hd (fun t => by rw [d4_1_p1_3, d4_1_p1_3]; simp
       [Function.update])
     have z40 : partial2 0 4 tD4_1Y ξ = 0 := p2_zero hd (fun t => by rw [d4_1_p1_4, d4_1_p1_4]; simp
@@ -1402,7 +1633,7 @@ theorem mkD4Jet1_encl {box : SBox56} {b : CBox6} (hb : SBoxOk box b) :
       [Function.update])
     fin_cases i <;> fin_cases j <;>
       (simp only [SBoxA.get] at hi hj; dsimp only [mkD4Jet1, SJet56.getE, SHess6.get];
-       simp only [bool_casesOn_eq_ite, hi, hj, Bool.and_self, ↓reduceIte, Option.getD_some,
+       simp only [bool_casesOn_eq_ite, hi, hj, Bool.and_self, Option.getD_some,
          siSubK_eq, siAddK_eq, siMul56K_eq, siDblK_eq, siNegK_eq, siQuadK_eq,
          Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk])
     · rw [p00]; exact siMem_dbl' (siMem_add (siMem_sub (hx 1) (hx 2)) (hx 3))
@@ -1412,8 +1643,9 @@ theorem mkD4Jet1_encl {box : SBox56} {b : CBox6} (hb : SBoxOk box b) :
     · rw [hsw 0 4, z40]; exact siMem_zero
     · rw [hsw 0 5, z50]; exact siMem_zero
     · rw [hsw 1 0, p10]; exact q4_mem (hy 1) (hy 0)
-    · rw [p11]; exact siMem_sub (siMem_dbl' (siMem_sub (siMem_sub (hp.u1b ξ hξ) (hx 1)) (hx 4)))
-      (siMem_quad (siMem_dbl' (hx 1)))
+    · rw [p11]
+      exact siMem_sub (siMem_dbl' (siMem_sub (siMem_sub (hp.u1b ξ hξ) (hx 1)) (hx 4)))
+        (siMem_quad (siMem_dbl' (hx 1)))
     · rw [p21]; exact q4_mem (hy 2) (hy 1)
     · rw [p31]; exact q4_mem (hy 3) (hy 1)
     · rw [p41]; exact siMem_neg (siMem_dbl' (q4_mem (hy 4) (hy 1)))
@@ -1458,29 +1690,29 @@ theorem mkD4Jet2_encl {box : SBox56} {b : CBox6} (hb : SBoxOk box b) :
       exact ⟨fun ha => by simp [ha], fun ha => by simp [ha], fun ha => by simp [ha]⟩ }
   · intro i hi; fin_cases i
     · change box.a.a0 = true at hi; rw [show (⟨0, by decide⟩ : Fin 6) = 0 from rfl, d4_2_p1_0]
-      dsimp only [mkD4Jet2, SJet56.getG, SVec6.get]; simp only [bool_casesOn_eq_ite, hi, ↓reduceIte,
+      dsimp only [mkD4Jet2, SJet56.getG, SVec6.get]; simp only [hi,
         siSubK_eq, siAddK_eq, siMul56K_eq, siDblK_eq]
       exact siMem_dbl' (siMem_mul56 (hc 0) (siMem_add (siMem_sub (hcx 2) (hcx 1)) (hcx 3)))
     · change box.a.a1 = true at hi; rw [show (⟨1, by decide⟩ : Fin 6) = 1 from rfl, d4_2_p1_1]
-      dsimp only [mkD4Jet2, SJet56.getG, SVec6.get]; simp only [bool_casesOn_eq_ite, hi, ↓reduceIte,
+      dsimp only [mkD4Jet2, SJet56.getG, SVec6.get]; simp only [hi,
         siSubK_eq, siAddK_eq, siMul56K_eq, siDblK_eq]
       exact siMem_dbl' (siMem_mul56 (hc 1) (siMem_add (siMem_sub (hcx 2) (hcx 0)) (hcx 4)))
     · change box.a.a2 = true at hi; rw [show (⟨2, by decide⟩ : Fin 6) = 2 from rfl, d4_2_p1_2]
-      dsimp only [mkD4Jet2, SJet56.getG, SVec6.get]; simp only [bool_casesOn_eq_ite, hi, ↓reduceIte,
+      dsimp only [mkD4Jet2, SJet56.getG, SVec6.get]; simp only [hi,
         siSubK_eq, siAddK_eq, siMul56K_eq, siDblK_eq]
       convert siMem_dbl' (siMem_mul56 (hc 2) (siMem_sub (siMem_sub (siMem_add (siMem_add (hcx 0)
         (hcx 1)) (siMem_add (hcx 3) (hcx 4))) (siMem_dbl' (hcx 2))) (siMem_dbl' (hcx 5)))) using 1
     · change box.a.a3 = true at hi; rw [show (⟨3, by decide⟩ : Fin 6) = 3 from rfl, d4_2_p1_3]
-      dsimp only [mkD4Jet2, SJet56.getG, SVec6.get]; simp only [bool_casesOn_eq_ite, hi, ↓reduceIte,
+      dsimp only [mkD4Jet2, SJet56.getG, SVec6.get]; simp only [hi,
         siMul56K_eq, siDblK_eq]
       exact siMem_dbl' (siMem_mul56 (hc 3) hp.a2c)
     · change box.a.a4 = true at hi; rw [show (⟨4, by decide⟩ : Fin 6) = 4 from rfl, d4_2_p1_4]
-      dsimp only [mkD4Jet2, SJet56.getG, SVec6.get]; simp only [bool_casesOn_eq_ite, hi, ↓reduceIte,
+      dsimp only [mkD4Jet2, SJet56.getG, SVec6.get]; simp only [hi,
         siMul56K_eq, siDblK_eq]
       exact siMem_dbl' (siMem_mul56 (hc 4) hp.a1c)
     · change box.a.a5 = true at hi; rw [show (⟨5, by decide⟩ : Fin 6) = 5 from rfl, d4_2_p1_5]
-      dsimp only [mkD4Jet2, SJet56.getG, SVec6.get]; simp only [bool_casesOn_eq_ite, hi, ↓reduceIte,
-        siNegK_eq, siMul56K_eq, siQuadK_eq, siDblK_eq]
+      dsimp only [mkD4Jet2, SJet56.getG, SVec6.get]; simp only [hi,
+        siNegK_eq, siMul56K_eq, siQuadK_eq]
       exact siMem_neg (siMem_quad (siMem_mul56 (hc 5) (hcx 2)))
   · intro i j hi hj ξ hξ
     have hd := contDiffAt_tD4_2Y ξ
@@ -1489,51 +1721,83 @@ theorem mkD4Jet2_encl {box : SBox56} {b : CBox6} (hb : SBoxOk box b) :
     have hsw : ∀ a b : Fin 6, partial2 b a tD4_2Y ξ = partial2 a b tD4_2Y ξ := fun a b =>
       partial2_comm hd a b
     have p00 : partial2 0 0 tD4_2Y ξ = 2 * (ξ 2 * ξ 2 - ξ 1 * ξ 1 + ξ 3 * ξ 3) := p2_poly hd (a0 :=
-      0) (a1 := 2 * (ξ 2 * ξ 2 - ξ 1 * ξ 1 + ξ 3 * ξ 3)) (a2 := 0) (a3 := 0) (fun t => by rw
-      [d4_2_p1_0]; simp [Function.update]; ring) (by ring)
+      0) (a1 := 2 * (ξ 2 * ξ 2 - ξ 1 * ξ 1 + ξ 3 * ξ 3)) (a2 := 0) (a3 := 0) (fun t => by
+        rw [d4_2_p1_0]
+        simp [Function.update]
+        ring) (by ring)
     have p10 : partial2 1 0 tD4_2Y ξ = -(4 * (ξ 1 * ξ 0)) := p2_poly hd (a0 := partial1 0 tD4_2Y
-      (Function.update ξ 1 0)) (a1 := 0) (a2 := -(2 * ξ 0)) (a3 := 0) (fun t => by rw [d4_2_p1_0,
-      d4_2_p1_0]; simp [Function.update]; ring) (by ring)
+      (Function.update ξ 1 0)) (a1 := 0) (a2 := -(2 * ξ 0)) (a3 := 0) (fun t => by
+        rw [d4_2_p1_0, d4_2_p1_0]
+        simp [Function.update]
+        ring) (by ring)
     have p11 : partial2 1 1 tD4_2Y ξ = 2 * (ξ 2 * ξ 2 - ξ 0 * ξ 0 + ξ 4 * ξ 4) := p2_poly hd (a0 :=
-      0) (a1 := 2 * (ξ 2 * ξ 2 - ξ 0 * ξ 0 + ξ 4 * ξ 4)) (a2 := 0) (a3 := 0) (fun t => by rw
-      [d4_2_p1_1]; simp [Function.update]; ring) (by ring)
+      0) (a1 := 2 * (ξ 2 * ξ 2 - ξ 0 * ξ 0 + ξ 4 * ξ 4)) (a2 := 0) (a3 := 0) (fun t => by
+        rw [d4_2_p1_1]
+        simp [Function.update]
+        ring) (by ring)
     have p20 : partial2 2 0 tD4_2Y ξ = 4 * (ξ 2 * ξ 0) := p2_poly hd (a0 := partial1 0 tD4_2Y
-      (Function.update ξ 2 0)) (a1 := 0) (a2 := 2 * ξ 0) (a3 := 0) (fun t => by rw [d4_2_p1_0,
-      d4_2_p1_0]; simp [Function.update]; ring) (by ring)
+      (Function.update ξ 2 0)) (a1 := 0) (a2 := 2 * ξ 0) (a3 := 0) (fun t => by
+        rw [d4_2_p1_0, d4_2_p1_0]
+        simp [Function.update]
+        ring) (by ring)
     have p21 : partial2 2 1 tD4_2Y ξ = 4 * (ξ 2 * ξ 1) := p2_poly hd (a0 := partial1 1 tD4_2Y
-      (Function.update ξ 2 0)) (a1 := 0) (a2 := 2 * ξ 1) (a3 := 0) (fun t => by rw [d4_2_p1_1,
-      d4_2_p1_1]; simp [Function.update]; ring) (by ring)
+      (Function.update ξ 2 0)) (a1 := 0) (a2 := 2 * ξ 1) (a3 := 0) (fun t => by
+        rw [d4_2_p1_1, d4_2_p1_1]
+        simp [Function.update]
+        ring) (by ring)
     have p22 : partial2 2 2 tD4_2Y ξ = 2 * (ξ 0 * ξ 0 + ξ 1 * ξ 1 - ξ 2 * ξ 2 - ξ 5 * ξ 5 + (ξ 3 * ξ
       3 + ξ 4 * ξ 4) - ξ 2 * ξ 2 - ξ 5 * ξ 5) - 4 * (2 * (ξ 2 * ξ 2)) :=
       p2_poly hd (a0 := 0) (a1 := 2 * (ξ 0 * ξ 0 + ξ 1 * ξ 1 + ξ 3 * ξ 3 + ξ 4 * ξ 4 - 2 * (ξ 5 * ξ
-        5))) (a2 := 0) (a3 := -4) (fun t => by rw [d4_2_p1_2]; simp [Function.update]; ring) (by
+        5))) (a2 := 0) (a3 := -4) (fun t => by
+          rw [d4_2_p1_2]
+          simp [Function.update]
+          ring) (by
         ring)
     have p30 : partial2 3 0 tD4_2Y ξ = 4 * (ξ 3 * ξ 0) := p2_poly hd (a0 := partial1 0 tD4_2Y
-      (Function.update ξ 3 0)) (a1 := 0) (a2 := 2 * ξ 0) (a3 := 0) (fun t => by rw [d4_2_p1_0,
-      d4_2_p1_0]; simp [Function.update]; ring) (by ring)
+      (Function.update ξ 3 0)) (a1 := 0) (a2 := 2 * ξ 0) (a3 := 0) (fun t => by
+        rw [d4_2_p1_0, d4_2_p1_0]
+        simp [Function.update]
+        ring) (by ring)
     have p32 : partial2 3 2 tD4_2Y ξ = 4 * (ξ 3 * ξ 2) := p2_poly hd (a0 := partial1 2 tD4_2Y
-      (Function.update ξ 3 0)) (a1 := 0) (a2 := 2 * ξ 2) (a3 := 0) (fun t => by rw [d4_2_p1_2,
-      d4_2_p1_2]; simp [Function.update]; ring) (by ring)
+      (Function.update ξ 3 0)) (a1 := 0) (a2 := 2 * ξ 2) (a3 := 0) (fun t => by
+        rw [d4_2_p1_2, d4_2_p1_2]
+        simp [Function.update]
+        ring) (by ring)
     have p33 : partial2 3 3 tD4_2Y ξ = 2 * (ξ 0 * ξ 0 + ξ 2 * ξ 2 - ξ 4 * ξ 4) := p2_poly hd (a0 :=
-      0) (a1 := 2 * (ξ 0 * ξ 0 + ξ 2 * ξ 2 - ξ 4 * ξ 4)) (a2 := 0) (a3 := 0) (fun t => by rw
-      [d4_2_p1_3]; simp [Function.update]; ring) (by ring)
+      0) (a1 := 2 * (ξ 0 * ξ 0 + ξ 2 * ξ 2 - ξ 4 * ξ 4)) (a2 := 0) (a3 := 0) (fun t => by
+        rw [d4_2_p1_3]
+        simp [Function.update]
+        ring) (by ring)
     have p41 : partial2 4 1 tD4_2Y ξ = 4 * (ξ 4 * ξ 1) := p2_poly hd (a0 := partial1 1 tD4_2Y
-      (Function.update ξ 4 0)) (a1 := 0) (a2 := 2 * ξ 1) (a3 := 0) (fun t => by rw [d4_2_p1_1,
-      d4_2_p1_1]; simp [Function.update]; ring) (by ring)
+      (Function.update ξ 4 0)) (a1 := 0) (a2 := 2 * ξ 1) (a3 := 0) (fun t => by
+        rw [d4_2_p1_1, d4_2_p1_1]
+        simp [Function.update]
+        ring) (by ring)
     have p42 : partial2 4 2 tD4_2Y ξ = 4 * (ξ 4 * ξ 2) := p2_poly hd (a0 := partial1 2 tD4_2Y
-      (Function.update ξ 4 0)) (a1 := 0) (a2 := 2 * ξ 2) (a3 := 0) (fun t => by rw [d4_2_p1_2,
-      d4_2_p1_2]; simp [Function.update]; ring) (by ring)
+      (Function.update ξ 4 0)) (a1 := 0) (a2 := 2 * ξ 2) (a3 := 0) (fun t => by
+        rw [d4_2_p1_2, d4_2_p1_2]
+        simp [Function.update]
+        ring) (by ring)
     have p43 : partial2 4 3 tD4_2Y ξ = -(4 * (ξ 4 * ξ 3)) := p2_poly hd (a0 := partial1 3 tD4_2Y
-      (Function.update ξ 4 0)) (a1 := 0) (a2 := -(2 * ξ 3)) (a3 := 0) (fun t => by rw [d4_2_p1_3,
-      d4_2_p1_3]; simp [Function.update]; ring) (by ring)
+      (Function.update ξ 4 0)) (a1 := 0) (a2 := -(2 * ξ 3)) (a3 := 0) (fun t => by
+        rw [d4_2_p1_3, d4_2_p1_3]
+        simp [Function.update]
+        ring) (by ring)
     have p44 : partial2 4 4 tD4_2Y ξ = 2 * (ξ 1 * ξ 1 + ξ 2 * ξ 2 - ξ 3 * ξ 3) := p2_poly hd (a0 :=
-      0) (a1 := 2 * (ξ 1 * ξ 1 + ξ 2 * ξ 2 - ξ 3 * ξ 3)) (a2 := 0) (a3 := 0) (fun t => by rw
-      [d4_2_p1_4]; simp [Function.update]; ring) (by ring)
+      0) (a1 := 2 * (ξ 1 * ξ 1 + ξ 2 * ξ 2 - ξ 3 * ξ 3)) (a2 := 0) (a3 := 0) (fun t => by
+        rw [d4_2_p1_4]
+        simp [Function.update]
+        ring) (by ring)
     have p52 : partial2 5 2 tD4_2Y ξ = -(2 * (4 * (ξ 5 * ξ 2))) := p2_poly hd (a0 := partial1 2
-      tD4_2Y (Function.update ξ 5 0)) (a1 := 0) (a2 := -(4 * ξ 2)) (a3 := 0) (fun t => by rw
-      [d4_2_p1_2, d4_2_p1_2]; simp [Function.update]; ring) (by ring)
+      tD4_2Y (Function.update ξ 5 0)) (a1 := 0) (a2 := -(4 * ξ 2)) (a3 := 0) (fun t => by
+        rw [d4_2_p1_2, d4_2_p1_2]
+        simp [Function.update]
+        ring) (by ring)
     have p55 : partial2 5 5 tD4_2Y ξ = -(4 * (ξ 2 * ξ 2)) := p2_poly hd (a0 := 0) (a1 := -(4 * (ξ 2
-      * ξ 2))) (a2 := 0) (a3 := 0) (fun t => by rw [d4_2_p1_5]; simp [Function.update]; ring) (by
+      * ξ 2))) (a2 := 0) (a3 := 0) (fun t => by
+        rw [d4_2_p1_5]
+        simp [Function.update]
+        ring) (by
       ring)
     have z31 : partial2 1 3 tD4_2Y ξ = 0 := p2_zero hd (fun t => by rw [d4_2_p1_3, d4_2_p1_3]; simp
       [Function.update])
@@ -1549,7 +1813,7 @@ theorem mkD4Jet2_encl {box : SBox56} {b : CBox6} (hb : SBoxOk box b) :
       [Function.update])
     fin_cases i <;> fin_cases j <;>
       (simp only [SBoxA.get] at hi hj; dsimp only [mkD4Jet2, SJet56.getE, SHess6.get];
-       simp only [bool_casesOn_eq_ite, hi, hj, Bool.and_self, ↓reduceIte, Option.getD_some,
+       simp only [bool_casesOn_eq_ite, hi, hj, Bool.and_self, Option.getD_some,
          siSubK_eq, siAddK_eq, siMul56K_eq, siDblK_eq, siNegK_eq, siQuadK_eq,
          Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk])
     · rw [p00]; exact siMem_dbl' (siMem_add (siMem_sub (hx 2) (hx 1)) (hx 3))
@@ -1566,8 +1830,9 @@ theorem mkD4Jet2_encl {box : SBox56} {b : CBox6} (hb : SBoxOk box b) :
     · rw [hsw 1 5, z51]; exact siMem_zero
     · rw [hsw 2 0, p20]; exact q4_mem (hy 2) (hy 0)
     · rw [hsw 2 1, p21]; exact q4_mem (hy 2) (hy 1)
-    · rw [p22]; exact siMem_sub (siMem_dbl' (siMem_sub (siMem_sub (hp.u2b ξ hξ) (hx 2)) (hx 5)))
-      (siMem_quad (siMem_dbl' (hx 2)))
+    · rw [p22]
+      exact siMem_sub (siMem_dbl' (siMem_sub (siMem_sub (hp.u2b ξ hξ) (hx 2)) (hx 5)))
+        (siMem_quad (siMem_dbl' (hx 2)))
     · rw [p32]; exact q4_mem (hy 3) (hy 2)
     · rw [p42]; exact q4_mem (hy 4) (hy 2)
     · rw [p52]; exact siMem_neg (siMem_dbl' (q4_mem (hy 5) (hy 2)))
@@ -1615,7 +1880,7 @@ theorem tetraMulAff0K_eq (box : SBox56) (av s : SI) (B : SJet56) :
   | full bv bg be =>
     rcases be with ⟨r012, r3, r4, r5⟩
     simp only [tetraMulAff0K, sMulJetS56, sMulG56, sMulFullH, sMulE56, sVB56Spec, sPB56K_eq_spec,
-      sPB56_eq, gradSum56, wAbs,
+      gradSum56, wAbs,
       sHessZero, sRow012Zero, sRow3Zero, sRow4Zero, sRow5Zero, Option.getD_none,
         bool_casesOn_eq_ite,
       wAbsK_eq, natCeilShift56K_eq, siInflateK_eq, siMul56K_eq, siAddK_eq,
@@ -1623,7 +1888,7 @@ theorem tetraMulAff0K_eq (box : SBox56) (av s : SI) (B : SJet56) :
     simp only [at_siMul56_comm s (sPB56Spec box _).p0, at_siMul56_comm s (sPB56Spec box _).p1,
       at_siMul56_comm s (sPB56Spec box _).p2, at_siMul56_comm s (sPB56Spec box _).p3,
       at_siMul56_comm s (sPB56Spec box _).p4, at_siMul56_comm s (sPB56Spec box _).p5]
-    cases r3 <;> cases r4 <;> cases r5 <;> simp [option_casesOn_eq_match]
+    cases r3 <;> cases r4 <;> cases r5 <;> simp
 
 theorem tetraMulAff1K_eq (box : SBox56) (av s : SI) (B : SJet56) :
     tetraMulAff1K box av s B = sMulJetS56 box (.lin av ⟨.zero, s, .zero, .zero, .zero, .zero⟩) B :=
@@ -1640,7 +1905,7 @@ theorem tetraMulAff1K_eq (box : SBox56) (av s : SI) (B : SJet56) :
   | full bv bg be =>
     rcases be with ⟨r012, r3, r4, r5⟩
     simp only [tetraMulAff1K, sMulJetS56, sMulG56, sMulFullH, sMulE56, sVB56Spec, sPB56K_eq_spec,
-      sPB56_eq, gradSum56, wAbs,
+      gradSum56, wAbs,
       sHessZero, sRow012Zero, sRow3Zero, sRow4Zero, sRow5Zero, Option.getD_none,
         bool_casesOn_eq_ite,
       wAbsK_eq, natCeilShift56K_eq, siInflateK_eq, siMul56K_eq, siAddK_eq,
@@ -1649,7 +1914,7 @@ theorem tetraMulAff1K_eq (box : SBox56) (av s : SI) (B : SJet56) :
     simp only [at_siMul56_comm s (sPB56Spec box _).p0, at_siMul56_comm s (sPB56Spec box _).p1,
       at_siMul56_comm s (sPB56Spec box _).p2, at_siMul56_comm s (sPB56Spec box _).p3,
       at_siMul56_comm s (sPB56Spec box _).p4, at_siMul56_comm s (sPB56Spec box _).p5]
-    cases r3 <;> cases r4 <;> cases r5 <;> simp [option_casesOn_eq_match]
+    cases r3 <;> cases r4 <;> cases r5 <;> simp
 
 theorem tetraMulAff2K_eq (box : SBox56) (av s : SI) (B : SJet56) :
     tetraMulAff2K box av s B = sMulJetS56 box (.lin av ⟨.zero, .zero, s, .zero, .zero, .zero⟩) B :=
@@ -1666,7 +1931,7 @@ theorem tetraMulAff2K_eq (box : SBox56) (av s : SI) (B : SJet56) :
   | full bv bg be =>
     rcases be with ⟨r012, r3, r4, r5⟩
     simp only [tetraMulAff2K, sMulJetS56, sMulG56, sMulFullH, sMulE56, sVB56Spec, sPB56K_eq_spec,
-      sPB56_eq, gradSum56, wAbs,
+      gradSum56, wAbs,
       sHessZero, sRow012Zero, sRow3Zero, sRow4Zero, sRow5Zero, Option.getD_none,
         bool_casesOn_eq_ite,
       wAbsK_eq, natCeilShift56K_eq, siInflateK_eq, siMul56K_eq, siAddK_eq,
@@ -1675,7 +1940,7 @@ theorem tetraMulAff2K_eq (box : SBox56) (av s : SI) (B : SJet56) :
     simp only [at_siMul56_comm s (sPB56Spec box _).p0, at_siMul56_comm s (sPB56Spec box _).p1,
       at_siMul56_comm s (sPB56Spec box _).p2, at_siMul56_comm s (sPB56Spec box _).p3,
       at_siMul56_comm s (sPB56Spec box _).p4, at_siMul56_comm s (sPB56Spec box _).p5]
-    cases r3 <;> cases r4 <;> cases r5 <;> simp [option_casesOn_eq_match]
+    cases r3 <;> cases r4 <;> cases r5 <;> simp
 
 private abbrev at_arctan_shift_lo := @AnalyticBase56.arctan_shift_lo
 private abbrev at_arctan_shift_hi := @AnalyticBase56.arctan_shift_hi

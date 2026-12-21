@@ -26,7 +26,6 @@ Stage M3.4: Mirror Reversal & Partial/Archive Isomorphism Soundness
 
 namespace Kepler.Graphs.StaticCert
 
-open Classical
 open Kepler.Text
 open Kepler.Assembly
 open Kepler.Graphs
@@ -305,8 +304,9 @@ theorem HL_rev_faceMap_apply {L : fgraph ℕ} (hL : GoodList L) (hUniq : AllUniq
     have hposR : 0 < F.reverse.length := by simpa using hpos
     have hres_idx : (if i = F.reverse.length - 1 then (listPairs F.reverse).headD d
         else (listPairs F.reverse).getD (i + 1) d) =
-        (listPairs F.reverse)[(i + 1) % F.reverse.length]'(by rw [listPairs_length]; exact
-          Nat.mod_lt _ hposR) := by
+        (listPairs F.reverse)[(i + 1) % F.reverse.length]'(by
+          rw [listPairs_length]
+          exact Nat.mod_lt _ hposR) := by
       by_cases hlast : i = F.reverse.length - 1
       · rw [ite_eq_left hlast, List.headD_eq_head?, List.head?_eq_getElem?,
           List.getElem?_eq_getElem (by rw [listPairs_length]; exact hposR)]
@@ -369,9 +369,10 @@ theorem HL_rev_nodeMap {L : fgraph ℕ} (hL : GoodList L) (hUniq : AllUniq L) :
   simp only [Equiv.Perm.mul_apply, hplain]
   exact (nodeMap_symm_eq_faceMap_edgeMap_HL hL d).symm
 
-private theorem orbitMap_symm_eq {α : Type*} [DecidableEq α] {p : Equiv.Perm α} {S : Finset α}
+private theorem orbitMap_symm_eq {α : Type*} {p : Equiv.Perm α} {S : Finset α}
     (hp : ∀ a, a ∉ S → p a = a) (x : α) :
     orbitMap p.symm x = orbitMap p x := by
+  classical
   have hfin : (orbitMap p x).Finite := by
     by_cases hx : x ∈ S
     · refine S.finite_toSet.subset ?_
@@ -443,7 +444,7 @@ private theorem orbitMap_symm_eq {α : Type*} [DecidableEq α] {p : Equiv.Perm �
 
 theorem HL_rev_node_eq {L : fgraph ℕ} (hL : GoodList L) (hUniq : AllUniq L) (d : ℕ × ℕ) :
     (HL (L.map List.reverse) (goodList_reverse hL)).node d = (HL L hL).node d := by
-  show orbitMap (HL (L.map List.reverse) (goodList_reverse hL)).nodeMap d = orbitMap (HL L
+  change orbitMap (HL (L.map List.reverse) (goodList_reverse hL)).nodeMap d = orbitMap (HL L
     hL).nodeMap d
   rw [HL_rev_nodeMap hL hUniq]
   exact orbitMap_symm_eq (HL L hL).nodeMap_permutes d
@@ -451,7 +452,7 @@ theorem HL_rev_node_eq {L : fgraph ℕ} (hL : GoodList L) (hUniq : AllUniq L) (d
 theorem HL_rev_face_eq {L : fgraph ℕ} (hL : GoodList L) (hUniq : AllUniq L) (d : ℕ × ℕ) :
     (HL (L.map List.reverse) (goodList_reverse hL)).face d =
       (HL L hL).edgeMap '' (HL L hL).face ((HL L hL).edgeMap d) := by
-  show orbitMap (HL (L.map List.reverse) (goodList_reverse hL)).faceMap d = _
+  change orbitMap (HL (L.map List.reverse) (goodList_reverse hL)).faceMap d = _
   rw [HL_rev_faceMap hL hUniq]
   have he_sq : ∀ x, (HL L hL).edgeMap ((HL L hL).edgeMap x) = x := fun x => by
     have hp := congrArg (fun p : Equiv.Perm (ℕ × ℕ) => p x) (plain_HL hL)
@@ -619,7 +620,7 @@ theorem staticIsRestricted_reverse {L : fgraph ℕ} (hL : GoodList L) (hUniq : A
           have hp := congrArg (fun p : Equiv.Perm (ℕ × ℕ) => p d) (plain_HL hL)
           simpa [Equiv.Perm.mul_apply] using hp
         exact ⟨H1.edgeMap d, hed, by
-          show H2.face (H1.edgeMap d) = H1.edgeMap '' H1.face d
+          change H2.face (H1.edgeMap d) = H1.edgeMap '' H1.face d
           rw [HL_rev_face_eq hL hUniq, he_sq]⟩
     rw [himg]
     have hinj : Set.InjOn (fun F : Set (ℕ × ℕ) => H1.edgeMap '' F) H1.faceSet :=
@@ -700,7 +701,7 @@ theorem staticIsRestricted_reverse {L : fgraph ℕ} (hL : GoodList L) (hUniq : A
     exact hRest.2.2.2.2.2.2.2.1 d (hdarts ▸ hd) hfix'
   · -- `3 ≤ (H2.face d).ncard`
     intro d hd
-    show 3 ≤ (H2.face d).ncard
+    change 3 ≤ (H2.face d).ncard
     rw [HL_rev_face_eq hL hUniq, (Set.injOn_of_injective H1.edgeMap.injective).ncard_image]
     exact hRest.2.2.2.2.2.2.2.2 _ (H1.edgeMap_permutes.apply_mem (hdarts ▸ hd))
 
@@ -779,18 +780,30 @@ theorem tameTightS7_fgraph_reverse {L : fgraph ℕ} (ht : tameTightS7_fgraph L) 
         w := by
         congr 1; ext f; simp [Function.comp]
       rw [hmap]; exact hA2 v ((hverts_mem v).mp hv) he0
-    · intro v hv hty; rw [hvtype] at hty; rw [hfilt_sum v w (fun n => Nat.beq n 3)]; exact hA3 v
-      ((hverts_mem v).mp hv) hty
-    · intro v hv hty; rw [hvtype] at hty; rw [hfilt_sum v w (fun n => Nat.beq n 3)]; exact hT1 v
-      ((hverts_mem v).mp hv) hty
-    · intro v hv hty; rw [hvtype] at hty; rw [hfilt_sum v w (fun n => Nat.beq n 3)]; exact hT2 v
-      ((hverts_mem v).mp hv) hty
-    · intro v hv hty; rw [hvtype] at hty; rw [hfilt_sum v w (fun n => Nat.ble n 4)]; exact hQ1 v
-      ((hverts_mem v).mp hv) hty
-    · intro v hv hty; rw [hvtype] at hty; rw [hfilt_sum v w (fun n => Nat.ble n 4)]; exact hQ2 v
-      ((hverts_mem v).mp hv) hty
-    · intro v hv hty; rw [hvtype] at hty; rw [hfilt_sum v w (fun n => Nat.ble n 4)]; exact hQ3 v
-      ((hverts_mem v).mp hv) hty
+    · intro v hv hty
+      rw [hvtype] at hty
+      rw [hfilt_sum v w (fun n => Nat.beq n 3)]
+      exact hA3 v ((hverts_mem v).mp hv) hty
+    · intro v hv hty
+      rw [hvtype] at hty
+      rw [hfilt_sum v w (fun n => Nat.beq n 3)]
+      exact hT1 v ((hverts_mem v).mp hv) hty
+    · intro v hv hty
+      rw [hvtype] at hty
+      rw [hfilt_sum v w (fun n => Nat.beq n 3)]
+      exact hT2 v ((hverts_mem v).mp hv) hty
+    · intro v hv hty
+      rw [hvtype] at hty
+      rw [hfilt_sum v w (fun n => Nat.ble n 4)]
+      exact hQ1 v ((hverts_mem v).mp hv) hty
+    · intro v hv hty
+      rw [hvtype] at hty
+      rw [hfilt_sum v w (fun n => Nat.ble n 4)]
+      exact hQ2 v ((hverts_mem v).mp hv) hty
+    · intro v hv hty
+      rw [hvtype] at hty
+      rw [hfilt_sum v w (fun n => Nat.ble n 4)]
+      exact hQ3 v ((hverts_mem v).mp hv) hty
     · intro v hv; rw [htri, hquad, hpent, hhex, hfacesAt, List.map_map]
       have hmap : ((facesAtF L v).map ((fun f => w f.reverse) ∘ List.reverse)) = (facesAtF L v).map
         w := by
@@ -806,8 +819,8 @@ theorem iso_fgraph_reverse_left {L a : fgraph ℕ} (h : iso_fgraph (L.map List.r
   have hrev : iso_fgraph L (L.map List.reverse) := by
     refine ⟨id, Or.inr ⟨⟨?_, ?_⟩, Set.injOn_id _⟩⟩
     · intro F hF
-      exact ⟨F.reverse.reverse, ⟨F.reverse, List.mem_map_of_mem hF, rfl⟩, by simpa using cong_refl
-        F⟩
+      exact ⟨F.reverse.reverse, ⟨F.reverse, List.mem_map_of_mem hF, rfl⟩, by
+        simpa using cong_refl F⟩
     · rintro F' ⟨F0, hF0, rfl⟩
       obtain ⟨F, hFL, rfl⟩ := List.mem_map.mp hF0
       exact ⟨F, hFL, by simpa using cong_refl F⟩
@@ -944,7 +957,7 @@ private theorem testBit_add_pow2 {mask x y : ℕ} (h0 : (mask / 2 ^ x) % 2 = 0) 
         rw [← pow_succ', ← pow_add]; congr 1; omega
       have hpos : 0 < 2 ^ y := Nat.pos_of_ne_zero (by positivity)
       rw [hpow, Nat.add_mul_div_left _ _ hpos, Nat.add_mul_mod_self_left]
-    · -- `x < y`: since `(mask / 2^x) % 2 = 0`, adding `2^x` does not carry past bit `x`, so `(mask + 2^x) / 2^y = mask / 2^y`!
+    · -- For x < y, adding 2^x does not carry past bit x.
       have hdiv_eq : (mask + 2 ^ x) / 2 ^ y = mask / 2 ^ y := by
         have hpos_x : 0 < 2 ^ x := Nat.pos_of_ne_zero (by positivity)
         have hpow : 2 ^ y = 2 ^ x * (2 * 2 ^ (y - x - 1)) := by
@@ -984,7 +997,6 @@ theorem natNodupMaskLt_sound {n mask : ℕ} {xs : List ℕ}
           | k + 16 => simp [pow2_16]
         have hx0 : (mask / 2 ^ x) % 2 = 0 := by
           have hne1 : (mask / 2 ^ x) % 2 ≠ 1 := fun h1 => hbit (by
-            show Nat.beq (Nat.mod (Nat.div mask (pow2_16 x)) 2) 1 = true
             rw [hpow_eq]; exact Nat.beq_eq.mpr h1)
           have hlt2 : (mask / 2 ^ x) % 2 < 2 := Nat.mod_lt _ (by omega)
           omega
@@ -1087,7 +1099,8 @@ private theorem list_sum_map_eq_of_bijection {α : Type*} (f : α → ℕ)
       rfl
   rw [hlist_sum xs₁, hlist_sum xs₂]
   let eFin : Fin xs₁.length → Fin xs₂.length := fun i =>
-    ⟨fm[i.val]'(by omega), by have := hfm_lt _ (List.getElem_mem (by omega : i.val < fm.length));
+    ⟨fm[i.val]'(by omega), by
+      have hbound := hfm_lt _ (List.getElem_mem (by omega : i.val < fm.length))
       omega⟩
   have hinj : Function.Injective eFin := fun a b hab =>
     Fin.ext ((List.Nodup.getElem_inj_iff hfm_nd).mp (congrArg Fin.val hab))
@@ -1292,7 +1305,8 @@ private theorem embeds_of_checkPeelIso_false {P₁ P₂ : PeelState} {perm fmF f
       have ha_lt := hemb.finals_verts _ (List.getElem_mem hi) a ha
       have hb_lt := hemb.finals_verts _ (List.getElem_mem hi) b hb
       rw [← hinv_left a ha_lt, ← hinv_left b hb_lt, hab]
-    finals_ne_nil := fun h => hemb.finals_ne_nil (List.eq_nil_of_length_eq_zero (by rw [D.hnf, h];
+    finals_ne_nil := fun h => hemb.finals_ne_nil (List.eq_nil_of_length_eq_zero (by
+      rw [D.hnf, h]
       rfl))
     finals_in_L := fun f₂ hf₂ => by
       obtain ⟨j, hj, rfl⟩ := List.mem_iff_getElem.mp hf₂
@@ -1771,7 +1785,8 @@ private theorem embeds_of_checkPeelIso_true {P₁ P₂ : PeelState} {perm fmF fm
       intro a ha b hb hab
       rw [← hinv_left a (hemb.finals_verts _ (List.getElem_mem hi) a ha),
         ← hinv_left b (hemb.finals_verts _ (List.getElem_mem hi) b hb), hab]
-    finals_ne_nil := fun h => hemb.finals_ne_nil (List.eq_nil_of_length_eq_zero (by rw [D.hnf, h];
+    finals_ne_nil := fun h => hemb.finals_ne_nil (List.eq_nil_of_length_eq_zero (by
+      rw [D.hnf, h]
       rfl))
     finals_in_L := fun f₂ hf₂ => by
       obtain ⟨j, hj, rfl⟩ := List.mem_iff_getElem.mp hf₂

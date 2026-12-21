@@ -18,7 +18,7 @@ section
 
 namespace Kepler.Text
 
-open Kepler.Geom Kepler.Text.Fan Kepler.Text.Fan.GaussBonnet MeasureTheory Classical
+open Kepler.Geom Kepler.Text.Fan Kepler.Text.Fan.GaussBonnet MeasureTheory
 open scoped Topology BigOperators
 
 /-! ## 1. Canonical Conforming Definitions (exact signatures from `ConformingDefs`) -/
@@ -85,6 +85,7 @@ noncomputable def nFan (x : V3) (V : Set V3) (E : Set (Set V3))
 private lemma finsum_mem_image_inj {α β : Type*} {s : Set α} (hs : s.Finite)
     {e : α → β} (hinj : Set.InjOn e s) (g : β → ℝ) :
     (∑ᶠ y ∈ e '' s, g y) = ∑ᶠ x ∈ s, g (e x) := by
+  classical
   have hfe := hs.image e
   rw [finsum_mem_eq_finite_toFinset_sum _ hfe, finsum_mem_eq_finite_toFinset_sum _ hs,
     show hfe.toFinset = hs.toFinset.image e by ext z; simp,
@@ -144,8 +145,9 @@ private lemma dartLeadsInto_zero_eq_compOfDart (hfan : FAN 0 V E) (hcard : ∀ v
   set s := min (min (h / 2) (Real.pi / 3)) (δ / 2)
   have hs0 : 0 < s := lt_min (lt_min (half_pos hh0) (by positivity)) (half_pos hδ0)
   have hsδ : 2 * ‖v‖ ^ 2 * (1 - Real.cos s) < r ^ 2 :=
-    hδ (by rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_pos hs0]; exact lt_of_le_of_lt
-      (min_le_right _ _) (half_lt_self hδ0))
+    hδ (by
+      rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_pos hs0]
+      exact lt_of_le_of_lt (min_le_right _ _) (half_lt_self hδ0))
   obtain ⟨y, hy⟩ := (jgiydle hfan hvu).1 s hs0 (lt_of_le_of_lt (le_trans (min_le_left _ _)
     (min_le_right _ _)) (by linarith [Real.pi_pos]))
   have hy_w : y ∈ wedge 0 v u z := by have hw := hy.1; unfold wDartFan at hw; simpa [hcv] using hw
@@ -163,7 +165,8 @@ private lemma dartLeadsInto_zero_eq_compOfDart (hfan : FAN 0 V E) (hcard : ∀ v
         dist v 0 * Real.cos s at h1
       simpa only [sub_zero, dist_zero_right, ← dotV_eq_dotProduct] using h1
     rw [dotV_smul_left]; have := mul_lt_mul_of_pos_left hrc hc_pos
-    have hc_eq : c * (‖y‖ * ‖v‖ * Real.cos s) = ‖v‖ * ‖v‖ * Real.cos s := by simp only [c];
+    have hc_eq : c * (‖y‖ * ‖v‖ * Real.cos s) = ‖v‖ * ‖v‖ * Real.cos s := by
+      simp only [c]
       field_simp [hyn_pos.ne']
     linarith
   have hy'_rw : y' ∈ rwDartFan 0 V E (0, v, u, z) (Real.cos s) :=
@@ -232,8 +235,8 @@ private lemma conformingFan_zero_of_fan80 (hfan : FAN 0 V E) (hcard : ∀ v ∈ 
   E).ncard) (h80 : fan80 0 V E) :
     conformingFan 0 V E hfan := by
   set H := hypermapOfFan 0 V E hfan; refine ⟨hcard, h80, ?_, ?_, ?_, ?_⟩
-  · intro s hs; obtain ⟨f, ⟨hf, rfl⟩, huniq⟩ := (faceCone_bijection_components hfan hcard h80).2 s
-    hs
+  · intro s hs
+    obtain ⟨f, ⟨hf, rfl⟩, huniq⟩ := (faceCone_bijection_components hfan hcard h80).2 s hs
     exact ⟨f, ⟨hf, (dartsetLeadsIntoFan_zero_eq_faceCone hfan hcard h80 hf).1.symm⟩,
       fun f' ⟨hf', hfeq⟩ => huniq f' ⟨hf', by rwa [(dartsetLeadsIntoFan_zero_eq_faceCone hfan hcard
         h80 hf').1] at hfeq⟩⟩
@@ -271,8 +274,9 @@ private lemma conformingFan_zero_of_fan80 (hfan : FAN 0 V E) (hcard : ∀ v ∈ 
       · have hpos := face_vertex_strict_pos hfan hcard h80 hf hy hz hyz_fst.symm hadj
         intro hcol; have hy0 : y.1 ≠ 0 := fun h => hfan.2.2.2.1 (h ▸ (fan_mem_of_edge hfan hy1).1)
         obtain ⟨t, ht⟩ := (collinear3_iff_smul hy0).mp hcol
-        simp only [sub_zero] at ht; rw [ht, dotV_smul_right, crossV_dot_self_left, mul_zero] at
-          hpos; linarith
+        simp only [sub_zero] at ht
+        rw [ht, dotV_smul_right, crossV_dot_self_left, mul_zero] at hpos
+        linarith
     refine ⟨hnc, ?_⟩
     by_cases h1 : y = f1Fan 0 V E z; · exact Or.inl h1
     by_cases h2 : z = f1Fan 0 V E y; · exact Or.inr (Or.inl h2)
@@ -346,15 +350,17 @@ private lemma affSign_shift {sgn : ℝ → Prop} {s t : Set V3} {y : V3} :
     simp only [smul_sub, Finset.sum_sub_distrib, ← Finset.sum_smul, hone, one_smul] at hsum
     simpa only [sub_add_cancel] using congrArg (· + x) hsum
   · rintro ⟨f, hfin, hsum, hsgn, hone⟩
-    have hfin' : ((· - x) '' s ∪ (· - x) '' t).Finite := by rw [← Set.image_union]; exact hfin.image
-      _
-    refine ⟨fun z => f (z + x), hfin', ?_, fun _ ⟨z, hz, hz'⟩ => by simpa [← hz', sub_add_cancel]
-      using hsgn z hz, ?_⟩
+    have hfin' : ((· - x) '' s ∪ (· - x) '' t).Finite := by
+      rw [← Set.image_union]
+      exact hfin.image _
+    refine ⟨fun z => f (z + x), hfin', ?_, ?_, ?_⟩
     · rw [himg_eq hfin' hfin, Finset.sum_image (fun _ _ _ _ h => hinj h)]
       simp only [sub_add_cancel, smul_sub, Finset.sum_sub_distrib, ← Finset.sum_smul, hone,
         one_smul, ← hsum]
-    · rw [himg_eq hfin' hfin, Finset.sum_image (fun _ _ _ _ h => hinj h)]; simpa [sub_add_cancel]
-      using hone
+    · rintro _ ⟨z, hz, hz'⟩
+      simpa [← hz', sub_add_cancel] using hsgn z hz
+    · rw [himg_eq hfin' hfin, Finset.sum_image (fun _ _ _ _ h => hinj h)]
+      simpa [sub_add_cancel] using hone
 
 private lemma affSign_shift_image {sgn : ℝ → Prop} {s t : Set V3} :
     {y | Affsign sgn ((· - x) '' s) ((· - x) '' t) y} = (· - x) '' {y | Affsign sgn s t y} := by
@@ -370,8 +376,11 @@ private lemma affGt_shift_image {s t : Set V3} : affGt ((· - x) '' s) ((· - x)
 private lemma FAN_shift (hfan : FAN x V E) : FAN 0 (shiftV x V) (shiftE x E) := by
   have hinj : Function.Injective (fun p : V3 => p - x) := (shiftPt x).injective
   obtain ⟨hsub, hgraph, ⟨hVfin, hVne⟩, hfan2, hfan6, hfan7⟩ := hfan
-  refine ⟨?_, ?_, ⟨hVfin.image _, fun hempty => hVne (by rw [shiftV, Set.image_eq_empty] at hempty;
-    exact hempty)⟩,
+  have hshift_ne : shiftV x V ≠ ∅ := by
+    intro hempty
+    rw [shiftV, Set.image_eq_empty] at hempty
+    exact hVne hempty
+  refine ⟨?_, ?_, ⟨hVfin.image _, hshift_ne⟩,
     fun ⟨v, hv, hvx⟩ => hfan2 (sub_eq_zero.mp hvx ▸ hv), ?_, ?_⟩
   · rintro _ ⟨_, ⟨e, he, rfl⟩, ⟨v, hv, rfl⟩⟩; exact ⟨v, hsub (Set.mem_sUnion.mpr ⟨e, he, hv⟩), rfl⟩
   · rintro _ ⟨e, he, rfl⟩; obtain ⟨hfin, hcard⟩ := hgraph e he
@@ -383,8 +392,9 @@ private lemma FAN_shift (hfan : FAN x V E) : FAN 0 (shiftV x V) (shiftE x E) := 
       sub_self]
     rw [collinear_iff_of_mem (Set.mem_insert (0 : V3) _)] at hcol; obtain ⟨v0, hv0⟩ := hcol
     rw [collinear_iff_of_mem (Set.mem_insert x e)]
-    exact ⟨v0, fun z hz => let ⟨r, hr⟩ := hv0 (z - x) (heq ▸ ⟨z, hz, rfl⟩); ⟨r, by simpa
-      [vadd_eq_add, sub_eq_add_neg] using congrArg (· + x) hr⟩⟩
+    refine ⟨v0, fun z hz => ?_⟩
+    obtain ⟨r, hr⟩ := hv0 (z - x) (heq ▸ ⟨z, hz, rfl⟩)
+    exact ⟨r, by simpa [vadd_eq_add, sub_eq_add_neg] using congrArg (· + x) hr⟩
   · intro e1' he1' e2' he2'
     have hmem : ∀ s' ∈ shiftE x E ∪ {s | ∃ v ∈ shiftV x V, s = {v}}, ∃ s ∈ E ∪ {s | ∃ v ∈ V, s =
       {v}}, s' = (· - x) '' s := by
@@ -462,8 +472,9 @@ private lemma xfan_shift : xfan 0 (shiftV x V) (shiftE x E) = (· - x) '' xfan x
     affGe_shift_image] at hy
     obtain ⟨z, hz, rfl⟩ := hy; exact ⟨z, ⟨e, he, hz⟩, rfl⟩
   · rintro ⟨z, ⟨e, he, hz⟩, rfl⟩
-    exact ⟨(· - x) '' e, ⟨e, he, rfl⟩, by rw [show ({(0 : V3)} : Set V3) = (· - x) '' {x} by simp,
-      affGe_shift_image]; exact ⟨z, hz, rfl⟩⟩
+    refine ⟨(· - x) '' e, ⟨e, he, rfl⟩, ?_⟩
+    rw [show ({(0 : V3)} : Set V3) = (· - x) '' {x} by simp, affGe_shift_image]
+    exact ⟨z, hz, rfl⟩
 
 private lemma yfan_shift : yfan 0 (shiftV x V) (shiftE x E) = (· - x) '' yfan x V E := by
   ext y; simp [yfan, xfan_shift, shift_image_eq_preimage]
@@ -480,9 +491,12 @@ private lemma connectedComponentIn_shift {S : Set V3} {b : V3} :
             ⟨y, hy, rfl⟩
       · rw [connectedComponentIn_eq_empty ha] at hy; exact False.elim hy
   ext y; rw [shift_image_eq_preimage (S := connectedComponentIn S b), Set.mem_preimage]
-  exact ⟨fun hy => by simpa only [sub_neg_eq_add, Set.image_image, sub_add_cancel, Set.image_id']
-    using hsub (t := -x) hy,
-    fun hy => by simpa only [add_sub_cancel_right] using hsub (t := x) hy⟩
+  constructor
+  · intro hy
+    simpa only [sub_neg_eq_add, Set.image_image, sub_add_cancel, Set.image_id'] using
+      hsub (t := -x) hy
+  · intro hy
+    simpa only [add_sub_cancel_right] using hsub (t := x) hy
 
 private lemma topologicalComponentYfan_shift :
     topologicalComponentYfan 0 (shiftV x V) (shiftE x E) = (fun U => (· - x) '' U) ''
@@ -504,8 +518,8 @@ private lemma dartLeadsInto_shift (hfan : FAN x V E) {v u : V3} (hvu : {v, u} �
     ext p; rw [shift_image_eq_preimage, Set.mem_preimage]
     suffices ∀ q : V3, q - x ∈ rwDartFan 0 (shiftV x V) (shiftE x E)
         (0, v - x, u - x, sigmaFan 0 (shiftV x V) (shiftE x E) (v - x) (u - x)) (Real.cos s) ↔
-        q ∈ rwDartFan x V E (x, v, u, sigmaFan x V E v u) (Real.cos s) by simpa only
-          [add_sub_cancel_right] using this (p + x)
+        q ∈ rwDartFan x V E (x, v, u, sigmaFan x V E v u) (Real.cos s) by
+      simpa only [add_sub_cancel_right] using this (p + x)
     intro q; simp only [rwDartFan, Set.mem_inter_iff, rconeFan, sub_zero, dist_eq_norm]
     refine and_congr ?_ (by simp only [WithLp.ofLp_zero, sub_zero]; rfl)
     unfold wDartFan; rw [ncard_setOfEdge_shift, sigmaFan_shift hfan hvu]
@@ -526,8 +540,11 @@ private lemma dartLeadsInto_shift (hfan : FAN x V E) {v u : V3} (hvu : {v, u} �
         rw [show ({(0 : V3), v - x} : Set V3) = (· - x) '' {x, v} by ext z; simp,
           show ({u - x} : Set V3) = (· - x) '' {u} by simp, affGe_shift_image]
         exact (shiftPt x).injective.mem_set_image
-      · have h3 : setOfEdge v V E ≠ ∅ := fun h => by have := (properties_of_setOfEdge_fan x V E v u
-        hfan).mp hvu; rw [h] at this; exact this
+      · have h3 : setOfEdge v V E ≠ ∅ := by
+          intro h
+          have := (properties_of_setOfEdge_fan x V E v u hfan).mp hvu
+          rw [h] at this
+          exact this
         have h3' : setOfEdge (v - x) (shiftV x V) (shiftE x E) ≠ ∅ := fun h => h3 (by rwa
           [setOfEdge_shift, Set.image_eq_empty] at h)
         simp only [mt hsing.mp h2, h2, h3', h3, ↓reduceIte]; rfl
@@ -549,22 +566,25 @@ private lemma hypermap_shift_edgeMap (hfan : FAN x V E) {d : V3 × V3} (hd : d �
   hfan).darts) :
     (hypermapOfFan 0 (shiftV x V) (shiftE x E) (FAN_shift hfan)).edgeMap (shiftPair x d) = shiftPair
       x ((hypermapOfFan x V E hfan).edgeMap d) := by
-  rw [hypermapOfFan_edgeMap_eq (FAN_shift hfan) (by rw [hypermap_shift_darts hfan]; exact
-    Finset.mem_image_of_mem _ hd), hypermapOfFan_edgeMap_eq hfan hd]; rfl
+  rw [hypermapOfFan_edgeMap_eq (FAN_shift hfan) (by
+    rw [hypermap_shift_darts hfan]
+    exact Finset.mem_image_of_mem _ hd), hypermapOfFan_edgeMap_eq hfan hd]; rfl
 private lemma hypermap_shift_nodeMap (hfan : FAN x V E) {d : V3 × V3} (hd : d ∈ (hypermapOfFan x V E
   hfan).darts) :
     (hypermapOfFan 0 (shiftV x V) (shiftE x E) (FAN_shift hfan)).nodeMap (shiftPair x d) = shiftPair
       x ((hypermapOfFan x V E hfan).nodeMap d) := by
-  rw [hypermapOfFan_nodeMap_eq (FAN_shift hfan) (by rw [hypermap_shift_darts hfan]; exact
-    Finset.mem_image_of_mem _ hd), hypermapOfFan_nodeMap_eq hfan hd]
+  rw [hypermapOfFan_nodeMap_eq (FAN_shift hfan) (by
+    rw [hypermap_shift_darts hfan]
+    exact Finset.mem_image_of_mem _ hd), hypermapOfFan_nodeMap_eq hfan hd]
   exact Prod.ext rfl (sigmaFan_shift hfan ((finite_dart1_fan hfan).mem_toFinset.mp hd))
 private lemma hypermap_shift_faceMap (hfan : FAN x V E) {d : V3 × V3} (hd : d ∈ (hypermapOfFan x V E
   hfan).darts) :
     (hypermapOfFan 0 (shiftV x V) (shiftE x E) (FAN_shift hfan)).faceMap (shiftPair x d) = shiftPair
       x ((hypermapOfFan x V E hfan).faceMap d) := by
   have h21 : {d.2, d.1} ∈ E := Set.pair_comm d.1 d.2 ▸ (finite_dart1_fan hfan).mem_toFinset.mp hd
-  rw [hypermapOfFan_faceMap_eq (FAN_shift hfan) (by rw [hypermap_shift_darts hfan]; exact
-    Finset.mem_image_of_mem _ hd), hypermapOfFan_faceMap_eq hfan hd]
+  rw [hypermapOfFan_faceMap_eq (FAN_shift hfan) (by
+    rw [hypermap_shift_darts hfan]
+    exact Finset.mem_image_of_mem _ hd), hypermapOfFan_faceMap_eq hfan hd]
   simp only [fFanPair, shiftPair, Equiv.prodCongr_apply, Prod.map_apply, Prod.map_fst, Prod.map_snd,
     shiftPt, Equiv.subRight_apply]
   congr 1; rw [← inverse_sigma_fan_eq_inverse1 (FAN_shift hfan) (pair_mem_shiftE.mpr h21), ←
@@ -574,8 +594,11 @@ private lemma orbitMap_conj {α : Type*} {D : Finset α} {f g : Equiv.Perm α}
     (hf : PermutesOn f D) (e : α ≃ α) (hconj : ∀ a ∈ D, g (e a) = e (f a)) {a : α} (ha : a ∈ D) :
     orbitMap g (e a) = e '' orbitMap f a := by
   have hpow : ∀ n : ℕ, (g ^ n) (e a) = e ((f ^ n) a) := fun n => by
-    induction n with | zero => simp | succ k ih => rw [pow_succ', Equiv.Perm.mul_apply, ih,
-      pow_succ', Equiv.Perm.mul_apply]; exact hconj _ (hf.pow_apply_mem k ha)
+    induction n with
+    | zero => simp
+    | succ k ih =>
+      rw [pow_succ', Equiv.Perm.mul_apply, ih, pow_succ', Equiv.Perm.mul_apply]
+      exact hconj _ (hf.pow_apply_mem k ha)
   ext y; exact ⟨fun ⟨n, h⟩ => ⟨(f ^ n) a, ⟨n, rfl⟩, h ▸ (hpow n).symm⟩, fun ⟨_, ⟨n, h1⟩, h2⟩ => ⟨n,
     h2 ▸ h1 ▸ hpow n⟩⟩
 private lemma setOfOrbits_conj {α : Type*} [DecidableEq α] {D D' : Finset α}
@@ -647,7 +670,8 @@ private lemma hypermap_shift_setOfComponents (hfan : FAN x V E) :
       (H.faceMap_permutes.apply_mem hu), Or.inr (Or.inr rfl)⟩
   have hrel : ∀ a ∈ H.darts, H0.combComponent (shiftPair x a) = (shiftPair x) '' H.combComponent a
     := fun a ha => by
-    have ha0 : shiftPair x a ∈ H0.darts := by rw [show H0.darts = _ from hypermap_shift_darts hfan];
+    have ha0 : shiftPair x a ∈ H0.darts := by
+      rw [show H0.darts = _ from hypermap_shift_darts hfan]
       exact Finset.mem_image_of_mem _ ha
     refine Set.Subset.antisymm (fun y hy => ?_) (hpush (shiftPair x) hgo a ha)
     have hmem := hpush (shiftPair x).symm hgo_inv (shiftPair x a) ha0 ⟨y, hy, rfl⟩
@@ -671,12 +695,14 @@ private lemma sol_shift {U : Set V3} : sol 0 ((· - x) '' U) = sol x U := by
   have hrad : ∀ r : ℝ, radialNorm r 0 (((· - x) '' U) ∩ Metric.ball 0 r) ↔ radialNorm r x (U ∩
     Metric.ball x r) := fun r => by
     rw [hball r, shift_image_eq_preimage]; unfold radialNorm
-    exact ⟨fun ⟨_, hcl⟩ => ⟨Set.inter_subset_right, fun u hu t ht htn => by simpa [zero_add,
-      add_comm] using hcl u (by simpa [zero_add, add_comm] using hu) t ht htn⟩,
-      fun ⟨_, hcl⟩ => ⟨fun _ hz => by simpa [Metric.mem_ball, dist_eq_norm, sub_zero,
-        add_sub_cancel_right] using hz.2,
-        fun u hu t ht htn => by simpa [zero_add, add_comm] using hcl u (by simpa [zero_add,
-          add_comm] using hu) t ht htn⟩⟩
+    constructor
+    · rintro ⟨_, hcl⟩
+      refine ⟨Set.inter_subset_right, fun u hu t ht htn => ?_⟩
+      simpa [zero_add, add_comm] using hcl u (by simpa [zero_add, add_comm] using hu) t ht htn
+    · rintro ⟨_, hcl⟩
+      refine ⟨fun _ hz => ?_, fun u hu t ht htn => ?_⟩
+      · simpa [Metric.mem_ball, dist_eq_norm, sub_zero, add_sub_cancel_right] using hz.2
+      · simpa [zero_add, add_comm] using hcl u (by simpa [zero_add, add_comm] using hu) t ht htn
   have hmeas : ∀ r : ℝ, MeasurableSet (((· - x) '' U) ∩ Metric.ball 0 r) ↔ MeasurableSet (U ∩
     Metric.ball x r) := fun r => by
     rw [hball r, shift_image_eq_preimage]
@@ -776,8 +802,9 @@ theorem PIIJBJK (x : V3) (V : Set V3) (E : Set (Set V3)) (hfan : FAN x V E) :
     Prod.ext rfl (inverse1SigmaFan_shift hfan (Set.pair_comm d.1 d.2 ▸ hd))
   refine ⟨hcard, h80, ?_, ?_, ?_, ?_⟩
   · intro s hs
-    have hs0 : (· - x) '' s ∈ topologicalComponentYfan 0 (shiftV x V) (shiftE x E) := by rw
-      [topologicalComponentYfan_shift]; exact ⟨s, hs, rfl⟩
+    have hs0 : (· - x) '' s ∈ topologicalComponentYfan 0 (shiftV x V) (shiftE x E) := by
+      rw [topologicalComponentYfan_shift]
+      exact ⟨s, hs, rfl⟩
     obtain ⟨f0, ⟨hf0, hseq0⟩, huniq0⟩ := hbij0 _ hs0
     rw [hypermap_shift_faceSet hfan] at hf0; obtain ⟨f, hf, rfl⟩ := hf0
     exact ⟨f, ⟨hf, hinj_set (hseq0.trans (dartsetLeadsIntoFan_shift hfan hcard h80 hf))⟩,
@@ -814,8 +841,9 @@ theorem PIIJBJK (x : V3) (V : Set V3) (E : Set (Set V3)) (hfan : FAN x V E) :
       obtain ⟨hz, hzb⟩ := hcl u ⟨⟨x + u, hu.1, by simp⟩, by simpa [Metric.mem_ball, dist_eq_norm,
         sub_zero] using hu.2⟩ t ht htn
       rw [shift_image_eq_preimage] at hz
-      exact ⟨by simpa [zero_add, add_comm] using hz, by rw [Metric.mem_ball, dist_eq_norm,
-        add_sub_cancel_left]; simpa [Metric.mem_ball, dist_eq_norm] using hzb⟩
+      refine ⟨by simpa [zero_add, add_comm] using hz, ?_⟩
+      rw [Metric.mem_ball, dist_eq_norm, add_sub_cancel_left]
+      simpa [Metric.mem_ball, dist_eq_norm] using hzb
     · rw [← sol_shift, hsol_eq0]; congr 1
       rw [finsum_mem_image_inj (face_finite hfan hf) (shiftPair x).injective.injOn]
       exact finsum_mem_congr rfl fun y hy => by
@@ -832,10 +860,10 @@ theorem PIIJBJK (x : V3) (V : Set V3) (E : Set (Set V3)) (hfan : FAN x V E) :
       x).injective h2))
     · right; right; rw [dartsetLeadsIntoFan_shift hfan hcard h80 hf] at h3
       intro p hp
-      rw [show ({(0 : V3)} : Set V3) = (· - x) '' {x} by simp,
-        show ({(shiftPair x y).1, (shiftPair x z).1} : Set V3) = (· - x) '' {y.1, z.1} by ext q;
-          simp [shiftPair, shiftPt],
-        affGt_shift_image] at h3
+      have hpair : ({(shiftPair x y).1, (shiftPair x z).1} : Set V3) = (· - x) '' {y.1, z.1} := by
+        ext q
+        simp [shiftPair, shiftPt]
+      rw [show ({(0 : V3)} : Set V3) = (· - x) '' {x} by simp, hpair, affGt_shift_image] at h3
       exact (shiftPt x).injective.mem_set_image.mp (h3 ⟨p, hp, rfl⟩)
 
 /-- `SRPRNPL` (`ConformingAuto1.lean:504`): conforming fan hypermap is simple. -/
@@ -845,8 +873,9 @@ theorem SRPRNPL {x : V3} {V : Set V3} {E : Set (Set V3)}
   have hsimp0 := simple_hypermapOfFan (FAN_shift hfan) (card_shift x hconf.1) (fan80_shift hfan
     hconf.2.1)
   intro d hd
-  have h0 := hsimp0 (shiftPair x d) (by rw [hypermap_shift_darts hfan]; exact
-    Finset.mem_image_of_mem _ hd)
+  have h0 := hsimp0 (shiftPair x d) (by
+    rw [hypermap_shift_darts hfan]
+    exact Finset.mem_image_of_mem _ hd)
   have hnode0 : (hypermapOfFan 0 (shiftV x V) (shiftE x E) (FAN_shift hfan)).node (shiftPair x d) =
       (shiftPair x) '' (hypermapOfFan x V E hfan).node d :=
     orbitMap_conj (hypermapOfFan x V E hfan).nodeMap_permutes (shiftPair x) (fun _ ha =>
@@ -946,7 +975,8 @@ theorem DARTSET_LEADS_INTO_SUBSET_WDART_FAN {x : V3} {V : Set V3} {E : Set (Set 
   have hcv := hconf.1 y.1 (fan_mem_of_edge hfan hy1).1
   set v0 := y.1 - x; set w0 := y.2 - x; set z0 := sigmaFan 0 (shiftV x V) (shiftE x E) v0 w0
   have hv0w0 : {v0, w0} ∈ shiftE x E := pair_mem_shiftE.mpr hy1
-  have hcv0 : 1 < (setOfEdge v0 (shiftV x V) (shiftE x E)).ncard := by rw [ncard_setOfEdge_shift];
+  have hcv0 : 1 < (setOfEdge v0 (shiftV x V) (shiftE x E)).ncard := by
+    rw [ncard_setOfEdge_shift]
     exact hcv
   have hv0z0 : {v0, z0} ∈ shiftE x E := (properties_of_setOfEdge_fan 0 (shiftV x V) (shiftE x E) v0
     z0 hfan0).mpr
@@ -957,11 +987,16 @@ theorem DARTSET_LEADS_INTO_SUBSET_WDART_FAN {x : V3} {V : Set V3} {E : Set (Set 
     set H0 := hypermapOfFan 0 (shiftV x V) (shiftE x E) hfan0
     have hfmap : H0.faceMap (z0, v0) = (v0, w0) := by
       rw [hypermapOfFan_faceMap_apply hfan0 ((finite_dart1_fan hfan0).mem_toFinset.mpr hz0v0)]
-      exact Prod.ext rfl (by dsimp only [fFanPair]; rw [← inverse_sigma_fan_eq_inverse1 hfan0
-        hv0z0]; exact (INVERSE1_SIGMA_FAN hfan0).2.2 w0 hv0w0)
+      refine Prod.ext ?_ ?_
+      · rfl
+      dsimp only [fFanPair]
+      rw [← inverse_sigma_fan_eq_inverse1 hfan0 hv0z0]
+      exact (INVERSE1_SIGMA_FAN hfan0).2.2 w0 hv0w0
     obtain ⟨d0, _, hds0_eq⟩ := hds0
-    have hvw_f0 : (v0, w0) ∈ H0.face d0 := by change (v0, w0) ∈ orbitMap H0.faceMap d0; rw
-      [hds0_eq]; exact ⟨y, hy, rfl⟩
+    have hvw_f0 : (v0, w0) ∈ H0.face d0 := by
+      change (v0, w0) ∈ orbitMap H0.faceMap d0
+      rw [hds0_eq]
+      exact ⟨y, hy, rfl⟩
     have heq : H0.face d0 = H0.face (z0, v0) :=
       (Hypermap.face_eq_of_mem H0 hvw_f0).trans (Hypermap.face_eq_of_mem H0 ⟨1, by simpa using
         hfmap⟩).symm
@@ -1006,8 +1041,10 @@ theorem aff_gt_1_3_subset_dart_leads_into_fan (x : V3) (V : Set V3) (E : Set (Se
   have hw_mem : (w0, inverse1SigmaFan 0 (shiftV x V) (shiftE x E) w0 u0) ∈ f := by
     obtain ⟨n, hn⟩ := huw_mem; exact ⟨n + 1, by rw [pow_succ', Equiv.Perm.mul_apply, hn, ←
       f1Fan_eq_faceMap hfan0 (d := (u0, w0)) hu0w0]; rfl⟩
-  have hvw_ne : v0 ≠ w0 := fun heq => by have h0 := (h80_0 u0 w0 hu0w0).1; rw [hσ0, heq, azim_self]
-    at h0; linarith
+  have hvw_ne : v0 ≠ w0 := fun heq => by
+    have h0 := (h80_0 u0 w0 hu0w0).1
+    rw [hσ0, heq, azim_self] at h0
+    linarith
   have hvu_ne := edge_ne_of_fan hfan0 hv0u0; have huw_ne := edge_ne_of_fan hfan0 hu0w0
   intro p hp
   have hp0 : p - x ∈ affGt ({(0 : V3)} : Set V3) {v0, u0, w0} := by
@@ -1043,8 +1080,8 @@ theorem aff_gt_1_3_subset_dart_leads_into_fan (x : V3) (V : Set V3) (E : Set (Se
         exact ⟨fun h => huw_ne (hud1.trans h.symm), fun h => hvw_ne (hvd2.trans h.symm)⟩
     nlinarith [face_vertex_strict_pos hfan0 hcard0 h80_0 hf hd hw_mem hw_out.1 hw_out.2]
   rw [← ((faceCone_bijection_components hfan0 hcard0 h80_0).1 f hf).2 (u0, w0) huw_mem,
-    ← dartLeadsInto_zero_eq_compOfDart hfan0 hcard0 h80_0 hu0w0, dartLeadsInto_shift hfan huw] at
-      hp_cone
+    ← dartLeadsInto_zero_eq_compOfDart hfan0 hcard0 h80_0 hu0w0,
+    dartLeadsInto_shift hfan huw] at hp_cone
   exact (shiftPt x).injective.mem_set_image.mp hp_cone
 
 /-- `PROPERTIES_TRIANGLE_FAN` (`PlanarityAuto14.lean:368`). -/
@@ -1056,8 +1093,9 @@ theorem PROPERTIES_TRIANGLE_FAN {x v u w : V3} {V : Set V3} {E : Set (Set V3)}
   have hconf := PIIJBJK x V E hfan ⟨hfan, hcard, hfan80⟩; set H := hypermapOfFan x V E hfan
   set f := H.face (v, u); have hf : f ∈ H.faceSet := ⟨(v, u), (finite_dart1_fan
     hfan).mem_toFinset.mpr hvu, rfl⟩
-  have hf1_vu : f1Fan x V E (v, u) = (u, w) := Prod.ext rfl (by rw [← hsigma]; exact
-    (INVERSE1_SIGMA_FAN hfan).2.2 w huw)
+  have hf1_vu : f1Fan x V E (v, u) = (u, w) := Prod.ext rfl (by
+    rw [← hsigma]
+    exact (INVERSE1_SIGMA_FAN hfan).2.2 w huw)
   have huw_mem : (u, w) ∈ f := ⟨1, by rw [pow_one, ← f1Fan_eq_faceMap hfan hvu, hf1_vu]⟩
   set z := f1Fan x V E (u, w)
   have hz_mem : z ∈ f := by obtain ⟨n, hn⟩ := huw_mem; exact ⟨n + 1, by rw [pow_succ',
@@ -1086,7 +1124,7 @@ section
 
 namespace Kepler.Text.Fan.GaussBonnet
 
-open Kepler.Geom Kepler.Text Kepler.Text.Fan Set Classical
+open Kepler.Geom Kepler.Text Kepler.Text.Fan Set
 
 /-! ## 1. Cyclic-order insertion lemma for `sigmaFan` -/
 
@@ -1593,8 +1631,11 @@ theorem splitFanDiag_suite {V : Set V3} {E : Set (Set V3)}
   have hwp : {w, p} ∈ E := (INVERSE1_SIGMA_FAN hfan).1 v hwv
   have hσwp : sigmaFan 0 V E w p = v := (INVERSE1_SIGMA_FAN hfan).2.1 v hwv
   have hpw_ne : p ≠ w := (edge_ne_of_fan hfan hwp).symm
-  have hpw1_ne : p ≠ w1 := by intro h; apply hdiag_not; change ({w, w1} : Set V3) ∈ E; rw [← h];
-    exact hwp
+  have hpw1_ne : p ≠ w1 := by
+    intro h
+    apply hdiag_not
+    change ({w, w1} : Set V3) ∈ E
+    rwa [← h]
   set q := sigmaFan 0 V E w1 v
   have hne_w1 : setOfEdge w1 V E ≠ {v} := by
     intro h; rw [h, Set.ncard_singleton] at hcw1; omega
@@ -1602,8 +1643,11 @@ theorem splitFanDiag_suite {V : Set V3} {E : Set (Set V3)}
   obtain ⟨hqS_w1, hqv_ne, _⟩ := SIGMA_FAN hne_w1 hfan hvS_w1
   have hw1q : {w1, q} ∈ E := (properties_of_setOfEdge_fan 0 V E w1 q hfan).mpr hqS_w1
   have hqw1 : {q, w1} ∈ E := by rw [Set.pair_comm]; exact hw1q
-  have hqw_ne : q ≠ w := by intro h; apply hdiag_not; change ({w, w1} : Set V3) ∈ E; rw
-    [Set.pair_comm, ← h]; exact hw1q
+  have hqw_ne : q ≠ w := by
+    intro h
+    apply hdiag_not
+    change ({w, w1} : Set V3) ∈ E
+    rwa [Set.pair_comm, ← h]
   -- Put `(q, w1), (w1, v), (v, w), (w, p)` in the same face `f` of `H = hypermapOfFan 0 V E hfan`.
   set H := hypermapOfFan 0 V E hfan
   have hqw1H : (q, w1) ∈ H.darts := (finite_dart1_fan hfan).mem_toFinset.mpr hqw1
@@ -1641,7 +1685,7 @@ theorem splitFanDiag_suite {V : Set V3} {E : Set (Set V3)}
   have hne_d : (w1, v) ≠ (w, p) := fun h => hw1_ne_w (congrArg Prod.fst h)
   obtain ⟨hnc_w1w, hdiag_cases⟩ := hconf.2.2.2.2.2 f hf (w1, v) hw1v_f (w, p) hwp_f hne_d
   have hnc_ww1 : ¬ Collinear3 0 w w1 := fun h => hnc_w1w (by
-    show Collinear ℝ ({(0 : V3), w1, w} : Set V3)
+    change Collinear ℝ ({(0 : V3), w1, w} : Set V3)
     have hs : ({(0 : V3), w1, w} : Set V3) = {0, w, w1} := by ext z; simp; tauto
     rw [hs]; exact h)
   have hdiag_sub : affGt ({(0 : V3)} : Set V3) {w1, w} ⊆ dartsetLeadsIntoFan 0 V E f := by

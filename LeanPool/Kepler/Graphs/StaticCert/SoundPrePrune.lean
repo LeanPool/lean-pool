@@ -119,8 +119,9 @@ theorem mem_arcSliceFast_end_wrap {C : List ℕ} {lastCi : ℕ}
     have heq : ((a :: rest) ++ [a])[lastCi + ((a :: rest).length - lastCi)]'hlen_ext = (a ::
       rest)[0]'hpos := by
       have h1 : ((a :: rest) ++ [a])[lastCi + ((a :: rest).length - lastCi)]'hlen_ext =
-          ((a :: rest) ++ [a])[(a :: rest).length]'(by rw [List.length_append,
-            List.length_singleton]; omega) := by
+          ((a :: rest) ++ [a])[(a :: rest).length]'(by
+            rw [List.length_append, List.length_singleton]
+            omega) := by
         congr 1
       rw [h1, List.getElem_append_right (le_refl _)]; simp
     rw [← heq]
@@ -240,10 +241,12 @@ theorem mem_arcSliceFast_indices {C : List ℕ} {iStart iEnd v : ℕ}
     · right
       have heq_len : iStart + k = (a :: rest).length := by omega
       refine ⟨by omega, by simp, ?_⟩
-      have h1 : ((a :: rest) ++ [a])[iStart + k]'(by rw [List.length_append, List.length_singleton];
-        omega) =
-          ((a :: rest) ++ [a])[(a :: rest).length]'(by rw [List.length_append,
-            List.length_singleton]; omega) := by
+      have h1 : ((a :: rest) ++ [a])[iStart + k]'(by
+            rw [List.length_append, List.length_singleton]
+            omega) =
+          ((a :: rest) ++ [a])[(a :: rest).length]'(by
+            rw [List.length_append, List.length_singleton]
+            omega) := by
         congr 1
       rw [h1, List.getElem_append_right (le_refl _)] at hget
       simpa using hget
@@ -384,7 +387,10 @@ theorem applyPeelSpecFastC_c1_hOcc_eq_of_closed (P : PeelState) (C : List ℕ) (
     | nil =>
       rw [h] at hclosed
       have hne : Nat.beq m 2 = false := by
-        cases hb : Nat.beq m 2; rfl; have := Nat.beq_eq.mp hb; omega
+        cases hb : Nat.beq m 2
+        · rfl
+        · have := Nat.beq_eq.mp hb
+          omega
       simp [hne] at hclosed
     | cons cp rest =>
       rcases cp with ⟨ci, p⟩
@@ -784,11 +790,15 @@ theorem applyContactsFast_subholes_exact_contact
         rw [List.length_eq_zero_iff, List.filter_eq_nil_iff]; intro sh hsh hm'; exact hv_not_acc sh
           hsh (of_decide_eq_true hm')
       set face1 := appendFast (appendFast faceAcc (freshRangeFastAux nextV hp)) [v]
-      have hv_f1 : v ∈ face1 := by dsimp only [face1]; rw [appendFast_eq]; exact
-        List.mem_append_right _ (List.mem_singleton_self v)
+      have hv_f1 : v ∈ face1 := by
+        dsimp only [face1]
+        rw [appendFast_eq]
+        exact List.mem_append_right _ (List.mem_singleton_self v)
       set shL := appendFast (arcSliceFast C prevCi hci) (freshRangeRevAux nextV hp [])
-      have hv_shL : v ∈ shL := by dsimp only [shL]; rw [appendFast_eq]; exact List.mem_append_left _
-        (mem_arcSliceFast_end (by omega) hhci_lt)
+      have hv_shL : v ∈ shL := by
+        dsimp only [shL]
+        rw [appendFast_eq]
+        exact List.mem_append_left _ (mem_arcSliceFast_end (by omega) hhci_lt)
       set holes1 := if (Nat.beq hp 0 && Nat.beq hci (prevCi + 1)) = true then holesAcc else
         appendFast holesAcc [shL]
       have hfilt_h1 : (holes1.filter (fun h => decide (v ∈ h))).length =
@@ -796,8 +806,8 @@ theorem applyContactsFast_subholes_exact_contact
         dsimp only [holes1]
         by_cases hcl : (Nat.beq hp 0 && Nat.beq hci (prevCi + 1)) = true
         · simp [hcl, hfilt_acc]
-        · have hclf : (Nat.beq hp 0 && Nat.beq hci (prevCi + 1)) = false := Bool.eq_false_iff.mpr
-          hcl
+        · have hclf : (Nat.beq hp 0 && Nat.beq hci (prevCi + 1)) = false :=
+            Bool.eq_false_iff.mpr hcl
           simp only [hclf, Bool.false_eq_true, ↓reduceIte, Bool.not_false, appendFast_eq,
             List.filter_append, List.length_append, hfilt_acc, Nat.zero_add]; simp [hv_shL]
       cases tl with
@@ -826,8 +836,10 @@ theorem applyContactsFast_subholes_exact_contact
         set face2 := appendFast (appendFast face1 (freshRangeFastAux (nextV + hp) nextP)) [natGet C
           nextCi]
         set shR := appendFast (arcSliceFast C hci nextCi) (freshRangeRevAux (nextV + hp) nextP [])
-        have hv_shR : v ∈ shR := by dsimp only [shR]; rw [appendFast_eq]; exact List.mem_append_left
-          _ (mem_arcSliceFast_start hhci_lt (by omega))
+        have hv_shR : v ∈ shR := by
+          dsimp only [shR]
+          rw [appendFast_eq]
+          exact List.mem_append_left _ (mem_arcSliceFast_start hhci_lt (by omega))
         set holes2 := if (Nat.beq nextP 0 && Nat.beq nextCi (hci + 1)) = true then holes1 else
           appendFast holes1 [shR]
         have hfilt_h2 : (holes2.filter (fun h => decide (v ∈ h))).length =
@@ -891,13 +903,19 @@ theorem applyContactsFast_subholes_exact_contact
           · rw [hm] at harc
             rcases mem_arcSliceFast_indices (by omega) (le_refl C.length) harc with ⟨j, hj, hjge, _,
               hget⟩ | ⟨_, h0, hget⟩
-            · rw [hv_get] at hget; have := (List.Nodup.getElem_inj_iff hnd).mp hget; rw [ha2.2.1] at
-              hjge; have := hsub2.1; omega
+            · rw [hv_get] at hget
+              have := (List.Nodup.getElem_inj_iff hnd).mp hget
+              rw [ha2.2.1] at hjge
+              have := hsub2.1
+              omega
             · rw [hv_get] at hget; have := (List.Nodup.getElem_inj_iff hnd).mp hget; omega
           · rw [ha2.2.2] at hfr; have := freshRangeRevAux_ge hsub2.2.1 hfr (fun _ h => by cases h);
             omega
-        refine ⟨hinv2.2.2.1 v (by dsimp only [face2]; rw [appendFast_eq, appendFast_eq]; exact
-          List.mem_append_left _ (List.mem_append_left _ hv_f1)), ?_⟩
+        have hv_face2 : v ∈ face2 := by
+          dsimp only [face2]
+          rw [appendFast_eq, appendFast_eq]
+          exact List.mem_append_left _ (List.mem_append_left _ hv_f1)
+        refine ⟨hinv2.2.2.1 v hv_face2, ?_⟩
         change (List.filter (fun h => decide (v ∈ h))
             (if (Nat.beq pClose 0 && Nat.beq m ((applyContactsFast C rest2 nextCi (nextV + hp +
               nextP) face2 holes2).1 + 1)) = true then

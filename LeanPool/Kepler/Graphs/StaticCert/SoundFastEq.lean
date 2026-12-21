@@ -20,7 +20,6 @@ Stage M3.4: Exact Equivalence Between Fast Kernel Checkers (`Checker.lean`) and
 
 namespace Kepler.Graphs.StaticCert
 
-open Classical
 open Kepler.Text
 open Kepler.Assembly
 open Kepler.Graphs
@@ -78,15 +77,19 @@ theorem StaticCertMap.getAux_setAux_mem {fuel : ℕ} {m : StaticCertMap} {k k' :
         · split at h
           · cases h
           · split at h
-            · rcases ih h with rfl | h0; exact Or.inl rfl; rw [StaticCertMap.getAux_empty] at h0;
-              cases h0
+            · rcases ih h with rfl | h0
+              · exact Or.inl rfl
+              · rw [StaticCertMap.getAux_empty] at h0
+                cases h0
             · rw [StaticCertMap.getAux_empty] at h; cases h
         · split at h
           · cases h
           · split at h
             · rw [StaticCertMap.getAux_empty] at h; cases h
-            · rcases ih h with rfl | h0; exact Or.inl rfl; rw [StaticCertMap.getAux_empty] at h0;
-              cases h0
+            · rcases ih h with rfl | h0
+              · exact Or.inl rfl
+              · rw [StaticCertMap.getAux_empty] at h0
+                cases h0
     | node v l r =>
       simp only [StaticCertMap.setAux] at h
       split at h
@@ -137,7 +140,9 @@ private theorem faceHasEdgeAux_iff (first u v : ℕ) (xs : List ℕ) (hne : xs �
         constructor
         · rintro ⟨e, he, hp⟩; exact ⟨e, Or.inr he, hp⟩
         · rintro ⟨e, rfl | he, hp⟩
-          · exfalso; apply hmiss; simp [Bool.or_eq_true, Bool.and_eq_true, Nat.beq_eq]; exact hp
+          · exfalso
+            apply hmiss
+            simpa only [Bool.or_eq_true, Bool.and_eq_true, Nat.beq_eq] using hp
           · exact ⟨e, he, hp⟩
 
 theorem faceHasEdgeFast_eq (f : List ℕ) (u v : ℕ) : faceHasEdgeFast f u v = faceHasEdge f u v := by
@@ -390,10 +395,13 @@ theorem validPeelSpecsFast_eq (maxFace maxVerts : ℕ) (P : PeelState) (C : List
   | succ f ih =>
     unfold validPeelSpecsFast validPeelSpecsAux
     have hmin : ∀ a b, natMin a b = if a ≤ b then a else b := fun a b => by
-      unfold natMin; by_cases h : a ≤ b
+      by_cases h : a ≤ b
+      <;> unfold natMin
       · rw [ite_eq_left (Nat.ble_eq.mpr h), ite_eq_left h]
-      · have hb : Nat.ble a b = false := by cases h1 : Nat.ble a b; rfl; exact absurd (Nat.ble_eq.mp
-        h1) h
+      · have hb : Nat.ble a b = false := by
+          cases h1 : Nat.ble a b
+          · rfl
+          · exact absurd (Nat.ble_eq.mp h1) h
         rw [ite_eq_right (by rw [hb]; simp), ite_eq_right h]
     have hc1 : (Nat.ble curLen maxFace && Nat.ble (P.nv + curFresh) maxVerts) =
         (decide (curLen ≤ maxFace) && decide (P.nv + curFresh ≤ maxVerts)) := by
@@ -407,8 +415,10 @@ theorem validPeelSpecsFast_eq (maxFace maxVerts : ℕ) (P : PeelState) (C : List
       0) := by
       by_cases h : curLen < 3
       · rw [ite_eq_left (Nat.blt_eq.mpr h), ite_eq_left h]
-      · have hb : Nat.blt curLen 3 = false := by cases h1 : Nat.blt curLen 3; rfl; exact absurd
-        (Nat.blt_eq.mp h1) h
+      · have hb : Nat.blt curLen 3 = false := by
+          cases h1 : Nat.blt curLen 3
+          · rfl
+          · exact absurd (Nat.blt_eq.mp h1) h
         rw [ite_eq_right (by rw [hb]; simp), ite_eq_right h]
     simp only [hmin, hc1, hc2, hminP]
     rw [contCiLoopFast_eq P C lastCi curLen curFresh _ _ (validPeelSpecsAux maxFace maxVerts P C m
@@ -427,7 +437,9 @@ theorem validPeelSpecsFast_eq (maxFace maxVerts : ℕ) (P : PeelState) (C : List
       · have hbf : Nat.ble (if curLen < 3 then 3 - curLen else 0)
             (if maxFace - curLen ≤ maxVerts - (P.nv + curFresh) then maxFace - curLen else maxVerts
               - (P.nv + curFresh)) = false := by
-          cases hb : Nat.ble _ _; rfl; exact absurd (Nat.ble_eq.mp hb) hmp
+          cases hb : Nat.ble _ _
+          · rfl
+          · exact absurd (Nat.ble_eq.mp hb) hmp
         rw [ite_eq_right (by rw [hbf]; simp), ite_eq_right hmp]
         by_cases h2 : (decide (curLen + 1 ≤ maxFace) && decide (P.nv + curFresh ≤ maxVerts) &&
           decide (lastCi + 1 < m)) = true
@@ -575,7 +587,9 @@ theorem vCountFinalsAux_eq (v : ℕ) (fs : List (List ℕ)) (t q r5 r6 : ℕ) :
       | 6 => simp [ih, hv, hlen]; omega
       | 0 | 1 | 2 | _ + 7 => simp [ih, hv, hlen]
     · have hfalse : natContains v f = false := by
-        cases h : natContains v f; rfl; exact absurd ((natContains_eq v f).mp h) hv
+        cases h : natContains v f
+        · rfl
+        · exact absurd ((natContains_eq v f).mp h) hv
       rw [ite_eq_right (by rw [hfalse]; simp), ih]; simp [hv]
 
 theorem vCountHolesAux_cons (v : ℕ) (h : List ℕ) (rest : List (List ℕ)) (acc : ℕ) :
@@ -613,7 +627,9 @@ theorem vCountHolesAux_eq (v : ℕ) (hs : List (List ℕ)) (acc : ℕ) :
     by_cases hv : v ∈ h
     · rw [ite_eq_left ((natContains_eq v h).mpr hv), ih]; simp [hv]; omega
     · have hf : natContains v h = false := by
-        cases hb : natContains v h; rfl; exact absurd ((natContains_eq v h).mp hb) hv
+        cases hb : natContains v h
+        · rfl
+        · exact absurd ((natContains_eq v h).mp hb) hv
       rw [ite_eq_right (by rw [hf]; simp), ih]; simp [hv]
 
 theorem singleVScanFinals_eq (v : ℕ) (fs : List (List ℕ)) (fsq t q r5 r6 : ℕ) :
@@ -638,8 +654,8 @@ theorem singleVScanFinals_eq (v : ℕ) (fs : List (List ℕ)) (fsq t q r5 r6 : �
     | [] | [_] | [_, _] | _ :: _ :: _ :: _ :: _ :: _ :: _ :: _ =>
       simp only [singleVScanFinals, faceSqSumAux, vCountFinalsAux]
       split
-      · generalize listLenAux _ 0 = k; rcases k with _ | _ | _ | _ | _ | _ | _ | k <;> exact ih _ _
-        _ _ _
+      · generalize listLenAux _ 0 = k
+        rcases k with _ | _ | _ | _ | _ | _ | _ | k <;> exact ih _ _ _ _ _
       · exact ih _ _ _ _ _
 
 theorem twoVScanFinals_eq (u v : ℕ) (fs : List (List ℕ)) (fsq tu qu r5u r6u tv qv r5v r6v : ℕ) :
@@ -804,16 +820,20 @@ theorem pairVScanFinals_eq {u v : ℕ} {fs : List (List ℕ)} {fsq tu qu r5u r6u
         Bool.eq_iff_iff.mpr (by simp [natContains_eq, Nat.beq_eq, or_assoc])
       simp only [pairVScanFinals, hhu, hhv] at h
       cases hcu : natContains u [a, b, c] <;> cases hcv : natContains v [a, b, c] <;>
-        simp [hcu, hcv] at h
+        simp only [hcu, hcv, Bool.and_self, Bool.false_eq_true, ↓reduceIte] at h <;>
+        try contradiction
       · obtain ⟨hr, hres⟩ := ih h
-        exact ⟨hnotboth false false hcu hcv (by simp) hr, by rw [vCountFinalsAux_cons,
-          vCountFinalsAux_cons]; simpa [faceSqSumAux, listLenAux, hcu, hcv] using hres⟩
+        exact ⟨hnotboth false false hcu hcv (by simp) hr, by
+          rw [vCountFinalsAux_cons, vCountFinalsAux_cons]
+          simpa [faceSqSumAux, listLenAux, hcu, hcv] using hres⟩
       · obtain ⟨hr, hres⟩ := ih h
-        exact ⟨hnotboth false true hcu hcv (by simp) hr, by rw [vCountFinalsAux_cons,
-          vCountFinalsAux_cons]; simpa [faceSqSumAux, listLenAux, hcu, hcv] using hres⟩
+        exact ⟨hnotboth false true hcu hcv (by simp) hr, by
+          rw [vCountFinalsAux_cons, vCountFinalsAux_cons]
+          simpa [faceSqSumAux, listLenAux, hcu, hcv] using hres⟩
       · obtain ⟨hr, hres⟩ := ih h
-        exact ⟨hnotboth true false hcu hcv (by simp) hr, by rw [vCountFinalsAux_cons,
-          vCountFinalsAux_cons]; simpa [faceSqSumAux, listLenAux, hcu, hcv] using hres⟩
+        exact ⟨hnotboth true false hcu hcv (by simp) hr, by
+          rw [vCountFinalsAux_cons, vCountFinalsAux_cons]
+          simpa [faceSqSumAux, listLenAux, hcu, hcv] using hres⟩
     | [a, b, c, d] =>
       have hhu : (Nat.beq u a || Nat.beq u b || Nat.beq u c || Nat.beq u d) = natContains u [a, b,
         c, d] :=
@@ -823,16 +843,20 @@ theorem pairVScanFinals_eq {u v : ℕ} {fs : List (List ℕ)} {fsq tu qu r5u r6u
         Bool.eq_iff_iff.mpr (by simp [natContains_eq, Nat.beq_eq, or_assoc])
       simp only [pairVScanFinals, hhu, hhv] at h
       cases hcu : natContains u [a, b, c, d] <;> cases hcv : natContains v [a, b, c, d] <;>
-        simp [hcu, hcv] at h
+        simp only [hcu, hcv, Bool.and_self, Bool.false_eq_true, ↓reduceIte] at h <;>
+        try contradiction
       · obtain ⟨hr, hres⟩ := ih h
-        exact ⟨hnotboth false false hcu hcv (by simp) hr, by rw [vCountFinalsAux_cons,
-          vCountFinalsAux_cons]; simpa [faceSqSumAux, listLenAux, hcu, hcv] using hres⟩
+        exact ⟨hnotboth false false hcu hcv (by simp) hr, by
+          rw [vCountFinalsAux_cons, vCountFinalsAux_cons]
+          simpa [faceSqSumAux, listLenAux, hcu, hcv] using hres⟩
       · obtain ⟨hr, hres⟩ := ih h
-        exact ⟨hnotboth false true hcu hcv (by simp) hr, by rw [vCountFinalsAux_cons,
-          vCountFinalsAux_cons]; simpa [faceSqSumAux, listLenAux, hcu, hcv] using hres⟩
+        exact ⟨hnotboth false true hcu hcv (by simp) hr, by
+          rw [vCountFinalsAux_cons, vCountFinalsAux_cons]
+          simpa [faceSqSumAux, listLenAux, hcu, hcv] using hres⟩
       · obtain ⟨hr, hres⟩ := ih h
-        exact ⟨hnotboth true false hcu hcv (by simp) hr, by rw [vCountFinalsAux_cons,
-          vCountFinalsAux_cons]; simpa [faceSqSumAux, listLenAux, hcu, hcv] using hres⟩
+        exact ⟨hnotboth true false hcu hcv (by simp) hr, by
+          rw [vCountFinalsAux_cons, vCountFinalsAux_cons]
+          simpa [faceSqSumAux, listLenAux, hcu, hcv] using hres⟩
     | [a, b, c, d, e] =>
       have hhu : (Nat.beq u a || Nat.beq u b || Nat.beq u c || Nat.beq u d || Nat.beq u e) =
         natContains u [a, b, c, d, e] :=
@@ -842,16 +866,20 @@ theorem pairVScanFinals_eq {u v : ℕ} {fs : List (List ℕ)} {fsq tu qu r5u r6u
         Bool.eq_iff_iff.mpr (by simp [natContains_eq, Nat.beq_eq, or_assoc])
       simp only [pairVScanFinals, hhu, hhv] at h
       cases hcu : natContains u [a, b, c, d, e] <;> cases hcv : natContains v [a, b, c, d, e] <;>
-        simp [hcu, hcv] at h
+        simp only [hcu, hcv, Bool.and_self, Bool.false_eq_true, ↓reduceIte] at h <;>
+        try contradiction
       · obtain ⟨hr, hres⟩ := ih h
-        exact ⟨hnotboth false false hcu hcv (by simp) hr, by rw [vCountFinalsAux_cons,
-          vCountFinalsAux_cons]; simpa [faceSqSumAux, listLenAux, hcu, hcv] using hres⟩
+        exact ⟨hnotboth false false hcu hcv (by simp) hr, by
+          rw [vCountFinalsAux_cons, vCountFinalsAux_cons]
+          simpa [faceSqSumAux, listLenAux, hcu, hcv] using hres⟩
       · obtain ⟨hr, hres⟩ := ih h
-        exact ⟨hnotboth false true hcu hcv (by simp) hr, by rw [vCountFinalsAux_cons,
-          vCountFinalsAux_cons]; simpa [faceSqSumAux, listLenAux, hcu, hcv] using hres⟩
+        exact ⟨hnotboth false true hcu hcv (by simp) hr, by
+          rw [vCountFinalsAux_cons, vCountFinalsAux_cons]
+          simpa [faceSqSumAux, listLenAux, hcu, hcv] using hres⟩
       · obtain ⟨hr, hres⟩ := ih h
-        exact ⟨hnotboth true false hcu hcv (by simp) hr, by rw [vCountFinalsAux_cons,
-          vCountFinalsAux_cons]; simpa [faceSqSumAux, listLenAux, hcu, hcv] using hres⟩
+        exact ⟨hnotboth true false hcu hcv (by simp) hr, by
+          rw [vCountFinalsAux_cons, vCountFinalsAux_cons]
+          simpa [faceSqSumAux, listLenAux, hcu, hcv] using hres⟩
     | [a, b, c, d, e, g] =>
       have hhu : (Nat.beq u a || Nat.beq u b || Nat.beq u c || Nat.beq u d || Nat.beq u e || Nat.beq
         u g) = natContains u [a, b, c, d, e, g] :=
@@ -862,24 +890,28 @@ theorem pairVScanFinals_eq {u v : ℕ} {fs : List (List ℕ)} {fsq tu qu r5u r6u
       simp only [pairVScanFinals, hhu, hhv] at h
       cases hcu : natContains u [a, b, c, d, e, g] <;> cases hcv : natContains v [a, b, c, d, e, g]
         <;>
-        simp [hcu, hcv] at h
+        simp only [hcu, hcv, Bool.and_self, Bool.false_eq_true, ↓reduceIte] at h <;>
+        try contradiction
       · obtain ⟨hr, hres⟩ := ih h
-        exact ⟨hnotboth false false hcu hcv (by simp) hr, by rw [vCountFinalsAux_cons,
-          vCountFinalsAux_cons]; simpa [faceSqSumAux, listLenAux, hcu, hcv] using hres⟩
+        exact ⟨hnotboth false false hcu hcv (by simp) hr, by
+          rw [vCountFinalsAux_cons, vCountFinalsAux_cons]
+          simpa [faceSqSumAux, listLenAux, hcu, hcv] using hres⟩
       · obtain ⟨hr, hres⟩ := ih h
-        exact ⟨hnotboth false true hcu hcv (by simp) hr, by rw [vCountFinalsAux_cons,
-          vCountFinalsAux_cons]; simpa [faceSqSumAux, listLenAux, hcu, hcv] using hres⟩
+        exact ⟨hnotboth false true hcu hcv (by simp) hr, by
+          rw [vCountFinalsAux_cons, vCountFinalsAux_cons]
+          simpa [faceSqSumAux, listLenAux, hcu, hcv] using hres⟩
       · obtain ⟨hr, hres⟩ := ih h
-        exact ⟨hnotboth true false hcu hcv (by simp) hr, by rw [vCountFinalsAux_cons,
-          vCountFinalsAux_cons]; simpa [faceSqSumAux, listLenAux, hcu, hcv] using hres⟩
+        exact ⟨hnotboth true false hcu hcv (by simp) hr, by
+          rw [vCountFinalsAux_cons, vCountFinalsAux_cons]
+          simpa [faceSqSumAux, listLenAux, hcu, hcv] using hres⟩
     | [] => exact pairVScanFinals_gen h (faceSqSumAux_cons _ _ _) (fun _ _ _ _ _ _ _ _ _ hp => ih
       hp)
-    | [a] => exact pairVScanFinals_gen h (faceSqSumAux_cons _ _ _) (fun _ _ _ _ _ _ _ _ _ hp => ih
-      hp)
-    | [a, b] => exact pairVScanFinals_gen h (faceSqSumAux_cons _ _ _) (fun _ _ _ _ _ _ _ _ _ hp =>
-      ih hp)
-    | a :: b :: c :: d :: e :: g :: h' :: tl => exact pairVScanFinals_gen h (faceSqSumAux_cons _ _
-      _) (fun _ _ _ _ _ _ _ _ _ hp => ih hp)
+    | [a] =>
+      exact pairVScanFinals_gen h (faceSqSumAux_cons _ _ _) (fun _ _ _ _ _ _ _ _ _ hp => ih hp)
+    | [a, b] =>
+      exact pairVScanFinals_gen h (faceSqSumAux_cons _ _ _) (fun _ _ _ _ _ _ _ _ _ hp => ih hp)
+    | a :: b :: c :: d :: e :: g :: h' :: tl =>
+      exact pairVScanFinals_gen h (faceSqSumAux_cons _ _ _) (fun _ _ _ _ _ _ _ _ _ hp => ih hp)
 
 theorem pairVScanHoles_eq {u v : ℕ} {hs : List (List ℕ)} {hu0 hv0 : ℕ} {res : ℕ × ℕ}
     (h : pairVScanHoles u v hs hu0 hv0 = some res) :
@@ -890,7 +922,9 @@ theorem pairVScanHoles_eq {u v : ℕ} {hs : List (List ℕ)} {hu0 hv0 : ℕ} {re
     exact ⟨fun _ hx => absurd hx (List.not_mem_nil), h.symm⟩
   | cons x rest ih =>
     simp only [pairVScanHoles] at h
-    cases hcu : natContains u x <;> cases hcv : natContains v x <;> simp [hcu, hcv] at h
+    cases hcu : natContains u x <;> cases hcv : natContains v x <;>
+      simp only [hcu, hcv, Bool.and_self, Bool.false_eq_true, ↓reduceIte] at h <;>
+      try contradiction
     · obtain ⟨hr, hres⟩ := ih h
       refine ⟨fun y hy => ?_, by rw [vCountHolesAux_cons, vCountHolesAux_cons]; simpa [hcu, hcv]
         using hres⟩
@@ -1057,7 +1091,9 @@ private theorem closeLoopGmp_eq {P : PeelState} {C : List ℕ} {m lastCi : ℕ}
       have hci : lastCi < C.length := by omega
       rw [hasEdgeGmp_buildAdjGmp hfs (natGet_lt_of_forall hC hci) (natGet_lt_of_forall hC h0)]
     · have hbf : Nat.blt (lastCi + 1) m = false := by
-        cases h : Nat.blt (lastCi + 1) m; rfl; exact absurd (Nat.blt_eq.mp h) hlt
+        cases h : Nat.blt (lastCi + 1) m
+        · rfl
+        · exact absurd (Nat.blt_eq.mp h) hlt
       simp [hbf]
 
 private theorem contPLoopGmp_eq {P : PeelState} {C : List ℕ} {lastCi nextCi curLen curFresh : ℕ}
@@ -1516,8 +1552,12 @@ theorem scanFinalsGmp_eq_pack {fs : List (List ℕ)} {fsq acc : ℕ}
   | cons f rest ih =>
     have ⟨hlo, hhi, hnod, hlt⟩ := hfs f List.mem_cons_self
     have hrest := fun g hg => hfs g (List.mem_cons_of_mem _ hg)
-    have hstep : ∀ (k d : ℕ) (hk : f.length = k) (hd : d = match k with | 3 => 1 | 4 => 16 | 5 =>
-      256 | 6 => 4096 | _ => 0),
+    have hstep : ∀ (k d : ℕ) (hk : f.length = k) (hd : d = match k with
+      | 3 => 1
+      | 4 => 16
+      | 5 => 256
+      | 6 => 4096
+      | _ => 0),
         pack16Val (fun v =>
           (vCountFinalsAux v (f :: rest) 0 0 0 0).t +
           16 * (vCountFinalsAux v (f :: rest) 0 0 0 0).q +

@@ -270,22 +270,6 @@ theorem unplaced_len_le_effSplitMaxFaceS7 {maxFace : ℕ} {P : PeelState}
 private theorem mem_vertsF_iff {L : fgraph ℕ} {x : ℕ} :
     x ∈ vertsF L ↔ ∃ F ∈ L, x ∈ F := by
   simp [vertsF, List.mem_eraseDups, List.mem_flatten]
-private theorem vertsF_nodup (L : fgraph ℕ) : (vertsF L).Nodup := by
-  unfold vertsF
-  have hloop : ∀ (l acc : List ℕ), acc.Nodup → (List.eraseDupsBy.loop (· == ·) l acc).Nodup := by
-    intro l; induction l with
-    | nil => intro acc hacc; simpa [List.eraseDupsBy.loop] using List.nodup_reverse.mpr hacc
-    | cons a rest ih =>
-      intro acc hacc
-      unfold List.eraseDupsBy.loop
-      split
-      · exact ih acc hacc
-      · rename_i hnot
-        refine ih (a :: acc) (List.nodup_cons.mpr ⟨fun ha => ?_, hacc⟩)
-        have htrue : (acc.any fun x2 => a == x2) = true := List.any_eq_true.mpr ⟨a, ha,
-          beq_self_eq_true a⟩
-        exact Bool.noConfusion (hnot.symm.trans htrue)
-  simpa [List.eraseDups, List.eraseDupsBy] using hloop L.flatten [] List.nodup_nil
 theorem mem_vertsF_of_lt_nv {P : PeelState} {L : fgraph ℕ} {hL : GoodList L}
     {φ : ℕ → ℕ} (hemb : Embeds P L hL φ) {v : ℕ} (hv : v < P.nv) :
     φ v ∈ vertsF L := by
