@@ -93,7 +93,7 @@ theorem pCheckFuseSymK2S_pos_ox {lo hi : Fin 6 → OxI.QR} {cert : OxI.NLICert 6
   let wR : Fin 6 → ℝ := fun i => (qrVal (qrRad (lo i) (hi i)) : ℝ)
   have hw0 : ∀ i : Fin 6, 0 ≤ wR i := by
     intro i
-    show (0 : ℝ) ≤ (qrVal (qrRad (lo i) (hi i)) : ℝ)
+    change (0 : ℝ) ≤ (qrVal (qrRad (lo i) (hi i)) : ℝ)
     rw [qrRad_val]; push_cast
     have hR : (qrVal (lo i) : ℝ) ≤ (qrVal (hi i) : ℝ) := by exact_mod_cast hle i
     linarith
@@ -107,7 +107,7 @@ theorem pCheckFuseSymK2S_pos_ox {lo hi : Fin 6 → OxI.QR} {cert : OxI.NLICert 6
   have hxi := hx i
   have hlo : (qrVal (lo i) : ℝ) ≤ x i := hxi.1
   have hhi : x i ≤ (qrVal (hi i) : ℝ) := hxi.2
-  show |x i - (qrVal (qrMid (lo i) (hi i)) : ℝ)| ≤ (qrVal (qrRad (lo i) (hi i)) : ℝ)
+  change |x i - (qrVal (qrMid (lo i) (hi i)) : ℝ)| ≤ (qrVal (qrRad (lo i) (hi i)) : ℝ)
   rw [qrMid_val, qrRad_val]; push_cast
   rw [abs_le]; constructor <;> linarith
 
@@ -279,8 +279,8 @@ theorem oxRootCond_of_checkOxRootB (cfg : OxDebtCfg) (root : CBox6)
     have hsq_b : ∀ i : Fin 6, (4 : ℝ) ≤ x i * x i ∧ x i * x i ≤ (8 : ℝ) := by
       intro i
       have hl : (2 : ℝ) ≤ x i := le_trans (by exact_mod_cast hlo2 i) (hx i).1
-      have hhi' : (qrVal (root.hi i) : ℝ) ≤ (((28284 : ℚ) / 10000 : ℚ) : ℝ) := by exact_mod_cast
-        hhiU i
+      have hhi' : (qrVal (root.hi i) : ℝ) ≤ (((28284 : ℚ) / 10000 : ℚ) : ℝ) := by
+        exact_mod_cast hhiU i
       push_cast at hhi'
       have hh : x i ≤ (28284 / 10000 : ℝ) := le_trans (hx i).2 hhi'
       exact ⟨by nlinarith, by nlinarith⟩
@@ -314,8 +314,10 @@ theorem oxRootCond_of_checkOxRootB (cfg : OxDebtCfg) (root : CBox6)
     rcases tup with ⟨i1, i2, i3, i4, i5, i6⟩
     dsimp only at hsh hd4 ⊢
     have hi1 : i1 < 6 := by
+      have hfirst : (dihPerm k).1 = i1 := congrArg Prod.fst hperm
+      rw [← hfirst]
       match k with
-      | 0 | 1 | 2 | 3 | 4 | 5 => simp [dihPerm] at hperm; rcases hperm with ⟨rfl, _⟩; omega
+      | 0 | 1 | 2 | 3 | 4 | 5 => decide
       | _ + 6 => omega
     have hD50 := hdelta x hx
     have hp1_ge2 : (2 : ℝ) ≤ x ⟨i1, hi1⟩ := le_trans (by exact_mod_cast hlo2 ⟨i1, hi1⟩) (hx ⟨i1,

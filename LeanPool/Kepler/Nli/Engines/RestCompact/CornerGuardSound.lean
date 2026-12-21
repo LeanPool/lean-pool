@@ -319,7 +319,7 @@ theorem checkCornerGuardB_sound (cg : CornerGuardKind) (cur : CBox6) (x : Fin 6 
     have hH_pos : 0 < rhoX (x 0 * x 0) (x 1 * x 1) (x 2 * x 2) (x 3 * x 3) (x 4 * x 4) (x 5 * x 5) -
         8 * deltaX (x 0 * x 0) (x 1 * x 1) (x 2 * x 2) (x 3 * x 3) (x 4 * x 4) (x 5 * x 5) := by
           linarith
-    show yOfX rad2X (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) > 2
+    change yOfX rad2X (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) > 2
     simp only [yOfX, rad2X] at hdel_pos ⊢
     rw [gt_iff_lt, lt_div_iff₀ (by linarith)]
     linarith
@@ -369,7 +369,7 @@ theorem checkCornerGuardB_sound (cg : CornerGuardKind) (cur : CBox6) (x : Fin 6 
     have hH_neg : rhoX (a 0) (a 1) (a 2) (a 3) (a 4) (a 5) - 8 * deltaX (a 0) (a 1) (a 2) (a 3) (a
       4) (a 5) < 0 := by
       linarith
-    show yOfX rad2X (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) < 2
+    change yOfX rad2X (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) < 2
     simp only [yOfX, rad2X] at hdel_pos ⊢
     rw [div_lt_iff₀ (by linarith)]
     linarith
@@ -393,7 +393,7 @@ theorem checkCornerGuardB_sound (cg : CornerGuardKind) (cur : CBox6) (x : Fin 6 
       (lt_div_iff₀ hu).mpr (by linarith)
     have hmono := etaX_sq_mono_all (hlo_ge4 0) (hlo_le 0) (hsq_x 0).2
       (hlo_ge4 1) (hlo_le 1) (hsq_x 1).2 (hlo_ge4 5) (hlo_le 5) (hsq_x 5).2
-    show eta_y (x 0) (x 1) (x 5) ^ 2 > 1.34 ^ 2
+    change eta_y (x 0) (x 1) (x 5) ^ 2 > 1.34 ^ 2
     rw [eta_y_sq_eq (hx_rng 0).1 (hx_rng 0).2 (hx_rng 1).1 (hx_rng 1).2 (hx_rng 5).1 (hx_rng 5).2]
     linarith
   | eta126Lt =>
@@ -420,7 +420,7 @@ theorem checkCornerGuardB_sound (cg : CornerGuardKind) (cur : CBox6) (x : Fin 6 
       (div_lt_iff₀ hu).mpr (by linarith)
     have hmono := etaX_sq_mono_all (hsq_x 0).1 (hhi_ge 0) (min_le_left _ _)
       (hsq_x 1).1 (hhi_ge 1) (min_le_left _ _) (hsq_x 5).1 (hhi_ge 5) (min_le_left _ _)
-    show eta_y (x 0) (x 1) (x 5) ^ 2 < 1.34 ^ 2
+    change eta_y (x 0) (x 1) (x 5) ^ 2 < 1.34 ^ 2
     rw [eta_y_sq_eq (hx_rng 0).1 (hx_rng 0).2 (hx_rng 1).1 (hx_rng 1).2 (hx_rng 5).1 (hx_rng 5).2]
     linarith
   | eta126Gt2 =>
@@ -443,7 +443,7 @@ theorem checkCornerGuardB_sound (cg : CornerGuardKind) (cur : CBox6) (x : Fin 6 
       (lt_div_iff₀ hu).mpr (by linarith)
     have hmono := etaX_sq_mono_all (hlo_ge4 0) (hlo_le 0) (hsq_x 0).2
       (hlo_ge4 1) (hlo_le 1) (hsq_x 1).2 (hlo_ge4 5) (hlo_le 5) (hsq_x 5).2
-    show eta_y (x 0) (x 1) (x 5) ^ 2 > 2
+    change eta_y (x 0) (x 1) (x 5) ^ 2 > 2
     rw [eta_y_sq_eq (hx_rng 0).1 (hx_rng 0).2 (hx_rng 1).1 (hx_rng 1).2 (hx_rng 5).1 (hx_rng 5).2]
     linarith
   | eta135Gt =>
@@ -466,7 +466,7 @@ theorem checkCornerGuardB_sound (cg : CornerGuardKind) (cur : CBox6) (x : Fin 6 
       (lt_div_iff₀ hu).mpr (by linarith)
     have hmono := etaX_sq_mono_all (hlo_ge4 0) (hlo_le 0) (hsq_x 0).2
       (hlo_ge4 2) (hlo_le 2) (hsq_x 2).2 (hlo_ge4 4) (hlo_le 4) (hsq_x 4).2
-    show eta_y (x 0) (x 2) (x 4) ^ 2 > 1.34 ^ 2
+    change eta_y (x 0) (x 2) (x 4) ^ 2 > 1.34 ^ 2
     rw [eta_y_sq_eq (hx_rng 0).1 (hx_rng 0).2 (hx_rng 2).1 (hx_rng 2).2 (hx_rng 4).1 (hx_rng 4).2]
     linarith
 

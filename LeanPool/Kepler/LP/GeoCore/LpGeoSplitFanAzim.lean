@@ -74,175 +74,29 @@ theorem node_split_fan {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
 
 /-! ## §2 `face_split_fan_face_explicit` (HOL add_triangle:1111) -/
 
-/-- HOL `face_split_fan_face_explicit` (`add_triangle-compiled.hl:1111`):
-the two faces created by the split, their cardinalities, and the
-membership/inequality clauses. -/
-theorem face_split_fan_face_explicit {V : Set V3} {E : Set (Set V3)}
-    (hfan : FAN 0 V E) (hfs : FullySurrounded V E) {v w : V3}
-    (hd : (v, w) ∈ dartOfFan V E) (hfan2 : FAN 0 V (splitFanEdge V E v w))
+private theorem splitFanFace_spliced {V : Set V3} {E : Set (Set V3)} {v w : V3}
+    (hfan : FAN 0 V E) (hfs : FullySurrounded V E)
+    (hd0 : (v, w) ∈ dartOfFan V E) (hd1 : (v, w) ∈ dart1OfFan V E)
+    (hfan2 : FAN 0 V (splitFanEdge V E v w))
     (h3 : 3 < ((hypermapOfFanTl V E hfan).face (v, w)).ncard) :
     let w1 := sigmaFan 0 V E v w
-    (hypermapOfFanTl V (splitFanEdge V E v w) hfan2).face (v, w) =
-        ({(v, w), (w, w1), (w1, v)} : Set (V3 × V3)) ∧
+    ({w, w1} : Set V3) ∉ E → v ≠ w1 →
+    (w1, v) ∈ dart1OfFan V E →
+    (sigmaFan 0 V E w1 v, w1) ∈ dart1OfFan V E →
+    fFanPair 0 V E (w1, v) = (v, w) →
+    fFanPair 0 V E (sigmaFan 0 V E w1 v, w1) = (w1, v) →
+    (w1, w) ∈ dart1OfFan V (splitFanEdge V E v w) →
+    (sigmaFan 0 V E w1 v, w1) ∈ dart1OfFan V (splitFanEdge V E v w) →
     (hypermapOfFanTl V (splitFanEdge V E v w) hfan2).face (w1, w) =
         insert (w1, w) ((hypermapOfFanTl V E hfan).face (v, w) \
           ({(v, w), (w1, v)} : Set (V3 × V3))) ∧
-    ((hypermapOfFanTl V (splitFanEdge V E v w) hfan2).face (v, w)).ncard = 3 ∧
     ((hypermapOfFanTl V (splitFanEdge V E v w) hfan2).face (w1, w)).ncard =
         ((hypermapOfFanTl V E hfan).face (v, w)).ncard - 1 ∧
-    (v, w) ∈ (hypermapOfFanTl V E hfan).face (v, w) ∧
     (w1, v) ∈ (hypermapOfFanTl V E hfan).face (v, w) ∧
-    (w1, w) ∉ (hypermapOfFanTl V E hfan).face (v, w) ∧
-    w1 ≠ w ∧ v ≠ w ∧ v ≠ w1 := by
-  intro w1
-  have hd0 := hd
-  have hd1 : (v, w) ∈ dart1OfFan V E := by
-    rw [p22b_fs_dartOfFan_eq hfan hfs] at hd; exact hd
-  have hvw_ne : v ≠ w := edge_ne_of_fan hfan hd1
-  have hvuE : ({w1, v} : Set V3) ∈ E := by
-    have h := sigma_fan_in_setOfEdge (x := 0) (v := v) (u := w) hfan
-      ((properties_of_setOfEdge_fan 0 V E v w hfan).mp hd1)
-    have h1 : ({v, w1} : Set V3) ∈ E :=
-      (properties_of_setOfEdge_fan 0 V E v w1 hfan).mpr h
-    rwa [Set.pair_comm v w1] at h1
-  have hw1_ne : w1 ≠ w := by
-    have hcard1 : ∀ z : V3, z ∈ V → 1 < (setOfEdge z V E).ncard :=
-      p22a_fs_ncard_gt1 hfan hfs
-    have hne : setOfEdge v V E ≠ {w} := by
-      intro he
-      have h1 := hcard1 v (FAN_in_setOfEdge 0 V E v w hfan hd1).1
-      rw [he, Set.ncard_singleton] at h1
-      omega
-    exact (SIGMA_FAN hne hfan
-      ((properties_of_setOfEdge_fan 0 V E v w hfan).mp hd1)).2.1
-  have hv_ne_w1 : v ≠ w1 := by
-    intro h
-    have h80 : fan80 0 V E := p22b_fully_surrounded_imp_fan80 hfan hfs
-    have hθ : 0 < azim 0 v w w1 := (h80 v w hd1).1
-    rw [← h] at hθ
-    have hz : azim 0 v w v = 0 := by
-      unfold azim
-      rw [ite_eq_left]
-      right
-      exact collinear3_pair_right (v0 := (0 : V3)) (v1 := v) (x := v) rfl
-    rw [hz] at hθ
-    linarith
-  have hwv_notin : ({w, w1} : Set V3) ∉ E := by
-    intro hmem
-    exact fs_diag_not_in_dart hfan hfs hd0 h3 (by
-      rw [p22b_fs_dartOfFan_eq hfan hfs]; exact hmem)
-  have hw1v_dartE : (w1, v) ∈ dart1OfFan V E := hvuE
-  have hw1v_dartE1 : (w1, v) ∈ dart1OfFan V (splitFanEdge V E v w) :=
-    dart1_subset_splitFanEdge v w hvuE
-  have hw1V : w1 ∈ V := (FAN_in_setOfEdge 0 V E w1 v hfan hvuE).1
+    (w1, w) ∉ (hypermapOfFanTl V E hfan).face (v, w) := by
+  intro w1 hwv_notin hv_ne_w1 hw1v_dartE hw2_dartE hfE_w1v hfE_w2 hw1w_dartE1 hw2_dartE1
   have hf := f_split_fan_face hfan hfs hd0 h3
   dsimp only at hf
-  -- `f` of the old fan at the two darts adjacent to the split
-  have hinv_vw1 : inverseSigmaFan 0 V E v w1 = w := by
-    rw [← inverse_sigma_fan_eq_inverse1 (v := v) (w := w1) hfan
-      (by rw [Set.pair_comm v w1]; exact hvuE)]
-    exact (INVERSE1_SIGMA_FAN (v := v) hfan).2.2 w hd1
-  have hfE_w1v : fFanPair 0 V E (w1, v) = (v, w) := by
-    unfold fFanPair
-    rw [hinv_vw1]
-  have hw1w2E : ({w1, sigmaFan 0 V E w1 v} : Set V3) ∈ E :=
-    (properties_of_setOfEdge_fan 0 V E w1 (sigmaFan 0 V E w1 v) hfan).mpr
-      (sigma_fan_in_setOfEdge hfan
-        ((properties_of_setOfEdge_fan 0 V E w1 v hfan).mp hvuE))
-  have hinv_w1w2 : inverseSigmaFan 0 V E w1 (sigmaFan 0 V E w1 v) = v := by
-    rw [← inverse_sigma_fan_eq_inverse1 (v := w1) (w := sigmaFan 0 V E w1 v) hfan hw1w2E]
-    exact (INVERSE1_SIGMA_FAN (v := w1) hfan).2.2 v hvuE
-  have hfE_w2 : fFanPair 0 V E (sigmaFan 0 V E w1 v, w1) = (w1, v) := by
-    unfold fFanPair
-    rw [hinv_w1w2]
-  have hw2_dartE : (sigmaFan 0 V E w1 v, w1) ∈ dart1OfFan V E := by
-    show ({sigmaFan 0 V E w1 v, w1} : Set V3) ∈ E
-    rw [Set.pair_comm (sigmaFan 0 V E w1 v) w1]
-    exact hw1w2E
-  have hvw_dartE1 : (v, w) ∈ dart1OfFan V (splitFanEdge V E v w) :=
-    dart1_subset_splitFanEdge v w hd1
-  have hww1_dartE1 : (w, w1) ∈ dart1OfFan V (splitFanEdge V E v w) := by
-    show ({w, sigmaFan 0 V E v w} : Set V3) ∈ splitFanEdge V E v w
-    unfold splitFanEdge
-    exact Set.mem_insert _ _
-  have hw1w_dartE1 : (w1, w) ∈ dart1OfFan V (splitFanEdge V E v w) := by
-    show ({w1, w} : Set V3) ∈ splitFanEdge V E v w
-    rw [Set.pair_comm w1 w]
-    unfold splitFanEdge
-    exact Set.mem_insert _ _
-  have hw2_dartE1 : (sigmaFan 0 V E w1 v, w1) ∈ dart1OfFan V (splitFanEdge V E v w) :=
-    dart1_subset_splitFanEdge v w hw2_dartE
-  -- (1) the triangular face `face H2 (v,w)`
-  have hfm2_w1v : (hypermapOfFanTl V (splitFanEdge V E v w) hfan2).faceMap (w1, v) =
-      (v, w) := by
-    have hgen := hf.2.2.2.2 (w1, v) (Or.inr hw1v_dartE1)
-      (by intro h; exact hvw_ne (congrArg Prod.snd h))
-      (by intro h; exact hw1_ne (congrArg Prod.fst h))
-      (by intro h; exact hvw_ne (congrArg Prod.snd h))
-      (by intro h; exact hv_ne_w1 (congrArg Prod.snd h))
-    rw [faceMapTl_apply (hfan := hfan2) hw1v_dartE1, hgen, hfE_w1v]
-  have hcyc3 : ((hypermapOfFanTl V (splitFanEdge V E v w) hfan2).faceMap ^ 3) (v, w)
-      = (v, w) := by
-    rw [Equiv.Perm.coe_pow]
-    rw [show (3 : ℕ) = 2 + 1 from rfl, Function.iterate_succ_apply',
-      show (2 : ℕ) = 1 + 1 from rfl, Function.iterate_succ_apply',
-      show (1 : ℕ) = 0 + 1 from rfl, Function.iterate_succ_apply',
-      Function.iterate_zero, id_eq]
-    rw [faceMapTl_apply (hfan := hfan2) hvw_dartE1, hf.1,
-      faceMapTl_apply (hfan := hfan2) hww1_dartE1, hf.2.1, hfm2_w1v]
-  have hface2_vw : (hypermapOfFanTl V (splitFanEdge V E v w) hfan2).face (v, w) =
-      ({(v, w), (w, w1), (w1, v)} : Set (V3 × V3)) := by
-    have horb := orbit_cyclic (hypermapOfFanTl V (splitFanEdge V E v w) hfan2).faceMap
-      (by norm_num : (3 : ℕ) ≠ 0) hcyc3
-    rw [show (hypermapOfFanTl V (splitFanEdge V E v w) hfan2).face (v, w) =
-      orbitMap (hypermapOfFanTl V (splitFanEdge V E v w) hfan2).faceMap (v, w) from rfl, horb]
-    ext y
-    constructor
-    · rintro ⟨i, hi, rfl⟩
-      change ((hypermapOfFanTl V (splitFanEdge V E v w) hfan2).faceMap ^ i) (v, w) ∈
-        ({(v, w), (w, w1), (w1, v)} : Set (V3 × V3))
-      have hi3 : i < 3 := Finset.mem_range.mp hi
-      rcases (by omega : i = 0 ∨ i = 1 ∨ i = 2) with rfl | rfl | rfl
-      · rw [pow_zero, Equiv.Perm.one_apply]
-        exact Set.mem_insert_iff.mpr (Or.inl rfl)
-      · rw [pow_one, faceMapTl_apply (hfan := hfan2) hvw_dartE1, hf.1]
-        exact Set.mem_insert_iff.mpr (Or.inr (Set.mem_insert_iff.mpr (Or.inl rfl)))
-      · rw [show (2 : ℕ) = 1 + 1 from rfl, pow_add, pow_one, Equiv.Perm.mul_apply,
-          faceMapTl_apply (hfan := hfan2) hvw_dartE1, hf.1,
-          faceMapTl_apply (hfan := hfan2) hww1_dartE1, hf.2.1]
-        exact Set.mem_insert_iff.mpr (Or.inr (Set.mem_insert_iff.mpr
-          (Or.inr (Set.mem_singleton_iff.mpr rfl))))
-    · intro hy
-      rcases Set.mem_insert_iff.mp hy with rfl | hy
-      · exact ⟨0, Finset.mem_range.mpr (by norm_num),
-          by change ((hypermapOfFanTl V (splitFanEdge V E v w) hfan2).faceMap ^ 0) (v, w) = (v, w)
-             rw [pow_zero, Equiv.Perm.one_apply]⟩
-      rcases Set.mem_insert_iff.mp hy with rfl | hy
-      · exact ⟨1, Finset.mem_range.mpr (by norm_num),
-          by change ((hypermapOfFanTl V (splitFanEdge V E v w) hfan2).faceMap ^ 1) (v, w) = (w, w1)
-             rw [pow_one, faceMapTl_apply (hfan := hfan2) hvw_dartE1, hf.1]⟩
-      rw [Set.mem_singleton_iff] at hy
-      subst hy
-      exact ⟨2, Finset.mem_range.mpr (by norm_num),
-        by change ((hypermapOfFanTl V (splitFanEdge V E v w) hfan2).faceMap ^ 2) (v, w) = (w1, v)
-           rw [show (2 : ℕ) = 1 + 1 from rfl, pow_add, pow_one, Equiv.Perm.mul_apply,
-             faceMapTl_apply (hfan := hfan2) hvw_dartE1, hf.1,
-             faceMapTl_apply (hfan := hfan2) hww1_dartE1, hf.2.1]⟩
-  have hcard1 : ((hypermapOfFanTl V (splitFanEdge V E v w) hfan2).face (v, w)).ncard = 3 := by
-    have hnot : (v, w) ∉ ({(w, w1), (w1, v)} : Set (V3 × V3)) := by
-      intro hx
-      rcases Set.mem_insert_iff.mp hx with h | h
-      · exact hvw_ne (congrArg Prod.fst h)
-      · rw [Set.mem_singleton_iff] at h
-        exact hvw_ne (congrArg Prod.snd h).symm
-    have hneq : (w, w1) ≠ (w1, v) := by
-      intro h
-      exact hw1_ne (congrArg Prod.fst h).symm
-    have hfin : ({(w, w1), (w1, v)} : Set (V3 × V3)).Finite :=
-      (Set.finite_singleton (w1, v)).insert (w, w1)
-    rw [hface2_vw, show ({(v, w), (w, w1), (w1, v)} : Set (V3 × V3)) =
-      insert (v, w) ({(w, w1), (w1, v)} : Set (V3 × V3)) from rfl,
-      Set.ncard_insert_of_notMem hnot hfin, Set.ncard_pair hneq]
   -- (2) the spliced face `face H2 (w1,w)`
   have hfw1v : (hypermapOfFanTl V E hfan).faceMap (w1, v) = (v, w) := by
     rw [faceMapTl_apply hw1v_dartE]
@@ -431,13 +285,186 @@ theorem face_split_fan_face_explicit {V : Set V3} {E : Set (Set V3)}
         (fun x hx => hx.1)
     rw [Set.ncard_insert_of_notMem hnot hfin, Set.ncard_sdiff hsub,
       Set.ncard_pair (by intro h; exact hv_ne_w1 (congrArg Prod.fst h))]
-    show ((hypermapOfFanTl V E hfan).face (v, w)).ncard - 2 + 1 = k - 1
+    change ((hypermapOfFanTl V E hfan).face (v, w)).ncard - 2 + 1 = k - 1
     rw [show ((hypermapOfFanTl V E hfan).face (v, w)).ncard = k from rfl]
     omega
+  exact ⟨hface2_w1w, hcard2, (by rw [← hlast]; exact pow_apply_mem_orbitMap _ _ _), hw1w_notF⟩
+
+/-- HOL `face_split_fan_face_explicit` (`add_triangle-compiled.hl:1111`):
+the two faces created by the split, their cardinalities, and the
+membership/inequality clauses. -/
+theorem face_split_fan_face_explicit {V : Set V3} {E : Set (Set V3)}
+    (hfan : FAN 0 V E) (hfs : FullySurrounded V E) {v w : V3}
+    (hd : (v, w) ∈ dartOfFan V E) (hfan2 : FAN 0 V (splitFanEdge V E v w))
+    (h3 : 3 < ((hypermapOfFanTl V E hfan).face (v, w)).ncard) :
+    let w1 := sigmaFan 0 V E v w
+    (hypermapOfFanTl V (splitFanEdge V E v w) hfan2).face (v, w) =
+        ({(v, w), (w, w1), (w1, v)} : Set (V3 × V3)) ∧
+    (hypermapOfFanTl V (splitFanEdge V E v w) hfan2).face (w1, w) =
+        insert (w1, w) ((hypermapOfFanTl V E hfan).face (v, w) \
+          ({(v, w), (w1, v)} : Set (V3 × V3))) ∧
+    ((hypermapOfFanTl V (splitFanEdge V E v w) hfan2).face (v, w)).ncard = 3 ∧
+    ((hypermapOfFanTl V (splitFanEdge V E v w) hfan2).face (w1, w)).ncard =
+        ((hypermapOfFanTl V E hfan).face (v, w)).ncard - 1 ∧
+    (v, w) ∈ (hypermapOfFanTl V E hfan).face (v, w) ∧
+    (w1, v) ∈ (hypermapOfFanTl V E hfan).face (v, w) ∧
+    (w1, w) ∉ (hypermapOfFanTl V E hfan).face (v, w) ∧
+    w1 ≠ w ∧ v ≠ w ∧ v ≠ w1 := by
+  intro w1
+  have hd0 := hd
+  have hd1 : (v, w) ∈ dart1OfFan V E := by
+    rw [p22b_fs_dartOfFan_eq hfan hfs] at hd; exact hd
+  have hvw_ne : v ≠ w := edge_ne_of_fan hfan hd1
+  have hvuE : ({w1, v} : Set V3) ∈ E := by
+    have h := sigma_fan_in_setOfEdge (x := 0) (v := v) (u := w) hfan
+      ((properties_of_setOfEdge_fan 0 V E v w hfan).mp hd1)
+    have h1 : ({v, w1} : Set V3) ∈ E :=
+      (properties_of_setOfEdge_fan 0 V E v w1 hfan).mpr h
+    rwa [Set.pair_comm v w1] at h1
+  have hw1_ne : w1 ≠ w := by
+    have hcard1 : ∀ z : V3, z ∈ V → 1 < (setOfEdge z V E).ncard :=
+      p22a_fs_ncard_gt1 hfan hfs
+    have hne : setOfEdge v V E ≠ {w} := by
+      intro he
+      have h1 := hcard1 v (FAN_in_setOfEdge 0 V E v w hfan hd1).1
+      rw [he, Set.ncard_singleton] at h1
+      omega
+    exact (SIGMA_FAN hne hfan
+      ((properties_of_setOfEdge_fan 0 V E v w hfan).mp hd1)).2.1
+  have hv_ne_w1 : v ≠ w1 := by
+    intro h
+    have h80 : fan80 0 V E := p22b_fully_surrounded_imp_fan80 hfan hfs
+    have hθ : 0 < azim 0 v w w1 := (h80 v w hd1).1
+    rw [← h] at hθ
+    have hz : azim 0 v w v = 0 := by
+      unfold azim
+      rw [ite_eq_left]
+      right
+      exact collinear3_pair_right (v0 := (0 : V3)) (v1 := v) (x := v) rfl
+    rw [hz] at hθ
+    linarith
+  have hwv_notin : ({w, w1} : Set V3) ∉ E := by
+    intro hmem
+    exact fs_diag_not_in_dart hfan hfs hd0 h3 (by
+      rw [p22b_fs_dartOfFan_eq hfan hfs]; exact hmem)
+  have hw1v_dartE : (w1, v) ∈ dart1OfFan V E := hvuE
+  have hw1v_dartE1 : (w1, v) ∈ dart1OfFan V (splitFanEdge V E v w) :=
+    dart1_subset_splitFanEdge v w hvuE
+  have hw1V : w1 ∈ V := (FAN_in_setOfEdge 0 V E w1 v hfan hvuE).1
+  have hf := f_split_fan_face hfan hfs hd0 h3
+  dsimp only at hf
+  -- `f` of the old fan at the two darts adjacent to the split
+  have hinv_vw1 : inverseSigmaFan 0 V E v w1 = w := by
+    rw [← inverse_sigma_fan_eq_inverse1 (v := v) (w := w1) hfan
+      (by rw [Set.pair_comm v w1]; exact hvuE)]
+    exact (INVERSE1_SIGMA_FAN (v := v) hfan).2.2 w hd1
+  have hfE_w1v : fFanPair 0 V E (w1, v) = (v, w) := by
+    unfold fFanPair
+    rw [hinv_vw1]
+  have hw1w2E : ({w1, sigmaFan 0 V E w1 v} : Set V3) ∈ E :=
+    (properties_of_setOfEdge_fan 0 V E w1 (sigmaFan 0 V E w1 v) hfan).mpr
+      (sigma_fan_in_setOfEdge hfan
+        ((properties_of_setOfEdge_fan 0 V E w1 v hfan).mp hvuE))
+  have hinv_w1w2 : inverseSigmaFan 0 V E w1 (sigmaFan 0 V E w1 v) = v := by
+    rw [← inverse_sigma_fan_eq_inverse1 (v := w1) (w := sigmaFan 0 V E w1 v) hfan hw1w2E]
+    exact (INVERSE1_SIGMA_FAN (v := w1) hfan).2.2 v hvuE
+  have hfE_w2 : fFanPair 0 V E (sigmaFan 0 V E w1 v, w1) = (w1, v) := by
+    unfold fFanPair
+    rw [hinv_w1w2]
+  have hw2_dartE : (sigmaFan 0 V E w1 v, w1) ∈ dart1OfFan V E := by
+    change ({sigmaFan 0 V E w1 v, w1} : Set V3) ∈ E
+    rw [Set.pair_comm (sigmaFan 0 V E w1 v) w1]
+    exact hw1w2E
+  have hvw_dartE1 : (v, w) ∈ dart1OfFan V (splitFanEdge V E v w) :=
+    dart1_subset_splitFanEdge v w hd1
+  have hww1_dartE1 : (w, w1) ∈ dart1OfFan V (splitFanEdge V E v w) := by
+    change ({w, sigmaFan 0 V E v w} : Set V3) ∈ splitFanEdge V E v w
+    unfold splitFanEdge
+    exact Set.mem_insert _ _
+  have hw1w_dartE1 : (w1, w) ∈ dart1OfFan V (splitFanEdge V E v w) := by
+    change ({w1, w} : Set V3) ∈ splitFanEdge V E v w
+    rw [Set.pair_comm w1 w]
+    unfold splitFanEdge
+    exact Set.mem_insert _ _
+  have hw2_dartE1 : (sigmaFan 0 V E w1 v, w1) ∈ dart1OfFan V (splitFanEdge V E v w) :=
+    dart1_subset_splitFanEdge v w hw2_dartE
+  -- (1) the triangular face `face H2 (v,w)`
+  have hfm2_w1v : (hypermapOfFanTl V (splitFanEdge V E v w) hfan2).faceMap (w1, v) =
+      (v, w) := by
+    have hgen := hf.2.2.2.2 (w1, v) (Or.inr hw1v_dartE1)
+      (by intro h; exact hvw_ne (congrArg Prod.snd h))
+      (by intro h; exact hw1_ne (congrArg Prod.fst h))
+      (by intro h; exact hvw_ne (congrArg Prod.snd h))
+      (by intro h; exact hv_ne_w1 (congrArg Prod.snd h))
+    rw [faceMapTl_apply (hfan := hfan2) hw1v_dartE1, hgen, hfE_w1v]
+  have hcyc3 : ((hypermapOfFanTl V (splitFanEdge V E v w) hfan2).faceMap ^ 3) (v, w)
+      = (v, w) := by
+    rw [Equiv.Perm.coe_pow]
+    rw [show (3 : ℕ) = 2 + 1 from rfl, Function.iterate_succ_apply',
+      show (2 : ℕ) = 1 + 1 from rfl, Function.iterate_succ_apply',
+      show (1 : ℕ) = 0 + 1 from rfl, Function.iterate_succ_apply',
+      Function.iterate_zero, id_eq]
+    rw [faceMapTl_apply (hfan := hfan2) hvw_dartE1, hf.1,
+      faceMapTl_apply (hfan := hfan2) hww1_dartE1, hf.2.1, hfm2_w1v]
+  have hface2_vw : (hypermapOfFanTl V (splitFanEdge V E v w) hfan2).face (v, w) =
+      ({(v, w), (w, w1), (w1, v)} : Set (V3 × V3)) := by
+    have horb := orbit_cyclic (hypermapOfFanTl V (splitFanEdge V E v w) hfan2).faceMap
+      (by norm_num : (3 : ℕ) ≠ 0) hcyc3
+    rw [show (hypermapOfFanTl V (splitFanEdge V E v w) hfan2).face (v, w) =
+      orbitMap (hypermapOfFanTl V (splitFanEdge V E v w) hfan2).faceMap (v, w) from rfl, horb]
+    ext y
+    constructor
+    · rintro ⟨i, hi, rfl⟩
+      change ((hypermapOfFanTl V (splitFanEdge V E v w) hfan2).faceMap ^ i) (v, w) ∈
+        ({(v, w), (w, w1), (w1, v)} : Set (V3 × V3))
+      have hi3 : i < 3 := Finset.mem_range.mp hi
+      rcases (by omega : i = 0 ∨ i = 1 ∨ i = 2) with rfl | rfl | rfl
+      · rw [pow_zero, Equiv.Perm.one_apply]
+        exact Set.mem_insert_iff.mpr (Or.inl rfl)
+      · rw [pow_one, faceMapTl_apply (hfan := hfan2) hvw_dartE1, hf.1]
+        exact Set.mem_insert_iff.mpr (Or.inr (Set.mem_insert_iff.mpr (Or.inl rfl)))
+      · rw [show (2 : ℕ) = 1 + 1 from rfl, pow_add, pow_one, Equiv.Perm.mul_apply,
+          faceMapTl_apply (hfan := hfan2) hvw_dartE1, hf.1,
+          faceMapTl_apply (hfan := hfan2) hww1_dartE1, hf.2.1]
+        exact Set.mem_insert_iff.mpr (Or.inr (Set.mem_insert_iff.mpr
+          (Or.inr (Set.mem_singleton_iff.mpr rfl))))
+    · intro hy
+      rcases Set.mem_insert_iff.mp hy with rfl | hy
+      · exact ⟨0, Finset.mem_range.mpr (by norm_num),
+          by change ((hypermapOfFanTl V (splitFanEdge V E v w) hfan2).faceMap ^ 0) (v, w) = (v, w)
+             rw [pow_zero, Equiv.Perm.one_apply]⟩
+      rcases Set.mem_insert_iff.mp hy with rfl | hy
+      · exact ⟨1, Finset.mem_range.mpr (by norm_num),
+          by change ((hypermapOfFanTl V (splitFanEdge V E v w) hfan2).faceMap ^ 1) (v, w) = (w, w1)
+             rw [pow_one, faceMapTl_apply (hfan := hfan2) hvw_dartE1, hf.1]⟩
+      rw [Set.mem_singleton_iff] at hy
+      subst hy
+      exact ⟨2, Finset.mem_range.mpr (by norm_num),
+        by change ((hypermapOfFanTl V (splitFanEdge V E v w) hfan2).faceMap ^ 2) (v, w) = (w1, v)
+           rw [show (2 : ℕ) = 1 + 1 from rfl, pow_add, pow_one, Equiv.Perm.mul_apply,
+             faceMapTl_apply (hfan := hfan2) hvw_dartE1, hf.1,
+             faceMapTl_apply (hfan := hfan2) hww1_dartE1, hf.2.1]⟩
+  have hcard1 : ((hypermapOfFanTl V (splitFanEdge V E v w) hfan2).face (v, w)).ncard = 3 := by
+    have hnot : (v, w) ∉ ({(w, w1), (w1, v)} : Set (V3 × V3)) := by
+      intro hx
+      rcases Set.mem_insert_iff.mp hx with h | h
+      · exact hvw_ne (congrArg Prod.fst h)
+      · rw [Set.mem_singleton_iff] at h
+        exact hvw_ne (congrArg Prod.snd h).symm
+    have hneq : (w, w1) ≠ (w1, v) := by
+      intro h
+      exact hw1_ne (congrArg Prod.fst h).symm
+    have hfin : ({(w, w1), (w1, v)} : Set (V3 × V3)).Finite :=
+      (Set.finite_singleton (w1, v)).insert (w, w1)
+    rw [hface2_vw, show ({(v, w), (w, w1), (w1, v)} : Set (V3 × V3)) =
+      insert (v, w) ({(w, w1), (w1, v)} : Set (V3 × V3)) from rfl,
+      Set.ncard_insert_of_notMem hnot hfin, Set.ncard_pair hneq]
+  obtain ⟨hface2_w1w, hcard2, hw1v_mem, hw1w_notF⟩ :=
+    splitFanFace_spliced hfan hfs hd0 hd1 hfan2 h3 hwv_notin hv_ne_w1 hw1v_dartE hw2_dartE
+      hfE_w1v hfE_w2 hw1w_dartE1 hw2_dartE1
   exact ⟨hface2_vw, hface2_w1w, hcard1, hcard2,
     Kepler.Text.Hypermap.mem_face_self (hypermapOfFanTl V E hfan) (v, w),
-    (by rw [← hlast]; exact pow_apply_mem_orbitMap _ _ _),
-    hw1w_notF, hw1_ne, hvw_ne, hv_ne_w1⟩
+    hw1v_mem, hw1w_notF, hw1_ne, hvw_ne, hv_ne_w1⟩
 
 
 end Kepler.Text.LP.GeoCore.SplitFan
@@ -566,7 +593,7 @@ theorem faces_addDiag {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
     intro hfan2
     obtain ⟨-, -, -, -, -, -, hww1_dart, -⟩ := wk_fan3 hfan hd1 h3eq
     have hw1w_dart : (w1, w) ∈ dart1OfFan V E := by
-      show ({w1, w} : Set V3) ∈ E
+      change ({w1, w} : Set V3) ∈ E
       rw [Set.pair_comm w1 w]
       exact hww1_dart
     have hF_mem : (hypermapOfFanTl V E hfan2).face (v, w)
@@ -728,7 +755,7 @@ theorem azim_split_fan_face_eq {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E
     have hfanEq : ∀ (E' : Set (Set V3)) (h : (setOfEdge d.1 V E').ncard > 1),
         Kepler.Text.Fan.azimFan 0 V E' d.1 d.2 = azim 0 d.1 d.2 (sigmaFan 0 V E' d.1 d.2) := by
       intro E' h
-      show (if (setOfEdge d.1 V E').ncard > 1 then
+      change (if (setOfEdge d.1 V E').ncard > 1 then
           azim 0 d.1 d.2 (sigmaFan 0 V E' d.1 d.2) else 2 * Real.pi) =
         azim 0 d.1 d.2 (sigmaFan 0 V E' d.1 d.2)
       rw [ite_eq_left h]

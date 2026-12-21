@@ -482,7 +482,7 @@ theorem wedge_eq_affGt {v0 v1 w1 w2 : V3} (h1 : ¬ Collinear3 v0 v1 w1)
 /-! ## Volume of `ball ∩ affGt` (HOL `HAS_MEASURE_LUNE`, `flyspeck.ml:5529`) -/
 
 /--
-Two vector-sized subspace dimensions <unk>2.
+Two vectors span a subspace of dimension at most two.
 -/
 private theorem finrank_span_pair_le_two (a b : V3) :
     finrank ℝ (Submodule.span ℝ ({a, b} : Set V3)) ≤ 2 := by
@@ -620,7 +620,7 @@ theorem volume_ball_affGt {z w w1 w2 : V3} {r : ℝ} (hr : 0 ≤ r)
 /-! ## Non-Coplanar Case (HOL `HAS_MEASURE_LUNE_SIMPLE`, `flyspeck.ml:5614`) -/
 
 /--
-Two dots of collinear <unk> imitation package members (when two dots are different).
+For two distinct endpoints, collinearity is equivalent to membership in their affine span.
 -/
 private theorem collinear3_iff_mem_affineSpan {v0 v1 y : V3} (hv0v1 : v0 ≠ v1) :
     Collinear3 v0 v1 y ↔
@@ -639,7 +639,7 @@ private theorem collinear3_iff_mem_affineSpan {v0 v1 y : V3} (hv0v1 : v0 ≠ v1)
     exact (collinear3_iff_smul (w := v1) (v := v0) hv0v1.symm).mpr ⟨r, hsmul⟩
 
 /--
-Three-point conjunction <unk> after adding a little bit (`{z,w,w1,w2}`).
+Adding another point to three collinear points gives a coplanar set.
 -/
 private theorem coplanar_of_collinear3 {z w w1 w2 : V3}
     (hc : Collinear3 z w w1) : Coplanar ({z, w, w1, w2} : Set V3) := by

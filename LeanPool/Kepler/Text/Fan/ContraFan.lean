@@ -796,12 +796,9 @@ theorem fan7_2 (V : Set V3) (hann : V ⊆ ballAnnulus) (hpack : Packing V)
       exact ⟨(affGe_0_1_char v 0).2 ⟨0, le_refl 0, by simp⟩,
         (affGe_0_1_char w 0).2 ⟨0, le_refl 0, by simp⟩⟩
 
-/--
-HOL `fan7_3` (CKQOWSA.hl:178-276): aff_ge distribution rule for three points (side x single point).
-Moe `LEMMA_3_POINTS_FINAL` is authentic, corresponding to the HOL structure line by line: u <unk> e
-The cone of the `SUBSET_INTER_ABSORPTION` branch (: 190-216) + u <unk> e (: 227-270) +
-Three points (: 271-276).
--/
+/-- Flyspeck `fan7_3` (`CKQOWSA.hl:178-276`) describes the intersection of the
+cones on an edge and a vertex. The proof uses `LEMMA_3_POINTS_FINAL` when the
+vertex is distinct from both endpoints. -/
 theorem fan7_3 (V : Set V3) (hann : V ⊆ ballAnnulus) (hpack : Packing V)
     (u : V3) (hu : u ∈ V) (e : Set V3) (he : e ∈ ESTD V) :
     affGe {0} ({u} : Set V3) ∩ affGe {0} e = affGe {0} (({u} : Set V3) ∩ e) := by
@@ -1092,11 +1089,7 @@ theorem fan7_4_1 (V : Set V3) (hann : V ⊆ ballAnnulus) (hpack : Packing V)
     rw [Set.pair_comm v w, Set.pair_comm v' w']
     exact h
 
-/--
-HOL `fan7_4_0` (CKQOWSA.hl:282-293): The division of rules (converted as <unk>) that do not
-intersect.
-Directly applies `LEMMA_4_POINTS_FINAL` (HOL :289 same).
--/
+/-- Flyspeck `fan7_4_0` (`CKQOWSA.hl:282-293`) treats disjoint edges. -/
 theorem fan7_4_0 (V : Set V3) (hann : V ⊆ ballAnnulus) (hpack : Packing V)
     {e1 e2 : Set V3} (he1 : e1 ∈ ESTD V) (he2 : e2 ∈ ESTD V) (hdisj : e1 ∩ e2 = ∅) :
     affGe {0} e1 ∩ affGe {0} e2 = affGe {0} (e1 ∩ e2) := by
@@ -1185,8 +1178,7 @@ theorem ESTD_fan7 (V : Set V3) (hann : V ⊆ ballAnnulus) (hpack : Packing V) :
               rw [hzw]
               exact ⟨Or.inr rfl, hw2e⟩
           exact fan7_4_1 V hann hpack he1 he2 ⟨w, hint⟩
-        · -- Submitted = <unk>
-          have hv2n : ¬ (v = v' ∨ v = w') := fun h => hvin (by simpa using h)
+        · have hv2n : ¬ (v = v' ∨ v = w') := fun h => hvin (by simpa using h)
           have hw2n : ¬ (w = v' ∨ w = w') := fun h => hwin (by simpa using h)
           have hint : ({v, w} : Set V3) ∩ {v', w'} = ∅ := by
             ext z

@@ -57,8 +57,8 @@ def listOfDarts (L : fgraph ℕ) : List (ℕ × ℕ) := (L.map listPairs).flatte
 /--
 Hol `next_el` (`tame/ssreflect/seq2-compiled.hl:24-25`)
 `next_el s x = if (indexl x s = sizel s - 1) then (headl x s) else (nth x s (indexl x s + 1))`.
-Conversion: `indexl` <unk> `List.idxOf` (`idxOf = length` at `x ∉ s`, as agreed with HOL `indexl`)
-`headl x s` <unk>`s.headD x`, `nth x s i` <unk> `s.getD i x` (all default amounts are `x`).
+Lean's `List.idxOf` agrees with HOL `indexl`, including returning the length when `x ∉ s`.
+The counterparts of `headl x s` and `nth x s i` are `s.headD x` and `s.getD i x`.
 -/
 def nextEl {α : Type _} [BEq α] (s : List α) (x : α) : α :=
   if s.idxOf x = s.length - 1 then s.headD x else s.getD (s.idxOf x + 1) x

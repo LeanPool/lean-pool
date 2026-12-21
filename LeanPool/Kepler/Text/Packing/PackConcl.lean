@@ -32,7 +32,7 @@ bounds. All final comparisons are exact rational `norm_num` checks. -/
 noncomputable section
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 
 /-! ## Support kit (UPFZBZM_support_lemmas.hl) -/
 
@@ -148,7 +148,7 @@ private theorem p19_arcsin_bounds :
 private theorem p19_sol0_eq : sol0 = Real.pi / 2 - 3 * Real.arcsin (1 / 3) := by
   have h : Real.arccos (1 / 3) = Real.pi / 2 - Real.arcsin (1 / 3) :=
     Real.arccos_eq_pi_div_two_sub_arcsin _
-  show 3 * Real.arccos (1 / 3) - Real.pi = _
+  change 3 * Real.arccos (1 / 3) - Real.pi = _
   rw [h]; ring
 
 /-- Flyspeck-constants bound `#1.54065 < tau0` (UPFZBZM_support_lemmas.hl:93),
@@ -162,7 +162,7 @@ private theorem tau0_gt_p19 : 1.54065 < tau0 := by
   obtain ⟨hlow, _⟩ := p19_arcsin_bounds
   have hpi : Real.pi < 3.141593 := Real.pi_lt_d6
   have hsol := p19_sol0_eq
-  show (1.54065 : ℝ) < 4 * Real.pi - 20 * sol0
+  change (1.54065 : ℝ) < 4 * Real.pi - 20 * sol0
   rw [hsol]
   linarith
 
@@ -179,7 +179,7 @@ private theorem mm2_gt_p19 : 0.02541 < mm2 := by
   have hN : (0.166118 : ℝ) < 6 * sol0 - Real.pi := by rw [hsol]; linarith
   have htauub : tau0 ≤ 1.540668 := by
     have h6 : tau0 = 60 * Real.arcsin (1 / 3) - 6 * Real.pi := by
-      show 4 * Real.pi - 20 * sol0 = _
+      change 4 * Real.pi - 20 * sol0 = _
       rw [hsol]; ring
     linarith
   have hs2 : (1.414213 : ℝ) < Real.sqrt 2 := by
@@ -422,6 +422,7 @@ private theorem p19_epsilon_pair {e : Set V3} (h : ∃ p : V3 × V3, e = {p.1, p
   Eq.symm (Classical.epsilon_spec_aux (by infer_instance)
     (fun w : V3 × V3 => e = {w.1, w.2}) h)
 
+open Classical in
 /-- The two encodings of the cell-edge inner sum agree: `gammaX` (PA2:448)
 guards on `e ∈ edgeX V X` and then fixes the pair representation `q` of `e`
 by `Classical.epsilon`, while `KIZHLTL4` (PackingAuto16:310) fixes `q` first
@@ -466,6 +467,7 @@ theorem NEGLIGIBLE_FUNC (V : Set V3) (hs : saturated V) (hp : Packing V)
       8 * mm2 * setSum {v | v ∈ V ∧ v ≠ u ∧ dist u v ≤ 2 * h0}
         (fun v => lmfun (hl [u, v]))) : negligibleFun0 G V := by
   subst hG
+  classical
   rw [negligible_fun_any_C]
   -- the four upstream inputs (KIZHLTL.hl ×3 + sum_gamma.hl)
   obtain ⟨c, hc1⟩ := KIZHLTL1 V
@@ -738,19 +740,21 @@ end
 section
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory EuclideanGeometry
+open Kepler.Geom Set MeasureTheory EuclideanGeometry
 
 /-- `hl` re-indexing bridge: `hl [0, a] = hl [u, a + u]` for `a ≠ 0`
 (RDWKARC.hl closing segment; via `RADV_TRANS_EQ` and the `setOfList` pair
 form, same route as PA2's private `hlPairAdd_p2`). -/
 private theorem hlPairAdd_pc {a u : V3} (ha : a ≠ 0) : hl [0, a] = hl [u, a + u] := by
+  classical
   have hsl : ∀ x y : V3, ([x, y].toFinset : Set V3) = {x, y} := by
     intro x y
     ext b
     simp
   have hkey := RADV_TRANS_EQ (0 : V3) a u (Ne.symm ha)
   rw [zero_add] at hkey
-  show radV (([0, a] : List V3).toFinset : Set V3) = radV (([u, a + u] : List V3).toFinset : Set V3)
+  change radV (([0, a] : List V3).toFinset : Set V3) =
+    radV (([u, a + u] : List V3).toFinset : Set V3)
   rw [hsl, hsl]
   exact hkey
 
@@ -858,7 +862,7 @@ theorem rdwkarcConcl_pc : ¬keplerConjecture →
       constructor
       · rintro ⟨hwV, hwu, hdu⟩
         have hdu2 : dist 0 (w - u) = dist u w := by
-          rw [dist_eq_norm, dist_eq_norm]; abel
+          rw [dist_eq_norm, dist_eq_norm]; abel_nf
         have h2wu : 2 ≤ dist u w := Packing.dist_ge_two hP hu hwV (Ne.symm hwu)
         have hVin : w - u + u = w := by abel
         have hinV : (w - u) + u ∈ V := by rw [hVin]; exact hwV
@@ -866,7 +870,7 @@ theorem rdwkarcConcl_pc : ¬keplerConjecture →
         have h2 : 2 ≤ dist 0 (w - u) := by rw [hdu2]; exact h2wu
         refine ⟨w - u, Set.mem_inter hinV (hballmem _ hle h2), hVin⟩
       · rintro ⟨a, ha, rfl⟩
-        show a + u ∈ {v : V3 | v ∈ V ∧ v ≠ u ∧ dist u v ≤ 2 * h0}
+        change a + u ∈ {v : V3 | v ∈ V ∧ v ≠ u ∧ dist u v ≤ 2 * h0}
         obtain ⟨haV, hle, ha2⟩ := hAann a ha
         have ha0 : a ≠ 0 := by
           intro h0
@@ -878,7 +882,7 @@ theorem rdwkarcConcl_pc : ¬keplerConjecture →
           have h' : a + u = (0 : V3) + u := by rw [zero_add]; exact h
           exact ha0 (add_right_cancel h')
         · have hd : dist u (a + u) = dist 0 a := by
-            rw [dist_eq_norm, dist_eq_norm]; abel
+            rw [dist_eq_norm, dist_eq_norm]; abel_nf
           rw [hd]; exact hle
     have key : setSum ({v : V3 | v + u ∈ V} ∩ ballAnnulus)
         (fun w => lmfun (hl [0, w])) =
@@ -892,7 +896,7 @@ theorem rdwkarcConcl_pc : ¬keplerConjecture →
         rw [h0] at ha2
         rw [dist_self] at ha2
         linarith
-      show lmfun (hl [0, a]) = lmfun (hl [u, a + u])
+      change lmfun (hl [0, a]) = lmfun (hl [u, a + u])
       rw [hlPairAdd_pc ha0]
     unfold localAnnulusInequality at hLAI
     rw [key] at hLAI

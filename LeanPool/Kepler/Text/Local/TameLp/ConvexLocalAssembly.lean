@@ -39,7 +39,7 @@ ported from Flyspeck `leaf_cell.hl`, `lp_main_estimate-compiled.hl`, and
 section
 namespace Kepler.Text.TameLp
 
-open Kepler.Geom Kepler.Text.Fan Classical
+open Kepler.Geom Kepler.Text.Fan
 
 variable {V : Set V3} {E : Set (Set V3)}
 
@@ -187,7 +187,11 @@ theorem yk10_isClosed_affGe22 {u0 u1 u2 u3 : V3}
       · exact Or.inl ⟨![t2, t3, t4], fun j => by fin_cases j <;> simp [hsign, ht3, ht4],
           by simpa [Fin.sum_univ_three] using hcombo⟩
       · exact Or.inr ⟨![-t2, t3, t4], fun j => by fin_cases j <;> simp [ht3, ht4]; linarith,
-          by simp [Fin.sum_univ_three]; rw [hcombo]; module⟩
+          by
+            rw [Fin.sum_univ_three]
+            change y - u0 = (-t2) • (u0 - u1) + t3 • (u2 - u0) + t4 • (u3 - u0)
+            rw [hcombo]
+            module⟩
     · rintro (⟨c, hc, hyeq⟩ | ⟨c, hc, hyeq⟩)
       · refine ⟨1 - c 0 - c 1 - c 2, c 0, c 1, c 2, hc 1, hc 2, by ring, ?_⟩
         rw [Fin.sum_univ_three] at hyeq
@@ -203,6 +207,7 @@ private theorem yk10_affGe22_subset_wedgeGe {u0 u1 u2 u3 : V3}
     (h2 : ¬ Collinear3 u0 u1 u2) (h3 : ¬ Collinear3 u0 u1 u3)
     (h23 : u2 ≠ u3) (hπ : azim u0 u1 u2 u3 < Real.pi) :
     affGe ({u0, u1} : Set V3) ({u2, u3} : Set V3) ⊆ wedgeGe u0 u1 u2 u3 := by
+  classical
   have h01 : u0 ≠ u1 := fun he => h2 (he ▸ collinear3_of_eq rfl)
   have hu2v0 : u2 ≠ u0 := fun he => h2 (collinear3_pair_left he)
   have hu2v1 : u2 ≠ u1 := fun he => h2 (collinear3_pair_right he)
@@ -219,8 +224,8 @@ private theorem yk10_affGe22_subset_wedgeGe {u0 u1 u2 u3 : V3}
     exact azim_nonneg _ _ _ _
   · by_cases ht3z : t3 = 0
     · by_cases ht4z : t4 = 0
-      · exact absurd ((collinear3_iff_smul h01.symm).mpr ⟨t2, by simpa [ht3z, ht4z] using hcombo⟩)
-        hcoly
+      · exact (hcoly ((collinear3_iff_smul h01.symm).mpr
+          ⟨t2, by simpa [ht3z, ht4z] using hcombo⟩)).elim
       · have hymem : y ∈ affGt ({u0, u1} : Set V3) ({u3} : Set V3) :=
           (affGt_pair_iff h01 hu3v0 hu3v1).mpr ⟨t4, lt_of_le_of_ne ht4 (Ne.symm ht4z), t2,
             by rw [hcombo, ht3z]; module⟩
@@ -278,8 +283,7 @@ private theorem yk10_one_lt_ee_ePrime {V : Set V3} {E : Set (Set V3)}
     have h0 : fm (Function.invFun (⇑fm) e) = e := Function.invFun_eq ⟨fm.symm e, fm.apply_symm_apply
       e⟩
     exact (hco ▸ (Equiv.eq_symm_apply fm).mpr h0).symm
-  rw [hinv, yk_invFunFFanPairExt_apply hfan e, ite_eq_left_iff.mpr fun h => absurd hd1 h] at
-    hsymm_mem'
+  rw [hinv, yk_invFunFFanPairExt_apply hfan e, ite_eq_left hd1] at hsymm_mem'
   have hsig_dart : (sigmaFan 0 V E e.1 e.2, e.1) ∈ dart1OfFan V E :=
     yk2_faceOrbit_subset_dart1 hfan b hb hsymm_mem'
   have hN'e : e.2 ∈ ee e.1 (ePrime_p2 E f) := (yk6_in_ePrime f e.1 e.2).mpr ⟨hd1, Or.inl he⟩
@@ -369,7 +373,7 @@ private theorem yk10sdarts_coe (hfan : FAN 0 V E) :
 private theorem yk10snn_apply (hfan : FAN 0 V E) {d : V3 × V3} (hd : d ∈ dart1OfFan V E) :
     (yk10snn V E hfan) d = nFanPair 0 V E d := by
   have hmem : d ∈ (finite_dart1_fan hfan).toFinset := (Set.Finite.mem_toFinset _).mpr hd
-  show @Hypermap.nodeMap (V3 × V3) (fun a b' => instDecidableEqProd a b')
+  change @Hypermap.nodeMap (V3 × V3) (fun a b' => instDecidableEqProd a b')
       (hypermapOfFan 0 V E hfan) d = nFanPair 0 V E d
   simp only [hypermapOfFan, extendPerm, Equiv.ofBijective_apply, Fan.res, Finset.mem_coe, hmem,
     ↓reduceIte]

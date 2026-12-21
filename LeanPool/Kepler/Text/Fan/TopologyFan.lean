@@ -729,9 +729,7 @@ noncomputable def changeSphericalCoordinateFan (x v u : V3) : V3 → V3 :=
 
 /-! ## Spherical-Coordinate Azimuth Expansion (`topology.hl:3666-3814`) -/
 
-/--
-HOL topology.hl:3692 `one_edge_fan`: set_of_edge=u} at CARD <unk>1.
--/
+/-- The unique edge in a one-edge fan, as in Flyspeck `topology.hl:3692`. -/
 theorem one_edge_fan (hfan : FAN x V E) (hvu : {v, u} ∈ E)
     (hcard : ¬ (1 < (setOfEdge v V E).ncard)) :
     setOfEdge v V E = {u} := by

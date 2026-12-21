@@ -742,7 +742,9 @@ private theorem szToR_flip (s : SZ) : szToR s.flip = -szToR s := by
   cases s <;> simp [SZ.flip, szToR]
 
 private theorem szToR_add (a b : SZ) : szToR (a.add b) = szToR a + szToR b := by
-  cases a <;> cases b <;> simp [SZ.add, szToR]
+  cases a <;> cases b <;> simp only [SZ.add, szToR, zero_add, add_zero]
+  · rename_i x y
+    exact Nat.cast_add x y
   · rename_i x y
     cases h : Nat.ble x y <;> dsimp only
     · have hlt : y ≤ x := Nat.le_of_not_lt fun hc => by
@@ -750,7 +752,7 @@ private theorem szToR_add (a b : SZ) : szToR (a.add b) = szToR a + szToR b := by
         rw [hb] at h; cases h
       simp [Nat.cast_sub hlt]; ring
     · have hle : x ≤ y := Nat.ble_eq.mp h
-      change szToR (SZ.negOfNat (y - x)) = ↑x - ↑y
+      change szToR (SZ.negOfNat (y - x)) = ↑x + -↑y
       rw [szToR_negOfNat, Nat.cast_sub hle]; ring
   · rename_i x y
     cases h : Nat.ble y x <;> dsimp only
@@ -762,7 +764,9 @@ private theorem szToR_add (a b : SZ) : szToR (a.add b) = szToR a + szToR b := by
     · have hle : y ≤ x := Nat.ble_eq.mp h
       change szToR (SZ.negOfNat (x - y)) = -↑x + ↑y
       rw [szToR_negOfNat, Nat.cast_sub hle]; ring
-  · ring
+  · rename_i x y
+    change -((x + y : ℕ) : ℝ) = -(x : ℝ) + -(y : ℝ)
+    rw [Nat.cast_add, neg_add]
 
 private theorem szToR_sub (a b : SZ) : szToR (a.sub b) = szToR a - szToR b := by
   simp [SZ.sub, szToR_add, szToR_flip, sub_eq_add_neg]
@@ -880,7 +884,7 @@ private theorem nratToR_ofQR (q : QR) : nratToR (NRat.ofQR q) = (qrVal q : ℝ) 
     simp [Int.negSucc_eq]; ring
 
 private theorem nratWf_flip {a : NRat} (hw : nratWf a) : nratWf a.flip := by
-  cases a <;> simp [NRat.flip, nratWf] <;> exact hw
+  cases a <;> exact hw
 
 private theorem nratToR_flip (a : NRat) : nratToR a.flip = -nratToR a := by
   cases a <;> simp [NRat.flip, nratToR, neg_div]
@@ -903,8 +907,11 @@ private theorem nratWf_add {a b : NRat} (ha : nratWf a) (hb : nratWf b) :
       · cases h : Nat.ble (na.mul db) (nb.mul da)
         · dsimp only
           have hlt : nb * da < na * db :=
-            Nat.lt_of_not_le (fun hc => by have hb : Nat.ble (na * db) (nb * da) = true :=
-              Nat.ble_eq.mpr hc; change (na * db).ble (nb * da) = false at h; rw [hb] at h; cases h)
+            Nat.lt_of_not_le (fun hc => by
+              have hb : Nat.ble (na * db) (nb * da) = true := Nat.ble_eq.mpr hc
+              change (na * db).ble (nb * da) = false at h
+              rw [hb] at h
+              cases h)
           exact ⟨Nat.sub_pos_of_lt hlt, Nat.mul_pos ha.2 hb.2⟩
         · dsimp only
           cases hsub : (nb.mul da).sub (na.mul db) with
@@ -913,8 +920,10 @@ private theorem nratWf_add {a b : NRat} (ha : nratWf a) (hb : nratWf b) :
       · cases h : Nat.ble na nb
         · dsimp only
           have hlt : nb < na :=
-            Nat.lt_of_not_le (fun hc => by have hb : Nat.ble na nb = true := Nat.ble_eq.mpr hc; rw
-              [hb] at h; cases h)
+            Nat.lt_of_not_le (fun hc => by
+              have hb : Nat.ble na nb = true := Nat.ble_eq.mpr hc
+              rw [hb] at h
+              cases h)
           exact ⟨Nat.sub_pos_of_lt hlt, ha.2⟩
         · dsimp only
           cases hsub : nb.sub na with
@@ -934,8 +943,11 @@ private theorem nratWf_add {a b : NRat} (ha : nratWf a) (hb : nratWf b) :
       · cases h : Nat.ble (nb.mul da) (na.mul db)
         · dsimp only
           have hlt : na * db < nb * da :=
-            Nat.lt_of_not_le (fun hc => by have hb : Nat.ble (nb * da) (na * db) = true :=
-              Nat.ble_eq.mpr hc; change (nb * da).ble (na * db) = false at h; rw [hb] at h; cases h)
+            Nat.lt_of_not_le (fun hc => by
+              have hb : Nat.ble (nb * da) (na * db) = true := Nat.ble_eq.mpr hc
+              change (nb * da).ble (na * db) = false at h
+              rw [hb] at h
+              cases h)
           exact ⟨Nat.sub_pos_of_lt hlt, Nat.mul_pos ha.2 hb.2⟩
         · dsimp only
           cases hsub : (na.mul db).sub (nb.mul da) with
@@ -944,8 +956,10 @@ private theorem nratWf_add {a b : NRat} (ha : nratWf a) (hb : nratWf b) :
       · cases h : Nat.ble nb na
         · dsimp only
           have hlt : na < nb :=
-            Nat.lt_of_not_le (fun hc => by have hb : Nat.ble nb na = true := Nat.ble_eq.mpr hc; rw
-              [hb] at h; cases h)
+            Nat.lt_of_not_le (fun hc => by
+              have hb : Nat.ble nb na = true := Nat.ble_eq.mpr hc
+              rw [hb] at h
+              cases h)
           exact ⟨Nat.sub_pos_of_lt hlt, ha.2⟩
         · dsimp only
           cases hsub : na.sub nb with
@@ -976,9 +990,11 @@ private theorem nratToR_add {a b : NRat} (ha : nratWf a) (hb : nratWf b) :
       · cases h : Nat.ble (na.mul db) (nb.mul da)
         · dsimp only
           have hlt : nb * da ≤ na * db :=
-            (Nat.lt_of_not_le (fun hc => by have hb : Nat.ble (na * db) (nb * da) = true :=
-              Nat.ble_eq.mpr hc; change (na * db).ble (nb * da) = false at h; rw [hb] at h; cases
-              h)).le
+            (Nat.lt_of_not_le (fun hc => by
+              have hb : Nat.ble (na * db) (nb * da) = true := Nat.ble_eq.mpr hc
+              change (na * db).ble (nb * da) = false at h
+              rw [hb] at h
+              cases h)).le
           have hsub : ((na * db - nb * da : Nat) : ℝ) = (na : ℝ) * (db : ℝ) - (nb : ℝ) * (da : ℝ) :=
             by
             rw [Nat.cast_sub hlt]; push_cast; ring
@@ -1001,8 +1017,10 @@ private theorem nratToR_add {a b : NRat} (ha : nratWf a) (hb : nratWf b) :
         cases h : Nat.ble na nb
         · dsimp only
           have hlt : nb ≤ na :=
-            (Nat.lt_of_not_le (fun hc => by have hb : Nat.ble na nb = true := Nat.ble_eq.mpr hc; rw
-              [hb] at h; cases h)).le
+            (Nat.lt_of_not_le (fun hc => by
+              have hb : Nat.ble na nb = true := Nat.ble_eq.mpr hc
+              rw [hb] at h
+              cases h)).le
           simp only [nratToR, hsub_eq]; rw [Nat.cast_sub hlt]; ring
         · have hle : na ≤ nb := Nat.ble_eq.mp h
           cases hsub : nb.sub na with
@@ -1036,9 +1054,11 @@ private theorem nratToR_add {a b : NRat} (ha : nratWf a) (hb : nratWf b) :
       · cases h : Nat.ble (nb.mul da) (na.mul db)
         · dsimp only
           have hlt : na * db ≤ nb * da :=
-            (Nat.lt_of_not_le (fun hc => by have hb : Nat.ble (nb * da) (na * db) = true :=
-              Nat.ble_eq.mpr hc; change (nb * da).ble (na * db) = false at h; rw [hb] at h; cases
-              h)).le
+            (Nat.lt_of_not_le (fun hc => by
+              have hb : Nat.ble (nb * da) (na * db) = true := Nat.ble_eq.mpr hc
+              change (nb * da).ble (na * db) = false at h
+              rw [hb] at h
+              cases h)).le
           have hsub : ((nb * da - na * db : Nat) : ℝ) = (nb : ℝ) * (da : ℝ) - (na : ℝ) * (db : ℝ) :=
             by
             rw [Nat.cast_sub hlt]; push_cast; ring
@@ -1061,8 +1081,10 @@ private theorem nratToR_add {a b : NRat} (ha : nratWf a) (hb : nratWf b) :
         cases h : Nat.ble nb na
         · dsimp only
           have hlt : na ≤ nb :=
-            (Nat.lt_of_not_le (fun hc => by have hb : Nat.ble nb na = true := Nat.ble_eq.mpr hc; rw
-              [hb] at h; cases h)).le
+            (Nat.lt_of_not_le (fun hc => by
+              have hb : Nat.ble nb na = true := Nat.ble_eq.mpr hc
+              rw [hb] at h
+              cases h)).le
           simp only [nratToR, hsub_eq]; rw [Nat.cast_sub hlt]; ring
         · have hle : nb ≤ na := Nat.ble_eq.mp h
           cases hsub : na.sub nb with
@@ -1740,6 +1762,165 @@ private theorem mkCornerPoly_eval {s t : NRat} (hs : nratWf s) (ht : nratWf t)
       pLo pHi rfl hm1R.symm rfl hm4R.symm
     rw [← heq]; ring
 
+private def cornerDegreeFiveCheck (cp : PolyNRat) (r10 r11 r40 r41 : SZ) (d1 d4 : Nat) : Bool :=
+  let (a00, a01, a02, a03, a04, a05, d0) := common6Z cp.c00 cp.c01 cp.c02 cp.c03 cp.c04 cp.c05
+  let (a10, a11, a12, a13, a14, _, d1r) := common6Z cp.c10 cp.c11 cp.c12 cp.c13 cp.c14 .zero
+  let (a20, a21, a22, a23, d2r) := common4Z cp.c20 cp.c21 cp.c22 cp.c23
+  let (a30, a31, a32, _, d3r) := common4Z cp.c30 cp.c31 cp.c32 .zero
+  let (a40, a41, _, _, d4r) := common4Z cp.c40 cp.c41 .zero .zero
+  let (a50, _, d5r) := common2Z cp.c50 .zero
+  let (q00, q01, q02, q03, q04, q05) := shiftPoly5Z a00 a01 a02 a03 a04 a05 r40 r41 d4
+  let (b00, b01, b02, b03, b04, b05) := p2b5Z q00 q01 q02 q03 q04 q05
+  let (q10, q11, q12, q13, q14, q15) := shiftPoly5Z a10 a11 a12 a13 a14 .zero r40 r41 d4
+  let (b10, b11, b12, b13, b14, b15) := p2b5Z q10 q11 q12 q13 q14 q15
+  let (q20, q21, q22, q23, q24, q25) := shiftPoly5Z a20 a21 a22 a23 .zero .zero r40 r41 d4
+  let (b20, b21, b22, b23, b24, b25) := p2b5Z q20 q21 q22 q23 q24 q25
+  let (q30, q31, q32, q33, q34, q35) := shiftPoly5Z a30 a31 a32 .zero .zero .zero r40 r41 d4
+  let (b30, b31, b32, b33, b34, b35) := p2b5Z q30 q31 q32 q33 q34 q35
+  let (q40, q41, q42, q43, q44, q45) := shiftPoly5Z a40 a41 .zero .zero .zero .zero r40 r41 d4
+  let (b40, b41, b42, b43, b44, b45) := p2b5Z q40 q41 q42 q43 q44 q45
+  let (q50, q51, q52, q53, q54, q55) := shiftPoly5Z a50 .zero .zero .zero .zero .zero r40 r41 d4
+  let (b50, b51, b52, b53, b54, b55) := p2b5Z q50 q51 q52 q53 q54 q55
+  let k01 := Nat.mul d0 d1r
+  let k23 := Nat.mul d2r d3r
+  let k45 := Nat.mul d4r d5r
+  let k0 := Nat.mul (Nat.mul d1r k23) k45
+  let k1 := Nat.mul (Nat.mul d0 k23) k45
+  let k2 := Nat.mul (Nat.mul k01 d3r) k45
+  let k3 := Nat.mul (Nat.mul k01 d2r) k45
+  let k4 := Nat.mul (Nat.mul k01 k23) d5r
+  let k5 := Nat.mul (Nat.mul k01 k23) d4r
+  let chkCol := fun (v0 v1 v2 v3 v4 v5 : SZ) =>
+    let (u0, u1, u2, u3, u4, u5) :=
+      shiftPoly5Z (v0.mulPosNat k0) (v1.mulPosNat k1) (v2.mulPosNat k2)
+                  (v3.mulPosNat k3) (v4.mulPosNat k4) (v5.mulPosNat k5) r10 r11 d1
+    allPosP2B5Z u0 u1 u2 u3 u4 u5
+  chkCol b00 b10 b20 b30 b40 b50 &&
+  chkCol b01 b11 b21 b31 b41 b51 &&
+  chkCol b02 b12 b22 b32 b42 b52 &&
+  chkCol b03 b13 b23 b33 b43 b53 &&
+  chkCol b04 b14 b24 b34 b44 b54 &&
+  chkCol b05 b15 b25 b35 b45 b55
+
+private theorem checkCornerDegreeFive_sound {cp : PolyNRat} (hw : polyNRatWf cp)
+    {r10 r11 r40 r41 : SZ} {d1 d4 : ℕ} (hd1 : 0 < d1) (hd4 : 0 < d4)
+    {t1 t4 u1 u4 : ℝ} (ht1_0 : 0 ≤ t1) (ht1_1 : t1 ≤ 1)
+    (ht4_0 : 0 ≤ t4) (ht4_1 : t4 ≤ 1)
+    (hu1 : u1 = (szToR r10 + szToR r11 * t1) / (d1 : ℝ))
+    (hu4 : u4 = (szToR r40 + szToR r41 * t4) / (d4 : ℝ))
+    (h : cornerDegreeFiveCheck cp r10 r11 r40 r41 d1 d4 = true) :
+    0 < nratToR cp.c00 + nratToR cp.c10 * u1 + nratToR cp.c01 * u4 +
+      nratToR cp.c20 * u1 ^ 2 + nratToR cp.c11 * (u1 * u4) + nratToR cp.c02 * u4 ^ 2 +
+      nratToR cp.c30 * u1 ^ 3 + nratToR cp.c21 * (u1 ^ 2 * u4) + nratToR cp.c12 * (u1 * u4 ^ 2) +
+      nratToR cp.c03 * u4 ^ 3 + nratToR cp.c40 * u1 ^ 4 + nratToR cp.c31 * (u1 ^ 3 * u4) +
+      nratToR cp.c22 * (u1 ^ 2 * u4 ^ 2) + nratToR cp.c13 * (u1 * u4 ^ 3) +
+      nratToR cp.c04 * u4 ^ 4 + nratToR cp.c50 * u1 ^ 5 + nratToR cp.c41 * (u1 ^ 4 * u4) +
+      nratToR cp.c32 * (u1 ^ 3 * u4 ^ 2) + nratToR cp.c23 * (u1 ^ 2 * u4 ^ 3) +
+      nratToR cp.c14 * (u1 * u4 ^ 4) + nratToR cp.c05 * u4 ^ 5 := by
+  unfold cornerDegreeFiveCheck at h
+  obtain ⟨hc00w, hc10w, hc01w, hc20w, hc11w, hc02w, hc30w, hc21w, hc12w, hc03w,
+    hc40w, hc31w, hc22w, hc13w, hc04w, hc50w, hc41w, hc32w, hc23w, hc14w, hc05w⟩ := hw
+  have hd1pos : (0 : ℝ) < d1 := Nat.cast_pos.mpr hd1
+  have hd4pos : (0 : ℝ) < d4 := Nat.cast_pos.mpr hd4
+  have hs0 := common6Z_sound hc00w hc01w hc02w hc03w hc04w hc05w
+  have hs1 := common6Z_sound hc10w hc11w hc12w hc13w hc14w (a5 := .zero) trivial
+  have hs2 := common4Z_sound hc20w hc21w hc22w hc23w
+  have hs3 := common4Z_sound hc30w hc31w hc32w (a3 := .zero) trivial
+  have hs4 := common4Z_sound hc40w hc41w (a2 := .zero) trivial (a3 := .zero) trivial
+  have hs5 := common2Z_sound hc50w (b := .zero) trivial
+  rcases h0def : common6Z cp.c00 cp.c01 cp.c02 cp.c03 cp.c04 cp.c05 with ⟨a00, a01, a02, a03,
+    a04, a05, d0⟩
+  rcases h1def : common6Z cp.c10 cp.c11 cp.c12 cp.c13 cp.c14 .zero with ⟨a10, a11, a12, a13,
+    a14, _, d1r⟩
+  rcases h2def : common4Z cp.c20 cp.c21 cp.c22 cp.c23 with ⟨a20, a21, a22, a23, d2r⟩
+  rcases h3def : common4Z cp.c30 cp.c31 cp.c32 .zero with ⟨a30, a31, a32, _, d3r⟩
+  rcases h4def : common4Z cp.c40 cp.c41 .zero .zero with ⟨a40, a41, _, _, d4r⟩
+  rcases h5def : common2Z cp.c50 .zero with ⟨a50, _, d5r⟩
+  rw [h0def, h1def, h2def, h3def, h4def, h5def] at h; dsimp only at h
+  rw [h0def] at hs0; rw [h1def] at hs1; rw [h2def] at hs2
+  rw [h3def] at hs3; rw [h4def] at hs4; rw [h5def] at hs5
+  dsimp only at hs0 hs1 hs2 hs3 hs4 hs5
+  obtain ⟨hd0, ha00, ha01, ha02, ha03, ha04, ha05⟩ := hs0
+  obtain ⟨hd1r, ha10, ha11, ha12, ha13, ha14, _⟩ := hs1
+  obtain ⟨hd2r, ha20, ha21, ha22, ha23⟩ := hs2
+  obtain ⟨hd3r, ha30, ha31, ha32, _⟩ := hs3
+  obtain ⟨hd4r, ha40, ha41, _, _⟩ := hs4
+  obtain ⟨hd5r, ha50, _⟩ := hs5
+  simp only [Bool.and_eq_true] at h
+  obtain ⟨⟨⟨⟨⟨hc0, hc1⟩, hc2⟩, hc3⟩, hc4⟩, hc5⟩ := h
+  have hcol0 := allPosP2B5Z_pos hc0 ht1_0 ht1_1
+  have hcol1 := allPosP2B5Z_pos hc1 ht1_0 ht1_1
+  have hcol2 := allPosP2B5Z_pos hc2 ht1_0 ht1_1
+  have hcol3 := allPosP2B5Z_pos hc3 ht1_0 ht1_1
+  have hcol4 := allPosP2B5Z_pos hc4 ht1_0 ht1_1
+  have hcol5 := allPosP2B5Z_pos hc5 ht1_0 ht1_1
+  rw [← shiftPoly5Z_eval] at hcol0 hcol1 hcol2 hcol3 hcol4 hcol5
+  have hp := evalBern5R_pos hcol0 hcol1 hcol2 hcol3 hcol4 hcol5 ht4_0 ht4_1
+  have hmul : ∀ a b : Nat, ((Nat.mul a b : Nat) : ℝ) = (a : ℝ) * (b : ℝ) := fun a b =>
+    Nat.cast_mul a b
+  simp only [szToR_mulPosNat, hmul] at hp
+  rw [swap5_eval, ← p2b5Z_eval, ← p2b5Z_eval, ← p2b5Z_eval, ← p2b5Z_eval, ← p2b5Z_eval, ←
+    p2b5Z_eval,
+      ← shiftPoly5Z_eval, ← shiftPoly5Z_eval, ← shiftPoly5Z_eval,
+      ← shiftPoly5Z_eval, ← shiftPoly5Z_eval, ← shiftPoly5Z_eval] at hp
+  have hd0pos : (0 : ℝ) < d0 := Nat.cast_pos.mpr hd0
+  have hd1rpos : (0 : ℝ) < d1r := Nat.cast_pos.mpr hd1r
+  have hd2rpos : (0 : ℝ) < d2r := Nat.cast_pos.mpr hd2r
+  have hd3rpos : (0 : ℝ) < d3r := Nat.cast_pos.mpr hd3r
+  have hd4rpos : (0 : ℝ) < d4r := Nat.cast_pos.mpr hd4r
+  have hd5rpos : (0 : ℝ) < d5r := Nat.cast_pos.mpr hd5r
+  have hscale : (0 : ℝ) <
+      10 * (d0 : ℝ) * (d1r : ℝ) * (d2r : ℝ) * (d3r : ℝ) * (d4r : ℝ) * (d5r : ℝ) *
+        (d1 : ℝ) ^ 5 * (d4 : ℝ) ^ 5 := by positivity
+  have hrow0 := row5_scale_eq (szToR a00) (szToR a01) (szToR a02) (szToR a03) (szToR a04) (szToR
+    a05)
+    (nratToR cp.c00) (nratToR cp.c01) (nratToR cp.c02) (nratToR cp.c03) (nratToR cp.c04)
+      (nratToR cp.c05)
+    (d0 : ℝ) (d4 : ℝ) (szToR r40) (szToR r41) t4 u4
+    hd0pos.ne' hd4pos.ne' ha00 ha01 ha02 ha03 ha04 ha05 hu4
+  have hrow1 := row5_scale_eq (szToR a10) (szToR a11) (szToR a12) (szToR a13) (szToR a14) (szToR
+    .zero)
+    (nratToR cp.c10) (nratToR cp.c11) (nratToR cp.c12) (nratToR cp.c13) (nratToR cp.c14) 0
+    (d1r : ℝ) (d4 : ℝ) (szToR r40) (szToR r41) t4 u4
+    hd1rpos.ne' hd4pos.ne' ha10 ha11 ha12 ha13 ha14 (by simp [szToR]) hu4
+  have hrow2 := row5_scale_eq (szToR a20) (szToR a21) (szToR a22) (szToR a23) (szToR .zero)
+    (szToR .zero)
+    (nratToR cp.c20) (nratToR cp.c21) (nratToR cp.c22) (nratToR cp.c23) 0 0
+    (d2r : ℝ) (d4 : ℝ) (szToR r40) (szToR r41) t4 u4
+    hd2rpos.ne' hd4pos.ne' ha20 ha21 ha22 ha23 (by simp [szToR]) (by simp [szToR]) hu4
+  have hrow3 := row5_scale_eq (szToR a30) (szToR a31) (szToR a32) (szToR .zero) (szToR .zero)
+    (szToR .zero)
+    (nratToR cp.c30) (nratToR cp.c31) (nratToR cp.c32) 0 0 0
+    (d3r : ℝ) (d4 : ℝ) (szToR r40) (szToR r41) t4 u4
+    hd3rpos.ne' hd4pos.ne' ha30 ha31 ha32 (by simp [szToR]) (by simp [szToR]) (by simp [szToR])
+      hu4
+  have hrow4 := row5_scale_eq (szToR a40) (szToR a41) (szToR .zero) (szToR .zero) (szToR .zero)
+    (szToR .zero)
+    (nratToR cp.c40) (nratToR cp.c41) 0 0 0 0
+    (d4r : ℝ) (d4 : ℝ) (szToR r40) (szToR r41) t4 u4
+    hd4rpos.ne' hd4pos.ne' ha40 ha41 (by simp [szToR]) (by simp [szToR]) (by simp [szToR]) (by
+      simp [szToR]) hu4
+  have hrow5 := row5_scale_eq (szToR a50) (szToR .zero) (szToR .zero) (szToR .zero) (szToR
+    .zero) (szToR .zero)
+    (nratToR cp.c50) 0 0 0 0 0
+    (d5r : ℝ) (d4 : ℝ) (szToR r40) (szToR r41) t4 u4
+    hd5rpos.ne' hd4pos.ne' ha50 (by simp [szToR]) (by simp [szToR]) (by simp [szToR]) (by simp
+      [szToR]) (by simp [szToR]) hu4
+  have hU := lin_scale_eq (szToR r10) (szToR r11) (d1 : ℝ) t1 u1
+    hd1pos.ne' hu1
+  simp only [zero_mul, add_zero] at hrow1 hrow2 hrow3 hrow4 hrow5
+  rw [hrow0, hrow1, hrow2, hrow3, hrow4, hrow5, hU] at hp
+  have heq_main := poly5_scale_eq
+    (nratToR cp.c00) (nratToR cp.c01) (nratToR cp.c02) (nratToR cp.c03) (nratToR cp.c04)
+      (nratToR cp.c05)
+    (nratToR cp.c10) (nratToR cp.c11) (nratToR cp.c12) (nratToR cp.c13) (nratToR cp.c14)
+    (nratToR cp.c20) (nratToR cp.c21) (nratToR cp.c22) (nratToR cp.c23)
+    (nratToR cp.c30) (nratToR cp.c31) (nratToR cp.c32) (nratToR cp.c40) (nratToR cp.c41)
+      (nratToR cp.c50)
+    (d0 : ℝ) (d1r : ℝ) (d2r : ℝ) (d3r : ℝ) (d4r : ℝ) (d5r : ℝ) (d1 : ℝ) (d4 : ℝ)
+    u1 u4
+  exact (mul_pos_iff_of_pos_left hscale).mp (by rwa [heq_main])
+
 private theorem checkCornerK_sound {s t : NRat} (hs : nratWf s) (ht : nratWf t)
     (hst : nratToR s = 1 - nratToR t)
     {pLo pHi : Poly2D} {hasBump : Bool} {rA rBb wsum rC ra1 rb1 ra4 rb4 : NRat}
@@ -1770,8 +1951,6 @@ private theorem checkCornerK_sound {s t : NRat} (hs : nratWf s) (ht : nratWf t)
     have hm4w : nratWf m4 := nratWf_ofQR pLo.m4
     set cp := mkCornerPoly s t pLo pHi hasBump rA rBb wsum rC
     have hcpw := mkCornerPoly_wf hs ht pLo pHi hasBump hrA hrBb hwsum hrC
-    obtain ⟨hc00w, hc10w, hc01w, hc20w, hc11w, hc02w, hc30w, hc21w, hc12w, hc03w,
-            hc40w, hc31w, hc22w, hc13w, hc04w, hc50w, hc41w, hc32w, hc23w, hc14w, hc05w⟩ := hcpw
     have hbump_eq := mkCornerPoly_eval hs ht pLo pHi hm1R hm4R hasBump hrA hrBb hwsum hrC y1 y4
     dsimp only at hbump_eq
     rw [← hbump_eq]
@@ -1814,104 +1993,7 @@ private theorem checkCornerK_sound {s t : NRat} (hs : nratWf s) (ht : nratWf t)
         cp.c05.isZero
     cases hd3 : isDeg3
     · rw [hd3] at h; dsimp only at h
-      have hs0 := common6Z_sound hc00w hc01w hc02w hc03w hc04w hc05w
-      have hs1 := common6Z_sound hc10w hc11w hc12w hc13w hc14w (a5 := .zero) trivial
-      have hs2 := common4Z_sound hc20w hc21w hc22w hc23w
-      have hs3 := common4Z_sound hc30w hc31w hc32w (a3 := .zero) trivial
-      have hs4 := common4Z_sound hc40w hc41w (a2 := .zero) trivial (a3 := .zero) trivial
-      have hs5 := common2Z_sound hc50w (b := .zero) trivial
-      rcases h0def : common6Z cp.c00 cp.c01 cp.c02 cp.c03 cp.c04 cp.c05 with ⟨a00, a01, a02, a03,
-        a04, a05, d0⟩
-      rcases h1def : common6Z cp.c10 cp.c11 cp.c12 cp.c13 cp.c14 .zero with ⟨a10, a11, a12, a13,
-        a14, _, d1r⟩
-      rcases h2def : common4Z cp.c20 cp.c21 cp.c22 cp.c23 with ⟨a20, a21, a22, a23, d2r⟩
-      rcases h3def : common4Z cp.c30 cp.c31 cp.c32 .zero with ⟨a30, a31, a32, _, d3r⟩
-      rcases h4def : common4Z cp.c40 cp.c41 .zero .zero with ⟨a40, a41, _, _, d4r⟩
-      rcases h5def : common2Z cp.c50 .zero with ⟨a50, _, d5r⟩
-      rw [h0def, h1def, h2def, h3def, h4def, h5def] at h; dsimp only at h
-      rw [h0def] at hs0; rw [h1def] at hs1; rw [h2def] at hs2
-      rw [h3def] at hs3; rw [h4def] at hs4; rw [h5def] at hs5
-      dsimp only at hs0 hs1 hs2 hs3 hs4 hs5
-      obtain ⟨hd0, ha00, ha01, ha02, ha03, ha04, ha05⟩ := hs0
-      obtain ⟨hd1r, ha10, ha11, ha12, ha13, ha14, _⟩ := hs1
-      obtain ⟨hd2r, ha20, ha21, ha22, ha23⟩ := hs2
-      obtain ⟨hd3r, ha30, ha31, ha32, _⟩ := hs3
-      obtain ⟨hd4r, ha40, ha41, _, _⟩ := hs4
-      obtain ⟨hd5r, ha50, _⟩ := hs5
-      simp only [Bool.and_eq_true] at h
-      obtain ⟨⟨⟨⟨⟨hc0, hc1⟩, hc2⟩, hc3⟩, hc4⟩, hc5⟩ := h
-      have hcol0 := allPosP2B5Z_pos hc0 ht1_0 ht1_1
-      have hcol1 := allPosP2B5Z_pos hc1 ht1_0 ht1_1
-      have hcol2 := allPosP2B5Z_pos hc2 ht1_0 ht1_1
-      have hcol3 := allPosP2B5Z_pos hc3 ht1_0 ht1_1
-      have hcol4 := allPosP2B5Z_pos hc4 ht1_0 ht1_1
-      have hcol5 := allPosP2B5Z_pos hc5 ht1_0 ht1_1
-      rw [← shiftPoly5Z_eval] at hcol0 hcol1 hcol2 hcol3 hcol4 hcol5
-      have hp := evalBern5R_pos hcol0 hcol1 hcol2 hcol3 hcol4 hcol5 ht4_0 ht4_1
-      have hmul : ∀ a b : Nat, ((Nat.mul a b : Nat) : ℝ) = (a : ℝ) * (b : ℝ) := fun a b =>
-        Nat.cast_mul a b
-      simp only [szToR_mulPosNat, hmul] at hp
-      rw [swap5_eval, ← p2b5Z_eval, ← p2b5Z_eval, ← p2b5Z_eval, ← p2b5Z_eval, ← p2b5Z_eval, ←
-        p2b5Z_eval,
-          ← shiftPoly5Z_eval, ← shiftPoly5Z_eval, ← shiftPoly5Z_eval,
-          ← shiftPoly5Z_eval, ← shiftPoly5Z_eval, ← shiftPoly5Z_eval] at hp
-      have hd0pos : (0 : ℝ) < d0 := Nat.cast_pos.mpr hd0
-      have hd1rpos : (0 : ℝ) < d1r := Nat.cast_pos.mpr hd1r
-      have hd2rpos : (0 : ℝ) < d2r := Nat.cast_pos.mpr hd2r
-      have hd3rpos : (0 : ℝ) < d3r := Nat.cast_pos.mpr hd3r
-      have hd4rpos : (0 : ℝ) < d4r := Nat.cast_pos.mpr hd4r
-      have hd5rpos : (0 : ℝ) < d5r := Nat.cast_pos.mpr hd5r
-      have hscale : (0 : ℝ) <
-          10 * (d0 : ℝ) * (d1r : ℝ) * (d2r : ℝ) * (d3r : ℝ) * (d4r : ℝ) * (d5r : ℝ) *
-            (d1 : ℝ) ^ 5 * (d4 : ℝ) ^ 5 := by positivity
-      have hrow0 := row5_scale_eq (szToR a00) (szToR a01) (szToR a02) (szToR a03) (szToR a04) (szToR
-        a05)
-        (nratToR cp.c00) (nratToR cp.c01) (nratToR cp.c02) (nratToR cp.c03) (nratToR cp.c04)
-          (nratToR cp.c05)
-        (d0 : ℝ) (d4 : ℝ) (szToR r40) (szToR r41) t4 (y4 - (qrVal pLo.m4 : ℝ))
-        hd0pos.ne' hd4pos.ne' ha00 ha01 ha02 ha03 ha04 ha05 hu4
-      have hrow1 := row5_scale_eq (szToR a10) (szToR a11) (szToR a12) (szToR a13) (szToR a14) (szToR
-        .zero)
-        (nratToR cp.c10) (nratToR cp.c11) (nratToR cp.c12) (nratToR cp.c13) (nratToR cp.c14) 0
-        (d1r : ℝ) (d4 : ℝ) (szToR r40) (szToR r41) t4 (y4 - (qrVal pLo.m4 : ℝ))
-        hd1rpos.ne' hd4pos.ne' ha10 ha11 ha12 ha13 ha14 (by simp [szToR]) hu4
-      have hrow2 := row5_scale_eq (szToR a20) (szToR a21) (szToR a22) (szToR a23) (szToR .zero)
-        (szToR .zero)
-        (nratToR cp.c20) (nratToR cp.c21) (nratToR cp.c22) (nratToR cp.c23) 0 0
-        (d2r : ℝ) (d4 : ℝ) (szToR r40) (szToR r41) t4 (y4 - (qrVal pLo.m4 : ℝ))
-        hd2rpos.ne' hd4pos.ne' ha20 ha21 ha22 ha23 (by simp [szToR]) (by simp [szToR]) hu4
-      have hrow3 := row5_scale_eq (szToR a30) (szToR a31) (szToR a32) (szToR .zero) (szToR .zero)
-        (szToR .zero)
-        (nratToR cp.c30) (nratToR cp.c31) (nratToR cp.c32) 0 0 0
-        (d3r : ℝ) (d4 : ℝ) (szToR r40) (szToR r41) t4 (y4 - (qrVal pLo.m4 : ℝ))
-        hd3rpos.ne' hd4pos.ne' ha30 ha31 ha32 (by simp [szToR]) (by simp [szToR]) (by simp [szToR])
-          hu4
-      have hrow4 := row5_scale_eq (szToR a40) (szToR a41) (szToR .zero) (szToR .zero) (szToR .zero)
-        (szToR .zero)
-        (nratToR cp.c40) (nratToR cp.c41) 0 0 0 0
-        (d4r : ℝ) (d4 : ℝ) (szToR r40) (szToR r41) t4 (y4 - (qrVal pLo.m4 : ℝ))
-        hd4rpos.ne' hd4pos.ne' ha40 ha41 (by simp [szToR]) (by simp [szToR]) (by simp [szToR]) (by
-          simp [szToR]) hu4
-      have hrow5 := row5_scale_eq (szToR a50) (szToR .zero) (szToR .zero) (szToR .zero) (szToR
-        .zero) (szToR .zero)
-        (nratToR cp.c50) 0 0 0 0 0
-        (d5r : ℝ) (d4 : ℝ) (szToR r40) (szToR r41) t4 (y4 - (qrVal pLo.m4 : ℝ))
-        hd5rpos.ne' hd4pos.ne' ha50 (by simp [szToR]) (by simp [szToR]) (by simp [szToR]) (by simp
-          [szToR]) (by simp [szToR]) hu4
-      have hU := lin_scale_eq (szToR r10) (szToR r11) (d1 : ℝ) t1 (y1 - (qrVal pLo.m1 : ℝ))
-        hd1pos.ne' hu1
-      simp only [zero_mul, add_zero] at hrow1 hrow2 hrow3 hrow4 hrow5
-      rw [hrow0, hrow1, hrow2, hrow3, hrow4, hrow5, hU] at hp
-      have heq_main := poly5_scale_eq
-        (nratToR cp.c00) (nratToR cp.c01) (nratToR cp.c02) (nratToR cp.c03) (nratToR cp.c04)
-          (nratToR cp.c05)
-        (nratToR cp.c10) (nratToR cp.c11) (nratToR cp.c12) (nratToR cp.c13) (nratToR cp.c14)
-        (nratToR cp.c20) (nratToR cp.c21) (nratToR cp.c22) (nratToR cp.c23)
-        (nratToR cp.c30) (nratToR cp.c31) (nratToR cp.c32) (nratToR cp.c40) (nratToR cp.c41)
-          (nratToR cp.c50)
-        (d0 : ℝ) (d1r : ℝ) (d2r : ℝ) (d3r : ℝ) (d4r : ℝ) (d5r : ℝ) (d1 : ℝ) (d4 : ℝ)
-        (y1 - (qrVal pLo.m1 : ℝ)) (y4 - (qrVal pLo.m4 : ℝ))
-      exact (mul_pos_iff_of_pos_left hscale).mp (by rwa [heq_main])
+      exact checkCornerDegreeFive_sound hcpw hd1 hd4 ht1_0 ht1_1 ht4_0 ht4_1 hu1 hu4 h
     · rw [hd3] at h; dsimp only at h
       simp only [isDeg3, Bool.and_eq_true] at hd3
       have hz40 := nratIsZero_sound hd3.1.1.1.1.1.1.1.1.1.1
@@ -1925,6 +2007,8 @@ private theorem checkCornerK_sound {s t : NRat} (hs : nratWf s) (ht : nratWf t)
       have hz23 := nratIsZero_sound hd3.1.1.2
       have hz14 := nratIsZero_sound hd3.1.2
       have hz05 := nratIsZero_sound hd3.2
+      obtain ⟨hc00w, hc10w, hc01w, hc20w, hc11w, hc02w, hc30w, hc21w, hc12w, hc03w,
+        _, _, _, _, _, _, _, _, _, _, _⟩ := hcpw
       have hs0 := common4Z_sound hc00w hc01w hc02w hc03w
       have hs1 := common4Z_sound hc10w hc11w hc12w (a3 := .zero) trivial
       have hs2 := common2Z_sound hc20w hc21w

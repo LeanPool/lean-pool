@@ -14,43 +14,16 @@ public import LeanPool.Kepler.Text.Packing.PA21.Tsk034Capstone
 public import LeanPool.Kepler.LP.StaticBridge.IdLists
 
 /-!
-# Lp Ineq Props
+# Propositions used by the linear programming certificates
 
-Kepler/Assembly/LpIneqProps — Lean transcribed from HOL `lp_ineqs` registration form (article 127).
+This registry transcribes the 127 Flyspeck `lp_ineqs` propositions selected in
+`the_main_statement.hl:29-45` at commit `1ce0353`. The source definitions are
+in `nonlinear/ineq.hl` and `nonlinear/main_estimate_ineq.hl`.
 
-** This document was produced by /tmp/lp-registry/scripts/emit_lean.py, without change.**
-Regeneration: python3-I /tmp/lp-registry/scripts/build_registry.py & \\
-          python3 -I /tmp/lp-registry/scripts/emit_lean.py
-
-Source (HOL Light Flyspeck, reference/flyspeck committee 1ce0353):
-Flyspeck references: the_main_statement.hl:29-45, `lp_ineqs`.
-(tag {Lp, Tablelp, Lp_aux <unk>) or idv = "6170936724", removed
-Tame_lemmas.decreed_quads, converted into `IdLists.lpIneqsIds` (127 articles)
-`lpIneqsIds_length = 127` is rfl nails;
-= nonlinear/ ineq.hl and nonlinear/ main_estimate_ineq.hl
-`ineq` literally; script by programmable records (iqd 17, mk_iqd 6 and name let 6)
-Flyspeck references: `define_dart`.
-
-Transcribing scripts and reconciliation scripts are delivered along the driveway.
-
-Semantics (** fill in the form and then list = defined domain**, in the order of soundness see
-DELIVIRY.md):
-- `lpIneqTable`: 127 (id, proposition);
-- `lpIneqProp`: LP list <unk>ficts from checklists; historical pilot keys outside LP list
-`"3397113841"` (`skip` records, not lp_ineqs)
-`ineqProp_3397113841` (retains the existing conferencing theorem `certifiedIneqHoldsPilotCase`);
-The remaining id (including non-LP keys in `certLookupDomain`) <unk>`False`.
-The non-LP registration form shadow `*Ids` was retired from service with DEF-FIX and the term is no
-longer used
-Any outside id that provides a `True` position;
-  - `CertifiedIneqHolds := lpIneqProp`(Assembly.lean);
-- `lpIneqLookup_isSome_of_mem_lpIneqsIds`: Every id on the LP list hits the checkout.
-<unk> `False` Backward branch against the LP domain is impossible (truth, standard 3 justice).
-
-Note: 127 propositions per se are unsupported debts of the current round** (`nliLpIneqs` remains
-sorry);
-This paper replaces them only with "alleged and unproven" from "already quantitative and constant."
-Non-LP fallback DEF-FIX is manually modified; the same amendment must be reset when regenerated.
+`lpIneqTable` associates each identifier with its proposition.
+`lpIneqProp` uses the explicit domain `lpIneqIds` and returns `False`
+for identifiers outside that domain. The lookup completeness theorem ensures
+every registered identifier resolves to a proposition.
 -/
 
 @[expose] public section
@@ -1414,9 +1387,7 @@ def lpIneqStatement_126 : Prop :=
 
 /-! ## 2. Registry and Lookup Table -/
 
-/--
-`lp_ineqs` registration form: HOL id <unk> The id 's literally quantified different titles.
--/
+/-- The Flyspeck `lp_ineqs` identifier-to-proposition table. -/
 def lpIneqTable : List (String × Prop) :=
   [
     ("6184614449", lpIneqStatement_000),
@@ -1515,19 +1486,7 @@ Press HOL id to check the LP registration form.
 -/
 def lpIneqLookup (id : String) : Option Prop := lpIneqLookupAux lpIneqTable id
 
-/--
-** The name of the registration form** (`CertifiedIneqHolds := lpIneqProp`).
-
--`id ∈ lpIneqIds`(=`lpIneqsIds`, rifl equal) <unk> Letters from the checklist vary
-(127 true but unsupported debts); check-in on the LP list (lower) so here.
-`getD False` is not available for LP domain;
-Flyspeck references: `"3397113841"`, `ineqProp_3397113841`.
-(It is not in HOL `lp_ineqs` - `ineq.hl` is the `skip` record - hence not article 127;
-Flyspeck references: `certifiedIneqHoldsPilotCase`.
-- The rest of id <unk>`False`. The non-LP `AllCertified` Shadow interface is decommissioned and the
-root is no longer passed
-Any extra-faced `True` occupied.
--/
+/-- Look up the obligation for a registered LP inequality. Other identifiers yield `False`. -/
 def lpIneqProp (id : String) : Prop :=
   if id ∈ lpIneqIds then (lpIneqLookup id).getD False
   else False

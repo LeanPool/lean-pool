@@ -658,8 +658,8 @@ theorem arctan_le_pAtanHiPt (q : PInt) : Real.arctan (pintR q) ≤ pintR (pAtanH
       exact h2 ((qrVal_le _ _).mpr hQ)
     have hq_neg : pintR q < 0 := div_neg_of_neg_of_pos (by exact_mod_cast hqn) pS_pos_R
     obtain ⟨_, _, hhi⟩ := recipNeg_bounds hqn
-    have hhi0 : 0 ≤ pintR (pRecipNegHi q) := le_trans (by have := inv_neg_iff.mpr hq_neg; linarith)
-      hhi
+    have hhi0 : 0 ≤ pintR (pRecipNegHi q) :=
+      le_trans (neg_nonneg.mpr (inv_nonpos.mpr hq_neg.le)) hhi
     have hat1 : Real.arctan (-(pintR q)⁻¹) ≤ Real.arctan (pintR (pRecipNegHi q)) :=
       Real.arctan_strictMono.monotone hhi
     have hat2 := arctan_le_pAtanHiPoly hhi0
@@ -712,8 +712,8 @@ theorem pqiMem_atanFirstRaw {V : QI} {v : ℝ} (hv : qiMem V v) :
   have hsq_min_nn : (0 : ℝ) ≤ (qrVal (atanSqMin V) : ℝ) := by
     unfold atanSqMin; split_ifs
     · rw [qrVal_dZero]; norm_num
-    · rw [qrVal_min, qrVal_mul, qrVal_mul, Rat.cast_min, Rat.cast_mul, Rat.cast_mul]; exact le_min
-      (mul_self_nonneg _) (mul_self_nonneg _)
+    · rw [qrVal_min, qrVal_mul, qrVal_mul, Rat.cast_min, Rat.cast_mul, Rat.cast_mul]
+      exact le_min (mul_self_nonneg _) (mul_self_nonneg _)
   have hsq_max_nn : (0 : ℝ) ≤ (qrVal (atanSqMax V) : ℝ) := by
     unfold atanSqMax; rw [qrVal_mul, Rat.cast_mul]; exact mul_self_nonneg _
   have h1_max_pos : (0 : ℝ) < (qrVal (dOne.add (atanSqMax V)) : ℝ) := by
@@ -771,8 +771,9 @@ theorem pqiMem_pCapTight {V : PQI} {v : ℝ} (hv : pqiMem V v) :
   suffices hB : |-(2 * v) / (1 + v ^ 2) ^ 2| ≤ pintR (pWideB (pR V) (pSqMinLo V)) by
     exact abs_le.mp hB
   have hcap2 : (13 / 20 : ℝ) ≤ pintR pCap2 := by
-    have h := pqiMem_packQI (I := QI.const dCap) (v := (13 / 20 : ℝ)) (by unfold qiMem QI.const dCap
-      qrVal; norm_num)
+    have h := pqiMem_packQI (I := QI.const dCap) (v := (13 / 20 : ℝ)) (by
+      unfold qiMem QI.const dCap qrVal
+      norm_num)
     exact h.2
   have hcap_bound : |-(2 * v) / (1 + v ^ 2) ^ 2| ≤ pintR pCap2 :=
     le_trans (atan_d2_le_cap v) hcap2
@@ -808,7 +809,9 @@ theorem pqiMem_pCapTight {V : PQI} {v : ℝ} (hv : pqiMem V v) :
         by_contra hgt; push Not at hgt
         have h1' : PInt.le pZero V.lo = false := by
           cases h : PInt.le pZero V.lo with | false => rfl | true => exact absurd h h1
-        have hlo_lt : V.lo.n < 0 := by unfold PInt.le pZero at h1'; simp at h1'; exact h1'
+        have hlo_lt : V.lo.n < 0 := by
+          unfold PInt.le pZero at h1'
+          exact lt_of_not_ge (of_decide_eq_false h1')
         have hhi_nn : 0 ≤ V.hi.n := by
           unfold pintR at hgt
           have hposR : (0 : ℝ) < (V.hi.n : ℝ) := by
@@ -850,22 +853,17 @@ theorem pqiMem_pCapTight {V : PQI} {v : ℝ} (hv : pqiMem V v) :
         (le_of_lt pS_pos_I)
       exact div_nonneg (by exact_mod_cast this) (le_of_lt hpS)
     have hden_n_pos : 0 < (pMulLo (pOne.add (pMulLo (pR V) (pR V))) (pOne.add (pSqMinLo V))).n := by
-      have ha : (pS : Int) ≤ (pOne.add (pMulLo (pR V) (pR V))).n := by
-        have h1 : (1 : ℝ) ≤ pintR (pOne.add (pMulLo (pR V) (pR V))) := by rw [pintR_add, hpOneR];
-          linarith
+      have hadd_ge {t : PInt} (ht : 0 ≤ pintR t) : (pS : Int) ≤ (pOne.add t).n := by
+        have h1 : (1 : ℝ) ≤ pintR (pOne.add t) := by
+          rw [pintR_add, hpOneR]
+          linarith only [ht]
         unfold pintR at h1
-        have h2 : (pS : ℝ) ≤ ((pOne.add (pMulLo (pR V) (pR V))).n : ℝ) := by
+        have h2 : (pS : ℝ) ≤ ((pOne.add t).n : ℝ) := by
           have := mul_le_mul_of_nonneg_right h1 (le_of_lt hpS)
           rwa [one_mul, div_mul_cancel₀ _ (ne_of_gt hpS)] at this
         exact_mod_cast h2
-      have hb : (pS : Int) ≤ (pOne.add (pSqMinLo V)).n := by
-        have h1 : (1 : ℝ) ≤ pintR (pOne.add (pSqMinLo V)) := by rw [pintR_add, hpOneR]; linarith
-          [hr2_le.2]
-        unfold pintR at h1
-        have h2 : (pS : ℝ) ≤ ((pOne.add (pSqMinLo V)).n : ℝ) := by
-          have := mul_le_mul_of_nonneg_right h1 (le_of_lt hpS)
-          rwa [one_mul, div_mul_cancel₀ _ (ne_of_gt hpS)] at this
-        exact_mod_cast h2
+      have ha := hadd_ge hRR_nn
+      have hb := hadd_ge hr2_le.2
       have hmul : (pS : Int) * (pS : Int) ≤ (pOne.add (pMulLo (pR V) (pR V))).n * (pOne.add
         (pSqMinLo V)).n :=
         mul_le_mul ha hb (le_of_lt pS_pos_I) (le_trans (le_of_lt pS_pos_I) ha)
@@ -946,7 +944,9 @@ theorem inBox_seg2 {n : Nat} {c wR a b : Fin n → ℝ} (ha : InBox c wR a) (hb 
 theorem inBox_seg {n : Nat} {c wR x : Fin n → ℝ} (hx : InBox c wR x)
     {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1) :
     InBox c wR (fun k => c k + t * (x k - c k)) :=
-  inBox_seg2 (fun i => by simp; exact le_trans (abs_nonneg _) (hx i)) hx ht
+  inBox_seg2 (fun i => by
+    simp only [sub_self, abs_zero]
+    exact le_trans (abs_nonneg _) (hx i)) hx ht
 
 /-- Second-order `2^-96` jet enclosure along every affine line segment in `InBox c wR`. -/
 structure JetEncl96 {n : Nat} (c wR : Fin n → ℝ) (f : (Fin n → ℝ) → ℝ) (X : PJet n) : Type where
@@ -1055,7 +1055,9 @@ theorem taylor2_exact {n : Nat} {c wR : Fin n → ℝ}
     ∃ ξ, InBox c wR ξ ∧
       f x = f c + (∑ i : Fin n, (x i - c i) * hE.g c i) +
         (1 / 2 : ℝ) * ∑ i : Fin n, ∑ j : Fin n, (x i - c i) * (x j - c j) * hE.h ξ i j := by
-  have hc : InBox c wR c := fun i => by simp; exact le_trans (abs_nonneg _) (hx i)
+  have hc : InBox c wR c := fun i => by
+    simp only [sub_self, abs_zero]
+    exact le_trans (abs_nonneg _) (hx i)
   let φ : ℝ → ℝ := fun s => f (fun k => c k + s * (x k - c k))
   let φ' : ℝ → ℝ := fun s => ∑ i : Fin n, hE.g (fun k => c k + s * (x k - c k)) i * (x i - c i)
   let φ'' : ℝ → ℝ := fun s => ∑ i : Fin n, (∑ j : Fin n, hE.h (fun k => c k + s * (x k - c k)) i j *
@@ -1162,8 +1164,11 @@ noncomputable def jetEncl_dRat {n : Nat} {c wR : Fin n → ℝ} (q : QR) :
     JetEncl96 c wR (fun _ => (qrVal q : ℝ)) (packJet (dRat (n := n) q)) := by
   refine jetEncl_const ?_ ?_ ?_
   · exact pqiMem_packQI (qiMem_roundQI ⟨le_rfl, le_rfl⟩)
-  · intro i; exact pqiMem_packQI (qiMem_roundQI (by unfold qiMem dZeroI QI.const; rw [qrVal_dZero];
-    norm_num))
+  · intro i
+    refine pqiMem_packQI (qiMem_roundQI ?_)
+    unfold qiMem dZeroI QI.const
+    rw [qrVal_dZero]
+    norm_num
   · intro i j
     have h0 : pqiMem (packQI (roundQI dZeroI)) 0 :=
       pqiMem_packQI (qiMem_roundQI (by unfold qiMem dZeroI QI.const; rw [qrVal_dZero]; norm_num))
@@ -1250,7 +1255,9 @@ theorem const_of_pjConstB {n : Nat} {c wR : Fin n → ℝ} {f : (Fin n → ℝ) 
     exact pqiMem_eq_zero_of_pqiZeroB hz (hE.hh x hx i j)
   have hg_all : ∀ x, InBox c wR x → ∀ i, hE.g x i = 0 := by
     intro x hx i
-    have hc : InBox c wR c := fun k => by simp; exact le_trans (abs_nonneg _) (hx k)
+    have hc : InBox c wR c := fun k => by
+      simp only [sub_self, abs_zero]
+      exact le_trans (abs_nonneg _) (hx k)
     let φ : ℝ → ℝ := fun s => hE.g (fun k => c k + s * (x k - c k)) i
     have hd : ∀ t ∈ Set.Icc (0 : ℝ) 1, HasDerivAt φ 0 t := fun t ht => by
       have h := hE.hd2 c x hc hx t ht i
@@ -1266,7 +1273,9 @@ theorem const_of_pjConstB {n : Nat} {c wR : Fin n → ℝ} {f : (Fin n → ℝ) 
     rw [h1, h0] at hslope; linarith
   have hf_all : ∀ x, InBox c wR x → f x = f c := by
     intro x hx
-    have hc : InBox c wR c := fun k => by simp; exact le_trans (abs_nonneg _) (hx k)
+    have hc : InBox c wR c := fun k => by
+      simp only [sub_self, abs_zero]
+      exact le_trans (abs_nonneg _) (hx k)
     let φ : ℝ → ℝ := fun s => f (fun k => c k + s * (x k - c k))
     have hd : ∀ t ∈ Set.Icc (0 : ℝ) 1, HasDerivAt φ 0 t := fun t ht => by
       have h := hE.hd1 c x hc hx t ht
@@ -1563,7 +1572,7 @@ private theorem stackEncl_cons {n : Nat} {c wR : Fin n → ℝ}
       have h0P : (P :: ps).length - 1 - k = 0 := by simp; omega
       unfold idxGetG at hf' hP'
       rw [h0f] at hf'; rw [h0P] at hP'
-      simp [nthOptG] at hf' hP'
+      simp only [nthOptG] at hf' hP'
       cases hf'; cases hP'; exact hE
 
 theorem pRuleSymK2_sound {n : Nat} {c wR : Fin n → ℝ} {wp : Fin n → PInt}
@@ -1744,7 +1753,7 @@ theorem pCheckFuseSymK2S_pos_gen {n : Nat} {c wR : Fin n → ℝ} {wp : Fin n �
       cases hfold'
       have htopF : idxGetG (ff :: restF) restF.length = some ff := idxGetG_cons_top ff restF
       have hlen : restF.length = restP.length := by
-        have := hSout.1; simp at this; exact this
+        simpa only [List.length_cons, Nat.succ_inj] using hSout.1
       have htopP : idxGetG (root :: restP) restF.length = some root := by
         rw [hlen]; exact idxGetG_cons_top root restP
       obtain ⟨hEroot⟩ := hSout.2 restF.length ff root htopF htopP
@@ -1762,13 +1771,31 @@ theorem lit7Sound_oxLit7P : Lit7Sound oxLit7P oxLit7R := by
   have h0e : ∀ (v : PQI) (i j : Fin 6), pqiMem ((pCst6 v).eL i j) 0 := fun _ _ _ => by
     unfold PJet.eL pCst6; split_ifs <;> exact pqiMem_zero
   match h : nd.a with
-  | 0 => simp [h] at hR; subst hR; exact ⟨Real.pi / 2, rfl, pqiMem_pPi2, h0g _, h0e _⟩
-  | 1 => simp [h] at hR; subst hR; exact ⟨Real.pi / 4, rfl, pqiMem_pPi4, h0g _, h0e _⟩
-  | 2 => simp [h] at hR; subst hR; exact ⟨8 * Kepler.Text.mm1, rfl, pqiMem_p8Mm1, h0g _, h0e _⟩
-  | 3 => simp [h] at hR; subst hR; exact ⟨4 * Kepler.Text.mm1 / Real.pi, rfl, pqiMem_p4Mm1Pi, h0g _,
+  | 0 =>
+    simp only [h, Option.some.injEq] at hR
+    subst hR
+    exact ⟨Real.pi / 2, rfl, pqiMem_pPi2, h0g _, h0e _⟩
+  | 1 =>
+    simp only [h, Option.some.injEq] at hR
+    subst hR
+    exact ⟨Real.pi / 4, rfl, pqiMem_pPi4, h0g _, h0e _⟩
+  | 2 =>
+    simp only [h, Option.some.injEq] at hR
+    subst hR
+    exact ⟨8 * Kepler.Text.mm1, rfl, pqiMem_p8Mm1, h0g _, h0e _⟩
+  | 3 =>
+    simp only [h, Option.some.injEq] at hR
+    subst hR
+    exact ⟨4 * Kepler.Text.mm1 / Real.pi, rfl, pqiMem_p4Mm1Pi, h0g _,
     h0e _⟩
-  | 4 => simp [h] at hR; subst hR; exact ⟨gchi0R, rfl, pqiMem_pGchi0, h0g _, h0e _⟩
-  | 5 => simp [h] at hR; subst hR; exact ⟨gchi1R, rfl, pqiMem_pGchi1, h0g _, h0e _⟩
+  | 4 =>
+    simp only [h, Option.some.injEq] at hR
+    subst hR
+    exact ⟨gchi0R, rfl, pqiMem_pGchi0, h0g _, h0e _⟩
+  | 5 =>
+    simp only [h, Option.some.injEq] at hR
+    subst hR
+    exact ⟨gchi1R, rfl, pqiMem_pGchi1, h0g _, h0e _⟩
   | k + 6 => simp [h] at hR
 
 end Kepler.Nli.Engines.OxCompact.PJet96

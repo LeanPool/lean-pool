@@ -23,7 +23,7 @@ bounds (`GG_MCELL_QUARTER`, `GG_MCELL_BETA`, `GG_MCELL_NONBETA`, `real_model_gam
 section
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 open scoped Pointwise
 
 private theorem p25rpi_mem6 {V : Set V3} {u0 u1 : V3} {f : ℕ → V3} {i : ℕ}
@@ -37,8 +37,10 @@ private theorem p25rpi_mem6 {V : Set V3} {u0 u1 : V3} {f : ℕ → V3} {i : ℕ}
   rw [critical_edgeX_critical_edge_y]
   refine ⟨fun h => h.2, fun hc => ⟨?_, hc⟩⟩
   rw [hcc4]
-  exact (BumpP4.MCELL4_EDGE V _ p q hp hs (hcc4 ▸ hnull) hbar4).mpr
-    ⟨hpq, by rintro _ (rfl | rfl); exact hp4; exact hq4⟩
+  refine (BumpP4.MCELL4_EDGE V _ p q hp hs (hcc4 ▸ hnull) hbar4).mpr ⟨hpq, ?_⟩
+  rintro _ (rfl | rfl)
+  · exact hp4
+  · exact hq4
 
 private theorem p25rpi_wtcount6_core (B : Set (Set V3)) (u0 u1 : V3) (f : ℕ → V3)
     (i : ℕ) (hB : B.Finite)
@@ -54,6 +56,7 @@ private theorem p25rpi_wtcount6_core (B : Set (Set V3)) (u0 u1 : V3) (f : ℕ �
       {u0, f (i + 1)}, {u0, f i}, {u0, u1}} : Set (Set V3)) ∩ B) =
       wtcount6Y (dist u0 u1) (dist u0 (f i)) (dist u0 (f (i + 1)))
         (dist (f i) (f (i + 1))) (dist u1 (f (i + 1))) (dist u1 (f i)) := by
+  classical
   have step : ∀ (e : Set V3) (S : Set (Set V3)), e ∉ S →
       (insert e S ∩ B).ncard = (if e ∈ B then 1 else 0) + (S ∩ B).ncard := fun e S he => by
     rw [CARD_INSERT_INTER e S B hB]; simp only [he, not_false_eq_true, and_true]
@@ -153,7 +156,9 @@ private theorem p25_mem_affSpan3 {a u v p : V3}
   rw [direction_affineSpan, vectorSpan_eq_span_vsub_set_right ℝ (by simp : a ∈ ({a, u, v} : Set
     V3))]
   refine Submodule.span_mono ?_ hp
-  rintro _ (rfl | rfl); exact ⟨u, by simp, rfl⟩; exact ⟨v, by simp, rfl⟩
+  rintro _ (rfl | rfl)
+  · exact ⟨u, by simp, rfl⟩
+  · exact ⟨v, by simp, rfl⟩
 
 theorem p25_affdep4_coplanar {a b c d : V3}
     (h : affineDependent ({a, b, c, d} : Set V3)) :
@@ -607,7 +612,8 @@ theorem CC_3_PROPS (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3) (i : 
   have hbb : ∀ {wl : List V3}, ccKe V wl = 3 → barV V 3 (ccUh V wl) → ¬ nullSet (ccCell V wl) →
       betaBumpV1 V {u0, u1} (ccCell V wl) = 0 := fun {wl} hk3 hbar hnn => by
     have h3 : ccCell V wl = mcell 3 V (ccUh V wl) := by
-      show mcell (ccKe V wl) V (ccUh V wl) = _; rw [hk3]
+      change mcell (ccKe V wl) V (ccUh V wl) = _
+      rw [hk3]
     rw [h3]; exact BumpP4.MCELL_BUMP_0 V (ccUh V wl) {u0, u1} 3 (by omega) hp hs hbar (h3 ▸ hnn)
   obtain ⟨-, hd12i, hd02i, hd01i, hi12, hi02, hi01, hetai⟩ := LEAF_DOMAIN V [u0, u1, f i] hs hp
     hleafA
@@ -733,8 +739,8 @@ theorem pkLeafRankCriticalEdge (V : Set V3) (hp : Packing V) (hs : saturated V)
     rw [hgg]; convert hneg using 1
     exact p25w3_setSum_congr (by ext X; exact and_comm)
   exact ⟨u0, u1, n, w0, f, hn1, hsize, hu0ne, hlo, hhi, hnc, hr, hmem0, hmem1,
-    LEAF_RANK_PERIODIC V [u0, u1] w0 n f hr, hleaf, ⟨by linarith [HL_2 u0 u1], by linarith [HL_2 u0
-      u1]⟩, hneg2⟩
+    LEAF_RANK_PERIODIC V [u0, u1] w0 n f hr, hleaf,
+    ⟨by linarith [HL_2 u0 u1], by linarith [HL_2 u0 u1]⟩, hneg2⟩
 
 theorem pkLeafRankAzimPointwise (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3)
     (hn : 1 < n) (hp : Packing V) (hs : saturated V)
@@ -802,37 +808,29 @@ model (`real_model_ox3q1h_merge`), bridges 3-cell `gammaX`/`dihX` witnesses to
 
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 open scoped Pointwise
 
-theorem real_model_ox3q1h_merge (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3)
-    (hnl : pack_nonlinear_non_ox3q1h) (hox : ox3q1hP25) (hn : 1 < n) (hp : Packing V)
-    (hs : saturated V) (hsize : HasSizeP25 (s_leaf V [u0, u1]) n) (h0 : u0 ∈ V)
-    (h1 : u1 ∈ V) (hper : periodic f n) (hnc : ¬ Collinear3 u0 u1 w0)
-    (hcey : criticalEdgeY (dist u0 u1)) (hr : leaf_rank V [u0, u1] w0 n f) :
-    ((Set.ncard (s_leaf V [u0, u1]) = 4 ∧ ∃ i, cc_4 V u0 u1 f i ∧
-        2 * hminus ≤ dist (f i) (f (i + 1)) ∧
-          dist (f i) (f (i + 1)) ≤ 2 * hplus ∧
-        cc_4 V u0 u1 f (i + 1) ∧
-          (dist u0 (f (i + 1)) < 2 * hminus ∧ dist u1 (f (i + 1)) < 2 * hminus) ∧
-          dist u0 (f (i + 1 + 1)) < 2 * hminus ∧
-          dist u1 (f (i + 1 + 1)) < 2 * hminus ∧
-          dist (f (i + 1)) (f (i + 1 + 1)) < 2 * hminus ∧
-        cc_4 V u0 u1 f (i + 2) ∧
-          (dist u0 (f (i + 2)) < 2 * hminus ∧ dist u1 (f (i + 2)) < 2 * hminus) ∧
-          dist u0 (f (i + 2 + 1)) < 2 * hminus ∧
-          dist u1 (f (i + 2 + 1)) < 2 * hminus ∧
-          dist (f (i + 2)) (f (i + 2 + 1)) < 2 * hminus ∧
-        cc_4 V u0 u1 f (i + 3) ∧
-          (dist u0 (f (i + 3)) < 2 * hminus ∧ dist u1 (f (i + 3)) < 2 * hminus) ∧
-          dist u0 (f (i + 3 + 1)) < 2 * hminus ∧
-          dist u1 (f (i + 3 + 1)) < 2 * hminus ∧
-          dist (f (i + 3)) (f (i + 3 + 1)) < 2 * hminus) →
-      0 ≤ ∑ i ∈ Finset.Icc 0 (n - 1), gg_mcell V f u0 u1 i) := by
-  rintro ⟨hcard, i, h4i, hC1l, hC1h, h4i1, hdA, _, _, hK4h, h4i2, hdG, _, _, hK3h,
-    h4i3, hdJ, hdK1, hdK2, hK2h⟩
-  have hn4 : n = 4 := by have := hsize.2; omega
-  subst hn4
+private theorem ox3q1h_box_bound (hox : ox3q1hP25)
+    {Y C1 K2 K3 K4 a12 a14 a23 a34 b12 b14 b23 b34 : ℝ}
+    (hYl : 2 * hminus ≤ Y) (hYh : Y ≤ 2 * hplus)
+    (hC1l : 2 * hminus ≤ C1) (hC1h : C1 ≤ 2 * hplus)
+    (hK2l : 2 ≤ K2) (hK2u : K2 ≤ 2 * hminus)
+    (hK3l : 2 ≤ K3) (hK3u : K3 ≤ 2 * hminus)
+    (hK4l : 2 ≤ K4) (hK4u : K4 ≤ 2 * hminus)
+    (ha12l : 2 ≤ a12) (ha12h : a12 < 2 * hminus)
+    (hb12l : 2 ≤ b12) (hb12h : b12 < 2 * hminus)
+    (ha14l : 2 ≤ a14) (ha14h : a14 < 2 * hminus)
+    (hb14l : 2 ≤ b14) (hb14h : b14 < 2 * hminus)
+    (ha23l : 2 ≤ a23) (ha23h : a23 < 2 * hminus)
+    (hb23l : 2 ≤ b23) (hb23h : b23 < 2 * hminus)
+    (ha34l : 2 ≤ a34) (ha34h : a34 < 2 * hminus)
+    (hb34l : 2 ≤ b34) (hb34h : b34 < 2 * hminus)
+    (hdih : dihY Y a12 a14 C1 b14 b12 + dihY Y a23 a12 K2 b12 b23 +
+      dihY Y a34 a23 K3 b23 b34 + dihY Y a14 a34 K4 b34 b14 = 2 * Real.pi) :
+    0 ≤ gamma4fgcy Y a12 a14 C1 b14 b12 lmfun / 2 + bump (Y / 2) - bump (C1 / 2) +
+      gamma4fgcy Y a14 a34 K4 b34 b14 lmfun + gamma4fgcy Y a34 a23 K3 b23 b34 lmfun +
+      gamma4fgcy Y a23 a12 K2 b12 b23 lmfun := by
   obtain ⟨g0_0, g0_1, g0_2, g0_3, g0_4, hox⟩ := hox
   obtain ⟨g1_0, g1_1, g1_2, g1_3, g1_4, hox⟩ := hox
   obtain ⟨g2_0, g2_1, g2_2, g2_3, g2_4, hox⟩ := hox
@@ -879,59 +877,6 @@ theorem real_model_ox3q1h_merge (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ 
   obtain ⟨g43_0, g43_1, g43_2, g43_3, g43_4, hox⟩ := hox
   obtain ⟨g44_0, g44_1, g44_2, g44_3, g44_4, hox⟩ := hox
   obtain ⟨g45_0, g45_1, g45_2, g45_3, g45_4⟩ := hox
-  set Y := dist u0 u1 with hYdef; set C1 := dist (f i) (f (i + 1)) with hC1def
-  set K2 := dist (f (i + 3)) (f (i + 3 + 1)) with hK2def
-  set K3 := dist (f (i + 2)) (f (i + 2 + 1)) with hK3def
-  set K4 := dist (f (i + 1)) (f (i + 1 + 1)) with hK4def
-  set a12 := dist u0 (f i) with ha12; set a14 := dist u0 (f (i + 1)) with ha14
-  set a23 := dist u0 (f (i + 3)) with ha23; set a34 := dist u0 (f (i + 2)) with ha34
-  set b12 := dist u1 (f i) with hb12; set b14 := dist u1 (f (i + 1)) with hb14
-  set b23 := dist u1 (f (i + 3)) with hb23; set b34 := dist u1 (f (i + 2)) with hb34
-  have hf4 : f (i + 3 + 1) = f i := hper i
-  have hK2e : dist (f (i + 3)) (f i) = K2 := by rw [hK2def, hf4]
-  have hm4i := MCELL4_DOMAIN V u0 u1 w0 4 f i hnl hn hp hs hsize h0 h1 hper hnc hcey hr h4i
-  have hm4i1 := MCELL4_DOMAIN V u0 u1 w0 4 f (i + 1) hnl hn hp hs hsize h0 h1 hper hnc hcey hr h4i1
-  have hm4i2 := MCELL4_DOMAIN V u0 u1 w0 4 f (i + 2) hnl hn hp hs hsize h0 h1 hper hnc hcey hr h4i2
-  have hm4i3 := MCELL4_DOMAIN V u0 u1 w0 4 f (i + 3) hnl hn hp hs hsize h0 h1 hper hnc hcey hr h4i3
-  have ha12l : 2 ≤ a12 := by rw [ha12, ← hf4]; exact hm4i3.2.2.2.2.1
-  have hb12l : 2 ≤ b12 := by rw [hb12, ← hf4]; exact hm4i3.2.2.2.2.2.2.2.2.2.2.1
-  have ha12h : a12 < 2 * hminus := by rw [ha12, ← hf4]; exact hdK1
-  have hb12h : b12 < 2 * hminus := by rw [hb12, ← hf4]; exact hdK2
-  have eβ := GG_MCELL_BETA V u0 u1 w0 4 f i hnl hn hp hs hsize h0 h1 hper hnc hcey h4i
-    ⟨ha12h, hb12h⟩ hdA.1 hdA.2 ⟨hC1l, hC1h⟩ hr
-  have e4 := GG_MCELL_QUARTER V u0 u1 w0 4 f (i + 1) hnl hn hp hs hsize h0 h1 hper hnc hcey h4i1
-    hdA hdG.1 hdG.2 hK4h hr
-  have e3 := GG_MCELL_QUARTER V u0 u1 w0 4 f (i + 1 + 1) hnl hn hp hs hsize h0 h1 hper hnc hcey h4i2
-    hdG hdJ.1 hdJ.2 hK3h hr
-  have e2 := GG_MCELL_QUARTER V u0 u1 w0 4 f (i + 2 + 1) hnl hn hp hs hsize h0 h1 hper hnc hcey h4i3
-    hdJ hdK1 hdK2 hK2h hr
-  have hr4 : Finset.range 4 = Finset.Icc 0 3 := by ext; simp; omega
-  have hsum4 : ∀ g : ℕ → ℝ, ∑ x ∈ Finset.Icc i (i + 3), g x =
-      g i + g (i + 1) + g (i + 1 + 1) + g (i + 2 + 1) := fun g => by
-    rw [Finset.sum_Icc_succ_top (by omega), Finset.sum_Icc_succ_top (by omega),
-      Finset.sum_Icc_succ_top (by omega), Finset.Icc_self, Finset.sum_singleton]
-  have hsuma := real_model_sum_azim V u0 u1 w0 4 f hnl hn hp hs hsize h0 h1 hper hnc hcey hr
-  rw [← hr4, ← periodic_sum (real_periodic_data V u0 u1 f 4 hper).1 (by norm_num) i,
-    show 4 - 1 + i = i + 3 by omega, hsum4,
-    c_4_azim_mcell_dih_y V u0 u1 w0 4 f i hn hp hs hsize h0 h1 hper hnc hcey hr h4i,
-    c_4_azim_mcell_dih_y V u0 u1 w0 4 f (i + 1) hn hp hs hsize h0 h1 hper hnc hcey hr h4i1,
-    c_4_azim_mcell_dih_y V u0 u1 w0 4 f (i + 1 + 1) hn hp hs hsize h0 h1 hper hnc hcey hr h4i2,
-    c_4_azim_mcell_dih_y V u0 u1 w0 4 f (i + 2 + 1) hn hp hs hsize h0 h1 hper hnc hcey hr h4i3] at
-      hsuma
-  simp only [hf4] at hsuma
-  rw [← hYdef, ← ha12, ← ha14, ← ha23, ← ha34, ← hb12, ← hb14, ← hb23, ← hb34, ← hC1def,
-    ← hK3def, ← hK4def, hK2e] at hsuma
-  have hdih : dihY Y a12 a14 C1 b14 b12 + dihY Y a23 a12 K2 b12 b23 +
-      dihY Y a34 a23 K3 b23 b34 + dihY Y a14 a34 K4 b34 b14 = 2 * Real.pi := by linarith only
-        [hsuma]
-  rw [← hr4, ← periodic_sum (real_periodic_data V u0 u1 f 4 hper).2.1 (by norm_num) i,
-    show 4 - 1 + i = i + 3 by omega, hsum4, eβ, e4, e3, e2]
-  simp only [hf4]
-  rw [← hYdef, ← ha12, ← ha14, ← ha23, ← ha34, ← hb12, ← hb14, ← hb23, ← hb34, ← hC1def,
-    ← hK3def, ← hK4def, hK2e]
-  change 0 ≤ gamma4fgcy Y a12 a14 C1 b14 b12 lmfun / 2 + bump (Y / 2) - bump (C1 / 2) +
-    gamma4fgcy Y a14 a34 K4 b34 b14 lmfun + gamma4fgcy Y a34 a23 K3 b23 b34 lmfun +
-    gamma4fgcy Y a23 a12 K2 b12 b23 lmfun
   let leaf {τ c1 c2 c3 c4 b1 b2 b3 b4 d1 d2 d3 d4 yl yh cl ch k2l k2h k3l k3h k4l k4h : ℝ}
       (g0 : ∀ y1 y12 y23 y34 y41 : ℝ, yl ≤ y1 → y1 ≤ yh → 2 ≤ y12 → y12 ≤ 2 * hminus →
         2 ≤ y23 → y23 ≤ 2 * hminus → 2 ≤ y34 → y34 ≤ 2 * hminus → 2 ≤ y41 → y41 ≤ 2 * hminus →
@@ -961,26 +906,22 @@ theorem real_model_ox3q1h_merge (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ 
         gamma4fgcy Y a14 a34 K4 b34 b14 lmfun + gamma4fgcy Y a34 a23 K3 b23 b34 lmfun +
         gamma4fgcy Y a23 a12 K2 b12 b23 lmfun := by
     have key := ox3q1h_merge_combine hdih
-      (g1 Y a12 a14 C1 b14 b12 hyl hyh ha12l ha12h.le hm4i.2.2.2.2.1 hdA.1.le hcl hch
-        hm4i.2.2.2.2.2.2.2.2.2.2.1 hdA.2.le hb12l hb12h.le)
-      (g2 Y a23 a12 K2 b12 b23 hyl hyh hm4i3.2.2.1 hdJ.1.le ha12l ha12h.le hk2l hk2h
-        hb12l hb12h.le hm4i3.2.2.2.2.2.2.2.2.1 hdJ.2.le)
-      (g3 Y a34 a23 K3 b23 b34 hyl hyh hm4i2.2.2.1 hdG.1.le hm4i3.2.2.1 hdJ.1.le hk3l hk3h
-        hm4i3.2.2.2.2.2.2.2.2.1 hdJ.2.le hm4i2.2.2.2.2.2.2.2.2.1 hdG.2.le)
-      (g4 Y a14 a34 K4 b34 b14 hyl hyh hm4i.2.2.2.2.1 hdA.1.le hm4i2.2.2.1 hdG.1.le hk4l hk4h
-        hm4i2.2.2.2.2.2.2.2.2.1 hdG.2.le hm4i.2.2.2.2.2.2.2.2.2.2.1 hdA.2.le)
+      (g1 Y a12 a14 C1 b14 b12 hyl hyh ha12l ha12h.le ha14l ha14h.le hcl hch
+        hb14l hb14h.le hb12l hb12h.le)
+      (g2 Y a23 a12 K2 b12 b23 hyl hyh ha23l ha23h.le ha12l ha12h.le hk2l hk2h
+        hb12l hb12h.le hb23l hb23h.le)
+      (g3 Y a34 a23 K3 b23 b34 hyl hyh ha34l ha34h.le ha23l ha23h.le hk3l hk3h
+        hb23l hb23h.le hb34l hb34h.le)
+      (g4 Y a14 a34 K4 b34 b14 hyl hyh ha14l ha14h.le ha34l ha34h.le hk4l hk4h
+        hb34l hb34h.le hb14l hb14h.le)
       (g0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hyl hyh
         (by linarith only [ha12l, hb12l]) (by linarith only [ha12h, hb12h])
-        (by linarith only [hm4i3.2.2.1, hm4i3.2.2.2.2.2.2.2.2.1]) (by linarith only [hdJ.1, hdJ.2])
-        (by linarith only [hm4i2.2.2.1, hm4i2.2.2.2.2.2.2.2.2.1]) (by linarith only [hdG.1, hdG.2])
-        (by linarith only [hm4i.2.2.2.2.1, hm4i.2.2.2.2.2.2.2.2.2.2.1]) (by linarith only [hdA.1,
-          hdA.2]))
+        (by linarith only [ha23l, hb23l]) (by linarith only [ha23h, hb23h])
+        (by linarith only [ha34l, hb34l]) (by linarith only [ha34h, hb34h])
+        (by linarith only [ha14l, hb14l]) (by linarith only [ha14h,
+          hb14h]))
       rfl rfl rfl rfl
     linarith only [key]
-  have hYl := hm4i.1; have hYh := hm4i.2.1
-  have hK2l := hm4i3.2.2.2.2.2.2.1; have hK2u := hK2h.le
-  have hK3l := hm4i2.2.2.2.2.2.2.1; have hK3u := hK3h.le
-  have hK4l := hm4i1.2.2.2.2.2.2.1; have hK4u := hK4h.le
   rcases le_total (2 * Kepler.Text.h0) Y with hY0 | hY0
   · rcases le_total (2 * Kepler.Text.h0) C1 with hC0 | hC0
     · rcases le_total (hminus + 1) K4 with hK4a | hK4a
@@ -1019,25 +960,25 @@ theorem real_model_ox3q1h_merge (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ 
         · exact leaf g24_0 g24_1 g24_2 g24_3 g24_4 hY0 hYa hC0 hC1h hK2b hK2a hK3l hK3b hK4l hK4b
         rcases le_total (Kepler.Text.h0 + hplus) C1 with hC1a | hC1a
         · rcases le_total (3 * Kepler.Text.h0 / 2 + 1 * hplus / 2) Y with hYa2 | hYa2
-          · exact leaf g25_0 g25_1 g25_2 g25_3 g25_4 hYa2 hYa hC1a hC1h hK2l hK2b hK3l hK3b hK4l
-            hK4b
+          · exact
+              leaf g25_0 g25_1 g25_2 g25_3 g25_4 hYa2 hYa hC1a hC1h hK2l hK2b hK3l hK3b hK4l hK4b
           rcases le_total (1 * hminus / 4 + 7 / 4) K4 with hK4c | hK4c
-          · exact leaf g26_0 g26_1 g26_2 g26_3 g26_4 hY0 hYa2 hC1a hC1h hK2l hK2b hK3l hK3b hK4c
-            hK4b
+          · exact
+              leaf g26_0 g26_1 g26_2 g26_3 g26_4 hY0 hYa2 hC1a hC1h hK2l hK2b hK3l hK3b hK4c hK4b
           rcases le_total (1 * hminus / 4 + 7 / 4) K3 with hK3c | hK3c
-          · exact leaf g27_0 g27_1 g27_2 g27_3 g27_4 hY0 hYa2 hC1a hC1h hK2l hK2b hK3c hK3b hK4l
-            hK4c
+          · exact
+              leaf g27_0 g27_1 g27_2 g27_3 g27_4 hY0 hYa2 hC1a hC1h hK2l hK2b hK3c hK3b hK4l hK4c
           rcases le_total (1 * hminus / 4 + 7 / 4) K2 with hK2c | hK2c
-          · exact leaf g28_0 g28_1 g28_2 g28_3 g28_4 hY0 hYa2 hC1a hC1h hK2c hK2b hK3l hK3c hK4l
-            hK4c
+          · exact
+              leaf g28_0 g28_1 g28_2 g28_3 g28_4 hY0 hYa2 hC1a hC1h hK2c hK2b hK3l hK3c hK4l hK4c
           rcases le_total (1 * Kepler.Text.h0 / 2 + 3 * hplus / 2) C1 with hC1c | hC1c
           · rcases le_total (7 * Kepler.Text.h0 / 4 + 1 * hplus / 4) Y with hYd | hYd
-            · exact leaf g29_0 g29_1 g29_2 g29_3 g29_4 hYd hYa2 hC1c hC1h hK2l hK2c hK3l hK3c hK4l
-              hK4c
-            · exact leaf g30_0 g30_1 g30_2 g30_3 g30_4 hY0 hYd hC1c hC1h hK2l hK2c hK3l hK3c hK4l
-              hK4c
-          · exact leaf g31_0 g31_1 g31_2 g31_3 g31_4 hY0 hYa2 hC1a hC1c hK2l hK2c hK3l hK3c hK4l
-            hK4c
+            · exact
+                leaf g29_0 g29_1 g29_2 g29_3 g29_4 hYd hYa2 hC1c hC1h hK2l hK2c hK3l hK3c hK4l hK4c
+            · exact
+                leaf g30_0 g30_1 g30_2 g30_3 g30_4 hY0 hYd hC1c hC1h hK2l hK2c hK3l hK3c hK4l hK4c
+          · exact
+              leaf g31_0 g31_1 g31_2 g31_3 g31_4 hY0 hYa2 hC1a hC1c hK2l hK2c hK3l hK3c hK4l hK4c
         · exact leaf g32_0 g32_1 g32_2 g32_3 g32_4 hY0 hYa hC0 hC1a hK2l hK2b hK3l hK3b hK4l hK4b
     · rcases le_total (hminus + 1) K4 with hK4a | hK4a
       · exact leaf g33_0 g33_1 g33_2 g33_3 g33_4 hY0 hYh hC1l hC0 hK2l hK2u hK3l hK3u hK4a hK4u
@@ -1079,6 +1020,96 @@ theorem real_model_ox3q1h_merge (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ 
       rcases le_total (hminus + 1) K2 with hK2a | hK2a
       · exact leaf g6_0 g6_1 g6_2 g6_3 g6_4 hYl hY0 hC1l hC0 hK2a hK2u hK3l hK3a hK4l hK4a
       · exact leaf g7_0 g7_1 g7_2 g7_3 g7_4 hYl hY0 hC1l hC0 hK2l hK2a hK3l hK3a hK4l hK4a
+
+theorem real_model_ox3q1h_merge (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3)
+    (hnl : pack_nonlinear_non_ox3q1h) (hox : ox3q1hP25) (hn : 1 < n) (hp : Packing V)
+    (hs : saturated V) (hsize : HasSizeP25 (s_leaf V [u0, u1]) n) (h0 : u0 ∈ V)
+    (h1 : u1 ∈ V) (hper : periodic f n) (hnc : ¬ Collinear3 u0 u1 w0)
+    (hcey : criticalEdgeY (dist u0 u1)) (hr : leaf_rank V [u0, u1] w0 n f) :
+    ((Set.ncard (s_leaf V [u0, u1]) = 4 ∧ ∃ i, cc_4 V u0 u1 f i ∧
+        2 * hminus ≤ dist (f i) (f (i + 1)) ∧
+          dist (f i) (f (i + 1)) ≤ 2 * hplus ∧
+        cc_4 V u0 u1 f (i + 1) ∧
+          (dist u0 (f (i + 1)) < 2 * hminus ∧ dist u1 (f (i + 1)) < 2 * hminus) ∧
+          dist u0 (f (i + 1 + 1)) < 2 * hminus ∧
+          dist u1 (f (i + 1 + 1)) < 2 * hminus ∧
+          dist (f (i + 1)) (f (i + 1 + 1)) < 2 * hminus ∧
+        cc_4 V u0 u1 f (i + 2) ∧
+          (dist u0 (f (i + 2)) < 2 * hminus ∧ dist u1 (f (i + 2)) < 2 * hminus) ∧
+          dist u0 (f (i + 2 + 1)) < 2 * hminus ∧
+          dist u1 (f (i + 2 + 1)) < 2 * hminus ∧
+          dist (f (i + 2)) (f (i + 2 + 1)) < 2 * hminus ∧
+        cc_4 V u0 u1 f (i + 3) ∧
+          (dist u0 (f (i + 3)) < 2 * hminus ∧ dist u1 (f (i + 3)) < 2 * hminus) ∧
+          dist u0 (f (i + 3 + 1)) < 2 * hminus ∧
+          dist u1 (f (i + 3 + 1)) < 2 * hminus ∧
+          dist (f (i + 3)) (f (i + 3 + 1)) < 2 * hminus) →
+      0 ≤ ∑ i ∈ Finset.Icc 0 (n - 1), gg_mcell V f u0 u1 i) := by
+  rintro ⟨hcard, i, h4i, hC1l, hC1h, h4i1, hdA, _, _, hK4h, h4i2, hdG, _, _, hK3h,
+    h4i3, hdJ, hdK1, hdK2, hK2h⟩
+  have hn4 : n = 4 := by have := hsize.2; omega
+  subst hn4
+  set Y := dist u0 u1 with hYdef; set C1 := dist (f i) (f (i + 1)) with hC1def
+  set K2 := dist (f (i + 3)) (f (i + 3 + 1)) with hK2def
+  set K3 := dist (f (i + 2)) (f (i + 2 + 1)) with hK3def
+  set K4 := dist (f (i + 1)) (f (i + 1 + 1)) with hK4def
+  set a12 := dist u0 (f i) with ha12; set a14 := dist u0 (f (i + 1)) with ha14
+  set a23 := dist u0 (f (i + 3)) with ha23; set a34 := dist u0 (f (i + 2)) with ha34
+  set b12 := dist u1 (f i) with hb12; set b14 := dist u1 (f (i + 1)) with hb14
+  set b23 := dist u1 (f (i + 3)) with hb23; set b34 := dist u1 (f (i + 2)) with hb34
+  have hf4 : f (i + 3 + 1) = f i := hper i
+  have hK2e : dist (f (i + 3)) (f i) = K2 := by rw [hK2def, hf4]
+  have hm4i := MCELL4_DOMAIN V u0 u1 w0 4 f i hnl hn hp hs hsize h0 h1 hper hnc hcey hr h4i
+  have hm4i1 := MCELL4_DOMAIN V u0 u1 w0 4 f (i + 1) hnl hn hp hs hsize h0 h1 hper hnc hcey hr h4i1
+  have hm4i2 := MCELL4_DOMAIN V u0 u1 w0 4 f (i + 2) hnl hn hp hs hsize h0 h1 hper hnc hcey hr h4i2
+  have hm4i3 := MCELL4_DOMAIN V u0 u1 w0 4 f (i + 3) hnl hn hp hs hsize h0 h1 hper hnc hcey hr h4i3
+  have ha12l : 2 ≤ a12 := by rw [ha12, ← hf4]; exact hm4i3.2.2.2.2.1
+  have hb12l : 2 ≤ b12 := by rw [hb12, ← hf4]; exact hm4i3.2.2.2.2.2.2.2.2.2.2.1
+  have ha12h : a12 < 2 * hminus := by rw [ha12, ← hf4]; exact hdK1
+  have hb12h : b12 < 2 * hminus := by rw [hb12, ← hf4]; exact hdK2
+  have eβ := GG_MCELL_BETA V u0 u1 w0 4 f i hnl hn hp hs hsize h0 h1 hper hnc hcey h4i
+    ⟨ha12h, hb12h⟩ hdA.1 hdA.2 ⟨hC1l, hC1h⟩ hr
+  have e4 := GG_MCELL_QUARTER V u0 u1 w0 4 f (i + 1) hnl hn hp hs hsize h0 h1 hper hnc hcey h4i1
+    hdA hdG.1 hdG.2 hK4h hr
+  have e3 := GG_MCELL_QUARTER V u0 u1 w0 4 f (i + 1 + 1) hnl hn hp hs hsize h0 h1 hper hnc hcey h4i2
+    hdG hdJ.1 hdJ.2 hK3h hr
+  have e2 := GG_MCELL_QUARTER V u0 u1 w0 4 f (i + 2 + 1) hnl hn hp hs hsize h0 h1 hper hnc hcey h4i3
+    hdJ hdK1 hdK2 hK2h hr
+  have hr4 : Finset.range 4 = Finset.Icc 0 3 := by ext; simp; omega
+  have hsum4 : ∀ g : ℕ → ℝ, ∑ x ∈ Finset.Icc i (i + 3), g x =
+      g i + g (i + 1) + g (i + 1 + 1) + g (i + 2 + 1) := fun g => by
+    rw [Finset.sum_Icc_succ_top (by omega), Finset.sum_Icc_succ_top (by omega),
+      Finset.sum_Icc_succ_top (by omega), Finset.Icc_self, Finset.sum_singleton]
+  have hsuma := real_model_sum_azim V u0 u1 w0 4 f hnl hn hp hs hsize h0 h1 hper hnc hcey hr
+  rw [← hr4, ← periodic_sum (real_periodic_data V u0 u1 f 4 hper).1 (by norm_num) i,
+    show 4 - 1 + i = i + 3 by omega, hsum4,
+    c_4_azim_mcell_dih_y V u0 u1 w0 4 f i hn hp hs hsize h0 h1 hper hnc hcey hr h4i,
+    c_4_azim_mcell_dih_y V u0 u1 w0 4 f (i + 1) hn hp hs hsize h0 h1 hper hnc hcey hr h4i1,
+    c_4_azim_mcell_dih_y V u0 u1 w0 4 f (i + 1 + 1) hn hp hs hsize h0 h1 hper hnc hcey hr h4i2,
+    c_4_azim_mcell_dih_y V u0 u1 w0 4 f (i + 2 + 1) hn hp hs hsize h0 h1 hper hnc hcey hr h4i3]
+      at hsuma
+  simp only [hf4] at hsuma
+  rw [← hYdef, ← ha12, ← ha14, ← ha23, ← ha34, ← hb12, ← hb14, ← hb23, ← hb34, ← hC1def,
+    ← hK3def, ← hK4def, hK2e] at hsuma
+  have hdih : dihY Y a12 a14 C1 b14 b12 + dihY Y a23 a12 K2 b12 b23 +
+      dihY Y a34 a23 K3 b23 b34 + dihY Y a14 a34 K4 b34 b14 = 2 * Real.pi := by linarith only
+        [hsuma]
+  rw [← hr4, ← periodic_sum (real_periodic_data V u0 u1 f 4 hper).2.1 (by norm_num) i,
+    show 4 - 1 + i = i + 3 by omega, hsum4, eβ, e4, e3, e2]
+  simp only [hf4]
+  rw [← hYdef, ← ha12, ← ha14, ← ha23, ← ha34, ← hb12, ← hb14, ← hb23, ← hb34, ← hC1def,
+    ← hK3def, ← hK4def, hK2e]
+  change 0 ≤ gamma4fgcy Y a12 a14 C1 b14 b12 lmfun / 2 + bump (Y / 2) - bump (C1 / 2) +
+    gamma4fgcy Y a14 a34 K4 b34 b14 lmfun + gamma4fgcy Y a34 a23 K3 b23 b34 lmfun +
+    gamma4fgcy Y a23 a12 K2 b12 b23 lmfun
+  have hYl := hm4i.1; have hYh := hm4i.2.1
+  have hK2l := hm4i3.2.2.2.2.2.2.1; have hK2u := hK2h.le
+  have hK3l := hm4i2.2.2.2.2.2.2.1; have hK3u := hK3h.le
+  have hK4l := hm4i1.2.2.2.2.2.2.1; have hK4u := hK4h.le
+  exact ox3q1h_box_bound hox hYl hYh hC1l hC1h hK2l hK2u hK3l hK3u hK4l hK4u
+    ha12l ha12h hb12l hb12h hm4i.2.2.2.2.1 hdA.1 hm4i.2.2.2.2.2.2.2.2.2.2.1 hdA.2
+    hm4i3.2.2.1 hdJ.1 hm4i3.2.2.2.2.2.2.2.2.1 hdJ.2
+    hm4i2.2.2.1 hdG.1 hm4i2.2.2.2.2.2.2.2.2.1 hdG.2 hdih
 
 theorem p25m_dihY_rev (a b c d e f : ℝ) : dihY a b c d e f = dihY a f e d c b :=
   p25w4_dihY_sym26 a b c d e f
@@ -1249,6 +1280,7 @@ theorem p25w6_weight3_core (V : Set V3) (u0 u1 v1 v2 : V3)
     (hb : barV V 3 [u0, u1, v1, v2]) :
     criticalWeight V (mcell3 V [u0, u1, v1, v2]) =
       1 / (wtcount3Y (dist u0 u1) (dist u0 v1) (dist u1 v1)) := by
+  classical
   have hv01 : voronoiNondg V [u0, u1] := hb.2 _ ⟨⟨[v1, v2], rfl⟩, by simp⟩
   have hv012 : voronoiNondg V [u0, u1, v1] := hb.2 _ ⟨⟨[v2], rfl⟩, by simp⟩
   have h01 : u0 ≠ u1 := fun h => by
@@ -1399,9 +1431,14 @@ theorem p25w8_g_quqya (hnl : pack_nonlinear_non_ox3q1h) (y1 y2 y3 y4 y5 y6 : ℝ
   have hFHb := proj_bank_FHBVYXZb hnl y1 y2 y3 y4 y5 y6 h1 h1' h2 h2'.le h3 h3'.le h4 h4'.le h5
     h5'.le h6 h6'.le
   by_cases he134 : eta_y y1 y2 y6 ^ 2 < 1.34 ^ 2
-  · rcases hFHb with hg | hr | he <;> [linarith; exact absurd hr (not_lt.mpr hrad.le); linarith]
-  · rcases hFHa with hg | hr | he <;> [linarith; exact absurd hr (not_lt.mpr hrad.le); exact absurd
-    he he134]
+  · rcases hFHb with hg | hr | he
+    · linarith
+    · exact absurd hr (not_lt.mpr hrad.le)
+    · linarith
+  · rcases hFHa with hg | hr | he
+    · linarith
+    · exact absurd hr (not_lt.mpr hrad.le)
+    · exact absurd he he134
 
 theorem real_model_quqy (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3)
     (hnl : pack_nonlinear_non_ox3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)

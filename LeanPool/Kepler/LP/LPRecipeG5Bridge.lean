@@ -27,11 +27,7 @@ LPRecipeG5Bridge — Consolidated core LP graph, variable, family, model-row,
 
 namespace Kepler.Text.LP
 
-/--
-An instance of an indifferent race = HOL `constraint_type = string * int list * int64 list`
-Flyspeck references: `Int`.
-The multiplier already contains 10<unk>precision scaling, `precision` at the terminal level.
--/
+/-- A Flyspeck constraint instance with integer coefficients scaled by the terminal precision. -/
 structure LpIneqInst where
   /--
 Inconsistent family names (e. g. `"y1_def"` / `"azim_sum"` / `"ineq107"`; HOL `get_ineqs`)
@@ -46,12 +42,7 @@ Int64 Accurate Integer Multiplication (HOL `transform_le_ineq` coefficient)
 -/
   coeffs : List Int
 
-/--
-Precision p <unk> 3.7 (HOL `precision_constant = 10^precision`; measured distribution)
-scout §1.2:easy_1 {3:493, 4:488, 5:17, 6:2}!hard_2 {3:1, 4:15, 5:1}).
-If a full scan is found in the field p, it is the schema amendment event (freezing wave decision)
-and does not self-construct.
--/
+/-- Decimal precisions 3 through 7. Flyspeck scales coefficients by ten to this power. -/
 inductive LpPrecision where
   | p3 | p4 | p5 | p6 | p7
 
@@ -66,9 +57,7 @@ structure LpTerminalCase where
 Precision p (3.7)
 -/
   precision : LpPrecision
-  /--
-Whether this terminal LP is not feasible (tru <unk>Farkas feed, C1b channel + infeas segment)
--/
+  /-- Whether the terminal linear program has an infeasibility certificate. -/
   infeasible : Bool
   /-- Main bounds (group example list) -/
   constraints : List LpIneqInst

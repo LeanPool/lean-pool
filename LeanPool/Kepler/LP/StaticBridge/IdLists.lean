@@ -15,31 +15,20 @@ Data sources and rule versions can be found in scripts docstring; regenerated co
         --ineqs-json <g4e>/pipeline/interval/out/ineqs.json \
         --out lean/Kepler/Assembly/IdLists.lean
 
-HOL Light Flyspeck, reference/flyspeck committee 1ce0353):
-`the_nonlinear_inequalities` (the_main_statement.hl:55-59) has six points.
-Each mass = the approved conversion of the resulting list of IDs (Assembly.lean: 146-161 § 2a):
-ID List (data) + `AllCertified` Quantified proposition).
+Flyspeck commit `1ce0353` determines the six registries.
 
-List calibration (HOL tectonic rule translated article by article to convert registration docs/statement-filement.md appendix):
-  - `packNonlinearNonOx3q1hIds`:merge_ineq.hl:98-116,
-Flypaper {UKBRPFE, BIEFJHU, OXLZLEZ, TSKAJXY} <unk> and idv not
-"OXLZLEZ 6346351218" prefix (Article 81);
-- `ox3q1hIds`: merge_ineq.hl:78-92, ineqdata3q1h.hl 46 record
-× 5 = 230 ("OXLZLEZ 6346351218 i n", i <unk> 0.4, n <unk> 0.45);
--`mainNonlinearTerminalV11Ids`: terminal.hl:24-44, Main_teste
-(109; with main_estimate_ineq.hl:957-963 hex_ear cycle 35);
--`lpIneqsIds`: the_main_statement.hl:29-45, Lp/Tablelp/ Lp_aux
-idv = "6170936724", removing tame_lemmas.decreed_quads 6 (127);
-  - `packIneqDefAIds`:YSSKQOY.hl:24-28,Flypaper ∩ {UKBRPFE,WAZLDCD,BIEFJHU}
-<unk> (Article 5);
-  - `kcblrqcIneqDefIds`:tame_lemmas-compiled.hl:34-46,Flypaper ∩ {KCBLRQC}
-<unk> or idv <unk> extra_ids (3 + quad_idv 17), removed deprecaded_quads (28 articles).
+- `packNonlinearNonOx3q1hIds` collects the packing inequalities in `merge_ineq.hl:98-116`
+  outside the `OXLZLEZ 6346351218` family.
+- `ox3q1hIds` follows `merge_ineq.hl:78-92` and `ineqdata3q1h.hl`.
+  It contains the 230 combinations of five interval indices with 46 records.
+- `mainNonlinearTerminalV11Ids` follows `terminal.hl:24-44` and the hexagonal
+  ear cases in `main_estimate_ineq.hl:957-963`.
+- `lpIneqsIds` follows the LP registry in `the_main_statement.hl:29-45`.
+- `packIneqDefAIds` follows `YSSKQOY.hl:24-28`.
+- `kcblrqcIneqDefIds` follows `tame_lemmas-compiled.hl:34-46`.
 
-Sequence description: The five lists except for ox3q1h follow the HOL registry memory order (`Ineq.add` before plugging in, and then adding to the list).
-ineq.hl:39-42;loading order built/ build.hl:86-87) - with HOL `filter (!Ineq.ineqs)`
-item by item; ox3q1h by the n-order of `ox3q1h_term()` as defined
-(merge_ineq.hl:89-91)
-It is retained for audit purposes only on a case-by-case basis.
+The lists retain the Flyspeck registry order, with the 3q1h family ordered by
+the indices in `ox3q1h_term`.
 -/
 
 module

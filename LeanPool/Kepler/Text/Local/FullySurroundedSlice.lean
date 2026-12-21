@@ -27,7 +27,7 @@ Port of Flyspeck `local/LVDUCXU.hl` (module `Lvducxu`).
 section
 namespace Kepler.Text
 
-open Kepler.Geom Kepler.Text.Fan Set Classical
+open Kepler.Geom Kepler.Text.Fan Set
 
 variable {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)}
 
@@ -126,6 +126,7 @@ theorem W_EQ_ITS_ORBIT_IMP_EQ_ITS_IMAGE {α : Type*} {f : α → α} {W : Set α
 theorem FINITE_AND_LOOP_IMP_BIJ_S_IM_S {α : Type*} {f : α → α} {S : Set α}
     (hfin : S.Finite) (h : ∀ x ∈ S, S = orbitF_p3 f x) :
     BIJ_p10 f S (f '' S) := by
+  classical
   refine ⟨?_, fun _ ⟨x, hx, hxy⟩ => ⟨x, hx, hxy⟩⟩
   have heq : hfin.toFinset.image f = hfin.toFinset := Finset.coe_injective (by
     rw [Finset.coe_image, Set.Finite.coe_toFinset, ← W_EQ_ITS_ORBIT_IMP_EQ_ITS_IMAGE h])
@@ -586,8 +587,8 @@ theorem FAN_FACE_GT1_IMAGE_EE_OF_HYP {v : V3} {V : Set V3} {E : Set (Set V3)}
 
 theorem CARD_GT1_EE_OF_HYP_E_PRIME_EQ {v : V3} {V : Set V3} {E : Set (Set V3)}
     (_hfan : FAN v V E) {H1 H2 : Hypermap (V3 × V3)} (h1 : IsHypOn_p10 v V E H1)
-    (h2 : IsHypOn_p10 v (vPrime_p3 V FF) (ePrime_p3 E FF) H2) {x : V3 × V3}
-    (hx : x ∈ dartsOfHyp_p3 E V) (hFF : FF = H1.face x) (hcard : 1 < Set.ncard FF) :
+    (_h2 : IsHypOn_p10 v (vPrime_p3 V FF) (ePrime_p3 E FF) H2) {x : V3 × V3}
+    (hx : x ∈ dartsOfHyp_p3 E V) (hFF : FF = H1.face x) (_hcard : 1 < Set.ncard FF) :
     ∀ x ∈ FF, eeOfHyp_p3 v V E x = eeOfHyp_p3 v (vPrime_p3 V FF) (ePrime_p3 E FF) x := fun y hy =>
       by
   have hyd := FACE_SUBSET_DARTS _hfan h1 hx (hFF ▸ hy)
@@ -708,10 +709,10 @@ theorem DIH2K_FACE_SIMPLIZED {α : Type*} [DecidableEq α] {H : Hypermap α} {x 
         have h := congrFun (congrArg DFunLike.coe (hiterP n)) z
         exact ⟨n, by simpa [Equiv.Perm.mul_apply, hn, hwu] using h⟩
     have himg_nn : (H.nodeMap : α → α) '' ((H.nodeMap : α → α) '' H.face x) = H.face x := by
-      rw [← Set.image_comp, show ((H.nodeMap : α → α) ∘ H.nodeMap) = id from
-        funext fun w => by simpa [Equiv.Perm.mul_apply] using congrFun (congrArg DFunLike.coe
-          hnode_sq) w,
-        Set.image_id]
+      have hsquare : ((H.nodeMap : α → α) ∘ H.nodeMap) = id := by
+        funext w
+        simpa [Equiv.Perm.mul_apply] using congrArg (fun p : Equiv.Perm α => p w) hnode_sq
+      rw [← Set.image_comp, hsquare, Set.image_id]
     refine ⟨⟨?_, ?_, ⟨?_, ?_⟩, hedge2, ⟨?_, ?_⟩⟩, hx⟩
     · have h1 : (↑H.darts : Set α).ncard = (H.face x).ncard + ((H.nodeMap : α → α) '' H.face
       x).ncard := by
@@ -770,17 +771,17 @@ theorem DIH_K_HYP_E_PRIME {v : V3} {V : Set V3} {E : Set (Set V3)}
   have hedge_sq := lvd_edgeMap_sq h2
   have hedge2 : hasOrders_p3 (H2.edgeMap : V3 × V3 → V3 × V3) 2 := by
     rw [HAS_ORD2_INTERPRET]
-    refine ⟨funext fun d => by simpa [Equiv.Perm.mul_apply] using congrFun (congrArg DFunLike.coe
-      hedge_sq) d,
-      fun hid => ?_⟩
-    have hid' : H2.edgeMap = 1 := Equiv.ext fun d => congrFun hid d
-    have hn : H2.nodeMap = H2.faceMap.symm :=
-      eq_inv_of_mul_eq_one_left (by simpa [hid'] using H2.hypermap_cyclic.1)
-    have hsimple := hsimp x hx_d2
-    rw [Hypermap.node, hn, H2.faceMap_permutes.orbitMap_symm x, ← Hypermap.face, Set.inter_self, ←
-      hface2] at hsimple
-    rw [hsimple, Set.ncard_singleton] at hcard
-    omega
+    refine ⟨?_, fun hid => ?_⟩
+    · funext d
+      simpa [Equiv.Perm.mul_apply] using congrArg (fun p : Equiv.Perm (V3 × V3) => p d) hedge_sq
+    · have hid' : H2.edgeMap = 1 := Equiv.ext fun d => congrFun hid d
+      have hn : H2.nodeMap = H2.faceMap.symm :=
+        eq_inv_of_mul_eq_one_left (by simpa [hid'] using H2.hypermap_cyclic.1)
+      have hsimple := hsimp x hx_d2
+      rw [Hypermap.node, hn, H2.faceMap_permutes.orbitMap_symm x, ← Hypermap.face,
+        Set.inter_self, ← hface2] at hsimple
+      rw [hsimple, Set.ncard_singleton] at hcard
+      omega
   have hdisj : H2.face x ∩ ((H2.nodeMap : V3 × V3 → V3 × V3) '' H2.face x) = ∅ :=
     hface2 ▸ (FF_DISJOINT_ITS_IMAGE_CARD_EQ _hfan h1 h2 hx hFF hsimp hcard).1
   have hcover : (↑H2.darts : Set (V3 × V3)) =
@@ -788,9 +789,10 @@ theorem DIH_K_HYP_E_PRIME {v : V3} {V : Set V3} {E : Set (Set V3)}
     have hgt1 : 1 < Set.ncard FF := by omega
     have hdarts : (↑H2.darts : Set (V3 × V3)) = FF ∪ (eeOfHyp_p3 v V E) '' FF :=
       h2.1.trans (FAN_FACE_GT1_IMAGE_EE_OF_HYP _hfan h1 hx hFF hgt1)
-    have himg_e : (eeOfHyp_p3 v V E) '' FF = (H2.edgeMap : V3 × V3 → V3 × V3) '' FF :=
-      Set.image_congr fun y hy => by rw [h2.2.1]; exact CARD_GT1_EE_OF_HYP_E_PRIME_EQ _hfan h1 h2 hx
-        hFF hgt1 y hy
+    have himg_e : (eeOfHyp_p3 v V E) '' FF = (H2.edgeMap : V3 × V3 → V3 × V3) '' FF := by
+      refine Set.image_congr fun y hy => ?_
+      rw [h2.2.1]
+      exact CARD_GT1_EE_OF_HYP_E_PRIME_EQ _hfan h1 h2 hx hFF hgt1 y hy
     have hmul : H2.nodeMap * H2.faceMap = H2.edgeMap :=
       (eq_inv_of_mul_eq_one_left H2.hypermap_cyclic.1).trans (inv_eq_of_mul_eq_one_left hedge_sq)
     have hcomp : (H2.edgeMap : V3 × V3 → V3 × V3) = (H2.nodeMap : V3 × V3 → V3 × V3) ∘ H2.faceMap :=
@@ -838,7 +840,7 @@ face-orbit / angle helpers for LP split-fan estimates.
 
 namespace Kepler.Text
 
-open Kepler.Geom Kepler.Text.Fan Set Classical Kepler.Text.TameLp
+open Kepler.Geom Kepler.Text.Fan Set Kepler.Text.TameLp
 
 theorem p20_face_representation {α : Type*} [DecidableEq α] (H : Hypermap α)
     {u : Set α} (hu : u ∈ H.faceSet) :
@@ -1031,7 +1033,8 @@ theorem p22c3_hcard_bridge {V : Set V3} {E : Set (Set V3)}
   have hperm : H1.faceMap = (hypermapOfFanTl V E hfan).faceMap := Equiv.ext fun d => by
     rw [congrFun h1.2.2.2 d, ffOfHyp_p3_eq_faceMap hfan d]; rfl
   have hface : H1.face x = (hypermapOfFanTl V E hfan).face x := by
-    show orbitMap H1.faceMap x = orbitMap (hypermapOfFanTl V E hfan).faceMap x; rw [hperm]
+    change orbitMap H1.faceMap x = orbitMap (hypermapOfFanTl V E hfan).faceMap x
+    rw [hperm]
   rw [hFF, hface]; omega
 
 theorem p22c2_f_surr_localization_cond_noHcard {V : Set V3} {E : Set (Set V3)}
@@ -1230,8 +1233,8 @@ private theorem p22dG_rev_step {V : Set V3} {E : Set (Set V3)}
     by
     by_cases hsub : EE_p3 u (ePrime_p3 E FF) ⊆ {azimCycle_p3 (EE_p3 u E) 0 u w}
     · rw [W_SUBSET_SINGLETON_IMP_IDE hsub]; exact (Set.mem_singleton_iff.mp (hsub hwE')).symm
-    · have hp := AZIM_CYCLE_PROPERTIES hsub (by rw [hEEeq]; exact (Set.finite_singleton _).insert _)
-      0 u
+    · have hp := AZIM_CYCLE_PROPERTIES hsub
+        (by rw [hEEeq]; exact (Set.finite_singleton _).insert _) 0 u
       rw [hEEeq] at hp ⊢
       exact hp.2.1.resolve_right fun h => hp.1 (Set.mem_singleton_iff.mp h)
   have hprop := PROPERTIES_OF_IVS_AZIM_CYCLE2 hfan' hwE'
@@ -1463,6 +1466,7 @@ private theorem s5_azim_pi_wedgeGe_cross_dot {u v w ww : V3} (h : azim u v w ww 
     wedgeGe_p2 u v w ww = {x : V3 |
       0 ≤ ((WithLp.toLp 2 (crossProduct ((v - u : V3) : Fin 3 → ℝ)
         ((w - u : V3) : Fin 3 → ℝ)) : V3) ⬝ᵥ (x - u))} := by
+  classical
   have hnc : ¬ Collinear3 u v w := fun hc => by
     rw [azim, ite_eq_left_iff.mpr fun h' => absurd (Or.inl hc) h'] at h
     exact Real.pi_ne_zero h.symm
@@ -1484,10 +1488,10 @@ private theorem s5_azim_pi_wedgeGe_cross_dot {u v w ww : V3} (h : azim u v w ww 
   · obtain ⟨s, hs⟩ := (collinear3_iff_smul huv.symm).mp hcol
     have haz : azim u v w x = 0 := by simp [azim, hcol]
     have hdot : N ⬝ᵥ (x - u) = 0 := by
-      show crossProduct ((v - u : V3) : Fin 3 → ℝ) ((w - u : V3) : Fin 3 → ℝ) ⬝ᵥ
+      change crossProduct ((v - u : V3) : Fin 3 → ℝ) ((w - u : V3) : Fin 3 → ℝ) ⬝ᵥ
         ((x - u : V3) : Fin 3 → ℝ) = 0
       rw [congrArg WithLp.ofLp hs]
-      show _ ⬝ᵥ (s • ((v - u : V3) : Fin 3 → ℝ)) = 0
+      change _ ⬝ᵥ (s • ((v - u : V3) : Fin 3 → ℝ)) = 0
       rw [dotProduct_smul, smul_eq_mul, (dotProduct_comm _ _).trans (dot_self_cross _ _), mul_zero]
     rw [haz, Real.sin_zero, hdot]
   · obtain ⟨t, ht, hsin⟩ := JBDNJJB (u := v - u) (v := w - u) (w := x - u)
@@ -1609,11 +1613,12 @@ theorem p22dJ_vPrime_subset_wedgeInFanGe {V : Set V3} {E : Set (Set V3)}
   have hfan80 := p22b_fully_surrounded_imp_fan80 hfan hfs
   have hconf := p22a_fully_surrounded_imp_conforming hfan hfs hfan80
   have hfaceOrb : H1.face x0 = orbitF_p3 (ffOfHyp_p3 0 V E) x0 := by
-    show orbitMap H1.faceMap x0 = orbitF_p3 (ffOfHyp_p3 0 V E) x0
+    change orbitMap H1.faceMap x0 = orbitF_p3 (ffOfHyp_p3 0 V E) x0
     ext; simp only [orbitMap, orbitF_p3, Equiv.Perm.coe_pow, h1.2.2.2]
   have hFFface : FF = @Hypermap.face (V3 × V3) (fun a b => instDecidableEqProd a b)
       (hypermapOfFan 0 V E hfan) x0 := by
-    show FF = orbitMap _ x0; rw [hFF, hfaceOrb, orbitMap_LA1faceMap_eq_orbitF hfan x0]
+    change FF = orbitMap _ x0
+    rw [hFF, hfaceOrb, orbitMap_LA1faceMap_eq_orbitF hfan x0]
   have hx1' : x0 ∈ (@Hypermap.darts (V3 × V3) (fun a b => instDecidableEqProd a b)
       (hypermapOfFan 0 V E hfan)) := by
     rw [← Finset.mem_coe, dartsLA1 0 V E hfan]; exact hFFdart1 x0 (hFF ▸ H1.mem_face_self x0)

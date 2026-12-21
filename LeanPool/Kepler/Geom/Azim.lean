@@ -463,7 +463,7 @@ theorem rep_of_zOf {e1 e2 e3 v w : V3} (he : Orthonormal3 e1 e2 e3)
   rwa [hax, smul_smul, div_mul_cancel₀ _ hd.ne']
 
 /--
-V3 is an equation of <unk>C coordinates.
+The orthonormal-frame expansion gives the complex coordinate.
 -/
 theorem zOf_of_rep {e1 e2 e3 v w : V3} (he : Orthonormal3 e1 e2 e3)
     (hax : (w - v : V3) = dist w v • e3)
@@ -489,7 +489,7 @@ theorem zOf_of_rep {e1 e2 e3 v w : V3} (he : Orthonormal3 e1 e2 e3)
   ring
 
 /--
-z Coordinates non-zero <unk> non-common line.
+The complex coordinate is nonzero exactly when the points are noncollinear.
 -/
 theorem zOf_ne_zero_iff {e1 e2 e3 v w : V3} (he : Orthonormal3 e1 e2 e3)
     (hax : (w - v : V3) = dist w v • e3) (hw : w ≠ v) (y : V3) :

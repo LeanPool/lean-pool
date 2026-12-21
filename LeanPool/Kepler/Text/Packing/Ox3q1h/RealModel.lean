@@ -19,7 +19,7 @@ and the Flyspeck `OXLZLEZ` cell-cluster inequality capstone.
 
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 open scoped Pointwise
 
 private theorem p25_arctan_taylor_mono {P P' : ℝ → ℝ} (h0 : P 0 = 0)
@@ -118,7 +118,7 @@ private theorem p25_gamma23Full8X_yOfX_eq (y1 y2 y3 y4 y5 y6 : ℝ)
           (dihY y1 y2 (Real.sqrt 2) (Real.sqrt 2) (Real.sqrt 2) y6 +
             dihY y1 (Real.sqrt 2) y3 (Real.sqrt 2) y5 (Real.sqrt 2))) * 0.008 := by
   have hsq2 : Real.sqrt 2 * Real.sqrt 2 = 2 := Real.mul_self_sqrt (by norm_num)
-  show gamma3X (h0cut y1) 0 0 0 (y1 * y1) (y2 * y2) (y6 * y6) +
+  change gamma3X (h0cut y1) 0 0 0 (y1 * y1) (y2 * y2) (y6 * y6) +
       gamma3X (h0cut y1) 0 0 0 (y1 * y1) (y3 * y3) (y5 * y5) +
       (dihXf (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) -
         (dihXf (y1 * y1) (y2 * y2) 2 2 2 (y6 * y6) +
@@ -191,8 +191,9 @@ theorem TXQTPVC_MERGED (y1 y2 y3 y4 y5 y6 : ℝ) (hnl : pack_nonlinear_non_ox3q1
   · have hrad' : (2 : ℝ) ≤ yOfX rad2X y1 y2 y3 y4 y5 y6 := hrad
     rcases proj_bank_TXQTPVC hnl y1 y2 y3 y4 y5 y6 hcey.1 hcey.2 hb2 hb2' hb3 hb3' hb4 hsub.le
         hb5 hb5' hb6 hb6' with h1 | h2 | h3 | h4 | h5 | h6
-    · rw [p25_gamma23Full8X_yOfX_eq y1 y2 y3 y4 y5 y6 hcey hb2 hb2' hb3 hb3' hb5 hb5' hb6 hb6'] at
-      h1
+    · have hgamma := p25_gamma23Full8X_yOfX_eq y1 y2 y3 y4 y5 y6 hcey hb2 hb2' hb3 hb3'
+        hb5 hb5' hb6 hb6'
+      rw [hgamma] at h1
       linarith
     · linarith
     · linarith
@@ -266,8 +267,8 @@ private theorem p25w3_azim_eq_0_or_pi_of_coplanar {x u v w : V3}
     rw [hax, zOf_smul, hf3z, mul_zero] at hzu0
     have hne2 : β1 - ξ1 ≠ 0 ∨ β2 - ξ2 ≠ 0 := by
       by_contra hcon; push Not at hcon
-      exact hux (sub_eq_zero.mp (by rw [hβ, hξ, show β1 = ξ1 by linarith, show β2 = ξ2 by linarith];
-        abel))
+      apply hux
+      rw [hβ, hξ, show β1 = ξ1 by linarith, show β2 = ξ2 by linarith]
     set P := zOf f1 f2 (b - a); set Q := zOf f1 f2 (c - a)
     by_cases hβ1 : β1 - ξ1 = 0
     · have hβ2 : β2 - ξ2 ≠ 0 := hne2.resolve_left (not_not.mpr hβ1)
@@ -326,11 +327,13 @@ theorem CC_3_AZIM_LT_PI_COPLANAR (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ
     (hr : leaf_rank V [u0, u1] w0 n f)
     (hapi : azim u0 u1 (f i) (f (i + 1)) < Real.pi) :
     ¬ Coplanar ({u0, u1, f i, f (i + 1)} : Set V3) := fun hcop => by
-  have hnc1 : ¬ Collinear3 u0 u1 (f i) := by simpa [elV] using LEAF_RANK_COLLINEAR V [u0, u1] w0 n f
-    i hp hs hr
+  have hnc1 : ¬ Collinear3 u0 u1 (f i) := by
+    simpa [elV] using LEAF_RANK_COLLINEAR V [u0, u1] w0 n f i hp hs hr
   have hnc2 : ¬ Collinear3 u0 u1 (f (i + 1)) := by
     simpa [elV] using LEAF_RANK_COLLINEAR V [u0, u1] w0 n f (i + 1) hp hs hr
-  have hset : ({u0, u1, f i, f (i + 1)} : Set V3) = {u0, u1, f (i + 1), f i} := by ext q; simp;
+  have hset : ({u0, u1, f i, f (i + 1)} : Set V3) = {u0, u1, f (i + 1), f i} := by
+    ext q
+    simp
     tauto
   rcases p25w3_azim_eq_0_or_pi_of_coplanar hnc2 hnc1 (hset ▸ hcop) with h | h
   · exact LEAF_RANK_AZIM_NZ V [u0, u1] w0 n f i hs hp hr hn hnc (by simpa [elV] using h)
@@ -463,8 +466,9 @@ theorem cc_real_model_data (V : Set V3) (f : ℕ → V3) (w0 : V3) (n : ℕ) (u0
     fun i => by rw [hcard]; exact hpd.2.2.2.2.2 i,
     real_model_gckb V u0 u1 w0 n f hnl hn hp hs hsize h0 h1 hper hnc hcey hr,
     real_model_azim_c4 V u0 u1 w0 n f hnl hn hp hs hsize h0 h1 hper hnc hcey hr,
-    by rw [hcard]; exact real_model_sum_azim V u0 u1 w0 n f hnl hn hp hs hsize h0 h1 hper hnc hcey
-      hr,
+    by
+      rw [hcard]
+      exact real_model_sum_azim V u0 u1 w0 n f hnl hn hp hs hsize h0 h1 hper hnc hcey hr,
     ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
       ?_, ?_⟩
   · rintro ⟨h4n, i, hi4, hcrit, hq1, hq2, hq3⟩; rw [hcard]
@@ -520,14 +524,14 @@ theorem cc_real_model_data (V : Set V3) (f : ℕ → V3) (w0 : V3) (n : ℕ) (u0
   · rintro i ⟨hx, hsm, hsc⟩
     exact real_model_azim2 V u0 u1 w0 n f hnl hn hp hs hsize h0 h1 hper hnc hcey hr i ⟨hqxG i hx,
       hsmG i hsm, hsc⟩
-  · exact fun i hqy => real_model_cell23 V u0 u1 w0 n f hnl hn hp hs hsize h0 h1 hper hnc hcey hr i
-    (hqyG i hqy)
-  · exact fun i hqy => real_model_3a V u0 u1 w0 n f hnl hn hp hs hsize h0 h1 hper hnc hcey hr i
-    (hqyG i hqy)
-  · exact fun i hqy => real_model_3b V u0 u1 w0 n f hnl hn hp hs hsize h0 h1 hper hnc hcey hr i
-    (hqyG i hqy)
-  · exact fun i hqy => real_model_gr V u0 u1 w0 n f hnl hn hp hs hsize h0 h1 hper hnc hcey hr i
-    (hqyG i hqy)
+  · intro i hqy
+    exact real_model_cell23 V u0 u1 w0 n f hnl hn hp hs hsize h0 h1 hper hnc hcey hr i (hqyG i hqy)
+  · intro i hqy
+    exact real_model_3a V u0 u1 w0 n f hnl hn hp hs hsize h0 h1 hper hnc hcey hr i (hqyG i hqy)
+  · intro i hqy
+    exact real_model_3b V u0 u1 w0 n f hnl hn hp hs hsize h0 h1 hper hnc hcey hr i (hqyG i hqy)
+  · intro i hqy
+    exact real_model_gr V u0 u1 w0 n f hnl hn hp hs hsize h0 h1 hper hnc hcey hr i (hqyG i hqy)
   · rintro i ⟨hqy, hse1, hse2, haz⟩
     exact real_model_pema V u0 u1 w0 n f hnl hn hp hs hsize h0 h1 hper hnc hcey hr i ⟨hqyG i hqy,
       hse1, hse2, haz⟩

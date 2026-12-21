@@ -500,19 +500,19 @@ Parameterized over `i3 ∈ {1, 2}`, `i4 ∈ {0, 1, 2}` with box endpoints from
 `[2, 2*hmin, 2*hplus, √8]` and weight `w = 1 + subcritical_count`. -/
 
 /--
-QITNPEA1 Template Bottom: i=0 <unk>2,i=1 <unk>2 <unk>hmin,i=2 <unk>2 <unk>hplus.
+The lower endpoints for template indices 0, 1, and 2 are `2`, `2 * hminus`, and `2 * hplus`.
 -/
 noncomputable def bank_QITNPEA1lo : ℕ → ℝ :=
   fun i => if i = 0 then 2 else if i = 1 then 2 * hminus else 2 * hplus
 
 /--
-QITNPEA1 Template Upper: i=0 <unk>2*hmin, i=1 <unk>2*hplus, i=2 <unk>8.
+The upper endpoints for template indices 0, 1, and 2 are `2 * hminus`, `2 * hplus`, and `√8`.
 -/
 noncomputable def bank_QITNPEA1hi : ℕ → ℝ :=
   fun i => if i = 0 then 2 * hminus else if i = 1 then 2 * hplus else Real.sqrt 8
 
 /--
-Subcritical indicator (i = 1 <unk> 1, remaining <unk> 0; shared by the two generator communities).
+Both generated families use the indicator of index 1 to count subcritical edges.
 -/
 def bankGenMid : ℕ → ℝ := fun i => if i = 1 then 1 else 0
 
@@ -545,7 +545,7 @@ def bank_QITNPEA1_1_1 : Prop := bank_QITNPEA1tmpl 1 1
 def bank_QITNPEA1_1_0 : Prop := bank_QITNPEA1tmpl 1 0
 
 /--
-Sample template example check: i3=2 <unk> (2*hplus, <unk>8); w item for example (2,1) = 1+0+1 = 2.
+At index 2 the interval is `[2 * hplus, √8]`. The instance `(2, 1)` has weight 2.
 -/
 example : bank_QITNPEA1lo 2 = 2 * hplus ∧ bank_QITNPEA1hi 2 = Real.sqrt 8 ∧
     1 + bankGenMid 2 + bankGenMid 1 = 2 := by
@@ -647,12 +647,12 @@ Parameterized over `i3, i4, i5, i6 ∈ {0, 1}` with box endpoints from
 `m = 1` iff `w = 2 ∧ i4 = 1`. -/
 
 /--
-ZTTGIJCF4 base: i=0 <unk>2,i=1 <unk>2*hmin.
+The lower endpoints for template indices 0 and 1 are `2` and `2 * hminus`.
 -/
 noncomputable def bank_ZTGIJCF4lo : ℕ → ℝ := fun i => if i = 0 then 2 else 2 * hminus
 
 /--
-ZTTGIJCF4 Template Upper: i=0 <unk>2*hmin, i=1 <unk>8.
+The upper endpoints for template indices 0 and 1 are `2 * hminus` and `√8`.
 -/
 noncomputable def bank_ZTGIJCF4hi : ℕ → ℝ := fun i => if i = 0 then 2 * hminus else Real.sqrt 8
 
@@ -709,8 +709,7 @@ def bank_ZTGIJCF4_0_0_0_1 : Prop := bank_ZTGIJCF4tmpl 0 0 0 1
 def bank_ZTGIJCF4_0_0_0_0 : Prop := bank_ZTGIJCF4tmpl 0 0 0 0
 
 /--
-Templates sampled: boundary x/ X return; (0,1,0) y4 critical <unk> w=2, m=1;
-(1,1,1) All clitical <unk> w=5, m=0.
+Sample endpoint, weight, and branch calculations for the template.
 -/
 example : bank_ZTGIJCF4lo 0 = 2 ∧ bank_ZTGIJCF4hi 0 = 2 * hminus ∧
     bank_ZTGIJCF4lo 1 = 2 * hminus ∧ bank_ZTGIJCF4hi 1 = Real.sqrt 8 ∧

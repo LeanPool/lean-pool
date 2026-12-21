@@ -257,7 +257,7 @@ theorem affGe_0_subset {t t' : Set V3} (hsub : t ⊆ t') (h0t' : (0 : V3) ∉ t'
 
 /--
 fan7_2 and estd_non_collinear algorithm: two points of annulus that follow the same ray
-(`v = c • w`, c <unk>0) violates distance constraint. The corresponding is CKQOWSA.hl:131-169
+(`v = c • w`, `0 ≤ c`) violates distance constraint. The corresponding is CKQOWSA.hl:131-169
 `REAL_LE_ADD2` argument.
 -/
 theorem annulus_ray_absurd {v w : V3} (hv2 : 2 ≤ ‖v‖) (hw2 : 2 ≤ ‖w‖)
@@ -396,11 +396,9 @@ together with pure rational cosine bounds (`cos ∠(v1,v3) ≤ 2719/3969`,
 collinear degeneracies are ruled out by `annulus_ray_absurd`. -/
 
 /--
-Angular-diphtheria: a, b <unk> [2, 2h0] (= [2, 63/25]) <unk>
-a2 + b2 − (5438/3969) . a b <unk> 4. The constant heterogeneity variant x = 63/25 = a, y = 63/25 = b
-g = x2 + y2 − (5438/3969) xy − (100/63) (x+y) (consistent item 2 ( 63/25) 2 (1250/3969) = 4
-) by x2 <unk> (13/25)x, y2 <unk> (13/25)y, 13/25 < 100/63;
-The equation is obtained at the corner (63/25, 63/25) (i.e. r = 2h0, dist = 2).
+For `a, b ∈ [2, 63/25]`, the quadratic `a² + b² - (5438/3969) * a * b`
+is at most 4. Translate the corner to the origin and use
+`x² ≤ (13/25) * x` and `y² ≤ (13/25) * y` for the new coordinates.
 -/
 private theorem quad_corner (a b : ℝ) (ha1 : (2 : ℝ) ≤ a) (ha2 : a ≤ 2 * h0)
     (hb1 : (2 : ℝ) ≤ b) (hb2 : b ≤ 2 * h0) :
@@ -424,9 +422,8 @@ private theorem quad_corner (a b : ℝ) (ha1 : (2 : ℝ) ≤ a) (ha2 : a ≤ 2 *
   linarith [hkey, hp1, hp2, hp3, hp4]
 
 /--
-Bottom of the short corner: dist v w w <unk>2h0 <unk> cos (v, w)<unk> 1031/7938 in annulus.
-Inner = (<unk>v<unk>2 + <unk>w<unk>2 − dist2)/2 <unk> (8−(2h0)2)/2 and
-<unk>v<unk> <unk>w<unk> (2h0), 2 and (1031/7938) (2h0), 2 = (8− (2h0), 2)/2 (angular equation).
+In the annulus, `dist v w ≤ 2 * h0` gives a cosine of at least `1031/7938`.
+The cosine rule bounds the inner product below by `(8 - (2 * h0)^2) / 2`.
 -/
 private theorem cos_ge_1031 {v w : V3} (hv2 : (2 : ℝ) ≤ ‖v‖) (hvup : ‖v‖ ≤ 2 * h0)
     (hw2 : (2 : ℝ) ≤ ‖w‖) (hwup : ‖w‖ ≤ 2 * h0) (hd : dist v w ≤ 2 * h0) :
@@ -457,9 +454,9 @@ private theorem cos_ge_1031 {v w : V3} (hv2 : (2 : ℝ) ≤ ‖v‖) (hvup : ‖
   linarith
 
 /--
-Top of the long-range angle: 2 <unk>dist v w <unk> cos (v, w) <unk> 2719/3969 of annulus.
-By cosine theorem inner (<unk>v<unk>2 +<unk>w<unk>2−4)/2 and `quad_corner`
-<unk>v<unk>2 + <unk>w<unk>2—(5438/3969) <unk>v<unk>w<unk>4 synthesis.
+In the annulus, `2 ≤ dist v w` gives a cosine of at most `2719/3969`.
+The cosine rule bounds the inner product above by `(‖v‖² + ‖w‖² - 4) / 2`.
+Apply the bound in `quad_corner` to this expression.
 -/
 private theorem cos_le_2719 {v w : V3} (hv2 : (2 : ℝ) ≤ ‖v‖) (hvup : ‖v‖ ≤ 2 * h0)
     (hw2 : (2 : ℝ) ≤ ‖w‖) (hwup : ‖w‖ ≤ 2 * h0) (hd : (2 : ℝ) ≤ dist v w) :
@@ -481,9 +478,9 @@ private theorem cos_le_2719 {v w : V3} (hv2 : (2 : ℝ) ≤ ‖v‖) (hvup : ‖
   linarith
 
 /--
-Purely specter: 2 Arcos (2719/3969) > Arcos (1031/7938).
+Compare the cosines to bound twice the smaller angle.
 cos(2·arccos c₁) = 2c₁² − 1 = −967159/15753081 < 0 < 1031/7938,
-And then it's back by `Real.arccos_lt_arccos` and `Real.arccos_cos` (2 arccos c1 <unk> [0, <unk>]).
+Apply `Real.arccos_lt_arccos` and `Real.arccos_cos` on the interval `[0, π]`.
 -/
 private theorem two_arccos_gt :
     Real.arccos ((1031 : ℝ) / 7938) < 2 * Real.arccos ((2719 : ℝ) / 3969) := by
@@ -505,21 +502,10 @@ private theorem two_arccos_gt :
     (by linarith [sq_nonneg ((2719 : ℝ) / 3969)]) hval (by norm_num)
   rwa [← hcos, Real.arccos_cos hge hle] at hkey
 
-/--
-HOL `LEMMA_3_POINTS_FINAL` (CKQOWSA_3.hl:1350-1356): three points in annulus,
-The third point is within the cone, two-and-a-half distance bound by the paradox.
-DISCHARGES: Realized (CF-3, 2026-09-29, group e 9ee264a) - Route B circumventing HOL Continuous
-Rotation chain: `angle_eq_angle_add_add_angle_add_of_mem_span` (addition of cone)+ rationalized
-cosine
-(cos <unk> 2719/3969, cos <unk> 1031/7938, `quad_corner` angle constant, etc.) + degradation three
-branches
-`annulus_ray_absurd`;`#print axioms` no sorryAx.
-HOL Original chain (undisappeared, archived): `LEMMA_3_POINTS` (:1306)<unk>
-`lemma_3_points` (1147, validated by `dist_decreasing_ivt_lemma`:IVT)
-`rotation_lemma` (:828, consecutive rotational return) <unk>`triangle_height_lemma` (:283),
-`in_aff_ge_dist_lemma`(:327)!`in_aff_ge_dist_lower_bound`(:436)!
-`rotation_dist_decrease` (: 673), `projection_lemma` (:42) etc., approximately 1300 rows.
--/
+/-- Three points in the packing annulus cannot satisfy this cone and distance configuration.
+The Lean proof uses additivity of the angle inside a positive cone and bounds the resulting
+cosines by rational constants. This is Flyspeck `LEMMA_3_POINTS_FINAL`
+(`CKQOWSA_3.hl:1350-1356`). -/
 theorem LEMMA_3_POINTS_FINAL {v1 v2 v3 : V3}
     (hcone : v3 ∈ affGe {0} ({v1, v2} : Set V3))
     (hb1 : v1 ∈ ballAnnulus) (hb2 : v2 ∈ ballAnnulus) (hb3 : v3 ∈ ballAnnulus)

@@ -130,7 +130,7 @@ theorem affGt_pair_iff {v0 v1 x y : V3} (hv0v1 : v0 ≠ v1) (hx0 : x ≠ v0)
       simp [f, hx0.symm, hv0v1, hx1.symm]
 
 /--
-Single dot <unk> single dot the mass/ vector and decomposition.
+Decompose the scalar and vector sums over two distinct singleton sets.
 -/
 theorem sum_insert_single_s {f : V3 → ℝ} {x v : V3}
     (hfin : ({x} ∪ {v} : Set V3).Finite) (hxv : x ≠ v) :
@@ -143,7 +143,7 @@ theorem sum_insert_single_v {f : V3 → ℝ} {x v : V3}
   sum_pair_eq hfin (union_singleton_singleton x v) hxv (fun w => f w • w)
 
 /--
-Single dot <unk> 2-point set of the mass/ vector and decomposition.
+Decompose the scalar and vector sums over a point and a disjoint pair.
 -/
 theorem sum_insert_pair_s {f : V3 → ℝ} {x v u : V3}
     (hfin : ({x} ∪ {v, u} : Set V3).Finite) (hxv : x ≠ v) (hxu : x ≠ u)
@@ -266,7 +266,7 @@ theorem exp_add_I (a b : ℝ) :
 /-! ## Polar Frame Representation of `azim` -/
 
 /--
-AzimSpec spreads the polar coordinates at the frame (z1 = r1 e<unk>i<unk>, z2 = r2 e<unk>i}).
+In the polar frame, `z1 = r1 * exp (i * ψ)` and `z2 = r2 * exp (i * (ψ + azim))`.
 -/
 theorem azim_frame_spec {v w w1 w2 e1 e2 e3 : V3} (h1 : ¬ Collinear3 v w w1) (h2 : ¬ Collinear3 v w
   w2)

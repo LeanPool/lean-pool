@@ -23,7 +23,7 @@ of the real cell-cluster model.
 section
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 open scoped Pointwise
 
 theorem rhoX_sym23P25 (x1 x2 x3 x4 x5 x6 : ℝ) :
@@ -235,6 +235,7 @@ theorem ztg4w1_y2bound (hM : bank_MKFKQWU) (y1 y2 y3 y4 y5 y6 : ℝ)
   exact absurd (hM y1 y2 y3 y4 y5 y6 hb1 hb1' h2lo hb2' (h2lo.trans hmin3) hb3' hb4 hb4'
     (h2lo.trans hmin5) hb5' (h2lo.trans hmin6) hb6') (not_lt.mpr hrad.le)
 
+open Classical in
 theorem ztg4w1_ind_le (y : ℝ) : (if criticalEdgeY y then (1 : ℕ) else 0) ≤ 1 := by
   split_ifs <;> omega
 
@@ -257,6 +258,7 @@ theorem ztg4w1_main (hM : bank_MKFKQWU) (hG4 : bank_GLFVCVK4)
     gamma4fgcyP25 y1 y2 y3 y4 y5 y6 lmfun / (wtcount6Y y1 y2 y3 y4 y5 y6 : ℝ) +
         beta_bumpA_yP25 y1 y2 y3 y4 y5 y6 >
       aSpine5 + bSpine5 * dihY y1 y2 y3 y4 y5 y6 := by
+  classical
   have h2 := ztg4w1_y2bound hM y1 y2 y3 y4 y5 y6 hb1 hb1' hb2 hb2' hb3 hb3' hb4 hb4'
     hb5 hb5' hb6 hb6' hmin3 hmin5 hmin6 hrad
   have hc1 : criticalEdgeY y1 := ⟨hb1, hb1'⟩
@@ -322,8 +324,9 @@ theorem ztg4w1_main (hM : bank_MKFKQWU) (hG4 : bank_GLFVCVK4)
     by_cases h0100 : b3 = false ∧ b4 = true ∧ b5 = false ∧ b6 = false
     · obtain ⟨rfl, rfl, rfl, rfl⟩ := h0100
       simp only [Bool.toNat_false, Bool.toNat_true] at hin hwtle
-      rw [show (if ((1 + 0 + 1 + 0 + 0 : ℕ) : ℝ) = 2 ∧ True then (1 : ℝ) else 0) = 1 by norm_num] at
-        hin
+      have hone : (if ((1 + 0 + 1 + 0 + 0 : ℕ) : ℝ) = 2 ∧ True then (1 : ℝ) else 0) = 1 := by
+        norm_num
+      rw [hone] at hin
       exact run 2 1 (by linarith [betaBumpLb_le_beta_bumpA_yP25 y1 y2 y3 y4 y5 y6]) hwtle hin
     · have hm0 : (if ((1 + b3.toNat + b4.toNat + b5.toNat + b6.toNat : ℕ) : ℝ) = 2 ∧
           b4.toNat = 1 then (1 : ℝ) else 0) = 0 := by
@@ -376,7 +379,9 @@ theorem real_model_ztg4 (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3)
   obtain ⟨hb01, hb01', hb02, hlt02, hb03, hlt03, hb04, hlt04, hb06, hlt06, hb05, hlt05, hrad13, -⟩
     :=
     MCELL4_DOMAIN V u0 u1 w0 n f i hnl hn hp hs hsize h0 h1 hper hnc hcey hr h4
-  have le8 : ∀ q : ℝ, q < 2 * Real.sqrt 2 → q ≤ Real.sqrt 8 := fun _ hq => by rw [mi_sqrt8_eq];
+  have le8 : ∀ q : ℝ, q < 2 * Real.sqrt 2 → q ≤ Real.sqrt 8 := by
+    intro q hq
+    rw [mi_sqrt8_eq]
     linarith
   exact (ztg4_ALT hnl _ _ _ _ _ _ hb01 hb01' hb02 (le8 _ hlt02) hb03 (le8 _ hlt03)
     hb04 (le8 _ hlt04) hb05 (le8 _ hlt05) hb06 (le8 _ hlt06) hrad13).le
@@ -416,6 +421,7 @@ theorem p25w8_gamma10_gamma11 (hnl : pack_nonlinear_non_ox3q1h) (y1 y2 y3 y4 y5 
     · rcases proj_bank_QITNPEA5400790175a hnl y1 y2 y3 y4 y5 y6 h1lo h1hi
         h2lo h2hi.le h3lo h3hi.le h4lo h4hi h5lo h5hi.le h6lo h6hi.le with hq | hr | he <;>
         [linarith; exact absurd hr (not_lt.mpr hrad.le); exact absurd he he134]
+  classical
   have hbm := betaBumpLb_le_beta_bumpA_yP25 y1 y2 y3 y4 y5 y6
   have hnc : ∀ y : ℝ, y < 2 * hminus → ¬ criticalEdgeY y := fun _ hy hc => absurd hy (not_lt.mpr
     hc.1)
@@ -510,7 +516,9 @@ private theorem p25w5_QITNPEA_9063653052 (y1 y2 y3 y4 y5 y6 : ℝ)
       (gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / d > 0.0057 ∨ yOfX rad2X y1 y2 y3 y4 y5 y6 > 2) →
       d = (wtcount6Y y1 y2 y3 y4 y5 y6 : ℝ) →
       0.0057 < gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / (wtcount6Y y1 y2 y3 y4 y5 y6 : ℝ) := by
-    rintro d (h | h) rfl; exact h; exact absurd h (not_lt.mpr hrad.le)
+    rintro d (h | h) rfl
+    · exact h
+    · exact absurd h (not_lt.mpr hrad.le)
   by_cases hc3 : criticalEdgeY y3 <;> by_cases hc4 : criticalEdgeY y4
   · exact go _ (proj_bank_QITNPEA1_1_1 hnl _ _ _ _ _ _ h1lo h1hi h2lo h2hi.le hc3.1 hc3.2 hc4.1
     hc4.2 h5lo h5hi.le h6lo h6hi.le) (by rw [hwtR]; norm_num [bankGenMid, hc3, hc4])
@@ -518,22 +526,25 @@ private theorem p25w5_QITNPEA_9063653052 (y1 y2 y3 y4 y5 y6 : ℝ)
     · exact go _ (proj_bank_QITNPEA1_1_0 hnl _ _ _ _ _ _ h1lo h1hi h2lo h2hi.le hc3.1 hc3.2 h4lo
       h4s.le h5lo h5hi.le h6lo h6hi.le) (by rw [hwtR]; simp [bankGenMid, hc3, hc4])
     · exact go _ (proj_bank_QITNPEA1_1_2 hnl _ _ _ _ _ _ h1lo h1hi h2lo h2hi.le hc3.1 hc3.2 (by
-      by_contra h; exact hc4 ⟨not_lt.mp h4s, le_of_not_ge h⟩) h4hi h5lo h5hi.le h6lo h6hi.le) (by rw
-      [hwtR]; simp [bankGenMid, hc3, hc4])
-  · exact go _ (proj_bank_QITNPEA1_2_1 hnl _ _ _ _ _ _ h1lo h1hi h2lo h2hi.le (by by_contra h; exact
-    hc3 ⟨h3lo, le_of_not_ge h⟩) h3hi hc4.1 hc4.2 h5lo h5hi.le h6lo h6hi.le) (by rw [hwtR]; norm_num
-    [bankGenMid, hc3, hc4])
+      by_contra h; exact hc4 ⟨not_lt.mp h4s, le_of_not_ge h⟩) h4hi h5lo h5hi.le h6lo h6hi.le) (by
+      rw [hwtR]
+      simp [bankGenMid, hc3, hc4])
+  · have h3big : 2 * hplus ≤ y3 := le_of_not_gt fun h => hc3 ⟨h3lo, h.le⟩
+    exact go _ (proj_bank_QITNPEA1_2_1 hnl _ _ _ _ _ _ h1lo h1hi h2lo h2hi.le h3big h3hi
+      hc4.1 hc4.2 h5lo h5hi.le h6lo h6hi.le) (by rw [hwtR]; norm_num [bankGenMid, hc3, hc4])
   · have h3big : 2 * hplus ≤ y3 := by by_contra h; exact hc3 ⟨h3lo, le_of_not_ge h⟩
     by_cases h4s : y4 < 2 * hminus
     · exact go _ (proj_bank_QITNPEA1_2_0 hnl _ _ _ _ _ _ h1lo h1hi h2lo h2hi.le h3big h3hi h4lo
       h4s.le h5lo h5hi.le h6lo h6hi.le) (by rw [hwtR]; simp [bankGenMid, hc3, hc4])
     · exact go _ (proj_bank_QITNPEA1_2_2 hnl _ _ _ _ _ _ h1lo h1hi h2lo h2hi.le h3big h3hi (by
-      by_contra h; exact hc4 ⟨not_lt.mp h4s, le_of_not_ge h⟩) h4hi h5lo h5hi.le h6lo h6hi.le) (by rw
-      [hwtR]; simp [bankGenMid, hc3, hc4])
+      by_contra h; exact hc4 ⟨not_lt.mp h4s, le_of_not_ge h⟩) h4hi h5lo h5hi.le h6lo h6hi.le) (by
+      rw [hwtR]
+      simp [bankGenMid, hc3, hc4])
 
 private theorem p25w5_wtcount6Y_perm (y1 y2 y3 y4 y5 y6 : ℝ) :
-    wtcount6Y y1 y2 y3 y4 y5 y6 = wtcount6Y y1 y5 y6 y4 y2 y3 := by unfold wtcount6Y wtcount3Y;
-      omega
+    wtcount6Y y1 y2 y3 y4 y5 y6 = wtcount6Y y1 y5 y6 y4 y2 y3 := by
+  unfold wtcount6Y wtcount3Y
+  omega
 
 private theorem p25w5_gamma4fgcy_perm (y1 y2 y3 y4 y5 y6 : ℝ) (f : ℝ → ℝ) :
     gamma4fgcyP25 y1 y2 y3 y4 y5 y6 f = gamma4fgcyP25 y1 y5 y6 y4 y2 y3 f := by
@@ -560,7 +571,9 @@ theorem real_model_gamma8 (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3
   obtain ⟨hlo1, hhi1, hd02lo, -, hd03lo, hd03hi, hd23lo, hd23hi, hd12lo, -, hd13lo, hd13hi, hrad2lt,
     -⟩ :=
     MCELL4_DOMAIN V u0 u1 w0 n f i hnl hn hp hs hsize h0 h1 hper hnc hcey hr h4
-  have le8 : ∀ q : ℝ, q < 2 * Real.sqrt 2 → q ≤ Real.sqrt 8 := fun _ hq => by rw [mi_sqrt8_eq];
+  have le8 : ∀ q : ℝ, q < 2 * Real.sqrt 2 → q ≤ Real.sqrt 8 := by
+    intro q hq
+    rw [mi_sqrt8_eq]
     exact hq.le
   by_cases hB : dist u1 (f (i + 1)) < 2 * hminus
   · have hA : 2 * hminus ≤ dist u0 (f (i + 1)) := by by_contra h; exact hnotboth ⟨not_le.mp h, hB⟩
@@ -593,7 +606,9 @@ theorem real_model_gamma8b (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V
   obtain ⟨hlo1, hhi1, hd02lo, hd02hi, hd03lo, -, hd23lo, hd23hi, hd12lo, hd12hi, hd13lo, -, hrad2lt,
     -⟩ :=
     MCELL4_DOMAIN V u0 u1 w0 n f i hnl hn hp hs hsize h0 h1 hper hnc hcey hr h4
-  have le8 : ∀ q : ℝ, q < 2 * Real.sqrt 2 → q ≤ Real.sqrt 8 := fun _ hq => by rw [mi_sqrt8_eq];
+  have le8 : ∀ q : ℝ, q < 2 * Real.sqrt 2 → q ≤ Real.sqrt 8 := by
+    intro q hq
+    rw [mi_sqrt8_eq]
     exact hq.le
   by_cases hC : dist u0 (f i) < 2 * hminus
   · have hD : 2 * hminus ≤ dist u1 (f i) := by by_contra h; exact hnotboth ⟨hC, not_le.mp h⟩
@@ -695,6 +710,7 @@ theorem real_model_azim2 (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3)
 
 private theorem p25w1_setSum_insert {α : Type*} {s : Set α} {a : α} (ha : a ∉ s)
     (hs : s.Finite) (f : α → ℝ) : setSum (insert a s) f = f a + setSum s f := by
+  classical
   simp only [setSum, hs, hs.insert a, ↓reduceDIte, Set.Finite.toFinset_insert]
   exact Finset.sum_insert (by simpa using ha)
 
@@ -766,7 +782,9 @@ theorem EDGE_IMP_K23 (V : Set V3) (X : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : �
   have mk : ∀ vl, barV V 3 vl → u0 = vl.getD 0 0 → u1 = vl.getD 1 0 →
       ∃ v1 v2, [u0, u1, v1, v2] = vl := fun vl hbvl hu0 hu1 => by
     obtain ⟨a, b, c, d, rfl⟩ := BARV_3_EXPLICIT V vl hbvl
-    simp at hu0 hu1; exact ⟨c, d, by simp [hu0, hu1]⟩
+    change u0 = a at hu0
+    change u1 = b at hu1
+    exact ⟨c, d, by rw [hu0, hu1]⟩
   rcases (show k ≤ 1 ∨ k = 2 ∨ k = 3 ∨ 4 ≤ k by omega) with hk | rfl | rfl | hk
   · rw [BumpP4.EDGE_IMP_K2 V ul k hs hp hbar hk] at he; exact absurd he (Set.notMem_empty _)
   · obtain ⟨vl, hbvl, hu0, hu1, hcell⟩ := MCELL2_EDGE_FIRST hs hp hbar he
@@ -857,7 +875,7 @@ bounds and `cc_real_model` inequality clauses feeding `Ox3q1h.RealModel`.
 
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 open scoped Pointwise
 
 private theorem p25w6_dihY_swap (y1 y2 y6 : ℝ) :
@@ -1016,9 +1034,11 @@ private theorem p25w6_cell3_008_aux (hb : cell3_bank) :
   · exact sorted y1 y2 y6 h1 h2 h6 h1' h2' h6' het hle
   · have het' : eta_y y1 y6 y2 < Real.sqrt 2 := (mi_eta_y_sym y1 y2 y6).2 ▸ het
     have h := sorted y1 y6 y2 h1 h6 h2 h1' h6' h2' het' hlt.le
+    have hweight : wtcount3Y y1 y2 y6 = wtcount3Y y1 y6 y2 := by
+      unfold wtcount3Y
+      omega
     rw [p25m_dihY_rev y1 y2 (Real.sqrt 2) (Real.sqrt 2) (Real.sqrt 2) y6,
-      (mi_gamma3f_sym y1 y2 y6).1, show wtcount3Y y1 y2 y6 = wtcount3Y y1 y6 y2 by unfold wtcount3Y;
-        omega]
+      (mi_gamma3f_sym y1 y2 y6).1, hweight]
     exact h
 
 theorem MCELL3_008 (V : Set V3) (X : Set V3) (u0 u1 : V3) (ul : List V3)
@@ -1053,10 +1073,12 @@ theorem MCELL3_008 (V : Set V3) (X : Set V3) (u0 u1 : V3) (ul : List V3)
   have hdom := MCELL3_DOMAIN V [u0, u1, v1, v2] hs hp hbvl hnu
   have het : eta_y (dist u0 u1) (dist u1 v1) (dist u0 v1) < Real.sqrt 2 :=
     (mi_eta_y_sym (dist u0 u1) (dist u1 v1) (dist u0 v1)).2.symm ▸ hdom.2.2.2.2.2.2.2
-  rw [hres.2.2.2.2.2.2.2, hres.2.2.2.2.1, hcw,
-    show wtcount3Y (dist u0 u1) (dist u0 v1) (dist u1 v1) =
-      wtcount3Y (dist u0 u1) (dist u1 v1) (dist u0 v1) by unfold wtcount3Y; omega,
-    hbb, add_zero, ← (mi_gamma3f_sym (dist u0 u1) (dist u1 v1) (dist u0 v1)).2]
+  have hweight : wtcount3Y (dist u0 u1) (dist u0 v1) (dist u1 v1) =
+      wtcount3Y (dist u0 u1) (dist u1 v1) (dist u0 v1) := by
+    unfold wtcount3Y
+    omega
+  rw [hres.2.2.2.2.2.2.2, hres.2.2.2.2.1, hcw, hweight, hbb, add_zero,
+    ← (mi_gamma3f_sym (dist u0 u1) (dist u1 v1) (dist u0 v1)).2]
   simpa [mul_one_div, div_eq_mul_inv] using p25w6_cell3_008_aux (proj_cell3_bank hnl)
     (dist u0 u1) (dist u1 v1) (dist u0 v1) hcey.1 hdom.2.1 hdom.2.2.1 hcey.2
     hdom.2.2.2.2.1.le hdom.2.2.2.2.2.1.le het
@@ -1262,17 +1284,17 @@ theorem JSP_BOUNDS (u0 u1 u2 : V3) (hnl : pack_nonlinear_non_ox3q1h)
   refine ⟨?_, JSPEVYT_EXPLICIT u0 u1 u2 hnl hnc hhl h1 h2⟩
   have hnc' : ¬ Collinear3 u1 u0 u2 := fun h => hnc <| by
     have hset : ({u1, u0, u2} : Set V3) = {u0, u1, u2} := by ext z; simp; tauto
-    show Collinear ℝ ({u0, u1, u2} : Set V3); rw [← hset]; exact h
+    change Collinear ℝ ({u0, u1, u2} : Set V3); rw [← hset]; exact h
   have hhl' : hl [u1, u0, u2] ≤ 1.34 := by
     have hset : ([u1, u0, u2].toFinset : Set V3) = ([u0, u1, u2].toFinset : Set V3) := by
       ext x; simp; tauto
-    show radV ([u1, u0, u2].toFinset : Set V3) ≤ 1.34
+    change radV ([u1, u0, u2].toFinset : Set V3) ≤ 1.34
     rw [hset]; exact hhl
   exact JSPEVYT_EXPLICIT u1 u0 u2 hnl hnc' hhl' (dist_comm u0 u1 ▸ h1) h3
 
 private theorem p25w7_rad2Y_sym23 (y1 y2 y3 y4 y5 y6 : ℝ) :
     rad2YP25 y1 y2 y3 y4 y5 y6 = rad2YP25 y1 y3 y2 y4 y6 y5 := by
-  show rad2X (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) =
+  change rad2X (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) =
     rad2X (y1 * y1) (y3 * y3) (y2 * y2) (y4 * y4) (y6 * y6) (y5 * y5)
   unfold rad2X; rw [p25w4_deltaX_sym23, show rhoX (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5)
     (y6 * y6) =
@@ -1286,7 +1308,7 @@ private theorem p25w7_gamma23Keep135X_yOfX_eq (y1 y2 y3 y4 y5 y6 : ℝ)
         (dihY y1 y2 y3 y4 y5 y6 - dihY y1 (Real.sqrt 2) y3 (Real.sqrt 2) y5 (Real.sqrt 2)) * 0.008
           := by
   have hs2 : Real.sqrt 2 * Real.sqrt 2 = 2 := Real.mul_self_sqrt (by norm_num)
-  show gamma3X (h0cut y1) 0 0 0 (y1 * y1) (y3 * y3) (y5 * y5) +
+  change gamma3X (h0cut y1) 0 0 0 (y1 * y1) (y3 * y3) (y5 * y5) +
       (dihXf (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) -
         dihXf (y1 * y1) 2 (y3 * y3) 2 (y5 * y5) 2) * 0.008 = _
   rw [mi_gamma3_x_gamma3f 0 0 0 y1 y3 y5 hy1.1 hb3 hb3' hb5 hb5']
@@ -1363,9 +1385,10 @@ theorem real_model_pema (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3)
     (critical_weight1a V u0 u1 w0 n f i hnl hn hp hs hsize h0 h1 hper hnc hcey hr hno4 hjA)
     (by rw [mcell3_dihX_dih_y V u0 u1 w0 n f i hnl hp hs hr hnc hcey hsize hn hno4]; exact
       (p25w4_dihY_sym23 _ _ _ _ _ _).symm)
-    (by linarith [real_model_cell23_008 V u0 u1 w0 n f hnl hn hp hs hsize h0 h1 hper hnc hcey hr i
-        hno4,
-      GAMMAX_008b V u0 u1 w0 n f i hnl hn hp hs hsize h0 h1 hper hnc hcey hr hno4])
+    (by
+      have hcell := real_model_cell23_008 V u0 u1 w0 n f hnl hn hp hs hsize h0 h1 hper hnc hcey hr
+        i hno4
+      linarith [hcell, GAMMAX_008b V u0 u1 w0 n f i hnl hn hp hs hsize h0 h1 hper hnc hcey hr hno4])
 
 theorem real_model_pemb (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3)
     (hnl : pack_nonlinear_non_ox3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
@@ -1392,9 +1415,10 @@ theorem real_model_pemb (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3)
     (critical_weight1b V u0 u1 w0 n f i hnl hn hp hs hsize h0 h1 hper hnc hcey hr hno4 hjB)
     (by rw [mcell3_dihXb_dih_y V u0 u1 w0 n f i hnl hp hs hr hnc hcey hsize hn hno4]; exact
       (p25w4_dihY_sym23 _ _ _ _ _ _).symm)
-    (by linarith [real_model_cell23_008 V u0 u1 w0 n f hnl hn hp hs hsize h0 h1 hper hnc hcey hr i
-        hno4,
-      GAMMAX_008a V u0 u1 w0 n f i hnl hn hp hs hsize h0 h1 hper hnc hcey hr hno4])
+    (by
+      have hcell := real_model_cell23_008 V u0 u1 w0 n f hnl hn hp hs hsize h0 h1 hper hnc hcey hr
+        i hno4
+      linarith [hcell, GAMMAX_008a V u0 u1 w0 n f i hnl hn hp hs hsize h0 h1 hper hnc hcey hr hno4])
 
 end Kepler.Text
 end

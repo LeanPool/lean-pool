@@ -239,13 +239,13 @@ theorem tau_split_fan_face_add {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E
     setSum_sdiff_singleton_of_mem hd2_inF0 hF0fin W2
   -- weights and middle agreement
   have hW0 : W (v, w) = W2 (v, w) := by
-    show azimDart V E (v, w) * wgt (v, w)
+    change azimDart V E (v, w) * wgt (v, w)
       = azimDart V (splitFanEdge V E v w) (v, w) * wgt (v, w)
     rw [azim_split_fan_face_eq hfan hfs hd0 (Or.inr hd1)
       (by intro h; exact hv_ne_w1 (congrArg Prod.fst h))
       (by intro h; exact hvw_ne (congrArg Prod.fst h))]
   have hWlast : W (w1, v) = W2 (w1, w) + W2 (w1, v) := by
-    show azimDart V E (w1, v) * wgt (w1, v)
+    change azimDart V E (w1, v) * wgt (w1, v)
       = azimDart V (splitFanEdge V E v w) (w1, w) * wgt (w1, w)
         + azimDart V (splitFanEdge V E v w) (w1, v) * wgt (w1, v)
     calc azimDart V E (w1, v) * wgt (w1, v)
@@ -258,7 +258,7 @@ theorem tau_split_fan_face_add {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E
             + azimDart V (splitFanEdge V E v w) (w1, v) * wgt (w1, v) := by
           rw [show wgt (w1, v) = wgt (w1, w) from rfl]
   have hWd2 : W (fFanPair 0 V E (v, w)) = W2 (w, w1) + W2 (fFanPair 0 V E (v, w)) := by
-    show azimDart V E (fFanPair 0 V E (v, w)) * wgt (fFanPair 0 V E (v, w))
+    change azimDart V E (fFanPair 0 V E (v, w)) * wgt (fFanPair 0 V E (v, w))
       = azimDart V (splitFanEdge V E v w) (w, w1) * wgt (w, w1)
         + azimDart V (splitFanEdge V E v w) (fFanPair 0 V E (v, w))
           * wgt (fFanPair 0 V E (v, w))
@@ -289,7 +289,7 @@ theorem tau_split_fan_face_add {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E
       have hnot : x ∉ ({(v, w), (w1, v)} : Set (V3 × V3)) := hx'.2
       intro h
       exact hnot (Set.mem_insert_iff.mpr (Or.inr (Set.mem_singleton_iff.mpr h)))
-    show azimDart V (splitFanEdge V E v w) x * wgt x = azimDart V E x * wgt x
+    change azimDart V (splitFanEdge V E v w) x * wgt x = azimDart V E x * wgt x
     rw [azim_split_fan_face_eq hfan hfs hd0 hx_dart hx_ne_last hxd2]
   -- the set-sum identity
   have hS : setSum F W = setSum F2a W2 + setSum F2b W2 := by
@@ -367,7 +367,7 @@ private theorem fFanPairExt_iterate_eq_faceMap {V : Set V3} {E : Set (Set V3)}
 theorem splitFanFace_eq_addDiag {V : Set V3} {E : Set (Set V3)} {d : V3 × V3}
     (hd : d ∈ dart1OfFan V E) :
     splitFanFace V E d.1 d.2 = (V, addDiag V E d) := by
-  show (V, splitFanEdge V E d.1 d.2) = (V, addDiag V E d)
+  change (V, splitFanEdge V E d.1 d.2) = (V, addDiag V E d)
   rw [addDiag_of_mem hd]
   rfl
 
@@ -396,7 +396,7 @@ private theorem faceMap_pow_prev (hfan : FAN 0 V E) (hfs : FullySurrounded V E)
       (properties_of_setOfEdge_fan 0 V E v w1 hfan).mpr h
     rwa [Set.pair_comm v w1] at h1
   have hw2_dartE : (sigmaFan 0 V E w1 v, w1) ∈ dart1OfFan V E := by
-    show ({sigmaFan 0 V E w1 v, w1} : Set V3) ∈ E
+    change ({sigmaFan 0 V E w1 v, w1} : Set V3) ∈ E
     rw [Set.pair_comm (sigmaFan 0 V E w1 v) w1]
     exact (properties_of_setOfEdge_fan 0 V E w1 (sigmaFan 0 V E w1 v) hfan).mpr
       (sigma_fan_in_setOfEdge hfan
@@ -462,7 +462,7 @@ private theorem faceMap_pow_w1w (hfan : FAN 0 V E) (hfs : FullySurrounded V E)
       rw [p22b_fs_dartOfFan_eq hfan hfs]; exact hmem)
   have hFAN2 : FAN 0 V (splitFanEdge V E v w) := (fan_split_fan_face hfan hfs hd0).1
   have hw1w_dartE1 : (w1, w) ∈ dart1OfFan V (splitFanEdge V E v w) := by
-    show ({w1, w} : Set V3) ∈ splitFanEdge V E v w
+    change ({w1, w} : Set V3) ∈ splitFanEdge V E v w
     rw [Set.pair_comm w1 w]
     unfold splitFanEdge
     exact Set.mem_insert _ _
@@ -562,7 +562,7 @@ private theorem faceMap_pow_w1w_close (hfan : FAN 0 V E) (hfs : FullySurrounded 
     rwa [Set.pair_comm v w1] at h1
   have hFAN2 : FAN 0 V (splitFanEdge V E v w) := (fan_split_fan_face hfan hfs hd0).1
   have hw2_dartE : (sigmaFan 0 V E w1 v, w1) ∈ dart1OfFan V E := by
-    show ({sigmaFan 0 V E w1 v, w1} : Set V3) ∈ E
+    change ({sigmaFan 0 V E w1 v, w1} : Set V3) ∈ E
     rw [Set.pair_comm (sigmaFan 0 V E w1 v) w1]
     exact (properties_of_setOfEdge_fan 0 V E w1 (sigmaFan 0 V E w1 v) hfan).mpr
       (sigma_fan_in_setOfEdge hfan
@@ -606,7 +606,7 @@ theorem fFanPairExt_power_addDiag {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 
   have hFAN2 : FAN 0 V (splitFanEdge V E v w) := (fan_split_fan_face hfan hfs hd).1
   have hw1w_dartE1 : (sigmaFan 0 V E v w, w) ∈
       dart1OfFan V (splitFanEdge V E v w) := by
-    show ({sigmaFan 0 V E v w, w} : Set V3) ∈ splitFanEdge V E v w
+    change ({sigmaFan 0 V E v w, w} : Set V3) ∈ splitFanEdge V E v w
     rw [Set.pair_comm (sigmaFan 0 V E v w) w]
     unfold splitFanEdge
     exact Set.mem_insert _ _
@@ -690,7 +690,7 @@ theorem inverse_fFanPairExt_addDiag {V : Set V3} {E : Set (Set V3)} (hfan : FAN 
         (((hypermapOfFanTl V E hfan).faceMap ^ (K - 2)) (v, w)) = (w1, w) := by
       rw [hprev]
       have hw2_dartE : (sigmaFan 0 V E w1 v, w1) ∈ dart1OfFan V E := by
-        show ({sigmaFan 0 V E w1 v, w1} : Set V3) ∈ E
+        change ({sigmaFan 0 V E w1 v, w1} : Set V3) ∈ E
         rw [Set.pair_comm (sigmaFan 0 V E w1 v) w1]
         exact (properties_of_setOfEdge_fan 0 V E w1 (sigmaFan 0 V E w1 v) hfan).mpr
           (sigma_fan_in_setOfEdge hfan
