@@ -43,26 +43,28 @@ variable {p s : ℕ} {R S : Type*}
 def slotEquiv : W p s R ≃ (Fin s → R) :=
   ⟨slot, mk, fun _ => rfl, fun _ => rfl⟩
 
+/-- Forgetful equivalence with the underlying function type of truncated Witt vectors. -/
+def mathEquiv : W p s R ≃ (Fin s → R) := slotEquiv
+
 variable [Fact p.Prime] [CommRing R]
 
-/-- Forgetful equivalence with Mathlib. -/
-def mathEquiv : W p s R ≃ TruncatedWittVector p s R :=
-  ⟨fun x => .mk p x.slot, fun x => mk fun j => x.coeff j, fun _ => rfl, fun _ => rfl⟩
+/-- Specialize the slot representation to Mathlib's ring-indexed type. -/
+def truncatedEquiv : W p s R ≃ TruncatedWittVector p s R := mathEquiv
 
 variable [CommRing S]
 
 /-- Opaque implementation to avoid unfolding Witt operations. -/
 @[irreducible] def setup : { _c : CommRing (W p s R) //
     letI := _c
-    (∀ x y : W p s R, mathEquiv (x + y) = mathEquiv x + mathEquiv y) ∧
-    ∀ x y : W p s R, mathEquiv (x * y) = mathEquiv x * mathEquiv y } :=
-  ⟨mathEquiv.commRing, fun _ _ => rfl, fun _ _ => rfl⟩
+    (∀ x y : W p s R, truncatedEquiv (x + y) = truncatedEquiv x + truncatedEquiv y) ∧
+    ∀ x y : W p s R, truncatedEquiv (x * y) = truncatedEquiv x * truncatedEquiv y } :=
+  ⟨truncatedEquiv.commRing, fun _ _ => rfl, fun _ _ => rfl⟩
 
 instance : CommRing (W p s R) := setup.val
 
 /-- Ring equivalence with Mathlib. -/
 def mathRingEquiv : W p s R ≃+* TruncatedWittVector p s R where
-  toEquiv := mathEquiv
+  toEquiv := truncatedEquiv
   map_add' := setup.property.1
   map_mul' := setup.property.2
 

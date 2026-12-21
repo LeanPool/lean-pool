@@ -43,7 +43,7 @@ lemma exp_le_three : Real.exp 1 ≤ 3 :=
   Real.exp_one_lt_d9.le.trans (by norm_num)
 
 lemma bound_le : bound α + 1 ≤ coarse (Fintype.card α) := by
-  have h := Real.exp_natCast_mul 1 5
+  have h := Real.exp_natCast_mul 5 1
   rw [mul_one, Nat.cast_ofNat] at h
   unfold bound coarse
   rw [h]
