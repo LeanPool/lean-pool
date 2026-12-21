@@ -208,12 +208,12 @@ private theorem diffC_core_encl (cfg : RestFormulaCfg) (axis k : Fin 6) {b : CBo
         rw [hk', ha', hbk, hba]
         simp only [Bool.false_eq_true, ↓reduceIte]
         first
-          | (convert hv0 using 1 <;> (try rfl) <;> ring)
+          | (convert hv0 using 1 <;> (try rfl); ring)
           | (convert siMem_addK hv0 (siMem_mul56K hcB (hb.c_mem axis)) using 1 <;> (try rfl) <;>
             ring)
-          | (convert siMem_subK hv0 (siMem_mul56K hcB (hb.c_mem k)) using 1 <;> (try rfl) <;> ring)
+          | (convert siMem_subK hv0 (siMem_mul56K hcB (hb.c_mem k)) using 1 <;> (try rfl); ring)
           | (convert siMem_subK (siMem_addK hv0 (siMem_mul56K hcB (hb.c_mem axis))) (siMem_mul56K
-            hcB (hb.c_mem k)) using 1 <;> (try rfl) <;> ring)
+            hcB (hb.c_mem k)) using 1 <;> (try rfl); ring)
     · have ha' : (if axis = 0 then cBR else 0) = if axis.val == 0 && cfg.cB.n != 0 then cBR else 0
       := by
         by_cases h0 : axis = 0
@@ -221,16 +221,16 @@ private theorem diffC_core_encl (cfg : RestFormulaCfg) (axis k : Fin 6) {b : CBo
         · simp [h0]
       cases hbk : (k.val == 0 && cfg.cB.n != 0) <;> cases hba : (axis.val == 0 && cfg.cB.n != 0) <;>
         (dsimp only [daB]; rw [ha', hba]; simp only [Bool.false_eq_true, ↓reduceIte]) <;>
-        first | (convert hgk0 using 1 <;> (try rfl) <;> ring) | (convert siMem_subK hgk0 hcB using 1
-          <;> (try rfl) <;> ring)
+        first | (convert hgk0 using 1 <;> (try rfl); ring) | (convert siMem_subK hgk0 hcB using 1
+          <;> (try rfl); ring)
     · have hk' : (if k = 0 then cBR else 0) = if k.val == 0 && cfg.cB.n != 0 then cBR else 0 := by
         by_cases h0 : k = 0
         · subst h0; by_cases hn : cfg.cB.n = 0 <;> simp [hn, hcB_zero]
         · simp [h0]
       cases hbk : (k.val == 0 && cfg.cB.n != 0) <;> cases hba : (axis.val == 0 && cfg.cB.n != 0) <;>
         (dsimp only [dkB]; rw [hk', hbk]; simp only [Bool.false_eq_true, ↓reduceIte]) <;>
-        first | (convert hga0 using 1 <;> (try rfl) <;> ring) | (convert siMem_addK hga0 hcB using 1
-          <;> (try rfl) <;> ring)
+        first | (convert hga0 using 1 <;> (try rfl); ring) | (convert siMem_addK hga0 hcB using 1
+          <;> (try rfl); ring)
     · intro x hx
       have ha' : (if axis = 0 then cBR else 0) = if axis.val == 0 && cfg.cB.n != 0 then cBR else 0
         := by
@@ -240,8 +240,8 @@ private theorem diffC_core_encl (cfg : RestFormulaCfg) (axis k : Fin 6) {b : CBo
       cases hbk : (k.val == 0 && cfg.cB.n != 0) <;> cases hba : (axis.val == 0 && cfg.cB.n != 0) <;>
         (dsimp only [daB]; rw [ha', hba]; simp only [Bool.false_eq_true, ↓reduceIte]) <;>
         first
-        | convert hpk0 x hx using 1 <;> (try rfl) <;> ring
-        | convert siMem_subK (hpk0 x hx) hcB using 1 <;> (try rfl) <;> ring
+        | convert hpk0 x hx using 1 <;> (try rfl); ring
+        | convert siMem_subK (hpk0 x hx) hcB using 1 <;> (try rfl); ring
     · intro x hx
       have hk' : (if k = 0 then cBR else 0) = if k.val == 0 && cfg.cB.n != 0 then cBR else 0 := by
         by_cases h0 : k = 0
@@ -250,8 +250,8 @@ private theorem diffC_core_encl (cfg : RestFormulaCfg) (axis k : Fin 6) {b : CBo
       cases hbk : (k.val == 0 && cfg.cB.n != 0) <;> cases hba : (axis.val == 0 && cfg.cB.n != 0) <;>
         (dsimp only [dkB]; rw [hk', hbk]; simp only [Bool.false_eq_true, ↓reduceIte]) <;>
         first
-        | convert hpa0 x hx using 1 <;> (try rfl) <;> ring
-        | convert siMem_addK (hpa0 x hx) hcB using 1 <;> (try rfl) <;> ring
+        | convert hpa0 x hx using 1 <;> (try rfl); ring
+        | convert siMem_addK (hpa0 x hx) hcB using 1 <;> (try rfl); ring
   cases hlk : cfg.lmMask k <;> cases hla : cfg.lmMask axis <;>
     simp only [Bool.true_and, Bool.false_and, Bool.not_true, Bool.not_false,
       Bool.false_eq_true, ↓reduceIte]
@@ -284,7 +284,8 @@ private theorem diffC_core_encl (cfg : RestFormulaCfg) (axis k : Fin 6) {b : CBo
         ↓reduceIte, dkB, daB, gR, cBR]; rw [← hgchi_rel]; split_ifs <;> ring)
       (by
         convert siMem_addK (siMem_mul56K hg0 (siMem_subK (hb.c_mem k) (hb.c_mem axis)))
-          (siMem_mul56K (siMem_mul56K hg1 (hb.c_mem k)) (siMem_subK aC63_25_mem (hb.c_mem axis))) using 1
+          (siMem_mul56K (siMem_mul56K hg1 (hb.c_mem k)) (siMem_subK aC63_25_mem (hb.c_mem axis)))
+          using 1
         ring)
       (by
         convert siMem_addK hg0 (siMem_mul56K hg1 (siMem_subK aC63_25_mem (hb.c_mem axis))) using 1
@@ -899,32 +900,11 @@ private theorem mul_rest_face_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
        else if axis.val < k2 then (k1, axis.val, k2) else (k1, k2, axis.val)
      (i0, i1, i2) = (0, 1, 5) ∨ (i0, i1, i2) = (0, 2, 4) ∨ (i0, i1, i2) = (1, 2, 3) ∨ (i0, i1, i2)
        = (3, 4, 5)) →
-    (let box := mkSBox56 b
-     let (svb, spb) := aCalcVBPB box sum
-     let (i0, i1, i2) :=
-       if axis.val < k1 then if k1 < k2 then (axis.val, k1, k2) else (axis.val, k2, k1)
-       else if k2 < k1 then (k2, k1, axis.val)
-       else if axis.val < k2 then (k1, axis.val, k2) else (k1, k2, axis.val)
-     let gw (j : Nat) := match j with
-       | 0 => box.w.w0 | 1 => box.w.w1 | 2 => box.w.w2
-       | 3 => box.w.w3 | 4 => box.w.w4 | _ => box.w.w5
-     let gy (j : Nat) := match j with
-       | 0 => box.c.c0 | 1 => box.c.c1 | 2 => box.c.c2
-       | 3 => box.c.c3 | 4 => box.c.c4 | _ => box.c.c5
-     let gY (j : Nat) := ziInfA (gy j) (gw j)
-     let gx (j : Nat) := siMul56K (gy j) (gy j)
-     let gX (j : Nat) := siMul56K (gY j) (gY j)
-     (Option.casesOn (invUps3 (gw i0) (gw i1) (gw i2) (gy i0) (gy i1) (gy i2) (gY i0) (gY i1) (gY
-       i2)
-        (gx i0) (gx i1) (gx i2) (gX i0) (gX i1) (gX i2)) none fun (inv, ivb, p0, p1, p2) =>
-      match i0, i1, i2 with
-      | 0, 1, 5 => some (mulAJ3_015 sum svb spb inv ivb p0 p1 p2)
-      | 0, 2, 4 => some (mulAJ3_024 sum svb spb inv ivb p0 p1 p2)
-      | 1, 2, 3 => some (mulAJ3_123 sum svb spb inv ivb p0 p1 p2)
-      | _, _, _ => some (mulAJ3_345 sum svb spb inv ivb p0 p1 p2)) = some out) →
+    restDerivFace (mkSBox56 b) axis k1 k2 sum = some out →
     AEncl b (fun x => sf x * (upsX (x axis * x axis) (x (fin6Of k1) * x (fin6Of k1)) (x (fin6Of
       k2) * x (fin6Of k2)))⁻¹) out := by
   intro k1 k2 sf sum out ⟨hk1, hk2⟩ hsum htrip heq
+  unfold restDerivFace at heq
   dsimp only at htrip heq
   have hvp := fun (x : Fin 6 → ℝ) (hx : boxMemV2 b x) => aCalcVBPB_mem hsum hx
   have hidx_eq : ∀ (a b c : Fin 6),
@@ -1194,6 +1174,16 @@ private theorem finish_rest_deriv_encl {b : CBox6} (hv : boxValidB b.lo b.hi = t
         Bool.false_eq_true, ↓reduceIte, add_zero]
 
 
+private theorem restDerivTerm_encl {b : CBox6} (cfg : RestFormulaCfg) (axis k : Fin 6)
+    (hno : axis.val % 3 ≠ k.val % 3) {f : (Fin 6 → ℝ) → ℝ} {dx : AJ} (hdx : AEncl b f dx) :
+    let box := mkSBox56 b
+    AEncl b (fun x => f x * (diffCFun cfg axis k x * x k))
+      (restDerivTerm box cfg axis k (box.c.get axis) (ziInfA (box.c.get axis) (box.w.get axis))
+        (box.w.get axis) (box.c.get k) (ziInfA (box.c.get k) (box.w.get k)) (box.w.get k)
+        (siPackQR56K cfg.gQ) (siPackQR56K cfg.cB) dx) := by
+  exact mulDxBy2Term_encl cfg axis k hno hdx
+    (fun x hx => (aCalcVBPB_mem hdx hx).1) (fun x hx => (aCalcVBPB_mem hdx hx).2)
+
 theorem evalRestDerivAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
     (axis : Fin 6) (cfg : RestFormulaCfg) (sm : Nat) (sq : List QR) {R : AJ}
     (hpos : ∀ x, boxMemV2 b x → ∀ i : Fin 6, 0 < x i)
@@ -1230,17 +1220,12 @@ theorem evalRestDerivAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
     have htV := aMulK_encl (mulByYk_encl 0 hdx0 (fun x hx => (aCalcVBPB_mem hdx0 hx).1) (fun x hx =>
       (aCalcVBPB_mem hdx0 hx).2)) hg12_mem
     have htO := mkOppTermAJ_encl hv cfg 0 3 (by decide)
-    have hm1 := mulDxBy2Term_encl cfg 0 1 (by decide) hdx2 (fun x hx => (aCalcVBPB_mem hdx2 hx).1)
-      (fun x hx => (aCalcVBPB_mem hdx2 hx).2)
-    have hm2 := mulDxBy2Term_encl cfg 0 5 (by decide) hdx4 (fun x hx => (aCalcVBPB_mem hdx4 hx).1)
-      (fun x hx => (aCalcVBPB_mem hdx4 hx).2)
-    have hm3 := mulDxBy2Term_encl cfg 0 2 (by decide) hdx1 (fun x hx => (aCalcVBPB_mem hdx1 hx).1)
-      (fun x hx => (aCalcVBPB_mem hdx1 hx).2)
-    have hm4 := mulDxBy2Term_encl cfg 0 4 (by decide) hdx5 (fun x hx => (aCalcVBPB_mem hdx5 hx).1)
-      (fun x hx => (aCalcVBPB_mem hdx5 hx).2)
+    have hm1 := restDerivTerm_encl cfg 0 (fin6Of 1) (by decide) hdx2
+    have hm2 := restDerivTerm_encl cfg 0 (fin6Of 5) (by decide) hdx4
+    have hm3 := restDerivTerm_encl cfg 0 (fin6Of 2) (by decide) hdx1
+    have hm4 := restDerivTerm_encl cfg 0 (fin6Of 4) (by decide) hdx5
     obtain ⟨fA, hfA, hres⟩ := opt_some_s hres
     obtain ⟨fB, hfB, hres⟩ := opt_some_s hres
-    dsimp only [Fin.val_zero, Fin.val_one, Fin.val_two, val3_s, val4_s, val5_s] at hfA hfB
     have hFA := hmulFace 1 5 (by decide) (aAdd_encl hm1 hm2) (by decide) hfA
     have hFB := hmulFace 2 4 (by decide) (aAdd_encl hm3 hm4) (by decide) hfB
     exact hbody (by
@@ -1252,17 +1237,12 @@ theorem evalRestDerivAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
     have htV := aMulK_encl (mulByYk_encl 1 hdx1 (fun x hx => (aCalcVBPB_mem hdx1 hx).1) (fun x hx =>
       (aCalcVBPB_mem hdx1 hx).2)) hg12_mem
     have htO := mkOppTermAJ_encl hv cfg 1 4 (by decide)
-    have hm1 := mulDxBy2Term_encl cfg 1 0 (by decide) hdx2 (fun x hx => (aCalcVBPB_mem hdx2 hx).1)
-      (fun x hx => (aCalcVBPB_mem hdx2 hx).2)
-    have hm2 := mulDxBy2Term_encl cfg 1 5 (by decide) hdx3 (fun x hx => (aCalcVBPB_mem hdx3 hx).1)
-      (fun x hx => (aCalcVBPB_mem hdx3 hx).2)
-    have hm3 := mulDxBy2Term_encl cfg 1 2 (by decide) hdx0 (fun x hx => (aCalcVBPB_mem hdx0 hx).1)
-      (fun x hx => (aCalcVBPB_mem hdx0 hx).2)
-    have hm4 := mulDxBy2Term_encl cfg 1 3 (by decide) hdx5 (fun x hx => (aCalcVBPB_mem hdx5 hx).1)
-      (fun x hx => (aCalcVBPB_mem hdx5 hx).2)
+    have hm1 := restDerivTerm_encl cfg 1 (fin6Of 0) (by decide) hdx2
+    have hm2 := restDerivTerm_encl cfg 1 (fin6Of 5) (by decide) hdx3
+    have hm3 := restDerivTerm_encl cfg 1 (fin6Of 2) (by decide) hdx0
+    have hm4 := restDerivTerm_encl cfg 1 (fin6Of 3) (by decide) hdx5
     obtain ⟨fA, hfA, hres⟩ := opt_some_s hres
     obtain ⟨fB, hfB, hres⟩ := opt_some_s hres
-    dsimp only [Fin.val_zero, Fin.val_one, Fin.val_two, val3_s, val4_s, val5_s] at hfA hfB
     have hFA := hmulFace 0 5 (by decide) (aAdd_encl hm1 hm2) (by decide) hfA
     have hFB := hmulFace 2 3 (by decide) (aAdd_encl hm3 hm4) (by decide) hfB
     exact hbody (by
@@ -1274,17 +1254,12 @@ theorem evalRestDerivAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
     have htV := aMulK_encl (mulByYk_encl 2 hdx2 (fun x hx => (aCalcVBPB_mem hdx2 hx).1) (fun x hx =>
       (aCalcVBPB_mem hdx2 hx).2)) hg12_mem
     have htO := mkOppTermAJ_encl hv cfg 2 5 (by decide)
-    have hm1 := mulDxBy2Term_encl cfg 2 0 (by decide) hdx1 (fun x hx => (aCalcVBPB_mem hdx1 hx).1)
-      (fun x hx => (aCalcVBPB_mem hdx1 hx).2)
-    have hm2 := mulDxBy2Term_encl cfg 2 4 (by decide) hdx3 (fun x hx => (aCalcVBPB_mem hdx3 hx).1)
-      (fun x hx => (aCalcVBPB_mem hdx3 hx).2)
-    have hm3 := mulDxBy2Term_encl cfg 2 1 (by decide) hdx0 (fun x hx => (aCalcVBPB_mem hdx0 hx).1)
-      (fun x hx => (aCalcVBPB_mem hdx0 hx).2)
-    have hm4 := mulDxBy2Term_encl cfg 2 3 (by decide) hdx4 (fun x hx => (aCalcVBPB_mem hdx4 hx).1)
-      (fun x hx => (aCalcVBPB_mem hdx4 hx).2)
+    have hm1 := restDerivTerm_encl cfg 2 (fin6Of 0) (by decide) hdx1
+    have hm2 := restDerivTerm_encl cfg 2 (fin6Of 4) (by decide) hdx3
+    have hm3 := restDerivTerm_encl cfg 2 (fin6Of 1) (by decide) hdx0
+    have hm4 := restDerivTerm_encl cfg 2 (fin6Of 3) (by decide) hdx4
     obtain ⟨fA, hfA, hres⟩ := opt_some_s hres
     obtain ⟨fB, hfB, hres⟩ := opt_some_s hres
-    dsimp only [Fin.val_zero, Fin.val_one, Fin.val_two, val3_s, val4_s, val5_s] at hfA hfB
     have hFA := hmulFace 0 4 (by decide) (aAdd_encl hm1 hm2) (by decide) hfA
     have hFB := hmulFace 1 3 (by decide) (aAdd_encl hm3 hm4) (by decide) hfB
     exact hbody (by
@@ -1296,17 +1271,12 @@ theorem evalRestDerivAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
     have htV := aMulK_encl (mulByYk_encl 3 hdx3 (fun x hx => (aCalcVBPB_mem hdx3 hx).1) (fun x hx =>
       (aCalcVBPB_mem hdx3 hx).2)) hg12_mem
     have htO := mkOppTermAJ_encl hv cfg 3 0 (by decide)
-    have hm1 := mulDxBy2Term_encl cfg 3 1 (by decide) hdx5 (fun x hx => (aCalcVBPB_mem hdx5 hx).1)
-      (fun x hx => (aCalcVBPB_mem hdx5 hx).2)
-    have hm2 := mulDxBy2Term_encl cfg 3 2 (by decide) hdx4 (fun x hx => (aCalcVBPB_mem hdx4 hx).1)
-      (fun x hx => (aCalcVBPB_mem hdx4 hx).2)
-    have hm3 := mulDxBy2Term_encl cfg 3 4 (by decide) hdx2 (fun x hx => (aCalcVBPB_mem hdx2 hx).1)
-      (fun x hx => (aCalcVBPB_mem hdx2 hx).2)
-    have hm4 := mulDxBy2Term_encl cfg 3 5 (by decide) hdx1 (fun x hx => (aCalcVBPB_mem hdx1 hx).1)
-      (fun x hx => (aCalcVBPB_mem hdx1 hx).2)
+    have hm1 := restDerivTerm_encl cfg 3 (fin6Of 1) (by decide) hdx5
+    have hm2 := restDerivTerm_encl cfg 3 (fin6Of 2) (by decide) hdx4
+    have hm3 := restDerivTerm_encl cfg 3 (fin6Of 4) (by decide) hdx2
+    have hm4 := restDerivTerm_encl cfg 3 (fin6Of 5) (by decide) hdx1
     obtain ⟨fA, hfA, hres⟩ := opt_some_s hres
     obtain ⟨fB, hfB, hres⟩ := opt_some_s hres
-    dsimp only [Fin.val_zero, Fin.val_one, Fin.val_two, val3_s, val4_s, val5_s] at hfA hfB
     have hFA := hmulFace 1 2 (by decide) (aAdd_encl hm1 hm2) (by decide) hfA
     have hFB := hmulFace 4 5 (by decide) (aAdd_encl hm3 hm4) (by decide) hfB
     exact hbody (by
@@ -1318,17 +1288,12 @@ theorem evalRestDerivAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
     have htV := aMulK_encl (mulByYk_encl 4 hdx4 (fun x hx => (aCalcVBPB_mem hdx4 hx).1) (fun x hx =>
       (aCalcVBPB_mem hdx4 hx).2)) hg12_mem
     have htO := mkOppTermAJ_encl hv cfg 4 1 (by decide)
-    have hm1 := mulDxBy2Term_encl cfg 4 0 (by decide) hdx5 (fun x hx => (aCalcVBPB_mem hdx5 hx).1)
-      (fun x hx => (aCalcVBPB_mem hdx5 hx).2)
-    have hm2 := mulDxBy2Term_encl cfg 4 2 (by decide) hdx3 (fun x hx => (aCalcVBPB_mem hdx3 hx).1)
-      (fun x hx => (aCalcVBPB_mem hdx3 hx).2)
-    have hm3 := mulDxBy2Term_encl cfg 4 3 (by decide) hdx2 (fun x hx => (aCalcVBPB_mem hdx2 hx).1)
-      (fun x hx => (aCalcVBPB_mem hdx2 hx).2)
-    have hm4 := mulDxBy2Term_encl cfg 4 5 (by decide) hdx0 (fun x hx => (aCalcVBPB_mem hdx0 hx).1)
-      (fun x hx => (aCalcVBPB_mem hdx0 hx).2)
+    have hm1 := restDerivTerm_encl cfg 4 (fin6Of 0) (by decide) hdx5
+    have hm2 := restDerivTerm_encl cfg 4 (fin6Of 2) (by decide) hdx3
+    have hm3 := restDerivTerm_encl cfg 4 (fin6Of 3) (by decide) hdx2
+    have hm4 := restDerivTerm_encl cfg 4 (fin6Of 5) (by decide) hdx0
     obtain ⟨fA, hfA, hres⟩ := opt_some_s hres
     obtain ⟨fB, hfB, hres⟩ := opt_some_s hres
-    dsimp only [Fin.val_zero, Fin.val_one, Fin.val_two, val3_s, val4_s, val5_s] at hfA hfB
     have hFA := hmulFace 0 2 (by decide) (aAdd_encl hm1 hm2) (by decide) hfA
     have hFB := hmulFace 3 5 (by decide) (aAdd_encl hm3 hm4) (by decide) hfB
     exact hbody (by
@@ -1340,17 +1305,12 @@ theorem evalRestDerivAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
     have htV := aMulK_encl (mulByYk_encl 5 hdx5 (fun x hx => (aCalcVBPB_mem hdx5 hx).1) (fun x hx =>
       (aCalcVBPB_mem hdx5 hx).2)) hg12_mem
     have htO := mkOppTermAJ_encl hv cfg 5 2 (by decide)
-    have hm1 := mulDxBy2Term_encl cfg 5 0 (by decide) hdx4 (fun x hx => (aCalcVBPB_mem hdx4 hx).1)
-      (fun x hx => (aCalcVBPB_mem hdx4 hx).2)
-    have hm2 := mulDxBy2Term_encl cfg 5 1 (by decide) hdx3 (fun x hx => (aCalcVBPB_mem hdx3 hx).1)
-      (fun x hx => (aCalcVBPB_mem hdx3 hx).2)
-    have hm3 := mulDxBy2Term_encl cfg 5 3 (by decide) hdx1 (fun x hx => (aCalcVBPB_mem hdx1 hx).1)
-      (fun x hx => (aCalcVBPB_mem hdx1 hx).2)
-    have hm4 := mulDxBy2Term_encl cfg 5 4 (by decide) hdx0 (fun x hx => (aCalcVBPB_mem hdx0 hx).1)
-      (fun x hx => (aCalcVBPB_mem hdx0 hx).2)
+    have hm1 := restDerivTerm_encl cfg 5 (fin6Of 0) (by decide) hdx4
+    have hm2 := restDerivTerm_encl cfg 5 (fin6Of 1) (by decide) hdx3
+    have hm3 := restDerivTerm_encl cfg 5 (fin6Of 3) (by decide) hdx1
+    have hm4 := restDerivTerm_encl cfg 5 (fin6Of 4) (by decide) hdx0
     obtain ⟨fA, hfA, hres⟩ := opt_some_s hres
     obtain ⟨fB, hfB, hres⟩ := opt_some_s hres
-    dsimp only [Fin.val_zero, Fin.val_one, Fin.val_two, val3_s, val4_s, val5_s] at hfA hfB
     have hFA := hmulFace 0 1 (by decide) (aAdd_encl hm1 hm2) (by decide) hfA
     have hFB := hmulFace 3 4 (by decide) (aAdd_encl hm3 hm4) (by decide) hfB
     exact hbody (by
@@ -1664,28 +1624,26 @@ theorem evalRestGamma4AJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
   let baseG4F (x : Fin 6 → ℝ) : ℝ :=
     Real.sqrt (deltaXY x) * ((OxCompact.qrToQ cfg.gQ : ℝ) / 12) + (8 * mm1) * (OxCompact.qrToQ
       cfg.gQ : ℝ)
-      + dihYPerm 0 x * restDerivCoef cfg 0 x + dihYPerm 1 x * restDerivCoef cfg 1 x
-      + dihYPerm 2 x * restDerivCoef cfg 2 x + dihYPerm 3 x * restDerivCoef cfg 3 x
-      + dihYPerm 4 x * restDerivCoef cfg 4 x + dihYPerm 5 x * restDerivCoef cfg 5 x
+      + dihYPerm (↑(0 : Fin 6)) x * restDerivCoef cfg 0 x
+      + dihYPerm (↑(1 : Fin 6)) x * restDerivCoef cfg 1 x
+      + dihYPerm (↑(2 : Fin 6)) x * restDerivCoef cfg 2 x
+      + dihYPerm (↑(3 : Fin 6)) x * restDerivCoef cfg 3 x
+      + dihYPerm (↑(4 : Fin 6)) x * restDerivCoef cfg 4 x
+      + dihYPerm (↑(5 : Fin 6)) x * restDerivCoef cfg 5 x
   have h6 := add_rest_gamma_bump_encl hv cfg h5
+  have hfeq : restGamma4Target cfg = fun x => (OxCompact.qrToQ cfg.cC : ℝ) + (baseG4F x + if
+      cfg.hasBump then ((x 3 * (1/2) - 63/50)*(x 3 * (1/2) - 63/50) - (x 0 * (1/2) - 63/50)*(x 0 *
+      (1/2) - 63/50)) * (125000/106929 : ℝ) else 0) := by
+    funext x; unfold restGamma4Target; dsimp only [baseG4F]; ring
+  rw [hfeq]
   cases hcc : (cfg.cC.n == 0)
   · simp only [Bool.false_eq_true, ↓reduceIte]
     have hfin := aEncl_const_add h6 hcC
-    have hfeq : restGamma4Target cfg = fun x => (OxCompact.qrToQ cfg.cC : ℝ) + (baseG4F x + if
-      cfg.hasBump then ((x 3 * (1/2) - 63/50)*(x 3 * (1/2) - 63/50) - (x 0 * (1/2) - 63/50)*(x 0 *
-      (1/2) - 63/50)) * (125000/106929 : ℝ) else 0) := by
-      funext x; unfold restGamma4Target; dsimp only [baseG4F]; ring
-    rw [hfeq]
     exact ⟨hv, hfin.diff2, (by rw [add_comm]; exact siMem_addK h6.v_mem hcC), hfin.g_mem,
       hfin.e_mem⟩
   · simp only [↓reduceIte]
     have hn0 : cfg.cC.n = 0 := by simpa using hcc
-    convert h6 using 1
-    funext x
-    unfold restGamma4Target
-    dsimp only [baseG4F]
-    rw [hcC_zero hn0]
-    cases cfg.hasBump <;> simp only [Bool.false_eq_true, ↓reduceIte] <;> ring
+    simpa only [hcC_zero hn0, zero_add, baseG4F] using h6
 
 theorem evalRestGamma4BallAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
     (cfg : RestFormulaCfg) (cBall : QR) (sig : Nat) (sq : List QR) {R : AJ}

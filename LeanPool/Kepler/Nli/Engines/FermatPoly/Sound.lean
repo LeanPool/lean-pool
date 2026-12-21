@@ -172,6 +172,16 @@ private theorem iqMul_mem {a b : IQ} {x y : ℝ} (ha : iqMem a x) (hb : iqMem b 
     unfold iqMem at hb; exact ⟨(div_le_iff₀ hp).mp hb.1, (le_div_iff₀ hp).mp hb.2⟩
   have hXY : x * y = ((x * (pS32 : ℝ)) * (y * (pS32 : ℝ))) / ((pS32 : ℝ) * (pS32 : ℝ)) := by
     field_simp
+  have hlower {lo : Int} (h : (lo : ℝ) ≤ (x * (pS32 : ℝ)) * (y * (pS32 : ℝ))) :
+      (pFl32 lo : ℝ) / (pS32 : ℝ) ≤ x * y := by
+    refine le_trans (pFl32_le _) ?_
+    rw [hXY]
+    exact div_le_div_of_nonneg_right h (le_of_lt hp2)
+  have hupper {hi : Int} (h : (x * (pS32 : ℝ)) * (y * (pS32 : ℝ)) ≤ (hi : ℝ)) :
+      x * y ≤ (pCl32 hi : ℝ) / (pS32 : ℝ) := by
+    refine le_trans ?_ (le_pCl32 _)
+    rw [hXY]
+    exact div_le_div_of_nonneg_right h (le_of_lt hp2)
   unfold iqMul
   split_ifs with h0 hb0 ha0 ha1 hb1 ha2 ha3 ha4 ha5
   · simp only [Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq] at h0
@@ -186,77 +196,95 @@ private theorem iqMul_mem {a b : IQ} {x y : ℝ} (ha : iqMem a x) (hb : iqMem b 
       simpa [this] using iqMem_zero
   · have hb0' : (0 : ℝ) ≤ (b.lo : ℝ) := by exact_mod_cast hb0
     have ha0' : (0 : ℝ) ≤ (a.lo : ℝ) := by exact_mod_cast ha0
-    exact ⟨le_trans (pFl32_le _) (by
-      rw [hXY]
+    exact ⟨hlower (by
       push_cast
-      exact div_le_div_of_nonneg_right
-        (mul_le_mul ha'.1 hb'.1 hb0' (by linarith [ha'.1])) (le_of_lt hp2)),
-      le_trans (by
-        rw [hXY]
+      exact mul_le_mul ha'.1 hb'.1 hb0' (by linarith [ha'.1])),
+      hupper (by
         push_cast
-        exact div_le_div_of_nonneg_right
-          (mul_le_mul ha'.2 hb'.2 (by linarith [hb'.1]) (by linarith [ha'.1])) (le_of_lt hp2))
-        (le_pCl32 _)⟩
+        exact mul_le_mul ha'.2 hb'.2 (by linarith [hb'.1]) (by linarith [ha'.1]))⟩
   · have hb0' : (0 : ℝ) ≤ (b.lo : ℝ) := by exact_mod_cast hb0
     have ha1' : (a.hi : ℝ) ≤ 0 := by exact_mod_cast ha1
-    exact ⟨le_trans (pFl32_le _) (by rw [hXY]; push_cast; exact div_le_div_of_nonneg_right (le_trans
-      (mul_le_mul_of_nonpos_left hb'.2 (by linarith [ha'.2])) (mul_le_mul_of_nonneg_right ha'.1 (by
-      linarith [hb'.1]))) (le_of_lt hp2)),
-           le_trans (by rw [hXY]; push_cast; exact div_le_div_of_nonneg_right (le_trans
-             (mul_le_mul_of_nonneg_right ha'.2 (by linarith [hb'.1])) (mul_le_mul_of_nonpos_left
-             hb'.1 ha1')) (le_of_lt hp2)) (le_pCl32 _)⟩
+    exact ⟨hlower (by
+      push_cast
+      exact le_trans
+        (mul_le_mul_of_nonpos_left hb'.2 (by linarith [ha'.2])) (mul_le_mul_of_nonneg_right ha'.1 (by
+        linarith [hb'.1]))),
+      hupper (by
+        push_cast
+        exact le_trans
+        (mul_le_mul_of_nonneg_right ha'.2 (by linarith [hb'.1])) (mul_le_mul_of_nonpos_left
+        hb'.1 ha1'))⟩
   · have hb0' : (0 : ℝ) ≤ (b.lo : ℝ) := by exact_mod_cast hb0
     have ha0' : (a.lo : ℝ) ≤ 0 := by exact_mod_cast (le_of_not_ge ha0)
     have ha1' : (0 : ℝ) ≤ (a.hi : ℝ) := by exact_mod_cast (le_of_not_ge ha1)
-    exact ⟨le_trans (pFl32_le _) (by rw [hXY]; push_cast; exact div_le_div_of_nonneg_right (le_trans
-      (mul_le_mul_of_nonpos_left hb'.2 ha0') (mul_le_mul_of_nonneg_right ha'.1 (by linarith
-      [hb'.1]))) (le_of_lt hp2)),
-           le_trans (by rw [hXY]; push_cast; exact div_le_div_of_nonneg_right (le_trans
-             (mul_le_mul_of_nonneg_right ha'.2 (by linarith [hb'.1])) (mul_le_mul_of_nonneg_left
-             hb'.2 ha1')) (le_of_lt hp2)) (le_pCl32 _)⟩
+    exact ⟨hlower (by
+      push_cast
+      exact le_trans
+        (mul_le_mul_of_nonpos_left hb'.2 ha0') (mul_le_mul_of_nonneg_right ha'.1 (by linarith [hb'.1]))),
+      hupper (by
+        push_cast
+        exact le_trans
+        (mul_le_mul_of_nonneg_right ha'.2 (by linarith [hb'.1])) (mul_le_mul_of_nonneg_left
+        hb'.2 ha1'))⟩
   · have hb1' : (b.hi : ℝ) ≤ 0 := by exact_mod_cast hb1
     have ha2' : (0 : ℝ) ≤ (a.lo : ℝ) := by exact_mod_cast ha2
-    exact ⟨le_trans (pFl32_le _) (by rw [hXY]; push_cast; exact div_le_div_of_nonneg_right (le_trans
-      (mul_le_mul_of_nonneg_left hb'.1 (by linarith [ha'.1])) (mul_le_mul_of_nonpos_right ha'.2 (by
-      linarith [hb'.2]))) (le_of_lt hp2)),
-           le_trans (by rw [hXY]; push_cast; exact div_le_div_of_nonneg_right (le_trans
-             (mul_le_mul_of_nonpos_right ha'.1 (by linarith [hb'.2])) (mul_le_mul_of_nonneg_left
-             hb'.2 ha2')) (le_of_lt hp2)) (le_pCl32 _)⟩
+    exact ⟨hlower (by
+      push_cast
+      exact le_trans
+        (mul_le_mul_of_nonneg_left hb'.1 (by linarith [ha'.1])) (mul_le_mul_of_nonpos_right ha'.2 (by
+        linarith [hb'.2]))),
+      hupper (by
+        push_cast
+        exact le_trans
+        (mul_le_mul_of_nonpos_right ha'.1 (by linarith [hb'.2])) (mul_le_mul_of_nonneg_left
+        hb'.2 ha2'))⟩
   · have hb1' : (b.hi : ℝ) ≤ 0 := by exact_mod_cast hb1
     have ha3' : (a.hi : ℝ) ≤ 0 := by exact_mod_cast ha3
-    exact ⟨le_trans (pFl32_le _) (by rw [hXY]; push_cast; exact div_le_div_of_nonneg_right (le_trans
-      (mul_le_mul_of_nonpos_left hb'.2 ha3') (mul_le_mul_of_nonpos_right ha'.2 (by linarith
-      [hb'.2]))) (le_of_lt hp2)),
-           le_trans (by rw [hXY]; push_cast; exact div_le_div_of_nonneg_right (le_trans
-             (mul_le_mul_of_nonpos_right ha'.1 (by linarith [hb'.2])) (mul_le_mul_of_nonpos_left
-             hb'.1 (by linarith [ha'.2]))) (le_of_lt hp2)) (le_pCl32 _)⟩
+    exact ⟨hlower (by
+      push_cast
+      exact le_trans
+        (mul_le_mul_of_nonpos_left hb'.2 ha3') (mul_le_mul_of_nonpos_right ha'.2 (by linarith [hb'.2]))),
+      hupper (by
+        push_cast
+        exact le_trans
+        (mul_le_mul_of_nonpos_right ha'.1 (by linarith [hb'.2])) (mul_le_mul_of_nonpos_left
+        hb'.1 (by linarith [ha'.2])))⟩
   · have hb1' : (b.hi : ℝ) ≤ 0 := by exact_mod_cast hb1
     have ha2' : (a.lo : ℝ) ≤ 0 := by exact_mod_cast (le_of_not_ge ha2)
     have ha3' : (0 : ℝ) ≤ (a.hi : ℝ) := by exact_mod_cast (le_of_not_ge ha3)
-    exact ⟨le_trans (pFl32_le _) (by rw [hXY]; push_cast; exact div_le_div_of_nonneg_right (le_trans
-      (mul_le_mul_of_nonneg_left hb'.1 ha3') (mul_le_mul_of_nonpos_right ha'.2 (by linarith
-      [hb'.2]))) (le_of_lt hp2)),
-           le_trans (by rw [hXY]; push_cast; exact div_le_div_of_nonneg_right (le_trans
-             (mul_le_mul_of_nonpos_right ha'.1 (by linarith [hb'.2])) (mul_le_mul_of_nonpos_left
-             hb'.1 ha2')) (le_of_lt hp2)) (le_pCl32 _)⟩
+    exact ⟨hlower (by
+      push_cast
+      exact le_trans
+        (mul_le_mul_of_nonneg_left hb'.1 ha3') (mul_le_mul_of_nonpos_right ha'.2 (by linarith [hb'.2]))),
+      hupper (by
+        push_cast
+        exact le_trans
+        (mul_le_mul_of_nonpos_right ha'.1 (by linarith [hb'.2])) (mul_le_mul_of_nonpos_left
+        hb'.1 ha2'))⟩
   · have hb0' : (b.lo : ℝ) ≤ 0 := by exact_mod_cast (le_of_not_ge hb0)
     have hb1' : (0 : ℝ) ≤ (b.hi : ℝ) := by exact_mod_cast (le_of_not_ge hb1)
     have ha4' : (0 : ℝ) ≤ (a.lo : ℝ) := by exact_mod_cast ha4
-    exact ⟨le_trans (pFl32_le _) (by rw [hXY]; push_cast; exact div_le_div_of_nonneg_right (le_trans
-      (mul_le_mul_of_nonpos_right ha'.2 hb0') (mul_le_mul_of_nonneg_left hb'.1 (by linarith
-      [ha'.1]))) (le_of_lt hp2)),
-           le_trans (by rw [hXY]; push_cast; exact div_le_div_of_nonneg_right (le_trans
-             (mul_le_mul_of_nonneg_left hb'.2 (by linarith [ha'.1])) (mul_le_mul_of_nonneg_right
-             ha'.2 hb1')) (le_of_lt hp2)) (le_pCl32 _)⟩
+    exact ⟨hlower (by
+      push_cast
+      exact le_trans
+        (mul_le_mul_of_nonpos_right ha'.2 hb0') (mul_le_mul_of_nonneg_left hb'.1 (by linarith [ha'.1]))),
+      hupper (by
+        push_cast
+        exact le_trans
+        (mul_le_mul_of_nonneg_left hb'.2 (by linarith [ha'.1])) (mul_le_mul_of_nonneg_right
+        ha'.2 hb1'))⟩
   · have hb0' : (b.lo : ℝ) ≤ 0 := by exact_mod_cast (le_of_not_ge hb0)
     have hb1' : (0 : ℝ) ≤ (b.hi : ℝ) := by exact_mod_cast (le_of_not_ge hb1)
     have ha5' : (a.hi : ℝ) ≤ 0 := by exact_mod_cast ha5
-    exact ⟨le_trans (pFl32_le _) (by rw [hXY]; push_cast; exact div_le_div_of_nonneg_right (le_trans
-      (mul_le_mul_of_nonneg_right ha'.1 hb1') (mul_le_mul_of_nonpos_left hb'.2 (by linarith
-      [ha'.2]))) (le_of_lt hp2)),
-           le_trans (by rw [hXY]; push_cast; exact div_le_div_of_nonneg_right (le_trans
-             (mul_le_mul_of_nonpos_left hb'.1 (by linarith [ha'.2])) (mul_le_mul_of_nonpos_right
-             ha'.1 hb0')) (le_of_lt hp2)) (le_pCl32 _)⟩
+    exact ⟨hlower (by
+      push_cast
+      exact le_trans
+        (mul_le_mul_of_nonneg_right ha'.1 hb1') (mul_le_mul_of_nonpos_left hb'.2 (by linarith [ha'.2]))),
+      hupper (by
+        push_cast
+        exact le_trans
+        (mul_le_mul_of_nonpos_left hb'.1 (by linarith [ha'.2])) (mul_le_mul_of_nonpos_right
+        ha'.1 hb0'))⟩
   · have hcore := iqMul_core ha hb
     have hbl : (b.lo : ℝ) ≤ 0 := by exact_mod_cast (le_of_not_ge hb0)
     have hbh : (0 : ℝ) ≤ (b.hi : ℝ) := by exact_mod_cast (le_of_not_ge hb1)
@@ -458,8 +486,10 @@ private theorem boxCW48_sound {a b : QR} (hab : qrPosIccB a b = true) {y : ℝ}
     calc (xlo : ℝ) ≤ (a.n : ℝ) * (a.n : ℝ) * (pS48N : ℝ) / ((qrDen a : ℝ) * (qrDen a : ℝ)) := hfl
       _ = (a.n : ℝ) / (qrDen a : ℝ) * ((a.n : ℝ) / (qrDen a : ℝ)) * (pS48N : ℝ) := by ring
   have hle_xhi : y * y ≤ (xhi : ℝ) / (pS48N : ℝ) := by
-    refine le_trans hb_sq ?_; rw [qrToQ_eq_div, le_div_iff₀ hp]; push_cast at hcl; rw [pS48I_eq] at
-      hcl
+    refine le_trans hb_sq ?_
+    rw [qrToQ_eq_div, le_div_iff₀ hp]
+    push_cast at hcl
+    rw [pS48I_eq] at hcl
     calc (b.n : ℝ) / (qrDen b : ℝ) * ((b.n : ℝ) / (qrDen b : ℝ)) * (pS48N : ℝ) = (b.n : ℝ) * (b.n :
       ℝ) * (pS48N : ℝ) / ((qrDen b : ℝ) * (qrDen b : ℝ)) := by ring
       _ ≤ (xhi : ℝ) := hcl
@@ -1030,8 +1060,9 @@ private theorem checkUy2Core_finish
       exact le_trans hfl (le_of_eq (by ring))
     have hq1_le : snVal q1s ≤ (qrToQ cLin : ℝ) / (2 * (qrToQ s0 : ℝ)) := by
       rw [snVal_ofInt, div_le_iff₀ pS48_pos]
-      have hfl := iFlDiv_le (cLin.n * qrDen s0 * pS48I) (2 * qrDen cLin * s0.n) (by have :=
-        qrDen_pos cLin; positivity)
+      have hfl := iFlDiv_le (cLin.n * qrDen s0 * pS48I) (2 * qrDen cLin * s0.n) (by
+        have := qrDen_pos cLin
+        positivity)
       push_cast at hfl; rw [pS48I_eq] at hfl; rw [qrToQ_eq_div, qrToQ_eq_div]
       have hds_ne : (qrDen s0 : ℝ) ≠ 0 := ne_of_gt (Int.cast_pos.mpr (qrDen_pos s0))
       have hs0n_ne : (s0.n : ℝ) ≠ 0 := ne_of_gt (Int.cast_pos.mpr hs0_pos)
@@ -1053,8 +1084,10 @@ private theorem checkUy2Core_finish
         y2 + y3 * y3 - y4 * y4)) -
           y2 * y2 * ((x1 + y3 * y3 - x5) * (x1 + y3 * y3 - x5)) - y3 * y3 * ((x1 + y2 * y2 - x6) *
             (x1 + y2 * y2 - x6)) +
-          (y2 * y2 + y3 * y3 - y4 * y4) * (x1 + y3 * y3 - x5) * (x1 + y2 * y2 - x6) = Dv := by dsimp
-            [Dv]; unfold deltaX; ring
+          (y2 * y2 + y3 * y3 - y4 * y4) * (x1 + y3 * y3 - x5) * (x1 + y2 * y2 - x6) = Dv := by
+        dsimp [Dv]
+        unfold deltaX
+        ring
       rw [hD_exp]
       have h1 := mul_le_mul_of_nonneg_right hq0_le hQ0_nn
       have h2 := mul_le_mul_of_nonneg_right hq1_le hQ1_nn
@@ -1085,7 +1118,7 @@ private theorem abs_three_add_div_le {a b c aBound bBound cBound scale : ℝ}
     |a + b + c| ≤ (aBound + bBound + cBound) / scale := by
   calc
     |a + b + c| ≤ |a + b| + |c| := abs_add_le _ _
-    _ ≤ |a| + |b| + |c| := add_le_add_right (abs_add_le _ _) _
+    _ ≤ |a| + |b| + |c| := add_le_add (abs_add_le _ _) le_rfl
     _ ≤ aBound / scale + bBound / scale + cBound / scale := add_le_add (add_le_add ha hb) hc
     _ = (aBound + bBound + cBound) / scale := by ring
 
@@ -1173,20 +1206,17 @@ private theorem checkUy2Core_sound
   set X := max 1 (max (xBound48 cw1.1 cw1.2) (max (xBound48 cw2.1 cw2.2) (max (xBound48 cw3.1 cw3.2)
              (max (xBound48 cw4.1 cw4.2) (max (xBound48 cw5.1 cw5.2) (xBound48 cw6.1 cw6.2))))))
   have hX1 : (xBound48 cw1.1 cw1.2 : ℝ) ≤ X := by
-    exact_mod_cast le_trans (le_max_left _ _) (le_max_right 1 _)
-  have hX2 : (xBound48 cw2.1 cw2.2 : ℝ) ≤ X := by exact_mod_cast le_trans (le_trans (le_max_left _
-    _) (le_max_right _ _)) (le_max_right 1 _)
-  have hX3 : (xBound48 cw3.1 cw3.2 : ℝ) ≤ X := by exact_mod_cast le_trans (le_trans (le_trans
-    (le_max_left _ _) (le_max_right _ _)) (le_max_right _ _)) (le_max_right 1 _)
-  have hX4 : (xBound48 cw4.1 cw4.2 : ℝ) ≤ X := by exact_mod_cast le_trans (le_trans (le_trans
-    (le_trans (le_max_left _ _) (le_max_right _ _)) (le_max_right _ _)) (le_max_right _ _))
-    (le_max_right 1 _)
-  have hX5 : (xBound48 cw5.1 cw5.2 : ℝ) ≤ X := by exact_mod_cast le_trans (le_trans (le_trans
-    (le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) (le_max_right _ _)) (le_max_right _
-    _)) (le_max_right _ _)) (le_max_right 1 _)
-  have hX6 : (xBound48 cw6.1 cw6.2 : ℝ) ≤ X := by exact_mod_cast le_trans (le_trans (le_trans
-    (le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) (le_max_right _ _)) (le_max_right _
-    _)) (le_max_right _ _)) (le_max_right 1 _)
+    exact_mod_cast (show xBound48 cw1.1 cw1.2 ≤ X by dsimp only [X]; omega)
+  have hX2 : (xBound48 cw2.1 cw2.2 : ℝ) ≤ X := by
+    exact_mod_cast (show xBound48 cw2.1 cw2.2 ≤ X by dsimp only [X]; omega)
+  have hX3 : (xBound48 cw3.1 cw3.2 : ℝ) ≤ X := by
+    exact_mod_cast (show xBound48 cw3.1 cw3.2 ≤ X by dsimp only [X]; omega)
+  have hX4 : (xBound48 cw4.1 cw4.2 : ℝ) ≤ X := by
+    exact_mod_cast (show xBound48 cw4.1 cw4.2 ≤ X by dsimp only [X]; omega)
+  have hX5 : (xBound48 cw5.1 cw5.2 : ℝ) ≤ X := by
+    exact_mod_cast (show xBound48 cw5.1 cw5.2 ≤ X by dsimp only [X]; omega)
+  have hX6 : (xBound48 cw6.1 cw6.2 : ℝ) ≤ X := by
+    exact_mod_cast (show xBound48 cw6.1 cw6.2 ≤ X by dsimp only [X]; omega)
   have hx1X : |x1| ≤ X := le_trans hx1_hi (le_trans hxb1 hX1)
   have hx2X : |x2| ≤ X := le_trans hx2_hi (le_trans hxb2 hX2)
   have hx3X : |x3| ≤ X := le_trans hx3_hi (le_trans hxb3 hX3)

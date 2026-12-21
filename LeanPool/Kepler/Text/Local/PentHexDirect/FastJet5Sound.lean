@@ -1334,22 +1334,29 @@ private theorem j5_geom_sound {b : CBox6} (hb : V2Sound.SBoxOk (mkSBox56 b) b)
               box.a (j5Sub (j5Const siOne56) t)) := by
               have hs := V2Sound.sActiveEncl_sub hb (V2Sound.sActiveEncl_const 1 V2Sound.siMem_one)
                 hT
+              have hbox3 : box.a.a3 = false := ha3
               have hng : ∀ I : SI, siSubK .zero I = siNegK I := fun I => by cases I <;> rfl
               have hneg_ite : ∀ (b : Bool) (x : SI), siNegK (if b = true then x else SI.zero) = if b
                 = true then siNegK x else SI.zero := fun b _ => by cases b <;> rfl
               have heqS : SJetEqOn box.a (j5ToSJet box.a (j5Sub (j5Const siOne56) t)) (sSubJet56K
                 (.const siOne56) (j5ToSJet box.a t)) := by
                 refine ⟨rfl, ?_, ?_⟩
-                · intro i hi; fin_cases i <;> (simp only [j5ToSJet, j5Sub, j5Const, sSubJet56K,
-                  negGK, SJet56.getG, SVec6.get,
-                  fj_bool_casesOn_ite, hng, hneg_ite])
-                · intro i j hi hj; fin_cases i <;> fin_cases j <;>
+                · intro i hi
+                  fin_cases i <;> (
+                    simp only [SBoxA.get, hbox3] at hi
                     first
-                    | (simp only [SBoxA.get] at hi hj; done)
-                    | (simp only [SBoxA.get] at hi hj
-                       simp only [j5ToSJet, j5Sub, j5Const, sSubJet56K, negHK, SJet56.getE,
-                         SHess6.get, Option.getD_some, hi, hj, Bool.true_and, Bool.and_true,
-                         fj_bool_casesOn_ite, hng, hneg_ite])
+                    | exact Bool.noConfusion hi
+                    | simp only [j5ToSJet, j5Sub, j5Const, sSubJet56K, negGK, SJet56.getG,
+                        SVec6.get, fj_bool_casesOn_ite, hng, hneg_ite])
+                · intro i j hi hj
+                  fin_cases i <;> fin_cases j <;> (
+                    simp only [SBoxA.get, hbox3] at hi hj
+                    first
+                    | exact Bool.noConfusion hi
+                    | exact Bool.noConfusion hj
+                    | simp only [j5ToSJet, j5Sub, j5Const, sSubJet56K, negHK, SJet56.getE,
+                        SHess6.get, Option.getD_some, hi, hj, Bool.true_and, Bool.and_true,
+                        fj_bool_casesOn_ite, hng, hneg_ite])
               exact sActiveEncl_of_eqOn (j5ToSJet_isFull _ _) (j5ToSJet_hess_rows _ ha3 _) heqS (by
                 rw [sSubJet56K_eq]; exact hs)
             obtain ⟨Ri1, hRi1, hEqI1⟩ := j5_eqOn_invPos box ha3 haw h1m

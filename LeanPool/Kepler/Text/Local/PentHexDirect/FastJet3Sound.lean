@@ -1463,7 +1463,7 @@ private theorem j3_dih_sound {b : CBox6} (hb : V2Sound.SBoxOk (mkSBox56 b) b)
           exact V2Sound.sActiveEncl_sub hb (V2Sound.sActiveEncl_const 0 V2Sound.siMem_zero) hd4)
     have hT := mkMul hNegD hInvD
     by_cases ht0 : Nat.beq tag 0 = true
-    · simp [ht0] at hev; subst hev
+    · simp only [ht0, Option.some.injEq] at hev; subst hev
       obtain ⟨Ra, hRa, hEqA⟩ := j3_eqOn_atan box ha haw _
       have hA := sActiveEncl_of_eqOn (j3ToSJet_isFull _ _) (j3ToSJet_hess_rows _ ha _) hEqA
         (V2Sound.sActiveEncl_atan hb hT (by rwa [sAtanJet56K_eq] at hRa))
@@ -2194,7 +2194,7 @@ private lemma j3Pre_core_encl {cur : CBox6} {d3 d4 d5 : SI} {s0 s1 s2 s3 : OxI.Q
           rw [sMulJetS56K_eq]
           exact V2Sound.sActiveEncl_mulS hb hNegD hInvD)
       by_cases ht0 : Nat.beq tag 0 = true
-      · simp [ht0] at hdih; subst hdih
+      · simp only [ht0, Option.some.injEq] at hdih; subst hdih
         obtain ⟨Ra, hRa, hEqA⟩ := j3_eqOn_atan box hac haw _
         have hA := sActiveEncl_of_eqOn (j3ToSJet_isFull _ _) (j3ToSJet_hess_rows _ hac _) hEqA
           (V2Sound.sActiveEncl_atan hb hT (by rwa [sAtanJet56K_eq] at hRa))
@@ -2202,7 +2202,7 @@ private lemma j3Pre_core_encl {cur : CBox6} {d3 d4 d5 : SI} {s0 s1 s2 s3 : OxI.Q
           (j3_eqOn_addK box.a hac _ phSiPi2) (by
             rw [sAddJet56K_eq]
             exact V2Sound.sActiveEncl_add
-              hb hA (V2Sound.sActiveEncl_const _ ph_siMem_pi2)), fun _ _ => by ring⟩
+              hb hA (V2Sound.sActiveEncl_const _ ph_siMem_pi2)), fun _ _ => by ring_nf⟩
       · have ht0f := Bool.eq_false_iff.mpr ht0
         simp only [ht0f, fj_bool_casesOn_ite] at hdih
         by_cases ht1 : Nat.beq tag 1 = true
@@ -2237,10 +2237,10 @@ private lemma j3Pre_core_encl {cur : CBox6} {d3 d4 d5 : SI} {s0 s1 s2 s3 : OxI.Q
             refine ⟨_, sActiveEncl_of_eqOn (j3ToSJet_isFull _ _) (j3ToSJet_hess_rows _ hac _)
               (j3_eqOn_addK box.a hac _ phSiPi4) (by
                 rw [sAddJet56K_eq]
-                exact V2Sound.sActiveEncl_add hb hA (V2Sound.sActiveEncl_const _ ph_siMem_pi4)), fun x hx =>
-              ?_⟩
+                exact V2Sound.sActiveEncl_add hb hA (V2Sound.sActiveEncl_const _ ph_siMem_pi4)),
+              fun x hx => ?_⟩
             have hp : (0 - fd4 x) * (fDen x)⁻¹ < 1 := by have := hpos1 rfl x hx; linarith
-            rw [add_comm (Real.arctan _), fj_arctan_shift_lo hp]; ring
+            rw [add_comm (Real.arctan _), fj_arctan_shift_lo hp]; ring_nf
         · have ht1f := Bool.eq_false_iff.mpr ht1
           simp only [ht1f, Bool.false_eq_true, ↓reduceIte] at hdih
           cases h1p : j3InvPos box.w (j3AddK (j3Mul box.w (j3Neg d4j) invDen) siOne56) with
@@ -2272,10 +2272,13 @@ private lemma j3Pre_core_encl {cur : CBox6} {d3 d4 d5 : SI} {s0 s1 s2 s3 : OxI.Q
             refine ⟨_, sActiveEncl_of_eqOn (j3ToSJet_isFull _ _) (j3ToSJet_hess_rows _ hac _)
               (j3_eqOn_addK box.a hac _ phSiThreePi4) (by
                 rw [sAddJet56K_eq]
-                exact V2Sound.sActiveEncl_add hb hA (V2Sound.sActiveEncl_const _ ph_siMem_threePi4)),
+                exact V2Sound.sActiveEncl_add hb hA
+                  (V2Sound.sActiveEncl_const _ ph_siMem_threePi4)),
               fun x hx => ?_⟩
             have hp : -1 < (0 - fd4 x) * (fDen x)⁻¹ := by have := hpos1 rfl x hx; linarith
-            simp only [← sub_eq_add_neg]; rw [add_comm (Real.arctan _), fj_arctan_shift_hi hp]; ring
+            simp only [← sub_eq_add_neg]
+            rw [add_comm (Real.arctan _), fj_arctan_shift_hi hp]
+            ring_nf
   have hDen0 := sActiveEncl_of_eqOn (j3ToSJet_isFull _ _) (j3ToSJet_hess_rows _ hac _)
     (j3_eqOn_mulAff0 box hac haw box.c.c0 siOne56 _) (by
       rw [AnalyticTetra56Sound.tetraMulAff0K_eq]

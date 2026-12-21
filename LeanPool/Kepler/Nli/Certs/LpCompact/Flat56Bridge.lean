@@ -92,7 +92,10 @@ theorem cosElim_pos_of_treeOK (dihSlot : Fin 3) (negSign : Bool) (Lc0 : QR)
       · simp only [mkc, mk2, List.mem_cons, List.not_mem_nil, or_false] at h
         rcases h with
           rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|hlast <;>
-          first | simp | (cases negSign <;> simp at hlast <;> subst hlast <;> simp)
+          first
+          | simp
+          | cases negSign <;> simp only [Bool.false_eq_true, ↓reduceIte] at hlast <;>
+              subst hlast <;> simp
       · exact vocab_ups _ _ _ _ nd h
       · exact vocab_ups _ _ _ _ nd h
       · simp only [mks, mk2, List.mem_cons, List.not_mem_nil, or_false] at h; rcases h with
@@ -103,7 +106,8 @@ theorem cosElim_pos_of_treeOK (dihSlot : Fin 3) (negSign : Bool) (Lc0 : QR)
       · simp only [mk2, List.mem_cons, List.not_mem_nil, or_false] at h
         rcases h with rfl | hlast
         · simp
-        · cases negSign <;> simp at hlast <;> subst hlast <;> simp
+        · cases negSign <;> simp only [Bool.false_eq_true, ↓reduceIte] at hlast <;>
+            subst hlast <;> simp
     | [] | [_] | [_, _] | [_, _, _] | [_, _, _, _] | [_, _, _, _, _] | [_, _, _, _, _, _] | [_, _,
       _, _, _, _, _] |
       _ :: _ :: _ :: _ :: _ :: _ :: _ :: _ :: _ :: _ => simp at h
@@ -142,7 +146,8 @@ theorem rhazimCos_pos_of_treeOK (rhSlot : Fin 3) (negSign : Bool) (Lc0 : QR)
       · simp only [mkc, mk2, List.mem_cons, List.not_mem_nil, or_false] at h
         rcases h with rfl | hlast
         · simp
-        · cases negSign <;> simp at hlast <;> subst hlast <;> simp
+        · cases negSign <;> simp only [Bool.false_eq_true, ↓reduceIte] at hlast <;>
+            subst hlast <;> simp
       · exact vocab_ups _ _ _ _ nd h
       · exact vocab_ups _ _ _ _ nd h
       · simp only [mks, mk2, List.mem_cons, List.not_mem_nil, or_false] at h; rcases h with
@@ -153,7 +158,8 @@ theorem rhazimCos_pos_of_treeOK (rhSlot : Fin 3) (negSign : Bool) (Lc0 : QR)
       · simp only [mk2, List.mem_cons, List.not_mem_nil, or_false] at h
         rcases h with rfl | hlast
         · simp
-        · cases negSign <;> simp at hlast <;> subst hlast <;> simp
+        · cases negSign <;> simp only [Bool.false_eq_true, ↓reduceIte] at hlast <;>
+            subst hlast <;> simp
     | [] | [_] | [_, _] | [_, _, _] | [_, _, _, _] | [_, _, _, _, _] | [_, _, _, _, _, _] | [_, _,
       _, _, _, _, _] |
       _ :: _ :: _ :: _ :: _ :: _ :: _ :: _ :: _ :: _ => simp at h
@@ -283,8 +289,8 @@ theorem dirtyDeriv_pos_of_treeOK (kDirty : Fin 3) (negate : Bool) (aDih : QR)
     match sqrts with
     | [s0, s1, s2, s3] =>
       exact fold_mkDirtyDerivNodes hcond kDirty negate aDih tag s0 s1 s2 s3
-    | [] | [_] | [_, _] | [_, _, _] | _ :: _ :: _ :: _ :: _ :: _ => simp [mkDirtyDerivAdapter] at
-      hne
+    | [] | [_] | [_, _] | [_, _, _] | _ :: _ :: _ :: _ :: _ :: _ =>
+      simp [mkDirtyDerivAdapter] at hne
 
 theorem eulerTaum_pos_of_treeOK (aDih c0 : QR) (cy : Fin 6 → QR)
     (guard : Option LpGuard) (root : CBox6) (symPairs : List (Fin 6 × Fin 6)) (tree : LpTreeL2Plus)
@@ -368,7 +374,8 @@ theorem mu_pos_of_treeOK (slot : Fin 3) (cLin : QR)
         · exact vocab_deltaFromABlock _ _ _ _ _ _ _ nd h
         · simp only [mk2, mks, List.mem_cons, List.not_mem_nil, or_false] at h
           rcases h with
-            rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
+            rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|
+            rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
             <;> simp
         · exact vocab_scaleBlock _ _ _ nd h
         · simp only [mk2, List.mem_cons, List.not_mem_nil, or_false] at h; subst h; simp

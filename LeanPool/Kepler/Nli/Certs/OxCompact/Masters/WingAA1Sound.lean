@@ -1070,7 +1070,7 @@ theorem aaMem_sqr {u : Fin 6 → ℝ} (hu : ∀ i : Fin 6, |u i| ≤ 1)
       dsimp only [L, aaLin]; ring]
     rw [abs_le] at hbase hf0 hf1 hf2 hf3 hf4 hf5 ⊢; constructor <;> linarith
 
-private theorem aaMem_delta_partials {b : CBox6} {x : Fin 6 → ℝ}
+theorem aaMem_delta_partials {b : CBox6} {x : Fin 6 → ℝ}
     (hx : (tBox b).mem x) :
     let u := boxU b x
     let X (i : Fin 6) := aaSqrVar i.val (b.lo i) (b.hi i)
@@ -1157,7 +1157,8 @@ theorem aaMem_upsX_heron {u : Fin 6 → ℝ} (hu : ∀ i, |u i| ≤ 1)
         (aaMul (aaSub (aaAdd A C) B) (aaSub (aaAdd B C) A)))
       (upsX (a * a) (b * b) (c * c)) := by
   rw [← upsX_sq_heron]
-  exact aaMem_mul hu (aaMem_mul hu (aaMem_add (aaMem_add ha hb) hc) (aaMem_sub (aaMem_add ha hb) hc))
+  have hab := aaMem_add ha hb
+  exact aaMem_mul hu (aaMem_mul hu (aaMem_add hab hc) (aaMem_sub hab hc))
     (aaMem_mul hu (aaMem_sub (aaMem_add ha hc) hb) (aaMem_sub (aaMem_add hb hc) ha))
 
 theorem aaMem_invPos_const {u : Fin 6 → ℝ} {c : AASN} {e : Nat}

@@ -756,6 +756,38 @@ noncomputable def mkOppTermAJ (cfg : RestFormulaCfg) (axis opp : Fin 6) (ya Ya y
           hSet 3 3,
        hSet 4 0, hSet 4 1, hSet 4 2, hSet 4 3, hSet 4 4, hSet 5 0, hSet 5 1, hSet 5 2, hSet 5 3, hSet 5 4, hSet 5 5⟩⟩
 
+/-- Multiply the face numerator by the reciprocal upsilon jet in sorted edge order. -/
+@[inline] noncomputable def restDerivFace (box : SBox56) (axis : Fin 6) (k1 k2 : Nat)
+    (sum : AJ) : Option AJ :=
+  let getw (j : Nat) := match j with
+    | 0 => box.w.w0 | 1 => box.w.w1 | 2 => box.w.w2
+    | 3 => box.w.w3 | 4 => box.w.w4 | _ => box.w.w5
+  let gety (j : Nat) := match j with
+    | 0 => box.c.c0 | 1 => box.c.c1 | 2 => box.c.c2
+    | 3 => box.c.c3 | 4 => box.c.c4 | _ => box.c.c5
+  let getY (j : Nat) := ziInfA (gety j) (getw j)
+  let getx (j : Nat) := siMul56K (gety j) (gety j)
+  let getX (j : Nat) := siMul56K (getY j) (getY j)
+  let (svb, spb) := aCalcVBPB box sum
+  let (i0, i1, i2) :=
+    if axis.val < k1 then if k1 < k2 then (axis.val, k1, k2) else (axis.val, k2, k1)
+    else if k2 < k1 then (k2, k1, axis.val)
+    else if axis.val < k2 then (k1, axis.val, k2) else (k1, k2, axis.val)
+  Option.casesOn (invUps3 (getw i0) (getw i1) (getw i2)
+    (gety i0) (gety i1) (gety i2) (getY i0) (getY i1) (getY i2)
+    (getx i0) (getx i1) (getx i2) (getX i0) (getX i1) (getX i2)) none fun (inv, ivb, p0, p1, p2) =>
+  match i0, i1, i2 with
+  | 0, 1, 5 => some (mulAJ3_015 sum svb spb inv ivb p0 p1 p2)
+  | 0, 2, 4 => some (mulAJ3_024 sum svb spb inv ivb p0 p1 p2)
+  | 1, 2, 3 => some (mulAJ3_123 sum svb spb inv ivb p0 p1 p2)
+  | _, _, _ => some (mulAJ3_345 sum svb spb inv ivb p0 p1 p2)
+
+/-- Construct a derivative numerator with bounds for its delta derivative jet. -/
+@[inline] noncomputable def restDerivTerm (box : SBox56) (cfg : RestFormulaCfg) (axis k : Fin 6)
+    (ya Ya : SI) (wa : Nat) (yk Yk : SI) (wk : Nat) (gQ cB : SI) (dx : AJ) : AJ :=
+  let (dvb, dpb) := aCalcVBPB box dx
+  mulDxBy2Term box cfg axis k ya Ya wa yk Yk wk gQ cB dx dvb dpb
+
 /-- General analytic evaluator for `restDerivTarget axis cfg` (ALL 6 axes, ALL `RestFormulaCfg`). -/
 noncomputable def evalRestDerivAJ (axis : Fin 6) (cfg : RestFormulaCfg) (sm : Nat) (sq : List QR) (box : SBox56) : Option AJ :=
   let (s0, s1, s2, s3) := unpackSqrt4 sq
@@ -793,31 +825,16 @@ noncomputable def evalRestDerivAJ (axis : Fin 6) (cfg : RestFormulaCfg) (sm : Na
   let finOf (k : Nat) : Fin 6 := ⟨k % 6, Nat.mod_lt k (by decide)⟩
   let (opp, a1, a2, da1, da2, b1, b2, db1, db2) := schlafliAxisTable axis
   let ya := gety axis.val; let Ya := getY axis.val; let wa := getw axis.val
-  let mulFace (k1 k2 : Nat) (sum : AJ) : Option AJ :=
-    let (svb, spb) := aCalcVBPB box sum
-    let (i0, i1, i2) :=
-      if axis.val < k1 then if k1 < k2 then (axis.val, k1, k2) else (axis.val, k2, k1)
-      else if k2 < k1 then (k2, k1, axis.val)
-      else if axis.val < k2 then (k1, axis.val, k2) else (k1, k2, axis.val)
-    Option.casesOn (invUps3 (getw i0) (getw i1) (getw i2)
-      (gety i0) (gety i1) (gety i2) (getY i0) (getY i1) (getY i2)
-      (getx i0) (getx i1) (getx i2) (getX i0) (getX i1) (getX i2)) none fun (inv, ivb, p0, p1, p2) =>
-    match i0, i1, i2 with
-    | 0, 1, 5 => some (mulAJ3_015 sum svb spb inv ivb p0 p1 p2)
-    | 0, 2, 4 => some (mulAJ3_024 sum svb spb inv ivb p0 p1 p2)
-    | 1, 2, 3 => some (mulAJ3_123 sum svb spb inv ivb p0 p1 p2)
-    | _, _, _ => some (mulAJ3_345 sum svb spb inv ivb p0 p1 p2)
   let dxA := getdx axis.val
   let (dxA_vb, dxA_pb) := aCalcVBPB box dxA
   let tVol := aMulK (mulByYk axis.val Ya ya dxA dxA_vb dxA_pb) g12
   let tOpp := mkOppTermAJ cfg axis (finOf opp) ya Ya (gety opp) (getY opp) gQ cB
   let mkTerm (k dk : Nat) :=
-    let (dvb, dpb) := aCalcVBPB box (getdx dk)
-    mulDxBy2Term box cfg axis (finOf k) ya Ya wa (gety k) (getY k) (getw k) gQ cB (getdx dk) dvb dpb
+    restDerivTerm box cfg axis (finOf k) ya Ya wa (gety k) (getY k) (getw k) gQ cB (getdx dk)
   let sumA := aAdd (mkTerm a1 da1) (mkTerm a2 da2)
   let sumB := aAdd (mkTerm b1 db1) (mkTerm b2 db2)
-  Option.casesOn (mulFace a1 a2 sumA) none fun fA =>
-  Option.casesOn (mulFace b1 b2 sumB) none fun fB =>
+  Option.casesOn (restDerivFace box axis a1 a2 sumA) none fun fA =>
+  Option.casesOn (restDerivFace box axis b1 b2 sumB) none fun fB =>
   let alg := aSub (aSub (aAdd tVol tOpp) (aDbl fA)) (aDbl fB)
   let needSqrt := cfg.lmMask axis || (cfg.hasBump && (axis.val == 0 || axis.val == 3))
   if !needSqrt then some alg
